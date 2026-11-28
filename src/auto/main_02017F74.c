@@ -205,7 +205,6 @@ void func_020188b0(void *arg0, s32 arg1) {
         }
         *p-- = 0;
     }
-    __builtin_unreachable();
 }
 
 void func_020188fc(void) {
@@ -304,7 +303,6 @@ void func_02018a04(UnkNum_02018844 *out, const UnkNum_02018844 *a, const UnkNum_
 round_up:
     func_020188b0(out, out->unk04);
 }
-#pragma opt_propagation on
 void func_02018b84(u8 *arg0, u8 *arg1, u16 arg2) {
     s32 i = 0;
     u8 c;
