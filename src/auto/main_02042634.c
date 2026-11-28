@@ -14,7 +14,6 @@ void func_021099f8(void *, s32);
 extern const u16 data_0213f1a8[10];
 extern u32 data_021600f0, data_021600b8, data_02160200;
 #pragma push
-#pragma optimization_level 0
 void func_02042634(void) {
     typedef struct { s16 v[10]; } Draw;
     typedef struct { s16 v[7]; } Fill;
