@@ -38,12 +38,13 @@ u8 *func_0200b0ec(u8 *arg0, s8 *arg1);
 
 #pragma optimization_level 4
 
+extern u32 data_0215ed68_alias[4];
 s32 func_0200b5b8(u8 *arg0, s8 *arg1, u32 arg2) {
     s32 ret = 0;
     u32 lock = func_02008128();
     if (func_0200b0ec(arg1, arg2) == NULL) {
         u8 *cur = data_0215ed68;
-        u8 **slot = &data_0215ed68;
+        u8 **slot = (u8 **)&data_0215ed68_alias;
         while (cur != NULL) {
             slot = (u8 **)(cur + 4);
             cur = *(u8 **)(cur + 4);
