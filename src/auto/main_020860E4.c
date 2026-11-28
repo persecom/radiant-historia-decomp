@@ -17,6 +17,7 @@ extern void func_02086030(void);
 extern void func_02092010(s32,u16);
 extern void func_02089284(s32,s32);
 extern void func_020a994c(void *);
+#pragma optimization_level 4
 void func_020860e4(void) {
     extern s32 func_02087754(s32);
     extern s32 func_020877b4(s32, s16);
@@ -171,9 +172,10 @@ void func_020860e4(void) {
                 s32 pos, moved, count;
                 if (func_02089ae4(170, 52, 14, (s16)(*(s16 *)(data_0216010c + 0x50da) - 52)) == 1) {
                     g = data_0216010c;
-                    if (*(s16 *)(g + 0x50d4) <= five) return;
+                    count = *(s16 *)(g + 0x50d4);
+                    if (count <= five) return;
                     handled = one;
-                    moved = func_020851f8(g[0x50d7], 1, g[0x50d6], (s16)(*(s16 *)(g + 0x50d4) - 6), 1);
+                    moved = func_020851f8(g[0x50d7], 1, g[0x50d6], (s16)(count - 6), 1);
                     goto scroll_moved;
                 } else {
                     g = data_0216010c;
