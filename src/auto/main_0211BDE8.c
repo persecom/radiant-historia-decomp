@@ -50,7 +50,7 @@ extern void func_02008e24(s32, void *, s32);
 extern u32 data_02155ef4;
 extern u32 data_02155ef0;
 extern u32 data_02155eec;
-extern void func_0211c424(void *, void *);
+extern void func_0211c424();
 extern void func_0211bde8(void *, void *);
 extern const u32 data_02144ee8[8];
 
@@ -158,8 +158,7 @@ if(cb)cb(data_021701f8,list,i);
     }
 }
 
-#pragma push
-#pragma optimization_level 3
+#pragma opt_lifetimes off
 void func_0211c424(void *arg0, void *arg1) {
  State_0211c424 *p=(State_0211c424 *)data_021701f8;
  u16 i;
@@ -176,7 +175,7 @@ void func_0211c424(void *arg0, void *arg1) {
   if(callback) callback(data_021701f8,arg1,i);
  }
 }
-#pragma pop
+#pragma opt_lifetimes on
 void func_0211c4ec(u8 *arg0) {
     func_02008df0(0, arg0, 0x70);
     *(s32 *)(arg0 + 0x0) = 0;
