@@ -1,7 +1,6 @@
 /* 38 functions from 0x021078D0 to 0x021088CC (main), found by ds-decomp. */
 #include "common.h"
 typedef struct { s32 x, y, z; } Vec_02108258;
-typedef struct { u32 a; u32 pad; u32 b; } Pair_02108258;
 extern void func_02002274(void *, void *);
 static inline void setvec_02108258(Vec_02108258 *v, Vec_02108258 *w, s32 z, s32 x) { v->x=x; v->z=z; func_02002274(v,w); }
 extern char data_021559b0[], data_021559b8[];
