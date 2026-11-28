@@ -16,9 +16,12 @@ static inline u16 random_4487c(u16 max) {
  u32 seed=data_0216263c[1]*data_0216263c[0]+data_0216263c[2];
  u32 value;
  data_0216263c[0]=seed;
- value=seed>>16;
- if(max) value=(value*max)>>16;
- return value;
+   value=seed>>16;
+  if(max) {
+   value=value*max;
+   value=value>>16;
+  }
+  return value;
 }
 extern s32 data_02162870[2], data_02162868[2], data_02162814[2], data_02162884[2];
 static inline s32 abs_4487c(s32 x) { return x < 0 ? -x : x; }
@@ -100,7 +103,9 @@ void func_02044820(u32 arg0) {
     func_020a98f4(p + 0x300);
 }
 
+#pragma push
 #pragma opt_peephole off
+#pragma opt_strength_reduction off
 void func_0204487c(u8 *obj) {
  u8 *p=data_021600a8[1];
  u8 *actor=*(u8 **)(p+0x68);
@@ -117,8 +122,9 @@ void func_0204487c(u8 *obj) {
  if((*(u8 **)(obj+0xb0))[13]!=0) {
  s32 n=0;
  if((*(u8 **)(obj+0xb0))[13]) {
- u16 rnd = random_4487c((*(u8 **)(obj+0xb0))[13]*2);
- n = (s32)rnd - (*(u8 **)(obj+0xb0))[13];
+ s32 rv=(u16)random_4487c((*(u8 **)(obj+0xb0))[13]*2);
+ s32 dd=(*(u8 **)(obj+0xb0))[13];
+ n=rv-dd;
  }
  *(u16 *)(data_02160204+0x6a)=*(u16 *)(*(u8 **)(obj+0xb0)+8)+abs_4487c(n);
  }
@@ -147,7 +153,7 @@ void func_0204487c(u8 *obj) {
  }
  data_02160204[0x85]=5;
 }
-#pragma opt_peephole on
+#pragma pop
 void func_02044a98(s32 arg0)
 {
   u8 *base = data_021600a8[1];
@@ -217,20 +223,21 @@ void func_02044c48(u32 arg0) {
     func_020ecd10(*(void **)(r5 + 0x108), arg0, 0);
 }
 
-#pragma opt_propagation off
+#pragma push
+#pragma opt_lifetimes off
 u8 func_02044c98(void)
 {
   u8 *p = data_021600a8[1];
-  s32 *q = *((s32 **) (p + 0x68));
+  u8 *q = *((u8 **) (p + 0x68));
   s32 y = data_02162908[1];
-  s32 a = q[0xfc / 4];
-  s32 b = q[0x100 / 4];
+  s32 a = *((s32 *) (q + 0xfc));
+  s32 b = *((s32 *) (q + 0x100));
   s32 xmin = a - 0x10;
-  a += 0x10;
+  s32 xmax = a + 0x10;
   s32 x = data_02162908[0];
   s32 ymin = b - 0x20;
-  return (((x >= xmin) && (x <= a)) && (y >= ymin)) && (y <= b);
+  return (((x >= xmin) && (x <= xmax)) && (y >= ymin)) && (y <= b);
 }
-#pragma opt_propagation on
+#pragma pop
 extern void func_020544d8(void *, s32);
 extern void func_020a4c98(s32);
