@@ -44,7 +44,6 @@ static inline void ShuffleSigned_020279b8(s8 *cells) {
 }
 #pragma push
 #pragma scheduling off
-#pragma optimization_level 4
 s32 func_020279b8(u8 *self,u8 *parser) {
  u32 count=0;
  u8 *info=*(u8 **)(self+0x12c);
