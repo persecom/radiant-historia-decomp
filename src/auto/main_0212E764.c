@@ -27,7 +27,6 @@ extern u8 data_0215a0d0[8];
 extern u32 data_02174524[0x100];
 extern u32 data_021744ec[5];
 extern u32 data_021744d8[4];
-extern u32 data_021744d8_alias[4] __attribute__((alias("data_021744d8")));
 extern s32 func_02138500(void);
 extern void func_0213807c(void);
 extern void func_0212eaa4(void);
@@ -85,7 +84,7 @@ void func_0212ea64(void);
 void func_0212ea90(void);
 void func_0212e764(void);
 #pragma push
-#pragma optimization_level 4
+#pragma opt_lifetimes off
 void func_0212e860(void *arg)
 {
   u32 value;
