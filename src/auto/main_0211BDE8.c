@@ -50,7 +50,7 @@ extern void func_02008e24(s32, void *, s32);
 extern u32 data_02155ef4;
 extern u32 data_02155ef0;
 extern u32 data_02155eec;
-extern void func_0211c424();
+extern void func_0211c424(void *, void *);
 extern void func_0211bde8(void *, void *);
 extern const u32 data_02144ee8[8];
 
