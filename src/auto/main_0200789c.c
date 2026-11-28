@@ -60,17 +60,17 @@ extern UnkStruct_0215d128 data_0215d128;
 #pragma opt_dead_code off
 
 #pragma push
-#pragma optimization_level 3
+#pragma scheduling off
 void func_0200789c(void) {
     void (*cb)(void);
-    ((UnkStruct_0215d128 *)&data_0215d128)->unk08++;
-    if (((UnkStruct_0215d128 *)&data_0215d128)->unk04 != 0) {
+    data_0215d128.unk08++;
+    if (data_0215d128.unk04 != 0) {
         *(volatile u16 *)0x04000102 = 0;
         *(volatile u16 *)0x04000100 = 0;
         *(volatile u16 *)0x04000102 = 0xc1;
-        ((UnkStruct_0215d128 *)&data_0215d128)->unk04 = 0;
-        cb = func_0200789c;
+        data_0215d128.unk04 = 0;
     }
+    cb = func_0200789c;
     func_02005944(0, cb, 0);
 }
 #pragma pop
