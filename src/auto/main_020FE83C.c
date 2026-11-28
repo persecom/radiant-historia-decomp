@@ -2,7 +2,7 @@
 #include "common.h"
 
 #pragma push
-#pragma optimization_level 4
+#pragma optimization_level 2
 #pragma opt_loop_invariants off
 s32 func_020fe83c(void)
 {
