@@ -366,7 +366,8 @@ list_sound:
                 *(s16 *)(data_0216010c + 0x51ae) &= ~2; return;
             }
             g = data_0216010c;
-            if ((s8)g[0x50de] == -1) return;
+            sel = (s8)g[0x50de];
+            if (sel == -1) return;
             if (data_021626a6 & 0x80) {
                 if (g[0x614] == 1) return;
                 data_0216010c[0x50de] = (u8)func_020851bc((s8)g[0x50de], one, (s16)(g[0x614] - 1), 0, sound);
