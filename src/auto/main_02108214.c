@@ -3,6 +3,7 @@
 typedef struct { s32 x, y, z; } Vec_02108258;
 extern void func_02002274(void *, void *);
 static inline void setvec_02108258(Vec_02108258 *v, Vec_02108258 *w, s32 z, s32 x) { v->x=x; v->z=z; func_02002274(v,w); }
+static inline void setvecp_02108258(Vec_02108258 *v, Vec_02108258 *w, const s32 *px, const s32 *pz) { v->x=*px; v->z=*pz; func_02002274(v,w); }
 extern char data_021559b0[], data_021559b8[];
 extern u8 data_02161198[], data_021612c8[], data_02161230[];
 extern u32 data_02162834[];
@@ -69,21 +70,13 @@ s32 func_02108240(void) {
     return func_02108258(data_02155984);
 }
 
-#pragma push
-#pragma optimization_level 4
+#pragma scheduling on
 s32 func_02108258(u32 arg0){
-    u8 *p = (u8 *)arg0;
-    u32 *q = (u32 *)(p+0x54);
-    u32 z, x;
-    func_02002128(p+0x20, p+0x14, p+0x48);
-    func_02002274(p+0x48, p+0x48);
-    x = *(volatile u32 *)(p+0x48);
-    z = *(volatile u32 *)(p+0x50);
-    q[0] = x;
-    q[2] = z;
-    func_02002274(q, q);
+ u8 *p=(u8 *)arg0;
+ func_02002128(p+0x20,p+0x14,p+0x48);
+ func_02002274(p+0x48,p+0x48);
+ setvec_02108258((Vec_02108258 *)(p+0x54), (Vec_02108258 *)(p+0x54), *(volatile s32 *)(p+0x50), *(volatile s32 *)(p+0x48));
 }
-#pragma pop
 extern void func_0210c35c(void *, u32, u32, u32);
 extern void func_0210a76c(void *);
 extern void func_0210aa14(void *);
