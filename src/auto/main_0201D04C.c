@@ -12,7 +12,7 @@ double func_0201e034(double);
 int func_0201f294(double,double);
 extern const s32 data_0213ee08[4];
 extern const double data_0213ee18[8];
-#pragma opt_lifetimes off
+#pragma opt_propagation off
 int func_0201d04c(double *x, double *y, int e0, int nx, int prec, const int *ipio2)
 {
     int jz, jx, jv, jp, jk, carry, n, iq[20], i, j, k, m, q0, ih;
