@@ -71,7 +71,8 @@ void func_020619c8(s32 arg0) {
 
 void func_02061540(void *);
 #pragma push
-#pragma scheduling off
+#pragma opt_common_subs off
+#pragma opt_loop_invariants off
 void func_02061a20(void) {
  u8 *p=(*(u8 * *)(data_02160a6c + 0xb8)), *next, *s, *q, *v, *n;
  s32 active;
