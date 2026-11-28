@@ -36,7 +36,7 @@ typedef struct UnkStruct_0215d128 {
 } UnkStruct_0215d128;
 
 extern u16 data_0215d124;
-extern u16 data_0215d128;
+extern UnkStruct_0215d128 data_0215d128;
 extern u16 data_0215d138;
 extern void func_020077f8(s32);
 extern void func_0200789c(void);
@@ -55,21 +55,22 @@ extern u32 data_0215d084[3];
 extern void func_020076fc(s32);
 extern void func_0200777c(void);
 
-extern u16 data_0215d128;
+extern UnkStruct_0215d128 data_0215d128;
 
 #pragma opt_dead_code off
 
+#pragma push
+#pragma optimization_level 3
 void func_0200789c(void) {
-    UnkStruct_0215d128 *s = (UnkStruct_0215d128 *)&data_0215d128;
     void (*cb)(void);
-    s->unk08++;
-    if (s->unk04 != 0) {
+    ((UnkStruct_0215d128 *)&data_0215d128)->unk08++;
+    if (((UnkStruct_0215d128 *)&data_0215d128)->unk04 != 0) {
         *(volatile u16 *)0x04000102 = 0;
         *(volatile u16 *)0x04000100 = 0;
         *(volatile u16 *)0x04000102 = 0xc1;
-        s->unk04 = 0;
+        ((UnkStruct_0215d128 *)&data_0215d128)->unk04 = 0;
         cb = func_0200789c;
     }
     func_02005944(0, cb, 0);
 }
-#pragma opt_dead_code reset
+#pragma pop
