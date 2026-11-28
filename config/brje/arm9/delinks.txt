@@ -192,7 +192,10 @@ src/auto/main_0201C654.c:
     .text start:0x0201c654 end:0x0201d04c
 
 src/auto/main_0201D04C.c:
-    .text start:0x0201d04c end:0x0201e034
+    .text start:0x0201d04c end:0x0201dbfc
+
+src/auto/main_0201DBFC.c:
+    .text start:0x0201dbfc end:0x0201e034
 
 src/auto/main_0201E034.c:
     .text start:0x0201e034 end:0x0201edb0
