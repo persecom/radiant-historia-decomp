@@ -2,7 +2,7 @@
 #include "common.h"
 
 #pragma push
-#pragma optimization_level 3
+#pragma optimization_level 4
 s32 func_021011a8(void)
 {
     typedef struct { s32 x, y, z; } Vec11a8;
@@ -53,7 +53,7 @@ s32 func_021011a8(void)
     extern s32 func_0210ce5c(void);
     extern s32 func_0210ce6c(void);
     extern void func_0210cef8(void);
-    extern void *func_02046f90(u16, u16);
+    extern void *func_02046f90(s32, s32);
     extern void *func_020e9fe8(void *, u16);
     extern s32 func_020ef4c8(void *);
     extern void func_02052240(u8 *);
@@ -472,7 +472,9 @@ s32 func_021011a8(void)
             }
             (*(s32 *)(obj + 0x58)) = 0x1000;
             id = (*(u16 *)(obj + 0x8e));
-            if (((u32)id > 1000U && (u32)id < 5000U) || (id != 0 && (u32)id < 700U)) {
+            if ((u32)id > 1000U && (u32)id < 5000U) {
+                func_020477dc(obj, two, zero);
+            } else if (id != zero && (u32)id < 700U) {
                 func_020477dc(obj, two, zero);
             } else {
                 func_020477dc(obj, zero, zero);
@@ -511,7 +513,9 @@ s32 func_021011a8(void)
         (*(s32 *)(obj + 0x58)) = 0x1000;
         (*(s32 *)(obj + 0x78)) = 3;
         id = (*(u16 *)(obj + 0x8e));
-        if (((u32)id > 1000U && (u32)id < 5000U) || (id != 0 && (u32)id < 700U)) {
+        if ((u32)id > 1000U && (u32)id < 5000U) {
+            func_020477dc(obj, two, zero);
+        } else if (id != zero && (u32)id < 700U) {
             func_020477dc(obj, two, zero);
         } else {
             func_020477dc(obj, zero, zero);
@@ -589,8 +593,8 @@ s32 func_021011a8(void)
         if ((*(u8 **)(file + 0)) == NULL) return zero;
         id = (u16)func_0210ce5c();
         instance = (u16)func_0210ce5c();
-        if (func_0204785c((u16)id, (u16)instance) != NULL) goto already_exists_final;
-        obj = func_02046f90((u16)id, (u16)instance);
+        if (func_0204785c(id, instance) != NULL) goto already_exists_final;
+        obj = func_02046f90(id, instance);
         (*(u32 *)(obj + 0x84)) = (*(u32 *)(obj + 0x80));
         if (id != 2000) {
             secondary = func_020e9fe8((void *)6001, (u16)(instance + 3001));
@@ -611,7 +615,9 @@ s32 func_021011a8(void)
         (*(s32 *)(obj + 0x58)) = 0x1000;
         (*(s32 *)(obj + 0x78)) = 3;
         id = (*(u16 *)(obj + 0x8e));
-        if (((u32)id > 1000U && (u32)id < 5000U) || (id != 0 && (u32)id < 700U)) {
+        if ((u32)id > 1000U && (u32)id < 5000U) {
+            func_020477dc(obj, two, zero);
+        } else if (id != zero && (u32)id < 700U) {
             func_020477dc(obj, two, zero);
         } else {
             func_020477dc(obj, zero, zero);
@@ -805,7 +811,9 @@ s32 func_021011a8(void)
 
         (*(s32 *)(obj + 0x58)) = 0x1000;
         id = (*(u16 *)(obj + 0x8e));
-        if (((u32)id > 1000U && (u32)id < 5000U) || (id != 0 && (u32)id < 700U)) {
+        if ((u32)id > 1000U && (u32)id < 5000U) {
+            func_020477dc(obj, two, zero);
+        } else if (id != zero && (u32)id < 700U) {
             func_020477dc(obj, two, zero);
         } else {
             func_020477dc(obj, zero, zero);
