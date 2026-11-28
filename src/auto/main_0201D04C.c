@@ -14,7 +14,7 @@ extern const s32 data_0213ee08[4];
 extern const double data_0213ee18[8];
 int func_0201d04c(double *x, double *y, int e0, int nx, int prec, const int *ipio2)
 {
-    int jz, jx, jv, jp, jk, carry, n, iq[20], i, j, k, m, q0, ih;
+    int jz, jx, jv, jp, jk, carry, n, iq[20], i, j, k, m, q0; unsigned int ih;
     double z, fw, f[20], fq[20], q[20];
     jk = data_0213ee08[prec]; jp = jk;
     jx = nx - 1; jv = (e0 - 3) / 24; if (jv < 0) jv = 0;
