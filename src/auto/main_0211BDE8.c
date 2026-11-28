@@ -17,7 +17,7 @@ typedef struct List_0211c424 { u16 count; u16 pad; Unk_0211c424 *entries; } List
 typedef struct Callbacks_0211c424 { u8 pad[0x20]; void (*before)(void *, void *, u16); void (*after)(void *, void *, u16); } Callbacks_0211c424;
 
 extern void func_02008df0(s32, void *, s32);
-extern u8 *data_021701f8;
+ extern u8 *__restrict data_021701f8;
 s32 func_0211c5d4(u8 *);
 static inline u16 FlipX_0211c1f8(u32 *p, s32 shape) {
     u16 x;
@@ -62,34 +62,36 @@ Mat22_0211bd baseMat,flipMat;
 Vec2_0211bd delta;
 u8 *state=data_021701f8;
 const s32 *base=*(s32 **)(state+0x2c);
+u8 *input=arg0;
 u16 i;
 u8 *cache;u32 flip;
 u32 tile;
 u32 idx;
 u32 fx,fy;
 s32 affine;
+List_0211c424 *list=arg1;
 if(!base)base=data_02144ed0;
-{s32 x=*(s32 *)arg0; s32 y; s32 by;
-delta.x=base[4]; y=*(s32 *)((u8 *)arg0+4); by=base[5];delta.x-=x;delta.y=by-y;}
+{s32 x=*(s32 *)input; s32 y; s32 by;
+delta.x=base[4]; y=*(s32 *)(input+4); by=base[5];delta.x-=x;delta.y=by-y;}
 {u8 *ctx=*(u8 *volatile *)&data_021701f8;
 tile=*(u32 *)(ctx+0x10);
 if(*(u32 *)(ctx+0x24)==0 && *(u32 *)(ctx+0x28)!=0)affine=1;else affine=0;}
-for(i=0;((List_0211c424 *)arg1)->count>i;i++){
+for(i=0;i<list->count;i++){
 Unk_0211c424 *entry;
 void (*cb)(void *,void *,u16);
 *(s32 *)(data_021701f8+0x30)=1;
-cb=((Callbacks_0211c424 *)arg0)->before;
-entry=((List_0211c424 *)arg1)->entries+i;
+cb=((Callbacks_0211c424 *)input)->before;
+entry=list->entries+i;
 *(u16 *)(state+0x38)=entry->x;
 *(u16 *)(state+0x3a)=entry->y;
 *(u16 *)(state+0x3c)=entry->z;
-if(cb)cb(data_021701f8,arg1,i);
+if(cb)cb(data_021701f8,list,i);
 if(!*(s32 *)(data_021701f8+0x30))continue;
 ((Tile_0211bd *)(state+0x3c))->tile+=tile;
 if(affine){
 flip=(((Obj_0211c1f8 *)(state+0x38))->flipy<<1) | ((Obj_0211c1f8 *)(state+0x38))->flipx;
 cache=*(u8 **)(data_021701f8+0x28);
-idx=*(u16 *)(cache+flip*4+*(s32 *)((u8 *)arg0+0x14)*2+14);
+idx=*(u16 *)(cache+flip*4+*(s32 *)(input+0x14)*2+14);
 if(idx==0xffff){
 if(!flip)idx=((u32 (*)(void *))*(void **)(data_021701f8+0x20))(cache);
 else{
@@ -98,7 +100,7 @@ if(flip&1){flipMat.a=-flipMat.a;flipMat.b=-flipMat.b;}
 if(flip&2){flipMat.c=-flipMat.c;flipMat.d=-flipMat.d;}
 idx=((u32 (*)(void *))*(void **)(data_021701f8+0x20))(&flipMat);
 }
-*(u16 *)((u32)cache+flip*4+*(s32 *)((u8 *)arg0+0x14)*2+14)=idx;
+*(u16 *)((u32)cache+flip*4+*(s32 *)(input+0x14)*2+14)=idx;
 }
 {baseMat.a=base[0];baseMat.b=base[1];baseMat.c=base[2];baseMat.d=base[3];
 func_0211bb3c(&baseMat,state+0x38,&delta);}
@@ -125,10 +127,10 @@ u32 height=data_02144d6c[(shape&0xc000)>>14][(shape&0xc0000000)>>30];
 ((Obj_0211c1f8 *)(state+0x38))->y+=(delta.y>>12);
 }
 if(((s32 (*)(void *,u32,s32))*(void **)(data_021701f8+0x1c))(state+0x38,idx,0)!=1)return;
-cb=((Callbacks_0211c424 *)arg0)->after;
-if(cb)cb(data_021701f8,arg1,i);
-  }
-  }
+cb=((Callbacks_0211c424 *)input)->after;
+if(cb)cb(data_021701f8,list,i);
+}
+}
   void func_0211c1f8(void *arg) {
     s32 shape;
     s16 x;
