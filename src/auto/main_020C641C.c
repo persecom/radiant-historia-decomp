@@ -500,7 +500,8 @@ void func_020c6e2c(void *arg0, void *arg1) {
     func_020c6e40(arg0, arg1, 0, 0);
 }
 
-#pragma optimization_level 4
+#pragma opt_lifetimes off
+extern u32 data_02160218[2];
 s32 func_020c6e40(void *arg0, u8 *__restrict arg1, s32 arg2, s32 arg3) {
     if (func_020c73c0() == 0) {
         return 2;
@@ -516,10 +517,10 @@ s32 func_020c6e40(void *arg0, u8 *__restrict arg1, s32 arg2, s32 arg3) {
     data_02160220[7] = arg1[0x13];
     data_02160220[8] = *(s16 *)(arg1 + 0xe);
     data_02160220[9] = *(s16 *)(arg1 + 0x10);
-    func_021098ac(data_02160220);
+    func_021098ac((void *)(data_02160218 + 2));
     return 0;
 }
-#pragma optimization_level 3
+#pragma opt_lifetimes on
 void func_020c6ef4(u8 *arg0) {
     func_020a3bbc(*(u16 *)(arg0 + 0x30));
 }
