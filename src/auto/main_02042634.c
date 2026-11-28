@@ -414,3 +414,4 @@ void func_02042634(void) {
         ((void (*)(void *))func_021099f8)(&fade);
     }
 }
+#pragma pop
