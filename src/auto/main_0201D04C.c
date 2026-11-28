@@ -32,7 +32,6 @@ recompute:
     z = func_02019c20(z, q0);
     z -= 8.0 * func_0201e034(z * 0.125);
     n = (int)z; z -= (double)n;
-    ih = 0;
     if (q0 > 0) {
         i = (iq[jz - 1] >> (24 - q0)); n += i; iq[jz - 1] -= i << (24 - q0); ih = iq[jz - 1] >> (23 - q0);
     } else if (q0 == 0) ih = iq[jz - 1] >> 23;
