@@ -12,7 +12,7 @@ extern void func_02052904(s32);
 extern void func_0207c124(void);
 extern void func_0203d970(void *);
 extern void func_0203df40(void *);
-static inline u32 random_4487c(u16 max) {
+static inline u16 random_4487c(u16 max) {
  u32 seed=data_0216263c[1]*data_0216263c[0]+data_0216263c[2];
  u32 value;
  data_0216263c[0]=seed;
@@ -119,7 +119,7 @@ void func_0204487c(u8 *obj) {
  if((*(u8 **)(obj+0xb0))[13]!=0) {
  s32 n=0;
  if((*(u8 **)(obj+0xb0))[13])
- n=(s32)random_4487c((*(u8 **)(obj+0xb0))[13]*2)-(*(u8 **)(obj+0xb0))[13];
+ n=(s32)(u16)random_4487c((*(u8 **)(obj+0xb0))[13]*2)-(*(u8 **)(obj+0xb0))[13];
  *(u16 *)(data_02160204+0x6a)=*(u16 *)(*(u8 **)(obj+0xb0)+8)+abs_4487c(n);
  }
  *(u16 *)(data_021600a8[1]+0x88)=*(u16 *)(obj+0x90);
