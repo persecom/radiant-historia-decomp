@@ -73,7 +73,8 @@ void func_0211a178(s32 x, s32 y, s32 z) {
 }
 #pragma pop
 s32 func_02001fc0(s32);
-#pragma optimization_level 4
+#pragma push
+#pragma opt_common_subs off
 void func_0211a26c(s32 x, s32 y)
 {
   Mtx23 m;
@@ -115,11 +116,8 @@ void func_0211a26c(s32 x, s32 y)
   {
     case 1:
       break;
-
     case 0:
-
     case 2:
-
     case 3:
     {
       u16 n = ((u16 *) data_0216f234)[1];
@@ -128,9 +126,7 @@ void func_0211a26c(s32 x, s32 y)
     }
       entry[2] = 1;
       break;
-
   }
-
 }
 void func_0211a3ac(s32 sine, s32 cosine)
 {
