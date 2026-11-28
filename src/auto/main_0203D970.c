@@ -79,6 +79,8 @@ extern u32 _dflt(s32);
 extern void func_02020058(void);
 extern void func_0201ff80(void);
 
+#pragma push
+#pragma scheduling off
 void func_0203d970(Vec_0203d970 *pos, s32 unused, s32 index)
 {
   s32 x = pos->x / 65536;
@@ -237,25 +239,24 @@ void func_0203d970(Vec_0203d970 *pos, s32 unused, s32 index)
     *((s32 *) (data_02160204 + 0x80)) = 0;
   }
 }
-
-#pragma optimization_level 3
-#pragma opt_dead_assignments on
+#pragma pop
 void func_0203df40(Vec_0203d970 *arg) {
+    s32 h, w;
     State_0203df40 *state;
-    u8 *map = data_02160aec;
+    s32 flags;
+    u16 *tile;
+    u8 *map;
     u16 *prev;
     u16 marker;
-    u16 *tile;
-    s32 h, w;
     u16 n;
     u16 i;
     u16 j;
     s32 f0, f1, f2, f3;
     s32 d, tmp, delta;
-    s32 flags;
     u16 v, tileId;
     Vec_0203e5a8 vec;
 
+    map = data_02160aec;
     if (map == NULL) return;
     tile = (u16 *)(map + 0x30bc8 + 10 * ((arg->z / 65536) * (s16)*(u16 *)(map + 0x58d36) + arg->x / 65536));
     state = (State_0203df40 *)data_02160098[1];
