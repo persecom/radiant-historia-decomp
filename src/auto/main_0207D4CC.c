@@ -33,11 +33,11 @@ void func_0207d4cc(void)
   u16 i = 0;
   u8 *state = *((u8 **) (data_0216010c + 0x44));
   u8 *saved = data_0216010c;
-  u8 *actor;
   s32 handled = 0;
+  u8 *actor;
+  u8 *actor7;
   volatile u8 limit = 6;
   s16 delta;
-  u8 *actor7;
   volatile u8 old1;
   volatile u8 old4;
   volatile u16 oldCount;
@@ -798,4 +798,3 @@ void func_0207d4cc(void)
   }
 
 }
-#pragma optimization_level 4
