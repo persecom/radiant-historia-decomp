@@ -2,7 +2,7 @@
 #include "common.h"
 
 #pragma push
-#pragma optimization_level 3
+#pragma optimization_level 4
 s32 func_020fe83c(void)
 {
   u8 **new_var2;
@@ -316,8 +316,7 @@ s32 func_020fe83c(void)
       if (obj != NULL)
       {
         *((VecFe83 *) (obj + 0x24)) = *((VecFe83 *) (context + 0x1c));
-        *((u32 *) (obj + 0xac)) |= 0x300000;
-        *((u32 *) (obj + 0xac)) |= 0x4;
+        *((u32 *) (obj + 0xac)) |= 0x300004;
         *((u32 *) (context + 0x38)) |= 8;
         *((u16 *) (context + 0x3c)) = id;
         if (mode == one)
