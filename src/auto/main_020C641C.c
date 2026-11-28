@@ -137,7 +137,7 @@ extern void func_020c738c(void *, s32, s32);
 extern s32 func_020c73c0();
 extern void func_021098ac(void *);
 extern void func_020a3bbc(u16);
-extern volatile s16 data_02160220[10];
+extern s16 data_02160220[10];
 extern s16 data_02162908[4];
 extern u16 data_021628f8;
 extern u16 data_021626aa;
@@ -516,7 +516,7 @@ s32 func_020c6e40(void *arg0, u8 *__restrict arg1, s32 arg2, s32 arg3) {
     data_02160220[7] = arg1[0x13];
     data_02160220[8] = *(s16 *)(arg1 + 0xe);
     data_02160220[9] = *(s16 *)(arg1 + 0x10);
-    func_021098ac((u8 *)data_02160220);
+    func_021098ac((s16 *)data_02160220);
     return 0;
 }
 void func_020c6ef4(u8 *arg0) {
