@@ -71,20 +71,6 @@ static inline void MI_CpuFill32(void *dest, u32 data, u32 size) {
     func_02008e68((s32)data, dest, (s32)size);
 }
 
-static inline void clear_02119c80(u8 *p) {
-    *(u32 *)(p + 0x70) = 0;
-    *(u32 *)(p + 0x74) = 0;
-    *(u32 *)(p + 0x78) = 0;
-    *(u32 *)(p + 0x7c) = 0;
-    *(u32 *)(p + 0x80) = 0;
-    *(u32 *)(p + 0x84) = 0;
-    *(u16 *)(p + 0x88) = 0;
-    *(u16 *)(p + 0x8a) = 0;
-    *(u32 *)(p + 0x8c) = 0;
-    *(u32 *)(p + 0x90) = 0;
-    *(u16 *)(p + 0x94) = 0;
-}
-
 extern void func_0211c850(u32);
 extern void func_0211c79c(u32);
 
@@ -453,7 +439,7 @@ void func_02119b34(u32 arg0) {
 }
 
 #pragma push
-#pragma opt_peephole off
+#pragma optimization_level 4
 void func_02119c80(u8 *arg0) {
     s32 i;
     func_0211c4ec(arg0);
