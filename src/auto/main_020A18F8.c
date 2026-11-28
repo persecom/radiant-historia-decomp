@@ -34,7 +34,7 @@ extern void func_0209ebec(u32, u32, u32, u32, u32);
 extern void func_0210eb98(const u8 *, s32);
 extern u8 *func_020f57e8(void);
 #pragma push
-#pragma optimization_level 3
+#pragma optimization_level 4
 void func_020a18f8(void)
 {
   u8 *p = data_021600b0;
@@ -50,12 +50,10 @@ void func_020a18f8(void)
         *((u16 *) (p + 0x1a8)) = zero;
       }
       {
-        s32 t = *((s32 *) (p + 0xd0)) + 1;
-        *((s32 *) (p + 0xd0)) = t % 10;
-      }
-      {
-        s32 t = *((s32 *) (p + 0xd4)) + 1;
-        *((s32 *) (p + 0xd4)) = t % 10;
+        s32 v = (*((s32 *) (p + 0xd0))) + 1;
+        *((s32 *) (p + 0xd0)) = v % 10;
+        v = (*((s32 *) (p + 0xd4))) + 1;
+        *((s32 *) (p + 0xd4)) = v % 10;
       }
       return;
     }
