@@ -892,7 +892,10 @@ src/auto/main_020C83F4.c:
     .text start:0x020c83f4 end:0x020c888c
 
 src/auto/main_020C888C.c:
-    .text start:0x020c888c end:0x020c93f4
+    .text start:0x020c888c end:0x020c8948
+
+src/auto/main_020C8948.c:
+    .text start:0x020c8948 end:0x020c93f4
 
 src/auto/main_020C93F4.c:
     .text start:0x020c93f4 end:0x020ca10c
