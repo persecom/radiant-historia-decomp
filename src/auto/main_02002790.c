@@ -63,6 +63,8 @@ void func_02002858(volatile u16 *reg, s32 brightness) {
 extern void func_02001d9c(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 *arg7);
 extern void func_02002bbc();
 extern void func_02002e58(void);
+#pragma optimization_level 4
+typedef struct Mtx2x2_02002880 { s32 a, b, c, d; } Mtx2x2_02002880;
 void func_02002880(u32 addr, const s32 *mtx, s32 centerX, s32 centerY, s32 x1, s32 y1)
 {
   s32 x2;
@@ -77,7 +79,7 @@ void func_02002880(u32 addr, const s32 *mtx, s32 centerX, s32 centerY, s32 x1, s
   *((volatile u32 *) (addr + 8)) = (u32) (x2 >> 4);
   *((volatile u32 *) (addr + 12)) = (u32) (y2 >> 4);
 }
-
+#pragma optimization_level reset
 void func_02002920(u32 *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
     *arg0 = (arg1 | 0x40) | (arg2 << 8) | ((arg3 | (arg4 << 8)) << 16);
 }
