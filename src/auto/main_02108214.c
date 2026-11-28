@@ -1,6 +1,7 @@
 /* 38 functions from 0x021078D0 to 0x021088CC (main), found by ds-decomp. */
 #include "common.h"
 typedef struct { s32 x, y, z; } Vec_02108258;
+typedef struct { u32 a, b; } Pair_02108258;
 extern void func_02002274(void *, void *);
 static inline void setvec_02108258(Vec_02108258 *v, Vec_02108258 *w, s32 z, s32 x) { v->x=x; v->z=z; func_02002274(v,w); }
 extern char data_021559b0[], data_021559b8[];
@@ -69,20 +70,10 @@ s32 func_02108240(void) {
     return func_02108258(data_02155984);
 }
 
-#pragma opt_propagation off
-s32 func_02108258(u32 arg0)
-{
-  s32 *v = (s32 *)arg0;
-  s32 x, z;
-  func_02002128(&v[8], &v[5], &v[18]);
-  func_02002274(&v[18], &v[18]);
-  x = *(volatile s32 *)&v[18];
-  z = *(volatile s32 *)&v[20];
-  v[21] = x;
-  v[23] = z;
-  func_02002274(&v[21], &v[21]);
-}
-#pragma opt_propagation on
+#pragma push
+#pragma optimization_level 4
+s32 func_02108258(u32 arg0){u8 *p=(u8 *)arg0;u32 x,z;func_02002128(p+0x20,p+0x14,p+0x48);func_02002274(p+0x48,p+0x48);x=*(volatile u32 *)(p+0x48);z=*(volatile u32 *)(p+0x50);*(u32 *)(p+0x54)=x;*(u32 *)(p+0x5c)=z;func_02002274(p+0x54,p+0x54);}
+#pragma pop
 extern void func_0210c35c(void *, u32, u32, u32);
 extern void func_0210a76c(void *);
 extern void func_0210aa14(void *);
