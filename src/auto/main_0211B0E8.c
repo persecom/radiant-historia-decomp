@@ -52,6 +52,15 @@ static inline s32 tile_offset(s32 x, s32 y, s32 width, s32 height) {
     s32 bh = by == height / 32 ? height % 32 : 32;
     return rx + (by * (width * 32) + bx * (bh * 32) + bw * ry);
 }
+static inline s32 tile_offset_hw(s32 x, s32 y, s32 height, s32 width) {
+    s32 by = y / 32;
+    s32 ry = y % 32;
+    s32 bx = x / 32;
+    s32 rx = x % 32;
+    s32 bh = by == height / 32 ? height % 32 : 32;
+    s32 bw = bx == width / 32 ? width % 32 : 32;
+    return rx + (by * (width * 32) + bx * (bh * 32) + bw * ry);
+}
 extern void func_02006dc4(void *, u32);
 extern u32 data_02145ba4;
 extern void func_02008690(u32, void *, void *, u32, u32);
