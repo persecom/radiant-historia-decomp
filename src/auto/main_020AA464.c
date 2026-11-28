@@ -256,6 +256,8 @@ void func_020aa894(void *arg0) {
     }
 }
 
+#pragma push
+#pragma optimization_level 4
 void func_020aa8e8(void)
 {
   u8 *p = data_021600e4;
@@ -266,9 +268,11 @@ void func_020aa8e8(void)
   new_var3 = 8;
   while (node != NULL)
   {
+    s32 a = *(new_var = (s32 *) (node + 4));
+    unsigned int b = *((s32 *) (node + new_var3));
     s32 scale = *((s32 *) (p + 0x70));
-    s32 a = (*(new_var = (s32 *) (node + 4))) * scale;
-    unsigned int b = (*((s32 *) (node + new_var3))) * scale;
+    a = a * scale;
+    b = b * scale;
     a = a - 0x20;
     b = b + 0xc;
     new_var2 = 0x10;
@@ -276,9 +280,8 @@ void func_020aa8e8(void)
     *((u16 *) (node + 0x12)) = (*((s32 *) (p + 0x48))) + b;
     node = *((u8 **) (node + 0x18));
   }
-
 }
-
+#pragma pop
 void func_020aa94c(void) {
     u8 *p = data_021600e4;
     Unk20 buf = data_0214386c;
