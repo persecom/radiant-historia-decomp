@@ -14,13 +14,6 @@ extern s32 func_02135920();
 extern s32 func_02135960(u8 *, s32, s32);
 extern void func_02135984(u8 *, s32, s32);
 extern u32 data_02175ab8[104];
-
-typedef struct {
-    u8 pad[0x26];
-    u16 field_26;
-    u16 field_28;
-    u8 pad2[0xa];
-} Unk_02175ab8Entry;
 extern void func_021147e8(void *, s32, s32);
 extern void func_0211470c(void *);
 extern void func_02135f0c(void *, u16 *, u16 *);
@@ -475,7 +468,6 @@ void func_02135d24(u16 arg0) {
     }
 }
 
-#pragma push
 #pragma opt_propagation off
 void func_02135d4c(s32 arg0, u16 arg1)
 {
@@ -501,7 +493,7 @@ void func_02135d4c(s32 arg0, u16 arg1)
   *((u16 *) (((u8 *) arg0) + 0x26)) = arg1;
   *((u16 *) (((u8 *) arg0) + 0x28)) = eight;
 }
-#pragma pop
+#pragma opt_propagation on
 s16 func_02135d94(u8 *arg0) {
     return *(s16 *)(arg0 + 0x26);
 }
