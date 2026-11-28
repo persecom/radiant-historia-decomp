@@ -3,7 +3,7 @@
 
 extern void func_020d9ea8(s32, s32);
 extern u8 *func_0205bad4(u8 *);
-#pragma optimization_level 2
+#pragma optimization_level 4
 void func_02036514(u8 *arg0)
 {
     typedef struct {
