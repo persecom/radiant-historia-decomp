@@ -72,6 +72,8 @@ extern void func_0200fca4(void (*)(void), u32);
 extern void func_020101f8(void *);
 
 extern void func_0200fb84(void);
+#pragma push
+#pragma opt_lifetimes off
 void func_020101f8(void *arg)
 {
   u8 *p = *((u8 **) data_0215f120);
@@ -228,7 +230,7 @@ void func_020101f8(void *arg)
   *((u32 *) ((*((u8 **) data_0215f120)) + 0x18)) = 0;
   set_zero_0210b10(*((ZeroTarget_0215f120 **) data_0215f120), 3);
 }
-
+#pragma pop
 void func_02010540(u32 **arg0) {
     func_0200ff10(arg0, 2, 1);
     (*arg0)[3] = 0;
@@ -377,6 +379,16 @@ extern u32 data_02145c1c;
 extern u32 data_0215f820[128];
 extern void func_02010738(u32);
 extern void func_02009008(const void *, void *, u32);
+static inline void dma_read(u32 *dst, volatile u32 *ctrl, volatile u32 *data) {
+    u32 i = 0, c;
+    do {
+        c = *ctrl;
+        if (c & 0x800000) {
+            u32 word = *data;
+            if (i < 0x80) { dst[i] = word; i++; }
+        }
+    } while (c & 0x80000000);
+}
 #pragma optimization_level 2
 #pragma opt_propagation off
 u32 func_020108d8(u32 arg0, void *arg1, u32 arg2, u32 arg3) {
