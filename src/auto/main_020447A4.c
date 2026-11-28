@@ -14,10 +14,10 @@ extern void func_0203d970(void *);
 extern void func_0203df40(void *);
 static inline u16 random_4487c(u16 max) {
  u32 seed=data_0216263c[1]*data_0216263c[0]+data_0216263c[2];
- u16 value;
+ u32 value;
  data_0216263c[0]=seed;
- value=(u16)(seed>>16);
- if(max) value=(u16)((value*max)>>16);
+ value=seed>>16;
+ if(max) value=(value*max)>>16;
  return value;
 }
 extern s32 data_02162870[2], data_02162868[2], data_02162814[2], data_02162884[2];
