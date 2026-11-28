@@ -9,7 +9,9 @@ u64 func_0201843c(s32,s32,void *,void *,s32 *,s32 *,s32 *);
 f64 func_02016fc4(s32,void *,void *,s32 *,s32 *);
 s32 func_0201375c(void *,const void *,u32);
 static inline s32 scan_byte_space_02016018(s32 c) { return (c<0 || c>=128) ? 0 : data_0213eb14[c]&0x100; }
-static inline s32 scan_space_02016018(s32 c) { s32 outside=1; if(c>=0 && c<128) outside=0; return outside ? 0 : data_0213eb14[c]&0x100; }
+ static inline s32 scan_space_02016018(s32 c) { s32 outside=1; if(c>=0 && c<128) outside=0; return outside ? 0 : data_0213eb14[c]&0x100; }
+ static inline u32 word_has_zero_02016dc0(u32 w) { return (w + 0xfefefeffu) & ~w & 0x80808080u; }
+
 
 
 extern s32 func_02016cfc(s32, const char *, char *);
