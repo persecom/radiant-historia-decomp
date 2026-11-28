@@ -1,7 +1,9 @@
 /* 1 function from 0x0207D4CC to 0x0208038C (main), found by ds-decomp. */
 #include "common.h"
 
+#pragma push
 #pragma optimization_level 0
+#pragma opt_lifetimes off
 void func_0207d4cc(void)
 {
   extern u8 *data_0216010c;
