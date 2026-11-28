@@ -86,6 +86,7 @@ sy=192-sy;
 *outX=sx;*outY=sy;
 }
 
+#pragma optimization_level 4
 void func_02067de0(u8 *arg0)
 {
   int new_var;
@@ -93,8 +94,8 @@ void func_02067de0(u8 *arg0)
   u16 i;
   u16 state;
   s32 posY = *((s32 *) (arg0 + 0x4));
+  state = *(u16 *)(arg0 + 0x34);
   *((s32 *) (arg0 + 0x4)) = posY + 0x18000;
-  state=*(u16 *)(arg0+0x34);
   switch (state)
   {
     case 0:
@@ -127,9 +128,9 @@ void func_02067de0(u8 *arg0)
       const u8 *src;
       u32 rng;
       u16 random;
-      src = data_0213fd14;
-      dst = (u8 *) tables.directions.values;
       count = 4;
+      dst = (u8 *) tables.directions.values;
+      src = data_0213fd14;
       do
       {
         u8 y;
