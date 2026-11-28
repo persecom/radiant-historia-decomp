@@ -161,8 +161,6 @@ if(cb)cb(data_021701f8,list,i);
     }
 }
 
-#pragma push
-#pragma optimization_level 4
 #pragma opt_lifetimes off
 void func_0211c424(void *arg0, void *arg1) {
  State_0211c424 *p=(State_0211c424 *)data_021701f8;
@@ -180,7 +178,7 @@ void func_0211c424(void *arg0, void *arg1) {
   if(callback) callback(data_021701f8,arg1,i);
  }
 }
-#pragma pop
+#pragma opt_lifetimes on
 void func_0211c4ec(u8 *arg0) {
     func_02008df0(0, arg0, 0x70);
     *(s32 *)(arg0 + 0x0) = 0;
