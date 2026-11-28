@@ -37,11 +37,9 @@ void func_0203447c(u8 *actor)
     extern u32 data_0216263c[];
     extern s32 data_02170248[];
     extern s32 data_02170204[];
-    register u8 *target asm("r5");
-    register State *state asm("r6");
     u8 *ctx = *(u8 **)(actor + 0x128);
-    target = *(u8 **)ctx;
-    state = *(State **)(ctx + 0x8c);
+    u8 *target = *(u8 **)ctx;
+    State *state = *(State **)(ctx + 0x8c);
     s32 zero = 0;
     s32 next = 0;
     s32 one = 1;
