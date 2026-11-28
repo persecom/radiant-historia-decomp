@@ -101,7 +101,8 @@ void func_021232b4(u8 *arg0) {
     }
 }
 
-#pragma optimization_level 3
+#pragma push
+#pragma optimization_level 4
 void func_02123370(u32 *out, const u32 *in, const u8 *p, u32 flags)
 {
   u8 bits = p[3];
@@ -150,7 +151,6 @@ void func_02123370(u32 *out, const u32 *in, const u8 *p, u32 flags)
   }
   out[0] |= 0x10;
 }
-#pragma optimization_level 4
 void func_021234b8(s32 *out,u8 *p) {
 s32 w=*(u16 *)(p+0x2c)<<12,h=*(u16 *)(p+0x2e)<<12;
 s32 s,c,sx,sy,ss,cx,ys,cy;
@@ -173,35 +173,30 @@ out[13]=h2*(s32)(((s64)sy2**(s32 *)(p+0x28))>>8)+((h2*(a-sy2+0x2000))<<3);
 out[4]=(ss*func_02001ff4())>>12;
 }
 
-#pragma opt_level 3
+#pragma scheduling off
 void func_021235c0(s32 *arg0, u8 *arg1) {
-    s32 w = *(u16 *)(arg1 + 0x2c) << 12;
-    s32 h = *(u16 *)(arg1 + 0x2e) << 12;
-    s32 val;
-    func_02002058(h, w);
-    val = *(s16 *)(arg1 + 0x22);
-    arg0[0] = val;
-    arg0[5] = val;
-    arg0[1] = (-*(s16 *)(arg1 + 0x20) * func_02001ff4()) >> 12;
-    func_02002058(w, h);
-    {
-        s32 s1 = *(s16 *)(arg1 + 0x20), s2 = *(s16 *)(arg1 + 0x22);
-        s32 w2 = *(u16 *)(arg1 + 0x2c), f24 = *(s32 *)(arg1 + 0x24);
-        u32 sum = s1 + s2;
-        s32 diff = s1 - s2;
-        s32 neg = (s32)(0U - sum);
-        w = ((w2 * (neg + 0x1000)) << 3) - ((f24 * w2) << 4);
-        {
-            s32 h2 = *(u16 *)(arg1 + 0x2e), f28 = *(s32 *)(arg1 + 0x28);
-            s2 = h2 * (diff + 0x1000U);
-            h = (s2 << 3) + ((f28 * h2) << 4);
-            arg0[12] = w;
-            arg0[13] = h;
-        }
-    }
-    arg0[4] = (*(s16 *)(arg1 + 0x20) * func_02001ff4()) >> 12;
+s32 w=*(u16*)(arg1+0x2c)<<12;
+s32 h=*(u16*)(arg1+0x2e)<<12;
+s32 val;
+func_02002058(h,w);
+val=*(s16*)(arg1+0x22); arg0[0]=val; arg0[5]=val;
+arg0[1]=(-*(s16*)(arg1+0x20)*func_02001ff4())>>12;
+func_02002058(w,h);
+{
+s32 s1=*(s16*)(arg1+0x20), s2=*(s16*)(arg1+0x22);
+s32 w2=*(u16*)(arg1+0x2c), f24=*(s32*)(arg1+0x24);
+s32 sum=s1+s2, diff=s1-s2;
+s32 neg=(s32)(0U-(u32)sum);
+w=((w2*(neg+0x1000))<<3)-((f24*w2)<<4)+(sum-sum);
+{
+s32 h2=*(u16*)(arg1+0x2e), f28=*(s32*)(arg1+0x28);
+s2=h2*(diff+0x1000U);
+h=(s2<<3)+((f28*h2)<<4); arg0[12]=w; arg0[13]=h;
 }
-#pragma opt_propagation off
+}
+arg0[4]=(*(s16*)(arg1+0x20)*func_02001ff4())>>12;
+}
+#pragma optimization_level 2
 void func_02123684(s32 *__restrict arg0, u8 *__restrict arg1) {
     s32 scaleS = *(s32 *)(arg1 + 0x18);
     s32 scaleT = *(s32 *)(arg1 + 0x1c);
@@ -214,7 +209,7 @@ void func_02123684(s32 *__restrict arg0, u8 *__restrict arg1) {
     arg0[13] = ((h * (-(scaleT << 1) + 0x2000U)) << 3) + h * (s32)(((s64)scaleT * *(s32 *)(arg1 + 0x28)) >> 8);
     arg0[4] = 0;
 }
-#pragma opt_propagation reset
+#pragma optimization_level reset
 void func_021236f8(s32 *__restrict arg0, u8 *__restrict arg1) {
 arg0[0]=0x1000; arg0[5]=0x1000; arg0[1]=0;
 arg0[12]=(-(*(s32 *)(arg1+0x24) * *(u16 *)(arg1+0x2c)))<<4;
@@ -262,7 +257,7 @@ void func_02123824(s32 *arg0, u8 *arg1)
   func_02002058(w, h);
   {
     u16 w2 = *((u16 *) (arg1 + 0x2c));
-    s32 h2 = *((u16 *) (arg1 + 0x2e));
+    u16 h2 = *((u16 *) (arg1 + 0x2e));
     s32 s1 = *((s16 *) (arg1 + 0x20));
     s32 s2 = *((s16 *) (arg1 + 0x22));
     s32 sum = s1 + s2;
@@ -358,17 +353,17 @@ void func_02123a6c(u8 *arg0)
     else
     {
       s32 v[3];
-      s32 x;
       s32 y;
-      x = ((s64) (*((s32 *) (arg0 + 0x4c)))) * (*((s32 *) (arg0 + 0x10)));
+      s32 x;
+      y = (u64)(((s64) (*((s32 *) (arg0 + 0x50)))) * (*((s32 *) (arg0 + 0x14)))) >> 12;
+      x = (u64)(((s64) (*((s32 *) (arg0 + 0x4c)))) * (*((s32 *) (arg0 + 0x10))));
       x = x >> 12;
-      y = (((s64) (*((s32 *) (arg0 + 0x50)))) * (*((s32 *) (arg0 + 0x14)))) >> 12;
       {
         s32 az = *((s32 *) (arg0 + 0x54));
         s32 bz = *((s32 *) (arg0 + 0x18));
         v[0] = x;
         v[1] = y;
-        v[2] = (((s64) az) * bz) >> 12;
+        v[2] = (u64)(((s64) az) * bz) >> 12;
       }
       func_021205ec(0x1c, v, 3);
     }
@@ -384,8 +379,7 @@ void func_02123a6c(u8 *arg0)
       func_021205ec(0x1a, arg0 + 0x28, 9);
     }
   }
-  else
-    if (sendTrans)
+  else if (sendTrans)
   {
     func_021205ec(0x1c, arg0 + 0x4c, 3);
   }
@@ -399,6 +393,8 @@ void func_02123a6c(u8 *arg0)
   }
 }
 
+#pragma push
+#pragma opt_strength_reduction off
 void func_02123b90(u32 *out, s32 *in, u8 *p, u32 flags)
 {
   u32 dst = p[1];
@@ -451,7 +447,7 @@ void func_02123b90(u32 *out, s32 *in, u8 *p, u32 flags)
     func_02008e38(((u8 *) data_02171264) + (src * 24), out + 4, 24);
   }
 }
-
+#pragma pop
 void func_02123da4(const u8 *p)
 {
   u32 v[15];
@@ -539,6 +535,8 @@ out[13]=(s32)(((s64)ys*x+(s64)cy*y)>>8)+(h2<<15);
 out[4]=(-ss*func_02001ff4())>>12;
 }
 
+#pragma push
+#pragma opt_lifetimes off
 void func_02124058(s32 *arg0, u8 *arg1)
 {
   s32 w = (*((u16 *) (arg1 + 0x2c))) << 12;
@@ -565,10 +563,10 @@ void func_02124058(s32 *arg0, u8 *arg1)
   }
   arg0[4] = ((-(*((s16 *) (arg1 + 0x20)))) * func_02001ff4()) >> 12;
 }
-
+#pragma pop
 extern void func_02002058(s32, s32);
 extern s32 func_02001ff4(void);
-#pragma opt_lifetimes off
+#pragma optimization_level 4
 void func_02124130(s32 *__restrict arg0, u8 *__restrict arg1) {
     s32 a = *(s32 *)(arg1 + 0x18);
     s32 b = *(s32 *)(arg1 + 0x1c);
@@ -579,10 +577,10 @@ void func_02124130(s32 *__restrict arg0, u8 *__restrict arg1) {
     arg0[0] = a;
     arg0[5] = b;
     arg0[1] = 0;
-    h = (s32)(((s64)b * ((y * h) + ((-h) << 11))) >> 8) + (h << 15);
     w = (s32)(((s64)a * (((-w) << 11) - (x * w))) >> 8) + (w << 15);
+    h = (s32)(((s64)b * ((y * h) + ((-h) << 11))) >> 8) + (h << 15);
     arg0[12] = w;
     arg0[13] = h;
     arg0[4] = 0;
 }
-#pragma opt_lifetimes reset
+#pragma optimization_level reset
