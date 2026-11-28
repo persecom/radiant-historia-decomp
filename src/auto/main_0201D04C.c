@@ -30,6 +30,7 @@ recompute:
         z = q[j - 1] + fw;
     }
     z = func_02019c20(z, q0);
+    ih = 0;
     z -= 8.0 * func_0201e034(z * 0.125);
     n = (int)z; z -= (double)n;
     if (q0 > 0) {
