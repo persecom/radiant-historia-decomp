@@ -42,14 +42,16 @@ extern s32 func_020331b0(void *, s32);
 extern s32 unk_const_ffc;
 #pragma push
 #pragma opt_propagation off
+#pragma push
+#pragma optimization_level 4
 s32 func_0203aae4(u8 *arg0) {
     u8 *r7 = *(u8 **)(arg0 + 0x128);
     u8 *r8 = *(u8 **)(r7 + 0x8c);
     u8 *r5 = *(u8 **)(r7 + 0x0);
     s32 ret = 0;
-    Vec3 v1 = {0, 0, 0};
     struct { u8 a; u16 b; u8 c; u16 d; u8 e; } v3;
     Vec3 v2;
+    Vec3 v1 = {0, 0, 0};
     v3.a = 0;
     v3.b = 0;
     v3.c = 2;
