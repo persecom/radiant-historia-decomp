@@ -94,8 +94,8 @@ void func_02067de0(u8 *arg0)
   u16 i;
   u16 state;
   s32 posY = *((s32 *) (arg0 + 0x4));
-  state = *(u16 *)(arg0 + 0x34);
   *((s32 *) (arg0 + 0x4)) = posY + 0x18000;
+  state = *(u16 *)(arg0 + 0x34);
   switch (state)
   {
     case 0:
