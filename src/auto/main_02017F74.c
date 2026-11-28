@@ -190,23 +190,27 @@ s32 func_02018844(u8 *arg0, s32 arg1)
 
 #pragma push
 #pragma opt_lifetimes off
+void func_020188b0(UnkNum_02018844 *arg0, s32 arg1) __attribute__((noreturn));
+#pragma push
+#pragma opt_lifetimes off
 #pragma opt_dead_code off
 #pragma opt_peephole off
-void func_020188b0(UnkNum_02018844 *arg0, s32 arg1) {
+void func_020188b0(UnkNum_02018844 *arg0, s32 arg1) __attribute__((noreturn)) {
     u8 *data = arg0->digits;
     u8 *p = data + arg1 - 1;
-top:
-    if (*p < 9) {
-        *p = *p + 1;
-        return;
+    while (1) {
+        u8 digit = *p;
+        if (digit < 9) {
+            *p = digit + 1;
+            return;
+        }
+        if (p == data) {
+            *p = 1;
+            arg0->unk02++;
+            return;
+        }
+        *p-- = 0;
     }
-    if (p == data) {
-        *p = 1;
-        arg0->unk02++;
-        return;
-    }
-    *p-- = 0;
-    goto top;
 }
 #pragma pop
 void func_020188fc(void) {
