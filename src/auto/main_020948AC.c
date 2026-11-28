@@ -154,15 +154,16 @@ void func_02094c74(u8 *arg0) {
     func_02032c80(arg0, 6);
 }
 
+#pragma push
+#pragma optimization_level 4
 void func_02094cc0(void)
 {
-  u8 *state = *((u8 **) data_02160244);
-  u8 *p = data_02160110;
   s32 zero = 0;
-  int new_var;
   s32 one = 1;
-  u8 **base = &data_02160110;
   s16 stride = 19;
+  u8 **base = &data_02160110;
+  u8 *p = data_02160110;
+  u8 *state = *((u8 **) data_02160244);
   *((u16 *) (p + 0xd2)) = 0;
   switch (*((u16 *) state))
   {
@@ -234,9 +235,8 @@ void func_02094cc0(void)
       }
       else if (p[0xdc] & 0x10)
       {
-        new_var = 30;
         *((s16 *) (p + 0xe8)) += 2;
-        if ((*((volatile s16 *) (p + 0xe8))) > new_var) *((s16 *) (p + 0xe8)) = zero;
+        if ((*((volatile s16 *) (p + 0xe8))) > 30) *((s16 *) (p + 0xe8)) = zero;
         if (((*((s16 *) (p + 0xde))) != (*((s16 *) (p + 0xe0)))) || ((*((s16 *) (p + 0xe8))) != (*((s16 *) (p + 0xea)))))
         {
           *((s16 *) (p + 0xe0)) = *((s16 *) (p + 0xde));
@@ -289,7 +289,7 @@ void func_02094cc0(void)
       else if (p[0xdc] & 2)
       {
         *((s16 *) (p + 0xe8)) += 2;
-        if ((*((volatile s16 *) (p + 0xe8))) > new_var) *((s16 *) (p + 0xe8)) = zero;
+        if ((*((volatile s16 *) (p + 0xe8))) > 30) *((s16 *) (p + 0xe8)) = zero;
         if (((*((s16 *) (p + 0xde))) != (*((s16 *) (p + 0xe0)))) || ((*((s16 *) (p + 0xe8))) != (*((s16 *) (p + 0xea)))))
         {
           *((s16 *) (p + 0xe0)) = *((s16 *) (p + 0xde));
@@ -303,7 +303,7 @@ void func_02094cc0(void)
   if ((*((u16 *) (p + 0x70))) & 0x40) func_02095874();
   func_020947a0();
 }
-
+#pragma pop
 u32 func_02095198(void) {
     if (data_02160110 != NULL) {
         return *(u32 *)(data_02160110 + 0x9c);
