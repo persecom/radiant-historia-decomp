@@ -433,11 +433,12 @@ s32 func_020fe83c(void)
     if (obj != NULL)
     {
       v = func_020f5948();
-      *((s32 *) (obj + 0x5c)) = (d = v - (*((s32 *) (obj + 4))));
+      d = v - (*((s32 *) (obj + 4)));
       if (d < zero)
       {
         d = -d;
       }
+      *((s32 *) (obj + 0x5c)) = d;
       *((s32 *) (obj + 0x28)) = v;
       *((u32 *) (obj + 0xac)) |= 0x100000;
       *((u8 *) (obj + 0x9f)) = func_0210ce5c();
