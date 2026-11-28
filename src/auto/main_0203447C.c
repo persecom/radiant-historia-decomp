@@ -38,8 +38,8 @@ void func_0203447c(u8 *actor)
     extern s32 data_02170248[];
     extern s32 data_02170204[];
     u8 *ctx = *(u8 **)(actor + 0x128);
-    u8 *target = *(u8 **)ctx;
     State *state = *(State **)(ctx + 0x8c);
+    u8 *target = *(u8 **)ctx;
     s32 zero = 0;
     s32 next = 0;
     s32 one = 1;
@@ -265,35 +265,23 @@ void func_0203447c(u8 *actor)
     case 15:
         if (!(state->flags & 1)) {
             Effect *effect;
-            pos.x = 0x2e000;
-            pos.y = 0x2d000;
-            pos.z = 0x21c000;
+            pos.x = 0x2e000; pos.y = 0x2d000; pos.z = 0x21c000;
             effect = (Effect *)func_020c1370(next, &pos, 0x823, next, next);
-            effect->sx = one;
-            effect->sy = one;
-            pos.x = 0xcb000;
-            pos.y = 0x96000;
-            pos.z = 0x21c000;
+            effect->sx = one; effect->sy = one;
+            pos.x = 0xcb000; pos.y = 0x96000; pos.z = 0x21c000;
             effect = (Effect *)func_020c1370(one, &pos, 0x823, one, 0x940);
-            effect->sx = one;
-            effect->sy = one;
+            effect->sx = one; effect->sy = one;
             func_0210d27c(0x7a);
             func_020331d0((u8 *)state, one, one);
         }
         for (i = 0; i < 2; i++) {
             Effect *effect = (Effect *)func_020ec950(i);
-            if (i == 0) {
-                effect->x = 0x2e000;
-                effect->y = 0x2d000;
-            } else if (i == 1) {
-                effect->x = 0xcb000;
-                effect->y = 0x96000;
-            }
+            if (i == 0) { effect->x = 0x2e000; effect->y = 0x2d000; }
+            else if (i == 1) { effect->x = 0xcb000; effect->y = 0x96000; }
             effect->sx += 0x200;
             effect->sy += 0x200;
             if (effect->sx > 0x1000) {
-                effect->sx = 0x1000;
-                effect->sy = 0x1000;
+                effect->sx = 0x1000; effect->sy = 0x1000;
                 data_0216263c[0] = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
                 effect->x += ((s32)(u16)(((data_0216263c[0] >> 16) * 20U) >> 16) - 10) * 0x1000;
                 data_0216263c[0] = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
@@ -305,25 +293,16 @@ void func_0203447c(u8 *actor)
         break;
     case 16:
         if (!(state->flags & 1)) {
-            u8 *effect;
-            u8 *obj;
-            pos.x = 0x2e000;
-            pos.y = 0x37000;
-            pos.z = 0x21c000;
+            u8 *effect; u8 *obj;
+            pos.x = 0x2e000; pos.y = 0x37000; pos.z = 0x21c000;
             func_020c1370(2, &pos, 0x824, 6, 0x1280);
-            pos.x = 0x2e000;
-            pos.y = 0x2d000;
-            pos.z = 0x21c000;
+            pos.x = 0x2e000; pos.y = 0x2d000; pos.z = 0x21c000;
             func_020c1370(3, &pos, 0x824, 5, 0x1f40);
-            pos.x = 0xcb000;
-            pos.y = 0xa0000;
-            pos.z = 0x21c000;
+            pos.x = 0xcb000; pos.y = 0xa0000; pos.z = 0x21c000;
             effect = func_020c1370(4, &pos, 0x824, 6, 0x2c00);
             obj = *(u8 **)(*(u8 **)effect + 8);
             *(s32 *)obj += 0x10;
-            pos.x = 0xcb000;
-            pos.y = 0x96000;
-            pos.z = 0x21c000;
+            pos.x = 0xcb000; pos.y = 0x96000; pos.z = 0x21c000;
             effect = func_020c1370(5, &pos, 0x824, 5, 0x38c0);
             (*(u8 **)(*(u8 **)effect + 8))[0x70] |= 2;
             obj = *(u8 **)(*(u8 **)effect + 8);
@@ -359,10 +338,7 @@ void func_0203447c(u8 *actor)
     case 24:
         *(s32 *)(target + 4) -= 0x14000;
         state->timer++;
-        if (state->timer > 10) {
-            state->timer = next;
-            next = 17;
-        }
+        if (state->timer > 10) { state->timer = next; next = 17; }
         break;
     case 17:
         if (state->timer == 0) {
@@ -454,16 +430,11 @@ void func_0203447c(u8 *actor)
                 Effect *effect;
                 data_02160244[0x10d] = 0;
                 func_020d9d10(3, 0, 10);
-                pos.x = 0x58000;
-                pos.y = 0x80000;
-                pos.z = 0x21c000;
+                pos.x = 0x58000; pos.y = 0x80000; pos.z = 0x21c000;
                 func_020c1370(0, &pos, 0x825, 1, 0);
-                pos.x = 0x58000;
-                pos.y = 0x80000;
-                pos.z = 0x21b000;
+                pos.x = 0x58000; pos.y = 0x80000; pos.z = 0x21b000;
                 effect = (Effect *)func_020c1370(1, &pos, 0x825, 2, 0x840);
-                effect->sx = 0x800;
-                effect->sy = 0x800;
+                effect->sx = 0x800; effect->sy = 0x800;
                 func_0205db90(actor, target, 4, 3);
                 func_0210d27c(0x90);
                 func_020331d0((u8 *)state, 1, 1);
@@ -501,10 +472,7 @@ void func_0203447c(u8 *actor)
                     obj = *(u8 **)(effect->object + 8);
                     obj[0x71] -= 2;
                     obj = *(u8 **)(effect->object + 8);
-                    if (obj[0x71] < 2) {
-                        obj[0x71] = zero;
-                        func_020ec548((u8 *)effect);
-                    }
+                    if (obj[0x71] < 2) { obj[0x71] = zero; func_020ec548((u8 *)effect); }
                 }
             }
             effect = (Effect *)func_020ec950(1);
@@ -517,10 +485,7 @@ void func_0203447c(u8 *actor)
                     obj = *(u8 **)(effect->object + 8);
                     obj[0x71] -= 2;
                     obj = *(u8 **)(effect->object + 8);
-                    if (obj[0x71] < 2) {
-                        obj[0x71] = 0;
-                        func_020ec548((u8 *)effect);
-                    }
+                    if (obj[0x71] < 2) { obj[0x71] = 0; func_020ec548((u8 *)effect); }
                 }
             }
             func_020331d0((u8 *)state, 4, 1);
@@ -546,15 +511,10 @@ void func_0203447c(u8 *actor)
         break;
     case 21:
         state->timer++;
-        if (state->timer > 10) {
-            next = 26;
-            (*(u8 **)data_02160244)[0x6c] = 2;
-        }
+        if (state->timer > 10) { next = 26; (*(u8 **)data_02160244)[0x6c] = 2; }
         break;
     }
-    if (next != 0) {
-        func_020331b0((u8 *)state, next);
-    }
+    if (next != 0) { func_020331b0((u8 *)state, next); }
     for (i = 0; i < 6; i++) {
         u8 *obj = func_020dde4c((u16)(i + 1000));
         if (obj != NULL) {
@@ -562,10 +522,7 @@ void func_0203447c(u8 *actor)
             case 0:
             case 2:
             case 3: {
-                s32 half;
-                s32 val;
-                u32 r;
-                u16 range;
+                s32 half; s32 val; u32 r; u16 range;
                 obj[0xa1] |= 2;
                 half = *(s32 *)(obj + 0x78) / 2;
                 if (half != 0) {
@@ -574,9 +531,7 @@ void func_0203447c(u8 *actor)
                     range = (u16)(half * 2);
                     if (range != 0) r = (r * range) >> 16;
                     val = (s32)(u16)r - *(s32 *)(obj + 0x78) / 2;
-                } else {
-                    val = zero;
-                }
+                } else { val = zero; }
                 *(s32 *)(obj + 0x68) = val;
                 half = *(s32 *)(obj + 0x78) / 2;
                 if (half != 0) {
@@ -585,9 +540,7 @@ void func_0203447c(u8 *actor)
                     range = (u16)(half * 2);
                     if (range != 0) r = (r * range) >> 16;
                     val = (s32)(u16)r - *(s32 *)(obj + 0x78) / 2;
-                } else {
-                    val = zero;
-                }
+                } else { val = zero; }
                 *(s32 *)(obj + 0x70) = val;
                 *(s32 *)(obj + 4) += *(s32 *)(obj + 0x78);
                 if (*(s32 *)(obj + 4) > 0x124) {
@@ -604,9 +557,7 @@ void func_0203447c(u8 *actor)
                     *(s32 *)(obj + 4) = -40;
                     func_020dd810(obj, 9, zero);
                 }
-                if (func_0205bcb0(obj, zero) & 2) {
-                    func_020dd810(obj, 9, zero);
-                }
+                if (func_0205bcb0(obj, zero) & 2) { func_020dd810(obj, 9, zero); }
                 break;
             case 9:
                 *(s32 *)(obj + 4) -= *(s32 *)(obj + 0x78);
