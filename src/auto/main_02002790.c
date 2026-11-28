@@ -64,7 +64,6 @@ extern void func_02001d9c(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 
 extern void func_02002bbc();
 extern void func_02002e58(void);
 #pragma optimization_level 4
-typedef struct Mtx2x2_02002880 { s32 a, b, c, d; } Mtx2x2_02002880;
 void func_02002880(u32 addr, const s32 *mtx, s32 centerX, s32 centerY, s32 x1, s32 y1)
 {
   s32 x2;
