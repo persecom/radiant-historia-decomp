@@ -7,7 +7,7 @@ extern void func_020ae0f0(u32,s16,s32,s16,s16,s16);
 extern void func_02076380(void *);
 
 #pragma push
-#pragma optimization_level 4
+#pragma optimization_level 2
 void func_020af2dc(u8 *menu) {
 s16 y = 0;
 u8 * volatile other;
