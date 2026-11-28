@@ -12,7 +12,8 @@ void func_021098ac(void *);
 extern u8 *data_021600b0;
 extern void func_020a3bbc(s32);
 extern void func_020a1234(s32, s32, s32, s32);
-#pragma optimization_level 3
+#pragma push
+#pragma optimization_level 2
 void func_0209f684(s32 arg0, Pos_020a00ec pos, s32 arg3)
 {
     extern void func_020a1564(s32, s32);
@@ -328,6 +329,7 @@ draw_icon:
         }
     } while (++row < 5);
 }
+#pragma pop
 void func_020a00ec(s32 mode, s16 x, s16 y, Pos_020a00ec pos, s16 arg5) {
 s16 py=pos.y;
 Draw_020a00ec a=data_02142ccc;
