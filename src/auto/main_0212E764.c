@@ -83,7 +83,6 @@ s32 func_0212e7f0(u32 arg0, void *arg1) {
 void func_0212ea64(void);
 void func_0212ea90(void);
 void func_0212e764(void);
-#pragma optimization_level 3
 void func_0212e860(void *arg)
 {
   u32 value;
