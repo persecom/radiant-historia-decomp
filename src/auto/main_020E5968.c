@@ -85,11 +85,13 @@ extern void func_020e86c0();
 extern void func_020e9354();
 extern void func_020e9d64();
 extern void func_0210d27c();
-    s32 mode=(*(u8 *)((u8 *)(data_02160260)+(0x95)));
-    s32 zero=0;
+    u8 mode=(*(u8 *)((u8 *)(data_02160260)+(0x95)));
     u8 *p=data_02160a74;
     u8 *ui=data_02160110;
-    s32 two=2,one=1,count=zero;
+    s32 one=1;
+    s32 zero=0;
+    s32 two=2,count=zero;
+    s32 fourteen=0xe;
     if(mode==1 || mode==2) return;
     if(!((*(u8 *)((u8 *)(p)+(0x1c0)))&4)) {
         if(((*(u8 *)((u8 *)(p)+(0x1c0)))&1) && !((*(u8 *)((u8 *)(p)+(0x1c0)))&2)) {
