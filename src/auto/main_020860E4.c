@@ -355,6 +355,7 @@ list_sound:
             if (!handled && func_02089ae4(232, 2, 20, 20) == 1)
                 *(s16 *)(data_0216010c + 0x51ae) |= 2;
         } else {
+            s8 sel;
             *(s16 *)(data_0216010c + 0x52e6) |= 2;
             if ((data_021626a8 & 1) || (*(s16 *)(data_0216010c + 0x5382) & 2)) {
                 *(s16 *)(data_0216010c + 0x5382) |= 4; st[0] = 8; return;
