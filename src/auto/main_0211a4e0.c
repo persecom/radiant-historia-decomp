@@ -33,7 +33,7 @@ extern s32 data_0216f3d8[];
 extern s32 data_0216f244[];
 extern s32 data_0216f3c4[][6];
 extern s32 data_0216f6c4[][6];
-void func_0211a4e0(void *, void *, void *, void *);
+void func_0211a4e0(void *, void *, void *);
 extern u32 data_02144d9c[5];
 extern u32 data_021701d8[4];
 extern u32 data_021701cc[3];
@@ -54,13 +54,15 @@ s32 func_02001fc0(s32);
 
 extern void func_0211c52c(void);
 
-#pragma optimization_level 4
-void func_0211a4e0(void *arg0, void *arg1, void *arg2, void *arg3) {
+#pragma push
+#pragma opt_lifetimes off
+void func_0211a4e0(void *arg0, void *arg1, void *arg2) {
 s32 *a=arg0,*b=arg1;
 Mtx23 tmp;
 void *out=arg2;
 s32 x,y,x2,y2,x3,y3;
-if(out==arg1) arg2=&tmp;
+s64 t0,t1;
+if(arg2==arg1) arg2=&tmp;
 x=a[0];y=a[1];
 ((s32 *)arg2)[0]=((s64)b[0]*x+(s64)b[2]*y)>>12;
 ((s32 *)arg2)[1]=((s64)b[1]*x+(s64)b[3]*y)>>12;
@@ -72,6 +74,7 @@ x3=a[4];y3=a[5];
 ((s32 *)arg2)[5]=b[5]+(s32)(((s64)b[1]*x3+(s64)b[3]*y3)>>12);
 if(arg2==&tmp) *(Mtx23 *)out=tmp;
 }
+#pragma pop
 u8 *func_0211a5e4(s32 arg0) {
     return (u8 *)data_021701cc[2] + arg0 * 0x30;
 }
