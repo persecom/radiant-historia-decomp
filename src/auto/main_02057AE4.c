@@ -20,7 +20,6 @@ extern void func_020477dc(void *, s32, s32);
 extern void func_020468e0(u8);
 extern u8 *func_02044f70(void);
 extern void func_0208c788(u8, u8, s32 *, s32 *);
-struct ActorBar_02057ae4 { u8 *actor; u8 *bar; };
 #pragma push
 #pragma optimization_level 3
 void func_02057ae4(void) {
