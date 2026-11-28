@@ -95,9 +95,14 @@ void func_0204798c(void)
             (*(s32 *)(obj + 0xd4)) = (*(s32 *)(obj + 0));
             (*(s32 *)(obj + 0xd8)) = (*(s32 *)(obj + 4));
             (*(s32 *)(obj + 0xdc)) = (*(s32 *)(obj + 8));
-            (*(s32 *)(obj + 0xe0)) = (*(s32 *)(obj + 0)) + vx;
-            (*(s32 *)(obj + 0xe4)) = (*(s32 *)(obj + 4));
-            (*(s32 *)(obj + 0xe8)) = (*(s32 *)(obj + 8)) + vz;
+            {
+                s32 px = (*(s32 *)(obj + 0));
+                s32 py = (*(s32 *)(obj + 4));
+                s32 pz = (*(s32 *)(obj + 8));
+                (*(s32 *)(obj + 0xe0)) = px + vx;
+                (*(s32 *)(obj + 0xe4)) = py;
+                (*(s32 *)(obj + 0xe8)) = pz + vz;
+            }
             sub = (*(u8 **)(obj + 0xb0));
             if (sub != NULL) {
                 u16 saved = (*(u16 *)(sub + 4));
