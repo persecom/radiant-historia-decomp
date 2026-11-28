@@ -622,27 +622,28 @@ s32 func_02009880(void) {
     return func_02006b4c(&data_0215d1a0);
 }
 
+#pragma push
 #pragma optimization_level 2
+#pragma scheduling on
 void func_02009894(void) {
     s32 i;
     u32 *p;
+    volatile u32 *s;
     func_02009e60();
     data_0215d1b8[0] = (u32)data_0215d480;
     for (i = 0; i < 255; i++) {
         *(u32 *)(data_0215d480 + i * 24) = (u32)(data_0215d480 + (i + 1) * 24);
     }
-    {
-        volatile u32 *e = (volatile u32 *)(data_0215e480 + 0x7e8);
-        *e = 0;
-    }
+    *(volatile u32 *)(data_0215e480 + 0x7e8) = 0;
     ((volatile u32 *)data_0215d1b8)[4] = (u32)data_0215ec68;
-    data_0215d1b8[2] = 0;
-    data_0215d1b8[3] = 0;
-    data_0215d1b8[7] = 0;
-    data_0215d1b8[5] = 0;
-    data_0215d1b8[6] = 0;
-    data_0215d1b8[8] = 1;
-    data_0215d1b8[1] = 0;
+    s = (volatile u32 *)data_0215d1b8;
+    s[2] = 0;
+    s[3] = 0;
+    s[7] = 0;
+    s[5] = 0;
+    s[6] = 0;
+    s[8] = 1;
+    s[1] = 0;
     data_0215ece0 = (u32)data_0215d200;
     func_0200a08c();
     p = (u32 *)func_02009a64(1);
@@ -654,7 +655,7 @@ void func_02009894(void) {
     func_02009aec(p);
     func_02009b24(1);
 }
-#pragma optimization_level 4
+#pragma pop
 extern void *data_0215d1dc[];
 extern void func_020081a4(u32);
 extern u32 func_0200a068(void);
