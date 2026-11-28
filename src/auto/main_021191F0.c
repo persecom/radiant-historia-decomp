@@ -71,6 +71,20 @@ static inline void MI_CpuFill32(void *dest, u32 data, u32 size) {
     func_02008e68((s32)data, dest, (s32)size);
 }
 
+static inline void clear_02119c80(u8 *p) {
+    *(u32 *)(p + 0x70) = 0;
+    *(u32 *)(p + 0x74) = 0;
+    *(u32 *)(p + 0x78) = 0;
+    *(u32 *)(p + 0x7c) = 0;
+    *(u32 *)(p + 0x80) = 0;
+    *(u32 *)(p + 0x84) = 0;
+    *(u16 *)(p + 0x88) = 0;
+    *(u16 *)(p + 0x8a) = 0;
+    *(u32 *)(p + 0x8c) = 0;
+    *(u32 *)(p + 0x90) = 0;
+    *(u16 *)(p + 0x94) = 0;
+}
+
 extern void func_0211c850(u32);
 extern void func_0211c79c(u32);
 
@@ -247,7 +261,8 @@ extern void func_0211c5cc(void *,void *);
 extern void func_0211c538(void *,u32,u32);
 extern void func_0211c624(void *);
 #pragma push
-#pragma opt_propagation off
+#pragma optimization_level 4
+#pragma opt_loop_invariants off
 void func_02119728(u32 arg) {
 u8 *root=(u8 *)data_0216f234.f8;
 u8 *node=*(u8 **)(root+0x70);
@@ -273,9 +288,8 @@ case 0: break;
 }
 if(data_0216f234.f4==0) material=data_0216f3c4+data_0216f234.fc*24;
 else {
-u32 off = (u32)data_0216f234.fc * 24;
-*(volatile u32 *)(data_02155eb0+24)=*(volatile u32 *)((u8 *)data_0216f3d4+off);
-*(volatile u32 *)(data_02155eb0+28)=*(volatile u32 *)((u8 *)data_0216f3d8+off);
+*(volatile u32 *)(data_02155eb0+24)=*(volatile u32 *)(data_0216f3d4+data_0216f234.fc*24);
+*(volatile u32 *)(data_02155eb0+28)=*(volatile u32 *)(data_0216f3d8+data_0216f234.fc*24);
 material=data_02155eb8;
 }
 func_0211c5ac(material,matrix);
@@ -287,9 +301,8 @@ case 0: func_0211c79c(arg); break;
 func_0211c5c4(root,data_0216f244[data_0216f234.fc]);
 if(data_0216f234.f4==0) material=data_0216f3c4+data_0216f234.fc*24;
 else {
-u32 off = (u32)data_0216f234.fc * 24;
-*(volatile u32 *)(data_02155eb0+24)=*(volatile u32 *)((u8 *)data_0216f3d4+off);
-*(volatile u32 *)(data_02155eb0+28)=*(volatile u32 *)((u8 *)data_0216f3d8+off);
+*(volatile u32 *)(data_02155eb0+24)=*(volatile u32 *)(data_0216f3d4+data_0216f234.fc*24);
+*(volatile u32 *)(data_02155eb0+28)=*(volatile u32 *)(data_0216f3d8+data_0216f234.fc*24);
 material=data_02155eb8;
 }
 func_0211c544(material);
@@ -439,7 +452,8 @@ void func_02119b34(u32 arg0) {
     func_0211a128(1);
 }
 
-#pragma optimization_level 3
+#pragma push
+#pragma opt_peephole off
 void func_02119c80(u8 *arg0) {
     s32 i;
     func_0211c4ec(arg0);
@@ -455,16 +469,16 @@ void func_02119c80(u8 *arg0) {
     *(u32 *)(arg0 + 0x90) = 0;
     *(u16 *)(arg0 + 0x94) = 0;
     data_0216f234.fc = 0;
-    *(u16 *)data_02155eb0 = 0xfffe;
+    *(volatile u16 *)data_02155eb0 = 0xfffe;
     for (i = 0; i < 0x20; i++) {
-        func_02008e68(-1, data_0216f9c4[i].f10, 0x10);
+        MI_CpuFill32(data_0216f9c4[i].f10, 0xffffffff, 0x10);
     }
     data_0216f234.f0 = 0;
     data_0216f234.f2 = 0;
-    func_02008e68(0, data_0216f2c4, 0x100);
+    MI_CpuFill32(data_0216f2c4, 0, 0x100);
     data_0216f234.f4 = 0;
 }
-#pragma optimization_level 4
+#pragma pop
 void func_02119d38(void *arg0, void **arg1) {
     arg1[0xc] = *(void **)((u8 *)arg0 + 0x70);
     *(void **)((u8 *)arg0 + 0x70) = arg1;
