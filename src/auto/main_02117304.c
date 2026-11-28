@@ -3,8 +3,17 @@
 typedef struct { u16 attr[3]; } OamEntry6;
 typedef struct { u32 offset, value; } RelocPair174;
 typedef struct { u16 count, pad; u32 unk4, unk8; RelocPair174 *pairs; } RelocEntry174;
-extern u8 data_0216e274[];
-extern u16 data_0216e270;
+ extern u8 data_0216e274[];
+ extern u16 data_0216e270;
+ static inline u32 capacity_0211809c(u8 *arg0) {
+     u16 end = *(u16 *)(arg0 + 6);
+     u16 cur = *(u16 *)(arg0 + 8);
+     s32 valid = 0;
+     u32 avail;
+     if (cur <= end + 1 && *(u16 *)(arg0 + 4) <= end) valid = 1;
+     avail = valid ? (u16)(end - cur + 1) : 0;
+     return avail;
+ }
 extern void func_02008df0(s32, void *, s32);
 extern s32 func_02117be0();
 extern s32 func_02013630(s32);
@@ -595,16 +604,19 @@ check: if(!ok)return 0;
 func_02008df0(*(u16*)(arg0+0x10),row+((u32)arg1<<1),(arg2-arg1+1)*2);
 return 1;
 }
-#pragma opt_propagation on
+#pragma push
+#pragma optimization_level 4
 s32 func_0211809c(u8 *arg0, const u16 * __restrict arg1, u16 arg2) {
-    s32 valid = 0;
     u16 end = *(u16 *)(arg0 + 6);
     u16 cur = *(u16 *)(arg0 + 8);
+    s32 valid = 0;
     u32 avail;
     if (cur <= end + 1 && *(u16 *)(arg0 + 4) <= end) valid = 1;
     avail = valid ? (u16)(end - cur + 1) : 0;
     if ((s32)(avail >= 1) != 0) {
-        u16 *oam = (u16 *)(data_0216e274 + *(s32 *)arg0 * 0x540 + 0x100 + *(volatile u16 *)(arg0 + 8) * 8);
+        u32 bank = *(u32 *)arg0;
+        u8 *base = data_0216e274 + bank * 0x540;
+        u16 *oam = (u16 *)(base + 0x100 + *(volatile u16 *)(arg0 + 8) * 8);
         oam[0] = arg1[0];
         oam[1] = arg1[1];
         oam[2] = arg1[2];
@@ -626,7 +638,7 @@ s32 func_0211809c(u8 *arg0, const u16 * __restrict arg1, u16 arg2) {
     }
     return 0;
 }
-#pragma scheduling off
+#pragma push
 #pragma opt_propagation off
 u16 func_02118178(u8 *arg0, const s32 *arg1) {
     u16 count = *(u16 *)(arg0 + 12);
@@ -656,5 +668,4 @@ u16 func_02118178(u8 *arg0, const s32 *arg1) {
         return cur;
     }
 }
-#pragma opt_propagation on
-#pragma scheduling on
+#pragma pop
