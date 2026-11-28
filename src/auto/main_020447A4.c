@@ -1,5 +1,6 @@
 /* 16 functions from 0x020447A4 to 0x020451FC (main), found by ds-decomp. */
 #include "common.h"
+typedef struct { s32 lo; s32 hi; } Bounds_02044c98;
 extern u32 data_0216263c[3];
 extern u8 *data_0216009c;
 extern u8 *data_02155984;
@@ -222,8 +223,8 @@ u8 func_02044c98(void)
 {
   u8 *p = data_021600a8[1];
   u8 *q = *((u8 **) (p + 0x68));
-  s32 y = data_02162908[1];
   s32 a = *((s32 *) (q + 0xfc));
+  s16 y = data_02162908[1];
   s32 b = *((s32 *) (q + 0x100));
   s32 xmin = a - 0x10;
   s32 xmax = a + 0x10;
