@@ -233,7 +233,6 @@ extern void func_020a899c(void *);
     }
 }
 
-#pragma pop
 s32 func_020fd8bc(s32 index,void *arg1,s32 arg2,s32 x,s8 y) {
 s32 offset=index*0x50;
 u8 *obj;
