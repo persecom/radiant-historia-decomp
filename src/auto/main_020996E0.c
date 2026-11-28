@@ -25,6 +25,8 @@ extern void func_0210c5dc(void *);
 extern void func_020eb0f8(void);
 extern s32 func_0209cb14(s32, s32);
 extern s32 func_02064b3c(s32, s32, s32, s32);
+#pragma push
+#pragma optimization_level 4
 void func_020996e0(void) {
     typedef struct {
         s16 x;
@@ -389,14 +391,14 @@ void func_020996e0(void) {
     }
 
     {
+        u8 * volatile scroll = work + 0x700;
+        volatile s32 index = *(s16 *)(scroll + 0x34);
         row = 0;
         s32 max1 = 0x1a9;
         s32 max3 = 0x31e;
         s32 min1;
         s32 min3;
         s32 max4;
-        u8 * volatile scroll = work + 0x700;
-        volatile s32 index = *(s16 *)(work + 0x734);
         if (index == *(s16 *)(scroll + 0x36)) {
             return;
         }
