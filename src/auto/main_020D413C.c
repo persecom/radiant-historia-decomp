@@ -259,6 +259,41 @@ void func_020d4200(void) {
                 }
                 break;
             }
+            case 0x259: {
+                s32 count;
+                s32 height = 0;
+                u8 *node;
+                count = 0;
+                node = func_0205bad4(work);
+                while (node != NULL) {
+                    u8 *obj = *(u8 **)node;
+                    node = *(u8 **)(node + 0x18);
+                    if (obj != NULL) {
+                        count++;
+                        height += *(s32 *)(obj + 4);
+                    }
+                }
+                if (count == 0) {
+                    height = 0x18000;
+                } else {
+                    height /= count;
+                }
+                func_0202bcd4((u32 *)(work + 0x44), *(u32 *)(work + 0x30) & 0xff);
+                *(s32 *)(work + 0x44) -= 0x11000;
+                *(s32 *)(work + 0x48) = height;
+                func_020d907c(work + 0x44);
+                func_020d9090();
+                if (count >= 2 || height >= 0x20000) {
+                    if (func_020da060((s16)((u32)height >> 12)) != 0) {
+                        func_020d4eb8(actor);
+                    }
+                } else {
+                    if (func_020da060(0x18) != 0) {
+                        func_020d4eb8(actor);
+                    }
+                }
+                break;
+            }
             case 0x388: {
                 s32 elapsed = *(s32 *)(work + 0x14) + 1;
                 *(s32 *)(work + 0x14) = elapsed;
