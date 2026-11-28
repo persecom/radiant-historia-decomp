@@ -41,9 +41,6 @@ extern s32 func_0205bcb0(void *, s32);
 extern u8 *func_020ec950(s32);
 extern s32 func_020332c8(u8 *);
 extern void func_020ec548(u8 *);
-#pragma push
-#pragma optimization_level 3
-#pragma opt_loop_invariants off
 void func_020333b8(RHArg *arg)
 {
     typedef struct {
