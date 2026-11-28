@@ -30,7 +30,9 @@ extern void func_020a9544(void *);
 extern void func_020a994c(void *);
 extern void func_020a98a0(void *);
 extern void func_020a899c(void *);
-void func_020fcea0(void) {
+#pragma push
+#pragma optimization_level 3
+ void func_020fcea0(void) {
     s8 digits[6];
     s32 i;
     s32 ndigits;
