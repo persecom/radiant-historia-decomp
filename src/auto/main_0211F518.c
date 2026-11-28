@@ -54,6 +54,7 @@ return *(u32 *)(ctx+(idx>>5)*4+0xcc)&(1u<<(idx&31));
 static inline void SetMatrixCache(u8 *ctx,u32 idx) {
 *(u32 *)(ctx+(idx>>5)*4+0xcc)|=1u<<(idx&31);
 }
+static inline s32 mul12_0211f518(s32 a, s32 b) { return (s32)(((long long)a * b) >> 12); }
 #pragma push
 #pragma opt_propagation off
 #pragma opt_loop_invariants off
@@ -116,10 +117,11 @@ void func_0211f518(u8 *arg0) {
             *(volatile u32 *)0x04000440 = 2;
             func_02002c10(base + idx * 84 + 48);
         }
-        normal = (s32 *)(data_021718a4 + offset);
         w = src[2] << 4;
+        normal = (s32 *)(data_021718a4 + offset);
         {
-            long long t0 = ((long long)w * matrix[0]) >> 12;
+            s32 m0 = matrix[0];
+            long long t0 = ((long long)w * m0) >> 12;
             s32 m1 = matrix[1];
             s32 m2 = matrix[2];
             buf[0] += t0;
@@ -343,7 +345,7 @@ while(func_02002f3c(clip)!=0){}
 *(volatile u32 *)0x4000448=1;
 *(volatile u32 *)0x4000440=3;
 func_021205ec(0x16,clip,16);
-{s32 t=clip[13]>>4,s=clip[12]>>4;u32 packed=texcoord_021200f4(s,t);func_021205ec(0x22,&packed,1);}
+{u32 packed=texcoord_021200f4(clip[12]>>4,clip[13]>>4);func_021205ec(0x22,&packed,1);}
 }
 {u32 command=2;func_021205ec(0x10,&command,1);}
 {u32 command=30;func_021205ec(0x14,&command,1);}
