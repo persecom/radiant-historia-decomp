@@ -259,6 +259,16 @@ void func_020d4200(void) {
                 }
                 break;
             }
+            case 0x388: {
+                s32 elapsed = *(s32 *)(work + 0x14) + 1;
+                *(s32 *)(work + 0x14) = elapsed;
+                if (elapsed > *(s32 *)(work + 0x30)) {
+                    func_020d612c(0, 0);
+                    func_020d622c();
+                    *(u32 *)(work + 0x24) = 0x12b;
+                }
+                break;
+            }
             case 0xc:
                 func_0205de08(actor);
                 break;
