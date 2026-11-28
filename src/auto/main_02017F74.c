@@ -188,25 +188,27 @@ s32 func_02018844(u8 *arg0, s32 arg1)
   }
 }
 
-void func_020188b0(void *arg0, s32 arg1) {
-    u8 *data = (u8 *)arg0 + 5;
-    u8 *p = data + arg1;
-    p--;
-    while (1) {
-        u8 digit = *p;
-        if (digit < 9) {
-            *p = digit + 1;
-            return;
-        }
-        if (p == data) {
-            *p = 1;
-            *(s16 *)((u8 *)arg0 + 2) = *(s16 *)((u8 *)arg0 + 2) + 1;
-            return;
-        }
-        *p-- = 0;
+#pragma push
+#pragma opt_lifetimes off
+#pragma opt_dead_code off
+#pragma opt_peephole off
+void func_020188b0(UnkNum_02018844 *arg0, s32 arg1) {
+    u8 *data = arg0->digits;
+    u8 *p = data + arg1 - 1;
+top:
+    if (*p < 9) {
+        *p = *p + 1;
+        return;
     }
+    if (p == data) {
+        *p = 1;
+        arg0->unk02++;
+        return;
+    }
+    *p-- = 0;
+    goto top;
 }
-
+#pragma pop
 void func_020188fc(void) {
 }
 
@@ -250,12 +252,12 @@ void func_02018940(UnkNum_02018844 *p, unsigned long long n)
   p->unk02 = p->unk04 - 1;
 }
 
-#pragma opt_propagation off
+#pragma optimization_level 3
 void func_02018a04(UnkNum_02018844 *out, const UnkNum_02018844 *a, const UnkNum_02018844 *b) {
     u8 buf[64];
     u32 carry = 0;
     s32 k = a->unk04 + b->unk04 - 1;
-    s32 n, i, j;
+    s32 n, i, j, lim;
     const u8 *y, *x;
     u8 *p = buf + k + 1;
     u8 *end = p;
@@ -268,7 +270,8 @@ void func_02018a04(UnkNum_02018844 *out, const UnkNum_02018844 *a, const UnkNum_
             j = k - 1;
         }
         n = j + 1;
-        if (n > a->unk04 - i) n = a->unk04 - i;
+        lim = *(const volatile u8 *)&a->unk04 - i;
+        if (n > lim) n = lim;
         x = a->digits + i;
         y = b->digits + j;
         while (n > 0) {
