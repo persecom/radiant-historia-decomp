@@ -6,7 +6,7 @@ extern u8 *func_0205bad4(u8 *);
 
 #pragma push
 #pragma optimization_level 4
-#pragma scheduling off
+#pragma peephole off
 void func_02036514(u8 *arg0)
 {
     typedef struct { s32 x, y, z; } Vec;
