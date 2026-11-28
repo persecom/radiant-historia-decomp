@@ -21,6 +21,7 @@ typedef struct {
 
 extern u8 *data_021600ac;
 extern u8 *data_021600c0;
+typedef struct { u8 f0; u8 state; u16 counter; u8 rest[0x100]; } Unk_02055994;
 extern u32 data_02155c3c;
 extern const UnkData_02055c90 data_0213f31c;
 extern char data_02146550[];
@@ -340,9 +341,10 @@ if (data_021600c0 != NULL) {func_0210c5dc(data_021600c0); data_021600c0 = NULL;}
 }
 
 void *func_02055dd8(u16);
+#pragma push
+#pragma optimization_level 4
 void func_02055994(void)
 {
-  u8 *p = data_021600c0;
   u8 i;
   u8 *new_var;
   u16 *new_var3;
@@ -350,6 +352,8 @@ void func_02055994(void)
   u8 k;
   u8 *n;
   int new_var2;
+  u8 *p;
+  p = data_021600c0;
   if (!p[0])
   {
     return;
@@ -358,12 +362,11 @@ void func_02055994(void)
   {
     case 0:
       for (i = 0; i < 2; i++)
-    {
-      n = func_02055dd8(i);
-      *((s16 *) (n + 10)) = 0;
-      n[2] = 1;
-    }
-
+      {
+        n = func_02055dd8(i);
+        *((s16 *) (n + 10)) = 0;
+        n[2] = 1;
+      }
       n = func_02055dd8(2);
       *((s16 *) (n + 16)) = 4;
       new_var = p + 2;
@@ -375,19 +378,18 @@ void func_02055994(void)
 
     case 1:
       for (j = 0; j < 2; j++)
-    {
-      n = func_02055dd8(j);
-      (*((s16 *) (n + 10)))++;
-    }
-
+      {
+        n = func_02055dd8(j);
+        (*((s16 *) (n + 10)))++;
+      }
       if ((*((u16 *) new_var)) >= 18)
-    {
-      n = func_02055dd8(2);
-      n[2] = 1;
-      new_var2 = 0;
-      *((u16 *) (p + 2)) = new_var2;
-      p[1] = 2;
-    }
+      {
+        n = func_02055dd8(2);
+        n[2] = 1;
+        new_var2 = 0;
+        *((u16 *) (p + 2)) = new_var2;
+        p[1] = 2;
+      }
       break;
 
     case 2:
@@ -395,17 +397,17 @@ void func_02055994(void)
       *((s16 *) (n + 16)) += 4;
       *((s16 *) (n + 12)) -= 2;
       if ((*((s16 *) (n + 16))) >= 84)
-    {
-      p[1] = 3;
-      *new_var3 = 0;
-    }
+      {
+        p[1] = 3;
+        *new_var3 = 0;
+      }
       break;
 
     case 3:
       if ((*new_var3) > 6)
-    {
-      p[1] = 4;
-    }
+      {
+        p[1] = 4;
+      }
       break;
 
     case 4:
@@ -421,53 +423,50 @@ void func_02055994(void)
       --(*((s16 *) (n + 6)));
       *((s32 *) (n + 24)) -= 0x1000;
       if (!(*((s32 *) (n + 24))))
-    {
-      p[1] = 6;
-      *((u16 *) (p + 2)) = 0;
-    }
+      {
+        p[1] = 6;
+        *((u16 *) (p + 2)) = 0;
+      }
       break;
 
     case 6:
       if ((*((u16 *) (p + 2))) >= 64)
-    {
-      p[1] = 7;
-    }
+      {
+        p[1] = 7;
+      }
       break;
 
     case 7:
       j = 0;
       for (k = 0; k < 4; k++)
-    {
-      n = func_02055dd8(k);
-      if (n[2])
       {
-        j = 1;
-        if ((*((s16 *) (n + 18))) >= 2)
+        n = func_02055dd8(k);
+        if (n[2])
         {
-          *((s16 *) (n + 18)) -= 2;
-        }
-        else
-        {
-          n[2] = 0;
+          j = 1;
+          if ((*((s16 *) (n + 18))) >= 2)
+          {
+            *((s16 *) (n + 18)) -= 2;
+          }
+          else
+          {
+            n[2] = 0;
+          }
         }
       }
-    }
-
       if (!j)
-    {
-      p[1] = 8;
-    }
+      {
+        p[1] = 8;
+      }
       break;
 
     case 8:
       func_020558b4();
       return;
-
   }
-
   ++(*((u16 *) (p + 2)));
 }
-
+#pragma pop
 void func_02055bac(void) {
 u8 *node = *(u8 **)(data_021600c0 + 0x34);
 s16 sp[10];
