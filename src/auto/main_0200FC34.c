@@ -61,8 +61,7 @@ extern void func_0200fa74(void *, s32);
 
 extern u8 data_0215f0c0[];
 typedef struct Link { void *unused; void *arg; void (*cb)(void *, u32, u32); } Link;
-typedef union HeadCell { Link *head; Link *cells[8]; } HeadCell;
-extern HeadCell data_0215f640;
+extern Link *data_0215f640;
 extern void func_02008e68(s32, void *, s32);
 extern void func_02006dc4(void *, s32);
 extern void func_0200a674(s32, void *);
@@ -71,8 +70,8 @@ extern void func_0200fedc(u32, u32, u32);
 #pragma opt_lifetimes off
 void func_0200fc34(s32 arg0, s32 arg1) {
     u32 irq = func_02008128();
-    void **node = (void **)data_0215f640.head;
-    void ***prev = (void ***)data_0215f640.cells;
+    void **node = (void **)data_0215f640;
+    void ***prev = (void ***)&data_0215f640;
     while (node != NULL) {
         void (*cb)(void *, s32, s32) = (void (*)(void *, s32, s32))node[2];
         if (cb != NULL) {
