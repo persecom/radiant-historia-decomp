@@ -49,7 +49,7 @@ extern u32 data_02155ed0[4];
 
 
 extern void func_0211c5fc(void);
-#pragma optimization_level 3
+#pragma optimization_level 2
 void func_0211a178(s32 x, s32 y, s32 z) {
     s32 *new_var;
     volatile s32 m[6];
@@ -130,45 +130,52 @@ void func_0211a26c(s32 x, s32 y)
   }
 
 }
-#pragma optimization_level 3
+#pragma push
+#pragma optimization_level 2
 void func_0211a3ac(s32 sine, s32 cosine)
 {
-    s32 storage[6];
-    u32 offset;
-    s32 *m = storage;
-    long stride = 24;
-    s32 *state = data_0216f234;
-    s32 index = *((volatile s32 *)(&state[3]));
-    volatile u16 *entry;
-    s32 active;
-
-    m[1] = sine;
-    offset = index * stride;
-    m[3] = (m[0] = cosine);
-    m[2] = -sine;
-    m[5] = m[4] = 0;
-    func_0211a4e0((void *)m, ((u8 *)data_0216f3c4) + offset, ((u8 *)data_0216f3c4) + (index * stride));
-    func_0211a4e0((void *)m, ((u8 *)data_0216f6c4) + (state[3] * stride), data_0216f6c4[data_0216f234[3]]);
-    active = Active0211a3ac();
-    if (!active) {
-        data_02155eb0[0] = data_0216f234[3];
-    }
-    entry = data_0216f2c4[(u16)data_0216f234[3]];
-    switch (entry[2]) {
+  s32 storage[6];
+  u32 offset;
+  s32 *m = storage;
+  long stride = 24;
+  s32 *state = data_0216f234;
+  s32 index = *((volatile s32 *) (&state[3]));
+  volatile u16 *entry;
+  s32 active;
+  m[1] = sine;
+  offset = index * stride;
+  m[3] = (m[0] = cosine);
+  m[2] = -sine;
+  m[5] = m[4] = 0;
+  func_0211a4e0((void *) m, ((u8 *) data_0216f3c4) + offset, ((u8 *) data_0216f3c4) + (index * stride));
+  func_0211a4e0((void *) m, ((u8 *) data_0216f6c4) + (state[3] * stride), data_0216f6c4[data_0216f234[3]]);
+  active = Active0211a3ac();
+  if (!active)
+  {
+    data_02155eb0[0] = data_0216f234[3];
+  }
+  entry = data_0216f2c4[(u16) data_0216f234[3]];
+  switch (entry[2])
+  {
     case 1:
-        break;
+      break;
+
     case 0:
+
     case 2:
-    case 3: {
-        u16 n = ((u16 *)data_0216f234)[1];
-        ((volatile u16 *)data_0216f234)[1] = n + 1;
-        entry[1] = n;
+
+    case 3:
+    {
+      u16 n = ((u16 *) data_0216f234)[1];
+      ((volatile u16 *) data_0216f234)[1] = n + 1;
+      entry[1] = n;
     }
-        entry[2] = 1;
-        break;
-    }
+      entry[2] = 1;
+      break;
+
+  }
+
 }
-#pragma optimization_level reset
 void func_0211a4c0(void) {
     func_0211c5fc();
 }
