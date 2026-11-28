@@ -241,11 +241,11 @@ void func_0203d970(Vec_0203d970 *pos, s32 unused, s32 index)
 }
 #pragma pop
 void func_0203df40(Vec_0203d970 *arg) {
-    s32 h, w;
-    State_0203df40 *state;
-    s32 flags;
     u16 *tile;
     u8 *map;
+    s32 flags;
+    State_0203df40 *state;
+    s32 h, w;
     u16 *prev;
     u16 marker;
     u16 n;
