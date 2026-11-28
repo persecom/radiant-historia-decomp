@@ -11,6 +11,12 @@ extern void func_02007a88(void *, u64);
 
 extern u8 data_04000247;
 extern u8 data_0215d144[20];
+
+typedef struct {
+    u8 pad[4];
+    s32 field_4;
+    s32 field_8;
+} S_0215d144;
 extern u32 data_0215d15c;
 extern u16 data_0215d160[10];
 extern u32 func_02008354(u32);
@@ -266,7 +272,6 @@ if (b <= *(s16 *)(arg0 + 0x12)) return 1;
 return 2;
 }
 
-#pragma push
 #pragma opt_propagation off
 u32 func_020080d8(u32 arg0) {
     u32 irq = func_02008128();
@@ -277,7 +282,7 @@ u32 func_020080d8(u32 arg0) {
     func_0200813c(irq);
     return ((s32 *)data_0215d144)[2];
 }
-#pragma pop
+#pragma opt_propagation on
 u32 func_02008198(u32 x) {
     do {
         x -= 4;
