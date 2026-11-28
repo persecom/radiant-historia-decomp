@@ -24,6 +24,8 @@ void func_02008414(void);
 #pragma optimization_level 1
 
 #pragma thumb on
+#pragma push
+#pragma scheduling off
 
 void func_02000dbc(volatile s32 *p, s32 a, s32 b)
 {
