@@ -1842,7 +1842,9 @@ s32 func_020fe83c(void)
       *((u8 *) ((*((u8 **) ((*((u8 **) (obj + 0x108))) + 0))) + 0x71)) = func_0210ce5c();
       return one;
     }
+          return zero;
+    }
     return zero;
   }
-  return zero;
-}
+#pragma pop
+
