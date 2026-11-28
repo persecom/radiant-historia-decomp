@@ -17,7 +17,7 @@ extern void func_02086030(void);
 extern void func_02092010(s32,u16);
 extern void func_02089284(s32,s32);
 extern void func_020a994c(void *);
-#pragma optimization_level 4
+#pragma optimization_level 3
 void func_020860e4(void) {
     extern s32 func_02087754(s32);
     extern s32 func_020877b4(s32, s16);
