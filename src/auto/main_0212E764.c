@@ -620,7 +620,7 @@ extern void func_0212eaa4(void);
 extern void func_0213808c(void);
 extern void func_02006510(s32);
 extern void func_0212c4b8(s32);
-extern void func_0212e860(void *);
+extern void func_0212e860();
 void func_0212f548(u32 arg0) {
     data_0217479c = arg0;
 }
