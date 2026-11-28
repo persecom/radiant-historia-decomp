@@ -123,7 +123,6 @@ extern s16 data_0213a394[];
 extern s32 data_02162834[];
 #pragma push
 #pragma opt_propagation off
-#pragma opt_loop_invariants off
 void func_020ea64c(void)
 {
   u8 *g;
