@@ -49,6 +49,7 @@ extern u32 data_02155ed0[4];
 
 
 extern void func_0211c5fc(void);
+#pragma push
 #pragma optimization_level 2
 void func_0211a178(s32 x, s32 y, s32 z) {
     s32 *new_var;
@@ -70,8 +71,9 @@ void func_0211a178(s32 x, s32 y, s32 z) {
     func_0211a4e0((void *)m, data_0216f234[3] * 24 + (u8 *)data_0216f6c4, data_0216f234[3] * 24 + (u8 *)data_0216f6c4);
     data_0216f244[data_0216f234[3]] += z;
 }
+#pragma pop
 s32 func_02001fc0(s32);
-#pragma optimization_level 3
+#pragma optimization_level 4
 void func_0211a26c(s32 x, s32 y)
 {
   Mtx23 m;
@@ -130,6 +132,8 @@ void func_0211a26c(s32 x, s32 y)
   }
 
 }
+#pragma push
+#pragma opt_peephole off
 void func_0211a3ac(s32 sine, s32 cosine)
 {
   s32 storage[6];
@@ -157,11 +161,8 @@ void func_0211a3ac(s32 sine, s32 cosine)
   {
     case 1:
       break;
-
     case 0:
-
     case 2:
-
     case 3:
     {
       u16 n = ((u16 *) data_0216f234)[1];
@@ -170,9 +171,7 @@ void func_0211a3ac(s32 sine, s32 cosine)
     }
       entry[2] = 1;
       break;
-
   }
-
 }
 void func_0211a4c0(void) {
     func_0211c5fc();
