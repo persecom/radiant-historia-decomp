@@ -588,29 +588,3 @@ extern s32 data_0215cde0;
 extern void func_02005bfc(s32, s32, s32);
 extern void func_02008e24(s32, void *, s32);
 extern void func_02005c80(s32, s32, s32);
-void func_02005ae0(void)
-{
-  u8 *p;
-  if (data_0215cde0 != 0)
-  {
-    return;
-  }
-  p = (u8 *) 0x02fffff0;
-  *((u32 *) p) = 0;
-  data_0215cde0 = 1;
-  func_02005bfc(0x7e, (s32) p, 0);
-  ;
-  while ((*((volatile u16 *) (((u8 *) 0x02ffffb0) + 6))) != 0)
-  {
-    WaitByLoop(0x400);
-  }
-
-  p = (u8 *) 0x02ffffb0;
-  *((u32 *) p) = 0xffffffff;
-  *((u32 *) (p + 4)) = 0xffff0000;
-  func_02008e24(0, p + 0x10, 0x28);
-  *((volatile u16 *) 0x04000204) |= 0x800;
-  *((volatile u16 *) 0x04000204) |= 0x80;
-  func_02005c80(0x7e, (s32) (p + 0x40), 0);
-  func_02005bfc(0x7f, (s32) (p + 0x40), 0);
-}
