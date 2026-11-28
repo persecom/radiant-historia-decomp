@@ -123,11 +123,13 @@ extern void func_02115dc0(void *, s32, s32, s32);
 
 #pragma opt_propagation off
 
+#pragma push
+#pragma optimization_level 4
 void func_02115e10(s32 arg0, s32 arg1, void *arg2, s32 arg3) {
     if (func_0200a530(arg2, arg3) == arg0) {
         func_0200a4fc(arg2, arg3, 0);
-        func_02009760((void *)arg0, (void *)(arg0 + arg1));
     }
+    func_02009760((void *)arg0, (void *)(arg0 + arg1));
 }
-#pragma opt_propagation reset
+#pragma pop
 extern s32 func_0200a4f4(void *);
