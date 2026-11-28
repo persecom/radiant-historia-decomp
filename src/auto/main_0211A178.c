@@ -130,8 +130,6 @@ void func_0211a26c(s32 x, s32 y)
   }
 
 }
-#pragma push
-#pragma optimization_level 2
 void func_0211a3ac(s32 sine, s32 cosine)
 {
   s32 storage[6];
