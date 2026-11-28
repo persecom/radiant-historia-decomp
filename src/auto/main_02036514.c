@@ -4,11 +4,11 @@
 extern void func_020d9ea8(s32, s32);
 extern u8 *func_0205bad4(u8 *);
 
+#pragma push
+#pragma optimization_level 0
 void func_02036514(u8 *arg0)
 {
-    typedef struct {
-        s32 x, y, z;
-    } Vec;
+    typedef struct { s32 x, y, z; } Vec;
     typedef struct {
         u16 phase;
         volatile s16 timer;
@@ -100,7 +100,6 @@ void func_02036514(u8 *arg0)
     switch (state->phase) {
     case 0: {
         Node *node;
-
         func_020d9ea8(8, next);
         state->savedTarget = target->pos;
         for (node = (Node *)func_0205bad4((u8 *)ctx); node != NULL; node = node->next) {
@@ -115,11 +114,9 @@ void func_02036514(u8 *arg0)
         next = 1;
         break;
     }
-
     case 1: {
         s32 zero = 0;
         s32 one = 1;
-
         if (!(state->flags & 1)) {
             actor->speed = 0x8fc;
             func_02033274(arg0, target->pos.x - 0x14000, target->pos.y, target->pos.z);
@@ -132,16 +129,12 @@ void func_02036514(u8 *arg0)
             (*(u8 **)data_02160244)[0x6c] = one;
             func_020331d0((u8 *)state, one, one);
         }
-        if (func_020331f0(arg0)) {
-            next = 2;
-        }
+        if (func_020331f0(arg0)) { next = 2; }
         break;
     }
-
     case 2: {
         s32 eight = 8;
         s32 zero = 0;
-
         if (!(state->flags & 1)) {
             func_020dd810(arg0, 0x14, next);
             func_020331d0((u8 *)state, 1, 1);
@@ -166,7 +159,6 @@ void func_02036514(u8 *arg0)
             u16 done = 0;
             u16 total = 0;
             Node *node;
-
             for (node = (Node *)func_0205bad4((u8 *)ctx); node != NULL; node = node->next) {
                 Actor *obj = node->actor;
                 if (obj != NULL && obj->model != NULL) {
@@ -179,9 +171,7 @@ void func_02036514(u8 *arg0)
                     }
                 }
             }
-            if (done == total) {
-                func_020331d0((u8 *)state, 4, 1);
-            }
+            if (done == total) { func_020331d0((u8 *)state, 4, 1); }
         }
         if ((state->flags & 4) && (state->flags & 8)) {
             (*(u8 **)data_02160244)[0x6c] = eight;
@@ -205,13 +195,11 @@ void func_02036514(u8 *arg0)
         }
         break;
     }
-
     case 3: {
         s32 two = 2;
         s32 one = 1;
         s32 z = 0x259000;
         s32 effectId = 0x7d3;
-
         if (!(state->flags & 1)) {
             actor->alpha = 100;
             target->alpha = 10;
@@ -225,7 +213,6 @@ void func_02036514(u8 *arg0)
             }
             target->unkf8 = one;
             func_020d2af4(0, 0x1f, 0x1f, one, 0x2bc);
-
             vec.x = 0x80000;
             vec.y = 0x60000;
             vec.z = z;
@@ -239,19 +226,15 @@ void func_02036514(u8 *arg0)
             vec.z = z;
             func_020ec8cc(func_020c1370(two, &vec, effectId, 8, 0x200), 0, 0);
             func_020ec8cc(func_020c1370(3, &vec, effectId, 6, 0x380), 0, 0);
-
             vec = state->savedTarget;
             vec.y += 0xa000;
             func_020d9058(&vec);
             *(Vec *)data_02160258 = vec;
             func_020331d0((u8 *)state, one, one);
         }
-        if (state->flags & 1) {
-            next = 4;
-        }
+        if (state->flags & 1) { next = 4; }
         break;
     }
-
     case 4: {
         if (!(state->flags & 0x10)) {
             if (func_020d2af4(next, next - 1, next, 1, 0x2bc)) {
@@ -278,9 +261,7 @@ void func_02036514(u8 *arg0)
             }
         }
         if ((func_0205bcb0(arg0, 1) & 1) && (state->flags & 2)) {
-            if (!(*(u32 *)(target->model + 0x78) & 0x20)) {
-                func_020dd810((u8 *)target, 9, 0);
-            }
+            if (!(*(u32 *)(target->model + 0x78) & 0x20)) { func_020dd810((u8 *)target, 9, 0); }
             func_0210d27c(0x72);
             target->unkf8 = 0;
         }
@@ -288,33 +269,12 @@ void func_02036514(u8 *arg0)
             u16 i;
             s32 anim, x, y, ticks, z;
             u16 bit;
-
             for (i = 0; i < 4; i++) {
                 switch (i) {
-                case 0:
-                    anim = 1;
-                    ticks = 3;
-                    x = target->pos.x + 0xa000;
-                    y = target->pos.y;
-                    break;
-                case 1:
-                    anim = 0xa;
-                    ticks = 3;
-                    x = target->pos.x - 0x1e000;
-                    y = target->pos.y;
-                    break;
-                case 2:
-                    anim = 0x15;
-                    ticks = 3;
-                    x = target->pos.x + 0x14000;
-                    y = target->pos.y;
-                    break;
-                case 3:
-                    anim = 0x1c;
-                    ticks = 1;
-                    x = target->pos.x;
-                    y = target->pos.y;
-                    break;
+                case 0: anim = 1; ticks = 3; x = target->pos.x + 0xa000; y = target->pos.y; break;
+                case 1: anim = 0xa; ticks = 3; x = target->pos.x - 0x1e000; y = target->pos.y; break;
+                case 2: anim = 0x15; ticks = 3; x = target->pos.x + 0x14000; y = target->pos.y; break;
+                case 3: anim = 0x1c; ticks = 1; x = target->pos.x; y = target->pos.y; break;
                 }
                 z = target->pos.z;
                 bit = (u16)(0x20 << i);
@@ -374,19 +334,14 @@ void func_02036514(u8 *arg0)
             func_0210d27c(0x73);
             func_020331d0((u8 *)state, 4, 1);
         }
-        if (state->flags & 4) {
-            state->timer30 = 0;
-            next = 5;
-        }
+        if (state->flags & 4) { state->timer30 = 0; next = 5; }
         break;
     }
-
     case 5: {
         s32 baseX = 0x80000;
         s32 zero = 0;
         s32 one = 1;
         s32 four = 4;
-
         func_020d907c((u8 *)target);
         (*(u8 **)data_02160244)[0x6c] = one;
         if (!(state->flags & 1)) {
@@ -415,12 +370,9 @@ void func_02036514(u8 *arg0)
             func_020331d0((u8 *)state, 8, one);
             func_0210d27c(0x7f);
         }
-        if (state->flags & 1) {
-            next = 9;
-        }
+        if (state->flags & 1) { next = 9; }
         break;
     }
-
     case 9: {
         if (!(state->flags & 1)) {
             state->timer++;
@@ -432,15 +384,9 @@ void func_02036514(u8 *arg0)
         }
         if ((state->flags & 1) && !(state->flags & 2)) {
             state->timer++;
-            if (state->timer >= 0x15) {
-                state->timer = 0;
-                func_020331d0((u8 *)state, 2, 1);
-            }
-            if (target->pos.y <= state->savedTarget.y) {
-                target->pos.y = state->savedTarget.y;
-            } else {
-                target->pos.y -= 0x8000;
-            }
+            if (state->timer >= 0x15) { state->timer = 0; func_020331d0((u8 *)state, 2, 1); }
+            if (target->pos.y <= state->savedTarget.y) { target->pos.y = state->savedTarget.y; }
+            else { target->pos.y -= 0x8000; }
         }
         if ((state->flags & 2) && !(state->flags & 4)) {
             func_020ec548(func_020ec950(2));
@@ -453,10 +399,7 @@ void func_02036514(u8 *arg0)
         }
         if (state->flags & 4) {
             state->timer++;
-            if (state->timer >= 2) {
-                func_020ec548(func_020ec950(4));
-                func_020331d0((u8 *)state, 8, 1);
-            }
+            if (state->timer >= 2) { func_020ec548(func_020ec950(4)); func_020331d0((u8 *)state, 8, 1); }
         }
         if (state->flags & 8) {
             actor->flags |= 2;
@@ -470,7 +413,6 @@ void func_02036514(u8 *arg0)
         }
         break;
     }
-
     case 10: {
         s32 zero = 0;
         s32 one = 1;
@@ -484,19 +426,13 @@ void func_02036514(u8 *arg0)
             vec.y = 0x60000;
             func_020c1370(6, &vec, 0x7d3, one, 0xec0);
             func_020331d0((u8 *)state, 2, one);
-            if (state->timer30 == 0) {
-                func_0210d27c(0x75);
-                state->timer30 = one;
-            }
+            if (state->timer30 == 0) { func_0210d27c(0x75); state->timer30 = one; }
         }
         if (!(state->flags & 1)) {
             state->timer++;
             actor->pos.x += 0x5555;
             actor->pos.y += 0x6aaa;
-            if (state->timer >= 0xf) {
-                state->timer = zero;
-                func_020331d0((u8 *)state, 1, 1);
-            }
+            if (state->timer >= 0xf) { state->timer = zero; func_020331d0((u8 *)state, 1, 1); }
         }
         if ((state->flags & 2) && !(state->flags & 4)) {
             Effect *effect = (Effect *)func_020ec950(5);
@@ -506,19 +442,14 @@ void func_02036514(u8 *arg0)
                 func_020331d0((u8 *)state, 4, 1);
             }
         }
-        if (state->flags & 4) {
-            state->timer30 = zero;
-            next = 11;
-        }
+        if (state->flags & 4) { state->timer30 = zero; next = 11; }
         break;
     }
-
     case 11: {
         s32 zero = 0;
         s32 one = 1;
         s32 y;
         Node *node;
-
         if (!(state->flags & 1)) {
             target->flags |= 2;
             target->pos.y = actor->pos.y - 0x3c000;
@@ -535,9 +466,7 @@ void func_02036514(u8 *arg0)
         }
         if ((state->flags & 1) && !(state->flags & 2)) {
             target->pos.y += 0xa000;
-            if (target->pos.y >= actor->pos.y - 0x1e000) {
-                func_020331d0((u8 *)state, 4, 1);
-            }
+            if (target->pos.y >= actor->pos.y - 0x1e000) { func_020331d0((u8 *)state, 4, 1); }
             if (target->pos.y >= actor->pos.y - 0x14000) {
                 target->pos.y = actor->pos.y - 0x14000;
                 func_020331d0((u8 *)state, 2, 1);
@@ -550,10 +479,7 @@ void func_02036514(u8 *arg0)
             func_0205db90(arg0, (u8 *)target, 3, zero);
             func_020d9da8(0x20);
             func_020d9ea8(8, zero);
-            if (state->timer30 == 0) {
-                func_0210d27c(0x73);
-                state->timer30 = one;
-            }
+            if (state->timer30 == 0) { func_0210d27c(0x73); state->timer30 = one; }
             func_020331d0((u8 *)state, 8, 1);
         }
         if ((state->flags & 2) && (state->flags & 8) && func_020d2af4(1, 1, 0x1f, 0, 0x2bc)) {
@@ -564,13 +490,8 @@ void func_02036514(u8 *arg0)
             *(Vec *)data_02160258 = vec;
             y = target->pos.y;
             if (target->id == 0x353 && target != NULL && target->model != NULL) {
-                if (target->unk8c == 0xea66) {
-                    y += 0x1e000;
-                    target->pos.y = y;
-                } else if (target->unk8c == 0xea67) {
-                    y += 0xa0000;
-                    target->pos.y = y;
-                }
+                if (target->unk8c == 0xea66) { y += 0x1e000; target->pos.y = y; }
+                else if (target->unk8c == 0xea67) { y += 0xa0000; target->pos.y = y; }
             }
             for (node = (Node *)func_0205bad4((u8 *)ctx); node != NULL; node = node->next) {
                 Actor *obj = node->actor;
@@ -584,7 +505,6 @@ void func_02036514(u8 *arg0)
         }
         break;
     }
-
     case 19: {
         if (!(state->flags & 1)) {
             u8 *entry = func_020f0a5c(*(u16 *)(data_02160204 + 0x7c));
@@ -621,14 +541,12 @@ void func_02036514(u8 *arg0)
             u16 total = 0;
             u16 done = 0;
             Node *node;
-
             for (node = (Node *)func_0205bad4((u8 *)ctx); node != NULL; node = node->next) {
                 Actor *obj = node->actor;
                 if (obj != NULL && obj->model != NULL) {
                     total++;
-                    if (obj->pos.y > obj->savedPos.y) {
-                        obj->pos.y -= 0xc000;
-                    } else {
+                    if (obj->pos.y > obj->savedPos.y) { obj->pos.y -= 0xc000; }
+                    else {
                         obj->pos.x = obj->savedPos.x;
                         obj->pos.y = obj->savedPos.y;
                         obj->pos.z = obj->savedPos.z;
@@ -638,10 +556,7 @@ void func_02036514(u8 *arg0)
             }
             for (node = (Node *)func_0205bad4((u8 *)ctx); node != NULL; node = node->next) {
                 Actor *obj = node->actor;
-                if (obj != NULL && obj->model != NULL) {
-                    obj->alpha = 0;
-                    obj->unk64 = 0;
-                }
+                if (obj != NULL && obj->model != NULL) { obj->alpha = 0; obj->unk64 = 0; }
             }
             target = ctx->target;
             func_02035c3c((u8 *)target, 1);
@@ -662,7 +577,6 @@ void func_02036514(u8 *arg0)
         if (state->flags & 4) {
             Effect *effect;
             u8 *obj;
-
             effect = (Effect *)func_020ec950(9);
             if (effect != NULL) {
                 effect->scaleX += 0x100;
@@ -693,13 +607,10 @@ void func_02036514(u8 *arg0)
                     }
                 }
             }
-            if (func_020ec950(9) == NULL && func_020ec950(0xa) == NULL) {
-                next = 0x14;
-            }
+            if (func_020ec950(9) == NULL && func_020ec950(0xa) == NULL) { next = 0x14; }
         }
         break;
     }
-
     case 20: {
         s32 one = 1;
         if (!(state->flags & 1)) {
@@ -734,11 +645,8 @@ void func_02036514(u8 *arg0)
         }
         break;
     }
-
     default:
         break;
     }
-    if (next != 0) {
-        func_020331b0((u8 *)state, next);
-    }
+    if (next != 0) { func_020331b0((u8 *)state, next); }
 }
