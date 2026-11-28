@@ -5,7 +5,10 @@
     .bss        start:0x0215cd20 end:0x02176a00 kind:bss align:32
 
 src/auto/main_02000000.c:
-    .text start:0x02000000 end:0x02000f44
+    .text start:0x02000000 end:0x02000dbc
+
+src/auto/main_02000dbc.c:
+    .text start:0x02000dbc end:0x02000f44
 
 src/auto/main_02000F44.c:
     .text start:0x02000f44 end:0x02001d9c
