@@ -34,7 +34,7 @@
 
 
 #pragma push
-#pragma optimization_level 2
+#pragma optimization_level 3
 void func_0206a854(u8 *arg0)
 {
     Effect *e = (Effect *)arg0;
