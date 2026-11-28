@@ -3,6 +3,7 @@
 
 #pragma push
 #pragma optimization_level 3
+#pragma opt_propagation off
 s32 func_020fe83c(void)
 {
   u8 **new_var2;
@@ -1842,7 +1843,7 @@ s32 func_020fe83c(void)
       *((u8 *) ((*((u8 **) ((*((u8 **) (obj + 0x108))) + 0))) + 0x71)) = func_0210ce5c();
       return one;
     }
-          return zero;
+    return zero;
   }
   return zero;
 }
