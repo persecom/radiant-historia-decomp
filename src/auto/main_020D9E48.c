@@ -15,8 +15,6 @@ extern u8 *data_02160080;
 extern void func_020d626c(void *, void *);
 extern void func_020223f8(void *, s32);
 extern void func_02026ddc(void *);
-typedef struct State_020da1c0 { u8 pad[0x14]; u16 count, unk16; u8 *node; } State_020da1c0;
-extern State_020da1c0 *state_020da1c0 __attribute__((alias("data_02160080")));
 
 void func_020d9e48(u32 *arg0, u32 *arg1) {
     s32 dx = (s32)arg1[0] - (s32)arg0[0];
