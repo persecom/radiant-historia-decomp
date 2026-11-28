@@ -14,6 +14,8 @@ extern void func_02064a30(void);
 extern void func_0202d444(void *);
 extern s32 func_0202dd04(void *);
 s16 func_02063e18(void);
+#pragma push
+#pragma optimization_level 3
 void func_020637e4(void) {
     typedef struct {
         s8 f0;
@@ -220,7 +222,7 @@ void func_020637e4(void) {
     *(s32 *)(p0 + 0xc) = 0x10;
     p0[0x3c] = 0;
 }
-
+#pragma pop
 s16 func_02063e18(void) {
     u8 *entry;
     s32 ret = 0;
