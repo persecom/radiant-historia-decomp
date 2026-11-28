@@ -40,6 +40,8 @@ extern void func_020d56d8(u8 *, u8 *, s32, s32);
 extern void func_020619c8(u32);
 extern void func_020bfff4(u16);
 void func_02060110(u8 *, u8 *, u8 *, s32, s32);
+#pragma push
+#pragma optimization_level 2
 void func_0205fa44(u8 *a0) {
     s32 zero = 0;
     u8 *r6 = *(u8 **)(a0 + 0x128);
@@ -265,8 +267,7 @@ void func_0205fa44(u8 *a0) {
         }
     }
 }
-
-#pragma optimize_for_size off
+#pragma pop
 void func_02060110(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3, s32 arg4) {
     u8 *r4 = *(u8 **)(arg0 + 0x124);
     u8 *r5 = *(u8 **)(arg0 + 0x128);
