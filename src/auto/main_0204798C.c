@@ -49,7 +49,7 @@ void func_0204798c(void)
 
     u8 *g = data_021600ac;
     register s32 zero = 0;
-    register s32 triggered = 0;
+    s32 triggered = 0;
     u8 *obj;
     s32 one = 1;
     Vec pos;
