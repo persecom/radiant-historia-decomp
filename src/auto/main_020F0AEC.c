@@ -48,9 +48,9 @@ static inline void ProjectMatrices_F0FD0(const Vec_F0FD0 *pos,s32 *outX,s32 *out
 }
  static inline void ProjectMatrices_F0FD0b(const Vec_F0FD0 *pos,s32 *outX,s32 *outY,const s32 *m,const s32 *p){
  s32 z,x,y,sy,sx,py,px; s64 inv;
- x=m[9]+(s32)(((s64)pos->x*m[0]+(s64)pos->y*m[3]+(s64)pos->z*m[6])>>12);
- y=m[10]+(s32)(((s64)pos->x*m[1]+(s64)pos->y*m[4]+(s64)pos->z*m[7])>>12);
- z=m[11]+(s32)(((s64)pos->x*m[2]+(s64)pos->y*m[5]+(s64)pos->z*m[8])>>12);
+ x=m[9]+(s32)(((s64)pos->y*m[3]+(s64)pos->x*m[0]+(s64)pos->z*m[6])>>12);
+ y=m[10]+(s32)(((s64)pos->y*m[4]+(s64)pos->x*m[1]+(s64)pos->z*m[7])>>12);
+ z=m[11]+(s32)(((s64)pos->y*m[5]+(s64)pos->x*m[2]+(s64)pos->z*m[8])>>12);
  func_02002028(p[15]+(s32)(((s64)x*p[3]+(s64)y*p[7]+(s64)z*p[11])>>12));
  px=p[12]+(s32)(((s64)x*p[0]+(s64)y*p[4]+(s64)z*p[8])>>12);
  py=p[13]+(s32)(((s64)x*p[1]+(s64)y*p[5]+(s64)z*p[9])>>12);
@@ -265,7 +265,7 @@ node=*(u8**)(data_02160af0+0x70);
 if(node){pm.p=data_02170204;pm.m=(s32*)data_02170248;while(node){
 s32 sx,sy; s32 zero;
 obj=*(u8**)node;
-ProjectMatrices_F0FD0b((Vec_F0FD0*)(node+4),&sx,&sy,pm.p,pm.m);
+ProjectMatrices_F0FD0b((Vec_F0FD0*)(node+4),&sx,&sy,pm.m,pm.p);
 if(!(*(u32*)(node+20)&16)){u32 id=*(u16*)(obj+0x1b8);if(id>10000&&id<10999){if(sx<-48||sx>304||sy<-48||sy>256)goto next;}}
 zero=0;
 if(*(u32*)(node+20)&1){u32 param;if(*(u32*)(obj+0xf4))func_0210bcc8(obj);func_021205ec(0x17,data_02170248,12);func_021205ec(0x19,obj+0xa0,12);param=0x1f0080;func_021205ec(0x29,&param,1);func_0211e078(obj);}
