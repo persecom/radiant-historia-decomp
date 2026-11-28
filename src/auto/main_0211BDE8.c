@@ -17,7 +17,7 @@ typedef struct List_0211c424 { u16 count; u16 pad; Unk_0211c424 *entries; } List
 typedef struct Callbacks_0211c424 { u8 pad[0x20]; void (*before)(void *, void *, u16); void (*after)(void *, void *, u16); } Callbacks_0211c424;
 
 extern void func_02008df0(s32, void *, s32);
- extern u8 *__restrict data_021701f8;
+ extern u8 *data_021701f8;
 s32 func_0211c5d4(u8 *);
 static inline u16 FlipX_0211c1f8(u32 *p, s32 shape) {
     u16 x;
