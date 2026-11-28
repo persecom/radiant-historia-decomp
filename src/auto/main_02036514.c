@@ -93,8 +93,8 @@ void func_02036514(u8 *arg0)
     Actor *actor = (Actor *)arg0;
     Context *ctx = (Context *)actor->ctx;
     s32 next = 0;
-    State *state = ctx->state;
     Actor *target = ctx->target;
+    State *state = ctx->state;
     Vec vec;
 
     switch (state->phase) {
