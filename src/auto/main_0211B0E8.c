@@ -23,6 +23,13 @@ return mode;
  shape=(s32)(a&0xc000)>>14;
  return size[data_02144d6c[shape]];
  }
+static inline s32 DimTable_bb3c(u32 a, const u16 (*table)[4]) {
+  u32 size; s32 shape;
+  a &= 0xc000c000;
+  size=(a&0xc0000000)>>30;
+  shape=(s32)(a&0xc000)>>14;
+  return table[shape][size];
+}
 static inline s32 Double_bb3c(u32 a) { return Mode_bb3c(a)==0x300; }
 static inline void GetDouble_bb3c(u32 a,s32 *result) { *result=Double_bb3c(a); }
 static inline void SetMode_bb3c(u32 *p,s32 mode) {
@@ -225,7 +232,9 @@ void func_0211b584(s32 arg0, s32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5, u
     }
 }
 
+#pragma push
 #pragma opt_strength_reduction off
+#pragma optimization_level 4
 void func_0211b614(void *dst, void *src, s32 sx, s32 sy, s32 dx, s32 dy, s32 dw, s32 dh, s32 w, s32 h) {
     s32 ey = sy + h;
     u16 *p = (u16 *)src + 6;
@@ -236,12 +245,12 @@ void func_0211b614(void *dst, void *src, s32 sx, s32 sy, s32 dx, s32 dy, s32 dw,
     s32 x, xx;
     for (; sy < ey; sy++, yy++) {
         for (x = sx, xx = dx; x < ex; x++, xx++) {
-            u16 *q = p + tile_offset(x, sy, sh, sw);
-            ((u16 *)dst)[tile_offset(xx, yy, dh, dw)] = *q;
+            u16 *q = p + tile_offset(x, sy, sw, sh);
+            ((u16 *)dst)[tile_offset(xx, yy, dw, dh)] = *q;
         }
     }
 }
-#pragma opt_strength_reduction on
+#pragma pop
 void func_0211b83c(u8 *dst, u8 *src, s32 srcX, s32 srcY, s32 dstX, s32 dstY, s32 dstStride, s32 width, s32 height) {
     s32 srcStride = (u32)(*(u16 *)src) >> 3;
     s32 endY = srcY + height;
@@ -319,7 +328,8 @@ void func_0211b9e8(void *dst, void *src, s32 x, s32 y, s32 dx, s32 dy, s32 dw, s
  }
 }
 
-#pragma opt_lifetimes off
+#pragma push
+#pragma opt_loop_invariants off
 void func_0211bb3c(const s32 *m, u32 *sprite, const Vec2_bb3c *translation) {
     Vec2_bb3c pos;
     s16 x = (s16)((*sprite & 0x1ff0000) >> 16);
@@ -369,4 +379,4 @@ void func_0211bb3c(const s32 *m, u32 *sprite, const Vec2_bb3c *translation) {
     pos.y += translation->y;
     *sprite = (*sprite & 0xfe00ff00) | ((pos.y >> 12) & 255) | (((pos.x >> 12) & 511) << 16);
 }
-#pragma opt_lifetimes on
+#pragma pop
