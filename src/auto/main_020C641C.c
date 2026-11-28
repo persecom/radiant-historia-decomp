@@ -137,7 +137,7 @@ extern void func_020c738c(void *, s32, s32);
 extern s32 func_020c73c0();
 extern void func_021098ac(void *);
 extern void func_020a3bbc(u16);
- extern u32 data_02160220[5];
+ extern s16 data_02160220[10];
 extern s16 data_02162908[4];
 extern u16 data_021628f8;
 extern u16 data_021626aa;
