@@ -379,6 +379,7 @@ extern u32 data_02145c1c;
 extern u32 data_0215f820[128];
 extern void func_02010738(u32);
 extern void func_02009008(const void *, void *, u32);
+#pragma push
 #pragma optimization_level 2
 #pragma opt_propagation off
 u32 func_020108d8(u32 arg0, void *arg1, u32 arg2, u32 arg3) {
@@ -400,8 +401,7 @@ arg1=(u8 *)arg1+chunk;arg2+=chunk;arg3-=chunk;
 }
 func_0201076c();func_02010f58();data_02145c1c=cached_page;return ret;
 }
-#pragma optimization_level 3
-#pragma opt_propagation on
+#pragma pop
 void func_020109f4(void) {
     u32 *p = *(u32 **)(data_0215f760 + 8);
     if (p == NULL) {
