@@ -13,7 +13,6 @@ extern void func_020f4668(void *);
 
 extern u8 *data_02160a74;
 extern u8 *data_02160110;
-typedef struct { s32 two; u8 **flag; } Case2_0203d2d4;
 extern u8 *data_02160258;
 extern BOOL func_020df03c(s32);
 extern void func_020a5ce4(void *);
