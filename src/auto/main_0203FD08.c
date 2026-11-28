@@ -23,7 +23,10 @@ extern void func_0204680c(u32), func_0210c5dc(void *);
 extern u32 data_0216bf84, data_02162830, data_02162868, data_02162834, data_0216281c, data_02162820, data_02162870, data_021600a8, data_021600f0, data_021600b8, data_02155c3c;
 extern u8 *data_02160204;
 extern u32 D_0203FD08_a9c, D_0203FD08_aa0, D_0203FD08_aa4, D_0203FD08_aa8, D_0203FD08_ac0, D_0203FD08_ac8, D_0203FD08_acc, D_0203FD08_ad0, D_0203FD08_ad4, D_0203FD08_ad8, D_0203FD08_adc;
-#pragma opt_cross_jump off
+#pragma push
+#pragma opt_tail_merge off
+#pragma opt_dead_code off
+#pragma peephole off
 u32 func_0203fd08(void) {
     typedef struct {
         u32 x, y, z;
@@ -288,7 +291,8 @@ scene_transition:
                     func_0210c5dc(entry);
                 }
             }
-            *(u8 **)(data_02160204 + 0xe4) = NULL;
+            mgr = *(u8 *volatile *)&data_02160204;
+            *(u8 **)(mgr + 0xe4) = NULL;
         }
         mgr = *(u8 *volatile *)&data_02160204;
         *(u8 **)(mgr + 0xe4) = NULL;
@@ -418,3 +422,4 @@ finish:
     data_02162870 = 0;
     return data_02146324[3];
 }
+#pragma pop
