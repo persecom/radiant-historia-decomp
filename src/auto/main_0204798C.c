@@ -51,7 +51,7 @@ void func_0204798c(void)
     register s32 zero = 0;
     s32 triggered = 0;
     u8 *obj;
-    s32 one = 1;
+    s32 one = 2;
     Vec pos;
 
     if (g && (*(u8 **)(g + 0x68)) && (*(u8 **)((*(u8 **)(g + 0x68)) + 0xb0))) {
