@@ -2,7 +2,8 @@
 #include "common.h"
 
 #pragma push
-#pragma optimization_level 2
+#pragma optimization_level 3
+#pragma opt_loop_invariants off
 s32 func_020fe83c(void)
 {
   u8 **new_var2;
