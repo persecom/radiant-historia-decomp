@@ -98,7 +98,7 @@ void func_020cb320(void) {
     u8 j;
     u8 k;
     u8 n;
-    const s32 stride = 0x50;
+    s32 stride = 0x50;
     s32 texH = 2;
     s32 zero;
     s32 off;
