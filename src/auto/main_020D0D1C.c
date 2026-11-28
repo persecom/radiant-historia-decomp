@@ -1,7 +1,8 @@
 /* 1 function from 0x020D0D1C to 0x020D28E4 (main), found by ds-decomp. */
 #include "common.h"
 
-#pragma optimization_level 2
+#pragma optimization_level 4
+#pragma opt_propagation off
 void func_020d0d1c(void)
 {
     extern u8 *data_02160244, *data_02160110, *data_02160204, *data_02160a6c, *data_02160090, *data_0216011c, *data_02160a74, *data_02160260, *data_021601e8, *data_02160250;
