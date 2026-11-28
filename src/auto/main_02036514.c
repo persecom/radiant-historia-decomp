@@ -4,62 +4,17 @@
 extern void func_020d9ea8(s32, s32);
 extern u8 *func_0205bad4(u8 *);
 
+#pragma push
+#pragma optimization_level 4
+#pragma opt_loop_invariants off
 void func_02036514(u8 *arg0)
 {
-    typedef struct {
-        s32 x, y, z;
-    } Vec;
-    typedef struct {
-        u16 phase;
-        volatile s16 timer;
-        volatile s16 timer2;
-        s16 unk06;
-        u16 flags;
-        s16 duration;
-        Vec delta;
-        Vec savedActor;
-        Vec savedTarget;
-        s16 timer30;
-    } State;
-    typedef struct {
-        Vec pos;
-        u8 pad0c[0x58];
-        s32 unk64;
-        u8 pad68[0x10];
-        s32 speed;
-        u32 unk7c;
-        u32 flags;
-        u8 pad84[8];
-        u16 unk8c;
-        u16 id;
-        u8 pad90[0x44];
-        Vec savedPos;
-        u8 pade0[0x18];
-        s32 unkf8;
-        u8 padfc[0x1c];
-        u8 *model;
-        u8 pad11c[0xc];
-        u8 *ctx;
-        u8 pad12c[0x66];
-        u8 alpha;
-    } Actor;
-    typedef struct {
-        Actor *target;
-        u8 pad04[0x88];
-        State *state;
-    } Context;
-    typedef struct Node {
-        Actor *actor;
-        u8 pad04[0x14];
-        struct Node *next;
-    } Node;
-    typedef struct {
-        u8 *object;
-        u8 pad04[0x1c];
-        s32 scaleX;
-        s32 scaleY;
-    } Effect;
-
+    typedef struct { s32 x, y, z; } Vec;
+    typedef struct { u16 phase; volatile s16 timer; volatile s16 timer2; s16 unk06; u16 flags; s16 duration; Vec delta; Vec savedActor; Vec savedTarget; s16 timer30; } State;
+    typedef struct { Vec pos; u8 pad0c[0x58]; s32 unk64; u8 pad68[0x10]; s32 speed; u32 unk7c; u32 flags; u8 pad84[8]; u16 unk8c; u16 id; u8 pad90[0x44]; Vec savedPos; u8 pade0[0x18]; s32 unkf8; u8 padfc[0x1c]; u8 *model; u8 pad11c[0xc]; u8 *ctx; u8 pad12c[0x66]; u8 alpha; } Actor;
+    typedef struct { Actor *target; u8 pad04[0x88]; State *state; } Context;
+    typedef struct Node { Actor *actor; u8 pad04[0x14]; struct Node *next; } Node;
+    typedef struct { u8 *object; u8 pad04[0x1c]; s32 scaleX; s32 scaleY; } Effect;
     extern u8 *data_02160a74;
     extern u8 *data_02160244;
     extern u8 *data_02160204;
@@ -89,7 +44,6 @@ void func_02036514(u8 *arg0)
     extern u8 *func_020ec950(s32);
     extern void func_020ec548(u8 *);
     extern void func_020de078(void);
-
     Actor *actor = (Actor *)arg0;
     Context *ctx = (Context *)actor->ctx;
     s32 next = 0;
@@ -97,11 +51,9 @@ void func_02036514(u8 *arg0)
     Actor *target = ctx->target;
     State *state = ctx->state;
     Vec vec;
-
     switch (state->phase) {
     case 0: {
         Node *node;
-
         func_020d9ea8(8, next);
         state->savedTarget = target->pos;
         for (node = (Node *)func_0205bad4((u8 *)ctx); node != NULL; node = node->next) {
@@ -116,11 +68,9 @@ void func_02036514(u8 *arg0)
         next = 1;
         break;
     }
-
     case 1: {
         s32 zero = 0;
         s32 one = 1;
-
         if (!(state->flags & 1)) {
             actor->speed = 0x8fc;
             func_02033274(arg0, target->pos.x - 0x14000, target->pos.y, target->pos.z);
@@ -138,11 +88,9 @@ void func_02036514(u8 *arg0)
         }
         break;
     }
-
     case 2: {
         s32 eight = 8;
         s32 zero = 0;
-
         if (!(state->flags & 1)) {
             func_020dd810(arg0, 0x14, next);
             func_020331d0((u8 *)state, 1, 1);
@@ -167,7 +115,6 @@ void func_02036514(u8 *arg0)
             u16 done = 0;
             u16 total = 0;
             Node *node;
-
             for (node = (Node *)func_0205bad4((u8 *)ctx); node != NULL; node = node->next) {
                 Actor *obj = node->actor;
                 if (obj != NULL && obj->model != NULL) {
@@ -206,13 +153,11 @@ void func_02036514(u8 *arg0)
         }
         break;
     }
-
     case 3: {
         s32 two = 2;
         s32 one = 1;
         s32 z = 0x259000;
         s32 effectId = 0x7d3;
-
         if (!(state->flags & 1)) {
             actor->alpha = 100;
             target->alpha = 10;
@@ -226,7 +171,6 @@ void func_02036514(u8 *arg0)
             }
             target->unkf8 = one;
             func_020d2af4(0, 0x1f, 0x1f, one, 0x2bc);
-
             vec.x = 0x80000;
             vec.y = 0x60000;
             vec.z = z;
@@ -240,7 +184,6 @@ void func_02036514(u8 *arg0)
             vec.z = z;
             func_020ec8cc(func_020c1370(two, &vec, effectId, 8, 0x200), 0, 0);
             func_020ec8cc(func_020c1370(3, &vec, effectId, 6, 0x380), 0, 0);
-
             vec = state->savedTarget;
             vec.y += 0xa000;
             func_020d9058(&vec);
@@ -252,7 +195,6 @@ void func_02036514(u8 *arg0)
         }
         break;
     }
-
     case 4: {
         if (!(state->flags & 0x10)) {
             if (func_020d2af4(next, next - 1, next, 1, 0x2bc)) {
@@ -289,33 +231,12 @@ void func_02036514(u8 *arg0)
             u16 i;
             s32 anim, x, y, ticks, z;
             u16 bit;
-
             for (i = 0; i < 4; i++) {
                 switch (i) {
-                case 0:
-                    anim = 1;
-                    ticks = 3;
-                    x = target->pos.x + 0xa000;
-                    y = target->pos.y;
-                    break;
-                case 1:
-                    anim = 0xa;
-                    ticks = 3;
-                    x = target->pos.x - 0x1e000;
-                    y = target->pos.y;
-                    break;
-                case 2:
-                    anim = 0x15;
-                    ticks = 3;
-                    x = target->pos.x + 0x14000;
-                    y = target->pos.y;
-                    break;
-                case 3:
-                    anim = 0x1c;
-                    ticks = 1;
-                    x = target->pos.x;
-                    y = target->pos.y;
-                    break;
+                case 0: anim = 1; ticks = 3; x = target->pos.x + 0xa000; y = target->pos.y; break;
+                case 1: anim = 0xa; ticks = 3; x = target->pos.x - 0x1e000; y = target->pos.y; break;
+                case 2: anim = 0x15; ticks = 3; x = target->pos.x + 0x14000; y = target->pos.y; break;
+                case 3: anim = 0x1c; ticks = 1; x = target->pos.x; y = target->pos.y; break;
                 }
                 z = target->pos.z;
                 bit = (u16)(0x20 << i);
@@ -381,13 +302,11 @@ void func_02036514(u8 *arg0)
         }
         break;
     }
-
     case 5: {
         s32 baseX = 0x80000;
         s32 zero = 0;
         s32 one = 1;
         s32 four = 4;
-
         func_020d907c((u8 *)target);
         (*(u8 **)data_02160244)[0x6c] = one;
         if (!(state->flags & 1)) {
@@ -421,7 +340,6 @@ void func_02036514(u8 *arg0)
         }
         break;
     }
-
     case 9: {
         if (!(state->flags & 1)) {
             state->timer++;
@@ -471,7 +389,6 @@ void func_02036514(u8 *arg0)
         }
         break;
     }
-
     case 10: {
         s32 zero = 0;
         s32 one = 1;
@@ -513,13 +430,11 @@ void func_02036514(u8 *arg0)
         }
         break;
     }
-
     case 11: {
         s32 zero = 0;
         s32 one = 1;
         s32 y;
         Node *node;
-
         if (!(state->flags & 1)) {
             target->flags |= 2;
             target->pos.y = actor->pos.y - 0x3c000;
@@ -585,7 +500,6 @@ void func_02036514(u8 *arg0)
         }
         break;
     }
-
     case 19: {
         if (!(state->flags & 1)) {
             u8 *entry = func_020f0a5c(*(u16 *)(data_02160204 + 0x7c));
@@ -622,7 +536,6 @@ void func_02036514(u8 *arg0)
             u16 total = 0;
             u16 done = 0;
             Node *node;
-
             for (node = (Node *)func_0205bad4((u8 *)ctx); node != NULL; node = node->next) {
                 Actor *obj = node->actor;
                 if (obj != NULL && obj->model != NULL) {
@@ -663,7 +576,6 @@ void func_02036514(u8 *arg0)
         if (state->flags & 4) {
             Effect *effect;
             u8 *obj;
-
             effect = (Effect *)func_020ec950(9);
             if (effect != NULL) {
                 effect->scaleX += 0x100;
@@ -700,7 +612,6 @@ void func_02036514(u8 *arg0)
         }
         break;
     }
-
     case 20: {
         s32 one = 1;
         if (!(state->flags & 1)) {
@@ -735,7 +646,6 @@ void func_02036514(u8 *arg0)
         }
         break;
     }
-
     default:
         break;
     }
@@ -743,3 +653,4 @@ void func_02036514(u8 *arg0)
         func_020331b0((u8 *)state, next);
     }
 }
+#pragma pop
