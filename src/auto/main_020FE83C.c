@@ -1846,5 +1846,4 @@ s32 func_020fe83c(void)
     }
     return zero;
   }
-#pragma pop
 
