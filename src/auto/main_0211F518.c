@@ -30,7 +30,9 @@ return (u16)s|((u32)(u16)t<<16);
 }
 static inline s32 texfixed_021200f4(s32 v) { return (v << 8) >> 16; }
  static inline u32 texcoord_021200f4(s32 s,s32 t) {
-s32 x=texfixed_021200f4(s), y=texfixed_021200f4(t);
+s32 y, x;
+x=texfixed_021200f4(s);
+y=texfixed_021200f4(t);
 return (u16)x | ((u32)(u16)y << 16);
 }
 static inline u8 *dict_entry_0211fda4(u8 *dict,u32 index) {
@@ -85,7 +87,7 @@ void func_0211f518(u8 *arg0) {
 
     for (i = 0; i < count; i++) {
         u32 idx = src[1];
-        u32 offset = idx * 100;
+        u32 offset = (u16)idx * 100;
         u32 cached;
         s32 w;
         matrix = (s32 *)(data_02171864 + offset);
@@ -262,6 +264,7 @@ func_021205ec(0x1a,matrix,9);
 
 #pragma push
 #pragma optimization_level 3
+#pragma scheduling off
 void func_021200f4(u8 *p){
 s32 matrix[12];
 s32 clip[16];
@@ -345,7 +348,6 @@ func_021205ec(0x16,clip,16);
 }
 *(u8 **)p+=3;
 }
-#pragma pop
 void func_021204a8(void) {
  u8 *p;
  if (*(s32 *)(data_02173164+4)!=0) func_02120500();
