@@ -229,7 +229,7 @@ scroll_moved:
             } else if (data_021626a6 & 0x80) {
                 g = data_0216010c;
                 if (*(s16 *)(g + 0x50d4) <= 1) return;
-                if (g[0x50d6] < five) g[0x50d6]++;
+                if ((u32)g[0x50d6] < (u32)five) g[0x50d6]++;
                 data_0216010c[0x50d7]++;
                 g = data_0216010c;
                 if (*(s16 *)(g + 0x50d4) == g[0x50d7]) {
