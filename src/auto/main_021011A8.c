@@ -1,6 +1,8 @@
 /* 1 function from 0x021011A8 to 0x02102E60 (main), found by ds-decomp. */
 #include "common.h"
 
+#pragma push
+#pragma optimization_level 3
 s32 func_021011a8(void)
 {
     typedef struct { s32 x, y, z; } Vec11a8;
@@ -942,3 +944,4 @@ s32 func_021011a8(void)
 error_11a8:
     return 0;
 }
+#pragma pop
