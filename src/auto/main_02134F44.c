@@ -14,6 +14,12 @@ extern s32 func_02135920();
 extern s32 func_02135960(u8 *, s32, s32);
 extern void func_02135984(u8 *, s32, s32);
 extern u32 data_02175ab8[104];
+typedef struct {
+    u8 field_0[0x26];
+    u16 field_26;
+    u16 field_28;
+    u8 field_2a[0xa];
+} UnkEntry_02135d4c;
 extern void func_021147e8(void *, s32, s32);
 extern void func_0211470c(void *);
 extern void func_02135f0c(void *, u16 *, u16 *);
@@ -32,20 +38,18 @@ void func_02136138(void *,void *,u16);
 void func_02135abc(u8 *,s16 *,s32);
 void func_02135b1c(u8 *,s16 *,s32,s16 **);
 void func_02137f80(void *,s32,void *,void *);
-#pragma push
-#pragma opt_tail_merge off
-#pragma scheduling off
+#pragma optimization_level 4
 void func_02134f44(u8 *arg0){
+register u32 used;
 struct {s16 *ptr;s32 len;} buf[2],rem[2];
 s16 *out[2];
 u16 count,ca,cb;
-u32 samples;
-s32 len;
-u32 consumed;
-u32 used;
-s16 *src=0;
-s32 n;
-u8 *p=arg0;
+register u32 samples;
+register s32 len;
+register u32 consumed;
+register s16 *src=0;
+register s32 n;
+register u8 *p=arg0;
 u32 ua,ub;
 u16 i;
 if(*(s8 *)(p+3)==1){
@@ -129,8 +133,6 @@ func_02137f80(&buf[i],consumed,&buf[i],&rem[i]);
 }
 }
 }
-#pragma scheduling on
-#pragma pop
 void func_0213545c(u8 *arg0) {
     s32 i = 0;
     s32 n = ((s8)arg0[4] >= 1 && (s8)arg0[3] == 1 && (s8)arg0[2] == 2) ? 2 : (s8)arg0[3];
@@ -307,7 +309,6 @@ void func_021357e8(s32 arg0, s32 count, s32 arg2, u32 arg3, s32 arg4, u8 **arg5)
         i++;
     }
 }
-#pragma opt_strength_reduction on
 s32 func_02135920(u8 *arg0, s32 arg1) {
     s16 val = (arg1 >= 0) ? 0 : arg1;
     val = (-999 >= val) ? -999 : val;
@@ -375,45 +376,59 @@ void func_02135abc(u8 *arg0, s16 *arg1, s32 arg2) {
     }
 }
 
+#pragma push
+#pragma scheduling off
 void func_02135b1c(u8 *arg0, s16 *arg1, s32 count, s16 **out)
 {
-    s16 *new_var2;
-    s16 *left = *((s16 **)(((u8 *)data_021756d8) + 0x2b4));
-    s16 *right;
-    u8 *new_var;
-    u16 pos;
-    register s32 i;
-    out[0] = left;
-    new_var2 = (*((s16 **)(((u8 *)data_021756d8) + 0x2b4))) + (*((s32 *)(arg0 + 0xa4)));
-    right = new_var2;
-    out[1] = right;
-    pos = *((u16 *)(arg0 + 0xa8));
-    new_var = arg0 + 0xa8;
-    for (i = 0; (0, i) < count; i++) {
-        s32 v = ((3 * arg1[i]) + (2 * (*((s16 **)(arg0 + 0x9c)))[pos])) >> 2;
-        if (v > 32767) {
-            v = 32767;
-        } else if (v < -32768) {
-            v = -32768;
-        }
-        left[i] = v;
-        if ((arg0 && arg0) != 0) {
-        }
-        v = ((3 * arg1[i]) - (2 * (*((s16 **)(arg0 + 0x9c)))[pos])) >> 2;
-        if (v > 32767) {
-            v = 32767;
-        } else if (v < -32768) {
-            v = -32768;
-        }
-        right[i] = v;
-        pos++;
-        if (*((s32 *)(arg0 + 0xa4)) == pos) {
-            pos = 0;
-        }
+  s16 *new_var2;
+  s16 *left = *((s16 **) (((u8 *) data_021756d8) + 0x2b4));
+  s16 *right;
+  u8 *new_var;
+  u16 pos;
+  s32 i;
+  out[0] = left;
+  new_var2 = (*((s16 **) (((u8 *) data_021756d8) + 0x2b4))) + (*((s32 *) (arg0 + 0xa4)));
+  right = new_var2;
+  out[1] = right;
+  pos = *((u16 *) (arg0 + ((unsigned long) 0xa8)));
+  new_var = arg0 + 0xa8;
+  for (i = 0; ((0, i)) < count; i++)
+  {
+    s32 v = ((3 * arg1[i]) + (2 * (*((s16 **) (arg0 + 0x9c)))[pos])) >> 2;
+    if (v > 32767)
+    {
+      v = 32767;
     }
-    *((u16 *)new_var) = pos;
-}
+    else
+      if (v < (-32768))
+    {
+      v = -32768;
+    }
+    left[i] = v;
+    if ((arg0 && arg0) != 0)
+    {
+    }
+    v = ((3 * arg1[i]) - (2 * (*((s16 **) (arg0 + 0x9c)))[pos])) >> 2;
+    if (v > 32767)
+    {
+      v = 32767;
+    }
+    else
+      if (v < (-32768))
+    {
+      v = -32768;
+    }
+    right[i] = v;
+    pos++;
+    if ((*((s32 *) (arg0 + 0xa4))) == pos)
+    {
+      pos = 0;
+    }
+  }
 
+  *((u16 *) new_var) = pos;
+}
+#pragma pop
 void func_02135c00(void) {
     func_0213807c();
 }
@@ -468,6 +483,7 @@ void func_02135d24(u16 arg0) {
     }
 }
 
+#pragma push
 #pragma opt_propagation off
 void func_02135d4c(s32 arg0, u16 arg1)
 {
@@ -493,7 +509,7 @@ void func_02135d4c(s32 arg0, u16 arg1)
   *((u16 *) (((u8 *) arg0) + 0x26)) = arg1;
   *((u16 *) (((u8 *) arg0) + 0x28)) = eight;
 }
-#pragma opt_propagation on
+#pragma pop
 s16 func_02135d94(u8 *arg0) {
     return *(s16 *)(arg0 + 0x26);
 }
