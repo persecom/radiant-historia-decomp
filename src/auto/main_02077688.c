@@ -154,6 +154,8 @@ for(node=b.head;node;node=next){next=*(u8**)(node+24);if(node)func_0210c5dc(node
 for(node=c.head;node;node=next){next=*(u8**)(node+24);if(node)func_0210c5dc(node);}
 *(List_02077688**)(data_02160204+0x6c)=result;
 }
+#pragma optimization_level 3
+#pragma opt_propagation off
 void func_020781b0(u8 *arg0, u16 *arg1, u32 *arg2) {
     u32 r12 = 0;
     u16 keys;
@@ -200,6 +202,8 @@ void func_020781b0(u8 *arg0, u16 *arg1, u32 *arg2) {
             u16 baseAngle;
             s32 idx;
             s16 sinv, cosv;
+            s16 *cosp;
+            s32 scale;
 
             *(s32 *)(arg0 + 0x30) = 0;
             *(s32 *)(arg0 + 0x34) = 0;
@@ -213,10 +217,12 @@ void func_020781b0(u8 *arg0, u16 *arg1, u32 *arg2) {
 
             angle = (u16)((baseAngle + angle) % 0x10000);
             idx = angle >> 4;
-            cosv = data_0213a394[idx * 2 + 1];
+            cosp = &data_0213a394[idx * 2 + 1];
             sinv = data_0213a394[idx * 2];
-            *(s32 *)(arg0 + 0x38) = *(s32 *)(arg0 + 0x78) * sinv;
-            *(s32 *)(arg0 + 0x30) = *(s32 *)(arg0 + 0x78) * cosv;
+            scale = *(s32 *)(arg0 + 0x78);
+            cosv = *cosp;
+            *(s32 *)(arg0 + 0x38) = scale * sinv;
+            *(s32 *)(arg0 + 0x30) = scale * cosv;
 
             if (data_02151fca / 182 == 21) {
                 *(s32 *)(arg0 + 0x38) += (*(s32 *)(arg0 + 0x38) * 5) / 10;
@@ -236,3 +242,4 @@ void func_020781b0(u8 *arg0, u16 *arg1, u32 *arg2) {
     }
 }
 #pragma opt_propagation on
+#pragma optimization_level 4
