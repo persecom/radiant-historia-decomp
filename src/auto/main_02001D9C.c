@@ -162,6 +162,7 @@ s32 func_02002214(const s32 *v) {
 
 #pragma push
 #pragma opt_common_subs off
+static inline s32 vec3_y_of(const Vec3 *v) { return v->y; }
 void func_02002274(const Vec3 *pSrc, Vec3 *pDst)
 {
   s64 t = ((s64) pSrc->y) * pSrc->y;
