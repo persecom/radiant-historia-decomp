@@ -21,7 +21,6 @@ typedef struct {
 
 extern u8 *data_021600ac;
 extern u8 *data_021600c0;
-typedef struct { u8 f0; u8 state; u16 counter; u8 rest[0x100]; } Unk_02055994;
 extern u32 data_02155c3c;
 extern const UnkData_02055c90 data_0213f31c;
 extern char data_02146550[];
@@ -342,9 +341,10 @@ if (data_021600c0 != NULL) {func_0210c5dc(data_021600c0); data_021600c0 = NULL;}
 
 void *func_02055dd8(u16);
 #pragma push
-#pragma optimization_level 4
+#pragma optimization_level 3
 void func_02055994(void)
 {
+  u8 *p = data_021600c0;
   u8 i;
   u8 *new_var;
   u16 *new_var3;
@@ -352,8 +352,6 @@ void func_02055994(void)
   u8 k;
   u8 *n;
   int new_var2;
-  u8 *p;
-  p = data_021600c0;
   if (!p[0])
   {
     return;
