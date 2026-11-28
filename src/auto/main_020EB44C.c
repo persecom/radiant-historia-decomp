@@ -140,8 +140,6 @@ s32 func_020eb44c(u8 *arg0, u16 arg1, s32 arg2, void *arg3, s32 arg4) {
             if (!func_0210a7e4(*(void **)(*(u8 **)(*(u8 **)(arg0 + 8) + 0x58) + 0x14), buf_34, 0)) { return 0; }
         } else { *(void **)(*(u8 **)(*(u8 **)(arg0 + 8) + 0x58) + 0x14) = arg3; }
 
-#pragma push
-#pragma optimization_level 1
         if (arg1 >= 0xfa1 && arg1 <= 0xfb4) {
             u32 v1c = 0;
             struct { u32 a : 4; u32 b : 4; u32 c : 24; } hdr;
@@ -190,7 +188,6 @@ s32 func_020eb44c(u8 *arg0, u16 arg1, s32 arg2, void *arg3, s32 arg4) {
             func_02118a54(v2c, *(s32 *)(arg0 + 0x24), 0, *(void **)(*(u8 **)(*(u8 **)(arg0 + 8) + 0x58) + 0x10));
             *(void **)(arg0 + 0) = src;
             *(void **)(arg0 + 4) = v2c;
-#pragma pop
         } else {
             *(void **)(arg0 + 4) = NULL;
             *(void **)(arg0 + 0) = NULL;
