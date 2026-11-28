@@ -8,7 +8,7 @@ extern u16 data_021626a8;
 extern s32 func_02064b84(s32, s32, s32, s32);
 extern void func_0210d27c(s32);
 extern s32 func_020df38c(s32, s32);
-#pragma optimization_level 3
+#pragma optimization_level 2
 void func_020e5968(void) {
 extern u8 *data_02160a74,*data_02160110,*data_02160260,*data_0216011c,*data_02160204,*data_02160a6c,*data_02160244;
 extern u16 data_021626a8,data_021626a6,data_021628f8,data_021628fa,data_02162908[];
