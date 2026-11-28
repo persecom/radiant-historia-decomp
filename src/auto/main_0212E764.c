@@ -27,6 +27,7 @@ extern u8 data_0215a0d0[8];
 extern u32 data_02174524[0x100];
 extern u32 data_021744ec[5];
 extern u32 data_021744d8[4];
+extern u32 data_021744d8_alias[4] __attribute__((alias("data_021744d8")));
 extern s32 func_02138500(void);
 extern void func_0213807c(void);
 extern void func_0212eaa4(void);
@@ -83,6 +84,8 @@ s32 func_0212e7f0(u32 arg0, void *arg1) {
 void func_0212ea64(void);
 void func_0212ea90(void);
 void func_0212e764(void);
+#pragma push
+#pragma optimization_level 4
 void func_0212e860(void *arg)
 {
   u32 value;
@@ -144,6 +147,7 @@ void func_0212e860(void *arg)
   data_02174524[1] = zero;
   func_020062d8(data_021746c8, func_0212e764, zero, ((p->words[5] + 3) & (~3)) + p->words[8], p->words[8], new_var[12]);
 }
+#pragma pop
 BOOL func_0212ea3c(void) {
     return func_0212ea54() != 0;
 }
@@ -556,25 +560,26 @@ BOOL func_0212f3cc(u8 *arg0, s32 arg1) {
 
 extern void func_0212f178();
 extern u32 data_02145914[];
-#pragma opt_scheduling off
-s32 func_0212f3fc(u8 *arg0, u32 arg1) {
+#pragma push
+#pragma scheduling off
+#pragma optimization_level 4
+s32 func_0212f3fc(u8 *arg0, s32 arg1) {
     s32 rem;
     s32 result;
-    if (*(s32 *)(arg0 + 0xc) < (s32)arg1) {
+    if (*(s32 *)(arg0 + 0xc) < arg1) {
         func_0212f178(arg0);
     }
-    if ((s32)arg1 > *(s32 *)(arg0 + 0xc)) {
+    if (arg1 > *(s32 *)(arg0 + 0xc)) {
         *(s32 *)(arg0 + 0x10) += *(s32 *)(arg0 + 0xc);
         *(s32 *)(arg0 + 0xc) = 0;
         return 0;
     }
-    rem = *(s32 *)(arg0 + 0xc) - (s32)arg1;
+    rem = *(s32 *)(arg0 + 0xc) - arg1;
     result = data_02145914[arg1] & (*(s32 *)(arg0 + 8) >> rem);
     *(s32 *)(arg0 + 0xc) = rem;
-    *(s32 *)(arg0 + 0x10) += (s32)arg1;
+    *(s32 *)(arg0 + 0x10) += arg1;
     return result;
 }
-#pragma opt_scheduling reset
 void *func_0212f468(void *arg0) {
     return *(void **)((u8 *)arg0 + 0x10);
 }
