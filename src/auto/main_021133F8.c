@@ -10,10 +10,6 @@ typedef struct {
     s32 field_1c;
 } Unk_02114068;
 
-static inline s32 getUnk_02114068Field(Unk_02114068 *p) {
-    return p->field_1c;
-}
-
 typedef struct {
     u16 a[5][2];
 } UnkStruct20_u16;
@@ -551,9 +547,9 @@ void func_0211405c(void) {
 extern void func_02114160(u8 *);
 #pragma opt_propagation off
 void func_02114068(u8 *arg0) {
-    u32 *p = *(u32 **)(arg0 + 4);
+    Unk_02114068 *p = *(Unk_02114068 **)(arg0 + 4);
     func_020094e0(arg0[0x3c]);
-    if (p[7] != 0) {
+    if (getUnk_02114068Field(p) != 0) {
         func_02009558(arg0[0x3c], 0xffff);
     }
     func_02114160(arg0);
