@@ -614,7 +614,7 @@ s32 func_0211809c(u8 *arg0, const u16 * __restrict arg1, u16 arg2) {
     if (cur <= end + 1 && *(u16 *)(arg0 + 4) <= end) valid = 1;
     avail = valid ? (u16)(end - cur + 1) : 0;
     if ((s32)(avail >= 1) != 0) {
-        u32 bank = *(u32 *)arg0;
+        u32 bank = *(volatile u32 *)arg0;
         u8 *base = data_0216e274 + bank * 0x540;
         u16 *oam = (u16 *)(base + 0x100 + *(volatile u16 *)(arg0 + 8) * 8);
         oam[0] = arg1[0];
