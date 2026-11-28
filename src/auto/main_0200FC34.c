@@ -61,7 +61,7 @@ extern void func_0200fa74(void *, s32);
 
 extern u8 data_0215f0c0[];
 typedef struct Link { void *unused; void *arg; void (*cb)(void *, u32, u32); } Link;
-extern Link *data_0215f640[8];
+extern Link *data_0215f640;
 extern u32 data_0215f660[];
 extern u32 data_0215d058[];
 extern void func_02008e68(s32, void *, s32);
