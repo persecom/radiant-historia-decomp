@@ -426,7 +426,7 @@ void func_020333b8(RHArg *arg)
 
     case 21: {
         register Vec *v = &vec;
-        register s32 four = 4;
+        s32 four = 4;
         u16 i;
         u16 count;
         u16 flags;
