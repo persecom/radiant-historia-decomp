@@ -1106,7 +1106,10 @@ src/auto/main_020EAAE0.c:
     .text start:0x020eaae0 end:0x020eb180
 
 src/auto/main_020EB180.c:
-    .text start:0x020eb180 end:0x020ec12c
+    .text start:0x020eb180 end:0x020eb44c
+
+src/auto/main_020EB44C.c:
+    .text start:0x020eb44c end:0x020ec12c
 
 src/auto/main_020EC12C.c:
     complete
