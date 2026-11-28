@@ -29,7 +29,7 @@ void func_020860e4(void) {
     s32 one = 1;
     u8 *st = *(u8 **)(g + 0x44);
     s32 handled = 0;
-    register s32 six asm("r7") = 6;
+    s32 six = 6;
     s32 i;
     switch (st[0]) {
     case 0:
@@ -282,7 +282,6 @@ list_sound:
         }
         break;
     }
-#pragma opt_propagation off
     case 5:
         g[0x50de] = handled; g = data_0216010c;
         if (*(u16 *)(g + 0x48ac + g[0x50d7] * 0x40) == 0xe00) g[0x50de] = (u8)(six - 7);
@@ -304,7 +303,6 @@ list_sound:
         *(s16 *)(data_0216010c + 0x5382) &= ~2;
         *(s16 *)(data_0216010c + 0x5382) &= ~4;
         st[0] = 7; break;
-#pragma opt_propagation on
     case 6:
         st[0] = one;
         for (i = 0; i < 10; i = (s16)(i + 1)) {
