@@ -27,12 +27,6 @@ extern void func_02109ea8(void *);
 extern void *data_02155c3c;
 extern u32 data_02162564[];
 extern u32 func_0210a498(u32 *);
-#pragma push
-#pragma optimization_level 4
-typedef struct { s16 flags, x, y, width, height, tx, ty, tz, sx, sy; } Geo021098ac;
-
-#pragma push
-#pragma opt_loop_invariants off
 void func_021098ac(s16 *arg0) {
     s32 tx = arg0[5], ty = arg0[6], tz = arg0[7];
     s32 y = arg0[2] << 12;
