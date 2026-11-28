@@ -72,8 +72,8 @@ extern void func_0200fedc(u32, u32, u32);
 #pragma opt_lifetimes off
 void func_0200fc34(s32 arg0, s32 arg1) {
     u32 irq = func_02008128();
-    void **node = *(void ***)&data_0215d058[2428];
-    void ***prev = (void ***)&data_0215f640;
+    void ***prev = (void ***)&data_0215f660[-8];
+    void **node = *(void ***)&data_0215f640;
     while (node != NULL) {
         void (*cb)(void *, s32, s32) = (void (*)(void *, s32, s32))node[2];
         if (cb != NULL) {
@@ -89,4 +89,3 @@ void func_0200fc34(s32 arg0, s32 arg1) {
     }
     func_0200813c(irq);
 }
-#pragma opt_lifetimes reset
