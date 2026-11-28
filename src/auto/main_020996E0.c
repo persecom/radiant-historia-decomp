@@ -25,6 +25,9 @@ extern void func_0210c5dc(void *);
 extern void func_020eb0f8(void);
 extern s32 func_0209cb14(s32, s32);
 extern s32 func_02064b3c(s32, s32, s32, s32);
+#pragma push
+#pragma optimization_level 3
+#pragma opt_loop_invariants off
 void func_020996e0(void) {
     typedef struct {
         s16 x;
@@ -505,3 +508,4 @@ enable_last_pair:
         *(s16 *)(work + 0x736) = *(s16 *)(work + 0x734);
     }
 }
+#pragma pop
