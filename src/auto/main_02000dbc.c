@@ -25,7 +25,6 @@ void func_02008414(void);
 
 #pragma thumb on
 
-typedef struct { s32 x, y, z, w; } Zeros0dbc;
 void func_02000dbc(volatile s32 *p, s32 a, s32 b)
 {
   p[0] = b;
