@@ -41,6 +41,9 @@ extern s32 func_0205bcb0(void *, s32);
 extern u8 *func_020ec950(s32);
 extern s32 func_020332c8(u8 *);
 extern void func_020ec548(u8 *);
+#pragma push
+#pragma optimization_level 3
+#pragma opt_loop_invariants off
 void func_020333b8(RHArg *arg)
 {
     typedef struct {
@@ -425,8 +428,8 @@ void func_020333b8(RHArg *arg)
         break;
 
     case 21: {
-        Vec *v = &vec;
-        s32 four = 4;
+        register Vec *v = &vec;
+        register s32 four = 4;
         u16 i;
         u16 count;
         u16 flags;
