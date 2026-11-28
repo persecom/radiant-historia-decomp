@@ -3,6 +3,7 @@
 typedef struct { void *base; u16 ids[4]; } Entry021157d0;
 typedef struct { u8 header[0x38]; u32 count; } Header_0216cad4;
 extern Header_0216cad4 data_0216cad4;
+extern u32 data_0216cad0[1];
 extern void func_02115df0(void *,s32,s32,s32);
 extern void func_02009008(void *,void *,u32);
 extern void func_02008f74(void *,s32,u32);
