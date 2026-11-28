@@ -376,7 +376,7 @@ list_sound:
                     *(s16 *)(data_0216010c + 0x5382) |= 1;
                 else *(s16 *)(data_0216010c + 0x5382) &= ~1;
             } else if ((data_021626a6 & 0x40) && g[0x614] != 1) {
-                data_0216010c[0x50de] = (u8)func_020851f8((s8)g[0x50de], one, 0, (s16)(g[0x614] - 1), sound);
+                data_0216010c[0x50de] = (u8)func_020851f8(sel, one, 0, (s16)(g[0x614] - 1), sound);
                 func_0210d27c(sound); g = data_0216010c;
                 if (func_02087cf4(g[0x50d7], (s8)g[0x50de]) == 1)
                     *(s16 *)(data_0216010c + 0x5382) |= 1;
