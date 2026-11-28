@@ -54,7 +54,6 @@ return *(u32 *)(ctx+(idx>>5)*4+0xcc)&(1u<<(idx&31));
 static inline void SetMatrixCache(u8 *ctx,u32 idx) {
 *(u32 *)(ctx+(idx>>5)*4+0xcc)|=1u<<(idx&31);
 }
-static inline s32 mul12_0211f518(s32 a, s32 b) { return (s32)(((long long)a * b) >> 12); }
 #pragma push
 #pragma opt_propagation off
 #pragma opt_loop_invariants off
@@ -120,8 +119,7 @@ void func_0211f518(u8 *arg0) {
         w = src[2] << 4;
         normal = (s32 *)(data_021718a4 + offset);
         {
-            s32 m0 = matrix[0];
-            long long t0 = ((long long)w * m0) >> 12;
+            long long t0 = ((long long)w * matrix[0]) >> 12;
             s32 m1 = matrix[1];
             s32 m2 = matrix[2];
             buf[0] += t0;
