@@ -41,6 +41,7 @@ void func_02000dbc(volatile s32 *p, s32 a, s32 b)
   p[4] = one;
   p[2] = n;
 }
+#pragma pop
 #pragma thumb off
 void func_02000dd8(s32 *p, s32 a, s32 b) {
     p[0] = b;
