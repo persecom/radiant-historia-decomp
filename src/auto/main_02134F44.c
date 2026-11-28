@@ -14,6 +14,13 @@ extern s32 func_02135920();
 extern s32 func_02135960(u8 *, s32, s32);
 extern void func_02135984(u8 *, s32, s32);
 extern u32 data_02175ab8[104];
+
+typedef struct {
+    u8 pad[0x26];
+    u16 field_26;
+    u16 field_28;
+    u8 pad2[0xa];
+} Unk_02175ab8Entry;
 extern void func_021147e8(void *, s32, s32);
 extern void func_0211470c(void *);
 extern void func_02135f0c(void *, u16 *, u16 *);
