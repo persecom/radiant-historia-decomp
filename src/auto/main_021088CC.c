@@ -517,7 +517,8 @@ s32 func_021095d0(u32 arg0) {
     return 0;
 }
 
-#pragma opt_common_subs on
+#pragma push
+#pragma opt_common_subs off
 void func_02109600(void) {
  s32 active=0;
  s32 i;
@@ -534,6 +535,8 @@ void func_02109600(void) {
  *(s32 *)((u8 *)&data_02162510+i-2)=0;
  }
 }
+#pragma push
+#pragma scheduling off
 void func_0210968c(u32 arg0, s32 arg1, u32 arg2) {
  s32 sz=arg1;
  s32 i;
@@ -543,10 +546,10 @@ void func_0210968c(u32 arg0, s32 arg1, u32 arg2) {
    s32 value = *(volatile s32 *)((u8 *)data_02162544 + i*16);
    func_0210c35c((s32 *)((u8 *)data_02162544 + i*16), value, sz<<12, arg2);
    if(arg2!=0) {
-    if(data_02162510.unk_00==0) {
-     Unk02162510 *p = &data_02162510;
-     *(void (**)(void))&data_02162510=func_02109600;
-     *(u32 *)((u8 *)&data_02162510+4)=0x15f90;
+    Unk02162510 *p = (Unk02162510 *)&data_02162504[3];
+    if(p->unk_00==0) {
+     *(void (**)(void))p=func_02109600;
+     *(volatile u32 *)((u8 *)p+4)=0x15f90;
      func_0210d9e4((u8 *)&data_02162510);
     }
    } else {
@@ -555,7 +558,7 @@ void func_0210968c(u32 arg0, s32 arg1, u32 arg2) {
   }
  }
 }
-#pragma opt_common_subs on
+#pragma pop
 s32 func_02109754(u32 arg0) {
     s32 i;
     for (i = 0; i < 2; i++) {
@@ -592,8 +595,8 @@ void func_02109828(void) {
 void func_02109840(void) {
 s32 i;
 for(i=0;i<2;i++) *(s32 *)(data_02162544+i*16+12)=0;
-func_0210da14(&data_02162510);
-*(s32 *)((u8 *)&data_02162510 + i - 2)=0;
+func_0210da14(data_02162504+3);
+data_02162510.unk_00 = 0;
 }
 #pragma opt_common_subs on
 void func_02109884(u32 arg0, u32 arg1) {
