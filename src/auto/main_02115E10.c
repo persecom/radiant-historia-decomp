@@ -6,6 +6,7 @@ extern Header_0216cad4 data_0216cad4;
 extern void func_02115df0(void *,s32,s32,s32);
 extern void func_02009008(void *,void *,u32);
 extern void func_02008f74(void *,s32,u32);
+extern void func_02115e10(s32,s32,void *,s32);
 
 extern s32 func_02116140(u32, u8, u16, u8, void *, u32);
 extern void *func_021166c8(void *, u32);
