@@ -38,8 +38,8 @@ void func_0203447c(u8 *actor)
     extern s32 data_02170248[];
     extern s32 data_02170204[];
     u8 *ctx = *(u8 **)(actor + 0x128);
-    u8 *target = *(u8 **)ctx;
     State *state = *(State **)(ctx + 0x8c);
+    u8 *target = *(u8 **)ctx;
     s32 zero = 0;
     s32 next = 0;
     s32 one = 1;
@@ -278,8 +278,7 @@ void func_0203447c(u8 *actor)
             Effect *effect = (Effect *)func_020ec950(i);
             if (i == 0) { effect->x = 0x2e000; effect->y = 0x2d000; }
             else if (i == 1) { effect->x = 0xcb000; effect->y = 0x96000; }
-            effect->sx += 0x200;
-            effect->sy += 0x200;
+            effect->sx += 0x200; effect->sy += 0x200;
             if (effect->sx > 0x1000) {
                 effect->sx = 0x1000; effect->sy = 0x1000;
                 data_0216263c[0] = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
