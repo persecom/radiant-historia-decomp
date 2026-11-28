@@ -42,8 +42,6 @@ extern s32 func_020331b0(void *, s32);
 extern s32 unk_const_ffc;
 #pragma push
 #pragma opt_propagation off
-#pragma push
-#pragma optimization_level 4
 s32 func_0203aae4(u8 *arg0) {
     u8 *r7 = *(u8 **)(arg0 + 0x128);
     u8 *r8 = *(u8 **)(r7 + 0x8c);
