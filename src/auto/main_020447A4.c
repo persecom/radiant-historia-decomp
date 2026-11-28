@@ -12,7 +12,7 @@ extern void func_02052904(s32);
 extern void func_0207c124(void);
 extern void func_0203d970(void *);
 extern void func_0203df40(void *);
-static inline u16 random_4487c(u16 max) {
+static inline u32 random_4487c(u16 max) {
  u32 seed=data_0216263c[1]*data_0216263c[0]+data_0216263c[2];
  u32 value;
  data_0216263c[0]=seed;
@@ -147,7 +147,7 @@ void func_0204487c(u8 *obj) {
  }
  data_02160204[0x85]=5;
 }
-#pragma pop
+#pragma optimization_level 4
 void func_02044a98(s32 arg0)
 {
   u8 *base = data_021600a8[1];
@@ -155,7 +155,6 @@ void func_02044a98(s32 arg0)
   local[0] = data_0213f2d0;
   func_02044aec(&local[arg0], *(u16 *)(base + 0xb4));
 }
-
 void *func_02044aec(void *arg0, u16 arg1) {
     u8 *p1;
     void *result;
@@ -218,7 +217,7 @@ void func_02044c48(u32 arg0) {
 }
 
 #pragma push
-#pragma opt_lifetimes off
+#pragma optimization_level 4
 u8 func_02044c98(void)
 {
   u8 *p = data_021600a8[1];
