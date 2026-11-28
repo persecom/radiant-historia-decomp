@@ -1,7 +1,7 @@
 /* 1 function from 0x0202318C to 0x02025F38 (main), found by ds-decomp. */
 #include "common.h"
 
-#pragma optimization_level 3
+#pragma optimization_level 0
 s32 func_0202318c(s32 mode, u16 *arg1, u8 *arg2, u8 *arg3) {
     extern s32 func_02022fb0(u8 *);
     extern void func_020de0a8(u8 *), func_020da8a4(u8 *), func_02060328(u8 *);
@@ -24,8 +24,8 @@ s32 func_0202318c(s32 mode, u16 *arg1, u8 *arg2, u8 *arg3) {
     extern u8 *data_02160204, *data_02160244, *data_02160a6c, *data_02160a74;
     u8 *a=0,*b=0,*other=0,*src=0;
     s32 active=0;
-    s32 result=0;
     u8 *dst=0;
+    s32 result=0;
 
     u16 op;
     if(!arg1)return 0;
