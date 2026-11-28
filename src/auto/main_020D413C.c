@@ -193,12 +193,11 @@ void func_020d4200(void) {
                         u8 *node = *(u8 **)((u8 *)data_02160a6c + 0xac);
                         while (node != NULL) {
                             u8 *sub = *(u8 **)(node + 0x128);
-                            if (node != actor) {
+                            if (node == actor) {
+                                *(s16 *)(sub + 0x52) = -1;
+                            } else {
                                 *(s16 *)(sub + 0x52) = 100;
-                                goto reset_node;
                             }
-                            *(s16 *)(sub + 0x52) = -1;
-                        reset_node:
                             sub[0x50] = 0;
                             func_02022454(sub);
                             node = *(u8 **)(node + 0x16c);
