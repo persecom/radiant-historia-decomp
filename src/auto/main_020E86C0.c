@@ -56,7 +56,6 @@ extern void func_020d3c98(s32);
 
 #pragma push
 #pragma optimization_level 4
-#pragma scheduling off
 void func_020e86c0(u16 state) {
     u8 *p = data_02160a74;
     u8 *a0 = *(u8 **)(p + 0xa0);
@@ -140,15 +139,12 @@ void func_020e86c0(u16 state) {
                     *(s16 *)(e + 8) = 0;
                 } else if (v == 6) {
                     *(s16 *)(p + 0xb2) = *(s16 *)(e + 6);
-                    {
-                        u8 *arg = c;
-                        *(s16 *)(p + 0xce) = *(s16 *)(e + 8);
-                        *(s16 *)(e + 4) = 6;
-                        *(s16 *)(p + 0xbc) = 6;
-                        if (func_020e8358(arg) == 0) {
-                            *(s16 *)(e + 6) = 0;
-                            *(s16 *)(e + 8) = 0;
-                        }
+                    *(s16 *)(p + 0xce) = *(s16 *)(e + 8);
+                    *(s16 *)(e + 4) = 6;
+                    *(s16 *)(p + 0xbc) = 6;
+                    if (func_020e8358(c) == 0) {
+                        *(s16 *)(e + 6) = 0;
+                        *(s16 *)(e + 8) = 0;
                     }
                 }
             } else {
