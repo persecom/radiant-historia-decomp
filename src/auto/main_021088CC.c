@@ -531,8 +531,8 @@ void func_02109600(void) {
  }
  }
  if(active==0){
- func_0210da14(&data_02162510);
- *(s32 *)((u8 *)&data_02162510+i-2)=0;
+ func_0210da14(&data_02162504[3]);
+ data_02162510.unk_00 = 0;
  }
 }
 #pragma push
