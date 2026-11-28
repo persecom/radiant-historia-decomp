@@ -264,7 +264,8 @@ void func_021357dc(u8 **arg0, u8 arg1) {
     arg0[3][4] = arg1;
 }
 
-#pragma opt_strength_reduction off
+#pragma push
+#pragma optimization_level 4
 void func_021357e8(s32 arg0, s32 count, s32 arg2, u32 arg3, s32 arg4, u8 **arg5) {
     s32 i = 0;
     s32 flag = 0;
