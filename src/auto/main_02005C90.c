@@ -347,8 +347,8 @@ void func_0200617c(void) {
  
  *(volatile u32 *)((u8 *)data_0215ced0+0x70)=16; *(volatile u32 *)((u8 *)data_0215ced0+0x6c)=0;
  *(volatile u32 *)((u8 *)data_0215ced0+0x64)=1; *(volatile u32 *)((u8 *)data_0215ced0+0x68)=0; *(volatile u32 *)((u8 *)data_0215ced0+0x74)=0;
- ((volatile u32 *)data_0215cde4)[9]=(u32)data_0215ced0; ((volatile u32 *)data_0215cde4)[8]=(u32)data_0215ced0;
  size=(s32)SDK_SYS_STACKSIZE;
+ ((volatile u32 *)data_0215cde4)[9]=(u32)data_0215ced0; ((volatile u32 *)data_0215cde4)[8]=(u32)data_0215ced0;
  if(size<=0) start=0x027e0080-size;
  else start=((u32)data_027e0000+0x3f80)-(u32)SDK_IRQ_STACKSIZE-size;
  end=((u32)data_027e0000+0x3f80)-(u32)SDK_IRQ_STACKSIZE;
@@ -363,7 +363,6 @@ void func_0200617c(void) {
  *(u32 *)(data_0215ce10+0x70)=32;
  *(u32 *)(data_0215ce10+0x64)=1;
 }
-#pragma optimization_level 4
 extern u32 data_0215cdf0[4];
 extern s32 func_02005c80(u16, void *, void *);
 extern void func_02005dd8(void);
@@ -613,7 +612,7 @@ void func_0200683c(u8 *arg0, u32 arg1) {
     *(u32 *)(arg0 + 0xb4) = arg1;
 }
 
-#pragma opt_propagation off
+#pragma optimization_level 3
 void func_02006844(volatile u32 *arg0, u32 arg1, u32 arg2) {
     u32 pc = arg1 + 4;
     arg0[16] = pc;
