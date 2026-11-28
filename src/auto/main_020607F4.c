@@ -252,6 +252,9 @@ if(flags&2)func_020d4eb8(p);
 }
 
 void func_0202f41c(u8 *,u8 *,s32,u8 *,u8 *,s32,s32);
+#pragma push
+#pragma optimization_level 3
+#pragma opt_loop_invariants off
 void func_02060ff8(u8 *p)
 {
   s32 id;
@@ -339,7 +342,7 @@ void func_02060ff8(u8 *p)
     func_020d4eb8(p);
   }
 }
-
+#pragma pop
 void func_02061214(u8 *p) {
     u8 *r = *(u8 **)(p + 0x128);
     u16 value;
