@@ -65,17 +65,18 @@ extern u16 data_021628fa[];
 extern s32 func_02044c98(void);
 extern void func_02002128(void *, void *, void *);
 extern void func_020020f8(void *, void *, void *);
-#pragma opt_lifetimes off
+#pragma push
+#pragma optimization_level 2
 void func_020783e8(u8 *arg0)
 {
   u8 *p00ac;
   s32 ty;
   s32 tx;
+  u32 flags;
   u8 *p68;
   int new_var = 0xac;
   s32 dx;
   s32 dy;
-  u32 flags;
   if (data_02162908[2] != 0)
   {
     *((u32 *) (arg0 + 0xac)) &= ~0x400000;
@@ -211,7 +212,7 @@ void func_020783e8(u8 *arg0)
     }
   }
 }
-#pragma opt_lifetimes on
+#pragma pop
 void func_0207884c(s32 arg0) {
 s16 z,x;
 u8 *p;
@@ -423,43 +424,5 @@ func_0206e8f0(0x7d,&v,2);
 }
 
 
-#pragma opt_propagation off
-void func_02079174(void)
-{
-  u32 seed = (data_0216263c[1] * data_0216263c[0]) + data_0216263c[2];
-  u16 r;
-  Vec3_02078d8c pos;
-  s32 x;
-  s32 y;
-  s32 z;
-  s32 sx;
-  s32 sy;
-  s32 w;
-  s64 inv;
-  const s32 *p;
-  const s32 *m;
-  data_0216263c[0] = seed;
-  r = ((seed >> 16) * 16) >> 16;
-  if (r != 0)
-  {
-    return;
-  }
-  pos = *((Vec3_02078d8c *) data_0216244c);
-  m = data_02170248;
-  x = m[9] + ((s32) ((((((s64) pos.x) * m[0]) + (((s64) pos.y) * m[3])) + (((s64) pos.z) * m[6])) >> 12));
-  y = m[10] + ((s32) ((((((s64) pos.x) * m[1]) + (((s64) pos.y) * m[4])) + (((s64) pos.z) * m[7])) >> 12));
-  z = m[11] + ((s32) ((((((s64) pos.x) * m[2]) + (((s64) pos.y) * m[5])) + (((s64) pos.z) * m[8])) >> 12));
-  p = data_02170204;
-  w = p[15] + ((s32) ((((((s64) x) * p[3]) + (((s64) y) * p[7])) + (((s64) z) * p[11])) >> 12));
-  func_02002028(w);
-  sx = p[12] + ((s32) ((((((s64) x) * p[0]) + (((s64) y) * p[4])) + (((s64) z) * p[8])) >> 12));
-  sy = p[13] + ((s32) ((((((s64) x) * p[1]) + (((s64) y) * p[5])) + (((s64) z) * p[9])) >> 12));
-  inv = func_02001fd0();
-  pos.z = 0;
-  sy = (((s32) (((inv * sy) + 0x80000000LL) >> 32)) + 4096) >> 1;
-  sy = (sy << 7) + (sy << 6);
-  pos.y = ((192 - ((sy + (2048 & 0xFFFFu)) >> 12)) / 2) << 13;
-  pos.x = ((((((((s32) (((inv * sx) + 0x80000000LL) >> 32)) + 4096) >> 1) * 256) + 2048) >> 12) / 2) << 13;
-  func_0206e8f0(126, &pos, 3);
-}
-#pragma opt_propagation on
+#pragma push
+#pragma optimization_level 3
