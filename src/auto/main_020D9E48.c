@@ -15,6 +15,8 @@ extern u8 *data_02160080;
 extern void func_020d626c(void *, void *);
 extern void func_020223f8(void *, s32);
 extern void func_02026ddc(void *);
+typedef struct State_020da1c0 { u8 pad[0x14]; u16 count, unk16; u8 *node; } State_020da1c0;
+extern State_020da1c0 *state_020da1c0 __attribute__((alias("data_02160080")));
 
 void func_020d9e48(u32 *arg0, u32 *arg1) {
     s32 dx = (s32)arg1[0] - (s32)arg0[0];
@@ -146,7 +148,8 @@ void func_020da0dc(void) {
     func_020d0a40(4);
 }
 
-#pragma optimization_level 4
+#pragma push
+#pragma opt_lifetimes off
 void func_020da1c0(void) {
     u8 *node;
     u8 *next;
@@ -190,6 +193,7 @@ void func_020da1c0(void) {
         *(u16 *)(data_02160080 + 0x14) = 0;
     }
 }
+#pragma pop
 void func_0202b950(u8 *);
 u8 *func_0202c7d8(s32);
 void func_020da2c8(u8 *arg0) {
