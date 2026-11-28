@@ -38,7 +38,6 @@ extern s32 func_020a30d4(u8);
 extern s32 func_020e55d8(u8, u8);
 #pragma push
 #pragma scheduling off
-#pragma opt_loop_invariants off
 s32 func_020e2be4(u8 ***arg0, u32 type, u32 flags) {
     u16 idx;
     s32 count;
