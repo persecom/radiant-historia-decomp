@@ -50,7 +50,6 @@ typedef struct {
     u32 field_1ac;
     u32 field_1b0;
 } Unk_020c627c;
-static inline s32 fixed_mul_020c627c(s32 v, s32 s) { return (v >> 12) * s; }
 void func_020c55bc(void) {
  u8 *g=data_021600e4;
  s32 three=3,two=2,one=1,zero=0;
