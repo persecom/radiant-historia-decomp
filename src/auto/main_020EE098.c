@@ -2,6 +2,7 @@
 #include "common.h"
 
 extern u8 *data_02160aec;
+#define G020EE6C8 (*(u8 * volatile *)&data_02160aec)
 extern u32 data_02155c3c;
 extern char data_02151cd0[];
 extern u8 *data_02160204;
