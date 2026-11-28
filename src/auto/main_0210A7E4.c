@@ -430,25 +430,6 @@ s32 func_0210b130(u8 *arg0, s32 arg1) {
 
 #pragma push
 #pragma opt_lifetimes off
-static inline void UpdateFlag3_0210b198(Unk_0210afcc *s, u32 *p, u16 arg1, u32 arg2, s32 arg3, s32 arg4) {
-    if (!s->flags.bit3) {
-        s->flags.bit3 = 1;
-        s->flags.bit5 = (u16)arg3;
-        s->unkA2 = arg1;
-        s->flags.bit7 = (u16)arg4;
-        *p = arg2;
-    }
-}
-static inline void UpdateFlag4_0210b198(Unk_0210afcc *s, u32 *p, u16 arg1, u32 arg2, s32 arg3, s32 arg4) {
-    if (!s->flags.bit4) {
-        *(volatile u16 *)&s->flags = *(u16 *)&s->flags | 0x10;
-        s->flags.bit3 = 1;
-        s->flags.bit5 = (u16)arg3;
-        s->unkA2 = arg1;
-        s->flags.bit7 = (u16)arg4;
-        *p = arg2;
-    }
-}
 void func_0210b198(u8 *arg0,u16 arg1,u32 arg2,s32 arg3,s32 arg4) {
 u32 *p;
 p=*(u32 **)(arg0+0xfc);
