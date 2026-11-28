@@ -1253,7 +1253,10 @@ src/auto/main_021143C0.c:
     .text start:0x021143c0 end:0x02115380
 
 src/auto/main_02115380.c:
-    .text start:0x02115380 end:0x02116244
+    .text start:0x02115380 end:0x02115e10
+
+src/auto/main_02115E10.c:
+    .text start:0x02115e10 end:0x02116244
 
 src/auto/main_02116244.c:
     complete
