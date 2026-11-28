@@ -24,16 +24,6 @@ s32 _s32_div_f(s32,s32);
 extern u8 *data_02160a6c;
 extern void func_020a3bbc(s32);
 extern void func_021098ac(void *);
-typedef struct { s16 h, w; } Dim660;
-static inline Dim660 GetDim_020c0660(u32 value) {
-Dim660 d;
-if(value<=6){func_020a3bbc(0x6b);d.w=0x35;goto height16_660;}
-else if(value<=12){func_020a3bbc(0x6c);d.w=0x37;height16_660: d.h=0x10;}
-else if(value<=18){func_020a3bbc(0x6d);d.w=0x67;goto height19_660;}
-else if(value<=24){func_020a3bbc(0x6e);d.w=0x7a;height19_660: d.h=0x13;}
-else {func_020a3bbc(0x6f);d.w=0x79;d.h=0x17;}
-return d;
-}
 
 extern void func_0210c5dc(void *);
 extern u32 data_02155c3c;
