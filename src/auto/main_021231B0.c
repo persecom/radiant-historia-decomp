@@ -101,8 +101,6 @@ void func_021232b4(u8 *arg0) {
     }
 }
 
-#pragma push
-#pragma optimization_level 4
 void func_02123370(u32 *out, const u32 *in, const u8 *p, u32 flags)
 {
   u8 bits = p[3];
