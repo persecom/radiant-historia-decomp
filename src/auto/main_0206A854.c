@@ -33,6 +33,8 @@
     } Effect;
 
 
+#pragma push
+#pragma optimization_level 2
 void func_0206a854(u8 *arg0)
 {
     Effect *e = (Effect *)arg0;
@@ -257,11 +259,17 @@ void func_0206a854(u8 *arg0)
 
     if (bit == 0) {
         s32 depth;
+        s32 left;
+        s32 upper;
+        s32 negativeWidth;
 
         e->flags = flags | 4;
 
         i = 4;
         depth = -0x14000;
+        left = 0x5000;
+        upper = 0x1e000;
+        negativeWidth = -17;
 
         for (; i < 6; i++) {
             p = (Particle *)func_02067698(arg0, i);
@@ -272,11 +280,11 @@ void func_0206a854(u8 *arg0)
 
             switch (i) {
             case 4:
-                p->x = 0x5000;
-                p->y = 0x1e000;
+                p->x = left;
+                p->y = upper;
                 p->z = depth;
                 p->timer = inactive;
-                p->scaleX = -17;
+                p->scaleX = negativeWidth;
                 goto initializePair;
 
             case 5:
@@ -688,3 +696,4 @@ void func_0206a854(u8 *arg0)
         e->finished = active;
     }
 }
+#pragma pop
