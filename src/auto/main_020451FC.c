@@ -393,17 +393,3 @@ void func_02045d84(void) {
 }
 
 #pragma optimization_level 3
-u32 func_02045e28(void) {
-    u8 *p = data_02160204;
-    u32 ret = p[0x7e];
-    if (ret == 0) {
-        u8 *q = data_021600ac;
-        ret = *(u32 *)(q + 0x10);
-        *(volatile u32 *)(q + 0x68);
-        if (ret == 0) {
-            ret = p[0x85];
-            while (ret == 0) break;
-        }
-    }
-    return ret;
-}
