@@ -8,6 +8,7 @@ extern void func_02076380(void *);
 
 #pragma push
 #pragma optimization_level 3
+#pragma scheduling off
 void func_020af2dc(u8 *menu) {
 s16 y = 0;
 u8 * volatile other;
