@@ -23,13 +23,6 @@ return mode;
  shape=(s32)(a&0xc000)>>14;
  return size[data_02144d6c[shape]];
  }
-static inline s32 DimTable_bb3c(u32 a, const u16 (*table)[4]) {
-  u32 size; s32 shape;
-  a &= 0xc000c000;
-  size=(a&0xc0000000)>>30;
-  shape=(s32)(a&0xc000)>>14;
-  return table[shape][size];
-}
 static inline s32 Double_bb3c(u32 a) { return Mode_bb3c(a)==0x300; }
 static inline void GetDouble_bb3c(u32 a,s32 *result) { *result=Double_bb3c(a); }
 static inline void SetMode_bb3c(u32 *p,s32 mode) {
