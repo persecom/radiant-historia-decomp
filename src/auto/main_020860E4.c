@@ -370,7 +370,7 @@ list_sound:
             if (sel == -1) return;
             if (data_021626a6 & 0x80) {
                 if (g[0x614] == 1) return;
-                data_0216010c[0x50de] = (u8)func_020851bc((s8)g[0x50de], one, (s16)(g[0x614] - 1), 0, sound);
+                data_0216010c[0x50de] = (u8)func_020851bc(sel, one, (s16)(g[0x614] - 1), 0, sound);
                 func_0210d27c(sound); g = data_0216010c;
                 if (func_02087cf4(g[0x50d7], (s8)g[0x50de]) == 1)
                     *(s16 *)(data_0216010c + 0x5382) |= 1;
