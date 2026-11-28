@@ -47,7 +47,6 @@ if(hit) return 1;
 return 0;
 }
 
-#pragma optimization_level 3
 void func_02079874(void) {
 u32 active;
 int direction, mode;
