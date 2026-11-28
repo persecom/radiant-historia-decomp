@@ -99,7 +99,6 @@ s32 func_020fe83c(void)
   extern void func_0205440c(u8 *, s32);
   extern s32 func_020bd490(s32, u8);
   extern u8 *func_02021f10(s32);
-  u8 *script;
   u8 *context;
   u32 blocked;
   s32 node_size;
@@ -107,6 +106,7 @@ s32 func_020fe83c(void)
   s32 one;
   s32 two;
   s32 three;
+  u8 *script;
   script = data_021626e8[0];
   node_size = 0x18;
   context = *((u8 **) (script + 0x10));
