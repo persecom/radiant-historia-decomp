@@ -4,7 +4,6 @@
 
 #pragma push
 #pragma opt_common_subs off
-#pragma optimization_level 1
 void func_02068380(u8 *arg0)
 {
     extern void *func_02067698(u8 *, u16);
