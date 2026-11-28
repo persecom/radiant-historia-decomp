@@ -30,7 +30,10 @@ src/auto/main_02003D58.c:
     .text start:0x02003d58 end:0x02004cd4
 
 src/auto/main_02004CD4.c:
-    .text start:0x02004cd4 end:0x02005c90
+    .text start:0x02004cd4 end:0x02005bb0
+
+src/auto/main_02005bb0.c:
+    .text start:0x02005bb0 end:0x02005c90
 
 src/auto/main_02005C90.c:
     .text start:0x02005c90 end:0x02006c38
