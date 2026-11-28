@@ -652,4 +652,3 @@ void func_02036514(u8 *arg0)
     }
     if (next != 0) { func_020331b0((u8 *)state, next); }
 }
-#pragma pop
