@@ -3,7 +3,7 @@
 
 #pragma optimization_level 3
 #pragma opt_propagation off
-#pragma opt_loop_invariants off
+#pragma scheduling off
 s32 func_0202318c(s32 mode, u16 *arg1, u8 *arg2, u8 *arg3) {
     extern s32 func_02022fb0(u8 *);
     extern void func_020de0a8(u8 *), func_020da8a4(u8 *), func_02060328(u8 *);
