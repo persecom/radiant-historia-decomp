@@ -73,8 +73,7 @@ void func_0211a178(s32 x, s32 y, s32 z) {
 }
 #pragma pop
 s32 func_02001fc0(s32);
-#pragma push
-#pragma opt_common_subs off
+#pragma optimization_level 4
 void func_0211a26c(s32 x, s32 y)
 {
   Mtx23 m;
