@@ -1,6 +1,8 @@
 /* 1 function from 0x020FE83C to 0x021011A8 (main), found by ds-decomp. */
 #include "common.h"
 
+#pragma push
+#pragma optimization_level 3
 s32 func_020fe83c(void)
 {
   u8 **new_var2;
