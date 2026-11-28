@@ -180,10 +180,11 @@ void func_020860e4(void) {
                     pos = *(s16 *)(g + 0x50da) + g[0x50d8];
                     if (func_02089ae4(170, (s16)pos, 14, (s16)(147 - pos)) == 1) {
                         g = data_0216010c;
-                        if (*(s16 *)(g + 0x50d4) <= five) return;
+                        count = *(s16 *)(g + 0x50d4);
+                        if (count <= five) return;
                         handled = one;
                         moved = func_020851bc(g[0x50d7], 1,
-                            (s16)(*(s16 *)(g + 0x50d4) - 6 + g[0x50d6]), 0, 1);
+                            (s16)(count - 6 + g[0x50d6]), 0, 1);
 scroll_moved:
                         data_0216010c[0x50d7] = (u8)moved;
                         func_0210d27c(2);
