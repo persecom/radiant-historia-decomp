@@ -144,7 +144,6 @@ void func_0212e860(void *arg)
   data_02174524[1] = zero;
   func_020062d8(data_021746c8, func_0212e764, zero, ((p->words[5] + 3) & (~3)) + p->words[8], p->words[8], new_var[12]);
 }
-#pragma opt_propagation on
 BOOL func_0212ea3c(void) {
     return func_0212ea54() != 0;
 }
