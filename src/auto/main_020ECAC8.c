@@ -1,5 +1,6 @@
 /* 19 functions from 0x020EC12C to 0x020ED0BC (main), found by ds-decomp. */
 #include "common.h"
+typedef struct ECResourceIds { u32 a, b, c; } ECResourceIds;
 extern char data_02151b0c[], data_02151b28[], data_02151b48[];
 extern void *func_0210957c(s32);
 extern s32 func_02092ab0(void *, s32);
@@ -61,7 +62,8 @@ extern s32 func_020ebd5c(void *, s32, s32);
 
 #pragma optimization_level 3
 
-#pragma optimization_level 4
+#pragma push
+#pragma optimization_level 3
 s32 func_020ecac8(u8 *self, s32 id)
 {
   u8 *new_var = data_02160ab8;
@@ -90,7 +92,7 @@ s32 func_020ecac8(u8 *self, s32 id)
   {
     *((u32 *) data_02160ab8) = func_0210cd20(stream, zero);
     *((u32 *) (data_02160ab8 + 4)) = func_0210cd20(stream, zero);
-    *((u32 *) (data_02160ab8 + 8)) = func_0210cd20(stream, zero);
+    *((u32 *) (new_var + 8)) = func_0210cd20(stream, zero);
   }
   if (((*((u32 *) data_02160ab8)) && (*((u32 *) (data_02160ab8 + 4)))) && (*((u32 *) (new_var + 8))))
   {
@@ -147,6 +149,7 @@ s32 func_020ecac8(u8 *self, s32 id)
   *((u8 **) (self + 16)) = *((u8 **) (resource + 16));
   return 1;
 }
+#pragma pop
 extern char data_02151b6c[];
 extern char data_02151b84[];
 extern char data_02151ba4[];
@@ -167,6 +170,9 @@ u8 *func_02109f3c(void *);
 s32 func_020020bc(s32, s32);
 s32 func_02002080(s32, s32);
 s32 func_021086d4(void *, u16);
+#pragma push
+#pragma optimization_level 3
+#pragma opt_schedule off
 s32 func_020ecd10(void **arg0, u32 arg1, void **arg2)
 {
   char buf1[50];
@@ -225,7 +231,7 @@ s32 func_020ecd10(void **arg0, u32 arg1, void **arg2)
         r6 = *((u8 **) sub);
         if (r6 != NULL)
         {
-          u8 *end = *(u8 * volatile *)(sub + 4);
+          u8 *end = *((u8 **) (sub + 4));
           if (r6 != end)
           {
             do
@@ -291,5 +297,4 @@ s32 func_020ecd10(void **arg0, u32 arg1, void **arg2)
   arg0[4] = *((void **) (res + 0x10));
   return 1;
 }
-
-#pragma optimization_level 4
+#pragma pop
