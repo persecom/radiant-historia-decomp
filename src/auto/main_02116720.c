@@ -317,8 +317,6 @@ extern void *func_02116b1c(void *, void *);
 extern void *func_02116b44(void *, void *, void *);
 extern void *func_02116b74(void *, u16);
 extern void func_02008e24(u32, void *, u32);
-#pragma push
-#pragma opt_expression off
 void *func_02116c10(void *expHeap, void *found, void *foundMem, s32 size, u16 flag)
 {
   u8 *prev;
