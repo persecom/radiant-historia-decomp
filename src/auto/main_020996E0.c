@@ -507,4 +507,3 @@ enable_last_pair:
         *(s16 *)(work + 0x736) = *(s16 *)(work + 0x734);
     }
 }
-#pragma pop
