@@ -168,7 +168,7 @@ void func_020860e4(void) {
             } else *(s16 *)(data_0216010c + 0x5334) &= ~2;
             *(s16 *)(data_0216010c + 0x5368) &= ~2;
             if (!handled) {
-                s32 pos, moved;
+                s32 pos, moved, count;
                 if (func_02089ae4(170, 52, 14, (s16)(*(s16 *)(data_0216010c + 0x50da) - 52)) == 1) {
                     g = data_0216010c;
                     if (*(s16 *)(g + 0x50d4) <= five) return;
