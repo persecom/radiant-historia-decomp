@@ -53,7 +53,7 @@ void func_02036514(u8 *arg0)
     switch (state->phase) {
     case 0: {
         Node *node;
-        func_020d9ea8(9, next);
+        func_020d9ea8(8, next);
         state->savedTarget = target->pos;
         for (node = (Node *)func_0205bad4((u8 *)ctx); node != NULL; node = node->next) {
             Actor *obj = node->actor;
