@@ -15,7 +15,7 @@ extern void func_0202d444(void *);
 extern s32 func_0202dd04(void *);
 s16 func_02063e18(void);
 #pragma push
-#pragma optimization_level 2
+#pragma optimization_level 4
 void func_020637e4(void) {
     typedef struct {
         s8 f0;
