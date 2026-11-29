@@ -144,7 +144,10 @@ src/auto/main_02011EF4.c:
     .text start:0x02011ef4 end:0x020123f0
 
 src/auto/main_020123F0.c:
-    .text start:0x020123f0 end:0x02012e3c
+    .text start:0x020123f0 end:0x020124a8
+
+src/auto/main_020123F0b.c:
+    .text start:0x020124a8 end:0x02012e3c
 
 src/auto/main_02012E3C.c:
     .text start:0x02012e3c end:0x020139a4
