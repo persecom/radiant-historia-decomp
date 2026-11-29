@@ -51,11 +51,6 @@ typedef struct {
     u32 field_1b0;
 } Unk_020c627c;
 
-static inline s32 scale12_020c627c(s32 x, s32 scale)
-{
-    return (x >> 12) * scale;
-}
-
 #pragma scheduling off
 
 #pragma scheduling on
