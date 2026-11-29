@@ -92,6 +92,7 @@ void func_020eeea4(void) {
                         case 6: chosen_color = mask << 5; goto color_write;
                         case 7: chosen_color = mask; goto color_write;
                         case 8: case 9: case 10: chosen_color = 0x7c1f; goto color_write;
+                        case 11: chosen_color = 0x7c1f; goto color_write;
                         case 26: *(volatile u32 *)0x04000480 = 0x1f; break;
                         default: break;
                     }
