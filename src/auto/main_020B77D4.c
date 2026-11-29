@@ -110,7 +110,7 @@ void func_020b8aac(void);
 void func_020b8718(void);
 
 #pragma push
-#pragma opt_loop_invariants on
+#pragma opt_loop_invariants off
 #pragma optimization_level 4
 s32 func_020b77d4(void) {
     u8 *p;
