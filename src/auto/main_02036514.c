@@ -240,7 +240,7 @@ void func_02036514(u8 *arg0)
                 }
                 z = target->pos.z;
                 bit = (u16)(0x20 << i);
-                if ((func_0205bcb0(arg0, *panim) & 1) && !(state->flags & bit)) {
+                if ((func_0205bcb0(arg0, anim) & 1) && !(state->flags & bit)) {
                     state->timer = 0;
                     target->flags |= 0x80;
                     state->delta.x = (x - target->pos.x) / ticks;
