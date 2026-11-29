@@ -1333,7 +1333,10 @@ src/auto/main_0211242C.c:
     .text start:0x0211242c end:0x021133f8
 
 src/auto/main_021133F8.c:
-    .text start:0x021133f8 end:0x021143c0
+    .text start:0x021133f8 end:0x02114068
+
+src/auto/main_02114068.c:
+    .text start:0x02114068 end:0x021143c0
 
 src/auto/main_021143C0.c:
     complete
