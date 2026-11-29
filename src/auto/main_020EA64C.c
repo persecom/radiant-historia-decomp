@@ -85,6 +85,8 @@ extern s32 data_02162834[];
 #pragma push
 #pragma opt_propagation off
 
+#pragma push
+#pragma opt_propagation off
 void func_020ea64c(void)
 {
   u8 *g;
@@ -270,36 +272,3 @@ void func_020ea64c(void)
 }
 #pragma pop
 extern u8 *data_02160a80;
-void func_020eaa10(u32 arg0) {
-    *(u32 *)(data_02160a80 + 0x54) = arg0;
-}
-
-void *func_020eaa24(s32 arg0, s32 arg1) {
-    void *r5 = func_0210a4cc();
-    if (r5 == NULL) {
-        return NULL;
-    }
-    if (!func_020f1ffc(r5, arg0, 0, arg1)) {
-        if (r5 != NULL) {
-            func_0210c5dc(r5);
-        }
-        return NULL;
-    }
-    func_0210f3ac(func_0210eb98(&data_021518c0, arg0), r5, 0);
-    *(s32 *)((u8 *)r5 + 0x30) = 1;
-    return r5;
-}
-
-#pragma opt_propagation off
-void func_020eaaa0(u32 arg0) {
- data_02160a90[0]=(u32)func_020eaae0;
- data_02160a90[1]=arg0;
- func_0210db70(&data_02160a90[2]);
-}
-#pragma opt_propagation on
-s32 func_020eaacc(void) {
-    return func_0210dba0(&data_02160a90);
-}
-
-void func_020ebc94(void *,u16,s32);
-#pragma opt_propagation off
