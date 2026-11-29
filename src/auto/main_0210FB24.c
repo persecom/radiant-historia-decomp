@@ -49,7 +49,8 @@ int func_02002fb0(s32,s32,s32,s32,s32);
 
 #pragma scheduling on
 
-#pragma scheduling off
+#pragma push
+#pragma optimization_level 2
 void func_0210fb24(void)
 {
   s32 one = 1;
@@ -84,7 +85,7 @@ void func_0210fb24(void)
   *((volatile u16 *) 0x400100c) = ((*((volatile u16 *) 0x400100c)) & (~3)) | (2 & 0xFFFFFFFFFFFFFFFF);
   *((volatile u16 *) 0x400100e) = ((*((volatile u16 *) 0x400100e)) & (~3)) | 3;
 }
-#pragma scheduling on
+#pragma pop
 void func_0210fcd4(u32 arg0) {
     if (data_02162b80 != NULL) {
         func_0210c5dc(data_02162b80);
@@ -187,8 +188,8 @@ void func_0210fe40(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     }
 }
 
-#pragma push
-#pragma scheduling off
+#pragma optimization_level 3
+#pragma opt_loop_invariants off
 s32 func_0210feb8(u32 a, u32 b, u32 size, u32 path, u32 packed) {
 s8 prefix[256], name[256], full[256];
 s32 i, j;
@@ -199,21 +200,20 @@ for(i=0;i<256;i++) {
  if (((s8 *)path)[i]) prefix[i]=((s8 *)path)[i];
  else { j=i-1; for(;;) { if(prefix[j-1]=='/') { prefix[j]=0; break; } j--; } }
 }
-i=0; out=full;
+j=0;
 for(;;) {
 func_02108ffc();
-func_0210fdc4((u8 *)out,(u32)prefix,252);
-func_0210fdc4((u8 *)name,b+i,252);
+func_0210fdc4((u8 *)(out=full),(u32)prefix,252);
+func_0210fdc4((u8 *)name,b+j,252);
 if(name[0]==0) return name[0];
-func_0210fdc4((u8 *)&size,b+(i+252),4);
-i+=256;
+func_0210fdc4((u8 *)&size,b+(j+252),4);
+j+=256;
 func_020123cc(out,name);
-func_0210fe40(a,b+i,size,(u32)out);
+func_0210fe40(a,b+j,size,(u32)out);
 size=((s32)size+63)/64*64;
-i+=size;
+j+=size;
 }
 }
-#pragma pop
 void func_021100c4(void);
 s32 func_021100c8(void);
 void func_02110000(void) {
