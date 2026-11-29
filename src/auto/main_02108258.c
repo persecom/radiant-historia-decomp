@@ -61,7 +61,6 @@ extern void func_02107860(void);
 
 extern u32 data_02155984;
 extern s32 func_02108258(u32);
-typedef struct { u32 a, b; } Pair58;
 
 #pragma push
 #pragma optimization_level 4
