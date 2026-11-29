@@ -696,4 +696,3 @@ void func_0206a854(u8 *arg0)
         e->finished = active;
     }
 }
-#pragma pop
