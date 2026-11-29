@@ -3,7 +3,6 @@
 extern u8 *data_02160204;
 
 typedef struct {s32 x,y,z;} Vec_6662c;
-static inline void setbuf_02065e78(s32 size, u8 *p) { func_021167ac(p, size); }
 extern const s16 data_0213a394[];
 extern void func_020c55bc(void),func_02066d84(void),func_020c627c(void);
 extern s32 func_0210c2f4(void *,void *);
@@ -82,7 +81,7 @@ void func_02065e78(void)
   func_021167ac((*((u8 * volatile *) (&data_021600e0[1]))) + 268, 108);
   func_021167ac((*((u8 * volatile *) (&data_021600e0[1]))) + 280, 16);
   func_021167ac((*((u8 * volatile *) (&data_021600e0[1]))) + 292, 160);
-  func_021167ac((*((u8 * volatile *) (&data_021600e0[1]))) + 416, 8);
+  setbuf_02065e78(8, (*((u8 * volatile *) (&data_021600e0[1]))) + 416);
   func_021167ac((*((u8 * volatile *) (&data_021600e0[1]))) + 328, 4);
   func_021167ac((*((u8 * volatile *) (&data_021600e0[1]))) + 5064, 4);
   func_021167ac((*((u8 * volatile *) (&data_021600e0[1]))) + 5076, 52);
