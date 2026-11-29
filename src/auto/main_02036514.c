@@ -5,7 +5,7 @@ extern void func_020d9ea8(s32, s32);
 extern u8 *func_0205bad4(u8 *);
 
 #pragma push
-#pragma optimization_level 4
+#pragma optimization_level 2
 void func_02036514(u8 *arg0)
 {
     typedef struct { s32 x, y, z; } Vec;
@@ -197,6 +197,7 @@ void func_02036514(u8 *arg0)
     case 4: {
         u16 i;
         s32 anim, x, y, ticks, z;
+        s32 *panim = &anim;
         u16 bit;
         if (!(state->flags & 0x10)) {
             if (func_020d2af4(next, next - 1, next, 1, 0x2bc)) {
