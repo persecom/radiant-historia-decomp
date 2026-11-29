@@ -41,7 +41,7 @@ extern void func_020619c8(u32);
 extern void func_020bfff4(u16);
 void func_02060110(u8 *, u8 *, u8 *, s32, s32);
 #pragma push
-#pragma optimization_level 2
+#pragma opt_loop_invariants off
 void func_0205fa44(u8 *a0) {
     s32 zero = 0;
     u8 *r6 = *(u8 **)(a0 + 0x128);
@@ -54,30 +54,32 @@ void func_0205fa44(u8 *a0) {
     u32 sp0c;
     s16 hitCount;
     u8 *target;
-    s32 ok;
     u8 *event;
-    u16 count;
+    s32 ok;
     s16 val;
-    u8 *info;
-    u8 *status;
 
     func_020d9da8(0x20);
     func_020d9ea8(8, 0x30);
 
     r9 = *(u8 **)(r6 + 8);
     sp10 = *(u8 **)(r6 + 0xc);
-    r7 = NULL;
 
     if (*(s8 *)(r6 + 0xa7) < *(s32 *)(r6 + 0x3c)) {
         *(s8 *)(r6 + 0xa7) += 1;
     }
+    r7 = 0;
 
     if (func_020230c8(*(u32 *)(r9 + 0x2c), 0x96) != 0) {
-        for (r8 = func_0205bad4(r6); r8 != NULL; r8 = *(u8 **)(r8 + 0x18)) {
-            if (*(void **)(r6 + 0) == *(void **)(r8 + 0)) {
-                r7 = *(u8 **)(sp10 + 4);
-                break;
-            }
+        r8 = func_0205bad4(r6);
+        if (r8 != NULL) {
+            void *first = *(void **)(r6 + 0);
+            do {
+                if (first == *(void **)(r8 + 0)) {
+                    r7 = *(u8 **)(sp10 + 4);
+                    break;
+                }
+                r8 = *(u8 **)(r8 + 0x18);
+            } while (r8 != NULL);
         }
         if (r7 == NULL) {
             for (r8 = func_0205bad4(r6); r8 != NULL; r8 = *(u8 **)(r8 + 0x18)) {
@@ -156,22 +158,22 @@ void func_0205fa44(u8 *a0) {
             }
             hitCount = zero;
             for (r8 = func_0205bad4(r6); r8 != NULL; r8 = *(u8 **)(r8 + 0x18)) {
-                target = *(u8 **)(r8 + 0);
+                event = *(u8 **)(r8 + 0);
                 ok = zero;
-                if (target != NULL && *(void **)(target + 0x118) != NULL) {
+                if (event != NULL && *(void **)(event + 0x118) != NULL) {
                     if (r7 != NULL) {
-                        if (target == r7) {
+                        if (event == r7) {
                             ok = one;
                         }
                     } else {
                         ok = one;
                     }
                 }
-                if (ok && target != NULL && *(void **)(*(u8 **)(target + 0x118) + 0x70) != NULL) {
+                if (ok && event != NULL && *(void **)(*(u8 **)(event + 0x118) + 0x70) != NULL) {
                     if (*(u16 *)(r6 + 0x40) & 2) {
                         *(u16 *)(r8 + 4) |= 0x10;
                     }
-                    func_020daefc(arg0, target, r9, zero, r8, zero, zero);
+                    func_020daefc(arg0, event, r9, zero, r8, zero, zero);
                     if (*(s16 *)(r6 + 0x90) != 0) {
                         func_0210d27c(*(s16 *)(r6 + 0x90));
                     }
@@ -199,16 +201,16 @@ void func_0205fa44(u8 *a0) {
                         eff.f00 = zero;
                         eff.f04 = zero;
                         eff.f08 = zero;
-                        func_0206e7a0(q, target, &eff, zero);
+                        func_0206e7a0(q, event, &eff, zero);
                         if (*(u8 *)(r9 + 0x1e) & 1) {
                             func_0210d27c(*(u8 *)(r9 + 0x1e));
                         }
                     }
                     hitCount++;
-                    func_020d56d8(arg0, target, zero, one);
-                    func_020d56d8(arg0, target, zero, 2);
-                    if (*(u8 *)(*(u8 **)(target + 0x118) + 0) == 1) {
-                        func_02060110(target, r9, r8, one, (s32)r6);
+                    func_020d56d8(arg0, event, zero, one);
+                    func_020d56d8(arg0, event, zero, 2);
+                    if (*(u8 *)(*(u8 **)(event + 0x118) + 0) == 1) {
+                        func_02060110(event, r9, r8, one, (s32)r6);
                     }
                 }
             }
