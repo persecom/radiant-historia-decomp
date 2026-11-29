@@ -1,5 +1,6 @@
 /* 45 functions from 0x021241A4 to 0x021251A0 (main), found by ds-decomp. */
 #include "common.h"
+typedef struct { s32 x, y; } Pair_02124800;
 
 typedef struct { u32 f[6]; } Row24;
 extern Row24 data_0215617c[];
@@ -57,8 +58,8 @@ void func_02124800(s32 *arg0, u8 *arg1) {
     t = nh * ty;
 
     {
-        register s32 one = 0x1000;
-        register s32 zero = 0;
+        register s32 one asm("r4") = 0x1000;
+        register s32 zero asm("r12") = 0;
 
         arg0[5] = one;
         arg0[0] = one;
