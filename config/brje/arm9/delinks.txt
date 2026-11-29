@@ -1445,7 +1445,10 @@ src/auto/main_02124CF8.c:
     .text start:0x02124cf8 end:0x021251a0
 
 src/auto/main_021251A0.c:
-    .text start:0x021251a0 end:0x02126134
+    .text start:0x021251a0 end:0x02125524
+
+src/auto/main_02125524.c:
+    .text start:0x02125524 end:0x02126134
 
 src/auto/main_02126134.c:
     complete
