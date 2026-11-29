@@ -189,15 +189,15 @@ void func_020ed4c4(void *arg0, void *arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg
     register u8 *sprite;
     u8 *actor = (u8 *)arg0;
     s32 *center = (s32 *)arg1;
-    s32 advance;
     s32 screenY;
-    s32 visible;
-    s32 outside;
+     volatile s32 visible;
+ s32 outside;
     Vec3_020ed4c4 pos;
     s32 mtx2[12];
     s32 mtx1[12];
-    s32 cam[3];
+    Vec3_020ed4c4 cam;
     s32 x, z;
+    s32 advance;
 
     link = *(u8 **)(actor + 0x108);
     sprite = *(u8 **)link;
@@ -206,10 +206,10 @@ void func_020ed4c4(void *arg0, void *arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg
     {
         u8 *camera = data_02155984;
         s32 positionX = *(volatile s32 *)(actor + 0x0);
-        cam[0] = *(s32 *)(camera + 0x48);
+        cam.x = *(s32 *)(camera + 0x48);
         x = positionX / 0x10000;
-        cam[1] = *(s32 *)(camera + 0x4c);
-        cam[2] = *(s32 *)(camera + 0x50);
+        cam.y = *(s32 *)(camera + 0x4c);
+        cam.z = *(s32 *)(camera + 0x50);
         advance = 1;
         z = *(volatile s32 *)(actor + 0x8) / 0x10000;
         *(volatile u32 *)0x04000500 = advance;
@@ -331,9 +331,9 @@ void func_020ed4c4(void *arg0, void *arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg
             s32 depth, q, scale;
 
             func_02008f24(data_02170248, mtx2);
-            ((volatile s32 *)mtx1)[9] = pos.x - (s32)((u32)cam[0] << 2);
-            ((volatile s32 *)mtx1)[10] = pos.y - (s32)((u32)cam[1] << 2);
-            ((volatile s32 *)mtx1)[11] = pos.z - (s32)((u32)cam[2] << 2);
+            ((volatile s32 *)mtx1)[9] = pos.x - (s32)((u32)cam.x << 2);
+            ((volatile s32 *)mtx1)[10] = pos.y - (s32)((u32)cam.y << 2);
+            ((volatile s32 *)mtx1)[11] = pos.z - (s32)((u32)cam.z << 2);
             func_02001508(mtx1, mtx2, mtx2);
             depth = (s32)(((s64)data_02170248[8] * ((volatile s32 *)mtx1)[11] + 0x800) >> 12)
                 + ((s32)(((s64)data_02170248[2] * ((volatile s32 *)mtx1)[9] + 0x800) >> 12)
