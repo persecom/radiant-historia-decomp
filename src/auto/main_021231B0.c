@@ -203,3 +203,20 @@ h=(s2<<3)+((f28*h2)<<4); arg0[12]=w; arg0[13]=h;
 arg0[4]=(*(s16*)(arg1+0x20)*func_02001ff4())>>12;
 }
 #pragma pop
+/* temporary placement for objdiff mapping test */
+void func_02124130(s32 *__restrict arg0, u8 *__restrict arg1) {
+    s32 a = *(s32 *)(arg1 + 0x18);
+    s32 b = *(s32 *)(arg1 + 0x1c);
+    s32 y = *(s32 *)(arg1 + 0x28);
+    s32 x = *(s32 *)(arg1 + 0x24);
+    s32 h = *(u16 *)(arg1 + 0x2e);
+    s32 w = *(u16 *)(arg1 + 0x2c);
+    arg0[0] = a;
+    arg0[5] = b;
+    arg0[1] = 0;
+    w = (s32)(((s64)a * (((-w) << 11) - (x * w))) >> 8) + (w << 15);
+    h = (s32)(((s64)b * ((y * h) + ((-h) << 11))) >> 8) + (h << 15);
+    arg0[12] = w;
+    arg0[13] = h;
+    arg0[4] = 0;
+}
