@@ -80,11 +80,13 @@ extern u8 data_02146334[];
 #pragma push
 #pragma optimization_level 4
 
+#pragma push
+#pragma optimization_level 2
 u8 func_02044c98(void)
 {
   u8 *p = data_021600a8[1];
   u8 *q = *((u8 **) (p + 0x68));
-  s32 y = *(s16 *)((u8 *)data_02162908 + 2);
+  s32 y = data_02162908[1];
   s32 a = *((s32 *) (q + 0xfc));
   s32 b = *((s32 *) (q + 0x100));
   s32 xmin = a - 0x10;
