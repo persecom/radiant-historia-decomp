@@ -90,6 +90,7 @@ void func_02123934(u8 *arg0)
   func_021205ec(data[0], (s32 *) (((u8 *) data) + 4), 0x12);
 }
 
+#pragma push
 #pragma opt_schedule off
 void func_02123a6c(u8 *arg0)
 {
@@ -108,9 +109,9 @@ void func_02123a6c(u8 *arg0)
     else
     {
       s32 v[3];
+      s32 y = (u64)(((s64) (*((s32 *) (arg0 + 0x50)))) * (*((s32 *) (arg0 + 0x14)))) >> 12;
       u32 x = (u64)(((s64) (*((s32 *) (arg0 + 0x4c)))) * (*((s32 *) (arg0 + 0x10))));
       x = x >> 12;
-      s32 y = (u64)(((s64) (*((s32 *) (arg0 + 0x50)))) * (*((s32 *) (arg0 + 0x14)))) >> 12;
       {
         s32 az = *((s32 *) (arg0 + 0x54));
         s32 bz = *((s32 *) (arg0 + 0x18));
@@ -145,7 +146,7 @@ void func_02123a6c(u8 *arg0)
     func_021205ec(0x1b, arg0 + 4, 3);
   }
 }
-#pragma opt_schedule on
+#pragma pop
 void func_02123b90(u32 *out, s32 *in, u8 *p, u32 flags)
 {
   u32 dst = p[1];
@@ -188,10 +189,7 @@ void func_02123b90(u32 *out, s32 *in, u8 *p, u32 flags)
     *((volatile s32 *) (((u8 *) data_02171264) + (dst * 24))) = (((s64) x) * (*((volatile s32 *) (((u8 *) data_02171264) + (src * 24))))) >> 12;
     *((volatile s32 *) (((u8 *) data_02171268) + (dst * 24))) = (((s64) y) * (*((volatile s32 *) (((u8 *) data_02171268) + (src * 24))))) >> 12;
     *((volatile s32 *) (((u8 *) data_0217126c) + (dst * 24))) = (((s64) z) * (*((volatile s32 *) (((u8 *) data_0217126c) + (src * 24))))) >> 12;
-    {
-      s32 neg = -(dst * 24);
-      *((volatile s32 *) (((u8 *) data_02171270) - neg)) = (((s64) in[3]) * (*((volatile s32 *) (((u8 *) data_02171270) + (src * 24))))) >> 12;
-    }
+    *((volatile s32 *) (((u8 *) data_02171270) - (-(dst * 24)))) = (((s64) in[3]) * (*((volatile s32 *) (((u8 *) data_02171270) + (src * 24))))) >> 12;
     {
       s32 b = in[4];
       s32 c = in[5];
