@@ -32,12 +32,13 @@ void func_02136138(void *,void *,u16);
 void func_02135abc(u8 *,s16 *,s32);
 void func_02135b1c(u8 *,s16 *,s32,s16 **);
 void func_02137f80(void *,s32,void *,void *);
-#pragma optimization_level 4
+#pragma push
+#pragma optimization_level 3
 void func_02134f44(u8 *arg0){
-register u32 used;
 struct {s16 *ptr;s32 len;} buf[2],rem[2];
 s16 *out[2];
 u16 count,ca,cb;
+register u32 used;
 register u32 samples;
 register s32 len;
 register u32 consumed;
@@ -127,6 +128,7 @@ func_02137f80(&buf[i],consumed,&buf[i],&rem[i]);
 }
 }
 }
+#pragma pop
 void func_0213545c(u8 *arg0) {
     s32 i = 0;
     s32 n = ((s8)arg0[4] >= 1 && (s8)arg0[3] == 1 && (s8)arg0[2] == 2) ? 2 : (s8)arg0[3];
@@ -264,6 +266,7 @@ void func_021357dc(u8 **arg0, u8 arg1) {
     arg0[3][4] = arg1;
 }
 
+#pragma opt_lifetimes off
 void func_021357e8(s32 arg0, s32 count, s32 arg2, u32 arg3, s32 arg4, u8 **arg5) {
     s32 i = 0;
     s32 flag = 0;
@@ -279,12 +282,14 @@ void func_021357e8(s32 arg0, s32 count, s32 arg2, u32 arg3, s32 arg4, u8 **arg5)
                 *(u32 *)(arg5[i + 8] + 0x14) += arg3 >> 1;
             }
             if ((*(u16 *)(arg5[i + 8] + 0) & 2) == 0) {
-                if (*(u32 *)(arg5[i + 8] + 0x10) < *(u32 *)(arg5[i + 8] + 0xc)) {
-                    if (*(u32 *)(arg5[i + 8] + 0xc) - *(u32 *)(arg5[i + 8] + 0x10) < 0x80000000U) {
+                u32 a = *(u32 *)(arg5[i + 8] + 0xc);
+                u32 b = *(u32 *)(arg5[i + 8] + 0x10);
+                if (a <= b) {
+                    if (a - b < 0x80000000U) {
                         flag = 1;
                     }
                 } else {
-                    if (*(u32 *)(arg5[i + 8] + 0x10) - *(u32 *)(arg5[i + 8] + 0xc) >= 0x80000000U) {
+                    if (b - a >= 0x80000000U) {
                         flag = 1;
                     }
                 }
@@ -378,47 +383,27 @@ void func_02135b1c(u8 *arg0, s16 *arg1, s32 count, s16 **out)
   s16 *right;
   u8 *new_var;
   u16 pos;
-  s32 i;
+  u32 i;
   out[0] = left;
   new_var2 = (*((s16 **) (((u8 *) data_021756d8) + 0x2b4))) + (*((s32 *) (arg0 + 0xa4)));
   right = new_var2;
   out[1] = right;
   pos = *((u16 *) (arg0 + ((unsigned long) 0xa8)));
   new_var = arg0 + 0xa8;
-  for (i = 0; ((0, i)) < count; i++)
+  for (i = 0; ((0, (s32)i)) < count; i++)
   {
     s32 v = ((3 * arg1[i]) + (2 * (*((s16 **) (arg0 + 0x9c)))[pos])) >> 2;
-    if (v > 32767)
-    {
-      v = 32767;
-    }
-    else
-      if (v < (-32768))
-    {
-      v = -32768;
-    }
+    if (v > 32767) v = 32767;
+    else if (v < (-32768)) v = -32768;
     left[i] = v;
-    if ((arg0 && arg0) != 0)
-    {
-    }
+    if ((arg0 && arg0) != 0) { }
     v = ((3 * arg1[i]) - (2 * (*((s16 **) (arg0 + 0x9c)))[pos])) >> 2;
-    if (v > 32767)
-    {
-      v = 32767;
-    }
-    else
-      if (v < (-32768))
-    {
-      v = -32768;
-    }
+    if (v > 32767) v = 32767;
+    else if (v < (-32768)) v = -32768;
     right[i] = v;
     pos++;
-    if ((*((s32 *) (arg0 + 0xa4))) == pos)
-    {
-      pos = 0;
-    }
+    if ((*((s32 *) (arg0 + 0xa4))) == pos) pos = 0;
   }
-
   *((u16 *) new_var) = pos;
 }
 #pragma pop
@@ -478,82 +463,3 @@ void func_02135d24(u16 arg0) {
 
 #pragma push
 #pragma opt_propagation off
-void func_02135d4c(s32 arg0, u16 arg1)
-{
-  u16 eight = 8;
-  u8 *new_var2;
-  s32 stride;
-  s32 i;
-  if (arg0 == 0)
-  {
-    new_var2 = data_02175ab8;
-    i = 0;
-    stride = 0x34;
-    do
-    {
-      u8 *entry = new_var2 + (i * stride);
-      *((u16 *) (entry + 0x26)) = arg1;
-      *((u16 *) (entry + 0x28)) = eight;
-      i++;
-    }
-    while (i < 8);
-    return;
-  }
-  *((u16 *) (((u8 *) arg0) + 0x26)) = arg1;
-  *((u16 *) (((u8 *) arg0) + 0x28)) = eight;
-}
-#pragma pop
-s16 func_02135d94(u8 *arg0) {
-    return *(s16 *)(arg0 + 0x26);
-}
-
-u8 *func_02135d9c(s32 arg0, s32 arg1, u16 arg2) {
-    s32 i;
-    u8 *entry;
-    for (i = 0; i < 8; i++) {
-        if (*(u16 *)((u8 *)data_02175ab8 + i * 0x34) == 0) {
-            break;
-        }
-    }
-    if (i == 8) {
-        return NULL;
-    }
-    entry = (u8 *)data_02175ab8 + i * 0x34;
-    *(u32 *)(entry + 4) = arg0 * 0x1800 + arg1;
-    *(u32 *)(entry + 8) = 0x10;
-    *(u16 *)(entry + 0x18) = 0x1800;
-    *(u16 *)(entry + 0) = 1;
-    *(u16 *)(entry + 2) = arg2;
-    *(u32 *)(entry + 0x14) = 0;
-    return entry;
-}
-
-s32 func_0201f884(s32);
-s32 func_02020888(s32,s32);
-s32 func_020203d4(s32,s32);
-s32 func_0201ff0c(s32);
-s32 func_02135e18(void *arg0, s32 rate) {
-u8 *p = arg0;
-if (p == NULL) return 0;
-if (*(s16 *)(p+0x26)) {
-if (rate == 4091) { *(s16 *)(p+0x28)=1; rate=32728; }
-else if (rate == 8182) { *(s16 *)(p+0x28)=2; rate=32728; }
-else if (rate == 12273) { *(s16 *)(p+0x28)=3; rate=32728; }
-else if (rate == 16364) { *(s16 *)(p+0x28)=4; rate=32728; }
-else if (rate == 20455) { *(s16 *)(p+0x28)=5; rate=32728; }
-else if (rate == 24546) { *(s16 *)(p+0x28)=6; rate=32728; }
-else *(s16 *)(p+0x28)=8;
-} else *(s16 *)(p+0x28)=8;
-*(s32 *)(p+8)=func_0201ff0c(func_020203d4(0x3f000000,func_02020888(0x48ffb0e0,func_0201f884(rate))));
-return rate;
-}
-
-void func_02135f0c(void *arg0, u16 *arg1, u16 *arg2) {
-    u16 ime = *(volatile u16 *)0x04000208;
-    *(volatile u16 *)0x04000208 = 0;
-    *arg1 = *(u16 *)((u8 *)arg0 + 0x1e);
-    *arg2 = *(u16 *)((u8 *)arg0 + 0x1c);
-    (void)*(volatile u16 *)0x04000208;
-    *(volatile u16 *)0x04000208 = ime;
-}
-
