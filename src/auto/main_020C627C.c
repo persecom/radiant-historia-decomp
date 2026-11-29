@@ -51,10 +51,6 @@ typedef struct {
     u32 field_1b0;
 } Unk_020c627c;
 
-static inline s32 ScaledOffset020c627c(s32 value, s32 scale) {
-    return (value >> 12) * scale;
-}
-
 #pragma scheduling off
 
 #pragma scheduling on
@@ -93,6 +89,7 @@ void func_020c627c(void)
   scale = *((s32 *) (p + 0x70));
   t1 = ((a >> base1) * scale) - 0x20;
   b = *((s32 *) (p + 0xd0));
+  v2 = scale;
   v2 = b;
   v2 = (v2 >> base1) * v2;
   t2 = v2 + 0x14;
