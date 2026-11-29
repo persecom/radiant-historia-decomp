@@ -3,7 +3,7 @@
 
 #pragma push
 #pragma optimization_level 3
-s32 func_020fe83c_saved(void)
+s32 func_020fe83c(void)
 {
   u8 **new_var2;
   u8 *new_var;
