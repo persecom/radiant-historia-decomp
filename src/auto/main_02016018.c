@@ -271,6 +271,10 @@ u32 func_02016da4(const char *s) {
     return len;
 }
 
+#pragma push
+#pragma optimization_level 2
+#pragma scheduling off
+#pragma peephole off
 u8 *func_02016dc0(u8 *dst, u8 *src) {
  u8 *p=dst;
  s32 c;
@@ -291,10 +295,15 @@ u8 *func_02016dc0(u8 *dst, u8 *src) {
  u32 w=*(u32 *)src;
  if(((w+0xfefefeffu)&~w&0x80808080u)!=0) goto tail;
  p-=4;
- do {
+ for(;;) {
+ u32 t;
  p+=4; *(u32 *)p=w;
  src+=4; w=*(u32 *)src;
- }while(word_has_zero_02016dc0(w)==0);
+ t=w+0xfefefeffu;
+ t&=~w;
+ t&=0x80808080u;
+ if(t!=0) break;
+ }
  p+=4;
  }
  tail:
@@ -305,7 +314,7 @@ u8 *func_02016dc0(u8 *dst, u8 *src) {
  }while((c&255)!=0);
  return dst;
 }
-
+#pragma pop
 char *func_02016e88(char *dst, const char *src, u32 n) {
     const u8 *p = (const u8 *)src;
     u8 *q = (u8 *)dst;
