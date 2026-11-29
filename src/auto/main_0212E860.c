@@ -57,17 +57,19 @@ void func_0212e764(void);
 #pragma push
 #pragma optimization_level 4
 
+#pragma push
+#pragma optimization_level 2
 void func_0212e860(void *arg)
 {
   u32 value;
   u32 stack;
   u32 base;
   u32 *new_var;
-  Config_0212e860 *p;
+  Config_0212e860 *p = arg;
   u32 zero;
   u32 one;
   (void) (*((volatile const u32 *) (&data_0214590c)));
-  if (!arg)
+  if (!p)
   {
     func_021380bc(data_02156e0c);
     return;
@@ -77,7 +79,6 @@ void func_0212e860(void *arg)
   {
     return;
   }
-  p = arg;
   data_02174524[0x264 / 4] = data_0215ce00[1];
   if (data_02174524[8] != 2)
   {
@@ -534,117 +535,3 @@ extern void func_0212f178();
 extern u32 data_02145914[];
 #pragma push
 #pragma opt_lifetimes on
-s32 func_0212f3fc(u8 *arg0, s32 arg1) {
-    s32 rem;
-    s32 result;
-    if (*(s32 *)(arg0 + 0xc) < arg1) {
-        func_0212f178(arg0);
-    }
-    if (arg1 > *(s32 *)(arg0 + 0xc)) {
-        *(s32 *)(arg0 + 0x10) += *(s32 *)(arg0 + 0xc);
-        *(s32 *)(arg0 + 0xc) = 0;
-        return 0;
-    }
-    rem = *(s32 *)(arg0 + 0xc) - arg1;
-    result = data_02145914[arg1] & (*(s32 *)(arg0 + 8) >> rem);
-    *(s32 *)(arg0 + 0xc) = rem;
-    *(s32 *)(arg0 + 0x10) += arg1;
-    return result;
-}
-#pragma pop
-void *func_0212f468(void *arg0) {
-    return *(void **)((u8 *)arg0 + 0x10);
-}
-
-BOOL func_0212f470(u8 *arg0) {
-    void *obj = *(void **)(arg0 + 4);
-    Unk_0212f038 *vtbl = *(Unk_0212f038 **)obj;
-    BOOL one = TRUE;
-    if (vtbl->method(obj, one) == 0 && *(u32 *)(arg0 + 0xc) == 0 && *(u32 *)(arg0 + 0x24) == 0) {
-        return one;
-    }
-    return 0;
-}
-
-s32 func_0212f4b0(void *arg0) {
-    u32 a;
-    u32 v;
-    a = (u32)func_0212f468(arg0) & 7;
-    if (a != 0) {
-        func_0212f3fc(arg0, 8 - a);
-    }
-    v = func_0212f3fc(arg0, 12);
-    while (func_0212f470(arg0) == 0) {
-        if ((v & 0xfff) == 0xfff) {
-            return 1;
-        }
-        if (v == 0x8001000c) {
-            return 2;
-        }
-        v = func_0212f3fc(arg0, 4) | (v << 4);
-    }
-    return -1;
-}
-
-extern u32 data_0217479c;
-extern u32 data_02174524[0x100];
-extern u32 data_021744ec[5];
-extern s32 func_02138500(void);
-extern void func_0213807c(void);
-extern void func_0212eaa4(void);
-extern void func_0213808c(void);
-extern void func_02006510(s32);
-extern void func_0212c4b8(s32);
-extern void func_0212e860(void *);
-void func_0212f548(u32 arg0) {
-    data_0217479c = arg0;
-}
-
-s32 func_0212f558(void *arg0, u32 *arg1) {
-    *arg1 = data_0217479c;
-    return 0x1e;
-}
-
-extern u32 data_021747a0[3];
-s32 func_0212f570(void) {
-    data_021747a0[1]++;
-    return 0;
-}
-
-s32 func_0212f58c(s8 *buf, s32 len, s16 *out1, s16 *out2, s16 *out3) {
-int i; s16 a,b,c;
-if(data_021747a0[1]==0)func_0212f570();
-*out1=0;*out2=0;*out3=0;
-if(!buf && len<=0)return 0;
-a=data_02145288[0];
-for(i=0;i<len;i++)a=data_02145088[(a*data_02145088[buf[i]+128])%1024];
-b=data_02145488[0];
-for(i=0;i<len;i++)b=data_02145088[(b*data_02145088[buf[i]+128])%1024];
-c=data_02145688[0];
-for(i=0;i<len;i++)c=data_02145088[(c*data_02145088[buf[i]+128])%1024];
-*out1=a;*out2=b;*out3=c;return 0;
-}
-
-s32 func_0212f6e4(void *arg0, void *arg1, void *arg2) {
-    if (*(u32 *)((u8 *)data_021747a0 + 4) == 0) {
-        func_0212f570();
-    }
-    func_0212f58c(data_0215a0d0, 6, arg0, arg1, arg2);
-    return 0;
-}
-
-extern void func_0212f548(u32);
-void func_0212f738(u32 arg0) {
-    func_0212f548(arg0);
-}
-
-extern u32 data_021747a0[3];
-void func_0212f744(s32 arg0) {
-    *(s32 *)((u8 *)data_021747a0 + 8) = arg0;
-}
-
-extern void func_0213234c(void);
-void func_0212f754(void) {
-    func_0213234c();
-}
-
