@@ -3,6 +3,7 @@
 extern u8 *data_02160204;
 
 typedef struct {s32 x,y,z;} Vec_6662c;
+static inline void setbuf_02065e78(s32 size, u8 *p) { func_021167ac(p, size); }
 extern const s16 data_0213a394[];
 extern void func_020c55bc(void),func_02066d84(void),func_020c627c(void);
 extern s32 func_0210c2f4(void *,void *);
@@ -46,6 +47,8 @@ void func_02066868(void);
 void func_02066c28(void);
 u8 *func_020a5f14(void *,u16);
 void *func_020a583c(void);
+#pragma push
+#pragma opt_dead_code off
 void func_02065e78(void)
 {
   s32 zero = 0;
@@ -255,3 +258,4 @@ void func_02065e78(void)
   data_02162820[0] = 2;
   data_0216bf84 = one;
 }
+#pragma pop
