@@ -197,7 +197,7 @@ void func_02036514(u8 *arg0)
     }
     case 4: {
         u16 i;
-        s32 x, y, ticks, z;
+        s32 anim, x, y, ticks, z;
         u16 bit;
         if (!(state->flags & 0x10)) {
             if (func_020d2af4(next, next - 1, next, 1, 0x2bc)) {
