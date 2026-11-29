@@ -43,7 +43,6 @@ extern s32 func_020331b0(void *, s32);
 extern s32 unk_const_ffc;
 #pragma push
 #pragma optimization_level 4
-#pragma opt_lifetimes off
 s32 func_0203aae4(u8 *arg0) {
     u8 *r7 = *(u8 **)(arg0 + 0x128); u8 *r8 = *(u8 **)(r7 + 0x8c); u8 *r5 = *(u8 **)(r7 + 0x0);
     s32 ret = 0; s32 c = 2; s32 d = 0x258;
@@ -216,7 +215,7 @@ s32 func_0203aae4(u8 *arg0) {
                 func_020331d0(r8, 8, 1);
                 p = func_020ec950(6);
                 if (p != NULL) { s32 *q = (s32 *)p; q[8] += 0x200; q[9] += 0x200;
-                    if (q[8] > 0x2000) { u8 *a; (*(u8 **)(*(u8 **)p + 8))[0x71] -= 2; a = *(u8 **)(*(u8 **)p + 8); if (a[0x71] < 2) a[0x71] = 0; }
+                    if (q[8] > 0x2000) { u8 *a; (*(u8 **)(*(u8 **)p + 8))[0x71] -= 2; a = *(u8 **)(*(u8 **)p + 8); if (a[0x71] < 2) *(volatile u8 *)(a + 0x71) = 0; }
                     func_020ec548(p);
                 }
                 func_020331d0(r8, 0x10, 1); p = func_020ec950(4);
@@ -241,7 +240,7 @@ s32 func_0203aae4(u8 *arg0) {
         if ((*(u16 *)(r8 + 8) & 1) == 0) {
             u8 *o = func_020f0a5c(*(u16 *)(data_02160204 + 0x7c)); u8 *p;
             *(u32 *)(o + 0x14) |= 1; func_020df3f4((s32)arg0, 0); arg0[0x192] = 0; r5[0x192] = 0; func_02035c3c(r5, 1);
-            (*data_02160244)[0x10d] = 0; func_0205db90(arg0, r5, 4, 8); func_020a2c38(*(u16 *)(data_02160260 + 0x48), 0);
+            data_02160244_ptr[0x10d] = 0; func_0205db90(arg0, r5, 4, 8); func_020a2c38(*(u16 *)(data_02160260 + 0x48), 0);
             *(s32 *)(arg0 + 4) = 0x20000; *(Vec3 *)r5 = *(Vec3 *)(r8 + 0x24); (*data_02160244)[0x6c] = 0;
             *(u8 **)(r5 + 0xf8) = NULL; func_020df56c(0, 0);
             p = func_020ec950(1); if (p != NULL) func_020ec548(p);
