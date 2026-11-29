@@ -11,6 +11,7 @@ extern void func_02007a88(void *, u64);
 
 extern u8 data_04000247;
 extern u8 data_0215d144[20];
+typedef struct { s32 f0; s32 f1; s32 f2; s32 f3; s32 f4; } D;
 extern u32 data_0215d15c;
 extern u16 data_0215d160[10];
 extern u32 func_02008354(u32);
@@ -268,12 +269,13 @@ return 2;
 
 #pragma opt_propagation off
 extern u8 data_0215d144[];
+#pragma opt_propagation off
 #pragma optimization_level 2
+#pragma opt_strength_reduction off
 u32 func_020080d8(u32 arg0) {
     u32 irq = func_02008128();
-    s32 old = ((s32 *)data_0215d144)[1];
-    if ((s32)arg0 < old) {
-        ((s32 *)data_0215d144)[2] += 1;
+    if ((s32)arg0 < ((s32 *)data_0215d144)[1]) {
+        ((s32 *)data_0215d144)[2]++;
     }
     ((s32 *)data_0215d144)[1] = arg0;
     func_0200813c(irq);
