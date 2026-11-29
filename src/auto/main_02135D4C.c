@@ -76,7 +76,7 @@ void func_02135d4c(s32 arg0, u16 arg1)
 {
   u16 eight = 8;
   u8 *new_var2;
-  register s32 stride asm("r0");
+  s32 stride;
   s32 i;
   if (arg0 == 0)
   {
@@ -97,57 +97,3 @@ void func_02135d4c(s32 arg0, u16 arg1)
   *((u16 *) (((u8 *) arg0) + 0x28)) = eight;
 }
 #pragma pop
-s16 func_02135d94(u8 *arg0) {
-    return *(s16 *)(arg0 + 0x26);
-}
-
-u8 *func_02135d9c(s32 arg0, s32 arg1, u16 arg2) {
-    s32 i;
-    u8 *entry;
-    for (i = 0; i < 8; i++) {
-        if (*(u16 *)((u8 *)data_02175ab8 + i * 0x34) == 0) {
-            break;
-        }
-    }
-    if (i == 8) {
-        return NULL;
-    }
-    entry = (u8 *)data_02175ab8 + i * 0x34;
-    *(u32 *)(entry + 4) = arg0 * 0x1800 + arg1;
-    *(u32 *)(entry + 8) = 0x10;
-    *(u16 *)(entry + 0x18) = 0x1800;
-    *(u16 *)(entry + 0) = 1;
-    *(u16 *)(entry + 2) = arg2;
-    *(u32 *)(entry + 0x14) = 0;
-    return entry;
-}
-
-s32 func_0201f884(s32);
-s32 func_02020888(s32,s32);
-s32 func_020203d4(s32,s32);
-s32 func_0201ff0c(s32);
-s32 func_02135e18(void *arg0, s32 rate) {
-u8 *p = arg0;
-if (p == NULL) return 0;
-if (*(s16 *)(p+0x26)) {
-if (rate == 4091) { *(s16 *)(p+0x28)=1; rate=32728; }
-else if (rate == 8182) { *(s16 *)(p+0x28)=2; rate=32728; }
-else if (rate == 12273) { *(s16 *)(p+0x28)=3; rate=32728; }
-else if (rate == 16364) { *(s16 *)(p+0x28)=4; rate=32728; }
-else if (rate == 20455) { *(s16 *)(p+0x28)=5; rate=32728; }
-else if (rate == 24546) { *(s16 *)(p+0x28)=6; rate=32728; }
-else *(s16 *)(p+0x28)=8;
-} else *(s16 *)(p+0x28)=8;
-*(s32 *)(p+8)=func_0201ff0c(func_020203d4(0x3f000000,func_02020888(0x48ffb0e0,func_0201f884(rate))));
-return rate;
-}
-
-void func_02135f0c(void *arg0, u16 *arg1, u16 *arg2) {
-    u16 ime = *(volatile u16 *)0x04000208;
-    *(volatile u16 *)0x04000208 = 0;
-    *arg1 = *(u16 *)((u8 *)arg0 + 0x1e);
-    *arg2 = *(u16 *)((u8 *)arg0 + 0x1c);
-    (void)*(volatile u16 *)0x04000208;
-    *(volatile u16 *)0x04000208 = ime;
-}
-
