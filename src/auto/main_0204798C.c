@@ -48,8 +48,8 @@ void func_0204798c(void)
     extern s32 func_0201ff80(f64);
 
     u8 *g = data_021600ac;
-    register s32 zero asm("r6") = 0;
-    register s32 triggered asm("r11") = zero;
+    register s32 zero = 0;
+    register s32 triggered = 0;
     u8 *obj;
     s32 one = 1;
     Vec pos;
