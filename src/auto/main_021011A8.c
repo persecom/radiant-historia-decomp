@@ -876,10 +876,10 @@ s32 func_021011a8(void)
         if (func_0210cc88(data_02155694)) {
             (*(u8 *)(data_02160204 + 0x11c)) = one;
             (*(u8 *)(data_02160078 + 0x36)) = one;
-            i = zero;
-            found = 0;
-            key = 101;
-            for (; i <= 7; i++) {
+                         i = zero;
+             found = zero;
+             key = 101;
+             for (; i <= 7; i++) {
                 if (i == 5) continue;
                 entry = func_02021f10(i);
                 if (entry == NULL) continue;
