@@ -45,6 +45,7 @@ void func_02036514(u8 *arg0)
     extern void func_020de078(void);
     Actor *actor = (Actor *)arg0;
     Context *ctx = (Context *)actor->ctx;
+    volatile s32 anim;
     s32 next = 0;
     s32 *pnext = &next;
     Actor *target = ctx->target;
