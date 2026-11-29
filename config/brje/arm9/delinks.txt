@@ -1227,7 +1227,10 @@ src/auto/main_02104F68.c:
     .text start:0x02104f68 end:0x02106928
 
 src/auto/main_02106928.c:
-    .text start:0x02106928 end:0x021078d0
+    .text start:0x02106928 end:0x02107860
+
+src/auto/main_02107860.c:
+    .text start:0x02107860 end:0x021078d0
 
 src/auto/main_021078D0.c:
     .text start:0x021078d0 end:0x02107d84
