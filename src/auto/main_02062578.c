@@ -32,7 +32,7 @@ extern void func_020d2c8c(void *, s8);
 extern void func_020d612c(s32, s32, s32);
 extern void func_020de0a8(void *);
 extern void func_020d9e08(s32);
-#pragma optimization_level 2
+#pragma optimization_level 4
 void func_02062578(void) {
 extern u8 *data_0216011c; extern u8 *data_02160090; extern u8 *data_02160260;
 extern const s16 data_0213a394[]; extern s32 data_02151fcc;
