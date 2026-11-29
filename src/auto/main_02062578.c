@@ -4,7 +4,7 @@
 extern u8 *data_02160244;
 extern u8 *data_02160258;
 extern u8 *data_02160a74;
-extern u32 data_0216263c[3];
+extern volatile u32 data_0216263c[3];
 extern u8 *data_02160080;
 extern u8 *data_02160a6c;
 extern void func_020d3c98(s32);
@@ -72,15 +72,15 @@ extern void *func_020d3fac(u8);
 extern void func_020e26f0(u32, s32, s32);
 #pragma optimization_level 3
 void func_02062578(void) {
-    u8 **pg = &data_02160244;
-    register s32 one = 1;
-    u8 **pw = &data_02160258;
     s32 zero = 0;
+    u8 **pw = &data_02160258;
+    u8 **pg = &data_02160244;
+    s32 one = 1;
+    s32 flag;
+    u8 *work = *(u8 **)*pg;
     s32 two;
     s32 i;
     s32 transition, delay;
-    s32 flag;
-    u8 *work = *(u8 **)*pg;
 
     if (*(u32 *)(work + 0xc) == 1) {
         s32 index;
