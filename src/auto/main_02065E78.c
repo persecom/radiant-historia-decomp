@@ -47,13 +47,13 @@ void func_02066c28(void);
 u8 *func_020a5f14(void *,u16);
 void *func_020a583c(void);
 #pragma push
-#pragma opt_dead_code off
+#pragma scheduling off
 void func_02065e78(void)
 {
   s32 zero = 0;
   s32 one = 1;
   u8 *node;
-  u8 *new_var;
+  u8 **new_var;
   u8 *v;
   func_020a2c20();
   {
@@ -145,21 +145,21 @@ void func_02065e78(void)
   func_020a6ed0(zero);
   func_020a6ed0(2);
   func_020669e0(zero);
-  new_var = data_02160204;
   func_020a6184((*((u8 * volatile *) (&data_021600e0[1]))) + 0x118, zero);
   func_020a5d68((*((u8 * volatile *) (&data_021600e0[1]))) + 0x124, zero);
-  if ((*((u16 *) (new_var + 0x72))) == 0)
+  if ((*((u16 *) (data_02160204 + 0x72))) == 0)
   {
-    *((u16 *) (new_var + 0x72)) = one;
+    *((u16 *) (data_02160204 + 0x72)) = one;
   }
   func_020c6208();
-  v = func_020a5f14((*((u8 * volatile *) (&data_021600e0[1]))) + 0x124, *((u16 *) (new_var + 0x72)));
+  new_var = &data_02160204;
+  v = func_020a5f14((*((u8 * volatile *) (&data_021600e0[1]))) + 0x124, *((u16 *) (*new_var + 0x72)));
   if (v)
   {
     *((s32 *) ((*((u8 * volatile *) (&data_021600e0[1]))) + 0xc8)) = (*((s16 *) (v + 6))) << 12;
     *((s32 *) ((*((u8 * volatile *) (&data_021600e0[1]))) + 0xd0)) = (*((s16 *) (v + 8))) << 12;
   }
-  *((u16 *) ((*((u8 * volatile *) (&data_021600e0[1]))) + 0xd4)) = *((u16 *) (data_02160204 + 0x72));
+  *((u16 *) ((*((u8 * volatile *) (&data_021600e0[1]))) + 0xd4)) = *((u16 *) (*new_var + 0x72));
   func_020a73e8(50);
   *((void **) ((*((u8 * volatile *) (&data_021600e0[1]))) + 0x190)) = func_020a583c();
   *((void **) ((*((u8 * volatile *) (&data_021600e0[1]))) + 0x194)) = func_020a583c();
@@ -213,24 +213,24 @@ void func_02065e78(void)
   }
   if (node)
   {
-    s32 x = *((s32 *) (node + 8));
-    s32 y = *((s32 *) (node + 12));
-    *((s32 *) (v + 0x50)) = (-x) >> 12;
-    *((s32 *) (v + 0x54)) = (-y) >> 12;
+    s32 nx = -(*((s32 *) (node + 8)));
+    s32 ny = -(*((s32 *) (node + 12)));
+    *((s32 *) (v + 0x50)) = nx >> 12;
+    *((s32 *) (v + 0x54)) = ny >> 12;
     *((s32 *) (v + 0x58)) = zero;
   }
   if (data_02160204[0x136] == 1)
   {
+    u8 *cur;
     *((u16 *) (data_02160204 + 0xf8)) = 0;
     func_020a6888(0, 0, (*((u8 * volatile *) (&data_021600e0[1]))) + 0x118);
-    node = *((u8 **) ((*((u8 * volatile *) (&data_021600e0[1]))) + 0x124));
-    while (node)
+    cur = *((u8 **) ((*((u8 * volatile *) (&data_021600e0[1]))) + 0x124));
+    while (cur)
     {
-      *((s32 *) (node + 0xa8)) = one;
-      *((s32 *) (node + 0xac)) = one;
-      node = *((u8 **) (node + 0xa4));
+      *((s32 *) (cur + 0xa8)) = one;
+      *((s32 *) (cur + 0xac)) = one;
+      cur = *((u8 **) (cur + 0xa4));
     }
-
   }
   else
   {
