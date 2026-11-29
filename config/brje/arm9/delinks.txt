@@ -1489,7 +1489,10 @@ src/auto/main_0212D7BC.c:
     .text start:0x0212d7bc end:0x0212e764
 
 src/auto/main_0212E764.c:
-    .text start:0x0212e764 end:0x0212f760
+    .text start:0x0212e764 end:0x0212e860
+
+src/auto/main_0212E860.c:
+    .text start:0x0212e860 end:0x0212f760
 
 src/auto/main_0212F760.c:
     complete
