@@ -61,15 +61,20 @@ typedef struct {
     void *payload;
 } RH0215f120;
 
-#pragma opt_propagation off
+#pragma optimization_level 3
+extern u8 data_0215f120[];
+static inline RH0215f120 *func_0200fedc_base(void) { return (RH0215f120 *)data_0215f120; }
+#pragma push
+#pragma optimization_level 1
 void func_0200fedc(u32 arg0, u32 arg1, u32 arg2) {
-    if (arg0 != 0xb || arg2 == 0) {
-        return;
-    }
-    *(volatile u32 *)((u8 *)data_0215f120 + 4) &= ~0x20u;
-    func_020065c8(*(void **)((u8 *)data_0215f120 + 0x51c));
+    RH0215f120 *p;
+    if (arg0 != 0xb) return;
+    if (arg2 == 0) return;
+    p = (RH0215f120 *)data_0215f120;
+    p->flag &= ~0x20;
+    func_020065c8(p->payload);
 }
-#pragma opt_propagation on
+#pragma pop
 extern u32 data_0215ce00[];
 extern s32 func_0200a6c0(s32, s32);
 extern void func_020081a4(s32);
