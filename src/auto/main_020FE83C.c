@@ -288,11 +288,9 @@ s32 func_020fe83c(void)
         *((s32 *) (obj + 8)) = *((s32 *) (context + 0x24));
         return one;
       }
-              *((VecFe83 *) (obj + 0x24)) = *((VecFe83 *) (context + 0x1c));
-        *((u32 *) (obj + 0xac)) |= 0x1000;
-        *((u32 *) (obj + 0xac)) &= ~1U;
+        *((VecFe83 *) (obj + 0x24)) = *((VecFe83 *) (context + 0x1c));
         *((s32 *) (obj + 0x78)) = mode;
-        *((u32 *) (obj + 0xac)) |= 0x1000000;
+        *((u32 *) (obj + 0xac)) = (((*((u32 *) (obj + 0xac))) | 0x1000) & (~1U)) | 0x1000000;
         *((u32 *) (context + 0x38)) |= 0x1000;
       *((u16 *) (context + 0x3c)) = id;
       func_0210cef8();
