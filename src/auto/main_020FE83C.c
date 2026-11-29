@@ -276,12 +276,12 @@ s32 func_020fe83c(void)
     {
       id = func_0210ce5c();
       mode = func_0210ce5c();
-      obj = func_02047820((u16) id);
-      if (obj == NULL)
-      {
-        goto fail_480;
-      }
-      if ((*((u32 *) (data_02160200 + 0x160))) & 4)
+              obj = func_02047820((u16) id);
+        if (obj == NULL)
+        {
+          return zero;
+        }
+        if ((*((u32 *) (data_02160200 + 0x160))) & 4)
       {
         *((u16 *) (obj + 0x92)) = func_020ddc8c(obj, context + 0x1c);
         *((s32 *) (obj + 0)) = *((s32 *) (context + 0x1c));
