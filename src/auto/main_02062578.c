@@ -32,7 +32,7 @@ extern void func_020d2c8c(void *, s8);
 extern void func_020d612c(s32, s32, s32);
 extern void func_020de0a8(void *);
 extern void func_020d9e08(s32);
-#pragma optimization_level 4
+#pragma optimization_level 3
 void func_02062578(void) {
     extern u8 *data_0216011c;
     extern u8 *data_02160090;
@@ -73,12 +73,12 @@ void func_02062578(void) {
     extern void *func_020d3fac(u8);
     extern void func_020e26f0(u32, s32, s32);
 
-    register u8 **pg asm("r10") = &data_02160244;
-    register s32 one asm("r11") = 1;
-    register u8 *work asm("r7") = *(u8 **)*pg;
-    register u8 **pw asm("r4") = &data_02160258;
-    register s32 zero asm("r5") = 0;
-    register s32 two;
+    u8 **pg = &data_02160244;
+    s32 one = 1;
+    u8 *work = *(u8 **)*pg;
+    u8 **pw = &data_02160258;
+    s32 zero = 0;
+    s32 two;
     s32 i;
     s32 transition, delay;
 
