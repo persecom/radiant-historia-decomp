@@ -773,7 +773,10 @@ src/auto/main_020A2534.c:
     .text start:0x020a2534 end:0x020a28e0
 
 src/auto/main_020A28E0.c:
-    .text start:0x020a28e0 end:0x020a3814
+    .text start:0x020a28e0 end:0x020a3128
+
+src/auto/main_020A3128.c:
+    .text start:0x020a3128 end:0x020a3814
 
 src/auto/main_020A3814.c:
     .text start:0x020a3814 end:0x020a3c54
