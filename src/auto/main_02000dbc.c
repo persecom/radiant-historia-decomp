@@ -56,24 +56,3 @@ void func_02000dd8(s32 *p, s32 a, s32 b) {
 
 #pragma optimization_level 4
 #pragma opt_propagation off
-void func_02000df0(MtxFields *m, const MtxFields *v, s32 sn, s32 cs) {
-    s64 t = 4096 - cs;
-    s64 x = v->a0, y = v->a1, z = v->a2;
-    s32 a, b;
-    { s32 d = (t * (x * x)) >> 24; d += cs; m->a0 = d; }
-    { s32 d = (t * (y * y)) >> 24; d += cs; m->a4 = d; }
-    { s32 d = (t * (z * z)) >> 24; d += cs; m->a8 = d; }
-    a = (t * x * y) >> 24;
-    b = (sn * z) >> 12;
-    m->a1 = a + b;
-    m->a3 = a - b;
-    a = (t * x * z) >> 24;
-    b = (sn * y) >> 12;
-    m->a2 = a - b;
-    m->a6 = a + b;
-    a = (t * y * z) >> 24;
-    b = (sn * x) >> 12;
-    m->a5 = a + b;
-    m->a7 = a - b;
-}
-#pragma opt_propagation on
