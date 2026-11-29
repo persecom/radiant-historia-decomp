@@ -4,7 +4,7 @@
 extern u8 *data_02160aec;
 extern void func_0211d7a4(void);
 #pragma push
-#pragma opt_lifetimes off
+#pragma optimize 3
 void func_020eeea4(void) {
     extern const s16 data_02144aa0[];
     extern const s16 data_02144b60[];
@@ -150,6 +150,7 @@ color_done:
                     *(volatile u32 *)0x04000490 = p0;
                     p0 = pnext;
                     uv = texwords[9];
+                    vertex_word = v[7];
                     *(volatile u32 *)0x04000488 = uv;
                     *(volatile u32 *)0x04000490 = p0;
                     break;
