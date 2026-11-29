@@ -19,7 +19,7 @@ extern void func_0203df40(void *);
  data_0216263c[0]=seed;
    value=seed>>16;
   if(max) value=(value*max)>>16;
-  return value;
+  return (u16)value;
  }
 extern s32 data_02162870[2], data_02162868[2], data_02162814[2], data_02162884[2];
 static inline s32 abs_4487c(s32 x) { return x < 0 ? -x : x; }
@@ -102,7 +102,7 @@ void func_02044820(u32 arg0) {
 }
 
 #pragma push
-#pragma opt_lifetimes off
+#pragma optimization_level 4
 void func_0204487c(u8 *obj) {
  u8 *p=data_021600a8[1];
  u8 *actor=*(u8 **)(p+0x68);
