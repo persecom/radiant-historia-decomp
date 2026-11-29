@@ -75,7 +75,8 @@ void func_02062578(void) {
     s32 zero = 0;
     u8 **pw = &data_02160258;
     u8 **pg = &data_02160244;
-    s32 one = 1;
+    register s32 one asm("r11");
+    one = 1;
     s32 flag;
     u8 *work = *(u8 **)*pg;
     s32 two;
