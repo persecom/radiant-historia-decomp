@@ -31,6 +31,8 @@
   "src/auto/main_020CB1F4.c": "dsi/1.1p1",
   "src/auto/main_020D9CC0.c": "2.0/sp1p5",
   "src/auto/main_020D9E48.c": "dsi/1.1p1",
+  "src/auto/main_020DA1C0.c": "dsi/1.1p1",
+  "src/auto/main_020DA2C8.c": "dsi/1.1p1",
   "src/auto/main_020DA8C0.c": "dsi/1.1p1",
   "src/auto/main_020DAA60.c": "dsi/1.1p1",
   "src/auto/main_020DB4AC.c": "dsi/1.1p1",
@@ -42,7 +44,5 @@
   "src/auto/main_0212B8E0.c": "dsi/1.1p1",
   "src/auto/main_0212E764.c": "dsi/1.1p1",
   "src/auto/ov000_02176A00.c": "2.0/sp1p5",
-  "src/auto/ov000_02177AA0.c": "2.0/sp1p5",
-  "src/auto/main_020DA1C0.c": "dsi/1.1p1",
-  "src/auto/main_020DA2C8.c": "dsi/1.1p1"
+  "src/auto/ov000_02177AA0.c": "2.0/sp1p5"
 }
