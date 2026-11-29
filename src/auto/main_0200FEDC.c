@@ -63,14 +63,13 @@ typedef struct {
 
 #pragma optimization_level 3
 extern u8 data_0215f120[];
-static inline RH0215f120 *func_0200fedc_base(void) { return (RH0215f120 *)data_0215f120; }
 #pragma push
 #pragma optimization_level 1
 void func_0200fedc(u32 arg0, u32 arg1, u32 arg2) {
     RH0215f120 *p;
     if (arg0 != 0xb) return;
     if (arg2 == 0) return;
-    p = (RH0215f120 *)data_0215f120;
+    p = func_0200fedc_base();
     p->flag &= ~0x20;
     func_020065c8(p->payload);
 }
