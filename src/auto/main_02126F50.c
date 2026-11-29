@@ -161,7 +161,7 @@ BOOL func_02127404(void *arg0, void *arg1, void *arg2, s32 arg3) {
         p = func_02127a9c(*(void **)arg1, arg2, arg3 - 0xc);
     }
     *(void **)((u8 *)arg0 + 4) = p;
-    if (((u32)p << 0) == 0) {
+    if (p == NULL) {
         func_02126c20(data_0215665c);
         return FALSE;
     }
