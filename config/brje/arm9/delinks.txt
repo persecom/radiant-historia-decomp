@@ -452,7 +452,10 @@ src/auto/main_02054118.c:
     .text start:0x02054118 end:0x02054e14
 
 src/auto/main_02054E14.c:
-    .text start:0x02054e14 end:0x02055e14
+    .text start:0x02054e14 end:0x02055994
+
+src/auto/main_02055994.c:
+    .text start:0x02055994 end:0x02055e14
 
 src/auto/main_02055E14.c:
     complete
