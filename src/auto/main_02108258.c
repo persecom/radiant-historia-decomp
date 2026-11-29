@@ -3,7 +3,6 @@
 typedef struct { s32 x, y, z; } Vec_02108258;
 extern void func_02002274(void *, void *);
 static inline void setvec_02108258(Vec_02108258 *v, Vec_02108258 *w, s32 z, s32 x) { v->x=x; v->z=z; func_02002274(v,w); }
-static inline void setvec_02108258b(Vec_02108258 *v, Vec_02108258 *w, s32 x, s32 z) { v->x=x; v->z=z; func_02002274(v,w); }
 extern char data_021559b0[], data_021559b8[];
 extern u8 data_02161198[], data_021612c8[], data_02161230[];
 extern u32 data_02162834[];
@@ -67,7 +66,7 @@ extern s32 func_02108258(u32);
 #pragma optimization_level 4
 
 #pragma push
-#pragma opt_propagation off
+#pragma optimization_level 3
 s32 func_02108258(u32 arg0){
   u8 *p = (u8 *)arg0;
   func_02002128(p+0x20, p+0x14, p+0x48);
