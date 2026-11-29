@@ -14,6 +14,7 @@ extern s32 func_02135920();
 extern s32 func_02135960(u8 *, s32, s32);
 extern void func_02135984(u8 *, s32, s32);
 extern u32 data_02175ab8[104];
+typedef struct { u8 pad[0x26]; u16 f26; u16 f28; u8 tail[0xa]; } Rec02135d4c;
 extern void func_021147e8(void *, s32, s32);
 extern void func_0211470c(void *);
 extern void func_02135f0c(void *, u16 *, u16 *);
@@ -75,7 +76,7 @@ void func_02135d4c(s32 arg0, u16 arg1)
 {
   u16 eight = 8;
   u8 *new_var2;
-  s32 stride;
+  register s32 stride asm("r0");
   s32 i;
   if (arg0 == 0)
   {
