@@ -32,8 +32,6 @@ void func_02136138(void *,void *,u16);
 void func_02135abc(u8 *,s16 *,s32);
 void func_02135b1c(u8 *,s16 *,s32,s16 **);
 void func_02137f80(void *,s32,void *,void *);
-#pragma push
-#pragma optimization_level 3
 void func_02134f44(u8 *arg0){
 struct {s16 *ptr;s32 len;} buf[2],rem[2];
 s16 *out[2];
@@ -128,7 +126,6 @@ func_02137f80(&buf[i],consumed,&buf[i],&rem[i]);
 }
 }
 }
-#pragma pop
 void func_0213545c(u8 *arg0) {
     s32 i = 0;
     s32 n = ((s8)arg0[4] >= 1 && (s8)arg0[3] == 1 && (s8)arg0[2] == 2) ? 2 : (s8)arg0[3];
@@ -266,25 +263,27 @@ void func_021357dc(u8 **arg0, u8 arg1) {
     arg0[3][4] = arg1;
 }
 
+#pragma push
 #pragma opt_lifetimes off
 void func_021357e8(s32 arg0, s32 count, s32 arg2, u32 arg3, s32 arg4, u8 **arg5) {
     s32 i = 0;
     s32 flag = 0;
+    u8 **ch = arg5;
 
     while (i < count) {
         if (arg0 == 1) {
-            *(u32 *)(arg5[i + 8] + 0xc) += arg3;
-            if (*(u16 *)(arg5[i + 8] + 0x1c) != 0) {
-                if (arg3 > *(u16 *)(arg5[i + 8] + 0x1c)) {
-                    arg3 = *(u16 *)(arg5[i + 8] + 0x1c);
+            *(u32 *)(ch[i + 8] + 0xc) += arg3;
+            if (*(u16 *)(ch[i + 8] + 0x1c) != 0) {
+                if (arg3 > *(u16 *)(ch[i + 8] + 0x1c)) {
+                    arg3 = *(u16 *)(ch[i + 8] + 0x1c);
                 }
-                *(u16 *)(arg5[i + 8] + 0x1c) -= (u16)arg3;
-                *(u32 *)(arg5[i + 8] + 0x14) += arg3 >> 1;
+                *(u16 *)(ch[i + 8] + 0x1c) -= (u16)arg3;
+                *(u32 *)(ch[i + 8] + 0x14) += arg3 >> 1;
             }
-            if ((*(u16 *)(arg5[i + 8] + 0) & 2) == 0) {
-                u32 a = *(u32 *)(arg5[i + 8] + 0xc);
-                u32 b = *(u32 *)(arg5[i + 8] + 0x10);
-                if (a <= b) {
+            if ((*(u16 *)(ch[i + 8] + 0) & 2) == 0) {
+                u32 a = *(u32 *)(ch[i + 8] + 0xc);
+                u32 b = *(u32 *)(ch[i + 8] + 0x10);
+                if (a > b) {
                     if (a - b < 0x80000000U) {
                         flag = 1;
                     }
@@ -294,19 +293,20 @@ void func_021357e8(s32 arg0, s32 count, s32 arg2, u32 arg3, s32 arg4, u8 **arg5)
                     }
                 }
                 if (flag != 0) {
-                    *(u16 *)(arg5[i + 8] + 0x1a) = (u16)(*(u32 *)(arg5[i + 8] + 0xc) % 0x1800U);
-                    *(u32 *)(arg5[i + 8] + 0x10) = *(u32 *)(arg5[i + 8] + 0xc);
+                    *(u16 *)(ch[i + 8] + 0x1a) = (u16)(*(u32 *)(ch[i + 8] + 0xc) % 0x1800U);
+                    *(u32 *)(ch[i + 8] + 0x10) = *(u32 *)(ch[i + 8] + 0xc);
                 }
             }
         } else {
-            *(u32 *)(arg5[i + 8] + 0xc) += arg3;
-            *(u16 *)(arg5[i + 8] + 0x1a) = (u16)(*(u32 *)(arg5[i + 8] + 0xc) % 0x1800U);
-            *(u32 *)(arg5[i + 8] + 0x10) = *(u32 *)(arg5[i + 8] + 0xc);
+            *(u32 *)(ch[i + 8] + 0xc) += arg3;
+            *(u16 *)(ch[i + 8] + 0x1a) = (u16)(*(u32 *)(ch[i + 8] + 0xc) % 0x1800U);
+            *(u32 *)(ch[i + 8] + 0x10) = *(u32 *)(ch[i + 8] + 0xc);
         }
-        *(u16 *)(arg5[i + 8] + 0x1e) = 0x1800 - *(u16 *)(arg5[i + 8] + 0x1c);
+        *(u16 *)(ch[i + 8] + 0x1e) = 0x1800 - *(u16 *)(ch[i + 8] + 0x1c);
         i++;
     }
 }
+#pragma pop
 s32 func_02135920(u8 *arg0, s32 arg1) {
     s16 val = (arg1 >= 0) ? 0 : arg1;
     val = (-999 >= val) ? -999 : val;
@@ -375,22 +375,22 @@ void func_02135abc(u8 *arg0, s16 *arg1, s32 arg2) {
 }
 
 #pragma push
-#pragma scheduling off
+#pragma optimization_level 3
 void func_02135b1c(u8 *arg0, s16 *arg1, s32 count, s16 **out)
 {
   s16 *new_var2;
   s16 *left = *((s16 **) (((u8 *) data_021756d8) + 0x2b4));
   s16 *right;
   u8 *new_var;
+  s32 i;
   u16 pos;
-  u32 i;
   out[0] = left;
   new_var2 = (*((s16 **) (((u8 *) data_021756d8) + 0x2b4))) + (*((s32 *) (arg0 + 0xa4)));
   right = new_var2;
   out[1] = right;
   pos = *((u16 *) (arg0 + ((unsigned long) 0xa8)));
   new_var = arg0 + 0xa8;
-  for (i = 0; ((0, (s32)i)) < count; i++)
+  for (i = 0; ((0, i)) < count; i++)
   {
     s32 v = ((3 * arg1[i]) + (2 * (*((s16 **) (arg0 + 0x9c)))[pos])) >> 2;
     if (v > 32767) v = 32767;
