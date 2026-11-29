@@ -86,8 +86,9 @@ sy=192-sy;
 *outX=sx;*outY=sy;
 }
 
-#pragma optimization_level 4
-void func_02067de0(u8 *arg0)
+#pragma push
+#pragma opt_loop_invariants off
+void func_02067de0_saved(u8 *arg0)
 {
   int new_var;
   Particle *p;
@@ -316,3 +317,4 @@ void func_02067de0(u8 *arg0)
     *((s32 *) (arg0 + 0x48)) = 1;
   }
 }
+#pragma pop
