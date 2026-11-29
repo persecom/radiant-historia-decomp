@@ -50,7 +50,7 @@ extern void func_02008e24(s32, void *, s32);
 extern u32 data_02155ef4;
 extern u32 data_02155ef0;
 extern u32 data_02155eec;
-extern void func_0211c424(void *, void *);
+extern void func_0211c424();
 extern void func_0211bde8(void *, void *);
 extern const u32 data_02144ee8[8];
 
@@ -60,11 +60,11 @@ s32 func_0211c5e8(u8 *);
 #pragma push
 #pragma opt_schedule off
 void func_0211bde8(void *__restrict arg0,void *arg1){
+u8 *input=arg0;
 Mat22_0211bd baseMat,flipMat;
 Vec2_0211bd delta;
 u8 *state=data_021701f8;
 const s32 *base=*(s32 **)(state+0x2c);
-u8 *input=arg0;
 u16 i;
 u8 *cache;u32 flip;
 u32 tile;
@@ -75,7 +75,7 @@ List_0211c424 *list=arg1;
 if(!base)base=data_02144ed0;
 {s32 x=*(s32 *)input; s32 y; s32 by;
 delta.x=base[4]; y=*(s32 *)(input+4); by=base[5];delta.x-=x;delta.y=by-y;}
-{u8 *ctx=*(u8 **)&data_021701f8;
+{u8 *ctx=*(u8 *volatile *)&data_021701f8;
 tile=*(u32 *)(ctx+0x10);
 if(*(u32 *)(ctx+0x24)==0 && *(u32 *)(ctx+0x28)!=0)affine=1;else affine=0;}
 for(i=0;i<list->count;i++){
@@ -121,7 +121,7 @@ u32 width=data_02144d84[(shape&0xc000)>>14][(shape&0xc0000000)>>30];
 {u32 a=*(u32 *)(state+0x38);*(u32 *)(state+0x38)=(a&0xfe00ffff)|(((-(width+((a<<7)>>23)))&511)<<16);}
 }
 if(func_0211c5e8(data_021701f8)){
-u32 height=data_02144d6c[(shape&0xc000)>>14][(u32)shape>>30];
+u32 height=data_02144d6c[(shape&0xc000)>>14][(shape&0xc0000000)>>30];
 ((Obj_0211c1f8 *)(state+0x38))->y=-(((Obj_0211c1f8 *)(state+0x38))->y+data_02144d6c[(shape&0xc000)>>14][(u32)shape>>30]);
 }
 }
@@ -161,7 +161,7 @@ if(cb)cb(data_021701f8,list,i);
     }
 }
 
-#pragma opt_lifetimes off
+#pragma opt_common_subs off
 void func_0211c424(void *arg0, void *arg1) {
  State_0211c424 *p=(State_0211c424 *)data_021701f8;
  u16 i;
@@ -178,7 +178,6 @@ void func_0211c424(void *arg0, void *arg1) {
   if(callback) callback(data_021701f8,arg1,i);
  }
 }
-#pragma opt_lifetimes on
 void func_0211c4ec(u8 *arg0) {
     func_02008df0(0, arg0, 0x70);
     *(s32 *)(arg0 + 0x0) = 0;
