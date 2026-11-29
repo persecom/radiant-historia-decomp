@@ -75,19 +75,18 @@ extern void func_02001160(u8 *, u8 *, u32, u32, u32);
 #pragma push
 #pragma opt_propagation off
 
+#pragma push
+#pragma optimize 3
 void func_0211d94c(s32 *arg0, s32 *arg1, s32 arg2, s32 arg3)
 {
   if (arg3)
   {
-    s32 b = *((volatile s32 *) (arg0 + 1));
-    s32 c = *((volatile s32 *) (arg0 + 2));
-    s32 a = *((volatile s32 *) arg0);
-    a = arg2 + a;
-    b += arg2;
-    c += arg2;
-    *((volatile s32 *) (arg0 + 1)) = b;
-    *(arg0 + 2) = c;
-    *((volatile s32 *) arg0) = a;
+    s32 a = arg0[0] + arg2;
+    s32 b = arg0[1] + arg2;
+    s32 c = arg0[2] + arg2;
+    arg0[1] = b;
+    arg0[2] = c;
+    arg0[0] = a;
   }
   else
   {
