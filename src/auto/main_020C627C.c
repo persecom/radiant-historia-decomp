@@ -51,16 +51,22 @@ typedef struct {
     u32 field_1b0;
 } Unk_020c627c;
 
+static inline s32 ScaledOffset020c627c(s32 value, s32 scale) {
+    return (value >> 12) * scale;
+}
+
 #pragma scheduling off
 
 #pragma scheduling on
 
+#pragma push
+#pragma optimization_level 3
 void func_020c627c(void)
 {
   u8 *p = data_021600e4;
   u8 *obj;
   s32 a;
-  s32 scale;
+  register s32 scale asm("r3");
   s32 t1;
   s32 b;
   s32 v2;
@@ -77,7 +83,7 @@ void func_020c627c(void)
     return;
   }
   base1 = 12;
-  *((u32 *) (obj + 0x18)) = (*((u32 *) (obj + 0x18))) & (~1);
+  *((u32 *) (obj + 0x18)) &= ~1;
   if ((((*((u32 *) (p + 0x3c))) & 2) != 0) || ((*((s8 *) (p + 0x68))) != 1))
   {
     return;
@@ -87,8 +93,6 @@ void func_020c627c(void)
   scale = *((s32 *) (p + 0x70));
   t1 = ((a >> base1) * scale) - 0x20;
   b = *((s32 *) (p + 0xd0));
-  ;
-  v2 = scale;
   v2 = b;
   v2 = (v2 >> base1) * v2;
   t2 = v2 + 0x14;
@@ -98,7 +102,7 @@ void func_020c627c(void)
   *((u32 *) (p + 0x1ac)) = *((u32 *) (obj + 0x1c));
   *((u32 *) (p + 0x1b0)) = *((u32 *) (obj + 0x20));
 }
-
+#pragma pop
 s32 func_020c6324(void) {
     func_020c6dbc();
     return 0;
