@@ -30,9 +30,13 @@ extern void func_02004544(void);
 extern void func_02003830(void *, u32, u32);
 extern void func_02003894(void *, u32, u32);
 
-void func_02118624(void *arg0, u32 arg1, s32 arg2, void *arg3) {
-    u32 mapType = *(u32 *)((u8 *)arg0 + 8);
+#pragma opt_propagation off
+void func_02118624(void *arg0, u32 arg1, u32 arg2, void *arg3) {
+    const Unk02118A54 *p = arg0;
+    Unk02118A54Out *out = arg3;
+    u32 mapType = p->type;
     u32 zero = 0;
+    s32 widthResult;
 
     switch (arg2) {
         case 0:
@@ -45,66 +49,41 @@ void func_02118624(void *arg0, u32 arg1, s32 arg2, void *arg3) {
             break;
     }
 
-    func_02006dc4(*(void **)((u8 *)arg0 + 0x14), *(u32 *)((u8 *)arg0 + 0x10));
+    func_02006dc4(p->data, p->size);
 
     switch (arg2) {
         case 0:
             func_0200439c();
-            func_020043f8(*(void **)((u8 *)arg0 + 0x14), arg1, *(u32 *)((u8 *)arg0 + 0x10));
+            func_020043f8(p->data, arg1, p->size);
             func_02004544();
             break;
         case 1:
-            func_02003830(*(void **)((u8 *)arg0 + 0x14), arg1, *(u32 *)((u8 *)arg0 + 0x10));
+            func_02003830(p->data, arg1, p->size);
             break;
         case 2:
-            func_02003894(*(void **)((u8 *)arg0 + 0x14), arg1, *(u32 *)((u8 *)arg0 + 0x10));
+            func_02003894(p->data, arg1, p->size);
             break;
     }
 
-    {
-        s32 width, height;
-        if (*(u32 *)((u8 *)arg0 + 8) == 0) {
-            switch (*(u16 *)((u8 *)arg0 + 2)) {
-                case 1: width = 0; break;
-                case 2: width = 1; break;
-                case 4: width = 2; break;
-                case 8: width = 3; break;
-                case 16: width = 4; break;
-                case 32: width = 5; break;
-                default: width = 0; break;
-            }
-            height = *(u16 *)((u8 *)arg0 + 0);
-            *(u32 *)((u8 *)arg3 + 0xc) = width;
-            switch (height) {
-                case 1: height = 0; break;
-                case 2: height = 1; break;
-                case 4: height = 2; break;
-                case 8: height = 3; break;
-                case 16: height = 4; break;
-                case 32: height = 5; break;
-                default: height = 0; break;
-            }
-            *(u32 *)((u8 *)arg3 + 0x10) = height;
-        } else {
-            width = *(u16 *)((u8 *)arg0 + 2);
-            height = *(u16 *)((u8 *)arg0 + 0);
-            *(u32 *)((u8 *)arg3 + 0xc) = width;
-            *(u32 *)((u8 *)arg3 + 0x10) = height;
-        }
+    if (p->type == 0) {
+        s32 height = size_02118a54(p->height);
+        s32 width = p->width;
+        out->height = height;
+        out->width = size_02118a54(width);
+    } else {
+        u32 height = ((volatile Unk02118A54 *)p)->height, width = p->width;
+        out->height = height;
+        out->width = width;
     }
 
-    {
-        u32 fmt = *(u32 *)((u8 *)arg0 + 4);
-        u32 mapping = *(u32 *)((u8 *)arg0 + 8);
-        *(u32 *)((u8 *)arg3 + 0x14) = fmt;
-        *(u32 *)((u8 *)arg3 + 0x18) = zero;
-        *(u32 *)((u8 *)arg3 + 0x1c) = 1;
-        *(u32 *)((u8 *)arg3 + 0x20) = mapping;
-        func_021185b0((s32 *)arg3, arg2, (s32)arg1);
+    { u32 format = ((volatile Unk02118A54 *)p)->format, one = 1, type = p->type;
+      out->format = format;
+      out->zero = zero;
+      out->one = one;
+      out->type = type;
     }
+    func_021185b0((s32 *)arg3, arg2, (s32)arg1);
 }
-
-#pragma opt_propagation off
 void func_0211883c(void *arg0, u32 arg1, u32 arg2, void *arg3) {
     const Unk02118A54 *p = arg0;
     Unk02118A54Out *out = arg3;
