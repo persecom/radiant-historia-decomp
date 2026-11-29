@@ -3,7 +3,7 @@
 
 #pragma optimization_level 4
 #pragma opt_propagation off
-s32 func_0202318c_saved(s32 mode, u16 *arg1, u8 *arg2, u8 *arg3) {
+s32 func_0202318c(s32 mode, u16 *arg1, u8 *arg2, u8 *arg3) {
     extern s32 func_02022fb0(u8 *);
     extern void func_020de0a8(u8 *), func_020da8a4(u8 *), func_02060328(u8 *);
     extern void func_02025f84(u8 *,u16), func_020c3020(void *), func_020db7ec(u8 *);
