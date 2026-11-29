@@ -949,6 +949,6 @@ s32 func_021011a8(void)
         }
         goto error_11a8;
     }
-error_11a8:
+ error_11a8:
     return 0;
 }
