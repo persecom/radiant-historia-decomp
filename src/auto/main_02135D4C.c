@@ -71,6 +71,7 @@ extern void *memset(void *, int, unsigned long);
 
 #pragma push
 #pragma opt_propagation off
+#pragma opt_lifetimes on
 
 void func_02135d4c(s32 arg0, u16 arg1)
 {
