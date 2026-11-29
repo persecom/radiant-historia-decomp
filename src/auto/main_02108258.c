@@ -66,18 +66,10 @@ extern s32 func_02108258(u32);
 #pragma optimization_level 4
 
 #pragma push
-#pragma optimization_level 3
-s32 func_02108258(u32 arg0){
-  u8 *p = (u8 *)arg0;
-  func_02002128(p+0x20, p+0x14, p+0x48);
-  func_02002274(p+0x48, p+0x48);
-  u32 x = *(volatile u32 *)(p+0x48);
-  u32 z = *(volatile u32 *)(p+0x50);
-  *(u32 *)(p+0x54)=x;
-  *(u32 *)(p+0x5c)=z;
-  func_02002274(p+0x54, p+0x54);
-}
+#pragma opt_common_subs off
+s32 func_02108258(u32 arg0){u8 *p=(u8 *)arg0;u32 x,z;func_02002128(p+0x20,p+0x14,p+0x48);func_02002274(p+0x48,p+0x48);x=*(volatile u32 *)(p+0x48);z=*(volatile u32 *)(p+0x50);*(u32 *)(p+0x54)=x;*(u32 *)(p+0x5c)=z;func_02002274(p+0x54,p+0x54);}
 #pragma pop
 extern void func_0210c35c(void *, u32, u32, u32);
 extern void func_0210a76c(void *);
 extern void func_0210aa14(void *);
+typedef struct { u32 a, b; } Pair58;
