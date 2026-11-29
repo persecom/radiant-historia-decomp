@@ -1,8 +1,6 @@
 /* 51 functions from 0x021133F8 to 0x021143C0 (main), found by ds-decomp. */
 #include "common.h"
 
-typedef struct { u8 pad[0x1c]; s32 flag; } FlagStruct_02114068;
-
 typedef struct {
     s32 a[5];
 } UnkStruct20;
@@ -145,7 +143,7 @@ extern void func_02114160(u8 *);
 #pragma opt_propagation off
 
 #pragma push
-#pragma opt_lifetimes off
+#pragma optimization_level 3
 void func_02114068(u8 *arg0) {
     u8 *p = *(u8 **)(arg0 + 4);
     func_020094e0(arg0[0x3c]);
