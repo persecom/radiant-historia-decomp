@@ -66,8 +66,9 @@ extern s32 func_020ebd5c(void *, s32, s32);
 #pragma optimization_level 3
 s32 func_020ecac8(u8 *self, s32 id)
 {
-  u8 *new_var = data_02160ab8;
-  register s32 zero = 0;
+  struct GlobPtrs { u8 *base; s32 zero; } g;
+  g.base = data_02160ab8;
+  g.zero = 0;
   char a[50];
   char b[50];
   char c[50];
@@ -84,6 +85,8 @@ s32 func_020ecac8(u8 *self, s32 id)
   u8 *entries;
   s32 count;
   void *stream;
+#define new_var (g.base)
+#define zero (g.zero)
   *((u32 *) data_02160ab8) = zero;
   *((u32 *) (data_02160ab8 + 4)) = zero;
   *((u32 *) (new_var + 8)) = zero;
@@ -148,6 +151,8 @@ s32 func_020ecac8(u8 *self, s32 id)
   }
   *((u8 **) (self + 16)) = *((u8 **) (resource + 16));
   return 1;
+#undef new_var
+#undef zero
 }
 #pragma pop
 extern char data_02151b6c[];
@@ -173,128 +178,3 @@ s32 func_021086d4(void *, u16);
 #pragma push
 #pragma optimization_level 3
 #pragma opt_schedule off
-s32 func_020ecd10(void **arg0, u32 arg1, void **arg2)
-{
-  char buf1[50];
-  char buf2[50];
-  char buf3[50];
-  u8 *res;
-  s32 i;
-  u8 *alloc;
-  u16 count;
-  void *r9;
-  ((u32 *) data_02160ab8)[0] = 0;
-  ((u32 *) data_02160ab8)[2] = (((u32 *) data_02160ab8)[1] = 0);
-  r9 = func_0210957c(0);
-  if (func_02092ab0(r9, arg1) != (-1))
-  {
-    ((u32 *) data_02160ab8)[0] = func_0210cd20(r9, 0);
-    ((u32 *) data_02160ab8)[1] = func_0210cd20(r9, 0);
-    if ((data_02160ab8 && data_02160ab8) && data_02160ab8)
-    {
-    }
-    ((u32 *) data_02160ab8)[2] = func_0210cd20(r9, 0);
-  }
-  func_02108ffc();
-  if (((((u32 *) data_02160ab8)[0] != 0) && (((u32 *) data_02160ab8)[1] != 0)) && (((u32 *) data_02160ab8)[2] != 0))
-  {
-    u8 *r6 = NULL;
-    if ((arg1 > 1000) && (arg1 < 5000))
-    {
-      func_02005e80(buf1, data_02151b6c, ((u32 *) data_02160ab8)[0]);
-      func_02005e80(buf2, data_02151b84, ((u32 *) data_02160ab8)[1]);
-      func_02005e80(buf3, data_02151ba4, ((u32 *) data_02160ab8)[2]);
-    }
-    else
-      if ((arg1 != 0) && (arg1 < 0x52))
-    {
-      func_02005e80(buf1, data_02151bc4, ((u32 *) data_02160ab8)[0]);
-      func_02005e80(buf2, data_02151be0, ((u32 *) data_02160ab8)[1]);
-      func_02005e80(buf3, data_02151c00, ((u32 *) data_02160ab8)[2]);
-    }
-    else
-    {
-      func_02005e80(buf1, data_02151c24, ((u32 *) data_02160ab8)[0]);
-      func_02005e80(buf2, data_02151c40, ((u32 *) data_02160ab8)[1]);
-      func_02005e80(buf3, data_02151c60, ((u32 *) data_02160ab8)[2]);
-    }
-    if ((arg2 != NULL) && ((*arg2) != NULL))
-    {
-      u8 *node;
-      for (node = *arg2; node != NULL; node = *((u8 **) (node + 8)))
-      {
-        u8 *sub = *((u8 **) node);
-        if (sub == NULL)
-        {
-          break;
-        }
-        r6 = *((u8 **) sub);
-        if (r6 != NULL)
-        {
-          u8 *end = *((u8 **) (sub + 4));
-          if (r6 != end)
-          {
-            do
-            {
-              if (arg1 == (*((u16 *) (r6 + 0x10e))))
-              {
-                func_02005e80(buf2, data_02151c84);
-                break;
-              }
-              r6 = *((u8 **) (r6 + 0x118));
-            }
-            while (r6 != NULL);
-          }
-        }
-      }
-
-    }
-    if (!func_02108620(*arg0, buf1, buf2, buf3, 0))
-    {
-      return 0;
-    }
-    if ((func_02109f84(*(*((void ***) (((u8 *) (*arg0)) + 0x58)))) == 0) && (r6 != NULL))
-    {
-      if (((*((u16 *) (r6 + 0x100))) != 0) || ((*((u16 *) (r6 + 0x102))) != 0))
-      {
-        func_020ed3a4(arg0, *((u16 *) (r6 + 0x100)), *((u16 *) (r6 + 0x102)));
-      }
-    }
-  }
-  func_02108ffc();
-  res = func_02109f3c(*((void **) ((*((u8 **) (((u8 *) (*arg0)) + 0x58))) + 8)));
-  if ((*((void **) (res + 0x10))) == NULL)
-  {
-    u16 total = *(*((u16 **) ((*((u8 **) (((u8 *) (*arg0)) + 0x58))) + 0xc)));
-    s32 j;
-    s32 idx;
-    u8 *cur;
-    count = ((func_020020bc(total, 4) != 0) ? (1) : (0)) + func_02002080(total, 4);
-    alloc = (u8 *) func_0210c594(count * 4, data_02155c3c);
-    cur = alloc;
-    for (i = 0; i < count; i++, cur += 4)
-    {
-      idx = (*((u16 *) (cur + 2)) = i * 4);
-      cur[0] = 0;
-      for (j = 0; j < 4; j++, idx++)
-      {
-        s32 found;
-        if (total <= idx)
-        {
-          break;
-        }
-        found = func_021086d4(*arg0, (u16) idx) == 0;
-        if (!found)
-        {
-          cur[0] |= (u8) (1 << j);
-        }
-      }
-
-    }
-
-    *((void **) (res + 0x10)) = alloc;
-  }
-  arg0[4] = *((void **) (res + 0x10));
-  return 1;
-}
-#pragma pop
