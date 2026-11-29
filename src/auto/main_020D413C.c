@@ -195,9 +195,10 @@ void func_020d4200(void) {
                             u8 *sub = *(u8 **)(node + 0x128);
                             if (node != actor) {
                                 *(s16 *)(sub + 0x52) = 100;
-                            } else {
-                                *(s16 *)(sub + 0x52) = -1;
+                                goto reset_node;
                             }
+                            *(s16 *)(sub + 0x52) = -1;
+                        reset_node:
                             sub[0x50] = 0;
                             func_02022454(sub);
                             node = *(u8 **)(node + 0x16c);
