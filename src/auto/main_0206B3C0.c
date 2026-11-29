@@ -3,7 +3,7 @@
 
 #pragma push
 #pragma scheduling off
-void func_0206b3c0_saved(u8*arg){
+void func_0206b3c0(u8*arg){
 #define RH_DEF(N) typedef struct { s8 data[N];} Table##N;
 #define RH_E(N,A) extern const Table##N data_02##A;
 #define RH_T(N,A) Table##N local_##A=data_02##A;
