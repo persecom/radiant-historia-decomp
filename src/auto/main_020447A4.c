@@ -102,8 +102,7 @@ void func_02044820(u32 arg0) {
 }
 
 #pragma push
-#pragma opt_peephole off
-#pragma opt_strength_reduction off
+#pragma opt_lifetimes off
 void func_0204487c(u8 *obj) {
  u8 *p=data_021600a8[1];
  u8 *actor=*(u8 **)(p+0x68);
@@ -148,7 +147,7 @@ void func_0204487c(u8 *obj) {
  }
  data_02160204[0x85]=5;
 }
-#pragma optimization_level 4
+#pragma pop
 void func_02044a98(s32 arg0)
 {
   u8 *base = data_021600a8[1];
@@ -219,19 +218,3 @@ void func_02044c48(u32 arg0) {
 
 #pragma push
 #pragma optimization_level 4
-u8 func_02044c98(void)
-{
-  u8 *p = data_021600a8[1];
-  u8 *q = *((u8 **) (p + 0x68));
-  s32 y = data_02162908[1];
-  s32 a = *((s32 *) (q + 0xfc));
-  s32 b = *((s32 *) (q + 0x100));
-  s32 xmin = a - 0x10;
-  s32 xmax = a + 0x10;
-  s32 x = data_02162908[0];
-  s32 ymin = b - 0x20;
-  return (((x >= xmin) && (x <= xmax)) && (y >= ymin)) && (y <= b);
-}
-#pragma pop
-extern void func_020544d8(void *, s32);
-extern void func_020a4c98(s32);

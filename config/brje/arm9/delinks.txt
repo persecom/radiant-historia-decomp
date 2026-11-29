@@ -389,7 +389,10 @@ src/auto/main_020437F0.c:
     .text start:0x020437f0 end:0x020447a4
 
 src/auto/main_020447A4.c:
-    .text start:0x020447a4 end:0x02044cfc
+    .text start:0x020447a4 end:0x02044c98
+
+src/auto/main_02044C98.c:
+    .text start:0x02044c98 end:0x02044cfc
 
 src/auto/main_02044CFC.c:
     .text start:0x02044cfc end:0x02044e8c
