@@ -9,7 +9,7 @@ void func_020eeea4(void) {
     extern const s16 data_02144b60[];
     typedef struct { u8 type, unused, shape, height; u8 rest[8]; } Tile;
     typedef struct { u16 letter, value; u16 rest[3]; } Mark;
-    register s32 y asm("lr");
+    s32 y;
     u8 *map;
     u8 *tiles;
     s32 xmin, xmax, zmax;
