@@ -18,7 +18,7 @@ extern void func_0203df40(void *);
  u32 value;
  data_0216263c[0]=seed;
    value=seed>>16;
-  if(max) value=(value*max)>>16;
+  if(max) { u32 prod=value*max; value=prod>>16; }
   return value;
  }
 extern s32 data_02162870[2], data_02162868[2], data_02162814[2], data_02162884[2];
@@ -117,9 +117,12 @@ void func_0204487c(u8 *obj) {
  } else if(*(s8 *)(data_02160204+0xe0)==1) {
  *(u16 *)(data_02160204+0x6a)=*(u16 *)(*(u8 **)(obj+0xb0)+8);
  if((*(u8 **)(obj+0xb0))[13]!=0) {
+ u32 v=0;
  s32 n=0;
- if((*(u8 **)(obj+0xb0))[13])
- n=(s32)random_4487c((*(u8 **)(obj+0xb0))[13]*2)-(*(u8 **)(obj+0xb0))[13];
+ if((*(u8 **)(obj+0xb0))[13]) {
+ v=random_4487c((*(u8 **)(obj+0xb0))[13]*2);
+ n=(s32)(u16)v-(*(u8 **)(obj+0xb0))[13];
+ }
  *(u16 *)(data_02160204+0x6a)=*(u16 *)(*(u8 **)(obj+0xb0)+8)+abs_4487c(n);
  }
  *(u16 *)(data_021600a8[1]+0x88)=*(u16 *)(obj+0x90);
