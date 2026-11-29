@@ -48,6 +48,10 @@ extern u8 *data_02160204;
 extern void func_020a3ce8(s16 *);
 extern void func_020a48d0(s32, s32, s32, s32, s32, s32, s32);
 
+typedef struct {
+    u32 unk0, unk4, unk8, unkc, unk10, unk14, unk18;
+} Fmt_020a3c54;
+
 static inline void draw_quad_020a3d8c(s16 a0, s16 a1, s16 a2, s16 a3, s16 a4, s16 a5, s16 a6, s16 a7, s16 a8) {
     s16 buf[9];
     buf[0] = a0;
@@ -71,14 +75,15 @@ extern void func_021091b4(void);
 #pragma push
 #pragma optimize 3
 
+#pragma push
+#pragma optimization_level 2
 void func_020a3c54(s32 arg0) {
-    s32 idx = arg0;
     UnkStruct_020a3bbc *base = *(UnkStruct_020a3bbc **)((u8 *)*data_0216012c + 0x30);
-    *(volatile u32 *)0x040004a8 = (base[idx].unk4 >> 3) | (base[idx].unk18 << 26) |
-                                  0x40000000 | (base[idx].unk10 << 20) |
-                                  (base[idx].unk14 << 23);
-    *(volatile u32 *)0x040004ac = base[idx].unkc >> (4 - (base[idx].unk18 == 2));
-    *(volatile u32 *)0x04000480 = 0x7fff;
+    *(u32 *)0x040004a8 = (base[arg0].unk4 >> 3) | (base[arg0].unk18 << 26) |
+                          0x40000000 | (base[arg0].unk10 << 20) |
+                          (base[arg0].unk14 << 23);
+    *(u32 *)0x040004ac = base[arg0].unkc >> (4 - (base[arg0].unk18 == 2));
+    *(u32 *)0x04000480 = 0x7fff;
 }
 #pragma pop
 void func_020a3ce8(s16 *arg0) {
