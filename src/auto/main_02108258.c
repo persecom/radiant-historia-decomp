@@ -3,6 +3,7 @@
 typedef struct { s32 x, y, z; } Vec_02108258;
 extern void func_02002274(void *, void *);
 static inline void setvec_02108258(Vec_02108258 *v, Vec_02108258 *w, s32 z, s32 x) { v->x=x; v->z=z; func_02002274(v,w); }
+static inline void setvec_02108258b(Vec_02108258 *v, Vec_02108258 *w, s32 x, s32 z) { v->x=x; v->z=z; func_02002274(v,w); }
 extern char data_021559b0[], data_021559b8[];
 extern u8 data_02161198[], data_021612c8[], data_02161230[];
 extern u32 data_02162834[];
@@ -65,7 +66,18 @@ extern s32 func_02108258(u32);
 #pragma push
 #pragma optimization_level 4
 
-s32 func_02108258(u32 arg0){u8 *p=(u8 *)arg0;u32 x,z;void *dst,*dst2;func_02002128(p+0x20,p+0x14,p+0x48);func_02002274(p+0x48,p+0x48);x=*(volatile u32 *)(p+0x48);z=*(volatile u32 *)(p+0x50);dst=p+0x54;dst2=dst;*(u32 *)dst=x;*(u32 *)(dst+8)=z;func_02002274(dst,dst2);}
+#pragma push
+#pragma opt_propagation off
+s32 func_02108258(u32 arg0){
+  u8 *p = (u8 *)arg0;
+  func_02002128(p+0x20, p+0x14, p+0x48);
+  func_02002274(p+0x48, p+0x48);
+  u32 x = *(volatile u32 *)(p+0x48);
+  u32 z = *(volatile u32 *)(p+0x50);
+  *(u32 *)(p+0x54)=x;
+  *(u32 *)(p+0x5c)=z;
+  func_02002274(p+0x54, p+0x54);
+}
 #pragma pop
 extern void func_0210c35c(void *, u32, u32, u32);
 extern void func_0210a76c(void *);
