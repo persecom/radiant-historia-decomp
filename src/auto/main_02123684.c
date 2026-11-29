@@ -35,6 +35,9 @@ extern void (*data_021560f0[8])(s32 *, u8 *);
 
 #pragma pop
 
+#pragma push
+#pragma opt_lifetimes on
+typedef struct { u8 pad[0x18]; s32 s, t; u8 pad2[8]; s32 a, b; u16 w, h; } S_02123684;
 void func_02123684(s32 *__restrict arg0, u8 *__restrict arg1) {
     s32 scaleS = *(s32 *)(arg1 + 0x18);
     s32 scaleT = *(s32 *)(arg1 + 0x1c);
@@ -47,7 +50,7 @@ void func_02123684(s32 *__restrict arg0, u8 *__restrict arg1) {
     arg0[13] = ((h * (-(scaleT << 1) + 0x2000U)) << 3) + h * (s32)(((s64)scaleT * *(s32 *)(arg1 + 0x28)) >> 8);
     arg0[4] = 0;
 }
-#pragma optimization_level reset
+#pragma pop
 void func_021236f8(s32 *__restrict arg0, u8 *__restrict arg1) {
 arg0[0]=0x1000; arg0[5]=0x1000; arg0[1]=0;
 arg0[12]=(-(*(s32 *)(arg1+0x24) * *(u16 *)(arg1+0x2c)))<<4;
