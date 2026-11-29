@@ -77,24 +77,27 @@ extern s32 func_02008128(void);
 extern void func_0200813c(s32);
 extern void func_0200e974(u32);
 
+#pragma push
 #pragma opt_propagation off
+#pragma opt_schedule off
 void func_0200e524(u32 *arg0, s32 arg1) {
     volatile s32 result;
     s32 status;
     s32 delay = 0x51d23;
     u32 callback = (u32)func_0200e314;
-    u32 presult = (u32)&result;
-    s32 sentinel = -0x10000;
-loop:
-    result = sentinel;
-    status = func_0200e4a0(arg0, arg1, 0, callback, presult);
-    while (status != 0) {
-        func_020081a4(delay);
+    register volatile s32 *presult asm("r7");
+    register s32 sentinel asm("r8") = -0x10000;
+    for (;;) {
+        result = sentinel;
+        presult = &result;
         status = func_0200e4a0(arg0, arg1, 0, callback, presult);
+        while (status != 0) {
+            func_020081a4(delay);
+            status = func_0200e4a0(arg0, arg1, 0, callback, presult);
+        }
+        while (result == sentinel) func_020081a4(delay);
+        if (result == 0) return;
+        func_020081a4(delay);
     }
-    while (result == sentinel) func_020081a4(delay);
-    if (result == 0) return;
-    func_020081a4(delay);
-    goto loop;
 }
-#pragma opt_propagation on
+#pragma pop
