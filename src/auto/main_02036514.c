@@ -197,7 +197,6 @@ void func_02036514(u8 *arg0)
     }
     case 4: {
         u16 i;
-        volatile s32 anim;
         s32 x, y, ticks, z;
         u16 bit;
         if (!(state->flags & 0x10)) {
