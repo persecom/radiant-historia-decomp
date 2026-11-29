@@ -317,6 +317,8 @@ extern void *func_02116b1c(void *, void *);
 extern void *func_02116b44(void *, void *, void *);
 extern void *func_02116b74(void *, u16);
 extern void func_02008e24(u32, void *, u32);
+#pragma push
+#pragma opt_propagation off
 void *func_02116c10(void *expHeap, void *found, void *foundMem, s32 size, u16 flag)
 {
   u8 *prev;
@@ -329,6 +331,7 @@ void *func_02116c10(void *expHeap, void *found, void *foundMem, s32 size, u16 fl
   u32 len2;
   u32 gap;
   u32 attr;
+  u32 low;
   func_02116af0(&region, found);
   region2.end = region.end;
   header = ((u8 *) foundMem) - 0x10;
@@ -367,11 +370,13 @@ void *func_02116c10(void *expHeap, void *found, void *foundMem, s32 size, u16 fl
   *((u16 *) (block3 + 2)) = attr & (~0x7f00);
   attr = (*((u16 *) (block3 + 2))) | ((gap << 0x19) >> 0x11);
   *((u16 *) (block3 + 2)) = attr;
-  attr = ((*((u16 *) (expHeap + 0x10))) & 0xff) | (attr & (~0xff));
+  low = *((u16 *) (expHeap + 0x10)) & 0xff;
+  attr = (attr & (~0xff)) | low;
   *((u16 *) (block3 + 2)) = attr;
   func_02116b44(((u8 *) expHeap) + 8, block3, *((u32 *) (((u8 *) expHeap) + 0xc)));
   return foundMem;
 }
+#pragma pop
 void* func_02116d7c(void* heap, u32 size, s32 alignment)
 {
     typedef struct Block {
