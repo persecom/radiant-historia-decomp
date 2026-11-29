@@ -86,10 +86,12 @@ extern void func_020e9354();
 extern void func_020e9d64();
 extern void func_0210d27c();
     s32 mode=(*(u8 *)((u8 *)(data_02160260)+(0x95)));
-    s32 zero=0;
-    u8 *p=data_02160a74;
-    u8 *ui=data_02160110;
-    s32 two=2,one=1,count=zero;
+    register s32 zero asm("r8")=0;
+    register u8 *p asm("r5")=data_02160a74;
+    register u8 *ui asm("r6")=data_02160110;
+    s32 two=2;
+    register s32 one asm("r7")=1;
+    s32 count=zero;
     if(mode==1 || mode==2) return;
     if(!((*(u8 *)((u8 *)(p)+(0x1c0)))&4)) {
         if(((*(u8 *)((u8 *)(p)+(0x1c0)))&1) && !((*(u8 *)((u8 *)(p)+(0x1c0)))&2)) {
@@ -542,4 +544,3 @@ tail:
         }
     }
 }
-#pragma optimization_level 4
