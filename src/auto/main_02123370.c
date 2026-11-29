@@ -55,11 +55,10 @@ void func_02123370(u32 *out, const u32 *in, const u8 *p, u32 flags)
     {
       u32 index = p[1];
       u32 *map = (u32 *) (data_02170460 + 0xc4);
-      s32 off = (s16)index * 24;
       map[index >> 5] &= ~(1 << (index & 31));
-      *((volatile u32 *)((u8 *)data_02171270 + off)) = in[3];
-      *((volatile u32 *)((u8 *)data_02171274 + off)) = ((volatile u32 *)in)[4];
-      *((volatile u32 *)((u8 *)data_02171278 + off)) = in[5];
+      *((volatile u32 *)((u8 *)data_02171270 + (s16)index * 24)) = in[3];
+      *((volatile u32 *)((u8 *)data_02171274 + (s16)index * 24)) = ((volatile u32 *)in)[4];
+      *((volatile u32 *)((u8 *)data_02171278 + (s16)index * 24)) = in[5];
     }
   }
   if (bits & 1)
@@ -102,44 +101,4 @@ out[4]=(ss*func_02001ff4())>>12;
 }
 
 #pragma push
-#pragma optimization_level 3
-void func_021235c0(s32 *arg0, u8 *arg1) {
-s32 w=*(u16*)(arg1+0x2c)<<12;
-s32 h=*(u16*)(arg1+0x2e)<<12;
-s32 val;
-func_02002058(h,w);
-val=*(s16*)(arg1+0x22); arg0[0]=val; arg0[5]=val;
-arg0[1]=(-*(s16*)(arg1+0x20)*func_02001ff4())>>12;
-func_02002058(w,h);
-{
-s32 s1=*(s16*)(arg1+0x20), s2=*(s16*)(arg1+0x22);
-s32 w2=*(u16*)(arg1+0x2c), f24=*(s32*)(arg1+0x24);
-s32 sum=s1+s2, diff=s1-s2;
-s32 neg=(s32)(0U-(u32)sum);
-w=((w2*(neg+0x1000))<<3)-((f24*w2)<<4);
-{
-s32 h2=*(u16*)(arg1+0x2e), f28=*(s32*)(arg1+0x28);
-s2=h2*(diff+0x1000U);
-h=(s2<<3)+((f28*h2)<<4); arg0[12]=w; arg0[13]=h;
-}
-}
-arg0[4]=(*(s16*)(arg1+0x20)*func_02001ff4())>>12;
-}
-#pragma pop
-/* temporary placement for objdiff mapping test */
-void func_02124130(s32 *__restrict arg0, u8 *__restrict arg1) {
-    s32 a = *(s32 *)(arg1 + 0x18);
-    s32 b = *(s32 *)(arg1 + 0x1c);
-    s32 y = *(s32 *)(arg1 + 0x28);
-    s32 x = *(s32 *)(arg1 + 0x24);
-    s32 h = *(u16 *)(arg1 + 0x2e);
-    s32 w = *(u16 *)(arg1 + 0x2c);
-    arg0[0] = a;
-    arg0[5] = b;
-    arg0[1] = 0;
-    w = (s32)(((s64)a * (((-w) << 11) - (x * w))) >> 8) + (w << 15);
-    h = (s32)(((s64)b * ((y * h) + ((-h) << 11))) >> 8) + (h << 15);
-    arg0[12] = w;
-    arg0[13] = h;
-    arg0[4] = 0;
-}
+#pragma scheduling off
