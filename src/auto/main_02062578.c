@@ -74,8 +74,8 @@ void func_02062578(void) {
     extern void func_020e26f0(u32, s32, s32);
 
     u8 **pg = &data_02160244;
-    s32 one = 1;
-    u8 *work = *(u8 **)*pg;
+    register s32 one asm("r11") = 1;
+    register u8 *work asm("r7") = *(u8 **)*pg;
     u8 **pw = &data_02160258;
     s32 zero = 0;
     register s32 two;
