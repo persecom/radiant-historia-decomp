@@ -1433,7 +1433,10 @@ src/auto/main_021241A4.c:
     .text start:0x021241a4 end:0x02124788
 
 src/auto/main_02124788.c:
-    .text start:0x02124788 end:0x021251a0
+    .text start:0x02124788 end:0x02124cf8
+
+src/auto/main_02124CF8.c:
+    .text start:0x02124cf8 end:0x021251a0
 
 src/auto/main_021251A0.c:
     .text start:0x021251a0 end:0x02126134
