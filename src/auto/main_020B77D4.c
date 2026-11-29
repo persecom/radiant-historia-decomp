@@ -112,7 +112,6 @@ void func_020b8718(void);
 #pragma push
 #pragma opt_loop_invariants off
 #pragma optimization_level 4
-#pragma opt_schedule off
 s32 func_020b77d4(void) {
     u8 *p;
     TblA_020b77d4 tblA;
