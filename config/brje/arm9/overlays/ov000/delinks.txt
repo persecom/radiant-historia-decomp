@@ -7,7 +7,10 @@ src/auto/ov000_02176A00.c:
     .text start:0x02176a00 end:0x02177ad0
 
 src/auto/ov000_02177AA0.c:
-    .text start:0x02177ad0 end:0x02178598
+    .text start:0x02177ad0 end:0x021780e0
+
+src/auto/ov000_021780E0.c:
+    .text start:0x021780e0 end:0x02178598
 
 src/data/ov000_bss_021785e0.c:
     complete
