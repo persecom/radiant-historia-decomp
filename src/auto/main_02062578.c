@@ -32,6 +32,44 @@ extern void func_020d2c8c(void *, s8);
 extern void func_020d612c(s32, s32, s32);
 extern void func_020de0a8(void *);
 extern void func_020d9e08(s32);
+extern u8 *data_0216011c;
+extern u8 *data_02160090;
+extern u8 *data_02160260;
+extern const s16 data_0213a394[];
+extern s32 data_02151fcc;
+extern s32 func_02062570(s32 *);
+extern void func_020dd810(void *, s32, s32);
+extern void *func_020ddb90(u16);
+extern void *func_020ddb00(u8);
+extern void *func_020ddab4(u8);
+extern void *func_020dda2c(u16);
+extern void func_020d9090(void);
+extern s32 func_0205a83c(void);
+extern s32 func_020981fc(u16);
+extern void func_020db56c(void);
+extern void func_020d6048(s32);
+extern void func_02031498(void);
+extern void func_02031fbc(void *, s32, s32);
+extern void func_020b52f4(u32);
+extern void func_020db4fc(void);
+extern void func_020637e4(void);
+extern void func_0205b2ac(void);
+extern s32 func_020db630(void);
+extern void func_020db680(void);
+extern void func_0210d27c(s32);
+extern void func_020c3020(void *);
+extern void func_020d0a40(s32);
+extern void func_02032a1c(void);
+extern s32 func_020d2e14(s32, s32);
+extern void func_02030748(s32);
+extern s32 func_020329a0(void);
+extern void func_0205a8c8(void);
+extern void func_0205b6bc(void);
+extern void func_0205b4e0(void);
+extern void func_0205b524(void);
+extern void func_0205b01c(void);
+extern void *func_020d3fac(u8);
+extern void func_020e26f0(u32, s32, s32);
 #pragma optimization_level 3
 void func_02062578(void) {
     extern u8 *data_0216011c;
@@ -83,8 +121,8 @@ void func_02062578(void) {
     s32 transition, delay;
 
     if (*(u32 *)(work + 0xc) == 1) {
-        register s32 flag;
-        register s32 index;
+        s32 flag;
+        s32 index;
         func_020d3c98(zero);
         func_020a5ce4(*(void **)(data_02160a74 + 0x78));
         *(u32 *)(data_02160a74 + 0x58) &= ~0x4000;
@@ -236,7 +274,7 @@ void func_02062578(void) {
 
     case 2: {
         s32 cnt = 0;
-        register s32 index = cnt;
+        s32 index = cnt;
         for (; index < *(s8 *)(work + 0x39); index++) {
             u8 *o = func_02062568(*(void **)(work + 0x10 + index * 4));
             u8 st = o[0x104];
@@ -271,10 +309,10 @@ void func_02062578(void) {
             u8 *o;
             u8 *e;
             u8 *info;
-            register s32 j = 0;
+            s32 j = 0;
             u8 *ui = data_0216011c;
-            register s32 normal = two;
-            register s32 invalid = (s32)0x80000000;
+            s32 normal = two;
+            s32 invalid = (s32)0x80000000;
             if (ui != NULL && ui[0x45] != 0) {
                 ui[0x45]--;
             }
@@ -290,7 +328,7 @@ void func_02062578(void) {
             func_020d9e08(invalid);
             *(u32 *)(work + 0xc) = 0xc;
             {
-                register s32 wait = 1000;
+                s32 wait = 1000;
                 for (; j < *(s8 *)(work + 0x39); j++) {
                     u8 *ctx;
                     o = func_02062568(*(void **)(work + 0x10 + j * 4));
