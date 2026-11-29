@@ -3,21 +3,22 @@
 
 extern u8 *data_02160aec;
 extern void func_0211d7a4(void);
+#pragma push
+#pragma opt_lifetimes off
 void func_020eeea4(void) {
     extern const s16 data_02144aa0[];
     extern const s16 data_02144b60[];
     typedef struct { u8 type, unused, shape, height; u8 rest[8]; } Tile;
     typedef struct { u16 letter, value; u16 rest[3]; } Mark;
+    s32 y;
     u8 *map;
-    register u8 *tiles;
+    u8 *tiles;
     s32 xmin, xmax, zmax;
     s32 cx, cz;
     s32 oldz;
-    register s32 y;
     s32 oldx;
-    register s32 x;
+    s32 x;
     s32 oldh;
-
     if (*(u16 *)(data_02160aec + 0xc) == 0) return;
     func_0211d7a4();
     oldh = 0;
@@ -33,7 +34,6 @@ void func_020eeea4(void) {
     *(volatile u32 *)0x040004c4 = 0x7fff7fff;
     *(volatile u32 *)0x04000484 = oldh;
     map = data_02160aec;
-
     oldx = oldh;
     cx = *(s32 *)(map + 0x58d28);
     cz = *(s32 *)(map + 0x58d30);
@@ -58,11 +58,10 @@ void func_020eeea4(void) {
             s32 vertex_word;
             u32 tex, pal, uv;
             volatile Tile *cell;
-            register u32 *texwords;
+            u32 *texwords;
             Mark *mark;
-            u32 mask = 0x3ff;
-            u32 x7fe0 = mask << 5;
             u32 xz = 0x04000480 - 0x440;
+            u32 mask = 0x3ff;
             u32 chosen_color;
             tiles = data_02160aec;
             dx = x - oldx;
@@ -89,25 +88,11 @@ void func_020eeea4(void) {
                 switch (type) {
                 case 1: case 6: case 7: case 8: case 9: case 10: case 26:
                     switch (type) {
-                        case 1:
-                            chosen_color = 0x7c00;
-                            goto color_write;
-                            break;
-                        case 6:
-                            chosen_color = x7fe0;
-                            goto color_write;
-                            break;
-                        case 7:
-                            chosen_color = mask;
-                            goto color_write;
-                            break;
-                        case 8: case 9: case 10:
-                            chosen_color = 0x7c1f;
-                            goto color_write;
-                            break;
-                        case 26:
-                            *(volatile u32 *)0x04000480 = 0x1f;
-                            break;
+                        case 1: chosen_color = 0x7c00; goto color_write;
+                        case 6: chosen_color = mask << 5; goto color_write;
+                        case 7: chosen_color = mask; goto color_write;
+                        case 8: case 9: case 10: chosen_color = 0x7c1f; goto color_write;
+                        case 26: *(volatile u32 *)0x04000480 = 0x1f; break;
                         default: break;
                     }
                     goto color_done;
@@ -239,8 +224,7 @@ color_done:
                     *(volatile u32 *)0x04000488 = uv;
                     *(volatile u32 *)0x04000490 = p0;
                     break;
-                default:
-                    goto overlay;
+                default: goto overlay;
                 }
                 *(volatile u32 *)0x04000504 = 0;
             }
@@ -286,7 +270,7 @@ overlay:
     }
     *(volatile u32 *)0x04000448 = 1;
 }
-
+#pragma pop
 s32 func_020ef4c8(s32 *arg0) {
     extern u8 *data_02160aec;
     extern s32 func_0210c1dc(void *, void *, void *, void *, void *);
