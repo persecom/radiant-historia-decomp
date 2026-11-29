@@ -81,7 +81,7 @@ void func_02065e78(void)
   func_021167ac((*((u8 * volatile *) (&data_021600e0[1]))) + 268, 108);
   func_021167ac((*((u8 * volatile *) (&data_021600e0[1]))) + 280, 16);
   func_021167ac((*((u8 * volatile *) (&data_021600e0[1]))) + 292, 160);
-  setbuf_02065e78(8, (*((u8 * volatile *) (&data_021600e0[1]))) + 416);
+  func_021167ac((*((u8 * volatile *) (&data_021600e0[1]))) + 416, 8);
   func_021167ac((*((u8 * volatile *) (&data_021600e0[1]))) + 328, 4);
   func_021167ac((*((u8 * volatile *) (&data_021600e0[1]))) + 5064, 4);
   func_021167ac((*((u8 * volatile *) (&data_021600e0[1]))) + 5076, 52);
