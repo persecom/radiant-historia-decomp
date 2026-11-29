@@ -72,4 +72,3 @@ s32 func_02108258(u32 arg0){u8 *p=(u8 *)arg0;u32 x,z;func_02002128(p+0x20,p+0x14
 extern void func_0210c35c(void *, u32, u32, u32);
 extern void func_0210a76c(void *);
 extern void func_0210aa14(void *);
-typedef struct { u32 a, b; } Pair58;
