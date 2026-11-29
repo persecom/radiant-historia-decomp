@@ -876,7 +876,7 @@ s32 func_021011a8(void)
         if (func_0210cc88(data_02155694)) {
             (*(u8 *)(data_02160204 + 0x11c)) = one;
             (*(u8 *)(data_02160078 + 0x36)) = one;
-                        i = zero;
+            i = zero;
             found = 0;
             key = 101;
             for (; i <= 7; i++) {
