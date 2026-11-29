@@ -1,5 +1,6 @@
 /* 35 functions from 0x02134F44 to 0x02135F40 (main), found by ds-decomp. */
 #include "common.h"
+typedef struct { u8 pad[0x26]; u16 a; u16 b; u8 tail[0xc]; } Entry_02135d4c;
 
 extern u8 data_021759b4[256];
 extern u32 data_021759ac[2];
@@ -72,6 +73,8 @@ extern void *memset(void *, int, unsigned long);
 #pragma push
 #pragma opt_propagation off
 
+#pragma push
+#pragma opt_schedule off
 void func_02135d4c(s32 arg0, u16 arg1)
 {
   u16 eight = 8;
