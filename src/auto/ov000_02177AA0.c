@@ -149,8 +149,8 @@ u32 func_ov000_02177d4c(void) {
 
         *(volatile u16 *)0x04000204 &= ~0x800;
         hdr_addr = ((((*(volatile u8 *)(io + 0x4000) & 1) + 5) << 18) - 13) << 5;
-        pos = -(s32)(addr & (0x204 - c5));
         ctrl = (*(volatile u32 *)hdr_addr & ~0x07000000) | 0xa1000000;
+        pos = -(s32)(addr & (0x204 - c5));
         while (*(volatile u32 *)(io + 0x1a4) & 0x80000000) {}
         *(volatile u8 *)(io + 0x1a1) = 0x80;
         saved=saved_cmd;
