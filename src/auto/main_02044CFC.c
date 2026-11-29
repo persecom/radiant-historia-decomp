@@ -64,7 +64,7 @@ extern void func_020ecd10(void *, u32, u32);
 extern s16 data_02162908[2];
 extern u8 *data_021600f0;
 extern u32 data_0216bf84;
-extern u8 *data_02160204;
+extern u8 *volatile data_02160204;
 extern u8 *data_021600bc;
 extern u32 func_02109754(u32);
 extern void func_02059888(void);
@@ -81,6 +81,8 @@ extern u8 data_02146334[];
 extern void func_020544d8(void *, s32);
 extern void func_020a4c98(s32);
 
+#pragma scheduling on
+#pragma opt_lifetimes on
 void func_02044cfc(void)
 {
     s32 one = 1;
@@ -92,8 +94,9 @@ void func_02044cfc(void)
 
     if (r6 != NULL) {
         do {
+            u8 * volatile * volatile head = (u8 * volatile *)(data_02160204 + 0x6c);
             flag = zero;
-            for (node = *(u8 **)(*(u8 **)(data_02160204 + 0x6c)); node != NULL; node = *(u8 **)(node + 0xc)) {
+            for (node = *head; node != NULL; node = *(u8 **)(node + 0xc)) {
                 if (*(u16 *)(r6 + 0x90) == *(u16 *)(node + 4)) {
                     flag = one;
                     break;
