@@ -4,7 +4,7 @@
 extern u8 *data_02160aec;
 extern void func_0211d7a4(void);
 #pragma push
-#pragma optimize 3
+#pragma optimize 4
 void func_020eeea4(void) {
     extern const s16 data_02144aa0[];
     extern const s16 data_02144b60[];
