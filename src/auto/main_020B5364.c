@@ -112,9 +112,9 @@ extern void func_0210d828(void);
 extern void func_020d0cd4(s32,u32);
 extern s32 func_0210cbd0(void);
 
- u8 *ctx=(*(u8 **)((u8 *)(data_021626e8)+(0x10))), *base=data_02160258;
+ register u8 *ctx asm("r9")=(*(u8 **)((u8 *)(data_021626e8)+(0x10))), *base asm("r10")=data_02160258;
  u8 *p,*q,*t;
- u8 **mgr_addr=&data_021601e8;
+ register u8 **mgr_addr asm("r6")=&data_021601e8;
  s32 a,b,c,d,result;
  u32 mask;
  if(func_0210cc54(data_02150d0c)){if(func_0210ce5c()==0)(*(u32 *)&data_0216bf84)=0;else (*(u32 *)&data_0216bf84)=1;return 1;}
