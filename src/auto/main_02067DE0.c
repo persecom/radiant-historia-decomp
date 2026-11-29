@@ -88,7 +88,7 @@ sy=192-sy;
 
 #pragma push
 #pragma opt_loop_invariants off
-void func_02067de0_saved(u8 *arg0)
+void func_02067de0(u8 *arg0)
 {
   int new_var;
   Particle *p;
