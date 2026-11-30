@@ -71,7 +71,8 @@ extern void func_0205b01c(void);
 extern void *func_020d3fac(u8);
 extern void func_020e26f0(u32, s32, s32);
 #pragma push
-#pragma scheduling off
+#pragma peephole off
+#pragma optimization_level 3
 void func_02062578(void) {
     s32 one = 1;
     u8 **pg = &data_02160244;
@@ -797,4 +798,3 @@ void func_02062578(void) {
         }
     }
 }
-#pragma pop
