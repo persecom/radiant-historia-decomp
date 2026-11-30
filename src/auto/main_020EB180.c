@@ -9,7 +9,6 @@ void func_02118e94(void *, s16, s16);
 void func_0211a7ec(s32, u32, u32);
 
 extern u8 *data_02160aa4;
-#define S (*(u8 **)&data_02160aa4)
 extern void (*data_02156154)(void *);
 extern s32 data_02155c3c;
 void func_0210dba0(void *);
