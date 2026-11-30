@@ -44,14 +44,17 @@ extern void (*data_021560f0[8])(s32 *, u8 *);
 
 typedef struct { u32 f; } Flags_02123934;
 
-void func_02123934(u8 *arg0)
+#pragma push
+#pragma optimization_level 2
+void func_02123934(const u8 *arg0)
 {
   s32 data[19];
-  u32 flags;
+  u32 flags = *((const u32 *) arg0);
   unsigned int new_var;
-  s32 scale = 0;
+  u32 zero = 0;
+  s32 scale;
   void (*fn)(s32 *, u8 *);
-  if ((*((u32 *) arg0)) & 8)
+  if (flags & 8)
   {
     data[0] = 0x101610;
   }
@@ -59,28 +62,28 @@ void func_02123934(u8 *arg0)
   {
     data[0] = 0x101810;
   }
-  fn = data_021560f0[flags & 7];
+  fn = data_021560f0[(*((const u32 *) arg0)) & 7];
   data[1] = 3;
   data[18] = 2;
-  data[12] = (new_var = (data[13] = scale));
-  data[16] = scale;
+  data[13] = zero;
+  data[12] = (new_var = zero);
+  data[16] = zero;
   data[11] = new_var;
-  data[8] = (data[10] = scale);
-  data[9] = scale;
-  flags++;
-  flags--;
+  data[10] = zero;
+  data[8] = zero;
+  data[9] = zero;
   data[4] = new_var;
-  data[5] = scale;
+  data[5] = zero;
   data[17] = 0x1000;
-  fn(&data[2], arg0);
-  scale = *((s32 *) (arg0 + 0x30));
+  fn(&data[2], (u8 *) arg0);
+  scale = *((const s32 *) (arg0 + 0x30));
   if (scale != 0x1000)
   {
     data[2] = (s32) ((((s64) scale) * data[2]) >> 12);
     data[3] = (s32) ((((s64) scale) * data[3]) >> 12);
     data[14] = (s32) ((((s64) scale) * data[14]) >> 12);
   }
-  scale = *((s32 *) (arg0 + 0x34));
+  scale = *((const s32 *) (arg0 + 0x34));
   if (scale != 0x1000)
   {
     data[6] = (s32) ((((s64) scale) * data[6]) >> 12);
@@ -89,6 +92,7 @@ void func_02123934(u8 *arg0)
   }
   func_021205ec(data[0], (s32 *) (((u8 *) data) + 4), 0x12);
 }
+#pragma pop
 
 #pragma push
 #pragma opt_schedule off
@@ -109,8 +113,8 @@ void func_02123a6c(u8 *arg0)
     else
     {
       s32 v[3];
-      s32 y = (u64)(((s64) (*((s32 *) (arg0 + 0x50)))) * (*((s32 *) (arg0 + 0x14)))) >> 12;
       u32 x = (u64)(((s64) (*((s32 *) (arg0 + 0x4c)))) * (*((s32 *) (arg0 + 0x10))));
+      s32 y = (u64)(((s64) (*((s32 *) (arg0 + 0x50)))) * (*((s32 *) (arg0 + 0x14)))) >> 12;
       x = x >> 12;
       {
         s32 az = *((s32 *) (arg0 + 0x54));
@@ -286,8 +290,7 @@ out[13]=(s32)(((s64)ys*x+(s64)cy*y)>>8)+(h2<<15);
 out[4]=(-ss*func_02001ff4())>>12;
 }
 
-#pragma push
-#pragma scheduling off
+#pragma opt_peephole off
 void func_02124058(s32 *arg0, u8 *arg1)
 {
   s32 w = (*((u16 *) (arg1 + 0x2c))) << 12;
@@ -314,7 +317,6 @@ void func_02124058(s32 *arg0, u8 *arg1)
   }
   arg0[4] = ((-(*((s16 *) (arg1 + 0x20)))) * func_02001ff4()) >> 12;
 }
-#pragma pop
 extern void func_02002058(s32, s32);
 extern s32 func_02001ff4(void);
 #pragma push
