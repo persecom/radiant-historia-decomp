@@ -315,7 +315,7 @@ extern u32 data_0216263c;
 extern u32 data_02162658;
 extern void *data_0216267c;
 #pragma push
- #pragma opt_propagation on
+ #pragma opt_propagation off
  void func_0210ddfc(void) {
     u8 *cfg = data_02155c84;
     u8 *base = data_0216280c;
