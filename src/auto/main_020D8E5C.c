@@ -30,6 +30,15 @@ typedef struct {
 } Unk2Words;
 
 typedef struct {
+    s32 pos0;
+    s32 pos4;
+    s32 pos8;
+    s32 posc;
+    s32 pos10;
+    s32 pos14;
+} Unk6Words;
+
+typedef struct {
     s32 unk0;
     s32 unk4;
     s32 unk8;
@@ -276,7 +285,7 @@ void func_020d91bc(s32 arg0) {
 }
 
 #pragma push
-#pragma optimization_level 3
+#pragma opt_lifetimes off
 void func_020d93b8(void) {
     u8 *p = data_02160258;
     s16 timer;
