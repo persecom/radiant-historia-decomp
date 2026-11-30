@@ -23,10 +23,10 @@ s32 func_0202318c(s32 mode, u16 *arg1, u8 *arg2, u8 *arg3) {
     extern void func_020d09d8(u8 *), func_020dde88(u8 *);
     extern u32 data_0216263c[3];
     extern u8 *data_02160204, *data_02160244, *data_02160a6c, *data_02160a74;
-    s32 result=0;
     u8 *a=0,*b=0,*other=0,*src=0;
     s32 active=0;
     u8 *dst=0;
+    s32 result=0;
     u16 op;
     if(!arg1)return 0;
     if(mode==0){b=arg3;dst=(*(u8 **)((u8 *)(b)+(0x118)));if((*(s32 *)((u8 *)(dst)+(0x70)))!=0)active=1;a=arg2;src=(*(u8 **)((u8 *)(a)+(0x118)));}
