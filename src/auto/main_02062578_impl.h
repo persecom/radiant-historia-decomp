@@ -42,7 +42,7 @@
             func_020d3160(zero, zero, zero, zero);
         }
         if (flag == 1 && func_020d3160(2, zero, zero, zero) == 0) {
-            func_020d3160(1, 1, zero, zero);
+            func_020d3160(one, one, zero, zero);
         }
         func_0202b398();
         func_0202b41c();
