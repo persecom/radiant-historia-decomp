@@ -62,7 +62,10 @@ func_02013858(*(void **)((u8 *)data_021756d8+0x2b0),src,len);
 (*( void (**)(void *, s32, void *))(*(u8 **)(*(void **)(p+0x10+0*4))+0x20))(*(void **)(p+0x10+0*4),0,&buf[0]);
 consumed=(u16)((u32)samples*2-len);
 (*( void (**)(void *, s32, s32, void *))(*(u8 **)(*(void **)(p+0x10+0*4))+0x18))(*(void **)(p+0x10+0*4),1,consumed,&buf[0]);
-func_02013858(*(s16 **)((u8 *)data_021756d8+0x2b0)+len/2,buf[0].ptr,buf[0].len);
+{
+s32 half = len / 2;
+func_02013858(*(s16 **)((u8 *)data_021756d8+0x2b0)+half,buf[0].ptr,buf[0].len);
+}
 src=*(s16 **)((u8 *)data_021756d8+0x2b0);len=buf[0].len;
 }
 }else if(p[1]&4){samples=len/2;consumed=(u16)len;}else{src=0;len=0;consumed=0;}
