@@ -1,7 +1,6 @@
 /* 18 functions from 0x0211B0E8 to 0x0211BDE8 (main), found by ds-decomp. */
 #include "common.h"
 typedef struct { s32 x,y; } Vec2_bb3c;
-typedef struct { u16 w, h; u16 pad[4]; } Header_0211b614;
 extern const u16 data_02144d84[3][4];
 extern const u16 data_02144d6c[3][4];
 extern u32 *data_021701f8;
@@ -233,10 +232,8 @@ void func_0211b614(void *dst, void *src, s32 sx, s32 sy, s32 dx, s32 dy, s32 dw,
     s32 ey = sy + h;
     u16 *p = (u16 *)src + 6;
     s32 ex = sx + w;
-    u16 raww = *(u16 *)src;
-    u16 rawh = *((u16 *)src + 1);
-    s32 sh = (u32)rawh >> 3;
-    s32 sw = (u32)raww >> 3;
+    s32 sh = (u32)*((u16 *)src + 1) >> 3;
+    s32 sw = (u32)*(u16 *)src >> 3;
     s32 yy = dy;
     s32 x, xx;
     for (; sy < ey; sy++, yy++) {
