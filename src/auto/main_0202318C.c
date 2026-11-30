@@ -30,7 +30,7 @@ s32 func_0202318c(s32 mode, u16 *arg1, u8 *arg2, u8 *arg3) {
 
     u16 op;
     if(!arg1)return 0;
-    if(mode==0){b=arg3;dst=(*(u8 **)((u8 *)(b)+(0x118)));a=arg2;src=(*(u8 **)((u8 *)(a)+(0x118)));if((*(s32 *)((u8 *)(dst)+(0x70)))!=0)active=1;}
+    if(mode==0){b=arg3;dst=(*(u8 **)((u8 *)(b)+(0x118)));if((*(s32 *)((u8 *)(dst)+(0x70)))!=0)active=1;a=arg2;src=(*(u8 **)((u8 *)(a)+(0x118)));}
     else if(mode==1){other=arg3;if(((u8 *)(other))[(0x44)]!=0)active=1;}
     else if(mode==2){src=arg2;if((*(s32 *)((u8 *)(src)+(0x70)))!=0)active=1;dst=arg3;}
     op=arg1[0];
