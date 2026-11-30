@@ -30,12 +30,12 @@ void func_0207d4cc(void)
   extern void *func_020a94b8(s32);
   extern void *func_02021f10(s32);
   extern void func_020220b0(s32, s32, ...);
-  s32 handled = 0;
   u16 i = 0;
   u8 *state = *((u8 **) (data_0216010c + 0x44));
   u8 *saved = data_0216010c;
   u8 *actor;
   volatile u8 limit = 6;
+  s32 handled = 0;
   s16 delta;
   u8 *actor7;
   volatile u8 old1;
