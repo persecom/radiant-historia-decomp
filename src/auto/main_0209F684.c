@@ -12,8 +12,7 @@ void func_021098ac(void *);
 extern u8 *data_021600b0;
 extern void func_020a3bbc(s32);
 extern void func_020a1234(s32, s32, s32, s32);
-#pragma push
-#pragma optimization_level 3
+#pragma peephole off
 void func_0209f684(s32 arg0, Pos_020a00ec pos, s32 arg3)
 {
     extern void func_020a1564(s32, s32);
@@ -329,4 +328,3 @@ draw_icon:
         }
     } while (++row < 5);
 }
-#pragma pop

@@ -82,7 +82,8 @@ extern u8 data_02146334[];
 #pragma push
 #pragma optimization_level 4
 
-#pragma opt_lifetimes on
+#pragma push
+#pragma opt_level 2
 u8 func_02044c98(void)
 {
   u8 *p = data_021600a8[1];
@@ -96,5 +97,6 @@ u8 func_02044c98(void)
   s32 ymin = b - 0x20;
   return (((x >= xmin) && (x <= xmax)) && (y >= ymin)) && (y <= b);
 }
+#pragma pop
 extern void func_020544d8(void *, s32);
 extern void func_020a4c98(s32);

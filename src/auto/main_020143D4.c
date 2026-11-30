@@ -18,6 +18,7 @@ typedef struct {
 
 extern const u16 data_0213eb14[];
 
+#pragma optimization_level 3
 u8 *func_020143d4(double value, u8 *end, FormatSpec spec)
 {
   double original = value;
@@ -30,15 +31,16 @@ u8 *func_020143d4(double value, u8 *end, FormatSpec spec)
   s32 precision;
   u8 *p = 0;
   s32 exponent;
-  s32 i;
   s32 bit;
+  s32 i;
   s32 alternate;
   u8 digit;
+  register u8 *copySrc asm("r3");
+  u8 *bytes;
   precision = spec.precision;
   conversion = spec.conversion;
   alternate = spec.alternate;
   sign = spec.sign;
-  u8 *bytes;
   if (precision > 509)
   {
     return p;
@@ -60,24 +62,28 @@ u8 *func_020143d4(double value, u8 *end, FormatSpec spec)
       p = (u8 *) (((u32) p) - 5);
       if (conversion == 'A')
       {
-        *(FormatText5 *)p = data_02145e54;
+        copySrc = (u8 *)&data_02145e54;
+        *(FormatText5 *)p = *(FormatText5 *)copySrc;
         return p;
       }
       else
       {
-        *(FormatText5 *)p = data_02145e5c;
+        copySrc = (u8 *)&data_02145e5c;
+        *(FormatText5 *)p = *(FormatText5 *)copySrc;
         return p;
       }
     }
       p = (u8 *) (((u32) p) - 4);
       if (conversion == 'A')
       {
-        *(FormatText4 *)p = data_02145e64;
+        copySrc = (u8 *)&data_02145e64;
+        *(FormatText4 *)p = *(FormatText4 *)copySrc;
         return p;
       }
       else
       {
-        *(FormatText4 *)p = data_02145e68;
+        copySrc = (u8 *)&data_02145e68;
+        *(FormatText4 *)p = *(FormatText4 *)copySrc;
         return p;
       }
 
@@ -87,24 +93,28 @@ u8 *func_020143d4(double value, u8 *end, FormatSpec spec)
       p = (u8 *) (((u32) p) - 5);
       if (conversion == 'A')
       {
-        *(FormatText5 *)p = data_02145e6c;
+        copySrc = (u8 *)&data_02145e6c;
+        *(FormatText5 *)p = *(FormatText5 *)copySrc;
         return p;
       }
       else
       {
-        *(FormatText5 *)p = data_02145e74;
+        copySrc = (u8 *)&data_02145e74;
+        *(FormatText5 *)p = *(FormatText5 *)copySrc;
         return p;
       }
     }
       p = (u8 *) (((u32) p) - 4);
       if (conversion == 'A')
       {
-        *(FormatText4 *)p = data_02145e7c;
+        copySrc = (u8 *)&data_02145e7c;
+        *(FormatText4 *)p = *(FormatText4 *)copySrc;
         return p;
       }
       else
       {
-        *(FormatText4 *)p = data_02145e80;
+        copySrc = (u8 *)&data_02145e80;
+        *(FormatText4 *)p = *(FormatText4 *)copySrc;
         return p;
       }
 
@@ -181,7 +191,7 @@ u8 *func_020143d4(double value, u8 *end, FormatSpec spec)
   {
     *(--p) = '.';
   }
-  *(--p) = (func_0201e014(original) != 0.0) ? ('1') : ('0');
+  *(volatile u8 *)(--p) = (func_0201e014(original) != 0.0) ? ('1') : ('0');
   if (conversion == 'a')
   {
     *(--p) = 'x';

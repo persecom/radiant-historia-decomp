@@ -31,7 +31,9 @@ if(*(s16*)(ctx+0x90)){func_0210d27c(*(s16*)(ctx+0x90));*(s16*)(ctx+0x90)=zero;}
 void func_020d5fd0(void *);
 void func_020d4eb8(void *);
 #pragma push
+#pragma optimization_level 4
 #pragma opt_propagation off
+#pragma scheduling off
 void func_0205ee3c(u8 *self, s32 arg1) {
     u8 *target, *aux, *ctx, *action, *node, *entry;
     u8 *filter = 0;
@@ -100,8 +102,7 @@ void func_0205ee3c(u8 *self, s32 arg1) {
                 break;
             }
             case 10: {
-                s32 z = 0;
-                func_020daefc(self, self, action, z, 0, 0, z);
+                func_020daefc(self, self, action, 0, 0, 0, 0);
                 if (*(s16 *)(ctx + 0x90)) {
                     func_0210d27c(*(s16 *)(ctx + 0x90));
                     *(s16 *)(ctx + 0x90) = done;

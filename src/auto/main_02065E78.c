@@ -47,7 +47,7 @@ void func_02066c28(void);
 u8 *func_020a5f14(void *,u16);
 void *func_020a583c(void);
 #pragma push
-#pragma scheduling on
+#pragma optimization_level 4
 void func_02065e78(void)
 {
   s32 zero = 0;

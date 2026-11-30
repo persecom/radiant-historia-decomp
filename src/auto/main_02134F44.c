@@ -264,11 +264,11 @@ void func_021357dc(u8 **arg0, u8 arg1) {
 }
 
 #pragma push
-#pragma opt_lifetimes off
+#pragma optimization_level 4
 void func_021357e8(s32 arg0, s32 count, s32 arg2, u32 arg3, s32 arg4, u8 **arg5) {
+    u8 **ch = arg5;
     s32 i = 0;
     s32 flag = 0;
-    u8 **ch = arg5;
 
     while (i < count) {
         if (arg0 == 1) {
@@ -382,8 +382,8 @@ void func_02135b1c(u8 *arg0, s16 *arg1, s32 count, s16 **out)
   s16 *left = *((s16 **) (((u8 *) data_021756d8) + 0x2b4));
   s16 *right;
   u8 *new_var;
-  s32 i;
   u16 pos;
+  s32 i;
   out[0] = left;
   new_var2 = (*((s16 **) (((u8 *) data_021756d8) + 0x2b4))) + (*((s32 *) (arg0 + 0xa4)));
   right = new_var2;
@@ -393,17 +393,37 @@ void func_02135b1c(u8 *arg0, s16 *arg1, s32 count, s16 **out)
   for (i = 0; ((0, i)) < count; i++)
   {
     s32 v = ((3 * arg1[i]) + (2 * (*((s16 **) (arg0 + 0x9c)))[pos])) >> 2;
-    if (v > 32767) v = 32767;
-    else if (v < (-32768)) v = -32768;
+    if (v > 32767)
+    {
+      v = 32767;
+    }
+    else
+      if (v < (-32768))
+    {
+      v = -32768;
+    }
     left[i] = v;
-    if ((arg0 && arg0) != 0) { }
+    if ((arg0 && arg0) != 0)
+    {
+    }
     v = ((3 * arg1[i]) - (2 * (*((s16 **) (arg0 + 0x9c)))[pos])) >> 2;
-    if (v > 32767) v = 32767;
-    else if (v < (-32768)) v = -32768;
+    if (v > 32767)
+    {
+      v = 32767;
+    }
+    else
+      if (v < (-32768))
+    {
+      v = -32768;
+    }
     right[i] = v;
     pos++;
-    if ((*((s32 *) (arg0 + 0xa4))) == pos) pos = 0;
+    if ((*((s32 *) (arg0 + 0xa4))) == pos)
+    {
+      pos = 0;
+    }
   }
+
   *((u16 *) new_var) = pos;
 }
 #pragma pop

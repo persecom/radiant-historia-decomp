@@ -13,6 +13,8 @@ extern s32 data_02173980;
 extern const s32 data_02145888[];
 
 s32 func_0212abac(s8 *, s32, s16 *, s16 *, s16 *, s16 *, s16, s16, s16 *, s16, s16);
+#pragma push
+#pragma optimization_level 4
 s32 func_0212a9fc(s8 *src, s32 nblk, s16 *dst, s16 *dly, s16 coef1, s16 coef2, s16 *xor_key, s16 mult, s16 inc)
 {
   s32 s0;
@@ -80,7 +82,7 @@ s32 func_0212a9fc(s8 *src, s32 nblk, s16 *dst, s16 *dly, s16 coef1, s16 coef2, s
   dly[1] = s2;
   return nblk;
 }
-
+#pragma pop
 s32 func_0212abac(s8 *src, s32 nblk, s16 *dst, s16 *dly, s16 *dstR, s16 *dlyR, s16 coef1, s16 coef2, s16 *xor_key, s16 mult, s16 inc)
 {
   s32 lowR;
@@ -229,19 +231,29 @@ s32 func_0212abac(s8 *src, s32 nblk, s16 *dst, s16 *dly, s16 *dstR, s16 *dlyR, s
   return nblk;
 }
 
+#pragma push
+#pragma opt_scheduling off
 s32 func_0212afc0(s8 *src, s32 nblk, s16 *dst, s16 *dly, s16 *dstR, s16 *dlyR, s16 coef1, s16 coef2, s16 *xor_key, s16 mult, s16 inc) {
     register s32 c2 = coef2;
     register s32 c1 = coef1;
-    register s32 s2 = dly[1];
-    register s32 t1 = dlyR[0];
-    register s32 s1 = dly[0];
-    register s32 t2 = dlyR[1];
-    s32 d, e;
-    s32 i, j;
+    register s32 s2;
+    register s32 t1;
+    register s32 s1;
+    register s32 t2;
+    register s16 *dstRp = dstR;
+    register s16 *dlyRp = dlyR;
+    s32 j;
+    s32 i;
+    s32 d;
+    s32 e;
     s32 blocks = nblk / 2;
-    s32 min = -0x8000;
+    s1 = dly[0];
+    s2 = dly[1];
+    t1 = dlyRp[0];
+    t2 = dlyRp[1];
     for (i = 0; i < blocks; i++) {
         register s16 scale = *(s16 *)src, scaleR;
+        s32 min = -0x8000;
         scale = (s16)(((scale >> 8) & 255) | ((scale << 8) & 0xff00));
         if (scale & 0x8000) return i * 2;
         scale = (s16)(((scale ^ *xor_key) & 0x1fff) + 1);
@@ -251,10 +263,10 @@ s32 func_0212afc0(s8 *src, s32 nblk, s16 *dst, s16 *dly, s16 *dstR, s16 *dlyR, s
         scaleR = (s16)(((scaleR >> 8) & 255) | ((scaleR << 8) & 0xff00));
         if (scaleR & 0x8000) return i * 2;
         e = *xor_key * mult + inc;
-        src += 2;
-        scaleR = (s16)(((scaleR ^ *xor_key) & 0x1fff) + 1);
         *xor_key = e;
         *(volatile s16 *)xor_key &= 0x7fff;
+        src += 2;
+        scaleR = (s16)(((scaleR ^ *xor_key) & 0x1fff) + 1);
         for (j = 0; j < 32; j += 2) {
             d = *src; e = src[18]; src++;
             s2 = ((d >> 4) * scale) + ((c1 * s1 + c2 * s2) >> 12);
@@ -264,21 +276,21 @@ s32 func_0212afc0(s8 *src, s32 nblk, s16 *dst, s16 *dly, s16 *dstR, s16 *dlyR, s
             t2 += data_02173980;
             if (t2 > 0x7fff || t2 < min) { if (t2 < min) t2 = min; else if (t2 > 0x7fff) t2 = 0x7fff; }
             d = data_02145888[d & 15]; e = data_02145888[e & 15];
-            *dst++ = s2; *dstR++ = t2;
+            *dst++ = s2; *dstRp++ = t2;
             s1 = d * scale + ((c1 * s2 + c2 * s1) >> 12);
             s1 += data_02173980;
             if (s1 > 0x7fff || s1 < min) { if (s1 < min) s1 = min; else if (s1 > 0x7fff) s1 = 0x7fff; }
             t1 = e * scaleR + ((c1 * t2 + c2 * t1) >> 12);
             t1 += data_02173980;
             if (t1 > 0x7fff || t1 < min) { if (t1 < min) t1 = min; else if (t1 > 0x7fff) t1 = 0x7fff; }
-            *dst++ = s1; *dstR++ = t1;
+            *dst++ = s1; *dstRp++ = t1;
         }
         src += 18;
     }
-    dly[0] = s1; dly[1] = s2; dlyR[0] = t1; dlyR[1] = t2;
+    dly[0] = s1; dly[1] = s2; dlyRp[0] = t1; dlyRp[1] = t2;
     return nblk;
 }
-
+#pragma pop
 s32 func_0212b354(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s16 a6, s16 a7, s32 a8, s16 a9, s16 a10) {
     if (data_0217397c == 0) {
         return func_0212afc0(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10);

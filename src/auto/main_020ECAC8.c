@@ -64,11 +64,11 @@ extern s32 func_020ebd5c(void *, s32, s32);
 
 #pragma push
 #pragma optimization_level 3
+#pragma opt_schedule off
 s32 func_020ecac8(u8 *self, s32 id)
 {
-  struct GlobPtrs { u8 *base; s32 zero; } g;
-  g.base = data_02160ab8;
-  g.zero = 0;
+  u8 *new_var = data_02160ab8;
+  register s32 zero = 0;
   char a[50];
   char b[50];
   char c[50];
@@ -85,8 +85,6 @@ s32 func_020ecac8(u8 *self, s32 id)
   u8 *entries;
   s32 count;
   void *stream;
-#define new_var (g.base)
-#define zero (g.zero)
   *((u32 *) data_02160ab8) = zero;
   *((u32 *) (data_02160ab8 + 4)) = zero;
   *((u32 *) (new_var + 8)) = zero;
@@ -95,7 +93,7 @@ s32 func_020ecac8(u8 *self, s32 id)
   {
     *((u32 *) data_02160ab8) = func_0210cd20(stream, zero);
     *((u32 *) (data_02160ab8 + 4)) = func_0210cd20(stream, zero);
-    *((u32 *) (new_var + 8)) = func_0210cd20(stream, zero);
+    *((u32 *) (data_02160ab8 + 8)) = func_0210cd20(stream, zero);
   }
   if (((*((u32 *) data_02160ab8)) && (*((u32 *) (data_02160ab8 + 4)))) && (*((u32 *) (new_var + 8))))
   {
@@ -151,8 +149,6 @@ s32 func_020ecac8(u8 *self, s32 id)
   }
   *((u8 **) (self + 16)) = *((u8 **) (resource + 16));
   return 1;
-#undef new_var
-#undef zero
 }
 #pragma pop
 extern char data_02151b6c[];

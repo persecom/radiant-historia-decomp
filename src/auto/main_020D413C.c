@@ -43,6 +43,7 @@ void func_020d4184(u8 *arg0) {
 
 extern void *data_02160a6c;
 extern void *data_02160244;
+#pragma optimization_level 4
 void func_020d4200(void) {
     extern void func_020d64e4(void *);
     extern u8 *func_0202c5a0(u8 *);
@@ -571,7 +572,7 @@ void func_020d4200(void) {
         }
     }
 }
-
+#pragma optimization_level reset
 void func_020d4e54(u8 *arg0, void *arg1, void *arg2) {
     u8 *base = *(u8 **)(arg0 + 0x128);
     u8 *p = func_0210c594(0x14, data_02155c3c);

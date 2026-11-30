@@ -82,7 +82,7 @@ static inline s32 is_valid_id(s32 id) {
 }
 
 void func_021191f0(void) {
-    Struct0216f2c4 *entry;
+    register Struct0216f2c4 *entry;
     u16 f2;
     u16 f0;
     u32 *src;
@@ -91,7 +91,6 @@ void func_021191f0(void) {
     s32 i;
     s32 idx;
     s32 ok;
-    u8 *fill;
 
     entry = &data_0216f2c4[(u16)data_0216f234.fc];
     ok = (entry->f4 == 1 || entry->f4 == 2);
@@ -105,8 +104,7 @@ void func_021191f0(void) {
         data_0216f234.f0 = f0 + 1;
     }
     entry->f0 = f0;
-    fill = (u8 *)&data_0216f9c4[f0];
-    func_02008e68(-1, fill + 0x10, 0x10);
+    func_02008e68(-1, (u8 *)&data_0216f9c4[f0] + 0x10, 0x10);
 
     idx = data_0216f234.fc;
     if (data_0216f234.f4 == 0) {
@@ -120,8 +118,8 @@ void func_021191f0(void) {
     tbl = (u32 (*)[8])data_0216f9c4;
     k = data_0216f2c4[(u16)idx].f0;
     tbl[k][0] = src[0];
-    tbl[k][1] = src[1];
     i = (u16)data_0216f234.fc;
+    tbl[k][1] = src[1];
     tbl[k][2] = src[2];
     tbl[k][3] = src[3];
 
@@ -247,8 +245,9 @@ extern void func_0211c5cc(void *,void *);
 extern void func_0211c538(void *,u32,u32);
 extern void func_0211c624(void *);
 #pragma push
-#pragma optimization_level 4
+#pragma optimization_level 3
 #pragma opt_loop_invariants off
+#pragma opt_scheduling off
 void func_02119728(u32 arg) {
 u8 *root=(u8 *)data_0216f234.f8;
 u8 *node=*(u8 **)(root+0x70);

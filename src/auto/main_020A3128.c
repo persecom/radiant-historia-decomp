@@ -62,6 +62,7 @@ extern s32 func_020a2fa0(void);
 #pragma push
 #pragma optimization_level 2
 
+#pragma optimization_level 3
 void func_020a3128(u16 arg0) {
 UnkStruct_020a3128 *d; u32 idx; s32 shift;
 if(arg0==0)return;
@@ -73,7 +74,6 @@ u32 *fmt=&d[idx].unk18;
 d[idx].unk18=d[idx].unk18;
 *(volatile u32 *)0x04000480=0x7fff;
 }
-#pragma pop
 extern u32 *data_0216012c;
 extern void func_02108ffc(void);
 extern u32 func_0203c0d8(void);

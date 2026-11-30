@@ -79,8 +79,8 @@ u16 h2=*(u16 *)(arg1+0x2e);
 u16 w2=*(u16 *)(arg1+0x2c);
 s16 c=*(s16 *)(arg1+0x22);
 s32 y=-h2<<11;
-s16 s=*(s16 *)(arg1+0x20);
 s32 x=-w2<<11;
+s16 s=*(s16 *)(arg1+0x20);
 s64 a=(s64)c*x;
 s64 b=(s64)s*x+(s64)c*y;
 arg0[12]=(s32)((a-(s64)s*y)>>8)+(w2<<15);
@@ -155,7 +155,8 @@ void func_02124418(u8 *arg0)
   }
   func_021205ec(data[0], (s32 *) (((u8 *) data) + 4), 0x12);
 }
-#pragma scheduling on
+#pragma push
+#pragma opt_expression off
 void func_02124550(s32 *__restrict arg0, u8 *__restrict arg1) {
     s32 w = *(u16 *)(arg1 + 0x2c) << 12;
     s32 h = *(u16 *)(arg1 + 0x2e) << 12;
@@ -180,6 +181,7 @@ void func_02124550(s32 *__restrict arg0, u8 *__restrict arg1) {
     }
     arg0[4] = (-ss * func_02001ff4()) >> 12;
 }
+#pragma pop
 void func_021246b0(s32 *arg0, u8 *arg1) {
     s32 w = *(u16 *)(arg1 + 0x2c) << 12;
     s32 h = *(u16 *)(arg1 + 0x2e) << 12;

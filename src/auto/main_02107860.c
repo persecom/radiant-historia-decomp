@@ -102,6 +102,7 @@ extern u32 *data_02161070[];
 #pragma push
 #pragma opt_lifetimes on
 
+#pragma optimization_level 2
 s32 func_02107860(u8 *arg0, u8 *arg1, u8 *arg2) {
     u8 r4 = *(u16 *)(arg0 + 2) & 0x3f;
     s32 dy, dx;
@@ -118,4 +119,3 @@ s32 func_02107860(u8 *arg0, u8 *arg1, u8 *arg2) {
     }
     return 0;
 }
-#pragma pop

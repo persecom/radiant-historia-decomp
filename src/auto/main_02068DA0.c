@@ -44,6 +44,8 @@ static inline u16 Random_02068ac4(u32 limit) {
 #pragma push
 #pragma optimization_level 4
 
+#pragma push
+#pragma opt_loop_invariants off
 void func_02068da0(u8 *arg0)
 {
     extern void *func_02067698(u8 *, u16);

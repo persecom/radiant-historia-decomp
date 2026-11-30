@@ -83,6 +83,8 @@ extern void func_02005bfc(s32, s32, s32);
 extern void func_02008e24(s32, void *, s32);
 extern void func_02005c80(s32, s32, s32);
 
+#pragma push
+#pragma opt_propagation off
 void func_02005ae0(void)
 {
   u8 *p;
@@ -109,3 +111,4 @@ void func_02005ae0(void)
   func_02005c80(0x7e, (s32) (p + 0x40), 0);
   func_02005bfc(0x7f, (s32) (p + 0x40), 0);
 }
+#pragma pop

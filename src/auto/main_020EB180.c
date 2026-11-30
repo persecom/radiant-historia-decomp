@@ -28,13 +28,12 @@ void func_020eb3dc(void);
 u32 func_02124cf8(u32, u32, u32);
 void func_0210db70(void *);
 void func_0210dbd0(void *);
-#pragma push
-#pragma opt_propagation off
+#pragma optimization_level 2
 void func_020eb180(u32 arg0, s32 arg1) {
  u32 mode = arg0;
- u8 **const state = &data_02160aa4;
  u8 *p;
- u32 enabled = (u32)arg1;
+ s32 enabled = arg1;
+ u8 **state = &data_02160aa4;
  if ((*state) != 0) return;
  (*state) = func_0210c594(0x44, data_02155c3c);
  *(u32 *)((*state) + 0) = 0;
@@ -72,7 +71,6 @@ void func_020eb180(u32 arg0, s32 arg1) {
  func_0210dbd0((*state) + 0x30);
  }
 }
-#pragma pop
 void func_020eb344(s32 arg0, s32 arg1) {
     if (arg0 == 0) {
         data_02156154(*(void **)data_02160aa4);

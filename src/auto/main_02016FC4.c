@@ -7,26 +7,13 @@ extern void func_0201e014(f64);
 extern s32 data_02160034;
 f64 func_02016fc4(s32 arg0, void *arg1, void *arg2, s32 *arg3, s32 *arg4) {
     typedef s32 (*Reader)(void *, s32, s32);
-    typedef struct {
-        u8 sign;
-        u8 pad;
-        s16 exponent;
-        u8 length;
-        u8 digits[32];
-    } Decimal;
+    typedef struct { u8 sign; u8 pad; s16 exponent; u8 length; u8 digits[32]; } Decimal;
     typedef struct { u8 bytes[9]; } Text9;
     typedef struct { u8 bytes[5]; } Text5;
-    typedef union {
-        u8 bytes[8];
-        f64 value;
-    } DoubleBits;
+    typedef union { u8 bytes[8]; f64 value; } DoubleBits;
     typedef union {
         u8 payload[42];
-        struct {
-            u8 payload_prefix[32];
-            Text9 inf_copy;
-            u8 padding_4f;
-        } parts;
+        struct { u8 payload_prefix[32]; Text9 inf_copy; u8 padding_4f; } parts;
     } Payload;
     extern const u8 data_0213ec44[9];
     extern const u8 data_0213ec3c[5];
@@ -53,7 +40,6 @@ f64 func_02016fc4(s32 arg0, void *arg1, void *arg2, s32 *arg3, s32 *arg4) {
     s32 hex_exp = 0;
     s32 hex_exp_negative = 0;
     u32 hex_digits = 0;
-    s32 max_digits = 14;
     Payload text;
     Text9 inf_word;
     u8 hex[8];
@@ -335,7 +321,7 @@ f64 func_02016fc4(s32 arg0, void *arg1, void *arg2, s32 *arg3, s32 *arg4) {
                     hex_state = 0x10;
                     break;
                 }
-                if (hex_digits < max_digits) {
+                if (hex_digits < 14) {
                     ++hex_digits;
                     hex_byte = hex_ptr[n / 2];
                     if (c >= 0 && c < 0x80) c = data_0213ea94[c];
@@ -363,7 +349,7 @@ pack_digit:
                     hex_state = 0x10;
                     break;
                 }
-                if (hex_digits < max_digits) {
+                if (hex_digits < 14) {
                     hex_byte = hex_ptr[n / 2];
                     if (c >= 0) {
                         if (c < 0x80) c = data_0213ea94[c];

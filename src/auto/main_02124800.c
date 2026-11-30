@@ -57,8 +57,8 @@ void func_02124800(s32 *arg0, u8 *arg1) {
     t = nh * ty;
 
     {
-        register s32 one asm("r4") = 0x1000;
-        register s32 zero asm("r12") = 0;
+        register s32 one = 0x1000;
+        register s32 zero = 0;
 
         arg0[5] = one;
         arg0[0] = one;
@@ -77,7 +77,7 @@ void func_02124800(s32 *arg0, u8 *arg1) {
 void func_02124850(s32 *out, u8 *p) {
     s32 w = *(u16 *)(p + 0x2c) << 12;
     s32 h = *(u16 *)(p + 0x2e) << 12;
-    s32 sy, ss, c, s, sx, cx, cy;
+    s32 c, s, sx, sy, cx, ss, cy;
     func_02002058(h, w);
     c = *(s16 *)(p + 0x22);
     sx = *(s32 *)(p + 0x18);
@@ -86,8 +86,8 @@ void func_02124850(s32 *out, u8 *p) {
     cx = ((s64)sx * c) >> 12;
     ss = ((s64)sx * s) >> 12;
     cy = ((s64)sy * c) >> 12;
-    out[5] = cy;
     out[0] = cx;
+    out[5] = cy;
     out[1] = (((s32)(((s64)sy * s) >> 12)) * func_02001ff4()) >> 12;
     func_02002058(w, h);
     {

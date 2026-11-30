@@ -67,7 +67,7 @@ extern void func_021167f0(void *, void *);
 extern void func_02116844(void *, void *);
 extern void func_02116894(void *, void *, void *);
 #pragma push
-#pragma optimization_level 3
+#pragma opt_scheduling off
 void func_0203d2d4(void) {
     s32 one = 1;
     s32 zero = 0;

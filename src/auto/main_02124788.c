@@ -33,6 +33,8 @@ extern int func_02124e60(void);
 #pragma push
 #pragma scheduling off
 
+#pragma push
+#pragma opt_lifetimes off
 void func_02124788(s32 *__restrict arg0, u8 *__restrict arg1) {
     s32 ty = *(s32 *)(arg1 + 0x28);
     s32 sx = *(s32 *)(arg1 + 0x18);
@@ -40,8 +42,8 @@ void func_02124788(s32 *__restrict arg0, u8 *__restrict arg1) {
     s32 tx = *(s32 *)(arg1 + 0x24);
     s64 p1 = (s64)(-ty) * sy;
     s64 p2 = (s64)tx * sx;
-    s32 h = (u16)*(u16 *)(arg1 + 0x2e);
-    s32 w = (u16)*(u16 *)(arg1 + 0x2c);
+    u32 h = *(u16 *)(arg1 + 0x2e);
+    u32 w = *(u16 *)(arg1 + 0x2c);
     arg0[0] = sx;
     arg0[5] = sy;
     arg0[1] = 0;
@@ -49,5 +51,4 @@ void func_02124788(s32 *__restrict arg0, u8 *__restrict arg1) {
     arg0[13] = (-h * (sy + (s32)(p1 >> 12) - 0x1000)) << 4;
     arg0[4] = 0;
 }
-#pragma push
-#pragma optimization_level 1
+#pragma pop

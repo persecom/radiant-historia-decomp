@@ -137,6 +137,8 @@ void func_0208e67c(s16 x, s16 y, s32 unused, s32 selected) {
  }
 }
 
+#pragma push
+#pragma optimization_level 4
 void func_0208e864(s16 x,s16 y,s16 z,s16 arg3,u8 arg4) {
 Unk10 top=data_0214101c;
 Unk10 icon=data_021410f8;
@@ -168,7 +170,7 @@ case 2:func_020a3bbc(72);break;
 case 3:func_020a3bbc(86);break;
 }
 func_021098ac(&icon);
-{s32 texture=selected+73;func_020a3bbc(texture);
+{const s32 texture=selected+73;func_020a3bbc(texture);
 amount.f5=x+128;amount.f6=y+31+i*22;amount.f7=z+1;
 func_021098ac(&amount);
 func_0208db04((u16)texture,*(s16 *)(data_0216010c+(offset<<6)+(i<<6)+0x4890),x+150,y+31+i*22,7,8,8,z+1);

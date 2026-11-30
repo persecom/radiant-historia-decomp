@@ -90,6 +90,7 @@ s32 func_021086d4(void *, u16);
 #pragma optimization_level 3
 #pragma opt_schedule off
 
+#pragma opt_dead_code off
 s32 func_020ecd10(void **arg0, u32 arg1, void **arg2)
 {
   char buf1[50];
@@ -107,6 +108,9 @@ s32 func_020ecd10(void **arg0, u32 arg1, void **arg2)
   {
     ((u32 *) data_02160ab8)[0] = func_0210cd20(r9, 0);
     ((u32 *) data_02160ab8)[1] = func_0210cd20(r9, 0);
+    if ((data_02160ab8 && data_02160ab8) && data_02160ab8)
+    {
+    }
     ((u32 *) data_02160ab8)[2] = func_0210cd20(r9, 0);
   }
   func_02108ffc();
@@ -138,31 +142,28 @@ s32 func_020ecd10(void **arg0, u32 arg1, void **arg2)
       for (node = *arg2; node != NULL; node = *((u8 **) (node + 8)))
       {
         u8 *sub = *((u8 **) node);
-        u8 *end;
         if (sub == NULL)
         {
           break;
         }
         r6 = *((u8 **) sub);
-        if (r6 == NULL)
+        if (r6 != NULL)
         {
-          continue;
-        }
-        end = *((u8 **) (sub + 4));
-        if (r6 == end)
-        {
-          continue;
-        }
-        do
-        {
-          if (arg1 == (*((u16 *) (r6 + 0x10e))))
+          u8 *end = *((u8 **) (sub + 4));
+          if (r6 != end)
           {
-            func_02005e80(buf2, data_02151c84);
-            break;
+            do
+            {
+              if (arg1 == (*((u16 *) (r6 + 0x10e))))
+              {
+                func_02005e80(buf2, data_02151c84);
+                break;
+              }
+              r6 = *((u8 **) (r6 + 0x118));
+            }
+            while (r6 != NULL);
           }
-          r6 = *((u8 **) (r6 + 0x118));
         }
-        while (r6 != NULL);
       }
 
     }
@@ -214,4 +215,3 @@ s32 func_020ecd10(void **arg0, u32 arg1, void **arg2)
   arg0[4] = *((void **) (res + 0x10));
   return 1;
 }
-#pragma pop

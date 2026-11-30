@@ -31,6 +31,7 @@ extern u32 data_02160a6c;
 extern u32 data_021488c4[3];
 #pragma push
 #pragma opt_common_subs off
+#pragma opt_loop_invariants off
 void func_02098a28(void) {
 s32 a=2,b=3,c=1,zero=0;
 s16 i,j,k,n; s32 index; u8 *p,*work,*node; s32 highest,id,diff;

@@ -41,22 +41,21 @@ extern s32 func_0210723c(void);
 extern void func_0210d9e4(u8 *);
 #pragma optimization_level 3
 
+#pragma push
+#pragma opt_schedule off
 s32 func_02021428(u16 *arg) {
     data_02160054[4] = (u32)arg;
     data_02160054[5] = 1000;
     func_0210d9e4(data_02160064);
     data_02160054[3] = 1;
     data_02160054[1] = 0;
-    {
-        u32 **pp = &data_021626f0;
-        u32 *p = *pp;
-        if (p != NULL) {
-            u32 v = *p;
-            data_02160054[0] = v;
-            *p = 0;
-            return (s32)v;
-        }
-        return (s32)pp;
+    if (*(u32 **)&data_021626f0 != NULL) {
+        u32 *p = *(u32 **)&data_021626f0;
+        u32 v = *p;
+        data_02160054[0] = v;
+        *p = 0;
+        return (s32)v;
     }
+    return (s32)&data_021626f0;
 }
-#pragma optimization_level reset
+#pragma pop

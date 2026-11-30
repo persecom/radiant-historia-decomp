@@ -135,8 +135,8 @@ void func_020a49a4(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s32 arg5, s
   S16x10_020a49a4 buf = *((const S16x10_020a49a4 *) (&data_02143360));
   s16 dx = arg3 / 3;
   s16 dy = arg4 / 3;
-  s16 wl;
   int new_var;
+  s16 wl;
   s16 hl;
   if (arg3 > arg7)
   {

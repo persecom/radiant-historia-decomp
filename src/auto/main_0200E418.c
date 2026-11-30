@@ -79,8 +79,8 @@ extern void func_0200a75c(void);
 
 void func_0200e418(u32 arg0, u32 arg1, u32 arg2)
 {
-  u32 v = ((arg1 & 0x7f00) << 8) >> 16;
   u16 b = (u16)(arg1 & 0xff);
+  u32 v = ((arg1 & 0x7f00) << 8) >> 16;
   if (arg2 != 0)
   {
     func_0200e320(((v == 0x61) || (v == 0x62)) ? (1) : (2));

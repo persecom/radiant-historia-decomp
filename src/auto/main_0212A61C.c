@@ -69,6 +69,8 @@ extern void func_02129878(void *);
 
 #pragma scheduling off
 
+#pragma push
+#pragma opt_lifetimes off
 void func_0212a61c(u8 *p) {
 s32 remaining, end, format;
 format = *(s32 *)(p+0x50);
@@ -81,7 +83,7 @@ s32 rounded = remaining + (u32)unit - 1;
 s32 limit = rounded / unit;
 s32 pad = unit - 1 - rounded % unit;
 end = *(s32 *)(p+0x60);
-s32 blocks = ((s32)((u32)unit) + (end-start) - 1)/unit;
+s32 blocks = ((unsigned)unit + (end-start) - 1)/unit;
 s32 span = blocks * unit;
 s32 max;
 if (limit < blocks) {
@@ -96,3 +98,4 @@ count = count <= blocks ? count : blocks;
 if (format == 2) func_0212a5d4(p,count);
 else func_0212a594(p,count);
 }
+#pragma pop

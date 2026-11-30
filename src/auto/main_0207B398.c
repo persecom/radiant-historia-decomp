@@ -45,13 +45,18 @@ extern void func_020522d4(void *, s32, s32);
 extern void func_020468b0(s32);
 extern void func_02052904(s32);
 extern void func_0205443c(s32);
+#pragma push
+#pragma opt_lifetimes off
 void func_0207b398(void) {
     extern void func_020f5714(s32, s32);
     typedef u8 *(*CreateEvent)(void *);
     typedef void *(*FormatEvent)(void *, ...);
-    u8 *s = *(u8 **)(data_021600f0 + 4);
-    u8 *player = *(u8 **)(data_021600ac + 0x68);
-
+    struct SPN { u8 *s; u8 *node; u8 *player; } spn;
+    spn.s = *(u8 **)(data_021600f0 + 4);
+    spn.player = *(u8 **)(data_021600ac + 0x68);
+#define s (spn.s)
+#define player (spn.player)
+#define node (spn.node)
     if (s[0] != 0 && *(u16 *)(s + 2) != 0) {
         (*(u16 *)(s + 2))--;
     }
@@ -60,8 +65,8 @@ void func_0207b398(void) {
     }
     if (s[0] == 1) {
         if (*(u16 *)(s + 2) == 0xe) {
-            volatile s32 hit = 0;
-            register u8 *node = *(u8 **)(s + 4);
+            s32 hit = 0;
+            node = *(u8 **)(s + 4);
             while (node != NULL) {
                 register u8 *obj = *(u8 **)(node + 0x2c);
                 u16 uid;
@@ -228,18 +233,18 @@ void func_0207b398(void) {
                         }
                         func_0210d27c(0x28);
                         func_02047490(obj);
-                        if (e != NULL) {
-                            goto remove_event;
+                        if (e == NULL) {
+                            goto mark_hit;
                         }
-                        goto mark_hit;
+                        goto remove_event;
                     } else if (special == 0x14a1 ||
                                (*(u32 *)(data_02160200 + 0x15c) & 0x20000000)) {
                         func_0210d27c(0x28);
                         func_02047490(obj);
-                        if (e != NULL) {
-                            goto remove_event;
+                        if (e == NULL) {
+                            goto mark_hit;
                         }
-                        goto mark_hit;
+                        goto remove_event;
                     } else {
                         func_0210d27c(0x4d);
                     }
@@ -366,9 +371,11 @@ void func_0207b398(void) {
         func_02052904(2);
         func_0205443c(1);
     }
+#undef s
+#undef player
+#undef node
 }
-
-#pragma opt_propagation off
+#pragma pop
 s32 func_0207be40(s32 *arg0, s32 *arg1, s32 arg2, s32 arg3) {
     s32 x = func_0201ff0c(func_020201f4(func_0201f884(arg0[0] - arg1[0]), arg2));
     s32 y = func_0201ff0c(func_020201f4(func_0201f884(arg0[2] - arg1[2]), arg3));

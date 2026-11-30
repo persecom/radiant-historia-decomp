@@ -29,6 +29,8 @@ extern void func_02005e50(u32);
 
 #pragma opt_propagation on
 
+#pragma push
+#pragma optimize 3
 void func_ov000_021780e0(Rc4State *state, u8 *key, u32 keylen)
 {
   u32 j;
@@ -82,6 +84,7 @@ void func_ov000_021780e0(Rc4State *state, u8 *key, u32 keylen)
   }
   while ((--i) >= 0);
 }
+#pragma pop
 u32 func_ov000_0217816c(Rc4State *state) {
     u32 i = (state->field_4 + 1 + state->field_0) & 0xff;
     u32 si = state->s[i];

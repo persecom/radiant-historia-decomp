@@ -106,6 +106,8 @@ sx=((((sx+4096)>>1)<<8)+2048)>>12;
 sy=192-sy;
 *outX=sx;*outY=sy;
 }
+#pragma push
+#pragma optimization_level 3
 void func_020f37d0(u8 *arg) {
 u8 *link,*anim;
 u8 *entity=0;
@@ -161,7 +163,7 @@ if(draw && !offscreen) {
 s32 sx=*(s32 *)(entity+0x54),sy=sx;
 s32 x,y,z;
 u32 command;
-u32 polygon=3;
+s32 polygon=3;
 if(((SpriteFlipFlags *)(anim+0x70))->flipX) sx*=polygon-4;
 else if(((SpriteFlipFlags *)(anim+0x70))->flipY) sy*=polygon-4;
 command=(*(u32 *)(entity+0x80)&0x1000)?0x8000:0;
@@ -256,7 +258,7 @@ entity=*(u8 **)(entity+*(u16 *)(data_02160a6c+0x92)+4);
 }
 }
 }
-
+#pragma pop
 BOOL func_020f3fcc(u8 *arg0, s32 arg1, s32 arg2)
 {
     u8 *obj = *(u8 **)arg0;
@@ -344,11 +346,13 @@ void func_020f4174(void) {
 
 extern void func_020020f8(void *,void *,void *);
 extern void func_020f4774(u32,u8);
+#pragma push
+#pragma optimization_level 4
 void func_020f4210(void){
 s32 before=0,after=0,zero=0,changed=0;
 u8 *q;
 u8 *p=data_02160c34.field_4;
-s32 step,next; u16 target,current;
+s32 step,next; u16 current,target;
 Unk_02151fc8 *c;
 s32 side;
 if(*(u16 *)(p+0x38)==0){
@@ -424,7 +428,7 @@ changed=1;
 }
 if(changed)func_02107d58(c->field_4,c->field_2,c->field_0);
 }
-
+#pragma pop
 void func_020f4640(void) {
     u32 buf[3] = {0, 0, 0};
     func_020f4668(buf);

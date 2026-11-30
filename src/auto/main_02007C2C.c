@@ -269,9 +269,9 @@ return 2;
 
 #pragma opt_propagation off
 extern u8 data_0215d144[];
-#pragma opt_propagation off
-#pragma optimization_level 2
-#pragma opt_strength_reduction off
+#pragma optimization_level 3
+extern void func_0200813c(u32);
+#pragma scheduling off
 u32 func_020080d8(u32 arg0) {
     u32 irq = func_02008128();
     if ((s32)arg0 < ((s32 *)data_0215d144)[1]) {
@@ -281,7 +281,6 @@ u32 func_020080d8(u32 arg0) {
     func_0200813c(irq);
     return ((s32 *)data_0215d144)[2];
 }
-#pragma optimization_level reset
 u32 func_02008198(u32 x) {
     do {
         x -= 4;

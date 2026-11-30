@@ -18,6 +18,7 @@ extern u8 func_020851bc(u8, s32, s16, s32, s32);
 extern u8 func_020851f8(u8, s32, s32, s16, s32);
 extern void func_02089284(s8, s32);
 extern void func_020a994c(void *);
+#pragma opt_schedule off
 void func_02087f70(void) {
     u8 *state = *(u8 **)(data_0216010c + 0x44);
     s16 i;
@@ -29,7 +30,7 @@ void func_02087f70(void) {
         data_0216010c[0x50dc] = 0;
         for (i = 0; i < data_0216010c[0x614]; i++) {
             u16 v = func_02085110((u8)i) + 1;
-            func_020895a0((u16)i, 0xc000, (i * 0x13 + 0x22) << 12, 0x5a, 4, v, 0, 0, 0);
+            func_020895a0((u16)i, 0xc000, (i * 0x13 + 0x22) << 12, 0x5a, 4, v, 1, 1, 1);
         }
         break;
 
@@ -258,7 +259,7 @@ void func_02087f70(void) {
         for (i = 0; i < 10; i++) {
             if (i < data_0216010c[0x614]) {
                 u16 v = func_02085110((u8)i) + 1;
-                func_020895a0((u16)i, 0xc000, (i * 0x13 + 0x22) << 12, 0x5a, 4, v, 0, 0, 0);
+                func_020895a0((u16)i, 0xc000, (i * 0x13 + 0x22) << 12, 0x5a, 4, v, 1, 1, 1);
             } else {
                 func_020a994c(data_0216010c + 0x74 + (u8)i * 0x50);
             }
@@ -269,7 +270,6 @@ void func_02087f70(void) {
         break;
     }
 }
-
 s32 func_02088e10(const void *arg0, const void *arg1) {
     struct {
         u32 unk_00[9];

@@ -276,31 +276,31 @@ s32 func_020fe83c(void)
     {
       id = func_0210ce5c();
       mode = func_0210ce5c();
-        obj = func_02047820((u16) id);
-        if (obj == NULL)
-        {
-          goto fail_480;
-        }
-        if ((*((u32 *) (data_02160200 + 0x160))) & 4)
+      obj = func_02047820((u16) id);
+      if (obj == NULL)
+      {
+        goto fail_480;
+      }
+      if ((*((u32 *) (data_02160200 + 0x160))) & 4)
       {
         *((u16 *) (obj + 0x92)) = func_020ddc8c(obj, context + 0x1c);
         *((s32 *) (obj + 0)) = *((s32 *) (context + 0x1c));
         *((s32 *) (obj + 8)) = *((s32 *) (context + 0x24));
         return one;
       }
-        *((VecFe83 *) (obj + 0x24)) = *((VecFe83 *) (context + 0x1c));
-        *((s32 *) (obj + 0x78)) = mode;
-        *((u32 *) (obj + 0xac)) = (((*((u32 *) (obj + 0xac))) | 0x1000) & (~1U)) | 0x1000000;
-        *((u32 *) (context + 0x38)) |= 0x1000;
+      *((VecFe83 *) (obj + 0x24)) = *((VecFe83 *) (context + 0x1c));
+      *((s32 *) (obj + 0x78)) = mode;
+      *((u32 *) (obj + 0xac)) = (((*((u32 *) (obj + 0xac))) | 0x1000) & (~1U)) | 0x1000000;
+      *((u32 *) (context + 0x38)) |= 0x1000;
       *((u16 *) (context + 0x3c)) = id;
       func_0210cef8();
     }
-          return one;
-      fail_480:
-      return zero;
+    return one;
+    fail_480:
+    return zero;
 
-    }
-    if (func_0210cc54(data_02155488))
+  }
+  if (func_0210cc54(data_02155488))
   {
     s32 id;
     s32 mode;
@@ -315,9 +315,9 @@ s32 func_020fe83c(void)
       obj = func_02047820((u16) id);
       if (obj != NULL)
       {
-                  *((VecFe83 *) (obj + 0x24)) = *((VecFe83 *) (context + 0x1c));
-          *((u32 *) (obj + 0xac)) |= 0x300004;
-          *((u32 *) (context + 0x38)) |= 8;
+        *((VecFe83 *) (obj + 0x24)) = *((VecFe83 *) (context + 0x1c));
+        *((u32 *) (obj + 0xac)) |= 0x300004;
+        *((u32 *) (context + 0x38)) |= 8;
         *((u16 *) (context + 0x3c)) = id;
         if (mode == one)
         {

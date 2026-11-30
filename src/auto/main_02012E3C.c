@@ -221,6 +221,7 @@ hexadecimal:
             {
             s8 *buffer = digits;
             u32 *output = out;
+            s32 left;
             if (prefixes > 0 && prefix[0] == '0') {
                 buffer[count++] = '0';
                 prefixes = 0;
@@ -230,7 +231,7 @@ hexadecimal:
                 precision = width-count-prefixes;
             if (precision > 0) width -= precision;
             width -= prefixes + count;
-            s32 left = flags & 8;
+            left = flags & 8;
             if (!left) func_02012d90(out, ' ', width);
             while (prefixes > 0) func_02012d64(output, prefix[--prefixes]);
             func_02012d90(out, '0', precision);
@@ -246,7 +247,6 @@ next:
     else if (size != 0) *((s8 *)out[2] + size - 1) = 0;
     return (s8 *)out[1] - (s8 *)out[2];
 }
-#pragma pop
 s32 func_02013618(void) {
     return func_0201f800(data_02145c2c);
 }

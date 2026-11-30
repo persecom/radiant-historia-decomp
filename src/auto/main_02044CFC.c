@@ -94,10 +94,7 @@ void func_02044cfc(void)
 
     if (r6 != NULL) {
         do {
-#pragma push
-#pragma opt_propagation off
             u8 ** volatile head = (u8 **)((u8 *)data_02160204 + 0x6c);
-#pragma pop
             flag = zero;
             for (node = *head; node != NULL; node = *(u8 **)(node + 0xc)) {
                 if (*(u16 *)(r6 + 0x90) == *(u16 *)(node + 4)) {

@@ -357,8 +357,6 @@ void func_0210afcc(void *arg) {
     u8 *arg0 = arg;
     Unk_0210afcc *s = (Unk_0210afcc *)(arg0 + 0x100);
     s32 i;
-    void (*fp)(void) = func_0210af80;
-    u16 v = 0x3e7;
     s->flags.bit3 = 0;
     s->flags.bit1 = 0;
     s->flags.bit2 = s->flags.bit1;
@@ -371,10 +369,10 @@ void func_0210afcc(void *arg) {
     *(u8 *)(arg0 + 0x135) = 0x1f;
     *(u32 *)(arg0 + 0x138) = 0;
     *(volatile u16 *)((u8 *)s + 0xa4) &= ~0x100;
-    *(void **)(arg0 + 0x1a8) = fp;
-    s->unkA2 = v;
+    *(void **)(arg0 + 0x1a8) = func_0210af80;
+    s->unkA2 = 0x3e7;
     for (i = 0; i < 0x10; i++) {
-        *(u16 *)(arg0 + 0x180 + i * 2) = v;
+        *(u16 *)(arg0 + 0x180 + i * 2) = 0x3e7;
     }
 }
 #pragma pop
@@ -428,8 +426,7 @@ s32 func_0210b130(u8 *arg0, s32 arg1) {
     return ret;
 }
 
-#pragma push
-#pragma opt_lifetimes off
+#pragma opt_schedule off
 void func_0210b198(u8 *arg0,u16 arg1,u32 arg2,s32 arg3,s32 arg4) {
 u32 *p;
 p=*(u32 **)(arg0+0xfc);
@@ -454,7 +451,6 @@ s->flags.bit7=(u16)arg4;
 *p=arg2;
 }}
 }
-#pragma pop
 extern void func_0211cd24(u8 *, u8 *);
 extern void func_02120bb0(void *);
 u8 *func_0210b27c(u8 *arg0, s32 arg1) {

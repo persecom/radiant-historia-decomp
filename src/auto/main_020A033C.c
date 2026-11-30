@@ -24,6 +24,7 @@ extern const char data_021489f8[28];
 extern const u8 data_02148a14[4];
 #pragma optimization_level 0
 
+#pragma optimization_level 0
 #pragma optimization_level 4
 void func_020a033c(s32 id)
 {
@@ -326,7 +327,6 @@ finish_file:
     } while (node != NULL);
     }
 }
-#pragma optimization_level 0
 
 #pragma optimization_level 4
 void func_020a0da8(void) {

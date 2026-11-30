@@ -13,21 +13,21 @@ extern u32 data_0216263c[3];
 extern u32 data_0216244c[43];
 extern u64 data_02162658[3];
 extern void func_0206e8f0(u32, void *, u32);
-#pragma optimization_level 3
+#pragma push
+#pragma optimization_level 2
 void func_02079374(void) {
+    const s32 *m = data_02170248;
+    const s32 *p = data_02170204;
     Vec3_B793 pos = *(Vec3_B793 *)data_0216244c;
     s32 x, y, z, sx, sy, w;
     s64 inv;
     s32 screenX, screenY;
-    const s32 *m = data_02170248;
-    const s32 *p;
     u32 *rng;
     u32 seed;
     u16 r;
     x = m[9] + (s32)(((s64)pos.x * m[0] + (s64)pos.y * m[3] + (s64)pos.z * m[6]) >> 12);
     y = m[10] + (s32)(((s64)pos.x * m[1] + (s64)pos.y * m[4] + (s64)pos.z * m[7]) >> 12);
     z = m[11] + (s32)(((s64)pos.x * m[2] + (s64)pos.y * m[5] + (s64)pos.z * m[8]) >> 12);
-    p = data_02170204;
     w = p[15] + (s32)(((s64)x * p[3] + (s64)y * p[7] + (s64)z * p[11]) >> 12);
     func_02002028(w);
     sx = p[12] + (s32)(((s64)x * p[0] + (s64)y * p[4] + (s64)z * p[8]) >> 12);
@@ -69,7 +69,7 @@ void func_02079374(void) {
         func_0206e8f0(129, &v, 2);
     }
 }
-#pragma optimization_level 4
+#pragma pop
 void func_0207963c(void) {
     u32 x = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
     u16 r;

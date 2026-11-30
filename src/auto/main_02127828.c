@@ -82,6 +82,7 @@ extern void func_021278c0(void *, void *);
 #pragma push
 #pragma optimization_level 4
 
+#pragma push
 #pragma optimization_level 2
 void func_02127828(void *arg0, void *arg1, s32 arg2, s32 arg3)
 {
@@ -105,3 +106,4 @@ void func_02127828(void *arg0, void *arg1, s32 arg2, s32 arg3)
   *(((u8 *) arg0) + 1) = 1;
   func_02128880(arg0);
 }
+#pragma pop

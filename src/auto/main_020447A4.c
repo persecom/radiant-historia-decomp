@@ -117,10 +117,9 @@ void func_0204487c(u8 *obj) {
  } else if(*(s8 *)(data_02160204+0xe0)==1) {
  *(u16 *)(data_02160204+0x6a)=*(u16 *)(*(u8 **)(obj+0xb0)+8);
  if((*(u8 **)(obj+0xb0))[13]!=0) {
- u32 v=0;
  s32 n=0;
  if((*(u8 **)(obj+0xb0))[13]) {
- v=random_4487c((*(u8 **)(obj+0xb0))[13]*2);
+ u32 v=random_4487c((*(u8 **)(obj+0xb0))[13]*2);
  n=(s32)(u16)v-(*(u8 **)(obj+0xb0))[13];
  }
  *(u16 *)(data_02160204+0x6a)=*(u16 *)(*(u8 **)(obj+0xb0)+8)+abs_4487c(n);
@@ -150,7 +149,8 @@ void func_0204487c(u8 *obj) {
  }
  data_02160204[0x85]=5;
 }
-#pragma pop
+#pragma push
+#pragma opt_schedule off
 void func_02044a98(s32 arg0)
 {
   u8 *base = data_021600a8[1];
@@ -158,6 +158,7 @@ void func_02044a98(s32 arg0)
   local[0] = data_0213f2d0;
   func_02044aec(&local[arg0], *(u16 *)(base + 0xb4));
 }
+#pragma pop
 void *func_02044aec(void *arg0, u16 arg1) {
     u8 *p1;
     void *result;

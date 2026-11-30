@@ -120,18 +120,19 @@ extern u32 data_02145914[];
 s32 func_0212f3fc(u8 *arg0, s32 arg1) {
     s32 rem;
     s32 result;
-    if (*(s32 *)(arg0 + 0xc) < arg1) {
+    S_0212f3fc *s = (S_0212f3fc *)arg0;
+    if (s->fc < arg1) {
         func_0212f178(arg0);
     }
-    if (arg1 > *(s32 *)(arg0 + 0xc)) {
-        *(s32 *)(arg0 + 0x10) += *(s32 *)(arg0 + 0xc);
-        *(s32 *)(arg0 + 0xc) = 0;
+    if (arg1 > s->fc) {
+        s->f10 += s->fc;
+        s->fc = 0;
         return 0;
     }
-    rem = *(s32 *)(arg0 + 0xc) - arg1;
-    result = data_02145914[arg1] & (*(s32 *)(arg0 + 8) >> rem);
-    *(s32 *)(arg0 + 0xc) = rem;
-    *(s32 *)(arg0 + 0x10) += arg1;
+    rem = s->fc - arg1;
+    result = data_02145914[arg1] & (s->f8 >> rem);
+    s->fc = rem;
+    s->f10 += arg1;
     return result;
 }
 #pragma pop

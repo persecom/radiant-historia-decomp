@@ -52,7 +52,9 @@ extern void func_020d9da8(s32);
 extern void func_020d9ea8(s32,s32);
 extern void func_020d5fd0(void *);
 extern void func_020d4eb8(void *);
-#pragma opt_propagation on
+#pragma push
+#pragma opt_loop_invariants off
+#pragma opt_schedule off
 void func_020617c8(u8 *obj) {
  u8 *data;
  u8 *selected;
@@ -84,7 +86,6 @@ void func_020617c8(u8 *obj) {
    data=*(u8 **)node;
    child=func_020d56d8(obj,data,0,1);
    if(child) {
-
     *(u16 *)(child+0x90)=i+0x276+(*(u16 *)(obj+0x90)-0x65)*10;
     *(u32 *)child=*(u32 *)data;
     *(u32 *)(child+4)=*(u32 *)(data+4);
@@ -113,4 +114,4 @@ void func_020617c8(u8 *obj) {
  }
  if(flags&2) func_020d4eb8(obj);
 }
-#pragma opt_propagation off
+#pragma pop

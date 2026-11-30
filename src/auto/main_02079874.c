@@ -47,11 +47,13 @@ if(hit) return 1;
 return 0;
 }
 
+#pragma push
+#pragma opt_lifetimes off
 void func_02079874(void) {
 u32 active;
 int direction, mode;
-u8 *base,*a,*node,*b,*p;
 int near, far;
+u8 *base,*a,*node,*b,*p;
 if(data_02160204[0x7e]) return;
 direction=0;active=0;mode=0;
 node=*(u8 **)(data_02160a80[0]+0x3c);
@@ -295,6 +297,6 @@ else if(active&16) {if(func_02079720(b)==0) func_020477dc(a,3,1);else if(func_02
 else if(active&4) {if(func_02079720(b)==2) func_020477dc(a,3,1);else if(func_02079720(b)==0) func_020477dc(a,4,1);}
 } else func_020477dc(a,6,1);
 }
-
+#pragma pop
 void func_0207a6b4(void) {
 }

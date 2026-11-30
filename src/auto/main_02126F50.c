@@ -152,16 +152,18 @@ void func_021273f0(void *arg0) {
 }
 
 #pragma push
-#pragma optimization_level 4
+#pragma opt_propagation off
 BOOL func_02127404(void *arg0, void *arg1, void *arg2, s32 arg3) {
     void *p;
+    s32 v;
     if (*(s32 *)((u8 *)arg1 + 8) != 0) {
         p = func_02127dec(arg2, arg3 - 0xc);
     } else {
         p = func_02127a9c(*(void **)arg1, arg2, arg3 - 0xc);
     }
     *(void **)((u8 *)arg0 + 4) = p;
-    if (p == NULL) {
+    v = (s32)p;
+    if (v == 0) {
         func_02126c20(data_0215665c);
         return FALSE;
     }

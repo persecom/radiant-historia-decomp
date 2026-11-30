@@ -283,9 +283,9 @@ void func_02068380(u8 *arg0)
 
     {
         u16 phase = e->phase;
+        u16 i;
 
         if (phase == 1) {
-            u16 i;
             for (i = 10; i < 16; i++) {
                 p = (Particle *)func_02067698(arg0, i);
 
@@ -306,7 +306,6 @@ void func_02068380(u8 *arg0)
             e->velocity = -0x400;
             e->phase++;
         } else if (phase == 2) {
-            u16 i;
             for (i = 10; i < 16; i++) {
                 p = (Particle *)func_02067698(arg0, i);
 
@@ -321,14 +320,13 @@ void func_02068380(u8 *arg0)
 
             e->velocity -= 0x400;
         } else if (phase == 3) {
-            register u16 j asm("r9");
-            for (j = 10; j < 16; j++) {
+            for (i = 10; i < 16; i++) {
                 s32 index;
                 s32 sx, sy;
 
-                p = (Particle *)func_02067698(arg0, j);
+                p = (Particle *)func_02067698(arg0, i);
 
-                index = ((((j - 10) * 0x2aa8) % 0x10000) >> 4) * 2;
+                index = ((((i - 10) * 0x2aa8) % 0x10000) >> 4) * 2;
 
                 p->y += e->velocity;
                 p->x += ((p->fxScaleX / 3) >> 12) * ((s16 *)data_0213a394)[index];

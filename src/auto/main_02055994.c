@@ -62,7 +62,7 @@ void *func_02055dd8(u16);
 
 void func_02055994(void)
 {
-  struct { u8 *p; int zero; int one; } s;
+  u8 *p = data_021600c0;
   u8 i;
   u8 *new_var;
   u16 *new_var3;
@@ -70,30 +70,27 @@ void func_02055994(void)
   u8 k;
   u8 *n;
   int new_var2;
-  s.p = data_021600c0;
-  s.zero = 0;
-  s.one = 1;
-  if (!s.p[0])
+  if (!p[0])
   {
     return;
   }
-  switch (s.p[1])
+  switch (p[1])
   {
     case 0:
       for (i = 0; i < 2; i++)
     {
       n = func_02055dd8(i);
-      *((s16 *) (n + 10)) = s.zero;
-      n[2] = s.one;
+      *((s16 *) (n + 10)) = 0;
+      n[2] = 1;
     }
 
       n = func_02055dd8(2);
       *((s16 *) (n + 16)) = 4;
-      new_var = s.p + 2;
+      new_var = p + 2;
       new_var3 = (u16 *) new_var;
       *((s16 *) (n + 12)) = 125;
-      *new_var3 = s.zero;
-      s.p[1] = s.one;
+      *new_var3 = 0;
+      p[1] = 1;
       break;
 
     case 1:
@@ -106,10 +103,10 @@ void func_02055994(void)
       if ((*((u16 *) new_var)) >= 18)
     {
       n = func_02055dd8(2);
-      n[2] = s.one;
-      new_var2 = s.zero;
-      *((u16 *) (s.p + 2)) = new_var2;
-      s.p[1] = 2;
+      n[2] = 1;
+      new_var2 = 0;
+      *((u16 *) (p + 2)) = new_var2;
+      p[1] = 2;
     }
       break;
 
@@ -119,24 +116,24 @@ void func_02055994(void)
       *((s16 *) (n + 12)) -= 2;
       if ((*((s16 *) (n + 16))) >= 84)
     {
-      s.p[1] = 3;
-      *new_var3 = s.zero;
+      p[1] = 3;
+      *new_var3 = 0;
     }
       break;
 
     case 3:
       if ((*new_var3) > 6)
     {
-      s.p[1] = 4;
+      p[1] = 4;
     }
       break;
 
     case 4:
       n = func_02055dd8(3);
-      n[2] = s.one;
+      n[2] = 1;
       *((s16 *) (n + 6)) = 14;
       *((s32 *) (n + 24)) = 0xe000;
-      s.p[1] = 5;
+      p[1] = 5;
       break;
 
     case 5:
@@ -145,40 +142,40 @@ void func_02055994(void)
       *((s32 *) (n + 24)) -= 0x1000;
       if (!(*((s32 *) (n + 24))))
     {
-      s.p[1] = 6;
-      *((u16 *) (s.p + 2)) = s.zero;
+      p[1] = 6;
+      *((u16 *) (p + 2)) = 0;
     }
       break;
 
     case 6:
-      if ((*((u16 *) (s.p + 2))) >= 64)
+      if ((*((u16 *) (p + 2))) >= 64)
     {
-      s.p[1] = 7;
+      p[1] = 7;
     }
       break;
 
     case 7:
-      j = s.zero;
+      j = 0;
       for (k = 0; k < 4; k++)
+    {
+      n = func_02055dd8(k);
+      if (n[2])
       {
-        n = func_02055dd8(k);
-        if (n[2])
+        j = 1;
+        if ((*((s16 *) (n + 18))) >= 2)
         {
-          j = s.one;
-          if ((*((s16 *) (n + 18))) >= 2)
-          {
-            *((s16 *) (n + 18)) -= 2;
-          }
-          else
-          {
-            n[2] = s.zero;
-          }
+          *((s16 *) (n + 18)) -= 2;
+        }
+        else
+        {
+          n[2] = 0;
         }
       }
+    }
 
       if (!j)
     {
-      s.p[1] = 8;
+      p[1] = 8;
     }
       break;
 
@@ -188,7 +185,7 @@ void func_02055994(void)
 
   }
 
-  ++(*((u16 *) (s.p + 2)));
+  ++(*((u16 *) (p + 2)));
 }
 #pragma pop
 void func_02055bac(void) {

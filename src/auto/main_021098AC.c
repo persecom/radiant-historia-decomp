@@ -27,6 +27,8 @@ extern void func_02109ea8(void *);
 extern void *data_02155c3c;
 extern u32 data_02162564[];
 extern u32 func_0210a498(u32 *);
+#pragma push
+#pragma opt_peephole off
 void func_021098ac(s16 *arg0) {
     s32 tx = arg0[5], ty = arg0[6], tz = arg0[7];
     s32 y = arg0[2] << 12;
@@ -66,3 +68,4 @@ void func_021098ac(s16 *arg0) {
     *(volatile u32 *)0x4000504 = 0;
     *(volatile u32 *)0x4000448 = 1;
 }
+#pragma pop

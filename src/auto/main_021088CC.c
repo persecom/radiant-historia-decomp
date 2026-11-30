@@ -549,7 +549,7 @@ void func_0210968c(u32 arg0, s32 arg1, u32 arg2) {
     Unk02162510 *p = (Unk02162510 *)&data_02162504[3];
     if(p->unk_00==0) {
      *(void (**)(void))p=func_02109600;
-     *(volatile u32 *)((u8 *)p+4)=0x15f90;
+     *(u32 *)((u8 *)p+4)=0x15f90;
      func_0210d9e4((u8 *)&data_02162510);
     }
    } else {

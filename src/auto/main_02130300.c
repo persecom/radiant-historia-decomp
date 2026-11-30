@@ -25,7 +25,7 @@ extern s32 data_0215a07c[];
 extern s32 func_0212f3fc(void *, s32);
 #pragma push
 #pragma opt_common_subs off
-void func_02130300(void *__restrict bs, u8 *__restrict hdr, s32 (*__restrict bit_alloc)[32], s32 (*__restrict scalefactor)[3][32], s32 gr, s16 (*__restrict samples)[3][32], s32 *__restrict sf_table) {
+void func_02130300(void *bs, u8 *hdr, s32 bit_alloc[][32], s32 scalefactor[][3][32], s32 gr, s16 samples[][3][32], s32 *sf_table) {
     s32 sblimit = *(s32 *)(hdr + 0x10);
     s32 nch = *(s32 *)(hdr + 0x4);
     s32 jsbound = *(s32 *)(hdr + 0x14);

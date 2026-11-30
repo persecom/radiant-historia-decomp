@@ -34,6 +34,8 @@ extern u8 *data_02160090;
 #pragma push
 #pragma opt_propagation off
 
+#pragma push
+#pragma opt_propagation off
 void func_020da1c0(void) {
     u8 *node;
     u8 *next;

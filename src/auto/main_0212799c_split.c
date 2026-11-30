@@ -182,8 +182,7 @@ extern void func_02128578(void *, s32);
 extern f32 func_0201f884(s32);
 extern f32 func_020201f4(f32, f32);
 extern s32 func_0201ff0c(f32);
-#pragma push
-#pragma opt_lifetimes off
+#pragma opt_tail_merge off
 void *func_02127ad0(void *arg0, void *arg1, s32 arg2) {
     u8 *obj;
     s32 i;
@@ -287,7 +286,6 @@ void *func_02127ad0(void *arg0, void *arg1, s32 arg2) {
     func_0212a9e8();
     return obj;
 }
-#pragma pop
 extern void *func_02127e18(void *, s32);
 extern void *func_02127ad0(void *, void *, s32);
 extern void (*data_02173428[])(void *);

@@ -143,6 +143,8 @@ extern void func_02008f24(void *, void *);
 extern void func_02001508(void *, void *, void *);
 extern void func_02001160(void *, void *, s32, s32, s32);
 extern void func_020055b0(void *);
+#pragma push
+#pragma optimization_level 4
 void func_020ed4c4(void *arg0, void *arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5) {
     typedef struct {
         s32 x, y, z;
@@ -180,24 +182,24 @@ void func_020ed4c4(void *arg0, void *arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg
         Cell_020ed4c4 *cell;
         void *bank;
     } Anim_020ed4c4;
-    extern s32 func_02117be0(void *, s32);
     extern void *func_021176b0(void *, u32);
-    extern void func_02118eec(void *, s32);
+    extern s32 func_02117be0(void *, s32);
     extern void func_02118e94(void *, s16, s16);
+    extern void func_02118eec(void *, s32);
     register s32 role10;
     register u8 *link;
     register u8 *sprite;
     u8 *actor = (u8 *)arg0;
     s32 *center = (s32 *)arg1;
-    s32 screenY;
-     volatile s32 visible;
- s32 outside;
+    s32 advance;
+    int screenY;
+    s32 visible;
+    s32 outside;
     Vec3_020ed4c4 pos;
     s32 mtx2[12];
     s32 mtx1[12];
-    Vec3_020ed4c4 cam;
     s32 x, z;
-    s32 advance;
+    s32 cam[3];
 
     link = *(u8 **)(actor + 0x108);
     sprite = *(u8 **)link;
@@ -205,11 +207,11 @@ void func_020ed4c4(void *arg0, void *arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg
     func_02001134(data_02170248, mtx1);
     {
         u8 *camera = data_02155984;
-        s32 positionX = *(volatile s32 *)(actor + 0x0);
-        cam.x = *(s32 *)(camera + 0x48);
+        register s32 positionX = *(volatile s32 *)(actor + 0x0);
+        cam[0] = *(s32 *)(camera + 0x48);
+        cam[1] = *(s32 *)(camera + 0x4c);
         x = positionX / 0x10000;
-        cam.y = *(s32 *)(camera + 0x4c);
-        cam.z = *(s32 *)(camera + 0x50);
+        cam[2] = *(s32 *)(camera + 0x50);
         advance = 1;
         z = *(volatile s32 *)(actor + 0x8) / 0x10000;
         *(volatile u32 *)0x04000500 = advance;
@@ -230,8 +232,8 @@ void func_020ed4c4(void *arg0, void *arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg
         const s32 *p = data_02170204;
         register s32 vx, vy, vz;
         s32 sx;
-        volatile s32 py;
         s64 inv;
+        volatile s32 py;
 
         vx = (s32)(((s64)pos.y * data_02170248[3] + (s64)pos.x * data_02170248[0] + (s64)pos.z * data_02170248[6]) >> 12) + data_02170248[9];
         vy = (s32)(((s64)pos.y * data_02170248[4] + (s64)pos.x * data_02170248[1] + (s64)pos.z * data_02170248[7]) >> 12) + data_02170248[10];
@@ -241,7 +243,7 @@ void func_020ed4c4(void *arg0, void *arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg
         py = (s32)(((s64)vy * data_02170204[5] + (s64)vx * data_02170204[1] + (s64)vz * data_02170204[9]) >> 12) + data_02170204[13];
         inv = func_02001fd0();
         {
-            u32 lo = (u32)inv;
+            u32 lo = inv;
             u32 hi = (u32)((u64)inv >> 32);
             u64 prod = (u64)lo * (u32)py;
             u32 upper;
@@ -253,15 +255,15 @@ void func_020ed4c4(void *arg0, void *arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg
         screenY = 0xc0 - screenY;
         *(s32 *)(actor + 0x100) = screenY;
         {
-            u32 lo = (u32)inv;
-            u32 hi = (u32)((u64)inv >> 32);
+            u32 lo = inv;
+            unsigned long hi = (u32)((u64)inv >> 32);
             u64 prod = (u64)lo * (u32)role10;
             u32 upper;
             upper = (u32)(prod >> 32) + lo * (u32)(role10 >> 31) + hi * (u32)role10;
             sx = (s32)(upper + ((u32)prod >> 31));
         }
         sx = (sx + 0x1000) >> 1;
-        sx = (s32)(((u32)sx << 8) + 0x800) >> 12;
+        sx = (s32)((sx << 8) + 0x800) >> 12;
         outside = 0;
         *(s32 *)(actor + 0xfc) = sx;
         if (sx < -0x30 || sx > 0x130 || screenY < -0x10 || screenY > 0xf0) {
@@ -287,7 +289,7 @@ void func_020ed4c4(void *arg0, void *arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg
             case 4: {
                 u8 flags = sprite[0x70];
                 dir = 2;
-                if (angle > 0x7fff) {
+                if (0x7fff < angle) {
                     flags &= (u8)~2;
                 } else {
                     flags |= 2;
@@ -296,7 +298,7 @@ void func_020ed4c4(void *arg0, void *arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg
                 break;
             }
             case 14: {
-                u32 idx = ((u32)(angle + 0xe00c) << 16) >> 30;
+                register u32 idx = ((u32)(angle + 0xe00c) << 16) >> 30;
                 u32 flags = (u8)((const u32 (*)[2])data_02144a64)[idx][0];
                 dir = data_02144a60[idx * 8];
                 sprite[0x70] = (sprite[0x70] & ~2u) | ((flags & 1) << 1);
@@ -324,16 +326,16 @@ void func_020ed4c4(void *arg0, void *arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg
         } else {
             *(u32 *)(data_02151c88 + 0x24) &= ~1u;
         }
-        if (arg2 == 0) {
+        if (!arg2) {
             s32 factor = func_02001fb0(0x1000, 0x165);
             s32 focal = (s32)(((s64)(s32)((u32)factor << 7) * 0xff0 + 0x800) >> 12);
             s32 inverse = func_02001fc0(focal);
             s32 depth, q, scale;
 
             func_02008f24(data_02170248, mtx2);
-            ((volatile s32 *)mtx1)[9] = pos.x - (s32)((u32)cam.x << 2);
-            ((volatile s32 *)mtx1)[10] = pos.y - (s32)((u32)cam.y << 2);
-            ((volatile s32 *)mtx1)[11] = pos.z - (s32)((u32)cam.z << 2);
+            ((volatile s32 *)mtx1)[9] = pos.x - (s32)((u32)cam[0] << 2);
+            ((volatile s32 *)mtx1)[10] = pos.y - (s32)(cam[1] << 2);
+            ((volatile s32 *)mtx1)[11] = pos.z - (s32)((u32)cam[2] << 2);
             func_02001508(mtx1, mtx2, mtx2);
             depth = (s32)(((s64)data_02170248[8] * ((volatile s32 *)mtx1)[11] + 0x800) >> 12)
                 + ((s32)(((s64)data_02170248[2] * ((volatile s32 *)mtx1)[9] + 0x800) >> 12)
@@ -348,7 +350,7 @@ void func_020ed4c4(void *arg0, void *arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg
             u32 count = cell->count;
             u16 i = 0;
             u8 *state;
-            *(volatile u32 *)0x040004a8 = *(u32 *)(*(u8 **)(*(u8 **)(sprite + 0x58) + 0x10) + 0x2c);
+            *(volatile u32 *)0x040004a8 = *(u32 *)(*(u8 **)(*(u8 **)(sprite + (u32)0x58) + 0x10) + 0x2c);
             state = data_02151c88;
             if (count != 0) {
                 volatile u32 *translate = (volatile u32 *)0x04000470;
@@ -363,7 +365,7 @@ void func_020ed4c4(void *arg0, void *arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg
                     Attr_020ed4c4 *ent = &cell->items[i];
                     s32 ox;
                     u32 shape, attr, shift;
-                    s32 tile;
+                    long tile;
                     s32 height, width;
                     s32 u0, u1, v0, v1;
                     s32 widthFixed, scaleY;
@@ -386,7 +388,7 @@ void func_020ed4c4(void *arg0, void *arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg
                         role10 |= signMask;
                     }
                     flip = *(u32 *)(data_02151c88 + 0x24);
-                    if (flip != 0) {
+                    if (flip) {
                         attr = *(volatile u32 *)(state + 0x38);
                         shape = attr & 0xc000c000u;
                         ox = (attr << 7) >> 23;
@@ -395,7 +397,7 @@ void func_020ed4c4(void *arg0, void *arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg
                         }
                         ox = (s16)-(ox + data_02144d84[(shape & 0xc000) >> 14][shape >> 30]);
                         attr = *(volatile u32 *)(state + 0x38);
-                        *(volatile u32 *)(state + 0x38) = (attr & ~0x10000000u) | ((((flip & 1) != 0) ^ ((attr >> 28) & 1)) << 28);
+                        *(volatile u32 *)(state + 0x38) = (attr & ~0x10000000u) | ((((flip & 1) != 0) ^ (((unsigned short)attr >> 28) & 1)) << 28);
                     } else {
                         ox = (*(volatile u32 *)(state + 0x38) << 7) >> 23;
                         if (ox > 0xff) {
@@ -439,20 +441,20 @@ void func_020ed4c4(void *arg0, void *arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg
                     depth = (s32)((quadIndex - arg3) << 12);
                     scaleX = widthFixed + 0x120;
                     scaleY = -(height << 12) - 0x120;
-                    tv1 = ((u32)v1 << 8) >> 16;
+                    tv1 = (v1 << 8) >> 16;
                     tu0 = ((u32)u0 << 8) >> 16;
                     tu1 = ((u32)u1 << 8) >> 16;
                     tv0 = ((u32)v0 << 8) >> 16;
                     {
                         u32 priority = (*(volatile u32 *)(state + 0x3c) << 20) >> 30;
-                        u32 packed0 = tu0 | ((u32)tv1 << 16);
+                        unsigned packed0 = tu0 | ((u32)tv1 << 16);
                         u32 packed1 = tu1 | ((u32)tv1 << 16);
                         u32 packed2 = tu1 | ((u32)tv0 << 16);
                         u32 packed3 = tu0 | ((u32)tv0 << 16);
-                        *translate = depth + priority;
+                        *translate = depth + (unsigned short)priority;
                     *scale = scaleX;
                     *scale = scaleY;
-                    *scale = 0x1000;
+                    *scale = (unsigned short)0x1000;
                     *texcoord = packed0;
                     *vertex = 0x10000;
                     *texcoord = packed1;
@@ -460,8 +462,8 @@ void func_020ed4c4(void *arg0, void *arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg
                     *texcoord = packed2;
                     *vertex = 0x40;
                     *texcoord = packed3;
-                    *vertex = 0;
                     *restore = 1;
+                    *vertex = 0;
                     }
                     i++;
                 } while (i < count);
@@ -532,7 +534,7 @@ void func_020ed4c4(void *arg0, void *arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg
                 }
             }
         }
-        if (changed != 0 && update != 0 && anim->frame->duration != 0) {
+        if ((int)changed != 0 && update != 0 && anim->frame->duration != 0) {
             u8 *frame = anim->frame->data;
             s32 flags;
             anim->cell = (Cell_020ed4c4 *)func_021176b0(anim->bank, *(u16 *)frame);
@@ -544,4 +546,4 @@ void func_020ed4c4(void *arg0, void *arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg
         }
     }
 }
-
+#pragma pop

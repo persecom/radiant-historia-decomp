@@ -16,11 +16,14 @@ extern void func_0201e2b8(u64, s32);
 
 #pragma opt_propagation off
 
+#pragma push
 #pragma opt_propagation off
+#pragma optimization_level 4
+#pragma opt_loop_invariants off
 double func_02019c4c(double x) {
     s32 hx = ((s32 *)&x)[1];
     s32 ix = hx & 0x7fffffff;
-    double df, z, p, q, r, w, s, c;
+    double z, s, df, c, p, q, r, w;
 
     if (ix >= 0x3ff00000) {
         if (((ix - 0x3ff00000) | ((u32 *)&x)[0]) == 0) {
@@ -58,3 +61,4 @@ double func_02019c4c(double x) {
     w = r * s + c;
     return 2.0 * (df + w);
 }
+#pragma pop

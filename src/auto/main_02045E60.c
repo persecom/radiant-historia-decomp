@@ -50,19 +50,20 @@ extern void func_021099f8(void *);
 extern void func_020469ac(void);
 extern void func_0204690c(u32, s32);
 extern void func_020a2534(void);
+#pragma optimization_level 3
 void func_02045e60(void)
 {
-  u8 *mode;
   s32 zero;
+  u8 *mode;
   s32 *pos;
-  u8 *system;
+  register u8 *system asm("r5");
   s32 *new_var;
-  u8 *state = data_021600ac;
-  u8 *obj;
+  register u8 *state asm("r7") = data_021600ac;
   pos = *((s32 **) (state + 0x68));
   system = func_020becfc();
   mode = func_02044f70();
   zero = 0;
+  u8 *obj;
   if (data_02160204[0x7e])
   {
     goto done;
@@ -83,31 +84,31 @@ void func_02045e60(void)
       break;
     case 4:
       if (data_02162908[2] == 0)
-      {
-        *((s32 *) (state + 0x10)) = zero;
-      }
+    {
+      *((s32 *) (state + 0x10)) = zero;
+    }
       break;
     case 7:
       *((u32 *) (data_021600b0 + 0xa0)) |= 1;
       break;
     case 12:
       if ((*((s32 *) (mode + 4))) == 2000)
+    {
+      func_020581b8();
+    }
+    else
+      if ((*((s32 *) (mode + 4))) == 2001)
+    {
+      if ((*((u32 *) (mode + 12))) & 2)
       {
-        func_020581b8();
+        func_02058a08();
       }
       else
-        if ((*((s32 *) (mode + 4))) == 2001)
+        if ((*((u32 *) (mode + 12))) & 4)
       {
-        if ((*((u32 *) (mode + 12))) & 2)
-        {
-          func_02058a08();
-        }
-        else
-          if ((*((u32 *) (mode + 12))) & 4)
-        {
-          func_02059128();
-        }
+        func_02059128();
       }
+    }
       break;
   }
   if (((((*((s32 *) (mode + 4))) == 2001) && (!((*((u32 *) (mode + 12))) & 2))) && (!((*((u32 *) (mode + 12))) & 4))) && (!((*((u32 *) (mode + 12))) & 8)))
@@ -232,7 +233,6 @@ void func_02045e60(void)
   done:
   func_020a18f8();
 }
-
 void func_02046238(void) {
     if (data_021600ac[0x334] == 1 || data_021600ac[0x335] != 0) {
         Unk14 buf = data_0213f2e4;

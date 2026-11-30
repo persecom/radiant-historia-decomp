@@ -281,6 +281,7 @@ void func_02001860(const s32 (*src)[4], s32 (*dst)[3]) {
     }
 }
 
+#pragma push
 #pragma scheduling off
 void func_02001894(const Mtx44 *a, const Mtx44 *b, Mtx44 *out) {
     Mtx44 tmp;
@@ -343,12 +344,11 @@ void func_02001894(const Mtx44 *a, const Mtx44 *b, Mtx44 *out) {
     dst->v[12] = (((((s64)x * b->v[0]) + ((s64)y * b->v[4])) + ((s64)z * b->v[8])) + ((s64)w * b->v[12])) >> 12;
     dst->v[15] = (((((s64)x * b->v[3]) + ((s64)y * b->v[7])) + ((s64)z * b->v[11])) + ((s64)w * b->v[15])) >> 12;
 
-    if (dst != &tmp) {
-        return;
+    if (dst == &tmp) {
+        *out = tmp;
     }
-    *out = tmp;
 }
-#pragma scheduling on
+#pragma pop
 s32 func_02001fb0(s32, s32);
 s64 func_02001fd0(void);
 s32 func_02001ff4(void);

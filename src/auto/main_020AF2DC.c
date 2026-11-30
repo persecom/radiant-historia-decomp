@@ -6,13 +6,14 @@ extern void func_020ae004(s16,s16,s16,s16,s16,s16,s16,s16,s16);
 extern void func_020ae0f0(u32,s16,s32,s16,s16,s16);
 extern void func_02076380(void *);
 
+extern void func_020adfe8(s32,s32);
 #pragma push
-#pragma optimization_level 3
+#pragma optimization_level 4
 void func_020af2dc(u8 *menu) {
 s16 y = 0;
-u8 * volatile other;
+volatile u32 stats;
 u8 *item = func_020b3908();
-other = func_020b3914();
+stats = (u32)func_020b3914();
 s32 x = *(s32 *)func_020ade60(3);
 int value, delta;
 int shift;
@@ -57,11 +58,11 @@ y+=13;
 func_020ae0f0(*(u16 *)(item+16),102,(s16)(x+72),y+50,8,10);
 value=*(u16 *)(item+18)+*(s16 *)(item+36);
 func_020ae0f0(value,102,(s16)(x+118),y+50,8,10);
-delta=*(u16 *)(other+18)+*(s16 *)(other+36)-value;
+delta=*(u16 *)((u8 *)stats+18)+*(s16 *)((u8 *)stats+36)-value;
 if(delta!=0) {
 if((abs_020af2dc(delta))>=100) shift=7;
-else if((abs_020af2dc(delta))<10) shift=-7;
-else shift=0;
+else if((abs_020af2dc(delta))>=10) shift=0;
+else shift=-7;
 left=shift+(s16)x;
 if(delta>0) {
 func_02076380(*(void **)(menu+0xbc));
@@ -79,11 +80,11 @@ y+=13;
 func_020ae0f0(*(u16 *)(item+20),102,(s16)((u16)x+72u),y+50,8,10);
 value=*(u16 *)(item+22)+*(s16 *)(item+38);
 func_020ae0f0(value,102,(s16)((u16)x+118u),y+50,8,10);
-delta=*(u16 *)(other+22)+*(s16 *)(other+38)-value;
+delta=*(u16 *)((u8 *)stats+22)+*(s16 *)((u8 *)stats+38)-value;
 if(delta!=0) {
 if((abs_020af2dc(delta))>=100) shift=7;
-else if((abs_020af2dc(delta))<10) shift=-7;
-else shift=0;
+else if((abs_020af2dc(delta))>=10) shift=0;
+else shift=-7;
 left=shift+(s16)x;
 if(delta>0) {
 func_02076380(*(void **)(menu+0xbc));
@@ -100,7 +101,7 @@ func_02076380(*(void **)(menu+0x6c));
 y+=13;
 value=*(u16 *)(item+24)+*(s16 *)(item+40);
 if(value<0) {func_020ae0f0(0,102,(s16)(x+76),y+50,8,10);} else {func_020ae0f0(value,102,(s16)((u16)x+76u),y+50,8,10);}
-delta=*(u16 *)(other+24)+*(s16 *)(other+40)-value;
+delta=*(u16 *)((u8 *)stats+24)+*(s16 *)((u8 *)stats+40)-value;
 if(delta!=0) {
 if((abs_020af2dc(delta))>=10) shift=0;else shift=-7;
 left=shift+(s16)x;
@@ -118,7 +119,7 @@ func_020ae0f0(abs_020af2dc(delta),102,(s16)(left+98),y+52,7,8);
 func_02076380(*(void **)(menu+0x6c));
 value=*(u16 *)(item+26)+*(s16 *)(item+44);
 if(value<0) {func_020ae0f0(0,103,(s16)(x+182),y+50,8,10);} else {func_020ae0f0(value,103,(s16)((u16)x+182u),y+50,8,10);}
-delta=*(u16 *)(other+26)+*(s16 *)(other+44)-value;
+delta=*(u16 *)((u8 *)stats+26)+*(s16 *)((u8 *)stats+44)-value;
 if(delta!=0) {
 if((abs_020af2dc(delta))>=10) shift=0;else shift=-7;
 left=shift+(s16)x;
@@ -137,7 +138,7 @@ func_02076380(*(void **)(menu+0x6c));
 y+=13;
 value=*(u16 *)(item+28)+*(s16 *)(item+42);
 if(value<0) {func_020ae0f0(0,103,(s16)((u32)x+76),y+50,8,10);} else {func_020ae0f0(value,103,(s16)(x+76),y+50,8,10);}
-delta=*(u16 *)(other+28)+*(s16 *)(other+42)-value;
+delta=*(u16 *)((u8 *)stats+28)+*(s16 *)((u8 *)stats+42)-value;
 if(delta!=0) {
 if((abs_020af2dc(delta))>=10) shift=0;else shift=-7;
 left=shift+(s16)x;
@@ -155,7 +156,7 @@ func_020ae0f0(abs_020af2dc(delta),102,(s16)(left+98),y+52,7,8);
 func_02076380(*(void **)(menu+0x6c));
 value=*(u16 *)(item+30)+*(s16 *)(item+46);
 if(value<0) {func_020ae0f0(0,103,(s16)((u32)x+182),y+50,8,10);} else {func_020ae0f0(value,103,(s16)(x+182),y+50,8,10);}
-delta=*(u16 *)(other+30)+*(s16 *)(other+46)-value;
+delta=*(u16 *)((u8 *)stats+30)+*(s16 *)((u8 *)stats+46)-value;
 if(delta!=0) {
 if((abs_020af2dc(delta))>=10) shift=0;else shift=-7;
 left=shift+(s16)x;
@@ -174,7 +175,7 @@ func_02076380(*(void **)(menu+0x6c));
 y+=13;
 value=*(u16 *)(item+32)+*(s16 *)(item+48);
 if(value<0) {func_020ae0f0(0,102,(s16)((u16)x+76u),y+50,8,10);} else {func_020ae0f0(value,102,(s16)((u32)x+76),y+50,8,10);}
-delta=*(u16 *)(other+32)+*(s16 *)(other+48)-value;
+delta=*(u16 *)((u8 *)stats+32)+*(s16 *)((u8 *)stats+48)-value;
 if(delta!=0) {
 if((abs_020af2dc(delta))>=10) shift=0;else shift=-7;
 left=shift+(s16)x;
@@ -192,7 +193,7 @@ func_020ae0f0(abs_020af2dc(delta),102,(s16)(left+98),y+52,7,8);
 func_02076380(*(void **)(menu+0x6c));
 value=*(u16 *)(item+34)+*(s16 *)(item+50);
 if(value<0) {func_020ae0f0(0,102,(s16)((u16)x+182u),y+50,8,10);} else {func_020ae0f0(value,102,(s16)((u32)x+182),y+50,8,10);}
-delta=*(u16 *)(other+34)+*(s16 *)(other+50)-value;
+delta=*(u16 *)((u8 *)stats+34)+*(s16 *)((u8 *)stats+50)-value;
 if(delta!=0) {
 if((abs_020af2dc(delta))>=10) shift=0;else shift=-7;
 left=shift+(s16)x;

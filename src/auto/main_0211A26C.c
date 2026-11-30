@@ -97,8 +97,11 @@ void func_0211a26c(s32 x, s32 y)
   {
     case 1:
       break;
+
     case 0:
+
     case 2:
+
     case 3:
     {
       u16 n = ((u16 *) data_0216f234)[1];
@@ -107,7 +110,9 @@ void func_0211a26c(s32 x, s32 y)
     }
       entry[2] = 1;
       break;
+
   }
+
 }
 #pragma push
 #pragma scheduling off
@@ -139,8 +144,11 @@ void func_0211a3ac(s32 sine, s32 cosine)
   {
     case 1:
       break;
+
     case 0:
+
     case 2:
+
     case 3:
     {
       u16 n = ((u16 *) data_0216f234)[1];
@@ -149,7 +157,9 @@ void func_0211a3ac(s32 sine, s32 cosine)
     }
       entry[2] = 1;
       break;
+
   }
+
 }
 #pragma pop
 void func_0211a4c0(void) {

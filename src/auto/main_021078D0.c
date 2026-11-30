@@ -83,6 +83,7 @@ extern void func_02107a24(s32, s32);
 extern void func_02107a64(s32);
 extern void func_02107a44(s32, s32);
 extern void func_02107a7c(s32);
+#pragma push
 #pragma opt_propagation off
 void func_02107938(void)
 {
@@ -94,9 +95,9 @@ void func_02107938(void)
   *((u32 *) (data_021610c0 + 0x0)) = 0;
   *((u32 *) ((*new_var) + 0x8)) = 0x100000;
   *((u32 *) ((*new_var) + 0x4)) = 0;
+  *((u32 *) ((*new_var) + 0xc)) = 0xc0000;
   {
-    u32 sp0[2] = {0, 0};
-    *((u32 *) ((*new_var) + 0xc)) = 0xc0000;
+    u32 sp8[2] = {0, 0};
     *((void **) (data_021610c0 + 0x28)) = (void *) func_02107a24;
     *((void **) (data_021610c0 + 0x2c)) = (void *) func_02107a64;
     *((u32 *) (data_02161108 + 0x0)) = 0;
@@ -108,7 +109,7 @@ void func_02107938(void)
     *((void **) (data_02161108 + 0x28)) = (void *) func_02107a44;
     *((void **) (data_02161108 + 0x2c)) = (void *) func_02107a7c;
     {
-      u32 sp8[2] = {0, 0};
+      u32 sp0[2] = {0, 0};
       *((u32 *) (data_02161108 + 0x14)) = 2;
       func_02119c80(s0);
       func_02119c80(data_02161198);
@@ -118,7 +119,7 @@ void func_02107938(void)
     }
   }
 }
-#pragma opt_propagation on
+#pragma pop
 void func_02107a24(s32 arg0, s32 arg1) {
     func_0211809c(data_02161088, arg0, arg1);
 }

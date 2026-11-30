@@ -192,12 +192,11 @@ s32 func_02018844(u8 *arg0, s32 arg1)
 #pragma opt_lifetimes off
 void func_020188b0(UnkNum_02018844 *arg0, s32 arg1) __attribute__((noreturn));
 #pragma push
-#pragma opt_lifetimes off
-#pragma opt_dead_code off
-#pragma opt_peephole off
-void func_020188b0(UnkNum_02018844 *arg0, s32 arg1) __attribute__((noreturn)) {
-    u8 *data = arg0->digits;
-    u8 *p = data + arg1 - 1;
+#pragma optimization_level 3
+void func_020188b0(UnkNum_02018844 *arg0, s32 arg1) {
+    u8 *data = (u8 *)arg0 + 5;
+    u8 *p = data + arg1;
+    p--;
     while (1) {
         u8 digit = *p;
         if (digit < 9) {
@@ -206,7 +205,7 @@ void func_020188b0(UnkNum_02018844 *arg0, s32 arg1) __attribute__((noreturn)) {
         }
         if (p == data) {
             *p = 1;
-            arg0->unk02++;
+            *(s16 *)((u8 *)arg0 + 2) = *(s16 *)((u8 *)arg0 + 2) + 1;
             return;
         }
         *p-- = 0;
@@ -261,7 +260,7 @@ void func_02018a04(UnkNum_02018844 *out, const UnkNum_02018844 *a, const UnkNum_
     u8 buf[64];
     u32 carry = 0;
     s32 k = a->unk04 + b->unk04 - 1;
-    s32 n, i, j, lim;
+    s32 n, i, j;
     const u8 *y, *x;
     u8 *p = buf + k + 1;
     u8 *end = p;
@@ -274,8 +273,7 @@ void func_02018a04(UnkNum_02018844 *out, const UnkNum_02018844 *a, const UnkNum_
             j = k - 1;
         }
         n = j + 1;
-        lim = *(const volatile u8 *)&a->unk04 - i;
-        if (n > lim) n = lim;
+        if (n > a->unk04 - i) n = a->unk04 - i;
         x = a->digits + i;
         y = b->digits + j;
         while (n > 0) {

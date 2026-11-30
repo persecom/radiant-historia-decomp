@@ -22,6 +22,8 @@ extern void func_021205ec(u32, void *, u32);
 #pragma push
 #pragma opt_lifetimes off
 
+#pragma push
+#pragma optimization_level 2
 void func_0211e3ec(u8 *__restrict ctx,u32 command,u8 *__restrict mat,u32 idx) {
 u32 stage,handled;
 u32 zero=0;

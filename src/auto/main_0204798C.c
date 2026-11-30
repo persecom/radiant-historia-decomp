@@ -22,7 +22,6 @@ extern void func_021168f8(u8 *, u8 *);
 #pragma optimization_level 3
 void func_0204798c(void)
 {
-    /* position update helper block */
     typedef struct Vec { s32 x, y, z; } Vec;
     extern u8 *data_02160204;
     extern u8 *data_02160a80;

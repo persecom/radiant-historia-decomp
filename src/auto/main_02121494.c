@@ -266,6 +266,8 @@ else {s32 *q=(s32 *)p+index; a=*q++; b=*q;}
 *out=(a*scale+((pos*(b-a))>>12))>>shift;
 }
 
+#pragma push
+#pragma optimization_level 2
 void func_02121a8c(s32 *out,s32 pos,u32 *desc,u8 *data) {
 u32 offset=((volatile u32 *)desc)[1];
 u32 flags=desc[0];
@@ -325,7 +327,7 @@ s32 x=q[0].x+q[1].x,y=q[0].y+q[1].y;
 out[0]=x>>1;out[1]=y>>1;
 }
 }
-
+#pragma pop
 void func_02121c60(s32 *out, s32 pos, u32 *desc, u8 *data) {
  u8 *p = data + desc[1];
  s32 index = pos >> 12;

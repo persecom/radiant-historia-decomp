@@ -63,15 +63,19 @@ extern void func_0207c328(void);
 extern void func_0207ace8(u8 *);
 extern s32 func_0207ab34(u8 *);
 
-#pragma opt_lifetimes off
+#pragma push
+#pragma optimization_level 3
 void func_02041a58(void) {
-u8 * const screen = data_021600a8[1];
-s32 one=1;
+u8 *screen;
+s32 one;
 u16 id;
 s32 done;
-u8 *player=*(u8 **)(screen+0x68),*obj;
+u8 *player,*obj;
 u16 kind;
 s32 zero=0;
+screen=data_021600a8[1];
+one=1;
+player=*(u8 **)(screen+0x68);
 done=zero;
 if(!func_02044dd0()) return;
 id=*(u16 *)(*(u8 **)(player+0xb0)+4);
@@ -188,7 +192,7 @@ data_021600a8[1][0x879]=0;
 end:
 if(!done) func_020416d4(obj);
 }
-#pragma opt_lifetimes on
+#pragma pop
 s32 func_02042118(void) {
     u8 *obj;
     u8 *p = data_021600a8[1];

@@ -382,6 +382,7 @@ extern void func_02009008(const void *, void *, u32);
 #pragma push
 #pragma optimization_level 2
 #pragma opt_propagation off
+#pragma peephole off
 u32 func_020108d8(u32 arg0, void *arg1, u32 arg2, u32 arg3) {
 u32 ret=arg3,cached_page=data_02145c1c;
 u32 *buf;u32 page,chunk;

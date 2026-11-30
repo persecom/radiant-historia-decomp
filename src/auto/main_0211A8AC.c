@@ -157,8 +157,8 @@ void func_0211ab48(s32 x, s32 y, s32 z, u32 *oam, void *pTex, void *pPltt, void 
     }
     if (mode == 0x300) {
         u32 shape_size = attr & 0xc000c000;
-        s32 shape = (s32)(shape_size & 0xc000) >> 14;
         u32 size = (shape_size & 0xc0000000) >> 30;
+        s32 shape = (s32)(shape_size & 0xc000) >> 14;
         u16 w = data_02144d84[shape][size];
         u16 h = data_02144d6c[shape][size];
         s32 zz = data_021701d8[2] ? ((s32)data_021701d8[1] + (z << 12)) : (z << 12);

@@ -275,7 +275,8 @@ void func_020d91bc(s32 arg0) {
     }
 }
 
-#pragma opt_strength_reduction off
+#pragma push
+#pragma optimization_level 3
 void func_020d93b8(void) {
     u8 *p = data_02160258;
     s16 timer;
@@ -482,7 +483,7 @@ void func_020d93b8(void) {
     }
     func_020f4668(p);
 }
-#pragma opt_strength_reduction on
+#pragma pop
 void func_020d9a08(void)
 {
   u8 *p = data_02160258;

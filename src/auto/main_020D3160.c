@@ -50,6 +50,8 @@ extern u8 *data_02160a74;
 void func_021168f8(void *, void *);
 void func_0210c5dc(void *);
 
+#pragma push
+#pragma opt_cross_jump off
 s32 func_020d3160(s32 cmd, s32 a1, s32 a2, s32 a3) {
     typedef struct Node {
         s16 kind;
@@ -92,10 +94,10 @@ s32 func_020d3160(s32 cmd, s32 a1, s32 a2, s32 a3) {
     extern s32 func_020bf508(u32, s32, s32, s32, s16);
     extern void func_020c0660(u32, s16, s16, s16, u32, s16);
     extern void func_02098248(s32);
-    register s32 effect = a3;
     register Mgr_020d3160 **mgr = &data_02160244;
     register s32 id = a1;
     register Mgr_020d3160 *initial = *mgr;
+    register s32 effect = a3;
     register State *work = (State *)initial->unk_4;
     register s32 one = 1;
     register s32 zero = 0;
@@ -524,7 +526,7 @@ update_timer:
     }
     return zero;
 }
-
+#pragma pop
 void func_020d3c98(s32 arg0) {
     Mgr_020d3160 *mgr = data_02160244;
     if (mgr != NULL) {

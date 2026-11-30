@@ -103,7 +103,7 @@ void func_020ea64c(void)
   s32 flip = 0;
   s32 idx;
   unsigned char new_var;
-  struct
+  struct 
   {
     u8 b0 : 1;
     u8 b1 : 1;
@@ -245,6 +245,7 @@ void func_020ea64c(void)
             }
           }
         }
+
       }
       if ((changed != 0) && ((*((u16 *) ((*((u8 **) new_var2)) + 4))) != 0))
       {
@@ -269,6 +270,7 @@ void func_020ea64c(void)
     }
     node = *((u8 **) (node + 0x38));
   }
+
 }
 #pragma pop
 extern u8 *data_02160a80;

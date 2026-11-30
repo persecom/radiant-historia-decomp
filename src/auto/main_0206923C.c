@@ -1,6 +1,7 @@
 /* 4 functions from 0x0206923C to 0x0206A158 (main), found by ds-decomp. */
 #include "common.h"
 
+#pragma optimization_level 3
 void func_0206923c(u8 *arg0)
 {
     extern void *func_02067698(u8 *, u16);
@@ -329,7 +330,6 @@ void func_0206923c(u8 *arg0)
         e->finished = 1;
     }
 }
-
     extern void *func_02067698(u8 *, u16);
     extern u8 data_0213fcf4[];
     extern u32 data_0216263c[3];

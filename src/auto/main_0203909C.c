@@ -232,8 +232,7 @@ void func_0203909c(u8 *actor)
             }
             x = 0x80000;
             y = 0x60000;
-            if (found == 1) z = 0x235000;
-            else z = 0x24e000;
+            z = (found == 1) ? 0x235000 : 0x24e000;
             pos.x = x;
             pos.y = y;
             pos.z = z;

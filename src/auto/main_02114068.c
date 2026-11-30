@@ -143,11 +143,11 @@ extern void func_02114160(u8 *);
 #pragma opt_propagation off
 
 #pragma push
-#pragma optimization_level 3
+#pragma opt_lifetimes off
 void func_02114068(u8 *arg0) {
-    u8 *p = *(u8 **)(arg0 + 4);
+    s32 *p = *(s32 **)(arg0 + 4);
     func_020094e0(arg0[0x3c]);
-    if (*(s32 *)(p + 0x1c) != 0) {
+    if (p[7] != 0) {
         func_02009558(arg0[0x3c], 0xffff);
     }
     func_02114160(arg0);

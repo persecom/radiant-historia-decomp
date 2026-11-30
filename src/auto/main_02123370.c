@@ -30,17 +30,19 @@ static inline void G3dGeTranslate_02123a6c(s32 x, s32 y, s32 z) {
 }
 extern void (*data_021560f0[8])(s32 *, u8 *);
 
+#pragma push
+#pragma optimization_level 2
 void func_02123370(u32 *out, const u32 *in, const u8 *p, u32 flags)
 {
   u8 bits = p[3];
+  u32 index;
   if (flags & 4)
   {
     out[0] |= 1;
     if (bits & 2)
     {
-      u32 index = p[1];
-      u32 *map = (u32 *) (data_02170460 + 0xc4);
-      map[index >> 5] |= 1 << (index & 31);
+      index = p[1];
+      ((u32 *) (data_02170460 + 0xc4))[index >> 5] |= 1 << (index & 31);
     }
   }
   else
@@ -53,9 +55,8 @@ void func_02123370(u32 *out, const u32 *in, const u8 *p, u32 flags)
     out[3] = z;
     if (bits & 2)
     {
-      u32 index = p[1];
-      u32 *map = (u32 *) (data_02170460 + 0xc4);
-      map[index >> 5] &= ~(1 << (index & 31));
+      index = p[1];
+      ((u32 *) (data_02170460 + 0xc4))[index >> 5] &= ~(1 << (index & 31));
       *((volatile u32 *)((u8 *)data_02171270 + (s16)index * 24)) = in[3];
       *((volatile u32 *)((u8 *)data_02171274 + (s16)index * 24)) = ((volatile u32 *)in)[4];
       *((volatile u32 *)((u8 *)data_02171278 + (s16)index * 24)) = in[5];
@@ -63,21 +64,20 @@ void func_02123370(u32 *out, const u32 *in, const u8 *p, u32 flags)
   }
   if (bits & 1)
   {
+    index = p[2];
+    out[0] |= 0x20;
+    if (((u32 *) (data_02170460 + 0xc4))[index >> 5] & (1 << (index & 31)))
     {
-      u32 index = p[2];
-      out[0] |= 0x20;
-      if (((u32 *) (data_02170460 + 0xc4))[index >> 5] & (1 << (index & 31)))
-      {
-        out[0] |= 8;
-      }
-      else
-      {
-        *((Vec_02123a6c *) (out + 4)) = *((Vec_02123a6c *) (((u8 *) data_02171270) + (index * 24)));
-      }
+      out[0] |= 8;
+    }
+    else
+    {
+      *((Vec_02123a6c *) (out + 4)) = *((Vec_02123a6c *) (((u8 *) data_02171270) + (index * 24)));
     }
   }
   out[0] |= 0x10;
 }
+#pragma pop
 void func_021234b8(s32 *out,u8 *p) {
 s32 w=*(u16 *)(p+0x2c)<<12,h=*(u16 *)(p+0x2e)<<12;
 s32 s,c,sx,sy,ss,cx,ys,cy;

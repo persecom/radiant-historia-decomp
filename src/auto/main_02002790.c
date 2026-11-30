@@ -78,7 +78,6 @@ void func_02002880(u32 addr, const s32 *mtx, s32 centerX, s32 centerY, s32 x1, s
   *((volatile u32 *) (addr + 8)) = (u32) (x2 >> 4);
   *((volatile u32 *) (addr + 12)) = (u32) (y2 >> 4);
 }
-#pragma optimization_level reset
 void func_02002920(u32 *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
     *arg0 = (arg1 | 0x40) | (arg2 << 8) | ((arg3 | (arg4 << 8)) << 16);
 }

@@ -64,7 +64,7 @@ u8 value = *q;
 for(col=zero;col<n;col++) {
 u8 bits=*src++;
 for(pixel=zero;pixel<4;pixel++) {
-u32 v=bits&3;
+s32 v=bits&3;
 bits = (u8)(bits >> 2);
 { u8 mask = ~(3<<sh); u8 part = v<<sh;
 value &= mask;

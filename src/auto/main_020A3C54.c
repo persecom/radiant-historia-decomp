@@ -75,17 +75,15 @@ extern void func_021091b4(void);
 #pragma push
 #pragma optimize 3
 
-#pragma push
-#pragma optimization_level 2
+#pragma scheduling off
 void func_020a3c54(s32 arg0) {
     UnkStruct_020a3bbc *base = *(UnkStruct_020a3bbc **)((u8 *)*data_0216012c + 0x30);
-    *(u32 *)0x040004a8 = (base[arg0].unk4 >> 3) | (base[arg0].unk18 << 26) |
-                          0x40000000 | (base[arg0].unk10 << 20) |
-                          (base[arg0].unk14 << 23);
-    *(u32 *)0x040004ac = base[arg0].unkc >> (4 - (base[arg0].unk18 == 2));
-    *(u32 *)0x04000480 = 0x7fff;
+    *(volatile u32 *)0x040004a8 = (base[arg0].unk4 >> 3) | (base[arg0].unk18 << 26) |
+                                  0x40000000 | (base[arg0].unk10 << 20) |
+                                  (base[arg0].unk14 << 23);
+    *(volatile u32 *)0x040004ac = base[arg0].unkc >> (4 - (base[arg0].unk18 == 2));
+    *(volatile u32 *)0x04000480 = 0x7fff;
 }
-#pragma pop
 void func_020a3ce8(s16 *arg0) {
     s16 sp[10];
     sp[1] = arg0[0];

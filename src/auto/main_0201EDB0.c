@@ -1,6 +1,7 @@
 /* 21 functions from 0x0201EDB0 to 0x0201FD28 (main), found by ds-decomp. */
 #include "common.h"
 
+#pragma push
 #pragma opt_propagation off
 u32 func_0201f114(u32 lo, u32 hi) {
     u32 sign = hi & 0x80000000;
@@ -58,6 +59,7 @@ L_inf:
     lo = 0xff000000U;
     return sign | (lo >> 1);
 }
+#pragma pop
 u64 _dflt(s32 arg0) {
     u32 sign = (u32)arg0 & 0x80000000;
     u32 x = (u32)arg0;

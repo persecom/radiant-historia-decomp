@@ -37,6 +37,8 @@ typedef struct {
 } Unk_02015950;
 extern void func_02013858(u8 *, void *, s32);
 
+#pragma push
+#pragma opt_loop_invariants off
 u8 *func_02014994(double value,u8 *end,FormatSpec spec) {
 u8 fmt[4]; Decimal_02014994 num;
 s32 sign,alternate,conversion,precision;
@@ -114,10 +116,13 @@ break;
 }
 return p;
 }
-
+#pragma pop
 u8 *func_02014100(s64, u8 *, FormatSpec);
 u8 *func_02013eb0(s32, u8 *, FormatSpec);
 u8 *func_020143d4(double, u8 *, FormatSpec);
+#pragma push
+#pragma optimization_level 4
+#pragma opt_loop_invariants off
 s32 func_020150a4(s32 (*write)(void *, const u8 *, u32),void *ctx,const u8 *fmt,u8 *ap,s32 secure) {
     u8 buf[512];
     FormatSpec spec;
@@ -156,8 +161,7 @@ s32 func_020150a4(s32 (*write)(void *, const u8 *, u32),void *ctx,const u8 *fmt,
             else {text=func_02013eb0(value,buf+512,spec);if(!text)goto invalid;}
             len=buf+511-text;
             break;
-        case 'o':case 'u':case 'X':
-        unsigned_case:
+        case 'u':case 'o':case 'X':case 'x':
             if(spec.unk4==3) {value=format_arg_ulong(&ap);}
             else if(spec.unk4==4) {wide=format_arg_ull(&ap);}
             else if(spec.unk4==6) {wide=format_arg_ull(&ap);}
@@ -231,7 +235,6 @@ s32 func_020150a4(s32 (*write)(void *, const u8 *, u32),void *ctx,const u8 *fmt,
             len=func_02016da4(mark);total+=len;
             if(len && !write(ctx,mark,len))return -1;
             return total;
-        case 'x': goto unsigned_case;
         }
         field=len;
         if(spec.padding) {
@@ -262,7 +265,7 @@ s32 func_020150a4(s32 (*write)(void *, const u8 *, u32),void *ctx,const u8 *fmt,
     }
     return total;
 }
-
+#pragma pop
 s32 func_02015950(Unk_02015950 *arg0, void *arg1, u32 arg2) {
     if (arg0->field_8 + arg2 > arg0->field_4) {
         arg2 = arg0->field_4 - arg0->field_8;

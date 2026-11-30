@@ -87,7 +87,7 @@ sy=192-sy;
 }
 
 #pragma push
-#pragma opt_loop_invariants off
+#pragma opt_strength_reduction off
 void func_02067de0(u8 *arg0)
 {
   int new_var;

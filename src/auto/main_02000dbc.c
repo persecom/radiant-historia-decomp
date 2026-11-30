@@ -27,6 +27,7 @@ void func_02008414(void);
 #pragma push
 #pragma scheduling off
 
+#pragma opt_lifetimes off
 void func_02000dbc(volatile s32 *p, s32 a, s32 b)
 {
   p[0] = b;
@@ -41,7 +42,6 @@ void func_02000dbc(volatile s32 *p, s32 a, s32 b)
   p[4] = one;
   p[2] = n;
 }
-#pragma thumb off
 void func_02000dd8(s32 *p, s32 a, s32 b) {
     p[0] = b;
     p[1] = a;

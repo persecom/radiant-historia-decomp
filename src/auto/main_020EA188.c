@@ -58,7 +58,7 @@ sy=192-sy;
 extern s32 func_020ebddc(void *, s32);
 extern void func_020dd810(void *, s32, s32);
 extern u8 *data_02160a6c;
-#pragma opt_loop_invariants off
+#pragma opt_lifetimes on
 s32 func_020ea188(u8 *arg0, s32 id, u8 type)
 {
   char filename[40];
@@ -140,8 +140,6 @@ s32 func_020ea188(u8 *arg0, s32 id, u8 type)
   {
     if (type <= 1)
     {
-      s32 i;
-      s32 *pi = &i;
       u8 *allocation;
       s32 count;
       s32 j;
@@ -154,10 +152,10 @@ s32 func_020ea188(u8 *arg0, s32 id, u8 type)
       s32 yes = 1;
       s32 no = new_var2;
       s32 bit = 1;
-      for (*pi = new_var2; (*pi) < count; (*pi)++)
+      struct { s32 i; } s;
+      for (s.i = new_var2; s.i < count; s.i++)
       {
-        ;
-        *((u16 *) (p + 2)) = (*pi) * 2;
+        *((u16 *) (p + 2)) = s.i * 2;
         p[new_var2] = new_var2;
         for (j = new_var2; j < 2; j++, index++)
         {
@@ -174,10 +172,8 @@ s32 func_020ea188(u8 *arg0, s32 id, u8 type)
             cached = new_var2;
           }
         }
-
         p += 4;
       }
-
       *((u8 **) (resource + 0x10)) = allocation;
     }
     else
@@ -196,11 +192,9 @@ s32 func_020ea188(u8 *arg0, s32 id, u8 type)
         p[new_var2] |= 1;
         p += 4;
       }
-
       *((u8 **) (resource + 0x10)) = allocation;
     }
   }
   *((u8 **) (arg0 + 0xc)) = *((u8 **) (resource + 0x10));
   return 1;
 }
-#pragma opt_loop_invariants on

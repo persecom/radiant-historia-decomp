@@ -338,6 +338,7 @@ void func_020060b8(void) {
     func_020068fc(r5);
 }
 
+#pragma push
 #pragma optimization_level 3
 void func_0200617c(void) {
  u32 end,start; s32 size;
@@ -347,8 +348,8 @@ void func_0200617c(void) {
  
  *(volatile u32 *)((u8 *)data_0215ced0+0x70)=16; *(volatile u32 *)((u8 *)data_0215ced0+0x6c)=0;
  *(volatile u32 *)((u8 *)data_0215ced0+0x64)=1; *(volatile u32 *)((u8 *)data_0215ced0+0x68)=0; *(volatile u32 *)((u8 *)data_0215ced0+0x74)=0;
- size=(s32)SDK_SYS_STACKSIZE;
  ((volatile u32 *)data_0215cde4)[9]=(u32)data_0215ced0; ((volatile u32 *)data_0215cde4)[8]=(u32)data_0215ced0;
+ size=(s32)SDK_SYS_STACKSIZE;
  if(size<=0) start=0x027e0080-size;
  else start=((u32)data_027e0000+0x3f80)-(u32)SDK_IRQ_STACKSIZE-size;
  end=((u32)data_027e0000+0x3f80)-(u32)SDK_IRQ_STACKSIZE;
@@ -363,6 +364,7 @@ void func_0200617c(void) {
  *(u32 *)(data_0215ce10+0x70)=32;
  *(u32 *)(data_0215ce10+0x64)=1;
 }
+#pragma pop
 extern u32 data_0215cdf0[4];
 extern s32 func_02005c80(u16, void *, void *);
 extern void func_02005dd8(void);

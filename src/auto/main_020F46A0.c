@@ -121,6 +121,8 @@ void func_020f48fc(void) {
     data_02162840[0]--;
 }
 
+#pragma push
+#pragma optimization_level 4
 void func_020f4928(void) {
     u8 *p;
     s32 i;
@@ -150,7 +152,7 @@ void func_020f4928(void) {
 
     func_020f48b8(0x3fb);
 }
-
+#pragma pop
 extern void func_020f4d0c(void *);
 extern void func_020f4f04(u8 *);
 void func_020f4a24(void) {

@@ -66,7 +66,7 @@ extern s32 func_02044c98(void);
 extern void func_02002128(void *, void *, void *);
 extern void func_020020f8(void *, void *, void *);
 #pragma push
-#pragma optimization_level 2
+#pragma optimization_level 3
 void func_020783e8(u8 *arg0)
 {
   u8 *p00ac;

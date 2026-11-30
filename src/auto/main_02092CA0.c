@@ -62,6 +62,8 @@ extern s32 func_020f1ffc(void *, const char *, s32, void *);
 extern void *func_0210a7b4(void);
 extern s32 func_020f2104(void *, const char *, s32, void *);
 extern void func_020f4860(void *);
+#pragma push
+#pragma optimization_level 4
 s32 func_02092cec(void)
 {
   List_02092cec new_var[2];
@@ -244,7 +246,7 @@ s32 func_02092cec(void)
   }
   return 1;
 }
-
+#pragma pop
 void func_02093224(s32 arg0) {
     u16 i;
     for (i = 0; i < 0xc; i++) {

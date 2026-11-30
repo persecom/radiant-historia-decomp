@@ -166,9 +166,9 @@ extern void func_02109264(s32);
 extern void func_021089e8(s32,s32,s32);
 extern void func_0210d6a4(s32,s32);
 #pragma push
-#pragma scheduling on
+#pragma opt_loop_invariants off
 s32 func_020dbd0c(void){
-s32 one=1,zero=0;
+s32 zero=0,one=1;
 data_02162870[0]=zero;
 data_02160204[0x123]=zero;
 data_02160204[0x137]|=1;

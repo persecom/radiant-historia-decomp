@@ -30,7 +30,8 @@ extern void func_020a9544(void *);
 extern void func_020a994c(void *);
 extern void func_020a98a0(void *);
 extern void func_020a899c(void *);
- void func_020fcea0(void) {
+#pragma optimization_level 4
+void func_020fcea0(void) {
     s8 digits[6];
     s32 i;
     s32 ndigits;
@@ -230,7 +231,6 @@ extern void func_020a899c(void *);
         break;
     }
 }
-
 s32 func_020fd8bc(s32 index,void *arg1,s32 arg2,s32 x,s8 y) {
 s32 offset=index*0x50;
 u8 *obj;

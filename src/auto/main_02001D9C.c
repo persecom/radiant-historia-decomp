@@ -161,10 +161,10 @@ s32 func_02002214(const s32 *v) {
 }
 
 #pragma push
-#pragma opt_common_subs off
+#pragma optimization_level 4
 void func_02002274(const Vec3 *pSrc, Vec3 *pDst)
 {
-  s64 t = ((s64) vec3_y_of(pSrc)) * vec3_y_of(pSrc);
+  s64 t = ((s64) pSrc->y) * pSrc->y;
   s32 s;
   s64 d;
   t += ((s64) pSrc->x) * (pSrc->x ^ 0);

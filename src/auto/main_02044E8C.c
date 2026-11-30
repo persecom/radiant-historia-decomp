@@ -134,7 +134,8 @@ void func_02044fb0(u32 arg0, u32 arg1) {
 }
 
 extern void func_02045800(void);
-#pragma opt_loop_invariants off
+#pragma push
+#pragma scheduling off
 s32 func_02045034(void) {
 u8 *obj=NULL,*state;
 s32 result;
@@ -166,4 +167,4 @@ func_02045b44();func_02045a78();func_02044f48();func_0210dc88();
 data_02162868[0]=0;
 return result;
 }
-#pragma opt_loop_invariants reset
+#pragma pop

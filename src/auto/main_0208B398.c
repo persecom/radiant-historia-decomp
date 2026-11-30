@@ -15,7 +15,9 @@ typedef struct { s32 mode; s16 counter; s8 flags; u8 pad[5]; } Entry_0208bff0;
 typedef struct { u8 pad[0x200]; Entry_0208bff0 entries[2]; } State_0208bff0;
 extern void func_020922bc(s32,s32,s32,s32,s32,s32,s32,s32);
 
-#pragma opt_dead_assignments off
+#pragma push
+#pragma optimization_level 3
+#pragma opt_lifetimes off
 void func_0208b398(Pos_0208bda0 pos, s32 arg1) {
     struct Node { u8 pad[0x28]; };
     s32 col, row;
@@ -265,3 +267,4 @@ void func_0208b398(Pos_0208bda0 pos, s32 arg1) {
         }
     }
 }
+#pragma pop

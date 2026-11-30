@@ -188,7 +188,7 @@ void func_020113e4(void)
       u8 *src = data_0215fa60;
       Unk_020113e4_Info *dest = (Unk_020113e4_Info *) 0x2fffc30;
       dest->x = *((u16 *) (src + 0xbe));
-      for (bit = data_0215fa34[0] * 0; bit < ((3 - 1) + 1); bit++)
+      for (bit = 0; bit < 3; bit++)
       {
         dest->bytes[bit] = *((u8 *) ((((u32) src) + bit) + 0xb5));
       }

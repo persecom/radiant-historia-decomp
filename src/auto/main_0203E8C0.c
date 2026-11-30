@@ -34,8 +34,7 @@ extern void func_0210d9e4(void *);
 extern void func_0210db70(void *);
 extern void func_0210dbd0(void *);
 extern void func_0203faf4(void);
-#pragma push
-#pragma opt_expression off
+#pragma optimization_level 3
 void func_0203e8c0(void)
 {
   u8 **g = (u8 **) (&data_021600a0);
@@ -264,7 +263,6 @@ void func_0203e8c0(void)
   }
 
 }
-#pragma pop
 void func_0203ee20(s32 arg0) {
     s32 val = 0x3f6;
     if (data_021600a0 != NULL) {

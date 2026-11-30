@@ -46,6 +46,8 @@ extern s32 func_0210e848(char *, void *);
 extern void func_021167f0(void *, void *);
 
 u8 *func_020ee52c(s32 arg0);
+#pragma push
+#pragma opt_loop_invariants off
 s32 func_020ee098(void)
 {
   struct S24
@@ -268,7 +270,7 @@ s32 func_020ee098(void)
   }
   return zero;
 }
-
+#pragma pop
 u8 *func_020ee52c(s32 arg0) {
     u8 *node = NULL;
     for (; (node = (node != NULL) ? *(u8 **)(node + *(u16 *)(data_02160aec + 0xa) + 4) : *(u8 **)data_02160aec) != NULL;) {

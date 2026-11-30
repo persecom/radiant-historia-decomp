@@ -133,6 +133,8 @@ extern void func_02052844(void *, s32, s32);
 extern void func_02053fdc(void *);
 extern void func_02054118(void *);
 extern void func_02054018(void *);
+#pragma push
+#pragma optimization_level 4
 void func_02053824(u8 *p) {
     u8 *ctx = *(u8 **)(p + 0xd0);
     if ((*(u32 *)(data_02160200 + 0x160) & 0x400) == 0 &&
@@ -269,15 +271,15 @@ void func_02053824(u8 *p) {
             }
         }
         break;
+    case 0x53:
+    case 0x51:
+    case 0x3d:
+    case 0x49:
     case 0x32:
     case 0x33:
     case 0x34:
     case 0x35:
-    case 0x3d:
     case 0x3e:
-    case 0x49:
-    case 0x51:
-    case 0x53:
     case 0x5c:
     case 0x65:
     case 0x66:
@@ -312,7 +314,7 @@ void func_02053824(u8 *p) {
         break;
     }
 }
-
+#pragma pop
 void func_02053d90(u8 *arg0) {
     u8 *r5 = *(u8 **)(arg0 + 0xd0);
 

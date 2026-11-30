@@ -55,7 +55,7 @@ s32 func_02001fc0(s32);
 extern void func_0211c52c(void);
 
 #pragma push
-#pragma opt_schedule off
+#pragma opt_peephole off
 void func_0211a4e0(void *arg0, void *arg1, void *arg2) {
 s32 *a=arg0,*b=arg1;
 Mtx23 tmp;

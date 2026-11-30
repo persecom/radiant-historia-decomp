@@ -136,7 +136,8 @@ extern u32 data_02146324[4];
 extern u16 data_02160098;
 extern void func_0207af60(void);
 extern void func_0207c2dc(void);
-#pragma optimization_level 3
+#pragma push
+#pragma opt_lifetimes off
 u32 func_020439a8(void) {
     u8 *node, *pos;
     u32 ret = 0;
@@ -196,7 +197,7 @@ end:
     }
     return ret;
 }
-#pragma optimization_level reset
+#pragma pop
 extern u8 *data_0216009c;
 void func_02043b28(void) {
     u32 val = 9;

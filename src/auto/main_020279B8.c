@@ -43,7 +43,7 @@ static inline void ShuffleSigned_020279b8(s8 *cells) {
  for(i=0;i<16;i++){s8 a=Random_020279b8(9),b=Random_020279b8(9);s8 tmp=cells[b];cells[b]=cells[a];cells[a]=tmp;}
 }
 #pragma push
-#pragma scheduling off
+#pragma peephole off
 s32 func_020279b8(u8 *self,u8 *parser) {
  u32 count=0;
  u8 *info=*(u8 **)(self+0x12c);

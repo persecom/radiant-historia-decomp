@@ -58,14 +58,13 @@ extern void func_0211c1f8(void *);
 s32 func_0211c5d4(u8 *);
 s32 func_0211c5e8(u8 *);
 #pragma push
-#pragma opt_schedule off
+#pragma opt_scheduling off
 void func_0211bde8(void *__restrict arg0,void *arg1){
-register u8 *input asm("r6") = arg0;
-register const s32 *base asm("r5");
-register u8 *ctx asm("r7");
 Mat22_0211bd baseMat,flipMat;
 Vec2_0211bd delta;
 u8 *state=data_021701f8;
+const s32 *base=*(s32 **)(state+0x2c);
+u8 *input=arg0;
 u16 i;
 u8 *cache;u32 flip;
 u32 tile;
@@ -73,13 +72,12 @@ u32 idx;
 u32 fx,fy;
 s32 affine;
 List_0211c424 *list=arg1;
-base=*(s32 **)(state+0x2c);
 if(!base)base=data_02144ed0;
 {s32 x=*(s32 *)input; s32 y; s32 by;
 delta.x=base[4]; y=*(s32 *)(input+4); by=base[5];delta.x-=x;delta.y=by-y;}
-ctx=*(u8 *volatile *)&data_021701f8;
+{u8 *ctx=*(u8 *volatile *)&data_021701f8;
 tile=*(u32 *)(ctx+0x10);
-if(*(u32 *)(ctx+0x24)==0 && *(u32 *)(ctx+0x28)!=0)affine=1;else affine=0;
+if(*(u32 *)(ctx+0x24)==0 && *(u32 *)(ctx+0x28)!=0)affine=1;else affine=0;}
 for(i=0;i<list->count;i++){
 Unk_0211c424 *entry;
 void (*cb)(void *,void *,u16);
