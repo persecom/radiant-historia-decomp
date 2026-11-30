@@ -315,13 +315,15 @@ extern u32 data_0216263c;
 extern u32 data_02162658;
 extern void *data_0216267c;
 #pragma push
-#pragma opt_propagation off
-void func_0210ddfc(void) {
+ #pragma opt_propagation on
+ void func_0210ddfc(void) {
     u8 *cfg = data_02155c84;
     u8 *base = data_0216280c;
     u8 *null = 0;
     u8 *node, *list2, *list3, *list1, *p;
     s32 v;
+    u32 value;
+    void *cb;
 
     if (*(u8 *)base != 0 && *(s32 *)(base + 0x54) == 0 && *(void **)(base + 0x2c) != NULL) {
         if (((s32 (*)(void))*(void **)(base + 0x2c))() == 0) {
@@ -431,9 +433,9 @@ void func_0210ddfc(void) {
                 }
             }
         }
-        { u32 value = *(u32 *)(cfg + 0xc);
-          *(volatile u32 *)0x04000540 = value;
-          *(s32 *)(base + 0x50) = !null; }
+        value = *(u32 *)(cfg + 0xc);
+        *(volatile u32 *)0x04000540 = value;
+        *(s32 *)(base + 0x50) = 1;
         func_0200813c(v);
         func_020081c0();
         func_02125448();
@@ -478,11 +480,12 @@ void func_0210ddfc(void) {
         q[0] = q[1] * q[0] + q[2];
     }
     {
-        Rng64_0210ddfc *q = (Rng64_0210ddfc *)&data_02162658;
-        q->state = q->state * q->multiplier + q->increment;
+        u64 *q = (u64 *)&data_02162658;
+        cb = data_0216267c;
+        q[0] = q[1] * q[0] + q[2];
+        if (cb != NULL && *(void **)((u8 *)cb + 0x24) != NULL)
+            func_0210c470();
     }
-    if (data_0216267c != NULL && *(void **)((u8 *)data_0216267c + 0x24) != NULL)
-        func_0210c470();
 }
 #pragma pop
 void func_0210e290(s32 arg0) {
