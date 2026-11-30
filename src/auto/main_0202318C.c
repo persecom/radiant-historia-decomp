@@ -1,9 +1,10 @@
 /* 1 function from 0x0202318C to 0x02025F38 (main), found by ds-decomp. */
 #include "common.h"
 
-#pragma optimization_level 4
+#pragma push
+#pragma optimization_level 3
 #pragma opt_propagation off
-#pragma opt_lifetimes off
+#pragma opt_dead_assignments off
 s32 func_0202318c(s32 mode, u16 *arg1, u8 *arg2, u8 *arg3) {
     extern s32 func_02022fb0(u8 *);
     extern void func_020de0a8(u8 *), func_020da8a4(u8 *), func_02060328(u8 *);
@@ -24,11 +25,12 @@ s32 func_0202318c(s32 mode, u16 *arg1, u8 *arg2, u8 *arg3) {
     extern void func_020d09d8(u8 *), func_020dde88(u8 *);
     extern u32 data_0216263c[3];
     extern u8 *data_02160204, *data_02160244, *data_02160a6c, *data_02160a74;
-    u8 *a=0,*b=0,*other=0,*src=0;
-    s32 active=0;
-    u8 *dst=0;
-    s32 result=0;
+    u8 *a,*b,*other,*src;
+    s32 active;
+    u8 *dst;
+    s32 result;
     u16 op;
+    a=0;b=0;other=0;result=0;src=0;dst=0;active=0;
     if(!arg1)return 0;
     if(mode==0){b=arg3;dst=(*(u8 **)((u8 *)(b)+(0x118)));if((*(s32 *)((u8 *)(dst)+(0x70)))!=0)active=1;a=arg2;src=(*(u8 **)((u8 *)(a)+(0x118)));}
     else if(mode==1){other=arg3;if(((u8 *)(other))[(0x44)]!=0)active=1;}
@@ -196,9 +198,14 @@ if((func_02022fb0((u8 *)arg1)&&active)&&mode==0){func_02025f84(b,0x8a);(*(u16 *)
     case 0x8d: {
 if((func_02022fb0((u8 *)arg1)&&active)){(*(u32 *)((u8 *)(src)+(0x8c)))|=0x1000;(*(s32 *)((u8 *)(src)+(4)))=0;};break;
     }
-    case 0x91:case 0x92:case 0x93: {
-        s32 value;
-        if(op==0x91)value=2;else if(op==0x92)value=3;else value=1;if((func_02022fb0((u8 *)arg1)&&active))((u8 *)(src))[(0x3f)]=value;break;
+    case 0x91: {
+        if((func_02022fb0((u8 *)arg1)&&active))((u8 *)(src))[(0x3f)]=2;break;
+    }
+    case 0x92: {
+        if((func_02022fb0((u8 *)arg1)&&active))((u8 *)(src))[(0x3f)]=3;break;
+    }
+    case 0x93: {
+        if((func_02022fb0((u8 *)arg1)&&active))((u8 *)(src))[(0x3f)]=1;break;
     }
     case 0x94:case 0x95:case 0x12d:case 0x130:case 0x132:case 0x133:case 0x134:case 0x135: {
         u8 * node; u8 * list; s32 bits; u16 id; u32 mask;
@@ -237,3 +244,4 @@ if((func_02022fb0((u8 *)arg1)&&active)){(*(u32 *)((u8 *)(src)+(0x8c)))|=0x1000;(
     }
     return 0;
 }
+#pragma pop
