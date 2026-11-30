@@ -48,7 +48,6 @@ int func_02002fb0(s32,s32,s32,s32,s32);
 #pragma scheduling off
 
 #pragma opt_lifetimes off
-#pragma scheduling on
 void func_0210f978(void)
 {
   volatile u16 *new_var;
