@@ -44,8 +44,6 @@ extern void (*data_021560f0[8])(s32 *, u8 *);
 
 typedef struct { u32 f; } Flags_02123934;
 
-#pragma push
-#pragma optimization_level 2
 void func_02123934(const u8 *arg0)
 {
   s32 data[19];
@@ -92,7 +90,6 @@ void func_02123934(const u8 *arg0)
   }
   func_021205ec(data[0], (s32 *) (((u8 *) data) + 4), 0x12);
 }
-#pragma pop
 
 #pragma push
 #pragma opt_schedule off
