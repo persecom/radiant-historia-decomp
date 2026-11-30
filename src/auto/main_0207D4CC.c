@@ -132,6 +132,7 @@ void func_0207d4cc(void)
             func_02080b58((u8) func_02085128(data_0216010c[0x50dc]));
             func_0210d27c(2);
           }
+          break;
         }
         else
           if (data_021626a6 & 0x40)
