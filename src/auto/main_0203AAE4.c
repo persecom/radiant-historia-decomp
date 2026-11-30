@@ -42,9 +42,9 @@ extern void func_020ec548(void *);
 extern s32 func_020331b0(void *, s32);
 extern s32 unk_const_ffc;
 #pragma push
- #pragma optimization_level 4
- #pragma opt_schedule off
- s32 func_0203aae4(u8 *arg0) {
+#pragma optimization_level 4
+#pragma opt_schedule off
+s32 func_0203aae4(u8 *arg0) {
     u8 *r7 = *(u8 **)(arg0 + 0x128); u8 *r8 = *(u8 **)(r7 + 0x8c); u8 *r5 = *(u8 **)(r7 + 0x0);
     s32 ret = 0; s32 c = 2; s32 d = 0x258;
     struct { Vec3 v1; u8 a; u16 b; u8 c; u16 d; u8 e; Vec3 v2; } w;
