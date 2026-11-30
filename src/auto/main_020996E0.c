@@ -502,7 +502,7 @@ enable_last_pair:
                     break;
                 }
                 index = (s16)(index + 1);
-            } while (*(volatile u16 *)(scroll + 0x14) > index);
+            } while (*(volatile s16 *)(scroll + 0x14) > index);
         }
         *(s16 *)(work + 0x736) = *(s16 *)(work + 0x734);
     }
