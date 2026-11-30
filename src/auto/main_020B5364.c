@@ -60,8 +60,6 @@ extern void func_0210d6d8(void *,u8,s32,u16);
 extern void func_0210d828(void);
 extern void func_020d0cd4(s32,u32);
 extern s32 func_0210cbd0(void);
-#pragma push
-#pragma optimization_level 3
 s32 func_020b5364(void) {
 extern u8 *data_02160260, *data_021601e8, *data_02160204, *data_02160a6c, *data_02160a74, *data_02160244, *data_02160aa4, *data_02160c74, *data_02160208;
 extern u32 data_021601d4;
