@@ -34,7 +34,6 @@ void func_0207d4cc(void)
   u8 *state = *((u8 **) (data_0216010c + 0x44));
   u8 *saved = data_0216010c;
   u8 *actor;
-  s32 handled = 0;
   volatile u8 limit = 6;
   s16 delta;
   u8 *actor7;
@@ -43,6 +42,7 @@ void func_0207d4cc(void)
   volatile u16 oldCount;
   volatile u16 oldRow;
   volatile u16 oldTop;
+  s32 handled = 0;
   switch (state[0xe])
   {
     case 0:
