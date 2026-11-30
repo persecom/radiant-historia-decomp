@@ -193,10 +193,12 @@ void func_020d4200(void) {
                     {
                         u8 *node = *(u8 **)((u8 *)data_02160a6c + 0xac);
                         while (node != NULL) {
-                            u8 *sub = *(u8 **)(node + 0x128);
+                            u8 *sub;
                             if (node != actor) {
+                                sub = *(u8 **)(node + 0x128);
                                 *(s16 *)(sub + 0x52) = 100;
                             } else {
+                                sub = *(u8 **)(node + 0x128);
                                 *(s16 *)(sub + 0x52) = -1;
                             }
                             sub[0x50] = 0;
@@ -266,7 +268,7 @@ void func_020d4200(void) {
                 if (elapsed > *(s32 *)(work + 0x30)) {
                     func_020d612c(0, 0);
                     func_020d622c();
-                    *(u32 *)(work + 0x24) = 0x12b;
+                    *(u32 *)(work + 0x24) = 0x12c;
                 }
                 break;
             }
