@@ -675,7 +675,7 @@ void func_02062578(void) {
             }
         }
         func_020b52f4(zero);
-        func_020a5ce4(*(void **)(data_02160a74 + 0x94));
+        func_020a5ce4(*(void **)(*pa + 0x94));
         func_020d3160(4, zero, zero, zero);
         func_020d3160(zero, zero, zero, zero);
         (*pg)[0x144] = zero;
