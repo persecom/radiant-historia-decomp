@@ -47,7 +47,8 @@ extern void func_021167f0(void *, void *);
 
 u8 *func_020ee52c(s32 arg0);
 #pragma push
-#pragma opt_loop_invariants off
+#pragma opt_peephole off
+#pragma optimization_level 3
 s32 func_020ee098(void)
 {
   struct S24
@@ -270,7 +271,6 @@ s32 func_020ee098(void)
   }
   return zero;
 }
-#pragma pop
 u8 *func_020ee52c(s32 arg0) {
     u8 *node = NULL;
     for (; (node = (node != NULL) ? *(u8 **)(node + *(u16 *)(data_02160aec + 0xa) + 4) : *(u8 **)data_02160aec) != NULL;) {
@@ -328,6 +328,7 @@ func_0210c094(p+(off+96),p+0x58ce0,p+(off+120),p+(off+84));
 func_0210c094(p+(off+144),p+0x58d10,p+(off+168),p+(off+132));
 }
 
+#pragma push
 #pragma opt_lifetimes off
 void func_020ee6c8(u32 arg0) {
     char name[0x30];
@@ -424,7 +425,7 @@ void func_020ee6c8(u32 arg0) {
         for(x=0;x<0x4000;x++) {dst[0]=255;dst[1]=255;dst[3]=0;dst+=12;}
     }
 }
-#pragma opt_lifetimes on
+#pragma pop
 void func_020eec70(void)
 {
   u8 **pp = &data_02160aec;
