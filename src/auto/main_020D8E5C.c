@@ -30,15 +30,6 @@ typedef struct {
 } Unk2Words;
 
 typedef struct {
-    s32 pos0;
-    s32 pos4;
-    s32 pos8;
-    s32 posc;
-    s32 pos10;
-    s32 pos14;
-} Unk6Words;
-
-typedef struct {
     s32 unk0;
     s32 unk4;
     s32 unk8;
