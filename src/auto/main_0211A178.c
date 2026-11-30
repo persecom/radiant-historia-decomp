@@ -65,8 +65,8 @@ void func_0211a178(s32 x, s32 y, s32 z) {
     m[1] = 0;
     m[2] = 0;
     m[3] = 0x1000;
-    m[5] = y;
     m[4] = x;
+    m[5] = y;
     func_0211a4e0((void *)m, data_0216f234[3] * 24 + (u8 *)data_0216f3c4, (new_var = data_0216f234)[3] * 24 + (u8 *)data_0216f3c4);
     func_0211a4e0((void *)m, data_0216f234[3] * 24 + (u8 *)data_0216f6c4, data_0216f234[3] * 24 + (u8 *)data_0216f6c4);
     data_0216f244[data_0216f234[3]] += z;
