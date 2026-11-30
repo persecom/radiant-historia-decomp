@@ -47,6 +47,7 @@ extern void func_021167f0(void *, void *);
 
 u8 *func_020ee52c(s32 arg0);
 #pragma push
+#pragma opt_loop_invariants off
 #pragma opt_peephole off
 #pragma optimization_level 3
 s32 func_020ee098(void)
