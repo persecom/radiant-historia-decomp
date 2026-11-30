@@ -88,8 +88,8 @@ extern void func_020e2788();
 extern void func_02108ffc();
     u8 *mgr = data_02160244;
     u8 *st = (*(u8 **)((u8 *)(mgr)+(0)));
-    s32 one = 1;
     s32 zero = 0;
+    s32 one = 1;
     switch ((*(u16 *)((u8 *)(st)+(0)))) {
     case 24:
         if ((*(u8 **)((u8 *)(mgr)+(0x104)))==0) {
