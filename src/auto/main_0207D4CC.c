@@ -41,8 +41,8 @@ void func_0207d4cc(void)
   volatile u8 old4;
   volatile u16 oldCount;
   volatile u16 oldRow;
-  volatile u16 oldTop;
   s32 handled = 0;
+  volatile u16 oldTop;
   switch (state[0xe])
   {
     case 0:
