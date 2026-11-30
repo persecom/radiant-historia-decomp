@@ -63,6 +63,8 @@ extern void func_020ecaa4(void *);
 extern void *func_020eca60(void);
 extern void func_020ecd10(void *, u32, u32);
 extern s16 data_02162908[2];
+typedef struct { s32 x; s32 y; } XY_02044c98;
+typedef struct { s32 a; s32 b; } AB_02044c98;
 extern u8 *data_021600f0;
 extern u32 data_0216bf84;
 extern u8 *data_02160204;
@@ -81,7 +83,7 @@ extern u8 data_02146334[];
 #pragma optimization_level 4
 
 #pragma push
-#pragma optimization_level 2
+#pragma opt_lifetimes off
 u8 func_02044c98(void)
 {
   u8 *p = data_021600a8[1];
