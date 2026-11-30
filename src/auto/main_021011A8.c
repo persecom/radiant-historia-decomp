@@ -877,8 +877,8 @@ s32 func_021011a8(void)
             (*(u8 *)(data_02160204 + 0x11c)) = one;
             (*(u8 *)(data_02160078 + 0x36)) = one;
             i = zero;
+            found = 0;
             key = 101;
-            found = zero;
             for (; i <= 7; i++) {
                 if (i == 5) continue;
                 entry = func_02021f10(i);
