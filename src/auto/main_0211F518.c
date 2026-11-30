@@ -28,7 +28,7 @@ extern void func_021205ec(s32, void *, s32);
 static inline u32 texcoord_0211fda4(s16 s,s16 t) {
 return (u16)s|((u32)(u16)t<<16);
 }
-static inline s32 texfixed_021200f4(s32 v) { return (v << 8) >> 16; }
+static inline s32 texfixed_021200f4(s32 v) { return (s32)((u32)v << 8) >> 16; }
   static inline u32 texcoord_021200f4(s32 s,s32 t) {
  s32 x=texfixed_021200f4(s), y=texfixed_021200f4(t);
  return (u16)x | ((u32)(u16)y << 16);
@@ -116,8 +116,8 @@ void func_0211f518(u8 *arg0) {
             *(volatile u32 *)0x04000440 = 2;
             func_02002c10(base + idx * 84 + 48);
         }
-        w = src[2] << 4;
         normal = (s32 *)(data_021718a4 + offset);
+        w = src[2] << 4;
         {
             long long t0 = ((long long)w * matrix[0]) >> 12;
             s32 m1 = matrix[1];
