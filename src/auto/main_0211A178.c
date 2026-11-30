@@ -51,7 +51,6 @@ extern u32 data_02155ed0[4];
 extern void func_0211c5fc(void);
 #pragma push
 #pragma optimization_level 3
-#pragma opt_reorder off
 void func_0211a178(s32 x, s32 y, s32 z) {
     s32 *new_var;
     volatile s32 m[6];
