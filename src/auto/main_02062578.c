@@ -799,3 +799,4 @@ void func_02062578(void) {
         }
     }
 }
+#pragma pop
