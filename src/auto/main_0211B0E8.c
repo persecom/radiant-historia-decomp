@@ -227,7 +227,7 @@ void func_0211b584(s32 arg0, s32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5, u
 
 #pragma push
 #pragma opt_strength_reduction on
-#pragma optimization_level 3
+#pragma optimization_level 4
 void func_0211b614(void *dst, void *src, s32 sx, s32 sy, s32 dx, s32 dy, s32 dw, s32 dh, s32 w, s32 h) {
     s32 ey = sy + h;
     s32 ex = sx + w;
