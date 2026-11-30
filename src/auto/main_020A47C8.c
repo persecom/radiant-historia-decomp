@@ -128,6 +128,8 @@ void func_020a48d0(u32 arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4, s32 arg5, s
     }
 }
 
+#pragma opt_lifetimes on
+#pragma scheduling off
 void func_020a49a4(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s32 arg5, s32 arg6, s16 arg7, s16 arg8)
 {
   S16x10_020a49a4 buf = *((const S16x10_020a49a4 *) (&data_02143360));
@@ -234,7 +236,6 @@ void func_020a49a4(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s32 arg5, s
   buf.m[7] = arg0;
   func_021098ac(&buf);
 }
-
 void func_020a4c98(s32 arg0)
 {
   int new_var4;
@@ -449,7 +450,8 @@ void func_020a5338(void) {
     data_02160134.unk04 = NULL;
 }
 
-#pragma scheduling off
+#pragma optimization_level 3
+#pragma scheduling on
 void func_020a5368(void){
 Unk20 buf=data_0214339c;
 switch(*(u16 *)data_02160134.unk04){
@@ -503,7 +505,6 @@ break;
 case 8:break;
 }
 }
-#pragma scheduling on
 void func_020a5644(u16 arg0) {
     u8 *p = data_02160134.unk04;
     if (p == NULL) {
