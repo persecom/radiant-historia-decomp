@@ -48,9 +48,10 @@ static inline void ProjectMatrices_F0FD0(const Vec_F0FD0 *pos,s32 *outX,s32 *out
 }
  static inline void ProjectMatrices_F0FD0b(const Vec_F0FD0 *pos,s32 *outX,s32 *outY,const s32 *m,const s32 *p){
  s32 z,x,y,sy,sx,py,px; s64 inv;
- x=m[9]+(s32)(((s64)pos->x*m[0]+(s64)pos->y*m[3]+(s64)pos->z*m[6])>>12);
- y=m[10]+(s32)(((s64)pos->x*m[1]+(s64)pos->y*m[4]+(s64)pos->z*m[7])>>12);
- z=m[11]+(s32)(((s64)pos->x*m[2]+(s64)pos->y*m[5]+(s64)pos->z*m[8])>>12);
+ s64 vy=pos->y, vx=pos->x, vz=pos->z;
+ y=m[10]+(s32)((vy*m[4]+vx*m[1]+vz*m[7])>>12);
+ x=m[9]+(s32)((vy*m[3]+vx*m[0]+vz*m[6])>>12);
+ z=m[11]+(s32)((vy*m[5]+vx*m[2]+vz*m[8])>>12);
  func_02002028(p[15]+(s32)(((s64)x*p[3]+(s64)y*p[7]+(s64)z*p[11])>>12));
  px=p[12]+(s32)(((s64)x*p[0]+(s64)y*p[4]+(s64)z*p[8])>>12);
  py=p[13]+(s32)(((s64)x*p[1]+(s64)y*p[5]+(s64)z*p[9])>>12);
