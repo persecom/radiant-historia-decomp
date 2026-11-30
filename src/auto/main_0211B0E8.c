@@ -48,8 +48,8 @@ static inline s32 tile_offset(s32 x, s32 y, s32 width, s32 height) {
     s32 ry = y % 32;
     s32 bx = x / 32;
     s32 rx = x % 32;
-    s32 bw = bx == width / 32 ? width % 32 : 32;
     s32 bh = by == height / 32 ? height % 32 : 32;
+    s32 bw = bx == width / 32 ? width % 32 : 32;
     return rx + (by * (width * 32) + bx * (bh * 32) + bw * ry);
 }
 extern void func_02006dc4(void *, u32);
@@ -230,10 +230,12 @@ void func_0211b584(s32 arg0, s32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5, u
 #pragma optimization_level 4
 void func_0211b614(void *dst, void *src, s32 sx, s32 sy, s32 dx, s32 dy, s32 dw, s32 dh, s32 w, s32 h) {
     s32 ey = sy + h;
-    u16 *p = (u16 *)src + 6;
     s32 ex = sx + w;
-    s32 sh = (u32)*((u16 *)src + 1) >> 3;
-    s32 sw = (u32)*(u16 *)src >> 3;
+    u32 rawW = ((u16 *)src)[0];
+    u32 rawH = ((u16 *)src)[1];
+    s32 sh = rawH >> 3;
+    s32 sw = rawW >> 3;
+    u16 *p = (u16 *)src + 6;
     s32 yy = dy;
     s32 x, xx;
     for (; sy < ey; sy++, yy++) {
@@ -323,8 +325,7 @@ void func_0211b9e8(void *dst, void *src, s32 x, s32 y, s32 dx, s32 dy, s32 dw, s
  }
 }
 
-#pragma push
-#pragma opt_loop_invariants off
+#pragma opt_lifetimes off
 void func_0211bb3c(const s32 *m, u32 *sprite, const Vec2_bb3c *translation) {
     Vec2_bb3c pos;
     s16 x = (s16)((*sprite & 0x1ff0000) >> 16);
@@ -374,4 +375,3 @@ void func_0211bb3c(const s32 *m, u32 *sprite, const Vec2_bb3c *translation) {
     pos.y += translation->y;
     *sprite = (*sprite & 0xfe00ff00) | ((pos.y >> 12) & 255) | (((pos.x >> 12) & 511) << 16);
 }
-#pragma pop
