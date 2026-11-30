@@ -129,13 +129,15 @@ void func_02015a3c(void *base, u32 count, u32 size, s32 (*compare)(const void *,
 
 }
 
-u8 *func_02015b74(u8 *input, ScanSpec_02015 *out)
+#pragma push
+#pragma optimization_level 3
+const u8 *func_02015b74(const u8 *input, ScanSpec_02015 *out)
 {
-  u8 *format;
   ScanSpec_02015 spec = data_0213ec14;
-  format = input + 1;
+  const u8 *format = input + 1;
+  s32 next = *format;
   s32 modifier;
-  s32 next;
+
   if (next == '%')
   {
     spec.conversion = next;
@@ -149,14 +151,14 @@ u8 *func_02015b74(u8 *input, ScanSpec_02015 *out)
   }
   if ((((u32) next) >= 128) ? (0) : (data_0213eb14[next] & 8))
   {
-    spec.width = (double) 0;
+    spec.width = 0;
     do
     {
       s32 width = (spec.width * 10) + (next - '0');
       next = *(++format);
       spec.width = width;
     }
-    while (((((u32) next) + 1) >= (128 + 1)) ? (0) : (data_0213eb14[next] & 8));
+    while ((((u32) next) >= 128) ? (0) : (data_0213eb14[next] & 8));
     if (spec.width == 0)
     {
       spec.conversion = 255;
@@ -170,9 +172,8 @@ u8 *func_02015b74(u8 *input, ScanSpec_02015 *out)
   {
     case 'h':
     {
-      next = format[1];
       spec.length = 2;
-      if (next == 'h')
+      if (format[1] == 'h')
       {
         spec.length = 1;
         next = *(++format);
@@ -182,9 +183,8 @@ u8 *func_02015b74(u8 *input, ScanSpec_02015 *out)
 
     case 'l':
     {
-      next = format[1];
       spec.length = 3;
-      if (next == 'l')
+      if (format[1] == 'l')
       {
         spec.length = 7;
         next = *(++format);
@@ -211,7 +211,6 @@ u8 *func_02015b74(u8 *input, ScanSpec_02015 *out)
     default:
       modifier = 0;
       break;
-
   }
 
   if (modifier)
@@ -222,46 +221,33 @@ u8 *func_02015b74(u8 *input, ScanSpec_02015 *out)
   switch (next)
   {
     case 'd':
-
     case 'i':
-
     case 'o':
-
     case 'u':
-
     case 'x':
-
     case 'X':
       if (spec.length == 9)
-    {
-      spec.conversion = 255;
-    }
+      {
+        spec.conversion = 255;
+      }
       break;
 
     case 'a':
-
     case 'A':
-
     case 'e':
-
     case 'E':
-
     case 'f':
-
     case 'F':
-
     case 'g':
-
     case 'G':
       if (((spec.length == 1) || (spec.length == 2)) || (((u8) (spec.length + 252)) <= 3))
-    {
-      spec.conversion = 255;
-    }
-    else
-      if (spec.length == 3)
-    {
-      spec.length = 8;
-    }
+      {
+        spec.conversion = 255;
+      }
+      else if (spec.length == 3)
+      {
+        spec.length = 8;
+      }
       break;
 
     case 'p':
@@ -271,14 +257,13 @@ u8 *func_02015b74(u8 *input, ScanSpec_02015 *out)
 
     case 'c':
       if (spec.length == 3)
-    {
-      spec.length = 10;
-    }
-    else
-      if (spec.length != 0)
-    {
-      spec.conversion = 255;
-    }
+      {
+        spec.length = 10;
+      }
+      else if (spec.length != 0)
+      {
+        spec.conversion = 255;
+      }
       break;
 
     case 's':
@@ -289,8 +274,7 @@ u8 *func_02015b74(u8 *input, ScanSpec_02015 *out)
       {
         spec.length = 10;
       }
-      else
-        if (spec.length != 0)
+      else if (spec.length != 0)
       {
         spec.conversion = 255;
       }
@@ -311,14 +295,13 @@ u8 *func_02015b74(u8 *input, ScanSpec_02015 *out)
       s32 invert;
       s32 end;
       s32 ch;
-      u8 *p;
       s32 n;
+      u8 *p;
       if (spec.length == 3)
       {
         spec.length = 10;
       }
-      else
-        if (spec.length != 0)
+      else if (spec.length != 0)
       {
         spec.conversion = 255;
       }
@@ -336,16 +319,14 @@ u8 *func_02015b74(u8 *input, ScanSpec_02015 *out)
       }
       while (ch && (ch != ']'))
       {
-        next = format[1];
-        spec.set[((u8) ch) >> 3] |= (u8) (1 << ch);
-        if (((next == '-') && format[2]) && (format[2] != ']'))
+        spec.set[((u8) ch) >> 3] |= (u8) (1 << (ch & 7));
+        if (((format[1] == '-') && format[2]) && (format[2] != ']'))
         {
           end = format[2];
           for (ch++; ch <= end; ch++)
           {
             spec.set[((u8) ch) >> 3] |= (u8) (1 << (ch & 7));
           }
-
           format += 3;
           ch = *format;
         }
@@ -359,11 +340,10 @@ u8 *func_02015b74(u8 *input, ScanSpec_02015 *out)
       {
         spec.conversion = 255;
       }
-      else
-        if (invert)
+      else if (invert)
       {
-        p = spec.set;
         n = 32;
+        p = spec.set;
         do
         {
           *p = (u8) (~(*p));
@@ -380,10 +360,9 @@ u8 *func_02015b74(u8 *input, ScanSpec_02015 *out)
     default:
       spec.conversion = 255;
       break;
-
   }
 
   *out = spec;
   return format + 1;
 }
-
+#pragma pop
