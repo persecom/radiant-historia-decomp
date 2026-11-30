@@ -663,7 +663,10 @@ src/auto/main_02087754.c:
     .text start:0x02087754 end:0x02087f70
 
 src/auto/main_02087F70.c:
-    .text start:0x02087f70 end:0x02088e90
+    .text start:0x02087f70 end:0x02088e10
+
+src/auto/main_02088E10.c:
+    .text start:0x02088e10 end:0x02088e90
 
 src/auto/main_02088E90.c:
     complete
