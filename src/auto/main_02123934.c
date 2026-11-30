@@ -45,16 +45,13 @@ extern void (*data_021560f0[8])(s32 *, u8 *);
 typedef struct { u32 f; } Flags_02123934;
 
 #pragma push
-#pragma opt_lifetimes off
+#pragma peephole off
 void func_02123934(const u8 *arg0)
 {
   s32 data[19];
   u32 flags = *((const u32 *) arg0);
   unsigned int new_var;
   u32 zero = 0;
-  s32 one = 0x1000;
-  s32 three = 3;
-  s32 two = 2;
   s32 scale;
   void (*fn)(s32 *, u8 *);
   if (flags & 8)
@@ -66,8 +63,8 @@ void func_02123934(const u8 *arg0)
     data[0] = 0x101810;
   }
   fn = data_021560f0[(*((const u32 *) arg0)) & 7];
-  data[1] = three;
-  data[18] = two;
+  data[1] = 3;
+  data[18] = 2;
   data[16] = zero;
   data[13] = zero;
   data[12] = (new_var = zero);
@@ -77,17 +74,17 @@ void func_02123934(const u8 *arg0)
   data[8] = zero;
   data[5] = zero;
   data[4] = new_var;
-  data[17] = one;
+  data[17] = 0x1000;
   fn(&data[2], (u8 *) arg0);
   scale = *((const s32 *) (arg0 + 0x30));
-  if (scale != one)
+  if (scale != 0x1000)
   {
     data[2] = (s32) ((((s64) scale) * data[2]) >> 12);
     data[3] = (s32) ((((s64) scale) * data[3]) >> 12);
     data[14] = (s32) ((((s64) scale) * data[14]) >> 12);
   }
   scale = *((const s32 *) (arg0 + 0x34));
-  if (scale != one)
+  if (scale != 0x1000)
   {
     data[6] = (s32) ((((s64) scale) * data[6]) >> 12);
     data[7] = (s32) ((((s64) scale) * data[7]) >> 12);
@@ -98,7 +95,7 @@ void func_02123934(const u8 *arg0)
 #pragma pop
 
 #pragma push
-#pragma opt_schedule off
+#pragma peephole off
 void func_02123a6c(u8 *arg0)
 {
   s32 sendTrans = 0;
@@ -116,8 +113,8 @@ void func_02123a6c(u8 *arg0)
     else
     {
       s32 v[3];
-      u32 x = (u64)(((s64) (*((s32 *) (arg0 + 0x4c)))) * (*((s32 *) (arg0 + 0x10))));
       s32 y = (u64)(((s64) (*((s32 *) (arg0 + 0x50)))) * (*((s32 *) (arg0 + 0x14)))) >> 12;
+      u32 x = (u64)(((s64) (*((s32 *) (arg0 + 0x4c)))) * (*((s32 *) (arg0 + 0x10))));
       x = x >> 12;
       {
         s32 az = *((s32 *) (arg0 + 0x54));
@@ -153,7 +150,8 @@ void func_02123a6c(u8 *arg0)
     func_021205ec(0x1b, arg0 + 4, 3);
   }
 }
-#pragma pop
+#pragma push
+#pragma opt_lifetimes off
 void func_02123b90(u32 *out, s32 *in, u8 *p, u32 flags)
 {
   u32 dst = p[1];
@@ -206,6 +204,7 @@ void func_02123b90(u32 *out, s32 *in, u8 *p, u32 flags)
     func_02008e38(((u8 *) data_02171264) + (src * 24), out + 4, 24);
   }
 }
+#pragma pop
 void func_02123da4(const u8 *p)
 {
   u32 v[15];
@@ -308,8 +307,8 @@ void func_02124058(s32 *arg0, u8 *arg1)
   {
     u16 h2 = *((u16 *) (arg1 + 0x2e));
     unsigned int w2 = *((u16 *) (arg1 + 0x2c));
-    s16 c = *((s16 *) (arg1 + 0x22));
     s32 y = ((-h2) << 11) + ((*((s32 *) (arg1 + 0x28))) * h2);
+    s16 c = *((s16 *) (arg1 + 0x22));
     s16 s = *((s16 *) (arg1 + 0x20));
     s32 x = ((-w2) << 11) - ((*((s32 *) (arg1 + 0x24))) * w2);
     s64 a = x * ((s64) c);
@@ -323,7 +322,7 @@ void func_02124058(s32 *arg0, u8 *arg1)
 extern void func_02002058(s32, s32);
 extern s32 func_02001ff4(void);
 #pragma push
-#pragma optimization_level 4
+#pragma opt_schedule off
 void func_02124130(s32 *__restrict arg0, u8 *__restrict arg1) {
     s32 a = *(s32 *)(arg1 + 0x18);
     s32 b = *(s32 *)(arg1 + 0x1c);
@@ -334,8 +333,8 @@ void func_02124130(s32 *__restrict arg0, u8 *__restrict arg1) {
     arg0[0] = a;
     arg0[5] = b;
     arg0[1] = 0;
-    w = (s32)(((s64)a * (((-w) << 11) - (x * w))) >> 8) + (w << 15);
-    h = (s32)(((s64)b * ((y * h) + ((-h) << 11))) >> 8) + (h << 15);
+    w = (s32)(((s64)a * (((-w) << 11) - (w * x))) >> 8) + (w << 15);
+    h = (s32)(((s64)b * ((h * y) + ((-h) << 11))) >> 8) + (h << 15);
     arg0[12] = w;
     arg0[13] = h;
     arg0[4] = 0;
