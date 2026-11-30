@@ -47,7 +47,7 @@ static inline void ProjectMatrices_F0FD0(const Vec_F0FD0 *pos,s32 *outX,s32 *out
  sy=192-sy;*outX=sx;*outY=sy;
 }
  static inline void ProjectMatrices_F0FD0b(const Vec_F0FD0 *pos,s32 *outX,s32 *outY,const s32 *m,const s32 *p){
- register s32 z,y; s32 x,sy,sx,py,px; s64 inv;
+ s32 z,x,y,sy,sx,py,px; s64 inv;
  x=m[9]+(s32)(((s64)pos->x*m[0]+(s64)pos->y*m[3]+(s64)pos->z*m[6])>>12);
  y=m[10]+(s32)(((s64)pos->x*m[1]+(s64)pos->y*m[4]+(s64)pos->z*m[7])>>12);
  z=m[11]+(s32)(((s64)pos->x*m[2]+(s64)pos->y*m[5]+(s64)pos->z*m[8])>>12);
