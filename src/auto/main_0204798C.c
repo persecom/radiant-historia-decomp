@@ -19,7 +19,8 @@ extern s32 func_020ef4c8(u8 *);
 extern s32 func_0210c2f4(u8 *, u8 *);
 extern void func_021168f8(u8 *, u8 *);
 #pragma push
-#pragma optimization_level 2
+#pragma optimization_level 3
+#pragma opt_lifetimes off
 void func_0204798c(void)
 {
     typedef struct Vec { s32 x, y, z; } Vec;
