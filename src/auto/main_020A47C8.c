@@ -451,7 +451,6 @@ void func_020a5338(void) {
 }
 
 #pragma optimization_level 3
-#pragma scheduling on
 void func_020a5368(void){
 Unk20 buf=data_0214339c;
 switch(*(u16 *)data_02160134.unk04){
