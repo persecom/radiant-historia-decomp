@@ -31,6 +31,8 @@ extern void func_020a994c(void *);
 extern void func_020a98a0(void *);
 extern void func_020a899c(void *);
 #pragma optimization_level 4
+#pragma push
+#pragma opt_peephole off
 void func_020fcea0(void) {
     s8 digits[6];
     s32 i;
