@@ -5,7 +5,7 @@ extern void func_020d9ea8(s32, s32);
 extern u8 *func_0205bad4(u8 *);
 
 #pragma push
-#pragma optimization_level 4
+#pragma optimization_level 3
 void func_02036514(u8 *arg0)
 {
     typedef struct { s32 x, y, z; } Vec;
@@ -43,9 +43,9 @@ void func_02036514(u8 *arg0)
     extern u8 *func_020ec950(s32);
     extern void func_020ec548(u8 *);
     extern void func_020de078(void);
+    s32 next = 0;
     Actor *actor = (Actor *)arg0;
     Context *ctx = (Context *)actor->ctx;
-    s32 next = 0;
     Actor *target = ctx->target;
     State *state = ctx->state;
     Vec vec;
