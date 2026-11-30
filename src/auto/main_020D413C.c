@@ -43,7 +43,6 @@ void func_020d4184(u8 *arg0) {
 
 extern void *data_02160a6c;
 extern void *data_02160244;
-#pragma optimization_level 4
 void func_020d4200(void) {
     extern void func_020d64e4(void *);
     extern u8 *func_0202c5a0(u8 *);
@@ -193,12 +192,10 @@ void func_020d4200(void) {
                     {
                         u8 *node = *(u8 **)((u8 *)data_02160a6c + 0xac);
                         while (node != NULL) {
-                            u8 *sub;
+                            u8 *sub = *(u8 **)(node + 0x128);
                             if (node != actor) {
-                                sub = *(u8 **)(node + 0x128);
                                 *(s16 *)(sub + 0x52) = 100;
                             } else {
-                                sub = *(u8 **)(node + 0x128);
                                 *(s16 *)(sub + 0x52) = -1;
                             }
                             sub[0x50] = 0;
@@ -351,6 +348,10 @@ void func_020d4200(void) {
                 break;
             case 0x38a:
                 func_0205c04c(actor);
+                break;
+            case 0x38b:
+            case 0x38c:
+            case 0x38d:
                 break;
             case 0x393:
                 func_0205c21c(actor);
