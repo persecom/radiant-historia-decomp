@@ -183,7 +183,8 @@ void func_020c96b4(u8 *arg0, u8 *arg1) {
     func_020c7930(arg1);
 }
 
-#pragma opt_lifetimes off
+#pragma push
+#pragma optimization_level 3
 u16 func_020c9744(u8 *arg0, u8 *arg1) {
  s16 x=0,y=0;
  s16 delta;
@@ -198,7 +199,7 @@ u16 func_020c9744(u8 *arg0, u8 *arg1) {
  if((s16)((value%scale)/1000) > (scale/1000)/2) result++;
  return result;
 }
-#pragma opt_lifetimes on
+#pragma pop
 u16 func_020c9808(u8 *arg0) {
     u16 vals[4];
     u16 *dst = vals;
