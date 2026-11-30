@@ -207,4 +207,3 @@ void func_021246b0(s32 *arg0, u8 *arg1) {
 
 #pragma push
 #pragma scheduling off
-#pragma pop
