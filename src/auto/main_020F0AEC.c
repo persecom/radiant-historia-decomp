@@ -46,8 +46,8 @@ static inline void ProjectMatrices_F0FD0(const Vec_F0FD0 *pos,s32 *outX,s32 *out
  sx=(s32)((inv*px+0x80000000LL)>>32);sx=((((sx+4096)>>1)<<8)+2048)>>12;
  sy=192-sy;*outX=sx;*outY=sy;
 }
- static inline void ProjectMatrices_F0FD0b(const Vec_F0FD0 *pos,s32 *outX,s32 *outY,const s32 *m,const s32 *p){
- s32 z,x,y,sy,sx,py,px; s64 inv;
+  static inline void ProjectMatrices_F0FD0b(const Vec_F0FD0 *pos,s32 *outX,s32 *outY,const s32 *m,const s32 *p){
+  s32 z,y,x,sy,sx,py,px; s64 inv;
  x=m[9]+(s32)(((s64)pos->x*m[0]+(s64)pos->y*m[3]+(s64)pos->z*m[6])>>12);
  y=m[10]+(s32)(((s64)pos->x*m[1]+(s64)pos->y*m[4]+(s64)pos->z*m[7])>>12);
  z=m[11]+(s32)(((s64)pos->x*m[2]+(s64)pos->y*m[5]+(s64)pos->z*m[8])>>12);
@@ -259,7 +259,7 @@ static inline void ProjectMatrices_F0FD0(const Vec_F0FD0 *pos,s32 *outX,s32 *out
 #pragma optimization_level 3
 void func_020f0fd0(void){
 const s32 *m;u8 *node,*obj;const s32 *p;
-struct { const s32 *p; const s32 *m; } pm;
+struct { const s32 *m; const s32 *p; } pm;
 if(!data_02160af0)return;
 node=*(u8**)(data_02160af0+0x70);
 if(node){pm.p=data_02170204;pm.m=(s32*)data_02170248;while(node){
