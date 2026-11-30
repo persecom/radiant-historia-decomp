@@ -267,7 +267,7 @@ void func_020d4200(void) {
                 if (elapsed > *(s32 *)(work + 0x30)) {
                     func_020d612c(0, 0);
                     func_020d622c();
-                    *(u32 *)(work + 0x24) = 0x383;
+                    *(u32 *)(work + 0x24) = 0x12b;
                 }
                 break;
             }
