@@ -639,18 +639,11 @@ u16 func_02118178(u8 *arg0, const s32 *arg1) {
     u16 idx = *(u16 *)(arg0 + 14);
     s32 ok = 0;
     u32 room;
-    s32 has_room;
-    if (idx <= count + 1) {
-        if (*(u16 *)(arg0 + 10) <= count) {
-            ok = 1;
-        }
+    if (idx <= count + 1 && *(u16 *)(arg0 + 10) <= count) {
+        ok = 1;
     }
     room = ok ? (u16)(count - idx + 1) : 0;
-    has_room = room >= 1;
-    if (!has_room) {
-        return 0xfffe;
-    }
-    {
+    if ((s32)(room >= 1) != 0) {
         u32 bank = *(u32 *)arg0;
         u16 cur;
         u16 *entry = (u16 *)(data_0216e274 + bank * 0x540 + 0x100 + (cur = *(volatile u16 *)(arg0 + 14)) * 32);
@@ -661,5 +654,6 @@ u16 func_02118178(u8 *arg0, const s32 *arg1) {
         *(u16 *)(arg0 + 14) = cur + 1;
         return cur;
     }
+    return 0xfffe;
 }
 #pragma pop
