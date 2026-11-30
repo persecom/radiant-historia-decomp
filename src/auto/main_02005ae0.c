@@ -79,6 +79,7 @@ extern u8 SDK_IRQ_STACKSIZE[];
 extern u16 data_0215cddc;
 
 extern s32 data_0215cde0;
+typedef struct { u32 f0; u16 f4; u16 f6; } Poll_02005ae0;
 extern void func_02005bfc(s32, s32, s32);
 extern void func_02008e24(s32, void *, s32);
 extern void func_02005c80(s32, s32, s32);
