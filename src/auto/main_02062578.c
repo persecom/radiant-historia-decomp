@@ -278,7 +278,7 @@ void func_02062578(void) {
             work[0x3b] = j;
             work[0x3a] = j;
             *(u32 *)(work + 0x60) = j;
-            *(u16 *)(*pa + 0x1e0) = j;
+            *(u16 *)(data_02160a74 + 0x1e0) = j;
             *(u16 *)(*pw + 0x48) = j;
             *(u32 *)(*pw + 0x7c) &= ~1;
             func_020d9ea8(invalid, j);
