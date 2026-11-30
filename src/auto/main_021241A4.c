@@ -83,7 +83,7 @@ void func_021242e4(s32 *arg0, u8 *arg1) {
         s32 w2 = *(u16 *)(arg1 + 0x2c);
         s32 c = *(s16 *)(arg1 + 0x22);
         s32 y = -h2 << 11;
-        s32 s = *(s16 *)(arg1 + 0x20);
+        register s32 s = *(s16 *)(arg1 + 0x20);
         s32 x = -w2 << 11;
         s64 a = (s64)c * x;
         s64 b = (s64)s * x + (s64)c * y;
@@ -113,14 +113,14 @@ void func_021243f4(s32 *arg0) {
     arg0[13] = 0;
 }
 
-void func_02124418(u8 *arg0)
+void func_02124418(const u8 *arg0)
 {
   s32 data[19];
-  u32 flags;
+  u32 flags = *((const u32 *) arg0);
   unsigned int new_var;
-  s32 scale = 0;
-  void (*fn)(s32 *, u8 *);
-  if ((*((u32 *) arg0)) & 8)
+  u32 zero = 0;
+  s32 scale;
+  if (flags & 8)
   {
     data[0] = 0x101610;
   }
@@ -128,28 +128,27 @@ void func_02124418(u8 *arg0)
   {
     data[0] = 0x101810;
   }
-  fn = data_02156110[flags & 7];
   data[1] = 3;
   data[18] = 2;
-  data[12] = (new_var = (data[13] = scale));
-  data[16] = scale;
+  data[16] = zero;
+  data[13] = zero;
+  data[12] = (new_var = zero);
   data[11] = new_var;
-  data[8] = (data[10] = scale);
-  data[9] = scale;
-  flags++;
-  flags--;
+  data[10] = zero;
+  data[9] = zero;
+  data[8] = zero;
+  data[5] = zero;
   data[4] = new_var;
-  data[5] = scale;
   data[17] = 0x1000;
-  fn(&data[2], arg0);
-  scale = *((s32 *) (arg0 + 0x30));
+  ((void (*)(s32 *, u8 *)) data_02156110[(*((const u32 *) arg0)) & 7])(&data[2], (u8 *) arg0);
+  scale = *((const s32 *) (arg0 + 0x30));
   if (scale != 0x1000)
   {
     data[2] = (s32) ((((s64) scale) * data[2]) >> 12);
     data[3] = (s32) ((((s64) scale) * data[3]) >> 12);
     data[14] = (s32) ((((s64) scale) * data[14]) >> 12);
   }
-  scale = *((s32 *) (arg0 + 0x34));
+  scale = *((const s32 *) (arg0 + 0x34));
   if (scale != 0x1000)
   {
     data[6] = (s32) ((((s64) scale) * data[6]) >> 12);
