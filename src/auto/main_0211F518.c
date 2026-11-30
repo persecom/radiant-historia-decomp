@@ -28,7 +28,7 @@ extern void func_021205ec(s32, void *, s32);
 static inline u32 texcoord_0211fda4(s16 s,s16 t) {
 return (u16)s|((u32)(u16)t<<16);
 }
-static inline s32 texfixed_021200f4(s32 v) { return (v * 256) >> 16; }
+static inline s32 texfixed_021200f4(s32 v) { return (v << 8) >> 16; }
   static inline u32 texcoord_021200f4(s32 s,s32 t) {
  s32 x=texfixed_021200f4(s), y=texfixed_021200f4(t);
  return (u16)x | ((u32)(u16)y << 16);
@@ -264,7 +264,7 @@ func_021205ec(0x1a,matrix,9);
 *(u8 **)p+=3;
 }
 
-#pragma opt_strength_reduction off
+#pragma optimization_level 3
 void func_021200f4(u8 *p){
 s32 matrix[12];
 s32 clip[16];
