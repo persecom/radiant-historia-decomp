@@ -73,8 +73,6 @@ extern void func_020e26f0(u32, s32, s32);
 #pragma push
 #pragma peephole off
 void func_02062578(void) {
-#pragma push
-#pragma optimization_level 2
     s32 one = 1;
     u8 **pg = &data_02160244;
     u8 *work = *(u8 **)*pg;
