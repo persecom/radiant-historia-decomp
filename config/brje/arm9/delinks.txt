@@ -1521,7 +1521,10 @@ src/auto/main_02126F50.c:
     .text start:0x02126f50 end:0x02127828
 
 src/auto/main_02127828.c:
-    .text start:0x02127828 end:0x02127e74
+    .text start:0x02127828 end:0x0212789c
+
+src/auto/main_0212799c_split.c:
+    .text start:0x0212789c end:0x02127e74
 
 src/auto/main_02127E74.c:
     complete
