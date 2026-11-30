@@ -17,7 +17,8 @@ extern void func_02086030(void);
 extern void func_02092010(s32,u16);
 extern void func_02089284(s32,s32);
 extern void func_020a994c(void *);
-#pragma opt_level 3
+#pragma push
+#pragma optimization_level 3
 void func_020860e4(void) {
     extern s32 func_02087754(s32);
     extern s32 func_020877b4(s32, s16);
@@ -284,7 +285,7 @@ list_sound:
     }
     case 5:
         g[0x50de] = handled; g = data_0216010c;
-        if (*(u16 *)(g + 0x48ac + g[0x50d7] * 0x40) == 0xe00) g[0x50de] = (u8)(six - 7);
+        if (*(u16 *)(g + 0x48ac + g[0x50d7] * 0x40) == 0xe00) ((s8 *)g)[0x50de] = -1;
         for (i = 0; i < 7; i = (s16)(i + 1)) {
             g = data_0216010c;
             if (g[0x614] > i)
@@ -404,3 +405,4 @@ list_sound:
         st[0] = 4; break;
     }
 }
+#pragma pop
