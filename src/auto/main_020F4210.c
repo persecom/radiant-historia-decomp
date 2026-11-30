@@ -179,13 +179,3 @@ changed=1;
 if(changed)func_02107d58(c->field_4,c->field_2,c->field_0);
 }
 #pragma pop
-void func_020f4640(void) {
-    u32 buf[3] = {0, 0, 0};
-    func_020f4668(buf);
-}
-
-void func_020f4668(void *arg0) {
-    *(Trip *)(data_02155984 + 0x20) = *(Trip *)arg0;
-    func_02107d58(*(u32 *)(data_02151fc8 + 4), *(u16 *)(data_02151fc8 + 2), *(u16 *)data_02151fc8);
-}
-
