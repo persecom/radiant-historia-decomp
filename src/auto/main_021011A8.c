@@ -84,7 +84,6 @@ s32 func_021011a8(void)
     extern u8 *func_02021f10(s32);
     u8 *context;
     s32 node_size, zero, one, two;
-    u16 id, instance;
 
     context = (*(u8 **)((u8 *)data_021626e8[0] + 0x10));
     node_size = 0x18;
