@@ -69,24 +69,28 @@ void func_021241f0(s32 *out, u8 *p)
 #pragma push
 #pragma opt_lifetimes off
 void func_021242e4(s32 *arg0, u8 *arg1) {
-s32 w=*(u16 *)(arg1+0x2c)<<12; s32 h=*(u16 *)(arg1+0x2e)<<12; s32 val;
-func_02002058(h,w);
-val=*(s16 *)(arg1+0x22); arg0[0]=val;arg0[5]=val;
-arg0[1]=(*(s16 *)(arg1+0x20)*func_02001ff4())>>12;
-func_02002058(w,h);
-{
-u16 h2=*(u16 *)(arg1+0x2e);
-u16 w2=*(u16 *)(arg1+0x2c);
-s16 c=*(s16 *)(arg1+0x22);
-s32 y=-h2<<11;
-s16 s=*(s16 *)(arg1+0x20);
-s32 x=-w2<<11;
-s64 a=(s64)c*x;
-s64 b=(s64)s*x+(s64)c*y;
-arg0[12]=(s32)((a-(s64)s*y)>>8)+(w2<<15);
-arg0[13]=(s32)(b>>8)+(h2<<15);
-}
-arg0[4]=(-*(s16 *)(arg1+0x20)*func_02001ff4())>>12;
+    s32 w = *(u16 *)(arg1 + 0x2c) << 12;
+    s32 h = *(u16 *)(arg1 + 0x2e) << 12;
+    s32 val;
+    func_02002058(h, w);
+    val = *(s16 *)(arg1 + 0x22);
+    arg0[0] = val;
+    arg0[5] = val;
+    arg0[1] = (*(s16 *)(arg1 + 0x20) * func_02001ff4()) >> 12;
+    func_02002058(w, h);
+    {
+        s32 h2 = *(u16 *)(arg1 + 0x2e);
+        s32 w2 = *(u16 *)(arg1 + 0x2c);
+        s32 c = *(s16 *)(arg1 + 0x22);
+        s32 y = -h2 << 11;
+        s32 s = *(s16 *)(arg1 + 0x20);
+        s32 x = -w2 << 11;
+        s64 a = (s64)c * x;
+        s64 b = (s64)s * x + (s64)c * y;
+        arg0[12] = (s32)((a - (s64)s * y) >> 8) + (w2 << 15);
+        arg0[13] = (s32)(b >> 8) + (h2 << 15);
+    }
+    arg0[4] = (-*(s16 *)(arg1 + 0x20) * func_02001ff4()) >> 12;
 }
 #pragma pop
 void func_021243ac(s32 *__restrict arg0, u8 *__restrict arg1) {
@@ -109,14 +113,12 @@ void func_021243f4(s32 *arg0) {
     arg0[13] = 0;
 }
 
-#pragma scheduling off
 void func_02124418(u8 *arg0)
 {
   s32 data[19];
   u32 flags;
   unsigned int new_var;
   s32 scale = 0;
-  s32 one_thousand = 0x1000;
   void (*fn)(s32 *, u8 *);
   if ((*((u32 *) arg0)) & 8)
   {
@@ -138,7 +140,7 @@ void func_02124418(u8 *arg0)
   flags--;
   data[4] = new_var;
   data[5] = scale;
-  data[17] = one_thousand;
+  data[17] = 0x1000;
   fn(&data[2], arg0);
   scale = *((s32 *) (arg0 + 0x30));
   if (scale != 0x1000)
