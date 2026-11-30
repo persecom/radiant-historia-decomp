@@ -33,7 +33,7 @@ extern s32 data_0216f3d8[];
 extern s32 data_0216f244[];
 extern s32 data_0216f3c4[][6];
 extern s32 data_0216f6c4[][6];
-void func_0211a4e0();
+void func_0211a4e0(void *, void *, void *);
 extern u32 data_02144d9c[5];
 extern u32 data_021701d8[4];
 extern u32 data_021701cc[3];
