@@ -77,7 +77,7 @@ s32 func_021011a8(void)
     extern s32 func_020f685c(u8 *, s32);
     extern s32 func_02109444(void *);
     extern void func_0210c970(void *);
-    extern void *func_0204785c(u16, u16);
+    extern void *func_0204785c(s32, s32);
     extern void func_0207cbfc(u32, u32);
     extern void func_0205440c(u8 *, s32);
     extern s32 func_020bd490(s32, u8);
@@ -466,7 +466,7 @@ s32 func_021011a8(void)
                 }
             spawn_finish:
                 (*(u8 *)((*(u8 **)(obj + 0xd0)) + 0x25)) = two;
-                (*(u8 *)((*(u8 **)(obj + 0xd0)) + 0x1)) = one;
+                (*(u8 *)((*(u8 **)(obj + 0xd0)) + 1)) = one;
                 (*(u32 *)(obj + 0xac)) |= 0x200;
                 break;
             }
@@ -755,7 +755,7 @@ s32 func_021011a8(void)
                 }
             spawn2_finish:
                 (*(u8 *)((*(u8 **)(obj + 0xd0)) + 0x25)) = two;
-                (*(u8 *)((*(u8 **)(obj + 0xd0)) + 0x1)) = one;
+                (*(u8 *)((*(u8 **)(obj + 0xd0)) + 1)) = one;
                 (*(u32 *)(obj + 0xac)) |= 0x200;
             }
             spawn_mode_done_1: ;
