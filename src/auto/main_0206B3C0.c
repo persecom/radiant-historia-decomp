@@ -3,6 +3,7 @@
 
 #pragma push
 #pragma scheduling off
+#pragma opt_propagation off
 void func_0206b3c0(u8*arg){
 #define RH_DEF(N) typedef struct { s8 data[N];} Table##N;
 #define RH_E(N,A) extern const Table##N data_02##A;
@@ -116,7 +117,7 @@ RH_T(96,1405c4)
 {
 u8 count=6;
 s32 span,twice,empty;
-u32 width;
+u16 width;
 i=0;
 if(*(s16*)(arg+0x22)!=0)count=(u8)*(s16*)(arg+0x22);
 span=16-count;
@@ -129,7 +130,7 @@ s32 second;
 if(!empty){
 u32 seed=data_0216263c[1]*data_0216263c[0]+data_0216263c[2];
 u32 random=seed;
-u32 firstVal;
+u16 firstVal;
 data_0216263c[0]=seed;
 if((u16)twice!=0)random=(seed>>16)*width;
 firstVal=(u16)(random>>16);
