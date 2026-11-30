@@ -30,7 +30,7 @@ void func_021241a4(s32 *__restrict arg0, u8 *__restrict arg1) {
 }
 
 #pragma push
-#pragma opt_lifetimes off
+#pragma optimization_level 3
 void func_021241f0(s32 *out, u8 *p)
 {
   s32 w = (*((u16 *) (p + 0x2c))) << 12;
