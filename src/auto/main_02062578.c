@@ -191,6 +191,7 @@ void func_02062578(void) {
         }
         *(u32 *)(work + 0xc) = 0x18;
     }
+#pragma pop
 
     two = 2;
     if (*(u32 *)(work + 0xc) != 0x12 && *(u32 *)(work + 0xc) != 0x15 &&
