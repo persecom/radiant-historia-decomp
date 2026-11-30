@@ -1,6 +1,7 @@
 /* 18 functions from 0x0211B0E8 to 0x0211BDE8 (main), found by ds-decomp. */
 #include "common.h"
 typedef struct { s32 x,y; } Vec2_bb3c;
+typedef struct { u16 w, h; u16 pad[4]; } Header_0211b614;
 extern const u16 data_02144d84[3][4];
 extern const u16 data_02144d6c[3][4];
 extern u32 *data_021701f8;
@@ -226,14 +227,16 @@ void func_0211b584(s32 arg0, s32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5, u
 }
 
 #pragma push
-#pragma opt_strength_reduction off
+#pragma opt_strength_reduction on
 #pragma optimization_level 4
 void func_0211b614(void *dst, void *src, s32 sx, s32 sy, s32 dx, s32 dy, s32 dw, s32 dh, s32 w, s32 h) {
     s32 ey = sy + h;
     u16 *p = (u16 *)src + 6;
     s32 ex = sx + w;
-    s32 sh = (u32)*((u16 *)src + 1) >> 3;
-    s32 sw = (u32)*(u16 *)src >> 3;
+    u16 raww = *(u16 *)src;
+    u16 rawh = *((u16 *)src + 1);
+    s32 sh = (u32)rawh >> 3;
+    s32 sw = (u32)raww >> 3;
     s32 yy = dy;
     s32 x, xx;
     for (; sy < ey; sy++, yy++) {
@@ -291,18 +294,20 @@ void func_0211b910(s32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5) {
     }
 }
 
+#pragma push
 #pragma optimization_level 4
 void func_0211b96c(s32 arg0, u16 *arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5, u32 arg6, u32 arg7) {
+    u16 c = arg1[1];
     u32 flag = 0;
     u16 a = arg1[3];
     u16 b = arg1[0];
-    u16 c = arg1[1];
     if (arg1[2] != 0) {
         flag = 1;
     }
     func_0211b584(arg0, a, flag, b, c, arg6, arg7);
     func_0211b910(arg0, (u32)arg1, arg2, arg3, arg4, arg5);
 }
+#pragma pop
 extern void func_0211b614(void *, void *, s32,s32,s32,s32,s32,s32,s32,s32);
 void func_0211b9e8(void *dst, void *src, s32 x, s32 y, s32 dx, s32 dy, s32 dw, s32 dh, s32 w, s32 h) {
  if(dx<0) {dx=-dx; x+=dx; w-=dx; dx=0;}
