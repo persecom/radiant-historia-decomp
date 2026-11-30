@@ -483,6 +483,7 @@ void func_020d93b8(void) {
     }
     func_020f4668(p);
 }
+#pragma pop
 void func_020d9a08(void)
 {
   u8 *p = data_02160258;
