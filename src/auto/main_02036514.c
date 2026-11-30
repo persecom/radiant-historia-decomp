@@ -6,6 +6,7 @@ extern u8 *func_0205bad4(u8 *);
 
 #pragma push
 #pragma optimization_level 3
+#pragma scheduling off
 void func_02036514(u8 *arg0)
 {
     typedef struct { s32 x, y, z; } Vec;
@@ -83,20 +84,24 @@ void func_02036514(u8 *arg0)
         s32 eight = 8; s32 zero = 0;
         if (!(state->flags & 1)) { func_020dd810(arg0, 0x14, next); func_020331d0((u8 *)state, 1, 1); }
         if ((state->flags & 1) && !(state->flags & 2) && (func_0205bcb0(arg0, 5) & 1)) {
-            Node *node; func_020331d0((u8 *)state, 2, 1);
+            Node *node;
+            func_020331d0((u8 *)state, 2, 1);
             for (node = (Node *)func_0205bad4((u8 *)ctx); node != NULL; node = node->next) {
                 Actor *obj = node->actor;
                 if (obj != NULL && obj->model != NULL && !(*(u32 *)(obj->model + 0x78) & 0x20)) func_020dd810((u8 *)obj, 9, zero);
             }
             state->timer30 = 0; func_0210d27c(0x6d);
         }
-        if ((state->flags & 1) && (state->flags & 2) && !(state->flags & 8) && (func_0205bcb0(arg0, 5) & 2)) { func_020dd810(arg0, 1, 0); func_020331d0((u8 *)state, 8, 1); }
+        if ((state->flags & 1) && (state->flags & 2) && !(state->flags & 8) && (func_0205bcb0(arg0, 5) & 2)) {
+            func_020dd810(arg0, 1, 0); func_020331d0((u8 *)state, 8, 1);
+        }
         if (state->flags & 2) {
             u16 done = 0; u16 total = 0; Node *node;
             for (node = (Node *)func_0205bad4((u8 *)ctx); node != NULL; node = node->next) {
                 Actor *obj = node->actor;
                 if (obj != NULL && obj->model != NULL) {
-                    total++; obj->pos.x += 0x8000;
+                    total++;
+                    obj->pos.x += 0x8000;
                     if (obj->pos.x >= state->savedTarget.x + 0xc8000) { obj->pos.x = state->savedTarget.x + 0xc8000; obj->flags &= ~2; done++; }
                 }
             }
@@ -110,43 +115,54 @@ void func_02036514(u8 *arg0)
         }
         if ((state->flags & 0x10) && func_020d2af4(zero, 2, 0x1f, 1, 0x21c)) {
             u8 *entry = func_020f0a5c(*(u16 *)(data_02160204 + 0x7c));
-            *(u32 *)(entry + 0x14) &= ~1; func_020df3f4(NULL, 2); func_020df56c(NULL, 1);
-            *(u16 *)(data_02160260 + 0x4a) = zero; func_020a2c38(*(u16 *)(data_02160260 + 0x4a), zero); next = 3;
+            *(u32 *)(entry + 0x14) &= ~1;
+            func_020df3f4(NULL, 2); func_020df56c(NULL, 1);
+            *(u16 *)(data_02160260 + 0x4a) = zero;
+            func_020a2c38(*(u16 *)(data_02160260 + 0x4a), zero);
+            next = 3;
         }
         break;
     }
     case 3: {
         s32 two = 2; s32 one = 1; s32 z = 0x259000; s32 effectId = 0x7d3;
         if (!(state->flags & 1)) {
-            actor->alpha = 100; target->alpha = 10; func_02035c3c((u8 *)target, next);
+            actor->alpha = 100; target->alpha = 10;
+            func_02035c3c((u8 *)target, next);
             target->pos = state->savedTarget; target->pos.x -= 0xc8000; actor->pos = target->pos; target->flags |= 2;
             if (!(*(u32 *)(target->model + 0x78) & 0x20)) func_020dd810((u8 *)target, next, next);
             target->unkf8 = one; func_020d2af4(0, 0x1f, 0x1f, one, 0x2bc);
             vec.x = 0x80000; vec.y = 0x60000; vec.z = z; func_020c1370(0, &vec, effectId, two, 0);
             vec.z = z + 0x1000; vec.x = 0x80000; vec.y = 0x60000; func_020c1370(one, &vec, effectId, 3, 0x80);
-            vec.x = 0x80000; vec.y = 0x60000; vec.z = z; func_020ec8cc(func_020c1370(two, &vec, effectId, 8, 0x200), 0, 0);
+            vec.x = 0x80000; vec.y = 0x60000; vec.z = z;
+            func_020ec8cc(func_020c1370(two, &vec, effectId, 8, 0x200), 0, 0);
             func_020ec8cc(func_020c1370(3, &vec, effectId, 6, 0x380), 0, 0);
-            vec = state->savedTarget; vec.y += 0xa000; func_020d9058(&vec); *(Vec *)data_02160258 = vec; func_020331d0((u8 *)state, one, one);
+            vec = state->savedTarget; vec.y += 0xa000; func_020d9058(&vec); *(Vec *)data_02160258 = vec;
+            func_020331d0((u8 *)state, one, one);
         }
         if (state->flags & 1) next = 4;
         break;
     }
     case 4: {
-        u16 i; s32 anim, x, y, ticks, z; u16 bit;
-        if (!(state->flags & 0x10)) { if (func_020d2af4(next, next - 1, next, 1, 0x2bc)) func_020331d0((u8 *)state, 0x10, 1); }
+        if (!(state->flags & 0x10)) {
+            if (func_020d2af4(next, next - 1, next, 1, 0x2bc)) func_020331d0((u8 *)state, 0x10, 1);
+        }
         if (!(state->flags & 1)) {
             if (target->pos.x < state->savedTarget.x) target->pos.x += 0x7000;
             else { actor->flags |= 2; target->pos.x = state->savedTarget.x; func_020331d0((u8 *)state, 1, 1); }
         }
         if ((state->flags & 1) && !(state->flags & 2)) {
             state->timer++;
-            if (state->timer >= 0x1e) { state->timer = 0; actor->pos = target->pos; actor->pos.x -= 0x19000; func_020dd810(arg0, 0xe, 0); func_020331d0((u8 *)state, 2, 1); }
+            if (state->timer >= 0x1e) {
+                state->timer = 0; actor->pos = target->pos; actor->pos.x -= 0x19000;
+                func_020dd810(arg0, 0xe, 0); func_020331d0((u8 *)state, 2, 1);
+            }
         }
         if ((func_0205bcb0(arg0, 1) & 1) && (state->flags & 2)) {
             if (!(*(u32 *)(target->model + 0x78) & 0x20)) func_020dd810((u8 *)target, 9, 0);
             func_0210d27c(0x72); target->unkf8 = 0;
         }
         if (state->flags & 2) {
+            u16 i; s32 anim, x, y, ticks, z; u16 bit;
             for (i = 0; i < 4; i++) {
                 switch (i) {
                 case 0: anim = 1; ticks = 3; x = target->pos.x + 0xa000; y = target->pos.y; break;
@@ -157,23 +173,39 @@ void func_02036514(u8 *arg0)
                 z = target->pos.z; bit = (u16)(0x20 << i);
                 if ((func_0205bcb0(arg0, anim) & 1) && !(state->flags & bit)) {
                     state->timer = 0; target->flags |= 0x80;
-                    state->delta.x = (x - target->pos.x) / ticks; state->delta.y = (y - target->pos.y) / ticks; state->delta.z = (z - target->pos.z) / ticks;
+                    state->delta.x = (x - target->pos.x) / ticks;
+                    state->delta.y = (y - target->pos.y) / ticks;
+                    state->delta.z = (z - target->pos.z) / ticks;
                     state->duration = ticks; func_020331d0((u8 *)state, bit, 1);
-                    switch (i) { case 0: func_0210d27c(0x6d); break; case 1: func_0210d27c(0x6e); break; case 2: func_0210d27c(0x6c); break; case 3: func_0210d27c(0x73); break; }
+                    switch (i) {
+                    case 0: func_0210d27c(0x6d); break;
+                    case 1: func_0210d27c(0x6e); break;
+                    case 2: func_0210d27c(0x6c); break;
+                    case 3: func_0210d27c(0x73); break;
+                    }
                     func_0205db90(arg0, (u8 *)target, 3, 0); func_020d9da8(0x20); func_020d9ea8(8, 0);
                 }
             }
             state->timer++;
             if (state->timer <= state->duration && state->duration != 0) {
                 target->pos.x += state->delta.x; target->pos.y += state->delta.y; target->pos.z += state->delta.z;
-                if (state->timer == state->duration) { func_020331d0((u8 *)state, 8, 1); state->timer2 = 0; state->duration = 0; state->delta.x = 0; state->delta.y = 0; state->delta.z = 0; }
+                if (state->timer == state->duration) {
+                    func_020331d0((u8 *)state, 8, 1); state->timer2 = 0; state->duration = 0;
+                    state->delta.x = 0; state->delta.y = 0; state->delta.z = 0;
+                }
             }
-            if (state->flags & 8) { state->timer2++; if (state->timer2 > 4) { target->flags &= ~0x80; func_020331d0((u8 *)state, 8, 0); } }
+            if (state->flags & 8) {
+                state->timer2++;
+                if (state->timer2 > 4) { target->flags &= ~0x80; func_020331d0((u8 *)state, 8, 0); }
+            }
         }
         if ((func_0205bcb0(arg0, 0x25) & 1) && (state->flags & 2)) {
-            func_020d907c((u8 *)target); (*(u8 **)data_02160244)[0x6c] = 1; func_020ec548(func_020ec950(0)); func_020ec548(func_020ec950(1));
-            vec.y = 0x60000; vec.z = 0x25a000; vec.x = 0x80000; func_020c1370(4, &vec, 0x7d3, 4, 0x500);
-            func_0205db90(arg0, (u8 *)target, 3, 0); func_020d9da8(0x20); func_020d9ea8(8, 0); func_0210d27c(0x73); func_020331d0((u8 *)state, 4, 1);
+            func_020d907c((u8 *)target); (*(u8 **)data_02160244)[0x6c] = 1;
+            func_020ec548(func_020ec950(0)); func_020ec548(func_020ec950(1));
+            vec.y = 0x60000; vec.z = 0x25a000; vec.x = 0x80000;
+            func_020c1370(4, &vec, 0x7d3, 4, 0x500);
+            func_0205db90(arg0, (u8 *)target, 3, 0); func_020d9da8(0x20); func_020d9ea8(8, 0);
+            func_0210d27c(0x73); func_020331d0((u8 *)state, 4, 1);
         }
         if (state->flags & 4) { state->timer30 = 0; next = 5; }
         break;
@@ -185,8 +217,13 @@ void func_02036514(u8 *arg0)
             if (target->pos.y < state->savedTarget.y + 0xb8000) target->pos.y += 0x8000;
             else { actor->flags &= ~2; func_020331d0((u8 *)state, one, one); }
         }
-        if (target->pos.y >= state->savedTarget.y + 0x10000 && !(state->flags & 2)) { func_020ec548(func_020ec950(4)); func_020331d0((u8 *)state, 2, 1); }
-        if (target->pos.y >= state->savedTarget.y + 0x50000 && !(state->flags & 4)) { vec.x = baseX; vec.z = 0x25a000; vec.y = 0x60000; func_020c1370(four, &vec, 0x7d3, 5, 0x500); func_020331d0((u8 *)state, four, 1); }
+        if (target->pos.y >= state->savedTarget.y + 0x10000 && !(state->flags & 2)) {
+            func_020ec548(func_020ec950(4)); func_020331d0((u8 *)state, 2, 1);
+        }
+        if (target->pos.y >= state->savedTarget.y + 0x50000 && !(state->flags & 4)) {
+            vec.x = baseX; vec.z = 0x25a000; vec.y = 0x60000;
+            func_020c1370(four, &vec, 0x7d3, 5, 0x500); func_020331d0((u8 *)state, four, 1);
+        }
         if (target->pos.y >= state->savedTarget.y + 0x60000 && !(state->flags & 8)) {
             func_020ec548(func_020ec950(4)); func_020ec8cc(func_020ec950(2), one, zero); func_020ec8cc(func_020ec950(3), one, zero);
             func_020331d0((u8 *)state, 8, one); func_0210d27c(0x7f);
@@ -195,13 +232,27 @@ void func_02036514(u8 *arg0)
         break;
     }
     case 9: {
-        if (!(state->flags & 1)) { state->timer++; if (state->timer >= 0x41) { (*(u8 **)data_02160244)[0x6c] = 8; state->timer = next; func_020331d0((u8 *)state, 1, 1); } }
-        if ((state->flags & 1) && !(state->flags & 2)) {
-            state->timer++; if (state->timer >= 0x15) { state->timer = 0; func_020331d0((u8 *)state, 2, 1); }
-            if (target->pos.y <= state->savedTarget.y) target->pos.y = state->savedTarget.y; else target->pos.y -= 0x8000;
+        if (!(state->flags & 1)) {
+            state->timer++;
+            if (state->timer >= 0x41) {
+                (*(u8 **)data_02160244)[0x6c] = 8; state->timer = next; func_020331d0((u8 *)state, 1, 1);
+            }
         }
-        if ((state->flags & 2) && !(state->flags & 4)) { func_020ec548(func_020ec950(2)); func_020ec548(func_020ec950(3)); vec.x = 0x80000; vec.z = 0x25a000; vec.y = 0x60000; func_020c1370(4, &vec, 0x7d3, 7, 0x500); func_020331d0((u8 *)state, 4, 1); }
-        if (state->flags & 4) { state->timer++; if (state->timer >= 2) { func_020ec548(func_020ec950(4)); func_020331d0((u8 *)state, 8, 1); } }
+        if ((state->flags & 1) && !(state->flags & 2)) {
+            state->timer++;
+            if (state->timer >= 0x15) { state->timer = 0; func_020331d0((u8 *)state, 2, 1); }
+            if (target->pos.y <= state->savedTarget.y) target->pos.y = state->savedTarget.y;
+            else target->pos.y -= 0x8000;
+        }
+        if ((state->flags & 2) && !(state->flags & 4)) {
+            func_020ec548(func_020ec950(2)); func_020ec548(func_020ec950(3));
+            vec.x = 0x80000; vec.z = 0x25a000; vec.y = 0x60000;
+            func_020c1370(4, &vec, 0x7d3, 7, 0x500); func_020331d0((u8 *)state, 4, 1);
+        }
+        if (state->flags & 4) {
+            state->timer++;
+            if (state->timer >= 2) { func_020ec548(func_020ec950(4)); func_020331d0((u8 *)state, 8, 1); }
+        }
         if (state->flags & 8) {
             actor->flags |= 2; target->flags &= ~2; func_020dd810(arg0, 0xf, 0);
             actor->pos = state->savedTarget; actor->pos.y = state->savedTarget.y + 0x54000; actor->pos.x -= 0x64000;
@@ -221,7 +272,12 @@ void func_02036514(u8 *arg0)
             state->timer++; actor->pos.x += 0x5555; actor->pos.y += 0x6aaa;
             if (state->timer >= 0xf) { state->timer = zero; func_020331d0((u8 *)state, 1, 1); }
         }
-        if ((state->flags & 2) && !(state->flags & 4)) { Effect *effect = (Effect *)func_020ec950(5); if (*(u32 *)(effect->object + 0x20) != 0) { func_020ec548(func_020ec950(5)); func_020ec548(func_020ec950(6)); func_020331d0((u8 *)state, 4, 1); } }
+        if ((state->flags & 2) && !(state->flags & 4)) {
+            Effect *effect = (Effect *)func_020ec950(5);
+            if (*(u32 *)(effect->object + 0x20) != 0) {
+                func_020ec548(func_020ec950(5)); func_020ec548(func_020ec950(6)); func_020331d0((u8 *)state, 4, 1);
+            }
+        }
         if (state->flags & 4) { state->timer30 = zero; next = 11; }
         break;
     }
@@ -229,8 +285,10 @@ void func_02036514(u8 *arg0)
         s32 zero = 0; s32 one = 1; s32 y; Node *node;
         if (!(state->flags & 1)) {
             target->flags |= 2; target->pos.y = actor->pos.y - 0x3c000; target->alpha = 0x32;
-            vec.y = 0x50000; vec.z = 0x249000; vec.x = 0xa0000; func_020ec8cc(func_020c1370(7, &vec, 0x7d3, 9, next), next, next);
-            vec.x = 0x80000; vec.y = 0x60000; vec.z = 0x46000; func_020ec8cc(func_020c1370(8, &vec, 0x7d2, next, 0x1000), next, next);
+            vec.y = 0x50000; vec.z = 0x249000; vec.x = 0xa0000;
+            func_020ec8cc(func_020c1370(7, &vec, 0x7d3, 9, next), next, next);
+            vec.x = 0x80000; vec.y = 0x60000; vec.z = 0x46000;
+            func_020ec8cc(func_020c1370(8, &vec, 0x7d2, next, 0x1000), next, next);
             func_020331d0((u8 *)state, one, one);
         }
         if ((state->flags & 1) && !(state->flags & 2)) {
@@ -239,7 +297,8 @@ void func_02036514(u8 *arg0)
             if (target->pos.y >= actor->pos.y - 0x14000) { target->pos.y = actor->pos.y - 0x14000; func_020331d0((u8 *)state, 2, 1); }
         }
         if ((state->flags & 4) && !(state->flags & 8)) {
-            func_020dd810(arg0, 0x10, zero); func_020ec8cc(func_020ec950(7), one, zero); func_020ec8cc(func_020ec950(8), one, zero);
+            func_020dd810(arg0, 0x10, zero);
+            func_020ec8cc(func_020ec950(7), one, zero); func_020ec8cc(func_020ec950(8), one, zero);
             func_0205db90(arg0, (u8 *)target, 3, zero); func_020d9da8(0x20); func_020d9ea8(8, zero);
             if (state->timer30 == 0) { func_0210d27c(0x73); state->timer30 = one; }
             func_020331d0((u8 *)state, 8, 1);
@@ -254,7 +313,9 @@ void func_02036514(u8 *arg0)
             }
             for (node = (Node *)func_0205bad4((u8 *)ctx); node != NULL; node = node->next) {
                 Actor *obj = node->actor;
-                if (obj != NULL && obj->model != NULL) { obj->pos.x = obj->savedPos.x; obj->pos.z = obj->savedPos.z; obj->pos.y = y; }
+                if (obj != NULL && obj->model != NULL) {
+                    obj->pos.x = obj->savedPos.x; obj->pos.z = obj->savedPos.z; obj->pos.y = y;
+                }
             }
             next = 0x13;
         }
@@ -263,16 +324,20 @@ void func_02036514(u8 *arg0)
     case 19: {
         if (!(state->flags & 1)) {
             u8 *entry = func_020f0a5c(*(u16 *)(data_02160204 + 0x7c)); u8 *effect;
-            *(u32 *)(entry + 0x14) |= 1; func_020df3f4(arg0, next); actor->flags &= ~2; func_020df56c(NULL, next);
+            *(u32 *)(entry + 0x14) |= 1;
+            func_020df3f4(arg0, next); actor->flags &= ~2; func_020df56c(NULL, next);
             func_020d2af4(next, next - 0x1f, next, next, 0x21c); func_020de078(); func_02035c3c((u8 *)target, 1);
-            vec.x = 0x80000; vec.y = 0x60000; vec.z = 0x1f9000; func_020ec8cc(func_020c1370(9, &vec, 0x7d4, 1, next), next, next);
-            vec.z = 0x1f9000 - 0x4000; vec.x = 0x80000; vec.y = 0x60000; effect = func_020c1370(0xa, &vec, 0x7d4, 2, 0xf80);
-            func_020ec8cc(effect, next, next); ((Effect *)effect)->scaleX = 0x800; ((Effect *)effect)->scaleY = 0x800;
+            vec.x = 0x80000; vec.y = 0x60000; vec.z = 0x1f9000;
+            func_020ec8cc(func_020c1370(9, &vec, 0x7d4, 1, next), next, next);
+            vec.z = 0x1f9000 - 0x4000; vec.x = 0x80000; vec.y = 0x60000;
+            effect = func_020c1370(0xa, &vec, 0x7d4, 2, 0xf80); func_020ec8cc(effect, next, next);
+            ((Effect *)effect)->scaleX = 0x800; ((Effect *)effect)->scaleY = 0x800;
             func_020331d0((u8 *)state, 1, 1);
         }
         if ((state->flags & 1) && !(state->flags & 2) && func_020d2af4(1, -1, 0, 0, 0x2bc)) {
-            state->savedTarget = target->pos; state->savedTarget.y -= 0x40000; func_020d907c((u8 *)&state->savedTarget);
-            (*(u8 **)data_02160244)[0x6c] = 1; func_020a2c38(*(u16 *)(data_02160260 + 0x48), 0); func_020331d0((u8 *)state, 2, 1);
+            state->savedTarget = target->pos; state->savedTarget.y -= 0x40000;
+            func_020d907c((u8 *)&state->savedTarget); (*(u8 **)data_02160244)[0x6c] = 1;
+            func_020a2c38(*(u16 *)(data_02160260 + 0x48), 0); func_020331d0((u8 *)state, 2, 1);
         }
         if ((state->flags & 2) && !(state->flags & 4)) {
             u16 total = 0; u16 done = 0; Node *node;
@@ -285,14 +350,16 @@ void func_02036514(u8 *arg0)
                 }
             }
             for (node = (Node *)func_0205bad4((u8 *)ctx); node != NULL; node = node->next) {
-                Actor *obj = node->actor; if (obj != NULL && obj->model != NULL) { obj->alpha = 0; obj->unk64 = 0; }
+                Actor *obj = node->actor;
+                if (obj != NULL && obj->model != NULL) { obj->alpha = 0; obj->unk64 = 0; }
             }
             target = ctx->target; func_02035c3c((u8 *)target, 1);
             state->savedTarget = target->pos; state->savedTarget.y -= 0x40000; func_020d907c((u8 *)&state->savedTarget);
             if (total == done) {
-                data_02160244[0x10d] = 0; func_020ec8cc(func_020ec950(9), 1, 0); func_0210d27c(0x90);
-                func_020ec8cc(func_020ec950(0xa), 1, 0); func_0205db90(arg0, (u8 *)target, 4, 0); func_020d9da8(0x20);
-                func_020d9ea8(8, 0); func_020331d0((u8 *)state, 4, 1);
+                data_02160244[0x10d] = 0;
+                func_020ec8cc(func_020ec950(9), 1, 0); func_0210d27c(0x90); func_020ec8cc(func_020ec950(0xa), 1, 0);
+                func_0205db90(arg0, (u8 *)target, 4, 0); func_020d9da8(0x20); func_020d9ea8(8, 0);
+                func_020331d0((u8 *)state, 4, 1);
             }
         }
         if (state->flags & 4) {
@@ -300,12 +367,18 @@ void func_02036514(u8 *arg0)
             effect = (Effect *)func_020ec950(9);
             if (effect != NULL) {
                 effect->scaleX += 0x100; effect->scaleY += 0x200;
-                if (effect->scaleY > 0x2000) { obj = *(u8 **)(effect->object + 8); obj[0x71] -= 3; obj = *(u8 **)(effect->object + 8); if (obj[0x71] < 2) { obj[0x71] = 0; func_020ec548((u8 *)effect); func_020331d0((u8 *)state, 8, 1); } }
+                if (effect->scaleY > 0x2000) {
+                    obj = *(u8 **)(effect->object + 8); obj[0x71] -= 3; obj = *(u8 **)(effect->object + 8);
+                    if (obj[0x71] < 2) { obj[0x71] = 0; func_020ec548((u8 *)effect); func_020331d0((u8 *)state, 8, 1); }
+                }
             }
             effect = (Effect *)func_020ec950(0xa);
             if (effect != NULL) {
                 effect->scaleX += 0x200; effect->scaleY += 0x200;
-                if (effect->scaleX > 0x2000) { obj = *(u8 **)(effect->object + 8); obj[0x71] -= 3; obj = *(u8 **)(effect->object + 8); if (obj[0x71] < 2) { obj[0x71] = 0; func_020ec548((u8 *)effect); func_020331d0((u8 *)state, 0x10, 1); } }
+                if (effect->scaleX > 0x2000) {
+                    obj = *(u8 **)(effect->object + 8); obj[0x71] -= 3; obj = *(u8 **)(effect->object + 8);
+                    if (obj[0x71] < 2) { obj[0x71] = 0; func_020ec548((u8 *)effect); func_020331d0((u8 *)state, 0x10, 1); }
+                }
             }
             if (func_020ec950(9) == NULL && func_020ec950(0xa) == NULL) next = 0x14;
         }
@@ -316,13 +389,19 @@ void func_02036514(u8 *arg0)
         if (!(state->flags & 1)) {
             actor->pos = state->savedActor; actor->pos.x += 0x32000; actor->pos.y += 0x3c000;
             func_020dd810(arg0, 0x11, next); actor->flags |= 2;
-            vec = state->savedActor; vec.x += 0x1e000; func_020d9058(&vec); func_020331d0((u8 *)state, one, one);
+            vec = state->savedActor; vec.x += 0x1e000; func_020d9058(&vec);
+            func_020331d0((u8 *)state, one, one);
         }
         if ((state->flags & 1) && !(state->flags & 2)) {
             state->timer++; actor->pos.x -= 0x1555; actor->pos.y -= 0x4000;
-            if (state->timer >= 0xf) { state->timer = 0; func_020dd810(arg0, 8, 0); func_0210d27c(0x60); func_020331d0((u8 *)state, 2, 1); }
+            if (state->timer >= 0xf) {
+                state->timer = 0; func_020dd810(arg0, 8, 0); func_0210d27c(0x60); func_020331d0((u8 *)state, 2, 1);
+            }
         }
-        if (state->flags & 2) { state->timer++; if (state->timer >= 0xc) { func_020d907c(arg0); next = 0x1a; (*(u8 **)data_02160244)[0x6c] = one; } }
+        if (state->flags & 2) {
+            state->timer++;
+            if (state->timer >= 0xc) { func_020d907c(arg0); next = 0x1a; (*(u8 **)data_02160244)[0x6c] = one; }
+        }
         break;
     }
     default: break;
