@@ -2,6 +2,7 @@
 #include "common.h"
 typedef struct { u32 words[9]; } Config_0212e860;
 typedef struct { s32 ptr, len; } Buffer_0212f178;
+typedef struct { s32 f0, f4, f8, fc, f10; } S_0212f3fc;
 static inline u32 stack_top_0212e860(u32 size,u32 base) { return ((size+3)&~3)+base; }
 extern const u32 data_0214590c;
 extern u8 data_02156e0c[], data_02156e4c[];
@@ -114,6 +115,8 @@ extern u32 data_02145914[];
 #pragma push
 #pragma opt_lifetimes on
 
+#pragma push
+#pragma opt_schedule off
 s32 func_0212f3fc(u8 *arg0, s32 arg1) {
     s32 rem;
     s32 result;
