@@ -653,7 +653,7 @@ u16 func_02118178(u8 *arg0, const s32 *arg1) {
     {
         u32 bank = *(u32 *)arg0;
         u16 cur;
-        u16 *entry = (u16 *)(data_0216e274 + bank * 0x540 + 0x100 + (cur = *(u16 *)(arg0 + 14)) * 32);
+        u16 *entry = (u16 *)(data_0216e274 + bank * 0x540 + 0x100 + (cur = *(volatile u16 *)(arg0 + 14)) * 32);
         entry[3] = arg1[0] >> 4;
         entry[7] = arg1[1] >> 4;
         entry[11] = arg1[2] >> 4;
