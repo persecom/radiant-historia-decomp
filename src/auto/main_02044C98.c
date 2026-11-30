@@ -74,6 +74,8 @@ extern void func_02059888(void);
 
 extern u8 data_02146334[];
 
+static inline s32 getY_02044c98(s16 *xy) { return xy[1]; }
+
 #pragma push
 #pragma opt_lifetimes off
 
