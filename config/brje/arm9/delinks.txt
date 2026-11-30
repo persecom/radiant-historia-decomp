@@ -416,7 +416,10 @@ src/auto/main_02045E28.c:
     .text start:0x02045e28 end:0x02045e60
 
 src/auto/main_02045E60.c:
-    .text start:0x02045e60 end:0x02046e30
+    .text start:0x02045e60 end:0x02046238
+
+src/auto/main_02046238.c:
+    .text start:0x02046238 end:0x02046e30
 
 src/auto/main_02046E30.c:
     complete
