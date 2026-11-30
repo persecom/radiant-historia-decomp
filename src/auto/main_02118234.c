@@ -18,7 +18,6 @@ extern void func_02118234(void *);
 extern void func_02118430(void *);
 #pragma push
 #pragma opt_peephole off
-#pragma opt_lifetimes off
 void func_02118234(void *arg0)
 {
   OamManager_2118234 *p = arg0;
