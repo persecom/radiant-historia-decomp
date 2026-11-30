@@ -121,7 +121,6 @@ u32 width=data_02144d84[(shape&0xc000)>>14][(shape&0xc0000000)>>30];
 {u32 a=*(u32 *)(state+0x38);*(u32 *)(state+0x38)=(a&0xfe00ffff)|(((-(width+((a<<7)>>23)))&511)<<16);}
 }
 if(func_0211c5e8(data_021701f8)){
-u32 height=data_02144d6c[(shape&0xc000)>>14][(shape&0xc0000000)>>30];
 ((Obj_0211c1f8 *)(state+0x38))->y=-(((Obj_0211c1f8 *)(state+0x38))->y+data_02144d6c[(shape&0xc000)>>14][(u32)shape>>30]);
 }
 }
@@ -161,43 +160,5 @@ if(cb)cb(data_021701f8,list,i);
     }
 }
 
-#pragma opt_common_subs off
-void func_0211c424(void *arg0, void *arg1) {
- State_0211c424 *p=(State_0211c424 *)data_021701f8;
- u16 i;
- for(i=0;i<((List_0211c424 *)arg1)->count;i++) {
-  Unk_0211c424 *entry;
-  void (*callback)(void *,void *,u16);
-  ((State_0211c424 *)data_021701f8)->enabled=1;
-  entry=((List_0211c424 *)arg1)->entries+i;
-  p->x=entry->x;
-  callback=((Callbacks_0211c424 *)arg0)->before; p->y=entry->y; p->z=entry->z;
-  if(callback) callback(data_021701f8,arg1,i);
-  if(((State_0211c424 *)data_021701f8)->enabled) func_0211c1f8(&p->x);
-  callback=((Callbacks_0211c424 *)arg0)->after;
-  if(callback) callback(data_021701f8,arg1,i);
- }
-}
-void func_0211c4ec(u8 *arg0) {
-    func_02008df0(0, arg0, 0x70);
-    *(s32 *)(arg0 + 0x0) = 0;
-    *(s32 *)(arg0 + 0x4) = 2;
-    *(s32 *)(arg0 + 0x8) = 0;
-    *(s32 *)(arg0 + 0xc) = 0;
-    *(s32 *)(arg0 + 0x24) = 0;
-    *(s32 *)(arg0 + 0x30) = 1;
-    *(s32 *)(arg0 + 0x28) = 0;
-}
-
-void func_0211c52c(u8 *arg0, s32 arg1, s32 arg2) {
-    *(s32 *)(arg0 + 0x8) = arg1;
-    *(s32 *)(arg0 + 0xc) = arg2;
-}
-
-void func_0211c538(u8 *arg0, s32 arg1, s32 arg2) {
-    *(s32 *)(arg0 + 0x1c) = arg1;
-    *(s32 *)(arg0 + 0x20) = arg2;
-}
-
 #pragma push
-#pragma opt_propagation off
+#pragma optimization_level 3
