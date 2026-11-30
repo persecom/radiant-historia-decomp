@@ -29,6 +29,8 @@ void func_021241a4(s32 *__restrict arg0, u8 *__restrict arg1) {
     arg0[4] = 0;
 }
 
+#pragma push
+#pragma opt_lifetimes off
 void func_021241f0(s32 *out, u8 *p)
 {
   s32 w = (*((u16 *) (p + 0x2c))) << 12;
@@ -65,6 +67,7 @@ void func_021241f0(s32 *out, u8 *p)
   }
   out[4] = ((-ss) * func_02001ff4()) >> 12;
 }
+#pragma pop
 
 #pragma push
 #pragma opt_lifetimes off
