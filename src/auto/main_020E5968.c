@@ -88,6 +88,7 @@ extern void func_0210d27c();
     u8 *p=data_02160a74;
     u8 *ui=data_02160110;
     s32 one=1,zero=0,two=2,count=zero;
+    s32 e=0xe;
     s32 mode=(*(u8 *)((u8 *)(data_02160260)+(0x95)));
     if(mode==1) return;
     if(mode==2) return;
