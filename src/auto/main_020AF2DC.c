@@ -1,6 +1,6 @@
 /* 1 function from 0x020AF2DC to 0x020B0B0C (main), found by ds-decomp. */
 #include "common.h"
-static inline s32 abs_020af2dc(s32 v) { if(v<0) v=-v;return v; }
+static inline s32 abs_020af2dc(s32 v) { return v < 0 ? -v : v; }
 extern u8 *func_020b3908(void), *func_020b3914(void), *func_020ade60(s32);
 extern void func_020ae004(s16,s16,s16,s16,s16,s16,s16,s16,s16);
 extern void func_020ae0f0(u32,s16,s32,s16,s16,s16);
@@ -18,6 +18,7 @@ s32 x = *(s32 *)func_020ade60(3);
 int value, delta;
 int shift;
 s16 left;
+u8 *s;
 func_02076380(*(void **)(menu+0xb8));
 func_020ae004(101,0,y,49,11,x+10,y+50,49,11);
 y+=13;
@@ -58,7 +59,8 @@ y+=13;
 func_020ae0f0(*(u16 *)(item+16),102,(s16)(x+72),y+50,8,10);
 value=*(u16 *)(item+18)+*(s16 *)(item+36);
 func_020ae0f0(value,102,(s16)(x+118),y+50,8,10);
-delta=*(u16 *)((u8 *)stats+18)+*(s16 *)((u8 *)stats+36)-value;
+s = (u8 *)stats;
+delta=*(u16 *)(s+18)+*(s16 *)(s+36)-value;
 if(delta!=0) {
 if((abs_020af2dc(delta))>=100) shift=7;
 else if((abs_020af2dc(delta))>=10) shift=0;
@@ -80,7 +82,8 @@ y+=13;
 func_020ae0f0(*(u16 *)(item+20),102,(s16)((u16)x+72u),y+50,8,10);
 value=*(u16 *)(item+22)+*(s16 *)(item+38);
 func_020ae0f0(value,102,(s16)((u16)x+118u),y+50,8,10);
-delta=*(u16 *)((u8 *)stats+22)+*(s16 *)((u8 *)stats+38)-value;
+s = (u8 *)stats;
+delta=*(u16 *)(s+22)+*(s16 *)(s+38)-value;
 if(delta!=0) {
 if((abs_020af2dc(delta))>=100) shift=7;
 else if((abs_020af2dc(delta))>=10) shift=0;
@@ -101,7 +104,8 @@ func_02076380(*(void **)(menu+0x6c));
 y+=13;
 value=*(u16 *)(item+24)+*(s16 *)(item+40);
 if(value<0) {func_020ae0f0(0,102,(s16)(x+76),y+50,8,10);} else {func_020ae0f0(value,102,(s16)((u16)x+76u),y+50,8,10);}
-delta=*(u16 *)((u8 *)stats+24)+*(s16 *)((u8 *)stats+40)-value;
+s = (u8 *)stats;
+delta=*(u16 *)(s+24)+*(s16 *)(s+40)-value;
 if(delta!=0) {
 if((abs_020af2dc(delta))>=10) shift=0;else shift=-7;
 left=shift+(s16)x;
@@ -119,7 +123,8 @@ func_020ae0f0(abs_020af2dc(delta),102,(s16)(left+98),y+52,7,8);
 func_02076380(*(void **)(menu+0x6c));
 value=*(u16 *)(item+26)+*(s16 *)(item+44);
 if(value<0) {func_020ae0f0(0,103,(s16)(x+182),y+50,8,10);} else {func_020ae0f0(value,103,(s16)((u16)x+182u),y+50,8,10);}
-delta=*(u16 *)((u8 *)stats+26)+*(s16 *)((u8 *)stats+44)-value;
+s = (u8 *)stats;
+delta=*(u16 *)(s+26)+*(s16 *)(s+44)-value;
 if(delta!=0) {
 if((abs_020af2dc(delta))>=10) shift=0;else shift=-7;
 left=shift+(s16)x;
@@ -138,7 +143,8 @@ func_02076380(*(void **)(menu+0x6c));
 y+=13;
 value=*(u16 *)(item+28)+*(s16 *)(item+42);
 if(value<0) {func_020ae0f0(0,103,(s16)((u32)x+76),y+50,8,10);} else {func_020ae0f0(value,103,(s16)(x+76),y+50,8,10);}
-delta=*(u16 *)((u8 *)stats+28)+*(s16 *)((u8 *)stats+42)-value;
+s = (u8 *)stats;
+delta=*(u16 *)(s+28)+*(s16 *)(s+42)-value;
 if(delta!=0) {
 if((abs_020af2dc(delta))>=10) shift=0;else shift=-7;
 left=shift+(s16)x;
@@ -156,7 +162,8 @@ func_020ae0f0(abs_020af2dc(delta),102,(s16)(left+98),y+52,7,8);
 func_02076380(*(void **)(menu+0x6c));
 value=*(u16 *)(item+30)+*(s16 *)(item+46);
 if(value<0) {func_020ae0f0(0,103,(s16)((u32)x+182),y+50,8,10);} else {func_020ae0f0(value,103,(s16)(x+182),y+50,8,10);}
-delta=*(u16 *)((u8 *)stats+30)+*(s16 *)((u8 *)stats+46)-value;
+s = (u8 *)stats;
+delta=*(u16 *)(s+30)+*(s16 *)(s+46)-value;
 if(delta!=0) {
 if((abs_020af2dc(delta))>=10) shift=0;else shift=-7;
 left=shift+(s16)x;
@@ -175,7 +182,8 @@ func_02076380(*(void **)(menu+0x6c));
 y+=13;
 value=*(u16 *)(item+32)+*(s16 *)(item+48);
 if(value<0) {func_020ae0f0(0,102,(s16)((u16)x+76u),y+50,8,10);} else {func_020ae0f0(value,102,(s16)((u32)x+76),y+50,8,10);}
-delta=*(u16 *)((u8 *)stats+32)+*(s16 *)((u8 *)stats+48)-value;
+s = (u8 *)stats;
+delta=*(u16 *)(s+32)+*(s16 *)(s+48)-value;
 if(delta!=0) {
 if((abs_020af2dc(delta))>=10) shift=0;else shift=-7;
 left=shift+(s16)x;
@@ -193,7 +201,8 @@ func_020ae0f0(abs_020af2dc(delta),102,(s16)(left+98),y+52,7,8);
 func_02076380(*(void **)(menu+0x6c));
 value=*(u16 *)(item+34)+*(s16 *)(item+50);
 if(value<0) {func_020ae0f0(0,102,(s16)((u16)x+182u),y+50,8,10);} else {func_020ae0f0(value,102,(s16)((u32)x+182),y+50,8,10);}
-delta=*(u16 *)((u8 *)stats+34)+*(s16 *)((u8 *)stats+50)-value;
+s = (u8 *)stats;
+delta=*(u16 *)(s+34)+*(s16 *)(s+50)-value;
 if(delta!=0) {
 if((abs_020af2dc(delta))>=10) shift=0;else shift=-7;
 left=shift+(s16)x;
