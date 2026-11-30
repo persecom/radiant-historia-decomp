@@ -53,7 +53,6 @@ void func_02123934(const u8 *arg0)
   unsigned int new_var;
   u32 zero = 0;
   s32 scale;
-  void (*fn)(s32 *, u8 *);
   if (flags & 8)
   {
     data[0] = 0x101610;
@@ -62,7 +61,6 @@ void func_02123934(const u8 *arg0)
   {
     data[0] = 0x101810;
   }
-  fn = data_021560f0[(*((const u32 *) arg0)) & 7];
   data[1] = 3;
   data[18] = 2;
   data[16] = zero;
@@ -75,7 +73,7 @@ void func_02123934(const u8 *arg0)
   data[5] = zero;
   data[4] = new_var;
   data[17] = 0x1000;
-  fn(&data[2], (u8 *) arg0);
+  ((void (*)(s32 *, u8 *)) data_021560f0[(*((const u32 *) arg0)) & 7])(&data[2], (u8 *) arg0);
   scale = *((const s32 *) (arg0 + 0x30));
   if (scale != 0x1000)
   {
@@ -307,8 +305,8 @@ void func_02124058(s32 *arg0, u8 *arg1)
   {
     u16 h2 = *((u16 *) (arg1 + 0x2e));
     unsigned int w2 = *((u16 *) (arg1 + 0x2c));
-    s32 y = ((-h2) << 11) + ((*((s32 *) (arg1 + 0x28))) * h2);
     s16 c = *((s16 *) (arg1 + 0x22));
+    s32 y = ((-h2) << 11) + ((*((s32 *) (arg1 + 0x28))) * h2);
     s16 s = *((s16 *) (arg1 + 0x20));
     s32 x = ((-w2) << 11) - ((*((s32 *) (arg1 + 0x24))) * w2);
     s64 a = x * ((s64) c);
@@ -328,15 +326,13 @@ void func_02124130(s32 *__restrict arg0, u8 *__restrict arg1) {
     s32 b = *(s32 *)(arg1 + 0x1c);
     s32 y = *(s32 *)(arg1 + 0x28);
     s32 x = *(s32 *)(arg1 + 0x24);
-    s32 h = *(u16 *)(arg1 + 0x2e);
-    s32 w = *(u16 *)(arg1 + 0x2c);
+    u16 h = *(u16 *)(arg1 + 0x2e);
+    u16 w = *(u16 *)(arg1 + 0x2c);
     arg0[0] = a;
     arg0[5] = b;
     arg0[1] = 0;
-    w = (s32)(((s64)a * (((-w) << 11) - (w * x))) >> 8) + (w << 15);
-    h = (s32)(((s64)b * ((h * y) + ((-h) << 11))) >> 8) + (h << 15);
-    arg0[12] = w;
-    arg0[13] = h;
+    arg0[12] = (s32)(((s64)a * (((-w) << 11) - (w * x))) >> 8) + (w << 15);
+    arg0[13] = (s32)(((s64)b * ((h * y) + ((-h) << 11))) >> 8) + (h << 15);
     arg0[4] = 0;
 }
 #pragma pop
