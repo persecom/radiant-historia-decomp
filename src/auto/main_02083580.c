@@ -9,9 +9,8 @@ extern void func_021098ac(void *);
 extern void func_02091cd8(void);
 extern const u16 data_02140c78[10];
 #pragma push
- #pragma optimization_level 4
- #pragma opt_loop_invariants off
- void func_02083580(void) {
+#pragma opt_lifetimes off
+void func_02083580(void) {
     typedef struct { u16 first; u16 second; } Pair;
     extern const u16 data_02140c78[10];
     extern void func_0208ccc4(u32, s16, s16);
