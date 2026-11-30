@@ -1,7 +1,8 @@
 /* 4 functions from 0x0206923C to 0x0206A158 (main), found by ds-decomp. */
 #include "common.h"
 
-#pragma optimization_level 3
+#pragma push
+#pragma optimization_level 4
 void func_0206923c(u8 *arg0)
 {
     extern void *func_02067698(u8 *, u16);
@@ -80,7 +81,7 @@ void func_0206923c(u8 *arg0)
         }
 
         e->timer = 0x1000;
-        e->phase = e->timer >> 12;
+        e->phase = 1;
         break;
 
     case 1: {
@@ -250,8 +251,6 @@ void func_0206923c(u8 *arg0)
                         break;
                     }
                 } else {
-                    s32 value;
-
                     if (RH_RANDOM(8) != 0) {
                         continue;
                     }
@@ -268,16 +267,9 @@ void func_0206923c(u8 *arg0)
                     switch (i) {
                     case 8:
                     case 9:
-                        p->scaleY = initialScale;
-                        value = ((volatile Particle *)p)->scaleY;
-                        p->scaleX = value;
-
-                        value = 0x6000;
-                        /* fallthrough */
-                    square:
-                        p->fxScaleY = value;
-                        p->fxScaleX = value;
-
+                        p->scaleX = p->scaleY = initialScale;
+                        p->fxScaleY = 0x6000;
+                        p->fxScaleX = 0x6000;
                         p->velocityY = (RH_RANDOM(4) + 4) * 0x1000;
                         break;
 
@@ -286,7 +278,7 @@ void func_0206923c(u8 *arg0)
                     case 12:
                     case 13:
                         p->scaleY = RH_RANDOM(5) + 5;
-                        p->fxScaleY = p->scaleY * 0x1000;
+                        p->fxScaleY = ((volatile Particle *)p)->scaleY * 0x1000;
 
                         p->timer = RH_RANDOM(3) + 1;
                         break;
@@ -296,26 +288,25 @@ void func_0206923c(u8 *arg0)
                     case 16:
                     case 17:
                         p->scaleY = 7;
-                        value = ((volatile Particle *)p)->scaleY;
-                        p->scaleX = value;
-
-                        value = 0x7000;
-                        goto square;
+                        p->scaleX = p->scaleY;
+                        p->fxScaleY = 0x7000;
+                        p->fxScaleX = 0x7000;
+                        p->velocityY = (RH_RANDOM(4) + 4) * 0x1000;
+                        break;
 
                     case 18:
                         p->scaleX = 8;
-                        value = 0x8000;
-                        goto tall;
+                        p->fxScaleX = 0x8000;
+                        p->fxScaleY = 0x1000;
+                        p->scaleY = active;
+                        p->velocityY = (RH_RANDOM(2) + 2) * 0x1000;
+                        break;
 
                     case 19:
                         p->scaleX = 11;
-                        value = 0xb000;
-
-                    tall:
-                        p->fxScaleX = value;
+                        p->fxScaleX = 0xb000;
                         p->fxScaleY = 0x1000;
                         p->scaleY = active;
-
                         p->velocityY = (RH_RANDOM(2) + 2) * 0x1000;
                         break;
                     }
@@ -330,6 +321,7 @@ void func_0206923c(u8 *arg0)
         e->finished = 1;
     }
 }
+#pragma pop
     extern void *func_02067698(u8 *, u16);
     extern u8 data_0213fcf4[];
     extern u32 data_0216263c[3];
