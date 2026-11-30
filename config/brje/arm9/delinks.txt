@@ -1471,7 +1471,10 @@ src/auto/main_0211DDAC.c:
     .text start:0x0211ddac end:0x0211e3ec
 
 src/auto/main_0211E3EC.c:
-    .text start:0x0211e3ec end:0x0211ea84
+    .text start:0x0211e3ec end:0x0211e860
+
+src/auto/main_0211E860.c:
+    .text start:0x0211e860 end:0x0211ea84
 
 src/auto/main_0211EA84.c:
     complete
