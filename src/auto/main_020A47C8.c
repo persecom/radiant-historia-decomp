@@ -505,6 +505,7 @@ break;
 case 8:break;
 }
 }
+#pragma scheduling off
 void func_020a5644(u16 arg0) {
     u8 *p = data_02160134.unk04;
     if (p == NULL) {
