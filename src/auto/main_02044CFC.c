@@ -66,6 +66,11 @@ extern u8 *data_021600f0;
 extern u32 data_0216bf84;
 extern u8 *data_02160204;
 extern u8 *data_021600bc;
+
+typedef struct {
+    u8 pad[0x6c];
+    u8 *volatile head;
+} S_02044cfc;
 extern u32 func_02109754(u32);
 extern void func_02059888(void);
 
@@ -81,8 +86,8 @@ extern u8 data_02146334[];
 extern void func_020544d8(void *, s32);
 extern void func_020a4c98(s32);
 
-#pragma scheduling on
-#pragma opt_lifetimes on
+#pragma push
+#pragma optimization_level 3
 void func_02044cfc(void)
 {
     s32 one = 1;
@@ -116,6 +121,7 @@ void func_02044cfc(void)
     func_020a4c98(0);
     *(u32 *)(data_021600a8[1] + 0x10) = 10;
 }
+#pragma pop
 u32 func_02044dd0(void) {
     u8 *q;
     u8 *p = data_021600a8[1];
