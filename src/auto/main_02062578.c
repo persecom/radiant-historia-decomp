@@ -70,13 +70,13 @@ extern void func_0205b524(void);
 extern void func_0205b01c(void);
 extern void *func_020d3fac(u8);
 extern void func_020e26f0(u32, s32, s32);
-#pragma optimization_level 3
+#pragma optimization_level 4
 void func_02062578(void) {
     s32 one = 1;
     u8 **pg = &data_02160244;
-    u8 **pw = &data_02160258;
     u8 *work = *(u8 **)*pg;
     s32 zero = 0;
+    u8 **pw = &data_02160258;
     s32 flag;
     s32 two;
     s32 i;
