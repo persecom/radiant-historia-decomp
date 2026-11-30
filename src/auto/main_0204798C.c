@@ -1,6 +1,8 @@
 /* 1 function from 0x0204798C to 0x020495FC (main), found by ds-decomp. */
 #include "common.h"
 
+typedef struct Vec { s32 x, y, z; } Vec;
+
 extern u8 *data_021600ac, *data_021600bc;
 extern void func_02078a40(void), func_02078e1c(void), func_02078f58(void), func_02079094(void);
 extern void func_02079174(void), func_02079374(void), func_0207963c(void);
