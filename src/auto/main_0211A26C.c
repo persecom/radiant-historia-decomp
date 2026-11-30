@@ -56,33 +56,33 @@ extern void func_0211c5fc(void);
 s32 func_02001fc0(s32);
 #pragma optimization_level 4
 
+#pragma push
+#pragma optimization_level 3
 void func_0211a26c(s32 x, s32 y)
 {
   Mtx23 m;
   u32 new_var3;
-  volatile s32 new_var2;
   Mtx23 *mp = &m;
   s32 index = (*((volatile s32 *) (&data_0216f234[3]))) * 24;
   volatile u16 *entry;
-  int new_var;
+  s32 t;
   s32 zero = 0;
   mp->v[0] = x;
   mp->v[1] = zero;
-  mp->v[4] = (mp->v[2] = zero);
+  mp->v[2] = zero;
   mp->v[3] = y;
-  mp->v[1] = (mp->v[5] = zero);
+  mp->v[4] = zero;
+  mp->v[5] = zero;
   new_var3 = (u32) data_0216f3c4;
   func_0211a4e0(mp, (void *) (new_var3 + index), (void *) (new_var3 + index));
   mp->v[0] = func_02001fc0(x);
-  new_var2 = *((volatile s32 *) (&data_0216f234[3]));
+  mp->v[1] = zero;
   mp->v[2] = zero;
-  new_var = 5;
-  {
-    s32 t = func_02001fc0(y);
-    index = new_var2 * 24;
-    mp->v[3] = t;
-  }
-  mp->v[4] = (mp->v[new_var] = zero);
+  t = func_02001fc0(y);
+  index = (*((volatile s32 *) (&data_0216f234[3]))) * 24;
+  mp->v[3] = t;
+  mp->v[4] = zero;
+  mp->v[5] = zero;
   func_0211a4e0(mp, (void *) (((u32) data_0216f6c4) + index), (void *) (((u32) data_0216f6c4) + index));
   if (!Active0211a3ac())
   {
@@ -114,6 +114,7 @@ void func_0211a26c(s32 x, s32 y)
   }
 
 }
+#pragma pop
 #pragma push
 #pragma scheduling off
 #pragma opt_peephole off
