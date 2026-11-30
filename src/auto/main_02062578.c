@@ -4,7 +4,7 @@
 extern u8 *data_02160244;
 extern u8 *data_02160258;
 extern u8 *data_02160a74;
-extern u32 data_0216263c[3];
+extern volatile u32 data_0216263c[3];
 extern u8 *data_02160080;
 extern u8 *data_02160a6c;
 extern void func_020d3c98(s32);
