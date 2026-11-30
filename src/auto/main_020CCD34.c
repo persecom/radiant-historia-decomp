@@ -10,35 +10,36 @@ extern u8 *data_02160238;
 void *func_020cda08(u32, u16);
 void *func_020cdc8c(u16, u32);
 #pragma push
-#pragma opt_loop_invariants on
+#pragma opt_reorder off
 void func_020ccd34(s32 flag) {
-Table_ccd34 a=data_02144660,b=data_02144658;
-u8 *mgr=data_02160238; u16 i,j,k,jj; s32 end,end2;
-if(flag) {
-for(i=0;i<3;i++) {
-for(j=a.v[i];j<a.v[i]+11;j++) ((u8 *)func_020cda08(2,j))[2]=0;
-for(j=b.v[i];j<b.v[i]+5;j++) { u8 *p=func_020cdc8c(j,2); if(p) p[2]=0; }
-func_020c738c(*(void **)(data_02160238+0x6f0+i*4),1,1);
-}
-for(i=0;i<3;i++) *(s32 *)(mgr+0x5b8+i*100)=0;
-for(j=a.v[3];j<a.v[3]+11;j++) ((u8 *)func_020cda08(2,j))[2]=1;
-for(j=b.v[3];j<b.v[3]+5;j++) { u8 *p=func_020cdc8c(j,2); if(p) p[2]=1; }
-*(s32 *)(mgr+0x6e4)=1;
-func_020ce170(3,mgr[0x708],1);
-} else {
-for(i=0;i<3;i++) {
-for(jj=a.v[i];jj<a.v[i]+11;jj++) {
-((u8 *)func_020cda08(2,jj))[2]=1;
-for(k=b.v[i];k<b.v[i]+5;k++) { u8 *p=func_020cdc8c(k,2); if(p) p[2]=1; }
-}
-*(s32 *)(mgr+0x5b8+i*100)=1;
-func_020ce170((u8)i,(u8)i,mgr[0x708]==i);
-}
-func_020c738c(*(void **)(data_02160238+0x6fc),1,1);
-for(j=a.v[3];j<a.v[3]+11;j++) ((u8 *)func_020cda08(2,j))[2]=0;
-for(j=b.v[3];j<b.v[3]+5;j++) { u8 *p=func_020cdc8c(j,2); if(p) p[2]=0; }
-*(s32 *)(mgr+0x6e4)=0;
-}
+    Table_ccd34 a = data_02144660, b = data_02144658;
+    u8 *mgr = data_02160238;
+    u16 i, j, jj;
+    if (flag) {
+        for (i = 0; i < 3; i++) {
+            for (jj = a.v[i]; jj < a.v[i] + 11; jj++) ((u8 *)func_020cda08(2, jj))[2] = 0;
+            for (j = b.v[i]; j < b.v[i] + 5; j++) { u8 *p = func_020cdc8c(j, 2); if (p) p[2] = 0; }
+            func_020c738c(*(void **)(data_02160238 + 0x6f0 + i * 4), 1, 1);
+        }
+        for (i = 0; i < 3; i++) *(s32 *)(mgr + 0x5b8 + i * 100) = 0;
+        for (j = a.v[3]; j < a.v[3] + 11; j++) ((u8 *)func_020cda08(2, j))[2] = 1;
+        for (j = b.v[3]; j < b.v[3] + 5; j++) { u8 *p = func_020cdc8c(j, 2); if (p) p[2] = 1; }
+        *(s32 *)(mgr + 0x6e4) = 1;
+        func_020ce170(3, mgr[0x708], 1);
+    } else {
+        for (i = 0; i < 3; i++) {
+            for (jj = a.v[i]; jj < a.v[i] + 11; jj++) {
+                ((u8 *)func_020cda08(2, jj))[2] = 1;
+                for (j = b.v[i]; j < b.v[i] + 5; j++) { u8 *p = func_020cdc8c(j, 2); if (p) p[2] = 1; }
+            }
+            *(s32 *)(mgr + 0x5b8 + i * 100) = 1;
+            func_020ce170((u8)i, (u8)i, mgr[0x708] == i);
+        }
+        func_020c738c(*(void **)(data_02160238 + 0x6fc), 1, 1);
+        for (j = a.v[3]; j < a.v[3] + 11; j++) ((u8 *)func_020cda08(2, j))[2] = 0;
+        for (j = b.v[3]; j < b.v[3] + 5; j++) { u8 *p = func_020cdc8c(j, 2); if (p) p[2] = 0; }
+        *(s32 *)(mgr + 0x6e4) = 0;
+    }
 }
 #pragma pop
 void func_020cd0ac(void) {
