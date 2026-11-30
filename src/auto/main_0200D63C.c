@@ -261,12 +261,12 @@ done:
     return 1;
 }
 
+#pragma push
 #pragma optimization_level 3
-void func_0200dbe4(s16 *arg0)
+void func_0200dbe4(const s16 *arg0)
 {
   s32 state;
   s16 d;
-  s16 n;
   if (arg0 == NULL)
   {
     *((u16 *) (data_0215f000 + 0x34)) = 0;
@@ -276,13 +276,10 @@ void func_0200dbe4(s16 *arg0)
   d = arg0[2];
   if (d != 0)
   {
-    s32 v;
     *((volatile u16 *) 0x4000280) = 0;
     *((volatile u32 *) 0x4000290) = 0x10000000;
-    n = arg0[0];
-    v = (*((volatile u32 *) 0x4000298) = d);
-    *((volatile u32 *) 0x400029c) = 0;
-    *((s32 *) (data_0215f000 + 0x1c)) = n;
+    *((volatile u64 *) 0x4000298) = (u32) (s32) d;
+    *((s32 *) (data_0215f000 + 0x1c)) = arg0[0];
     *((s32 *) (data_0215f000 + 0x20)) = d;
     while ((*((volatile u16 *) 0x4000280)) & 0x8000)
     {
@@ -298,13 +295,10 @@ void func_0200dbe4(s16 *arg0)
   d = arg0[3];
   if (d != 0)
   {
-    s32 v;
     *((volatile u16 *) 0x4000280) = 0;
     *((volatile u32 *) 0x4000290) = 0x10000000;
-    n = arg0[1];
-    v = (*((volatile u32 *) 0x4000298) = d);
-    *((volatile u32 *) 0x400029c) = 0;
-    *((s32 *) (data_0215f000 + 0x28)) = n;
+    *((volatile u64 *) 0x4000298) = (u32) (s32) d;
+    *((s32 *) (data_0215f000 + 0x28)) = arg0[1];
     *((s32 *) (data_0215f000 + 0x2c)) = d;
     while ((*((volatile u16 *) 0x4000280)) & 0x8000)
     {
@@ -320,6 +314,7 @@ void func_0200dbe4(s16 *arg0)
   func_0200813c(state);
   *((u16 *) (data_0215f000 + 0x34)) = 1;
 }
+#pragma pop
 s32 func_0200a6e4(s32,u32,s32);
 #pragma opt_propagation off
 void func_0200dcd4(u32 arg0,u32 arg1,void *arg2,u32 arg3) {
