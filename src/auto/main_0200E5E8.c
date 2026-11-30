@@ -1,5 +1,6 @@
 /* 29 functions from 0x0200E5E8 to 0x0200F244 (main), found by ds-decomp. */
 #include "common.h"
+typedef struct { u32 disp; u32 pad[1023]; u32 sub; } DispPair_0200ea34;
 extern u32 data_0215f03c[4];
 extern u8 data_0215f054[8];
 
@@ -283,8 +284,7 @@ extern s32 func_0200788c(void);
 extern void func_02005988(u32);
 extern u16 func_020081e0(void);
 extern s32 func_02011054(void);
-#pragma push
-#pragma opt_loop_invariants off
+#pragma scheduling off
 void func_0200ea34(u32 trigger, u32 logic, u32 keyPattern) {
     s32 flag = 0;
     u32 intr;
@@ -365,12 +365,8 @@ void func_0200ea34(u32 trigger, u32 logic, u32 keyPattern) {
                 func_020081a4(0x51d23);
             }
         }
-        {
-            volatile u8 *reg = (volatile u8 *)0x4000000;
-            *(volatile u32 *)reg = dispCnt;
-            reg += 0x1000;
-            *(volatile u32 *)reg = subDispCnt;
-        }
+        *(volatile u32 *)0x4000000 = dispCnt;
+        *(volatile u32 *)0x4001000 = subDispCnt;
         func_020081a4(0x360000);
     }
     (void)*(volatile u16 *)0x4000208;
@@ -384,7 +380,7 @@ void func_0200ea34(u32 trigger, u32 logic, u32 keyPattern) {
     }
     func_0200f05c((u32 *)data_0215f03c[6]);
 }
-#pragma pop
+#pragma scheduling on
 extern void func_0200e350(void);
 s32 func_0200ed20(s32 mode,s32 arg,s32 force,s32 sync) {
 switch(mode) {
