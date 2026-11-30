@@ -13,19 +13,20 @@ extern void func_020ddfd0(u8 *, s32);
 extern void func_020dd810(void *, s32, s32);
 void func_020d5648(u8 *,u8 *);
 #pragma push
-#pragma optimization_level 4
+#pragma opt_lifetimes off
 void func_020d4eb8(u8 *self) {
     u8 *state = *(u8 **)(self + 0x128);
+    u8 *ctx;
+    u8 *actor;
     u8 *cmd;
     if (!*(void **)(self + 0x120)) return;
     if ((**(u8 **)(self + 0x118)) == 0) {
         if (!func_02026ca4(*(void **)(self + 0x120))) {
-            u8 *actor = *(u8 **)(state + 8);
+            actor = *(u8 **)(state + 8);
             if (actor) {
                 switch (actor[20]) {
                 case 1:
-                case 2: {
-                    u8 *ctx;
+                case 2:
                     func_020b52f4(1);
                     if (actor[0] == 5) {
                         ctx = *(u8 **)(data_02160a74 + 0x94);
@@ -42,7 +43,7 @@ void func_020d4eb8(u8 *self) {
                         func_020a8810(*(void **)(ctx + 4), 22);
                         func_020e269c(ctx, actor, 0);
                     }
-                } break;
+                    break;
                 }
             }
         }
@@ -74,12 +75,11 @@ void func_020d4eb8(u8 *self) {
         func_02026c94(*(void **)(self + 0x120));
     } else if ((**(u8 **)(self + 0x118)) == 1) {
         if (!func_02026ca4(*(void **)(self + 0x120))) {
-            u8 *actor = *(u8 **)(state + 8);
+            actor = *(u8 **)(state + 8);
             if (actor) {
                 switch (actor[20]) {
                 case 1:
-                case 2: {
-                    u8 *ctx;
+                case 2:
                     if (actor[0] == 5) {
                         ctx = *(u8 **)(data_02160a74 + 0x94);
                         func_020b52f4(1);
@@ -105,7 +105,7 @@ void func_020d4eb8(u8 *self) {
                         func_020a8810(*(void **)(ctx + 4), 22);
                         func_020e269c(ctx, actor, *(u16 *)(data_02160080 + 0x42));
                     }
-                } break;
+                    break;
                 }
             }
         }
