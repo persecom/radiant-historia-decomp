@@ -8,11 +8,11 @@ extern void func_020a3bbc(s32);
 extern void func_021098ac(void *);
 extern void func_02091cd8(void);
 extern const u16 data_02140c78[10];
-void func_02083580(void) {
-    typedef struct {
-        u16 first;
-        u16 second;
-    } Pair;
+#pragma push
+ #pragma optimization_level 4
+ #pragma opt_loop_invariants off
+ void func_02083580(void) {
+    typedef struct { u16 first; u16 second; } Pair;
     extern const u16 data_02140c78[10];
     extern void func_0208ccc4(u32, s16, s16);
     extern void func_0209250c(s32, s32, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16);
@@ -41,14 +41,10 @@ void func_02083580(void) {
     register s32 layer = 0x8e;
     register s32 one = 1;
     register s32 zero = 0;
-    register s32 backLayer, two, four;
+    register s32 four, two, backLayer;
     u32 i;
-
     if (g[0x3f] >= 7) return;
-    if (g[0x3f] == 6) {
-        func_0208b144();
-        return;
-    }
+    if (g[0x3f] == 6) { func_0208b144(); return; }
     func_02084a70(*(u32 *)(g + 0x5fc));
     {
         const u16 *src = data_02140c78;
@@ -69,11 +65,9 @@ void func_02083580(void) {
     func_020a3bbc(0x1d);
     func_021098ac(local);
     func_02091cd8();
-
     switch (data_0216010c[0x3f]) {
     case 0: {
-        s32 row;
-        s32 x;
+        s32 row; s32 x;
         one = 0;
         do {
             two = (s16)(one * 0x53 + 3);
@@ -102,9 +96,7 @@ void func_02083580(void) {
     case 1: {
         u8 *menu;
         s32 width = 0x26;
-        s32 j;
-        u8 id;
-        s32 x;
+        s32 j; u8 id; s32 x;
         four = 0x90;
         func_0208ce74();
         menu = *(u8 **)(data_0216010c + 0x44);
@@ -119,12 +111,8 @@ void func_02083580(void) {
             backLayer = 0x15;
             for (j = 0; j < 5; j = (s16)(j + 1)) {
                 id = (u8)j;
-                if (j == 4) {
-                    id = 5;
-                    width = 0x30;
-                } else if (j == 3) {
-                    width = 0x3a;
-                }
+                if (j == 4) { id = 5; width = 0x30; }
+                else if (j == 3) { width = 0x3a; }
                 if (menu[2] == j) {
                     x = j * backLayer + 4;
                     func_0208dc14(id, (s16)x, 0x1d, layer, one);
@@ -187,11 +175,8 @@ void func_02083580(void) {
         break;
     }
     case 3: {
-        u8 *menu;
-        s16 flags;
-        s32 panelHeight = 0x8a;
-        four = 0x84;
-        two = 0x90;
+        u8 *menu; s16 flags; s32 panelHeight = 0x8a;
+        four = 0x84; two = 0x90;
         func_0208ce74();
         menu = *(u8 **)(data_0216010c + 0x44);
         if (menu == 0) return;
@@ -203,11 +188,8 @@ void func_02083580(void) {
             func_02092814(0x1e, one, 4, 0x1e, 0x7e, panelHeight, layer);
             func_0208e67c(8, 0x21, backLayer, (s8)data_0216010c[0x50dc]);
             flags = *(s16 *)(data_0216010c + 0x5382);
-            if ((flags & 2) || (flags & 4)) {
-                func_0208dea4(1, 0, 0xc5, 0x89, layer, 1);
-            } else {
-                func_0208dea4(one, zero, 0xc5, 0x89, layer, zero);
-            }
+            if ((flags & 2) || (flags & 4)) func_0208dea4(1, 0, 0xc5, 0x89, layer, 1);
+            else func_0208dea4(one, zero, 0xc5, 0x89, layer, zero);
             return;
         case 4:
         case 5:
@@ -225,21 +207,14 @@ void func_02083580(void) {
             func_0208e67c(8, 0x21, backLayer, (s8)data_0216010c[0x50de]);
             flags = *(s16 *)(data_0216010c + 0x5382);
             if (!(flags & 1)) return;
-            if ((flags & 2) || (flags & 4)) {
-                func_0208dea4(1, 0, 0xc5, 0x89, layer, 1);
-            } else {
-                func_0208dea4(one, zero, 0xc5, 0x89, layer, zero);
-            }
+            if ((flags & 2) || (flags & 4)) func_0208dea4(1, 0, 0xc5, 0x89, layer, 1);
+            else func_0208dea4(one, zero, 0xc5, 0x89, layer, zero);
             return;
         }
         break;
     }
     case 2: {
-        u8 *menu;
-        s16 flags;
-        s32 j;
-        u8 id;
-        s32 x;
+        u8 *menu; s16 flags; s32 j; u8 id; s32 x;
         s32 panelHeight = 0x8a;
         u8 **pp = &data_0216010c;
         two = 0x90;
@@ -254,11 +229,8 @@ void func_02083580(void) {
             func_02092814(0x1e, one, four, 0x1e, 0x7e, panelHeight, layer);
             func_0208e67c(8, 0x21, backLayer, (s8)data_0216010c[0x50dc]);
             flags = *(s16 *)(data_0216010c + 0x5382);
-            if ((flags & 2) || (flags & 4)) {
-                func_0208dea4(1, 0, 0xc5, 0x89, layer, 1);
-            } else {
-                func_0208dea4(one, zero, 0xc5, 0x89, layer, zero);
-            }
+            if ((flags & 2) || (flags & 4)) func_0208dea4(1, 0, 0xc5, 0x89, layer, 1);
+            else func_0208dea4(one, zero, 0xc5, 0x89, layer, zero);
             return;
         case 4:
         case 5:
@@ -266,37 +238,27 @@ void func_02083580(void) {
         case 7:
             func_02090ea8(zero, 0x1b, backLayer);
             flags = *(s16 *)(data_0216010c + 0x5382);
-            if ((flags & 2) || (flags & 4)) {
-                func_0208dea4(1, 0, 0xc5, 0x89, layer, 1);
-            } else {
-                func_0208dea4(1, zero, 0xc5, 0x89, layer, zero);
-            }
+            if ((flags & 2) || (flags & 4)) func_0208dea4(1, 0, 0xc5, 0x89, layer, 1);
+            else func_0208dea4(1, zero, 0xc5, 0x89, layer, zero);
             flags = *(s16 *)(*pp + 0x539c);
             if (!(flags & 1)) return;
-            if ((flags & 2) || (flags & 4)) {
-                func_0208dea4(4, 2, 0xc5, 0x9a, layer, one);
-            } else {
-                func_0208dea4(4, 2, 0xc5, 0x9a, layer, zero);
-            }
+            if ((flags & 2) || (flags & 4)) func_0208dea4(4, 2, 0xc5, 0x9a, layer, one);
+            else func_0208dea4(4, 2, 0xc5, 0x9a, layer, zero);
             return;
         case 8:
         case 9:
         case 10:
             func_02092814(6, zero, zero, 0x1b, 0xb4, two, backLayer);
             func_02092814(0x1e, 1, 4, 0x31, 0xaf, 0x78, layer);
-            layer = 0x8f;
-            backLayer = 0x1d;
+            layer = 0x8f; backLayer = 0x1d;
             for (j = 0; j < 5; j = (s16)(j + 1)) {
                 id = (u8)(j + 1);
                 if ((u16)(s16)(j - 3) <= 1) id = 3;
                 if (data_0216010c[0x50dd] == j) {
                     x = j * 0x15 + 4;
                     func_0208dc14(id, (s16)x, backLayer, layer, one);
-                    if (id != 3) {
-                        func_0208e000(id, (s16)x, 7, 0x26, layer);
-                    } else {
-                        func_0208e000(id, (s16)x, 7, 0x3a, layer);
-                    }
+                    if (id != 3) func_0208e000(id, (s16)x, 7, 0x26, layer);
+                    else func_0208e000(id, (s16)x, 7, 0x3a, layer);
                 } else {
                     func_0208dc14(id, (s16)(j * 0x15 + 4), backLayer, 0x8f, zero);
                 }
@@ -307,8 +269,7 @@ void func_02083580(void) {
         break;
     }
     case 4: {
-        u8 *menu;
-        s32 y;
+        u8 *menu; s32 y;
         func_0208ce74();
         menu = *(u8 **)(data_0216010c + 0x44);
         if (menu == 0) return;
@@ -327,12 +288,7 @@ void func_02083580(void) {
                     func_0208dea4(one, zero, 0xa4, 0xa0, layer, zero);
                 }
             }
-            backLayer = 2;
-            one = 8;
-            layer = 4;
-            four = 0;
-            two = 0x4f;
-            zero = 0x2a;
+            backLayer = 2; one = 8; layer = 4; four = 0; two = 0x4f; zero = 0x2a;
             do {
                 y = four * 0x2c + 0x19;
                 func_0209250c(0x21, 0, 0xac, (s16)y, two, zero, one, one, layer, backLayer, layer, backLayer, 0x8e);
@@ -343,9 +299,7 @@ void func_02083580(void) {
                 four = (s16)(four + 1);
             } while (four < 3);
             func_0209250c(0x10, 0, 0xaa, 0x17, 0x53, 0x86, 8, 8, 4, 2, 4, 2, 0x8d);
-            if (data_0216010c[0x50e1] & 2) {
-                func_02091c54(0x93, 0x42, 0xb4);
-            }
+            if (data_0216010c[0x50e1] & 2) func_02091c54(0x93, 0x42, 0xb4);
             return;
         case 2:
             func_02092814(6, zero, zero, 0x13, 0x84, 0x90, backLayer);
@@ -358,12 +312,7 @@ void func_02083580(void) {
             } else {
                 func_0208dea4(one, zero, 0xa4, 0xa0, layer, zero);
             }
-            backLayer = 2;
-            one = 8;
-            layer = 4;
-            four = 0;
-            two = 0x4f;
-            zero = 0x2a;
+            backLayer = 2; one = 8; layer = 4; four = 0; two = 0x4f; zero = 0x2a;
             do {
                 y = four * 0x2c + 0x19;
                 func_0209250c(0x21, 0, 0xac, (s16)y, two, zero, one, one, layer, backLayer, layer, backLayer, 0x8e);
@@ -382,11 +331,8 @@ void func_02083580(void) {
         break;
     }
     case 5: {
-        u8 *menu;
-        s16 flags;
-        s32 bottom = 0x90;
-        two = 0x84;
-        four = 0x8a;
+        u8 *menu; s16 flags; s32 bottom = 0x90;
+        two = 0x84; four = 0x8a;
         func_0208ce74();
         menu = *(u8 **)(data_0216010c + 0x44);
         if (menu == 0) return;
@@ -398,11 +344,8 @@ void func_02083580(void) {
             func_02092814(0x1e, one, 4, 0x1e, 0x7e, four, layer);
             func_0208e67c(8, 0x21, backLayer, (s8)data_0216010c[0x50dc]);
             flags = *(s16 *)(data_0216010c + 0x5382);
-            if ((flags & 2) || (flags & 4)) {
-                func_0208dea4(1, 0, 0xc5, 0x89, layer, 1);
-            } else {
-                func_0208dea4(one, zero, 0xc5, 0x89, layer, zero);
-            }
+            if ((flags & 2) || (flags & 4)) func_0208dea4(1, 0, 0xc5, 0x89, layer, 1);
+            else func_0208dea4(one, zero, 0xc5, 0x89, layer, zero);
             return;
         case 4:
         case 5:
@@ -419,3 +362,4 @@ void func_02083580(void) {
         break;
     }
 }
+#pragma pop
