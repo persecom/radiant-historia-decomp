@@ -146,7 +146,6 @@ void func_0207d4cc(void)
         }
       }
     }
-      break;
 
     case 2:
       func_02080c68();
