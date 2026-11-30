@@ -2,6 +2,7 @@
 #include "common.h"
 
 #pragma optimization_level 0
+#pragma optimization_level 3
 void func_0207d4cc(void)
 {
   extern u8 *data_0216010c;
