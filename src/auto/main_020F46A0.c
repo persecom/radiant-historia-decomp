@@ -58,10 +58,6 @@ extern u32 data_02162834[];
 extern void func_02002128(Vec3 *, void *, void *);
 extern s32 func_02002080(s32, u32);
 extern void func_021167ac(void *, s32);
-static inline void store0_then_call(u8 *p) {
-    *(u8 *volatile *)data_02160c3c = p;
-    func_021167ac(p, 0x4c);
-}
 extern void *data_02160c60[];
 extern void *data_02160c54[];
 s32 func_020f46a0(u16 arg0) {
@@ -127,6 +123,7 @@ void func_020f48fc(void) {
 
 #pragma push
 #pragma optimization_level 4
+#pragma opt_loop_invariants off
 void func_020f4928(void) {
     u8 *p;
     s32 i;
