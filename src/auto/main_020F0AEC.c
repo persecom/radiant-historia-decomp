@@ -265,7 +265,23 @@ node=*(u8**)(data_02160af0+0x70);
 if(node){pm.p=data_02170204;pm.m=(s32*)data_02170248;while(node){
 s32 sx,sy; s32 zero;
 obj=*(u8**)node;
-ProjectMatrices_F0FD0b((Vec_F0FD0*)(node+4),&sx,&sy,pm.m,pm.p);
+{
+const Vec_F0FD0 *pos = (Vec_F0FD0*)(node+4);
+const s32 *mm = pm.m;
+const s32 *pp = pm.p;
+s64 vx = pos->x, vy = pos->y, vz = pos->z;
+s32 z,x,y,py,px; s64 inv;
+x=mm[9]+(s32)((vx*mm[0]+vy*mm[3]+vz*mm[6])>>12);
+y=mm[10]+(s32)((vx*mm[1]+vy*mm[4]+vz*mm[7])>>12);
+z=mm[11]+(s32)((vx*mm[2]+vy*mm[5]+vz*mm[8])>>12);
+func_02002028(pp[15]+(s32)(((s64)x*pp[3]+(s64)y*pp[7]+(s64)z*pp[11])>>12));
+px=pp[12]+(s32)(((s64)x*pp[0]+(s64)y*pp[4]+(s64)z*pp[8])>>12);
+py=pp[13]+(s32)(((s64)x*pp[1]+(s64)y*pp[5]+(s64)z*pp[9])>>12);
+inv=func_02001fd0();
+sy=(s32)((inv*py+0x80000000LL)>>32);sy=(sy+4096)>>1;sy=((sy<<7)+(sy<<6)+2048)>>12;
+sx=(s32)((inv*px+0x80000000LL)>>32);sx=((((sx+4096)>>1)<<8)+2048)>>12;
+sy=192-sy;
+}
 if(!(*(u32*)(node+20)&16)){u32 id=*(u16*)(obj+0x1b8);if(id>10000&&id<10999){if(sx<-48||sx>304||sy<-48||sy>256)goto next;}}
 zero=0;
 if(*(u32*)(node+20)&1){u32 param;if(*(u32*)(obj+0xf4))func_0210bcc8(obj);func_021205ec(0x17,data_02170248,12);func_021205ec(0x19,obj+0xa0,12);param=0x1f0080;func_021205ec(0x29,&param,1);func_0211e078(obj);}
