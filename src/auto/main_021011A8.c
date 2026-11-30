@@ -2,7 +2,7 @@
 #include "common.h"
 
 #pragma push
-#pragma optimization_level 4
+#pragma optimization_level 3
 s32 func_021011a8(void)
 {
     typedef struct { s32 x, y, z; } Vec11a8;
@@ -586,7 +586,8 @@ s32 func_021011a8(void)
     }
     if (func_0210cc54(data_02155674)) {
         u8 idx;
-        s32 anim, v, instance, id;
+        s32 anim, v;
+        u16 instance, id;
         u8 *record, *file, *secondary, *node, *obj;
         file = func_0210c594(0x60, data_02155c3c);
         (*(u8 **)(file + 0)) = func_0210957c(two);
@@ -877,9 +878,9 @@ s32 func_021011a8(void)
             (*(u8 *)(data_02160204 + 0x11c)) = one;
             (*(u8 *)(data_02160078 + 0x36)) = one;
             i = zero;
-            found = 0;
             key = 101;
             for (; i <= 7; i++) {
+                found = zero;
                 if (i == 5) continue;
                 entry = func_02021f10(i);
                 if (entry == NULL) continue;
@@ -896,9 +897,9 @@ s32 func_021011a8(void)
             (*(u8 *)(data_02160204 + 0x11c)) = one;
             (*(u8 *)(data_02160078 + 0x36)) = one;
             i = zero;
-            found = 0;
             key = 102;
             for (; i <= 7; i++) {
+                found = zero;
                 if (i == 5) continue;
                 entry = func_02021f10(i);
                 if (entry == NULL) continue;
@@ -915,9 +916,9 @@ s32 func_021011a8(void)
             (*(u8 *)(data_02160204 + 0x11c)) = one;
             (*(u8 *)(data_02160078 + 0x36)) = one;
             i = zero;
-            found = 0;
             key = 103;
             for (; i <= 7; i++) {
+                found = zero;
                 if (i == 5) continue;
                 entry = func_02021f10(i);
                 if (entry == NULL) continue;
@@ -952,3 +953,4 @@ s32 func_021011a8(void)
 error_11a8:
     return 0;
 }
+#pragma pop
