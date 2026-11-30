@@ -92,7 +92,6 @@ void func_0207d4cc(void)
       {
         *((s16 *) ((data_0216010c + (0x51ae & 0xff)) + (0x51ae & (~0xff)))) |= 2;
       }
-        break;
     }
     else
     {
