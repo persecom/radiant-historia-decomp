@@ -43,7 +43,7 @@ void func_020d4184(u8 *arg0) {
 
 extern void *data_02160a6c;
 extern void *data_02160244;
-#pragma optimization_level 3
+#pragma optimization_level 2
 void func_020d4200(void) {
     extern void func_020d64e4(void *);
     extern u8 *func_0202c5a0(u8 *);
@@ -196,10 +196,9 @@ void func_020d4200(void) {
                             u8 *sub = *(u8 **)(node + 0x128);
                             if (node != actor) {
                                 *(s16 *)(sub + 0x52) = 100;
-                                goto reset_node;
+                            } else {
+                                *(s16 *)(sub + 0x52) = -1;
                             }
-                            *(s16 *)(sub + 0x52) = -1;
-                        reset_node:
                             sub[0x50] = 0;
                             func_02022454(sub);
                             node = *(u8 **)(node + 0x16c);
