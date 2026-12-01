@@ -1421,7 +1421,7 @@ s32 func_020fe83c(void)
     u8 *obj;
     if ((*((u8 *) (data_02160204 + 0x7a))) != zero)
     {
-      return 1;
+      return one;
     }
     id = func_0210ce5c();
     instance = func_0210ce5c();
