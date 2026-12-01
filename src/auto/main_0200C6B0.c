@@ -177,9 +177,8 @@ s32 func_0200c6b0(u8 *arg0)
     }
 
   }
-  return 0;
-}
-#pragma pop
+      return 0;
+  }
 s32 func_0200ca2c(void *arg0) {
     void *r3 = *(void **)((u8 *)arg0 + 0x8);
     u32 r4 = *(u32 *)((u8 *)arg0 + 0x34);
