@@ -1,3 +1,1 @@
-
-/* DELETE THIS FILE - breaks ninja with duplicate _agent_dump.o */
-/* DELETE THIS FILE - breaks ninja with duplicate _agent_dump.o */
+/* intentionally empty — should be deleted; duplicate of _agent_dump.c */
