@@ -588,7 +588,6 @@ s32 func_021011a8(void)
                                                                               u8 idx;
             s32 anim, v;
             s32 instance, id;
-            s32 keep = 3;
             u8 *record, *file, *secondary, *node, *obj;
             file = func_0210c594(0x60, data_02155c3c);
             (*(u8 **)(file + 0)) = func_0210957c(two);
@@ -615,7 +614,7 @@ s32 func_021011a8(void)
           (*(u32 *)(obj + 0xac)) |= 0x200;
           func_02052240(obj);
           (*(s32 *)(obj + 0x58)) = 0x1000;
-          (*(s32 *)(obj + 0x78)) = keep;
+          (*(s32 *)(obj + 0x78)) = 3;
         id = (*(u16 *)(obj + 0x8e));
         if ((u32)id > 1000U && (u32)id < 5000U) {
             func_020477dc(obj, two, zero);
