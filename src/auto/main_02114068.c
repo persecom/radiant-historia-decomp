@@ -133,8 +133,8 @@ extern u32 data_0216bf8c[4];
 
 extern void func_021167ac(void *, s32);
 extern u8 data_0216bfcc[];
-extern void func_020094e0(u8);
-extern void func_02009558(u8, s32);
+extern void func_020094e0(u32, u32, u32, u32);
+extern void func_02009558(u32, u32, u32);
 
 extern void func_021142f0();
 
@@ -143,12 +143,14 @@ extern void func_02114160(u8 *);
 #pragma opt_propagation off
 
 #pragma push
-#pragma opt_strength_reduction off
+#pragma opt_common_subexpressions off
 void func_02114068(u8 *arg0) {
     u8 *p = *(u8 **)(arg0 + 4);
-    func_020094e0(arg0[0x3c]);
-    if (*(s32 *)(p + 0x1c)) {
-        func_02009558(arg0[0x3c], 0xffff);
+    s32 v;
+    func_020094e0(arg0[0x3c], 0, 0, 0);
+    v = *(s32 *)(p + 0x1c);
+    if (v != 0) {
+        func_02009558(arg0[0x3c], 0xffff, v);
     }
     func_02114160(arg0);
     *(s32 *)(arg0 + 0x30) = func_02009d2c();
