@@ -114,9 +114,9 @@ void func_0211a26c(s32 x, s32 y)
   }
 
 }
+
 #pragma push
-#pragma scheduling off
-#pragma opt_peephole off
+#pragma opt_schedule off
 void func_0211a3ac(s32 sine, s32 cosine)
 {
   s32 storage[6];
