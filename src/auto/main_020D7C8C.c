@@ -34,7 +34,7 @@ extern void func_021168f8(void*,void*);
 extern char data_02151454[],data_0215147c[],data_02151484[];
 extern char data_0215142c[];
 extern u32 data_0216263c[3];
-extern void func_02005e80(void *, const char *, s32, s32);
+extern void func_02005e80(void *, const char *, ...);
 extern void *func_021092d8(void *);
 extern int func_02092ab0(void *, int);
 extern int func_02092994(void *, int);
@@ -52,7 +52,9 @@ extern void func_0202fad8(void *);
 
 #pragma push
 #pragma opt_schedule off
-#pragma optimization_level 4
+#pragma opt_peephole off
+#pragma opt_common_subs off
+#pragma opt_dead_code off
 s32 func_020d7c8c(s32 a,s32 b,s32 c,u32 match,u16 index,s16 *out,s32 *text) {
  char name[64];
  s32 zz;
