@@ -8,7 +8,7 @@ extern u16 data_021626a8;
 extern s32 func_02064b84(s32, s32, s32, s32);
 extern void func_0210d27c(s32);
 extern s32 func_020df38c(s32, s32);
-#pragma optimization_level 4
+#pragma optimization_level 2
 #pragma push
 #pragma opt_lifetimes off
 void func_020e5968(void) {
