@@ -1552,7 +1552,7 @@ s32 func_020fe83c(void)
           if (((u32 *) flags)[flag / 32] & (1U << (flag % 32)))
           {
             func_02047490(obj);
-            return 1;
+            return one;
           }
           *((u32 *) (obj + 0xac)) |= 0x80000;
           if (data_02160200 != NULL)
