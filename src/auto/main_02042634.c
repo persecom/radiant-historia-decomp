@@ -14,6 +14,7 @@ void func_021099f8(void *, s32);
 extern const u16 data_0213f1a8[10];
 extern u32 data_021600f0, data_021600b8, data_02160200;
 #pragma push
+#pragma optimization_level 3
 #pragma opt_loop_invariants off
 void func_02042634(void) {
  typedef struct { s16 v[10]; } Draw;
@@ -30,7 +31,9 @@ void func_02042634(void) {
  extern void func_0204690c(u32, s32);
  extern void func_02044ba0(u16);
  extern u32 func_0207c578(void);
- u8 *player = (u8 *)func_02021f10(0);
+ s32 zero = 0;
+ s32 keep = zero;
+ u8 *player = (u8 *)func_02021f10(keep);
  Draw menu; Fill bars; Draw notice; Draw object; Draw hp; Draw mp;
  Draw left; Draw rightDetail; Draw rightDetailText; Draw leftDetail;
  Draw leftDetailText; Draw other; Draw otherDetail; Draw otherDetailText; Fade fade;
@@ -40,8 +43,8 @@ void func_02042634(void) {
   u8 *current = *(u8 **)(data_021600a8 + 4); u32 idle = (*(s32 *)(current + 0x7c)); s32 i;
   menu = *(const Draw *)(const void *)data_0213f294;
   if ((*(s32 *)(current + 0x10)) == 6 && idle == 0) {
-   func_020a3bbc(4); i = 0;
-   menu.v[1] = i; menu.v[2] = i; menu.v[3] = 0x2f; menu.v[4] = 0x1b;
+   func_020a3bbc(4); i = zero;
+   menu.v[1] = zero; menu.v[2] = zero; menu.v[3] = 0x2f; menu.v[4] = 0x1b;
    menu.v[7] = 0x28a; menu.v[8] = 0x2f; menu.v[9] = 0x1b;
    for (; i < 3; i++) {
     if ((*(s8 *)(*(u8 **)(data_021600a8 + 4) + 0x36c)) != i) (*(volatile u32 *)0x04000480) = 0x4e73;
@@ -64,10 +67,10 @@ void func_02042634(void) {
     if ((*(u8 *)(*(u8 **)(data_021600a8 + 4) + 0x335)) > 8) (*(u8 *)(*(u8 **)(data_021600a8 + 4) + 0x335)) = 8;
    } else (*(u8 *)(g + 0x335))--;
    (*(volatile u32 *)0x040004a4) = 0x1f0080;
-   bars.v[4] = 0x100; bars.v[5] = 0x10; bars.v[6] = 0; bars.v[1] = 0;
+   bars.v[4] = 0x100; bars.v[5] = 0x10; bars.v[6] = zero; bars.v[1] = zero;
    bars.v[2] = (*(u8 *)(*(u8 **)(data_021600a8 + 4) + 0x335)) * 2 - 0x10;
    ((void (*)(void *))func_021099f8)(&bars);
-   bars.v[1] = 0; bars.v[2] = 0xc0 - (*(u8 *)(*(u8 **)(data_021600a8 + 4) + 0x335)) * 2;
+   bars.v[1] = zero; bars.v[2] = 0xc0 - (*(u8 *)(*(u8 **)(data_021600a8 + 4) + 0x335)) * 2;
    ((void (*)(void *))func_021099f8)(&bars);
   }
  }
@@ -75,10 +78,10 @@ void func_02042634(void) {
  if ((*(u8 *)((u8 *)data_02160204 + 0x121)) & 1) {
   if (!((*(u8 *)((u8 *)data_02160204 + 0x121)) & 2)) func_020a3bbc(0x23);
   else func_020a3bbc(0x24);
-  notice.v[7] = 0x2bc; notice.v[8] = 0x28; notice.v[1] = 0; notice.v[2] = 0;
+  notice.v[7] = 0x2bc; notice.v[8] = 0x28; notice.v[1] = zero; notice.v[2] = zero;
   notice.v[3] = 0x28; notice.v[4] = 0xe; notice.v[9] = 0xe; notice.v[5] = 0xd8; notice.v[6] = 4;
   func_021098ac(&notice);
-  (*(u8 *)((u8 *)data_02160204 + 0x121)) = 0;
+  (*(u8 *)((u8 *)data_02160204 + 0x121)) = zero;
  }
  func_020469ac();
  func_0204690c((*(u16 *)((u8 *)data_021600b8 + 0x1a)), (*(u8 *)((u8 *)data_021600b8 + 0x18)));
@@ -89,8 +92,8 @@ void func_02042634(void) {
   for (node = (*(u8 **)(*(u8 **)(data_021600a8 + 4) + 0x8ac)); node != 0; node = (*(u8 **)(node + 0xc))) {
    if ((*(u8 *)(node + 6)) != 0) {
     func_02044ba0((*(u16 *)(node + 4)));
-    object.v[1] = 0; object.v[2] = 0; object.v[3] = 0x100; object.v[4] = 0xc0;
-    object.v[8] = 0x100; object.v[9] = 0xc0; object.v[5] = 0; object.v[6] = 0;
+    object.v[1] = zero; object.v[2] = zero; object.v[3] = 0x100; object.v[4] = 0xc0;
+    object.v[8] = 0x100; object.v[9] = 0xc0; object.v[5] = zero; object.v[6] = zero;
     func_021098ac(&object);
    }
   }
@@ -190,11 +193,11 @@ void func_02042634(void) {
      leftDetailText.v[6] = baseY; leftDetailText.v[7]++; leftDetailText.v[5] = leftDetail.v[5];
      g = *(u8 **)(data_021600a8 + 4);
      if ((*(s32 *)(g + 0x880)) == 0) {
-      (*(s32 *)(g + 0x884)) = 0; g = *(u8 **)(data_021600a8 + 4);
+      (*(s32 *)(g + 0x884)) = zero; g = *(u8 **)(data_021600a8 + 4);
       leftDetailText.v[6] += (s16)(((*(u16 *)(g + 0x876)) * 7) / 3);
       leftDetailText.v[9] = 14 + ((*(u16 *)(g + 0x876)) * -14) / 3;
       if ((*(u16 *)(g + 0x876)) < 3) (*(u16 *)(g + 0x876))++;
-      else (*(s32 *)(g + 0x87c)) = 0;
+      else (*(s32 *)(g + 0x87c)) = zero;
      }
      func_020a3bbc(0x19); finalDetail = &leftDetailText;
     } else {
@@ -215,7 +218,7 @@ void func_02042634(void) {
       rightDetailText.v[6] += (s16)(((*(u16 *)(g + 0x876)) * 7) / 3);
       rightDetailText.v[9] = 14 + ((*(u16 *)(g + 0x876)) * -14) / 3;
       if ((*(u16 *)(g + 0x876)) < 3) (*(u16 *)(g + 0x876))++;
-      else (*(s32 *)(g + 0x87c)) = 0;
+      else (*(s32 *)(g + 0x87c)) = zero;
      }
      func_020a3bbc(0x18); finalDetail = &rightDetailText;
     }
@@ -279,21 +282,21 @@ void func_02042634(void) {
     otherDetailText.v[6] = baseY; otherDetailText.v[7]++; otherDetailText.v[5] = otherDetail.v[5];
     g = *(u8 **)(data_021600a8 + 4);
     if ((*(s32 *)(g + 0x840)) == 0) {
-     (*(s32 *)(g + 0x844)) = 0; g = *(u8 **)(data_021600a8 + 4);
+     (*(s32 *)(g + 0x844)) = zero; g = *(u8 **)(data_021600a8 + 4);
      otherDetailText.v[6] += (s16)(((*(u16 *)(g + 0x836)) * 7) / 3);
      otherDetailText.v[9] = 14 + ((*(u16 *)(g + 0x836)) * -14) / 3;
-     (*(s32 *)(g + 0x844)) = 0; g = *(u8 **)(data_021600a8 + 4);
+     (*(s32 *)(g + 0x844)) = zero; g = *(u8 **)(data_021600a8 + 4);
      if ((*(u16 *)(g + 0x836)) < 3) (*(u16 *)(g + 0x836))++;
-     else (*(s32 *)(g + 0x83c)) = 0;
+     else (*(s32 *)(g + 0x83c)) = zero;
     }
     func_020a3bbc(0x22); func_021098ac(&otherDetailText);
    }
   }
  }
- (*(s32 *)(*(u8 **)(data_021600a8 + 4) + 0x840)) = 0;
- (*(s32 *)(*(u8 **)(data_021600a8 + 4) + 0x880)) = 0;
- (*(s32 *)(*(u8 **)(data_021600a8 + 4) + 0x848)) = 0;
- (*(s32 *)(*(u8 **)(data_021600a8 + 4) + 0x888)) = 0;
+ (*(s32 *)(*(u8 **)(data_021600a8 + 4) + 0x840)) = zero;
+ (*(s32 *)(*(u8 **)(data_021600a8 + 4) + 0x880)) = zero;
+ (*(s32 *)(*(u8 **)(data_021600a8 + 4) + 0x848)) = zero;
+ (*(s32 *)(*(u8 **)(data_021600a8 + 4) + 0x888)) = zero;
  if ((*(u8 *)(*(u8 **)(data_021600a8 + 4) + 0x8b8)) != 0) {
   u8 *g;
   fade = *(const Fade *)(const void *)data_0213f1b8;
