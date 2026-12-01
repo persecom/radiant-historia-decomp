@@ -94,7 +94,7 @@ void func_02123934(const u8 *arg0)
 
 #pragma push
 #pragma peephole off
-#pragma opt_schedule off
+#pragma scheduling off
 void func_02123a6c(u8 *arg0)
 {
   s32 sendTrans = 0;
