@@ -591,10 +591,10 @@ s32 func_021011a8(void)
         file = func_0210c594(0x60, data_02155c3c);
         (*(u8 **)(file + 0)) = func_0210957c(two);
         if ((*(u8 **)(file + 0)) == NULL) return zero;
-        id = (u16)func_0210ce5c();
-        instance = (u16)func_0210ce5c();
-        if (func_0204785c(id, instance) != NULL) goto already_exists_final;
-        obj = func_02046f90(id, instance);
+                  id = func_0210ce5c();
+          instance = func_0210ce5c();
+          if (func_0204785c((u16)id, (u16)instance) != NULL) goto already_exists_final;
+          obj = func_02046f90((u16)id, (u16)instance);
         (*(u32 *)(obj + 0x84)) = (*(u32 *)(obj + 0x80));
         if (id != 2000) {
             secondary = func_020e9fe8((void *)6001, (u16)(instance + 3001));
