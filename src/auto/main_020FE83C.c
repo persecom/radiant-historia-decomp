@@ -573,12 +573,12 @@ s32 func_020fe83c(void)
     else
     {
       obj = func_02047820((u16) func_0210ce5c());
-      if (obj == NULL)
-      {
-        return 0;
-      }
-      anim = func_0210ce5c();
-      goto animation_shared;
+              if (obj == NULL)
+        {
+          return zero;
+        }
+        anim = func_0210ce5c();
+        goto animation_shared;
     }
     animation_done:
     return 1;
