@@ -555,7 +555,7 @@ next_char:
         return *(f64 *)out;
     }
 }
-#pragma opt_propagation on
+#pragma pop
 f64 func_02017edc(const char *str, char **endptr) {
     f64 value;
     s32 chars_scanned;
