@@ -1,4 +1,4 @@
-#pragma push
+/* removed: temporary func_02036514 extract; safe to delete this file */
 #pragma optimization_level 4
 void func_02036514(u8 *arg0)
 {
