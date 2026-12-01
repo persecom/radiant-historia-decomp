@@ -378,10 +378,10 @@ s32 func_020fe83c(void)
     *((s32 *) (obj + 0x50)) = *((s32 *) (context + 0x20));
     goto success_490;
     fail_490:
-    return 0;
+    return zero;
 
     success_490:
-    return 1;
+    return one;
 
   }
   if (func_0210cc54(data_02155494))
