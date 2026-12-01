@@ -1,1 +1,2 @@
-static int _agent_dump_keep;
+/* moved to _agent_dump_conflict.c */
+
