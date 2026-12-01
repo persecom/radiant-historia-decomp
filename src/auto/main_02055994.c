@@ -59,17 +59,14 @@ extern void func_0205196c(void *);
 void *func_02055dd8(u16);
 #pragma push
 #pragma optimization_level 3
-
 void func_02055994(void)
 {
   u8 *p = data_021600c0;
   u8 i;
   u8 *new_var;
-  u16 *new_var3;
   u8 j;
   u8 k;
   u8 *n;
-  int new_var2;
   if (!p[0])
   {
     return;
@@ -87,9 +84,8 @@ void func_02055994(void)
       n = func_02055dd8(2);
       *((s16 *) (n + 16)) = 4;
       new_var = p + 2;
-      new_var3 = (u16 *) new_var;
       *((s16 *) (n + 12)) = 125;
-      *new_var3 = 0;
+      *((u16 *) (p + 2)) = 0;
       p[1] = 1;
       break;
 
@@ -104,8 +100,7 @@ void func_02055994(void)
     {
       n = func_02055dd8(2);
       n[2] = 1;
-      new_var2 = 0;
-      *((u16 *) (p + 2)) = new_var2;
+      *((u16 *) (p + 2)) = 0;
       p[1] = 2;
     }
       break;
@@ -117,12 +112,12 @@ void func_02055994(void)
       if ((*((s16 *) (n + 16))) >= 84)
     {
       p[1] = 3;
-      *new_var3 = 0;
+      *((u16 *) (p + 2)) = 0;
     }
       break;
 
     case 3:
-      if ((*new_var3) > 6)
+      if ((*((u16 *) (p + 2))) > 6)
     {
       p[1] = 4;
     }
@@ -187,7 +182,6 @@ void func_02055994(void)
 
   ++(*((u16 *) (p + 2)));
 }
-#pragma pop
 void func_02055bac(void) {
 u8 *node = *(u8 **)(data_021600c0 + 0x34);
 s16 sp[10];
