@@ -466,10 +466,10 @@ s32 func_020fe83c(void)
     *((s32 *) ((*((u8 **) ((*((u8 **) (obj + 0x108))) + 0))) + 0x18)) = two;
     goto success_4a8;
     fail_4a8:
-    return 0;
+    return zero;
 
     success_4a8:
-    return 1;
+    return one;
 
   }
   if (func_0210cc54(data_021554ac))
