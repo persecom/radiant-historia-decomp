@@ -69,7 +69,7 @@ void func_0207b398(void) {
             hit = 0;
             node = *(u8 **)(s + 4);
             while (node != NULL) {
-                register u8 *obj = *(u8 **)(node + 0x2c);
+                u8 *obj = *(u8 **)(node + 0x2c);
                 u16 uid;
                 u16 id;
                 node = *(u8 **)(node + 0x3c);
