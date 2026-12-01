@@ -293,7 +293,8 @@ out[4]=(-ss*func_02001ff4())>>12;
 }
 
 #pragma push
-#pragma opt_lifetimes off
+#pragma opt_schedule off
+#pragma opt_common_subs off
 void func_02124058(s32 *arg0, u8 *arg1)
 {
   s32 w = (*((u16 *) (arg1 + 0x2c))) << 12;
@@ -309,7 +310,7 @@ void func_02124058(s32 *arg0, u8 *arg1)
     u16 h2 = *((u16 *) (arg1 + 0x2e));
     unsigned int w2 = *((u16 *) (arg1 + 0x2c));
     s16 c = *((s16 *) (arg1 + 0x22));
-    s32 y = ((*((s32 *) (arg1 + 0x28))) * h2) + ((-h2) << 11);
+    s32 y = ((-h2) << 11) + ((*((s32 *) (arg1 + 0x28))) * h2);
     s16 s = *((s16 *) (arg1 + 0x20));
     s32 x = ((-w2) << 11) - ((*((s32 *) (arg1 + 0x24))) * w2);
     s64 a = x * ((s64) c);
