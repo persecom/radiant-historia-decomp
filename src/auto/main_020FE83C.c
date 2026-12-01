@@ -223,7 +223,7 @@ s32 func_020fe83c(void)
           *((s32 *) (obj + 0)) = *((s32 *) (context + 0x1c));
           *((s32 *) (obj + 8)) = *((s32 *) (context + 0x24));
         }
-        return 1;
+        return one;
       }
       if (obj != NULL)
       {
