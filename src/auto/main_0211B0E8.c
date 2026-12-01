@@ -52,6 +52,24 @@ static inline s32 tile_offset(s32 x, s32 y, s32 width, s32 height) {
     s32 bh = by == height / 32 ? height % 32 : 32;
     return rx + (by * (width * 32) + bx * (bh * 32) + bw * ry);
 }
+static inline s32 tile_offset_a(s32 x, s32 y, s32 width, s32 height) {
+    s32 by = y / 32;
+    s32 ry = y % 32;
+    s32 bx = x / 32;
+    s32 rx = x % 32;
+    s32 bw = bx == width / 32 ? width % 32 : 32;
+    s32 bh = by == height / 32 ? height % 32 : 32;
+    return rx + (by * (width * 32) + bx * (bh * 32) + bw * ry);
+}
+static inline s32 tile_offset_b(s32 x, s32 y, s32 width, s32 height) {
+    s32 by = y / 32;
+    s32 ry = y % 32;
+    s32 bx = x / 32;
+    s32 rx = x % 32;
+    s32 bw = bx == width / 32 ? width % 32 : 32;
+    s32 bh = by == height / 32 ? height % 32 : 32;
+    return rx + (by * (width * 32) + bx * (bh * 32) + bw * ry);
+}
 extern void func_02006dc4(void *, u32);
 extern u32 data_02145ba4;
 extern void func_02008690(u32, void *, void *, u32, u32);
@@ -230,14 +248,24 @@ void func_0211b584(s32 arg0, s32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5, u
 #pragma optimization_level 4
 void func_0211b614(void *dst, void *src, s32 sx, s32 sy, s32 dx, s32 dy, s32 dw, s32 dh, s32 w, s32 h) {
     s32 ey = sy + h;
+    u16 *p = (u16 *)src + 6;
     s32 ex = sx + w;
     u32 rawW = ((u16 *)src)[0];
     u32 rawH = ((u16 *)src)[1];
     s32 sh = rawH >> 3;
     s32 sw = rawW >> 3;
-    u16 *p = (u16 *)src + 6;
     s32 yy = dy;
     s32 x, xx;
+    s32 shm = sh % 32;
+    s32 shc = sh / 32;
+    s32 dhc = dh / 32;
+    s32 swc = sw / 32;
+    s32 swm = sw % 32;
+    s32 sw32 = sw * 32;
+    s32 dwc = dw / 32;
+    s32 dwm = dw % 32;
+    s32 dw32 = dw * 32;
+    s32 dhm = dh % 32;
     for (; sy < ey; sy++, yy++) {
         for (x = sx, xx = dx; x < ex; x++, xx++) {
             u16 *q = p + tile_offset(x, sy, sw, sh);
@@ -331,7 +359,7 @@ void func_0211bb3c(const s32 *m, u32 *sprite, const Vec2_bb3c *translation) {
     Vec2_bb3c pos;
     s16 x = (s16)((*sprite & 0x1ff0000) >> 16);
     s16 y;
-    s32 mode, w, h;
+    s32 w, h, mode;
     if (x > 255) x |= 0xff00;
     pos.x = x << 12;
     y = *sprite & 255;
