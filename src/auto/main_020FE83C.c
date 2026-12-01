@@ -502,6 +502,9 @@ s32 func_020fe83c(void)
       obj = (u8 *) 0;
       switch (*((u8 *) (entry + 0)))
       {
+        case 0:
+          return 0;
+
         case 4:
 
         case 14:
@@ -511,9 +514,6 @@ s32 func_020fe83c(void)
         case 15:
           v = *((u16 *) (entry + 2));
           break;
-
-        case 0:
-          return 0;
 
       }
 
