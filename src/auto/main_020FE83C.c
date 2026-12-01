@@ -872,7 +872,7 @@ s32 func_020fe83c(void)
       }
       func_020477dc(obj, anim, zero);
     }
-    return 1;
+    return one;
   }
   if (func_0210cc54(data_0215550c))
   {
