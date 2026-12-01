@@ -5,15 +5,31 @@ extern f64 func_02016fc4(s32, void *, void *, s32 *, s32 *);
 extern void func_02016c84(void);
 extern void func_0201e014(f64);
 extern s32 data_02160034;
+#pragma push
+#pragma opt_propagation off
+#pragma optimization_level 3
 f64 func_02016fc4(s32 arg0, void *arg1, void *arg2, s32 *arg3, s32 *arg4) {
     typedef s32 (*Reader)(void *, s32, s32);
-    typedef struct { u8 sign; u8 pad; s16 exponent; u8 length; u8 digits[32]; } Decimal;
+    typedef struct {
+        u8 sign;
+        u8 pad;
+        s16 exponent;
+        u8 length;
+        u8 digits[32];
+    } Decimal;
     typedef struct { u8 bytes[9]; } Text9;
     typedef struct { u8 bytes[5]; } Text5;
-    typedef union { u8 bytes[8]; f64 value; } DoubleBits;
+    typedef union {
+        u8 bytes[8];
+        f64 value;
+    } DoubleBits;
     typedef union {
         u8 payload[42];
-        struct { u8 payload_prefix[32]; Text9 inf_copy; u8 padding_4f; } parts;
+        struct {
+            u8 payload_prefix[32];
+            Text9 inf_copy;
+            u8 padding_4f;
+        } parts;
     } Payload;
     extern const u8 data_0213ec44[9];
     extern const u8 data_0213ec3c[5];
@@ -539,7 +555,7 @@ next_char:
         return *(f64 *)out;
     }
 }
-
+#pragma opt_propagation on
 f64 func_02017edc(const char *str, char **endptr) {
     f64 value;
     s32 chars_scanned;
