@@ -7,7 +7,7 @@ extern double _dadd(double, double);
 extern double _dsub(double, double);
 extern int _dgr(double, double);
 extern double func_0201e014(double);
-extern double func_02020c58(double, double);
+extern double _ddiv(double, double);
 extern double func_0201f800(u32);
 extern double func_02020058(double);
 extern u32 data_02145c2c;

@@ -36,7 +36,7 @@ void func_020211f0(void *arg0, s32 arg1);
 void func_0202147c(s32 arg0);
 void func_02021514(void);
 void func_02021bd0(s32);
-double func_02020c58(double a, double b) { return a / b; }
+double _ddiv(double a, double b) { return a / b; }
 
 void func_0202119c(void) {
 }

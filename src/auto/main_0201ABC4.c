@@ -3,7 +3,7 @@
 extern s32 data_02160034;
 extern double data_02160044;
 extern double func_0201e6a8(double);
-extern double func_02020c58(double,double);
+extern double _ddiv(double,double);
 extern double _dsub(double,double);
 extern double _dmul(double,double);
 extern double _dadd(double,double);
@@ -82,11 +82,11 @@ double y,z,l;
 if(hx<0x00100000) {
 if(((hx&0x7fffffff)|lx)==0) {
 data_02160034=33;
-return func_02020c58(-18014398509481984.0,data_02160044);
+return _ddiv(-18014398509481984.0,data_02160044);
 }
 if(hx<0) {
 data_02160034=33;
-return func_02020c58(_dsub(x,x),data_02160044);
+return _ddiv(_dsub(x,x),data_02160044);
 }
 k-=54;
 x=_dmul(x,18014398509481984.0);
