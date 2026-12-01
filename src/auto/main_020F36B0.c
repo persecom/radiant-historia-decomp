@@ -91,9 +91,19 @@ const s32 *m=(s32 *)data_02170248,*p=(s32 *)data_02170204;
 s32 x,y,z;
 s32 px,py,sx,sy;
 long long inv;
-x=m[9]+(s32)(((long long)pos[0]*m[0]+(long long)pos[1]*m[3]+(long long)pos[2]*m[6])>>12);
-y=m[10]+(s32)(((long long)pos[0]*m[1]+(long long)pos[1]*m[4]+(long long)pos[2]*m[7])>>12);
-z=m[11]+(s32)(((long long)pos[0]*m[2]+(long long)pos[1]*m[5]+(long long)pos[2]*m[8])>>12);
+long long accX,accY,accZ;
+accX=(long long)pos[1]*m[3];
+accY=(long long)pos[1]*m[4];
+accX+=(long long)pos[0]*m[0];
+accY+=(long long)pos[0]*m[1];
+accX+=(long long)pos[2]*m[6];
+accY+=(long long)pos[2]*m[7];
+x=m[9]+(s32)(accX>>12);
+y=m[10]+(s32)(accY>>12);
+accZ=(long long)pos[1]*m[5];
+accZ+=(long long)pos[0]*m[2];
+accZ+=(long long)pos[2]*m[8];
+z=m[11]+(s32)(accZ>>12);
 func_02002028(p[15]+(s32)(((long long)x*p[3]+(long long)y*p[7]+(long long)z*p[11])>>12));
 px=p[12]+(s32)(((long long)x*p[0]+(long long)y*p[4]+(long long)z*p[8])>>12);
 py=p[13]+(s32)(((long long)x*p[1]+(long long)y*p[5]+(long long)z*p[9])>>12);
@@ -108,9 +118,10 @@ sy=192-sy;
 }
 #pragma optimization_level 3
 #pragma opt_strength_reduction off
+#pragma opt_peephole off
 void func_020f37d0(u8 *arg) {
 u8 *link,*anim;
-register u8 *entity=0;
+u8 *entity=0;
 Trip pos;
 s32 update,draw;
 if(!data_02160a6c) return;
@@ -162,13 +173,14 @@ if(entity[0xa1]&32) {draw=1;offscreen=0;}
 if(draw && !offscreen) {
 s32 sx=*(s32 *)(entity+0x54),sy=sx;
 s32 x,y,z;
+s32 poly=3;
 u32 command;
-s32 polygon=3;
-if(((SpriteFlipFlags *)(anim+0x70))->flipX) sx*=polygon-4;
-else if(((SpriteFlipFlags *)(anim+0x70))->flipY) sy*=polygon-4;
-command=(*(u32 *)(entity+0x80)&0x1000)?0x8000:0;
-command|=polygon<<6;
-command|=*(s16 *)(entity+0x9a)<<16;
+u32 flag;
+if(((SpriteFlipFlags *)(anim+0x70))->flipX) sx*=poly-4;
+else if(((SpriteFlipFlags *)(anim+0x70))->flipY) sy*=poly-4;
+flag=0;
+if(*(u32 *)(entity+0x80)&0x1000) flag=0x8000;
+command=flag|(poly<<6)|(*(s16 *)(entity+0x9a)<<16);
 func_021205ec(0x29,&command,1);
 *(volatile u32 *)0x04000480=*(u16 *)(entity+0x88);
 func_0211a4d4(data_021612c8,*(s32 *)(*(u8 **)(anim+0x58)+0x10),*(s32 *)(*(u8 **)(anim+0x58)+0x14));
@@ -241,7 +253,6 @@ s32 type;
 type=*(u32 *)(*(u8 **)(anim+0x1c)+4)&255;
 func_02118eec(anim+0x3c,1);
 if(type) {
-s32 x,y;
 if(type==2) {func_02118e94(anim+0x3c,*(s16 *)(frame+4),*(s16 *)(frame+6));}
 else {
 func_02118ed0(anim+0x3c,*(s32 *)(frame+4),*(s32 *)(frame+8));
