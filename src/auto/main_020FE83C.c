@@ -1308,23 +1308,18 @@ s32 func_020fe83c(void)
         *((s32 *) (obj + 0x58)) = 0x1000;
         *((s32 *) (obj + 0x78)) = three;
         id = *((u16 *) (obj + 0x8e));
-        if ((((u32) id) > 1000U) && (((u32) id) < 5000U))
+        if (((u32) id > 1000U) && ((u32) id < 5000U))
         {
-          anim = 2;
-          anim_arg = zero;
+          func_020477dc(obj, two, zero);
         }
-        else
-          if (!((id != 0) && (((u32) id) < 700U)))
+        else if (id != zero && (u32) id < 700U)
         {
-          anim = zero;
-          anim_arg = anim;
+          func_020477dc(obj, two, zero);
         }
         else
         {
-          anim = 2;
-          anim_arg = 0;
+          func_020477dc(obj, zero, zero);
         }
-        func_020477dc(obj, anim, anim_arg);
         key = (u16) func_0210cdfc(*((u8 **) (outer + 0)), zero);
         file_stage_compare:
         if (key != func_020f685c(*((u8 **) (file + 0)), zero))
