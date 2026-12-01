@@ -92,6 +92,7 @@ s32 func_021086d4(void *, u16);
 
 #pragma push
 #pragma opt_dead_assignments off
+#pragma peephole off
 s32 func_020ecd10(void **arg0, u32 arg1, void **arg2)
 {
   char buf1[50];
@@ -141,13 +142,12 @@ s32 func_020ecd10(void **arg0, u32 arg1, void **arg2)
         u8 *sub = *((u8 **) node);
         if (sub == NULL)
           break;
-        r6 = *((u8 **) sub);
+        r6 = ((u8 **)sub)[0];
         if (r6 != NULL)
         {
           do
           {
-            u8 *end = *((u8 **) (sub + 4));
-            if (r6 == end)
+            if (r6 == ((u8 **)sub)[1])
               break;
             if (arg1 == (*((u16 *) (r6 + 0x10e))))
             {
