@@ -13,7 +13,7 @@ extern void func_02052904(s32);
 extern void func_0207c124(void);
 extern void func_0203d970(void *);
 extern void func_0203df40(void *);
- static inline u32 random_4487c(u16 max) {
+ static inline u16 random_4487c(u16 max) {
  u32 seed=data_0216263c[1]*data_0216263c[0]+data_0216263c[2];
  u32 value;
  data_0216263c[0]=seed;
