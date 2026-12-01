@@ -9,13 +9,14 @@ extern void func_021098ac(void *);
 extern void func_02091cd8(void);
 extern const u16 data_02140c78[10];
 #pragma push
-#pragma opt_lifetimes off
+#pragma optimization_level 4
 void func_02083580(void) {
     typedef struct { u16 first; u16 second; } Pair;
+    typedef struct { Pair p[5]; } Pair5;
     extern const u16 data_02140c78[10];
     extern void func_0208ccc4(u32, s16, s16);
     extern void func_0209250c(s32, s32, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16);
-    extern u8 func_02084f80(u16);
+    extern s32 func_02084f80(u8);
     extern u8 *func_02021f10(s32);
     extern void func_0208d080(s32, s16, s16, s32);
     extern void func_0208cef8(s32);
@@ -36,40 +37,26 @@ void func_02083580(void) {
     extern void func_02091c54(u16, u16, u16);
     extern void func_0208eef4(s16, s16, s16);
     u8 *g = data_0216010c;
-    Pair local[5];
-    register s32 layer = 0x8e;
-    register s32 one = 1;
-    register s32 zero = 0;
-    register s32 four, two, backLayer;
-    u32 i;
+    Pair5 local;
+    s32 layer = 0x8e;
+    s32 one = 1;
+    s32 zero = 0;
+    s32 two = 2;
+    s32 four = 4;
+    s32 backLayer = 0x8d;
     if (g[0x3f] >= 7) return;
     if (g[0x3f] == 6) { func_0208b144(); return; }
     func_02084a70(*(u32 *)(g + 0x5fc));
-    {
-        const u16 *src = data_02140c78;
-        Pair *dst = local;
-        i = 5;
-        do {
-            u16 second = src[1];
-            u16 first = src[0];
-            src += 2;
-            four = 4;
-            dst->second = second;
-            dst->first = first;
-            ++dst;
-        } while (--i);
-    }
-    two = 2;
-    backLayer = 0x8d;
+    local = *(const Pair5 *)data_02140c78;
     func_020a3bbc(0x1d);
-    func_021098ac(local);
+    func_021098ac(&local);
     func_02091cd8();
     switch (data_0216010c[0x3f]) {
     case 0: {
         s32 row; s32 x;
         one = 0;
         do {
-            two = (s16)(one * 0x53 + 3);
+            two = one * 0x53 + 3;
             row = 0;
             four = 0x32;
             do {
@@ -94,12 +81,13 @@ void func_02083580(void) {
     }
     case 1: {
         u8 *menu;
-        s32 width = 0x26;
+        s16 width;
         s32 j; u8 id; s32 x;
         four = 0x90;
         func_0208ce74();
         menu = *(u8 **)(data_0216010c + 0x44);
         if (menu == 0) return;
+        width = 0x26;
         switch (menu[0]) {
         case 1:
         case 2:
@@ -115,7 +103,7 @@ void func_02083580(void) {
                 if (menu[2] == j) {
                     x = j * backLayer + 4;
                     func_0208dc14(id, (s16)x, 0x1d, layer, one);
-                    func_0208e000((u8)j, (s16)x, 7, (s16)width, layer);
+                    func_0208e000((u8)j, (s16)x, 7, width, layer);
                 } else {
                     func_0208dc14(id, (s16)(j * 0x15 + 4), 0x1d, 0x8f, zero);
                 }
@@ -215,7 +203,6 @@ void func_02083580(void) {
     case 2: {
         u8 *menu; s16 flags; s32 j; u8 id; s32 x;
         s32 panelHeight = 0x8a;
-        u8 **pp = &data_0216010c;
         two = 0x90;
         func_0208ce74();
         menu = *(u8 **)(data_0216010c + 0x44);
@@ -239,7 +226,7 @@ void func_02083580(void) {
             flags = *(s16 *)(data_0216010c + 0x5382);
             if ((flags & 2) || (flags & 4)) func_0208dea4(1, 0, 0xc5, 0x89, layer, 1);
             else func_0208dea4(1, zero, 0xc5, 0x89, layer, zero);
-            flags = *(s16 *)(*pp + 0x539c);
+            flags = *(s16 *)(data_0216010c + 0x539c);
             if (!(flags & 1)) return;
             if ((flags & 2) || (flags & 4)) func_0208dea4(4, 2, 0xc5, 0x9a, layer, one);
             else func_0208dea4(4, 2, 0xc5, 0x9a, layer, zero);
