@@ -736,11 +736,11 @@ s32 func_020fe83c(void)
     }
 
     goto delete_done_new;
-    delete_invalid_new:
-    return 0;
+        delete_invalid_new:
+        return zero;
 
     delete_done_new:
-    return 1;
+        return one;
 
   }
   if (func_0210cc54(data_021554ec))
