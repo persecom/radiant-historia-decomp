@@ -1840,11 +1840,11 @@ s32 func_020fe83c(void)
     obj = func_02047820((u16) func_0210ce5c());
     if (obj != NULL)
     {
-      *((u8 *) ((*((u8 **) ((*((u8 **) (obj + 0x108))) + 0))) + 0x71)) = func_0210ce5c();
-      return 1;
+              *((u8 *) ((*((u8 **) ((*((u8 **) (obj + 0x108))) + 0))) + 0x71)) = func_0210ce5c();
+        return one;
+      }
+      return zero;
     }
-    return 0;
+    return zero;
   }
-  return 0;
-}
 #pragma pop
