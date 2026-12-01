@@ -182,6 +182,7 @@ void func_02055994(void)
 
   ++(*((u16 *) (p + 2)));
 }
+#pragma pop
 void func_02055bac(void) {
 u8 *node = *(u8 **)(data_021600c0 + 0x34);
 s16 sp[10];
