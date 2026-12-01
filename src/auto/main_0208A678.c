@@ -77,7 +77,7 @@ void func_0208a678(void) {
     case 1: {
         func_02108ffc();
         func_020a31c8(0xc);
-        func_021167ac(p + 0x1d4, 4);
+        func_021167ac(p + 0x1d4, two + two);
         func_02108ffc();
         func_020a033c(p + 0x1d4);
         *(s16 *)(p + 0x1e2) = -10;
