@@ -16,8 +16,7 @@ extern u32 func_020deaf0(void *, u8, u8);
 extern void func_020c34c8(s32 *, s32, s32, s32, s32, s32, s32, u16);
 
 #pragma push
-#pragma optimization_level 4
-#pragma opt_colored_regs off
+#pragma optimization_level 1
 void func_020dff7c(void) {
     s16 r8;
     u8 *p5 = 0;
