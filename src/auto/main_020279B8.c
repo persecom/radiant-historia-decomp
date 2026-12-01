@@ -36,11 +36,11 @@ static inline u16 Random_020279b8(u16 max) {
 
 static inline void Shuffle_020279b8(u8 *cells) {
  u32 i;
- for(i=0;i<16;i++){u8 b,a; a=Random_020279b8(9);b=Random_020279b8(9);u8 tmp=cells[a];cells[a]=cells[b];cells[b]=tmp;}
+ for(i=0;i<16;i++){u8 a=Random_020279b8(9),b=Random_020279b8(9);u8 tmp=cells[b];cells[b]=cells[a];cells[a]=tmp;}
 }
 static inline void ShuffleSigned_020279b8(s8 *cells) {
  u32 i;
- for(i=0;i<16;i++){s8 b,a; a=Random_020279b8(9);b=Random_020279b8(9);s8 tmp=cells[a];cells[a]=cells[b];cells[b]=tmp;}
+ for(i=0;i<16;i++){s8 a=Random_020279b8(9),b=Random_020279b8(9);s8 tmp=cells[b];cells[b]=cells[a];cells[a]=tmp;}
 }
 #pragma push
 #pragma peephole off
@@ -62,8 +62,8 @@ s32 func_020279b8(u8 *self,u8 *parser) {
  break;
  }
  case 2: {
- u8 cells[3]={0};u32 i;u8 base=(row-1)*3;
- for(i=0;i<3;i++) {u32 k=base+i;if(func_0202c820(k)==self || !func_0202c820(k))cells[count++]=k;}
+ u8 cells[3]={0};u32 i,k;u8 base=(row-1)*3;
+ for(i=0;i<3;i++) {k=base+i;if(func_0202c820(k)==self || !func_0202c820(k))cells[count++]=k;}
  if(count==0)break;
  if(count==1) {if(func_0202e63c(self,cells[0])){func_0202b3d4(self,cells[0]);return 1;}}
  else if(count==2) {
