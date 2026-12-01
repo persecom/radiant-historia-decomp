@@ -78,7 +78,7 @@ extern s32 func_02008180(void);
 extern void func_0200a75c(void);
 
 #pragma push
-#pragma opt_lifetimes off
+#pragma opt_schedule off
 void func_0200e418(u32 arg0, u32 arg1, u32 arg2)
 {
   u16 b = (u16)(arg1 & 0xff);
