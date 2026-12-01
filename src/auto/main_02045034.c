@@ -73,8 +73,6 @@ extern u8 data_02146334[];
 
 #pragma opt_peephole off
 
-#pragma opt_peephole on
-
 #pragma opt_propagation off
 
 #pragma opt_propagation on
@@ -103,7 +101,10 @@ if(obj) {
 if(obj)func_020f5364(data_021600b8,obj);
 func_02045800();data_0216bf84=1;func_020468e0(1);
 *(s32 *)(data_021600ac+16)=12;
-do { func_0210dc88(); if(*(s32 *)(data_021600ac+12)!=0) break; } while(obj);
+do {
+func_0210dc88();
+if(*(s32 *)(data_021600ac+12)!=0) goto fade;
+} while(obj);
 }
 fade:
 do {
