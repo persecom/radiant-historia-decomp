@@ -407,7 +407,10 @@ src/auto/main_02044CFC.c:
     .text start:0x02044cfc end:0x02044e8c
 
 src/auto/main_02044E8C.c:
-    .text start:0x02044e8c end:0x020451fc
+    .text start:0x02044e8c end:0x02045034
+
+src/auto/main_02045034.c:
+    .text start:0x02045034 end:0x020451fc
 
 src/auto/main_020451FC.c:
     .text start:0x020451fc end:0x02045e28
