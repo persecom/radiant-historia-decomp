@@ -1292,7 +1292,8 @@ s32 func_020fe83c(void)
         }
         *((u16 *) (obj + 0x92)) = func_020f6118(*((u8 **) (outer + 0)), zero);
         v = func_020f6118(*((u8 **) (outer + 0)), zero);
-        *((s32 *) (obj + 0)) = v;
+        new_var = obj + 0;
+        *((s32 *) new_var) = v;
         *((s32 *) (obj + 0x18)) = v;
         v = func_020f6118(*((u8 **) (outer + 0)), zero);
         *((s32 *) (obj + 8)) = v;
