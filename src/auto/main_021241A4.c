@@ -160,8 +160,7 @@ void func_02124418(const u8 *arg0)
   func_021205ec(data[0], (s32 *) (((u8 *) data) + 4), 0x12);
 }
 #pragma push
-#pragma optimization_level 4
-#pragma opt_strength_reduction off
+#pragma opt_schedule off
 void func_02124550(s32 *__restrict arg0, u8 *__restrict arg1) {
     s32 w = *(u16 *)(arg1 + 0x2c) << 12;
     s32 h = *(u16 *)(arg1 + 0x2e) << 12;
