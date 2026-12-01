@@ -45,7 +45,8 @@ extern void func_020a994c(void *);
 extern void func_020a9610(void *, s32, s32, s32, s32, s32);
 extern void func_020a98ac(void *);
 extern void func_020a98f4(void *);
-#pragma opt_schedule off
+#pragma push
+#pragma opt_schedule on
 void func_020cdce8(s32 value, s16 x, s16 y, s16 z, s8 spacing, u16 kind, s32 align, u8 count) {
  DigitSprite sprite=data_02144678;
  s32 n=value;
@@ -56,7 +57,7 @@ void func_020cdce8(s32 value, s16 x, s16 y, s16 z, s8 spacing, u16 kind, s32 ali
  case 7: width=6; height=8; break;
  case 18: case 19: width=8; height=10; break;
  }
- for(;;) { if(n==0) break; digits = (u8)(digits + 1); n/=10; }
+ for(;;) { if(n==0) break; digits++; n/=10; }
  if(digits==0) digits=1;
  func_020a3bbc();
  padding=count-digits;
@@ -80,6 +81,7 @@ void func_020cdce8(s32 value, s16 x, s16 y, s16 z, s8 spacing, u16 kind, s32 ali
  func_021098ac(&sprite);
  }
 }
+#pragma pop
 void func_020cdf18(void) {
     SpriteTable12_020cdf18 first=data_021447c0;
     SpriteTable11_020cdf18 second=data_0214468c;
@@ -134,14 +136,14 @@ void func_020cdf18(void) {
     }
 }
 
-#pragma opt_schedule off
+#pragma push
+#pragma opt_lifetimes off
 void func_020ce170(s32 arg0, s32 arg1, s32 arg2) {
     U16x4_020ce170 tbl1 = data_02144650;
     u8 *slot = data_02160238 + 0x710 + arg1 * 0x10;
     u16 base = tbl1.v[arg0];
     u16 idx = 0;
     u8 active = 0;
-    u8 anim;
     u8 *p;
     s32 i, k;
     U16x4_020ce170 tbl2;
@@ -301,8 +303,7 @@ void func_020ce170(s32 arg0, s32 arg1, s32 arg2) {
     } else {
         func_020a8810(*(void **)(*manager + arg0 * 0x64 + 0x560), 0x14);
     }
-    anim = slot[6];
-    func_020ce664(arg0, 5, x, y, anim);
+    func_020ce664(arg0, 5, x, y, slot[6]);
     *(s32 *)(*manager + arg0 * 0x64 + 0x5b8) = active;
 
     x2 = (s16)(arg0 * 0x30 + 0x28);
@@ -315,6 +316,7 @@ void func_020ce170(s32 arg0, s32 arg1, s32 arg2) {
     ((void (*)(void *, s32))(*(void **)(vobj + 0x1c)))(vobj, 0x79);
     func_020c738c(vobj, active, 1);
 }
+#pragma pop
 void func_020ce664(s32 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4) {
     s32 idx = arg0 * 100;
 
