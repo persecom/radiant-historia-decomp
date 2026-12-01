@@ -52,24 +52,6 @@ static inline s32 tile_offset(s32 x, s32 y, s32 width, s32 height) {
     s32 bh = by == height / 32 ? height % 32 : 32;
     return rx + (by * (width * 32) + bx * (bh * 32) + bw * ry);
 }
-static inline s32 tile_offset_a(s32 x, s32 y, s32 width, s32 height) {
-    s32 by = y / 32;
-    s32 ry = y % 32;
-    s32 bx = x / 32;
-    s32 rx = x % 32;
-    s32 bw = bx == width / 32 ? width % 32 : 32;
-    s32 bh = by == height / 32 ? height % 32 : 32;
-    return rx + (by * (width * 32) + bx * (bh * 32) + bw * ry);
-}
-static inline s32 tile_offset_b(s32 x, s32 y, s32 width, s32 height) {
-    s32 by = y / 32;
-    s32 ry = y % 32;
-    s32 bx = x / 32;
-    s32 rx = x % 32;
-    s32 bw = bx == width / 32 ? width % 32 : 32;
-    s32 bh = by == height / 32 ? height % 32 : 32;
-    return rx + (by * (width * 32) + bx * (bh * 32) + bw * ry);
-}
 extern void func_02006dc4(void *, u32);
 extern u32 data_02145ba4;
 extern void func_02008690(u32, void *, void *, u32, u32);
@@ -256,20 +238,10 @@ void func_0211b614(void *dst, void *src, s32 sx, s32 sy, s32 dx, s32 dy, s32 dw,
     s32 sw = rawW >> 3;
     s32 yy = dy;
     s32 x, xx;
-    s32 shm = sh % 32;
-    s32 shc = sh / 32;
-    s32 dhc = dh / 32;
-    s32 swc = sw / 32;
-    s32 swm = sw % 32;
-    s32 sw32 = sw * 32;
-    s32 dwc = dw / 32;
-    s32 dwm = dw % 32;
-    s32 dw32 = dw * 32;
-    s32 dhm = dh % 32;
     for (; sy < ey; sy++, yy++) {
         for (x = sx, xx = dx; x < ex; x++, xx++) {
-            u16 *q = p + tile_offset(x, sy, sw, sh);
-            ((u16 *)dst)[tile_offset(xx, yy, dw, dh)] = *q;
+            u16 *q = p + tile_offset_a(x, sy, sw, sh);
+            ((u16 *)dst)[tile_offset_b(xx, yy, dw, dh)] = *q;
         }
     }
 }
