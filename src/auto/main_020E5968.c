@@ -87,9 +87,9 @@ extern void func_020e86c0();
 extern void func_020e9354();
 extern void func_020e9d64();
 extern void func_0210d27c();
-    s32 two=2,count=0;
-    u8 *ui=data_02160110;
     u8 *p=data_02160a74;
+    u8 *ui=data_02160110;
+    s32 one=1,zero=0,tw=2,count=zero;
     s32 e=0xe;
     s32 mode=(*(u8 *)((u8 *)(data_02160260)+(0x95)));
     if(mode==1) return;
@@ -104,7 +104,7 @@ extern void func_0210d27c();
         if((*(u8 *)((u8 *)(data_02160a74)+(0x1c0)))&2) {
             ++(*(u8 *)((u8 *)(data_02160a74)+(0x1c1)));
             if((*(u8 *)((u8 *)(data_02160a74)+(0x1c1)))>5) {
-                (*(u8 *)((u8 *)(data_02160a74)+(0x1c1)))=0;
+                (*(u8 *)((u8 *)(data_02160a74)+(0x1c1)))=zero;
                 (*(u8 *)((u8 *)(data_02160a74)+(0x1c0)))&=0xfe;
                 (*(u8 *)((u8 *)(data_02160a74)+(0x1c0)))&=0xfd;
             }
@@ -534,8 +534,8 @@ tail:
     if((*(u32 *)((u8 *)(data_02160a74)+(0x58)))&0x8000)return;
     if(func_020df38c(3,(0x10))){
         s16 i;for(i=0;i<=5;i++){
-            s32 x=0,y=0;u8 *q;
-            if((*(s16 *)((u8 *)(p)+(0xb2)))==i){x=1;y=1;}
+            s32 x=zero,y=zero;u8 *q;
+            if((*(s16 *)((u8 *)(p)+(0xb2)))==i){x=one;y=one;}
             q=(*(u8 **)((u8 *)(p+i*4)+(0x60)));
             if(q){(*(s32 *)((u8 *)((*(u8 **)((u8 *)(q)+(4))))+(0x44)))=(x+25)<<12;(*(s32 *)((u8 *)((*(u8 **)((u8 *)((*(u8 **)((u8 *)(p+i*4)+(0x60))))+(4))))+(0x48)))=(18*i+y+25)<<12;}
         }
