@@ -13,7 +13,7 @@ extern void func_02052904(s32);
 extern void func_0207c124(void);
 extern void func_0203d970(void *);
 extern void func_0203df40(void *);
- static inline u16 random_4487c(u16 max) {
+ static inline u32 random_4487c(u16 max) {
  u32 seed=data_0216263c[1]*data_0216263c[0]+data_0216263c[2];
  u32 value;
  data_0216263c[0]=seed;
@@ -120,7 +120,8 @@ void func_0204487c(u8 *obj) {
  s32 n=0;
  if((*(u8 **)(obj+0xb0))[13]) {
  u32 v=random_4487c((*(u8 **)(obj+0xb0))[13]*2);
- n=(s32)(u16)v-(*(u8 **)(obj+0xb0))[13];
+ n=(s32)(u16)v;
+ n-=(*(u8 **)(obj+0xb0))[13];
  }
  *(u16 *)(data_02160204+0x6a)=*(u16 *)(*(u8 **)(obj+0xb0)+8)+abs_4487c(n);
  }
@@ -153,10 +154,21 @@ void func_0204487c(u8 *obj) {
 #pragma opt_schedule off
 void func_02044a98(s32 arg0)
 {
-  u8 *base = data_021600a8[1];
+  volatile unsigned int new_var3;
+  u16 *new_var;
+  S_02044a98 *new_var2;
   S_02044a98 local[1];
-  local[0] = data_0213f2d0;
-  func_02044aec(&local[arg0], *(u16 *)(base + 0xb4));
+  int new_var5;
+  int new_var4;
+  S_02044a98 *new_var6;
+  new_var6 = &data_0213f2d0;
+  local[0] = *new_var6;
+  new_var4 = new_var5;
+  new_var5 = 0xb4;
+  new_var3 = new_var4;
+  new_var3 = new_var4;
+  new_var = (u16 *) (new_var3 + new_var);
+  func_02044aec(new_var2 = &local[arg0], *new_var);
 }
 #pragma pop
 void *func_02044aec(void *arg0, u16 arg1) {
