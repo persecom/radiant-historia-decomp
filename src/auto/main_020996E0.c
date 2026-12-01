@@ -27,6 +27,7 @@ extern s32 func_0209cb14(s32, s32);
 extern s32 func_02064b3c(s32, s32, s32, s32);
 #pragma push
 #pragma optimization_level 3
+#pragma opt_common_subs off
 void func_020996e0(void) {
     typedef struct {
         s16 x;
@@ -74,7 +75,7 @@ void func_020996e0(void) {
         switch (*(u16 *)(work + 0x78e)) {
         case 0: {
             u8 *node = *(u8 **)(work + 0x6ec);
-            s32 found = 0;
+            s32 present = 0;
             s32 id;
             s32 ypos;
             s32 x;
@@ -82,12 +83,12 @@ void func_020996e0(void) {
             u8 *p;
             while (node != NULL) {
                 if (node != NULL) {
-                    found = 1;
+                    present = 1;
                     break;
                 }
                 node = *(u8 **)(node + 8);
             }
-            if (!found) {
+            if (!present) {
                 *(u16 *)(work + 0x78e) = 3;
                 break;
             }
@@ -412,7 +413,6 @@ void func_020996e0(void) {
                 if (entry != NULL) {
                     s32 a, b, c, d, f, g, h;
                     register s32 e;
-                    register s32 last;
                     u8 *p;
                     a = row + 0x62;
                     p = (u8 *)func_0209c14c((u16)a);
@@ -459,8 +459,11 @@ void func_020996e0(void) {
                         *(u16 *)(p + 2) |= 1;
                         *(s32 *)(p + 0x14) = y;
                         p = (u8 *)func_0209c14c((u16)c);
-                        last = d;
-                        goto enable_last_pair;
+                        *(u16 *)(p + 2) |= 1;
+                        *(s32 *)(p + 0x14) = y;
+                        p = (u8 *)func_0209c14c((u16)d);
+                        *(u16 *)(p + 2) |= 1;
+                        *(s32 *)(p + 0x14) = y2;
                     } else if (entry[6] == 1) {
                         p = (u8 *)func_0209c14c((u16)e);
                         *(u16 *)(p + 2) |= 1;
@@ -470,11 +473,9 @@ void func_020996e0(void) {
                         *(u16 *)(p + 2) |= 1;
                         *(s32 *)(p + 0x14) = y;
                         p = (u8 *)func_0209c14c((u16)g);
-                        last = h;
-enable_last_pair:
                         *(u16 *)(p + 2) |= 1;
                         *(s32 *)(p + 0x14) = y;
-                        p = (u8 *)func_0209c14c((u16)last);
+                        p = (u8 *)func_0209c14c((u16)h);
                         *(u16 *)(p + 2) |= 1;
                         *(s32 *)(p + 0x14) = y2;
                     }
@@ -502,7 +503,7 @@ enable_last_pair:
                     break;
                 }
                 index = (s16)(index + 1);
-            } while (*(volatile s16 *)(scroll + 0x14) > index);
+            } while (*(volatile u16 *)(scroll + 0x14) > index);
         }
         *(s16 *)(work + 0x736) = *(s16 *)(work + 0x734);
     }
