@@ -1581,9 +1581,9 @@ s32 func_020fe83c(void)
     {
       anim = zero;
     }
-    func_020477dc(obj, anim, zero);
-    return 1;
-  }
+          func_020477dc(obj, anim, zero);
+      return one;
+    }
   if (func_0210cc54(data_02155590))
   {
     u16 j;
