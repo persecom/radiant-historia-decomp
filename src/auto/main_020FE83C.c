@@ -1428,10 +1428,10 @@ s32 func_020fe83c(void)
     if ((id == 5001) && (data_02160200 != NULL))
     {
       flag = *((s32 *) (data_02160200 + 0x168));
-      if (((u32 *) data_02160200)[flag / 32] & (1U << (flag % 32)))
-      {
-        return 1;
-      }
+              if (((u32 *) data_02160200)[flag / 32] & (1U << (flag % 32)))
+        {
+          return one;
+        }
     }
     obj = func_02046f90((u16) id, (u16) instance);
     if (id != 2000)
