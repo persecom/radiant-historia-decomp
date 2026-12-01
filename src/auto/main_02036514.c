@@ -91,11 +91,13 @@ void func_02036514(u8 *arg0)
 
     Actor *actor = (Actor *)arg0;
     Context *ctx = (Context *)actor->ctx;
-    s32 next = 0;
     volatile s32 anim;
-    Vec vec;
+    s32 next;
+    anim = anim;
+    next = 0;
     Actor *target = ctx->target;
     State *state = ctx->state;
+    Vec vec;
 
     switch (state->phase) {
     case 0: {
