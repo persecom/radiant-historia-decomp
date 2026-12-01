@@ -148,6 +148,7 @@ void func_02123a6c(u8 *arg0)
     func_021205ec(0x1b, arg0 + 4, 3);
   }
 }
+#pragma pop
 #pragma push
 #pragma opt_lifetimes off
 void func_02123b90(u32 *out, s32 *in, u8 *p, u32 flags)
