@@ -29,6 +29,7 @@ extern u32 D_0203FD08_a9c, D_0203FD08_aa0, D_0203FD08_aa4, D_0203FD08_aa8, D_020
 #pragma opt_dead_code off
 #pragma opt_common_subs off
 #pragma opt_tail_merge off
+#pragma opt_ldm_stm off
 u32 func_0203fd08(void) {
     typedef struct { u32 x, y, z; } Vec;
     struct { u32 vram[2]; u32 palettes[10]; Vec origin; } scratch;
