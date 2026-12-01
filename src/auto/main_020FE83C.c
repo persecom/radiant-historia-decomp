@@ -1083,13 +1083,13 @@ s32 func_020fe83c(void)
     u8 *next;
     file = func_0210c594(0x60, data_02155c3c);
     *((u8 **) (file + 0)) = func_0210957c(2);
-    if ((*((u8 **) (file + 0))) == NULL)
-    {
-      return 0;
-    }
-    id = (u16) func_0210ce5c();
-    instance = (u16) func_0210ce5c();
-    existing = func_0204785c((u16) id, (u16) instance);
+          if ((*((u8 **) (file + 0))) == NULL)
+      {
+        return zero;
+      }
+      id = (u16) func_0210ce5c();
+      instance = (u16) func_0210ce5c();
+      existing = func_0204785c((u16) id, (u16) instance);
     if (existing != NULL)
     {
       if ((*((u8 **) (data_02160204 + 0x6c))) != NULL)
