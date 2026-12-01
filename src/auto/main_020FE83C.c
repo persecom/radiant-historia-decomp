@@ -286,7 +286,7 @@ s32 func_020fe83c(void)
         *((u16 *) (obj + 0x92)) = func_020ddc8c(obj, context + 0x1c);
         *((s32 *) (obj + 0)) = *((s32 *) (context + 0x1c));
         *((s32 *) (obj + 8)) = *((s32 *) (context + 0x24));
-        return 1;
+        return one;
       }
       *((VecFe83 *) (obj + 0x24)) = *((VecFe83 *) (context + 0x1c));
       *((s32 *) (obj + 0x78)) = mode;
