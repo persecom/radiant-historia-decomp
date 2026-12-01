@@ -586,14 +586,13 @@ s32 func_021011a8(void)
     }
     if (func_0210cc54(data_02155674)) {
         u8 idx;
-        s32 anim, v;
-        u16 instance, id;
+        s32 anim, v, instance, id;
         u8 *record, *file, *secondary, *node, *obj;
         file = func_0210c594(0x60, data_02155c3c);
         (*(u8 **)(file + 0)) = func_0210957c(two);
         if ((*(u8 **)(file + 0)) == NULL) return zero;
-        id = func_0210ce5c();
-        instance = func_0210ce5c();
+        id = (u16)func_0210ce5c();
+        instance = (u16)func_0210ce5c();
         if (func_0204785c(id, instance) != NULL) goto already_exists_final;
         obj = func_02046f90(id, instance);
         (*(u32 *)(obj + 0x84)) = (*(u32 *)(obj + 0x80));
