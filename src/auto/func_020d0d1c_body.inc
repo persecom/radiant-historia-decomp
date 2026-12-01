@@ -54,7 +54,7 @@
         if (func_020d0000((*(u8 **)((u8 *)(mgr)+(0x104))))) ++count;
         if (func_020cfc10((*(u8 **)((u8 *)(mgr)+(0x104))))) ++count;
         if (func_020cf884((*(u8 **)((u8 *)(mgr)+(0x104))))) ++count;
-        if ((*(s16 *)((u8 *)(ui)+(0xd8)))==200 && count!=0) {func_020d0a40(3);goto tail;};
+        if ((*(s16 *)((u8 *)(ui)+(0xd8)))==200 && count!=0) {func_020d0a40(one+one+one);goto tail;};
         break;
     }
     case 3: {
