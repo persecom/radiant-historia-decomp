@@ -36,11 +36,11 @@ static inline u16 Random_020279b8(u16 max) {
 
 static inline void Shuffle_020279b8(u8 *cells) {
  u32 i;
- for(i=0;i<16;i++){u8 a=Random_020279b8(9),b=Random_020279b8(9);u8 tmp=cells[b];cells[b]=cells[a];cells[a]=tmp;}
+ for(i=0;i<16;i++){u8 b,a; a=Random_020279b8(9);b=Random_020279b8(9);u8 tmp=cells[a];cells[a]=cells[b];cells[b]=tmp;}
 }
 static inline void ShuffleSigned_020279b8(s8 *cells) {
  u32 i;
- for(i=0;i<16;i++){s8 a=Random_020279b8(9),b=Random_020279b8(9);s8 tmp=cells[b];cells[b]=cells[a];cells[a]=tmp;}
+ for(i=0;i<16;i++){s8 b,a; a=Random_020279b8(9);b=Random_020279b8(9);s8 tmp=cells[a];cells[a]=cells[b];cells[b]=tmp;}
 }
 #pragma push
 #pragma peephole off
