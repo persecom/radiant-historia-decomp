@@ -12,9 +12,11 @@ double func_0201e034(double);
 int func_0201f294(double,double);
 extern const s32 data_0213ee08[4];
 extern const double data_0213ee18[8];
+#pragma push
+#pragma optimization_level 3
 int func_0201d04c(double *x, double *y, int e0, int nx, int prec, const int *ipio2)
 {
-    int jz, jx, jv, jp, jk, carry, n, iq[20], i, j, k, m, q0, ih;
+    int jz, jx, jv, jp, jk, carry, n, iq[20], fi, j, k, m, q0, ih, i;
     double z, fw, f[20], fq[20], q[20];
 
     jk = data_0213ee08[prec];
@@ -25,12 +27,14 @@ int func_0201d04c(double *x, double *y, int e0, int nx, int prec, const int *ipi
     if (jv < 0) jv = 0;
     q0 = e0 - 24 * (jv + 1);
 
+    fi = 0;
     j = jv - jx;
     m = jx + jk;
-    for (i = 0; i <= m; i++, j++) {
-        f[i] = (j < 0) ? 0.0 : (double)ipio2[j];
+    if (m < 0) goto q_fill;
+    for (; fi <= m; fi++, j++) {
+        f[fi] = (j < 0) ? 0.0 : (double)ipio2[j];
     }
-
+q_fill:
     for (i = 0; i <= jk; i++) {
         for (j = 0, fw = 0.0; j <= jx; j++) {
             fw += x[j] * f[jx + i - j];
@@ -40,10 +44,15 @@ int func_0201d04c(double *x, double *y, int e0, int nx, int prec, const int *ipi
 
     jz = jk;
 recompute:
-    for (i = 0, j = jz, z = q[jz]; j > 0; i++, j--) {
-        fw = (double)((int)(5.9604644775390625e-08 * z));
-        iq[i] = (int)(z - 16777216.0 * fw);
-        z = q[j - 1] + fw;
+    j = jz;
+    z = q[jz];
+    i = 0;
+    if (j > 0) {
+        for (; j > 0; i++, j--) {
+            fw = (double)((int)(5.9604644775390625e-08 * z));
+            iq[i] = (int)(z - 16777216.0 * fw);
+            z = q[j - 1] + fw;
+        }
     }
 
     z = func_02019c20(z, q0);
@@ -195,3 +204,4 @@ recompute:
     }
     return n & 7;
 }
+#pragma pop
