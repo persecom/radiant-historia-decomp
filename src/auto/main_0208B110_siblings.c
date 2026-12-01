@@ -1,0 +1,123 @@
+/* 5 functions from 0x0208A678 to 0x0208B398 (main), found by ds-decomp. */
+#include "common.h"
+
+extern u8 *data_021600b0;
+extern void func_0208c420(s32, s32);
+
+typedef struct {
+    u16 x;
+    u16 y;
+    u16 z;
+} UnkVec3_0208b144;
+
+extern void func_0208b398(UnkVec3_0208b144, s16);
+void func_0208b198(void);
+void func_0208b298(void);
+
+typedef struct {
+    s16 data[10];
+} UnkBuf10_0208b198;
+
+typedef struct {
+    s16 data[27];
+} UnkBuf27_0208b198;
+
+extern UnkBuf10_0208b198 data_02140d4c;
+extern UnkBuf27_0208b198 data_02140ec0;
+
+extern void func_020a3bbc(u16);
+extern void func_021098ac(void *);
+
+extern u8 *data_0216010c;
+extern u16 data_02162908[4];
+extern u16 data_021626a8;
+extern u8 data_021626b0[6];
+extern void func_021168f8(void *, void *);
+extern void func_0210c5dc(void *);
+extern void func_020a3b84(void);
+extern void func_02108ffc(void);
+extern void func_020a31c8(s32);
+extern void func_021167ac(void *, s32);
+extern void func_020a033c(void *);
+extern s32 func_020a2754(s32, s32, s32, s32);
+extern void func_0210d27c(s32);
+extern s32 func_020a2664(s32, s32, s32);
+extern s32 func_0210c28c();
+extern void func_020a994c(void *);
+extern void func_02064b84(s32, s32, s32, s32);
+extern void func_0208a5e0(void);
+extern u32 func_020a1734(u32);
+extern void func_0208c680(s32, s32, s32, s32, u16);
+#pragma push
+#pragma optimization_level 4
+#pragma scheduling off
+
+#pragma pop
+
+void func_0208b110(void) {
+    u16 state = *(u16 *)(data_021600b0 + 0xde);
+    if (state != 5 && state != 6) {
+        return;
+    }
+    func_0208c420(0, 0);
+    func_0208b198();
+}
+
+void func_0208b144(void) {
+    u8 *p = data_021600b0;
+    u16 state = *(u16 *)(p + 0xde);
+    if (state != 5 && state != 6) {
+        return;
+    }
+    func_0208b298();
+    func_0208b398(*(UnkVec3_0208b144 *)(p + 0x1e0), *(s16 *)(p + 0x1ea));
+}
+
+void func_0208b198(void) {
+    UnkBuf10_0208b198 other;
+    UnkBuf27_0208b198 buf;
+    u16 i;
+
+    other = data_02140d4c;
+    buf = data_02140ec0;
+    *(volatile u32 *)0x040004a4 = 0x1f00c0;
+    func_020a3bbc(0x1e);
+    for (i = 0; i < 3; i++) {
+        u16 idx = i * 9;
+        other.data[1] = buf.data[idx + 0];
+        other.data[2] = buf.data[idx + 1];
+        other.data[3] = buf.data[idx + 2];
+        other.data[4] = buf.data[idx + 3];
+        other.data[5] = buf.data[idx + 4];
+        other.data[6] = buf.data[idx + 5];
+        other.data[8] = buf.data[idx + 7];
+        other.data[9] = buf.data[idx + 8];
+        func_021098ac(other.data);
+    }
+}
+
+extern UnkBuf10_0208b198 data_02140e50;
+extern UnkBuf27_0208b198 data_02140e88;
+void func_0208b298(void) {
+    UnkBuf10_0208b198 other;
+    UnkBuf27_0208b198 buf;
+    u16 i;
+
+    other = data_02140e50;
+    buf = data_02140e88;
+    *(volatile u32 *)0x040004a4 = 0x1f00c0;
+    func_020a3bbc(0x1e);
+    for (i = 0; i < 3; i++) {
+        u16 idx = i * 9;
+        other.data[1] = buf.data[idx + 0];
+        other.data[2] = buf.data[idx + 1];
+        other.data[3] = buf.data[idx + 2];
+        other.data[4] = buf.data[idx + 3];
+        other.data[5] = buf.data[idx + 4];
+        other.data[6] = buf.data[idx + 5];
+        other.data[8] = buf.data[idx + 7];
+        other.data[9] = buf.data[idx + 8];
+        func_021098ac(other.data);
+    }
+}
+
