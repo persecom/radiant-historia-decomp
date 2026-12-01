@@ -1389,8 +1389,7 @@ s32 func_020fe83c(void)
             func_021167f0((*((u8 **) (obj + 0xd0))) + 0x30, node);
             idx++;
             goto waypoint_stage;
-          }
-          *((u8 *) ((*((u8 **) (obj + 0xd0))) + 1)) = one;
+          }*((u8 *) ((*((u8 **) (obj + 0xd0))) + 1)) = one;
           *((u32 *) (obj + 0xac)) |= 0x200;
         }
       }
