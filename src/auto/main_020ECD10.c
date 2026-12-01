@@ -92,7 +92,6 @@ s32 func_021086d4(void *, u16);
 
 #pragma push
 #pragma opt_dead_assignments off
-#pragma optimization_level 4
 s32 func_020ecd10(void **arg0, u32 arg1, void **arg2)
 {
   char buf1[50];
