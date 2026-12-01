@@ -22,14 +22,14 @@ void func_02118234(void *arg0)
 {
   u16 start;
   u16 end;
-  u16 offset;
-  u16 count;
-  int new_var;
-  u8 *dst;
-  u8 *oam;
-  u32 type;
   OamFn fn;
   u16 i;
+  u16 offset;
+  u16 count;
+  u8 *dst;
+  int new_var;
+  u8 *oam;
+  u32 type;
   OamManager_2118234 *p = arg0;
   if (p->full != 0)
   {
@@ -57,19 +57,22 @@ void func_02118234(void *arg0)
   }
   else
   {
+    u16 offset1;
+    u16 count1;
+    u8 *dst1;
     type = p->type;
     start = p->first;
     end = p->last;
     oam = GetOamEntries(type);
-    dst = oam + (start * 8);
-    count = (end - start) + 1;
-    offset = start * 8;
+    dst1 = oam + (start * 8);
+    count1 = (end - start) + 1;
+    offset1 = start * 8;
     fn = data_02155e9c[type];
-    for (i = 0; i < count; i++)
+    for (i = 0; i < count1; i++)
     {
-      fn(dst, offset, 6);
-      offset += 8;
-      dst += 8;
+      fn(dst1, offset1, 6);
+      offset1 += 8;
+      dst1 += 8;
     }
 
   }
@@ -88,37 +91,40 @@ void func_02118234(void *arg0)
     }
   }
   {
+    OamFn fn2;
+    u16 i2;
+    u16 offset2;
+    u16 count2;
+    u8 *dst2;
     type = p->type;
     oam = GetOamEntries(type);
     start = p->affineFirst;
-    count = (((volatile OamManager_2118234 *) p)->affineLast - start) + 1;
-    offset = start * 32;
-    dst = oam + (start * 32);
-    fn = data_02155e9c[type];
-    for (i = 0; i < count; i++)
+    dst2 = oam + (start * 32);
+    count2 = (((volatile OamManager_2118234 *) p)->affineLast - start) + 1;
+    offset2 = start * 32;
+    fn2 = data_02155e9c[type];
+    for (i2 = 0; i2 < count2; i2++)
     {
-      fn(dst + 6, offset + 6, 2);
-      fn(dst + 14, offset + 14, 2);
-      fn(dst + 22, offset + 22, 2);
-      fn(dst + 30, offset + 30, 2);
-      offset += 32;
-      dst += 32;
+      fn2(dst2 + 6, offset2 + 6, 2);
+      fn2(dst2 + 14, offset2 + 14, 2);
+      fn2(dst2 + 22, offset2 + 22, 2);
+      fn2(dst2 + 30, offset2 + 30, 2);
+      offset2 += 32;
+      dst2 += 32;
     }
 
   }
 }
-#pragma push
-#pragma opt_strength_reduction off
 void func_02118430(void *arg0)
 {
-  u8 *p = arg0;
-  if (*((u32 *) (p + 0x14)))
+  OamManager_2118234 *p = arg0;
+  if (p->full)
   {
-    u8 *dst;
     u32 size;
+    u8 *dst;
     s32 valid = 0;
     u32 channel;
-    if (((*((u16 *) (p + 8))) <= ((*((u16 *) (p + 6))) + 1)) && ((*((u16 *) (p + 4))) <= (*((u16 *) (p + 6)))))
+    if ((p->unk_08 <= (p->last + 1)) && (p->first <= p->last))
     {
       valid = 1;
     }
@@ -128,9 +134,9 @@ void func_02118430(void *arg0)
     }
     else
     {
-      size = ((u16) (((*((u16 *) (p + 6))) - (*((u16 *) (p + 4)))) + 1)) * 8;
+      size = ((u16) ((p->last - p->first) + 1)) * 8;
     }
-    dst = (u8 *)&(((UnkOamBuffer *)data_0216e274)[*((u32 *) p)].entries[*((u16 *) (p + 4))]);
+    dst = (((p->type * 0x540) + (u8 *)data_0216e274) + 0x100) + p->first * 8;
     func_02006d8c(dst, size);
     channel = data_02145ba4;
     if (channel > 3)
@@ -148,17 +154,16 @@ void func_02118430(void *arg0)
   }
   else
   {
-    u16 count = ((*((u16 *) (p + 6))) - (*((u16 *) (p + 4)))) + 1;
-    u8 *dst = (u8 *)&(((UnkOamBuffer *)data_0216e274)[*((u32 *) p)].entries[*((u16 *) (p + 4))]);
+    u16 count = (p->last - p->first) + 1;
+    u8 *dst = (((p->type * 0x540) + (u8 *)data_0216e274) + 0x100) + p->first * 8;
     u16 i;
     for (i = 0; i < count; i++)
     {
-      *((u16 *) dst) = 0xc0;
+      *(u16 *)dst = 0xc0;
       dst += 8;
     }
-
   }
-  *((u16 *) (p + 8)) = *((u16 *) (p + 4));
-  *((u16 *) (p + 0xe)) = *((u16 *) (p + 0xa));
+  p->unk_08 = p->first;
+  p->affineLimit = p->affineFirst;
 }
 #pragma pop
