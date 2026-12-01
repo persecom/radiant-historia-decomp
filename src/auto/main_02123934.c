@@ -98,45 +98,54 @@ void func_02123934(const u8 *arg0)
 void func_02123a6c(u8 *arg0)
 {
   s32 sendTrans = 0;
-  u32 flags = (*((u32 *)arg0)) & 0x18;
-  if (!flags) {
+  u32 flags = (*((u32 *) arg0)) & 0x18;
+  if (!flags)
+  {
     func_021205ec(0x1b, arg0 + 0x1c, 3);
   }
-  if (!((*((u32 *)arg0)) & 4)) {
-    if (flags) {
+  if (!((*((u32 *) arg0)) & 4))
+  {
+    if (flags)
+    {
       sendTrans = 1;
-    } else {
+    }
+    else
+    {
       s32 v[3];
-      s32 sx = *(s32 *)(arg0 + 0x4c);
-      s32 px = *(s32 *)(arg0 + 0x10);
-      s32 sy = *(s32 *)(arg0 + 0x50);
-      u32 x = (u64)((s64)sx * px);
-      s32 py = *(s32 *)(arg0 + 0x14);
-      s32 y = (u64)((s64)sy * py) >> 12;
-      x >>= 12;
+      s32 y = (u64)(((s64) (*((s32 *) (arg0 + 0x50)))) * (*((s32 *) (arg0 + 0x14)))) >> 12;
+      u32 x = (u64)(((s64) (*((s32 *) (arg0 + 0x4c)))) * (*((s32 *) (arg0 + 0x10))));
+      x = x >> 12;
       {
-        s32 sz = *(s32 *)(arg0 + 0x54);
-        s32 pz = *(s32 *)(arg0 + 0x18);
-        v[0] = (s32)x;
+        s32 az = *((s32 *) (arg0 + 0x54));
+        s32 bz = *((s32 *) (arg0 + 0x18));
+        v[0] = x;
         v[1] = y;
-        v[2] = (u64)((s64)sz * pz) >> 12;
+        v[2] = (u64)(((s64) az) * bz) >> 12;
       }
       func_021205ec(0x1c, v, 3);
     }
   }
-  if (!((*((u32 *)arg0)) & 2)) {
-    if (sendTrans) {
+  if (!((*((u32 *) arg0)) & 2))
+  {
+    if (sendTrans)
+    {
       func_021205ec(0x19, arg0 + 0x28, 12);
-    } else {
+    }
+    else
+    {
       func_021205ec(0x1a, arg0 + 0x28, 9);
     }
-  } else if (sendTrans) {
+  }
+  else if (sendTrans)
+  {
     func_021205ec(0x1c, arg0 + 0x4c, 3);
   }
-  if (!flags) {
+  if (!flags)
+  {
     func_021205ec(0x1b, arg0 + 0x10, 3);
   }
-  if (!((*((u32 *)arg0)) & 1)) {
+  if (!((*((u32 *) arg0)) & 1))
+  {
     func_021205ec(0x1b, arg0 + 4, 3);
   }
 }
@@ -284,7 +293,7 @@ out[4]=(-ss*func_02001ff4())>>12;
 }
 
 #pragma push
-#pragma opt_schedule off
+#pragma opt_lifetimes off
 void func_02124058(s32 *arg0, u8 *arg1)
 {
   s32 w = (*((u16 *) (arg1 + 0x2c))) << 12;
@@ -300,7 +309,7 @@ void func_02124058(s32 *arg0, u8 *arg1)
     u16 h2 = *((u16 *) (arg1 + 0x2e));
     unsigned int w2 = *((u16 *) (arg1 + 0x2c));
     s16 c = *((s16 *) (arg1 + 0x22));
-    s32 y = ((-h2) << 11) + ((*((s32 *) (arg1 + 0x28))) * h2);
+    s32 y = ((*((s32 *) (arg1 + 0x28))) * h2) + ((-h2) << 11);
     s16 s = *((s16 *) (arg1 + 0x20));
     s32 x = ((-w2) << 11) - ((*((s32 *) (arg1 + 0x24))) * w2);
     s64 a = x * ((s64) c);
@@ -315,7 +324,7 @@ void func_02124058(s32 *arg0, u8 *arg1)
 extern void func_02002058(s32, s32);
 extern s32 func_02001ff4(void);
 #pragma push
-#pragma optimization_level 2
+#pragma optimization_level 4
 void func_02124130(s32 *__restrict arg0, u8 *__restrict arg1) {
     s32 a = *(s32 *)(arg1 + 0x18);
     s32 b = *(s32 *)(arg1 + 0x1c);
