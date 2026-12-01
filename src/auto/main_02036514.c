@@ -89,7 +89,7 @@ void func_02036514(u8 *arg0)
         s32 scaleY;
     } Effect;
 
-          Actor *actor = (Actor *)arg0;
+                Actor *actor = (Actor *)arg0;
       Context *ctx = (Context *)actor->ctx;
       Actor *target = ctx->target;
       State *state = ctx->state;
@@ -98,7 +98,7 @@ void func_02036514(u8 *arg0)
       Vec vec;
 
       switch (state->phase) {
-    case 0: {
+      case 0: {
         Node *node;
 
         func_020d9ea8(8, next);
