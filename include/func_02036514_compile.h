@@ -1,6 +1,6 @@
 /* removed: temporary func_02036514 extract; safe to delete this file */
 #pragma optimization_level 4
-void func_02036514(u8 *arg0)
+/* DELETE THIS FILE */ static void _REMOVED_func_02036514_extract(u8 *arg0)
 {
     typedef struct {
         s32 x, y, z;
