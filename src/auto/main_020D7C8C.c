@@ -34,7 +34,7 @@ extern void func_021168f8(void*,void*);
 extern char data_02151454[],data_0215147c[],data_02151484[];
 extern char data_0215142c[];
 extern u32 data_0216263c[3];
-extern void func_02005e80(void *, const char *, ...);
+extern void func_02005e80(void *, const char *, s32, s32);
 extern void *func_021092d8(void *);
 extern int func_02092ab0(void *, int);
 extern int func_02092994(void *, int);
@@ -52,10 +52,9 @@ extern void func_0202fad8(void *);
 
 #pragma push
 #pragma opt_schedule off
-#pragma opt_lifetimes off
+#pragma optimization_level 4
 s32 func_020d7c8c(s32 a,s32 b,s32 c,u32 match,u16 index,s16 *out,s32 *text) {
  char name[64];
- s32 cc = c;
  s32 zz;
  u8 *fp;
  s32 active;
@@ -73,7 +72,7 @@ s32 func_020d7c8c(s32 a,s32 b,s32 c,u32 match,u16 index,s16 *out,s32 *text) {
  while(result<512) {
  while(active) {
  zz=0;
- result=func_02092ab0(fp,cc);
+ result=func_02092ab0(fp,c);
  if(result!=-1) {
  if(match==(u16)func_02092994(fp,zz)) {
  if(func_02092a28(*(void **)(fp+8),data_0215147c)) {
@@ -118,4 +117,3 @@ s32 func_020d7c8c(s32 a,s32 b,s32 c,u32 match,u16 index,s16 *out,s32 *text) {
  }
  return value;
 }
-#pragma pop
