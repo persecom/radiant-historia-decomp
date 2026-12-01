@@ -7,7 +7,7 @@ extern u8 *data_02160200;
 extern u32 data_0216263c[3];
 extern void func_020ec8cc(void *, s32, s32);
 extern void func_020ec548(void *);
-static inline u16 random_0203e8c0(u16 limit) {
+static inline u32 random_0203e8c0(u16 limit) {
     u32 seed;
     u32 r;
     seed = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
@@ -139,7 +139,6 @@ void func_0203e8c0(void)
       }
       node = *((u8 **) (node + 0x24));
     }
-
   }
   if ((*((u16 *) (((u8 **) (&data_021600a0))[1] + 0x38))) == 0)
   {
@@ -155,10 +154,12 @@ void func_0203e8c0(void)
       u8 *cfg = ((u8 **) (&data_021600a0))[1];
       s32 value;
       u16 r;
+      u8 max;
       if (cfg[0x42])
       {
         r = (u16)(random_0203e8c0((u16) (cfg[0x42] * 2)) & 0xFFFFFFFFFFFFFFFFu);
-        value = r - cfg[0x42];
+        max = cfg[0x42];
+        value = (s32)r - (s32)max;
       }
       else
       {
@@ -170,10 +171,12 @@ void func_0203e8c0(void)
       u8 *cfg = ((u8 **) (&data_021600a0))[1];
       s32 value;
       u16 r;
+      u8 max;
       if (cfg[0x42])
       {
         r = (u16)(random_0203e8c0((u16) (cfg[0x42] * 2)) & 0xFFFFFFFFFFFFFFFFu);
-        value = r - cfg[0x42];
+        max = cfg[0x42];
+        value = (s32)r - (s32)max;
       }
       else
       {
@@ -188,10 +191,12 @@ void func_0203e8c0(void)
       u8 *cfg = ((u8 **) (&data_021600a0))[1];
       s32 value;
       u16 r;
+      u8 max;
       if (cfg[0x48])
       {
         r = (u16)(random_0203e8c0((u16) (cfg[0x48] * 2)) & 0xFFFFFFFFFFFFFFFFu);
-        value = r - cfg[0x48];
+        max = cfg[0x48];
+        value = (s32)r - (s32)max;
       }
       else
       {
@@ -203,10 +208,12 @@ void func_0203e8c0(void)
       u8 *cfg = ((u8 **) (&data_021600a0))[1];
       s32 value;
       u16 r;
+      u8 max;
       if (cfg[0x48])
       {
         r = (u16)(random_0203e8c0((u16) (cfg[0x48] * 2)) & 0xFFFFFFFFFFFFFFFFu);
-        value = r - cfg[0x48];
+        max = cfg[0x48];
+        value = (s32)r - (s32)max;
       }
       else
       {
@@ -268,7 +275,6 @@ void func_0203e8c0(void)
     }
     node = next;
   }
-
 }
 #pragma pop
 void func_0203ee20(s32 arg0) {
