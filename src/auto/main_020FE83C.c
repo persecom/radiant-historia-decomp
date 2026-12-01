@@ -1736,11 +1736,11 @@ s32 func_020fe83c(void)
           }
 
         }
-      }
+              }
 
-      return 1;
-    }
-    if (func_0210cc54(data_021555a4))
+        return one;
+      }
+      if (func_0210cc54(data_021555a4))
     {
       *((u8 *) (data_02160204 + 0x11c)) = one;
       *((u8 *) (data_02160078 + 0x36)) = one;
