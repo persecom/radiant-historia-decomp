@@ -771,20 +771,20 @@ s32 func_020fe83c(void)
     obj = func_02047820((u16) func_0210ce5c());
     if (obj != NULL)
     {
-      if ((*((u8 **) (obj + 0xd0))) == NULL)
-      {
-        return 0;
+              if ((*((u8 **) (obj + 0xd0))) == NULL)
+        {
+          return zero;
+        }
+        if (!func_0210cc54(data_021554fc))
+        {
+          return one;
+        }
+        *((u8 *) ((*((u8 **) (obj + 0xd0))) + 0x24)) = zero;
+        *((u8 *) ((*((u8 **) (obj + 0xd0))) + 1)) = one;
+        return one;
       }
-      if (!func_0210cc54(data_021554fc))
-      {
-        return 1;
-      }
-      *((u8 *) ((*((u8 **) (obj + 0xd0))) + 0x24)) = zero;
-      *((u8 *) ((*((u8 **) (obj + 0xd0))) + 1)) = one;
-      return 1;
+      return zero;
     }
-    return 0;
-  }
   if (func_0210cc54(data_02155504))
   {
     u8 idx;
