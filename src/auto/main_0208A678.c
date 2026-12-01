@@ -48,15 +48,6 @@ extern void func_02064b84(s32, s32, s32, s32);
 extern void func_0208a5e0(void);
 extern u32 func_020a1734(u32);
 extern void func_0208c680(s32, s32, s32, s32, u16);
-
-static inline s16 div40_0208a678(s16 v) {
-    return v / 40;
-}
-
-static inline s16 div28_0208a678(s16 v) {
-    return v / 28;
-}
-
 #pragma push
 #pragma optimization_level 4
 #pragma scheduling on
