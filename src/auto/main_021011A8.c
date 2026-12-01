@@ -82,8 +82,8 @@ s32 func_021011a8(void)
     extern void func_0205440c(u8 *, s32);
     extern s32 func_020bd490(s32, u8);
     extern u8 *func_02021f10(s32);
+    s32 two, one, zero, node_size;
     u8 *context;
-    s32 node_size, zero, one, two;
 
     context = (*(u8 **)((u8 *)data_021626e8[0] + 0x10));
     node_size = 0x18;
