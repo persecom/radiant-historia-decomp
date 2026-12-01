@@ -1003,24 +1003,24 @@ s32 func_020fe83c(void)
   *((u8 *) (record + 0x1b)) = func_020f685c(*new_var2, zero);
       *((u16 *) (record + 0x1c)) = func_020f685c(*((u8 **) (file + 0)), zero);
       *((u16 *) (record + 0x1e)) = func_020f685c(*((u8 **) (file + 0)), zero);
-      *((u16 *) (record + 0x20)) = func_020f685c(*((u8 **) (file + 0)), zero);
-      *((u16 *) (record + 0x22)) = func_020f685c(*((u8 **) (file + 0)), zero);
-      *((u8 *) (record + 0x24)) = func_020f685c(*((u8 **) (file + 0)), zero);
-      *((u8 *) (record + 0x25)) = func_020f685c(*((u8 **) (file + 0)), zero);
-      *((u16 *) (record + 0x26)) = (u8) func_020f685c(*((u8 **) (file + 0)), zero);
-      *((u8 *) (record + 0x28)) = func_020f685c(*((u8 **) (file + 0)), zero);
-      v = func_020f685c(*((u8 **) (file + 0)), zero);
-      *((u8 *) (record + 0x29)) = v;
-      *((u8 *) (record + 0)) = *((u8 *) (record + 0x1b));
-      if ((v & 0xff) != zero)
-      {
-        *((u8 *) (record + 0x2a)) = func_020f685c(*((u8 **) (file + 0)), zero);
-        *((u8 *) (record + 0x2b)) = func_020f685c(*((u8 **) (file + 0)), zero);
-        *((u8 *) (record + 0x2c)) = func_020f685c(*((u8 **) (file + 0)), zero);
-        *((u8 *) (record + 0x2d)) = func_020f685c(*((u8 **) (file + 0)), zero);
-        *((u8 *) (record + 1)) = one;
-      }
-      goto file_5551c_finish;
+        *((u16 *) (record + 0x20)) = func_020f685c(*((u8 **) (file + 0)), zero);
+  *((u16 *) (record + 0x22)) = func_020f685c(*new_var2, zero);
+  *((u8 *) (record + 0x24)) = func_020f685c(*((u8 **) (file + 0)), zero);
+  *((u8 *) (record + 0x25)) = func_020f685c(*((u8 **) (file + 0)), zero);
+  *((u16 *) (record + 0x26)) = (u8) func_020f685c(*new_var2, zero);
+  *((u8 *) (record + 0x28)) = func_020f685c(*((u8 **) (file + 0)), zero);
+  v = func_020f685c(*new_var2, zero);
+  *((u8 *) (record + 0x29)) = v;
+  *((u8 *) (record + 0)) = *((u8 *) (record + 0x1b));
+  if ((v & 0xff) != zero)
+  {
+    *((u8 *) (record + 0x2a)) = func_020f685c(*((u8 **) (file + 0)), zero);
+    *((u8 *) (record + 0x2b)) = func_020f685c(*((u8 **) (file + 0)), zero);
+    *((u8 *) (record + 0x2c)) = func_020f685c(*((u8 **) (file + 0)), zero);
+    *((u8 *) (record + 0x2d)) = func_020f685c(*new_var2, zero);
+    *((u8 *) (record + 1)) = one;
+  }
+  goto file_5551c_finish;
       file_5551c_advance:
       func_02109444(*((u8 **) (file + 0)));
 
