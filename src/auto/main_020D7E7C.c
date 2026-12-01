@@ -63,8 +63,7 @@ void func_020d7e7c(s32 arg0, s32 arg1) {
     u8 **list_head;
     u8 *node;
     s32 idx;
-    s32 pos;
-    u8 *skill_obj;
+    s32 skill_id;
     u8 *skill_tmp;
     u32 pos_mask;
 
@@ -91,14 +90,19 @@ void func_020d7e7c(s32 arg0, s32 arg1) {
                 tok = func_02092a40(fp, 0);
                 if (tok != NULL) {
                     if (func_02092a28(tok, data_021514b0) != 0) {
+                        u8 *actor;
+                        u8 *skill_obj;
+                        s32 pos;
+                        u8 *cell;
+                        u16 cell_idx;
+                        u32 mask;
+                        s32 unit_id;
                         pos = func_02092994(fp, 0);
-                        s32 unit_id = func_02092994(fp, 0);
-                        s32 skill_id = func_02092994(fp, 0);
-                        u8 *actor = NULL;
+                        unit_id = func_02092994(fp, 0);
+                        skill_id = func_02092994(fp, 0);
+                        actor = NULL;
                         skill_tmp = NULL;
                         skill_obj = NULL;
-                        u32 mask;
-                        u16 cell_idx;
                         if (skill_id != 0) {
                             skill_tmp = func_02065298(NULL, (u16)skill_id, 0xb, 0, NULL);
                         }
@@ -106,7 +110,7 @@ void func_020d7e7c(s32 arg0, s32 arg1) {
                         mask = ((u32 (*)(void *,u8,s32))func_020deaf0)(skill_tmp, (u8)pos, 1);
                         for (cell_idx = 0; cell_idx < 9; cell_idx++) {
                             if (mask & (1 << cell_idx)) {
-                                u8 *cell = func_0202e548((u8)cell_idx);
+                                cell = func_0202e548((u8)cell_idx);
                                 if (cell[0x1c] == 0) {
                                     if (unit_id != 0) {
                                         actor = (u8 *)func_0210c594(0x1c8, data_02155c3c);
@@ -114,8 +118,8 @@ void func_020d7e7c(s32 arg0, s32 arg1) {
                                     }
                                     if (skill_id != 0) {
                                         skill_obj = func_02065298(NULL, (u16)skill_id, 0xb, 0, NULL);
-                                        func_02022fb0(**(void ***)(skill_obj + 0x2c));
                                     }
+                                    func_02022fb0(**(void ***)(skill_obj + 0x2c));
                                     cell[0x30] |= 3;
                                     func_02030878(actor, skill_obj, cell, mask, pos_mask, 0);
                                 }
@@ -124,30 +128,36 @@ void func_020d7e7c(s32 arg0, s32 arg1) {
                         }
                         func_02064c80(skill_tmp);
                     } else if (func_02092a28(tok, data_021514b4) != 0) {
-                        s32 target_id = func_02092994(fp, 0);
+                        u8 *skill_obj;
+                        s32 target_id;
+                        s32 pos;
+                        u8 *cell;
+                        u16 cell_idx;
+                        u32 mask;
+                        s32 skill_id2;
+                        void *actor;
+                        target_id = func_02092994(fp, 0);
                         pos = func_02092994(fp, 0);
-                        s32 skill_id = func_02092994(fp, 0);
+                        skill_id2 = func_02092994(fp, 0);
                         skill_tmp = NULL;
                         skill_obj = NULL;
-                        void *actor = func_020ddbcc((u16)target_id);
+                        actor = func_020ddbcc((u16)target_id);
                         if (actor != NULL) {
                             s8 pos8 = (s8)pos;
-                            u32 mask;
-                            u16 cell_idx;
-                            if (skill_id != 0) {
-                                skill_tmp = func_02065298(NULL, (u16)skill_id, 0xb, 0, NULL);
+                            if (skill_id2 != 0) {
+                                skill_tmp = func_02065298(NULL, (u16)skill_id2, 0xb, 0, NULL);
                             }
                             pos_mask = 1 << pos8;
                             mask = ((u32 (*)(void *,u8,s32))func_020deaf0)(skill_tmp, (u8)pos8, 1);
                             for (cell_idx = 0; cell_idx < 9; cell_idx++) {
                                 if (mask & (1 << cell_idx)) {
-                                    u8 *cell = func_0202e548((u8)cell_idx);
+                                    cell = func_0202e548((u8)cell_idx);
                                     if (cell[0x1c] == 0) {
                                         func_0202e874(cell);
-                                        if (skill_id != 0) {
-                                            skill_obj = func_02065298(NULL, (u16)skill_id, 0xb, 0, NULL);
-                                            func_02022fb0(**(void ***)(skill_obj + 0x2c));
+                                        if (skill_id2 != 0) {
+                                            skill_obj = func_02065298(NULL, (u16)skill_id2, 0xb, 0, NULL);
                                         }
+                                        func_02022fb0(**(void ***)(skill_obj + 0x2c));
                                         cell[0x30] |= 2;
                                         func_02030878(actor, skill_obj, cell, mask, pos_mask, 0);
                                     }
@@ -161,9 +171,9 @@ void func_020d7e7c(s32 arg0, s32 arg1) {
                     }
                 }
                 if (id >= 0x65) {
-                    s32 ai_id = func_02092994(fp, 0);
-                    u8 *unit;
                     u8 *actor;
+                    u8 *unit;
+                    s32 ai_id = func_02092994(fp, 0);
                     void *disp;
                     u16 model_id;
                     func_02092994(fp, 0);
