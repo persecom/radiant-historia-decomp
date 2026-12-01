@@ -25,12 +25,13 @@ extern void func_020d3160(s32, s32, s32, s32);
 #pragma optimization_level 3
 #pragma opt_lifetimes off
 void func_0205df48(u8 *arg0) {
-u8 enabled=1;
 u8 *q=*(u8 **)(arg0+0x128);
+int enabled=1;
 u8 *p=*(u8 **)(q+8);
 u8 *list=*(u8 **)(q+12);
 u8 *target=*(u8 **)(list+4);
 u32 v[3];
+int zero;
 if(p[0]==3) enabled=0;
 else if(p[0]==4) enabled=0;
 else if(p[0]==9) enabled=0;
@@ -40,19 +41,21 @@ if(enabled) {
 if(p[6]==7 || (u8)(p[6]+0xf4)<=4) {
 switch(p[6]) {
 case 7: {
+int two=2;
 *(u32 *)q=0;
 if(func_02065c44(p)==1) {
 func_0202c950(*(u16 *)(p+0x38),list,-1);
 q[0x75]=1;
 func_0202bcd4(v,p[0x3a]);
 *(u32 *)(q+0x80)=v[0]; *(u32 *)(q+0x84)=v[1]; *(u32 *)(q+0x88)=v[2];
-q[0x75]=2;
+q[0x75]=two;
 } else if(func_02065c44(p)==0) {func_0202ccec(*(u16 *)(p+0x38),list); q[0x75]=1;}
 break;
 }
 case 12:
 func_0202ccec(0xe00,list); q[0x75]=1; break;
 case 13: {
+int two=2;
 if(target && *(u32 *)(*(u8 **)(target+0x118)+0x70) && *(s32 *)(*(u8 **)(target+0x118)+4)>=0) {
 int n=func_0202c658(target);
 if(list[0x4e]==0) p[0x3b]=n;
@@ -76,11 +79,12 @@ else if((int)p[0x3b]%3==2) {func_0202c950(292,list,-1);p[0x3a]=2;}
 q[0x75]=1;
 func_0202bcd4(v,p[0x3a]);
 *(u32 *)(q+0x80)=v[0]; *(u32 *)(q+0x84)=v[1]; *(u32 *)(q+0x88)=v[2];
-q[0x75]=2;
+q[0x75]=two;
 } else {func_02065c44(p);}
 break;
 }
 case 14: {
+int two=2;
 if(target && *(u32 *)(*(u8 **)(target+0x118)+0x70) && *(s32 *)(*(u8 **)(target+0x118)+4)>=0) {
 int n=func_0202c658(target);
 if(list[0x4e]==0) p[0x3b]=n;
@@ -104,11 +108,12 @@ else if((int)p[0x3b]/3==2) {func_0202c950(448,list,-1);p[0x3a]=7;}
 q[0x75]=1;
 func_0202bcd4(v,p[0x3a]);
 *(u32 *)(q+0x80)=v[0]; *(u32 *)(q+0x84)=v[1]; *(u32 *)(q+0x88)=v[2];
-q[0x75]=2;
+q[0x75]=two;
 } else {func_02065c44(p);}
 break;
 }
 case 15: {
+int two=2;
 if(target && *(u32 *)(*(u8 **)(target+0x118)+0x70) && *(s32 *)(*(u8 **)(target+0x118)+4)>=0) {
 int n=func_0202c658(target);
 if(list[0x4e]==0) p[0x3b]=n;
@@ -130,11 +135,12 @@ else  {func_0202c950(504,list,-1);p[0x3a]=4;}
 q[0x75]=1;
 func_0202bcd4(v,p[0x3a]);
 *(u32 *)(q+0x80)=v[0]; *(u32 *)(q+0x84)=v[1]; *(u32 *)(q+0x88)=v[2];
-q[0x75]=2;
+q[0x75]=two;
 } else {func_02065c44(p);}
 break;
 }
 case 16: {
+int two=2;
 if(target && *(u32 *)(*(u8 **)(target+0x118)+0x70) && *(s32 *)(*(u8 **)(target+0x118)+4)>=0) {
 int n=func_0202c658(target);
 int delta=((s8 *)list)[0x44];
@@ -172,7 +178,7 @@ p[0x3a]=n;
 q[0x75]=1;
 func_0202bcd4(v,p[0x3a]);
 *(u32 *)(q+0x80)=v[0]; *(u32 *)(q+0x84)=v[1]; *(u32 *)(q+0x88)=v[2];
-q[0x75]=2;
+q[0x75]=two;
 } else func_02065c44(p);
 break;
 }
