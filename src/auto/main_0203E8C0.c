@@ -9,13 +9,14 @@ extern void func_020ec8cc(void *, s32, s32);
 extern void func_020ec548(void *);
 static inline u16 random_0203e8c0(u16 limit) {
     u32 seed;
-    u32 r;
     u32 t;
+    u32 r;
     seed = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
     data_0216263c[0] = seed;
     r = seed >> 16;
     if (limit != 0) {
-        t = limit * r;
+        t = r;
+        t = t * limit;
         r = t >> 16;
     }
     return r;
