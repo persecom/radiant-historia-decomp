@@ -50,10 +50,10 @@ extern u32 data_02155ed0[4];
 
 extern void func_0211c5fc(void);
 #pragma push
-#pragma optimization_level 3
+#pragma optimization_level 2
 void func_0211a178(s32 x, s32 y, s32 z) {
-    s32 *new_var;
     volatile s32 m[6];
+    void *mp;
     if (data_0216f234[1]) {
         s32 i = data_0216f234[3];
         data_0216f3c4[i][4] += x;
@@ -65,10 +65,11 @@ void func_0211a178(s32 x, s32 y, s32 z) {
     m[1] = 0;
     m[2] = 0;
     m[3] = 0x1000;
-    m[4] = x;
     m[5] = y;
-    func_0211a4e0((void *)m, data_0216f234[3] * 24 + (u8 *)data_0216f3c4, (new_var = data_0216f234)[3] * 24 + (u8 *)data_0216f3c4);
-    func_0211a4e0((void *)m, data_0216f234[3] * 24 + (u8 *)data_0216f6c4, data_0216f234[3] * 24 + (u8 *)data_0216f6c4);
+    m[4] = x;
+    mp = (void *)m;
+    func_0211a4e0(mp, data_0216f3c4[data_0216f234[3]], data_0216f3c4[data_0216f234[3]]);
+    func_0211a4e0(mp, data_0216f6c4[data_0216f234[3]], data_0216f6c4[data_0216f234[3]]);
     data_0216f244[data_0216f234[3]] += z;
 }
 #pragma pop
