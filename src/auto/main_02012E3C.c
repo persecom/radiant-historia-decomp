@@ -10,6 +10,7 @@ extern void func_02012de4(u32 *, const s8 *, s32);
 
 #pragma push
 #pragma opt_common_subs off
+#pragma opt_dead_assignments off
 s32 func_02012e3c(s8 *dst, u32 size, const s8 *fmt, u8 *ap) {
     s8 digits[24];
     u32 out[3];
@@ -222,9 +223,11 @@ hexadecimal:
             s8 *buffer = digits;
             u32 *output = out;
             s32 left;
-            if (prefixes > 0 && prefix[0] == '0') {
-                buffer[count++] = '0';
-                prefixes = 0;
+            if (prefixes > 0) {
+                if (prefix[0] == '0') {
+                    buffer[count++] = '0';
+                    prefixes = 0;
+                }
             }
             precision -= count;
             if ((flags & 16) && precision < width-count-prefixes)
@@ -247,6 +250,7 @@ next:
     else if (size != 0) *((s8 *)out[2] + size - 1) = 0;
     return (s8 *)out[1] - (s8 *)out[2];
 }
+#pragma pop
 s32 func_02013618(void) {
     return func_0201f800(data_02145c2c);
 }
