@@ -89,41 +89,12 @@ void func_02036514(u8 *arg0)
         s32 scaleY;
     } Effect;
 
-    extern u8 *data_02160a74;
-    extern u8 *data_02160244;
-    extern u8 *data_02160204;
-    extern u8 *data_02160260;
-    extern u8 *data_02160258;
-    extern void func_020d9ea8(s32, s32);
-    extern u8 *func_0205bad4(u8 *);
-    extern void func_02033274(u8 *, s32, s32, s32);
-    extern void func_020dd810(u8 *, s32, s32);
-    extern void func_020d907c(u8 *);
-    extern void func_020331d0(u8 *, u16, s32);
-    extern void func_020331b0(u8 *, s32);
-    extern s32 func_020331f0(u8 *);
-    extern s32 func_0205bcb0(u8 *, s32);
-    extern void func_0210d27c(s32);
-    extern s32 func_020d2af4(s32, s32, s32, s32, s32);
-    extern u8 *func_020f0a5c(u16);
-    extern void func_020df3f4(u8 *, s32);
-    extern void func_020df56c(u8 *, s32);
-    extern void func_020a2c38(u16, s32);
-    extern void func_02035c3c(u8 *, s32);
-    extern u8 *func_020c1370(s32, void *, s32, s32, s32);
-    extern void func_020ec8cc(u8 *, s32, s32);
-    extern void func_020d9058(void *);
-    extern void func_0205db90(u8 *, u8 *, s32, s32);
-    extern void func_020d9da8(s32);
-    extern u8 *func_020ec950(s32);
-    extern void func_020ec548(u8 *);
-    extern void func_020de078(void);
-
     Actor *actor = (Actor *)arg0;
     Context *ctx = (Context *)actor->ctx;
-    s32 next = 0;
     Actor *target = ctx->target;
     State *state = ctx->state;
+    volatile s32 anim;
+    s32 next = 0;
     Vec vec;
 
     switch (state->phase) {
