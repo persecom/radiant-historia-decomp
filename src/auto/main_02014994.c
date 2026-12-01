@@ -37,14 +37,14 @@ typedef struct {
 } Unk_02015950;
 extern void func_02013858(u8 *, void *, s32);
 
-#pragma push
-#pragma opt_loop_invariants off
+#pragma opt_peephole off
 u8 *func_02014994(double value,u8 *end,FormatSpec spec) {
 u8 fmt[4]; Decimal_02014994 num;
 s32 sign,alternate,conversion,precision;
 precision=spec.precision;conversion=spec.conversion;alternate=spec.alternate;sign=spec.sign;
 u8 *p=0,*q;
 s32 zero=0,pad=32,i,j,whole,frac,exp;
+register u8 *copySrc asm("r3");
 if(precision>509)return p;
 fmt[0]=0;*(s16*)(fmt+2)=pad;
 func_02019580(fmt,value,&num);
@@ -54,11 +54,11 @@ pad='0';
 switch(num.digits[0]){
 case '0':num.exponent=0;break;
 case 'I':
-if(value<0.0){p=(u8*)((u32)end-5);if((u32)conversion>=128?0:data_0213eb14[conversion]&0x200){*(FormatText5*)p=*(FormatText5*)data_02145e54;return p;}else{*(FormatText5*)p=*(FormatText5*)data_02145e5c;return p;}}
-p=(u8*)((u32)end-4);if((u32)conversion>=128?0:data_0213eb14[conversion]&0x200){*(FormatText4*)p=*(FormatText4*)data_02145e64;return p;}else{*(FormatText4*)p=*(FormatText4*)data_02145e68;return p;}
+if(value<0.0){p=(u8*)((u32)end-5);if((u32)conversion>=128?0:data_0213eb14[conversion]&0x200){copySrc=(u8*)data_02145e54;*(FormatText5*)p=*(FormatText5*)copySrc;return p;}else{copySrc=(u8*)data_02145e5c;*(FormatText5*)p=*(FormatText5*)copySrc;return p;}}
+p=(u8*)((u32)end-4);if((u32)conversion>=128?0:data_0213eb14[conversion]&0x200){copySrc=(u8*)data_02145e64;*(FormatText4*)p=*(FormatText4*)copySrc;return p;}else{copySrc=(u8*)data_02145e68;*(FormatText4*)p=*(FormatText4*)copySrc;return p;}
 case 'N':
-if(num.sign){p=(u8*)((u32)end-5);if((u32)conversion>=128?0:data_0213eb14[conversion]&0x200){*(FormatText5*)p=*(FormatText5*)data_02145e6c;return p;}else{*(FormatText5*)p=*(FormatText5*)data_02145e74;return p;}}
-p=(u8*)((u32)end-4);if((u32)conversion>=128?0:data_0213eb14[conversion]&0x200){*(FormatText4*)p=*(FormatText4*)data_02145e7c;return p;}else{*(FormatText4*)p=*(FormatText4*)data_02145e80;return p;}
+if(num.sign){p=(u8*)((u32)end-5);if((u32)conversion>=128?0:data_0213eb14[conversion]&0x200){copySrc=(u8*)data_02145e6c;*(FormatText5*)p=*(FormatText5*)copySrc;return p;}else{copySrc=(u8*)data_02145e74;*(FormatText5*)p=*(FormatText5*)copySrc;return p;}}
+p=(u8*)((u32)end-4);if((u32)conversion>=128?0:data_0213eb14[conversion]&0x200){copySrc=(u8*)data_02145e7c;*(FormatText4*)p=*(FormatText4*)copySrc;return p;}else{copySrc=(u8*)data_02145e80;*(FormatText4*)p=*(FormatText4*)copySrc;return p;}
 
 }
 num.exponent+=(s16)(num.length-1);
@@ -116,13 +116,11 @@ break;
 }
 return p;
 }
-#pragma pop
 u8 *func_02014100(s64, u8 *, FormatSpec);
 u8 *func_02013eb0(s32, u8 *, FormatSpec);
 u8 *func_020143d4(double, u8 *, FormatSpec);
 #pragma push
-#pragma optimization_level 4
-#pragma opt_loop_invariants off
+#pragma opt_lifetimes off
 s32 func_020150a4(s32 (*write)(void *, const u8 *, u32),void *ctx,const u8 *fmt,u8 *ap,s32 secure) {
     u8 buf[512];
     FormatSpec spec;
@@ -161,7 +159,7 @@ s32 func_020150a4(s32 (*write)(void *, const u8 *, u32),void *ctx,const u8 *fmt,
             else {text=func_02013eb0(value,buf+512,spec);if(!text)goto invalid;}
             len=buf+511-text;
             break;
-        case 'u':case 'o':case 'X':case 'x':
+        case 'o':case 'u':case 'x':case 'X':
             if(spec.unk4==3) {value=format_arg_ulong(&ap);}
             else if(spec.unk4==4) {wide=format_arg_ull(&ap);}
             else if(spec.unk4==6) {wide=format_arg_ull(&ap);}

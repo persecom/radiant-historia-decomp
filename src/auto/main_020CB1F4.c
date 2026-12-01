@@ -99,16 +99,13 @@ void func_020cb320(void) {
     u8 j;
     u8 k;
     u8 n;
-    s32 stride = 0x50;
-    s32 texH = 2;
-    s32 zero;
-    s32 off;
     void *obj;
     u8 *work;
     void *buf;
     u8 *node;
     s32 bestIdx;
     s32 best;
+    u32 off;
 
     func_020a2c20();
     func_021070c4();
@@ -122,34 +119,31 @@ void func_020cb320(void) {
     func_021167ac(data_02160238 + 0x758, 0x20);
     func_021167ac(data_02160238 + 0x764, 0x20);
     *(void **)(data_02160238 + 0x40) = func_020a94b8((s32)data_021512f8);
-    zero = 0;
     for (i = 0; i < 16; i++) {
+        off = i * 0x50;
         if (i < 8) {
-            off = i * stride;
-            if (i == 2 || i == 3) obj = func_020a8604(5, texH);
-            else obj = func_020a8604(4, texH);
-        } else {
-            off = i * stride;
-            if (i != 8) {
-                obj = func_020a84b8(4, texH);
+            if (i == 2 || i == 3) {
+                *(void **)(data_02160238 + off + 0x60) = func_020a8604(5, 2);
             } else {
-                obj = func_020a84b8(5, texH);
+                *(void **)(data_02160238 + off + 0x60) = func_020a8604(4, 2);
+            }
+        } else {
+            if (i != 8) {
+                *(void **)(data_02160238 + off + 0x60) = func_020a84b8(4, 2);
+            } else {
+                *(void **)(data_02160238 + off + 0x60) = func_020a84b8(5, 2);
             }
         }
-        *(void **)(data_02160238 + off + 0x60) = obj;
         func_020a8810(*(void **)(data_02160238 + off + 0x60), 0x14);
-        func_020a9830(data_02160238 + 0x64 + off, data_02160238 + 0x98 + off, 0xf0, 0x10, zero, zero);
-        func_020a9610((u32 *)(data_02160238 + 0x98 + off), (void **)*(void **)(data_02160238 + 0x40), 1, *(void **)(data_02160238 + off + 0x60), zero, zero);
+        func_020a9830(data_02160238 + 0x64 + off, data_02160238 + 0x98 + off, 0xf0, 0x10, 0, 0);
+        func_020a9610((u32 *)(data_02160238 + 0x98 + off), (void **)*(void **)(data_02160238 + 0x40), 1, *(void **)(data_02160238 + off + 0x60), 0, 0);
     }
     func_020a8810(*(void **)(data_02160238 + 0x60), 0x16);
     func_020bdf24(data_02151304);
     *(void **)(data_02160238 + 0x704) = func_020a94b8((s32)data_02151318);
-    texH = 1;
-    s32 stride2 = 0x64;
     for (j = 0; j < 4; j++) {
-        off = j * stride2;
-        obj = func_020a8604(4, texH);
-        *(void **)(data_02160238 + off + 0x560) = obj;
+        off = j * 0x64;
+        *(void **)(data_02160238 + off + 0x560) = func_020a8604(4, 1);
         func_020a9830(data_02160238 + 0x164 + 0x400 + off, data_02160238 + 0x198 + 0x400 + off, 0xf0, 0x10, 0, 0);
         func_020a9610((u32 *)(data_02160238 + 0x198 + 0x400 + off), (void **)*(void **)(data_02160238 + 0x704), 1, *(void **)(data_02160238 + off + 0x560), 0, 0);
     }
@@ -233,9 +227,9 @@ void func_020cb320(void) {
     node[0x1f] = 3;
     node = func_020cdbc4(0xe, 0, 0x38, 0x2c, 0x65, 0, 0x12, 1, 2);
     node[0x1f] = 2;
-    func_020cdbc4(0xf, 0, 0x64, stride, 0x65, 0, 0x12, 1, 2);
-    func_020cdbc4(0x10, 0, 0x8f, stride, 0x65, 0, 0x12, 1, 2);
-    func_020cdbc4(0x11, 0, 0xba, stride, 0x65, 0, 0x12, 1, 2);
+    func_020cdbc4(0xf, 0, 0x64, 0x50, 0x65, 0, 0x12, 1, 2);
+    func_020cdbc4(0x10, 0, 0x8f, 0x50, 0x65, 0, 0x12, 1, 2);
+    func_020cdbc4(0x11, 0, 0xba, 0x50, 0x65, 0, 0x12, 1, 2);
     node = func_020cdbc4(0x12, 0, 0x24, 0x5c, 0x65, 0, 0x12, 1, 2);
     node[0x1f] = 3;
     node = func_020cdbc4(0x13, 0, 0x38, 0x5c, 0x65, 0, 0x12, 1, 2);
@@ -247,9 +241,9 @@ void func_020cb320(void) {
     node[0x1f] = 3;
     node = func_020cdbc4(0x18, 0, 0x38, 0x8c, 0x65, 0, 0x12, 1, 2);
     node[0x1f] = 2;
-    func_020cdbc4(0x19, 0, 0x64, stride, 0x65, 0, 0x12, 1, 2);
-    func_020cdbc4(0x1a, 0, 0x8f, stride, 0x65, 0, 0x12, 1, 2);
-    func_020cdbc4(0x1b, 0, 0xba, stride, 0x65, 0, 0x12, 1, 2);
+    func_020cdbc4(0x19, 0, 0x64, 0x50, 0x65, 0, 0x12, 1, 2);
+    func_020cdbc4(0x1a, 0, 0x8f, 0x50, 0x65, 0, 0x12, 1, 2);
+    func_020cdbc4(0x1b, 0, 0xba, 0x50, 0x65, 0, 0x12, 1, 2);
     node = func_020cdbc4(0x1c, 0, 0x24, 0x5c, 0x65, 0, 0x12, 1, 2);
     node[0x1f] = 3;
     node = func_020cdbc4(0x1d, 0, 0x38, 0x5c, 0x65, 0, 0x12, 1, 2);

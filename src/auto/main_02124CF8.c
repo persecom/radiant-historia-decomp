@@ -56,6 +56,8 @@ extern s32 func_02125014(void);
 
 #pragma opt_strength_reduction off
 
+#pragma push
+#pragma opt_strength_reduction off
 u32 func_02124cf8(u32 size, u32 flag)
 {
   u32 addr;
@@ -130,6 +132,7 @@ u32 func_02124cf8(u32 size, u32 flag)
 
   return (((size >> 4) << 16) | ((addr >> 3) & 0xffff)) | (flag << 31);
 }
+#pragma pop
 s32 func_02124e60(void) {
     return 0;
 }

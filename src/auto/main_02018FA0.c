@@ -117,12 +117,12 @@ s32 func_02019080(const u8 *a, const u8 *b) {
 }
 
 #pragma push
-#pragma opt_propagation off
+#pragma opt_peephole off
 void func_02019160(Decimal19160 *a,const Decimal19160 *b,const Decimal19160 *c){
 s32 i,n,shift;
 u8 *start,*end,*q,*scan;
 const u8 *cs,*cp,*stop;
-s32 round;
+s32 rd;
 *a=*b;
 if(c->digits[0]==0)return;
 i=a->length;n=i;
@@ -148,16 +148,16 @@ while(q!=end){--*q;++q;*q+=10;}
 }
 i=stop-cs;
 if(i<c->length){
-round=0;
-if(*stop<5)round=1;
+rd=0;
+if(*stop<5)rd=1;
 else if(*stop==5){
 const u8 *last=c->digits+c->length;
 ++stop;
 while(stop<last){if(*stop!=0)goto normalize;++stop;}
 end=start+i+shift-1;
-if(*end&1)round=1;
+if(*end&1)rd=1;
 }
-if(round){
+if(rd){
 if(*end<1){q=end-1;while(*q==0)--q;while(q!=end){--*q;++q;*q+=10;}}
 --*end;
 }
@@ -177,7 +177,6 @@ end=start+a->length;
 while(end>start){if(*--end!=0)break;}
 a->length=end-start+1;
 }
-#pragma pop
 extern s32 func_020136d0(double);
 extern s32 func_020136ec(double);
 extern double func_0201e1f8(double, s32 *);

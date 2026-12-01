@@ -119,6 +119,8 @@ extern void func_02003894(void);
 #pragma push
 #pragma opt_lifetimes off
 
+#pragma push
+#pragma opt_propagation off
 void func_02125524(s32 arg0, s32 arg1, s32 arg2, s32 arg3, volatile s32 arg4) {
     if (data_02173194 != 0) {
         data_02173194 = data_02173194 + 1;
@@ -136,27 +138,29 @@ void func_02125524(s32 arg0, s32 arg1, s32 arg2, s32 arg3, volatile s32 arg4) {
         return;
     }
     func_0212ebd8();
-    {u32 first=*(volatile u32 *)arg0, second=*(volatile u32 *)(arg0+4);
-*(u32 *)(data_02173198+0x1a8)=first;
-*(u32 *)(data_02173198+0x1ac)=second;}
+    {
+        u32 first = *(volatile u32 *)arg0, second = *(volatile u32 *)(arg0 + 4);
+        *(u32 *)(data_02173198 + 0x1a8) = first;
+        *(u32 *)(data_02173198 + 0x1ac) = second;
+    }
     if (arg4 == 0) {
         func_0212e7f0(1, 0);
         data_02173198[0] = 0;
     } else {
         s32 blk[9];
- s32 (*allocate)(s32)=*(s32 (**)(s32))arg0;
+        s32 (*allocate)(s32) = *(s32 (**)(s32))arg0;
         blk[0] = 0xc;
         blk[1] = 0xe;
         blk[2] = 0x18;
         *(u32 *)((u8 *)data_02173198 + 0x1b0) = allocate(0x1000);
         *(u32 *)((u8 *)data_02173198 + 0x1b4) = (*(s32 (**)(s32))arg0)(0x1000);
         *(u32 *)((u8 *)data_02173198 + 0x1b8) = (*(s32 (**)(s32))arg0)(0x1000);
-        blk[3] = *(s32 *)((u8 *)data_02173198 + 0x1b0);
-        blk[4] = *(s32 *)((u8 *)data_02173198 + 0x1b4);
-        blk[5] = *(s32 *)((u8 *)data_02173198 + 0x1b8);
         blk[6] = 0x1000;
         blk[7] = 0x1000;
         blk[8] = 0x1000;
+        blk[3] = *(s32 *)((u8 *)data_02173198 + 0x1b0);
+        blk[4] = *(s32 *)((u8 *)data_02173198 + 0x1b4);
+        blk[5] = *(s32 *)((u8 *)data_02173198 + 0x1b8);
         func_0212e7f0(2, blk);
         data_02173198[0] = 1;
     }

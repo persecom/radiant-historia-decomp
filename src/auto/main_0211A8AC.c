@@ -88,7 +88,7 @@ void func_0211a8ac(void *oam0, void *tex0, void *image, void *palette, s32 *uv)
   u16 index;
   s32 *new_var2;
   u32 new_var;
-  s32 format;
+  s32 fmt3;
   {
     u16 w = data_02144d84[shape][(attr & 0xc0000000) >> 30];
     u16 h = data_02144d6c[shape][(attr & 0xc0000000) >> 30];
@@ -148,13 +148,13 @@ void func_0211a8ac(void *oam0, void *tex0, void *image, void *palette, s32 *uv)
   new_var3 = oam->bits.format;
   new_var2 = &data_02144db0[new_var3];
   index = oam->bits.palette;
-  format = *new_var2;
+  fmt3 = *new_var2;
   if (tex->palette)
   {
     address = index << 9;
   }
   else
-    if (format == 4)
+    if (fmt3 == 4)
   {
     address = 0;
   }
@@ -162,7 +162,7 @@ void func_0211a8ac(void *oam0, void *tex0, void *image, void *palette, s32 *uv)
   {
     address = index << 5;
   }
-  *((volatile u32 *) 0x40004ac) = (((u32) palette) + address) >> (4 - (2 == format));
+  *((volatile u32 *) 0x40004ac) = (((u32) palette) + address) >> (4 - (2 == fmt3));
 }
 #pragma opt_propagation on
 #pragma pop
@@ -187,11 +187,11 @@ extern void func_0211a8ac(void *, void *, void *, void *, s32 *);
 extern u16 data_02144d84[][4];
 extern u16 data_02144d6c[][4];
 #pragma push
-#pragma opt_peephole off
+#pragma opt_dead_assignments off
 void func_0211ab48(s32 x, s32 y, s32 z, u32 *oam, void *pTex, void *pPltt, void *pChar) {
+    s32 uv[6];
     u32 attr;
     u32 mode;
-    s32 uv[6];
 
     func_0211a8ac(oam, pTex, pPltt, pChar, &uv[0]);
 
@@ -202,8 +202,8 @@ void func_0211ab48(s32 x, s32 y, s32 z, u32 *oam, void *pTex, void *pPltt, void 
     }
     if (mode == 0x300) {
         u32 shape_size = attr & 0xc000c000;
-        u32 size = (shape_size & 0xc0000000) >> 30;
-        s32 shape = (s32)(shape_size & 0xc000) >> 14;
+        register u32 size = (shape_size & 0xc0000000) >> 30;
+        register s32 shape = (s32)(shape_size & 0xc000) >> 14;
         u16 h, w;
         w = data_02144d84[shape][size];
         h = data_02144d6c[shape][size];

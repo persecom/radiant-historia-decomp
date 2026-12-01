@@ -72,7 +72,7 @@ void func_02124800(s32 *arg0, u8 *arg1) {
         arg0[4] = zero;
     }
 }
-#pragma optimization_level 4
+#pragma optimization_level 3
 #pragma opt_propagation off
 void func_02124850(s32 *out, u8 *p) {
     s32 w = *(u16 *)(p + 0x2c) << 12;

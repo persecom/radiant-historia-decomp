@@ -18,6 +18,7 @@ typedef struct {
 
 extern const u16 data_0213eb14[];
 
+#pragma push
 #pragma optimization_level 3
 u8 *func_020143d4(double value, u8 *end, FormatSpec spec)
 {
@@ -31,16 +32,17 @@ u8 *func_020143d4(double value, u8 *end, FormatSpec spec)
   s32 precision;
   u8 *p = 0;
   s32 exponent;
-  s32 bit;
   s32 i;
+  u8 *bytes;
+  s32 bit;
   s32 alternate;
   u8 digit;
   register u8 *copySrc asm("r3");
-  u8 *bytes;
   precision = spec.precision;
   conversion = spec.conversion;
   alternate = spec.alternate;
   sign = spec.sign;
+  s32 j;
   if (precision > 509)
   {
     return p;
@@ -156,7 +158,7 @@ u8 *func_020143d4(double value, u8 *end, FormatSpec spec)
     *p = 'P';
   }
   bytes = (u8 *) (&value);
-  for (i = precision, bit = (precision * 4) + 11; i >= 1; i--, bit -= 4)
+  for (j = precision, bit = (precision * 4) + 11; j >= 1; j--, bit -= 4)
   {
     if (bit < 64)
     {
@@ -191,7 +193,7 @@ u8 *func_020143d4(double value, u8 *end, FormatSpec spec)
   {
     *(--p) = '.';
   }
-  *(volatile u8 *)(--p) = (func_0201e014(original) != 0.0) ? ('1') : ('0');
+  *(--p) = (func_0201e014(original) != 0.0) ? ('1') : ('0');
   if (conversion == 'a')
   {
     *(--p) = 'x';
@@ -217,3 +219,4 @@ u8 *func_020143d4(double value, u8 *end, FormatSpec spec)
   }
   return p;
 }
+#pragma pop

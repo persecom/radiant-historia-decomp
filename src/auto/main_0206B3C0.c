@@ -2,7 +2,7 @@
 #include "common.h"
 
 #pragma push
-#pragma scheduling off
+#pragma opt_strength_reduction off
 void func_0206b3c0(u8*arg){
 #define RH_DEF(N) typedef struct { s8 data[N];} Table##N;
 #define RH_E(N,A) extern const Table##N data_02##A;
@@ -129,11 +129,11 @@ s32 second;
 if(!empty){
 u32 seed=data_0216263c[1]*data_0216263c[0]+data_0216263c[2];
 u32 random=seed;
-u16 firstVal;
+u16 fv;
 data_0216263c[0]=seed;
 if((u16)twice!=0)random=(seed>>16)*width;
-firstVal=(u16)(random>>16);
-first=(s32)firstVal-span;
+fv=(u16)(random>>16);
+first=(s32)fv-span;
 }else{
 first=0;
 }
@@ -141,7 +141,7 @@ if(first>=0){
 if(span!=0){
 u32 random;
 RH_RANGE(random)
-second=(s32)random-span;
+second=(s32)(u16)random-span;
 }else{
 second=0;
 }
@@ -149,7 +149,7 @@ second=0;
 if(span!=0){
 u32 random;
 RH_RANGE(random)
-second=(s32)random-span;
+second=(s32)(u16)random-span;
 }else{
 second=0;
 }
@@ -157,12 +157,12 @@ second=-second;
 }
 if(second==0){
 u8*node=*(u8**)(arg+0x54);
-s32 available=1;
+s32 free1=1;
 while(node!=0){
-if(*(u16*)(node+0x2a)==i)available=0;
+if(*(u16*)(node+0x2a)==i)free1=0;
 node=*(u8**)(node+0x38);
 }
-if(available){
+if(free1){
 RH_N(i)
 RH_F(1405c4)
 RH_G(i)

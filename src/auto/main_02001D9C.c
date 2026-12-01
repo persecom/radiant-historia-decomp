@@ -161,7 +161,8 @@ s32 func_02002214(const s32 *v) {
 }
 
 #pragma push
-#pragma optimization_level 4
+#pragma opt_ldm_stm off
+#pragma opt_schedule off
 void func_02002274(const Vec3 *pSrc, Vec3 *pDst)
 {
   s64 t = ((s64) pSrc->y) * pSrc->y;

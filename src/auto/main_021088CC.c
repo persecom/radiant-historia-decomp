@@ -540,8 +540,6 @@ void func_02109600(void) {
 void func_0210968c(u32 arg0, s32 arg1, u32 arg2) {
  s32 sz=arg1;
  s32 i;
- void (*fn)(void);
- u32 flags;
  if(sz>16) sz=16; else if(sz< -16) sz=-16;
  for(i=0;i<2;i++) {
   if(arg0 & (1<<i)) {
@@ -550,10 +548,8 @@ void func_0210968c(u32 arg0, s32 arg1, u32 arg2) {
    if(arg2!=0) {
     Unk02162510 *p = (Unk02162510 *)&data_02162504[3];
     if(p->unk_00==0) {
-     fn=func_02109600;
-     flags=0x15f90;
-     *(void (**)(void))p=fn;
-     *(u32 *)((u8 *)p+4)=flags;
+     *(void (**)(void))p=func_02109600;
+     *(u32 *)((u8 *)p+4)=0x15f90;
      func_0210d9e4((u8 *)&data_02162510);
     }
    } else {

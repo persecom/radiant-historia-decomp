@@ -144,8 +144,11 @@ void func_02011334(void) {
     }
 }
 
+#pragma push
 #pragma optimization_level 2
 #pragma opt_common_subs off
+#pragma opt_propagation off
+#pragma opt_loop_invariants off
 void func_020113e4(void)
 {
   volatile u16 *reg;
@@ -159,11 +162,8 @@ void func_020113e4(void)
     return;
   }
   {
-    unsigned char power = *((volatile u16 *) 0x4000300);
+    u16 power = *((volatile u16 *) 0x4000300);
     data_0215fa34[0] = 1;
-    if (reg)
-    {
-    }
     if (!(power & 1))
     {
       return;
@@ -185,12 +185,13 @@ void func_020113e4(void)
   if ((*((u8 *) 0x2ffff9b)) || (!(*((u8 *) 0x2ffff9a))))
   {
     {
+      s32 i;
       u8 *src = data_0215fa60;
       Unk_020113e4_Info *dest = (Unk_020113e4_Info *) 0x2fffc30;
       dest->x = *((u16 *) (src + 0xbe));
-      for (bit = data_0215fa34[0] * 0; bit < ((3 - 1) + 1); bit++)
+      for (i = 0; i < 3; i++)
       {
-        dest->bytes[bit] = *((u8 *) ((((u32) src) + bit) + 0xb5));
+        dest->bytes[i] = *((u8 *) ((((u32) src) + i) + 0xb5));
       }
 
       dest->y = *((u16 *) (src + 0xb0));
@@ -213,8 +214,7 @@ void func_020113e4(void)
   }
   func_02005988(irq);
 }
-#pragma opt_common_subs on
-#pragma optimization_level reset
+#pragma pop
 void func_020115c8(u32 arg0, u32 arg1) {
     if ((arg1 & 0x3f) != 1) {
         func_02008414();

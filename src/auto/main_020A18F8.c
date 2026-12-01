@@ -43,20 +43,20 @@ void func_020a18f8(void)
   {
     case 12:
     {
+      s32 v0;
+      s32 v1;
       *((u16 *) (p + 0x1a8)) += 1;
       if ((*((u16 *) (p + 0x1a8))) > 2)
       {
         func_020a1750(*((u16 *) (p + 0x1a6)));
         *((u16 *) (p + 0x1a8)) = zero;
       }
-      {
-        s32 v = *((s32 *) (p + 0xd0)) + 1;
-        *((s32 *) (p + 0xd0)) = v % 10;
-      }
-      {
-        s32 v = *((s32 *) (p + 0xd4)) + 1;
-        *((s32 *) (p + 0xd4)) = v % 10;
-      }
+      v0 = (*(s32 *)(p + 0xd0)) + 1;
+      v0 %= 10;
+      *(s32 *)(p + 0xd0) = v0;
+      v1 = (*(s32 *)(p + 0xd4)) + 1;
+      v1 %= 10;
+      *(s32 *)(p + 0xd4) = v1;
       return;
     }
 
@@ -112,10 +112,6 @@ void func_020a18f8(void)
     {
       s8 *fp = (s8 *) p;
       volatile u16 pos[4];
-      u16 tx;
-      u16 ty;
-      u16 touchState;
-      u16 extra;
       s32 flag = 1;
       s32 x6 = zero;
       s32 x7 = zero;
@@ -174,8 +170,8 @@ void func_020a18f8(void)
           else
             if (!(p[0x1f3] & 2))
           {
-            u16 *touch = data_02162908;
             u8 *q = p + 0x100;
+            u16 *touch = data_02162908;
             s32 dx = touch[0] - (*((s16 *) (q + 0xe0)));
             s32 dy = touch[1] - ((*((s16 *) (q + 0xe2))) + 28);
             s16 cy = dy / 28;
@@ -251,6 +247,10 @@ void func_020a18f8(void)
       fp[0x206] &= ~4;
       {
         s32 sound;
+        u16 touchState;
+        u16 tx;
+        u16 ty;
+        u16 extra;
         if (flag != 1)
         {
           goto selection;
@@ -397,7 +397,6 @@ void func_020a18f8(void)
         s32 idx;
         s32 off;
         s32 changed = zero;
-        s8 v;
         u8 *types;
         u8 *entry;
         idx = (*((s16 *) (p + 0x1c8))) + ((*((s16 *) (p + 0x1c6))) * 5);
@@ -422,15 +421,16 @@ void func_020a18f8(void)
         }
         if (x7 == 1)
         {
-          v = *((s8 *) (p + 0x1e6));
+          s8 v = *((s8 *) (p + 0x1e6));
           if (v == 2)
           {
             p[0x1e6] = zero;
           }
           else
           {
+            u8 *w = (u8 *) ((p + 0x250) + off);
             s32 vv = v + 1;
-            if ((*((s16 *) (((p + 0x250) + off) + (vv * 4)))) != 0)
+            if ((*((s16 *) (w + (vv * 4)))) != 0)
             {
               p[0x1e6] = vv;
             }
@@ -450,11 +450,11 @@ void func_020a18f8(void)
         }
         if (changed == 1)
         {
-          u16 *items;
-          v = *((s8 *) (p + 0x1e6));
+          s8 v = *((s8 *) (p + 0x1e6));
+          s32 v2 = v * 2;
+          u16 *items = (u16 *) ((p + 0x250) + off);
           entry = p + off;
-          items = (u16 *) ((p + 0x250) + off);
-          func_0209ebec(entry[0x248], *((u16 *) (entry + 0x24a)), items[v * 2], *((s8 *) ((entry + 0x25c) + (v * 2))), items[(v * 2) + 1]);
+          func_0209ebec(entry[0x248], *((u16 *) (entry + 0x24a)), items[v2], *((s8 *) ((entry + 0x25c) + v2)), items[v2 + 1]);
         }
         if (((u8) ((s8) ((*((s8 *) (types + off))) - 1))) > 1)
         {

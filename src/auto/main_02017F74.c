@@ -195,21 +195,19 @@ void func_020188b0(UnkNum_02018844 *arg0, s32 arg1) __attribute__((noreturn));
 #pragma optimization_level 3
 void func_020188b0(UnkNum_02018844 *arg0, s32 arg1) {
     u8 *data = (u8 *)arg0 + 5;
-    u8 *p = data + arg1;
-    p--;
-    while (1) {
-        u8 digit = *p;
-        if (digit < 9) {
-            *p = digit + 1;
-            return;
-        }
-        if (p == data) {
-            *p = 1;
-            *(s16 *)((u8 *)arg0 + 2) = *(s16 *)((u8 *)arg0 + 2) + 1;
-            return;
-        }
-        *p-- = 0;
+    u8 *p = data + arg1 - 1;
+loop:
+    if (*p < 9) {
+        *p = *p + 1;
+        return;
     }
+    if (p == data) {
+        *p = 1;
+        *(s16 *)((u8 *)arg0 + 2) += 1;
+        return;
+    }
+    *p-- = 0;
+    goto loop;
 }
 #pragma pop
 void func_020188fc(void) {
@@ -255,6 +253,7 @@ void func_02018940(UnkNum_02018844 *p, unsigned long long n)
   p->unk02 = p->unk04 - 1;
 }
 
+#pragma push
 #pragma optimization_level 3
 void func_02018a04(UnkNum_02018844 *out, const UnkNum_02018844 *a, const UnkNum_02018844 *b) {
     u8 buf[64];
@@ -272,13 +271,12 @@ void func_02018a04(UnkNum_02018844 *out, const UnkNum_02018844 *a, const UnkNum_
             i = 0;
             j = k - 1;
         }
-        n = j + 1;
-        if (n > a->unk04 - i) n = a->unk04 - i;
         x = a->digits + i;
         y = b->digits + j;
+        n = j + 1;
+        if (n > a->unk04 - i) n = a->unk04 - i;
         while (n > 0) {
-            u32 digit = *x++;
-            carry += digit * *y--;
+            carry += (u32)*x++ * *y--;
             n--;
         }
         *--p = carry % 10;
@@ -308,6 +306,7 @@ void func_02018a04(UnkNum_02018844 *out, const UnkNum_02018844 *a, const UnkNum_
 round_up:
     func_020188b0(out, out->unk04);
 }
+#pragma pop
 void func_02018b84(u8 *arg0, u8 *arg1, u16 arg2) {
     s32 i = 0;
     u8 c;

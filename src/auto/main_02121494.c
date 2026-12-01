@@ -267,65 +267,143 @@ else {s32 *q=(s32 *)p+index; a=*q++; b=*q;}
 }
 
 #pragma push
-#pragma optimization_level 2
-void func_02121a8c(s32 *out,s32 pos,u32 *desc,u8 *data) {
-u32 offset=((volatile u32 *)desc)[1];
-u32 flags=desc[0];
-u32 index=pos>>12;
-u8 *p=data+offset;
-u32 end,rem,a,b;
-if(!(flags&0xc0000000))goto direct;
-end=(flags&0x1fff0000)>>16;
-if(flags&0x40000000) {
-if(index&1) {
-if(index>end){index=(end>>1)+1;goto direct;}
-a=index>>1;goto half;
-}
-index>>=1;goto direct;
-}
-rem=index&3;
-if(rem){
-if(index>end){index=rem+(end>>2);goto direct;}
-if(index&1){
-if(index&2){a=index>>2;b=a+1;}else {b=index>>2;a=b+1;}
-if(flags&0x20000000){
-Pair16_02121 *q=(Pair16_02121 *)p;
-s32 bx=((volatile Pair16_02121 *)q)[b].x, ax=((volatile Pair16_02121 *)q)[a].x, by=((volatile Pair16_02121 *)q)[b].y, ay=((volatile Pair16_02121 *)q)[a].y;
-s32 x=ax+bx*3;
-s32 y=ay+by*3;
-out[0]=x>>2;out[1]=y>>2;
-return;
-}else{
-Pair32_02121 *q=(Pair32_02121 *)p;
-Pair32_02121 *pb=q+b,*pa=q+a;
-s32 bx=pb->x, by=pb->y;
-s64 x=(s64)bx*3+pa->x;
-s64 y=(s64)by*3+pa->y;
-((volatile s32 *)out)[1]=y>>2;out[0]=x>>2;
-}
-return;
-}
-a=index>>2;goto half;
-}
-index>>=2;
-direct:
+#pragma optimization_level 3
+void func_02121a8c(s32 *out, s32 pos, u32 *desc, u8 *data)
 {
-s32 x,y;
-if(flags&0x20000000){Pair16_02121 *q=(Pair16_02121 *)p+index;x=q->x;y=q->y;}
-else{Pair32_02121 *q=(Pair32_02121 *)p+index;x=q->x;y=q->y;}
-out[0]=x;out[1]=y;
-}
-return;
-half:
-if(flags&0x20000000){
-Pair16_02121 *q=(Pair16_02121 *)p+a;
-s32 x=q[0].x+q[1].x,y=q[0].y+q[1].y;
-out[0]=x>>1;out[1]=y>>1;
-}else {
-Pair32_02121 *q=(Pair32_02121 *)p+a;
-s32 x=q[0].x+q[1].x,y=q[0].y+q[1].y;
-out[0]=x>>1;out[1]=y>>1;
-}
+  u32 offset = ((volatile u32 *) desc)[1];
+  u32 flags = desc[0];
+  int new_var2;
+  u32 index = pos >> 12;
+  u8 *p = data + offset;
+  u32 end;
+  u8 *new_var;
+  u32 rem;
+  u32 a;
+  u32 b;
+  b = flags;
+  new_var2 = 1;
+  if (!(b & 0xc0000000))
+  {
+    goto direct;
+  }
+  end = (b & 0x1fff0000) >> 16;
+  if (b & 0x40000000)
+  {
+    if (index & new_var2)
+    {
+      if (index > end)
+      {
+        index = (end >> 1) + 1;
+        goto direct;
+      }
+      a = index >> new_var2;
+      goto half;
+    }
+    index >>= 1;
+    goto direct;
+  }
+  rem = index & 3;
+  if (rem)
+  {
+    if (index > end)
+    {
+      index = rem + (end >> 2);
+      goto direct;
+    }
+    if (index & 1)
+    {
+      if (index & 2)
+      {
+        a = index >> 2;
+        b = a + 1;
+      }
+      else
+      {
+        b = index >> 2;
+        a = b + new_var2;
+      }
+      new_var = p;
+      if (flags & 0x20000000)
+      {
+        Pair16_02121 *q = (Pair16_02121 *) new_var;
+        s32 bx = ((volatile Pair16_02121 *) q)[b].x;
+        s32 ax;
+        s32 by = q[b].y;
+        s32 ay = q[a].y;
+        s32 x = ((volatile Pair16_02121 *) q)[a].x + (bx * 3);
+        s32 y = ay + (by * 3);
+        out[0] = x >> 2;
+        ay = y >> 2;
+        out[new_var2] = ay;
+        return;
+      }
+      else
+      {
+        Pair32_02121 *q = (Pair32_02121 *) new_var;
+        Pair32_02121 *pb = q + b;
+        Pair32_02121 *pa = q + a;
+        s32 bx = pb->x;
+        s32 by = pb->y;
+        s64 x = (((s64) bx) * 3) + pa->x;
+        s64 y = (((s64) by) * 3) + pa->y;
+        if (pb->y != 0)
+        {
+          ((volatile s32 *) out)[new_var2] = y >> 2;
+          out[0] = x >> 2;
+        }
+        else
+        {
+          ((volatile s32 *) out)[new_var2] = y >> 2;
+          out[0] = x >> 2;
+        }
+      }
+      return;
+    }
+    a = index >> 2;
+    goto half;
+  }
+  flags = b;
+  index >>= 2;
+  direct:
+  {
+    s32 x;
+    s32 y;
+    if (flags & 0x20000000)
+    {
+      Pair16_02121 *q = ((Pair16_02121 *) new_var) + index;
+      x = q->x;
+      y = q->y;
+    }
+    else
+    {
+      Pair32_02121 *q = ((Pair32_02121 *) new_var) + index;
+      x = q->x;
+      y = q->y;
+    }
+    out[0] = x;
+    out[new_var2] = y;
+  }
+
+  return;
+  half:
+  if (flags & 0x20000000)
+  {
+    Pair16_02121 *q = ((Pair16_02121 *) p) + a;
+    s32 x = (0, (((Pair16_02121 *) p) + a)[0].x + (((Pair16_02121 *) p) + a)[1].x);
+    s32 y = (((Pair16_02121 *) p) + a)[0].y + (((Pair16_02121 *) p) + a)[new_var2].y;
+    out[0] = x >> new_var2;
+    out[new_var2] = y >> 1;
+  }
+  else
+  {
+    Pair32_02121 *q;
+    s32 x = q[0, 0].x + q[new_var2].x;
+    s32 y = q[0].y + q[new_var2].y;
+    q = ((Pair32_02121 *) new_var) + a;
+    out[0] = x >> 1;
+    out[new_var2] = y >> 1;
+  }
+
 }
 #pragma pop
 void func_02121c60(s32 *out, s32 pos, u32 *desc, u8 *data) {

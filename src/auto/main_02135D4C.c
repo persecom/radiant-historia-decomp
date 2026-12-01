@@ -73,7 +73,7 @@ extern void *memset(void *, int, unsigned long);
 #pragma opt_propagation off
 
 #pragma push
-#pragma opt_lifetimes off
+#pragma opt_loop_invariants off
 void func_02135d4c(s32 arg0, u16 arg1)
 {
   u16 eight = 8;

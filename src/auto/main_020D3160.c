@@ -51,7 +51,7 @@ void func_021168f8(void *, void *);
 void func_0210c5dc(void *);
 
 #pragma push
-#pragma opt_cross_jump off
+#pragma optimization_level 3
 s32 func_020d3160(s32 cmd, s32 a1, s32 a2, s32 a3) {
     typedef struct Node {
         s16 kind;

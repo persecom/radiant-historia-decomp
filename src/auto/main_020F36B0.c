@@ -110,7 +110,7 @@ sy=192-sy;
 #pragma opt_strength_reduction off
 void func_020f37d0(u8 *arg) {
 u8 *link,*anim;
-u8 *entity=0;
+register u8 *entity=0;
 Trip pos;
 s32 update,draw;
 if(!data_02160a6c) return;

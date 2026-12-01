@@ -100,8 +100,8 @@ void func_020eaae0(void)
   Vec_EAAE0 pos;
   union { s32 m[12]; volatile s32 nv; } u;
   u8 *node;
-  u8 *sub;
   u8 *obj;
+  u8 *sub;
   u8 *next;
   s64 new_var2;
   s32 visible;
@@ -134,8 +134,8 @@ void func_020eaae0(void)
     }
     if ((*((s32 *) (node + 0x64))) == 0)
     {
-      const s32 *m = data_02170248;
       const s32 *p = data_02170204;
+      const s32 *m = data_02170248;
       s32 x;
       s32 y;
       s32 z;
@@ -173,8 +173,8 @@ void func_020eaae0(void)
     }
     else
     {
-      const s32 *m = data_02170248;
       const s32 *p = data_02170204;
+      const s32 *m = data_02170248;
       s32 x;
       s32 y;
       s32 z;

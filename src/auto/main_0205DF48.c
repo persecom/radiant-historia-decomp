@@ -23,11 +23,12 @@ extern void func_0210d27c(s32);
 extern void func_020d0884(void);
 extern void func_020d3160(s32, s32, s32, s32);
 #pragma optimization_level 3
+#pragma opt_lifetimes off
 void func_0205df48(u8 *arg0) {
-int enabled=1;
+u8 enabled=1;
 u8 *q=*(u8 **)(arg0+0x128);
-u8 *list=*(u8 **)(q+12);
 u8 *p=*(u8 **)(q+8);
+u8 *list=*(u8 **)(q+12);
 u8 *target=*(u8 **)(list+4);
 u32 v[3];
 if(p[0]==3) enabled=0;
@@ -39,22 +40,19 @@ if(enabled) {
 if(p[6]==7 || (u8)(p[6]+0xf4)<=4) {
 switch(p[6]) {
 case 7: {
-int two=2;
 *(u32 *)q=0;
 if(func_02065c44(p)==1) {
 func_0202c950(*(u16 *)(p+0x38),list,-1);
-position7:
 q[0x75]=1;
 func_0202bcd4(v,p[0x3a]);
 *(u32 *)(q+0x80)=v[0]; *(u32 *)(q+0x84)=v[1]; *(u32 *)(q+0x88)=v[2];
-q[0x75]=two;
+q[0x75]=2;
 } else if(func_02065c44(p)==0) {func_0202ccec(*(u16 *)(p+0x38),list); q[0x75]=1;}
 break;
 }
 case 12:
 func_0202ccec(0xe00,list); q[0x75]=1; break;
 case 13: {
-int two=2;
 if(target && *(u32 *)(*(u8 **)(target+0x118)+0x70) && *(s32 *)(*(u8 **)(target+0x118)+4)>=0) {
 int n=func_0202c658(target);
 if(list[0x4e]==0) p[0x3b]=n;
@@ -74,12 +72,15 @@ p[0x3b]=func_0202c658(obj);
 if(func_02065c44(p)==1) {
 if((int)p[0x3b]%3==0) {func_0202c950(73,list,-1);p[0x3a]=0;}
 else if((int)p[0x3b]%3==1) {func_0202c950(146,list,-1);p[0x3a]=1;}
-else if((int)p[0x3b]%3==2) {func_0202c950(292,list,-1);p[0x3a]=2;}goto position7;
+else if((int)p[0x3b]%3==2) {func_0202c950(292,list,-1);p[0x3a]=2;}
+q[0x75]=1;
+func_0202bcd4(v,p[0x3a]);
+*(u32 *)(q+0x80)=v[0]; *(u32 *)(q+0x84)=v[1]; *(u32 *)(q+0x88)=v[2];
+q[0x75]=2;
 } else {func_02065c44(p);}
 break;
 }
 case 14: {
-int two=2;
 if(target && *(u32 *)(*(u8 **)(target+0x118)+0x70) && *(s32 *)(*(u8 **)(target+0x118)+4)>=0) {
 int n=func_0202c658(target);
 if(list[0x4e]==0) p[0x3b]=n;
@@ -99,15 +100,15 @@ p[0x3b]=func_0202c658(obj);
 if(func_02065c44(p)==1) {
 if((int)p[0x3b]/3==0) {func_0202c950(7,list,-1);p[0x3a]=1;}
 else if((int)p[0x3b]/3==1) {func_0202c950(56,list,-1);p[0x3a]=4;}
-else if((int)p[0x3b]/3==2) {func_0202c950(448,list,-1);p[0x3a]=7;}q[0x75]=1;
+else if((int)p[0x3b]/3==2) {func_0202c950(448,list,-1);p[0x3a]=7;}
+q[0x75]=1;
 func_0202bcd4(v,p[0x3a]);
 *(u32 *)(q+0x80)=v[0]; *(u32 *)(q+0x84)=v[1]; *(u32 *)(q+0x88)=v[2];
-q[0x75]=two;
+q[0x75]=2;
 } else {func_02065c44(p);}
 break;
 }
 case 15: {
-int two=2;
 if(target && *(u32 *)(*(u8 **)(target+0x118)+0x70) && *(s32 *)(*(u8 **)(target+0x118)+4)>=0) {
 int n=func_0202c658(target);
 if(list[0x4e]==0) p[0x3b]=n;
@@ -125,15 +126,15 @@ p[0x3b]=func_0202c658(obj);
 *(u32 *)q=0;
 if(func_02065c44(p)==1) {
 if((int)p[0x3b]/3==0) {func_0202c950(63,list,-1);p[0x3a]=1;}
-else  {func_0202c950(504,list,-1);p[0x3a]=4;}q[0x75]=1;
+else  {func_0202c950(504,list,-1);p[0x3a]=4;}
+q[0x75]=1;
 func_0202bcd4(v,p[0x3a]);
 *(u32 *)(q+0x80)=v[0]; *(u32 *)(q+0x84)=v[1]; *(u32 *)(q+0x88)=v[2];
-q[0x75]=two;
+q[0x75]=2;
 } else {func_02065c44(p);}
 break;
 }
 case 16: {
-int two=2;
 if(target && *(u32 *)(*(u8 **)(target+0x118)+0x70) && *(s32 *)(*(u8 **)(target+0x118)+4)>=0) {
 int n=func_0202c658(target);
 int delta=((s8 *)list)[0x44];
@@ -171,14 +172,14 @@ p[0x3a]=n;
 q[0x75]=1;
 func_0202bcd4(v,p[0x3a]);
 *(u32 *)(q+0x80)=v[0]; *(u32 *)(q+0x84)=v[1]; *(u32 *)(q+0x88)=v[2];
-q[0x75]=two;
+q[0x75]=2;
 } else func_02065c44(p);
 break;
 }
 }
 } else {
-int valid=1;
 if(p[7]!=8) {
+int valid=1;
 q[0x75]=0;
 if(list[0x41]&8) {
 int kind=**(u8 **)(arg0+0x118);
@@ -201,8 +202,7 @@ list[0x12]=0;valid=1;
 }
 if(!target) {
 if(!func_0202e468()) target=func_0202e260(0); else target=func_0202e2e8();
-if(target) p[0x3b]=0;
-if(target) {list[0x44]=0;list[0x12]=0;valid=1;}
+if(target) {p[0x3b]=0;list[0x44]=0;list[0x12]=0;valid=1;}
 } else if(!*(u32 *)(*(u8 **)(target+0x118)+0x70) && p[7]!=5 && p[7]!=9 && p[7]!=6 && p[7]!=11) {
 if(!func_0202e468()) target=func_0202e260(0); else target=func_0202e2e8();
 if(target) {list[0x44]=0;list[0x12]=0;valid=1;}

@@ -162,6 +162,7 @@ extern s16 data_02162908[];
 
 #pragma push
 #pragma optimization_level 2
+#pragma peephole off
 s32 func_020c6fe4(u8 *arg0)
 {
   s32 py = data_02162908[1];

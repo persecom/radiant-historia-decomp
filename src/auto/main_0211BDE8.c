@@ -62,9 +62,9 @@ s32 func_0211c5e8(u8 *);
 void func_0211bde8(void *__restrict arg0,void *arg1){
 Mat22_0211bd baseMat,flipMat;
 Vec2_0211bd delta;
+u8 *input=arg0;
 u8 *state=data_021701f8;
 const s32 *base=*(s32 **)(state+0x2c);
-u8 *input=arg0;
 u16 i;
 u8 *cache;u32 flip;
 u32 tile;
@@ -121,6 +121,7 @@ u32 width=data_02144d84[(shape&0xc000)>>14][(shape&0xc0000000)>>30];
 {u32 a=*(u32 *)(state+0x38);*(u32 *)(state+0x38)=(a&0xfe00ffff)|(((-(width+((a<<7)>>23)))&511)<<16);}
 }
 if(func_0211c5e8(data_021701f8)){
+u32 height=data_02144d6c[(shape&0xc000)>>14][(shape&0xc0000000)>>30];
 ((Obj_0211c1f8 *)(state+0x38))->y=-(((Obj_0211c1f8 *)(state+0x38))->y+data_02144d6c[(shape&0xc000)>>14][(u32)shape>>30]);
 }
 }

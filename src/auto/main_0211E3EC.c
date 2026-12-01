@@ -23,11 +23,12 @@ extern void func_021205ec(u32, void *, u32);
 #pragma opt_lifetimes off
 
 #pragma push
-#pragma optimization_level 2
+#pragma optimization_level 4
+#pragma opt_lifetimes on
 void func_0211e3ec(u8 *__restrict ctx,u32 command,u8 *__restrict mat,u32 idx) {
 u32 stage,handled;
-u32 stride=0x38;
 u32 zero=0;
+u32 stride=0x38;
 u8 *out;
 u32 packets[7];
 *(u32 *)(ctx+8)|=8;

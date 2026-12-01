@@ -9,7 +9,8 @@ int func_02012348(const char *);
 
 #pragma optimization_level 3
 
-#pragma peephole off
+#pragma push
+#pragma opt_peephole off
 int func_020123f0(const u8 *a, const u8 *b)
 {
   register u32 aa = ((u32) a) & 3;
@@ -79,4 +80,4 @@ int func_020123f0(const u8 *a, const u8 *b)
 
 
 }
-#pragma peephole on
+#pragma pop

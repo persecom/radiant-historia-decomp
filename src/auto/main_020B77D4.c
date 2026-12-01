@@ -109,8 +109,7 @@ void func_020b7360(void);
 void func_020b8aac(void);
 void func_020b8718(void);
 
-#pragma push
-#pragma opt_schedule off
+#pragma opt_loop_invariants off
 s32 func_020b77d4(void) {
     u8 *p;
     TblA_020b77d4 tblA;
@@ -237,9 +236,9 @@ s32 func_020b77d4(void) {
         func_02113630(data_021601ec + 0x60, data_021601ec + 0x74);
         {
             u8 *r9 = data_021601ec;
-            u8 *sub2;
-            u8 *sub;
             u8 *w;
+            u8 *sub;
+            u8 *sub2;
             w = func_020c9b24(*(void **)(r9 + 0x4c), 8, 0x12);
             *(u16 *)(w + 0x30) = 0x20;
             *(s16 *)(w + 0x34) = 1;
@@ -481,4 +480,3 @@ s32 func_020b77d4(void) {
     func_020b8718();
     return 1;
 }
-#pragma pop

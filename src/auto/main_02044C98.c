@@ -83,7 +83,7 @@ extern u8 data_02146334[];
 #pragma optimization_level 4
 
 #pragma push
-#pragma opt_level 2
+#pragma opt_peephole off
 u8 func_02044c98(void)
 {
   u8 *p = data_021600a8[1];

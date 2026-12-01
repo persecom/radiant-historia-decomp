@@ -128,14 +128,15 @@ obj=*(u8 **)(obj+0x13c);
 }
 }
 
+#pragma push
 #pragma opt_propagation off
 void func_020c0660(u32 kind, s16 x, s16 y, s16 depth, u32 value, s16 size) {
 Unk20 buf = data_02143e30;
-s16 w, h;
+s16 h, w;
 register s16 zero=0;
-u32 hwval = 0x1f00c0;
+u32 hwr = 0x1f00c0;
 volatile u32 *hw = (volatile u32 *)0x40004a4;
-*hw = hwval;
+*hw = hwr;
 switch(kind) {
 case 0: case 1: case 2:
 if(value<=6)func_020a3bbc(0x70);
@@ -154,11 +155,11 @@ else if(value<=12){func_020a3bbc(0x6c);w=0x37;height16: h=0x10;}
 else if(value<=18){func_020a3bbc(0x6d);w=0x67;goto height19;}
 else if(value<=24){func_020a3bbc(0x6e);w=0x7a;height19: h=0x13;}
 else {func_020a3bbc(0x6f);w=0x79;h=0x17;}
-SetRect_020c0660(&buf, zero, zero, w, h, w, h);
+buf.unk[1]=zero;buf.unk[2]=zero;buf.unk[3]=w;buf.unk[4]=h;buf.unk[8]=w;buf.unk[9]=h;
 buf.unk[5]=x;buf.unk[6]=y;buf.unk[7]=depth+0x2bf;
 func_021098ac(&buf);break;
 case 8:
-*hw = hwval - 0x120000;func_020a3bbc(0x75);
+*hw = hwr - 0x120000;func_020a3bbc(0x75);
 buf.unk[1]=zero;buf.unk[2]=1;buf.unk[3]=-64;buf.unk[4]=25;buf.unk[8]=64;buf.unk[9]=25;
 buf.unk[5]=x;buf.unk[6]=y;buf.unk[7]=703;
 func_021098ac(&buf);
@@ -170,7 +171,7 @@ buf.unk[5]=x+260;buf.unk[6]=y;buf.unk[7]=depth+0x2bf;
 func_021098ac(&buf);break;
 }
 }
-#pragma opt_propagation on
+#pragma pop
 void *func_020c0924(void) {
     return func_0210c594(0x10, data_02155c3c);
 }

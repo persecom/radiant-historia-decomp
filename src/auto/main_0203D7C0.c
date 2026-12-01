@@ -64,7 +64,8 @@ void func_0203d864(u32 *arg0) {
 
 extern u16 data_02151fc8;
 extern void func_02052328(void);
-#pragma scheduling off
+#pragma push
+#pragma opt_lifetimes off
 void func_0203d8a8(u32 *arg0)
 {
   u16 val = *((u16 *) ((void *) data_02160098));
@@ -100,9 +101,8 @@ void func_0203d8a8(u32 *arg0)
     u32 args[3];
     u32 zero = 0;
     value = 0xa000;
-    ;
     ((u32 *) ((u8 * volatile *) data_02160098)[1])[6] = value;
-    p = (p = (u32 *) ((u8 * volatile *) data_02160098)[1]);
+    p = (u32 *) ((u8 * volatile *) data_02160098)[1];
     value = 0x20000;
     p[3] = zero;
     p = (u32 *) ((u8 * volatile *) data_02160098)[1];
@@ -119,7 +119,7 @@ void func_0203d8a8(u32 *arg0)
     *((u16 *) (((u8 * volatile *) data_02160098)[1] + 0x60)) = zero;
   }
 }
-#pragma scheduling reset
+#pragma pop
 s32 func_0203d960(s32 arg0) {
     return arg0 == 1;
 }

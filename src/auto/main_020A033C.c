@@ -38,8 +38,8 @@ void func_020a033c(s32 id)
     s32 col = 0;
     s32 row = col - 2;
     s32 matched = col;
-    s32 special_count = col;
     s32 slot = col;
+    s32 special_count = col;
     s8 *g = data_021600b0;
     void *fp = func_021092d8(data_021489f8);
     const char *kind;

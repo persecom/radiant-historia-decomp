@@ -41,6 +41,11 @@ void func_021241f0(s32 *out, u8 *p)
   s32 ss;
   s32 cy;
   s32 ys;
+  s32 w2;
+  s32 h2;
+  s32 x;
+  s32 y;
+  s64 a;
   func_02002058(h, w);
   c = *((s16 *) (p + 0x22));
   sx = *((s32 *) (p + 0x18));
@@ -54,43 +59,37 @@ void func_021241f0(s32 *out, u8 *p)
   out[5] = cy;
   out[1] = (ys * func_02001ff4()) >> 12;
   func_02002058(w, h);
-  {
-    s32 w2 = *((u16 *) (p + 0x2c));
-    s32 h2 = *((u16 *) (p + 0x2e));
-    s32 x = (-w2) << 11;
-    s32 y = (-h2) << 11;
-    s64 a = ((s64) cx) * x;
-    out[12] = ((s32) ((a - (((s64) ss) * y)) >> 8)) + (w2 << 15);
-    out[13] = ((s32) (((((s64) ys) * x) + (((s64) cy) * y)) >> 8)) + (h2 << 15);
-  }
+  w2 = *((u16 *) (p + 0x2c));
+  h2 = *((u16 *) (p + 0x2e));
+  x = (-w2) << 11;
+  y = (-h2) << 11;
+  a = ((s64) cx) * x;
+  out[12] = ((s32) ((a - (((s64) ss) * y)) >> 8)) + (w2 << 15);
+  out[13] = ((s32) (((((s64) ys) * x) + (((s64) cy) * y)) >> 8)) + (h2 << 15);
   out[4] = ((-ss) * func_02001ff4()) >> 12;
 }
 
 #pragma push
 #pragma opt_lifetimes off
 void func_021242e4(s32 *arg0, u8 *arg1) {
-    s32 w = *(u16 *)(arg1 + 0x2c) << 12;
-    s32 h = *(u16 *)(arg1 + 0x2e) << 12;
-    s32 val;
-    func_02002058(h, w);
-    val = *(s16 *)(arg1 + 0x22);
-    arg0[0] = val;
-    arg0[5] = val;
-    arg0[1] = (*(s16 *)(arg1 + 0x20) * func_02001ff4()) >> 12;
-    func_02002058(w, h);
-    {
-        s32 h2 = *(u16 *)(arg1 + 0x2e);
-        s32 w2 = *(u16 *)(arg1 + 0x2c);
-        s32 c = *(s16 *)(arg1 + 0x22);
-        s32 y = -h2 << 11;
-        register s32 s = *(s16 *)(arg1 + 0x20);
-        s32 x = -w2 << 11;
-        s64 a = (s64)c * x;
-        s64 b = (s64)s * x + (s64)c * y;
-        arg0[12] = (s32)((a - (s64)s * y) >> 8) + (w2 << 15);
-        arg0[13] = (s32)(b >> 8) + (h2 << 15);
-    }
-    arg0[4] = (-*(s16 *)(arg1 + 0x20) * func_02001ff4()) >> 12;
+s32 w=*(u16 *)(arg1+0x2c)<<12; s32 h=*(u16 *)(arg1+0x2e)<<12; s32 val;
+func_02002058(h,w);
+val=*(s16 *)(arg1+0x22); arg0[0]=val;arg0[5]=val;
+arg0[1]=(*(s16 *)(arg1+0x20)*func_02001ff4())>>12;
+func_02002058(w,h);
+{
+u16 h2=*(u16 *)(arg1+0x2e);
+u16 w2=*(u16 *)(arg1+0x2c);
+s16 c=*(s16 *)(arg1+0x22);
+s32 y=-h2<<11;
+s16 s=*(s16 *)(arg1+0x20);
+s32 x=-w2<<11;
+s64 a=(s64)c*x;
+s64 b=(s64)s*x+(s64)c*y;
+arg0[12]=(s32)((a-(s64)s*y)>>8)+(w2<<15);
+arg0[13]=(s32)(b>>8)+(h2<<15);
+}
+arg0[4]=(-*(s16 *)(arg1+0x20)*func_02001ff4())>>12;
 }
 #pragma pop
 void func_021243ac(s32 *__restrict arg0, u8 *__restrict arg1) {
@@ -158,7 +157,7 @@ void func_02124418(const u8 *arg0)
   func_021205ec(data[0], (s32 *) (((u8 *) data) + 4), 0x12);
 }
 #pragma push
-#pragma peephole off
+#pragma opt_lifetimes off
 void func_02124550(s32 *__restrict arg0, u8 *__restrict arg1) {
     s32 w = *(u16 *)(arg1 + 0x2c) << 12;
     s32 h = *(u16 *)(arg1 + 0x2e) << 12;
@@ -178,7 +177,7 @@ void func_02124550(s32 *__restrict arg0, u8 *__restrict arg1) {
     {
         s64 a = ((s64)*(s32 *)(arg1 + 0x24) * s - (s64)*(s32 *)(arg1 + 0x28) * *(s16 *)(arg1 + 0x22)) >> 12;
         s64 b = ((s64)*(s32 *)(arg1 + 0x24) * *(s16 *)(arg1 + 0x22) + (s64)*(s32 *)(arg1 + 0x28) * s) >> 12;
-        arg0[13] = (-*(u16 *)(arg1 + 0x2e) * (cy + (s32)((a * (s64)sy) >> 12) - 0x1000)) << 4;
+        arg0[13] = (-*(u16 *)(arg1 + 0x2e) * ((cy - 0x1000) + (s32)((a * (s64)sy) >> 12))) << 4;
         arg0[12] = (*(u16 *)(arg1 + 0x2c) * (ss - (s32)((b * *(s32 *)(arg1 + 0x18)) >> 12))) << 4;
     }
     arg0[4] = (-ss * func_02001ff4()) >> 12;

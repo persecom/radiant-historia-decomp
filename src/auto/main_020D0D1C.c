@@ -15,6 +15,7 @@ extern void func_0202218c();extern void func_0202b754();extern void func_0202b92
     u8 *st = (*(u8 **)((u8 *)(mgr)+(0)));
     s32 one = 1;
     s32 zero = 0;
+    s32 ready;
     switch ((*(u16 *)((u8 *)(st)+(0)))) {
     case 24:
         if ((*(u8 **)((u8 *)(mgr)+(0x104)))==0) {
@@ -66,7 +67,8 @@ extern void func_0202218c();extern void func_0202b754();extern void func_0202b92
         break;
     }
     case 3: {
-        u8 *ui=data_02160110; s32 ready=1;
+        u8 *ui=data_02160110;
+        ready = 1;
         (*(u32 *)((u8 *)(data_02160a6c)+(0x100)))=one;
         if ((*(u8 **)((u8 *)(mgr)+(0x104)))!=0) {func_020cf5bc((*(u8 **)((u8 *)(mgr)+(0x104))));(*(u8 **)((u8 *)(mgr)+(0x104)))=0;}
         if (!((*(u16 *)((u8 *)(ui)+(0x70)))&1)) {
@@ -206,7 +208,8 @@ extern void func_0202218c();extern void func_0202b754();extern void func_0202b92
     }
     case 10:func_020da0dc();break;
     case 11: {
-        u8 *p,*q;s32 ready=zero;
+        u8 *p,*q;
+        ready = zero;
         if(++(*(u32 *)((u8 *)(st)+(4)))>8) {(*(u32 *)((u8 *)(st)+(4)))=zero;ready=one;}
         if(!ready && !(data_021626a8&1) && !data_021628f8)break;
         for(p=(*(u8 **)((u8 *)(data_02160a6c)+(0xb8)));p;p=(*(u8 **)((u8 *)(p)+(0x174)))) {
@@ -242,7 +245,8 @@ extern void func_0202218c();extern void func_0202b754();extern void func_0202b92
         break;
     }
     case 13: {
-        s32 ready=zero;u8 *p,*q;u16 state,bonus=0;
+        u8 *p,*q;u16 state,bonus=0;
+        ready = zero;
         if((*(u8 *)((u8 *)(data_02160204)+(0x89)))==0) {(*(u32 *)((u8 *)(mgr)+(0x7c)))&=~4u;ready=one;(*(u8 *)((u8 *)(data_02160a74)+(0x1c0)))&=0xfb;}
         if((*(u32 *)((u8 *)(data_02160244)+(0x7c)))&4) {
             q=data_021601e8;
@@ -303,14 +307,15 @@ extern void func_0202218c();extern void func_0202b754();extern void func_0202b92
             u16 i;for(i=0;i<3;++i) {u16 random,weight;
                 data_0216263c[0]=data_0216263c[1]*data_0216263c[0]+data_0216263c[2];
                 random=(u16)(((data_0216263c[0]>>16)*1000)>>16);if(random==0)random=1;else if(random>=1000)random=999;
-                weight=(u16)((*(u16 *)((u8 *)(p)+(6+i*2)))*10);
+                weight=(u16)((*(u16 *)((u16 *)p + i + 3))*10);
                 if(random<=weight+(u16)((s32)(weight*bonus)/1000)&&(*(u16 *)((u8 *)(p)+(i*2))))func_020de2a8((*(u8 **)((u8 *)(data_02160204)+(0x10c))),(*(u16 *)((u8 *)(p)+(i*2))),zero);
             }
         }
         break;
     }
     case 19: {
-        u8 *ui=(*(u8 **)((u8 *)(data_02160a74)+(0x94)));u8 *p=(*(u8 **)((u8 *)(st)+(0x70))),*q;s32 ready=zero;u16 i;
+        u8 *ui=(*(u8 **)((u8 *)(data_02160a74)+(0x94)));u8 *p=(*(u8 **)((u8 *)(st)+(0x70))),*q;u16 i;
+        ready = zero;
         if(!((*(u16 *)((u8 *)(st)+(0x74)))&1)) {
             (*(u16 *)((u8 *)(st)+(0x74)))|=1;(*(u16 *)((u8 *)(st)+(0x76)))=zero;(*(u16 *)((u8 *)(st)+(0x78)))=zero;(*(u16 *)((u8 *)(st)+(0x82)))=zero;
             for(i=one;i<7;++i) {q=(*(u8 **)((u8 *)(p)+(0x118)));if((*(s8 *)((u8 *)(q+i)+(0x37)))+(*(s16 *)((u8 *)(q+2*i)+(0xaa)))<=-1)(*(u16 *)((u8 *)(st)+(0x76)))|=(u16)(one<<(i-1));}

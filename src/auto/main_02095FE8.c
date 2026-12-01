@@ -29,11 +29,13 @@ extern void func_0209491c(s32,s32,s32);
 #pragma opt_lifetimes off
 
 #pragma push
-#pragma optimization_level 4
+#pragma opt_peephole off
 void func_02095fe8(u8 *arg0) {
-    u8 *r5 = *(u8 **)(*(u8 **)(arg0 + 0x14) + 8);
     u8 *r4 = *(u8 **)arg0;
+    u8 *r5 = *(u8 **)(*(u8 **)(arg0 + 0x14) + 8);
+    u8 *p2;
     s16 r8, r9;
+    void *obj;
 
     *(u16 *)(data_02160110 + 0xce) = *(u16 *)r5;
     data_02160110[0xd0] = r4[0x114];
@@ -42,11 +44,12 @@ void func_02095fe8(u8 *arg0) {
     func_02093510(r5, 6);
     func_02093510(r5, 2);
     func_0209353c(0x1e, 0, (s16)(*(s16 *)(r5 + 0xe) - 2));
-    r5 = func_02093658(0x1e);
-    r8 = *(s16 *)(r5 + 0xc);
-    r9 = *(s16 *)(r5 + 0xe);
-    func_02093424(r5, 1);
-    func_02093510(r5, 0x7b);
-    func_020938b0(func_020936f8((u16)(*(u16 *)(r4 + 0x90) + 7), 0x1e, r8, r9, 0, 4, 0x7b), 0xf, 0x7b);
+    p2 = func_02093658(0x1e);
+    r8 = *(s16 *)(p2 + 0xc);
+    r9 = *(s16 *)(p2 + 0xe);
+    func_02093424(p2, 1);
+    func_02093510(p2, 0x7b);
+    obj = func_020936f8((u16)(*(u16 *)(r4 + 0x90) + 7), 0x1e, r8, r9, 0, 4, 0x7b);
+    func_020938b0(obj, 0xf, 0x7b);
 }
 #pragma pop

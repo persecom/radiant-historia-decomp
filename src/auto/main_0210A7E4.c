@@ -352,7 +352,7 @@ void *func_0210af8c(void) {
 }
 
 #pragma push
-#pragma opt_strength_reduction off
+#pragma opt_peephole off
 void func_0210afcc(void *arg) {
     u8 *arg0 = arg;
     Unk_0210afcc *s = (Unk_0210afcc *)(arg0 + 0x100);

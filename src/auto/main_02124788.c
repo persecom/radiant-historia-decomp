@@ -47,8 +47,8 @@ void func_02124788(s32 *__restrict arg0, u8 *__restrict arg1) {
     arg0[0] = sx;
     arg0[5] = sy;
     arg0[1] = 0;
-    arg0[12] = (w * -(s32)(p2 >> 12)) << 4;
-    arg0[13] = (-h * (sy + (s32)(p1 >> 12) - 0x1000)) << 4;
+    arg0[12] = ((s32)w * -(s32)(p2 >> 12)) << 4;
+    arg0[13] = (-(s32)h * (sy + (s32)(p1 >> 12) - 0x1000)) << 4;
     arg0[4] = 0;
 }
 #pragma pop

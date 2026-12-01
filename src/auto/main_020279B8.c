@@ -62,8 +62,8 @@ s32 func_020279b8(u8 *self,u8 *parser) {
  break;
  }
  case 2: {
- u8 cells[3]={0};u32 i,k;u8 base=(row-1)*3;
- for(i=0;i<3;i++) {k=base+i;if(func_0202c820(k)==self || !func_0202c820(k))cells[count++]=k;}
+ u8 cells[3]={0};u32 i;u8 base=(row-1)*3;
+ for(i=0;i<3;i++) {u32 k=base+i;if(func_0202c820(k)==self || !func_0202c820(k))cells[count++]=k;}
  if(count==0)break;
  if(count==1) {if(func_0202e63c(self,cells[0])){func_0202b3d4(self,cells[0]);return 1;}}
  else if(count==2) {

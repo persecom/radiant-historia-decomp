@@ -226,22 +226,19 @@ void func_0211b584(s32 arg0, s32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5, u
 }
 
 #pragma push
-#pragma opt_strength_reduction on
-#pragma optimization_level 4
+#pragma opt_schedule off
 void func_0211b614(void *dst, void *src, s32 sx, s32 sy, s32 dx, s32 dy, s32 dw, s32 dh, s32 w, s32 h) {
     s32 ey = sy + h;
     u16 *p = (u16 *)src + 6;
     s32 ex = sx + w;
-    u32 rawW = ((u16 *)src)[0];
-    u32 rawH = ((u16 *)src)[1];
-    s32 sh = rawH >> 3;
-    s32 sw = rawW >> 3;
+    s32 sh = (u32)*((u16 *)src + 1) >> 3;
+    s32 sw = (u32)*(u16 *)src >> 3;
     s32 yy = dy;
     s32 x, xx;
     for (; sy < ey; sy++, yy++) {
         for (x = sx, xx = dx; x < ex; x++, xx++) {
-            u16 *q = p + tile_offset_a(x, sy, sw, sh);
-            ((u16 *)dst)[tile_offset_b(xx, yy, dw, dh)] = *q;
+            u16 *q = p + tile_offset(x, sy, sw, sh);
+            ((u16 *)dst)[tile_offset(xx, yy, dw, dh)] = *q;
         }
     }
 }
@@ -327,11 +324,11 @@ void func_0211b9e8(void *dst, void *src, s32 x, s32 y, s32 dx, s32 dy, s32 dw, s
 
 #pragma push
 #pragma opt_peephole off
-void func_0211bb3c(const s32 *m, u32 *sprite, const Vec2_bb3c *translation) {
+void func_0211bb3c(const s32 *m, u32 *sprite, const Vec2_bb3c *tr2) {
     Vec2_bb3c pos;
     s16 x = (s16)((*sprite & 0x1ff0000) >> 16);
     s16 y;
-    s32 w, h, mode;
+    s32 mode, w, h;
     if (x > 255) x |= 0xff00;
     pos.x = x << 12;
     y = *sprite & 255;
@@ -372,8 +369,8 @@ void func_0211bb3c(const s32 *m, u32 *sprite, const Vec2_bb3c *translation) {
             pos.y -= h << 12;
             break;
     }
-    pos.x += translation->x;
-    pos.y += translation->y;
+    pos.x += tr2->x;
+    pos.y += tr2->y;
     *sprite = (*sprite & 0xfe00ff00) | ((pos.y >> 12) & 255) | (((pos.x >> 12) & 511) << 16);
 }
 #pragma pop

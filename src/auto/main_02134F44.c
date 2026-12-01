@@ -32,6 +32,8 @@ void func_02136138(void *,void *,u16);
 void func_02135abc(u8 *,s16 *,s32);
 void func_02135b1c(u8 *,s16 *,s32,s16 **);
 void func_02137f80(void *,s32,void *,void *);
+#pragma push
+#pragma optimization_level 4
 void func_02134f44(u8 *arg0){
 struct {s16 *ptr;s32 len;} buf[2],rem[2];
 s16 *out[2];
@@ -62,10 +64,7 @@ func_02013858(*(void **)((u8 *)data_021756d8+0x2b0),src,len);
 (*( void (**)(void *, s32, void *))(*(u8 **)(*(void **)(p+0x10+0*4))+0x20))(*(void **)(p+0x10+0*4),0,&buf[0]);
 consumed=(u16)((u32)samples*2-len);
 (*( void (**)(void *, s32, s32, void *))(*(u8 **)(*(void **)(p+0x10+0*4))+0x18))(*(void **)(p+0x10+0*4),1,consumed,&buf[0]);
-{
-s32 half = len / 2;
-func_02013858(*(s16 **)((u8 *)data_021756d8+0x2b0)+half,buf[0].ptr,buf[0].len);
-}
+func_02013858(*(s16 **)((u8 *)data_021756d8+0x2b0)+len/2,buf[0].ptr,buf[0].len);
 src=*(s16 **)((u8 *)data_021756d8+0x2b0);len=buf[0].len;
 }
 }else if(p[1]&4){samples=len/2;consumed=(u16)len;}else{src=0;len=0;consumed=0;}
@@ -267,25 +266,24 @@ void func_021357dc(u8 **arg0, u8 arg1) {
 }
 
 #pragma push
-#pragma optimization_level 4
+#pragma opt_lifetimes off
 void func_021357e8(s32 arg0, s32 count, s32 arg2, u32 arg3, s32 arg4, u8 **arg5) {
-    u8 **ch = arg5;
     s32 i = 0;
     s32 flag = 0;
 
     while (i < count) {
         if (arg0 == 1) {
-            *(u32 *)(ch[i + 8] + 0xc) += arg3;
-            if (*(u16 *)(ch[i + 8] + 0x1c) != 0) {
-                if (arg3 > *(u16 *)(ch[i + 8] + 0x1c)) {
-                    arg3 = *(u16 *)(ch[i + 8] + 0x1c);
+            *(u32 *)(arg5[i + 8] + 0xc) += arg3;
+            if (*(u16 *)(arg5[i + 8] + 0x1c) != 0) {
+                if (arg3 > *(u16 *)(arg5[i + 8] + 0x1c)) {
+                    arg3 = *(u16 *)(arg5[i + 8] + 0x1c);
                 }
-                *(u16 *)(ch[i + 8] + 0x1c) -= (u16)arg3;
-                *(u32 *)(ch[i + 8] + 0x14) += arg3 >> 1;
+                *(u16 *)(arg5[i + 8] + 0x1c) -= (u16)arg3;
+                *(u32 *)(arg5[i + 8] + 0x14) += arg3 >> 1;
             }
-            if ((*(u16 *)(ch[i + 8] + 0) & 2) == 0) {
-                u32 a = *(u32 *)(ch[i + 8] + 0xc);
-                u32 b = *(u32 *)(ch[i + 8] + 0x10);
+            if ((*(u16 *)(arg5[i + 8] + 0) & 2) == 0) {
+                u32 a = *(u32 *)(arg5[i + 8] + 0xc);
+                u32 b = *(u32 *)(arg5[i + 8] + 0x10);
                 if (a > b) {
                     if (a - b < 0x80000000U) {
                         flag = 1;
@@ -296,16 +294,16 @@ void func_021357e8(s32 arg0, s32 count, s32 arg2, u32 arg3, s32 arg4, u8 **arg5)
                     }
                 }
                 if (flag != 0) {
-                    *(u16 *)(ch[i + 8] + 0x1a) = (u16)(*(u32 *)(ch[i + 8] + 0xc) % 0x1800U);
-                    *(u32 *)(ch[i + 8] + 0x10) = *(u32 *)(ch[i + 8] + 0xc);
+                    *(u16 *)(arg5[i + 8] + 0x1a) = (u16)(*(u32 *)(arg5[i + 8] + 0xc) % 0x1800U);
+                    *(u32 *)(arg5[i + 8] + 0x10) = a;
                 }
             }
         } else {
-            *(u32 *)(ch[i + 8] + 0xc) += arg3;
-            *(u16 *)(ch[i + 8] + 0x1a) = (u16)(*(u32 *)(ch[i + 8] + 0xc) % 0x1800U);
-            *(u32 *)(ch[i + 8] + 0x10) = *(u32 *)(ch[i + 8] + 0xc);
+            *(u32 *)(arg5[i + 8] + 0xc) += arg3;
+            *(u16 *)(arg5[i + 8] + 0x1a) = (u16)(*(u32 *)(arg5[i + 8] + 0xc) % 0x1800U);
+            *(u32 *)(arg5[i + 8] + 0x10) = *(u32 *)(arg5[i + 8] + 0xc);
         }
-        *(u16 *)(ch[i + 8] + 0x1e) = 0x1800 - *(u16 *)(ch[i + 8] + 0x1c);
+        *(u16 *)(arg5[i + 8] + 0x1e) = 0x1800 - *(u16 *)(arg5[i + 8] + 0x1c);
         i++;
     }
 }
@@ -378,7 +376,7 @@ void func_02135abc(u8 *arg0, s16 *arg1, s32 arg2) {
 }
 
 #pragma push
-#pragma optimization_level 3
+#pragma opt_loop_invariants off
 void func_02135b1c(u8 *arg0, s16 *arg1, s32 count, s16 **out)
 {
   s16 *new_var2;

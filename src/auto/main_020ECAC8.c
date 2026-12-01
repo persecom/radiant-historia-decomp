@@ -64,7 +64,6 @@ extern s32 func_020ebd5c(void *, s32, s32);
 
 #pragma push
 #pragma optimization_level 3
-#pragma opt_schedule off
 s32 func_020ecac8(u8 *self, s32 id)
 {
   u8 *new_var = data_02160ab8;

@@ -14,7 +14,7 @@ extern const s32 data_02145888[];
 
 s32 func_0212abac(s8 *, s32, s16 *, s16 *, s16 *, s16 *, s16, s16, s16 *, s16, s16);
 #pragma push
-#pragma optimization_level 4
+#pragma opt_peephole off
 s32 func_0212a9fc(s8 *src, s32 nblk, s16 *dst, s16 *dly, s16 coef1, s16 coef2, s16 *xor_key, s16 mult, s16 inc)
 {
   s32 s0;
@@ -246,12 +246,12 @@ s32 func_0212afc0(s8 *src, s32 nblk, s16 *dst, s16 *dly, s16 *dstR, s16 *dlyR, s
     s32 i;
     s32 d;
     s32 e;
-    s32 blocks = nblk / 2;
+    s32 bks = nblk / 2;
     s1 = dly[0];
     s2 = dly[1];
     t1 = dlyRp[0];
     t2 = dlyRp[1];
-    for (i = 0; i < blocks; i++) {
+    for (i = 0; i < bks; i++) {
         register s16 scale = *(s16 *)src, scaleR;
         s32 min = -0x8000;
         scale = (s16)(((scale >> 8) & 255) | ((scale << 8) & 0xff00));

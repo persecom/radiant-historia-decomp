@@ -16,7 +16,7 @@ u8 *item = func_020b3908();
 stats = (u32)func_020b3914();
 s32 x = *(s32 *)func_020ade60(3);
 int value, delta;
-int shift;
+s16 shift;
 s16 left;
 u8 *s;
 func_02076380(*(void **)(menu+0xb8));

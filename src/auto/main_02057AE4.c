@@ -21,14 +21,14 @@ extern void func_020468e0(u8);
 extern u8 *func_02044f70(void);
 extern void func_0208c788(u8, u8, s32 *, s32 *);
 #pragma push
-#pragma opt_peephole off
+#pragma opt_schedule off
 void func_02057ae4(void) {
-    u8 i;
     u16 j;
+    u8 i;
     u8 *slot;
     u8 *widget;
-    u8 *bar;
     u8 *actor;
+    u8 *bar;
     f32 ratio;
     s32 sp2c;
     s32 sp28;

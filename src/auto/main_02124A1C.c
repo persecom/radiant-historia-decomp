@@ -47,8 +47,10 @@ extern int func_02124e60(void);
 
 void func_02124a1c(u8 *arg0) {
     s32 data[19];
-    s32 scale = 0;
-    void (*fn)(s32 *, u8 *);
+    s32 zero = 0;
+    s32 one = 0x1000;
+    u32 idx;
+    s32 scale;
 
     if (*(u32 *)arg0 & 8) {
         data[0] = 0x101610;
@@ -56,8 +58,8 @@ void func_02124a1c(u8 *arg0) {
         data[0] = 0x101810;
     }
     if (*(u32 *)arg0 & 1) {
-        *(u32 *)(arg0 + 0x1c) = 0x1000;
-        *(u32 *)(arg0 + 0x18) = 0x1000;
+        *(u32 *)(arg0 + 0x1c) = one;
+        *(u32 *)(arg0 + 0x18) = one;
     }
     if (*(u32 *)arg0 & 2) {
         *(u16 *)(arg0 + 0x22) = 0x1000;
@@ -67,21 +69,21 @@ void func_02124a1c(u8 *arg0) {
         *(u32 *)(arg0 + 0x28) = 0;
         *(u32 *)(arg0 + 0x24) = 0;
     }
-    fn = data_02156130[*(u32 *)arg0 & 7];
+    idx = *(u32 *)arg0 & 7;
+    data[17] = one;
+    data[16] = zero;
+    data[13] = zero;
+    data[12] = zero;
+    data[11] = zero;
+    data[10] = zero;
+    data[9] = zero;
+    data[8] = zero;
+    data[5] = zero;
+    data[4] = zero;
     data[1] = 3;
     data[18] = 2;
-    data[16] = scale;
-    data[13] = scale;
-    data[12] = scale;
-    data[11] = scale;
-    data[10] = scale;
-    data[9] = scale;
-    data[8] = scale;
-    data[5] = scale;
-    data[4] = scale;
-    data[17] = 0x1000;
 
-    fn(&data[2], arg0);
+    ((void (*)(s32 *, u8 *))data_02156130[idx])(&data[2], arg0);
 
     scale = *(s32 *)(arg0 + 0x30);
     if (scale != 0x1000) {

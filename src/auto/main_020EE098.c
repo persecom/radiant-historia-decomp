@@ -46,10 +46,7 @@ extern s32 func_0210e848(char *, void *);
 extern void func_021167f0(void *, void *);
 
 u8 *func_020ee52c(s32 arg0);
-#pragma push
-#pragma opt_loop_invariants off
-#pragma opt_peephole off
-#pragma optimization_level 3
+#pragma optimization_level 4
 s32 func_020ee098(void)
 {
   struct S24
@@ -423,7 +420,7 @@ void func_020ee6c8(u32 arg0) {
         *(s16 *)(data_02160aec+0x58bd8)=0x7fff;
     } else {
         dst=data_02160aec+0xbc8;
-        for(x=0;x<0x4000;x++) {dst[0]=255;dst[1]=255;dst[3]=0;dst+=12;}
+        for(x=0;x<0x4000;x++) {*(s8 *)(dst+0)=-1;*(s8 *)(dst+1)=-1;dst[3]=height;dst+=12;}
     }
 }
 #pragma pop

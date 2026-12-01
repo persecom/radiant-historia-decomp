@@ -52,12 +52,9 @@ extern void func_0202fad8(void *);
 
 #pragma push
 #pragma opt_schedule off
-#pragma opt_peephole off
-#pragma opt_common_subs off
-#pragma opt_dead_code off
 s32 func_020d7c8c(s32 a,s32 b,s32 c,u32 match,u16 index,s16 *out,s32 *text) {
  char name[64];
- s32 zz;
+ s32 zero;
  u8 *fp;
  s32 active;
  s32 count;
@@ -73,31 +70,31 @@ s32 func_020d7c8c(s32 a,s32 b,s32 c,u32 match,u16 index,s16 *out,s32 *text) {
  active=1;
  while(result<512) {
  while(active) {
- zz=0;
+ zero=0;
  result=func_02092ab0(fp,c);
  if(result!=-1) {
- if(match==(u16)func_02092994(fp,zz)) {
+ if(match==(u16)func_02092994(fp,zero)) {
  if(func_02092a28(*(void **)(fp+8),data_0215147c)) {
  if(index==count) {
  value=99;
- active=zz;
+ active=zero;
  result=513;
  *text=func_021094a4(fp,*(void **)(fp+8));
  }
  } else if(func_02092a28(*(void **)(fp+8),data_02151484)) {
  if(index==count) {
  value=99;
- active=zz;
+ active=zero;
  result=513;
  *text=func_021094a4(fp,*(void **)(fp+8));
  }
  } else {
- s32 n=func_02092994(fp,zz);
+ s32 n=func_02092994(fp,zero);
  if(index==count) {
  id=n;
- *out=func_02092994(fp,zz);
- *out=func_02092994(fp,zz);
- active=zz;
+ *out=func_02092994(fp,zero);
+ *out=func_02092994(fp,zero);
+ active=zero;
  *text=func_021094a4(fp,*(void **)(fp+8));
  result=513;
  }

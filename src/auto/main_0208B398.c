@@ -16,9 +16,8 @@ typedef struct { u8 pad[0x200]; Entry_0208bff0 entries[2]; } State_0208bff0;
 extern void func_020922bc(s32,s32,s32,s32,s32,s32,s32,s32);
 
 #pragma push
-#pragma optimization_level 3
-#pragma opt_lifetimes off
-void func_0208b398(Pos_0208bda0 pos, s32 arg1) {
+#pragma opt_lifetimes on
+void func_0208b398(Pos_0208bda0 pos, register s32 arg1) {
     struct Node { u8 pad[0x28]; };
     s32 col, row;
     s32 startCol = (-pos.x) / 40;
@@ -114,8 +113,9 @@ void func_0208b398(Pos_0208bda0 pos, s32 arg1) {
     }
 
     py = pos.y;
+    row = 0;
     d_30 = data_02140d38;
-    for (row = 0; row < 5; row++) {
+    do {
         for (col = startCol; col < endCol; col++) {
             u8 *node = (u8 *)(((struct Node *)p + row) + col * 5);
             if (*(s16 *)(node + 0x246) == -1) {
@@ -147,8 +147,8 @@ void func_0208b398(Pos_0208bda0 pos, s32 arg1) {
                     d_bc.v[8] = 0x14;
                     d_bc.v[9] = 0x15;
                     d_bc.v[6] -= 1;
-                    d_bc.v[4] = d_bc.v[9];
                     d_bc.v[3] = d_bc.v[8];
+                    d_bc.v[4] = d_bc.v[9];
                     func_020a3bbc(8);
                     func_021098ac(&d_bc);
                 }
@@ -160,8 +160,8 @@ void func_0208b398(Pos_0208bda0 pos, s32 arg1) {
                     d_bc.v[8] = 0x14;
                     d_bc.v[9] = 0x15;
                     d_bc.v[6] -= 3;
-                    d_bc.v[4] = d_bc.v[9];
                     d_bc.v[3] = d_bc.v[8];
+                    d_bc.v[4] = d_bc.v[9];
                     func_020a3bbc(0xb);
                     func_021098ac(&d_bc);
                 }
@@ -172,8 +172,8 @@ void func_0208b398(Pos_0208bda0 pos, s32 arg1) {
                     d_bc.v[8] = 0x11;
                     d_bc.v[9] = 0x10;
                     d_bc.v[6] += 1;
-                    d_bc.v[4] = d_bc.v[9];
                     d_bc.v[3] = d_bc.v[8];
+                    d_bc.v[4] = d_bc.v[9];
                     func_020a3bbc(0xc);
                     func_021098ac(&d_bc);
                 }
@@ -183,8 +183,8 @@ void func_0208b398(Pos_0208bda0 pos, s32 arg1) {
                     d_bc.v[8] = 0x14;
                     d_bc.v[9] = 0x15;
                     d_bc.v[6] -= 2;
-                    d_bc.v[4] = d_bc.v[9];
                     d_bc.v[3] = d_bc.v[8];
+                    d_bc.v[4] = d_bc.v[9];
                     func_020a3bbc(0xd);
                     func_021098ac(&d_bc);
                 }
@@ -265,6 +265,6 @@ void func_0208b398(Pos_0208bda0 pos, s32 arg1) {
                 }
             }
         }
-    }
+    } while (++row < 5);
 }
 #pragma pop

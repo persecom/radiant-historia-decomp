@@ -51,7 +51,6 @@ void func_020dff7c(void) {
     if ((flags & 0x80) == 0) {
         return;
     }
-    if (1) {
     r8 = func_020e4ad4();
 
     if (r8 >= 0 && r8 <= 11) {
@@ -351,6 +350,5 @@ if (*(u16 *)(data_02160a74 + 0x1d0) > 0x154) { *(u16 *)(data_02160a74 + 0x1d0)=0
             }
         }
     }
-}
 }
 #pragma pop

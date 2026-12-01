@@ -49,13 +49,16 @@ s32 func_02021428(u16 *arg) {
     func_0210d9e4(data_02160064);
     data_02160054[3] = 1;
     data_02160054[1] = 0;
-    if (*(u32 **)&data_021626f0 != NULL) {
-        u32 *p = *(u32 **)&data_021626f0;
-        u32 v = *p;
-        data_02160054[0] = v;
-        *p = 0;
-        return (s32)v;
+    {
+        u32 **pp = &data_021626f0;
+        u32 *p = *pp;
+        if (p != NULL) {
+            u32 v = *p;
+            data_02160054[0] = v;
+            *p = 0;
+            return (s32)v;
+        }
+        return (s32)pp;
     }
-    return (s32)&data_021626f0;
 }
 #pragma pop

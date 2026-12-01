@@ -71,11 +71,10 @@ void func_020619c8(s32 arg0) {
 
 void func_02061540(void *);
 #pragma push
-#pragma optimization_level 4
+#pragma optimization_level 3
 void func_02061a20(void) {
  u8 *p=(*(u8 * *)(data_02160a6c + 0xb8)), *next, *s, *q, *v, *n;
  s32 active;
- register s32 state;
  while(p) {
  next=(*(u8 * *)(p + 0x174)); s=(*(u8 * *)(p + 0x128));
  active=1;
@@ -128,8 +127,7 @@ void func_02061a20(void) {
  case 1602:if(++(*(s32 *)(s + 0x14))>(*(s32 *)(s + 0x30)))func_020d4eb8(p);break;
  case 7001:
  if((*(s32 *)(s + 0x30))==0) {func_020d60b8((u16)(*(s32 *)(s + 0x34)));(*(s32 *)(s + 0x30))=1;(*(s32 *)(s + 0x14))=0;}
- else if((*(s32 *)(s + 0x30))==1 && ++(*(s32 *)(s + 0x14))>(*(s32 *)(s + 0x38))) {func_020d622c();{state=9999;
-store_state: (*(s32 *)(s + 0x24))=state;}}break;
+ else if((*(s32 *)(s + 0x30))==1 && ++(*(s32 *)(s + 0x14))>(*(s32 *)(s + 0x38))) {func_020d622c();(*(volatile s32 *)(s + 0x24))=9999;}break;
 case 1010:func_020612d0(p);break;
 case 1060:func_02060f0c(p);break;
 case 1070:func_02060ec8(p);break;
@@ -144,7 +142,7 @@ case 5101:func_020607f4(p);break;
 case 1033:func_020617c8(p);break;
 case 1080:func_0205ee3c(p,0);break;
  case 1081:func_0205ee3c(p,1);break;
- case 1608:(*(u16 *)(s + 0x1e))&=0xfff7;state=1300;goto store_state;
+ case 1608:(*(u16 *)(s + 0x1e))&=0xfff7;(*(volatile s32 *)(s + 0x24))=1300;break;
  case 1609:(*(s32 *)(s + 0x24))=9999;break;
 case 1607:break;
 case 1400:func_0206158c(p);break;

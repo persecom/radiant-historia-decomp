@@ -4,7 +4,6 @@
 #pragma push
 #pragma optimization_level 4
 #pragma opt_propagation off
-#pragma opt_dead_assignments off
 s32 func_0202318c(s32 mode, u16 *arg1, u8 *arg2, u8 *arg3) {
     extern s32 func_02022fb0(u8 *);
     extern void func_020de0a8(u8 *), func_020da8a4(u8 *), func_02060328(u8 *);
@@ -130,11 +129,11 @@ s32 func_0202318c(s32 mode, u16 *arg1, u8 *arg2, u8 *arg3) {
     }
     case 0x1f5: {
         s32 cap;
-        if((func_02022fb0((u8 *)arg1)&&active)){result=(*(s16 *)((u8 *)(arg1)+(6)));if(mode==0){(*(s32 *)((u8 *)((*(u8 **)((u8 *)(b)+(0x118))))+(4)))+=result;if((*(s32 *)((u8 *)((*(u8 **)((u8 *)(b)+(0x118))))+(8)))<(*(s32 *)((u8 *)((*(u8 **)((u8 *)(b)+(0x118))))+(4))))(*(s32 *)((u8 *)((*(u8 **)((u8 *)(b)+(0x118))))+(4)))=(*(s32 *)((u8 *)((*(u8 **)((u8 *)(b)+(0x118))))+(8)));if(((u8 *)((*(u8 **)((u8 *)(b)+(0x118)))))[(0)]==0&&a!=b)func_020de0a8(b);func_020bfd78(0x80,0x60,1,7,result,b,(*(u16 *)((u8 *)(b)+(0x90))),0);}else if(mode==1){(*(u16 *)((u8 *)(other)+(0x10)))+=(u16)result;cap=(*(u16 *)((u8 *)(other)+(0x12)))+(*(s16 *)((u8 *)(other)+(0x24)));if(cap<(*(u16 *)((u8 *)(other)+(0x10)))){(*(u16 *)((u8 *)(other)+(0x10)))=cap;result-=(*(u16 *)((u8 *)(other)+(0x10)))-cap;}}}return result;
+        if((func_02022fb0((u8 *)arg1)&&active)){result=(*(s16 *)((u8 *)(arg1)+(6)));if(mode==0){(*(s32 *)((u8 *)((*(u8 **)((u8 *)(b)+(0x118))))+(4)))+=result;if((*(s32 *)((u8 *)((*(u8 **)((u8 *)(b)+(0x118))))+(8)))<(*(s32 *)((u8 *)((*(u8 **)((u8 *)(b)+(0x118))))+(4))))(*(s32 *)((u8 *)((*(u8 **)((u8 *)(b)+(0x118))))+(4)))=(*(s32 *)((u8 *)((*(u8 **)((u8 *)(b)+(0x118))))+(8)));if(((u8 *)((*(u8 **)((u8 *)(b)+(0x118)))))[(0)]==0&&a!=b)func_020de0a8(b);func_020bfd78(0x80,0x60,1,7,result,b,(*(u16 *)((u8 *)(b)+(0x90))),0);}else if(mode==1){(*(u16 *)((u8 *)(other)+(0x10)))+=(u16)result;{u16 cur=(*(u16 *)((u8 *)(other)+(0x10)));cap=(*(s16 *)((u8 *)(other)+(0x24)))+(*(u16 *)((u8 *)(other)+(0x12)));if(cap<cur){(*(u16 *)((u8 *)(other)+(0x10)))=cap;result-=cur-cap;}}}}return result;
     }
     case 0x1f6: {
         s32 cap;
-        if((func_02022fb0((u8 *)arg1)&&active)){result=(*(s16 *)((u8 *)(arg1)+(6)));if(mode==0){(*(s16 *)((u8 *)((*(u8 **)((u8 *)(b)+(0x118))))+(0xc)))+=(s16)result;if((*(s16 *)((u8 *)((*(u8 **)((u8 *)(b)+(0x118))))+(0xe)))<(*(s16 *)((u8 *)((*(u8 **)((u8 *)(b)+(0x118))))+(0xc))))(*(s16 *)((u8 *)((*(u8 **)((u8 *)(b)+(0x118))))+(0xc)))=(*(s16 *)((u8 *)((*(u8 **)((u8 *)(b)+(0x118))))+(0xe)));if(((u8 *)((*(u8 **)((u8 *)(b)+(0x118)))))[(0)]==0&&a!=b)func_020de0a8(b);func_020bfd78(0x80,0x60,1,8,result,b,(*(u16 *)((u8 *)(b)+(0x90))),0);}else if(mode==1){(*(u16 *)((u8 *)(other)+(0x14)))+=(u16)result;cap=(*(u16 *)((u8 *)(other)+(0x16)))+(*(s16 *)((u8 *)(other)+(0x26)));if(cap<(*(u16 *)((u8 *)(other)+(0x14)))){(*(u16 *)((u8 *)(other)+(0x14)))=cap;result-=(*(u16 *)((u8 *)(other)+(0x14)))-cap;}}}return result;
+        if((func_02022fb0((u8 *)arg1)&&active)){result=(*(s16 *)((u8 *)(arg1)+(6)));if(mode==0){(*(s16 *)((u8 *)((*(u8 **)((u8 *)(b)+(0x118))))+(0xc)))+=(s16)result;if((*(s16 *)((u8 *)((*(u8 **)((u8 *)(b)+(0x118))))+(0xe)))<(*(s16 *)((u8 *)((*(u8 **)((u8 *)(b)+(0x118))))+(0xc))))(*(s16 *)((u8 *)((*(u8 **)((u8 *)(b)+(0x118))))+(0xc)))=(*(s16 *)((u8 *)((*(u8 **)((u8 *)(b)+(0x118))))+(0xe)));if(((u8 *)((*(u8 **)((u8 *)(b)+(0x118)))))[(0)]==0&&a!=b)func_020de0a8(b);func_020bfd78(0x80,0x60,1,8,result,b,(*(u16 *)((u8 *)(b)+(0x90))),0);}else if(mode==1){(*(u16 *)((u8 *)(other)+(0x14)))+=(u16)result;{u16 cur=(*(u16 *)((u8 *)(other)+(0x14)));cap=(*(s16 *)((u8 *)(other)+(0x26)))+(*(u16 *)((u8 *)(other)+(0x16)));if(cap<cur){(*(u16 *)((u8 *)(other)+(0x14)))=cap;result-=cur-cap;}}}}return result;
     }
     case 0x6d: {
         s32 value;

@@ -90,15 +90,21 @@ void func_020783e8(u8 *arg0)
     flags = *((u32 *) (data_02160200 + 0x34));
     tx = *((s16 *) (&data_02162908[0]));
     ty = *((s16 *) (&data_02162908[1]));
-    if ((flags & 0x10) && (u8) ((((tx >= 0xe0) && (tx <= 0x100)) && (ty >= 0xa0)) && (ty <= 0xc0)))
+    if (flags & 0x10)
     {
-      *((u32 *) (arg0 + new_var)) |= 0x400000;
-      return;
+      if ((u8) ((((tx >= 0xe0) && (tx <= 0x100)) && (ty >= 0xa0)) && (ty <= 0xc0)))
+      {
+        *((u32 *) (arg0 + new_var)) |= 0x400000;
+        return;
+      }
     }
-    if ((flags & 0x20) && (u8) ((((tx >= 0xb8) && (tx <= 0xd8)) && (ty >= 0xa0)) && (ty <= 0xc0)))
+    if (flags & 0x20)
     {
-      *((u32 *) (arg0 + new_var)) |= 0x800000;
-      return;
+      if ((u8) ((((tx >= 0xb8) && (tx <= 0xd8)) && (ty >= 0xa0)) && (ty <= 0xc0)))
+      {
+        *((u32 *) (arg0 + new_var)) |= 0x800000;
+        return;
+      }
     }
     p00ac = (u8 *) data_021600ac;
     if ((*((s32 *) (p00ac + 0x844))) == 1)

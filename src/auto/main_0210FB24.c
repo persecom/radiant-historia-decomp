@@ -50,7 +50,7 @@ int func_02002fb0(s32,s32,s32,s32,s32);
 #pragma scheduling on
 
 #pragma push
-#pragma optimization_level 2
+#pragma opt_lifetimes off
 void func_0210fb24(void)
 {
   s32 one = 1;
@@ -74,7 +74,7 @@ void func_0210fb24(void)
   *((volatile u16 *) 0x4000060) = ((*((volatile u16 *) 0x4000060)) & (~0x3000)) | 0x10;
   *((volatile u16 *) 0x4000060) = ((*((volatile u16 *) 0x4000060)) & (~0x3000)) | 8;
   func_02002920((void *) 0x4000050, one, 32, zero, zero);
-  func_02002fb0(zero, zero, 0x7fff, 0x3f, zero);
+  func_02002fb0(zero, zero, 0xffffcffdU >> 17, 0x3f, zero);
   func_0210f410(3, 0x10000);
   *((volatile u32 *) 0x4001000) &= 0xffcfffef;
   func_0200283c(2);

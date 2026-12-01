@@ -84,8 +84,7 @@ func_021168f8(&b,node);if(node)func_0210c5dc(node);
 }}
 for(node=b.head;node;node=next){next=*(u8**)(node+24);func_021168f8(&b,node);func_021167f0(&c,node);}
 {
-u16 total=0,entry;
-u32 choice;u8 i;
+u32 choice;u16 total=0,entry;u8 i;
 u8 occupied[9]={0,0,0,0,0,0,0,0,0};
 for(node=c.head;node;node=next){
 next=*(u8**)(node+24);*(u16*)(node+6)=0;

@@ -108,8 +108,8 @@ void func_0203d970(Vec_0203d970 *pos, s32 unused, s32 index)
     if (distance > 0xa000)
     {
       s32 a = (angle % 65536) >> 4;
-      s32 sine = data_0213a394[a * 2];
-      s32 cosine = data_0213a394[(a * 2) + 1];
+      register s32 sine = data_0213a394[a * 2];
+      register s32 cosine = data_0213a394[(a * 2) + 1];
       s32 dx = v.x - pos->x;
       s32 dz = v.z - pos->z;
       sine *= 10;
@@ -161,9 +161,9 @@ void func_0203d970(Vec_0203d970 *pos, s32 unused, s32 index)
       data_02151fcc = 0xe8000;
       data_02151fca = 0x1900;
     }
-    data_02151fc8 = *((s32 *) (state + 0x24));
     s32 minx = table.v[index + 2];
     s32 minz = table.v[index + 3];
+    data_02151fc8 = *((s32 *) (state + 0x24));
     s32 vx = minx << 12;
     vx -= vx - pos->x;
     set_vec_d970(&v, vx, zero, minz << 12);
@@ -239,10 +239,11 @@ void func_0203d970(Vec_0203d970 *pos, s32 unused, s32 index)
     *((s32 *) (data_02160204 + 0x80)) = 0;
   }
 }
-#pragma pop
+#pragma push
+#pragma optimization_level 3
 void func_0203df40(Vec_0203d970 *arg) {
     u16 *tile;
-    u8 *map;
+    u8 *map = data_02160aec;
     s32 flags;
     State_0203df40 *state;
     s32 h, w;
@@ -256,7 +257,6 @@ void func_0203df40(Vec_0203d970 *arg) {
     u16 v, tileId;
     Vec_0203e5a8 vec;
 
-    map = data_02160aec;
     if (map == NULL) return;
     tile = (u16 *)(map + 0x30bc8 + 10 * ((arg->z / 65536) * (s16)*(u16 *)(map + 0x58d36) + arg->x / 65536));
     state = (State_0203df40 *)data_02160098[1];
@@ -384,6 +384,7 @@ void func_0203df40(Vec_0203d970 *arg) {
         }
     }
 }
+#pragma pop
 s32 func_0203e5a8(Vec_0203e5a8 *a, Vec_0203e5a8 *b, Vec_0203e5a8 *c) {
 s32 y=c->field_4-b->field_4;
 s32 ay=a->field_4-b->field_4;

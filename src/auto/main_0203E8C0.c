@@ -35,7 +35,7 @@ extern void func_0210db70(void *);
 extern void func_0210dbd0(void *);
 extern void func_0203faf4(void);
 #pragma push
-#pragma opt_scheduling off
+#pragma opt_peephole off
 void func_0203e8c0(void)
 {
   u8 **g = (u8 **) (&data_021600a0);
@@ -154,9 +154,11 @@ void func_0203e8c0(void)
     {
       u8 *cfg = ((u8 **) (&data_021600a0))[1];
       s32 value;
+      u16 r;
       if (cfg[0x42])
       {
-        value = (((((random_0203e8c0((u16) (cfg[0x42] * 2)) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) - cfg[0x42];
+        r = (u16)(random_0203e8c0((u16) (cfg[0x42] * 2)) & 0xFFFFFFFFFFFFFFFFu);
+        value = r - cfg[0x42];
       }
       else
       {
@@ -167,9 +169,11 @@ void func_0203e8c0(void)
     {
       u8 *cfg = ((u8 **) (&data_021600a0))[1];
       s32 value;
+      u16 r;
       if (cfg[0x42])
       {
-        value = random_0203e8c0((u16) (cfg[0x42] * 2)) - cfg[0x42];
+        r = (u16)(random_0203e8c0((u16) (cfg[0x42] * 2)) & 0xFFFFFFFFFFFFFFFFu);
+        value = r - cfg[0x42];
       }
       else
       {
@@ -183,10 +187,11 @@ void func_0203e8c0(void)
     {
       u8 *cfg = ((u8 **) (&data_021600a0))[1];
       s32 value;
+      u16 r;
       if (cfg[0x48])
       {
-        new_var = cfg[0x48];
-        value = random_0203e8c0((u16) (cfg[0x48] * 2)) - new_var;
+        r = (u16)(random_0203e8c0((u16) (cfg[0x48] * 2)) & 0xFFFFFFFFFFFFFFFFu);
+        value = r - cfg[0x48];
       }
       else
       {
@@ -197,10 +202,11 @@ void func_0203e8c0(void)
     {
       u8 *cfg = ((u8 **) (&data_021600a0))[1];
       s32 value;
+      u16 r;
       if (cfg[0x48])
       {
-        value = cfg[0x48];
-        value = (random_0203e8c0((u16) (cfg[0x48] * 2)) & 0xFFFFFFFFFFFFFFFFu) - value;
+        r = (u16)(random_0203e8c0((u16) (cfg[0x48] * 2)) & 0xFFFFFFFFFFFFFFFFu);
+        value = r - cfg[0x48];
       }
       else
       {

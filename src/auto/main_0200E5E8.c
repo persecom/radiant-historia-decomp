@@ -283,6 +283,7 @@ extern s32 func_0200788c(void);
 extern void func_02005988(u32);
 extern u16 func_020081e0(void);
 extern s32 func_02011054(void);
+#pragma push
 #pragma scheduling off
 void func_0200ea34(u32 trigger, u32 logic, u32 keyPattern) {
     s32 flag = 0;
@@ -379,7 +380,7 @@ void func_0200ea34(u32 trigger, u32 logic, u32 keyPattern) {
     }
     func_0200f05c((u32 *)data_0215f03c[6]);
 }
-#pragma scheduling on
+#pragma pop
 extern void func_0200e350(void);
 s32 func_0200ed20(s32 mode,s32 arg,s32 force,s32 sync) {
 switch(mode) {

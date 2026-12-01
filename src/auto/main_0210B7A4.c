@@ -377,7 +377,8 @@ void func_0210c094(void *arg0, void *arg1, void *arg2, void *arg3) {
 }
 
 extern s32 func_02001fb0(s32, s32);
-#pragma opt_lifetimes off
+#pragma push
+#pragma opt_schedule off
 s32 func_0210c0e8(Vec *arg0, Vec *arg1, Vec *arg2, Vec *arg3, Vec *arg4) {
     Vec v;
     s32 d1;
@@ -400,20 +401,18 @@ s32 func_0210c0e8(Vec *arg0, Vec *arg1, Vec *arg2, Vec *arg3, Vec *arg4) {
     sx = (s32)((x + 0x800) >> 12);
     sy = (s32)((y + 0x800) >> 12);
     sz = (s32)((z + 0x800) >> 12);
-#pragma push
-#pragma optimization_level 1
     ax = arg0->x;
     ay = arg0->y;
     ax += sx;
     az = arg0->z;
     ay += sy;
     az += sz;
-#pragma pop
     arg4->x = ax;
     arg4->y = ay;
     arg4->z = az;
     return 1;
 }
+#pragma pop
 extern void func_0210c094(void *, void *, void *, void *);
 s32 func_0210c1dc(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
     s32 vec[3];

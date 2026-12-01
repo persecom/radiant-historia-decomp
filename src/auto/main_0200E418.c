@@ -77,6 +77,8 @@ extern s32 func_0200818c(void);
 extern s32 func_02008180(void);
 extern void func_0200a75c(void);
 
+#pragma push
+#pragma opt_lifetimes off
 void func_0200e418(u32 arg0, u32 arg1, u32 arg2)
 {
   u16 b = (u16)(arg1 & 0xff);
@@ -114,7 +116,7 @@ void func_0200e418(u32 arg0, u32 arg1, u32 arg2)
 
   func_0200e320(v);
 }
-
+#pragma pop
 extern s32 func_02008128(void);
 extern void func_0200813c(s32);
 extern void func_0200e974(u32);

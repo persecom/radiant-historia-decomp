@@ -200,8 +200,8 @@ void func_02004364(void) {
     data_0215cd24[6] = 0;
 }
 
-#pragma optimization_level 4
-#pragma opt_propagation off
+#pragma push
+#pragma opt_strength_reduction off
 void func_0200439c(void) {
 s32 val = func_02005418();
 s32 off=val*6;
@@ -213,6 +213,7 @@ data_0215cd40[1]=a;
 data_0215cd40[6]=b;
 data_0215cd40[7]=c;
 }
+#pragma pop
 void func_020043f8(void *arg0,u32 offset,u32 size) {
  u32 second=data_0215cd40[6];
  u32 dst;

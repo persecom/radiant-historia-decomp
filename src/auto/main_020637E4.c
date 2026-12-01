@@ -15,7 +15,7 @@ extern void func_0202d444(void *);
 extern s32 func_0202dd04(void *);
 s16 func_02063e18(void);
 #pragma push
-#pragma optimization_level 4
+#pragma optimization_level 3
 void func_020637e4(void) {
     typedef struct {
         s8 f0;
@@ -25,9 +25,9 @@ void func_020637e4(void) {
         u8 f4;
     } Info020637e4;
     u8 *p0 = *data_02160244;
-    s32 saved[9];
     s32 i;
     s32 count;
+    s32 saved[9];
     u8 *list;
 
     *(s32 *)(p0 + 0xc) = 0x1a;
@@ -88,8 +88,8 @@ void func_020637e4(void) {
                     case 3:
                         if ((u8)cell[0] == info->f0) {
                             s8 idx1 = (s8)(i - 3);
-                            s8 idx3 = (s8)(i - 2);
                             s8 idx2 = (s8)(i + 1);
+                            s8 idx3 = (s8)(i - 2);
                             if (idx1 >= 0 && idx1 <= 8) {
                                 ((u8 *)data_02160244)[0x38 + idx1] = 1;
                             }

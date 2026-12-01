@@ -137,19 +137,14 @@ extern u16 data_02160098;
 extern void func_0207af60(void);
 extern void func_0207c2dc(void);
 #pragma push
-#pragma opt_lifetimes off
+#pragma opt_loop_invariants off
 u32 func_020439a8(void) {
     u8 *node, *pos;
     u32 ret = 0;
-    s32 one = 1;
-    s32 zero = 0;
 
     pos = *(u8 **)(*(u8 **)(data_021600a8 + 4) + 0x68);
     node = *(u8 **)(data_021600bc + 0x88);
-    if (node == NULL) {
-        goto end;
-    }
-    do {
+    while (node != NULL) {
         s32 z = *(s32 *)(pos + 8);
         s32 x = *(s32 *)(pos + 0);
         s32 hit;
@@ -164,34 +159,30 @@ u32 func_020439a8(void) {
             if (val != 0 && val != *(u16 *)(data_02160204 + 0x72)) {
                 *(u16 *)(data_02160204 + 0x72) = val;
                 data_02146324[3] = 2;
-                ret = one;
-                *(u32 *)(*(u8 **)(data_021600a8 + 4) + 0xc) = one;
-                *(u32 *)(*(u8 **)(data_021600a8 + 4) + 0x10) = zero;
-                *(u16 *)(data_02160204 + 0x74) = zero;
-                *(u16 *)(data_02160204 + 0x76) = zero;
-                *(u8 *)(data_02160204 + 0x7a) = zero;
-                *(u8 *)(data_02160204 + 0x85) = one;
-                goto call;
-            } else {
-                if (*(u16 *)(data_02160204 + 0x72) == 500 || val != 0) {
-                    goto stores;
-                }
-                data_02146324[3] = 4;
-                ret = one;
-                *(u32 *)(*(u8 **)(data_021600a8 + 4) + 0xc) = ret;
-call:
+                ret = 1;
+                *(u32 *)(*(u8 **)(data_021600a8 + 4) + 0xc) = 1;
+                *(u32 *)(*(u8 **)(data_021600a8 + 4) + 0x10) = 0;
+                *(u16 *)(data_02160204 + 0x74) = 0;
+                *(u16 *)(data_02160204 + 0x76) = 0;
+                *(u8 *)(data_02160204 + 0x7a) = 0;
+                *(u8 *)(data_02160204 + 0x85) = 1;
                 func_0207af60();
-stores:
-                *(u16 *)(data_02160204 + 0x74) = *(u32 *)(node + 0x18);
-                *(u16 *)(data_02160204 + 0x76) = *(u32 *)(node + 0x1c);
-                data_02160098 = *(u16 *)(node + 0x12);
-                *(u8 *)(data_02160204 + 0x7a) = zero;
-                func_0207c2dc();
+            } else if (*(u16 *)(data_02160204 + 0x72) != 500 && val == 0) {
+                u8 *p;
+                data_02146324[3] = 4;
+                p = *(u8 **)(data_021600a8 + 4);
+                ret = 1;
+                *(u32 *)(p + 0xc) = 1;
+                func_0207af60();
             }
+            *(u16 *)(data_02160204 + 0x74) = *(u32 *)(node + 0x18);
+            *(u16 *)(data_02160204 + 0x76) = *(u32 *)(node + 0x1c);
+            data_02160098 = *(u16 *)(node + 0x12);
+            *(u8 *)(data_02160204 + 0x7a) = 0;
+            func_0207c2dc();
         }
         node = *(u8 **)(node + 0x28);
-    } while (node != NULL);
-end:
+    }
     if (ret != 0) {
         *(u16 *)(data_02160204 + 0x78) = *(u16 *)(pos + 0x92);
     }

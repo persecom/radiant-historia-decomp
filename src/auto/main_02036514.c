@@ -286,8 +286,7 @@ void func_02036514(u8 *arg0)
         }
         if (state->flags & 2) {
             u16 i;
-            s32 ticks, z;
-            s32 x, y;
+            s32 ticks, z, y, x;
             u16 bit;
 
             for (i = 0; i < 4; i++) {

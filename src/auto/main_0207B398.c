@@ -46,7 +46,7 @@ extern void func_020468b0(s32);
 extern void func_02052904(s32);
 extern void func_0205443c(s32);
 #pragma push
-#pragma opt_lifetimes off
+#pragma optimization_level 4
 void func_0207b398(void) {
     extern void func_020f5714(s32, s32);
     typedef u8 *(*CreateEvent)(void *);
@@ -57,6 +57,7 @@ void func_0207b398(void) {
 #define s (spn.s)
 #define player (spn.player)
 #define node (spn.node)
+    s32 hit;
     if (s[0] != 0 && *(u16 *)(s + 2) != 0) {
         (*(u16 *)(s + 2))--;
     }
@@ -65,7 +66,7 @@ void func_0207b398(void) {
     }
     if (s[0] == 1) {
         if (*(u16 *)(s + 2) == 0xe) {
-            s32 hit = 0;
+            hit = 0;
             node = *(u8 **)(s + 4);
             while (node != NULL) {
                 register u8 *obj = *(u8 **)(node + 0x2c);
@@ -305,7 +306,7 @@ void func_0207b398(void) {
         s[0] = 0;
         *(u32 *)(player + 0xac) &= ~0x800;
         func_020f5714(0, 1);
-        rnd = data_0216263c[0] * data_0216263c[1] + data_0216263c[2];
+        rnd = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
         data_0216263c[0] = rnd;
         func_020f5714(1, (u16)(((rnd >> 16) * 10u) >> 16) + 5);
         func_020f5714(2, 1);
@@ -322,21 +323,19 @@ void func_0207b398(void) {
         func_0205443c(1);
     }
     if (s[0] == 5) {
-        u32 rnd = data_0216263c[0] * data_0216263c[1] + data_0216263c[2];
+        u32 rnd = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
         u16 roll = (u16)(((rnd >> 16) * 1000u) >> 16);
-        s32 reward;
         u8 *p;
         data_0216263c[0] = rnd;
         s[0] = 0;
         *(u32 *)(player + 0xac) &= ~0x800;
         if (roll < 150) {
             func_020f5714(0, 2);
-            reward = 0xf8;
+            func_020f5714(1, 0xf8);
         } else {
             func_020f5714(0, 0);
-            reward = 0x32;
+            func_020f5714(1, 0x32);
         }
-        func_020f5714(1, reward);
         func_020f5714(2, 1);
         func_020f5714(3, 1);
         p = ((CreateEvent)func_020f57e8)(data_021484ac);
@@ -353,13 +352,13 @@ void func_0207b398(void) {
     }
     if (s[0] == 6) {
         u8 *p;
-        s32 flag = 0;
         s[0] = 0;
         *(u32 *)(player + 0xac) &= ~0x800;
         if (!(*(u32 *)(data_02160200 + 0x15c) & 0x20000000)) {
-            flag = 1;
+            func_020f5714(1, 1);
+        } else {
+            func_020f5714(1, 0);
         }
-        func_020f5714(1, flag);
         p = ((CreateEvent)func_020f57e8)(data_021484c4);
         p[0x1c1] = 4;
         if (*(u32 *)(player + 0xac) & 2) {

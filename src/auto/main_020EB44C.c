@@ -79,7 +79,7 @@ extern void *func_020ec00c(u8 *);
 
 s32 func_020eb44c(u8 *arg0, u16 arg1, s32 arg2, void *arg3, s32 arg4) {
     u8 *r8;
-    char buf_list[0x12];
+    char buf_list[0x1a];
     char buf_d8[50];
     char buf_a6[50];
     char buf_74[50];
@@ -90,7 +90,6 @@ s32 func_020eb44c(u8 *arg0, u16 arg1, s32 arg2, void *arg3, s32 arg4) {
     u32 v28;
     u32 v24 = 0;
     s32 idx;
-    register s32 bv, cv;
 
     if (arg4 == 0) {
         func_02005e80(buf_list, data_021518c8);
@@ -161,10 +160,10 @@ s32 func_020eb44c(u8 *arg0, u16 arg1, s32 arg2, void *arg3, s32 arg4) {
             func_02005e80(buf_74, data_02151adc, buf_74);
             src = func_02109b14(buf_74, &v10);
             hdr.a = 0;
-            bv = (s32)(*src & 0xf0) >> 4;
-            hdr.b = bv;
-            cv = *src >> 8;
-            hdr.c = cv;
+            arg4 = *src & 0xf0;
+            hdr.b = (s32)arg4 >> 4;
+            arg4 = *src >> 8;
+            hdr.c = arg4;
             dst = func_0210c594(hdr.c, data_02155c3c);
             func_02009354(src, dst);
             if (src) {
@@ -188,10 +187,10 @@ s32 func_020eb44c(u8 *arg0, u16 arg1, s32 arg2, void *arg3, s32 arg4) {
             func_02005e80(buf_74, data_02151ae8, buf_74);
             src = func_02109b14(buf_74, &v00);
             hdr.a = 0;
-            bv = (s32)(*src & 0xf0) >> 4;
-            hdr.b = bv;
-            cv = *src >> 8;
-            hdr.c = cv;
+            arg4 = *src & 0xf0;
+            hdr.b = (s32)arg4 >> 4;
+            arg4 = *src >> 8;
+            hdr.c = arg4;
             dst = func_0210c594(hdr.c, data_02155c3c);
             func_02009230(src, dst);
             if (src) {

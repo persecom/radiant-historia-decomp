@@ -90,7 +90,9 @@ s32 func_021086d4(void *, u16);
 #pragma optimization_level 3
 #pragma opt_schedule off
 
-#pragma opt_dead_code off
+#pragma push
+#pragma opt_dead_assignments off
+#pragma opt_schedule off
 s32 func_020ecd10(void **arg0, u32 arg1, void **arg2)
 {
   char buf1[50];
@@ -108,9 +110,6 @@ s32 func_020ecd10(void **arg0, u32 arg1, void **arg2)
   {
     ((u32 *) data_02160ab8)[0] = func_0210cd20(r9, 0);
     ((u32 *) data_02160ab8)[1] = func_0210cd20(r9, 0);
-    if ((data_02160ab8 && data_02160ab8) && data_02160ab8)
-    {
-    }
     ((u32 *) data_02160ab8)[2] = func_0210cd20(r9, 0);
   }
   func_02108ffc();
@@ -123,8 +122,7 @@ s32 func_020ecd10(void **arg0, u32 arg1, void **arg2)
       func_02005e80(buf2, data_02151b84, ((u32 *) data_02160ab8)[1]);
       func_02005e80(buf3, data_02151ba4, ((u32 *) data_02160ab8)[2]);
     }
-    else
-      if ((arg1 != 0) && (arg1 < 0x52))
+    else if ((arg1 != 0) && (arg1 < 0x52))
     {
       func_02005e80(buf1, data_02151bc4, ((u32 *) data_02160ab8)[0]);
       func_02005e80(buf2, data_02151be0, ((u32 *) data_02160ab8)[1]);
@@ -143,34 +141,27 @@ s32 func_020ecd10(void **arg0, u32 arg1, void **arg2)
       {
         u8 *sub = *((u8 **) node);
         if (sub == NULL)
-        {
           break;
-        }
         r6 = *((u8 **) sub);
         if (r6 != NULL)
         {
           u8 *end = *((u8 **) (sub + 4));
-          if (r6 != end)
+          do
           {
-            do
+            if (r6 == end)
+              break;
+            if (arg1 == (*((u16 *) (r6 + 0x10e))))
             {
-              if (arg1 == (*((u16 *) (r6 + 0x10e))))
-              {
-                func_02005e80(buf2, data_02151c84);
-                break;
-              }
-              r6 = *((u8 **) (r6 + 0x118));
+              func_02005e80(buf2, data_02151c84);
+              break;
             }
-            while (r6 != NULL);
-          }
+            r6 = *((u8 **) (r6 + 0x118));
+          } while (r6 != NULL);
         }
       }
-
     }
     if (!func_02108620(*arg0, buf1, buf2, buf3, 0))
-    {
       return 0;
-    }
     if ((func_02109f84(*(*((void ***) (((u8 *) (*arg0)) + 0x58)))) == 0) && (r6 != NULL))
     {
       if (((*((u16 *) (r6 + 0x100))) != 0) || ((*((u16 *) (r6 + 0x102))) != 0))
@@ -192,26 +183,22 @@ s32 func_020ecd10(void **arg0, u32 arg1, void **arg2)
     cur = alloc;
     for (i = 0; i < count; i++, cur += 4)
     {
-      idx = (*((u16 *) (cur + 2)) = i * 4);
+      idx = i * 4;
+      *((u16 *) (cur + 2)) = idx;
       cur[0] = 0;
       for (j = 0; j < 4; j++, idx++)
       {
         s32 found;
         if (total <= idx)
-        {
           break;
-        }
         found = func_021086d4(*arg0, (u16) idx) == 0;
         if (!found)
-        {
           cur[0] |= (u8) (1 << j);
-        }
       }
-
     }
-
     *((void **) (res + 0x10)) = alloc;
   }
   arg0[4] = *((void **) (res + 0x10));
   return 1;
 }
+#pragma pop

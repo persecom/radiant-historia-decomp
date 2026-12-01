@@ -84,11 +84,15 @@ extern void func_0206e8f0(u32, void *, u32);
 #pragma push
 #pragma optimization_level 3
 
+#pragma push
+#pragma opt_loop_invariants off
 void func_02079174(void)
 {
   u32 seed = (data_0216263c[1] * data_0216263c[0]) + data_0216263c[2];
   u16 r;
   Vec3_02078d8c pos;
+  const s32 *p;
+  const s32 *m;
   s32 x;
   s32 y;
   s32 z;
@@ -96,8 +100,6 @@ void func_02079174(void)
   s32 sy;
   s32 w;
   s64 inv;
-  const s32 *m;
-  const s32 *p;
   data_0216263c[0] = seed;
   r = ((seed >> 16) * 16) >> 16;
   if (r != 0)

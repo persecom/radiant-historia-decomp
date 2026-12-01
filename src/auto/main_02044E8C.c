@@ -135,7 +135,7 @@ void func_02044fb0(u32 arg0, u32 arg1) {
 
 extern void func_02045800(void);
 #pragma push
-#pragma scheduling off
+#pragma optimization_level 3
 s32 func_02045034(void) {
 u8 *obj=NULL,*state;
 s32 result;

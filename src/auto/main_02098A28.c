@@ -33,7 +33,7 @@ extern u32 data_021488c4[3];
 #pragma opt_common_subs off
 #pragma opt_loop_invariants off
 void func_02098a28(void) {
-s32 a=2,b=3,c=1,zero=0;
+s32 c=1,b=3,a=2,zero=0;
 s16 i,j,k,n; s32 index; u8 *p,*work,*node; s32 highest,id,diff;
 func_020a2c20();func_0210f6d4();
 data_02162854=(u32)func_020988c0;data_02162858[0]=(u32)func_020988c0;

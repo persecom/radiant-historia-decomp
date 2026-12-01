@@ -34,7 +34,7 @@ s32 func_0200c6b0(u8 *arg0)
   u8 *new_var;
   u32 n;
   u32 *new_var2;
-  u32 parent;
+  u32 pr;
   u32 len;
   u8 *dst;
   u32 pos;
@@ -87,28 +87,28 @@ s32 func_0200c6b0(u8 *arg0)
     *((u16 *) (arg0 + 56)) = 0;
     return 11;
   }
-  parent = dir;
+  pr = dir;
   len = func_02012348(func_0200b6b8(arc)) + 2;
   func_0200c2a8(ctx, dir);
   if (id != 0x10000)
   {
     len += *((u32 *) (entry + 16));
   }
-  while (parent != 0)
+  while (pr != 0)
   {
     func_0200c2a8(ctx, *((u32 *) (((u8 *) ctx) + 44)));
     *((void **) (((u8 *) ctx) + 48)) = entry;
     *((u32 *) (((u8 *) ctx) + 52)) = 1;
     while (func_0200cb40(ctx, cmd, sync) == 0)
     {
-      if (((*((u32 *) (entry + 12))) != 0) && ((*((u16 *) (entry + 4))) == parent))
+      if (((*((u32 *) (entry + 12))) != 0) && ((*((u16 *) (entry + 4))) == pr))
       {
         len += (*((u32 *) (entry + 16))) + 1;
         break;
       }
     }
 
-    parent = *((u16 *) (((u8 *) ctx) + 36));
+    pr = *((u16 *) (((u8 *) ctx) + 36));
   }
 
   dst = *((u8 **) (arg0 + 48));
@@ -176,8 +176,8 @@ s32 func_0200c6b0(u8 *arg0)
     }
 
   }
-      return 0;
-  }
+  return 0;
+}
 s32 func_0200ca2c(void *arg0) {
     void *r3 = *(void **)((u8 *)arg0 + 0x8);
     u32 r4 = *(u32 *)((u8 *)arg0 + 0x34);

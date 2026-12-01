@@ -58,10 +58,10 @@ sy=192-sy;
 extern s32 func_020ebddc(void *, s32);
 extern void func_020dd810(void *, s32, s32);
 extern u8 *data_02160a6c;
-#pragma opt_lifetimes on
+#pragma peephole off
 s32 func_020ea188(u8 *arg0, s32 id, u8 type)
 {
-  char filename[40];
+  char fne[40];
   char pathA[50];
   char pathB[50];
   char pathC[50];
@@ -73,7 +73,7 @@ s32 func_020ea188(u8 *arg0, s32 id, u8 type)
   int new_var2;
   if (type == 0)
   {
-    func_02005e80(filename, data_02151784);
+    func_02005e80(fne, data_02151784);
   }
   else
     if (((u8) (type + 255)) <= 1)
@@ -86,7 +86,7 @@ s32 func_020ea188(u8 *arg0, s32 id, u8 type)
     }
     else
     {
-      func_02005e80(filename, data_0215179c);
+      func_02005e80(fne, data_0215179c);
     }
   }
   ((s32 *) (&data_02160a80))[1] = zero;
@@ -95,7 +95,7 @@ s32 func_020ea188(u8 *arg0, s32 id, u8 type)
   ((s32 *) (&data_02160a80))[3] = zero;
   if (!cached)
   {
-    file = func_021092d8(filename);
+    file = func_021092d8(fne);
   }
   if (func_02092ab0(file, id) != (-1))
   {

@@ -74,7 +74,7 @@ void func_020996e0(void) {
         switch (*(u16 *)(work + 0x78e)) {
         case 0: {
             u8 *node = *(u8 **)(work + 0x6ec);
-            s32 present = 0;
+            s32 found = 0;
             s32 id;
             s32 ypos;
             s32 x;
@@ -82,12 +82,12 @@ void func_020996e0(void) {
             u8 *p;
             while (node != NULL) {
                 if (node != NULL) {
-                    present = 1;
+                    found = 1;
                     break;
                 }
                 node = *(u8 **)(node + 8);
             }
-            if (!present) {
+            if (!found) {
                 *(u16 *)(work + 0x78e) = 3;
                 break;
             }
