@@ -151,87 +151,167 @@ void func_020ce170(s32 arg0, s32 arg1, s32 arg2) {
     u16 j;
     s32 a, b, c;
     s16 y, x, x2;
-    u8 *vobj; u8 **manager;
+    u8 *vobj;
 
-    if (slot[0] != 0) { active = 1; }
+    if (slot[0] != 0) {
+        active = 1;
+    }
 
     p = (u8 *)func_020cda08(2, base);
-    if (arg2 != 0) { p[3] = 9; } else { p[3] = 8; }
+    if (arg2 != 0) {
+        p[3] = 9;
+    } else {
+        p[3] = 8;
+    }
+
     idx++;
     p = (u8 *)func_020cda08(2, (u16)(base + idx));
-    *(u16 *)(p + 4) = 0; *(u16 *)(p + 6) = 0; *(u16 *)(p + 8) = 10;
-    *(u16 *)(p + 0xa) = 10; *(u16 *)(p + 0x10) = 10; *(u16 *)(p + 0x12) = 10;
-    if (arg2 != 0) { p[3] = 10; } else { p[3] = 11; }
+    *(u16 *)(p + 4) = 0;
+    *(u16 *)(p + 6) = 0;
+    *(u16 *)(p + 8) = 10;
+    *(u16 *)(p + 0xa) = 10;
+    *(u16 *)(p + 0x10) = 10;
+    *(u16 *)(p + 0x12) = 10;
+    if (arg2 != 0) {
+        p[3] = 10;
+    } else {
+        p[3] = 11;
+    }
     p[2] = active;
+
     idx++;
     p = (u8 *)func_020cda08(2, (u16)(base + idx));
-    if (arg2 != 0) { p[3] = 13; } else { p[3] = 12; }
+    if (arg2 != 0) {
+        p[3] = 13;
+    } else {
+        p[3] = 12;
+    }
     p[2] = active;
+
     idx++;
     p = (u8 *)func_020cda08(2, (u16)(base + idx));
-    if (arg2 != 0) { p[3] = 14; } else { p[3] = 15; }
+    if (arg2 != 0) {
+        p[3] = 14;
+    } else {
+        p[3] = 15;
+    }
     p[2] = active;
+
     idx++;
     p = (u8 *)func_020cda08(2, (u16)(base + idx));
-    if (arg2 != 0) { p[3] = 14; } else { p[3] = 15; }
-    if (slot[1] != 0 && active != 0) { p[2] = 1; } else { p[2] = 0; }
+    if (arg2 != 0) {
+        p[3] = 14;
+    } else {
+        p[3] = 15;
+    }
+    if (slot[1] != 0 && active != 0) {
+        p[2] = 1;
+    } else {
+        p[2] = 0;
+    }
+
     idx++;
     p = (u8 *)func_020cda08(2, (u16)(base + idx));
-    if (arg2 != 0) { p[3] = 14; } else { p[3] = 15; }
-    if (slot[2] != 0 && active != 0) { p[2] = 1; } else { p[2] = 0; }
+    if (arg2 != 0) {
+        p[3] = 14;
+    } else {
+        p[3] = 15;
+    }
+    if (slot[2] != 0 && active != 0) {
+        p[2] = 1;
+    } else {
+        p[2] = 0;
+    }
+
     idx++;
     p = (u8 *)func_020cda08(2, (u16)(base + idx));
-    if (arg2 != 0) { p[3] = 19; } else { p[3] = 18; }
+    if (arg2 != 0) {
+        p[3] = 19;
+    } else {
+        p[3] = 18;
+    }
     p[2] = active;
+
     idx++;
     p = (u8 *)func_020cda08(2, (u16)(base + idx));
-    if (arg2 != 0) { p[3] = 28; } else { p[3] = 29; }
+    if (arg2 != 0) {
+        p[3] = 28;
+    } else {
+        p[3] = 29;
+    }
     p[2] = 0;
-    if (active != 0 && slot[7] != 0) { p[2] = 1; }
+    if (active != 0 && slot[7] != 0) {
+        p[2] = 1;
+    }
+
     idx++;
     for (i = 0; i < 3; i++) {
         p = (u8 *)func_020cda08(2, (u16)(base + idx));
         if (slot[0] != 0 && slot[i] != 0) {
-            p[2] = 1; p[3] = slot[i + 3] + 0x1d; p[0x2b] = 1;
+            p[2] = 1;
+            p[3] = slot[i + 3] + 0x1d;
+            p[0x2b] = 1;
             *(u16 *)(p + 0x28) = 0x29b0;
-        } else { p[2] = 0; }
+        } else {
+            p[2] = 0;
+        }
         idx++;
     }
+
     tbl2 = data_02144670;
     base2 = tbl2.v[arg0];
     for (j = 0; j < 5; j++) {
         p = func_020cdc8c((u16)(base2 + j), 2);
         if (p != NULL) {
-            if (arg2 != 0) { *(u16 *)(p + 0x1c) = 0x13; } else { *(u16 *)(p + 0x1c) = 0x12; }
+            if (arg2 != 0) {
+                *(u16 *)(p + 0x1c) = 0x13;
+            } else {
+                *(u16 *)(p + 0x1c) = 0x12;
+            }
             p[2] = active;
         }
     }
+
     k = 0;
     base3 = ((volatile u16 *)&tbl2)[arg0];
     for (; k < 3; k++) {
         p = func_020cdc8c((u16)(k + base3), 2);
         *(u32 *)(p + 4) = slot[k];
-        if (slot[0] != 0 && slot[k] != 0) { p[2] = 1; } else { p[2] = 0; }
+        if (slot[0] != 0 && slot[k] != 0) {
+            p[2] = 1;
+        } else {
+            p[2] = 0;
+        }
     }
-    manager = &data_02160238;
+
     func_020ceb74(&a, &b, &c, *(s32 *)(slot + 8));
     p = func_020cdc8c((u16)(base2 + 3), 2);
     *(s32 *)(p + 4) = a;
     p = func_020cdc8c((u16)(base2 + 4), 2);
     *(s32 *)(p + 4) = b;
+
     x = (s16)(arg0 * 0x30 + 0x1e);
     y = 0xf;
-    if (arg0 == 3) { y = 0x19; x = 0x4e; }
-    if (arg2 != 0) {
-        func_020a8810(*(void **)(*manager + arg0 * 0x64 + 0x560), 0x13);
-    } else {
-        func_020a8810(*(void **)(*manager + arg0 * 0x64 + 0x560), 0x14);
+    if (arg0 == 3) {
+        y = 0x19;
+        x = 0x4e;
     }
-    func_020ce664(arg0, 5, x, y, (s32)slot[6]);
-    *(s32 *)(*manager + arg0 * 0x64 + 0x5b8) = active;
+    if (arg2 != 0) {
+        func_020a8810(*(void **)(data_02160238 + arg0 * 0x64 + 0x560), 0x13);
+    } else {
+        func_020a8810(*(void **)(data_02160238 + arg0 * 0x64 + 0x560), 0x14);
+    }
+    {
+        u8 s6 = slot[6];
+        func_020ce664(arg0, 5, x, y, s6);
+    }
+    *(s32 *)(data_02160238 + arg0 * 0x64 + 0x5b8) = active;
+
     x2 = (s16)(arg0 * 0x30 + 0x28);
-    if (arg0 == 3) { x2 = 0x58; }
-    vobj = *(u8 **)(*manager + arg0 * 4 + 0x6f0);
+    if (arg0 == 3) {
+        x2 = 0x58;
+    }
+    vobj = *(u8 **)(data_02160238 + arg0 * 4 + 0x6f0);
     ((void (*)(void *, s32))(*(void **)(vobj + 0x10)))(vobj, 0x19);
     ((void (*)(void *, s32))(*(void **)(vobj + 0x14)))(vobj, x2);
     ((void (*)(void *, s32))(*(void **)(vobj + 0x1c)))(vobj, 0x79);
