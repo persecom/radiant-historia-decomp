@@ -29,7 +29,7 @@ static inline u32 texcoord_0211fda4(s16 s,s16 t) {
 return (u16)s|((u32)(u16)t<<16);
 }
   static inline s32 texfixed_021200f4(s32 v) {
-  s32 t = (s32)((u32)v << 8);
+  s32 t = v << 8;
   return t >> 16;
   }
   static inline u32 texcoord_021200f4(s32 s,s32 t) {
@@ -351,10 +351,10 @@ while(func_02002f3c(clip)!=0){}
 func_021205ec(0x16,clip,16);
 {
 s32 t=clip[13]>>4;
-s32 shifted=t<<8;
-s32 s=(s16)(clip[12]>>4);
+s32 shifted=t*256;
+s16 s=(s16)(clip[12]>>4);
 s32 y=shifted>>16;
-s32 x=(s<<8)>>16;
+s32 x=(s*256)>>16;
 u32 packed=(u16)x|((u32)(u16)y<<16);
 func_021205ec(0x22,&packed,1);
 }
