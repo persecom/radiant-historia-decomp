@@ -488,7 +488,7 @@ s32 func_020fe83c(void)
     obj = func_02047820((u16) func_0210ce5c());
     if (obj == NULL)
     {
-      return 0;
+      return zero;
     }
     id = func_0210ce5c();
     node = *((u8 **) ((*((u8 **) (obj + 0x108))) + 0));
