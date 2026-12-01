@@ -1818,13 +1818,13 @@ s32 func_020fe83c(void)
           }
 
         }
-      }
+              }
 
-      return 1;
+        return one;
+      }
+      func_0210cc54(data_021555b4);
+      return zero;
     }
-    func_0210cc54(data_021555b4);
-    return 0;
-  }
   if (func_0210cc54(data_021555b8))
   {
     if (((*((s16 *) (data_02160204 + 0x74))) == zero) && ((*((s16 *) (data_02160204 + 0x76))) == zero))
