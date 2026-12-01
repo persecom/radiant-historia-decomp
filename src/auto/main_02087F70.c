@@ -19,255 +19,268 @@ extern u8 func_020851f8(u8, s32, s32, s16, s32);
 extern void func_02089284(s8, s32);
 extern void func_020a994c(void *);
 #pragma push
-#pragma peephole off
+#pragma scheduling off
+#pragma opt_strength_reduction off
 void func_02087f70(void) {
-    u8 *state = *(u8 **)(data_0216010c + 0x44);
-    s16 i;
-    s32 max = 6;
+    s32 sound = 2;
+    u8 *g = data_0216010c;
+    s32 one = 1;
+    u8 *st = *(u8 **)(data_0216010c + 0x44);
+    s32 handled = 0;
+    s32 six = 6;
+    s32 i;
 
-    switch (*state) {
+    switch (*st) {
     case 0:
-        *state = 1;
-        data_0216010c[0x50dc] = 0;
-        for (i = 0; i < data_0216010c[0x614]; i++) {
-            u16 v = func_02085110((u8)i) + 1;
-            func_020895a0((u16)i, 0xc000, (i * 0x13 + 0x22) << 12, 0x5a, 4, v, 1, 1, 1);
-        }
+        st[0] = one;
+        data_0216010c[0x50dc] = handled;
+        for (i = 0; i < data_0216010c[0x614]; i = (s16)(i + 1))
+            func_020895a0((u16)i, 0xc000, (i * 19 + 34) << 12, 90, 4,
+                          (u16)(func_02085110((u8)i) + 1), 0, 0, 0);
         break;
 
     case 1:
         func_02080c68();
         if (data_02162908[2] != 0) {
-            s32 hit = 0;
             *(s16 *)(data_0216010c + 0x5382) &= ~2;
-            if (func_02089ae4(0xc5, 0x89, 0x34, 0x10) == 1) {
-                hit = 1;
+            if (func_02089ae4(197, 137, 52, 16) == 1) {
+                handled = one;
                 *(s16 *)(data_0216010c + 0x5382) |= 2;
             }
-            if (hit == 0) {
-                for (i = 0; i < data_0216010c[0x614]; i++) {
-                    if (func_02089ae4(8, (s16)(i * 0x13 + 0x21), 0x7f, 0x11) == 1) {
-                        s16 diff = (s16)(data_0216010c[0x50dc] - i);
+            if (handled == 0) {
+                for (i = 0; i < data_0216010c[0x614]; i = (s16)(i + 1)) {
+                    if (func_02089ae4(8, (s16)(i * 19 + 33), 127, 17) == 1) {
+                        s16 diff;
+                        g = data_0216010c;
+                        diff = (s16)(g[0x50dc] - i);
                         if (diff == 0) {
-                            if (*(s16 *)(data_0216010c + 0x52e6) & 2) {
-                                *(s16 *)(data_0216010c + 0x5382) |= 2;
+                            if (*(s16 *)(g + 0x52e6) & 2) {
+                                *(s16 *)(g + 0x5382) |= 2;
                             }
                         } else {
-                            data_0216010c[0x50dc] -= (u8)diff;
+                            g[0x50dc] -= (u8)diff;
                             *(s16 *)(data_0216010c + 0x52e6) &= ~2;
-                            func_0210d27c(2);
+                            func_0210d27c(sound);
                             func_02080b58((u8)func_02085128(data_0216010c[0x50dc]));
                         }
-                        hit = 1;
+                        handled = one;
                     }
                 }
             }
             *(s16 *)(data_0216010c + 0x51ae) &= ~2;
-            if (hit == 0 && func_02089ae4(0xe8, 2, 0x14, 0x14) == 1) {
+            if (handled == 0 && func_02089ae4(232, 2, 20, 20) == 1) {
                 *(s16 *)(data_0216010c + 0x51ae) |= 2;
             }
         } else {
             *(s16 *)(data_0216010c + 0x52e6) |= 2;
             if ((data_021626a8 & 1) || (*(s16 *)(data_0216010c + 0x5382) & 2)) {
-                func_0210d27c(0xb);
-                *state = 2;
+                func_0210d27c(11);
+                st[0] = sound;
                 *(s16 *)(data_0216010c + 0x5382) |= 4;
-            } else if ((data_021626a8 & 2) || (*(s16 *)(data_0216010c + 0x51ae) & 2)) {
+                return;
+            }
+            if ((data_021626a8 & 2) || (*(s16 *)(data_0216010c + 0x51ae) & 2)) {
                 func_02086030();
                 func_0210d27c(5);
                 func_02092010(2, (u16)((s8)data_0216010c[0x50d2] + ((s8)data_0216010c[0x50d1] << 1)));
                 *(s16 *)(data_0216010c + 0x51ae) |= 4;
                 *(s16 *)(data_0216010c + 0x51ae) &= ~2;
-            } else {
+                return;
+            }
+            {
                 u8 prev = (u8)func_02085128(data_0216010c[0x50dc]);
                 if (data_021626a6 & 0x80) {
-                    data_0216010c[0x50dc] = func_020851bc(data_0216010c[0x50dc], 1, (s16)(data_0216010c[0x614] - 1), 0, 2);
+                    data_0216010c[0x50dc] = func_020851bc(data_0216010c[0x50dc], one, (s16)(data_0216010c[0x614] - 1), 0, sound);
                     if (prev != func_02085128(data_0216010c[0x50dc])) {
                         func_02080b58((u8)func_02085128(data_0216010c[0x50dc]));
-                        func_0210d27c(2);
+                        func_0210d27c(sound);
                     }
-                } else if (data_021626a6 & 0x40) {
-                    data_0216010c[0x50dc] = func_020851f8(data_0216010c[0x50dc], 1, 0, (s16)(data_0216010c[0x614] - 1), 2);
+                    return;
+                }
+                if (data_021626a6 & 0x40) {
+                    data_0216010c[0x50dc] = func_020851f8(data_0216010c[0x50dc], one, 0, (s16)(data_0216010c[0x614] - 1), sound);
                     if (prev != func_02085128(data_0216010c[0x50dc])) {
                         func_02080b58((u8)func_02085128(data_0216010c[0x50dc]));
-                        func_0210d27c(2);
+                        func_0210d27c(sound);
                     }
+                    return;
                 }
             }
         }
         break;
 
     case 2:
-        func_02089284((s8)func_02085110(data_0216010c[0x50dc]), 0);
-        data_0216010c[0x50d6] = 0;
-        data_0216010c[0x50d7] = 0;
+        func_02089284((s8)func_02085110(data_0216010c[0x50dc]), handled);
+        data_0216010c[0x50d6] = handled;
+        data_0216010c[0x50d7] = handled;
         *(s16 *)(data_0216010c + 0x5382) &= ~2;
         *(s16 *)(data_0216010c + 0x5382) &= ~4;
         func_020a994c(data_0216010c + 0x254);
-        *state = 4;
+        st[0] = 4;
         break;
 
     case 4:
         i = 0;
         func_02080c68();
         if (data_02162908[2] != 0) {
-            s32 hit = 0;
-            if (*(s16 *)(data_0216010c + 0x50d4) < 6) {
-                max = (u8)*(s16 *)(data_0216010c + 0x50d4);
-            }
-            for (i = 0; i < 6; i++) {
-                if (i < max && func_02089ae4(8, (s16)(i * 0x16 + 0x25), 0x9c, 0x12) == 1) {
-                    s16 diff = (s16)(data_0216010c[0x50d6] - i);
+            if (*(s16 *)(data_0216010c + 0x50d4) < 6)
+                six = (u8)*(s16 *)(data_0216010c + 0x50d4);
+            for (i = 0; i < 6; i = (s16)(i + 1)) {
+                if (i < six && func_02089ae4(8, (s16)(i * 22 + 37), 156, 18) == 1) {
+                    s16 diff;
+                    g = data_0216010c;
+                    diff = (s16)(g[0x50d6] - i);
                     if (diff != 0) {
-                        data_0216010c[0x50d6] -= (u8)diff;
+                        g[0x50d6] -= (u8)diff;
                         data_0216010c[0x50d7] -= (u8)diff;
                         *(s16 *)(data_0216010c + 0x52e6) &= ~2;
-                        func_0210d27c(2);
+                        func_0210d27c(sound);
                     }
-                    hit = 1;
+                    handled = one;
                 }
             }
             *(s16 *)(data_0216010c + 0x534e) &= ~2;
-            if (hit == 0 && func_02089ae4(0xa, 0xf, 0xe, 0xe) == 1) {
+            if (handled == 0 && func_02089ae4(10, 15, 14, 14) == 1) {
                 if (data_0216010c[0x614] == 1) return;
                 *(s16 *)(data_0216010c + 0x534e) |= 2;
-                hit = 1;
+                handled = one;
             }
             *(s16 *)(data_0216010c + 0x531a) &= ~2;
-            if (hit == 0 && func_02089ae4(0x57, 0xf, 0xe, 0xe) == 1) {
+            if (handled == 0 && func_02089ae4(87, 15, 14, 14) == 1) {
                 if (data_0216010c[0x614] == 1) return;
                 *(s16 *)(data_0216010c + 0x531a) |= 2;
-                hit = 1;
+                handled = one;
             }
             *(s16 *)(data_0216010c + 0x5300) &= ~2;
-            if (hit == 0) {
-                if (func_02089ae4(0xa8, 0x25, 0xe, 0xe) == 1) {
+            if (handled == 0) {
+                if (func_02089ae4(168, 37, 14, 14) == 1) {
                     if (*(s16 *)(data_0216010c + 0x50d4) <= 5) return;
                     if (data_0216010c[0x50d7] - data_0216010c[0x50d6] == 0) return;
-                    hit = 1;
+                    handled = one;
                     *(s16 *)(data_0216010c + 0x5300) |= 2;
-                    data_0216010c[0x50d7] = func_020851f8(data_0216010c[0x50d7], 1, data_0216010c[0x50d6], (s16)(*(s16 *)(data_0216010c + 0x50d4) - 6), 1);
+                    data_0216010c[0x50d7] = func_020851f8(data_0216010c[0x50d7], one, data_0216010c[0x50d6], (s16)(*(s16 *)(data_0216010c + 0x50d4) - 6), 1);
                     func_0210d27c(2);
                 }
             } else {
                 *(s16 *)(data_0216010c + 0x5300) &= ~2;
             }
             *(s16 *)(data_0216010c + 0x5334) &= ~2;
-            if (hit == 0 && func_02089ae4(0xa8, 0x96, 0xe, 0xe) == 1) {
-                if (*(s16 *)(data_0216010c + 0x50d4) <= 5) return;
-                if (data_0216010c[0x50d7] >= *(s16 *)(data_0216010c + 0x50d4) - 6 + data_0216010c[0x50d6]) return;
-                hit = 1;
-                *(s16 *)(data_0216010c + 0x5334) |= 2;
-                data_0216010c[0x50d7] = func_020851bc(data_0216010c[0x50d7], 1, 0, (s16)(*(s16 *)(data_0216010c + 0x50d4) - 6 + data_0216010c[0x50d6]), 1);
-                func_0210d27c(2);
+            if (handled == 0) {
+                if (func_02089ae4(168, 150, 14, 14) == 1) {
+                    if (*(s16 *)(data_0216010c + 0x50d4) <= 5) return;
+                    if (data_0216010c[0x50d7] >= *(s16 *)(data_0216010c + 0x50d4) - 6 + data_0216010c[0x50d6]) return;
+                    handled = one;
+                    *(s16 *)(data_0216010c + 0x5334) |= 2;
+                    data_0216010c[0x50d7] = func_020851bc(data_0216010c[0x50d7], one, (s16)(*(s16 *)(data_0216010c + 0x50d4) - 6 + data_0216010c[0x50d6]), 0, 1);
+                    func_0210d27c(2);
+                }
             } else {
                 *(s16 *)(data_0216010c + 0x5334) &= ~2;
             }
             *(s16 *)(data_0216010c + 0x5368) &= ~2;
-            if (hit == 0) {
-                if (func_02089ae4(0xaa, 0x34, 0xe, (s16)(*(s16 *)(data_0216010c + 0x50da) - 0x34)) == 1) {
+            if (handled == 0) {
+                if (func_02089ae4(170, 52, 14, (s16)(*(s16 *)(data_0216010c + 0x50da) - 52)) == 1) {
                     if (*(s16 *)(data_0216010c + 0x50d4) <= 5) return;
-                    hit = 1;
-                    func_020851f8(data_0216010c[0x50d7], 1, data_0216010c[0x50d6], (s16)(*(s16 *)(data_0216010c + 0x50d4) - 6), 1);
-                    *(s16 *)(data_0216010c + 0x5368) |= 2;
-                } else if (func_02089ae4(0xaa, (s16)(*(s16 *)(data_0216010c + 0x50da) + data_0216010c[0x50d8]), 0xe, (s16)(0x93 - (*(s16 *)(data_0216010c + 0x50da) + data_0216010c[0x50d8]))) == 1) {
-                    if (*(s16 *)(data_0216010c + 0x50d4) <= 5) return;
-                    hit = 1;
-                    data_0216010c[0x50d7] = func_020851bc(data_0216010c[0x50d7], 1, 0, (s16)(*(s16 *)(data_0216010c + 0x50d4) - 6 + data_0216010c[0x50d6]), 1);
+                    handled = one;
+                    data_0216010c[0x50d7] = func_020851f8(data_0216010c[0x50d7], one, data_0216010c[0x50d6], (s16)(*(s16 *)(data_0216010c + 0x50d4) - 6), 1);
                     func_0210d27c(2);
                     *(s16 *)(data_0216010c + 0x5368) |= 2;
-                } else if (func_02089ae4(0xaa, 0x44, 0xe, 0x92) == 1) {
+                } else if (func_02089ae4(170, (s16)(*(s16 *)(data_0216010c + 0x50da) + data_0216010c[0x50d8]), 14, (s16)(147 - (*(s16 *)(data_0216010c + 0x50da) + data_0216010c[0x50d8]))) == 1) {
                     if (*(s16 *)(data_0216010c + 0x50d4) <= 5) return;
-                    hit = 1;
+                    handled = one;
+                    data_0216010c[0x50d7] = func_020851bc(data_0216010c[0x50d7], one, (s16)(*(s16 *)(data_0216010c + 0x50d4) - 6 + data_0216010c[0x50d6]), 0, 1);
+                    func_0210d27c(2);
+                    *(s16 *)(data_0216010c + 0x5368) |= 2;
+                } else if (func_02089ae4(170, 68, 14, 146) == 1) {
+                    if (*(s16 *)(data_0216010c + 0x50d4) <= 5) return;
+                    handled = one;
                     *(s16 *)(data_0216010c + 0x5368) |= 2;
                 }
             }
             *(s16 *)(data_0216010c + 0x51ae) &= ~2;
-            if (hit != 0) return;
-            if (func_02089ae4(0xe8, 2, 0x14, 0x14) != 1) return;
+            if (handled != 0) return;
+            if (func_02089ae4(232, 2, 20, 20) != 1) return;
             *(s16 *)(data_0216010c + 0x51ae) |= 2;
-            return;
         } else {
             *(s16 *)(data_0216010c + 0x5300) &= ~2;
             *(s16 *)(data_0216010c + 0x5334) &= ~2;
             *(s16 *)(data_0216010c + 0x5368) &= ~2;
             if (data_021626a6 & 0x40) {
-                if (*(s16 *)(data_0216010c + 0x50d4) <= 1) return;
-                if (data_0216010c[0x50d7] == 0) {
-                    data_0216010c[0x50d7] = *(s16 *)(data_0216010c + 0x50d4) - 1;
-                    if (*(s16 *)(data_0216010c + 0x50d4) > 5) {
+                s32 count;
+                g = data_0216010c;
+                count = *(s16 *)(g + 0x50d4);
+                if (count <= 1) return;
+                if (g[0x50d7] == 0) {
+                    if (count > 5) {
+                        g[0x50d7] = (u8)(count - 1);
                         data_0216010c[0x50d6] = 5;
                     } else {
-                        data_0216010c[0x50d6] = *(s16 *)(data_0216010c + 0x50d4) - 1;
+                        g[0x50d7] = (u8)(count - 1);
+                        g = data_0216010c;
+                        g[0x50d6] = (u8)(*(s16 *)(g + 0x50d4) - 1);
                     }
                 } else {
-                    if (data_0216010c[0x50d6] != 0) data_0216010c[0x50d6]--;
+                    if (g[0x50d6] != 0) g[0x50d6]--;
                     data_0216010c[0x50d7]--;
                 }
-            }
-            if (data_021626a6 & 0x80) {
-                if (*(s16 *)(data_0216010c + 0x50d4) <= 1) return;
-                if (data_0216010c[0x50d6] < 5) data_0216010c[0x50d6]++;
+                func_0210d27c(2);
+            } else if (data_021626a6 & 0x80) {
+                g = data_0216010c;
+                if (*(s16 *)(g + 0x50d4) <= 1) return;
+                if ((u32)g[0x50d6] < (u32)5) g[0x50d6]++;
                 data_0216010c[0x50d7]++;
-                if (*(s16 *)(data_0216010c + 0x50d4) == data_0216010c[0x50d7]) {
-                    data_0216010c[0x50d6] = 0;
-                    data_0216010c[0x50d7] = data_0216010c[0x50d6];
+                g = data_0216010c;
+                if (*(s16 *)(g + 0x50d4) == g[0x50d7]) {
+                    g[0x50d6] = 0;
+                    g = data_0216010c;
+                    g[0x50d7] = g[0x50d6];
                 }
                 func_0210d27c(2);
-                return;
-            }
-            if (!(data_021626a8 & 2)) {
-                if (*(s16 *)(data_0216010c + 0x51ae) & 2) {
-                    *state = 6;
-                    func_0210d27c(5);
-                    *(s16 *)(data_0216010c + 0x51ae) |= 4;
-                }
+            } else if ((data_021626a8 & 2) || (*(s16 *)(data_0216010c + 0x51ae) & 2)) {
+                st[0] = 6;
+                func_0210d27c(5);
+                *(s16 *)(data_0216010c + 0x51ae) |= 4;
             } else {
                 u8 prev = (u8)func_02085128(data_0216010c[0x50dc]);
-                if (!(data_021626a6 & 0x100) && !(data_021626a6 & 0x10)) {
-                    if (*(s16 *)(data_0216010c + 0x531a) & 2) {
-                        data_0216010c[0x50dc] = func_020851bc(data_0216010c[0x50dc], 1, 0, (s16)(data_0216010c[0x614] - 1), 2);
-                        if (prev == (u8)func_02085128(data_0216010c[0x50dc])) return;
+                if ((data_021626a6 & 0x100) || (data_021626a6 & 0x10) || (*(s16 *)(data_0216010c + 0x531a) & 2)) {
+                    data_0216010c[0x50dc] = func_020851bc(data_0216010c[0x50dc], one, (s16)(data_0216010c[0x614] - 1), 0, sound);
+                    if (prev != func_02085128(data_0216010c[0x50dc])) {
                         func_02080b58((u8)func_02085128(data_0216010c[0x50dc]));
-                        func_02089284((s8)func_02085110(data_0216010c[0x50dc]), 0);
+                        func_02089284((s8)func_02085110(data_0216010c[0x50dc]), handled);
                         data_0216010c[0x50d6] = 0;
                         data_0216010c[0x50d7] = data_0216010c[0x50d6];
-                        func_0210d27c(2);
+                        func_0210d27c(sound);
                         *(s16 *)(data_0216010c + 0x531a) |= 4;
-                        return;
                     }
-                }
-                if (!(data_021626a6 & 0x200) && !(data_021626a6 & 0x20)) {
-                    if (*(s16 *)(data_0216010c + 0x534e) & 2) {
-                        data_0216010c[0x50dc] = func_020851f8(data_0216010c[0x50dc], 1, 0, (s16)(data_0216010c[0x614] - 1), 2);
-                        if (prev == (u8)func_02085128(data_0216010c[0x50dc])) return;
+                } else if ((data_021626a6 & 0x200) || (data_021626a6 & 0x20) || (*(s16 *)(data_0216010c + 0x534e) & 2)) {
+                    data_0216010c[0x50dc] = func_020851f8(data_0216010c[0x50dc], one, 0, (s16)(data_0216010c[0x614] - 1), sound);
+                    if (prev != func_02085128(data_0216010c[0x50dc])) {
                         func_02080b58((u8)func_02085128(data_0216010c[0x50dc]));
-                        func_02089284((s8)func_02085110(data_0216010c[0x50dc]), 0);
+                        func_02089284((s8)func_02085110(data_0216010c[0x50dc]), handled);
                         data_0216010c[0x50d6] = 0;
                         data_0216010c[0x50d7] = data_0216010c[0x50d6];
-                        func_0210d27c(2);
+                        func_0210d27c(sound);
                         *(s16 *)(data_0216010c + 0x534e) |= 4;
-                        *(s16 *)(data_0216010c + 0x531a) &= ~2;
-                        *(s16 *)(data_0216010c + 0x534e) &= ~2;
-                        return;
                     }
                 }
             }
+            *(s16 *)(data_0216010c + 0x531a) &= ~2;
+            *(s16 *)(data_0216010c + 0x534e) &= ~2;
         }
         break;
 
     case 6:
-        for (i = 0; i < 10; i++) {
-            if (i < data_0216010c[0x614]) {
-                u16 v = func_02085110((u8)i) + 1;
-                func_020895a0((u16)i, 0xc000, (i * 0x13 + 0x22) << 12, 0x5a, 4, v, 1, 1, 1);
+        for (i = 0; i < 10; i = (s16)(i + 1)) {
+            if (data_0216010c[0x614] > i) {
+                func_020895a0((u16)i, 0xc000, (i * 19 + 34) << 12, 90, 4,
+                              (u16)(func_02085110((u8)i) + 1), 0, 0, 0);
             } else {
-                func_020a994c(data_0216010c + 0x74 + (u8)i * 0x50);
+                func_020a994c(data_0216010c + 0x74 + (s16)i * (s16)0x50);
             }
         }
-        *state = 1;
+        st[0] = one;
         *(s16 *)(data_0216010c + 0x51ae) &= ~4;
-        *(s16 *)(data_0216010c + 0x5300) &= ~2;
+        *(s16 *)(data_0216010c + 0x51ae) &= ~2;
         break;
     }
 }
