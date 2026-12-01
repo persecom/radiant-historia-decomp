@@ -279,7 +279,7 @@ s32 func_020fe83c(void)
       obj = func_02047820((u16) id);
       if (obj == NULL)
       {
-        goto fail_480;
+        return zero;
       }
       if ((*((u32 *) (data_02160200 + 0x160))) & 4)
       {
