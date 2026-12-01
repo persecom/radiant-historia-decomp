@@ -81,7 +81,11 @@ extern void func_0202218c();extern void func_0202b754();extern void func_0202b92
         }
         if (!((*(u16 *)((u8 *)(ui)+(0x72)))&0x200)) break;
         if (!((*(u16 *)((u8 *)(ui)+(0x70)))&2)) (*(u16 *)((u8 *)(ui)+(0x70)))|=2;
-        else {(*(u16 *)((u8 *)(ui)+(0x74)))=3;(*(s16 *)((u8 *)(ui)+(0xbc)))=-((( *(s16 *)((u8 *)(ui)+(0xbe)))-1)*104);}
+        else {
+            s32 three = 3;
+            (*(u16 *)((u8 *)(ui)+(0x74)))=three;
+            (*(s16 *)((u8 *)(ui)+(0xbc)))=-((( *(s16 *)((u8 *)(ui)+(0xbe)))-1)*104);
+        }
         if (!ready) break;
         (*(u16 *)((u8 *)(ui)+(0xba)))|=1;
         if ((*(u32 *)((u8 *)(data_02160244)+(0x7c)))&0x20) {func_020d0a40(18);goto tail;};
