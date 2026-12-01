@@ -8,8 +8,8 @@ extern void func_020a3bbc(s32);
 extern void func_021098ac(void *);
 extern void func_02091cd8(void);
 extern const u16 data_02140c78[10];
-#pragma push
-#pragma optimization_level 4
+#pragma optimization_level 3
+#pragma opt_lifetimes off
 void func_02083580(void) {
     typedef struct { u16 first; u16 second; } Pair;
     typedef struct { Pair p[5]; } Pair5;
@@ -201,7 +201,7 @@ void func_02083580(void) {
         break;
     }
     case 2: {
-        u8 *menu; s16 flags; s32 j; u8 id; s32 x;
+        u8 *menu; s16 flags; u8 id; s32 x; s32 j;
         s32 panelHeight = 0x8a;
         two = 0x90;
         func_0208ce74();
@@ -255,7 +255,7 @@ void func_02083580(void) {
         break;
     }
     case 4: {
-        u8 *menu; s32 y;
+        u8 *menu; s32 y; s32 j;
         func_0208ce74();
         menu = *(u8 **)(data_0216010c + 0x44);
         if (menu == 0) return;
@@ -274,16 +274,16 @@ void func_02083580(void) {
                     func_0208dea4(one, zero, 0xa4, 0xa0, layer, zero);
                 }
             }
-            backLayer = 2; one = 8; layer = 4; four = 0; two = 0x4f; zero = 0x2a;
+            backLayer = 2; one = 8; layer = 4; j = 0; two = 0x4f; zero = 0x2a;
             do {
-                y = four * 0x2c + 0x19;
+                y = j * 0x2c + 0x19;
                 func_0209250c(0x21, 0, 0xac, (s16)y, two, zero, one, one, layer, backLayer, layer, backLayer, 0x8e);
-                if (data_0216010c[0x614] > four) {
-                    func_02021f10(func_02084f80((u8)four));
-                    func_0208d080((u8)func_02084f80((u8)four), 0xac, (s16)y, 1);
+                if (data_0216010c[0x614] > j) {
+                    func_02021f10(func_02084f80((u8)j));
+                    func_0208d080((u8)func_02084f80((u8)j), 0xac, (s16)y, 1);
                 }
-                four = (s16)(four + 1);
-            } while (four < 3);
+                j = (s16)(j + 1);
+            } while (j < 3);
             func_0209250c(0x10, 0, 0xaa, 0x17, 0x53, 0x86, 8, 8, 4, 2, 4, 2, 0x8d);
             if (data_0216010c[0x50e1] & 2) func_02091c54(0x93, 0x42, 0xb4);
             return;
@@ -298,16 +298,16 @@ void func_02083580(void) {
             } else {
                 func_0208dea4(one, zero, 0xa4, 0xa0, layer, zero);
             }
-            backLayer = 2; one = 8; layer = 4; four = 0; two = 0x4f; zero = 0x2a;
+            backLayer = 2; one = 8; layer = 4; j = 0; two = 0x4f; zero = 0x2a;
             do {
-                y = four * 0x2c + 0x19;
+                y = j * 0x2c + 0x19;
                 func_0209250c(0x21, 0, 0xac, (s16)y, two, zero, one, one, layer, backLayer, layer, backLayer, 0x8e);
-                if (data_0216010c[0x614] > four) {
-                    func_02021f10(func_02084f80((u8)four));
-                    func_0208d080((u8)func_02084f80((u8)four), 0xac, (s16)y, 1);
+                if (data_0216010c[0x614] > j) {
+                    func_02021f10(func_02084f80((u8)j));
+                    func_0208d080((u8)func_02084f80((u8)j), 0xac, (s16)y, 1);
                 }
-                four = (s16)(four + 1);
-            } while (four < 3);
+                j = (s16)(j + 1);
+            } while (j < 3);
             func_0209250c(0x10, 0, 0xaa, 0x17, 0x53, 0x86, 8, 8, 4, 2, 4, 2, 0x8d);
             func_02091814(1, 0xac, (s16)((s8)data_0216010c[0x50de] * 0x2c + 0x45), 0x4f, 0x2a, 8, 8, 0xb3, 4, 2, 4, 2);
             func_02091b38(0, 0xaa, (s16)((s8)data_0216010c[0x50de] * 0x2c + 0x43), 0x42, 0x23, 0xb4);
@@ -348,4 +348,3 @@ void func_02083580(void) {
         break;
     }
 }
-#pragma pop
