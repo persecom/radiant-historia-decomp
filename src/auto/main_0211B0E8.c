@@ -44,12 +44,12 @@ out->y=((s64)m[3]*src->y+0x1000+(s64)m[1]*src->x)>>12;
 if(out==&temp) {dst->x=temp.x;dst->y=temp.y;}
 }
 static inline s32 tile_offset(s32 x, s32 y, s32 width, s32 height) {
-    s32 by = y / 32;
-    s32 ry = y % 32;
     s32 bx = x / 32;
     s32 rx = x % 32;
-    s32 bh = by == height / 32 ? height % 32 : 32;
+    s32 by = y / 32;
+    s32 ry = y % 32;
     s32 bw = bx == width / 32 ? width % 32 : 32;
+    s32 bh = by == height / 32 ? height % 32 : 32;
     return rx + (by * (width * 32) + bx * (bh * 32) + bw * ry);
 }
 extern void func_02006dc4(void *, u32);
@@ -326,7 +326,7 @@ void func_0211b9e8(void *dst, void *src, s32 x, s32 y, s32 dx, s32 dy, s32 dw, s
 }
 
 #pragma push
-#pragma opt_lifetimes off
+#pragma opt_schedule off
 void func_0211bb3c(const s32 *m, u32 *sprite, const Vec2_bb3c *translation) {
     Vec2_bb3c pos;
     s16 x = (s16)((*sprite & 0x1ff0000) >> 16);
@@ -373,7 +373,9 @@ void func_0211bb3c(const s32 *m, u32 *sprite, const Vec2_bb3c *translation) {
             break;
     }
     pos.x += translation->x;
+    w = pos.x >> 12;
     pos.y += translation->y;
-    *sprite = (*sprite & 0xfe00ff00) | ((pos.y >> 12) & 255) | (((pos.x >> 12) & 511) << 16);
+    h = pos.y >> 12;
+    *sprite = (*sprite & 0xfe00ff00) | (h & 255) | ((w & 511) << 16);
 }
 #pragma pop
