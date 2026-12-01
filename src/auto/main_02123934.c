@@ -294,7 +294,6 @@ out[4]=(-ss*func_02001ff4())>>12;
 
 #pragma push
 #pragma opt_schedule off
-#pragma opt_common_subs off
 void func_02124058(s32 *arg0, u8 *arg1)
 {
   s32 w = (*((u16 *) (arg1 + 0x2c))) << 12;
