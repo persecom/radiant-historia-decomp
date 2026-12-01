@@ -1374,7 +1374,7 @@ s32 func_020fe83c(void)
           idx = one;
           func_021167ac((*((u8 **) (obj + 0xd0))) + 0x30, 0x10);
           node = func_0210c594(0x18, data_02155c3c);
-          *((s32 *) (node + 4)) = *((s32 *) (obj + 0));
+          *((s32 *) (node + 4)) = *((s32 *) new_var);
           *((s32 *) (node + 0xc)) = *((s32 *) (obj + 8));
           func_021167f0((*((u8 **) (obj + 0xd0))) + 0x30, node);
           waypoint_stage:
