@@ -453,7 +453,6 @@ void func_020a5338(void) {
 
 #pragma push
 #pragma opt_lifetimes off
-#pragma optimization_level 3
 void func_020a5368(void) {
     Unk20 buf = data_0214339c;
     switch (*(u16 *)data_02160134.unk04) {
@@ -509,9 +508,8 @@ void func_020a5368(void) {
         data_02160200->unk160 &= ~0x20;
         break;
     case 4:
-    case 6: {
-        s32 *p = &data_02162814;
-        if ((*p += 4) > 0) {
+    case 6:
+        if ((data_02162814 += 4) > 0) {
             data_02162814 = 0;
             func_02109884(1, 0);
             if (*(s32 *)((u8 *)data_02160134.unk04 + 0x10) == 0) {
@@ -525,7 +523,6 @@ void func_020a5368(void) {
             *(u16 *)data_02160134.unk04 = 8;
         }
         break;
-    }
     case 8:
         break;
     }
