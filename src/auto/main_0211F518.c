@@ -67,17 +67,18 @@ void func_0211f518(u8 *arg0) {
     struct Ctx *ctx = (struct Ctx *)arg0;
     long long weight;
     u8 *obj = ctx->obj;
-    u8 *src = ctx->src;
     u8 *base = *(u8 **)(obj + 4);
+    u8 *src = ctx->src;
     u32 count = src[2];
     s32 buf[21];
     u32 i;
+    u8 *p;
     s32 *matrix;
     s32 *normal;
 
     weight = 0;
-    src += 3;
     base += *(s32 *)(base + 0x10);
+    p = src + 3;
     ((void (*)(u32, void *, u32))func_02008e68)(0, buf, 0x54);
     func_021204a8();
     *(volatile u32 *)0x04000440 = 0;
@@ -86,7 +87,7 @@ void func_0211f518(u8 *arg0) {
     *(volatile u32 *)0x04000440 = 2;
 
     for (i = 0; i < count; i++) {
-        u32 idx = src[1];
+        u32 idx = p[1];
         u32 offset = (u16)idx * 100;
         u32 shift = idx >> 5;
         u32 bit = 1u << (idx & 31);
@@ -97,7 +98,7 @@ void func_0211f518(u8 *arg0) {
         cached = flag & bit;
         if (!cached) {
             ctx->flags[shift] |= bit;
-            *(volatile u32 *)0x04000450 = src[0];
+            *(volatile u32 *)0x04000450 = p[0];
             *(volatile u32 *)0x04000440 = 1;
             func_02002bf4(base + idx * 84);
         }
@@ -117,7 +118,7 @@ void func_0211f518(u8 *arg0) {
             *(volatile u32 *)0x04000440 = 2;
             func_02002c10(base + idx * 84 + 48);
         }
-        w = src[2] << 4;
+        w = p[2] << 4;
         {
             long long t0 = ((long long)w * matrix[0]) >> 12;
             s32 m1 = matrix[1];
@@ -137,7 +138,7 @@ void func_0211f518(u8 *arg0) {
         buf[10] += ((long long)w * matrix[13]) >> 12;
         buf[11] += ((long long)w * matrix[14]) >> 12;
         weight = w;
-        src += 3;
+        p += 3;
         if (!cached) {
             while (func_02002f6c(normal));
         }
@@ -342,7 +343,7 @@ while(func_02002f3c(clip)!=0){}
 *(volatile u32 *)0x4000448=1;
 *(volatile u32 *)0x4000440=3;
 func_021205ec(0x16,clip,16);
-{u32 packed=texcoord_021200f4((s32)(u32)(s16)(clip[12]>>4),(s32)(u32)(s16)(clip[13]>>4));func_021205ec(0x22,&packed,1);}
+{u32 packed=texcoord_021200f4((s16)(clip[12]>>4),(s16)(clip[13]>>4));func_021205ec(0x22,&packed,1);}
 }
 {u32 command=2;func_021205ec(0x10,&command,1);}
 {u32 command=30;func_021205ec(0x14,&command,1);}
