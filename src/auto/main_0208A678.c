@@ -48,9 +48,18 @@ extern void func_02064b84(s32, s32, s32, s32);
 extern void func_0208a5e0(void);
 extern u32 func_020a1734(u32);
 extern void func_0208c680(s32, s32, s32, s32, u16);
+
+static inline s16 div40_0208a678(s16 v) {
+    return v / 40;
+}
+
+static inline s16 div28_0208a678(s16 v) {
+    return v / 28;
+}
+
 #pragma push
 #pragma optimization_level 4
-#pragma scheduling off
+#pragma scheduling on
 void func_0208a678(void) {
     u8 *p = data_021600b0;
     switch (*(u16 *)(p + 0xde)) {
@@ -81,7 +90,7 @@ void func_0208a678(void) {
         func_020a033c(p + 0x1d4);
         *(s16 *)(p + 0x1e2) = -10;
         if (*(s16 *)(p + 0x1ec) <= 4) {
-            *(volatile s16 *)(p + 0x1e0) = 0;
+            *(s16 *)(p + 0x1e0) = 0;
             *(s16 *)(p + 0x1cc) = *(s16 *)(p + 0x1ec) * 0x28 + 0x19;
         } else {
             *(s16 *)(p + 0x1e0) = (*(s16 *)(p + 0x1ec) - 3) * -40;
@@ -143,9 +152,15 @@ void func_0208a678(void) {
         }
         if (flag == 1 && ((s8)p[0x212] & 1) != 0 && (data_021626a8 & 0x800)) { p[0x212] = (s8)p[0x212] | 4; flag = 0; x7 = 1; }
         if (flag == 1) {
+            u16 tx = data_02162908[0];
+            u16 ty = data_02162908[1];
             struct TPPos { u16 x, y, touch, validity; } pos = *(struct TPPos *)data_02162908;
-            if (pos.touch == 1) { p[0x1f3] |= 2; ix = pos.x; iy = pos.y; x6 = 1; }
-            else if ((data_021626a8 & 0x100) && *(s32 *)(p + 0x230) == 1) {
+            if (pos.touch == 1) {
+                p[0x1f3] |= 2;
+                ix = (s16)tx;
+                iy = (s16)ty;
+                x6 = 1;
+            } else if ((data_021626a8 & 0x100) && *(s32 *)(p + 0x230) == 1) {
                 *(s16 *)(p + 0x1e0) -= 0xc8;
                 if ((s16)(-*(s16 *)(p + 0x1e0) / 40) + 6 >= *(s16 *)(p + 0x1f8))
                     *(s16 *)(p + 0x1e0) = (s16)(*(s16 *)(p + 0x1f8) - (s8)p[0x1fa]) * (s16)-40;
