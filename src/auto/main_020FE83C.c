@@ -581,7 +581,7 @@ s32 func_020fe83c(void)
         goto animation_shared;
     }
     animation_done:
-    return 1;
+    return one;
 
   }
   if (func_0210cc54(data_021554c8))
