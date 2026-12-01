@@ -145,7 +145,7 @@ void func_02011334(void) {
 }
 
 #pragma optimization_level 2
-#pragma opt_common_subs off
+#pragma opt_common_subs on
 void func_020113e4(void)
 {
   volatile u16 *reg;
@@ -188,7 +188,7 @@ void func_020113e4(void)
       u8 *src = data_0215fa60;
       Unk_020113e4_Info *dest = (Unk_020113e4_Info *) 0x2fffc30;
       dest->x = *((u16 *) (src + 0xbe));
-      for (bit = 0; bit < 3; bit++)
+      for (bit = data_0215fa34[0] * 0; bit < ((3 - 1) + 1); bit++)
       {
         dest->bytes[bit] = *((u8 *) ((((u32) src) + bit) + 0xb5));
       }
