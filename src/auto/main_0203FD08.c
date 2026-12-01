@@ -28,6 +28,9 @@ extern u32 D_0203FD08_a9c, D_0203FD08_aa0, D_0203FD08_aa4, D_0203FD08_aa8, D_020
 #pragma opt_lifetimes off
 #pragma opt_dead_code off
 #pragma opt_common_subs off
+#pragma opt_peephole off
+#pragma opt_strength_reduction off
+#pragma opt_scheduling off
 u32 func_0203fd08(void) {
     typedef struct { u32 x, y, z; } Vec;
     struct { u32 vram[2]; u32 palettes[10]; Vec origin; } scratch;
@@ -99,7 +102,12 @@ u32 func_0203fd08(void) {
                     func_020471b8(obj);
                     func_020ed2d0(*(u8 **)(obj + 0x108), flag);
                     if (*(u16 *)(obj + 0x90) == 0) {
-                        *(Vec *)(obj + 0x24) = *(Vec *)obj;
+                        u32 x = *(u32 *)(obj + 0);
+                        u32 y = *(u32 *)(obj + 4);
+                        u32 z = *(u32 *)(obj + 8);
+                        *(u32 *)(obj + 0x24) = x;
+                        *(u32 *)(obj + 0x28) = y;
+                        *(u32 *)(obj + 0x2c) = z;
                     }
                     effect = func_020e9fe8(0x1771, (u16)(*(u16 *)(obj + 0x90) + 0xbb9));
                     *(u32 *)(effect + 0x1c) = 0;
@@ -399,3 +407,4 @@ finish:
     data_02162870 = 0;
     return data_02146324[3];
 }
+#pragma pop
