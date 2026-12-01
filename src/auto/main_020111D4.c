@@ -145,7 +145,7 @@ void func_02011334(void) {
 }
 
 #pragma optimization_level 2
-#pragma opt_common_subs on
+#pragma opt_common_subs off
 void func_020113e4(void)
 {
   volatile u16 *reg;
