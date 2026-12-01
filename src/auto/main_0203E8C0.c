@@ -8,13 +8,17 @@ extern u32 data_0216263c[3];
 extern void func_020ec8cc(void *, s32, s32);
 extern void func_020ec548(void *);
 static inline u16 random_0203e8c0(u16 limit) {
-    u32 seed;
-    u32 r;
-    seed = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
-    data_0216263c[0] = seed;
-    r = seed >> 16;
-    if (limit != 0) r = (r * limit) >> 16;
-    return r;
+    u32 *rng = data_0216263c;
+    u32 a = rng[0];
+    u32 b = rng[1];
+    u32 c = rng[2];
+    u32 seed = b * a + c;
+    rng[0] = seed;
+    seed = seed >> 16;
+    if (limit != 0) {
+        seed = (seed * limit) >> 16;
+    }
+    return seed;
 }
 static inline s32 rand_0203e8c0(s32 max) {
     if (!max) return 0;
@@ -153,13 +157,13 @@ void func_0203e8c0(void)
     {
       u8 *cfg = ((u8 **) (&data_021600a0))[1];
       s32 value;
-      u16 r;
-      u8 max;
+      s32 truncated;
+      s32 maxv;
       if (cfg[0x42])
       {
-        r = (u16)(random_0203e8c0((u16) (cfg[0x42] * 2)) & 0xFFFFFFFFFFFFFFFFu);
-        max = cfg[0x42];
-        value = (s32)r - (s32)max;
+        truncated = (u16)(random_0203e8c0((u16) (cfg[0x42] * 2)) & 0xFFFFFFFFFFFFFFFFu);
+        maxv = cfg[0x42];
+        value = truncated - maxv;
       }
       else
       {
@@ -170,13 +174,13 @@ void func_0203e8c0(void)
     {
       u8 *cfg = ((u8 **) (&data_021600a0))[1];
       s32 value;
-      u16 r;
-      u8 max;
+      s32 truncated;
+      s32 maxv;
       if (cfg[0x42])
       {
-        r = (u16)(random_0203e8c0((u16) (cfg[0x42] * 2)) & 0xFFFFFFFFFFFFFFFFu);
-        max = cfg[0x42];
-        value = (s32)r - (s32)max;
+        truncated = (u16)(random_0203e8c0((u16) (cfg[0x42] * 2)) & 0xFFFFFFFFFFFFFFFFu);
+        maxv = cfg[0x42];
+        value = truncated - maxv;
       }
       else
       {
@@ -190,13 +194,13 @@ void func_0203e8c0(void)
     {
       u8 *cfg = ((u8 **) (&data_021600a0))[1];
       s32 value;
-      u16 r;
-      u8 max;
+      s32 truncated;
+      s32 maxv;
       if (cfg[0x48])
       {
-        r = (u16)(random_0203e8c0((u16) (cfg[0x48] * 2)) & 0xFFFFFFFFFFFFFFFFu);
-        max = cfg[0x48];
-        value = (s32)r - (s32)max;
+        truncated = (u16)(random_0203e8c0((u16) (cfg[0x48] * 2)) & 0xFFFFFFFFFFFFFFFFu);
+        maxv = cfg[0x48];
+        value = truncated - maxv;
       }
       else
       {
@@ -207,13 +211,13 @@ void func_0203e8c0(void)
     {
       u8 *cfg = ((u8 **) (&data_021600a0))[1];
       s32 value;
-      u16 r;
-      u8 max;
+      s32 truncated;
+      s32 maxv;
       if (cfg[0x48])
       {
-        r = (u16)(random_0203e8c0((u16) (cfg[0x48] * 2)) & 0xFFFFFFFFFFFFFFFFu);
-        max = cfg[0x48];
-        value = (s32)r - (s32)max;
+        truncated = (u16)(random_0203e8c0((u16) (cfg[0x48] * 2)) & 0xFFFFFFFFFFFFFFFFu);
+        maxv = cfg[0x48];
+        value = truncated - maxv;
       }
       else
       {
