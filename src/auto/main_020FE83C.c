@@ -1244,7 +1244,7 @@ s32 func_020fe83c(void)
     requested_instance = (u16) func_0210ce5c();
     if ((*((u8 *) (data_02160204 + 0x7a))) != zero)
     {
-      return 1;
+      return one;
     }
     outer = func_0210c594(0x60, data_02155c3c);
     group = (u16) (((((s32) (*((u16 *) (data_02160204 + 0x72)))) - 1) / 20) + 1);
