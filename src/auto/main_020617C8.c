@@ -114,3 +114,4 @@ void func_020617c8(u8 *obj) {
  }
  if(flags&2) func_020d4eb8(obj);
 }
+#pragma pop
