@@ -1217,7 +1217,7 @@ s32 func_020fe83c(void)
       *((u8 *) ((*((u8 **) (obj + 0xd0))) + 1)) = one;
       *((u32 *) (obj + 0xac)) |= 0x200;
     }
-    return 1;
+    return one;
   }
   if (func_0210cc54(data_0215552c))
   {
