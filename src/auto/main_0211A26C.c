@@ -115,6 +115,7 @@ void func_0211a26c(s32 x, s32 y)
   }
 
 }
+#pragma pop
 
 #pragma push
 #pragma opt_strength_reduction off
