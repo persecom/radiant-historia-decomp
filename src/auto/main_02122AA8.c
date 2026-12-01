@@ -33,7 +33,8 @@ extern u16 func_02122684(u8 *, u32, u32);
 
 #pragma optimization_level 3
 
-#pragma opt_propagation on
+#pragma push
+#pragma optimization_level 3
 s32 func_02122aa8(u8 *base, u32 flags, s32 offset, u32 frame) {
     u32 end, a;
     s32 x, y;
@@ -69,13 +70,14 @@ sample:
     return ((s32 *)base)[frame];
 average:
     if (flags & 0x10000000) {
-        y = (((s16 *)base) + frame)[1];
-        x = ((s16 *)base)[frame];
+        u8 *b = base;
+        base = (u8 *)((s16 *)b)[frame];
+        flags = (((s16 *)b) + frame)[1];
     } else {
-        s32 *p = (s32 *)base;
-        p += frame;
-        x = p[0];
-        y = p[1];
+        s32 *p = (s32 *)base + frame;
+        base = (u8 *)p[0];
+        flags = p[1];
     }
-    return (y + x) >> 1;
+    return ((s32)base + (s32)flags) >> 1;
 }
+#pragma pop
