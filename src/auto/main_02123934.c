@@ -93,7 +93,7 @@ void func_02123934(const u8 *arg0)
 #pragma pop
 
 #pragma push
-#pragma peephole on
+#pragma optimization_level 3
 void func_02123a6c(u8 *arg0)
 {
   s32 sendTrans = 0;
