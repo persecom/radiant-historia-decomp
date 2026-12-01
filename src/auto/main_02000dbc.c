@@ -28,7 +28,7 @@ void func_02008414(void);
 #pragma scheduling off
 
 #pragma push
-#pragma opt_dead_code off
+#pragma opt_propagation off
 void func_02000dbc(volatile s32 *p, s32 a, s32 b)
 {
   p[0] = b;
@@ -58,3 +58,4 @@ void func_02000dd8(s32 *p, s32 a, s32 b) {
 
 #pragma optimization_level 4
 #pragma opt_propagation off
+#error PATH=__FILE__
