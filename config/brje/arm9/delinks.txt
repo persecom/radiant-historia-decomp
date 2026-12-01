@@ -166,7 +166,10 @@ src/auto/main_02014880.c:
     .text start:0x02014880 end:0x02014994
 
 src/auto/main_02014994.c:
-    .text start:0x02014994 end:0x02015994
+    .text start:0x02014994 end:0x020150a4
+
+src/auto/main_020150A4.c:
+    .text start:0x020150a4 end:0x02015994
 
 src/auto/main_02015994.c:
     .text start:0x02015994 end:0x02016018
