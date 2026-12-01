@@ -537,7 +537,6 @@ void func_02109600(void) {
 }
 #pragma push
 #pragma scheduling off
-#pragma opt_loop_invariants off
 void func_0210968c(u32 arg0, s32 arg1, u32 arg2) {
  s32 sz=arg1;
  s32 i;
