@@ -1401,12 +1401,12 @@ s32 func_020fe83c(void)
     }
     while (func_02109444(*((u8 **) (outer + 0))) != zero);
     func_021093b0(*((u8 **) (outer + 0)));
-    if (outer != NULL)
-    {
-      func_0210c5dc(outer);
+          if (outer != NULL)
+      {
+        func_0210c5dc(outer);
+      }
+      return one;
     }
-    return 1;
-  }
   if (func_0210cc54(data_02155588))
   {
     u8 idx;
