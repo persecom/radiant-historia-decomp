@@ -980,15 +980,18 @@ s32 func_020fe83c(void)
       *((s32 *) (obj + 0x58)) = 0x1000;
       *((s32 *) (obj + 0x78)) = three;
       id = *((u16 *) (obj + 0x8e));
-      if (((((u32) id) > 1000U) && (((u32) id) < 5000U)) || ((((u32) id) > 0U) && (((u32) id) < 700U)))
+      if (((u32) id > 1000U) && ((u32) id < 5000U))
       {
-        anim = 2;
+        func_020477dc(obj, two, zero);
+      }
+      else if (id != zero && (u32) id < 700U)
+      {
+        func_020477dc(obj, two, zero);
       }
       else
       {
-        anim = zero;
+        func_020477dc(obj, zero, zero);
       }
-      func_020477dc(obj, anim, zero);
       key = (u16) func_0210ce5c();
       file_5551c_compare:
       if (key != func_020f685c(*((u8 **) (file + 0)), zero))
