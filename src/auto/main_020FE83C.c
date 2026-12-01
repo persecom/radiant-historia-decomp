@@ -296,9 +296,6 @@ s32 func_020fe83c(void)
       func_0210cef8();
     }
     return one;
-    fail_480:
-    return zero;
-
   }
   if (func_0210cc54(data_02155488))
   {
