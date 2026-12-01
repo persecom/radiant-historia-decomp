@@ -71,7 +71,7 @@ void func_0208a678(void) {
             node = next;
         }
         func_020a3b84();
-        *(u16 *)(p + 0xde) = 1;
+        *(u16 *)(p + 0xde) = one;
         break;
     }
     case 1: {
