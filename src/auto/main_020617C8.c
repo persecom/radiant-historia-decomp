@@ -53,6 +53,7 @@ extern void func_020d9ea8(s32,s32);
 extern void func_020d5fd0(void *);
 extern void func_020d4eb8(void *);
 #pragma push
+#pragma opt_schedule off
 void func_020617c8(u8 *obj) {
  u8 *data;
  u8 *selected;
@@ -113,4 +114,3 @@ void func_020617c8(u8 *obj) {
  }
  if(flags&2) func_020d4eb8(obj);
 }
-#pragma pop
