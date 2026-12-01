@@ -1131,12 +1131,7 @@ s32 func_020fe83c(void)
     *((s32 *) (obj + 0x58)) = 0x1000;
     *((s32 *) (obj + 0x78)) = three;
     id = *((u16 *) (obj + 0x8e));
-    if (((((u32) id) > 1000U) && (((u32) id) < 5000U)))
-    {
-      anim = 2;
-      goto anim_call_55524;
-    }
-    if ((((u32) id) > 0U) && (((u32) id) < 700U))
+    if (((((u32) id) > 1000U) && (((u32) id) < 5000U)) || ((((u32) id) > 0U) && (((u32) id) < 700U)))
     {
       anim = 2;
     }
@@ -1144,7 +1139,6 @@ s32 func_020fe83c(void)
     {
       anim = zero;
     }
-    anim_call_55524:
     func_020477dc(obj, anim, zero);
     key = (u16) func_0210ce5c();
     file_55524_compare:
