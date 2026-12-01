@@ -617,10 +617,10 @@ s32 func_020fe83c(void)
         {
           *((u32 *) (obj + 0xac)) |= 0x1000000;
         }
-        return 1;
+        return one;
       }
     }
-    return 0;
+    return zero;
   }
   if (func_0210cc54(data_021554d8))
   {
