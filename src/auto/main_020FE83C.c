@@ -5,6 +5,9 @@
 #pragma optimization_level 4
 s32 func_020fe83c(void)
 {
+  u8 **new_var2;
+  u8 *new_var;
+  int new_var3;
   typedef struct 
   {
     s32 x;
