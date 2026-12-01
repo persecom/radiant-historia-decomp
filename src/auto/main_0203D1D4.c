@@ -135,7 +135,6 @@ void func_0203d2d4(void) {
         }
         return;
     case 2: {
-        u8 **cond = &data_0216011c;
         u8 *pa, *pb, *next, *base;
         u16 t, u;
         zero = 0;
