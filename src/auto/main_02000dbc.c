@@ -58,4 +58,4 @@ void func_02000dd8(s32 *p, s32 a, s32 b) {
 
 #pragma optimization_level 4
 #pragma opt_propagation off
-#error PATH=__FILE__
+
