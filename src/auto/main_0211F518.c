@@ -29,10 +29,10 @@ static inline u32 texcoord_0211fda4(s16 s,s16 t) {
 return (u16)s|((u32)(u16)t<<16);
 }
 static inline s32 texfixed_021200f4(s32 v) { return (v << 8) >> 16; }
-  static inline u32 texcoord_021200f4(s32 s,s32 t) {
- s32 x=texfixed_021200f4(s), y=texfixed_021200f4(t);
- return (u16)x | ((u32)(u16)y << 16);
-}
+      static inline u32 texcoord_021200f4(s32 s,s32 t) {
+   s32 y=texfixed_021200f4(t), x=texfixed_021200f4(s);
+   return (u16)x | ((u32)(u16)y << 16);
+  }
 static inline u8 *dict_entry_0211fda4(u8 *dict,u32 index) {
 if(dict && index<dict[1]){
 u16 offset=*(u16 *)(dict+6);
@@ -65,7 +65,7 @@ void func_0211f518(u8 *arg0) {
         volatile u32 flags[8];
     };
     struct Ctx *ctx = (struct Ctx *)arg0;
-    long long weight = 0;
+    long long weight;
     u8 *obj = ctx->obj;
     u8 *src = ctx->src;
     u8 *base = *(u8 **)(obj + 4);
@@ -75,6 +75,7 @@ void func_0211f518(u8 *arg0) {
     s32 *matrix;
     s32 *normal;
 
+    weight = 0;
     src += 3;
     base += *(s32 *)(base + 0x10);
     ((void (*)(u32, void *, u32))func_02008e68)(0, buf, 0x54);
@@ -117,11 +118,11 @@ void func_0211f518(u8 *arg0) {
             func_02002c10(base + idx * 84 + 48);
         }
         w = src[2] << 4;
-        normal = (s32 *)(data_021718a4 + offset);
         {
             long long t0 = ((long long)w * matrix[0]) >> 12;
             s32 m1 = matrix[1];
             s32 m2 = matrix[2];
+            normal = (s32 *)(data_021718a4 + offset);
             buf[0] += t0;
             buf[1] += ((long long)w * m1) >> 12;
             buf[2] += ((long long)w * m2) >> 12;
@@ -264,7 +265,6 @@ func_021205ec(0x1a,matrix,9);
 *(u8 **)p+=3;
 }
 
-#pragma push
 #pragma opt_strength_reduction off
 void func_021200f4(u8 *p){
 s32 matrix[12];
@@ -349,7 +349,6 @@ func_021205ec(0x16,clip,16);
 }
 *(u8 **)p+=3;
 }
-#pragma pop
 void func_021204a8(void) {
  u8 *p;
  if (*(s32 *)(data_02173164+4)!=0) func_02120500();
