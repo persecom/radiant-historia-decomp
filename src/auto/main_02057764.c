@@ -43,8 +43,7 @@ extern void func_0208c788(s32,s32,s32 *,s32 *);
 extern void func_020f5114(void *, s32);
 extern void func_021167f0(void *, void *);
 
-#pragma scheduling on
-
+#pragma push
 u8 *func_02057764(u16 a0, s32 a1, s16 a2, s16 a3, s16 a4, s8 a5, u16 a6, u8 a7, s32 a8) {
     u32 local[5] = {0, 0, 0, 0, 0};
     u8 *p;
@@ -107,3 +106,4 @@ u8 *func_02057764(u16 a0, s32 a1, s16 a2, s16 a3, s16 a4, s8 a5, u16 a6, u8 a7, 
     func_021167f0(data_021600ac + 0x8d0, p);
     return p;
 }
+#pragma pop
