@@ -119,8 +119,4 @@ s32 func_02107860(u8 *arg0, u8 *arg1, u8 *arg2) {
     }
     return 0;
 }
-static const char *probe =
-#include "_qopen.inc"
-#include "../../README.md"
-#include "_qclose.inc"
-;
+
