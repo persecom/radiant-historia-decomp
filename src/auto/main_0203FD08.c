@@ -24,6 +24,10 @@ extern u32 data_0216bf84, data_02162830, data_02162868, data_02162834, data_0216
 extern u8 *data_02160204;
 extern u32 D_0203FD08_a9c, D_0203FD08_aa0, D_0203FD08_aa4, D_0203FD08_aa8, D_0203FD08_ac0, D_0203FD08_ac8, D_0203FD08_acc, D_0203FD08_ad0, D_0203FD08_ad4, D_0203FD08_ad8, D_0203FD08_adc;
 #pragma push
+#pragma optimization_level 3
+#pragma opt_lifetimes off
+#pragma opt_dead_code off
+#pragma opt_common_subs off
 #pragma opt_tail_merge off
 u32 func_0203fd08(void) {
     typedef struct { u32 x, y, z; } Vec;
@@ -59,15 +63,12 @@ u32 func_0203fd08(void) {
     data_02162834 = 1;
     data_0216281c = 2;
     data_02162820 = 2;
-    switch (mgr[0x120]) {
-    case 0:
+    if (mgr[0x120] == 0) {
         ((void (*)(u32, s32, u32))func_0210968c)(3, -16, 1);
         func_02109790(3);
-        break;
-    default:
+    } else {
         ((void (*)(u32, s32, u32))func_0210968c)(3, 16, 1);
         func_02109790(3);
-        break;
     }
     data_02160204[0x120] = 0;
     data_02160204[0x11e] = 0;
@@ -399,3 +400,4 @@ finish:
     data_02162870 = 0;
     return data_02146324[3];
 }
+#pragma pop
