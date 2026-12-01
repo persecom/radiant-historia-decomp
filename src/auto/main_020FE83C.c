@@ -1578,15 +1578,18 @@ s32 func_020fe83c(void)
     }
     *((s32 *) (obj + 0x58)) = 0x1000;
     id = *((u16 *) (obj + 0x8e));
-    if (((((u32) id) > 1000U) && (((u32) id) < 5000U)) || ((id != 0) && (((u32) id) <= (700U - 1))))
+    if (((u32) id > 1000U) && ((u32) id < 5000U))
     {
-      anim = two;
+      func_020477dc(obj, two, zero);
+    }
+    else if (id != zero && (u32) id < 700U)
+    {
+      func_020477dc(obj, two, zero);
     }
     else
     {
-      anim = zero;
+      func_020477dc(obj, zero, zero);
     }
-    func_020477dc(obj, anim, zero);
     return one;
   }
   if (func_0210cc54(data_02155590))
