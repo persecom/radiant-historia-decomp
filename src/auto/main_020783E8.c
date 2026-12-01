@@ -212,3 +212,4 @@ void func_020783e8(u8 *arg0)
     }
   }
 }
+#pragma pop
