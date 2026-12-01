@@ -11,6 +11,7 @@ extern void func_02008e38(void *,void *,u32);
 typedef struct { u32 digestSize,blockSize; void *ctx,*digest; void (*init)(void *); void (*update)(void *,const void *,u32); void (*finish)(void *,void *); } Unk_02011c70;
 
 extern u32 data_0215fa34[11];
+static volatile u16 power_020113e4;
 extern u32 func_02008128(void);
 extern u32 func_02005df0(void *);
 extern s32 func_02005d38(s32);
@@ -162,8 +163,8 @@ void func_020113e4(void)
     return;
   }
   {
-    u16 power = *((volatile u16 *) 0x4000300);
-    data_0215fa34[0] = 1;
+    u32 power = *((volatile u16 *) 0x4000300);
+    *(volatile u32 *)data_0215fa34 = 1;
     if (!(power & 1))
     {
       return;
