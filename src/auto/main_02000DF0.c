@@ -1,6 +1,5 @@
 /* 35 functions from 0x02000000 to 0x02000F44 (main), found by ds-decomp. */
 #include "common.h"
-#include "/home/kw/Decomp/.decomp/agents/cursor-2/.cursor-home/.cursor/projects/home-kw-Decomp-decomp-agents-cursor-2/agent-tools/d5afd8d8-b8d4-41fe-90f0-0aa366a08cf7.txt"
 
 extern u32 data_02160204;
 
