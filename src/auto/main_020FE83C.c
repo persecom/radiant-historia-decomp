@@ -638,9 +638,9 @@ s32 func_020fe83c(void)
       }
       *((u8 *) (obj + 0xa3)) = zero;
       *((u32 *) (obj + 0xac)) &= ~0x2000U;
-      return 1;
+      return one;
     }
-    return 0;
+    return zero;
   }
   if (func_0210cc54(data_021554e0))
   {
