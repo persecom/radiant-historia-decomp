@@ -70,54 +70,99 @@ extern s32 func_020027d4(s32, s32, s32);
 #pragma opt_loop_invariants off
 #pragma opt_propagation off
 
-void func_0211a8ac(void *oam0, void *tex0, void *image, void *palette, s32 *uv) {
-    SpriteTex_1a8ac *tex = tex0;
-    SpriteOam_1a8ac *oam = oam0;
-    u16 tile = oam->bits.tile;
-    u32 attr = oam->word[0] & 0xc000c000;
-    u32 size = (attr & 0xc0000000) >> 30;
-    s32 shape = (s32)(attr & 0xc000) >> 14;
-    u32 mapping = tex->mapping;
-    u32 address = (u32)image;
-    u32 fx, fy;
-    u16 index;
-    s32 format;
+void func_0211a8ac(void *oam0, void *tex0, void *image, void *palette, s32 *uv)
+{
+  SpriteTex_1a8ac *tex = tex0;
+  SpriteOam_1a8ac *oam = oam0;
+  u16 tile = oam->bits.tile;
+  u32 attr = oam->word[0] & 0xc000c000;
+  int new_var4;
+  u32 new_var3;
+  u32 size;
+  s32 *new_var5;
+  u32 mapping = tex->mapping;
+  s32 shape = ((s32) (attr & 0xc000)) >> 14;
+  u32 address = (u32) image;
+  u32 fx;
+  u32 fy;
+  u16 index;
+  s32 *new_var2;
+  u32 new_var;
+  s32 format;
+  {
+    u16 w = data_02144d84[shape][(attr & 0xc0000000) >> 30];
+    u16 h = data_02144d6c[shape][(attr & 0xc0000000) >> 30];
+    uv[4] = w;
+    uv[5] = h;
+  }
+  if (mapping == 0)
+  {
+    s32 fmt = tex->format;
+    new_var = address >> 3;
+    *((volatile u32 *) 0x40004a8) = ((((((((u32) fmt) << 26) | new_var) | 0x40000000) | (tex->width << 20)) | (tex->height << 23)) | (tex->transparent << 29)) & 0xFF;
+    if (fmt == 4)
     {
-        u16 w = data_02144d84[shape][size];
-        u16 h = data_02144d6c[shape][size];
-        uv[4] = w;
-        uv[5] = h;
+      tile >>= 1;
     }
-    if (mapping == 0) {
-        s32 fmt = tex->format;
-        *(volatile u32 *)0x40004a8 = ((u32)fmt << 26) | (address >> 3) | 0x40000000 | (tex->width << 20) | (tex->height << 23) | (tex->transparent << 29);
-        if (fmt == 4) tile >>= 1;
-        {
-            s32 width = tex->width;
-            s32 v = ((s32)tile >> width) << 15;
-            s32 u = (tile & (data_02144db8[width] - 1)) << 15;
-            uv[0] = u;
-            uv[1] = v;
-        }
-    } else {
-        address += tile << (((s32)(mapping & 0x700000) >> 20) + 5);
-        *(volatile u32 *)0x40004a8 = (tex->format << 26) | (address >> 3) | 0x40000000 | (data_02144dd8[(u16)shape][(u16)size] << 20) | (data_02144e08[(u16)shape][(u16)size] << 23) | (tex->transparent << 29);
-        uv[0] = 0;
-        uv[1] = 0;
+    {
+      s32 width = tex->width;
+      s32 v = (((s32) tile) >> width) << 15;
+      s32 u = (tile & (data_02144db8[width] - 1)) << 15;
+      uv[0] = u;
+      uv[1] = v;
     }
-    uv[2] = uv[0] + (uv[4] << 12);
-    uv[3] = uv[1] + (uv[5] << 12);
-    fy = oam->bits.flipY;
-    fx = oam->bits.flipX;
-    if (fx) { s32 tmp = uv[0]; uv[0] = uv[2]; uv[2] = tmp; }
-    if (fy) { s32 tmp = uv[1]; uv[1] = uv[3]; uv[3] = tmp; }
-    if (data_021701d8[0]) ((void (*)(s32 *, s32 *, s32 *, s32 *, u32, u32))data_021701d8[0])(uv, uv + 1, uv + 2, uv + 3, fx, fy);
-    index = oam->bits.palette;
-    format = data_02144db0[oam->bits.format];
-    if (tex->palette) address = index << 9;
-    else if (format == 4) address = 0;
-    else address = index << 5;
-    *(volatile u32 *)0x40004ac = ((u32)palette + address) >> (4 - (format == 2));
+  }
+  else
+  {
+    tile = (s32) (mapping & 0x700000);
+    address += tile << ((tile >> 20) + 5);
+    new_var4 = (tex->format << 26) | (address >> 3);
+    *((volatile u32 *) 0x40004a8) = (((new_var4 | 0x40000000) | (data_02144dd8[(u16) shape][(u16) ((attr & 0xc0000000) >> 30)] << 20)) | (data_02144e08[(u16) shape][(u16) ((attr & 0xc0000000) >> 30)] << 23)) | (tex->transparent << 29);
+    uv[0] = 0;
+    uv[1] = 0;
+  }
+  uv[2] = uv[0, 0] + (uv[4] << 12);
+  fy = oam->bits.flipY;
+  fx = oam->bits.flipX;
+  uv[3] = uv[5] << 12;
+  uv[3] = (*(new_var5 = &uv[1])) + uv[3];
+  if (fx)
+  {
+    s32 tmp;
+    uv[0] = uv[2];
+    uv[2] = uv[0];
+  }
+  if (fy)
+  {
+    s32 tmp = uv[1];
+    if (1)
+    {
+      uv[1] = uv[3];
+      uv[3] = tmp;
+    }
+  }
+  if (data_021701d8[0] != 0)
+  {
+    ((void (*)(s32 *, s32 *, s32 *, s32 *, u32, u32)) data_021701d8[0])(uv, uv + 1, uv + 2, uv + 3, fx, fy);
+  }
+  new_var3 = oam->bits.format;
+  new_var2 = &data_02144db0[new_var3];
+  index = oam->bits.palette;
+  format = *new_var2;
+  if (tex->palette)
+  {
+    address = index << 9;
+  }
+  else
+    if (format == 4)
+  {
+    address = 0;
+  }
+  else
+  {
+    address = index << 5;
+  }
+  *((volatile u32 *) 0x40004ac) = (((u32) palette) + address) >> (4 - (2 == format));
 }
 #pragma opt_propagation on
 #pragma pop
@@ -142,13 +187,13 @@ extern void func_0211a8ac(void *, void *, void *, void *, s32 *);
 extern u16 data_02144d84[][4];
 extern u16 data_02144d6c[][4];
 #pragma push
-#pragma scheduling off
+#pragma opt_peephole off
 void func_0211ab48(s32 x, s32 y, s32 z, u32 *oam, void *pTex, void *pPltt, void *pChar) {
-    s32 uv[6];
     u32 attr;
     u32 mode;
+    s32 uv[6];
 
-    func_0211a8ac(oam, pTex, pPltt, pChar, uv);
+    func_0211a8ac(oam, pTex, pPltt, pChar, &uv[0]);
 
     attr = *oam;
     mode = attr & 0x300;
@@ -159,8 +204,9 @@ void func_0211ab48(s32 x, s32 y, s32 z, u32 *oam, void *pTex, void *pPltt, void 
         u32 shape_size = attr & 0xc000c000;
         u32 size = (shape_size & 0xc0000000) >> 30;
         s32 shape = (s32)(shape_size & 0xc000) >> 14;
-        u16 w = data_02144d84[shape][size];
-        u16 h = data_02144d6c[shape][size];
+        u16 h, w;
+        w = data_02144d84[shape][size];
+        h = data_02144d6c[shape][size];
         s32 zz = data_021701d8[2] ? ((s32)data_021701d8[1] + (z << 12)) : (z << 12);
         *(volatile s32 *)0x04000470 = (x + ((s32)w >> 1)) << 12;
         *(volatile s32 *)0x04000470 = (y + ((s32)h >> 1)) << 12;
