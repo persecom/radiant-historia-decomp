@@ -89,15 +89,15 @@ void func_02036514(u8 *arg0)
         s32 scaleY;
     } Effect;
 
-    Actor *actor = (Actor *)arg0;
-    Context *ctx = (Context *)actor->ctx;
-    Actor *target = ctx->target;
-    State *state = ctx->state;
-                s32 next = 0;
+          Actor *actor = (Actor *)arg0;
+      Context *ctx = (Context *)actor->ctx;
+      Actor *target = ctx->target;
+      State *state = ctx->state;
+      s32 next = 0;
       volatile s32 anim;
       Vec vec;
 
-    switch (state->phase) {
+      switch (state->phase) {
     case 0: {
         Node *node;
 
