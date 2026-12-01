@@ -92,7 +92,7 @@ s32 func_021086d4(void *, u16);
 
 #pragma push
 #pragma opt_dead_assignments off
-#pragma opt_schedule off
+#pragma opt_strength_reduction off
 s32 func_020ecd10(void **arg0, u32 arg1, void **arg2)
 {
   char buf1[50];
@@ -145,9 +145,9 @@ s32 func_020ecd10(void **arg0, u32 arg1, void **arg2)
         r6 = *((u8 **) sub);
         if (r6 != NULL)
         {
-          u8 *end = *((u8 **) (sub + 4));
           do
           {
+            u8 *end = *((u8 **) (sub + 4));
             if (r6 == end)
               break;
             if (arg1 == (*((u16 *) (r6 + 0x10e))))
