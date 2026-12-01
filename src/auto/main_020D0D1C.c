@@ -2,7 +2,6 @@
 #include "common.h"
 
 
-
 #pragma push
 #pragma optimization_level 4
 void func_020d0d1c(void)
