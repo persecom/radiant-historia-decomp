@@ -276,7 +276,7 @@ void func_020d91bc(s32 arg0) {
 }
 
 #pragma push
-#pragma opt_lifetimes off
+#pragma optimization_level 3
 void func_020d93b8(void) {
     u8 *p = data_02160258;
     s16 timer;
@@ -348,14 +348,15 @@ void func_020d93b8(void) {
     }
     case 6: {
         u8 *q;
-        s32 x, z;
+        s32 d;
         func_020d9ea8(0, 0);
         q = data_02160258;
-        x = *(s32 *)q;
-        *(s32 *)q = x - (x - *(s32 *)(q + 12)) / 8;
-        z = *(s32 *)(q + 8);
-        *(s32 *)(q + 8) = z - (z - *(s32 *)(q + 20)) / 8;
-        *(s32 *)(q + 4) -= (*(s32 *)(q + 4) - *(s32 *)(q + 16)) / 4;
+        d = *(s32 *)q - *(s32 *)(q + 12);
+        *(s32 *)q -= d / 8;
+        d = *(s32 *)(q + 8) - *(s32 *)(q + 20);
+        *(s32 *)(q + 8) -= d / 8;
+        d = *(s32 *)(q + 4) - *(s32 *)(q + 16);
+        *(s32 *)(q + 4) -= d / 4;
         break;
     }
     case 7: {
