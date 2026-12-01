@@ -1007,7 +1007,7 @@ s32 func_020fe83c(void)
       *((u16 *) (record + 0x22)) = func_020f685c(*((u8 **) (file + 0)), zero);
       *((u8 *) (record + 0x24)) = func_020f685c(*((u8 **) (file + 0)), zero);
       *((u8 *) (record + 0x25)) = func_020f685c(*((u8 **) (file + 0)), zero);
-      *((u16 *) (record + 0x26)) = (u8) func_020f685c(*new_var2, zero);
+      *((u16 *) (record + 0x26)) = (u8) func_020f685c(*((u8 **) (file + 0)), zero);
       *((u8 *) (record + 0x28)) = func_020f685c(*((u8 **) (file + 0)), zero);
       v = func_020f685c(*new_var2, zero);
       *((u8 *) (record + 0x29)) = v;
