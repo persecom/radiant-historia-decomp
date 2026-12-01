@@ -56,7 +56,6 @@ extern void func_0211c5fc(void);
 s32 func_02001fc0(s32);
 #pragma push
 #pragma optimization_level 4
-#pragma opt_schedule off
 
 void func_0211a26c(s32 x, s32 y)
 {
