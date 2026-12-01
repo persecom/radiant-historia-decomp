@@ -57,7 +57,7 @@ s32 func_02001fc0(s32);
 #pragma optimization_level 4
 
 #pragma push
-#pragma optimization_level 3
+#pragma opt_schedule off
 void func_0211a26c(s32 x, s32 y)
 {
   Mtx23 m;
