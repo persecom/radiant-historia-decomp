@@ -955,7 +955,7 @@ s32 func_020fe83c(void)
       *((u8 **) (file + 0)) = func_0210957c(2);
       if ((*((u8 **) (file + 0))) == NULL)
       {
-        return 0;
+        return zero;
       }
       id = (u16) func_0210ce5c();
       instance = (u16) func_0210ce5c();
