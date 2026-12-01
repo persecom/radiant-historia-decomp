@@ -5,6 +5,7 @@
 
 #pragma push
 #pragma optimization_level 3
+#pragma opt_propagation off
 void func_020d0d1c(void)
 {
     extern u8 *data_02160244, *data_02160110, *data_02160204, *data_02160a6c, *data_02160090, *data_0216011c, *data_02160a74, *data_02160260, *data_021601e8, *data_02160250;
@@ -66,7 +67,7 @@ extern void func_0202218c();extern void func_0202b754();extern void func_0202b92
         break;
     }
     case 3: {
-        u8 *ui=data_02160110; s32 ready=one;
+        u8 *ui=data_02160110; s32 ready=1;
         (*(u32 *)((u8 *)(data_02160a6c)+(0x100)))=one;
         if ((*(u8 **)((u8 *)(mgr)+(0x104)))!=0) {func_020cf5bc((*(u8 **)((u8 *)(mgr)+(0x104))));(*(u8 **)((u8 *)(mgr)+(0x104)))=0;}
         if (!((*(u16 *)((u8 *)(ui)+(0x70)))&1)) {
@@ -79,7 +80,7 @@ extern void func_0202218c();extern void func_0202b754();extern void func_0202b92
         }
         if (!((*(u16 *)((u8 *)(ui)+(0x72)))&0x200)) break;
         if (!((*(u16 *)((u8 *)(ui)+(0x70)))&2)) (*(u16 *)((u8 *)(ui)+(0x70)))|=2;
-        else {(*(u16 *)((u8 *)(ui)+(0x74)))=3;(*(s16 *)((u8 *)(ui)+(0xbc)))=-((*(s16 *)((u8 *)(ui)+(0xbe)))-1)*104;}
+        else {(*(u16 *)((u8 *)(ui)+(0x74)))=3;(*(s16 *)((u8 *)(ui)+(0xbc)))=-((( *(s16 *)((u8 *)(ui)+(0xbe)))-1)*104);}
         if (!ready) break;
         (*(u16 *)((u8 *)(ui)+(0xba)))|=1;
         if ((*(u32 *)((u8 *)(data_02160244)+(0x7c)))&0x20) {func_020d0a40(18);goto tail;};
