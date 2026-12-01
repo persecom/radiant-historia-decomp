@@ -93,7 +93,7 @@ void func_02123934(const u8 *arg0)
 #pragma pop
 
 #pragma push
-#pragma peephole off
+#pragma peephole on
 void func_02123a6c(u8 *arg0)
 {
   s32 sendTrans = 0;
@@ -152,7 +152,7 @@ void func_02123a6c(u8 *arg0)
 #pragma opt_lifetimes off
 void func_02123b90(u32 *out, s32 *in, u8 *p, u32 flags)
 {
-  u32 dst = p[1];
+  u32 d2 = p[1];
   u32 src = p[2];
   u32 *bits;
   if (flags & 4)
@@ -161,13 +161,13 @@ void func_02123b90(u32 *out, s32 *in, u8 *p, u32 flags)
     if ((*((u32 *) ((data_02170460 + ((src >> 5) * 4)) + 0xc4))) & (1u << (src & 31)))
     {
       bits = (u32 *) (data_02170460 + 0xc4);
-      bits[dst >> 5] |= 1u << (dst & 31);
+      bits[d2 >> 5] |= 1u << (d2 & 31);
       out[0] |= 0x18;
       return;
     }
     {
       u32 offset = src * 24;
-      func_02008e38(((u8 *) data_02171264) + offset, ((u8 *) data_02171264) + (dst * 24), 24);
+      func_02008e38(((u8 *) data_02171264) + offset, ((u8 *) data_02171264) + (d2 * 24), 24);
       func_02008e38(((u8 *) data_02171264) + offset, out + 4, 24);
     }
   }
@@ -181,23 +181,26 @@ void func_02123b90(u32 *out, s32 *in, u8 *p, u32 flags)
     out[3] = z;
     if ((*((u32 *) ((data_02170460 + ((src >> 5) * 4)) + 0xc4))) & (1u << (src & 31)))
     {
-      func_02008e38(in, ((u8 *) data_02171264) + (dst * 24), 24);
+      func_02008e38(in, ((u8 *) data_02171264) + (d2 * 24), 24);
       bits = (u32 *) (data_02170460 + 0xc4);
-      bits[dst >> 5] &= ~(1u << (dst & 31));
+      bits[d2 >> 5] &= ~(1u << (d2 & 31));
       out[0] |= 0x18;
       return;
     }
     bits = (u32 *) (data_02170460 + 0xc4);
-    bits[dst >> 5] &= ~(1u << (dst & 31));
-    *((volatile s32 *) (((u8 *) data_02171264) + (dst * 24))) = (((s64) x) * (*((volatile s32 *) (((u8 *) data_02171264) + (src * 24))))) >> 12;
-    *((volatile s32 *) (((u8 *) data_02171268) + (dst * 24))) = (((s64) y) * (*((volatile s32 *) (((u8 *) data_02171268) + (src * 24))))) >> 12;
-    *((volatile s32 *) (((u8 *) data_0217126c) + (dst * 24))) = (((s64) z) * (*((volatile s32 *) (((u8 *) data_0217126c) + (src * 24))))) >> 12;
-    *((volatile s32 *) (((u8 *) data_02171270) - (-(dst * 24)))) = (((s64) in[3]) * (*((volatile s32 *) (((u8 *) data_02171270) + (src * 24))))) >> 12;
+    bits[d2 >> 5] &= ~(1u << (d2 & 31));
     {
-      s32 b = in[4];
-      s32 c = in[5];
-      *((volatile s32 *) (((u8 *) data_02171274) + (dst * 24))) = (((s64) b) * (*((volatile s32 *) (((u8 *) data_02171274) + (src * 24))))) >> 12;
-      *((volatile s32 *) (((u8 *) data_02171278) + (dst * 24))) = (((s64) c) * (*((volatile s32 *) (((u8 *) data_02171278) + (src * 24))))) >> 12;
+      volatile s32 *q = (volatile s32 *)(((u8 *) data_02171264) + (d2 * 24));
+      *q = (((s64) x) * (*((volatile s32 *) (((u8 *) data_02171264) + (src * 24))))) >> 12;
+      *((volatile s32 *) (((u8 *) data_02171268) + (d2 * 24))) = (((s64) y) * (*((volatile s32 *) (((u8 *) data_02171268) + (src * 24))))) >> 12;
+      *((volatile s32 *) (((u8 *) data_0217126c) + (d2 * 24))) = (((s64) z) * (*((volatile s32 *) (((u8 *) data_0217126c) + (src * 24))))) >> 12;
+      *((volatile s32 *) (((u8 *) data_02171270) - (-(d2 * 24)))) = (((s64) in[3]) * (*((volatile s32 *) (((u8 *) data_02171270) + (src * 24))))) >> 12;
+      {
+        s32 b = in[4];
+        s32 c = in[5];
+        *((volatile s32 *) (((u8 *) data_02171274) + (d2 * 24))) = (((s64) b) * (*((volatile s32 *) (((u8 *) data_02171274) + (src * 24))))) >> 12;
+        *((volatile s32 *) (((u8 *) data_02171278) + (d2 * 24))) = (((s64) c) * (*((volatile s32 *) (((u8 *) data_02171278) + (src * 24))))) >> 12;
+      }
     }
     func_02008e38(((u8 *) data_02171264) + (src * 24), out + 4, 24);
   }
@@ -290,7 +293,8 @@ out[13]=(s32)(((s64)ys*x+(s64)cy*y)>>8)+(h2<<15);
 out[4]=(-ss*func_02001ff4())>>12;
 }
 
-#pragma opt_peephole off
+#pragma push
+#pragma opt_lifetimes off
 void func_02124058(s32 *arg0, u8 *arg1)
 {
   s32 w = (*((u16 *) (arg1 + 0x2c))) << 12;
@@ -317,22 +321,25 @@ void func_02124058(s32 *arg0, u8 *arg1)
   }
   arg0[4] = ((-(*((s16 *) (arg1 + 0x20)))) * func_02001ff4()) >> 12;
 }
+#pragma pop
 extern void func_02002058(s32, s32);
 extern s32 func_02001ff4(void);
 #pragma push
-#pragma opt_schedule off
+#pragma optimization_level 2
 void func_02124130(s32 *__restrict arg0, u8 *__restrict arg1) {
     s32 a = *(s32 *)(arg1 + 0x18);
     s32 b = *(s32 *)(arg1 + 0x1c);
     s32 y = *(s32 *)(arg1 + 0x28);
     s32 x = *(s32 *)(arg1 + 0x24);
-    u16 h = *(u16 *)(arg1 + 0x2e);
-    u16 w = *(u16 *)(arg1 + 0x2c);
+    s32 h = *(u16 *)(arg1 + 0x2e);
+    s32 w = *(u16 *)(arg1 + 0x2c);
     arg0[0] = a;
     arg0[5] = b;
     arg0[1] = 0;
-    arg0[12] = (s32)(((s64)a * (((-w) << 11) - (w * x))) >> 8) + (w << 15);
-    arg0[13] = (s32)(((s64)b * ((h * y) + ((-h) << 11))) >> 8) + (h << 15);
+    w = (s32)(((s64)a * (((-w) << 11) - (w * x))) >> 8) + (w << 15);
+    h = (s32)(((s64)b * ((h * y) + ((-h) << 11))) >> 8) + (h << 15);
+    arg0[12] = w;
+    arg0[13] = h;
     arg0[4] = 0;
 }
 #pragma pop
