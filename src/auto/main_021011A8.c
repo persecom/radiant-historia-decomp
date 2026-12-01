@@ -584,10 +584,10 @@ s32 func_021011a8(void)
         }
         return one;
     }
-    if (func_0210cc54(data_02155674)) {
-                                                                              u8 idx;
+          if (func_0210cc54(data_02155674)) {
+                    u8 idx;
             s32 anim, v;
-            u16 id, instance;
+            u16 instance, id;
             u8 *record, *file, *secondary, *node, *obj;
             file = func_0210c594(0x60, data_02155c3c);
             (*(u8 **)(file + 0)) = func_0210957c(two);
