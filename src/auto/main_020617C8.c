@@ -43,7 +43,7 @@ extern s32 func_0205bcb0(void *, u16);
 extern u8 *func_0205bad4(void *);
 extern u8 *func_020d56d8(void *, void *, void *, s32);
 extern void func_0210d27c(s32);
-extern void func_0202f41c(void *,void *,void *,s32,void *,s32,s32);
+extern void func_0202f41c(void *,void *,void *,s32,void *,u8,u8);
 extern void func_0205baf8(void *);
 extern s32 func_020d9df4(void);
 extern void func_020d9e48(void *,void *);
@@ -53,7 +53,6 @@ extern void func_020d9ea8(s32,s32);
 extern void func_020d5fd0(void *);
 extern void func_020d4eb8(void *);
 #pragma push
-#pragma opt_loop_invariants off
 #pragma opt_schedule off
 void func_020617c8(u8 *obj) {
  u8 *data;
@@ -86,6 +85,7 @@ void func_020617c8(u8 *obj) {
    data=*(u8 **)node;
    child=func_020d56d8(obj,data,0,1);
    if(child) {
+
     *(u16 *)(child+0x90)=i+0x276+(*(u16 *)(obj+0x90)-0x65)*10;
     *(u32 *)child=*(u32 *)data;
     *(u32 *)(child+4)=*(u32 *)(data+4);
