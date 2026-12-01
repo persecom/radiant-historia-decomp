@@ -26,7 +26,7 @@ extern void func_020eb0f8(void);
 extern s32 func_0209cb14(s32, s32);
 extern s32 func_02064b3c(s32, s32, s32, s32);
 #pragma push
-#pragma optimization_level 3
+#pragma optimization_level 4
 void func_020996e0(void) {
     typedef struct {
         s16 x;
@@ -45,9 +45,9 @@ void func_020996e0(void) {
     register s32 y2;
     register s32 row;
 
-    work = data_02160120;
-    alpha = 20;
-    sixteen = 16;
+          work = data_02160120;
+      sixteen = 16;
+      alpha = 20;
 
     switch (*(u16 *)(work + 0x60)) {
     case 0:
@@ -430,9 +430,9 @@ void func_020996e0(void) {
                     *(s32 *)(p + 0x14) = y;
                     p = (u8 *)func_0209c14c((u16)d);
                     y2 = alpha + 0x29;
-                    e = row + 0x7e;
                     *(u16 *)(p + 2) &= sixteen;
                     *(s32 *)(p + 0x14) = y2;
+                    e = row + 0x7e;
                     p = (u8 *)func_0209c14c((u16)e);
                     f = row + 0x85;
                     *(u16 *)(p + 2) &= sixteen;
