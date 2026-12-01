@@ -2,7 +2,7 @@
 #include "common.h"
 
 #pragma push
-#pragma optimization_level 3
+#pragma optimization_level 4
 s32 func_020fe83c(void)
 {
   u8 **new_var2;
@@ -999,8 +999,8 @@ s32 func_020fe83c(void)
       record = func_0210c594(0x3c, data_02155c3c);
       *((u8 *) (record + 0x18)) = func_020f685c(*((u8 **) (file + 0)), zero);
       *((u8 *) (record + 0x19)) = func_020f685c(*((u8 **) (file + 0)), zero);
-      *((u8 *) (record + 0x1a)) = func_020f685c(*(new_var2 = (u8 **) (file + 0)), zero);
-      *((u8 *) (record + 0x1b)) = func_020f685c(*new_var2, zero);
+        *((u8 *) (record + 0x1a)) = func_020f685c(*((u8 **) (file + 0)), zero);
+  *((u8 *) (record + 0x1b)) = func_020f685c(*((u8 **) (file + 0)), zero);
       *((u16 *) (record + 0x1c)) = func_020f685c(*((u8 **) (file + 0)), zero);
       *((u16 *) (record + 0x1e)) = func_020f685c(*((u8 **) (file + 0)), zero);
       *((u16 *) (record + 0x20)) = func_020f685c(*((u8 **) (file + 0)), zero);
