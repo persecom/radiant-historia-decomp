@@ -7,10 +7,6 @@ extern void func_0201e014(f64);
 extern s32 data_02160034;
 #pragma push
 #pragma opt_propagation off
-#pragma optimization_level 4
-#pragma scheduling off
-#pragma opt_strength_reduction off
-#pragma opt_loop_invariants off
 f64 func_02016fc4(s32 arg0, void *arg1, void *arg2, s32 *arg3, s32 *arg4) {
     typedef s32 (*Reader)(void *, s32, s32);
     typedef struct {
