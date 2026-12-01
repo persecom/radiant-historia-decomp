@@ -103,7 +103,6 @@ void func_02044820(u32 arg0) {
 
 #pragma push
 #pragma optimization_level 4
-#pragma opt_schedule off
 void func_0204487c(u8 *obj) {
  u8 *p=data_021600a8[1];
  u8 *actor=*(u8 **)(p+0x68);
@@ -121,8 +120,7 @@ void func_0204487c(u8 *obj) {
  s32 n=0;
  if((*(u8 **)(obj+0xb0))[13]) {
  u32 v=random_4487c((*(u8 **)(obj+0xb0))[13]*2);
- s32 r=(u16)v;
- n=r-(*(u8 **)(obj+0xb0))[13];
+ n=(s32)(u16)v-(*(u8 **)(obj+0xb0))[13];
  }
  *(u16 *)(data_02160204+0x6a)=*(u16 *)(*(u8 **)(obj+0xb0)+8)+abs_4487c(n);
  }
