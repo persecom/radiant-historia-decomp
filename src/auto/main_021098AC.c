@@ -7,6 +7,19 @@ static inline void SetScale_021098ac(s32 x, s32 y) {
  *(volatile s32 *)0x400046c=x; *(volatile s32 *)0x400046c=y;
 }
 
+typedef struct {
+    s16 flags;
+    s16 x;
+    s16 y;
+    s16 width;
+    s16 height;
+    s16 tx;
+    s16 ty;
+    s16 tz;
+    s16 sx;
+    s16 sy;
+} Sprite_021098ac;
+
 extern u8 data_02162610[64];
 
 extern s32 func_0210a38c();
@@ -28,32 +41,40 @@ extern void *data_02155c3c;
 extern u32 data_02162564[];
 extern u32 func_0210a498(u32 *);
 #pragma push
-#pragma opt_dead_code off
+#pragma opt_peephole off
+#pragma opt_schedule off
 void func_021098ac(s16 *arg0) {
-    s32 tx = arg0[5], ty = arg0[6], tz = arg0[7];
-    s32 y = arg0[2] << 12;
-    s32 x = arg0[1] << 12;
-    s32 width = arg0[3] << 12;
-    s32 height = arg0[4] << 12;
+    s32 x = *(volatile s16 *)(arg0 + 1);
+    s32 y = *(volatile s16 *)(arg0 + 2);
+    s32 width = *(volatile s16 *)(arg0 + 3);
+    s16 tx = *(volatile s16 *)(arg0 + 5);
+    s16 ty = *(volatile s16 *)(arg0 + 6);
+    s32 w = width << 12;
+    s32 xx = x << 12;
+    s16 tz = *(volatile s16 *)(arg0 + 7);
+    s32 height = *(volatile s16 *)(arg0 + 4);
+    s32 yy = y << 12;
+    s32 h = height << 12;
     s32 flags;
     s32 right, bottom;
     u16 x0, y0, x1, y1;
-    if (width < 0) { right = x - 1; width = -width; x = width + right; } else right = width + x;
-    if (height < 0) { bottom = y - 1; height = -height; y = height + bottom; } else bottom = height + y;
+    if (w < 0) { right = xx - 1; w = -w; xx = w + right; } else right = w + xx;
+    if (h < 0) { bottom = yy - 1; h = -h; yy = h + bottom; } else bottom = h + yy;
     *(volatile u32 *)0x4000444 = 0;
-    flags = arg0[0];
+    flags = *(volatile s16 *)arg0;
     *(volatile s32 *)0x4000470 = tx << 12;
     *(volatile s32 *)0x4000470 = ty << 12;
     *(volatile s32 *)0x4000470 = tz << 12;
     if (!(flags & 1)) {
-        *(volatile s32 *)0x400046c = width;
-        *(volatile s32 *)0x400046c = height;
+        *(volatile s32 *)0x400046c = w;
+        *(volatile s32 *)0x400046c = h;
     } else {
-        s32 sx = arg0[8], sy = arg0[9];
+        s16 sx = *(volatile s16 *)(arg0 + 8);
+        s16 sy = *(volatile s16 *)(arg0 + 9);
         *(volatile s32 *)0x400046c = sx << 12;
         *(volatile s32 *)0x400046c = sy << 12;
     }
-    x0 = (s16)(x >> 8); y0 = (s16)(y >> 8);
+    x0 = (s16)(xx >> 8); y0 = (s16)(yy >> 8);
     x1 = (s16)(right >> 8); y1 = (s16)(bottom >> 8);
     *(volatile u32 *)0x400046c = 0x1000;
     *(volatile u32 *)0x4000500 = 1;
