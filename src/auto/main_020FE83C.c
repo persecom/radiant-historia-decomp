@@ -1831,9 +1831,9 @@ s32 func_020fe83c(void)
     {
       *((s16 *) (data_02160204 + 0x74)) = func_020f5948() >> 12;
       *((s16 *) (data_02160204 + 0x76)) = func_020f5948() >> 12;
+          }
+      return one;
     }
-    return 1;
-  }
   if (func_0210cc54(data_021555c0))
   {
     u8 *obj;
