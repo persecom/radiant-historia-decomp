@@ -668,9 +668,9 @@ s32 func_020fe83c(void)
 
       }
       func_02047490(obj);
-      return 1;
+      return one;
     }
-    return 0;
+    return zero;
   }
   if (func_0210cc54(data_021554e4))
   {
