@@ -48,8 +48,8 @@ void func_020a033c(s32 id)
     s16 entry_extra;
     s16 item_base;
     s16 special_slots[32];
-    s16 item_req[5];
     s16 item_args[5];
+    s16 item_req[5];
     u32 unlocked[10];
     s16 links[3];
     s32 id_bit;
