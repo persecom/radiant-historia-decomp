@@ -48,12 +48,17 @@ extern void func_02064b84(s32, s32, s32, s32);
 extern void func_0208a5e0(void);
 extern u32 func_020a1734(u32);
 extern void func_0208c680(s32, s32, s32, s32, u16);
+#pragma push
+#pragma optimization_level 4
+#pragma opt_strength_reduction off
+#pragma dont_inline on
 void func_0208a678(void) {
     u8 *p = data_021600b0;
-    s32 flag, x6, x7, moved;
+    s32 flag = 1;
+    s32 x6 = 2;
+    s32 x7 = 1;
+    s32 moved;
     s16 ix, iy;
-    s32 two = 2;
-    s32 one = 1;
     switch (*(u16 *)(p + 0xde)) {
     case 0: {
         u8 *node = *(u8 **)(data_0216010c + 0x5f0);
@@ -71,13 +76,13 @@ void func_0208a678(void) {
             node = next;
         }
         func_020a3b84();
-        *(u16 *)(p + 0xde) = one;
+        *(u16 *)(p + 0xde) = 1;
         break;
     }
     case 1: {
         func_02108ffc();
         func_020a31c8(0xc);
-        func_021167ac(p + 0x1d4, two + two);
+        func_021167ac(p + 0x1d4, 4);
         func_02108ffc();
         func_020a033c(p + 0x1d4);
         *(s16 *)(p + 0x1e2) = -10;
@@ -97,7 +102,7 @@ void func_0208a678(void) {
         *(s16 *)(p + 0x1c8) = (*(s16 *)(p + 0x1ce) - (*(s16 *)(p + 0x1e2) + 28)) / 28;
         p[0x1fa] = 3;
         if (*(s16 *)(p + 0x1f8) == 0x58) { p[0x1fa] = 4; }
-        *(u16 *)(p + 0xde) = two;
+        *(u16 *)(p + 0xde) = 2;
     }
     case 2:
         *(u16 *)(p + 0xde) = 5;
@@ -105,14 +110,14 @@ void func_0208a678(void) {
     case 3:
     case 4:
         break;
-          case 5: {
-          u16 *tp = data_02162908;
-          x6 = 0;
-          x7 = x6;
-          moved = x6;
-          ix = x6;
-          iy = x6;
-          flag = one;
+    case 5: {
+        u16 *tp = data_02162908;
+        x6 = 0;
+        flag = 1;
+        x7 = 0;
+        moved = 0;
+        ix = 0;
+        iy = 0;
         if (tp[2] != 0) {
             p[0x212] = (s8)p[0x212] & ~2;
             if (((s8)p[0x212] & 1) != 0) {
@@ -231,4 +236,4 @@ void func_0208a678(void) {
         break;
     }
 }
-#pragma scheduling reset
+#pragma pop
