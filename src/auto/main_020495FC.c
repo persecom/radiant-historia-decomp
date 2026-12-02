@@ -14,9 +14,9 @@ extern void func_02050b0c(u8*,s32);extern BOOL func_020508fc(s32*,s32*,s32*,s32*
 extern BOOL func_02050e2c(s32*,s32*,s32*);extern s32 _s32_div_f(s32,s32);
 extern s32 func_02002404(s32,s32);
 {register o*f=NULL;register u32 l;register s32 F=8;register u32 i;register s32 x;
-    u32 A[20]={0};s32 N,S,O,T,z;u32 K;s32 C,G,w,n;u8 Y,ao;u32 H;BOOL d,q;s32 m[2],c[2],k[2],h[2],B[2];
-    s32 J[2],Z[2],ae[2];s32 aj,ad;o*I=NULL;BOOL r=FALSE;u8*aC;u32 j,aH,au,ap;s32 M;s32 R,P,U,Q,V;register s32 W;f32 E;
-  l=0;aC=data_021600bc;if(!data_02160aec){return;}if(aB==2){return;}if((((ac*)aI)->D&0x1000000)!=0){
+    u32 A[20]={0};s32 m[2],c[2],k[2],h[2],B[2],J[2],Z[2],ae[2];s32 N,S,O,T,z;volatile s32 pad[10];
+    u32 K;s32 C,G,w,n;u8 Y,ao;u32 H;BOOL d,q;s32 aj,ad;o*I=NULL;BOOL r=FALSE;u8*aC;u32 j,aH,au,ap;s32 M;s32 R,P,U,Q,V;register s32 W;f32 E;
+  l=0;pad[0]=0;aC=data_021600bc;if(!data_02160aec){return;}if(aB==2){return;}if((((ac*)aI)->D&0x1000000)!=0){
 ((ac*)aI)->x+=((ac*)aI)->al;((ac*)aI)->z+=((ac*)aI)->am;return;}N=((ac*)aI)->s/0x10000-1;S=N+2;O=((ac*)aI)->v/0x10000-1;
 T=O+2;if(N<*(s32*)(data_02160aec+0x58BC8)){N=*(s32*)(data_02160aec+0x58BC8);}if(S>=*(s32*)(data_02160aec+0x58BCC)){
 S=*(s32*)(data_02160aec+0x58BCC);}if(O<*(s32*)(data_02160aec+0x58BD0)){O=*(s32*)(data_02160aec+0x58BD0);
