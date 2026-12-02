@@ -63,7 +63,8 @@ extern void func_020f4210(void);
 extern void func_020e9dc0(void);
 extern void func_0211a4c0(void *, u32, u32);
 extern u8 *data_02160a6c;
-extern u8 data_021612c8[], data_02170248[], data_02170204[], data_02162834[];
+extern u8 data_021612c8[], data_02162834[];
+extern s32 data_02170248[], data_02170204[];
 extern void func_02002028(s32);
 extern long long func_02001fd0(void);
 extern void func_021205ec(s32,void *,s32);
@@ -103,7 +104,7 @@ sy=192-sy;
 #pragma opt_peephole off
 void func_020f37d0(u8 *arg) {
 u8 *link,*anim;
-register u8 *entity asm("r7") = 0;
+u8 *entity=0;
 Trip pos;
 s32 update,draw;
 if(!data_02160a6c) return;
@@ -157,8 +158,7 @@ s32 x,y,z;
 s32 poly=3;
 u32 flag=0;
 u32 command;
-if(((SpriteFlipFlags *)(anim+0x70))->flipX) sx*=poly-4;
-else if(((SpriteFlipFlags *)(anim+0x70))->flipY) sy*=poly-4;
+SpriteApplyFlip(&sx,&sy,poly,anim+0x70);
 if(*(u32 *)(entity+0x80)&0x1000) flag=0x8000;
 command=flag|(poly<<6)|(*(s16 *)(entity+0x9a)<<16);
 func_021205ec(0x29,&command,1);
