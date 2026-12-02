@@ -2,7 +2,7 @@
 #include "common.h"
 
 #pragma optimization_level 0
-void func_020495fc(register u8*aI,u8 aB){
+void func_020495fc(register u8*aI,u8 aB){ /* claim */
 typedef struct {u8 pad[0xBC8];u8 type,sub;} tile;typedef struct o{u32 D;s32 aa;s32 x,y,z;s32 a[2];s32 b[2];struct o*prev;
 struct o*next;}o;typedef struct ac{s32 x,y,z;u8 pad0C[0x24];s32 al,deltaY,am;
 u8 pad3C[0x52];u16 at;u16 id;u16 ag;u8 pad94[0x10];u8 az;u8 padA5[7];u32 D;
