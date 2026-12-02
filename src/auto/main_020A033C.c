@@ -300,7 +300,6 @@ finish_file:
             }
         }
     }
-    i = top_pad[0];
     i = 0;
     func_02108ffc();
     *(s16 *)(g + 0x1f8) = 0;
