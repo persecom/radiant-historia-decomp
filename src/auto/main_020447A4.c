@@ -103,31 +103,38 @@ void func_02044820(u32 arg0) {
 
 #pragma push
 #pragma optimization_level 4
+#pragma opt_strength_reduction off
 void func_0204487c(u8 *obj) {
  u8 *p=data_021600a8[1];
  u8 *actor=*(u8 **)(p+0x68);
- s32 nOne=1,zero=0;
- *(s32 *)(p+0x10)=nOne;
+ s32 one=1,zero=0;
+ *(s32 *)(p+0x10)=one;
  *(u16 *)(*(u8 **)(actor+0xb0)+4)=zero;
  if(*(u16 *)(*(u8 **)(obj+0xb0)+10)==0) {
  if(*(s8 *)(data_02160204+0xe0)==0) {
  func_02108c24(zero,zero);
- data_02160204[0x124]=nOne;
+ data_02160204[0x124]=one;
  func_02077688();func_02044cfc();
  } else if(*(s8 *)(data_02160204+0xe0)==1) {
  *(u16 *)(data_02160204+0x6a)=*(u16 *)(*(u8 **)(obj+0xb0)+8);
  if((*(u8 **)(obj+0xb0))[13]!=0) {
  s32 n=0;
  if((*(u8 **)(obj+0xb0))[13]) {
- u32 v=random_4487c((*(u8 **)(obj+0xb0))[13]*2);
- n=(s32)(u16)v-(*(u8 **)(obj+0xb0))[13];
+ u8 *bh;
+ u32 v;
+ u16 rv;
+ bh=*(u8 **)(obj+0xb0);
+ v=random_4487c(bh[13]*2);
+ rv=(u16)v;
+ bh=*(u8 **)(obj+0xb0);
+ n=(s32)rv-bh[13];
  }
  *(u16 *)(data_02160204+0x6a)=*(u16 *)(*(u8 **)(obj+0xb0)+8)+abs_4487c(n);
  }
  *(u16 *)(data_021600a8[1]+0x88)=*(u16 *)(obj+0x90);
  }
  } else {
- data_02160204[0xe0]=nOne;data_02160204[0x89]=nOne;
+ data_02160204[0xe0]=one;data_02160204[0x89]=one;
  *(u16 *)(data_02160204+0xd4)=*(u16 *)(*(u8 **)(obj+0xb0)+10);
  *(u16 *)(data_02160204+0x8a)=*(u16 *)(*(u8 **)(obj+0xb0)+8);
  *(u16 *)(data_021600a8[1]+0x88)=*(u16 *)(obj+0x90);
