@@ -88,3 +88,4 @@ s32 tw=2;
 s32 count=0;
   if(mode==1||mode==2) return;
   s32 e=0xe;
+/*test <0 >1*/
