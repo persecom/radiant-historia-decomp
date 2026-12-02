@@ -93,7 +93,7 @@ extern void func_0210d27c();
       u8 *p=data_02160a74;
       s32 mode=(*(u8 *)((u8 *)(data_02160260)+(0x95)));
       u8 *ui=data_02160110;
-      s32 tw=2 ;
+      s32 tw=2;
       s32 one=1;
       s32 count=zero;
       s32 e=0xe;
