@@ -3,8 +3,7 @@
 
 
 #if 0
-#define DECOMP_020D0D1C_WRAPPER
-#include "func_020d0d1c_body.inc"
+/* retired: body in main */
 #else
 #pragma push
 #pragma optimization_level 4
