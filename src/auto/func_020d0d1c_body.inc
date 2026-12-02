@@ -1,18 +1,5 @@
 /* retired; body restored into main_020D0D1C.c */
 /*CUT1*/
-        if ((*(u8 *)((u8 *)(data_02160204)+(0x8d)))==0) {
-            (*(u8 *)((u8 *)(data_02160110)+(0xc4)))=(*(u8 *)((u8 *)((*(u8 **)((u8 *)((*(u8 **)((u8 *)((u8 *)func_0203222c())+(0))))+(0x118))))+(0)));
-            if ((*(s8 *)((u8 *)(data_02160110)+(0xc4)))==1) func_0202b928();
-            if ((*(s8 *)((u8 *)(data_02160110)+(0xc4)))==1) {
-                if ((*(u16 *)((u8 *)(data_02160244)+(0xf4)))==(one+one+one) && (*(u8 *)((u8 *)(data_0216011c)+(0x45)))==0) {func_020d0a40(22);(*(u16 *)((u8 *)(data_0216011c)+(0x28)))|=8;break;}
-                {func_020d0a40(7);goto tail;};
-            }
-            if ((*(s8 *)((u8 *)(data_02160110)+(0xc4)))==0) {func_020d0a40(16);goto tail;};
-        } else if ((*(u8 *)((u8 *)(data_02160204)+(0x8d)))!=0) {func_020d0a40(17);goto tail;};
-        break;
-    case 4: {
-        u8 *ui=data_02160110; u8 *p,*q,*next; u16 found;
-        func_02108ffc();
         if ((*(u16 *)((u8 *)(ui)+(0xda)))==0) {
             s32 count=zero;
             for (p=(*(u8 **)((u8 *)(ui)+(0x9c)));p;p=next) {
