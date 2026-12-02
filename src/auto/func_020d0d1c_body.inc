@@ -299,7 +299,7 @@
             {u32 base=(*(u32 *)((u8 *)(data_02160a6c)+(0x124)));s16 scale=(*(s16 *)((u8 *)(q)+(0xa)));u16 w=(*(u16 *)((u8 *)(q)+(8)));u32 product=scale*base;s32 product2=w*1000;bonus=(u16)(product2/1000-1000);(*(s16 *)((u8 *)(data_02160204)+(0x144)))=product/1000-base;}
         }
         for(p=(*(u8 **)((u8 *)(data_02160250)+(0)));p;p=(*(u8 **)((u8 *)(p)+(0x10)))) {
-            u16 i;for(i=0;i<3;++i) {u16 random,weight;
+            u16 i;for(i=0;i<(one+one+one);++i) {u16 random,weight;
                 data_0216263c[0]=data_0216263c[1]*data_0216263c[0]+data_0216263c[2];
                 random=(u16)(((data_0216263c[0]>>16)*1000)>>16);if(random==0)random=1;else if(random>=1000)random=999;
                 weight=(u16)((*(u16 *)((u16 *)p + i + 3))*10);
