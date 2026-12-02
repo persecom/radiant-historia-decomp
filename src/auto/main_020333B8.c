@@ -263,7 +263,7 @@ register s32 y = 0x74000; register s32 z = 0x21c000; u8 *node;
 vec.x = x; vec.y = y; vec.z = z; func_020c1370(next, &vec, 0x7e8, 1, next);
 z -= 0x1000; vec.z = z; vec.x = x; vec.y = y;
 e = func_020c1370(1, &vec, 0x7e8, two, 0x840); *(s32 *)(e + 0x20) = 0x800; *(s32 *)(e + 0x24) = 0x800;
-func_020d9d10(next, 0x14, 0xa); func_0205db90(p, (u8 *)next, (u16)(two + two), two); func_0210d27c(0x90);
+func_020d9d10(next, 0x14, 0xa); func_0205db90(p, (u8 *)next, 4, two); func_0210d27c(0x90);
 node = *(u8 **)((u8 *)data_02160a6c + 0xb8);
 while (node != NULL) {
 if (!(*(u32 *)(*(u8 **)(node + 0x118) + 0x78) & 0x20)) func_020dd810(node, 9, zero);
