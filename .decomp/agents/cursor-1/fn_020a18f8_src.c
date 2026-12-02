@@ -118,3 +118,123 @@ void func_020a18f8(void)
                 u8 *q = p + 0x100;
                 s32 dx = touch[0] - (*((s16 *) (q + 0xe0)));
                 s32 dy = touch[1] - ((*((s16 *) (q + 0xe2))) + 28);
+                s16 cx = dx / 40;
+                s16 cy = dy / 28;
+                if (((s16) ((cx * 5) + cy)) == (*((s16 *) (p + 0x1e8))))
+                {
+                  fp[0x212] |= 2;
+                  flag = zero;
+                }
+              }
+          }
+          if ((fp[0x206] & 1) != 0)
+          {
+            if (func_02064b84(0xa3, 0xae, 0x50, 0x14) != 0)
+            {
+              fp[0x206] |= 4;
+            }
+            else
+              if (!(p[0x1f3] & 2))
+            {
+              u8 *q = p + 0x100;
+              u16 *touch = data_02162908;
+              s32 dx = touch[0] - (*((s16 *) (q + 0xe0)));
+              s32 dy = touch[1] - ((*((s16 *) (q + 0xe2))) + 28);
+              s16 cy = dy / 28;
+              s16 cx = dx / 40;
+              s16 idx = (cx * 5) + cy;
+              if (idx == (*((s16 *) (p + 0x1e8))))
+              {
+                fp[0x206] |= 4;
+                flag = zero;
+              }
+            }
+          }
+          fp[0x22a] &= ~2;
+          if (((*((s32 *) (p + 0x224))) == 1) && (func_020a2754(0xa, 0x50, 0xe, 0xe) == 1))
+          {
+            fp[0x22a] |= 2;
+            flag = zero;
+          }
+          fp[0x236] &= ~2;
+          if (((*((s32 *) (p + 0x230))) == 1) && (func_020a2754(0xe9, 0x50, 0xe, 0xe) == 1))
+          {
+            fp[0x236] |= 2;
+            flag = zero;
+          }
+        }
+        else
+        {
+          p[0x1f3] &= ~2;
+          if ((fp[0x212] & 2) != 0)
+          {
+            fp[0x212] &= ~2;
+            x7 = flag;
+            flag = zero;
+          }
+          if ((fp[0x22a] & 2) != 0)
+          {
+            *((s16 *) (p + 0x1e0)) += 0xc8;
+            if ((*((s16 *) (p + 0x1e0))) > 0)
+            {
+              *((s16 *) (p + 0x1e0)) = zero;
+            }
+            flag = zero;
+            fp[0x22a] &= ~2;
+            func_0210d27c(2);
+          }
+          if ((fp[0x236] & 2) != 0)
+          {
+            *((s16 *) (p + 0x1e0)) -= 0xc8;
+            if ((((s16) ((-(*((s16 *) (p + 0x1e0)))) / 40)) + 6) >= ((s16) (*((s16 *) (p + 0x1f8))))
+            {
+              *((s16 *) (p + 0x1e0)) = ((s16) ((*((s16 *) (p + 0x1f8))) - ((s8) p[0x1fa]))) * (-40);
+            }
+            flag = 0;
+            fp[0x236] &= ~2;
+            func_0210d27c(2);
+          }
+        }
+        if (((flag == 1) && ((fp[0x212] & 1) != 0)) && (data_021626a8 & 0x800))
+        {
+          fp[0x212] |= 4;
+          flag = zero;
+          x7 = 1;
+        }
+        fp[0x206] &= ~2;
+        if (((fp[0x206] & 1) != 0) && ((data_021626b0[0] & 1) || (fp[0x206] & 4)))
+        {
+          fp[0x206] |= 2;
+          func_020a25fc(1, 0x10);
+          func_020a18c8(6);
+          flag = zero;
+          func_0210d27c(0xb);
+        }
+        fp[0x206] &= ~4;
+        {
+          s32 sound;
+          u16 touchState;
+          u16 tx;
+          u16 ty;
+          u16 extra;
+          if (flag != 1)
+          {
+            goto selection;
+          }
+                              touchState = data_02162908[2];
+            tx = data_02162908[0];
+            ty = data_02162908[1];
+            extra = data_02162908[3];
+            pos[0] = tx;
+            pos[1] = ty;
+            pos[2] = touchState;
+            pos[3] = extra;
+          if (touchState == 1)
+          {
+            p[0x1f3] |= 2;
+            ix = (s16) tx;
+            iy = (s16) ty;
+            x6 = 1;
+          }
+          else
+            if ((data_021626a8 & 0x100) && ((*((s32 *) (p + 0x230))) == 1))
