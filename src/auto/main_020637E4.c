@@ -16,7 +16,6 @@ extern s32 func_0202dd04(void *);
 s16 func_02063e18(void);
 #pragma push
 #pragma optimization_level 3
-#pragma opt_lifetimes off
 void func_020637e4(void) {
     typedef struct {
         s8 f0;
