@@ -194,13 +194,11 @@ void func_0206a854(u8 *arg0)
                 p->scaleX = negativeWidth - sx;
                 p->scaleY = h;
 
-                if (*(volatile u16 *)&p->timer == 8) {
+                if (p->timer == 8) {
                     p->active = inactive;
                 } else {
                     p->active = active;
                 }
-                do {
-                } while ((p->timer == 8) && 0);
                 break;
 
             case 2:
