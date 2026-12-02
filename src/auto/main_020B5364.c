@@ -63,10 +63,11 @@ extern s32 func_0210cbd0(void);
 #pragma push
 #pragma optimize_for_space on
 s32 func_020b5364(void) {
- s32 a,b,c,d,result;
- u32 mask;
- u8 *ctx=(*(u8 **)((u8 *)(data_021626e8)+(0x10))), *base=data_02160258;
- u8 *p,*q,*t;
+   s32 a,b,c,d,result;
+  u32 mask;
+  u8 *ctx=(*(u8 **)((u8 *)(data_021626e8)+(0x10)));
+  u8 *base;
+  u8 *p,*q,*t;
  if(func_0210cc54(data_02150d0c)){if(func_0210ce5c()==0)(*(u32 *)&data_0216bf84)=0;else (*(u32 *)&data_0216bf84)=1;return 1;}
  if(func_0210cc54(data_02150d14)){func_020dc9a0(0,func_0210ce5c());a=func_0210ce5c();b=func_0210ce5c();c=func_0210ce5c();func_020dc9a0(1,(u16)((u32)a|((u32)b<<5)|((u32)c<<10)));return 1;}
  if(func_0210cc54(data_02150d1c)){func_020dc9a0(2,0);return 1;}
