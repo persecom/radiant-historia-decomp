@@ -73,23 +73,7 @@ s32 func_0202318c(s32 mode, u16 *arg1, u8 *arg2, u8 *arg3)
     a = arg2;
     src = *((u8 **) (((u8 *) a) + 0x118));
   }
-  else
-    if (mode == 1)
-  {
-    other = arg3;
-    if (((u8 *) other)[0x44] != 0)
-    {
-      active = 1;
-    }
-  }
-  else
-    if (mode == 2)
-  {
-    if ((*((s32 *) (((u8 *) arg2) + 0x70))) != 0)
-    {
-      active = 1;
-    }
-    #pragma push
+  #pragma push
 #pragma optimization_level 4
 #pragma opt_propagation off
 s32 func_0202318c(s32 mode, u16 *arg1, u8 *arg2, u8 *arg3)
