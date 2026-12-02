@@ -75,6 +75,8 @@ void func_020a033c(s32 id)
     special_count = matched;
     slot = matched;
     row = matched - 2;
+    frame_pad[0] = matched;
+    frame_pad[1] = matched;
     g = data_021600b0;
     fp = func_021092d8(data_021489f8);
 
