@@ -221,7 +221,6 @@ s32 func_020b77d4(void) {
             ((void (*)(u8 *, s32))(*(void **)(slot + 0x10)))(slot, -5);
             ((void (*)(u8 *, s32))(*(void **)(slot + 0x14)))(slot, 0x3a);
             ((void (*)(u8 *, u8))(*(void **)(slot + 0x1c)))(slot, *(u8 *)(slot + 0x43));
-#pragma scheduling on
         }
         {
             u16 i;
