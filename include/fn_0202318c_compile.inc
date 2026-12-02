@@ -154,7 +154,6 @@
       func_020bfd78(0x80, 0x60, 1, 8, value, b, *((u16 *) (((u8 *) b) + 0x90)), 0);
       break;
     }
-#endif /* end inlined prefix */
     case 0x67:
 
     case 0xa2:
