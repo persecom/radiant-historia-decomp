@@ -50,7 +50,7 @@ menu.v[7] = 0x28a; menu.v[8] = 0x2f; menu.v[9] = 0x1b;
 for (; i < 3; i++) {
 if ((*(s8 *)(*(u8 **)(data_021600a8 + 4) + 0x36c)) != i) (*(volatile u32 *)0x04000480) = 0x4e73;
 else (*(volatile u32 *)0x04000480) = white;
-menu.v[5] = i * 0x37 + 0x14; menu.v[6] = rowY; func_021098ac(&menu);
+menu.v[5] = i * 0x37 + 0x14; menu.v[6] = 0x18; func_021098ac(&menu);
 }
 (*(volatile u32 *)0x04000480) = white;
 menu.v[1] = 0x32; menu.v[2] = 2; menu.v[3] = 9; menu.v[4] = 0xc;
