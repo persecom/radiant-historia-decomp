@@ -41,8 +41,6 @@ s32 func_0202318c(s32 mode, u16 *arg1, u8 *arg2, u8 *arg3)
   extern u32 data_0216263c[3];
   extern u8 *data_02160204;
   extern u8 *data_02160244;
-  extern u8 *data_02160a6c;
-  extern u8 *data_02160a74;
   #pragma push
 #pragma optimization_level 4
 #pragma opt_propagation off
