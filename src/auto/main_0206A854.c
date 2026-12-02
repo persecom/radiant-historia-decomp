@@ -164,42 +164,33 @@ void func_0206a854(u8 *arg0)
                 h = sy + 17;
                 sx += 26;
 
-                p->y = h * 0x1000;
-                p->scaleX = sx;
-                p->scaleY = h;
+                                  p->y = h * 0x1000;
+                  p->scaleX = sx;
+                  p->scaleY = h;
 
-                if (p->timer == 8) {
-                    e->flags &= mask;
-                    p->active = inactive;
-                } else {
-                    p->active = active;
-                }
-                break;
+                  if (p->timer == 8) {
+                      e->flags &= mask;
+                  }
+                  break;
 
-            case 1:
-                t = p->timer;
+              case 1:
+                  t = p->timer;
 
-                xProduct = t * width;
-                yProduct = t * 8;
+                  xProduct = t * width;
+                  yProduct = t * 8;
 
-                sx = (s16)(xProduct / 8);
+                  sx = (s16)(xProduct / 8);
 
-                p->x = (26 + sx / 2) * 0x1000;
+                  p->x = (26 + sx / 2) * 0x1000;
 
-                sy = (s16)(yProduct / 8);
+                  sy = (s16)(yProduct / 8);
 
-                h = sy + 17;
+                  h = sy + 17;
 
-                p->y = h * 0x1000;
-                p->scaleX = negativeWidth - sx;
-                p->scaleY = h;
-
-                if (p->timer == 8) {
-                    p->active = inactive;
-                } else {
-                    p->active = active;
-                }
-                break;
+                  p->y = h * 0x1000;
+                  p->scaleX = negativeWidth - sx;
+                  p->scaleY = h;
+                  break;
 
             case 2:
                 t = p->timer;
