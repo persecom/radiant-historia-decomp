@@ -33,10 +33,14 @@ extern s32 func_020a1734(s32);
 extern void func_0209ebec(u32, u32, u32, u32, u32);
 extern void func_0210eb98(const u8 *, s32);
 extern u8 *func_020f57e8(void);
+extern s32 func_020a25fc(s32, u32);
+extern s32 func_020a2664(s32, s32, s32);
+extern s32 func_020a27a8(s32);
 #pragma push
 #pragma optimization_level 3
 #pragma opt_peephole off
-void func_020a18f8(void)
+#pragma opt_schedule off
+  void func_020a18f8(void)
 {
   u8 *p = data_021600b0;
   s32 zero = 0;
@@ -493,4 +497,3 @@ void func_020a18f8(void)
   }
 
 }
-#pragma pop
