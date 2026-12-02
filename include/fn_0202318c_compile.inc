@@ -51,17 +51,6 @@ s32 func_0202318c(s32 mode, u16 *arg1, u8 *arg2, u8 *arg3)
   u8 *dst;
   s32 result;
   u16 op;
-  a = 0;
-  b = 0;
-  other = 0;
-  result = 0;
-  src = 0;
-  dst = 0;
-  active = 0;
-  if (!arg1)
-  {
-    return 0;
-  }
   #pragma push
 #pragma optimization_level 4
 #pragma opt_propagation off
