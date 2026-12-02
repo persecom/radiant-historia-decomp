@@ -8,9 +8,11 @@ extern u16 data_021626a8;
 extern s32 func_02064b84(s32, s32, s32, s32);
 extern void func_0210d27c(s32);
 extern s32 func_020df38c(s32, s32);
-#pragma optimization_level 3
 #pragma push
+#pragma optimization_level 3
 #pragma opt_lifetimes off
+#pragma opt_common_subs off
+#pragma opt_schedule off
 void func_020e5968(void) {
 extern u8 *data_02160a74,*data_02160110,*data_02160260,*data_0216011c,*data_02160204,*data_02160a6c,*data_02160244;
 extern u16 data_021626a8,data_021626a6,data_021628f8,data_021628fa,data_02162908[];
@@ -87,13 +89,15 @@ extern void func_020e86c0();
 extern void func_020e9354();
 extern void func_020e9d64();
 extern void func_0210d27c();
-    u8 *ui=data_02160110;
-    u8 *p=data_02160a74;
-    s32 one=1,zero=0,tw=2,count=zero;
-    s32 e=0xe;
-    s32 mode=(*(u8 *)((u8 *)(data_02160260)+(0x95)));
-    if(mode==1) return;
-    if(mode==2) return;
+          s32 zero=0;
+      u8 *p=data_02160a74;
+      s32 mode=(*(u8 *)((u8 *)(data_02160260)+(0x95)));
+      u8 *ui=data_02160110;
+      s32 tw=2;
+      s32 one=1;
+      s32 count=zero;
+      s32 e=0xe;
+      if(mode==1||mode==2) return;
     if(!((*(u8 *)((u8 *)(p)+(0x1c0)))&4)) {
         if(((*(u8 *)((u8 *)(p)+(0x1c0)))&1) && !((*(u8 *)((u8 *)(p)+(0x1c0)))&2)) {
             if(func_02064b84(6,5,0x22,e) || (data_021626a8&(0x810-e))) {
