@@ -1,19 +1,5 @@
 /* retired; body restored into main_020D0D1C.c */
 /*CUT1*/
-    case 9: {
-        u8 mode=(*(u8 *)((u8 *)(data_02160a74)+(0x1e3)));
-        if(mode==0||mode==2) {func_020d3c98(zero);func_020a5ce4((*(u8 **)((u8 *)(data_02160a74)+(0x78))));func_0202218c();}
-        else if(mode==1) {
-            u8 *p;s32 vec[3];s32 *v;
-            for(p=(*(u8 **)((u8 *)(data_02160a6c)+(0xb8)));p;p=(*(u8 **)((u8 *)(p)+(0x174)))) if(p)func_02030b7c(p,one,0x1ff);
-            func_02031498();
-            if(func_020db680()) {func_02032a1c();func_020d9ea8(8,48);vec[0]=0x230000;vec[1]=0x30000;vec[2]=0x200000;v=vec;}
-            else {(*(u8 *)((u8 *)(data_02160a74)+(0x1e3)))=2;vec[0]=0x230000;vec[1]=0x30000;vec[2]=0x200000;v=vec;}
-            func_020d907c(v);func_020d9090();func_020d3160(zero,zero,zero,zero);(*(u32 *)((u8 *)(st)+(4)))=zero;{func_020d0a40(30);goto tail;};
-        }
-        break;
-    }
-    case 10:func_020da0dc();break;
     case 11: {
         u8 *p,*q;
         s32 ready = zero;
