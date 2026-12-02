@@ -1528,7 +1528,10 @@ src/auto/main_0211a5fc.c:
     .text start:0x0211a5fc end:0x0211a8ac
 
 src/auto/main_0211A8AC.c:
-    .text start:0x0211a8ac end:0x0211b0e8
+    .text start:0x0211a8ac end:0x0211ab04
+
+src/auto/main_0211AB04.c:
+    .text start:0x0211ab04 end:0x0211b0e8
 
 src/auto/main_0211B0E8.c:
     .text start:0x0211b0e8 end:0x0211bde8
