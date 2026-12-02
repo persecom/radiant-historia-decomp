@@ -135,3 +135,4 @@ M=((ac*)aI)->z+((ac*)aI)->am;((ac*)aI)->X=((ac*)aI)->x+((ac*)aI)->al;((ac*)aI)->
 ((ac*)aI)->D&=~0x40;((ac*)aI)->D&=~0x80;}return;
 as:((ac*)aI)->x+=((ac*)aI)->al;((ac*)aI)->z+=((ac*)aI)->am;if(((ac*)aI)->aF){((ac*)aI)->az&=0xF7;}
 }
+#endif
