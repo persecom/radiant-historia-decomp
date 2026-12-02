@@ -283,7 +283,13 @@ extern s32 func_0200788c(void);
 extern void func_02005988(u32);
 extern u16 func_020081e0(void);
 extern s32 func_02011054(void);
-#pragma push
+static inline void RestoreDispWait_0200ea34(u32 dispCnt, u32 subDispCnt) {
+    u32 reg = 0x4000000;
+    *(volatile u32 *)reg = dispCnt;
+    reg += 0x1000;
+    *(volatile u32 *)reg = subDispCnt;
+    func_020081a4(0x360000);
+}
 #pragma scheduling off
 void func_0200ea34(u32 trigger, u32 logic, u32 keyPattern) {
     s32 flag = 0;
@@ -356,18 +362,24 @@ void func_0200ea34(u32 trigger, u32 logic, u32 keyPattern) {
             flag = 1;
         }
     }
-    if (!flag) {
+    if (flag == 0) {
+        u32 one = 1;
         if (lcdPower == 1) {
-            while (func_0200ed20(1, 1, 1, 1) != 1) {
+            while (func_0200ed20(one, one, one, one) != 1) {
             }
         } else {
-            while (func_0200e758(1) != 0) {
+            while (func_0200e758(one) != 0) {
                 func_020081a4(0x51d23);
             }
         }
-        *(volatile u32 *)0x4000000 = dispCnt;
-        *(volatile u32 *)0x4001000 = subDispCnt;
-        func_020081a4(0x360000);
+        {
+            register u32 reg;
+            reg = 0x4000000;
+            *(volatile u32 *)reg = dispCnt;
+            reg = reg + 0x1000;
+            *(volatile u32 *)reg = subDispCnt;
+            func_020081a4(0x360000);
+        }
     }
     (void)*(volatile u16 *)0x4000208;
     *(volatile u16 *)0x4000208 = 0;
@@ -380,7 +392,6 @@ void func_0200ea34(u32 trigger, u32 logic, u32 keyPattern) {
     }
     func_0200f05c((u32 *)data_0215f03c[6]);
 }
-#pragma pop
 extern void func_0200e350(void);
 s32 func_0200ed20(s32 mode,s32 arg,s32 force,s32 sync) {
 switch(mode) {
