@@ -173,7 +173,18 @@ void func_020ed4c4(void *arg0, void *arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg
     sprite = *(u8 **)link;
     pos = *(Vec3_020ed4c4 *)actor;
     func_02001134(data_02170248, mtx1);
-    { u8 *camera = data_02155984; register s32 positionX = *(volatile s32 *)(actor + 0x0); cam[0] = *(s32 *)(camera + 0x48); cam[1] = *(s32 *)(camera + 0x4c); x = positionX / 0x10000; cam[2] = *(s32 *)(camera + 0x50); advance = 1; z = *(volatile s32 *)(actor + 0x8) / 0x10000; *(volatile u32 *)0x04000500 = advance; }
+    {
+        u8 *camera = data_02155984;
+        s32 positionX;
+        positionX = *(s32 *)(actor + 0x0);
+        cam[0] = *(s32 *)(camera + 0x48);
+        x = positionX / 0x10000;
+        cam[1] = *(s32 *)(camera + 0x4c);
+        cam[2] = *(s32 *)(camera + 0x50);
+        z = *(s32 *)(actor + 0x8) / 0x10000;
+        advance = 1;
+        *(volatile u32 *)0x04000500 = 1;
+    }
     if (*(s32 *)(actor + 0xf8) != 0) { advance = 0; }
     if (*(u32 *)(actor + 0x80) & 2) { visible = 1; } else { *(u32 *)(actor + 0x80) &= ~4u; visible = 0; }
     center = (s32 *)arg1;
