@@ -2,29 +2,30 @@
     
     
     
-    case 0x72:case 0x73:case 0x82:case 0x83:case 0x84:case 0x8e:case 0x8f:case 0x90:case 0x12e: {
-        u8 * node; u8 * list; s32 bits; u16 id; u32 mask;
-        bits=0;id=0;
-        switch(op){case 0x72:id=0x98;mask=0x80000;break;case 0x73:id=0x99;mask=0x100000;break;case 0x82:id=0x9c;mask=0x800000;break;case 0x83:id=0x9d;mask=0x1000000;break;case 0x84:id=0x9e;mask=0x2000000;break;case 0x8e:id=0x9f;mask=0x4000000;break;case 0x8f:id=0xa0;mask=0x8000000;break;case 0x90:id=0xa1;mask=0x10000000;break;case 0x12e:id=0xa5;mask=0x20000000;break;}
-        if(!(func_02022fb0((u8 *)arg1)&&active))break;
-        list=(*(u8 **)((u8 *)((*(u8 **)((u8 *)(b)+(0x118))))+(0x60)));bits|=1;{if(bits&1){if(((*(u32 *)((u8 *)((*(u8 **)((u8 *)(b)+(0x118))))+(0x78))))&mask){node=func_02022558(list,id);if(node && (*(s8 *)((u8 *)(node)+(2)))<=(*(s16 *)((u8 *)(arg1)+(2)))){func_02025f84(b,id);bits|=2;}}else bits|=2;}};
-        if(bits==3){func_02025f38(b,arg1,id);(*(u32 *)((u8 *)((*(u8 **)((u8 *)(b)+(0x118))))+(0x78)))|=mask;func_020226ec(b,mask);};
-        if(id==0xa5&&bits==3){func_020306f8((*(u8 **)((u8 *)(b)+(0x118))),0xa,((s16)(((*(s16 *)((u8 *)(arg1)+(8)))+(*(s16 *)((u8 *)((*(u8 **)((u8 *)(a)+(0x118))))+(0x2c)))/99+5)/100)),((s16)((*(s16 *)((u8 *)(arg1)+(6)))+(*(s16 *)((u8 *)((*(u8 **)((u8 *)(a)+(0x118))))+(0x2c)))/20+50)),(*(s16 *)((u8 *)(arg1)+(0xa))));(*(u32 *)((u8 *)((*(u8 **)((u8 *)(b)+(0x118))))+(0x78)))|=0x40;func_020226ec(b,0x40);}break;
-    }
-    case 0x6f: {
-        u8 * node; s32 chance;
-        if(!(func_02022fb0((u8 *)arg1)&&active))break;
-        {s32 got=0; s16 roll; s32 bonus,limit;u8 *items;
-        if(((u8 *)(data_02160204))[(0x140)]==0)((u8 *)(data_02160204))[(0x140)]=1;
-        node=func_020d3e60(((u8 *)(data_02160204))[(0x140)]);chance=(s16)(((*(s16 *)((u8 *)(arg1)+(8)))+(*(s32 *)((u8 *)(src)+(0x30)))/5)*10);if(chance>1000)chance=1000;bonus=chance*(*(u16 *)((u8 *)(node)+(4)))/1000;items=(*(u8 **)((u8 *)(dst)+(0x88)));
-        if(items){if((*(u16 *)((u8 *)(items)+(0)))==0&&(*(u16 *)((u8 *)(items)+(2)))==0){((u8 *)(data_02160244))[(0x16c)]|=4;break;}
-            roll=(s16)(((u16)((((data_0216263c[0]=data_0216263c[1]*data_0216263c[0]+data_0216263c[2])>>16)*(100))>>16))+1);if(roll>=100)roll=100;limit=(*(u16 *)((u8 *)(items)+(4)))*(bonus+1000)/1000;
-            if((*(u16 *)((u8 *)(items)+(0)))&&roll<=limit){func_020de2a8((*(u8 **)((u8 *)(data_02160204)+(0x10c))),(*(u16 *)((u8 *)(items)+(0))),1);(*(u16 *)((u8 *)(items)+(0)))=0;got=1;}
-            roll=(s16)(((u16)((((data_0216263c[0]=data_0216263c[1]*data_0216263c[0]+data_0216263c[2])>>16)*(100))>>16))+1);if(roll>=100)roll=100;limit=(*(u16 *)((u8 *)(items)+(6)))*(bonus+1000)/1000;
-            if(!got&&(*(u16 *)((u8 *)(items)+(2)))&&roll<=limit){func_020de2a8((*(u8 **)((u8 *)(data_02160204)+(0x10c))),(*(u16 *)((u8 *)(items)+(2))),1);(*(u16 *)((u8 *)(items)+(2)))=0;got=1;}
-            if(got)((u8 *)(data_02160244))[(0x16c)]|=1;else ((u8 *)(data_02160244))[(0x16c)]|=2;
-        }else ((u8 *)(data_02160244))[(0x16c)]|=4;}break;
-    }
+          case 0x72:case 0x73:case 0x82:case 0x83:case 0x84:case 0x8e:case 0x8f:case 0x90:case 0x12e: {
+          u8 * node; u8 * list; s32 bits; u16 id; u32 mask;
+          bits=0;id=0;
+          switch(op){case 0x72:id=0x98;mask=0x80000;break;case 0x73:id=0x99;mask=0x100000;break;case 0x82:id=0x9c;mask=0x800000;break;case 0x83:id=0x9d;mask=0x1000000;break;case 0x84:id=0x9e;mask=0x2000000;break;case 0x8e:id=0x9f;mask=0x4000000;break;case 0x8f:id=0xa0;mask=0x8000000;break;case 0x90:id=0xa1;mask=0x10000000;break;case 0x12e:id=0xa5;mask=0x20000000;break;}
+          if(!(func_02022fb0((u8 *)arg1)&&active))break;
+          list=(*(u8 **)((u8 *)((*(u8 **)((u8 *)(b)+(0x118))))+(0x60)));bits|=1;{if(bits&1){if(((*(u32 *)((u8 *)((*(u8 **)((u8 *)(b)+(0x118))))+(0x78))))&mask){node=func_02022558(list,id);if(node && (*(s8 *)((u8 *)(node)+(2)))<=(*(s16 *)((u8 *)(arg1)+(2)))){func_02025f84(b,id);bits|=2;}}else bits|=2;}};
+          if(bits==3){func_02025f38(b,arg1,id);(*(u32 *)((u8 *)((*(u8 **)((u8 *)(b)+(0x118))))+(0x78)))|=mask;func_020226ec(b,mask);};
+          if(id==0xa5&&bits==3){func_020306f8((*(u8 **)((u8 *)(b)+(0x118))),0xa,((s16)(((*(s16 *)((u8 *)(arg1)+(8)))+(*(s16 *)((u8 *)((*(u8 **)((u8 *)(a)+(0x118))))+(0x2c)))/99+5)/100)),((s16)((*(s16 *)((u8 *)(arg1)+(6)))+(*(s16 *)((u8 *)((*(u8 **)((u8 *)(a)+(0x118))))+(0x2c)))/20+50)),(*(s16 *)((u8 *)(arg1)+(0xa))));(*(u32 *)((u8 *)((*(u8 **)((u8 *)(b)+(0x118))))+(0x78)))|=0x40;func_020226ec(b,0x40);}break;
+      }
+      case 0x6f: {
+          u8 * node; s32 chance;
+          if(!(func_02022fb0((u8 *)arg1)&&active))break;
+          {s32 got=0; s16 roll; s32 bonus,limit;u8 *items;
+          if(((u8 *)(data_02160204))[(0x140)]==0)((u8 *)(data_02160204))[(0x140)]=1;
+          node=func_020d3e60(((u8 *)(data_02160204))[(0x140)]);chance=(s16)(((*(s16 *)((u8 *)(arg1)+(8)))+(*(s32 *)((u8 *)(src)+(0x30)))/5)*10);if(chance>1000)chance=1000;bonus=chance*(*(u16 *)((u8 *)(node)+(4)))/1000;items=(*(u8 **)((u8 *)(dst)+(0x88)));
+          if(items){if((*(u16 *)((u8 *)(items)+(0)))==0&&(*(u16 *)((u8 *)(items)+(2)))==0){((u8 *)(data_02160244))[(0x16c)]|=4;break;}
+              roll=(s16)(((u16)((((data_0216263c[0]=data_0216263c[1]*data_0216263c[0]+data_0216263c[2])>>16)*(100))>>16))+1);if(roll>=100)roll=100;limit=(*(u16 *)((u8 *)(items)+(4)))*(bonus+1000)/1000;
+              if((*(u16 *)((u8 *)(items)+(0)))&&roll<=limit){func_020de2a8((*(u8 **)((u8 *)(data_02160204)+(0x10c))),(*(u16 *)((u8 *)(items)+(0))),1);(*(u16 *)((u8 *)(items)+(0)))=0;got=1;}
+              roll=(s16)(((u16)((((data_0216263c[0]=data_0216263c[1]*data_0216263c[0]+data_0216263c[2])>>16)*(100))>>16))+1);if(roll>=100)roll=100;limit=(*(u16 *)((u8 *)(items)+(6)))*(bonus+1000)/1000;
+              if(!got&&(*(u16 *)((u8 *)(items)+(2)))&&roll<=limit){func_020de2a8((*(u8 **)((u8 *)(data_02160204)+(0x10c))),(*(u16 *)((u8 *)(items)+(2))),1);(*(u16 *)((u8 *)(items)+(2)))=0;got=1;}
+              if(got)((u8 *)(data_02160244))[(0x16c)]|=1;else ((u8 *)(data_02160244))[(0x16c)]|=2;
+          }else ((u8 *)(data_02160244))[(0x16c)]|=4;}break;
+      }
+
     
     
     
