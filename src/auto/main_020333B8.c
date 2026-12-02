@@ -42,7 +42,7 @@ extern u8 *func_020ec950(s32);
 extern s32 func_020332c8(u8 *);
 extern void func_020ec548(u8 *);
 #pragma push
-#pragma optimization_level 4
+#pragma optimization_level 3
 void func_020333b8(RHArg *arg) {
 typedef struct { s32 x, y, z; } Vec;
 typedef struct { u16 phase; volatile s16 timer; volatile s16 step; volatile s16 delay; u16 flags; u8 pad0a[0xe]; Vec saved; u8 pad24[0xc]; volatile s16 counter; u8 sound; } State;
