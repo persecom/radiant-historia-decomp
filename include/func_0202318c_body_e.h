@@ -1,3 +1,5 @@
+/* emptied */
+#if 0
       case 0x94:case 0x95:case 0x12d:case 0x130:case 0x132:case 0x133:case 0x134:case 0x135: {
           u8 * node; u8 * list; s32 bits; u16 id; u32 mask;
           if(!(func_02022fb0((u8 *)arg1)&&active))break;
