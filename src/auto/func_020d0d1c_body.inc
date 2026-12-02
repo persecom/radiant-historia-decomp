@@ -1,14 +1,5 @@
 /* retired; body restored into main_020D0D1C.c */
 /*CUT1*/
-    case 7: if((*(u8 *)((u8 *)(st)+(0x8d)))==0) {func_020d0a40(34);goto tail;};break;
-    case 34:
-        if(++(*(u32 *)((u8 *)(st)+(4)))>6) {
-            s32 i;u8 *node;(*(u16 *)((u8 *)(data_02160110)+(0xe2)))=zero;func_020d0a40(8);(*(u32 *)((u8 *)(st)+(0xc)))=one;
-            func_02062530();func_020328fc();func_020e1850();func_02032f34();
-            for(i=zero;i<24;++i) {node=(u8 *)func_020952f8((u16)i);if(node)func_02032eb8(node,(u16)i);}
-        }
-        func_020d2e14(one,zero);break;
-    case 8:func_02062578();break;
     case 9: {
         u8 mode=(*(u8 *)((u8 *)(data_02160a74)+(0x1e3)));
         if(mode==0||mode==2) {func_020d3c98(zero);func_020a5ce4((*(u8 **)((u8 *)(data_02160a74)+(0x78))));func_0202218c();}
