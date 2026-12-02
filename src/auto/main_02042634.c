@@ -149,7 +149,7 @@ rightDetailText = *(const Draw *)(const void *)data_0213f280;
 leftDetail = *(const Draw *)(const void *)data_0213f2a8;
 leftDetailText = *(const Draw *)(const void *)data_0213f1cc;
 selected = (*(u8 **)((u8 *)data_021600f0 + 8));
-if ((*(u8 *)(selected + 0)) == 1) (*(s32 *)(g + 0x880)) = 1;
+if ((*(u8 *)(selected + 0)) == 1) (*(s32 *)(g + 0x880)) = one;
 g = *(u8 **)(data_021600a8 + 4);
 if ((*(s32 *)(g + 0x87c)) == 1) {
 position = (*(u8 **)(g + 0x68));
