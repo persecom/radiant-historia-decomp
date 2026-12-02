@@ -47,7 +47,6 @@ void func_020a033c(s32 id)
     s32 alt_requirement;
     s16 entry_extra;
     s16 item_base;
-    s16 top_pad[4];
     s16 special_slots[32];
     s16 item_req[5];
     s16 item_args[5];
