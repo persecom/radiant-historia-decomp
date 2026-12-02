@@ -17,17 +17,20 @@ extern void func_020c34c8(s32 *, s32, s32, s32, s32, s32, s32, u16);
 
 #pragma push
 #pragma optimization_level 4
-#pragma opt_loop_invariants off
-#pragma peephole off
 void func_020dff7c(void) {
-    s16 r8;
-    u8 *p5 = 0;
-    u8 *p9 = 0;
+    s16 idx;
+    u8 *p9;
+    u8 *p5;
+    u8 *p6;
+    u16 i;
     u32 flags;
-    s32 one=1;
+    s32 one;
     u8 *actor;
     s32 pos[3];
 
+    p5 = 0;
+    p9 = p5;
+    one = 1;
     func_020e18b4();
     func_020e1998();
     if (data_02160a74 == 0) {
@@ -53,17 +56,16 @@ void func_020dff7c(void) {
     if ((flags & 0x80) == 0) {
         return;
     }
-    r8 = func_020e4ad4();
+    idx = func_020e4ad4();
 
-    if (r8 >= 0 && r8 <= 11) {
+    if (idx >= 0 && idx <= 11) {
         *(volatile u32 *)0x040004a4 = 0x1f00c0;
         func_020a3bbc(0x1d);
-        func_020e13b0(r8,0);
+        func_020e13b0(idx,0);
     }
     if (p9 != 0) {
-        u8 *p6;
         *(volatile u32 *)0x040004a4 = 0x1f00c0;
-        p6 = *(u8 **)(data_02160244 + (r8<<2) + 8);
+        p6 = *(u8 **)(data_02160244 + (idx<<2) + 8);
         if (p6 != 0) {
             u32 f = *(u32 *)(p9+8);
             if (f & 4) {
@@ -161,52 +163,48 @@ if (data_02160a74[0x1d3]==0) func_020c34c8(pos,0,0,63,63,12,12,0x7fff);
     switch (func_020e4b88()) {
     case 2: {
         s32 next;
-        next=r8+3;
+        next=idx+3;
         if (next<=8) func_020e13b0((s16)next,one);
-        next=r8+6;
+        next=idx+6;
         if (next<=8) func_020e13b0((s16)next,one);
         break;
     }
     case 3: {
         s32 next;
-        next=r8+1;
-        if (r8/3==(next)/3) func_020e13b0((s16)next,one);
-        next=r8-1;
-        if (r8/3==(next)/3 && next>=0) func_020e13b0((s16)next,one);
+        next=idx+1;
+        if (idx/3==(next)/3) func_020e13b0((s16)next,one);
+        next=idx-1;
+        if (idx/3==(next)/3 && next>=0) func_020e13b0((s16)next,one);
         break;
     }
     case 4: {
         s32 next;
-        next=r8+3;
-        if (r8%3==(next)%3 && next<9) func_020e13b0((s16)next,one);
-        next=r8-3;
-        if (r8%3==(next)%3) func_020e13b0((s16)next,one);
-        next=r8+1;
-        if (r8/3==(next)/3) func_020e13b0((s16)next,one);
-        next=r8-1;
-        if (r8/3==(next)/3 && next>=0) func_020e13b0((s16)next,one);
+        next=idx+3;
+        if (idx%3==(next)%3 && next<9) func_020e13b0((s16)next,one);
+        next=idx-3;
+        if (idx%3==(next)%3) func_020e13b0((s16)next,one);
+        next=idx+1;
+        if (idx/3==(next)/3) func_020e13b0((s16)next,one);
+        next=idx-1;
+        if (idx/3==(next)/3 && next>=0) func_020e13b0((s16)next,one);
         break;
     }
     case 5:
         if (p5 != 0) {
             u8 side = **(u8 **)(actor+0x118);
             if (side == 0) {
-                u16 i;
                 for (i=9;i<12;i++) if (one<<i) func_020e13b0((s16)i,one);
             } else if (side == 1) {
-                u16 i;
                 for (i=0;i<9;i++) if (one<<i) func_020e13b0((s16)i,one);
             }
         }
         break;
     case 7: {
         u32 mask;
-        u16 i;
         func_020a3bbc(0x1d);
         mask = func_020e4ba8();
         for (i=0;i<12;i++) {
             if (mask & (one<<i)) {
-                u8 *p6;
                 func_020e13b0((s16)i,one);
                 p6=*(u8 **)(data_02160244+i*4+8);
                 if (*(u32 *)(p9+8)&4) {
@@ -237,67 +235,66 @@ if (*(u16 *)(data_02160a74 + 0x1d0) > 0x154) { *(u16 *)(data_02160a74 + 0x1d0)=0
 
     case 8: {
         s32 next;
-        next=r8-3;
-        if (r8%3==(next)%3) func_020e13b0((s16)next,one);
-        next=r8-2;
-        if (r8/3-1==(next)/3) func_020e13b0((s16)next,one);
-        next=r8+1;
-        if (r8/3==(next)/3) func_020e13b0((s16)next,one);
+        next=idx-3;
+        if (idx%3==(next)%3) func_020e13b0((s16)next,one);
+        next=idx-2;
+        if (idx/3-1==(next)/3) func_020e13b0((s16)next,one);
+        next=idx+1;
+        if (idx/3==(next)/3) func_020e13b0((s16)next,one);
         break;
     }
     case 9: {
         s32 next;
         s32 upperRight;
-        next=r8-3;
-        if (r8%3==(next)%3) func_020e13b0((s16)next,one);
-        upperRight=r8-2;
-        if (r8/3-1==upperRight/3) func_020e13b0((s16)upperRight,one);
-        next=r8+1;
-        if (r8/3==(next)/3) func_020e13b0((s16)next,one);
-        next=r8+3;
-        if ((next)%3==r8%3) func_020e13b0((s16)next,one);
-        if (r8%3<=1 && r8/3>=1) func_020e13b0((s16)upperRight,one);
-        if (r8%3<=1 && r8/3<=1) func_020e13b0((s16)(r8+4),one);
-        if (r8%3>=1 && r8/3<=1) func_020e13b0((s16)(r8+2),one);
-        if (r8%3>=1 && r8/3>=1) func_020e13b0((s16)(r8-4),one);
+        next=idx-3;
+        if (idx%3==(next)%3) func_020e13b0((s16)next,one);
+        upperRight=idx-2;
+        if (idx/3-1==upperRight/3) func_020e13b0((s16)upperRight,one);
+        next=idx+1;
+        if (idx/3==(next)/3) func_020e13b0((s16)next,one);
+        next=idx+3;
+        if ((next)%3==idx%3) func_020e13b0((s16)next,one);
+        if (idx%3<=1 && idx/3>=1) func_020e13b0((s16)upperRight,one);
+        if (idx%3<=1 && idx/3<=1) func_020e13b0((s16)(idx+4),one);
+        if (idx%3>=1 && idx/3<=1) func_020e13b0((s16)(idx+2),one);
+        if (idx%3>=1 && idx/3>=1) func_020e13b0((s16)(idx-4),one);
         break;
     }
     case 10: {
         s32 next;
-        next=r8+1;
-        if (r8/3==(next)/3) func_020e13b0((s16)next,one);
-        next=r8-1;
-        if (r8/3==(next)/3 && next>=0) func_020e13b0((s16)next,one);
-        next=r8+3;
-        if ((next)%3==r8%3 && next<9) func_020e13b0((s16)next,one);
-        if (r8%3>=1 && r8/3<=1) func_020e13b0((s16)(r8+2),one);
-        if (r8%3<=1 && r8/3<=1) func_020e13b0((s16)(r8+4),one);
+        next=idx+1;
+        if (idx/3==(next)/3) func_020e13b0((s16)next,one);
+        next=idx-1;
+        if (idx/3==(next)/3 && next>=0) func_020e13b0((s16)next,one);
+        next=idx+3;
+        if ((next)%3==idx%3 && next<9) func_020e13b0((s16)next,one);
+        if (idx%3>=1 && idx/3<=1) func_020e13b0((s16)(idx+2),one);
+        if (idx%3<=1 && idx/3<=1) func_020e13b0((s16)(idx+4),one);
         break;
     }
     case 11: {
         s32 next;
-        func_020e13b0(r8,2);
-        next=r8+1;
-        if (r8/3==(next)/3 && next<9) func_020e13b0((s16)next,2);
+        func_020e13b0(idx,2);
+        next=idx+1;
+        if (idx/3==(next)/3 && next<9) func_020e13b0((s16)next,2);
         break;
     }
     case 12: {
-        u16 i;
         for(i=9;i<12;i++) if (one<<i) func_020e13b0((s16)i,one);
         break;
     }
     case 13:
-        if (r8%3==0) {func_020e13b0(0,one);func_020e13b0(3,one);func_020e13b0(6,one);}
-        else if (r8%3==1) {func_020e13b0(1,one);func_020e13b0(4,one);func_020e13b0(7,one);}
-        else if (r8%3==2) {func_020e13b0(2,one);func_020e13b0(5,one);func_020e13b0(8,one);}
+        if (idx%3==0) {func_020e13b0(0,one);func_020e13b0(3,one);func_020e13b0(6,one);}
+        else if (idx%3==1) {func_020e13b0(1,one);func_020e13b0(4,one);func_020e13b0(7,one);}
+        else if (idx%3==2) {func_020e13b0(2,one);func_020e13b0(5,one);func_020e13b0(8,one);}
         break;
     case 14:
-        if (r8/3==0) {func_020e13b0(0,one);func_020e13b0(1,one);func_020e13b0(2,one);}
-        else if (r8/3==1) {func_020e13b0(3,one);func_020e13b0(4,one);func_020e13b0(5,one);}
-        else if (r8/3==2) {func_020e13b0(6,one);func_020e13b0(7,one);func_020e13b0(8,one);}
+        if (idx/3==0) {func_020e13b0(0,one);func_020e13b0(1,one);func_020e13b0(2,one);}
+        else if (idx/3==1) {func_020e13b0(3,one);func_020e13b0(4,one);func_020e13b0(5,one);}
+        else if (idx/3==2) {func_020e13b0(6,one);func_020e13b0(7,one);func_020e13b0(8,one);}
         break;
     case 15:
-        if (r8/3==0) {
+        if (idx/3==0) {
             func_020e13b0(0,one);func_020e13b0(1,one);func_020e13b0(2,one);
             func_020e13b0(3,one);func_020e13b0(4,one);func_020e13b0(5,one);
         } else {
@@ -307,15 +304,15 @@ if (*(u16 *)(data_02160a74 + 0x1d0) > 0x154) { *(u16 *)(data_02160a74 + 0x1d0)=0
         break;
     case 16: {
         s32 next;
-        func_020e13b0(r8,one);
-        next=r8+1;
-        if ((next)/3==r8/3) func_020e13b0((s16)next,one);
-        next=r8-1;
-        if ((next)/3==r8/3) func_020e13b0((s16)next,one);
-        next=r8+3;
-        if ((next)%3==r8%3 && next<9) func_020e13b0((s16)next,one);
-        next=r8-3;
-        if ((next)%3==r8%3) func_020e13b0((s16)next,one);
+        func_020e13b0(idx,one);
+        next=idx+1;
+        if ((next)/3==idx/3) func_020e13b0((s16)next,one);
+        next=idx-1;
+        if ((next)/3==idx/3) func_020e13b0((s16)next,one);
+        next=idx+3;
+        if ((next)%3==idx%3 && next<9) func_020e13b0((s16)next,one);
+        next=idx-3;
+        if ((next)%3==idx%3) func_020e13b0((s16)next,one);
         break;
     }
     }
@@ -324,7 +321,7 @@ if (*(u16 *)(data_02160a74 + 0x1d0) > 0x154) { *(u16 *)(data_02160a74 + 0x1d0)=0
         s32 index;
         u32 mask;
         s32 color;
-        s16 i;
+        s16 j;
         *(volatile u32 *)0x040004a4=0x1f00c0;
         func_020a3bbc(0x27);
         if (*(s16 *)(data_02160a74 + 0x168)==0) {
@@ -343,11 +340,11 @@ if (*(u16 *)(data_02160a74 + 0x1d0) > 0x154) { *(u16 *)(data_02160a74 + 0x1d0)=0
         if (actor==0) return;
         mask=func_020deaf0(*(void **)(data_02160a74+0xc0),(u8)index,**(u8 **)(actor+0x118));
         color=alpha|0x7fe0;
-        for(i=0;i<12;i++) {
-            u8 *p=*(u8 **)(data_02160244+i*4+8);
+        for(j=0;j<12;j++) {
+            u8 *p=*(u8 **)(data_02160244+j*4+8);
             if (p!=0) {
                 pos[0]=*(s32 *)(p+4); pos[1]=0x22000; pos[2]=*(s32 *)(p+12);
-                if (mask&(one<<i)) func_020c34c8(pos,0,0,63,63,17,24,0x2a1f);
+                if (mask&(one<<j)) func_020c34c8(pos,0,0,63,63,17,24,0x2a1f);
                 else func_020c34c8(pos,0,0,63,63,17,24,color);
             }
         }
