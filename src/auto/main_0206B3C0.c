@@ -487,7 +487,7 @@ func_0206e8f0(8,*(Vec12**)(arg+0x4c),arg[0x20]);
 func_0206e8f0(1,*(Vec12**)(arg+0x4c),arg[0x20]);
 if(arg[0x20]==2&&*(void**)(arg+0x4c)!=0){
 func_0210c5dc(*(void**)(arg+0x4c));
-*(void**)(arg+0x4c)=0;
+*(void**)(arg+0x4c)=(void*)zero;
 }
 }
 if(arg!=0)func_0210c5dc(arg);
@@ -503,7 +503,7 @@ default:
 {
 if((u8)(arg[0x20]+0xfe)<=1&&*(void**)(arg+0x4c)!=0){
 func_0210c5dc(*(void**)(arg+0x4c));
-*(void**)(arg+0x4c)=0;
+*(void**)(arg+0x4c)=(void*)zero2;
 }
 if(arg!=0)func_0210c5dc(arg);
 return;
