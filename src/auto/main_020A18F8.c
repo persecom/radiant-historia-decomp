@@ -146,21 +146,21 @@ void func_020a18f8(void)
             fp[0x212] |= 2;
             flag = zero;
           }
-          else
-            if (!(p[0x1f3] & 2))
-          {
-            u16 *touch = data_02162908;
-            u8 *q = p + 0x100;
-            s32 dx = touch[0] - (*((s16 *) (q + 0xe0)));
-            s32 dy = touch[1] - ((*((s16 *) (q + 0xe2))) + 28);
-            s16 cx = dx / 40;
-            s16 cy = dy / 28;
-            if (((s16) ((cx * 5) + cy)) == (*((s16 *) (p + 0x1e8))))
+                      else
+              if (!(p[0x1f3] & 2))
             {
-              fp[0x212] |= 2;
-              flag = zero;
+              u8 *q = p + 0x100;
+              u16 *touch = data_02162908;
+              s32 dx = touch[0] - (*((s16 *) (q + 0xe0)));
+              s32 dy = touch[1] - ((*((s16 *) (q + 0xe2))) + 28);
+              s16 cx = dx / 40;
+              s16 cy = dy / 28;
+              if (((s16) ((cx * 5) + cy)) == (*((s16 *) (p + 0x1e8))))
+              {
+                fp[0x212] |= 2;
+                flag = zero;
+              }
             }
-          }
         }
         if ((fp[0x206] & 1) != 0)
         {
