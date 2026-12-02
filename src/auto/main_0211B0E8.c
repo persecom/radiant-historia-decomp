@@ -10,24 +10,20 @@ if(mode!=0x100 && mode!=0x300) mode|=a&0x30000000;
 return mode;
 }
       static inline s32 WidthTab_bb3c(const u16 (*wtab)[4], u32 a) {
-      u32 size_bits; s32 shape;
-      a &= 0xc000c000;
-      size_bits=a&0xc0000000;
-      a &= 0xc000;
-      shape=(s32)a>>14;
-      return wtab[shape][size_bits>>30];
-      }
-      static inline s32 Width_bb3c(u32 a) {
-      return WidthTab_bb3c(data_02144d84, a);
-      }
-      static inline s32 Height_bb3c(u32 a) {
-      u32 size_bits; s32 shape;
-      a &= 0xc000c000;
-      size_bits=a&0xc0000000;
-      a &= 0xc000;
-      shape=(s32)a>>14;
-      return data_02144d6c[shape][size_bits>>30];
-      }
+        u32 attr = a & 0xc000c000;
+        u32 size_bits = attr & 0xc0000000;
+        s32 shape = (s32)(attr & 0xc000) >> 14;
+        return wtab[shape][size_bits >> 30];
+        }
+        static inline s32 Width_bb3c(u32 a) {
+        return WidthTab_bb3c(data_02144d84, a);
+        }
+        static inline s32 Height_bb3c(u32 a) {
+        u32 attr = a & 0xc000c000;
+        u32 size_bits = attr & 0xc0000000;
+        s32 shape = (s32)(attr & 0xc000) >> 14;
+        return data_02144d6c[shape][size_bits >> 30];
+        }
       typedef struct { s32 w, h; } WH_bb3c_t;
       static inline WH_bb3c_t WH_bb3c(u32 a, const u16 (*wtab)[4]) {
       WH_bb3c_t r;
@@ -243,14 +239,13 @@ void func_0211b584(s32 arg0, s32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5, u
 }
 
 #pragma push
-#pragma optimization_level 4
+#pragma scheduling off
 void func_0211b614(void *dst, void *src, s32 sx, s32 sy, s32 dx, s32 dy, s32 dw, s32 dh, s32 w, s32 h) {
-    u16 *hdr = (u16 *)src;
     s32 ey = sy + h;
+    u16 *p = (u16 *)((u8 *)src + 12);
     s32 ex = sx + w;
-    s32 sh = (u32)hdr[1] >> 3;
-    s32 sw = (u32)hdr[0] >> 3;
-    u16 *p = hdr + 6;
+    s32 sh = (u32)*((u16 *)src + 1) >> 3;
+    s32 sw = (u32)*(u16 *)src >> 3;
     s32 yy = dy;
     s32 x, xx;
     for (; sy < ey; sy++, yy++) {
