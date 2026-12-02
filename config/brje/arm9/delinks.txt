@@ -141,7 +141,10 @@ src/auto/main_0200FF10.c:
     .text start:0x0200ff10 end:0x020101f8
 
 src/auto/main_020101F8.c:
-    .text start:0x020101f8 end:0x020111d4
+    .text start:0x020101f8 end:0x02010540
+
+src/auto/main_02010540.c:
+    .text start:0x02010540 end:0x020111d4
 
 src/auto/main_020111D4.c:
     .text start:0x020111d4 end:0x02011ef4
