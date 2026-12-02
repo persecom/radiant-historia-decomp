@@ -81,12 +81,12 @@ extern void func_020e9354();
 extern void func_020e9d64();
 extern void func_0210d27c();
 #endif
-register s32 zero asm("r7")=0;
-register u8 *p asm("r4")=data_02160a74;
+s32 zero=0;
+u8 *p=data_02160a74;
 s32 mode=(*(u8 *)((u8 *)(data_02160260)+(0x95)));
-register u8 *ui asm("r5")=data_02160110;
-register s32 tw asm("r10")=2;
-register s32 one asm("r6")=1;
+u8 *ui=data_02160110;
+s32 tw=2;
+s32 one=1;
 s32 count=zero;
   if(mode==1) return;
   if(mode==2) return;
