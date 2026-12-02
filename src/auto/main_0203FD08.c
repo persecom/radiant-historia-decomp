@@ -2,7 +2,7 @@
 #include "common.h"
 
 extern void func_0200781c(void), func_02007904(void), func_0207b218(void), func_020437f0(void), func_020a5290(void);
-extern void func_0210968c(u32, s32), func_02109790(u32);
+extern void func_0210968c(u32, s32, u32), func_02109790(u32);
 extern s32 func_021090f4(s32, s32);
 extern void func_020471b8(u8 *), func_020ed2d0(u8 *, s32);
 extern u8 *func_020e9fe8(u32, u32);
@@ -30,6 +30,7 @@ extern u32 D_0203FD08_a9c, D_0203FD08_aa0, D_0203FD08_aa4, D_0203FD08_aa8, D_020
 #pragma opt_common_subs off
 #pragma opt_peephole off
 #pragma opt_strength_reduction off
+#pragma opt_tail_merge off
 u32 func_0203fd08(void) {
     typedef struct { u32 x, y, z; } Vec;
     struct { u32 vram[2]; u32 palettes[10]; Vec origin; } scratch;
