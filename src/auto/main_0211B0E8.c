@@ -9,20 +9,21 @@ s32 mode=a&0x300;
 if(mode!=0x100 && mode!=0x300) mode|=a&0x30000000;
 return mode;
 }
- static inline s32 Width_bb3c(u32 a) {
- u32 size; s32 shape;
- a &= 0xc000c000;
- size=(a&0xc0000000)>>30;
- shape=(s32)(a&0xc000)>>14;
- return size[data_02144d84[shape]];
- }
- static inline s32 Height_bb3c(u32 a) {
- u32 size; s32 shape;
- a &= 0xc000c000;
- size=(a&0xc0000000)>>30;
- shape=(s32)(a&0xc000)>>14;
- return size[data_02144d6c[shape]];
- }
+  static inline s32 Width_bb3c(u32 a) {
+   const u16 (*wtab)[4] = data_02144d84;
+   u32 size; s32 shape;
+   a &= 0xc000c000;
+   shape=(s32)(a&0xc000)>>14;
+   size=(a&0xc0000000)>>30;
+   return wtab[shape][size];
+   }
+   static inline s32 Height_bb3c(u32 a) {
+   u32 size; s32 shape;
+   a &= 0xc000c000;
+   shape=(s32)(a&0xc000)>>14;
+   size=(a&0xc0000000)>>30;
+   return data_02144d6c[shape][size];
+   }
 static inline s32 Double_bb3c(u32 a) { return Mode_bb3c(a)==0x300; }
 static inline void GetDouble_bb3c(u32 a,s32 *result) { *result=Double_bb3c(a); }
 static inline void SetMode_bb3c(u32 *p,s32 mode) {
@@ -369,8 +370,13 @@ void func_0211bb3c(const s32 *m, u32 *sprite, const Vec2_bb3c *tr2) {
             pos.y -= h << 12;
             break;
     }
-    pos.x += tr2->x;
-    pos.y += tr2->y;
-    *sprite = (*sprite & 0xfe00ff00) | ((pos.y >> 12) & 255) | (((pos.x >> 12) & 511) << 16);
+    {
+        s32 px = pos.x + tr2->x;
+        s32 py;
+        pos.x = px;
+        py = pos.y + tr2->y;
+        pos.y = py;
+        *sprite = (*sprite & 0xfe00ff00) | ((py >> 12) & 255) | (((px >> 12) & 511) << 16);
+    }
 }
 #pragma pop
