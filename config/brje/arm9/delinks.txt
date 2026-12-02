@@ -1069,7 +1069,10 @@ src/auto/main_020CA10C.c:
     .text start:0x020ca10c end:0x020cb1f4
 
 src/auto/main_020CB1F4.c:
-    .text start:0x020cb1f4 end:0x020cc09c
+    .text start:0x020cb1f4 end:0x020cb320
+
+src/auto/main_020CB320.c:
+    .text start:0x020cb320 end:0x020cc09c
 
 src/auto/main_020CC09C.c:
     complete
