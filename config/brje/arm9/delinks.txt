@@ -1353,7 +1353,10 @@ src/auto/main_020F36B0.c:
     .text start:0x020f36b0 end:0x020f37d0
 
 src/auto/main_020F37D0.c:
-    .text start:0x020f37d0 end:0x020f4210
+    .text start:0x020f37d0 end:0x020f40a4
+
+src/auto/main_020F40A4.c:
+    .text start:0x020f40a4 end:0x020f4210
 
 src/auto/main_020F4210.c:
     .text start:0x020f4210 end:0x020f4640

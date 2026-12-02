@@ -105,7 +105,6 @@ sy=192-sy;
 void func_020f37d0(u8 *arg) {
 u8 *link,*anim;
 u8 *entity=0;
-s32 one=1,zero=0;
 Trip pos;
 s32 update,draw;
 if(!data_02160a6c) return;
@@ -116,6 +115,7 @@ while(entity) {
 link=*(u8 **)(entity+0x108);
 anim=*(u8 **)link;
 s32 offscreen;
+s32 one=1,zero=0;
 pos=*(Trip *)entity;
 update=*(s32 *)(entity+0xf8)==0;
 if(!(*(u32 *)(entity+0x80)&2)) {
@@ -289,54 +289,3 @@ s32 func_020f402c(u8 *arg0, s32 arg1) {
         return 0;
     }
 }
-
-void func_020f40a4(void) {
-    void *p;
-
-    if (data_02160c34.field_4 != NULL) {
-        return;
-    }
-    p = func_0210c518(0x50, (void *)data_02155c3c);
-    data_02160c34.field_4 = p;
-    func_02008e68(0, p, 0x50);
-    *(u32 *)(data_02151fc8 + 4) = 0x226000;
-    *(u16 *)(data_02151fc8 + 2) = 0x1555;
-    *(u16 *)data_02151fc8 = 0x2000;
-    data_02160c34.field_0 = 0;
-    func_02107d58(0x226000, 0x1555, 0x2000);
-    *(void **)data_02160c34.field_4 = func_020f4210;
-    *(u32 *)((u8 *)data_02160c34.field_4 + 4) = 0x3f8;
-    func_0210d9e4(data_02160c34.field_4);
-}
-
-void func_020f4144(void) {
-    func_0210da14(data_02160c34.field_4);
-    if (data_02160c34.field_4 != NULL) {
-        func_0210c5dc(data_02160c34.field_4);
-        data_02160c34.field_4 = NULL;
-    }
-}
-
-void func_020f4174(void) {
-    u8 *p = ((u8 *)data_02160c34.field_4);
-    u32 v = *(u32 *)(p + 0x2c) | *(u32 *)(p + 0x30) | *(u32 *)(p + 0x34);
-
-    if (v != 0) {
-        *(Trip *)(data_02155984 + 0x20) = *(Trip *)(p + 0x20);
-        *(u32 *)(p + 0x2c) = 0;
-        *(u32 *)(p + 0x30) = 0;
-        *(u32 *)(p + 0x34) = 0;
-    }
-
-    p = ((u8 *)data_02160c34.field_4);
-    if (*(u16 *)(p + 0x1a) != 0) {
-        *(u16 *)(p + 0x1a) = 0;
-        *(u16 *)data_02151fc8 = *(u16 *)(((u8 *)data_02160c34.field_4) + 0x18);
-    }
-    func_02107d58(*(u32 *)(data_02151fc8 + 4), *(u16 *)(data_02151fc8 + 2), *(u16 *)data_02151fc8);
-}
-
-extern void func_020020f8(void *,void *,void *);
-extern void func_020f4774(u32,u8);
-#pragma push
-#pragma optimization_level 4
