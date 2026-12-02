@@ -52,10 +52,10 @@ f64 func_02016fc4(s32 arg0, void *arg1, void *arg2, s32 *arg3, s32 *arg4) {
     s32 exponent = 0;
     s32 adjustment = 0;
     s32 sign_count = 0;
-    u8 *hex_ptr;
+    u32 hex_digits = 0;
     s32 hex_exp = 0;
     s32 hex_exp_negative = 0;
-    u32 hex_digits = 0;
+    u8 *hex_ptr;
     Payload text;
     Text9 inf_word;
     u8 hex[8];
@@ -67,10 +67,14 @@ f64 func_02016fc4(s32 arg0, void *arg1, void *arg2, s32 *arg3, s32 *arg4) {
     s32 ch;
     u8 hex_byte;
     f64 value;
-    Reader read = (Reader)arg1;
+    Reader read;
 
-    *arg4 = 0;
+    {
+        s32 *ovf = arg4;
+        *ovf = hex_state;
+    }
     ++count;
+    read = (Reader)arg1;
     c = read(arg2, 0, 0);
     inf_word = *(const Text9 *)data_0213ec44;
     nan_word = *(const Text5 *)data_0213ec3c;
@@ -86,7 +90,6 @@ f64 func_02016fc4(s32 arg0, void *arg1, void *arg2, s32 *arg3, s32 *arg4) {
             switch ((u32)c >= 0x80 ? c : data_0213ea94[c]) {
             case '-':
                 negative = 1;
-                /* fall through */
             case '+':
                 ++count;
                 c = read(arg2, 0, 0);
@@ -341,7 +344,7 @@ f64 func_02016fc4(s32 arg0, void *arg1, void *arg2, s32 *arg3, s32 *arg4) {
                     ++hex_digits;
                     hex_byte = hex_ptr[n / 2];
                     if (c >= 0 && c < 0x80) c = data_0213ea94[c];
-pack_digit:
+    pack_digit:
                     if (c >= 'A') {
                         c -= 55;
                     } else {
