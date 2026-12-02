@@ -1,3 +1,5 @@
+#ifndef FUNC_0202318C_BODY_A_INCLUDED
+#define FUNC_0202318C_BODY_A_INCLUDED
     extern s32 func_02022fb0(u8 *);
     extern void func_020de0a8(u8 *), func_020da8a4(u8 *), func_02060328(u8 *);
     extern void func_02025f84(u8 *,u16), func_020c3020(void *), func_020db7ec(u8 *);
@@ -29,3 +31,4 @@
     else if(mode==2){if((*(s32 *)((u8 *)(arg2)+(0x70)))!=0)active=1;src=arg2;dst=arg3;}
     op=arg1[0];
     switch(op){
+#endif
