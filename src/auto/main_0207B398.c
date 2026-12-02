@@ -48,6 +48,7 @@ extern void func_0205443c(s32);
 #pragma push
 #pragma optimization_level 4
 #pragma scheduling off
+#pragma opt_propagation off
 void func_0207b398(void) {
     extern void func_020f5714(s32, s32);
     typedef u8 *(*CreateEvent)(void *);
@@ -140,44 +141,22 @@ void func_0207b398(void) {
                         goto check_event;
                     }
                 } else {
-                    s32 *m = (s32 *)data_02170248;
-                    s32 vy = *(s32 *)(obj + 4);
-                    s32 vx = *(s32 *)(obj + 0);
-                    s32 vz = *(s32 *)(obj + 8);
-                    s64 acc;
-                    s32 tx, ty, tz;
-                    s32 px, py;
-                    s32 sx, sy;
+                    const s32 *m = data_02170248;
+                    const s32 *p = data_02170204;
+                    s32 y = *(s32 *)(obj + 4);
+                    s32 x = *(s32 *)(obj + 0);
+                    s32 z = *(s32 *)(obj + 8);
+                    s32 tx = m[9] + (s32)(((s64)y * m[3] + (s64)x * m[0] + (s64)z * m[6]) >> 12);
+                    s32 ty = m[10] + (s32)(((s64)y * m[4] + (s64)x * m[1] + (s64)z * m[7]) >> 12);
+                    s32 tz = m[11] + (s32)(((s64)y * m[5] + (s64)x * m[2] + (s64)z * m[8]) >> 12);
+                    s32 px, py, sx, sy;
                     u64 inv;
                     u16 special;
                     void *e;
                     Vec3 pos;
-
-                    acc = (s64)vy * m[3];
-                    acc += (s64)vx * m[0];
-                    acc += (s64)vz * m[6];
-                    tx = m[9] + (s32)(acc >> 12);
-                    acc = (s64)vy * m[4];
-                    acc += (s64)vx * m[1];
-                    acc += (s64)vz * m[7];
-                    ty = m[10] + (s32)(acc >> 12);
-                    acc = (s64)vy * m[5];
-                    acc += (s64)vx * m[2];
-                    acc += (s64)vz * m[8];
-                    tz = m[11] + (s32)(acc >> 12);
-
-                    acc = (s64)ty * ((s32 *)data_02170204)[7];
-                    acc += (s64)tx * ((s32 *)data_02170204)[3];
-                    acc += (s64)tz * ((s32 *)data_02170204)[11];
-                    func_02002028(((s32 *)data_02170204)[15] + (s32)(acc >> 12));
-                    acc = (s64)ty * ((s32 *)data_02170204)[4];
-                    acc += (s64)tx * ((s32 *)data_02170204)[0];
-                    acc += (s64)tz * ((s32 *)data_02170204)[8];
-                    px = ((s32 *)data_02170204)[12] + (s32)(acc >> 12);
-                    acc = (s64)ty * ((s32 *)data_02170204)[5];
-                    acc += (s64)tx * ((s32 *)data_02170204)[1];
-                    acc += (s64)tz * ((s32 *)data_02170204)[9];
-                    py = ((s32 *)data_02170204)[13] + (s32)(acc >> 12);
+                    func_02002028(p[15] + (s32)((((s64)ty) * p[7] + ((s64)tx) * p[3] + ((s64)tz) * p[11]) >> 12));
+                    px = p[12] + (s32)((((s64)ty) * p[4] + ((s64)tx) * p[0] + ((s64)tz) * p[8]) >> 12);
+                    py = p[13] + (s32)((((s64)ty) * p[5] + ((s64)tx) * p[1] + ((s64)tz) * p[9]) >> 12);
                     inv = func_02001fd0();
                     sy = ((s32)(((s64)inv * py + 0x80000000LL) >> 32) + 0x1000) >> 1;
                     sy = (sy << 6) + (sy << 7);
@@ -376,161 +355,3 @@ void func_0207b398(void) {
 #undef node
 }
 #pragma pop
-s32 func_0207be40(s32 *arg0, s32 *arg1, s32 arg2, s32 arg3) {
-    s32 x = func_0201ff0c(func_020201f4(func_0201f884(arg0[0] - arg1[0]), arg2));
-    s32 y = func_0201ff0c(func_020201f4(func_0201f884(arg0[2] - arg1[2]), arg3));
-    s64 sum = (s64)x * x;
-    sum += (s64)y * y;
-    *(volatile u16 *)0x40002b0 = 1;
-    *(volatile u64 *)0x40002b8 = (u64)sum << 2;
-    while (*(volatile u16 *)0x40002b0 & 0x8000) {
-    }
-    return (*(volatile s32 *)0x40002b4 + 1) >> 1;
-}
-#pragma opt_propagation on
-extern const s16 data_0213a394[];
-s32 func_0207bee0(u8 *arg0) {
-    u8 *r4 = *(u8 **)(data_021600ac + 0x68);
-    s32 scale = 0x18;
-    s32 param = 0x3f800000;
-    Vec3 v0;
-    Vec3 v1;
-
-    if (*(u16 *)(r4 + 0x92) == 0x8000) {
-        scale = 0x12;
-        param = 0x3f8ccccd;
-    }
-
-    v0.x = (*(s32 *)(r4 + 0xfc) << 12) - data_0213a394[((*(u16 *)(r4 + 0x92) % 0x10000) >> 4) * 2] * 0x18;
-    v0.y = (*(s32 *)(r4 + 0x100) << 12) - scale * data_0213a394[((*(u16 *)(r4 + 0x92) % 0x10000) >> 4) * 2 + 1];
-    v1.x = *(s32 *)(arg0 + 0xfc) << 12;
-    v1.y = *(s32 *)(arg0 + 0x100) << 12;
-
-    if (func_0207be40(&v0.x, &v1.x, 0x3f19999a, param) < ((*(u8 *)(arg0 + 0x9d) + 0x1c) << 12)) {
-        s32 y0 = *(s32 *)(arg0 + 4);
-        s32 y1 = *(s32 *)(r4 + 4);
-        if (y1 <= y0 + 0x20000 && y1 >= y0 - 0x20000) {
-            return 1;
-        }
-    }
-    return 0;
-}
-
-s32 func_0207bff0(u8 *arg0, f32 arg1) {
-    u8 *r4 = *(u8 **)(data_021600ac + 0x68);
-    s32 scale = 0x18;
-    s32 param = 0x3f800000;
-    Vec3 v0;
-    Vec3 v1;
-
-    if (*(u16 *)(r4 + 0x92) == 0x8000) {
-        scale = 0x12;
-        param = 0x3f8ccccd;
-    }
-
-    v0.x = (*(s32 *)(r4 + 0xfc) << 12) - data_0213a394[((*(u16 *)(r4 + 0x92) % 0x10000) >> 4) * 2] * 0x18;
-    v0.y = (*(s32 *)(r4 + 0x100) << 12) - scale * data_0213a394[((*(u16 *)(r4 + 0x92) % 0x10000) >> 4) * 2 + 1];
-    v1.x = *(s32 *)(arg0 + 0xfc) << 12;
-    v1.y = *(s32 *)(arg0 + 0x100) << 12;
-
-    if ((f32)func_0207be40(&v0.x, &v1.x, 0x3f19999a, param) < (f32)((*(u8 *)(arg0 + 0x9d) + 0x1c) << 12) * arg1) {
-        s32 y0 = *(s32 *)(arg0 + 4);
-        s32 y1 = *(s32 *)(r4 + 4);
-        if (y1 <= y0 + 0x20000 && y1 >= y0 - 0x20000) {
-            return 1;
-        }
-    }
-    return 0;
-}
-
-void func_0207c124(void) {
-    u8 *node = *(u8 **)(data_021600f0 + 4);
-    u8 *obj = *(u8 **)(data_021600ac + 0x68);
-    if (*(u8 *)(node + 0) == 0) {
-        return;
-    }
-    *(u16 *)(node + 2) = 0;
-    *(u8 *)(node + 0) = 0;
-    *(u32 *)(obj + 0xac) &= ~0x800;
-    func_020477dc(obj, 2, 1);
-}
-
-void func_0207c17c(void) {
-    u8 *p = *(u8 **)(data_021600f0 + 0x10);
-    void *res = func_02021f10(0);
-    u8 *node;
-    s32 v;
-    if (*(u8 *)(p + 0) == 1) {
-        return;
-    }
-    v = *(u16 *)((u8 *)res + 0x14);
-    if (v >= 0) {
-        *(u16 *)(p + 2) = 0x1c2;
-        *(u8 *)(p + 0) = 1;
-        node = *(u8 **)(p + 4);
-        while (node != NULL) {
-            u8 *r1 = *(u8 **)(node + 0x2c);
-            if (r1 != NULL) {
-                *(u32 *)(r1 + 0xac) &= ~0x80000;
-            }
-            node = *(u8 **)(node + 0x54);
-        }
-    } else {
-        func_0210d27c(6);
-    }
-}
-
-extern s32 func_0210c2f4(void *, void *);
-extern s32 func_020bdba0(u16);
-void func_0207c200(void) {
-    u8 *p = *(u8 **)(data_021600f0 + 0x10);
-    u8 *r5;
-    u8 *obj;
-    u8 *node;
-
-    if (*(u8 *)(p + 0) == 0) {
-        return;
-    }
-    obj = *(u8 **)(data_021600ac + 0x68);
-    *(u16 *)(p + 2) = *(u16 *)(p + 2) - 1;
-    if (*(volatile u16 *)(p + 2) == 0) {
-        *(u16 *)(p + 2) = 0x1c2;
-    }
-    node = *(u8 **)(p + 4);
-    if (node == NULL) {
-        return;
-    }
-    while (node != NULL) {
-        r5 = *(u8 **)(node + 0x2c);
-        if (r5 != NULL) {
-            if (*(u16 *)(*(u8 **)(obj + 0xb0) + 4) == 0 &&
-                *(u16 *)(r5 + 0x8e) == 0x14c9) {
-                if (func_0210c2f4(r5, obj) < 0x20000) {
-                    if (func_020bdba0(*(u16 *)(*(u8 **)(r5 + 0xb0) + 0x22)) == 0) {
-                        *(u16 *)(*(u8 **)(obj + 0xb0) + 4) = *(u16 *)(r5 + 0x90);
-                    }
-                }
-            }
-            if (*(u16 *)(p + 2) == 0) {
-                *(u32 *)(r5 + 0xac) |= 0x80000;
-            }
-        }
-        node = *(u8 **)(node + 0x54);
-    }
-}
-
-void func_0207c2dc(void) {
-    u8 *p = *(u8 **)(data_021600f0 + 0x10);
-    u8 *node;
-    *(u8 *)(p + 0) = 0;
-    *(u16 *)(p + 2) = 0;
-    node = *(u8 **)(p + 4);
-    while (node != NULL) {
-        u8 *r1 = *(u8 **)(node + 0x2c);
-        if (r1 != NULL) {
-            *(u32 *)(r1 + 0xac) |= 0x80000;
-        }
-        node = *(u8 **)(node + 0x54);
-    }
-}
-

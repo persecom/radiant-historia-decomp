@@ -656,7 +656,10 @@ src/auto/main_0207A6B8.c:
     .text start:0x0207a6b8 end:0x0207b398
 
 src/auto/main_0207B398.c:
-    .text start:0x0207b398 end:0x0207c328
+    .text start:0x0207b398 end:0x0207be40
+
+src/auto/main_0207BE40.c:
+    .text start:0x0207be40 end:0x0207c328
 
 src/auto/main_0207C328.c:
     complete
