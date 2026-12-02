@@ -150,11 +150,6 @@ void func_0208a678(void) {
         }
         if (flag == 1 && ((s8)p[0x212] & 1) != 0 && (data_021626a8 & 0x800)) { p[0x212] = (s8)p[0x212] | 4; flag = 0; x7 = 1; }
         if (flag == 1) {
-            x6 = 0;
-            x7 = 0;
-            moved = 0;
-            ix = 0;
-            iy = 0;
             u16 tx = data_02162908[0];
             u16 ty = data_02162908[1];
             struct TPPos { u16 x, y, touch, validity; } pos = *(struct TPPos *)data_02162908;
