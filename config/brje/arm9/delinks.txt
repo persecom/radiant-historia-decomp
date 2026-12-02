@@ -838,7 +838,10 @@ src/auto/main_0209F684b.c:
     .text start:0x020a00ec end:0x020a033c
 
 src/auto/main_020A033C.c:
-    .text start:0x020a033c end:0x020a1234
+    .text start:0x020a033c end:0x020a0da8
+
+src/auto/main_020A0DA8.c:
+    .text start:0x020a0da8 end:0x020a1234
 
 src/auto/main_020A1234.c:
     complete

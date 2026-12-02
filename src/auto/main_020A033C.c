@@ -41,6 +41,11 @@ void func_020a033c(s32 id)
     s8 *g;
     const char *alt_kind;
     s16 links[3];
+    u16 link_pad;
+    u32 unlocked[10];
+    s16 item_req[5];
+    s16 item_args[5];
+    u16 special_slots[32];
     const char *kind;
     s16 requirement;
     s16 entry_group;
@@ -48,10 +53,6 @@ void func_020a033c(s32 id)
     s32 alt_requirement;
     s16 entry_extra;
     s16 item_base;
-    s16 item_req[5];
-    s16 item_args[5];
-    u32 unlocked[10];
-    u16 special_slots[40];
     s32 id_bit;
     s32 id_word;
     unsigned req_word;
@@ -72,7 +73,7 @@ void func_020a033c(s32 id)
 
     matched = col;
     special_count = col;
-    slot = col; /* claim restore */
+    slot = col;
     row = col - 2;
     g = data_021600b0;
     fp = func_021092d8(data_021489f8);
@@ -125,6 +126,7 @@ next_record:
     group_byte = entry_group & 0xff;
     base_arg = (s8)item_arg;
     row_byte = (s8)entry_row;
+    (void)link_pad;
 
 fill_slot:
     {
@@ -333,126 +335,3 @@ finish_file:
     } while (node != NULL);
     }
 }
-void func_020a0da8(void) {
-}
-
-void *func_020a0dac(void) {
-    return func_0210c594(0xc, data_02155c3c);
-}
-
-void func_020a0dc8(void **arg0) {
-    void *ptr;
-    while ((ptr = *arg0) != NULL) {
-        func_021168f8(arg0, ptr);
-        if (ptr != NULL) {
-            func_0210c5dc(ptr);
-        }
-    }
-}
-
-s32 func_020a0e08(void *arg0,s32 arg1) {
-s32 i=0;
-do {
-s16 *ptr=func_02116984(arg0,(u16)i);
-if(ptr[0]==arg1) return ptr[1];
-i++;
-} while(func_02116984(arg0,(u16)i)!=NULL);
-return 0;
-}
-
-extern s32 func_020123f0(const char *, const char *);
-extern char data_02148a18[];
-extern char data_02148a24[];
-extern char data_02148a2c[];
-extern char data_02148a34[];
-extern char data_02148a40[];
-extern char data_02148a48[];
-extern char data_02148a54[];
-extern char data_02148a60[];
-extern char data_02148a6c[];
-extern char data_02148a78[];
-extern char data_02148a84[];
-extern char data_02148a90[];
-extern char data_02148a9c[];
-s32 func_020a0e5c(const char *arg0) {
-    if (func_020123f0(data_02148a18, arg0) == 0) {
-        return 1;
-    }
-    if (func_020123f0(data_02148a24, arg0) == 0) {
-        return 2;
-    }
-    if (func_020123f0(data_02148a2c, arg0) == 0) {
-        return 3;
-    }
-    if (func_020123f0(data_02148a34, arg0) == 0) {
-        return 4;
-    }
-    if (func_020123f0(data_02148a40, arg0) == 0) {
-        return 5;
-    }
-    if (func_020123f0(data_02148a48, arg0) == 0) {
-        return 6;
-    }
-    if (func_020123f0(data_02148a54, arg0) == 0) {
-        return 7;
-    }
-    if (func_020123f0(data_02148a60, arg0) == 0) {
-        return 8;
-    }
-    if (func_020123f0(data_02148a6c, arg0) == 0) {
-        return 9;
-    }
-    if (func_020123f0(data_02148a78, arg0) == 0) {
-        return 10;
-    }
-    if (func_020123f0(data_02148a84, arg0) == 0) {
-        return 11;
-    }
-    if (func_020123f0(data_02148a90, arg0) == 0) {
-        return 12;
-    }
-    if (func_020123f0(data_02148a9c, arg0) != 0) {
-        return 0;
-    }
-    return 13;
-}
-
-void func_020a0fd4(s32 x,s32 y) {
-Unk14 a=data_02142c04;
-s8 *p=data_021600b0;
-if(!(*(s16 *)(p+*(s16 *)(p+0x1e8)*40+0x24e)&0x40))return;
-*(volatile u32 *)0x40004a4=0x1f00c0;
-func_020a3bbc(21);
-a.data[1]=0;a.data[2]=0;a.data[3]=128;a.data[4]=18;a.data[5]=64;a.data[6]=8;a.data[8]=128;a.data[9]=18;
-func_021098ac(&a);
-*(volatile u32 *)0x40004a4=0x1f00c0;
-switch(*(s8 *)(p+*(s16 *)(p+0x1e8)*40+0x23a)) {
-case 1:func_020a3bbc(36);break;
-case 2:func_020a3bbc(36);break;
-case 3:func_020a3bbc(5);break;
-case 4:func_020a3bbc(35);break;
-case 5:func_020a3bbc(34);break;
-case 6:func_020a3bbc(36);break;
-case 7:func_020a3bbc(36);break;
-case 8:func_020a3bbc(34);break;
-}
-{
-Unk24 table=data_02142d30;
-u16 i;
-for(i=0;i<2;i++) {
-u16 k=i*9;
-a.data[1]=table.data[k];a.data[2]=table.data[k+1];
-a.data[3]=table.data[k+2];a.data[4]=table.data[k+3];
-a.data[5]=x+table.data[k+4];a.data[6]=y+table.data[k+5];
-a.data[7]=table.data[k+6];a.data[8]=table.data[k+7];a.data[9]=table.data[k+8];
-func_021098ac(&a);
-}
-}
-{
-Unk14 b=data_02142c2c;
-if((*(s16 *)(p+*(s16 *)(p+0x1e8)*40+0x24e)&0x80) && *(s8 *)(p+*(s16 *)(p+0x1e8)*40+0x23a)==8) {
-func_020a3bbc(29);func_021098ac(&b);
-}
-}
-}
-
