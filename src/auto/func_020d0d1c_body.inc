@@ -1,10 +1,6 @@
 /* retired; body restored into main_020D0D1C.c */
 /*CUT1*/
-        if(state!=14 || ((*(u32 *)((u8 *)(data_02160260)+(0x60)))&4))break;
-        (*(u32 *)((u8 *)(data_02160260)+(0x60)))|=4;
-        {
-            u8 *head=(*(u8 **)((u8 *)(data_02160a6c)+(0xac)));s32 count=zero;
-            for(p=head;p;p=(*(u8 **)((u8 *)(p)+(0x16c))))if((*(u32 *)((u8 *)((*(u8 **)((u8 *)(p)+(0x118))))+(0x70))))++count;
+                  /*MID*/ for(p=head;p;p=(*(u8 **)((u8 *)(p)+(0x16c))))if((*(u32 *)((u8 *)((*(u8 **)((u8 *)(p)+(0x118))))+(0x70))))++count;
             for(p=head;p;p=(*(u8 **)((u8 *)(p)+(0x16c)))) {
                 s32 active;
                 if(func_020bd490(2,((u8)(*(u16 *)((u8 *)(p)+(0x90)))))) {
