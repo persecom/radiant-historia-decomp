@@ -204,7 +204,7 @@
     case 10:func_020da0dc();break;
     case 11: {
         u8 *p,*q;
-        ready = zero;
+        s32 ready = zero;
         if(++(*(u32 *)((u8 *)(st)+(4)))>8) {(*(u32 *)((u8 *)(st)+(4)))=zero;ready=one;}
         if(!ready && !(data_021626a8&1) && !data_021628f8)break;
         for(p=(*(u8 **)((u8 *)(data_02160a6c)+(0xb8)));p;p=(*(u8 **)((u8 *)(p)+(0x174)))) {
