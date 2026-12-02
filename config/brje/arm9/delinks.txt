@@ -1075,7 +1075,10 @@ src/auto/main_020C8948.c:
     .text start:0x020c8948 end:0x020c93f4
 
 src/auto/main_020C93F4.c:
-    .text start:0x020c93f4 end:0x020ca10c
+    .text start:0x020c93f4 end:0x020c9808
+
+src/auto/main_020C9808.c:
+    .text start:0x020c9808 end:0x020ca10c
 
 src/auto/main_020CA10C.c:
     .text start:0x020ca10c end:0x020cb1f4
