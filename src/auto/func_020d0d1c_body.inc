@@ -1,23 +1,6 @@
 /* retired; body restored into main_020D0D1C.c */
 /*CUT1*/
-
-                    
-        
-        for(p=(*(u8 **)((u8 *)(data_02160a6c)+(0xac)));p;p=(*(u8 **)((u8 *)(p)+(0x16c)))) {
-            if(func_020bd490(two,((u8)(*(u16 *)((u8 *)(p)+(0x90)))))) {
-                q=(*(u8 **)((u8 *)(p)+(0x118)));
-                if((*(u32 *)((u8 *)(q)+(0x70)))) value=func_020bd490(one,((u8)(*(u16 *)((u8 *)(p)+(0x90)))))-1;
-                else {(*(u32 *)((u8 *)(q)+(4)))=one;(*(u32 *)((u8 *)((*(u8 **)((u8 *)(p)+(0x118))))+(0x70)))=one;value=func_020bd490(one,((u8)(*(u16 *)((u8 *)(p)+(0x90)))))-1;}
-            } else if(func_020bd490(zero,((u8)(*(u16 *)((u8 *)(p)+(0x90)))))) {
-                q=(*(u8 **)((u8 *)(p)+(0x118)));
-                if((*(u32 *)((u8 *)(q)+(0x70)))) value=func_020bd490(one+one+one,((u8)(*(u16 *)((u8 *)(p)+(0x90)))));
-                else {(*(u32 *)((u8 *)(q)+(4)))=one;(*(u32 *)((u8 *)((*(u8 **)((u8 *)(p)+(0x118))))+(0x70)))=one;value=func_020bd490(one+one+one,((u8)(*(u16 *)((u8 *)(p)+(0x90)))));}
-            } else continue;
-            func_020d7a68(value,p,zero);
-        }
-        break;
-    }
-    case 13: {
+      case 13: {
         u8 *p,*q;u16 state,bonus=0;
         s32 ready = zero;
         if((*(u8 *)((u8 *)(data_02160204)+(0x89)))==0) {(*(u32 *)((u8 *)(mgr)+(0x7c)))&=~4u;ready=one;(*(u8 *)((u8 *)(data_02160a74)+(0x1c0)))&=0xfb;}
