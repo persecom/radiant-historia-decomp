@@ -62,6 +62,7 @@ extern void func_020d0cd4(s32,u32);
 extern s32 func_0210cbd0(void);
 #pragma push
 #pragma opt_common_subs off
+#pragma optimize_for_space on
 s32 func_020b5364(void) {
   s32 a,b,c,d,result;
   u32 mask;
