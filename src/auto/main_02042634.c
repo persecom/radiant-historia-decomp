@@ -17,7 +17,6 @@ extern u32 data_021600f0, data_021600b8, data_02160200;
 #pragma optimization_level 3
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
-#pragma peephole off
 void func_02042634(void) {
 typedef struct { s16 v[10]; } Draw;
 typedef struct { s16 v[7]; } Fill;
@@ -34,7 +33,7 @@ extern void func_0204690c(u32, s32);
 extern void func_02044ba0(u16);
 extern u32 func_0207c578(void);
 s32 zero = 0; s32 one = 1;
-  u8 *player = (u8 *)func_02021f10(zero);
+u8 *player = (u8 *)func_02021f10(zero);
 if ((*(u8 *)((u8 *)data_02160204 + 0x12a)) & 2) return;
 {
 Draw menu; Fill bars; Draw notice; Draw object; Draw hp; Draw mp;
