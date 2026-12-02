@@ -42,7 +42,7 @@ extern s32 data_02170204[];
 u8 *ctx = *(u8 **)(actor + 0x128);
 register u8 *target = *(u8 **)ctx;
 register State *state = *(State **)(ctx + 0x8c);
-  s32 zero = 0; s32 next = 0; s32 one = 1; Vec pos; u16 i;
+s32 zero = 0; s32 next = 0; s32 one = 1; Vec pos; u16 i;
 switch (state->phase) {
 case 0: {
 Node *node;
@@ -178,8 +178,8 @@ effect = (Effect *)func_020c1370(one, &pos, 0x823, one, 0x940); effect->sx = one
 func_0210d27c(0x7a); func_020331d0((u8 *)state, one, one);
 }
 for (i = 0; i < 2; i++) {
-Effect *effect = (Effect *)func_020ec950(i);
 u32 *rng = data_0216263c;
+Effect *effect = (Effect *)func_020ec950(i);
 if (i == 0) { effect->x = 0x2e000; effect->y = 0x2d000; }
 else if (i == 1) { effect->x = 0xcb000; effect->y = 0x96000; }
 effect->sx += 0x200; effect->sy += 0x200;
@@ -224,7 +224,7 @@ Node *node = (Node *)func_0205bad4(ctx);
 while (node != NULL) {
 u8 *obj = node->obj;
 if (obj != NULL && *(u8 **)(obj + 0x118) != NULL) {
-  *(s32 *)(obj + 0) = *(s32 *)(obj + 0xd4); *(s32 *)(obj + 8) = *(s32 *)(obj + 0xdc); *(s32 *)(obj + 4) = 0x12c000;
+*(s32 *)(obj + 0) = *(s32 *)(obj + 0xd4); *(s32 *)(obj + 8) = *(s32 *)(obj + 0xdc); *(s32 *)(obj + 4) = 0x12c000;
 }
 node = node->next;
 }
@@ -277,7 +277,7 @@ func_0205db90(actor, target, 4, 3); func_0210d27c(0x90); func_020331d0((u8 *)sta
 }
 }
 if (state->flags & 2) {
-s32 x, y, z, tx, ty, tz, w, px, py; s32 sx, sy; s64 inv; Effect *effect; u8 *obj;
+s32 y, x, z, ty, tx, tz, w, py, px; s32 sy, sx; s64 inv; Effect *effect; u8 *obj;
 y = *(s32 *)(target + 4); x = *(s32 *)(target + 0); z = *(s32 *)(target + 8);
 ty = data_02170248[10] + (s32)(((s64)y * data_02170248[4] + (s64)x * data_02170248[1] + (s64)z * data_02170248[7]) >> 12);
 tx = data_02170248[9] + (s32)(((s64)y * data_02170248[3] + (s64)x * data_02170248[0] + (s64)z * data_02170248[6]) >> 12);
@@ -329,35 +329,32 @@ u8 *obj = func_020dde4c((u16)(i + 1000));
 if (obj != NULL) {
 switch (obj[0x104]) {
 case 0: case 2: case 3: {
-s32 half; s32 val; u16 r; u16 range; u32 *rng;
+s32 half; s32 val; u16 r; u16 range;
 obj[0xa1] |= 2;
-rng = data_0216263c;
 half = *(s32 *)(obj + 0x78) / 2;
 if (half != 0) {
-u32 rval = rng[1] * rng[0] + rng[2];
+data_0216263c[0] = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
 range = (u16)(half * 2);
-rng[0] = rval;
-  if (range == 0) r = (u16)(rval >> 16);
-  else r = (u16)(((rval >> 16) * range) >> 16);
-  val = (s32)r - *(s32 *)(obj + 0x78) / 2;
-  } else { val = zero; }
-  *(s32 *)(obj + 0x68) = val;
-  half = *(s32 *)(obj + 0x78) / 2;
-  if (half != 0) {
-  u32 rval = rng[1] * rng[0] + rng[2];
-  range = (u16)(half * 2);
-  rng[0] = rval;
-  if (range == 0) r = (u16)(rval >> 16);
-  else r = (u16)(((rval >> 16) * range) >> 16);
-val = (s32)r - *(s32 *)(obj + 0x78) / 2;
+if (range == 0) r = (u16)(data_0216263c[0] >> 16);
+else r = (u16)(((data_0216263c[0] >> 16) * range) >> 16);
+val = (s32)r - half;
+} else { val = zero; }
+*(s32 *)(obj + 0x68) = val;
+half = *(s32 *)(obj + 0x78) / 2;
+if (half != 0) {
+data_0216263c[0] = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
+range = (u16)(half * 2);
+if (range == 0) r = (u16)(data_0216263c[0] >> 16);
+else r = (u16)(((data_0216263c[0] >> 16) * range) >> 16);
+val = (s32)r - half;
 } else { val = zero; }
 *(s32 *)(obj + 0x70) = val;
 *(s32 *)(obj + 4) += *(s32 *)(obj + 0x78);
 if (*(s32 *)(obj + 4) > 0x124) {
-rng[0] = rng[1] * rng[0] + rng[2];
-*(s32 *)(obj + 0) = (u16)(((rng[0] >> 16) * 0xf0U) >> 16) + 10;
-rng[0] = rng[1] * rng[0] + rng[2];
-*(s32 *)(obj + 4) = -((s32)(u16)(((rng[0] >> 16) * 0xc8U) >> 16) + 10);
+data_0216263c[0] = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
+*(s32 *)(obj + 0) = (u16)(((data_0216263c[0] >> 16) * 0xf0U) >> 16) + 10;
+data_0216263c[0] = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
+*(s32 *)(obj + 4) = -((s32)(u16)(((data_0216263c[0] >> 16) * 0xc8U) >> 16) + 10);
 }
 break;
 }
