@@ -1085,7 +1085,10 @@ src/auto/main_020CCD34.c:
     .text start:0x020ccd34 end:0x020cdce8
 
 src/auto/main_020CDCE8.c:
-    .text start:0x020cdce8 end:0x020cec8c
+    .text start:0x020cdce8 end:0x020cdf18
+
+src/auto/main_020CDF18.c:
+    .text start:0x020cdf18 end:0x020cec8c
 
 src/auto/main_020CEC8C.c:
     complete
