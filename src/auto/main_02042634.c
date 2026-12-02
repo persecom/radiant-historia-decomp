@@ -260,8 +260,8 @@ other.v[9] = 35 + ((*(u16 *)(g + 0x836)) * -35) / 3;
 if ((*(s32 *)(*(u8 **)(data_021600a8 + 4) + 0x848)) == 1) func_020a3bbc(0xe);
 else func_020a3bbc(0xd);
 func_021098ac(&other);
-other.v[6] = baseY + 7; other.v[5] += 8; other.v[3] = 0x14; other.v[4] = 0x14;
-other.v[8] = 0x14; other.v[9] = 0x14; other.v[7]++;
+other.v[7]++; other.v[5] += 8; other.v[6] = baseY + 7;
+other.v[3] = 0x14; other.v[4] = 0x14; other.v[8] = 0x14; other.v[9] = 0x14;
 g = *(u8 **)(data_021600a8 + 4); baseY = other.v[6];
 if ((*(s32 *)(g + 0x840)) == 0) {
 other.v[6] += (s16)(((*(u16 *)(g + 0x836)) * 10) / 3);
@@ -270,7 +270,8 @@ other.v[9] = 20 + ((*(u16 *)(g + 0x836)) * -20) / 3;
 if ((*(s32 *)(g + 0x848)) == 1) func_020a3bbc(0x20);
 else func_020a3bbc(0x1f);
 func_021098ac(&other);
-otherDetail.v[5] = other.v[5] + 0x1c; otherDetail.v[6] = baseY + 0xd; baseY = otherDetail.v[6]; g = *(u8 **)(data_021600a8 + 4);
+otherDetail.v[5] = other.v[5] + 0x1c; otherDetail.v[6] = baseY + 0xd; baseY = otherDetail.v[6];
+g = *(u8 **)(data_021600a8 + 4);
 if ((*(s32 *)(g + 0x840)) == 0) {
 otherDetail.v[6] += (s16)(((*(u16 *)(g + 0x836)) * 7) / 3);
 otherDetail.v[9] = 15 + ((*(u16 *)(g + 0x836)) * -15) / 3;
