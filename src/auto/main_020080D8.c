@@ -55,14 +55,16 @@ extern s32 func_0200808c(u8 *, s32, s32);
 extern void func_02007e0c(u8 *);
 
 #pragma opt_propagation off
-extern u8 data_0215d144[];
+
 #pragma optimization_level 3
 extern void func_0200813c(u32);
 #pragma push
 #pragma opt_scheduling off
 
+#pragma push
+#pragma opt_scheduling off
 u32 func_020080d8(u32 arg0) {
-    u32 irq = func_02008128();
+    register u32 irq asm("r0") = func_02008128();
     if ((s32)arg0 < ((s32 *)data_0215d144)[1]) {
         ((s32 *)data_0215d144)[2]++;
     }
