@@ -32,9 +32,6 @@ s32 func_0202318c(s32 mode, u16 *arg1, u8 *arg2, u8 *arg3)
   extern void func_02022584(u8 *, u16, s8, s16, s16, s16, s16);
   extern void func_020263b4(void *, u32);
   extern void func_0202647c(u8 *, s32);
-  extern void func_020d0a40(u16);
-  extern s32 func_0202e930(void);
-  extern u16 func_020d708c(s32, s32, s32, u32);
   #pragma push
 #pragma optimization_level 4
 #pragma opt_propagation off
