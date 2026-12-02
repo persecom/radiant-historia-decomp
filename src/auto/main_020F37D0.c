@@ -74,10 +74,22 @@ static inline void ProjectSpritePosition(const s32 *pos,s32 *outX,s32 *outY) {
 const s32 *m=(s32 *)data_02170248,*p=(s32 *)data_02170204;
 s32 x,y,z;
 s32 px,py,sx,sy;
+long long acc0,acc1,acc2;
 long long inv;
-x=m[9]+(s32)(((long long)pos[0]*m[0]+(long long)pos[1]*m[3]+(long long)pos[2]*m[6])>>12);
-y=m[10]+(s32)(((long long)pos[0]*m[1]+(long long)pos[1]*m[4]+(long long)pos[2]*m[7])>>12);
-z=m[11]+(s32)(((long long)pos[0]*m[2]+(long long)pos[1]*m[5]+(long long)pos[2]*m[8])>>12);
+acc0=(long long)pos[1]*m[3];
+acc1=(long long)pos[1]*m[4];
+acc0+=(long long)pos[0]*m[0];
+acc1+=(long long)pos[0]*m[1];
+acc0+=(long long)pos[2]*m[6];
+acc1+=(long long)pos[2]*m[7];
+x=m[9]+(s32)(acc0>>12);
+y=m[10]+(s32)(acc1>>12);
+acc2=(long long)pos[1]*m[5];
+acc2+=(long long)pos[0]*m[2];
+acc2+=(long long)pos[2]*m[8];
+z=m[11]+(s32)(acc2>>12);
+func_02002028(p[15]+(s32)(((long long)x*p[7]+(long long)y*p[3]+(long long)z*p[11])>>12));
+/* fall through: keep x*p[3]+y*p[7]+z*p[11] order matching TARGET below */
 func_02002028(p[15]+(s32)(((long long)x*p[3]+(long long)y*p[7]+(long long)z*p[11])>>12));
 px=p[12]+(s32)(((long long)x*p[0]+(long long)y*p[4]+(long long)z*p[8])>>12);
 py=p[13]+(s32)(((long long)x*p[1]+(long long)y*p[5]+(long long)z*p[9])>>12);
@@ -94,6 +106,9 @@ sy=192-sy;
 #pragma opt_strength_reduction off
 #pragma opt_peephole off
 
+#pragma optimization_level 3
+#pragma opt_strength_reduction off
+#pragma opt_peephole off
 void func_020f37d0(u8 *arg) {
 u8 *link,*anim;
 u8 *entity=0;
@@ -157,9 +172,12 @@ flag=0;
 if(*(u32 *)(entity+0x80)&0x1000) flag=0x8000;
 command=flag|(poly<<6)|(*(s16 *)(entity+0x9a)<<16);
 func_021205ec(0x29,&command,1);
+{
+void *ctx=data_021612c8;
 *(volatile u32 *)0x04000480=*(u16 *)(entity+0x88);
-func_0211a4d4(data_021612c8,*(s32 *)(*(u8 **)(anim+0x58)+0x10),*(s32 *)(*(u8 **)(anim+0x58)+0x14));
-func_02119da4(data_021612c8);
+func_0211a4d4(ctx,*(s32 *)(*(u8 **)(anim+0x58)+0x10),*(s32 *)(*(u8 **)(anim+0x58)+0x14));
+func_02119da4(ctx);
+}
 func_02119f1c();
 y=*(s32 *)(entity+0x100);
 x=*(s32 *)(entity+0xfc);
@@ -194,15 +212,22 @@ u8 *entry;
 u8 *start;
 s32 finished;
 s32 direction=one;
+s32 dir;
 *(s32 *)(anim+0x10)-=*(u16 *)(*(u8 **)anim+4)<<12;
 changed=one;
 *(u8 **)anim+=8;
 entry=*(u8 **)anim;
+dir=*(s32 *)(anim+8);
 if(*(s32 *)(anim+0x14)<=0) direction=zero;
+if(direction!=dir) {
 seq=*(u8 **)(anim+0x1c);
 start=*(u8 **)(seq+12);
-if(direction!=*(s32 *)(anim+8)) finished=entry>=start+*(u16 *)seq*8;
-else finished=entry<=start+*(u16 *)(seq+2)*8-8;
+finished=entry>=start+*(u16 *)seq*8;
+} else {
+seq=*(u8 **)(anim+0x1c);
+start=*(u8 **)(seq+12);
+finished=entry<=start+*(u16 *)(seq+2)*8-8;
+}
 if(link) *(s32 *)(link+0x14)=finished;
 if(finished) {
 s32 mode=*(s32 *)(anim+0x18);
