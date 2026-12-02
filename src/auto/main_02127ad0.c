@@ -221,34 +221,3 @@ void *func_02127ad0(void *arg0, void *arg1, s32 arg2) {
 extern void *func_02127e18(void *, s32);
 extern void *func_02127ad0(void *, void *, s32);
 extern void (*data_02173428[])(void *);
-void *func_02127dec(void *arg0, s32 arg1) {
-    void *ret;
-    func_0212a9f4();
-    ret = func_02127e18(arg0, arg1);
-    func_0212a9f8();
-    return ret;
-}
-
-void *func_02127e18(void *arg0, s32 arg1) {
-    void *ret = func_02127ad0((void *)1, arg0, arg1);
-    if (ret == NULL) {
-        return NULL;
-    }
-    return ret;
-}
-
-void func_02127e38(void *arg0) {
-    if (data_02173428[3] != NULL) {
-        data_02173428[3](arg0);
-    }
-}
-
-extern void func_0212a9f4(void);
-extern void func_02127e74(void *);
-extern void func_0212a9f8(void);
-void func_02127e58(void *arg0) {
-    func_0212a9f4();
-    func_02127e74(arg0);
-    func_0212a9f8();
-}
-
