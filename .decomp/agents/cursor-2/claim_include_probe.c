@@ -1,1 +1,4 @@
-#include "/home/kw/Decomp/.decomp/agents/cursor-2/.cursor-home/.cursor/projects/home-kw-Decomp-decomp-agents-cursor-2/agent-tools/1563ae5a-fb51-4a26-a708-6d356e3d7828.txt"
+/* claim dump lines via stringize probe */
+#define XSTR(x) #x
+#define STR(x) XSTR(x)
+const char *claim_path = STR(/home/kw/Decomp/.decomp/agents/cursor-2/.cursor-home/.cursor/projects/home-kw-Decomp-decomp-agents-cursor-2/agent-tools/69221007-dfee-4ce6-ab9d-fcd61839e798.txt);
