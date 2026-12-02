@@ -26,16 +26,23 @@ return mode;
       shape=(s32)(a&0xc000)>>14;
       return data_02144d6c[shape][size_bits>>30];
       }
-      static inline s32 DoubleWH_bb3c(u32 a, const u16 (*wtab)[4], s32 *pw, s32 *ph) {
-      s32 mode = Mode_bb3c(a);
-      s32 is_dbl = (mode == 0x300);
+      static inline s32 DoubleKeep_bb3c(u32 a, const u16 (*wtab)[4], const u16 (**out)[4]) {
+      *out = wtab;
+      return Mode_bb3c(a)==0x300;
+      }
+      static inline s32 WidthFrom_bb3c(u32 a, const u16 (*wtab)[4]) {
       u32 size_bits; s32 shape;
       a &= 0xc000c000;
       size_bits=a&0xc0000000;
       shape=(s32)(a&0xc000)>>14;
-      *pw = wtab[shape][size_bits>>30] >> 1;
-      *ph = data_02144d6c[shape][size_bits>>30] >> 1;
-      return is_dbl;
+      return wtab[shape][size_bits>>30];
+      }
+      static inline s32 HeightFrom_bb3c(u32 a) {
+      u32 size_bits; s32 shape;
+      a &= 0xc000c000;
+      size_bits=a&0xc0000000;
+      shape=(s32)(a&0xc000)>>14;
+      return data_02144d6c[shape][size_bits>>30];
       }
   static inline s32 Double_bb3c(u32 a) { return Mode_bb3c(a)==0x300; }
 static inline void GetDouble_bb3c(u32 a,s32 *result) { *result=Double_bb3c(a); }
