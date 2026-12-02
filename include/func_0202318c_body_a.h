@@ -1,3 +1,5 @@
+/* emptied */
+#if 0
 #ifndef FUNC_0202318C_BODY_A_INCLUDED
 #define FUNC_0202318C_BODY_A_INCLUDED
     extern s32 func_02022fb0(u8 *);
