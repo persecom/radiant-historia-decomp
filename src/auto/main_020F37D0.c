@@ -88,8 +88,6 @@ acc2=(long long)pos[1]*m[5];
 acc2+=(long long)pos[0]*m[2];
 acc2+=(long long)pos[2]*m[8];
 z=m[11]+(s32)(acc2>>12);
-func_02002028(p[15]+(s32)(((long long)x*p[7]+(long long)y*p[3]+(long long)z*p[11])>>12));
-/* fall through: keep x*p[3]+y*p[7]+z*p[11] order matching TARGET below */
 func_02002028(p[15]+(s32)(((long long)x*p[3]+(long long)y*p[7]+(long long)z*p[11])>>12));
 px=p[12]+(s32)(((long long)x*p[0]+(long long)y*p[4]+(long long)z*p[8])>>12);
 py=p[13]+(s32)(((long long)x*p[1]+(long long)y*p[5]+(long long)z*p[9])>>12);
