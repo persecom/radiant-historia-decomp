@@ -180,7 +180,7 @@ if ((*(s32 *)(g + 0x888)) == 1) func_020a3bbc(0x15);
 else func_020a3bbc(0x14);
 func_021098ac(&left);
 if ((*(u8 *)(selected + 0)) == 1 || (g = *(u8 **)(data_021600a8 + 4))[0x879] == 1) {
-leftDetail.v[6] = baseY + 0xd; leftDetail.v[5] = left.v[5] + 0x1c;
+leftDetail.v[5] = left.v[5] + 0x1c; leftDetail.v[6] = baseY + 0xd;
 g = *(u8 **)(data_021600a8 + 4); baseY = leftDetail.v[6];
 if ((*(s32 *)(g + 0x880)) == 0) {
 leftDetail.v[6] += (s16)(((*(u16 *)(g + 0x876)) * 7) / 3);
