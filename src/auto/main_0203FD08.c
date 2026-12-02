@@ -61,9 +61,8 @@ u32 func_0203fd08(void) {
     u32 screens;
     u32 one = 1;
     u32 two = 2;
-    u32 *p30 = &data_02162830;
     u32 *pbf = &data_0216bf84;
-    u8 **pm = &data_02160204;
+    u32 *p30 = &data_02162830;
     u32 *p68 = &data_02162868;
     u32 *p34 = &data_02162834;
     u32 *p1c = &data_0216281c;
@@ -71,35 +70,22 @@ u32 func_0203fd08(void) {
     func_0200781c();
     func_02007904();
     *p30 = 0x1e;
-    mgr = *pm;
     *pbf = 0;
+    mgr = data_02160204;
     *p68 = one;
     *p34 = one;
     *p1c = two;
     *p20 = two;
-    switch (mgr[0x120]) {
-    case 0: {
+    if (mgr[0x120] == 0) {
         u32 dur0 = one;
-        {
-        }
         func_0210968c(three, three - 0x13, dur0);
-        {
-        }
         func_02109790(three);
-        data_02160204[0x120] = 0;
-        break;
-    }
-    default: {
+        mgr[0x120] = 0;
+    } else {
         u32 dur1 = 1;
-        {
-        }
         func_0210968c(three, 0x10, dur1);
-        {
-        }
         func_02109790(0x10 - 13);
         data_02160204[0x120] = 0;
-        break;
-    }
     }
     data_02160204[0x11e] = 0;
     mgr = data_02160204;
