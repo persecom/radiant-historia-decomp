@@ -303,11 +303,10 @@ void func_020996e0(void) {
         s32 min1, min3, max4;
         s32 max1 = 0x1a9;
         s32 max3 = 0x31e;
+        s32 next;
         row = 0;
         if (*(volatile s16 *)(scroll + 0x36) == index) return;
         if (*(volatile u16 *)(scroll + 0x14) > index) {
-#pragma push
-#pragma optimization_level 2
             sixteen = 0xfffe;
             min1 = max1 - 0x7c;
             min3 = max3 - 0x61;
@@ -324,7 +323,6 @@ void func_020996e0(void) {
                     y = alpha + 0x23;
                     *(u16 *)(p + 2) &= sixteen;
                     *(s32 *)(p + 0x14) = y;
-                    (void)(y + 0);
                     b = row + 0x69;
                     p = (u8 *)func_0209c14c((u16)b);
                     c = row + 0x70;
@@ -396,9 +394,9 @@ void func_020996e0(void) {
                 }
                 row = (s16)(row + 1);
                 if (row >= 7) break;
-                index = (s16)(index + 1);
-            } while (*(volatile u16 *)(scroll + 0x14) > index);
-#pragma pop
+                next = (s16)(index + 1);
+                index = next;
+            } while (*(volatile u16 *)(scroll + 0x14) > next);
         }
         *(s16 *)(work + 0x736) = *(s16 *)(work + 0x734);
     }
