@@ -26,13 +26,12 @@ static inline u16 RandomStateRange_020279b8(RandomState_020279b8 *state,u16 max)
  return value;
 }
 static inline u16 Random_020279b8(u16 max) {
- RandomState_020279b8 *state=&data_0216263c;
- u32 value;
- state->seed=state->multiplier*state->seed+state->increment;
- value=state->seed>>16;
- if(max)value=(value*max)>>16;
- return value;
-}
+   u32 value;
+   data_0216263c.seed=data_0216263c.multiplier*data_0216263c.seed+data_0216263c.increment;
+   value=data_0216263c.seed>>16;
+   if(max)value=(value*max)>>16;
+   return value;
+  }
 
 static inline void Shuffle_020279b8(u8 *cells) {
  u32 i;
@@ -44,6 +43,7 @@ static inline void ShuffleSigned_020279b8(s8 *cells) {
 }
 #pragma push
 #pragma peephole off
+#pragma common_subs off
 s32 func_020279b8(u8 *self,u8 *parser) {
  u32 count=0;
  u8 *info=*(u8 **)(self+0x12c);
@@ -62,7 +62,7 @@ s32 func_020279b8(u8 *self,u8 *parser) {
  break;
  }
  case 2: {
- u8 cells[3]={0};u32 i;u8 base=(row-1)*3;
+ u8 base=(row-1)*3;u8 cells[3]={0};u32 i;
  for(i=0;i<3;i++) {u32 k=base+i;if(func_0202c820(k)==self || !func_0202c820(k))cells[count++]=k;}
  if(count==0)break;
  if(count==1) {if(func_0202e63c(self,cells[0])){func_0202b3d4(self,cells[0]);return 1;}}
