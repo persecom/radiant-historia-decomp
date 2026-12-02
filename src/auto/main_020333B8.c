@@ -76,10 +76,10 @@ u8 *e = func_020f0a5c(*(u16 *)((u8 *)data_02160204 + 0x7c));
 p[0x192] = 0x64; *(u16 *)((u8 *)data_02160a74 + 0x1e0) = zero; func_020331d0(s, 4, 1);
 }
 }
-  if ((s->flags & two) && (s->flags & 4)) {
+  if ((s->flags & 2) && (s->flags & 4)) {
   register s32 z = 0x231000; register s32 y = 0x60000; register s32 id = 0x7e7;
   vec.x = x; vec.y = y; vec.z = z; func_020c1370(1, &vec, id, 1, zero);
-  vec.z = z; vec.x = x; vec.y = y; func_020c1370(two, &vec, id, two, 0x200);
+  vec.z = z; vec.x = x; vec.y = y; func_020c1370(2, &vec, id, 2, 0x200);
 s->counter = zero; s->sound = zero; next = 3;
 }
 break;
