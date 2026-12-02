@@ -220,7 +220,6 @@ camera = (u8 *)data_02160258; *(Vec *)camera = *(Vec *)(camera + 0xc);
 }
 s->timer++;
   {
-  register s32 four = 4;
   for (i = 0; i < 5; i++) {
   s32 threshold; u16 mask; func_020332e8(v); vec.y += 0xa000;
   switch (i) {
@@ -234,7 +233,7 @@ s->timer++;
   add_xa000: vec.x += 0xa000; break;
   default: threshold = 0; break;
   }
-  mask = (u16)(four << i);
+  mask = (u16)(two << i << 1);
 if (!(s->flags & mask) && s->timer > threshold) {
 effect.mode = 2; effect.value0e = zero; effect.flags = zero; effect.value12 = zero; effect.value14 = zero;
 effect.offset.x = zero; effect.offset.y = zero; effect.offset.z = zero;
