@@ -109,15 +109,15 @@ void func_0208a678(void) {
     case 3:
     case 4:
         break;
-    case 5: {
-        u16 *tp = data_02162908;
-        x6 = 0;
-        flag = 1;
-        x7 = 0;
-        moved = 0;
-        ix = 0;
-        iy = 0;
-        if (tp[2] != 0) {
+          case 5: {
+          u16 *tp = data_02162908;
+          flag = one;
+          x6 = 0;
+          x7 = 0;
+          moved = 0;
+          ix = 0;
+          iy = 0;
+          if (tp[2] != 0) {
             p[0x212] = (s8)p[0x212] & ~2;
             if (((s8)p[0x212] & 1) != 0) {
                 if (func_020a2754(0xa3, 0xad, 0x50, 0x14) == 1) { p[0x212] = (s8)p[0x212] | 2; flag = 0; }
