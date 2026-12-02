@@ -416,6 +416,7 @@ s32 func_020b77d4(void) {
 
               {
                   u16 i;
+                  s32 one = 1;
                   tblC = *(TblC_020b77d4 *)data_02143a70;
                   for (i = 0; i < 8; i++) {
                       w = func_020c9b24(*(void **)(r9 + 0x4c), tblC.a[i].unk00, (u8)tblC.a[i].unk02);
@@ -434,7 +435,6 @@ s32 func_020b77d4(void) {
                           func_020c7894(w, (u8)tblC.a[i].unk1a);
                       }
                       if (tblC.a[i].unk02 == 2) {
-                          s32 one = 1;
                           *(u8 *)(w + 0x50) = (u8)one;
                       }
                   }
