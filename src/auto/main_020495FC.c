@@ -72,14 +72,7 @@ f;f=f->next){s32 dz;s32 R;R=((ac*)aI)->x-f->x;dz=((ac*)aI)->z-f->z;if((aj>=0?aj:
 aj=R;ad=dz;I=f;}}if(!I){goto ab;}((ac*)aI)->x=I->x;((ac*)aI)->z=I->z;J[0]=((ac*)aI)->X>>12;
 J[1]=((ac*)aI)->M>>12;Z[0]=I->a[0];Z[1]=I->a[1];ae[0]=I->b[0];ae[1]=I->b[1];func_02047778(((ac*)aI));
 if(aB==0){func_02050b0c(aI,0);func_02050b0c(aI,0x8000);}if(aB!=0){
-return;}{struct{s32 L[2];s32 ai[2];s32 aA[2];s32 av[2];}p;s32 aq;s32 ag;
-s32 aD,aE;p.L[0]=ae[0]-Z[0];p.L[1]=ae[1]-Z[1];p.ai[0]=J[0]-Z[0];p.ai[1]=J[1]-Z[1];
-aq=_s32_div_f((p.L[0]*p.ai[0]+p.L[1]*p.ai[1])*100,p.L[0]*p.L[0]+p.L[1]*p.L[1]);
-if((f64)aq<0.0||(f64)aq>100.0){d=FALSE;}else{p.aA[0]=(p.L[0]*aq)/100;p.aA[1]=(p.L[1]*aq)/100;
-p.av[0]=Z[0]+p.aA[0];p.av[1]=Z[1]+p.aA[1];ag=func_02002404(p.L[0],p.L[1]);
-aD=data_0213a394[(((ag+0x8000)%0x10000)>>4)*2+1]>>12;aE=data_0213a394[(((ag+0x8000)%0x10000)>>4)*2]>>12;
-if(p.L[0]*p.ai[1]-p.L[1]*p.ai[0]<0){J[0]=p.av[0]+aD;J[1]=p.av[1]-aE;}else{
-J[0]=p.av[0]-aD;J[1]=p.av[1]+aE;}d=TRUE;}}if(!d){goto ab;}if(((ac*)aI)->id==0&&(((ac*)aI)->D&0x20000)!=0){
+return;}d=func_02050e2c(J,Z,ae);if(!d){goto ab;}if(((ac*)aI)->id==0&&(((ac*)aI)->D&0x20000)!=0){
 goto ab;}if(((ac*)aI)->at==0x1483){goto ab;}((ac*)aI)->s=((ac*)aI)->x;((ac*)aI)->oldY=((ac*)aI)->y;((ac*)aI)->v=((ac*)aI)->z;((ac*)aI)->al=(J[0]<<12)-((ac*)aI)->x;
 ((ac*)aI)->am=(J[1]<<12)-((ac*)aI)->z;M=((ac*)aI)->z+((ac*)aI)->am;((ac*)aI)->X=((ac*)aI)->x+((ac*)aI)->al;((ac*)aI)->aG=0;((ac*)aI)->M=M;
   r=FALSE;l=0;I=NULL;for(i=0;i<20;i++){A[i]=0;}
