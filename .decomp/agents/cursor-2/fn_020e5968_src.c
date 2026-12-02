@@ -1,1 +1,40 @@
 #pragma push
+#pragma optimization_level 3
+#pragma opt_lifetimes off
+#pragma opt_common_subs off
+#pragma opt_schedule off
+void func_020e5968(void) {
+extern u8 *data_02160a74,*data_02160110,*data_02160260,*data_0216011c,*data_02160204,*data_02160a6c,*data_02160244;
+extern u16 data_021626a8,data_021626a6,data_021628f8,data_021628fa,data_02162908[];
+extern u8 * func_0202c920();
+extern void func_0202e5d8();
+extern void func_0202eac4();
+extern u8 * func_02032254();
+extern void func_02032cf4();
+extern void func_02032d74();
+extern void func_0203305c();
+extern void func_0203bae4();
+extern void func_0203c2b8();
+extern void func_0203c994();
+extern void func_0203c998();
+extern void func_0203cc60();
+extern void func_0203d1d4();
+extern void func_0203d2d4();
+extern void func_0205a6d4();
+extern void func_0205a810();
+extern s32 func_02064b3c();
+extern s32 func_02064b84();
+extern void func_020958f8();
+extern void func_02095a9c();
+extern void func_02095cb8();
+extern void func_020960dc();
+extern void func_020960f4();
+extern void func_02096360();
+extern s32 func_020981fc();
+extern void func_0209cca0();
+extern void func_0209cf68();
+extern void func_0209d0f0();
+extern void func_0209d550();
+extern void func_0209da34();
+extern void func_020a5ce4();
+extern void func_020a8810();
