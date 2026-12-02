@@ -70,7 +70,6 @@ extern void func_020bebc8(u16);
 #pragma opt_common_subs off
 #pragma opt_loop_invariants off
 #pragma scheduling off
-#pragma opt_propagation off
 
 void func_020cb320(void) {
     s32 stride = 0x50;
