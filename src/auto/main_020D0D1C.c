@@ -2,10 +2,5 @@
 #include "common.h"
 
 
-#pragma push
-#pragma optimization_level 4
-void func_020d0d1c(void)
-{
+#define DECOMP_020D0D1C_WRAPPER
 #include "func_020d0d1c_body.inc"
-}
-#pragma pop
