@@ -783,7 +783,10 @@ src/auto/main_02098268.c:
     .text start:0x02098268 end:0x02098a28
 
 src/auto/main_02098A28.c:
-    .text start:0x02098a28 end:0x020996e0
+    .text start:0x02098a28 end:0x02099480
+
+src/auto/main_02099480.c:
+    .text start:0x02099480 end:0x020996e0
 
 src/auto/main_020996E0.c:
     .text start:0x020996e0 end:0x0209a548
