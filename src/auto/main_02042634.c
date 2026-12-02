@@ -32,8 +32,8 @@ extern void func_020469ac(void);
 extern void func_0204690c(u32, s32);
 extern void func_02044ba0(u16);
 extern u32 func_0207c578(void);
-s32 zero = 0;
-u8 *player = (u8 *)func_02021f10(zero);
+s32 zero = 0; s32 white = 0x7fff;
+  u8 *player = (u8 *)func_02021f10(zero);
 if ((*(u8 *)((u8 *)data_02160204 + 0x12a)) & 2) return;
 {
 Draw menu; Fill bars; Draw notice; Draw object; Draw hp; Draw mp;
