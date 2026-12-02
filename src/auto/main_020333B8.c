@@ -42,8 +42,7 @@ extern u8 *func_020ec950(s32);
 extern s32 func_020332c8(u8 *);
 extern void func_020ec548(u8 *);
 #pragma push
-#pragma optimization_level 4
-#pragma peephole off
+#pragma optimization_level 0
 void func_020333b8(RHArg *arg) {
 typedef struct { s32 x, y, z; } Vec;
 typedef struct { u16 phase; volatile s16 timer; volatile s16 step; volatile s16 delay; u16 flags; u8 pad0a[0xe]; Vec saved; u8 pad24[0xc]; volatile s16 counter; u8 sound; } State;
@@ -58,8 +57,8 @@ switch (s->phase) {
 case 0:
 func_020d9ea8(0x28, next); *(u16 *)((u8 *)data_02160a74 + 0x1e0) = next;
 s->saved.x = *(s32 *)(p + 0); s->saved.y = *(s32 *)(p + 4); s->saved.z = *(s32 *)(p + 8);
-  func_020d907c(&s->saved); (*(u8 **)data_02160244)[0x6c] = 1;
-  func_020d9ea8(0x80000000, next); func_020d9ea8(8, 0x30); s->timer = next; next = 1; break;
+func_020d907c(&s->saved); (*(u8 **)data_02160244)[0x6c] = 1;
+func_020d9ea8(0x80000000, next); func_020d9ea8(8, 0x30); s->timer = next; next = 1; break;
 case 1:
 s->timer++; if (s->timer > 10) { s->timer = next; next = two; } break;
 case 2: {
@@ -220,22 +219,22 @@ if (s->step >= 20) { s->step = zero; func_020331d0(s, 2, 1); }
 camera = (u8 *)data_02160258; *(Vec *)camera = *(Vec *)(camera + 0xc);
 }
 s->timer++;
-  {
-  register s32 four = 4;
-  for (i = 0; i < 5; i++) {
-  s32 threshold; u16 mask; func_020332e8(v); vec.y += 0xa000;
-  switch (i) {
-  case 0: vec.y += 0xa000; threshold = 15; goto add_xa000;
-  case 1: { u8 *camera; s32 cy, cz, cx; vec.y -= 0xa000; camera = (u8 *)data_02160258; vec.x -= 0xa000;
-  cy = *(s32 *)(camera + 0x10); cz = *(s32 *)(camera + 0x14); cx = *(s32 *)(camera + 0xc);
-  threshold = 20; vec.y = cy - 0xa000; vec.z = cz; vec.x = cx - 0xa000; break; }
-  case 2: vec.y -= 0xf000; threshold = 21; vec.x += 0x37000; break;
-  case 3: vec.y -= 0x19000; threshold = 27; vec.x -= 0x14000; break;
-  case 4: vec.y -= 0x37000; threshold = 30;
-  add_xa000: vec.x += 0xa000; break;
-  default: threshold = 0; break;
-  }
-  mask = (u16)(four << i);
+{
+register s32 four = 4;
+for (i = 0; i < 5; i++) {
+s32 threshold; u16 mask; func_020332e8(v); vec.y += 0xa000;
+switch (i) {
+case 0: vec.y += 0xa000; threshold = 15; goto add_xa000;
+case 1: { u8 *camera; s32 cy, cz, cx; vec.y -= 0xa000; camera = (u8 *)data_02160258; vec.x -= 0xa000;
+cy = *(s32 *)(camera + 0x10); cz = *(s32 *)(camera + 0x14); cx = *(s32 *)(camera + 0xc);
+threshold = 20; vec.y = cy - 0xa000; vec.z = cz; vec.x = cx - 0xa000; break; }
+case 2: vec.y -= 0xf000; threshold = 21; vec.x += 0x37000; break;
+case 3: vec.y -= 0x19000; threshold = 27; vec.x -= 0x14000; break;
+case 4: vec.y -= 0x37000; threshold = 30;
+add_xa000: vec.x += 0xa000; break;
+default: threshold = 0; break;
+}
+mask = (u16)(four << i);
 if (!(s->flags & mask) && s->timer > threshold) {
 effect.mode = 2; effect.value0e = zero; effect.flags = zero; effect.value12 = zero; effect.value14 = zero;
 effect.offset.x = zero; effect.offset.y = zero; effect.offset.z = zero;
