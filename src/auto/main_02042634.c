@@ -17,7 +17,6 @@ extern u32 data_021600f0, data_021600b8, data_02160200;
 #pragma optimization_level 3
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
-#pragma opt_common_subs off
 void func_02042634(void) {
 typedef struct { s16 v[10]; } Draw;
 typedef struct { s16 v[7]; } Fill;
@@ -45,7 +44,7 @@ if ((*(u8 *)((u8 *)data_02160204 + 0x7e)) == 0) {
 u8 *current = *(u8 **)(data_021600a8 + 4); u32 idle = (*(s32 *)(current + 0x7c)); s32 i;
 menu = *(const Draw *)(const void *)data_0213f294;
 if ((*(s32 *)(current + 0x10)) == 6 && idle == 0) {
-func_020a3bbc(4); i = zero;
+func_020a3bbc(4); i = 0;
 menu.v[1] = i; menu.v[2] = i; menu.v[3] = 0x2f; menu.v[4] = 0x1b;
 menu.v[7] = 0x28a; menu.v[8] = 0x2f; menu.v[9] = 0x1b;
 for (; i < 3; i++) {
@@ -111,7 +110,7 @@ if (func_0207c578() == 1) func_020a3bbc(9);
 else if ((*(u8 *)((*(u8 **)((u8 *)data_021600f0 + 4)) + 0)) != 0) func_020a3bbc(8);
 else func_020a3bbc(7);
 func_021098ac(&hp);
-hp.v[5] += 8; hp.v[6] += 7; hp.v[3] = 0x14; hp.v[4] = 0x14; hp.v[7] += 1;
+hp.v[7] += 1; hp.v[5] += 8; hp.v[6] += 7; hp.v[3] = 0x14; hp.v[4] = 0x14;
 hp.v[8] = 0x14; hp.v[9] = 0x14;
 if (func_0207c578() == 1) func_020a3bbc(0x13);
 else if ((*(u8 *)((*(u8 **)((u8 *)data_021600f0 + 4)) + 0)) != 0) func_020a3bbc(0x12);
