@@ -75,12 +75,13 @@ const s32 *m=(s32 *)data_02170248,*p=(s32 *)data_02170204;
 s32 x,y,z;
 s32 px,py,sx,sy;
 long long inv;
-x=m[9]+(s32)(((long long)pos[0]*m[0]+(long long)pos[1]*m[3]+(long long)pos[2]*m[6])>>12);
-y=m[10]+(s32)(((long long)pos[0]*m[1]+(long long)pos[1]*m[4]+(long long)pos[2]*m[7])>>12);
-z=m[11]+(s32)(((long long)pos[0]*m[2]+(long long)pos[1]*m[5]+(long long)pos[2]*m[8])>>12);
-func_02002028(p[15]+(s32)(((long long)x*p[3]+(long long)y*p[7]+(long long)z*p[11])>>12));
-px=p[12]+(s32)(((long long)x*p[0]+(long long)y*p[4]+(long long)z*p[8])>>12);
-py=p[13]+(s32)(((long long)x*p[1]+(long long)y*p[5]+(long long)z*p[9])>>12);
+s32 px0=pos[0],py0=pos[1],pz0=pos[2];
+x=m[9]+(s32)(((long long)py0*m[3]+(long long)px0*m[0]+(long long)pz0*m[6])>>12);
+y=m[10]+(s32)(((long long)py0*m[4]+(long long)px0*m[1]+(long long)pz0*m[7])>>12);
+z=m[11]+(s32)(((long long)py0*m[5]+(long long)px0*m[2]+(long long)pz0*m[8])>>12);
+func_02002028(p[15]+(s32)(((long long)y*p[7]+(long long)x*p[3]+(long long)z*p[11])>>12));
+px=p[12]+(s32)(((long long)y*p[4]+(long long)x*p[0]+(long long)z*p[8])>>12);
+py=p[13]+(s32)(((long long)y*p[5]+(long long)x*p[1]+(long long)z*p[9])>>12);
 inv=func_02001fd0();
 sy=(s32)((inv*py+0x80000000LL)>>32);
 sy=(sy+4096)>>1;
@@ -99,7 +100,7 @@ sy=192-sy;
 #pragma opt_peephole off
 void func_020f37d0(u8 *arg) {
 u8 *link,*anim;
-u8 *entity=0;
+register u8 *entity asm("r7") = 0;
 Trip pos;
 s32 update,draw;
 if(!data_02160a6c) return;
@@ -110,7 +111,7 @@ while(entity) {
 link=*(u8 **)(entity+0x108);
 anim=*(u8 **)link;
 s32 offscreen;
-s32 one,zero;
+s32 one=1,zero=0;
 pos=*(Trip *)entity;
 update=*(s32 *)(entity+0xf8)==0;
 if(!(*(u32 *)(entity+0x80)&2)) {
@@ -135,7 +136,6 @@ ProjectSpritePosition((s32 *)&pos,&x,&y);
 offscreen=0;
 *(u32 *)(entity+0x80)|=4;
 }
-one=1;zero=0;
 if(entity[0xa1]&1) {
 *(s32 *)(entity+0x54)=4096;
 *(s32 *)(entity+0xfc)=*(s32 *)entity;
@@ -152,11 +152,10 @@ if(draw && !offscreen) {
 s32 sx=*(s32 *)(entity+0x54),sy=sx;
 s32 x,y,z;
 s32 poly=3;
+u32 flag=0;
 u32 command;
-u32 flag;
 if(((SpriteFlipFlags *)(anim+0x70))->flipX) sx*=poly-4;
 else if(((SpriteFlipFlags *)(anim+0x70))->flipY) sy*=poly-4;
-flag=0;
 if(*(u32 *)(entity+0x80)&0x1000) flag=0x8000;
 command=flag|(poly<<6)|(*(s16 *)(entity+0x9a)<<16);
 func_021205ec(0x29,&command,1);
@@ -185,33 +184,28 @@ func_0211a128();
 func_02119e4c();
 }
 if(update) {
-s32 changed=0;
+s32 changed=zero;
 s32 speed=*(s32 *)(anim+0x60)<<*(s32 *)data_02162834;
-*(s32 *)(link+0x14)=0;
+*(s32 *)(link+0x14)=zero;
 if(*(s32 *)(anim+0xc)) {
 s32 delta=(s32)(((long long)*(s32 *)(anim+0x14)*speed+2048)>>12);
 *(s32 *)(anim+0x10)+=func_02013630(delta);
 while(*(s32 *)(anim+0xc) && *(s32 *)(anim+0x10)>=(*(u16 *)(*(u8 **)anim+4)<<12)) {
 u8 *seq;
-u8 *entry;
-u8 *start;
 s32 finished;
-s32 direction=one;
-s32 dir;
+s32 fwd;
 *(s32 *)(anim+0x10)-=*(u16 *)(*(u8 **)anim+4)<<12;
 changed=one;
 *(u8 **)anim+=8;
-entry=*(u8 **)anim;
-dir=*(s32 *)(anim+8);
-if(*(s32 *)(anim+0x14)<=0) direction=zero;
-if(direction!=dir) {
+fwd=*(s32 *)(anim+0x14)>zero;
+if(fwd^*(s32 *)(anim+8)) {
 seq=*(u8 **)(anim+0x1c);
-start=*(u8 **)(seq+12);
-finished=entry>=start+*(u16 *)seq*8;
+if(*(u8 **)anim>=*(u8 **)(seq+12)+*(u16 *)seq*8) finished=one;
+else finished=zero;
 } else {
 seq=*(u8 **)(anim+0x1c);
-start=*(u8 **)(seq+12);
-finished=entry<=start+*(u16 *)(seq+2)*8-8;
+if(*(u8 **)anim<=*(u8 **)(seq+12)+*(u16 *)(seq+2)*8-8) finished=one;
+else finished=zero;
 }
 if(link) *(s32 *)(link+0x14)=finished;
 if(finished) {
@@ -223,15 +217,14 @@ seq=*(u8 **)(anim+0x1c);
 *(s32 *)(anim+0x10)=zero;
 func_02117be0(anim,zero);
 } else *(s32 *)(anim+0xc)=zero;
-seq=*(u8 **)(anim+0x1c);
-entry=*(u8 **)anim;
-start=*(u8 **)(seq+12);
-if(entry>start+*(u16 *)seq*8-8) *(u8 **)anim=start+*(u16 *)seq*8-8;
-else if(entry<start) *(u8 **)anim=start;
+if(*(u8 **)anim>*(u8 **)(*(u8 **)(anim+0x1c)+12)+*(u16 *)*(u8 **)(anim+0x1c)*8-8)
+*(u8 **)anim=*(u8 **)(*(u8 **)(anim+0x1c)+12)+*(u16 *)*(u8 **)(anim+0x1c)*8-8;
+else if(*(u8 **)anim<*(u8 **)(*(u8 **)(anim+0x1c)+12))
+*(u8 **)anim=*(u8 **)(*(u8 **)(anim+0x1c)+12);
 }
 }
 }
-if(changed && *(u16 *)(*(u8 **)anim+4)!=0) {
+if(changed && *(u16 *)(*(u8 **)anim+4)) {
 u8 *frame=**(u8 ***)anim;
 s32 type;
 *(void **)(anim+0x30)=func_021176b0(*(void **)(anim+0x34),*(u16 *)frame);
