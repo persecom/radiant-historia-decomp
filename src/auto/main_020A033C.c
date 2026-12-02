@@ -15,7 +15,7 @@ extern void func_0210c5dc(void *);
 extern s16 *func_02116984(void *, u16);
 
 extern void *func_021092d8(const char *);
-extern void func_02109444(void *);
+extern s32 func_02109444(void *);
 extern s32 func_0210cd20(void *, s32);
 extern s32 func_0210cdfc(void *, s32);
 extern u8 *data_02160200;
