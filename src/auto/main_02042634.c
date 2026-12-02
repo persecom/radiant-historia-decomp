@@ -68,7 +68,7 @@ if ((*(u8 *)(g + 0x334)) != 0) {
 if ((*(u8 *)(*(u8 **)(data_021600a8 + 4) + 0x335)) > 8) (*(u8 *)(*(u8 **)(data_021600a8 + 4) + 0x335)) = 8;
 } else (*(u8 *)(g + 0x335))--;
 (*(volatile u32 *)0x040004a4) = 0x1f0080;
-bars.v[4] = 0x100; bars.v[5] = 0x10; bars.v[6] = zero; bars.v[1] = zero;
+bars.v[4] = 0x100; bars.v[5] = 0x10; bars.v[6] = 0; bars.v[1] = 0;
 bars.v[2] = (*(u8 *)(*(u8 **)(data_021600a8 + 4) + 0x335)) * 2 - 0x10;
 ((void (*)(void *))func_021099f8)(&bars);
 bars.v[1] = 0; bars.v[2] = 0xc0 - (*(u8 *)(*(u8 **)(data_021600a8 + 4) + 0x335)) * 2;
