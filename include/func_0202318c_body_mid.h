@@ -82,4 +82,4 @@
           if((u16)(op+0x67)<=1){(*(u32 *)((u8 *)(src)+(0x8c)))|=0x1000;(*(s32 *)((u8 *)(src)+(4)))=0;};break;
       }
 #include "func_0202318c_body_b.h"
-
+/* emptied */
