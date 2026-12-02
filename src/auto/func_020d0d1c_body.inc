@@ -135,7 +135,7 @@
             for (i=zero;i<24;++i) {
                 u8 *node=(u8 *)func_02032fbc((u16)i);
                 if (node) {
-                    s16 goal=(s16)(i*19+3),y;
+                    s16 goal=(s16)(i*19+(one+one+one)),y;
                     p=(*(u8 **)((u8 *)(node)+(0)));q=(*(u8 **)((u8 *)(p)+(8)));y=(*(s16 *)((u8 *)(q)+(0xe)));
                     if (y==goal) {++found;++equal;}
                     else {s16 n;if ((s16)(y-goal)>0) {n=(s16)(y-10);if(goal>n)n=goal;}else {n=(s16)(y+10);if(goal<n)n=goal;}
