@@ -55,10 +55,8 @@ int direction, mode;
 u8 *base,*a,*node,*b,*p;
 int near, far;
 if(data_02160204[0x7e]) return;
-direction=0;
-active=direction;
-mode=active;
-node=*(u8 **)(data_02160a80[0]+0x3c);
+direction=0;active=0;mode=0;
+node=*(u8 **)(data_02160a80+0x3c);
 base=data_021600ac;
 a=*(u8 **)(base+0x68);b=*(u8 **)(base+0x370);
 while(node) {if(*(u32 *)(node+8)==0x32c9) goto found;node=*(u8 **)(node+0x38);}
@@ -300,5 +298,3 @@ else if(active&4) {if(func_02079720(b)==2) func_020477dc(a,3,1);else if(func_020
 } else func_020477dc(a,6,1);
 }
 #pragma pop
-void func_0207a6b4(void) {
-}
