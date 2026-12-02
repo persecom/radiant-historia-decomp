@@ -110,7 +110,7 @@ if (func_0207c578() == 1) func_020a3bbc(9);
 else if ((*(u8 *)((*(u8 **)((u8 *)data_021600f0 + 4)) + 0)) != 0) func_020a3bbc(8);
 else func_020a3bbc(7);
 func_021098ac(&hp);
-hp.v[7] += 1; hp.v[5] += 8; hp.v[6] += 7; hp.v[3] = 0x14; hp.v[4] = 0x14;
+hp.v[5] += 8; hp.v[6] += 7; hp.v[3] = 0x14; hp.v[4] = 0x14; hp.v[7] += 1;
 hp.v[8] = 0x14; hp.v[9] = 0x14;
 if (func_0207c578() == 1) func_020a3bbc(0x13);
 else if ((*(u8 *)((*(u8 **)((u8 *)data_021600f0 + 4)) + 0)) != 0) func_020a3bbc(0x12);
