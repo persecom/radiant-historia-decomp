@@ -408,7 +408,7 @@ if(i>=5&&i<9)*(u16*)(entry+0x28)=0x3d;
 if(i>=9)*(u16*)(entry+0x28)=0x40;
 RH_P
 }
-RH_END(i,0)
+RH_END(i,zero)
 }
 case 0x43: RH_CF(12,13fe0c,2,0x56)
 case 0x44: RH_CF(48,140068,8,0x56)
