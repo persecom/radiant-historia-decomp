@@ -232,7 +232,7 @@ s->timer++;
     add_xa000: vec.x += 0xa000; break;
     default: threshold = 0; break;
     }
-    mask = (u16)(4 << i);
+    mask = (u16)(1 << (i + 2));
   if (!(s->flags & mask) && s->timer > threshold) {
   effect.mode = 2; effect.value0e = zero; effect.flags = zero; effect.value12 = zero; effect.value14 = zero;
   effect.offset.x = zero; effect.offset.y = zero; effect.offset.z = zero;
