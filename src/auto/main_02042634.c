@@ -17,7 +17,7 @@ extern u32 data_021600f0, data_021600b8, data_02160200;
 #pragma optimization_level 3
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
-#pragma opt_propagation off
+#pragma opt_aliasing_intra off
 void func_02042634(void) {
 typedef struct { s16 v[10]; } Draw;
 typedef struct { s16 v[7]; } Fill;
