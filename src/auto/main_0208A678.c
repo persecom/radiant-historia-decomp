@@ -58,6 +58,8 @@ void func_0208a678(void) {
     s32 one = 1;
     s32 flag, x6, x7, moved;
     s16 ix, iy;
+    /* force /40 magic into early pool */
+    ix = (s16)(*(s16 *)(p + 0x1cc) / 40);
     switch (*(u16 *)(p + 0xde)) {
     case 0: {
         u8 *node = *(u8 **)(data_0216010c + 0x5f0);
