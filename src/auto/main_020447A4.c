@@ -16,11 +16,12 @@ typedef struct {u32 seed, multiplier, increment;} RandomState_0204487c;
   extern void func_0203df40(void *);
       static inline u16 random_4487c(u16 max) {
        RandomState_0204487c *state=&data_0216263c;
-       u32 value;
-       state->seed=state->multiplier*state->seed+state->increment;
-       value=state->seed>>16;
-       if(max) value=(value*max)>>16;
-       return value;
+       u32 seed;
+       seed=state->multiplier*state->seed+state->increment;
+       state->seed=seed;
+       seed>>=16;
+       if(max) seed=(seed*max)>>16;
+       return seed;
        }
 extern s32 data_02162870[2], data_02162868[2], data_02162814[2], data_02162884[2];
 static inline s32 abs_4487c(s32 x) { return x < 0 ? -x : x; }
@@ -122,7 +123,9 @@ void func_0204487c(u8 *obj) {
  s32 n=0;
  if((*(u8 **)(obj+0xb0))[13]) {
  u32 v=random_4487c((*(u8 **)(obj+0xb0))[13]*2);
- n=(s32)(u16)v-(*(u8 **)(obj+0xb0))[13];
+ u32 t=v<<16;
+ u8 *bh=*(u8 **)(obj+0xb0);
+ n=(t>>16)-bh[13];
  }
  *(u16 *)(data_02160204+0x6a)=*(u16 *)(*(u8 **)(obj+0xb0)+8)+abs_4487c(n);
  }
