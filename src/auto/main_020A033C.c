@@ -35,7 +35,12 @@ void func_020a033c(s32 id)
     extern void func_021093b0(u32);
     extern void func_02108ffc(void);
     extern void func_021167f0(void *, void *);
-    s32 col = 0;
+    s16 special_slots[32];
+    s16 item_args[5];
+    s16 item_req[5];
+    u32 unlocked[10];
+    s16 links[3];
+    s32 col;
     register s32 matched;
     void *fp;
     s32 row;
@@ -47,11 +52,6 @@ void func_020a033c(s32 id)
     s32 alt_requirement;
     s16 entry_extra;
     s16 item_base;
-    s16 special_slots[32];
-    s16 item_args[5];
-    s16 item_req[5];
-    u32 unlocked[10];
-    s16 links[3];
     s32 id_bit;
     s32 id_word;
     unsigned req_word;
@@ -70,10 +70,11 @@ void func_020a033c(s32 id)
     s32 volatile item_arg;
     s32 slot;
 
-    matched = col;
-    special_count = matched;
-    slot = matched;
-    row = matched - 2;
+    col = 0;
+    matched = 0;
+    special_count = 0;
+    slot = 0;
+    row = -2;
     g = data_021600b0;
     fp = func_021092d8(data_021489f8);
 
