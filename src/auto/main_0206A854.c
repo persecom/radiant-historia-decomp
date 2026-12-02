@@ -225,21 +225,19 @@ void func_0206a854(u8 *arg0)
 
                 sx = negativeWidth - sx;
 
-            lowerPair:
-                sy = (s16)(yProduct / 8);
+                          lowerPair:
+                  sy = (s16)(yProduct / 8);
 
-                p->y = (6 + sy / 2) * 0x1000;
+                  p->scaleX = sx;
+                  p->y = (6 + sy / 2) * 0x1000;
+                  p->scaleY = sy + 6;
 
-                p->scaleX = sx;
-                p->scaleY = sy + 6;
+                  p->active = active;
+                  if (p->timer == 8) {
+                      p->active = inactive;
+                  }
 
-                if (p->timer == 8) {
-                    p->active = inactive;
-                } else {
-                    p->active = active;
-                }
-
-                break;
+                  break;
             }
         }
     }
