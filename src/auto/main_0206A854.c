@@ -164,42 +164,54 @@ void func_0206a854(u8 *arg0)
                 h = sy + 17;
                 sx += 26;
 
-                                  p->y = h * 0x1000;
-                  p->scaleX = sx;
-                  p->scaleY = h;
+                p->y = h * 0x1000;
+                p->scaleX = sx;
+                p->scaleY = h;
 
-                  if (p->timer == 8) {
-                      e->flags &= mask;
-                  }
-                  break;
+                if (p->timer == 8) {
+                    e->flags &= mask;
+                    p->active = inactive;
+                } else {
+                    p->active = active;
+                }
+                break;
 
-              case 1:
-                  t = p->timer;
+            case 1:
+                t = p->timer;
 
-                  xProduct = t * width;
-                  yProduct = t * 8;
+                xProduct = t * width;
+                yProduct = t * 8;
 
-                  sx = (s16)(xProduct / 8);
+                sx = (s16)(xProduct / 8);
 
-                  p->x = (26 + sx / 2) * 0x1000;
+                p->x = (26 + sx / 2) * 0x1000;
 
-                  sy = (s16)(yProduct / 8);
+                sy = (s16)(yProduct / 8);
 
-                  h = sy + 17;
+                h = sy + 17;
 
-                  p->y = h * 0x1000;
-                  p->scaleX = negativeWidth - sx;
-                  p->scaleY = h;
-                  break;
+                p->y = h * 0x1000;
+                p->scaleX = negativeWidth - sx;
+                p->scaleY = h;
+
+                if (*(volatile u16 *)&p->timer == 8) {
+                    p->active = inactive;
+                } else {
+                    p->active = active;
+                }
+                do {
+                } while ((p->timer == 8) && 0);
+                break;
 
             case 2:
                 t = p->timer;
 
                 xProduct = t * width;
-                sx = (s16)(xProduct / 8);
                 yProduct = t * 5;
+                sx = (s16)(xProduct / 8);
 
                 p->x = -(sx / 2) * 0x1000;
+                sy = (s16)(yProduct / 8);
 
                 sx += 26;
 
@@ -209,20 +221,25 @@ void func_0206a854(u8 *arg0)
                 t = p->timer;
 
                 xProduct = t * width;
-                sx = (s16)(xProduct / 8);
                 yProduct = t * 5;
+                sx = (s16)(xProduct / 8);
 
                 p->x = (26 + sx / 2) * 0x1000;
+                sy = (s16)(yProduct / 8);
 
                 sx = negativeWidth - sx;
 
-                                        lowerPair:
-                  sy = (s16)(yProduct / 8);
+            lowerPair:
+                p->y = (6 + sy / 2) * 0x1000;
+                p->scaleX = sx;
+                p->scaleY = sy + 6;
 
-                  p->scaleX = sx;
-                  p->y = (6 + sy / 2) * 0x1000;
-                  p->scaleY = sy + 6;
-                  break;
+                if (p->timer == 8) {
+                    p->active = inactive;
+                } else {
+                    p->active = active;
+                }
+                break;
             }
         }
     }
