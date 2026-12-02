@@ -298,8 +298,8 @@ void func_020996e0(void) {
         }
     }
     {
-        volatile s32 index = *(s16 *)(work + 0x734);
-        u8 *scroll = work + 0x700;
+        u8 * volatile scroll = work + 0x700;
+        volatile s32 index = *(s16 *)(scroll + 0x34);
         s32 min1, min3, max4;
         s32 max1 = 0x1a9;
         s32 max3 = 0x31e;
