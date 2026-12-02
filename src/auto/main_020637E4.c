@@ -15,7 +15,7 @@ extern void func_0202d444(void *);
 extern s32 func_0202dd04(void *);
 s16 func_02063e18(void);
 #pragma push
-#pragma optimization_level 3
+#pragma optimization_level 4
 void func_020637e4(void) {
     typedef struct {
         s8 f0;
@@ -25,8 +25,9 @@ void func_020637e4(void) {
         u8 f4;
     } Info020637e4;
     u8 *p0 = *data_02160244;
-    s32 saved[9];
+    s32 count;
     s32 i;
+    s32 saved[9];
     u8 *list;
 
     *(s32 *)(p0 + 0xc) = 0x1a;
@@ -39,18 +40,16 @@ void func_020637e4(void) {
         saved[i] = -1;
     }
 
-    {
-        s32 count = 0;
-        for (i = count; i < 9; i++) {
-            u8 *cell = ((u8 **)((u8 *)data_02160244 + 8))[i];
-            u8 *node = *(u8 **)(cell + 0x10);
-            while (node != NULL && node[4] == 0) {
-                u8 *unit = *(u8 **)(node + 0);
-                node = *(u8 **)(node + 0xc);
-                if (unit != NULL) {
-                    saved[count] = (*(Info020637e4 **)(*(u8 **)(unit + 0x128) + 0x54))->f2;
-                    count++;
-                }
+    count = 0;
+    for (i = 0; i < 9; i++) {
+        u8 *cell = ((u8 **)((u8 *)data_02160244 + 8))[i];
+        u8 *node = *(u8 **)(cell + 0x10);
+        while (node != NULL && node[4] == 0) {
+            u8 *unit = *(u8 **)(node + 0);
+            node = *(u8 **)(node + 0xc);
+            if (unit != NULL) {
+                saved[count] = (*(Info020637e4 **)(*(u8 **)(unit + 0x128) + 0x54))->f2;
+                count++;
             }
         }
     }
@@ -205,7 +204,7 @@ void func_020637e4(void) {
         return;
     }
     if (func_0202dd04(list) != 0) {
-        s32 k = 0;
+        register count = 0;
         for (i = 0; i < 9; i++) {
             u8 *cell = ((u8 **)((u8 *)data_02160244 + 8))[i];
             u8 *node = *(u8 **)(cell + 0x10);
@@ -213,7 +212,7 @@ void func_020637e4(void) {
                 u8 *unit = *(u8 **)(node + 0);
                 if (unit != NULL) {
                     Info020637e4 *info = *(Info020637e4 **)(*(u8 **)(unit + 0x128) + 0x54);
-                    info->f2 = (s8)saved[k++];
+                    info->f2 = (s8)saved[count++];
                     info->f3 = -1;
                 }
                 node = *(u8 **)(node + 0xc);
