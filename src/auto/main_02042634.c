@@ -130,7 +130,7 @@ if ((*(u16 *)(player + 0x14)) == 0) func_020a3bbc(0xc);
 else if ((*(u8 *)((*(u8 **)((u8 *)data_021600f0 + 0xc)) + 0)) != 0) func_020a3bbc(0xb);
 else func_020a3bbc(0xa);
 func_021098ac(&mp);
-mp.v[7] += 1; mp.v[5] += 8; mp.v[6] += 7; mp.v[3] = 0x14; mp.v[4] = 0x14;
+mp.v[5] += 8; mp.v[6] += 7; mp.v[7] += 1; mp.v[3] = 0x14; mp.v[4] = 0x14;
 mp.v[8] = 0x14; mp.v[9] = 0x14;
 if ((*(u16 *)(player + 0x14)) == 0) func_020a3bbc(0x1c);
 else if ((*(u8 *)((*(u8 **)((u8 *)data_021600f0 + 0xc)) + 0)) != 0) func_020a3bbc(0x1b);
