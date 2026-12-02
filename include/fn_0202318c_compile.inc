@@ -92,22 +92,7 @@ s32 func_0202318c(s32 mode, u16 *arg1, u8 *arg2, u8 *arg3)
     src = arg2;
     dst = arg3;
   }
-  op = arg1[0];
-  switch (op)
-  {
-    case 0x65:
-
-    case 0x199:
-
-    case 0x1a1:
-    {
-      s32 value;
-      s32 cap;
-      if (!(func_02022fb0((u8 *) arg1) && active))
-      {
-        break;
-      }
-      #pragma push
+  #pragma push
 #pragma optimization_level 4
 #pragma opt_propagation off
 s32 func_0202318c(s32 mode, u16 *arg1, u8 *arg2, u8 *arg3)
