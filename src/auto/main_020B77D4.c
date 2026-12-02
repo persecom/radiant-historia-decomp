@@ -190,10 +190,13 @@ s32 func_020b77d4(void) {
             func_020c8640(func_020c9c10(*(void **)(w + 0x30), 2), 0x16);
         }
         {
-            u8 *w = func_020c9b24(*(void **)(data_021601ec + 0x48), 0xd, 0x12);
+            u8 *w;
             u8 *sub;
             u8 *sub2;
-            s32 c16 = 0x16;
+            u8 *slot;
+            u8 *r8 = data_021601ec;
+            slot = (u8 *)0x16;
+            w = func_020c9b24(*(void **)(r8 + 0x48), 0xd, 0x12);
             *(u16 *)(w + 0x30) = 0x25;
             *(s16 *)(w + 0x36) = 0x20;
             *(s16 *)(w + 0x38) = 0x11;
@@ -202,11 +205,13 @@ s32 func_020b77d4(void) {
             func_020c7894(w, 3);
             sub = func_020c8adc(w);
             func_020c8344(sub, 4, 1);
-            func_020c83f4(sub, *(void **)(data_021601ec + 0x88), 1, 0);
-            func_020c8640(sub, c16);
+            func_020c83f4(sub, *(void **)(r8 + 0x88), 1, 0);
+            r8 = data_021601ec;
+            func_020c8640(sub, (s32)slot);
+            slot = w;
             ((void (*)(u8 *, s32))(*(void **)(sub + 0x10)))(sub, 0x17);
             ((void (*)(u8 *, s32))(*(void **)(sub + 0x14)))(sub, 3);
-            sub2 = func_020c8b10(w);
+            sub2 = func_020c8b10(slot);
             *(u16 *)(sub2 + 0x30) = 0x25;
             *(s16 *)(sub2 + 0x34) = 0x11;
             *(s16 *)(sub2 + 0x36) = 7;
@@ -215,9 +220,9 @@ s32 func_020b77d4(void) {
             *(s16 *)(sub2 + 0x3c) = 3;
             *(s16 *)(sub2 + 0x3e) = *(s16 *)(sub2 + 0x36);
             *(s16 *)(sub2 + 0x40) = *(s16 *)(sub2 + 0x38);
-            ((void (*)(u8 *, s32))(*(void **)(w + 0x10)))(w, -5);
-            ((void (*)(u8 *, s32))(*(void **)(w + 0x14)))(w, 0x3a);
-            ((void (*)(u8 *, u8))(*(void **)(w + 0x1c)))(w, *(u8 *)(w + 0x43));
+            ((void (*)(u8 *, s32))(*(void **)(slot + 0x10)))(slot, -5);
+            ((void (*)(u8 *, s32))(*(void **)(slot + 0x14)))(slot, 0x3a);
+            ((void (*)(u8 *, u8))(*(void **)(slot + 0x1c)))(slot, *(u8 *)(slot + 0x43));
         }
         {
             u16 i;
@@ -240,6 +245,7 @@ s32 func_020b77d4(void) {
             u8 *w;
             u8 *sub;
             u8 *sub2;
+            register u8 *sub4 asm("r4");
             w = func_020c9b24(*(void **)(r9 + 0x4c), 8, 0x12);
             *(u16 *)(w + 0x30) = 0x20;
             *(s16 *)(w + 0x34) = 1;
@@ -395,20 +401,18 @@ s32 func_020b77d4(void) {
             *(s16 *)(w + 0x3e) = 0x58;
             *(s16 *)(w + 0x40) = 0x11;
             func_020c7894(w, 1);
-            sub = func_020c8adc(w);
-            func_020c8344(sub, 4, 2);
-            func_020c83f4(sub, *(void **)(r9 + 0x88), 1, 0);
-            func_020c8640(sub, 9);
-            ((void (*)(u8 *, s32))(*(void **)(sub + 0x10)))(sub, 8);
-            ((void (*)(u8 *, s32))(*(void **)(sub + 0x14)))(sub, 2);
+            sub4 = func_020c8adc(w);
+            func_020c8344(sub4, 4, 2);
+            func_020c83f4(sub4, *(void **)(r9 + 0x88), 1, 0);
+            func_020c8640(sub4, 9);
+            ((void (*)(u8 *, s32))(*(void **)(sub4 + 0x10)))(sub4, 8);
+            ((void (*)(u8 *, s32))(*(void **)(sub4 + 0x14)))(sub4, 2);
             ((void (*)(u8 *, s32))(*(void **)(w + 0x10)))(w, 0x1c);
             ((void (*)(u8 *, s32))(*(void **)(w + 0x14)))(w, 0x1c);
             ((void (*)(u8 *, u8))(*(void **)(w + 0x1c)))(w, *(u8 *)(w + 0x43));
 
             {
                 u16 i;
-                s32 stride = 0x38;
-                s32 flag1 = 1;
                 tblC = *(TblC_020b77d4 *)data_02143a70;
                 for (i = 0; i < 8; i++) {
                     w = func_020c9b24(*(void **)(r9 + 0x4c), tblC.a[i].unk00, (u8)tblC.a[i].unk02);
@@ -427,9 +431,8 @@ s32 func_020b77d4(void) {
                         func_020c7894(w, (u8)tblC.a[i].unk1a);
                     }
                     if (tblC.a[i].unk02 == 2) {
-                        *(u8 *)(w + 0x50) = (u8)flag1;
+                        *(u8 *)(w + 0x50) = 1;
                     }
-                    (void)stride;
                 }
             }
             w = func_020c9c10(*(void **)(r9 + 0x4c), 0xb);
