@@ -1004,7 +1004,10 @@ src/auto/main_020BF330.c:
     .text start:0x020bf330 end:0x020c0284
 
 src/auto/main_020C0284.c:
-    .text start:0x020c0284 end:0x020c11f4
+    .text start:0x020c0284 end:0x020c0660
+
+src/auto/main_020C0660.c:
+    .text start:0x020c0660 end:0x020c11f4
 
 src/auto/main_020C11F4.c:
     complete
