@@ -51,7 +51,7 @@ extern void func_020331b0(u8 *, s32); extern void func_020332e8(void *);
 extern void func_020ec8cc(u8 *, s32, s32); extern void func_0206e7a0(u8, void *, void *, u16);
 extern void func_020d9d10(s32, s32, s32); extern void func_0205db90(u8 *, u8 *, u16, u16);
 register u8 *p = (u8 *)arg; register State *s = (State *)arg->obj->state;
-register s32 zero = 0; register s32 two = 2; register s32 next = zero;
+register s32 two = 2; register s32 zero = 0; register s32 next = zero;
 Vec vec; EffectArgs effect; Vec temp;
 switch (s->phase) {
 case 0:
