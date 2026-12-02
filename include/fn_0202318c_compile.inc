@@ -113,10 +113,6 @@ s32 func_0202318c(s32 mode, u16 *arg1, u8 *arg2, u8 *arg3)
       {
         value = (cap * (((s32) ((u16) ((((data_0216263c[0] = (data_0216263c[1] * data_0216263c[0]) + data_0216263c[2]) >> 16) * 4) >> 16))) + 98)) / 100;
       }
-      else
-      {
-        value = (value * (((s32) ((u16) ((((data_0216263c[0] = (data_0216263c[1] * data_0216263c[0]) + data_0216263c[2]) >> 16) * 4) >> 16))) + 98)) / 100;
-      }
       #pragma push
 #pragma optimization_level 4
 #pragma opt_propagation off
