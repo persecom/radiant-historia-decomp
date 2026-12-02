@@ -255,7 +255,7 @@ item_data:
         goto fill_slot;
     }
     matched = 0;
-    if (((s32 (*)(void *))(void (*)(void))func_02109444)(fp) != 0) {
+    if (func_02109444(fp) != 0) {
         goto next_record;
     }
 
