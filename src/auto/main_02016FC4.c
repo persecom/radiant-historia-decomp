@@ -309,8 +309,8 @@ f64 func_02016fc4(s32 arg0, void *arg1, void *arg2, s32 *arg3, s32 *arg4) {
         case 0x8000:
             switch (hex_state) {
             case 1:
-                hex_ptr = hex;
                 hex_digits = 0;
+                hex_ptr = hex;
                 hex_ptr[0] = 0;
                 hex_ptr[1] = 0;
                 hex_ptr[2] = 0;
