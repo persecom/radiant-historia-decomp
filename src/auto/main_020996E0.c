@@ -299,8 +299,6 @@ void func_020996e0(void) {
         }
     }
     {
-        s32 a, b, c, d, f, g, h;
-        register s32 e;
         volatile s32 index = *(s16 *)(work + 0x734);
         u8 *scroll = work + 0x700;
         s32 min1, min3, max4;
@@ -316,6 +314,8 @@ void func_020996e0(void) {
             do {
                 entry = (u8 *)func_0209c8dc((u8)index);
                 if (entry != NULL) {
+                    s32 a, b, c, d, f, g, h;
+                    register s32 e;
                     u8 *p;
                     a = row + 0x62;
                     p = (u8 *)func_0209c14c((u16)a);
