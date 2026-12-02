@@ -1,26 +1,27 @@
 /* 16 functions from 0x020447A4 to 0x020451FC (main), found by ds-decomp. */
 #include "common.h"
 typedef struct { s32 lo; s32 hi; } Bounds_02044c98;
-extern u32 data_0216263c[3];
-extern u8 *data_0216009c;
-extern u8 *data_02155984;
-extern void func_02108c24(s32,s32);
-extern void func_02077688(void);
-extern void func_02044cfc(void);
-extern void func_020a4c98(s32);
-extern void func_020468b0(s32);
-extern void func_02052904(s32);
-extern void func_0207c124(void);
-extern void func_0203d970(void *);
-extern void func_0203df40(void *);
-    static inline u16 random_4487c(u16 max) {
-     u32 seed=data_0216263c[1]*data_0216263c[0]+data_0216263c[2];
-     u32 value;
-     data_0216263c[0]=seed;
-       value=seed>>16;
-      if(max) value=(value*max)>>16;
-      return value;
-     }
+typedef struct {u32 seed, multiplier, increment;} RandomState_0204487c;
+  extern RandomState_0204487c data_0216263c;
+  extern u8 *data_0216009c;
+  extern u8 *data_02155984;
+  extern void func_02108c24(s32,s32);
+  extern void func_02077688(void);
+  extern void func_02044cfc(void);
+  extern void func_020a4c98(s32);
+  extern void func_020468b0(s32);
+  extern void func_02052904(s32);
+  extern void func_0207c124(void);
+  extern void func_0203d970(void *);
+  extern void func_0203df40(void *);
+      static inline u16 random_4487c(u16 max) {
+       RandomState_0204487c *state=&data_0216263c;
+       u32 value;
+       state->seed=state->multiplier*state->seed+state->increment;
+       value=state->seed>>16;
+       if(max) value=(value*max)>>16;
+       return value;
+       }
 extern s32 data_02162870[2], data_02162868[2], data_02162814[2], data_02162884[2];
 static inline s32 abs_4487c(s32 x) { return x < 0 ? -x : x; }
 static inline s32 random_signed_4487c(u8 **obj) {
