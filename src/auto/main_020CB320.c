@@ -70,9 +70,12 @@ extern void func_020bebc8(u16);
 #pragma opt_common_subs off
 #pragma opt_loop_invariants off
 #pragma scheduling off
+#pragma opt_propagation off
 
 void func_020cb320(void) {
-    u8 i;
+    s32 stride = 0x50;
+    s32 two = 2;
+    u8 i = 0;
     u8 j;
     u8 k;
     u8 n;
@@ -91,29 +94,41 @@ void func_020cb320(void) {
     data_02162858[0] = (u32)func_02089550;
     data_02162854 = (u32)func_02089578;
     func_020a31c8(0xd);
-    func_021167ac(data_02160238 + 0x740, 0x2c);
-    func_021167ac(data_02160238 + 0x74c, 0x2c);
-    func_021167ac(data_02160238 + 0x758, 0x20);
-    func_021167ac(data_02160238 + 0x764, 0x20);
+    {
+        s32 sz = 0x2c;
+        func_021167ac(data_02160238 + 0x740, sz);
+        func_021167ac(data_02160238 + 0x74c, sz);
+        sz = 0x20;
+        func_021167ac(data_02160238 + 0x758, sz);
+        func_021167ac(data_02160238 + 0x764, sz);
+    }
     *(void **)(data_02160238 + 0x40) = func_020a94b8((s32)data_021512f8);
-    for (i = 0; i < 16; i++) {
-        off = i * 0x50;
-        if (i < 8) {
-            if (i == 2 || i == 3) {
-                *(void **)(data_02160238 + off + 0x60) = func_020a8604(5, 2);
-            } else {
-                *(void **)(data_02160238 + off + 0x60) = func_020a8604(4, 2);
-            }
+    {
+        s32 four = 4;
+        s32 five = 5;
+        s32 zero = 0;
+loop16:
+        if (i >= 8) goto ge8;
+        off = i * stride;
+        if ((u8)(i + 0xfe) <= 1) {
+            *(void **)(data_02160238 + off + 0x60) = func_020a8604(five, two);
         } else {
-            if (i != 8) {
-                *(void **)(data_02160238 + off + 0x60) = func_020a84b8(4, 2);
-            } else {
-                *(void **)(data_02160238 + off + 0x60) = func_020a84b8(5, 2);
-            }
+            *(void **)(data_02160238 + off + 0x60) = func_020a8604(four, two);
         }
+        goto common16;
+ge8:
+        off = i * stride;
+        if (i == 8) {
+            *(void **)(data_02160238 + off + 0x60) = func_020a84b8(five, two);
+        } else {
+            *(void **)(data_02160238 + off + 0x60) = func_020a84b8(four, two);
+        }
+common16:
         func_020a8810(*(void **)(data_02160238 + off + 0x60), 0x14);
-        func_020a9830(data_02160238 + 0x64 + off, data_02160238 + 0x98 + off, 0xf0, 0x10, 0, 0);
-        func_020a9610((u32 *)(data_02160238 + 0x98 + off), (void **)*(void **)(data_02160238 + 0x40), 1, *(void **)(data_02160238 + off + 0x60), 0, 0);
+        func_020a9830(data_02160238 + 0x64 + off, data_02160238 + 0x98 + off, 0xf0, 0x10, zero, zero);
+        func_020a9610((u32 *)(data_02160238 + 0x98 + off), (void **)*(void **)(data_02160238 + 0x40), 1, *(void **)(data_02160238 + off + 0x60), zero, zero);
+        i = (u8)(i + 1);
+        if (i < 16) goto loop16;
     }
     func_020a8810(*(void **)(data_02160238 + 0x60), 0x16);
     func_020bdf24(data_02151304);
@@ -198,40 +213,39 @@ void func_020cb320(void) {
     node = func_020cda08(2, 9);
     node[0x2] = 0;
     {
-        s32 h65 = 0x65;
-        s32 w12 = 0x12;
+        s32 a65 = 0x65;
+        s32 a12 = 0x12;
         s32 one = 1;
-        s32 two = 2;
-        s32 y20 = 0x20;
-        s32 h50 = 0x50;
-        func_020cdbc4(0xa, 0, 0x64, y20, h65, 0, w12, one, two);
-        func_020cdbc4(0xb, 0, 0x8f, y20, h65, 0, w12, one, two);
-        func_020cdbc4(0xc, 0, 0xba, y20, h65, 0, w12, one, two);
-        node = func_020cdbc4(0xd, 0, 0x24, 0x2c, h65, 0, w12, one, two);
+        s32 two2 = 2;
+        s32 z = 0;
+        func_020cdbc4(0xa, z, 0x64, 0x20, a65, z, a12, one, two2);
+        func_020cdbc4(0xb, z, 0x8f, 0x20, a65, z, a12, one, two2);
+        func_020cdbc4(0xc, z, 0xba, 0x20, a65, z, a12, one, two2);
+        node = func_020cdbc4(0xd, z, 0x24, 0x2c, a65, z, a12, one, two2);
         node[0x1f] = 3;
-        node = func_020cdbc4(0xe, 0, 0x38, 0x2c, h65, 0, w12, one, two);
-        node[0x1f] = two;
-        func_020cdbc4(0xf, 0, 0x64, h50, h65, 0, w12, one, two);
-        func_020cdbc4(0x10, 0, 0x8f, h50, h65, 0, w12, one, two);
-        func_020cdbc4(0x11, 0, 0xba, h50, h65, 0, w12, one, two);
-        node = func_020cdbc4(0x12, 0, 0x24, 0x5c, h65, 0, w12, one, two);
+        node = func_020cdbc4(0xe, z, 0x38, 0x2c, a65, z, a12, one, two2);
+        node[0x1f] = 2;
+        func_020cdbc4(0xf, z, 0x64, stride, a65, z, a12, one, two2);
+        func_020cdbc4(0x10, z, 0x8f, stride, a65, z, a12, one, two2);
+        func_020cdbc4(0x11, z, 0xba, stride, a65, z, a12, one, two2);
+        node = func_020cdbc4(0x12, z, 0x24, 0x5c, a65, z, a12, one, two2);
         node[0x1f] = 3;
-        node = func_020cdbc4(0x13, 0, 0x38, 0x5c, h65, 0, w12, one, two);
-        node[0x1f] = two;
-        func_020cdbc4(0x14, 0, 0x64, 0x80, h65, 0, w12, one, two);
-        func_020cdbc4(0x15, 0, 0x8f, 0x80, h65, 0, w12, one, two);
-        func_020cdbc4(0x16, 0, 0xba, 0x80, h65, 0, w12, one, two);
-        node = func_020cdbc4(0x17, 0, 0x24, 0x8c, h65, 0, w12, one, two);
+        node = func_020cdbc4(0x13, z, 0x38, 0x5c, a65, z, a12, one, two2);
+        node[0x1f] = 2;
+        func_020cdbc4(0x14, z, 0x64, 0x80, a65, z, a12, one, two2);
+        func_020cdbc4(0x15, z, 0x8f, 0x80, a65, z, a12, one, two2);
+        func_020cdbc4(0x16, z, 0xba, 0x80, a65, z, a12, one, two2);
+        node = func_020cdbc4(0x17, z, 0x24, 0x8c, a65, z, a12, one, two2);
         node[0x1f] = 3;
-        node = func_020cdbc4(0x18, 0, 0x38, 0x8c, h65, 0, w12, one, two);
-        node[0x1f] = two;
-        func_020cdbc4(0x19, 0, 0x64, h50, h65, 0, w12, one, two);
-        func_020cdbc4(0x1a, 0, 0x8f, h50, h65, 0, w12, one, two);
-        func_020cdbc4(0x1b, 0, 0xba, h50, h65, 0, w12, one, two);
-        node = func_020cdbc4(0x1c, 0, 0x24, 0x5c, h65, 0, w12, one, two);
+        node = func_020cdbc4(0x18, z, 0x38, 0x8c, a65, z, a12, one, two2);
+        node[0x1f] = 2;
+        func_020cdbc4(0x19, z, 0x64, stride, a65, z, a12, one, two2);
+        func_020cdbc4(0x1a, z, 0x8f, stride, a65, z, a12, one, two2);
+        func_020cdbc4(0x1b, z, 0xba, stride, a65, z, a12, one, two2);
+        node = func_020cdbc4(0x1c, z, 0x24, 0x5c, a65, z, a12, one, two2);
         node[0x1f] = 3;
-        node = func_020cdbc4(0x1d, 0, 0x38, 0x5c, h65, 0, w12, one, two);
-        node[0x1f] = two;
+        node = func_020cdbc4(0x1d, z, 0x38, 0x5c, a65, z, a12, one, two2);
+        node[0x1f] = 2;
     }
     func_020ccd34(0);
     switch (data_021512f0) {
