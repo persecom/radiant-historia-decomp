@@ -68,7 +68,7 @@ s32 z; s32 px, py; func_020331d0(s, 1, 1); func_020dd810(p, 5, next); *(s32 *)(p
 z = *(s32 *)(p + 8); px = *(s32 *)(p + 0); py = *(s32 *)(p + 4);
 func_02033274(p, px - 0x12c000, py + 0x64000, z); func_0210d27c(0x60);
 }
-if (!(s->flags & 2)) { if (func_020331f0(p) != 0) func_020331d0(s, 2, 1); }
+  if (!(s->flags & two)) { if (func_020331f0(p) != 0) func_020331d0(s, two, 1); }
 if (!(s->flags & 4)) {
 if (func_020d2af4(zero, 1, 0x1f, 1, 0x21c) != 0) {
 u8 *e = func_020f0a5c(*(u16 *)((u8 *)data_02160204 + 0x7c));
