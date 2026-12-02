@@ -17,7 +17,7 @@ typedef struct List_0211c424 { u16 count; u16 pad; Unk_0211c424 *entries; } List
 typedef struct Callbacks_0211c424 { u8 pad[0x20]; void (*before)(void *, void *, u16); void (*after)(void *, void *, u16); } Callbacks_0211c424;
 
 extern void func_02008df0(s32, void *, s32);
- extern void *data_021701f8;
+ extern u8 *data_021701f8;
 s32 func_0211c5d4(u8 *);
 static inline u16 FlipX_0211c1f8(u32 *p, s32 shape) {
     u16 x;
@@ -69,19 +69,17 @@ s32 func_0211c5e8(u8 *);
 #pragma optimization_level 4
 void func_0211c424(void *arg0, void *arg1) {
  State_0211c424 *p=(State_0211c424 *)data_021701f8;
- List_0211c424 *list=(List_0211c424 *)arg1;
- Callbacks_0211c424 *cb=(Callbacks_0211c424 *)arg0;
  u16 i;
- for(i=0;i<list->count;i++) {
+ for(i=0;i<((List_0211c424 *)arg1)->count;i++) {
   Unk_0211c424 *entry;
   void (*callback)(void *,void *,u16);
   ((State_0211c424 *)data_021701f8)->enabled=1;
-  entry=list->entries+i;
+  entry=((List_0211c424 *)arg1)->entries+i;
   p->x=entry->x;
-  callback=cb->before; p->y=entry->y; p->z=entry->z;
+  callback=((Callbacks_0211c424 *)arg0)->before; p->y=entry->y; p->z=entry->z;
   if(callback) callback(data_021701f8,arg1,i);
   if(((State_0211c424 *)data_021701f8)->enabled) func_0211c1f8(&p->x);
-  callback=cb->after;
+  callback=((Callbacks_0211c424 *)arg0)->after;
   if(callback) callback(data_021701f8,arg1,i);
  }
 }
