@@ -1,0 +1,9 @@
+CLAIM_FUNCTION_OUTPUT=/home/kw/Decomp/.decomp/agents/cursor-2/.cursor-home/.cursor/projects/home-kw-Decomp-decomp-agents-cursor-2/agent-tools/69221007-dfee-4ce6-ab9d-fcd61839e798.txt
+CLAIMED=func_020a18f8
+SOURCE=src/auto/main_020A18F8.c
+COMPILER=DS/dsi/1.1p1
+BEST_SCORE=386
+MATCH_NOTE=99.5%
+INSNS=783
+LINES=1527
+SIZE_KB=42.5
