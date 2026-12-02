@@ -428,7 +428,8 @@ s32 func_020b77d4(void) {
                         func_020c7894(w, (u8)tblC.a[i].unk1a);
                     }
                     if (tblC.a[i].unk02 == 2) {
-                        *(u8 *)(w + 0x50) = 1;
+                        s32 one = 1;
+                        *(u8 *)(w + 0x50) = (u8)one;
                     }
                 }
             }
