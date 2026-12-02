@@ -391,15 +391,15 @@ void func_020996e0(void) {
     }
 
     {
-        u8 * volatile scroll = work + 0x700;
-        volatile s32 index = *(s16 *)(scroll + 0x34);
+        volatile s32 index = *(s16 *)(work + 0x734);
+        u8 *scroll = work + 0x700;
         s32 min1;
         s32 min3;
         s32 max4;
         s32 max1 = 0x1a9;
         s32 max3 = 0x31e;
         row = 0;
-        if (*(volatile s16 *)(scroll + 0x36) == index) {
+        if (index == *(volatile s16 *)(scroll + 0x36)) {
             return;
         }
         if (*(volatile u16 *)(scroll + 0x14) > index) {
