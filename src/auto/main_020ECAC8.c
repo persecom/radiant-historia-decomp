@@ -47,7 +47,7 @@ extern void func_02119e4c(void);
 
 extern u8 data_02160ad8[];
 extern u8 data_02160ac4[];
-extern u8 data_02160ab8[];
+extern u32 data_02160ab8[];
 extern void *data_02155c3c;
 extern void func_0210db10(void *);
 extern void func_0210db58(void *);
@@ -66,8 +66,8 @@ extern s32 func_020ebd5c(void *, s32, s32);
 #pragma optimization_level 3
 s32 func_020ecac8(u8 *self, s32 id)
 {
-  u8 *new_var = data_02160ab8;
-  register s32 zero = 0;
+  register u8 *new_var asm("r5") = data_02160ab8;
+  register s32 zero asm("r4") = 0;
   char a[50];
   char b[50];
   char c[50];
@@ -140,9 +140,7 @@ s32 func_020ecac8(u8 *self, s32 id)
             entry[0] |= (u8) (bit << j);
           }
         }
-
       }
-
     }
     *((u8 **) (resource + 16)) = entries;
   }
