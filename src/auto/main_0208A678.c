@@ -110,6 +110,11 @@ void func_0208a678(void) {
     case 5: {
         u16 *tp = data_02162908;
         flag = 1;
+        x6 = 0;
+        x7 = 0;
+        moved = 0;
+        ix = 0;
+        iy = 0;
         if (tp[2] != 0) {
             p[0x212] = (s8)p[0x212] & ~2;
             if (((s8)p[0x212] & 1) != 0) {
