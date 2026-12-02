@@ -15,7 +15,8 @@ extern void func_0202d444(void *);
 extern s32 func_0202dd04(void *);
 s16 func_02063e18(void);
 #pragma push
-#pragma optimization_level 4
+#pragma optimization_level 3
+#pragma scheduling off
 void func_020637e4(void) {
     typedef struct {
         s8 f0;
@@ -25,9 +26,9 @@ void func_020637e4(void) {
         u8 f4;
     } Info020637e4;
     u8 *p0 = *data_02160244;
-    s32 count;
-    s32 i;
     s32 saved[9];
+    s32 i;
+    s32 count;
     u8 *list;
 
     *(s32 *)(p0 + 0xc) = 0x1a;
