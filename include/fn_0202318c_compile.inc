@@ -57,17 +57,17 @@
   {
     return 0;
   }
-  if (mode == 0)
-  {
-    a = arg2;
-    b = arg3;
-    dst = *((u8 **) (((u8 *) b) + 0x118));
-    if ((*((s32 *) (((u8 *) dst) + 0x70))) != 0)
+      if (mode == 0)
     {
-      active = 1;
+      b = arg3;
+      a = arg2;
+      dst = *((u8 **) (((u8 *) b) + 0x118));
+      if ((*((s32 *) (((u8 *) dst) + 0x70))) != 0)
+      {
+        active = 1;
+      }
+      src = *((u8 **) (((u8 *) a) + 0x118));
     }
-    src = *((u8 **) (((u8 *) a) + 0x118));
-  }
   else
     if (mode == 1)
   {
