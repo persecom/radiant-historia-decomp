@@ -33,7 +33,7 @@ extern void func_0204690c(u32, s32);
 extern void func_02044ba0(u16);
 extern u32 func_0207c578(void);
 s32 zero = 0; s32 white = 0x7fff;
-  u8 *player = (u8 *)func_02021f10(zero);
+u8 *player = (u8 *)func_02021f10(zero);
 if ((*(u8 *)((u8 *)data_02160204 + 0x12a)) & 2) return;
 {
 Draw menu; Fill bars; Draw notice; Draw object; Draw hp; Draw mp;
@@ -270,8 +270,7 @@ other.v[9] = 20 + ((*(u16 *)(g + 0x836)) * -20) / 3;
 if ((*(s32 *)(g + 0x848)) == 1) func_020a3bbc(0x20);
 else func_020a3bbc(0x1f);
 func_021098ac(&other);
-otherDetail.v[6] = baseY + 0xd; baseY = otherDetail.v[6];
-otherDetail.v[5] = other.v[5] + 0x1c; g = *(u8 **)(data_021600a8 + 4);
+otherDetail.v[5] = other.v[5] + 0x1c; otherDetail.v[6] = baseY + 0xd; baseY = otherDetail.v[6]; g = *(u8 **)(data_021600a8 + 4);
 if ((*(s32 *)(g + 0x840)) == 0) {
 otherDetail.v[6] += (s16)(((*(u16 *)(g + 0x836)) * 7) / 3);
 otherDetail.v[9] = 15 + ((*(u16 *)(g + 0x836)) * -15) / 3;
