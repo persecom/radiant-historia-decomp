@@ -9,16 +9,12 @@ extern void func_020ec8cc(void *, s32, s32);
 extern void func_020ec548(void *);
 static inline u16 random_0203e8c0(u16 limit) {
       u32 seed;
-      u32 hi;
-      u32 lo;
+      u32 r;
       seed = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
       data_0216263c[0] = seed;
-      hi = seed >> 16;
-      if (limit != 0) {
-        lo = limit * hi;
-        hi = lo >> 16;
-      }
-      return hi;
+      r = seed >> 16;
+      if (limit != 0) r = (limit * r) >> 16;
+      return r;
   }
 static inline s32 rand_0203e8c0(s32 max) {
     if (!max) return 0;
@@ -161,7 +157,7 @@ void func_0203e8c0(void)
       if (cfg[0x42])
       {
         r = (u16)(random_0203e8c0((u16) (cfg[0x42] * 2)) & 0xFFFFFFFFFFFFFFFFu);
-        value = r - cfg[0x42];
+        value = (s32)r - (s32)cfg[0x42];
       }
       else
       {
@@ -176,7 +172,7 @@ void func_0203e8c0(void)
       if (cfg[0x42])
       {
         r = (u16)(random_0203e8c0((u16) (cfg[0x42] * 2)) & 0xFFFFFFFFFFFFFFFFu);
-        value = r - cfg[0x42];
+        value = (s32)r - (s32)cfg[0x42];
       }
       else
       {
@@ -194,7 +190,7 @@ void func_0203e8c0(void)
       if (cfg[0x48])
       {
         r = (u16)(random_0203e8c0((u16) (cfg[0x48] * 2)) & 0xFFFFFFFFFFFFFFFFu);
-        value = r - cfg[0x48];
+        value = (s32)r - (s32)cfg[0x48];
       }
       else
       {
@@ -209,7 +205,7 @@ void func_0203e8c0(void)
       if (cfg[0x48])
       {
         r = (u16)(random_0203e8c0((u16) (cfg[0x48] * 2)) & 0xFFFFFFFFFFFFFFFFu);
-        value = r - cfg[0x48];
+        value = (s32)r - (s32)cfg[0x48];
       }
       else
       {
