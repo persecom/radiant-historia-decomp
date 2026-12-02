@@ -382,6 +382,7 @@ void func_0200ea34(u32 trigger, u32 logic, u32 keyPattern) {
     }
     func_0200f05c((u32 *)data_0215f03c[6]);
 }
+#pragma scheduling reset
 extern void func_0200e350(void);
 s32 func_0200ed20(s32 mode,s32 arg,s32 force,s32 sync) {
 switch(mode) {
