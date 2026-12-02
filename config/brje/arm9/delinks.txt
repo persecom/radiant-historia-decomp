@@ -377,7 +377,10 @@ src/auto/main_0203D7C0.c:
     .text start:0x0203d7c0 end:0x0203d970
 
 src/auto/main_0203D970.c:
-    .text start:0x0203d970 end:0x0203e8c0
+    .text start:0x0203d970 end:0x0203e5a8
+
+src/auto/main_0203E5A8.c:
+    .text start:0x0203e5a8 end:0x0203e8c0
 
 src/auto/main_0203E8C0.c:
     .text start:0x0203e8c0 end:0x0203f038
