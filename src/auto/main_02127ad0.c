@@ -1,19 +1,20 @@
 /* 40 functions from 0x02126F50 to 0x02127E74 (main), found by ds-decomp. */
 #include "common.h"
 static inline void init_playback_02127ad0(u8 *obj) {
-    *(s16 *)(obj + 0x46) = 0;
-    obj[0x6c] = 1;
-    *(s32 *)(obj + 0x54) = 0;
-    *(s32 *)(obj + 0x58) = 0;
-    *(s32 *)(obj + 0x5c) = 0;
-    *(s16 *)(obj + 0x60) = 0;
-    *(s32 *)(obj + 0x64) = 0;
-    *(s16 *)(obj + 0x68) = 0;
-    *(s16 *)(obj + 0x6a) = 0;
-    obj[0x6d] = 1;
-    obj[0x72] = 0;
-    *(s32 *)(obj + 0x88) = 0;
-
+    s32 z = 0;
+    s32 one = 1;
+    *(s16 *)(obj + 0x46) = z;
+    obj[0x6c] = one;
+    *(s32 *)(obj + 0x54) = z;
+    *(s32 *)(obj + 0x58) = z;
+    *(s32 *)(obj + 0x5c) = z;
+    *(s16 *)(obj + 0x60) = z;
+    *(s32 *)(obj + 0x64) = z;
+    *(s16 *)(obj + 0x68) = z;
+    *(s16 *)(obj + 0x6a) = z;
+    obj[0x6d] = one;
+    obj[0x72] = z;
+    *(s32 *)(obj + 0x88) = z;
 }
 
 extern void func_0212a9f4(void);
@@ -115,6 +116,8 @@ extern f32 func_020201f4(f32, f32);
 extern s32 func_0201ff0c(f32);
 #pragma optimization_level 4
 
+#pragma push
+#pragma optimization_level 3
 void *func_02127ad0(void *arg0, void *arg1, s32 arg2) {
     u8 *obj;
     s32 i;
@@ -218,6 +221,7 @@ void *func_02127ad0(void *arg0, void *arg1, s32 arg2) {
     func_0212a9e8();
     return obj;
 }
+#pragma pop
 extern void *func_02127e18(void *, s32);
 extern void *func_02127ad0(void *, void *, s32);
 extern void (*data_02173428[])(void *);
