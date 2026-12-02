@@ -87,6 +87,7 @@ s32 zero=0;
 u8 *ui=data_02160110;
 s32 tw=2;
 s32 one=1;
+s32 eight=8;
 s32 count=zero;
   if(mode==1) return;
   if(mode==2) return;
