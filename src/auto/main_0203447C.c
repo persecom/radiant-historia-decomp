@@ -336,8 +336,8 @@ if (half != 0) {
 u32 rval = rng[1] * rng[0] + rng[2];
 range = (u16)(half * 2);
 rng[0] = rval;
-  r = (u16)(rval >> 16);
-  if (range != 0) r = (u16)((r * range) >> 16);
+  if (range == 0) r = (u16)(rval >> 16);
+  else r = (u16)(((rval >> 16) * range) >> 16);
   val = (s32)r - *(s32 *)(obj + 0x78) / 2;
   } else { val = zero; }
   *(s32 *)(obj + 0x68) = val;
@@ -346,8 +346,8 @@ rng[0] = rval;
   u32 rval = rng[1] * rng[0] + rng[2];
   range = (u16)(half * 2);
   rng[0] = rval;
-  r = (u16)(rval >> 16);
-  if (range != 0) r = (u16)((r * range) >> 16);
+  if (range == 0) r = (u16)(rval >> 16);
+  else r = (u16)(((rval >> 16) * range) >> 16);
 val = (s32)r - *(s32 *)(obj + 0x78) / 2;
 } else { val = zero; }
 *(s32 *)(obj + 0x70) = val;
