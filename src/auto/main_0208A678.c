@@ -113,7 +113,7 @@ void func_0208a678(void) {
         break;
           case 5: {
           u16 *tp = data_02162908;
-          flag = one;
+          flag = 1;
           x6 = 0;
           x7 = 0;
           moved = 0;
