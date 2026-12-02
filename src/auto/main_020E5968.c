@@ -96,8 +96,9 @@ extern void func_0210d27c();
       s32 tw=2;
       s32 one=1;
       s32 count=zero;
+      if(mode==1) return;
+      if(mode==2) return;
       s32 e=0xe;
-      if(mode==1||mode==2) return;
     if(!((*(u8 *)((u8 *)(p)+(0x1c0)))&4)) {
         if(((*(u8 *)((u8 *)(p)+(0x1c0)))&1) && !((*(u8 *)((u8 *)(p)+(0x1c0)))&2)) {
             if(func_02064b84(6,5,0x22,e) || (data_021626a8&(0x810-e))) {
