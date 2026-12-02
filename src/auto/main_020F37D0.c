@@ -76,7 +76,7 @@ extern void func_02117be0(void *,s32);
 extern void *func_021176b0(void *,u16);
 extern void func_02118eec(void *,s32),func_02118ed0(void *,s32,s32),func_02118eb4(void *,u16),func_02118e94(void *,s32,s32);
 static inline void ProjectSpritePosition(const s32 *pos,s32 *outX,s32 *outY) {
-const s32 *m=(s32 *)data_02170248,*p=(s32 *)data_02170204;
+const s32 *m=data_02170248,*p=data_02170204;
 s32 x,y,z;
 s32 px,py,sx,sy;
 long long inv;
