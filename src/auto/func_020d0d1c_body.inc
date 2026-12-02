@@ -140,7 +140,7 @@
                     if (y==goal) {++found;++equal;}
                     else {s16 n;if ((s16)(y-goal)>0) {n=(s16)(y-10);if(goal>n)n=goal;}else {n=(s16)(y+10);if(goal<n)n=goal;}
                         func_0209353c((*(u16 *)((u8 *)(q)+(0))),20,n);++found;if(found>11||i>=11)func_02093424(q,zero);}
-                    if ((*(u8 *)((u8 *)(p)+(0x17)))==3) func_0209353c((*(u16 *)((u8 *)(q)+(0))),100,goal);
+                    if ((*(u8 *)((u8 *)(p)+(0x17)))==(one+one+one)) func_0209353c((*(u16 *)((u8 *)(q)+(0))),100,goal);
                 }
             }
             if (equal>11||(*(u16 *)((u8 *)(data_02160090)+(0x38)))==equal) {
