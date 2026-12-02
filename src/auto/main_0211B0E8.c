@@ -28,14 +28,17 @@ return mode;
       shape=(s32)a>>14;
       return data_02144d6c[shape][size_bits>>30];
       }
-      static inline void WH_bb3c(u32 a, const u16 (*wtab)[4], s32 *pw, s32 *ph) {
+      typedef struct { s32 w, h; } WH_bb3c_t;
+      static inline WH_bb3c_t WH_bb3c(u32 a, const u16 (*wtab)[4]) {
+      WH_bb3c_t r;
       u32 size_bits; s32 shape;
       a &= 0xc000c000;
       size_bits=a&0xc0000000;
       a &= 0xc000;
       shape=(s32)a>>14;
-      *pw = wtab[shape][size_bits>>30];
-      *ph = data_02144d6c[shape][size_bits>>30];
+      r.w = wtab[shape][size_bits>>30];
+      r.h = data_02144d6c[shape][size_bits>>30];
+      return r;
       }
   static inline s32 Double_bb3c(u32 a) { return Mode_bb3c(a)==0x300; }
 static inline void GetDouble_bb3c(u32 a,s32 *result) { *result=Double_bb3c(a); }
@@ -350,10 +353,13 @@ void func_0211bb3c(const s32 *m, u32 *sprite, const Vec2_bb3c *tr2) {
     pos.y = y << 12;
     if (Mode_bb3c(*sprite) == 0x300) {
         u32 attr = *sprite & 0xc000c000;
-        u32 size = (attr & 0xc0000000) >> 30;
-        s32 shape = (s32)(attr & 0xc000) >> 14;
-        w = data_02144d84[shape][size];
-        h = data_02144d6c[shape][size];
+        u32 size_bits = attr & 0xc0000000;
+        attr &= 0xc000;
+        {
+            s32 shape = (s32)attr >> 14;
+            w = data_02144d84[shape][size_bits >> 30];
+            h = data_02144d6c[shape][size_bits >> 30];
+        }
         pos.x += w << 11;
         pos.y += h << 11;
     }
