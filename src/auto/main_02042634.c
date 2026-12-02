@@ -45,7 +45,7 @@ if ((*(u8 *)((u8 *)data_02160204 + 0x7e)) == 0) {
 u8 *current = *(u8 **)(data_021600a8 + 4); u32 idle = (*(s32 *)(current + 0x7c)); s32 i;
 menu = *(const Draw *)(const void *)data_0213f294;
 if ((*(s32 *)(current + 0x10)) == 6 && idle == 0) {
-func_020a3bbc(4); i = 0;
+func_020a3bbc(4); i = zero;
 menu.v[1] = i; menu.v[2] = i; menu.v[3] = 0x2f; menu.v[4] = 0x1b;
 menu.v[7] = 0x28a; menu.v[8] = 0x2f; menu.v[9] = 0x1b;
 for (; i < 3; i++) {
