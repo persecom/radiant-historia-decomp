@@ -70,11 +70,11 @@ void func_020a033c(s32 id)
     s32 volatile item_arg;
     s32 slot;
 
-    g = data_021600b0;
     matched = col;
     special_count = col;
     slot = col;
     row = col - 2;
+    g = data_021600b0;
     fp = func_021092d8(data_021489f8);
 
     if (fp == NULL) {
