@@ -548,7 +548,10 @@ src/auto/main_0205DF48.c:
     .text start:0x0205df48 end:0x0205ee3c
 
 src/auto/main_0205EE3C.c:
-    .text start:0x0205ee3c end:0x0205fa44
+    .text start:0x0205ee3c end:0x0205f6cc
+
+src/auto/main_0205F6CC.c:
+    .text start:0x0205f6cc end:0x0205fa44
 
 src/auto/main_0205FA44.c:
     .text start:0x0205fa44 end:0x020607f4
