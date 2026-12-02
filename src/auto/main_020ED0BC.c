@@ -143,8 +143,6 @@ extern void func_02008f24(void *, void *);
 extern void func_02001508(void *, void *, void *);
 extern void func_02001160(void *, void *, s32, s32, s32);
 extern void func_020055b0(void *);
-#pragma push
-#pragma optimization_level 0
 #pragma opt_schedule off
 void func_020ed4c4(void *arg0, void *arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5) {
       typedef struct { s32 x, y, z; } Vec3_020ed4c4;
