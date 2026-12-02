@@ -162,9 +162,7 @@ s32 func_0202318c(s32 mode, u16 *arg1, u8 *arg2, u8 *arg3)
       func_020bfd78(0x80, 0x60, 1, 8, value, b, *((u16 *) (((u8 *) b) + 0x90)), 0);
       break;
     }
-    /*__RESTORE_CONT__*/
-  }
-  return 0;
+    #include "fn_0202318c_compile.inc"
 }
 #pragma pop
 
