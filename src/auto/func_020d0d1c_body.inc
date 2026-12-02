@@ -1,6 +1,5 @@
 /* retired; body restored into main_020D0D1C.c */
-                  
-            } else if ((*(u8 *)((u8 *)(data_02160204)+(0x8d)))==2) {
+
                 for (p=(*(u8 **)((u8 *)(data_02160a6c)+(0xb8)));p;p=(*(u8 **)((u8 *)(p)+(0x174)))) {
                     (*(u32 *)((u8 *)(p)+(0x80)))|=2;
                     if (func_020d0200(p)) (*(u32 *)((u8 *)(p)+(0x80)))&=~2u;
