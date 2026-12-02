@@ -205,14 +205,11 @@ s32 func_020b77d4(void) {
             sub = func_020c8adc(w);
             func_020c8344(sub, 4, 1);
             func_020c83f4(sub, *(void **)(data_021601ec + 0x88), 1, 0);
-            {
-                s32 arg1 = (s32)slot;
-                slot = data_021601ec;
-                func_020c8640(sub, arg1);
-            }
+            func_020c8640(sub, (s32)slot);
+            slot = w;
             ((void (*)(u8 *, s32))(*(void **)(sub + 0x10)))(sub, 0x17);
             ((void (*)(u8 *, s32))(*(void **)(sub + 0x14)))(sub, 3);
-            sub2 = func_020c8b10(w);
+            sub2 = func_020c8b10(slot);
             *(u16 *)(sub2 + 0x30) = 0x25;
             *(s16 *)(sub2 + 0x34) = 0x11;
             *(s16 *)(sub2 + 0x36) = 7;
@@ -221,26 +218,26 @@ s32 func_020b77d4(void) {
             *(s16 *)(sub2 + 0x3c) = 3;
             *(s16 *)(sub2 + 0x3e) = *(s16 *)(sub2 + 0x36);
             *(s16 *)(sub2 + 0x40) = *(s16 *)(sub2 + 0x38);
-            ((void (*)(u8 *, s32))(*(void **)(w + 0x10)))(w, -5);
-            ((void (*)(u8 *, s32))(*(void **)(w + 0x14)))(w, 0x3a);
-            ((void (*)(u8 *, u8))(*(void **)(w + 0x1c)))(w, *(u8 *)(w + 0x43));
-            {
-                u16 i;
-                tblB = *(TblB_020b77d4 *)data_021439b4;
-                for (i = 0; i < 2; i++) {
-                    u8 *wb = func_020c9b24(*(void **)(slot + 0x48), tblB.a[i].unk00, 4);
-                    func_020c8344(wb, tblB.a[i].unk0c, tblB.a[i].unk0e);
-                    func_020c8640(wb, tblB.a[i].unk0a);
-                    func_020c8598(wb, 1);
-                    func_020c738c(wb, tblB.a[i].unk06, tblB.a[i].unk06);
-                    ((void (*)(u8 *, s16))(*(void **)(wb + 0x10)))(wb, tblB.a[i].unk02);
-                    ((void (*)(u8 *, s16))(*(void **)(wb + 0x14)))(wb, tblB.a[i].unk04);
-                }
-            }
-            func_020c84e8(func_020c9c10(*(void **)(slot + 0x48), 0xb), 0xc8, 0x1c);
-            func_02112e80();
-            func_02113630(slot + 0x60, slot + 0x74);
+            ((void (*)(u8 *, s32))(*(void **)(slot + 0x10)))(slot, -5);
+            ((void (*)(u8 *, s32))(*(void **)(slot + 0x14)))(slot, 0x3a);
+            ((void (*)(u8 *, u8))(*(void **)(slot + 0x1c)))(slot, *(u8 *)(slot + 0x43));
         }
+        {
+            u16 i;
+            tblB = *(TblB_020b77d4 *)data_021439b4;
+            for (i = 0; i < 2; i++) {
+                u8 *w = func_020c9b24(*(void **)(data_021601ec + 0x48), tblB.a[i].unk00, 4);
+                func_020c8344(w, tblB.a[i].unk0c, tblB.a[i].unk0e);
+                func_020c8640(w, tblB.a[i].unk0a);
+                func_020c8598(w, 1);
+                func_020c738c(w, tblB.a[i].unk06, tblB.a[i].unk06);
+                ((void (*)(u8 *, s16))(*(void **)(w + 0x10)))(w, tblB.a[i].unk02);
+                ((void (*)(u8 *, s16))(*(void **)(w + 0x14)))(w, tblB.a[i].unk04);
+            }
+        }
+        func_020c84e8(func_020c9c10(*(void **)(data_021601ec + 0x48), 0xb), 0xc8, 0x1c);
+        func_02112e80();
+        func_02113630(data_021601ec + 0x60, data_021601ec + 0x74);
         {
             u8 *r9 = data_021601ec;
             u8 *w;
