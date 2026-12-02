@@ -36,21 +36,21 @@ void func_020a033c(s32 id)
     extern void func_02108ffc(void);
     extern void func_021167f0(void *, void *);
     s32 col = 0;
-    s32 matched;
+    register s32 matched;
     void *fp;
-    long row;
+    s32 row;
     s8 *g;
     const char *alt_kind;
     const char *kind;
-    s16 requirement;
+    register s32 requirement;
     s16 entry_group;
-    s16 entry_value;
     s32 alt_requirement;
     s16 entry_extra;
     s16 item_base;
-    u16 special_slots[32];
-    s16 item_args[5];
+    s16 top_pad[4];
+    s16 special_slots[32];
     s16 item_req[5];
+    s16 item_args[5];
     u32 unlocked[10];
     s16 links[3];
     s32 id_bit;
@@ -72,9 +72,9 @@ void func_020a033c(s32 id)
     s32 slot;
 
     matched = col;
-    special_count = col;
-    slot = col;
-    row = col - 2;
+    special_count = matched;
+    slot = matched;
+    row = matched - 2;
     g = data_021600b0;
     fp = func_021092d8(data_021489f8);
 
@@ -103,7 +103,7 @@ next_record:
     links[2] = (s16)func_0210cdfc(fp, i);
     requirement = (s16)(u16)func_0210cdfc(fp, i);
     entry_group = (s16)(u16)func_0210cdfc(fp, i);
-    entry_value = (s16)(u16)func_0210cdfc(fp, i);
+    entry_value_unsigned = (s16)(u16)func_0210cdfc(fp, i);
     alt_requirement = (s16)func_0210cdfc(fp, i);
     alt_kind = (const char *)func_0210cd20(fp, i);
     entry_extra = (s16)(u16)func_0210cdfc(fp, i);
@@ -116,7 +116,6 @@ next_record:
             item_args[i] = (s16)func_0210cdfc(fp, zero);
         }
     }
-    entry_value_unsigned = (u16)entry_value;
     id_bit = entry_id % 32;
     id_word = entry_id / 32;
     req_word = requirement / 32;
@@ -228,7 +227,7 @@ item_data:
                 for (j = 0; j < 3; ++j) {
                     *(s16 *)(entry + 0x240 + j * 2) = links[j];
                 }
-                special_slots[special_count] = (u16)slot;
+                special_slots[special_count] = (s16)slot;
                 special_count = (u8)(special_count + 1);
             }
             node[0] = (s16)entry_id;
@@ -256,7 +255,7 @@ item_data:
         goto fill_slot;
     }
     matched = 0;
-    if (((s32 (*)(void *))(void (*)(void))func_02109444)(fp) != 0) {
+    if (func_02109444(fp) != 0) {
         goto next_record;
     }
 
@@ -301,6 +300,7 @@ finish_file:
             }
         }
     }
+    i = top_pad[0];
     i = 0;
     func_02108ffc();
     *(s16 *)(g + 0x1f8) = 0;
