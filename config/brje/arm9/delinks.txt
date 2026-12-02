@@ -190,7 +190,10 @@ src/auto/main_02016018.c:
     .text start:0x02016018 end:0x02016fc4
 
 src/auto/main_02016FC4.c:
-    .text start:0x02016fc4 end:0x02017f74
+    .text start:0x02016fc4 end:0x02017edc
+
+src/auto/main_02017EDC.c:
+    .text start:0x02017edc end:0x02017f74
 
 src/auto/main_02017F74.c:
     .text start:0x02017f74 end:0x02018c20
