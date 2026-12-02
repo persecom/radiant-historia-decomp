@@ -27,11 +27,9 @@ static inline u16 RandomStateRange_020279b8(RandomState_020279b8 *state,u16 max)
 }
   static inline u16 Random_020279b8(u16 max) {
      RandomState_020279b8 *state=&data_0216263c;
-     u32 seed=state->seed, mul=state->multiplier, inc=state->increment;
      u32 value;
-     seed=mul*seed+inc;
-     state->seed=seed;
-     value=seed>>16;
+     state->seed=state->multiplier*state->seed+state->increment;
+     value=state->seed>>16;
      if(max)value=(value*max)>>16;
      return value;
     }
@@ -65,8 +63,8 @@ s32 func_020279b8(u8 *self,u8 *parser) {
  break;
  }
  case 2: {
- u8 cells[3]={0};u32 i;u32 k;u8 base=(row-1)*3;
- for(i=0;i<3;i++) {k=base+i;if(func_0202c820(k)==self || !func_0202c820(k))cells[count++]=k;}
+ u8 cells[3]={0};u32 i;u8 base=(row-1)*3;
+ for(i=0;i<3;i++) {u32 k=base+i;if(func_0202c820(k)==self || !func_0202c820(k))cells[count++]=k;}
  if(count==0)break;
  if(count==1) {if(func_0202e63c(self,cells[0])){func_0202b3d4(self,cells[0]);return 1;}}
  else if(count==2) {
