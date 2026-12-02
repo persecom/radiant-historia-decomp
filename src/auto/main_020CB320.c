@@ -70,6 +70,7 @@ extern void func_020bebc8(u16);
 #pragma opt_common_subs off
 #pragma opt_loop_invariants off
 #pragma scheduling off
+#pragma opt_propagation off
 
 void func_020cb320(void) {
     s32 stride = 0x50;
@@ -105,7 +106,7 @@ void func_020cb320(void) {
     {
         s32 four = 4;
         s32 five = 5;
-        s32 zero = 0;
+        s32 zero = i;
 loop16:
         if (i >= 8) goto ge8;
         off = i * stride;
@@ -117,10 +118,10 @@ loop16:
         goto common16;
 ge8:
         off = i * stride;
-        if (i == 8) {
-            *(void **)(data_02160238 + off + 0x60) = func_020a84b8(five, two);
+        if (i != 8) {
+            *(void **)(data_02160238 + off + 0x60) = func_020a84b8(4, two);
         } else {
-            *(void **)(data_02160238 + off + 0x60) = func_020a84b8(four, two);
+            *(void **)(data_02160238 + off + 0x60) = func_020a84b8(5, two);
         }
 common16:
         func_020a8810(*(void **)(data_02160238 + off + 0x60), 0x14);
