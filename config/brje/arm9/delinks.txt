@@ -693,7 +693,10 @@ src/auto/main_02087754.c:
     .text start:0x02087754 end:0x020877b4
 
 src/auto/main_020877B4.c:
-    .text start:0x020877b4 end:0x02087f70
+    .text start:0x020877b4 end:0x02087cf4
+
+src/auto/main_02087CF4.c:
+    .text start:0x02087cf4 end:0x02087f70
 
 src/auto/main_02087F70.c:
     .text start:0x02087f70 end:0x02088e10
