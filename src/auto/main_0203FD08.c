@@ -142,15 +142,15 @@ u32 func_0203fd08(void) {
                         func_020f0154((u16)id);
                         if ((s32)id > 0x2710 && (s32)id < 0x2af8) {
                             ((void (*)(Vec, u32, u16))func_020f07b0)(*(Vec *)obj, (u16)id, (u16)index);
-                        } else {
-                            u16 index16 = (u16)index;
-                            u16 id16 = (u16)id;
-                            Vec zvec;
-                            zvec.x = (u32)(index16 - index16);
-                            zvec.y = (u32)(id16 - id16);
-                            zvec.z = 0;
-                            ((void (*)(Vec, u32, u16))func_020f07b0)(zvec, id16, index16);
-                        }
+                                                  } else {
+                              u16 index16 = (u16)index;
+                              u16 id16 = (u16)id;
+                              scratch.vram[0] = index16;
+                              scratch.origin.x = (u32)(index16 - index16);
+                              scratch.origin.y = (u32)(id16 - id16);
+                              scratch.origin.z = 0;
+                              ((void (*)(Vec, u32, u16))func_020f07b0)(scratch.origin, id16, (u16)scratch.vram[0]);
+                          }
                         res = func_020f0aa4((u16)index);
                         if (res != NULL) {
                             u8 *base = *(u8 **)res;
