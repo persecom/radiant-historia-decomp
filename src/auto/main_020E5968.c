@@ -95,7 +95,7 @@ extern void func_0210d27c();
           u8 *ui=data_02160110;
           s32 one=1;
           s32 tw=2;
-          s32 count=zero;
+          s32 count =zero;
           if(mode==1) return;
           if(mode==2) return;
           s32 e=0xe;
