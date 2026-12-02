@@ -27,6 +27,7 @@ extern s32 func_0209cb14(s32, s32);
 extern s32 func_02064b3c(s32, s32, s32, s32);
 #pragma push
 #pragma optimization_level 3
+#pragma peephole off
 void func_020996e0(void) {
     typedef struct { s16 x; s16 y; u16 touch; u16 validity; } Touch;
     extern Touch data_02162908;
@@ -298,6 +299,8 @@ void func_020996e0(void) {
         }
     }
     {
+        s32 a, b, c, d, f, g, h;
+        register s32 e;
         volatile s32 index = *(s16 *)(work + 0x734);
         u8 *scroll = work + 0x700;
         s32 min1, min3, max4;
