@@ -15,7 +15,7 @@ static inline u16 random_0203e8c0(u16 limit) {
       data_0216263c[0] = seed;
       r = seed >> 16;
       if (limit != 0) {
-        prod = r * limit;
+        prod = limit * r;
         r = prod >> 16;
       }
       return r;
