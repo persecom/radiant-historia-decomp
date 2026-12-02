@@ -29,7 +29,7 @@ void func_020dff7c(void) {
     s32 pos[3];
 
     p5 = 0;
-    p9 = p5;
+    p9 = 0;
     one = 1;
     func_020e18b4();
     func_020e1998();
