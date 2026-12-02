@@ -1,10 +1,7 @@
 /* retired; body restored into main_020D0D1C.c */
 /*CUT1*/
-    case 11: {
-        u8 *p,*q;
-        s32 ready = zero;
-        if(++(*(u32 *)((u8 *)(st)+(4)))>8) {(*(u32 *)((u8 *)(st)+(4)))=zero;ready=one;}
-        if(!ready && !(data_021626a8&1) && !data_021628f8)break;
+/*CUT11*/
+          if(!ready && !(data_021626a8&1) && !data_021628f8)break;
         for(p=(*(u8 **)((u8 *)(data_02160a6c)+(0xb8)));p;p=(*(u8 **)((u8 *)(p)+(0x174)))) {
             q=(*(u8 **)((u8 *)(p)+(0x118)));
             if((*(u32 *)((u8 *)(q)+(0x70)))&&((*(u32 *)((u8 *)(q)+(0x78)))&0x20)) {
