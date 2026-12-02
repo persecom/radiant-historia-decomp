@@ -31,8 +31,8 @@ if(ao==0xFF){continue;}switch(ao){case 1:A[l]=(x+1)+(z)**(s16*)(data_02160aec+0x
 l++;A[l]=(x)+(z+1)**(s16*)(data_02160aec+0x58D36);l++;break;case 3:A[l]=(x+1)+(z)**(s16*)(data_02160aec+0x58D36);l++;A[l]=(x)+(z-1)**(s16*)(data_02160aec+0x58D36);
 l++;break;case 4:A[l]=(x-1)+(z)**(s16*)(data_02160aec+0x58D36);l++;A[l]=(x)+(z-1)**(s16*)(data_02160aec+0x58D36);l++;break;case 5:A[l]=(x)+(z-1)**(s16*)(data_02160aec+0x58D36);
 l++;break;case 6:A[l]=(x)+(z+1)**(s16*)(data_02160aec+0x58D36);l++;break;case 7:A[l]=(x+1)+(z)**(s16*)(data_02160aec+0x58D36);l++;
-break;case 8:A[l]=(x-1)+(z)**(s16*)(data_02160aec+0x58D36);l++;break;}}}}for(i=0;i<l;i++){u32 aH=A[i];
-for(K=1;K<l;K++){if(aH==A[K]&&i!=K&&A[K]!=0){A[K]=0;}}}if(l!=0){K=1;i=1;
+break;case 8:A[l]=(x-1)+(z)**(s16*)(data_02160aec+0x58D36);l++;break;}}}}for(i=0;i<l;i++){aH=A[i];
+  for(K=1;K<l;K++){if(aH==A[K]&&i!=K&&A[K]!=0){A[K]=0;}}}if(l!=0){K=1;i=1;
 for(;;){if(A[K]==0){A[K]=A[K+i];A[K+i]=0;i++;if((s32)(K+i)>=16){break;}}
 else{i=1;K++;}}l=K;}F=8;e=8;for(i=0;i<l;i++){x=A[i]%*(s16*)(data_02160aec+0x58D36);z=A[i]/ *(s16*)(data_02160aec+0x58D36);
 C=x<<16;w=(x<<16)+0x10000;G=z<<16;n=(z<<16)+0x10000; c[0]=0;c[1]=0;m[0]=(((ac*)aI)->X-((ac*)aI)->s)>>12;m[1]=(((ac*)aI)->M-((ac*)aI)->v)>>12;Y=((tile*)(data_02160aec+(A[i])*0xC))->type;
