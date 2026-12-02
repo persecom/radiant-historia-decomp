@@ -310,22 +310,7 @@
         }
         break;
     }
-    case 20: {
-        u8 *p,*q;u16 count=zero;
-        for(p=(*(u8 **)((u8 *)(data_02160a6c)+(0xb8)));p;p=(*(u8 **)((u8 *)(p)+(0x174)))) {
-            q=(*(u8 **)((u8 *)(p)+(0x128)));
-            if((*(u8 *)((u8 *)(q)+(0x92)))==1) {s32 v;func_020dd810(p,one,zero);(*(s32 *)((u8 *)(p)+(0)))-=0x7000;v=(*(s32 *)((u8 *)((u8 *)func_0202c5a0(p))+(0)));if(v>(*(s32 *)((u8 *)(p)+(0)))) {(*(s32 *)((u8 *)(p)+(0)))=v;(*(u8 *)((u8 *)(q)+(0x92)))=zero;func_020dd810(p,zero,zero);}++count;}
-        }
-        if(!count){func_020d0a40(8);goto tail;};break;
-    }
-    case 21: {
-        u8 *p,*q;u16 count=zero;
-        for(p=(*(u8 **)((u8 *)(data_02160a6c)+(0xb8)));p;p=(*(u8 **)((u8 *)(p)+(0x174)))) {
-            q=(*(u8 **)((u8 *)(p)+(0x128)));
-            if((*(u8 *)((u8 *)(q)+(0x92)))==1) {s32 v;func_020dd810(p,one,zero);(*(s32 *)((u8 *)(p)+(4)))-=0xa000;v=(*(s32 *)((u8 *)((u8 *)func_0202c5a0(p))+(4)));if(v>(*(s32 *)((u8 *)(p)+(4)))) {(*(s32 *)((u8 *)(p)+(4)))=v;(*(u8 *)((u8 *)(q)+(0x92)))=zero;func_020dd810(p,zero,zero);}++count;}
-        }
-        if(!count){func_020d0a40(8);goto tail;};break;
-    }
+    
     
     
 
