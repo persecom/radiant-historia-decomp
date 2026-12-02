@@ -100,8 +100,8 @@ void func_020eaae0(void)
   Vec_EAAE0 pos;
   union { s32 m[12]; volatile s32 nv; } u;
   u8 *node;
-  u8 *obj;
   u8 *sub;
+  u8 *obj;
   u8 *next;
   s64 new_var2;
   s32 visible;
@@ -134,8 +134,8 @@ void func_020eaae0(void)
     }
     if ((*((s32 *) (node + 0x64))) == 0)
     {
-      const s32 *p = data_02170204;
       const s32 *m = data_02170248;
+      const s32 *p = data_02170204;
       s32 x;
       s32 y;
       s32 z;
@@ -173,8 +173,8 @@ void func_020eaae0(void)
     }
     else
     {
-      const s32 *p = data_02170204;
       const s32 *m = data_02170248;
+      const s32 *p = data_02170204;
       s32 x;
       s32 y;
       s32 z;
@@ -295,23 +295,3 @@ void func_020eaae0(void)
   while (node);
 }
 #pragma opt_propagation on
-void func_020eb0f8(void) {
-    u8 *node = data_02160a6c;
-    u8 *obj = *(u8 **)(node + 0x7c);
-    s32 zero = 0;
-    s32 one = 1;
-    s32 arg = zero;
-    if (obj == NULL) return;
-    while (obj != NULL) {
-        u8 *sub = *(u8 **)(obj + 0x108);
-        func_020ebddc(sub, *(u32 *)(obj + 0xf8) == 0 ? one : zero);
-        if (*(u32 *)(obj + 0xa8) == 0 && *(u32 *)(sub + 0x20) == 1) {
-            u8 v = *(u8 *)(obj + 0x104);
-            if (v == 3 || v == 8) {
-                func_020dd810(obj, arg, arg);
-            }
-        }
-        obj = *(u8 **)(obj + 0x15c);
-    }
-}
-

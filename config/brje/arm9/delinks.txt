@@ -1217,7 +1217,10 @@ src/auto/main_020EAA10.c:
     .text start:0x020eaa10 end:0x020eaae0
 
 src/auto/main_020EAAE0.c:
-    .text start:0x020eaae0 end:0x020eb180
+    .text start:0x020eaae0 end:0x020eb0f8
+
+src/auto/main_020EB0F8.c:
+    .text start:0x020eb0f8 end:0x020eb180
 
 src/auto/main_020EB180.c:
     .text start:0x020eb180 end:0x020eb44c
