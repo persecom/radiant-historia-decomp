@@ -158,6 +158,7 @@ goto ah;}((ac*)aI)->s=((ac*)aI)->x;((ac*)aI)->oldY=((ac*)aI)->y;((ac*)aI)->v=((a
 ((ac*)aI)->D&=~0x40;((ac*)aI)->D&=~0x80;}goto ab;ar:((ac*)aI)->x+=((ac*)aI)->al;((ac*)aI)->z+=((ac*)aI)->am;if(((ac*)aI)->aF){
 ((ac*)aI)->az&=0xF7;}ab:if(((ac*)aI)->aF){((ac*)aI)->az|=8;}if(((((ac*)aI)->D&0x40)!=0||(((ac*)aI)->D&0x80)!=0)&&((ac*)aI)->id==0&&data_02162908[2]==0){
 ((ac*)aI)->D&=~0x40;((ac*)aI)->D&=~0x80;}return;as:((ac*)aI)->x+=((ac*)aI)->al;((ac*)aI)->z+=((ac*)aI)->am;if(((ac*)aI)->aF){
-((ac*)aI)->az&=0xF7;}
-}
+  ((ac*)aI)->az&=0xF7;}
+  }
+
 
