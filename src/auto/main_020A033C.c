@@ -35,13 +35,13 @@ void func_020a033c(s32 id)
     extern void func_02108ffc(void);
     extern void func_021167f0(void *, void *);
     s32 col = 0;
-    s32 row;
     s32 matched;
-    s8 *g;
     void *fp;
-    const char *kind;
+    long row;
+    s8 *g;
     const char *alt_kind;
     s16 links[3];
+    const char *kind;
     s16 requirement;
     s16 entry_group;
     s16 entry_value;
@@ -54,25 +54,25 @@ void func_020a033c(s32 id)
     u16 special_slots[40];
     s32 id_bit;
     s32 id_word;
-    s32 req_word;
-    s32 req_bit;
+    unsigned req_word;
+    register unsigned req_bit;
     s32 alt_word;
     s32 alt_bit;
+    s32 volatile row_byte;
     s32 volatile group_byte;
     s32 volatile base_arg;
-    s32 volatile row_byte;
-    s32 i;
+    register s32 i;
     s32 special_count;
     s32 entry_col;
     s32 entry_row;
-    s32 volatile entry_value_unsigned;
     s32 entry_id;
+    s32 volatile entry_value_unsigned;
     s32 volatile item_arg;
     s32 slot;
 
     matched = col;
     special_count = col;
-    slot = col;
+    slot = col; /* claim restore */
     row = col - 2;
     g = data_021600b0;
     fp = func_021092d8(data_021489f8);
@@ -131,7 +131,7 @@ fill_slot:
         s8 *entry = g + slot * 40;
         s8 *fields = entry + 0x200;
         *(s16 *)(fields + 0x4e) = 0;
-        if (entry_col == col && entry_row == row) {
+        if ((int)entry_col == col && entry_row == row) {
             s16 *node = (s16 *)func_020a0dac();
             s8 *record = g + slot * 40;
             s32 type = func_020a0e5c(kind);
@@ -146,7 +146,7 @@ fill_slot:
                 *(s16 *)(rf + 0x4c) = (s16)entry_extra;
                 if (*(u32 *)(data_02160200 + 0x160) & 0x40) {
                     s32 j;
-                    s16 *flags = (s16 *)(entry + 0x24e);
+                    register s16 *flags = (s16 *)(entry + 0x24e);
                     for (j = 0; j < 3; ++j) {
                         s32 link = links[j];
                         *(s16 *)(entry + 0x240 + j * 2) = (s16)link;
@@ -160,12 +160,12 @@ fill_slot:
                     goto count_unlocked;
                 }
                 if (((u32 *)data_02160200)[req_word] & (1U << req_bit)) {
-                    s32 j;
+                    register s32 j;
                     s16 *flags = (s16 *)(entry + 0x24e);
-                    unlocked[id_word] |= 1U << id_bit;
+                    unlocked[id_word] |= (short)1U << id_bit;
                     for (j = 0; j < 3; ++j) {
                         s32 link = links[j];
-                        *(s16 *)(entry + 0x240 + j * 2) = (s16)link;
+                        *(s16 *)((u32)entry + 0x240 + (unsigned short)j * 2) = (s16)link;
                         if (link != -1) {
                             *flags |= (s16)(1 << j);
                         }
@@ -180,14 +180,14 @@ count_unlocked:
                     ++*(u8 *)(g + 0x1f2);
                 }
 item_data:
-                *(s16 *)(record + 0x250) = (s16)item_base;
+                *(s16 *)(record + (unsigned)0x250) = (s16)item_base;
                 record[0x25c] = (s8)base_arg;
                 {
                     s32 j;
                     s32 count = 1;
                     s16 expected = 1;
                     for (j = 1; j < 6; ++j) {
-                        s32 req;
+                        int req;
                         *(s16 *)(entry + 0x250 + j * 2) = 0;
                         req = item_req[j - 1];
                         if (req == -1) {
@@ -197,9 +197,9 @@ item_data:
                             (((u32 *)data_02160200)[req / 32] & (1U << (req % 32)))) {
                             *(s16 *)(entry + 0x250 + count * 2) = (s16)(item_base + j);
                             entry[0x25c + count] = (s8)item_args[j - 1];
-                            ++count;
+                            count++;
                         }
-                        ++expected;
+                        expected += 1;
                     }
                     if (count == expected) {
                         *(s16 *)(fields + 0x4e) |= 0x80;
@@ -207,16 +207,16 @@ item_data:
                 }
                 if (alt_requirement != -1 &&
                     (((u32 *)data_02160200)[alt_word] & (1U << alt_bit))) {
-                    entry[0x23a] = (s8)func_020a0e5c(alt_kind);
+                    entry[0x23a] = (s8)func_020a0e5c((s32)alt_kind);
                 }
                 ++*(s16 *)(g + 0x1f0);
-                if (*(u16 *)(data_02160204 + 0x148) == entry_id) {
+                if (*(u16 *)(data_02160204 + 0x148) == (s32)entry_id) {
                     *(s16 *)(g + 0x1ea) = (s16)entry_id;
                     *(s16 *)(g + 0x1ec) = (s16)entry_col;
                     *(s16 *)(g + 0x1ee) = (s16)entry_row;
                 }
             } else {
-                s32 j;
+                long j;
                 s8 *rf = record + 0x200;
                 *(s16 *)(rf + 0x3c) = (s16)entry_col;
                 record[0x23e] = (s8)row_byte;
@@ -247,7 +247,7 @@ item_data:
         ++col;
         row = -2;
     }
-    ++slot;
+    slot += 1;
     if (slot % 8 == 0) {
         func_02108ffc();
     }
@@ -255,15 +255,15 @@ item_data:
         goto fill_slot;
     }
     matched = 0;
-    if (func_02109444(fp) != 0) {
+    if (((s32 (*)(void *))(void (*)(void))func_02109444)(fp) != 0) {
         goto next_record;
     }
 
 finish_file:
-    func_021093b0((u32)fp);
+    func_021093b0(fp);
     func_02108ffc();
     {
-        s32 j;
+        register s32 j;
         for (j = special_count - 1; j > -1; --j) {
             s8 *fields = g + special_slots[j] * 40 + 0x200;
             s32 link;
@@ -273,7 +273,7 @@ finish_file:
                 if (unlocked[link / 32] & (1U << (link % 32))) {
                     *(s16 *)(fields + 0x4e) |= 0x49;
                     link = *(s16 *)(fields + 0x46);
-                    unlocked[link / 32] |= 1U << (link % 32);
+                    unlocked[link / 32] |= (s32)1U << (link % 32);
                 }
                 break;
             case 9:
@@ -282,7 +282,7 @@ finish_file:
                 link = *(s16 *)(fields + 0x42);
                 if (unlocked[link / 32] & (1U << (link % 32))) {
                     *(s16 *)(fields + 0x4e) |= 0x52;
-                    link = *(s16 *)(fields + 0x46);
+                    register link = *(s16 *)(fields + 0x46);
                     unlocked[link / 32] |= 1U << (link % 32);
                 }
                 break;
@@ -300,13 +300,13 @@ finish_file:
             }
         }
     }
+    i = 0;
     func_02108ffc();
     *(s16 *)(g + 0x1f8) = 0;
-    i = 0;
     {
     s16 *node = func_02116984(data_021600b0 + 0x1d4, (u16)i);
     do {
-        s32 key = node[0];
+        register s32 key = node[0];
         if (unlocked[key / 32] & (1U << (key % 32))) {
             s32 j;
             s8 *fields = g + node[1] * 40 + 0x200;
