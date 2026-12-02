@@ -1,8 +1,3 @@
-#pragma push
-#pragma optimization_level 4
-#pragma opt_propagation off
-s32 func_0202318c(s32 mode, u16 *arg1, u8 *arg2, u8 *arg3)
-{
   extern s32 func_02022fb0(u8 *);
   extern void func_020de0a8(u8 *);
   u8 *new_var;
