@@ -102,8 +102,7 @@ void func_02044820(u32 arg0) {
 }
 
 #pragma push
-#pragma optimization_level 4
-#pragma opt_common_subs off
+#pragma optimization_level 3
 void func_0204487c(u8 *obj) {
  u8 *p=data_021600a8[1];
  u8 *actor=*(u8 **)(p+0x68);
