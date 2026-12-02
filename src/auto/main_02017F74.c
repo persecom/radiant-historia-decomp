@@ -190,24 +190,24 @@ s32 func_02018844(u8 *arg0, s32 arg1)
 
 #pragma push
 #pragma opt_lifetimes off
-void func_020188b0(UnkNum_02018844 *arg0, s32 arg1) __attribute__((noreturn));
 #pragma push
-#pragma optimization_level 3
+#pragma optimization_level 4
 void func_020188b0(UnkNum_02018844 *arg0, s32 arg1) {
     u8 *data = (u8 *)arg0 + 5;
     u8 *p = data + arg1 - 1;
-loop:
-    if (*p < 9) {
-        *p = *p + 1;
-        return;
+    for (;;) {
+        u8 digit = *p;
+        if (digit < 9) {
+            *p = digit + 1;
+            return;
+        }
+        if (p == data) {
+            *p = 1;
+            *(s16 *)((u8 *)arg0 + 2) += 1;
+            return;
+        }
+        *p-- = 0;
     }
-    if (p == data) {
-        *p = 1;
-        *(s16 *)((u8 *)arg0 + 2) += 1;
-        return;
-    }
-    *p-- = 0;
-    goto loop;
 }
 #pragma pop
 void func_020188fc(void) {
@@ -254,7 +254,7 @@ void func_02018940(UnkNum_02018844 *p, unsigned long long n)
 }
 
 #pragma push
-#pragma optimization_level 3
+#pragma optimization_level 4
 void func_02018a04(UnkNum_02018844 *out, const UnkNum_02018844 *a, const UnkNum_02018844 *b) {
     u8 buf[64];
     u32 carry = 0;
