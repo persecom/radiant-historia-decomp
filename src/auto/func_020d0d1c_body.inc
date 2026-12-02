@@ -154,7 +154,7 @@
         if ((*(u8 *)((u8 *)(st)+(0x8d)))!=0) break;
         if ((*(u8 *)((u8 *)(data_02160a74)+(0x1e3)))==2) {(*(u32 *)((u8 *)(st)+(4)))=zero;{func_020d0a40(31);goto tail;};}
         if (func_020da060(48)) {func_020d0a40(33);goto tail;};
-        {func_020d91bc(3);goto tail;};
+        {func_020d91bc(one+2);goto tail;};
     case 33: {
         u8 *p,*q; (*(u8 *)((u8 *)(st)+(0x8c)))=zero;
         for(p=(*(u8 **)((u8 *)(data_02160a6c)+(0xac)));p;p=(*(u8 **)((u8 *)(p)+(0x16c)))) {q=(*(u8 **)((u8 *)(p)+(0x118)));if((*(u32 *)((u8 *)(q)+(0x70)))&&((*(u32 *)((u8 *)(q)+(0x78)))&0x4000000)) (*(u8 *)((u8 *)(st)+(0x8c)))=one;}
