@@ -64,7 +64,10 @@ src/auto/main_02007904.c:
     .text start:0x02007904 end:0x02007c2c
 
 src/auto/main_02007C2C.c:
-    .text start:0x02007c2c end:0x02008bf4
+    .text start:0x02007c2c end:0x020080d8
+
+src/auto/main_020080D8.c:
+    .text start:0x020080d8 end:0x02008bf4
 
 src/auto/main_02008BF4.c:
     .text start:0x02008bf4 end:0x02009b24
