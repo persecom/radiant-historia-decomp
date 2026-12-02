@@ -358,3 +358,104 @@ void func_020a18f8(void)
           func_02064b84(0xa, 0x50, 0xe, 0xe);
         }
         selection:
+        {
+          s16 val;
+          s32 idx;
+          s32 off;
+          s32 changed = zero;
+          u8 *types;
+          u8 *entry;
+          idx = (*((s16 *) (p + 0x1c8))) + ((*((s16 *) (p + 0x1c6))) * 5);
+          val = idx;
+          off = val * 40;
+          entry = p + off;
+          *((u32 *) (p + 0x200)) = zero;
+          *((u32 *) (p + 0x20c)) = zero;
+          *((s16 *) ((p + 0x24e) + off)) &= ~0x100;
+          if (!((*((s16 *) ((p + 0x24e) + off))) & 0x40))
+          {
+            return;
+          }
+          types = p + 0x23a;
+          if (func_020a1734(types[off]) != 1)
+          {
+            return;
+          }
+          if ((*((s16 *) ((p + 0x254) + off))) != 0)
+          {
+            *((u32 *) (p + 0x20c)) = 1;
+          }
+          if (x7 == 1)
+          {
+            s8 v = *((s8 *) (p + 0x1e6));
+            if (v == 2)
+            {
+              p[0x1e6] = zero;
+            }
+            else
+            {
+              s32 vv = v + 1;
+              if ((*((s16 *) (((p + 0x250) + off) + (vv * 4)))) != 0)
+              {
+                p[0x1e6] = vv;
+              }
+              else
+              {
+                p[0x1e6] = zero;
+              }
+            }
+            changed = 1;
+            func_0210d27c(0xb);
+          }
+          if ((*((s16 *) (p + 0x1e8))) != val)
+          {
+            *((s16 *) (p + 0x1e8)) = val;
+            changed = 1;
+            p[0x1e6] = zero;
+          }
+          if (changed == 1)
+          {
+            s8 v = *((s8 *) (p + 0x1e6));
+            s32 v2 = v * 2;
+            u16 *items = (u16 *) ((p + 0x250) + off);
+            entry = p + off;
+            func_0209ebec(entry[0x248], *((u16 *) (entry + 0x24a)), items[v2], *((s8 *) ((entry + 0x25c) + v2)), items[v2 + 1]);
+          }
+          if (((u8) ((s8) ((*((s8 *) (types + off))) - 1))) > 1)
+          {
+            return;
+          }
+          *((s16 *) (data_021600b0 + 0xc0)) = *((s16 *) ((p + 0x24c) + off));
+          *((u32 *) (p + 0x200)) = 1;
+        }
+
+        return;
+      }
+
+      case 6:
+      {
+        u8 *obj;
+        func_0210eb98(data_02148aa8, *((s16 *) (p + 0xc0)));
+        obj = func_020f57e8();
+        {
+          u8 *entry = p + ((*((s16 *) (p + 0x1e8))) * 40);
+          data_02160124 = func_020a27a8(entry[0x248]);
+        }
+        *((u32 *) (p + 0x200)) = zero;
+        *((u32 *) (p + 0x20c)) = zero;
+        if (obj == NULL)
+        {
+          func_020a1750(4);
+        }
+        else
+        {
+          obj[0x1c1] = 5;
+          func_020a1750(1);
+        }
+        return;
+      }
+
+    }
+
+  }
+#pragma pop
