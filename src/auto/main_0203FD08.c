@@ -80,14 +80,22 @@ u32 func_0203fd08(void) {
     switch (mgr[0x120]) {
     case 0: {
         u32 dur0 = one;
+        {
+        }
         func_0210968c(three, three - 0x13, dur0);
+        {
+        }
         func_02109790(three);
         data_02160204[0x120] = 0;
         break;
     }
     default: {
         u32 dur1 = 1;
+        {
+        }
         func_0210968c(three, 0x10, dur1);
+        {
+        }
         func_02109790(0x10 - 13);
         data_02160204[0x120] = 0;
         break;
