@@ -8,9 +8,6 @@ typedef struct {
 static inline void SetRect_020c0660(Unk20 *p, s16 x, s16 y, s16 w, s16 h, s16 dw, s16 dh) {
 p->unk[1]=x;p->unk[2]=y;p->unk[3]=w;p->unk[4]=h;p->unk[8]=dw;p->unk[9]=dh;
 }
-static inline s16 Depth_020c0660(s16 depth, s16 w) {
-return (s16)(depth + 0x2bf + (w - w));
-}
 extern const Unk20 data_02143dcc;
 extern const Unk20 data_02143e30;
 extern const Unk20 data_02143df4;
