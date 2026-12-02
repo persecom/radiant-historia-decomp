@@ -1,3 +1,6 @@
+#define FUNC_020E5968_BODY_ONLY
+#include "../../.decomp/agents/cursor-2/fn_020e5968_src.c"
+#if 0
 u8 *p=data_02160a74;
 s32 mode=(*(u8 *)((u8 *)(data_02160260)+(0x95)));
 s32 one=1;
