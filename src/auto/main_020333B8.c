@@ -60,7 +60,7 @@ s->saved.x = *(s32 *)(p + 0); s->saved.y = *(s32 *)(p + 4); s->saved.z = *(s32 *
   func_020d907c(&s->saved); (*(u8 **)data_02160244)[0x6c] = 1;
   func_020d9ea8(0x80000000, next); func_020d9ea8(8, 0x30); s->timer = next; next = 1; break;
 case 1:
-s->timer++; if (s->timer > 10) { s->timer = next; next = two; } break;
+  s->timer++; if (s->timer > 10) { s->timer = next; next = four >> 1; } break;
 case 2: {
 register s32 x = 0x80000;
 if (!(s->flags & 1)) {
