@@ -23,9 +23,10 @@ extern void func_020d56d8(void *, void *, int, int);
 extern void func_020dd810(void *, int, int);
 extern void func_020bfff4(u16);
 static inline void apply_self_action(u8 *self,u8 *action,u8 *ctx) {
-s32 zero=0;
-func_020daefc(self,self,action,zero,0,0,zero);
-if(*(s16*)(ctx+0x90)){func_0210d27c(*(s16*)(ctx+0x90));*(s16*)(ctx+0x90)=zero;}
+s32 a=0;
+s32 b=0;
+func_020daefc(self,self,action,b,a,a,b);
+if(*(s16*)(ctx+0x90)){func_0210d27c(*(s16*)(ctx+0x90));*(s16*)(ctx+0x90)=b;}
 }
 
 void func_020d5fd0(void *);
