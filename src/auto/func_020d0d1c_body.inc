@@ -1,23 +1,6 @@
 /* retired; body restored into main_020D0D1C.c */
-
-                
-        
-            
-                for (p=(*(u8 **)((u8 *)(data_02160a6c)+(0xb8)));p;p=(*(u8 **)((u8 *)(p)+(0x174)))) {
-                    (*(u32 *)((u8 *)(p)+(0x80)))|=2;
-                    if (func_020d0200(p)) (*(u32 *)((u8 *)(p)+(0x80)))&=~2u;
-                }
-                {func_020d91bc(15);goto tail;};
-            }
-        }
-        break;
-    case 1: {
-        u8 *ui=data_02160110;
-        if (!((*(u16 *)((u8 *)(ui)+(0x70)))&1)) {
-            func_020327b4();func_0202b754();func_02094bf4();(*(u16 *)((u8 *)(st)+(8)))=zero;func_020df9c8();(*(u16 *)((u8 *)(ui)+(0x70)))|=1;
-        }
-        func_020cf5d0((*(u8 **)((u8 *)(mgr)+(0x104))),(*(u8 *)((u8 *)(data_02160204)+(0x8d))));
-        {func_020d0a40(2);goto tail;};
+#if 0
+/* leftover truncated; file not included */
     }
     case 2: {
         u8 *ui=data_02160110; u16 count=zero;
