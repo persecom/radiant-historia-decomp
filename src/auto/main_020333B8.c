@@ -219,29 +219,27 @@ if (s->step >= 20) { s->step = zero; func_020331d0(s, 2, 1); }
 camera = (u8 *)data_02160258; *(Vec *)camera = *(Vec *)(camera + 0xc);
 }
 s->timer++;
-{
-for (i = 0; i < 5; i++) {
-  s32 threshold; u16 mask; func_020332e8(v); vec.y += 0xa000;
-  switch (i) {
-  case 0: vec.y += 0xa000; threshold = 15; goto add_xa000;
-  case 1: { u8 *camera; s32 cy, cz, cx; vec.y -= 0xa000; camera = (u8 *)data_02160258; vec.x -= 0xa000;
-  cy = *(s32 *)(camera + 0x10); cz = *(s32 *)(camera + 0x14); cx = *(s32 *)(camera + 0xc);
-  threshold = 20; vec.y = cy - 0xa000; vec.z = cz; vec.x = cx - 0xa000; break; }
-  case 2: vec.y -= 0xf000; threshold = 21; vec.x += 0x37000; break;
-  case 3: vec.y -= 0x19000; threshold = 27; vec.x -= 0x14000; break;
-  case 4: vec.y -= 0x37000; threshold = 30;
-  add_xa000: vec.x += 0xa000; break;
-  default: threshold = 0; break;
+  for (i = 0; i < 5; i++) {
+    s32 threshold; u16 mask; func_020332e8(v); vec.y += 0xa000;
+    switch (i) {
+    case 0: vec.y += 0xa000; threshold = 15; goto add_xa000;
+    case 1: { u8 *camera; s32 cy, cz, cx; vec.y -= 0xa000; camera = (u8 *)data_02160258; vec.x -= 0xa000;
+    cy = *(s32 *)(camera + 0x10); cz = *(s32 *)(camera + 0x14); cx = *(s32 *)(camera + 0xc);
+    threshold = 20; vec.y = cy - 0xa000; vec.z = cz; vec.x = cx - 0xa000; break; }
+    case 2: vec.y -= 0xf000; threshold = 21; vec.x += 0x37000; break;
+    case 3: vec.y -= 0x19000; threshold = 27; vec.x -= 0x14000; break;
+    case 4: vec.y -= 0x37000; threshold = 30;
+    add_xa000: vec.x += 0xa000; break;
+    default: threshold = 0; break;
+    }
+    mask = (u16)(4 << i);
+  if (!(s->flags & mask) && s->timer > threshold) {
+  effect.mode = 2; effect.value0e = zero; effect.flags = zero; effect.value12 = zero; effect.value14 = zero;
+  effect.offset.x = zero; effect.offset.y = zero; effect.offset.z = zero;
+  func_0206e7a0(0x12, v, &effect, zero); func_0210d27c(0x73); func_020331d0(s, mask, 1);
   }
-  mask = (u16)(4 << i);
-if (!(s->flags & mask) && s->timer > threshold) {
-effect.mode = 2; effect.value0e = zero; effect.flags = zero; effect.value12 = zero; effect.value14 = zero;
-effect.offset.x = zero; effect.offset.y = zero; effect.offset.z = zero;
-func_0206e7a0(0x12, v, &effect, zero); func_0210d27c(0x73); func_020331d0(s, mask, 1);
-}
-}
-}
-flags = s->flags; count = 0;
+  }
+  flags = s->flags; count = 0;
 for (i = 0; i < 7; i++) { if (flags & (u16)(1 << i)) count++; }
 if (count >= 7) { s->delay++; if (s->delay > 5) next = 22; }
 break;
