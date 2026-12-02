@@ -119,10 +119,11 @@ case 0x01:
 {
 RH_T(96,1405c4)
 {
-u8 count=6;
+u8 count=six;
 s32 span,twice,empty;
 u16 width;
-i=0;
+u32 *rng_local = rng;
+i=zero;
 if(*(s16*)(arg+0x22)!=0)count=(u8)*(s16*)(arg+0x22);
 span=16-count;
 twice=span*2;
@@ -132,37 +133,40 @@ for(;;){
 s32 first;
 s32 second;
 if(!empty){
-u32 seed=data_0216263c[1]*data_0216263c[0]+data_0216263c[2];
+u32 seed=rng_local[1]*rng_local[0]+rng_local[2];
 u32 random=seed;
 u16 firstVal;
-data_0216263c[0]=seed;
+rng_local[0]=seed;
 if((u16)twice!=0)random=(seed>>16)*width;
 firstVal=(u16)(random>>16);
-first=(s32)firstVal-span;
+first=(s32)firstVal;
+first=first-span;
 }else{
-first=0;
+first=zero;
 }
 if(first>=0){
 if(span!=0){
 u32 random;
 RH_RANGE(random)
-second=(s32)(u16)random-span;
+second=(s32)(u16)random;
+second=second-span;
 }else{
-second=0;
+second=zero;
 }
 }else{
 if(span!=0){
 u32 random;
 RH_RANGE(random)
-second=(s32)(u16)random-span;
+second=(s32)(u16)random;
+second=second-span;
 }else{
-second=0;
+second=zero;
 }
 second=-second;
 }
 if(second==0){
 u8*node=*(u8**)(arg+0x54);
-s32 available=1;
+s32 available=one;
 while(node!=0){
 if(*(u16*)(node+0x2a)==i)available=0;
 node=*(u8**)(node+0x38);
