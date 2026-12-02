@@ -973,3 +973,220 @@ s32 func_0202318c(s32 mode, u16 *arg1, u8 *arg2, u8 *arg3)
 
       break;
     }
+    case 0x1f5:
+    {
+      s32 cap;
+      if (func_02022fb0((u8 *) arg1) && active)
+      {
+        result = *((s16 *) (((u8 *) arg1) + 6));
+        if (mode == 0)
+        {
+          *((s32 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 4)) += result;
+          if ((*((s32 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 8))) < (*((s32 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 4))))
+          {
+            *((s32 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 4)) = *((s32 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 8));
+          }
+          if ((((u8 *) (*((u8 **) (((u8 *) b) + 0x118))))[0] == 0) && (a != b))
+          {
+            func_020de0a8(b);
+          }
+          func_020bfd78(0x80, 0x60, 1, 7, result, b, *((u16 *) (((u8 *) b) + 0x90)), 0);
+        }
+        else
+          if (mode == 1)
+        {
+          *((u16 *) (((u8 *) other) + 0x10)) += (u16) result;
+          {
+            u16 cur = *((u16 *) (((u8 *) other) + 0x10));
+            cap = (*((s16 *) (((u8 *) other) + 0x24))) + (*((u16 *) (((u8 *) other) + 0x12)));
+            if (cap < cur)
+            {
+              *((u16 *) (((u8 *) other) + (int)0x10)) = cap;
+              result -= cur - cap;
+            }
+          }
+        }
+      }
+      return result;
+    }
+
+    case 0x1f6:
+    {
+      s32 cap;
+      if (func_02022fb0((u8 *) arg1) && active)
+      {
+        result = *((s16 *) (((u8 *) arg1) + 6));
+        if (mode == 0)
+        {
+          *((s16 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0xc)) += (s16) result;
+          if ((*((s16 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0xe))) < (*((s16 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0xc))))
+          {
+            *((s16 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0xc)) = *((s16 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0xe));
+          }
+          if ((((u8 *) (*((u8 **) (((u8 *) b) + 0x118))))[0] == 0) && (a != b))
+          {
+            func_020de0a8(b);
+          }
+          func_020bfd78(0x80, 0x60, 1, 8, result, b, *((u16 *) (((u8 *) b) + 0x90)), 0);
+        }
+        else
+          if (mode == 1)
+        {
+          *((u16 *) (((u8 *) other) + 0x14)) += (u16) result;
+          {
+            u16 cur = *((u16 *) (((u8 *) other) + 0x14));
+            cap = (*((s16 *) (((u8 *) other) + 0x26))) + (*((u16 *) (((u8 *) other) + 0x16)));
+            if (cap < cur)
+            {
+              *((u16 *) (((u8 *) other) + 0x14)) = cap;
+              result -= cur - cap;
+            }
+          }
+        }
+      }
+      return result;
+    }
+
+    case 0x6d:
+    {
+      s32 value;
+      if (func_02022fb0((u8 *) arg1) && (!active))
+      {
+        value = ((*((s32 *) (((u8 *) dst) + 8))) * ((*((s16 *) (((u8 *) arg1) + 6))) + ((*((s16 *) (((u8 *) src) + 0x34))) / 2))) / 100;
+        *((s32 *) (((u8 *) dst) + 4)) += value;
+        if ((*((s32 *) (((u8 *) dst) + 8))) < (*((s32 *) (((u8 *) dst) + 4))))
+        {
+          value -= (*((s32 *) (((u8 *) dst) + 4))) - (*((s32 *) (((u8 *) dst) + 8)));
+          *((s32 *) (((u8 *) dst) + 4)) = *((s32 *) (((u8 *) dst) + 8));
+        }
+        {
+          *((s32 *) (((u8 *) dst) + 0x70)) = 1;
+          func_020dd810(b, 0, 0);
+          func_0202bfa8(b, (u8) ((*((u16 *) (((u8 *) b) + 0x90))) + 9));
+          func_02032ff8(b, 1);
+        }
+        ;
+        func_020bfd78(0x80, 0x60, 1, 7, value, b, *((u16 *) (((u8 *) b) + 0x90)), 0);
+        return value;
+      }
+      break;
+    }
+
+    case 0x1f7:
+    {
+      long value;
+      if (func_02022fb0((u8 *) arg1) && (!active))
+      {
+        value = *((s16 *) (((u8 *) arg1) + 6));
+        *((s32 *) (((u8 *) dst) + 4)) = value;
+        if ((*((s32 *) (((u8 *) dst) + 8))) < (*((s32 *) (((u8 *) dst) + 4))))
+        {
+          *((s32 *) (((u8 *) dst) + 4)) = *((s32 *) (((u8 *) dst) + 8));
+        }
+        {
+          *((s32 *) (((u8 *) dst) + 0x70)) = 1;
+          func_020dd810(b, 0, 0);
+          func_0202bfa8(b, (u8) ((*((u16 *) (((u8 *) b) + 0x90))) + 9));
+          func_02032ff8(b, 1);
+        }
+        ;
+        func_020bfd78(0x80, 0x60, 1, 7, value, b, *((u16 *) (((u8 *) b) + 0x90)), 0);
+        return value;
+      }
+      break;
+    }
+
+    case 0x6b:
+
+    case 0x1f8:
+    {
+      if ((func_02022fb0((u8 *) arg1) && active) && (!mode))
+      {
+        func_02025f84(b, 0x85);
+        func_02025f84(b, 0x86);
+        func_02025f84(b, 0x87);
+        func_02025f84(b, 0x88);
+        func_02025f84(b, 0x89);
+        func_02025f84(b, 0x8a);
+        func_02025f84(b, 0x8b);
+        func_02025f84(b, 0x8d);
+        func_02025f84(b, 0x8f);
+        func_02025f84(b, 0x91);
+        func_02025f84(b, 0x93);
+        func_02025f84(b, 0x95);
+        func_02025f84(b, 0x97);
+        func_02025f84(b, 0x9b);
+        if (a != b)
+        {
+          *((u16 *) (((u8 *) b) + 0x8a)) = 0x7fff;
+          func_020de0a8(b);
+          *((s32 *) (((u8 *) b) + 0xf8)) = 0;
+        }
+      }
+      break;
+    }
+
+    case 0x1f9:
+    {
+      if ((func_02022fb0((u8 *) arg1) && active) && (mode == 0))
+      {
+        func_02025f84(b, 0x85);
+      }
+      break;
+    }
+
+    case 0x1fa:
+    {
+      if ((func_02022fb0((u8 *) arg1) && active) && (mode == 0))
+      {
+        func_02025f84(b, 0x86);
+      }
+      break;
+    }
+
+    case 0x1fb:
+    {
+      if ((func_02022fb0((u8 *) arg1) && active) && (mode == 0))
+      {
+        func_02025f84(b, 0x87);
+      }
+      break;
+    }
+
+    case 0x1fc:
+    {
+      if ((func_02022fb0((u8 *) arg1) && active) && (mode == 0))
+      {
+        func_02025f84(b, 0x88);
+      }
+      break;
+    }
+
+    case 0x1fd:
+    {
+      if ((func_02022fb0((u8 *) arg1) && active) && (mode == 0))
+      {
+        func_02025f84(b, 0x89);
+        func_020de0a8(b);
+        if (b)
+        {
+          func_020da8a4(b);
+        }
+      }
+      break;
+    }
+
+    case 0x1fe:
+    {
+      if ((func_02022fb0((u8 *) arg1) && active) && (mode == 0))
+      {
+        func_02025f84(b, 0x8a);
+        *((u16 *) (((u8 *) b) + 0x8a)) = 0x7fff;
+        func_020de0a8(b);
+        if (b)
+        {
+          func_020da8a4(b);
+        }
+      }
+      break;
+    }
