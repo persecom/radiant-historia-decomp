@@ -146,21 +146,21 @@ void func_020a18f8(void)
             fp[0x212] |= 2;
             flag = zero;
           }
-                                  else
-              if (!(p[0x1f3] & 2))
+          else
+            if (!(p[0x1f3] & 2))
+          {
+            u16 *touch = data_02162908;
+            u8 *q = p + 0x100;
+            s32 dx = touch[0] - (*((s16 *) (q + 0xe0)));
+            s32 dy = touch[1] - ((*((s16 *) (q + 0xe2))) + 28);
+            s16 cx = dx / 40;
+            s16 cy = dy / 28;
+            if (((s16) ((cx * 5) + cy)) == (*((s16 *) (p + 0x1e8))))
             {
-              u16 *touch = data_02162908;
-              u8 *q = p + 0x100;
-              s32 dx = touch[0] - (*((s16 *) (q + 0xe0)));
-              s32 dy = touch[1] - ((*((s16 *) (q + 0xe2))) + 28);
-              s16 cx = dx / 40;
-              s16 cy = dy / 28;
-              if (((s16) ((cx * 5) + cy)) == (*((s16 *) (p + 0x1e8))))
-              {
-                fp[0x212] |= 2;
-                flag = zero;
-              }
+              fp[0x212] |= 2;
+              flag = zero;
             }
+          }
         }
         if ((fp[0x206] & 1) != 0)
         {
@@ -256,14 +256,14 @@ void func_020a18f8(void)
         {
           goto selection;
         }
-                            touchState = data_02162908[2];
-          tx = data_02162908[0];
-          ty = data_02162908[1];
-          extra = data_02162908[3];
-          pos[0] = tx;
-          pos[1] = ty;
-          pos[2] = touchState;
-          pos[3] = extra;
+        touchState = data_02162908[2];
+        tx = data_02162908[0];
+        ty = data_02162908[1];
+        extra = data_02162908[3];
+        pos[0] = tx;
+        pos[1] = ty;
+        pos[2] = touchState;
+        pos[3] = extra;
         if (touchState == 1)
         {
           p[0x1f3] |= 2;
