@@ -1,7 +1,7 @@
 /* 2 functions from 0x02079874 to 0x0207A6B8 (main), found by ds-decomp. */
 #include "common.h"
 extern u8 *data_02160204, *data_021600ac, *data_021600bc;
-extern u8 *data_02160a80;
+extern u8 data_02160a80[16];
 extern const s16 data_0213a394[];
 extern u16 data_021626aa[3], data_02162908[4], data_02151fc8;
 extern s32 data_02170248[], data_02170204[];
@@ -173,12 +173,13 @@ else if(d==1 || d==3) direction=2;
 }
 if(node && a) {*(s32 *)(node+0x1c)=*(s32 *)(a+0xfc)<<12;*(s32 *)(node+0x20)=(*(s32 *)(a+0x100)-24)<<12;}
 if(data_02162908[2]) {
-s32 x,y,z,sx,sy,w,screenX,screenY;
+s32 ax,ay,az,x,y,z,sx,sy,w,screenX,screenY;
 s64 inv;
 const s32 *m=data_02170248,*pr=data_02170204;
-y=m[10]+(s32)(((s64)*(s32 *)a*m[1]+(s64)*(s32 *)(a+4)*m[4]+(s64)*(s32 *)(a+8)*m[7])>>12);
-x=m[9]+(s32)(((s64)*(s32 *)a*m[0]+(s64)*(s32 *)(a+4)*m[3]+(s64)*(s32 *)(a+8)*m[6])>>12);
-z=m[11]+(s32)(((s64)*(s32 *)a*m[2]+(s64)*(s32 *)(a+4)*m[5]+(s64)*(s32 *)(a+8)*m[8])>>12);
+ax=*(s32 *)a; ay=*(s32 *)(a+4); az=*(s32 *)(a+8);
+y=m[10]+(s32)(((s64)ax*m[1]+(s64)ay*m[4]+(s64)az*m[7])>>12);
+x=m[9]+(s32)(((s64)ax*m[0]+(s64)ay*m[3]+(s64)az*m[6])>>12);
+z=m[11]+(s32)(((s64)ax*m[2]+(s64)ay*m[5]+(s64)az*m[8])>>12);
 w=pr[15]+(s32)(((s64)x*pr[3]+(s64)y*pr[7]+(s64)z*pr[11])>>12);
 func_02002028(w);
 sx=pr[12]+(s32)(((s64)x*pr[0]+(s64)y*pr[4]+(s64)z*pr[8])>>12);
