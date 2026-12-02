@@ -13,7 +13,8 @@ return mode;
       u32 size_bits; s32 shape;
       a &= 0xc000c000;
       size_bits=a&0xc0000000;
-      shape=(s32)(a&0xc000)>>14;
+      a &= 0xc000;
+      shape=(s32)a>>14;
       return wtab[shape][size_bits>>30];
       }
       static inline s32 Width_bb3c(u32 a) {
@@ -23,26 +24,18 @@ return mode;
       u32 size_bits; s32 shape;
       a &= 0xc000c000;
       size_bits=a&0xc0000000;
-      shape=(s32)(a&0xc000)>>14;
+      a &= 0xc000;
+      shape=(s32)a>>14;
       return data_02144d6c[shape][size_bits>>30];
       }
-      static inline s32 DoubleKeep_bb3c(u32 a, const u16 (*wtab)[4], const u16 (**out)[4]) {
-      *out = wtab;
-      return Mode_bb3c(a)==0x300;
-      }
-      static inline s32 WidthFrom_bb3c(u32 a, const u16 (*wtab)[4]) {
+      static inline void WH_bb3c(u32 a, const u16 (*wtab)[4], s32 *pw, s32 *ph) {
       u32 size_bits; s32 shape;
       a &= 0xc000c000;
       size_bits=a&0xc0000000;
-      shape=(s32)(a&0xc000)>>14;
-      return wtab[shape][size_bits>>30];
-      }
-      static inline s32 HeightFrom_bb3c(u32 a) {
-      u32 size_bits; s32 shape;
-      a &= 0xc000c000;
-      size_bits=a&0xc0000000;
-      shape=(s32)(a&0xc000)>>14;
-      return data_02144d6c[shape][size_bits>>30];
+      a &= 0xc000;
+      shape=(s32)a>>14;
+      *pw = wtab[shape][size_bits>>30];
+      *ph = data_02144d6c[shape][size_bits>>30];
       }
   static inline s32 Double_bb3c(u32 a) { return Mode_bb3c(a)==0x300; }
 static inline void GetDouble_bb3c(u32 a,s32 *result) { *result=Double_bb3c(a); }
@@ -391,7 +384,10 @@ void func_0211bb3c(const s32 *m, u32 *sprite, const Vec2_bb3c *tr2) {
             break;
     }
     pos.x += tr2->x;
-    pos.y += tr2->y;
-    *sprite = (*sprite & 0xfe00ff00) | ((pos.y >> 12) & 255) | (((pos.x >> 12) & 511) << 16);
+    {
+        s32 sx = pos.x >> 12;
+        pos.y += tr2->y;
+        *sprite = (*sprite & 0xfe00ff00) | ((pos.y >> 12) & 255) | ((sx & 511) << 16);
+    }
 }
 #pragma pop
