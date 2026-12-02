@@ -101,7 +101,12 @@ RH_E(90,140508)
 RH_E(24,13feb0)
 RH_E(48,140128)
 RH_E(162,1408cc)
-u16 i;
+u32 zero = 0;
+u32 *rng = data_0216263c;
+u16 one = 1;
+u16 six = 6;
+u32 zero2 = zero;
+u16 i = zero;
 switch(arg[0x18]){
 case 0x37: RH_C(42,13ffdc,7,0)
 case 0x39: RH_C(18,13fe84,3,0)
@@ -129,11 +134,11 @@ s32 second;
 if(!empty){
 u32 seed=data_0216263c[1]*data_0216263c[0]+data_0216263c[2];
 u32 random=seed;
-u16 fv;
+u16 firstVal;
 data_0216263c[0]=seed;
 if((u16)twice!=0)random=(seed>>16)*width;
-fv=(u16)(random>>16);
-first=(s32)fv-span;
+firstVal=(u16)(random>>16);
+first=(s32)firstVal-span;
 }else{
 first=0;
 }
@@ -157,12 +162,12 @@ second=-second;
 }
 if(second==0){
 u8*node=*(u8**)(arg+0x54);
-s32 free1=1;
+s32 available=1;
 while(node!=0){
-if(*(u16*)(node+0x2a)==i)free1=0;
+if(*(u16*)(node+0x2a)==i)available=0;
 node=*(u8**)(node+0x38);
 }
-if(free1){
+if(available){
 RH_N(i)
 RH_F(1405c4)
 RH_G(i)
