@@ -298,7 +298,7 @@ void func_020996e0(void) {
         }
     }
     {
-        u8 * volatile scroll = work + 0x700;
+        u8 *scroll = work + 0x700;
         volatile s32 index = *(s16 *)(scroll + 0x34);
         s32 min1, min3, max4;
         s32 max1 = 0x1a9;
@@ -306,6 +306,8 @@ void func_020996e0(void) {
         row = 0;
         if (*(volatile s16 *)(scroll + 0x36) == index) return;
         if (*(volatile u16 *)(scroll + 0x14) > index) {
+#pragma push
+#pragma optimization_level 2
             sixteen = 0xfffe;
             min1 = max1 - 0x7c;
             min3 = max3 - 0x61;
@@ -322,6 +324,7 @@ void func_020996e0(void) {
                     y = alpha + 0x23;
                     *(u16 *)(p + 2) &= sixteen;
                     *(s32 *)(p + 0x14) = y;
+                    (void)(y + 0);
                     b = row + 0x69;
                     p = (u8 *)func_0209c14c((u16)b);
                     c = row + 0x70;
@@ -395,6 +398,7 @@ void func_020996e0(void) {
                 if (row >= 7) break;
                 index = (s16)(index + 1);
             } while (*(volatile u16 *)(scroll + 0x14) > index);
+#pragma pop
         }
         *(s16 *)(work + 0x736) = *(s16 *)(work + 0x734);
     }
