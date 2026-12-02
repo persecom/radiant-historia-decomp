@@ -1,3 +1,9 @@
+#ifdef DECOMP_020D0D1C_WRAPPER
+#pragma push
+#pragma optimization_level 4
+void func_020d0d1c(void)
+{
+#endif
     extern u8 *data_02160244, *data_02160110, *data_02160204, *data_02160a6c, *data_02160090, *data_0216011c, *data_02160a74, *data_02160260, *data_021601e8, *data_02160250;
     extern u16 data_021626a8, data_021628f8;
     extern u32 data_0216263c[3];
