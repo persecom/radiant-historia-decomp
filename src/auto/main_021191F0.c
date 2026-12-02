@@ -14,6 +14,14 @@ typedef struct {
 } Struct0216f234;
 
 typedef struct {
+    u8 pad[0x70];
+    u32 f70, f74, f78, f7c, f80, f84;
+    u16 f88, f8a;
+    u32 f8c, f90;
+    u16 f94;
+} Arg02119c80;
+
+typedef struct {
     u16 f0;
     u16 f2;
     u16 f4;
@@ -249,8 +257,7 @@ extern void func_0211c544(void *);
 extern void func_0211c5cc(void *,void *);
 extern void func_0211c538(void *,u32,u32);
 extern void func_0211c624(void *);
-#pragma push
-#pragma scheduling off
+#pragma opt_peephole off
 void func_02119728(u32 arg) {
 u8 *root=(u8 *)data_0216f234.f8;
 u8 *node=*(u8 **)(root+0x70);
@@ -274,12 +281,10 @@ matrix=&data_0216f9c4[data_0216f2c4[(u16)data_0216f234.fc].f0];
 break;
 case 0: break;
 }
-if(data_0216f234.f4==0) material=data_0216f3c4+data_0216f234.fc*24;
+if(data_0216f234.f4==0) material=data_0216f3c4+data_0216f234.fc*0x18;
 else {
-u32 x=data_0216f234.fc;
-x*=24;
-*(volatile u32 *)(data_02155eb0+24)=*(volatile u32 *)(data_0216f3d4+x);
-*(volatile u32 *)(data_02155eb0+28)=*(volatile u32 *)(data_0216f3d8+x);
+*(volatile u32 *)(data_02155eb0+24)=*(volatile u32 *)(data_0216f3d4+data_0216f234.fc*0x18);
+*(volatile u32 *)(data_02155eb0+28)=*(volatile u32 *)(data_0216f3d8+data_0216f234.fc*0x18);
 material=data_02155eb8;
 }
 func_0211c5ac(material,matrix);
@@ -289,12 +294,10 @@ case 0: func_0211c79c(arg); break;
 }
 } else {
 func_0211c5c4(root,data_0216f244[data_0216f234.fc]);
-if(data_0216f234.f4==0) material=data_0216f3c4+data_0216f234.fc*24;
+if(data_0216f234.f4==0) material=data_0216f3c4+data_0216f234.fc*0x18;
 else {
-u32 x=data_0216f234.fc;
-x*=24;
-*(volatile u32 *)(data_02155eb0+24)=*(volatile u32 *)(data_0216f3d4+x);
-*(volatile u32 *)(data_02155eb0+28)=*(volatile u32 *)(data_0216f3d8+x);
+*(volatile u32 *)(data_02155eb0+24)=*(volatile u32 *)(data_0216f3d4+data_0216f234.fc*0x18);
+*(volatile u32 *)(data_02155eb0+28)=*(volatile u32 *)(data_0216f3d8+data_0216f234.fc*0x18);
 material=data_02155eb8;
 }
 func_0211c544(material);
@@ -332,9 +335,9 @@ matrix=&data_0216f9c4[data_0216f2c4[(u16)data_0216f234.fc].f0];
 break;
 case 0: break;
 }
-if(data_0216f234.f4==0) material=data_0216f3c4+data_0216f234.fc*24;
+if(data_0216f234.f4==0) material=data_0216f3c4+data_0216f234.fc*0x18;
 else {
-u8 *entry=data_0216f3c4+data_0216f234.fc*24;
+u8 *entry=data_0216f3c4+data_0216f234.fc*0x18;
 *(volatile u32 *)(data_02155eb0+24)=*(volatile u32 *)(entry+16);
 *(volatile u32 *)(data_02155eb0+28)=*(volatile u32 *)(entry+20);
 material=data_02155eb8;
@@ -353,9 +356,9 @@ func_0211c738();
 func_0211c5cc(current,node);
 func_0211c624(current);
 func_0211c5c4(root,data_0216f244[data_0216f234.fc]);
-if(data_0216f234.f4==0) material=data_0216f3c4+data_0216f234.fc*24;
+if(data_0216f234.f4==0) material=data_0216f3c4+data_0216f234.fc*0x18;
 else {
-u8 *entry=data_0216f3c4+data_0216f234.fc*24;
+u8 *entry=data_0216f3c4+data_0216f234.fc*0x18;
 *(volatile u32 *)(data_02155eb0+24)=*(volatile u32 *)(entry+16);
 *(volatile u32 *)(data_02155eb0+28)=*(volatile u32 *)(entry+20);
 material=data_02155eb8;
@@ -374,7 +377,6 @@ func_0211c738();
 node=*(u8 **)(node+48);
 }
 }
-#pragma pop
 extern s16 data_0213a394[];
 extern void func_02119728(u32);
 extern void func_02119f1c(void);
