@@ -13,10 +13,7 @@ static inline u16 random_0203e8c0(u16 limit) {
         seed = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
         data_0216263c[0] = seed;
         r = seed >> 16;
-        if (limit != 0) {
-            u32 prod = limit * r;
-            r = prod >> 16;
-        }
+        if (limit != 0) r = (limit * r) >> 16;
         return r;
     }
 static inline s32 rand_0203e8c0(s32 max) {
