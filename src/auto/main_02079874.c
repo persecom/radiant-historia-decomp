@@ -1,7 +1,7 @@
 /* 2 functions from 0x02079874 to 0x0207A6B8 (main), found by ds-decomp. */
 #include "common.h"
 extern u8 *data_02160204, *data_021600ac, *data_021600bc;
-extern u8 *data_02160a80;
+extern u8 *data_02160a80[];
 extern const s16 data_0213a394[];
 extern u16 data_021626aa[3], data_02162908[4], data_02151fc8;
 extern s32 data_02170248[], data_02170204[];
@@ -14,17 +14,12 @@ extern s64 func_02001fd0(void);
 void func_02079874(void) {
 u32 active;
 int direction, mode;
-int near, far;
 u8 *base,*a,*node,*b,*p;
-u8 *t80,*tac;
+int near, far;
 if(data_02160204[0x7e]) return;
-near=0;
-direction=0;
-t80=data_02160a80;
-tac=data_021600ac;
-node=*(u8 **)(t80+0x3c);
-base=tac;
-active=0;mode=0;
+direction=0;active=0;mode=0;
+node=*(u8 **)(data_02160a80[0]+0x3c);
+base=data_021600ac;
 a=*(u8 **)(base+0x68);b=*(u8 **)(base+0x370);
 while(node) {if(*(u32 *)(node+8)==0x32c9) goto found;node=*(u8 **)(node+0x38);}
 node=0;
