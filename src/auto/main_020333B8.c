@@ -91,12 +91,12 @@ if (!(s->flags & 1)) {
 *(s32 *)(p + 8) = *(s32 *)((u8 *)data_02160258 + 8);
 func_0210d27c(0x75); func_020331d0(s, 1, 1);
 }
-if (!(s->flags & 2)) {
-s32 x, y; s->timer++; y = *(s32 *)(p + 4); x = *(s32 *)(p + 0); x -= 0x7333; y += 0x2555;
-*(s32 *)(p + 0) = x; *(s32 *)(p + 4) = y;
-if (s->timer >= 15) { s->timer = zero; func_020331d0(s, 2, 1); }
-}
-if (s->flags & 2) { s->timer++; if (s->timer > 30) next = 9; }
+  if (!(s->flags & two)) {
+  s32 x, y; s->timer++; y = *(s32 *)(p + 4); x = *(s32 *)(p + 0); x -= 0x7333; y += 0x2555;
+  *(s32 *)(p + 0) = x; *(s32 *)(p + 4) = y;
+  if (s->timer >= 15) { s->timer = zero; func_020331d0(s, two, 1); }
+  }
+  if (s->flags & two) { s->timer++; if (s->timer > 30) next = 9; }
 break;
 case 4: case 5: case 6: case 7: case 8: break;
 case 9: {
