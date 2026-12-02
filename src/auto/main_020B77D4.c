@@ -400,22 +400,18 @@ s32 func_020b77d4(void) {
             *(s16 *)(w + 0x3e) = 0x58;
             *(s16 *)(w + 0x40) = 0x11;
             func_020c7894(w, 1);
-            {
-                register u8 *sub4 asm("r4");
-                sub4 = func_020c8adc(w);
-                func_020c8344(sub4, 4, 2);
-                func_020c83f4(sub4, *(void **)(r9 + 0x88), 1, 0);
-                func_020c8640(sub4, 9);
-                ((void (*)(u8 *, s32))(*(void **)(sub4 + 0x10)))(sub4, 8);
-                ((void (*)(u8 *, s32))(*(void **)(sub4 + 0x14)))(sub4, 2);
-            }
+            sub = func_020c8adc(w);
+            func_020c8344(sub, 4, 2);
+            func_020c83f4(sub, *(void **)(r9 + 0x88), 1, 0);
+            func_020c8640(sub, 9);
+            ((void (*)(u8 *, s32))(*(void **)(sub + 0x10)))(sub, 8);
+            ((void (*)(u8 *, s32))(*(void **)(sub + 0x14)))(sub, 2);
             ((void (*)(u8 *, s32))(*(void **)(w + 0x10)))(w, 0x1c);
             ((void (*)(u8 *, s32))(*(void **)(w + 0x14)))(w, 0x1c);
             ((void (*)(u8 *, u8))(*(void **)(w + 0x1c)))(w, *(u8 *)(w + 0x43));
 
             {
                 u16 i;
-                s32 one = 1;
                 tblC = *(TblC_020b77d4 *)data_02143a70;
                 for (i = 0; i < 8; i++) {
                     w = func_020c9b24(*(void **)(r9 + 0x4c), tblC.a[i].unk00, (u8)tblC.a[i].unk02);
@@ -434,7 +430,7 @@ s32 func_020b77d4(void) {
                         func_020c7894(w, (u8)tblC.a[i].unk1a);
                     }
                     if (tblC.a[i].unk02 == 2) {
-                        *(u8 *)(w + 0x50) = (u8)one;
+                        *(u8 *)(w + 0x50) = 1;
                     }
                 }
             }
