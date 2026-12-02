@@ -100,19 +100,19 @@ if (s->flags & 2) { s->timer++; if (s->timer > 30) next = 9; }
 break;
 case 4: case 5: case 6: case 7: case 8: break;
 case 9: {
-register s32 x = 0x80000; register s32 bit = two;
-  if (!(s->flags & 1)) { func_020dd810(p, 0xe, next); func_020331d0(s, 1, 1); }
-  if ((func_0205bcb0(p, bit) & 1) && !(s->flags & 2)) {
-  func_020331d0(s, bit, 1); s->sound = 1; vec.y = 0x60000; vec.z = 0x28b000; vec.x = x;
-  func_020c1370(3, &vec, 0x7e7, 0, 0x340);
-  }
-  if (!(s->flags & 4)) {
-  u8 *e = func_020ec950(3);
-  if (e != NULL && func_020332c8(e) == 0x1d) {
-  func_020dd810(p, 0xf, zero); s->sound = zero; s->counter = zero; func_020331d0(s, 4, 1);
-  }
-  }
-  if (s->sound == 1) { s->counter++; if (s->counter % 3 == 0) func_0210d27c(0x71); }
+register s32 x = 0x80000; register s32 three = 3; register s32 bit = two;
+if (!(s->flags & 1)) { func_020dd810(p, 0xe, next); func_020331d0(s, 1, 1); }
+if ((func_0205bcb0(p, bit) & 1) && !(s->flags & 2)) {
+func_020331d0(s, bit, 1); s->sound = 1; vec.y = 0x60000; vec.z = 0x28b000; vec.x = x;
+func_020c1370(3, &vec, 0x7e7, 0, 0x340);
+}
+if (!(s->flags & 4)) {
+u8 *e = func_020ec950(3);
+if (e != NULL && func_020332c8(e) == 0x1d) {
+func_020dd810(p, 0xf, zero); s->sound = zero; s->counter = zero; func_020331d0(s, 4, 1);
+}
+}
+if (s->sound == 1) { s->counter++; if (s->counter % three == 0) func_0210d27c(0x71); }
 if ((s->flags & 2) && !(s->flags & 8)) {
 u8 *e = func_020ec950(3);
 if (*(s32 *)(*(u8 **)e + 0x20) != 0) { func_020ec548(e); func_020331d0(s, 8, 1); }
