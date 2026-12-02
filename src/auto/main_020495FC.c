@@ -98,10 +98,8 @@ aD=data_0213a394[(((ag+0x8000)%0x10000)>>4)*2+1]>>12;aE=data_0213a394[(((ag+0x80
 if(p.L[0]*p.ai[1]-p.L[1]*p.ai[0]<0){J[0]=p.av[0]+aD;J[1]=p.av[1]-aE;}else{
 J[0]=p.av[0]-aD;J[1]=p.av[1]+aE;}d=TRUE;}}if(!d){goto ab;}if(((ac*)aI)->id==0&&(((ac*)aI)->D&0x20000)!=0){
 goto ab;}if(((ac*)aI)->at==0x1483){goto ab;}((ac*)aI)->s=((ac*)aI)->x;((ac*)aI)->oldY=((ac*)aI)->y;((ac*)aI)->v=((ac*)aI)->z;((ac*)aI)->al=(J[0]<<12)-((ac*)aI)->x;
-((ac*)aI)->am=(J[1]<<12)-((ac*)aI)->z;{s32 M=((ac*)aI)->z+((ac*)aI)->am;((ac*)aI)->X=((ac*)aI)->x+((ac*)aI)->al;((ac*)aI)->aG=0;((ac*)aI)->M=M;
-}}{s32 N,S,O,T;s32 x,z;u32 K;u32 i,j;s32 C,G,w,n;u8 Y,ao;u32 H;BOOL d;s32 m[2],c[2];
-s32 k[2],h[2],B[2];s32 J[2],Z[2],ae[2];s32 aj,ad;o*f;o*I=NULL;BOOL r=FALSE;
-u32 l=0;u32 A[20]={0};u8*aC=data_021600bc;if(!data_02160aec||(u8)(aB+1)==2){goto ab;
+((ac*)aI)->am=(J[1]<<12)-((ac*)aI)->z;M=((ac*)aI)->z+((ac*)aI)->am;((ac*)aI)->X=((ac*)aI)->x+((ac*)aI)->al;((ac*)aI)->aG=0;((ac*)aI)->M=M;
+  r=FALSE;l=0;I=NULL;for(i=0;i<20;i++){A[i]=0;}aC=data_021600bc;if(!data_02160aec||(u8)(aB+1)==2){goto ab;
 }if((((ac*)aI)->D&0x1000000)!=0){((ac*)aI)->x+=((ac*)aI)->al;((ac*)aI)->z+=((ac*)aI)->am;goto ab;}N=((ac*)aI)->s/0x10000-1;
 S=N+2;O=((ac*)aI)->v/0x10000-1;T=O+2;if(N<*(s32*)(data_02160aec+0x58BC8)){N=*(s32*)(data_02160aec+0x58BC8);
 }if(S>=*(s32*)(data_02160aec+0x58BCC)){S=*(s32*)(data_02160aec+0x58BCC);}if(O<*(s32*)(data_02160aec+0x58BD0)){
