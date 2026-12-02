@@ -16,8 +16,8 @@ extern void func_020477dc(void *, s32, s32);
 extern void *func_02021f10(u32);
 extern void func_0210d27c(s32);
 
-extern u8 data_02170248[];
-extern u8 data_02170204[];
+extern s32 data_02170248[];
+extern s32 data_02170204[];
 extern u8 *data_02160200;
 extern u8 *data_021600bc;
 extern u8 *data_02160204;
