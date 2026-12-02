@@ -18,7 +18,56 @@ void func_020d0d1c(void)
     u8 *st = (*(u8 **)((u8 *)(mgr)+(0)));
     s32 one = 1;
     s32 zero = 0;
-    switch ((*(u16 *)((u8 *)(st)+(0)))) {
+          switch ((*(u16 *)((u8 *)(st)+(0)))) {
+      case 24:
+          if ((*(u8 **)((u8 *)(mgr)+(0x104)))==0) {
+              u8 *p;
+              (*(u8 **)((u8 *)(mgr)+(0x104)))=(u8 *)func_020cf5a0();
+              if ((*(u8 *)((u8 *)(data_02160204)+(0x8d)))==1) {
+                  for (p=(*(u8 **)((u8 *)(data_02160a6c)+(0xac)));p;p=(*(u8 **)((u8 *)(p)+(0x16c)))) (*(u32 *)((u8 *)(p)+(0x80)))&=~2u;
+                  func_020d91bc(14);
+              } else if ((*(u8 *)((u8 *)(data_02160204)+(0x8d)))==2) {
+                  for (p=(*(u8 **)((u8 *)(data_02160a6c)+(0xb8)));p;p=(*(u8 **)((u8 *)(p)+(0x174)))) {
+                      (*(u32 *)((u8 *)(p)+(0x80)))|=2;
+                      if (func_020d0200(p)) (*(u32 *)((u8 *)(p)+(0x80)))&=~2u;
+                  }
+                  func_020d91bc(15);
+              }
+          }
+          if (func_020a4f70()) {func_020a4f04();{func_020d0a40(0);goto tail;};;}
+          break;
+      case 0:
+          func_020e26f0(7,one,1000-one);
+          if ((*(u8 *)((u8 *)(data_02160204)+(0x89)))==0) {
+              u8 *p; func_020d0a40(one);
+              if ((*(u8 *)((u8 *)(data_02160204)+(0x8d)))==1) {
+                  for (p=(*(u8 **)((u8 *)(data_02160a6c)+(0xac)));p;p=(*(u8 **)((u8 *)(p)+(0x16c)))) (*(u32 *)((u8 *)(p)+(0x80)))&=~2u;
+                  {func_020d91bc(14);goto tail;};
+              } else if ((*(u8 *)((u8 *)(data_02160204)+(0x8d)))==2) {
+                  for (p=(*(u8 **)((u8 *)(data_02160a6c)+(0xb8)));p;p=(*(u8 **)((u8 *)(p)+(0x174)))) {
+                      (*(u32 *)((u8 *)(p)+(0x80)))|=2;
+                      if (func_020d0200(p)) (*(u32 *)((u8 *)(p)+(0x80)))&=~2u;
+                  }
+                  {func_020d91bc(15);goto tail;};
+              }
+          }
+          break;
+      case 1: {
+          u8 *ui=data_02160110;
+          if (!((*(u16 *)((u8 *)(ui)+(0x70)))&1)) {
+              func_020327b4();func_0202b754();func_02094bf4();(*(u16 *)((u8 *)(st)+(8)))=zero;func_020df9c8();(*(u16 *)((u8 *)(ui)+(0x70)))|=1;
+          }
+          func_020cf5d0((*(u8 **)((u8 *)(mgr)+(0x104))),(*(u8 *)((u8 *)(data_02160204)+(0x8d))));
+          {func_020d0a40(2);goto tail;};
+      }
+      case 2: {
+          u8 *ui=data_02160110; u16 count=zero;
+          if (func_020d0000((*(u8 **)((u8 *)(mgr)+(0x104))))) ++count;
+          if (func_020cfc10((*(u8 **)((u8 *)(mgr)+(0x104))))) ++count;
+          if (func_020cf884((*(u8 **)((u8 *)(mgr)+(0x104))))) ++count;
+          if ((*(s16 *)((u8 *)(ui)+(0xd8)))==200 && count!=0) {func_020d0a40(one+one+one);goto tail;};
+          break;
+      }
 /*FOLD_BODY*/
 }
 #pragma pop
