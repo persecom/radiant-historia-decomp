@@ -40,7 +40,7 @@ void func_0206a854(u8 *arg0)
     Effect *e = (Effect *)arg0;
     u16 i;
     Particle *p;
-    s32 width = 26;
+    s32 width = 26; /* w */
     s32 active = 1;
     s32 inactive = 0;
     s32 range;
