@@ -169,7 +169,7 @@ left.v[9] = 35 + ((*(u16 *)(g + 0x876)) * -35) / 3;
 if ((*(s32 *)(*(u8 **)(data_021600a8 + 4) + 0x888)) == 1) func_020a3bbc(0x10);
 else func_020a3bbc(0xf);
 func_021098ac(&left);
-left.v[6] = baseY + 7; left.v[7]++; left.v[5] += 8;
+left.v[7]++; left.v[5] += 8; left.v[6] = baseY + 7;
 left.v[3] = 0x14; left.v[4] = 0x14; left.v[8] = 0x14; left.v[9] = 0x14;
 g = *(u8 **)(data_021600a8 + 4); baseY = left.v[6];
 if ((*(s32 *)(g + 0x880)) == 0) {
