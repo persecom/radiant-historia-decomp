@@ -60,15 +60,15 @@ out->x=((s64)m[2]*src->y+0x1000+(s64)m[0]*src->x)>>12;
 out->y=((s64)m[3]*src->y+0x1000+(s64)m[1]*src->x)>>12;
 if(out==&temp) {dst->x=temp.x;dst->y=temp.y;}
 }
-static inline s32 tile_offset(s32 x, s32 y, s32 width, s32 height) {
-    s32 by = y / 32;
-    s32 ry = y % 32;
-    s32 bx = x / 32;
-    s32 rx = x % 32;
-    s32 bw = bx == width / 32 ? width % 32 : 32;
-    s32 bh = by == height / 32 ? height % 32 : 32;
-    return rx + (by * (width * 32) + bx * (bh * 32) + bw * ry);
-}
+  static inline s32 tile_offset(s32 x, s32 y, s32 width, s32 height) {
+      s32 bx = x / 32;
+      s32 rx = x % 32;
+      s32 by = y / 32;
+      s32 ry = y % 32;
+      s32 bw = bx == width / 32 ? width % 32 : 32;
+      s32 bh = by == height / 32 ? height % 32 : 32;
+      return rx + (by * (width * 32) + bx * (bh * 32) + bw * ry);
+  }
 extern void func_02006dc4(void *, u32);
 extern u32 data_02145ba4;
 extern void func_02008690(u32, void *, void *, u32, u32);
@@ -341,7 +341,7 @@ void func_0211b9e8(void *dst, void *src, s32 x, s32 y, s32 dx, s32 dy, s32 dw, s
 
 #pragma push
 #pragma opt_peephole off
-void func_0211bb3c(const s32 *m, u32 *sprite, const Vec2_bb3c *tr2) {
+void func_0211bb3c(const s32 *m, u32 *sprite, const Vec2_bb3c *translation) {
     Vec2_bb3c pos;
     s16 x = (s16)((*sprite & 0x1ff0000) >> 16);
     s16 y;
@@ -353,13 +353,10 @@ void func_0211bb3c(const s32 *m, u32 *sprite, const Vec2_bb3c *tr2) {
     pos.y = y << 12;
     if (Mode_bb3c(*sprite) == 0x300) {
         u32 attr = *sprite & 0xc000c000;
-        u32 size_bits = attr & 0xc0000000;
-        attr &= 0xc000;
-        {
-            s32 shape = (s32)attr >> 14;
-            w = data_02144d84[shape][size_bits >> 30];
-            h = data_02144d6c[shape][size_bits >> 30];
-        }
+        u32 size = (attr & 0xc0000000) >> 30;
+        s32 shape = (s32)(attr & 0xc000) >> 14;
+        w = data_02144d84[shape][size];
+        h = data_02144d6c[shape][size];
         pos.x += w << 11;
         pos.y += h << 11;
     }
@@ -389,11 +386,8 @@ void func_0211bb3c(const s32 *m, u32 *sprite, const Vec2_bb3c *tr2) {
             pos.y -= h << 12;
             break;
     }
-    pos.x += tr2->x;
-    {
-        s32 sx = pos.x >> 12;
-        pos.y += tr2->y;
-        *sprite = (*sprite & 0xfe00ff00) | ((pos.y >> 12) & 255) | ((sx & 511) << 16);
-    }
+    pos.x += translation->x;
+    pos.y += translation->y;
+    *sprite = (*sprite & 0xfe00ff00) | ((pos.y >> 12) & 255) | (((pos.x >> 12) & 511) << 16);
 }
 #pragma pop
