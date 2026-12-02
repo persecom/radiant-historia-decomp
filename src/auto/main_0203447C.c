@@ -21,7 +21,7 @@ extern u8 *func_020f0a5c(u16);
 extern void func_020df3f4(u8 *, s32);
 extern void func_020df56c(u8 *, s32);
 #pragma push
-#pragma optimization_level 4
+#pragma optimization_level 3
 void func_0203447c(u8 *actor) {
 typedef struct { s32 x, y, z; } Vec;
 typedef struct { u16 phase; volatile s16 timer; u8 pad04[4]; u16 flags; u8 pad0a[0xe]; Vec savedActor; Vec savedTarget; } State;
