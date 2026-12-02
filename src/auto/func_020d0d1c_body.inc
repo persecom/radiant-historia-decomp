@@ -1,18 +1,6 @@
 /* retired; body restored into main_020D0D1C.c */
 #if 0
-/* leftover truncated; file not included */
-    }
-    case 2: {
-        u8 *ui=data_02160110; u16 count=zero;
-        if (func_020d0000((*(u8 **)((u8 *)(mgr)+(0x104))))) ++count;
-        if (func_020cfc10((*(u8 **)((u8 *)(mgr)+(0x104))))) ++count;
-        if (func_020cf884((*(u8 **)((u8 *)(mgr)+(0x104))))) ++count;
-        if ((*(s16 *)((u8 *)(ui)+(0xd8)))==200 && count!=0) {func_020d0a40(one+one+one);goto tail;};
-        break;
-    }
-    case 3: {
-        u8 *ui=data_02160110;
-        s32 ready = 1;
+/*DROP*/
         (*(u32 *)((u8 *)(data_02160a6c)+(0x100)))=one;
         if ((*(u8 **)((u8 *)(mgr)+(0x104)))!=0) {func_020cf5bc((*(u8 **)((u8 *)(mgr)+(0x104))));(*(u8 **)((u8 *)(mgr)+(0x104)))=0;}
         if (!((*(u16 *)((u8 *)(ui)+(0x70)))&1)) {
