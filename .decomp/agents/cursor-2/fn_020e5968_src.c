@@ -1,3 +1,4 @@
+#ifndef FUNC_020E5968_BODY_ONLY
 #pragma push
 #pragma optimization_level 3
 #pragma opt_lifetimes off
