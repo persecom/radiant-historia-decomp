@@ -75,11 +75,16 @@ extern void func_0211c850(u32);
 extern void func_0211c79c(u32);
 
 static inline s32 is_valid_id(s32 id) {
-    if (id != -1) {
-        return 1;
-    }
-    return 0;
-}
+      if (id != -1) {
+          return 1;
+      }
+      return 0;
+  }
+
+  static inline u8 *set_child_02119728(u8 *current, u8 *node) {
+      *(u8 **)(current + 0x74) = node;
+      return current;
+  }
 
 void func_021191f0(void) {
     register Struct0216f2c4 *entry;
@@ -245,7 +250,7 @@ extern void func_0211c5cc(void *,void *);
 extern void func_0211c538(void *,u32,u32);
 extern void func_0211c624(void *);
 #pragma push
-#pragma optimization_level 3
+#pragma scheduling off
 void func_02119728(u32 arg) {
 u8 *root=(u8 *)data_0216f234.f8;
 u8 *node=*(u8 **)(root+0x70);
@@ -271,8 +276,10 @@ case 0: break;
 }
 if(data_0216f234.f4==0) material=data_0216f3c4+data_0216f234.fc*24;
 else {
-*(volatile u32 *)(data_02155eb0+24)=*(volatile u32 *)((u32)data_0216f3d4+data_0216f234.fc*24);
-*(volatile u32 *)(data_02155eb0+28)=*(volatile u32 *)((u32)data_0216f3d8+data_0216f234.fc*24);
+u32 x=data_0216f234.fc;
+x*=24;
+*(volatile u32 *)(data_02155eb0+24)=*(volatile u32 *)(data_0216f3d4+x);
+*(volatile u32 *)(data_02155eb0+28)=*(volatile u32 *)(data_0216f3d8+x);
 material=data_02155eb8;
 }
 func_0211c5ac(material,matrix);
@@ -284,8 +291,10 @@ case 0: func_0211c79c(arg); break;
 func_0211c5c4(root,data_0216f244[data_0216f234.fc]);
 if(data_0216f234.f4==0) material=data_0216f3c4+data_0216f234.fc*24;
 else {
-*(volatile u32 *)(data_02155eb0+24)=*(volatile u32 *)((u32)data_0216f3d4+data_0216f234.fc*24);
-*(volatile u32 *)(data_02155eb0+28)=*(volatile u32 *)((u32)data_0216f3d8+data_0216f234.fc*24);
+u32 x=data_0216f234.fc;
+x*=24;
+*(volatile u32 *)(data_02155eb0+24)=*(volatile u32 *)(data_0216f3d4+x);
+*(volatile u32 *)(data_02155eb0+28)=*(volatile u32 *)(data_0216f3d8+x);
 material=data_02155eb8;
 }
 func_0211c544(material);
@@ -325,9 +334,9 @@ case 0: break;
 }
 if(data_0216f234.f4==0) material=data_0216f3c4+data_0216f234.fc*24;
 else {
-u8 *ent=data_0216f3c4+data_0216f234.fc*24;
-*(volatile u32 *)(data_02155eb0+24)=*(volatile u32 *)(ent+16);
-*(volatile u32 *)(data_02155eb0+28)=*(volatile u32 *)(ent+20);
+u8 *entry=data_0216f3c4+data_0216f234.fc*24;
+*(volatile u32 *)(data_02155eb0+24)=*(volatile u32 *)(entry+16);
+*(volatile u32 *)(data_02155eb0+28)=*(volatile u32 *)(entry+20);
 material=data_02155eb8;
 }
 func_0211c5ac(material,matrix);
@@ -346,9 +355,9 @@ func_0211c624(current);
 func_0211c5c4(root,data_0216f244[data_0216f234.fc]);
 if(data_0216f234.f4==0) material=data_0216f3c4+data_0216f234.fc*24;
 else {
-u8 *ent=data_0216f3c4+data_0216f234.fc*24;
-*(volatile u32 *)(data_02155eb0+24)=*(volatile u32 *)(ent+16);
-*(volatile u32 *)(data_02155eb0+28)=*(volatile u32 *)(ent+20);
+u8 *entry=data_0216f3c4+data_0216f234.fc*24;
+*(volatile u32 *)(data_02155eb0+24)=*(volatile u32 *)(entry+16);
+*(volatile u32 *)(data_02155eb0+28)=*(volatile u32 *)(entry+20);
 material=data_02155eb8;
 }
 func_0211c544(material);
@@ -436,8 +445,7 @@ void func_02119b34(u32 arg0) {
 }
 
 #pragma push
-#pragma optimization_level 4
-#pragma scheduling on
+#pragma opt_common_subs off
 void func_02119c80(u8 *arg0) {
     s32 i;
     func_0211c4ec(arg0);
