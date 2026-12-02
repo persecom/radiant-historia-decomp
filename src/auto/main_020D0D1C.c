@@ -298,7 +298,7 @@ void func_020d0d1c(void)
                       } else {
                           (*(u32 *)((u8 *)(q)+(4)))=one;(*(u32 *)((u8 *)((*(u8 **)((u8 *)(p)+(0x118))))+(0x70)))=one;
                       }
-                      func_020d7a68(func_020bd490(one+one+one,((u8)(*(u16 *)((u8 *)(p)+(0x90))))),p,zero);
+                                              func_020d7a68(func_020bd490(one+one+one,((u8)(*(u16 *)((u8 *)(p)+(0x90))))),p,zero);
                   }
               }
           }
