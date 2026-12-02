@@ -25,6 +25,7 @@ extern u8 *data_02160204;
 extern u32 D_0203FD08_a9c, D_0203FD08_aa0, D_0203FD08_aa4, D_0203FD08_aa8, D_0203FD08_ac0, D_0203FD08_ac8, D_0203FD08_acc, D_0203FD08_ad0, D_0203FD08_ad4, D_0203FD08_ad8, D_0203FD08_adc;
 #pragma push
 #pragma optimization_level 3
+#pragma optimize_for_size off
 #pragma opt_lifetimes off
 #pragma opt_dead_code off
 #pragma opt_common_subs off
@@ -56,23 +57,42 @@ u32 func_0203fd08(void) {
     u8 *ticket = NULL;
     u8 *mgr;
     u8 *obj;
+    u32 three = 3;
+    u32 screens;
+    u32 one = 1;
+    u32 two = 2;
+    u32 *p30 = &data_02162830;
+    u32 *pbf = &data_0216bf84;
+    u8 **pm = &data_02160204;
+    u32 *p68 = &data_02162868;
+    u32 *p34 = &data_02162834;
+    u32 *p1c = &data_0216281c;
+    u32 *p20 = &data_02162820;
     func_0200781c();
     func_02007904();
-    data_02162830 = 0x1e;
-    data_0216bf84 = 0;
-    mgr = data_02160204;
-    data_02162868 = 1;
-    data_02162834 = 1;
-    data_0216281c = 2;
-    data_02162820 = 2;
-    if (mgr[0x120] == 0) {
-        ((void (*)(u32, s32, u32))func_0210968c)(3, -16, 1);
-        func_02109790(3);
-    } else {
-        ((void (*)(u32, s32, u32))func_0210968c)(3, 16, 1);
-        func_02109790(3);
+    *p30 = 0x1e;
+    mgr = *pm;
+    *pbf = 0;
+    *p68 = one;
+    *p34 = one;
+    *p1c = two;
+    *p20 = two;
+    switch (mgr[0x120]) {
+    case 0: {
+        u32 dur0 = one;
+        func_0210968c(three, three - 0x13, dur0);
+        func_02109790(three);
+        data_02160204[0x120] = 0;
+        break;
     }
-    data_02160204[0x120] = 0;
+    default: {
+        u32 dur1 = 1;
+        func_0210968c(three, 0x10, dur1);
+        func_02109790(0x10 - 13);
+        data_02160204[0x120] = 0;
+        break;
+    }
+    }
     data_02160204[0x11e] = 0;
     mgr = data_02160204;
     if (mgr[0x137] & 1) {
@@ -123,10 +143,13 @@ u32 func_0203fd08(void) {
                         if ((s32)id > 0x2710 && (s32)id < 0x2af8) {
                             ((void (*)(Vec, u32, u16))func_020f07b0)(*(Vec *)obj, (u16)id, (u16)index);
                         } else {
-                            scratch.origin.x = 0;
-                            scratch.origin.y = 0;
-                            scratch.origin.z = 0;
-                            ((void (*)(Vec, u32, u16))func_020f07b0)(scratch.origin, (u16)id, (u16)index);
+                            u16 index16 = (u16)index;
+                            u16 id16 = (u16)id;
+                            Vec zvec;
+                            zvec.x = (u32)(index16 - index16);
+                            zvec.y = (u32)(id16 - id16);
+                            zvec.z = 0;
+                            ((void (*)(Vec, u32, u16))func_020f07b0)(zvec, id16, index16);
                         }
                         res = func_020f0aa4((u16)index);
                         if (res != NULL) {
@@ -296,8 +319,8 @@ scene_transition:
         data_021600c0[0] = 1;
     }
     mgr = data_02160204;
+    screens = 3;
     if (mgr[0x138] == 0) {
-        u32 screens = 3;
         u8 a = mgr[0x117];
         if (a != 0 || mgr[0x118] != 0) {
             u8 b = mgr[0x118];
@@ -309,7 +332,7 @@ scene_transition:
         } else if (*(u32 *)(*(u8 **)((u8 *)&data_021600a8 + 4) + 0xc) != 0) {
             goto clear_fade_request;
         }
-        ((void (*)(u32, s32, u32))func_0210968c)(screens, 0, 0xf);
+        func_0210968c(screens, 0, 0xf);
 clear_fade_request:
         data_02160204[0x122] = 0;
     } else {
@@ -342,14 +365,14 @@ clear_fade_request:
         case 0:
             if (mask != 0) {
                 if (mgr[0x122] != 0) duration = 0x1e;
-                ((void (*)(u32, s32, u32))func_0210968c)(mask, -16, duration);
+                func_0210968c(mask, -16, duration);
                 func_02109790(mask);
             }
             break;
         case 1:
             if (mask != 0) {
                 if (mgr[0x122] != 0) duration = 0x1e;
-                ((void (*)(u32, s32, u32))func_0210968c)(mask, 16, duration);
+                func_0210968c(mask, 16, duration);
                 func_02109790(mask);
             }
             break;
