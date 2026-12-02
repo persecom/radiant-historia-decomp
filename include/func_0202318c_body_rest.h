@@ -1,3 +1,5 @@
+/* emptied */
+#if 0
       case 0x72:case 0x73:case 0x82:case 0x83:case 0x84:case 0x8e:case 0x8f:case 0x90:case 0x12e: {
           u8 * node; u8 * list; s32 bits; u16 id; u32 mask;
           bits=0;id=0;
