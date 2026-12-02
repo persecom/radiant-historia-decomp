@@ -60,7 +60,7 @@ s->saved.x = *(s32 *)(p + 0); s->saved.y = *(s32 *)(p + 4); s->saved.z = *(s32 *
 func_020d907c(&s->saved); (*(u8 **)data_02160244)[0x6c] = 1;
 func_020d9ea8(0x80000000, next); func_020d9ea8(8, 0x30); s->timer = next; next = 1; break;
 case 1:
-  s->timer++; if (s->timer > 10) { s->timer = next; next = two; } break;
+s->timer++; if (s->timer > 10) { s->timer = next; next = two; } break;
 case 2: {
 register s32 x = 0x80000;
 if (!(s->flags & 1)) {
@@ -233,7 +233,7 @@ case 4: vec.y -= 0x37000; threshold = 30;
 add_xa000: vec.x += 0xa000; break;
 default: threshold = 0; break;
 }
-  mask = (u16)(4 << i);
+  mask = (u16)(1 << (i + 2));
 if (!(s->flags & mask) && s->timer > threshold) {
 effect.mode = 2; effect.value0e = zero; effect.flags = zero; effect.value12 = zero; effect.value14 = zero;
 effect.offset.x = zero; effect.offset.y = zero; effect.offset.z = zero;
