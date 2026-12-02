@@ -162,8 +162,8 @@ void func_020113e4(void)
     return;
   }
   {
-    u32 power = *((volatile u16 *) 0x4000300);
-    *(volatile u32 *)data_0215fa34 = 1;
+    u16 power = *((volatile u16 *) 0x4000300);
+    data_0215fa34[0] = 1;
     if (!(power & 1))
     {
       return;

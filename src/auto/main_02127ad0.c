@@ -117,7 +117,8 @@ extern s32 func_0201ff0c(f32);
 #pragma optimization_level 4
 
 #pragma push
-#pragma optimization_level 3
+#pragma optimization_level 4
+#pragma peephole off
 void *func_02127ad0(void *arg0, void *arg1, s32 arg2) {
     u8 *obj;
     s32 i;
@@ -127,7 +128,7 @@ void *func_02127ad0(void *arg0, void *arg1, s32 arg2) {
     s32 n = (s32)arg0;
     u32 aligned = ((u32)arg1 + 0x3f) & ~0x3f;
     s32 size = arg2 - (aligned - (u32)arg1);
-    s32 chsz;
+    s32 ch_size;
     if (n < 0 || arg1 == NULL || arg2 < 0) {
         func_0212bda8(data_02156780);
         return NULL;
@@ -143,9 +144,9 @@ void *func_02127ad0(void *arg0, void *arg1, s32 arg2) {
     j = 0;
     func_02013878(obj, j, 0xc4);
     obj[3] = n;
-    chsz = n * 0x1460;
-    *(u32 *)(obj + 0x20) = aligned + (chsz << 1);
-    *(s32 *)(obj + 0x24) = ((size - (chsz << 1) - 0x124) / 0x800) * 0x800;
+    ch_size = n * 0x1460;
+    *(u32 *)(obj + 0x20) = aligned + (ch_size << 1);
+    *(s32 *)(obj + 0x24) = ((size - (ch_size << 1) - 0x124) / 0x800) * 0x800;
     if (*(s32 *)(obj + 0x24) < 0) {
         func_0212bda8(data_021567d4);
         return NULL;

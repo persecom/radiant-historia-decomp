@@ -45,7 +45,8 @@ static inline u16 Random_02068ac4(u32 limit) {
 #pragma optimization_level 4
 
 #pragma push
-#pragma opt_if_convert off
+#pragma optimization_level 4
+#pragma opt_common_subs off
 void func_02068da0(u8 *arg0)
 {
     extern void *func_02067698(u8 *, u16);
@@ -94,7 +95,7 @@ void func_02068da0(u8 *arg0)
     s32 zero = 0;
     u16 i = 0;
     s32 one = 1;
-    flipX = -1;
+    flipX = (s16)(depth >> 16);
     flipY = flipX;
 
     e->y += 0x10000;
@@ -221,7 +222,7 @@ void func_02068da0(u8 *arg0)
             p->x = -p->fxScaleX / 2;
             p->y = p->fxScaleY / 2;
 
-            if (j == 5 || j == 6) {
+            if ((u16)(j + 0xfb + 0xff00) <= 1) {
                 p->x -= 0x1000;
             }
         }
@@ -260,7 +261,7 @@ void func_02068da0(u8 *arg0)
             s32 sy;
             s32 height;
             s32 absY;
-            const Pair *dir;
+            s8 dx, dy;
 
             p = (Particle *)func_02067698(arg0, j);
 
@@ -269,14 +270,12 @@ void func_02068da0(u8 *arg0)
             angle = ((e->timer * 0x800) % 0x10000) >> 4;
 
             wave = trig[angle][0];
-            dir = &directions[index];
+            dx = directions[index].x;
+            dy = directions[index].y;
 
-            p->fxScaleX =
-                (0xf000 - wave * 2) * directions[index].x;
+            p->fxScaleX = dx * (0xf000 - wave * 2);
 
-            sy = dir->y *
-                (0xf000 -
-                trig[((e->timer * 0x800) % 0x10000) >> 4][0] * 2);
+            sy = dy * (0xf000 - trig[((e->timer * 0x800) % 0x10000) >> 4][0] * 2);
 
             p->fxScaleY = sy;
 
@@ -294,7 +293,7 @@ void func_02068da0(u8 *arg0)
 
             p->y += height * 8 + absY / 2;
 
-            if (j == 5 || j == 6) {
+            if ((u16)(j + 0xfb + 0xff00) <= 1) {
                 p->x -= 0x1000;
             }
 

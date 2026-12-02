@@ -431,8 +431,11 @@ void func_0210ddfc(void) {
                 }
             }
         }
-        *(volatile u32 *)0x04000540 = *(u32 *)(cfg + 0xc);
-        *(s32 *)(base + 0x50) = 1;
+        {
+          u32 addr = 0x04000540;
+          *(volatile u32 *)addr = *(u32 *)(cfg + 0xc);
+          *(s32 *)(base + 0x50) = 1;
+        }
         func_0200813c(v);
         func_020081c0();
         func_02125448();
@@ -471,10 +474,7 @@ void func_0210ddfc(void) {
         func_0210e6f0();
     }
 
-    {
-        s32 cnt = *(s32 *)(base + 0x68) + 1;
-        *(s32 *)(base + 0x68) = cnt;
-    }
+    (*(s32 *)(base + 0x68))++;
     ((u32 *)&data_0216263c)[0] = ((u32 *)&data_0216263c)[1] * ((u32 *)&data_0216263c)[0] + ((u32 *)&data_0216263c)[2];
     {
         u64 *q = (u64 *)&data_02162658;

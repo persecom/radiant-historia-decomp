@@ -108,8 +108,8 @@ void func_0203d970(Vec_0203d970 *pos, s32 unused, s32 index)
     if (distance > 0xa000)
     {
       s32 a = (angle % 65536) >> 4;
-      register s32 sine = data_0213a394[a * 2];
-      register s32 cosine = data_0213a394[(a * 2) + 1];
+      s32 sine = data_0213a394[a * 2];
+      s32 cosine = data_0213a394[(a * 2) + 1];
       s32 dx = v.x - pos->x;
       s32 dz = v.z - pos->z;
       sine *= 10;
@@ -161,28 +161,22 @@ void func_0203d970(Vec_0203d970 *pos, s32 unused, s32 index)
       data_02151fcc = 0xe8000;
       data_02151fca = 0x1900;
     }
-    s32 minx = table.v[index + 2];
-    s32 minz = table.v[index + 3];
-    data_02151fc8 = *((s32 *) (state + 0x24));
-    s32 vx = minx << 12;
-    vx -= vx - pos->x;
-    set_vec_d970(&v, vx, zero, minz << 12);
-    if (v.x <= (minx << 12))
     {
-      v.x = minx << 12;
-    }
-    if (v.x > (table.v[index + 4] << 12))
-    {
-      v.x = table.v[index + 4] << 12;
-    }
-    v.z -= v.z - pos->z;
-    if (v.z <= (minz << 12))
-    {
-      v.z = minz << 12;
-    }
-    if (v.z > (table.v[index + 5] << 12))
-    {
-      v.z = table.v[index + 5] << 12;
+      s32 minx = table.v[index + 2];
+      data_02151fc8 = *((s32 *) (state + 0x24));
+      s32 minz = table.v[index + 3];
+      s32 vx = minx << 12;
+      vx -= vx - pos->x;
+      set_vec_d970(&v, vx, zero, minz << 12);
+      if (v.x <= (minx << 12))
+        v.x = minx << 12;
+      if (v.x > (table.v[index + 4] << 12))
+        v.x = table.v[index + 4] << 12;
+      v.z -= v.z - pos->z;
+      if (v.z <= (minz << 12))
+        v.z = minz << 12;
+      if (v.z > (table.v[index + 5] << 12))
+        v.z = table.v[index + 5] << 12;
     }
     func_0203d864(&v);
   }
@@ -194,8 +188,7 @@ void func_0203d970(Vec_0203d970 *pos, s32 unused, s32 index)
       *((s32 *) (data_02155984 + 0x28)) += *((s32 *) (data_02160204 + 0x80));
       data_02160204[0x85] = 3;
     }
-    else
-      if (data_02160204[0x85] == 6)
+    else if (data_02160204[0x85] == 6)
     {
       *((s32 *) (data_02155984 + 0x28)) += *((s32 *) (data_02160204 + 0x80));
       data_02160204[0x85] = zero;
@@ -204,9 +197,7 @@ void func_0203d970(Vec_0203d970 *pos, s32 unused, s32 index)
     distance = func_020dddf0(&v, pos);
     angle = func_020ddc8c(pos, &v);
     if (distance > 0xa000)
-    {
       v.x -= (v.x - pos->x) - (data_0213a394[((angle % 65536) >> 4) * 2] * 10);
-    }
     func_0203d864(&v);
   }
   else
@@ -217,8 +208,7 @@ void func_0203d970(Vec_0203d970 *pos, s32 unused, s32 index)
       *((s32 *) (data_02155984 + 0x20)) += *((s32 *) (data_02160204 + 0x80));
       data_02160204[0x85] = 3;
     }
-    else
-      if (data_02160204[0x85] == 6)
+    else if (data_02160204[0x85] == 6)
     {
       *((s32 *) (data_02155984 + 0x20)) += *((s32 *) (data_02160204 + 0x80));
       data_02160204[0x85] = zero;
@@ -227,9 +217,7 @@ void func_0203d970(Vec_0203d970 *pos, s32 unused, s32 index)
     distance = func_020dddf0(&v, pos);
     angle = func_020ddc8c(pos, &v);
     if (distance > 0xa000)
-    {
       v.z -= (v.z - pos->z) - (data_0213a394[(((angle % 65536) >> 4) * 2) + 1] * 10);
-    }
     func_0203d864(&v);
   }
   set_vec_d970(&v, *((s32 *) (data_02155984 + 0x20)), pos->y - 0x4000, *((s32 *) (data_02155984 + 0x28)));
@@ -240,14 +228,16 @@ void func_0203d970(Vec_0203d970 *pos, s32 unused, s32 index)
   }
 }
 #pragma push
+#pragma scheduling off
 #pragma optimization_level 3
 void func_0203df40(Vec_0203d970 *arg) {
+    Vec_0203e5a8 vec;
     u16 *tile;
-    u8 *map = data_02160aec;
-    s32 flags;
-    State_0203df40 *state;
-    s32 h, w;
     u16 *prev;
+    State_0203df40 *state;
+    u8 *map;
+    s32 flags;
+    s32 h, w;
     u16 marker;
     u16 n;
     u16 i;
@@ -255,8 +245,8 @@ void func_0203df40(Vec_0203d970 *arg) {
     s32 f0, f1, f2, f3;
     s32 d, tmp, delta;
     u16 v, tileId;
-    Vec_0203e5a8 vec;
 
+    map = data_02160aec;
     if (map == NULL) return;
     tile = (u16 *)(map + 0x30bc8 + 10 * ((arg->z / 65536) * (s16)*(u16 *)(map + 0x58d36) + arg->x / 65536));
     state = (State_0203df40 *)data_02160098[1];

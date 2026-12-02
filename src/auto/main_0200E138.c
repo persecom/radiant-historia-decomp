@@ -66,7 +66,7 @@ s32 func_0200a6e4(s32,u32,s32);
 #pragma opt_propagation on
 
 #pragma push
-#pragma scheduling off
+#pragma optimization_level 4
 void func_0200e138(u32 arg0,u32 arg1) {
  Coord0200e138 *dst=(Coord0200e138 *)arg0;
  const Coord0200e138 *src=(const Coord0200e138 *)arg1;

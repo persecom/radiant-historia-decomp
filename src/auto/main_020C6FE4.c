@@ -160,9 +160,7 @@ extern void func_020c7090(u8 *);
 extern s16 data_02162908[];
 #pragma optimization_level 3
 
-#pragma push
 #pragma optimization_level 2
-#pragma peephole off
 s32 func_020c6fe4(u8 *arg0)
 {
   s32 py = data_02162908[1];
@@ -176,4 +174,3 @@ s32 func_020c6fe4(u8 *arg0)
   u8 inside = (((px >= x) && (px <= x2)) && (py >= y)) && (py <= y2);
   return !(!inside);
 }
-#pragma pop

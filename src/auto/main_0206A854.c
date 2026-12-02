@@ -170,9 +170,6 @@ void func_0206a854(u8 *arg0)
 
                 if (p->timer == 8) {
                     e->flags &= mask;
-                }
-
-                if (p->timer == 8) {
                     p->active = inactive;
                 } else {
                     p->active = active;
@@ -333,9 +330,9 @@ void func_0206a854(u8 *arg0)
                 p->x = (5 + sx / 2) * 0x1000;
                 p->y = (30 + sy / 2) * 0x1000;
 
-                sx -= 17;
-
-                goto updatePairScale;
+                p->scaleX = sx - 17;
+                p->scaleY = sy + 32;
+                break;
 
             case 5:
                 t = p->timer;
@@ -349,10 +346,7 @@ void func_0206a854(u8 *arg0)
                 p->x = (21 - sx / 2) * 0x1000;
                 p->y = (30 + sy / 2) * 0x1000;
 
-                sx = 17 - sx;
-
-            updatePairScale:
-                p->scaleX = sx;
+                p->scaleX = 17 - sx;
                 p->scaleY = sy + 32;
                 break;
             }
@@ -655,7 +649,6 @@ void func_0206a854(u8 *arg0)
     }
 
     {
-
         for (i = inactive; i < 30; i++) {
             s32 alpha;
 

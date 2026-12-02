@@ -7,7 +7,6 @@ extern void func_020ae0f0(u32,s16,s32,s16,s16,s16);
 extern void func_02076380(void *);
 
 extern void func_020adfe8(s32,s32);
-#pragma push
 #pragma optimization_level 4
 void func_020af2dc(u8 *menu) {
 s16 y = 0;
@@ -16,7 +15,7 @@ u8 *item = func_020b3908();
 stats = (u32)func_020b3914();
 s32 x = *(s32 *)func_020ade60(3);
 int value, delta;
-s16 shift;
+int shift;
 s16 left;
 u8 *s;
 func_02076380(*(void **)(menu+0xb8));
@@ -219,4 +218,3 @@ func_020ae0f0(abs_020af2dc(delta),102,(s16)(left+203),y+52,7,8);
 }
 func_020adfe8(31,0);
 }
-#pragma pop

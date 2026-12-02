@@ -47,6 +47,7 @@ extern void func_02052904(s32);
 extern void func_0205443c(s32);
 #pragma push
 #pragma optimization_level 4
+#pragma scheduling off
 void func_0207b398(void) {
     extern void func_020f5714(s32, s32);
     typedef u8 *(*CreateEvent)(void *);
@@ -69,7 +70,7 @@ void func_0207b398(void) {
             hit = 0;
             node = *(u8 **)(s + 4);
             while (node != NULL) {
-                u8 *obj = *(u8 **)(node + 0x2c);
+                register u8 *obj = *(u8 **)(node + 0x2c);
                 u16 uid;
                 u16 id;
                 node = *(u8 **)(node + 0x3c);

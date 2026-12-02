@@ -68,7 +68,7 @@ extern s32 func_02108258(u32);
 #pragma optimization_level 4
 
 #pragma push
-#pragma optimization_level 3
+#pragma optimization_level 2
 s32 func_02108258(u32 arg0) {
     u8 *p = (u8 *)arg0;
     u32 x, z;

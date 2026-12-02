@@ -31,7 +31,7 @@ static inline void G3dGeTranslate_02123a6c(s32 x, s32 y, s32 z) {
 extern void (*data_021560f0[8])(s32 *, u8 *);
 
 #pragma push
-#pragma optimization_level 2
+#pragma opt_propagation off
 void func_02123370(u32 *out, const u32 *in, const u8 *p, u32 flags)
 {
   u8 bits = p[3];

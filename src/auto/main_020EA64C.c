@@ -86,15 +86,15 @@ extern s32 data_02162834[];
 #pragma opt_propagation off
 
 #pragma push
-#pragma opt_lifetimes off
+#pragma opt_propagation off
 void func_020ea64c(void)
 {
   u8 *g;
   u8 *node;
   u8 *obj;
-  u8 *bk;
-  u8 *seq;
+  u8 *bank;
   u8 *v;
+  u8 *seq;
   s32 scale;
   s32 vis;
   s32 sx;
@@ -155,8 +155,8 @@ void func_020ea64c(void)
         flip = 1;
         func_0211ad90(func_02107aec);
       }
-      bk = *((u8 **) (obj + 0x58));
-      func_0211a4d4(data_021612c8, *((void **) (bk + 0x10)), *((void **) (bk + 0x14)));
+      bank = *((u8 **) (obj + 0x58));
+      func_0211a4d4(data_021612c8, *((void **) (bank + 0x10)), *((void **) (bank + 0x14)));
       func_02119da4(data_021612c8);
       func_02119f1c();
       func_0211a178(*((s32 *) (node + 0x1c)), *((s32 *) (node + 0x20)), *((s32 *) (node + 0x24)));

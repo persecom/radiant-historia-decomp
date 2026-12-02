@@ -349,15 +349,7 @@ while(func_02002f3c(clip)!=0){}
 *(volatile u32 *)0x4000448=1;
 *(volatile u32 *)0x4000440=3;
 func_021205ec(0x16,clip,16);
-{
-s32 t=clip[13]>>4;
-s32 shifted=t*256;
-s16 s=(s16)(clip[12]>>4);
-s32 y=shifted>>16;
-s32 x=(s*256)>>16;
-u32 packed=(u16)x|((u32)(u16)y<<16);
-func_021205ec(0x22,&packed,1);
-}
+{u32 packed=texcoord_021200f4((s16)(clip[12]>>4),clip[13]>>4);func_021205ec(0x22,&packed,1);}
 }
 {u32 command=2;func_021205ec(0x10,&command,1);}
 {u32 command=30;func_021205ec(0x14,&command,1);}

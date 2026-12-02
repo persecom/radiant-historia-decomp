@@ -5,6 +5,9 @@
 #pragma optimization_level 3
 s32 func_020fe83c(void)
 {
+  u8 **new_var2;
+  u8 *new_var;
+  int new_var3;
   typedef struct 
   {
     s32 x;
@@ -485,7 +488,7 @@ s32 func_020fe83c(void)
     obj = func_02047820((u16) func_0210ce5c());
     if (obj == NULL)
     {
-      return zero;
+      return 0;
     }
     id = func_0210ce5c();
     node = *((u8 **) ((*((u8 **) (obj + 0x108))) + 0));
@@ -500,7 +503,7 @@ s32 func_020fe83c(void)
       switch (*((u8 *) (entry + 0)))
       {
         case 0:
-          return zero;
+          return 0;
 
         case 4:
 
@@ -810,7 +813,7 @@ s32 func_020fe83c(void)
       *((s32 *) (obj + 0x0)) = v;
       *((s32 *) (obj + 0x18)) = v;
       v = func_020f5948();
-      *((s32 *) (obj + 8)) = v;
+      *((s32 *) (obj + 0x8)) = v;
       *((s32 *) (obj + 0x20)) = v;
       *((u16 *) ((*((u8 **) (obj + 0xb0))) + 8)) = func_0210ce5c();
       *((u16 *) ((*((u8 **) (obj + 0xb0))) + 0xa)) = func_0210ce5c();
@@ -834,7 +837,7 @@ s32 func_020fe83c(void)
           func_021167ac((*((u8 **) (obj + 0xd0))) + 0x30, 0x10);
           node = func_0210c594(0x18, data_02155c3c);
           *((s32 *) (node + 0x4)) = *((s32 *) (obj + 0x0));
-          *((s32 *) (node + 0xc)) = *((s32 *) (obj + 8));
+          *((s32 *) (node + 0xc)) = *((s32 *) (obj + 0x8));
           func_021167f0((*((u8 **) (obj + 0xd0))) + 0x30, node);
           *((u8 *) ((*((u8 **) (obj + 0xd0))) + 0x19)) = func_0210ce5c();
           *((u8 *) ((*((u8 **) (obj + 0xd0))) + 0x1b)) = func_0210ce5c();
@@ -859,18 +862,15 @@ s32 func_020fe83c(void)
 
       *((s32 *) (obj + 0x58)) = 0x1000;
       id = *((u16 *) (obj + 0x8e));
-      if (((u32) id > 1000U) && ((u32) id < 5000U))
+      if (((((u32) id) > 1000U) && (((u32) id) < 5000U)) || ((id != 0) && (((u32) id) < 700U)))
       {
-        func_020477dc(obj, two, zero);
-      }
-      else if (id != zero && (u32) id < 700U)
-      {
-        func_020477dc(obj, two, zero);
+        anim = two;
       }
       else
       {
-        func_020477dc(obj, zero, zero);
+        anim = zero;
       }
+      func_020477dc(obj, anim, zero);
     }
     return one;
   }
@@ -896,7 +896,7 @@ s32 func_020fe83c(void)
       }
       *((u16 *) (obj + 0x92)) = func_020f5948();
       v = func_020f5948();
-      *((s32 *) (obj + 0x0)) = v;
+      *((s32 *) (obj + 0)) = v;
       v = func_020f5948();
       *((s32 *) (obj + 8)) = v;
       *((u16 *) ((*((u8 **) (obj + 0xb0))) + 8)) = func_0210ce5c();
@@ -970,7 +970,7 @@ s32 func_020fe83c(void)
       }
       *((u16 *) (obj + 0x92)) = func_020f5948();
       v = func_020f5948();
-      *((s32 *) (obj + 0x0)) = v;
+      *((s32 *) (obj + 0)) = v;
       *((s32 *) (obj + 0x18)) = v;
       v = func_020f5948();
       *((s32 *) (obj + 8)) = v;
@@ -980,18 +980,15 @@ s32 func_020fe83c(void)
       *((s32 *) (obj + 0x58)) = 0x1000;
       *((s32 *) (obj + 0x78)) = three;
       id = *((u16 *) (obj + 0x8e));
-      if (((u32) id > 1000U) && ((u32) id < 5000U))
+      if (((((u32) id) > 1000U) && (((u32) id) < 5000U)) || ((((u32) id) > 0U) && (((u32) id) < 700U)))
       {
-        func_020477dc(obj, two, zero);
-      }
-      else if (id != zero && (u32) id < 700U)
-      {
-        func_020477dc(obj, two, zero);
+        anim = 2;
       }
       else
       {
-        func_020477dc(obj, zero, zero);
+        anim = zero;
       }
+      func_020477dc(obj, anim, zero);
       key = (u16) func_0210ce5c();
       file_5551c_compare:
       if (key != func_020f685c(*((u8 **) (file + 0)), zero))
@@ -1002,17 +999,17 @@ s32 func_020fe83c(void)
       record = func_0210c594(0x3c, data_02155c3c);
       *((u8 *) (record + 0x18)) = func_020f685c(*((u8 **) (file + 0)), zero);
       *((u8 *) (record + 0x19)) = func_020f685c(*((u8 **) (file + 0)), zero);
-      *((u8 *) (record + 0x1a)) = func_020f685c(*((u8 **) (file + 0)), zero);
-      *((u8 *) (record + 0x1b)) = func_020f685c(*((u8 **) (file + 0)), zero);
+      *((u8 *) (record + 0x1a)) = func_020f685c(*(new_var2 = (u8 **) (file + 0)), zero);
+      *((u8 *) (record + 0x1b)) = func_020f685c(*new_var2, zero);
       *((u16 *) (record + 0x1c)) = func_020f685c(*((u8 **) (file + 0)), zero);
       *((u16 *) (record + 0x1e)) = func_020f685c(*((u8 **) (file + 0)), zero);
       *((u16 *) (record + 0x20)) = func_020f685c(*((u8 **) (file + 0)), zero);
-      *((u16 *) (record + 0x22)) = func_020f685c(*((u8 **) (file + 0)), zero);
+      *((u16 *) (record + 0x22)) = func_020f685c(*new_var2, zero);
       *((u8 *) (record + 0x24)) = func_020f685c(*((u8 **) (file + 0)), zero);
       *((u8 *) (record + 0x25)) = func_020f685c(*((u8 **) (file + 0)), zero);
-      *((u16 *) (record + 0x26)) = (u8) func_020f685c(*((u8 **) (file + 0)), zero);
+      *((u16 *) (record + 0x26)) = (u8) func_020f685c(*new_var2, zero);
       *((u8 *) (record + 0x28)) = func_020f685c(*((u8 **) (file + 0)), zero);
-      v = func_020f685c(*((u8 **) (file + 0)), zero);
+      v = func_020f685c(*new_var2, zero);
       *((u8 *) (record + 0x29)) = v;
       *((u8 *) (record + 0)) = *((u8 *) (record + 0x1b));
       if ((v & 0xff) != zero)
@@ -1020,7 +1017,7 @@ s32 func_020fe83c(void)
         *((u8 *) (record + 0x2a)) = func_020f685c(*((u8 **) (file + 0)), zero);
         *((u8 *) (record + 0x2b)) = func_020f685c(*((u8 **) (file + 0)), zero);
         *((u8 *) (record + 0x2c)) = func_020f685c(*((u8 **) (file + 0)), zero);
-        *((u8 *) (record + 0x2d)) = func_020f685c(*((u8 **) (file + 0)), zero);
+        *((u8 *) (record + 0x2d)) = func_020f685c(*new_var2, zero);
         *((u8 *) (record + 1)) = one;
       }
       goto file_5551c_finish;
@@ -1047,7 +1044,7 @@ s32 func_020fe83c(void)
         idx = one;
         func_021167ac((*((u8 **) (obj + 0xd0))) + 0x30, 0x10);
         node = func_0210c594(0x18, data_02155c3c);
-        *((s32 *) (node + 0x4)) = *((s32 *) (obj + 0));
+        *((s32 *) (node + 4)) = *((s32 *) (obj + 0));
         *((s32 *) (node + 0xc)) = *((s32 *) (obj + 8));
         func_021167f0((*((u8 **) (obj + 0xd0))) + 0x30, node);
         waypoint_5551c:
@@ -1056,9 +1053,9 @@ s32 func_020fe83c(void)
         if (v != zero)
         {
           node = func_0210c594(node_size, data_02155c3c);
-          *((s32 *) (node + 0x4)) = v;
+          *((s32 *) (node + 4)) = v;
           *((s32 *) (node + 0xc)) = func_020f5948();
-          *((u8 *) (node + 0x0)) = idx;
+          *((u8 *) (node + 0)) = idx;
           func_021167f0((*((u8 **) (obj + 0xd0))) + 0x30, node);
           idx++;
           goto waypoint_5551c;
@@ -1127,7 +1124,7 @@ s32 func_020fe83c(void)
     }
     *((u16 *) (obj + 0x92)) = func_020f5948();
     v = func_020f5948();
-    *((s32 *) (obj + 0x0)) = v;
+    *((s32 *) (obj + 0)) = v;
     *((s32 *) (obj + 0x18)) = v;
     v = func_020f5948();
     *((s32 *) (obj + 8)) = v;
@@ -1137,18 +1134,15 @@ s32 func_020fe83c(void)
     *((s32 *) (obj + 0x58)) = 0x1000;
     *((s32 *) (obj + 0x78)) = three;
     id = *((u16 *) (obj + 0x8e));
-    if (((u32) id > 1000U) && ((u32) id < 5000U))
+    if (((((u32) id) > 1000U) && (((u32) id) < 5000U)) || ((((u32) id) > 0U) && (((u32) id) < 700U)))
     {
-      func_020477dc(obj, two, zero);
-    }
-    else if (id != zero && (u32) id < 700U)
-    {
-      func_020477dc(obj, two, zero);
+      anim = 2;
     }
     else
     {
-      func_020477dc(obj, zero, zero);
+      anim = zero;
     }
+    func_020477dc(obj, anim, zero);
     key = (u16) func_0210ce5c();
     file_55524_compare:
     if (key != func_020f685c(*((u8 **) (file + 0)), zero))
@@ -1204,7 +1198,7 @@ s32 func_020fe83c(void)
       idx = one;
       func_021167ac((*((u8 **) (obj + 0xd0))) + 0x30, 0x10);
       node = func_0210c594(0x18, data_02155c3c);
-      *((s32 *) (node + 0x4)) = *((s32 *) (obj + 0));
+      *((s32 *) (node + 4)) = *((s32 *) (obj + 0));
       *((s32 *) (node + 0xc)) = *((s32 *) (obj + 8));
       func_021167f0((*((u8 **) (obj + 0xd0))) + 0x30, node);
       waypoint_55524:
@@ -1213,9 +1207,9 @@ s32 func_020fe83c(void)
       if (v != zero)
       {
         node = func_0210c594(node_size, data_02155c3c);
-        *((s32 *) (node + 0x4)) = v;
+        *((s32 *) (node + 4)) = v;
         *((s32 *) (node + 0xc)) = func_020f5948();
-        *((u8 *) (node + 0x0)) = idx;
+        *((u8 *) (node + 0)) = idx;
         func_021167f0((*((u8 **) (obj + 0xd0))) + 0x30, node);
         idx++;
         goto waypoint_55524;
@@ -1298,7 +1292,8 @@ s32 func_020fe83c(void)
         }
         *((u16 *) (obj + 0x92)) = func_020f6118(*((u8 **) (outer + 0)), zero);
         v = func_020f6118(*((u8 **) (outer + 0)), zero);
-        *((s32 *) (obj + 0)) = v;
+        new_var = obj + 0;
+        *((s32 *) new_var) = v;
         *((s32 *) (obj + 0x18)) = v;
         v = func_020f6118(*((u8 **) (outer + 0)), zero);
         *((s32 *) (obj + 8)) = v;
@@ -1308,18 +1303,23 @@ s32 func_020fe83c(void)
         *((s32 *) (obj + 0x58)) = 0x1000;
         *((s32 *) (obj + 0x78)) = three;
         id = *((u16 *) (obj + 0x8e));
-        if (((u32) id > 1000U) && ((u32) id < 5000U))
+        if ((((u32) id) > 1000U) && (((u32) id) < 5000U))
         {
-          func_020477dc(obj, two, zero);
+          anim = 2;
+          anim_arg = zero;
         }
-        else if (id != zero && (u32) id < 700U)
+        else
+          if (!((id != 0) && (((u32) id) < 700U)))
         {
-          func_020477dc(obj, two, zero);
+          anim = zero;
+          anim_arg = anim;
         }
         else
         {
-          func_020477dc(obj, zero, zero);
+          anim = 2;
+          anim_arg = 0;
         }
+        func_020477dc(obj, anim, anim_arg);
         key = (u16) func_0210cdfc(*((u8 **) (outer + 0)), zero);
         file_stage_compare:
         if (key != func_020f685c(*((u8 **) (file + 0)), zero))
@@ -1374,7 +1374,7 @@ s32 func_020fe83c(void)
           idx = one;
           func_021167ac((*((u8 **) (obj + 0xd0))) + 0x30, 0x10);
           node = func_0210c594(0x18, data_02155c3c);
-          *((s32 *) (node + 0x4)) = *((s32 *) (obj + 0));
+          *((s32 *) (node + 4)) = *((s32 *) new_var);
           *((s32 *) (node + 0xc)) = *((s32 *) (obj + 8));
           func_021167f0((*((u8 **) (obj + 0xd0))) + 0x30, node);
           waypoint_stage:
@@ -1383,9 +1383,9 @@ s32 func_020fe83c(void)
           if (v != zero)
           {
             node = func_0210c594(0x18, data_02155c3c);
-            *((s32 *) (node + 0x4)) = v;
+            *((s32 *) (node + 4)) = v;
             *((s32 *) (node + 0xc)) = func_020f5948();
-            *((u8 *) (node + 0x0)) = idx;
+            *((u8 *) (node + 0)) = idx;
             func_021167f0((*((u8 **) (obj + 0xd0))) + 0x30, node);
             idx++;
             goto waypoint_stage;
@@ -1447,7 +1447,7 @@ s32 func_020fe83c(void)
     *((s32 *) (obj + 0x0)) = v;
     *((s32 *) (obj + 0x18)) = v;
     v = func_020f5948();
-    *((s32 *) (obj + 8)) = v;
+    *((s32 *) (obj + 0x8)) = v;
     *((s32 *) (obj + 0x20)) = v;
     *((u16 *) ((*((u8 **) (obj + 0xb0))) + 0xa)) = func_0210ce5c();
     func_02052240(obj);
@@ -1469,7 +1469,7 @@ s32 func_020fe83c(void)
           func_021167ac((*((u8 **) (obj + 0xd0))) + 0x30, 0x10);
           node = func_0210c594(0x18, data_02155c3c);
           *((s32 *) (node + 0x4)) = *((s32 *) (obj + 0x0));
-          *((s32 *) (node + 0xc)) = *((s32 *) (obj + 8));
+          *((s32 *) (node + 0xc)) = *((s32 *) (obj + 0x8));
           func_021167f0((*((u8 **) (obj + 0xd0))) + 0x30, node);
           *((u8 *) ((*((u8 **) (obj + 0xd0))) + 0x19)) = func_0210ce5c();
           *((u8 *) ((*((u8 **) (obj + 0xd0))) + 0x1b)) = func_0210ce5c();
@@ -1513,7 +1513,7 @@ s32 func_020fe83c(void)
         *((u16 *) ((*((u8 **) (obj + 0xd0))) + 0x1c)) = 90;
         *((u16 *) ((*((u8 **) (obj + 0xd0))) + 0x22)) = 90;
         *((u8 *) ((*((u8 **) (obj + 0xd0))) + 0x19)) = two;
-        *((u8 *) ((*((u8 **) (obj + 0xd0))) + 0x1a)) = 4;
+        *((u8 *) ((*((u8 **) (obj + 0xd0))) + (new_var3 = 0x1a))) = 4;
         *((u8 *) ((*((u8 **) (obj + 0xd0))) + 0x1b)) = 18;
         *((u8 *) ((*((u8 **) (obj + 0xd0))) + 0x28)) = one;
         *((u8 *) ((*((u8 **) (obj + 0xd0))) + 0x25)) = two;
@@ -1573,18 +1573,15 @@ s32 func_020fe83c(void)
     }
     *((s32 *) (obj + 0x58)) = 0x1000;
     id = *((u16 *) (obj + 0x8e));
-    if (((u32) id > 1000U) && ((u32) id < 5000U))
+    if (((((u32) id) > 1000U) && (((u32) id) < 5000U)) || ((id != 0) && (((u32) id) <= (700U - 1))))
     {
-      func_020477dc(obj, two, zero);
-    }
-    else if (id != zero && (u32) id < 700U)
-    {
-      func_020477dc(obj, two, zero);
+      anim = two;
     }
     else
     {
-      func_020477dc(obj, zero, zero);
+      anim = zero;
     }
+    func_020477dc(obj, anim, zero);
     return one;
   }
   if (func_0210cc54(data_02155590))

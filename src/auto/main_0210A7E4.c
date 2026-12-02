@@ -351,8 +351,8 @@ void *func_0210af8c(void) {
     return p;
 }
 
-#pragma push
-#pragma opt_peephole off
+#pragma optimization_level 4
+#pragma optimizewith scheduling off
 void func_0210afcc(void *arg) {
     u8 *arg0 = arg;
     Unk_0210afcc *s = (Unk_0210afcc *)(arg0 + 0x100);
@@ -375,7 +375,6 @@ void func_0210afcc(void *arg) {
         *(u16 *)(arg0 + 0x180 + i * 2) = 0x3e7;
     }
 }
-#pragma pop
 void func_0210b080(u8 *arg0) {
     void **p;
     func_0210b0ac(arg0);

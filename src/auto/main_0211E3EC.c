@@ -31,8 +31,11 @@ u32 zero=0;
 u32 stride=0x38;
 u8 *out;
 u32 packets[7];
-*(u32 *)(ctx+8)|=8;
+{
+u32 flags0=*(u32 *)(ctx+8);
+*(u32 *)(ctx+8)=flags0|8;
 stage=*(void **)(ctx+0x1c)?ctx[0x90]:zero;
+}
 ctx[0xad]=idx;
 *(u8 **)(ctx+0xb0)=ctx+0xf4;
 if(stage==1) {
@@ -45,7 +48,8 @@ if(!handled) {
 u8 *cache=*(u8 **)(*(u8 **)(ctx+4)+0x38);
 if(cache && !(*(u32 *)(ctx+8)&0x80)) out=cache+idx*stride;
 else if((command==0x20 || command==0x40) && (*(u32 *)(ctx+0xbc+(idx>>5)*4)&(1<<(idx&31)))) {
-out=cache?cache+idx*stride:data_02170464+idx*stride;
+if(cache) out=cache+idx*0x38;
+else out=data_02170464+idx*0x38;
 } else {
 u8 *tbl,*entry,*source;
 u16 flags;
@@ -78,9 +82,8 @@ b=*(u32 *)(mat+8);
 *(u32 *)(out+4)=(*(u32 *)(data_021701fc+0x94)&~maska)|(a&maska);
 *(u32 *)(out+8)=(*(u32 *)(data_021701fc+0x98)&~maskb)|(b&maskb);
 *(u32 *)(out+12)=(*(u32 *)(data_021701fc+0x9c)&~*(u32 *)(mat+16))|(*(u32 *)(mat+12)&*(u32 *)(mat+16));
-{u32 a=*(u32 *)(mat+20), b=*(u16 *)(mat+28);
-*(u32 *)(out+16)=a;
-*(u32 *)(out+20)=b;}
+*(u32 *)(out+16)=*(u32 *)(mat+20);
+*(u32 *)(out+20)=*(u16 *)(mat+28);
 if(flags&1) {
 u8 *p=mat+0x2c;
 if(!(flags&2)) {*(Pair_0211e3ec *)(out+24)=*(Pair_0211e3ec *)p; p+=8;}
@@ -98,10 +101,10 @@ if(anim && (*(u32 *)(obj+0x3c+(idx>>5)*4)&(1<<(idx&31))))
 (*(void (**)(void *,void *,u32))(obj+12))(out,anim,idx);
 }
 if(*(u32 *)out&0x18) {
-u32 b=*(u16 *)(mat+34),a=*(u16 *)(mat+32);
-u32 c=*(u32 *)(mat+36);
+u16 a=*(u16 *)(mat+32),b=*(u16 *)(mat+34);
+u32 c=*(u32 *)(mat+36),d=*(u32 *)(mat+40);
 *(u16 *)(out+44)=a; *(u16 *)(out+46)=b;
-{u32 d=*(u32 *)(mat+40); *(u32 *)(out+48)=c; *(u32 *)(out+52)=d;}
+*(u32 *)(out+48)=c; *(u32 *)(out+52)=d;
 }
 }
 *(u8 **)(ctx+0xb0)=out;

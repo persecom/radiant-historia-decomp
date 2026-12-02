@@ -78,7 +78,6 @@ extern void *func_020ec00c(u8 *);
 #pragma optimization_level 0
 
 s32 func_020eb44c(u8 *arg0, u16 arg1, s32 arg2, void *arg3, s32 arg4) {
-    u8 *r8;
     char buf_list[0x1a];
     char buf_d8[50];
     char buf_a6[50];
@@ -90,6 +89,7 @@ s32 func_020eb44c(u8 *arg0, u16 arg1, s32 arg2, void *arg3, s32 arg4) {
     u32 v28;
     u32 v24 = 0;
     s32 idx;
+    u8 *r8;
 
     if (arg4 == 0) {
         func_02005e80(buf_list, data_021518c8);

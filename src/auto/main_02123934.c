@@ -324,7 +324,7 @@ void func_02124058(s32 *arg0, u8 *arg1)
 extern void func_02002058(s32, s32);
 extern s32 func_02001ff4(void);
 #pragma push
-#pragma optimization_level 4
+#pragma opt_scheduling off
 void func_02124130(s32 *__restrict arg0, u8 *__restrict arg1) {
     s32 a = *(s32 *)(arg1 + 0x18);
     s32 b = *(s32 *)(arg1 + 0x1c);

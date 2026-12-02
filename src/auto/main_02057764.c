@@ -44,6 +44,8 @@ extern void func_020f5114(void *, s32);
 extern void func_021167f0(void *, void *);
 
 #pragma push
+#pragma opt_lifetimes off
+#pragma scheduling off
 u8 *func_02057764(u16 a0, s32 a1, s16 a2, s16 a3, s16 a4, s8 a5, u16 a6, u8 a7, s32 a8) {
     u32 local[5] = {0, 0, 0, 0, 0};
     u8 *p;
@@ -53,7 +55,7 @@ u8 *func_02057764(u16 a0, s32 a1, s16 a2, s16 a3, s16 a4, s8 a5, u16 a6, u8 a7, 
     u8 count = 0;
     u8 *result;
     u8 *node;
-    u8 dg;
+    u8 digit;
 
     p = func_0210c594(0x28, data_02155c3c);
     func_021167ac(p + 0x14, 8);
@@ -82,7 +84,7 @@ u8 *func_02057764(u16 a0, s32 a1, s16 a2, s16 a3, s16 a4, s8 a5, u16 a6, u8 a7, 
     for (j = 0; j < count; j++) {
         result = func_020f4ec4();
         node = func_0210c594(0x10, data_02155c3c);
-        dg = (u8)(a1 % 10);
+        digit = (u8)(a1 % 10);
         a1 /= 10;
         *(s32 *)(result + 8) = (a7 != 0) ? (a2 - j * a5) : (a5 * (count - 1 - j) + a2);
         *(s32 *)(result + 0xc) = (a8 == 0) ? (a3 - 1) : a3;
@@ -94,7 +96,7 @@ u8 *func_02057764(u16 a0, s32 a1, s16 a2, s16 a3, s16 a4, s8 a5, u16 a6, u8 a7, 
             local[1] = 0;
         }
         local[3] = 0;
-        local[2] = a6 + dg * data_02146568;
+        local[2] = a6 + digit * data_02146568;
         if (func_020f50bc(result, local, buf, local[2]) == 0) {
             return 0;
         }

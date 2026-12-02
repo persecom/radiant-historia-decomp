@@ -24,7 +24,6 @@ extern const char data_021489f8[28];
 extern const u8 data_02148a14[4];
 #pragma optimization_level 0
 
-#pragma optimization_level 0
 #pragma optimization_level 4
 void func_020a033c(s32 id)
 {
@@ -36,17 +35,12 @@ void func_020a033c(s32 id)
     extern void func_02108ffc(void);
     extern void func_021167f0(void *, void *);
     s32 col = 0;
-    s32 row = col - 2;
-    s32 matched = col;
-    s32 slot = col;
-    s32 special_count = col;
-    s8 *g = data_021600b0;
-    void *fp = func_021092d8(data_021489f8);
+    s32 row;
+    s32 matched;
+    s8 *g;
+    void *fp;
     const char *kind;
     const char *alt_kind;
-    s16 entry_id;
-    s16 entry_col;
-    s16 entry_row;
     s16 links[3];
     s16 requirement;
     s16 entry_group;
@@ -54,12 +48,10 @@ void func_020a033c(s32 id)
     s32 alt_requirement;
     s16 entry_extra;
     s16 item_base;
-    s16 item_arg;
     s16 item_req[5];
     s16 item_args[5];
     u32 unlocked[10];
     u16 special_slots[40];
-    s32 volatile entry_value_unsigned;
     s32 id_bit;
     s32 id_word;
     s32 req_word;
@@ -70,6 +62,20 @@ void func_020a033c(s32 id)
     s32 volatile base_arg;
     s32 volatile row_byte;
     s32 i;
+    s32 special_count;
+    s32 entry_col;
+    s32 entry_row;
+    s32 volatile entry_value_unsigned;
+    s32 entry_id;
+    s32 volatile item_arg;
+    s32 slot;
+
+    g = data_021600b0;
+    matched = col;
+    special_count = col;
+    slot = col;
+    row = col - 2;
+    fp = func_021092d8(data_021489f8);
 
     if (fp == NULL) {
         return;
@@ -327,8 +333,6 @@ finish_file:
     } while (node != NULL);
     }
 }
-
-#pragma optimization_level 4
 void func_020a0da8(void) {
 }
 

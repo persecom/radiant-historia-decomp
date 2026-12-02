@@ -14,7 +14,7 @@ extern const s32 data_02145888[];
 
 s32 func_0212abac(s8 *, s32, s16 *, s16 *, s16 *, s16 *, s16, s16, s16 *, s16, s16);
 #pragma push
-#pragma opt_peephole off
+#pragma opt_strength_reduction off
 s32 func_0212a9fc(s8 *src, s32 nblk, s16 *dst, s16 *dly, s16 coef1, s16 coef2, s16 *xor_key, s16 mult, s16 inc)
 {
   s32 s0;
@@ -51,8 +51,7 @@ s32 func_0212a9fc(s8 *src, s32 nblk, s16 *dst, s16 *dly, s16 coef1, s16 coef2, s
         {
           s2 = -0x8000;
         }
-        else
-          if (s2 > 0x7fff)
+        else if (s2 > 0x7fff)
         {
           s2 = 0x7fff;
         }
@@ -67,17 +66,14 @@ s32 func_0212a9fc(s8 *src, s32 nblk, s16 *dst, s16 *dly, s16 coef1, s16 coef2, s
         {
           s1 = -0x8000;
         }
-        else
-          if (s1 > 0x7fff)
+        else if (s1 > 0x7fff)
         {
           s1 = 0x7fff;
         }
       }
       *(dst++) = s1;
     }
-
   }
-
   dly[0] = s1;
   dly[1] = s2;
   return nblk;

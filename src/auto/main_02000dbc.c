@@ -27,8 +27,10 @@ void func_02008414(void);
 #pragma push
 #pragma scheduling off
 
+#pragma thumb on
 #pragma push
-#pragma opt_propagation off
+#pragma optimization_level 1
+#pragma scheduling off
 void func_02000dbc(volatile s32 *p, s32 a, s32 b)
 {
   p[0] = b;

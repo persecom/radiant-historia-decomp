@@ -134,16 +134,27 @@ void func_020a49a4(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s32 arg5, s
 {
   S16x10_020a49a4 buf = *((const S16x10_020a49a4 *) (&data_02143360));
   s16 dx = arg3 / 3;
-  s16 dy = arg4 / 3;
+  s16 dy;
   s16 wl;
-  int new_var;
-  s16 hl3;
+  s16 hl;
+  s32 xv;
+  s32 yv;
+  s32 wv;
+  s32 hv;
+  s32 qv;
+  s32 a8;
+  s32 a7;
+  s32 a4;
+  a4 = arg4;
+  dy = a4 / 3;
   if (arg3 > arg7)
   {
     dx = arg7 / 3;
   }
-  wl = arg7 - (dx * 2);
-  hl3 = arg8 - (dy * 2);
+  a7 = arg7;
+  a8 = arg8;
+  wl = a7 - (dx * 2);
+  hl = a8 - (dy * 2);
   buf.m[2] = arg2;
   buf.m[3] = dx;
   buf.m[4] = dy;
@@ -156,17 +167,19 @@ void func_020a49a4(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s32 arg5, s
   func_021098ac(&buf);
   buf.m[2] = arg2;
   buf.m[3] = dx;
-  new_var = arg1 + dx;
+  xv = arg1 + dx;
   buf.m[4] = dy;
   buf.m[6] = arg6;
   buf.m[8] = wl;
-  buf.m[1] = new_var;
-  buf.m[5] = arg5 + dx;
+  buf.m[1] = xv;
+  wv = arg5 + dx;
+  buf.m[5] = wv;
   buf.m[9] = dy;
   buf.m[7] = arg0;
   func_021098ac(&buf);
   buf.m[1] = (arg1 + arg3) - dx;
-  buf.m[5] = (arg5 + arg7) - dx;
+  qv = (arg5 + a7) - dx;
+  buf.m[5] = qv;
   buf.m[3] = dx;
   buf.m[4] = dy;
   buf.m[8] = dx;
@@ -180,57 +193,58 @@ void func_020a49a4(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s32 arg5, s
   buf.m[4] = dy;
   buf.m[5] = arg5;
   buf.m[8] = dx;
-  buf.m[9] = hl3;
-  buf.m[2] = arg2 + dy;
-  buf.m[6] = arg6 + dy;
+  buf.m[9] = hl;
+  yv = arg2 + dy;
+  buf.m[2] = yv;
+  hv = arg6 + dy;
+  buf.m[6] = hv;
   buf.m[7] = arg0;
   func_021098ac(&buf);
   buf.m[3] = dx;
-  buf.m[1] = new_var;
+  buf.m[1] = xv;
   buf.m[4] = dy;
-  buf.m[5] = arg5 + dx;
-  buf.m[6] = arg6 + dy;
+  buf.m[5] = wv;
+  buf.m[6] = hv;
   buf.m[8] = wl;
-  buf.m[9] = hl3;
+  buf.m[9] = hl;
   buf.m[7] = arg0;
   func_021098ac(&buf);
-  buf.m[2] = arg2 + dy;
-  buf.m[6] = arg6 + dy;
-  buf.m[9] = hl3;
+  buf.m[2] = yv;
+  buf.m[6] = hv;
+  buf.m[9] = hl;
   buf.m[1] = (arg1 + arg3) - dx;
-  buf.m[5] = (arg5 + arg7) - dx;
+  buf.m[5] = qv;
   buf.m[3] = dx;
   buf.m[4] = dy;
   buf.m[8] = dx;
-  buf.m[2] = arg2 + dy;
   buf.m[7] = arg0;
   func_021098ac(&buf);
   buf.m[1] = arg1;
   buf.m[5] = arg5;
-  buf.m[2] = (arg2 + arg4) - dy;
+  buf.m[2] = (arg2 + a4) - dy;
   buf.m[3] = dx;
   buf.m[4] = dy;
-  buf.m[6] = (arg6 + arg8) - dy;
+  buf.m[6] = (arg6 + a8) - dy;
   buf.m[8] = dx;
   buf.m[9] = dy;
   buf.m[7] = arg0;
   func_021098ac(&buf);
-  buf.m[2] = (arg2 + arg4) - dy;
-  buf.m[1] = arg1 + dx;
+  buf.m[2] = (arg2 + a4) - dy;
+  buf.m[1] = xv;
   buf.m[3] = dx;
   buf.m[4] = dy;
-  buf.m[6] = (arg6 + arg8) - dy;
-  buf.m[5] = arg5 + dx;
+  buf.m[6] = (arg6 + a8) - dy;
+  buf.m[5] = wv;
   buf.m[8] = wl;
   buf.m[9] = dy;
   buf.m[7] = arg0;
   func_021098ac(&buf);
   buf.m[1] = (arg1 + arg3) - dx;
-  buf.m[2] = (arg2 + arg4) - dy;
+  buf.m[2] = (arg2 + a4) - dy;
   buf.m[3] = dx;
   buf.m[4] = dy;
-  buf.m[5] = (arg5 + arg7) - dx;
-  buf.m[6] = (arg6 + arg8) - dy;
+  buf.m[5] = qv;
+  buf.m[6] = (arg6 + a8) - dy;
   buf.m[8] = dx;
   buf.m[9] = dy;
   buf.m[7] = arg0;
@@ -452,9 +466,10 @@ void func_020a5338(void) {
 }
 
 #pragma push
-#pragma opt_lifetimes off
+#pragma opt_strength_reduction off
+#pragma opt_dead_assignments off
 void func_020a5368(void){
-Unk20 bufx=data_0214339c;
+Unk20 buf=data_0214339c;
 switch(*(u16 *)data_02160134.unk04){
 case 0:
 *(u16 *)data_02160134.unk04=1;
@@ -469,7 +484,7 @@ data_02162884=-16;
 data_02162814=0;
 data_02160200->unk160|=4;
 data_02160200->unk160&=~0x20;
-func_020a3bbc(0x26);func_021098ac(&bufx);
+func_020a3bbc(0x26);func_021098ac(&buf);
 *(u16 *)data_02160134.unk04=2;
 *(s16 *)((u8 *)data_02160134.unk04+0xa)|=0x10;
 *(s16 *)((u8 *)data_02160134.unk04+0xa)|=8;
@@ -485,17 +500,21 @@ node=*(u8 **)(node+0x13c);
 }while(node);
 }
 break;
-case 2:func_020a3bbc(0x26);func_021098ac(&bufx);func_020a56cc();break;
-case 7:func_020a3bbc(0x26);func_021098ac(&bufx);break;
+case 2:func_020a3bbc(0x26);func_021098ac(&buf);func_020a56cc();break;
+case 7:func_020a3bbc(0x26);func_021098ac(&buf);break;
 case 3:case 5:
-func_020a3bbc(0x26);func_021098ac(&bufx);
+func_020a3bbc(0x26);func_021098ac(&buf);
 *(u16 *)data_02160134.unk04=4;
 data_02162814=-16;data_02162884=-16;
 data_02160200->unk160&=~0x20;
 break;
 case 4:case 6:
-data_02162814+=4;
-if(data_02162814<=0)return;
+{
+s32 t=data_02162814;
+t=t+4;
+data_02162814=t;
+if(t<=0)return;
+}
 data_02162814=0;func_02109884(1,0);
 if(*(s32 *)((u8 *)data_02160134.unk04+0x10)==0){data_02162884=0;func_02109884(2,0);}
 func_02108cc8(0);func_02108cc8(1);

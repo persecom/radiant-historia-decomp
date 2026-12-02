@@ -339,7 +339,7 @@ void func_020060b8(void) {
 }
 
 #pragma push
-#pragma opt_dead_assignments off
+#pragma scheduling off
 void func_0200617c(void) {
  u32 end,start; s32 size;
  if(((volatile u32 *)data_0215cde4)[3]) return;

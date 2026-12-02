@@ -17,6 +17,8 @@ extern void func_020c34c8(s32 *, s32, s32, s32, s32, s32, s32, u16);
 
 #pragma push
 #pragma optimization_level 4
+#pragma opt_loop_invariants off
+#pragma peephole off
 void func_020dff7c(void) {
     s16 r8;
     u8 *p5 = 0;

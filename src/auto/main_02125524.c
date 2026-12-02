@@ -120,7 +120,7 @@ extern void func_02003894(void);
 #pragma opt_lifetimes off
 
 #pragma push
-#pragma opt_propagation off
+#pragma optimization_level 2
 void func_02125524(s32 arg0, s32 arg1, s32 arg2, s32 arg3, volatile s32 arg4) {
     if (data_02173194 != 0) {
         data_02173194 = data_02173194 + 1;
@@ -144,8 +144,9 @@ void func_02125524(s32 arg0, s32 arg1, s32 arg2, s32 arg3, volatile s32 arg4) {
         *(u32 *)(data_02173198 + 0x1ac) = second;
     }
     if (arg4 == 0) {
-        func_0212e7f0(1, 0);
-        data_02173198[0] = 0;
+        s32 z = 0;
+        func_0212e7f0(1, z);
+        data_02173198[0] = z;
     } else {
         s32 blk[9];
         s32 (*allocate)(s32) = *(s32 (**)(s32))arg0;

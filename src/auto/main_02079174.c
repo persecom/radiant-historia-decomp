@@ -85,21 +85,20 @@ extern void func_0206e8f0(u32, void *, u32);
 #pragma optimization_level 3
 
 #pragma push
-#pragma opt_loop_invariants off
+#pragma opt_lifetimes off
 void func_02079174(void)
 {
   u32 seed = (data_0216263c[1] * data_0216263c[0]) + data_0216263c[2];
   u16 r;
   Vec3_02078d8c pos;
-  const s32 *p;
-  const s32 *m;
   s32 x;
   s32 y;
   s32 z;
   s32 sx;
   s32 sy;
-  s32 w;
   s64 inv;
+  const s32 *m;
+  const s32 *p;
   data_0216263c[0] = seed;
   r = ((seed >> 16) * 16) >> 16;
   if (r != 0)
@@ -108,12 +107,11 @@ void func_02079174(void)
   }
   pos = *((Vec3_02078d8c *) data_0216244c);
   m = data_02170248;
-  x = m[9] + ((s32) ((((((s64) pos.x) * m[0]) + (((s64) pos.y) * m[3])) + (((s64) pos.z) * m[6])) >> 12));
+  x = m[9] + ((s32) ((((((s64) pos.x) * ((volatile s32 *)m)[0]) + (((s64) pos.y) * m[3])) + (((s64) pos.z) * m[6])) >> 12));
   y = m[10] + ((s32) ((((((s64) pos.x) * m[1]) + (((s64) pos.y) * m[4])) + (((s64) pos.z) * m[7])) >> 12));
   z = m[11] + ((s32) ((((((s64) pos.x) * m[2]) + (((s64) pos.y) * m[5])) + (((s64) pos.z) * m[8])) >> 12));
   p = data_02170204;
-  w = p[15] + ((s32) ((((((s64) x) * p[3]) + (((s64) y) * p[7])) + (((s64) z) * p[11])) >> 12));
-  func_02002028(w);
+  func_02002028(p[15] + ((s32) ((((((s64) x) * p[3]) + (((s64) y) * p[7])) + (((s64) z) * p[11])) >> 12)));
   sx = p[12] + ((s32) ((((((s64) x) * p[0]) + (((s64) y) * p[4])) + (((s64) z) * p[8])) >> 12));
   sy = p[13] + ((s32) ((((((s64) x) * p[1]) + (((s64) y) * p[5])) + (((s64) z) * p[9])) >> 12));
   inv = func_02001fd0();

@@ -25,6 +25,8 @@ extern s32 data_0215a07c[];
 extern s32 func_0212f3fc(void *, s32);
 #pragma push
 #pragma opt_common_subs off
+#pragma scheduling off
+#pragma peephole off
 void func_02130300(void *bs, u8 *hdr, s32 bit_alloc[][32], s32 scalefactor[][3][32], unsigned long gr, s16 samples[][3][32], s32 *sf_table)
 {
   s32 sb, ch, j;
@@ -42,8 +44,7 @@ void func_02130300(void *bs, u8 *hdr, s32 bit_alloc[][32], s32 scalefactor[][3][
   s32 *new_var12;
   s32 new_var4;
   s32 new_var8;
-  unsigned long new_var2;
-  unsigned char new_var;
+  s32 new_var2;
   for (sb = 0; sb < sblimit; sb++)
   {
     for (ch = 0; (ch < ((sb < jsbound) ? (nch) : (1))) != 0; ch++)
@@ -53,8 +54,8 @@ void func_02130300(void *bs, u8 *hdr, s32 bit_alloc[][32], s32 scalefactor[][3][
       if (ba != 0)
       {
         s32 *entry = (s32 *) ((alloc_tbl + (sb * 0x180)) + (new_var2 * 0x18));
-        s32 c = entry[4];
         s32 d = entry[5];
+        s32 c = entry[4];
         s32 sf = sf_table[scalefactor[ch][gr][sb]];
         if (entry[2] == 3)
         {
@@ -65,22 +66,25 @@ void func_02130300(void *bs, u8 *hdr, s32 bit_alloc[][32], s32 scalefactor[][3][
           {
             s32 code = func_0212f3fc(bs, bits * 3);
             s32 mask = data_0215a07c[bits];
-            samples[ch][2][sb] = (s16) (((((c * (code & mask)) + new_var2) >> 2) * sf) >> 16);
-            samples[ch][1][sb] = (s16) ((((((*new_var3) * (code & mask)) + d) >> 2) * sf) >> 16);
+            s32 tmp = ((c * (code & mask)) + new_var2) >> 2;
+            tmp = tmp * sf;
+            samples[ch][2][sb] = (s16)(tmp >> 16);
+            samples[ch][1][sb] = (s16) ((((((*new_var3) * (mask & (code >> bits))) + d) >> 2) * sf) >> 16);
             code >>= bits;
-            samples[ch][0][sb] = (s16) ((((d + ((*(new_var7 = new_var3)) * code)) >> 2) * sf) >> 16);
-            code >>= bits;
+            samples[ch][0][sb] = (s16) ((((((code >> bits) * (*(new_var7 = new_var3))) + d) >> 2) * sf) >> 16);
           }
           else
           {
+            s16 *row;
             new_var9 = new_var7;
             new_var5 = func_0212f3fc(bs, bits);
             new_var5 = ((new_var5 * (*new_var7)) + d) >> 2;
             samples[ch][0][sb] = (s16) ((new_var5 * sf) >> 16);
+            row = &samples[ch][0][sb];
             new_var8 = func_0212f3fc(bs, bits);
-            samples[ch][1][sb] = (s16) ((((((new_var8 * (*new_var9)) + d) >> 1) >> 1) * sf) >> 16);
+            row[0x20] = (s16) (((((new_var8 * (*new_var9)) + d) >> 2) * sf) >> 16);
             new_var4 = func_0212f3fc(bs, bits);
-            samples[ch][2][sb] = (s16) (((((new_var4 * (*new_var7)) + d) >> 2) * sf) >> 16);
+            row[0x40] = (s16) (((((new_var4 * (*new_var7)) + d) >> 2) * sf) >> 16);
           }
         }
         else
@@ -90,29 +94,23 @@ void func_02130300(void *bs, u8 *hdr, s32 bit_alloc[][32], s32 scalefactor[][3][
           new_var12 = &code;
           if (steps == 3)
           {
-            samples[ch][0][sb] = (s16) (new_var = (((((code % 3) * (*new_var7)) + d) >> 2) * sf) >> 16);
+            samples[ch][0][sb] = (s16) ((((((code % 3) * (*new_var7)) + d) >> 2) * sf) >> 16);
             code /= 3;
             samples[ch][1][sb] = (s16) ((((((code % 3) * c) + d) >> 2) * sf) >> 16);
             code /= 3;
-            if (sb)
-            {
-            }
-            samples[ch][2][sb] = (s16) ((((((0, (code % 3) * (*new_var7))) + d) >> 2) * sf) >> 16);
+            samples[ch][2][sb] = (s16) ((((((code % 3) * (*new_var7)) + d) >> 2) * sf) >> 16);
           }
-          else
-            if (steps == 5)
+          else if (steps == 5)
           {
-            samples[ch][0][sb] = (s16) (((((((*new_var12) % 5) * c) + d) >> 2) * ((long long) sf)) >> 16);
+            samples[ch][0][sb] = (s16) (((((((*new_var12) % 5) * c) + d) >> 2) * sf) >> 16);
             code /= 5;
             samples[ch][1][sb] = (s16) ((((((code % 5) * c) + d) >> 2) * sf) >> 16);
             code /= 5;
             samples[ch][2][sb] = (s16) ((((((code % 5) * c) + d) >> 2) * sf) >> 16);
           }
-          else
-            if (steps == 9)
+          else if (steps == 9)
           {
             new_var6 = code % 9;
-            new_var6 = new_var6 & 0xFFu;
             new_var11 = ((new_var6 * (*new_var7)) + d) >> 2;
             samples[ch][0][sb] = (s16) ((new_var11 * sf) >> 16);
             new_var9 = &c;
@@ -126,10 +124,9 @@ void func_02130300(void *bs, u8 *hdr, s32 bit_alloc[][32], s32 scalefactor[][3][
             for (j = 0; j < 3; j++)
             {
               new_var10 = code % steps;
-              samples[ch][j][sb] = (s16) ((((((new_var10 * (*new_var7)) + d) >> 2) * sf) >> 9) >> 7);
+              samples[ch][j][sb] = (s16) ((((((new_var10 * (*new_var7)) + d) >> 2) * sf) >> 16));
               code /= steps;
             }
-
           }
         }
       }
@@ -145,12 +142,9 @@ void func_02130300(void *bs, u8 *hdr, s32 bit_alloc[][32], s32 scalefactor[][3][
         {
           samples[1][j][sb] = samples[0][j][sb];
         }
-
       }
     }
-
   }
-
   for (sb = sblimit; sb < 32; sb++)
   {
     for (ch = 0; ch < nch; ch++)
@@ -159,11 +153,8 @@ void func_02130300(void *bs, u8 *hdr, s32 bit_alloc[][32], s32 scalefactor[][3][
       {
         samples[ch][j][sb] = 0;
       }
-
     }
-
   }
-
 }
 #pragma pop
 void func_02130858(u32 *arg0, u32 *arg1) {

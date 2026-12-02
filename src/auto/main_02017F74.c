@@ -189,21 +189,18 @@ s32 func_02018844(u8 *arg0, s32 arg1)
 }
 
 #pragma push
-#pragma opt_lifetimes off
-#pragma push
 #pragma optimization_level 4
 void func_020188b0(UnkNum_02018844 *arg0, s32 arg1) {
-    u8 *data = (u8 *)arg0 + 5;
+    u8 *data = arg0->digits;
     u8 *p = data + arg1 - 1;
     for (;;) {
-        u8 digit = *p;
-        if (digit < 9) {
-            *p = digit + 1;
+        if (*p < 9) {
+            (*p)++;
             return;
         }
         if (p == data) {
             *p = 1;
-            *(s16 *)((u8 *)arg0 + 2) += 1;
+            arg0->unk02++;
             return;
         }
         *p-- = 0;

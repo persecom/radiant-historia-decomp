@@ -56,7 +56,7 @@ typedef struct {
 #pragma scheduling on
 
 #pragma push
-#pragma optimization_level 3
+#pragma optimization_level 2
 void func_020c627c(void)
 {
   u8 *p = data_021600e4;
@@ -89,7 +89,6 @@ void func_020c627c(void)
   scale = *((s32 *) (p + 0x70));
   t1 = ((a >> base1) * scale) - 0x20;
   b = *((s32 *) (p + 0xd0));
-  ;
   v2 = scale;
   v2 = b;
   v2 = (v2 >> base1) * v2;

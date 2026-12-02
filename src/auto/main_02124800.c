@@ -77,7 +77,7 @@ void func_02124800(s32 *arg0, u8 *arg1) {
 void func_02124850(s32 *out, u8 *p) {
     s32 w = *(u16 *)(p + 0x2c) << 12;
     s32 h = *(u16 *)(p + 0x2e) << 12;
-    s32 c, s, sx, sy, cx, ss, cy;
+    s32 c, s, sx, cx, ss, sy, cy;
     func_02002058(h, w);
     c = *(s16 *)(p + 0x22);
     sx = *(s32 *)(p + 0x18);

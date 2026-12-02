@@ -30,7 +30,7 @@ extern void func_02005e50(u32);
 #pragma opt_propagation on
 
 #pragma push
-#pragma optimize 3
+#pragma peephole off
 void func_ov000_021780e0(Rc4State *state, u8 *key, u32 keylen)
 {
   u32 j;

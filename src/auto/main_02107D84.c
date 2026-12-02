@@ -70,15 +70,23 @@ extern void func_02119d38(void *, void *);
 extern void func_02107860(void);
 
 #pragma push
-#pragma optimization_level 2
-void func_02107d84(u32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+#pragma optimization_level 3
+void func_02107d84(u32 arg0, s32 arg1, s32 arg2, s32 arg3)
+{
     u8 *p = (u8 *)arg0;
     s32 idxA = (arg2 >> 4) * 2;
+    s32 a1 = data_0213a394[idxA + 1];
     s32 idxB = (arg3 >> 4) * 2;
-    s32 a = (s32)(((s64)data_0213a394[idxA + 1] * arg1 + 0x800) >> 12);
-    s32 x = *(s32 *)(p + 0x20) - (s32)(((s64)a * data_0213a394[idxB] + 0x800) >> 12);
-    s32 y = *(s32 *)(p + 0x24) + (s32)(((s64)data_0213a394[idxA] * arg1 + 0x800) >> 12);
-    s32 z = *(s32 *)(p + 0x28) + (s32)(((s64)a * data_0213a394[idxB + 1] + 0x800) >> 12);
+    s32 a0 = data_0213a394[idxA];
+    s32 b0 = data_0213a394[idxB];
+    s32 b1 = data_0213a394[idxB + 1];
+    s32 a = (s32)(((s64)arg1 * a1 + 0x800) >> 12);
+    s32 dx = (s32)(((s64)b0 * a + 0x800) >> 12);
+    s32 dy = (s32)(((s64)arg1 * a0 + 0x800) >> 12);
+    s32 dz = (s32)(((s64)b1 * a + 0x800) >> 12);
+    s32 x = *(s32 *)(p + 0x20) - dx;
+    s32 y = *(s32 *)(p + 0x24) + dy;
+    s32 z = *(s32 *)(p + 0x28) + dz;
     *(s32 *)(p + 0x14) = x;
     *(s32 *)(p + 0x18) = y;
     *(s32 *)(p + 0x1c) = z;

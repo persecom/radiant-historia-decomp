@@ -72,7 +72,7 @@ extern void func_02129878(void *);
 #pragma push
 #pragma opt_lifetimes off
 void func_0212a61c(u8 *p) {
-    register s32 rounded, length, blocks, unit, start, count;
+    register s32 rounded, length, blocks, unit, count, start;
     s32 remaining, end, format, limit, span, max;
     format = *(s32 *)(p + 0x50);
     count = *(s32 *)(p + 0x4c) / format;

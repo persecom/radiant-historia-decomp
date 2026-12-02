@@ -83,14 +83,15 @@ extern u8 data_02146334[];
 #pragma optimization_level 4
 
 #pragma push
-#pragma opt_peephole off
+#pragma opt_lifetimes off
+#pragma scheduling off
 u8 func_02044c98(void)
 {
   u8 *p = data_021600a8[1];
-  u8 *q = *((u8 **) (p + 0x68));
+  u8 *q = *((u8 **)(p + 0x68));
   s32 y = data_02162908[1];
-  s32 a = *((s32 *) (q + 0xfc));
-  s32 b = *((s32 *) (q + 0x100));
+  s32 a = *((s32 *)(q + 0xfc));
+  s32 b = *((s32 *)(q + 0x100));
   s32 xmin = a - 0x10;
   s32 xmax = a + 0x10;
   s32 x = data_02162908[0];

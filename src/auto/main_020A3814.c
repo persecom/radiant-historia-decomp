@@ -167,7 +167,6 @@ void func_020a3b84(void) {
 void func_020a3bb8(void) {
 }
 
-#pragma push
 #pragma optimization_level 3
 void func_020a3bbc(s32 arg0)
 {
@@ -178,5 +177,3 @@ void func_020a3bbc(s32 arg0)
   base[arg0].unk18 = base[arg0].unk18;
   *((volatile u32 *) 0x04000480) = 0x7fff;
 }
-#pragma push
-#pragma optimize 3

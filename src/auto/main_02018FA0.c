@@ -119,8 +119,9 @@ s32 func_02019080(const u8 *a, const u8 *b) {
 #pragma push
 #pragma opt_peephole off
 void func_02019160(Decimal19160 *a,const Decimal19160 *b,const Decimal19160 *c){
-s32 i,n,shift;
-u8 *start,*end,*q,*scan;
+s32 i,n;
+register s32 shift;
+u8 *start,*end;
 const u8 *cs,*cp,*stop;
 s32 rd;
 *a=*b;
@@ -134,13 +135,16 @@ start=a->digits;
 end=start+n;
 i=c->length+shift;
 if(i<n)end=start+i;
+{
+s32 diff=end-start;
 cs=c->digits;
-cp=cs+((end-start)-shift);
+cp=cs+(diff-shift);
 stop=cp;
+}
 while(end>start&&cp>cs){
 --end;--cp;
 if(*end<*cp){
-q=end-1;
+u8 *q=end-1;
 while(*q==0)--q;
 while(q!=end){--*q;++q;*q+=10;}
 }
@@ -158,25 +162,32 @@ end=start+i+shift-1;
 if(*end&1)rd=1;
 }
 if(rd){
-if(*end<1){q=end-1;while(*q==0)--q;while(q!=end){--*q;++q;*q+=10;}}
+if(*end<1){
+u8 *q=end-1;
+while(*q==0)--q;
+while(q!=end){--*q;++q;*q+=10;}
+}
 --*end;
 }
 }
 normalize:
-scan=start;
+{
+u8 *scan=start;
 while(*scan==0)++scan;
 if(scan>start){
 u8 count=scan-start;
-q=start+a->length;
+u8 *q=start+a->length;
 a->exponent-=count;
 while(scan<q)*start++=*scan++;
 a->length-=count;
+}
 }
 start=a->digits;
 end=start+a->length;
 while(end>start){if(*--end!=0)break;}
 a->length=end-start+1;
 }
+#pragma pop
 extern s32 func_020136d0(double);
 extern s32 func_020136ec(double);
 extern double func_0201e1f8(double, s32 *);

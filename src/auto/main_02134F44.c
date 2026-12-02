@@ -128,6 +128,7 @@ func_02137f80(&buf[i],consumed,&buf[i],&rem[i]);
 }
 }
 }
+#pragma pop
 void func_0213545c(u8 *arg0) {
     s32 i = 0;
     s32 n = ((s8)arg0[4] >= 1 && (s8)arg0[3] == 1 && (s8)arg0[2] == 2) ? 2 : (s8)arg0[3];
@@ -266,7 +267,7 @@ void func_021357dc(u8 **arg0, u8 arg1) {
 }
 
 #pragma push
-#pragma opt_lifetimes off
+#pragma opt_strength_reduction off
 void func_021357e8(s32 arg0, s32 count, s32 arg2, u32 arg3, s32 arg4, u8 **arg5) {
     s32 i = 0;
     s32 flag = 0;
@@ -376,7 +377,7 @@ void func_02135abc(u8 *arg0, s16 *arg1, s32 arg2) {
 }
 
 #pragma push
-#pragma opt_loop_invariants off
+#pragma optimization_level 3
 void func_02135b1c(u8 *arg0, s16 *arg1, s32 count, s16 **out)
 {
   s16 *new_var2;
@@ -385,13 +386,15 @@ void func_02135b1c(u8 *arg0, s16 *arg1, s32 count, s16 **out)
   u8 *new_var;
   u16 pos;
   s32 i;
+  s32 z;
   out[0] = left;
   new_var2 = (*((s16 **) (((u8 *) data_021756d8) + 0x2b4))) + (*((s32 *) (arg0 + 0xa4)));
   right = new_var2;
   out[1] = right;
   pos = *((u16 *) (arg0 + ((unsigned long) 0xa8)));
   new_var = arg0 + 0xa8;
-  for (i = 0; ((0, i)) < count; i++)
+  z = 0;
+  for (i = z; i < count; i++)
   {
     s32 v = ((3 * arg1[i]) + (2 * (*((s16 **) (arg0 + 0x9c)))[pos])) >> 2;
     if (v > 32767)
@@ -421,7 +424,7 @@ void func_02135b1c(u8 *arg0, s16 *arg1, s32 count, s16 **out)
     pos++;
     if ((*((s32 *) (arg0 + 0xa4))) == pos)
     {
-      pos = 0;
+      pos = z;
     }
   }
 

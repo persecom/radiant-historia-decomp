@@ -94,9 +94,9 @@ void func_02044cfc(void)
 
     if (r6 != NULL) {
         do {
-            u8 ** volatile head = (u8 **)((u8 *)data_02160204 + 0x6c);
+            u8 * volatile base = data_02160204;
             flag = zero;
-            for (node = *head; node != NULL; node = *(u8 **)(node + 0xc)) {
+            for (node = **(u8 ***)(base + 0x6c); node != NULL; node = *(u8 **)(node + 0xc)) {
                 if (*(u16 *)(r6 + 0x90) == *(u16 *)(node + 4)) {
                     flag = one;
                     break;

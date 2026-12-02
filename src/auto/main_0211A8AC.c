@@ -88,7 +88,7 @@ void func_0211a8ac(void *oam0, void *tex0, void *image, void *palette, s32 *uv)
   u16 index;
   s32 *new_var2;
   u32 new_var;
-  s32 fmt3;
+  s32 format;
   {
     u16 w = data_02144d84[shape][(attr & 0xc0000000) >> 30];
     u16 h = data_02144d6c[shape][(attr & 0xc0000000) >> 30];
@@ -148,13 +148,13 @@ void func_0211a8ac(void *oam0, void *tex0, void *image, void *palette, s32 *uv)
   new_var3 = oam->bits.format;
   new_var2 = &data_02144db0[new_var3];
   index = oam->bits.palette;
-  fmt3 = *new_var2;
+  format = *new_var2;
   if (tex->palette)
   {
     address = index << 9;
   }
   else
-    if (fmt3 == 4)
+    if (format == 4)
   {
     address = 0;
   }
@@ -162,7 +162,7 @@ void func_0211a8ac(void *oam0, void *tex0, void *image, void *palette, s32 *uv)
   {
     address = index << 5;
   }
-  *((volatile u32 *) 0x40004ac) = (((u32) palette) + address) >> (4 - (2 == fmt3));
+  *((volatile u32 *) 0x40004ac) = (((u32) palette) + address) >> (4 - (2 == format));
 }
 #pragma opt_propagation on
 #pragma pop

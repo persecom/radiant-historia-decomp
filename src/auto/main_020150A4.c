@@ -44,6 +44,8 @@ u8 *func_02013eb0(s32, u8 *, FormatSpec);
 u8 *func_020143d4(double, u8 *, FormatSpec);
 #pragma opt_lifetimes off
 
+#pragma opt_peephole off
+#pragma opt_lifetimes off
 s32 func_020150a4(s32 (*write)(void *, const u8 *, u32),void *ctx,const u8 *fmt,u8 *ap,s32 secure) {
     u8 buf[512];
     FormatSpec spec;
@@ -82,9 +84,7 @@ s32 func_020150a4(s32 (*write)(void *, const u8 *, u32),void *ctx,const u8 *fmt,
             else {text=func_02013eb0(value,buf+512,spec);if(!text)goto invalid;}
             len=buf+511-text;
             break;
-        case 'o':case 'u':
-        case 'X':
-        do_unsigned:
+        case 'o':case 'u':case 'x':case 'X':
             if(spec.unk4==3) {value=format_arg_ulong(&ap);}
             else if(spec.unk4==4) {wide=format_arg_ull(&ap);}
             else if(spec.unk4==6) {wide=format_arg_ull(&ap);}
@@ -97,11 +97,6 @@ s32 func_020150a4(s32 (*write)(void *, const u8 *, u32),void *ctx,const u8 *fmt,
             else {text=func_02013eb0(value,buf+512,spec);if(!text)goto invalid;}
             len=buf+511-text;
             break;
-        case 'v':
-        case 'w':
-            goto invalid;
-        case 'x':
-            goto do_unsigned;
         case 'f':case 'F':case 'e':case 'E':case 'g':case 'G': {
             if(spec.unk4==9) {v=format_arg_ldouble(&ap);}
             else {v=format_arg_double(&ap);}

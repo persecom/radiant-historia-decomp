@@ -78,8 +78,7 @@ void func_02123744(s32 *__restrict out, u8 *p) {
     out[4] = (xs * func_02001ff4()) >> 12;
 }
 
-#pragma push
-#pragma opt_lifetimes off
+#pragma opt_common_subs off
 void func_02123824(s32 *arg0, u8 *arg1)
 {
   s32 w = (*((u16 *) (arg1 + 0x2c))) << 12;
@@ -106,7 +105,6 @@ void func_02123824(s32 *arg0, u8 *arg1)
   }
   arg0[4] = ((*((s16 *) (arg1 + 0x20))) * func_02001ff4()) >> 12;
 }
-#pragma pop
 void func_021238d0(s32 *__restrict arg0, u8 *__restrict arg1) {
     s32 x = *(s32 *)(arg1 + 0x18);
     s32 y = *(s32 *)(arg1 + 0x1c);

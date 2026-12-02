@@ -58,7 +58,7 @@ void func_02045d84(void);
 #pragma optimization_level 3
 
 #pragma push
-#pragma optimization_level 4
+#pragma optimization_level 2
 u32 func_02045e28(void) {
     u8 *p = data_02160204;
     u32 ret = p[0x7e];

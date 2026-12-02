@@ -62,13 +62,11 @@ extern void func_020c8818(void *);
 
 #pragma scheduling off
 
-#pragma push
-#pragma optimization_level 3
 #pragma opt_lifetimes off
 #pragma opt_propagation off
 void func_020c888c(u8 *arg0, s32 arg1, s32 arg2) {
     u8 *obj;
-    s32 y;
+    s16 y;
     s32 x;
     u16 i;
     u32 count = func_020c9c34(*(void **)(arg0 + 0x54));
@@ -78,9 +76,7 @@ void func_020c888c(u8 *arg0, s32 arg1, s32 arg2) {
             ((void (*)(u8 *))(*(void **)(obj + 0x28)))(obj);
             x = arg1 + (*(s16 *)(obj + 0x3a) - *(s16 *)(arg0 + 0x58));
             y = arg2 + (*(s16 *)(obj + 0x3c) - *(s16 *)(arg0 + 0x5a));
-            x = (x << 16) >> 16;
-            y = (y << 16) >> 16;
-            ((void (*)(u8 *, s32))(*(void **)(obj + 0x10)))(obj, x);
+            ((void (*)(u8 *, s32))(*(void **)(obj + 0x10)))(obj, (s16)x);
             ((void (*)(u8 *, s32))(*(void **)(obj + 0x14)))(obj, y);
         }
     }
@@ -88,5 +84,4 @@ void func_020c888c(u8 *arg0, s32 arg1, s32 arg2) {
     *(s16 *)(arg0 + 0x5a) = arg2;
     func_020c7f6c(arg0, arg1, arg2);
 }
-#pragma pop
 extern void func_020c888c(u8 *, s32, s32);

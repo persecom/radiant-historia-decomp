@@ -59,6 +59,7 @@ s32 func_0211c5d4(u8 *);
 s32 func_0211c5e8(u8 *);
 #pragma push
 #pragma opt_scheduling off
+#pragma peephole off
 void func_0211bde8(void *__restrict arg0,void *arg1){
 Mat22_0211bd baseMat,flipMat;
 Vec2_0211bd delta;
@@ -68,6 +69,7 @@ u8 *input=arg0;
 u16 i;
 u8 *cache;u32 flip;
 u32 tile;
+u32 pad;
 u32 idx;
 u32 fx,fy;
 s32 affine;
@@ -81,7 +83,7 @@ if(*(u32 *)(ctx+0x24)==0 && *(u32 *)(ctx+0x28)!=0)affine=1;else affine=0;}
 for(i=0;i<list->count;i++){
 Unk_0211c424 *entry;
 void (*cb)(void *,void *,u16);
-((State_0211c424 *)data_021701f8)->enabled=1;
+*(s32 *)(data_021701f8+0x30)=1;
 cb=((Callbacks_0211c424 *)input)->before;
 entry=list->entries+i;
 *(u16 *)(state+0x38)=entry->x;

@@ -39,11 +39,11 @@ u8 *actor;
 s32 all=1;
 s32 amount;
 s32 cost=*(s16 *)((u8 *)data_0216010c+arg*64+0x4890);
-u8 *entry;
+u32 entry;
 s16 i;
 s32 count;
 actor=func_02021f10(func_02085110(((u8 *)data_0216010c)[0x50dc]));
-entry=(u8 *)data_0216010c+arg*64+0x4800;
+entry=(u32)data_0216010c+arg*64+0x4800;
 if(*(s16 *)(entry+0x78)==101){
 amount=((actor[0x43]*5+(data_02140d10[*(s16 *)(entry+0x76)-1]+((*(u16 *)(actor+0x1c)+*(s16 *)(actor+0x28))*150)/100))*(s32)((u16)((((data_0216263c[0]=data_0216263c[1]*data_0216263c[0]+data_0216263c[2])>>16)*4)>>16)+98))/100;
 if(amount>=data_02140cfc[*(s16 *)(entry+0x76)-1])amount=(data_02140cfc[*(s16 *)(entry+0x76)-1]*(s32)((u16)((((data_0216263c[0]=data_0216263c[1]*data_0216263c[0]+data_0216263c[2])>>16)*4)>>16)+98))/100;

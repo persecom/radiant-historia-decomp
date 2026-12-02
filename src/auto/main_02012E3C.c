@@ -223,11 +223,9 @@ hexadecimal:
             s8 *buffer = digits;
             u32 *output = out;
             s32 left;
-            if (prefixes > 0) {
-                if (prefix[0] == '0') {
-                    buffer[count++] = '0';
-                    prefixes = 0;
-                }
+            if (prefixes > 0 && prefix[0] == '0') {
+                buffer[count++] = '0';
+                prefixes = 0;
             }
             precision -= count;
             if ((flags & 16) && precision < width-count-prefixes)

@@ -64,10 +64,10 @@ extern void func_0207ace8(u8 *);
 extern s32 func_0207ab34(u8 *);
 
 #pragma push
-#pragma optimization_level 2
+#pragma optimization_level 3
 void func_02041a58(void) {
 u8 *screen;
-s32 one;
+u8 one;
 u16 id;
 s32 done;
 u8 *player,*obj;

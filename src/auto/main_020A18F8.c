@@ -34,7 +34,8 @@ extern void func_0209ebec(u32, u32, u32, u32, u32);
 extern void func_0210eb98(const u8 *, s32);
 extern u8 *func_020f57e8(void);
 #pragma push
-#pragma optimization_level 4
+#pragma optimization_level 3
+#pragma opt_peephole off
 void func_020a18f8(void)
 {
   u8 *p = data_021600b0;
@@ -428,9 +429,8 @@ void func_020a18f8(void)
           }
           else
           {
-            u8 *w = (u8 *) ((p + 0x250) + off);
             s32 vv = v + 1;
-            if ((*((s16 *) (w + (vv * 4)))) != 0)
+            if ((*((s16 *) (((p + 0x250) + off) + (vv * 4)))) != 0)
             {
               p[0x1e6] = vv;
             }

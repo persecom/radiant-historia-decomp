@@ -46,7 +46,8 @@ extern s32 func_0210e848(char *, void *);
 extern void func_021167f0(void *, void *);
 
 u8 *func_020ee52c(s32 arg0);
-#pragma optimization_level 4
+#pragma push
+#pragma opt_loop_invariants off
 s32 func_020ee098(void)
 {
   struct S24
@@ -269,6 +270,7 @@ s32 func_020ee098(void)
   }
   return zero;
 }
+#pragma pop
 u8 *func_020ee52c(s32 arg0) {
     u8 *node = NULL;
     for (; (node = (node != NULL) ? *(u8 **)(node + *(u16 *)(data_02160aec + 0xa) + 4) : *(u8 **)data_02160aec) != NULL;) {
@@ -332,26 +334,27 @@ void func_020ee6c8(u32 arg0) {
     char name[0x30];
     struct {u32 low:8;u32 size:24;} header;
     u8 *decoded, *packed;
-    s32 height = 0, width;
-    void *file=0;
-    s32 y,x,j,k;
-    u8 *src,*dst;
+    u8 *src, *dst;
+    void *file;
+    s32 width;
+    s32 x, y, j, k;
+    s32 height = 0;
     func_020eec70();
     data_02160aec=func_0210c594(0x58d3c,data_02155c3c);
     func_021091b4();
     func_020ee574();
-    *(s16 *)(data_02160aec+0x58d36)=0;
-    *(s16 *)(data_02160aec+0x58d38)=0;
+    *(s16 *)(data_02160aec+0x58d36)=height;
+    *(s16 *)(data_02160aec+0x58d38)=height;
     *(u16 *)(data_02160aec+12)=arg0;
     if(arg0) {
-        func_021167ac(data_02160aec,0);
+        func_021167ac(data_02160aec,height);
         func_0210ca6c((u32)data_02151cd0,(u32)func_020ee098);
         func_02005e80(name,data_02151ce0);
         file=func_021092d8(name);
         if(func_02092ab0(file,(u16)arg0)!=0x400) {
-            *(s16 *)(data_02160aec+0x58d36)=func_02092994(file,0);
+            *(s16 *)(data_02160aec+0x58d36)=func_02092994(file,height);
             width=*(s16 *)(data_02160aec+0x58d36);
-            *(s16 *)(data_02160aec+0x58d38)=func_02092994(file,0);
+            *(s16 *)(data_02160aec+0x58d38)=func_02092994(file,height);
             height=*(s16 *)(data_02160aec+0x58d38);
         }
         if(data_02160204[0x139]==1) {

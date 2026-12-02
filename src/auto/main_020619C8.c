@@ -70,8 +70,7 @@ void func_020619c8(s32 arg0) {
 }
 
 void func_02061540(void *);
-#pragma push
-#pragma optimization_level 3
+#pragma opt_propagation off
 void func_02061a20(void) {
  u8 *p=(*(u8 * *)(data_02160a6c + 0xb8)), *next, *s, *q, *v, *n;
  s32 active;
@@ -163,7 +162,7 @@ case 9999:func_020614e0(p);break;
  p=next;
  }
 }
-#pragma pop
+#pragma opt_propagation on
 s32 func_020624c8(void) {
     u8 *node = *(u8 **)(data_02160a6c + 0xb8);
     while (node != NULL) {

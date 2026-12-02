@@ -29,51 +29,48 @@ u32 func_02124cf8(u32, u32, u32);
 void func_0210db70(void *);
 void func_0210dbd0(void *);
 #pragma push
-#pragma optimization_level 2
+#pragma opt_schedule off
 void func_020eb180(u32 arg0, s32 arg1) {
-    s32 enabled = arg1;
-    u32 mode = arg0;
-    u32 **state = (u32 **)&data_02160aa4;
-    if ((*state) != 0) {
-        return;
-    }
-    (*state) = func_0210c594(0x44, data_02155c3c);
-    (*state)[0] = 0;
-    (*state)[1] = 0;
-    (*state)[2] = 0;
-    (*state)[3] = 0;
-    (*state)[4] = 0;
-    (*state)[5] = 0;
-    (*state)[6] = 1;
-    if (mode == 0) {
-        (*state)[0] = func_02124cf8(0x4000, 0, 0);
-        (*state)[1] = (u16)(*state)[0] * 8;
-    }
-    if (mode <= 1) {
-        u32 *p;
-        (*state)[2] = func_02124cf8(0x8000, 0, 0);
-        p = (*state);
-        p[3] = (u16)p[2] * 8;
-    }
-    if (mode == 2) {
-        (*state)[2] = func_02124cf8(0x20000, 0, 0);
-        (*state)[3] = (u16)(*state)[2] * 8;
-        (*state)[4] = func_02124cf8(0x4000, 0, 0);
-        (*state)[5] = (u16)(*state)[4] * 8;
-    }
-    if (mode == 3) {
-        (*state)[2] = func_02124cf8(0x8000, 0, 0);
-        (*state)[3] = (u16)(*state)[2] * 8;
-    }
-    *(void (**)(void))(&(*state)[7]) = func_020eb3dc;
-    (*state)[8] = 0x3eb;
-    func_0210db70(&(*state)[7]);
-    if (enabled != 1) {
-        return;
-    }
-    *(void (**)(void))(&(*state)[12]) = func_020eb3dc;
-    (*state)[13] = 0x3eb;
-    func_0210dbd0(&(*state)[12]);
+ u32 mode = arg0;
+ u8 *p;
+ s32 enabled = arg1;
+ u8 **state = &data_02160aa4;
+ if ((*state) != 0) return;
+ (*state) = func_0210c594(0x44, data_02155c3c);
+ *(u32 *)((*state) + 0) = 0;
+ *(u32 *)((*state) + 4) = 0;
+ *(u32 *)((*state) + 8) = 0;
+ *(u32 *)((*state) + 12) = 0;
+ *(u32 *)((*state) + 16) = 0;
+ *(u32 *)((*state) + 20) = 0;
+ *(u32 *)((*state) + 0x18) = 1;
+ if (mode == 0) {
+ *(u32 *)((*state) + 0) = func_02124cf8(0x4000,0,0);
+ *(u32 *)((*state) + 4) = (u16)*(u32 *)((*state) + 0) * 8;
+ }
+ if (mode <= 1) {
+ *(u32 *)((*state) + 8) = func_02124cf8(0x8000,0,0);
+ p = (*state);
+ *(u32 *)(p + 12) = (u16)*(u32 *)(p + 8) * 8;
+ }
+ if (mode == 2) {
+ *(u32 *)((*state) + 8) = func_02124cf8(0x20000,0,0);
+ *(u32 *)((*state) + 12) = (u16)*(u32 *)((*state) + 8) * 8;
+ *(u32 *)((*state) + 16) = func_02124cf8(0x4000,0,0);
+ *(u32 *)((*state) + 20) = (u16)*(u32 *)((*state) + 16) * 8;
+ }
+ if (mode == 3) {
+ *(u32 *)((*state) + 8) = func_02124cf8(0x8000,0,0);
+ *(u32 *)((*state) + 12) = (u16)*(u32 *)((*state) + 8) * 8;
+ }
+ *(void (**)(void))((*state) + 0x1c) = func_020eb3dc;
+ *(u32 *)((*state) + 0x20) = 0x3eb;
+ func_0210db70((*state) + 0x1c);
+ if (enabled == 1) {
+ *(void (**)(void))((*state) + 0x30) = func_020eb3dc;
+ *(u32 *)((*state) + 0x34) = 0x3eb;
+ func_0210dbd0((*state) + 0x30);
+ }
 }
 #pragma pop
 void func_020eb344(s32 arg0, s32 arg1) {

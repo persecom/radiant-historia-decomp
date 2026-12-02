@@ -43,6 +43,7 @@ s32 func_020a47c8(void);
 
 #pragma push
 #pragma optimization_level 3
+#pragma opt_common_subs off
 void func_0210f7b0(void)
 {
   s32 one = 1;

@@ -123,11 +123,8 @@ s32 func_0200a348(u8 *arg0, u8 *arg1, u32 *arg2) {
             break;
         }
         }
-        {
-            u32 next = arg2[0] + 1;
-            arg2[0] = next;
-            arg2[1] = 0;
-        }
+        arg2[0]++;
+        arg2[1] = 0;
     }
     return 0;
 }

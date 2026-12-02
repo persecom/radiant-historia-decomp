@@ -201,7 +201,8 @@ void func_02004364(void) {
 }
 
 #pragma push
-#pragma opt_strength_reduction off
+#pragma opt_lifetimes off
+#pragma optimization_level 4
 void func_0200439c(void) {
 s32 val = func_02005418();
 s32 off=val*6;
