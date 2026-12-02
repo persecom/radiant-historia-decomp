@@ -12,7 +12,7 @@
   extern void *func_020d3fac(u8);
   extern void *func_02022558(u8 *, u16);
   extern void func_02025f38(void *, void *, s32);
-  long new_var3;
+  s32 new_var3;
   extern void func_020226ec(u8 *, u32);
   extern void func_020306f8(u8 *, u16, s16, s16, s16);
   extern void *func_020d3e60(u32);
