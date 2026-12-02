@@ -27,7 +27,6 @@ extern s32 func_0209cb14(s32, s32);
 extern s32 func_02064b3c(s32, s32, s32, s32);
 #pragma push
 #pragma optimization_level 4
-#pragma scheduling off
 void func_020996e0(void) {
     typedef struct {
         s16 x;
