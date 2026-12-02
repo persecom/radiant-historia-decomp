@@ -108,13 +108,13 @@ u16 six = 6;
 u32 zero2 = zero;
 u16 i = zero;
 switch(arg[0x18]){
-case 0x37: RH_C(42,13ffdc,7,0)
-case 0x39: RH_C(18,13fe84,3,0)
-case 0x3a: RH_C(30,13fee0,5,0)
-case 0x3b: RH_C(18,13fe5c,3,0)
+case 0x37: RH_C(42,13ffdc,7,zero)
+case 0x39: RH_C(18,13fe84,3,zero)
+case 0x3a: RH_C(30,13fee0,5,zero)
+case 0x3b: RH_C(18,13fe5c,3,zero)
 case 0x3c:
-case 0x86: RH_C(30,13ff00,5,0)
-case 0x07: RH_C(6,13fdec,1,6)
+case 0x86: RH_C(30,13ff00,5,zero)
+case 0x07: { RH_L(6,13fdec,one) RH_END(one,six) }
 case 0x01:
 {
 RH_T(96,1405c4)
