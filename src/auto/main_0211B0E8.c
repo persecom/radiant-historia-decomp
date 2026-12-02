@@ -25,17 +25,17 @@ return mode;
    return data_02144d6c[shape][size];
    }
   static inline s32 Double_bb3c(u32 a) { return Mode_bb3c(a)==0x300; }
-  static inline s32 DoubleWH_bb3c(u32 a, s32 *ow, s32 *oh) {
-    const u16 (*wtab)[4] = data_02144d84;
+  static inline s32 DoubleWH_bb3c(u32 a, const u16 (*wtab)[4], s32 *ow, s32 *oh) {
     s32 mode = Mode_bb3c(a);
     u32 attr = a & 0xc000c000;
+    s32 is_double = (mode == 0x300);
     s32 shape = (s32)(attr & 0xc000) >> 14;
     u32 size_bits = attr & 0xc0000000;
     const u16 (*htab)[4] = data_02144d6c;
     u32 size = size_bits >> 30;
     *ow = wtab[shape][size];
     *oh = htab[shape][size];
-    return mode == 0x300;
+    return is_double;
   }
 static inline void GetDouble_bb3c(u32 a,s32 *result) { *result=Double_bb3c(a); }
 static inline void SetMode_bb3c(u32 *p,s32 mode) {
