@@ -86,4 +86,7 @@
     
     
     
-    #include "func_0202318c_body_b.h"
+    #ifndef FUNC_0202318C_BODY_B_INCLUDED
+#define FUNC_0202318C_BODY_B_INCLUDED
+#include "func_0202318c_body_b.h"
+#endif
