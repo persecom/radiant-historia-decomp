@@ -73,10 +73,7 @@ if(aB==0){func_02050b0c(aI,0);func_02050b0c(aI,0x8000);}if(aB!=0){
 return;}d=func_02050e2c(J,Z,ae);if(!d){goto ab;}if(((ac*)aI)->id==0&&(((ac*)aI)->D&0x20000)!=0){
 goto ab;}if(((ac*)aI)->at==0x1483){goto ab;}((ac*)aI)->s=((ac*)aI)->x;((ac*)aI)->oldY=((ac*)aI)->y;((ac*)aI)->v=((ac*)aI)->z;((ac*)aI)->al=(J[0]<<12)-((ac*)aI)->x;
 ((ac*)aI)->am=(J[1]<<12)-((ac*)aI)->z;M=((ac*)aI)->z+((ac*)aI)->am;((ac*)aI)->X=((ac*)aI)->x+((ac*)aI)->al;((ac*)aI)->aG=0;((ac*)aI)->M=M;
-goto af;
-as:((ac*)aI)->x+=((ac*)aI)->al;((ac*)aI)->z+=((ac*)aI)->am;if(((ac*)aI)->aF){
-((ac*)aI)->az&=0xF7;}
-af:r=FALSE;l=0;I=NULL;for(i=0;i<20;i++){A[i]=0;}
+r=FALSE;l=0;I=NULL;for(i=0;i<20;i++){A[i]=0;}
 if(!data_02160aec||(u8)(aB+1)==2){goto ab;
 }if((((ac*)aI)->D&0x1000000)!=0){((ac*)aI)->x+=((ac*)aI)->al;((ac*)aI)->z+=((ac*)aI)->am;goto ab;}N=((ac*)aI)->s/0x10000-1;
 S=N+2;O=((ac*)aI)->v/0x10000-1;T=O+2;if(N<*(s32*)(data_02160aec+0x58BC8)){N=*(s32*)(data_02160aec+0x58BC8);
