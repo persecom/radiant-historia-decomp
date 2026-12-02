@@ -145,7 +145,7 @@
             }
             if (equal>11||(*(u16 *)((u8 *)(data_02160090)+(0x38)))==equal) {
                 (*(u16 *)((u8 *)(mgr)+(0x108)))=zero;(*(u16 *)((u8 *)(ui)+(0xb6)))=zero;(*(u16 *)((u8 *)(ui)+(0xbc)))=zero;(*(u16 *)((u8 *)(ui)+(0xb8)))=zero;(*(u16 *)((u8 *)(ui)+(0xba)))&=0xfffe;(*(u16 *)((u8 *)(ui)+(0x72)))|=0x200;(*(u16 *)((u8 *)(ui)+(0xda)))=zero;
-                {func_020d0a40(3);goto tail;};
+                {func_020d0a40(one+one+one);goto tail;};
             }
         }
         break;
