@@ -35,15 +35,7 @@ s32 func_0202318c(s32 mode, u16 *arg1, u8 *arg2, u8 *arg3) {
     else if(mode==1){other=arg3;if(((u8 *)(other))[(0x44)]!=0)active=1;}
     else if(mode==2){if((*(s32 *)((u8 *)(arg2)+(0x70)))!=0)active=1;src=arg2;dst=arg3;}
     op=arg1[0];
-    switch(op){
-      case 0x65:case 0x199:case 0x1a1: {
-          s32 value; s32 cap;
-          if(!(func_02022fb0((u8 *)arg1)&&active))break;
-          value=((*(s16 *)((u8 *)(arg1)+(6)))+(*(s16 *)((u8 *)(src)+(0x2c)))*150/100+(*(s16 *)((u8 *)(src)+(0x34)))*5)*((s32)((u16)((((data_0216263c[0]=data_0216263c[1]*data_0216263c[0]+data_0216263c[2])>>16)*(4))>>16))+98)/100;cap=(*(s16 *)((u8 *)(arg1)+(8)));
-          if(value>=cap)value=cap*((s32)((u16)((((data_0216263c[0]=data_0216263c[1]*data_0216263c[0]+data_0216263c[2])>>16)*(4))>>16))+98)/100;else value=value*((s32)((u16)((((data_0216263c[0]=data_0216263c[1]*data_0216263c[0]+data_0216263c[2])>>16)*(4))>>16))+98)/100;
-          (*(s32 *)((u8 *)(dst)+(4)))+=value;if((*(s32 *)((u8 *)(dst)+(8)))<(*(s32 *)((u8 *)(dst)+(4))))(*(s32 *)((u8 *)(dst)+(4)))=(*(s32 *)((u8 *)(dst)+(8)));
-          if(mode==0){if(((u8 *)((*(u8 **)((u8 *)(b)+(0x118)))))[(0)]==0&&b!=a)func_020de0a8(b);func_020bfd78(0x80,0x60,1,7,value,b,(*(u16 *)((u8 *)(b)+(0x90))),0);}break;
-      }
-#include "func_0202318c_body.h"
+          switch(op){
+#include "func_0202318c_body_mid.h"
 }
 #pragma pop
