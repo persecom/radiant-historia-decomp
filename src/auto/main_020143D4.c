@@ -33,8 +33,7 @@ u8 *func_020143d4(double value, u8 *end, FormatSpec spec)
   u8 *p = 0;
   s32 exponent;
   s32 i;
-  u8 *bytes;
-  s32 bit;
+  u8 *src;
   s32 alternate;
   u8 digit;
   register u8 *copySrc asm("r3");
@@ -42,7 +41,9 @@ u8 *func_020143d4(double value, u8 *end, FormatSpec spec)
   conversion = spec.conversion;
   alternate = spec.alternate;
   sign = spec.sign;
+  u8 *bytes;
   s32 j;
+  s32 bit;
   if (precision > 509)
   {
     return p;
@@ -157,15 +158,17 @@ u8 *func_020143d4(double value, u8 *end, FormatSpec spec)
   {
     *p = 'P';
   }
-  bytes = (u8 *) (&value);
-  for (j = precision, bit = (precision * 4) + 11; j >= 1; j--, bit -= 4)
+  src = (u8 *) (&value);
+  bit = (precision * 4) + 11;
+  j = precision;
+  while (j >= 1)
   {
     if (bit < 64)
     {
-      digit = bytes[bit >> 3] >> (7 - (bit & 7));
+      digit = src[bit >> 3] >> (7 - (bit & 7));
       if ((bit & (~7)) != ((bit - 4) & (~7)))
       {
-        digit |= (u8) ((bytes[(bit >> 3) - 1] << 8) >> (7 - (bit & 7)));
+        digit |= (u8) ((src[(bit >> 3) - 1] << 8) >> (7 - (bit & 7)));
       }
       digit &= 15;
       if (digit < 10)
@@ -187,13 +190,22 @@ u8 *func_020143d4(double value, u8 *end, FormatSpec spec)
       digit = '0';
     }
     *(--p) = digit;
+    j--;
+    bit -= 4;
   }
 
   if (precision || alternate)
   {
     *(--p) = '.';
   }
-  *(--p) = (func_0201e014(original) != 0.0) ? ('1') : ('0');
+  if (func_0201e014(original) != 0.0)
+  {
+    *(--p) = '1';
+  }
+  else
+  {
+    *(--p) = '0';
+  }
   if (conversion == 'a')
   {
     *(--p) = 'x';
