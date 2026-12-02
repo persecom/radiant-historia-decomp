@@ -2,9 +2,7 @@
 #include "common.h"
 
 
-#if 0
-/* retired: body in main */
-#else
+#if 1
 #pragma push
 #pragma optimization_level 4
 void func_020d0d1c(void)
