@@ -1774,6 +1774,4 @@
     }
 
         return 0;
-}
-#pragma pop
 
