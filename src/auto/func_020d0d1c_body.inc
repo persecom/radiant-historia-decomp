@@ -302,7 +302,7 @@
             u16 i;for(i=0;i<(one+one+one);++i) {u16 random,weight;
                 data_0216263c[0]=data_0216263c[1]*data_0216263c[0]+data_0216263c[2];
                 random=(u16)(((data_0216263c[0]>>16)*1000)>>16);if(random==0)random=1;else if(random>=1000)random=999;
-                weight=(u16)((*(u16 *)((u16 *)p + i + 3))*10);
+                weight=(u16)((*(u16 *)((u16 *)p + i + (one+one+one)))*10);
                 if(random<=weight+(u16)((s32)(weight*bonus)/1000)&&(*(u16 *)((u8 *)(p)+(i*2))))func_020de2a8((*(u8 **)((u8 *)(data_02160204)+(0x10c))),(*(u16 *)((u8 *)(p)+(i*2))),zero);
             }
         }
