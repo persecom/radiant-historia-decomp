@@ -1,13 +1,5 @@
 /* retired; body restored into main_020D0D1C.c */
 /*CUT1*/
-      /*CASE13*/
-        q=(*(u8 **)((u8 *)(data_02160244)+(0)));state=(*(u16 *)((u8 *)(q)+(2)));
-        if(state==14)ready=one;
-        if(state==9&&(*(u32 *)((u8 *)(data_02160244)+(0x7c)))==0)ready=one;
-        if(state==999) {(*(u16 *)((u8 *)(q)+(2)))=9;ready=one;}
-        if(!ready)break;
-        state=(*(u16 *)((u8 *)((*(u8 **)((u8 *)(data_02160244)+(0))))+(2)));
-        if(state==9){func_020d0a40(9);goto tail;};
         if(state!=14 || ((*(u32 *)((u8 *)(data_02160260)+(0x60)))&4))break;
         (*(u32 *)((u8 *)(data_02160260)+(0x60)))|=4;
         {
