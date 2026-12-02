@@ -32,7 +32,7 @@ extern void func_020a2c20(void);
 extern void func_021070c4(void);
 extern void func_0210f6d4(void);
 extern void func_020a31c8(s32);
-extern void func_021167ac(void *, u16);
+extern void func_021167ac(void *, s32);
 extern void *func_020a94b8(s32);
 extern void *func_020a8604(s32, s32);
 extern void *func_020a84b8(s32, s32);
@@ -71,9 +71,14 @@ extern void func_020bebc8(u16);
 #pragma opt_loop_invariants off
 #pragma scheduling off
 
+#pragma push
+#pragma optimization_level 4
+#pragma opt_common_subs off
+#pragma opt_loop_invariants off
+#pragma scheduling off
 void func_020cb320(void) {
-    s32 stride = 0x50;
     s32 two = 2;
+    s32 stride = two * 0x28;
     u8 i = 0;
     u8 j;
     u8 k;
@@ -105,7 +110,7 @@ void func_020cb320(void) {
     {
         s32 four = 4;
         s32 five = 5;
-        s32 zero = 0;
+        s32 zero = i;
 loop16:
         if (i >= 8) goto ge8;
         off = i * stride;
@@ -118,9 +123,9 @@ loop16:
 ge8:
         off = i * stride;
         if (i != 8) {
-            *(void **)(data_02160238 + off + 0x60) = func_020a84b8(four, two);
+            *(void **)(data_02160238 + off + 0x60) = func_020a84b8(4, two);
         } else {
-            *(void **)(data_02160238 + off + 0x60) = func_020a84b8(five, two);
+            *(void **)(data_02160238 + off + 0x60) = func_020a84b8(5, two);
         }
 common16:
         func_020a8810(*(void **)(data_02160238 + off + 0x60), 0x14);
@@ -248,9 +253,9 @@ common16:
     }
     func_020ccd34(0);
     switch (data_021512f0) {
- case 0: func_020cda64(3, 0x10000, 0x5000, 6, 0, 8, 0, 0, 0);break;
- case 1: func_020cda64(3, 0x10000, 0x5000, 6, 0, 7, 0, 0, 0);break;
- }
+    case 0: func_020cda64(3, 0x10000, 0x5000, 6, 0, 8, 0, 0, 0); break;
+    case 1: func_020cda64(3, 0x10000, 0x5000, 6, 0, 7, 0, 0, 0); break;
+    }
     func_020a8810(*(void **)(data_02160238 + 0x150), 0x16);
     *(u8 *)(data_02160238 + 0x770) = 1;
     *(u32 *)(data_02160238 + 4) = (u32)func_020cc09c;
