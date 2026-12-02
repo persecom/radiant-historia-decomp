@@ -54,6 +54,8 @@ extern void func_0208c680(s32, s32, s32, s32, u16);
 #pragma dont_inline on
 void func_0208a678(void) {
     u8 *p = data_021600b0;
+    s32 flag, x6, x7, moved;
+    s16 ix, iy;
     switch (*(u16 *)(p + 0xde)) {
     case 0: {
         u8 *node = *(u8 **)(data_0216010c + 0x5f0);
@@ -115,7 +117,7 @@ void func_0208a678(void) {
         moved = 0;
         ix = 0;
         iy = 0;
-          if (tp[2] != 0) {
+        if (tp[2] != 0) {
             p[0x212] = (s8)p[0x212] & ~2;
             if (((s8)p[0x212] & 1) != 0) {
                 if (func_020a2754(0xa3, 0xad, 0x50, 0x14) == 1) { p[0x212] = (s8)p[0x212] | 2; flag = 0; }
