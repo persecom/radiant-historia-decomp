@@ -22,9 +22,6 @@ extern void func_0206e990(s32, u32);
 extern void func_0210d27c(s32);
 extern void func_020d0884(void);
 extern void func_020d3160(s32, s32, s32, s32);
-#pragma optimization_level 3
-#pragma opt_lifetimes off
-
 void func_0205ebb0(u8 *arg0) {
     u8 *r4 = *(u8 **)(arg0 + 0x128);
     s32 state;
