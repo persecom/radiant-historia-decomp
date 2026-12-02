@@ -54,12 +54,8 @@ extern void func_0208c680(s32, s32, s32, s32, u16);
 #pragma dont_inline on
 void func_0208a678(void) {
     u8 *p = data_021600b0;
-    s32 two = 2;
-    s32 one = 1;
     s32 flag, x6, x7, moved;
     s16 ix, iy;
-    /* force /40 magic into early pool */
-    ix = (s16)(*(s16 *)(p + 0x1cc) / 40);
     switch (*(u16 *)(p + 0xde)) {
     case 0: {
         u8 *node = *(u8 **)(data_0216010c + 0x5f0);
