@@ -2,7 +2,7 @@
 #include "common.h"
 typedef struct {s32 x,y,z;} Vec_EAAE0;
 static inline u32 GetRenderId(const u8 *node) {return node[0x104];}
-extern u8 *data_02160a80;
+extern s32 data_02160a80[4];
 
 extern u32 data_02160a90[5];
 extern u8 data_021518c0[8];
@@ -58,75 +58,74 @@ sy=192-sy;
 extern s32 func_020ebddc(void *, s32);
 extern void func_020dd810(void *, s32, s32);
 extern u8 *data_02160a6c;
-#pragma peephole off
+#pragma push
+#pragma optimization_level 4
+#pragma opt_dead_assignments off
 s32 func_020ea188(u8 *arg0, s32 id, u8 type)
 {
-  char fne[40];
+  char filename[40];
   char pathA[50];
   char pathB[50];
   char pathC[50];
-  s32 cached;
-  u16 *new_var;
   s32 zero = 0;
   void *file = 0;
+  s32 cached = zero;
   u8 *resource;
-  int new_var2;
   if (type == 0)
   {
-    func_02005e80(fne, data_02151784);
+    func_02005e80(filename, data_02151784);
   }
-  else
-    if (((u8) (type + 255)) <= 1)
+  else if (((u8)(type + 255)) <= 1)
   {
-    if (func_0210957c(0))
+    if (func_0210957c(zero))
     {
-      file = func_0210957c(0);
+      file = func_0210957c(zero);
       func_0210950c(file);
       cached = 1;
     }
     else
     {
-      func_02005e80(fne, data_0215179c);
+      func_02005e80(filename, data_0215179c);
     }
   }
-  ((s32 *) (&data_02160a80))[1] = zero;
-  ((s32 *) (&data_02160a80))[2] = zero;
-  new_var2 = 0;
-  ((s32 *) (&data_02160a80))[3] = zero;
+  ((s32 *)(&data_02160a80))[1] = zero;
+  ((s32 *)(&data_02160a80))[2] = zero;
+  ((s32 *)(&data_02160a80))[3] = zero;
   if (!cached)
   {
-    file = func_021092d8(fne);
+    file = func_021092d8(filename);
   }
-  if (func_02092ab0(file, id) != (-1))
   {
-    ((s32 *) (&data_02160a80))[1] = func_0210cd20(file, zero);
-    ((s32 *) (&data_02160a80))[2] = func_0210cd20(file, zero);
-    ((s32 *) (&data_02160a80))[3] = func_0210cd20(file, zero);
-    func_021091b4();
+    s32 res = func_02092ab0(file, id);
+    if (res != -1)
+    {
+      ((s32 *)(&data_02160a80))[1] = func_0210cd20(file, zero);
+      ((s32 *)(&data_02160a80))[2] = func_0210cd20(file, zero);
+      ((s32 *)(&data_02160a80))[3] = func_0210cd20(file, zero);
+      func_021091b4();
+    }
   }
-  if ((((s32 *) (&data_02160a80))[1] && ((s32 *) (&data_02160a80))[2]) && ((s32 *) (&data_02160a80))[3])
+  if (((s32 *)(&data_02160a80))[1] && ((s32 *)(&data_02160a80))[2] && ((s32 *)(&data_02160a80))[3])
   {
-    if (type == new_var2)
+    if (type == 0)
     {
-      func_02005e80(pathA, data_021517b4, ((s32 *) (&data_02160a80))[1]);
-      func_02005e80(pathB, data_021517c8, ((s32 *) (&data_02160a80))[2]);
-      func_02005e80(pathC, data_021517e4, ((s32 *) (&data_02160a80))[3]);
+      func_02005e80(pathA, data_021517b4, ((s32 *)(&data_02160a80))[1]);
+      func_02005e80(pathB, data_021517c8, ((s32 *)(&data_02160a80))[2]);
+      func_02005e80(pathC, data_021517e4, ((s32 *)(&data_02160a80))[3]);
     }
-    else
-      if (type == 1)
+    else if (type == 1)
     {
-      func_02005e80(pathA, data_02151800, ((s32 *) (&data_02160a80))[1]);
-      func_02005e80(pathB, data_0215181c, ((s32 *) (&data_02160a80))[2]);
-      func_02005e80(pathC, data_0215183c, ((s32 *) (&data_02160a80))[3]);
+      func_02005e80(pathA, data_02151800, ((s32 *)(&data_02160a80))[1]);
+      func_02005e80(pathB, data_0215181c, ((s32 *)(&data_02160a80))[2]);
+      func_02005e80(pathC, data_0215183c, ((s32 *)(&data_02160a80))[3]);
     }
-    else
-      if (type == 2)
+    else if (type == 2)
     {
-      func_02005e80(pathA, data_02151860, ((s32 *) (&data_02160a80))[1]);
-      func_02005e80(pathB, data_0215187c, ((s32 *) (&data_02160a80))[2]);
-      func_02005e80(pathC, data_0215189c, ((s32 *) (&data_02160a80))[3]);
+      func_02005e80(pathA, data_02151860, ((s32 *)(&data_02160a80))[1]);
+      func_02005e80(pathB, data_0215187c, ((s32 *)(&data_02160a80))[2]);
+      func_02005e80(pathC, data_0215189c, ((s32 *)(&data_02160a80))[3]);
     }
-    if (!func_02108620(*((void **) arg0), pathA, pathB, pathC, zero))
+    if (!func_02108620(*((void **)arg0), pathA, pathB, pathC, zero))
     {
       return zero;
     }
@@ -135,66 +134,53 @@ s32 func_020ea188(u8 *arg0, s32 id, u8 type)
   {
     func_021093b0(file);
   }
-  resource = func_02109f3c(*((void **) ((*((u8 **) ((*((u8 **) arg0)) + 0x58))) + 8)));
-  if (!(*((u8 **) (resource + 0x10))))
+  resource = func_02109f3c(*((void **)((*((u8 **)((*((u8 **)arg0)) + 0x58))) + 8)));
+  if (!(*((u8 **)(resource + 0x10))))
   {
     if (type <= 1)
     {
-      u8 *allocation;
-      s32 count;
+      u16 total = *(*((u16 **)((*((u8 **)((*((u8 **)arg0)) + 0x58))) + 0xc)));
       s32 j;
-      s32 index;
-      s32 total = *((u16 *) (*((u8 **) ((*((u8 **) ((*((u8 **) arg0)) + 0x58))) + 0xc))));
-      s32 extra = func_020020bc(total, 2) != new_var2;
-      count = (u16) (extra + func_02002080(total, 2));
-      allocation = func_0210c594(count * 4, data_02155c3c);
-      u8 *p = allocation;
-      s32 yes = 1;
-      s32 no = new_var2;
-      s32 bit = 1;
-      struct { s32 i; } s;
-      for (s.i = new_var2; s.i < count; s.i++)
-      {
-        *((u16 *) (p + 2)) = s.i * 2;
-        p[new_var2] = new_var2;
-        for (j = new_var2; j < 2; j++, index++)
-        {
-          if (total <= index)
-          {
-            break;
-          }
-          {
-            s32 absent = (func_021086d4(*((void **) arg0), (u16) index) == new_var2) ? (yes) : (no);
-            if (!absent)
-            {
-              p[new_var2] |= (u8) (bit << j);
-            }
-            cached = new_var2;
-          }
-        }
-        p += 4;
-      }
-      *((u8 **) (resource + 0x10)) = allocation;
-    }
-    else
-      if (type == 2)
-    {
-      s32 total = *((u16 *) (*((u8 **) ((*((u8 **) ((*((u8 **) arg0)) + 0x58))) + 0xc))));
-      s32 extra = func_020020bc(total, 4) != new_var2;
-      s32 count = (u16) (extra + func_02002080(total, 4));
-      u8 *allocation = func_0210c594(count * 4, data_02155c3c);
-      u8 *p = allocation;
+      s32 idx;
       s32 i;
-      for (i = new_var2; i < count; i++)
+      u8 *cur;
+      u16 count = ((func_020020bc(total, 2) != 0) ? 1 : 0) + func_02002080(total, 2);
+      u8 *alloc = (u8 *)func_0210c594(count * 4, data_02155c3c);
+      cur = alloc;
+      for (i = 0; i < count; i++, cur += 4)
       {
-        new_var = (u16 *) (p + 2);
-        *new_var = i;
-        p[new_var2] |= 1;
-        p += 4;
+        idx = i * 2;
+        *((u16 *)(cur + 2)) = idx;
+        cur[0] = 0;
+        for (j = 0; j < 2; j++, idx++)
+        {
+          s32 found;
+          if (total <= idx)
+            break;
+          found = func_021086d4(*((void **)arg0), (u16)idx) == 0;
+          if (!found)
+            cur[0] |= (u8)(1 << j);
+        }
       }
-      *((u8 **) (resource + 0x10)) = allocation;
+      *((u8 **)(resource + 0x10)) = alloc;
+    }
+    else if (type == 2)
+    {
+      u16 total = *(*((u16 **)((*((u8 **)((*((u8 **)arg0)) + 0x58))) + 0xc)));
+      u16 count = ((func_020020bc(total, 4) != 0) ? 1 : 0) + func_02002080(total, 4);
+      u8 *alloc = (u8 *)func_0210c594(count * 4, data_02155c3c);
+      u8 *p;
+      s32 i;
+      p = alloc;
+      for (i = 0; i < count; i++, p += 4)
+      {
+        *((u16 *)(p + 2)) = i;
+        p[0] |= 1;
+      }
+      *((u8 **)(resource + 0x10)) = alloc;
     }
   }
-  *((u8 **) (arg0 + 0xc)) = *((u8 **) (resource + 0x10));
+  *((u8 **)(arg0 + 0xc)) = *((u8 **)(resource + 0x10));
   return 1;
 }
+#pragma pop
