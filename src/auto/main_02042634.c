@@ -17,7 +17,7 @@ extern u32 data_021600f0, data_021600b8, data_02160200;
 #pragma optimization_level 3
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
-#pragma scheduling off
+#pragma opt_common_subs off
 void func_02042634(void) {
 typedef struct { s16 v[10]; } Draw;
 typedef struct { s16 v[7]; } Fill;
@@ -237,8 +237,9 @@ other = *(const Draw *)(const void *)data_0213f230;
 otherDetail = *(const Draw *)(const void *)data_0213f26c;
 otherDetailText = *(const Draw *)(const void *)data_0213f2bc;
 if ((*(s32 *)(g + 0x83c)) == 1) {
-s32 shift; u8 *current = *(u8 **)(data_021600a8 + 4); s32 moving;
-shift = (*(s32 *)(g + 0x82c)); moving = (*(s32 *)(current + 0x87c));
+u8 *current = *(u8 **)(data_021600a8 + 4);
+s32 shift = (*(s32 *)(g + 0x82c));
+s32 moving = (*(s32 *)(current + 0x87c));
 position = (*(u8 **)(current + 0x68));
 if (moving == 0) {
 other.v[5] = (*(s32 *)(position + 0xfc)) - 0x4b + shift;
