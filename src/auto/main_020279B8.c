@@ -26,9 +26,10 @@ static inline u16 RandomStateRange_020279b8(RandomState_020279b8 *state,u16 max)
  return value;
 }
 static inline u16 Random_020279b8(u16 max) {
+   RandomState_020279b8 *state=&data_0216263c;
    u32 value;
-   data_0216263c.seed=data_0216263c.multiplier*data_0216263c.seed+data_0216263c.increment;
-   value=data_0216263c.seed>>16;
+   state->seed=state->multiplier*state->seed+state->increment;
+   value=state->seed>>16;
    if(max)value=(value*max)>>16;
    return value;
   }
