@@ -22,9 +22,10 @@ extern u8 *data_02160200;
 extern u8 *data_02160204;
 extern const char data_021489f8[28];
 extern const u8 data_02148a14[4];
-#pragma optimization_level 0
 
+#pragma push
 #pragma optimization_level 4
+#pragma opt_common_subs off
 void func_020a033c(s32 id)
 {
     extern void *func_020a0dac(void);
@@ -40,12 +41,6 @@ void func_020a033c(s32 id)
     long row;
     s8 *g;
     const char *alt_kind;
-    s16 links[3];
-    u16 link_pad;
-    u32 unlocked[10];
-    s16 item_req[5];
-    s16 item_args[5];
-    u16 special_slots[32];
     const char *kind;
     s16 requirement;
     s16 entry_group;
@@ -53,15 +48,20 @@ void func_020a033c(s32 id)
     s32 alt_requirement;
     s16 entry_extra;
     s16 item_base;
+    u16 special_slots[32];
+    s16 item_args[5];
+    s16 item_req[5];
+    u32 unlocked[10];
+    s16 links[3];
     s32 id_bit;
     s32 id_word;
     unsigned req_word;
     register unsigned req_bit;
     s32 alt_word;
     s32 alt_bit;
-    s32 volatile row_byte;
-    s32 volatile group_byte;
-    s32 volatile base_arg;
+    s8 row_byte;
+    u8 group_byte;
+    s8 base_arg;
     register s32 i;
     s32 special_count;
     s32 entry_col;
@@ -123,10 +123,9 @@ next_record:
     req_bit = requirement % 32;
     alt_word = alt_requirement / 32;
     alt_bit = alt_requirement % 32;
-    group_byte = entry_group & 0xff;
+    group_byte = (u8)entry_group;
     base_arg = (s8)item_arg;
     row_byte = (s8)entry_row;
-    (void)link_pad;
 
 fill_slot:
     {
@@ -141,7 +140,7 @@ fill_slot:
             if (func_020a1734((u8)type) == 1) {
                 s8 *rf = record + 0x200;
                 *(s16 *)(rf + 0x3c) = (s16)entry_col;
-                record[0x23e] = (s8)row_byte;
+                record[0x23e] = row_byte;
                 *(s16 *)(rf + 0x46) = (s16)entry_id;
                 record[0x248] = (s8)group_byte;
                 *(s16 *)(rf + 0x4a) = (s16)entry_value_unsigned;
@@ -183,7 +182,7 @@ count_unlocked:
                 }
 item_data:
                 *(s16 *)(record + (unsigned)0x250) = (s16)item_base;
-                record[0x25c] = (s8)base_arg;
+                record[0x25c] = base_arg;
                 {
                     s32 j;
                     s32 count = 1;
@@ -221,7 +220,7 @@ item_data:
                 long j;
                 s8 *rf = record + 0x200;
                 *(s16 *)(rf + 0x3c) = (s16)entry_col;
-                record[0x23e] = (s8)row_byte;
+                record[0x23e] = row_byte;
                 *(s16 *)(rf + 0x46) = (s16)entry_id;
                 record[0x248] = 1;
                 *(s16 *)(rf + 0x4a) = 1;
@@ -335,3 +334,4 @@ finish_file:
     } while (node != NULL);
     }
 }
+#pragma pop
