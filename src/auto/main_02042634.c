@@ -192,7 +192,7 @@ leftDetail.v[9] = 15 + ((*(u16 *)(g + 0x876)) * -15) / 3;
 (*(s32 *)(*(u8 **)(data_021600a8 + 4) + 0x8a0)) = leftDetail.v[6] + data_02146324[2];
 (*(s32 *)(*(u8 **)(data_021600a8 + 4) + 0x8a8)) = leftDetail.v[6] + leftDetail.v[9] + data_02146324[1];
 func_020a3bbc(0x16); func_021098ac(&leftDetail);
-leftDetailText.v[7]++; leftDetailText.v[5] = leftDetail.v[5]; leftDetailText.v[6] = baseY;
+leftDetailText.v[6] = baseY; leftDetailText.v[7]++; leftDetailText.v[5] = leftDetail.v[5];
 g = *(u8 **)(data_021600a8 + 4);
 if ((*(s32 *)(g + 0x880)) == 0) {
 (*(s32 *)(g + 0x884)) = 0; g = *(u8 **)(data_021600a8 + 4);
