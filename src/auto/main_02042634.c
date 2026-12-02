@@ -202,7 +202,7 @@ else (*(s32 *)(g + 0x87c)) = 0;
 }
 func_020a3bbc(0x19); finalDetail = &leftDetailText;
 } else {
-rightDetail.v[6] = baseY + 0xd; rightDetail.v[5] = left.v[5] + 0x1c;
+rightDetail.v[5] = left.v[5] + 0x1c; rightDetail.v[6] = baseY + 0xd;
 baseY = rightDetail.v[6];
 if ((*(s32 *)(g + 0x880)) == 0) {
 rightDetail.v[6] += (s16)(((*(u16 *)(g + 0x876)) * 7) / 3);
