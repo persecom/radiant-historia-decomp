@@ -220,7 +220,6 @@ camera = (u8 *)data_02160258; *(Vec *)camera = *(Vec *)(camera + 0xc);
 }
 s->timer++;
   {
-  register s32 four = 4;
   for (i = 0; i < 5; i++) {
   s32 threshold; u16 mask; func_020332e8(v); vec.y += 0xa000;
   switch (i) {
