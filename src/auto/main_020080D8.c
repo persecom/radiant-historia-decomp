@@ -10,7 +10,7 @@ extern void func_020079a4(u8 *);
 extern void func_02007a88(void *, u64);
 
 extern u8 data_04000247;
-extern u8 data_0215d144[20];
+extern s32 data_0215d144[];
 typedef struct { s32 f0; s32 f1; s32 f2; s32 f3; s32 f4; } D;
 extern u32 data_0215d15c;
 extern u16 data_0215d160[10];
