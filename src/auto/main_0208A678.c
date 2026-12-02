@@ -54,10 +54,9 @@ extern void func_0208c680(s32, s32, s32, s32, u16);
 #pragma dont_inline on
 void func_0208a678(void) {
     u8 *p = data_021600b0;
-    s32 flag = 1;
-    s32 x6 = 2;
-    s32 x7 = 1;
-    s32 moved;
+    s32 two = 2;
+    s32 one = 1;
+    s32 flag, x6, x7, moved;
     s16 ix, iy;
     switch (*(u16 *)(p + 0xde)) {
     case 0: {
@@ -76,7 +75,7 @@ void func_0208a678(void) {
             node = next;
         }
         func_020a3b84();
-        *(u16 *)(p + 0xde) = 1;
+        *(u16 *)(p + 0xde) = one;
         break;
     }
     case 1: {
