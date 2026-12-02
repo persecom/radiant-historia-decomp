@@ -9,34 +9,24 @@ s32 mode=a&0x300;
 if(mode!=0x100 && mode!=0x300) mode|=a&0x30000000;
 return mode;
 }
-   static inline s32 Width_bb3c(u32 a) {
-   const u16 (*wtab)[4] = data_02144d84;
-   u32 size; s32 shape;
-   a &= 0xc000c000;
-   shape=(s32)(a&0xc000)>>14;
-   size=(a&0xc0000000)>>30;
-   return wtab[shape][size];
-   }
-   static inline s32 Height_bb3c(u32 a) {
-   u32 size; s32 shape;
-   a &= 0xc000c000;
-   shape=(s32)(a&0xc000)>>14;
-   size=(a&0xc0000000)>>30;
-   return data_02144d6c[shape][size];
-   }
+   static inline s32 WidthTab_bb3c(const u16 (*wtab)[4], u32 a) {
+    u32 size_bits; s32 shape;
+    a &= 0xc000c000;
+    shape=(s32)(a&0xc000)>>14;
+    size_bits=a&0xc0000000;
+    return wtab[shape][size_bits>>30];
+    }
+    static inline s32 Width_bb3c(u32 a) {
+    return WidthTab_bb3c(data_02144d84, a);
+    }
+    static inline s32 Height_bb3c(u32 a) {
+    u32 size_bits; s32 shape;
+    a &= 0xc000c000;
+    shape=(s32)(a&0xc000)>>14;
+    size_bits=a&0xc0000000;
+    return data_02144d6c[shape][size_bits>>30];
+    }
   static inline s32 Double_bb3c(u32 a) { return Mode_bb3c(a)==0x300; }
-  static inline s32 DoubleWH_bb3c(u32 a, const u16 (*wtab)[4], s32 *ow, s32 *oh) {
-    s32 mode = Mode_bb3c(a);
-    u32 attr = a & 0xc000c000;
-    s32 is_double = (mode == 0x300);
-    s32 shape = (s32)(attr & 0xc000) >> 14;
-    u32 size_bits = attr & 0xc0000000;
-    const u16 (*htab)[4] = data_02144d6c;
-    u32 size = size_bits >> 30;
-    *ow = wtab[shape][size];
-    *oh = htab[shape][size];
-    return is_double;
-  }
 static inline void GetDouble_bb3c(u32 a,s32 *result) { *result=Double_bb3c(a); }
 static inline void SetMode_bb3c(u32 *p,s32 mode) {
 if(mode==0x100) { *(volatile u32 *)p=(*p&0xc1fffcff)|mode; }
