@@ -241,7 +241,7 @@
     }
     case 13: {
         u8 *p,*q;u16 state,bonus=0;
-        ready = zero;
+        s32 ready = zero;
         if((*(u8 *)((u8 *)(data_02160204)+(0x89)))==0) {(*(u32 *)((u8 *)(mgr)+(0x7c)))&=~4u;ready=one;(*(u8 *)((u8 *)(data_02160a74)+(0x1c0)))&=0xfb;}
         if((*(u32 *)((u8 *)(data_02160244)+(0x7c)))&4) {
             q=data_021601e8;
