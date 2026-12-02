@@ -14,7 +14,7 @@ void func_021099f8(void *, s32);
 extern const u16 data_0213f1a8[10];
 extern u32 data_021600f0, data_021600b8, data_02160200;
 #pragma push
-#pragma optimization_level 3
+#pragma optimization_level 4
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
 void func_02042634(void) {
@@ -32,11 +32,13 @@ void func_02042634(void) {
  extern void func_0204690c(u32, s32);
  extern void func_02044ba0(u16);
  extern u32 func_0207c578(void);
- u8 *player = (u8 *)func_02021f10(0);
+ s32 zero = 0;
+ u8 *player = (u8 *)func_02021f10(zero);
+ if ((*(u8 *)((u8 *)data_02160204 + 0x12a)) & 2) return;
+ {
  Draw menu; Fill bars; Draw notice; Draw object; Draw hp; Draw mp;
  Draw left; Draw rightDetail; Draw rightDetailText; Draw leftDetail;
  Draw leftDetailText; Draw other; Draw otherDetail; Draw otherDetailText; Fade fade;
- if ((*(u8 *)((u8 *)data_02160204 + 0x12a)) & 2) return;
  func_020a5138();
  if ((*(u8 *)((u8 *)data_02160204 + 0x7e)) == 0) {
   u8 *current = *(u8 **)(data_021600a8 + 4); u32 idle = (*(s32 *)(current + 0x7c)); s32 i;
@@ -292,10 +294,10 @@ void func_02042634(void) {
    }
   }
  }
- (*(s32 *)(*(u8 **)(data_021600a8 + 4) + 0x840)) = 0;
- (*(s32 *)(*(u8 **)(data_021600a8 + 4) + 0x880)) = 0;
- (*(s32 *)(*(u8 **)(data_021600a8 + 4) + 0x848)) = 0;
- (*(s32 *)(*(u8 **)(data_021600a8 + 4) + 0x888)) = 0;
+ (*(s32 *)(*(u8 **)(data_021600a8 + 4) + 0x840)) = zero;
+ (*(s32 *)(*(u8 **)(data_021600a8 + 4) + 0x880)) = zero;
+ (*(s32 *)(*(u8 **)(data_021600a8 + 4) + 0x848)) = zero;
+ (*(s32 *)(*(u8 **)(data_021600a8 + 4) + 0x888)) = zero;
  if ((*(u8 *)(*(u8 **)(data_021600a8 + 4) + 0x8b8)) != 0) {
   u8 *g;
   fade = *(const Fade *)(const void *)data_0213f1b8;
@@ -305,6 +307,7 @@ void func_02042634(void) {
   if ((*(u8 *)(g + 0x8b8)) < 0x1f) (*(volatile u32 *)0x040004a4) = 0x10080c0 | ((*(u8 *)(g + 0x8b8)) << 16);
   else (*(volatile u32 *)0x040004a4) = 0xc0 | ((*(u8 *)(g + 0x8b8)) << 16);
   ((void (*)(void *))func_021099f8)(&fade);
+ }
  }
 }
 #pragma pop
