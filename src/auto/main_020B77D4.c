@@ -190,6 +190,7 @@ s32 func_020b77d4(void) {
             func_020c8640(func_020c9c10(*(void **)(w + 0x30), 2), 0x16);
         }
         {
+#pragma scheduling off
             u8 *w;
             u8 *sub;
             u8 *sub2;
