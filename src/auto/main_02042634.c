@@ -191,7 +191,7 @@ leftDetail.v[9] = 15 + ((*(u16 *)(g + 0x876)) * -15) / 3;
 (*(s32 *)(*(u8 **)(data_021600a8 + 4) + 0x8a0)) = leftDetail.v[6] + data_02146324[2];
 (*(s32 *)(*(u8 **)(data_021600a8 + 4) + 0x8a8)) = leftDetail.v[6] + leftDetail.v[9] + data_02146324[1];
 func_020a3bbc(0x16); func_021098ac(&leftDetail);
-leftDetailText.v[6] = baseY; leftDetailText.v[7]++; leftDetailText.v[5] = leftDetail.v[5];
+leftDetailText.v[7]++; leftDetailText.v[5] = leftDetail.v[5]; leftDetailText.v[6] = baseY;
 g = *(u8 **)(data_021600a8 + 4);
 if ((*(s32 *)(g + 0x880)) == 0) {
 (*(s32 *)(g + 0x884)) = 0; g = *(u8 **)(data_021600a8 + 4);
@@ -261,7 +261,7 @@ if ((*(s32 *)(*(u8 **)(data_021600a8 + 4) + 0x848)) == 1) func_020a3bbc(0xe);
 else func_020a3bbc(0xd);
 func_021098ac(&other);
 other.v[6] = baseY + 7; other.v[5] += 8; other.v[3] = 0x14; other.v[4] = 0x14;
-  other.v[8] = 0x14; other.v[9] = 0x14; other.v[7]++;
+other.v[8] = 0x14; other.v[9] = 0x14; other.v[7]++;
 g = *(u8 **)(data_021600a8 + 4); baseY = other.v[6];
 if ((*(s32 *)(g + 0x840)) == 0) {
 other.v[6] += (s16)(((*(u16 *)(g + 0x836)) * 10) / 3);
