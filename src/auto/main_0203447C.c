@@ -223,7 +223,7 @@ Node *node = (Node *)func_0205bad4(ctx);
 while (node != NULL) {
 u8 *obj = node->obj;
 if (obj != NULL && *(u8 **)(obj + 0x118) != NULL) {
-  *(s32 *)(obj + 0) = *(s32 *)(obj + 0xd4); *(s32 *)(obj + 4) = 0x12c000; *(s32 *)(obj + 8) = *(s32 *)(obj + 0xdc);
+  *(s32 *)(obj + 0) = *(s32 *)(obj + 0xd4); *(s32 *)(obj + 8) = *(s32 *)(obj + 0xdc); *(s32 *)(obj + 4) = 0x12c000;
 }
 node = node->next;
 }
