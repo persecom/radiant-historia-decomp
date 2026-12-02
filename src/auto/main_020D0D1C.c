@@ -2,7 +2,7 @@
 #include "common.h"
 
 
-#if 1
+#if 0
 #define DECOMP_020D0D1C_WRAPPER
 #include "func_020d0d1c_body.inc"
 #else
