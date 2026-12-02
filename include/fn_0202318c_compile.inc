@@ -49,10 +49,10 @@
   a = 0;
   b = 0;
   other = 0;
-  result = 0;
   src = 0;
   dst = 0;
   active = 0;
+  result = 0;
   if (!arg1)
   {
     return 0;
