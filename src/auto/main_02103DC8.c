@@ -3,8 +3,8 @@
 
 typedef struct { s32 x, y, z; } Vec3_02103dc8;
 typedef struct {
-    u8 sp_4[8];
-    u8 sp_c[0x28];
+    u32 sp_4[2];
+    u32 sp_c[10];
     Vec3_02103dc8 tmp2;
     Vec3_02103dc8 tmp;
     Vec3_02103dc8 v;
