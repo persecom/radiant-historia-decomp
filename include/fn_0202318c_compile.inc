@@ -1548,3 +1548,160 @@ s32 func_0202318c(s32 mode, u16 *arg1, u8 *arg2, u8 *arg3)
       func_020226ec(b, mask);
       break;
     }
+    case 0x8c:
+    {
+      s32 value;
+      if (func_02022fb0((u8 *) arg1) && active)
+      {
+        value = *((s16 *) (((u8 *) arg1) + 6));
+        if ((*((s16 *) (((u8 *) dst) + 0xc))) <= value)
+        {
+          *((s16 *) (((u8 *) dst) + 0xc)) = 0;
+        }
+        else
+        {
+          *((s16 *) (((u8 *) dst) + 0xc)) -= (s16) value;
+        }
+        if (!mode)
+        {
+          func_020bfd78(0x80, 0x54, 0, 2, value, b, *((u16 *) (((u8 *) b) + 0x90)), 2);
+        }
+      }
+      break;
+    }
+
+    case 0x8d:
+    {
+      if (func_02022fb0((u8 *) arg1) && active)
+      {
+        *((u32 *) (((u8 *) src) + 0x8c)) |= 0x1000;
+        *((s32 *) (((u8 *) src) + 4)) = 0;
+      }
+      ;
+      break;
+    }
+
+    case 0x91:
+    {
+      if (func_02022fb0((u8 *) arg1) && active)
+      {
+        ((u8 *) src)[0x3f] = 2;
+      }
+      break;
+    }
+
+    case 0x92:
+    {
+      if (func_02022fb0((u8 *) arg1) && active)
+      {
+        ((u8 *) src)[0x3f] = 3;
+      }
+      break;
+    }
+
+    case 0x93:
+    {
+      if (func_02022fb0((u8 *) arg1) && active)
+      {
+        ((u8 *) src)[0x3f] = 1;
+      }
+      break;
+    }
+
+    case 0x94:
+
+    case 0x95:
+
+    case 0x12d:
+
+    case 0x130:
+
+    case 0x132:
+
+    case 0x133:
+
+    case 0x134:
+
+    case 0x135:
+    {
+      u8 *node;
+      u8 *list;
+      s32 bits;
+      u16 id;
+      u32 mask;
+      if (!(func_02022fb0((u8 *) arg1) && active))
+      {
+        break;
+      }
+      switch (op)
+      {
+        case 0x94:
+          id = 0xa2;
+          mask = 1;
+          break;
+
+        case 0x95:
+          id = 0xa3;
+          register mask = 2;
+          break;
+
+        case 0x12d:
+          id = 0xa4;
+          mask = 0x10;
+          break;
+
+        case 0x130:
+          id = 0xa6;
+          mask = 0x20;
+          break;
+
+        case 0x132:
+          id = 0xa7;
+          mask = 0x40;
+          break;
+
+        case 0x133:
+          id = 0xa8;
+          mask = 0x80;
+          break;
+
+        case 0x134:
+          id = 0xa9;
+          mask = 0x100;
+          break;
+
+        case 0x135:
+          id = 0xaa;
+          mask = 0x200;
+          break;
+
+      }
+
+      list = *((u8 **) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x60));
+      bits = 1;
+      {
+        if (bits & 1)
+        {
+          if ((*((u32 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x8c))) & mask)
+          {
+            node = func_02022558(list, id);
+            if (node && ((*((s8 *) (((u8 *) node) + 2))) <= (*((s16 *) (((u8 *) arg1) + 2)))))
+            {
+              func_020263b4(b, id);
+              bits |= 2;
+            }
+          }
+          else
+          {
+            bits |= 2;
+          }
+        }
+      }
+      ;
+      if (bits == 3)
+      {
+        func_02025f38(b, arg1, id);
+        *((u32 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x8c)) |= mask;
+      }
+      break;
+    }
