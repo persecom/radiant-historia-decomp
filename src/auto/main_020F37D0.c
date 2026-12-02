@@ -37,9 +37,9 @@ extern u8 *data_02155984;
 
 typedef struct { u32 a, b, c; } Trip;
 typedef struct {u8 flipY:1;u8 flipX:1;u8 rest:6;} SpriteFlipFlags;
-static inline void SpriteApplyFlip(s32 *sx, s32 *sy, s32 poly, u8 flags) {
-if (((SpriteFlipFlags *)&flags)->flipX) *sx *= poly - 4;
-else if (((SpriteFlipFlags *)&flags)->flipY) *sy *= poly - 4;
+static inline void SpriteApplyFlip(s32 *sx, s32 *sy, s32 poly, u8 *flagByte) {
+if (((SpriteFlipFlags *)flagByte)->flipX) *sx *= poly - 4;
+else if (((SpriteFlipFlags *)flagByte)->flipY) *sy *= poly - 4;
 }
 
 typedef struct {
