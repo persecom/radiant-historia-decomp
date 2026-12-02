@@ -1,3 +1,4 @@
+/* prefix moved inline into main_0202318C.c */
   extern s32 func_02022fb0(u8 *);
   extern void func_020de0a8(u8 *);
   u8 *new_var;
