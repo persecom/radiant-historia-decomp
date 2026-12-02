@@ -175,7 +175,7 @@
         if(++(*(u32 *)((u8 *)(st)+(4)))>32) {(*(u32 *)((u8 *)(st)+(4)))=zero;(*(u8 *)((u8 *)(data_02160a74)+(0x1e3)))=2;{func_020d0a40(9);goto tail;};}
         break;
     case 31:
-        if(!func_020da060(48)) {func_020d91bc(3);goto tail;};
+        if(!func_020da060(48)) {func_020d91bc(one+2);goto tail;};
         if((*(u32 *)((u8 *)(st)+(4)))==0) {(*(u8 *)((u8 *)(data_02160a74)+(0x1e3)))=zero;func_020d3c98(zero);func_020a5ce4((*(u8 **)((u8 *)(data_02160a74)+(0x78))));func_020d60b8(90);(*(u32 *)((u8 *)(st)+(4)))=one;}
         if(++(*(u32 *)((u8 *)(st)+(4)))>64) {(*(u32 *)((u8 *)(st)+(4)))=zero;func_020d622c();{func_020d0a40(16);goto tail;};}
         break;
