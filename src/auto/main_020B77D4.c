@@ -245,7 +245,6 @@ s32 func_020b77d4(void) {
             u8 *w;
             u8 *sub;
             u8 *sub2;
-            register u8 *sub4 asm("r4");
             w = func_020c9b24(*(void **)(r9 + 0x4c), 8, 0x12);
             *(u16 *)(w + 0x30) = 0x20;
             *(s16 *)(w + 0x34) = 1;
