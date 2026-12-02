@@ -56,7 +56,8 @@ typedef struct { u32 f; } Flags_02123934;
 #pragma opt_lifetimes off
 
 #pragma opt_lifetimes off
-void func_02123b90(u32 *out, s32 *in, u8 *p, u32 flags)
+  #pragma opt_strength_reduction off
+  void func_02123b90(u32 *out, s32 *in, u8 *p, u32 flags)
 {
   u32 dst = p[1];
   u32 src = p[2];
