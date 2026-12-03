@@ -36,42 +36,43 @@ extern u32 data_021488c4[3];
 #pragma pop
 
 void func_02099480(void) {
-s32 zero; u8 *node; s32 i;
+    /* Tear down battle results, release its owned UI resources, and restore scene state. */
+s32 zero; u8 *entry; s32 resourceIndex;
 func_020eaacc();func_020f25dc();func_020a3b84();func_02112ed8();func_020a2e24();
 zero=0; func_020eb344(zero,zero);func_020dcca4();
 if(data_02160120) {
-func_0209c0fc(*(void **)(data_02160120+0x704)); *(s32 *)(data_02160120+0x704)=zero;
-while((node=*(u8 **)(data_02160120+0x6d4))!=0) {
-u8 *p;
-func_0209c920(node);linked_list_remove(data_02160120+0x6d4,node);
-p=*(u8 **)(node+0x30); (*(void (**)(void *))(p+12))(p);
-if(node) func_0210c5dc(node);
+func_0209c0fc(*(void **)(data_02160120+BATTLE_RESULTS_ENTRY_LIST)); *(s32 *)(data_02160120+BATTLE_RESULTS_ENTRY_LIST)=zero;
+while((entry=*(u8 **)(data_02160120+BATTLE_RESULTS_PARTY_ENTRIES))!=0) {
+u8 *widget;
+func_0209c920(entry);linked_list_remove(data_02160120+BATTLE_RESULTS_PARTY_ENTRIES,entry);
+widget=*(u8 **)(entry+BATTLE_RESULTS_PARTY_WIDGET); (*(void (**)(void *))(widget+UI_WIDGET_DESTROY_CALLBACK))(widget);
+if(entry) func_0210c5dc(entry);
 }
-while((node=*(u8 **)(data_02160120+0x708))!=0) {
-linked_list_remove(data_02160120+0x708,node); if(node) func_0210c5dc(node);
+while((entry=*(u8 **)(data_02160120+BATTLE_RESULTS_LIST_708))!=0) {
+linked_list_remove(data_02160120+BATTLE_RESULTS_LIST_708,entry); if(entry) func_0210c5dc(entry);
 }
-for(i=0;i<7;i++) {
-u8 *p=*(u8 **)(data_02160120+0x718+4*i);
-if(p) { (*(void (**)(void *))(p+12))(p); *(s32 *)(data_02160120+0x718+4*i)=zero; }
+for(resourceIndex=0;resourceIndex<BATTLE_RESULTS_WIDGET_COUNT;resourceIndex++) {
+u8 *widget=*(u8 **)(data_02160120+BATTLE_RESULTS_WIDGETS+4*resourceIndex);
+if(widget) { (*(void (**)(void *))(widget+UI_WIDGET_DESTROY_CALLBACK))(widget); *(s32 *)(data_02160120+BATTLE_RESULTS_WIDGETS+4*resourceIndex)=zero; }
 }
-for(i=0;i<5;i++) {
-func_020a9544(*(void **)(data_02160120+0x6a4+4*i));
-func_020a9544(*(void **)(data_02160120+0x6bc+4*i));
+for(resourceIndex=0;resourceIndex<BATTLE_RESULTS_PANEL_COUNT;resourceIndex++) {
+func_020a9544(*(void **)(data_02160120+BATTLE_RESULTS_PANELS_A+4*resourceIndex));
+func_020a9544(*(void **)(data_02160120+BATTLE_RESULTS_PANELS_B+4*resourceIndex));
 }
-func_020a9544(*(void **)(data_02160120+0x6a0));
-while((node=*(u8 **)(data_02160120+0x6ec))!=0) {
-linked_list_remove(data_02160120+0x6ec,node); if(node) func_0210c5dc(node);
+func_020a9544(*(void **)(data_02160120+BATTLE_RESULTS_MAIN_PANEL));
+while((entry=*(u8 **)(data_02160120+BATTLE_RESULTS_REWARD_ENTRIES))!=0) {
+linked_list_remove(data_02160120+BATTLE_RESULTS_REWARD_ENTRIES,entry); if(entry) func_0210c5dc(entry);
 }
-func_020a9544(*(void **)(data_02160120+0x794));
-func_020a9544(*(void **)(data_02160120+0x798));
-{u8 *p=*(u8 **)(data_02160120+0x79c); (*(void (**)(void *))(p+12))(p);}
-{u8 *p=*(u8 **)(data_02160120+0x7a0); (*(void (**)(void *))(p+12))(p);}
-{u8 *p=*(u8 **)(data_02160120+0x7a4); (*(void (**)(void *))(p+12))(p);}
-func_0210da14(data_02160120);func_0210dbe8(data_02160120+0x14);func_0210dba0(data_02160120+0x28);
+func_020a9544(*(void **)(data_02160120+BATTLE_RESULTS_PANEL_794));
+func_020a9544(*(void **)(data_02160120+BATTLE_RESULTS_PANEL_798));
+{u8 *widget=*(u8 **)(data_02160120+BATTLE_RESULTS_WIDGET_79C); (*(void (**)(void *))(widget+UI_WIDGET_DESTROY_CALLBACK))(widget);}
+{u8 *widget=*(u8 **)(data_02160120+BATTLE_RESULTS_WIDGET_7A0); (*(void (**)(void *))(widget+UI_WIDGET_DESTROY_CALLBACK))(widget);}
+{u8 *widget=*(u8 **)(data_02160120+BATTLE_RESULTS_WIDGET_7A4); (*(void (**)(void *))(widget+UI_WIDGET_DESTROY_CALLBACK))(widget);}
+func_0210da14(data_02160120);func_0210dbe8(data_02160120+BATTLE_RESULTS_TASK_14);func_0210dba0(data_02160120+BATTLE_RESULTS_TASK_28);
 if(data_02160120) {func_0210c5dc(data_02160120);data_02160120=0;}
 }
 func_0210e290(zero);
 data_02162858[0]=zero;data_02162854=zero;
-data_02160204[0x140]=zero;*(u16 *)(data_02160204+0x142)=zero;*(u16 *)(data_02160204+0x144)=zero;
+data_02160204[BATTLE_RESULTS_SAVED_FLAG]=zero;*(u16 *)(data_02160204+BATTLE_RESULTS_SAVED_142)=zero;*(u16 *)(data_02160204+BATTLE_RESULTS_SAVED_144)=zero;
 func_0210f138();
 }
