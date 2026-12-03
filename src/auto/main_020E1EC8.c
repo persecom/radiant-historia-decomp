@@ -24,7 +24,7 @@ extern u32 data_021515ac[];
 extern u32 data_021515c8[];
 extern u32 data_021515e4[];
 extern u32 gStrItemEx[];
-extern u32 data_02151608[];
+extern u32 gStrBtlComadHelp[];
 extern u32 data_02151620[];
 extern u32 data_0215163c[];
 extern u32 data_02151658[];
@@ -138,7 +138,7 @@ void battle_ui_setup_panel(u8 *arg0, u32 arg1) {
             *(u8 **)(self + 4) = func_020a84b8(5, 2);
         }
         func_020a8810(*(u8 **)(self + 4), 0x16);
-        *(u8 **)self = func_020a94b8(data_02151608);
+        *(u8 **)self = func_020a94b8(gStrBtlComadHelp);
         if ((*(u16 *)(self + 0x5c) & 0x10) == 0) {
             func_020a9830(self + 0xc, self + 0x40, 0xf0, 0x20, zero, zero);
             func_020a9610(self + 0x40, *(u32 *)self, 1, *(u32 *)(self + 4), zero, zero);
