@@ -13,15 +13,19 @@ int func_0201f294(double,double);
 extern const s32 data_0213ee08[4];
 extern const double data_0213ee18[8];
 
-double func_0201dbfc(double x,double y,int iy) {
- double z,v,r;
- s32 ix=((s32 *)&x)[1]&0x7fffffff;
- if(ix<0x3e400000){if(func_0201ff80(x)==0)return x;}
- z=x*x;
- v=z*x;
- r=0.00833333333332249+z*(-0.0001984126982985795+z*(0.0000027557313707070068+z*(-2.5050760253406863e-8+z*1.58969099521155e-10)));
- if(iy==0)return x+v*(-0.16666666666666632+z*r);
- return _dsub(x,_dsub(_dsub(z*_dsub(0.5*y,v*r),y),-0.16666666666666632*v));
+double func_0201dbfc(double angle, double tail, int hasTail)
+{
+    /* Evaluate sine on the reduced interval, including the argument reduction tail when present. */
+    double angleSquared, angleCubed, remainder;
+    s32 absHighWord = ((s32 *)&angle)[1] & 0x7fffffff;
+    if (absHighWord < DBL_KERNEL_SIN_TINY_HIGH_WORD) {
+        if (func_0201ff80(angle) == 0) return angle;
+    }
+    angleSquared = angle * angle;
+    angleCubed = angleSquared * angle;
+    remainder = 0.00833333333332249 + angleSquared * (-0.0001984126982985795 + angleSquared * (0.0000027557313707070068 + angleSquared * (-2.5050760253406863e-8 + angleSquared * 1.58969099521155e-10)));
+    if (hasTail == 0) return angle + angleCubed * (-0.16666666666666632 + angleSquared * remainder);
+    return _dsub(angle, _dsub(_dsub(angleSquared * _dsub(0.5 * tail, angleCubed * remainder), tail), -0.16666666666666632 * angleCubed));
 }
 
 double dbl_copysign(double x, double y) {
