@@ -293,52 +293,53 @@ void actor_apply_dot_effects(u8 *actor) {
     func_020da8c0(actor, 9);
 }
 
+/* Advance falling stack levels, landing effects, and actor recovery timers. */
 void func_0205b01c(void) {
-u8 *p;
+u8 *actor;
 s32 zero=0;
 if(((u8 *)data_02160244)[0x10d]==1)return;
-p=*(u8 **)(data_02160a6c+0xb8);
-while(p) {
-u8 *q=*(u8 **)(p+0x124);
-if(q[0x12]==0) switch(*(u16 *)q) {
+actor=*(u8 **)(data_02160a6c+0xb8);
+while(actor) {
+u8 *fall=*(u8 **)(actor+BATTLE_ACTOR_FALL);
+if(fall[BATTLE_FALL_PAUSED]==0) switch(*(u16 *)fall) {
 case 3:
-if(*(s16 *)(q+2)*(s16)88==176){*(u32 *)(q+8)|=4;*(u16 *)q=7;}break;
+if(*(s16 *)(fall+BATTLE_FALL_STACK_LEVEL)*(s16)BATTLE_FALL_STACK_STEP==176){*(u32 *)(fall+BATTLE_FALL_FLAGS)|=4;*(u16 *)fall=7;}break;
 case 7:
-*(u16 *)q=2;*(s32 *)(q+12)=0x1400;
-if(*(u32 *)(q+8)&4){--*(s16 *)(q+2);if(*(s16 *)(q+2)<0)*(s16 *)(q+2)=zero;}else *(s16 *)(q+2)=zero;
-func_0206ea84(107,*(u16 *)(p+0x90),1);break;
+*(u16 *)fall=2;*(s32 *)(fall+BATTLE_FALL_SPEED)=0x1400;
+if(*(u32 *)(fall+BATTLE_FALL_FLAGS)&4){--*(s16 *)(fall+BATTLE_FALL_STACK_LEVEL);if(*(s16 *)(fall+BATTLE_FALL_STACK_LEVEL)<0)*(s16 *)(fall+BATTLE_FALL_STACK_LEVEL)=zero;}else *(s16 *)(fall+BATTLE_FALL_STACK_LEVEL)=zero;
+func_0206ea84(107,*(u16 *)(actor+0x90),1);break;
 case 2: {
-s32 target;
-*(s32 *)(q+12)*=2;
-*(s32 *)(p+4)-=*(s32 *)(q+12);
-if(!(*(u32 *)(q+8)&4))target=0x20000;
-else target=(*(s16 *)(q+2)*(s16)88+32)<<12;
-if(*(s32 *)(p+4)<=target){
-func_020676c4(107,*(u16 *)(p+0x90));
-*(s32 *)(p+4)=target;*(s32 *)(q+12)=zero;
-if(*(s16 *)(q+2)==0){
-*(u16 *)q=4;*(u32 *)(p+0x80)|=128;p[0xa6]=zero;
-}else if(*(u32 *)(q+8)&4){*(u32 *)(q+8)&=~4;*(u16 *)q=3;}
-*(s16 *)(q+4)=zero;
-*(s32 *)(p+12)=*(s32 *)p;*(s32 *)(p+16)=*(s32 *)(p+4);*(s32 *)(p+20)=*(s32 *)(p+8);
+s32 targetHeight;
+*(s32 *)(fall+BATTLE_FALL_SPEED)*=2;
+*(s32 *)(actor+4)-=*(s32 *)(fall+BATTLE_FALL_SPEED);
+if(!(*(u32 *)(fall+BATTLE_FALL_FLAGS)&4))targetHeight=0x20000;
+else targetHeight=(*(s16 *)(fall+BATTLE_FALL_STACK_LEVEL)*(s16)BATTLE_FALL_STACK_STEP+32)<<12;
+if(*(s32 *)(actor+4)<=targetHeight){
+func_020676c4(107,*(u16 *)(actor+0x90));
+*(s32 *)(actor+4)=targetHeight;*(s32 *)(fall+BATTLE_FALL_SPEED)=zero;
+if(*(s16 *)(fall+BATTLE_FALL_STACK_LEVEL)==0){
+*(u16 *)fall=4;*(u32 *)(actor+0x80)|=128;actor[0xa6]=zero;
+}else if(*(u32 *)(fall+BATTLE_FALL_FLAGS)&4){*(u32 *)(fall+BATTLE_FALL_FLAGS)&=~4;*(u16 *)fall=3;}
+*(s16 *)(fall+BATTLE_FALL_TIMER)=zero;
+*(s32 *)(actor+12)=*(s32 *)actor;*(s32 *)(actor+16)=*(s32 *)(actor+4);*(s32 *)(actor+20)=*(s32 *)(actor+8);
 }break;}
 case 4:
-++*(s16 *)(q+4);
-if(*(s16 *)(q+4)==1 && p && *(u8 **)(p+0x118))func_0210d27c(128);
-if(*(s16 *)(q+4)>10){
-*(s16 *)(q+4)=zero;*(u16 *)q=zero;
-*(s32 *)(p+36)=*(s32 *)p;*(s32 *)(p+40)=*(s32 *)(p+4);*(s32 *)(p+44)=*(s32 *)(p+8);
-*(s32 *)(p+24)=*(s32 *)p;*(s32 *)(p+28)=*(s32 *)(p+4);*(s32 *)(p+32)=*(s32 *)(p+8);
-func_020de0a8(p);
+++*(s16 *)(fall+BATTLE_FALL_TIMER);
+if(*(s16 *)(fall+BATTLE_FALL_TIMER)==1 && actor && *(u8 **)(actor+0x118))func_0210d27c(128);
+if(*(s16 *)(fall+BATTLE_FALL_TIMER)>10){
+*(s16 *)(fall+BATTLE_FALL_TIMER)=zero;*(u16 *)fall=zero;
+*(s32 *)(actor+36)=*(s32 *)actor;*(s32 *)(actor+40)=*(s32 *)(actor+4);*(s32 *)(actor+44)=*(s32 *)(actor+8);
+*(s32 *)(actor+24)=*(s32 *)actor;*(s32 *)(actor+28)=*(s32 *)(actor+4);*(s32 *)(actor+32)=*(s32 *)(actor+8);
+func_020de0a8(actor);
 }break;
 case 5:
-*(u16 *)q=6;*(u32 *)(q+8)&=~64;*(s16 *)(q+2)=zero;*(u32 *)(p+0x80)|=128;p[0xa6]=zero;
+*(u16 *)fall=6;*(u32 *)(fall+BATTLE_FALL_FLAGS)&=~64;*(s16 *)(fall+BATTLE_FALL_STACK_LEVEL)=zero;*(u32 *)(actor+0x80)|=128;actor[0xa6]=zero;
 case 6:
-++*(s16 *)(q+4);if(*(s16 *)(q+4)==1)func_0210d27c(128);
-if(*(s16 *)(q+4)>10){*(s16 *)(q+4)=zero;*(u16 *)q=zero;}
+++*(s16 *)(fall+BATTLE_FALL_TIMER);if(*(s16 *)(fall+BATTLE_FALL_TIMER)==1)func_0210d27c(128);
+if(*(s16 *)(fall+BATTLE_FALL_TIMER)>10){*(s16 *)(fall+BATTLE_FALL_TIMER)=zero;*(u16 *)fall=zero;}
 break;
 }
-p=*(u8 **)(p+0x174);
+actor=*(u8 **)(actor+BATTLE_ACTOR_NEXT_FALL);
 }
 }
 
