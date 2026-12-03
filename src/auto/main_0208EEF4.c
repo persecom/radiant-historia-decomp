@@ -31,7 +31,7 @@ extern s32 func_02085110(u8);
 #pragma push
 #pragma opt_lifetimes on
 #pragma opt_scheduling off
-void func_0208eef4(s16 x, s16 y, s16 z)
+void draw_item_list(s16 x, s16 y, s16 z)
 {
   Unk_0208f7a0_10 top = data_021410bc;
   Unk_0208f7a0_10 icon = data_021410a8;

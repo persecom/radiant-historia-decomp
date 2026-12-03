@@ -35,7 +35,7 @@ void func_02083580(void) {
     extern void func_02091814(s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16);
     extern void func_02091b38(s32, s16, s16, s16, s16, s16);
     extern void func_02091c54(u16, u16, u16);
-    extern void func_0208eef4(s16, s16, s16);
+    extern void draw_item_list(s16, s16, s16);
     u8 *g = data_0216010c;
     Pair5 local;
     s32 layer = 0x8e;
@@ -338,7 +338,7 @@ void func_02083580(void) {
         case 6:
             func_02092814(6, zero, zero, 0xb, 0xb4, 0xa0, backLayer);
             func_02092814(0x1e, 1, 4, 0x21, 0xae, 0x88, layer);
-            func_0208eef4(zero, 0xb, 0xb1);
+            draw_item_list(zero, 0xb, 0xb1);
             return;
         }
         break;
