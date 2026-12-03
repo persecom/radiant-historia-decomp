@@ -12,6 +12,7 @@ extern s32 func_02092994(void *, s32);
 extern s32 func_02109444(void *);
 extern void func_021093b0(void *);
 
+/* Spawn field objects for the current scene from the chapter-grouped spawn tables, gated by story flags. */
 s32 spawn_scene_objects(void)
 {
     typedef struct {
