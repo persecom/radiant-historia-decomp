@@ -280,65 +280,66 @@ void func_0209ba4c(u16 rightX, u16 y, u16 depth, s32 value, s32 numberStyle, u8 
 }
 
 extern const Unk20 data_021420b0;
-void func_0209bca0(u16 arg0, u16 arg1, u16 arg2, s32 arg3, u8 arg4, u8 arg5) {
-    Unk20 s = data_021420b0;
-    *(volatile u32 *)0x040004a4 = (arg5 << 16) | 0x80;
+/* Draw a right-aligned decimal value with either normal digits or compact digits and a suffix. */
+void func_0209bca0(u16 rightX, u16 y, u16 depth, s32 value, u8 style, u8 alpha) {
+    Unk20 quad = data_021420b0;
+    *(volatile u32 *)QUAD_GX_POLYGON_ATTR = (alpha << 16) | 0x80;
     func_020a3bbc(0x14);
-    s.unk[7] = arg2;
-    if (arg4 == 0) {
-        s32 div;
-        s32 i;
-        s.unk[1] = 0;
-        s.unk[2] = 1;
-        s.unk[3] = 8;
-        s.unk[4] = 9;
-        s.unk[8] = 8;
-        s.unk[9] = 9;
-        i = 0;
-        div = 1;
+    quad.unk[QUAD_DESC_POSITION_Z] = depth;
+    if (style == 0) {
+        s32 placeValue;
+        s32 digitIndex;
+        quad.unk[QUAD_DESC_TEXTURE_X] = 0;
+        quad.unk[QUAD_DESC_TEXTURE_Y] = 1;
+        quad.unk[QUAD_DESC_TEXTURE_WIDTH] = 8;
+        quad.unk[QUAD_DESC_TEXTURE_HEIGHT] = 9;
+        quad.unk[QUAD_DESC_DISPLAY_WIDTH] = 8;
+        quad.unk[QUAD_DESC_DISPLAY_HEIGHT] = 9;
+        digitIndex = 0;
+        placeValue = 1;
         do {
-            s.unk[5] = arg0 - (i + 1) * 8;
-            s.unk[6] = arg1;
-            s.unk[1] = ((arg3 / div) % 10) * 8;
-            func_021098ac(&s);
-            div *= 10;
-            i++;
-            if (arg3 < div) {
+            quad.unk[QUAD_DESC_POSITION_X] = rightX - (digitIndex + 1) * 8;
+            quad.unk[QUAD_DESC_POSITION_Y] = y;
+            quad.unk[QUAD_DESC_TEXTURE_X] = ((value / placeValue) % 10) * 8;
+            func_021098ac(&quad);
+            placeValue *= 10;
+            digitIndex++;
+            if (value < placeValue) {
                 return;
             }
-        } while (div < 1000000);
-    } else if (arg4 == 1) {
-        s32 div;
-        s32 i;
+        } while (placeValue < 1000000);
+    } else if (style == 1) {
+        s32 placeValue;
+        s32 digitIndex;
         func_020a3bbc(0x1a);
-        s.unk[1] = 0;
-        s.unk[2] = 0x11;
-        s.unk[3] = 7;
-        s.unk[4] = 9;
-        s.unk[8] = 7;
-        s.unk[9] = 9;
-        i = 0;
-        div = 1;
+        quad.unk[QUAD_DESC_TEXTURE_X] = 0;
+        quad.unk[QUAD_DESC_TEXTURE_Y] = 0x11;
+        quad.unk[QUAD_DESC_TEXTURE_WIDTH] = 7;
+        quad.unk[QUAD_DESC_TEXTURE_HEIGHT] = 9;
+        quad.unk[QUAD_DESC_DISPLAY_WIDTH] = 7;
+        quad.unk[QUAD_DESC_DISPLAY_HEIGHT] = 9;
+        digitIndex = 0;
+        placeValue = 1;
         do {
-            s.unk[5] = arg0 - (i + 1) * 7;
-            s.unk[6] = arg1;
-            s.unk[1] = ((arg3 / div) % 10) * 7;
-            func_021098ac(&s);
-            div *= 10;
-            i++;
-            if (arg3 < div) {
+            quad.unk[QUAD_DESC_POSITION_X] = rightX - (digitIndex + 1) * 7;
+            quad.unk[QUAD_DESC_POSITION_Y] = y;
+            quad.unk[QUAD_DESC_TEXTURE_X] = ((value / placeValue) % 10) * 7;
+            func_021098ac(&quad);
+            placeValue *= 10;
+            digitIndex++;
+            if (value < placeValue) {
                 break;
             }
-        } while (div < 1000000);
-        s.unk[1] = 0x46;
-        s.unk[2] = 0x12;
-        s.unk[3] = 7;
-        s.unk[4] = 7;
-        s.unk[8] = 7;
-        s.unk[9] = 7;
-        s.unk[5] = arg0 - (i * 7 + 6);
-        s.unk[6] = arg1 + 1;
-        func_021098ac(&s);
+        } while (placeValue < 1000000);
+        quad.unk[QUAD_DESC_TEXTURE_X] = 0x46;
+        quad.unk[QUAD_DESC_TEXTURE_Y] = 0x12;
+        quad.unk[QUAD_DESC_TEXTURE_WIDTH] = 7;
+        quad.unk[QUAD_DESC_TEXTURE_HEIGHT] = 7;
+        quad.unk[QUAD_DESC_DISPLAY_WIDTH] = 7;
+        quad.unk[QUAD_DESC_DISPLAY_HEIGHT] = 7;
+        quad.unk[QUAD_DESC_POSITION_X] = rightX - (digitIndex * 7 + 6);
+        quad.unk[QUAD_DESC_POSITION_Y] = y + 1;
+        func_021098ac(&quad);
     }
 }
 
