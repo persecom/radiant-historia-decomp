@@ -23,4 +23,12 @@ typedef struct UnkNode_02084a70 {
     struct UnkNode_02084a70 *next;
 } UnkNode_02084a70;
 
+/* Menu experience thresholds and per-character summary records. */
+enum MenuExperienceLayout {
+    MENU_EXPERIENCE_TABLE = 0x53d4, MENU_EXPERIENCE_NEXT = 0x53d8,
+    MENU_EXPERIENCE_ROW_COUNT = 98, MENU_CHARACTER_COUNT = 7,
+    MENU_CHARACTER_LIST = 0x608, MENU_CHARACTER_LIST_COUNT = 0x614,
+    MENU_CHARACTER_ID = 0x618, MENU_CHARACTER_SUMMARY_BYTE = 0x619,
+    MENU_CHARACTER_NEXT_EXPERIENCE = 0x61c
+};
 #endif
