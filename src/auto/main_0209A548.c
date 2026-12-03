@@ -61,55 +61,76 @@ void func_021093b0(void *);
 Node_0209b108 *func_0210c594(s32, s32);
 void func_021167f0(Node_0209b108 **, Node_0209b108 *);
 
+/* Draw result sprites, character levels, experience totals, and progress toward the next level. */
 void func_0209a548(void) {
-u8 *n; u8 *p; u8 id; u8 *mgr=(u8 *)data_02160120; s32 y;
-Draw20 a=data_02142088;
-Draw14 b=data_02142064;
-n=**(u8 ***)(mgr+0x704);
-while(n) {
- if((*(u16 *)(n+2)&8)&&(*(u16 *)(n+2)&1)) {
- *(volatile u32 *)0x40004a4=(*(s8 *)(n+0x20)<<16)|0x80;
- if(!(*(u16 *)(n+2)&4)) {
- if(*(u16 *)(n+2)&2) func_020a3c54(*(u16 *)(n+4)); else func_020a3bbc(*(u16 *)(n+4));
- a.v[1]=*(s16 *)(n+6); a.v[2]=*(s16 *)(n+8); a.v[3]=*(s16 *)(n+10); a.v[4]=*(s16 *)(n+12);
- a.v[5]=*(s32 *)(n+16); a.v[6]=*(s32 *)(n+20); a.v[7]=*(s32 *)(n+24); a.v[8]=*(s16 *)(n+28); a.v[9]=*(s16 *)(n+30);
- func_021098ac(&a);
- } else {
- b.v[1]=*(s32 *)(n+16); b.v[2]=*(s32 *)(n+20); b.v[3]=*(s32 *)(n+24); b.v[4]=*(s16 *)(n+28); b.v[5]=*(s16 *)(n+30); b.v[6]=*(u16 *)(n+4);
- func_021099f8(&b);
- }
- }
- n=*(u8 **)(n+40);
-}
-p=func_0209ac14(); if(!p) return;
-do {
-id=p[0];
-if(*(u16 *)(mgr+0x60)>=1) {
-y=id*56;
-func_0209ba4c(118,(s16)(y+47),22,*(s16 *)(p+16),0,31);
-if(!(*(u16 *)(p+18)&8)) func_0209ba4c(239,(s16)(y+37),22,(s16)(*(s32 *)(p+8)-*(s32 *)(p+20)),1,31);
-if(*(s32 *)(p+12)) {
-if(p[42]&1) func_0209ba4c((s16)(256-*(s16 *)(p+44)),(s16)(y+37),23,(s16)*(s32 *)(p+12),2,31);
-else if(p[42]&2) func_0209ba4c(239,(s16)(y+37),23,(s16)*(s32 *)(p+12),2,*(s16 *)(p+44)&255);
-}
-}
-if(!(*(u16 *)(p+18)&8)) {
-s16 num,den;
-s16 level;
-if((u16)(*(u16 *)(mgr+0x60)+65535)<=1) {
-level=*(s16 *)(p+16);
-s32 *table=(s32 *)(mgr+(p[0]*99+level)*4);
-num=*(s32 *)(p+20)+(*(s32 *)(p+4)-table[24]);den=table[25]-table[24];
-} else {
-level=*(s16 *)(p+16);
-s32 *table=(s32 *)(mgr+(p[0]*99+level)*4);
-num=*(s32 *)(p+4)-table[24];den=table[25]-table[24];
-}
-if(level==99) func_0209b974(157,id*56+58,1,1,&b,0);
-else func_0209b974(157,id*56+58,num,den,&b,*(u16 *)(p+18)&1);
-}
-p=*(u8 **)(p+56);
-} while(p);
+    u8 *drawEntry;
+    u8 *result;
+    u8 characterIndex;
+    u8 *results=(u8 *)data_02160120;
+    s32 rowY;
+    BattleUiTexturedQuad texturedQuad=data_02142088;
+    BattleUiColorQuad colorQuad=data_02142064;
+    drawEntry=**(u8 ***)(results+0x704);
+    while(drawEntry) {
+        if((*(u16 *)(drawEntry+2)&8)&&(*(u16 *)(drawEntry+2)&1)) {
+            *(volatile u32 *)0x40004a4=(*(s8 *)(drawEntry+0x20)<<16)|0x80;
+            if(!(*(u16 *)(drawEntry+2)&4)) {
+                if(*(u16 *)(drawEntry+2)&2) func_020a3c54(*(u16 *)(drawEntry+4));
+                else func_020a3bbc(*(u16 *)(drawEntry+4));
+                texturedQuad.v[1]=*(s16 *)(drawEntry+6);
+                texturedQuad.v[2]=*(s16 *)(drawEntry+8);
+                texturedQuad.v[3]=*(s16 *)(drawEntry+10);
+                texturedQuad.v[4]=*(s16 *)(drawEntry+12);
+                texturedQuad.v[5]=*(s32 *)(drawEntry+16);
+                texturedQuad.v[6]=*(s32 *)(drawEntry+20);
+                texturedQuad.v[7]=*(s32 *)(drawEntry+24);
+                texturedQuad.v[8]=*(s16 *)(drawEntry+28);
+                texturedQuad.v[9]=*(s16 *)(drawEntry+30);
+                func_021098ac(&texturedQuad);
+            } else {
+                colorQuad.v[1]=*(s32 *)(drawEntry+16);
+                colorQuad.v[2]=*(s32 *)(drawEntry+20);
+                colorQuad.v[3]=*(s32 *)(drawEntry+24);
+                colorQuad.v[4]=*(s16 *)(drawEntry+28);
+                colorQuad.v[5]=*(s16 *)(drawEntry+30);
+                colorQuad.v[6]=*(u16 *)(drawEntry+4);
+                func_021099f8(&colorQuad);
+            }
+        }
+        drawEntry=*(u8 **)(drawEntry+40);
+    }
+    result=func_0209ac14();
+    if(!result) return;
+    do {
+        characterIndex=result[0];
+        if(*(u16 *)(results+0x60)>=1) {
+            rowY=characterIndex*BATTLE_RESULTS_ROW_HEIGHT;
+            func_0209ba4c(118,(s16)(rowY+47),22,*(s16 *)(result+16),0,31);
+            if(!(*(u16 *)(result+18)&8)) func_0209ba4c(239,(s16)(rowY+37),22,(s16)(*(s32 *)(result+8)-*(s32 *)(result+20)),1,31);
+            if(*(s32 *)(result+12)) {
+                if(result[42]&1) func_0209ba4c((s16)(256-*(s16 *)(result+44)),(s16)(rowY+37),23,(s16)*(s32 *)(result+12),2,31);
+                else if(result[42]&2) func_0209ba4c(239,(s16)(rowY+37),23,(s16)*(s32 *)(result+12),2,*(s16 *)(result+44)&255);
+            }
+        }
+        if(!(*(u16 *)(result+18)&8)) {
+            s16 earnedExperience,requiredExperience;
+            s16 level;
+            if((u16)(*(u16 *)(results+0x60)+65535)<=1) {
+                level=*(s16 *)(result+16);
+                s32 *levelThresholds=(s32 *)(results+(result[0]*99+level)*4);
+                earnedExperience=*(s32 *)(result+20)+(*(s32 *)(result+4)-levelThresholds[24]);
+                requiredExperience=levelThresholds[25]-levelThresholds[24];
+            } else {
+                level=*(s16 *)(result+16);
+                s32 *levelThresholds=(s32 *)(results+(result[0]*99+level)*4);
+                earnedExperience=*(s32 *)(result+4)-levelThresholds[24];
+                requiredExperience=levelThresholds[25]-levelThresholds[24];
+            }
+            if(level==BATTLE_RESULTS_MAX_LEVEL) func_0209b974(157,characterIndex*BATTLE_RESULTS_ROW_HEIGHT+58,1,1,&colorQuad,0);
+            else func_0209b974(157,characterIndex*BATTLE_RESULTS_ROW_HEIGHT+58,earnedExperience,requiredExperience,&colorQuad,*(u16 *)(result+18)&1);
+        }
+        result=*(u8 **)(result+56);
+    } while(result);
 }
 
 void func_0209a8d0(void) {
