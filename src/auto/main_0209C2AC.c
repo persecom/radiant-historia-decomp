@@ -1,5 +1,6 @@
 /* 16 functions from 0x0209C2AC to 0x0209D0F0 (main), found by ds-decomp. */
 #include "common.h"
+#include "battle_search_ui.h"
 typedef struct { s16 data[300]; } Unk258;
 extern const Unk258 data_021420ec;
 extern int data_0216011c;
@@ -330,45 +331,46 @@ void func_0209cbac(void) {
  }
 }
 
-void func_0209cca0(u8 arg0) {
-    s32 zero;
-    u8 *menu;
-    u8 *t;
-    u8 *sub;
-    s32 mode;
-    s32 r;
+/* Open the battle turn-order search UI and initialize its panels and selection. */
+void func_0209cca0(u8 searchMode) {
+    s32 unusedZero;
+    u8 *panel;
+    u8 *turnSlot;
+    u8 *turnEntry;
+    s32 activeActorAddress;
+    s32 unusedResult;
 
-    zero = 0;
-    menu = *(u8 **)(data_02160a74 + 0x94);
-    *(u8 *)(data_02160a74 + 0x1cd) = arg0;
+    unusedZero = 0;
+    panel = *(u8 **)(data_02160a74 + BATTLE_SEARCH_UI_PROMPT_PANEL);
+    *(u8 *)(data_02160a74 + BATTLE_SEARCH_UI_MODE) = searchMode;
     *(u16 *)(data_02160110 + 0xde) = 0;
-    t = *(u8 **)(data_02160a74 + 0xa0);
-    *(u32 *)(data_02160110 + 0xe4) = *(u32 *)t;
-    sub = *(u8 **)t;
-    mode = func_020e84c0(0);
-    func_020df3f4(mode, 1);
-    if (*(u8 *)(data_02160a74 + 0x1cd) == 0) {
+    turnSlot = *(u8 **)(data_02160a74 + BATTLE_SEARCH_UI_TURN);
+    *(u32 *)(data_02160110 + 0xe4) = *(u32 *)turnSlot;
+    turnEntry = *(u8 **)turnSlot;
+    activeActorAddress = func_020e84c0(0);
+    func_020df3f4(activeActorAddress, 1);
+    if (*(u8 *)(data_02160a74 + BATTLE_SEARCH_UI_MODE) == 0) {
         *(u8 *)(data_02160110 + 0xdc) |= 8;
-    } else if (*(u8 *)(data_02160a74 + 0x1cd) == 1) {
+    } else if (*(u8 *)(data_02160a74 + BATTLE_SEARCH_UI_MODE) == 1) {
         *(u8 *)(data_02160110 + 0xdc) |= 0x40;
-        *(u32 *)(data_02160110 + 0x100) = *(u32 *)sub;
+        *(u32 *)(data_02160110 + 0x100) = *(u32 *)turnEntry;
     }
     {
-        *(u32 *)(data_02160a74 + 0x58) |= 0x200000;
+        *(u32 *)(data_02160a74 + BATTLE_SEARCH_UI_FLAGS) |= 0x200000;
         *(u16 *)(data_02160110 + 0xec) = 0;
-        *(u8 *)(data_02160a74 + 0x1c3) = 0;
-        func_020a9544(*(void **)*(void ***)(data_02160a74 + 0x80));
-        battle_ui_setup_panel(*(void **)(data_02160a74 + 0x80), 0xb);
+        *(u8 *)(data_02160a74 + BATTLE_SEARCH_UI_DISABLED) = 0;
+        func_020a9544(*(void **)*(void ***)(data_02160a74 + BATTLE_SEARCH_UI_HELP_PANEL));
+        battle_ui_setup_panel(*(void **)(data_02160a74 + BATTLE_SEARCH_UI_HELP_PANEL), BATTLE_PANEL_COMMAND_HELP);
         if (func_020e8410(0, 3, 0)) {
-            if (data_02160a74[0x1cd]==0) {
-                *(u32 *)(data_02160a74+0x58)|=0x4000;
+            if (data_02160a74[BATTLE_SEARCH_UI_MODE]==0) {
+                *(u32 *)(data_02160a74+BATTLE_SEARCH_UI_FLAGS)|=0x4000;
                 func_020e8504(8);
-            } else if (data_02160a74[0x1cd]==1) {
-                *(u32 *)(data_02160a74+0x58)|=0x4000;
+            } else if (data_02160a74[BATTLE_SEARCH_UI_MODE]==1) {
+                *(u32 *)(data_02160a74+BATTLE_SEARCH_UI_FLAGS)|=0x4000;
                 func_020e8504(9);
             }
         } else {
-            *(u32 *)(data_02160a74+0x58) &= ~0x4000;
+            *(u32 *)(data_02160a74+BATTLE_SEARCH_UI_FLAGS) &= ~0x4000;
             func_020e8504(0);
         }
     }
@@ -376,26 +378,26 @@ after_mode:
     if (*(s16 *)(data_02160110 + 0xde) < *(s16 *)(data_02160110 + 0xe2)) {
         *(s16 *)(data_02160110 + 0xde) = *(s16 *)(data_02160110 + 0xe2);
     }
-    *(u32 *)(data_02160a74 + 0x58) &= ~0x100;
-    *(u32 *)(data_02160a74 + 0x58) &= ~1;
+    *(u32 *)(data_02160a74 + BATTLE_SEARCH_UI_FLAGS) &= ~0x100;
+    *(u32 *)(data_02160a74 + BATTLE_SEARCH_UI_FLAGS) &= ~1;
     *(u16 *)(data_02160a74 + 0x1b8) &= 0xffbf;
-    func_020a5ce4(menu);
-    func_020a9544(*(void **)menu);
-    battle_ui_setup_panel(menu, 0xe);
-    func_020a8810(*(void **)(menu + 4), 0x14);
-    if (*(u8 *)(data_02160a74 + 0x1cd) == 0) {
-        ((void (*)(void *, s32, s32, s32, s32))func_020e24bc)(menu, 0x2a, 0x42, 0xd, 0);
-    } else if (*(u8 *)(data_02160a74 + 0x1cd) == 1) {
-        ((void (*)(void *, s32, s32, s32, s32))func_020e24bc)(menu, 0x2a, 0x42, 0xe, 0);
+    func_020a5ce4(panel);
+    func_020a9544(*(void **)panel);
+    battle_ui_setup_panel(panel, BATTLE_PANEL_SEARCH_HELP);
+    func_020a8810(*(void **)(panel + 4), 0x14);
+    if (*(u8 *)(data_02160a74 + BATTLE_SEARCH_UI_MODE) == 0) {
+        ((void (*)(void *, s32, s32, s32, s32))func_020e24bc)(panel, 0x2a, 0x42, 0xd, 0);
+    } else if (*(u8 *)(data_02160a74 + BATTLE_SEARCH_UI_MODE) == 1) {
+        ((void (*)(void *, s32, s32, s32, s32))func_020e24bc)(panel, 0x2a, 0x42, 0xe, 0);
     }
-    menu=*(u8 **)(data_02160a74+0xc0);
-    func_020a8810(*(void **)(*(u8 **)(data_02160a74 + 0x7c) + 4), 0x13);
-    ((void (*)(void *, s32, s32, s32, s32))func_020e24bc)(*(void **)(data_02160a74 + 0x7c), 0, 0, *(u16 *)(menu + 0x20), 0);
-    *(u16 *)(data_02160a74 + 0x140) = 4;
-    *(u16 *)(data_02160a74 + 0x142) = 0x18;
-    *(u32 *)(*(void **)(*(u8 **)(data_02160a74 + 0x7c) + 4) + 0x44) = (*(s16 *)(data_02160a74 + 0x140) + 0x15) << 12;
-    *(u32 *)(*(void **)(*(u8 **)(data_02160a74 + 0x7c) + 4) + 0x48) = (*(s16 *)(data_02160a74 + 0x142) + 1) << 12;
-    *(u32 *)(data_02160a74 + 0x58) |= 0x80000;
+    panel=*(u8 **)(data_02160a74+BATTLE_SEARCH_UI_LABEL_INFO);
+    func_020a8810(*(void **)(*(u8 **)(data_02160a74 + BATTLE_SEARCH_UI_TITLE_PANEL) + 4), 0x13);
+    ((void (*)(void *, s32, s32, s32, s32))func_020e24bc)(*(void **)(data_02160a74 + BATTLE_SEARCH_UI_TITLE_PANEL), 0, 0, *(u16 *)(panel + 0x20), 0);
+    *(u16 *)(data_02160a74 + BATTLE_SEARCH_UI_LABEL_X) = 4;
+    *(u16 *)(data_02160a74 + BATTLE_SEARCH_UI_LABEL_Y) = 0x18;
+    *(u32 *)(*(void **)(*(u8 **)(data_02160a74 + BATTLE_SEARCH_UI_TITLE_PANEL) + 4) + 0x44) = (*(s16 *)(data_02160a74 + BATTLE_SEARCH_UI_LABEL_X) + 0x15) << 12;
+    *(u32 *)(*(void **)(*(u8 **)(data_02160a74 + BATTLE_SEARCH_UI_TITLE_PANEL) + 4) + 0x48) = (*(s16 *)(data_02160a74 + BATTLE_SEARCH_UI_LABEL_Y) + 1) << 12;
+    *(u32 *)(data_02160a74 + BATTLE_SEARCH_UI_FLAGS) |= 0x80000;
     func_0209cbac();
     func_020e86c0(0x12);
 }
