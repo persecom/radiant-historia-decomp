@@ -15,6 +15,25 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* 0x28-byte scene actor spawn record; -1 terminates the table and disables flag tests. */
+typedef struct {
+    s32 id;
+    s16 scene;
+    s16 angle;
+    s32 x;
+    s32 z;
+    s32 required;
+    s32 excluded;
+    s32 param;
+    s32 alternate;
+    s8 mode;
+    s8 value;
+    s8 field22;
+    s8 field23;
+    s16 field24;
+    s16 field26;
+} SceneActorSpawnEntry;
+
 /* Equipment bonuses are cached separately before being added to party totals. */
 enum PartyEquipmentLayout {
     PARTY_EQUIPMENT_SLOT_COUNT = 8,
