@@ -7160,7 +7160,7 @@ gStrBtlTutorialMess4 kind:data(any) addr:0x021515c8
 gStrBtlTutorialMess5 kind:data(any) addr:0x021515e4
 gStrItemEx kind:data(any) addr:0x02151600
 gStrBtlComadHelp kind:data(any) addr:0x02151608
-data_02151620 kind:data(any) addr:0x02151620
+gStrBtlTutorialMessB kind:data(any) addr:0x02151620
 data_0215163c kind:data(any) addr:0x0215163c
 data_02151658 kind:data(any) addr:0x02151658
 data_02151674 kind:data(any) addr:0x02151674
