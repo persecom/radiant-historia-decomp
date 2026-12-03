@@ -5612,7 +5612,7 @@ gBtlMotionUserPathFmt kind:data(any) addr:0x0214600c
 gBtlMotionEnemyPathFmt kind:data(any) addr:0x0214602c
 gBtlMotionTokEnd kind:data(any) addr:0x02146050
 gBtlMotionTokEmv kind:data(any) addr:0x02146054
-data_02146058 kind:data(any) addr:0x02146058
+gBtlMotionTokMv kind:data(any) addr:0x02146058
 data_0214605c kind:data(any) addr:0x0214605c
 data_02146060 kind:data(any) addr:0x02146060
 data_02146064 kind:data(any) addr:0x02146064
