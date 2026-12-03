@@ -44,6 +44,13 @@ enum ActionOverlayLayout {
     ACTION_OVERLAY_DIGIT_COUNT = 4
 };
 
+/* Renderer state stacks retain 2D affine transforms in six 32-bit words. */
+typedef struct RendererAffineState { u32 words[6]; } RendererAffineState;
+enum RendererStateStackConstants {
+    RENDERER_STATE_STACK_CAPACITY = 32,
+    RENDERER_AFFINE_STATE_SIZE = 24
+};
+
 /* Byte-span descriptor used by the stream interface; ptr stores an ARM address. */
 typedef struct StreamByteSpan {
     s32 ptr, len;
