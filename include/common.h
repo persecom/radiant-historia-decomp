@@ -39,6 +39,13 @@ typedef struct FxPulseEffect {
     u8 unk_36[0x12];
     s32 finished;
 } FxPulseEffect;
+/* Inventory CSV records retain unidentified columns at their byte offsets. */
+enum InventoryCsvLayout {
+    INVENTORY_CSV_CATEGORY = 1,
+    INVENTORY_CSV_RESET_HALFWORD = 56, INVENTORY_CSV_RESET_BYTE = 58,
+    CSV_BUFFER_WORD = 0, CSV_CURSOR_WORD = 2
+};
+
 /* Battle actor pulse sequence fields in the battle context. */
 enum BattleActorPulseLayout {
     BATTLE_PULSE_FLAGS = 0x112, BATTLE_PULSE_TIMER = 0x114,
