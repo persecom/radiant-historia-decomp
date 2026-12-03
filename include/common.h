@@ -87,4 +87,12 @@ enum BattleScriptCrKind {
 #define BATTLE_CR_SPECIAL_STATUS_INDEX 0x20
 #define BATTLE_ACTOR_FLAG_SPECIAL_STATUS 0x20000
 
+/* Battle actor derived-stat ids for actor_calc_battle_stat. */
+enum BattleStatId {
+    BATTLE_STAT_ATK = 0,
+    BATTLE_STAT_MAG = 1,
+    BATTLE_STAT_DEF = 2,
+    BATTLE_STAT_MDF = 3
+};
+
 #endif
