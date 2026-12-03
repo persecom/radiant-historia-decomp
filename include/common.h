@@ -73,6 +73,9 @@ enum SavePanelLayout {
     SAVE_PANEL_SELECTED_SLOT = 0x708,
     SAVE_PANEL_LARGE_VISIBLE = 0x6e4
 };
+/* Row-major affine matrix: three basis rows followed by the translation row, all Q20.12. */
+typedef struct FxAffineMatrix43 { s32 v[12]; } FxAffineMatrix43;
+enum FxMatrixConstants { FX_MATRIX_FRACTION_BITS = 12, FX_MATRIX_ROUND = 0x800 };
 enum FSCommandDispatchConstants {
     FS_COMMAND_COUNT = 35,
     FS_RESULT_UNSUPPORTED = 4,
