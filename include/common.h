@@ -18,6 +18,14 @@ typedef int BOOL;
 /* Touch calibration stores offsets and raw-coordinate increments per screen pixel. */
 /* Prompt font atlas uses 13-pixel cells arranged in nine columns. */
 /* Particle archive records have a 256-byte header and 64-byte-aligned payloads. */
+/* Spatial grid cells collect object flags and links to overlapping objects. */
+enum ObjectGridLayout {
+    OBJECT_GRID_ROWS = 12, OBJECT_GRID_COLUMNS = 11,
+    OBJECT_GRID_CELLS = 0x1b4, OBJECT_GRID_ROW_STRIDE = 0x160,
+    OBJECT_GRID_CELL_SIZE = 0x20, OBJECT_GRID_CELL_FLAGS = 0x18,
+    OBJECT_GRID_OBJECTS = 0x124, OBJECT_GRID_PENDING_CELLS = 0x13c8,
+    OBJECT_GRID_OBJECT_NEXT = 0xa4
+};
 enum ParticleArchiveConstants {
     PARTICLE_ARCHIVE_HEADER_SIZE = 256, PARTICLE_ARCHIVE_SIZE_OFFSET = 252,
     PARTICLE_TEXTURE_SPEC_SIZE = 20, PARTICLE_TEXTURE_RECORD_SIZE = 28,
