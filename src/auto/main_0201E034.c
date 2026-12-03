@@ -63,34 +63,35 @@ return x;
 
 extern int func_020136ec(double);
 extern double dbl_copysign(double, double);
-double func_0201e2b8(double x, int n) {
-    int k, hx, lx;
-    if (func_020136ec(x) <= 2 || x == 0.0) {
+double func_0201e2b8(double x, int scaleExponent) {
+    /* Scale x by 2^scaleExponent, preserving signed zero and handling subnormal and overflow results. */
+    int biasedExponent, highWord, lowWord;
+    if (func_020136ec(x) <= DBL_CLASS_INFINITY || x == 0.0) {
         return x;
     }
-    hx = ((int *)&x)[1];
-    lx = ((int *)&x)[0];
-    k = (hx & 0x7ff00000) >> 20;
-    if (k == 0) {
-        if ((lx | (hx & 0x7fffffff)) == 0) return x;
+    highWord = ((int *)&x)[1];
+    lowWord = ((int *)&x)[0];
+    biasedExponent = (highWord & DBL_HIGH_EXPONENT_MASK) >> DBL_EXPONENT_SHIFT;
+    if (biasedExponent == 0) {
+        if ((lowWord | (highWord & DBL_HIGH_MAGNITUDE_MASK)) == 0) return x;
         x *= 1.80143985094819840000e+16;
-        hx = ((int *)&x)[1];
-        k = ((hx & 0x7ff00000) >> 20) - 54;
-        if (n < -50000) return 1.0e-300 * x;
+        highWord = ((int *)&x)[1];
+        biasedExponent = ((highWord & DBL_HIGH_EXPONENT_MASK) >> DBL_EXPONENT_SHIFT) - DBL_SUBNORMAL_SCALE;
+        if (scaleExponent < -DBL_SCALE_EXTREME) return 1.0e-300 * x;
     }
-    if (k == 0x7ff) return x + x;
-    k = k + n;
-    if (k > 0x7fe) return 1.0e300 * dbl_copysign(1.0e300, x);
-    if (k > 0) {
-        ((int *)&x)[1] = (hx & 0x800fffff) | (k << 20);
+    if (biasedExponent == DBL_EXPONENT_SPECIAL) return x + x;
+    biasedExponent = biasedExponent + scaleExponent;
+    if (biasedExponent > DBL_EXPONENT_MAX_FINITE) return 1.0e300 * dbl_copysign(1.0e300, x);
+    if (biasedExponent > 0) {
+        ((int *)&x)[1] = (highWord & DBL_HIGH_SIGN_FRACTION_MASK) | (biasedExponent << DBL_EXPONENT_SHIFT);
         return x;
     }
-    if (k <= -54) {
-        if (n > 50000) return 1.0e300 * dbl_copysign(1.0e300, x);
+    if (biasedExponent <= -DBL_SUBNORMAL_SCALE) {
+        if (scaleExponent > DBL_SCALE_EXTREME) return 1.0e300 * dbl_copysign(1.0e300, x);
         else return 1.0e-300 * dbl_copysign(1.0e-300, x);
     }
-    k += 54;
-    ((int *)&x)[1] = (hx & 0x800fffff) | (k << 20);
+    biasedExponent += DBL_SUBNORMAL_SCALE;
+    ((int *)&x)[1] = (highWord & DBL_HIGH_SIGN_FRACTION_MASK) | (biasedExponent << DBL_EXPONENT_SHIFT);
     return x * 5.55111512312578270212e-17;
 }
 
