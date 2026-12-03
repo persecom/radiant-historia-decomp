@@ -649,7 +649,16 @@ enum FieldControllerLayout {
     FIELD_CONTROLLER_TOUCH_MODE = 0x6e4
 };
 enum FieldActorLayout {
-    FIELD_ACTOR_FLAGS = 0xac
+    FIELD_ACTOR_FLAGS = 0xac,
+    FIELD_ACTOR_MOVE_X = 0x30, FIELD_ACTOR_MOVE_Y = 0x34,
+    FIELD_ACTOR_MOVE_Z = 0x38, FIELD_ACTOR_MOVE_SCALE = 0x78
+};
+/* Direction bits retain the camera yaw until the held direction changes. */
+enum FieldMovementInput {
+    FIELD_MOVE_INVALID = 1, FIELD_MOVE_LEFT = 2, FIELD_MOVE_DOWN = 4,
+    FIELD_MOVE_RIGHT = 8, FIELD_MOVE_UP = 16,
+    FIELD_KEY_B = 2, FIELD_KEY_RIGHT = 0x10, FIELD_KEY_LEFT = 0x20,
+    FIELD_KEY_UP = 0x40, FIELD_KEY_DOWN = 0x80
 };
 
 enum FieldActionInput {
