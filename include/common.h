@@ -670,6 +670,13 @@ enum UiTexturedQuadWord {
     UI_QUAD_TEXTURE_WIDTH = 8, UI_QUAD_TEXTURE_HEIGHT = 9
 };
 #define REG_G3_POLYGON_ATTR (*(volatile u32 *)0x040004a4)
+/* Side buttons use paired normal/highlight textures plus an outer arrow. */
+enum UiSideButtonLayout {
+    UI_SIDE_LEFT_FLAGS = 0x22a, UI_SIDE_RIGHT_FLAGS = 0x236,
+    UI_SIDE_TEXTURE_NORMAL = 30, UI_SIDE_TEXTURE_HIGHLIGHT = 31,
+    UI_SIDE_TEXTURE_ARROW = 32
+};
+
 typedef struct UiButtonQuad {
     u16 flags;
     u16 textureX, textureY;
