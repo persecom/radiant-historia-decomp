@@ -539,62 +539,63 @@ void func_02119eb8(u32 arg0) {
 }
 
 #pragma optimization_level 2
+/* Push the renderer's current transform state and carry forward its cached state. */
 void func_02119f1c(void) {
     if (!(*(u32 *)((u8 *)data_0216f234.f8 + 0x7c) & 1)) {
-        u16 old = data_0216f234.fc;
-        s32 next = (s32)data_0216f234.fc + 1;
-        s32 valid = (s32)(next < 32 ? 1 : 0);
+        u16 previousDepth = data_0216f234.fc;
+        s32 nextDepth = (s32)data_0216f234.fc + 1;
+        s32 valid = (s32)(nextDepth < RENDERER_STATE_STACK_CAPACITY ? 1 : 0);
         if (valid) {
             if (data_0216f234.f4) {
-                s32 current = *(volatile u32 *)&data_0216f234.fc;
-                s32 curOff = current * 24;
-                s32 nextOff = next * 24;
-                u32 a = *(volatile u32 *)(data_0216f3d4 + curOff);
-                u32 b = data_0216f244[current];
-                *(volatile u32 *)(data_0216f3d4 + nextOff) = a;
-                a = *(volatile u32 *)(data_0216f3d8 + curOff);
-                data_0216f244[next] = b;
-                *(volatile u32 *)(data_0216f3d8 + nextOff) = a;
+                s32 currentDepth = *(volatile u32 *)&data_0216f234.fc;
+                s32 currentOffset = currentDepth * RENDERER_AFFINE_STATE_SIZE;
+                s32 nextOffset = nextDepth * RENDERER_AFFINE_STATE_SIZE;
+                u32 matrixWord = *(volatile u32 *)(data_0216f3d4 + currentOffset);
+                u32 stateFlags = data_0216f244[currentDepth];
+                *(volatile u32 *)(data_0216f3d4 + nextOffset) = matrixWord;
+                matrixWord = *(volatile u32 *)(data_0216f3d8 + currentOffset);
+                data_0216f244[nextDepth] = stateFlags;
+                *(volatile u32 *)(data_0216f3d8 + nextOffset) = matrixWord;
             } else {
-                s32 current = *(volatile u32 *)&data_0216f234.fc;
-                ((Struct24_02119f1c *)data_0216f3c4)[next] = ((Struct24_02119f1c *)data_0216f3c4)[current];
-                ((Struct24_02119f1c *)data_0216f6c4)[next] = ((Struct24_02119f1c *)data_0216f6c4)[current];
-                *(volatile u32 *)&data_0216f244[next] = *(volatile u32 *)&data_0216f244[current];
+                s32 currentDepth = *(volatile u32 *)&data_0216f234.fc;
+                ((RendererAffineState *)data_0216f3c4)[nextDepth] = ((RendererAffineState *)data_0216f3c4)[currentDepth];
+                ((RendererAffineState *)data_0216f6c4)[nextDepth] = ((RendererAffineState *)data_0216f6c4)[currentDepth];
+                *(volatile u32 *)&data_0216f244[nextDepth] = *(volatile u32 *)&data_0216f244[currentDepth];
             }
-            data_0216f234.fc = next;
+            data_0216f234.fc = nextDepth;
         }
         {
-            u16 now = data_0216f234.fc;
-            u32 newOffset = now * 8, oldOffset = old * 8;
-            Struct0216f2c4 tmp = *(Struct0216f2c4 *)((u8 *)data_0216f2c4 + oldOffset);
-            *(volatile Struct0216f2c4 *)((u8 *)data_0216f2c4 + newOffset) = tmp;
+            u16 destinationDepth = data_0216f234.fc;
+            u32 destinationOffset = destinationDepth * 8, sourceOffset = previousDepth * 8;
+            Struct0216f2c4 cachedState = *(Struct0216f2c4 *)((u8 *)data_0216f2c4 + sourceOffset);
+            *(volatile Struct0216f2c4 *)((u8 *)data_0216f2c4 + destinationOffset) = cachedState;
             {
-                u16 v = *(volatile u16 *)((u8 *)data_0216f2c8 + oldOffset);
-                if (v == 1) *(u16 *)((u8 *)data_0216f2c8 + newOffset) = 2;
-                else *(u16 *)((u8 *)data_0216f2c8 + newOffset) = v;
+                u16 cacheStatus = *(volatile u16 *)((u8 *)data_0216f2c8 + sourceOffset);
+                if (cacheStatus == 1) *(u16 *)((u8 *)data_0216f2c8 + destinationOffset) = 2;
+                else *(u16 *)((u8 *)data_0216f2c8 + destinationOffset) = cacheStatus;
             }
         }
     } else {
-        s32 next = (s32)data_0216f234.fc + 1;
-        s32 valid = (s32)(next < 32 ? 1 : 0);
+        s32 nextDepth = (s32)data_0216f234.fc + 1;
+        s32 valid = (s32)(nextDepth < RENDERER_STATE_STACK_CAPACITY ? 1 : 0);
         if (valid) {
             if (data_0216f234.f4) {
-                s32 current = *(volatile u32 *)&data_0216f234.fc;
-                s32 curOff = current * 24;
-                s32 nextOff = next * 24;
-                u32 a = *(volatile u32 *)(data_0216f3d4 + curOff);
-                u32 b = data_0216f244[current];
-                *(volatile u32 *)(data_0216f3d4 + nextOff) = a;
-                a = *(volatile u32 *)(data_0216f3d8 + curOff);
-                data_0216f244[next] = b;
-                *(volatile u32 *)(data_0216f3d8 + nextOff) = a;
+                s32 currentDepth = *(volatile u32 *)&data_0216f234.fc;
+                s32 currentOffset = currentDepth * RENDERER_AFFINE_STATE_SIZE;
+                s32 nextOffset = nextDepth * RENDERER_AFFINE_STATE_SIZE;
+                u32 matrixWord = *(volatile u32 *)(data_0216f3d4 + currentOffset);
+                u32 stateFlags = data_0216f244[currentDepth];
+                *(volatile u32 *)(data_0216f3d4 + nextOffset) = matrixWord;
+                matrixWord = *(volatile u32 *)(data_0216f3d8 + currentOffset);
+                data_0216f244[nextDepth] = stateFlags;
+                *(volatile u32 *)(data_0216f3d8 + nextOffset) = matrixWord;
             } else {
-                s32 current = *(volatile u32 *)&data_0216f234.fc;
-                ((Struct24_02119f1c *)data_0216f3c4)[next] = ((Struct24_02119f1c *)data_0216f3c4)[current];
-                ((Struct24_02119f1c *)data_0216f6c4)[next] = ((Struct24_02119f1c *)data_0216f6c4)[current];
-                *(volatile u32 *)&data_0216f244[next] = *(volatile u32 *)&data_0216f244[current];
+                s32 currentDepth = *(volatile u32 *)&data_0216f234.fc;
+                ((RendererAffineState *)data_0216f3c4)[nextDepth] = ((RendererAffineState *)data_0216f3c4)[currentDepth];
+                ((RendererAffineState *)data_0216f6c4)[nextDepth] = ((RendererAffineState *)data_0216f6c4)[currentDepth];
+                *(volatile u32 *)&data_0216f244[nextDepth] = *(volatile u32 *)&data_0216f244[currentDepth];
             }
-            data_0216f234.fc = next;
+            data_0216f234.fc = nextDepth;
         }
     }
 }
