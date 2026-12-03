@@ -204,6 +204,18 @@ typedef struct RuntimeDecimal {
     u8 digits[32];
 } RuntimeDecimal;
 
+/* Byte offsets retained for the partially understood field controller. */
+enum FieldControllerLayout {
+    FIELD_CONTROLLER_TRANSITION = 0xc,
+    FIELD_CONTROLLER_PLAYER = 0x68,
+    FIELD_CONTROLLER_OBJECT_ACTION = 0x368,
+    FIELD_CONTROLLER_OBJECT_ACTION_ID = 0x36a,
+    FIELD_CONTROLLER_TOUCH_MODE = 0x6e4
+};
+enum FieldActorLayout {
+    FIELD_ACTOR_FLAGS = 0xac
+};
+
 enum FieldActionInput {
     FIELD_INPUT_A = 1,
     FIELD_INPUT_X = 0x400,
