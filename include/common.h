@@ -66,6 +66,14 @@ enum ScriptNumericOperandLayout {
     SCRIPT_OPERAND_RAW_COORDINATE_MODE = 2,
     SCRIPT_OPERAND_BUFFER_SIZE = 0x40
 };
+/* A grid cell stores actor links, including links for multi-cell footprints. */
+enum BattleCellOccupantLayout {
+    BATTLE_CELL_OCCUPANT_LIST = 0x10,
+    BATTLE_OCCUPANT_PART = 4,
+    BATTLE_OCCUPANT_NEXT = 12,
+    BATTLE_GRID_ALL_CELLS_MASK = 0x1ff,
+    BATTLE_TARGET_FILTER_ANY = -1
+};
 enum BattleSceneViewMode {
     BATTLE_VIEW_DEFAULT = 0,
     BATTLE_VIEW_MODE_1 = 1,
