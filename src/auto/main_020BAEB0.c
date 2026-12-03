@@ -60,21 +60,7 @@ extern void func_0210dba0(void *);
 extern void func_0210dbe8(void *);
 extern void func_0210f138(void);
 
-typedef struct {
-    u8 pad_00[0x44];
-    s32 unk_44;
-    s32 unk_48;
-    s32 unk_4c;
-} UnkObj_020bb034;
 
-typedef struct {
-    UnkObj_020bb034 *unk_00[3];
-    void *unk_0c[3];
-    u8 unk_18[3][0x34];
-    u8 unk_b4[3][0x18];
-    s32 unk_fc[3];
-    u8 unk_108[0xc];
-} UnkCtx_020bb034;
 void func_020baeb0(void) {
     u8 **pp = (u8 **)&data_021601f0;
     if (pp[1] == NULL) {
