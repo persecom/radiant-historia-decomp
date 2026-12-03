@@ -30,6 +30,33 @@ enum ItemRecordLayout {
     ITEM_CATEGORY_ACCESSORY = 5,
     ITEM_CATEGORY_MATERIAL = 6
 };
+typedef struct {
+    s32 x;
+    s32 y;
+    s32 z;
+    u8 pad0c[4];
+    s16 scaleX;
+    s16 scaleY;
+    s32 fxScaleX;
+    s32 fxScaleY;
+    u8 pad1c[0x10];
+    u16 speed;
+    u8 pad2e[2];
+    s32 active;
+} DriftingFxParticle;
+
+typedef struct {
+    s32 x;
+    s32 y;
+    u8 pad08[0x24];
+    u32 frame;
+    u16 timer;
+    u16 timer2;
+    u16 state;
+    u8 pad36[0x12];
+    s32 finished;
+} DriftingFxState;
+
 enum FSCommandDispatchConstants {
     FS_COMMAND_COUNT = 35,
     FS_RESULT_UNSUPPORTED = 4,
