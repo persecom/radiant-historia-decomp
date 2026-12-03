@@ -3,3 +3,4 @@
 #include "common.h"
 typedef struct { u8 suppress,hasWidth,length,conversion; s32 width; u8 set[32]; } ScanSpec_02015;
 #endif
+
