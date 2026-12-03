@@ -246,62 +246,63 @@ void func_0205530c(u8 *p) {
     }
 }
 
-void func_02055564(u8 *p, s32 speed) {
-    u8 *config = *(u8 **)(p + 0xd0);
+/* Move toward the destination with collision checks, stopping on arrival or contact. */
+void func_02055564(u8 *actor, s32 speed) {
+    u8 *behavior = *(u8 **)(actor + ACTOR_BEHAVIOR);
     u16 id;
-    s32 distance;
+    s32 stepDistance;
     s32 zero = 0;
     s32 angle;
-    Vec_0205530c pos, next;
+    ActorMotionVec3 pos, next;
     s32 dx, dz;
-    config[8] = 1;
-    *(u16 *)(p + 0x92) = func_020ddc8c(p, p+0x24);
-    *(s32 *)(p+0x30) = speed * Sin_0205530c(*(u16 *)(p+0x92));
-    *(s32 *)(p+0x38) = speed * Cos_0205530c(*(u16 *)(p+0x92));
-    CopyVec_0205530c((Vec_0205530c *)(p+0xc), (Vec_0205530c *)p);
-    CopyVec_0205530c((Vec_0205530c *)(p+0xd4), (Vec_0205530c *)p);
-    SetVec_0205530c((Vec_0205530c *)(p+0xe0), *(s32 *)p + *(s32 *)(p+0x30), *(s32 *)(p+4), *(s32 *)(p+8) + *(s32 *)(p+0x38));
-    if (*(u16 *)(p + 0x8e) < 700) func_020477dc(p, 1, 1);
-    else func_020477dc(p, zero, 1);
-    if (*(u32 *)(p + 0xac) & 1) {
-        u8 *other;
-        *(u16 *)(*(u8 **)(p + 0xb0) + 4) = zero;
-        func_020495fc(p, zero);
-        func_02050b0c(p, zero);
-        func_02050b0c(p, 0x8000);
-        func_0205103c(p);
-        CopyVec_0205530c((Vec_0205530c *)(p+0xd4), (Vec_0205530c *)(p+0xc));
-        CopyVec_0205530c((Vec_0205530c *)(p+0xe0), (Vec_0205530c *)p);
-        *(s32 *)(p + 0x30) = *(s32 *)p - *(s32 *)(p + 0xc);
-        *(s32 *)(p + 0x38) = *(s32 *)(p + 8) - *(s32 *)(p + 0x14);
-        if (*(s32 *)(p + 0x30) == 0 && *(s32 *)(p + 0x38) == 0) p[0xa4] |= 8;
-        func_020510e8(p);
-        p[0xa4] &= ~1;
-        p[0xa4] &= ~2;
-        p[0xa4] &= ~4;
-        other = *(u8 **)(data_021600ac + 0x68);
-        if (other && *(u16 *)(p + 0x90) == *(u16 *)(*(u8 **)(other + 0xb0) + 4)) {
-            *(u16 *)(*(u8 **)(p + 0xb0) + 4) = zero;
-            *(u16 *)(*(u8 **)(other + 0xb0) + 4) = zero;
+    behavior[ACTOR_BEHAVIOR_MOVING] = 1;
+    *(u16 *)(actor + ACTOR_HEADING) = func_020ddc8c(actor, actor+ACTOR_DESTINATION);
+    *(s32 *)(actor+ACTOR_VELOCITY_X) = speed * Sin_0205530c(*(u16 *)(actor+ACTOR_HEADING));
+    *(s32 *)(actor+ACTOR_VELOCITY_Z) = speed * Cos_0205530c(*(u16 *)(actor+ACTOR_HEADING));
+    CopyVec_0205530c((ActorMotionVec3 *)(actor+ACTOR_PREVIOUS_POSITION), (ActorMotionVec3 *)actor);
+    CopyVec_0205530c((ActorMotionVec3 *)(actor+ACTOR_MOVE_START), (ActorMotionVec3 *)actor);
+    SetVec_0205530c((ActorMotionVec3 *)(actor+ACTOR_MOVE_END), *(s32 *)actor + *(s32 *)(actor+ACTOR_VELOCITY_X), *(s32 *)(actor+4), *(s32 *)(actor+8) + *(s32 *)(actor+ACTOR_VELOCITY_Z));
+    if (*(u16 *)(actor + ACTOR_KIND) < 700) func_020477dc(actor, 1, 1);
+    else func_020477dc(actor, zero, 1);
+    if (*(u32 *)(actor + ACTOR_MOTION_FLAGS) & 1) {
+        u8 *otherActor;
+        *(u16 *)(*(u8 **)(actor + ACTOR_HIT_INFO) + 4) = zero;
+        func_020495fc(actor, zero);
+        func_02050b0c(actor, zero);
+        func_02050b0c(actor, 0x8000);
+        func_0205103c(actor);
+        CopyVec_0205530c((ActorMotionVec3 *)(actor+ACTOR_MOVE_START), (ActorMotionVec3 *)(actor+ACTOR_PREVIOUS_POSITION));
+        CopyVec_0205530c((ActorMotionVec3 *)(actor+ACTOR_MOVE_END), (ActorMotionVec3 *)actor);
+        *(s32 *)(actor + ACTOR_VELOCITY_X) = *(s32 *)actor - *(s32 *)(actor + ACTOR_PREVIOUS_POSITION);
+        *(s32 *)(actor + ACTOR_VELOCITY_Z) = *(s32 *)(actor + 8) - *(s32 *)(actor + 0x14);
+        if (*(s32 *)(actor + ACTOR_VELOCITY_X) == 0 && *(s32 *)(actor + ACTOR_VELOCITY_Z) == 0) actor[ACTOR_CONTACT_FLAGS] |= 8;
+        func_020510e8(actor);
+        actor[ACTOR_CONTACT_FLAGS] &= ~1;
+        actor[ACTOR_CONTACT_FLAGS] &= ~2;
+        actor[ACTOR_CONTACT_FLAGS] &= ~4;
+        otherActor = *(u8 **)(data_021600ac + 0x68);
+        if (otherActor && *(u16 *)(actor + ACTOR_INSTANCE_ID) == *(u16 *)(*(u8 **)(otherActor + ACTOR_HIT_INFO) + 4)) {
+            *(u16 *)(*(u8 **)(actor + ACTOR_HIT_INFO) + 4) = zero;
+            *(u16 *)(*(u8 **)(otherActor + ACTOR_HIT_INFO) + 4) = zero;
         }
-        actor_resolve_collisions(p);
-        actor_resolve_prop_collisions(p);
-        *(s32 *)(p + 0x30) = zero;
-        *(s32 *)(p + 0x38) = zero;
-        if (*(s32 *)(p + 0xec) != *(s32 *)p || *(s32 *)(p + 0xf4) != *(s32 *)(p + 8))
-            CopyVec_0205530c((Vec_0205530c *)(p + 0xec), (Vec_0205530c *)p);
+        actor_resolve_collisions(actor);
+        actor_resolve_prop_collisions(actor);
+        *(s32 *)(actor + ACTOR_VELOCITY_X) = zero;
+        *(s32 *)(actor + ACTOR_VELOCITY_Z) = zero;
+        if (*(s32 *)(actor + ACTOR_LAST_POSITION) != *(s32 *)actor || *(s32 *)(actor + ACTOR_LAST_POSITION_Z) != *(s32 *)(actor + 8))
+            CopyVec_0205530c((ActorMotionVec3 *)(actor + ACTOR_LAST_POSITION), (ActorMotionVec3 *)actor);
     } else {
-        *(s32 *)p += *(s32 *)(p + 0x30);
-        *(s32 *)(p + 8) += *(s32 *)(p + 0x38);
+        *(s32 *)actor += *(s32 *)(actor + ACTOR_VELOCITY_X);
+        *(s32 *)(actor + 8) += *(s32 *)(actor + ACTOR_VELOCITY_Z);
     }
-    distance = speed << 12;
-    if (func_0210c2f4(p, p+0x24) < distance || p[0xa4]) {
-        func_020477dc(p, 2, 1);
-        if (distance > func_0210c2f4(p, p+0x24)) {
-            *(s32 *)p = *(s32 *)(p+0x24);
-            *(s32 *)(p+8) = *(s32 *)(p+0x2c);
+    stepDistance = speed << 12;
+    if (func_0210c2f4(actor, actor+ACTOR_DESTINATION) < stepDistance || actor[ACTOR_CONTACT_FLAGS]) {
+        func_020477dc(actor, 2, 1);
+        if (stepDistance > func_0210c2f4(actor, actor+ACTOR_DESTINATION)) {
+            *(s32 *)actor = *(s32 *)(actor+ACTOR_DESTINATION);
+            *(s32 *)(actor+8) = *(s32 *)(actor+ACTOR_DESTINATION_Z);
         }
-        config[8] = zero;
+        behavior[ACTOR_BEHAVIOR_MOVING] = zero;
     }
 }
 
