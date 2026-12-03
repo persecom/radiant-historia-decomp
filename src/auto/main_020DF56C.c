@@ -83,7 +83,7 @@ void func_020df5dc(s32 arg0) {
 }
 
 extern s32 func_020df9fc(void);
-extern void func_020dfa0c(void);
+extern void battle_ui_draw(void);
 extern void func_020dff7c(void);
 extern void func_0210d9e4(void *);
 extern void func_0210db70(void *);
@@ -98,7 +98,7 @@ void func_020df6d4(void) {
     *(void **)(data_02160a74 + 0x0) = (void *)func_020df9fc;
     *(u32 *)(data_02160a74 + 0x4) = 0x3eb;
     func_0210d9e4(data_02160a74);
-    *(void **)(data_02160a74 + 0x14) = (void *)func_020dfa0c;
+    *(void **)(data_02160a74 + 0x14) = (void *)battle_ui_draw;
     *(u32 *)(data_02160a74 + 0x18) = 0x3e8;
     func_0210db70(data_02160a74 + 0x14);
     *(void **)(data_02160a74 + 0x28) = (void *)func_020dff7c;
@@ -201,7 +201,7 @@ s32 func_020df9fc(void) {
     return func_020e291c();
 }
 
-void func_020dfa0c(void) {
+void battle_ui_draw(void) {
     u8 *g = data_02160a74;
     UnkBuf10_020dfa0c buf = data_02144984;
     s32 one = 1;
