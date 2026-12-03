@@ -1,5 +1,6 @@
 /* 3 functions from 0x0208EEF4 to 0x0208FA4C (main), found by ds-decomp. */
 #include "common.h"
+#include "textured_quad.h"
 
 typedef struct {
     s16 data[10];
@@ -141,36 +142,37 @@ void draw_item_list(s16 x, s16 y, s16 z)
   func_020922f8(8, 0, (s16) (x + 26), (s16) (y + 4), 60, 15, 8, 14, 4, 4, 4, 4, z + 1);
 }
 #pragma pop
-void func_0208f4e4(s16 arg0, s16 arg1, s16 arg2, s32 arg3) {
-    u8 buf[0x64];
-    Unk_0208f7a0_10 s1 = data_0214106c;
-    Unk_0208f7a0_10 s2 = data_02141058;
+/* Draw an inventory entry panel with its name, icon, and one- or two-digit quantity. */
+void func_0208f4e4(s16 x, s16 y, s16 z, s32 itemIndex) {
+    u8 itemRecord[0x64];
+    Unk_0208f7a0_10 itemIcon = data_0214106c;
+    Unk_0208f7a0_10 quantityLabel = data_02141058;
 
-    func_02081f08(buf, (u8)arg3);
-    func_02092814(6, 2, arg0, arg1, 0xc8, 0x20, arg2);
+    func_02081f08(itemRecord, (u8)itemIndex);
+    func_02092814(6, 2, x, y, 0xc8, 0x20, z);
     func_020a8810(*(void **)(data_0216010c + 0x2a0), 0x16);
-    func_020895a0(7, (arg0 + 0x11) << 12, (arg1 + 4) << 12, 0x5a, 0, *(u16 *)(buf + 0), 0, 0, 0);
+    func_020895a0(7, (x + 0x11) << 12, (y + 4) << 12, 0x5a, 0, *(u16 *)(itemRecord + 0), 0, 0, 0);
 
-    s1.data[5] = arg0;
-    s1.data[6] = arg1 + 3;
-    s1.data[7] = arg2 + 1;
-    func_020a30c4(*(u16 *)(buf + 0));
-    func_021098ac(&s1);
+    itemIcon.data[QUAD_X] = x;
+    itemIcon.data[QUAD_Y] = y + 3;
+    itemIcon.data[QUAD_Z] = z + 1;
+    func_020a30c4(*(u16 *)(itemRecord + 0));
+    func_021098ac(&itemIcon);
 
-    if (buf[2] >= 10) {
-        func_0208da7c(0x3d, (u8)(buf[2] / 10), arg0 + 0x5c, arg1 + 0x13, 8, 10, arg2 + 2);
-        func_0208da7c(0x3d, (u8)(buf[2] % 10), arg0 + 0x64, arg1 + 0x13, 8, 10, arg2 + 2);
+    if (itemRecord[2] >= 10) {
+        func_0208da7c(0x3d, (u8)(itemRecord[2] / 10), x + 0x5c, y + 0x13, 8, 10, z + 2);
+        func_0208da7c(0x3d, (u8)(itemRecord[2] % 10), x + 0x64, y + 0x13, 8, 10, z + 2);
     } else {
-        func_0208da7c(0x3d, buf[2], arg0 + 0x60, arg1 + 0x13, 8, 10, arg2 + 2);
+        func_0208da7c(0x3d, itemRecord[2], x + 0x60, y + 0x13, 8, 10, z + 2);
     }
-    func_0208da7c(0x3d, 10, arg0 + 0x52, arg1 + 0x12, 8, 10, arg2 + 2);
+    func_0208da7c(0x3d, 10, x + 0x52, y + 0x12, 8, 10, z + 2);
 
     func_020a3bbc(0x55);
-    s2.data[5] = arg0 + 0x2d;
-    s2.data[6] = arg1 + 0x13;
-    s2.data[7] = arg2 + 1;
-    func_021098ac(&s2);
-    func_020922f8(8, 0, (s16)(arg0 + 0x4f), (s16)(arg1 + 0x13), 0x1e, 0xb, 8, 0xe, 4, 4, 4, 4, arg2 + 1);
+    quantityLabel.data[QUAD_X] = x + 0x2d;
+    quantityLabel.data[QUAD_Y] = y + 0x13;
+    quantityLabel.data[QUAD_Z] = z + 1;
+    func_021098ac(&quantityLabel);
+    func_020922f8(8, 0, (s16)(x + 0x4f), (s16)(y + 0x13), 0x1e, 0xb, 8, 0xe, 4, 4, 4, 4, z + 1);
 }
 
 void func_0208f7a0(s16 arg0, s16 arg1, s16 arg2, s32 arg3) {
