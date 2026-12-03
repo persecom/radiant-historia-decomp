@@ -283,73 +283,74 @@ void func_02001860(const s32 (*src)[4], s32 (*dst)[3]) {
 
 #pragma push
 #pragma scheduling off
-void func_02001894(const Mtx44 *a, const Mtx44 *b, Mtx44 *out)
+/* Multiply two 20.12 fixed-point matrices, preserving aliased right-hand input. */
+void func_02001894(const Mtx44 *left, const Mtx44 *right, Mtx44 *result)
 {
-  Mtx44 tmp;
-  Mtx44 *dst = &tmp;
+  Mtx44 aliasBuffer;
+  Mtx44 *destination = &aliasBuffer;
   s32 x;
   s32 y;
   s32 z;
   s32 w;
-  s32 t;
-  s32 t2;
-  s32 bx;
-  s32 by;
-  s32 bz;
-  if (out != b)
+  s32 previousRowElement;
+  s32 currentRowElement;
+  s32 columnX;
+  s32 columnY;
+  s32 columnZ;
+  if (result != right)
   {
-    dst = out;
+    destination = result;
   }
-  x = a->v[0];
-  y = a->v[1];
-  z = a->v[2];
-  w = a->v[3];
-  dst->v[0] = ((((((s64) x) * b->v[0]) + (((s64) y) * b->v[4])) + (((s64) z) * b->v[8])) + (((s64) w) * b->v[12])) >> 12;
-  dst->v[1] = ((((((s64) x) * b->v[1]) + (((s64) y) * b->v[5])) + (((s64) z) * b->v[9])) + (((s64) w) * b->v[13])) >> 12;
-  dst->v[3] = ((((((s64) x) * b->v[3]) + (((s64) y) * b->v[7])) + (((s64) z) * b->v[11])) + (((s64) w) * b->v[15])) >> 12;
-  bx = b->v[2];
-  by = b->v[6];
-  bz = b->v[10];
-  t = ((((((s64) x) * bx) + (((s64) y) * by)) + (((s64) z) * bz)) + (((s64) w) * b->v[14])) >> 12;
-  x = a->v[4];
-  y = a->v[5];
-  z = a->v[6];
-  w = a->v[7];
-  t2 = ((((((s64) x) * bx) + (((s64) y) * by)) + (((s64) z) * bz)) + (((s64) w) * b->v[14])) >> 12;
-  dst->v[2] = t;
-  dst->v[6] = t2;
-  dst->v[5] = ((((((s64) x) * b->v[1]) + (((s64) y) * b->v[5])) + (((s64) z) * b->v[9])) + (((s64) w) * b->v[13])) >> 12;
-  dst->v[7] = ((((((s64) x) * b->v[3]) + (((s64) y) * b->v[7])) + (((s64) z) * b->v[11])) + (((s64) w) * b->v[15])) >> 12;
-  bx = b->v[0];
-  by = b->v[4];
-  bz = b->v[8];
-  t = ((((((s64) x) * bx) + (((s64) y) * by)) + (((s64) z) * bz)) + (((s64) w) * b->v[12])) >> 12;
-  x = a->v[8];
-  y = a->v[9];
-  z = a->v[10];
-  w = a->v[11];
-  t2 = ((((((s64) x) * bx) + (((s64) y) * by)) + (((s64) z) * bz)) + (((s64) w) * b->v[12])) >> 12;
-  dst->v[4] = t;
-  dst->v[8] = t2;
-  dst->v[9] = ((((((s64) x) * b->v[1]) + (((s64) y) * b->v[5])) + (((s64) z) * b->v[9])) + (((s64) w) * b->v[13])) >> 12;
-  dst->v[11] = ((((((s64) x) * b->v[3]) + (((s64) y) * b->v[7])) + (((s64) z) * b->v[11])) + (((s64) w) * b->v[15])) >> 12;
-  bx = b->v[2];
-  by = b->v[6];
-  bz = b->v[10];
-  t = ((((((s64) x) * bx) + (((s64) (y & 0xFFFFFFFFFFFFFFFFu)) * by)) + (((s64) z) * bz)) + (((s64) w) * b->v[14])) >> 12;
-  x = a->v[12];
-  y = a->v[13];
-  z = a->v[14];
-  w = a->v[15];
-  t2 = ((((((s64) x) * bx) + (((s64) y) * by)) + (((s64) z) * bz)) + (((s64) w) * b->v[14])) >> 12;
-  dst->v[10] = t;
-  dst->v[14] = t2;
-  dst->v[13] = ((((((s64) x) * b->v[1]) + (((s64) y) * b->v[5])) + (((s64) z) * b->v[9])) + (((s64) w) * b->v[13])) >> 12;
-  dst->v[12] = ((((((s64) x) * b->v[0]) + (((s64) y) * b->v[4])) + (((s64) z) * b->v[8])) + (((s64) w) * b->v[12])) >> 12;
-  dst->v[15] = ((((((s64) x) * b->v[3]) + (((s64) y) * b->v[7])) + (((s64) z) * b->v[11])) + (((s64) w) * b->v[15])) >> 12;
-  if (dst == (&tmp))
+  x = left->v[0];
+  y = left->v[1];
+  z = left->v[2];
+  w = left->v[3];
+  destination->v[0] = ((((((s64) x) * right->v[0]) + (((s64) y) * right->v[4])) + (((s64) z) * right->v[8])) + (((s64) w) * right->v[12])) >> 12;
+  destination->v[1] = ((((((s64) x) * right->v[1]) + (((s64) y) * right->v[5])) + (((s64) z) * right->v[9])) + (((s64) w) * right->v[13])) >> 12;
+  destination->v[3] = ((((((s64) x) * right->v[3]) + (((s64) y) * right->v[7])) + (((s64) z) * right->v[11])) + (((s64) w) * right->v[15])) >> 12;
+  columnX = right->v[2];
+  columnY = right->v[6];
+  columnZ = right->v[10];
+  previousRowElement = ((((((s64) x) * columnX) + (((s64) y) * columnY)) + (((s64) z) * columnZ)) + (((s64) w) * right->v[14])) >> 12;
+  x = left->v[4];
+  y = left->v[5];
+  z = left->v[6];
+  w = left->v[7];
+  currentRowElement = ((((((s64) x) * columnX) + (((s64) y) * columnY)) + (((s64) z) * columnZ)) + (((s64) w) * right->v[14])) >> 12;
+  destination->v[2] = previousRowElement;
+  destination->v[6] = currentRowElement;
+  destination->v[5] = ((((((s64) x) * right->v[1]) + (((s64) y) * right->v[5])) + (((s64) z) * right->v[9])) + (((s64) w) * right->v[13])) >> 12;
+  destination->v[7] = ((((((s64) x) * right->v[3]) + (((s64) y) * right->v[7])) + (((s64) z) * right->v[11])) + (((s64) w) * right->v[15])) >> 12;
+  columnX = right->v[0];
+  columnY = right->v[4];
+  columnZ = right->v[8];
+  previousRowElement = ((((((s64) x) * columnX) + (((s64) y) * columnY)) + (((s64) z) * columnZ)) + (((s64) w) * right->v[12])) >> 12;
+  x = left->v[8];
+  y = left->v[9];
+  z = left->v[10];
+  w = left->v[11];
+  currentRowElement = ((((((s64) x) * columnX) + (((s64) y) * columnY)) + (((s64) z) * columnZ)) + (((s64) w) * right->v[12])) >> 12;
+  destination->v[4] = previousRowElement;
+  destination->v[8] = currentRowElement;
+  destination->v[9] = ((((((s64) x) * right->v[1]) + (((s64) y) * right->v[5])) + (((s64) z) * right->v[9])) + (((s64) w) * right->v[13])) >> 12;
+  destination->v[11] = ((((((s64) x) * right->v[3]) + (((s64) y) * right->v[7])) + (((s64) z) * right->v[11])) + (((s64) w) * right->v[15])) >> 12;
+  columnX = right->v[2];
+  columnY = right->v[6];
+  columnZ = right->v[10];
+  previousRowElement = ((((((s64) x) * columnX) + (((s64) (y & 0xFFFFFFFFFFFFFFFFu)) * columnY)) + (((s64) z) * columnZ)) + (((s64) w) * right->v[14])) >> 12;
+  x = left->v[12];
+  y = left->v[13];
+  z = left->v[14];
+  w = left->v[15];
+  currentRowElement = ((((((s64) x) * columnX) + (((s64) y) * columnY)) + (((s64) z) * columnZ)) + (((s64) w) * right->v[14])) >> 12;
+  destination->v[10] = previousRowElement;
+  destination->v[14] = currentRowElement;
+  destination->v[13] = ((((((s64) x) * right->v[1]) + (((s64) y) * right->v[5])) + (((s64) z) * right->v[9])) + (((s64) w) * right->v[13])) >> 12;
+  destination->v[12] = ((((((s64) x) * right->v[0]) + (((s64) y) * right->v[4])) + (((s64) z) * right->v[8])) + (((s64) w) * right->v[12])) >> 12;
+  destination->v[15] = ((((((s64) x) * right->v[3]) + (((s64) y) * right->v[7])) + (((s64) z) * right->v[11])) + (((s64) w) * right->v[15])) >> 12;
+  if (destination == (&aliasBuffer))
   {
-    *out = tmp;
+    *result = aliasBuffer;
   }
 }
 #pragma pop
