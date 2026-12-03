@@ -2,7 +2,7 @@
 #include "common.h"
 extern char gBtlMotionUserPathFmt[];
 extern char gBtlMotionEnemyPathFmt[];
-extern char data_02146050[];
+extern char gBtlMotionTokEnd[];
 extern char data_02146054[];
 extern char data_02146058[];
 extern char data_0214605c[];
@@ -375,7 +375,7 @@ func_021167ac(list,28);
 for(i=0;i<256;i++) {
 if(func_02092ab0(parser,(u16)number)!=-1) {
 word=func_020929f4(parser,zero);
-if(word && func_02092a28(word,data_02146050)) break;
+if(word && func_02092a28(word,gBtlMotionTokEnd)) break;
 entry=func_0210c594(36,data_02155c3c);
 if(word) {if(func_02092a28(word,data_02146054)) *(u16 *)entry=1;
 else if(func_02092a28(word,data_02146058)) *(u16 *)entry=2;
