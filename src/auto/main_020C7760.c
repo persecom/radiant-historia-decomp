@@ -26,7 +26,7 @@ extern void func_020c9a04(void *, s32);
 extern u32 func_020c9c34(void *);
 extern u8 *func_020c9c10(void *, u32);
 extern void func_020c9b24(void *, u32, s32);
-extern void func_020c7930(void *);
+extern void ui_widget_layout_slices(void *);
 extern void func_020c83f4(void *, void *, s32, s32);
 extern void func_020c8310(void **);
 extern void func_020c84ac(void *);
@@ -109,10 +109,10 @@ void func_020c7894(u8 *arg0, u8 arg1) {
             func_020c9b24(*(void **)(arg0 + 0x4c), i, 1);
         }
     }
-    func_020c7930(arg0);
+    ui_widget_layout_slices(arg0);
 }
 
-void func_020c7930(void *arg0) {
+void ui_widget_layout_slices(void *arg0) {
 u8 *p=arg0,*q;
 void *obj=*(void **)(p+0x4c);
 switch(p[0x50]) {

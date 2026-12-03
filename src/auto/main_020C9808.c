@@ -57,7 +57,7 @@ extern u16 data_02162908[];
 extern s32 func_0201f8cc(u32);
 extern s32 func_020201f4(s32, s32);
 extern s32 func_0201ff0c(void);
-extern void func_020c7930(void *);
+extern void ui_widget_layout_slices(void *);
 extern void func_020c9680(u8 *, s16 *, s16 *);
 extern s32 func_020c992c(u8 *);
 extern u16 func_020c9924(u8 *);

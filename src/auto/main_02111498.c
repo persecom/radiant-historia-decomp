@@ -38,7 +38,7 @@ extern s32 func_020c9490(void *);
 extern void func_020c9940(void *);
 extern void func_02111ccc(u8 *);
 extern void *func_020c9c10(void *, u32);
-extern void func_020c7930(void *);
+extern void ui_widget_layout_slices(void *);
 extern void func_020c6d78(void *);
 extern void *func_020c641c(s32);
 extern void func_020c992c(void *);
@@ -127,7 +127,7 @@ void func_021115bc(u8 *arg0, u16 arg1) {
     result |= (*(u16 *)((u8 *)p + 0x30) != arg1);
     *(u16 *)((u8 *)p + 0x30) = arg1;
     if (result) {
-        func_020c7930(p);
+        ui_widget_layout_slices(p);
     }
 }
 
@@ -137,7 +137,7 @@ void func_021115f8(u8 *arg0, u32 arg1, u16 arg2) {
     result |= (*(u16 *)((u8 *)p + 0x30) != arg2);
     *(u16 *)((u8 *)p + 0x30) = arg2;
     if (result) {
-        func_020c7930(p);
+        ui_widget_layout_slices(p);
     }
 }
 
@@ -576,7 +576,7 @@ void func_02112388(u8 *arg0, u16 *arg1) {
         u8 *obj = func_020c9c10(*(void **)(arg0 + 0x8c), tbl[i].f0);
         *(u16 *)(obj + 0x30) = arg1[tbl[i].f2];
         if (tbl[i].f4 == 1) {
-            func_020c7930(obj);
+            ui_widget_layout_slices(obj);
         }
     }
 }

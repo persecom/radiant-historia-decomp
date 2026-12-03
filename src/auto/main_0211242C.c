@@ -27,7 +27,7 @@ extern u32 func_020c9c34(void *);
 extern u8 *func_020c9c10(void *, u16);
 extern void func_02111a3c(void *, u8);
 extern void func_02112dcc(void *, s32, s32);
-extern void func_020c7930(void *);
+extern void ui_widget_layout_slices(void *);
 extern void func_020c94c8(void *, u16, u16);
 extern void func_02110b94(void *);
 extern void func_02112724(u8 *);
@@ -121,7 +121,7 @@ void func_02112628(u8 *arg0, u16 arg1, u16 arg2, u16 arg3) {
     *(u16 *)(obj + 0x3e) = arg2;
     *(u16 *)(obj + 0x40) = arg3;
     if (((s32 (*)(u8 *))(*(void **)(obj + 0x28)))(obj) == 5) {
-        func_020c7930(obj);
+        ui_widget_layout_slices(obj);
     }
     func_020c94c8(*(void **)(arg0 + 0x6c), (u16)(arg2 - 8), (u16)(arg3 - 8));
 }

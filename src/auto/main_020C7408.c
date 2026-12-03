@@ -25,7 +25,7 @@ extern void func_020c9a04(void *, s32);
 extern u32 func_020c9c34(void *);
 extern u8 *func_020c9c10(void *, u32);
 extern void func_020c9b24(void *, u32, s32);
-extern void func_020c7930(void *);
+extern void ui_widget_layout_slices(void *);
 extern void func_020c83f4(void *, void *, s32, s32);
 extern void func_020c8310(void **);
 extern void func_020c84ac(void *);

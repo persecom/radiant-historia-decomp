@@ -72,7 +72,7 @@ if(p[0x98]==i){ *(u16 *)(obj+0x30)=0x11; func_020c8640(v,0x13); }
 else { *(u16 *)(obj+0x30)=0x10; func_020c8640(v,0x14); }
 
 if(func_020c73d8(obj)==0) ((void (*)(u8 *,s32,s32))(*(void **)(obj+0x24)))(obj,0,0);
-if(prev!=*(u16 *)(obj+0x30)) func_020c7930(obj);
+if(prev!=*(u16 *)(obj+0x30)) ui_widget_layout_slices(obj);
 }
 }
 
@@ -160,7 +160,7 @@ void func_020ba3f8(void) {
     u16 val;
     *(u16 *)(obj + 0x30) = flag != 0 ? 0xd : 0xc;
     if (*(volatile u16 *)(obj + 0x30) != prev) {
-        func_020c7930(obj);
+        ui_widget_layout_slices(obj);
     }
     for (i = 0; i < 2; i++) {
         u8 *sub = func_020c9c10(*(void **)(p + 0x4c), i == 0 ? 5 : 6);
@@ -169,7 +169,7 @@ void func_020ba3f8(void) {
             *(u16 *)(sub + 0x30) = 0x12;
         }
         if (*(u16 *)(sub + 0x30) != subPrev) {
-            func_020c7930(sub);
+            ui_widget_layout_slices(sub);
         }
     }
     obj = func_020c9c10(*(void **)(p + 0x4c), 4);
