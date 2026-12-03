@@ -170,6 +170,17 @@ enum BattleCellOccupantLayout {
     BATTLE_GRID_ALL_CELLS_MASK = 0x1ff,
     BATTLE_TARGET_FILTER_ANY = -1
 };
+/* Consecutive action batch and action-list node offsets. */
+enum BattleActionBatchLayout {
+    BATTLE_BATCH_ACTIONS = 0x10, BATTLE_BATCH_SIDE = 0x38,
+    BATTLE_BATCH_COUNT = 0x39, BATTLE_BATCH_CAPACITY = 10,
+    BATTLE_QUEUE_ACTION = 8, BATTLE_QUEUE_FLAGS = 0xe,
+    BATTLE_QUEUE_NEXT = 0x24, BATTLE_QUEUE_STOP_BATCH = 2,
+    BATTLE_ACTION_FLAGS = 0x18, BATTLE_ACTION_BATCH_USES = 0x50,
+    BATTLE_ACTION_IN_BATCH = 1, BATTLE_ACTION_FLAG_4 = 4,
+    BATTLE_ACTION_KIND_3_FLAG = 0x10,
+    BATTLE_UNIT_STAT_BA = 0xba, BATTLE_SCENE_COUNT_C0 = 0xc0
+};
 /* Cell preference order used when a party actor needs a replacement target. */
 typedef struct BattleTargetOrder { u16 ids[9]; } BattleTargetOrder;
 enum BattleTargetLookupLayout {
