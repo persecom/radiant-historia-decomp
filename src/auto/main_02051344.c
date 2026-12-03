@@ -1,5 +1,6 @@
 /* 6 functions from 0x02051344 to 0x02052328 (main), found by ds-decomp. */
 #include "common.h"
+#include "billboard_render.h"
 
 extern u8 *data_02160aec;
 extern s16 gSinCosTable[];
@@ -253,69 +254,70 @@ void actor_resolve_prop_collisions(u8 *actor) {
 }
 
 #pragma optimization_level 4
+/* Draw textured ground shadows beneath field actors at the terrain height. */
 void func_02051ef4(void){
-u8 *node,*obj;u32 size;
-*(volatile u32 *)0x40004a4=0x31f00c0;
-for(node=*(u8 **)(gFieldMgr+0x7c);node;node=*(u8 **)(node+0x30)){
-obj=*(u8 **)(node+0x28);
-if(*(u32 *)(obj+0x80)&2){
-*(volatile u32 *)0x40004a4=((gFieldMgr[0x29]==0?10:31)<<16)|0x80;
-func_020a3bbc(0);
-if(gFieldMgr[0x29]==0) *(volatile u32 *)0x4000480=0;
-else *(volatile u32 *)0x4000480=0x294a;
-
-*(volatile u32 *)0x4000444=0;
-*(volatile u32 *)0x4000500=1;
-size=obj[0x9d];
-*(volatile u32 *)0x4000470=*(u32 *)obj;
-*(volatile u32 *)0x4000470=func_020ef4c8(obj);
-*(volatile u32 *)0x4000470=*(u32 *)(obj+8);
-*(volatile u32 *)0x400046c=size<<12;
-*(volatile u32 *)0x400046c=0x1000;
-*(volatile u32 *)0x400046c=size<<12;
-*(volatile u32 *)0x4000488=0;
-*(volatile u32 *)0x4000490=0x3c0003c0;
-*(volatile u32 *)0x4000488=0xf00000;
-*(volatile u32 *)0x4000490=0x040003c0;
-*(volatile u32 *)0x4000488=0xf000f0;
-*(volatile u32 *)0x4000490=0x04000040;
-*(volatile u32 *)0x4000488=0xf0;
-*(volatile u32 *)0x4000490=0x3c000040;
-*(volatile u32 *)0x4000504=0;
-*(volatile u32 *)0x4000448=1;
-}}
-*(volatile u32 *)0x40004a4=0x31f00c0;
-for(node=*(u8 **)(data_021600ac+0x384);node;node=*(u8 **)(node+0x38)){
-obj=func_02047820((u16)(*(u16 *)(node+4)+0x2ee1));
-if(obj){
-*(volatile u32 *)0x40004a4=((gFieldMgr[0x29]==0?10:31)<<16)|0x80;
-func_020a3bbc(0);
-if(gFieldMgr[0x29]==0) *(volatile u32 *)0x4000480=0;
-else *(volatile u32 *)0x4000480=0x294a;
-
-size=obj[0x9d];
-if(size){
-*(volatile u32 *)0x4000444=0;
-*(volatile u32 *)0x4000500=1;
-*(volatile u32 *)0x4000470=*(u32 *)obj;
-*(volatile u32 *)0x4000470=func_020ef4c8(obj);
-*(volatile u32 *)0x4000470=*(u32 *)(obj+8);
-*(volatile u32 *)0x400046c=size<<12;
-*(volatile u32 *)0x400046c=0x1000;
-*(volatile u32 *)0x400046c=size<<12;
-*(volatile u32 *)0x4000488=0;
-*(volatile u32 *)0x4000490=0x3c0003c0;
-*(volatile u32 *)0x4000488=0xf00000;
-*(volatile u32 *)0x4000490=0x040003c0;
-*(volatile u32 *)0x4000488=0xf000f0;
-*(volatile u32 *)0x4000490=0x04000040;
-*(volatile u32 *)0x4000488=0xf0;
-*(volatile u32 *)0x4000490=0x3c000040;
-*(volatile u32 *)0x4000504=0;
-*(volatile u32 *)0x4000448=1;
-}
-}
-}
+    u8 *shadowEntry,*actor;
+    u32 shadowSize;
+    *(volatile u32 *)GX_POLYGON_ATTR_ADDR=0x31f00c0;
+    for(shadowEntry=*(u8 **)(gFieldMgr+0x7c);shadowEntry;shadowEntry=*(u8 **)(shadowEntry+0x30)){
+        actor=*(u8 **)(shadowEntry+0x28);
+        if(*(u32 *)(actor+0x80)&2){
+            *(volatile u32 *)GX_POLYGON_ATTR_ADDR=((gFieldMgr[0x29]==0?10:31)<<16)|0x80;
+            func_020a3bbc(0);
+            if(gFieldMgr[0x29]==0) *(volatile u32 *)GX_COLOR_ADDR=0;
+            else *(volatile u32 *)GX_COLOR_ADDR=0x294a;
+            *(volatile u32 *)GX_MTX_PUSH_ADDR=0;
+            *(volatile u32 *)GX_BEGIN_ADDR=1;
+            shadowSize=actor[0x9d];
+            *(volatile u32 *)GX_MTX_TRANSLATE_ADDR=*(u32 *)actor;
+            *(volatile u32 *)GX_MTX_TRANSLATE_ADDR=func_020ef4c8(actor);
+            *(volatile u32 *)GX_MTX_TRANSLATE_ADDR=*(u32 *)(actor+8);
+            *(volatile u32 *)GX_MTX_SCALE_ADDR=shadowSize<<12;
+            *(volatile u32 *)GX_MTX_SCALE_ADDR=0x1000;
+            *(volatile u32 *)GX_MTX_SCALE_ADDR=shadowSize<<12;
+            *(volatile u32 *)GX_TEXCOORD_ADDR=0;
+            *(volatile u32 *)GX_VTX_10_ADDR=0x3c0003c0;
+            *(volatile u32 *)GX_TEXCOORD_ADDR=0xf00000;
+            *(volatile u32 *)GX_VTX_10_ADDR=0x040003c0;
+            *(volatile u32 *)GX_TEXCOORD_ADDR=0xf000f0;
+            *(volatile u32 *)GX_VTX_10_ADDR=0x04000040;
+            *(volatile u32 *)GX_TEXCOORD_ADDR=0xf0;
+            *(volatile u32 *)GX_VTX_10_ADDR=0x3c000040;
+            *(volatile u32 *)GX_END_ADDR=0;
+            *(volatile u32 *)GX_MTX_POP_ADDR=1;
+        }
+    }
+    *(volatile u32 *)GX_POLYGON_ATTR_ADDR=0x31f00c0;
+    for(shadowEntry=*(u8 **)(data_021600ac+0x384);shadowEntry;shadowEntry=*(u8 **)(shadowEntry+0x38)){
+        actor=func_02047820((u16)(*(u16 *)(shadowEntry+4)+0x2ee1));
+        if(actor){
+            *(volatile u32 *)GX_POLYGON_ATTR_ADDR=((gFieldMgr[0x29]==0?10:31)<<16)|0x80;
+            func_020a3bbc(0);
+            if(gFieldMgr[0x29]==0) *(volatile u32 *)GX_COLOR_ADDR=0;
+            else *(volatile u32 *)GX_COLOR_ADDR=0x294a;
+            shadowSize=actor[0x9d];
+            if(shadowSize){
+                *(volatile u32 *)GX_MTX_PUSH_ADDR=0;
+                *(volatile u32 *)GX_BEGIN_ADDR=1;
+                *(volatile u32 *)GX_MTX_TRANSLATE_ADDR=*(u32 *)actor;
+                *(volatile u32 *)GX_MTX_TRANSLATE_ADDR=func_020ef4c8(actor);
+                *(volatile u32 *)GX_MTX_TRANSLATE_ADDR=*(u32 *)(actor+8);
+                *(volatile u32 *)GX_MTX_SCALE_ADDR=shadowSize<<12;
+                *(volatile u32 *)GX_MTX_SCALE_ADDR=0x1000;
+                *(volatile u32 *)GX_MTX_SCALE_ADDR=shadowSize<<12;
+                *(volatile u32 *)GX_TEXCOORD_ADDR=0;
+                *(volatile u32 *)GX_VTX_10_ADDR=0x3c0003c0;
+                *(volatile u32 *)GX_TEXCOORD_ADDR=0xf00000;
+                *(volatile u32 *)GX_VTX_10_ADDR=0x040003c0;
+                *(volatile u32 *)GX_TEXCOORD_ADDR=0xf000f0;
+                *(volatile u32 *)GX_VTX_10_ADDR=0x04000040;
+                *(volatile u32 *)GX_TEXCOORD_ADDR=0xf0;
+                *(volatile u32 *)GX_VTX_10_ADDR=0x3c000040;
+                *(volatile u32 *)GX_END_ADDR=0;
+                *(volatile u32 *)GX_MTX_POP_ADDR=1;
+            }
+        }
+    }
 }
 
 void func_02052240(u8 *arg0) {
