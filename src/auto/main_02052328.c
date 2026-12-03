@@ -281,47 +281,48 @@ extern void func_0210d27c(s32);
 extern void func_0205440c(void *, s32);
 extern void func_02047490(void *);
 void func_02052b68(void) {
-    u8 *p8;
-    u8 *p9 = *(u8 **)(data_021600ac + 0x68);
+    /* Trigger nearby hazards, damage the party, then remove each after its delay. */
+    u8 *hazardActor;
+    u8 *playerActor = *(u8 **)(data_021600ac + 0x68);
 
-    if (p9 == NULL) {
+    if (playerActor == NULL) {
         return;
     }
-    p8 = *(u8 **)(data_02160204 + 0xe8);
-    while (p8 != NULL) {
-        u16 id = *(u16 *)(p8 + 0x90);
-        if (id > 4000 && id < 5000) {
-            switch (*(u16 *)(p8 + 0x96)) {
+    hazardActor = *(u8 **)(data_02160204 + 0xe8);
+    while (hazardActor != NULL) {
+        u16 actorId = *(u16 *)(hazardActor + FIELD_ACTOR_ID);
+        if (actorId > 4000 && actorId < 5000) {
+            switch (*(u16 *)(hazardActor + 0x96)) {
             case 0:
                 break;
             case 1:
-                if (*(u32 *)(p9 + 0xac) & 0x2000) {
+                if (*(u32 *)(playerActor + 0xac) & 0x2000) {
                     return;
                 }
-                if (func_0210c2f4(p9, p8) < 0x10000) {
-                    u8 *tmp = func_02047820((u16)(*(u16 *)(p8 + 0x90) - 0xfa1));
+                if (func_0210c2f4(playerActor, hazardActor) < 0x10000) {
+                    u8 *linkedActor = func_02047820((u16)(*(u16 *)(hazardActor + FIELD_ACTOR_ID) - 0xfa1));
                     struct {
                         s32 x;
                         s32 y;
                         s32 z;
-                    } pos;
-                    if (tmp != NULL) {
-                        *(u16 *)(*(u8 **)(tmp + 0xd0) + 6) = 0;
+                    } effectPosition;
+                    if (linkedActor != NULL) {
+                        *(u16 *)(*(u8 **)(linkedActor + FIELD_ACTOR_AI) + FIELD_AI_ACTION_LATCH) = 0;
                     }
-                    pos = *(typeof(pos) *)p8;
-                    pos.x -= 0x10000;
-                    func_0206e8f0(8, &pos, 2);
-                    func_0206e8f0(1, &pos, 2);
+                    effectPosition = *(typeof(effectPosition) *)hazardActor;
+                    effectPosition.x -= 0x10000;
+                    func_0206e8f0(8, &effectPosition, 2);
+                    func_0206e8f0(1, &effectPosition, 2);
                     func_02052984(10);
                     func_0207ae48(0, 30);
                     func_0210d27c(0x2b);
                     func_0210d27c(0x27);
-                    *(u32 *)(p9 + 0xac) |= 0x800;
+                    *(u32 *)(playerActor + 0xac) |= 0x800;
                     if (*(u32 *)(data_02160200 + 0x34) & 0x40) {
-                        *(u16 *)(p8 + 0x96) = 2;
+                        *(u16 *)(hazardActor + 0x96) = 2;
                     } else {
-                        func_0205440c(p8, 1);
-                        *(u16 *)(p8 + 0x96) = 2;
+                        func_0205440c(hazardActor, 1);
+                        *(u16 *)(hazardActor + 0x96) = 2;
                     }
                 }
                 break;
@@ -330,21 +331,21 @@ void func_02052b68(void) {
             case 4:
             case 5:
             case 6:
-                *(u32 *)(p9 + 0xac) |= 0x800;
+                *(u32 *)(playerActor + 0xac) |= 0x800;
             case 7:
             case 8:
             case 9:
             case 10:
             case 11:
-                *(u16 *)(p8 + 0x96) += 1;
+                *(u16 *)(hazardActor + 0x96) += 1;
                 break;
             case 12:
-                func_02047490(p8);
-                *(u32 *)(p9 + 0xac) &= ~0x800;
+                func_02047490(hazardActor);
+                *(u32 *)(playerActor + 0xac) &= ~0x800;
                 break;
             }
         }
-        p8 = *(u8 **)(p8 + 0x134);
+        hazardActor = *(u8 **)(hazardActor + 0x134);
     }
 }
 
