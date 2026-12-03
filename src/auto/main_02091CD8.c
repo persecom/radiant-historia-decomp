@@ -41,69 +41,70 @@ extern void func_02012590(const char *, const char *, ...);
 extern s16 func_020851bc(s32, s32, s32, s32, s32);
 extern void func_02092010(s32, s32);
 void func_02091cd8(void) {
-    Unk_02092194 b = data_02140f40;
-    Unk_02092010 *g = (Unk_02092010 *)data_0216010c;
-    s16 ba = g->kind;
-    s16 be = g->slideStartX;
+    /* Draw the notification banner and advance its entry, hold, exit, or queued replacement. */
+    Unk_02092194 quad = data_02140f40;
+    UiNotificationState *notice = (UiNotificationState *)data_0216010c;
+    s16 kind = notice->kind;
+    s16 slideStartX = notice->slideStartX;
 
-    if (!(g->flags & 1)) {
+    if (!(notice->flags & UI_NOTICE_VISIBLE)) {
         return;
     }
 
     func_020a3bbc(0x52);
-    b.data[2] = ba * 0x13;
-    if (ba == 1) {
-        b.data[2] = (ba + 1) * 0x13;
+    quad.data[2] = kind * 0x13;
+    if (kind == 1) {
+        quad.data[2] = (kind + 1) * 0x13;
     }
-    if (ba == 2) {
-        b.data[2] = (ba - 1) * 0x13;
+    if (kind == 2) {
+        quad.data[2] = (kind - 1) * 0x13;
     }
-    b.data[5] = ((Unk_02092010 *)data_0216010c)->x;
-    func_021098ac(&b);
+    quad.data[5] = ((UiNotificationState *)data_0216010c)->x;
+    func_021098ac(&quad);
 
-    g = (Unk_02092010 *)data_0216010c;
-    if (g->flags & 8) {
-        if (g->flags & 0x10) {
-            g->x = (s32)(260.0f - (f32)((gSinCosTable[(((s32)g->timer << 10) >> 4) * 2] * 0xfc) / 0x1000));
-            if (((Unk_02092010 *)data_0216010c)->timer >= 0x10) {
-                ((Unk_02092010 *)data_0216010c)->flags &= ~8;
-                ((Unk_02092010 *)data_0216010c)->timer = 0;
-                ((Unk_02092010 *)data_0216010c)->slideStartX = ((Unk_02092010 *)data_0216010c)->x;
+    notice = (UiNotificationState *)data_0216010c;
+    if (notice->flags & UI_NOTICE_SLIDING) {
+        if (notice->flags & UI_NOTICE_ENTERING) {
+            notice->x = (s32)(260.0f - (f32)((gSinCosTable[(((s32)notice->timer << 10) >> 4) * 2] * 0xfc) / 0x1000));
+            if (((UiNotificationState *)data_0216010c)->timer >= 0x10) {
+                ((UiNotificationState *)data_0216010c)->flags &= ~8;
+                ((UiNotificationState *)data_0216010c)->timer = 0;
+                ((UiNotificationState *)data_0216010c)->slideStartX = ((UiNotificationState *)data_0216010c)->x;
             } else {
-                ((Unk_02092010 *)data_0216010c)->timer = func_020851bc(((Unk_02092010 *)data_0216010c)->timer, 1, 0x10, 0, 1);
+                ((UiNotificationState *)data_0216010c)->timer = func_020851bc(((UiNotificationState *)data_0216010c)->timer, 1, 0x10, 0, 1);
             }
         } else {
-            g->x = be + ((-120 - be) * g->timer) / 8;
-            if (((Unk_02092010 *)data_0216010c)->timer >= 8) {
-                ((Unk_02092010 *)data_0216010c)->flags &= ~8;
-                ((Unk_02092010 *)data_0216010c)->timer = 0;
-                if (((Unk_02092010 *)data_0216010c)->flags & 0x20) {
-                    ((Unk_02092010 *)data_0216010c)->flags &= ~8;
-                    func_02092010(1, (s8)((Unk_02092010 *)data_0216010c)->pendingKind);
-                } else if (!(((Unk_02092010 *)data_0216010c)->flags & 0x40)) {
-                    ((Unk_02092010 *)data_0216010c)->flags &= ~1;
+            notice->x = slideStartX + ((-120 - slideStartX) * notice->timer) / 8;
+            if (((UiNotificationState *)data_0216010c)->timer >= 8) {
+                ((UiNotificationState *)data_0216010c)->flags &= ~8;
+                ((UiNotificationState *)data_0216010c)->timer = 0;
+                if (((UiNotificationState *)data_0216010c)->flags & UI_NOTICE_PENDING) {
+                    ((UiNotificationState *)data_0216010c)->flags &= ~8;
+                    func_02092010(1, (s8)((UiNotificationState *)data_0216010c)->pendingKind);
+                } else if (!(((UiNotificationState *)data_0216010c)->flags & UI_NOTICE_PERSISTENT)) {
+                    ((UiNotificationState *)data_0216010c)->flags &= ~1;
                 }
             } else {
-                ((Unk_02092010 *)data_0216010c)->timer = func_020851bc(((Unk_02092010 *)data_0216010c)->timer, 1, 8, 0, 1);
+                ((UiNotificationState *)data_0216010c)->timer = func_020851bc(((UiNotificationState *)data_0216010c)->timer, 1, 8, 0, 1);
             }
         }
-    } else if (g->flags & 0x20) {
-        g->flags |= 8;
-        ((Unk_02092010 *)data_0216010c)->flags &= ~0x10;
-        ((Unk_02092010 *)data_0216010c)->flags &= ~0x20;
-        ((Unk_02092010 *)data_0216010c)->timer = 0;
-        ((Unk_02092010 *)data_0216010c)->slideStartX = ((Unk_02092010 *)data_0216010c)->x;
+    } else if (notice->flags & UI_NOTICE_PENDING) {
+        notice->flags |= 8;
+        ((UiNotificationState *)data_0216010c)->flags &= ~0x10;
+        ((UiNotificationState *)data_0216010c)->flags &= ~0x20;
+        ((UiNotificationState *)data_0216010c)->timer = 0;
+        ((UiNotificationState *)data_0216010c)->slideStartX = ((UiNotificationState *)data_0216010c)->x;
     } else {
-        ((Unk_02092010 *)data_0216010c)->timer = func_020851bc(g->timer, 1, 0x5a, 0, 1);
-        if (((Unk_02092010 *)data_0216010c)->timer >= 0x5a) {
-            ((Unk_02092010 *)data_0216010c)->flags |= 8;
-            if (!(((Unk_02092010 *)data_0216010c)->flags & 0x10)) {
-                ((Unk_02092010 *)data_0216010c)->flags |= 0x10;
+        ((UiNotificationState *)data_0216010c)->timer = func_020851bc(notice->timer, 1, 0x5a, 0, 1);
+        if (((UiNotificationState *)data_0216010c)->timer >= 0x5a) {
+            ((UiNotificationState *)data_0216010c)->flags |= 8;
+            if (!(((UiNotificationState *)data_0216010c)->flags & UI_NOTICE_ENTERING)) {
+                ((UiNotificationState *)data_0216010c)->flags |= 0x10;
             } else {
-                ((Unk_02092010 *)data_0216010c)->flags &= ~0x10;
-                ((Unk_02092010 *)data_0216010c)->slideStartX = ((Unk_02092010 *)data_0216010c)->x;
+                ((UiNotificationState *)data_0216010c)->flags &= ~0x10;
+                ((UiNotificationState *)data_0216010c)->slideStartX = ((UiNotificationState *)data_0216010c)->x;
             }
-            ((Unk_02092010 *)data_0216010c)->timer = 0;
+            ((UiNotificationState *)data_0216010c)->timer = 0;
         }
     }
 }
