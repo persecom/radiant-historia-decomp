@@ -92,58 +92,130 @@ void func_020c3df4(u8 **arg0, s32 arg1) {
 }
 
 void func_020c4574(void);
-void func_020c3fa0(u8 *p) {
-int zero=0, one=1;
-u8 *q; s32 *v; int hit; int timer;
-switch (*(u32 *)(p+4)) {
-case 0: case 4: case 6: break;
-case 1:
-func_020c3da4(func_020c3d64(2),one,one);
-func_020c3da4(func_020c3d64(zero),one,one);
-func_020c3da4(func_020c3d64(4),one,one);
-func_020c3da4(func_020c3d64(one),one,one);
-func_020c3da4(func_020c3d64(6),one,zero);
-func_020c3da4(func_020c3d64(7),one,zero);
-func_020c3da4(func_020c3d64(10),one,zero);
-func_020c3da4(func_020c3d64(12),one,zero);
-func_020c3da4(func_020c3d64(11),one,zero);
-if (((MenuFlag *)(data_02160204+0x68))->flag) {p[0x24]=one;func_020c3da4(func_020c3d64(11),one,one);
-func_020c3da4(func_020c3d64(13),one,zero);}
-q=func_020f0a5c(*(u16 *)(data_0216013c+0x230));
-if(q) *(u32 *)(q+0x14)|=1;
-q=func_020f0aa4(*(u16 *)(data_0216013c+0x232));
-*(u32 *)(q+0x14)|=0x11;
-v=*(s32 **)(*(u8 **)q+0x100);if(v)*v=0x320000;
-func_020c4574();
-*(s16 *)(p+0x1c)=0;p[0x23]|=1;
-func_0210968c(3,0,30);*(s32 *)(p+4)=2;break;
-case 2:
-q=func_020c3d64(5);*(s8 *)(q+0x18)-=2;if(*(volatile s8 *)(q+0x18)<=1)func_020c3da4(q,one,one);
-q=func_020c3d64(3);*(s8 *)(q+0x18)-=2;if(*(volatile s8 *)(q+0x18)<=1)func_020c3da4(q,1,1);
-++*(s16 *)(p+0x1c);if(*(volatile s16 *)(p+0x1c)>16){*(s16 *)(p+0x1c)=zero;*(s32 *)(p+4)=3;}break;
-case 3:
-if(p[0x23]&1){++*(s16 *)(p+0x1c);if(*(volatile s16 *)(p+0x1c)>4){*(s16 *)(p+0x1c)=zero;*(s32 *)(p+4)=5;}}break;
-case 5:
-hit=zero;
-if(!(p[0x23]&2)){
-if((data_021626a6&0x40)||(data_021626a6&0x80)){p[0x24]++;p[0x24]=(int)p[0x24]%2;func_0210d27c(9);}
-else if(func_02064b84(77,118,94,17)){if(p[0x24]==0)hit=one;else func_0210d27c(9);p[0x24]=0;}
-else if(func_02064b84(77,139,94,17)){if(p[0x24]==1)hit=one;else func_0210d27c(9);p[0x24]=one;}
-if((data_021626a8&8)||(data_021626a8&1)||hit){p[0x23]|=2;func_0210d27c(132);}
-}
-if(p[0x24]==0){func_020c3da4(func_020c3d64(11),one,0);func_020c3da4(func_020c3d64(13),one,one);}
-else if(p[0x24]==1){func_020c3da4(func_020c3d64(11),one,one);func_020c3da4(func_020c3d64(13),one,0);}
-if(p[0x23]&2){
-++*(s16 *)(p+0x1c);
-timer=*(volatile s16 *)(p+0x1c);
-if(timer==1){
-if(p[0x24]==0){func_020c3da4(func_020c3d64(10),1,1);q=func_020c3d64(11);++*(s32 *)q;++*(s32 *)(q+4);}
-else if(p[0x24]==1){func_020c3da4(func_020c3d64(12),1,1);q=func_020c3d64(13);++*(s32 *)q;++*(s32 *)(q+4);}
-}else if(timer>4){*(s32 *)(data_0216013c+0x238)=one;data_0216013c[0x23c]=p[0x24];}
-}
-break;
-}
-q=func_020f0aa4(*(u16 *)(data_0216013c+0x232));v=*(s32 **)(*(u8 **)q+0x100);if(v)*v=0x320000;
+/* Drive yes/no confirm-menu states: open UI, fade, poll D-pad/A, write choice. */
+void func_020c3fa0(u8 *menu) {
+    int zero = 0, one = 1;
+    u8 *elem;
+    s32 *scroll;
+    int confirmed;
+    int timer;
+
+    switch (*(u32 *)(menu + 4)) {
+    case 0:
+    case 4:
+    case 6:
+        break;
+    case 1:
+        func_020c3da4(func_020c3d64(2), one, one);
+        func_020c3da4(func_020c3d64(zero), one, one);
+        func_020c3da4(func_020c3d64(4), one, one);
+        func_020c3da4(func_020c3d64(one), one, one);
+        func_020c3da4(func_020c3d64(6), one, zero);
+        func_020c3da4(func_020c3d64(7), one, zero);
+        func_020c3da4(func_020c3d64(10), one, zero);
+        func_020c3da4(func_020c3d64(12), one, zero);
+        func_020c3da4(func_020c3d64(11), one, zero);
+        if (((MenuFlag *)(data_02160204 + 0x68))->flag) {
+            menu[0x24] = one;
+            func_020c3da4(func_020c3d64(11), one, one);
+            func_020c3da4(func_020c3d64(13), one, zero);
+        }
+        elem = func_020f0a5c(*(u16 *)(data_0216013c + 0x230));
+        if (elem)
+            *(u32 *)(elem + 0x14) |= 1;
+        elem = func_020f0aa4(*(u16 *)(data_0216013c + 0x232));
+        *(u32 *)(elem + 0x14) |= 0x11;
+        scroll = *(s32 **)(*(u8 **)elem + 0x100);
+        if (scroll)
+            *scroll = 0x320000;
+        func_020c4574();
+        *(s16 *)(menu + 0x1c) = 0;
+        menu[0x23] |= 1;
+        func_0210968c(3, 0, 30);
+        *(s32 *)(menu + 4) = 2;
+        break;
+    case 2:
+        elem = func_020c3d64(5);
+        *(s8 *)(elem + 0x18) -= 2;
+        if (*(volatile s8 *)(elem + 0x18) <= 1)
+            func_020c3da4(elem, one, one);
+        elem = func_020c3d64(3);
+        *(s8 *)(elem + 0x18) -= 2;
+        if (*(volatile s8 *)(elem + 0x18) <= 1)
+            func_020c3da4(elem, 1, 1);
+        ++*(s16 *)(menu + 0x1c);
+        if (*(volatile s16 *)(menu + 0x1c) > 16) {
+            *(s16 *)(menu + 0x1c) = zero;
+            *(s32 *)(menu + 4) = 3;
+        }
+        break;
+    case 3:
+        if (menu[0x23] & 1) {
+            ++*(s16 *)(menu + 0x1c);
+            if (*(volatile s16 *)(menu + 0x1c) > 4) {
+                *(s16 *)(menu + 0x1c) = zero;
+                *(s32 *)(menu + 4) = 5;
+            }
+        }
+        break;
+    case 5:
+        confirmed = zero;
+        if (!(menu[0x23] & 2)) {
+            if ((data_021626a6 & 0x40) || (data_021626a6 & 0x80)) {
+                menu[0x24]++;
+                menu[0x24] = (int)menu[0x24] % 2;
+                func_0210d27c(9);
+            } else if (func_02064b84(77, 118, 94, 17)) {
+                if (menu[0x24] == 0)
+                    confirmed = one;
+                else
+                    func_0210d27c(9);
+                menu[0x24] = 0;
+            } else if (func_02064b84(77, 139, 94, 17)) {
+                if (menu[0x24] == 1)
+                    confirmed = one;
+                else
+                    func_0210d27c(9);
+                menu[0x24] = one;
+            }
+            if ((data_021626a8 & 8) || (data_021626a8 & 1) || confirmed) {
+                menu[0x23] |= 2;
+                func_0210d27c(132);
+            }
+        }
+        if (menu[0x24] == 0) {
+            func_020c3da4(func_020c3d64(11), one, 0);
+            func_020c3da4(func_020c3d64(13), one, one);
+        } else if (menu[0x24] == 1) {
+            func_020c3da4(func_020c3d64(11), one, one);
+            func_020c3da4(func_020c3d64(13), one, 0);
+        }
+        if (menu[0x23] & 2) {
+            ++*(s16 *)(menu + 0x1c);
+            timer = *(volatile s16 *)(menu + 0x1c);
+            if (timer == 1) {
+                if (menu[0x24] == 0) {
+                    func_020c3da4(func_020c3d64(10), 1, 1);
+                    elem = func_020c3d64(11);
+                    ++*(s32 *)elem;
+                    ++*(s32 *)(elem + 4);
+                } else if (menu[0x24] == 1) {
+                    func_020c3da4(func_020c3d64(12), 1, 1);
+                    elem = func_020c3d64(13);
+                    ++*(s32 *)elem;
+                    ++*(s32 *)(elem + 4);
+                }
+            } else if (timer > 4) {
+                *(s32 *)(data_0216013c + 0x238) = one;
+                data_0216013c[0x23c] = menu[0x24];
+            }
+        }
+        break;
+    }
+    elem = func_020f0aa4(*(u16 *)(data_0216013c + 0x232));
+    scroll = *(s32 **)(*(u8 **)elem + 0x100);
+    if (scroll)
+        *scroll = 0x320000;
 }
 
 void func_020c4454(void) {
