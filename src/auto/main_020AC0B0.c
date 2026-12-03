@@ -18,61 +18,62 @@ extern s32 func_02022068(u16);
 
 
 #pragma opt_propagation on
-s32 func_020ac0b0(u8 *self) {
-    s32 *state = ((s32 *(*)(void))func_020b442c)();
+/* Handle touch selection and confirmation of the shop's three main options and close button. */
+s32 func_020ac0b0(u8 *shop) {
+    s32 *touchState = ((s32 *(*)(void))func_020b442c)();
     if (func_020abf5c(148, 111, 108, 18, 0)) {
-        if (state[0] != 0) {
+        if (touchState[SHOP_TOUCH_SELECTION] != 0) {
             func_0210d27c(2);
-            *(s32 *)(self + 0x3438) = 0;
-            state[0] = 0;
-        } else if (state[2] == 1) {
+            *(s32 *)(shop + SHOP_MAIN_SELECTED_OPTION) = 0;
+            touchState[SHOP_TOUCH_SELECTION] = 0;
+        } else if (touchState[SHOP_TOUCH_RELEASED] == 1) {
             func_0210d27c(11);
-            *(s32 *)(self + 0x3438) = 0;
-            state[0] = -1;
+            *(s32 *)(shop + SHOP_MAIN_SELECTED_OPTION) = 0;
+            touchState[SHOP_TOUCH_SELECTION] = SHOP_TOUCH_NONE;
             func_020abf3c();
             return 1;
         }
     } else if (func_020abf5c(148, 131, 108, 18, 0)) {
-        if (state[0] != 1) {
+        if (touchState[SHOP_TOUCH_SELECTION] != 1) {
             func_0210d27c(2);
-            *(s32 *)(self + 0x3438) = 1;
-            state[0] = 1;
-        } else if (state[2] == 1) {
+            *(s32 *)(shop + SHOP_MAIN_SELECTED_OPTION) = 1;
+            touchState[SHOP_TOUCH_SELECTION] = 1;
+        } else if (touchState[SHOP_TOUCH_RELEASED] == 1) {
             func_0210d27c(11);
-            *(s32 *)(self + 0x3438) = 1;
-            state[0] = -1;
+            *(s32 *)(shop + SHOP_MAIN_SELECTED_OPTION) = 1;
+            touchState[SHOP_TOUCH_SELECTION] = SHOP_TOUCH_NONE;
             func_020abf3c();
             return 1;
         }
     } else if (func_020abf5c(148, 151, 108, 18, 0)) {
-        if (state[0] != 2) {
+        if (touchState[SHOP_TOUCH_SELECTION] != 2) {
             func_0210d27c(2);
-            *(s32 *)(self + 0x3438) = 2;
-            if (*(s32 *)(self + 0x3438) == 2) {
+            *(s32 *)(shop + SHOP_MAIN_SELECTED_OPTION) = 2;
+            if (*(s32 *)(shop + SHOP_MAIN_SELECTED_OPTION) == 2) {
                 func_020aed5c(0);
             }
-            state[0] = 2;
-        } else if (state[2] == 1) {
+            touchState[SHOP_TOUCH_SELECTION] = 2;
+        } else if (touchState[SHOP_TOUCH_RELEASED] == 1) {
             func_0210d27c(5);
-            *(s32 *)(self + 0x3438) = 2;
-            state[0] = -1;
+            *(s32 *)(shop + SHOP_MAIN_SELECTED_OPTION) = 2;
+            touchState[SHOP_TOUCH_SELECTION] = SHOP_TOUCH_NONE;
             func_020abf3c();
             return 3;
         }
     }
     if (func_020abf5c(234, 3, 18, 18, 1)) {
-        *(s32 *)(self + 0x3438) = 2;
-        state[0] = -1;
+        *(s32 *)(shop + SHOP_MAIN_SELECTED_OPTION) = 2;
+        touchState[SHOP_TOUCH_SELECTION] = SHOP_TOUCH_NONE;
         func_020ade30(2);
         func_020abf3c();
         func_0210d27c(5);
         return 3;
     }
     if (!data_02162908[2]) {
-        state[1] = 0;
-        state[2] = 1;
+        touchState[SHOP_TOUCH_HELD_FRAMES] = 0;
+        touchState[SHOP_TOUCH_RELEASED] = 1;
     } else {
-        state[2] = 0;
+        touchState[SHOP_TOUCH_RELEASED] = 0;
     }
     return 0;
 }
