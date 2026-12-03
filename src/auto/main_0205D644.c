@@ -1,5 +1,6 @@
 /* 5 functions from 0x0205D644 to 0x0205DF48 (main), found by ds-decomp. */
 #include "common.h"
+#include "battle_hit_effect.h"
 extern u8 *data_02160244;
 extern u8 *func_0205bad4(u8 *);
 extern void func_020d3fe8(u8 *,u8 *,u8 *);
@@ -269,54 +270,55 @@ void func_0205d644(u8 *actor, char mode, char force)
   }
 }
 #pragma scheduling reset
-void func_0205db90(u8 *self,u8 *target,u16 mode,u16 kind) {
-u8 effect[24];
-s32 pos[3];
-u8 *obj;
-u8 *p=*(u8 **)(self+0x128);
-u8 *node,*info;
-void *arg;
-u16 count;
-*(s16 *)(p+0x1c)=1;
-node=func_0205bad4(p);
-info=*(u8 **)(p+8);
-arg=*(void **)(p+12);
-func_020d3fe8(self,node,info);
-func_020d3160(1,(u8)*(s16 *)(info+0x16),arg,(u8)*(u16 *)(self+0x90));
-if((u16)func_020d3160(8,0,0,0)>=2)func_02030468(*(void **)(self+0x118),5);
-count=0;
-while(node) {
-obj=*(u8 **)node;
-if(!*(u32 *)(p+0x30))*(u16 *)(node+4)|=16;
-if(*(s16 *)(p+0x90) && count==0) {
-func_0210d27c();*(s16 *)(p+0x90)=0;
-}
-if(obj==target && mode==3 && (kind==0 || kind==8)) {
-effect[12]=2;
-*(u16 *)(effect+14)=0;effect[16]=0;effect[20]=0;
-*(s32 *)(effect)=0;*(s32 *)(effect+4)=0;*(s32 *)(effect+8)=0;
-pos[0]=*(s32 *)target+*(s32 *)(p+0x98);
-pos[1]=*(s32 *)(target+4)+*(s32 *)(p+0x9c);
-pos[2]=*(s32 *)(target+8)+*(s32 *)(p+0xa0);
-func_0206e7a0(1,pos,effect,0);
-}
-if(mode==2) {
-func_020d9e1c(obj);
-func_020daefc(self,obj,info,0,node,0,mode);
-*(u32 *)(obj+0x80)|=128;
-} else if(mode==3) {
-func_020daefc(self,obj,info,0,node,0,mode);
-} else if(mode==4) {
-func_020daefc(self,obj,info,0,node,0,mode);
-if(**(u8 **)(obj+0x118)==1)func_02060110(obj,info,node,1,p);
-*(s16 *)(obj+0x1c6)=0;
-}
-count++;
-node=*(u8 **)(node+24);
-}
-if(!*(u32 *)(p+0x30) && count)func_02030468(*(void **)(self+0x118),1);
-data_02160244[0x14d]=0;
-}
+    void func_0205db90(u8 *attacker,u8 *effectTarget,u16 hitMode,u16 effectKind) {
+    /* Resolve the requested hit phase for every target, updating combo state and hit effects. */
+    u8 effectParams[24];
+    s32 effectPosition[3];
+    u8 *defender;
+    u8 *action=*(u8 **)(attacker+BATTLE_HIT_CONTEXT);
+    u8 *hit,*skill;
+    void *skillArgument;
+    u16 targetCount;
+    *(s16 *)(action+BATTLE_HIT_RESOLVED)=1;
+    hit=func_0205bad4(action);
+    skill=*(u8 **)(action+BATTLE_HIT_SKILL);
+    skillArgument=*(void **)(action+BATTLE_HIT_SKILL_ARGUMENT);
+    func_020d3fe8(attacker,hit,skill);
+    func_020d3160(BATTLE_HIT_COMBO_ADD,(u8)*(s16 *)(skill+0x16),skillArgument,(u8)*(u16 *)(attacker+0x90));
+    if((u16)func_020d3160(BATTLE_HIT_COMBO_COUNT,0,0,0)>=2)func_02030468(*(void **)(attacker+0x118),5);
+    targetCount=0;
+    while(hit) {
+    defender=*(u8 **)hit;
+    if(!*(u32 *)(action+BATTLE_HIT_MANUAL))*(u16 *)(hit+4)|=BATTLE_HIT_FIRST_FLAG;
+    if(*(s16 *)(action+BATTLE_HIT_PENDING_SOUND) && targetCount==0) {
+    func_0210d27c();*(s16 *)(action+BATTLE_HIT_PENDING_SOUND)=0;
+    }
+    if(defender==effectTarget && hitMode==BATTLE_HIT_MODE_ACCUMULATE && (effectKind==0 || effectKind==8)) {
+    effectParams[12]=BATTLE_EFFECT_COPY_POSITION;
+    *(u16 *)(effectParams+14)=0;effectParams[16]=0;effectParams[20]=0;
+    *(s32 *)(effectParams)=0;*(s32 *)(effectParams+4)=0;*(s32 *)(effectParams+8)=0;
+    effectPosition[0]=*(s32 *)effectTarget+*(s32 *)(action+BATTLE_HIT_EFFECT_X);
+    effectPosition[1]=*(s32 *)(effectTarget+4)+*(s32 *)(action+BATTLE_HIT_EFFECT_Y);
+    effectPosition[2]=*(s32 *)(effectTarget+8)+*(s32 *)(action+BATTLE_HIT_EFFECT_Z);
+    func_0206e7a0(1,effectPosition,effectParams,0);
+    }
+    if(hitMode==BATTLE_HIT_MODE_NORMAL) {
+    func_020d9e1c(defender);
+    func_020daefc(attacker,defender,skill,0,hit,0,hitMode);
+    *(u32 *)(defender+0x80)|=128;
+    } else if(hitMode==BATTLE_HIT_MODE_ACCUMULATE) {
+    func_020daefc(attacker,defender,skill,0,hit,0,hitMode);
+    } else if(hitMode==BATTLE_HIT_MODE_APPLY_TOTAL) {
+    func_020daefc(attacker,defender,skill,0,hit,0,hitMode);
+    if(**(u8 **)(defender+0x118)==1)func_02060110(defender,skill,hit,1,action);
+    *(s16 *)(defender+0x1c6)=0;
+    }
+    targetCount++;
+    hit=*(u8 **)(hit+BATTLE_HIT_TARGET_NEXT);
+    }
+    if(!*(u32 *)(action+BATTLE_HIT_MANUAL) && targetCount)func_02030468(*(void **)(attacker+0x118),1);
+    data_02160244[0x14d]=0;
+    }
 
 void func_0205de08(u8 *arg0) {
     u8 *p = *(u8 **)(arg0 + 0x128);
