@@ -179,60 +179,61 @@ if((*(u16 *)(g+0x19c)&8) && (mask&8)) {*(u8 **)(g+0xd8)=func_020a6360(g+0x118,cu
 }
 
 #pragma scheduling off
+/* Combine directional buttons with taps on connected map nodes; confirm a tap on the current node. */
 s32 func_020c5f08(void)
 {
   Touch_020c5f08 touch;
-  u8 *new_var;
-  s32 i;
-  u8 *n;
+  u8 *updatedMap;
+  s32 nodeIndex;
+  u8 *node;
   s32 y;
-  int new_var2;
+  int unusedSix;
   s32 x;
-  u8 *p;
-  s32 result = 0;
-  u16 *current;
+  u8 *map;
+  s32 directionMask = 0;
+  u16 *currentNode;
   if (data_021626a8 & 0x40)
   {
-    result |= 1;
+    directionMask |= 1;
     if (1)
     {
     }
   }
   if (data_021626a8 & 0x80)
   {
-    result |= 2;
+    directionMask |= 2;
   }
   if (data_021626a8 & 0x20)
   {
-    result |= 4;
+    directionMask |= 4;
   }
-  new_var2 = 6;
+  unusedSix = 6;
   if (data_021626a8 & 0x10)
   {
-    result |= 8;
+    directionMask |= 8;
   }
   touch = *((Touch_020c5f08 *) data_02162908);
-  p = data_021600e4;
-  current = func_020a5f14(p + 0x124, *((u16 *) (p + 0xd4)));
+  map = data_021600e4;
+  currentNode = func_020a5f14(map + 0x124, *((u16 *) (map + 0xd4)));
   if (data_021628f8)
   {
     y = touch.y;
     x = touch.x;
-    for (i = 0; i < 37; i++)
+    for (nodeIndex = 0; nodeIndex < 37; nodeIndex++)
     {
-      n = func_020a5f40(p + 0x124, (u16) i);
-      if (n)
+      node = func_020a5f40(map + 0x124, (u16) nodeIndex);
+      if (node)
       {
-        s32 nx = *((s16 *)(n + 6));
-        s32 ny = *((s16 *)(n + 8));
-        nx *= *((s32 *)(p + 0x70));
-        nx = (nx - 22) + *((s32 *)(p + 0x44));
-        ny *= *((s32 *)(p + 0x70));
-        ny = (ny + 4) + *((s32 *)(p + 0x48));
-        s32 left = nx - 14;
-        s32 right = nx + 14;
-        s32 top = ny - 14;
-        s32 bottom = ny + 14;
+        s32 nodeX = *((s16 *)(node + 6));
+        s32 nodeY = *((s16 *)(node + 8));
+        nodeX *= *((s32 *)(map + 0x70));
+        nodeX = (nodeX - 22) + *((s32 *)(map + 0x44));
+        nodeY *= *((s32 *)(map + 0x70));
+        nodeY = (nodeY + 4) + *((s32 *)(map + 0x48));
+        s32 left = nodeX - 14;
+        s32 right = nodeX + 14;
+        s32 top = nodeY - 14;
+        s32 bottom = nodeY + 14;
         s32 hit;
         if ((((x >= left) && (x <= right)) && (y >= top)) && (y <= bottom))
         {
@@ -244,38 +245,38 @@ s32 func_020c5f08(void)
         }
         if (hit == 1)
         {
-          u16 id = *((u16 *) n);
-          u16 old = *((u16 *) (p + 0xd4));
-          if (old == id)
+          u16 nodeId = *((u16 *) node);
+          u16 currentId = *((u16 *) (map + 0xd4));
+          if (currentId == nodeId)
           {
-            s32 one = 1;
-            func_020a6dd8(one, 8);
+            s32 confirmed = 1;
+            func_020a6dd8(confirmed, 8);
             *((u16 *) (data_02160204 + 0x72)) = *((u16 *) (((u8 *) data_021600e4) + 0xd4));
-            data_02160204[0x85] = one;
+            data_02160204[0x85] = confirmed;
             func_02065cb8(2);
-            new_var = (u8 *) data_021600e4;
-            *((s32 *) (new_var + 0x30)) = one;
+            updatedMap = (u8 *) data_021600e4;
+            *((s32 *) (updatedMap + 0x30)) = confirmed;
             func_0210d27c(11);
             return 0;
           }
           else
           {
-            s32 dir = func_020a5f6c(p + 0x124, current, old, id);
-            if ((dir >= 0) && (func_020a5f6c(p + 0x124, n, *((u16 *) n), *((u16 *) (p + 0xd4))) >= 0))
+            s32 direction = func_020a5f6c(map + 0x124, currentNode, currentId, nodeId);
+            if ((direction >= 0) && (func_020a5f6c(map + 0x124, node, *((u16 *) node), *((u16 *) (map + 0xd4))) >= 0))
             {
-              switch (dir)
+              switch (direction)
               {
                 case 0:
-                  return result | 1;
+                  return directionMask | 1;
 
                 case 1:
-                  return result | 8;
+                  return directionMask | 8;
 
                 case 2:
-                  return result | 2;
+                  return directionMask | 2;
 
                 case 3:
-                  return result | 4;
+                  return directionMask | 4;
 
               }
 
@@ -286,7 +287,7 @@ s32 func_020c5f08(void)
     }
 
   }
-  return result;
+  return directionMask;
 }
 #pragma scheduling on
 void func_020c6124(void) {
