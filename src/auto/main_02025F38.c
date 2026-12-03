@@ -32,7 +32,7 @@ extern char gBtlMotionTokLat2[];
 extern char gBtlMotionTokFad[];
 extern char gBtlMotionTokMps[];
 extern char gBtlMotionTokLck[];
-extern char data_021460d8[];
+extern char gBtlMotionTokCss[];
 extern char data_021460dc[];
 extern char data_021460e0[];
 extern char data_021460e4[];
@@ -406,7 +406,7 @@ else if(func_02092a28(word,gBtlMotionTokLat2)) *(u16 *)entry=23;
 else if(func_02092a28(word,gBtlMotionTokFad)) *(u16 *)entry=26;
 else if(func_02092a28(word,gBtlMotionTokMps)) *(u16 *)entry=28;
 else if(func_02092a28(word,gBtlMotionTokLck)) *(u16 *)entry=29;
-else if(func_02092a28(word,data_021460d8)) *(u16 *)entry=32;
+else if(func_02092a28(word,gBtlMotionTokCss)) *(u16 *)entry=32;
 else if(func_02092a28(word,data_021460dc)) *(u16 *)entry=33;
 else if(func_02092a28(word,data_021460e0)) *(u16 *)entry=34;
 else if(func_02092a28(word,data_021460e4)) *(u16 *)entry=35;else *(u16 *)entry=zero;}
