@@ -1,5 +1,6 @@
 /* 19 functions from 0x020A84B8 to 0x020A94B8 (main), found by ds-decomp. */
 #include "common.h"
+#include "font_surface.h"
 extern u8 *data_02160078, *data_02160204;
 extern u8 *data_02162880;
 void func_020a87b0(void *arg0);
@@ -43,109 +44,110 @@ void func_020a8d4c();
 
 #pragma pop
 
-void func_020a8d4c(u8 *p, s32 x, s32 y, s32 ch)
+/* Copy a 2bpp 12-by-12 glyph into tiled 4bpp pixels and mark touched tiles dirty. */
+void func_020a8d4c(u8 *surface, s32 x, s32 y, s32 glyphIndex)
 {
-  u32 *dst;
-  u8 *src;
-  s32 endx;
-  s32 shift;
-  s32 valid;
-  s32 endy;
-  s32 width;
-  s32 col;
-  s32 n;
+  u32 *tilePixels;
+  u8 *glyphPixels;
+  s32 endX;
+  s32 tileRowShift;
+  s32 fitsSurface;
+  s32 endY;
+  s32 lastGlyphColumn;
+  s32 pixelX;
+  s32 pixelIndex;
   if (x < 0)
   {
-    valid = 0;
+    fitsSurface = 0;
   }
   else
-    if ((x + func_020a916c(ch)) > (*((s32 *) (p + 0x18))))
+    if ((x + func_020a916c(glyphIndex)) > (*((s32 *) (surface + FONT_SURFACE_WIDTH))))
   {
-    valid = 0;
+    fitsSurface = 0;
   }
   else
     if (y < 0)
   {
-    valid = 0;
+    fitsSurface = 0;
   }
   else
-    if ((y + 12) > (*((s32 *) (p + 0x1c))))
+    if ((y + FONT_GLYPH_SIZE) > (*((s32 *) (surface + FONT_SURFACE_HEIGHT))))
   {
-    valid = 0;
+    fitsSurface = 0;
   }
   else
   {
-    valid = 1;
+    fitsSurface = 1;
   }
-  if (!valid)
+  if (!fitsSurface)
   {
     return;
   }
-  shift = *((s32 *) (p + 0x30));
-  src = (((u8 *) data_02160148[33]) + (ch << 5)) + (ch << 2);
-  endy = y + 12;
-  dst = *((u32 **) (p + 0x10));
-  endx = x + 12;
-  width = func_020a916c(ch) - 1;
+  tileRowShift = *((s32 *) (surface + FONT_SURFACE_TILE_ROW_SHIFT));
+  glyphPixels = (((u8 *) data_02160148[FONT_GLYPH_BITMAP_SLOT]) + (glyphIndex << 5)) + (glyphIndex << 2);
+  endY = y + FONT_GLYPH_SIZE;
+  tilePixels = *((u32 **) (surface + FONT_SURFACE_PIXELS));
+  endX = x + FONT_GLYPH_SIZE;
+  lastGlyphColumn = func_020a916c(glyphIndex) - 1;
   {
-    u32 *bits = (*((u32 **) (p + 0x38))) + 2;
-    u32 bit = ((y >> 3) << (*((s32 *) (p + 0x30)))) + (x >> 3);
-    bits[bit >> 5] |= 1 << (bit & 31);
+    u32 *dirtyWords = (*((u32 **) (surface + FONT_SURFACE_DIRTY_BITMAP))) + 2;
+    u32 tileIndex = ((y >> 3) << (*((s32 *) (surface + FONT_SURFACE_TILE_ROW_SHIFT)))) + (x >> 3);
+    dirtyWords[tileIndex >> 5] |= 1 << (tileIndex & 31);
   }
   {
-    u32 *bits = (*((u32 **) (p + 0x38))) + 2;
-    u32 bit = (((y + 6) >> 3) << (*((s32 *) (p + 0x30)))) + (x >> 3);
-    bits[bit >> 5] |= 1 << (bit & 31);
+    u32 *dirtyWords = (*((u32 **) (surface + FONT_SURFACE_DIRTY_BITMAP))) + 2;
+    u32 tileIndex = (((y + 6) >> 3) << (*((s32 *) (surface + FONT_SURFACE_TILE_ROW_SHIFT)))) + (x >> 3);
+    dirtyWords[tileIndex >> 5] |= 1 << (tileIndex & 31);
   }
   {
-    u32 *bits = (*((u32 **) (p + 0x38))) + 2;
-    u32 bit = (((y + 11) >> 3) << (*((s32 *) (p + 0x30)))) + (x >> 3);
-    bits[bit >> 5] |= 1 << (bit & 31);
+    u32 *dirtyWords = (*((u32 **) (surface + FONT_SURFACE_DIRTY_BITMAP))) + 2;
+    u32 tileIndex = (((y + 11) >> 3) << (*((s32 *) (surface + FONT_SURFACE_TILE_ROW_SHIFT)))) + (x >> 3);
+    dirtyWords[tileIndex >> 5] |= 1 << (tileIndex & 31);
   }
   {
-    u32 *bits = (*((u32 **) (p + 0x38))) + 2;
-    u32 bit = ((y >> 3) << (*((s32 *) (p + 0x30)))) + ((x + width) >> 3);
-    bits[bit >> 5] |= 1 << (bit & 31);
+    u32 *dirtyWords = (*((u32 **) (surface + FONT_SURFACE_DIRTY_BITMAP))) + 2;
+    u32 tileIndex = ((y >> 3) << (*((s32 *) (surface + FONT_SURFACE_TILE_ROW_SHIFT)))) + ((x + lastGlyphColumn) >> 3);
+    dirtyWords[tileIndex >> 5] |= 1 << (tileIndex & 31);
   }
   {
-    u32 *bits = (*((u32 **) (p + 0x38))) + 2;
-    u32 bit = (((y + 6) >> 3) << (*((s32 *) (p + 0x30)))) + ((x + width) >> 3);
-    bits[bit >> 5] |= 1 << (bit & 31);
+    u32 *dirtyWords = (*((u32 **) (surface + FONT_SURFACE_DIRTY_BITMAP))) + 2;
+    u32 tileIndex = (((y + 6) >> 3) << (*((s32 *) (surface + FONT_SURFACE_TILE_ROW_SHIFT)))) + ((x + lastGlyphColumn) >> 3);
+    dirtyWords[tileIndex >> 5] |= 1 << (tileIndex & 31);
   }
   {
-    u32 *bits = (*((u32 **) (p + 0x38))) + 2;
-    u32 bit = (((y + 11) >> 3) << (*((s32 *) (p + 0x30)))) + ((x + width) >> 3);
-    bits[bit >> 5] |= 1 << (bit & 31);
+    u32 *dirtyWords = (*((u32 **) (surface + FONT_SURFACE_DIRTY_BITMAP))) + 2;
+    u32 tileIndex = (((y + 11) >> 3) << (*((s32 *) (surface + FONT_SURFACE_TILE_ROW_SHIFT)))) + ((x + lastGlyphColumn) >> 3);
+    dirtyWords[tileIndex >> 5] |= 1 << (tileIndex & 31);
   }
-  if (width > 8)
+  if (lastGlyphColumn > 8)
   {
     {
-      u32 *bits = (*((u32 **) (p + 0x38))) + 2;
-      u32 bit = ((y >> 3) << (*((s32 *) (p + 0x30)))) + ((x + (width >> 1)) >> 3);
-      bits[bit >> 5] |= 1 << (bit & 31);
+      u32 *dirtyWords = (*((u32 **) (surface + FONT_SURFACE_DIRTY_BITMAP))) + 2;
+      u32 tileIndex = ((y >> 3) << (*((s32 *) (surface + FONT_SURFACE_TILE_ROW_SHIFT)))) + ((x + (lastGlyphColumn >> 1)) >> 3);
+      dirtyWords[tileIndex >> 5] |= 1 << (tileIndex & 31);
     }
     {
-      u32 *bits = (*((u32 **) (p + 0x38))) + 2;
-      u32 bit = (((y + 6) >> 3) << (*((s32 *) (p + 0x30)))) + ((x + (width >> 1)) >> 3);
-      bits[bit >> 5] |= 1 << (bit & 31);
+      u32 *dirtyWords = (*((u32 **) (surface + FONT_SURFACE_DIRTY_BITMAP))) + 2;
+      u32 tileIndex = (((y + 6) >> 3) << (*((s32 *) (surface + FONT_SURFACE_TILE_ROW_SHIFT)))) + ((x + (lastGlyphColumn >> 1)) >> 3);
+      dirtyWords[tileIndex >> 5] |= 1 << (tileIndex & 31);
     }
     {
-      u32 *bits = (*((u32 **) (p + 0x38))) + 2;
-      u32 bit = (((y + 11) >> 3) << (*((s32 *) (p + 0x30)))) + ((x + (width >> 1)) >> 3);
-      bits[bit >> 5] |= 1 << (bit & 31);
+      u32 *dirtyWords = (*((u32 **) (surface + FONT_SURFACE_DIRTY_BITMAP))) + 2;
+      u32 tileIndex = (((y + 11) >> 3) << (*((s32 *) (surface + FONT_SURFACE_TILE_ROW_SHIFT)))) + ((x + (lastGlyphColumn >> 1)) >> 3);
+      dirtyWords[tileIndex >> 5] |= 1 << (tileIndex & 31);
     }
   }
-  n = 0;
-  for (; y < endy; y++)
+  pixelIndex = 0;
+  for (; y < endY; y++)
   {
-    for (col = x; col < endx; col++)
+    for (pixelX = x; pixelX < endX; pixelX++)
     {
-      u32 pixel = (src[n >> 2] >> ((n & 3) * 2)) & 3;
-      long offset = ((col & (~7)) + (y & 7)) + ((y & (~7)) << shift);
-      u32 sh = (col & 7) * 4;
-      n++;
-      dst[offset] &= ~(15 << sh);
-      dst[offset] |= pixel << sh;
+      u32 pixel = (glyphPixels[pixelIndex >> 2] >> ((pixelIndex & 3) * 2)) & 3;
+      long tileWordOffset = ((pixelX & (~7)) + (y & 7)) + ((y & (~7)) << tileRowShift);
+      u32 nibbleShift = (pixelX & 7) * 4;
+      pixelIndex++;
+      tilePixels[tileWordOffset] &= ~(15 << nibbleShift);
+      tilePixels[tileWordOffset] |= pixel << nibbleShift;
     }
 
   }
