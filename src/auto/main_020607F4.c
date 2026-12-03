@@ -372,44 +372,82 @@ void func_02061214(u8 *p) {
     }
 }
 
-void func_020612d0(u8 *p){
- u8 *c;
- u8 *r=*(u8 **)(p+0x128);
- u8 *a,*b;
- s32 zero=0;
- if(!(r[0x76]&1)){b=*(u8 **)(r+12);a=*(u8 **)(r+8);c=*(u8 **)(b+4);}
- else {u8 *q=*(u8 **)(r+0x78);a=*(u8 **)(q+4);b=*(u8 **)(q+12);c=*(u8 **)(q+8);}
- switch(a[0]){
- case 1:break;
- case 2:case 7:
- func_02030b7c(p,zero,511);
- if(a[6]==7){
- if(func_02065c44(a)==1){
- func_0202cbf8(*(u16 *)(a+0x38),b);
- *(s32 *)r=func_0202e260(1);
- {s32 v=func_0202cc74(*(u16 *)(a+0x38));if(v)*(u16 *)(data_02160a74+0x1e0)=v;}
- }else{*(s32 *)r=zero;func_0202c950(*(u16 *)(a+0x38),b,zero);}
- if(a[0x3a])r[0x75]=3;
- }else{
- switch(a[7]){
- case 1:case 2:case 3:case 4:
- if(c){func_02032b98(b,c,zero);r[0x75]=zero;}break;
- case 5:case 6:case 9:case 11:{
- s32 valid=1;
- if(!c)valid=zero;else{u8 *q=*(u8 **)(c+0x118);if(!*(s32 *)(q+0x70))valid=zero;if(q[0]!=1)valid=0;}
- if(!valid){if(a[7]==6)func_0202c950(func_0202e84c(p),b,0);}
- else{
- u8 *q=*(u8 **)(c+0x124);
- u8 v=func_0202c658(c);
- {s32 k=*(s8 *)(b+0x12);if(k==0){}else if(k==1)v++;else if(k==2)v-=3;else if(k==3)v-=2;else if(k==4)v=7;}
- func_0202c950(func_020deaf0(a,v,**(u8 **)(c+0x118)),b,*(s16 *)(q+2));
- }
- break;}
- }
- }
- break;
- }
- func_020d4eb8(p);
+/* Build skill targets from explicit masks or a valid target's grid position, then advance its battle script. */
+void func_020612d0(u8 *actor){
+    u8 *target;
+    u8 *action=*(u8 **)(actor+BATTLE_ACTOR_ACTION_CONTEXT);
+    u8 *skill,*targetList;
+    s32 zero=0;
+    if(!(action[0x76]&1)){
+        targetList=*(u8 **)(action+12);
+        skill=*(u8 **)(action+8);
+        target=*(u8 **)(targetList+4);
+    }
+    else {
+        u8 *targetData=*(u8 **)(action+0x78);
+        skill=*(u8 **)(targetData+4);
+        targetList=*(u8 **)(targetData+12);
+        target=*(u8 **)(targetData+8);
+    }
+    switch(skill[0]){
+        case 1:break;
+        case 2:case 7:
+        func_02030b7c(actor,zero,BATTLE_GRID_ALL_CELLS_MASK);
+        if(skill[6]==7){
+            if(func_02065c44(skill)==1){
+                func_0202cbf8(*(u16 *)(skill+0x38),targetList);
+                *(s32 *)action=func_0202e260(1);
+                {
+                    s32 cellOrMask=func_0202cc74(*(u16 *)(skill+0x38));
+                    if(cellOrMask)*(u16 *)(data_02160a74+0x1e0)=cellOrMask;
+                }
+            }
+            else{
+                *(s32 *)action=zero;
+                func_0202c950(*(u16 *)(skill+0x38),targetList,zero);
+            }
+            if(skill[0x3a])action[0x75]=3;
+        }
+        else{
+            switch(skill[7]){
+                case 1:case 2:case 3:case 4:
+                if(target){
+                    func_02032b98(targetList,target,zero);
+                    action[0x75]=zero;
+                }
+                break;
+                case 5:case 6:case 9:case 11:{
+                    s32 targetValid=1;
+                    if(!target)targetValid=zero;
+                    else{
+                        u8 *targetData=*(u8 **)(target+BATTLE_ACTOR_UNIT);
+                        if(!*(s32 *)(targetData+0x70))targetValid=zero;
+                        if(targetData[0]!=1)targetValid=0;
+                    }
+                    if(!targetValid){
+                        if(skill[7]==6)func_0202c950(func_0202e84c(actor),targetList,0);
+                    }
+                    else{
+                        u8 *targetData=*(u8 **)(target+0x124);
+                        u8 cellOrMask=func_0202c658(target);
+                        {
+                            s32 cellAdjustment=*(s8 *)(targetList+0x12);
+                            if(cellAdjustment==0){
+                            }
+                            else if(cellAdjustment==1)cellOrMask++;
+                            else if(cellAdjustment==2)cellOrMask-=3;
+                            else if(cellAdjustment==3)cellOrMask-=2;
+                            else if(cellAdjustment==4)cellOrMask=7;
+                        }
+                        func_0202c950(func_020deaf0(skill,cellOrMask,**(u8 **)(target+BATTLE_ACTOR_UNIT)),targetList,*(s16 *)(targetData+2));
+                    }
+                    break;
+                }
+            }
+        }
+        break;
+    }
+    func_020d4eb8(actor);
 }
 
 void func_020614e0(u8 *p) {
