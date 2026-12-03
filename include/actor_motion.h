@@ -30,3 +30,14 @@ enum ActorContactFlags {
 #define ACTOR_MOVE_BURST_LAST_TICK 7
 
 #endif
+/* Roaming actors return home every third destination and delay reacting for 90 ticks. */
+enum ActorRoamLayout {
+    ACTOR_HOME_POSITION = 0x18, ACTOR_WORLD_PLAYER = 0x68,
+    ACTOR_ROAM_TIMER = 0, ACTOR_ROAM_STATE = 1,
+    ACTOR_ROAM_PHASE = 4, ACTOR_ROAM_ACTION_PHASE = 6,
+    ACTOR_ROAM_DESTINATION_CYCLE = 0xb, ACTOR_ROAM_ALERTED = 0xd,
+    ACTOR_ROAM_SPEED = 0x19, ACTOR_ROAM_RADIUS = 0x1c,
+    ACTOR_ROAM_ACTION = 0x26, ACTOR_ROAM_MODE = 0x28,
+    ACTOR_ROAM_REACTION_DELAY = 90, ACTOR_ROAM_TIMER_LIMIT = 150,
+    ACTOR_ROAM_MAX_PLAYER_DISTANCE = 0x80000
+};
