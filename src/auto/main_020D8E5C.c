@@ -485,64 +485,65 @@ void func_020d93b8(void) {
     func_020f4668(p);
 }
 #pragma pop
+/* Submit a shaken camera position without changing the controller's base position. */
 void func_020d9a08(void)
 {
-  u8 *p = data_02160258;
-  u8 *new_var2;
-  s32 pos[3];
-  int new_var;
-  s16 timer;
-  pos[0] = *((s32 *) (p + 0));
-  pos[1] = *((s32 *) (p + 4));
-  pos[2] = *((s32 *) (p + 8));
-  timer = *((s16 *) (p + 0x76));
-  if (timer != 0)
+  u8 *camera = data_02160258;
+  u8 *shakeTimerAddress;
+  s32 shakenPosition[3];
+  int cosineEntryOffset;
+  s16 shakeFrames;
+  shakenPosition[0] = *((s32 *) (camera + 0));
+  shakenPosition[1] = *((s32 *) (camera + 4));
+  shakenPosition[2] = *((s32 *) (camera + 8));
+  shakeFrames = *((s16 *) (camera + CAMERA_SHAKE_TIMER));
+  if (shakeFrames != 0)
   {
-    if (timer == (-1))
+    if (shakeFrames == CAMERA_SHAKE_CONTINUOUS)
     {
-      s32 idx = (((s32) gCameraYaw) >> 4) * 2;
-      s32 cosv = gSinCosTable[((((s32) gCameraYaw) >> 4) * 2) + 1];
-      s32 dx = ((*((u16 *) (p + 0x78))) != 0) ? (((s32) Rand16_020d9a08(gLcgState, (*((u16 *) (p + 0x78))) * 2)) - (*((u16 *) (p + 0x78)))) : (0);
-      s32 sinv;
-      s32 dz;
-      pos[0] += cosv * dx;
-      sinv = gSinCosTable[idx];
-      dz = ((*((u16 *) (p + 0x78))) != 0) ? (((s32) Rand16_020d9a08(gLcgState, (*((u16 *) (p + 0x78))) * 2)) - (*((u16 *) (p + 0x78)))) : (0);
-      pos[2] += sinv * dz;
+      s32 angleIndex = (((s32) gCameraYaw) >> 4) * 2;
+      s32 yawCosine = gSinCosTable[((((s32) gCameraYaw) >> 4) * 2) + 1];
+      s32 randomX = ((*((u16 *) (camera + CAMERA_SHAKE_AMPLITUDE))) != 0) ? (((s32) Rand16_020d9a08(gLcgState, (*((u16 *) (camera + CAMERA_SHAKE_AMPLITUDE))) * 2)) - (*((u16 *) (camera + CAMERA_SHAKE_AMPLITUDE)))) : (0);
+      s32 yawSine;
+      s32 randomZ;
+      shakenPosition[0] += yawCosine * randomX;
+      yawSine = gSinCosTable[angleIndex];
+      randomZ = ((*((u16 *) (camera + CAMERA_SHAKE_AMPLITUDE))) != 0) ? (((s32) Rand16_020d9a08(gLcgState, (*((u16 *) (camera + CAMERA_SHAKE_AMPLITUDE))) * 2)) - (*((u16 *) (camera + CAMERA_SHAKE_AMPLITUDE)))) : (0);
+      shakenPosition[2] += yawSine * randomZ;
     }
     else
     {
-      new_var = 1;
-      if ((*((u16 *) (p + 0x78))) == 0)
+      cosineEntryOffset = 1;
+      if ((*((u16 *) (camera + CAMERA_SHAKE_AMPLITUDE))) == 0)
       {
-        s32 idx = (((s32) gCameraYaw) >> 4) * 2;
-        s32 cosv = gSinCosTable[((((s32) gCameraYaw) >> 4) * 2) + new_var];
-        s32 dx = (timer != 0) ? (((s32) Rand16_020d9a08(gLcgState, timer * 2)) - (*((s16 *) (p + 0x76)))) : (0);
-        s32 sinv;
-        s32 dz;
-        pos[0] += cosv * dx;
-        sinv = gSinCosTable[idx];
-        dz = ((*((s16 *) (p + 0x76))) != 0) ? (((s32) Rand16_020d9a08(gLcgState, (*((s16 *) (p + 0x76))) * 2)) - (*((s16 *) (p + 0x76)))) : (0);
-        pos[2] += sinv * dz;
+        s32 angleIndex = (((s32) gCameraYaw) >> 4) * 2;
+        s32 yawCosine = gSinCosTable[((((s32) gCameraYaw) >> 4) * 2) + cosineEntryOffset];
+        s32 randomX = (shakeFrames != 0) ? (((s32) Rand16_020d9a08(gLcgState, shakeFrames * 2)) - (*((s16 *) (camera + CAMERA_SHAKE_TIMER)))) : (0);
+        s32 yawSine;
+        s32 randomZ;
+        shakenPosition[0] += yawCosine * randomX;
+        yawSine = gSinCosTable[angleIndex];
+        randomZ = ((*((s16 *) (camera + CAMERA_SHAKE_TIMER))) != 0) ? (((s32) Rand16_020d9a08(gLcgState, (*((s16 *) (camera + CAMERA_SHAKE_TIMER))) * 2)) - (*((s16 *) (camera + CAMERA_SHAKE_TIMER)))) : (0);
+        shakenPosition[2] += yawSine * randomZ;
       }
       else
       {
-        s32 idx = (((s32) gCameraYaw) >> 4) * 2;
-        s32 cosv = gSinCosTable[((((s32) gCameraYaw) >> 4) * 2) + new_var];
-        s32 dx = ((*((u16 *) (p + 0x78))) != 0) ? (((s32) Rand16_020d9a08(gLcgState, (*((u16 *) (p + 0x78))) * 2)) - (*((u16 *) (p + 0x78)))) : (0);
-        s32 sinv;
-        s32 dz;
-        pos[0] += cosv * dx;
-        sinv = gSinCosTable[idx];
-        dz = ((*((u16 *) (p + 0x78))) != 0) ? (((s32) Rand16_020d9a08(gLcgState, (*((u16 *) (p + 0x78))) * 2)) - (*((u16 *) (p + 0x78)))) : (0);
-        pos[2] += sinv * dz;
+        s32 angleIndex = (((s32) gCameraYaw) >> 4) * 2;
+        s32 yawCosine = gSinCosTable[((((s32) gCameraYaw) >> 4) * 2) + cosineEntryOffset];
+        s32 randomX = ((*((u16 *) (camera + CAMERA_SHAKE_AMPLITUDE))) != 0) ? (((s32) Rand16_020d9a08(gLcgState, (*((u16 *) (camera + CAMERA_SHAKE_AMPLITUDE))) * 2)) - (*((u16 *) (camera + CAMERA_SHAKE_AMPLITUDE)))) : (0);
+        s32 yawSine;
+        s32 randomZ;
+        shakenPosition[0] += yawCosine * randomX;
+        yawSine = gSinCosTable[angleIndex];
+        randomZ = ((*((u16 *) (camera + CAMERA_SHAKE_AMPLITUDE))) != 0) ? (((s32) Rand16_020d9a08(gLcgState, (*((u16 *) (camera + CAMERA_SHAKE_AMPLITUDE))) * 2)) - (*((u16 *) (camera + CAMERA_SHAKE_AMPLITUDE)))) : (0);
+        shakenPosition[2] += yawSine * randomZ;
       }
-      new_var2 = p + 0x76;
-      (*((s16 *) new_var2))--;
+      shakeTimerAddress = camera + CAMERA_SHAKE_TIMER;
+      (*((s16 *) shakeTimerAddress))--;
     }
-    if (new_var)
+    if (cosineEntryOffset)
     {
     }
   }
-  func_020f4668(pos);
+  func_020f4668(shakenPosition);
 }
