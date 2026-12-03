@@ -1,5 +1,6 @@
 /* 3 functions from 0x020AC0B0 to 0x020ACE8C (main), found by ds-decomp. */
 #include "common.h"
+#include "shop_ui.h"
 extern u16 data_02162908[];
 extern s32 *func_020b442c(u8 *);
 extern s32 func_020abf5c(s32,s32,s32,s32,s32);
@@ -278,60 +279,61 @@ extern void func_020ae50c(s32);
 extern void func_020aaf88(s32 *, s32, s32, s32, s32);
 extern s32 func_02022068(u16);
 extern void func_0210d490(s32);
-s32 func_020acb74(u8 *arg0) {
-    u8 *a;
-    u8 *p;
-    u8 *q;
-    s32 *state;
-    s32 type;
-    s32 dir = 0;
-    s32 amount = 0;
+/* Handle purchase confirmation, cancellation, and repeated quantity adjustment. */
+s32 func_020acb74(u8 *dialogState) {
+    u8 *shop;
+    u8 *item;
+    u8 *menu;
+    s32 *touchRepeat;
+    s32 itemType;
+    s32 quantityStep = 0;
+    s32 quantity = 0;
 
-    a = func_020b3890();
-    p = func_020b4044();
-    q = func_020b3fd8();
-    state = func_020b442c(q);
-    type = func_020b3f14(*(u16 *)(p + 4));
+    shop = func_020b3890();
+    item = func_020b4044();
+    menu = func_020b3fd8();
+    touchRepeat = func_020b442c(menu);
+    itemType = func_020b3f14(*(u16 *)(item + SHOP_ITEM_ID));
 
     if (func_020abf5c(0xa5, 0x3b, 0xe, 0xe, 0)) {
-        if (state[3] == 1) {
-            dir = -1;
+        if (touchRepeat[SHOP_TOUCH_REPEAT] == 1) {
+            quantityStep = -1;
         }
     } else if (func_020abf5c(0xe4, 0x3b, 0xe, 0xe, 0)) {
-        if (state[3] == 1) {
-            dir = 1;
+        if (touchRepeat[SHOP_TOUCH_REPEAT] == 1) {
+            quantityStep = 1;
         }
     }
 
     if (func_020abf5c(0xc2, 0x9c, 0x34, 0x10, 1)) {
-        *(s32 *)(a + 0x258) -= *(s32 *)p * *(s32 *)(q + 0x2aac);
-        if (a[0x263] == 2) {
-            if (type == 1) {
-                *(s32 *)(q + 0x2aa8) = 0;
-            } else if (type == 2) {
-                *(s32 *)(q + 0x2aa8) = 1;
+        *(s32 *)(shop + SHOP_MONEY) -= *(s32 *)item * *(s32 *)(menu + SHOP_PURCHASE_QUANTITY);
+        if (shop[SHOP_MODE] == 2) {
+            if (itemType == 1) {
+                *(s32 *)(menu + SHOP_EQUIPMENT_SLOT) = 0;
+            } else if (itemType == 2) {
+                *(s32 *)(menu + SHOP_EQUIPMENT_SLOT) = 1;
             } else {
                 func_020ade8c(3);
-                *(s32 *)(q + 0x2aa8) = 2;
+                *(s32 *)(menu + SHOP_EQUIPMENT_SLOT) = 2;
             }
             func_020ade8c(4);
-            *arg0 = 2;
+            *dialogState = 2;
         } else {
-            func_020220b0(*(u16 *)(p + 4), *(s32 *)(q + 0x2aac));
-            *arg0 = 0;
+            func_020220b0(*(u16 *)(item + SHOP_ITEM_ID), *(s32 *)(menu + SHOP_PURCHASE_QUANTITY));
+            *dialogState = 0;
         }
         func_020ae50c(6);
         func_020ae50c(7);
         func_020abf3c();
         func_020ade30(0x12);
-        *(s32 *)(q + 0x2aac) = 1;
+        *(s32 *)(menu + SHOP_PURCHASE_QUANTITY) = 1;
         func_0210d27c(0xf);
         return 2;
     }
 
     if (func_020abf5c(0xea, 3, 0x12, 0x12, 1)) {
-        *arg0 = 0;
-        *(s32 *)(q + 0x2aac) = 1;
+        *dialogState = 0;
+        *(s32 *)(menu + SHOP_PURCHASE_QUANTITY) = 1;
         func_020ae50c(6);
         func_020ae50c(7);
         func_020ade30(2);
@@ -340,20 +342,20 @@ s32 func_020acb74(u8 *arg0) {
         return 2;
     }
 
-    if (dir != 0 && type == 0) {
-        s32 old = *(s32 *)(q + 0x2aac);
-        amount = old;
-        func_020aaf88(&amount, dir, 1, 100, 0);
+    if (quantityStep != 0 && itemType == 0) {
+        s32 oldQuantity = *(s32 *)(menu + SHOP_PURCHASE_QUANTITY);
+        quantity = oldQuantity;
+        func_020aaf88(&quantity, quantityStep, 1, 100, 0);
         {
-            s32 money = *(s32 *)(a + 0x258) - *(s32 *)p * amount;
-            if (old != amount) {
-                if (money >= 0 && amount + func_02022068(*(u16 *)(p + 4)) <= 99) {
+            s32 remainingMoney = *(s32 *)(shop + SHOP_MONEY) - *(s32 *)item * quantity;
+            if (oldQuantity != quantity) {
+                if (remainingMoney >= 0 && quantity + func_02022068(*(u16 *)(item + SHOP_ITEM_ID)) <= 99) {
                     func_0210d27c(2);
-                    *(s32 *)(q + 0x2aac) = amount;
+                    *(s32 *)(menu + SHOP_PURCHASE_QUANTITY) = quantity;
                 } else {
                     func_0210d490(7);
                 }
-                if (dir == 1) {
+                if (quantityStep == 1) {
                     func_020ade30(0x18);
                 } else {
                     func_020ade30(0x19);
@@ -365,21 +367,21 @@ s32 func_020acb74(u8 *arg0) {
     }
 
     if (data_02162908[2] == 0) {
-        state[2] = 1;
-        state[3] = 0;
-        state[1] = 0;
+        touchRepeat[SHOP_TOUCH_RELEASED] = 1;
+        touchRepeat[SHOP_TOUCH_REPEAT] = 0;
+        touchRepeat[SHOP_TOUCH_HELD_FRAMES] = 0;
     } else {
-        state[2] = 0;
-        state[3] = 0;
-        if (state[1] == 0) {
-            state[3] = 1;
+        touchRepeat[SHOP_TOUCH_RELEASED] = 0;
+        touchRepeat[SHOP_TOUCH_REPEAT] = 0;
+        if (touchRepeat[SHOP_TOUCH_HELD_FRAMES] == 0) {
+            touchRepeat[SHOP_TOUCH_REPEAT] = 1;
         }
-        if (state[1] >= 20 && (state[1] % 2) == 0) {
-            state[3] = 1;
+        if (touchRepeat[SHOP_TOUCH_HELD_FRAMES] >= 20 && (touchRepeat[SHOP_TOUCH_HELD_FRAMES] % 2) == 0) {
+            touchRepeat[SHOP_TOUCH_REPEAT] = 1;
         }
-        state[1]++;
-        if (state[1] > 100) {
-            state[1] = 20;
+        touchRepeat[SHOP_TOUCH_HELD_FRAMES]++;
+        if (touchRepeat[SHOP_TOUCH_HELD_FRAMES] > 100) {
+            touchRepeat[SHOP_TOUCH_HELD_FRAMES] = 20;
         }
     }
     return 0;
