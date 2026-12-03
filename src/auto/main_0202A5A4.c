@@ -1,5 +1,6 @@
 /* 9 functions from 0x0202A5A4 to 0x0202B4D8 (main), found by ds-decomp. */
 #include "common.h"
+#include "battle_turn_conditions.h"
 extern char data_02146170[];
 extern u16 *data_02160080;
 extern u8 *data_02160a6c;
@@ -354,143 +355,144 @@ s32 func_0202aec4(s32 arg0, s32 arg1, s32 arg2, u8 *arg3) {
     return 0;
 }
 
-s32 func_0202af90(s32 arg0, s32 arg1, s32 arg2, u8 *arg3) {
-    u8 *p = *(u8 **)(arg3 + 0x12c);
-    u8 *node, *obj, *info, *q;
-    s16 count;
-    s32 found;
+/* Test battle-script conditions against adjacent turn-order runs, script counters and the battle flag. */
+s32 func_0202af90(s32 condition, s32 requiredCount, s32 unusedArg, u8 *actor) {
+    u8 *scriptContext = *(u8 **)(actor + 0x12c);
+    u8 *turnNode, *turnActor, *battleStats, *adjacentNode;
+    s16 matchingTurns;
+    s32 foundSide0Run;
 
-    switch (arg0) {
-    case 3:
-        node = *(u8 **)(p + 0x1c);
-        count = 0;
-        if (node != NULL) node = *(u8 **)(node + 0x18);
-        while (node != NULL) {
-            obj = *(u8 **)(node + 0);
-            info = *(u8 **)(obj + 0x118);
-            if (info[0] != 1) break;
-            if (obj == arg3) break;
-            count++;
-            node = *(u8 **)(node + 0x18);
+    switch (condition) {
+    case BATTLE_TURN_PREV_SIDE1_BEFORE_SELF:
+        turnNode = *(u8 **)(scriptContext + 0x1c);
+        matchingTurns = 0;
+        if (turnNode != NULL) turnNode = *(u8 **)(turnNode + 0x18);
+        while (turnNode != NULL) {
+            turnActor = *(u8 **)(turnNode + 0);
+            battleStats = *(u8 **)(turnActor + 0x118);
+            if (battleStats[0] != 1) break;
+            if (turnActor == actor) break;
+            matchingTurns++;
+            turnNode = *(u8 **)(turnNode + 0x18);
         }
-        if (arg1 > count) break;
+        if (requiredCount > matchingTurns) break;
         return 1;
-    case 4:
-        node = *(u8 **)(p + 0x1c);
-        count = 0;
-        if (node != NULL) node = *(u8 **)(node + 0x18);
-        while (node != NULL) {
-            obj = *(u8 **)(node + 0);
-            info = *(u8 **)(obj + 0x118);
-            if (info[0] != 1) break;
-            count++;
-            node = *(u8 **)(node + 0x18);
+    case BATTLE_TURN_PREV_SIDE1_COUNT:
+        turnNode = *(u8 **)(scriptContext + 0x1c);
+        matchingTurns = 0;
+        if (turnNode != NULL) turnNode = *(u8 **)(turnNode + 0x18);
+        while (turnNode != NULL) {
+            turnActor = *(u8 **)(turnNode + 0);
+            battleStats = *(u8 **)(turnActor + 0x118);
+            if (battleStats[0] != 1) break;
+            matchingTurns++;
+            turnNode = *(u8 **)(turnNode + 0x18);
         }
-        if (arg1 > count) break;
+        if (requiredCount > matchingTurns) break;
         return 1;
-    case 5:
-        node = *(u8 **)(p + 0x1c);
-        count = 0;
-        found = 0;
-        if (node != NULL) node = *(u8 **)(node + 0x1c);
-        while (node != NULL) {
-            obj = *(u8 **)(node + 0);
-            info = *(u8 **)(obj + 0x118);
-            if (info[0] == 0) {
-                count++;
-                found = 1;
-            } else if (found == 1) {
+    case BATTLE_TURN_NEXT_SIDE0_RUN_COUNT:
+        turnNode = *(u8 **)(scriptContext + 0x1c);
+        matchingTurns = 0;
+        foundSide0Run = 0;
+        if (turnNode != NULL) turnNode = *(u8 **)(turnNode + 0x1c);
+        while (turnNode != NULL) {
+            turnActor = *(u8 **)(turnNode + 0);
+            battleStats = *(u8 **)(turnActor + 0x118);
+            if (battleStats[0] == 0) {
+                matchingTurns++;
+                foundSide0Run = 1;
+            } else if (foundSide0Run == 1) {
                 break;
             }
-            node = *(u8 **)(node + 0x1c);
+            turnNode = *(u8 **)(turnNode + 0x1c);
         }
-        if (arg1 > count) break;
+        if (requiredCount > matchingTurns) break;
         return 1;
-    case 8:
-        node = *(u8 **)(p + 0x1c);
-        count = 0;
-        if (node != NULL) node = *(u8 **)(node + 0x1c);
-        while (node != NULL) {
-            obj = *(u8 **)(node + 0);
-            info = *(u8 **)(obj + 0x118);
-            if (info[0] != 1) break;
-            if (obj == arg3) break;
-            count++;
-            node = *(u8 **)(node + 0x1c);
+    case BATTLE_TURN_NEXT_SIDE1_BEFORE_SELF:
+        turnNode = *(u8 **)(scriptContext + 0x1c);
+        matchingTurns = 0;
+        if (turnNode != NULL) turnNode = *(u8 **)(turnNode + 0x1c);
+        while (turnNode != NULL) {
+            turnActor = *(u8 **)(turnNode + 0);
+            battleStats = *(u8 **)(turnActor + 0x118);
+            if (battleStats[0] != 1) break;
+            if (turnActor == actor) break;
+            matchingTurns++;
+            turnNode = *(u8 **)(turnNode + 0x1c);
         }
-        if (arg1 > count) break;
+        if (requiredCount > matchingTurns) break;
         return 1;
-    case 9:
-        node = *(u8 **)(*(u8 **)(p + 0x1c) + 0x1c);
-        count = 0;
-        while (node != NULL) {
-            obj = *(u8 **)(node + 0);
-            info = *(u8 **)(obj + 0x118);
-            if (info[0] != 1) break;
-            count++;
-            node = *(u8 **)(node + 0x1c);
+    case BATTLE_TURN_NEXT_SIDE1_COUNT:
+        turnNode = *(u8 **)(*(u8 **)(scriptContext + 0x1c) + 0x1c);
+        matchingTurns = 0;
+        while (turnNode != NULL) {
+            turnActor = *(u8 **)(turnNode + 0);
+            battleStats = *(u8 **)(turnActor + 0x118);
+            if (battleStats[0] != 1) break;
+            matchingTurns++;
+            turnNode = *(u8 **)(turnNode + 0x1c);
         }
-        if (arg1 > count) break;
+        if (requiredCount > matchingTurns) break;
         return 1;
-    case 19:
-        q = *(u8 **)(p + 0x1c);
-        if (q == NULL) break;
-        q = *(u8 **)(q + 0x18);
-        if (q == NULL) return 1;
-        obj = *(u8 **)(q + 0);
-        if (*(u8 *)(*(u8 **)(obj + 0x118)) != 0) break;
+    case BATTLE_TURN_PREV_EMPTY_OR_SIDE0:
+        adjacentNode = *(u8 **)(scriptContext + 0x1c);
+        if (adjacentNode == NULL) break;
+        adjacentNode = *(u8 **)(adjacentNode + 0x18);
+        if (adjacentNode == NULL) return 1;
+        turnActor = *(u8 **)(adjacentNode + 0);
+        if (*(u8 *)(*(u8 **)(turnActor + 0x118)) != 0) break;
         return 1;
-    case 20:
-        q = *(u8 **)(p + 0x1c);
-        if (q == NULL) break;
-        q = *(u8 **)(q + 0x1c);
-        if (q == NULL) return 1;
-        obj = *(u8 **)(q + 0);
-        if (*(u8 *)(*(u8 **)(obj + 0x118)) != 0) break;
+    case BATTLE_TURN_NEXT_EMPTY_OR_SIDE0:
+        adjacentNode = *(u8 **)(scriptContext + 0x1c);
+        if (adjacentNode == NULL) break;
+        adjacentNode = *(u8 **)(adjacentNode + 0x1c);
+        if (adjacentNode == NULL) return 1;
+        turnActor = *(u8 **)(adjacentNode + 0);
+        if (*(u8 *)(*(u8 **)(turnActor + 0x118)) != 0) break;
         return 1;
-    case 21:
-        if ((*(u16 *)(p + 0x20) + 1) % arg1 != 0) break;
+    case BATTLE_TURN_COUNTER20_MULTIPLE:
+        if ((*(u16 *)(scriptContext + 0x20) + 1) % requiredCount != 0) break;
         return 1;
-    case 22:
-        if (*(u16 *)(p + 0x20) + 1 == arg1) return 1;
+    case BATTLE_TURN_COUNTER20_EQUALS:
+        if (*(u16 *)(scriptContext + 0x20) + 1 == requiredCount) return 1;
         break;
-    case 23:
-        q = *(u8 **)(p + 0x1c);
-        if (q == NULL) break;
-        node = *(u8 **)(q + 0x1c);
-        if (node == NULL) return 0;
-        while (node != NULL) {
-            obj = *(u8 **)(node + 0);
-            if (obj == arg3) return 1;
-            info = *(u8 **)(obj + 0x118);
-            if (info[0] == 0) break;
-            node = *(u8 **)(node + 0x1c);
+    case BATTLE_TURN_SELF_IN_NEXT_SIDE1_RUN:
+        adjacentNode = *(u8 **)(scriptContext + 0x1c);
+        if (adjacentNode == NULL) break;
+        turnNode = *(u8 **)(adjacentNode + 0x1c);
+        if (turnNode == NULL) return 0;
+        while (turnNode != NULL) {
+            turnActor = *(u8 **)(turnNode + 0);
+            if (turnActor == actor) return 1;
+            battleStats = *(u8 **)(turnActor + 0x118);
+            if (battleStats[0] == 0) break;
+            turnNode = *(u8 **)(turnNode + 0x1c);
         }
         return 0;
-    case 24:
-        q = *(u8 **)(p + 0x1c);
-        if (q == NULL) break;
-        node = *(u8 **)(q + 0x1c);
-        if (node == NULL) return 1;
-        while (node != NULL) {
-            obj = *(u8 **)(node + 0);
-            if (obj == arg3) return 0;
-            info = *(u8 **)(obj + 0x118);
-            if (info[0] == 0) break;
-            node = *(u8 **)(node + 0x1c);
+    case BATTLE_TURN_SELF_OUTSIDE_NEXT_SIDE1_RUN:
+        adjacentNode = *(u8 **)(scriptContext + 0x1c);
+        if (adjacentNode == NULL) break;
+        turnNode = *(u8 **)(adjacentNode + 0x1c);
+        if (turnNode == NULL) return 1;
+        while (turnNode != NULL) {
+            turnActor = *(u8 **)(turnNode + 0);
+            if (turnActor == actor) return 0;
+            battleStats = *(u8 **)(turnActor + 0x118);
+            if (battleStats[0] == 0) break;
+            turnNode = *(u8 **)(turnNode + 0x1c);
         }
         return 1;
-    case 25:
+    case BATTLE_TURN_FLAG40_SET:
         if (((u8 *)data_02160080)[0x40] == 1) return 1;
         break;
-    case 26:
+    case BATTLE_TURN_FLAG40_CLEAR:
         if (((u8 *)data_02160080)[0x40] == 0) return 1;
         break;
-    case 27:
-        if (*(u16 *)(p + 0x24) + 1 == arg1) return 1;
+    case BATTLE_TURN_COUNTER24_EQUALS:
+        if (*(u16 *)(scriptContext + 0x24) + 1 == requiredCount) return 1;
         break;
-    case 28:
-        if (*(u16 *)(p + 0x24) + 1 >= arg1) return 1;
+    case BATTLE_TURN_COUNTER24_AT_LEAST:
+        if (*(u16 *)(scriptContext + 0x24) + 1 >= requiredCount) return 1;
         break;
     }
     return 0;
