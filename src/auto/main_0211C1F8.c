@@ -62,30 +62,31 @@ s32 func_0211c5e8(u8 *);
 
 #pragma pop
 
-  void func_0211c1f8(void *arg) {
-    s32 shape;
+/* Draw an OAM sprite using the current transform and optional horizontal/vertical mirroring. */
+  void func_0211c1f8(void *objectAttributes) {
+    s32 shapeAndSize;
     s16 x;
     u16 y;
-    u32 *p=arg;
+    u32 *attributes=objectAttributes;
     func_02002bd8(data_021701f8+0x40);
     if (*(s32 *)(data_021701f8+0x24)) {
-        shape=*p & 0xc000c000;
-        u32 flipx,flipy;
-        x=FlipX_0211c1f8(p,shape);
+        shapeAndSize=*attributes & 0xc000c000;
+        u32 flipX,flipY;
+        x=FlipX_0211c1f8(attributes,shapeAndSize);
         if(func_0211c5e8(data_021701f8)) {
-            s16 ty=ObjY_0211c1f8((Obj_0211c1f8 *)p);
-            y=(u16)-(ty+data_02144d6c[(shape&0xc000)>>14][(shape&0xc0000000)>>30]);
+            s16 originalY=ObjY_0211c1f8((Obj_0211c1f8 *)attributes);
+            y=(u16)-(originalY+data_02144d6c[(shapeAndSize&0xc000)>>14][(shapeAndSize&0xc0000000)>>30]);
         }
-        else y=(u16)ObjY_0211c1f8((Obj_0211c1f8 *)p);
-        flipx=((Obj_0211c1f8 *)p)->flipx;
-        flipx = func_0211c5d4(data_021701f8) ^ flipx;
-        flipy=((Obj_0211c1f8 *)p)->flipy;
-        flipy = func_0211c5e8(data_021701f8) ^ flipy;
-        *p=(*p&~0x10000000)|(flipx<<28);
-        *p=(*p&~0x20000000)|(flipy<<29);
-        func_0211ab48((s16)x,(s16)y,-1,p,*(u8 **)(data_021701f8+8)+12,*(u32 *)(data_021701f8+0x14),*(u32 *)(data_021701f8+0x18));
+        else y=(u16)ObjY_0211c1f8((Obj_0211c1f8 *)attributes);
+        flipX=((Obj_0211c1f8 *)attributes)->flipx;
+        flipX = func_0211c5d4(data_021701f8) ^ flipX;
+        flipY=((Obj_0211c1f8 *)attributes)->flipy;
+        flipY = func_0211c5e8(data_021701f8) ^ flipY;
+        *attributes=(*attributes&~0x10000000)|(flipX<<28);
+        *attributes=(*attributes&~0x20000000)|(flipY<<29);
+        func_0211ab48((s16)x,(s16)y,-1,attributes,*(u8 **)(data_021701f8+8)+12,*(u32 *)(data_021701f8+0x14),*(u32 *)(data_021701f8+0x18));
     } else {
-        func_0211ab48(ObjX_0211c1f8((Obj_0211c1f8 *)p),ObjY_0211c1f8((Obj_0211c1f8 *)p),-1,p,*(u8 **)(data_021701f8+8)+12,*(u32 *)(data_021701f8+0x14),*(u32 *)(data_021701f8+0x18));
+        func_0211ab48(ObjX_0211c1f8((Obj_0211c1f8 *)attributes),ObjY_0211c1f8((Obj_0211c1f8 *)attributes),-1,attributes,*(u8 **)(data_021701f8+8)+12,*(u32 *)(data_021701f8+0x14),*(u32 *)(data_021701f8+0x18));
     }
 }
 
