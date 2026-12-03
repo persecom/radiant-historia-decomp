@@ -15,6 +15,16 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Credits texture handles: font, four image strips, and three selection/info resources. */
+enum CreditsTextureLayout {
+    CREDITS_TEXTURE_FONT = 0x58,
+    CREDITS_TEXTURE_UPPER_0 = 92, CREDITS_TEXTURE_UPPER_1 = 96,
+    CREDITS_TEXTURE_LOWER_0 = 100, CREDITS_TEXTURE_LOWER_1 = 104,
+    CREDITS_TEXTURE_SELECTION_1 = 172, CREDITS_TEXTURE_SELECTION_2 = 0xb0,
+    CREDITS_TEXTURE_CAMP_INFO = 180,
+    CREDITS_TEXTURE_PATH_CAPACITY = 64
+};
+
 /* Field UI state begins with eight scheduler nodes, each callback followed by its priority. */
 enum FieldUiInitializationLayout {
     FIELD_UI_STATE_SIZE = 0x4a1c,
