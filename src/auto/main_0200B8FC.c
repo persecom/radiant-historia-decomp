@@ -1,5 +1,6 @@
 /* 28 functions from 0x0200B8FC to 0x0200C6B0 (main), found by ds-decomp. */
 #include "common.h"
+#include "fs_path.h"
 extern u32 data_0215ef80[];
 extern u32 data_0215ef88[];
 
@@ -501,47 +502,48 @@ return ret;
 }
 
 extern s32 func_0200b7bc(const char *,s32);
-s32 func_0200c49c(u8 *p){
-u8 buf[0x94];s32 want=*(s32 *)(p+0x40);char *path=*(char **)(p+0x3c);
+/* Resolve a relative path by walking directory entries with case-insensitive name comparison. */
+s32 func_0200c49c(u8 *file){
+u8 entry[FS_PATH_ENTRY_SIZE];s32 wantDirectory=*(s32 *)(file+0x40);char *path=*(char **)(file+0x3c);
 s32 one=1,zero=0;
-func_0200cb40(p,2,1);
+func_0200cb40(file,FS_PATH_SEEK_DIRECTORY,1);
 while(*path){
-s32 len=func_0200b7bc(path,zero);s32 dir=1;
-if(path[len]==0 && want==0)dir=zero;
-if(len==0)return 6;
+s32 nameLength=func_0200b7bc(path,zero);s32 isDirectory=1;
+if(path[nameLength]==0 && wantDirectory==0)isDirectory=zero;
+if(nameLength==0)return FS_PATH_INVALID;
 if(path[0]=='.'){
-if(len==1){path++;goto next;}
-if(len==2 && path[1]=='.'){
-if(*(u16 *)(p+0x24))func_0200c2a8(p,*(u32 *)(p+0x2c));
-path+=2;goto next;
+if(nameLength==1){path++;goto nextComponent;}
+if(nameLength==2 && path[1]=='.'){
+if(*(u16 *)(file+0x24))func_0200c2a8(file,*(u32 *)(file+0x2c));
+path+=2;goto nextComponent;
 }
 }else if(path[0]=='*')break;
-if(len>127)return 11;
-*(void **)(p+0x30)=buf;*(s32 *)(p+0x34)=zero;
+if(nameLength>FS_PATH_NAME_MAX)return FS_PATH_NOT_FOUND;
+*(void **)(file+0x30)=entry;*(s32 *)(file+0x34)=zero;
 for(;;){
-s32 cmp;u32 i;
-if(func_0200cb40(p,3,one)!=0)return 11;
-if(dir!=*(s32 *)(buf+12)||len!=*(s32 *)(buf+16))continue;
-cmp=zero;i=zero;
-while(i<(u32)len){
-u32 a=(u8)(path[i]-'A');u32 b=(u8)((s8)buf[i+20]-'A');
-if(a<=25)a+=32;if(b<=25)b+=32;cmp=a-b;if(cmp)break;i++;
+s32 comparison;u32 nameIndex;
+if(func_0200cb40(file,FS_PATH_READ_DIRECTORY,one)!=0)return FS_PATH_NOT_FOUND;
+if(isDirectory!=*(s32 *)(entry+12)||nameLength!=*(s32 *)(entry+16))continue;
+comparison=zero;nameIndex=zero;
+while(nameIndex<(u32)nameLength){
+u32 pathCharacter=(u8)(path[nameIndex]-'A');u32 entryCharacter=(u8)((s8)entry[nameIndex+20]-'A');
+if(pathCharacter<=25)pathCharacter+=32;if(entryCharacter<=25)entryCharacter+=32;comparison=pathCharacter-entryCharacter;if(comparison)break;nameIndex++;
 }
-if(cmp)continue;
+if(comparison)continue;
 break;
 }
-if(dir){
-*(FSFilePos *)(p+0x30)=*(FSFilePos *)buf;
-path+=len;func_0200cb40(p,2,1);
+if(isDirectory){
+*(FSFilePos *)(file+0x30)=*(FSFilePos *)entry;
+path+=nameLength;func_0200cb40(file,FS_PATH_SEEK_DIRECTORY,1);
 }else{
-FSFileID *out;
-if(want)return 11;
-out=*(FSFileID **)(p+0x44);*out=*(FSFileID *)buf;return 0;
+FSFileID *fileId;
+if(wantDirectory)return FS_PATH_NOT_FOUND;
+fileId=*(FSFileID **)(file+0x44);*fileId=*(FSFileID *)entry;return 0;
 }
-next:path+=*path!=0;
+nextComponent:path+=*path!=0;
 }
-{s32 ret;if(want==0){ret=11;goto quit;}
-**(FSFilePos **)(p+0x44)=*(FSFilePos *)(p+0x20);ret=0;
-quit:return ret;}
+{s32 result;if(wantDirectory==0){result=FS_PATH_NOT_FOUND;goto finish;}
+**(FSFilePos **)(file+0x44)=*(FSFilePos *)(file+0x20);result=0;
+finish:return result;}
 }
 
