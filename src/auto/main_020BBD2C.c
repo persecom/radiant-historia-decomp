@@ -63,78 +63,45 @@ extern void *func_021092d8(const char *);
 extern s32 func_02092ab0(void *, u32);
 extern s32 func_02092994(void *, s32);
 extern void func_021093b0(void *);
-void func_020bbe20(u32 arg0, u32 arg1) {
-    struct Entry {
-        u8 pad0[0x44];
-        u32 f44;
-        u16 f48;
-        u16 f4a;
-        u16 f4c;
-        u16 f4e;
-        u16 f50;
-        u16 f52;
-        u16 f54;
-        u16 f56;
-        u16 f58;
-        u16 f5a;
-        u8 pad5c[4];
-        u16 f60;
-        u16 f62;
-        u16 f64;
-        u16 f66;
-        u16 f68;
-        u16 f6a;
-        u16 f6c;
-        u16 f6e;
-        u16 f70;
-        u16 f72;
-        u8 pad74[6];
-        u8 f7a;
-        u8 f7b;
-        u8 f7c;
-        u8 f7d;
-        u8 f7e[8];
-        u8 f86[30];
-        u8 fa4[15];
-        u8 padb3[0x128 - 0xb3];
-    };
-    char buf[0x20];
-    void *file;
+/* Load one party slot's battle stats from Prm/BtlStat/_User.csv by character id. */
+void func_020bbe20(u32 slot, u32 char_id) {
+    char path[0x20];
+    void *csv;
     u16 i;
-    u16 j;
-    u16 k;
+    u16 skill_count;
+    u16 mana_count;
 
-    func_02005e80(buf, data_0215104c);
-    file = func_021092d8(buf);
-    if (func_02092ab0(file, arg1) != 0xff) {
-        ((struct Entry *)data_02160078)[arg0].f7a = arg1;
-        ((struct Entry *)data_02160078)[arg0].f7b = func_02092994(file, 0);
-        ((struct Entry *)data_02160078)[arg0].f48 = func_02092994(file, 0);
-        ((struct Entry *)data_02160078)[arg0].f4a = ((struct Entry *)data_02160078)[arg0].f48;
-        ((struct Entry *)data_02160078)[arg0].f4c = func_02092994(file, 0);
-        ((struct Entry *)data_02160078)[arg0].f4e = ((struct Entry *)data_02160078)[arg0].f4c;
-        ((struct Entry *)data_02160078)[arg0].f50 = func_02092994(file, 0);
-        ((struct Entry *)data_02160078)[arg0].f52 = func_02092994(file, 0);
-        ((struct Entry *)data_02160078)[arg0].f54 = func_02092994(file, 0);
-        ((struct Entry *)data_02160078)[arg0].f56 = func_02092994(file, 0);
-        ((struct Entry *)data_02160078)[arg0].f58 = func_02092994(file, 0);
-        ((struct Entry *)data_02160078)[arg0].f5a = func_02092994(file, 0);
-        ((struct Entry *)data_02160078)[arg0].f7d = func_02092994(file, 0);
+    func_02005e80(path, data_0215104c);
+    csv = func_021092d8(path);
+    if (func_02092ab0(csv, char_id) != 0xff) {
+        ((PartySaveSlot *)data_02160078)[slot].char_id = char_id;
+        ((PartySaveSlot *)data_02160078)[slot].level = func_02092994(csv, 0);
+        ((PartySaveSlot *)data_02160078)[slot].hp = func_02092994(csv, 0);
+        ((PartySaveSlot *)data_02160078)[slot].hp_max = ((PartySaveSlot *)data_02160078)[slot].hp;
+        ((PartySaveSlot *)data_02160078)[slot].mp = func_02092994(csv, 0);
+        ((PartySaveSlot *)data_02160078)[slot].mp_max = ((PartySaveSlot *)data_02160078)[slot].mp;
+        ((PartySaveSlot *)data_02160078)[slot].atk = func_02092994(csv, 0);
+        ((PartySaveSlot *)data_02160078)[slot].def = func_02092994(csv, 0);
+        ((PartySaveSlot *)data_02160078)[slot].mag = func_02092994(csv, 0);
+        ((PartySaveSlot *)data_02160078)[slot].mdf = func_02092994(csv, 0);
+        ((PartySaveSlot *)data_02160078)[slot].spd = func_02092994(csv, 0);
+        ((PartySaveSlot *)data_02160078)[slot].luk = func_02092994(csv, 0);
+        ((PartySaveSlot *)data_02160078)[slot].unk_7d = func_02092994(csv, 0);
         for (i = 0; i < 8; i++) {
-            ((struct Entry *)data_02160078)[arg0].f7e[i] = func_02092994(file, 0);
+            ((PartySaveSlot *)data_02160078)[slot].equipment[i] = func_02092994(csv, 0);
         }
-        ((struct Entry *)data_02160078)[arg0].f44 = func_02092994(file, 0);
-        ((struct Entry *)data_02160078)[arg0].f60 = 0;
-        ((struct Entry *)data_02160078)[arg0].f64 = 0;
-        ((struct Entry *)data_02160078)[arg0].f62 = 0;
-        ((struct Entry *)data_02160078)[arg0].f66 = 0;
-        ((struct Entry *)data_02160078)[arg0].f68 = 0;
-        ((struct Entry *)data_02160078)[arg0].f6a = 0;
-        ((struct Entry *)data_02160078)[arg0].f6e = 0;
-        ((struct Entry *)data_02160078)[arg0].f86[0] = 0xb;
+        ((PartySaveSlot *)data_02160078)[slot].skill_mask = func_02092994(csv, 0);
+        ((PartySaveSlot *)data_02160078)[slot].unk_60 = 0;
+        ((PartySaveSlot *)data_02160078)[slot].unk_64 = 0;
+        ((PartySaveSlot *)data_02160078)[slot].unk_62 = 0;
+        ((PartySaveSlot *)data_02160078)[slot].unk_66 = 0;
+        ((PartySaveSlot *)data_02160078)[slot].unk_68 = 0;
+        ((PartySaveSlot *)data_02160078)[slot].unk_6a = 0;
+        ((PartySaveSlot *)data_02160078)[slot].mana_mask = 0;
+        ((PartySaveSlot *)data_02160078)[slot].skills[0] = 0xb;
 
         if (data_02160204[0x135] == 1) {
-            switch (arg1) {
+            switch (char_id) {
                 case 1:
                 case 2:
                 case 3:
@@ -142,70 +109,70 @@ void func_020bbe20(u32 arg0, u32 arg1) {
                 case 5:
                 case 7:
                 case 8:
-                    j = 0;
-                    k = 0;
+                    skill_count = 0;
+                    mana_count = 0;
                     for (i = 0; i < 30; i++) {
-                        ((struct Entry *)data_02160078)[arg0].f86[j] = i + 11;
-                        j++;
+                        ((PartySaveSlot *)data_02160078)[slot].skills[skill_count] = i + 11;
+                        skill_count++;
                     }
                     for (i = 0; i < 15; i++) {
-                        ((struct Entry *)data_02160078)[arg0].fa4[k] = i + 101;
-                        k++;
+                        ((PartySaveSlot *)data_02160078)[slot].mana_skills[mana_count] = i + 101;
+                        mana_count++;
                     }
                     break;
             }
         } else if (data_02160204[0x135] == 0) {
-            u32 mask1 = ((struct Entry *)data_02160078)[arg0].f44;
-            j = 0;
+            u32 mask = ((PartySaveSlot *)data_02160078)[slot].skill_mask;
+            skill_count = 0;
             for (i = 0; i < 30; i++) {
-                if (mask1 & (1 << i)) {
-                    ((struct Entry *)data_02160078)[arg0].f86[j] = i + 11;
-                    j++;
+                if (mask & (1 << i)) {
+                    ((PartySaveSlot *)data_02160078)[slot].skills[skill_count] = i + 11;
+                    skill_count++;
                 }
             }
             i = 0;
-            mask1 = ((struct Entry *)data_02160078)[arg0].f6e;
-            for (k = 0; k < 15; k++) {
-                if (mask1 & (1 << k)) {
-                    ((struct Entry *)data_02160078)[arg0].fa4[i] = k + 101;
+            mask = ((PartySaveSlot *)data_02160078)[slot].mana_mask;
+            for (mana_count = 0; mana_count < 15; mana_count++) {
+                if (mask & (1 << mana_count)) {
+                    ((PartySaveSlot *)data_02160078)[slot].mana_skills[i] = mana_count + 101;
                     i++;
                 }
             }
         }
 
-        switch (arg1) {
+        switch (char_id) {
             case 1:
-                ((struct Entry *)data_02160078)[arg0].f70 = 0x12d;
-                ((struct Entry *)data_02160078)[arg0].f72 = 0x231;
+                ((PartySaveSlot *)data_02160078)[slot].name_id = 0x12d;
+                ((PartySaveSlot *)data_02160078)[slot].portrait_id = 0x231;
                 break;
             case 2:
-                ((struct Entry *)data_02160078)[arg0].f70 = 0x141;
-                ((struct Entry *)data_02160078)[arg0].f72 = 0x209;
+                ((PartySaveSlot *)data_02160078)[slot].name_id = 0x141;
+                ((PartySaveSlot *)data_02160078)[slot].portrait_id = 0x209;
                 break;
             case 3:
-                ((struct Entry *)data_02160078)[arg0].f70 = 0x155;
-                ((struct Entry *)data_02160078)[arg0].f72 = 0x21d;
+                ((PartySaveSlot *)data_02160078)[slot].name_id = 0x155;
+                ((PartySaveSlot *)data_02160078)[slot].portrait_id = 0x21d;
                 break;
             case 4:
-                ((struct Entry *)data_02160078)[arg0].f70 = 0x169;
-                ((struct Entry *)data_02160078)[arg0].f72 = 0x231;
+                ((PartySaveSlot *)data_02160078)[slot].name_id = 0x169;
+                ((PartySaveSlot *)data_02160078)[slot].portrait_id = 0x231;
                 break;
             case 5:
-                ((struct Entry *)data_02160078)[arg0].f70 = 0x17d;
-                ((struct Entry *)data_02160078)[arg0].f72 = 0x245;
+                ((PartySaveSlot *)data_02160078)[slot].name_id = 0x17d;
+                ((PartySaveSlot *)data_02160078)[slot].portrait_id = 0x245;
                 break;
             case 7:
-                ((struct Entry *)data_02160078)[arg0].f70 = 0x196;
-                ((struct Entry *)data_02160078)[arg0].f72 = 0x231;
+                ((PartySaveSlot *)data_02160078)[slot].name_id = 0x196;
+                ((PartySaveSlot *)data_02160078)[slot].portrait_id = 0x231;
                 break;
             case 8:
-                ((struct Entry *)data_02160078)[arg0].f70 = 0x191;
-                ((struct Entry *)data_02160078)[arg0].f72 = 0x231;
+                ((PartySaveSlot *)data_02160078)[slot].name_id = 0x191;
+                ((PartySaveSlot *)data_02160078)[slot].portrait_id = 0x231;
                 break;
         }
     }
-    if (file != NULL) {
-        func_021093b0(file);
+    if (csv != NULL) {
+        func_021093b0(csv);
     }
 }
 
