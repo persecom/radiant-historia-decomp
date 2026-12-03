@@ -475,13 +475,14 @@ extern u8 *data_0216008c;
 extern u8 *data_02155984;
 extern s32 func_0210c2f4(void *, void *);
 void func_0202f698(void) {
-    u8 *r9 = *(u8 **)(data_02160a6c + 0x70);
-    u8 *r10;
+    /* Rank actors and effects by depth, assign display order, then clear the ranking nodes. */
+    u8 *actor = *(u8 **)(data_02160a6c + 0x70);
+    u8 *effect;
     u8 *node;
 
-    while (r9 != NULL) {
-        *(s32 *)(r9 + 0x74) = 600 - (*(s32 *)(r9 + 8) >> 12);
-        switch (*(u16 *)(r9 + 0x8e)) {
+    while (actor != NULL) {
+        *(s32 *)(actor + 0x74) = 600 - (*(s32 *)(actor + 8) >> 12);
+        switch (*(u16 *)(actor + 0x8e)) {
             case 0xfb:
             case 0xfc:
             case 0xfd:
@@ -494,19 +495,19 @@ void func_0202f698(void) {
                 break;
             case 0x1d7:
             case 0x1e1:
-                *(s32 *)(r9 + 0x74) -= 2;
+                *(s32 *)(actor + 0x74) -= 2;
                 break;
             case 0x1c3:
             case 0x1c4:
             case 0x1c5:
             case 0x1c6:
-                *(s32 *)(r9 + 0x74) -= 2;
+                *(s32 *)(actor + 0x74) -= 2;
                 break;
             case 0x1cd:
             case 0x1ce:
             case 0x1cf:
             case 0x1d0:
-                *(s32 *)(r9 + 0x74) -= 2;
+                *(s32 *)(actor + 0x74) -= 2;
                 break;
             case 0x1e2:
             case 0x1eb:
@@ -514,54 +515,54 @@ void func_0202f698(void) {
                 break;
             case 0x1ff:
             case 0x200:
-                *(s32 *)(r9 + 0x74) -= 2;
+                *(s32 *)(actor + 0x74) -= 2;
                 break;
         }
         node = (u8 *)func_0202f5fc(0);
         if (node != NULL) {
             (*(u16 *)((u8 *)data_02160088 + 0xc))++;
-            *(s32 *)(node + 8) = *(s32 *)(r9 + 0x74);
-            *(void **)(node + 0x10) = r9;
+            *(s32 *)(node + 8) = *(s32 *)(actor + 0x74);
+            *(void **)(node + 0x10) = actor;
             *(u8 *)(node + 0xc) = 1;
-            *(u8 *)(node + 0x14) = 1;
+            *(u8 *)(node + 0x14) = BATTLE_DEPTH_ACTOR;
             func_0202f63c((Node_0202f5fc *)node);
         }
-        r9 = *(u8 **)(r9 + 0x13c);
+        actor = *(u8 **)(actor + 0x13c);
     }
 
-    r10 = *(u8 **)(data_0216008c + 0x2c);
-    while (r10 != NULL) {
-        s32 dist = func_0210c2f4(data_02155984 + 0x14, r10 + 0xc);
-        *(s32 *)(r10 + 0x1c) = 500 - ((dist >> 12) / 10);
+    effect = *(u8 **)(data_0216008c + 0x2c);
+    while (effect != NULL) {
+        s32 distance = func_0210c2f4(data_02155984 + 0x14, effect + 0xc);
+        *(s32 *)(effect + 0x1c) = 500 - ((distance >> 12) / 10);
         node = (u8 *)func_0202f5fc(0);
         if (node != NULL) {
             (*(u16 *)((u8 *)data_02160088 + 0xc))++;
-            *(s32 *)(node + 8) = *(s32 *)(r10 + 0x1c);
-            *(void **)(node + 0x10) = r10;
+            *(s32 *)(node + 8) = *(s32 *)(effect + 0x1c);
+            *(void **)(node + 0x10) = effect;
             *(u8 *)(node + 0xc) = 1;
-            *(u8 *)(node + 0x14) = 2;
+            *(u8 *)(node + 0x14) = BATTLE_DEPTH_EFFECT;
             func_0202f63c((Node_0202f5fc *)node);
         }
-        r10 = *(u8 **)(r10 + 4);
+        effect = *(u8 **)(effect + 4);
     }
 
     node = *(u8 **)data_02160088;
     while (node != NULL) {
-        u8 *obj = *(u8 **)(node + 0x10);
-        if (obj != NULL) {
-            u8 type = *(u8 *)(node + 0x14);
-            if (type == 1) {
-                u8 *p128 = *(u8 **)(obj + 0x128);
-                if (obj != NULL && p128 != NULL) {
-                    *(u8 *)(p128 + 0xa8) = *(u16 *)((u8 *)data_02160088 + 0xc) - *(u8 *)(node + 0xc);
+        u8 *object = *(u8 **)(node + 0x10);
+        if (object != NULL) {
+            u8 objectKind = *(u8 *)(node + 0x14);
+            if (objectKind == BATTLE_DEPTH_ACTOR) {
+                u8 *renderState = *(u8 **)(object + 0x128);
+                if (object != NULL && renderState != NULL) {
+                    *(u8 *)(renderState + 0xa8) = *(u16 *)((u8 *)data_02160088 + 0xc) - *(u8 *)(node + 0xc);
                 }
                 if (*(u16 *)((u8 *)data_02160088 + 0xc) > 6) {
-                    *(s32 *)(obj + 0x74) = ((*(u16 *)((u8 *)data_02160088 + 0xc) - *(u8 *)(node + 0xc)) * 16) + 0x4c;
+                    *(s32 *)(object + 0x74) = ((*(u16 *)((u8 *)data_02160088 + 0xc) - *(u8 *)(node + 0xc)) * 16) + 0x4c;
                 } else {
-                    *(s32 *)(obj + 0x74) = ((*(u16 *)((u8 *)data_02160088 + 0xc) - *(u8 *)(node + 0xc)) * 40) + 0x4c;
+                    *(s32 *)(object + 0x74) = ((*(u16 *)((u8 *)data_02160088 + 0xc) - *(u8 *)(node + 0xc)) * 40) + 0x4c;
                 }
-            } else if (type == 2) {
-                *(s32 *)(obj + 0x1c) = ((*(u16 *)((u8 *)data_02160088 + 0xc) - *(u8 *)(node + 0xc)) * 12) + 0x4c;
+            } else if (objectKind == BATTLE_DEPTH_EFFECT) {
+                *(s32 *)(object + 0x1c) = ((*(u16 *)((u8 *)data_02160088 + 0xc) - *(u8 *)(node + 0xc)) * 12) + 0x4c;
             }
             *(s32 *)(node + 8) = 0;
             *(void **)(node + 0x10) = NULL;
