@@ -15,6 +15,14 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Two-choice confirmation prompt, with a second confirmation page. */
+enum ConfirmationPromptLayout {
+    CONFIRM_PROMPT_PAGE = 164, CONFIRM_PROMPT_CHOICE = 168,
+    CONFIRM_PROMPT_FIRST_OBJECT = 184, CONFIRM_PROMPT_SECOND_OBJECT = 264,
+    CONFIRM_PROMPT_TEXT = 344, CONFIRM_PROMPT_ANIMATION = 348,
+    CONFIRM_PROMPT_MESSAGES = 424
+};
+
 /* Equipment selection and touch-repeat state used by the equipment menu. */
 enum EquipmentMenuLayout { EQUIPMENT_MENU_SLOT = 0x2aa8 };
 enum EquipmentItemKind { EQUIPMENT_KIND_WEAPON = 1, EQUIPMENT_KIND_ARMOR = 2, EQUIPMENT_KIND_ACCESSORY = 3 };
