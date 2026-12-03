@@ -89,66 +89,67 @@ extern void func_02001720(VecFx32 *, VecFx32 *, VecFx32 *, void *);
 extern void func_0211d7a4(void);
 extern void func_02001134(void *, void *);
 
-void func_02107e4c(void *arg0)
+/* Apply camera bob, shake and pan, then update projection, view and inverse rotation matrices. */
+void func_02107e4c(void *cameraState)
 {
-    u8 *p = (u8 *)arg0;
-    VecFx32 pos = *(VecFx32 *)(p + 0x14);
-    VecFx32 target = *(VecFx32 *)(p + 0x20);
-    s32 mode;
-    s32 mode2;
+    u8 *camera = (u8 *)cameraState;
+    VecFx32 position = *(VecFx32 *)(camera + CAMERA_VIEW_POSITION);
+    VecFx32 target = *(VecFx32 *)(camera + CAMERA_VIEW_TARGET);
+    s32 projectionMode;
+    s32 projectionIdentity;
 
-    if (*(s32 *)(p + 0x9c) != 0 || *(s32 *)(p + 0xa4) != 0) {
-        s32 offset;
-        *(u16 *)(p + 0xa8) += (u16)(*(s32 *)(p + 0xac) << data_02162834[0]);
-        func_0210c398(p + 0x98);
-        offset = FX_Mul12(FX_CosIdx(*(u16 *)(p + 0xa8)), *(s32 *)(p + 0x98));
-        *(s32 *)(p + 0xb0) = offset;
-        pos.y += offset;
-        target.y += offset;
-        if (*(s32 *)(p + 0x9c) == 0 && *(s32 *)(p + 0xa4) == 0) {
-            *(u16 *)(p + 0xa8) = 0;
+    if (*(s32 *)(camera + CAMERA_VIEW_BOB_TARGET) != 0 || *(s32 *)(camera + CAMERA_VIEW_BOB_REMAINING) != 0) {
+        s32 bobOffset;
+        *(u16 *)(camera + CAMERA_VIEW_BOB_PHASE) += (u16)(*(s32 *)(camera + CAMERA_VIEW_BOB_SPEED) << data_02162834[0]);
+        func_0210c398(camera + CAMERA_VIEW_BOB);
+        bobOffset = FX_Mul12(FX_CosIdx(*(u16 *)(camera + CAMERA_VIEW_BOB_PHASE)), *(s32 *)(camera + CAMERA_VIEW_BOB));
+        *(s32 *)(camera + CAMERA_VIEW_BOB_OFFSET) = bobOffset;
+        position.y += bobOffset;
+        target.y += bobOffset;
+        if (*(s32 *)(camera + CAMERA_VIEW_BOB_TARGET) == 0 && *(s32 *)(camera + CAMERA_VIEW_BOB_REMAINING) == 0) {
+            *(u16 *)(camera + CAMERA_VIEW_BOB_PHASE) = 0;
         }
     } else {
-        *(s32 *)(p + 0xb0) = 0;
+        *(s32 *)(camera + CAMERA_VIEW_BOB_OFFSET) = 0;
     }
 
-    if (*(u8 *)(p + 0xc9) != 0) {
+    if (*(u8 *)(camera + CAMERA_VIEW_SHAKE_FRAMES) != 0) {
         s32 shake;
-        shake = (*(u8 *)(p + 0xc8) != 0) ? ((s32)rand_range_02107e4c((u16)(*(u8 *)(p + 0xc8) * 2)) - *(u8 *)(p + 0xc8)) : 0;
-        pos.x += shake << 12;
-        shake = (*(u8 *)(p + 0xc8) != 0) ? ((s32)rand_range_02107e4c((u16)(*(u8 *)(p + 0xc8) * 2)) - *(u8 *)(p + 0xc8)) : 0;
-        pos.y += shake << 12;
-        shake = (*(u8 *)(p + 0xc8) != 0) ? ((s32)rand_range_02107e4c((u16)(*(u8 *)(p + 0xc8) * 2)) - *(u8 *)(p + 0xc8)) : 0;
+        shake = (*(u8 *)(camera + CAMERA_VIEW_SHAKE_AMPLITUDE) != 0) ? ((s32)rand_range_02107e4c((u16)(*(u8 *)(camera + CAMERA_VIEW_SHAKE_AMPLITUDE) * 2)) - *(u8 *)(camera + CAMERA_VIEW_SHAKE_AMPLITUDE)) : 0;
+        position.x += shake << 12;
+        shake = (*(u8 *)(camera + CAMERA_VIEW_SHAKE_AMPLITUDE) != 0) ? ((s32)rand_range_02107e4c((u16)(*(u8 *)(camera + CAMERA_VIEW_SHAKE_AMPLITUDE) * 2)) - *(u8 *)(camera + CAMERA_VIEW_SHAKE_AMPLITUDE)) : 0;
+        position.y += shake << 12;
+        shake = (*(u8 *)(camera + CAMERA_VIEW_SHAKE_AMPLITUDE) != 0) ? ((s32)rand_range_02107e4c((u16)(*(u8 *)(camera + CAMERA_VIEW_SHAKE_AMPLITUDE) * 2)) - *(u8 *)(camera + CAMERA_VIEW_SHAKE_AMPLITUDE)) : 0;
         target.x += shake << 12;
-        shake = (*(u8 *)(p + 0xc8) != 0) ? ((s32)rand_range_02107e4c((u16)(*(u8 *)(p + 0xc8) * 2)) - *(u8 *)(p + 0xc8)) : 0;
+        shake = (*(u8 *)(camera + CAMERA_VIEW_SHAKE_AMPLITUDE) != 0) ? ((s32)rand_range_02107e4c((u16)(*(u8 *)(camera + CAMERA_VIEW_SHAKE_AMPLITUDE) * 2)) - *(u8 *)(camera + CAMERA_VIEW_SHAKE_AMPLITUDE)) : 0;
         target.y += shake << 12;
-        (*(u8 *)(p + 0xc9))--;
+        (*(u8 *)(camera + CAMERA_VIEW_SHAKE_FRAMES))--;
     }
 
-    mode = 0;
-    func_021205ec(0x10, &mode, 1);
+    projectionMode = 0;
+    func_021205ec(0x10, &projectionMode, 1);
     func_021205ec(0x15, NULL, 0);
-    func_02001c50(*(s32 *)(p + 0), *(s32 *)(p + 4), *(s32 *)(p + 8), *(s32 *)(p + 0xc), *(s32 *)(p + 0x10), 0x1000, data_02170204);
+    func_02001c50(*(s32 *)(camera + 0), *(s32 *)(camera + 4), *(s32 *)(camera + 8), *(s32 *)(camera + 0xc), *(s32 *)(camera + 0x10), 0x1000, data_02170204);
     data_021701fc[0x3f] &= ~0x50;
-    mode2 = 0;
-    func_021205ec(0x13, &mode2, 1);
-    func_02108258(p);
-    func_0210c398(p + 0x38);
-    if (*(s32 *)(p + 0x38) != 0) {
-        s32 dx = FX_Mul12(*(s32 *)(p + 0x5c), *(s32 *)(p + 0x38));
-        s32 dz = FX_Mul12(-(*(s32 *)(p + 0x54)), *(s32 *)(p + 0x38));
-        pos.x += dx;
-        pos.z += dz;
+    projectionIdentity = 0;
+    func_021205ec(0x13, &projectionIdentity, 1);
+    func_02108258(camera);
+    func_0210c398(camera + CAMERA_VIEW_PAN);
+    if (*(s32 *)(camera + CAMERA_VIEW_PAN) != 0) {
+        s32 dx = FX_Mul12(*(s32 *)(camera + CAMERA_VIEW_FORWARD_Z), *(s32 *)(camera + CAMERA_VIEW_PAN));
+        s32 dz = FX_Mul12(-(*(s32 *)(camera + CAMERA_VIEW_FORWARD_X)), *(s32 *)(camera + CAMERA_VIEW_PAN));
+        position.x += dx;
+        position.z += dz;
         target.x += dx;
         target.z += dz;
     }
 
-    data_0217043c = pos;
-    data_02170448 = *(VecFx32 *)(p + 0x2c);
+    data_0217043c = position;
+    data_02170448 = *(VecFx32 *)(camera + CAMERA_VIEW_UP);
     data_02170454 = target;
-    func_02001720(&pos, (VecFx32 *)(p + 0x2c), &target, data_02170248);
+    func_02001720(&position, (VecFx32 *)(camera + CAMERA_VIEW_UP), &target, data_02170248);
     data_021701fc[0x3f] &= ~0xe8;
     func_0211d7a4();
-    func_02001134(data_02170248, p + 0x60);
+    func_02001134(data_02170248, camera + CAMERA_VIEW_INVERSE_ROTATION);
 }
 
