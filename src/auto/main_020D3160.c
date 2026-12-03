@@ -610,7 +610,7 @@ void func_020d3e9c(s32 arg0, u32 arg1) {
         func_020b52f4(one);
         func_020a5ce4(p);
         func_020a9544(*(void **)p);
-        func_020e1ec8(p, 0xe);
+        battle_ui_setup_panel(p, 0xe);
         func_020a8810(*(void **)((u8 *)p + 4), 0x10);
         func_020e24bc(p, 0, 8, arg1, one);
     } else if (arg0 == 1) {

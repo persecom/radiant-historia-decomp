@@ -32,7 +32,7 @@ extern void func_020df3f4(s32, s32);
 extern s32 func_020e8410(s32, s32, s32);
 extern void func_020e8504(s32);
 extern void func_020a9544(void *);
-extern void func_020e1ec8(void *, s32);
+extern void battle_ui_setup_panel(void *, s32);
 extern void func_020e24bc(void *, s32, s32, s32);
 extern void func_0209cbac(void);
 u8 **func_02032254(u16);
@@ -358,7 +358,7 @@ void func_0209cca0(u8 arg0) {
         *(u16 *)(data_02160110 + 0xec) = 0;
         *(u8 *)(data_02160a74 + 0x1c3) = 0;
         func_020a9544(*(void **)*(void ***)(data_02160a74 + 0x80));
-        func_020e1ec8(*(void **)(data_02160a74 + 0x80), 0xb);
+        battle_ui_setup_panel(*(void **)(data_02160a74 + 0x80), 0xb);
         if (func_020e8410(0, 3, 0)) {
             if (data_02160a74[0x1cd]==0) {
                 *(u32 *)(data_02160a74+0x58)|=0x4000;
@@ -381,7 +381,7 @@ after_mode:
     *(u16 *)(data_02160a74 + 0x1b8) &= 0xffbf;
     func_020a5ce4(menu);
     func_020a9544(*(void **)menu);
-    func_020e1ec8(menu, 0xe);
+    battle_ui_setup_panel(menu, 0xe);
     func_020a8810(*(void **)(menu + 4), 0x14);
     if (*(u8 *)(data_02160a74 + 0x1cd) == 0) {
         ((void (*)(void *, s32, s32, s32, s32))func_020e24bc)(menu, 0x2a, 0x42, 0xd, 0);

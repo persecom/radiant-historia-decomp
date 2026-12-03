@@ -35,7 +35,7 @@ extern void *func_020a84b8(u32, u32);
 extern void func_020a8810(void *, u32);
 extern void *func_020a94b8(void *);
 extern void func_020a9830(void *, void *, u32, u32, u32, u32);
-void func_020e1ec8(u8 *arg0, u32 arg1) {
+void battle_ui_setup_panel(u8 *arg0, u32 arg1) {
     u32 dark = 0x2d0000;
     u32 zero = 0;
     u8 *self = arg0;

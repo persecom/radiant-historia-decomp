@@ -30,7 +30,7 @@ extern void func_020d0a40(s32);
 extern void func_02032d74(s32);
 extern void func_02095f68(void *);
 extern void func_020a9544(void *);
-extern void func_020e1ec8(void *, s32);
+extern void battle_ui_setup_panel(void *, s32);
 extern s32 func_020e2be4(void *, u16, s32);
 extern void func_0202eac4(s32, u16);
 extern void func_020e9d64(s32);
@@ -76,7 +76,7 @@ void func_020e86c0(u16 state) {
         u8 *d = *(u8 **)(c + 0x128);
         func_02095f68(*(void **)(b + 0x14));
         func_020a9544(**(void ***)(p + 0x80));
-        func_020e1ec8(*(void **)(p + 0x80), 0xb);
+        battle_ui_setup_panel(*(void **)(p + 0x80), 0xb);
         *(u16 *)(p + 0xaa) = 4;
         *(u16 *)(p + 0xac) = 4;
         *(u32 *)(p + 0x19c) = 0;
@@ -230,21 +230,21 @@ if (*(s16 *)(p + 0xce) == 0 && *(s16 *)(p + 0xb2) > *(s16 *)(p + 0xb4)) *(s16 *)
         if (*(s16 *)(p + 0xbc) == 3) {
             for (; i <= 5; i++) {
                 func_020a9544(**(void ***)(p + i * 4 + 0x60));
-                func_020e1ec8(((void **)p)[i+24], 1);
+                battle_ui_setup_panel(((void **)p)[i+24], 1);
             }
             func_020a9544(**(void ***)(p + 0x7c));
-            func_020e1ec8(*(void **)(p + 0x7c), 1);
+            battle_ui_setup_panel(*(void **)(p + 0x7c), 1);
             func_020a9544(**(void ***)(p + 0x80));
-            func_020e1ec8(*(void **)(p + 0x80), 0xa);
+            battle_ui_setup_panel(*(void **)(p + 0x80), 0xa);
         } else {
             for (; i <= 5; i++) {
                 func_020a9544(**(void ***)(p + i * 4 + 0x60));
-                func_020e1ec8(((void **)p)[i+24], 0);
+                battle_ui_setup_panel(((void **)p)[i+24], 0);
             }
             func_020a9544(**(void ***)(p + 0x7c));
-            func_020e1ec8(*(void **)(p + 0x7c), 0);
+            battle_ui_setup_panel(*(void **)(p + 0x7c), 0);
             func_020a9544(**(void ***)(p + 0x80));
-            func_020e1ec8(*(void **)(p + 0x80), 4);
+            battle_ui_setup_panel(*(void **)(p + 0x80), 4);
         }
         *(u32 *)(p + 0x58) &= ~0x20000;
         func_020da0c8(*(u16 *)(data_02160258 + 0x8e));
@@ -320,8 +320,8 @@ u8 *camera=data_02160258;*(u32*)(camera+12)=0x244000;*(u32*)(camera+16)=0x30000;
 u8 *camera=data_02160258;*(u32*)(camera+12)=0x1d0000;*(u32*)(camera+16)=0x30000;*(u32*)(camera+20)=0x200000;
 }
 action=*(u8**)(b+8);if(func_02065c44(action))func_020e26f0(7,1,999);
-if(*(s16*)(p+0xbc)==3){func_020a9544(**(void***)(p+0x80));func_020e1ec8(*(void**)(p+0x80),10);}
-else{func_020a9544(**(void***)(p+0x80));func_020e1ec8(*(void**)(p+0x80),4);}
+if(*(s16*)(p+0xbc)==3){func_020a9544(**(void***)(p+0x80));battle_ui_setup_panel(*(void**)(p+0x80),10);}
+else{func_020a9544(**(void***)(p+0x80));battle_ui_setup_panel(*(void**)(p+0x80),4);}
 *(u16*)(p+0x170)=*(u16*)(action+0x22);
 if(func_020e8410(0,3,0)){
 *(u32*)(p+0x58)|=0x4000;func_020e25fc(8,*(u16*)(p+0x170),1);
@@ -352,7 +352,7 @@ func_02095a9c(*(void**)(b+20),*(void**)(b+8),*(u16*)(data_02160110+0x108),data_0
 func_020960f4();break;
 }
 case 16:
-func_020de078();func_020a9544(**(void***)(p+0x80));func_020e1ec8(*(void**)(p+0x80),11);break;
+func_020de078();func_020a9544(**(void***)(p+0x80));battle_ui_setup_panel(*(void**)(p+0x80),11);break;
 case 14: {
 u8 *actor=**(u8***)a0;
 s32 vec[3];vec[0]=*(s32*)actor+0x38000;vec[1]=*(s32*)(actor+4);vec[2]=*(s32*)(actor+8);

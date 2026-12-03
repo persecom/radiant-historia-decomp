@@ -7,7 +7,7 @@ extern void func_02097fb4(void);
 extern void *func_0210c594(u32,u32);
 extern void func_0210d9e4(void *);
 extern void func_0210db70(void *);
-extern void func_020e1ec8(void *,int);
+extern void battle_ui_setup_panel(void *,int);
 extern u8 *data_02160110;
 extern u8 *func_020936f8(u16, int, int, int, int, int, int);
 extern void func_020938b0(void *, int, int);
@@ -243,12 +243,12 @@ p=func_0210c594(0x9c,data_02155c3c);
 for(i=0;i<2;i++){p[3+i]=1;p[0]++;}
 data_0216011c->unk30=p;
 data_0216011c->unk34=func_0210c594(0xa4,data_02155c3c);
-func_020e1ec8(*(void **)(data_02160a74+0x88),3);
-func_020e1ec8(*(void **)(data_02160a74+0x8c),3);
+battle_ui_setup_panel(*(void **)(data_02160a74+0x88),3);
+battle_ui_setup_panel(*(void **)(data_02160a74+0x8c),3);
 switch(*(u16 *)(data_02160244+0xf4)){
-case 3:func_020e1ec8(*(void **)(data_02160a74+0x90),15);func_020e1ec8(*(void **)(data_02160a74+0x84),7);break;
-case 4:func_020e1ec8(*(void **)(data_02160a74+0x90),16);func_020e1ec8(*(void **)(data_02160a74+0x84),8);break;
-case 5:func_020e1ec8(*(void **)(data_02160a74+0x90),17);func_020e1ec8(*(void **)(data_02160a74+0x84),9);break;
+case 3:battle_ui_setup_panel(*(void **)(data_02160a74+0x90),15);battle_ui_setup_panel(*(void **)(data_02160a74+0x84),7);break;
+case 4:battle_ui_setup_panel(*(void **)(data_02160a74+0x90),16);battle_ui_setup_panel(*(void **)(data_02160a74+0x84),8);break;
+case 5:battle_ui_setup_panel(*(void **)(data_02160a74+0x90),17);battle_ui_setup_panel(*(void **)(data_02160a74+0x84),9);break;
 }
 *(u32 *)(data_02160a74+0x58)|=0x8000;
 }

@@ -28,7 +28,7 @@ extern s32 func_020e84c0(s32);
 extern s32 func_020e8410(s32,s32,s32);
 extern void func_020e8504(s32);
 extern void func_020a9544(void *);
-extern void func_020e1ec8(void *,s32);
+extern void battle_ui_setup_panel(void *,s32);
 extern void func_020a8810(void *,s32);
 extern void func_020e24bc(void *,s32,s32,s32,s32);
 extern void func_020e25fc(s32, s32, s32);
@@ -88,7 +88,7 @@ void func_0203c998(void) {
  data_02160a74[0x1c3]=zero;
  func_020e25fc(eight,eight,zero);
  func_020a9544(**(void ***)(data_02160a74+0x80));
- func_020e1ec8(*(void **)(data_02160a74+0x80),4);
+ battle_ui_setup_panel(*(void **)(data_02160a74+0x80),4);
  if(func_020e8410(zero,2,zero)) {
  *(u32 *)(data_02160a74+0x58)|=0x4000;
  func_020e25fc(eight,eight,one);
@@ -98,7 +98,7 @@ void func_0203c998(void) {
  }
  func_020a5ce4(p);
  func_020a9544(*(void **)p);
- func_020e1ec8(p,14);
+ battle_ui_setup_panel(p,14);
  func_020a8810(*(void **)(p+4),20);
  func_020e24bc(p,62,66,11,zero);
  if(*(s16 *)(data_02160110+0xde)<*(s16 *)(data_02160110+0xe2))

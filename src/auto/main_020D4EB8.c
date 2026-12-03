@@ -5,7 +5,7 @@ extern s32 func_02026ca4(void *);
 extern void func_02026cac(void *),func_02026c94(void *);
 extern u8 *func_02026c58(void *);
 extern void func_020b52f4(s32),func_020a5ce4(void *),func_020a9544(void *);
-extern void func_020e1ec8(void *,s32),func_020a8810(void *,s32);
+extern void battle_ui_setup_panel(void *,s32),func_020a8810(void *,s32);
 extern void func_020e269c(void *,void *,s32);
 
 extern void func_020d9e7c(void);
@@ -32,14 +32,14 @@ void func_020d4eb8(u8 *self) {
                         ctx = *(u8 **)(data_02160a74 + 0x94);
                         func_020a5ce4(ctx);
                         func_020a9544(*(void **)ctx);
-                        func_020e1ec8(ctx, 1);
+                        battle_ui_setup_panel(ctx, 1);
                         func_020a8810(*(void **)(ctx + 4), 22);
                         func_020e269c(ctx, actor, 0);
                     } else {
                         ctx = *(u8 **)(data_02160a74 + 0x94);
                         func_020a5ce4(ctx);
                         func_020a9544(*(void **)ctx);
-                        func_020e1ec8(ctx, 0);
+                        battle_ui_setup_panel(ctx, 0);
                         func_020a8810(*(void **)(ctx + 4), 22);
                         func_020e269c(ctx, actor, 0);
                     }
@@ -85,7 +85,7 @@ void func_020d4eb8(u8 *self) {
                         func_020b52f4(1);
                         func_020a5ce4(ctx);
                         func_020a9544(*(void **)ctx);
-                        func_020e1ec8(ctx, 1);
+                        battle_ui_setup_panel(ctx, 1);
                         func_020a8810(*(void **)(ctx + 4), 22);
                         func_020e269c(ctx, actor, 0);
                     } else if (*(u16 *)(data_02160080 + 0x16) == 0) {
@@ -93,7 +93,7 @@ void func_020d4eb8(u8 *self) {
                         func_020b52f4(1);
                         func_020a5ce4(ctx);
                         func_020a9544(*(void **)ctx);
-                        func_020e1ec8(ctx, 0);
+                        battle_ui_setup_panel(ctx, 0);
                         func_020a8810(*(void **)(ctx + 4), 22);
                         func_020e269c(ctx, actor, 0);
                     } else if (*(u16 *)(data_02160080 + 0x16) != 0) {
@@ -101,7 +101,7 @@ void func_020d4eb8(u8 *self) {
                         func_020b52f4(1);
                         func_020a5ce4(ctx);
                         func_020a9544(*(void **)ctx);
-                        func_020e1ec8(ctx, 0);
+                        battle_ui_setup_panel(ctx, 0);
                         func_020a8810(*(void **)(ctx + 4), 22);
                         func_020e269c(ctx, actor, *(u16 *)(data_02160080 + 0x42));
                     }

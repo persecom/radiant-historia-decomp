@@ -25,7 +25,7 @@ extern void func_020b52f4(s32);
 extern void func_020b532c(s32);
 extern void func_020a5ce4(void *);
 extern void func_020a9544(void *);
-extern void func_020e1ec8(void *, s32);
+extern void battle_ui_setup_panel(void *, s32);
 extern void func_020a8810(void *, u32);
 extern void func_020e24bc(void *, s32, s32, s32, s32);
 
@@ -211,7 +211,7 @@ void func_020d6048(s32 arg0) {
     {
         s32 zero = 0;
         *(u32 *)p = zero;
-        func_020e1ec8(p, zero);
+        battle_ui_setup_panel(p, zero);
         func_020a8810(*(void **)((u8 *)p + 4), 0x10);
         func_020e24bc(p, zero, 7, arg0, one);
     }
@@ -226,7 +226,7 @@ void func_020d60b8(s32 arg0) {
     func_020a9544(*(void **)p);
     {
         s32 zero = 0;
-        func_020e1ec8(p, zero);
+        battle_ui_setup_panel(p, zero);
         func_020a8810(*(void **)((u8 *)p + 4), 0x10);
         func_020e24bc(p, zero, 7, arg0, one);
         func_020b52f4(zero);
@@ -248,7 +248,7 @@ void func_020d612c(s32 arg0, s32 arg1) {
     if (arg0 != 1) {
         return;
     }
-    func_020e1ec8(p, zero);
+    battle_ui_setup_panel(p, zero);
     func_020a8810(*(void **)((u8 *)p + 4), 0x10);
     func_020e24bc(p, zero, 7, arg1, one);
 }
@@ -263,7 +263,7 @@ void func_020d61b8(s32 arg0, s32 arg1) {
     if (arg0 != 1) {
         return;
     }
-    func_020e1ec8(p, 0xe);
+    battle_ui_setup_panel(p, 0xe);
     func_020a8810(*(void **)((u8 *)p + 4), 0x10);
     func_020e24bc(p, zero, 0x4a, arg1, one);
 }

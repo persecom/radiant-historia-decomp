@@ -130,7 +130,7 @@ extern void func_020d0a40(s32);
 extern void func_02032d74(s32);
 extern void func_02095f68(void *);
 extern void func_020a9544(void *);
-extern void func_020e1ec8(void *, s32);
+extern void battle_ui_setup_panel(void *, s32);
 extern s32 func_020e2be4(void *, u16, s32);
 extern void func_0202eac4(s32, u16);
 extern void func_020e9d64(s32);
