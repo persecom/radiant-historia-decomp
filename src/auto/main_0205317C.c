@@ -23,56 +23,171 @@ extern void func_020546c0(void *, s32);
 extern void func_02055564(void *, s32);
 extern void func_020477dc(void *, s32, s32);
 
-void func_0205317c(u8 *p){
-u8 *ctx=*(u8 **)(p+0xd0);int three=3,zero=0;
-if(*(u16 *)(ctx+0x26)==22||*(u16 *)(ctx+0x26)==201)return;
-if(!func_02054330(p)){if(func_0205428c(p)){ctx[1]=2;func_02054d5c(p);}else{ctx[1]=1;func_020477dc(p,2,1);}return;}
-if(ctx[0xd])return;
-switch(*(u16 *)(ctx+0x26)){
-case 12:if(func_02054800(p)==1){*(u16 *)(ctx+4)=zero;*(u16 *)(ctx+6)=zero;ctx[1]=5;}break;
-case 13:func_0205530c(p);break;
-case 14:if(func_02054a94(p)==1){*(u16 *)(ctx+4)=zero;*(u16 *)(ctx+6)=zero;ctx[1]=5;}break;
-case 32:case 33:case 34:
-if(*(u16 *)(ctx+6)==0){
-u16 angle=func_020ddc8c(*(void **)(data_021600ac+0x68),p);
-if((u16)(angle+(u16)*(s32 *)(data_02155984+0x94))<0x8000){
-*(s32 *)p=*(s32 *)(p+0x18)+gSinCosTable[((*(s32 *)(data_02155984+0x94)+0x3ffc)%65536>>4)*2]*112;
-*(s32 *)(p+8)=*(s32 *)(p+0x20)+gSinCosTable[((*(s32 *)(data_02155984+0x94)+0x3ffc)%65536>>4)*2+1]*112;
-}else{
-*(s32 *)p=*(s32 *)(p+0x18)+gSinCosTable[((*(s32 *)(data_02155984+0x94)+0xbff4)%65536>>4)*2]*112;
-*(s32 *)(p+8)=*(s32 *)(p+0x20)+gSinCosTable[((*(s32 *)(data_02155984+0x94)+0xbff4)%65536>>4)*2+1]*112;
-}
-*(s32 *)(p+4)=func_020ef4c8(p+0x18);*(s32 *)(ctx+0x10)=*(s32 *)(p+4);
-*(s32 *)(ctx+0x14)=0xc000;func_0205440c(p,1);
-*(u32 *)(p+0xac)&=~1;*(Vec3_0205366c *)(p+0x24)=*(Vec3_0205366c *)(p+0x18);
-*(u16 *)(ctx+6)=1;
-}else if(*(u16 *)(ctx+0x26)==34){if(func_02054a94(p)==1){*(u16 *)(ctx+4)=zero;ctx[1]=three;}}
-else if(func_02054800(p)==1){*(u16 *)(ctx+4)=zero;ctx[1]=three;}break;
-case 42:case 43:case 44:
-if(*(u16 *)(ctx+6)==0){
-s32 y=*(s32 *)(p+4)+0x60000;
-*(s32 *)p=*(s32 *)(p+0x18);*(s32 *)(p+4)=y;*(s32 *)(p+8)=*(s32 *)(p+0x20);
-func_0205440c(p,1);*(u32 *)(p+0xac)&=~1;*(s32 *)(ctx+0x10)=func_020ef4c8(p);*(u16 *)(ctx+6)=1;
-}else if(*(u16 *)(ctx+0x26)==42){if(func_02054800(p)==1){*(u16 *)(ctx+4)=zero;ctx[1]=three;}}
-else if(*(u16 *)(ctx+0x26)==44){if(func_02054a94(p)==1){*(u16 *)(ctx+4)=zero;ctx[1]=three;}}
-else func_0205530c(p);break;
-case 101:case 102:case 103:case 104:
-if(*(u16 *)(ctx+6)==0){
-u8 *q=*(u8 **)(data_02160204+0xe8);
-while(q){
-if(*(u8 **)(q+0xd0)&&q!=p){
-if(func_0210c2f4(p,q)<(*(u16 *)(ctx+0x22)<<12)){
-u8 *other=*(u8 **)(q+0xd0);
-if(other[0x25]==71||other[0x25]==81){other[1]=three;*(Vec3_0205366c *)q=*(Vec3_0205366c *)p;}
-}}
-q=*(u8 **)(q+0x134);
-}
-*(u16 *)(ctx+6)=1;
-}else if(*(u16 *)(ctx+0x26)==102){if(func_02054800(p)==1){*(u16 *)(ctx+4)=zero;*(u16 *)(ctx+6)=zero;ctx[1]=5;}}
-else if(*(u16 *)(ctx+0x26)==104){if(func_02054a94(p)==1){*(u16 *)(ctx+4)=zero;*(u16 *)(ctx+6)=zero;ctx[1]=5;}}
-else if(*(u16 *)(ctx+0x26)==103)func_0205530c(p);break;
-case 22:break;case 50:break;case 51:break;case 52:break;case 53:break;case 61:break;case 71:break;case 81:break;case 91:break;case 124:break;case 122:break;case 133:break;case 62:break;case 73:break;case 82:break;case 83:break;case 93:break;case 112:break;case 123:break;case 132:break;
-}
+/* Field NPC interact: if player is in range, run approach/talk behavior by action type. */
+void func_0205317c(u8 *obj) {
+    u8 *state = *(u8 **)(obj + 0xd0);
+    int three = 3, zero = 0;
+    if (*(u16 *)(state + 0x26) == 22 || *(u16 *)(state + 0x26) == 201)
+        return;
+    if (!func_02054330(obj)) {
+        if (func_0205428c(obj)) {
+            state[1] = 2;
+            func_02054d5c(obj);
+        } else {
+            state[1] = 1;
+            func_020477dc(obj, 2, 1);
+        }
+        return;
+    }
+    if (state[0xd])
+        return;
+    switch (*(u16 *)(state + 0x26)) {
+    case 12:
+        if (func_02054800(obj) == 1) {
+            *(u16 *)(state + 4) = zero;
+            *(u16 *)(state + 6) = zero;
+            state[1] = 5;
+        }
+        break;
+    case 13:
+        func_0205530c(obj);
+        break;
+    case 14:
+        if (func_02054a94(obj) == 1) {
+            *(u16 *)(state + 4) = zero;
+            *(u16 *)(state + 6) = zero;
+            state[1] = 5;
+        }
+        break;
+    case 32:
+    case 33:
+    case 34:
+        if (*(u16 *)(state + 6) == 0) {
+            u16 angle = func_020ddc8c(*(void **)(data_021600ac + 0x68), obj);
+            if ((u16)(angle + (u16)*(s32 *)(data_02155984 + 0x94)) < 0x8000) {
+                *(s32 *)obj = *(s32 *)(obj + 0x18) + gSinCosTable[((*(s32 *)(data_02155984 + 0x94) + 0x3ffc) % 65536 >> 4) * 2] * 112;
+                *(s32 *)(obj + 8) = *(s32 *)(obj + 0x20) + gSinCosTable[((*(s32 *)(data_02155984 + 0x94) + 0x3ffc) % 65536 >> 4) * 2 + 1] * 112;
+            } else {
+                *(s32 *)obj = *(s32 *)(obj + 0x18) + gSinCosTable[((*(s32 *)(data_02155984 + 0x94) + 0xbff4) % 65536 >> 4) * 2] * 112;
+                *(s32 *)(obj + 8) = *(s32 *)(obj + 0x20) + gSinCosTable[((*(s32 *)(data_02155984 + 0x94) + 0xbff4) % 65536 >> 4) * 2 + 1] * 112;
+            }
+            *(s32 *)(obj + 4) = func_020ef4c8(obj + 0x18);
+            *(s32 *)(state + 0x10) = *(s32 *)(obj + 4);
+            *(s32 *)(state + 0x14) = 0xc000;
+            func_0205440c(obj, 1);
+            *(u32 *)(obj + 0xac) &= ~1;
+            *(Vec3_0205366c *)(obj + 0x24) = *(Vec3_0205366c *)(obj + 0x18);
+            *(u16 *)(state + 6) = 1;
+        } else if (*(u16 *)(state + 0x26) == 34) {
+            if (func_02054a94(obj) == 1) {
+                *(u16 *)(state + 4) = zero;
+                state[1] = three;
+            }
+        } else if (func_02054800(obj) == 1) {
+            *(u16 *)(state + 4) = zero;
+            state[1] = three;
+        }
+        break;
+    case 42:
+    case 43:
+    case 44:
+        if (*(u16 *)(state + 6) == 0) {
+            s32 y = *(s32 *)(obj + 4) + 0x60000;
+            *(s32 *)obj = *(s32 *)(obj + 0x18);
+            *(s32 *)(obj + 4) = y;
+            *(s32 *)(obj + 8) = *(s32 *)(obj + 0x20);
+            func_0205440c(obj, 1);
+            *(u32 *)(obj + 0xac) &= ~1;
+            *(s32 *)(state + 0x10) = func_020ef4c8(obj);
+            *(u16 *)(state + 6) = 1;
+        } else if (*(u16 *)(state + 0x26) == 42) {
+            if (func_02054800(obj) == 1) {
+                *(u16 *)(state + 4) = zero;
+                state[1] = three;
+            }
+        } else if (*(u16 *)(state + 0x26) == 44) {
+            if (func_02054a94(obj) == 1) {
+                *(u16 *)(state + 4) = zero;
+                state[1] = three;
+            }
+        } else
+            func_0205530c(obj);
+        break;
+    case 101:
+    case 102:
+    case 103:
+    case 104:
+        if (*(u16 *)(state + 6) == 0) {
+            u8 *other_obj = *(u8 **)(data_02160204 + 0xe8);
+            while (other_obj) {
+                if (*(u8 **)(other_obj + 0xd0) && other_obj != obj) {
+                    if (func_0210c2f4(obj, other_obj) < (*(u16 *)(state + 0x22) << 12)) {
+                        u8 *other_state = *(u8 **)(other_obj + 0xd0);
+                        if (other_state[0x25] == 71 || other_state[0x25] == 81) {
+                            other_state[1] = three;
+                            *(Vec3_0205366c *)other_obj = *(Vec3_0205366c *)obj;
+                        }
+                    }
+                }
+                other_obj = *(u8 **)(other_obj + 0x134);
+            }
+            *(u16 *)(state + 6) = 1;
+        } else if (*(u16 *)(state + 0x26) == 102) {
+            if (func_02054800(obj) == 1) {
+                *(u16 *)(state + 4) = zero;
+                *(u16 *)(state + 6) = zero;
+                state[1] = 5;
+            }
+        } else if (*(u16 *)(state + 0x26) == 104) {
+            if (func_02054a94(obj) == 1) {
+                *(u16 *)(state + 4) = zero;
+                *(u16 *)(state + 6) = zero;
+                state[1] = 5;
+            }
+        } else if (*(u16 *)(state + 0x26) == 103)
+            func_0205530c(obj);
+        break;
+    case 22:
+        break;
+    case 50:
+        break;
+    case 51:
+        break;
+    case 52:
+        break;
+    case 53:
+        break;
+    case 61:
+        break;
+    case 71:
+        break;
+    case 81:
+        break;
+    case 91:
+        break;
+    case 124:
+        break;
+    case 122:
+        break;
+    case 133:
+        break;
+    case 62:
+        break;
+    case 73:
+        break;
+    case 82:
+        break;
+    case 83:
+        break;
+    case 93:
+        break;
+    case 112:
+        break;
+    case 123:
+        break;
+    case 132:
+        break;
+    }
 }
 
 void func_0205366c(u8 *arg0) {
