@@ -131,6 +131,7 @@ void func_02015a3c(void *base, u32 count, u32 size, s32 (*compare)(const void *,
 
 #pragma push
 #pragma optimization_level 3
+/* Parse one scanf conversion specifier after '%'; advance past it and fill out. */
 const u8 *func_02015b74(const u8 *input, ScanSpec_02015 *out)
 {
   ScanSpec_02015 spec = data_0213ec14;
@@ -149,7 +150,7 @@ const u8 *func_02015b74(const u8 *input, ScanSpec_02015 *out)
     next = *(++format);
     spec.suppress = 1;
   }
-  if ((((u32) next) >= 128) ? (0) : (data_0213eb14[next] & 8))
+  if ((((u32) next) >= 128) ? (0) : (data_0213eb14[next] & CTYPE_DIGIT))
   {
     spec.width = 0;
     do
@@ -158,7 +159,7 @@ const u8 *func_02015b74(const u8 *input, ScanSpec_02015 *out)
       next = *(++format);
       spec.width = width;
     }
-    while ((((u32) next) >= 128) ? (0) : (data_0213eb14[next] & 8));
+    while ((((u32) next) >= 128) ? (0) : (data_0213eb14[next] & CTYPE_DIGIT));
     if (spec.width == 0)
     {
       spec.conversion = 255;
