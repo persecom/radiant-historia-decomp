@@ -247,8 +247,9 @@ s32 func_020c9c3c(void) {
     return 2;
 }
 
+/* Initialize the battle entrance sequence, its callbacks, cameras, and two sprite effects. */
 void func_020c9cec(void) {
-u8 *obj;
+u8 *effectSprite;
 s32 zero,one,two;
 if(data_02160234)return;
 data_02160234=func_0210c594(0xb4,data_02155c3c);
@@ -282,20 +283,20 @@ func_02002fb0(zero,31,32767,zero,zero);
 func_020f40a4();func_020be784();func_020be874();
 func_020bf414(one);func_02120524(one);func_020eff5c(one);
 func_020e9eb0();
-obj=func_020ea100();two=2;
-func_020ea188(obj,one,two);
-*(u32*)(obj+4)=one;*(u32*)(obj+8)=one;
-*(s32*)(obj+28)=0x80000;*(s32*)(obj+32)=0x60000;*(s32*)(obj+36)=0x1f4000;
-*(u32*)(obj+24)|=1;
-func_02108680(*(void**)obj,3,one);
-func_021167f0(data_02160a80+0x3c,obj);
-obj=func_020ea100();
-func_020ea188(obj,5,two);
-*(u32*)(obj+4)=two;*(u32*)(obj+8)=two;
-*(s32*)(obj+28)=0x80000;*(s32*)(obj+32)=0x60000;*(s32*)(obj+36)=0x1f4000;
-*(u32*)(obj+24)|=1;
-func_02108680(*(void**)obj,3,one);
-func_021167f0(data_02160a80+0x3c,obj);
+effectSprite=func_020ea100();two=2;
+func_020ea188(effectSprite,one,two);
+*(u32*)(effectSprite+SCENE_SPRITE_ID)=one;*(u32*)(effectSprite+SCENE_SPRITE_GROUP)=one;
+*(s32*)(effectSprite+SCENE_SPRITE_X)=0x80000;*(s32*)(effectSprite+SCENE_SPRITE_Y)=0x60000;*(s32*)(effectSprite+SCENE_SPRITE_DEPTH)=0x1f4000;
+*(u32*)(effectSprite+SCENE_SPRITE_FLAGS)|=1;
+func_02108680(*(void**)effectSprite,3,one);
+func_021167f0(data_02160a80+0x3c,effectSprite);
+effectSprite=func_020ea100();
+func_020ea188(effectSprite,5,two);
+*(u32*)(effectSprite+SCENE_SPRITE_ID)=two;*(u32*)(effectSprite+SCENE_SPRITE_GROUP)=two;
+*(s32*)(effectSprite+SCENE_SPRITE_X)=0x80000;*(s32*)(effectSprite+SCENE_SPRITE_Y)=0x60000;*(s32*)(effectSprite+SCENE_SPRITE_DEPTH)=0x1f4000;
+*(u32*)(effectSprite+SCENE_SPRITE_FLAGS)|=1;
+func_02108680(*(void**)effectSprite,3,one);
+func_021167f0(data_02160a80+0x3c,effectSprite);
 func_021070c4();
 *(u32*)(data_02160234+0x90)=zero;
 *(u32*)(*(u8* volatile*)&data_0216020c+0xac)=zero;
