@@ -40,35 +40,36 @@ extern double func_0201dea0(double);
 extern double func_0201e69c(double);
 extern double func_0201e6b4(double);
 extern double func_0201e6c0(double, double);
-s32 func_02126f50(u8 *arg0,s32 arg1) {
-f32 val;
-if(arg1==0)return -960;
-if(arg1==3238200)return 0;
-switch(*(s8 *)(arg0+0x18)){
-default: case 0:
-val=200.0*func_0201e6b4((f64)((f32)arg1/3238200.0f));
+/* Convert fader gain to tenths of a decibel using its selected response curve. */
+s32 func_02126f50(u8 *fader,s32 gain) {
+f32 decibels;
+if(gain==0)return AUDIO_GAIN_SILENCE_DB10;
+if(gain==AUDIO_GAIN_FULL_SCALE)return 0;
+switch(*(s8 *)(fader+AUDIO_GAIN_CURVE_FIELD)){
+default: case AUDIO_GAIN_CURVE_LOG:
+decibels=200.0*func_0201e6b4((f64)((f32)gain/3238200.0f));
 break;
-case 1:
-val=-960.0f+960.0f*((f32)arg1/3238200.0f);
+case AUDIO_GAIN_CURVE_LINEAR:
+decibels=-960.0f+960.0f*((f32)gain/3238200.0f);
 break;
-case 2:
-val=3238200.0f*(f32)func_0201e518((f64)(1.57079637f*(f32)arg1/3238200.0f));
-val=200.0*func_0201e6b4((f64)(val/3238200.0f));
+case AUDIO_GAIN_CURVE_SINE:
+decibels=3238200.0f*(f32)func_0201e518((f64)(1.57079637f*(f32)gain/3238200.0f));
+decibels=200.0*func_0201e6b4((f64)(decibels/3238200.0f));
 break;
-case 3:
-val=3238200.0f*(1.0f-(f32)func_0201dea0((f64)(1.57079637f*(f32)arg1/3238200.0f)));
-val=200.0*func_0201e6b4((f64)(val/3238200.0f));
+case AUDIO_GAIN_CURVE_COSINE:
+decibels=3238200.0f*(1.0f-(f32)func_0201dea0((f64)(1.57079637f*(f32)gain/3238200.0f)));
+decibels=200.0*func_0201e6b4((f64)(decibels/3238200.0f));
 break;
-case 4:
+case AUDIO_GAIN_CURVE_EXPONENTIAL:
 {
-f32 scale=(f32)func_0201e6b4(960.0);
-val=0.0f-(f32)func_0201e6c0(10.0,(f64)(scale*(f32)(3238200-arg1)/3238200.0f));
+f32 logSilenceMagnitude=(f32)func_0201e6b4(960.0);
+decibels=0.0f-(f32)func_0201e6c0(10.0,(f64)(logSilenceMagnitude*(f32)(AUDIO_GAIN_FULL_SCALE-gain)/3238200.0f));
 }
 break;
 }
-if(val<=-960.0f)val=-960.0f;
-if(val>=0.0f)val=0.0f;
-return (s32)val;
+if(decibels<=-960.0f)decibels=-960.0f;
+if(decibels>=0.0f)decibels=0.0f;
+return (s32)decibels;
 }
 
 s32 func_0212716c(u8 *arg0, s32 arg1) {
@@ -155,15 +156,13 @@ void func_021273f0(void *arg0) {
 #pragma opt_propagation off
 BOOL func_02127404(void *arg0, void *arg1, void *arg2, s32 arg3) {
     void *p;
-    s32 v;
     if (*(s32 *)((u8 *)arg1 + 8) != 0) {
         p = func_02127dec(arg2, arg3 - 0xc);
     } else {
         p = func_02127a9c(*(void **)arg1, arg2, arg3 - 0xc);
     }
     *(void **)((u8 *)arg0 + 4) = p;
-    v = (s32)p;
-    if (v == 0) {
+    if (p == NULL) {
         func_02126c20(data_0215665c);
         return FALSE;
     }
