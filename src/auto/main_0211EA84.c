@@ -156,72 +156,85 @@ void func_0211ea84(u8 *ctx, s32 command) {
 
 /* Build a spherical billboard from the current matrix and execute its SBC stack options. */
 void func_0211eee0(u8 *renderState,s32 command){
-s32 matrix[16],inverseBaseView[16],inverseCamera[16];
-u32 restoreSlot,storeSlot;
-s32 zero=0;
-s32 commandSize=2;
-s32 *position=data_02156010,*scale=data_0215601c;
-s32 callbackTiming,skipCommand;
-if(*(u32 *)(renderState+8)&SBC_SKIP_BILLBOARD){
-if(command==SBC_BILLBOARD_RESTORE||command==SBC_BILLBOARD_STORE_RESTORE)commandSize++;
-if(command==SBC_BILLBOARD_STORE||command==SBC_BILLBOARD_STORE_RESTORE)commandSize++;
-*(u8 **)renderState+=commandSize;return;
-}
-if(command==SBC_BILLBOARD_RESTORE||command==SBC_BILLBOARD_STORE_RESTORE){
-commandSize++;
-if(!(*(u32 *)(renderState+8)&SBC_SUPPRESS_GEOMETRY)){
-if(command==SBC_BILLBOARD_RESTORE)restoreSlot=(*(u8 **)renderState)[2];else restoreSlot=(*(u8 **)renderState)[3];
-func_021205ec(SBC_MTX_RESTORE,&restoreSlot,1);
-}
-}
-callbackTiming=*(void **)(renderState+0x28)?renderState[0x93]:0;
-if(callbackTiming==SBC_CALLBACK_BEFORE){
-*(u32 *)(renderState+8)&=~SBC_CALLBACK_SKIP;
-(*(void (**)(void *))(renderState+0x28))(renderState);
-callbackTiming=*(void **)(renderState+0x28)?renderState[0x93]:0;
-skipCommand=*(u32 *)(renderState+8)&SBC_CALLBACK_SKIP;
-}else skipCommand=0;
-if(!(*(u32 *)(renderState+8)&SBC_SUPPRESS_GEOMETRY)&&!skipCommand){
-func_021204a8();
-*(volatile u32 *)0x4000400=0x151110;
-*(volatile u32 *)0x4000400=zero;
-*(volatile u32 *)0x4000400=zero;
-while(func_02002f3c(matrix)!=0){}
-if(*(u32 *)(data_021701fc+0xfc)&1){
-func_02001100(func_0211d878(),inverseBaseView);
-func_02001894(matrix,inverseBaseView,matrix);
-}else if(*(u32 *)(data_021701fc+0xfc)&2){
-func_02001100(data_02170248,inverseCamera);
-func_02001894(matrix,inverseCamera,matrix);
-}
-position[0]=matrix[12];position[1]=matrix[13];position[2]=matrix[14];
-scale[0]=func_02002214(matrix);scale[1]=func_02002214(matrix+4);scale[2]=func_02002214(matrix+8);
-if(*(u32 *)(data_021701fc+0xfc)&1){
-*(volatile u32 *)0x4000400=0x171012;
-func_02008e50(data_02155fe4,(void *)0x4000400,8);
-func_02008e50(func_0211d8ac(),(void *)0x4000400,0x30);
-*(volatile u32 *)0x4000400=0x1b19;
-func_02008e50(data_02155fec,(void *)0x4000400,0x3c);
-}else if(*(u32 *)(data_021701fc+0xfc)&2){
-*(volatile u32 *)0x4000400=0x171012;
-func_02008e50(data_02155fe4,(void *)0x4000400,8);
-func_02008e50(func_0211d7d4(),(void *)0x4000400,0x30);
-*(volatile u32 *)0x4000400=0x1b19;
-func_02008e50(data_02155fec,(void *)0x4000400,0x3c);
-}else func_02008e50(data_02155fe0,(void *)0x4000400,0x48);
-}
-if(callbackTiming==SBC_CALLBACK_AFTER){
-*(u32 *)(renderState+8)&=~SBC_CALLBACK_SKIP;
-(*(void (**)(void *))(renderState+0x28))(renderState);
-skipCommand=*(u32 *)(renderState+8)&SBC_CALLBACK_SKIP;
-}else skipCommand=0;
-if(command==SBC_BILLBOARD_STORE||command==SBC_BILLBOARD_STORE_RESTORE){
-commandSize++;
-if(!skipCommand&&!(*(u32 *)(renderState+8)&SBC_SUPPRESS_GEOMETRY)){
-storeSlot=(*(u8 **)renderState)[2];func_021205ec(SBC_MTX_STORE,&storeSlot,1);
-}
-}
-*(u8 **)renderState+=commandSize;
+    s32 matrix[16],inverseBaseView[16],inverseCamera[16];
+    u32 restoreSlot,storeSlot;
+    s32 zero=0;
+    s32 commandSize=2;
+    s32 *position=data_02156010,*scale=data_0215601c;
+    s32 callbackTiming,skipCommand;
+    if(*(u32 *)(renderState+8)&SBC_SKIP_BILLBOARD){
+        if(command==SBC_BILLBOARD_RESTORE||command==SBC_BILLBOARD_STORE_RESTORE)commandSize++;
+        if(command==SBC_BILLBOARD_STORE||command==SBC_BILLBOARD_STORE_RESTORE)commandSize++;
+        *(u8 **)renderState+=commandSize;
+        return;
+    }
+    if(command==SBC_BILLBOARD_RESTORE||command==SBC_BILLBOARD_STORE_RESTORE){
+        commandSize++;
+        if(!(*(u32 *)(renderState+8)&SBC_SUPPRESS_GEOMETRY)){
+            if(command==SBC_BILLBOARD_RESTORE)restoreSlot=(*(u8 **)renderState)[2];
+            else restoreSlot=(*(u8 **)renderState)[3];
+            func_021205ec(SBC_MTX_RESTORE,&restoreSlot,1);
+        }
+    }
+    callbackTiming=*(void **)(renderState+0x28)?renderState[0x93]:0;
+    if(callbackTiming==SBC_CALLBACK_BEFORE){
+        *(u32 *)(renderState+8)&=~SBC_CALLBACK_SKIP;
+        (*(void (**)(void *))(renderState+0x28))(renderState);
+        callbackTiming=*(void **)(renderState+0x28)?renderState[0x93]:0;
+        skipCommand=*(u32 *)(renderState+8)&SBC_CALLBACK_SKIP;
+    }
+    else skipCommand=0;
+    if(!(*(u32 *)(renderState+8)&SBC_SUPPRESS_GEOMETRY)&&!skipCommand){
+        func_021204a8();
+        *(volatile u32 *)0x4000400=0x151110;
+        *(volatile u32 *)0x4000400=zero;
+        *(volatile u32 *)0x4000400=zero;
+        while(func_02002f3c(matrix)!=0){
+        }
+        if(*(u32 *)(data_021701fc+0xfc)&1){
+            func_02001100(func_0211d878(),inverseBaseView);
+            func_02001894(matrix,inverseBaseView,matrix);
+        }
+        else if(*(u32 *)(data_021701fc+0xfc)&2){
+            func_02001100(data_02170248,inverseCamera);
+            func_02001894(matrix,inverseCamera,matrix);
+        }
+        position[0]=matrix[12];
+        position[1]=matrix[13];
+        position[2]=matrix[14];
+        scale[0]=func_02002214(matrix);
+        scale[1]=func_02002214(matrix+4);
+        scale[2]=func_02002214(matrix+8);
+        if(*(u32 *)(data_021701fc+0xfc)&1){
+            *(volatile u32 *)0x4000400=0x171012;
+            func_02008e50(data_02155fe4,(void *)0x4000400,8);
+            func_02008e50(func_0211d8ac(),(void *)0x4000400,0x30);
+            *(volatile u32 *)0x4000400=0x1b19;
+            func_02008e50(data_02155fec,(void *)0x4000400,0x3c);
+        }
+        else if(*(u32 *)(data_021701fc+0xfc)&2){
+            *(volatile u32 *)0x4000400=0x171012;
+            func_02008e50(data_02155fe4,(void *)0x4000400,8);
+            func_02008e50(func_0211d7d4(),(void *)0x4000400,0x30);
+            *(volatile u32 *)0x4000400=0x1b19;
+            func_02008e50(data_02155fec,(void *)0x4000400,0x3c);
+        }
+        else func_02008e50(data_02155fe0,(void *)0x4000400,0x48);
+    }
+    if(callbackTiming==SBC_CALLBACK_AFTER){
+        *(u32 *)(renderState+8)&=~SBC_CALLBACK_SKIP;
+        (*(void (**)(void *))(renderState+0x28))(renderState);
+        skipCommand=*(u32 *)(renderState+8)&SBC_CALLBACK_SKIP;
+    }
+    else skipCommand=0;
+    if(command==SBC_BILLBOARD_STORE||command==SBC_BILLBOARD_STORE_RESTORE){
+        commandSize++;
+        if(!skipCommand&&!(*(u32 *)(renderState+8)&SBC_SUPPRESS_GEOMETRY)){
+            storeSlot=(*(u8 **)renderState)[2];
+            func_021205ec(SBC_MTX_STORE,&storeSlot,1);
+        }
+    }
+    *(u8 **)renderState+=commandSize;
 }
 
 extern s32 data_02156058[];
