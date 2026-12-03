@@ -134,52 +134,53 @@ void func_0209f3a0(s32 mode) {
     }
 }
 
-s32 func_0209f424(s32 arg0) {
-    u8 *p = data_021600b0;
-    if (arg0 == 0) {
-        *(s16 *)(p + 0x11c) += 1;
-        *(s16 *)(p + 0x118) = (*(s16 *)(p + 0x11c) * 100) / 8;
-        *(s16 *)(p + 0x11a) = (*(s16 *)(p + 0x11c) * 256) / 8;
-        *(s16 *)(p + 0x11e) = (*(s16 *)(p + 0x11c) * 10) / 8 + 21;
-        *(s16 *)(p + 0x120) = 232 - (*(s16 *)(p + 0x11c) * 40) / 8;
-        *(s16 *)(p + 0x122) = (*(s16 *)(p + 0x11c) * 40) / 8 - 40;
-        *(s16 *)(p + 0x124) = 100 - (*(s16 *)(p + 0x11c) * 100) / 8;
-        if (*(s16 *)(p + 0x11c) > 8) {
-            *(s16 *)(p + 0x118) = 100;
-            *(s16 *)(p + 0x11a) = 256;
-            *(s16 *)(p + 0x11c) = 8;
-            *(s16 *)(p + 0x11e) = 31;
-            *(s16 *)(p + 0x120) = 192;
-            *(s16 *)(p + 0x122) = 0;
-            *(s16 *)(p + 0x124) = 0;
+s32 func_0209f424(s32 mode) {
+    /* Advance or snap the menu panel's eight-frame slide, scale, and brightness animation. */
+    u8 *menu = data_021600b0;
+    if (mode == MENU_PANEL_OPEN) {
+        *(s16 *)(menu + MENU_PANEL_FRAME) += 1;
+        *(s16 *)(menu + MENU_PANEL_SCALE_PERCENT) = (*(s16 *)(menu + MENU_PANEL_FRAME) * 100) / MENU_PANEL_ANIMATION_FRAMES;
+        *(s16 *)(menu + MENU_PANEL_SLIDE) = (*(s16 *)(menu + MENU_PANEL_FRAME) * 256) / MENU_PANEL_ANIMATION_FRAMES;
+        *(s16 *)(menu + MENU_PANEL_BRIGHTNESS) = (*(s16 *)(menu + MENU_PANEL_FRAME) * 10) / MENU_PANEL_ANIMATION_FRAMES + 21;
+        *(s16 *)(menu + MENU_PANEL_RIGHT_X) = 232 - (*(s16 *)(menu + MENU_PANEL_FRAME) * 40) / MENU_PANEL_ANIMATION_FRAMES;
+        *(s16 *)(menu + MENU_PANEL_LEFT_X) = (*(s16 *)(menu + MENU_PANEL_FRAME) * 40) / MENU_PANEL_ANIMATION_FRAMES - 40;
+        *(s16 *)(menu + MENU_PANEL_EXTRA_X) = 100 - (*(s16 *)(menu + MENU_PANEL_FRAME) * 100) / MENU_PANEL_ANIMATION_FRAMES;
+        if (*(s16 *)(menu + MENU_PANEL_FRAME) > MENU_PANEL_ANIMATION_FRAMES) {
+            *(s16 *)(menu + MENU_PANEL_SCALE_PERCENT) = 100;
+            *(s16 *)(menu + MENU_PANEL_SLIDE) = 256;
+            *(s16 *)(menu + MENU_PANEL_FRAME) = MENU_PANEL_ANIMATION_FRAMES;
+            *(s16 *)(menu + MENU_PANEL_BRIGHTNESS) = 31;
+            *(s16 *)(menu + MENU_PANEL_RIGHT_X) = 192;
+            *(s16 *)(menu + MENU_PANEL_LEFT_X) = 0;
+            *(s16 *)(menu + MENU_PANEL_EXTRA_X) = 0;
             return 1;
         }
-    } else if (arg0 == 1) {
-        *(s16 *)(p + 0x11c) -= 1;
-        *(s16 *)(p + 0x118) = (*(s16 *)(p + 0x11c) * 100) / 8;
-        *(s16 *)(p + 0x11a) = (*(s16 *)(p + 0x11c) * 256) / 8;
-        *(s16 *)(p + 0x11e) = (*(s16 *)(p + 0x11c) * 10) / 8 + 21;
-        *(s16 *)(p + 0x120) = 232 - (*(s16 *)(p + 0x11c) * 40) / 8;
-        *(s16 *)(p + 0x122) = (*(s16 *)(p + 0x11c) * 40) / 8 - 40;
-        *(s16 *)(p + 0x124) = 100 - (*(s16 *)(p + 0x11c) * 100) / 8;
-        if (*(s16 *)(p + 0x11c) < 0) {
-            *(s16 *)(p + 0x118) = 1;
-            *(s16 *)(p + 0x11a) = 0;
-            *(s16 *)(p + 0x11c) = 0;
-            *(s16 *)(p + 0x11e) = 0;
-            *(s16 *)(p + 0x120) = 0;
-            *(s16 *)(p + 0x122) = 0;
-            *(s16 *)(p + 0x124) = 0;
+    } else if (mode == MENU_PANEL_CLOSE) {
+        *(s16 *)(menu + MENU_PANEL_FRAME) -= 1;
+        *(s16 *)(menu + MENU_PANEL_SCALE_PERCENT) = (*(s16 *)(menu + MENU_PANEL_FRAME) * 100) / MENU_PANEL_ANIMATION_FRAMES;
+        *(s16 *)(menu + MENU_PANEL_SLIDE) = (*(s16 *)(menu + MENU_PANEL_FRAME) * 256) / MENU_PANEL_ANIMATION_FRAMES;
+        *(s16 *)(menu + MENU_PANEL_BRIGHTNESS) = (*(s16 *)(menu + MENU_PANEL_FRAME) * 10) / MENU_PANEL_ANIMATION_FRAMES + 21;
+        *(s16 *)(menu + MENU_PANEL_RIGHT_X) = 232 - (*(s16 *)(menu + MENU_PANEL_FRAME) * 40) / MENU_PANEL_ANIMATION_FRAMES;
+        *(s16 *)(menu + MENU_PANEL_LEFT_X) = (*(s16 *)(menu + MENU_PANEL_FRAME) * 40) / MENU_PANEL_ANIMATION_FRAMES - 40;
+        *(s16 *)(menu + MENU_PANEL_EXTRA_X) = 100 - (*(s16 *)(menu + MENU_PANEL_FRAME) * 100) / MENU_PANEL_ANIMATION_FRAMES;
+        if (*(s16 *)(menu + MENU_PANEL_FRAME) < 0) {
+            *(s16 *)(menu + MENU_PANEL_SCALE_PERCENT) = 1;
+            *(s16 *)(menu + MENU_PANEL_SLIDE) = 0;
+            *(s16 *)(menu + MENU_PANEL_FRAME) = 0;
+            *(s16 *)(menu + MENU_PANEL_BRIGHTNESS) = 0;
+            *(s16 *)(menu + MENU_PANEL_RIGHT_X) = 0;
+            *(s16 *)(menu + MENU_PANEL_LEFT_X) = 0;
+            *(s16 *)(menu + MENU_PANEL_EXTRA_X) = 0;
             return 1;
         }
-    } else if (arg0 == 2) {
-        *(s16 *)(p + 0x118) = 100;
-        *(s16 *)(p + 0x11a) = 256;
-        *(s16 *)(p + 0x11c) = 8;
-        *(s16 *)(p + 0x11e) = 31;
-        *(s16 *)(p + 0x120) = 192;
-        *(s16 *)(p + 0x122) = 0;
-        *(s16 *)(p + 0x124) = 0;
+    } else if (mode == MENU_PANEL_SHOW) {
+        *(s16 *)(menu + MENU_PANEL_SCALE_PERCENT) = 100;
+        *(s16 *)(menu + MENU_PANEL_SLIDE) = 256;
+        *(s16 *)(menu + MENU_PANEL_FRAME) = MENU_PANEL_ANIMATION_FRAMES;
+        *(s16 *)(menu + MENU_PANEL_BRIGHTNESS) = 31;
+        *(s16 *)(menu + MENU_PANEL_RIGHT_X) = 192;
+        *(s16 *)(menu + MENU_PANEL_LEFT_X) = 0;
+        *(s16 *)(menu + MENU_PANEL_EXTRA_X) = 0;
         return 1;
     }
     return 0;
