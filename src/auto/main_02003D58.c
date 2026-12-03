@@ -201,7 +201,7 @@ void func_02004364(void) {
 }
 
 #pragma push
-#pragma opt_lifetimes off
+#pragma opt_schedule off
 #pragma optimization_level 4
 void func_0200439c(void) {
 s32 val = func_02005418();
@@ -370,35 +370,36 @@ void func_02004810(u32 arg0) {
     }
 }
 
-void func_020048a8(s32 arg0) {
-data_0215cd60[0]=(data_0215cd60[0]|data_0215cd60[1])&~arg0;
-data_0215cd60[1]=arg0;
-switch(arg0) {
+void func_020048a8(s32 bankMask) {
+    /* Map the selected banks to main-engine backgrounds and return unused banks to LCDC. */
+data_0215cd60[VRAM_ALLOCATION_LCDC]=(data_0215cd60[VRAM_ALLOCATION_LCDC]|data_0215cd60[VRAM_ALLOCATION_MAIN_BG])&~bankMask;
+data_0215cd60[VRAM_ALLOCATION_MAIN_BG]=bankMask;
+switch(bankMask) {
 case 0: break;
-case 8: *(volatile u8 *)0x04000243=0x81; break;
-case 12: *(volatile u8 *)0x04000243=0x89;
-case 4: *(volatile u8 *)0x04000242=0x81; break;
-case 14: *(volatile u8 *)0x04000243=0x91;
-case 6: *(volatile u8 *)0x04000242=0x89;
-case 2: *(volatile u8 *)0x04000241=0x81; break;
-case 15: *(volatile u8 *)0x04000243=0x99;
-case 7: *(volatile u8 *)0x04000242=0x91;
-case 3: *(volatile u8 *)0x04000241=0x89;
-case 1: *(volatile u8 *)0x04000240=0x81; break;
-case 11: *(volatile u8 *)0x04000240=0x81; *(volatile u8 *)0x04000241=0x89; *(volatile u8 *)0x04000243=0x91; break;
-case 13: *(volatile u8 *)0x04000243=0x91;
-case 5: *(volatile u8 *)0x04000240=0x81; *(volatile u8 *)0x04000242=0x89; break;
-case 9: *(volatile u8 *)0x04000240=0x81; *(volatile u8 *)0x04000243=0x89; break;
-case 10: *(volatile u8 *)0x04000241=0x81; *(volatile u8 *)0x04000243=0x89; break;
-case 0x70: *(volatile u8 *)0x04000246=0x99;
-case 0x30: *(volatile u8 *)0x04000245=0x91;
-case 0x10: *(volatile u8 *)0x04000244=0x81; break;
-case 0x50: *(volatile u8 *)0x04000246=0x91; *(volatile u8 *)0x04000244=0x81; break;
-case 0x60: *(volatile u8 *)0x04000246=0x89;
-case 0x20: *(volatile u8 *)0x04000245=0x81; break;
-case 0x40: *(volatile u8 *)0x04000246=0x81; break;
+case 8: *(volatile u8 *)VRAM_CONTROL_D=VRAM_MAIN_BG_OFFSET_0; break;
+case 12: *(volatile u8 *)VRAM_CONTROL_D=VRAM_MAIN_BG_OFFSET_1;
+case 4: *(volatile u8 *)VRAM_CONTROL_C=VRAM_MAIN_BG_OFFSET_0; break;
+case 14: *(volatile u8 *)VRAM_CONTROL_D=VRAM_MAIN_BG_OFFSET_2;
+case 6: *(volatile u8 *)VRAM_CONTROL_C=VRAM_MAIN_BG_OFFSET_1;
+case 2: *(volatile u8 *)VRAM_CONTROL_B=VRAM_MAIN_BG_OFFSET_0; break;
+case 15: *(volatile u8 *)VRAM_CONTROL_D=VRAM_MAIN_BG_OFFSET_3;
+case 7: *(volatile u8 *)VRAM_CONTROL_C=VRAM_MAIN_BG_OFFSET_2;
+case 3: *(volatile u8 *)VRAM_CONTROL_B=VRAM_MAIN_BG_OFFSET_1;
+case 1: *(volatile u8 *)VRAM_CONTROL_A=VRAM_MAIN_BG_OFFSET_0; break;
+case 11: *(volatile u8 *)VRAM_CONTROL_A=VRAM_MAIN_BG_OFFSET_0; *(volatile u8 *)VRAM_CONTROL_B=VRAM_MAIN_BG_OFFSET_1; *(volatile u8 *)VRAM_CONTROL_D=VRAM_MAIN_BG_OFFSET_2; break;
+case 13: *(volatile u8 *)VRAM_CONTROL_D=VRAM_MAIN_BG_OFFSET_2;
+case 5: *(volatile u8 *)VRAM_CONTROL_A=VRAM_MAIN_BG_OFFSET_0; *(volatile u8 *)VRAM_CONTROL_C=VRAM_MAIN_BG_OFFSET_1; break;
+case 9: *(volatile u8 *)VRAM_CONTROL_A=VRAM_MAIN_BG_OFFSET_0; *(volatile u8 *)VRAM_CONTROL_D=VRAM_MAIN_BG_OFFSET_1; break;
+case 10: *(volatile u8 *)VRAM_CONTROL_B=VRAM_MAIN_BG_OFFSET_0; *(volatile u8 *)VRAM_CONTROL_D=VRAM_MAIN_BG_OFFSET_1; break;
+case 0x70: *(volatile u8 *)VRAM_CONTROL_G=VRAM_MAIN_BG_OFFSET_3;
+case 0x30: *(volatile u8 *)VRAM_CONTROL_F=VRAM_MAIN_BG_OFFSET_2;
+case 0x10: *(volatile u8 *)VRAM_CONTROL_E=VRAM_MAIN_BG_OFFSET_0; break;
+case 0x50: *(volatile u8 *)VRAM_CONTROL_G=VRAM_MAIN_BG_OFFSET_2; *(volatile u8 *)VRAM_CONTROL_E=VRAM_MAIN_BG_OFFSET_0; break;
+case 0x60: *(volatile u8 *)VRAM_CONTROL_G=VRAM_MAIN_BG_OFFSET_1;
+case 0x20: *(volatile u8 *)VRAM_CONTROL_F=VRAM_MAIN_BG_OFFSET_0; break;
+case 0x40: *(volatile u8 *)VRAM_CONTROL_G=VRAM_MAIN_BG_OFFSET_0; break;
 }
-func_02004810(data_0215cd60[0]);
+func_02004810(data_0215cd60[VRAM_ALLOCATION_LCDC]);
 }
 
 void func_02004aac(s32 arg0) {
