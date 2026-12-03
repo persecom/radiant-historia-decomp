@@ -5238,7 +5238,7 @@ data_02140e64 kind:data(any) addr:0x02140e64
 data_02140e88 kind:data(any) addr:0x02140e88
 data_02140ec0 kind:data(any) addr:0x02140ec0
 data_02140ef8 kind:data(any) addr:0x02140ef8
-data_02140f08 kind:data(any) addr:0x02140f08
+gItemListRowStyles kind:data(any) addr:0x02140f08
 data_02140f18 kind:data(any) addr:0x02140f18
 data_02140f2c kind:data(any) addr:0x02140f2c
 data_02140f40 kind:data(any) addr:0x02140f40

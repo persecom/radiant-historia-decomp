@@ -8,7 +8,7 @@ typedef struct {
 extern const Unk_0208f7a0_10 gItemListTabSprite, gItemListTypeIcon, gItemListQtyMark;
 typedef struct { s32 data[4]; } Unk_0208eef4_4;
 typedef struct { u8 data[80]; } Unk_0208eef4_80;
-extern const Unk_0208eef4_4 data_02140f08;
+extern const Unk_0208eef4_4 gItemListRowStyles;
 extern const Unk_0208f7a0_10 data_02141044;
 extern const Unk_0208f7a0_10 data_02141030;
 extern u8 *data_0216010c;
@@ -36,7 +36,7 @@ void draw_item_list(s16 x, s16 y, s16 z)
   Unk_0208f7a0_10 top = gItemListTabSprite;
   Unk_0208f7a0_10 icon = gItemListTypeIcon;
   Unk_0208f7a0_10 amount = gItemListQtyMark;
-  Unk_0208eef4_4 styles = data_02140f08;
+  Unk_0208eef4_4 styles = gItemListRowStyles;
   u8 count = 6;
   u8 *base = data_0216010c;
   u8 offset = base[0x50d7] - base[0x50d6];
