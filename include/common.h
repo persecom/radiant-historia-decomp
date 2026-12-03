@@ -19,6 +19,16 @@ typedef int BOOL;
 /* Signed 16-bit PCM saturation limits used after crossfading samples. */
 enum Pcm16Limits { PCM16_MAX = 0x7fff, PCM16_MIN = -0x8000 };
 
+/* IEEE-754 binary64 high-word fields and the math library domain error code. */
+enum DoubleWordConstants {
+    DOUBLE_HIGH_MIN_NORMAL = 0x00100000,
+    DOUBLE_HIGH_ABS_MASK = 0x7fffffff,
+    DOUBLE_HIGH_INFINITY = 0x7ff00000,
+    DOUBLE_HIGH_FRACTION_MASK = 0x000fffff,
+    DOUBLE_EXPONENT_BIAS = 1023, DOUBLE_EXPONENT_SHIFT = 20,
+    MATH_DOMAIN_ERROR = 33
+};
+
 enum ActorLinkedPartFlags {
     ACTOR_FLAGS_OFFSET = 0x80,
     ACTOR_FLAG_1000 = 0x1000
