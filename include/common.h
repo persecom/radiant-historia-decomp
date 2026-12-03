@@ -39,6 +39,16 @@ typedef struct FxPulseEffect {
     u8 unk_36[0x12];
     s32 finished;
 } FxPulseEffect;
+/* Inclusive X/Z entry rectangles link field event or entry-script triggers. */
+enum FieldEntryTriggerLayout {
+    FIELD_ENTRY_MIN_X = 0, FIELD_ENTRY_MIN_Z = 4,
+    FIELD_ENTRY_MAX_X = 8, FIELD_ENTRY_MAX_Z = 12,
+    FIELD_ENTRY_EVENT_GROUP = 0x10, FIELD_ENTRY_SCRIPT_ID = 0x12,
+    FIELD_ENTRY_NEXT = 0x18, FIELD_ENTRY_LIST = 0xac,
+    FIELD_ENTRY_PLAYER_FLAGS = 0xac, FIELD_ENTRY_DISABLED = 0x400,
+    FIELD_ENTRY_SCRIPT_STATE = 0x1c1
+};
+
 /* Inventory CSV records retain unidentified columns at their byte offsets. */
 enum InventoryCsvLayout {
     INVENTORY_CSV_CATEGORY = 1,
