@@ -8,11 +8,7 @@ typedef struct { u8 a, b, c, d, e; } FormatText5;
 typedef struct { u8 a, b, c, d; } FormatText4;
 
 
-typedef struct {
-    u8 padding, sign, unk2, alternate, unk4, conversion;
-    u16 unk6;
-    s32 width, precision;
-} FormatSpec;
+#include "runtime_format.h"
 
 extern const u16 data_0213eb14[];
 u8 *func_020139a4(u8 *fmt, s32 **argp, FormatSpec *out) {
