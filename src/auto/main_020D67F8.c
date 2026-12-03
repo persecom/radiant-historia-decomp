@@ -34,60 +34,117 @@ extern void actor_set_anim_state(void *, s32, s32);
 extern void *func_0202fb50(s32, s32);
 extern void func_021167f0(void *, void *);
 #pragma optimization_level 0
+/* Spawn the active 3-slot battle party: create actors, attach UserTrick skills, sort, and link into the battle list. */
 void func_020d67f8(void) {
-D67Actor *p=0;u8 *info=0;u8 i;u8 *unused=0;u8 *node=0;u8 *next=0;u8 *list=0;u16 id;u8 j;void *file=0;u8 temp[12];int unused2;u16 index;u8 found;
-func_021167ac(temp,0x30);
-file=func_021092d8(data_021513c0);
-for(j=0;j<3;j++){
-if(!func_020bd490(0,j))continue;
-*(u16 *)&data_02160248=(u16)(s32)j;*(int *)((u8 *)&data_02160248+12)=1;
-id=func_020bd490(1,j);
-func_020d6f58(id);
-p=*(D67Actor **)((u8 *)&data_02160248+4);
-p->id=id;
-p->object=func_020de160();
-func_020de190(p->object,p->type);
-if(func_020bd490(2,j)==0)p->info=func_0202ffb0((u8)func_020bd490(3,j));
-else p->info=func_0202ffb0((u8)(id-1));
-if(func_020bd490(4,j)){actor_set_anim_state(p,6,0);*(int *)(p->info+0x70)=0;*(int *)(p->info+4)=0;}
-*(u16 *)(p->info+0x56)=*(u16 *)((u8 *)&data_02160248+2);
-*p->info=0;
-p->list=func_02064be8();
-unused2=0;
-if(id<99){
-if(func_020bd490(2,j)==0)info=func_02021f10(func_020bd490(3,j));
-else info=func_02021f10((u8)(id-1));
-if(info){
-for(i=0;i<30;i++){
-if((info+i)[0x4e]){
-if((info+i)[0x4e]==11)func_02064fd0(p->list,id,(info+i)[0x4e],-1,file);
-else func_02064fd0(p->list,id,(info+i)[0x4e],i,file);
-}}
-for(i=0;i<15;i++){if((info+i)[0x6c])func_02064fd0(p->list,id,(info+i)[0x6c],(s16)(i+100),file);}
-}else func_02064fd0(p->list,id,11,-1,file);
-if(info){
-for(i=0;i<30;i++){if((info+i)[0x4e])++(*p->list);}
-for(i=0;i<15;i++){if((info+i)[0x6c])++(p->list)[2];}
-}else *p->list=1;
-func_02064fd0(p->list,id,3,-1,file);
-func_02064fd0(p->list,id,4,-1,file);
-list=p->list;index=0;
-while(*(u16 *)(list+12)){
-found=0;node=*(u8 **)(list+4);
-while(node){next=*(u8 **)(node+0x34);
-if(*(s16 *)(node+0x26)==index){linked_list_remove(list+4,node);func_021167f0(temp,node);found=1;break;}
-node=next;}
-if(!found)index++;
-}
-node=*(u8 **)temp;
-while(*(u16 *)(temp+8)){
-next=*(u8 **)(node+0x34);linked_list_remove(temp,node);func_021167f0(list+4,node);node=next;
-}
-if(*(u16 *)(temp+8)) { (void)0; }
-}
-func_021167f0(data_02160a6c+0xac,p);
-}
-if(file){func_021093b0(file);file=0;}
+    D67Actor *actor = 0;
+    u8 *party = 0;
+    u8 i;
+    u8 *unused = 0;
+    u8 *node = 0;
+    u8 *next = 0;
+    u8 *skill_list = 0;
+    u16 char_id;
+    u8 slot;
+    void *trick_csv = 0;
+    u8 sorted[12];
+    int unused2;
+    u16 sort_index;
+    u8 found;
+
+    func_021167ac(sorted, 0x30);
+    trick_csv = func_021092d8(data_021513c0);
+    for (slot = 0; slot < 3; slot++) {
+        if (!func_020bd490(0, slot))
+            continue;
+        *(u16 *)&data_02160248 = (u16)(s32)slot;
+        *(int *)((u8 *)&data_02160248 + 12) = 1;
+        char_id = func_020bd490(1, slot);
+        func_020d6f58(char_id);
+        actor = *(D67Actor **)((u8 *)&data_02160248 + 4);
+        actor->id = char_id;
+        actor->object = func_020de160();
+        func_020de190(actor->object, actor->type);
+        if (func_020bd490(2, slot) == 0)
+            actor->info = func_0202ffb0((u8)func_020bd490(3, slot));
+        else
+            actor->info = func_0202ffb0((u8)(char_id - 1));
+        if (func_020bd490(4, slot)) {
+            actor_set_anim_state(actor, 6, 0);
+            *(int *)(actor->info + 0x70) = 0;
+            *(int *)(actor->info + 4) = 0;
+        }
+        *(u16 *)(actor->info + 0x56) = *(u16 *)((u8 *)&data_02160248 + 2);
+        *actor->info = 0;
+        actor->list = func_02064be8();
+        unused2 = 0;
+        if (char_id < 99) {
+            if (func_020bd490(2, slot) == 0)
+                party = func_02021f10(func_020bd490(3, slot));
+            else
+                party = func_02021f10((u8)(char_id - 1));
+            if (party) {
+                for (i = 0; i < 30; i++) {
+                    if ((party + i)[0x4e]) {
+                        if ((party + i)[0x4e] == 11)
+                            func_02064fd0(actor->list, char_id, (party + i)[0x4e], -1, trick_csv);
+                        else
+                            func_02064fd0(actor->list, char_id, (party + i)[0x4e], i, trick_csv);
+                    }
+                }
+                for (i = 0; i < 15; i++) {
+                    if ((party + i)[0x6c])
+                        func_02064fd0(actor->list, char_id, (party + i)[0x6c], (s16)(i + 100), trick_csv);
+                }
+            } else
+                func_02064fd0(actor->list, char_id, 11, -1, trick_csv);
+            if (party) {
+                for (i = 0; i < 30; i++) {
+                    if ((party + i)[0x4e])
+                        ++(*actor->list);
+                }
+                for (i = 0; i < 15; i++) {
+                    if ((party + i)[0x6c])
+                        ++(actor->list)[2];
+                }
+            } else
+                *actor->list = 1;
+            func_02064fd0(actor->list, char_id, 3, -1, trick_csv);
+            func_02064fd0(actor->list, char_id, 4, -1, trick_csv);
+            skill_list = actor->list;
+            sort_index = 0;
+            while (*(u16 *)(skill_list + 12)) {
+                found = 0;
+                node = *(u8 **)(skill_list + 4);
+                while (node) {
+                    next = *(u8 **)(node + 0x34);
+                    if (*(s16 *)(node + 0x26) == sort_index) {
+                        linked_list_remove(skill_list + 4, node);
+                        func_021167f0(sorted, node);
+                        found = 1;
+                        break;
+                    }
+                    node = next;
+                }
+                if (!found)
+                    sort_index++;
+            }
+            node = *(u8 **)sorted;
+            while (*(u16 *)(sorted + 8)) {
+                next = *(u8 **)(node + 0x34);
+                linked_list_remove(sorted, node);
+                func_021167f0(skill_list + 4, node);
+                node = next;
+            }
+            if (*(u16 *)(sorted + 8)) {
+                (void)0;
+            }
+        }
+        func_021167f0(data_02160a6c + 0xac, actor);
+    }
+    if (trick_csv) {
+        func_021093b0(trick_csv);
+        trick_csv = 0;
+    }
 }
 #pragma optimization_level 4
 
