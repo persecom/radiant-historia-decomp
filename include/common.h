@@ -17,6 +17,12 @@ typedef int BOOL;
 
 /* Buffered file reader uses 2 KiB sectors and a vtable-backed destination queue. */
 /* Event script tasks retain raw offsets where related object types remain unknown. */
+enum MenuFrameLayout {
+    MENU_FRAME_PHASE = 0x3434,
+    MENU_FRAME_MODE = 0x3438,
+    MENU_FRAME_VARIANT = 0x3440
+};
+
 enum AudioStreamPlayerLayout {
     AUDIO_PLAYER_STATE = 1,
     AUDIO_PLAYER_MODE = 2,
