@@ -22,29 +22,30 @@ s32 func_02120e30(void *, void *);
 s32 func_0212251c(s32 *, const s16 *, const s16 *, u32);
 void func_02002274(s32 *, s32 *);
 #pragma opt_propagation off
-void func_021221e4(s32 *out, s32 time, u32 *track, u8 *base)
+void func_021221e4(s32 *rotation, s32 frameTime, AnimationRotationTrack *track, u8 *animation)
 {
-  s32 a[9];
-  s32 b[9];
-  u32 offsetB;
-  u32 offsetA;
-  u32 next;
-  s32 frac;
-  s32 step;
-  u16 *indices;
+  /* Sample compressed rotation keys, interpolate normalized rows, and reconstruct the third row if needed. */
+  s32 rotationA[9];
+  s32 rotationB[9];
+  u32 packedKeysOffset;
+  u32 pivotKeysOffset;
+  u32 nextFrame;
+  s32 fraction;
+  s32 frameStep;
+  u16 *keyIndices;
   u32 frame;
   u32 flags;
-  s32 result = 0;
-  indices = (u16 *) (base + track[1]);
-  frame = time >> 12;
-  offsetA = *((u32 *) (base + 12));
-  offsetB = *((u32 *) (base + 16));
-  flags = track[0];
-  if (frame == ((*((u16 *) (base + 4))) - 1))
+  s32 needsCrossProduct = 0;
+  keyIndices = (u16 *) (animation + track->keyIndicesOffset);
+  frame = frameTime >> 12;
+  pivotKeysOffset = *((u32 *) (animation + 12));
+  packedKeysOffset = *((u32 *) (animation + 16));
+  flags = track->flags;
+  if (frame == ((*((u16 *) (animation + 4))) - 1))
   {
-    if (flags & 0xc0000000)
+    if (flags & ANIMATION_TRACK_STEP_MASK)
     {
-      if (flags & 0x40000000)
+      if (flags & ANIMATION_TRACK_STEP_2)
       {
         frame = (frame & 1) + (frame >> 1);
       }
@@ -53,93 +54,93 @@ void func_021221e4(s32 *out, s32 time, u32 *track, u8 *base)
         frame = (frame & 3) + (frame >> 2);
       }
     }
-    if ((*((u32 *) (base + 8))) & 2)
+    if ((*((u32 *) (animation + 8))) & 2)
     {
-      next = 0;
-      goto unit;
+      nextFrame = 0;
+      goto sampleAdjacentFrames;
     }
-    if (func_0212251c(out, (s16 *) (base + offsetA), (s16 *) (base + offsetB), indices[frame]))
+    if (func_0212251c(rotation, (s16 *) (animation + pivotKeysOffset), (s16 *) (animation + packedKeysOffset), keyIndices[frame]))
     {
       s32 x, y, z;
       s32 ax, ay, az, bx, by, bz;
-      ax = out[0]; bx = out[3]; bz = out[5];
-      ay = out[1]; az = out[2]; by = out[4];
+      ax = rotation[0]; bx = rotation[3]; bz = rotation[5];
+      ay = rotation[1]; az = rotation[2]; by = rotation[4];
       x = ((ay * bz) - (az * by)) >> 12;
       y = ((az * bx) - (ax * bz)) >> 12;
       z = ((ax * by) - (ay * bx)) >> 12;
-      out[6] = x; out[7] = y; out[8] = z;
+      rotation[6] = x; rotation[7] = y; rotation[8] = z;
     }
     else
     {
-      func_02002274(out + 6, out + 6);
+      func_02002274(rotation + 6, rotation + 6);
     }
     return;
   }
-  if (flags & 0xc0000000)
+  if (flags & ANIMATION_TRACK_STEP_MASK)
   {
-    u32 limit = (flags & 0x1fff0000) >> 16;
-    if (flags & 0x40000000)
+    u32 lastStepFrame = (flags & ANIMATION_TRACK_LAST_FRAME_MASK) >> 16;
+    if (flags & ANIMATION_TRACK_STEP_2)
     {
-      if (frame >= limit)
+      if (frame >= lastStepFrame)
       {
-        frame = limit >> 1;
-        next = frame + 1;
-        goto unit;
+        frame = lastStepFrame >> 1;
+        nextFrame = frame + 1;
+        goto sampleAdjacentFrames;
       }
       frame >>= 1;
-      next = frame + 1;
-      frac = time & 0x1fff;
-      step = 2;
+      nextFrame = frame + 1;
+      fraction = frameTime & 0x1fff;
+      frameStep = 2;
     }
     else
     {
-      if (frame >= limit)
+      if (frame >= lastStepFrame)
       {
         frame = (frame & 3) + (frame >> 2);
-        next = frame + 1;
-        goto unit;
+        nextFrame = frame + 1;
+        goto sampleAdjacentFrames;
       }
       frame >>= 2;
-      next = frame + 1;
-      frac = time & 0x3fff;
-      step = 4;
+      nextFrame = frame + 1;
+      fraction = frameTime & 0x3fff;
+      frameStep = 4;
     }
   }
   else
   {
-    next = frame + 1;
-    unit:
-    frac = time & 0xfff;
+    nextFrame = frame + 1;
+    sampleAdjacentFrames:
+    fraction = frameTime & 0xfff;
 
-    step = 1;
+    frameStep = 1;
   }
-  result |= func_0212251c(a, (s16 *) (base + offsetA), (s16 *) (base + offsetB), indices[frame]);
-  result |= func_0212251c(b, (s16 *) (base + offsetA), (s16 *) (base + offsetB), indices[next]);
-  out[0] = (a[0] * step) + ((frac * (b[0] - a[0])) >> 12);
-  out[1] = (a[1] * step) + ((frac * (b[1] - a[1])) >> 12);
-  out[2] = (a[2] * step) + ((frac * (b[2] - a[2])) >> 12);
-  out[3] = (a[3] * step) + ((frac * (b[3] - a[3])) >> 12);
-  out[4] = (a[4] * step) + ((frac * (b[4] - a[4])) >> 12);
-  out[5] = (a[5] * step) + ((frac * (b[5] - a[5])) >> 12);
-  func_02002274(out, out);
-  func_02002274(out + 3, out + 3);
-  if (!result)
+  needsCrossProduct |= func_0212251c(rotationA, (s16 *) (animation + pivotKeysOffset), (s16 *) (animation + packedKeysOffset), keyIndices[frame]);
+  needsCrossProduct |= func_0212251c(rotationB, (s16 *) (animation + pivotKeysOffset), (s16 *) (animation + packedKeysOffset), keyIndices[nextFrame]);
+  rotation[0] = (rotationA[0] * frameStep) + ((fraction * (rotationB[0] - rotationA[0])) >> 12);
+  rotation[1] = (rotationA[1] * frameStep) + ((fraction * (rotationB[1] - rotationA[1])) >> 12);
+  rotation[2] = (rotationA[2] * frameStep) + ((fraction * (rotationB[2] - rotationA[2])) >> 12);
+  rotation[3] = (rotationA[3] * frameStep) + ((fraction * (rotationB[3] - rotationA[3])) >> 12);
+  rotation[4] = (rotationA[4] * frameStep) + ((fraction * (rotationB[4] - rotationA[4])) >> 12);
+  rotation[5] = (rotationA[5] * frameStep) + ((fraction * (rotationB[5] - rotationA[5])) >> 12);
+  func_02002274(rotation, rotation);
+  func_02002274(rotation + 3, rotation + 3);
+  if (!needsCrossProduct)
   {
-    out[6] = (a[6] * step) + ((frac * (b[6] - a[6])) >> 12);
-    out[7] = (a[7] * step) + ((frac * (b[7] - a[7])) >> 12);
-    out[8] = (a[8] * step) + ((frac * (b[8] - a[8])) >> 12);
-    func_02002274(out + 6, out + 6);
+    rotation[6] = (rotationA[6] * frameStep) + ((fraction * (rotationB[6] - rotationA[6])) >> 12);
+    rotation[7] = (rotationA[7] * frameStep) + ((fraction * (rotationB[7] - rotationA[7])) >> 12);
+    rotation[8] = (rotationA[8] * frameStep) + ((fraction * (rotationB[8] - rotationA[8])) >> 12);
+    func_02002274(rotation + 6, rotation + 6);
   }
   else
   {
     s32 x, y, z;
     s32 ax, ay, az, bx, by, bz;
-    ax = out[0]; bx = out[3]; bz = out[5];
-    ay = out[1]; az = out[2]; by = out[4];
+    ax = rotation[0]; bx = rotation[3]; bz = rotation[5];
+    ay = rotation[1]; az = rotation[2]; by = rotation[4];
     x = ((ay * bz) - (az * by)) >> 12;
     y = ((az * bx) - (ax * bz)) >> 12;
     z = ((ax * by) - (ay * bx)) >> 12;
-    out[6] = x; out[7] = y; out[8] = z;
+    rotation[6] = x; rotation[7] = y; rotation[8] = z;
   }
 }
 #pragma opt_propagation on
