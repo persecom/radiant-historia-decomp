@@ -451,6 +451,14 @@ enum ShopListLayout {
     SHOP_LIST_QUANTITY = 0x2aac
 };
 
+/* Twelve-byte field terrain cells and the active collision-search bounds. */
+enum FieldTerrainLayout {
+    FIELD_TERRAIN_CELLS = 0xbc8, FIELD_TERRAIN_CELL_SIZE = 12,
+    FIELD_TERRAIN_MIN_X = 0x58bc8, FIELD_TERRAIN_MAX_X = 0x58bcc,
+    FIELD_TERRAIN_MIN_Z = 0x58bd0, FIELD_TERRAIN_MAX_Z = 0x58bd4,
+    FIELD_TERRAIN_ROW_STRIDE = 0x58d36
+};
+
 /* Sprite instances used by scene effects; coordinates and depth are 20.12 fixed point. */
 enum SceneSpriteLayout {
     SCENE_SPRITE_ID = 4, SCENE_SPRITE_GROUP = 8,
