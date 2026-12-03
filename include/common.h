@@ -17,6 +17,17 @@ typedef int BOOL;
 
 /* Archive command dispatch uses the FSFile request and archive procedure table. */
 /* Item CSV records have a common prefix and category-specific payloads. */
+/* Battle sprite resource selection and two-entry animation flag groups. */
+enum BattleSpriteResourceKind {
+    BATTLE_SPRITE_NORMAL = 0,
+    BATTLE_SPRITE_BOSS = 1
+};
+typedef struct {
+    u8 flags;
+    u8 pad;
+    u16 index;
+} BattleSpriteFramePair;
+
 enum ItemRecordLayout {
     ITEM_RECORD_ID = 4,
     ITEM_RECORD_CATEGORY = 6,
