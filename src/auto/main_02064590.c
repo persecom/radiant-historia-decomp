@@ -26,48 +26,101 @@ extern void func_0210c5dc(void *);
 u8 *func_020ddc08(int);
 void func_020ddf2c(void *);
 void func_020dde88(void *);
-void func_02064590(void){
-u8 *p,*q=0;
-if(!data_02160a6c)return;
-p=*(u8 **)(data_02160a6c+0xc4);if(!p)return;
-do{
-if(*(u32 *)(p+0x80)&2){
-switch(*(u16 *)(p+0x8e)){
-case 0x321:case 0x32b:case 0x335:case 0x33f:case 0x349:case 0x35d:if(p[0x192]==0)*(s32 *)(p+0x64)=100;break;
-case 0x322:case 0x340:if(p[0x192]==0)*(s32 *)(p+0x64)=0x104;break;
-case 0x323:case 0x32d:case 0x337:case 0x341:case 0x34b:case 0x35f:if(p[0x192]==0)*(s32 *)(p+0x64)=0x140;break;
-case 0x353:case 0x354:case 0x355:
-if(p[0x192]==0)*(s32 *)(p+0x64)=100;break;
-}
-switch(*(u16 *)(p+0x8e)){
-case 0x322:case 0x323:q=func_020ddc08(0x321);break;
-case 0x32d:q=func_020ddc08(0x32b);break;
-case 0x337:q=func_020ddc08(0x335);break;
-case 0x340:case 0x341:q=func_020ddc08(0x33f);break;
-case 0x34b:q=func_020ddc08(0x349);break;
-case 0x354:case 0x355:q=func_020ddc08(0x353);break;
-case 0x35f:q=func_020ddc08(0x35d);break;
-}
-if(q){func_020ddf2c(q);
-func_020dde88(p);}
-if(q){
-if(*(u32 *)(q+0x80)&0x80)*(u32 *)(p+0x80)|=0x80;
-if(!(*(u32 *)(q+0x80)&0x80))*(u32 *)(p+0x80)&=~0x80;
-*(u16 *)(p+0x88)=*(u16 *)(q+0x88);
-*(s16 *)(p+0x9a)=*(s16 *)(q+0x9a);
-*(u32 *)(p+84)=*(u32 *)(q+84);
-*(u32 *)(p+88)=*(u32 *)(q+88);
-*(u32 *)(p+0)=*(u32 *)(q+0);
-*(u32 *)(p+4)=*(u32 *)(q+4);
-*(u32 *)(p+8)=*(u32 *)(q+8);
-*(u32 *)(p+60)=*(u32 *)(q+60);
-*(u32 *)(p+68)=*(u32 *)(q+68);
-*(u32 *)(p+104)=*(u32 *)(q+104);
-*(u32 *)(p+112)=*(u32 *)(q+112);
-p[0x192]=q[0x192];
-}}
-p=*(u8 **)(p+0x144);q=0;
-}while(p);
+/* Sync multi-part field actors (type 0x321+ attachments) to their root: priority, flags, pose, and alpha. */
+void func_02064590(void) {
+    u8 *actor;
+    u8 *root = 0;
+
+    if (!data_02160a6c)
+        return;
+    actor = *(u8 **)(data_02160a6c + 0xc4);
+    if (!actor)
+        return;
+    do {
+        if (*(u32 *)(actor + 0x80) & 2) {
+            switch (*(u16 *)(actor + 0x8e)) {
+            case 0x321:
+            case 0x32b:
+            case 0x335:
+            case 0x33f:
+            case 0x349:
+            case 0x35d:
+                if (actor[0x192] == 0)
+                    *(s32 *)(actor + 0x64) = 100;
+                break;
+            case 0x322:
+            case 0x340:
+                if (actor[0x192] == 0)
+                    *(s32 *)(actor + 0x64) = 0x104;
+                break;
+            case 0x323:
+            case 0x32d:
+            case 0x337:
+            case 0x341:
+            case 0x34b:
+            case 0x35f:
+                if (actor[0x192] == 0)
+                    *(s32 *)(actor + 0x64) = 0x140;
+                break;
+            case 0x353:
+            case 0x354:
+            case 0x355:
+                if (actor[0x192] == 0)
+                    *(s32 *)(actor + 0x64) = 100;
+                break;
+            }
+            switch (*(u16 *)(actor + 0x8e)) {
+            case 0x322:
+            case 0x323:
+                root = func_020ddc08(0x321);
+                break;
+            case 0x32d:
+                root = func_020ddc08(0x32b);
+                break;
+            case 0x337:
+                root = func_020ddc08(0x335);
+                break;
+            case 0x340:
+            case 0x341:
+                root = func_020ddc08(0x33f);
+                break;
+            case 0x34b:
+                root = func_020ddc08(0x349);
+                break;
+            case 0x354:
+            case 0x355:
+                root = func_020ddc08(0x353);
+                break;
+            case 0x35f:
+                root = func_020ddc08(0x35d);
+                break;
+            }
+            if (root) {
+                func_020ddf2c(root);
+                func_020dde88(actor);
+            }
+            if (root) {
+                if (*(u32 *)(root + 0x80) & 0x80)
+                    *(u32 *)(actor + 0x80) |= 0x80;
+                if (!(*(u32 *)(root + 0x80) & 0x80))
+                    *(u32 *)(actor + 0x80) &= ~0x80;
+                *(u16 *)(actor + 0x88) = *(u16 *)(root + 0x88);
+                *(s16 *)(actor + 0x9a) = *(s16 *)(root + 0x9a);
+                *(u32 *)(actor + 84) = *(u32 *)(root + 84);
+                *(u32 *)(actor + 88) = *(u32 *)(root + 88);
+                *(u32 *)(actor + 0) = *(u32 *)(root + 0);
+                *(u32 *)(actor + 4) = *(u32 *)(root + 4);
+                *(u32 *)(actor + 8) = *(u32 *)(root + 8);
+                *(u32 *)(actor + 60) = *(u32 *)(root + 60);
+                *(u32 *)(actor + 68) = *(u32 *)(root + 68);
+                *(u32 *)(actor + 104) = *(u32 *)(root + 104);
+                *(u32 *)(actor + 112) = *(u32 *)(root + 112);
+                actor[0x192] = root[0x192];
+            }
+        }
+        actor = *(u8 **)(actor + 0x144);
+        root = 0;
+    } while (actor);
 }
 
 void func_02064a30(void) {
