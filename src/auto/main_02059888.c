@@ -32,70 +32,71 @@ extern u8 *func_020bed24(void),*func_020bed34(void);
 extern void func_020bf330(void *);
 extern s32 func_0205965c(void *);
 extern void func_0206e8f0(s32,void *,s32);
+/* Initialize the opening scene transition, spawning its model and setting two camera tracks. */
 void func_02059888(void) {
-    u8 *r7 = *(u8 **)(data_021600ac + 0x68);
-    s32 vec2[3];
-    s32 vec1[3];
-    u8 *r3;
-    u8 *r5;
-    u8 *obj;
+    u8 *player = *(u8 **)(data_021600ac + 0x68);
+    s32 trackEnd[3];
+    s32 trackStart[3];
+    u8 *transition;
+    u8 *sourceMarker;
+    u8 *modelInstance;
 
     if (!(*(u32 *)(func_02044f70() + 0xc) & 0x20) && !(*(u32 *)(func_02044f70() + 0xc) & 0x10)) {
-        *(u16 *)(r7 + 0x9a) = 0x1f;
-        *(u32 *)(r7 + 0x80) |= 0x40000;
+        *(u16 *)(player + 0x9a) = 0x1f;
+        *(u32 *)(player + 0x80) |= 0x40000;
         *(u16 *)(data_0216020c + 0xba) = 0;
         func_020bed54(0x200, 1);
         return;
     }
 
-    r3 = data_0216020c;
-    *(s32 *)(r3 + 0x94) = 0;
-    *(s32 *)(r3 + 0x98) = 0x15a000;
-    *(s32 *)(r3 + 0) = 0xbe000;
-    *(s32 *)(r3 + 0x10) = 0;
-    *(s32 *)(r3 + 8) = 0x17c000;
-    *(u16 *)(r3 + 0x8e) = 0x5d7;
-    *(s32 *)(r3 + 0x80) = 0xa0;
-    *(s32 *)(r3 + 0x84) = 0x1d;
-    *(s32 *)(r3 + 0xac) = 0;
-    *(s32 *)(r3 + 0xb4) = 0;
-    *(s32 *)(r3 + 0xb0) = 0;
+    transition = data_0216020c;
+    *(s32 *)(transition + 0x94) = 0;
+    *(s32 *)(transition + 0x98) = 0x15a000;
+    *(s32 *)(transition + 0) = 0xbe000;
+    *(s32 *)(transition + 0x10) = 0;
+    *(s32 *)(transition + 8) = 0x17c000;
+    *(u16 *)(transition + 0x8e) = 0x5d7;
+    *(s32 *)(transition + 0x80) = 0xa0;
+    *(s32 *)(transition + 0x84) = 0x1d;
+    *(s32 *)(transition + 0xac) = 0;
+    *(s32 *)(transition + 0xb4) = 0;
+    *(s32 *)(transition + 0xb0) = 0;
     data_02162884[0] = 0;
     data_02162814[0] = 0;
-    *(u16 *)(r3 + 0xbe) = 2;
+    *(u16 *)(transition + 0xbe) = 2;
 
     *(s32 *)(func_020bed44() + 4) = -0x25000;
-    r5 = func_020f0a5c(0x3e4);
-    func_020f0154(0x2764);
-    func_020f0898(*(Vec3_02059888 *)(r5 + 4), 0x2764, 0x1f5);
-    obj = func_020f0aa4(0x1f5);
-    *(u32 *)(obj + 0x14) |= 0x11;
-    if (*(u8 **)(*(u8 **)obj + 0x100) != NULL) {
-        **(s32 **)(*(u8 **)obj + 0x100) = 0x320000;
+    sourceMarker = func_020f0a5c(SCENE_OPENING_MARKER_ID);
+    func_020f0154(SCENE_OPENING_MODEL_ID);
+    func_020f0898(*(Vec3_02059888 *)(sourceMarker + 4), SCENE_OPENING_MODEL_ID, SCENE_OPENING_INSTANCE_ID);
+    modelInstance = func_020f0aa4(SCENE_OPENING_INSTANCE_ID);
+    *(u32 *)(modelInstance + 0x14) |= 0x11;
+    if (*(u8 **)(*(u8 **)modelInstance + 0x100) != NULL) {
+        **(s32 **)(*(u8 **)modelInstance + 0x100) = 0x320000;
     }
 
-    vec1[0] = 0xd3;
-    vec1[1] = 0xa;
-    vec1[2] = 0xc1;
-    vec2[0] = 0xe9;
-    vec2[1] = 0xfc;
-    vec2[2] = 0x264;
-    func_020bf344(func_020bf308(0), vec1, vec2, 0x96);
+    trackStart[0] = 0xd3;
+    trackStart[1] = 0xa;
+    trackStart[2] = 0xc1;
+    trackEnd[0] = 0xe9;
+    trackEnd[1] = 0xfc;
+    trackEnd[2] = 0x264;
+    func_020bf344(func_020bf308(0), trackStart, trackEnd, SCENE_OPENING_CAMERA_FRAMES);
 
-    vec1[0] = -0x7e;
-    vec1[1] = 0x162;
-    vec1[2] = -0x3a3;
-    vec2[0] = -0x7e;
-    vec2[1] = 0x1e8;
-    vec2[2] = -0x3a3;
-    func_020bf344(func_020bf308(1), vec1, vec2, 0x3c);
+    trackStart[0] = -0x7e;
+    trackStart[1] = 0x162;
+    trackStart[2] = -0x3a3;
+    trackEnd[0] = -0x7e;
+    trackEnd[1] = 0x1e8;
+    trackEnd[2] = -0x3a3;
+    func_020bf344(func_020bf308(1), trackStart, trackEnd, SCENE_OPENING_TARGET_FRAMES);
 
     *(u16 *)(func_020becfc() + 0xd8) = 0;
     func_020bed54(8, 1);
     func_020bed54(0x10, 1);
-    func_020477dc(r7, 1, 0);
+    func_020477dc(player, 1, 0);
     *(s32 *)(func_020becfc() + 0x100) = 0;
-    *(u16 *)(r7 + 0x92) = 0;
+    *(u16 *)(player + 0x92) = 0;
 }
 
 s32 func_02059abc(void) {
