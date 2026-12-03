@@ -1,7 +1,7 @@
 /* 16 functions from 0x0209C2AC to 0x0209D0F0 (main), found by ds-decomp. */
 #include "common.h"
 #include "battle_search_ui.h"
-typedef struct { s16 data[300]; } Unk258;
+typedef BattleResultsRowTemplates Unk258;
 extern const Unk258 data_021420ec;
 extern int data_0216011c;
 void func_020d3c98(int);
