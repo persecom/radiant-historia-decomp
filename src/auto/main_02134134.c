@@ -355,36 +355,52 @@ u8 func_02134884(void) {
  return result;
 }
 #pragma opt_propagation on
-u8 *func_02134908(void **items,s32 count,s32 arg){
- s32 zero=0;
- u8 *p;
- s32 slot,i;
- u8 ids[2];
- if(count<=0)return (u8 *)zero;
- if(!items)return (u8 *)zero;
- for(i=zero;i<count;i++)if(!items[i])return 0;
- for(slot=0;slot<4;slot++)if(!*(s8 *)((u8 *)data_021756d8+slot*0xac))break;
- if(slot==4){func_02135c8c(data_0215be68);return 0;}
- p=(u8 *)data_021756d8+slot*0xac;
- p[3]=count;p[2]=*(s8 *)(p+3);
- for(i=0;i<*(s8 *)(p+2);i++)*(void **)(p+0x10+i*4)=items[i];
- *(u16 *)(p+0x18)=0;
- for(i=0;i<count;i++){s32 v=func_02134884();if(v==255){func_02134b34(p);return 0;}ids[i]=v;}
- func_02114420(p+0x34);
- if(!func_02114494(p+0x34,count,ids)){func_02134b34(p);return 0;}
- for(i=0;i<count;i++){
- void *v=func_02135d9c(i,arg,ids[i]);
- if(!v){func_02134b34(p);return 0;}
- *(void **)(p+0x20+i*4)=v;
- }
- func_02135558(p,*(s8 *)(p+3));
- func_02135564(p,0x7fd8);
- func_02135724(p,16);
- func_02135650(p,zero);
- if(*(s8 *)(p+2)==2){func_02135698(p,zero,zero-15);func_02135698(p,1,15);}else func_02135698(p,zero,zero);
- p[1]=zero;p[0]=1;p[4]=zero;p[5]=zero;p[6]=zero;p[7]=zero;
- *(s32 *)(p+0x9c)=zero;*(u16 *)(p+0x98)=zero;
- return p;
+/* Create an RNA audio stream and reserve its playback channels. */
+u8 *func_02134908(void **sources, s32 channelCount, s32 bufferAddress) {
+    s32 zero = 0;
+    u8 *stream;
+    s32 slot, channel;
+    u8 channelIds[RNA_MAX_CHANNELS];
+    if (channelCount <= 0) return (u8 *)zero;
+    if (!sources) return (u8 *)zero;
+    for (channel = zero; channel < channelCount; channel++)
+        if (!sources[channel]) return 0;
+    for (slot = 0; slot < RNA_HANDLE_COUNT; slot++)
+        if (!*(s8 *)((u8 *)data_021756d8 + slot * RNA_HANDLE_SIZE)) break;
+    if (slot == RNA_HANDLE_COUNT) { func_02135c8c(data_0215be68); return 0; }
+    stream = (u8 *)data_021756d8 + slot * RNA_HANDLE_SIZE;
+    stream[RNA_SOURCE_COUNT] = channelCount;
+    stream[RNA_CHANNEL_COUNT] = *(s8 *)(stream + RNA_SOURCE_COUNT);
+    for (channel = 0; channel < *(s8 *)(stream + RNA_CHANNEL_COUNT); channel++)
+        *(void **)(stream + RNA_SOURCES + channel * 4) = sources[channel];
+    *(u16 *)(stream + RNA_VOLUME) = 0;
+    for (channel = 0; channel < channelCount; channel++) {
+        s32 channelId = func_02134884();
+        if (channelId == RNA_INVALID_CHANNEL) { func_02134b34(stream); return 0; }
+        channelIds[channel] = channelId;
+    }
+    func_02114420(stream + RNA_SOUND_STREAM);
+    if (!func_02114494(stream + RNA_SOUND_STREAM, channelCount, channelIds)) {
+        func_02134b34(stream); return 0;
+    }
+    for (channel = 0; channel < channelCount; channel++) {
+        void *playbackChannel = func_02135d9c(channel, bufferAddress, channelIds[channel]);
+        if (!playbackChannel) { func_02134b34(stream); return 0; }
+        *(void **)(stream + RNA_CHANNELS + channel * 4) = playbackChannel;
+    }
+    func_02135558(stream, *(s8 *)(stream + RNA_SOURCE_COUNT));
+    func_02135564(stream, RNA_DEFAULT_SAMPLE_RATE);
+    func_02135724(stream, 16);
+    func_02135650(stream, zero);
+    if (*(s8 *)(stream + RNA_CHANNEL_COUNT) == 2) {
+        func_02135698(stream, zero, zero - 15);
+        func_02135698(stream, 1, 15);
+    } else func_02135698(stream, zero, zero);
+    stream[1] = zero; stream[0] = 1;
+    stream[4] = zero; stream[5] = zero; stream[6] = zero; stream[7] = zero;
+    *(s32 *)(stream + RNA_FILTER_BUFFER) = zero;
+    *(u16 *)(stream + RNA_FILTER_LENGTH) = zero;
+    return stream;
 }
 
 void func_02134b34(u8 *p){
