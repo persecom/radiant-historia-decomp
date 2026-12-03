@@ -440,6 +440,15 @@ enum PartyVitalsLayout {
     PARTY_BONUS_HP = 0x24, PARTY_BONUS_MP = 0x26
 };
 typedef struct BattleUiColorQuad { s16 v[7]; } BattleUiColorQuad;
+/* Packed twelve-halfword templates expand into 44-byte result-screen entries. */
+typedef struct BattleResultsRowTemplates { s16 data[300]; } BattleResultsRowTemplates;
+enum BattleResultsEntryLayout {
+    BATTLE_RESULTS_ENTRY_LIST = 0x704,
+    BATTLE_RESULTS_ROW_TEMPLATE_COUNT = 25,
+    BATTLE_RESULTS_TEMPLATE_STRIDE = 12,
+    BATTLE_RESULTS_ENTRY_SIZE = 44,
+    BATTLE_RESULTS_ENTRY_ALPHA = 32
+};
 enum BattleResultsConstants {
     BATTLE_RESULTS_MAX_LEVEL = 99,
     BATTLE_RESULTS_ROW_HEIGHT = 56,
