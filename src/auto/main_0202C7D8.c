@@ -88,62 +88,70 @@ u8 *func_0202c920(u32 arg0) {
     return sub ? *(u8 **)sub : NULL;
 }
 
-void func_0202c950(u32 mask, void *list, s32 filter) {
- u8 *node;
- u8 *actor=*(u8 **)(data_02160a6c+0xb8);
- u32 selected;
- u32 i,j;
- s32 zero=0;
- while(actor) {
- if(actor && *(u8 **)(actor+0x118)) {
- u8 *p=*(u8 **)(actor+0x118);
- *(u32 *)(p+0x8c)&=~0x800;
- }
- actor=*(u8 **)(actor+0x174);
- }
- selected=0;
- for(i=0;i<9;i++) {
- if(mask&(1<<i)) {
- node=*(u8 **)(data_02160244[i+2]+0x10);
- while(node) {
- u8 *obj=*(u8 **)node;
- if(obj) {
- if(node[4]==0) selected|=func_0202ea28((*(u8 **)(obj+0x118))[0x54],(s16)i);
- else if(node[4]==1) selected|=func_0202ea28((*(u8 **)(obj+0x118))[0x54],(s16)(i+3));
- else if(node[4]==2) selected|=func_0202ea28((*(u8 **)(obj+0x118))[0x54],(s16)(i-1));
- else if(node[4]==3) selected|=func_0202ea28((*(u8 **)(obj+0x118))[0x54],(s16)(i+2));
- else if(node[4]==4) selected|=0x1ff;
- }
- node=*(u8 **)(node+12);
- }
- }
- }
- for(j=0;j<9;j++) {
- u8 *first;
- s32 count=0;
- first=NULL;
- if(selected&(1<<j)) {
- node=*(u8 **)(data_02160244[j+2]+0x10);
- while(node) {
- u8 *obj=*(u8 **)node;
- u8 *info=*(u8 **)(obj+0x124);
- if(filter==-1) {
- if(obj) {
- if(count==0) first=func_02032b98(list,obj,zero);
- else { mark_first_c950(first);func_02032b98(list,obj,1); }
- count++;
- }
- } else {
- if(obj && *(s16 *)(info+2)==filter) {
- if(count==0) first=func_02032b98(list,obj,zero);
- else {mark_first_c950(first);func_02032b98(list,obj,1);}
- count++;
- }
- }
- node=*(u8 **)(node+12);
- }
- }
- }
+void func_0202c950(u32 requestedCells, void *targetList, s32 actorFilter) {
+    /* Expand occupied grid footprints and append matching actors to the target list. */
+    u8 *occupant;
+    u8 *battleActor=*(u8 **)(data_02160a6c+0xb8);
+    u32 coveredCells;
+    u32 sourceCell,targetCell;
+    s32 zero=0;
+    while(battleActor) {
+        if(battleActor && *(u8 **)(battleActor+0x118)) {
+            u8 *actorState=*(u8 **)(battleActor+0x118);
+            *(u32 *)(actorState+0x8c)&=~0x800;
+        }
+        battleActor=*(u8 **)(battleActor+0x174);
+    }
+    coveredCells=0;
+    for(sourceCell=0;sourceCell<9;sourceCell++) {
+        if(requestedCells&(1<<sourceCell)) {
+            occupant=*(u8 **)(data_02160244[sourceCell+2]+BATTLE_CELL_OCCUPANT_LIST);
+            while(occupant) {
+                u8 *actor=*(u8 **)occupant;
+                if(actor) {
+                    if(occupant[BATTLE_OCCUPANT_PART]==0) coveredCells|=func_0202ea28((*(u8 **)(actor+0x118))[0x54],(s16)sourceCell);
+                    else if(occupant[BATTLE_OCCUPANT_PART]==1) coveredCells|=func_0202ea28((*(u8 **)(actor+0x118))[0x54],(s16)(sourceCell+3));
+                    else if(occupant[BATTLE_OCCUPANT_PART]==2) coveredCells|=func_0202ea28((*(u8 **)(actor+0x118))[0x54],(s16)(sourceCell-1));
+                    else if(occupant[BATTLE_OCCUPANT_PART]==3) coveredCells|=func_0202ea28((*(u8 **)(actor+0x118))[0x54],(s16)(sourceCell+2));
+                    else if(occupant[BATTLE_OCCUPANT_PART]==4) coveredCells|=BATTLE_GRID_ALL_CELLS_MASK;
+                }
+                occupant=*(u8 **)(occupant+BATTLE_OCCUPANT_NEXT);
+            }
+        }
+    }
+    for(targetCell=0;targetCell<9;targetCell++) {
+        u8 *firstTarget;
+        s32 targetCount=0;
+        firstTarget=NULL;
+        if(coveredCells&(1<<targetCell)) {
+            occupant=*(u8 **)(data_02160244[targetCell+2]+BATTLE_CELL_OCCUPANT_LIST);
+            while(occupant) {
+                u8 *actor=*(u8 **)occupant;
+                u8 *actorInfo=*(u8 **)(actor+0x124);
+                if(actorFilter==BATTLE_TARGET_FILTER_ANY) {
+                    if(actor) {
+                        if(targetCount==0) firstTarget=func_02032b98(targetList,actor,zero);
+                        else {
+                            mark_first_c950(firstTarget);
+                            func_02032b98(targetList,actor,1);
+                        }
+                        targetCount++;
+                    }
+                }
+                else {
+                    if(actor && *(s16 *)(actorInfo+2)==actorFilter) {
+                        if(targetCount==0) firstTarget=func_02032b98(targetList,actor,zero);
+                        else {
+                            mark_first_c950(firstTarget);
+                            func_02032b98(targetList,actor,1);
+                        }
+                        targetCount++;
+                    }
+                }
+                occupant=*(u8 **)(occupant+BATTLE_OCCUPANT_NEXT);
+            }
+        }
+    }
 }
 
 void func_0202cbf8(u32 arg0, void *arg1) {
