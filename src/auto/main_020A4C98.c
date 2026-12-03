@@ -3,8 +3,7 @@
 extern s32 data_02162884;
 extern s32 data_02162814;
 extern void func_0210d27c(s32);
-typedef struct { s16 v[11]; } Rec11_020a4c98;
-typedef struct { Rec11_020a4c98 rec[10]; } Buf220_020a4c98;
+#include "sliding_display.h"
 typedef struct { s16 v[110]; } Flat110_020a4c98;
 extern const Buf220_020a4c98 data_021434a0;
 extern const Buf220_020a4c98 data_021433c4;
