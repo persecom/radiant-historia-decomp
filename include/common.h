@@ -455,6 +455,22 @@ enum PartyVitalsLayout {
 typedef struct BattleUiColorQuad { s16 v[7]; } BattleUiColorQuad;
 /* Packed twelve-halfword templates expand into 44-byte result-screen entries. */
 typedef struct BattleResultsRowTemplates { s16 data[300]; } BattleResultsRowTemplates;
+/* Owned resources and task records in the battle-results controller. */
+enum BattleResultsCleanupLayout {
+    BATTLE_RESULTS_PARTY_ENTRIES = 0x6d4, BATTLE_RESULTS_REWARD_ENTRIES = 0x6ec,
+    BATTLE_RESULTS_LIST_708 = 0x708, BATTLE_RESULTS_WIDGETS = 0x718,
+    BATTLE_RESULTS_WIDGET_COUNT = 7,
+    BATTLE_RESULTS_PANELS_A = 0x6a4, BATTLE_RESULTS_PANELS_B = 0x6bc,
+    BATTLE_RESULTS_PANEL_COUNT = 5, BATTLE_RESULTS_MAIN_PANEL = 0x6a0,
+    BATTLE_RESULTS_PANEL_794 = 0x794, BATTLE_RESULTS_PANEL_798 = 0x798,
+    BATTLE_RESULTS_WIDGET_79C = 0x79c, BATTLE_RESULTS_WIDGET_7A0 = 0x7a0,
+    BATTLE_RESULTS_WIDGET_7A4 = 0x7a4,
+    BATTLE_RESULTS_TASK_14 = 0x14, BATTLE_RESULTS_TASK_28 = 0x28,
+    BATTLE_RESULTS_PARTY_WIDGET = 0x30,
+    UI_WIDGET_DESTROY_CALLBACK = 12,
+    BATTLE_RESULTS_SAVED_FLAG = 0x140, BATTLE_RESULTS_SAVED_142 = 0x142,
+    BATTLE_RESULTS_SAVED_144 = 0x144
+};
 enum BattleResultsEntryLayout {
     BATTLE_RESULTS_ENTRY_LIST = 0x704,
     BATTLE_RESULTS_ROW_TEMPLATE_COUNT = 25,
