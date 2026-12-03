@@ -1,5 +1,6 @@
 /* 32 functions from 0x02106928 to 0x021078D0 (main), found by ds-decomp. */
 #include "common.h"
+#include "screen_texture.h"
 
 typedef struct UnkNode_02106aa0 {
     s16 unk00;
@@ -208,73 +209,74 @@ extern s32 func_02109444(void *);
 extern char *func_020f68bc(void *, void *);
 extern void func_021093b0(void *);
 extern void *func_02106f6c(void *, u16);
-u8 func_02106ce4(u16 arg0) {
-    char buf1[0x40];
-    char buf2[0x40];
+/* Find and load a screen texture using paths and DS dimension codes from CSV. */
+u8 func_02106ce4(u16 textureId) {
+    char texturePath[0x40];
+    char palettePath[0x40];
     u8 found = 0;
-    s32 *ptr = NULL;
+    s32 *config = NULL;
     void *csv = func_021092d8(data_02155950);
 
     if (csv != NULL) {
         do {
-            if (arg0 == func_020f685c(csv, 0)) {
+            if (textureId == func_020f685c(csv, 0)) {
                 found = 1;
                 break;
             }
         } while (func_02109444(csv) != 0);
 
         if (found != 0) {
-            char *str;
-            ptr = (s32 *)func_0210c594(0x14, data_02155c3c);
+            char *field;
+            config = (s32 *)func_0210c594(SCREEN_TEXTURE_CONFIG_SIZE, data_02155c3c);
 
-            str = func_020f68bc(csv, data_02155960);
-            if (str[0] != '!') {
-                func_02005e80(buf1, str);
-                *(char **)&ptr[0] = buf1;
+            field = func_020f68bc(csv, data_02155960);
+            if (field[0] != '!') {
+                func_02005e80(texturePath, field);
+                *(char **)&config[SCREEN_TEXTURE_PATH] = texturePath;
             } else {
                 found = 0;
             }
 
-            str = func_020f68bc(csv, data_02155964);
-            if (str[0] != '!') {
-                func_02005e80(buf2, str);
-                *(char **)&ptr[1] = buf2;
+            field = func_020f68bc(csv, data_02155964);
+            if (field[0] != '!') {
+                func_02005e80(palettePath, field);
+                *(char **)&config[SCREEN_TEXTURE_PALETTE_PATH] = palettePath;
             } else {
                 found = 0;
             }
 
             switch (func_020f685c(csv, 0)) {
-                case 8:     ptr[2] = 0; break;
-                case 16:    ptr[2] = 1; break;
-                case 32:    ptr[2] = 2; break;
-                case 64:    ptr[2] = 3; break;
-                case 128:   ptr[2] = 4; break;
-                case 256:   ptr[2] = 5; break;
-                case 512:   ptr[2] = 6; break;
-                case 1024:  ptr[2] = 7; break;
+                case 8:     config[SCREEN_TEXTURE_WIDTH] = 0; break;
+                case 16:    config[SCREEN_TEXTURE_WIDTH] = 1; break;
+                case 32:    config[SCREEN_TEXTURE_WIDTH] = 2; break;
+                case 64:    config[SCREEN_TEXTURE_WIDTH] = 3; break;
+                case 128:   config[SCREEN_TEXTURE_WIDTH] = 4; break;
+                case 256:   config[SCREEN_TEXTURE_WIDTH] = 5; break;
+                case 512:   config[SCREEN_TEXTURE_WIDTH] = 6; break;
+                case 1024:  config[SCREEN_TEXTURE_WIDTH] = 7; break;
                 default:    found = 0;  break;
             }
 
             switch (func_020f685c(csv, 0)) {
-                case 8:     ptr[3] = 0; break;
-                case 16:    ptr[3] = 1; break;
-                case 32:    ptr[3] = 2; break;
-                case 64:    ptr[3] = 3; break;
-                case 128:   ptr[3] = 4; break;
-                case 256:   ptr[3] = 5; break;
-                case 512:   ptr[3] = 6; break;
-                case 1024:  ptr[3] = 7; break;
+                case 8:     config[SCREEN_TEXTURE_HEIGHT] = 0; break;
+                case 16:    config[SCREEN_TEXTURE_HEIGHT] = 1; break;
+                case 32:    config[SCREEN_TEXTURE_HEIGHT] = 2; break;
+                case 64:    config[SCREEN_TEXTURE_HEIGHT] = 3; break;
+                case 128:   config[SCREEN_TEXTURE_HEIGHT] = 4; break;
+                case 256:   config[SCREEN_TEXTURE_HEIGHT] = 5; break;
+                case 512:   config[SCREEN_TEXTURE_HEIGHT] = 6; break;
+                case 1024:  config[SCREEN_TEXTURE_HEIGHT] = 7; break;
                 default:    found = 0;  break;
             }
 
-            ptr[4] = func_020f685c(csv, 0);
+            config[SCREEN_TEXTURE_UNK_10] = func_020f685c(csv, 0);
         }
 
         func_021093b0(csv);
     }
 
     if (found != 0) {
-        found = (u8)func_02106f6c(ptr, arg0);
+        found = (u8)func_02106f6c(config, textureId);
     }
     return found;
 }
