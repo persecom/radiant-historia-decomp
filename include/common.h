@@ -19,6 +19,14 @@ typedef int BOOL;
 /* Event script tasks retain raw offsets where related object types remain unknown. */
 /* UserTrick.csv groups battle tricks into eight fixed-size character records. */
 /* Enemy battle tricks are 64-byte objects with an effect list at 0x2c. */
+/* Four-stage battle transition: approach, pause, presentation, and release. */
+enum BattleTransitionLayout {
+    BATTLE_TRANSITION_TIMER = 4,
+    BATTLE_TRANSITION_MODE = 0x10,
+    BATTLE_TRANSITION_PHASE = 0x12,
+    BATTLE_TRANSITION_CAMERA_POSITION = 0x14
+};
+
 enum BattleTrickLayout {
     BATTLE_TRICK_SIZE = 64,
     BATTLE_TRICK_EFFECT_LIST = 44
