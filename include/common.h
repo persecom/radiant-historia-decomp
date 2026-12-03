@@ -212,6 +212,22 @@ enum FieldActionInput {
 };
 
 /* Damage is split into a first hit and equal remaining hits. */
+/* Time travel information panel: state bytes and text layers in its owner. */
+enum TimeMoveInfoLayout {
+    TIME_INFO_TRANSITION = 0x3c, TIME_INFO_STATE = 0x40,
+    TIME_INFO_TITLE = 0x44, TIME_INFO_DISMISSED = 0x48,
+    TIME_INFO_SUBTITLE = 0x4c,
+    TIME_INFO_PHASE = 0, TIME_INFO_TIMER = 2, TIME_INFO_FLAGS = 4,
+    TIME_INFO_TEXT_ID = 6, TIME_INFO_SPRITE = 8,
+    TIME_INFO_SPRITE_ID = 0xc, TIME_INFO_ALPHA = 0xe
+};
+enum TimeMoveInfoPhase {
+    TIME_INFO_SETUP = 0, TIME_INFO_OPENING = 1, TIME_INFO_WAIT = 2
+};
+enum TimeMoveInfoFlags {
+    TIME_INFO_VISIBLE = 1, TIME_INFO_TEXT_STARTED = 2, TIME_INFO_TEXT_COMPLETE = 4
+};
+
 enum BattleDamageLayout {
     BATTLE_SKILL_HIT_COUNT = 0x24, BATTLE_SKILL_EFFECTS = 0x2c,
     BATTLE_DAMAGE_FIRST_HIT = 2, BATTLE_DAMAGE_LATER_HIT = 3,
