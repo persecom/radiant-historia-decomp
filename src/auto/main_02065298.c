@@ -91,43 +91,51 @@ void *func_02065298(u8 *trickCollection,s32 enemyId,s32 trickVariant,s32 useDefa
 
 /* Load the requested trick ID and variant from CSV, including its optional effect. */
 void *func_02065624(u16 trickId, s32 variant, void *csv) {
-u8 *trick = 0;
-s32 rowIdOrEffectId, rowVariantOrEffectAmount;
-((u32 *)csv)[2]=((u32 *)csv)[0];
-rowIdOrEffectId=func_02092ab0(csv,trickId);
-if(rowIdOrEffectId!=-1) {
-rowVariantOrEffectAmount=func_02092994(csv,0);
-while(rowVariantOrEffectAmount!=variant) {
-func_02109444(csv);
-rowIdOrEffectId=func_02092ab0(csv,trickId);
-if(rowIdOrEffectId==-1) break;
-rowVariantOrEffectAmount=(u16)func_02092994(csv,0);
-}
-}
-if(rowIdOrEffectId==trickId && rowVariantOrEffectAmount==variant) {
-trick=(u8 *)func_0210c594(BATTLE_TRICK_SIZE,data_02155c3c);
-func_021091b4();
-*(u8 *)(trick+0)=func_02092994(csv,0);
-*(u16 *)(trick+2)=func_02092994(csv,0);
-*(u16 *)(trick+4)=func_02092994(csv,0);
-*(u8 *)(trick+6)=func_02092994(csv,0);
-*(u8 *)(trick+7)=func_02092994(csv,0);
-*(u16 *)(trick+22)=func_02092994(csv,0);
-*(u16 *)(trick+24)=func_02092994(csv,0);
-*(u8 *)(trick+26)=func_02092994(csv,0);
-*(u16 *)(trick+28)=func_02092994(csv,0);
-*(u8 *)(trick+20)=func_02092994(csv,0);
-*(u32 *)(trick+8)=func_02092994(csv,0);
-rowIdOrEffectId=(u16)func_02092994(csv,0); rowVariantOrEffectAmount=(s16)func_02092994(csv,0);
-*(u8 *)(trick+30)=func_02092994(csv,0);
-*(u8 *)(trick+36)=func_02092994(csv,0);
-*(u16 *)(trick+32)=func_02092994(csv,0);
-*(u16 *)(trick+34)=func_02092994(csv,0);
-*(u16 *)(trick+38)=func_02092994(csv,0);
-*(u16 *)(trick+56)=0; trick[58]=0; trick[BATTLE_TRICK_INDEX]=trickId;
-if(rowIdOrEffectId!=0) { void *effects=func_02022ee0(); *(void **)(trick+BATTLE_TRICK_EFFECT_LIST)=effects; func_02022f0c(effects,rowIdOrEffectId,rowVariantOrEffectAmount,0); }
-}
-return trick;
+    u8 *trick = 0;
+    s32 rowIdOrEffectId, rowVariantOrEffectAmount;
+    ((u32 *)csv)[2] = ((u32 *)csv)[0];
+    rowIdOrEffectId = func_02092ab0(csv, trickId);
+    if (rowIdOrEffectId != -1) {
+        rowVariantOrEffectAmount = func_02092994(csv, 0);
+        while (rowVariantOrEffectAmount != variant) {
+            func_02109444(csv);
+            rowIdOrEffectId = func_02092ab0(csv, trickId);
+            if (rowIdOrEffectId == -1)
+                break;
+            rowVariantOrEffectAmount = (u16)func_02092994(csv, 0);
+        }
+    }
+    if (rowIdOrEffectId == trickId && rowVariantOrEffectAmount == variant) {
+        trick = (u8 *)func_0210c594(BATTLE_TRICK_SIZE, data_02155c3c);
+        func_021091b4();
+        *(u8 *)(trick + 0) = func_02092994(csv, 0);
+        *(u16 *)(trick + 2) = func_02092994(csv, 0);
+        *(u16 *)(trick + 4) = func_02092994(csv, 0);
+        *(u8 *)(trick + 6) = func_02092994(csv, 0);
+        *(u8 *)(trick + 7) = func_02092994(csv, 0);
+        *(u16 *)(trick + 22) = func_02092994(csv, 0);
+        *(u16 *)(trick + 24) = func_02092994(csv, 0);
+        *(u8 *)(trick + 26) = func_02092994(csv, 0);
+        *(u16 *)(trick + 28) = func_02092994(csv, 0);
+        *(u8 *)(trick + 20) = func_02092994(csv, 0);
+        *(u32 *)(trick + 8) = func_02092994(csv, 0);
+        rowIdOrEffectId = (u16)func_02092994(csv, 0);
+        rowVariantOrEffectAmount = (s16)func_02092994(csv, 0);
+        *(u8 *)(trick + 30) = func_02092994(csv, 0);
+        *(u8 *)(trick + 36) = func_02092994(csv, 0);
+        *(u16 *)(trick + 32) = func_02092994(csv, 0);
+        *(u16 *)(trick + 34) = func_02092994(csv, 0);
+        *(u16 *)(trick + 38) = func_02092994(csv, 0);
+        *(u16 *)(trick + 56) = 0;
+        trick[58] = 0;
+        trick[BATTLE_TRICK_INDEX] = trickId;
+        if (rowIdOrEffectId != 0) {
+            void *effects = func_02022ee0();
+            *(void **)(trick + BATTLE_TRICK_EFFECT_LIST) = effects;
+            func_02022f0c(effects, rowIdOrEffectId, rowVariantOrEffectAmount, 0);
+        }
+    }
+    return trick;
 }
 
 s32 func_02065840(s32 arg0, u32 arg1) {
