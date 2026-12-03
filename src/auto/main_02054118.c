@@ -334,72 +334,73 @@ extern void func_0205103c(void *);
 extern void func_020510e8(void *);
 extern void actor_resolve_collisions(void *);
 extern void actor_resolve_prop_collisions(void *);
-s32 func_02054800(u8 *arg0) {
-    u8 *s = *(u8 **)(arg0 + 0xd0);
+/* Chase the player with collision checks, reporting failure after sixty blocked ticks. */
+s32 func_02054800(u8 *actor) {
+    u8 *behavior = *(u8 **)(actor + ACTOR_BEHAVIOR);
 
-    *(u16 *)(arg0 + 0x92) = func_020ddc8c(arg0, *(u8 **)(data_021600ac + 0x68));
-    *(s32 *)(arg0 + 0x30) = (s16)s[0x1a] * gSinCosTable[((*(u16 *)(arg0 + 0x92) % 65536) >> 4) * 2];
-    *(s32 *)(arg0 + 0x38) = (s16)s[0x1a] * gSinCosTable[((*(u16 *)(arg0 + 0x92) % 65536) >> 4) * 2 + 1];
+    *(u16 *)(actor + ACTOR_HEADING) = func_020ddc8c(actor, *(u8 **)(data_021600ac + 0x68));
+    *(s32 *)(actor + ACTOR_VELOCITY_X) = (s16)behavior[FIELD_AI_MOVE_SPEED] * gSinCosTable[((*(u16 *)(actor + ACTOR_HEADING) % 65536) >> 4) * 2];
+    *(s32 *)(actor + ACTOR_VELOCITY_Z) = (s16)behavior[FIELD_AI_MOVE_SPEED] * gSinCosTable[((*(u16 *)(actor + ACTOR_HEADING) % 65536) >> 4) * 2 + 1];
 
-    CopyVec_546c0((Vec_546c0 *)(arg0 + 0xc), (Vec_546c0 *)arg0);
-    CopyVec_546c0((Vec_546c0 *)(arg0 + 0xd4), (Vec_546c0 *)arg0);
-    SetVec_546c0((Vec_546c0 *)(arg0 + 0xe0), *(s32 *)arg0 + *(s32 *)(arg0 + 0x30), *(s32 *)(arg0 + 4), *(s32 *)(arg0 + 8) + *(s32 *)(arg0 + 0x38));
+    CopyVec_546c0((Vec_546c0 *)(actor + ACTOR_PREVIOUS_POSITION), (Vec_546c0 *)actor);
+    CopyVec_546c0((Vec_546c0 *)(actor + ACTOR_MOVE_START), (Vec_546c0 *)actor);
+    SetVec_546c0((Vec_546c0 *)(actor + ACTOR_MOVE_END), *(s32 *)actor + *(s32 *)(actor + ACTOR_VELOCITY_X), *(s32 *)(actor + 4), *(s32 *)(actor + 8) + *(s32 *)(actor + ACTOR_VELOCITY_Z));
 
-    if (*(u16 *)(arg0 + 0x8e) < 700) {
-        func_020477dc(arg0, 1, 1);
+    if (*(u16 *)(actor + ACTOR_KIND) < 700) {
+        func_020477dc(actor, 1, 1);
     } else {
-        func_020477dc(arg0, 0, 1);
+        func_020477dc(actor, 0, 1);
     }
 
-    if (*(u32 *)(arg0 + 0xac) & 1) {
-        u8 *p;
-        *(u16 *)(*(u8 **)(arg0 + 0xb0) + 4) = 0;
-        func_020495fc(arg0, 0);
-        func_02050b0c(arg0, 0);
-        func_02050b0c(arg0, 0x8000);
-        func_0205103c(arg0);
+    if (*(u32 *)(actor + ACTOR_MOTION_FLAGS) & 1) {
+        u8 *playerActor;
+        *(u16 *)(*(u8 **)(actor + ACTOR_HIT_INFO) + 4) = 0;
+        func_020495fc(actor, 0);
+        func_02050b0c(actor, 0);
+        func_02050b0c(actor, 0x8000);
+        func_0205103c(actor);
 
-        CopyVec_546c0((Vec_546c0 *)(arg0 + 0xd4), (Vec_546c0 *)(arg0 + 0xc));
-        CopyVec_546c0((Vec_546c0 *)(arg0 + 0xe0), (Vec_546c0 *)arg0);
-        *(s32 *)(arg0 + 0x30) = *(s32 *)arg0 - *(s32 *)(arg0 + 0xc);
-        *(s32 *)(arg0 + 0x38) = *(s32 *)(arg0 + 8) - *(s32 *)(arg0 + 0x14);
-        if (*(s32 *)(arg0 + 0x30) == 0 && *(s32 *)(arg0 + 0x38) == 0) {
-            *(u8 *)(arg0 + 0xa4) |= 8;
+        CopyVec_546c0((Vec_546c0 *)(actor + ACTOR_MOVE_START), (Vec_546c0 *)(actor + ACTOR_PREVIOUS_POSITION));
+        CopyVec_546c0((Vec_546c0 *)(actor + ACTOR_MOVE_END), (Vec_546c0 *)actor);
+        *(s32 *)(actor + ACTOR_VELOCITY_X) = *(s32 *)actor - *(s32 *)(actor + ACTOR_PREVIOUS_POSITION);
+        *(s32 *)(actor + ACTOR_VELOCITY_Z) = *(s32 *)(actor + 8) - *(s32 *)(actor + 0x14);
+        if (*(s32 *)(actor + ACTOR_VELOCITY_X) == 0 && *(s32 *)(actor + ACTOR_VELOCITY_Z) == 0) {
+            *(u8 *)(actor + ACTOR_CONTACT_FLAGS) |= 8;
         }
-        func_020510e8(arg0);
-        *(u8 *)(arg0 + 0xa4) &= 0xfe;
-        *(u8 *)(arg0 + 0xa4) &= 0xfd;
-        *(u8 *)(arg0 + 0xa4) &= 0xfb;
+        func_020510e8(actor);
+        *(u8 *)(actor + ACTOR_CONTACT_FLAGS) &= 0xfe;
+        *(u8 *)(actor + ACTOR_CONTACT_FLAGS) &= 0xfd;
+        *(u8 *)(actor + ACTOR_CONTACT_FLAGS) &= 0xfb;
 
-        p = *(u8 **)(data_021600ac + 0x68);
-        if (p != NULL) {
-            if (*(u16 *)(arg0 + 0x90) == *(u16 *)(*(u8 **)(p + 0xb0) + 4)) {
-                *(u16 *)(*(u8 **)(arg0 + 0xb0) + 4) = 0;
-                *(u16 *)(*(u8 **)(p + 0xb0) + 4) = 0;
+        playerActor = *(u8 **)(data_021600ac + 0x68);
+        if (playerActor != NULL) {
+            if (*(u16 *)(actor + ACTOR_INSTANCE_ID) == *(u16 *)(*(u8 **)(playerActor + ACTOR_HIT_INFO) + 4)) {
+                *(u16 *)(*(u8 **)(actor + ACTOR_HIT_INFO) + 4) = 0;
+                *(u16 *)(*(u8 **)(playerActor + ACTOR_HIT_INFO) + 4) = 0;
             }
         }
-        actor_resolve_collisions(arg0);
-        actor_resolve_prop_collisions(arg0);
-        *(s32 *)(arg0 + 0x30) = 0;
-        *(s32 *)(arg0 + 0x38) = 0;
-        if (*(s32 *)(arg0 + 0xec) != *(s32 *)arg0 || *(s32 *)(arg0 + 0xf4) != *(s32 *)(arg0 + 8)) {
-            CopyVec_546c0((Vec_546c0 *)(arg0 + 0xec), (Vec_546c0 *)arg0);
+        actor_resolve_collisions(actor);
+        actor_resolve_prop_collisions(actor);
+        *(s32 *)(actor + ACTOR_VELOCITY_X) = 0;
+        *(s32 *)(actor + ACTOR_VELOCITY_Z) = 0;
+        if (*(s32 *)(actor + ACTOR_LAST_POSITION) != *(s32 *)actor || *(s32 *)(actor + ACTOR_LAST_POSITION_Z) != *(s32 *)(actor + 8)) {
+            CopyVec_546c0((Vec_546c0 *)(actor + ACTOR_LAST_POSITION), (Vec_546c0 *)actor);
         }
     } else {
-        *(s32 *)arg0 += *(s32 *)(arg0 + 0x30);
-        *(s32 *)(arg0 + 8) += *(s32 *)(arg0 + 0x38);
+        *(s32 *)actor += *(s32 *)(actor + ACTOR_VELOCITY_X);
+        *(s32 *)(actor + 8) += *(s32 *)(actor + ACTOR_VELOCITY_Z);
     }
 
-    if (*(u8 *)(arg0 + 0xa4) & 8) {
-        *(s16 *)(arg0 + 0x98) += 1;
-    } else if (*(u8 *)(arg0 + 0xa4) & 4) {
-        *(s16 *)(arg0 + 0x98) += 1;
+    if (*(u8 *)(actor + ACTOR_CONTACT_FLAGS) & 8) {
+        *(s16 *)(actor + FIELD_ACTOR_MOVE_BLOCKED_TICKS) += 1;
+    } else if (*(u8 *)(actor + ACTOR_CONTACT_FLAGS) & 4) {
+        *(s16 *)(actor + FIELD_ACTOR_MOVE_BLOCKED_TICKS) += 1;
     } else {
-        *(s16 *)(arg0 + 0x98) = 0;
+        *(s16 *)(actor + FIELD_ACTOR_MOVE_BLOCKED_TICKS) = 0;
     }
 
-    if (*(s16 *)(arg0 + 0x98) > 60) {
-        *(s16 *)(arg0 + 0x98) = 0;
+    if (*(s16 *)(actor + FIELD_ACTOR_MOVE_BLOCKED_TICKS) > 60) {
+        *(s16 *)(actor + FIELD_ACTOR_MOVE_BLOCKED_TICKS) = 0;
         return 1;
     }
     return 0;
