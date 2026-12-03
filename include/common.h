@@ -455,6 +455,23 @@ enum BattleActionContextLayout {
 };
 /* Save selection displays three slots or a single enlarged selected slot. */
 typedef struct SavePanelIdTable { u16 v[4]; } SavePanelIdTable;
+/* Save-menu sprite templates contain fourteen halfwords per entry. */
+typedef struct SaveMenuBaseSpriteTable { s16 entries[12][14]; } SaveMenuBaseSpriteTable;
+typedef struct SaveMenuRowSpriteTable { s16 entries[11][14]; } SaveMenuRowSpriteTable;
+enum SaveMenuSpriteTemplateWord {
+    SAVE_SPRITE_SOURCE_X = 0, SAVE_SPRITE_SOURCE_Y = 1,
+    SAVE_SPRITE_SOURCE_WIDTH = 2, SAVE_SPRITE_SOURCE_HEIGHT = 3,
+    SAVE_SPRITE_WIDTH = 4, SAVE_SPRITE_HEIGHT = 5,
+    SAVE_SPRITE_X = 6, SAVE_SPRITE_Y = 7, SAVE_SPRITE_TEXTURE_INDEX = 8,
+    SAVE_SPRITE_DRAW_MODE = 9, SAVE_SPRITE_LIST = 10,
+    SAVE_SPRITE_ID = 11, SAVE_SPRITE_OPTION = 12
+};
+enum SaveMenuSpriteCreation {
+    SAVE_SPRITE_OBJECT_SIZE = 0x34, SAVE_SPRITE_BASE_COUNT = 12,
+    SAVE_SPRITE_ROW_COUNT = 4, SAVE_SPRITE_ROW_PIECES = 11,
+    SAVE_SPRITE_ROW_HEIGHT = 48, SAVE_SPRITE_ROW_ID_STRIDE = 100,
+    SAVE_SPRITE_BASE_TEXTURE = 101, SAVE_SPRITE_ROW_TEXTURE = 111
+};
 /* Save-menu cleanup owns four lists, text windows, and resource handles. */
 enum SaveMenuResourceLayout {
     SAVE_MENU_UPDATE_TASK = 4, SAVE_MENU_DRAW_TASK = 0x18,
