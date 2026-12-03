@@ -14,7 +14,7 @@ extern u8 **data_02160244;
 extern u8 *func_0202c5a0(u8 *);
 extern u32 func_0202e98c(u32, u32);
 
-extern s32 func_0202d890(s32,u8);
+extern s32 battle_grid_cell_conflict(s32,u8);
 extern s32 func_0202ef78(void *,s32,s32);
 extern s32 func_0202ec9c(void *,s32,s32);
 extern void func_0202dbc8(void *,void *,s32);
@@ -35,13 +35,13 @@ base[0x38+old]=one; *(s8 *)(node+3)=minus;
 }else if(*(s8 *)((slot=base+index)+0x38)==minus) {
 switch(*(s8 *)(node+1)) {
 case 0:
-if(!func_0202d890(index,(u8)*(s16 *)(node+0x24))) {slot[0x38]=one;node[2]=index;*(s8 *)(node+3)=minus;}
+if(!battle_grid_cell_conflict(index,(u8)*(s16 *)(node+0x24))) {slot[0x38]=one;node[2]=index;*(s8 *)(node+3)=minus;}
 break;
 case 1: {
 s8 next=index+1;
 if(index%3<=1 && *(s8 *)(slot+0x39)==minus &&
-!func_0202d890(index,(u8)*(s16 *)(node+0x24)) &&
-!func_0202d890(next,(u8)*(s16 *)(node+0x24))) {
+!battle_grid_cell_conflict(index,(u8)*(s16 *)(node+0x24)) &&
+!battle_grid_cell_conflict(next,(u8)*(s16 *)(node+0x24))) {
 base[0x38+*(s8 *)node]=one; base[0x38+next]=one;
 node[2]=*(s8 *)node;*(s8 *)(node+3)=minus;
 }
@@ -51,8 +51,8 @@ case 2: {
 s8 up=index-3;
 u8 *upslot;
 if(index/3>=1 && *(s8 *)((upslot=base+up)+0x38)==minus &&
-!func_0202d890(index,(u8)*(s16 *)(node+0x24)) &&
-!func_0202d890(up,(u8)*(s16 *)(node+0x24))) {
+!battle_grid_cell_conflict(index,(u8)*(s16 *)(node+0x24)) &&
+!battle_grid_cell_conflict(up,(u8)*(s16 *)(node+0x24))) {
 base[0x38+*(s8 *)node]=one; upslot[0x38]=one;
 node[2]=*(s8 *)node;*(s8 *)(node+3)=minus;
 }
@@ -63,10 +63,10 @@ s8 up=index-3, diag=index-2, next=index+1;
 u8 *upslot,*diagslot,*nextslot;
 if(index/3>=1 && index%3<=1 &&
 *(s8 *)((upslot=base+up)+0x38)==minus && *(s8 *)((diagslot=base+diag)+0x38)==minus && *(s8 *)((nextslot=base+next)+0x38)==minus &&
-!func_0202d890(index,(u8)*(s16 *)(node+0x24)) &&
-!func_0202d890(up,(u8)*(s16 *)(node+0x24)) &&
-!func_0202d890(diag,(u8)*(s16 *)(node+0x24)) &&
-!func_0202d890(next,(u8)*(s16 *)(node+0x24))) {
+!battle_grid_cell_conflict(index,(u8)*(s16 *)(node+0x24)) &&
+!battle_grid_cell_conflict(up,(u8)*(s16 *)(node+0x24)) &&
+!battle_grid_cell_conflict(diag,(u8)*(s16 *)(node+0x24)) &&
+!battle_grid_cell_conflict(next,(u8)*(s16 *)(node+0x24))) {
 base[0x38+*(s8 *)node]=one;upslot[0x38]=one;diagslot[0x38]=one;nextslot[0x38]=one;
 node[2]=*(s8 *)node;*(s8 *)(node+3)=minus;
 }

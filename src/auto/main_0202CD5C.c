@@ -316,7 +316,7 @@ next: node=*(u8 **)(node+12);
 }while(node);
 }
 
-s32 func_0202d890(s8 arg0, s16 arg1) {
+s32 battle_grid_cell_conflict(s8 arg0, s16 arg1) {
     u8 *node = *(u8 **)(data_02160244 + 0x44);
 
     while (node != NULL) {

@@ -174,7 +174,7 @@ s32 func_0202ec9c(s8 *arg0, s32 arg1, s32 arg2) {
     return 0;
 }
 
-extern s32 func_0202d890(s8, u8);
+extern s32 battle_grid_cell_conflict(s8, u8);
 s32 func_0202ef78(s8 *arg0, s32 arg1, s32 arg2) {
     u8 *r7 = data_02160244;
     s32 drow;
@@ -276,7 +276,7 @@ s32 func_0202ef78(s8 *arg0, s32 arg1, s32 arg2) {
     switch (arg0[1]) {
         case 0:
             if (cell >= 0 && cell <= 8 && ((s8 *)(r7 + 0x38))[cell] == -1) {
-                if (func_0202d890((s8)cell, *(s16 *)(arg0 + 0x24) & 0xff) == 0) {
+                if (battle_grid_cell_conflict((s8)cell, *(s16 *)(arg0 + 0x24) & 0xff) == 0) {
                     ((s8 *)(r7 + 0x38))[cell] = 1;
                     arg0[2] = cell;
                     arg0[3] = -1;
@@ -290,8 +290,8 @@ s32 func_0202ef78(s8 *arg0, s32 arg1, s32 arg2) {
         case 1:
             if (cell >= 0 && cell <= 8 && cell != 2 && cell != 5 && cell != 8) {
                 if (((s8 *)(r7 + 0x38))[cell] == -1 && ((s8 *)(r7 + 0x38))[cell + 1] == -1) {
-                    if (func_0202d890((s8)cell, *(s16 *)(arg0 + 0x24) & 0xff) == 0 &&
-                        func_0202d890((s8)(cell + 1), *(s16 *)(arg0 + 0x24) & 0xff) == 0) {
+                    if (battle_grid_cell_conflict((s8)cell, *(s16 *)(arg0 + 0x24) & 0xff) == 0 &&
+                        battle_grid_cell_conflict((s8)(cell + 1), *(s16 *)(arg0 + 0x24) & 0xff) == 0) {
                         ((s8 *)(r7 + 0x38))[cell] = 1;
                         ((s8 *)(r7 + 0x38))[cell + 1] = 1;
                         arg0[2] = cell;
@@ -307,8 +307,8 @@ s32 func_0202ef78(s8 *arg0, s32 arg1, s32 arg2) {
         case 2:
             if (cell >= 0 && cell <= 8 && cell >= 3 && cell <= 8) {
                 if (((s8 *)(r7 + 0x38))[cell] == -1 && ((s8 *)(r7 + 0x38))[cell - 3] == -1) {
-                    if (func_0202d890((s8)cell, *(s16 *)(arg0 + 0x24) & 0xff) == 0 &&
-                        func_0202d890((s8)(cell - 3), *(s16 *)(arg0 + 0x24) & 0xff) == 0) {
+                    if (battle_grid_cell_conflict((s8)cell, *(s16 *)(arg0 + 0x24) & 0xff) == 0 &&
+                        battle_grid_cell_conflict((s8)(cell - 3), *(s16 *)(arg0 + 0x24) & 0xff) == 0) {
                         ((s8 *)(r7 + 0x38))[cell] = 1;
                         ((s8 *)(r7 + 0x38))[cell - 3] = 1;
                         arg0[2] = cell;
@@ -325,10 +325,10 @@ s32 func_0202ef78(s8 *arg0, s32 arg1, s32 arg2) {
             if (cell == 3 || cell == 4 || cell == 6 || cell == 7) {
                 if (((s8 *)(r7 + 0x38))[cell] == -1 && ((s8 *)(r7 + 0x38))[cell - 3] == -1 &&
                     ((s8 *)(r7 + 0x38))[cell - 2] == -1 && ((s8 *)(r7 + 0x38))[cell + 1] == -1) {
-                    if (func_0202d890((s8)cell, *(s16 *)(arg0 + 0x24) & 0xff) == 0 &&
-                        func_0202d890((s8)(cell + 1), *(s16 *)(arg0 + 0x24) & 0xff) == 0 &&
-                        func_0202d890((s8)(cell - 3), *(s16 *)(arg0 + 0x24) & 0xff) == 0 &&
-                        func_0202d890((s8)(cell - 2), *(s16 *)(arg0 + 0x24) & 0xff) == 0) {
+                    if (battle_grid_cell_conflict((s8)cell, *(s16 *)(arg0 + 0x24) & 0xff) == 0 &&
+                        battle_grid_cell_conflict((s8)(cell + 1), *(s16 *)(arg0 + 0x24) & 0xff) == 0 &&
+                        battle_grid_cell_conflict((s8)(cell - 3), *(s16 *)(arg0 + 0x24) & 0xff) == 0 &&
+                        battle_grid_cell_conflict((s8)(cell - 2), *(s16 *)(arg0 + 0x24) & 0xff) == 0) {
                         ((s8 *)(r7 + 0x38))[cell] = 1;
                         ((s8 *)(r7 + 0x38))[cell - 3] = 1;
                         ((s8 *)(r7 + 0x38))[cell - 2] = 1;
