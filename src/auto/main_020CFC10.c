@@ -191,85 +191,86 @@ extern void func_020d0d1c(void);
 extern void func_020d4200(void);
 extern void func_020d30d4(void);
 extern void func_020d28e4(void);
+/* Allocate battle flow, grid cells, lists, and update/draw task records. */
 void func_020d0418(void) {
-    u8 *p;
-    s32 i;
+    u8 *work;
+    s32 index;
 
     if (data_02160244 != NULL) {
         return;
     }
 
-    data_02160244 = (u8 *)func_0210c594(0x174, data_02155c3c);
+    data_02160244 = (u8 *)func_0210c594(BATTLE_MANAGER_SIZE, data_02155c3c);
 
-    p = (u8 *)func_0210c594(0xa0, data_02155c3c);
-    *(s32 *)(p + 0x4) = 0;
-    *(u16 *)(p + 0x8) = 0;
-    *(s32 *)(p + 0xc) = 0;
-    *(u8 *)(p + 0x3a) = 0;
-    *(u8 *)(p + 0x3b) = 0;
-    *(s32 *)(p + 0x64) = 0;
-    *(s32 *)(p + 0x68) = 0;
-    for (i = 0; i < 10; i++) {
-        *(s32 *)(p + 0x10 + i * 4) = 0;
+    work = (u8 *)func_0210c594(BATTLE_MANAGER_FLOW_SIZE, data_02155c3c);
+    *(s32 *)(work + 0x4) = 0;
+    *(u16 *)(work + 0x8) = 0;
+    *(s32 *)(work + 0xc) = 0;
+    *(u8 *)(work + 0x3a) = 0;
+    *(u8 *)(work + 0x3b) = 0;
+    *(s32 *)(work + 0x64) = 0;
+    *(s32 *)(work + 0x68) = 0;
+    for (index = 0; index < 10; index++) {
+        *(s32 *)(work + 0x10 + index * 4) = 0;
     }
-    *(s32 *)(p + 0x5c) = 0;
-    *(void **)data_02160244 = p;
+    *(s32 *)(work + 0x5c) = 0;
+    *(void **)data_02160244 = work;
 
     func_020d0a40(0x18);
 
-    p = (u8 *)func_0210c594(0x18, data_02155c3c);
-    *(u8 *)(p + 0x12) = 0;
-    *(u16 *)(p + 0x2) = 0;
-    *(u16 *)(p + 0x4) = 0;
-    *(s32 *)(p + 0x14) = 0;
-    *(void **)(data_02160244 + 0x4) = p;
+    work = (u8 *)func_0210c594(0x18, data_02155c3c);
+    *(u8 *)(work + 0x12) = 0;
+    *(u16 *)(work + 0x2) = 0;
+    *(u16 *)(work + 0x4) = 0;
+    *(s32 *)(work + 0x14) = 0;
+    *(void **)(data_02160244 + BATTLE_MANAGER_INTRO) = work;
 
-    func_021167ac(data_02160244 + 0x120, 0xc);
+    func_021167ac(data_02160244 + BATTLE_MANAGER_EFFECT_LIST, 0xc);
     func_020d3cec();
-    func_021167ac(data_02160244 + 0x12c, 0x10);
+    func_021167ac(data_02160244 + BATTLE_MANAGER_LIST_12C, 0x10);
 
-    for (i = 0; i < 12; i++) {
-        ((void **)(data_02160244 + 0x8))[i] = func_0202bc44((u8)i);
+    for (index = 0; index < BATTLE_MANAGER_GRID_COUNT; index++) {
+        ((void **)(data_02160244 + BATTLE_MANAGER_GRID))[index] = func_0202bc44((u8)index);
     }
 
-    func_021167ac(data_02160244 + 0x160, 4);
+    func_021167ac(data_02160244 + BATTLE_MANAGER_LIST_160, 4);
     *(void **)(data_02160244 + 0xfc) = func_020d0808();
     *(void **)(data_02160244 + 0x100) = func_020d0808();
     func_021167ac(data_02160244 + 0x44, 8);
     func_021167ac(data_02160244 + 0x50, 0x10);
-    func_021167ac(data_02160244 + 0x150, 8);
+    func_021167ac(data_02160244 + BATTLE_MANAGER_PARTY_LIST, 8);
 
-    for (i = 0; i < 3; i++) {
-        p = (u8 *)func_0210c594(0x10, data_02155c3c);
-        *(u8 *)(p + 6) = i;
-        func_021167f0(data_02160244 + 0x150, p);
+    for (index = 0; index < BATTLE_MANAGER_PARTY_COUNT; index++) {
+        work = (u8 *)func_0210c594(0x10, data_02155c3c);
+        *(u8 *)(work + 6) = index;
+        func_021167f0(data_02160244 + BATTLE_MANAGER_PARTY_LIST, work);
     }
 
-    *(void **)(data_02160244 + 0x84) = (void *)func_020d0d1c;
+    *(void **)(data_02160244 + BATTLE_MANAGER_FLOW_TASK) = (void *)func_020d0d1c;
     *(s32 *)(data_02160244 + 0x88) = 0x3f1;
-    func_0210d9e4(data_02160244 + 0x84);
+    func_0210d9e4(data_02160244 + BATTLE_MANAGER_FLOW_TASK);
 
-    *(void **)(data_02160244 + 0x98) = (void *)func_020d4200;
+    *(void **)(data_02160244 + BATTLE_MANAGER_ACTOR_TASK) = (void *)func_020d4200;
     *(s32 *)(data_02160244 + 0x9c) = 0x3f2;
-    func_0210d9e4(data_02160244 + 0x98);
+    func_0210d9e4(data_02160244 + BATTLE_MANAGER_ACTOR_TASK);
 
-    *(void **)(data_02160244 + 0xd4) = (void *)func_020d30d4;
+    *(void **)(data_02160244 + BATTLE_MANAGER_REMOVE_TASK) = (void *)func_020d30d4;
     *(s32 *)(data_02160244 + 0xd8) = 0x3f9;
-    func_0210d9e4(data_02160244 + 0xd4);
+    func_0210d9e4(data_02160244 + BATTLE_MANAGER_REMOVE_TASK);
 
-    *(void **)(data_02160244 + 0xac) = (void *)func_020d28e4;
+    *(void **)(data_02160244 + BATTLE_MANAGER_DRAW_TASK) = (void *)func_020d28e4;
     *(s32 *)(data_02160244 + 0xb0) = 0x3e9;
-    func_0210db70(data_02160244 + 0xac);
+    func_0210db70(data_02160244 + BATTLE_MANAGER_DRAW_TASK);
 
     *(s32 *)(data_02160244 + 0xf0) = 0;
     func_02031c64();
     func_0202bab8();
 
-    p = (u8 *)func_0210c594(0x40, data_02155c3c);
-    *(void **)(data_02160244 + 0x148) = p;
-    *(u8 *)(p + 0x0) = 9;
-    *(u16 *)(p + 0x18) = 0x60;
-    *(u16 *)(p + 0x20) = 999;
+    work = (u8 *)func_0210c594(0x40, data_02155c3c);
+    *(void **)(data_02160244 + 0x148) = work;
+    *(u8 *)(work + 0x0) = 9;
+    *(u16 *)(work + 0x18) = 0x60;
+    *(u16 *)(work + 0x20) = 999;
 }
 
 void func_020d069c(void) {
