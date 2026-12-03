@@ -44,6 +44,15 @@ enum ActionOverlayLayout {
     ACTION_OVERLAY_DIGIT_COUNT = 4
 };
 
+/* Scratch vectors used when projecting a point onto a finite 2D segment. */
+typedef struct SegmentProjectionWork {
+    s32 projected[2];
+    s32 scaled[2];
+    s32 relative[2];
+    s32 direction[2];
+    s32 cross;
+} SegmentProjectionWork;
+
 /* Party display markers carry their intrusive list links after the coordinates. */
 typedef struct PartyDisplayMarker {
     s16 x, y;
