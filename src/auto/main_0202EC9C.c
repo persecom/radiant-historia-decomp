@@ -26,145 +26,146 @@ void linked_list_remove(void *, void *);
 void func_0202f4d8(void *);
 
 extern u8 *data_02160244;
-s32 battle_grid_try_shift(s8 *arg0, s32 arg1, s32 arg2) {
-    u8 *r7 = data_02160244;
-    s32 src_row;
-    s32 drow;
-    s32 src_col;
-    s32 dst_row;
-    s32 dst_col;
-    s32 dcol;
-    s32 cell;
+/* Reserve a footprint one step toward its destination along the requested axis. */
+s32 battle_grid_try_shift(s8 *unit, s32 axis, s32 stepCells) {
+    u8 *gridState = data_02160244;
+    s32 sourceRow;
+    s32 rowStep;
+    s32 sourceColumn;
+    s32 destinationRow;
+    s32 destinationColumn;
+    s32 columnStep;
+    s32 candidateCell;
 
-    drow = 0;
-    dcol = 0;
-    src_row = arg0[0] / 3;
-    src_col = arg0[0] % 3;
-    dst_row = arg0[2] / 3;
-    dst_col = arg0[2] % 3;
+    rowStep = 0;
+    columnStep = 0;
+    sourceRow = unit[BATTLE_GRID_SOURCE_CELL] / 3;
+    sourceColumn = unit[BATTLE_GRID_SOURCE_CELL] % 3;
+    destinationRow = unit[BATTLE_GRID_DESTINATION_CELL] / 3;
+    destinationColumn = unit[BATTLE_GRID_DESTINATION_CELL] % 3;
 
-    switch (arg1) {
-        case 0: {
-            s32 diff = dst_row - src_row;
-            s32 abs_d;
-            if (diff == 0) {
+    switch (axis) {
+        case BATTLE_GRID_MOVE_ROWS: {
+            s32 difference = destinationRow - sourceRow;
+            s32 distance;
+            if (difference == 0) {
                 return 0;
             }
-            abs_d = diff;
-            if (diff < 0) {
-                abs_d = -diff;
+            distance = difference;
+            if (difference < 0) {
+                distance = -difference;
             }
-            if (abs_d >= arg2) {
-                if (diff < 0) {
-                    drow = -arg2;
+            if (distance >= stepCells) {
+                if (difference < 0) {
+                    rowStep = -stepCells;
                 } else {
-                    drow = arg2;
+                    rowStep = stepCells;
                 }
             } else {
                 return 0;
             }
             break;
         }
-        case 1: {
-            s32 diff = dst_col - src_col;
-            s32 abs_d;
-            if (diff == 0) {
+        case BATTLE_GRID_MOVE_COLUMNS: {
+            s32 difference = destinationColumn - sourceColumn;
+            s32 distance;
+            if (difference == 0) {
                 return 0;
             }
-            abs_d = diff;
-            if (diff < 0) {
-                abs_d = -diff;
+            distance = difference;
+            if (difference < 0) {
+                distance = -difference;
             }
-            if (abs_d >= arg2) {
-                if (diff < 0) {
-                    dcol = -arg2;
+            if (distance >= stepCells) {
+                if (difference < 0) {
+                    columnStep = -stepCells;
                 } else {
-                    dcol = arg2;
+                    columnStep = stepCells;
                 }
             } else {
                 return 0;
             }
             break;
         }
-        case 2: {
-            s32 abs_r;
-            s32 abs_c;
-            drow = dst_row - src_row;
-            dcol = dst_col - src_col;
-            if (drow == 0 || dcol == 0) {
+        case BATTLE_GRID_MOVE_DIAGONAL: {
+            s32 rowDistance;
+            s32 columnDistance;
+            rowStep = destinationRow - sourceRow;
+            columnStep = destinationColumn - sourceColumn;
+            if (rowStep == 0 || columnStep == 0) {
                 return 0;
             }
-            abs_r = drow;
-            if (drow < 0) {
-                abs_r = -drow;
+            rowDistance = rowStep;
+            if (rowStep < 0) {
+                rowDistance = -rowStep;
             }
-            abs_c = dcol;
-            if (dcol < 0) {
-                abs_c = -dcol;
+            columnDistance = columnStep;
+            if (columnStep < 0) {
+                columnDistance = -columnStep;
             }
-            if (abs_r < arg2 && abs_c < arg2) {
+            if (rowDistance < stepCells && columnDistance < stepCells) {
                 return 0;
             }
-            if (abs_r >= arg2) {
-                if (drow < 0) {
-                    drow = -arg2;
+            if (rowDistance >= stepCells) {
+                if (rowStep < 0) {
+                    rowStep = -stepCells;
                 } else {
-                    drow = arg2;
+                    rowStep = stepCells;
                 }
             }
-            if (abs_c >= arg2) {
-                if (dcol < 0) {
-                    dcol = -arg2;
+            if (columnDistance >= stepCells) {
+                if (columnStep < 0) {
+                    columnStep = -stepCells;
                 } else {
-                    dcol = arg2;
+                    columnStep = stepCells;
                 }
             }
             break;
         }
     }
 
-    cell = (src_row + drow) * 3 + (src_col + dcol);
-    switch (arg0[1]) {
-        case 0:
-            if (cell >= 0 && cell <= 8 && ((s8 *)(r7 + 0x38))[cell] == -1) {
-                ((s8 *)(r7 + 0x38))[cell] = 1;
-                arg0[2] = cell;
-                arg0[3] = -1;
+    candidateCell = (sourceRow + rowStep) * 3 + (sourceColumn + columnStep);
+    switch (unit[BATTLE_GRID_UNIT_SHAPE]) {
+        case BATTLE_GRID_SHAPE_1x1:
+            if (candidateCell >= 0 && candidateCell <= 8 && ((s8 *)(gridState + BATTLE_GRID_RESERVATIONS))[candidateCell] == BATTLE_GRID_FREE) {
+                ((s8 *)(gridState + BATTLE_GRID_RESERVATIONS))[candidateCell] = 1;
+                unit[BATTLE_GRID_DESTINATION_CELL] = candidateCell;
+                unit[BATTLE_GRID_PLACEMENT_STATUS] = BATTLE_GRID_PLACED;
                 return 1;
             }
             break;
-        case 1:
-            if (cell >= 0 && cell <= 8 && cell != 2 && cell != 5 && cell != 8) {
-                if (((s8 *)(r7 + 0x38))[cell] == -1 && ((s8 *)(r7 + 0x38))[cell + 1] == -1) {
-                    ((s8 *)(r7 + 0x38))[cell] = 1;
-                    ((s8 *)(r7 + 0x38))[cell + 1] = 1;
-                    arg0[2] = cell;
-                    arg0[3] = -1;
+        case BATTLE_GRID_SHAPE_2H:
+            if (candidateCell >= 0 && candidateCell <= 8 && candidateCell != 2 && candidateCell != 5 && candidateCell != 8) {
+                if (((s8 *)(gridState + BATTLE_GRID_RESERVATIONS))[candidateCell] == BATTLE_GRID_FREE && ((s8 *)(gridState + BATTLE_GRID_RESERVATIONS))[candidateCell + 1] == BATTLE_GRID_FREE) {
+                    ((s8 *)(gridState + BATTLE_GRID_RESERVATIONS))[candidateCell] = 1;
+                    ((s8 *)(gridState + BATTLE_GRID_RESERVATIONS))[candidateCell + 1] = 1;
+                    unit[BATTLE_GRID_DESTINATION_CELL] = candidateCell;
+                    unit[BATTLE_GRID_PLACEMENT_STATUS] = BATTLE_GRID_PLACED;
                     return 1;
                 }
             }
             break;
-        case 2:
-            if (cell >= 0 && cell <= 8 && cell >= 3 && cell <= 8) {
-                if (((s8 *)(r7 + 0x38))[cell] == -1 && ((s8 *)(r7 + 0x38))[cell - 3] == -1) {
-                    ((s8 *)(r7 + 0x38))[cell] = 1;
-                    ((s8 *)(r7 + 0x38))[cell - 3] = 1;
-                    arg0[2] = cell;
-                    arg0[3] = -1;
+        case BATTLE_GRID_SHAPE_2V:
+            if (candidateCell >= 0 && candidateCell <= 8 && candidateCell >= 3 && candidateCell <= 8) {
+                if (((s8 *)(gridState + BATTLE_GRID_RESERVATIONS))[candidateCell] == BATTLE_GRID_FREE && ((s8 *)(gridState + BATTLE_GRID_RESERVATIONS))[candidateCell - 3] == BATTLE_GRID_FREE) {
+                    ((s8 *)(gridState + BATTLE_GRID_RESERVATIONS))[candidateCell] = 1;
+                    ((s8 *)(gridState + BATTLE_GRID_RESERVATIONS))[candidateCell - 3] = 1;
+                    unit[BATTLE_GRID_DESTINATION_CELL] = candidateCell;
+                    unit[BATTLE_GRID_PLACEMENT_STATUS] = BATTLE_GRID_PLACED;
                     return 1;
                 }
             }
             break;
-        case 3:
-            if (cell == 3 || cell == 4 || cell == 6 || cell == 7) {
-                if (((s8 *)(r7 + 0x38))[cell] == -1 && ((s8 *)(r7 + 0x38))[cell - 3] == -1 &&
-                    ((s8 *)(r7 + 0x38))[cell - 2] == -1 && ((s8 *)(r7 + 0x38))[cell + 1] == -1) {
-                    ((s8 *)(r7 + 0x38))[cell] = 1;
-                    ((s8 *)(r7 + 0x38))[cell - 3] = 1;
-                    ((s8 *)(r7 + 0x38))[cell - 2] = 1;
-                    ((s8 *)(r7 + 0x38))[cell + 1] = 1;
-                    arg0[2] = cell;
-                    arg0[3] = -1;
+        case BATTLE_GRID_SHAPE_2x2:
+            if (candidateCell == 3 || candidateCell == 4 || candidateCell == 6 || candidateCell == 7) {
+                if (((s8 *)(gridState + BATTLE_GRID_RESERVATIONS))[candidateCell] == BATTLE_GRID_FREE && ((s8 *)(gridState + BATTLE_GRID_RESERVATIONS))[candidateCell - 3] == BATTLE_GRID_FREE &&
+                    ((s8 *)(gridState + BATTLE_GRID_RESERVATIONS))[candidateCell - 2] == BATTLE_GRID_FREE && ((s8 *)(gridState + BATTLE_GRID_RESERVATIONS))[candidateCell + 1] == BATTLE_GRID_FREE) {
+                    ((s8 *)(gridState + BATTLE_GRID_RESERVATIONS))[candidateCell] = 1;
+                    ((s8 *)(gridState + BATTLE_GRID_RESERVATIONS))[candidateCell - 3] = 1;
+                    ((s8 *)(gridState + BATTLE_GRID_RESERVATIONS))[candidateCell - 2] = 1;
+                    ((s8 *)(gridState + BATTLE_GRID_RESERVATIONS))[candidateCell + 1] = 1;
+                    unit[BATTLE_GRID_DESTINATION_CELL] = candidateCell;
+                    unit[BATTLE_GRID_PLACEMENT_STATUS] = BATTLE_GRID_PLACED;
                     return 1;
                 }
             }
