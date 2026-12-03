@@ -131,44 +131,45 @@ void func_0209b570(void) {
     }
 }
 
+/* Apply level gains, then switch result widgets to learned skills after the transition delay. */
 void func_0209b5fc(void) {
-    u8 *base = data_02160120;
-    u8 count;
-    u8 *node;
+    u8 *results = data_02160120;
+    u8 membersWithSkills;
+    u8 *member;
 
-    if ((*(u16 *)(base + 0x696) & 1) == 0) {
-        *(u16 *)(base + 0x696) |= 1;
-        *(u16 *)(base + 0x696) |= 2;
-        node = func_0209ac14();
-        while (node != NULL) {
-            if (*(u16 *)(node + 0x12) & 1) {
-                func_0209acdc(node, 0);
+    if ((*(u16 *)(results + BATTLE_RESULTS_LEVEL_TRANSITION_FLAGS) & 1) == 0) {
+        *(u16 *)(results + BATTLE_RESULTS_LEVEL_TRANSITION_FLAGS) |= 1;
+        *(u16 *)(results + BATTLE_RESULTS_LEVEL_TRANSITION_FLAGS) |= 2;
+        member = func_0209ac14();
+        while (member != NULL) {
+            if (*(u16 *)(member + RESULT_LEVEL_FLAGS) & 1) {
+                func_0209acdc(member, 0);
             }
-            node = *(u8 **)(node + 0x38);
+            member = *(u8 **)(member + RESULT_NEXT);
         }
     }
-    *(s16 *)(base + 0x698) += 4;
-    if (*(s16 *)(base + 0x698) <= 30) {
+    *(s16 *)(results + BATTLE_RESULTS_PHASE_COUNTER) += 4;
+    if (*(s16 *)(results + BATTLE_RESULTS_PHASE_COUNTER) <= 30) {
         return;
     }
-    count = 0;
-    node = func_0209ac14();
-    while (node != NULL) {
-        if (*(u16 *)(node + 0x12) & 2) {
-            *(u16 *)((u8 *)func_0209c14c((u16)(node[0] + 0x37)) + 2) |= 1;
-            *(u16 *)((u8 *)func_0209c14c((u16)(node[0] + 0x3a)) + 2) |= 1;
-            *(u16 *)((u8 *)func_0209c14c((u16)(node[0] + 0x3d)) + 2) |= 1;
-            *(u16 *)((u8 *)func_0209c14c((u16)(node[0] + 0x40)) + 2) |= 1;
-            *(u16 *)((u8 *)func_0209c14c((u16)(node[0] + 0x2b)) + 2) &= ~1;
-            *(u16 *)((u8 *)func_0209c14c((u16)(node[0] + 0x2e)) + 2) &= ~1;
-            *(u16 *)((u8 *)func_0209c14c((u16)(node[0] + 0x34)) + 2) &= ~1;
-            *(u16 *)((u8 *)func_0209c14c((u16)(node[0] + 0x31)) + 2) &= ~1;
-            count++;
-            *(u16 *)(node + 0x12) |= 8;
+    membersWithSkills = 0;
+    member = func_0209ac14();
+    while (member != NULL) {
+        if (*(u16 *)(member + RESULT_LEVEL_FLAGS) & 2) {
+            *(u16 *)((u8 *)func_0209c14c((u16)(member[0] + 0x37)) + 2) |= 1;
+            *(u16 *)((u8 *)func_0209c14c((u16)(member[0] + 0x3a)) + 2) |= 1;
+            *(u16 *)((u8 *)func_0209c14c((u16)(member[0] + 0x3d)) + 2) |= 1;
+            *(u16 *)((u8 *)func_0209c14c((u16)(member[0] + 0x40)) + 2) |= 1;
+            *(u16 *)((u8 *)func_0209c14c((u16)(member[0] + 0x2b)) + 2) &= ~1;
+            *(u16 *)((u8 *)func_0209c14c((u16)(member[0] + 0x2e)) + 2) &= ~1;
+            *(u16 *)((u8 *)func_0209c14c((u16)(member[0] + 0x34)) + 2) &= ~1;
+            *(u16 *)((u8 *)func_0209c14c((u16)(member[0] + 0x31)) + 2) &= ~1;
+            membersWithSkills++;
+            *(u16 *)(member + RESULT_LEVEL_FLAGS) |= 8;
         }
-        node = *(u8 **)(node + 0x38);
+        member = *(u8 **)(member + RESULT_NEXT);
     }
-    if (count != 0) {
+    if (membersWithSkills != 0) {
         func_0209b194(6);
     } else {
         func_0209b194(7);
