@@ -377,7 +377,7 @@ func_0211c738();
 node=*(u8 **)(node+48);
 }
 }
-extern s16 data_0213a394[];
+extern s16 gSinCosTable[];
 extern void func_02119728(u32);
 extern void func_02119f1c(void);
 extern s32 func_0211c5d4(u32);
@@ -422,7 +422,7 @@ void func_02119b34(u32 arg0) {
 
     if (*(u16 *)(p + 0x4e) & 4) {
         s32 idx = ((s32)*(u16 *)(p + 0x4c) >> 4) * 2;
-        func_0211a3ac(data_0213a394[idx], data_0213a394[idx + 1]);
+        func_0211a3ac(gSinCosTable[idx], gSinCosTable[idx + 1]);
     }
 
     if (*(u16 *)(p + 0x4e) & 2) {

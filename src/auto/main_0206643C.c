@@ -1,7 +1,7 @@
 /* 13 functions from 0x02065E78 to 0x02066D84 (main), found by ds-decomp. */
 #include "common.h"
 typedef struct {s32 x,y,z;} Vec_6662c;
-extern const s16 data_0213a394[];
+extern const s16 gSinCosTable[];
 extern void func_020c55bc(void),func_02066d84(void),func_020c627c(void);
 extern s32 func_0210c2f4(void *,void *);
 extern s32 func_02002404(s32,s32);
@@ -137,8 +137,8 @@ func_0210c2f4(&cur,&dest);
 if(func_0210c2f4(&cur,&dest)>0x3000) {
 angle=func_02002404(cur.x-dest.x,cur.z-dest.z);
 angle=(angle%65536)>>4;
-sine=data_0213a394[angle*2];
-cosine=data_0213a394[angle*2+1];
+sine=gSinCosTable[angle*2];
+cosine=gSinCosTable[angle*2+1];
 *(s32 *)((*(u8 *volatile *)&data_021600e0[1])+0xf0)+=sine*2;
 *(s32 *)((*(u8 *volatile *)&data_021600e0[1])+0xf8)+=cosine*2;
 {u8 *q=*(u8 *volatile *)&data_021600e0[1];*(s32 *)(q+0x50)=*(s32 *)(q+0xf0)>>12;}

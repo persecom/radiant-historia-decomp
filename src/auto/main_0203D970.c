@@ -9,7 +9,7 @@ static inline void adjust_vec_d970(Vec_0203d970 *v,Vec_0203d970 *p,s16 sine,s16 
 static inline void set_vec_d970(Vec_0203d970 *v,s32 x,s32 y,s32 z) { v->x=x;v->y=y;v->z=z; }
 extern u8 *data_02160aec, *data_02160204, *data_02155984;
 extern u8 *data_02160098[2];
-extern const s16 data_0213a394[];
+extern const s16 gSinCosTable[];
 typedef struct { u16 v[32]; } Table_0203d970_32;
 typedef struct { u16 v[48]; } Table_0203d970_48;
 extern const Table_0203d970_32 data_0213eef0;
@@ -81,6 +81,7 @@ extern void func_0201ff80(void);
 
 #pragma push
 #pragma scheduling off
+#pragma opt_strength_reduction off
 void func_0203d970(Vec_0203d970 *pos, s32 unused, s32 index)
 {
   s32 x = pos->x / 65536;
@@ -108,10 +109,10 @@ void func_0203d970(Vec_0203d970 *pos, s32 unused, s32 index)
     if (distance > 0xa000)
     {
       s32 a = (angle % 65536) >> 4;
-      s32 sine = data_0213a394[a * 2];
-      s32 cosine = data_0213a394[(a * 2) + 1];
       s32 dx = v.x - pos->x;
       s32 dz = v.z - pos->z;
+      s32 cosine = gSinCosTable[(a * 2) + 1];
+      s32 sine = gSinCosTable[a * 2];
       sine *= 10;
       cosine *= 10;
       sine = dx - sine;
@@ -161,28 +162,23 @@ void func_0203d970(Vec_0203d970 *pos, s32 unused, s32 index)
       data_02151fcc = 0xe8000;
       data_02151fca = 0x1900;
     }
-    data_02151fc8 = *((s32 *) (state + 0x24));
-    s32 minx = table.v[index + 2];
-    s32 minz = table.v[index + 3];
-    s32 vx = minx << 12;
-    vx -= vx - pos->x;
-    set_vec_d970(&v, vx, zero, minz << 12);
-    if (v.x <= (minx << 12))
     {
-      v.x = minx << 12;
-    }
-    if (v.x > (table.v[index + 4] << 12))
-    {
-      v.x = table.v[index + 4] << 12;
-    }
-    v.z -= v.z - pos->z;
-    if (v.z <= (minz << 12))
-    {
+      s32 minx = table.v[index + 2];
+      s32 minz = table.v[index + 3];
+      s32 vx = (minx << 12) - ((minx << 12) - pos->x);
+      data_02151fc8 = *((s32 *) (state + 0x24));
+      v.x = vx;
+      v.y = zero;
       v.z = minz << 12;
-    }
-    if (v.z > (table.v[index + 5] << 12))
-    {
-      v.z = table.v[index + 5] << 12;
+      if (v.x <= (minx << 12))
+        v.x = minx << 12;
+      if (v.x > (table.v[index + 4] << 12))
+        v.x = table.v[index + 4] << 12;
+      v.z -= v.z - pos->z;
+      if (v.z <= (minz << 12))
+        v.z = minz << 12;
+      if (v.z > (table.v[index + 5] << 12))
+        v.z = table.v[index + 5] << 12;
     }
     func_0203d864(&v);
   }
@@ -205,7 +201,7 @@ void func_0203d970(Vec_0203d970 *pos, s32 unused, s32 index)
     angle = func_020ddc8c(pos, &v);
     if (distance > 0xa000)
     {
-      v.x -= (v.x - pos->x) - (data_0213a394[((angle % 65536) >> 4) * 2] * 10);
+      v.x -= (v.x - pos->x) - (gSinCosTable[((angle % 65536) >> 4) * 2] * 10);
     }
     func_0203d864(&v);
   }
@@ -228,7 +224,7 @@ void func_0203d970(Vec_0203d970 *pos, s32 unused, s32 index)
     angle = func_020ddc8c(pos, &v);
     if (distance > 0xa000)
     {
-      v.z -= (v.z - pos->z) - (data_0213a394[(((angle % 65536) >> 4) * 2) + 1] * 10);
+      v.z -= (v.z - pos->z) - (gSinCosTable[(((angle % 65536) >> 4) * 2) + 1] * 10);
     }
     func_0203d864(&v);
   }
@@ -239,19 +235,21 @@ void func_0203d970(Vec_0203d970 *pos, s32 unused, s32 index)
     *((s32 *) (data_02160204 + 0x80)) = 0;
   }
 }
-#pragma optimization_level 3
+#pragma push
+#pragma optimization_level 2
+#pragma scheduling off
 void func_0203df40(Vec_0203d970 *arg) {
     Vec_0203e5a8 vec;
-    s16 h, w;
-    u16 *tile;
     u16 *prev;
-    State_0203df40 *state;
+    u16 *tile;
     u8 *map;
     s32 flags;
-    u16 marker;
+    State_0203df40 *state;
+    s16 h, w;
     u16 n;
     u16 i;
     u16 j;
+    u16 marker;
     s32 f0, f1, f2, f3;
     s32 d, tmp, delta;
     u16 v, tileId;
@@ -282,7 +280,7 @@ void func_0203df40(Vec_0203d970 *arg) {
                 u8 *row = map + 10 * (i * w);
 
                 do {
-                    if (*(u16 *)(row + 10 * j + 0x30bc8) == marker) {
+                    if (marker == *(u16 *)(row + 10 * j + 0x30bc8)) {
                         if (n == 0) { f0 = j; f1 = i; }
                         else { f2 = j; f3 = i; }
                         n++;
@@ -321,8 +319,9 @@ void func_0203df40(Vec_0203d970 *arg) {
     } else {
     d = func_0203e5a8(&vec, (Vec_0203e5a8 *)&state->field_50, (Vec_0203e5a8 *)&state->field_58);
     if (d > 0) {
+        s32 diff = ((State_0203df40 *)data_02160098[1])->field_44 - d;
         tmp = ((prev[4] - 0x40) * 0xaaa) / ((State_0203df40 *)data_02160098[1])->field_40;
-        delta = (((State_0203df40 *)data_02160098[1])->field_44 - d) * tmp;
+        delta = diff * tmp;
         if (prev[3] == 0x52) data_02151fc8 = (u16)(data_02151fc8 + (u16)delta);
         else data_02151fc8 = (u16)(data_02151fc8 - (u16)delta);
         ((State_0203df40 *)data_02160098[1])->field_44 = d;
@@ -384,3 +383,4 @@ void func_0203df40(Vec_0203d970 *arg) {
         }
     }
 }
+#pragma pop

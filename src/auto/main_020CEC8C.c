@@ -277,7 +277,7 @@ void func_020cf5bc(void *arg0) {
 }
 
 extern u8 *data_02160a6c;
-extern const s16 data_0213a394[];
+extern const s16 gSinCosTable[];
 extern void func_020d91bc(s32);
 extern s32 func_020d0200(void *);
 extern void func_020ddfd0(void *, s32);
@@ -312,9 +312,9 @@ void func_020cf5d0(u8 *arg0, s32 arg1) {
         it = *(u8 **)(data_02160a6c + 0xac);
         while (it != NULL) {
             s32 *pos = func_0202c5a0(it);
-            *(s32 *)(it + 0) = pos[0] - ((const s16 (*)[2])data_0213a394)[func_020d9e38() >> 4][1] * (s16)-0xa4;
+            *(s32 *)(it + 0) = pos[0] - ((const s16 (*)[2])gSinCosTable)[func_020d9e38() >> 4][1] * (s16)-0xa4;
             *(s32 *)(it + 4) = pos[1];
-            *(s32 *)(it + 8) = pos[2] - ((const s16 (*)[2])data_0213a394)[func_020d9e38() >> 4][0] * (s16)-0xa4;
+            *(s32 *)(it + 8) = pos[2] - ((const s16 (*)[2])gSinCosTable)[func_020d9e38() >> 4][0] * (s16)-0xa4;
             *(u32 *)(it + 0x80) |= 2;
             it = *(u8 **)(it + 0x16c);
         }
@@ -334,9 +334,9 @@ void func_020cf5d0(u8 *arg0, s32 arg1) {
         while (it != NULL) {
             if (func_020d0200(it) != 0) {
                 s32 *pos = func_0202c5a0(it);
-                *(s32 *)(it + 0) = pos[0] - ((const s16 (*)[2])data_0213a394)[func_020d9e38() >> 4][1] * (s16)0x94;
+                *(s32 *)(it + 0) = pos[0] - ((const s16 (*)[2])gSinCosTable)[func_020d9e38() >> 4][1] * (s16)0x94;
                 *(s32 *)(it + 4) = pos[1];
-                *(s32 *)(it + 8) = pos[2] - ((const s16 (*)[2])data_0213a394)[func_020d9e38() >> 4][0] * (s16)0x94;
+                *(s32 *)(it + 8) = pos[2] - ((const s16 (*)[2])gSinCosTable)[func_020d9e38() >> 4][0] * (s16)0x94;
                 func_020dd810(it, one, 0);
             }
             *(u32 *)(it + 0x80) |= 2;
@@ -397,12 +397,12 @@ s32 func_020cf884(u8 *p)
                 base = func_0202c5a0(node);
                 radius = *(s32 *)(p + 4) * 0x94 / 16 - 0x94;
                 {
-                    s32 trig = ((const s16 (*)[2])data_0213a394)[func_020d9e38() >> 4][1];
+                    s32 trig = ((const s16 (*)[2])gSinCosTable)[func_020d9e38() >> 4][1];
                     radius = -radius;
                     *(s32 *)node = base[0] - radius * trig;
                 }
                 *(s32 *)(node + 4) = base[1];
-                *(s32 *)(node + 8) = base[2] - data_0213a394[(func_020d9e38() >> 4) * 2] * radius;
+                *(s32 *)(node + 8) = base[2] - gSinCosTable[(func_020d9e38() >> 4) * 2] * radius;
             }
             *(u32 *)(node + 0x80) |= 2;
         }

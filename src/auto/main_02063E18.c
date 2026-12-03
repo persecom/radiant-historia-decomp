@@ -67,7 +67,7 @@ void func_02063f20(void) {
 
 extern u8 *data_02160a6c;
 extern void func_020de0a8(void *);
-extern const s16 data_0213a394[];
+extern const s16 gSinCosTable[];
 extern u16 data_02151fc8;
 extern u32 gLcgState[3];
 extern s32 func_020dd9b4(void *, s32 *);
@@ -126,8 +126,8 @@ void battle_entities_update(void) {
                 if (!(*(u32 *)(*(u8 **)(p + 0x118) + 0x78) & 0x20)) {
                     if (func_02117d80(anim) == 1 && *(u32 *)(*(u8 **)(p + 0x118) + 0x6c) == 0) {
                         s32 angle = ((data_02151fc8 + 0x8000) % 0x10000) >> 4;
-                        s16 x = data_0213a394[angle * 2 + 1];
-                        s16 z = data_0213a394[angle * 2];
+                        s16 x = gSinCosTable[angle * 2 + 1];
+                        s16 z = gSinCosTable[angle * 2];
                         *(s32 *)(p + 0) += x * 30;
                         *(s32 *)(p + 8) += z * 30;
                         *(u32 *)(*(u8 **)(p + 0x118) + 0x6c) = 1;
@@ -138,8 +138,8 @@ void battle_entities_update(void) {
             }
         } else if (p[0x104] != 3 && *(u32 *)(*(u8 **)(p + 0x118) + 0x6c) != 0) {
             s32 angle = ((data_02151fc8 + 0x8000) % 0x10000) >> 4;
-            s16 x = data_0213a394[angle * 2 + 1];
-            s16 z = data_0213a394[angle * 2];
+            s16 x = gSinCosTable[angle * 2 + 1];
+            s16 z = gSinCosTable[angle * 2];
             *(s32 *)(p + 0) -= x * 6;
             *(s32 *)(p + 8) -= z * 6;
             ++*(u32 *)(*(u8 **)(p + 0x118) + 0x6c);

@@ -7,7 +7,7 @@ void func_0206923c(u8 *arg0)
 {
     extern void *func_02067698(u8 *, u16);
     extern u32 gLcgState[3];
-    extern u8 data_0213a394[];
+    extern u8 gSinCosTable[];
 
     typedef struct {
         s32 x;
@@ -116,7 +116,7 @@ void func_0206923c(u8 *arg0)
                 (s32)((u32)e->timer << 19) / 0x1000;
 
             if (group == 0) {
-                s16 (*trig)[2] = (s16 (*)[2])data_0213a394;
+                s16 (*trig)[2] = (s16 (*)[2])gSinCosTable;
 
                 p->pos.x =
                     trig[((s32)((e->frame - 1) * 0xb60)
@@ -126,7 +126,7 @@ void func_0206923c(u8 *arg0)
                     trig[((s32)((e->frame - 1) * 0xb60)
                     % 0xffff) >> 4][1] * 32;
             } else {
-                s16 (*trig)[2] = (s16 (*)[2])data_0213a394;
+                s16 (*trig)[2] = (s16 (*)[2])gSinCosTable;
 
                 p->pos.x =
                     trig[((s32)((e->frame - 1) * 0xb60

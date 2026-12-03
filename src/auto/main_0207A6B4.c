@@ -2,13 +2,13 @@
 #include "common.h"
 extern u8 *data_02160204, *data_021600ac, *data_021600bc;
 extern u8 *data_02160a80;
-extern const s16 data_0213a394[];
+extern const s16 gSinCosTable[];
 extern u16 data_021626aa[3], data_02162908[4], data_02151fc8;
 extern s32 data_02170248[], data_02170204[];
 extern void func_02002028(s32);
 extern s64 func_02001fd0(void);
-static inline s16 sin_02079874(s32 a) {return data_0213a394[((a%65536)>>4)*2];}
-static inline s16 cos_02079874(s32 a) {return data_0213a394[((a%65536)>>4)*2+1];}
+static inline s16 sin_02079874(s32 a) {return gSinCosTable[((a%65536)>>4)*2];}
+static inline s16 cos_02079874(s32 a) {return gSinCosTable[((a%65536)>>4)*2+1];}
 static inline int collision_02079874(u8 *a,u8 *b) {
 s32 *ca=*(s32 **)(a+0xb0), *cb=*(s32 **)(b+0xb0);
 if(ca && cb) {

@@ -1,8 +1,8 @@
 /* 14 functions from 0x02054118 to 0x02054E14 (main), found by ds-decomp. */
 #include "common.h"
-extern const s16 data_0213a394[];
-static inline s16 Sin_54a94(s32 a) { return data_0213a394[((a%65536)>>4)*2]; }
-static inline s16 Cos_54a94(s32 a) { return data_0213a394[((a%65536)>>4)*2+1]; }
+extern const s16 gSinCosTable[];
+static inline s16 Sin_54a94(s32 a) { return gSinCosTable[((a%65536)>>4)*2]; }
+static inline s16 Cos_54a94(s32 a) { return gSinCosTable[((a%65536)>>4)*2+1]; }
 extern u32 gLcgState[3];
 extern u8 *data_02160aec;
 typedef struct { s32 x,y,z; } Vec_546c0;
@@ -268,8 +268,8 @@ s32 func_0205453c(u8 *arg0) {
         }
         idx = (angle >> 4) * 2;
         d = dist + 0x20;
-        *(s32 *)(arg0 + 0x24) = d * data_0213a394[idx] + *(s32 *)(arg0 + 0);
-        *(s32 *)(arg0 + 0x2c) = d * data_0213a394[idx + 1] + *(s32 *)(arg0 + 8);
+        *(s32 *)(arg0 + 0x24) = d * gSinCosTable[idx] + *(s32 *)(arg0 + 0);
+        *(s32 *)(arg0 + 0x2c) = d * gSinCosTable[idx + 1] + *(s32 *)(arg0 + 8);
         if (func_0210c2f4(arg0 + 0x18, arg0 + 0x24) < (*(u16 *)(s + 0x1c) << 12)) {
             s32 tileZ = *(s32 *)(arg0 + 0x2c) / 0x10000;
             s32 tileX = *(s32 *)(arg0 + 0x24) / 0x10000;
@@ -313,8 +313,8 @@ s32 func_020546c0(u8 *arg0, s32 arg1) {
         angle >>= 4;
         if (radius < 0) radius = -radius;
         radius += 32;
-        *(s32 *)(arg0 + 0x24) = *(s32 *)arg0 + radius * data_0213a394[angle * 2];
-        *(s32 *)(arg0 + 0x2c) = *(s32 *)(arg0 + 8) + radius * data_0213a394[angle * 2 + 1];
+        *(s32 *)(arg0 + 0x24) = *(s32 *)arg0 + radius * gSinCosTable[angle * 2];
+        *(s32 *)(arg0 + 0x2c) = *(s32 *)(arg0 + 8) + radius * gSinCosTable[angle * 2 + 1];
         if (data_02160aec[0xbc8 + 12 * ((*(s32 *)(arg0 + 0x24) / 65536) + (*(s32 *)(arg0 + 0x2c) / 65536) * *(s16 *)(data_02160aec + 0x58d36))] == 255) break;
         if (tries > 3) {
             *(Vec_546c0 *)(arg0 + 0x24) = *(Vec_546c0 *)arg0;
@@ -336,8 +336,8 @@ s32 func_02054800(u8 *arg0) {
     u8 *s = *(u8 **)(arg0 + 0xd0);
 
     *(u16 *)(arg0 + 0x92) = func_020ddc8c(arg0, *(u8 **)(data_021600ac + 0x68));
-    *(s32 *)(arg0 + 0x30) = (s16)s[0x1a] * data_0213a394[((*(u16 *)(arg0 + 0x92) % 65536) >> 4) * 2];
-    *(s32 *)(arg0 + 0x38) = (s16)s[0x1a] * data_0213a394[((*(u16 *)(arg0 + 0x92) % 65536) >> 4) * 2 + 1];
+    *(s32 *)(arg0 + 0x30) = (s16)s[0x1a] * gSinCosTable[((*(u16 *)(arg0 + 0x92) % 65536) >> 4) * 2];
+    *(s32 *)(arg0 + 0x38) = (s16)s[0x1a] * gSinCosTable[((*(u16 *)(arg0 + 0x92) % 65536) >> 4) * 2 + 1];
 
     CopyVec_546c0((Vec_546c0 *)(arg0 + 0xc), (Vec_546c0 *)arg0);
     CopyVec_546c0((Vec_546c0 *)(arg0 + 0xd4), (Vec_546c0 *)arg0);

@@ -3,7 +3,7 @@
 extern s32 data_02170248[], data_02170204[];
 extern void func_02002028(s32);
 extern s64 func_02001fd0(void);
-extern const s16 data_0213a394[];
+extern const s16 gSinCosTable[];
 extern u32 data_02155c3c;
 extern void *func_0210c594(u32, u32);
 extern void *func_02046f90(u32, u16);

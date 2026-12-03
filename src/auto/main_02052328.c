@@ -204,7 +204,7 @@ u32 func_02052a54(void *arg0, s32 arg1) {
 extern void func_02053824(void *);
 extern void func_02052d30(void *);
 extern u32 gLcgState[3];
-extern const s16 data_0213a394[];
+extern const s16 gSinCosTable[];
 extern void func_02053fdc(void *);
 extern void func_02054118(void *);
 extern s32 func_02054330(void *);
@@ -395,9 +395,9 @@ void func_02052d30(void *arg0) {
                     u8 *obj = func_02046f90(0x14a1, (u16)(*(u16 *)(r6 + 0x90) + 0xfa1));
                     if (obj != NULL) {
                         *(Vec3_02052d30 *)obj = *(Vec3_02052d30 *)r6;
-                        *(s32 *)(obj + 0) = data_0213a394[((*(u16 *)(r6 + 0x92) % 0x10000) >> 4) * 2] * 0x18
+                        *(s32 *)(obj + 0) = gSinCosTable[((*(u16 *)(r6 + 0x92) % 0x10000) >> 4) * 2] * 0x18
                                           + *(s32 *)(obj + 0);
-                        *(s32 *)(obj + 8) = data_0213a394[((*(u16 *)(r6 + 0x92) % 0x10000) >> 4) * 2 + 1] * 0x18
+                        *(s32 *)(obj + 8) = gSinCosTable[((*(u16 *)(r6 + 0x92) % 0x10000) >> 4) * 2 + 1] * 0x18
                                           + *(s32 *)(obj + 8);
                         func_02052240(obj);
                         func_020477dc(obj, 0, 0);

@@ -23,14 +23,14 @@ extern u32 data_02155c3c;
 extern void *func_0210c594(u32, u32);
 extern void func_0210c5dc(void *);
 extern u32 data_02162860;
-extern s16 data_0213a394[];
+extern s16 gSinCosTable[];
 
 static inline s16 FX_SinIdx(s32 idx) {
-    return data_0213a394[(idx >> 4) * 2];
+    return gSinCosTable[(idx >> 4) * 2];
 }
 
 static inline s16 FX_CosIdx(s32 idx) {
-    return data_0213a394[(idx >> 4) * 2 + 1];
+    return gSinCosTable[(idx >> 4) * 2 + 1];
 }
 
 static inline s32 FX_Mul12(s32 a, s32 b) {
@@ -67,20 +67,20 @@ extern s32 func_02108258(u32);
 #pragma push
 #pragma optimization_level 4
 
-#pragma push
 #pragma optimization_level 2
 s32 func_02108258(u32 arg0) {
     u8 *p = (u8 *)arg0;
     u32 x, z;
+    void *d;
     func_02002128(p + 0x20, p + 0x14, p + 0x48);
     func_02002274(p + 0x48, p + 0x48);
     x = *(volatile u32 *)(p + 0x48);
     z = *(volatile u32 *)(p + 0x50);
+    d = p + 0x54;
     *(u32 *)(p + 0x54) = x;
     *(u32 *)(p + 0x5c) = z;
-    func_02002274(p + 0x54, p + 0x54);
+    func_02002274(d, d);
 }
-#pragma pop
 extern void func_0210c35c(void *, u32, u32, u32);
 extern void func_0210a76c(void *);
 extern void func_0210aa14(void *);

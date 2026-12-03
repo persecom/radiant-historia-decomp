@@ -10,7 +10,7 @@ extern void func_02067354(void *,s32);
 extern void *func_02067294(void *,u32);
 extern void func_021091b4(void);
 extern u8 *data_021600e0[];
-extern const s16 data_0213a394[];
+extern const s16 gSinCosTable[];
 typedef struct { s32 x,y,z; } UnkVec66;
 
 extern void *func_0210c594(u32, u32);
@@ -36,7 +36,7 @@ switch(p[0xe0]) { case 3: case 4:
 if(func_0210c2f4(p+0x16c,p+0x160)>3) {
 s32 a=func_02002404(*(s32 *)(p+0x160)-*(s32 *)(p+0x16c),*(s32 *)(p+0x168)-*(s32 *)(p+0x174));
 a=(a%65536)>>4;
-s32 x=data_0213a394[a*2], y=data_0213a394[a*2+1];
+s32 x=gSinCosTable[a*2], y=gSinCosTable[a*2+1];
 *(s32 *)(p+0x16c)+=(x*3)>>12;
 *(s32 *)(p+0x174)+=(y*3)>>12;
 } else {

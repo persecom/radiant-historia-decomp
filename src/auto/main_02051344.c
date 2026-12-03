@@ -2,7 +2,7 @@
 #include "common.h"
 
 extern u8 *data_02160aec;
-extern s16 data_0213a394[];
+extern s16 gSinCosTable[];
 extern u32 data_02162908[2];
 extern s32 func_0210c2f4(u8 *, u8 *);
 extern s32 func_020ef4c8();
@@ -101,9 +101,9 @@ static inline s32 check_hit_02051344(u8 *other, u8 *arg0) {
         rad = *(u8 *)(other + 0x9d);
         for (i = 0; i < 8; i++) {
             ang = (u16)(i << 13);
-            s = data_0213a394[(((s32)ang % 0x10000) >> 4) * 2];
+            s = gSinCosTable[(((s32)ang % 0x10000) >> 4) * 2];
             px = *(s32 *)(other + 0) + rad * s;
-            c = data_0213a394[(((s32)ang % 0x10000) >> 4) * 2 + 1];
+            c = gSinCosTable[(((s32)ang % 0x10000) >> 4) * 2 + 1];
             pz = *(s32 *)(other + 8) + rad * c;
             if (px >= box2[0] && px <= box2[2] && pz >= box2[1] && pz <= box2[3]) {
                 hit = 1;
@@ -137,9 +137,9 @@ static inline s32 check_hit_02051344(u8 *other, u8 *arg0) {
         rad = *(u8 *)(arg0 + 0x9d);
         for (i = 0; i < 8; i++) {
             ang = (u16)(i << 13);
-            s = data_0213a394[(((s32)ang % 0x10000) >> 4) * 2];
+            s = gSinCosTable[(((s32)ang % 0x10000) >> 4) * 2];
             px = *(s32 *)(arg0 + 0) + rad * s;
-            c = data_0213a394[(((s32)ang % 0x10000) >> 4) * 2 + 1];
+            c = gSinCosTable[(((s32)ang % 0x10000) >> 4) * 2 + 1];
             pz = *(s32 *)(arg0 + 8) + rad * c;
             if (px >= box3[0] && px <= box3[2] && pz >= box3[1] && pz <= box3[3]) {
                 hit = 1;

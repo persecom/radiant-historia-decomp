@@ -3,7 +3,7 @@
 extern void func_0206ea84(s32,u16,s32);
 extern void func_020676c4(s32,u16);
 extern void func_020de0a8(void *);
-extern const s16 data_0213a394[];
+extern const s16 gSinCosTable[];
 extern s32 data_02162814[],data_02162884[];
 void func_020dd810(void *,int,int);
 void func_020ddfd0(void *,int);
@@ -413,8 +413,8 @@ cur=*(u8 **)(cur+0x16c);
 u8 *cur=*(u8 **)(data_02160a6c+0xac);
 while(cur) {
 if(*(u32 *)(*(u8 **)(cur+0x118)+0x70)) {
-*(s32 *)cur+=((const s16 (*)[2])data_0213a394)[func_020d9e38()>>4][1]*3;
-*(s32 *)(cur+8)+=data_0213a394[(func_020d9e38()>>4)*2]*3;
+*(s32 *)cur+=((const s16 (*)[2])gSinCosTable)[func_020d9e38()>>4][1]*3;
+*(s32 *)(cur+8)+=gSinCosTable[(func_020d9e38()>>4)*2]*3;
 }
 cur=*(u8 **)(cur+0x16c);
 }

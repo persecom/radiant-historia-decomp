@@ -80,7 +80,7 @@ extern void func_02118e94(void *, s16, s16);
 extern void func_02107aec(void);
 extern u8 data_021612c8[];
 extern u32 data_02162860;
-extern s16 data_0213a394[];
+extern s16 gSinCosTable[];
 extern s32 data_02162834[];
 #pragma push
 #pragma opt_propagation off

@@ -2,7 +2,7 @@
 #include "common.h"
 extern u8 *data_02160204, *data_021600ac, *data_021600bc;
 extern u8 *data_02160a80;
-extern const s16 data_0213a394[];
+extern const s16 gSinCosTable[];
 extern u16 data_021626aa[3], data_02162908[4], data_02151fc8;
 extern s32 data_02170248[], data_02170204[];
 extern void func_02002028(s32);
@@ -68,9 +68,9 @@ box2[1]=*(s32 *)(b+8)-rad; box2[3]=*(s32 *)(b+8)+rad;
 rad=a[0x9d];
 for(i=0;i<8;i++) {
 ang=(u16)(i<<13);
-s=data_0213a394[(((s32)ang%0x10000)>>4)*2];
+s=gSinCosTable[(((s32)ang%0x10000)>>4)*2];
 px=*(s32 *)(a+0)+rad*s;
-c=data_0213a394[(((s32)ang%0x10000)>>4)*2+1];
+c=gSinCosTable[(((s32)ang%0x10000)>>4)*2+1];
 pz=*(s32 *)(a+8)+rad*c;
 if(px>=box2[0] && px<=box2[2] && pz>=box2[1] && pz<=box2[3]) hit=1; else hit=0;
 if(hit) { near=1; goto near_done; }
@@ -85,9 +85,9 @@ box3[1]=*(s32 *)(a+8)-rad; box3[3]=*(s32 *)(a+8)+rad;
 rad=b[0x9d];
 for(i=0;i<8;i++) {
 ang=(u16)(i<<13);
-s=data_0213a394[(((s32)ang%0x10000)>>4)*2];
+s=gSinCosTable[(((s32)ang%0x10000)>>4)*2];
 px=*(s32 *)(b+0)+rad*s;
-c=data_0213a394[(((s32)ang%0x10000)>>4)*2+1];
+c=gSinCosTable[(((s32)ang%0x10000)>>4)*2+1];
 pz=*(s32 *)(b+8)+rad*c;
 if(px>=box3[0] && px<=box3[2] && pz>=box3[1] && pz<=box3[3]) hit=1; else hit=0;
 if(hit) { near=1; goto near_done; }
@@ -124,9 +124,9 @@ box2[1]=*(s32 *)(b+8)-rad; box2[3]=*(s32 *)(b+8)+rad;
 rad=a[0x9d];
 for(i=0;i<8;i++) {
 ang=(u16)(i<<13);
-s=data_0213a394[(((s32)ang%0x10000)>>4)*2];
+s=gSinCosTable[(((s32)ang%0x10000)>>4)*2];
 px=*(s32 *)(a+0)+rad*s;
-c=data_0213a394[(((s32)ang%0x10000)>>4)*2+1];
+c=gSinCosTable[(((s32)ang%0x10000)>>4)*2+1];
 pz=*(s32 *)(a+8)+rad*c;
 if(px>=box2[0] && px<=box2[2] && pz>=box2[1] && pz<=box2[3]) hit=1; else hit=0;
 if(hit) { far=1; goto far_done; }
@@ -141,9 +141,9 @@ box3[1]=*(s32 *)(a+8)-rad; box3[3]=*(s32 *)(a+8)+rad;
 rad=b[0x9d];
 for(i=0;i<8;i++) {
 ang=(u16)(i<<13);
-s=data_0213a394[(((s32)ang%0x10000)>>4)*2];
+s=gSinCosTable[(((s32)ang%0x10000)>>4)*2];
 px=*(s32 *)(b+0)+rad*s;
-c=data_0213a394[(((s32)ang%0x10000)>>4)*2+1];
+c=gSinCosTable[(((s32)ang%0x10000)>>4)*2+1];
 pz=*(s32 *)(b+8)+rad*c;
 if(px>=box3[0] && px<=box3[2] && pz>=box3[1] && pz<=box3[3]) hit=1; else hit=0;
 if(hit) { far=1; goto far_done; }
@@ -173,13 +173,12 @@ else if(d==1 || d==3) direction=2;
 }
 if(node && a) {*(s32 *)(node+0x1c)=*(s32 *)(a+0xfc)<<12;*(s32 *)(node+0x20)=(*(s32 *)(a+0x100)-24)<<12;}
 if(data_02162908[2]) {
-s32 ax,ay,az,x,y,z,sx,sy,w,screenX,screenY;
+s32 x,y,z,sx,sy,w,screenX,screenY;
 s64 inv;
 const s32 *m=data_02170248,*pr=data_02170204;
-ax=*(s32 *)a; ay=*(s32 *)(a+4); az=*(s32 *)(a+8);
-y=m[10]+(s32)(((s64)ax*m[1]+(s64)ay*m[4]+(s64)az*m[7])>>12);
-x=m[9]+(s32)(((s64)ax*m[0]+(s64)ay*m[3]+(s64)az*m[6])>>12);
-z=m[11]+(s32)(((s64)ax*m[2]+(s64)ay*m[5]+(s64)az*m[8])>>12);
+y=m[10]+(s32)(((s64)*(s32 *)a*m[1]+(s64)*(s32 *)(a+4)*m[4]+(s64)*(s32 *)(a+8)*m[7])>>12);
+x=m[9]+(s32)(((s64)*(s32 *)a*m[0]+(s64)*(s32 *)(a+4)*m[3]+(s64)*(s32 *)(a+8)*m[6])>>12);
+z=m[11]+(s32)(((s64)*(s32 *)a*m[2]+(s64)*(s32 *)(a+4)*m[5]+(s64)*(s32 *)(a+8)*m[8])>>12);
 w=pr[15]+(s32)(((s64)x*pr[3]+(s64)y*pr[7]+(s64)z*pr[11])>>12);
 func_02002028(w);
 sx=pr[12]+(s32)(((s64)x*pr[0]+(s64)y*pr[4]+(s64)z*pr[8])>>12);
@@ -232,10 +231,10 @@ int angle,cosine,sine;
 *(s32 *)(a+0x30)=0;*(s32 *)(a+0x34)=0;*(s32 *)(a+0x38)=0;
 if(*(u32 *)(base+0x74)==active) angle=*(u16 *)(base+0x6c);else angle=data_02151fc8;
 angle=(u16)((angle+mode)%65536);
-cosine=data_0213a394[(angle>>4)*2+1];
+cosine=gSinCosTable[(angle>>4)*2+1];
 *(s32 *)(a+0x78)=speed;
 *(s32 *)(a+0x30)=*(s32 *)(a+0x78)*cosine;
-sine=data_0213a394[(angle>>4)*2];
+sine=gSinCosTable[(angle>>4)*2];
 *(s32 *)(a+0x38)=*(s32 *)(a+0x78)*sine;
 *(s32 *)(b+0x30)=*(s32 *)(a+0x78)*cosine;
 *(s32 *)(b+0x38)=*(s32 *)(a+0x78)*sine;

@@ -11,7 +11,7 @@ extern u8 *data_0216010c;
 typedef struct { s16 data[10]; } Unk_02092194;
 extern const Unk_02092194 data_02140f2c;
 extern const Unk_02092194 data_02140f40;
-extern const s16 data_0213a394[];
+extern const s16 gSinCosTable[];
 extern const Unk_02092194 data_02140f18;
 extern const Unk_02092194 data_02141224;
 extern const Unk_02092194 data_021412ec;
@@ -70,7 +70,7 @@ void func_02091cd8(void) {
     g = (Unk_02092010 *)data_0216010c;
     if (g->unk_d0 & 8) {
         if (g->unk_d0 & 0x10) {
-            g->unk_bc = (s32)(260.0f - (f32)((data_0213a394[(((s32)g->unk_d2 << 10) >> 4) * 2] * 0xfc) / 0x1000));
+            g->unk_bc = (s32)(260.0f - (f32)((gSinCosTable[(((s32)g->unk_d2 << 10) >> 4) * 2] * 0xfc) / 0x1000));
             if (((Unk_02092010 *)data_0216010c)->unk_d2 >= 0x10) {
                 ((Unk_02092010 *)data_0216010c)->unk_d0 &= ~8;
                 ((Unk_02092010 *)data_0216010c)->unk_d2 = 0;

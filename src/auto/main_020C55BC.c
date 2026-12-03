@@ -2,7 +2,7 @@
 #include "common.h"
 typedef struct {s32 x,y,z;} Vec_020c55bc;
 extern u8 *data_02160200;
-extern const s16 data_0213a394[];
+extern const s16 gSinCosTable[];
 extern s32 func_020a6dd8(s32,s32);
 extern u8 *func_020a7154(s32);
 extern s32 func_020a6d54(void *);
@@ -145,8 +145,8 @@ if((*(u16 *)(g+0x19c)&8) && (mask&8)) {*(u8 **)(g+0xd8)=func_020a6360(g+0x118,cu
  s32 angle=func_02002404(end.x-start.x,end.z-start.z);
  s32 index=(angle%65536)>>4;
  s32 step=(0x2000-distance)>>12;
- *(s32 *)(g+0xc8)+=step*data_0213a394[index*2];
- *(s32 *)(g+0xd0)+=step*data_0213a394[index*2+1];
+ *(s32 *)(g+0xc8)+=step*gSinCosTable[index*2];
+ *(s32 *)(g+0xd0)+=step*gSinCosTable[index*2+1];
  } else {
  *(u32 *)(g+0xdc)=zero;g[0xe0]=zero;*(u32 *)(g+0x34)=1;g[0xe2]=1;*(u16 *)(g+0x19c)=zero;
  }

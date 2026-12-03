@@ -14,7 +14,7 @@ extern s32 func_ov000_02176e90(void *, int, int);
 extern s32 func_ov000_02176ddc(void *, int, int);
 extern s32 func_ov000_02176e54(void *, int, int);
 extern s32 func_ov000_02176ecc(void *, int, int);
-extern const s16 data_0213a394[];
+extern const s16 gSinCosTable[];
 extern u8 data_021610a4[];
 extern s32 func_02001fc0(s32);
 extern void func_02000c04(void *,void *,void *);
@@ -295,8 +295,8 @@ void func_020f4d88(void) {
  }
  if(rotate) {
  s32 index=(*(u16 *)(p+0x3c)>>4)*2;
- s32 c=*(const s16 *)((const u8 *)data_0213a394+index*2+2);
- s32 s=data_0213a394[index];
+ s32 c=*(const s16 *)((const u8 *)gSinCosTable+index*2+2);
+ s32 s=gSinCosTable[index];
  *(s32 *)(p+0x2c)=c;*(s32 *)(p+0x30)=s;*(s32 *)(p+0x34)=-s;*(s32 *)(p+0x38)=c;
  }
  if(scale||rotate)func_02000c04(p+0x10,p+0x2c,p);

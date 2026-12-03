@@ -1,7 +1,7 @@
 /* 5 functions from 0x020508FC to 0x02051344 (main), found by ds-decomp. */
 #include "common.h"
 
-extern s16 data_0213a394[];
+extern s16 gSinCosTable[];
 extern u8 *data_02160aec;
 typedef struct {
     u32 a;
@@ -10,11 +10,11 @@ typedef struct {
 } Pair_0205103c;
 
 static inline s16 FX_SinIdx_02050b0c(s32 idx) {
-    return data_0213a394[(idx >> 4) * 2];
+    return gSinCosTable[(idx >> 4) * 2];
 }
 
 static inline s16 FX_CosIdx_02050b0c(s32 idx) {
-    return data_0213a394[(idx >> 4) * 2 + 1];
+    return gSinCosTable[(idx >> 4) * 2 + 1];
 }
 
 #pragma optimization_level 0
@@ -120,7 +120,7 @@ BOOL func_02050e2c(s32* arg0, s32* arg1, s32* arg2)
 {
     extern s32 func_02002404(s32, s32);
     extern s32 _s32_div_f(s32, s32);
-    extern s16 data_0213a394[];
+    extern s16 gSinCosTable[];
 
     struct {
         s32 projected[2];
@@ -154,8 +154,8 @@ BOOL func_02050e2c(s32* arg0, s32* arg1, s32* arg2)
     local.projected[1] = arg1[1] + local.scaled[1];
 
     angle = func_02002404(local.direction[0], local.direction[1]);
-    normalX = ((s16*)data_0213a394)[(((angle + 0x8000) % 0x10000) >> 4) * 2 + 1] >> 12;
-    normalY = ((s16*)data_0213a394)[(((angle + 0x8000) % 0x10000) >> 4) * 2] >> 12;
+    normalX = ((s16*)gSinCosTable)[(((angle + 0x8000) % 0x10000) >> 4) * 2 + 1] >> 12;
+    normalY = ((s16*)gSinCosTable)[(((angle + 0x8000) % 0x10000) >> 4) * 2] >> 12;
     local.cross = local.direction[0] * local.relative[1] - local.direction[1] * local.relative[0];
 
     if (local.cross < 0) {

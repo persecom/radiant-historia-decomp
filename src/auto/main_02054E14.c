@@ -2,13 +2,13 @@
 #include "common.h"
 
 typedef struct { s32 x, y, z; } Vec_0205530c;
-extern const s16 data_0213a394[];
-static inline s16 Sin_0205530c(s32 a) { return data_0213a394[((a % 65536) >> 4)*2]; }
-static inline s16 Cos_0205530c(s32 a) { return data_0213a394[((a % 65536) >> 4)*2+1]; }
+extern const s16 gSinCosTable[];
+static inline s16 Sin_0205530c(s32 a) { return gSinCosTable[((a % 65536) >> 4)*2]; }
+static inline s16 Cos_0205530c(s32 a) { return gSinCosTable[((a % 65536) >> 4)*2+1]; }
 static inline void SetVec_0205530c(Vec_0205530c *dst, s32 x, s32 y, s32 z) { dst->x=x; dst->y=y; dst->z=z; }
 static inline void AddVec_0205530c(Vec_0205530c *dst, const Vec_0205530c *a, const Vec_0205530c *b) { dst->x = a->x+b->x; dst->y = a->y+b->y; dst->z = a->z+b->z; }
 static inline void CopyVec_0205530c(Vec_0205530c *dst, const Vec_0205530c *src) { dst->x = src->x; dst->y = src->y; dst->z = src->z; }
-static inline s16 Table_02055564(s32 index) { return data_0213a394[index]; }
+static inline s16 Table_02055564(s32 index) { return gSinCosTable[index]; }
 
 typedef struct {
     void *f0;
@@ -195,8 +195,8 @@ void func_0205530c(u8 *p) {
     u8 *config = *(u8 **)(p + 0xd0);
 
     *(u16 *)(p + 0x92) = func_020ddc8c(*(u8 **)(data_021600ac + 0x68), p);
-    *(s32 *)(p + 0x30) = (s16)config[0x1a] * data_0213a394[((*(u16 *)(p + 0x92) % 65536) >> 4) * 2];
-    *(s32 *)(p + 0x38) = (s16)config[0x1a] * data_0213a394[((*(u16 *)(p + 0x92) % 65536) >> 4) * 2 + 1];
+    *(s32 *)(p + 0x30) = (s16)config[0x1a] * gSinCosTable[((*(u16 *)(p + 0x92) % 65536) >> 4) * 2];
+    *(s32 *)(p + 0x38) = (s16)config[0x1a] * gSinCosTable[((*(u16 *)(p + 0x92) % 65536) >> 4) * 2 + 1];
 
     CopyVec_0205530c((Vec_0205530c *)(p + 0xc), (Vec_0205530c *)p);
     CopyVec_0205530c((Vec_0205530c *)(p + 0xd4), (Vec_0205530c *)p);

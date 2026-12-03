@@ -12,7 +12,7 @@ extern void func_0210c5dc(void *);
 extern void func_020d9018(void);
 extern void func_020d9cc0(void *);
 extern void func_020f4668(void *);
-extern const s16 data_0213a394[];
+extern const s16 gSinCosTable[];
 extern u32 gLcgState[3];
 
 static inline u16 Rand16_020d9a08(u32 *ctx, u16 max) {

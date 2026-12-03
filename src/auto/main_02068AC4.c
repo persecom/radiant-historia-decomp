@@ -8,7 +8,7 @@
 
 #pragma pop
     extern void *func_02067698(u8 *, u16);
-    extern u8 data_0213a394[];
+    extern u8 gSinCosTable[];
     extern u32 gLcgState[3];
 
     typedef struct {
@@ -60,7 +60,7 @@ void func_02068ac4(u8 *arg0)
         anchor->active = one;
 
         anchor->y =
-            ((s16 *)data_0213a394)
+            ((s16 *)gSinCosTable)
             [(((e->timer * 0x400) % 0x10000) >> 4) * 2]
             * 8;
 

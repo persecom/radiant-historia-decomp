@@ -3,7 +3,7 @@
 extern s32 data_02170248[], data_02170204[];
 extern void func_02002028(s32);
 extern s64 func_02001fd0(void);
-extern const s16 data_0213a394[];
+extern const s16 gSinCosTable[];
 extern u32 data_02155c3c;
 extern void *func_0210c594(u32, u32);
 extern void *func_02046f90(u32, u16);
@@ -78,7 +78,7 @@ s32 i;
 u32 v;
 u16 r;
 if(*(u16 *)((u8 *)data_021600bc+0x84)!=0) return;
-x=data_0213a394[1];z=data_0213a394[0];
+x=gSinCosTable[1];z=gSinCosTable[0];
 for(i=0;i<24;i++) {
 p=func_0210c594(0x34,data_02155c3c);
 v=gLcgState[1]*gLcgState[0]+gLcgState[2];

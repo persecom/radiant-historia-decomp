@@ -9,7 +9,7 @@ static inline void adjust_vec_d970(Vec_0203d970 *v,Vec_0203d970 *p,s16 sine,s16 
 static inline void set_vec_d970(Vec_0203d970 *v,s32 x,s32 y,s32 z) { v->x=x;v->y=y;v->z=z; }
 extern u8 *data_02160aec, *data_02160204, *data_02155984;
 extern u8 *data_02160098[2];
-extern const s16 data_0213a394[];
+extern const s16 gSinCosTable[];
 typedef struct { u16 v[32]; } Table_0203d970_32;
 typedef struct { u16 v[48]; } Table_0203d970_48;
 extern const Table_0203d970_32 data_0213eef0;

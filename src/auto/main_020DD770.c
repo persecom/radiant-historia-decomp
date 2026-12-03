@@ -24,7 +24,7 @@ typedef struct UnkStruct_020ddfd0 {
 
 extern UnkStruct_02160a68 data_02160a68;
 extern void *data_02160a70;
-extern const s16 data_0213a394[];
+extern const s16 gSinCosTable[];
 extern void func_020de4ec(void);
 extern s32 _s32_div_f(s32, s32);
 extern void func_020dd810(void *, s32, s32);
@@ -288,8 +288,8 @@ void func_020ddcd4(u8 *arg0) {
     s32 angle = (s32)(((s64)scale * (val << 12) + 0x800) >> 12);
     s32 idx = *(u16 *)(arg0 + 0x92) >> 4;
     s32 j = idx * 2;
-    s32 s = data_0213a394[j];
-    s32 c = data_0213a394[j + 1];
+    s32 s = gSinCosTable[j];
+    s32 c = gSinCosTable[j + 1];
     s32 x = (s32)(((s64)s * angle + 0x800) >> 12);
     s32 z = (s32)(((s64)c * angle + 0x800) >> 12);
     *(s32 *)(arg0 + 0x30) = x;
@@ -307,8 +307,8 @@ void func_020ddd5c(u8 *arg0) {
 void func_020ddd8c(u8 *arg0) {
     s32 idx = (*(u16 *)(arg0 + 0x92) >> 4) * 2;
     
-    s32 c = data_0213a394[idx + 1];
-    s32 s = data_0213a394[idx];
+    s32 c = gSinCosTable[idx + 1];
+    s32 s = gSinCosTable[idx];
     *(s32 *)(arg0 + 0x30) = (s32)(((s64)c * *(s32 *)(arg0 + 0x4c) + 0x800) >> 12);
     *(s32 *)(arg0 + 0x38) = (s32)(((s64)s * *(s32 *)(arg0 + 0x4c) + 0x800) >> 12);
 }
@@ -453,7 +453,7 @@ if(p != NULL) func_021093b0(p);
 }
 
 extern void func_021167ac(void *, s32);
-extern const s16 data_0213a394[];
+extern const s16 gSinCosTable[];
 void *func_020de270(void) {
     void *ptr = func_0210c594(0x10, data_02155c3c);
     func_021167ac(ptr, 0);

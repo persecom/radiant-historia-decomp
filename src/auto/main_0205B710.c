@@ -2,7 +2,7 @@
 #include "common.h"
 extern void func_020ddd5c(void *);
 typedef struct { s32 x,y,z; } Vec5C04C;
-extern s16 data_0213a394[];
+extern s16 gSinCosTable[];
 
 typedef struct Unk0205B710_Sub {
     u8 *unk00;
@@ -130,7 +130,7 @@ s32 dy = arg0[10] - arg0[1];
 s32 a,b,t,aa,bb;
 if (distance <= 0xa000) {
 s32 angle = func_02002404(distance, dy);
-s32 cosine = data_0213a394[((angle >> 4) * 2) + 1];
+s32 cosine = gSinCosTable[((angle >> 4) * 2) + 1];
 s32 scale = arg0[19];
 arg0[13] = ((long long)cosine * scale + 0x800) >> 12;
 return;

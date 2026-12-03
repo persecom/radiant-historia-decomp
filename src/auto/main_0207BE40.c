@@ -64,7 +64,7 @@ s32 func_0207be40(s32 *arg0, s32 *arg1, s32 arg2, s32 arg3) {
     return (*(volatile s32 *)0x40002b4 + 1) >> 1;
 }
 #pragma opt_propagation on
-extern const s16 data_0213a394[];
+extern const s16 gSinCosTable[];
 s32 func_0207bee0(u8 *arg0) {
     u8 *r4 = *(u8 **)(data_021600ac + 0x68);
     s32 scale = 0x18;
@@ -77,8 +77,8 @@ s32 func_0207bee0(u8 *arg0) {
         param = 0x3f8ccccd;
     }
 
-    v0.x = (*(s32 *)(r4 + 0xfc) << 12) - data_0213a394[((*(u16 *)(r4 + 0x92) % 0x10000) >> 4) * 2] * 0x18;
-    v0.y = (*(s32 *)(r4 + 0x100) << 12) - scale * data_0213a394[((*(u16 *)(r4 + 0x92) % 0x10000) >> 4) * 2 + 1];
+    v0.x = (*(s32 *)(r4 + 0xfc) << 12) - gSinCosTable[((*(u16 *)(r4 + 0x92) % 0x10000) >> 4) * 2] * 0x18;
+    v0.y = (*(s32 *)(r4 + 0x100) << 12) - scale * gSinCosTable[((*(u16 *)(r4 + 0x92) % 0x10000) >> 4) * 2 + 1];
     v1.x = *(s32 *)(arg0 + 0xfc) << 12;
     v1.y = *(s32 *)(arg0 + 0x100) << 12;
 
@@ -104,8 +104,8 @@ s32 func_0207bff0(u8 *arg0, f32 arg1) {
         param = 0x3f8ccccd;
     }
 
-    v0.x = (*(s32 *)(r4 + 0xfc) << 12) - data_0213a394[((*(u16 *)(r4 + 0x92) % 0x10000) >> 4) * 2] * 0x18;
-    v0.y = (*(s32 *)(r4 + 0x100) << 12) - scale * data_0213a394[((*(u16 *)(r4 + 0x92) % 0x10000) >> 4) * 2 + 1];
+    v0.x = (*(s32 *)(r4 + 0xfc) << 12) - gSinCosTable[((*(u16 *)(r4 + 0x92) % 0x10000) >> 4) * 2] * 0x18;
+    v0.y = (*(s32 *)(r4 + 0x100) << 12) - scale * gSinCosTable[((*(u16 *)(r4 + 0x92) % 0x10000) >> 4) * 2 + 1];
     v1.x = *(s32 *)(arg0 + 0xfc) << 12;
     v1.y = *(s32 *)(arg0 + 0x100) << 12;
 

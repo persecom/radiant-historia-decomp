@@ -10,7 +10,7 @@ void func_02068380(u8 *arg0)
     extern void *func_02067698(u8 *, u16);
     extern s32 func_0201fb1c(s32, s32);
     extern u8 data_0213fd04[];
-    extern u8 data_0213a394[];
+    extern u8 gSinCosTable[];
     extern u32 gLcgState[3];
 
     typedef struct { s8 x; s8 y; } Pair;
@@ -52,13 +52,13 @@ void func_02068380(u8 *arg0)
             dir = &directions.entries[i];
             dx = dir->x; dy = dir->y;
             angle = ((e->timer * 0x800) % 0x10000) >> 4;
-            wave = ((s16 (*)[2])data_0213a394)[angle][0];
+            wave = ((s16 (*)[2])gSinCosTable)[angle][0];
             p->fxScaleX = dx * (0x8000 - wave);
-            sy = dy * (0x8000 - ((s16 (*)[2])data_0213a394)[((e->timer * 0x800) % 0x10000) >> 4][0]);
+            sy = dy * (0x8000 - ((s16 (*)[2])gSinCosTable)[((e->timer * 0x800) % 0x10000) >> 4][0]);
             p->fxScaleY = sy;
             p->x = p->fxScaleX / 2;
             p->y = sy / 2;
-            height = ((s16 (*)[2])data_0213a394)[((e->timer * 0x400) % 0x10000) >> 4][0];
+            height = ((s16 (*)[2])gSinCosTable)[((e->timer * 0x400) % 0x10000) >> 4][0];
             absY = p->fxScaleY;
             if (absY < 0) absY = -absY;
             p->y += height * 8 + absY / 2;
@@ -101,14 +101,14 @@ void func_02068380(u8 *arg0)
                     random = (u16)(((rng >> 16) * 20) >> 16);
                     n = random - 10; magnitude = n >= 0 ? n : -n;
                     offset = func_0201fb1c(n, magnitude);
-                    p->y = ((s16 *)data_0213a394)[(((e->timer * 0x400) % 0x10000) >> 4) * 2] * 8 + (n + offset * 6) * 0x1000;
+                    p->y = ((s16 *)gSinCosTable)[(((e->timer * 0x400) % 0x10000) >> 4) * 2] * 8 + (n + offset * 6) * 0x1000;
                 }
             }
         }
     }
 
     {
-        s16 (*trig)[2] = (s16 (*)[2])data_0213a394;
+        s16 (*trig)[2] = (s16 (*)[2])gSinCosTable;
         u16 i; u32 rng; u16 random;
         for (i = 4; i < 7; i++) {
             p = (Particle *)func_02067698(arg0, i);
@@ -167,8 +167,8 @@ void func_02068380(u8 *arg0)
                 p = (Particle *)func_02067698(arg0, i);
                 index = ((((i - 10) * 0x2aa8) % 0x10000) >> 4) * 2;
                 p->y += e->velocity;
-                p->x += ((p->fxScaleX / 3) >> 12) * ((s16 *)data_0213a394)[index];
-                p->z += ((p->fxScaleY / 3) >> 12) * ((s16 *)data_0213a394)[index + 1];
+                p->x += ((p->fxScaleX / 3) >> 12) * ((s16 *)gSinCosTable)[index];
+                p->z += ((p->fxScaleY / 3) >> 12) * ((s16 *)gSinCosTable)[index + 1];
                 sx = (p->fxScaleX * decay91) / 100; p->fxScaleX = sx;
                 sy = (p->fxScaleY * decay2) / 100; p->fxScaleY = sy;
                 p->scaleX = sx >> 12; p->scaleY = sy >> 12;
@@ -181,7 +181,7 @@ void func_02068380(u8 *arg0)
 #pragma peephole reset
 #pragma optimization_level reset
     extern void *func_02067698(u8 *, u16);
-    extern u8 data_0213a394[];
+    extern u8 gSinCosTable[];
     extern u32 gLcgState[3];
 
     typedef struct {

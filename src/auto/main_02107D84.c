@@ -14,14 +14,14 @@ extern u32 data_02155c3c;
 extern void *func_0210c594(u32, u32);
 extern void func_0210c5dc(void *);
 extern u32 data_02162860;
-extern const s16 data_0213a394[];
+extern const s16 gSinCosTable[];
 
 static inline s16 FX_SinIdx(s32 idx) {
-    return data_0213a394[(idx >> 4) * 2];
+    return gSinCosTable[(idx >> 4) * 2];
 }
 
 static inline s16 FX_CosIdx(s32 idx) {
-    return data_0213a394[(idx >> 4) * 2 + 1];
+    return gSinCosTable[(idx >> 4) * 2 + 1];
 }
 
 static inline s32 FX_Mul12(s32 a, s32 b) {
@@ -75,11 +75,11 @@ void func_02107d84(u32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {
     u8 *p = (u8 *)arg0;
     s32 idxA = (arg2 >> 4) * 2;
-    s32 a1 = data_0213a394[idxA + 1];
+    s32 a1 = gSinCosTable[idxA + 1];
     s32 idxB = (arg3 >> 4) * 2;
-    s32 a0 = data_0213a394[idxA];
-    s32 b0 = data_0213a394[idxB];
-    s32 b1 = data_0213a394[idxB + 1];
+    s32 a0 = gSinCosTable[idxA];
+    s32 b0 = gSinCosTable[idxB];
+    s32 b1 = gSinCosTable[idxB + 1];
     s32 a = (s32)(((s64)arg1 * a1 + 0x800) >> 12);
     s32 dx = (s32)(((s64)b0 * a + 0x800) >> 12);
     s32 dy = (s32)(((s64)arg1 * a0 + 0x800) >> 12);

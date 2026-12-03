@@ -7,7 +7,7 @@
 
 #pragma pop
     extern void *func_02067698(u8 *, u16);
-    extern u8 data_0213a394[];
+    extern u8 gSinCosTable[];
     extern u32 gLcgState[3];
 
     typedef struct {
@@ -52,7 +52,7 @@ void func_02068da0(u8 *arg0)
     extern void *func_02067698(u8 *, u16);
     extern u32 gLcgState[3];
     extern u8 data_0213fcfc[];
-    extern u8 data_0213a394[];
+    extern u8 gSinCosTable[];
 
     typedef struct {
         s8 x;
@@ -159,7 +159,7 @@ void func_02068da0(u8 *arg0)
             random = (u16)(((seed >> 16) * 28) >> 16);
 
             p->y =
-                ((s16 *)data_0213a394)
+                ((s16 *)gSinCosTable)
                 [(((e->timer * 0x400) % 0x10000) >> 4) * 2]
                 * 8 + (random - 14) * 0x1000;
 
@@ -252,7 +252,7 @@ void func_02068da0(u8 *arg0)
             dst += 2;
         } while (--count != 0);
 
-        trig = (s16 (*)[2])data_0213a394;
+        trig = (s16 (*)[2])gSinCosTable;
 
         for (j = 4; j < 8; j++) {
             s32 index;

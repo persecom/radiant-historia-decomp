@@ -5043,7 +5043,7 @@ func_0213a06c kind:function(arm,size=0x44) addr:0x0213a06c
 func_0213a0b0 kind:function(arm,size=0x4) addr:0x0213a0b0
 func_0213a0b4 kind:function(arm,size=0x194) addr:0x0213a0b4
 func_0213a248 kind:function(arm,size=0x14c) addr:0x0213a248
-data_0213a394 kind:data(any) addr:0x0213a394
+gSinCosTable kind:data(any) addr:0x0213a394
 data_0213c394 kind:data(any) addr:0x0213c394
 data_0213e394 kind:data(any) addr:0x0213e394
 data_0213e498 kind:data(any) addr:0x0213e498

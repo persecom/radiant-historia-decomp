@@ -42,7 +42,7 @@ extern s32 *data_02155984;
 extern s32 data_02151fcc;
 extern u16 data_02151fc8;
 extern u16 data_02151fca;
-extern const s16 data_0213a394[];
+extern const s16 gSinCosTable[];
 extern s32 data_02162360[];
 extern void func_02108240(void);
 extern void func_020a9e38(volatile s16 *, volatile s16 *);
@@ -222,8 +222,8 @@ p=data_0216020c;
 *(s32 *)(data_0216020c+0x80)=180;
 *(s16 *)(data_0216020c+0x8e)=1024;
 idx=(data_02151fc8>>4)*2;
-cs=data_0213a394[idx+1];
-sn=data_0213a394[idx];
+cs=gSinCosTable[idx+1];
+sn=gSinCosTable[idx];
 *(s32 *)(data_0216020c+0xc)=*(s16 *)(data_0216020c+0x8e)*cs;
 *(s32 *)(data_0216020c+0x14)=*(s16 *)(data_0216020c+0x8e)*sn;
 *(s32 *)(data_0216020c+0)=0xc4000;
@@ -251,7 +251,7 @@ dist=func_020dddf0(&b,&a);
 angle=func_020ddc8c(&a,&b);
 if(dist>0xa000) {
 idx=(angle%65536)>>4;
-sn=data_0213a394[idx*2];cs=data_0213a394[idx*2+1];
+sn=gSinCosTable[idx*2];cs=gSinCosTable[idx*2+1];
 b.x=b.x-((b.x-a.x)-sn*10);
 b.z=b.z-((b.z-a.z)-cs*10);
 }
@@ -275,13 +275,13 @@ void func_020beb64(s32 arg0) {
     switch (arg0) {
     case 1: {
         u16 idx = data_02151fc8;
-        *(s32 *)(data_0216020c + 0xc) = data_0213a394[((idx >> 4) * 2) + 1];
-        *(s32 *)(data_0216020c + 0x14) = data_0213a394[(idx >> 4) * 2];
+        *(s32 *)(data_0216020c + 0xc) = gSinCosTable[((idx >> 4) * 2) + 1];
+        *(s32 *)(data_0216020c + 0x14) = gSinCosTable[(idx >> 4) * 2];
         break;
     }
     default:
-        *(s32 *)(data_0216020c + 0xc) = data_0213a394[((data_02151fc8 >> 4) * 2) + 1];
-        *(s32 *)(data_0216020c + 0x14) = data_0213a394[(data_02151fc8 >> 4) * 2];
+        *(s32 *)(data_0216020c + 0xc) = gSinCosTable[((data_02151fc8 >> 4) * 2) + 1];
+        *(s32 *)(data_0216020c + 0x14) = gSinCosTable[(data_02151fc8 >> 4) * 2];
         break;
     }
 }
@@ -312,8 +312,8 @@ void func_020bec5c(s32 arg0) {
 
 void func_020bec90(void) {
     u16 idx = data_02151fc8;
-    *(s32 *)(data_0216020c + 0xc) = *(s16 *)(data_0216020c + 0x8e) * data_0213a394[(idx >> 4) * 2 + 1];
-    *(s32 *)(data_0216020c + 0x14) = *(s16 *)(data_0216020c + 0x8e) * data_0213a394[(idx >> 4) * 2];
+    *(s32 *)(data_0216020c + 0xc) = *(s16 *)(data_0216020c + 0x8e) * gSinCosTable[(idx >> 4) * 2 + 1];
+    *(s32 *)(data_0216020c + 0x14) = *(s16 *)(data_0216020c + 0x8e) * gSinCosTable[(idx >> 4) * 2];
     func_020f4668(data_0216020c + 0xc);
 }
 

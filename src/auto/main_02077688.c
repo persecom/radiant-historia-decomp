@@ -13,7 +13,7 @@ extern s32 func_020d7c8c(s32,s32,s32,u32,u16,s16*,s32*);
 
 extern u8 *data_02160204;
 extern u16 data_021626aa;
-extern s16 data_0213a394[];
+extern s16 gSinCosTable[];
 extern u16 data_02151fc8;
 extern u16 data_02151fca;
 #pragma push
@@ -34,9 +34,9 @@ for(actor=*(u8**)(data_02160204+0xe8);actor;actor=*(u8**)(actor+0x134)){
 if(*(u16*)(actor+0x90) && *(u8**)(actor+0xd0) && func_02043964(*(u16*)(actor+0x90))){
 pos=*(Vec_02077688*)player;other=*(Vec_02077688*)actor;
 angle=(func_020ddc8c(player,actor)%65536)>>4;
-pos.x+=player[0x9d]*data_0213a394[angle*2];pos.z+=player[0x9d]*data_0213a394[angle*2+1];
+pos.x+=player[0x9d]*gSinCosTable[angle*2];pos.z+=player[0x9d]*gSinCosTable[angle*2+1];
 angle=(func_020ddc8c(actor,player)%65536)>>4;
-other.x+=actor[0x9d]*data_0213a394[angle*2];other.z+=actor[0x9d]*data_0213a394[angle*2+1];
+other.x+=actor[0x9d]*gSinCosTable[angle*2];other.z+=actor[0x9d]*gSinCosTable[angle*2+1];
 if(func_0210c2f4(&pos,&other)<0x50000){
 node=func_0210c594(28,data_02155c3c);
 *(u16*)(node+2)=*(u16*)(actor+0x90);*(u16*)node=*(u16*)(actor+0x8e);

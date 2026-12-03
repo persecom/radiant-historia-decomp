@@ -35,7 +35,7 @@ extern void func_020d9e08(s32);
 extern u8 *data_0216011c;
 extern u8 *data_02160090;
 extern u8 *data_02160260;
-extern const s16 data_0213a394[];
+extern const s16 gSinCosTable[];
 extern s32 data_02151fcc;
 extern s32 func_02062570(s32 *);
 extern void func_020dd810(void *, s32, s32);
@@ -405,11 +405,11 @@ void func_02062578(void) {
                         s32 angle = (*(u16 *)(cam + 0x48) >> 4) * 2;
                         s32 y = pos[1] + 0x10000;
                         s32 distance = *(s16 *)(cam + 0x50);
-                        s32 x = distance * data_0213a394[angle + 1] + pos[0];
+                        s32 x = distance * gSinCosTable[angle + 1] + pos[0];
                         s32 z;
                         s32 *override;
                         if ((y >> 12) < 0x30) y = 0x30000;
-                        z = distance * data_0213a394[angle] + pos[2];
+                        z = distance * gSinCosTable[angle] + pos[2];
                         override = *(s32 **)(*(u8 *volatile *)pw + 0x58);
                         if (override != NULL) {
                             x = override[0];
@@ -563,8 +563,8 @@ void func_02062578(void) {
                     if (pos != NULL) {
                         s32 angle = (*(u16 *)(cam + 0x48) >> 4) * 2;
                         s32 y = pos[1] + 0x10000;
-                        s32 x = *(s16 *)(cam + 0x50) * data_0213a394[angle + 1] + pos[0];
-                        s32 z = *(s16 *)(cam + 0x50) * data_0213a394[angle] + pos[2];
+                        s32 x = *(s16 *)(cam + 0x50) * gSinCosTable[angle + 1] + pos[0];
+                        s32 z = *(s16 *)(cam + 0x50) * gSinCosTable[angle] + pos[2];
                         if (y < 0x30000) y = 0x30000;
                         if (*(u32 *)(cam + 0x7c) & 1) {
                             if (x > 0x1e0000) x = 0x1e0000;

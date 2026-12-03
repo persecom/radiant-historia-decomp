@@ -1,7 +1,7 @@
 /* 8 functions from 0x0205317C to 0x02054118 (main), found by ds-decomp. */
 #include "common.h"
 extern u8 *data_02155984,*data_02160204;
-extern s16 data_0213a394[];
+extern s16 gSinCosTable[];
 int func_0205428c(void *);
 int func_02054800(void *);
 int func_02054a94(void *);
@@ -36,11 +36,11 @@ case 32:case 33:case 34:
 if(*(u16 *)(ctx+6)==0){
 u16 angle=func_020ddc8c(*(void **)(data_021600ac+0x68),p);
 if((u16)(angle+(u16)*(s32 *)(data_02155984+0x94))<0x8000){
-*(s32 *)p=*(s32 *)(p+0x18)+data_0213a394[((*(s32 *)(data_02155984+0x94)+0x3ffc)%65536>>4)*2]*112;
-*(s32 *)(p+8)=*(s32 *)(p+0x20)+data_0213a394[((*(s32 *)(data_02155984+0x94)+0x3ffc)%65536>>4)*2+1]*112;
+*(s32 *)p=*(s32 *)(p+0x18)+gSinCosTable[((*(s32 *)(data_02155984+0x94)+0x3ffc)%65536>>4)*2]*112;
+*(s32 *)(p+8)=*(s32 *)(p+0x20)+gSinCosTable[((*(s32 *)(data_02155984+0x94)+0x3ffc)%65536>>4)*2+1]*112;
 }else{
-*(s32 *)p=*(s32 *)(p+0x18)+data_0213a394[((*(s32 *)(data_02155984+0x94)+0xbff4)%65536>>4)*2]*112;
-*(s32 *)(p+8)=*(s32 *)(p+0x20)+data_0213a394[((*(s32 *)(data_02155984+0x94)+0xbff4)%65536>>4)*2+1]*112;
+*(s32 *)p=*(s32 *)(p+0x18)+gSinCosTable[((*(s32 *)(data_02155984+0x94)+0xbff4)%65536>>4)*2]*112;
+*(s32 *)(p+8)=*(s32 *)(p+0x20)+gSinCosTable[((*(s32 *)(data_02155984+0x94)+0xbff4)%65536>>4)*2+1]*112;
 }
 *(s32 *)(p+4)=func_020ef4c8(p+0x18);*(s32 *)(ctx+0x10)=*(s32 *)(p+4);
 *(s32 *)(ctx+0x14)=0xc000;func_0205440c(p,1);

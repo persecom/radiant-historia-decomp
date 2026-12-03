@@ -70,7 +70,7 @@ typedef struct {
 extern UnkD *data_02160a6c;
 extern UnkE *data_02160110[3];
 extern void func_020d2f44();
-extern const s16 data_0213a394[];
+extern const s16 gSinCosTable[];
 extern void func_021099f8(void *);
 extern s16 func_020ddcb0(void *, void *);
 extern void func_020ddd8c(void *);
@@ -151,18 +151,18 @@ void func_020d2b78(UnkA *a, UnkB *b, s32 c, s32 d) {
     a->unk18 = a->unk0;
     a->unk1c = a->unk4;
     a->unk20 = a->unk8;
-    a->unk24 = b->unk1a8 + d * data_0213a394[idx * 2 + 1];
+    a->unk24 = b->unk1a8 + d * gSinCosTable[idx * 2 + 1];
     a->unk28 = b->unk1ac;
-    a->unk2c = b->unk1b0 + d * data_0213a394[idx * 2];
+    a->unk2c = b->unk1b0 + d * gSinCosTable[idx * 2];
     a->unk92 = func_020ddcb0(a, &a->unk24);
     func_020ddd8c(a);
 }
 
 void func_020d2bf0(UnkA *a, Unk_020895a0 *b, s32 c, s32 d) {
     s32 idx = c >> 4;
-    a->unk24 = b->unk0 + d * data_0213a394[idx * 2 + 1];
+    a->unk24 = b->unk0 + d * gSinCosTable[idx * 2 + 1];
     a->unk28 = b->unk4;
-    a->unk2c = b->unk8 + d * data_0213a394[idx * 2];
+    a->unk2c = b->unk8 + d * gSinCosTable[idx * 2];
     a->unk92 = func_020ddcb0(a, &a->unk24);
     func_020ddd8c(a);
 }

@@ -22,7 +22,7 @@ void *func_0203be10(s32);
 void func_0203be60(void *, const char *, const char *);
 void func_02008f74(void *, s32, u32);
 void func_02015a10(char *, const char *, ...);
-extern u8 data_0213a394[];
+extern u8 gSinCosTable[];
 extern u32 func_020764e4(void);
 typedef struct { u32 a, b, c; } Unk_02075c08;
 extern void *func_02109b14(s32, void *);
@@ -47,11 +47,11 @@ void func_02075c08(volatile u32 *arg0, volatile u32 *arg1) {
 }
 
 s32 func_02075c24(s32 arg0) {
-    return *(s16 *)(data_0213a394 + (arg0 >> 4) * 4);
+    return *(s16 *)(gSinCosTable + (arg0 >> 4) * 4);
 }
 
 s32 func_02075c3c(s32 arg0) {
-    s16 *p = (s16 *)data_0213a394;
+    s16 *p = (s16 *)gSinCosTable;
     return p[(arg0 >> 4) * 2 + 1];
 }
 

@@ -465,11 +465,11 @@ void func_020a638c(u8 **list,s32 scale,s32 *offset,s32 arg) {
  }while(line);
 }
 #pragma optimization_level 4
-extern const s16 data_0213a394[];
+extern const s16 gSinCosTable[];
 void func_020a655c(s32 *a,s32 *b,s32 angle,s32 color,s32 z) {
 s32 y,x;
-x=data_0213a394[(angle>>4)*2];
-y=data_0213a394[(angle>>4)*2+1];
+x=gSinCosTable[(angle>>4)*2];
+y=gSinCosTable[(angle>>4)*2+1];
 *(volatile u32 *)0x04000444=0;
 *(volatile u32 *)0x040004a8=0;
 *(volatile u32 *)0x040004a4=0x1f20c0;

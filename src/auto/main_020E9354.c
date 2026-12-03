@@ -175,7 +175,7 @@ void func_020e97ec(u8 *arg0) {
 
 extern u8 *data_02162880;
 extern u8 data_02170248[];
-extern const s16 data_0213a394[];
+extern const s16 gSinCosTable[];
 extern void func_02001134(void *, void *);
 extern void func_02002bf4(void *);
 extern void func_020029ec(s32, s32);
@@ -227,7 +227,7 @@ void func_020e9860(void) {
                     func_02002bf4(mtx);
                     if (*(u16 *)(r10 + 0x58) != 0) {
                         s32 idx = (*(u16 *)(r10 + 0x58) >> 4) << 1;
-                        func_020029ec(data_0213a394[idx], data_0213a394[idx + 1]);
+                        func_020029ec(gSinCosTable[idx], gSinCosTable[idx + 1]);
                     }
                     if (*(u16 *)(r10 + 0x54) == 0) {
                         *(volatile u32 *)0x400046c = *(u32 *)(r10 + 0x18);

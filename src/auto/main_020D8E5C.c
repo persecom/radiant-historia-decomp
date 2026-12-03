@@ -12,7 +12,7 @@ extern void func_0210c5dc(void *);
 extern void func_020d9018(void);
 extern void func_020d9cc0(void *);
 extern void func_020f4668(void *);
-extern const s16 data_0213a394[];
+extern const s16 gSinCosTable[];
 extern u32 gLcgState[3];
 
 static inline u16 Rand16_020d9a08(u32 *ctx, u16 max) {
@@ -445,33 +445,33 @@ void func_020d93b8(void) {
     if (timer != 0) {
         if (timer == -1) {
             s32 idx = (((s32)data_02151fc8) >> 4) * 2;
-            s32 cosv = data_0213a394[((((s32)data_02151fc8) >> 4) * 2) + 1];
+            s32 cosv = gSinCosTable[((((s32)data_02151fc8) >> 4) * 2) + 1];
             s32 dx = (*(u16 *)(p + 0x78) != 0) ? (s32)Rand16_020d9a08(gLcgState, *(u16 *)(p + 0x78) * 2) - *(u16 *)(p + 0x78) : 0;
             s32 sinv;
             s32 dz;
             *(s32 *)(p + 0) += cosv * dx;
-            sinv = data_0213a394[idx];
+            sinv = gSinCosTable[idx];
             dz = (*(u16 *)(p + 0x78) != 0) ? (s32)Rand16_020d9a08(gLcgState, *(u16 *)(p + 0x78) * 2) - *(u16 *)(p + 0x78) : 0;
             *(s32 *)(p + 8) += sinv * dz;
         } else {
             if (*(u16 *)(p + 0x78) == 0) {
                 s32 idx = (((s32)data_02151fc8) >> 4) * 2;
-                s32 cosv = data_0213a394[((((s32)data_02151fc8) >> 4) * 2) + 1];
+                s32 cosv = gSinCosTable[((((s32)data_02151fc8) >> 4) * 2) + 1];
                 s32 dx = (*(s16 *)(p + 0x76) != 0) ? (s32)Rand16_020d9a08(gLcgState, *(s16 *)(p + 0x76) * 2) - *(s16 *)(p + 0x76) : 0;
                 s32 sinv;
                 s32 dz;
                 *(s32 *)(p + 0) += cosv * dx;
-                sinv = data_0213a394[idx];
+                sinv = gSinCosTable[idx];
                 dz = (*(s16 *)(p + 0x76) != 0) ? (s32)Rand16_020d9a08(gLcgState, *(s16 *)(p + 0x76) * 2) - *(s16 *)(p + 0x76) : 0;
                 *(s32 *)(p + 8) += sinv * dz;
             } else {
                 s32 idx = (((s32)data_02151fc8) >> 4) * 2;
-                s32 cosv = data_0213a394[((((s32)data_02151fc8) >> 4) * 2) + 1];
+                s32 cosv = gSinCosTable[((((s32)data_02151fc8) >> 4) * 2) + 1];
                 s32 dx = (*(u16 *)(p + 0x78) != 0) ? (s32)Rand16_020d9a08(gLcgState, *(u16 *)(p + 0x78) * 2) - *(u16 *)(p + 0x78) : 0;
                 s32 sinv;
                 s32 dz;
                 *(s32 *)(p + 0) += cosv * dx;
-                sinv = data_0213a394[idx];
+                sinv = gSinCosTable[idx];
                 dz = (*(u16 *)(p + 0x78) != 0) ? (s32)Rand16_020d9a08(gLcgState, *(u16 *)(p + 0x78) * 2) - *(u16 *)(p + 0x78) : 0;
                 *(s32 *)(p + 8) += sinv * dz;
             }
@@ -501,12 +501,12 @@ void func_020d9a08(void)
     if (timer == (-1))
     {
       s32 idx = (((s32) data_02151fc8) >> 4) * 2;
-      s32 cosv = data_0213a394[((((s32) data_02151fc8) >> 4) * 2) + 1];
+      s32 cosv = gSinCosTable[((((s32) data_02151fc8) >> 4) * 2) + 1];
       s32 dx = ((*((u16 *) (p + 0x78))) != 0) ? (((s32) Rand16_020d9a08(gLcgState, (*((u16 *) (p + 0x78))) * 2)) - (*((u16 *) (p + 0x78)))) : (0);
       s32 sinv;
       s32 dz;
       pos[0] += cosv * dx;
-      sinv = data_0213a394[idx];
+      sinv = gSinCosTable[idx];
       dz = ((*((u16 *) (p + 0x78))) != 0) ? (((s32) Rand16_020d9a08(gLcgState, (*((u16 *) (p + 0x78))) * 2)) - (*((u16 *) (p + 0x78)))) : (0);
       pos[2] += sinv * dz;
     }
@@ -516,24 +516,24 @@ void func_020d9a08(void)
       if ((*((u16 *) (p + 0x78))) == 0)
       {
         s32 idx = (((s32) data_02151fc8) >> 4) * 2;
-        s32 cosv = data_0213a394[((((s32) data_02151fc8) >> 4) * 2) + new_var];
+        s32 cosv = gSinCosTable[((((s32) data_02151fc8) >> 4) * 2) + new_var];
         s32 dx = (timer != 0) ? (((s32) Rand16_020d9a08(gLcgState, timer * 2)) - (*((s16 *) (p + 0x76)))) : (0);
         s32 sinv;
         s32 dz;
         pos[0] += cosv * dx;
-        sinv = data_0213a394[idx];
+        sinv = gSinCosTable[idx];
         dz = ((*((s16 *) (p + 0x76))) != 0) ? (((s32) Rand16_020d9a08(gLcgState, (*((s16 *) (p + 0x76))) * 2)) - (*((s16 *) (p + 0x76)))) : (0);
         pos[2] += sinv * dz;
       }
       else
       {
         s32 idx = (((s32) data_02151fc8) >> 4) * 2;
-        s32 cosv = data_0213a394[((((s32) data_02151fc8) >> 4) * 2) + new_var];
+        s32 cosv = gSinCosTable[((((s32) data_02151fc8) >> 4) * 2) + new_var];
         s32 dx = ((*((u16 *) (p + 0x78))) != 0) ? (((s32) Rand16_020d9a08(gLcgState, (*((u16 *) (p + 0x78))) * 2)) - (*((u16 *) (p + 0x78)))) : (0);
         s32 sinv;
         s32 dz;
         pos[0] += cosv * dx;
-        sinv = data_0213a394[idx];
+        sinv = gSinCosTable[idx];
         dz = ((*((u16 *) (p + 0x78))) != 0) ? (((s32) Rand16_020d9a08(gLcgState, (*((u16 *) (p + 0x78))) * 2)) - (*((u16 *) (p + 0x78)))) : (0);
         pos[2] += sinv * dz;
       }

@@ -8,7 +8,7 @@ extern void func_02078a40(void), func_02078e1c(void), func_02078f58(void), func_
 extern void func_02079174(void), func_02079374(void), func_0207963c(void);
 extern void func_0207a6b4(void), func_0207a8cc(void);
 extern u16 func_020ddc8c(u8 *, u8 *);
-extern s16 data_0213a394[];
+extern s16 gSinCosTable[];
 extern u8 *data_02160200;
 extern void func_020522d4(u8 *, s32, s32);
 extern void func_020495fc(u8 *, s32);
@@ -87,9 +87,9 @@ void func_0204798c(void)
                     func_020522d4(obj, 1, 0);
                 }
             }
-            vx = (*(s32 *)(obj + 0x78)) * ((const s16 (*)[2])data_0213a394)[(((*(u16 *)(obj + 0x92)) + 0) % 0x10000) >> 4][0];
+            vx = (*(s32 *)(obj + 0x78)) * ((const s16 (*)[2])gSinCosTable)[(((*(u16 *)(obj + 0x92)) + 0) % 0x10000) >> 4][0];
             (*(s32 *)(obj + 0x30)) = vx;
-            vz = (*(s32 *)(obj + 0x78)) * ((const s16 (*)[2])data_0213a394)[(((*(u16 *)(obj + 0x92)) + 0) % 0x10000) >> 4][1];
+            vz = (*(s32 *)(obj + 0x78)) * ((const s16 (*)[2])gSinCosTable)[(((*(u16 *)(obj + 0x92)) + 0) % 0x10000) >> 4][1];
             (*(s32 *)(obj + 0x38)) = vz;
             (*(s32 *)(obj + 0xc)) = (*(s32 *)(obj + 0));
             (*(s32 *)(obj + 0x10)) = (*(s32 *)(obj + 4));
@@ -295,16 +295,16 @@ void func_0204798c(void)
             s32 angle;
             s32 speed;
             if ((*(u8 *)(data_02160204 + 0x85)) == 1) {
-                (*(s32 *)(obj + 0x30)) = (*(s32 *)(obj + 0x78)) * ((const s16 (*)[2])data_0213a394)[(((*(u16 *)(data_02160204 + 0x78)) + 0) % 0x10000) >> 4][0];
+                (*(s32 *)(obj + 0x30)) = (*(s32 *)(obj + 0x78)) * ((const s16 (*)[2])gSinCosTable)[(((*(u16 *)(data_02160204 + 0x78)) + 0) % 0x10000) >> 4][0];
                 speed = (*(s32 *)(obj + 0x78));
                 angle = (*(u16 *)(data_02160204 + 0x78));
                 goto mode400_z;
             } else if ((*(u8 *)(data_02160204 + 0x85)) == 3) {
-                (*(s32 *)(obj + 0x30)) = (*(s32 *)(obj + 0x78)) * ((const s16 (*)[2])data_0213a394)[(((*(u16 *)(obj + 0x92)) + 0) % 0x10000) >> 4][0];
+                (*(s32 *)(obj + 0x30)) = (*(s32 *)(obj + 0x78)) * ((const s16 (*)[2])gSinCosTable)[(((*(u16 *)(obj + 0x92)) + 0) % 0x10000) >> 4][0];
                 angle = (*(u16 *)(obj + 0x92));
                 speed = (*(s32 *)(obj + 0x78));
 mode400_z:
-                (*(s32 *)(obj + 0x38)) = speed * ((const s16 (*)[2])data_0213a394)[((angle + 0) % 0x10000) >> 4][1];
+                (*(s32 *)(obj + 0x38)) = speed * ((const s16 (*)[2])gSinCosTable)[((angle + 0) % 0x10000) >> 4][1];
             }
             (*(s32 *)(obj + 0xc)) = (*(s32 *)(obj + 0));
             (*(s32 *)(obj + 0x10)) = (*(s32 *)(obj + 4));
@@ -503,8 +503,8 @@ mode400_z:
             } else {
                 if (!((*(u32 *)(obj + 0xac)) & 0x800)) {
                     (*(u16 *)(obj + 0x92)) = func_020ddc8c(obj, obj + 0x24);
-                    (*(s32 *)(obj + 0x30)) = (*(s32 *)(obj + 0x78)) * ((const s16 (*)[2])data_0213a394)[(((*(u16 *)(obj + 0x92)) + 0) % 0x10000) >> 4][0];
-                    (*(s32 *)(obj + 0x38)) = (*(s32 *)(obj + 0x78)) * ((const s16 (*)[2])data_0213a394)[(((*(u16 *)(obj + 0x92)) + 0) % 0x10000) >> 4][1];
+                    (*(s32 *)(obj + 0x30)) = (*(s32 *)(obj + 0x78)) * ((const s16 (*)[2])gSinCosTable)[(((*(u16 *)(obj + 0x92)) + 0) % 0x10000) >> 4][0];
+                    (*(s32 *)(obj + 0x38)) = (*(s32 *)(obj + 0x78)) * ((const s16 (*)[2])gSinCosTable)[(((*(u16 *)(obj + 0x92)) + 0) % 0x10000) >> 4][1];
                     if ((s32)data_02151fca / 182 == 21) {
                         (*(s32 *)(obj + 0x38)) += ((*(s32 *)(obj + 0x38)) * 5) / 10;
                     }
@@ -579,9 +579,9 @@ mode400_z:
             } else {
                 s32 vx, vz;
                 (*(u16 *)(obj + 0x92)) = func_020ddc8c(obj, obj + 0x24);
-                vx = (*(s32 *)(obj + 0x78)) * ((const s16 (*)[2])data_0213a394)[(((*(u16 *)(obj + 0x92)) + 0) % 0x10000) >> 4][0];
+                vx = (*(s32 *)(obj + 0x78)) * ((const s16 (*)[2])gSinCosTable)[(((*(u16 *)(obj + 0x92)) + 0) % 0x10000) >> 4][0];
                 (*(s32 *)(obj + 0x30)) = vx;
-                vz = (*(s32 *)(obj + 0x78)) * ((const s16 (*)[2])data_0213a394)[(((*(u16 *)(obj + 0x92)) + 0) % 0x10000) >> 4][1];
+                vz = (*(s32 *)(obj + 0x78)) * ((const s16 (*)[2])gSinCosTable)[(((*(u16 *)(obj + 0x92)) + 0) % 0x10000) >> 4][1];
                 (*(s32 *)(obj + 0x38)) = vz;
                 (*(u16 *)(obj + 0x92)) = savedAngle;
                 (*(s32 *)(obj + 0xc)) = (*(s32 *)(obj + 0));
@@ -707,8 +707,8 @@ mode400_z:
                 }
                 if ((*(u32 *)(node + 0x14)) & 8) {
                     s32 index = ((func_020ddc8c(node + 0x20, node + 0x34) + 0) % 0x10000) >> 4;
-                    s16 x = ((const s16 (*)[2])data_0213a394)[index][0];
-                    s16 z = ((const s16 (*)[2])data_0213a394)[index][1];
+                    s16 x = ((const s16 (*)[2])gSinCosTable)[index][0];
+                    s16 z = ((const s16 (*)[2])gSinCosTable)[index][1];
                     u8 *owner;
                     Vec *v;
                     (*(s32 *)(node + 0x20)) += (*(u8 *)(node + 0x44)) * x;
@@ -758,8 +758,8 @@ mode400_z:
     for (obj = (*(u8 **)(data_021600bc + 0x4c)); obj != NULL; obj = (*(u8 **)(obj + 0x14c))) {
         if ((*(u32 *)(obj + 0xac)) & 0x100) {
             s32 vz;
-            (*(s32 *)(obj + 0x30)) = func_0201ff80(0.6 * (f64)(*(s32 *)(obj + 0x78)) * (f64)((const s16 (*)[2])data_0213a394)[(((*(u16 *)(obj + 0x92)) + 0) % 0x10000) >> 4][0]);
-            vz = func_0201ff80(0.6 * (f64)(*(s32 *)(obj + 0x78)) * (f64)((const s16 (*)[2])data_0213a394)[(((*(u16 *)(obj + 0x92)) + 0) % 0x10000) >> 4][1]);
+            (*(s32 *)(obj + 0x30)) = func_0201ff80(0.6 * (f64)(*(s32 *)(obj + 0x78)) * (f64)((const s16 (*)[2])gSinCosTable)[(((*(u16 *)(obj + 0x92)) + 0) % 0x10000) >> 4][0]);
+            vz = func_0201ff80(0.6 * (f64)(*(s32 *)(obj + 0x78)) * (f64)((const s16 (*)[2])gSinCosTable)[(((*(u16 *)(obj + 0x92)) + 0) % 0x10000) >> 4][1]);
             (*(s32 *)(obj + 0x38)) = vz;
             (*(s32 *)(obj + 0xc)) = (*(s32 *)(obj + 0));
             (*(s32 *)(obj + 0x10)) = (*(s32 *)(obj + 4));

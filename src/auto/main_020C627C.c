@@ -2,7 +2,7 @@
 #include "common.h"
 typedef struct {s32 x,y,z;} Vec_020c55bc;
 extern u8 *data_02160200;
-extern const s16 data_0213a394[];
+extern const s16 gSinCosTable[];
 extern s32 func_020a6dd8(s32,s32);
 extern u8 *func_020a7154(s32);
 extern s32 func_020a6d54(void *);
@@ -56,7 +56,7 @@ typedef struct {
 #pragma scheduling on
 
 #pragma push
-#pragma optimization_level 2
+#pragma optimization_level 4
 void func_020c627c(void)
 {
   u8 *p = data_021600e4;
@@ -89,6 +89,7 @@ void func_020c627c(void)
   scale = *((s32 *) (p + 0x70));
   t1 = ((a >> base1) * scale) - 0x20;
   b = *((s32 *) (p + 0xd0));
+  ;
   v2 = scale;
   v2 = b;
   v2 = (v2 >> base1) * v2;

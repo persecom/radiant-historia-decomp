@@ -3,7 +3,7 @@
 extern u8 *data_02160204;
 
 typedef struct {s32 x,y,z;} Vec_6662c;
-extern const s16 data_0213a394[];
+extern const s16 gSinCosTable[];
 extern void func_020c55bc(void),func_02066d84(void),func_020c627c(void);
 extern s32 func_0210c2f4(void *,void *);
 extern s32 func_02002404(s32,s32);

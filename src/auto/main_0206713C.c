@@ -16,7 +16,7 @@ extern void func_0210ea6c(void *,s32,u32,void *);
 extern void *func_02067294(void *,u32);
 extern void func_021091b4(void);
 extern u8 *data_021600e0[];
-extern const s16 data_0213a394[];
+extern const s16 gSinCosTable[];
 typedef struct { s32 x,y,z; } UnkVec66;
 
 extern void *func_0210c594(u32, u32);

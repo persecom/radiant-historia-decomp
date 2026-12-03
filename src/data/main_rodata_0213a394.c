@@ -1,7 +1,7 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-const u32 data_0213a394[2048] = {
+const u32 gSinCosTable[2048] = {
     0x10000000, 0x10000006, 0x1000000D, 0x10000013,
     0x10000019, 0x1000001F, 0x10000026, 0x1000002C,
     0x10000032, 0x10000039, 0x1000003F, 0x0FFF0045,

@@ -1,7 +1,7 @@
 /* 11 functions from 0x020CFC10 to 0x020D0A40 (main), found by ds-decomp. */
 #include "common.h"
 extern u8 *data_02160a6c;
-extern const s16 data_0213a394[];
+extern const s16 gSinCosTable[];
 extern s32 func_020d9e38(void);
 
 extern void func_0210c5dc(void *);
@@ -36,10 +36,10 @@ s32 func_020cfc10(u8 *p) {
  for(node=*(u8 **)(data_02160a6c+0xac);node;node=*(u8 **)(node+0x16c)) {
  base=func_0202c5a0(node);
  radius=162-*(s32 *)(p+4)*162/10;
- {s32 trig=((const s16 (*)[2])data_0213a394)[func_020d9e38()>>4][1];
+ {s32 trig=((const s16 (*)[2])gSinCosTable)[func_020d9e38()>>4][1];
  radius=-radius;*(s32 *)node=base[0]-radius*trig;}
  *(s32 *)(node+4)=base[1];
- *(s32 *)(node+8)=base[2]-data_0213a394[(func_020d9e38()>>4)*2]*radius;
+ *(s32 *)(node+8)=base[2]-gSinCosTable[(func_020d9e38()>>4)*2]*radius;
  }
  if(*(u16 *)(p+0x12)!=0)*(s32 *)(p+4)=zero;
  break;
@@ -114,11 +114,11 @@ s32 func_020d0000(u8 *arg0) {
         for (node = *(u8 **)(data_02160a6c + 0xac); node; node = *(u8 **)(node + 0x16c)) {
             base = func_0202c5a0(node);
             radius = 90 - *(s32 *)(p + 4) * 90 / 20;
-            { s32 trig = ((const s16 (*)[2])data_0213a394)[func_020d9e38() >> 4][1];
+            { s32 trig = ((const s16 (*)[2])gSinCosTable)[func_020d9e38() >> 4][1];
             radius = -radius;
             *(s32 *)node = base[0] - radius * trig; }
             *(s32 *)(node + 4) = base[1] + *(s32 *)(p + 8);
-            *(s32 *)(node + 8) = base[2] - data_0213a394[(func_020d9e38() >> 4) * 2] * radius;
+            *(s32 *)(node + 8) = base[2] - gSinCosTable[(func_020d9e38() >> 4) * 2] * radius;
         }
     }
     if (++*(s32 *)(p + 4) > 20) {
@@ -312,9 +312,9 @@ void func_020d08d0(void) {
  *(s32 *)(q+0x54)=func_0202bd60(id+9U,0);
  func_0202bfa8(p,id+9);
  func_020dd810(p,1,0);
- *(s32 *)(p)=*(s32 *)(p)-((const s16 (*)[2])data_0213a394)[func_020d9e38()>>4][1]*-90;
+ *(s32 *)(p)=*(s32 *)(p)-((const s16 (*)[2])gSinCosTable)[func_020d9e38()>>4][1]*-90;
  *(s32 *)(p+4)+=0x1a000;
- *(s32 *)(p+8)=*(s32 *)(p+8)-data_0213a394[(func_020d9e38()>>4)*2]*-90;
+ *(s32 *)(p+8)=*(s32 *)(p+8)-gSinCosTable[(func_020d9e38()>>4)*2]*-90;
  }
  for(p=*(u8 **)(data_02160a6c+0xb8);p;p=*(u8 **)(p+0x174))func_020d09d8(p);
 }

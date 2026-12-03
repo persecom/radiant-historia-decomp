@@ -44,7 +44,7 @@ void func_02069f80(u8 *arg0)
 {
     extern void *func_02067698(u8 *, u16);
     extern u8 data_0213fd0c[];
-    extern u8 data_0213a394[];
+    extern u8 gSinCosTable[];
 
     typedef struct { u8 x; u8 y; } Pair;
     typedef struct { Pair values[4]; } Directions;
@@ -108,11 +108,11 @@ void func_02069f80(u8 *arg0)
             p = (Particle *)func_02067698(arg0, i);
             angle = ((e->timer * 0x400) % 0x10000) >> 4;
             dir = &directions.values[i];
-            wave = ((s16 *)data_0213a394)[angle * 2];
+            wave = ((s16 *)gSinCosTable)[angle * 2];
             dx = (s8)dir->x;
             p->fxScaleX = dx * (0x2d000 - wave * 8);
             angle = ((e->timer * 0x400) % 0x10000) >> 4;
-            wave = ((s16 *)data_0213a394)[angle * 2];
+            wave = ((s16 *)gSinCosTable)[angle * 2];
             dy = (s8)dir->y;
             sy = dy * (0x2d000 - wave * 8);
             p->fxScaleY = sy;
