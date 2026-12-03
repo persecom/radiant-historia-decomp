@@ -74,6 +74,12 @@ enum BattleHitResolutionLayout {
 };
 
 /* Battle actor footprint occupies one cell, two columns, two rows, or a 2x2 block. */
+/* Restore displaced combatants, wait for movement, then resolve landing traps. */
+enum BattleRestoreLayout {
+    BATTLE_RESTORE_PHASE = 0x3c, BATTLE_RESTORE_TRAP_PHASE = 0x9c,
+    BATTLE_RESTORE_DELAY = 0x9d, BATTLE_RESTORE_MOVEMENT = 0x13ee,
+    BATTLE_RESTORE_DELAY_FRAMES = 16
+};
 enum BattleFootprintLayout {
     BATTLE_FOOTPRINT_SINGLE = 0, BATTLE_FOOTPRINT_WIDE = 1,
     BATTLE_FOOTPRINT_TALL = 2, BATTLE_FOOTPRINT_SQUARE = 3,
