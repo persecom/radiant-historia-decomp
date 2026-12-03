@@ -57,6 +57,13 @@ typedef struct {
     s32 finished;
 } DriftingFxState;
 
+enum BattleActionContextLayout {
+    BATTLE_ACTOR_ACTION_CONTEXT = 0x128,
+    BATTLE_ACTION_PHASE = 0x1c,
+    BATTLE_ACTION_RECOVERY_TIMER = 0x14,
+    BATTLE_ACTION_NEXT_STATE = 0x24,
+    BATTLE_ACTION_SOUND_ID = 0x90
+};
 enum FSCommandDispatchConstants {
     FS_COMMAND_COUNT = 35,
     FS_RESULT_UNSUPPORTED = 4,
