@@ -16,6 +16,15 @@ typedef double f64;
 typedef int BOOL;
 
 /* Camera-controller byte offsets; a negative shake timer keeps shaking indefinitely. */
+/* Item menu state shared by its list and confirmation screens. */
+enum ItemMenuLayout {
+    ITEM_MENU_STATE = 0x40,
+    ITEM_MENU_CHILDREN = 0x4c,
+    ITEM_MENU_SLIDE_OFFSET = 0x5c,
+    ITEM_MENU_VISIBLE_ROW = 0x99,
+    ITEM_MENU_FIRST_VISIBLE = 0x9a,
+    ITEM_MENU_SAVED_SELECTION = 0x9e
+};
 enum CameraShakeLayout {
     CAMERA_SHAKE_TIMER = 0x76,
     CAMERA_SHAKE_AMPLITUDE = 0x78,
