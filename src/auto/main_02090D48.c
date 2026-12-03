@@ -1,5 +1,7 @@
 /* 5 functions from 0x02090D48 to 0x02091CD8 (main), found by ds-decomp. */
 #include "common.h"
+#include "textured_quad.h"
+#include "quad_renderer.h"
 
 typedef struct {
     u16 unk[10];
@@ -174,88 +176,89 @@ void func_02090ea8(s16 x, s16 y, s16 z) {
     func_020922f8(8, 0, (s16)(x + 0x1a), (s16)(y + 4), 0x3c, 0xf, 8, 0xe, 4, 4, 4, 4, (s16)(z + 1));
 }
 
-void func_02091814(s16 mode, s16 x, s16 y, s16 w, s16 h, s16 arg5, s16 arg6, s16 z, s16 arg8, s16 arg9, s16 arg10, s16 arg11) {
-    Unk20 b = data_02140f68;
-    s16 i;
-    s16 px;
+/* Draw a textured frame with stretched edges and an optional separately sliced center. */
+void func_02091814(s16 mode, s16 x, s16 y, s16 width, s16 height, s16 sourceWidth, s16 sourceHeight, s16 z, s16 borderWidth, s16 centerSourceWidth, s16 borderHeight, s16 centerSourceY) {
+    Unk20 quad = data_02140f68;
+    s16 edge;
+    s16 interiorX;
 
-    *(volatile u32 *)0x040004A4 = 0x000C00C0;
+    *(volatile u32 *)QUAD_GX_POLYGON_ATTR = 0x000C00C0;
     func_020a3bbc(0x4d);
-    ((s16 *)b.unk)[7] = z;
+    ((s16 *)quad.unk)[QUAD_Z] = z;
 
-    for (i = 0; i < 2; i++) {
-        ((s16 *)b.unk)[1] = 0x12;
-        ((s16 *)b.unk)[2] = i * (arg6 - arg8);
-        ((s16 *)b.unk)[3] = ((s16 *)b.unk)[8] = arg8;
-        ((s16 *)b.unk)[4] = ((s16 *)b.unk)[9] = arg10;
-        ((s16 *)b.unk)[5] = x;
-        ((s16 *)b.unk)[6] = y + i * (h - arg10);
-        func_021098ac(&b);
+    for (edge = 0; edge < 2; edge++) {
+        ((s16 *)quad.unk)[QUAD_SOURCE_X] = 0x12;
+        ((s16 *)quad.unk)[QUAD_SOURCE_Y] = edge * (sourceHeight - borderWidth);
+        ((s16 *)quad.unk)[QUAD_SOURCE_WIDTH] = ((s16 *)quad.unk)[QUAD_WIDTH] = borderWidth;
+        ((s16 *)quad.unk)[QUAD_SOURCE_HEIGHT] = ((s16 *)quad.unk)[QUAD_HEIGHT] = borderHeight;
+        ((s16 *)quad.unk)[QUAD_X] = x;
+        ((s16 *)quad.unk)[QUAD_Y] = y + edge * (height - borderHeight);
+        func_021098ac(&quad);
 
-        ((s16 *)b.unk)[1] = arg5 + 0x12 - arg8;
-        ((s16 *)b.unk)[2] = i * (arg6 - arg8);
-        ((s16 *)b.unk)[3] = ((s16 *)b.unk)[8] = arg8;
-        ((s16 *)b.unk)[4] = ((s16 *)b.unk)[9] = arg10;
-        ((s16 *)b.unk)[5] = x + w - arg8;
-        ((s16 *)b.unk)[6] = y + i * (h - arg10);
-        func_021098ac(&b);
+        ((s16 *)quad.unk)[QUAD_SOURCE_X] = sourceWidth + 0x12 - borderWidth;
+        ((s16 *)quad.unk)[QUAD_SOURCE_Y] = edge * (sourceHeight - borderWidth);
+        ((s16 *)quad.unk)[QUAD_SOURCE_WIDTH] = ((s16 *)quad.unk)[QUAD_WIDTH] = borderWidth;
+        ((s16 *)quad.unk)[QUAD_SOURCE_HEIGHT] = ((s16 *)quad.unk)[QUAD_HEIGHT] = borderHeight;
+        ((s16 *)quad.unk)[QUAD_X] = x + width - borderWidth;
+        ((s16 *)quad.unk)[QUAD_Y] = y + edge * (height - borderHeight);
+        func_021098ac(&quad);
 
-        ((s16 *)b.unk)[1] = i * (arg5 - arg8) + 0x12;
-        ((s16 *)b.unk)[2] = arg11;
-        ((s16 *)b.unk)[3] = arg8;
-        ((s16 *)b.unk)[4] = arg10;
-        ((s16 *)b.unk)[8] = arg8;
-        ((s16 *)b.unk)[9] = h - arg10 * 2;
-        ((s16 *)b.unk)[5] = x + i * (w - arg8);
-        ((s16 *)b.unk)[6] = y + arg10;
-        func_021098ac(&b);
+        ((s16 *)quad.unk)[QUAD_SOURCE_X] = edge * (sourceWidth - borderWidth) + 0x12;
+        ((s16 *)quad.unk)[QUAD_SOURCE_Y] = centerSourceY;
+        ((s16 *)quad.unk)[QUAD_SOURCE_WIDTH] = borderWidth;
+        ((s16 *)quad.unk)[QUAD_SOURCE_HEIGHT] = borderHeight;
+        ((s16 *)quad.unk)[QUAD_WIDTH] = borderWidth;
+        ((s16 *)quad.unk)[QUAD_HEIGHT] = height - borderHeight * 2;
+        ((s16 *)quad.unk)[QUAD_X] = x + edge * (width - borderWidth);
+        ((s16 *)quad.unk)[QUAD_Y] = y + borderHeight;
+        func_021098ac(&quad);
     }
 
-    px = x + arg8;
+    interiorX = x + borderWidth;
     if (mode == 0) {
-        ((s16 *)b.unk)[1] = arg8 + 0x12;
-        ((s16 *)b.unk)[2] = 0;
-        ((s16 *)b.unk)[3] = arg9;
-        ((s16 *)b.unk)[4] = arg6;
-        ((s16 *)b.unk)[5] = px;
-        ((s16 *)b.unk)[6] = y;
-        ((s16 *)b.unk)[8] = w - arg8 * 2;
-        ((s16 *)b.unk)[9] = h;
-        func_021098ac(&b);
+        ((s16 *)quad.unk)[QUAD_SOURCE_X] = borderWidth + 0x12;
+        ((s16 *)quad.unk)[QUAD_SOURCE_Y] = 0;
+        ((s16 *)quad.unk)[QUAD_SOURCE_WIDTH] = centerSourceWidth;
+        ((s16 *)quad.unk)[QUAD_SOURCE_HEIGHT] = sourceHeight;
+        ((s16 *)quad.unk)[QUAD_X] = interiorX;
+        ((s16 *)quad.unk)[QUAD_Y] = y;
+        ((s16 *)quad.unk)[QUAD_WIDTH] = width - borderWidth * 2;
+        ((s16 *)quad.unk)[QUAD_HEIGHT] = height;
+        func_021098ac(&quad);
     } else {
-        ((s16 *)b.unk)[1] = arg9 + 0x12;
-        ((s16 *)b.unk)[2] = 0;
-        ((s16 *)b.unk)[3] = arg8;
-        ((s16 *)b.unk)[4] = arg10;
-        ((s16 *)b.unk)[5] = px;
-        ((s16 *)b.unk)[6] = y;
-        ((s16 *)b.unk)[8] = w - arg8 * 2;
-        ((s16 *)b.unk)[9] = arg10;
-        func_021098ac(&b);
+        ((s16 *)quad.unk)[QUAD_SOURCE_X] = centerSourceWidth + 0x12;
+        ((s16 *)quad.unk)[QUAD_SOURCE_Y] = 0;
+        ((s16 *)quad.unk)[QUAD_SOURCE_WIDTH] = borderWidth;
+        ((s16 *)quad.unk)[QUAD_SOURCE_HEIGHT] = borderHeight;
+        ((s16 *)quad.unk)[QUAD_X] = interiorX;
+        ((s16 *)quad.unk)[QUAD_Y] = y;
+        ((s16 *)quad.unk)[QUAD_WIDTH] = width - borderWidth * 2;
+        ((s16 *)quad.unk)[QUAD_HEIGHT] = borderHeight;
+        func_021098ac(&quad);
 
-        if (w > arg8 * 2 && h > arg10 * 2) {
-            ((s16 *)b.unk)[1] = arg9 + 0x12;
-            ((s16 *)b.unk)[3] = arg9;
-            ((s16 *)b.unk)[2] = ((s16 *)b.unk)[4] = arg11;
-            ((s16 *)b.unk)[5] = px;
-            ((s16 *)b.unk)[6] = y + arg10;
-            ((s16 *)b.unk)[8] = w - arg8 * 2;
-            ((s16 *)b.unk)[9] = h - arg10 * 2;
-            func_021098ac(&b);
+        if (width > borderWidth * 2 && height > borderHeight * 2) {
+            ((s16 *)quad.unk)[QUAD_SOURCE_X] = centerSourceWidth + 0x12;
+            ((s16 *)quad.unk)[QUAD_SOURCE_WIDTH] = centerSourceWidth;
+            ((s16 *)quad.unk)[QUAD_SOURCE_Y] = ((s16 *)quad.unk)[QUAD_SOURCE_HEIGHT] = centerSourceY;
+            ((s16 *)quad.unk)[QUAD_X] = interiorX;
+            ((s16 *)quad.unk)[QUAD_Y] = y + borderHeight;
+            ((s16 *)quad.unk)[QUAD_WIDTH] = width - borderWidth * 2;
+            ((s16 *)quad.unk)[QUAD_HEIGHT] = height - borderHeight * 2;
+            func_021098ac(&quad);
         }
 
-        ((s16 *)b.unk)[1] = arg9 + 0x12;
-        ((s16 *)b.unk)[2] = arg6 - arg10;
-        ((s16 *)b.unk)[3] = arg8;
-        ((s16 *)b.unk)[4] = arg10;
-        ((s16 *)b.unk)[5] = px;
-        ((s16 *)b.unk)[6] = y + h - arg10;
-        ((s16 *)b.unk)[8] = w - arg8 * 2;
-        ((s16 *)b.unk)[9] = arg10;
-        func_021098ac(&b);
+        ((s16 *)quad.unk)[QUAD_SOURCE_X] = centerSourceWidth + 0x12;
+        ((s16 *)quad.unk)[QUAD_SOURCE_Y] = sourceHeight - borderHeight;
+        ((s16 *)quad.unk)[QUAD_SOURCE_WIDTH] = borderWidth;
+        ((s16 *)quad.unk)[QUAD_SOURCE_HEIGHT] = borderHeight;
+        ((s16 *)quad.unk)[QUAD_X] = interiorX;
+        ((s16 *)quad.unk)[QUAD_Y] = y + height - borderHeight;
+        ((s16 *)quad.unk)[QUAD_WIDTH] = width - borderWidth * 2;
+        ((s16 *)quad.unk)[QUAD_HEIGHT] = borderHeight;
+        func_021098ac(&quad);
     }
 
-    *(volatile u32 *)0x040004A4 = 0x001F00C0;
+    *(volatile u32 *)QUAD_GX_POLYGON_ATTR = 0x001F00C0;
 }
 
 void func_02091b38(s32 kind, s16 x, s16 y, s16 dx, s16 dy, s16 z) {
