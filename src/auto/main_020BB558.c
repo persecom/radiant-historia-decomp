@@ -6,7 +6,7 @@ typedef struct { s16 data[24]; } Unk_020bb558_24;
 typedef struct { s16 data[12]; } Unk_020bb558_12;
 #define ABS(x) ((x) >= 0 ? (x) : -(x))
 extern const Unk_020bbb1c_10 gTextboxSprite;
-extern const Unk_020bb558_24 data_02143d58, data_02143d88;
+extern const Unk_020bb558_24 gTextboxLeftLayout, data_02143d88;
 extern const Unk_020bb558_12 data_02143cbc, data_02143cd4, data_02143ca4;
 extern const Unk_020bbb1c_18 data_02143d10;
 extern const Unk_020bbb1c_10 data_02143c90;
@@ -25,7 +25,7 @@ void draw_textbox_frame(u8 *arg0) {
     func_020a3bbc(*(u16 *)(arg0 + 0x112));
 
     if (flags & 1) {
-        Unk_020bb558_24 buf = data_02143d58;
+        Unk_020bb558_24 buf = gTextboxLeftLayout;
         for (i = 0; i < 3; i++) {
             u16 idx = i * 8;
             other.data[1] = buf.data[idx];
