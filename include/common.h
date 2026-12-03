@@ -16,6 +16,9 @@ typedef double f64;
 typedef int BOOL;
 
 /* Linked actor parts share bit 12 of the actor flags; its rendering meaning is unknown. */
+/* Signed 16-bit PCM saturation limits used after crossfading samples. */
+enum Pcm16Limits { PCM16_MAX = 0x7fff, PCM16_MIN = -0x8000 };
+
 enum ActorLinkedPartFlags {
     ACTOR_FLAGS_OFFSET = 0x80,
     ACTOR_FLAG_1000 = 0x1000
