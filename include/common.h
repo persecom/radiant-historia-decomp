@@ -593,6 +593,12 @@ typedef struct RuntimeDecimal {
 } RuntimeDecimal;
 
 /* Byte offsets retained for the partially understood field controller. */
+enum FieldSceneCleanupLayout {
+    FIELD_SCENE_OWNED_LIST = 0x8ac, FIELD_SCENE_LIST_384 = 0x384,
+    FIELD_SCENE_FLAGS = 0x36e, FIELD_SCENE_BUFFER = 0x3a8,
+    FIELD_SCENE_ACTOR_MANAGER = 0x80, FIELD_SCENE_WIDGET = 0x78,
+    FIELD_SCENE_ACTIVE = 0x36c
+};
 enum FieldControllerLayout {
     FIELD_CONTROLLER_TRANSITION = 0xc,
     FIELD_CONTROLLER_PLAYER = 0x68,
