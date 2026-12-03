@@ -2,7 +2,7 @@
 #include "common.h"
 extern void func_020be650(void),func_020be678(void);
 extern u8 *gFieldMgr;
-extern char gStrEvent[],gStrInfolist[],data_0214649c[],data_021464a4[];
+extern char gStrEvent[],gStrInfolist[],gStrNotmsg[],data_021464a4[];
 extern s32 data_02162834[],data_02162830,data_0216281c,data_02162820;
 extern u8 *func_02046f90(s32,s32),*func_020e9fe8(s32,s32),*func_02047820(s32);
 extern void func_02052240(void *),func_020477dc(void *,s32,s32),func_02047490(void *);
@@ -208,7 +208,7 @@ void field_scene_init(void)
     func_020a9830((data_021600ac + 0xb8) + off, (data_021600ac + 0xec) + off, 240, 16, 0, 0);
     func_020a9610((data_021600ac + 0xec) + off, *((u8 **) (data_021600ac + 0x9c)), one, *((u8 **) ((data_021600ac + off) + 0xb4)), 0, 0);
   }
-  *((u8 **) (data_021600ac + 0xa0)) = func_020a94b8(data_0214649c);
+  *((u8 **) (data_021600ac + 0xa0)) = func_020a94b8(gStrNotmsg);
   *((u8 **) (data_021600ac + 0x244)) = func_020a8604(5, 3);
   func_020a8810(*((u8 **) (data_021600ac + 0x244)), 0);
   func_020a9830(data_021600ac + 0x248, data_021600ac + 0x27c, 240, 16, 0, 0);
