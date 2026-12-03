@@ -29,6 +29,7 @@ u32 func_0200f684(u32);
 s32 func_0200f6ec(void);
 s32 func_0200f728(s32 *);
 void func_0200f244(s32 tag, u32 data, BOOL err) {
+    /* RTC PXI response handler: decode shared RTC raw data or finish a status write, then invoke the pending callback. */
     struct RtcRawDate {
         u32 year : 8;
         u32 month : 5;
