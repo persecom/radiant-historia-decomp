@@ -43,27 +43,28 @@ extern s32 func_02002080(u16, s32);
 extern u8 *func_0210c594(u32, void *);
 extern s32 func_021086d4(void *, u16);
 #pragma opt_propagation off
-s32 func_020f26fc(Resource_020f2a5c *arg0, u16 arg1, u8 arg2) {
-    char buf0[64];
-    char buf1[60];
-    char buf2[50];
-    char buf3[50];
-    s32 line;
-    Frame_020f2a5c *mem;
-    struct { u16 count; u16 n; } sizes;
+/* Load battle sprite assets from the ID CSV and cache flags for animation pairs. */
+s32 func_020f26fc(Resource_020f2a5c *resource, u16 spriteId, u8 resourceKind) {
+    char csvPath[64];
+    char cellPath[60];
+    char characterPath[50];
+    char palettePath[50];
+    s32 rowId;
+    BattleSpriteFramePair *framePairs;
+    struct { u16 pairCount; u16 animationCount; } sizes;
     void *csv = 0;
-    Frame_020f2a5c *cur;
-    Resource_020f2a5c *r7;
-    s32 idx;
-    s32 i;
-    s32 j;
+    BattleSpriteFramePair *framePair;
+    Resource_020f2a5c *cachedResource;
+    s32 animationIndex;
+    s32 pairIndex;
+    s32 entryInPair;
 
-    switch (arg2) {
-    case 0:
-        func_02005e80(buf0, data_02151df8);
+    switch (resourceKind) {
+    case BATTLE_SPRITE_NORMAL:
+        func_02005e80(csvPath, data_02151df8);
         break;
-    case 1:
-        func_02005e80(buf0, data_02151e18);
+    case BATTLE_SPRITE_BOSS:
+        func_02005e80(csvPath, data_02151e18);
         break;
     }
 
@@ -71,32 +72,32 @@ s32 func_020f26fc(Resource_020f2a5c *arg0, u16 arg1, u8 arg2) {
     data_02160c14[1] = 0;
     data_02160c14[2] = 0;
 
-    csv = func_021092d8(buf0);
+    csv = func_021092d8(csvPath);
     if (csv == 0) {
         (void)csv;
     }
 
-    line = func_02092ab0(csv, arg1);
-    if (line != -1) {
+    rowId = func_02092ab0(csv, spriteId);
+    if (rowId != -1) {
         data_02160c14[0] = func_0210cd20(csv, 0);
         data_02160c14[1] = func_0210cd20(csv, 0);
         data_02160c14[2] = func_0210cd20(csv, 0);
     }
 
     if (data_02160c14[0] != 0 && data_02160c14[1] != 0 && data_02160c14[2] != 0) {
-        switch (arg2) {
-        case 0:
-            func_02005e80(buf1, data_02151e38, data_02160c14[0]);
-            func_02005e80(buf2, data_02151e54, data_02160c14[1]);
-            func_02005e80(buf3, data_02151e74, data_02160c14[2]);
+        switch (resourceKind) {
+        case BATTLE_SPRITE_NORMAL:
+            func_02005e80(cellPath, data_02151e38, data_02160c14[0]);
+            func_02005e80(characterPath, data_02151e54, data_02160c14[1]);
+            func_02005e80(palettePath, data_02151e74, data_02160c14[2]);
             break;
-        case 1:
-            func_02005e80(buf1, data_02151e98, data_02160c14[0]);
-            func_02005e80(buf2, data_02151eb4, data_02160c14[1]);
-            func_02005e80(buf3, data_02151ed4, data_02160c14[2]);
+        case BATTLE_SPRITE_BOSS:
+            func_02005e80(cellPath, data_02151e98, data_02160c14[0]);
+            func_02005e80(characterPath, data_02151eb4, data_02160c14[1]);
+            func_02005e80(palettePath, data_02151ed4, data_02160c14[2]);
             break;
         }
-        if (func_02108620(arg0->model, buf1, buf2, buf3, 0) == 0) {
+        if (func_02108620(resource->model, cellPath, characterPath, palettePath, 0) == 0) {
             return 0;
         }
     }
@@ -106,29 +107,29 @@ s32 func_020f26fc(Resource_020f2a5c *arg0, u16 arg1, u8 arg2) {
         csv = 0;
     }
 
-    r7 = (Resource_020f2a5c *)func_02109f3c(*(void **)(*(u8 **)((u8 *)arg0->model + 0x58) + 8));
-    if (r7->pack == 0) {
-        sizes.n = *(u16 *)(*(u8 **)(*(u8 **)((u8 *)arg0->model + 0x58) + 0xc));
-        sizes.count = (func_020020bc(sizes.n, 2) ? 1 : 0) + func_02002080(sizes.n, 2);
-        mem = (Frame_020f2a5c *)func_0210c594(sizes.count * 4, data_02155c3c);
-        cur = mem;
-        for (i = 0; i < sizes.count; i++, cur++) {
-            idx = i * 2;
-            cur->index = idx;
-            cur->flags = 0;
-            for (j = 0; j < 2; idx++, j++) {
-                if (sizes.n <= idx) {
+    cachedResource = (Resource_020f2a5c *)func_02109f3c(*(void **)(*(u8 **)((u8 *)resource->model + 0x58) + 8));
+    if (cachedResource->pack == 0) {
+        sizes.animationCount = *(u16 *)(*(u8 **)(*(u8 **)((u8 *)resource->model + 0x58) + 0xc));
+        sizes.pairCount = (func_020020bc(sizes.animationCount, 2) ? 1 : 0) + func_02002080(sizes.animationCount, 2);
+        framePairs = (BattleSpriteFramePair *)func_0210c594(sizes.pairCount * 4, data_02155c3c);
+        framePair = framePairs;
+        for (pairIndex = 0; pairIndex < sizes.pairCount; pairIndex++, framePair++) {
+            animationIndex = pairIndex * 2;
+            framePair->index = animationIndex;
+            framePair->flags = 0;
+            for (entryInPair = 0; entryInPair < 2; animationIndex++, entryInPair++) {
+                if (sizes.animationCount <= animationIndex) {
                     break;
                 }
-                if ((func_021086d4(arg0->model, idx) == 0) == 0) {
-                    cur->flags |= (u8)(1 << j);
+                if ((func_021086d4(resource->model, animationIndex) == 0) == 0) {
+                    framePair->flags |= (u8)(1 << entryInPair);
                 }
             }
         }
-        r7->pack = mem;
+        cachedResource->pack = framePairs;
     }
 
-    arg0->pack = r7->pack;
+    resource->pack = cachedResource->pack;
     return 1;
 }
 #pragma opt_propagation on
