@@ -5125,7 +5125,7 @@ data_0213fc74 kind:data(any) addr:0x0213fc74
 data_0213fc78 kind:data(any) addr:0x0213fc78
 data_0213fc8c kind:data(any) addr:0x0213fc8c
 data_0213fca4 kind:data(any) addr:0x0213fca4
-data_0213fcec kind:data(any) addr:0x0213fcec
+gFxExpandBurstOffsets kind:data(any) addr:0x0213fcec
 data_0213fcf4 kind:data(any) addr:0x0213fcf4
 data_0213fcfc kind:data(any) addr:0x0213fcfc
 data_0213fd04 kind:data(any) addr:0x0213fd04

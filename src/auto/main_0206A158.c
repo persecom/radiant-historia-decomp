@@ -14,7 +14,7 @@ void fx_update_expand_burst(u8 *arg0)
 {
     extern void *fx_get_child_by_id(u8 *, u16);
     extern u32 gLcgState[3];
-    extern u16 data_0213fcec[];
+    extern u16 gFxExpandBurstOffsets[];
 
     typedef struct {
         s32 x;
@@ -59,7 +59,7 @@ void fx_update_expand_burst(u8 *arg0)
 
     if (e->state == 0) {
         OffsetTable offsets =
-            *(const OffsetTable *)data_0213fcec;
+            *(const OffsetTable *)gFxExpandBurstOffsets;
 
         u16 i;
 
