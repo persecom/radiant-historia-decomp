@@ -291,6 +291,16 @@ enum FSCommandDispatchConstants {
 /* Event script tasks retain raw offsets where related object types remain unknown. */
 /* Geometry command payloads use signed halfword coordinates and dimensions. */
 typedef struct BattleUiTexturedQuad { s16 v[10]; } BattleUiTexturedQuad;
+/* Texture rectangle, screen translation, and optional scaled dimensions. */
+typedef struct BattleUiSpriteQuad {
+    s16 flags, textureX, textureY, textureWidth, textureHeight;
+    s16 x, y, z, width, height;
+} BattleUiSpriteQuad;
+enum PartyVitalsLayout {
+    PARTY_CURRENT_HP = 0x10, PARTY_MAX_HP = 0x12,
+    PARTY_CURRENT_MP = 0x14, PARTY_MAX_MP = 0x16,
+    PARTY_BONUS_HP = 0x24, PARTY_BONUS_MP = 0x26
+};
 typedef struct BattleUiColorQuad { s16 v[7]; } BattleUiColorQuad;
 enum BattleResultsConstants {
     BATTLE_RESULTS_MAX_LEVEL = 99,
