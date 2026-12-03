@@ -17,6 +17,12 @@ typedef int BOOL;
 
 /* Touch calibration stores offsets and raw-coordinate increments per screen pixel. */
 /* Prompt font atlas uses 13-pixel cells arranged in nine columns. */
+/* Particle archive records have a 256-byte header and 64-byte-aligned payloads. */
+enum ParticleArchiveConstants {
+    PARTICLE_ARCHIVE_HEADER_SIZE = 256, PARTICLE_ARCHIVE_SIZE_OFFSET = 252,
+    PARTICLE_TEXTURE_SPEC_SIZE = 20, PARTICLE_TEXTURE_RECORD_SIZE = 28,
+    PARTICLE_TEXTURE_NODE_SIZE = 16
+};
 enum PromptFontConstants {
     PROMPT_FONT_CELL_SIZE = 13, PROMPT_FONT_COLUMNS = 9,
     PROMPT_FONT_LOWERCASE_Y = 39, PROMPT_FONT_DIGITS_Y = 78,
