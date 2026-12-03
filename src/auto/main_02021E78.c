@@ -106,39 +106,40 @@ void func_02022160(u32 arg0) {
     }
 }
 
+/* Count surviving combatants and select victory, defeat, or the next battle action. */
 void func_0202218c(void) {
- u8 *base=*data_02160244;
- s32 mode;
+ u8 *battleFlow=*data_02160244;
+ s32 survivorMode;
  s32 zero=0;
- u8 *p, *q;
- s32 a,b;
+ u8 *actor, *unit;
+ s32 partyCount,enemyCount;
  *(s32 *)(data_02160a74+0xc4)=zero;
  if(data_02160a74[0x1c0]&1) *(s32 *)(data_02160a74+0xc4)=1;
- a=0;
- p=*(u8 **)(data_02160a6c+0xac);
- while(p) { q=*(u8 **)(p+0x118); if(*(s32 *)(q+4)>=1 && !(*(u32 *)(q+0x78)&32)) a++; p=*(u8 **)(p+0x16c); }
- b=0;
- p=*(u8 **)(data_02160a6c+0xb8);
- while(p) {
- if(*(u32 *)(p+0x80)&0x10000) {b++; *(u16 *)(data_02160110+0x72)|=0x800;}
- else {q=*(u8 **)(p+0x118); if(*(s32 *)(q+0x70)==0 || !(*(u32 *)(q+0x78)&32)) {if(*(s32 *)(q+0x70)!=0) b++; else p[0xa5]=1;}}
- p=*(u8 **)(p+0x174);
+ partyCount=0;
+ actor=*(u8 **)(data_02160a6c+BATTLE_SCENE_ACTORS_AC);
+ while(actor) { unit=*(u8 **)(actor+BATTLE_ACTOR_UNIT_OFFSET); if(*(s32 *)(unit+4)>=1 && !(*(u32 *)(unit+0x78)&32)) partyCount++; actor=*(u8 **)(actor+BATTLE_ACTOR_NEXT_AC); }
+ enemyCount=0;
+ actor=*(u8 **)(data_02160a6c+BATTLE_SCENE_ACTORS_B8);
+ while(actor) {
+ if(*(u32 *)(actor+0x80)&0x10000) {enemyCount++; *(u16 *)(data_02160110+0x72)|=0x800;}
+ else {unit=*(u8 **)(actor+BATTLE_ACTOR_UNIT_OFFSET); if(*(s32 *)(unit+0x70)==0 || !(*(u32 *)(unit+0x78)&32)) {if(*(s32 *)(unit+0x70)!=0) enemyCount++; else actor[0xa5]=1;}}
+ actor=*(u8 **)(actor+BATTLE_ACTOR_NEXT_B8);
  }
- data_02160090[0x7d]=a+b;
- if(a!=0 && b!=0) mode=2; else if(a==0) mode=1; else if(b==0) mode=0;
- *(s32 *)(base+4)=zero;
- switch(mode) {
- case 0: func_020d0a40(11); break;
- case 1:
+ data_02160090[0x7d]=partyCount+enemyCount;
+ if(partyCount!=0 && enemyCount!=0) survivorMode=BATTLE_SURVIVORS_BOTH; else if(partyCount==0) survivorMode=BATTLE_SURVIVORS_NO_PARTY; else if(enemyCount==0) survivorMode=BATTLE_SURVIVORS_PARTY_ONLY;
+ *(s32 *)(battleFlow+4)=zero;
+ switch(survivorMode) {
+ case BATTLE_SURVIVORS_PARTY_ONLY: func_020d0a40(11); break;
+ case BATTLE_SURVIVORS_NO_PARTY:
  if(*(u32 *)(data_02160260+0x60)&8) return;
  *(u32 *)(data_02160260+0x60)|=8;
- p=*(u8 **)(data_02160a6c+0xac);
- while(p) {q=*(u8 **)(p+0x118); if(*(s32 *)(q+4)<=0 && !(*(u32 *)(q+0x78)&32)) actor_set_anim_state(p,6,zero); p=*(u8 **)(p+0x16c);}
+ actor=*(u8 **)(data_02160a6c+BATTLE_SCENE_ACTORS_AC);
+ while(actor) {unit=*(u8 **)(actor+BATTLE_ACTOR_UNIT_OFFSET); if(*(s32 *)(unit+4)<=0 && !(*(u32 *)(unit+0x78)&32)) actor_set_anim_state(actor,6,zero); actor=*(u8 **)(actor+BATTLE_ACTOR_NEXT_AC);}
  break;
- case 2:
- p=func_020c2d80(); p=*(u8 **)(p+4); q=*(u8 **)(p+0x118);
- if(q[0]==0) {if(*(s32 *)(data_02160a74+0xc4)==0) {func_020e26f0(7,zero,999);func_020d91bc(3);}func_020d0a40(10);}
- else if(q[0]==1) func_020d0a40(10);
+ case BATTLE_SURVIVORS_BOTH:
+ actor=func_020c2d80(); actor=*(u8 **)(actor+4); unit=*(u8 **)(actor+BATTLE_ACTOR_UNIT_OFFSET);
+ if(unit[0]==0) {if(*(s32 *)(data_02160a74+0xc4)==0) {func_020e26f0(7,zero,999);func_020d91bc(3);}func_020d0a40(10);}
+ else if(unit[0]==1) func_020d0a40(10);
  break;
  }
 }
