@@ -16,7 +16,7 @@ extern u32 func_0202e98c(u32, u32);
 
 extern s32 battle_grid_cell_conflict(s32,u8);
 extern s32 battle_grid_try_nudge(void *,s32,s32);
-extern s32 func_0202ec9c(void *,s32,s32);
+extern s32 battle_grid_try_shift(void *,s32,s32);
 extern void func_0202dbc8(void *,void *,s32);
 extern void func_021168f8(void *,void *);
 s32 battle_grid_resolve_moves(void) {
@@ -96,12 +96,12 @@ node=*(u8 **)(base+0x44);
 if(node && (p=node)) { do {p=*(u8 **)(p+0xc);}while(p);}
 while(node) {
 if(*(s8 *)(node+3)==26 &&
-!func_0202ec9c(node,255,0) &&
-!func_0202ec9c(node,0,1) &&
-!func_0202ec9c(node,1,1) &&
-!func_0202ec9c(node,2,1) &&
-!func_0202ec9c(node,0,2) &&
-!func_0202ec9c(node,1,2)) func_0202ec9c(node,2,2);
+!battle_grid_try_shift(node,255,0) &&
+!battle_grid_try_shift(node,0,1) &&
+!battle_grid_try_shift(node,1,1) &&
+!battle_grid_try_shift(node,2,1) &&
+!battle_grid_try_shift(node,0,2) &&
+!battle_grid_try_shift(node,1,2)) battle_grid_try_shift(node,2,2);
 node=*(u8 **)(node+0xc);
 }
 }

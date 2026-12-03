@@ -26,7 +26,7 @@ void func_021168f8(void *, void *);
 void func_0202f4d8(void *);
 
 extern u8 *data_02160244;
-s32 func_0202ec9c(s8 *arg0, s32 arg1, s32 arg2) {
+s32 battle_grid_try_shift(s8 *arg0, s32 arg1, s32 arg2) {
     u8 *r7 = data_02160244;
     s32 src_row;
     s32 drow;
