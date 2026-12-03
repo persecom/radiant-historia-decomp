@@ -48,4 +48,22 @@ enum BattleGridShape {
     BATTLE_GRID_SHAPE_NONE = 4
 };
 
+/* Skill/move AoE pattern ids used by battle_grid_aoe_mask (arg0[6]). */
+enum BattleAoePattern {
+    BATTLE_AOE_COL          = 2,  /* anchor + same column down */
+    BATTLE_AOE_ROW_NEIGHBOR = 3,  /* horizontal neighbors */
+    BATTLE_AOE_PLUS         = 4,  /* orthogonal neighbors */
+    BATTLE_AOE_SIDE         = 5,  /* whole player or enemy side */
+    BATTLE_AOE_CUSTOM_BITS  = 7,  /* bits from skill +0x38 */
+    BATTLE_AOE_L_SHAPE      = 8,
+    BATTLE_AOE_RING         = 9,
+    BATTLE_AOE_FORWARD_FAN  = 10,
+    BATTLE_AOE_RIGHT        = 11, /* cell to the right */
+    BATTLE_AOE_ENEMY_SIDE   = 12, /* bits 0xe00 */
+    BATTLE_AOE_FULL_COL     = 13,
+    BATTLE_AOE_FULL_ROW     = 14,
+    BATTLE_AOE_TWO_ROWS     = 15,
+    BATTLE_AOE_CROSS        = 16
+};
+
 #endif
