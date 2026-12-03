@@ -29,166 +29,167 @@ extern int func_0202bf4c(u16,u8);
 extern int func_0202c658(void *);
 extern int func_02109444(void *);
 extern void func_021093b0(void *);
-s32 func_0202a5a4(u32 arg0, s32 arg1, s32 arg2, u8 *arg3) {
-    s32 flag = 0;
-    u32 mask = 0;
-    u8 *state = *(u8 **)(arg3 + 0x12c);
-    u8 *p;
+/* Evaluate battle-script "cr" conditions: status, HP/MP%, species, and dead-enemy counts over party/enemies. */
+s32 func_0202a5a4(u32 kind, s32 arg_a, s32 arg_b, u8 *actor) {
+    s32 special_status = 0;
+    u32 status_mask = 0;
+    u8 *ctx = *(u8 **)(actor + 0x12c);
+    u8 *unit;
 
-    switch (arg0) {
-    case 1:
-    case 2:
-    case 8:
-    case 9:
-    case 10:
-    case 11:
-        if (arg1 == 0x20) {
-            flag = 1;
+    switch (kind) {
+    case BATTLE_CR_PARTY_HAS_STATUS:
+    case BATTLE_CR_ENEMY_HAS_STATUS:
+    case BATTLE_CR_SELF_HAS_STATUS:
+    case BATTLE_CR_PARTY_LACKS_STATUS:
+    case BATTLE_CR_ENEMY_LACKS_STATUS:
+    case BATTLE_CR_SELF_LACKS_STATUS:
+        if (arg_a == BATTLE_CR_SPECIAL_STATUS_INDEX) {
+            special_status = 1;
         } else {
-            mask |= 1 << arg1;
+            status_mask |= 1 << arg_a;
         }
-        switch (arg0) {
-        case 1:
-            for (p = *(u8 **)(data_02160a6c + 0xb8); p != NULL; p = *(u8 **)(p + 0x174)) {
-                u8 *stat = *(u8 **)(p + 0x118);
-                if (*(s32 *)(stat + 0x70) != 0 && (*(u32 *)(stat + 0x78) & mask) != 0) {
-                    *(u8 **)(state + 0x14) = p;
+        switch (kind) {
+        case BATTLE_CR_PARTY_HAS_STATUS:
+            for (unit = *(u8 **)(data_02160a6c + 0xb8); unit != NULL; unit = *(u8 **)(unit + 0x174)) {
+                u8 *stats = *(u8 **)(unit + 0x118);
+                if (*(s32 *)(stats + 0x70) != 0 && (*(u32 *)(stats + 0x78) & status_mask) != 0) {
+                    *(u8 **)(ctx + 0x14) = unit;
                     return 1;
                 }
             }
             break;
-        case 2:
-            if (flag == 0) {
-                for (p = *(u8 **)(data_02160a6c + 0xac); p != NULL; p = *(u8 **)(p + 0x16c)) {
-                    u8 *stat = *(u8 **)(p + 0x118);
-                    if (*(s32 *)(stat + 0x70) != 0 && (*(u32 *)(stat + 0x78) & mask) != 0) {
-                        *(u8 **)(state + 0x14) = p;
+        case BATTLE_CR_ENEMY_HAS_STATUS:
+            if (special_status == 0) {
+                for (unit = *(u8 **)(data_02160a6c + 0xac); unit != NULL; unit = *(u8 **)(unit + 0x16c)) {
+                    u8 *stats = *(u8 **)(unit + 0x118);
+                    if (*(s32 *)(stats + 0x70) != 0 && (*(u32 *)(stats + 0x78) & status_mask) != 0) {
+                        *(u8 **)(ctx + 0x14) = unit;
                         return 1;
                     }
                 }
             } else {
-                for (p = *(u8 **)(data_02160a6c + 0xac); p != NULL; p = *(u8 **)(p + 0x16c)) {
-                    if (*(s32 *)(*(u8 **)(p + 0x118) + 0x70) != 0 && (*(u32 *)(p + 0x80) & 0x20000) != 0) {
-                        *(u8 **)(state + 0x14) = p;
+                for (unit = *(u8 **)(data_02160a6c + 0xac); unit != NULL; unit = *(u8 **)(unit + 0x16c)) {
+                    if (*(s32 *)(*(u8 **)(unit + 0x118) + 0x70) != 0 && (*(u32 *)(unit + 0x80) & BATTLE_ACTOR_FLAG_SPECIAL_STATUS) != 0) {
+                        *(u8 **)(ctx + 0x14) = unit;
                         return 1;
                     }
                 }
             }
             break;
-        case 8: {
-            u8 *stat = *(u8 **)(arg3 + 0x118);
-            if (*(s32 *)(stat + 0x70) != 0 && (*(u32 *)(stat + 0x78) & mask) != 0) {
-                *(u8 **)(state + 0x14) = arg3;
+        case BATTLE_CR_SELF_HAS_STATUS: {
+            u8 *stats = *(u8 **)(actor + 0x118);
+            if (*(s32 *)(stats + 0x70) != 0 && (*(u32 *)(stats + 0x78) & status_mask) != 0) {
+                *(u8 **)(ctx + 0x14) = actor;
                 return 1;
             }
             break;
         }
-        case 9:
-            for (p = *(u8 **)(data_02160a6c + 0xb8); p != NULL; p = *(u8 **)(p + 0x174)) {
-                u8 *stat = *(u8 **)(p + 0x118);
-                if (*(s32 *)(stat + 0x70) != 0 && (*(u32 *)(stat + 0x78) & mask) == 0) {
-                    *(u8 **)(state + 0x14) = p;
+        case BATTLE_CR_PARTY_LACKS_STATUS:
+            for (unit = *(u8 **)(data_02160a6c + 0xb8); unit != NULL; unit = *(u8 **)(unit + 0x174)) {
+                u8 *stats = *(u8 **)(unit + 0x118);
+                if (*(s32 *)(stats + 0x70) != 0 && (*(u32 *)(stats + 0x78) & status_mask) == 0) {
+                    *(u8 **)(ctx + 0x14) = unit;
                     return 1;
                 }
             }
-            *(u8 **)(state + 0x14) = NULL;
+            *(u8 **)(ctx + 0x14) = NULL;
             break;
-        case 10:
-            if (flag == 0) {
-                for (p = *(u8 **)(data_02160a6c + 0xac); p != NULL; p = *(u8 **)(p + 0x16c)) {
-                    u8 *stat = *(u8 **)(p + 0x118);
-                    if (*(s32 *)(stat + 0x70) != 0 && (*(u32 *)(stat + 0x78) & mask) == 0) {
-                        *(u8 **)(state + 0x14) = p;
+        case BATTLE_CR_ENEMY_LACKS_STATUS:
+            if (special_status == 0) {
+                for (unit = *(u8 **)(data_02160a6c + 0xac); unit != NULL; unit = *(u8 **)(unit + 0x16c)) {
+                    u8 *stats = *(u8 **)(unit + 0x118);
+                    if (*(s32 *)(stats + 0x70) != 0 && (*(u32 *)(stats + 0x78) & status_mask) == 0) {
+                        *(u8 **)(ctx + 0x14) = unit;
                         return 1;
                     }
                 }
             } else {
-                for (p = *(u8 **)(data_02160a6c + 0xac); p != NULL; p = *(u8 **)(p + 0x16c)) {
-                    if (*(s32 *)(*(u8 **)(p + 0x118) + 0x70) != 0 && (*(u32 *)(p + 0x80) & 0x20000) != 0) {
-                        *(u8 **)(state + 0x14) = p;
+                for (unit = *(u8 **)(data_02160a6c + 0xac); unit != NULL; unit = *(u8 **)(unit + 0x16c)) {
+                    if (*(s32 *)(*(u8 **)(unit + 0x118) + 0x70) != 0 && (*(u32 *)(unit + 0x80) & BATTLE_ACTOR_FLAG_SPECIAL_STATUS) != 0) {
+                        *(u8 **)(ctx + 0x14) = unit;
                         return 1;
                     }
                 }
             }
             break;
-        case 11: {
-            u8 *stat = *(u8 **)(arg3 + 0x118);
-            if (*(s32 *)(stat + 0x70) != 0 && (*(u32 *)(stat + 0x78) & mask) == 0) {
-                *(u8 **)(state + 0x14) = arg3;
+        case BATTLE_CR_SELF_LACKS_STATUS: {
+            u8 *stats = *(u8 **)(actor + 0x118);
+            if (*(s32 *)(stats + 0x70) != 0 && (*(u32 *)(stats + 0x78) & status_mask) == 0) {
+                *(u8 **)(ctx + 0x14) = actor;
                 return 1;
             }
             break;
         }
         }
         break;
-    case 3:
-    case 4:
-        if (arg0 == 3) {
-            *(u8 **)(state + 0x14) = NULL;
-            for (p = *(u8 **)(data_02160a6c + 0xb8); p != NULL; p = *(u8 **)(p + 0x174)) {
-                u8 *stat = *(u8 **)(p + 0x118);
-                if (*(s32 *)(stat + 0x70) != 0) {
-                    s32 pct = (*(s32 *)(stat + 4) * 100) / *(s32 *)(stat + 8);
-                    if (arg1 <= pct && pct <= arg2) {
-                        *(u8 **)(state + 0x14) = p;
+    case BATTLE_CR_PARTY_HP_PCT:
+    case BATTLE_CR_ENEMY_HP_PCT_STUB:
+        if (kind == BATTLE_CR_PARTY_HP_PCT) {
+            *(u8 **)(ctx + 0x14) = NULL;
+            for (unit = *(u8 **)(data_02160a6c + 0xb8); unit != NULL; unit = *(u8 **)(unit + 0x174)) {
+                u8 *stats = *(u8 **)(unit + 0x118);
+                if (*(s32 *)(stats + 0x70) != 0) {
+                    s32 hp_pct = (*(s32 *)(stats + 4) * 100) / *(s32 *)(stats + 8);
+                    if (arg_a <= hp_pct && hp_pct <= arg_b) {
+                        *(u8 **)(ctx + 0x14) = unit;
                         return 1;
                     }
                 }
             }
-        } else if (arg0 == 4) {
-            for (p = *(u8 **)(data_02160a6c + 0xac); p != NULL; p = *(u8 **)(p + 0x16c)) {
+        } else if (kind == BATTLE_CR_ENEMY_HP_PCT_STUB) {
+            for (unit = *(u8 **)(data_02160a6c + 0xac); unit != NULL; unit = *(u8 **)(unit + 0x16c)) {
             }
-        } else if (arg0 == 12) {
-            for (p = *(u8 **)(data_02160a6c + 0xac); p != NULL; p = *(u8 **)(p + 0x16c)) {
+        } else if (kind == 12) {
+            for (unit = *(u8 **)(data_02160a6c + 0xac); unit != NULL; unit = *(u8 **)(unit + 0x16c)) {
             }
         }
         break;
-    case 5:
-        for (p = *(u8 **)(data_02160a6c + 0xb8); p != NULL; p = *(u8 **)(p + 0x174)) {
-            if (*(s32 *)(*(u8 **)(p + 0x118) + 0x70) != 0) {
-                if (*(u16 *)(p + 0x8c) == arg1) {
+    case BATTLE_CR_NO_PARTY_SPECIES:
+        for (unit = *(u8 **)(data_02160a6c + 0xb8); unit != NULL; unit = *(u8 **)(unit + 0x174)) {
+            if (*(s32 *)(*(u8 **)(unit + 0x118) + 0x70) != 0) {
+                if (*(u16 *)(unit + 0x8c) == arg_a) {
                     return 0;
                 }
             }
         }
         return 1;
-    case 6: {
-        u16 count = 0;
-        for (p = *(u8 **)(data_02160a6c + 0xac); p != NULL; p = *(u8 **)(p + 0x16c)) {
-            if (*(s32 *)(*(u8 **)(p + 0x118) + 0x70) == 0) {
-                count++;
+    case BATTLE_CR_DEAD_ENEMY_COUNT: {
+        u16 dead_count = 0;
+        for (unit = *(u8 **)(data_02160a6c + 0xac); unit != NULL; unit = *(u8 **)(unit + 0x16c)) {
+            if (*(s32 *)(*(u8 **)(unit + 0x118) + 0x70) == 0) {
+                dead_count++;
             }
         }
-        if (count == arg1) {
+        if (dead_count == arg_a) {
             return 1;
         }
         break;
     }
-    case 7: {
-        u8 *stat = *(u8 **)(arg3 + 0x118);
-        s32 pct = (*(s32 *)(stat + 4) * 100) / *(s32 *)(stat + 8);
-        if (arg1 <= pct && pct <= arg2) {
+    case BATTLE_CR_SELF_HP_PCT: {
+        u8 *stats = *(u8 **)(actor + 0x118);
+        s32 hp_pct = (*(s32 *)(stats + 4) * 100) / *(s32 *)(stats + 8);
+        if (arg_a <= hp_pct && hp_pct <= arg_b) {
             return 1;
         }
         break;
     }
-    case 13:
-        *(u8 **)(state + 0x14) = NULL;
-        for (p = *(u8 **)(data_02160a6c + 0xac); p != NULL; p = *(u8 **)(p + 0x16c)) {
-            u8 *stat = *(u8 **)(p + 0x118);
-            if (*(s32 *)(stat + 0x70) != 0) {
-                s32 pct = (*(s16 *)(stat + 0xc) * 100) / *(s16 *)(stat + 0xe);
-                if (arg1 <= pct && pct <= arg2) {
-                    *(u8 **)(state + 0x14) = p;
+    case BATTLE_CR_ENEMY_MP_PCT:
+        *(u8 **)(ctx + 0x14) = NULL;
+        for (unit = *(u8 **)(data_02160a6c + 0xac); unit != NULL; unit = *(u8 **)(unit + 0x16c)) {
+            u8 *stats = *(u8 **)(unit + 0x118);
+            if (*(s32 *)(stats + 0x70) != 0) {
+                s32 mp_pct = (*(s16 *)(stats + 0xc) * 100) / *(s16 *)(stats + 0xe);
+                if (arg_a <= mp_pct && mp_pct <= arg_b) {
+                    *(u8 **)(ctx + 0x14) = unit;
                     return 1;
                 }
             }
         }
         break;
-    case 14:
-        for (p = *(u8 **)(data_02160a6c + 0xb8); p != NULL; p = *(u8 **)(p + 0x174)) {
-            if (*(s32 *)(*(u8 **)(p + 0x118) + 0x70) != 0) {
-                if (*(u16 *)(p + 0x8c) == arg1) {
+    case BATTLE_CR_PARTY_HAS_SPECIES:
+        for (unit = *(u8 **)(data_02160a6c + 0xb8); unit != NULL; unit = *(u8 **)(unit + 0x174)) {
+            if (*(s32 *)(*(u8 **)(unit + 0x118) + 0x70) != 0) {
+                if (*(u16 *)(unit + 0x8c) == arg_a) {
                     return 1;
                 }
             }
