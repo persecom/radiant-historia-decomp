@@ -56,6 +56,16 @@ enum BattleTargetSelection {
     TARGET_PARTY_SIDE = 1,
     TARGET_OTHER_SIDE = 2
 };
+/* Event numeric operands can address byte/word banks or encode map positions. */
+enum ScriptNumericOperandLayout {
+    SCRIPT_OPERAND_BYTES = 0x44,
+    SCRIPT_OPERAND_NUMBERS = 0x64,
+    SCRIPT_OPERAND_LONGS = 0xe4,
+    SCRIPT_OPERAND_ACCUMULATOR = 0x124,
+    SCRIPT_OPERAND_COORDINATE_KIND = 0x146,
+    SCRIPT_OPERAND_RAW_COORDINATE_MODE = 2,
+    SCRIPT_OPERAND_BUFFER_SIZE = 0x40
+};
 enum BattleSceneViewMode {
     BATTLE_VIEW_DEFAULT = 0,
     BATTLE_VIEW_MODE_1 = 1,
