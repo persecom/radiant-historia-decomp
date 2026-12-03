@@ -28,7 +28,7 @@ extern u8 data_02145f9c[];
 void func_02018b84(void *, void *, s32);
 void func_02018a04(void *, void *, void *);
 extern f32 gFloatInf;
-extern u8 data_02145fa0[];
+extern u8 gDecMaxDoubleDigits[];
 extern double data_02145e8c[];
 extern double func_0201de78(double, double);
 extern double func_0201e6c0(double, double);
@@ -323,7 +323,7 @@ double decimal_to_double(const Decimal19160 *dec) {
     d.exponent += (s16)(d.length - 1);
     exp = d.exponent;
 
-    func_02018b84(&max_dec, data_02145fa0, 0x134);
+    func_02018b84(&max_dec, gDecMaxDoubleDigits, 0x134);
     if (func_02019080((const u8 *)&max_dec, (const u8 *)&d)) {
         return func_0201de78((double)gFloatInf, dec->sign == 0 ? 1.0 : -1.0);
     }

@@ -5604,7 +5604,7 @@ data_02145f90 kind:data(any) addr:0x02145f90
 data_02145f94 kind:data(any) addr:0x02145f94
 data_02145f98 kind:data(any) addr:0x02145f98
 data_02145f9c kind:data(any) addr:0x02145f9c
-data_02145fa0 kind:data(any) addr:0x02145fa0
+gDecMaxDoubleDigits kind:data(any) addr:0x02145fa0
 data_02145fc8 kind:data(any) addr:0x02145fc8
 data_02145fdc kind:data(any) addr:0x02145fdc
 data_02145ff0 kind:data(any) addr:0x02145ff0
