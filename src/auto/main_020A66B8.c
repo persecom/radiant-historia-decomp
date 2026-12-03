@@ -309,31 +309,32 @@ void func_020a6e90(void **arg0) {
 #pragma optimization_level 3
 void func_020a6ed0(s32 mode)
 {
-  u8 *ctx = data_021600e4;
+  /* Create the background grid or overlays, or update the grid's zoomed positions. */
+  u8 *gridState = data_021600e4;
   s32 zero = 0;
   switch (mode)
   {
-    case 0:
+    case UI_GRID_CREATE:
     {
       s16 y;
       s16 x;
-      for (y = 0; y < 7; y++)
+      for (y = 0; y < UI_GRID_ROWS; y++)
       {
-        for (x = 0; x < 8; x++)
+        for (x = 0; x < UI_GRID_COLUMNS; x++)
         {
-          u8 *p = func_020a6e50(ctx + 0x13d4);
-          *((s32 *) (p + 0)) = x << 5;
-          *((s32 *) (p + 4)) = y << 5;
-          *((s32 *) (p + 8)) = -20;
-          *((s16 *) (p + 0x20)) = 5;
-          *((s16 *) (p + 0x22)) = x + ((y << 3) + 1);
-          *((s16 *) (p + 0x24)) = x;
-          *((s16 *) (p + 0x26)) = y;
-          *((s16 *) (p + 0x28)) = zero;
-          *((s16 *) (p + 0x2a)) = zero;
-          *((s16 *) (p + 0x2c)) = 64;
-          *((s16 *) (p + 0x2e)) = 64;
-          *((u16 *) (p + 0x30)) |= 1;
+          u8 *sprite = func_020a6e50(gridState + UI_GRID_BACKGROUND_LIST);
+          *((s32 *) (sprite + UI_SPRITE_X)) = x << 5;
+          *((s32 *) (sprite + UI_SPRITE_Y)) = y << 5;
+          *((s32 *) (sprite + UI_SPRITE_Z)) = -20;
+          *((s16 *) (sprite + UI_SPRITE_TEXTURE)) = 5;
+          *((s16 *) (sprite + UI_SPRITE_ID)) = x + ((y << 3) + 1);
+          *((s16 *) (sprite + UI_SPRITE_COLUMN)) = x;
+          *((s16 *) (sprite + UI_SPRITE_ROW)) = y;
+          *((s16 *) (sprite + UI_SPRITE_SOURCE_X)) = zero;
+          *((s16 *) (sprite + UI_SPRITE_SOURCE_Y)) = zero;
+          *((s16 *) (sprite + UI_SPRITE_WIDTH)) = 64;
+          *((s16 *) (sprite + UI_SPRITE_HEIGHT)) = 64;
+          *((u16 *) (sprite + UI_SPRITE_FLAGS)) |= 1;
         }
 
       }
@@ -341,55 +342,55 @@ void func_020a6ed0(s32 mode)
       break;
     }
 
-    case 1:
+    case UI_GRID_UPDATE:
     {
-      u8 *p = *((u8 **) (ctx + 0x13d4));
-      while (p)
+      u8 *sprite = *((u8 **) (gridState + UI_GRID_BACKGROUND_LIST));
+      while (sprite)
       {
-        s32 scale = *((s32 *) (ctx + 0x6c));
-        s32 x = (((*((s16 *) (p + 0x24))) << 5) * scale) / 1536;
-        s32 y = (((*((s16 *) (p + 0x26))) << 5) * scale) / 1536;
-        *((s32 *) (p + 0x18)) = (scale << 11) / 1536;
-        *((s32 *) (p + 0x1c)) = ((*((s32 *) (ctx + 0x6c))) << 11) / 1536;
-        *((s32 *) p) = (*((s32 *) (ctx + 0x44))) + (x - 100);
-        *((s32 *) (p + 4)) = (*((s32 *) (ctx + 0x48))) + (y - 48);
-        p = *((u8 **) (p + 0x38));
+        s32 scale = *((s32 *) (gridState + UI_GRID_ZOOM));
+        s32 x = (((*((s16 *) (sprite + UI_SPRITE_COLUMN))) << 5) * scale) / 1536;
+        s32 y = (((*((s16 *) (sprite + UI_SPRITE_ROW))) << 5) * scale) / 1536;
+        *((s32 *) (sprite + UI_SPRITE_SCALE_X)) = (scale << 11) / 1536;
+        *((s32 *) (sprite + UI_SPRITE_SCALE_Y)) = ((*((s32 *) (gridState + UI_GRID_ZOOM))) << 11) / 1536;
+        *((s32 *) sprite) = (*((s32 *) (gridState + UI_GRID_ORIGIN_X))) + (x - 100);
+        *((s32 *) (sprite + UI_SPRITE_Y)) = (*((s32 *) (gridState + UI_GRID_ORIGIN_Y))) + (y - 48);
+        sprite = *((u8 **) (sprite + UI_SPRITE_NEXT));
       }
 
       break;
     }
 
-    case 2:
+    case UI_GRID_CREATE_OVERLAY:
     {
-      Table_020a6ed0 table = data_021435cc;
-      s16 i;
-      for (i = 0; i < 7; i++)
+      UiGridOverlayLayout table = data_021435cc;
+      s16 overlayIndex;
+      for (overlayIndex = 0; overlayIndex < UI_GRID_ROWS; overlayIndex++)
       {
         s16 offset;
-        u8 *p;
-        s16 *v;
-        if ((((i == 2) || (i == 3)) || (i == 6)) && (!((*((u32 *) (data_02160200 + 0x18))) & 1)))
+        u8 *sprite;
+        s16 *layoutRecord;
+        if ((((overlayIndex == 2) || (overlayIndex == 3)) || (overlayIndex == 6)) && (!((*((u32 *) (data_02160200 + 0x18))) & 1)))
         {
           continue;
         }
-        offset = i * 9;
-        p = func_020a6e50(ctx + 0x13e0);
-        v = table.v + offset;
-        *((s16 *) (p + 0x28)) = (table.v + offset)[0];
-        *((s16 *) (p + 0x2a)) = (table.v + offset)[1];
-        *((s16 *) (p + 0x2c)) = (table.v + offset)[2];
-        *((s16 *) (p + 0x2e)) = (table.v + offset)[3];
-        *((s32 *) (p + 0)) = zero;
-        *((s32 *) (p + 4)) = zero;
-        *((s32 *) (p + 8)) = zero;
-        *((s32 *) (p + 0xc)) = v[4];
-        *((s32 *) (p + 0x10)) = (table.v + offset)[5];
-        *((s32 *) (p + 0x14)) = (table.v + offset)[6];
-        *((s16 *) (p + 0x20)) = (table.v + offset)[7];
-        *((s16 *) (p + 0x22)) = (table.v + offset)[8];
-        if ((*((volatile u16 *) (p + 0x22))) == 105)
+        offset = overlayIndex * 9;
+        sprite = func_020a6e50(gridState + UI_GRID_OVERLAY_LIST);
+        layoutRecord = table.v + offset;
+        *((s16 *) (sprite + UI_SPRITE_SOURCE_X)) = (table.v + offset)[0];
+        *((s16 *) (sprite + UI_SPRITE_SOURCE_Y)) = (table.v + offset)[1];
+        *((s16 *) (sprite + UI_SPRITE_WIDTH)) = (table.v + offset)[2];
+        *((s16 *) (sprite + UI_SPRITE_HEIGHT)) = (table.v + offset)[3];
+        *((s32 *) (sprite + UI_SPRITE_X)) = zero;
+        *((s32 *) (sprite + UI_SPRITE_Y)) = zero;
+        *((s32 *) (sprite + UI_SPRITE_Z)) = zero;
+        *((s32 *) (sprite + UI_SPRITE_OFFSET_X)) = layoutRecord[4];
+        *((s32 *) (sprite + UI_SPRITE_OFFSET_Y)) = (table.v + offset)[5];
+        *((s32 *) (sprite + UI_SPRITE_OFFSET_Z)) = (table.v + offset)[6];
+        *((s16 *) (sprite + UI_SPRITE_TEXTURE)) = (table.v + offset)[7];
+        *((s16 *) (sprite + UI_SPRITE_ID)) = (table.v + offset)[8];
+        if ((*((volatile u16 *) (sprite + UI_SPRITE_ID))) == 105)
         {
-          *((s32 *) (p + 0x18)) = 0x5e66;
+          *((s32 *) (sprite + UI_SPRITE_SCALE_X)) = 0x5e66;
         }
       }
 
