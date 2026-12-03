@@ -2,6 +2,14 @@
 #define SHOP_UI_H
 
 /* Byte offsets in the shop's shared menu records. */
+/* Five visible item names have independent text-rendering work records. */
+enum ShopItemNameLayout {
+    SHOP_ITEM_NAME_COUNT = 5, SHOP_ITEM_NAME_STRIDE = 0x50,
+    SHOP_ITEM_NAME_WIDGETS = 0x3ec, SHOP_ITEM_NAME_PRINTERS = 0x3f0,
+    SHOP_ITEM_NAME_REQUESTS = 0x424,
+    SHOP_EQUIPMENT_NAME_RESOURCE = 0x160, SHOP_ITEM_NAME_RESOURCE = 0x15c,
+    SHOP_LIST_FIRST_ITEM = 0x2a98, SHOP_EQUIPPED_ITEM_IDS = 0x38
+};
 enum ShopRecordOffset {
     SHOP_MONEY = 0x258,
     SHOP_MODE = 0x263,
