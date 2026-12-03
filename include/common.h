@@ -143,7 +143,10 @@ typedef struct BattleUiTexturedQuad { s16 v[10]; } BattleUiTexturedQuad;
 typedef struct BattleUiColorQuad { s16 v[7]; } BattleUiColorQuad;
 enum BattleResultsConstants {
     BATTLE_RESULTS_MAX_LEVEL = 99,
-    BATTLE_RESULTS_ROW_HEIGHT = 56
+    BATTLE_RESULTS_ROW_HEIGHT = 56,
+    BATTLE_REWARD_VISIBLE_ROWS = 7,
+    BATTLE_REWARD_ROW_HEIGHT = 19,
+    BATTLE_REWARD_MAX_DISPLAY_COUNT = 99
 };
 
 /* Runtime decimal value: sign, decimal exponent, and up to 32 unpacked digits. */
