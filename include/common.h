@@ -15,6 +15,16 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Touch calibration stores offsets and raw-coordinate increments per screen pixel. */
+enum TouchCalibrationConstants {
+    TP_CALIBRATE_X_ORIGIN = 0, TP_CALIBRATE_Y_ORIGIN = 1,
+    TP_CALIBRATE_X_DOT_SIZE = 2, TP_CALIBRATE_Y_DOT_SIZE = 3,
+    TP_RAW_COORD_LIMIT = 0x1000, TP_SCREEN_WIDTH = 256, TP_SCREEN_HEIGHT = 192,
+    TP_DIV_CONTROL = 0x04000280, TP_DIV_NUMERATOR = 0x04000290,
+    TP_DIV_DENOMINATOR = 0x04000298, TP_DIV_QUOTIENT = 0x040002a0,
+    TP_DIV_BUSY = 0x8000
+};
+
 /* ACSV work-size parameters; unidentified words retain their byte offsets. */
 typedef struct AcsvWorkSizeConfig {
     s32 unk_00;
