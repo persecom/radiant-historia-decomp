@@ -44,6 +44,11 @@ enum ActionOverlayLayout {
     ACTION_OVERLAY_DIGIT_COUNT = 4
 };
 
+/* Byte-span descriptor used by the stream interface; ptr stores an ARM address. */
+typedef struct StreamByteSpan {
+    s32 ptr, len;
+} StreamByteSpan;
+
 /* Scratch vectors used when projecting a point onto a finite 2D segment. */
 typedef struct SegmentProjectionWork {
     s32 projected[2];
