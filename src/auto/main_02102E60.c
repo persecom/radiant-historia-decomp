@@ -41,7 +41,7 @@ s32 spawn_scene_objects(void)
     extern u8 *data_02160200;
     extern u8 gSceneSpawnTableEarly[];
     extern u8 gSceneSpawnTableMid[];
-    extern u8 data_02153860[];
+    extern u8 gSceneSpawnTableLate[];
     extern void *func_02046f90(u16, u16);
     extern void *func_020e9fe8(void *, u16);
     extern s32 func_020f62f4(s32, s32);
@@ -80,7 +80,7 @@ s32 spawn_scene_objects(void)
     } else if (group >= 11 && group < 21) {
         entry = (Entry *)gSceneSpawnTableMid;
     } else {
-        entry = (Entry *)data_02153860;
+        entry = (Entry *)gSceneSpawnTableLate;
     }
     special = 5301;
     no_flag = -1;
@@ -236,7 +236,7 @@ s32 spawn_scene_objects(void)
         } else if (group >= 11 && group < 21) {
             entry = (Entry *)(gSceneSpawnTableMid + (s32)i * 0x34);
         } else {
-            entry = (Entry *)(data_02153860 + (s32)i * 0x34);
+            entry = (Entry *)(gSceneSpawnTableLate + (s32)i * 0x34);
         }
     } while (entry->anim_id != no_flag);
     return 1;

@@ -7666,7 +7666,7 @@ data_02152b50 kind:data(any) addr:0x02152b50
 data_02152d48 kind:data(any) addr:0x02152d48
 data_02152fa0 kind:data(any) addr:0x02152fa0
 data_02153388 kind:data(any) addr:0x02153388
-data_02153860 kind:data(any) addr:0x02153860
+gSceneSpawnTableLate kind:data(any) addr:0x02153860
 gSceneSpawnTableEarly kind:data(any) addr:0x02154018
 gSceneSpawnTableMid kind:data(any) addr:0x0215493c
 data_02155468 kind:data(any) addr:0x02155468
