@@ -355,98 +355,99 @@ s32 func_0202bf4c(u16 arg0, u32 arg1) {
 }
 
 extern void func_020020f8(s32 *, s32 *, s32 *);
-void func_0202bfa8(u8 *arg0, s32 arg1) {
-    u8 *p128 = *(u8 **)(arg0 + 0x128);
-    u8 *r5 = *(u8 **)(p128 + 0x54);
-    s32 vec[3];
-    u8 *res;
-    u8 i;
+/* Register the actor in its footprint cells and position it at their center, retaining the three-cell average for 2x2 footprints. */
+void func_0202bfa8(u8 *actor, s32 anchorCell) {
+    u8 *battleAction = *(u8 **)(actor + 0x128);
+    u8 *gridPlacement = *(u8 **)(battleAction + 0x54);
+    s32 positionSum[3];
+    u8 *cell;
+    u8 cellIndex;
 
-    if (arg0 == NULL) {
+    if (actor == NULL) {
         return;
     }
 
-    switch (*(s8 *)(r5 + 1)) {
-    case 0:
-        res = func_0202bdf0(arg0, arg1, 0);
-        *(s32 *)(arg0 + 0) = *(s32 *)(res + 4);
-        *(s32 *)(arg0 + 4) = *(s32 *)(res + 8);
-        *(s32 *)(arg0 + 8) = *(s32 *)(res + 0xc);
-        *(s32 *)(r5 + 0x18) = *(s32 *)(res + 4);
-        *(s32 *)(r5 + 0x1c) = *(s32 *)(res + 8);
-        *(s32 *)(r5 + 0x20) = *(s32 *)(res + 0xc);
+    switch (*(s8 *)(gridPlacement + 1)) {
+    case BATTLE_GRID_SHAPE_1x1:
+        cell = func_0202bdf0(actor, anchorCell, 0);
+        *(s32 *)(actor + 0) = *(s32 *)(cell + 4);
+        *(s32 *)(actor + 4) = *(s32 *)(cell + 8);
+        *(s32 *)(actor + 8) = *(s32 *)(cell + 0xc);
+        *(s32 *)(gridPlacement + 0x18) = *(s32 *)(cell + 4);
+        *(s32 *)(gridPlacement + 0x1c) = *(s32 *)(cell + 8);
+        *(s32 *)(gridPlacement + 0x20) = *(s32 *)(cell + 0xc);
         break;
-    case 1:
-        if ((arg1 % 3) + 1 > 2) {
+    case BATTLE_GRID_SHAPE_2H:
+        if ((anchorCell % BATTLE_GRID_WIDTH) + 1 > 2) {
             return;
         }
-        res = func_0202bdf0(arg0, arg1, 0);
-        vec[0] = *(s32 *)(res + 4);
-        vec[1] = *(s32 *)(res + 8);
-        vec[2] = *(s32 *)(res + 0xc);
-        res = func_0202bdf0(arg0, (u8)(arg1 + 1), 2);
-        func_020020f8(vec, (s32 *)(res + 4), vec);
-        *(s32 *)(arg0 + 0) = vec[0] / 2;
-        *(s32 *)(arg0 + 4) = vec[1] / 2;
-        *(s32 *)(arg0 + 8) = vec[2] / 2;
-        *(s32 *)(r5 + 0x18) = *(s32 *)(arg0 + 0);
-        *(s32 *)(r5 + 0x1c) = *(s32 *)(arg0 + 4);
-        *(s32 *)(r5 + 0x20) = *(s32 *)(arg0 + 8);
+        cell = func_0202bdf0(actor, anchorCell, 0);
+        positionSum[0] = *(s32 *)(cell + 4);
+        positionSum[1] = *(s32 *)(cell + 8);
+        positionSum[2] = *(s32 *)(cell + 0xc);
+        cell = func_0202bdf0(actor, (u8)(anchorCell + 1), 2);
+        func_020020f8(positionSum, (s32 *)(cell + 4), positionSum);
+        *(s32 *)(actor + 0) = positionSum[0] / 2;
+        *(s32 *)(actor + 4) = positionSum[1] / 2;
+        *(s32 *)(actor + 8) = positionSum[2] / 2;
+        *(s32 *)(gridPlacement + 0x18) = *(s32 *)(actor + 0);
+        *(s32 *)(gridPlacement + 0x1c) = *(s32 *)(actor + 4);
+        *(s32 *)(gridPlacement + 0x20) = *(s32 *)(actor + 8);
         break;
-    case 2:
-        if ((arg1 / 3) - 1 < 0) {
+    case BATTLE_GRID_SHAPE_2V:
+        if ((anchorCell / BATTLE_GRID_WIDTH) - 1 < 0) {
             return;
         }
-        res = func_0202bdf0(arg0, arg1, 0);
-        vec[0] = *(s32 *)(res + 4);
-        vec[1] = *(s32 *)(res + 8);
-        vec[2] = *(s32 *)(res + 0xc);
-        res = func_0202bdf0(arg0, (u8)(arg1 - 3), 1);
-        func_020020f8(vec, (s32 *)(res + 4), vec);
-        *(s32 *)(arg0 + 0) = vec[0] / 2;
-        *(s32 *)(arg0 + 4) = vec[1] / 2;
-        *(s32 *)(arg0 + 8) = vec[2] / 2;
-        *(s32 *)(r5 + 0x18) = *(s32 *)(arg0 + 0);
-        *(s32 *)(r5 + 0x1c) = *(s32 *)(arg0 + 4);
-        *(s32 *)(r5 + 0x20) = *(s32 *)(arg0 + 8);
+        cell = func_0202bdf0(actor, anchorCell, 0);
+        positionSum[0] = *(s32 *)(cell + 4);
+        positionSum[1] = *(s32 *)(cell + 8);
+        positionSum[2] = *(s32 *)(cell + 0xc);
+        cell = func_0202bdf0(actor, (u8)(anchorCell - 3), 1);
+        func_020020f8(positionSum, (s32 *)(cell + 4), positionSum);
+        *(s32 *)(actor + 0) = positionSum[0] / 2;
+        *(s32 *)(actor + 4) = positionSum[1] / 2;
+        *(s32 *)(actor + 8) = positionSum[2] / 2;
+        *(s32 *)(gridPlacement + 0x18) = *(s32 *)(actor + 0);
+        *(s32 *)(gridPlacement + 0x1c) = *(s32 *)(actor + 4);
+        *(s32 *)(gridPlacement + 0x20) = *(s32 *)(actor + 8);
         break;
-    case 3:
-        if ((arg1 / 3) - 1 < 0) {
+    case BATTLE_GRID_SHAPE_2x2:
+        if ((anchorCell / BATTLE_GRID_WIDTH) - 1 < 0) {
             return;
         }
-        if ((arg1 % 3) + 1 > 2) {
+        if ((anchorCell % BATTLE_GRID_WIDTH) + 1 > 2) {
             return;
         }
-        res = func_0202bdf0(arg0, arg1, 0);
-        vec[0] = *(s32 *)(res + 4);
-        vec[1] = *(s32 *)(res + 8);
-        vec[2] = *(s32 *)(res + 0xc);
-        res = func_0202bdf0(arg0, (u8)(arg1 - 3), 1);
-        func_020020f8(vec, (s32 *)(res + 4), vec);
-        res = func_0202bdf0(arg0, (u8)(arg1 + 1), 2);
-        func_020020f8(vec, (s32 *)(res + 4), vec);
-        func_0202bdf0(arg0, (u8)(arg1 - 2), 3);
-        *(s32 *)(arg0 + 0) = vec[0] / 3;
-        *(s32 *)(arg0 + 4) = vec[1] / 3;
-        *(s32 *)(arg0 + 8) = vec[2] / 3;
-        *(s32 *)(r5 + 0x18) = *(s32 *)(arg0 + 0);
-        *(s32 *)(r5 + 0x1c) = *(s32 *)(arg0 + 4);
-        *(s32 *)(r5 + 0x20) = *(s32 *)(arg0 + 8);
+        cell = func_0202bdf0(actor, anchorCell, 0);
+        positionSum[0] = *(s32 *)(cell + 4);
+        positionSum[1] = *(s32 *)(cell + 8);
+        positionSum[2] = *(s32 *)(cell + 0xc);
+        cell = func_0202bdf0(actor, (u8)(anchorCell - 3), 1);
+        func_020020f8(positionSum, (s32 *)(cell + 4), positionSum);
+        cell = func_0202bdf0(actor, (u8)(anchorCell + 1), 2);
+        func_020020f8(positionSum, (s32 *)(cell + 4), positionSum);
+        func_0202bdf0(actor, (u8)(anchorCell - 2), 3);
+        *(s32 *)(actor + 0) = positionSum[0] / 3;
+        *(s32 *)(actor + 4) = positionSum[1] / 3;
+        *(s32 *)(actor + 8) = positionSum[2] / 3;
+        *(s32 *)(gridPlacement + 0x18) = *(s32 *)(actor + 0);
+        *(s32 *)(gridPlacement + 0x1c) = *(s32 *)(actor + 4);
+        *(s32 *)(gridPlacement + 0x20) = *(s32 *)(actor + 8);
         break;
-    case 4:
-        res = func_0202bdf0(arg0, arg1, 0);
-        vec[0] = *(s32 *)(res + 4);
-        vec[1] = *(s32 *)(res + 8);
-        vec[2] = *(s32 *)(res + 0xc);
-        *(s32 *)(arg0 + 0) = vec[0];
-        *(s32 *)(arg0 + 4) = vec[1];
-        *(s32 *)(arg0 + 8) = vec[2];
-        *(s32 *)(r5 + 0x18) = *(s32 *)(arg0 + 0);
-        *(s32 *)(r5 + 0x1c) = *(s32 *)(arg0 + 4);
-        *(s32 *)(r5 + 0x20) = *(s32 *)(arg0 + 8);
-        for (i = 0; i < 9; i++) {
-            if (arg1 != i) {
-                func_0202bdf0(arg0, i, 4);
+    case BATTLE_GRID_SHAPE_NONE:
+        cell = func_0202bdf0(actor, anchorCell, 0);
+        positionSum[0] = *(s32 *)(cell + 4);
+        positionSum[1] = *(s32 *)(cell + 8);
+        positionSum[2] = *(s32 *)(cell + 0xc);
+        *(s32 *)(actor + 0) = positionSum[0];
+        *(s32 *)(actor + 4) = positionSum[1];
+        *(s32 *)(actor + 8) = positionSum[2];
+        *(s32 *)(gridPlacement + 0x18) = *(s32 *)(actor + 0);
+        *(s32 *)(gridPlacement + 0x1c) = *(s32 *)(actor + 4);
+        *(s32 *)(gridPlacement + 0x20) = *(s32 *)(actor + 8);
+        for (cellIndex = 0; cellIndex < 9; cellIndex++) {
+            if (anchorCell != cellIndex) {
+                func_0202bdf0(actor, cellIndex, 4);
             }
         }
         break;
