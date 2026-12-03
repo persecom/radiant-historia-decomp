@@ -2,7 +2,8 @@
 #include "common.h"
 typedef UiNotificationState Unk_02092010;
 extern u8 *data_0216010c;
-typedef struct { s16 data[10]; } Unk_02092194;
+#include "textured_quad.h"
+typedef TexturedQuadCommand Unk_02092194;
 extern const Unk_02092194 data_02140f2c;
 extern const Unk_02092194 data_02140f40;
 extern const s16 gSinCosTable[];
