@@ -270,70 +270,71 @@ void func_0205fa44(u8 *a0) {
     }
 }
 #pragma pop
-void func_02060110(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3, s32 arg4) {
-    u8 *r4 = *(u8 **)(arg0 + 0x124);
-    u8 *r5 = *(u8 **)(arg0 + 0x128);
-    s32 r6;
+/* Apply skill knockback and launch reactions, then set the falling actor's damage bonus. */
+void func_02060110(u8 *actor, u8 *skill, u8 *hitResult, s32 hitIndex, s32 collisionMode) {
+    u8 *fall = *(u8 **)(actor + BATTLE_ACTOR_FALL);
+    u8 *actionContext = *(u8 **)(actor + BATTLE_ACTOR_ACTION_CONTEXT);
+    s32 allowMovement;
 
-    if (r4 == NULL) {
+    if (fall == NULL) {
         return;
     }
 
-    r6 = 1;
-    if (arg3 == 0 && *(s32 *)(*(u8 **)(arg0 + 0x118) + 4) >= 1 && (*(u32 *)(*(u8 **)(arg0 + 0x118) + 0x8c) & 0x20)) {
-        r6 = 0;
+    allowMovement = 1;
+    if (hitIndex == 0 && *(s32 *)(*(u8 **)(actor + 0x118) + 4) >= 1 && (*(u32 *)(*(u8 **)(actor + 0x118) + 0x8c) & 0x20)) {
+        allowMovement = 0;
     }
 
-    if (!(*(u8 *)(*(u8 **)(arg0 + 0x118) + 0x64) & 2) && func_0202cd5c(arg0, arg1, arg4) != 0 && r6 != 0) {
-        *(s32 *)(r5 + 0x24) = 0x13ec;
-        if (!(*(u32 *)(*(u8 **)(arg0 + 0x118) + 0x78) & 0x20)) {
-            actor_set_anim_state(arg0, 9, 0);
+    if (!(*(u8 *)(*(u8 **)(actor + 0x118) + 0x64) & 2) && func_0202cd5c(actor, skill, collisionMode) != 0 && allowMovement != 0) {
+        *(s32 *)(actionContext + 0x24) = 0x13ec;
+        if (!(*(u32 *)(*(u8 **)(actor + 0x118) + 0x78) & 0x20)) {
+            actor_set_anim_state(actor, 9, 0);
         }
-        if (*(u32 *)(arg1 + 8) & 0x40) {
-            *(u16 *)(r5 + 0x1e) |= 0x400;
+        if (*(u32 *)(skill + 8) & 0x40) {
+            *(u16 *)(actionContext + 0x1e) |= 0x400;
         }
-        *(u16 *)(r5 + 0x1e) |= 0x10;
-        *(u8 *)(r5 + 0x7c) = 0;
+        *(u16 *)(actionContext + 0x1e) |= 0x10;
+        *(u8 *)(actionContext + 0x7c) = 0;
     } else {
-        func_02030b7c(arg0, 1, 0x1ff);
+        func_02030b7c(actor, 1, 0x1ff);
     }
 
-    if (!(*(u8 *)(*(u8 **)(arg0 + 0x118) + 0x64) & 1) && (*(u32 *)(arg1 + 8) & 1) && r6 != 0) {
-        *(s32 *)(r5 + 0x24) = 0x13ec;
-        if (!(*(u32 *)(*(u8 **)(arg0 + 0x118) + 0x78) & 0x20)) {
-            actor_set_anim_state(arg0, 9, 0);
+    if (!(*(u8 *)(*(u8 **)(actor + 0x118) + 0x64) & 1) && (*(u32 *)(skill + 8) & 1) && allowMovement != 0) {
+        *(s32 *)(actionContext + 0x24) = 0x13ec;
+        if (!(*(u32 *)(*(u8 **)(actor + 0x118) + 0x78) & 0x20)) {
+            actor_set_anim_state(actor, 9, 0);
         }
-        func_0202659c(r4, 1);
-        *(u16 *)(r5 + 0x1e) |= 0x10;
+        func_0202659c(fall, 1);
+        *(u16 *)(actionContext + 0x1e) |= 0x10;
     }
 
-    if ((*(u32 *)(arg1 + 8) & 1) || *(u16 *)(r4 + 0) != 3) {
+    if ((*(u32 *)(skill + 8) & 1) || *(u16 *)(fall + 0) != 3) {
         return;
     }
 
-    *(s32 *)(r5 + 0x24) = 0x13ec;
-    func_02026608(r4);
-    *(u16 *)(r5 + 0x1e) |= 0x10;
+    *(s32 *)(actionContext + 0x24) = 0x13ec;
+    func_02026608(fall);
+    *(u16 *)(actionContext + 0x1e) |= 0x10;
 
-    if (*(u32 *)(*(u8 **)(arg0 + 0x118) + 0x90) & 2) {
+    if (*(u32 *)(*(u8 **)(actor + 0x118) + 0x90) & 2) {
         return;
     }
-    if (*(u32 *)(*(u8 **)(arg0 + 0x118) + 0x78) & 0x800000) {
-        *(s16 *)(r4 + 0x10) = 0;
+    if (*(u32 *)(*(u8 **)(actor + 0x118) + 0x78) & 0x800000) {
+        *(s16 *)(fall + 0x10) = 0;
         return;
     }
-    if (arg2 == NULL) {
+    if (hitResult == NULL) {
         return;
     }
 
-    if (*(s16 *)(r4 + 2) == 1) {
-        *(s16 *)(r4 + 0x10) = *(s32 *)(arg2 + 8) / 2;
-    } else if (*(s16 *)(r4 + 2) >= 2) {
-        *(s16 *)(r4 + 0x10) = (*(s32 *)(arg2 + 8) * 75) / 100;
+    if (*(s16 *)(fall + 2) == 1) {
+        *(s16 *)(fall + 0x10) = *(s32 *)(hitResult + 8) / 2;
+    } else if (*(s16 *)(fall + 2) >= 2) {
+        *(s16 *)(fall + 0x10) = (*(s32 *)(hitResult + 8) * 75) / 100;
     }
 
     if (data_02160244[0x10c] == 1) {
-        *(s16 *)(r4 + 0x10) += (s16)(*(s16 *)(arg0 + 0x1c6) / 2);
+        *(s16 *)(fall + 0x10) += (s16)(*(s16 *)(actor + 0x1c6) / 2);
     }
 }
 
