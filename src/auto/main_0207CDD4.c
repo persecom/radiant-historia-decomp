@@ -31,81 +31,82 @@ extern void func_02080d30(void);
 extern void func_0210c5dc(void *);
 extern void func_02089a98(void);
 
+/* Field mode 13: fly the player to node object 0x3e6, fade the screen, and trigger a map warp. */
 void field_update_node_warp(void) {
-    u8 *s = data_021600ac;
-    u8 *p = *(u8 **)(s + 0x68);
-    u8 *obj;
+    u8 *hud = data_021600ac;
+    u8 *player = *(u8 **)(hud + 0x68);
+    u8 *node;
 
-    switch (*(u16 *)(s + 0x8e0)) {
+    switch (*(u16 *)(hud + 0x8e0)) {
     case 0:
         func_0210d27c(0x62);
-        *(volatile s16 *)(s + 0x8e2) = 0;
-        *(s8 *)(s + 0x8fc) = 0;
+        *(volatile s16 *)(hud + 0x8e2) = 0;
+        *(s8 *)(hud + 0x8fc) = 0;
         *(u8 *)(data_02160af0 + 0x7d) = 1;
-        *(u16 *)(s + 0x8e0) = 1;
+        *(u16 *)(hud + 0x8e0) = 1;
         break;
     case 1:
-        *(volatile s16 *)(s + 0x8e2) += 1;
-        if (*(volatile s16 *)(s + 0x8e2) > 8 && *(s8 *)(s + 0x8fc) < 2) {
-            *(volatile s16 *)(s + 0x8e2) = 0;
-            *(s8 *)(s + 0x8fc) += 1;
+        *(volatile s16 *)(hud + 0x8e2) += 1;
+        if (*(volatile s16 *)(hud + 0x8e2) > 8 && *(s8 *)(hud + 0x8fc) < 2) {
+            *(volatile s16 *)(hud + 0x8e2) = 0;
+            *(s8 *)(hud + 0x8fc) += 1;
             func_0210d27c(0x62);
         }
         if (*(u8 *)(data_02160af0 + 0x7d) == 2) {
-            *(u16 *)(s + 0x8e0) = 2;
+            *(u16 *)(hud + 0x8e0) = 2;
         }
         break;
     case 2:
-        *(u16 *)(p + 0x92) = 0x8000;
-        func_020477dc(p, 8, 0);
-        func_0206e8f0(0x7b, p, 1);
-        *(Vec3_0207cdd4 *)(s + 0x8f0) = *(Vec3_0207cdd4 *)p;
+        *(u16 *)(player + 0x92) = 0x8000;
+        func_020477dc(player, 8, 0);
+        func_0206e8f0(0x7b, player, 1);
+        *(Vec3s32 *)(hud + 0x8f0) = *(Vec3s32 *)player;
         func_0210d27c(0x83);
-        *(u16 *)(s + 0x8e0) = 3;
+        *(u16 *)(hud + 0x8e0) = 3;
         break;
     case 3:
-        if (func_02052a88(p, 0) & 2) {
-            func_020477dc(p, 9, 0);
-            obj = func_020f0aa4(0x3e6);
-            *(s32 *)(s + 0x8e4) = *(s32 *)(obj + 4) - *(s32 *)(p + 0);
-            *(s32 *)(s + 0x8e8) = 0x20000;
-            *(s32 *)(s + 0x8ec) = *(s32 *)(obj + 0xc) - *(s32 *)(p + 8);
-            *(volatile s16 *)(s + 0x8e2) = 0;
-            *(u16 *)(s + 0x8e0) = 4;
+        if (func_02052a88(player, 0) & 2) {
+            func_020477dc(player, 9, 0);
+            node = func_020f0aa4(0x3e6);
+            *(s32 *)(hud + 0x8e4) = *(s32 *)(node + 4) - *(s32 *)(player + 0);
+            *(s32 *)(hud + 0x8e8) = 0x20000;
+            *(s32 *)(hud + 0x8ec) = *(s32 *)(node + 0xc) - *(s32 *)(player + 8);
+            *(volatile s16 *)(hud + 0x8e2) = 0;
+            *(u16 *)(hud + 0x8e0) = 4;
         }
         break;
     case 4:
-        if (*(volatile s16 *)(s + 0x8e2) == 1) {
+        if (*(volatile s16 *)(hud + 0x8e2) == 1) {
             func_0210d27c(0x75);
         }
-        obj = func_020f0aa4(0x3e6);
-        *(volatile s16 *)(s + 0x8e2) += 1;
-        if (*(volatile s16 *)(s + 0x8e2) > 6) {
-            *(volatile s16 *)(s + 0x8e2) = 6;
+        node = func_020f0aa4(0x3e6);
+        *(volatile s16 *)(hud + 0x8e2) += 1;
+        if (*(volatile s16 *)(hud + 0x8e2) > 6) {
+            *(volatile s16 *)(hud + 0x8e2) = 6;
         }
-        *(s32 *)(p + 0) = (*(s32 *)(obj + 4) - *(s32 *)(s + 0x8e4)) + (*(s32 *)(s + 0x8e4) * *(volatile s16 *)(s + 0x8e2)) / 6;
-        *(s32 *)(p + 8) = (*(s32 *)(obj + 0xc) - *(s32 *)(s + 0x8ec)) + (*(s32 *)(s + 0x8ec) * *(volatile s16 *)(s + 0x8e2)) / 6;
-        *(s32 *)(p + 4) = ((*(s32 *)(obj + 8) + 0x20000) - *(s32 *)(s + 0x8e8)) + (*(s32 *)(s + 0x8e8) * *(volatile s16 *)(s + 0x8e2)) / 6;
-        if (*(volatile s16 *)(s + 0x8e2) >= 6) {
+        *(s32 *)(player + 0) = (*(s32 *)(node + 4) - *(s32 *)(hud + 0x8e4)) + (*(s32 *)(hud + 0x8e4) * *(volatile s16 *)(hud + 0x8e2)) / 6;
+        *(s32 *)(player + 8) = (*(s32 *)(node + 0xc) - *(s32 *)(hud + 0x8ec)) + (*(s32 *)(hud + 0x8ec) * *(volatile s16 *)(hud + 0x8e2)) / 6;
+        *(s32 *)(player + 4) = ((*(s32 *)(node + 8) + 0x20000) - *(s32 *)(hud + 0x8e8)) + (*(s32 *)(hud + 0x8e8) * *(volatile s16 *)(hud + 0x8e2)) / 6;
+        if (*(volatile s16 *)(hud + 0x8e2) >= 6) {
             *(u8 *)(data_02160af0 + 0x7d) = 3;
-            *(volatile s16 *)(s + 0x8e2) = 0;
-            *(u32 *)(p + 0x80) &= ~2;
-            *(u16 *)(s + 0x8e0) = 5;
+            *(volatile s16 *)(hud + 0x8e2) = 0;
+            *(u32 *)(player + 0x80) &= ~2;
+            *(u16 *)(hud + 0x8e0) = 5;
         }
         break;
     case 5:
-        *(volatile s16 *)(s + 0x8e2) += 1;
-        if (*(volatile s16 *)(s + 0x8e2) > 20) {
-            *(volatile s16 *)(s + 0x8e2) = 20;
+        *(volatile s16 *)(hud + 0x8e2) += 1;
+        if (*(volatile s16 *)(hud + 0x8e2) > 20) {
+            *(volatile s16 *)(hud + 0x8e2) = 20;
         }
         if (data_02162884 != -16) {
-            data_02162884 = (-16 * *(volatile s16 *)(s + 0x8e2)) / 20;
+            data_02162884 = (-16 * *(volatile s16 *)(hud + 0x8e2)) / 20;
         }
-        data_02162814 = (-16 * *(volatile s16 *)(s + 0x8e2)) / 20;
-        if (*(volatile s16 *)(s + 0x8e2) == 20) {
-            *(u16 *)(s + 0x8e0) = 0;
-            *(volatile s16 *)(s + 0x8e2) = 0;
-            func_020bdbe8(2, *(Vec3_0207cdd4 *)(s + 0x8f0));
+        data_02162814 = (-16 * *(volatile s16 *)(hud + 0x8e2)) / 20;
+        if (*(volatile s16 *)(hud + 0x8e2) == 20) {
+            *(u16 *)(hud + 0x8e0) = 0;
+            *(volatile s16 *)(hud + 0x8e2) = 0;
+            func_020bdbe8(2, *(Vec3s32 *)(hud + 0x8f0));
             func_020bdd80(2, 1);
             *(u8 *)(data_02160204 + 0x110) = 0;
             *(s32 *)(data_021600ac + 0xc) = 1;
@@ -120,62 +121,62 @@ void field_update_node_warp(void) {
         break;
     case 6:
         *(u8 *)(data_02160af0 + 0x7d) = 4;
-        *(u16 *)(s + 0x8e0) = 7;
-        *(u32 *)(p + 0x80) &= ~2;
-        obj = func_020f0aa4(0x3e6);
-        *(s32 *)(s + 0x8e4) = *(s32 *)(obj + 4) - *(s32 *)(p + 0);
-        *(s32 *)(s + 0x8e8) = 0x20000;
-        *(s32 *)(s + 0x8ec) = *(s32 *)(obj + 0xc) - *(s32 *)(p + 8);
-        *(s32 *)(p + 0) = *(s32 *)(obj + 4);
-        *(s32 *)(p + 8) = *(s32 *)(obj + 0xc);
-        *(s32 *)(p + 4) = *(s32 *)(obj + 8) + 0x20000;
+        *(u16 *)(hud + 0x8e0) = 7;
+        *(u32 *)(player + 0x80) &= ~2;
+        node = func_020f0aa4(0x3e6);
+        *(s32 *)(hud + 0x8e4) = *(s32 *)(node + 4) - *(s32 *)(player + 0);
+        *(s32 *)(hud + 0x8e8) = 0x20000;
+        *(s32 *)(hud + 0x8ec) = *(s32 *)(node + 0xc) - *(s32 *)(player + 8);
+        *(s32 *)(player + 0) = *(s32 *)(node + 4);
+        *(s32 *)(player + 8) = *(s32 *)(node + 0xc);
+        *(s32 *)(player + 4) = *(s32 *)(node + 8) + 0x20000;
         break;
     case 7:
         if (*(u8 *)(data_02160af0 + 0x7d) == 2) {
-            *(volatile s16 *)(s + 0x8e2) = 0;
-            *(u16 *)(s + 0x8e0) = 8;
+            *(volatile s16 *)(hud + 0x8e2) = 0;
+            *(u16 *)(hud + 0x8e0) = 8;
         }
         break;
     case 8:
-        *(volatile s16 *)(s + 0x8e2) += 1;
-        if (*(volatile s16 *)(s + 0x8e2) > 30) {
-            func_020477dc(p, 9, 0);
+        *(volatile s16 *)(hud + 0x8e2) += 1;
+        if (*(volatile s16 *)(hud + 0x8e2) > 30) {
+            func_020477dc(player, 9, 0);
             func_0210d27c(0x77);
-            *(u32 *)(p + 0x80) |= 2;
-            *(volatile s16 *)(s + 0x8e2) = 0;
-            *(u16 *)(s + 0x8e0) = 9;
+            *(u32 *)(player + 0x80) |= 2;
+            *(volatile s16 *)(hud + 0x8e2) = 0;
+            *(u16 *)(hud + 0x8e0) = 9;
         }
         break;
     case 9:
-        obj = func_020f0aa4(0x3e6);
-        *(volatile s16 *)(s + 0x8e2) += 1;
-        if (*(volatile s16 *)(s + 0x8e2) > 10) {
-            *(volatile s16 *)(s + 0x8e2) = 10;
+        node = func_020f0aa4(0x3e6);
+        *(volatile s16 *)(hud + 0x8e2) += 1;
+        if (*(volatile s16 *)(hud + 0x8e2) > 10) {
+            *(volatile s16 *)(hud + 0x8e2) = 10;
         }
-        *(s32 *)(p + 0) = (*(s32 *)(obj + 4) - *(s32 *)(s + 0x8e4)) + (*(s32 *)(s + 0x8e4) * (10 - *(volatile s16 *)(s + 0x8e2))) / 10;
-        *(s32 *)(p + 8) = (*(s32 *)(obj + 0xc) - *(s32 *)(s + 0x8ec)) + (*(s32 *)(s + 0x8ec) * (10 - *(volatile s16 *)(s + 0x8e2))) / 10;
-        *(s32 *)(p + 4) = ((*(s32 *)(obj + 8) + 0x20000) - *(s32 *)(s + 0x8e8)) + (*(s32 *)(s + 0x8e8) * (10 - *(volatile s16 *)(s + 0x8e2))) / 10;
-        if (*(volatile s16 *)(s + 0x8e2) == 10) {
+        *(s32 *)(player + 0) = (*(s32 *)(node + 4) - *(s32 *)(hud + 0x8e4)) + (*(s32 *)(hud + 0x8e4) * (10 - *(volatile s16 *)(hud + 0x8e2))) / 10;
+        *(s32 *)(player + 8) = (*(s32 *)(node + 0xc) - *(s32 *)(hud + 0x8ec)) + (*(s32 *)(hud + 0x8ec) * (10 - *(volatile s16 *)(hud + 0x8e2))) / 10;
+        *(s32 *)(player + 4) = ((*(s32 *)(node + 8) + 0x20000) - *(s32 *)(hud + 0x8e8)) + (*(s32 *)(hud + 0x8e8) * (10 - *(volatile s16 *)(hud + 0x8e2))) / 10;
+        if (*(volatile s16 *)(hud + 0x8e2) == 10) {
             *(u8 *)(data_02160af0 + 0x7d) = 3;
             func_0210d27c(0x83);
-            func_020477dc(p, 10, 0);
-            func_0206e8f0(0x7b, p, 1);
-            *(u16 *)(s + 0x8e0) = 10;
+            func_020477dc(player, 10, 0);
+            func_0206e8f0(0x7b, player, 1);
+            *(u16 *)(hud + 0x8e0) = 10;
         }
         break;
     case 10:
-        if (func_02052a88(p, 0) & 2) {
-            func_020477dc(p, 2, 0);
+        if (func_02052a88(player, 0) & 2) {
+            func_020477dc(player, 2, 0);
         }
         if (*(u8 *)(data_02160af0 + 0x7d) == 0) {
-            *(u16 *)(s + 0x8e0) = 11;
+            *(u16 *)(hud + 0x8e0) = 11;
         }
         break;
     case 11:
         *(u8 *)(data_02160204 + 0x7e) = 0;
         *(s32 *)(data_021600ac + 0x10) = 4;
-        *(u16 *)(s + 0x8e0) = 0;
-        *(volatile s16 *)(s + 0x8e2) = 0;
+        *(u16 *)(hud + 0x8e0) = 0;
+        *(volatile s16 *)(hud + 0x8e2) = 0;
         break;
     }
 }
