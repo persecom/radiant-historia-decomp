@@ -180,57 +180,58 @@ void func_020f5914(u8 *p, s32 a, s32 b, s32 c, s32 d, s32 e) {
     func_020a9830(p + 0x144, p + 0x12c, b, c, d, e);
 }
 
+/* Decode the current numeric script operand, resolving variable and coordinate prefixes. */
 s32 func_020f5948(void) {
-    char buf[0x40];
-    s32 index = 0;
-    u8 *r4;
-    s8 c;
-    s32 i;
-    void *tmp;
+    char operandText[SCRIPT_OPERAND_BUFFER_SIZE];
+    s32 value = 0;
+    u8 *variables;
+    s8 prefix;
+    s32 characterIndex;
+    void *token;
 
-    r4 = *(u8 **)((u8 *)data_021626e8.f0 + 0x10);
-    tmp = (void *)func_0210cce4(0);
-    *(u8 *)((u8 *)data_02160204 + 0x146) = 0;
-    func_02005e80(buf, data_02152000, tmp);
-    c = buf[0];
-    if ((c >= '0' && c <= '9') || c == '-') {
-        func_02012590(buf, data_02152004, &index);
-        *(u8 *)((u8 *)data_02160204 + 0x146) = 1;
-        return index;
+    variables = *(u8 **)((u8 *)data_021626e8.f0 + 0x10);
+    token = (void *)func_0210cce4(0);
+    *(u8 *)((u8 *)data_02160204 + SCRIPT_OPERAND_COORDINATE_KIND) = 0;
+    func_02005e80(operandText, data_02152000, token);
+    prefix = operandText[0];
+    if ((prefix >= '0' && prefix <= '9') || prefix == '-') {
+        func_02012590(operandText, data_02152004, &value);
+        *(u8 *)((u8 *)data_02160204 + SCRIPT_OPERAND_COORDINATE_KIND) = 1;
+        return value;
     }
-    for (i = 0; i < 0x3f; i++) {
-        buf[i] = buf[i + 1];
+    for (characterIndex = 0; characterIndex < 0x3f; characterIndex++) {
+        operandText[characterIndex] = operandText[characterIndex + 1];
     }
-    if (c != 'x') {
-        func_02012590(buf, data_02152008, &index);
+    if (prefix != 'x') {
+        func_02012590(operandText, data_02152008, &value);
     }
-    switch (c) {
+    switch (prefix) {
     case 'f': {
-        f32 f = (f32)func_02017f64(buf);
-        return (s32)((f > 0.0f) ? (0.5f + 4096.0f * f) : (4096.0f * f - 0.5f));
+        f32 floatValue = (f32)func_02017f64(operandText);
+        return (s32)((floatValue > 0.0f) ? (0.5f + 4096.0f * floatValue) : (4096.0f * floatValue - 0.5f));
     }
     case 'r': {
-        index %= 360;
-        index <<= 16;
-        return index / 360;
+        value %= 360;
+        value <<= 16;
+        return value / 360;
     }
     case 'x':
-        func_02012590(buf, data_0215200c, &index);
-        return index;
+        func_02012590(operandText, data_0215200c, &value);
+        return value;
     case 'b':
-        return *(u8 *)(r4 + index + 0x44);
+        return *(u8 *)(variables + value + SCRIPT_OPERAND_BYTES);
     case 'n':
-        return *(u32 *)(r4 + index * 4 + 0x64);
+        return *(u32 *)(variables + value * 4 + SCRIPT_OPERAND_NUMBERS);
     case 'l':
-        return *(u32 *)(r4 + index * 4 + 0xe4);
+        return *(u32 *)(variables + value * 4 + SCRIPT_OPERAND_LONGS);
     case 'a':
-        return *(u32 *)(r4 + 0x124);
+        return *(u32 *)(variables + SCRIPT_OPERAND_ACCUMULATOR);
     case 'm':
-        *(u8 *)((u8 *)data_02160204 + 0x146) = 1;
-        return (index << 17) + 0x10000;
+        *(u8 *)((u8 *)data_02160204 + SCRIPT_OPERAND_COORDINATE_KIND) = 1;
+        return (value << 17) + 0x10000;
     case 's':
-        *(u8 *)((u8 *)data_02160204 + 0x146) = 2;
-        return (index << 16) + 0x8000;
+        *(u8 *)((u8 *)data_02160204 + SCRIPT_OPERAND_COORDINATE_KIND) = 2;
+        return (value << 16) + 0x8000;
     }
     return 0;
 }
