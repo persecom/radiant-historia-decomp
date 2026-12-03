@@ -1,5 +1,6 @@
 /* 10 functions from 0x02046E30 to 0x0204798C (main), found by ds-decomp. */
 #include "common.h"
+#include "field_actor_ai.h"
 extern u8 *data_02160204;
 extern void *data_02155c3c;
 extern void func_02108ffc(void);
