@@ -52,55 +52,56 @@ extern void func_020a98f4(void *);
 #pragma pop
 
 void func_020cdf18(void) {
-    SpriteTable12_020cdf18 first=data_021447c0;
-    SpriteTable11_020cdf18 second=data_0214468c;
-    u8 i;
+    /* Create the fixed save-menu sprites and four rows of repeated slot decorations. */
+    SaveMenuBaseSpriteTable baseTemplates=data_021447c0;
+    SaveMenuRowSpriteTable rowTemplates=data_0214468c;
+    u8 baseIndex;
     s32 row;
-    s32 offset, idOffset;
-    u8 j;
-    for(i=0;i<12;i++) {
-        u8 *p=func_0210c594(0x34,data_02155c3c);
-        s16 *s=first.entries[i];
-        *(s16 *)(p+4)=s[0];
-        *(s16 *)(p+6)=s[1];
-        *(s16 *)(p+8)=s[2];
-        *(s16 *)(p+10)=s[3];
-        *(s16 *)(p+16)=s[4];
-        *(s16 *)(p+18)=s[5];
-        *(s16 *)(p+12)=s[6];
-        *(s16 *)(p+14)=s[7];
-        *(s16 *)(p+36)=s[8]+101;
-        p[2]=1;
-        *(s16 *)p=s[11];
-        p[3]=s[9];
-        p[42]=s[12];
-        p[38]=31;
-        if(s[10]==1)func_021167f0(data_02160238+0x740,p);
-        else if(s[10]==2)func_021167f0(data_02160238+0x74c,p);
+    s32 rowY, rowIdOffset;
+    u8 pieceIndex;
+    for(baseIndex=0;baseIndex<SAVE_SPRITE_BASE_COUNT;baseIndex++) {
+        u8 *sprite=func_0210c594(SAVE_SPRITE_OBJECT_SIZE,data_02155c3c);
+        s16 *templateWords=baseTemplates.entries[baseIndex];
+        *(s16 *)(sprite+4)=templateWords[SAVE_SPRITE_SOURCE_X];
+        *(s16 *)(sprite+6)=templateWords[SAVE_SPRITE_SOURCE_Y];
+        *(s16 *)(sprite+8)=templateWords[SAVE_SPRITE_SOURCE_WIDTH];
+        *(s16 *)(sprite+10)=templateWords[SAVE_SPRITE_SOURCE_HEIGHT];
+        *(s16 *)(sprite+16)=templateWords[SAVE_SPRITE_WIDTH];
+        *(s16 *)(sprite+18)=templateWords[SAVE_SPRITE_HEIGHT];
+        *(s16 *)(sprite+12)=templateWords[SAVE_SPRITE_X];
+        *(s16 *)(sprite+14)=templateWords[SAVE_SPRITE_Y];
+        *(s16 *)(sprite+36)=templateWords[SAVE_SPRITE_TEXTURE_INDEX]+SAVE_SPRITE_BASE_TEXTURE;
+        sprite[2]=1;
+        *(s16 *)sprite=templateWords[SAVE_SPRITE_ID];
+        sprite[3]=templateWords[SAVE_SPRITE_DRAW_MODE];
+        sprite[42]=templateWords[SAVE_SPRITE_OPTION];
+        sprite[38]=31;
+        if(templateWords[SAVE_SPRITE_LIST]==1)func_021167f0(data_02160238+SAVE_MENU_LIST_0,sprite);
+        else if(templateWords[SAVE_SPRITE_LIST]==2)func_021167f0(data_02160238+SAVE_MENU_LIST_1,sprite);
     }
-    for(row=0;row<4;row++) {
-        offset=row*48;
-        idOffset=row*100;
-        for(j=0;j<11;j++) {
-            u8 *p=func_0210c594(0x34,data_02155c3c);
-            s16 *s=second.entries[j];
-            *(s16 *)(p+4)=s[0];
-            *(s16 *)(p+6)=s[1];
-            *(s16 *)(p+8)=s[2];
-            *(s16 *)(p+10)=s[3];
-            *(s16 *)(p+16)=s[4];
-            *(s16 *)(p+18)=s[5];
-            *(s16 *)(p+12)=s[6];
-            if(row==3)*(s16 *)(p+14)=s[7]+48;
-            else *(s16 *)(p+14)=s[7]+offset;
-            *(s16 *)(p+36)=s[8]+111;
-            p[2]=1;
-            *(u16 *)p=(u16)s[11]+idOffset;
-            p[3]=s[9];
-            p[42]=s[12];
-            p[38]=31;
-            if(s[10]==1)func_021167f0(data_02160238+0x740,p);
-            else if(s[10]==2)func_021167f0(data_02160238+0x74c,p);
+    for(row=0;row<SAVE_SPRITE_ROW_COUNT;row++) {
+        rowY=row*SAVE_SPRITE_ROW_HEIGHT;
+        rowIdOffset=row*SAVE_SPRITE_ROW_ID_STRIDE;
+        for(pieceIndex=0;pieceIndex<SAVE_SPRITE_ROW_PIECES;pieceIndex++) {
+            u8 *sprite=func_0210c594(SAVE_SPRITE_OBJECT_SIZE,data_02155c3c);
+            s16 *templateWords=rowTemplates.entries[pieceIndex];
+            *(s16 *)(sprite+4)=templateWords[SAVE_SPRITE_SOURCE_X];
+            *(s16 *)(sprite+6)=templateWords[SAVE_SPRITE_SOURCE_Y];
+            *(s16 *)(sprite+8)=templateWords[SAVE_SPRITE_SOURCE_WIDTH];
+            *(s16 *)(sprite+10)=templateWords[SAVE_SPRITE_SOURCE_HEIGHT];
+            *(s16 *)(sprite+16)=templateWords[SAVE_SPRITE_WIDTH];
+            *(s16 *)(sprite+18)=templateWords[SAVE_SPRITE_HEIGHT];
+            *(s16 *)(sprite+12)=templateWords[SAVE_SPRITE_X];
+            if(row==3)*(s16 *)(sprite+14)=templateWords[SAVE_SPRITE_Y]+48;
+            else *(s16 *)(sprite+14)=templateWords[SAVE_SPRITE_Y]+rowY;
+            *(s16 *)(sprite+36)=templateWords[SAVE_SPRITE_TEXTURE_INDEX]+SAVE_SPRITE_ROW_TEXTURE;
+            sprite[2]=1;
+            *(u16 *)sprite=(u16)templateWords[SAVE_SPRITE_ID]+rowIdOffset;
+            sprite[3]=templateWords[SAVE_SPRITE_DRAW_MODE];
+            sprite[42]=templateWords[SAVE_SPRITE_OPTION];
+            sprite[38]=31;
+            if(templateWords[SAVE_SPRITE_LIST]==1)func_021167f0(data_02160238+SAVE_MENU_LIST_0,sprite);
+            else if(templateWords[SAVE_SPRITE_LIST]==2)func_021167f0(data_02160238+SAVE_MENU_LIST_1,sprite);
         }
     }
 }
