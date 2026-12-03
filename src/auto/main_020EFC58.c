@@ -32,115 +32,116 @@ extern void func_0210c5dc(void *);
 extern void func_0210b860(void **);
 
 extern u8 *data_02160aec;
-void func_020efc58(u8 *arg0, s32 arg1, s32 arg2) {
-    u8 val = arg0[0];
-    if (val == 0xff || val == 0) {
-        arg0[0] = 0xff;
-    } else if ((s32)val + 0x40 > 0x45 && (s32)val + 0x40 != 0x48 && (s32)val + 0x40 != 0x49 && (s32)val + 0x40 != 0x4a) {
-        s32 arr[8];
-        s32 i;
+/* Update a terrain cell's type and edge variant from its neighboring terrain types. */
+void func_020efc58(u8 *cell, s32 cellX, s32 cellY) {
+    u8 cellType = cell[FIELD_CELL_TYPE];
+    if (cellType == FIELD_CELL_NONE || cellType == 0) {
+        cell[FIELD_CELL_TYPE] = FIELD_CELL_NONE;
+    } else if ((s32)cellType + 0x40 > 0x45 && (s32)cellType + 0x40 != 0x48 && (s32)cellType + 0x40 != 0x49 && (s32)cellType + 0x40 != 0x4a) {
+        s32 neighborTypes[8];
+        s32 neighborIndex;
         s32 dx, dy;
-        s32 bit = 0;
-        u32 mask = 0;
-        for (i = 0; i < 8; i++) {
-            arr[i] = 0;
+        s32 neighborBit = 0;
+        u32 neighborMask = 0;
+        for (neighborIndex = 0; neighborIndex < 8; neighborIndex++) {
+            neighborTypes[neighborIndex] = 0;
         }
         for (dy = -1; dy < 2; dy++) {
             for (dx = -1; dx < 2; dx++) {
                 if (dx != 0 || dy != 0) {
-                    s32 idx = (arg1 + dx) + *(s16 *)(data_02160aec + 0x58d36) * (arg2 + dy);
-                    if (idx >= 0 && idx < 0x4000) {
-                        u8 tile = *(u8 *)(data_02160aec + idx * 0xc + 0xbc8);
-                        if ((s32)tile + 0x40 >= 0x42 && (s32)tile + 0x40 <= 0x45) {
-                            mask |= 1 << bit;
-                            arr[bit] = tile;
+                    s32 cellIndex = (cellX + dx) + *(s16 *)(data_02160aec + FIELD_TERRAIN_ROW_STRIDE) * (cellY + dy);
+                    if (cellIndex >= 0 && cellIndex < FIELD_TERRAIN_CELL_CAPACITY) {
+                        u8 neighborType = *(u8 *)(data_02160aec + cellIndex * FIELD_TERRAIN_CELL_SIZE + FIELD_TERRAIN_CELLS);
+                        if ((s32)neighborType + 0x40 >= 0x42 && (s32)neighborType + 0x40 <= 0x45) {
+                            neighborMask |= 1 << neighborBit;
+                            neighborTypes[neighborBit] = neighborType;
                         }
                     }
                 }
-                bit++;
+                neighborBit++;
             }
         }
-        if (((mask & 0x80) && (mask & 0x20)) ||
-            ((mask & 0x80) && (mask & 0x8)) ||
-            ((mask & 0x2) && (mask & 0x20)) ||
-            ((mask & 0x2) && (mask & 0x8))) {
-            s32 found = 0;
-            s32 prev = 0;
-            for (i = 0; i < 8; i++) {
-                if (arr[i] != 0) {
-                    if (prev != 0) {
-                        if (prev == arr[i]) {
-                            found = 1;
+        if (((neighborMask & FIELD_NEIGHBOR_SOUTH) && (neighborMask & FIELD_NEIGHBOR_EAST)) ||
+            ((neighborMask & FIELD_NEIGHBOR_SOUTH) && (neighborMask & FIELD_NEIGHBOR_WEST)) ||
+            ((neighborMask & FIELD_NEIGHBOR_NORTH) && (neighborMask & FIELD_NEIGHBOR_EAST)) ||
+            ((neighborMask & FIELD_NEIGHBOR_NORTH) && (neighborMask & FIELD_NEIGHBOR_WEST))) {
+            s32 repeatedType = 0;
+            s32 firstType = 0;
+            for (neighborIndex = 0; neighborIndex < 8; neighborIndex++) {
+                if (neighborTypes[neighborIndex] != 0) {
+                    if (firstType != 0) {
+                        if (firstType == neighborTypes[neighborIndex]) {
+                            repeatedType = 1;
                         }
                     } else {
-                        prev = arr[i];
+                        firstType = neighborTypes[neighborIndex];
                     }
                 }
             }
-            if (found != 0) {
-                arg0[0] = 0x1a;
+            if (repeatedType != 0) {
+                cell[FIELD_CELL_TYPE] = 0x1a;
             }
         }
     }
 
-    if (arg0[0] == 0xff || arg0[0] < 6) {
-        arg0[1] = 0xff;
+    if (cell[FIELD_CELL_TYPE] == FIELD_CELL_NONE || cell[FIELD_CELL_TYPE] < 6) {
+        cell[FIELD_CELL_EDGE_VARIANT] = FIELD_CELL_NONE;
         return;
     }
 
     {
-        u8 *g = data_02160aec;
-        s32 y;
-        s32 bit = 0;
-        u32 mask = 0;
+        u8 *terrain = data_02160aec;
+        s32 neighborY;
+        s32 neighborBit = 0;
+        u32 neighborMask = 0;
         s32 dy, dx;
         for (dy = -1; dy < 2; dy++) {
-            y = arg2 + dy;
+            neighborY = cellY + dy;
             for (dx = -1; dx < 2; dx++) {
                 if (dx != 0 || dy != 0) {
-                    s32 idx = (arg1 + dx) + *(s16 *)(g + 0x58d36) * y;
-                    if (idx >= 0 && idx < 0x4000) {
-                        u8 tile = *(u8 *)(g + idx * 0xc + 0xbc8);
-                        if (tile > 1 && tile < 6) {
-                            mask |= 1 << bit;
+                    s32 cellIndex = (cellX + dx) + *(s16 *)(terrain + FIELD_TERRAIN_ROW_STRIDE) * neighborY;
+                    if (cellIndex >= 0 && cellIndex < FIELD_TERRAIN_CELL_CAPACITY) {
+                        u8 neighborType = *(u8 *)(terrain + cellIndex * FIELD_TERRAIN_CELL_SIZE + FIELD_TERRAIN_CELLS);
+                        if (neighborType > 1 && neighborType < 6) {
+                            neighborMask |= 1 << neighborBit;
                         }
                     }
                 }
-                bit++;
+                neighborBit++;
             }
         }
-        if ((mask & 0x80) && (mask & 0x20)) {
-            arg0[1] = 1;
+        if ((neighborMask & FIELD_NEIGHBOR_SOUTH) && (neighborMask & FIELD_NEIGHBOR_EAST)) {
+            cell[FIELD_CELL_EDGE_VARIANT] = 1;
             return;
         }
-        if ((mask & 0x80) && (mask & 0x8)) {
-            arg0[1] = 2;
+        if ((neighborMask & FIELD_NEIGHBOR_SOUTH) && (neighborMask & FIELD_NEIGHBOR_WEST)) {
+            cell[FIELD_CELL_EDGE_VARIANT] = 2;
             return;
         }
-        if ((mask & 0x2) && (mask & 0x20)) {
-            arg0[1] = 3;
+        if ((neighborMask & FIELD_NEIGHBOR_NORTH) && (neighborMask & FIELD_NEIGHBOR_EAST)) {
+            cell[FIELD_CELL_EDGE_VARIANT] = 3;
             return;
         }
-        if ((mask & 0x2) && (mask & 0x8)) {
-            arg0[1] = 4;
+        if ((neighborMask & FIELD_NEIGHBOR_NORTH) && (neighborMask & FIELD_NEIGHBOR_WEST)) {
+            cell[FIELD_CELL_EDGE_VARIANT] = 4;
             return;
         }
-        if (mask & 0x2) {
-            arg0[1] = 5;
+        if (neighborMask & FIELD_NEIGHBOR_NORTH) {
+            cell[FIELD_CELL_EDGE_VARIANT] = 5;
             return;
         }
-        if (mask & 0x80) {
-            arg0[1] = 6;
+        if (neighborMask & FIELD_NEIGHBOR_SOUTH) {
+            cell[FIELD_CELL_EDGE_VARIANT] = 6;
             return;
         }
-        if (mask & 0x20) {
-            arg0[1] = 7;
+        if (neighborMask & FIELD_NEIGHBOR_EAST) {
+            cell[FIELD_CELL_EDGE_VARIANT] = 7;
             return;
         }
-        if (mask & 0x8) {
-            arg0[1] = 8;
+        if (neighborMask & FIELD_NEIGHBOR_WEST) {
+            cell[FIELD_CELL_EDGE_VARIANT] = 8;
         } else {
-            arg0[1] = 0xff;
+            cell[FIELD_CELL_EDGE_VARIANT] = FIELD_CELL_NONE;
         }
     }
 }
