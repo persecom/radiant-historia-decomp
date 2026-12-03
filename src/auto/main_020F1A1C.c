@@ -1,5 +1,6 @@
 /* 19 functions from 0x020F1A1C to 0x020F26FC (main), found by ds-decomp. */
 #include "common.h"
+#include "graphics_patch.h"
 typedef struct { u32 type:8; u32 size:24; } Header_020f1b70;
 typedef struct { u32 unknown; Header_020f1b70 header; } Info_020f1b70;
 static inline u32 Size_020f1b70(Header_020f1b70 header, u32 size) { header.size = size; return header.size; }
