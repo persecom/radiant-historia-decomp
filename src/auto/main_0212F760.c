@@ -1,5 +1,6 @@
 /* 21 functions from 0x0212F760 to 0x02130300 (main), found by ds-decomp. */
 #include "common.h"
+#include "adx_header.h"
 typedef struct { u16 a,b; } PairF994;
 typedef struct { u8 bytes[8]; } BytesF994;
 extern u8 data_021747ac[], data_021747b0[];
@@ -115,44 +116,45 @@ void func_0212f97c(u8 *a0, u32 a1) {
     *(u32 *)(a0 + 0x1b0) = a1;
 }
 
-void func_0212f994(u8 *arg0) {
-u8 *end; u8 *dst; u8 *p; register u8 *stream;
-stream=*(u8 **)(arg0+0x1b0); dst=arg0+0x1e8;
-if(!stream) return;
+/* Read the ADX header and restore loop metadata and encryption key state. */
+void func_0212f994(u8 *decoder) {
+u8 *headerEnd; u8 *info; u8 *headerWrite; register u8 *bitReader;
+bitReader=*(u8 **)(decoder+0x1b0); info=decoder+0x1e8;
+if(!bitReader) return;
 {
-u32 data[16]={0};
-s32 size=0;
-p=data_021747ac;
-end=data_021747b0;
-while(p!=end) { u32 value=func_0212f3fc(stream,8); *p=value; p++; }
-func_0212ee80(data_021747ac,4,&size,0);
-end+=size;
-while(p!=end) { u32 value=func_0212f3fc(stream,8); *p=value; p++; }
-if(func_0212ee80(data_021747ac,512,&size,data)<0) return;
-*(s32 *)(dst+4)=*((s8 *)data+3);
-*(u32 *)(dst+8)=data[1];
-*(u32 *)(dst+12)=data[2];
-*(PairF994 *)(dst+28)=*(PairF994 *)((u8 *)data+36);
-*(PairF994 *)(dst+32)=*(PairF994 *)((u8 *)data+40);
-*(PairF994 *)(dst+36)=*(PairF994 *)((u8 *)data+44);
-*(PairF994 *)(dst+40)=*(PairF994 *)((u8 *)data+48);
-*(PairF994 *)(dst+44)=*(PairF994 *)((u8 *)data+52);
-*(PairF994 *)(dst+48)=*(PairF994 *)((u8 *)data+56);
-*(u32 *)dst=1;
-if(*((s8 *)data+61)>=16) {
-*(u16 *)(dst+52)=0;
-func_0212f6e4(dst+54,dst+56,dst+58);
-} else if(*((s8 *)data+61)>=8) {
-{ u32 count; u8 *in; u8 *out; out=dst+52; in=arg0+0xa24; count=4; do { u8 a=in[0],b=in[1]; in+=2; out[1]=b; *out=a; out+=2; } while(--count); }
+u32 header[16]={0};
+s32 payloadSize=0;
+headerWrite=data_021747ac;
+headerEnd=data_021747b0;
+while(headerWrite!=headerEnd) { u32 value=func_0212f3fc(bitReader,8); *headerWrite=value; headerWrite++; }
+AdxHeader_Parse(data_021747ac,4,&payloadSize,0);
+headerEnd+=payloadSize;
+while(headerWrite!=headerEnd) { u32 value=func_0212f3fc(bitReader,8); *headerWrite=value; headerWrite++; }
+if(AdxHeader_Parse(data_021747ac,512,&payloadSize,header)<0) return;
+*(s32 *)(info+4)=*((s8 *)header+3);
+*(u32 *)(info+8)=header[1];
+*(u32 *)(info+12)=header[2];
+*(AdxLoopFieldPair *)(info+28)=*(AdxLoopFieldPair *)((u8 *)header+36);
+*(AdxLoopFieldPair *)(info+32)=*(AdxLoopFieldPair *)((u8 *)header+40);
+*(AdxLoopFieldPair *)(info+36)=*(AdxLoopFieldPair *)((u8 *)header+44);
+*(AdxLoopFieldPair *)(info+40)=*(AdxLoopFieldPair *)((u8 *)header+48);
+*(AdxLoopFieldPair *)(info+44)=*(AdxLoopFieldPair *)((u8 *)header+52);
+*(AdxLoopFieldPair *)(info+48)=*(AdxLoopFieldPair *)((u8 *)header+56);
+*(u32 *)info=1;
+if(*((s8 *)header+61)>=16) {
+*(u16 *)(info+52)=0;
+func_0212f6e4(info+54,info+56,info+58);
+} else if(*((s8 *)header+61)>=8) {
+{ u32 count; u8 *keySource; u8 *keyDest; keyDest=info+52; keySource=decoder+0xa24; count=4; do { u8 first=keySource[0],second=keySource[1]; keySource+=2; keyDest[1]=second; *keyDest=first; keyDest+=2; } while(--count); }
 } else {
-dst[52]=0;
-dst[53]=0;
-dst[54]=0;
-dst[55]=0;
-dst[56]=0;
-dst[57]=0;
-dst[58]=0;
-dst[59]=0;
+info[52]=0;
+info[53]=0;
+info[54]=0;
+info[55]=0;
+info[56]=0;
+info[57]=0;
+info[58]=0;
+info[59]=0;
 }}}
 
 extern void func_0213246c(void *);
