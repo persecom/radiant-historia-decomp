@@ -15,6 +15,10 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Nitro compressed resources store an 8-bit format and a 24-bit decoded size. */
+typedef struct NitroCompressionHeader { u32 type : 8; u32 size : 24; } NitroCompressionHeader;
+enum ResourcePathConstants { RESOURCE_PATH_CAPACITY = 32 };
+
 /* Save slots contain two 0x2400-byte copies; the checked record is 0x1698 bytes. */
 enum SaveSlotLoadConstants {
     SAVE_SLOT_STRIDE = 0x4800, SAVE_SLOT_BACKUP_OFFSET = 0x2400,
