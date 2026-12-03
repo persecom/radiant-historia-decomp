@@ -1,5 +1,6 @@
 /* 27 functions from 0x02110518 to 0x02111498 (main), found by ds-decomp. */
 #include "common.h"
+#include "ui_screen_layout.h"
 extern void *data_02155c3c;
 extern const struct Unk_02110b94Table { s16 v[2][10]; } data_02144c34;
 typedef struct { u16 v[4]; } Unk_02110b94Small;
@@ -257,64 +258,63 @@ func_020c8598(obj,one);
 return 0;
 }
 
-s32 func_02110d94(u8 *p) {
-struct Unk_02110b94Table table;
-Unk_02110b94Small small;
-u8 *obj;
-u16 i;
-func_020c6d78(p);
-if(!*(void **)(p+0x30)) {
-*(void **)(p+0x30)=func_0210c594(8,data_02155c3c);
-func_020c992c(*(void **)(p+0x30));
-}
-*(u32 *)(p+0x40)=0;p[0x44]=0;
-*(void (**)(u8 *))(p+0x4c)=func_02111498;
-*(void (**)(u8 *))(p+0x50)=func_02111594;
-func_020c9a04(*(void **)(p+0x30),6);
-table=data_02144c5c;
-for(i=0;i<2;i++) {
-s16 *row=table.v[i];
-s16 kind=row[1];
-obj=func_020c9b24(*(void **)(p+0x30),(u16)row[0],(u8)kind);
-*(s16 *)(obj+0x32)=row[2];
-*(s16 *)(obj+0x34)=row[3];
-*(s16 *)(obj+0x36)=row[4];
-*(s16 *)(obj+0x38)=row[5];
-*(s16 *)(obj+0x3e)=row[6];
-*(s16 *)(obj+0x40)=row[7];
-obj[0x43]+=(u8)row[9];
-if(kind==5)func_020c7894(obj,(u8)row[8]);
-}
-{ s32 one=1,kind=25,four=4,zero=0,seven=7,eight=8,six=6;
-obj=func_020c9b24(*(void **)(p+0x30),one,kind);
-((void (*)(void *,u8))(*(void **)(obj+0x1c)))(obj,obj[0x43]+2);
-((void (*)(void *,s32))(*(void **)(obj+0x10)))(obj,one);
-((void (*)(void *,s32))(*(void **)(obj+0x14)))(obj,zero);
-small=data_02144c08;
-obj=func_020c9b24(*(void **)(p+0x30),small.v[0],four);
-((void (*)(void *,s32))(*(void **)(obj+0x10)))(obj,(s16)small.v[1]);
-((void (*)(void *,s32))(*(void **)(obj+0x14)))(obj,(s16)small.v[2]);
-func_020c8344(obj,four,one);
-func_020c8640(obj,(s16)small.v[3]);
-func_020c8598(obj,one);
-
-obj=func_020c9b24(*(void **)(p+0x30),four,2);
-*(s16 *)(obj+0x32)=zero;*(s16 *)(obj+0x34)=zero;
-*(s16 *)(obj+0x36)=seven;*(s16 *)(obj+0x38)=eight;
-*(s16 *)(obj+0x3e)=seven;*(s16 *)(obj+0x40)=eight;
-obj[0x43]+=one;
-((void (*)(void *,s32))(*(void **)(obj+0x10)))(obj,0x8a);
-((void (*)(void *,s32))(*(void **)(obj+0x14)))(obj,six);
-obj=func_020c9b24(*(void **)(p+0x30),5,one);
-*(s16 *)(obj+0x32)=0x46;*(s16 *)(obj+0x34)=zero;
-*(s16 *)(obj+0x36)=seven;*(s16 *)(obj+0x38)=eight;
-*(s16 *)(obj+0x3e)=seven;*(s16 *)(obj+0x40)=eight;
-obj[0x43]+=one;
-((void (*)(void *,s32))(*(void **)(obj+0x10)))(obj,0x7c);
-((void (*)(void *,s32))(*(void **)(obj+0x14)))(obj,six);
-}
-
-return 0;
+/* Build the screen's six child widgets and install its refresh callbacks. */
+s32 func_02110d94(u8 *screen) {
+    struct Unk_02110b94Table widgetLayout;
+    Unk_02110b94Small textLayout;
+    u8 *widget;
+    u16 layoutIndex;
+    func_020c6d78(screen);
+    if(!*(void **)(screen+UI_SCREEN_CHILDREN)) {
+        *(void **)(screen+UI_SCREEN_CHILDREN)=func_0210c594(8,data_02155c3c);
+        func_020c992c(*(void **)(screen+UI_SCREEN_CHILDREN));
+    }
+    *(u32 *)(screen+0x40)=0;screen[0x44]=0;
+    *(void (**)(u8 *))(screen+UI_SCREEN_REFRESH_CALLBACK)=func_02111498;
+    *(void (**)(u8 *))(screen+UI_SCREEN_SECONDARY_CALLBACK)=func_02111594;
+    func_020c9a04(*(void **)(screen+UI_SCREEN_CHILDREN),6);
+    widgetLayout=data_02144c5c;
+    for(layoutIndex=0;layoutIndex<2;layoutIndex++) {
+        s16 *layoutRow=widgetLayout.v[layoutIndex];
+        s16 widgetKind=layoutRow[UI_LAYOUT_KIND];
+        widget=func_020c9b24(*(void **)(screen+UI_SCREEN_CHILDREN),(u16)layoutRow[UI_LAYOUT_SLOT],(u8)widgetKind);
+        *(s16 *)(widget+0x32)=layoutRow[UI_LAYOUT_SOURCE_X];
+        *(s16 *)(widget+0x34)=layoutRow[UI_LAYOUT_SOURCE_Y];
+        *(s16 *)(widget+0x36)=layoutRow[UI_LAYOUT_SOURCE_WIDTH];
+        *(s16 *)(widget+0x38)=layoutRow[UI_LAYOUT_SOURCE_HEIGHT];
+        *(s16 *)(widget+0x3e)=layoutRow[UI_LAYOUT_WIDTH];
+        *(s16 *)(widget+0x40)=layoutRow[UI_LAYOUT_HEIGHT];
+        widget[0x43]+=(u8)layoutRow[UI_LAYOUT_DEPTH];
+        if(widgetKind==5)func_020c7894(widget,(u8)layoutRow[UI_LAYOUT_SLICE_MODE]);
+    }
+    { s32 one=1,widgetKind=25,four=4,zero=0,seven=7,eight=8,six=6;
+        widget=func_020c9b24(*(void **)(screen+UI_SCREEN_CHILDREN),one,widgetKind);
+        ((void (*)(void *,u8))(*(void **)(widget+0x1c)))(widget,widget[0x43]+2);
+        ((void (*)(void *,s32))(*(void **)(widget+0x10)))(widget,one);
+        ((void (*)(void *,s32))(*(void **)(widget+0x14)))(widget,zero);
+        textLayout=data_02144c08;
+        widget=func_020c9b24(*(void **)(screen+UI_SCREEN_CHILDREN),textLayout.v[0],four);
+        ((void (*)(void *,s32))(*(void **)(widget+0x10)))(widget,(s16)textLayout.v[1]);
+        ((void (*)(void *,s32))(*(void **)(widget+0x14)))(widget,(s16)textLayout.v[2]);
+        func_020c8344(widget,four,one);
+        func_020c8640(widget,(s16)textLayout.v[3]);
+        func_020c8598(widget,one);
+        widget=func_020c9b24(*(void **)(screen+UI_SCREEN_CHILDREN),four,2);
+        *(s16 *)(widget+0x32)=zero;*(s16 *)(widget+0x34)=zero;
+        *(s16 *)(widget+0x36)=seven;*(s16 *)(widget+0x38)=eight;
+        *(s16 *)(widget+0x3e)=seven;*(s16 *)(widget+0x40)=eight;
+        widget[0x43]+=one;
+        ((void (*)(void *,s32))(*(void **)(widget+0x10)))(widget,0x8a);
+        ((void (*)(void *,s32))(*(void **)(widget+0x14)))(widget,six);
+        widget=func_020c9b24(*(void **)(screen+UI_SCREEN_CHILDREN),5,one);
+        *(s16 *)(widget+0x32)=0x46;*(s16 *)(widget+0x34)=zero;
+        *(s16 *)(widget+0x36)=seven;*(s16 *)(widget+0x38)=eight;
+        *(s16 *)(widget+0x3e)=seven;*(s16 *)(widget+0x40)=eight;
+        widget[0x43]+=one;
+        ((void (*)(void *,s32))(*(void **)(widget+0x10)))(widget,0x7c);
+        ((void (*)(void *,s32))(*(void **)(widget+0x14)))(widget,six);
+    }
+    return 0;
 }
 
 void func_0211104c(void *arg0) {
