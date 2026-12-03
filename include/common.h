@@ -575,6 +575,13 @@ enum BattleResultsExperienceLayout {
     BATTLE_RESULTS_EXP_THRESHOLDS = 0x64,
     BATTLE_RESULTS_PARTY_COUNT = 0x694, BATTLE_RESULTS_PHASE_COUNTER = 0x698
 };
+/* Nitro 3D resource-file signatures, stored little-endian. */
+enum Nitro3dResourceSignature {
+    NITRO3D_BMD0 = 0x30444d42, NITRO3D_BTX0 = 0x30585442,
+    NITRO3D_BCA0 = 0x30414342, NITRO3D_BMA0 = 0x30414d42,
+    NITRO3D_BTA0 = 0x30415442, NITRO3D_BVA0 = 0x30415642,
+    NITRO3D_BTP0 = 0x30505442
+};
 enum BattleResultsConstants {
     BATTLE_RESULTS_MAX_LEVEL = 99,
     BATTLE_RESULTS_ROW_HEIGHT = 56,
