@@ -33,61 +33,107 @@ extern u8 *func_020bed94(void);
 extern s32 func_020bedf8(u8 *);
 extern u8 *func_020becfc(void);
 void func_020befd8(void *,void *,s32);
+/* Set up the scripted camera path and scene actors, then advance the intro fade and exit phases. */
 void func_02058a08(void) {
- Vec3_02059888 points[4];
- u8 *obj,*p,*node=0;
- s32 one=1;
- switch(*(u16 *)(data_0216020c+0xbe)){
- case 0:
- *(s32*)(data_0216020c+148)=0;
- *(s32*)(*(u8* volatile*)&data_0216020c+152)=0x15a000;
- *(s32*)(*(u8* volatile*)&data_0216020c+0)=0xbe000;
- *(s32*)(*(u8* volatile*)&data_0216020c+16)=0;
- *(s32*)(*(u8* volatile*)&data_0216020c+8)=0x17c000;
- *(u16*)(*(u8* volatile*)&data_0216020c+142)=1495;
- *(s32*)(*(u8* volatile*)&data_0216020c+128)=160;
- *(s32*)(*(u8* volatile*)&data_0216020c+132)=29;
- *(s32*)(*(u8* volatile*)&data_0216020c+172)=0;
- *(s32*)(*(u8* volatile*)&data_0216020c+180)=0;
- *(s32*)(*(u8* volatile*)&data_0216020c+176)=0;
- func_020bec90(*(u16 *)(data_0216020c+0x8e));
- func_020bebc8((u16)*(s32 *)(data_0216020c+0x80));
- func_020bec04((u16)*(s32 *)(data_0216020c+0x84));
- data_0216020c[0xd8]=one;
- func_020bed24()[0]=0x77000;func_020bed24()[1]=0xe1000;func_020bed24()[2]=-0x3a3000;
- func_020beda0(func_020bed94());func_020befc4(func_020befb4());
- points[0].x=119;points[0].y=225;points[0].z=-931;
- points[1].x=40;points[1].y=380;points[1].z=-900;
- points[2].x=120;points[2].y=450;points[2].z=-880;
- points[3].x=-259;points[3].y=719;points[3].z=-850;
- func_020befd8(func_020befb4(),points,700);
- obj=func_020f0a5c(0x3e4);obj[0x45]=2;
- func_020f0154(0x2764);func_020f0898(*(Vec3_02059888*)(obj+4),0x2764,0x1f5);
- obj=func_020f0aa4(0x1f5);*(u32*)(obj+20)|=0x11;
- goto next;
- loop:
- if(*(u16*)(node+0x90)==0x1f5){*(s32*)(node+0)=0x10f000;*(s32*)(node+4)=0x43000;*(s32*)(node+8)=0xf7000;}
- if(*(u16*)(node+0x90)==0x1f6){*(s32*)(node+0)=0xa4000;*(s32*)(node+4)=0x4d000;*(s32*)(node+8)=0xed000;}
- next:
- node=node ? *(u8**)(node+*(u16*)(gFieldMgr+0x6e)+4):*(u8**)(gFieldMgr+0x64);
- if(node)goto loop;
- *(s16 *)(data_0216020c+0xba)=0;
- *(u16 *)(*(u8* volatile*)&data_0216020c+0xbe)=4;
- func_020bed54(4,1);break;
- case 2:obj=func_020f0aa4(0x1f5);*(u32 *)(obj+20)|=0x11;func_02109828();*(u16 *)(data_0216020c+0xbe)=one;break;
- case 3:*(s16 *)(data_0216020c+0xba)=0;*(u16 *)(*(u8* volatile*)&data_0216020c+0xbe)=4;break;
- case 4:func_020468e0(one);*(u16 *)(data_0216020c+0xbe)=7;break;
- case 5:
- ++*(s16 *)(data_0216020c+0xba);
- p=*(u8* volatile*)&data_0216020c;
- if(*(s16 *)(p+0xba)>60)*(s16 *)(p+0xba)=60;
- p=data_0216020c;
- data_02162884[0]=(*(s16 *)(p+0xba)*16)/60-16;
- data_02162814[0]=(*(s16 *)(p+0xba)*16)/60-16;
- if(*(s16 *)(p+0xba)==60){*(s16 *)(p+0xba)=0;*(u16 *)(*(u8* volatile*)&data_0216020c+0xbe)=2;}break;
- case 6:data_02160204[0x11f]=data_0216020c[0xc1];*(s32 *)(data_021600ac+0xc)=one;data_02160204[0xd8]=18;break;
- case 7:func_020f0a5c(0x3e4)[0x45]=one;*(u16 *)(data_0216020c+0xbe)=5;break;
- }
+    Vec3_02059888 cameraPath[4];
+    u8 *sceneObject,*cameraState,*fieldActor=0;
+    s32 enabled=1;
+    switch(*(u16 *)(data_0216020c+CAMERA_INTRO_PHASE_OFFSET)){
+        case CAMERA_INTRO_SETUP:
+        *(s32*)(data_0216020c+148)=0;
+        *(s32*)(*(u8* volatile*)&data_0216020c+152)=0x15a000;
+        *(s32*)(*(u8* volatile*)&data_0216020c+0)=0xbe000;
+        *(s32*)(*(u8* volatile*)&data_0216020c+16)=0;
+        *(s32*)(*(u8* volatile*)&data_0216020c+8)=0x17c000;
+        *(u16*)(*(u8* volatile*)&data_0216020c+142)=1495;
+        *(s32*)(*(u8* volatile*)&data_0216020c+128)=160;
+        *(s32*)(*(u8* volatile*)&data_0216020c+132)=29;
+        *(s32*)(*(u8* volatile*)&data_0216020c+172)=0;
+        *(s32*)(*(u8* volatile*)&data_0216020c+180)=0;
+        *(s32*)(*(u8* volatile*)&data_0216020c+176)=0;
+        func_020bec90(*(u16 *)(data_0216020c+0x8e));
+        func_020bebc8((u16)*(s32 *)(data_0216020c+0x80));
+        func_020bec04((u16)*(s32 *)(data_0216020c+0x84));
+        data_0216020c[0xd8]=enabled;
+        func_020bed24()[0]=0x77000;
+        func_020bed24()[1]=0xe1000;
+        func_020bed24()[2]=-0x3a3000;
+        func_020beda0(func_020bed94());
+        func_020befc4(func_020befb4());
+        cameraPath[0].x=119;
+        cameraPath[0].y=225;
+        cameraPath[0].z=-931;
+        cameraPath[1].x=40;
+        cameraPath[1].y=380;
+        cameraPath[1].z=-900;
+        cameraPath[2].x=120;
+        cameraPath[2].y=450;
+        cameraPath[2].z=-880;
+        cameraPath[3].x=-259;
+        cameraPath[3].y=719;
+        cameraPath[3].z=-850;
+        func_020befd8(func_020befb4(),cameraPath,700);
+        sceneObject=func_020f0a5c(0x3e4);
+        sceneObject[0x45]=2;
+        func_020f0154(0x2764);
+        func_020f0898(*(Vec3_02059888*)(sceneObject+4),0x2764,0x1f5);
+        sceneObject=func_020f0aa4(0x1f5);
+        *(u32*)(sceneObject+20)|=0x11;
+        goto nextActor;
+        positionActor:
+        if(*(u16*)(fieldActor+0x90)==0x1f5){
+            *(s32*)(fieldActor+0)=0x10f000;
+            *(s32*)(fieldActor+4)=0x43000;
+            *(s32*)(fieldActor+8)=0xf7000;
+        }
+        if(*(u16*)(fieldActor+0x90)==0x1f6){
+            *(s32*)(fieldActor+0)=0xa4000;
+            *(s32*)(fieldActor+4)=0x4d000;
+            *(s32*)(fieldActor+8)=0xed000;
+        }
+        nextActor:
+        fieldActor=fieldActor ? *(u8**)(fieldActor+*(u16*)(gFieldMgr+0x6e)+4):*(u8**)(gFieldMgr+0x64);
+        if(fieldActor)goto positionActor;
+        *(s16 *)(data_0216020c+CAMERA_INTRO_TIMER_OFFSET)=0;
+        *(u16 *)(*(u8* volatile*)&data_0216020c+CAMERA_INTRO_PHASE_OFFSET)=4;
+        func_020bed54(4,1);
+        break;
+        case CAMERA_INTRO_FINISH_FADE:
+        sceneObject=func_020f0aa4(0x1f5);
+        *(u32 *)(sceneObject+20)|=0x11;
+        func_02109828();
+        *(u16 *)(data_0216020c+CAMERA_INTRO_PHASE_OFFSET)=enabled;
+        break;
+        case CAMERA_INTRO_RESTART:
+        *(s16 *)(data_0216020c+CAMERA_INTRO_TIMER_OFFSET)=0;
+        *(u16 *)(*(u8* volatile*)&data_0216020c+CAMERA_INTRO_PHASE_OFFSET)=4;
+        break;
+        case CAMERA_INTRO_PREPARE_FADE:
+        func_020468e0(enabled);
+        *(u16 *)(data_0216020c+CAMERA_INTRO_PHASE_OFFSET)=7;
+        break;
+        case CAMERA_INTRO_FADE:
+        ++*(s16 *)(data_0216020c+CAMERA_INTRO_TIMER_OFFSET);
+        cameraState=*(u8* volatile*)&data_0216020c;
+        if(*(s16 *)(cameraState+CAMERA_INTRO_TIMER_OFFSET)>CAMERA_INTRO_FADE_FRAMES)*(s16 *)(cameraState+CAMERA_INTRO_TIMER_OFFSET)=CAMERA_INTRO_FADE_FRAMES;
+        cameraState=data_0216020c;
+        data_02162884[0]=(*(s16 *)(cameraState+CAMERA_INTRO_TIMER_OFFSET)*16)/CAMERA_INTRO_FADE_FRAMES-16;
+        data_02162814[0]=(*(s16 *)(cameraState+CAMERA_INTRO_TIMER_OFFSET)*16)/CAMERA_INTRO_FADE_FRAMES-16;
+        if(*(s16 *)(cameraState+CAMERA_INTRO_TIMER_OFFSET)==CAMERA_INTRO_FADE_FRAMES){
+            *(s16 *)(cameraState+CAMERA_INTRO_TIMER_OFFSET)=0;
+            *(u16 *)(*(u8* volatile*)&data_0216020c+CAMERA_INTRO_PHASE_OFFSET)=2;
+        }
+        break;
+        case CAMERA_INTRO_EXIT:
+        data_02160204[0x11f]=data_0216020c[0xc1];
+        *(s32 *)(data_021600ac+0xc)=enabled;
+        data_02160204[0xd8]=18;
+        break;
+        case CAMERA_INTRO_SHOW_ACTOR:
+        func_020f0a5c(0x3e4)[0x45]=enabled;
+        *(u16 *)(data_0216020c+CAMERA_INTRO_PHASE_OFFSET)=5;
+        break;
+    }
 }
 
 void func_02058e08(void) {
