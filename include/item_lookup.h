@@ -1,0 +1,12 @@
+#ifndef ITEM_LOOKUP_H
+#define ITEM_LOOKUP_H
+/* Category list heads and node links differ with the item record's payload size. */
+enum ItemCategoryListOffset {
+    ITEM_LIST_IDS_001_051 = 0x10, ITEM_LIST_IDS_101_200 = 0x1c,
+    ITEM_LIST_IDS_201_271 = 0x28, ITEM_LIST_IDS_301_425 = 0x34,
+    ITEM_LIST_IDS_520_620 = 0x40, ITEM_LIST_IDS_701_798 = 0x4c,
+    ITEM_LIST_IDS_801_900 = 0x58,
+    ITEM_SMALL_RECORD_NEXT = 0x1c, ITEM_EQUIPMENT_RECORD_NEXT = 0x3c,
+    ITEM_COMPACT_RECORD_NEXT = 0x18
+};
+#endif
