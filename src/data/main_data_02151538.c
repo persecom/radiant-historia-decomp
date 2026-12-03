@@ -1,4 +1,4 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-char data_02151538[8] = "item";
+char gStrItem[8] = "item";

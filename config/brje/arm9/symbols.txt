@@ -7149,7 +7149,7 @@ data_021514f8 kind:data(any) addr:0x021514f8
 data_0215150c kind:data(any) addr:0x0215150c
 data_02151510 kind:data(any) addr:0x02151510
 gStrTrickname kind:data(any) addr:0x0215152c
-data_02151538 kind:data(any) addr:0x02151538
+gStrItem kind:data(any) addr:0x02151538
 data_02151540 kind:data(any) addr:0x02151540
 data_02151548 kind:data(any) addr:0x02151548
 data_02151564 kind:data(any) addr:0x02151564
