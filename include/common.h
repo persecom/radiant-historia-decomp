@@ -296,6 +296,15 @@ typedef struct BattleUiSpriteQuad {
     s16 flags, textureX, textureY, textureWidth, textureHeight;
     s16 x, y, z, width, height;
 } BattleUiSpriteQuad;
+/* Field subscreen resources are grouped by twenty map IDs. */
+enum FieldSubscreenResourceLayout {
+    FIELD_SUBSCREEN_MAP_ID = 0x72, FIELD_SUBSCREEN_MAPS_PER_AREA = 20,
+    FIELD_SUBSCREEN_RESOURCE_SIZE = 0x11c,
+    FIELD_SUBSCREEN_RESOURCE_LINK = 0x114,
+    FIELD_SUBSCREEN_CHARACTER_SLOT = 0x100,
+    FIELD_SUBSCREEN_PALETTE_SLOT = 0x102,
+    FIELD_SUBSCREEN_PARTY_SIZE = 3
+};
 enum PartyVitalsLayout {
     PARTY_CURRENT_HP = 0x10, PARTY_MAX_HP = 0x12,
     PARTY_CURRENT_MP = 0x14, PARTY_MAX_MP = 0x16,
