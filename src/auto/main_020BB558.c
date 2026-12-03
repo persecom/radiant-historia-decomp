@@ -8,7 +8,7 @@ typedef struct { s16 data[12]; } Unk_020bb558_12;
 extern const Unk_020bbb1c_10 gTextboxSprite;
 extern const Unk_020bb558_24 gTextboxLeftLayout, gTextboxRightLayout;
 extern const Unk_020bb558_12 gTextboxCapA, gTextboxCapB, gTextboxCapC;
-extern const Unk_020bbb1c_18 data_02143d10;
+extern const Unk_020bbb1c_18 gTextboxBottomLayout;
 extern const Unk_020bbb1c_10 data_02143c90;
 extern const Unk_020bbb1c_18 data_02143cec;
 extern const Unk_020bbb1c_10 data_02143c68;
@@ -115,7 +115,7 @@ void draw_textbox_frame(u8 *arg0) {
     if (!(flags & 0x80)) return;
     arg0 += 0x100;
     {
-        Unk_020bbb1c_18 buf = data_02143d10;
+        Unk_020bbb1c_18 buf = gTextboxBottomLayout;
         for (i = 0; i < 3; i++) {
             u16 idx = i * 6;
             other.data[1] = buf.data[idx];

@@ -5410,7 +5410,7 @@ gTextboxCapC kind:data(any) addr:0x02143ca4
 gTextboxCapA kind:data(any) addr:0x02143cbc
 gTextboxCapB kind:data(any) addr:0x02143cd4
 data_02143cec kind:data(any) addr:0x02143cec
-data_02143d10 kind:data(any) addr:0x02143d10
+gTextboxBottomLayout kind:data(any) addr:0x02143d10
 data_02143d34 kind:data(any) addr:0x02143d34
 gTextboxLeftLayout kind:data(any) addr:0x02143d58
 gTextboxRightLayout kind:data(any) addr:0x02143d88
