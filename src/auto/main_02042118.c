@@ -166,47 +166,48 @@ s32 func_02042118(void) {
     return 0;
 }
 
+/* Dispatch field interaction modes, update the HUD, and synchronize the player position and camera. */
 void func_020423f8(void) {
-u8 *obj,*p;
+u8 *player,*field;
 if(data_02160204[0x12a]&2) {func_02077684();return;}
-p=data_021600a8[1];
+field=data_021600a8[1];
 if(data_02160204[0x7e]==0) {
-obj=*(u8 **)(p+0x68);
-switch(*(u32 *)(p+0x10)) {
+player=*(u8 **)(field+FIELD_CONTROLLER_PLAYER);
+switch(*(u32 *)(field+FIELD_CONTROLLER_MODE)) {
 case 0:func_02042118();break;
 case 1:
-if(func_0203d960(1))*(s32 *)(p+0xc)=1;
-{u8 *q=func_02047820(*(u16 *)(p+0x88));if(q)*(s32 *)(q+0xc8)=1;}break;
-case 4:if(data_02162908[2]==0)*(s32 *)(p+0x10)=0;break;
+if(func_0203d960(1))*(s32 *)(field+FIELD_CONTROLLER_TRANSITION)=1;
+{u8 *selectedActor=func_02047820(*(u16 *)(field+FIELD_CONTROLLER_SELECTED_ACTOR));if(selectedActor)*(s32 *)(selectedActor+0xc8)=1;}break;
+case 4:if(data_02162908[2]==0)*(s32 *)(field+FIELD_CONTROLLER_MODE)=0;break;
 case 6:func_02044618();break;
 case 7:data_02160144=-1;func_02055fb8();data_02160144=0;break;
 case 8:func_02079874();break;
 case 10:
-p[0x3ac]&=0xdf;
+field[FIELD_CONTROLLER_HUD_FLAGS]&=0xdf;
 if(func_020a4f70()) {
 func_020a4f04();
-*(u32 *)(obj+0xac)&=~0x800;
+*(u32 *)(player+FIELD_ACTOR_FLAGS)&=~0x800;
 data_02160204[0x11e]=2;data_02160204[0xd8]=1;
-*(s32 *)(p+0x10)=1;*(s32 *)(p+0xc)=1;
+*(s32 *)(field+FIELD_CONTROLLER_MODE)=1;*(s32 *)(field+FIELD_CONTROLLER_TRANSITION)=1;
 }break;
 case 13:field_update_node_warp();break;
 }
 func_02056618();func_02056ac0();
 if(data_02160aec) {
-*(s32 *)(data_02160aec+0x58d28)=*(s32 *)obj;
-*(s32 *)(data_02160aec+0x58d2c)=*(s32 *)(obj+4);
-*(s32 *)(data_02160aec+0x58d30)=*(s32 *)(obj+8);
+*(s32 *)(data_02160aec+FIELD_MAP_PLAYER_X)=*(s32 *)player;
+*(s32 *)(data_02160aec+FIELD_MAP_PLAYER_Y)=*(s32 *)(player+4);
+*(s32 *)(data_02160aec+FIELD_MAP_PLAYER_Z)=*(s32 *)(player+8);
 }
-func_0203d970(obj);func_0203df40(obj);
+func_0203d970(player);func_0203df40(player);
 }else{
-if(*(s32 *)(p+0x10)==7) {data_02160144=-1;func_02055fb8();data_02160144=0;}
-if(*(s32 *)(data_021600a8[1]+0x10)==10) {
-data_021600a8[1][0x3ac]&=0xdf;
+if(*(s32 *)(field+FIELD_CONTROLLER_MODE)==7) {data_02160144=-1;func_02055fb8();data_02160144=0;}
+if(*(s32 *)(data_021600a8[1]+FIELD_CONTROLLER_MODE)==10) {
+data_021600a8[1][FIELD_CONTROLLER_HUD_FLAGS]&=0xdf;
 if(func_020a4f70()) {
 func_020a4f04();
 data_02160204[0x11e]=2;data_02160204[0xd8]=1;
-*(s32 *)(data_021600a8[1]+0x10)=1;
-*(s32 *)(data_021600a8[1]+0xc)=1;
+*(s32 *)(data_021600a8[1]+FIELD_CONTROLLER_MODE)=1;
+*(s32 *)(data_021600a8[1]+FIELD_CONTROLLER_TRANSITION)=1;
 }
 }
 func_02056618();func_02056ac0();
