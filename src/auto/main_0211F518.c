@@ -1,5 +1,6 @@
 /* 7 functions from 0x0211F518 to 0x02120518 (main), found by ds-decomp. */
 #include "common.h"
+#include "texture_matrix_commands.h"
 extern u32 data_02155f70[], data_02155f7c[];
 extern u32 data_02155f74[], data_02155fa0[];
 extern u8 data_021702dc[];
@@ -201,74 +202,97 @@ void func_0211fd3c(u8 *arg0, s32 arg1) {
  *(s32 *)arg0+=1;
 }
 
-void func_0211fda4(u8 *p){
-s32 matrix[9];
-s32 mode,skip;
-if(!(*(u32 *)(p+8)&0x200) && (*(u32 *)(p+8)&1)){
-u8 *material=*(u8 **)(p+0xb0);
-if((*(u32 *)(material+0x10)&0xc0000000)!=0x80000000){
-*(u32 *)(material+0x10)&=~0xc0000000;
-*(u32 *)(*(u8 **)(p+0xb0)+0x10)|=0x80000000;
-data_02155f70[3]=*(u32 *)(*(u8 **)(p+0xb0)+0x10);
-func_021205ec(data_02155f70[2],data_02155f7c,1);
-}
-{u32 command=3;func_021205ec(0x10,&command,1);}
-mode=*(void **)(p+0x3c)?p[0x98]:0;
-if(mode==1){
-*(u32 *)(p+8)&=~0x40;
-(*(void (**)(u8 *))(p+0x3c))(p);
-mode=*(void **)(p+0x3c)?p[0x98]:0;
-skip=*(u32 *)(p+8)&0x40;
-}else skip=0;
-if(skip==0){
-s32 scale[3];
-s32 width,height;
-height=*(u16 *)(*(u8 **)(p+0xb0)+0x2e);
-width=*(u16 *)(*(u8 **)(p+0xb0)+0x2c);
-scale[0]=width<<15;scale[1]=-height<<15;scale[2]=0x10000;
-func_021205ec(0x1b,scale,3);
-{u32 packed=texcoord_0211fda4((s16)(width<<3),(s16)(height<<3));func_021205ec(0x22,&packed,1);}
-}
-if(mode==2){
-*(u32 *)(p+8)&=~0x40;
-(*(void (**)(u8 *))(p+0x3c))(p);
-mode=*(void **)(p+0x3c)?p[0x98]:0;
-skip=*(u32 *)(p+8)&0x40;
-}else skip=0;
-if(skip==0){
-u8 *data=material_0211fda4(*(u8 **)(p+0xd8),(*(u8 **)p)[1]);
-{
-u16 flags=*(u16 *)(data+0x1e);
-if(flags&0x2000){
-u8 *mtx=data+0x2c;
-if(!(flags&2))mtx+=8;
-if(!(flags&4))mtx+=4;
-if(!(flags&8))mtx+=8;
-func_021205ec(0x18,mtx,16);
-}}
-}
-if(mode==3){
-*(u32 *)(p+8)&=~0x40;
-(*(void (**)(u8 *))(p+0x3c))(p);
-
-skip=*(u32 *)(p+8)&0x40;
-}else skip=0;
-if(skip==0){
-{u32 command=2;func_021205ec(0x10,&command,1);}
-func_021206c8(0,matrix);
-{u32 command=3;func_021205ec(0x10,&command,1);}
-if(*(u32 *)(data_021701fc+0xfc)&1){
-func_021205ec(0x1a,data_02170248,9);
-func_021205ec(0x1a,data_021702b8,9);
-func_021205ec(0x1a,matrix,9);
-}else if(*(u32 *)(data_021701fc+0xfc)&2){
-func_021205ec(0x1a,data_02170248,9);
-func_021205ec(0x1a,matrix,9);
-}else func_021205ec(0x1a,matrix,9);
-}
-{u32 command=2;func_021205ec(0x10,&command,1);}
-}
-*(u8 **)p+=3;
+/* Build the environment-mapping texture matrix, honoring material callbacks. */
+void func_0211fda4(u8 *renderState){
+    s32 positionVectorMatrix[9];
+    s32 callbackTiming,skipDefault;
+    if(!(*(u32 *)(renderState+8)&0x200) && (*(u32 *)(renderState+8)&1)){
+        u8 *material=*(u8 **)(renderState+0xb0);
+        if((*(u32 *)(material+0x10)&0xc0000000)!=0x80000000){
+            *(u32 *)(material+0x10)&=~0xc0000000;
+            *(u32 *)(*(u8 **)(renderState+0xb0)+0x10)|=0x80000000;
+            data_02155f70[3]=*(u32 *)(*(u8 **)(renderState+0xb0)+0x10);
+            func_021205ec(data_02155f70[2],data_02155f7c,1);
+        }
+        {
+            u32 command=TEXMTX_MODE_TEXTURE;
+            func_021205ec(TEXMTX_CMD_MODE,&command,1);
+        }
+        callbackTiming=*(void **)(renderState+0x3c)?renderState[0x98]:0;
+        if(callbackTiming==1){
+            *(u32 *)(renderState+8)&=~0x40;
+            (*(void (**)(u8 *))(renderState+0x3c))(renderState);
+            callbackTiming=*(void **)(renderState+0x3c)?renderState[0x98]:0;
+            skipDefault=*(u32 *)(renderState+8)&0x40;
+        }
+        else skipDefault=0;
+        if(skipDefault==0){
+            s32 scale[3];
+            s32 width,height;
+            height=*(u16 *)(*(u8 **)(renderState+0xb0)+0x2e);
+            width=*(u16 *)(*(u8 **)(renderState+0xb0)+0x2c);
+            scale[0]=width<<15;
+            scale[1]=-height<<15;
+            scale[2]=0x10000;
+            func_021205ec(TEXMTX_CMD_SCALE,scale,3);
+            {
+                u32 textureCoordinates=texcoord_0211fda4((s16)(width<<3),(s16)(height<<3));
+                func_021205ec(TEXMTX_CMD_TEXCOORD,&textureCoordinates,1);
+            }
+        }
+        if(callbackTiming==2){
+            *(u32 *)(renderState+8)&=~0x40;
+            (*(void (**)(u8 *))(renderState+0x3c))(renderState);
+            callbackTiming=*(void **)(renderState+0x3c)?renderState[0x98]:0;
+            skipDefault=*(u32 *)(renderState+8)&0x40;
+        }
+        else skipDefault=0;
+        if(skipDefault==0){
+            u8 *materialData=material_0211fda4(*(u8 **)(renderState+0xd8),(*(u8 **)renderState)[1]);
+            {
+                u16 flags=*(u16 *)(materialData+0x1e);
+                if(flags&0x2000){
+                    u8 *effectMatrix=materialData+0x2c;
+                    if(!(flags&2))effectMatrix+=8;
+                    if(!(flags&4))effectMatrix+=4;
+                    if(!(flags&8))effectMatrix+=8;
+                    func_021205ec(TEXMTX_CMD_MULT_4X4,effectMatrix,16);
+                }
+            }
+        }
+        if(callbackTiming==3){
+            *(u32 *)(renderState+8)&=~0x40;
+            (*(void (**)(u8 *))(renderState+0x3c))(renderState);
+            skipDefault=*(u32 *)(renderState+8)&0x40;
+        }
+        else skipDefault=0;
+        if(skipDefault==0){
+            {
+                u32 command=TEXMTX_MODE_POSITION_VECTOR;
+                func_021205ec(TEXMTX_CMD_MODE,&command,1);
+            }
+            func_021206c8(0,positionVectorMatrix);
+            {
+                u32 command=TEXMTX_MODE_TEXTURE;
+                func_021205ec(TEXMTX_CMD_MODE,&command,1);
+            }
+            if(*(u32 *)(data_021701fc+0xfc)&1){
+                func_021205ec(TEXMTX_CMD_MULT_3X3,data_02170248,9);
+                func_021205ec(TEXMTX_CMD_MULT_3X3,data_021702b8,9);
+                func_021205ec(TEXMTX_CMD_MULT_3X3,positionVectorMatrix,9);
+            }
+            else if(*(u32 *)(data_021701fc+0xfc)&2){
+                func_021205ec(TEXMTX_CMD_MULT_3X3,data_02170248,9);
+                func_021205ec(TEXMTX_CMD_MULT_3X3,positionVectorMatrix,9);
+            }
+            else func_021205ec(TEXMTX_CMD_MULT_3X3,positionVectorMatrix,9);
+        }
+        {
+            u32 command=TEXMTX_MODE_POSITION_VECTOR;
+            func_021205ec(TEXMTX_CMD_MODE,&command,1);
+        }
+    }
+    *(u8 **)renderState+=3;
 }
 
 #pragma push
