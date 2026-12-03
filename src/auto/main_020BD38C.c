@@ -161,23 +161,24 @@ func_020bdf24((s32)data_02151144,*(u16*)(data_02160204+0x72));
 
 extern u8 *data_021600ac;
 extern u8 data_02151154[], data_0215116c[], data_0215117c[];
+/* Save runtime field state to configuration, including player position when requested. */
 void func_020bd8c8(void) {
-    u8 i, j;
+    u8 entryIndex, groupByte;
     if (data_02160200 == NULL) {
         return;
     }
-    for (i = 0; i < 90; i++) {
-        *(u32 *)(data_02160078 + i * 4 + 0x14f4) = *(u32 *)(data_02160200 + i * 4);
+    for (entryIndex = 0; entryIndex < FIELD_SAVE_WORD_COUNT; entryIndex++) {
+        *(u32 *)(data_02160078 + entryIndex * 4 + FIELD_SAVE_WORDS_OFFSET) = *(u32 *)(data_02160200 + entryIndex * 4);
     }
-    for (i = 0; i < 4; i++) {
-        data_02160078[i + 0x1674] = data_02160200[i + 0x16c];
+    for (entryIndex = 0; entryIndex < 4; entryIndex++) {
+        data_02160078[entryIndex + 0x1674] = data_02160200[entryIndex + 0x16c];
     }
-    for (i = 0; i < 3; i++) {
-        *(BDPair *)(data_02160078 + i * 4 + 0x1668) = *(BDPair *)(data_02160200 + i * 4 + 0x170);
-        *(u16 *)(data_02160078 + i * 2 + 0x167a) = *(u16 *)(data_02160200 + i * 2 + 0x17c);
-        *(u32 *)(data_02160078 + i * 4 + 0x165c) = *(u32 *)(data_02160200 + i * 4 + 0x184);
-        for (j = 0; j < 5; j++) {
-            *(s8 *)((u8 *)(i * 5) + (u32)data_02160078 + j + 0x1681) = *(s8 *)((u8 *)(i * 5) + (u32)data_02160200 + j + 0x190);
+    for (entryIndex = 0; entryIndex < FIELD_SAVE_GROUP_COUNT; entryIndex++) {
+        *(FieldSaveHalfwordPair *)(data_02160078 + entryIndex * 4 + 0x1668) = *(FieldSaveHalfwordPair *)(data_02160200 + entryIndex * 4 + 0x170);
+        *(u16 *)(data_02160078 + entryIndex * 2 + 0x167a) = *(u16 *)(data_02160200 + entryIndex * 2 + 0x17c);
+        *(u32 *)(data_02160078 + entryIndex * 4 + 0x165c) = *(u32 *)(data_02160200 + entryIndex * 4 + 0x184);
+        for (groupByte = 0; groupByte < FIELD_SAVE_GROUP_BYTES; groupByte++) {
+            *(s8 *)((u8 *)(entryIndex * 5) + (u32)data_02160078 + groupByte + 0x1681) = *(s8 *)((u8 *)(entryIndex * 5) + (u32)data_02160200 + groupByte + 0x190);
         }
     }
     data_02160078[0x32] = data_02160204[0x110];
@@ -185,20 +186,20 @@ void func_020bd8c8(void) {
     data_02160078[0x35] = data_02160204[0x114];
     data_02160078[0x36] = data_02160204[0x11c];
     *(u16 *)(data_02160078 + 0x22) = *(u16 *)(data_02160204 + 0x148);
-    if (*(u32 *)(data_02160200 + 0x160) & 0x80) {
-        *(u16 *)(data_02160078 + 0x1690) = *(u16 *)(data_02160204 + 0x72);
+    if (*(u32 *)(data_02160200 + FIELD_RUNTIME_FLAGS) & FIELD_RUNTIME_SAVE_POSITION) {
+        *(u16 *)(data_02160078 + FIELD_SAVE_AREA_TYPE) = *(u16 *)(data_02160204 + FIELD_RUNTIME_AREA_TYPE);
         if (data_021600ac != NULL && *(u8 **)(data_021600ac + 0x68) != NULL) {
-            u8 *p = *(u8 **)(data_021600ac + 0x68);
-            if (data_021600ac != NULL && p != NULL) {
-                *(u16 *)(data_02160078 + 0x1692) = *(s32 *)(p + 0x0) >> 12;
-                *(u16 *)(data_02160078 + 0x1694) = *(s32 *)(p + 0x8) >> 12;
-                *(u16 *)(data_02160078 + 0x1696) = *(u16 *)(p + 0x92);
+            u8 *player = *(u8 **)(data_021600ac + 0x68);
+            if (data_021600ac != NULL && player != NULL) {
+                *(u16 *)(data_02160078 + FIELD_SAVE_PLAYER_X) = *(s32 *)(player + 0x0) >> 12;
+                *(u16 *)(data_02160078 + FIELD_SAVE_PLAYER_Z) = *(s32 *)(player + 0x8) >> 12;
+                *(u16 *)(data_02160078 + FIELD_SAVE_PLAYER_DIRECTION) = *(u16 *)(player + 0x92);
             }
         }
     }
     func_020bdf24((s32)data_02151154);
     func_020bdf24((s32)data_0215116c, *(s16 *)(data_02160204 + 0xf6));
-    func_020bdf24((s32)data_0215117c, *(u16 *)(data_02160204 + 0x72));
+    func_020bdf24((s32)data_0215117c, *(u16 *)(data_02160204 + FIELD_RUNTIME_AREA_TYPE));
 }
 
 BOOL func_020bdb30(s32 arg0, s32 arg1) {
