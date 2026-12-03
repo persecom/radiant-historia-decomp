@@ -107,53 +107,54 @@ return result;
 
 extern void func_0203be60(void *, u32, u32);
 extern void func_021091b4(void);
-void *func_020a39ac(void *arg0,s32 arg1,char *arg2) {
-u32 size;
-u8 skip[256], header[256];
-u8 *result;
-u8 *file;
-u8 *a,*p;
-s32 i;
-u32 *entry;
-result=func_0203be10(arg1);
-a=result;
-file=func_02109c60(arg2,&size);
-func_0210fe1c(file,size,arg2,1);
+void *func_020a39ac(void *specifications,s32 textureCount,char *path) {
+/* Load texture/palette pairs from texture bundle, except entries 134–136 loaded by name. */
+u32 fileSize;
+u8 skipHeader[TEXTURE_BUNDLE_HEADER_BYTES], blockHeader[TEXTURE_BUNDLE_HEADER_BYTES];
+u8 *textures;
+u8 *fileData;
+u8 *texture,*block;
+s32 textureIndex;
+u32 *spec;
+textures=func_0203be10(textureCount);
+texture=textures;
+fileData=func_02109c60(path,&fileSize);
+func_0210fe1c(fileData,fileSize,path,1);
 func_02108ffc();
-p=file;
-for(i=0;i<arg1;i++) {
-if ((u32)(i-134)<=2) {
-entry=(u32 *)((u8 *)arg0+i*20);
-if(entry[1]==0) func_0203be60(a,entry[0],entry[0]);
-else func_0203be60(a,entry[0],entry[1]);
+block=fileData;
+for(textureIndex=0;textureIndex<textureCount;textureIndex++) {
+if ((u32)(textureIndex-TEXTURE_BUNDLE_EXTERNAL_FIRST)<=TEXTURE_BUNDLE_EXTERNAL_RANGE) {
+spec=(u32 *)((u8 *)specifications+textureIndex*TEXTURE_BUNDLE_SPEC_BYTES);
+if(spec[1]==0) func_0203be60(texture,spec[0],spec[0]);
+else func_0203be60(texture,spec[0],spec[1]);
 } else {
-if(i!=0) {
-func_020a37f0(skip,p,256);
-p=p+256+((*(s32 *)(skip+252)+63)/64)*64;
+if(textureIndex!=0) {
+func_020a37f0(skipHeader,block,TEXTURE_BUNDLE_HEADER_BYTES);
+block=block+TEXTURE_BUNDLE_HEADER_BYTES+((*(s32 *)(skipHeader+TEXTURE_BUNDLE_SIZE_OFFSET)+TEXTURE_BUNDLE_ALIGNMENT_MASK)/TEXTURE_BUNDLE_ALIGNMENT)*TEXTURE_BUNDLE_ALIGNMENT;
 }
-func_020a37f0(header,p,256);
-if(p+256==0) return 0;
-entry=(u32 *)((u8 *)arg0+i*20);
-func_0210e9e8(p+256,*(s32 *)(header+252),entry[0],a);
-func_020a37f0(skip,p,256);
-p=p+256+((*(s32 *)(skip+252)+63)/64)*64;
-func_020a37f0(header,p,256);
-if(entry[1]==0) {
-if(p+256==0) return 0;
-func_0210ea6c(p+256,*(s32 *)(header+252),entry[0],a+8);
+func_020a37f0(blockHeader,block,TEXTURE_BUNDLE_HEADER_BYTES);
+if(block+TEXTURE_BUNDLE_HEADER_BYTES==0) return 0;
+spec=(u32 *)((u8 *)specifications+textureIndex*TEXTURE_BUNDLE_SPEC_BYTES);
+func_0210e9e8(block+TEXTURE_BUNDLE_HEADER_BYTES,*(s32 *)(blockHeader+TEXTURE_BUNDLE_SIZE_OFFSET),spec[0],texture);
+func_020a37f0(skipHeader,block,TEXTURE_BUNDLE_HEADER_BYTES);
+block=block+TEXTURE_BUNDLE_HEADER_BYTES+((*(s32 *)(skipHeader+TEXTURE_BUNDLE_SIZE_OFFSET)+TEXTURE_BUNDLE_ALIGNMENT_MASK)/TEXTURE_BUNDLE_ALIGNMENT)*TEXTURE_BUNDLE_ALIGNMENT;
+func_020a37f0(blockHeader,block,TEXTURE_BUNDLE_HEADER_BYTES);
+if(spec[1]==0) {
+if(block+TEXTURE_BUNDLE_HEADER_BYTES==0) return 0;
+func_0210ea6c(block+TEXTURE_BUNDLE_HEADER_BYTES,*(s32 *)(blockHeader+TEXTURE_BUNDLE_SIZE_OFFSET),spec[0],texture+TEXTURE_BUNDLE_PALETTE_RECORD);
 } else {
-if(p+256==0) return 0;
-func_0210ea6c(p+256,*(s32 *)(header+252),entry[1],a+8);
+if(block+TEXTURE_BUNDLE_HEADER_BYTES==0) return 0;
+func_0210ea6c(block+TEXTURE_BUNDLE_HEADER_BYTES,*(s32 *)(blockHeader+TEXTURE_BUNDLE_SIZE_OFFSET),spec[1],texture+TEXTURE_BUNDLE_PALETTE_RECORD);
 }
 }
-*(u32 *)(a+16)=entry[2];
-*(u32 *)(a+20)=entry[3];
-*(u32 *)(a+24)=entry[4];
-a+=28;
+*(u32 *)(texture+TEXTURE_BUNDLE_WIDTH_OFFSET)=spec[2];
+*(u32 *)(texture+TEXTURE_BUNDLE_HEIGHT_OFFSET)=spec[3];
+*(u32 *)(texture+TEXTURE_BUNDLE_FORMAT_OFFSET)=spec[4];
+texture+=TEXTURE_BUNDLE_RECORD_BYTES;
 }
 func_021091b4();
-if(file) func_0210c5dc(file);
-return result;
+if(fileData) func_0210c5dc(fileData);
+return textures;
 }
 
 void func_020a3b84(void) {
@@ -167,7 +168,8 @@ void func_020a3b84(void) {
 void func_020a3bb8(void) {
 }
 
-#pragma optimization_level 3
+#pragma push
+#pragma optimization_level 2
 void func_020a3bbc(s32 arg0)
 {
   UnkStruct_020a3bbc *base = *((UnkStruct_020a3bbc **) (((u8 *) (*data_0216012c)) + 0x30));
@@ -177,3 +179,4 @@ void func_020a3bbc(s32 arg0)
   base[arg0].unk18 = base[arg0].unk18;
   *((volatile u32 *) 0x04000480) = 0x7fff;
 }
+#pragma pop
