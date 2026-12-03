@@ -15,6 +15,34 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Scroll-list button bindings are stored as two packed halfword triples. */
+typedef struct UiScrollButtonBinding {
+    u16 id;
+    s16 dir;
+    u16 mask;
+} UiScrollButtonBinding;
+typedef struct UiScrollButtonTable { u16 v[6]; } UiScrollButtonTable;
+enum UiScrollListLayout {
+    UI_SCROLL_CHILDREN = 0x30,
+    UI_SCROLL_SELECTION = 0x3a,
+    UI_SCROLL_PREVIOUS_SELECTION = 0x3c,
+    UI_SCROLL_FIRST_VISIBLE = 0x3e,
+    UI_SCROLL_VISIBLE_COUNT = 0x40,
+    UI_SCROLL_ITEM_COUNT = 0x42,
+    UI_SCROLL_SELECTION_CHANGED = 0x44,
+    UI_SCROLL_MOVED = 0x45,
+    UI_SCROLL_ACTION = 0x56,
+    UI_SCROLL_DRAG_START_X = 0x58,
+    UI_SCROLL_DRAG_START_Y = 0x5a,
+    UI_SCROLL_TOUCH_START_X = 0x5c,
+    UI_SCROLL_TOUCH_START_Y = 0x5e
+};
+enum UiScrollAction {
+    UI_SCROLL_NONE = 0,
+    UI_SCROLL_NEXT = 1,
+    UI_SCROLL_PREVIOUS = 2
+};
+
 /* Archive command dispatch uses the FSFile request and archive procedure table. */
 /* Item CSV records have a common prefix and category-specific payloads. */
 /* Battle sprite resource selection and two-entry animation flag groups. */
