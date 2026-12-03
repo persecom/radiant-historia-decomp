@@ -1,5 +1,6 @@
 /* 7 functions from 0x02096740 to 0x02097358 (main), found by ds-decomp. */
 #include "common.h"
+#include "battle_ui_palette.h"
 extern u32 data_02155c3c;
 extern u8 *data_02160a74,*data_02160244;
 extern void func_02097358(void);
@@ -52,67 +53,68 @@ void func_02096740(u8 *p, int mode) {
  }
 }
 
-void func_02096880(u8 *arg0, u32 arg1, u8 *arg2) {
-    u8 *r8;
-    u16 r9;
-    u16 r10 = 0;
+/* Update combatant display palettes for normal, party-dimmed, or selected-combatant mode, skipping the first entry. */
+void func_02096880(u8 *entry, u32 paletteMode, u8 *selectedCombatant) {
+    u8 *combatant;
+    u16 displayId;
+    u16 entryIndex = 0;
 
-    if (arg0 == NULL) {
-        arg0 = *(u8 **)(data_02160090 + 8);
+    if (entry == NULL) {
+        entry = *(u8 **)(data_02160090 + 8);
     }
 
-    while (arg0 != NULL) {
-        u8 *r1 = *(u8 **)(arg0 + 0x14);
-        if (r1 != NULL && r10 != 0) {
-            if (arg1 == 0 || arg1 == 1) {
-                r8 = *(u8 **)arg0;
-                if (**(u8 **)(r8 + 0x118) == 0) {
-                    r9 = **(u16 **)(r1 + 8);
-                    if (arg1 == 0) {
-                        func_0209368c(r9, 5, 0xd);
-                        func_0209368c(r9, 5, 2);
-                        func_0209368c(r9, 5, 0x7c);
-                        func_0209368c(r9, 5, 0x7d);
-                        func_0209368c(r9, *(u8 *)(r8 + 0x114) + 6, 6);
-                    } else if (arg1 == 1) {
-                        func_0209368c(r9, 0, 0xd);
-                        func_0209368c(r9, 0, 2);
-                        func_0209368c(r9, 0, 0x7c);
-                        func_0209368c(r9, 0, 0x7d);
-                        func_0209368c(r9, *(u8 *)(r8 + 0x114) + 0xd, 6);
+    while (entry != NULL) {
+        u8 *display = *(u8 **)(entry + BATTLE_PALETTE_ENTRY_DISPLAY);
+        if (display != NULL && entryIndex != 0) {
+            if (paletteMode == BATTLE_PALETTE_PARTY_DIM || paletteMode == BATTLE_PALETTE_NORMAL) {
+                combatant = *(u8 **)entry;
+                if (**(u8 **)(combatant + BATTLE_PALETTE_COMBATANT_DATA) == 0) {
+                    displayId = **(u16 **)(display + 8);
+                    if (paletteMode == BATTLE_PALETTE_PARTY_DIM) {
+                        func_0209368c(displayId, 5, 0xd);
+                        func_0209368c(displayId, 5, 2);
+                        func_0209368c(displayId, 5, 0x7c);
+                        func_0209368c(displayId, 5, 0x7d);
+                        func_0209368c(displayId, *(u8 *)(combatant + BATTLE_PALETTE_COMBATANT_SLOT) + 6, 6);
+                    } else if (paletteMode == BATTLE_PALETTE_NORMAL) {
+                        func_0209368c(displayId, 0, 0xd);
+                        func_0209368c(displayId, 0, 2);
+                        func_0209368c(displayId, 0, 0x7c);
+                        func_0209368c(displayId, 0, 0x7d);
+                        func_0209368c(displayId, *(u8 *)(combatant + BATTLE_PALETTE_COMBATANT_SLOT) + 0xd, 6);
                     }
-                } else if (**(u8 **)(r8 + 0x118) == 1) {
-                    u16 id = **(u16 **)(r1 + 8);
-                    if (arg1 == 1) {
-                        func_0209368c(id, 0, 4);
-                        func_0209368c(id, 0, 5);
-                        func_0209368c(id, 0, 0x7c);
-                        func_0209368c(id, 0, 0x7d);
+                } else if (**(u8 **)(combatant + BATTLE_PALETTE_COMBATANT_DATA) == 1) {
+                    u16 enemyDisplayId = **(u16 **)(display + 8);
+                    if (paletteMode == BATTLE_PALETTE_NORMAL) {
+                        func_0209368c(enemyDisplayId, 0, 4);
+                        func_0209368c(enemyDisplayId, 0, 5);
+                        func_0209368c(enemyDisplayId, 0, 0x7c);
+                        func_0209368c(enemyDisplayId, 0, 0x7d);
                     }
                 }
-            } else if (arg1 == 2) {
-                u8 type;
-                r8 = *(u8 **)arg0;
-                type = **(u8 **)(r8 + 0x118);
-                if (type == 1 || r8 == arg2) {
-                    r9 = **(u16 **)(r1 + 8);
-                    if (type == 0) {
-                        func_0209368c(r9, 5, 0xd);
-                        func_0209368c(r9, 5, 2);
-                        func_0209368c(r9, 5, 0x7c);
-                        func_0209368c(r9, 5, 0x7d);
-                        func_0209368c(r9, *(u8 *)(r8 + 0x114) + 6, 6);
-                    } else if (type == 1) {
-                        func_0209368c(r9, 5, 4);
-                        func_0209368c(r9, 5, 5);
-                        func_0209368c(r9, 5, 0x7c);
-                        func_0209368c(r9, 5, 0x7d);
+            } else if (paletteMode == BATTLE_PALETTE_SELECTED_DIM) {
+                u8 combatantType;
+                combatant = *(u8 **)entry;
+                combatantType = **(u8 **)(combatant + BATTLE_PALETTE_COMBATANT_DATA);
+                if (combatantType == 1 || combatant == selectedCombatant) {
+                    displayId = **(u16 **)(display + 8);
+                    if (combatantType == 0) {
+                        func_0209368c(displayId, 5, 0xd);
+                        func_0209368c(displayId, 5, 2);
+                        func_0209368c(displayId, 5, 0x7c);
+                        func_0209368c(displayId, 5, 0x7d);
+                        func_0209368c(displayId, *(u8 *)(combatant + BATTLE_PALETTE_COMBATANT_SLOT) + 6, 6);
+                    } else if (combatantType == 1) {
+                        func_0209368c(displayId, 5, 4);
+                        func_0209368c(displayId, 5, 5);
+                        func_0209368c(displayId, 5, 0x7c);
+                        func_0209368c(displayId, 5, 0x7d);
                     }
                 }
             }
         }
-        r10++;
-        arg0 = *(u8 **)(arg0 + 0x1c);
+        entryIndex++;
+        entry = *(u8 **)(entry + BATTLE_PALETTE_ENTRY_NEXT);
     }
 }
 
