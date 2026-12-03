@@ -15,6 +15,15 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Battle number glyphs use five texture bands, selected in six-value steps. */
+enum BattleNumberGlyphConstants {
+    BATTLE_NUMBER_GLYPH_WIDTH = 15, BATTLE_NUMBER_GLYPH_HEIGHT = 16,
+    BATTLE_NUMBER_GROWTH_STEP = 3, BATTLE_NUMBER_DEPTH_BASE = 703,
+    BATTLE_NUMBER_TEXTURE_0 = 112, BATTLE_NUMBER_TEXTURE_1 = 113,
+    BATTLE_NUMBER_TEXTURE_2 = 114, BATTLE_NUMBER_TEXTURE_3 = 115,
+    BATTLE_NUMBER_TEXTURE_4 = 116
+};
+
 /* Menu dotted paths contain linked points with signed screen coordinates. */
 enum UiDottedPathLayout {
     UI_PATH_FIRST_POINT = 4, UI_PATH_END_POINT = 8,
