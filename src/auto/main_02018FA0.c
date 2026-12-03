@@ -27,7 +27,7 @@ extern u8 data_02145f98[];
 extern u8 data_02145f9c[];
 void func_02018b84(void *, void *, s32);
 void func_02018a04(void *, void *, void *);
-extern f32 data_02145c28;
+extern f32 gFloatInf;
 extern u8 data_02145fa0[];
 extern double data_02145e8c[];
 extern double func_0201de78(double, double);
@@ -300,7 +300,7 @@ double decimal_to_double(const Decimal19160 *dec) {
     case '0':
         return func_0201de78(0.0, dec->sign == 0 ? 1.0 : -1.0);
     case 'I':
-        return func_0201de78((double)data_02145c28, dec->sign == 0 ? 1.0 : -1.0);
+        return func_0201de78((double)gFloatInf, dec->sign == 0 ? 1.0 : -1.0);
     case 'N': {
         u64 *pnan = (u64 *)&nan_val;
         *pnan = 0x7ff0000000000000ULL;
@@ -325,7 +325,7 @@ double decimal_to_double(const Decimal19160 *dec) {
 
     func_02018b84(&max_dec, data_02145fa0, 0x134);
     if (func_02019080((const u8 *)&max_dec, (const u8 *)&d)) {
-        return func_0201de78((double)data_02145c28, dec->sign == 0 ? 1.0 : -1.0);
+        return func_0201de78((double)gFloatInf, dec->sign == 0 ? 1.0 : -1.0);
     }
 
     p = d.digits;

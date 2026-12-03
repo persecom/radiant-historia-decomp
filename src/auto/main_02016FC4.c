@@ -37,7 +37,7 @@ f64 func_02016fc4(s32 arg0, void *arg1, void *arg2, s32 *arg3, s32 *arg4) {
     extern const u8 data_0213ec3c[5];
     extern const u16 data_0213eb14[];
     extern const u8 data_0213ea94[];
-    extern const f32 data_02145c28;
+    extern const f32 gFloatInf;
     extern const f64 data_02145c30;
     extern f64 func_02020604(f32, f32);
     extern f64 func_0201f800(f32);
@@ -124,9 +124,9 @@ f64 func_02016fc4(s32 arg0, void *arg1, void *arg2, s32 *arg3, s32 *arg4) {
             }
             if (state == 3 || state == 8) {
                 if (negative) {
-                    value = func_02020604(0.0f, data_02145c28);
+                    value = func_02020604(0.0f, gFloatInf);
                 } else {
-                    value = func_0201f800(data_02145c28);
+                    value = func_0201f800(gFloatInf);
                 }
                 *arg3 = spaces + state + sign_count;
                 return value;

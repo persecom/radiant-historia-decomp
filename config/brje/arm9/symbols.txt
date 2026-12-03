@@ -5556,7 +5556,7 @@ data_02145c10 kind:data(any) addr:0x02145c10
 data_02145c18 kind:data(any) addr:0x02145c18
 data_02145c1c kind:data(any) addr:0x02145c1c
 data_02145c24 kind:data(any) addr:0x02145c24
-data_02145c28 kind:data(any) addr:0x02145c28
+gFloatInf kind:data(any) addr:0x02145c28
 data_02145c2c kind:data(any) addr:0x02145c2c
 data_02145c30 kind:data(any) addr:0x02145c30
 data_02145c38 kind:data(any) addr:0x02145c38
