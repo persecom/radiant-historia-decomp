@@ -16,171 +16,172 @@ void func_02121314(void *);
 void func_02121c60(s32 *, s32, u32 *, u8 *);
 void func_02121a8c(s32 *, s32, u32 *, u8 *);
 void func_02121284(void *);
-void func_02121494(u8 *arg0, u32 arg1, u32 arg2, u8 *arg3) {
-    struct Header {
-        u8 pad[0x14];
-        u16 ofs[1];
+/* Sample a joint's translation, rotation and scale tracks at a fixed-point frame. */
+void func_02121494(u8 *animation, u32 nodeIndex, u32 frameFx12, u8 *result) {
+    struct JointAnimationHeader {
+        u8 unk_00[0x14];
+        u16 nodeOffsets[1];
     };
-    struct Mtx33 {
+    struct RotationMatrix33 {
         s32 _00, _01, _02;
         s32 _10, _11, _12;
         s32 _20, _21, _22;
     };
     struct {
         s32 s[3];
-        s32 invs[3];
+        s32 inverse[3];
     } scale;
-    s32 tmp0[2];
-    s32 tmp1[2];
-    s32 tmp2[2];
-    u16 off = ((struct Header *)arg0)->ofs[arg1];
-    u8 *base = arg0 + off;
-    u32 flags = *(u32 *)base;
+    s32 scaleX[2];
+    s32 scaleY[2];
+    s32 scaleZ[2];
+    u16 nodeOffset = ((struct JointAnimationHeader *)animation)->nodeOffsets[nodeIndex];
+    u8 *nodeTrack = animation + nodeOffset;
+    u32 flags = *(u32 *)nodeTrack;
 
     if (flags & 1) {
-        *(u32 *)arg3 = 7;
+        *(u32 *)result = JOINT_SCALE_ONE | JOINT_ROTATION_IDENTITY | JOINT_TRANSLATION_ZERO;
     } else {
-        u8 *p = base + 4;
-        s32 interp;
-        if ((arg2 & 0xfff) && (*(u32 *)(arg0 + 8) & 1)) {
-            interp = 1;
+        u8 *trackData = nodeTrack + 4;
+        s32 interpolate;
+        if ((frameFx12 & 0xfff) && (*(u32 *)(animation + 8) & 1)) {
+            interpolate = 1;
         } else {
-            interp = 0;
+            interpolate = 0;
         }
-        *(u32 *)arg3 = 0;
+        *(u32 *)result = 0;
 
         if (!(flags & 6)) {
             if (!(flags & 8)) {
-                if (interp) {
-                    func_02121938((s32 *)(arg3 + 0x4c), arg2, (u32 *)p, arg0);
+                if (interpolate) {
+                    func_02121938((s32 *)(result + 0x4c), frameFx12, (u32 *)trackData, animation);
                 } else {
-                    func_021217e8((s32 *)(arg3 + 0x4c), arg2, (u32 *)p, arg0);
+                    func_021217e8((s32 *)(result + 0x4c), frameFx12, (u32 *)trackData, animation);
                 }
-                p += 8;
+                trackData += 8;
             } else {
-                *(u32 *)(arg3 + 0x4c) = *(u32 *)p;
-                p += 4;
+                *(u32 *)(result + 0x4c) = *(u32 *)trackData;
+                trackData += 4;
             }
             if (!(flags & 0x10)) {
-                if (interp) {
-                    func_02121938((s32 *)(arg3 + 0x50), arg2, (u32 *)p, arg0);
+                if (interpolate) {
+                    func_02121938((s32 *)(result + 0x50), frameFx12, (u32 *)trackData, animation);
                 } else {
-                    func_021217e8((s32 *)(arg3 + 0x50), arg2, (u32 *)p, arg0);
+                    func_021217e8((s32 *)(result + 0x50), frameFx12, (u32 *)trackData, animation);
                 }
-                p += 8;
+                trackData += 8;
             } else {
-                *(u32 *)(arg3 + 0x50) = *(u32 *)p;
-                p += 4;
+                *(u32 *)(result + 0x50) = *(u32 *)trackData;
+                trackData += 4;
             }
             if (!(flags & 0x20)) {
-                if (interp) {
-                    func_02121938((s32 *)(arg3 + 0x54), arg2, (u32 *)p, arg0);
+                if (interpolate) {
+                    func_02121938((s32 *)(result + 0x54), frameFx12, (u32 *)trackData, animation);
                 } else {
-                    func_021217e8((s32 *)(arg3 + 0x54), arg2, (u32 *)p, arg0);
+                    func_021217e8((s32 *)(result + 0x54), frameFx12, (u32 *)trackData, animation);
                 }
-                p += 8;
+                trackData += 8;
             } else {
-                *(u32 *)(arg3 + 0x54) = *(u32 *)p;
-                p += 4;
+                *(u32 *)(result + 0x54) = *(u32 *)trackData;
+                trackData += 4;
             }
         } else if (flags & 2) {
-            *(u32 *)arg3 |= 4;
+            *(u32 *)result |= JOINT_TRANSLATION_ZERO;
         } else {
-            func_021211f0(arg3);
+            func_021211f0(result);
         }
 
         if (!(flags & 0xc0)) {
             if (!(flags & 0x100)) {
-                if (interp) {
-                    func_021221e4(arg3 + 0x28, arg2, p, arg0);
+                if (interpolate) {
+                    func_021221e4(result + 0x28, frameFx12, trackData, animation);
                 } else {
-                    func_02121de0(arg3 + 0x28, arg2, p, arg0);
+                    func_02121de0(result + 0x28, frameFx12, trackData, animation);
                 }
-                p += 8;
+                trackData += 8;
             } else {
-                if (func_0212251c(arg3 + 0x28, arg0 + *(u32 *)(arg0 + 0xc), arg0 + *(u32 *)(arg0 + 0x10), *(u32 *)p)) {
-                    struct Mtx33 *m = (struct Mtx33 *)(arg3 + 0x28);
-                    s32 _12 = m->_12;
-                    s32 _00 = m->_00;
-                    s32 _10 = m->_10;
-                    s32 _02 = m->_02;
-                    s32 _01 = m->_01;
-                    s32 _11 = m->_11;
-                    m->_20 = (_01 * _12 - _02 * _11) >> 12;
-                    m->_21 = (_02 * _10 - _00 * _12) >> 12;
-                    m->_22 = (_00 * _11 - _01 * _10) >> 12;
+                if (func_0212251c(result + 0x28, animation + *(u32 *)(animation + 0xc), animation + *(u32 *)(animation + 0x10), *(u32 *)trackData)) {
+                    struct RotationMatrix33 *rotation = (struct RotationMatrix33 *)(result + 0x28);
+                    s32 _12 = rotation->_12;
+                    s32 _00 = rotation->_00;
+                    s32 _10 = rotation->_10;
+                    s32 _02 = rotation->_02;
+                    s32 _01 = rotation->_01;
+                    s32 _11 = rotation->_11;
+                    rotation->_20 = (_01 * _12 - _02 * _11) >> 12;
+                    rotation->_21 = (_02 * _10 - _00 * _12) >> 12;
+                    rotation->_22 = (_00 * _11 - _01 * _10) >> 12;
                 }
-                p += 4;
+                trackData += 4;
             }
         } else if (flags & 0x40) {
-            *(u32 *)arg3 |= 2;
+            *(u32 *)result |= JOINT_ROTATION_IDENTITY;
         } else {
-            func_02121314(arg3);
+            func_02121314(result);
         }
 
         if (!(flags & 0x600)) {
             {
-                s32 invs0, s0;
+                s32 inverseX, valueX;
                 if (!(flags & 0x800)) {
-                    if (interp) {
-                        func_02121c60(tmp0, arg2, (u32 *)p, arg0);
+                    if (interpolate) {
+                        func_02121c60(scaleX, frameFx12, (u32 *)trackData, animation);
                     } else {
-                        func_02121a8c(tmp0, arg2, (u32 *)p, arg0);
+                        func_02121a8c(scaleX, frameFx12, (u32 *)trackData, animation);
                     }
-                    s0 = tmp0[0];
-                    invs0 = tmp0[1];
+                    valueX = scaleX[0];
+                    inverseX = scaleX[1];
                 } else {
-                    s0 = *(s32 *)(p + 0);
-                    invs0 = *(s32 *)(p + 4);
+                    valueX = *(s32 *)(trackData + 0);
+                    inverseX = *(s32 *)(trackData + 4);
                 }
-                scale.s[0] = s0;
-                scale.invs[0] = invs0;
+                scale.s[0] = valueX;
+                scale.inverse[0] = inverseX;
             }
             {
-                s32 invs1, s1;
+                s32 inverseY, valueY;
                 if (!(flags & 0x1000)) {
-                    if (interp) {
-                        func_02121c60(tmp1, arg2, (u32 *)(p + 8), arg0);
+                    if (interpolate) {
+                        func_02121c60(scaleY, frameFx12, (u32 *)(trackData + 8), animation);
                     } else {
-                        func_02121a8c(tmp1, arg2, (u32 *)(p + 8), arg0);
+                        func_02121a8c(scaleY, frameFx12, (u32 *)(trackData + 8), animation);
                     }
-                    s1 = tmp1[0];
-                    invs1 = tmp1[1];
+                    valueY = scaleY[0];
+                    inverseY = scaleY[1];
                 } else {
-                    s1 = *(s32 *)(p + 8);
-                    invs1 = *(s32 *)(p + 12);
+                    valueY = *(s32 *)(trackData + 8);
+                    inverseY = *(s32 *)(trackData + 12);
                 }
-                scale.s[1] = s1;
-                scale.invs[1] = invs1;
+                scale.s[1] = valueY;
+                scale.inverse[1] = inverseY;
             }
             {
-                s32 invs2, s2;
+                s32 inverseZ, valueZ;
                 if (!(flags & 0x2000)) {
-                    if (interp) {
-                        func_02121c60(tmp2, arg2, (u32 *)(p + 16), arg0);
+                    if (interpolate) {
+                        func_02121c60(scaleZ, frameFx12, (u32 *)(trackData + 16), animation);
                     } else {
-                        func_02121a8c(tmp2, arg2, (u32 *)(p + 16), arg0);
+                        func_02121a8c(scaleZ, frameFx12, (u32 *)(trackData + 16), animation);
                     }
-                    s2 = tmp2[0];
-                    invs2 = tmp2[1];
+                    valueZ = scaleZ[0];
+                    inverseZ = scaleZ[1];
                 store_z:
-                    scale.s[2] = s2;
-                    scale.invs[2] = invs2;
+                    scale.s[2] = valueZ;
+                    scale.inverse[2] = inverseZ;
                 } else {
-                    s2 = *(s32 *)(p + 16);
-                    invs2 = *(s32 *)(p + 20);
+                    valueZ = *(s32 *)(trackData + 16);
+                    inverseZ = *(s32 *)(trackData + 20);
                     goto store_z;
                 }
             }
         } else if (flags & 0x200) {
-            *(u32 *)arg3 |= 1;
+            *(u32 *)result |= JOINT_SCALE_ONE;
         } else {
-            func_02121284(arg3);
+            func_02121284(result);
             return;
         }
     }
 
-    ((void (*)(void *, void *, u32, s32))(*(void **)(data_02170460 + 0xe8)))(arg3, &scale, *(u32 *)data_02170460, (*(u32 *)arg3 & 1) ? 4 : 0);
+    ((void (*)(void *, void *, u32, s32))(*(void **)(data_02170460 + 0xe8)))(result, &scale, *(u32 *)data_02170460, (*(u32 *)result & 1) ? 4 : 0);
 }
 
 void func_021217e8(s32 *out, s32 pos, u32 *desc, u8 *data) {
