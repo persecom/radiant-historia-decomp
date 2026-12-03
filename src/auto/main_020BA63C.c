@@ -28,7 +28,7 @@ extern void func_020c52c0(void);
 extern u8 data_021601f0;
 extern u32 data_02162868;
 extern u32 data_0216bf84;
-extern void func_020bb558(u8 *);
+extern void draw_textbox_frame(u8 *);
 extern void func_020c83f4(u8 *, s32, s32, s32);
 extern void func_020c8640(u8 *, u32);
 extern void func_020c4e00(void *, u32);

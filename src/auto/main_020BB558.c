@@ -16,7 +16,7 @@ extern const Unk_020bbb1c_18 data_02143d34;
 
 extern void func_020a3bbc(s32);
 extern void func_021098ac(void *);
-void func_020bb558(u8 *arg0) {
+void draw_textbox_frame(u8 *arg0) {
     Unk_020bbb1c_10 other = data_02143c7c;
     u16 flags = *(u16 *)(arg0 + 0x10c);
     u16 i;
