@@ -37,6 +37,17 @@ enum FieldPendingDestructionLayout {
     FIELD_EXPLOSION_RADIUS = 0x40000,
     FIELD_EXPLOSION_CHAIN_DELAY = 4
 };
+/* Two text rows displayed beneath the current item/menu selection. */
+enum SelectionDetailLayout {
+    SELECTION_DETAIL_ROW1_OBJECT = 0x57c,
+    SELECTION_DETAIL_ROW1_TEXT = 0x580,
+    SELECTION_DETAIL_ROW1_REQUEST = 0x5b4,
+    SELECTION_DETAIL_ROW2_OBJECT = 0x5cc,
+    SELECTION_DETAIL_ROW2_TEXT = 0x5d0,
+    SELECTION_DETAIL_ROW2_REQUEST = 0x604,
+    SELECTION_DETAIL_TEXT_X = 0xf000,
+    SELECTION_DETAIL_TEXT_DEPTH = 0x6b000
+};
 enum BattleSceneViewMode {
     BATTLE_VIEW_DEFAULT = 0,
     BATTLE_VIEW_MODE_1 = 1,
