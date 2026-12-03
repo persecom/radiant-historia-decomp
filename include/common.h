@@ -247,6 +247,17 @@ typedef struct UiTexturedQuadWords { u16 data[10]; } UiTexturedQuadWords;
 typedef struct UiSignedTexturedQuadWords { s16 data[10]; } UiSignedTexturedQuadWords;
 /* Two nine-halfword quad bodies omit the flags word. */
 typedef struct UiPairedQuadTemplates { s16 data[18]; } UiPairedQuadTemplates;
+/* Halfword animation fields in the shared menu work buffer. */
+enum MenuPanelAnimationLayout {
+    MENU_PANEL_SCALE_PERCENT = 0x118, MENU_PANEL_SLIDE = 0x11a,
+    MENU_PANEL_FRAME = 0x11c, MENU_PANEL_BRIGHTNESS = 0x11e,
+    MENU_PANEL_RIGHT_X = 0x120, MENU_PANEL_LEFT_X = 0x122,
+    MENU_PANEL_EXTRA_X = 0x124
+};
+enum MenuPanelAnimationMode {
+    MENU_PANEL_OPEN = 0, MENU_PANEL_CLOSE = 1, MENU_PANEL_SHOW = 2,
+    MENU_PANEL_ANIMATION_FRAMES = 8
+};
 enum MenuSelectedEntryLayout {
     MENU_SELECTED_ENTRY = 0x1e8, MENU_ENTRY_STRIDE = 40,
     MENU_ENTRY_KIND = 0x23a, MENU_ENTRY_FLAGS = 0x24e,
