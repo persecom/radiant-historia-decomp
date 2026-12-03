@@ -281,6 +281,13 @@ enum BattleTrickLayout {
     BATTLE_TRICK_EFFECT_LIST = 44
 };
 
+/* Layer-II audio uses three scale-factor groups per subband. */
+enum AudioScaleFactorLayout {
+    AUDIO_SUBBAND_COUNT = 32,
+    AUDIO_SCALE_FACTOR_GROUPS = 3,
+    AUDIO_SCALE_FACTOR_SILENCE = 63
+};
+
 /* UserTrick.csv groups battle tricks into eight fixed-size character records. */
 enum UserTrickTableLayout {
     USER_TRICK_GROUP_COUNT = 8,
