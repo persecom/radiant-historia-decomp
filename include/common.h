@@ -703,6 +703,15 @@ extern void func_0200e314();
 #define BATTLE_GRID_UNIT_SETTLED 0x1 /* already at destination cell */
 #define BATTLE_GRID_UNIT_QUEUED  0x2 /* present in the priority queue */
 
+/* Packed movement request and reservation-map byte offsets. */
+enum BattleGridMoveLayout {
+    BATTLE_GRID_SOURCE_CELL = 0,
+    BATTLE_GRID_UNIT_SHAPE = 1,
+    BATTLE_GRID_DESTINATION_CELL = 2,
+    BATTLE_GRID_PLACEMENT_STATUS = 3,
+    BATTLE_GRID_RESERVATIONS = 0x38
+};
+
 /* Axes accepted by the grid shift and nudge routines. */
 enum BattleGridMoveAxis {
     BATTLE_GRID_MOVE_ROWS = 0,
