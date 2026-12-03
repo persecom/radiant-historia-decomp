@@ -5709,7 +5709,7 @@ data_02146460 kind:data(any) addr:0x02146460
 gStrEvent kind:data(any) addr:0x02146488
 gStrInfolist kind:data(any) addr:0x02146490
 gStrNotmsg kind:data(any) addr:0x0214649c
-data_021464a4 kind:data(any) addr:0x021464a4
+gStrEvname kind:data(any) addr:0x021464a4
 data_021464ac kind:data(any) addr:0x021464ac
 data_021464b4 kind:data(any) addr:0x021464b4
 data_021464bc kind:data(any) addr:0x021464bc
