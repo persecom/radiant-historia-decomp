@@ -16,6 +16,28 @@ typedef double f64;
 typedef int BOOL;
 
 /* Buffered file reader uses 2 KiB sectors and a vtable-backed destination queue. */
+/* Event script tasks retain raw offsets where related object types remain unknown. */
+enum EventScriptTaskLayout {
+    EVENT_TASK_SCRIPT = 0x14,
+    EVENT_TASK_DELAY = 0x18,
+    EVENT_TASK_WAIT_FLAGS = 0x1c,
+    EVENT_TASK_ACTOR = 0x20,
+    EVENT_TASK_MOVE_POSITION = 0x30,
+    EVENT_TASK_MOVE_TARGET_X = 0x34,
+    EVENT_TASK_MOVE_TARGET_Y = 0x38,
+    EVENT_TASK_MOVE_TARGET_Z = 0x3c,
+    EVENT_TASK_MOVE_STEP_X = 0x40,
+    EVENT_TASK_MOVE_STEP_Y = 0x44,
+    EVENT_TASK_MOVE_STEP_Z = 0x48,
+    EVENT_TASK_ANIM_STATE = 0x57
+};
+enum EventScriptWaitFlags {
+    EVENT_WAIT_CAMERA = 1,
+    EVENT_WAIT_MOVE = 2,
+    EVENT_TASK_PAUSED = 4,
+    EVENT_WAIT_ANIMATION = 8
+};
+
 enum BufferedReadLayout {
     BUFFERED_READ_DESTINATION = 4, BUFFERED_READ_FILE = 8,
     BUFFERED_READ_START_SECTOR = 0x0c, BUFFERED_READ_TOTAL_SECTORS = 0x18,
