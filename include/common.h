@@ -15,6 +15,15 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Stream resynchronization uses two borrowed data/length buffer descriptors. */
+enum StreamResyncLayout {
+    STREAM_RESYNC_DECODER = 4,
+    STREAM_RESYNC_SOURCE = 0x14,
+    STREAM_RESYNC_PLAYBACK_VALUE = 0x48,
+    STREAM_RESYNC_ENABLED = 0x98,
+    STREAM_RESYNC_CONSUMED = 0xa4
+};
+
 /* Sliding notification banner embedded in the UI manager at 0x53ba. */
 typedef struct UiNotificationState {
     u8 pad[0x53ba];
