@@ -48,6 +48,14 @@ enum SelectionDetailLayout {
     SELECTION_DETAIL_TEXT_X = 0xf000,
     SELECTION_DETAIL_TEXT_DEPTH = 0x6b000
 };
+/* Battle target cursor flags and coordinate sides. */
+enum BattleTargetSelection {
+    TARGET_GROUP_SELECTION = 1,
+    TARGET_SPECIAL_SELECTION = 2,
+    TARGET_GRID_SIDE = 0,
+    TARGET_PARTY_SIDE = 1,
+    TARGET_OTHER_SIDE = 2
+};
 enum BattleSceneViewMode {
     BATTLE_VIEW_DEFAULT = 0,
     BATTLE_VIEW_MODE_1 = 1,
