@@ -135,34 +135,35 @@ void func_0208d080(s32 id, s16 x, s16 y, s32 mode) {
     }
 }
 
-void func_0208d5c0(s32 id,s16 x,s16 y,s16 z) {
-Unk10 a=data_0214124c;
-Unk10 b=data_02141238;
-Unk10 c=data_02141080;
-u8 *p=func_02021f10(id);
+/* Draw HP and MP values and bars for the selected party member. */
+void func_0208d5c0(s32 partyMemberId,s16 x,s16 y,s16 z) {
+Unk10 label=data_0214124c;
+Unk10 hpFill=data_02141238;
+Unk10 mpFill=data_02141080;
+u8 *partyMember=func_02021f10(partyMemberId);
 s16 mp,hp;
-hp=*(s16 *)(p+0x10);
-mp=*(s16 *)(p+0x14);
+hp=*(s16 *)(partyMember+0x10);
+mp=*(s16 *)(partyMember+0x14);
 f32 value,ratio;
-a.textureX=12;a.x=x+0x36;a.y=y;a.z=z;
-func_020a3bbc(0x2a);func_021098ac(&a);
+label.textureX=12;label.x=x+0x36;label.y=y;label.z=z;
+func_020a3bbc(0x2a);func_021098ac(&label);
 func_0208db04(0x2c,hp,x+0x51,y,6,8,5,z);
-value=func_0201f8cc(*(u16 *)(p+0x10));
-ratio=func_02020888(value,func_0201f884(*(u16 *)(p+0x12)+*(s16 *)(p+0x24)));
+value=func_0201f8cc(*(u16 *)(partyMember+0x10));
+ratio=func_02020888(value,func_0201f884(*(u16 *)(partyMember+0x12)+*(s16 *)(partyMember+0x24)));
 func_0208d84c(x+0x36,y+8,0x22,z);
-b.x=x+0x37;b.y=y+9;
-b.width=func_0201ff0c(func_020201f4(func_0201f884(b.width),ratio));
-b.z=z+1;func_020a3bbc(0x2b);func_021098ac(&b);
-a.textureY=8;a.textureX=0;a.x=x+0x5a;a.y=y;
-func_020a3bbc(0x2a);func_021098ac(&a);
+hpFill.x=x+0x37;hpFill.y=y+9;
+hpFill.width=func_0201ff0c(func_020201f4(func_0201f884(hpFill.width),ratio));
+hpFill.z=z+1;func_020a3bbc(0x2b);func_021098ac(&hpFill);
+label.textureY=8;label.textureX=0;label.x=x+0x5a;label.y=y;
+func_020a3bbc(0x2a);func_021098ac(&label);
 func_0208db04(0x2c,mp,x+0x75,y,6,8,5,z);
-value=func_0201f8cc(*(u16 *)(p+0x14));
-ratio=func_02020888(value,func_0201f884(*(u16 *)(p+0x16)+*(s16 *)(p+0x26)));
+value=func_0201f8cc(*(u16 *)(partyMember+0x14));
+ratio=func_02020888(value,func_0201f884(*(u16 *)(partyMember+0x16)+*(s16 *)(partyMember+0x26)));
 func_0208d84c(x+0x5a,y+8,0x22,z);
 if(ratio>0.0f){
-c.x=x+0x5b;c.y=y+9;
-c.width=func_0201ff0c(func_020201f4(func_0201f884(c.width),ratio));
-c.z=z+1;func_020a3bbc(0x2b);func_021098ac(&c);
+mpFill.x=x+0x5b;mpFill.y=y+9;
+mpFill.width=func_0201ff0c(func_020201f4(func_0201f884(mpFill.width),ratio));
+mpFill.z=z+1;func_020a3bbc(0x2b);func_021098ac(&mpFill);
 }
 }
 
