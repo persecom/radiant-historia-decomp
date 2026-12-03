@@ -1,4 +1,4 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-char data_0215152c[12] = "trickname";
+char gStrTrickname[12] = "trickname";
