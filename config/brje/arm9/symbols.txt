@@ -5582,7 +5582,7 @@ data_02145e7c kind:data(any) addr:0x02145e7c
 data_02145e80 kind:data(any) addr:0x02145e80
 data_02145e84 kind:data(any) addr:0x02145e84
 data_02145e88 kind:data(any) addr:0x02145e88
-data_02145e8c kind:data(any) addr:0x02145e8c
+gPow10Table kind:data(any) addr:0x02145e8c
 data_02145ecc kind:data(any) addr:0x02145ecc
 data_02145efc kind:data(any) addr:0x02145efc
 data_02145f24 kind:data(any) addr:0x02145f24

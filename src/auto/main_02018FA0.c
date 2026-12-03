@@ -29,7 +29,7 @@ void func_02018b84(void *, void *, s32);
 void func_02018a04(void *, void *, void *);
 extern f32 gFloatInf;
 extern u8 gDecMaxDoubleDigits[];
-extern double data_02145e8c[];
+extern double gPow10Table[];
 extern double func_0201de78(double, double);
 extern double func_0201e6c0(double, double);
 
@@ -342,7 +342,7 @@ double decimal_to_double(const Decimal19160 *dec) {
         for (i = 0; i < n; i++) {
             chunk = chunk * 10 + *p++;
         }
-        tmp = val * data_02145e8c[n - 1];
+        tmp = val * gPow10Table[n - 1];
         next = tmp + (double)chunk;
         if (chunk != 0 && tmp == next) {
             break;
