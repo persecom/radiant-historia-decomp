@@ -66,4 +66,25 @@ enum BattleAoePattern {
     BATTLE_AOE_CROSS        = 16
 };
 
+/* Battle-script "cr" condition kinds (digits after cr). */
+enum BattleScriptCrKind {
+    BATTLE_CR_PARTY_HAS_STATUS   = 1,
+    BATTLE_CR_ENEMY_HAS_STATUS   = 2,
+    BATTLE_CR_PARTY_HP_PCT       = 3,
+    BATTLE_CR_ENEMY_HP_PCT_STUB  = 4,
+    BATTLE_CR_NO_PARTY_SPECIES   = 5,
+    BATTLE_CR_DEAD_ENEMY_COUNT   = 6,
+    BATTLE_CR_SELF_HP_PCT        = 7,
+    BATTLE_CR_SELF_HAS_STATUS    = 8,
+    BATTLE_CR_PARTY_LACKS_STATUS = 9,
+    BATTLE_CR_ENEMY_LACKS_STATUS = 10,
+    BATTLE_CR_SELF_LACKS_STATUS  = 11,
+    BATTLE_CR_ENEMY_MP_PCT       = 13,
+    BATTLE_CR_PARTY_HAS_SPECIES  = 14
+};
+
+/* Status index that checks actor flag 0x20000 instead of stats status bits. */
+#define BATTLE_CR_SPECIAL_STATUS_INDEX 0x20
+#define BATTLE_ACTOR_FLAG_SPECIAL_STATUS 0x20000
+
 #endif
