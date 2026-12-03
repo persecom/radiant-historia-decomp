@@ -5636,7 +5636,7 @@ gBtlMotionTokLatw kind:data(any) addr:0x021460b0
 gBtlMotionTokSp kind:data(any) addr:0x021460b8
 gBtlMotionTokStb kind:data(any) addr:0x021460bc
 gBtlMotionTokMwt kind:data(any) addr:0x021460c0
-data_021460c4 kind:data(any) addr:0x021460c4
+gBtlMotionTokLat2 kind:data(any) addr:0x021460c4
 data_021460cc kind:data(any) addr:0x021460cc
 data_021460d0 kind:data(any) addr:0x021460d0
 data_021460d4 kind:data(any) addr:0x021460d4
