@@ -15,6 +15,18 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Battle actor footprint occupies one cell, two columns, two rows, or a 2x2 block. */
+enum BattleFootprintLayout {
+    BATTLE_FOOTPRINT_SINGLE = 0, BATTLE_FOOTPRINT_WIDE = 1,
+    BATTLE_FOOTPRINT_TALL = 2, BATTLE_FOOTPRINT_SQUARE = 3,
+    BATTLE_FOOTPRINT_ACTOR_STATE = 0x128,
+    BATTLE_FOOTPRINT_STATE = 0x54,
+    BATTLE_FOOTPRINT_SHAPE = 1,
+    BATTLE_FOOTPRINT_CENTER_X = 0x18,
+    BATTLE_FOOTPRINT_CENTER_Y = 0x1c,
+    BATTLE_FOOTPRINT_CENTER_Z = 0x20
+};
+
 /* Absolute high word of an IEEE-754 double smaller than 2^-27. */
 #define DBL_KERNEL_SIN_TINY_HIGH_WORD 0x3e400000
 
