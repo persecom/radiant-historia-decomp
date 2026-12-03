@@ -13,4 +13,10 @@ enum BattleCommandRowLayout {
     BATTLE_COMMAND_ROW_WIDTH = 79,
     BATTLE_COMMAND_ROW_INSET = 4
 };
+/* Inventory category entries are 0x40-byte records in the menu state. */
+enum InventoryCategoryPanelLayout {
+    INVENTORY_CATEGORY_RECORD_SIZE = 0x40,
+    INVENTORY_CATEGORY_QUANTITY = 0x4890,
+    INVENTORY_CATEGORY_ICON = 0x489c
+};
 #endif
