@@ -15,6 +15,17 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Equipment bonuses are cached separately before being added to party totals. */
+enum PartyEquipmentLayout {
+    PARTY_EQUIPMENT_SLOT_COUNT = 8,
+    PARTY_EQUIPMENT_SLOT_STRIDE = 0x128,
+    PARTY_WEAPON_ID_OFFSET = 112,
+    PARTY_ARMOR_ID_OFFSET = 114,
+    PARTY_WEAPON_BONUS_OFFSET = 180,
+    PARTY_ARMOR_BONUS_OFFSET = 214
+};
+enum EquipmentTableKind { EQUIPMENT_TABLE_WEAPON = 0, EQUIPMENT_TABLE_ARMOR = 1 };
+
 enum CameraIntroPhase {
     CAMERA_INTRO_SETUP = 0, CAMERA_INTRO_IDLE = 1,
     CAMERA_INTRO_FINISH_FADE = 2, CAMERA_INTRO_RESTART = 3,
