@@ -80,59 +80,60 @@ s32 func_020aa1f4(u8 *);
 void func_020a9ac8(void *);
 u8 *func_020aa4d0(u16);
 void func_021167f0(void *,void *);
+/* Rebuild cell occupancy and collect unblocked cells covered by active objects. */
 void func_020a9f08(void) {
-u8 *base=data_021600e4;
-s16 i,j;
-for(i=0;i<12;i++) {
-for(j=0;j<11;j++) {
-u8 *cell=base+0x1b4+i*0x160+j*0x20;
-*(u16 *)(cell+0x18)=0;
+u8 *grid=data_021600e4;
+s16 row,column;
+for(row=0;row<OBJECT_GRID_ROWS;row++) {
+for(column=0;column<OBJECT_GRID_COLUMNS;column++) {
+u8 *cell=grid+OBJECT_GRID_CELLS+row*OBJECT_GRID_ROW_STRIDE+column*OBJECT_GRID_CELL_SIZE;
+*(u16 *)(cell+OBJECT_GRID_CELL_FLAGS)=0;
 func_020a9ac8(cell);func_020aa348(cell);
 }
 }
 {
-u8 *obj=*(u8 **)(base+0x124);
-while(obj) {
-u16 flags=func_020aa1f4(obj);
-u8 *list=func_020aa4d0(*(u16 *)obj);
-if(list) {
-u8 *node=*(u8 **)(list+8);
-while(node) {
-u8 *cell=base+0x1b4+*(s16 *)(node+8)*0x160+*(s16 *)(node+10)*0x20;
-*(u16 *)(cell+0x18)|=flags;
+u8 *object=*(u8 **)(grid+OBJECT_GRID_OBJECTS);
+while(object) {
+u16 flags=func_020aa1f4(object);
+u8 *coverage=func_020aa4d0(*(u16 *)object);
+if(coverage) {
+u8 *coordinate=*(u8 **)(coverage+8);
+while(coordinate) {
+u8 *cell=grid+OBJECT_GRID_CELLS+*(s16 *)(coordinate+8)*OBJECT_GRID_ROW_STRIDE+*(s16 *)(coordinate+10)*OBJECT_GRID_CELL_SIZE;
+*(u16 *)(cell+OBJECT_GRID_CELL_FLAGS)|=flags;
 if(flags&2) {
-u8 *entry=func_020aa318();
-*(u8 **)entry=obj;
-func_021167f0(cell+12,entry);
+u8 *link=func_020aa318();
+*(u8 **)link=object;
+func_021167f0(cell+12,link);
 }
-node=*(u8 **)(node+4);
+coordinate=*(u8 **)(coordinate+4);
 }
 }
-obj=*(u8 **)(obj+0xa4);
+object=*(u8 **)(object+OBJECT_GRID_OBJECT_NEXT);
 }
 }
 func_020aa0f0();
 {
-u8 *obj=*(u8 **)(base+0x124);
-while(obj) {
-u8 *list=func_020aa4d0(*(u16 *)obj);
-if(list) {
-u8 *node=*(u8 **)(list+8);
-while(node) {
-s32 available=1;
-u8 *cell=base+0x1b4+*(s16 *)(node+8)*0x160+*(s16 *)(node+10)*0x20;
-u16 flags=*(u16 *)(cell+0x18);
-if(flags&8)available=0;
-if(available && !(flags&4) && (flags&2)) {
-u8 *entry=func_0210c594(12,data_02155c3c);
-*(u8 **)entry=cell;
-*(u16 *)(cell+0x18)|=8;
-func_021167f0(base+0x13c8,entry);
+u8 *object=*(u8 **)(grid+OBJECT_GRID_OBJECTS);
+while(object) {
+u8 *coverage=func_020aa4d0(*(u16 *)object);
+if(coverage) {
+u8 *coordinate=*(u8 **)(coverage+8);
+while(coordinate) {
+s32 notQueued=1;
+u8 *cell=grid+OBJECT_GRID_CELLS+*(s16 *)(coordinate+8)*OBJECT_GRID_ROW_STRIDE+*(s16 *)(coordinate+10)*OBJECT_GRID_CELL_SIZE;
+u16 flags=*(u16 *)(cell+OBJECT_GRID_CELL_FLAGS);
+if(flags&8)notQueued=0;
+if(notQueued && !(flags&4) && (flags&2)) {
+u8 *link=func_0210c594(12,data_02155c3c);
+*(u8 **)link=cell;
+*(u16 *)(cell+OBJECT_GRID_CELL_FLAGS)|=8;
+func_021167f0(grid+OBJECT_GRID_PENDING_CELLS,link);
 }
-node=*(u8 **)(node+4);
+coordinate=*(u8 **)(coordinate+4);
 }
 }
-obj=*(u8 **)(obj+0xa4);
+object=*(u8 **)(object+OBJECT_GRID_OBJECT_NEXT);
 }
 }
 func_020aa2b0();
