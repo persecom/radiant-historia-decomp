@@ -76,6 +76,16 @@ enum SavePanelLayout {
 /* Row-major affine matrix: three basis rows followed by the translation row, all Q20.12. */
 typedef struct FxAffineMatrix43 { s32 v[12]; } FxAffineMatrix43;
 enum FxMatrixConstants { FX_MATRIX_FRACTION_BITS = 12, FX_MATRIX_ROUND = 0x800 };
+/* Result entry accumulates eight level-up stat gains beginning at byte 0x1a. */
+typedef struct LevelUpStatGains { u8 unk_00[0x1a]; s16 gain[8]; } LevelUpStatGains;
+enum CharacterGrowthLayout {
+    CHARACTER_GROWTH_ID = 0x42,
+    CHARACTER_GROWTH_LEVEL = 0x43,
+    CHARACTER_GROWTH_SKILLS = 0x4e,
+    CHARACTER_GROWTH_SPECIAL_SKILLS = 0x6c,
+    CHARACTER_GROWTH_SKILL_CAPACITY = 30,
+    CHARACTER_GROWTH_SPECIAL_CAPACITY = 15
+};
 enum FSCommandDispatchConstants {
     FS_COMMAND_COUNT = 35,
     FS_RESULT_UNSUPPORTED = 4,
