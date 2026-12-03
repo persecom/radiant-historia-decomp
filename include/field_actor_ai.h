@@ -17,4 +17,15 @@ enum FieldActorAiOffset {
     FIELD_ACTOR_MOVE_CONTACT_FLAGS = 0xa4,
     FIELD_ACTOR_AI_TARGET = 0x1b4
 };
+/* Construction fields; model ID selects resources, instance ID identifies the actor. */
+enum FieldActorCreateLayout {
+    FIELD_ACTOR_SIZE = 0x1c8,
+    FIELD_ACTOR_MODEL_ID = 0x8e,
+    FIELD_ACTOR_RESOURCE_FLAGS = 0x80,
+    FIELD_ACTOR_MODEL_RESOURCE = 0x108,
+    FIELD_ACTOR_INITIAL_BYTE_104 = 0xe7,
+    FIELD_ACTOR_BEHAVIOR_STATE = 0xb0,
+    FIELD_ACTOR_CHILD_LIST = 0xb8,
+    FIELD_ACTOR_CHILD_LINK = 0x24
+};
 #endif
