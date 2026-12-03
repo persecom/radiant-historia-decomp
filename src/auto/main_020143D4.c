@@ -20,6 +20,7 @@ extern const u16 data_0213eb14[];
 
 #pragma push
 #pragma optimization_level 3
+/* Format a double as hex float (%a/%A) into the buffer ending at end; returns start of text. */
 u8 *func_020143d4(double value, u8 *end, FormatSpec spec)
 {
   double original = value;
@@ -28,7 +29,7 @@ u8 *func_020143d4(double value, u8 *end, FormatSpec spec)
   u8 num[40];
   s32 sign;
   s32 conversion;
-  u8 new_var;
+  u8 exp_byte;
   s32 precision;
   u8 *p = 0;
   s32 exponent;
@@ -139,7 +140,7 @@ u8 *func_020143d4(double value, u8 *end, FormatSpec spec)
     bytes[7 - i] = temp;
   }
 
-  exponent = ((((u32) (new_var = ((u8 *) (&value))[1])) << 17) | (((u32) ((u8 *) (&value))[0]) << 25)) >> 21;
+  exponent = ((((u32) (exp_byte = ((u8 *) (&value))[1])) << 17) | (((u32) ((u8 *) (&value))[0]) << 25)) >> 21;
   exponent &= 0x7ff;
   if (exponent)
   {
