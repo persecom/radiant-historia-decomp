@@ -134,41 +134,42 @@ void func_0209a548(void) {
 }
 
 void func_0209a8d0(void) {
-u8 *n; u16 i; s16 j; s32 y; u8 *mgr=(u8 *)data_02160120;
-Draw20 a=data_02142074;
-Draw14 b=data_02142054;
-n=**(u8 ***)(mgr+0x704);
-while(n) {
- if((*(u16 *)(n+2)&0x10)&&(*(u16 *)(n+2)&1)) {
- *(volatile u32 *)0x40004a4=(*(s8 *)(n+0x20)<<16)|0x80;
- if(!(*(u16 *)(n+2)&4)) {
- if(*(u16 *)(n+2)&2) func_020a3c54(*(u16 *)(n+4)); else func_020a3bbc(*(u16 *)(n+4));
- a.v[1]=*(s16 *)(n+6); a.v[2]=*(s16 *)(n+8); a.v[3]=*(s16 *)(n+10); a.v[4]=*(s16 *)(n+12);
- a.v[5]=*(s32 *)(n+16); a.v[6]=*(s32 *)(n+20); a.v[7]=*(s32 *)(n+24); a.v[8]=*(s16 *)(n+28); a.v[9]=*(s16 *)(n+30);
- func_021098ac(&a);
+/* Draw reward sprites, item quantities, scrollbar, and currency totals. */
+u8 *drawNode; u16 rewardIndex; s16 visibleRow; s32 rowY; u8 *results=(u8 *)data_02160120;
+BattleUiTexturedQuad texturedQuad=data_02142074;
+BattleUiColorQuad colorQuad=data_02142054;
+drawNode=**(u8 ***)(results+0x704);
+while(drawNode) {
+ if((*(u16 *)(drawNode+2)&0x10)&&(*(u16 *)(drawNode+2)&1)) {
+ *(volatile u32 *)0x40004a4=(*(s8 *)(drawNode+0x20)<<16)|0x80;
+ if(!(*(u16 *)(drawNode+2)&4)) {
+ if(*(u16 *)(drawNode+2)&2) func_020a3c54(*(u16 *)(drawNode+4)); else func_020a3bbc(*(u16 *)(drawNode+4));
+ texturedQuad.v[1]=*(s16 *)(drawNode+6); texturedQuad.v[2]=*(s16 *)(drawNode+8); texturedQuad.v[3]=*(s16 *)(drawNode+10); texturedQuad.v[4]=*(s16 *)(drawNode+12);
+ texturedQuad.v[5]=*(s32 *)(drawNode+16); texturedQuad.v[6]=*(s32 *)(drawNode+20); texturedQuad.v[7]=*(s32 *)(drawNode+24); texturedQuad.v[8]=*(s16 *)(drawNode+28); texturedQuad.v[9]=*(s16 *)(drawNode+30);
+ func_021098ac(&texturedQuad);
  } else {
- b.v[1]=*(s32 *)(n+16); b.v[2]=*(s32 *)(n+20); b.v[3]=*(s32 *)(n+24); b.v[4]=*(s16 *)(n+28); b.v[5]=*(s16 *)(n+30); b.v[6]=*(u16 *)(n+4);
- func_021099f8(&b);
+ colorQuad.v[1]=*(s32 *)(drawNode+16); colorQuad.v[2]=*(s32 *)(drawNode+20); colorQuad.v[3]=*(s32 *)(drawNode+24); colorQuad.v[4]=*(s16 *)(drawNode+28); colorQuad.v[5]=*(s16 *)(drawNode+30); colorQuad.v[6]=*(u16 *)(drawNode+4);
+ func_021099f8(&colorQuad);
  }
  }
- n=*(u8 **)(n+40);
+ drawNode=*(u8 **)(drawNode+40);
 }
-for(i=*(u16 *)(mgr+0x734),j=0;i<*(u16 *)(mgr+0x714);i++) {
- u8 *p=func_0209c8dc((u8)i);
- if(p) {
- y=j*19;
- func_0209ca84(*(u16 *)(p+2),33,(s16)(y+32),16);
- if(*(u16 *)(p+4)>=99) func_0209bfa0(99,196,(s16)(y+40),16,p[6]); else func_0209bfa0(*(u16 *)(p+4),196,(s16)(y+40),16,p[6]);
- if(++j>=7) break;
+for(rewardIndex=*(u16 *)(results+0x734),visibleRow=0;rewardIndex<*(u16 *)(results+0x714);rewardIndex++) {
+ u8 *reward=func_0209c8dc((u8)rewardIndex);
+ if(reward) {
+ rowY=visibleRow*BATTLE_REWARD_ROW_HEIGHT;
+ func_0209ca84(*(u16 *)(reward+2),33,(s16)(rowY+32),16);
+ if(*(u16 *)(reward+4)>=BATTLE_REWARD_MAX_DISPLAY_COUNT) func_0209bfa0(BATTLE_REWARD_MAX_DISPLAY_COUNT,196,(s16)(rowY+40),16,reward[6]); else func_0209bfa0(*(u16 *)(reward+4),196,(s16)(rowY+40),16,reward[6]);
+ if(++visibleRow>=BATTLE_REWARD_VISIBLE_ROWS) break;
  }
 }
-if(*(u16 *)(mgr+0x714)<=7) func_0209beb8(208,49,95,23);
-else if(func_0209cb14(3,16)) func_0209beb8(208,(s16)(*(s16 *)(mgr+0x73c)+49),*(s16 *)(mgr+0x73e),24);
-else func_0209beb8(208,(s16)(*(s16 *)(mgr+0x73c)+49),*(s16 *)(mgr+0x73e),23);
-func_0209bca0(205,16,16,*(void **)(mgr+0x780),0,31);
-if(!*(void **)(mgr+0x784)) return;
-if(mgr[0x788]&1) func_0209bca0((s16)(256-*(s16 *)(mgr+0x78a)),16,32,*(void **)(mgr+0x784),1,31);
-else if(mgr[0x788]&2) func_0209bca0(205,16,32,*(void **)(mgr+0x784),1,*(s16 *)(mgr+0x78a)&255);
+if(*(u16 *)(results+0x714)<=BATTLE_REWARD_VISIBLE_ROWS) func_0209beb8(208,49,95,23);
+else if(func_0209cb14(3,16)) func_0209beb8(208,(s16)(*(s16 *)(results+0x73c)+49),*(s16 *)(results+0x73e),24);
+else func_0209beb8(208,(s16)(*(s16 *)(results+0x73c)+49),*(s16 *)(results+0x73e),23);
+func_0209bca0(205,16,16,*(void **)(results+0x780),0,31);
+if(!*(void **)(results+0x784)) return;
+if(results[0x788]&1) func_0209bca0((s16)(256-*(s16 *)(results+0x78a)),16,32,*(void **)(results+0x784),1,31);
+else if(results[0x788]&2) func_0209bca0(205,16,32,*(void **)(results+0x784),1,*(s16 *)(results+0x78a)&255);
 }
 
 void *func_0209ac14(void) {
