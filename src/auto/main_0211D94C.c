@@ -104,15 +104,16 @@ extern void func_02008e38(const void *, void *, u32);
 extern s32 func_02001fb0(s32, s32);
 extern void func_02002194(void *, void *, void *);
 extern void func_02002274(void *, void *);
+/* Blend mapped joint animations by weight and reconstruct an orthonormal rotation, retaining fallback rows. */
 BOOL func_0211d9bc(u8 *pResult, u8 *pAnmObj, u32 nodeID) {
-    u8 r[0x58];
-    u8 tmp_c[0xc];
-    u8 tmp_0[0xc];
-    s32 sumOfRatio;
-    u8 *p;
-    s32 numBlend;
-    s32 i1;
-    u8 *pLastValid;
+    u8 sampleResult[sizeof(JointAnimationResult)];
+    u8 firstRotationRow0[0xc];
+    u8 firstRotationRow2[0xc];
+    s32 totalWeight;
+    u8 *animation;
+    s32 mappedAnimationCount;
+    s32 animationIndex;
+    u8 *lastMappedAnimation;
 
     if (pAnmObj == NULL) {
         return FALSE;
@@ -120,13 +121,13 @@ BOOL func_0211d9bc(u8 *pResult, u8 *pAnmObj, u32 nodeID) {
 
     if (*(u8 **)(pAnmObj + 0x10) == NULL) {
         if (nodeID < *(u8 *)(pAnmObj + 0x19)) {
-            u16 data = *(u16 *)(pAnmObj + 0x1a + nodeID * 2);
-            if ((data & 0x300) == 0x100) {
-                void (*func)(u8 *, u8 *, u32) = *(void (**)(u8 *, u8 *, u32))(pAnmObj + 0xc);
-                if (func == NULL) {
+            u16 nodeMapping = *(u16 *)(pAnmObj + 0x1a + nodeID * 2);
+            if ((nodeMapping & JOINT_MAPPING_FLAGS) == JOINT_MAPPING_VALID) {
+                void (*evaluateJoint)(u8 *, u8 *, u32) = *(void (**)(u8 *, u8 *, u32))(pAnmObj + 0xc);
+                if (evaluateJoint == NULL) {
                     return FALSE;
                 }
-                func(pResult, pAnmObj, data & 0xff);
+                evaluateJoint(pResult, pAnmObj, nodeMapping & JOINT_MAPPING_INDEX);
                 return TRUE;
             }
             return FALSE;
@@ -134,39 +135,39 @@ BOOL func_0211d9bc(u8 *pResult, u8 *pAnmObj, u32 nodeID) {
         return FALSE;
     }
 
-    sumOfRatio = 0;
-    numBlend = 0;
-    i1 = 0;
-    p = pAnmObj;
+    totalWeight = 0;
+    mappedAnimationCount = 0;
+    animationIndex = 0;
+    animation = pAnmObj;
 
     do {
-        if (nodeID < *(u8 *)(p + 0x19)) {
-            u16 data = *(u16 *)(p + 0x1a + nodeID * 2);
-            if ((data & 0x300) == 0x100) {
-                s32 ratio = *(s32 *)(p + 4);
-                if (ratio > 0x1000) {
-                    sumOfRatio += 0x1000;
-                } else if (ratio > 0) {
-                    sumOfRatio += ratio;
+        if (nodeID < *(u8 *)(animation + 0x19)) {
+            u16 nodeMapping = *(u16 *)(animation + 0x1a + nodeID * 2);
+            if ((nodeMapping & JOINT_MAPPING_FLAGS) == JOINT_MAPPING_VALID) {
+                s32 blendWeight = *(s32 *)(animation + 4);
+                if (blendWeight > 0x1000) {
+                    totalWeight += 0x1000;
+                } else if (blendWeight > 0) {
+                    totalWeight += blendWeight;
                 }
-                pLastValid = p;
-                numBlend++;
+                lastMappedAnimation = animation;
+                mappedAnimationCount++;
             }
         }
-        p = *(u8 **)(p + 0x10);
-    } while (p != NULL);
+        animation = *(u8 **)(animation + 0x10);
+    } while (animation != NULL);
 
-    if (sumOfRatio == 0) {
+    if (totalWeight == 0) {
         return FALSE;
     }
 
-    if (numBlend == 1) {
-        void (*func)(u8 *, u8 *, u32) = *(void (**)(u8 *, u8 *, u32))(pLastValid + 0xc);
-        u16 data = *(u16 *)(pLastValid + 0x1a + nodeID * 2);
-        if (func == NULL) {
+    if (mappedAnimationCount == 1) {
+        void (*evaluateJoint)(u8 *, u8 *, u32) = *(void (**)(u8 *, u8 *, u32))(lastMappedAnimation + 0xc);
+        u16 nodeMapping = *(u16 *)(lastMappedAnimation + 0x1a + nodeID * 2);
+        if (evaluateJoint == NULL) {
             return FALSE;
         }
-        func(pResult, pLastValid, data & 0xff);
+        evaluateJoint(pResult, lastMappedAnimation, nodeMapping & JOINT_MAPPING_INDEX);
         return TRUE;
     }
 
@@ -175,56 +176,56 @@ BOOL func_0211d9bc(u8 *pResult, u8 *pAnmObj, u32 nodeID) {
 
     do {
         if (nodeID < *(u8 *)(pAnmObj + 0x19)) {
-            u16 data = *(u16 *)(pAnmObj + 0x1a + nodeID * 2);
-            if ((data & 0x300) == 0x100 && *(s32 *)(pAnmObj + 4) > 0) {
-                void (*func)(u8 *, u8 *, u32) = *(void (**)(u8 *, u8 *, u32))(pAnmObj + 0xc);
-                if (func != NULL) {
-                    s32 ratio;
-                    func(r, pAnmObj, data & 0xff);
-                    if (i1 == 0) {
-                        func_02008e38(r + 0x28, tmp_c, 0xc);
-                        func_02008e38(r + 0x40, tmp_0, 0xc);
+            u16 nodeMapping = *(u16 *)(pAnmObj + 0x1a + nodeID * 2);
+            if ((nodeMapping & JOINT_MAPPING_FLAGS) == 0x100 && *(s32 *)(pAnmObj + 4) > 0) {
+                void (*evaluateJoint)(u8 *, u8 *, u32) = *(void (**)(u8 *, u8 *, u32))(pAnmObj + 0xc);
+                if (evaluateJoint != NULL) {
+                    s32 blendWeight;
+                    evaluateJoint(sampleResult, pAnmObj, nodeMapping & JOINT_MAPPING_INDEX);
+                    if (animationIndex == 0) {
+                        func_02008e38(sampleResult + 0x28, firstRotationRow0, 0xc);
+                        func_02008e38(sampleResult + 0x40, firstRotationRow2, 0xc);
                     }
-                    if (sumOfRatio != 0x1000) {
-                        ratio = func_02001fb0(*(s32 *)(pAnmObj + 4), sumOfRatio);
+                    if (totalWeight != 0x1000) {
+                        blendWeight = func_02001fb0(*(s32 *)(pAnmObj + 4), totalWeight);
                     } else {
-                        ratio = *(s32 *)(pAnmObj + 4);
+                        blendWeight = *(s32 *)(pAnmObj + 4);
                     }
-                    func_0211d94c((s32 *)(pResult + 4), (s32 *)(r + 4), ratio, *(u32 *)r & 1);
-                    func_0211d94c((s32 *)(pResult + 0x10), (s32 *)(r + 0x10), ratio, *(u32 *)r & 8);
-                    func_0211d94c((s32 *)(pResult + 0x1c), (s32 *)(r + 0x1c), ratio, *(u32 *)r & 0x10);
-                    if (!(*(u32 *)r & 4)) {
-                        *(s32 *)(pResult + 0x4c) += (s32)(((s64)ratio * *(s32 *)(r + 0x4c)) >> 12);
-                        *(s32 *)(pResult + 0x50) += (s32)(((s64)ratio * *(s32 *)(r + 0x50)) >> 12);
-                        *(s32 *)(pResult + 0x54) += (s32)(((s64)ratio * *(s32 *)(r + 0x54)) >> 12);
+                    func_0211d94c((s32 *)(pResult + 4), (s32 *)(sampleResult + 4), blendWeight, *(u32 *)sampleResult & JOINT_SCALE_ONE);
+                    func_0211d94c((s32 *)(pResult + 0x10), (s32 *)(sampleResult + 0x10), blendWeight, *(u32 *)sampleResult & JOINT_SCALE_EX0_ONE);
+                    func_0211d94c((s32 *)(pResult + 0x1c), (s32 *)(sampleResult + 0x1c), blendWeight, *(u32 *)sampleResult & JOINT_SCALE_EX1_ONE);
+                    if (!(*(u32 *)sampleResult & JOINT_TRANSLATION_ZERO)) {
+                        *(s32 *)(pResult + 0x4c) += (s32)(((s64)blendWeight * *(s32 *)(sampleResult + 0x4c)) >> 12);
+                        *(s32 *)(pResult + 0x50) += (s32)(((s64)blendWeight * *(s32 *)(sampleResult + 0x50)) >> 12);
+                        *(s32 *)(pResult + 0x54) += (s32)(((s64)blendWeight * *(s32 *)(sampleResult + 0x54)) >> 12);
                     }
-                    if (!(*(u32 *)r & 2)) {
-                        *(s32 *)(pResult + 0x28) += (ratio * *(s32 *)(r + 0x28)) >> 12;
-                        *(s32 *)(pResult + 0x2c) += (ratio * *(s32 *)(r + 0x2c)) >> 12;
-                        *(s32 *)(pResult + 0x30) += (ratio * *(s32 *)(r + 0x30)) >> 12;
-                        *(s32 *)(pResult + 0x34) += (ratio * *(s32 *)(r + 0x34)) >> 12;
-                        *(s32 *)(pResult + 0x38) += (ratio * *(s32 *)(r + 0x38)) >> 12;
-                        *(s32 *)(pResult + 0x3c) += (ratio * *(s32 *)(r + 0x3c)) >> 12;
+                    if (!(*(u32 *)sampleResult & JOINT_ROTATION_IDENTITY)) {
+                        *(s32 *)(pResult + 0x28) += (blendWeight * *(s32 *)(sampleResult + 0x28)) >> 12;
+                        *(s32 *)(pResult + 0x2c) += (blendWeight * *(s32 *)(sampleResult + 0x2c)) >> 12;
+                        *(s32 *)(pResult + 0x30) += (blendWeight * *(s32 *)(sampleResult + 0x30)) >> 12;
+                        *(s32 *)(pResult + 0x34) += (blendWeight * *(s32 *)(sampleResult + 0x34)) >> 12;
+                        *(s32 *)(pResult + 0x38) += (blendWeight * *(s32 *)(sampleResult + 0x38)) >> 12;
+                        *(s32 *)(pResult + 0x3c) += (blendWeight * *(s32 *)(sampleResult + 0x3c)) >> 12;
                     } else {
-                        *(s32 *)(pResult + 0x28) += ratio;
-                        *(s32 *)(pResult + 0x38) += ratio;
+                        *(s32 *)(pResult + 0x28) += blendWeight;
+                        *(s32 *)(pResult + 0x38) += blendWeight;
                     }
-                    *(u32 *)pResult &= *(u32 *)r;
+                    *(u32 *)pResult &= *(u32 *)sampleResult;
                 }
             }
         }
         pAnmObj = *(u8 **)(pAnmObj + 0x10);
-        i1++;
+        animationIndex++;
     } while (pAnmObj != NULL);
 
     func_02002194(pResult + 0x28, pResult + 0x34, pResult + 0x40);
     if (*(s32 *)(pResult + 0x28) == 0 && *(s32 *)(pResult + 0x2c) == 0 && *(s32 *)(pResult + 0x30) == 0) {
-        func_02008e38(tmp_c, pResult + 0x28, 0xc);
+        func_02008e38(firstRotationRow0, pResult + 0x28, 0xc);
     } else {
         func_02002274(pResult + 0x28, pResult + 0x28);
     }
     if (*(s32 *)(pResult + 0x40) == 0 && *(s32 *)(pResult + 0x44) == 0 && *(s32 *)(pResult + 0x48) == 0) {
-        func_02008e38(tmp_0, pResult + 0x40, 0xc);
+        func_02008e38(firstRotationRow2, pResult + 0x40, 0xc);
     } else {
         func_02002274(pResult + 0x40, pResult + 0x40);
     }
