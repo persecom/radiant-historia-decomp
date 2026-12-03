@@ -15,6 +15,18 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Word indices in character resources and their texture/image proxy. */
+enum CharacterUploadLayout {
+    CHARACTER_UPLOAD_TEXTURE = 0, CHARACTER_UPLOAD_MAIN_OBJ = 1,
+    CHARACTER_UPLOAD_PATH_SIZE = 256,
+    CHARACTER_RESOURCE_MAPPING = 2, CHARACTER_RESOURCE_BYTES = 4,
+    CHARACTER_RESOURCE_DATA = 5,
+    CHARACTER_PROXY_WIDTH = 3, CHARACTER_PROXY_HEIGHT = 4,
+    CHARACTER_PROXY_FORMAT = 5, CHARACTER_PROXY_MAPPING = 7,
+    CHARACTER_PROXY_TEXTURE_KEY = 9, CHARACTER_PROXY_TEXTURE_ADDRESS = 10,
+    CHARACTER_PROXY_TEXTURE_PARAMS = 11
+};
+
 /* Scrollbar state in the shared menu context; bit 1 selects pressed graphics. */
 enum MenuScrollbarLayout {
     MENU_SCROLL_ITEM_COUNT = 0x50d4, MENU_SCROLL_THUMB_HEIGHT = 0x50d8,
