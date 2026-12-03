@@ -229,6 +229,15 @@ enum CameraShakeLayout {
 };
 
 /* Unsigned texture-quad payload used by sliding menu buttons. */
+/* Halfword form of a textured quad, preserving unsigned template storage. */
+typedef struct UiTexturedQuadWords { u16 data[10]; } UiTexturedQuadWords;
+enum UiTexturedQuadWord {
+    UI_QUAD_FLAGS = 0, UI_QUAD_SOURCE_X = 1, UI_QUAD_SOURCE_Y = 2,
+    UI_QUAD_WIDTH = 3, UI_QUAD_HEIGHT = 4,
+    UI_QUAD_X = 5, UI_QUAD_Y = 6, UI_QUAD_Z = 7,
+    UI_QUAD_TEXTURE_WIDTH = 8, UI_QUAD_TEXTURE_HEIGHT = 9
+};
+#define REG_G3_POLYGON_ATTR (*(volatile u32 *)0x040004a4)
 typedef struct UiButtonQuad {
     u16 flags;
     u16 textureX, textureY;
