@@ -15,6 +15,13 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Character graphics may reside in texture VRAM or either engine's OBJ VRAM. */
+enum CharacterGraphicsTarget {
+    CHARACTER_GRAPHICS_TEXTURE = 0,
+    CHARACTER_GRAPHICS_MAIN_OBJ = 1,
+    CHARACTER_GRAPHICS_SUB_OBJ = 2
+};
+
 /* Action overlays attach tagged sprites to the UI entry's sprite group. */
 enum ActionOverlayLayout {
     ACTION_OVERLAY_GROUP = 8, ACTION_OVERLAY_FLAGS = 0x16,
