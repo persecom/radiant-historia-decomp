@@ -79,21 +79,86 @@ void func_02075c98(void) {
 }
 
 s32 func_02075ca4(void) {
-char buf[64];
-u8 *base=(u8 *)func_020764e4();
-u32 *p;
-p=func_0203be10(1);
-func_0203be60(p,data_021480d4,data_021480ec);
-p[4]=4;p[5]=4;p[6]=3;
-*(void **)(base+0x58)=p;
-p=func_0203be10(1);func_02008f74(buf,0,64);func_02015a10(buf,data_02148104,data_02148074[0]);func_0203be60(p,buf,buf);p[4]=5;p[5]=4;p[6]=4;*(void **)(base+92)=p;
-p=func_0203be10(1);func_02008f74(buf,0,64);func_02015a10(buf,data_02148118,data_02148074[0]);func_0203be60(p,buf,buf);p[4]=5;p[5]=3;p[6]=4;*(void **)(base+96)=p;
-p=func_0203be10(1);func_02008f74(buf,0,64);func_02015a10(buf,data_0214812c,data_02148074[0]);func_0203be60(p,buf,buf);p[4]=5;p[5]=4;p[6]=4;*(void **)(base+100)=p;
-p=func_0203be10(1);func_02008f74(buf,0,64);func_02015a10(buf,data_02148144,data_02148074[0]);func_0203be60(p,buf,buf);p[4]=5;p[5]=3;p[6]=4;*(void **)(base+104)=p;
-p=func_0203be10(1);func_02008f74(buf,0,64);func_02015a10(buf,data_0214815c);func_0203be60(p,buf,buf);p[4]=2;p[5]=2;p[6]=3;*(void **)(base+172)=p;
-p=func_0203be10(1);func_0203be60(p,data_02148174,data_0214818c);p[4]=2;p[5]=2;p[6]=3;*(void **)(base+0xb0)=p;
-p=func_0203be10(1);func_02008f74(buf,0,64);func_02015a10(buf,data_021481a4);func_0203be60(p,buf,buf);p[4]=2;p[5]=2;p[6]=2;*(void **)(base+180)=p;
-return 0;
+    /* Load the credits font, upper/lower image strips, and selection UI textures. */
+    char resourcePath[CREDITS_TEXTURE_PATH_CAPACITY];
+    
+    u8 *creditsState=(u8 *)func_020764e4();
+    
+    u32 *texture;
+    
+    texture=func_0203be10(1);
+    
+    func_0203be60(texture,data_021480d4,data_021480ec);
+    
+    texture[4]=4;
+    texture[5]=4;
+    texture[6]=3;
+    
+    *(void **)(creditsState+CREDITS_TEXTURE_FONT)=texture;
+    
+    texture=func_0203be10(1);
+    func_02008f74(resourcePath,0,CREDITS_TEXTURE_PATH_CAPACITY);
+    func_02015a10(resourcePath,data_02148104,data_02148074[0]);
+    func_0203be60(texture,resourcePath,resourcePath);
+    texture[4]=5;
+    texture[5]=4;
+    texture[6]=4;
+    *(void **)(creditsState+CREDITS_TEXTURE_UPPER_0)=texture;
+    
+    texture=func_0203be10(1);
+    func_02008f74(resourcePath,0,CREDITS_TEXTURE_PATH_CAPACITY);
+    func_02015a10(resourcePath,data_02148118,data_02148074[0]);
+    func_0203be60(texture,resourcePath,resourcePath);
+    texture[4]=5;
+    texture[5]=3;
+    texture[6]=4;
+    *(void **)(creditsState+CREDITS_TEXTURE_UPPER_1)=texture;
+    
+    texture=func_0203be10(1);
+    func_02008f74(resourcePath,0,CREDITS_TEXTURE_PATH_CAPACITY);
+    func_02015a10(resourcePath,data_0214812c,data_02148074[0]);
+    func_0203be60(texture,resourcePath,resourcePath);
+    texture[4]=5;
+    texture[5]=4;
+    texture[6]=4;
+    *(void **)(creditsState+CREDITS_TEXTURE_LOWER_0)=texture;
+    
+    texture=func_0203be10(1);
+    func_02008f74(resourcePath,0,CREDITS_TEXTURE_PATH_CAPACITY);
+    func_02015a10(resourcePath,data_02148144,data_02148074[0]);
+    func_0203be60(texture,resourcePath,resourcePath);
+    texture[4]=5;
+    texture[5]=3;
+    texture[6]=4;
+    *(void **)(creditsState+CREDITS_TEXTURE_LOWER_1)=texture;
+    
+    texture=func_0203be10(1);
+    func_02008f74(resourcePath,0,CREDITS_TEXTURE_PATH_CAPACITY);
+    func_02015a10(resourcePath,data_0214815c);
+    func_0203be60(texture,resourcePath,resourcePath);
+    texture[4]=2;
+    texture[5]=2;
+    texture[6]=3;
+    *(void **)(creditsState+CREDITS_TEXTURE_SELECTION_1)=texture;
+    
+    texture=func_0203be10(1);
+    func_0203be60(texture,data_02148174,data_0214818c);
+    texture[4]=2;
+    texture[5]=2;
+    texture[6]=3;
+    *(void **)(creditsState+CREDITS_TEXTURE_SELECTION_2)=texture;
+    
+    texture=func_0203be10(1);
+    func_02008f74(resourcePath,0,CREDITS_TEXTURE_PATH_CAPACITY);
+    func_02015a10(resourcePath,data_021481a4);
+    func_0203be60(texture,resourcePath,resourcePath);
+    texture[4]=2;
+    texture[5]=2;
+    texture[6]=2;
+    *(void **)(creditsState+CREDITS_TEXTURE_CAMP_INFO)=texture;
+    
+    return 0;
+    
 }
 
 void func_02075f18(s32 arg0, u8 *arg1) {
