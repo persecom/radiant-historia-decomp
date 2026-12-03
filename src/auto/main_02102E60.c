@@ -12,7 +12,7 @@ extern s32 func_02092994(void *, s32);
 extern s32 func_02109444(void *);
 extern void func_021093b0(void *);
 
-s32 func_02102e60(void)
+s32 spawn_scene_objects(void)
 {
     typedef struct {
         s8 anim_mode;
