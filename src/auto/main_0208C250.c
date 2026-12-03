@@ -23,60 +23,61 @@ extern void func_020895a0(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_020a8810(void *, s32);
 extern void func_020896f4(s32, s32, s32, s32, s32, s32, s32);
 extern void func_020a994c(void *);
-void func_0208c250(s32 arg0, s32 arg1) {
-Unk14 s = data_02140db0;
-s8 *p = (s8 *)data_021600b0;
-if (arg1 == 1) {
-s8 flags = p[0x22a];
-if ((flags & 2) || (flags & 4)) {
-if (flags & 4) p[0x22a] &= ~4;
-func_020a3bbc(0x17);
-} else {func_020a3bbc(0x16);}
-s.data[2]=0;
-s.data[1]=0;
-s.data[3]=16;
-s.data[4]=14;
-s.data[5]=10;
-s.data[6]=80;
-s.data[8]=16;
-s.data[9]=14;
-func_021098ac(&s);
-func_020a3bbc(0x18);
-s.data[2]=0;
-s.data[1]=0;
-s.data[3]=8;
-s.data[4]=12;
-s.data[5]=0;
-s.data[6]=81;
-s.data[8]=8;
-s.data[9]=12;
-func_021098ac(&s);
+/* Draw entry-menu side buttons and arrows, clearing one-frame highlight pulses. */
+void func_0208c250(s32 showRight, s32 showLeft) {
+UiTexturedQuadWords quad = data_02140db0;
+s8 *menu = (s8 *)data_021600b0;
+if (showLeft == 1) {
+s8 flags = menu[UI_SIDE_LEFT_FLAGS];
+if ((flags & UI_BUTTON_HIGHLIGHTED) || (flags & UI_BUTTON_HIGHLIGHT_PULSE)) {
+if (flags & UI_BUTTON_HIGHLIGHT_PULSE) menu[UI_SIDE_LEFT_FLAGS] &= ~UI_BUTTON_HIGHLIGHT_PULSE;
+func_020a3bbc(UI_ENTRY_SIDE_TEXTURE_HIGHLIGHT);
+} else {func_020a3bbc(UI_ENTRY_SIDE_TEXTURE_NORMAL);}
+quad.data[UI_QUAD_SOURCE_Y]=0;
+quad.data[UI_QUAD_SOURCE_X]=0;
+quad.data[UI_QUAD_WIDTH]=16;
+quad.data[UI_QUAD_HEIGHT]=14;
+quad.data[UI_QUAD_X]=10;
+quad.data[UI_QUAD_Y]=80;
+quad.data[UI_QUAD_TEXTURE_WIDTH]=16;
+quad.data[UI_QUAD_TEXTURE_HEIGHT]=14;
+func_021098ac(&quad);
+func_020a3bbc(UI_ENTRY_SIDE_TEXTURE_ARROW);
+quad.data[UI_QUAD_SOURCE_Y]=0;
+quad.data[UI_QUAD_SOURCE_X]=0;
+quad.data[UI_QUAD_WIDTH]=8;
+quad.data[UI_QUAD_HEIGHT]=12;
+quad.data[UI_QUAD_X]=0;
+quad.data[UI_QUAD_Y]=81;
+quad.data[UI_QUAD_TEXTURE_WIDTH]=8;
+quad.data[UI_QUAD_TEXTURE_HEIGHT]=12;
+func_021098ac(&quad);
 }
-if (arg0 == 1) {
-s8 flags = p[0x236];
-if ((flags & 2) || (flags & 4)) {
-if (flags & 4) p[0x236] &= ~4;
-func_020a3bbc(0x17);
-} else {func_020a3bbc(0x16);}
-s.data[1]=16;
-s.data[2]=0;
-s.data[3]=16;
-s.data[4]=14;
-s.data[5]=231;
-s.data[6]=80;
-s.data[8]=16;
-s.data[9]=14;
-func_021098ac(&s);
-func_020a3bbc(0x18);
-s.data[1]=8;
-s.data[2]=0;
-s.data[3]=8;
-s.data[4]=12;
-s.data[5]=249;
-s.data[6]=81;
-s.data[8]=8;
-s.data[9]=12;
-func_021098ac(&s);
+if (showRight == 1) {
+s8 flags = menu[UI_SIDE_RIGHT_FLAGS];
+if ((flags & UI_BUTTON_HIGHLIGHTED) || (flags & UI_BUTTON_HIGHLIGHT_PULSE)) {
+if (flags & UI_BUTTON_HIGHLIGHT_PULSE) menu[UI_SIDE_RIGHT_FLAGS] &= ~UI_BUTTON_HIGHLIGHT_PULSE;
+func_020a3bbc(UI_ENTRY_SIDE_TEXTURE_HIGHLIGHT);
+} else {func_020a3bbc(UI_ENTRY_SIDE_TEXTURE_NORMAL);}
+quad.data[UI_QUAD_SOURCE_X]=16;
+quad.data[UI_QUAD_SOURCE_Y]=0;
+quad.data[UI_QUAD_WIDTH]=16;
+quad.data[UI_QUAD_HEIGHT]=14;
+quad.data[UI_QUAD_X]=231;
+quad.data[UI_QUAD_Y]=80;
+quad.data[UI_QUAD_TEXTURE_WIDTH]=16;
+quad.data[UI_QUAD_TEXTURE_HEIGHT]=14;
+func_021098ac(&quad);
+func_020a3bbc(UI_ENTRY_SIDE_TEXTURE_ARROW);
+quad.data[UI_QUAD_SOURCE_X]=8;
+quad.data[UI_QUAD_SOURCE_Y]=0;
+quad.data[UI_QUAD_WIDTH]=8;
+quad.data[UI_QUAD_HEIGHT]=12;
+quad.data[UI_QUAD_X]=249;
+quad.data[UI_QUAD_Y]=81;
+quad.data[UI_QUAD_TEXTURE_WIDTH]=8;
+quad.data[UI_QUAD_TEXTURE_HEIGHT]=12;
+func_021098ac(&quad);
 }
 }
 
