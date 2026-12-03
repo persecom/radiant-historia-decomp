@@ -15,6 +15,21 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Three nine-halfword rectangle templates form a full-height menu panel. */
+typedef struct MenuPanelRectTable { s16 data[27]; } MenuPanelRectTable;
+enum MenuPanelDrawConstants {
+    MENU_PANEL_FLIPPED = 0, MENU_PANEL_NORMAL = 1,
+    MENU_PANEL_RECT_COUNT = 3, MENU_PANEL_RECT_WORDS = 9,
+    MENU_PANEL_TEXTURE = 4,
+    MENU_PANEL_POLYGON_REGISTER = 0x040004a4,
+    MENU_PANEL_POLYGON_ATTRIBUTES = 0x1f00c0,
+    MENU_PANEL_COLOR_REGISTER = 0x04000480,
+    MENU_RECT_U = 1, MENU_RECT_V = 2,
+    MENU_RECT_U_SIZE = 3, MENU_RECT_V_SIZE = 4,
+    MENU_RECT_X = 5, MENU_RECT_Y = 6, MENU_RECT_Z = 7,
+    MENU_RECT_WIDTH = 8, MENU_RECT_HEIGHT = 9
+};
+
 /* Touch calibration stores offsets and raw-coordinate increments per screen pixel. */
 /* Prompt font atlas uses 13-pixel cells arranged in nine columns. */
 /* Particle archive records have a 256-byte header and 64-byte-aligned payloads. */
