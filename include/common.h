@@ -15,6 +15,25 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Grid-backed UI sprites: pixel position, local offset, 20.12 scale and source rectangle. */
+enum UiGridSpriteLayout {
+    UI_GRID_CREATE = 0, UI_GRID_UPDATE = 1, UI_GRID_CREATE_OVERLAY = 2,
+    UI_GRID_ROWS = 7, UI_GRID_COLUMNS = 8,
+    UI_GRID_ORIGIN_X = 0x44, UI_GRID_ORIGIN_Y = 0x48,
+    UI_GRID_ZOOM = 0x6c,
+    UI_GRID_BACKGROUND_LIST = 0x13d4, UI_GRID_OVERLAY_LIST = 0x13e0,
+    UI_SPRITE_X = 0, UI_SPRITE_Y = 4, UI_SPRITE_Z = 8,
+    UI_SPRITE_OFFSET_X = 0xc, UI_SPRITE_OFFSET_Y = 0x10, UI_SPRITE_OFFSET_Z = 0x14,
+    UI_SPRITE_SCALE_X = 0x18, UI_SPRITE_SCALE_Y = 0x1c,
+    UI_SPRITE_TEXTURE = 0x20, UI_SPRITE_ID = 0x22,
+    UI_SPRITE_COLUMN = 0x24, UI_SPRITE_ROW = 0x26,
+    UI_SPRITE_SOURCE_X = 0x28, UI_SPRITE_SOURCE_Y = 0x2a,
+    UI_SPRITE_WIDTH = 0x2c, UI_SPRITE_HEIGHT = 0x2e,
+    UI_SPRITE_FLAGS = 0x30, UI_SPRITE_NEXT = 0x38
+};
+/* Seven records of source x/y/width/height, offset x/y/z, texture and ID. */
+typedef struct UiGridOverlayLayout { s16 v[63]; } UiGridOverlayLayout;
+
 /* Battle scene view state and the actor links traversed when changing views. */
 enum BattleSceneViewLayout {
     BATTLE_VIEW_ACTIVE = 4,
