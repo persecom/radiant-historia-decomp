@@ -35,12 +35,13 @@ extern void *func_020a84b8(u32, u32);
 extern void func_020a8810(void *, u32);
 extern void *func_020a94b8(void *);
 extern void func_020a9830(void *, void *, u32, u32, u32, u32);
-void battle_ui_setup_panel(u8 *arg0, u32 arg1) {
+/* Configure a battle UI panel: load text resource and layout for the given display mode. */
+void battle_ui_setup_panel(u8 *panel, u32 mode) {
     u32 dark = 0x2d0000;
     u32 zero = 0;
-    u8 *self = arg0;
-    u32 mode = arg1;
-    switch (mode) {
+    u8 *self = panel;
+    u32 m = mode;
+    switch (m) {
     case 0:
         if (*(u8 **)(self + 4) == NULL) {
             *(u8 **)(self + 4) = func_020a84b8(4, 1);
@@ -97,15 +98,15 @@ void battle_ui_setup_panel(u8 *arg0, u32 arg1) {
     case 5: case 6: case 7: case 8: case 9:
         *(u8 **)(self + 4) = func_020a84b8(5, 2);
         func_020a8810(*(u8 **)(self + 4), 0x16);
-        if (mode == 5) {
+        if (m == 5) {
             *(u8 **)self = func_020a94b8(gStrBtlTutorialMess);
-        } else if (mode == 6) {
+        } else if (m == 6) {
             *(u8 **)self = func_020a94b8(gStrBtlTutorialMess2);
-        } else if (mode == 7) {
+        } else if (m == 7) {
             *(u8 **)self = func_020a94b8(gStrBtlTutorialMess3);
-        } else if (mode == 8) {
+        } else if (m == 8) {
             *(u8 **)self = func_020a94b8(gStrBtlTutorialMess4);
-        } else if (mode == 9) {
+        } else if (m == 9) {
             *(u8 **)self = func_020a94b8(gStrBtlTutorialMess5);
         }
         func_020a9830(self + 0xc, self + 0x40, 0xf0, 0x20, zero, zero);
@@ -159,15 +160,15 @@ void battle_ui_setup_panel(u8 *arg0, u32 arg1) {
             *(u8 **)(self + 4) = func_020a84b8(5, 2);
         }
         func_020a8810(*(u8 **)(self + 4), 0x16);
-        if (mode == 12) {
+        if (m == 12) {
             *(u8 **)self = func_020a94b8(gStrBtlTutorialMessB);
-        } else if (mode == 13) {
+        } else if (m == 13) {
             *(u8 **)self = func_020a94b8(gStrBtlTutorialMess2B);
-        } else if (mode == 15) {
+        } else if (m == 15) {
             *(u8 **)self = func_020a94b8(gStrBtlTutorialMess3B);
-        } else if (mode == 16) {
+        } else if (m == 16) {
             *(u8 **)self = func_020a94b8(gStrBtlTutorialMess4B);
-        } else if (mode == 17) {
+        } else if (m == 17) {
             *(u8 **)self = func_020a94b8(gStrBtlTutorialMess5B);
         }
         *(u32 *)(*(u8 **)(self + 4) + 0x44) = zero;
