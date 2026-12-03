@@ -39,6 +39,8 @@ extern void func_0200e314();
 #define BATTLE_GRID_TAKEN      1
 #define BATTLE_GRID_PLACED     (-1) /* unit status: successfully occupied */
 #define BATTLE_GRID_BLOCKED    26   /* unit status: needs free-slot search */
+#define BATTLE_GRID_UNIT_SETTLED 0x1 /* already at destination cell */
+#define BATTLE_GRID_UNIT_QUEUED  0x2 /* present in the priority queue */
 
 enum BattleGridShape {
     BATTLE_GRID_SHAPE_1x1 = 0,
