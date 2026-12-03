@@ -523,41 +523,42 @@ s32 func_020d8c30(void) {
     return func_020d0a40(3);
 }
 
+/* Shake the camera and pulse brightness, then fade both screens to white and advance battle flow. */
 void func_020d8c70(void) {
-    u8 *p = data_02160244;
-    u8 *node = func_020ddbcc(*(u16 *)(p + 0x116));
-    s32 timer;
+    u8 *battle = data_02160244;
+    u8 *actor = func_020ddbcc(*(u16 *)(battle + BATTLE_FLASH_ACTOR_ID));
+    s32 frame;
     func_020d907c();
     func_020d9090();
-    if (!(*(u16 *)(p + 0x112) & 1)) {
-        *(u16 *)(p + 0x114) = 0;
+    if (!(*(u16 *)(battle + BATTLE_FLASH_FLAGS) & 1)) {
+        *(u16 *)(battle + BATTLE_FLASH_FRAME) = 0;
         func_020d9d10(3, 0, 5);
-        *(u32 *)(node + 0x80) |= 0x80;
-        *(u16 *)(p + 0x112) |= 1;
+        *(u32 *)(actor + 0x80) |= 0x80;
+        *(u16 *)(battle + BATTLE_FLASH_FLAGS) |= 1;
     }
-    if (*(s16 *)(p + 0x114) == 90) func_0210d27c(0x92);
-    else if (*(s16 *)(p + 0x114) == 105) func_0210d27c(0x92);
-    else if (*(s16 *)(p + 0x114) == 120) func_0210d27c(0x93);
-    ++*(s16 *)(p + 0x114);
-    timer = *(volatile s16 *)(p + 0x114);
-    if (timer < 120) {
-        if (timer % 7 == 0 && timer < 60) func_0210d27c(0x91);
-        if (!(*(u16 *)(p + 0x112) & 2)) {
+    if (*(s16 *)(battle + BATTLE_FLASH_FRAME) == 90) func_0210d27c(0x92);
+    else if (*(s16 *)(battle + BATTLE_FLASH_FRAME) == 105) func_0210d27c(0x92);
+    else if (*(s16 *)(battle + BATTLE_FLASH_FRAME) == 120) func_0210d27c(0x93);
+    ++*(s16 *)(battle + BATTLE_FLASH_FRAME);
+    frame = *(volatile s16 *)(battle + BATTLE_FLASH_FRAME);
+    if (frame < BATTLE_FLASH_FINAL_FRAME) {
+        if (frame % 7 == 0 && frame < 60) func_0210d27c(0x91);
+        if (!(*(u16 *)(battle + BATTLE_FLASH_FLAGS) & 2)) {
             if (++data_02162814 > 16) {
                 data_02162814 = 16;
-                *(u16 *)(p + 0x112) |= 2;
+                *(u16 *)(battle + BATTLE_FLASH_FLAGS) |= 2;
             }
         } else {
             if (--data_02162814 < 0) {
                 data_02162814 = 0;
-                *(u16 *)(p + 0x112) &= 0xfffd;
+                *(u16 *)(battle + BATTLE_FLASH_FLAGS) &= 0xfffd;
             }
         }
     } else {
         if (++data_02162884 > 16) data_02162884 = 16;
         if (++data_02162814 > 16) data_02162814 = 16;
         if (data_02162814 == 16 && data_02162884 == 16) {
-            *(u16 *)(*(u8 **)p + 2) = 14;
+            *(u16 *)(*(u8 **)battle + 2) = 14;
             func_020d0a40(13);
             data_02160260[0x94] = 1;
             *(u32 *)(data_02160260 + 0x60) |= 0x20;
