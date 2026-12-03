@@ -15,6 +15,24 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Battle scene view state and the actor links traversed when changing views. */
+enum BattleSceneViewLayout {
+    BATTLE_VIEW_ACTIVE = 4,
+    BATTLE_VIEW_DISTANCE = 8,
+    BATTLE_VIEW_HEIGHT = 0xc,
+    BATTLE_VIEW_MODE = 0x10,
+    BATTLE_VIEW_TARGET = 0x14,
+    BATTLE_SCENE_ACTORS_AC = 0xac,
+    BATTLE_SCENE_ACTORS_B8 = 0xb8,
+    BATTLE_ACTOR_NEXT_AC = 0x16c,
+    BATTLE_ACTOR_NEXT_B8 = 0x174
+};
+enum BattleSceneViewMode {
+    BATTLE_VIEW_DEFAULT = 0,
+    BATTLE_VIEW_MODE_1 = 1,
+    BATTLE_VIEW_MODE_2 = 2
+};
+
 /* Camera-controller byte offsets; a negative shake timer keeps shaking indefinitely. */
 /* Item menu state shared by its list and confirmation screens. */
 /* Loaded 2D character instance prefix and transform fields. */
