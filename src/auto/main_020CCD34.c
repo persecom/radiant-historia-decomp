@@ -11,34 +11,35 @@ void *func_020cda08(u32, u16);
 void *func_020cdc8c(u16, u32);
 #pragma push
 #pragma opt_reorder off
-void func_020ccd34(s32 flag) {
-    Table_ccd34 a = data_02144660, b = data_02144658;
-    u8 *mgr = data_02160238;
-    u16 i, j, jj;
-    if (flag) {
-        for (i = 0; i < 3; i++) {
-            for (jj = a.v[i]; jj < a.v[i] + 11; jj++) ((u8 *)func_020cda08(2, jj))[2] = 0;
-            for (j = b.v[i]; j < b.v[i] + 5; j++) { u8 *p = func_020cdc8c(j, 2); if (p) p[2] = 0; }
-            func_020c738c(*(void **)(data_02160238 + 0x6f0 + i * 4), 1, 1);
+/* Switch save-slot widgets between the three-panel list and the enlarged selected panel. */
+void func_020ccd34(s32 showSelectedOnly) {
+    SavePanelIdTable spriteIds = data_02144660, numberIds = data_02144658;
+    u8 *saveUi = data_02160238;
+    u16 panelIndex, widgetId, spriteId;
+    if (showSelectedOnly) {
+        for (panelIndex = 0; panelIndex < 3; panelIndex++) {
+            for (spriteId = spriteIds.v[panelIndex]; spriteId < spriteIds.v[panelIndex] + 11; spriteId++) ((u8 *)func_020cda08(2, spriteId))[2] = 0;
+            for (widgetId = numberIds.v[panelIndex]; widgetId < numberIds.v[panelIndex] + 5; widgetId++) { u8 *numberWidget = func_020cdc8c(widgetId, 2); if (numberWidget) numberWidget[2] = 0; }
+            func_020c738c(*(void **)(data_02160238 + SAVE_PANEL_LABELS + panelIndex * 4), 1, 1);
         }
-        for (i = 0; i < 3; i++) *(s32 *)(mgr + 0x5b8 + i * 100) = 0;
-        for (j = a.v[3]; j < a.v[3] + 11; j++) ((u8 *)func_020cda08(2, j))[2] = 1;
-        for (j = b.v[3]; j < b.v[3] + 5; j++) { u8 *p = func_020cdc8c(j, 2); if (p) p[2] = 1; }
-        *(s32 *)(mgr + 0x6e4) = 1;
-        func_020ce170(3, mgr[0x708], 1);
+        for (panelIndex = 0; panelIndex < 3; panelIndex++) *(s32 *)(saveUi + SAVE_PANEL_OCCUPIED + panelIndex * SAVE_PANEL_STRIDE) = 0;
+        for (widgetId = spriteIds.v[3]; widgetId < spriteIds.v[3] + 11; widgetId++) ((u8 *)func_020cda08(2, widgetId))[2] = 1;
+        for (widgetId = numberIds.v[3]; widgetId < numberIds.v[3] + 5; widgetId++) { u8 *numberWidget = func_020cdc8c(widgetId, 2); if (numberWidget) numberWidget[2] = 1; }
+        *(s32 *)(saveUi + SAVE_PANEL_LARGE_VISIBLE) = 1;
+        func_020ce170(3, saveUi[SAVE_PANEL_SELECTED_SLOT], 1);
     } else {
-        for (i = 0; i < 3; i++) {
-            for (jj = a.v[i]; jj < a.v[i] + 11; jj++) {
-                ((u8 *)func_020cda08(2, jj))[2] = 1;
-                for (j = b.v[i]; j < b.v[i] + 5; j++) { u8 *p = func_020cdc8c(j, 2); if (p) p[2] = 1; }
+        for (panelIndex = 0; panelIndex < 3; panelIndex++) {
+            for (spriteId = spriteIds.v[panelIndex]; spriteId < spriteIds.v[panelIndex] + 11; spriteId++) {
+                ((u8 *)func_020cda08(2, spriteId))[2] = 1;
+                for (widgetId = numberIds.v[panelIndex]; widgetId < numberIds.v[panelIndex] + 5; widgetId++) { u8 *numberWidget = func_020cdc8c(widgetId, 2); if (numberWidget) numberWidget[2] = 1; }
             }
-            *(s32 *)(mgr + 0x5b8 + i * 100) = 1;
-            func_020ce170((u8)i, (u8)i, mgr[0x708] == i);
+            *(s32 *)(saveUi + SAVE_PANEL_OCCUPIED + panelIndex * SAVE_PANEL_STRIDE) = 1;
+            func_020ce170((u8)panelIndex, (u8)panelIndex, saveUi[SAVE_PANEL_SELECTED_SLOT] == panelIndex);
         }
         func_020c738c(*(void **)(data_02160238 + 0x6fc), 1, 1);
-        for (j = a.v[3]; j < a.v[3] + 11; j++) ((u8 *)func_020cda08(2, j))[2] = 0;
-        for (j = b.v[3]; j < b.v[3] + 5; j++) { u8 *p = func_020cdc8c(j, 2); if (p) p[2] = 0; }
-        *(s32 *)(mgr + 0x6e4) = 0;
+        for (widgetId = spriteIds.v[3]; widgetId < spriteIds.v[3] + 11; widgetId++) ((u8 *)func_020cda08(2, widgetId))[2] = 0;
+        for (widgetId = numberIds.v[3]; widgetId < numberIds.v[3] + 5; widgetId++) { u8 *numberWidget = func_020cdc8c(widgetId, 2); if (numberWidget) numberWidget[2] = 0; }
+        *(s32 *)(saveUi + SAVE_PANEL_LARGE_VISIBLE) = 0;
     }
 }
 #pragma pop
