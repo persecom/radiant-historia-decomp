@@ -1,5 +1,6 @@
 /* 23 functions from 0x020B44CC to 0x020B5364 (main), found by ds-decomp. */
 #include "common.h"
+#include "shop_ui.h"
 extern u8 *data_02162880,*data_02160c38,*data_02160244;
 extern s32 data_02162820[],data_021601d4;
 extern void func_020020f8(void *,void *,void *);
@@ -147,36 +148,37 @@ void func_020b45cc(void) {
     }
 }
 
+/* Advance shop opening, selection, submenu input, and the closing fade. */
 void func_020b4670(void) {
-u8 *p=func_020b3880();
+u8 *shop=func_020b3880();
 s32 result;
 func_020b3890();
-switch(*(s32 *)(p+0x3434)) {
-case 0: func_020aad6c(); *(s32 *)(p+0x3434)=1; break;
-case 1: if(func_020aad7c()==1) *(s32 *)(p+0x3434)=2; break;
-case 2:
-result=func_020ab024(p);
-if(result==0) result=func_020ac0b0(p);
-if(result==1) {func_020b45cc(); *(s32 *)(p+0x3434)=3;}
-else if(result==3) {*(s32 *)(p+0x3434)=5; *(s32 *)(p+0x343c)=8;}
+switch(*(s32 *)(shop+SHOP_PHASE)) {
+case SHOP_OPEN_MAIN: func_020aad6c(); *(s32 *)(shop+SHOP_PHASE)=SHOP_WAIT_MAIN; break;
+case SHOP_WAIT_MAIN: if(func_020aad7c()==1) *(s32 *)(shop+SHOP_PHASE)=SHOP_MAIN_INPUT; break;
+case SHOP_MAIN_INPUT:
+result=func_020ab024(shop);
+if(result==0) result=func_020ac0b0(shop);
+if(result==1) {func_020b45cc(); *(s32 *)(shop+SHOP_PHASE)=SHOP_WAIT_SUBMENU;}
+else if(result==3) {*(s32 *)(shop+SHOP_PHASE)=SHOP_FADE_OUT; *(s32 *)(shop+SHOP_DELAY)=8;}
 break;
-case 3: if(func_020aadf8()==1) *(s32 *)(p+0x3434)=4; break;
-case 4:
-result=func_020ab140(p,p+0x3442);
+case SHOP_WAIT_SUBMENU: if(func_020aadf8()==1) *(s32 *)(shop+SHOP_PHASE)=SHOP_SUBMENU_INPUT; break;
+case SHOP_SUBMENU_INPUT:
+result=func_020ab140(shop,shop+SHOP_SUBMENU_STATE);
 if(func_020b3a28()==1) func_020af2c8(1); else func_020af2c8(0);
-if(result==4) *(s32 *)(p+0x3434)=5;
-else if(result==3) {func_020aeda0(); *(s32 *)(p+0x3434)=0;}
+if(result==4) *(s32 *)(shop+SHOP_PHASE)=SHOP_FADE_OUT;
+else if(result==3) {func_020aeda0(); *(s32 *)(shop+SHOP_PHASE)=SHOP_OPEN_MAIN;}
 if(func_020b3d88()!=0) {func_020aae98();func_020aaf08();}
 break;
-case 5:
-if(--*(s32 *)(p+0x343c)<0) *(s32 *)(p+0x343c)=0;
-data_02162884 = (*(s32 *)(p+0x343c)<<4)/8-16;
-data_02162814 = (*(s32 *)(p+0x343c)<<4)/8-16;
-if(*(s32 *)(p+0x343c)==0) {func_020aeda0();func_020b459c();*(s32 *)(p+0x3434)=6;}
+case SHOP_FADE_OUT:
+if(--*(s32 *)(shop+SHOP_DELAY)<0) *(s32 *)(shop+SHOP_DELAY)=0;
+data_02162884 = (*(s32 *)(shop+SHOP_DELAY)<<4)/8-16;
+data_02162814 = (*(s32 *)(shop+SHOP_DELAY)<<4)/8-16;
+if(*(s32 *)(shop+SHOP_DELAY)==0) {func_020aeda0();func_020b459c();*(s32 *)(shop+SHOP_PHASE)=SHOP_COMPLETE;}
 break;
-case 6: *(s32 *)(p+0x3444)=1;break;
+case SHOP_COMPLETE: *(s32 *)(shop+SHOP_FINISHED)=1;break;
 }
-if(*(s32 *)(p+0x3434)>=1 && *(s32 *)(p+0x3434)<=5) func_020aac90();
+if(*(s32 *)(shop+SHOP_PHASE)>=1 && *(s32 *)(shop+SHOP_PHASE)<=5) func_020aac90();
 }
 
 void func_020b485c(void) {
