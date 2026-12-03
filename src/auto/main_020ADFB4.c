@@ -322,63 +322,67 @@ void func_020aea84(void) {
 
 extern u8 *func_020b4044(void);
 s32 func_020aeab0(u8 *menuState,u8 *detailPanel,s32 displayMode) {
- /* Populate both detail text rows for the selected item or alternate menu mode. */
- s32 one=1,zero=0;
- s16 baseY=*(s32 *)((u8 *)func_020ade60(one)+4)+135;
- u8 *selectedItem=func_020b4044();
- u32 textResource;
- if(displayMode==0) {
- if(*(u16 *)(selectedItem+4)) {
- s32 itemCategory=func_020b3f14(*(u16 *)(selectedItem+4));
- if(itemCategory==-1)return zero;
- func_020a994c(detailPanel+SELECTION_DETAIL_ROW1_TEXT);
- *(u32 *)(*(u8 **)(detailPanel+SELECTION_DETAIL_ROW1_OBJECT)+0x40)=one;
- func_020a8810(*(u32 *)(detailPanel+SELECTION_DETAIL_ROW1_OBJECT),24);
- *(s32 *)(*(u8 **)(detailPanel+SELECTION_DETAIL_ROW1_OBJECT)+0x4c)=SELECTION_DETAIL_TEXT_DEPTH;
- *(s32 *)(*(u8 **)(detailPanel+SELECTION_DETAIL_ROW1_OBJECT)+0x44)=SELECTION_DETAIL_TEXT_X;
- *(s32 *)(*(u8 **)(detailPanel+SELECTION_DETAIL_ROW1_OBJECT)+0x48)=(baseY+1)<<12;
- if((u32)(itemCategory-1)<=2)textResource=*(u32 *)(detailPanel+0x160);else textResource=*(u32 *)(detailPanel+0x15c);
- func_020a9610(detailPanel+SELECTION_DETAIL_ROW1_REQUEST,textResource,*(u16 *)(selectedItem+4),*(u32 *)(detailPanel+SELECTION_DETAIL_ROW1_OBJECT),zero,zero);
- func_020a98ac(detailPanel+SELECTION_DETAIL_ROW1_TEXT);
- func_020a98f4(detailPanel+SELECTION_DETAIL_ROW1_TEXT);
- func_020a994c(detailPanel+SELECTION_DETAIL_ROW2_TEXT);
- *(u32 *)(*(u8 **)(detailPanel+SELECTION_DETAIL_ROW2_OBJECT)+0x40)=1;
- func_020a8810(*(u32 *)(detailPanel+SELECTION_DETAIL_ROW2_OBJECT),22);
- *(s32 *)(*(u8 **)(detailPanel+SELECTION_DETAIL_ROW2_OBJECT)+0x4c)=SELECTION_DETAIL_TEXT_DEPTH;
- *(s32 *)(*(u8 **)(detailPanel+SELECTION_DETAIL_ROW2_OBJECT)+0x44)=SELECTION_DETAIL_TEXT_X;
- *(s32 *)(*(u8 **)(detailPanel+SELECTION_DETAIL_ROW2_OBJECT)+0x48)=(baseY+18)<<12;
- if((u32)(itemCategory-1)<=2)textResource=*(u32 *)(detailPanel+0x168);else textResource=*(u32 *)(detailPanel+0x164);
- func_020a9610(detailPanel+SELECTION_DETAIL_ROW2_REQUEST,textResource,*(u16 *)(selectedItem+4),*(u32 *)(detailPanel+SELECTION_DETAIL_ROW2_OBJECT),zero,zero);
- func_020a98ac(detailPanel+SELECTION_DETAIL_ROW2_TEXT);
- func_020a98f4(detailPanel+SELECTION_DETAIL_ROW2_TEXT);
- return 1;
- }
- *(u32 *)(*(u8 **)(detailPanel+SELECTION_DETAIL_ROW1_OBJECT)+0x40)=zero;
- *(u32 *)(*(u8 **)(detailPanel+SELECTION_DETAIL_ROW2_OBJECT)+0x40)=zero;
- }else{
- if(*(s32 *)(menuState+0x3438)!=2) {
- func_020a994c(detailPanel+SELECTION_DETAIL_ROW1_TEXT);
- *(u32 *)(*(u8 **)(detailPanel+SELECTION_DETAIL_ROW1_OBJECT)+0x40)=one;
- func_020a8810(*(u32 *)(detailPanel+SELECTION_DETAIL_ROW1_OBJECT),24);
- *(s32 *)(*(u8 **)(detailPanel+SELECTION_DETAIL_ROW1_OBJECT)+0x4c)=SELECTION_DETAIL_TEXT_DEPTH;
- *(s32 *)(*(u8 **)(detailPanel+SELECTION_DETAIL_ROW1_OBJECT)+0x44)=SELECTION_DETAIL_TEXT_X;
- *(s32 *)(*(u8 **)(detailPanel+SELECTION_DETAIL_ROW1_OBJECT)+0x48)=(baseY+1)<<12;
- func_020a9610(detailPanel+SELECTION_DETAIL_ROW1_REQUEST,*(u32 *)(detailPanel+0x13c),9,*(u32 *)(detailPanel+SELECTION_DETAIL_ROW1_OBJECT),zero,zero);
- func_020a98ac(detailPanel+SELECTION_DETAIL_ROW1_TEXT);
- func_020a98f4(detailPanel+SELECTION_DETAIL_ROW1_TEXT);
- }
- func_020a994c(detailPanel+SELECTION_DETAIL_ROW2_TEXT);
- *(u32 *)(*(u8 **)(detailPanel+SELECTION_DETAIL_ROW2_OBJECT)+0x40)=1;
- func_020a8810(*(u32 *)(detailPanel+SELECTION_DETAIL_ROW2_OBJECT),22);
- *(s32 *)(*(u8 **)(detailPanel+SELECTION_DETAIL_ROW2_OBJECT)+0x4c)=SELECTION_DETAIL_TEXT_DEPTH;
- *(s32 *)(*(u8 **)(detailPanel+SELECTION_DETAIL_ROW2_OBJECT)+0x44)=SELECTION_DETAIL_TEXT_X;
- *(s32 *)(*(u8 **)(detailPanel+SELECTION_DETAIL_ROW2_OBJECT)+0x48)=(baseY+18)<<12;
- if(menuState[0x3440]==0)textResource=*(u32 *)(detailPanel+0x140);else textResource=*(u32 *)(detailPanel+0x144);
- func_020a9610(detailPanel+SELECTION_DETAIL_ROW2_REQUEST,textResource,*(s32 *)(menuState+0x3438)+1,*(u32 *)(detailPanel+SELECTION_DETAIL_ROW2_OBJECT),zero,zero);
- func_020a98ac(detailPanel+SELECTION_DETAIL_ROW2_TEXT);
- func_020a98f4(detailPanel+SELECTION_DETAIL_ROW2_TEXT);
- }
- return 0;
+    /* Populate both detail text rows for the selected item or alternate menu mode. */
+    s32 one=1,zero=0;
+    s16 baseY=*(s32 *)((u8 *)func_020ade60(one)+4)+135;
+    u8 *selectedItem=func_020b4044();
+    u32 textResource;
+    if(displayMode==0) {
+        if(*(u16 *)(selectedItem+4)) {
+            s32 itemCategory=func_020b3f14(*(u16 *)(selectedItem+4));
+            if(itemCategory==-1)return zero;
+            func_020a994c(detailPanel+SELECTION_DETAIL_ROW1_TEXT);
+            *(u32 *)(*(u8 **)(detailPanel+SELECTION_DETAIL_ROW1_OBJECT)+0x40)=one;
+            func_020a8810(*(u32 *)(detailPanel+SELECTION_DETAIL_ROW1_OBJECT),24);
+            *(s32 *)(*(u8 **)(detailPanel+SELECTION_DETAIL_ROW1_OBJECT)+0x4c)=SELECTION_DETAIL_TEXT_DEPTH;
+            *(s32 *)(*(u8 **)(detailPanel+SELECTION_DETAIL_ROW1_OBJECT)+0x44)=SELECTION_DETAIL_TEXT_X;
+            *(s32 *)(*(u8 **)(detailPanel+SELECTION_DETAIL_ROW1_OBJECT)+0x48)=(baseY+1)<<12;
+            if((u32)(itemCategory-1)<=2)textResource=*(u32 *)(detailPanel+0x160);
+            else textResource=*(u32 *)(detailPanel+0x15c);
+            func_020a9610(detailPanel+SELECTION_DETAIL_ROW1_REQUEST,textResource,*(u16 *)(selectedItem+4),*(u32 *)(detailPanel+SELECTION_DETAIL_ROW1_OBJECT),zero,zero);
+            func_020a98ac(detailPanel+SELECTION_DETAIL_ROW1_TEXT);
+            func_020a98f4(detailPanel+SELECTION_DETAIL_ROW1_TEXT);
+            func_020a994c(detailPanel+SELECTION_DETAIL_ROW2_TEXT);
+            *(u32 *)(*(u8 **)(detailPanel+SELECTION_DETAIL_ROW2_OBJECT)+0x40)=1;
+            func_020a8810(*(u32 *)(detailPanel+SELECTION_DETAIL_ROW2_OBJECT),22);
+            *(s32 *)(*(u8 **)(detailPanel+SELECTION_DETAIL_ROW2_OBJECT)+0x4c)=SELECTION_DETAIL_TEXT_DEPTH;
+            *(s32 *)(*(u8 **)(detailPanel+SELECTION_DETAIL_ROW2_OBJECT)+0x44)=SELECTION_DETAIL_TEXT_X;
+            *(s32 *)(*(u8 **)(detailPanel+SELECTION_DETAIL_ROW2_OBJECT)+0x48)=(baseY+18)<<12;
+            if((u32)(itemCategory-1)<=2)textResource=*(u32 *)(detailPanel+0x168);
+            else textResource=*(u32 *)(detailPanel+0x164);
+            func_020a9610(detailPanel+SELECTION_DETAIL_ROW2_REQUEST,textResource,*(u16 *)(selectedItem+4),*(u32 *)(detailPanel+SELECTION_DETAIL_ROW2_OBJECT),zero,zero);
+            func_020a98ac(detailPanel+SELECTION_DETAIL_ROW2_TEXT);
+            func_020a98f4(detailPanel+SELECTION_DETAIL_ROW2_TEXT);
+            return 1;
+        }
+        *(u32 *)(*(u8 **)(detailPanel+SELECTION_DETAIL_ROW1_OBJECT)+0x40)=zero;
+        *(u32 *)(*(u8 **)(detailPanel+SELECTION_DETAIL_ROW2_OBJECT)+0x40)=zero;
+    }
+    else{
+        if(*(s32 *)(menuState+0x3438)!=2) {
+            func_020a994c(detailPanel+SELECTION_DETAIL_ROW1_TEXT);
+            *(u32 *)(*(u8 **)(detailPanel+SELECTION_DETAIL_ROW1_OBJECT)+0x40)=one;
+            func_020a8810(*(u32 *)(detailPanel+SELECTION_DETAIL_ROW1_OBJECT),24);
+            *(s32 *)(*(u8 **)(detailPanel+SELECTION_DETAIL_ROW1_OBJECT)+0x4c)=SELECTION_DETAIL_TEXT_DEPTH;
+            *(s32 *)(*(u8 **)(detailPanel+SELECTION_DETAIL_ROW1_OBJECT)+0x44)=SELECTION_DETAIL_TEXT_X;
+            *(s32 *)(*(u8 **)(detailPanel+SELECTION_DETAIL_ROW1_OBJECT)+0x48)=(baseY+1)<<12;
+            func_020a9610(detailPanel+SELECTION_DETAIL_ROW1_REQUEST,*(u32 *)(detailPanel+0x13c),9,*(u32 *)(detailPanel+SELECTION_DETAIL_ROW1_OBJECT),zero,zero);
+            func_020a98ac(detailPanel+SELECTION_DETAIL_ROW1_TEXT);
+            func_020a98f4(detailPanel+SELECTION_DETAIL_ROW1_TEXT);
+        }
+        func_020a994c(detailPanel+SELECTION_DETAIL_ROW2_TEXT);
+        *(u32 *)(*(u8 **)(detailPanel+SELECTION_DETAIL_ROW2_OBJECT)+0x40)=1;
+        func_020a8810(*(u32 *)(detailPanel+SELECTION_DETAIL_ROW2_OBJECT),22);
+        *(s32 *)(*(u8 **)(detailPanel+SELECTION_DETAIL_ROW2_OBJECT)+0x4c)=SELECTION_DETAIL_TEXT_DEPTH;
+        *(s32 *)(*(u8 **)(detailPanel+SELECTION_DETAIL_ROW2_OBJECT)+0x44)=SELECTION_DETAIL_TEXT_X;
+        *(s32 *)(*(u8 **)(detailPanel+SELECTION_DETAIL_ROW2_OBJECT)+0x48)=(baseY+18)<<12;
+        if(menuState[0x3440]==0)textResource=*(u32 *)(detailPanel+0x140);
+        else textResource=*(u32 *)(detailPanel+0x144);
+        func_020a9610(detailPanel+SELECTION_DETAIL_ROW2_REQUEST,textResource,*(s32 *)(menuState+0x3438)+1,*(u32 *)(detailPanel+SELECTION_DETAIL_ROW2_OBJECT),zero,zero);
+        func_020a98ac(detailPanel+SELECTION_DETAIL_ROW2_TEXT);
+        func_020a98f4(detailPanel+SELECTION_DETAIL_ROW2_TEXT);
+    }
+    return 0;
 }
 
 void func_020aed5c(s32 arg0) {
