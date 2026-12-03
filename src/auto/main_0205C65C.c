@@ -14,7 +14,7 @@ extern void func_0205baf8(void *);
 
 extern void func_0205bc60(void *, u8 *, s32);
 extern void actor_set_anim_state(void *, s32, s32);
-extern void func_0205aa34(void *, s32);
+extern void actor_apply_dot_effects(void *, s32);
 extern void func_020020f8(void *, void *, void *);
 extern void *func_0205bad4(void *);
 extern s32 func_020dde4c(s32);
@@ -175,7 +175,7 @@ s32 zero = 0;
 arg0[0] = arg0[6]; arg0[1] = arg0[7]; arg0[2] = arg0[8];
 arg0[12] = zero; arg0[13] = zero; arg0[14] = zero;
 if (((u8 *)arg0)[0x104]) actor_set_anim_state(arg0,zero,zero);
-func_0205aa34(arg0,2);
+actor_apply_dot_effects(arg0,2);
 *(s32 *)(p+0x24)=0;
 } else func_020020f8(arg0, arg0 + 12, arg0);
 }

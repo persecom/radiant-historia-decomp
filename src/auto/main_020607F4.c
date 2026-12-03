@@ -22,7 +22,7 @@ extern s32 func_020dde4c(u32);
 extern void func_020de0a8(void *);
 extern void func_020bfff4(u16);
 extern void func_020223f8(void *, s32);
-extern void func_0205aa34(void *, s32);
+extern void actor_apply_dot_effects(void *, s32);
 
 u32 *func_0202c5a0(u8 *);
 extern void func_0205bc60(u8 *, u8 *, s32);
@@ -424,7 +424,7 @@ void func_020614e0(u8 *p) {
     *(s32 *)(p + 0x30) = zero;
     *(s32 *)(p + 0x34) = zero;
     *(s32 *)(p + 0x38) = zero;
-    func_0205aa34(p, 0xa);
+    actor_apply_dot_effects(p, 0xa);
     *(s32 *)(r + 0x24) = zero;
 }
 

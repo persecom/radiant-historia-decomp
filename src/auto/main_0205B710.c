@@ -324,7 +324,7 @@ func_02031498(arg0);
 if(*(volatile s8 *)(sub+0x50)<=0) {
 func_020223f8(sub,zero);
 if(*(s32 *)arg0==*(s32 *)(arg0+0x18) && *(s32 *)(arg0+8)==*(s32 *)(arg0+0x20) && *(s32 *)(arg0+4)==0x20000) {
-if(*(u16 *)(sub+0x1e)&0x100) func_0205aa34(arg0,20);
+if(*(u16 *)(sub+0x1e)&0x100) actor_apply_dot_effects(arg0,20);
 *(s32 *)(sub+0x24)=zero;
 return;
 }
@@ -386,9 +386,9 @@ func_020de0a8(arg0);
 *(s32 *)(p + 0x24) = 20;
 if (*(u16 *)(p + 0x1e) & 0x40) {
 *(u16 *)(p + 0x1e) &= 0xffbf;
-func_0205aa34(arg0, zero);
+actor_apply_dot_effects(arg0, zero);
 }
-if (*(u16 *)(p + 0x1e) & 0x100) func_0205aa34(arg0, 30);
+if (*(u16 *)(p + 0x1e) & 0x100) actor_apply_dot_effects(arg0, 30);
 } else func_020020f8(arg0, arg0 + 12, arg0);
 }
 

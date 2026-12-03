@@ -116,7 +116,7 @@ void func_0205a8c8(void) {
 
 extern u8 *data_02160258;
 extern void func_020a5ce4(void *);
-void func_0205aa34(u8 *arg0) {
+void actor_apply_dot_effects(u8 *arg0) {
     u8 *st = *(u8 **)(arg0 + 0x128);
     u8 *list;
     u8 *node;
