@@ -45,86 +45,87 @@ extern void func_021091b4(void);
 s32 func_02089f94(u8 *, s32, s32, u32 *);
 void func_0208a168(u8 *, s32, s32, u32 *);
 void func_0208a1a0(s32);
-void func_02089bb0(s32 mode, s32 arg1) {
-    u16 i;
-    void *stream;
+/* Rebuild the owned-item list and scrollbar for the selected inventory category. */
+void func_02089bb0(s32 category, s32 reloadMessages) {
+    u16 itemId;
+    void *csv;
 
-    *(u16 *)(data_0216010c + 0x50d4) = 0;
-    data_0216010c[0x50d6] = 0;
-    data_0216010c[0x50d7] = data_0216010c[0x50d6];
+    *(u16 *)(data_0216010c + INVENTORY_LIST_COUNT) = 0;
+    data_0216010c[INVENTORY_LIST_SELECTION] = 0;
+    data_0216010c[INVENTORY_LIST_TOP] = data_0216010c[INVENTORY_LIST_SELECTION];
 
-    if (arg1 == 1) {
-        void **p = *(void ***)(data_0216010c + 0x48);
-        if (p != NULL && *p != NULL) func_020a9544(p);
-        p = *(void ***)(data_0216010c + 0x4c);
-        if (p != NULL && *p != NULL) func_020a9544(p);
+    if (reloadMessages == 1) {
+        void **messageFile = *(void ***)(data_0216010c + 0x48);
+        if (messageFile != NULL && *messageFile != NULL) func_020a9544(messageFile);
+        messageFile = *(void ***)(data_0216010c + 0x4c);
+        if (messageFile != NULL && *messageFile != NULL) func_020a9544(messageFile);
     }
 
     func_02108ffc();
-    func_02013878(data_0216010c + 0x5570, 0, 0x2ee0);
+    func_02013878(data_0216010c + INVENTORY_LIST_ENTRIES, 0, INVENTORY_LIST_BUFFER_SIZE);
 
-    switch (mode) {
-    case 0:
-        stream = func_021092d8(data_0214860c);
-        for (i = 1; i < 0x33; i++) {
-            if (func_02022068(i) != 0) {
-                u8 *p = data_0216010c;
-                *(u16 *)(p + *(s16 *)(p + 0x50d4) * 100 + 0x5570) = i;
+    switch (category) {
+    case INVENTORY_LIST_ITEMS:
+        csv = func_021092d8(data_0214860c);
+        for (itemId = 1; itemId < 0x33; itemId++) {
+            if (func_02022068(itemId) != 0) {
+                u8 *menuState = data_0216010c;
+                *(u16 *)(menuState + *(s16 *)(menuState + INVENTORY_LIST_COUNT) * INVENTORY_LIST_ENTRY_SIZE + INVENTORY_LIST_ENTRIES) = itemId;
                 {
-                    u8 *q = data_0216010c;
-                    u32 result = func_02022068(i);
-                    *(u8 *)(q + *(s16 *)(q + 0x50d4) * 100 + 0x5572) = result;
+                    u8 *quantityState = data_0216010c;
+                    u32 quantity = func_02022068(itemId);
+                    *(u8 *)(quantityState + *(s16 *)(quantityState + INVENTORY_LIST_COUNT) * INVENTORY_LIST_ENTRY_SIZE + INVENTORY_LIST_QUANTITY) = quantity;
                 }
-                func_02089f94(data_0216010c + 0x5574 + *(s16 *)(data_0216010c + 0x50d4) * 100, i, 5, stream);
-                (*(s16 *)(data_0216010c + 0x50d4))++;
+                func_02089f94(data_0216010c + INVENTORY_LIST_ITEM_DATA + *(s16 *)(data_0216010c + INVENTORY_LIST_COUNT) * INVENTORY_LIST_ENTRY_SIZE, itemId, 5, csv);
+                (*(s16 *)(data_0216010c + INVENTORY_LIST_COUNT))++;
             }
         }
-        if (stream != 0) func_021093b0(stream);
-        func_02015a3c(data_0216010c + 0x5570, *(s16 *)(data_0216010c + 0x50d4), 100, func_02089b38);
-        if (arg1 == 1) {
+        if (csv != 0) func_021093b0(csv);
+        func_02015a3c(data_0216010c + INVENTORY_LIST_ENTRIES, *(s16 *)(data_0216010c + INVENTORY_LIST_COUNT), INVENTORY_LIST_ENTRY_SIZE, func_02089b38);
+        if (reloadMessages == 1) {
             *(void **)(data_0216010c + 0x48) = func_020a94b8(data_02148628);
             *(void **)(data_0216010c + 0x4c) = func_020a94b8(data_02148630);
         }
         break;
-    case 1:
-        stream = func_021092d8(data_02148638);
-        for (i = 0xc9; i < 0x10f; i++) {
-            if (func_02022068(i) != 0) {
-                u8 *p = data_0216010c;
-                *(u16 *)(p + *(s16 *)(p + 0x50d4) * 100 + 0x5570) = i;
+    case INVENTORY_LIST_VALUABLES:
+        csv = func_021092d8(data_02148638);
+        for (itemId = 0xc9; itemId < 0x10f; itemId++) {
+            if (func_02022068(itemId) != 0) {
+                u8 *menuState = data_0216010c;
+                *(u16 *)(menuState + *(s16 *)(menuState + INVENTORY_LIST_COUNT) * INVENTORY_LIST_ENTRY_SIZE + INVENTORY_LIST_ENTRIES) = itemId;
                 {
-                    u8 *q = data_0216010c;
-                    u32 result = func_02022068(i);
-                    *(u8 *)(q + *(s16 *)(q + 0x50d4) * 100 + 0x5572) = result;
+                    u8 *quantityState = data_0216010c;
+                    u32 quantity = func_02022068(itemId);
+                    *(u8 *)(quantityState + *(s16 *)(quantityState + INVENTORY_LIST_COUNT) * INVENTORY_LIST_ENTRY_SIZE + INVENTORY_LIST_QUANTITY) = quantity;
                 }
-                func_0208a168(data_0216010c + 0x5574 + *(s16 *)(data_0216010c + 0x50d4) * 100, i, 5, stream);
-                (*(s16 *)(data_0216010c + 0x50d4))++;
+                func_0208a168(data_0216010c + INVENTORY_LIST_ITEM_DATA + *(s16 *)(data_0216010c + INVENTORY_LIST_COUNT) * INVENTORY_LIST_ENTRY_SIZE, itemId, 5, csv);
+                (*(s16 *)(data_0216010c + INVENTORY_LIST_COUNT))++;
             }
         }
-        if (stream != 0) func_021093b0(stream);
-        func_02015a3c(data_0216010c + 0x5570, *(s16 *)(data_0216010c + 0x50d4), 100, func_02089b38);
-        if (arg1 == 1) {
+        if (csv != 0) func_021093b0(csv);
+        func_02015a3c(data_0216010c + INVENTORY_LIST_ENTRIES, *(s16 *)(data_0216010c + INVENTORY_LIST_COUNT), INVENTORY_LIST_ENTRY_SIZE, func_02089b38);
+        if (reloadMessages == 1) {
             *(void **)(data_0216010c + 0x48) = func_020a94b8(data_02148650);
             *(void **)(data_0216010c + 0x4c) = func_020a94b8(data_0214865c);
         }
         break;
-    case 2:
+    case INVENTORY_LIST_WEAPONS:
         func_0208a1a0(0);
-        if (arg1 == 1) {
+        if (reloadMessages == 1) {
             *(void **)(data_0216010c + 0x48) = func_020a94b8(data_0214866c);
             *(void **)(data_0216010c + 0x4c) = func_020a94b8(data_02148674);
         }
         break;
-    case 3:
+    case INVENTORY_LIST_ARMOR:
         func_0208a1a0(1);
-        if (arg1 == 1) {
+        if (reloadMessages == 1) {
             *(void **)(data_0216010c + 0x48) = func_020a94b8(data_02148680);
             *(void **)(data_0216010c + 0x4c) = func_020a94b8(data_02148688);
         }
         break;
-    case 4:
+    case INVENTORY_LIST_ACCESSORIES:
         func_0208a1a0(2);
-        if (arg1 == 1) {
+        if (reloadMessages == 1) {
             *(void **)(data_0216010c + 0x48) = func_020a94b8(data_02148694);
             *(void **)(data_0216010c + 0x4c) = func_020a94b8(data_0214869c);
         }
@@ -133,14 +134,14 @@ void func_02089bb0(s32 mode, s32 arg1) {
         break;
     }
 
-    if (*(s16 *)(data_0216010c + 0x50d4) <= 6) {
-        data_0216010c[0x50d8] = 0x4e;
+    if (*(s16 *)(data_0216010c + INVENTORY_LIST_COUNT) <= 6) {
+        data_0216010c[INVENTORY_LIST_SCROLL_SIZE] = 0x4e;
     } else {
-        data_0216010c[0x50d8] = 0x1d4 / *(s16 *)(data_0216010c + 0x50d4);
+        data_0216010c[INVENTORY_LIST_SCROLL_SIZE] = 0x1d4 / *(s16 *)(data_0216010c + INVENTORY_LIST_COUNT);
         {
-            u8 *p = data_0216010c;
-            p += 0x5000;
-            if (p[0xd8] < 8) p[0xd8] = 8;
+            u8 *menuState = data_0216010c;
+            menuState += 0x5000;
+            if (menuState[0xd8] < 8) menuState[0xd8] = 8;
         }
     }
 
