@@ -115,20 +115,21 @@ case 6:return (s16)(*(s16 *)((u8 *)candidateEquipment+80)-equippedStats.value[6]
 case 7:return (s16)(*(s16 *)((u8 *)candidateEquipment+82)-equippedStats.value[7]);
 }
 }
-void func_02080930(u8 arg) {
-u8 *p=NULL;
-p=func_02021f10(func_02085110(arg));
-*(s16 *)(p+36)=(s16)(*(s16 *)(p+260) + (*(s16 *)(p+226) + (*(s16 *)(p+192) + (*(s16 *)(p+124) + *(s16 *)(p+158)))));
-*(s16 *)(p+38)=(s16)(*(s16 *)(p+262) + (*(s16 *)(p+228) + (*(s16 *)(p+194) + (*(s16 *)(p+126) + *(s16 *)(p+160)))));
-*(s16 *)(p+40)=(s16)(*(s16 *)(p+264) + (*(s16 *)(p+230) + (*(s16 *)(p+196) + (*(s16 *)(p+128) + *(s16 *)(p+162)))));
-*(s16 *)(p+44)=(s16)(*(s16 *)(p+266) + (*(s16 *)(p+232) + (*(s16 *)(p+198) + (*(s16 *)(p+130) + *(s16 *)(p+164)))));
-*(s16 *)(p+42)=(s16)(*(s16 *)(p+268) + (*(s16 *)(p+234) + (*(s16 *)(p+200) + (*(s16 *)(p+132) + *(s16 *)(p+166)))));
-*(s16 *)(p+46)=(s16)(*(s16 *)(p+270) + (*(s16 *)(p+236) + (*(s16 *)(p+202) + (*(s16 *)(p+134) + *(s16 *)(p+168)))));
-*(s16 *)(p+48)=(s16)(*(s16 *)(p+272) + (*(s16 *)(p+238) + (*(s16 *)(p+204) + (*(s16 *)(p+136) + *(s16 *)(p+170)))));
-*(s16 *)(p+50)=(s16)(*(s16 *)(p+274) + (*(s16 *)(p+240) + (*(s16 *)(p+206) + (*(s16 *)(p+138) + *(s16 *)(p+172)))));
-if(*(u16 *)(p+16) > *(u16 *)(p+18) + *(s16 *)(p+36)) *(u16 *)(p+16)=(u16)(*(u16 *)(p+18) + *(s16 *)(p+36));
-if(*(u16 *)(p+20) > *(u16 *)(p+22) + *(s16 *)(p+38)) *(u16 *)(p+20)=(u16)(*(u16 *)(p+22) + *(s16 *)(p+38));
-}
+/* Sum the five equipment stat contributions and clamp current HP and MP to their adjusted maxima. */
+void func_02080930(u8 partySlot) {
+u8 *character=NULL;
+    character=func_02021f10(func_02085110(partySlot));
+    *(s16 *)(character+PARTY_BONUS_HP)=(s16)(*(s16 *)(character+260) + (*(s16 *)(character+226) + (*(s16 *)(character+192) + (*(s16 *)(character+124) + *(s16 *)(character+158)))));
+    *(s16 *)(character+PARTY_BONUS_MP)=(s16)(*(s16 *)(character+262) + (*(s16 *)(character+228) + (*(s16 *)(character+194) + (*(s16 *)(character+126) + *(s16 *)(character+160)))));
+    *(s16 *)(character+40)=(s16)(*(s16 *)(character+264) + (*(s16 *)(character+230) + (*(s16 *)(character+196) + (*(s16 *)(character+128) + *(s16 *)(character+162)))));
+    *(s16 *)(character+44)=(s16)(*(s16 *)(character+266) + (*(s16 *)(character+232) + (*(s16 *)(character+198) + (*(s16 *)(character+130) + *(s16 *)(character+164)))));
+    *(s16 *)(character+42)=(s16)(*(s16 *)(character+268) + (*(s16 *)(character+234) + (*(s16 *)(character+200) + (*(s16 *)(character+132) + *(s16 *)(character+166)))));
+    *(s16 *)(character+46)=(s16)(*(s16 *)(character+270) + (*(s16 *)(character+236) + (*(s16 *)(character+202) + (*(s16 *)(character+134) + *(s16 *)(character+168)))));
+    *(s16 *)(character+48)=(s16)(*(s16 *)(character+272) + (*(s16 *)(character+238) + (*(s16 *)(character+204) + (*(s16 *)(character+136) + *(s16 *)(character+170)))));
+    *(s16 *)(character+50)=(s16)(*(s16 *)(character+274) + (*(s16 *)(character+240) + (*(s16 *)(character+206) + (*(s16 *)(character+138) + *(s16 *)(character+172)))));
+    if(*(u16 *)(character+PARTY_CURRENT_HP) > *(u16 *)(character+PARTY_MAX_HP) + *(s16 *)(character+PARTY_BONUS_HP)) *(u16 *)(character+PARTY_CURRENT_HP)=(u16)(*(u16 *)(character+PARTY_MAX_HP) + *(s16 *)(character+PARTY_BONUS_HP));
+    if(*(u16 *)(character+PARTY_CURRENT_MP) > *(u16 *)(character+PARTY_MAX_MP) + *(s16 *)(character+PARTY_BONUS_MP)) *(u16 *)(character+PARTY_CURRENT_MP)=(u16)(*(u16 *)(character+PARTY_MAX_MP) + *(s16 *)(character+PARTY_BONUS_MP));
+    }
 
 void func_02080b58(u32 arg0) {
     u8 *p = NULL;
