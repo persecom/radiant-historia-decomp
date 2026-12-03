@@ -131,10 +131,11 @@ void func_0203c998(void) {
  func_020e86c0(14);
 }
 #pragma pop
+/* Handles input for battle UI Change unit picker (state 14): B cancel, Select toggles gauge, Up/Down move cursor, A confirms. */
 void battle_ui_change_input(void) {
 u8 *screen=*(u8 **)(data_02160a74+0x94);
 s32 zero=0, one=1;
-s32 changed=zero;
+s32 gauge_toggled=zero;
 *(u32 *)(data_02160a74+0x58)|=0x80000;
 if(*(s16 *)(data_02160110+0xde)<*(s16 *)(data_02160110+0xe2))
 *(s16 *)(data_02160110+0xde)=*(s16 *)(data_02160110+0xe2);
@@ -142,12 +143,12 @@ if(!func_020df38c(3,0x384000) && ((data_021626a8&2)||func_02064b84(4,0x80,0x12,0
 func_020df38c(1,1); func_0210d27c(5); func_020e86c0(15);
 }
 if(!func_020df38c(3,0x380001) && ((data_021626a8&0x400)||func_02064b84(0xcf,4,0x2d,0xe)) && !data_0216011c) {
-u8 *p; u32 bits;
+u8 *battle; u32 gauge_on;
 func_020df38c(one,0x4000); *(u32 *)(data_02160a74+0x19c)=0x4000;
-p=data_02160a74; bits=*(u32 *)(p+0x58)&0x4000;
-if(bits) {*(u32 *)(p+0x58)&=~0x4000; func_020e8410(one,2,0);}
-else if(bits==0) {*(u32 *)(p+0x58)|=0x4000; func_020e8410(one,2,one);}
-changed=1; func_0210d27c(1);
+battle=data_02160a74; gauge_on=*(u32 *)(battle+0x58)&0x4000;
+if(gauge_on) {*(u32 *)(battle+0x58)&=~0x4000; func_020e8410(one,2,0);}
+else if(gauge_on==0) {*(u32 *)(battle+0x58)|=0x4000; func_020e8410(one,2,one);}
+gauge_toggled=1; func_0210d27c(1);
 }
 if(!func_020df38c(3,0x304001) && ((data_021626a6&0x40)||func_02064b84(0xb,0x2f,0x94,0xe))) {
 func_020df38c(1,0x80000); *(u32 *)(data_02160a74+0x19c)=0x80000; func_0210d27c(0x1f);
@@ -156,22 +157,22 @@ if(*(s16 *)(data_02160110+0xde)<*(s16 *)(data_02160110+0xe2)) *(s16 *)(data_0216
 {
 u8 *left=func_02032254((u16)(*(s16 *)(data_02160110+0xb6)-1));
 u8 *right=func_02032254((u16)(*(s16 *)(data_02160110+0xde)+1));
-u8 *obj=*(u8 **)right;
-s32 selector=*(s8 *)(data_02160a74+0x1ca);
-if(selector==0) {
+u8 *unit=*(u8 **)right;
+s32 filter=*(s8 *)(data_02160a74+0x1ca);
+if(filter==0) {
 data_02160a74[0x1c3]=0;
 if(*(u32 *)left==*(u32 *)right) {
 data_02160a74[0x1c3]=one; func_020a8810(*(void **)(screen+4),23);
 }else func_020a8810(*(void **)(screen+4),20);
 }else {
-if(selector<=-1) {
+if(filter<=-1) {
 data_02160a74[0x1c3]=zero;
-if(**(u8 **)(obj+0x118)!=1) {
+if(**(u8 **)(unit+0x118)!=1) {
 data_02160a74[0x1c3]=one; func_020a8810(*(void **)(screen+4),23);
 }else func_020a8810(*(void **)(screen+4),20);
 }else {
 data_02160a74[0x1c3]=zero;
-if(*(u16 *)(obj+0x90)!=data_02160a74[0x1ca]) {
+if(*(u16 *)(unit+0x90)!=data_02160a74[0x1ca]) {
 data_02160a74[0x1c3]=one; func_020a8810(*(void **)(screen+4),23);
 }else func_020a8810(*(void **)(screen+4),20);
 }
@@ -185,22 +186,22 @@ if(*(s16 *)(data_02160110+0xde)>8) *(s16 *)(data_02160110+0xde)=*(s16 *)(data_02
 {
 u8 *left=func_02032254((u16)(*(s16 *)(data_02160110+0xb6)-1));
 u8 *right=func_02032254((u16)(*(s16 *)(data_02160110+0xde)+1));
-u8 *obj=*(u8 **)right;
-s32 selector=*(s8 *)(data_02160a74+0x1ca);
-if(selector==0) {
+u8 *unit=*(u8 **)right;
+s32 filter=*(s8 *)(data_02160a74+0x1ca);
+if(filter==0) {
 data_02160a74[0x1c3]=0;
 if(*(u32 *)left==*(u32 *)right) {
 data_02160a74[0x1c3]=one; func_020a8810(*(void **)(screen+4),23);
 }else func_020a8810(*(void **)(screen+4),20);
 }else {
-if(selector<=-1) {
+if(filter<=-1) {
 data_02160a74[0x1c3]=zero;
-if(**(u8 **)(obj+0x118)!=1) {
+if(**(u8 **)(unit+0x118)!=1) {
 data_02160a74[0x1c3]=one; func_020a8810(*(void **)(screen+4),23);
 }else func_020a8810(*(void **)(screen+4),20);
 }else {
 data_02160a74[0x1c3]=zero;
-if(*(u16 *)(obj+0x90)!=data_02160a74[0x1ca]) {
+if(*(u16 *)(unit+0x90)!=data_02160a74[0x1ca]) {
 data_02160a74[0x1c3]=one; func_020a8810(*(void **)(screen+4),23);
 }else func_020a8810(*(void **)(screen+4),20);
 }
@@ -209,21 +210,21 @@ data_02160a74[0x1c3]=one; func_020a8810(*(void **)(screen+4),23);
 }
 if(!func_020df38c(3,0x384001) && ((data_021626a8&1)||func_02064b84(0xb,0x41,0x94,0xe))) {
 if(data_02160a74[0x1c3]==0) {
-u8 *left,*right,*obj; s32 selector;
+u8 *left,*right,*unit; s32 filter;
 func_020df38c(1,0x100000); *(u32 *)(data_02160a74+0x19c)=0x100000;
 left=func_02032254((u16)(*(s16 *)(data_02160110+0xb6)-1));
 right=func_02032254((u16)(*(s16 *)(data_02160110+0xde)+1));
-obj=*(u8 **)right;
+unit=*(u8 **)right;
 func_0210d27c(0x77);
-selector=*(s8 *)(data_02160a74+0x1ca);
-if(selector==0) {
+filter=*(s8 *)(data_02160a74+0x1ca);
+if(filter==0) {
 if(*(u32 *)left!=*(u32 *)right) {func_020e24bc(screen,0x3e,0x43,0xb,zero);func_020e86c0(16);}
-}else if(selector<=-1) {
+}else if(filter<=-1) {
 data_02160a74[0x1c3]=zero;
-if(**(u8 **)(obj+0x118)==1) {func_020e24bc(screen,0x3e,0x43,0xb,zero);func_020e86c0(16);}
-}else if(*(u16 *)(obj+0x90)==(u8)selector) {func_020e24bc(screen,0x3e,0x43,0xb,zero);func_020e86c0(16);}
+if(**(u8 **)(unit+0x118)==1) {func_020e24bc(screen,0x3e,0x43,0xb,zero);func_020e86c0(16);}
+}else if(*(u16 *)(unit+0x90)==(u8)filter) {func_020e24bc(screen,0x3e,0x43,0xb,zero);func_020e86c0(16);}
 }else func_0210d27c(7);
 }
-if(changed) func_020e8504(8);
+if(gauge_toggled) func_020e8504(8);
 }
 
