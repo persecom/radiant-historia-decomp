@@ -421,49 +421,92 @@ void func_021386f0(void *arg0) {
 }
 
 void func_02138a60(u8 *);
-/* Initialize ACSSND decoders and faders in the caller's work area. */
-s32 func_02138704(u8 *sound, const InitParams *params, u8 *work, s32 workSize) {
-s32 decoderIndex;
-s32 workUsed=0;
-
-if (*(s32 *)(sound+0x58)==1 || *(s32 *)(sound+0x5c)==1) {func_02126c20(data_0215c840); return 0;}
-func_021390fc(sound);
-*(s32 *)(sound+0x5c)=1;
-*(InitParams *)(sound+0x80)=*params;
-{
-s32 decoderConfig[3]={0,0,0};
-decoderConfig[0]=params->v[1];
-if(params->v[7]==1) decoderConfig[1]=params->v[3]; else decoderConfig[1]=1;
-decoderConfig[2]=params->v[9];
-if(params->v[6]==1){*(s32 *)(sound+0x64)=1;*(s32 *)(sound+0xa8)=2;}
-else {*(s32 *)(sound+0x64)=0;*(s32 *)(sound+0xa8)=1;}
-for(decoderIndex=0;decoderIndex<*(s32 *)(sound+0xa8);decoderIndex++){
-if(params->v[7]==0){
-void *decoder; s32 decoderWorkSize;
-decoder=func_021273a8(work+workUsed,12);
-*(void **)(sound+decoderIndex*4)=decoder;
-if(!decoder){func_02126c20(data_0215c870);func_02138a60(sound);return 0;}
-workUsed+=12;
-if(params->v[9]) decoderWorkSize=0x2900+params->v[4]*((((params->v[0]+1)*((params->v[2]/1000*2500)/16)+2048)/2048)*2048+36);
-else {s32 channelOverhead=params->v[1]*5216; s32 channelScale=params->v[1]*2500; decoderWorkSize=params->v[4]*((((params->v[0]+1)*((params->v[2]/1000*channelScale)/16)+2048)/2048)*2048+36)+(channelOverhead<<1)+64;}
-if(!((s32 (*)(void *,void *,void *,s32))(*(u32 **)decoder)[0])(decoder,decoderConfig,work+workUsed,decoderWorkSize)){func_02126c20(data_0215c8a8);func_02138a60(sound);return 0;}
-*(void **)(sound+decoderIndex*12+0x18)=*(void **)(sound+decoderIndex*4);
-workUsed+=decoderWorkSize;
-}
-*(void **)(sound+decoderIndex*12+0x20)=func_02126c2c(work+workUsed,68);
-if(!*(void **)(sound+decoderIndex*12+0x20)){func_02126c20(data_0215c8e0);func_02138a60(sound);return 0;}
-workUsed+=68;
-}
-}
-decoderIndex=0; *(s32 *)(sound+0x10)=decoderIndex;
-*(void **)(sound+8)=*(void **)(sound+*(s32 *)(sound+0x10)*12+0x18);
-if(params->v[8]==1){*(void **)(sound+0x74)=work+workUsed;workUsed+=*(s32 *)(sound+0xa8)*0x1800;}
-*(void **)(sound+0x78)=work+workUsed;
-*(void **)(sound+0x34)=work+workUsed;
-workUsed+=256;
-if(params->v[7]==1){s32 streamCount=params->v[3]; *(void **)(sound+0xc8)=work+workUsed;workUsed+=streamCount*4;func_02013878(*(void **)(sound+0xc8),0,streamCount*4);}
-if(workUsed<=workSize){*(s32 *)(sound+0x58)=1;*(s32 *)(sound+0x5c)=0;return 1;}
-func_02126c20(data_0215c91c);func_02138a60(sound);return 0;
+/* Initialize ACSSND decoders and faders in the caller's work area. */ s32 func_02138704(u8 *sound, const InitParams *params, u8 *work, s32 workSize) {
+    s32 decoderIndex;
+    s32 workUsed=0;
+    if (*(s32 *)(sound+0x58)==1 || *(s32 *)(sound+0x5c)==1) {
+        func_02126c20(data_0215c840);
+        return 0;
+    }
+    func_021390fc(sound);
+    *(s32 *)(sound+0x5c)=1;
+    *(InitParams *)(sound+0x80)=*params;
+    {
+        s32 decoderConfig[3]={
+            0,0,0
+        }
+        ;
+        decoderConfig[0]=params->v[1];
+        if(params->v[7]==1) decoderConfig[1]=params->v[3];
+        else decoderConfig[1]=1;
+        decoderConfig[2]=params->v[9];
+        if(params->v[6]==1){
+            *(s32 *)(sound+0x64)=1;
+            *(s32 *)(sound+0xa8)=2;
+        }
+        else {
+            *(s32 *)(sound+0x64)=0;
+            *(s32 *)(sound+0xa8)=1;
+        }
+        for(decoderIndex=0;decoderIndex<*(s32 *)(sound+0xa8);decoderIndex++){
+            if(params->v[7]==0){
+                void *decoder;
+                s32 decoderWorkSize;
+                decoder=func_021273a8(work+workUsed,12);
+                *(void **)(sound+decoderIndex*4)=decoder;
+                if(!decoder){
+                    func_02126c20(data_0215c870);
+                    func_02138a60(sound);
+                    return 0;
+                }
+                workUsed+=12;
+                if(params->v[9]) decoderWorkSize=0x2900+params->v[4]*((((params->v[0]+1)*((params->v[2]/1000*2500)/16)+2048)/2048)*2048+36);
+                else {
+                    s32 channelOverhead=params->v[1]*5216;
+                    s32 channelScale=params->v[1]*2500;
+                    decoderWorkSize=params->v[4]*((((params->v[0]+1)*((params->v[2]/1000*channelScale)/16)+2048)/2048)*2048+36)+(channelOverhead<<1)+64;
+                }
+                if(!((s32 (*)(void *,void *,void *,s32))(*(u32 **)decoder)[0])(decoder,decoderConfig,work+workUsed,decoderWorkSize)){
+                    func_02126c20(data_0215c8a8);
+                    func_02138a60(sound);
+                    return 0;
+                }
+                *(void **)(sound+decoderIndex*12+0x18)=*(void **)(sound+decoderIndex*4);
+                workUsed+=decoderWorkSize;
+            }
+            *(void **)(sound+decoderIndex*12+0x20)=func_02126c2c(work+workUsed,68);
+            if(!*(void **)(sound+decoderIndex*12+0x20)){
+                func_02126c20(data_0215c8e0);
+                func_02138a60(sound);
+                return 0;
+            }
+            workUsed+=68;
+        }
+    }
+    decoderIndex=0;
+    *(s32 *)(sound+0x10)=decoderIndex;
+    *(void **)(sound+8)=*(void **)(sound+*(s32 *)(sound+0x10)*12+0x18);
+    if(params->v[8]==1){
+        *(void **)(sound+0x74)=work+workUsed;
+        workUsed+=*(s32 *)(sound+0xa8)*0x1800;
+    }
+    *(void **)(sound+0x78)=work+workUsed;
+    *(void **)(sound+0x34)=work+workUsed;
+    workUsed+=256;
+    if(params->v[7]==1){
+        s32 streamCount=params->v[3];
+        *(void **)(sound+0xc8)=work+workUsed;
+        workUsed+=streamCount*4;
+        func_02013878(*(void **)(sound+0xc8),0,streamCount*4);
+    }
+    if(workUsed<=workSize){
+        *(s32 *)(sound+0x58)=1;
+        *(s32 *)(sound+0x5c)=0;
+        return 1;
+    }
+    func_02126c20(data_0215c91c);
+    func_02138a60(sound);
+    return 0;
 }
 
 void func_02138a60(u8 *arg0) {
