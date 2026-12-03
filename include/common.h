@@ -431,6 +431,13 @@ enum ItemMenuLayout {
     ITEM_MENU_FIRST_VISIBLE = 0x9a,
     ITEM_MENU_SAVED_SELECTION = 0x9e
 };
+/* Battle flash sequence alternates brightness before fading both screens to white. */
+enum BattleFlashSequenceLayout {
+    BATTLE_FLASH_FLAGS = 0x112, BATTLE_FLASH_FRAME = 0x114,
+    BATTLE_FLASH_ACTOR_ID = 0x116, BATTLE_FLASH_INITIALIZED = 1,
+    BATTLE_FLASH_DIMMING = 2, BATTLE_FLASH_FINAL_FRAME = 120,
+    BATTLE_FLASH_MAX_BRIGHTNESS = 16
+};
 enum CameraShakeLayout {
     CAMERA_SHAKE_TIMER = 0x76,
     CAMERA_SHAKE_AMPLITUDE = 0x78,
