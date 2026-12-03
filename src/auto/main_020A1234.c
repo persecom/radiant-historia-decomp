@@ -54,70 +54,71 @@ func_021098ac(&quad);
 if(flags[buttonIndex*UI_BUTTON_STRIDE]&UI_BUTTON_HIGHLIGHT_PULSE)flags[buttonIndex*UI_BUTTON_STRIDE]&=~UI_BUTTON_HIGHLIGHT_PULSE;
 }
 
-void func_020a1564(s32 arg0, s32 arg1) {
-    UnkSprite_020A1564 s = data_02142c54;
-    s8 *p = (s8 *)data_021600b0;
+/* Draw enabled left and right menu buttons, consuming their highlight pulses. */
+void func_020a1564(s32 showRight, s32 showLeft) {
+    UiButtonQuad quad = data_02142c54;
+    s8 *menu = (s8 *)data_021600b0;
 
-    if (arg1 == 1) {
-        s8 flags = p[0x22a];
-        if ((flags & 2) || (flags & 4)) {
-            if (flags & 4) {
-                p[0x22a] &= ~4;
+    if (showLeft == 1) {
+        s8 flags = menu[UI_SIDE_LEFT_FLAGS];
+        if ((flags & UI_BUTTON_HIGHLIGHTED) || (flags & UI_BUTTON_HIGHLIGHT_PULSE)) {
+            if (flags & UI_BUTTON_HIGHLIGHT_PULSE) {
+                menu[UI_SIDE_LEFT_FLAGS] &= ~UI_BUTTON_HIGHLIGHT_PULSE;
             }
-            func_020a3bbc(0x1f);
+            func_020a3bbc(UI_SIDE_TEXTURE_HIGHLIGHT);
         } else {
-            func_020a3bbc(0x1e);
+            func_020a3bbc(UI_SIDE_TEXTURE_NORMAL);
         }
-        s.textureY = 0;
-        s.textureX = 0;
-        s.textureWidth = 0x10;
-        s.textureHeight = 0xe;
-        s.x = 0xa;
-        s.y = 0x50;
-        s.width = 0x10;
-        s.height = 0xe;
-        func_021098ac(&s);
-        func_020a3bbc(0x20);
-        s.textureY = 0;
-        s.textureX = 0;
-        s.textureWidth = 8;
-        s.textureHeight = 0xc;
-        s.x = 0;
-        s.y = 0x51;
-        s.width = 8;
-        s.height = 0xc;
-        func_021098ac(&s);
+        quad.textureY = 0;
+        quad.textureX = 0;
+        quad.textureWidth = 0x10;
+        quad.textureHeight = 0xe;
+        quad.x = 0xa;
+        quad.y = 0x50;
+        quad.width = 0x10;
+        quad.height = 0xe;
+        func_021098ac(&quad);
+        func_020a3bbc(UI_SIDE_TEXTURE_ARROW);
+        quad.textureY = 0;
+        quad.textureX = 0;
+        quad.textureWidth = 8;
+        quad.textureHeight = 0xc;
+        quad.x = 0;
+        quad.y = 0x51;
+        quad.width = 8;
+        quad.height = 0xc;
+        func_021098ac(&quad);
     }
 
-    if (arg0 == 1) {
-        s8 flags = p[0x236];
-        if ((flags & 2) || (flags & 4)) {
-            if (flags & 4) {
-                p[0x236] &= ~4;
+    if (showRight == 1) {
+        s8 flags = menu[UI_SIDE_RIGHT_FLAGS];
+        if ((flags & UI_BUTTON_HIGHLIGHTED) || (flags & UI_BUTTON_HIGHLIGHT_PULSE)) {
+            if (flags & UI_BUTTON_HIGHLIGHT_PULSE) {
+                menu[UI_SIDE_RIGHT_FLAGS] &= ~UI_BUTTON_HIGHLIGHT_PULSE;
             }
-            func_020a3bbc(0x1f);
+            func_020a3bbc(UI_SIDE_TEXTURE_HIGHLIGHT);
         } else {
-            func_020a3bbc(0x1e);
+            func_020a3bbc(UI_SIDE_TEXTURE_NORMAL);
         }
-        s.textureX = 0x10;
-        s.textureY = 0;
-        s.textureWidth = 0x10;
-        s.textureHeight = 0xe;
-        s.x = 0xe7;
-        s.y = 0x50;
-        s.width = 0x10;
-        s.height = 0xe;
-        func_021098ac(&s);
-        func_020a3bbc(0x20);
-        s.textureX = 8;
-        s.textureY = 0;
-        s.textureWidth = 8;
-        s.textureHeight = 0xc;
-        s.x = 0xf9;
-        s.y = 0x51;
-        s.width = 8;
-        s.height = 0xc;
-        func_021098ac(&s);
+        quad.textureX = 0x10;
+        quad.textureY = 0;
+        quad.textureWidth = 0x10;
+        quad.textureHeight = 0xe;
+        quad.x = 0xe7;
+        quad.y = 0x50;
+        quad.width = 0x10;
+        quad.height = 0xe;
+        func_021098ac(&quad);
+        func_020a3bbc(UI_SIDE_TEXTURE_ARROW);
+        quad.textureX = 8;
+        quad.textureY = 0;
+        quad.textureWidth = 8;
+        quad.textureHeight = 0xc;
+        quad.x = 0xf9;
+        quad.y = 0x51;
+        quad.width = 8;
+        quad.height = 0xc;
+        func_021098ac(&quad);
     }
 }
 
