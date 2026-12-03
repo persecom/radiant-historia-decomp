@@ -451,6 +451,15 @@ enum ShopListLayout {
     SHOP_LIST_QUANTITY = 0x2aac
 };
 
+/* ADXB decoder fields filled from the big-endian ADX/AHX stream header. */
+enum AdxbHeaderLayout {
+    ADXB_HEADER_ENCODING = 12, ADXB_HEADER_SAMPLE_BITS = 13,
+    ADXB_HEADER_CHANNELS = 14, ADXB_HEADER_BLOCK_BYTES = 15,
+    ADXB_HEADER_SAMPLES_PER_BLOCK = 16, ADXB_HEADER_SAMPLE_RATE = 20,
+    ADXB_HEADER_SAMPLE_COUNT = 24, ADXB_AHX_DECODER = 0xb8,
+    ADXB_HEADER_VERSION = 0xde, ADXB_HEADER_REVISION = 0xdf
+};
+
 /* World-map text panel: resource, rendering surfaces, reveal task, and text cursor. */
 enum WorldMapTextPanelLayout {
     WORLD_TEXT_SURFACE = 4, WORLD_TEXT_TILE_SURFACE = 8,
