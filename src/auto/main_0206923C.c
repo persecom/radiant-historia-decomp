@@ -361,121 +361,122 @@ void func_0206923c(u8 *arg0)
 
 typedef struct { Pair values[4]; } Directions_020698e0;
 
-void func_020698e0(u8 *arg0)
+/* Expand four corner pieces while spawning sparks that contract toward the effect center. */
+void func_020698e0(u8 *effectObject)
 {
-    Effect *e = (Effect *)arg0;
-    Particle *p;
+    Effect *effect = (Effect *)effectObject;
+    Particle *particle;
     u16 state;
-    e->y += 0x18000;
-    state=e->state;
+    effect->y += 0x18000;
+    state=effect->state;
 
-    if (state == 0) {
-        u16 i;
+    if (state == CORNER_SPARK_SETUP) {
+        u16 childId;
         s32 active = 1;
 
-        for (i = 0; i < 4; i++) {
-            p = (Particle *)fx_get_child_by_id(arg0, i);
+        for (childId = 0; childId < 4; childId++) {
+            particle = (Particle *)fx_get_child_by_id(effectObject, childId);
 
-            p->active = active;
+            particle->active = active;
 
-            p->x = p->fxScaleX / 2;
-            p->y = p->fxScaleY / 2;
+            particle->x = particle->fxScaleX / 2;
+            particle->y = particle->fxScaleY / 2;
         }
 
-        e->timer = 0x1000;
-        e->state = active;
-    } else if (state == 1) {
-        Directions_020698e0 table = *(const Directions_020698e0 *)data_0213fcf4;
-        u16 i;
+        effect->timer = 0x1000;
+        effect->state = active;
+    } else if (state == CORNER_SPARK_EXPAND) {
+        Directions_020698e0 cornerDirections = *(const Directions_020698e0 *)data_0213fcf4;
+        u16 childId;
 
-        for (i = 0; i < 4; i++) {
-            s32 sx;
-            s32 sy;
+        for (childId = 0; childId < 4; childId++) {
+            s32 scaleX;
+            s32 scaleY;
 
-            p = (Particle *)fx_get_child_by_id(arg0, i);
+            particle = (Particle *)fx_get_child_by_id(effectObject, childId);
 
-            sx = (0x1000 - e->timer) * ((s8 *)&table)[i*2];
-            p->fxScaleX = sx;
+            scaleX = (0x1000 - effect->timer) * ((s8 *)&cornerDirections)[childId*2];
+            particle->fxScaleX = scaleX;
 
-            sy = (0x1000 - e->timer) * ((s8 *)&table)[i*2+1];
-            p->fxScaleY = sy;
+            scaleY = (0x1000 - effect->timer) * ((s8 *)&cornerDirections)[childId*2+1];
+            particle->fxScaleY = scaleY;
 
-            p->scaleX = sx >> 12;
-            p->scaleY = sy >> 12;
+            particle->scaleX = scaleX >> 12;
+            particle->scaleY = scaleY >> 12;
 
-            p->x = sx / 2;
-            p->y = sy / 2;
+            particle->x = scaleX / 2;
+            particle->y = scaleY / 2;
 
-            if (i == 0) {
-                p->x -= 0x2000;
-                p->y -= 0x1000;
+            if (childId == 0) {
+                particle->x -= 0x2000;
+                particle->y -= 0x1000;
             }
 
-            if (i == 1) {
-                p->y -= 0x1000;
+            if (childId == 1) {
+                particle->y -= 0x1000;
             }
 
-            if (i == 2) {
-                p->x -= 0x2000;
+            if (childId == 2) {
+                particle->x -= 0x2000;
             }
         }
 
-        e->timer = (e->timer * 90) / 100;
+        effect->timer = (effect->timer * 90) / 100;
 
-        if (e->timer < 8) {
-            e->state = 2;
+        if (effect->timer < 8) {
+            effect->state = CORNER_SPARK_HOLD;
         }
     }
 
     {
-        u16 i;
+        u16 childId;
         s32 active = 1;
         s32 inactive = 0;
         u32 positionRange = 48;
         u32 speedRange = 10;
 
-        for (i = 4; i < 8; i++) {
-            p = (Particle *)fx_get_child_by_id(arg0, i);
+        for (childId = 4; childId < 8; childId++) {
+            particle = (Particle *)fx_get_child_by_id(effectObject, childId);
 
-            if (p->active != 0) {
+            if (particle->active != 0) {
                 s32 x;
                 s32 y;
 
-                x = (p->x * p->speed) / 100;
-                p->x = x;
+                x = (particle->x * particle->speed) / 100;
+                particle->x = x;
 
-                p->y = (p->y * p->speed) / 100;
+                particle->y = (particle->y * particle->speed) / 100;
 
                 if (x < 0) {
                     x = -x;
                 }
 
                 if (x < 0x4000) {
-                    y = p->y;
+                    y = particle->y;
 
                     if (y < 0) {
                         y = -y;
                     }
 
                     if (y < 0x4000) {
-                        p->active = inactive;
+                        particle->active = inactive;
                     }
                 }
             } else {
                 u32 seed;
                 u16 random;
                 s32 offset;
-                s32 spawn;
+                s32 spawnRoll;
 
                 seed = gLcgState[1] * gLcgState[0] + gLcgState[2];
 
                 random = (u16)(((seed >> 16) * 4) >> 16);
                 gLcgState[0] = seed;
 
-                spawn = random - 2;
+                spawnRoll = random - 2;
 
-                if (spawn == 0 && e->frame < 0x20) {
-                    p->active = active;
+                if (spawnRoll == 0 && effect->frame < CORNER_SPARK_SPAWN_FRAMES) {
+                    particle->active = active;
 
                     seed = gLcgState[1] * gLcgState[0] + gLcgState[2];
 
@@ -484,7 +485,7 @@ void func_020698e0(u8 *arg0)
 
                     gLcgState[0] = seed;
 
-                    p->x = offset * 0x1000;
+                    particle->x = offset * 0x1000;
 
                     seed = gLcgState[1] * gLcgState[0] + gLcgState[2];
 
@@ -494,7 +495,7 @@ void func_020698e0(u8 *arg0)
 
                     gLcgState[0] = seed;
 
-                    p->y = offset * 0x1000;
+                    particle->y = offset * 0x1000;
 
                     seed = gLcgState[1] * gLcgState[0] + gLcgState[2];
 
@@ -503,14 +504,14 @@ void func_020698e0(u8 *arg0)
 
                     gLcgState[0] = seed;
 
-                    p->speed = random + 86;
+                    particle->speed = random + 86;
                 }
             }
         }
     }
 
-    if (e->frame > 0x80) {
-        e->finished = 1;
+    if (effect->frame > CORNER_SPARK_LIFETIME) {
+        effect->finished = 1;
     }
 }
 
