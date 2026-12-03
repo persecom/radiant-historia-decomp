@@ -19,6 +19,15 @@ typedef int BOOL;
 /* Prompt font atlas uses 13-pixel cells arranged in nine columns. */
 /* Particle archive records have a 256-byte header and 64-byte-aligned payloads. */
 /* Spatial grid cells collect object flags and links to overlapping objects. */
+/* Timed screen sequence words and phases; a key press requests the short exit path. */
+enum TimedScreenSequence {
+    TIMED_SCREEN_PHASE = 0, TIMED_SCREEN_FRAME = 1,
+    TIMED_SCREEN_SKIPPED = 2, TIMED_SCREEN_EXIT_FRAME = 3,
+    TIMED_SCREEN_WAIT = 0, TIMED_SCREEN_REQUEST_EXIT = 50,
+    TIMED_SCREEN_WAIT_EXIT = 51, TIMED_SCREEN_FADE = 100,
+    TIMED_SCREEN_WAIT_FADE = 101, TIMED_SCREEN_HOLD = 102,
+    TIMED_SCREEN_DONE = 104
+};
 enum ObjectGridLayout {
     OBJECT_GRID_ROWS = 12, OBJECT_GRID_COLUMNS = 11,
     OBJECT_GRID_CELLS = 0x1b4, OBJECT_GRID_ROW_STRIDE = 0x160,
