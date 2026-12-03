@@ -1,5 +1,6 @@
 /* 3 functions from 0x0211EA84 to 0x0211F518 (main), found by ds-decomp. */
 #include "common.h"
+#include "sbc_billboard.h"
 extern const u8 data_02144f28[],data_02144f29[],data_02144f2a[],data_02144f2b[];
 extern void func_02009138(void *);
 static inline u8 *dict_entry_0211ea84(u8 *dict,u32 index) {
@@ -229,52 +230,53 @@ extern u32 data_0215602c[];
 extern u32 data_02156028[];
 extern void func_02002274(s32 *, s32 *);
 extern void func_02002194(s32 *, s32 *, s32 *);
-void func_0211f1cc(u8 *p, s32 command) {
-    s32 matrix[16], a[16], b[16];
-    u32 first, last;
+/* Build a Y-axis billboard from the current matrix and execute its SBC stack options. */
+void func_0211f1cc(u8 *renderState, s32 command) {
+    s32 matrix[16], inverseBaseView[16], inverseCamera[16];
+    u32 restoreSlot, storeSlot;
     s32 zero = 0;
-    s32 size = 2;
-    s32 *position = data_02156058, *scale = data_02156064, *rot = data_02156034;
-    s32 callback, skip;
+    s32 commandSize = 2;
+    s32 *position = data_02156058, *scale = data_02156064, *rotation = data_02156034;
+    s32 callbackTiming, skipCommand;
 
-    if (*(u32 *)(p + 8) & 0x200) {
-        if (command == 0x40 || command == 0x60) size++;
-        if (command == 0x20 || command == 0x60) size++;
-        *(u8 **)p += size;
+    if (*(u32 *)(renderState + 8) & SBC_SKIP_BILLBOARD) {
+        if (command == SBC_BILLBOARD_RESTORE || command == SBC_BILLBOARD_STORE_RESTORE) commandSize++;
+        if (command == SBC_BILLBOARD_STORE || command == SBC_BILLBOARD_STORE_RESTORE) commandSize++;
+        *(u8 **)renderState += commandSize;
         return;
     }
 
-    if (command == 0x40 || command == 0x60) {
-        size++;
-        if (!(*(u32 *)(p + 8) & 0x100)) {
-            if (command == 0x40) first = (*(u8 **)p)[2];
-            else first = (*(u8 **)p)[3];
-            func_021205ec(0x14, &first, 1);
+    if (command == SBC_BILLBOARD_RESTORE || command == SBC_BILLBOARD_STORE_RESTORE) {
+        commandSize++;
+        if (!(*(u32 *)(renderState + 8) & SBC_SUPPRESS_GEOMETRY)) {
+            if (command == SBC_BILLBOARD_RESTORE) restoreSlot = (*(u8 **)renderState)[2];
+            else restoreSlot = (*(u8 **)renderState)[3];
+            func_021205ec(SBC_MTX_RESTORE, &restoreSlot, 1);
         }
     }
 
-    callback = *(void **)(p + 0x2c) ? p[0x94] : 0;
-    if (callback == 1) {
-        *(u32 *)(p + 8) &= ~0x40;
-        (*(void (**)(void *))(p + 0x2c))(p);
-        callback = *(void **)(p + 0x2c) ? p[0x94] : 0;
-        skip = *(u32 *)(p + 8) & 0x40;
+    callbackTiming = *(void **)(renderState + 0x2c) ? renderState[0x94] : 0;
+    if (callbackTiming == 1) {
+        *(u32 *)(renderState + 8) &= ~SBC_CALLBACK_SKIP;
+        (*(void (**)(void *))(renderState + 0x2c))(renderState);
+        callbackTiming = *(void **)(renderState + 0x2c) ? renderState[0x94] : 0;
+        skipCommand = *(u32 *)(renderState + 8) & SBC_CALLBACK_SKIP;
     } else {
-        skip = 0;
+        skipCommand = 0;
     }
 
-    if (!(*(u32 *)(p + 8) & 0x100) && !skip) {
+    if (!(*(u32 *)(renderState + 8) & SBC_SUPPRESS_GEOMETRY) && !skipCommand) {
         func_021204a8();
         *(volatile u32 *)0x4000400 = 0x151110;
         *(volatile u32 *)0x4000400 = zero;
         *(volatile u32 *)0x4000400 = zero;
         while (func_02002f3c(matrix) != 0) {}
         if (*(u32 *)(data_021701fc + 0xfc) & 1) {
-            func_02001100(func_0211d878(), a);
-            func_02001894(matrix, a, matrix);
+            func_02001100(func_0211d878(), inverseBaseView);
+            func_02001894(matrix, inverseBaseView, matrix);
         } else if (*(u32 *)(data_021701fc + 0xfc) & 2) {
-            func_02001100(data_02170248, b);
-            func_02001894(matrix, b, matrix);
+            func_02001100(data_02170248, inverseCamera);
+            func_02001894(matrix, inverseCamera, matrix);
         }
         position[0] = matrix[12];
         position[1] = matrix[13];
@@ -283,15 +285,15 @@ void func_0211f1cc(u8 *p, s32 command) {
         scale[1] = func_02002214(matrix + 4);
         scale[2] = func_02002214(matrix + 8);
 
-        rot[5] = matrix[6];
-        rot[4] = matrix[5];
-        rot[3] = matrix[4];
-        rot[0] = rot[4];
-        rot[2] = 0;
-        rot[1] = -rot[3];
-        func_02002274(rot, rot);
-        func_02002274(rot + 3, rot + 3);
-        func_02002194(rot, rot + 3, rot + 6);
+        rotation[5] = matrix[6];
+        rotation[4] = matrix[5];
+        rotation[3] = matrix[4];
+        rotation[0] = rotation[4];
+        rotation[2] = 0;
+        rotation[1] = -rotation[3];
+        func_02002274(rotation, rotation);
+        func_02002274(rotation + 3, rotation + 3);
+        func_02002194(rotation, rotation + 3, rotation + 6);
 
         if (*(u32 *)(data_021701fc + 0xfc) & 1) {
             *(volatile u32 *)0x4000400 = 0x171012;
@@ -310,21 +312,21 @@ void func_0211f1cc(u8 *p, s32 command) {
         }
     }
 
-    if (callback == 3) {
-        *(u32 *)(p + 8) &= ~0x40;
-        (*(void (**)(void *))(p + 0x2c))(p);
-        skip = *(u32 *)(p + 8) & 0x40;
+    if (callbackTiming == 3) {
+        *(u32 *)(renderState + 8) &= ~SBC_CALLBACK_SKIP;
+        (*(void (**)(void *))(renderState + 0x2c))(renderState);
+        skipCommand = *(u32 *)(renderState + 8) & SBC_CALLBACK_SKIP;
     } else {
-        skip = 0;
+        skipCommand = 0;
     }
 
-    if (command == 0x20 || command == 0x60) {
-        size++;
-        if (!skip && !(*(u32 *)(p + 8) & 0x100)) {
-            last = (*(u8 **)p)[2];
-            func_021205ec(0x13, &last, 1);
+    if (command == SBC_BILLBOARD_STORE || command == SBC_BILLBOARD_STORE_RESTORE) {
+        commandSize++;
+        if (!skipCommand && !(*(u32 *)(renderState + 8) & SBC_SUPPRESS_GEOMETRY)) {
+            storeSlot = (*(u8 **)renderState)[2];
+            func_021205ec(SBC_MTX_STORE, &storeSlot, 1);
         }
     }
-    *(u8 **)p += size;
+    *(u8 **)renderState += commandSize;
 }
 
