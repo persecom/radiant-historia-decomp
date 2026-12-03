@@ -14,7 +14,7 @@ extern s32 func_020d7c8c(s32,s32,s32,u32,u16,s16*,s32*);
 extern u8 *data_02160204;
 extern u16 data_021626aa;
 extern s16 gSinCosTable[];
-extern u16 data_02151fc8;
+extern u16 gCameraYaw;
 extern u16 data_02151fca;
 #pragma optimization_level 4
 
@@ -77,7 +77,7 @@ void func_020781b0(u8 *arg0, u16 *arg1, u32 *arg2) {
             if (*arg2 == r12) {
                 baseAngle = *arg1;
             } else {
-                baseAngle = data_02151fc8;
+                baseAngle = gCameraYaw;
             }
 
             angle = (u16)((baseAngle + angle) % 0x10000);
@@ -103,7 +103,7 @@ void func_020781b0(u8 *arg0, u16 *arg1, u32 *arg2) {
 
     if (*arg2 != r12) {
         *arg2 = r12;
-        *arg1 = data_02151fc8;
+        *arg1 = gCameraYaw;
     }
 }
 #pragma opt_propagation on

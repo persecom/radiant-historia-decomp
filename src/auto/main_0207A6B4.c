@@ -3,7 +3,7 @@
 extern u8 *data_02160204, *data_021600ac, *data_021600bc;
 extern u8 *data_02160a80;
 extern const s16 gSinCosTable[];
-extern u16 data_021626aa[3], data_02162908[4], data_02151fc8;
+extern u16 data_021626aa[3], data_02162908[4], gCameraYaw;
 extern s32 data_02170248[], data_02170204[];
 extern void func_02002028(s32);
 extern s64 func_02001fd0(void);

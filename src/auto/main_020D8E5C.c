@@ -1,7 +1,7 @@
 /* 22 functions from 0x020D8E5C to 0x020D9E48 (main), found by ds-decomp. */
 #include "common.h"
 
-extern u16 data_02151fc8;
+extern u16 gCameraYaw;
 extern u16 data_02151fca;
 extern u32 data_02151fcc;
 extern u32 *data_02155984;
@@ -89,7 +89,7 @@ void func_020d8f50(void) {
 }
 
 void func_020d8f78(void) {
-    data_02151fc8 = 0x8000;
+    gCameraYaw = 0x8000;
     data_02151fca = 0xccc;
     *(u16 *)(data_02160258 + 0x90) = 0x300;
     *(u16 *)(data_02160258 + 0x8e) = 0x2c0;
@@ -427,16 +427,16 @@ void func_020d93b8(void) {
         break;
     }
 
-    if ((*(u32 *)(p + 0x7c) & 0x40) && data_02151fc8 != 0x8000) {
-        if (data_02151fc8 > 0x8000) {
-            data_02151fc8 -= 108;
-            if (*(volatile u16 *)&data_02151fc8 < 0x8000) {
-                data_02151fc8 = 0x8000;
+    if ((*(u32 *)(p + 0x7c) & 0x40) && gCameraYaw != 0x8000) {
+        if (gCameraYaw > 0x8000) {
+            gCameraYaw -= 108;
+            if (*(volatile u16 *)&gCameraYaw < 0x8000) {
+                gCameraYaw = 0x8000;
             }
         } else {
-            data_02151fc8 += 108;
-            if (*(volatile u16 *)&data_02151fc8 > 0x8000) {
-                data_02151fc8 = 0x8000;
+            gCameraYaw += 108;
+            if (*(volatile u16 *)&gCameraYaw > 0x8000) {
+                gCameraYaw = 0x8000;
             }
         }
     }
@@ -444,8 +444,8 @@ void func_020d93b8(void) {
     timer = *(s16 *)(p + 0x76);
     if (timer != 0) {
         if (timer == -1) {
-            s32 idx = (((s32)data_02151fc8) >> 4) * 2;
-            s32 cosv = gSinCosTable[((((s32)data_02151fc8) >> 4) * 2) + 1];
+            s32 idx = (((s32)gCameraYaw) >> 4) * 2;
+            s32 cosv = gSinCosTable[((((s32)gCameraYaw) >> 4) * 2) + 1];
             s32 dx = (*(u16 *)(p + 0x78) != 0) ? (s32)Rand16_020d9a08(gLcgState, *(u16 *)(p + 0x78) * 2) - *(u16 *)(p + 0x78) : 0;
             s32 sinv;
             s32 dz;
@@ -455,8 +455,8 @@ void func_020d93b8(void) {
             *(s32 *)(p + 8) += sinv * dz;
         } else {
             if (*(u16 *)(p + 0x78) == 0) {
-                s32 idx = (((s32)data_02151fc8) >> 4) * 2;
-                s32 cosv = gSinCosTable[((((s32)data_02151fc8) >> 4) * 2) + 1];
+                s32 idx = (((s32)gCameraYaw) >> 4) * 2;
+                s32 cosv = gSinCosTable[((((s32)gCameraYaw) >> 4) * 2) + 1];
                 s32 dx = (*(s16 *)(p + 0x76) != 0) ? (s32)Rand16_020d9a08(gLcgState, *(s16 *)(p + 0x76) * 2) - *(s16 *)(p + 0x76) : 0;
                 s32 sinv;
                 s32 dz;
@@ -465,8 +465,8 @@ void func_020d93b8(void) {
                 dz = (*(s16 *)(p + 0x76) != 0) ? (s32)Rand16_020d9a08(gLcgState, *(s16 *)(p + 0x76) * 2) - *(s16 *)(p + 0x76) : 0;
                 *(s32 *)(p + 8) += sinv * dz;
             } else {
-                s32 idx = (((s32)data_02151fc8) >> 4) * 2;
-                s32 cosv = gSinCosTable[((((s32)data_02151fc8) >> 4) * 2) + 1];
+                s32 idx = (((s32)gCameraYaw) >> 4) * 2;
+                s32 cosv = gSinCosTable[((((s32)gCameraYaw) >> 4) * 2) + 1];
                 s32 dx = (*(u16 *)(p + 0x78) != 0) ? (s32)Rand16_020d9a08(gLcgState, *(u16 *)(p + 0x78) * 2) - *(u16 *)(p + 0x78) : 0;
                 s32 sinv;
                 s32 dz;
@@ -500,8 +500,8 @@ void func_020d9a08(void)
   {
     if (timer == (-1))
     {
-      s32 idx = (((s32) data_02151fc8) >> 4) * 2;
-      s32 cosv = gSinCosTable[((((s32) data_02151fc8) >> 4) * 2) + 1];
+      s32 idx = (((s32) gCameraYaw) >> 4) * 2;
+      s32 cosv = gSinCosTable[((((s32) gCameraYaw) >> 4) * 2) + 1];
       s32 dx = ((*((u16 *) (p + 0x78))) != 0) ? (((s32) Rand16_020d9a08(gLcgState, (*((u16 *) (p + 0x78))) * 2)) - (*((u16 *) (p + 0x78)))) : (0);
       s32 sinv;
       s32 dz;
@@ -515,8 +515,8 @@ void func_020d9a08(void)
       new_var = 1;
       if ((*((u16 *) (p + 0x78))) == 0)
       {
-        s32 idx = (((s32) data_02151fc8) >> 4) * 2;
-        s32 cosv = gSinCosTable[((((s32) data_02151fc8) >> 4) * 2) + new_var];
+        s32 idx = (((s32) gCameraYaw) >> 4) * 2;
+        s32 cosv = gSinCosTable[((((s32) gCameraYaw) >> 4) * 2) + new_var];
         s32 dx = (timer != 0) ? (((s32) Rand16_020d9a08(gLcgState, timer * 2)) - (*((s16 *) (p + 0x76)))) : (0);
         s32 sinv;
         s32 dz;
@@ -527,8 +527,8 @@ void func_020d9a08(void)
       }
       else
       {
-        s32 idx = (((s32) data_02151fc8) >> 4) * 2;
-        s32 cosv = gSinCosTable[((((s32) data_02151fc8) >> 4) * 2) + new_var];
+        s32 idx = (((s32) gCameraYaw) >> 4) * 2;
+        s32 cosv = gSinCosTable[((((s32) gCameraYaw) >> 4) * 2) + new_var];
         s32 dx = ((*((u16 *) (p + 0x78))) != 0) ? (((s32) Rand16_020d9a08(gLcgState, (*((u16 *) (p + 0x78))) * 2)) - (*((u16 *) (p + 0x78)))) : (0);
         s32 sinv;
         s32 dz;

@@ -129,7 +129,7 @@ extern s32 data_02170204[];
 extern void func_02001134(void *, void *);
 extern void func_02002028(s32);
 extern s64 func_02001fd0(void);
-extern u16 data_02151fc8;
+extern u16 gCameraYaw;
 extern u8 data_02144a60[];
 extern u32 data_02144a64[];
 extern u8 data_02144a80[];
@@ -144,6 +144,7 @@ extern void func_02001508(void *, void *, void *);
 extern void func_02001160(void *, void *, s32, s32, s32);
 extern void func_020055b0(void *);
 #pragma opt_schedule off
+#pragma opt_strength_reduction off
 void func_020ed4c4(void *arg0, void *arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5) {
     typedef struct { s32 x, y, z; } Vec3_020ed4c4;
     typedef struct { u16 attr0, attr1, attr2; } Attr_020ed4c4;
@@ -195,7 +196,7 @@ void func_020ed4c4(void *arg0, void *arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg
     if (visible != 0 && outside == 0) {
         u32 action;
         if ((*(u32 *)(actor + 0x80) & 1) && *(s32 *)(link + 8) != 0 && (action = actor[0x104]) != 0x3e7) {
-            u8 *entry = *(u8 **)(link + 0x10) + action * 4; u16 angle = (u16)(*(u16 *)(actor + 0x92) + data_02151fc8); s32 dir; s32 cmd = (s32)entry[0];
+            u8 *entry = *(u8 **)(link + 0x10) + action * 4; u16 angle = (u16)(*(u16 *)(actor + 0x92) + gCameraYaw); s32 dir; s32 cmd = (s32)entry[0];
             if (cmd > 14) goto act_high; if (cmd >= 14) goto act_fourteen; if (cmd > 4) goto act_done; if (cmd < 0) goto act_done; if (cmd == 0) goto act_zero; if (cmd == 4) goto act_four; goto act_done;
         act_high: if (cmd == 15) goto act_fifteen; goto act_done;
         act_four: { u8 flags = sprite[0x70]; dir = 2; if (0x7fff < angle) { flags &= (u8)~2; } else { flags |= 2; } sprite[0x70] = flags; goto act_set; }

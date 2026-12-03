@@ -44,7 +44,7 @@ typedef struct {
     u32 field_4;
 } Unk_02151fc8;
 
-extern u8 data_02151fc8[];
+extern u8 gCameraYaw[];
 
 typedef struct {
     u8 field_0;
@@ -107,6 +107,6 @@ void func_020f4640(void) {
 
 void func_020f4668(void *arg0) {
     *(Trip *)(data_02155984 + 0x20) = *(Trip *)arg0;
-    func_02107d58(*(u32 *)(data_02151fc8 + 4), *(u16 *)(data_02151fc8 + 2), *(u16 *)data_02151fc8);
+    func_02107d58(*(u32 *)(gCameraYaw + 4), *(u16 *)(gCameraYaw + 2), *(u16 *)gCameraYaw);
 }
 

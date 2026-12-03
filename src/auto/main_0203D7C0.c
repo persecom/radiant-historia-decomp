@@ -62,38 +62,26 @@ void func_0203d864(u32 *arg0) {
     func_020f4668(data_02160098[1]);
 }
 
-extern u16 data_02151fc8;
+extern u16 gCameraYaw;
 extern void func_02052328(void);
 #pragma push
-#pragma opt_lifetimes off
+#pragma opt_common_subs off
+#pragma optimization_level 4
 void func_0203d8a8(u32 *arg0)
 {
-  u16 val = *((u16 *) ((void *) data_02160098));
+  u16 val = *((u16 *)((void *)data_02160098));
   u8 *node;
-  if (val == 0)
-  {
-    goto do_call;
-  }
-  node = *((u8 **) (data_02160098[1] + 0x64));
-  if (node == NULL)
-  {
-    goto found;
-  }
-  do
-  {
-    if ((*((u16 *) (node + 2))) == val)
-    {
-      goto found;
-    }
-    node = *((u8 **) (node + 8));
-  }
-  while (node != NULL);
-  found:
-  data_02151fc8 = *((u16 *) node);
-
-  do_call:
+  if (val == 0) goto do_call;
+  node = *((u8 **)(data_02160098[1] + 0x64));
+  if (node == NULL) goto found;
+  do {
+    if (*((u16 *)(node + 2)) == val) goto found;
+    node = *((u8 **)(node + 8));
+  } while (node != NULL);
+found:
+  gCameraYaw = *((u16 *)node);
+do_call:
   func_02052328();
-
   {
     u32 x;
     u32 value;
@@ -101,22 +89,22 @@ void func_0203d8a8(u32 *arg0)
     u32 args[3];
     u32 zero = 0;
     value = 0xa000;
-    ((u32 *) ((u8 * volatile *) data_02160098)[1])[6] = value;
-    p = (u32 *) ((u8 * volatile *) data_02160098)[1];
+    ((u32 *)((u8 *volatile *)data_02160098)[1])[6] = value;
+    p = (p = (u32 *)((u8 *volatile *)data_02160098)[1]);
     value = 0x20000;
     p[3] = zero;
-    p = (u32 *) ((u8 * volatile *) data_02160098)[1];
+    p = (u32 *)((u8 *volatile *)data_02160098)[1];
     p[4] = value;
-    x = arg0[0];
-    p = (u32 *) ((u8 * volatile *) data_02160098)[1];
+    x = *(volatile u32 *)&arg0[0];
+    p = (u32 *)((u8 *volatile *)data_02160098)[1];
     p[5] = zero;
-    value = arg0[2];
+    value = *(volatile u32 *)&arg0[2];
     p = args;
-    p[0] = x;
-    p[1] = zero;
-    p[2] = value;
+    *(volatile u32 *)&p[0] = x;
+    *(volatile u32 *)&p[1] = zero;
+    *(volatile u32 *)&p[2] = value;
     func_0203d864(p);
-    *((u16 *) (((u8 * volatile *) data_02160098)[1] + 0x60)) = zero;
+    *((u16 *)(((u8 *volatile *)data_02160098)[1] + 0x60)) = zero;
   }
 }
 #pragma pop

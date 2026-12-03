@@ -38,7 +38,7 @@ u32 func_0203fd08(void) {
     extern u32 data_02162870;
     extern u8 *data_0216009c;
     extern u8 data_0214634c[];
-    extern u16 data_02151fc8;
+    extern u16 gCameraYaw;
     extern u16 data_02151fca;
     extern u32 data_02151fcc;
     extern u8 *data_021600c0;
@@ -61,29 +61,21 @@ u32 func_0203fd08(void) {
     u32 screens;
     u32 one = 1;
     u32 two = 2;
-    u32 *pbf = &data_0216bf84;
-    u32 *p30 = &data_02162830;
-    u32 *p68 = &data_02162868;
-    u32 *p34 = &data_02162834;
-    u32 *p1c = &data_0216281c;
-    u32 *p20 = &data_02162820;
     func_0200781c();
     func_02007904();
-    *p30 = 0x1e;
-    *pbf = 0;
+    data_02162830 = 0x1e;
+    data_0216bf84 = 0;
     mgr = data_02160204;
-    *p68 = one;
-    *p34 = one;
-    *p1c = two;
-    *p20 = two;
+    data_02162868 = one;
+    data_02162834 = one;
+    data_0216281c = two;
+    data_02162820 = two;
     if (mgr[0x120] == 0) {
-        u32 dur0 = one;
-        func_0210968c(three, three - 0x13, dur0);
+        func_0210968c(three, three - 0x13, one);
         func_02109790(three);
         mgr[0x120] = 0;
     } else {
-        u32 dur1 = 1;
-        func_0210968c(three, 0x10, dur1);
+        func_0210968c(three, 0x10, 1);
         func_02109790(0x10 - 13);
         data_02160204[0x120] = 0;
     }
@@ -136,15 +128,15 @@ u32 func_0203fd08(void) {
                         func_020f0154((u16)id);
                         if ((s32)id > 0x2710 && (s32)id < 0x2af8) {
                             ((void (*)(Vec, u32, u16))func_020f07b0)(*(Vec *)obj, (u16)id, (u16)index);
-                                                  } else {
-                              u16 index16 = (u16)index;
-                              u16 id16 = (u16)id;
-                              scratch.vram[0] = index16;
-                              scratch.origin.x = (u32)(index16 - index16);
-                              scratch.origin.y = (u32)(id16 - id16);
-                              scratch.origin.z = 0;
-                              ((void (*)(Vec, u32, u16))func_020f07b0)(scratch.origin, id16, (u16)scratch.vram[0]);
-                          }
+                        } else {
+                            u16 index16 = (u16)index;
+                            u16 id16 = (u16)id;
+                            Vec zvec;
+                            zvec.x = (u32)(index16 - index16);
+                            zvec.y = (u32)(id16 - id16);
+                            zvec.z = 0;
+                            ((void (*)(Vec, u32, u16))func_020f07b0)(zvec, id16, index16);
+                        }
                         res = func_020f0aa4((u16)index);
                         if (res != NULL) {
                             u8 *base = *(u8 **)res;
@@ -289,7 +281,7 @@ scene_transition:
         if (*(u8 **)(mgr + 0xe4) != NULL) {
             u16 angle;
             angle = (u16)(*(u16 *)(*(u8 **)(mgr + 0xe4) + 8) % 360);
-            data_02151fc8 = (u16)(((s32)((u32)angle << 16)) / 360);
+            gCameraYaw = (u16)(((s32)((u32)angle << 16)) / 360);
             angle = (u16)(*(u16 *)(*(u8 **)(mgr + 0xe4) + 0xa) % 360);
             data_02151fca = (u16)(((s32)((u32)angle << 16)) / 360);
             data_02151fcc = *(u32 *)(*(u8 **)(mgr + 0xe4) + 0xc) << 12;

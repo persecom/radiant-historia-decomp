@@ -44,7 +44,7 @@ typedef struct {
     u32 field_4;
 } Unk_02151fc8;
 
-extern u8 data_02151fc8[];
+extern u8 gCameraYaw[];
 
 typedef struct {
     u8 field_0;
@@ -140,7 +140,7 @@ changed=1;
 }}
 }
 p=(s32 *)data_02160c34.field_4;
-c=(Unk_02151fc8 *)data_02151fc8;
+c=(Unk_02151fc8 *)gCameraYaw;
 if(*(u16 *)((u8 *)p+0x4c)){
 c->field_4+=*(u32 *)((u8 *)p+0x48);
 --*(u16 *)((u8 *)p+0x4c);

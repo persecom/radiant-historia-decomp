@@ -15,7 +15,7 @@ typedef struct { u16 v[48]; } Table_0203d970_48;
 extern const Table_0203d970_32 data_0213eef0;
 extern const Table_0203d970_48 data_0213ef30;
 extern s32 data_02151fcc;
-extern u16 data_02151fca, data_02151fc8;
+extern u16 data_02151fca, gCameraYaw;
 extern s32 func_020dddf0(void *,void *);
 extern s32 func_020ddc8c(void *,void *);
 extern void func_0203d864(void *);

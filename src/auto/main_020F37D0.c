@@ -48,7 +48,7 @@ typedef struct {
     u32 field_4;
 } Unk_02151fc8;
 
-extern u8 data_02151fc8[];
+extern u8 gCameraYaw[];
 
 typedef struct {
     u8 field_0;
@@ -251,6 +251,9 @@ entity=*(u8 **)(entity+*(u16 *)(data_02160a6c+0x92)+4);
 }
 }
 }
+#pragma opt_peephole reset
+#pragma opt_strength_reduction reset
+#pragma optimization_level reset
 BOOL func_020f3fcc(u8 *arg0, s32 arg1, s32 arg2)
 {
     u8 *obj = *(u8 **)arg0;

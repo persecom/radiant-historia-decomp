@@ -2,7 +2,7 @@
 #include "common.h"
 extern u8 *data_02160a80;
 extern u8 *data_0216020c;
-extern u16 data_02151fc8;
+extern u16 gCameraYaw;
 extern u32 data_02162830,data_02162834[],data_0216281c,data_02162820[];
 extern u8 *func_020ea100(void);
 extern void func_020ea188(void *,s32,s32);

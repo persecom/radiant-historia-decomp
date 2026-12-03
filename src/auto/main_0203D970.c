@@ -15,7 +15,7 @@ typedef struct { u16 v[48]; } Table_0203d970_48;
 extern const Table_0203d970_32 data_0213eef0;
 extern const Table_0203d970_48 data_0213ef30;
 extern s32 data_02151fcc;
-extern u16 data_02151fca, data_02151fc8;
+extern u16 data_02151fca, gCameraYaw;
 extern s32 func_020dddf0(void *,void *);
 extern s32 func_020ddc8c(void *,void *);
 extern void func_0203d864(void *);
@@ -140,12 +140,12 @@ void func_0203d970(Vec_0203d970 *pos, s32 unused, s32 index)
     {
       s32 a = (*((s32 *) (state + 0x24))) + (((*((s32 *) (state + 0x2c))) - (*((s32 *) (state + 0x28)))) / 15);
       *((s32 *) (state + 0x24)) = a;
-      data_02151fc8 = a % 65536;
+      gCameraYaw = a % 65536;
       ++(*((u32 *) (state + 0x20)));
       if ((*((u32 *) (state + 0x20))) > 15)
       {
         *((s32 *) (state + 0x20)) = 255;
-        data_02151fc8 = *((s32 *) (state + 0x2c));
+        gCameraYaw = *((s32 *) (state + 0x2c));
         *((s32 *) (state + 0x24)) = (u16) (*((s32 *) (state + 0x2c)));
       }
     }
@@ -166,7 +166,7 @@ void func_0203d970(Vec_0203d970 *pos, s32 unused, s32 index)
       s32 minx = table.v[index + 2];
       s32 minz = table.v[index + 3];
       s32 vx = (minx << 12) - ((minx << 12) - pos->x);
-      data_02151fc8 = *((s32 *) (state + 0x24));
+      gCameraYaw = *((s32 *) (state + 0x24));
       v.x = vx;
       v.y = zero;
       v.z = minz << 12;
@@ -302,11 +302,11 @@ void func_0203df40(Vec_0203d970 *arg) {
     } else if (flags & 4) {
         state->field_4e &= 0xfffb;
     } else {
-        state->field_4c = data_02151fc8;
+        state->field_4c = gCameraYaw;
         if (prev[3] == 0x52)
-            ((State_0203df40 *)data_02160098[1])->field_48 = data_02151fc8 + (prev[4] - 0x40) * 0xaaa;
+            ((State_0203df40 *)data_02160098[1])->field_48 = gCameraYaw + (prev[4] - 0x40) * 0xaaa;
         else
-            ((State_0203df40 *)data_02160098[1])->field_48 = data_02151fc8 - (prev[4] - 0x40) * 0xaaa;
+            ((State_0203df40 *)data_02160098[1])->field_48 = gCameraYaw - (prev[4] - 0x40) * 0xaaa;
     }
     ((State_0203df40 *)data_02160098[1])->field_50 = (f0 << 16) >> 12;
     ((State_0203df40 *)data_02160098[1])->field_54 = (f1 << 16) >> 12;
@@ -322,8 +322,8 @@ void func_0203df40(Vec_0203d970 *arg) {
         s32 diff = ((State_0203df40 *)data_02160098[1])->field_44 - d;
         tmp = ((prev[4] - 0x40) * 0xaaa) / ((State_0203df40 *)data_02160098[1])->field_40;
         delta = diff * tmp;
-        if (prev[3] == 0x52) data_02151fc8 = (u16)(data_02151fc8 + (u16)delta);
-        else data_02151fc8 = (u16)(data_02151fc8 - (u16)delta);
+        if (prev[3] == 0x52) gCameraYaw = (u16)(gCameraYaw + (u16)delta);
+        else gCameraYaw = (u16)(gCameraYaw - (u16)delta);
         ((State_0203df40 *)data_02160098[1])->field_44 = d;
     }
 
@@ -353,31 +353,31 @@ void func_0203df40(Vec_0203d970 *arg) {
     }
 
     if (((State_0203df40 *)data_02160098[1])->field_4e & 8) {
-        if (data_02151fc8 > ((State_0203df40 *)data_02160098[1])->field_48) {
-            data_02151fc8 -= ((State_0203df40 *)data_02160098[1])->field_4a;
-            if (*(volatile u16 *)&data_02151fc8 < ((State_0203df40 *)data_02160098[1])->field_48) {
-                data_02151fc8 = ((State_0203df40 *)data_02160098[1])->field_48;
+        if (gCameraYaw > ((State_0203df40 *)data_02160098[1])->field_48) {
+            gCameraYaw -= ((State_0203df40 *)data_02160098[1])->field_4a;
+            if (*(volatile u16 *)&gCameraYaw < ((State_0203df40 *)data_02160098[1])->field_48) {
+                gCameraYaw = ((State_0203df40 *)data_02160098[1])->field_48;
                 ((State_0203df40 *)data_02160098[1])->field_4e &= 0xfff7;
             }
-        } else if (data_02151fc8 < ((State_0203df40 *)data_02160098[1])->field_48) {
-            data_02151fc8 += ((State_0203df40 *)data_02160098[1])->field_4a;
-            if (*(volatile u16 *)&data_02151fc8 > ((State_0203df40 *)data_02160098[1])->field_48) {
-                data_02151fc8 = ((State_0203df40 *)data_02160098[1])->field_48;
+        } else if (gCameraYaw < ((State_0203df40 *)data_02160098[1])->field_48) {
+            gCameraYaw += ((State_0203df40 *)data_02160098[1])->field_4a;
+            if (*(volatile u16 *)&gCameraYaw > ((State_0203df40 *)data_02160098[1])->field_48) {
+                gCameraYaw = ((State_0203df40 *)data_02160098[1])->field_48;
                 ((State_0203df40 *)data_02160098[1])->field_4e &= 0xfff7;
             }
         }
     }
     if (((State_0203df40 *)data_02160098[1])->field_4e & 4) {
-        if (data_02151fc8 > ((State_0203df40 *)data_02160098[1])->field_4c) {
-            data_02151fc8 -= ((State_0203df40 *)data_02160098[1])->field_4a;
-            if (*(volatile u16 *)&data_02151fc8 < ((State_0203df40 *)data_02160098[1])->field_4c) {
-                data_02151fc8 = ((State_0203df40 *)data_02160098[1])->field_4c;
+        if (gCameraYaw > ((State_0203df40 *)data_02160098[1])->field_4c) {
+            gCameraYaw -= ((State_0203df40 *)data_02160098[1])->field_4a;
+            if (*(volatile u16 *)&gCameraYaw < ((State_0203df40 *)data_02160098[1])->field_4c) {
+                gCameraYaw = ((State_0203df40 *)data_02160098[1])->field_4c;
                 ((State_0203df40 *)data_02160098[1])->field_4e &= 0xfffb;
             }
-        } else if (data_02151fc8 < ((State_0203df40 *)data_02160098[1])->field_4c) {
-            data_02151fc8 += ((State_0203df40 *)data_02160098[1])->field_4a;
-            if (*(volatile u16 *)&data_02151fc8 > ((State_0203df40 *)data_02160098[1])->field_4c) {
-                data_02151fc8 = ((State_0203df40 *)data_02160098[1])->field_4c;
+        } else if (gCameraYaw < ((State_0203df40 *)data_02160098[1])->field_4c) {
+            gCameraYaw += ((State_0203df40 *)data_02160098[1])->field_4a;
+            if (*(volatile u16 *)&gCameraYaw > ((State_0203df40 *)data_02160098[1])->field_4c) {
+                gCameraYaw = ((State_0203df40 *)data_02160098[1])->field_4c;
                 ((State_0203df40 *)data_02160098[1])->field_4e &= 0xfffb;
             }
         }

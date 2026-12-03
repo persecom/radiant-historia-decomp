@@ -44,7 +44,7 @@ typedef struct {
     u32 field_4;
 } Unk_02151fc8;
 
-extern u8 data_02151fc8[];
+extern u8 gCameraYaw[];
 
 typedef struct {
     u8 field_0;

@@ -40,7 +40,7 @@ extern void func_0210c5dc(void *);
 extern s32 data_0216242c[10];
 extern s32 *data_02155984;
 extern s32 data_02151fcc;
-extern u16 data_02151fc8;
+extern u16 gCameraYaw;
 extern u16 data_02151fca;
 extern const s16 gSinCosTable[];
 extern s32 data_02162360[];
@@ -205,7 +205,7 @@ void func_020be874(void) {
 u8 *p;
 s32 idx;
 s16 cs,sn;
-data_02151fc8=0x8000;
+gCameraYaw=0x8000;
 data_02151fca=0xccc;
 data_02151fcc=0x200000;
 data_02155984=data_02162360;
@@ -221,7 +221,7 @@ p=data_0216020c;
 *(s32 *)(data_0216020c+0x84)=32;
 *(s32 *)(data_0216020c+0x80)=180;
 *(s16 *)(data_0216020c+0x8e)=1024;
-idx=(data_02151fc8>>4)*2;
+idx=(gCameraYaw>>4)*2;
 cs=gSinCosTable[idx+1];
 sn=gSinCosTable[idx];
 *(s32 *)(data_0216020c+0xc)=*(s16 *)(data_0216020c+0x8e)*cs;
@@ -257,8 +257,8 @@ b.z=b.z-((b.z-a.z)-cs*10);
 }
 func_020020f8(&b,data_0216020c,&b);
 if(data_0216020c[0xd8]==0) {
-if(*(s32 *)(data_0216020c+0xd4)==0) *(s32 *)(data_0216020c+0xd4)=data_02151fc8;
-data_02151fc8=*(s32 *)(data_0216020c+0xd4);
+if(*(s32 *)(data_0216020c+0xd4)==0) *(s32 *)(data_0216020c+0xd4)=gCameraYaw;
+gCameraYaw=*(s32 *)(data_0216020c+0xd4);
 func_020f46a0(0);
 }
 func_020f4668(&b);
@@ -274,20 +274,20 @@ void func_020beb14(void) {
 void func_020beb64(s32 arg0) {
     switch (arg0) {
     case 1: {
-        u16 idx = data_02151fc8;
+        u16 idx = gCameraYaw;
         *(s32 *)(data_0216020c + 0xc) = gSinCosTable[((idx >> 4) * 2) + 1];
         *(s32 *)(data_0216020c + 0x14) = gSinCosTable[(idx >> 4) * 2];
         break;
     }
     default:
-        *(s32 *)(data_0216020c + 0xc) = gSinCosTable[((data_02151fc8 >> 4) * 2) + 1];
-        *(s32 *)(data_0216020c + 0x14) = gSinCosTable[(data_02151fc8 >> 4) * 2];
+        *(s32 *)(data_0216020c + 0xc) = gSinCosTable[((gCameraYaw >> 4) * 2) + 1];
+        *(s32 *)(data_0216020c + 0x14) = gSinCosTable[(gCameraYaw >> 4) * 2];
         break;
     }
 }
 
 void func_020bebc8(s32 arg0) {
-    data_02151fc8 = (u16)((((s64)(arg0 << 12) * 0xb60b60b60bLL) + 0x80000000000LL) >> 44);
+    gCameraYaw = (u16)((((s64)(arg0 << 12) * 0xb60b60b60bLL) + 0x80000000000LL) >> 44);
 }
 
 extern u16 data_02151fca;
@@ -311,7 +311,7 @@ void func_020bec5c(s32 arg0) {
 }
 
 void func_020bec90(void) {
-    u16 idx = data_02151fc8;
+    u16 idx = gCameraYaw;
     *(s32 *)(data_0216020c + 0xc) = *(s16 *)(data_0216020c + 0x8e) * gSinCosTable[(idx >> 4) * 2 + 1];
     *(s32 *)(data_0216020c + 0x14) = *(s16 *)(data_0216020c + 0x8e) * gSinCosTable[(idx >> 4) * 2];
     func_020f4668(data_0216020c + 0xc);

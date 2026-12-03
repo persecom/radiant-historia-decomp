@@ -50,7 +50,7 @@ extern void func_021168f8(void *, void *);
 extern void func_021167f0(void *, void *);
 extern void func_020f4f38(void *, void *);
 extern u32 data_02160c3c[];
-extern u8 data_02151fc8[];
+extern u8 gCameraYaw[];
 extern s32 func_02107d58(u32, u16, u16);
 extern u8 *data_02160c34[];
 extern u8 *data_02155984;
@@ -61,8 +61,8 @@ extern void func_021167ac(void *, s32);
 extern void *data_02160c60[];
 extern void *data_02160c54[];
 s32 func_020f46a0(u16 arg0) {
-    *(u16 *)data_02151fc8 += arg0;
-    return func_02107d58(*(u32 *)(data_02151fc8 + 4), *(u16 *)(data_02151fc8 + 2), *(u16 *)data_02151fc8);
+    *(u16 *)gCameraYaw += arg0;
+    return func_02107d58(*(u32 *)(gCameraYaw + 4), *(u16 *)(gCameraYaw + 2), *(u16 *)gCameraYaw);
 }
 
 void func_020f46cc(Vec3 *arg0, u32 arg1) {

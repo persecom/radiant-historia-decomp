@@ -7269,7 +7269,7 @@ data_02151f6c kind:data(any) addr:0x02151f6c
 data_02151f74 kind:data(any) addr:0x02151f74
 data_02151f7c kind:data(any) addr:0x02151f7c
 data_02151fa4 kind:data(any) addr:0x02151fa4
-data_02151fc8 kind:data(any) addr:0x02151fc8
+gCameraYaw kind:data(any) addr:0x02151fc8
 data_02151fca kind:data(any) addr:0x02151fca
 data_02151fcc kind:data(any) addr:0x02151fcc
 data_02151fd0 kind:data(any) addr:0x02151fd0

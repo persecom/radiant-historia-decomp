@@ -3,7 +3,7 @@
 extern u8 *data_02160204, *data_021600ac, *data_021600bc;
 extern u8 *data_02160a80;
 extern const s16 gSinCosTable[];
-extern u16 data_021626aa[3], data_02162908[4], data_02151fc8;
+extern u16 data_021626aa[3], data_02162908[4], gCameraYaw;
 extern s32 data_02170248[], data_02170204[];
 extern void func_02002028(s32);
 extern s64 func_02001fd0(void);
@@ -229,7 +229,7 @@ default:active|=1;break;
 if(!(active&1)) {
 int angle,cosine,sine;
 *(s32 *)(a+0x30)=0;*(s32 *)(a+0x34)=0;*(s32 *)(a+0x38)=0;
-if(*(u32 *)(base+0x74)==active) angle=*(u16 *)(base+0x6c);else angle=data_02151fc8;
+if(*(u32 *)(base+0x74)==active) angle=*(u16 *)(base+0x6c);else angle=gCameraYaw;
 angle=(u16)((angle+mode)%65536);
 cosine=gSinCosTable[(angle>>4)*2+1];
 *(s32 *)(a+0x78)=speed;
@@ -246,7 +246,7 @@ if(!func_0210d548()) func_0210d27c(120);
 }
 } else *(u32 *)(a+0xac)&=~0x20000;
 }
-if(*(u32 *)(base+0x74)!=active) {*(u32 *)(base+0x74)=active;*(u16 *)(base+0x6c)=data_02151fc8;}
+if(*(u32 *)(base+0x74)!=active) {*(u32 *)(base+0x74)=active;*(u16 *)(base+0x6c)=gCameraYaw;}
 if((*(u32 *)(a+0xac)&0x20000)||(*(u32 *)(a+0xac)&0x40)||(*(u32 *)(a+0xac)&0x400)) {
 switch(func_02079720(b)) {
 case 0:*(u16 *)(a+0x92)=0;break;

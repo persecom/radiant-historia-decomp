@@ -48,7 +48,7 @@ typedef struct {
     u32 field_4;
 } Unk_02151fc8;
 
-extern u8 data_02151fc8[];
+extern u8 gCameraYaw[];
 
 typedef struct {
     u8 field_0;
@@ -112,9 +112,9 @@ void func_020f40a4(void) {
     p = func_0210c518(0x50, (void *)data_02155c3c);
     data_02160c34.field_4 = p;
     func_02008e68(0, p, 0x50);
-    *(u32 *)(data_02151fc8 + 4) = 0x226000;
-    *(u16 *)(data_02151fc8 + 2) = 0x1555;
-    *(u16 *)data_02151fc8 = 0x2000;
+    *(u32 *)(gCameraYaw + 4) = 0x226000;
+    *(u16 *)(gCameraYaw + 2) = 0x1555;
+    *(u16 *)gCameraYaw = 0x2000;
     data_02160c34.field_0 = 0;
     func_02107d58(0x226000, 0x1555, 0x2000);
     *(void **)data_02160c34.field_4 = func_020f4210;
@@ -144,9 +144,9 @@ void func_020f4174(void) {
     p = ((u8 *)data_02160c34.field_4);
     if (*(u16 *)(p + 0x1a) != 0) {
         *(u16 *)(p + 0x1a) = 0;
-        *(u16 *)data_02151fc8 = *(u16 *)(((u8 *)data_02160c34.field_4) + 0x18);
+        *(u16 *)gCameraYaw = *(u16 *)(((u8 *)data_02160c34.field_4) + 0x18);
     }
-    func_02107d58(*(u32 *)(data_02151fc8 + 4), *(u16 *)(data_02151fc8 + 2), *(u16 *)data_02151fc8);
+    func_02107d58(*(u32 *)(gCameraYaw + 4), *(u16 *)(gCameraYaw + 2), *(u16 *)gCameraYaw);
 }
 
 extern void func_020020f8(void *,void *,void *);

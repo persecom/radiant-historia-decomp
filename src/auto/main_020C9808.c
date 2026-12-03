@@ -2,7 +2,7 @@
 #include "common.h"
 extern u8 *data_02160a80;
 extern u8 *data_0216020c;
-extern u16 data_02151fc8;
+extern u16 gCameraYaw;
 extern u32 data_02162830,data_02162834[],data_0216281c,data_02162820[];
 extern u8 *func_020ea100(void);
 extern void func_020ea188(void *,s32,s32);
@@ -302,7 +302,7 @@ func_021070c4();
 *(u32*)(*(u8* volatile*)&data_0216020c+0xb4)=zero;
 *(u16*)(*(u8* volatile*)&data_02160234+0x8c)=4;
 *(u16*)(*(u8* volatile*)&data_02160234+0xb0)=zero;
-data_02151fc8=0x8000;
+gCameraYaw=0x8000;
 *(u8*)(data_0216020c+0xd8)=one;
 data_02162830=30;data_02162834[0]=one;data_0216281c=two;
 data_02162820[0]=two;data_0216bf84=one;

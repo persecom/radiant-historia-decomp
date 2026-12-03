@@ -14,7 +14,7 @@ extern s32 func_020d7c8c(s32,s32,s32,u32,u16,s16*,s32*);
 extern u8 *data_02160204;
 extern u16 data_021626aa;
 extern s16 gSinCosTable[];
-extern u16 data_02151fc8;
+extern u16 gCameraYaw;
 extern u16 data_02151fca;
 #pragma push
 #pragma optimization_level 4
