@@ -15,6 +15,20 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Text panels combine a texture, message resource, print task, and text cursor. */
+typedef struct BattleTextPanelTexture {
+    u8 unk_00[0x44];
+    s32 x, y, depth;
+} BattleTextPanelTexture;
+typedef struct BattleTextPanels {
+    BattleTextPanelTexture *textures[3];
+    void *messages[3];
+    u8 printTasks[3][0x34];
+    u8 textCursors[3][0x18];
+    s32 messageIds[3];
+    u8 unk_108[0xc];
+} BattleTextPanels;
+
 /* LCD power transitions use the shared VBlank counter to enforce settling time. */
 enum LcdPowerConstants {
     LCD_POWER_OFF = 0, LCD_POWER_ON = 1,
