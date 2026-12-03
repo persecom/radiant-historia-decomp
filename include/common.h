@@ -15,6 +15,15 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+enum InventoryMenuInitLayout {
+    INVENTORY_MENU_STATE_SIZE = 0x8450,
+    INVENTORY_MENU_TEXT_SLOTS = 12,
+    INVENTORY_MENU_TEXT_STRIDE = 0x50,
+    INVENTORY_MENU_TEXT_OBJECTS = 0x70,
+    INVENTORY_MENU_TEXT_ANIMATIONS = 0x74,
+    INVENTORY_MENU_TEXT_RUNS = 0xa8
+};
+
 /* Partial layouts used when applying a healing item from the inventory. */
     struct InventoryHealingCharacter {
         u8 unk_00[0x10];
