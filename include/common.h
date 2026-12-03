@@ -76,6 +76,16 @@ enum BattleHitResolutionLayout {
 /* Battle actor footprint occupies one cell, two columns, two rows, or a 2x2 block. */
 /* Restore displaced combatants, wait for movement, then resolve landing traps. */
 /* Presence of surviving party/enemy actors selects the post-action flow. */
+/* Cell animation controller: 20.12 elapsed time and playback rate, plus sequence and cell bank. */
+enum CellAnimationLayout {
+    CELL_ANIM_REVERSE = 8, CELL_ANIM_PLAYING = 12,
+    CELL_ANIM_ELAPSED = 16, CELL_ANIM_RATE = 20, CELL_ANIM_PLAY_MODE = 24,
+    CELL_ANIM_SEQUENCE = 28, CELL_ANIM_CURRENT_CELL = 48,
+    CELL_ANIM_BANK = 52, CELL_ANIM_TRANSFER_HANDLE = 56,
+    CELL_ANIM_TRANSFORM = 60, CELL_ANIM_TICK = 96,
+    CELL_SEQUENCE_LOOP = 2, CELL_SEQUENCE_LOOP_REVERSE = 4,
+    CELL_SEQUENCE_FRAME_BYTES = 8
+};
 enum BattleSurvivorMode {
     BATTLE_SURVIVORS_PARTY_ONLY = 0, BATTLE_SURVIVORS_NO_PARTY = 1,
     BATTLE_SURVIVORS_BOTH = 2
