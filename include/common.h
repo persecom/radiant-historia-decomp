@@ -39,6 +39,16 @@ typedef struct FxPulseEffect {
     u8 unk_36[0x12];
     s32 finished;
 } FxPulseEffect;
+/* Source actor IDs map to temporary actor IDs; only the first 141 pairs are scanned. */
+typedef struct ActorPreloadIdTable { s32 data[286]; } ActorPreloadIdTable;
+enum ActorPreloadLayout {
+    ACTOR_PRELOAD_MAPPING_COUNT = 0x8d, ACTOR_PRELOAD_PAIR_WORDS = 2,
+    ACTOR_PRELOAD_MANAGER_BYTES = 0x10, ACTOR_PRELOAD_ITEM_BYTES = 0xc,
+    ACTOR_PRELOAD_LIST = 4, ACTOR_PRELOAD_ITEM_NEXT = 8,
+    ACTOR_PRELOAD_SOURCE_ID = 0x8e, ACTOR_PRELOAD_SOURCE_NEXT = 0x174,
+    ACTOR_PRELOAD_SOURCE_LIST = 0xb8, ACTOR_PRELOAD_COUNT = 0x11d
+};
+
 /* Inclusive X/Z entry rectangles link field event or entry-script triggers. */
 enum FieldEntryTriggerLayout {
     FIELD_ENTRY_MIN_X = 0, FIELD_ENTRY_MIN_Z = 4,
