@@ -15,6 +15,16 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Action overlays attach tagged sprites to the UI entry's sprite group. */
+enum ActionOverlayLayout {
+    ACTION_OVERLAY_GROUP = 8, ACTION_OVERLAY_FLAGS = 0x16,
+    ACTION_OVERLAY_SLOT = 0x18, ACTION_OVERLAY_CREATED = 1,
+    ACTION_OVERLAY_SPECIAL = 4, ACTION_OVERLAY_VALUE = 32,
+    UI_SPRITE_GROUP_X = 12, UI_SPRITE_GROUP_Y = 14,
+    ACTION_OVERLAY_VALUE_TAG = 7, ACTION_OVERLAY_DIGIT_TAG = 0x77,
+    ACTION_OVERLAY_DIGIT_COUNT = 4
+};
+
 /* Nitro compressed resources store an 8-bit format and a 24-bit decoded size. */
 typedef struct NitroCompressionHeader { u32 type : 8; u32 size : 24; } NitroCompressionHeader;
 enum ResourcePathConstants { RESOURCE_PATH_CAPACITY = 32 };
