@@ -15,6 +15,24 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* VRAM bank masks use bits A-I; allocation slots retain masks by graphics role. */
+enum VramAllocationSlot {
+    VRAM_ALLOCATION_LCDC = 0,
+    VRAM_ALLOCATION_MAIN_BG = 1,
+    VRAM_ALLOCATION_MAIN_OBJ = 2,
+    VRAM_ALLOCATION_MAIN_BG_EXT_PALETTE = 7
+};
+enum VramControl {
+    VRAM_CONTROL_A = 0x04000240, VRAM_CONTROL_B = 0x04000241,
+    VRAM_CONTROL_C = 0x04000242, VRAM_CONTROL_D = 0x04000243,
+    VRAM_CONTROL_E = 0x04000244, VRAM_CONTROL_F = 0x04000245,
+    VRAM_CONTROL_G = 0x04000246, VRAM_CONTROL_H = 0x04000248,
+    VRAM_CONTROL_I = 0x04000249,
+    VRAM_ENABLED_LCDC = 0x80,
+    VRAM_MAIN_BG_OFFSET_0 = 0x81, VRAM_MAIN_BG_OFFSET_1 = 0x89,
+    VRAM_MAIN_BG_OFFSET_2 = 0x91, VRAM_MAIN_BG_OFFSET_3 = 0x99
+};
+
 /* Unpacked character graphics and the proxy recording their VRAM locations.
  * Texture dimensions use log2(size / 8); OBJ dimensions retain the resource values. */
 typedef struct CharacterGraphicsResource {
