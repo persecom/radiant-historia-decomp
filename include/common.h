@@ -211,7 +211,6 @@ enum FieldActionInput {
     FIELD_INPUT_Y = 0x800
 };
 
-/* Damage is split into a first hit and equal remaining hits. */
 /* Time travel information panel: state bytes and text layers in its owner. */
 enum TimeMoveInfoLayout {
     TIME_INFO_TRANSITION = 0x3c, TIME_INFO_STATE = 0x40,
