@@ -5404,7 +5404,7 @@ data_02143a1c kind:data(any) addr:0x02143a1c
 data_02143a70 kind:data(any) addr:0x02143a70
 data_02143b50 kind:data(any) addr:0x02143b50
 data_02143c68 kind:data(any) addr:0x02143c68
-data_02143c7c kind:data(any) addr:0x02143c7c
+gTextboxSprite kind:data(any) addr:0x02143c7c
 data_02143c90 kind:data(any) addr:0x02143c90
 data_02143ca4 kind:data(any) addr:0x02143ca4
 data_02143cbc kind:data(any) addr:0x02143cbc
