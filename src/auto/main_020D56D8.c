@@ -286,105 +286,106 @@ extern void func_020960f4(void);
 extern void func_02026c00(void *);
 extern void func_020220b0(u8, s32);
 extern void *load_battle_motion(u16, u16);
-void func_020d626c(void *arg0_v) {
-    u8 *arg0 = (u8 *)arg0_v;
-    u8 *r4 = *(u8 **)(arg0 + 0x128);
+void func_020d626c(void *actorPtr) {
+    /* Resolve the queued action, apply status substitutions, and load the actor's motion script. */
+    u8 *actor = (u8 *)actorPtr;
+    u8 *actionContext = *(u8 **)(actor + BATTLE_ACTOR_ACTION_CONTEXT);
     s32 zero = 0;
-    u8 *r5;
-    u8 *r6;
+    u8 *queueEntry;
+    u8 *actionDefinition;
 
-    if (r4[0x76] & 1) {
-        u8 *p = *(u8 **)(r4 + 0x78);
-        r5 = *(u8 **)(p + 0xc);
-        r6 = *(u8 **)(p + 4);
+    if (actionContext[BATTLE_SETUP_OVERRIDE_FLAGS] & 1) {
+        u8 *p = *(u8 **)(actionContext + 0x78);
+        queueEntry = *(u8 **)(p + 0xc);
+        actionDefinition = *(u8 **)(p + 4);
     } else {
-        u8 *res = (u8 *)func_02022494(r4, zero);
-        s16 val;
-        r5 = *(u8 **)(res + 4);
-        val = *(s16 *)res;
-        r6 = *(u8 **)(r5 + 8);
-        *(s16 *)(r4 + 0x52) = val;
-        *(u8 **)(r4 + 8) = r6;
-        *(u8 **)(r4 + 0xc) = r5;
+        u8 *queueNode = (u8 *)func_02022494(actionContext, zero);
+        s16 motionId;
+        queueEntry = *(u8 **)(queueNode + 4);
+        motionId = *(s16 *)queueNode;
+        actionDefinition = *(u8 **)(queueEntry + 8);
+        *(s16 *)(actionContext + BATTLE_SETUP_QUEUE_INDEX) = motionId;
+        *(u8 **)(actionContext + 8) = actionDefinition;
+        *(u8 **)(actionContext + 0xc) = queueEntry;
     }
 
-    if ((*(u8 **)(arg0 + 0x118))[0] == 0 &&
-        !(*(u32 *)(r4 + 0x18) & 8) &&
-        !(*(u16 *)(r5 + 0xe) & 1) &&
-        !(*(u16 *)(r5 + 0xe) & 0x200)) {
-        if (func_02065840(0, r6[0]) != 0) {
-            *(u32 *)(r4 + 0x18) &= ~2;
-            if (*(u32 **)(r5 + 0x28) != NULL) {
-                *(u32 *)(r4 + 0) = **(u32 **)(r5 + 0x28);
+    if ((*(u8 **)(actor + BATTLE_SETUP_UNIT))[0] == 0 &&
+        !(*(u32 *)(actionContext + 0x18) & 8) &&
+        !(*(u16 *)(queueEntry + BATTLE_QUEUE_FLAGS) & 1) &&
+        !(*(u16 *)(queueEntry + BATTLE_QUEUE_FLAGS) & BATTLE_SETUP_QUEUE_SPECIAL)) {
+        if (func_02065840(0, actionDefinition[0]) != 0) {
+            *(u32 *)(actionContext + 0x18) &= ~2;
+            if (*(u32 **)(queueEntry + 0x28) != NULL) {
+                *(u32 *)(actionContext + 0) = **(u32 **)(queueEntry + 0x28);
             }
         }
     }
 
     {
-        u8 *p = *(u8 **)(r5 + 0x14);
+        u8 *p = *(u8 **)(queueEntry + 0x14);
         if (p != NULL && (p[0x16] & 4) &&
-            !(*(u32 *)(*(u8 **)(arg0 + 0x118) + 0x78) & 0x30) &&
-            !(*(u16 *)(r5 + 0xe) & 0x200)) {
+            !(*(u32 *)(*(u8 **)(actor + BATTLE_SETUP_UNIT) + 0x78) & 0x30) &&
+            !(*(u16 *)(queueEntry + BATTLE_QUEUE_FLAGS) & BATTLE_SETUP_QUEUE_SPECIAL)) {
             func_02095e34(p);
             func_020960f4();
         }
     }
 
-    if (*(void **)(arg0 + 0x120) != NULL) {
-        func_02026c00(*(void **)(arg0 + 0x120));
-        *(void **)(arg0 + 0x120) = (void *)zero;
+    if (*(void **)(actor + BATTLE_SETUP_MOTION) != NULL) {
+        func_02026c00(*(void **)(actor + BATTLE_SETUP_MOTION));
+        *(void **)(actor + BATTLE_SETUP_MOTION) = (void *)zero;
     }
 
-    if ((*(u8 **)(arg0 + 0x118))[0] == 0) {
-        u32 flags = *(u32 *)(*(u8 **)(arg0 + 0x118) + 0x78);
+    if ((*(u8 **)(actor + BATTLE_SETUP_UNIT))[0] == 0) {
+        u32 flags = *(u32 *)(*(u8 **)(actor + BATTLE_SETUP_UNIT) + 0x78);
         if (flags & 0x20) {
-            u8 *res = (u8 *)func_02022494(r4, 0);
-            r6 = *(u8 **)(data_02160244 + 0x148);
-            *(u8 **)(*(u8 **)(res + 4) + 8) = r6;
-            *(u8 **)(r4 + 8) = r6;
+            u8 *queueNode = (u8 *)func_02022494(actionContext, 0);
+            actionDefinition = *(u8 **)(data_02160244 + BATTLE_SETUP_FALLBACK_ACTION);
+            *(u8 **)(*(u8 **)(queueNode + 4) + 8) = actionDefinition;
+            *(u8 **)(actionContext + 8) = actionDefinition;
         } else if (flags & 0x10) {
-            u8 *res = (u8 *)func_02022494(r4, 0);
-            r6 = *(u8 **)(data_02160244 + 0x148);
-            *(u8 **)(*(u8 **)(res + 4) + 8) = r6;
-            *(u8 **)(r4 + 8) = r6;
-        } else if (*(u16 *)(r5 + 0xe) & 0x200) {
-            u8 *res = (u8 *)func_02022494(r4, 0);
-            r6 = *(u8 **)(data_02160244 + 0x148);
-            *(u8 **)(*(u8 **)(res + 4) + 8) = r6;
-            *(u8 **)(r4 + 8) = r6;
+            u8 *queueNode = (u8 *)func_02022494(actionContext, 0);
+            actionDefinition = *(u8 **)(data_02160244 + BATTLE_SETUP_FALLBACK_ACTION);
+            *(u8 **)(*(u8 **)(queueNode + 4) + 8) = actionDefinition;
+            *(u8 **)(actionContext + 8) = actionDefinition;
+        } else if (*(u16 *)(queueEntry + BATTLE_QUEUE_FLAGS) & BATTLE_SETUP_QUEUE_SPECIAL) {
+            u8 *queueNode = (u8 *)func_02022494(actionContext, 0);
+            actionDefinition = *(u8 **)(data_02160244 + BATTLE_SETUP_FALLBACK_ACTION);
+            *(u8 **)(*(u8 **)(queueNode + 4) + 8) = actionDefinition;
+            *(u8 **)(actionContext + 8) = actionDefinition;
         } else if (flags & 4) {
-            u8 *res = (u8 *)func_02022494(r4, 0);
-            r5 = *(u8 **)(res + 4);
+            u8 *queueNode = (u8 *)func_02022494(actionContext, 0);
+            queueEntry = *(u8 **)(queueNode + 4);
             {
                 u32 seed = gLcgState[1] * gLcgState[0] + gLcgState[2];
-                u16 rnd = (u16)(((seed >> 16) * 100) >> 16);
-                r6 = *(u8 **)(r5 + 8);
+                u16 roll = (u16)(((seed >> 16) * 100) >> 16);
+                actionDefinition = *(u8 **)(queueEntry + 8);
                 gLcgState[0] = seed;
-                if (rnd < 25) {
-                    if (r6[0] == 5) {
-                        func_020220b0(r6[1], 1);
+                if (roll < 25) {
+                    if (actionDefinition[0] == 5) {
+                        func_020220b0(actionDefinition[1], 1);
                     }
-                    if (r6[0] == 6) {
-                        *(u16 *)(*(u8 **)(arg0 + 0x118) + 0x5a) = 100;
+                    if (actionDefinition[0] == 6) {
+                        *(u16 *)(*(u8 **)(actor + BATTLE_SETUP_UNIT) + 0x5a) = 100;
                     }
-                    r6 = *(u8 **)(data_02160244 + 0x148);
-                    *(u8 **)(r5 + 8) = r6;
-                    *(u8 **)(r4 + 8) = r6;
+                    actionDefinition = *(u8 **)(data_02160244 + BATTLE_SETUP_FALLBACK_ACTION);
+                    *(u8 **)(queueEntry + 8) = actionDefinition;
+                    *(u8 **)(actionContext + 8) = actionDefinition;
                 }
             }
         }
     }
 
     {
-        u8 *p = *(u8 **)(arg0 + 0x118);
+        u8 *p = *(u8 **)(actor + BATTLE_SETUP_UNIT);
         if (p[0] == 0) {
-            if (*(void **)(r4 + 8) == NULL) {
+            if (*(void **)(actionContext + 8) == NULL) {
                 return;
             }
-            *(void **)(arg0 + 0x120) = load_battle_motion(*(u16 *)(arg0 + 0x8c), *(u16 *)(r6 + 0x18));
+            *(void **)(actor + BATTLE_SETUP_MOTION) = load_battle_motion(*(u16 *)(actor + 0x8c), *(u16 *)(actionDefinition + 0x18));
         } else if (p[0] == 1) {
-            u16 val = (u16)(((*(u16 *)(p + 0x4c) / 10) * 10) + 1);
-            *(void **)(arg0 + 0x120) = load_battle_motion(val, *(u16 *)(r6 + 0x18));
+            u16 motionId = (u16)(((*(u16 *)(p + 0x4c) / 10) * 10) + 1);
+            *(void **)(actor + BATTLE_SETUP_MOTION) = load_battle_motion(motionId, *(u16 *)(actionDefinition + 0x18));
         }
     }
 }
