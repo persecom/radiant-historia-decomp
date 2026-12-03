@@ -8,44 +8,50 @@ typedef union {
     u64 d;
     struct { u32 lo, hi; } w;
 } DoubleBits;
+/* Round toward negative infinity, retaining signed zero and IEEE-754 exception behavior. */
 double func_0201e034(double x) {
-s32 hi=((s32 *)&x)[1];
-s32 exp=((hi>>20)&0x7ff)-1023;
-u32 lo=((u32 *)&x)[0];
-s32 mask;
-u32 old;
-if(exp<20) {
-if(exp<0) {
-if(1.0e300+x>0.0) {
-if(hi>=0) {lo=0;hi=0;}
-else if(((hi&0x7fffffff)|lo)!=0) {lo=0;hi=0xbff00000;}
-}
-} else {
-mask=0xfffff;
-if(((hi&(mask>>exp))|lo)==0)return x;
-if(1.0e300+x>0.0) {
-if(hi<0)hi+=0x100000>>exp;
-hi&=~(mask>>exp);lo=0;
-}
-}
-} else if(exp>51) {
-if(exp==1024)return x+x;
-return x;
-} else {
-u32 m=0xffffffff;
-s32 shift=exp-20;
-old=lo;
-if(!(lo&(m>>shift)))return x;
-if(1.0e300+x>0.0) {
-if(hi<0) {
-if(exp==20)hi++;
-else {lo+=1U<<(52-exp);if(lo<old)hi++;}
-}
-lo&=~(m>>shift);
-}
-}
-((s32 *)&x)[1]=hi;((u32 *)&x)[0]=lo;
-return x;
+    s32 highWord = ((s32 *)&x)[1];
+    s32 exponent = ((highWord>>DOUBLE_EXPONENT_SHIFT)&DBL_EXPONENT_SPECIAL)-DOUBLE_EXPONENT_BIAS;
+    u32 lowWord = ((u32 *)&x)[0];
+    s32 fractionMask;
+    u32 oldLowWord;
+    if (exponent < 20) {
+        if (exponent < 0) {
+            if (1.0e300+x > 0.0) {
+                if (highWord >= 0) { lowWord=0; highWord=0; }
+                else if (((highWord&DOUBLE_HIGH_ABS_MASK)|lowWord)!=0) {
+                    lowWord=0; highWord=0xbff00000;
+                }
+            }
+        } else {
+            fractionMask=DOUBLE_HIGH_FRACTION_MASK;
+            if (((highWord&(fractionMask>>exponent))|lowWord)==0) return x;
+            if (1.0e300+x > 0.0) {
+                if (highWord < 0) highWord += DOUBLE_HIGH_MIN_NORMAL>>exponent;
+                highWord &= ~(fractionMask>>exponent); lowWord=0;
+            }
+        }
+    } else if (exponent > 51) {
+        if (exponent==1024) return x+x;
+        return x;
+    } else {
+        u32 lowWordMask=0xffffffff;
+        s32 fractionShift=exponent-20;
+        oldLowWord=lowWord;
+        if (!(lowWord&(lowWordMask>>fractionShift))) return x;
+        if (1.0e300+x > 0.0) {
+            if (highWord < 0) {
+                if (exponent==20) highWord++;
+                else {
+                    lowWord += 1U<<(52-exponent);
+                    if (lowWord < oldLowWord) highWord++;
+                }
+            }
+            lowWord &= ~(lowWordMask>>fractionShift);
+        }
+    }
+    ((s32 *)&x)[1]=highWord; ((u32 *)&x)[0]=lowWord;
+    return x;
 }
 
 double func_0201e1f8(double x, s32 *exp) {
