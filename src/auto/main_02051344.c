@@ -158,63 +158,64 @@ static inline s32 check_hit_02051344(u8 *other, u8 *arg0) {
     return 0;
 }
 #pragma optimization_level 0
-void actor_resolve_collisions(u8 *arg0) {
+/* Test this actor against active field actors: on hit, undo XZ movement and record collision ids. */
+void actor_resolve_collisions(u8 *actor) {
     u8 *other = NULL;
-    u8 *info = NULL;
-    s32 saved[3];
-    s32 diff[3];
+    u8 *hit_info = NULL;
+    s32 prev_pos[3];
+    s32 delta[3];
 
-    info = *(u8 **)(arg0 + 0xb0);
-    saved[0] = *(s32 *)(arg0 + 0xc);
-    saved[1] = *(s32 *)(arg0 + 0x10);
-    saved[2] = *(s32 *)(arg0 + 0x14);
-    *(u32 *)(arg0 + 0xac) &= ~1;
+    hit_info = *(u8 **)(actor + 0xb0);
+    prev_pos[0] = *(s32 *)(actor + 0xc);
+    prev_pos[1] = *(s32 *)(actor + 0x10);
+    prev_pos[2] = *(s32 *)(actor + 0x14);
+    *(u32 *)(actor + 0xac) &= ~1;
 
     for (other = *(u8 **)(gFieldMgr + 0x40); other; other = *(u8 **)(other + 0x13c)) {
         if (!check_active_02051344(other)) {
             continue;
         }
-        if (!check_id_02051344(arg0, other)) {
+        if (!check_id_02051344(actor, other)) {
             continue;
         }
-        if (check_hit_02051344(other, arg0)) {
-            diff[0] = *(s32 *)(arg0 + 0) - saved[0];
-            diff[2] = *(s32 *)(arg0 + 8) - saved[2];
-            *(s32 *)(arg0 + 0) -= diff[0];
-            *(s32 *)(arg0 + 8) -= diff[2];
-            if (*(u16 *)(arg0 + 0x90) == 0) {
-                if (*(u16 *)(info + 4) == 0) {
-                    *(u16 *)(info + 4) = *(u16 *)(other + 0x90);
+        if (check_hit_02051344(other, actor)) {
+            delta[0] = *(s32 *)(actor + 0) - prev_pos[0];
+            delta[2] = *(s32 *)(actor + 8) - prev_pos[2];
+            *(s32 *)(actor + 0) -= delta[0];
+            *(s32 *)(actor + 8) -= delta[2];
+            if (*(u16 *)(actor + 0x90) == 0) {
+                if (*(u16 *)(hit_info + 4) == 0) {
+                    *(u16 *)(hit_info + 4) = *(u16 *)(other + 0x90);
                 }
                 if (*(u16 *)(other + 0x8e) != 0 && *(u16 *)(other + 0x8e) < 0x1388) {
-                    *(u16 *)(info + 0xa) = *(u16 *)(*(u8 **)(other + 0xb0) + 0xa);
-                    set_vec_02051344((s32 *)(arg0 + 0x24), *(s32 *)(arg0 + 0), *(s32 *)(arg0 + 4), *(s32 *)(arg0 + 8));
+                    *(u16 *)(hit_info + 0xa) = *(u16 *)(*(u8 **)(other + 0xb0) + 0xa);
+                    set_vec_02051344((s32 *)(actor + 0x24), *(s32 *)(actor + 0), *(s32 *)(actor + 4), *(s32 *)(actor + 8));
                 }
             }
-            if ((*(u16 *)(other + 0x90) == 0 && *(u16 *)(*(u8 **)(arg0 + 0xb0) + 8) != 0) ||
-                *(u16 *)(arg0 + 0x8e) == 0x141 ||
-                *(u16 *)(arg0 + 0x8e) == 0x1f5) {
-                if (*(u16 *)(info + 4) == 0) {
-                    *(u16 *)(info + 4) = *(u16 *)(other + 0x8e);
-                    *(u16 *)(*(u8 **)(other + 0xb0) + 4) = *(u16 *)(arg0 + 0x90);
+            if ((*(u16 *)(other + 0x90) == 0 && *(u16 *)(*(u8 **)(actor + 0xb0) + 8) != 0) ||
+                *(u16 *)(actor + 0x8e) == 0x141 ||
+                *(u16 *)(actor + 0x8e) == 0x1f5) {
+                if (*(u16 *)(hit_info + 4) == 0) {
+                    *(u16 *)(hit_info + 4) = *(u16 *)(other + 0x8e);
+                    *(u16 *)(*(u8 **)(other + 0xb0) + 4) = *(u16 *)(actor + 0x90);
                 }
             }
-            if (*(u32 *)(arg0 + 0xd0) != 0) {
+            if (*(u32 *)(actor + 0xd0) != 0) {
                 if (*(u16 *)(other + 0x90) == 0) {
-                    *(u8 *)(arg0 + 0xa4) |= (u8)1;
+                    *(u8 *)(actor + 0xa4) |= (u8)1;
                 } else {
-                    *(u8 *)(arg0 + 0xa4) |= (u8)2;
+                    *(u8 *)(actor + 0xa4) |= (u8)2;
                 }
             }
         } else {
-            if (*(u16 *)(arg0 + 0x90) == 0) {
-                if (*(u16 *)(*(u8 **)(other + 0xb0) + 4) == *(u16 *)(arg0 + 0x8e)) {
-                    *(u16 *)(info + 4) = *(u16 *)(other + 0x90);
+            if (*(u16 *)(actor + 0x90) == 0) {
+                if (*(u16 *)(*(u8 **)(other + 0xb0) + 4) == *(u16 *)(actor + 0x8e)) {
+                    *(u16 *)(hit_info + 4) = *(u16 *)(other + 0x90);
                 }
             }
         }
     }
-    *(u32 *)(arg0 + 0xac) |= 1;
+    *(u32 *)(actor + 0xac) |= 1;
 }
 void func_0205196c(u8 *arg0) {
     u8 *other = NULL;
