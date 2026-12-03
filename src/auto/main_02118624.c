@@ -1,8 +1,8 @@
 /* 33 functions from 0x02118234 to 0x021191F0 (main), found by ds-decomp. */
 #include "common.h"
 static inline s32 size_02118a54(s32 n) { switch(n) { case 1:return 0; case 2:return 1; case 4:return 2; case 8:return 3; case 16:return 4; case 32:return 5; default:return 0; } }
-typedef struct { u16 width,height; u32 format,type,unkC,size; void *data; } Unk02118A54;
-typedef struct { u32 unk[3]; u32 height,width,format,zero,one,type; } Unk02118A54Out;
+typedef CharacterGraphicsResource Unk02118A54;
+typedef CharacterImageProxy Unk02118A54Out;
 static inline void init_02118a54(Unk02118A54Out *p, u32 format, u32 zero, u32 type) { p->format=format; p->zero=zero; p->one=1; p->type=type; }
 static inline s32 has_02118f24_data(u8 *p) { s32 r = 1; if (!*(void **)(p + 12)) r = 0; return r; }
 static inline s32 has_02118f24_handle(u8 *p) { return *(s32 *)(p + 0x38) != -1; }
