@@ -444,6 +444,15 @@ enum ConfirmationPromptLayout {
 /* Equipment selection and touch-repeat state used by the equipment menu. */
 enum EquipmentMenuLayout { EQUIPMENT_MENU_SLOT = 0x2aa8 };
 enum EquipmentItemKind { EQUIPMENT_KIND_WEAPON = 1, EQUIPMENT_KIND_ARMOR = 2, EQUIPMENT_KIND_ACCESSORY = 3 };
+/* Inclusive CSV item-ID ranges used when applying equipment stat bonuses. */
+enum EquipmentItemIdRange {
+    EQUIPMENT_WEAPON_FIRST = 0x12d,
+    EQUIPMENT_WEAPON_LAST = 0x1a9,
+    EQUIPMENT_ARMOR_FIRST = 0x208,
+    EQUIPMENT_ARMOR_LAST = 0x26c,
+    EQUIPMENT_ACCESSORY_FIRST = 0x2bd,
+    EQUIPMENT_ACCESSORY_LAST = 0x31e
+};
 enum MenuTouchWord { MENU_TOUCH_TARGET = 0, MENU_TOUCH_FRAMES = 1, MENU_TOUCH_RELEASED = 2, MENU_TOUCH_REPEAT = 3 };
 
 /* Inventory menu list records are 100 bytes; item data begins four bytes in. */
