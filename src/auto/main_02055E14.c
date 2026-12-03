@@ -71,84 +71,137 @@ func_021167f0(data_021600c0+0x34,p);
 
 void func_02056460(void);
 void func_0205654c(s32,s32);
+/* Drive the 4-slot HUD choice menu: open, slide in, poll D-pad/A/B/touch, slide out, write selection. */
 void func_02055fb8(void) {
-u8 i;
-s32 stride=0x50;
-u8 *p=*(u8 **)(data_021600ac+0x3a8);
-if(!p)return;
-switch(p[1]){
-case 0:
-for(i=0;i<4;i++){
-*(s32 *)(p+i*4+8)=0x100000;
-if(i==p[2])func_020a8810(*(void **)(data_021600ac+i*stride+0xb4),19);else func_020a8810(*(void **)(data_021600ac+i*stride+0xb4),20);
-*(s32 *)(*(u8 **)(data_021600ac+i*stride+0xb4)+0x40)=1;
-}
-if(*(void **)(data_021600ac+0xac))func_020a957c(data_021600ac+0xac);
-*(void **)(data_021600ac+0xac)=func_020a94b8(p+0x18);
-p[1]=1;break;
-case 1:
-for(i=0;i<4;i++){
-if(*(u16 *)(p+0x98)>i*3){
-*(s32 *)(p+i*4+8)-=*(s32 *)(p+i*4+8)/7;
-if(*(s32 *)(p+i*4+8)<=0x78000)*(s32 *)(p+i*4+8)=0x78000;
-}
-func_0205654c(i,*(s32 *)(p+i*4+8)+0xa000);
-}
-if(*(s32 *)(p+0x14)==0x78000)p[1]=2;
-func_02056460();break;
-case 2:
-if(data_021626a8&0x40){
-do{if(p[2]==0)p[2]=3;else p[2]--;}while(p[3+p[2]]==0);
-func_0210d27c(2);
-}
-if(data_021626a8&0x80){
-do{p[2]++;p[2]=(s32)p[2]%4;}while(p[3+p[2]]==0);
-func_0210d27c(2);
-}
-if(data_021626a8&1){*(u16 *)(p+0x98)=0;p[1]=3;func_0210d27c(3);}
-if((data_021626a8&2)&&p[1]!=3){
-for(i=0;i<4;i++)if(p[3+i]==2){p[2]=i;*(u16 *)(p+0x98)=0;p[1]=3;func_0210d27c(5);break;}
-}
-if(p[1]!=3){
-for(i=0;i<4;i++){
-s32 y=192-(4-i)*24;
-s32 bottom=y+22;
-s32 touchY;
-s32 x;
-s32 inside;
-if(!p[3+i])continue;
-touchY=data_02162908[1];x=data_02162908[0];
-if(x>=120&&x<=256&&touchY>=y&&touchY<=bottom)inside=1;else inside=0;
-if(inside&&data_021628f8){
-if(p[2]==i){*(u16 *)(p+0x98)=0;p[1]=3;func_0210d27c(11);}else{p[2]=i;func_0210d27c(2);}
-}
-}
-}
-for(i=0;i<4;i++)if(i==p[2])func_020a8810(*(void **)(data_021600ac+i*stride+0xb4),19);else func_020a8810(*(void **)(data_021600ac+i*stride+0xb4),20);
-func_02056460();break;
-case 3:
-for(i=0;i<4;i++){
-if(*(u16 *)(p+0x98)>i*3){
-*(s32 *)(p+i*4+8)+=*(s32 *)(p+i*4+8)/6;
-if(*(s32 *)(p+i*4+8)>=0x100000)*(s32 *)(p+i*4+8)=0x100000;
-}
-func_0205654c(i,*(s32 *)(p+i*4+8)+0xa000);
-}
-if(*(s32 *)(p+0x14)==0x100000){
-p[1]=4;data_02160204[0x86]=p[2];
-for(i=0;i<4;i++)*(s32 *)(*(u8 **)(data_021600ac+i*stride+0xb4)+0x40)=0;
-func_020a957c(data_021600ac+0xac);
-if(p)func_0210c5dc(p);
-*(void **)(data_021600ac+0x3a8)=0;return;
-}
-func_02056460();break;
-case 4:
-*(s8 *)(data_02160204+0x86)=-1;
-func_020a957c(data_021600ac+0xac);
-if(p)func_0210c5dc(p);
-*(void **)(data_021600ac+0x3a8)=0;return;
-}
-(*(u16 *)(p+0x98))++;
+    u8 i;
+    s32 stride = 0x50;
+    u8 *menu = *(u8 **)(data_021600ac + 0x3a8);
+    if (!menu) return;
+    switch (menu[1]) {
+    case 0:
+        for (i = 0; i < 4; i++) {
+            *(s32 *)(menu + i * 4 + 8) = 0x100000;
+            if (i == menu[2])
+                func_020a8810(*(void **)(data_021600ac + i * stride + 0xb4), 19);
+            else
+                func_020a8810(*(void **)(data_021600ac + i * stride + 0xb4), 20);
+            *(s32 *)(*(u8 **)(data_021600ac + i * stride + 0xb4) + 0x40) = 1;
+        }
+        if (*(void **)(data_021600ac + 0xac))
+            func_020a957c(data_021600ac + 0xac);
+        *(void **)(data_021600ac + 0xac) = func_020a94b8(menu + 0x18);
+        menu[1] = 1;
+        break;
+    case 1:
+        for (i = 0; i < 4; i++) {
+            if (*(u16 *)(menu + 0x98) > i * 3) {
+                *(s32 *)(menu + i * 4 + 8) -= *(s32 *)(menu + i * 4 + 8) / 7;
+                if (*(s32 *)(menu + i * 4 + 8) <= 0x78000)
+                    *(s32 *)(menu + i * 4 + 8) = 0x78000;
+            }
+            func_0205654c(i, *(s32 *)(menu + i * 4 + 8) + 0xa000);
+        }
+        if (*(s32 *)(menu + 0x14) == 0x78000)
+            menu[1] = 2;
+        func_02056460();
+        break;
+    case 2:
+        if (data_021626a8 & 0x40) {
+            do {
+                if (menu[2] == 0)
+                    menu[2] = 3;
+                else
+                    menu[2]--;
+            } while (menu[3 + menu[2]] == 0);
+            func_0210d27c(2);
+        }
+        if (data_021626a8 & 0x80) {
+            do {
+                menu[2]++;
+                menu[2] = (s32)menu[2] % 4;
+            } while (menu[3 + menu[2]] == 0);
+            func_0210d27c(2);
+        }
+        if (data_021626a8 & 1) {
+            *(u16 *)(menu + 0x98) = 0;
+            menu[1] = 3;
+            func_0210d27c(3);
+        }
+        if ((data_021626a8 & 2) && menu[1] != 3) {
+            for (i = 0; i < 4; i++)
+                if (menu[3 + i] == 2) {
+                    menu[2] = i;
+                    *(u16 *)(menu + 0x98) = 0;
+                    menu[1] = 3;
+                    func_0210d27c(5);
+                    break;
+                }
+        }
+        if (menu[1] != 3) {
+            for (i = 0; i < 4; i++) {
+                s32 y = 192 - (4 - i) * 24;
+                s32 bottom = y + 22;
+                s32 touch_y;
+                s32 touch_x;
+                s32 inside;
+                if (!menu[3 + i])
+                    continue;
+                touch_y = data_02162908[1];
+                touch_x = data_02162908[0];
+                if (touch_x >= 120 && touch_x <= 256 && touch_y >= y && touch_y <= bottom)
+                    inside = 1;
+                else
+                    inside = 0;
+                if (inside && data_021628f8) {
+                    if (menu[2] == i) {
+                        *(u16 *)(menu + 0x98) = 0;
+                        menu[1] = 3;
+                        func_0210d27c(11);
+                    } else {
+                        menu[2] = i;
+                        func_0210d27c(2);
+                    }
+                }
+            }
+        }
+        for (i = 0; i < 4; i++)
+            if (i == menu[2])
+                func_020a8810(*(void **)(data_021600ac + i * stride + 0xb4), 19);
+            else
+                func_020a8810(*(void **)(data_021600ac + i * stride + 0xb4), 20);
+        func_02056460();
+        break;
+    case 3:
+        for (i = 0; i < 4; i++) {
+            if (*(u16 *)(menu + 0x98) > i * 3) {
+                *(s32 *)(menu + i * 4 + 8) += *(s32 *)(menu + i * 4 + 8) / 6;
+                if (*(s32 *)(menu + i * 4 + 8) >= 0x100000)
+                    *(s32 *)(menu + i * 4 + 8) = 0x100000;
+            }
+            func_0205654c(i, *(s32 *)(menu + i * 4 + 8) + 0xa000);
+        }
+        if (*(s32 *)(menu + 0x14) == 0x100000) {
+            menu[1] = 4;
+            data_02160204[0x86] = menu[2];
+            for (i = 0; i < 4; i++)
+                *(s32 *)(*(u8 **)(data_021600ac + i * stride + 0xb4) + 0x40) = 0;
+            func_020a957c(data_021600ac + 0xac);
+            if (menu)
+                func_0210c5dc(menu);
+            *(void **)(data_021600ac + 0x3a8) = 0;
+            return;
+        }
+        func_02056460();
+        break;
+    case 4:
+        *(s8 *)(data_02160204 + 0x86) = -1;
+        func_020a957c(data_021600ac + 0xac);
+        if (menu)
+            func_0210c5dc(menu);
+        *(void **)(data_021600ac + 0x3a8) = 0;
+        return;
+    }
+    (*(u16 *)(menu + 0x98))++;
 }
 
 void func_02056460(void) {
