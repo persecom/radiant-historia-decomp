@@ -15,6 +15,15 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Party preview setup shares the battle actor creation scratch area. */
+enum PartyPreviewLayout {
+    PARTY_PREVIEW_SLOT = 0, PARTY_PREVIEW_ACTOR = 4, PARTY_PREVIEW_MODE = 12,
+    PARTY_PREVIEW_BASE_Y = 150, PARTY_PREVIEW_SCALE = 700,
+    PARTY_PREVIEW_SPAN = 384, PARTY_PREVIEW_X_OFFSET = 64,
+    PARTY_PREVIEW_ACTOR_SCALE = 0x64, PARTY_PREVIEW_ACTOR_FLAGS = 0xa1,
+    PARTY_PREVIEW_ACTOR_ALPHA = 0x9a, PARTY_PREVIEW_LIST = 0xac
+};
+
 /* Battle action advancement selects a homeward move or the next queued action. */
 enum BattleActionAdvanceLayout {
     BATTLE_ADVANCE_COUNTDOWN = 0x50, BATTLE_ADVANCE_FLAGS = 0x1e,
