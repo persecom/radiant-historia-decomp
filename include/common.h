@@ -799,7 +799,8 @@ enum BattleResultsExperienceLayout {
     RESULT_FLASH_STATE = 0x2a, RESULT_FLASH_INTENSITY = 0x2c,
     RESULT_NEXT = 0x38, RESULT_LEARNED_SKILLS = 0x3c,
     BATTLE_RESULTS_EXP_THRESHOLDS = 0x64,
-    BATTLE_RESULTS_PARTY_COUNT = 0x694, BATTLE_RESULTS_PHASE_COUNTER = 0x698
+    BATTLE_RESULTS_PARTY_COUNT = 0x694, BATTLE_RESULTS_PHASE_COUNTER = 0x698,
+    BATTLE_RESULTS_LEVEL_TRANSITION_FLAGS = 0x696
 };
 /* Nitro 3D resource-file signatures, stored little-endian. */
 /* TimeMove information-panel variants and byte offsets. */
