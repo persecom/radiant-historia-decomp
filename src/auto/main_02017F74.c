@@ -19,56 +19,105 @@ typedef struct UnkNum_02018844 {
 #pragma opt_propagation off
 extern u32 func_0201fd28(u32, u32);
 #pragma opt_lifetimes off
-s32 func_02017f74(s32 base,s32 width,void *reader,void *ctx,s32 *scanned,s32 *negative,s32 *overflow) {
-s32 state = 1;
-s32 spaces;
-s32 used;
-u32 value;
-u32 limit;
-s32 c;
-*overflow=0;
-spaces=0;
-*negative=0;
-used=0;
-value=0;
-limit=0;
-if(base<0 || base==1 || base>36 || width<1) state=64;
-else {used++;c=((s32 (*)(void *,s32,s32))reader)(ctx,0,0);}
-if(base) limit=0xffffffffU/(u32)base;
-while(used<=width && c!=-1 && !(state&96)) {
-switch(state) {
-case 1:
-if((u32)c>=128 ? 0 : data_0213eb14[c]&256) {c=((s32 (*)(void *,s32,s32))reader)(ctx,0,0);spaces++;break;}
-if(c=='+') {used++; c=((s32 (*)(void *,s32,s32))reader)(ctx,0,0);}
-else if(c=='-') {used++;c=((s32 (*)(void *,s32,s32))reader)(ctx,0,0);*negative=1;}
-state=2;break;
-case 2:
-if(base==0 || base==16) {if(c=='0') {state=4;used++;c=((s32 (*)(void *,s32,s32))reader)(ctx,0,0);break;}}
-state=8;break;
-case 4:
-if(c=='X' || c=='x') {base=16;state=8;used++;c=((s32 (*)(void *,s32,s32))reader)(ctx,0,0);break;}
-if(base==0) base=8;state=16;break;
-case 8: case 16:
-if(base==0) base=10;
-if(limit==0) limit=0xffffffffU/(u32)base;
-if((u32)c>=128 ? 0 : data_0213eb14[c]&8) {
-c-='0'; if(c>=base) {if(state==16) state=32; else state=64; c+='0';break;}
-} else {
-if(!((u32)c>=128 ? 0 : data_0213eb14[c]&1) || ((u32)c>=128?c:data_0213ea94[c])-55>=base) {if(state==16) state=32; else state=64;break;}
-if(c>=0 && c<128) c=data_0213ea94[c]; c-=55;
-}
-state=16;
-if(value>limit) *overflow=1;
-value*=base;
-if((u32)c>0xffffffffU-value) *overflow=1;
-value+=c;
-used++;c=((s32 (*)(void *,s32,s32))reader)(ctx,0,0);
-break;
-}
-}
-if(!(state&52)) {*scanned=0;value=0;} else *scanned=used-1+spaces;
-((s32 (*)(void *,s32,s32))reader)(ctx,c,1);
-return value;
+/* Scan an unsigned magnitude with optional sign and radix prefix, reporting consumed input and overflow. */
+s32 func_02017f74(s32 base,s32 width,void *reader,void *readerContext,s32 *charactersScanned,s32 *negative,s32 *overflow) {
+    s32 state = INT_SCAN_SPACE;
+    s32 leadingSpaces;
+    s32 charactersRead;
+    u32 magnitude;
+    u32 multiplyLimit;
+    s32 character;
+    *overflow=0;
+    leadingSpaces=0;
+    *negative=0;
+    charactersRead=0;
+    magnitude=0;
+    multiplyLimit=0;
+    if(base<0 || base==1 || base>36 || width<1) state=INT_SCAN_FAILED;
+    else {
+        charactersRead++;
+        character=((IntegerScanReader)reader)(readerContext,0,0);
+    }
+    if(base) multiplyLimit=0xffffffffU/(u32)base;
+    while(charactersRead<=width && character!=-1 && !(state&INT_SCAN_STOP_MASK)) {
+        switch(state) {
+            case INT_SCAN_SPACE:
+            if((u32)character>=128 ? 0 : data_0213eb14[character]&ASCII_CLASS_SPACE) {
+                character=((IntegerScanReader)reader)(readerContext,0,0);
+                leadingSpaces++;
+                break;
+            }
+            if(character=='+') {
+                charactersRead++;
+                character=((IntegerScanReader)reader)(readerContext,0,0);
+            }
+            else if(character=='-') {
+                charactersRead++;
+                character=((IntegerScanReader)reader)(readerContext,0,0);
+                *negative=1;
+            }
+            state=INT_SCAN_PREFIX;
+            break;
+            case INT_SCAN_PREFIX:
+            if(base==0 || base==16) {
+                if(character=='0') {
+                    state=INT_SCAN_LEADING_ZERO;
+                    charactersRead++;
+                    character=((IntegerScanReader)reader)(readerContext,0,0);
+                    break;
+                }
+            }
+            state=INT_SCAN_FIRST_DIGIT;
+            break;
+            case INT_SCAN_LEADING_ZERO:
+            if(character=='X' || character=='x') {
+                base=16;
+                state=INT_SCAN_FIRST_DIGIT;
+                charactersRead++;
+                character=((IntegerScanReader)reader)(readerContext,0,0);
+                break;
+            }
+            if(base==0) base=8;
+            state=INT_SCAN_DIGITS;
+            break;
+            case INT_SCAN_FIRST_DIGIT: case INT_SCAN_DIGITS:
+            if(base==0) base=10;
+            if(multiplyLimit==0) multiplyLimit=0xffffffffU/(u32)base;
+            if((u32)character>=128 ? 0 : data_0213eb14[character]&ASCII_CLASS_DIGIT) {
+                character-='0';
+                if(character>=base) {
+                    if(state==INT_SCAN_DIGITS) state=INT_SCAN_DONE;
+                    else state=INT_SCAN_FAILED;
+                    character+='0';
+                    break;
+                }
+            }
+            else {
+                if(!((u32)character>=128 ? 0 : data_0213eb14[character]&ASCII_CLASS_ALPHA) || ((u32)character>=128?character:data_0213ea94[character])-55>=base) {
+                    if(state==INT_SCAN_DIGITS) state=INT_SCAN_DONE;
+                    else state=INT_SCAN_FAILED;
+                    break;
+                }
+                if(character>=0 && character<128) character=data_0213ea94[character];
+                character-=55;
+            }
+            state=INT_SCAN_DIGITS;
+            if(magnitude>multiplyLimit) *overflow=1;
+            magnitude*=base;
+            if((u32)character>0xffffffffU-magnitude) *overflow=1;
+            magnitude+=character;
+            charactersRead++;
+            character=((IntegerScanReader)reader)(readerContext,0,0);
+            break;
+        }
+    }
+    if(!(state&INT_SCAN_VALID_MASK)) {
+        *charactersScanned=0;
+        magnitude=0;
+    }
+    else *charactersScanned=charactersRead-1+leadingSpaces;
+    ((IntegerScanReader)reader)(readerContext,character,1);
+    return magnitude;
 }
 #pragma opt_lifetimes on
 s32 func_020182e4(const char *str, char **endptr, s32 base) {
