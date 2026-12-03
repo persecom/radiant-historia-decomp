@@ -22,70 +22,71 @@ extern void **func_0210c594(s32, s32);
 extern void *func_02064be8(void);
 extern void func_02064ce4(void *, s32, s32, s32);
 
-void *func_02065298(u8 *a,s32 id,s32 variant,s32 special,u8 *owner) {
-char buf[64];
-s32 found;
-void *stream;
-u8 *context=0;
-u8 *p=0;
-s32 value;
-if(owner)context=owner;
-func_02005e80(buf,data_02146670);
-if(!special){
-stream=func_021092d8(buf);
-found=func_02092ab0(stream,id);
-if(found!=-1){
-value=(u16)func_02092994(stream,0);
-while(value!=variant){
-func_02109444(stream);
-found=func_02092ab0(stream,id);
-if(found==-1)break;
-value=(u16)func_02092994(stream,0);
-}
-}
-if(found==id && value==variant){
-s32 effect, amount, extra;
-p=(u8 *)func_0210c594(64,data_02155c3c);
-p[0]=func_02092994(stream,0);
-*(u16 *)(p+2)=func_02092994(stream,0);
-p[6]=func_02092994(stream,0);
-p[7]=func_02092994(stream,0);
-*(u16 *)(p+24)=func_02092994(stream,0);
-p[26]=func_02092994(stream,0);
-*(u16 *)(p+28)=func_02092994(stream,0);
-p[20]=func_02092994(stream,0);
-*(u16 *)(p+22)=0;
-p[30]=func_02092994(stream,0);
-p[36]=func_02092994(stream,0);
-effect=(u16)func_02092994(stream,0);
-amount=(s16)func_02092994(stream,0);
-extra=(u16)func_02092994(stream,0);
-*(u16 *)(p+56)=func_02092994(stream,0);
-p[58]=func_02092994(stream,0);
-*(u16 *)(p+32)=func_02092994(stream,0);
-func_02092994(stream,0);
-*(u16 *)(p+34)=1;
-*(u16 *)(p+4)=100;
-p[1]=variant;
-if(effect){
-void *v=func_02022ee0();*(void **)(p+44)=v;
-func_02022f0c(v,(u16)effect,amount,0);
-if(extra)func_02022f0c(*(void **)(p+44),(u16)((u8)(extra/10)+210),(u8)(extra%10),5);
-if(func_020230c8(*(void **)(p+44),216) && context) *(u32 *)(context+140)|=4;
-if(func_020230c8(*(void **)(p+44),217) && context) *(u32 *)(context+140)|=8;
-}
-if(a)func_021167f0(a+4,p);
-}
-if(stream)func_021093b0(stream);
-return p;
-}
-p=(u8 *)func_0210c594(64,data_02155c3c);
-p[0]=1;*(u16 *)(p+2)=0;*(u32 *)(p+8)=0;*(u16 *)(p+18)=11;
-p[6]=0;*(u16 *)(p+24)=91;p[26]=0;*(u16 *)(p+28)=0;
-p[20]=1;*(u16 *)(p+22)=0;p[36]=1;*(u16 *)(p+32)=5;
-*(u16 *)(p+4)=100;p[1]=variant;*(u16 *)(p+56)=0;p[58]=0;
-func_021167f0(a+4,p);
-return p;
+/* Load an enemy trick and its effects, or create the default trick, and append it to the collection. */
+void *func_02065298(u8 *trickCollection,s32 enemyId,s32 trickVariant,s32 useDefaultTrick,u8 *enemy) {
+    char csvPath[64];
+    s32 foundId;
+    void *csv;
+    u8 *enemyContext=0;
+    u8 *trick=0;
+    s32 rowVariant;
+    if(enemy)enemyContext=enemy;
+    func_02005e80(csvPath,data_02146670);
+    if(!useDefaultTrick){
+        csv=func_021092d8(csvPath);
+        foundId=func_02092ab0(csv,enemyId);
+        if(foundId!=-1){
+            rowVariant=(u16)func_02092994(csv,0);
+            while(rowVariant!=trickVariant){
+                func_02109444(csv);
+                foundId=func_02092ab0(csv,enemyId);
+                if(foundId==-1)break;
+                rowVariant=(u16)func_02092994(csv,0);
+            }
+        }
+        if(foundId==enemyId && rowVariant==trickVariant){
+            s32 effectId, effectAmount, packedExtraEffect;
+            trick=(u8 *)func_0210c594(BATTLE_TRICK_SIZE,data_02155c3c);
+            trick[0]=func_02092994(csv,0);
+            *(u16 *)(trick+2)=func_02092994(csv,0);
+            trick[6]=func_02092994(csv,0);
+            trick[7]=func_02092994(csv,0);
+            *(u16 *)(trick+24)=func_02092994(csv,0);
+            trick[26]=func_02092994(csv,0);
+            *(u16 *)(trick+28)=func_02092994(csv,0);
+            trick[20]=func_02092994(csv,0);
+            *(u16 *)(trick+22)=0;
+            trick[30]=func_02092994(csv,0);
+            trick[36]=func_02092994(csv,0);
+            effectId=(u16)func_02092994(csv,0);
+            effectAmount=(s16)func_02092994(csv,0);
+            packedExtraEffect=(u16)func_02092994(csv,0);
+            *(u16 *)(trick+56)=func_02092994(csv,0);
+            trick[58]=func_02092994(csv,0);
+            *(u16 *)(trick+32)=func_02092994(csv,0);
+            func_02092994(csv,0);
+            *(u16 *)(trick+34)=1;
+            *(u16 *)(trick+4)=100;
+            trick[1]=trickVariant;
+            if(effectId){
+                void *effects=func_02022ee0();*(void **)(trick+BATTLE_TRICK_EFFECT_LIST)=effects;
+                func_02022f0c(effects,(u16)effectId,effectAmount,0);
+                if(packedExtraEffect)func_02022f0c(*(void **)(trick+BATTLE_TRICK_EFFECT_LIST),(u16)((u8)(packedExtraEffect/10)+210),(u8)(packedExtraEffect%10),5);
+                if(func_020230c8(*(void **)(trick+BATTLE_TRICK_EFFECT_LIST),216) && enemyContext) *(u32 *)(enemyContext+140)|=4;
+                if(func_020230c8(*(void **)(trick+BATTLE_TRICK_EFFECT_LIST),217) && enemyContext) *(u32 *)(enemyContext+140)|=8;
+            }
+            if(trickCollection)func_021167f0(trickCollection+4,trick);
+        }
+        if(csv)func_021093b0(csv);
+        return trick;
+    }
+    trick=(u8 *)func_0210c594(BATTLE_TRICK_SIZE,data_02155c3c);
+    trick[0]=1;*(u16 *)(trick+2)=0;*(u32 *)(trick+8)=0;*(u16 *)(trick+18)=11;
+    trick[6]=0;*(u16 *)(trick+24)=91;trick[26]=0;*(u16 *)(trick+28)=0;
+    trick[20]=1;*(u16 *)(trick+22)=0;trick[36]=1;*(u16 *)(trick+32)=5;
+    *(u16 *)(trick+4)=100;trick[1]=trickVariant;*(u16 *)(trick+56)=0;trick[58]=0;
+    func_021167f0(trickCollection+4,trick);
+    return trick;
 }
 
 void *func_02065624(u16 arg0, s32 arg1, void *arg2) {
