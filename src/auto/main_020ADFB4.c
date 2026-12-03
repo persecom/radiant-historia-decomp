@@ -1,5 +1,6 @@
 /* 23 functions from 0x020ADE8C to 0x020AEDC0 (main), found by ds-decomp. */
 #include "common.h"
+#include "shop_ui.h"
 extern u8 *func_020b3fd8(void);
 extern u8 *func_020b4008(u32);
 extern s32 func_020b3f14(u16);
@@ -222,55 +223,71 @@ for (i=0;i<5;i++) {s32 off=i*0x50; u8 *obi; func_020a994c(arg0+0x3f0+off);func_0
 for (i=0;i<2;i++) {s32 off=i*0x50; u8 *obi; func_020a994c(arg0+0x580+off);func_020a98a0(arg0+0x580+off);obi=*(u8 **)(arg0+off+0x57c);if(obi!=NULL){((void (*)(u8 *))(*(void **)(obi+0xc)))(obi);*(u8 **)(arg0+i*0x50+0x57c)=NULL;}}
 }
 
-s32 func_020ae7e0(s32 index,s32 arg1,s32 mode){
-u8 *p;
-s32 type;
-s32 id;
-s32 extra;
-type=-1;
-id=0;
-extra=0;
-p=func_020adda8();
-u8 *base=func_020b3fd8();
-u8 *item;
-s32 y;
-u32 resource;
-if(mode==0){
-if(index<0||index>=5)return 0;
-item=func_020b4008(*(u32 *)(base+0x2a98)+index);
-type=func_020b3f14(*(u16 *)(item+4));
-id=*(u16 *)(item+4);
-}else{
-if(index<0||index>=5)return 0;
-item=func_020b3908();
-if(index==0){
-if(*(u16 *)(item+0x38)){type=func_020b3f14(*(u16 *)(item+0x38));id=*(u16 *)(item+0x38);}
-}else if(index==1){
-if(*(u16 *)(item+0x3a)){type=func_020b3f14(*(u16 *)(item+0x3a));id=*(u16 *)(item+0x3a);}
-}else{
-if(*(u16 *)(item+index*2+0x38)){type=func_020b3f14(*(u16 *)(item+index*2+0x38));id=((u16 *)(item+0x38))[index];}
-}}
-if(type==-1)return 0;
-func_020a994c(p+0x3f0+index*0x50);
-*(u32 *)(*(u8 **)(p+0x3ec+index*0x50)+0x40)=1;
-func_020a8810(*(u32 *)(p+0x3ec+index*0x50),arg1);
-if(mode==0){
-*(u32 *)(*(u8 **)(p+0x3ec+index*0x50)+0x4c)=0x68000;
-y=index*18+55;
-*(u32 *)(*(u8 **)(p+0x3ec+index*0x50)+0x44)=0x26000;
-*(u32 *)(*(u8 **)(p+0x3ec+index*0x50)+0x48)=y<<12;
-}else{
-if(index>=2)extra=3;
-y=index*20+(extra+61);
-*(u32 *)(*(u8 **)(p+0x3ec+index*0x50)+0x4c)=0x6d000;
-*(u32 *)(*(u8 **)(p+0x3ec+index*0x50)+0x44)=0x30000;
-*(u32 *)(*(u8 **)(p+0x3ec+index*0x50)+0x48)=y<<12;
-}
-if((u32)(type-1)<=2)resource=*(u32 *)(p+0x160);else resource=*(u32 *)(p+0x15c);
-func_020a9610(p+0x424+index*0x50,resource,id,*(u32 *)(p+0x3ec+index*0x50),0,0);
-func_020a98ac(p+0x3f0+index*0x50);
-func_020a98f4(p+0x3f0+index*0x50);
-return 1;
+/* Render one item name from the shop list or the equipped-item panel. */
+s32 func_020ae7e0(s32 row,s32 textStyle,s32 equippedMode){
+    u8 *ui;
+    s32 itemCategory;
+    s32 itemId;
+    s32 rowGap;
+    itemCategory=-1;
+    itemId=0;
+    rowGap=0;
+    ui=func_020adda8();
+    u8 *itemList=func_020b3fd8();
+    u8 *itemRecord;
+    s32 y;
+    u32 nameResource;
+    if(equippedMode==0){
+        if(row<0||row>=SHOP_ITEM_NAME_COUNT)return 0;
+        itemRecord=func_020b4008(*(u32 *)(itemList+SHOP_LIST_FIRST_ITEM)+row);
+        itemCategory=func_020b3f14(*(u16 *)(itemRecord+4));
+        itemId=*(u16 *)(itemRecord+4);
+    }
+    else{
+        if(row<0||row>=SHOP_ITEM_NAME_COUNT)return 0;
+        itemRecord=func_020b3908();
+        if(row==0){
+            if(*(u16 *)(itemRecord+SHOP_EQUIPPED_ITEM_IDS)){
+                itemCategory=func_020b3f14(*(u16 *)(itemRecord+SHOP_EQUIPPED_ITEM_IDS));
+                itemId=*(u16 *)(itemRecord+SHOP_EQUIPPED_ITEM_IDS);
+            }
+        }
+        else if(row==1){
+            if(*(u16 *)(itemRecord+0x3a)){
+                itemCategory=func_020b3f14(*(u16 *)(itemRecord+0x3a));
+                itemId=*(u16 *)(itemRecord+0x3a);
+            }
+        }
+        else{
+            if(*(u16 *)(itemRecord+row*2+SHOP_EQUIPPED_ITEM_IDS)){
+                itemCategory=func_020b3f14(*(u16 *)(itemRecord+row*2+SHOP_EQUIPPED_ITEM_IDS));
+                itemId=((u16 *)(itemRecord+SHOP_EQUIPPED_ITEM_IDS))[row];
+            }
+        }
+    }
+    if(itemCategory==-1)return 0;
+    func_020a994c(ui+SHOP_ITEM_NAME_PRINTERS+row*SHOP_ITEM_NAME_STRIDE);
+    *(u32 *)(*(u8 **)(ui+SHOP_ITEM_NAME_WIDGETS+row*SHOP_ITEM_NAME_STRIDE)+0x40)=1;
+    func_020a8810(*(u32 *)(ui+SHOP_ITEM_NAME_WIDGETS+row*SHOP_ITEM_NAME_STRIDE),textStyle);
+    if(equippedMode==0){
+        *(u32 *)(*(u8 **)(ui+SHOP_ITEM_NAME_WIDGETS+row*SHOP_ITEM_NAME_STRIDE)+0x4c)=0x68000;
+        y=row*18+55;
+        *(u32 *)(*(u8 **)(ui+SHOP_ITEM_NAME_WIDGETS+row*SHOP_ITEM_NAME_STRIDE)+0x44)=0x26000;
+        *(u32 *)(*(u8 **)(ui+SHOP_ITEM_NAME_WIDGETS+row*SHOP_ITEM_NAME_STRIDE)+0x48)=y<<12;
+    }
+    else{
+        if(row>=2)rowGap=3;
+        y=row*20+(rowGap+61);
+        *(u32 *)(*(u8 **)(ui+SHOP_ITEM_NAME_WIDGETS+row*SHOP_ITEM_NAME_STRIDE)+0x4c)=0x6d000;
+        *(u32 *)(*(u8 **)(ui+SHOP_ITEM_NAME_WIDGETS+row*SHOP_ITEM_NAME_STRIDE)+0x44)=0x30000;
+        *(u32 *)(*(u8 **)(ui+SHOP_ITEM_NAME_WIDGETS+row*SHOP_ITEM_NAME_STRIDE)+0x48)=y<<12;
+    }
+    if((u32)(itemCategory-1)<=2)nameResource=*(u32 *)(ui+SHOP_EQUIPMENT_NAME_RESOURCE);
+    else nameResource=*(u32 *)(ui+SHOP_ITEM_NAME_RESOURCE);
+    func_020a9610(ui+SHOP_ITEM_NAME_REQUESTS+row*SHOP_ITEM_NAME_STRIDE,nameResource,itemId,*(u32 *)(ui+SHOP_ITEM_NAME_WIDGETS+row*SHOP_ITEM_NAME_STRIDE),0,0);
+    func_020a98ac(ui+SHOP_ITEM_NAME_PRINTERS+row*SHOP_ITEM_NAME_STRIDE);
+    func_020a98f4(ui+SHOP_ITEM_NAME_PRINTERS+row*SHOP_ITEM_NAME_STRIDE);
+    return 1;
 }
 
 s32 func_020ae9cc(u32 arg0, s32 arg1) {
