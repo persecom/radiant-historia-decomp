@@ -239,49 +239,50 @@ return 0;
 }
 
 void func_020ade30(s32);
-s32 func_020ada80(u8 *arg0) {
-u8 *a,*p,*q,*touch;
-s32 dir=0;
-s32 count=0,first=0;
-a=func_020b3890();p=func_020b4044();q=func_020b3fd8();touch=func_020b442c();
-func_020b3f14(*(u16*)(p+4));
+/* Handle selling the selected quantity, cancellation, and held-touch quantity changes. */
+s32 func_020ada80(u8 *active) {
+u8 *player,*selectedItem,*shopMenu,*touch;
+s32 quantityDelta=0;
+s32 categoryEnd=0,categoryStart=0;
+player=func_020b3890();selectedItem=func_020b4044();shopMenu=ShopMenu_GetState();touch=func_020b442c();
+func_020b3f14(*(u16*)(selectedItem+4));
 if(func_020abf5c(0xa5,0x3b,14,14,0)) {
-if(*(s32*)(touch+12)==1) dir=-1;
+if(*(s32*)(touch+12)==1) quantityDelta=-1;
 } else if(func_020abf5c(0xe4,0x3b,14,14,0)) {
-if(*(s32*)(touch+12)==1) dir=1;
+if(*(s32*)(touch+12)==1) quantityDelta=1;
 }
 s32 one=1;
 if(func_020abf5c(0xc2,0x9c,0x34,16,one)) {
-*(s32*)(a+0x258)+=*(s32*)p * *(s32*)(q+0x2aac);
-if(*(s32*)(a+0x258)>9999999) *(s32*)(a+0x258)=9999999;
-func_020220b0(*(u16*)(p+4),-*(s32*)(q+0x2aac));
+*(s32*)(player+0x258)+=*(s32*)selectedItem * *(s32*)(shopMenu+SHOP_LIST_QUANTITY);
+if(*(s32*)(player+0x258)>9999999) *(s32*)(player+0x258)=9999999;
+func_020220b0(*(u16*)(selectedItem+4),-*(s32*)(shopMenu+SHOP_LIST_QUANTITY));
 func_020ae50c(6);func_020ae50c(7);
 func_020b41b8(1);
-func_020b40a4(*(s32*)(q+0x2aa4),&count,&first);
-if(first>=0) {
-if(count-first>=5 && *(s32*)(q+0x2a98)>count-5) *(s32*)(q+0x2a98)=count-5;
-if(*(s32*)(q+0x2aa0)>=count) *(s32*)(q+0x2aa0)=count-1;
-if(*(s32*)(q+0x2aa0)<first) *(s32*)(q+0x2aa0)=first;
+func_020b40a4(*(s32*)(shopMenu+SHOP_LIST_CATEGORY),&categoryEnd,&categoryStart);
+if(categoryStart>=0) {
+if(categoryEnd-categoryStart>=5 && *(s32*)(shopMenu+SHOP_LIST_TOP)>categoryEnd-5) *(s32*)(shopMenu+SHOP_LIST_TOP)=categoryEnd-5;
+if(*(s32*)(shopMenu+SHOP_LIST_CURSOR)>=categoryEnd) *(s32*)(shopMenu+SHOP_LIST_CURSOR)=categoryEnd-1;
+if(*(s32*)(shopMenu+SHOP_LIST_CURSOR)<categoryStart) *(s32*)(shopMenu+SHOP_LIST_CURSOR)=categoryStart;
 }
 s32 zero=0;
-func_020aaf88((s32*)(q+0x2aa0),zero,first,count,one);
-func_020b4058(*(s32*)(q+0x2aa0));
-*(s32*)(q+0x2aac)=one;
-*arg0=zero;
+func_020aaf88((s32*)(shopMenu+SHOP_LIST_CURSOR),zero,categoryStart,categoryEnd,one);
+func_020b4058(*(s32*)(shopMenu+SHOP_LIST_CURSOR));
+*(s32*)(shopMenu+SHOP_LIST_QUANTITY)=one;
+*active=zero;
 func_020ade30(18);func_0210d27c(15);
 return 2;
 }
 if(func_020abf5c(0xea,3,18,18,one)) {
-*arg0=0;*(s32*)(q+0x2aac)=one;
+*active=0;*(s32*)(shopMenu+SHOP_LIST_QUANTITY)=one;
 func_020ae50c(6);func_020ae50c(7);
-s32 two=2;
-func_020ade30(two);func_0210d27c(5);return two;
+s32 closedResult=2;
+func_020ade30(closedResult);func_0210d27c(5);return closedResult;
 }
-if(dir!=0) {
-s32 old=*(s32*)(q+0x2aac);
-func_020aaf88((s32*)(q+0x2aac),dir,1,p[8]+1,0);
-if(old!=*(s32*)(q+0x2aac)) {
-if(dir==1) func_020ade30(24); else func_020ade30(25);
+if(quantityDelta!=0) {
+s32 oldQuantity=*(s32*)(shopMenu+SHOP_LIST_QUANTITY);
+func_020aaf88((s32*)(shopMenu+SHOP_LIST_QUANTITY),quantityDelta,1,selectedItem[8]+1,0);
+if(oldQuantity!=*(s32*)(shopMenu+SHOP_LIST_QUANTITY)) {
+if(quantityDelta==1) func_020ade30(24); else func_020ade30(25);
 func_0210d27c(2);
 } else func_0210d490(7);
 }
