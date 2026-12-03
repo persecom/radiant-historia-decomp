@@ -28,6 +28,13 @@ enum BattleResultsConstants {
     BATTLE_RESULTS_ROW_HEIGHT = 56
 };
 
+enum FieldActionInput {
+    FIELD_INPUT_A = 1,
+    FIELD_INPUT_R = 0x100,
+    FIELD_INPUT_L = 0x200,
+    FIELD_INPUT_Y = 0x800
+};
+
 enum BattleUnitLayout {
     BATTLE_UNIT_HP = 4, BATTLE_UNIT_MAX_HP = 8,
     BATTLE_UNIT_MP = 0xc, BATTLE_UNIT_MAX_MP = 0xe,
