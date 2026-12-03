@@ -5413,7 +5413,7 @@ data_02143cec kind:data(any) addr:0x02143cec
 data_02143d10 kind:data(any) addr:0x02143d10
 data_02143d34 kind:data(any) addr:0x02143d34
 gTextboxLeftLayout kind:data(any) addr:0x02143d58
-data_02143d88 kind:data(any) addr:0x02143d88
+gTextboxRightLayout kind:data(any) addr:0x02143d88
 data_02143db8 kind:data(any) addr:0x02143db8
 data_02143dcc kind:data(any) addr:0x02143dcc
 data_02143de0 kind:data(any) addr:0x02143de0
