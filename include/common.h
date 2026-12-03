@@ -15,6 +15,24 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* ACSV work-size parameters; unidentified words retain their byte offsets. */
+typedef struct AcsvWorkSizeConfig {
+    s32 unk_00;
+    s32 channelCount;
+    s32 unk_08;
+    s32 unk_0c;
+    s32 unk_10;
+    s32 unk_14;
+    s32 doubleWorkArea;
+    s32 separateDecoderWork;
+    s32 unk_20;
+    s32 unk_24;
+} AcsvWorkSizeConfig;
+enum AcsvWorkSizeConstants {
+    ACSV_PLAYER_WORK_SIZE = 0xe4, ACSV_SECTOR_SIZE = 2048,
+    ACSV_CHANNEL_WORK_SIZE = 0x1460, ACSV_ALIGNMENT_ALLOWANCE = 0x100
+};
+
 /* New-game initialization clears eight party records and the field-state words. */
 enum NewGameSaveConstants {
     NEW_GAME_PARTY_COUNT = 8, NEW_GAME_SKILL_COUNT = 30,
