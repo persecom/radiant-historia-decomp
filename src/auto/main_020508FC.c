@@ -48,67 +48,68 @@ BOOL func_020508fc(s32 *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4) {
     }
     return FALSE;
 }
-void func_02050b0c(u8 *arg0, s32 arg1) {
+/* Probe two units along the actor heading and push it back when the probe enters blocked terrain. */
+void func_02050b0c(u8 *actor, s32 headingOffset) {
     extern struct Mgr_02046e30 *gFieldMgr;
     extern u8 *data_02160aec;
 
     void *manager = gFieldMgr;
-    s32 rect[4];
+    s32 cellBounds[4];
     struct {
         s32 x, y, z;
-    } pos;
+    } probePosition;
     s32 startX, endX, startZ, endZ;
     s32 x, z;
     struct {
-        u8 v;
-    } type;
+        u8 value;
+    } terrainType;
 
     if (!data_02160aec) {
         return;
     }
-    if ((*(u32 *)(arg0 + 0xac) & 0x1000000) != 0) {
+    if ((*(u32 *)(actor + 0xac) & 0x1000000) != 0) {
         return;
     }
 
-    pos.x = *(s32 *)(arg0 + 0x0);
-    pos.y = *(s32 *)(arg0 + 0x4);
-    pos.z = *(s32 *)(arg0 + 0x8);
+    probePosition.x = *(s32 *)(actor + 0x0);
+    probePosition.y = *(s32 *)(actor + 0x4);
+    probePosition.z = *(s32 *)(actor + 0x8);
 
-    pos.x += -(FX_CosIdx_02050b0c((*(u16 *)(arg0 + 0x92) + arg1) % 0x10000) * 2);
-    pos.z += FX_SinIdx_02050b0c((*(u16 *)(arg0 + 0x92) + arg1) % 0x10000) * 2;
+    probePosition.x += -(FX_CosIdx_02050b0c((*(u16 *)(actor + 0x92) + headingOffset) % 0x10000) * 2);
+    probePosition.z += FX_SinIdx_02050b0c((*(u16 *)(actor + 0x92) + headingOffset) % 0x10000) * 2;
 
-    startX = pos.x / 0x10000 - 1;
+    startX = probePosition.x / 0x10000 - 1;
     endX = startX + 2;
-    startZ = pos.z / 0x10000 - 1;
+    startZ = probePosition.z / 0x10000 - 1;
     endZ = startZ + 2;
 
-    if (startX < *(s32 *)(data_02160aec + 0x58bc8)) {
-        startX = *(s32 *)(data_02160aec + 0x58bc8);
+    if (startX < *(s32 *)(data_02160aec + FIELD_TERRAIN_MIN_X)) {
+        startX = *(s32 *)(data_02160aec + FIELD_TERRAIN_MIN_X);
     }
-    if (endX >= *(s32 *)(data_02160aec + 0x58bcc)) {
-        endX = *(s32 *)(data_02160aec + 0x58bcc);
+    if (endX >= *(s32 *)(data_02160aec + FIELD_TERRAIN_MAX_X)) {
+        endX = *(s32 *)(data_02160aec + FIELD_TERRAIN_MAX_X);
     }
-    if (startZ < *(s32 *)(data_02160aec + 0x58bd0)) {
-        startZ = *(s32 *)(data_02160aec + 0x58bd0);
+    if (startZ < *(s32 *)(data_02160aec + FIELD_TERRAIN_MIN_Z)) {
+        startZ = *(s32 *)(data_02160aec + FIELD_TERRAIN_MIN_Z);
     }
-    if (endZ >= *(s32 *)(data_02160aec + 0x58bd4)) {
-        endZ = *(s32 *)(data_02160aec + 0x58bd4);
+    if (endZ >= *(s32 *)(data_02160aec + FIELD_TERRAIN_MAX_Z)) {
+        endZ = *(s32 *)(data_02160aec + FIELD_TERRAIN_MAX_Z);
     }
 
     for (z = endZ; z >= startZ; z--) {
         for (x = endX; x >= startX; x--) {
-            type.v = *(data_02160aec + 0xbc8 + (x + z * *(s16 *)(data_02160aec + 0x58d36)) * 0xc);
-            rect[0] = x << 16;
-            rect[2] = (x << 16) + 0x10000;
-            rect[1] = z << 16;
-            rect[3] = (z << 16) + 0x10000;
-            if (rect[0] <= pos.x && pos.x <= rect[2] && rect[1] <= pos.z && pos.z <= rect[3]) {
-                switch (type.v) {
+            terrainType.value = *(data_02160aec + FIELD_TERRAIN_CELLS + (x + z * *(s16 *)(data_02160aec + FIELD_TERRAIN_ROW_STRIDE)) * 0xc);
+            cellBounds[0] = x << 16;
+            cellBounds[2] = (x << 16) + 0x10000;
+            cellBounds[1] = z << 16;
+            cellBounds[3] = (z << 16) + 0x10000;
+            if (cellBounds[0] <= probePosition.x && probePosition.x <= cellBounds[2] && cellBounds[1] <= probePosition.z && probePosition.z <= cellBounds[3]) {
+                switch (terrainType.value) {
                 case 1:
                 case 6:
                 case 7:
-                    *(s32 *)(arg0 + 0x0) -= -(FX_CosIdx_02050b0c((*(u16 *)(arg0 + 0x92) + arg1) % 0x10000) * 2);
-                    *(s32 *)(arg0 + 0x8) -= FX_SinIdx_02050b0c((*(u16 *)(arg0 + 0x92) + arg1) % 0x10000) * 2;
+                    *(s32 *)(actor + 0x0) -= -(FX_CosIdx_02050b0c((*(u16 *)(actor + 0x92) + headingOffset) % 0x10000) * 2);
+                    *(s32 *)(actor + 0x8) -= FX_SinIdx_02050b0c((*(u16 *)(actor + 0x92) + headingOffset) % 0x10000) * 2;
                     return;
                 }
             }
