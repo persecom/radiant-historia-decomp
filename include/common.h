@@ -206,6 +206,7 @@ typedef struct RuntimeDecimal {
 
 enum FieldActionInput {
     FIELD_INPUT_A = 1,
+    FIELD_INPUT_X = 0x400,
     FIELD_INPUT_R = 0x100,
     FIELD_INPUT_L = 0x200,
     FIELD_INPUT_Y = 0x800
