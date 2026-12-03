@@ -45,7 +45,7 @@ extern void func_020c9980();
 extern void func_020c9404(u8 *, u16);
 extern void func_020c94dc(u8 *);
 extern void func_020c9348(u8 *, s32);
-extern u8 *func_020c9c10(void *, s32);
+extern u8 *ui_child_list_get(void *, s32);
 extern void func_020c9590(u8 *);
 extern u16 func_020c9808(u8 *);
 extern s32 func_020c9888(u8 *);
@@ -117,10 +117,10 @@ void func_020c94c8(u8 *arg0, u16 arg1, u16 arg2) {
 }
 
 void func_020c94dc(u8 *arg0) {
-    u8 *obj = func_020c9c10(*(void **)(arg0 + 0x30), 0);
+    u8 *obj = ui_child_list_get(*(void **)(arg0 + 0x30), 0);
     ((void (*)(u8 *, s16))(*(void **)(obj + 0x10)))(obj, *(s16 *)(arg0 + 0x34) + *(u16 *)(arg0 + 0x52) - *(s16 *)(obj + 0x3e));
     ((void (*)(u8 *, s16))(*(void **)(obj + 0x14)))(obj, *(s16 *)(arg0 + 0x36) + *(u16 *)(arg0 + 0x54) - *(s16 *)(obj + 0x40));
-    obj = func_020c9c10(*(void **)(arg0 + 0x30), 1);
+    obj = ui_child_list_get(*(void **)(arg0 + 0x30), 1);
     ((void (*)(u8 *, s16))(*(void **)(obj + 0x10)))(obj, *(s16 *)(arg0 + 0x34) + *(u16 *)(arg0 + 0x52) - *(s16 *)(obj + 0x3e));
     ((void (*)(u8 *, s16))(*(void **)(obj + 0x14)))(obj, *(s16 *)(arg0 + 0x36));
     func_020c9590(arg0);
@@ -129,9 +129,9 @@ void func_020c94dc(u8 *arg0) {
 void func_020c9590(u8 *arg0) {
  s16 v=func_020c9808(arg0);
  s16 diff=(s16)(*(u16 *)(arg0+0x42)-*(u16 *)(arg0+0x40));
- u8 *obj1=func_020c9c10(*(void **)(arg0+0x30),1);
+ u8 *obj1=ui_child_list_get(*(void **)(arg0+0x30),1);
  s16 v1=*(s16 *)(obj1+0x3e);
- u8 *obj2=func_020c9c10(*(void **)(arg0+0x30),2);
+ u8 *obj2=ui_child_list_get(*(void **)(arg0+0x30),2);
  if(diff>0) v-=(s16)(diff+func_020c9924(obj2+0x30));
  if(v<0xc) v=0xc;
  *(u16 *)(obj2+0x40)=v;
@@ -149,14 +149,14 @@ void func_020c9610(u8 *arg0) {
     q = func_0201f8cc(*(u16 *)(arg0 + 0x3e));
     func_020201f4(q, v);
     a += func_0201ff0c();
-    obj = func_020c9c10(*(void **)(arg0 + 0x30), 2);
+    obj = ui_child_list_get(*(void **)(arg0 + 0x30), 2);
     *(s16 *)(obj + 0x3c) = a;
     *(s16 *)(obj + 0x3a) = b;
     ui_widget_layout_slices(obj);
 }
 
 void func_020c9680(u8 *arg0, s16 *arg1, s16 *arg2) {
-    u8 *obj = func_020c9c10(*(void **)(arg0 + 0x30), 1);
+    u8 *obj = ui_child_list_get(*(void **)(arg0 + 0x30), 1);
     *arg2 = *(s16 *)(obj + 0x3c) + *(s16 *)(obj + 0x40);
     *arg1 = *(s16 *)(obj + 0x3a);
 }

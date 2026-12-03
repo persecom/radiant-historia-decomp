@@ -45,7 +45,7 @@ extern void func_020c9980();
 extern void func_020c9404(u8 *, u16);
 extern void func_020c94dc(u8 *);
 extern void func_020c9348(u8 *, s32);
-extern u8 *func_020c9c10(void *, s32);
+extern u8 *ui_child_list_get(void *, s32);
 extern void func_020c9590(u8 *);
 extern u16 func_020c9808(u8 *);
 extern s32 func_020c9888(u8 *);

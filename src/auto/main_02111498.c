@@ -37,7 +37,7 @@ extern void func_0210c5dc(void *);
 extern s32 func_020c9490(void *);
 extern void func_020c9940(void *);
 extern void func_02111ccc(u8 *);
-extern void *func_020c9c10(void *, u32);
+extern void *ui_child_list_get(void *, u32);
 extern void ui_widget_layout_slices(void *);
 extern void func_020c6d78(void *);
 extern void *func_020c641c(s32);
@@ -80,7 +80,7 @@ void func_02111498(u8 *arg0) {
         r4 = func_02111dbc(p48, *(u16 *)(r5 + 4));
     }
 
-    r9 = func_020c9c10(*(void **)(arg0 + 0x30), 1);
+    r9 = ui_child_list_get(*(void **)(arg0 + 0x30), 1);
     if (r5 != NULL) {
         func_020c738c(r9, 0, 1);
         *(u16 *)(r9 + 0x4c) = *(u16 *)(r5 + 2);
@@ -99,12 +99,12 @@ void func_02111498(u8 *arg0) {
     }
     func_021115bc(arg0, anim);
 
-    v7 = func_020c9c10(*(void **)(arg0 + 0x30), 2);
+    v7 = ui_child_list_get(*(void **)(arg0 + 0x30), 2);
     if (r5 == NULL) {
         return;
     }
 
-    v6 = func_020c9c10(*(void **)(arg0 + 0x30), 3);
+    v6 = ui_child_list_get(*(void **)(arg0 + 0x30), 3);
     func_020c83f4(v7, r4, *(u16 *)(r5 + 2), 0);
     func_020c738c(v6, 1, 1);
 }
@@ -114,7 +114,7 @@ void func_02111594(void) {
 
 extern void func_020c7090(void *);
 void func_02111598(void *arg0) {
-    func_020c7090(func_020c9c10(*(void **)((u8 *)arg0 + 0x30), 0));
+    func_020c7090(ui_child_list_get(*(void **)((u8 *)arg0 + 0x30), 0));
 }
 
 void func_021115b0(u8 *arg0, u32 arg1) {
@@ -123,7 +123,7 @@ void func_021115b0(u8 *arg0, u32 arg1) {
 
 void func_021115bc(u8 *arg0, u16 arg1) {
     int result = 0;
-    void *p = func_020c9c10(*(void **)(arg0 + 0x30), 0);
+    void *p = ui_child_list_get(*(void **)(arg0 + 0x30), 0);
     result |= (*(u16 *)((u8 *)p + 0x30) != arg1);
     *(u16 *)((u8 *)p + 0x30) = arg1;
     if (result) {
@@ -132,7 +132,7 @@ void func_021115bc(u8 *arg0, u16 arg1) {
 }
 
 void func_021115f8(u8 *arg0, u32 arg1, u16 arg2) {
-    void *p = func_020c9c10(*(void **)(arg0 + 0x30), arg1);
+    void *p = ui_child_list_get(*(void **)(arg0 + 0x30), arg1);
     int result = 0;
     result |= (*(u16 *)((u8 *)p + 0x30) != arg2);
     *(u16 *)((u8 *)p + 0x30) = arg2;
@@ -241,7 +241,7 @@ void func_02111828(u8 *arg0) {
     func_020c9a04(*(void **)(arg0 + 0x34));
     count = func_020c9c34(*(void **)(arg0 + 0x34));
     for (i = 0; i < count; i++) {
-        if (func_020c9c10(*(void **)(arg0 + 0x34), i) == NULL) {
+        if (ui_child_list_get(*(void **)(arg0 + 0x34), i) == NULL) {
             u8 *obj = func_020c9b24(*(void **)(arg0 + 0x34), i, arg0[0x72]);
             *(u16 *)(obj + 0x3a) = i + func_020c94a8(*(void **)(arg0 + 0x6c));
             func_02111374(obj, arg0);
@@ -255,7 +255,7 @@ void func_021118bc(u8 *arg0) {
     u16 i;
     u32 count = func_020c9c34(*(void **)(arg0 + 0x34));
     for (i = 0; i < count; i++) {
-        u8 *obj = func_020c9c10(*(void **)(arg0 + 0x34), i);
+        u8 *obj = ui_child_list_get(*(void **)(arg0 + 0x34), i);
         ((void (*)(u8 *, s16))*(void **)(obj + 0x10))(obj, *(s16 *)(arg0 + 0x44));
         ((void (*)(u8 *, s16))*(void **)(obj + 0x14))(obj, (s16)(i * 0x13 + *(s16 *)(arg0 + 0x46)));
     }
@@ -267,7 +267,7 @@ void func_0211192c(u8 *arg0, s32 arg1, s32 arg2) {
     u32 count = func_020c9c34(*(void **)(arg0 + 0x34));
     u16 i;
     for (i = 0; i < count; i++) {
-        u8 *obj = func_020c9c10(*(void **)(arg0 + 0x34), i);
+        u8 *obj = ui_child_list_get(*(void **)(arg0 + 0x34), i);
         x = arg1 + (*(s16 *)(obj + 0x34) - *(s16 *)(arg0 + 0x44));
         y = arg2 + (*(s16 *)(obj + 0x36) - *(s16 *)(arg0 + 0x46));
         ((void (*)(u8 *, s32))(*(void **)(obj + 0x10)))(obj, x);
@@ -301,7 +301,7 @@ void func_02111a3c(u8 *arg0, u8 arg1) {
     u8 *obj;
 
     for (i = 0; i < count; i++) {
-        obj = func_020c9c10(*(void **)(arg0 + 0x34), i);
+        obj = ui_child_list_get(*(void **)(arg0 + 0x34), i);
         ((void (*)(u8 *, u8))*(void **)(obj + 0x1c))(obj, (u8)(arg1 + (obj[0x38] - arg0[0x48])));
     }
     obj = *(u8 **)(arg0 + 0x6c);
@@ -324,7 +324,7 @@ u32 count = func_020c9c34(*(void **)(p+0x34));
 s16 selected = func_020c94a0(*(void **)(p+0x6c));
 u16 i;
 for(i=0;i<count;i++) {
-u8 *item=func_020c9c10(*(void **)(p+0x34),i);
+u8 *item=ui_child_list_get(*(void **)(p+0x34),i);
 if (((s32 (*)(void *))*(void **)(item+0x18))(item)==0 && func_020c73d8(item)) {
 if(selected==*(u16 *)(item+0x3a)) p[0x75]=1;
 else func_020c93f4(*(void **)(p+0x6c),*(u16 *)(item+0x3a));
@@ -332,9 +332,9 @@ else func_020c93f4(*(void **)(p+0x6c),*(u16 *)(item+0x3a));
 }
 if(func_020c9488(*(void **)(p+0x6c))) {
 s16 index=func_020c94a0(*(void **)(p+0x6c))-func_020c94a8(*(void **)(p+0x6c));
-if((s32)count<=index) func_02111598(func_020c9c10(*(void **)(p+0x34),(u16)(count-1)));
-else if(index<0) func_02111598(func_020c9c10(*(void **)(p+0x34),0));
-else func_02111598(func_020c9c10(*(void **)(p+0x34),(u16)index));
+if((s32)count<=index) func_02111598(ui_child_list_get(*(void **)(p+0x34),(u16)(count-1)));
+else if(index<0) func_02111598(ui_child_list_get(*(void **)(p+0x34),0));
+else func_02111598(ui_child_list_get(*(void **)(p+0x34),(u16)index));
 }
 }
 
@@ -347,7 +347,7 @@ void func_02111bf0(u8 *arg0) {
     u16 i;
     for (i = 0; i < count; i++) {
         u16 idx;
-        obj = func_020c9c10(*(void **)(arg0 + 0x34), i);
+        obj = ui_child_list_get(*(void **)(arg0 + 0x34), i);
         idx = i + func_020c94a8(*(void **)(arg0 + 0x6c));
         if (func_02111630((u32 *)obj) != 0) {
             ((void (*)(u8 *, s32, s32))(*(void **)(obj + 0x24)))(obj, 1, 1);
@@ -433,7 +433,7 @@ void func_02111ff0(u8 *arg0) {
     u32 count = func_020c9c34(*(void **)(arg0 + 0x34));
     u16 i;
     for (i = 0; i < count; i++) {
-        u8 *obj = func_020c9c10(*(void **)(arg0 + 0x34), i);
+        u8 *obj = ui_child_list_get(*(void **)(arg0 + 0x34), i);
         ((void (*)(u8 *))(*(void **)(obj + 0x4c)))(obj);
     }
 }
@@ -467,7 +467,7 @@ void func_021120ac(u8 *arg0) {
     s16 val = (s16)func_020c94a0(*(u8 **)(arg0 + 0x6c));
     u16 i;
     for (i = 0; i < count; i++) {
-        u8 *obj = func_020c9c10(*(void **)(arg0 + 0x34), i);
+        u8 *obj = ui_child_list_get(*(void **)(arg0 + 0x34), i);
         if (val == *(u16 *)(obj + 0x3a)) {
             func_02111638(obj);
         }
@@ -573,7 +573,7 @@ void func_02112388(u8 *arg0, u16 *arg1) {
     };
     u16 i;
     for (i = 0; i < 2; i++) {
-        u8 *obj = func_020c9c10(*(void **)(arg0 + 0x8c), tbl[i].f0);
+        u8 *obj = ui_child_list_get(*(void **)(arg0 + 0x8c), tbl[i].f0);
         *(u16 *)(obj + 0x30) = arg1[tbl[i].f2];
         if (tbl[i].f4 == 1) {
             ui_widget_layout_slices(obj);

@@ -22,7 +22,7 @@ extern void func_020a98a0(void *);
 extern void func_020a9544(void *);
 extern void func_0210c5dc(void *);
 extern void func_020a9610(void *, void *, void *, void *, s32, s32);
-extern void *func_020c9c10(void *, u32);
+extern void *ui_child_list_get(void *, u32);
 extern void func_020c738c(void *, u32, u32);
 extern void **data_021601ec;
 extern void *func_020c8b10(void);

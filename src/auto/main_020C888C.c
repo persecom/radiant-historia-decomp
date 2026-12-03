@@ -30,7 +30,7 @@ extern void func_020a9830(void *, void *, s32, s32, s32, s32);
 extern s32 func_020c73c0(void *);
 extern void func_020c9b64(void *);
 extern u32 func_020c9c34(void *);
-extern void *func_020c9c10(void *, u16);
+extern void *ui_child_list_get(void *, u16);
 extern void func_020c7f6c(void *, s32, s32);
 extern void func_020c8008(void *, u8);
 extern void func_020c9bb8(void *);
@@ -62,6 +62,7 @@ extern void func_020c8818(void *);
 
 #pragma scheduling off
 
+#pragma push
 #pragma opt_lifetimes off
 #pragma opt_propagation off
 void func_020c888c(u8 *arg0, s32 arg1, s32 arg2) {
@@ -71,7 +72,7 @@ void func_020c888c(u8 *arg0, s32 arg1, s32 arg2) {
     u16 i;
     u32 count = func_020c9c34(*(void **)(arg0 + 0x54));
     for (i = 0; i < count; i++) {
-        obj = func_020c9c10(*(void **)(arg0 + 0x54), i);
+        obj = ui_child_list_get(*(void **)(arg0 + 0x54), i);
         if (obj != NULL) {
             ((void (*)(u8 *))(*(void **)(obj + 0x28)))(obj);
             x = arg1 + (*(s16 *)(obj + 0x3a) - *(s16 *)(arg0 + 0x58));
@@ -84,4 +85,5 @@ void func_020c888c(u8 *arg0, s32 arg1, s32 arg2) {
     *(s16 *)(arg0 + 0x5a) = arg2;
     func_020c7f6c(arg0, arg1, arg2);
 }
+#pragma pop
 extern void func_020c888c(u8 *, s32, s32);

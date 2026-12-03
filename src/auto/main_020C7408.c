@@ -23,7 +23,7 @@ extern s32 func_020c73c0(void *);
 extern void func_020c9b64(void *);
 extern void func_020c9a04(void *, s32);
 extern u32 func_020c9c34(void *);
-extern u8 *func_020c9c10(void *, u32);
+extern u8 *ui_child_list_get(void *, u32);
 extern void func_020c9b24(void *, u32, s32);
 extern void ui_widget_layout_slices(void *);
 extern void func_020c83f4(void *, void *, s32, s32);

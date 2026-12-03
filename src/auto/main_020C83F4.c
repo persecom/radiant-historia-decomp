@@ -30,7 +30,7 @@ extern void func_020a9830(void *, void *, s32, s32, s32, s32);
 extern s32 func_020c73c0(void *);
 extern void func_020c9b64(void *);
 extern u32 func_020c9c34(void *);
-extern void *func_020c9c10(void *, u16);
+extern void *ui_child_list_get(void *, u16);
 extern void func_020c7f6c(void *, s32, s32);
 extern void func_020c8008(void *, u8);
 extern void func_020c9bb8(void *);

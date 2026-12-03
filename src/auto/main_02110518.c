@@ -18,7 +18,7 @@ extern void func_021107cc(u8 *, s32, s32);
 extern void func_02110abc(void *);
 extern void func_0211111c(void *, s32, s32);
 extern u32 func_020c9c34(void *);
-extern u8 *func_020c9c10(void *, u16);
+extern u8 *ui_child_list_get(void *, u16);
 typedef struct { u16 v[20]; } Unk40;
 extern const Unk40 data_02144bd8;
 extern const u16 data_02144c1c[6];
@@ -37,7 +37,7 @@ s32 count=func_020c9c34(*(void **)(p+0x30));
 u16 i;
 u8 *obj;
 for(i=0;i<(u32)count;i++) {
-obj=func_020c9c10(*(void **)(p+0x30),i);
+obj=ui_child_list_get(*(void **)(p+0x30),i);
 if(!((s32 (*)(void *))(*(void **)(obj+0x18)))(obj) && func_020c73d8((u16 *)obj)) p[0x39]=i;
 }
 if(data_021626a6&16) {p[0x39]++;p[0x39]%=count;}
@@ -45,14 +45,14 @@ if(data_021626a6&32) {
 if(p[0x39]) p[0x39]--;
 else {if(count==0)p[0x39]=0;else p[0x39]=count-1;}
 }
-obj=func_020c9c10(*(void **)(p+0x30),p[0x39]);
+obj=ui_child_list_get(*(void **)(p+0x30),p[0x39]);
 if(obj && func_020c7408(obj))p[0x39]=old;
 p[0x76]=old!=p[0x39];
 if(p[0x76]) {
-obj=func_020c9c10(*(void **)(p+0x30),p[0x39]);
+obj=ui_child_list_get(*(void **)(p+0x30),p[0x39]);
 if(obj) {func_021103a8(obj);func_0210d27c(1);}
 }
-obj=func_020c9c10(*(void **)(p+0x30),p[0x39]);
+obj=ui_child_list_get(*(void **)(p+0x30),p[0x39]);
 if(!obj)return;
 switch(*(u16 *)(obj+0x3e)) {
 case 1:case 2:if(func_02113834())func_02113834()[0x90]=1;break;
@@ -100,7 +100,7 @@ void func_021107cc(u8 *arg0, s32 arg1, s32 arg2) {
     s16 y;
     u32 count = func_020c9c34(*(void **)(arg0 + 0x30));
     for (i = 0; i < count; i++) {
-        u8 *obj = func_020c9c10(*(void **)(arg0 + 0x30), i);
+        u8 *obj = ui_child_list_get(*(void **)(arg0 + 0x30), i);
         x = arg1 + (*(s16 *)(obj + 0x38) - *(s16 *)(arg0 + 0x34));
         y = arg2 + (*(s16 *)(obj + 0x3a) - *(s16 *)(arg0 + 0x36));
         ((void (*)(u8 *, s32))(*(void **)(obj + 0x10)))(obj, x);
@@ -122,7 +122,7 @@ void func_0211088c(u8 *arg0, u8 arg1) {
     u16 i;
     u32 count = func_020c9c34(*(void **)(arg0 + 0x30));
     for (i = 0; i < count; i++) {
-        u8 *obj = func_020c9c10(*(void **)(arg0 + 0x30), i);
+        u8 *obj = ui_child_list_get(*(void **)(arg0 + 0x30), i);
         s32 delta = obj[0x3c] - arg0[0x38];
         ((void (*)(u8 *, u8))(*(void **)(obj + 0x1c)))(obj, arg1 + delta);
     }
@@ -159,7 +159,7 @@ void func_02110a28(u8 *arg0) {
     u32 count = func_020c9c34(*(void **)(arg0 + 0x30));
     u16 i;
     for (i = 0; i < count; i++) {
-        obj = func_020c9c10(*(void **)(arg0 + 0x30), i);
+        obj = ui_child_list_get(*(void **)(arg0 + 0x30), i);
         {
             s32 flag = func_020c73d8((u16 *)obj);
             s32 on = func_020c7408((u16 *)obj) == 0 ? 1 : 0;
@@ -180,7 +180,7 @@ void func_02110abc(void *arg0)
   u16 i;
   for (i = 0; i < count; i++)
   {
-    u8 *obj = func_020c9c10(*((void **) (p + 0x30)), i);
+    u8 *obj = ui_child_list_get(*((void **) (p + 0x30)), i);
     *((u8 **) (obj + 0x34)) = p;
     func_021103c0(obj, (u8) (i == p[0x39]));
   }
@@ -190,7 +190,7 @@ void func_02110abc(void *arg0)
 extern s32 func_020c73d8(u16 *);
 extern BOOL func_020c7408(void);
 u16 func_02110b20(u8 *arg0) {
-    u8 *obj = func_020c9c10(*(void **)(arg0 + 0x30), arg0[0x39]);
+    u8 *obj = ui_child_list_get(*(void **)(arg0 + 0x30), arg0[0x39]);
     return *(u16 *)(obj + 0x3e);
 }
 
@@ -349,7 +349,7 @@ s32 func_021110d0(u8 *arg0)
     u8 *obj;
     s32 result;
     void *rp = &result;
-    obj = (u8 *)func_020c9c10(*(u8 **)(arg0 + 0x30), 0);
+    obj = (u8 *)ui_child_list_get(*(u8 **)(arg0 + 0x30), 0);
     *(s32 *)rp = (*(s32 (**)(u8 *))(obj + 0x18))(obj);
     func_020c738c(arg0, func_020c73b8(obj), 2);
     return *(s32 *)rp;
@@ -371,7 +371,7 @@ void func_0211111c(void *arg0, s32 arg1, s32 arg2) {
     vals[4] = data_02144c10[4];
     vals[5] = data_02144c10[5];
     for (i = 0; i < 6; i++) {
-        obj = func_020c9c10(*(void **)(p + 0x30), dst[i]);
+        obj = ui_child_list_get(*(void **)(p + 0x30), dst[i]);
         if (obj != NULL) {
             x = arg1 + (*(s16 *)(obj + 0x3a) - *(s16 *)(p + 0x34));
             y = arg2 + (*(s16 *)(obj + 0x3c) - *(s16 *)(p + 0x36));
@@ -395,7 +395,7 @@ void func_021111f4(u8 *arg0, u32 arg1, u32 arg2) {
     vals[4] = data_02144c1c[4];
     vals[5] = data_02144c1c[5];
     for (i = 0; i < 6; i++) {
-        obj = func_020c9c10(*(void **)(arg0 + 0x30), dst[i]);
+        obj = ui_child_list_get(*(void **)(arg0 + 0x30), dst[i]);
         if (obj != NULL) {
             ((void (*)(u8 *, u32, u32))(*(void **)(obj + 0x24)))(obj, arg1, arg2);
         }
@@ -424,7 +424,7 @@ void func_021112b0(u8 *arg0, u8 arg1) {
     vals[4] = data_02144c28[4];
     vals[5] = data_02144c28[5];
     for (i = 0; i < 6; i++) {
-        obj = func_020c9c10(*(void **)(arg0 + 0x30), dst[i]);
+        obj = ui_child_list_get(*(void **)(arg0 + 0x30), dst[i]);
         if (obj != NULL) {
             u32 val;
             if (((u32 (*)(u8 *))(*(void **)(obj + 0x28)))(obj) == 4) {
@@ -455,18 +455,18 @@ u8 *v6;
 u32 value;
 r5 = func_02111d7c(p48, *(u16 *)(arg0 + 0x3a));
 if(r5 != NULL) r4 = func_02111dbc(p48, *(u16 *)(r5+4));
-v1 = func_020c9c10(*(void **)(arg0+0x30),1);
+v1 = ui_child_list_get(*(void **)(arg0+0x30),1);
 if(r5 != NULL) { func_020c738c(v1,0,1); *(u16 *)(v1+0x4c)=*(u16 *)(r5+2); }
 else func_020c738c(v1,1,1);
 if(r5 != NULL && (r5[6]&1)) index=1;
 if(*(u16 *)(arg0+0x3c)) anim=((u16 *)(sub+0x1a))[index];
 else anim=((u16 *)(sub+0x1e))[index];
 func_021115bc(arg0,anim);
-v7=func_020c9c10(*(void **)(arg0+0x30),2);
+v7=ui_child_list_get(*(void **)(arg0+0x30),2);
 if(*(u16 *)(arg0+0x3c)) value=((u32 *)(sub+0x2c))[index];
 else value=((u32 *)(sub+0x34))[index];
 if(r5 != NULL) {
-v6=func_020c9c10(*(void **)(arg0+0x30),3);
+v6=ui_child_list_get(*(void **)(arg0+0x30),3);
 func_020c83f4(v7,r4,*(u16 *)(r5+2),0);
 func_020c738c(v6,1,1);
 }

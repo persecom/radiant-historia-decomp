@@ -45,7 +45,7 @@ extern void func_020c9980();
 extern void func_020c9404(u8 *, u16);
 extern void func_020c94dc(u8 *);
 extern void func_020c9348(u8 *, s32);
-extern u8 *func_020c9c10(void *, s32);
+extern u8 *ui_child_list_get(void *, s32);
 extern void func_020c9590(u8 *);
 extern u16 func_020c9808(u8 *);
 extern s32 func_020c9888(u8 *);
@@ -77,7 +77,7 @@ u16 func_020c9808(u8 *arg0) {
     vals[2] = data_021445f8[2];
     vals[3] = data_021445f8[3];
     for (i = 0; i < 2; i++) {
-        r5 -= *(u16 *)((u8 *)func_020c9c10(*(void **)(arg0 + 0x30), dst[i * 2]) + 0x40);
+        r5 -= *(u16 *)((u8 *)ui_child_list_get(*(void **)(arg0 + 0x30), dst[i * 2]) + 0x40);
     }
     return r5;
 }
@@ -88,7 +88,7 @@ s32 func_020c9888(u8 *arg0) {
     if (v <= 0) {
         return 0;
     }
-    r4 = func_02020604(r4, func_0201f884(*(s16 *)((u8 *)func_020c9c10(*(void **)(arg0 + 0x30), 2) + 0x40)));
+    r4 = func_02020604(r4, func_0201f884(*(s16 *)((u8 *)ui_child_list_get(*(void **)(arg0 + 0x30), 2) + 0x40)));
     return func_02020888(r4, func_0201f884(v));
 }
 
@@ -214,7 +214,7 @@ u32 func_020c9bb8(u8 *arg0) {
 }
 #pragma opt_lifetimes on
 extern u16 func_020c9c34(u8 *);
-u8 *func_020c9c10(void *arg0, s32 arg1) {
+u8 *ui_child_list_get(void *arg0, s32 arg1) {
     if ((u32)arg1 >= func_020c9c34(arg0)) {
         return NULL;
     }

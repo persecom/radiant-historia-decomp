@@ -24,7 +24,7 @@ extern s32 func_020c73c0(void *);
 extern void func_020c9b64(void *);
 extern void func_020c9a04(void *, s32);
 extern u32 func_020c9c34(void *);
-extern u8 *func_020c9c10(void *, u32);
+extern u8 *ui_child_list_get(void *, u32);
 extern void func_020c9b24(void *, u32, s32);
 extern void ui_widget_layout_slices(void *);
 extern void func_020c83f4(void *, void *, s32, s32);
@@ -105,7 +105,7 @@ void func_020c7894(u8 *arg0, u8 arg1) {
         break;
     }
     for (i = 0; i < func_020c9c34(*(void **)(arg0 + 0x4c)); i++) {
-        if (func_020c9c10(*(void **)(arg0 + 0x4c), i) == NULL) {
+        if (ui_child_list_get(*(void **)(arg0 + 0x4c), i) == NULL) {
             func_020c9b24(*(void **)(arg0 + 0x4c), i, 1);
         }
     }
@@ -120,7 +120,7 @@ case 1: {
 s16 w=*(s16 *)(p+0x36)/3;
 s16 mw=*(s16 *)(p+0x3e);
 if(*(s16 *)(p+0x36)>mw) w=mw/3;
-q=func_020c9c10(obj,0);
+q=ui_child_list_get(obj,0);
 *(struct Copy28_020c7930 *)(q+0x30)=*(struct Copy28_020c7930 *)(p+0x30);
 *(s16 *)(q+0x32)=*(s16 *)(p+0x32);
 *(s16 *)(q+0x34)=*(s16 *)(p+0x34);
@@ -132,7 +132,7 @@ q=func_020c9c10(obj,0);
 *(s16 *)(q+0x40)=*(s16 *)(p+0x40);
 q[0x43]=p[0x43];
 
-q=func_020c9c10(obj,1);
+q=ui_child_list_get(obj,1);
 *(struct Copy28_020c7930 *)(q+0x30)=*(struct Copy28_020c7930 *)(p+0x30);
 *(s16 *)(q+0x32)=*(s16 *)(p+0x32)+w;
 *(s16 *)(q+0x34)=*(s16 *)(p+0x34);
@@ -144,7 +144,7 @@ q=func_020c9c10(obj,1);
 *(s16 *)(q+0x40)=*(s16 *)(p+0x40);
 q[0x43]=p[0x43];
 
-q=func_020c9c10(obj,2);
+q=ui_child_list_get(obj,2);
 *(struct Copy28_020c7930 *)(q+0x30)=*(struct Copy28_020c7930 *)(p+0x30);
 *(s16 *)(q+0x32)=*(s16 *)(p+0x32)+*(s16 *)(p+0x36)-w;
 *(s16 *)(q+0x34)=*(s16 *)(p+0x34);
@@ -165,7 +165,7 @@ s16 mw,mh;
 if(*(s16 *)(p+0x36)>*(s16 *)(p+0x3e)) w=*(s16 *)(p+0x3e)/3;
 mw=*(s16 *)(p+0x3e)-w*2;
 mh=*(s16 *)(p+0x40)-h*2;
-q=func_020c9c10(obj,0);
+q=ui_child_list_get(obj,0);
 *(struct Copy28_020c7930 *)(q+0x30)=*(struct Copy28_020c7930 *)(p+0x30);
 *(s16 *)(q+0x32)=*(s16 *)(p+0x32);
 *(s16 *)(q+0x34)=*(s16 *)(p+0x34);
@@ -177,7 +177,7 @@ q=func_020c9c10(obj,0);
 *(s16 *)(q+0x40)=h;
 q[0x43]=p[0x43];
 
-q=func_020c9c10(obj,1);
+q=ui_child_list_get(obj,1);
 *(struct Copy28_020c7930 *)(q+0x30)=*(struct Copy28_020c7930 *)(p+0x30);
 *(s16 *)(q+0x32)=*(s16 *)(p+0x32)+w;
 *(s16 *)(q+0x34)=*(s16 *)(p+0x34);
@@ -189,7 +189,7 @@ q=func_020c9c10(obj,1);
 *(s16 *)(q+0x40)=h;
 q[0x43]=p[0x43];
 
-q=func_020c9c10(obj,2);
+q=ui_child_list_get(obj,2);
 *(struct Copy28_020c7930 *)(q+0x30)=*(struct Copy28_020c7930 *)(p+0x30);
 *(s16 *)(q+0x32)=*(s16 *)(p+0x32)+*(s16 *)(p+0x36)-w;
 *(s16 *)(q+0x34)=*(s16 *)(p+0x34);
@@ -201,7 +201,7 @@ q=func_020c9c10(obj,2);
 *(s16 *)(q+0x40)=h;
 q[0x43]=p[0x43];
 
-q=func_020c9c10(obj,3);
+q=ui_child_list_get(obj,3);
 *(struct Copy28_020c7930 *)(q+0x30)=*(struct Copy28_020c7930 *)(p+0x30);
 *(s16 *)(q+0x32)=*(s16 *)(p+0x32);
 *(s16 *)(q+0x34)=*(s16 *)(p+0x34)+h;
@@ -213,7 +213,7 @@ q=func_020c9c10(obj,3);
 *(s16 *)(q+0x40)=mh;
 q[0x43]=p[0x43];
 
-q=func_020c9c10(obj,4);
+q=ui_child_list_get(obj,4);
 *(struct Copy28_020c7930 *)(q+0x30)=*(struct Copy28_020c7930 *)(p+0x30);
 *(s16 *)(q+0x32)=*(s16 *)(p+0x32)+w;
 *(s16 *)(q+0x34)=*(s16 *)(p+0x34)+h;
@@ -225,7 +225,7 @@ q=func_020c9c10(obj,4);
 *(s16 *)(q+0x40)=mh;
 q[0x43]=p[0x43];
 
-q=func_020c9c10(obj,5);
+q=ui_child_list_get(obj,5);
 *(struct Copy28_020c7930 *)(q+0x30)=*(struct Copy28_020c7930 *)(p+0x30);
 *(s16 *)(q+0x32)=*(s16 *)(p+0x32)+*(s16 *)(p+0x36)-w;
 *(s16 *)(q+0x34)=*(s16 *)(p+0x34)+h;
@@ -237,7 +237,7 @@ q=func_020c9c10(obj,5);
 *(s16 *)(q+0x40)=mh;
 q[0x43]=p[0x43];
 
-q=func_020c9c10(obj,6);
+q=ui_child_list_get(obj,6);
 *(struct Copy28_020c7930 *)(q+0x30)=*(struct Copy28_020c7930 *)(p+0x30);
 *(s16 *)(q+0x32)=*(s16 *)(p+0x32);
 *(s16 *)(q+0x34)=*(s16 *)(p+0x34)+*(s16 *)(p+0x38)-h;
@@ -249,7 +249,7 @@ q=func_020c9c10(obj,6);
 *(s16 *)(q+0x40)=h;
 q[0x43]=p[0x43];
 
-q=func_020c9c10(obj,7);
+q=ui_child_list_get(obj,7);
 *(struct Copy28_020c7930 *)(q+0x30)=*(struct Copy28_020c7930 *)(p+0x30);
 *(s16 *)(q+0x32)=*(s16 *)(p+0x32)+w;
 *(s16 *)(q+0x34)=*(s16 *)(p+0x34)+*(s16 *)(p+0x38)-h;
@@ -261,7 +261,7 @@ q=func_020c9c10(obj,7);
 *(s16 *)(q+0x40)=h;
 q[0x43]=p[0x43];
 
-q=func_020c9c10(obj,8);
+q=ui_child_list_get(obj,8);
 *(struct Copy28_020c7930 *)(q+0x30)=*(struct Copy28_020c7930 *)(p+0x30);
 *(s16 *)(q+0x32)=*(s16 *)(p+0x32)+*(s16 *)(p+0x36)-w;
 *(s16 *)(q+0x34)=*(s16 *)(p+0x34)+*(s16 *)(p+0x38)-h;
@@ -283,7 +283,7 @@ void func_020c7f6c(void *arg0, s32 arg1, s16 arg2) {
     u16 i;
     u32 count = func_020c9c34(*(void **)(self + 0x4c));
     for (i = 0; i < count; i++) {
-        u8 *obj = func_020c9c10(*(void **)(self + 0x4c), i);
+        u8 *obj = ui_child_list_get(*(void **)(self + 0x4c), i);
         *(s16 *)(obj + 0x3a) = arg1 + (*(s16 *)(obj + 0x3a) - *(s16 *)(self + 0x3a));
         *(s16 *)(obj + 0x3c) = arg2 + (*(s16 *)(obj + 0x3c) - *(s16 *)(self + 0x3c));
     }
@@ -304,7 +304,7 @@ void func_020c8008(u8 *arg0, u8 arg1) {
     u16 i;
     u32 count = func_020c9c34(*(void **)(arg0 + 0x4c));
     for (i = 0; i < count; i++) {
-        u8 *obj = func_020c9c10(*(void **)(arg0 + 0x4c), i);
+        u8 *obj = ui_child_list_get(*(void **)(arg0 + 0x4c), i);
         ((void (*)(u8 *, u8))(*(void **)(obj + 0x1c)))(obj, arg1);
     }
     *(u8 *)(arg0 + 0x43) = arg1;
@@ -314,7 +314,7 @@ void func_020c805c(u8 *arg0, s32 arg1) {
     u16 i;
     u32 count = func_020c9c34(*(void **)(arg0 + 0x4c));
     for (i = 0; i < count; i++) {
-        u8 *obj = func_020c9c10(*(void **)(arg0 + 0x4c), i);
+        u8 *obj = ui_child_list_get(*(void **)(arg0 + 0x4c), i);
         ((void (*)(u8 *, s32))(*(void **)(obj + 0x20)))(obj, arg1);
     }
 }
@@ -327,7 +327,7 @@ void func_020c80ac(u8 *arg0, u8 arg1, u8 arg2) {
     }
     count = func_020c9c34(*(void **)(arg0 + 0x4c));
     for (i = 0; i < count; i++) {
-        u8 *obj = func_020c9c10(*(void **)(arg0 + 0x4c), i);
+        u8 *obj = ui_child_list_get(*(void **)(arg0 + 0x4c), i);
         ((void (*)(u8 *, u8, u8))(*(void **)(obj + 0x24)))(obj, arg1, arg2);
     }
     *(u8 *)(arg0 + 0x44) = arg1;

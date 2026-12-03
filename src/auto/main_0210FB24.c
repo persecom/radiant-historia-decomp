@@ -118,7 +118,7 @@ void func_0210fd38(u32 *arg0, u32 arg1, u32 arg2, u32 arg3) {
     arg0[3] = arg3;
 }
 
-extern void *func_020c9c10(void *, u32);
+extern void *ui_child_list_get(void *, u32);
 extern void func_020c7090(void *);
 extern u32 func_020c73b8(void *);
 extern void func_020c738c(void *, u32, u32);
@@ -297,7 +297,7 @@ s32 func_0211023c(u8 *arg0)
     u8 *obj;
     s32 result;
     void *rp = &result;
-    obj = (u8 *)func_020c9c10(*(u8 **)(arg0 + 0x30), 0);
+    obj = (u8 *)ui_child_list_get(*(u8 **)(arg0 + 0x30), 0);
     *(s32 *)rp = (*(s32 (**)(u8 *))(obj + 0x18))(obj);
     func_020c738c(arg0, func_020c73b8(obj), 2);
     return *(s32 *)rp;
@@ -305,7 +305,7 @@ s32 func_0211023c(u8 *arg0)
 
 void func_02110288(void *arg0, u32 arg1, u32 arg2) {
     volatile u16 i = 0;
-    u8 *obj = func_020c9c10(*(void **)((u8 *)arg0 + 0x30), i);
+    u8 *obj = ui_child_list_get(*(void **)((u8 *)arg0 + 0x30), i);
     ((void (*)(u8 *, u32, u32))(*(void **)(obj + 0x24)))(obj, arg1, arg2);
 }
 
@@ -313,7 +313,7 @@ void func_021102bc(u8 *arg0, u32 arg1, u32 arg2) {
     volatile u16 i = 0;
     s16 x;
     s16 y;
-    u8 *obj = func_020c9c10(*(void **)(arg0 + 0x30), i);
+    u8 *obj = ui_child_list_get(*(void **)(arg0 + 0x30), i);
     x = arg1 + (*(s16 *)(obj + 0x3a) - *(s16 *)(arg0 + 0x38));
     y = arg2 + (*(s16 *)(obj + 0x3c) - *(s16 *)(arg0 + 0x3a));
     ((void (*)(u8 *, s32))(*(void **)(obj + 0x10)))(obj, x);
@@ -332,13 +332,13 @@ void func_02110350(u8 *arg0, u32 arg1) {
 
 void func_02110364(u8 *arg0, u32 arg1) {
     volatile u16 i = 0;
-    u8 *obj = func_020c9c10(*(void **)(arg0 + 0x30), i);
+    u8 *obj = ui_child_list_get(*(void **)(arg0 + 0x30), i);
     ((void (*)(u8 *, u32))(*(void **)(obj + 0x1c)))(obj, (u8)(arg1 + (obj[0x43] - arg0[0x3c])));
     arg0[0x3c] = arg1;
 }
 
 void func_021103a8(void *arg0) {
-    func_020c7090(func_020c9c10(*(void **)((u8 *)arg0 + 0x30), 0));
+    func_020c7090(ui_child_list_get(*(void **)((u8 *)arg0 + 0x30), 0));
 }
 
 void func_021103c0(u8 *arg0, s32 arg1) {
@@ -347,7 +347,7 @@ void func_021103c0(u8 *arg0, s32 arg1) {
     u8 *entry;
     arg0[0x3d] = arg1;
     u16 *table = (arg1 & 0xff) ? (u16 *)(base + 0x14) : (u16 *)(base + 0xa);
-    obj = func_020c9c10(*(void **)(arg0 + 0x30), 0);
+    obj = ui_child_list_get(*(void **)(arg0 + 0x30), 0);
     *(u16 *)(obj + 0x30) = table[*(u16 *)(arg0 + 0x3e)];
     entry = base + *(u16 *)(arg0 + 0x3e) * 8;
     *(Pair_021103c0 *)(obj + 0x32) = *(Pair_021103c0 *)(entry + 0x1e);

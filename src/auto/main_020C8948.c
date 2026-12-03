@@ -30,7 +30,7 @@ extern void func_020a9830(void *, void *, s32, s32, s32, s32);
 extern s32 func_020c73c0(void *);
 extern void func_020c9b64(void *);
 extern u32 func_020c9c34(void *);
-extern void *func_020c9c10(void *, u16);
+extern void *ui_child_list_get(void *, u16);
 extern void func_020c7f6c(void *, s32, s32);
 extern void func_020c8008(void *, u8);
 extern void func_020c9bb8(void *);
@@ -79,7 +79,7 @@ void func_020c896c(u8 *arg0, u8 arg1) {
     u16 i;
     u32 count = func_020c9c34(*(void **)(arg0 + 0x54));
     for (i = 0; i < count; i++) {
-        obj = func_020c9c10(*(void **)(arg0 + 0x54), i);
+        obj = ui_child_list_get(*(void **)(arg0 + 0x54), i);
         if (obj != NULL) {
             u8 val;
             if (((s32 (*)(u8 *))(*(void **)(obj + 0x28)))(obj) == 4) {
@@ -102,7 +102,7 @@ void func_020c8a14(u8 *arg0, s32 arg1) {
     u16 i;
     u32 count = func_020c9c34(*(void **)(arg0 + 0x54));
     for (i = 0; i < count; i++) {
-        u8 *obj = func_020c9c10(*(void **)(arg0 + 0x54), i);
+        u8 *obj = ui_child_list_get(*(void **)(arg0 + 0x54), i);
         if (obj != NULL) {
             ((void (*)(u8 *, s32))(*(void **)(obj + 0x20)))(obj, arg1);
         }
@@ -113,7 +113,7 @@ void func_020c8a6c(u8 *arg0, s32 arg1, s32 arg2) {
     u16 i;
     u32 count = func_020c9c34(*(void **)(arg0 + 0x54));
     for (i = 0; i < count; i++) {
-        u8 *obj = func_020c9c10(*(void **)(arg0 + 0x54), i);
+        u8 *obj = ui_child_list_get(*(void **)(arg0 + 0x54), i);
         if (obj != NULL) {
             ((void (*)(u8 *, s32, s32))(*(void **)(obj + 0x24)))(obj, arg1, arg2);
         }
@@ -122,7 +122,7 @@ void func_020c8a6c(u8 *arg0, s32 arg1, s32 arg2) {
 }
 
 u8 *func_020c8adc(u8 *arg0) {
-    u8 *obj = func_020c9c10(*(void **)(arg0 + 0x54), 0);
+    u8 *obj = ui_child_list_get(*(void **)(arg0 + 0x54), 0);
     if (obj != NULL) {
         return obj;
     }
@@ -130,7 +130,7 @@ u8 *func_020c8adc(u8 *arg0) {
 }
 
 u8 *func_020c8b10(u8 *arg0) {
-    u8 *obj = func_020c9c10(*(void **)(arg0 + 0x54), 1);
+    u8 *obj = ui_child_list_get(*(void **)(arg0 + 0x54), 1);
     if (obj != NULL) {
         return obj;
     }
@@ -248,7 +248,7 @@ void func_020c8dc0(void *arg0, s32 arg1, s32 arg2) {
     s16 y;
     u32 count = func_020c9c34(*(void **)(p + 0x30));
     for (i = 0; i < count; i++) {
-        u8 *obj = func_020c9c10(*(void **)(p + 0x30), i);
+        u8 *obj = ui_child_list_get(*(void **)(p + 0x30), i);
         x = arg1 + (*(s16 *)(obj + 0x3a) - *(s16 *)(p + 0x34));
         y = arg2 + (*(s16 *)(obj + 0x3c) - *(s16 *)(p + 0x36));
         ((void (*)(u8 *, s32))(*(void **)(obj + 0x10)))(obj, x);
@@ -262,7 +262,7 @@ void func_020c8e5c(u8 *arg0, u8 arg1) {
     u16 i;
     u32 count = func_020c9c34(*(void **)(arg0 + 0x30));
     for (i = 0; i < count; i++) {
-        u8 *obj = func_020c9c10(*(void **)(arg0 + 0x30), i);
+        u8 *obj = ui_child_list_get(*(void **)(arg0 + 0x30), i);
         s32 delta = obj[0x43] - arg0[0x38];
         ((void (*)(u8 *, u8))(*(void **)(obj + 0x1c)))(obj, arg1 + delta);
     }
@@ -311,7 +311,7 @@ u16 i;
 vals[0]=data_02144600[0]; vals[1]=data_02144600[1]; vals[2]=data_02144600[2]; vals[3]=data_02144600[3]; vals[4]=data_02144600[4]; vals[5]=data_02144600[5];
 ptrs[0]=(u16 *)(arg0+0x46); ptrs[1]=(u16 *)(arg0+0x4a); ptrs[2]=(u16 *)(arg0+0x4e);
 for(i=0;i<3;i++) {
-u8 *obj=func_020c9c10(*(void **)(arg0+0x30),ids[i*2]);
+u8 *obj=ui_child_list_get(*(void **)(arg0+0x30),ids[i*2]);
 u16 *p=ptrs[i];
 if ((func_020c73d8(obj) != 0 || func_020c7420(obj) != 0) && (i==2 || func_020c73f0(obj) != 0)) *(u16 *)(obj+0x30)=p[1];
 else *(u16 *)(obj+0x30)=p[0];
@@ -325,7 +325,7 @@ u16 count=*(u16 *)(p+0x42),i;
 u8 *obj;
 for(i=0;i<2;i++) {
 Row_020c9000 *row=&((Row_020c9000 *)&t)[i];
-if(func_020c70c0(func_020c9c10(*(void **)(p+0x30),row->id),row->mask)) {
+if(func_020c70c0(ui_child_list_get(*(void **)(p+0x30),row->id),row->mask)) {
 s16 pos,old; old=*(u16 *)(p+0x3e); pos=*(s16 *)(p+0x3a);
 if((s16)row->dir==1) ++*(u16 *)(p+0x3e);
 else if((s16)row->dir==2 && *(u16 *)(p+0x3e)) --*(u16 *)(p+0x3e);
@@ -334,7 +334,7 @@ if(old!=*(u16 *)(p+0x3e)) *(s16 *)(p+0x3a)=pos+(s16)(*(u16 *)(p+0x3e)-old);
 func_020c9610(p);
 }
 }
-obj=func_020c9c10(*(void **)(p+0x30),2);
+obj=ui_child_list_get(*(void **)(p+0x30),2);
 p[0x45]=0;
 if(data_021628fa[0] && func_020c7420(obj)) {
 func_020c738c(obj,0,8); func_020c8f20(p); func_020c9610(p);
@@ -355,8 +355,8 @@ if(*(u16 *)(p+0x3a)>=*(u16 *)(p+0x3e)) delta=*(u16 *)(p+0x3a)-*(u16 *)(p+0x3e);
 *(u16 *)(p+0x3a)=newpos+delta;
 }
 }
-if(data_021626a6&0x40) {obj=func_020c9c10(*(void **)(p+0x30),1); action=2; func_020c7090(obj,action);}
-if(data_021626a6&0x80) {obj=func_020c9c10(*(void **)(p+0x30),0); action=1; func_020c7090(obj,action);}
+if(data_021626a6&0x40) {obj=ui_child_list_get(*(void **)(p+0x30),1); action=2; func_020c7090(obj,action);}
+if(data_021626a6&0x80) {obj=ui_child_list_get(*(void **)(p+0x30),0); action=1; func_020c7090(obj,action);}
 p[0x56]=action; p[0x44]=0;
 if(action==1) {
 ++*(u16 *)(p+0x3a);
