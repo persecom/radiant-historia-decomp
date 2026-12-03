@@ -5608,7 +5608,7 @@ gDecMaxDoubleDigits kind:data(any) addr:0x02145fa0
 data_02145fc8 kind:data(any) addr:0x02145fc8
 data_02145fdc kind:data(any) addr:0x02145fdc
 data_02145ff0 kind:data(any) addr:0x02145ff0
-data_0214600c kind:data(any) addr:0x0214600c
+gBtlMotionUserPathFmt kind:data(any) addr:0x0214600c
 data_0214602c kind:data(any) addr:0x0214602c
 data_02146050 kind:data(any) addr:0x02146050
 data_02146054 kind:data(any) addr:0x02146054

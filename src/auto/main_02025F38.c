@@ -1,6 +1,6 @@
 /* 25 functions from 0x02025F38 to 0x02026F38 (main), found by ds-decomp. */
 #include "common.h"
-extern char data_0214600c[];
+extern char gBtlMotionUserPathFmt[];
 extern char data_0214602c[];
 extern char data_02146050[];
 extern char data_02146054[];
@@ -365,7 +365,7 @@ void *parser;
 void *word;
 u16 i,count;
 if(!number) goto fail;
-if(id<=99) func_02005e80(path,data_0214600c,id,number);
+if(id<=99) func_02005e80(path,gBtlMotionUserPathFmt,id,number);
 else func_02005e80(path,data_0214602c,id);
 parser=func_021092d8(path);
 list=func_0210c594(16,data_02155c3c);
