@@ -1,5 +1,6 @@
 /* 10 functions from 0x0212A9FC to 0x0212B8E0 (main), found by ds-decomp. */
 #include "common.h"
+#include "adx_decode.h"
 extern f64 func_02020058(f64);
 extern f64 func_0201dea0(f64);
 extern f32 func_0201f884(s32);
@@ -79,156 +80,158 @@ s32 func_0212a9fc(s8 *src, s32 nblk, s16 *dst, s16 *dly, s16 coef1, s16 coef2, s
   return nblk;
 }
 #pragma pop
-s32 func_0212abac(s8 *src, s32 nblk, s16 *dst, s16 *dly, s16 *dstR, s16 *dlyR, s16 coef1, s16 coef2, s16 *xor_key, s16 mult, s16 inc)
+/* Decode encrypted stereo ADX block pairs and write their saturated mono mix to both outputs. */
+s32 func_0212abac(s8 *encoded, s32 blockCount, s16 *outputLeft, s16 *historyLeft, s16 *outputRight, s16 *historyRight, s16 predictorCoef1, s16 predictorCoef2, s16 *scaleKey, s16 keyMultiplier, s16 keyIncrement)
 {
-  s32 lowR;
-  s32 s0;
-  s16 *out;
-  register s32 s2;
-  register s32 t1;
-  register s32 s1;
-  register s32 mix;
-  register s32 t2;
-  s32 j;
-  s32 i;
-  s32 d;
-  s32 e;
-  s32 blocks = nblk / 2;
-  s1 = dly[0];
-  s2 = dly[1];
-  t1 = dlyR[0];
-  t2 = dlyR[1];
-  for (i = 0; i < blocks; i++)
+  s32 lowNibbleRight;
+  s32 mixedLowSample;
+  s16 *writtenSample;
+  register s32 olderLeft;
+  register s32 recentRight;
+  register s32 recentLeft;
+  register s32 mixedHighSample;
+  register s32 olderRight;
+  s32 sampleIndex;
+  s32 blockPairIndex;
+  s32 packedLeft;
+  s32 packedRightOrNextKey;
+  s32 blockPairs = blockCount / 2;
+  recentLeft = historyLeft[0];
+  olderLeft = historyLeft[1];
+  recentRight = historyRight[0];
+  olderRight = historyRight[1];
+  for (blockPairIndex = 0; blockPairIndex < blockPairs; blockPairIndex++)
   {
-    register s16 scale = *((s16 *) src);
-    register s16 scaleR;
-    scale = (s16) (((scale >> 8) & 255) | ((scale << 8) & 0xff00));
-    if (scale & 0x8000)
+    register s16 scaleLeft = *((s16 *) encoded);
+    register s16 scaleRight;
+    scaleLeft = (s16) (((scaleLeft >> 8) & 255) | ((scaleLeft << 8) & 0xff00));
+    if (scaleLeft & ADX_END_MARKER)
     {
-      return i * 2;
+      return blockPairIndex * 2;
     }
-    scale = (s16) (((scale ^ (*xor_key)) & 0x1fff) + 1);
-    *xor_key = ((*xor_key) * mult) + inc;
-    *((volatile s16 *) xor_key) &= 0x7fff;
-    scaleR = *((s16 *) (src + 18));
-    scaleR = (s16) (((scaleR >> 8) & 255) | ((scaleR << 8) & 0xff00));
-    if (scaleR & 0x8000)
+    scaleLeft = (s16) (((scaleLeft ^ (*scaleKey)) & ADX_SCALE_MASK) + 1);
+    *scaleKey = ((*scaleKey) * keyMultiplier) + keyIncrement;
+    *((volatile s16 *) scaleKey) &= ADX_PCM_MAX;
+    scaleRight = *((s16 *) (encoded + ADX_BLOCK_BYTES));
+    scaleRight = (s16) (((scaleRight >> 8) & 255) | ((scaleRight << 8) & 0xff00));
+    if (scaleRight & ADX_END_MARKER)
     {
-      return i * 2;
+      return blockPairIndex * 2;
     }
-    e = ((*xor_key) * mult) + inc;
-    src += 2;
-    scaleR = (s16) (((scaleR ^ (*xor_key)) & 0x1fff) + 1);
-    *xor_key = e;
-    *((volatile s16 *) xor_key) &= 0x7fff;
-    for (j = 0; j < 32; j += 2)
+    packedRightOrNextKey = ((*scaleKey) * keyMultiplier) + keyIncrement;
+    encoded += 2;
+    scaleRight = (s16) (((scaleRight ^ (*scaleKey)) & ADX_SCALE_MASK) + 1);
+    *scaleKey = packedRightOrNextKey;
+    *((volatile s16 *) scaleKey) &= ADX_PCM_MAX;
+    for (sampleIndex = 0; sampleIndex < ADX_SAMPLES_PER_BLOCK; sampleIndex += 2)
     {
-      s32 min = -0x8000;
-      d = *src;
-      e = src[18];
-      src++;
-      s2 = ((d >> 4) * scale) + (((coef1 * s1) + (coef2 * s2)) >> 12);
-      if ((s2 > 0x7fff) || (s2 < min))
+      s32 minimumSample = ADX_PCM_MIN;
+      packedLeft = *encoded;
+      packedRightOrNextKey = encoded[ADX_BLOCK_BYTES];
+      encoded++;
+      olderLeft = ((packedLeft >> 4) * scaleLeft) + (((predictorCoef1 * recentLeft) + (predictorCoef2 * olderLeft)) >> 12);
+      if ((olderLeft > ADX_PCM_MAX) || (olderLeft < minimumSample))
       {
-        if (s2 < min)
+        if (olderLeft < minimumSample)
         {
-          s2 = min;
+          olderLeft = minimumSample;
         }
         else
-          if (s2 > 0x7fff)
+          if (olderLeft > ADX_PCM_MAX)
         {
-          s2 = 0x7fff;
+          olderLeft = ADX_PCM_MAX;
         }
       }
-      t2 = ((e >> 4) * scaleR) + (((coef1 * t1) + (coef2 * t2)) >> 12);
-      if ((t2 > 0x7fff) || (t2 < min))
+      olderRight = ((packedRightOrNextKey >> 4) * scaleRight) + (((predictorCoef1 * recentRight) + (predictorCoef2 * olderRight)) >> 12);
+      if ((olderRight > ADX_PCM_MAX) || (olderRight < minimumSample))
       {
-        if (t2 < min)
+        if (olderRight < minimumSample)
         {
-          t2 = min;
+          olderRight = minimumSample;
         }
         else
-          if (t2 > 0x7fff)
+          if (olderRight > ADX_PCM_MAX)
         {
-          t2 = 0x7fff;
+          olderRight = ADX_PCM_MAX;
         }
       }
-      mix = ((s2 + t2) * 7) / 10;
-      if ((mix > 0x7fff) || (mix < min))
+      mixedHighSample = ((olderLeft + olderRight) * 7) / 10;
+      if ((mixedHighSample > ADX_PCM_MAX) || (mixedHighSample < minimumSample))
       {
-        if (mix < min)
+        if (mixedHighSample < minimumSample)
         {
-          mix = min;
+          mixedHighSample = minimumSample;
         }
         else
-          if (mix > 0x7fff)
+          if (mixedHighSample > ADX_PCM_MAX)
         {
-          mix = 0x7fff;
+          mixedHighSample = ADX_PCM_MAX;
         }
       }
-      *(dstR++) = mix;
+      *(outputRight++) = mixedHighSample;
       {
-        d = data_02145888[d & 15];
-        lowR = data_02145888[e & 15];
-        *(dst++) = *((volatile s16 *) (dstR - 1));
-        s1 = (d * scale) + (((coef1 * s2) + (coef2 * s1)) >> 12);
-        if ((s1 > 0x7fff) || (s1 < min))
+        packedLeft = data_02145888[packedLeft & 15];
+        lowNibbleRight = data_02145888[packedRightOrNextKey & 15];
+        *(outputLeft++) = *((volatile s16 *) (outputRight - 1));
+        recentLeft = (packedLeft * scaleLeft) + (((predictorCoef1 * olderLeft) + (predictorCoef2 * recentLeft)) >> 12);
+        if ((recentLeft > ADX_PCM_MAX) || (recentLeft < minimumSample))
         {
-          if (s1 < min)
+          if (recentLeft < minimumSample)
           {
-            s1 = min;
+            recentLeft = minimumSample;
           }
           else
-            if (s1 > 0x7fff)
+            if (recentLeft > ADX_PCM_MAX)
           {
-            s1 = 0x7fff;
+            recentLeft = ADX_PCM_MAX;
           }
         }
-        t1 = (lowR * scaleR) + (((coef1 * t2) + (coef2 * t1)) >> 12);
-        if ((t1 > 0x7fff) || (t1 < min))
+        recentRight = (lowNibbleRight * scaleRight) + (((predictorCoef1 * olderRight) + (predictorCoef2 * recentRight)) >> 12);
+        if ((recentRight > ADX_PCM_MAX) || (recentRight < minimumSample))
         {
-          if (t1 < min)
+          if (recentRight < minimumSample)
           {
-            t1 = min;
+            recentRight = minimumSample;
           }
           else
-            if (t1 > 0x7fff)
+            if (recentRight > ADX_PCM_MAX)
           {
-            t1 = 0x7fff;
+            recentRight = ADX_PCM_MAX;
           }
         }
-        s0 = ((s1 + t1) * 7) / 10;
-        s0 += data_02173980;
-        if ((s0 > 0x7fff) || (s0 < min))
+        mixedLowSample = ((recentLeft + recentRight) * 7) / 10;
+        mixedLowSample += data_02173980;
+        if ((mixedLowSample > ADX_PCM_MAX) || (mixedLowSample < minimumSample))
         {
-          if (s0 < min)
+          if (mixedLowSample < minimumSample)
           {
-            s0 = min;
+            mixedLowSample = minimumSample;
           }
           else
-            if (s0 > 0x7fff)
+            if (mixedLowSample > ADX_PCM_MAX)
           {
-            s0 = 0x7fff;
+            mixedLowSample = ADX_PCM_MAX;
           }
         }
-        out = dstR++;
-        *out = s0;
-        *(dst++) = *((volatile s16 *) out);
+        writtenSample = outputRight++;
+        *writtenSample = mixedLowSample;
+        *(outputLeft++) = *((volatile s16 *) writtenSample);
       }
     }
 
-    src += 18;
+    encoded += ADX_BLOCK_BYTES;
   }
 
-  dly[0] = s1;
-  dly[1] = s2;
-  dlyR[0] = t1;
-  dlyR[1] = t2;
-  return nblk;
+  historyLeft[0] = recentLeft;
+  historyLeft[1] = olderLeft;
+  historyRight[0] = recentRight;
+  historyRight[1] = olderRight;
+  return blockCount;
 }
 
 #pragma push
-#pragma opt_scheduling off
+#pragma optimization_level 4
+#pragma opt_strength_reduction off
 s32 func_0212afc0(s8 *src, s32 nblk, s16 *dst, s16 *dly, s16 *dstR, s16 *dlyR, s16 coef1, s16 coef2, s16 *xor_key, s16 mult, s16 inc) {
     register s32 c2 = coef2;
     register s32 c1 = coef1;
@@ -242,12 +245,12 @@ s32 func_0212afc0(s8 *src, s32 nblk, s16 *dst, s16 *dly, s16 *dstR, s16 *dlyR, s
     s32 i;
     s32 d;
     s32 e;
-    s32 bks = nblk / 2;
+    s32 blocks = nblk / 2;
     s1 = dly[0];
     s2 = dly[1];
     t1 = dlyRp[0];
     t2 = dlyRp[1];
-    for (i = 0; i < bks; i++) {
+    for (i = 0; i < blocks; i++) {
         register s16 scale = *(s16 *)src, scaleR;
         s32 min = -0x8000;
         scale = (s16)(((scale >> 8) & 255) | ((scale << 8) & 0xff00));
