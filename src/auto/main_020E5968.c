@@ -27,7 +27,7 @@ extern void func_0203bae4();
 extern void func_0203c2b8();
 extern void func_0203c994();
 extern void func_0203c998();
-extern void func_0203cc60();
+extern void battle_ui_change_input();
 extern void func_0203d1d4();
 extern void func_0203d2d4();
 extern void func_0205a6d4();

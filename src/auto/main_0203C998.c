@@ -131,7 +131,7 @@ void func_0203c998(void) {
  func_020e86c0(14);
 }
 #pragma pop
-void func_0203cc60(void) {
+void battle_ui_change_input(void) {
 u8 *screen=*(u8 **)(data_02160a74+0x94);
 s32 zero=0, one=1;
 s32 changed=zero;
