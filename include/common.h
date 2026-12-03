@@ -405,6 +405,19 @@ enum BattleFlowLayout {
     BATTLE_FLOW_TURN_NODE_NEXT = 0x1c
 };
 /* Returning battle effects retrace their velocity for the elapsed outbound frames. */
+/* Word indices preserve the field actor's current, base, and trial position vectors. */
+enum FieldGroundMotionWord {
+    FIELD_GROUND_X = 0, FIELD_GROUND_Y = 1, FIELD_GROUND_Z = 2,
+    FIELD_GROUND_BASE_X = 3, FIELD_GROUND_BASE_Z = 5,
+    FIELD_GROUND_STEP_X = 12, FIELD_GROUND_STEP_Z = 14,
+    FIELD_GROUND_HEIGHT = 20, FIELD_GROUND_CELL_HEIGHT = 31,
+    FIELD_GROUND_SAVED_TRIAL_X = 53, FIELD_GROUND_SAVED_TRIAL_Z = 55,
+    FIELD_GROUND_TRIAL_X = 56, FIELD_GROUND_TRIAL_Y = 57, FIELD_GROUND_TRIAL_Z = 58
+};
+enum FieldGroundMotionLimits {
+    FIELD_GROUND_MAX_STEP_HEIGHT = 18, FIELD_GROUND_CORNER_STEP = 0x4000,
+    FIELD_GROUND_LAST_CELL = 0x58be0
+};
 enum BattleReturnMotionLayout {
     BATTLE_RETURN_VELOCITY_X = 0x30, BATTLE_RETURN_VELOCITY_Y = 0x34,
     BATTLE_RETURN_VELOCITY_Z = 0x38, BATTLE_RETURN_EFFECT_DATA = 0x19c,
