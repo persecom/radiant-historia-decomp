@@ -15,6 +15,13 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Camera-controller byte offsets; a negative shake timer keeps shaking indefinitely. */
+enum CameraShakeLayout {
+    CAMERA_SHAKE_TIMER = 0x76,
+    CAMERA_SHAKE_AMPLITUDE = 0x78,
+    CAMERA_SHAKE_CONTINUOUS = -1
+};
+
 /* Unsigned texture-quad payload used by sliding menu buttons. */
 typedef struct UiButtonQuad {
     u16 flags;
