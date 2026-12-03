@@ -93,25 +93,26 @@ void func_0208038c(u8 equipmentKind) {
 
     func_02015a3c(data_0216010c + INVENTORY_LIST_ENTRIES, *(s16 *)(data_0216010c + INVENTORY_LIST_COUNT), INVENTORY_LIST_ENTRY_SIZE, func_02089b38);
 }
-s16 func_020806e8(u8 stat,s32 slot,u8 actor,u8 item) {
-u32 buf[25];
-Stats_020806e8 old;
-u8 *p=NULL;
+s16 func_020806e8(u8 statIndex,s32 equipmentSlot,u8 characterId,u8 itemIndex) {
+    /* Return the selected stat change when replacing a character's equipment slot. */
+u32 candidateEquipment[25];
+Stats_020806e8 equippedStats;
+u8 *character=NULL;
 if(*(s16 *)(data_0216010c+0x50d4)==0)return 0;
-p=func_02021f10(actor);
-func_02081f08((u32 *)buf,item);
-if(slot==0)old=*(Stats_020806e8 *)(p+0x7c);
-else if(slot==1)old=*(Stats_020806e8 *)(p+0x9e);
-else old=*(Stats_020806e8 *)(p+0xc0+(slot-2)*0x22);
-switch(stat) {
-case 0:return (s16)(*(s16 *)((u8 *)buf+68)-old.value[0]);
-case 1:return (s16)(*(s16 *)((u8 *)buf+70)-old.value[1]);
-case 2:return (s16)(*(s16 *)((u8 *)buf+72)-old.value[2]);
-case 3:return (s16)(*(s16 *)((u8 *)buf+74)-old.value[3]);
-case 4:return (s16)(*(s16 *)((u8 *)buf+76)-old.value[4]);
-case 5:return (s16)(*(s16 *)((u8 *)buf+78)-old.value[5]);
-case 6:return (s16)(*(s16 *)((u8 *)buf+80)-old.value[6]);
-case 7:return (s16)(*(s16 *)((u8 *)buf+82)-old.value[7]);
+character=func_02021f10(characterId);
+func_02081f08((u32 *)candidateEquipment,itemIndex);
+if(equipmentSlot==0)equippedStats=*(Stats_020806e8 *)(character+0x7c);
+else if(equipmentSlot==1)equippedStats=*(Stats_020806e8 *)(character+0x9e);
+else equippedStats=*(Stats_020806e8 *)(character+0xc0+(equipmentSlot-2)*0x22);
+switch(statIndex) {
+case 0:return (s16)(*(s16 *)((u8 *)candidateEquipment+68)-equippedStats.value[0]);
+case 1:return (s16)(*(s16 *)((u8 *)candidateEquipment+70)-equippedStats.value[1]);
+case 2:return (s16)(*(s16 *)((u8 *)candidateEquipment+72)-equippedStats.value[2]);
+case 3:return (s16)(*(s16 *)((u8 *)candidateEquipment+74)-equippedStats.value[3]);
+case 4:return (s16)(*(s16 *)((u8 *)candidateEquipment+76)-equippedStats.value[4]);
+case 5:return (s16)(*(s16 *)((u8 *)candidateEquipment+78)-equippedStats.value[5]);
+case 6:return (s16)(*(s16 *)((u8 *)candidateEquipment+80)-equippedStats.value[6]);
+case 7:return (s16)(*(s16 *)((u8 *)candidateEquipment+82)-equippedStats.value[7]);
 }
 }
 void func_02080930(u8 arg) {
