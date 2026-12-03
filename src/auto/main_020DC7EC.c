@@ -1,5 +1,6 @@
 /* 9 functions from 0x020DC7EC to 0x020DD770 (main), found by ds-decomp. */
 #include "common.h"
+#include "actor_motion.h"
 extern s32 data_02155c3c;
 void func_020dd804(void),func_020dd808(void),func_020dd80c(void),func_020eb0f8(void);
 u8 *func_0210c594(s32,s32);
@@ -297,50 +298,61 @@ return node;
 }
 #pragma optimization_level 4
 
-void func_020dd51c(u8 *obj) {
-u16 id=*(u16 *)(obj+0x8e);
-if(id>0 && id<99) {
-func_020ebc24(*(void **)(obj+0x108)); *(void **)(obj+0x108)=0;
-linked_list_remove(data_02160a68[1]+0x70,obj);
-linked_list_remove(data_02160a68[1]+0x7c,obj);
-} else if(id>100 && id<799) {
-func_020f2638(*(void **)(obj+0x108)); *(void **)(obj+0x108)=0;
-linked_list_remove(data_02160a68[1]+0x70,obj);
-linked_list_remove(data_02160a68[1]+0x88,obj);
-} else if(id>1900 && id<1999) {
-func_020f2638(*(void **)(obj+0x108)); *(void **)(obj+0x108)=0;
-linked_list_remove(data_02160a68[1]+0xa0,obj);
-linked_list_remove(data_02160a68[1]+0x88,obj);
-} else if(id>1100 && id<1899) {
-func_020f265c(*(void **)(obj+0x108)); *(void **)(obj+0x108)=0;
-linked_list_remove(data_02160a68[1]+0xa0,obj);
-linked_list_remove(data_02160a68[1]+0x88,obj);
-} else if(id>1000 && id<1099) {
-func_020f265c(*(void **)(obj+0x108)); *(void **)(obj+0x108)=0;
-linked_list_remove(data_02160a68[1]+0xa0,obj);
-linked_list_remove(data_02160a68[1]+0x88,obj);
-} else if(id>3000 && id<3999) {
-func_020f265c(*(void **)(obj+0x108)); *(void **)(obj+0x108)=0;
-linked_list_remove(data_02160a68[1]+0xa0,obj);
-linked_list_remove(data_02160a68[1]+0x88,obj);
-} else if(id>4000 && id<4099) {
-func_020f265c(*(void **)(obj+0x108)); *(void **)(obj+0x108)=0;
-linked_list_remove(data_02160a68[1]+0xa0,obj);
-linked_list_remove(data_02160a68[1]+0x88,obj);
-} else if(id>5000 && id<5099) {
-func_020ebc24(*(void **)(obj+0x108)); *(void **)(obj+0x108)=0;
-linked_list_remove(data_02160a68[1]+0xc4,obj);
-linked_list_remove(data_02160a68[1]+0x7c,obj);
-} else if(id>800 && id<899) {
-func_020f2638(*(void **)(obj+0x108)); *(void **)(obj+0x108)=0;
-linked_list_remove(data_02160a68[1]+0x88,obj);
-if(*(u32 *)(obj+0x80)&0x200) linked_list_remove(data_02160a68[1]+0xc4,obj);
-else linked_list_remove(data_02160a68[1]+0x70,obj);
-} else if(id>900 && id<999) {
-func_020f09d4(*(void **)(obj+0x108)); *(void **)(obj+0x108)=0;
-linked_list_remove(data_02160a68[1]+0x94,obj);
-}
-linked_list_remove(data_02160a68[1]+0x64,obj);
-if(obj) func_0210c5dc(obj);
+/* Release the actor’s kind-specific render resource, unlink its lists, and free the actor. */
+void func_020dd51c(u8 *actor) {
+    u16 actorKind=*(u16 *)(actor + ACTOR_KIND);
+    if(actorKind>0 && actorKind<99) {
+        func_020ebc24(*(void **)(actor + ACTOR_RENDER_RESOURCE));
+        *(void **)(actor + ACTOR_RENDER_RESOURCE)=0;
+        linked_list_remove(data_02160a68[1]+0x70,actor);
+        linked_list_remove(data_02160a68[1]+0x7c,actor);
+    } else if(actorKind>100 && actorKind<799) {
+        func_020f2638(*(void **)(actor + ACTOR_RENDER_RESOURCE));
+        *(void **)(actor + ACTOR_RENDER_RESOURCE)=0;
+        linked_list_remove(data_02160a68[1]+0x70,actor);
+        linked_list_remove(data_02160a68[1]+0x88,actor);
+    } else if(actorKind>1900 && actorKind<1999) {
+        func_020f2638(*(void **)(actor + ACTOR_RENDER_RESOURCE));
+        *(void **)(actor + ACTOR_RENDER_RESOURCE)=0;
+        linked_list_remove(data_02160a68[1]+0xa0,actor);
+        linked_list_remove(data_02160a68[1]+0x88,actor);
+    } else if(actorKind>1100 && actorKind<1899) {
+        func_020f265c(*(void **)(actor + ACTOR_RENDER_RESOURCE));
+        *(void **)(actor + ACTOR_RENDER_RESOURCE)=0;
+        linked_list_remove(data_02160a68[1]+0xa0,actor);
+        linked_list_remove(data_02160a68[1]+0x88,actor);
+    } else if(actorKind>1000 && actorKind<1099) {
+        func_020f265c(*(void **)(actor + ACTOR_RENDER_RESOURCE));
+        *(void **)(actor + ACTOR_RENDER_RESOURCE)=0;
+        linked_list_remove(data_02160a68[1]+0xa0,actor);
+        linked_list_remove(data_02160a68[1]+0x88,actor);
+    } else if(actorKind>3000 && actorKind<3999) {
+        func_020f265c(*(void **)(actor + ACTOR_RENDER_RESOURCE));
+        *(void **)(actor + ACTOR_RENDER_RESOURCE)=0;
+        linked_list_remove(data_02160a68[1]+0xa0,actor);
+        linked_list_remove(data_02160a68[1]+0x88,actor);
+    } else if(actorKind>4000 && actorKind<4099) {
+        func_020f265c(*(void **)(actor + ACTOR_RENDER_RESOURCE));
+        *(void **)(actor + ACTOR_RENDER_RESOURCE)=0;
+        linked_list_remove(data_02160a68[1]+0xa0,actor);
+        linked_list_remove(data_02160a68[1]+0x88,actor);
+    } else if(actorKind>5000 && actorKind<5099) {
+        func_020ebc24(*(void **)(actor + ACTOR_RENDER_RESOURCE));
+        *(void **)(actor + ACTOR_RENDER_RESOURCE)=0;
+        linked_list_remove(data_02160a68[1]+0xc4,actor);
+        linked_list_remove(data_02160a68[1]+0x7c,actor);
+    } else if(actorKind>800 && actorKind<899) {
+        func_020f2638(*(void **)(actor + ACTOR_RENDER_RESOURCE));
+        *(void **)(actor + ACTOR_RENDER_RESOURCE)=0;
+        linked_list_remove(data_02160a68[1]+0x88,actor);
+        if(*(u32 *)(actor+0x80)&0x200) linked_list_remove(data_02160a68[1]+0xc4,actor);
+        else linked_list_remove(data_02160a68[1]+0x70,actor);
+    } else if(actorKind>900 && actorKind<999) {
+        func_020f09d4(*(void **)(actor + ACTOR_RENDER_RESOURCE));
+        *(void **)(actor + ACTOR_RENDER_RESOURCE)=0;
+        linked_list_remove(data_02160a68[1]+0x94,actor);
+    }
+    linked_list_remove(data_02160a68[1]+0x64,actor);
+    if(actor) func_0210c5dc(actor);
 }
 
