@@ -173,6 +173,7 @@ void func_020a773c(void) {
 }
 
 #pragma push
+#pragma optimization_level 3
 #pragma opt_propagation off
 void func_020a779c(void) {
  u8 *p = data_021600e4;
@@ -222,7 +223,7 @@ void func_020a78f0(void) {
     u8 *q = *(u8 **)(p + 0x148);
     while (q != NULL) {
         u8 *next = *(u8 **)(q + 8);
-        func_021168f8(p + 0x148, q);
+        linked_list_remove(p + 0x148, q);
         func_020c6d4c(*(u8 **)(q + 0));
         if (q != NULL) {
             func_0210c5dc(q);

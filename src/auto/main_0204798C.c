@@ -19,7 +19,7 @@ extern void actor_resolve_collisions(u8 *);
 extern void actor_resolve_prop_collisions(u8 *);
 extern s32 func_020ef4c8(u8 *);
 extern s32 func_0210c2f4(u8 *, u8 *);
-extern void func_021168f8(u8 *, u8 *);
+extern void linked_list_remove(u8 *, u8 *);
 #pragma push
 #pragma optimization_level 3
 void func_0204798c(void)
@@ -149,7 +149,7 @@ void func_0204798c(void)
                 (*(s32 *)((*(u8 **)((*(u8 **)(obj + 0x108)) + 0)) + 0x18)) = 2;
                 (*(u32 *)(obj + 0xac)) |= 1;
                 if ((*(u16 *)(obj + 0x8e)) > 5000 && (*(u16 *)(obj + 0x8e)) < 6000) {
-                    func_021168f8(gFieldMgr + 0x40, obj);
+                    linked_list_remove(gFieldMgr + 0x40, obj);
                 }
             } else if (func_0210c2f4(obj, obj + 0x24) < ((*(s32 *)(obj + 0x78)) << 12)) {
                 (*(u32 *)(obj + 0xac)) &= ~8;
@@ -163,7 +163,7 @@ void func_0204798c(void)
                 (*(u32 *)(obj + 0xac)) |= 1;
                 (*(u32 *)(obj + 0xac)) &= ~0x1000000;
                 if ((*(u16 *)(obj + 0x8e)) > 5000 && (*(u16 *)(obj + 0x8e)) < 6000) {
-                    func_021168f8(gFieldMgr + 0x40, obj);
+                    linked_list_remove(gFieldMgr + 0x40, obj);
                 }
             }
         } else if ((*(u32 *)(obj + 0xac)) & 0x200000) {
@@ -240,14 +240,14 @@ void func_0204798c(void)
                 (*(s32 *)(obj + 0x78)) = (*(u8 *)(obj + 0x9e));
                 (*(u8 *)(obj + 0x9e)) = zero;
                 if ((*(u16 *)(obj + 0x8e)) > 5000 && (*(u16 *)(obj + 0x8e)) < 6000) {
-                    func_021168f8(gFieldMgr + 0x40, obj);
+                    linked_list_remove(gFieldMgr + 0x40, obj);
                 }
             } else if (func_0210c2f4(obj, obj + 0x24) < 0x9000 && !((*(u32 *)(obj + 0xac)) & 0x100000)) {
                 (*(u32 *)(obj + 0xac)) &= ~8;
                 (*(s32 *)(obj + 0x78)) = (*(u8 *)(obj + 0x9e));
                 (*(u8 *)(obj + 0x9e)) = zero;
                 if ((*(u16 *)(obj + 0x8e)) > 5000 && (*(u16 *)(obj + 0x8e)) < 6000) {
-                    func_021168f8(gFieldMgr + 0x40, obj);
+                    linked_list_remove(gFieldMgr + 0x40, obj);
                 }
             }
         } else if ((*(u32 *)(obj + 0xac)) & 0x100000) {

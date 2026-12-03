@@ -24,7 +24,7 @@ extern void func_020eedcc(void);
 extern void func_02009150(void *, void *);
 extern u8 data_02151c8c[20];
 extern void func_0210eb80(u8 *);
-extern void func_021168f8(u8 *, u8 *);
+extern void linked_list_remove(u8 *, u8 *);
 extern void func_0210c5dc(u8 *);
 extern void func_020e9620(u8 *);
 extern void func_020eed30(s32);
@@ -75,7 +75,7 @@ void func_020eec70(void)
       node = *((u8 **) (*pp));
       while (node != NULL)
       {
-        func_021168f8(*pp, node);
+        linked_list_remove(*pp, node);
         func_0210eb80(node + 8);
         if (node != NULL)
         {

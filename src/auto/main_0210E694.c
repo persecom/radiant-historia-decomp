@@ -71,7 +71,7 @@ extern void *func_0210c518(s32, void *);
 extern void func_02008e68(s32, void *, s32);
 extern u16 func_0210c060(void *, s32);
 extern void func_021167f0(void *, void *);
-extern void func_021168f8(void *, void *);
+extern void linked_list_remove(void *, void *);
 extern void *data_02162b80;
 extern void func_0210f0b0(void);
 extern void func_02125448(void *);
@@ -404,7 +404,7 @@ void func_0210eef8(u32 arg0) {
             *(u16 *)(p + 0x14) -= 1;
         }
         if (*(u16 *)(p + 0x14) == 0) {
-            func_021168f8(data_02162a74, p);
+            linked_list_remove(data_02162a74, p);
             if (*(void **)(p + 0x10) != NULL) {
                 func_0210c5dc(*(void **)(p + 0x10));
                 *(void **)(p + 0x10) = NULL;
@@ -444,7 +444,7 @@ void func_0210f024(u32 arg0) {
             *(u16 *)(p + 0x14) -= 1;
         }
         if (*(u16 *)(p + 0x14) == 0) {
-            func_021168f8(data_02162a74, p);
+            linked_list_remove(data_02162a74, p);
             if (*(void **)(p + 0x10) != NULL) {
                 func_0210c5dc(*(void **)(p + 0x10));
                 *(void **)(p + 0x10) = NULL;
@@ -463,7 +463,7 @@ void func_0210f0b0(void) {
     }
     while (*(u16 *)((u8 *)data_02162a54 + 0x28) != 0) {
         u8 *p = *(u8 **)((u8 *)data_02162a54 + 0x20);
-        func_021168f8(data_02162a74, p);
+        linked_list_remove(data_02162a74, p);
         if (*(void **)(p + 0x10) != NULL) {
             func_0210c5dc(*(void **)(p + 0x10));
             *(void **)(p + 0x10) = NULL;

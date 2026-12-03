@@ -25,7 +25,7 @@ void func_02116674(void *arg0);
 void func_02116720(s32 *arg0, s32 arg1, s32 arg2);
 s32 func_02116748(s32 *arg0);
 extern void func_021167f0(void *, void *);
-extern void func_021168f8(void *, void *);
+extern void linked_list_remove(void *, void *);
 extern s32 func_02008128(void);
 extern void func_0200813c(s32);
 
@@ -123,7 +123,7 @@ void func_02116894(void *list, void *target, void *object) {
     }
 }
 
-void func_021168f8(void *list, void *object) {
+void linked_list_remove(void *list, void *object) {
     u8 *l = (u8 *)list;
     u8 *link = (u8 *)object + *(u16 *)(l + 0xa);
     if (*(void **)(link + 0) == NULL) {
@@ -223,7 +223,7 @@ void func_02116a5c(void *heap, u32 signature, void *start, void *end, u16 opt) {
 }
 
 void func_02116ad8(void *heap) {
-    func_021168f8(func_02116a34(heap), heap);
+    linked_list_remove(func_02116a34(heap), heap);
 }
 
 void func_02116af0(void *region, void *block) {

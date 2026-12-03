@@ -13,7 +13,7 @@ extern s32 func_0210a30c(u32 *, u32, s32);
 extern void func_0210a3d8(u32, u32, u32);
 extern void *func_0210c518(u32, void *);
 extern void func_02006dc4(void *, u32);
-extern void func_021168f8(void *, void *);
+extern void linked_list_remove(void *, void *);
 extern void func_0210c674(void *);
 extern void func_0210c5dc(void *);
 extern void *func_02109f3c(void);
@@ -51,7 +51,7 @@ void func_02109ea8(void *arg0) {
     if (((*(u32 *)(p + 0xc) << 7) >> 31) != 0) {
         return;
     }
-    func_021168f8(data_0216256c, p);
+    linked_list_remove(data_0216256c, p);
     func_0210c674(*(void **)(p + 8));
     if (*(void **)(p + 0x10) != NULL) {
         func_0210c5dc(*(void **)(p + 0x10));

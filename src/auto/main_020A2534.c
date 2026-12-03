@@ -181,13 +181,13 @@ void func_020a2850(void) {
     }
 }
 
-extern void func_021168f8(void *, void *);
+extern void linked_list_remove(void *, void *);
 extern void func_0210c5dc(void *);
 void func_020a2898(void) {
     u8 *r4 = data_021600b0;
     void *r5;
     while ((r5 = *(void **)(r4 + 0x134)) != NULL) {
-        func_021168f8(r4 + 0x134, r5);
+        linked_list_remove(r4 + 0x134, r5);
         if (r5 != NULL) {
             func_0210c5dc(r5);
         }

@@ -23,7 +23,7 @@ extern const Unk_020949f4 data_021413f0;
 extern void func_020951e8();
 extern void *func_02064cb8(u32);
 extern void func_02032c80(void *, s32);
-extern void func_021168f8(void *, void *);
+extern void linked_list_remove(void *, void *);
 extern void func_020934ac(void *);
 extern void func_0210c5dc(void *);
 extern void func_020951b4(void);
@@ -321,7 +321,7 @@ void func_020951e8(u8 *arg0) {
     if (arg0 == NULL) {
         return;
     }
-    func_021168f8(data_02160110 + 0x9c, arg0);
+    linked_list_remove(data_02160110 + 0x9c, arg0);
     func_020934ac(*(void **)(arg0 + 8));
     if (arg0 != NULL) {
         func_0210c5dc(arg0);

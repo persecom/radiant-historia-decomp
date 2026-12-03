@@ -77,7 +77,7 @@ s32 func_020fe83c(void)
   extern void *func_02117630(u8 *, u32);
   extern s32 func_020f5704(s32);
   extern void func_02052844(u8 *, s32, s32);
-  extern void func_021168f8(void *, void *);
+  extern void linked_list_remove(void *, void *);
   extern void func_02047490(void *);
   extern s32 func_0210c2f4(void *, void *);
   extern void func_0206e8f0(u32, void *, u8);
@@ -660,7 +660,7 @@ s32 func_020fe83c(void)
         {
           if (node == obj)
           {
-            func_021168f8(manager + 0x40, obj);
+            linked_list_remove(manager + 0x40, obj);
             break;
           }
           node = *((u8 **) (node + 0x13c));
@@ -1100,7 +1100,7 @@ s32 func_020fe83c(void)
           next = *((u8 **) (node + 0xc));
           if ((*((u16 *) (node + 4))) == instance)
           {
-            func_021168f8(*((u8 **) (data_02160204 + 0x6c)), node);
+            linked_list_remove(*((u8 **) (data_02160204 + 0x6c)), node);
             if (node != NULL)
             {
               func_0210c5dc(node);

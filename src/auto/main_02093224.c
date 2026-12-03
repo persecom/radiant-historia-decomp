@@ -9,13 +9,13 @@ typedef struct List_02092cec {
 
 extern u8 *data_02160110;
 extern s32 data_02155c3c;
-void func_021168f8(void *, void *);
+void linked_list_remove(void *, void *);
 void func_0210c5dc(void *);
 
 static inline void ClearList_02092cec(List_02092cec *list) {
     void *node;
     while ((node = list->head) != NULL) {
-        func_021168f8(list, node);
+        linked_list_remove(list, node);
         if (node != NULL) {
             func_0210c5dc(node);
         }
@@ -145,10 +145,10 @@ void func_02093444(u16 id) {
     }
     while (*(void **)(ptr + 0x20) != NULL) {
         void *node = *(void **)(ptr + 0x20);
-        func_021168f8(ptr + 0x20, node);
+        linked_list_remove(ptr + 0x20, node);
         func_020f4f04(node);
     }
-    func_021168f8(data_02160110 + 0x90, ptr);
+    linked_list_remove(data_02160110 + 0x90, ptr);
     if (ptr != NULL) {
         func_0210c5dc(ptr);
     }
@@ -160,10 +160,10 @@ void func_020934ac(u8 *ptr) {
     }
     while (*(void **)(ptr + 0x20) != NULL) {
         void *node = *(void **)(ptr + 0x20);
-        func_021168f8(ptr + 0x20, node);
+        linked_list_remove(ptr + 0x20, node);
         func_020f4f04(node);
     }
-    func_021168f8(data_02160110 + 0x90, ptr);
+    linked_list_remove(data_02160110 + 0x90, ptr);
     if (ptr != NULL) {
         func_0210c5dc(ptr);
     }
@@ -172,7 +172,7 @@ void func_020934ac(u8 *ptr) {
 void func_02093510(u8 *arg0, s32 arg1) {
     void *node = func_020935ec(arg0, arg1);
     if (node != NULL) {
-        func_021168f8(arg0 + 0x20, node);
+        linked_list_remove(arg0 + 0x20, node);
         func_020f4f04(node);
     }
 }

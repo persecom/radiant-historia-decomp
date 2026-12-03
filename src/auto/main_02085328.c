@@ -83,7 +83,7 @@ void func_02085328(void) {
                     node=*(u8 **)((u8 *)data_0216010c+0x608);
                     while(node) {
                         next=*(u8 **)(node+12);
-                        func_021168f8((u8 *)data_0216010c+0x608,node);
+                        linked_list_remove((u8 *)data_0216010c+0x608,node);
                         if(node) func_0210c5dc(node);
                         node=next;
                     }
@@ -192,7 +192,7 @@ void func_02085328(void) {
                     node=*(u8 **)((u8 *)data_0216010c+0x608);
                     while(node) {
                         next=*(u8 **)(node+12);
-                        func_021168f8((u8 *)data_0216010c+0x608,node);
+                        linked_list_remove((u8 *)data_0216010c+0x608,node);
                         if(node) func_0210c5dc(node);
                         node=next;
                     }

@@ -325,11 +325,11 @@ void *node;
 void **entry;
 if (data_021600c0 == NULL) return;
 while ((node = *(void **)(data_021600c0 + 0x34)) != NULL) {
-func_021168f8(data_021600c0 + 0x34, node);
+linked_list_remove(data_021600c0 + 0x34, node);
 if (node != NULL) func_0210c5dc(node);
 }
 while ((entry = *(void ***)(data_021600c0 + 0x40)) != NULL) {
-func_021168f8(data_021600c0 + 0x40, entry);
+linked_list_remove(data_021600c0 + 0x40, entry);
 func_0210eb80(*entry);
 if (*entry != NULL) { func_0210c5dc(*entry); *entry = NULL; }
 if (entry != NULL) func_0210c5dc(entry);

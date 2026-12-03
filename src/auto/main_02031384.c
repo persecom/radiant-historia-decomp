@@ -19,7 +19,7 @@ extern UnkStruct_0203157c *data_0216008c;
 extern void func_0202e874(u8 *);
 extern void *func_0203165c(u32, u32, u32, u32, u16);
 extern void *func_02031c24(u32);
-extern void func_021168f8(void *, void *);
+extern void linked_list_remove(void *, void *);
 extern void func_0210c5dc(void *);
 extern void *func_0210c594(s32, u32);
 extern void func_0210d9e4(void *);
@@ -116,7 +116,7 @@ void func_02031534(u8 *arg0) {
     if (node == NULL) {
         return;
     }
-    func_021168f8((u8 *)data_0216008c + 0x2c, node);
+    linked_list_remove((u8 *)data_0216008c + 0x2c, node);
     if (node != NULL) {
         func_0210c5dc(node);
     }
@@ -175,7 +175,7 @@ void *func_0203165c(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u16 arg4) {
 void func_020316d8(void) {
     void *node;
     while ((node = *(void **)&data_0216008c->unk2c) != NULL) {
-        func_021168f8(&data_0216008c->unk2c, node);
+        linked_list_remove(&data_0216008c->unk2c, node);
         if (node != NULL) {
             func_0210c5dc(node);
         }

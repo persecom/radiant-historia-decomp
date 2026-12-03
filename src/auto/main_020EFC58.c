@@ -26,7 +26,7 @@ static inline void FileCheck_020f0154(void) {}
 static inline void SetScale_020f0154(u8 *mgr, s32 scale) { *(s32 *)(mgr + 0x78) = scale; *(s32 *)(mgr + 0x7c) = scale; *(s32 *)(mgr + 0x80) = scale; }
 typedef struct { u16 pad:3; u16 bit3:1; u16 bit4:1; u16 bit5:1; u16 bit6:1; u16 rest:9; } Flags_020f0154;
 extern u8 data_02162618[];
-extern void func_021168f8(void *, void *);
+extern void linked_list_remove(void *, void *);
 extern void func_0210b4cc(void *);
 extern void func_0210c5dc(void *);
 extern void func_0210b860(void **);

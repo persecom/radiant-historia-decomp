@@ -70,7 +70,7 @@ extern u32 data_02155c3c;
 extern void *func_0210c594(u32, u32);
 extern void func_021167ac(void *, u32);
 extern void func_0210d9e4(void *);
-extern void func_021168f8(void **, void *);
+extern void linked_list_remove(void **, void *);
 extern void func_0210da14(void);
 extern void func_0210c5dc(void *);
 extern void func_0203e8c0(void);

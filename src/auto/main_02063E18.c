@@ -73,7 +73,7 @@ extern u32 gLcgState[3];
 extern s32 func_020dd9b4(void *, s32 *);
 extern s32 func_02117d80(s32);
 extern void actor_set_anim_state(void *, s32, s32);
-extern void func_021168f8(void *, void *);
+extern void linked_list_remove(void *, void *);
 extern void func_0210d27c(s32);
 extern void func_020ddf2c(void *);
 extern void func_020dde88(void *);
@@ -100,7 +100,7 @@ void battle_entities_update(void) {
             aux = *(u8 **)(actor + 0x128);
             if (*(u32 *)(aux + 0x24) == 0) {
                 while ((node = *(u8 **)(aux + 0x58)) != NULL) {
-                    func_021168f8(aux + 0x58, node);
+                    linked_list_remove(aux + 0x58, node);
                     if (node) func_0210c5dc(node);
                 }
             }

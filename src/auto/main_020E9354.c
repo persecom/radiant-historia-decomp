@@ -12,7 +12,7 @@ extern void func_020e86c0(s32);
 extern void func_021167ac(void *, s32);
 extern void func_020e9860(void);
 extern void func_0210dae0(void *);
-extern void func_021168f8(void *, void *);
+extern void linked_list_remove(void *, void *);
 extern void func_021167f0(void *, void *);
 extern void func_0210db10(void *);
 extern void func_0210eb80(void *);
@@ -96,7 +96,7 @@ void func_020e965c(void *arg0, void *arg1) {
 }
 
 void func_020e9684(void *arg0) {
-    func_021168f8((u8 *)*(void **)((u8 *)arg0 + 8) + 0x14, arg0);
+    linked_list_remove((u8 *)*(void **)((u8 *)arg0 + 8) + 0x14, arg0);
 }
 
 void func_020e969c(void *arg0) {
@@ -108,7 +108,7 @@ void func_020e969c(void *arg0) {
             *(void **)(p + 0xc) = NULL;
         }
     }
-    func_021168f8((u8 *)*(void **)(p + 8) + 0x10, arg0);
+    linked_list_remove((u8 *)*(void **)(p + 8) + 0x10, arg0);
 }
 
 void func_020e96e0(u8 *arg0) {
@@ -116,11 +116,11 @@ void func_020e96e0(u8 *arg0) {
         func_0210c5dc(*(void **)(arg0 + 0x60));
         *(void **)(arg0 + 0x60) = NULL;
     }
-    func_021168f8(*(u8 **)(arg0 + 8) + 0x20, arg0);
+    linked_list_remove(*(u8 **)(arg0 + 8) + 0x20, arg0);
 }
 
 void func_020e9714(u8 *arg0) {
-    func_021168f8(*(u8 **)(arg0 + 8) + 0x4c, arg0);
+    linked_list_remove(*(u8 **)(arg0 + 8) + 0x4c, arg0);
 }
 
 void func_020e972c(u8 *arg0) {
@@ -407,11 +407,11 @@ void func_020e9f44(void) {
         return;
     }
     while (*(void **)(data_02160a80 + 0x48) != NULL) {
-        func_021168f8(data_02160a80 + 0x48, *(void **)(data_02160a80 + 0x48));
+        linked_list_remove(data_02160a80 + 0x48, *(void **)(data_02160a80 + 0x48));
     }
     while (*(void **)(data_02160a80 + 0x3c) != NULL) {
         void **node = *(void ***)(data_02160a80 + 0x3c);
-        func_021168f8(data_02160a80 + 0x3c, node);
+        linked_list_remove(data_02160a80 + 0x3c, node);
         func_020ea164(node);
     }
     func_0210dba0(data_02160a80 + 0x14);

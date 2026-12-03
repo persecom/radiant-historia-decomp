@@ -106,7 +106,7 @@ extern void func_0211424c();
 extern void *func_02114284(s32);
 extern void func_021141a8(void *, u8 *);
 extern void func_021143c0(u8 *, s32);
-extern void func_021168f8(void *, void *);
+extern void linked_list_remove(void *, void *);
 extern void func_02115380(u32);
 extern void func_02116894(void *, void *, void *);
 

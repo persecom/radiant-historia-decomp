@@ -258,7 +258,7 @@ extern void func_020dde88(void *);
 extern void actor_set_anim_state(void *, s32, s32);
 extern void func_020ddb54(u16);
 extern void func_020dd51c(void);
-extern void func_021168f8(void *, void *);
+extern void linked_list_remove(void *, void *);
 void func_020c0d68(void) {
     func_0210da14(data_02160218);
     if (data_02160218 != NULL) {
@@ -290,7 +290,7 @@ void func_020c0e08(void) {
         u8 *next = *(u8 **)(q + 8);
         func_020ddb54(*(u16 *)q);
         func_020dd51c();
-        func_021168f8(*(u8 **)(g + 4) + 4, q);
+        linked_list_remove(*(u8 **)(g + 4) + 4, q);
         if (q != NULL) {
             func_0210c5dc(q);
         }

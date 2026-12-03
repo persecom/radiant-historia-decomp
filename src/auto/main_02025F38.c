@@ -38,12 +38,12 @@ extern char gBtlMotionTokDit[];
 extern char gBtlMotionTokCgm[];
 
 extern void func_0210c5dc(void *);
-extern void func_021168f8(void *, void *);
+extern void linked_list_remove(void *, void *);
 extern void func_02022584(void *, s32, s8, s16, s16, s16, s16);
 extern void *func_0210c594(s32, u32);
 extern u32 data_02155c3c;
 extern void *data_0216007c[];
-extern void func_021168f8(void *, void *);
+extern void linked_list_remove(void *, void *);
 extern void func_021167ac(void *, s32);
 extern void func_021093b0(void *);
 extern void *func_02032c44(void);
@@ -439,7 +439,7 @@ void func_02026c00(void **arg0) {
     ptr = *arg0;
     while (ptr != NULL) {
         next = *(void **)((u8 *)ptr + 0x20);
-        func_021168f8(arg0, ptr);
+        linked_list_remove(arg0, ptr);
         if (ptr != NULL) {
             func_0210c5dc(ptr);
         }
@@ -487,7 +487,7 @@ void func_02026cac(u8 *arg0) {
         return;
     }
     *(u16 *)(arg0 + 0xe) -= 1;
-    func_021168f8(arg0, node);
+    linked_list_remove(arg0, node);
     if (node != NULL) {
         func_0210c5dc(node);
     }
@@ -526,7 +526,7 @@ void func_02026ddc(void *arg0) {
     if (sub != NULL) {
         func_0210c5dc(sub);
     }
-    func_021168f8((u8 *)data_0216007c[1] + 0x18, arg0);
+    linked_list_remove((u8 *)data_0216007c[1] + 0x18, arg0);
     if (arg0 != NULL) {
         func_0210c5dc(arg0);
     }

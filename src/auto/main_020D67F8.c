@@ -3,7 +3,7 @@
 typedef struct { u8 pad0[0x8c]; u16 id, type; u8 pad90[0x88]; u8 *info; u8 *list; u8 pad120[0x84]; u8 *object; } D67Actor;
 extern char data_021513c0[];
 void func_021167ac(void *,int);
-void func_021168f8(void *,void *);
+void linked_list_remove(void *,void *);
 u8 *func_020de160(void);
 void func_020de190(void *,u16);
 u8 *func_0202ffb0(u8);
@@ -75,13 +75,13 @@ list=p->list;index=0;
 while(*(u16 *)(list+12)){
 found=0;node=*(u8 **)(list+4);
 while(node){next=*(u8 **)(node+0x34);
-if(*(s16 *)(node+0x26)==index){func_021168f8(list+4,node);func_021167f0(temp,node);found=1;break;}
+if(*(s16 *)(node+0x26)==index){linked_list_remove(list+4,node);func_021167f0(temp,node);found=1;break;}
 node=next;}
 if(!found)index++;
 }
 node=*(u8 **)temp;
 while(*(u16 *)(temp+8)){
-next=*(u8 **)(node+0x34);func_021168f8(temp,node);func_021167f0(list+4,node);node=next;
+next=*(u8 **)(node+0x34);linked_list_remove(temp,node);func_021167f0(list+4,node);node=next;
 }
 if(*(u16 *)(temp+8)) { (void)0; }
 }

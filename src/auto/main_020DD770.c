@@ -31,7 +31,7 @@ extern void actor_set_anim_state(void *, s32, s32);
 extern void func_021167f0(void *, void *);
 void *func_020de33c(void *arg0, u16 arg1, u8 arg2);
 extern s32 func_02002404(s32, s32);
-extern void func_021168f8(void *, void *);
+extern void linked_list_remove(void *, void *);
 extern void func_020ec548(void *);
 extern void func_0210c5dc(void *);
 
@@ -56,13 +56,13 @@ void func_020dd770(UnkStruct_020dd770 *arg0) {
     if (arg0->unk20 != 0 && arg0->unk24 != NULL) {
         while (arg0->unk24 != NULL) {
             void *node = arg0->unk24;
-            func_021168f8(&arg0->unk24, node);
+            linked_list_remove(&arg0->unk24, node);
             if (node != NULL) {
                 func_0210c5dc(node);
             }
         }
     }
-    func_021168f8(data_02160a68.unk04 + 0xf4, arg0);
+    linked_list_remove(data_02160a68.unk04 + 0xf4, arg0);
     if (arg0 != NULL) {
         func_0210c5dc(arg0);
     }
@@ -498,7 +498,7 @@ void *func_020de33c(void *arg0, u16 arg1, u8 arg2) {
 }
 
 void func_020de374(void *arg0, void *arg1) {
-    func_021168f8(arg0, arg1);
+    linked_list_remove(arg0, arg1);
     if (arg1 != NULL) {
         func_0210c5dc(arg1);
     }
@@ -538,7 +538,7 @@ void **arg0;
         return;
     }
     while ((ptr = *arg0) != NULL) {
-        func_021168f8(arg0, ptr);
+        linked_list_remove(arg0, ptr);
         if (ptr != NULL) {
             func_0210c5dc(ptr);
         }
@@ -571,7 +571,7 @@ void func_020de4b4(void *arg0) {
 void func_020de4ec(void) {
     void *node;
     while ((node = *(void **)data_02160a70) != NULL) {
-        func_021168f8(data_02160a70, node);
+        linked_list_remove(data_02160a70, node);
         if (node != NULL) {
             func_0210c5dc(node);
         }

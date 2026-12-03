@@ -31,7 +31,7 @@ void *func_0210c594(u32, void *);
 void func_0210c5dc(void *);
 void func_021167ac(void *, u32);
 void func_021167f0(void *, void *);
-void func_021168f8(void *, void *);
+void linked_list_remove(void *, void *);
 void func_0202f4d8(void *);
 
 #pragma optimization_level 0
@@ -53,7 +53,7 @@ void func_0202fad8(u8 *arg0) {
     *(u32 *)(arg0 + 0xa0) = 0;
     node = *(void **)(arg0 + 0xc0);
     while (node != NULL) {
-        func_021168f8(arg0 + 0xc0, node);
+        linked_list_remove(arg0 + 0xc0, node);
         if (node != NULL) {
             func_0210c5dc(node);
         }

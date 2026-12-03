@@ -15,7 +15,7 @@ extern u32 data_02155c3c;
 extern u8 *data_021600b8;
 extern void *func_0210c594(s32, u32);
 extern void func_021167ac(void *, s32);
-extern void func_021168f8(void *, void *);
+extern void linked_list_remove(void *, void *);
 extern void func_020a994c(void *);
 extern void func_020a98a0(void *);
 extern void func_02046760(u8 *);
@@ -181,7 +181,7 @@ void func_02046600(void) {
             func_020a994c(node + 0x144);
             func_020a98a0(node + 0x144);
         }
-        func_021168f8(data_021600b8, node);
+        linked_list_remove(data_021600b8, node);
         func_020f58c0(node);
     }
     while ((node = *(u8 **)(data_021600b8 + 0xc)) != NULL) {
@@ -190,7 +190,7 @@ void func_02046600(void) {
             func_020a994c(node + 0x144);
             func_020a98a0(node + 0x144);
         }
-        func_021168f8(data_021600b8 + 0xc, node);
+        linked_list_remove(data_021600b8 + 0xc, node);
         func_020f58c0(node);
     }
     func_020466f4();
@@ -218,7 +218,7 @@ void func_020466f4(void) {
 
 void func_02046760(u8 *arg0) {
     if (data_021600b8 != NULL) {
-        func_021168f8(data_021600b8 + 0x20, arg0);
+        linked_list_remove(data_021600b8 + 0x20, arg0);
         *(u8 *)(arg0 + 0x1f4) = 0;
     }
 }
@@ -231,7 +231,7 @@ void func_02046794(void) {
             func_020a994c(node + 0x144);
             func_020a98a0(node + 0x144);
         }
-        func_021168f8(data_021600b8 + 0xc, node);
+        linked_list_remove(data_021600b8 + 0xc, node);
         func_020f58c0(node);
     }
 }
@@ -354,23 +354,23 @@ while(*(u32 *)(data_02160204+0xe8)) func_02047490();
 if(!data_02160204[0x7a]) {
 func_0210da14(gFieldMgr);func_0210db10(gFieldMgr+0x14);
 }
-while((node=*(u8 **)(gFieldMgr+136))!=0) { func_021168f8(gFieldMgr+136,node); if(node) func_0210c5dc(node); }
-while((node=*(u8 **)(gFieldMgr+148))!=0) { func_021168f8(gFieldMgr+148,node); if(node) func_0210c5dc(node); }
+while((node=*(u8 **)(gFieldMgr+136))!=0) { linked_list_remove(gFieldMgr+136,node); if(node) func_0210c5dc(node); }
+while((node=*(u8 **)(gFieldMgr+148))!=0) { linked_list_remove(gFieldMgr+148,node); if(node) func_0210c5dc(node); }
 while((outer=*(u8 **)(gFieldMgr+0xa0))!=0) {
-func_021168f8(gFieldMgr+0xa0,outer);
+linked_list_remove(gFieldMgr+0xa0,outer);
 list=*(u8 **)outer;
 if(list) {
 while((inner=*(u8 **)list)!=0) {
-func_021168f8(list,inner); if(inner) func_0210c5dc(inner);
+linked_list_remove(list,inner); if(inner) func_0210c5dc(inner);
 }
 }
 if(*(u8 **)outer) {func_0210c5dc(*(u8 **)outer); *(u8 **)outer=0;}
 if(outer) func_0210c5dc(outer);
 }
-while((node=*(u8 **)(gFieldMgr+172))!=0) { func_021168f8(gFieldMgr+172,node); if(node) func_0210c5dc(node); }
-while((node=*(u8 **)(gFieldMgr+184))!=0) { func_021168f8(gFieldMgr+184,node); if(node) func_0210c5dc(node); }
-while((node=*(u8 **)(gFieldMgr+196))!=0) { func_021168f8(gFieldMgr+196,node); if(node) func_0210c5dc(node); }
-while((node=*(u8 **)(gFieldMgr+220))!=0) { func_021168f8(gFieldMgr+220,node); if(node) func_0210c5dc(node); }
+while((node=*(u8 **)(gFieldMgr+172))!=0) { linked_list_remove(gFieldMgr+172,node); if(node) func_0210c5dc(node); }
+while((node=*(u8 **)(gFieldMgr+184))!=0) { linked_list_remove(gFieldMgr+184,node); if(node) func_0210c5dc(node); }
+while((node=*(u8 **)(gFieldMgr+196))!=0) { linked_list_remove(gFieldMgr+196,node); if(node) func_0210c5dc(node); }
+while((node=*(u8 **)(gFieldMgr+220))!=0) { linked_list_remove(gFieldMgr+220,node); if(node) func_0210c5dc(node); }
 func_020789ec();
 if(gFieldMgr) {func_0210c5dc(gFieldMgr);gFieldMgr=0;}
 }

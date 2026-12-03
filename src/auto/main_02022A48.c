@@ -5,7 +5,7 @@ extern void *data_02155c3c;
 extern void *func_0210c594(s32, void *);
 extern void func_021167ac(void *, s32);
 extern void func_021167f0(void *, void *);
-extern void func_021168f8(void *, void *);
+extern void linked_list_remove(void *, void *);
 extern void func_0210c5dc(void *);
 
 int func_02030630(void *,int);
@@ -66,7 +66,7 @@ void func_02022f0c(void *arg0, u16 arg1, u16 arg2, u8 arg3) {
 void func_02022f60(void **arg0) {
     void *ptr;
     while ((ptr = *arg0) != NULL) {
-        func_021168f8(arg0, ptr);
+        linked_list_remove(arg0, ptr);
         if (ptr != NULL) {
             func_0210c5dc(ptr);
         }

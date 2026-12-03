@@ -62,7 +62,7 @@ extern void func_0210c3f8(u8 *);
 extern void func_021167f0(u8 *, u8 *);
 
 extern char data_0215571c[], data_02155720[], data_02155724[], data_02155728[], data_0215572c[], data_02155730[], data_02155734[];
-extern void func_021168f8(void *, void *), func_0210c5dc(void *);
+extern void linked_list_remove(void *, void *), func_0210c5dc(void *);
 extern s32 func_020f5e70(s32);
 extern u8 *func_020efbe4(s32, s32);
 extern void func_020efc58(void *, s32, s32);
@@ -232,7 +232,7 @@ s32 func_02103dc8(void) {
     if (func_0210cc54(data_02155718) != 0) {
         u8 *node; s32 key0 = func_0210ce5c(); s32 key1 = func_0210ce5c(); u8 *list = gFieldMgr + 0xac;
         node = *(u8 **)list; if (node == NULL) return zero;
-        for (;;) { if (*(u8 *)(node + 0x10) == key0 && *(u16 *)(node + 0x12) == key1) { func_021168f8(list, node); if (node != NULL) func_0210c5dc(node); return one; } node = *(u8 **)(node + 0x18); if (node == NULL) return zero; }
+        for (;;) { if (*(u8 *)(node + 0x10) == key0 && *(u16 *)(node + 0x12) == key1) { linked_list_remove(list, node); if (node != NULL) func_0210c5dc(node); return one; } node = *(u8 **)(node + 0x18); if (node == NULL) return zero; }
     }
     if (func_0210cc54(data_0215571c) != 0) {
         u8 *p = func_0210c594(0x34, data_02155c3c);

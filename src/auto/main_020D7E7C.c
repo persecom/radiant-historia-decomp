@@ -242,7 +242,7 @@ void func_020d7e7c(s32 arg0, s32 arg1) {
     while (node != NULL) {
         u8 *next = *(u8 **)(node + 0xc);
         if (node[0] == 0x63) {
-            func_021168f8(list_head, node);
+            linked_list_remove(list_head, node);
             if (node != NULL) {
                 func_0210c5dc(node);
             }
@@ -264,14 +264,14 @@ void func_020d850c(void) {
 void func_020d8558(void) {
     while (data_02160248.unk08->unk00 != NULL) {
         void *node = data_02160248.unk08->unk00;
-        func_021168f8(&data_02160248.unk08->unk00, node);
+        linked_list_remove(&data_02160248.unk08->unk00, node);
         if (node != NULL) {
             func_0210c5dc(node);
         }
     }
     while (data_02160248.unk08->unk0c != NULL) {
         void *node = data_02160248.unk08->unk0c;
-        func_021168f8(&data_02160248.unk08->unk0c, node);
+        linked_list_remove(&data_02160248.unk08->unk0c, node);
         if (node != NULL) {
             func_0210c5dc(node);
         }
@@ -425,7 +425,7 @@ void func_020d86d0(void) {
     node = *(u8 **)(data_02160090 + 0x14);
     while (node != 0) {
         u8 *next = *(u8 **)(node + 0x24);
-        func_021168f8(data_02160090 + 0x14, node);
+        linked_list_remove(data_02160090 + 0x14, node);
         node = next;
     }
 

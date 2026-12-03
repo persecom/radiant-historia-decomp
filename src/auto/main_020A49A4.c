@@ -65,7 +65,7 @@ extern void func_02109884(s32,s32),func_02108cc8(s32);
 extern const Unk18 data_02143374;
 extern const UnkStruct_020a48d0 data_02143350;
 extern void func_021098ac(void *);
-extern void func_021168f8(void *, void *);
+extern void linked_list_remove(void *, void *);
 
 extern u32 (*data_02156150)(u32, s32, s32);
 extern u32 (*data_02156158)(u32, s32, s32);

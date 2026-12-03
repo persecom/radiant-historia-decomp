@@ -106,7 +106,7 @@ extern void func_0211424c();
 extern void *func_02114284(s32);
 extern void func_021141a8(void *, u8 *);
 extern void func_021143c0(u8 *, s32);
-extern void func_021168f8(void *, void *);
+extern void linked_list_remove(void *, void *);
 extern void func_02115380(u32);
 extern void func_02116894(void *, void *, void *);
 
@@ -178,7 +178,7 @@ void *func_02114108(u32 arg0, u8 *arg1) {
     if (obj == NULL) {
         return NULL;
     }
-    func_021168f8(base + 0xc, obj);
+    linked_list_remove(base + 0xc, obj);
     *(u32 *)((u8 *)obj + 0xc) = (u32)arg1;
     *(u32 *)(arg1 + 8) = (u32)obj;
     func_02115380(*(u32 *)((u8 *)obj + 8));
@@ -242,7 +242,7 @@ void *func_02114284(s32 arg0) {
         }
         func_0211424c(obj);
     }
-    func_021168f8(data_0216bfcc, obj);
+    linked_list_remove(data_0216bfcc, obj);
     *(u8 *)((u8 *)obj + 0x3d) = (u8)arg0;
     func_021141f8(obj);
     return obj;
@@ -255,14 +255,14 @@ void func_021142f0(u8 *arg0) {
         *(u32 *)arg0 = 0;
     }
     base = *(u8 **)(arg0 + 4);
-    func_021168f8(base, arg0);
+    linked_list_remove(base, arg0);
     *(u32 *)(arg0 + 4) = 0;
     if (*(void **)(arg0 + 8) != NULL) {
         func_021167f0(base + 0xc, *(void **)(arg0 + 8));
         *(u32 *)((u8 *)*(void **)(arg0 + 8) + 0xc) = 0;
         *(u32 *)(arg0 + 8) = 0;
     }
-    func_021168f8(data_0216bfd8, arg0);
+    linked_list_remove(data_0216bfd8, arg0);
     func_021167f0(data_0216bfcc, arg0);
     arg0[0x2c] = 0;
 }
@@ -280,6 +280,6 @@ void func_02114370(u8 *arg0) {
             return;
         }
     }
-    func_021168f8(data_0216c424 + *(u32 *)(arg0 + 0x10) * 0x24 + 0xc, arg0);
+    linked_list_remove(data_0216c424 + *(u32 *)(arg0 + 0x10) * 0x24 + 0xc, arg0);
 }
 

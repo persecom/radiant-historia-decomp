@@ -43,12 +43,12 @@ if(data_02160120) {
 func_0209c0fc(*(void **)(data_02160120+0x704)); *(s32 *)(data_02160120+0x704)=zero;
 while((node=*(u8 **)(data_02160120+0x6d4))!=0) {
 u8 *p;
-func_0209c920(node);func_021168f8(data_02160120+0x6d4,node);
+func_0209c920(node);linked_list_remove(data_02160120+0x6d4,node);
 p=*(u8 **)(node+0x30); (*(void (**)(void *))(p+12))(p);
 if(node) func_0210c5dc(node);
 }
 while((node=*(u8 **)(data_02160120+0x708))!=0) {
-func_021168f8(data_02160120+0x708,node); if(node) func_0210c5dc(node);
+linked_list_remove(data_02160120+0x708,node); if(node) func_0210c5dc(node);
 }
 for(i=0;i<7;i++) {
 u8 *p=*(u8 **)(data_02160120+0x718+4*i);
@@ -60,7 +60,7 @@ func_020a9544(*(void **)(data_02160120+0x6bc+4*i));
 }
 func_020a9544(*(void **)(data_02160120+0x6a0));
 while((node=*(u8 **)(data_02160120+0x6ec))!=0) {
-func_021168f8(data_02160120+0x6ec,node); if(node) func_0210c5dc(node);
+linked_list_remove(data_02160120+0x6ec,node); if(node) func_0210c5dc(node);
 }
 func_020a9544(*(void **)(data_02160120+0x794));
 func_020a9544(*(void **)(data_02160120+0x798));

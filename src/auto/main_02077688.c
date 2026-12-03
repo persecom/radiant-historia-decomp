@@ -53,7 +53,7 @@ else {id=*(u16*)(scan+2);nearest=*(s32*)(scan+12);}
 }
 for(node=a.head;node;node=next){
 next=*(u8**)(node+24);
-if(*(u16*)(node+2)==id){node[16]=order;func_021168f8(&a,node);func_021167f0(&b,node);break;}
+if(*(u16*)(node+2)==id){node[16]=order;linked_list_remove(&a,node);func_021167f0(&b,node);break;}
 }
 order++;count--;
 }
@@ -81,9 +81,9 @@ if(groups>=3)break;
 }
 for(node=b.head;node;node=next){next=*(u8**)(node+24);
 if(ids[0]!=*(u16*)node && ids[1]!=*(u16*)node && ids[2]!=*(u16*)node){
-func_021168f8(&b,node);if(node)func_0210c5dc(node);
+linked_list_remove(&b,node);if(node)func_0210c5dc(node);
 }}
-for(node=b.head;node;node=next){next=*(u8**)(node+24);func_021168f8(&b,node);func_021167f0(&c,node);}
+for(node=b.head;node;node=next){next=*(u8**)(node+24);linked_list_remove(&b,node);func_021167f0(&c,node);}
 {
 u32 choice;u16 total=0,entry;u8 i;
 u8 occupied[9]={0,0,0,0,0,0,0,0,0};
@@ -115,7 +115,7 @@ if(placed){scan=func_0210c594(20,data_02155c3c);scan[0]=cell;*(u16*)(scan+2)=val
 }else if(shape==99){scan=func_0210c594(20,data_02155c3c);scan[0]=99;*(u16*)(scan+2)=value-1;scan[16]=1;*(u16*)(scan+4)=99;func_021167f0(result,scan);}
 }
 }
-func_021168f8(&c,node);if(node)func_0210c5dc(node);
+linked_list_remove(&c,node);if(node)func_0210c5dc(node);
 }else{
 if(total<9){scan=func_0210c594(20,data_02155c3c);scan[0]=0;*(u16*)(scan+2)=0;scan[16]=0;*(u16*)(scan+4)=*(u16*)(node+2);func_021167f0(result,scan);}
 total++;

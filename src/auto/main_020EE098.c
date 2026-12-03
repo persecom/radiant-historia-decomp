@@ -24,7 +24,7 @@ extern void func_020eedcc(void);
 extern void func_02009150(void *, void *);
 extern u8 data_02151c8c[20];
 extern void func_0210eb80(u8 *);
-extern void func_021168f8(u8 *, u8 *);
+extern void linked_list_remove(u8 *, u8 *);
 extern void func_0210c5dc(u8 *);
 extern void func_020e9620(u8 *);
 extern void func_020eed30(s32);
@@ -46,9 +46,7 @@ extern s32 func_0210e848(char *, void *);
 extern void func_021167f0(void *, void *);
 
 u8 *func_020ee52c(s32 arg0);
-#pragma push
-#pragma optimization_level 3
-#pragma opt_loop_invariants off
+#pragma opt_peephole off
 s32 func_020ee098(void)
 {
   struct S24
@@ -243,10 +241,12 @@ s32 func_020ee098(void)
           u8 *p = new_var[0] + off;
           s32 v1;
           s32 v2;
+          s16 x;
           *((u32 *) (p + 0x0)) = ((((((*((u32 *) (new_var[1] + 0xc))) >> 3) | ((*((u32 *) (new_var[1] + 0x20))) << 26)) | 0x40000000) | ((*((u32 *) (new_var[1] + 0x18))) << 20)) | ((*((u32 *) (new_var[1] + 0x1c))) << 23)) | 0xf0000;
           v1 = (one << ((*((u32 *) (new_var[1] + 0x18))) + 3)) << 12;
           v2 = (one << ((*((u32 *) (new_var[1] + 0x1c))) + 3)) << 12;
           *((u32 *) (p + 0x4)) = (*((u32 *) (new_var[1] + 0x14))) >> (4 - (((*((u32 *) (new_var[1] + 0x20))) == 2) ? (one) : (zero)));
+          ;
           if (i != 4)
           {
             *((u32 *) (p + 0x8)) = zero;
@@ -269,7 +269,6 @@ s32 func_020ee098(void)
   }
   return zero;
 }
-#pragma pop
 u8 *func_020ee52c(s32 arg0) {
     u8 *node = NULL;
     for (; (node = (node != NULL) ? *(u8 **)(node + *(u16 *)(data_02160aec + 0xa) + 4) : *(u8 **)data_02160aec) != NULL;) {

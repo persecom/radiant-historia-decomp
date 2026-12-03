@@ -63,7 +63,7 @@ s32 func_021011a8(void)
     extern void *func_02117630(u8 *, u32);
     extern s32 func_020f5704(s32);
     extern void func_02052844(u8 *, s32, s32);
-    extern void func_021168f8(void *, void *);
+    extern void linked_list_remove(void *, void *);
     extern void func_02047490(void *);
     extern s32 func_0210c2f4(void *, void *);
     extern void func_0206e8f0(u32, void *, u8);
@@ -326,7 +326,7 @@ s32 func_021011a8(void)
                 node = (*(u8 **)(manager + 0x40));
                 while (node != NULL) {
                     if (node == obj) {
-                        func_021168f8(manager + 0x40, obj);
+                        linked_list_remove(manager + 0x40, obj);
                         break;
                     }
                     node = (*(u8 **)(node + 0x13c));

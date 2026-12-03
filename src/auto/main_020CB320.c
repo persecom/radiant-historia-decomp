@@ -77,8 +77,8 @@ extern void func_020bebc8(u16);
 #pragma opt_loop_invariants off
 #pragma scheduling off
 void func_020cb320(void) {
+    s32 stride = 0x50;
     s32 two = 2;
-    s32 stride = two * 0x28;
     u8 i = 0;
     u8 j;
     u8 k;
@@ -270,7 +270,7 @@ common16:
 }
 #pragma pop
 extern u8 *data_02160200;
-extern void func_021168f8(void *, void *);
+extern void linked_list_remove(void *, void *);
 extern void func_0210c5dc(void *);
 extern void func_020c6d4c(void *);
 extern void func_020a994c(void *);

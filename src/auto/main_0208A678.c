@@ -32,7 +32,7 @@ extern u8 *data_0216010c;
 extern u16 data_02162908[4];
 extern u16 data_021626a8;
 extern u8 data_021626b0[6];
-extern void func_021168f8(void *, void *);
+extern void linked_list_remove(void *, void *);
 extern void func_0210c5dc(void *);
 extern void func_020a3b84(void);
 extern void func_02108ffc(void);
@@ -59,14 +59,14 @@ void func_0208a678(void) {
         u8 *node = *(u8 **)(data_0216010c + 0x5f0);
         while (node != NULL) {
             u8 *next = *(u8 **)(node + 0x30);
-            func_021168f8(data_0216010c + 0x5f0, node);
+            linked_list_remove(data_0216010c + 0x5f0, node);
             if (node != NULL) { func_0210c5dc(node); }
             node = next;
         }
         node = *(u8 **)(data_0216010c + 0x5fc);
         while (node != NULL) {
             u8 *next = *(u8 **)(node + 0x30);
-            func_021168f8(data_0216010c + 0x5fc, node);
+            linked_list_remove(data_0216010c + 0x5fc, node);
             if (node != NULL) { func_0210c5dc(node); }
             node = next;
         }
@@ -107,7 +107,12 @@ void func_0208a678(void) {
         break;
     case 5: {
         u16 *tp = data_02162908;
-        x6 = 0; flag = 1; x7 = 0; moved = 0; ix = 0; iy = 0;
+        x6 = 0;
+        flag = 1;
+        x7 = 0;
+        moved = 0;
+        ix = 0;
+        iy = 0;
         if (tp[2] != 0) {
             p[0x212] = (s8)p[0x212] & ~2;
             if (((s8)p[0x212] & 1) != 0) {
@@ -143,9 +148,15 @@ void func_0208a678(void) {
         }
         if (flag == 1 && ((s8)p[0x212] & 1) != 0 && (data_021626a8 & 0x800)) { p[0x212] = (s8)p[0x212] | 4; flag = 0; x7 = 1; }
         if (flag == 1) {
-            u16 tx = data_02162908[0]; u16 ty = data_02162908[1];
+            u16 tx = data_02162908[0];
+            u16 ty = data_02162908[1];
             struct TPPos { u16 x, y, touch, validity; } pos = *(struct TPPos *)data_02162908;
-            if (pos.touch == 1) { p[0x1f3] |= 2; ix = (s16)tx; iy = (s16)ty; x6 = 1; }
+            if (pos.touch == 1) {
+                p[0x1f3] |= 2;
+                ix = (s16)tx;
+                iy = (s16)ty;
+                x6 = 1;
+            }
             else if ((data_021626a8 & 0x100) && *(s32 *)(p + 0x230) == 1) {
                 *(s16 *)(p + 0x1e0) -= 0xc8;
                 if ((s16)(-*(s16 *)(p + 0x1e0) / 40) + 6 >= *(s16 *)(p + 0x1f8))
@@ -163,8 +174,10 @@ void func_0208a678(void) {
                 if (hold & 0x40) { x6 = 1; moved = 1; iy = *(s16 *)(p + 0x1ce) - p[0x238]; }
                 if (hold & 0x80) { x6 = 1; moved = 1; iy = *(s16 *)(p + 0x1ce) + p[0x238]; }
             }
-            if (moved == 1) { p[0x239]++; if (p[0x239] >= 0x1e) { p[0x238]++; p[0x239] = 0; if (p[0x238] >= 0xf) p[0x238] = 0xf; } }
-            else { p[0x239] = 0; p[0x238] = 8; }
+            if (moved == 1) {
+                p[0x239]++;
+                if (p[0x239] >= 0x1e) { p[0x238]++; p[0x239] = 0; if (p[0x238] >= 0xf) p[0x238] = 0xf; }
+            } else { p[0x239] = 0; p[0x238] = 8; }
             if (func_020a2664(ix, iy, x6) == 0) {
                 s32 a[2]; s32 b[2];
                 a[0] = *(s16 *)(p + 0x1cc); a[1] = *(s16 *)(p + 0x1ce); b[0] = ix; b[1] = iy;

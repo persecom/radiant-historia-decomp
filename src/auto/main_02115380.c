@@ -33,7 +33,7 @@ extern void *func_02114f58(void *);
 
 extern void func_021167ac(void *, void *);
 extern void *func_02116970(void *, void *);
-extern void func_021168f8(void *, void *);
+extern void linked_list_remove(void *, void *);
 extern void func_02117250(void *, s32);
 extern void func_0211566c(void);
 extern void func_02115d10(void *, s32, s32);
@@ -90,7 +90,7 @@ void func_02115380(void *arg0) {
             }
             sub = func_02116970(node, sub);
         }
-        func_021168f8((u8 *)arg0 + 4, node);
+        linked_list_remove((u8 *)arg0 + 4, node);
         node = func_02116970((u8 *)arg0 + 4, NULL);
     }
     func_02117250(*(void **)arg0, 3);
@@ -141,7 +141,7 @@ flag=TRUE;
 }
 sub=func_02116970(node,sub);
 }
-func_021168f8((u8 *)arg0+4,node);
+linked_list_remove((u8 *)arg0+4,node);
 }
 func_02117304(*(void **)arg0,arg1);
 if (flag) func_0211566c();

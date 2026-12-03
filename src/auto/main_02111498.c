@@ -365,7 +365,7 @@ void func_02111ccc(u8 *arg0) {
     u8 *node = *(u8 **)(arg0 + 0x38);
     while (node != NULL) {
         u8 *next = *(u8 **)(node + 0x10);
-        func_021168f8(arg0 + 0x38, node);
+        linked_list_remove(arg0 + 0x38, node);
         if (node != NULL) {
             func_0210c5dc(node);
         }

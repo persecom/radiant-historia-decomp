@@ -26,7 +26,7 @@ extern void *func_02114f58(void *);
 
 extern void func_021167ac(void *, void *);
 extern void *func_02116970(void *, void *);
-extern void func_021168f8(void *, void *);
+extern void linked_list_remove(void *, void *);
 extern void func_02117250(void *, s32);
 extern void func_0211566c(void);
 extern void func_02115d10(void *, s32, s32);

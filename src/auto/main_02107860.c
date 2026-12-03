@@ -53,7 +53,7 @@ extern void func_02118234(void *);
 extern void func_02118570(void *);
 extern void *func_0203be60(void *, void *, void *);
 extern void func_0210c5dc(void *);
-extern void func_021168f8(void *, void *);
+extern void linked_list_remove(void *, void *);
 extern void func_0200f858(void);
 extern u32 func_02005df8(void);
 extern void func_021071fc(void);
@@ -102,7 +102,8 @@ extern u32 *data_02161070[];
 #pragma push
 #pragma opt_lifetimes on
 
-#pragma opt_strength_reduction off
+#pragma push
+#pragma optimization_level 3
 s32 func_02107860(u8 *arg0, u8 *arg1, u8 *arg2) {
     u8 r4 = *(u16 *)(arg0 + 2) & 0x3f;
     s32 dy, dx;
@@ -119,4 +120,4 @@ s32 func_02107860(u8 *arg0, u8 *arg1, u8 *arg2) {
     }
     return 0;
 }
-
+#pragma pop

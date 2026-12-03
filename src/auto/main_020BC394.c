@@ -103,7 +103,7 @@ void func_020bc794(void) {
     func_021091b4();
 }
 
-extern void func_021168f8(void *, void *);
+extern void linked_list_remove(void *, void *);
 void func_020bc844(void) {
     u8 *node;
     u8 *next;
@@ -116,28 +116,28 @@ void func_020bc844(void) {
         next = *(u8 **)(node + 0x10);
         switch (node[6]) {
         case 0:
-            func_021168f8((u8 *)data_021601f8.unk00 + 0x10, node);
+            linked_list_remove((u8 *)data_021601f8.unk00 + 0x10, node);
             break;
         case 1:
-            func_021168f8((u8 *)data_021601f8.unk00 + 0x1c, node);
+            linked_list_remove((u8 *)data_021601f8.unk00 + 0x1c, node);
             break;
         case 2:
-            func_021168f8((u8 *)data_021601f8.unk00 + 0x28, node);
+            linked_list_remove((u8 *)data_021601f8.unk00 + 0x28, node);
             break;
         case 3:
-            func_021168f8((u8 *)data_021601f8.unk00 + 0x34, node);
+            linked_list_remove((u8 *)data_021601f8.unk00 + 0x34, node);
             break;
         case 4:
-            func_021168f8((u8 *)data_021601f8.unk00 + 0x40, node);
+            linked_list_remove((u8 *)data_021601f8.unk00 + 0x40, node);
             break;
         case 5:
-            func_021168f8((u8 *)data_021601f8.unk00 + 0x4c, node);
+            linked_list_remove((u8 *)data_021601f8.unk00 + 0x4c, node);
             break;
         case 6:
-            func_021168f8((u8 *)data_021601f8.unk00 + 0x58, node);
+            linked_list_remove((u8 *)data_021601f8.unk00 + 0x58, node);
             break;
         }
-        func_021168f8((u8 *)data_021601f8.unk00 + 4, node);
+        linked_list_remove((u8 *)data_021601f8.unk00 + 4, node);
         if (node != NULL) {
             func_0210c5dc(node);
         }

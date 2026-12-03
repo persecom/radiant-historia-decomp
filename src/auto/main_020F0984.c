@@ -3,7 +3,7 @@
 
 extern u8 *data_02160af0;
 extern u8 data_02162618[];
-extern void func_021168f8(void *, void *);
+extern void linked_list_remove(void *, void *);
 extern void func_0210b4cc(void *);
 extern void func_0210c5dc(void *);
 extern void func_0210b860(void **);
@@ -15,7 +15,7 @@ extern void func_0210db10(void *);
 extern void func_0210db58(void *);
 
 void func_020f0984(u32 *arg0) {
-    func_021168f8(data_02160af0 + 0x64, arg0);
+    linked_list_remove(data_02160af0 + 0x64, arg0);
     if (*(u32 *)((u8 *)arg0 + 0x10) < 0x2710) {
         func_0210b4cc(*(void **)arg0);
     }
@@ -29,7 +29,7 @@ void func_020f09d4(void *arg0)
   void *head;
   void *p;
   register void *q;
-  func_021168f8(data_02160af0 + 0x70, arg0);
+  linked_list_remove(data_02160af0 + 0x70, arg0);
   head = *((void **) data_02162618);
   p = head;
   if (head != NULL)

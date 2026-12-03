@@ -9,13 +9,13 @@ typedef struct List_02092cec {
 
 extern u8 *data_02160110;
 extern s32 data_02155c3c;
-void func_021168f8(void *, void *);
+void linked_list_remove(void *, void *);
 void func_0210c5dc(void *);
 
 static inline void ClearList_02092cec(List_02092cec *list) {
     void *node;
     while ((node = list->head) != NULL) {
-        func_021168f8(list, node);
+        linked_list_remove(list, node);
         if (node != NULL) {
             func_0210c5dc(node);
         }
@@ -121,6 +121,7 @@ s32 func_02092cec(void)
         func_021167f0(&new_var[0], c);
       }
     }
+
   }
   count = 0;
   node = *((u8 **) (data_02160a6c + 0xb8));
@@ -136,6 +137,7 @@ s32 func_02092cec(void)
         isNew = 0;
       }
     }
+
     if (isNew != 0)
     {
       u8 *a = (u8 *) func_0210c594(0x11c, data_02155c3c);
@@ -192,9 +194,11 @@ s32 func_02092cec(void)
           break;
         }
       }
+
     }
     node = *((u8 **) (node + 0x174));
   }
+
   res = (void **) func_0210c594(8, data_02155c3c);
   func_0210a4a0();
   func_020f4870();
@@ -213,23 +217,25 @@ s32 func_02092cec(void)
     List_02092cec *pList = &new_var[0];
     while ((node = (u8 *) pList->head) != NULL)
     {
-      func_021168f8(pList, node);
+      linked_list_remove(pList, node);
       if (node != NULL)
       {
         func_0210c5dc(node);
       }
     }
+
   }
   {
     List_02092cec *pList = &new_var[1];
     while ((node = (u8 *) pList->head) != NULL)
     {
-      func_021168f8(pList, node);
+      linked_list_remove(pList, node);
       if (node != NULL)
       {
         func_0210c5dc(node);
       }
     }
+
   }
   return 1;
 }

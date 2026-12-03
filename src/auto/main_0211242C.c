@@ -45,7 +45,7 @@ extern u32 data_02155c3c;
 extern u32 data_0216bf88;
 extern u32 func_0210c594(s32, u32);
 extern void func_021167ac(void *, s32);
-extern void func_021168f8(void *, void *);
+extern void linked_list_remove(void *, void *);
 extern void func_02112ed8(void);
 extern void func_02112f14(void);
 extern void func_0210c5dc(void *);
@@ -412,7 +412,7 @@ void func_02112f14(void) {
         node = *(u8 **)((u8 *)data_0216bf88 + i * 0xc);
         while (node != NULL) {
             u8 *next = *(u8 **)(node + 0x28);
-            func_021168f8((u8 *)data_0216bf88 + i * 0xc, node);
+            linked_list_remove((u8 *)data_0216bf88 + i * 0xc, node);
             if (node != NULL) {
                 func_0210c5dc(node);
             }

@@ -13,7 +13,7 @@ extern void func_020045bc(u32, u32, u32);
 extern void func_0200462c(void);
 extern void func_0203be4c(void *);
 
-extern void func_021168f8(void);
+extern void linked_list_remove(void);
 
 extern void func_0207630c(void);
 

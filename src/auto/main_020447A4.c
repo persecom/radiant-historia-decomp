@@ -45,7 +45,7 @@ typedef struct {
 
 extern S_02044a98 data_0213f2d0;
 extern void func_0210c5dc(void *);
-extern void func_021168f8(void *, void *);
+extern void linked_list_remove(void *, void *);
 extern void func_020a994c(void *);
 extern void func_020a98a0(void *);
 extern void func_020a9544(void *);
@@ -77,7 +77,7 @@ void func_020447a4(u8 *arg0) {
     node = *(u8 **)data_021600b8;
     while (node != NULL) {
         if (node == arg0) {
-            func_021168f8(data_021600b8, node);
+            linked_list_remove(data_021600b8, node);
             break;
         }
         node = *(u8 **)(node + 0x1dc);

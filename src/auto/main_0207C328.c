@@ -23,8 +23,8 @@ extern void *func_02021f10(u32);
 extern void func_0206e8f0(u32, void *, u32);
 extern void func_02057f5c(void);
 extern void func_0210d27c(s32);
-extern void func_021168f8(void *, void *);
-extern void func_021168f8(void *, void *);
+extern void linked_list_remove(void *, void *);
+extern void linked_list_remove(void *, void *);
 extern void *func_02047820(u16);
 extern u8 *data_02155984;
 extern void func_0210d46c(void);
@@ -239,7 +239,7 @@ void func_0207c70c(void) {
                 }
             }
         remove_cur:
-            func_021168f8(node + 0x18, cur);
+            linked_list_remove(node + 0x18, cur);
             if (cur != NULL) {
                 func_0210c5dc(cur);
             }
@@ -340,7 +340,7 @@ void func_0207cbac(void) {
     if (child == NULL) return;
     while (child != NULL) {
         u8 *next = *(u8 **)(child + 0x10);
-        func_021168f8(node + 0x18, child);
+        linked_list_remove(node + 0x18, child);
         if (child != NULL) {
             func_0210c5dc(child);
         }
@@ -366,7 +366,7 @@ void func_0207cc6c(u32 arg0) {
 u8 *p=*(u8 **)((u8 *)data_021600f0+4);
 u8 *node=*(u8 **)(p+4);
 while(node!=NULL) {
-if((u8 *)arg0==node) {func_021168f8(p+4,(void *)arg0);return;}
+if((u8 *)arg0==node) {linked_list_remove(p+4,(void *)arg0);return;}
 node=*(u8 **)(node+0x3c);
 }
 }
@@ -381,7 +381,7 @@ check:
     if ((s32)arg0 != (s32)node) {
         goto advance;
     }
-    func_021168f8(p + 4, (void *)arg0);
+    linked_list_remove(p + 4, (void *)arg0);
     return;
 advance:
     node = *(u8 **)(node + 0x44);
@@ -401,7 +401,7 @@ check:
     if ((s32)arg0 != (s32)node) {
         goto advance;
     }
-    func_021168f8(p + 4, (void *)arg0);
+    linked_list_remove(p + 4, (void *)arg0);
     return;
 advance:
     node = *(u8 **)(node + 0x4c);
@@ -421,7 +421,7 @@ check:
     if ((s32)arg0 != (s32)node) {
         goto advance;
     }
-    func_021168f8(p + 4, (void *)arg0);
+    linked_list_remove(p + 4, (void *)arg0);
     return;
 advance:
     node = *(u8 **)(node + 0x54);
@@ -441,7 +441,7 @@ check:
     if ((s32)arg0 != (s32)node) {
         goto advance;
     }
-    func_021168f8(p + 4, (void *)arg0);
+    linked_list_remove(p + 4, (void *)arg0);
     return;
 advance:
     node = *(u8 **)(node + 0x34);

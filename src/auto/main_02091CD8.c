@@ -494,13 +494,13 @@ u32 func_02092c38(void) {
 }
 
 extern u8 *data_02160110;
-extern void func_021168f8(void *, void *);
+extern void linked_list_remove(void *, void *);
 extern void func_0210c5dc(void *);
 void func_02092c54(void) {
     u8 *base = data_02160110;
     void *node = *(void **)(base + 0x84);
     while (node != NULL) {
-        func_021168f8(base + 0x84, node);
+        linked_list_remove(base + 0x84, node);
         if (node != NULL) {
             func_0210c5dc(node);
         }

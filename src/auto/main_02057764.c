@@ -10,7 +10,7 @@ extern void func_020f2524(void *, void *, int, void *, void *);
 
 extern u8 *data_021600ac;
 extern u8 *func_02057764(u16, s32, s16, s16, s16, s8, u16, u8, s32);
-extern void func_021168f8(void **, void *);
+extern void linked_list_remove(void **, void *);
 extern void func_0210c5dc(void *);
 extern void func_020f4f04(void *);
 extern void func_02056fbc(void);
@@ -46,6 +46,7 @@ extern void func_021167f0(void *, void *);
 #pragma push
 #pragma opt_lifetimes off
 #pragma scheduling off
+#pragma opt_common_subs off
 u8 *func_02057764(u16 a0, s32 a1, s16 a2, s16 a3, s16 a4, s8 a5, u16 a6, u8 a7, s32 a8) {
     u32 local[5] = {0, 0, 0, 0, 0};
     u8 *p;
@@ -56,7 +57,9 @@ u8 *func_02057764(u16 a0, s32 a1, s16 a2, s16 a3, s16 a4, s8 a5, u16 a6, u8 a7, 
     u8 *result;
     u8 *node;
     u8 digit;
+    s32 flag;
 
+    flag = a8;
     p = func_0210c594(0x28, data_02155c3c);
     func_021167ac(p + 0x14, 8);
     *(u16 *)(p + 0) = a0;
@@ -75,7 +78,7 @@ u8 *func_02057764(u16 a0, s32 a1, s16 a2, s16 a3, s16 a4, s8 a5, u16 a6, u8 a7, 
     if (count == 0) {
         count = 1;
     }
-    buf = func_020f4d40(0);
+    buf = func_020f4d40(flag - flag);
     if (buf == 0) {
         buf = func_020f4c2c(0);
         *(u32 *)(buf + 0x20) = 0x1000;
@@ -87,10 +90,10 @@ u8 *func_02057764(u16 a0, s32 a1, s16 a2, s16 a3, s16 a4, s8 a5, u16 a6, u8 a7, 
         digit = (u8)(a1 % 10);
         a1 /= 10;
         *(s32 *)(result + 8) = (a7 != 0) ? (a2 - j * a5) : (a5 * (count - 1 - j) + a2);
-        *(s32 *)(result + 0xc) = (a8 == 0) ? (a3 - 1) : a3;
+        *(s32 *)(result + 0xc) = (flag == 0) ? (a3 - 1) : a3;
         *(u16 *)(result + 0x44) = a4;
         *(u32 *)(result + 0x48) = a0;
-        if (a8 == 0) {
+        if (flag == 0) {
             local[1] = 0x8000;
         } else {
             local[1] = 0;

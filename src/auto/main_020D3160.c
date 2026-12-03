@@ -47,7 +47,7 @@ typedef struct Mgr_020d3160 {
 extern Mgr_020d3160 *data_02160244;
 extern u8 *data_02160a74;
 
-void func_021168f8(void *, void *);
+void linked_list_remove(void *, void *);
 void func_0210c5dc(void *);
 
 #pragma push
@@ -119,7 +119,7 @@ s32 func_020d3160(s32 cmd, s32 a1, s32 a2, s32 a3) {
             s16 kind = node->kind;
             next = node->next;
             if (kind == 0 || kind == 3 || kind == 8) {
-                func_021168f8(&(*mgr)->unk_12c, node);
+                linked_list_remove(&(*mgr)->unk_12c, node);
                 if (node != NULL) {
                     func_0210c5dc(node);
                 }
@@ -492,7 +492,7 @@ update_timer:
                 next = node->next;
                 if (node->flags & 1) {
                     func_020bf508(node->effect, three, zero, 0x2a, 0x2d0);
-                    func_021168f8(&(*cleanupMgr)->unk_12c, node);
+                    linked_list_remove(&(*cleanupMgr)->unk_12c, node);
                     if (node != NULL) {
                         func_0210c5dc(node);
                     }
@@ -578,14 +578,14 @@ void func_020d3cec(void) {
 void func_020d3dd8(void) {
     while (data_02160244->unk_120 != NULL) {
         Node120_020d3160 *node = data_02160244->unk_120;
-        func_021168f8(&data_02160244->unk_120, node);
+        linked_list_remove(&data_02160244->unk_120, node);
         if (node != NULL) {
             func_0210c5dc(node);
         }
     }
     while (data_02160244->unk_12c != NULL) {
         Node12c_020d3160 *node = data_02160244->unk_12c;
-        func_021168f8(&data_02160244->unk_12c, node);
+        linked_list_remove(&data_02160244->unk_12c, node);
         if (node != NULL) {
             func_0210c5dc(node);
         }

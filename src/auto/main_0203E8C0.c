@@ -20,7 +20,7 @@ static inline s32 rand_0203e8c0(s32 max) {
     if (!max) return 0;
     return random_0203e8c0((u16)(max*2))-max;
 }
-extern void func_021168f8(void *, void *);
+extern void linked_list_remove(void *, void *);
 extern void func_0210c5dc(void *);
 extern void func_0210da14(u8 *);
 extern void func_0210dba0(u8 *);
@@ -223,7 +223,7 @@ void func_0203e8c0(void)
     {
       *((u16 *) (((u8 **) (&data_021600a0))[1] + 0x38)) = zero;
       func_020ec8cc(obj, zero, one);
-      func_021168f8(((u8 **) (&data_021600a0))[1] + 0x28, node);
+      linked_list_remove(((u8 **) (&data_021600a0))[1] + 0x28, node);
       func_020ec548(obj);
       if (node != NULL)
       {
@@ -237,7 +237,7 @@ void func_0203e8c0(void)
     {
       *((u16 *) (((u8 **) (&data_021600a0))[1] + 0x3e)) = zero;
       func_020ec8cc(obj, zero, one);
-      func_021168f8(((u8 **) (&data_021600a0))[1] + 0x28, node);
+      linked_list_remove(((u8 **) (&data_021600a0))[1] + 0x28, node);
       func_020ec548(obj);
       if (node != NULL)
       {
@@ -301,7 +301,7 @@ void func_0203ef0c(s32 arg0) {
     node = *(u8 **)(data_021600a0 + 0x28);
     while (node != NULL) {
         u8 *next = *(u8 **)(node + 0xc);
-        func_021168f8(data_021600a0 + 0x28, node);
+        linked_list_remove(data_021600a0 + 0x28, node);
         if (*(void **)(node + 0) != NULL) {
             func_0210c5dc(*(void **)(node + 0));
             *(u32 *)(node + 0) = 0;

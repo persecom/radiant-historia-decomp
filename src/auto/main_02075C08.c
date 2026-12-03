@@ -35,7 +35,7 @@ extern void func_020045bc(u32, u32, u32);
 extern void func_0200462c(void);
 extern void func_0203be4c(void *);
 
-extern void func_021168f8(void);
+extern void linked_list_remove(void);
 extern void func_0210c5dc(void *);
 void func_02075c08(volatile u32 *arg0, volatile u32 *arg1) {
     u32 a = arg1[0];
@@ -66,7 +66,7 @@ u16 func_02075c5c(u32 *arg0, u32 arg1) {
 }
 
 void func_02075c84(void) {
-    func_021168f8();
+    linked_list_remove();
 }
 
 s32 func_02075c90(void) {

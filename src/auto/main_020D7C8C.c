@@ -30,7 +30,7 @@ extern void *func_02064be8(void);
 extern void *func_02026e40(u16);
 extern void *func_02026548(void);
 extern void func_021167f0(void*,void*);
-extern void func_021168f8(void*,void*);
+extern void linked_list_remove(void*,void*);
 extern char data_02151454[],data_0215147c[],data_02151484[];
 extern char data_0215142c[];
 extern u32 gLcgState[3];

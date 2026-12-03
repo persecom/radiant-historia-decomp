@@ -26,7 +26,7 @@ typedef struct Mgr_02046e30 {
 extern Mgr_02046e30 *gFieldMgr;
 
 void func_021167f0(void **, void *);
-void func_021168f8(void **, void *);
+void linked_list_remove(void **, void *);
 void func_0210c5dc(void *);
 void *func_020eca60(void);
 void func_020ecd10(void *, u32, void *);
@@ -56,11 +56,11 @@ void func_02046e30(void) {
  }
  while(*(void **)((u8 *)gFieldMgr+0xa0)) {
   outer=*(void **)((u8 *)gFieldMgr+0xa0);
-  func_021168f8((void **)((u8 *)gFieldMgr+0xa0),outer);
+  linked_list_remove((void **)((u8 *)gFieldMgr+0xa0),outer);
   node=*(u8 **)outer;
   if(node) {
    while((prev=*(u8 **)node)!=NULL) {
-    func_021168f8((void **)node,prev);
+    linked_list_remove((void **)node,prev);
     if(prev) func_0210c5dc(prev);
    }
   }
@@ -69,7 +69,7 @@ void func_02046e30(void) {
  }
  while(*(void **)((u8 *)gFieldMgr+0xb8)) {
   void *p=*(void **)((u8 *)gFieldMgr+0xb8);
-  func_021168f8((void **)((u8 *)gFieldMgr+0xb8),p);
+  linked_list_remove((void **)((u8 *)gFieldMgr+0xb8),p);
   if(p) func_0210c5dc(p);
  }
  func_0210da14(gFieldMgr);
@@ -260,39 +260,39 @@ void func_02047490(void *arg0) {
     }
     id = *(u16 *)(p + 0x8e);
     if (id != 0 && id < 700) {
-        func_021168f8((void **)((u8 *)gFieldMgr + 0x40), p);
-        func_021168f8((void **)((u8 *)gFieldMgr + 0x64), p);
+        linked_list_remove((void **)((u8 *)gFieldMgr + 0x40), p);
+        linked_list_remove((void **)((u8 *)gFieldMgr + 0x64), p);
     } else if (id > limit && id < limit + 1000) {
         if (id > limit + 500) {
-            func_021168f8((void **)((u8 *)gFieldMgr + 0x4c), p);
+            linked_list_remove((void **)((u8 *)gFieldMgr + 0x4c), p);
         } else {
-            func_021168f8((void **)((u8 *)gFieldMgr + 0x70), p);
+            linked_list_remove((void **)((u8 *)gFieldMgr + 0x70), p);
         }
-        func_021168f8((void **)((u8 *)gFieldMgr + 0x64), p);
+        linked_list_remove((void **)((u8 *)gFieldMgr + 0x64), p);
         if (*(u16 *)(p + 0x8e) == 5081) {
             node = func_02044180(*(u16 *)(*(u8 **)(p + 0xd0) + 4));
             if (node != NULL) {
-                func_021168f8((void **)((u8 *)gFieldMgr + 0xb8), node);
+                linked_list_remove((void **)((u8 *)gFieldMgr + 0xb8), node);
                 if (node != NULL) func_0210c5dc(node);
             }
         }
     } else if (id > 1000 && id < limit && id != 2000) {
-        func_021168f8((void **)((u8 *)gFieldMgr + 0x40), p);
-        func_021168f8((void **)((u8 *)gFieldMgr + 0x64), p);
+        linked_list_remove((void **)((u8 *)gFieldMgr + 0x40), p);
+        linked_list_remove((void **)((u8 *)gFieldMgr + 0x64), p);
     } else if (id == 2000) {
-        func_021168f8((void **)((u8 *)gFieldMgr + 0x40), p);
+        linked_list_remove((void **)((u8 *)gFieldMgr + 0x40), p);
     } else if (id > 10000 && id < 11009) {
-        func_021168f8((void **)((u8 *)gFieldMgr + 0x70), p);
+        linked_list_remove((void **)((u8 *)gFieldMgr + 0x70), p);
     }
     id = *(u16 *)(p + 0x90);
     if (id > 4000 && id < limit) {
-        func_021168f8((void **)((u8 *)gFieldMgr + 0xd0), p);
+        linked_list_remove((void **)((u8 *)gFieldMgr + 0xd0), p);
     }
-    func_021168f8((void **)(data_02160204 + 0xe8), p);
+    linked_list_remove((void **)(data_02160204 + 0xe8), p);
     if (*(u8 **)(p + 0xd0) != NULL && (next = *(u8 **)(*(u8 **)(p + 0xd0) + 0x30)) != NULL) {
         do {
             node = *(u8 **)(next + 0x14);
-            func_021168f8((void **)(*(u8 **)(p + 0xd0) + 0x30), next);
+            linked_list_remove((void **)(*(u8 **)(p + 0xd0) + 0x30), next);
             if (next != NULL) func_0210c5dc(next);
             next = node;
         } while (node != NULL);
@@ -300,8 +300,8 @@ void func_02047490(void *arg0) {
     if (*(u16 *)(p + 0x8e) != 2000) {
         node = func_020ea0b8((u16)(*(u16 *)(p + 0x90) + 0xb9 + 0xb00));
         if (node != NULL) {
-            func_021168f8((void **)(data_02160a80 + 0x3c), node);
-            func_021168f8((void **)(data_02160a80 + 0x48), node);
+            linked_list_remove((void **)(data_02160a80 + 0x3c), node);
+            linked_list_remove((void **)(data_02160a80 + 0x48), node);
             func_020ea164((void **)node);
         }
     }
@@ -336,7 +336,7 @@ void func_02047490(void *arg0) {
 void func_02047778(Obj_02046e30 *obj) {
     while (obj->unk_b8 != NULL) {
         void *node = obj->unk_b8;
-        func_021168f8(&obj->unk_b8, node);
+        linked_list_remove(&obj->unk_b8, node);
         if (node != NULL) {
             func_0210c5dc(node);
         }

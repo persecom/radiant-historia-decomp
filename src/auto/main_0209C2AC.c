@@ -44,7 +44,7 @@ typedef struct {
 
 extern Unk20 data_02142bb4;
 extern u8 *data_02160204;
-extern void func_021168f8(void *, void *);
+extern void linked_list_remove(void *, void *);
 extern void func_0210c5dc(void *);
 extern u8 *func_0209ac14(void);
 extern s32 func_020bd490(s32, u8);
@@ -239,7 +239,7 @@ unsigned int func_0209c920(u8 *arg0)
 }
 
 void func_0209c94c(u8 *arg0, void *arg1) {
-    func_021168f8(arg0 + 0x3c, arg1);
+    linked_list_remove(arg0 + 0x3c, arg1);
     if (arg1 != NULL) {
         func_0210c5dc(arg1);
     }

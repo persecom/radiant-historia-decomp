@@ -24,7 +24,7 @@ extern s32 func_0210a30c(u32 *, u32, s32);
 extern s32 func_0210a3d8(u8 *, u8 *, s32);
 extern void *func_0210c518(u32, void *);
 extern void func_02006dc4(void *, u32);
-extern void func_021168f8(void *, void *);
+extern void linked_list_remove(void *, void *);
 extern void func_0210c674(void *);
 extern void func_0210c5dc(void *);
 extern void *func_02109f3c(void);

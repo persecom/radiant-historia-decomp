@@ -13,7 +13,7 @@ typedef struct { u16 active:1; u16 reserved:7; u16 removed:1; u16 rest:7; } Obje
 extern u8 data_02162618[];
 extern u8 data_02162624[];
 extern void func_02116844(void *, s32);
-extern void func_021168f8(void *, void *);
+extern void linked_list_remove(void *, void *);
 extern void func_0210b4cc(void *);
 extern void func_0210c5dc(void *);
 extern void func_0210b860(void **);
@@ -102,7 +102,7 @@ void func_0210b848(s32 arg0) {
 }
 
 void func_0210b860(void **arg0) {
-    func_021168f8(data_02162618, arg0);
+    linked_list_remove(data_02162618, arg0);
     func_0210b4cc(*arg0);
     if (arg0 != NULL) {
         func_0210c5dc(arg0);

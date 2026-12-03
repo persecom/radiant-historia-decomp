@@ -21,7 +21,7 @@ extern void func_0210c5dc(void *);
 extern u8 *data_02160ab4;
 extern void func_020ebc24(u8 *);
 extern s32 func_020ebddc(void *, s32);
-extern void func_021168f8(u8 *, u8 *);
+extern void linked_list_remove(u8 *, u8 *);
 extern void func_0210da14(void *);
 extern void func_0210dba0(void *);
 extern void func_0210dbe8(void *);
@@ -66,39 +66,39 @@ extern s32 func_020ebd5c(void *, s32, s32);
 #pragma optimization_level 3
 s32 func_020ecac8(u8 *self, s32 id)
 {
-  register u8 *new_var asm("r5") = data_02160ab8;
-  register s32 zero asm("r4") = 0;
+  u32 *new_var = data_02160ab8;
+  register s32 zero = 0;
   char a[50];
   char b[50];
   char c[50];
   s32 extra;
-  s32 one = 1;
+  s32 one;
   s32 j;
   s32 k;
   u8 *entry;
   s32 n;
-  s32 clear = 0;
-  s32 bit = 1;
+  s32 clear;
+  s32 bit;
   u8 *resource;
   s32 i;
   u8 *entries;
   s32 count;
   void *stream;
-  *((u32 *) data_02160ab8) = zero;
-  *((u32 *) (data_02160ab8 + 4)) = zero;
-  *((u32 *) (new_var + 8)) = zero;
+  data_02160ab8[0] = zero;
+  data_02160ab8[1] = zero;
+  new_var[2] = zero;
   stream = func_0210957c(zero);
   if (func_02092ab0(stream, id) != (-1))
   {
-    *((u32 *) data_02160ab8) = func_0210cd20(stream, zero);
-    *((u32 *) (data_02160ab8 + 4)) = func_0210cd20(stream, zero);
-    *((u32 *) (data_02160ab8 + 8)) = func_0210cd20(stream, zero);
+    data_02160ab8[0] = func_0210cd20(stream, zero);
+    data_02160ab8[1] = func_0210cd20(stream, zero);
+    data_02160ab8[2] = func_0210cd20(stream, zero);
   }
-  if (((*((u32 *) data_02160ab8)) && (*((u32 *) (data_02160ab8 + 4)))) && (*((u32 *) (new_var + 8))))
+  if ((data_02160ab8[0] && data_02160ab8[1]) && new_var[2])
   {
-    func_02005e80(a, data_02151b0c);
-    func_02005e80(b, data_02151b28, *((u32 *) (new_var + 4)));
-    func_02005e80(c, data_02151b48, *((u32 *) (data_02160ab8 + 8)));
+    func_02005e80(a, data_02151b0c, data_02160ab8[0]);
+    func_02005e80(b, data_02151b28, new_var[1]);
+    func_02005e80(c, data_02151b48, data_02160ab8[2]);
     if (!func_02108620(*((void **) self), a, b, c, zero))
     {
       return zero;
@@ -114,12 +114,17 @@ s32 func_020ecac8(u8 *self, s32 id)
     count = (u16) (count + extra);
     entries = func_0210c594(count * 4, data_02155c3c);
     entry = entries;
+    i = 0;
     {
-      for (i = 0; i < count; i++, entry += 4)
+      for (; i < count; i++, entry += 4)
       {
-        k = i * 4;
+        one = 1;
+        clear = 0;
+        bit = one;
+        k = i << 2;
         *((u16 *) (entry + 2)) = k;
-        entry[0] = (j = 0);
+        j = 0;
+        entry[0] = j;
         for (; j < 4; j++, k++)
         {
           if (n <= k)

@@ -25,7 +25,7 @@ extern void func_0210b198(s32, u16, s32, s32, s32);
 extern u32 *func_020f0a5c(s32);
 extern u8 *data_02160c10;
 extern s32 data_02160aec;
-extern void func_021168f8(void *, void *);
+extern void linked_list_remove(void *, void *);
 extern void func_020e97ec(void *);
 extern u32 *func_020efb74(u8, u8);
 extern void func_0210c5dc(void *);
@@ -178,7 +178,7 @@ void func_020f1e2c(void) {
 }
 #pragma optimization_level 4
 void func_020f1f28(u8 *arg0) {
-    func_021168f8(data_02160c10 + arg0[0x20] * 0xc, arg0);
+    linked_list_remove(data_02160c10 + arg0[0x20] * 0xc, arg0);
     if (*(void **)(arg0 + 0x1c) != NULL) {
         func_020e97ec(*(void **)(arg0 + 0x1c));
         *(void **)(arg0 + 0x1c) = NULL;
@@ -192,7 +192,7 @@ void func_020f1f28(u8 *arg0) {
 }
 
 void func_020f1fa4(u8 *arg0) {
-    func_021168f8(data_02160c10 + 0x48 + arg0[0xc] * 0xc, arg0);
+    linked_list_remove(data_02160c10 + 0x48 + arg0[0xc] * 0xc, arg0);
     if (data_02160aec != 0) {
         func_020efb74(arg0[0xd], arg0[0xe])[2] = 0;
     }

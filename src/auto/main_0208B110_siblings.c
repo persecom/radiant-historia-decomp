@@ -32,7 +32,7 @@ extern u8 *data_0216010c;
 extern u16 data_02162908[4];
 extern u16 data_021626a8;
 extern u8 data_021626b0[6];
-extern void func_021168f8(void *, void *);
+extern void linked_list_remove(void *, void *);
 extern void func_0210c5dc(void *);
 extern void func_020a3b84(void);
 extern void func_02108ffc(void);

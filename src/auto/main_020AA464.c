@@ -22,7 +22,7 @@ extern void func_021098ac(void *);
 extern u8 *func_020ade60(s32);
 extern s32 func_020aab60(void *, s32, s32, s32, s32, s32);
 
-extern void func_021168f8(void *, void *);
+extern void linked_list_remove(void *, void *);
 extern void func_020aa3e0(void *);
 extern void *func_0210c594(u32, void *);
 extern void func_021167ac(void *, s32);
@@ -57,7 +57,7 @@ void func_020aa464(void) {
     node = *list;
     while (node != NULL) {
         void *next = *(void **)((u8 *)node + 4);
-        func_021168f8(list, node);
+        linked_list_remove(list, node);
         func_020aa3e0(node);
         node = next;
     }
@@ -132,7 +132,7 @@ void func_020aa65c(void) {
         return;
     }
     while ((node = *(void **)data_021601dc) != NULL) {
-        func_021168f8(data_021601dc, node);
+        linked_list_remove(data_021601dc, node);
         func_020aa710(node);
     }
     if (data_021601dc == NULL) {
@@ -173,7 +173,7 @@ void *func_020aa740(void) {
     return ptr;
 }
 
-extern void func_021168f8(void *, void *);
+extern void linked_list_remove(void *, void *);
 extern void func_020aa3e0(void *);
 extern void *func_0210c594(u32, void *);
 extern void func_021167ac(void *, s32);
@@ -186,7 +186,7 @@ void func_020aa76c(void **arg0) {
         return;
     }
     while ((ptr = *arg0) != NULL) {
-        func_021168f8(arg0, ptr);
+        linked_list_remove(arg0, ptr);
         if (ptr != NULL) {
             func_0210c5dc(ptr);
         }

@@ -19,7 +19,7 @@ extern UnkStruct_0203157c *data_0216008c;
 extern void func_0202e874(u8 *);
 extern void *func_0203165c(u32, u32, u32, u32, u16);
 extern void *func_02031c24(u32);
-extern void func_021168f8(void *, void *);
+extern void linked_list_remove(void *, void *);
 extern void func_0210c5dc(void *);
 extern void *func_0210c594(s32, u32);
 extern void func_0210d9e4(void *);

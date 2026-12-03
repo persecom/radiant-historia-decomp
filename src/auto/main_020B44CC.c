@@ -78,7 +78,7 @@ extern void func_020b4f18(void);
 extern void func_0210d9e4(void *);
 extern void func_0210dab0(void *);
 extern void func_021167f0(void *, void *);
-extern void func_021168f8(void *, void *);
+extern void linked_list_remove(void *, void *);
 extern void func_0210da14(void *);
 extern void func_0210c970(void *);
 void func_020b44cc(void) {
@@ -303,7 +303,7 @@ s32 func_020b4b40(char *arg0, void *arg1, u8 arg2) {
 }
 
 void func_020b4c00(u8 *arg0) {
-    func_021168f8(data_021601e8, arg0);
+    linked_list_remove(data_021601e8, arg0);
     if (*(u8 *)(arg0 + 0x68) == 0) {
         func_0210da14(arg0);
     } else if (*(u8 *)(arg0 + 0x68) == 1) {

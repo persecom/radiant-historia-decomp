@@ -16,7 +16,7 @@ extern void *data_02155c3c;
 extern void *func_0210c594(s32, void *);
 extern void func_021167ac(void *, s32);
 extern void func_02031fcc(s32, s32);
-extern void func_021168f8(void *, void *);
+extern void linked_list_remove(void *, void *);
 extern void func_02033060(void);
 extern void func_02032de8(void);
 extern void func_02033010(void);
@@ -120,7 +120,7 @@ void func_02031d2c(void) {
     void *node = *(void **)((u8 *)data_02160090 + 0x14);
     while (node != NULL) {
         void *next = *(void **)((u8 *)node + 0x24);
-        func_021168f8((u8 *)data_02160090 + 0x14, node);
+        linked_list_remove((u8 *)data_02160090 + 0x14, node);
         node = next;
     }
     func_02033060();
@@ -218,7 +218,7 @@ u8 *node=*(u8 **)(data_02160a74+0x4c);
 while(node) {
 u8 *next=*(u8 **)(node+0x10);
 if(*(u8 **)node==p) {
-func_021168f8(data_02160a74+0x4c,node);
+linked_list_remove(data_02160a74+0x4c,node);
 if(node) func_0210c5dc(node);
 break;
 }
@@ -247,16 +247,16 @@ if(func_02032f80(obj)) func_02032efc();
 func_020952b4(obj);
 }
 }
-if(p[0xc]==1) func_021168f8((u8 *)data_02160090+0x14,p);
+if(p[0xc]==1) linked_list_remove((u8 *)data_02160090+0x14,p);
 if(mode!=4) {
 u8 *obj=*(u8 **)(p+0x48);
 if(obj) {
 ((u8 *)data_02160090)[0x7f]=obj[0];
-func_021168f8((u8 *)data_02160090+0x48,obj);
+linked_list_remove((u8 *)data_02160090+0x48,obj);
 if(obj) func_0210c5dc(obj);
 }
 }
-func_021168f8((u8 *)data_02160090+8,p);
+linked_list_remove((u8 *)data_02160090+8,p);
 if(p) func_0210c5dc(p);
 --*(u16 *)data_02160090;
 }
@@ -267,7 +267,7 @@ void func_0203218c(u8 *arg0) {
         return;
     }
     while ((node = *(void **)(arg0 + 0x28)) != NULL) {
-        func_021168f8(arg0 + 0x28, node);
+        linked_list_remove(arg0 + 0x28, node);
         if (node != NULL) {
             func_0210c5dc(node);
         }
@@ -282,7 +282,7 @@ void func_020321cc(s32 arg0) {
 }
 
 void func_02032208(u8 *arg0, void *arg1) {
-    func_021168f8(arg0 + 0x28, arg1);
+    linked_list_remove(arg0 + 0x28, arg1);
     if (arg1 != NULL) {
         func_0210c5dc(arg1);
     }
@@ -368,7 +368,7 @@ while(other) {
 if(*(u8 **)(other+0x48)==node) *(u8 **)(other+0x48)=0;
 other=*(u8 **)(other+0x1c);
 }
-func_021168f8((u8 *)data_02160090+0x48,node);
+linked_list_remove((u8 *)data_02160090+0x48,node);
 if(node)func_0210c5dc(node);
 }
 node=next;

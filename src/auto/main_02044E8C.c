@@ -44,7 +44,7 @@ typedef struct {
 
 extern S_02044a98 data_0213f2d0;
 extern void func_0210c5dc(void *);
-extern void func_021168f8(void *, void *);
+extern void linked_list_remove(void *, void *);
 extern void func_020a994c(void *);
 extern void func_020a98a0(void *);
 extern void func_020a9544(void *);

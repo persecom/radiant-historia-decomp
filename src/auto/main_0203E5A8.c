@@ -70,7 +70,7 @@ extern u32 data_02155c3c;
 extern void *func_0210c594(u32, u32);
 extern void func_021167ac(void *, u32);
 extern void func_0210d9e4(void *);
-extern void func_021168f8(void **, void *);
+extern void linked_list_remove(void **, void *);
 extern void func_0210da14(void);
 extern void func_0210c5dc(void *);
 extern void func_0203e8c0(void);
@@ -119,7 +119,7 @@ void func_0203e6bc(void) {
         void *node = data_021600a0.field_4->field_28;
         if (node != NULL) {
             do {
-                func_021168f8(&data_021600a0.field_4->field_28, node);
+                linked_list_remove(&data_021600a0.field_4->field_28, node);
                 if (node != NULL) func_0210c5dc(node);
                 node = data_021600a0.field_4->field_28;
             } while (node != NULL);
@@ -142,7 +142,7 @@ out[0x18]=0x28;
 p=data_021600a0.field_4->field_28;
 while(p) {
 if(*(u16 *)(p+6)==b) {
-func_021168f8(&data_021600a0.field_4->field_28,p);
+linked_list_remove(&data_021600a0.field_4->field_28,p);
 func_020ec548(*(void **)p);
 if(p) func_0210c5dc(p);
 if(mode==0) data_021600a0.field_4->field_36=zero;

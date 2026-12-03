@@ -29,7 +29,7 @@ if(data_02160204[0x85]) return;
 if(*(u32 *)(a+0xac)&0x400) return;
 func_020439a8();func_02043b28();func_020441bc();
 if(func_02043c10()) {
-func_021168f8(gFieldMgr+0x40,b);
+linked_list_remove(gFieldMgr+0x40,b);
 *(u32 *)(base+0x370)=0;
 *(u32 *)(node+0x18)&=~1;
 *(u32 *)(a+0xac)&=~0x20000;
@@ -38,7 +38,7 @@ return;
 }
 for(p=*(u8 **)(gFieldMgr+0x40);p;p=*(u8 **)(p+0x13c)) {
 if(*(u16 *)(p+0x8e)>100 && *(u16 *)(p+0x8e)<700 && *(u16 *)(*(u8 **)(p+0xb0)+4)==1) {
-func_021168f8(gFieldMgr+0x40,b);func_0204487c(p);
+linked_list_remove(gFieldMgr+0x40,b);func_0204487c(p);
 *(u32 *)(a+0xac)&=~0x20000;return;
 }
 }
@@ -162,7 +162,7 @@ if(!((data_021626aa[0]&1)||data_02162908[2]) || (!near && !far)) {
 *(u32 *)(b+0xac)|=1;
 *(u32 *)(a+0xac)&=~2;
 *(u16 *)(*(u8 **)(a+0xb0)+4)=*(u16 *)(b+0x90);
-func_021168f8(gFieldMgr+0x40,b);
+linked_list_remove(gFieldMgr+0x40,b);
 if(node) {*(u32 *)(node+0x18)&=~1;*(u32 *)(node+0x10)=1;}
 return;
 }

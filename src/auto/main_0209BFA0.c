@@ -20,7 +20,7 @@ extern u8 *func_0209ac14(void);
 extern void *func_0209c14c(u16);
 extern void func_0209acdc(void *, s32);
 
-extern void func_021168f8(void *, void *);
+extern void linked_list_remove(void *, void *);
 extern void func_0210c5dc(void *);
 extern u16 func_0209ac28(void *, u16);
 extern void func_0210d448(void);
@@ -75,7 +75,7 @@ void *func_0209c0d0(void) {
 void func_0209c0fc(void **arg0) {
     void *ptr;
     while ((ptr = *arg0) != NULL) {
-        func_021168f8(arg0, ptr);
+        linked_list_remove(arg0, ptr);
         if (ptr != NULL) {
             func_0210c5dc(ptr);
         }

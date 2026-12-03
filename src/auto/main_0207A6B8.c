@@ -5,7 +5,7 @@ s32 func_02052a54(void *, s32);
 s32 func_0210c2f4(void *, void *);
 void func_0207ae48(s32, s32);
 void *func_02044180(u16);
-void func_021168f8(void *, void *);
+void linked_list_remove(void *, void *);
 void func_0210c5dc(void *);
 void func_02047820(u16);
 void func_02047490(void);
@@ -143,7 +143,7 @@ func_0207ae48(zero,50); func_0210d27c(0x2b); func_0206e8f0(8,player,2);
 }
 if(done) {
 obj=func_02044180((u16)(*(u16 *)(obj+0x90)-0x2ee1));
-if(obj) { func_021168f8((u8 *)gFieldMgr+0xb8,obj); if(obj) func_0210c5dc(obj); }
+if(obj) { linked_list_remove((u8 *)gFieldMgr+0xb8,obj); if(obj) func_0210c5dc(obj); }
 node[7]=one;
 func_02047820((u16)(*(u16 *)(node+4)+0x2ee1)); func_02047490();
 }

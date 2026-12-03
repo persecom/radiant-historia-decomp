@@ -46,7 +46,7 @@ extern void func_0210ddfc(void);
 extern void func_021167f0(void *, void *);
 extern void func_02116844(void *, void *);
 extern void func_02116894(void *, void *, void *);
-extern void func_021168f8(void *, void *);
+extern void linked_list_remove(void *, void *);
 extern void func_02113d10(s32, s32, s32);
 extern void func_02113b58(void *, s32);
 extern void func_02113c18(void *);
@@ -155,7 +155,7 @@ void func_0210d9ac(void *arg0, u8 *arg1) {
     if (*(u8 **)(data_0216280c + 0x30) == arg1) {
         *(u8 **)(data_0216280c + 0x30) = *(u8 **)(*(u8 **)(data_0216280c + 0x30) + 0x10);
     }
-    func_021168f8(arg0, arg1);
+    linked_list_remove(arg0, arg1);
 }
 
 void func_0210d9e4(u8 *arg0) {
@@ -226,7 +226,7 @@ void func_0210dbe8(s32 arg0) {
 
 extern s32 func_02008128(void);
 extern void func_0200813c(s32);
-extern void func_021168f8(void *, void *);
+extern void linked_list_remove(void *, void *);
 void func_0210dc00(void *arg0) {
     s32 irq = func_02008128();
     func_0210d92c(data_021628c8, arg0);
@@ -235,7 +235,7 @@ void func_0210dc00(void *arg0) {
 
 void func_0210dc2c(void *arg0) {
     s32 irq = func_02008128();
-    func_021168f8(data_021628c8, arg0);
+    linked_list_remove(data_021628c8, arg0);
     func_0200813c(irq);
 }
 
@@ -244,7 +244,7 @@ void func_0210dc58(s32 arg0) {
 }
 
 void func_0210dc70(s32 arg0) {
-    func_021168f8(data_021628bc, arg0);
+    linked_list_remove(data_021628bc, arg0);
 }
 
 void func_0210dc88(void) {

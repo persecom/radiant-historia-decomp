@@ -216,7 +216,7 @@ extern char data_021466c8[];
 extern void *func_02065624(u16, s32, void *);
 extern void func_021167f0(void *, void *);
 extern void func_02064c80(void *);
-extern void func_021168f8(void *, void *);
+extern void linked_list_remove(void *, void *);
 void func_02065a30(void) {
     struct {
         void *head;
@@ -259,7 +259,7 @@ void func_02065a30(void) {
         for (node = list.head; node != NULL; node = next) {
             next = *(u8 **)(node + 0x34);
             if (*(s16 *)(node + 0x26) == idx) {
-                func_021168f8(&list, node);
+                linked_list_remove(&list, node);
                 func_021167f0(r5 + 4, node);
                 break;
             }

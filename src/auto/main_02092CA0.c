@@ -9,13 +9,13 @@ typedef struct List_02092cec {
 
 extern u8 *data_02160110;
 extern s32 data_02155c3c;
-void func_021168f8(void *, void *);
+void linked_list_remove(void *, void *);
 void func_0210c5dc(void *);
 
 static inline void ClearList_02092cec(List_02092cec *list) {
     void *node;
     while ((node = list->head) != NULL) {
-        func_021168f8(list, node);
+        linked_list_remove(list, node);
         if (node != NULL) {
             func_0210c5dc(node);
         }
@@ -29,7 +29,7 @@ void func_020f5114(void *, s32);
 void func_02092ca0(void) {
     void *node;
     while ((node = *(void **)(data_02160110 + 0x90)) != NULL) {
-        func_021168f8(data_02160110 + 0x90, node);
+        linked_list_remove(data_02160110 + 0x90, node);
         if (node != NULL) {
             func_0210c5dc(node);
         }

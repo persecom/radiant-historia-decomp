@@ -79,7 +79,7 @@ extern u8 data_0216bfd8[12];
 extern u32 data_0216c8a4;
 extern u8 data_0216c8a8[12];
 extern void func_021167ac(u32, s32);
-extern void func_021168f8(u32, u8 *);
+extern void linked_list_remove(u32, u8 *);
 extern void func_021141a8(void *, u8 *);
 extern void func_021141f8(u8 *);
 extern void func_0211497c(u8 *);
@@ -114,10 +114,10 @@ typedef struct {
 void func_021143c0(u8 *arg0, u8 arg1) {
     u32 old = *(u32 *)(arg0 + 4);
     if (old != 0) {
-        func_021168f8(old, arg0);
+        linked_list_remove(old, arg0);
         *(u32 *)(arg0 + 4) = 0;
     }
-    func_021168f8((u32)data_0216bfd8, arg0);
+    linked_list_remove((u32)data_0216bfd8, arg0);
     arg0[0x3d] = arg1;
     if (old != 0) {
         func_021141a8((void *)old, arg0);
@@ -264,7 +264,7 @@ void func_02114818(void *arg0p) {
 void func_0211488c(void *arg0p) {
     u8 *arg0 = (u8 *)arg0p;
     func_02113a60(*(s32 *)(arg0 + 0x48));
-    func_021168f8((u32)data_0216c8a8, arg0);
+    linked_list_remove((u32)data_0216c8a8, arg0);
     *(u32 *)(arg0 + 0x2c) &= ~1u;
 }
 

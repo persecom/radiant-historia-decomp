@@ -21,7 +21,7 @@ void func_02116674(void *arg0);
 void func_02116720(s32 *arg0, s32 arg1, s32 arg2);
 s32 func_02116748(s32 *arg0);
 extern void func_021167f0(void *, void *);
-extern void func_021168f8(void *, void *);
+extern void linked_list_remove(void *, void *);
 extern s32 func_02008128(void);
 extern void func_0200813c(s32);
 
@@ -106,7 +106,7 @@ void func_02116604(void *arg0, void *arg1) {
     while (node != NULL) {
         u8 *next = func_02116958(arg0, node);
         if (*(void **)(node + 8) == arg1) {
-            func_021168f8(arg0, node);
+            linked_list_remove(arg0, node);
             func_02116674(node);
         }
         node = next;
