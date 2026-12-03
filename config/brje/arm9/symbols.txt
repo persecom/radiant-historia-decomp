@@ -7165,7 +7165,7 @@ data_0215163c kind:data(any) addr:0x0215163c
 data_02151658 kind:data(any) addr:0x02151658
 data_02151674 kind:data(any) addr:0x02151674
 data_02151690 kind:data(any) addr:0x02151690
-data_021516ac kind:data(any) addr:0x021516ac
+gStrBtlSearchHelp kind:data(any) addr:0x021516ac
 data_021516c4 kind:data(any) addr:0x021516c4
 data_02151784 kind:data(any) addr:0x02151784
 data_0215179c kind:data(any) addr:0x0215179c

@@ -30,7 +30,7 @@ extern u32 data_0215163c[];
 extern u32 data_02151658[];
 extern u32 data_02151674[];
 extern u32 data_02151690[];
-extern u32 data_021516ac[];
+extern u32 gStrBtlSearchHelp[];
 extern void *func_020a84b8(u32, u32);
 extern void func_020a8810(void *, u32);
 extern void *func_020a94b8(void *);
@@ -179,7 +179,7 @@ void battle_ui_setup_panel(u8 *arg0, u32 arg1) {
             *(u8 **)(self + 4) = func_020a84b8(5, 2);
         }
         func_020a8810(*(u8 **)(self + 4), 0x16);
-        *(u8 **)self = func_020a94b8(data_021516ac);
+        *(u8 **)self = func_020a94b8(gStrBtlSearchHelp);
         *(u32 *)(*(u8 **)(self + 4) + 0x44) = zero;
         *(u32 *)(*(u8 **)(self + 4) + 0x48) = zero;
         *(u32 *)(*(u8 **)(self + 4) + 0x4c) = dark;
