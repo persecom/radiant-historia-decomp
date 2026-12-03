@@ -20,109 +20,146 @@ extern s32 battle_grid_try_shift(void *,s32,s32);
 extern void battle_grid_place_on_axes(void *,void *,s32);
 extern void linked_list_remove(void *,void *);
 s32 battle_grid_resolve_moves(void) {
-u8 *base=(u8 *)data_02160244;
-u8 *node=*(u8 **)(base+0x44);
-s32 result=0;
-s32 one=1;
-s32 minus=-1;
-while(node) {
-s8 index;
-u8 *slot;
-s32 old=*(s8 *)(node+2);
-index=*(s8 *)node;
-if(index==old && *(s8 *)(base+0x38+old)==minus) {
-base[0x38+old]=one; *(s8 *)(node+3)=minus;
-}else if(*(s8 *)((slot=base+index)+0x38)==minus) {
-switch(*(s8 *)(node+1)) {
-case 0:
-if(!battle_grid_cell_conflict(index,(u8)*(s16 *)(node+0x24))) {slot[0x38]=one;node[2]=index;*(s8 *)(node+3)=minus;}
-break;
-case 1: {
-s8 next=index+1;
-if(index%3<=1 && *(s8 *)(slot+0x39)==minus &&
-!battle_grid_cell_conflict(index,(u8)*(s16 *)(node+0x24)) &&
-!battle_grid_cell_conflict(next,(u8)*(s16 *)(node+0x24))) {
-base[0x38+*(s8 *)node]=one; base[0x38+next]=one;
-node[2]=*(s8 *)node;*(s8 *)(node+3)=minus;
-}
-break;
-}
-case 2: {
-s8 up=index-3;
-u8 *upslot;
-if(index/3>=1 && *(s8 *)((upslot=base+up)+0x38)==minus &&
-!battle_grid_cell_conflict(index,(u8)*(s16 *)(node+0x24)) &&
-!battle_grid_cell_conflict(up,(u8)*(s16 *)(node+0x24))) {
-base[0x38+*(s8 *)node]=one; upslot[0x38]=one;
-node[2]=*(s8 *)node;*(s8 *)(node+3)=minus;
-}
-break;
-}
-case 3: {
-s8 up=index-3, diag=index-2, next=index+1;
-u8 *upslot,*diagslot,*nextslot;
-if(index/3>=1 && index%3<=1 &&
-*(s8 *)((upslot=base+up)+0x38)==minus && *(s8 *)((diagslot=base+diag)+0x38)==minus && *(s8 *)((nextslot=base+next)+0x38)==minus &&
-!battle_grid_cell_conflict(index,(u8)*(s16 *)(node+0x24)) &&
-!battle_grid_cell_conflict(up,(u8)*(s16 *)(node+0x24)) &&
-!battle_grid_cell_conflict(diag,(u8)*(s16 *)(node+0x24)) &&
-!battle_grid_cell_conflict(next,(u8)*(s16 *)(node+0x24))) {
-base[0x38+*(s8 *)node]=one;upslot[0x38]=one;diagslot[0x38]=one;nextslot[0x38]=one;
-node[2]=*(s8 *)node;*(s8 *)(node+3)=minus;
-}
-break;
-}
-case 4: break;
-}
-}
-node=*(u8 **)(node+0xc);
-}
-{
-u8 *p;
-node=*(u8 **)(base+0x44);
-if(node && (p=node)) { do {p=*(u8 **)(p+0xc);}while(p);}
-while(node) {
-if(*(s8 *)(node+3)!=-1 &&
-!battle_grid_try_nudge(node,255,0) &&
-!battle_grid_try_nudge(node,0,1) &&
-!battle_grid_try_nudge(node,1,1) &&
-!battle_grid_try_nudge(node,2,1) &&
-!battle_grid_try_nudge(node,0,2) &&
-!battle_grid_try_nudge(node,1,2) &&
-!battle_grid_try_nudge(node,2,2)) node[3]=26;
-node=*(u8 **)(node+0xc);
-}
-node=*(u8 **)(base+0x44);
-if(node && (p=node)) { do {p=*(u8 **)(p+0xc);}while(p);}
-while(node) {
-if(*(s8 *)(node+3)==26 &&
-!battle_grid_try_shift(node,255,0) &&
-!battle_grid_try_shift(node,0,1) &&
-!battle_grid_try_shift(node,1,1) &&
-!battle_grid_try_shift(node,2,1) &&
-!battle_grid_try_shift(node,0,2) &&
-!battle_grid_try_shift(node,1,2)) battle_grid_try_shift(node,2,2);
-node=*(u8 **)(node+0xc);
-}
-}
-node=*(u8 **)(base+0x44);
-while(node) {
-if(*(s8 *)(node+3)!=-1) battle_grid_place_on_axes(base,node,*(s8 *)node);
-node=*(u8 **)(node+0xc);
-}
-node=*(u8 **)(base+0x44);
-while(node) {
-if(*(s8 *)(node+3)!=-1) result=1;
-node=*(u8 **)(node+0xc);
-}
-node=*(u8 **)(base+0x44);
-while(node) {
-u8 *next=*(u8 **)(node+0xc);
-linked_list_remove((u8 *)data_02160244+0x44,node);
-node=next;
-}
-node=*(u8 **)(base+0x44);while(node) node=*(u8 **)(node+0xc);
-return result;
+    /* Place pending units on the 3x3 battle grid; return 1 if any stay unplaced. */
+    u8 *base = (u8 *)data_02160244;
+    u8 *node = *(u8 **)(base + 0x44);
+    s32 result = 0;
+    s32 taken = BATTLE_GRID_TAKEN;
+    s32 free_slot = BATTLE_GRID_FREE;
+
+    while (node) {
+        s8 cell;
+        u8 *slot;
+        s32 old = *(s8 *)(node + 2);
+        cell = *(s8 *)node;
+        if (cell == old && *(s8 *)(base + 0x38 + old) == free_slot) {
+            base[0x38 + old] = taken;
+            *(s8 *)(node + 3) = free_slot;
+        } else if (*(s8 *)((slot = base + cell) + 0x38) == free_slot) {
+            switch (*(s8 *)(node + 1)) {
+            case BATTLE_GRID_SHAPE_1x1:
+                if (!battle_grid_cell_conflict(cell, (u8)*(s16 *)(node + 0x24))) {
+                    slot[0x38] = taken;
+                    node[2] = cell;
+                    *(s8 *)(node + 3) = free_slot;
+                }
+                break;
+            case BATTLE_GRID_SHAPE_2H: {
+                s8 right = cell + 1;
+                if (cell % 3 <= 1 && *(s8 *)(slot + 0x39) == free_slot &&
+                    !battle_grid_cell_conflict(cell, (u8)*(s16 *)(node + 0x24)) &&
+                    !battle_grid_cell_conflict(right, (u8)*(s16 *)(node + 0x24))) {
+                    base[0x38 + *(s8 *)node] = taken;
+                    base[0x38 + right] = taken;
+                    node[2] = *(s8 *)node;
+                    *(s8 *)(node + 3) = free_slot;
+                }
+                break;
+            }
+            case BATTLE_GRID_SHAPE_2V: {
+                s8 above = cell - 3;
+                u8 *above_slot;
+                if (cell / 3 >= 1 && *(s8 *)((above_slot = base + above) + 0x38) == free_slot &&
+                    !battle_grid_cell_conflict(cell, (u8)*(s16 *)(node + 0x24)) &&
+                    !battle_grid_cell_conflict(above, (u8)*(s16 *)(node + 0x24))) {
+                    base[0x38 + *(s8 *)node] = taken;
+                    above_slot[0x38] = taken;
+                    node[2] = *(s8 *)node;
+                    *(s8 *)(node + 3) = free_slot;
+                }
+                break;
+            }
+            case BATTLE_GRID_SHAPE_2x2: {
+                s8 above = cell - 3, diag = cell - 2, right = cell + 1;
+                u8 *above_slot, *diag_slot, *right_slot;
+                if (cell / 3 >= 1 && cell % 3 <= 1 &&
+                    *(s8 *)((above_slot = base + above) + 0x38) == free_slot &&
+                    *(s8 *)((diag_slot = base + diag) + 0x38) == free_slot &&
+                    *(s8 *)((right_slot = base + right) + 0x38) == free_slot &&
+                    !battle_grid_cell_conflict(cell, (u8)*(s16 *)(node + 0x24)) &&
+                    !battle_grid_cell_conflict(above, (u8)*(s16 *)(node + 0x24)) &&
+                    !battle_grid_cell_conflict(diag, (u8)*(s16 *)(node + 0x24)) &&
+                    !battle_grid_cell_conflict(right, (u8)*(s16 *)(node + 0x24))) {
+                    base[0x38 + *(s8 *)node] = taken;
+                    above_slot[0x38] = taken;
+                    diag_slot[0x38] = taken;
+                    right_slot[0x38] = taken;
+                    node[2] = *(s8 *)node;
+                    *(s8 *)(node + 3) = free_slot;
+                }
+                break;
+            }
+            case BATTLE_GRID_SHAPE_NONE:
+                break;
+            }
+        }
+        node = *(u8 **)(node + 0xc);
+    }
+
+    {
+        u8 *p;
+        node = *(u8 **)(base + 0x44);
+        if (node && (p = node)) {
+            do {
+                p = *(u8 **)(p + 0xc);
+            } while (p);
+        }
+        while (node) {
+            if (*(s8 *)(node + 3) != BATTLE_GRID_PLACED &&
+                !battle_grid_try_nudge(node, 255, 0) &&
+                !battle_grid_try_nudge(node, 0, 1) &&
+                !battle_grid_try_nudge(node, 1, 1) &&
+                !battle_grid_try_nudge(node, 2, 1) &&
+                !battle_grid_try_nudge(node, 0, 2) &&
+                !battle_grid_try_nudge(node, 1, 2) &&
+                !battle_grid_try_nudge(node, 2, 2))
+                node[3] = BATTLE_GRID_BLOCKED;
+            node = *(u8 **)(node + 0xc);
+        }
+        node = *(u8 **)(base + 0x44);
+        if (node && (p = node)) {
+            do {
+                p = *(u8 **)(p + 0xc);
+            } while (p);
+        }
+        while (node) {
+            if (*(s8 *)(node + 3) == BATTLE_GRID_BLOCKED &&
+                !battle_grid_try_shift(node, 255, 0) &&
+                !battle_grid_try_shift(node, 0, 1) &&
+                !battle_grid_try_shift(node, 1, 1) &&
+                !battle_grid_try_shift(node, 2, 1) &&
+                !battle_grid_try_shift(node, 0, 2) &&
+                !battle_grid_try_shift(node, 1, 2))
+                battle_grid_try_shift(node, 2, 2);
+            node = *(u8 **)(node + 0xc);
+        }
+    }
+
+    node = *(u8 **)(base + 0x44);
+    while (node) {
+        if (*(s8 *)(node + 3) != BATTLE_GRID_PLACED)
+            battle_grid_place_on_axes(base, node, *(s8 *)node);
+        node = *(u8 **)(node + 0xc);
+    }
+
+    node = *(u8 **)(base + 0x44);
+    while (node) {
+        if (*(s8 *)(node + 3) != BATTLE_GRID_PLACED)
+            result = 1;
+        node = *(u8 **)(node + 0xc);
+    }
+
+    node = *(u8 **)(base + 0x44);
+    while (node) {
+        u8 *next = *(u8 **)(node + 0xc);
+        func_021168f8((u8 *)data_02160244 + 0x44, node);
+        node = next;
+    }
+
+    node = *(u8 **)(base + 0x44);
+    while (node)
+        node = *(u8 **)(node + 0xc);
+    return result;
 }
 
 s32 func_0202e260(u32 arg0) {
