@@ -285,14 +285,15 @@ extern void func_020a9830(void *, void *, s32, s32, s32, s32);
 extern void func_020a9610(void *, void *, s32, void *, s32, s32);
 extern void func_02005e80(char *, const char *, s32);
 extern void func_020220b0(s32, s32);
+/* Allocate the camp inventory menu, register its tasks, and load party, item, and text resources. */
 void func_02082584(void)
 {
-    s16 i;
-    char buf[0x20];
+    s16 index;
+    char messageName[0x20];
 
     func_020a2c20();
     func_021070c4();
-    data_0216010c = func_0210c594(0x8450, data_02155c3c);
+    data_0216010c = func_0210c594(INVENTORY_MENU_STATE_SIZE, data_02155c3c);
     func_0210f6d4();
     data_02162858 = (u32)func_02089550;
     data_02162854 = (u32)func_02089578;
@@ -324,47 +325,47 @@ void func_02082584(void)
     *(void **)(data_0216010c + 0x68) = func_020a94b8(data_02148548);
     *(void **)(data_0216010c + 0x6c) = func_020a94b8(data_02148554);
 
-    for (i = 0; i < 0xc; i++) {
-        if (i < 8) {
-            *(void **)(data_0216010c + 0x70 + i * 0x50) = func_020a8604(4, 1);
-        } else if (i == 8) {
-            *(void **)(data_0216010c + 0x70 + i * 0x50) = func_020a84b8(5, 3);
-        } else if (i == 10) {
-            *(void **)(data_0216010c + 0x70 + i * 0x50) = func_020a84b8(5, 3);
+    for (index = 0; index < INVENTORY_MENU_TEXT_SLOTS; index++) {
+        if (index < 8) {
+            *(void **)(data_0216010c + INVENTORY_MENU_TEXT_OBJECTS + index * INVENTORY_MENU_TEXT_STRIDE) = func_020a8604(4, 1);
+        } else if (index == 8) {
+            *(void **)(data_0216010c + INVENTORY_MENU_TEXT_OBJECTS + index * INVENTORY_MENU_TEXT_STRIDE) = func_020a84b8(5, 3);
+        } else if (index == 10) {
+            *(void **)(data_0216010c + INVENTORY_MENU_TEXT_OBJECTS + index * INVENTORY_MENU_TEXT_STRIDE) = func_020a84b8(5, 3);
         } else {
-            *(void **)(data_0216010c + 0x70 + i * 0x50) = func_020a84b8(4, 2);
+            *(void **)(data_0216010c + INVENTORY_MENU_TEXT_OBJECTS + index * INVENTORY_MENU_TEXT_STRIDE) = func_020a84b8(4, 2);
         }
-        func_020a8810(*(void **)(data_0216010c + 0x70 + i * 0x50), 0x16);
-        func_020a9830(data_0216010c + 0x74 + i * 0x50, data_0216010c + 0xa8 + i * 0x50, 0xf0, 0x10, 0, 0);
-        func_020a9610(data_0216010c + 0xa8 + i * 0x50, *(void **)(data_0216010c + 0x48), 1, *(void **)(data_0216010c + 0x70 + i * 0x50), 0, 0);
+        func_020a8810(*(void **)(data_0216010c + INVENTORY_MENU_TEXT_OBJECTS + index * INVENTORY_MENU_TEXT_STRIDE), 0x16);
+        func_020a9830(data_0216010c + INVENTORY_MENU_TEXT_ANIMATIONS + index * INVENTORY_MENU_TEXT_STRIDE, data_0216010c + INVENTORY_MENU_TEXT_RUNS + index * INVENTORY_MENU_TEXT_STRIDE, 0xf0, 0x10, 0, 0);
+        func_020a9610(data_0216010c + INVENTORY_MENU_TEXT_RUNS + index * INVENTORY_MENU_TEXT_STRIDE, *(void **)(data_0216010c + 0x48), 1, *(void **)(data_0216010c + INVENTORY_MENU_TEXT_OBJECTS + index * INVENTORY_MENU_TEXT_STRIDE), 0, 0);
     }
 
-    for (i = 0; i < 0x20; i++) {
-        if (*(u32 *)(data_02160200 + 0x1c) & (1 << i)) {
+    for (index = 0; index < 0x20; index++) {
+        if (*(u32 *)(data_02160200 + 0x1c) & (1 << index)) {
             break;
         }
     }
-    if (i == 0x20) {
-        i = 0;
+    if (index == 0x20) {
+        index = 0;
     }
-    func_02005e80(buf, data_02148560, i + 1);
-    *(void **)(data_0216010c + 0x60) = func_020a94b8(buf);
+    func_02005e80(messageName, data_02148560, index + 1);
+    *(void **)(data_0216010c + 0x60) = func_020a94b8(messageName);
 
     if (*(u32 *)(data_02160200 + 0x160) & 0x200) {
-        for (i = 1; i < 0x33; i++) {
-            func_020220b0(i, 1);
+        for (index = 1; index < 0x33; index++) {
+            func_020220b0(index, 1);
         }
-        for (i = 0xc9; i < 0x10f; i++) {
-            func_020220b0(i, 1);
+        for (index = 0xc9; index < 0x10f; index++) {
+            func_020220b0(index, 1);
         }
-        for (i = 0x12d; i < 0x1a9; i++) {
-            func_020220b0(i, 1);
+        for (index = 0x12d; index < 0x1a9; index++) {
+            func_020220b0(index, 1);
         }
-        for (i = 0x208; i < 0x26c; i++) {
-            func_020220b0(i, 1);
+        for (index = 0x208; index < 0x26c; index++) {
+            func_020220b0(index, 1);
         }
-        for (i = 0x2bd; i < 0x31e; i++) {
-            func_020220b0(i, 1);
+        for (index = 0x2bd; index < 0x31e; index++) {
+            func_020220b0(index, 1);
         }
     }
 }
