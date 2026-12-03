@@ -1,5 +1,6 @@
 /* 15 functions from 0x02052328 to 0x0205317C (main), found by ds-decomp. */
 #include "common.h"
+#include "field_actor_ai.h"
 typedef struct { s32 x,y,z; } Vec3_02052350;
 extern u16 data_02162908[];
 extern u16 data_021628f8;
@@ -345,67 +346,68 @@ void func_02052b68(void) {
     }
 }
 
-void func_02052d30(void *arg0) {
-    u8 *r6 = (u8 *)arg0;
-    u8 *r5 = *(u8 **)(r6 + 0xd0);
+/* Update field actor reactions and behavior, including a chance-based forward spawn. */
+void func_02052d30(void *actorPointer) {
+    u8 *actor = (u8 *)actorPointer;
+    u8 *ai = *(u8 **)(actor + FIELD_ACTOR_AI);
 
-    if (r5[0x24] == 0 && *(u16 *)(r5 + 0x26) != 0x16) {
-        if (func_02054330(r6) != 0 && (u32)*(u16 *)(r5 + 0x26) >= 0x14 && r5[0xd] == 0) {
-            r5[1] = 3;
-            *(u16 *)(r5 + 4) = 0;
-            r5[0] = r5[0x1b];
-            r5[0xd] = 1;
+    if (ai[0x24] == 0 && *(u16 *)(ai + 0x26) != 0x16) {
+        if (func_02054330(actor) != 0 && (u32)*(u16 *)(ai + 0x26) >= 0x14 && ai[FIELD_AI_PROXIMITY_LATCH] == 0) {
+            ai[FIELD_AI_MODE] = 3;
+            *(u16 *)(ai + FIELD_AI_PHASE) = 0;
+            ai[FIELD_AI_TIMER] = ai[FIELD_AI_TIMER_RELOAD];
+            ai[FIELD_AI_PROXIMITY_LATCH] = 1;
             return;
         }
-        if (func_020541d8(r6) != 0 && r5[0xd] == 0) {
-            r5[1] = 2;
-            *(u16 *)(r5 + 4) = 0;
-            r5[0] = r5[0x1b];
-            r5[0xd] = 1;
-            func_02054d5c(r6);
+        if (func_020541d8(actor) != 0 && ai[FIELD_AI_PROXIMITY_LATCH] == 0) {
+            ai[FIELD_AI_MODE] = 2;
+            *(u16 *)(ai + FIELD_AI_PHASE) = 0;
+            ai[FIELD_AI_TIMER] = ai[FIELD_AI_TIMER_RELOAD];
+            ai[FIELD_AI_PROXIMITY_LATCH] = 1;
+            func_02054d5c(actor);
             return;
         }
     }
 
-    func_02053fdc(r5);
-    func_02054118(r6);
+    func_02053fdc(ai);
+    func_02054118(actor);
 
-    switch (r5[0x25]) {
+    switch (ai[FIELD_AI_BEHAVIOR]) {
     case 0x15:
     case 0x16:
-        func_02052844(r6, 3, 0);
+        func_02052844(actor, 3, 0);
         return;
     case 0x1f:
         goto done;
     case 0x29:
     case 0x2a:
-        *(u32 *)(r6 + 0xac) |= 0x4000;
-        *(u32 *)(r6 + 0x80) &= ~0x2;
-        if (r5[0x25] == 0x29) return;
+        *(u32 *)(actor + 0xac) |= 0x4000;
+        *(u32 *)(actor + 0x80) &= ~0x2;
+        if (ai[FIELD_AI_BEHAVIOR] == 0x29) return;
         goto done;
     case 0x34:
-        if (*(u16 *)(r5 + 4) == 0 && r5[0] == r5[0x1b] - 1 && *(u16 *)(r5 + 6) == 0) {
-            s32 t = (s8)((u16)((((gLcgState[0] = gLcgState[1] * gLcgState[0]
+        if (*(u16 *)(ai + FIELD_AI_PHASE) == 0 && ai[FIELD_AI_TIMER] == ai[FIELD_AI_TIMER_RELOAD] - 1 && *(u16 *)(ai + FIELD_AI_ACTION_LATCH) == 0) {
+            s32 randomMagnitude = (s8)((u16)((((gLcgState[0] = gLcgState[1] * gLcgState[0]
                          + gLcgState[2]) >> 16) * 0xc8) >> 16) - 0x64);
-            s8 v;
-            if (t < 0) t = -t;
-            v = (s8)t;
-            if (v < 0x19) {
-                if (func_0204785c(0x14a1, (u16)(*(u16 *)(r6 + 0x90) + 0xfa1)) == NULL) {
-                    u8 *obj = func_02046f90(0x14a1, (u16)(*(u16 *)(r6 + 0x90) + 0xfa1));
-                    if (obj != NULL) {
-                        *(Vec3_02052d30 *)obj = *(Vec3_02052d30 *)r6;
-                        *(s32 *)(obj + 0) = gSinCosTable[((*(u16 *)(r6 + 0x92) % 0x10000) >> 4) * 2] * 0x18
-                                          + *(s32 *)(obj + 0);
-                        *(s32 *)(obj + 8) = gSinCosTable[((*(u16 *)(r6 + 0x92) % 0x10000) >> 4) * 2 + 1] * 0x18
-                                          + *(s32 *)(obj + 8);
-                        func_02052240(obj);
-                        func_020477dc(obj, 0, 0);
-                        *(u32 *)(obj + 0xac) &= ~1;
-                        *(u16 *)(obj + 0x96) = 1;
-                        *(u32 *)(obj + 0x80) |= 2;
+            s8 chance;
+            if (randomMagnitude < 0) randomMagnitude = -randomMagnitude;
+            chance = (s8)randomMagnitude;
+            if (chance < 0x19) {
+                if (func_0204785c(0x14a1, (u16)(*(u16 *)(actor + FIELD_ACTOR_ID) + 0xfa1)) == NULL) {
+                    u8 *spawnedActor = func_02046f90(0x14a1, (u16)(*(u16 *)(actor + FIELD_ACTOR_ID) + 0xfa1));
+                    if (spawnedActor != NULL) {
+                        *(Vec3_02052d30 *)spawnedActor = *(Vec3_02052d30 *)actor;
+                        *(s32 *)(spawnedActor + 0) = gSinCosTable[((*(u16 *)(actor + FIELD_ACTOR_HEADING) % 0x10000) >> 4) * 2] * 0x18
+                                          + *(s32 *)(spawnedActor + 0);
+                        *(s32 *)(spawnedActor + 8) = gSinCosTable[((*(u16 *)(actor + FIELD_ACTOR_HEADING) % 0x10000) >> 4) * 2 + 1] * 0x18
+                                          + *(s32 *)(spawnedActor + 8);
+                        func_02052240(spawnedActor);
+                        func_020477dc(spawnedActor, 0, 0);
+                        *(u32 *)(spawnedActor + 0xac) &= ~1;
+                        *(u16 *)(spawnedActor + 0x96) = 1;
+                        *(u32 *)(spawnedActor + 0x80) |= 2;
                     }
-                    *(u16 *)(r5 + 6) = 1;
+                    *(u16 *)(ai + FIELD_AI_ACTION_LATCH) = 1;
                 }
             }
         }
@@ -414,13 +416,13 @@ void func_02052d30(void *arg0) {
         goto done;
     case 0x47:
     case 0x51:
-        if (*(u16 *)(r5 + 6) == 0) {
-            func_0205440c(r6, 0);
+        if (*(u16 *)(ai + FIELD_AI_ACTION_LATCH) == 0) {
+            func_0205440c(actor, 0);
         }
         goto done;
     default:
         goto done;
     }
 done:
-    func_02054018(r6);
+    func_02054018(actor);
 }
