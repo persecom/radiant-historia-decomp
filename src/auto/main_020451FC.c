@@ -313,9 +313,10 @@ void func_02045a78(void) {
 }
 
 void func_02045d84(void);
+/* Tear down the field scene, its subsystems, owned lists, and UI resources. */
 void func_02045b44(void) {
 s32 zero,one;
-u8 *next,*node;
+u8 *nextEntry,*entry;
 func_020eec70();func_020be844();func_020f4144();
 zero=0;
 func_0210829c(zero,zero,zero);func_020a3b84();
@@ -327,29 +328,29 @@ func_020bf414(zero);func_0210e290(zero);
 data_02162858[0]=zero;data_02162854=zero;
 data_02155984=data_0216242c;data_02162850=one;
 func_0210b894();data_02162850=zero;func_02066f9c();
-node=*(u8 **)(data_021600ac+0x8ac);
-while(node) {
-next=*(u8 **)(node+0xc);
-linked_list_remove(data_021600ac+0x8ac,node);
-func_0203be4c(*(void **)node);
-if(node)func_0210c5dc(node);
-node=next;
+entry=*(u8 **)(data_021600ac+FIELD_SCENE_OWNED_LIST);
+while(entry) {
+nextEntry=*(u8 **)(entry+0xc);
+linked_list_remove(data_021600ac+FIELD_SCENE_OWNED_LIST,entry);
+func_0203be4c(*(void **)entry);
+if(entry)func_0210c5dc(entry);
+entry=nextEntry;
 }
-node=*(u8 **)(data_021600ac+0x384);
-while(node) {
-next=*(u8 **)(node+0x38);
-linked_list_remove(data_021600ac+0x384,node);
-if(node)func_0210c5dc(node);
-node=next;
+entry=*(u8 **)(data_021600ac+FIELD_SCENE_LIST_384);
+while(entry) {
+nextEntry=*(u8 **)(entry+0x38);
+linked_list_remove(data_021600ac+FIELD_SCENE_LIST_384,entry);
+if(entry)func_0210c5dc(entry);
+entry=nextEntry;
 }
-if((*(u16 *)(data_021600ac+0x36e)&1)||(*(u16 *)(data_021600ac+0x36e)&2))func_020789ec();
-if(*(void **)(data_021600ac+0x3a8)) {func_0210c5dc(*(void **)(data_021600ac+0x3a8));*(s32 *)(data_021600ac+0x3a8)=zero;}
-if(*(void **)(data_021600ac+0x80)) {func_02046794(*(void **)(data_021600ac+0x80));data_021600ac[0x36c]=zero;}
+if((*(u16 *)(data_021600ac+FIELD_SCENE_FLAGS)&1)||(*(u16 *)(data_021600ac+FIELD_SCENE_FLAGS)&2))func_020789ec();
+if(*(void **)(data_021600ac+FIELD_SCENE_BUFFER)) {func_0210c5dc(*(void **)(data_021600ac+FIELD_SCENE_BUFFER));*(s32 *)(data_021600ac+FIELD_SCENE_BUFFER)=zero;}
+if(*(void **)(data_021600ac+FIELD_SCENE_ACTOR_MANAGER)) {func_02046794(*(void **)(data_021600ac+FIELD_SCENE_ACTOR_MANAGER));data_021600ac[FIELD_SCENE_ACTIVE]=zero;}
 *(s8 *)(data_02160204+0x86)=-1;func_020f5798();data_02160204[0x7a]=zero;
 func_02046bcc();func_02046600();
 if(data_021600ac) {
-u8 *obj=*(u8 **)(data_021600ac+0x78);
-(*(void (**)(void *))(obj+0xc))(obj);
+u8 *widget=*(u8 **)(data_021600ac+FIELD_SCENE_WIDGET);
+(*(void (**)(void *))(widget+0xc))(widget);
 func_02045d84();
 if(data_021600ac) {func_0210c5dc(data_021600ac);data_021600ac=(u8 *)zero;}
 }
