@@ -44,6 +44,15 @@ enum ActionOverlayLayout {
     ACTION_OVERLAY_DIGIT_COUNT = 4
 };
 
+/* Backup-message scene owns four text lines, each with a texture and text task. */
+enum BackupMessageLayout {
+    BACKUP_MESSAGE_STATE_SIZE = 0x188,
+    BACKUP_MESSAGE_LINE_COUNT = 4,
+    BACKUP_MESSAGE_LINE_STRIDE = 0x50,
+    BACKUP_MESSAGE_TEXT_WIDTH = 240,
+    BACKUP_MESSAGE_TEXT_HEIGHT = 16
+};
+
 /* Renderer state stacks retain 2D affine transforms in six 32-bit words. */
 typedef struct RendererAffineState { u32 words[6]; } RendererAffineState;
 enum RendererStateStackConstants {
