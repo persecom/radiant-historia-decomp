@@ -318,57 +318,58 @@ else *(u16 *)(obj+0x30)=p[0];
 }
 }
 
-void func_020c9000(u8 *p) {
-Table_020c9000 t=data_0214460c;
+void func_020c9000(u8 *list) {
+/* Update list selection and scroll position from buttons and touch dragging. */
+UiScrollButtonTable buttonBindings=data_0214460c;
 u8 action=0;
-u16 count=*(u16 *)(p+0x42),i;
-u8 *obj;
-for(i=0;i<2;i++) {
-Row_020c9000 *row=&((Row_020c9000 *)&t)[i];
-if(func_020c70c0(ui_child_list_get(*(void **)(p+0x30),row->id),row->mask)) {
-s16 pos,old; old=*(u16 *)(p+0x3e); pos=*(s16 *)(p+0x3a);
-if((s16)row->dir==1) ++*(u16 *)(p+0x3e);
-else if((s16)row->dir==2 && *(u16 *)(p+0x3e)) --*(u16 *)(p+0x3e);
-p[0x45]=1; func_020c9404(p);
-if(old!=*(u16 *)(p+0x3e)) *(s16 *)(p+0x3a)=pos+(s16)(*(u16 *)(p+0x3e)-old);
-func_020c9610(p);
+u16 itemCount=*(u16 *)(list+UI_SCROLL_ITEM_COUNT),buttonIndex;
+u8 *widget;
+for(buttonIndex=0;buttonIndex<2;buttonIndex++) {
+UiScrollButtonBinding *row=&((UiScrollButtonBinding *)&buttonBindings)[buttonIndex];
+if(func_020c70c0(ui_child_list_get(*(void **)(list+UI_SCROLL_CHILDREN),row->id),row->mask)) {
+s16 selection,previousFirstVisible; previousFirstVisible=*(u16 *)(list+UI_SCROLL_FIRST_VISIBLE); selection=*(s16 *)(list+UI_SCROLL_SELECTION);
+if((s16)row->dir==1) ++*(u16 *)(list+UI_SCROLL_FIRST_VISIBLE);
+else if((s16)row->dir==2 && *(u16 *)(list+UI_SCROLL_FIRST_VISIBLE)) --*(u16 *)(list+UI_SCROLL_FIRST_VISIBLE);
+list[UI_SCROLL_MOVED]=1; func_020c9404(list);
+if(previousFirstVisible!=*(u16 *)(list+UI_SCROLL_FIRST_VISIBLE)) *(s16 *)(list+UI_SCROLL_SELECTION)=selection+(s16)(*(u16 *)(list+UI_SCROLL_FIRST_VISIBLE)-previousFirstVisible);
+ui_scroll_list_position_thumb(list);
 }
 }
-obj=ui_child_list_get(*(void **)(p+0x30),2);
-p[0x45]=0;
-if(data_021628fa[0] && func_020c7420(obj)) {
-func_020c738c(obj,0,8); func_020c8f20(p); func_020c9610(p);
+widget=ui_child_list_get(*(void **)(list+UI_SCROLL_CHILDREN),2);
+list[UI_SCROLL_MOVED]=0;
+if(data_021628fa[0] && func_020c7420(widget)) {
+func_020c738c(widget,0,8); func_020c8f20(list); ui_scroll_list_position_thumb(list);
 }
 if(((u16 *)data_02162908)[2]) {
 if(data_021628f8) {
-if(!func_020c6fe4(obj)) {
-func_020c738c(obj,8,8);
-*(u16 *)(p+0x5c)=((u16 *)data_02162908)[0]; *(u16 *)(p+0x5e)=((u16 *)data_02162908)[1];
-*(s16 *)(p+0x58)=*(s16 *)(obj+0x3a); *(s16 *)(p+0x5a)=*(s16 *)(obj+0x3c);
+if(!func_020c6fe4(widget)) {
+func_020c738c(widget,8,8);
+*(u16 *)(list+UI_SCROLL_TOUCH_START_X)=((u16 *)data_02162908)[0]; *(u16 *)(list+UI_SCROLL_TOUCH_START_Y)=((u16 *)data_02162908)[1];
+*(s16 *)(list+UI_SCROLL_DRAG_START_X)=*(s16 *)(widget+0x3a); *(s16 *)(list+UI_SCROLL_DRAG_START_Y)=*(s16 *)(widget+0x3c);
 }
-} else if(func_020c7420(obj)) {
-u16 delta=0,newpos;
-func_020c96b4(p,obj); newpos=func_020c9744(p,obj);
-p[0x45]=1;
-if(*(u16 *)(p+0x3a)>=*(u16 *)(p+0x3e)) delta=*(u16 *)(p+0x3a)-*(u16 *)(p+0x3e);
-*(u16 *)(p+0x3e)=newpos;
-*(u16 *)(p+0x3a)=newpos+delta;
+} else if(func_020c7420(widget)) {
+u16 selectionOffset=0,firstVisible;
+func_020c96b4(list,widget); firstVisible=func_020c9744(list,widget);
+list[UI_SCROLL_MOVED]=1;
+if(*(u16 *)(list+UI_SCROLL_SELECTION)>=*(u16 *)(list+UI_SCROLL_FIRST_VISIBLE)) selectionOffset=*(u16 *)(list+UI_SCROLL_SELECTION)-*(u16 *)(list+UI_SCROLL_FIRST_VISIBLE);
+*(u16 *)(list+UI_SCROLL_FIRST_VISIBLE)=firstVisible;
+*(u16 *)(list+UI_SCROLL_SELECTION)=firstVisible+selectionOffset;
 }
 }
-if(data_021626a6&0x40) {obj=ui_child_list_get(*(void **)(p+0x30),1); action=2; func_020c7090(obj,action);}
-if(data_021626a6&0x80) {obj=ui_child_list_get(*(void **)(p+0x30),0); action=1; func_020c7090(obj,action);}
-p[0x56]=action; p[0x44]=0;
+if(data_021626a6&0x40) {widget=ui_child_list_get(*(void **)(list+UI_SCROLL_CHILDREN),1); action=2; func_020c7090(widget,action);}
+if(data_021626a6&0x80) {widget=ui_child_list_get(*(void **)(list+UI_SCROLL_CHILDREN),0); action=1; func_020c7090(widget,action);}
+list[UI_SCROLL_ACTION]=action; list[UI_SCROLL_SELECTION_CHANGED]=0;
 if(action==1) {
-++*(u16 *)(p+0x3a);
-if(count) {if(*(u16 *)(p+0x3a)>=count) {*(u16 *)(p+0x3a)=count-1; p[0x44]|=1;}}
-else *(u16 *)(p+0x3a)=0;
+++*(u16 *)(list+UI_SCROLL_SELECTION);
+if(itemCount) {if(*(u16 *)(list+UI_SCROLL_SELECTION)>=itemCount) {*(u16 *)(list+UI_SCROLL_SELECTION)=itemCount-1; list[UI_SCROLL_SELECTION_CHANGED]|=1;}}
+else *(u16 *)(list+UI_SCROLL_SELECTION)=0;
 } else if(action==2) {
-if(*(u16 *)(p+0x3a)) --*(u16 *)(p+0x3a);
-else {*(u16 *)(p+0x3a)=0; p[0x44]|=1;}
+if(*(u16 *)(list+UI_SCROLL_SELECTION)) --*(u16 *)(list+UI_SCROLL_SELECTION);
+else {*(u16 *)(list+UI_SCROLL_SELECTION)=0; list[UI_SCROLL_SELECTION_CHANGED]|=1;}
 }
-p[0x44]|=(u8)(*(u16 *)(p+0x3c)!=*(u16 *)(p+0x3a));
-if(p[0x44]) func_020c9348(p,*(u16 *)(p+0x3c)>*(u16 *)(p+0x3a));
-*(u16 *)(p+0x3c)=*(u16 *)(p+0x3a);
+list[UI_SCROLL_SELECTION_CHANGED]|=(u8)(*(u16 *)(list+UI_SCROLL_PREVIOUS_SELECTION)!=*(u16 *)(list+UI_SCROLL_SELECTION));
+if(list[UI_SCROLL_SELECTION_CHANGED]) func_020c9348(list,*(u16 *)(list+UI_SCROLL_PREVIOUS_SELECTION)>*(u16 *)(list+UI_SCROLL_SELECTION));
+*(u16 *)(list+UI_SCROLL_PREVIOUS_SELECTION)=*(u16 *)(list+UI_SCROLL_SELECTION);
 }
 
 void func_020c9348(u8 *arg0, s32 arg1) {
