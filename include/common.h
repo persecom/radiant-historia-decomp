@@ -15,6 +15,19 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+enum CameraIntroPhase {
+    CAMERA_INTRO_SETUP = 0, CAMERA_INTRO_IDLE = 1,
+    CAMERA_INTRO_FINISH_FADE = 2, CAMERA_INTRO_RESTART = 3,
+    CAMERA_INTRO_PREPARE_FADE = 4, CAMERA_INTRO_FADE = 5,
+    CAMERA_INTRO_EXIT = 6, CAMERA_INTRO_SHOW_ACTOR = 7
+};
+/* Shared camera state offsets used by the scripted intro. */
+enum CameraIntroConstants {
+    CAMERA_INTRO_FADE_FRAMES = 60,
+    CAMERA_INTRO_TIMER_OFFSET = 0xba,
+    CAMERA_INTRO_PHASE_OFFSET = 0xbe
+};
+
 /* Rotation tracks store a flags word followed by the key-index stream offset. */
 typedef struct {
     u32 flags;
