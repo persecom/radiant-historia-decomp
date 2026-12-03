@@ -15,6 +15,24 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Requested hit phases: normal, accumulation, then application of the accumulated total. */
+enum BattleRequestedHitMode {
+    BATTLE_HIT_MODE_NORMAL = 2,
+    BATTLE_HIT_MODE_ACCUMULATE = 3,
+    BATTLE_HIT_MODE_APPLY_TOTAL = 4
+};
+enum BattleHitResolutionLayout {
+    BATTLE_HIT_CONTEXT = 0x128,
+    BATTLE_HIT_SKILL = 8, BATTLE_HIT_SKILL_ARGUMENT = 12,
+    BATTLE_HIT_RESOLVED = 0x1c, BATTLE_HIT_MANUAL = 0x30,
+    BATTLE_HIT_PENDING_SOUND = 0x90,
+    BATTLE_HIT_EFFECT_X = 0x98, BATTLE_HIT_EFFECT_Y = 0x9c,
+    BATTLE_HIT_EFFECT_Z = 0xa0,
+    BATTLE_HIT_TARGET_NEXT = 24,
+    BATTLE_HIT_TARGET_FIRST = 16,
+    BATTLE_HIT_COMBO_ADD = 1, BATTLE_HIT_COMBO_COUNT = 8
+};
+
 /* Battle actor footprint occupies one cell, two columns, two rows, or a 2x2 block. */
 enum BattleFootprintLayout {
     BATTLE_FOOTPRINT_SINGLE = 0, BATTLE_FOOTPRINT_WIDE = 1,
