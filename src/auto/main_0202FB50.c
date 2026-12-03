@@ -164,31 +164,32 @@ extern s32 func_020f685c(void *, s32);
 extern s32 func_02109444(void *);
 extern void func_021093b0(void *);
 extern void func_021093f0(void *);
-void func_0203017c(s32 arg0, void *arg1, u16 arg2, s32 arg3) {
-    u8 *r4;
+/* Add the selected equipment CSV bonuses to either supported stat-record layout. */
+void func_0203017c(s32 alternateLayout, void *stats, u16 equipmentId, s32 unused) {
+    u8 *alternateStats;
     void *csv;
-    u8 *r6;
-    u16 i;
+    u8 *battleStats;
+    u16 resistanceIndex;
 
     csv = NULL;
-    r4 = NULL;
-    r6 = NULL;
+    alternateStats = NULL;
+    battleStats = NULL;
 
-    if (arg2 == 0) {
+    if (equipmentId == 0) {
         return;
     }
 
-    if (arg0 == 0) {
-        r6 = (u8 *)arg1;
+    if (alternateLayout == 0) {
+        battleStats = (u8 *)stats;
     } else {
-        r4 = (u8 *)arg1;
+        alternateStats = (u8 *)stats;
     }
 
-    if (arg2 >= 0x12d && arg2 <= 0x1a9) {
+    if (equipmentId >= EQUIPMENT_WEAPON_FIRST && equipmentId <= EQUIPMENT_WEAPON_LAST) {
         csv = func_021092d8(data_0214624c);
-    } else if (arg2 >= 0x208 && arg2 <= 0x26c) {
+    } else if (equipmentId >= EQUIPMENT_ARMOR_FIRST && equipmentId <= EQUIPMENT_ARMOR_LAST) {
         csv = func_021092d8(data_02146264);
-    } else if (arg2 >= 0x2bd && arg2 <= 0x31e) {
+    } else if (equipmentId >= EQUIPMENT_ACCESSORY_FIRST && equipmentId <= EQUIPMENT_ACCESSORY_LAST) {
         csv = func_021092d8(data_02146278);
     }
 
@@ -197,7 +198,7 @@ void func_0203017c(s32 arg0, void *arg1, u16 arg2, s32 arg3) {
     }
 
     while (1) {
-        if (arg2 == func_020f685c(csv, 0)) {
+        if (equipmentId == func_020f685c(csv, 0)) {
             break;
         }
         if (func_02109444(csv) == 0) {
@@ -212,28 +213,28 @@ void func_0203017c(s32 arg0, void *arg1, u16 arg2, s32 arg3) {
     func_021093f0(csv);
     func_021093f0(csv);
 
-    if (arg0 == 0) {
+    if (alternateLayout == 0) {
         func_021093f0(csv);
         func_021093f0(csv);
-        *(s16 *)(r6 + 0x1c) += (s16)func_020f685c(csv, 0);
-        *(s16 *)(r6 + 0x1e) += (s16)func_020f685c(csv, 0);
-        *(s16 *)(r6 + 0x20) += (s16)func_020f685c(csv, 0);
-        *(s16 *)(r6 + 0x22) += (s16)func_020f685c(csv, 0);
-        *(s16 *)(r6 + 0xa6) += (s16)func_020f685c(csv, 0);
-        *(s16 *)(r6 + 0xa8) += (s16)func_020f685c(csv, 0);
-        for (i = 0; i < 8; i++) {
-            *(s16 *)(r6 + i * 2 + 0xaa) += (s16)func_020f685c(csv, 0);
+        *(s16 *)(battleStats + 0x1c) += (s16)func_020f685c(csv, 0);
+        *(s16 *)(battleStats + 0x1e) += (s16)func_020f685c(csv, 0);
+        *(s16 *)(battleStats + 0x20) += (s16)func_020f685c(csv, 0);
+        *(s16 *)(battleStats + 0x22) += (s16)func_020f685c(csv, 0);
+        *(s16 *)(battleStats + 0xa6) += (s16)func_020f685c(csv, 0);
+        *(s16 *)(battleStats + 0xa8) += (s16)func_020f685c(csv, 0);
+        for (resistanceIndex = 0; resistanceIndex < 8; resistanceIndex++) {
+            *(s16 *)(battleStats + resistanceIndex * 2 + 0xaa) += (s16)func_020f685c(csv, 0);
         }
-        *(s16 *)(r6 + 0x24) = 0;
+        *(s16 *)(battleStats + 0x24) = 0;
     } else {
-        *(s16 *)(r4 + 0x24) += (s16)func_020f685c(csv, 0);
-        *(s16 *)(r4 + 0x26) += (s16)func_020f685c(csv, 0);
-        *(s16 *)(r4 + 0x28) += (s16)func_020f685c(csv, 0);
-        *(s16 *)(r4 + 0x2c) += (s16)func_020f685c(csv, 0);
-        *(s16 *)(r4 + 0x2a) += (s16)func_020f685c(csv, 0);
-        *(s16 *)(r4 + 0x2e) += (s16)func_020f685c(csv, 0);
-        *(s16 *)(r4 + 0x30) += (s16)func_020f685c(csv, 0);
-        *(s16 *)(r4 + 0x32) += (s16)func_020f685c(csv, 0);
+        *(s16 *)(alternateStats + 0x24) += (s16)func_020f685c(csv, 0);
+        *(s16 *)(alternateStats + 0x26) += (s16)func_020f685c(csv, 0);
+        *(s16 *)(alternateStats + 0x28) += (s16)func_020f685c(csv, 0);
+        *(s16 *)(alternateStats + 0x2c) += (s16)func_020f685c(csv, 0);
+        *(s16 *)(alternateStats + 0x2a) += (s16)func_020f685c(csv, 0);
+        *(s16 *)(alternateStats + 0x2e) += (s16)func_020f685c(csv, 0);
+        *(s16 *)(alternateStats + 0x30) += (s16)func_020f685c(csv, 0);
+        *(s16 *)(alternateStats + 0x32) += (s16)func_020f685c(csv, 0);
     }
 
     if (csv != NULL) {
