@@ -35,63 +35,64 @@ extern u8 *data_02160a6c;
 extern u32 gLcgState[3];
 extern u8 *func_02022558();
 extern void func_02025f84(void *, s32);
-s32 func_0205b710(u8 *arg0, s32 arg1)
+/* Apply HP/MP regeneration or consume one turn of a timed status, reporting whether it was active. */
+s32 func_0205b710(u8 *actor, s32 statusId)
 {
-    u8 *p;
+    u8 *status;
 
-    if (arg0 == NULL) {
+    if (actor == NULL) {
         return 0;
     }
-    if (*(u32 *)(*(u8 **)(arg0 + 0x118) + 0x70) == 0) {
+    if (*(u32 *)(*(u8 **)(actor + BATTLE_ACTOR_UNIT) + 0x70) == 0) {
         return 0;
     }
-    p = func_02022558(*(void **)(*(u8 **)(arg0 + 0x118) + 0x60), arg1);
-    if (p != NULL) {
-        switch (*(u16 *)p) {
-        case 0x98: {
-            s32 val;
-            val = ((*(s8 *)(p + 2) + (*(s16 *)(p + 4) + (*(s16 *)(*(u8 **)(arg0 + 0x118) + 0x2c) / 5))) * (s32)((u16)((((gLcgState[0] = gLcgState[1] * gLcgState[0] + gLcgState[2]) >> 16) * 4) >> 16) + 0x62)) / 100;
-            if (val >= *(s16 *)(p + 6)) {
-                val = (*(s16 *)(p + 6) * (s32)((u16)((((gLcgState[0] = gLcgState[1] * gLcgState[0] + gLcgState[2]) >> 16) * 4) >> 16) + 0x62)) / 100;
+    status = func_02022558(*(void **)(*(u8 **)(actor + BATTLE_ACTOR_UNIT) + 0x60), statusId);
+    if (status != NULL) {
+        switch (*(u16 *)status) {
+        case BATTLE_STATUS_REGENERATE_HP: {
+            s32 recoveredAmount;
+            recoveredAmount = ((*(s8 *)(status + 2) + (*(s16 *)(status + 4) + (*(s16 *)(*(u8 **)(actor + BATTLE_ACTOR_UNIT) + 0x2c) / 5))) * (s32)((u16)((((gLcgState[0] = gLcgState[1] * gLcgState[0] + gLcgState[2]) >> 16) * 4) >> 16) + 0x62)) / 100;
+            if (recoveredAmount >= *(s16 *)(status + 6)) {
+                recoveredAmount = (*(s16 *)(status + 6) * (s32)((u16)((((gLcgState[0] = gLcgState[1] * gLcgState[0] + gLcgState[2]) >> 16) * 4) >> 16) + 0x62)) / 100;
             } else {
-                val = (val * (s32)((u16)((((gLcgState[0] = gLcgState[1] * gLcgState[0] + gLcgState[2]) >> 16) * 4) >> 16) + 0x62)) / 100;
+                recoveredAmount = (recoveredAmount * (s32)((u16)((((gLcgState[0] = gLcgState[1] * gLcgState[0] + gLcgState[2]) >> 16) * 4) >> 16) + 0x62)) / 100;
             }
-            *(s32 *)(*(u8 **)(arg0 + 0x118) + 4) += val;
-            if (*(s32 *)(*(u8 **)(arg0 + 0x118) + 4) > *(s32 *)(*(u8 **)(arg0 + 0x118) + 8)) {
-                *(s32 *)(*(u8 **)(arg0 + 0x118) + 4) = *(s32 *)(*(u8 **)(arg0 + 0x118) + 8);
+            *(s32 *)(*(u8 **)(actor + BATTLE_ACTOR_UNIT) + 4) += recoveredAmount;
+            if (*(s32 *)(*(u8 **)(actor + BATTLE_ACTOR_UNIT) + 4) > *(s32 *)(*(u8 **)(actor + BATTLE_ACTOR_UNIT) + 8)) {
+                *(s32 *)(*(u8 **)(actor + BATTLE_ACTOR_UNIT) + 4) = *(s32 *)(*(u8 **)(actor + BATTLE_ACTOR_UNIT) + 8);
             }
-            func_020bfd78(0x80, 0x60, 1, 7, val, arg0, *(u16 *)(arg0 + 0x90), 0);
+            func_020bfd78(0x80, 0x60, 1, 7, recoveredAmount, actor, *(u16 *)(actor + 0x90), 0);
             return 1;
         }
 
-        case 0x99: {
-            s32 val;
-            val = (((*(s8 *)(p + 2) / 10) + (*(s16 *)(p + 4) + (*(s16 *)(*(u8 **)(arg0 + 0x118) + 0x2c) / 50))) * (s32)((u16)((((gLcgState[0] = gLcgState[1] * gLcgState[0] + gLcgState[2]) >> 16) * 4) >> 16) + 0x62)) / 100;
-            if (val >= *(s16 *)(p + 6)) {
-                val = (*(s16 *)(p + 6) * (s32)((u16)((((gLcgState[0] = gLcgState[1] * gLcgState[0] + gLcgState[2]) >> 16) * 4) >> 16) + 0x62)) / 100;
+        case BATTLE_STATUS_REGENERATE_MP: {
+            s32 recoveredAmount;
+            recoveredAmount = (((*(s8 *)(status + 2) / 10) + (*(s16 *)(status + 4) + (*(s16 *)(*(u8 **)(actor + BATTLE_ACTOR_UNIT) + 0x2c) / 50))) * (s32)((u16)((((gLcgState[0] = gLcgState[1] * gLcgState[0] + gLcgState[2]) >> 16) * 4) >> 16) + 0x62)) / 100;
+            if (recoveredAmount >= *(s16 *)(status + 6)) {
+                recoveredAmount = (*(s16 *)(status + 6) * (s32)((u16)((((gLcgState[0] = gLcgState[1] * gLcgState[0] + gLcgState[2]) >> 16) * 4) >> 16) + 0x62)) / 100;
             } else {
-                val = (val * (s32)((u16)((((gLcgState[0] = gLcgState[1] * gLcgState[0] + gLcgState[2]) >> 16) * 4) >> 16) + 0x62)) / 100;
+                recoveredAmount = (recoveredAmount * (s32)((u16)((((gLcgState[0] = gLcgState[1] * gLcgState[0] + gLcgState[2]) >> 16) * 4) >> 16) + 0x62)) / 100;
             }
-            *(s16 *)(*(u8 **)(arg0 + 0x118) + 0xc) += (s16)val;
-            if (*(s16 *)(*(u8 **)(arg0 + 0x118) + 0xc) > *(s16 *)(*(u8 **)(arg0 + 0x118) + 0xe)) {
-                *(s16 *)(*(u8 **)(arg0 + 0x118) + 0xc) = *(s16 *)(*(u8 **)(arg0 + 0x118) + 0xe);
+            *(s16 *)(*(u8 **)(actor + BATTLE_ACTOR_UNIT) + 0xc) += (s16)recoveredAmount;
+            if (*(s16 *)(*(u8 **)(actor + BATTLE_ACTOR_UNIT) + 0xc) > *(s16 *)(*(u8 **)(actor + BATTLE_ACTOR_UNIT) + 0xe)) {
+                *(s16 *)(*(u8 **)(actor + BATTLE_ACTOR_UNIT) + 0xc) = *(s16 *)(*(u8 **)(actor + BATTLE_ACTOR_UNIT) + 0xe);
             }
-            func_020bfd78(0x80, 0x60, 1, 8, val, arg0, *(u16 *)(arg0 + 0x90), 0);
+            func_020bfd78(0x80, 0x60, 1, 8, recoveredAmount, actor, *(u16 *)(actor + 0x90), 0);
             return 1;
         }
 
         case 0x9c:
         case 0x9d:
         case 0x9e: {
-            s32 ret = 1;
-            if (*(s16 *)(p + 4) < 1) {
-                ret = 0;
+            s32 wasActive = 1;
+            if (*(s16 *)(status + 4) < 1) {
+                wasActive = 0;
             }
-            *(s16 *)(p + 4) -= 1;
-            if (*(s16 *)(p + 4) <= 0) {
-                func_02025f84(arg0, arg1);
+            *(s16 *)(status + 4) -= 1;
+            if (*(s16 *)(status + 4) <= 0) {
+                func_02025f84(actor, statusId);
             }
-            return ret;
+            return wasActive;
         }
 
         case 0x87:
