@@ -687,6 +687,21 @@ enum BattleDepthObjectKind {
     BATTLE_DEPTH_ACTOR = 1,
     BATTLE_DEPTH_EFFECT = 2
 };
+/* Battle party sprite strip: controller, node, and render-descriptor offsets. */
+enum BattlePartyStripLayout {
+    BATTLE_PARTY_STRIP_NODES = 0x40,
+    BATTLE_PARTY_STRIP_FLASH_FRAME = 0x1e4,
+    BATTLE_PARTY_STRIP_FLASH_TIMER = 0x1e5,
+    BATTLE_PARTY_NODE_SHAKE_TIMER = 8,
+    BATTLE_PARTY_NODE_SPRITE = 0x1c,
+    BATTLE_PARTY_NODE_NEXT = 0x24,
+    BATTLE_PARTY_SPRITE_FLASH_FRAME = 0x28,
+    BATTLE_PARTY_SPRITE_FLASH_ENABLED = 0x29,
+    BATTLE_PARTY_Y_NORMAL = 0x9e,
+    BATTLE_PARTY_Y_HIDDEN = 0xc1,
+    BATTLE_PARTY_Y_RAISED = 0x94
+};
+
 enum PartyMenuWidgetFlags { MENU_WIDGET_TOUCHED = 2, MENU_WIDGET_ACTIVATED = 4 };
 enum PartyMenuInputMask {
     MENU_INPUT_CONFIRM = 1, MENU_INPUT_CANCEL = 2,
