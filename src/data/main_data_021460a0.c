@@ -1,4 +1,4 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-char data_021460a0[4] = "mwi";
+char gBtlMotionTokMwi[4] = "mwi";
