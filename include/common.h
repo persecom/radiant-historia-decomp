@@ -15,6 +15,13 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Dotted menu links skip points within four pixels of either exclusion center. */
+enum UiDottedLinkConstants {
+    UI_LINK_EXCLUSION_RADIUS = 0x4000,
+    UI_LINK_TEXTURE_NORMAL = 24, UI_LINK_TEXTURE_ALTERNATE = 25,
+    UI_QUAD_EXTRA_HALFWORD = 10
+};
+
 /* Enemy setup CSV selection uses up to twenty percentage-weighted entries. */
 enum EnemySetupSelectionConstants {
     ENEMY_SETUP_PATH_BYTES = 64, ENEMY_SETUP_WEIGHT_COUNT = 20,
