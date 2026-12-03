@@ -1,0 +1,25 @@
+#ifndef BATTLE_TURN_CONDITIONS_H
+#define BATTLE_TURN_CONDITIONS_H
+
+/* Turn-order condition IDs dispatched by the battle script evaluator.
+ * Side values are the byte at actor battle-stats +0; unknown counters
+ * retain their offsets until their gameplay meaning is established. */
+enum BattleTurnCondition {
+    BATTLE_TURN_PREV_SIDE1_BEFORE_SELF = 3,
+    BATTLE_TURN_PREV_SIDE1_COUNT = 4,
+    BATTLE_TURN_NEXT_SIDE0_RUN_COUNT = 5,
+    BATTLE_TURN_NEXT_SIDE1_BEFORE_SELF = 8,
+    BATTLE_TURN_NEXT_SIDE1_COUNT = 9,
+    BATTLE_TURN_PREV_EMPTY_OR_SIDE0 = 19,
+    BATTLE_TURN_NEXT_EMPTY_OR_SIDE0 = 20,
+    BATTLE_TURN_COUNTER20_MULTIPLE = 21,
+    BATTLE_TURN_COUNTER20_EQUALS = 22,
+    BATTLE_TURN_SELF_IN_NEXT_SIDE1_RUN = 23,
+    BATTLE_TURN_SELF_OUTSIDE_NEXT_SIDE1_RUN = 24,
+    BATTLE_TURN_FLAG40_SET = 25,
+    BATTLE_TURN_FLAG40_CLEAR = 26,
+    BATTLE_TURN_COUNTER24_EQUALS = 27,
+    BATTLE_TURN_COUNTER24_AT_LEAST = 28
+};
+
+#endif
