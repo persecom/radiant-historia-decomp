@@ -74,30 +74,32 @@ double func_0201abc4(double x) {
 }
 
 double func_0201b2f4(double x) {
-s32 hx=((s32 *)&x)[1];
-s32 lx=((s32 *)&x)[0];
-s32 k=0;
-s32 i;
-double y,z,l;
-if(hx<0x00100000) {
-if(((hx&0x7fffffff)|lx)==0) {
-data_02160034=33;
-return _ddiv(-18014398509481984.0,data_02160044);
-}
-if(hx<0) {
-data_02160034=33;
-return _ddiv(_dsub(x,x),data_02160044);
-}
-k-=54;
-x=_dmul(x,18014398509481984.0);
-hx=((s32 *)&x)[1];
-}
-if(hx>=0x7ff00000) return _dadd(x,x);
-k+=(hx>>20)-1023;
-i=(k&0x80000000)>>31;
-hx=(hx&0x000fffff)|((1023-i)<<20);
-y=(double)(k+i);
-((s32 *)&x)[1]=hx;
-z=y*3.694239077158931e-13 + 0.4342944819032518*func_0201e6a8(x);
-return z+y*0.30102999566361177;
+    /* Compute log10(x) by reducing its binary exponent and evaluating log of the mantissa. */
+    s32 highWord = ((s32 *)&x)[1];
+    s32 lowWord = ((s32 *)&x)[0];
+    s32 exponent = 0;
+    s32 negativeExponent;
+    double exponentValue, logMantissa, unused;
+    if (highWord < DOUBLE_HIGH_MIN_NORMAL) {
+        if (((highWord & DOUBLE_HIGH_ABS_MASK) | lowWord) == 0) {
+            data_02160034 = MATH_DOMAIN_ERROR;
+            return _ddiv(-18014398509481984.0, data_02160044);
+        }
+        if (highWord < 0) {
+            data_02160034 = MATH_DOMAIN_ERROR;
+            return _ddiv(_dsub(x, x), data_02160044);
+        }
+        exponent -= 54;
+        x = _dmul(x, 18014398509481984.0);
+        highWord = ((s32 *)&x)[1];
+    }
+    if (highWord >= DOUBLE_HIGH_INFINITY) return _dadd(x, x);
+    exponent += (highWord >> DOUBLE_EXPONENT_SHIFT) - DOUBLE_EXPONENT_BIAS;
+    negativeExponent = (exponent & 0x80000000) >> 31;
+    highWord = (highWord & DOUBLE_HIGH_FRACTION_MASK) |
+               ((DOUBLE_EXPONENT_BIAS - negativeExponent) << DOUBLE_EXPONENT_SHIFT);
+    exponentValue = (double)(exponent + negativeExponent);
+    ((s32 *)&x)[1] = highWord;
+    logMantissa = exponentValue * 3.694239077158931e-13 + 0.4342944819032518 * func_0201e6a8(x);
+    return logMantissa + exponentValue * 0.30102999566361177;
 }
