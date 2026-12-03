@@ -89,6 +89,7 @@ enum DoubleWordConstants {
     MATH_DOMAIN_ERROR = 33
 };
 
+/* Linked actor parts share bit 12 of the actor flags; its rendering meaning is unknown. */
 enum ActorLinkedPartFlags {
     ACTOR_FLAGS_OFFSET = 0x80,
     ACTOR_FLAG_1000 = 0x1000
