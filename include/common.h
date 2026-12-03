@@ -15,6 +15,18 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Archive command dispatch uses the FSFile request and archive procedure table. */
+enum FSCommandDispatchConstants {
+    FS_COMMAND_COUNT = 35,
+    FS_RESULT_UNSUPPORTED = 4,
+    FS_RESULT_ASYNC = 0x100,
+    FS_FILE_SYNC = 4,
+    FS_FILE_ARCHIVE_OFFSET = 8,
+    FS_FILE_FLAGS_OFFSET = 0xc,
+    FS_FILE_ARGUMENTS_OFFSET = 0x10,
+    FS_ARCHIVE_PROCEDURES_OFFSET = 0x24
+};
+
 /* Buffered file reader uses 2 KiB sectors and a vtable-backed destination queue. */
 /* Event script tasks retain raw offsets where related object types remain unknown. */
 /* Geometry command payloads use signed halfword coordinates and dimensions. */
