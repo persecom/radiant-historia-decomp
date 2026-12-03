@@ -27,6 +27,15 @@ typedef struct Elem_02089220 {
     s16 field;
     u8 pad[0x3e];
 } Elem_02089220;
+/* Party menu records have a 26-byte stride. The flag view reaches the following record. */
+typedef struct { u8 pad[0x1a]; s16 flags; } PartyMenuFlagView;
+typedef struct { u8 bytes[0x1a]; } PartyMenuItem;
+enum PartyMenuWidgetFlags { MENU_WIDGET_TOUCHED = 2, MENU_WIDGET_ACTIVATED = 4 };
+enum PartyMenuInputMask {
+    MENU_INPUT_CONFIRM = 1, MENU_INPUT_CANCEL = 2,
+    MENU_INPUT_RIGHT = 0x10, MENU_INPUT_LEFT = 0x20,
+    MENU_INPUT_UP = 0x40, MENU_INPUT_DOWN = 0x80
+};
 #define TRUE 1
 extern void func_0200e314();
 #define FALSE 0
