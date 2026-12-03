@@ -34,4 +34,18 @@ extern void func_0200e314();
 #define NULL ((void*)0)
 #endif
 
+/* Radiant Historia 3x3 battle grid (cells 0-8). */
+#define BATTLE_GRID_FREE       (-1)
+#define BATTLE_GRID_TAKEN      1
+#define BATTLE_GRID_PLACED     (-1) /* unit status: successfully occupied */
+#define BATTLE_GRID_BLOCKED    26   /* unit status: needs free-slot search */
+
+enum BattleGridShape {
+    BATTLE_GRID_SHAPE_1x1 = 0,
+    BATTLE_GRID_SHAPE_2H  = 1, /* two cells horizontal */
+    BATTLE_GRID_SHAPE_2V  = 2, /* two cells vertical (anchor + cell-3) */
+    BATTLE_GRID_SHAPE_2x2 = 3,
+    BATTLE_GRID_SHAPE_NONE = 4
+};
+
 #endif
