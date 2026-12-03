@@ -201,142 +201,143 @@ s32 func_020df9fc(void) {
     return func_020e291c();
 }
 
+/* Draws battle UI overlays (buttons, unit markers, prompts) based on mode flags. */
 void battle_ui_draw(void) {
-    u8 *g = data_02160a74;
-    UnkBuf10_020dfa0c buf = data_02144984;
+    u8 *battle = data_02160a74;
+    UnkBuf10_020dfa0c sprite = data_02144984;
     s32 one = 1;
     s32 zero = 0;
-    s32 val = 3;
-    u8 *node, *p, *pa, *pb;
-    u16 v;
+    s32 slot3 = 3;
+    u8 *node, *actors, *unit, *unit_data;
+    u16 stage;
     s32 arg;
 
-    if (g == NULL) return;
+    if (battle == NULL) return;
 
-    for (node = *(u8 **)(g + 0x40); node != NULL; node = *(u8 **)(node + 0x24)) {
-        pa = *(u8 **)(node + 0x18);
-        pb = *(u8 **)(node + 0x1c);
-        if (pa != NULL && *(u8 **)(pa + 0x118) != NULL)
-            func_020a3d8c(pb, *(u8 **)(pa + 0x118));
+    for (node = *(u8 **)(battle + 0x40); node != NULL; node = *(u8 **)(node + 0x24)) {
+        unit = *(u8 **)(node + 0x18);
+        unit_data = *(u8 **)(node + 0x1c);
+        if (unit != NULL && *(u8 **)(unit + 0x118) != NULL)
+            func_020a3d8c(unit_data, *(u8 **)(unit + 0x118));
     }
 
-    if (*(u32 *)(g + 0x58) & 0x1000) {func_020e3a9c();
+    if (*(u32 *)(battle + 0x58) & 0x1000) {func_020e3a9c();
 
-    v = *(u8 *)(*(u8 **)data_02160244 + 0x8c);
-    if (v == 0) {
-        if (!(*(u16 *)(g + 0x1b0) & 0x80)) goto skip1;
-        func_020e410c(buf.unk, 0x2c8, 0);
+    stage = *(u8 *)(*(u8 **)data_02160244 + 0x8c);
+    if (stage == 0) {
+        if (!(*(u16 *)(battle + 0x1b0) & 0x80)) goto skip1;
+        func_020e410c(sprite.unk, 0x2c8, 0);
     } else {
-        if (v != 1) goto skip1;
-        func_020e410c(buf.unk, 0x2c8, 1);
+        if (stage != 1) goto skip1;
+        func_020e410c(sprite.unk, 0x2c8, 1);
     }
 skip1:
-    if (*(s16 *)(g + 0xc8) >= 1 && (*(u16 *)(g + 0x1b0) & 0x100) && !(*(u8 *)(g + 0x1c0) & 1)) {
-        if (func_020df38c(3, 0x8000)) func_020e4028(buf.unk, 1, 0x2c6, 1);
-        else func_020e4028(buf.unk, 0, 0x2c6, 1);
+    if (*(s16 *)(battle + 0xc8) >= 1 && (*(u16 *)(battle + 0x1b0) & 0x100) && !(*(u8 *)(battle + 0x1c0) & 1)) {
+        if (func_020df38c(3, 0x8000)) func_020e4028(sprite.unk, 1, 0x2c6, 1);
+        else func_020e4028(sprite.unk, 0, 0x2c6, 1);
     }
-    if (*(u16 *)(g + 0x1b0) & 0x200) func_020e419c(buf.unk, 0x2c8);
+    if (*(u16 *)(battle + 0x1b0) & 0x200) func_020e419c(sprite.unk, 0x2c8);
 
     }
-    if (*(u32 *)(g + 0x58) & 2) {func_020e3310();
-    if (*(u16 *)(g + 0x1b8) & 0x40) {
-        if (func_020df38c(3, 1)) func_020e4028(buf.unk, 1, 0x2c8, 2);
-        else func_020e4028(buf.unk, 0, 0x2c8, 2);
+    if (*(u32 *)(battle + 0x58) & 2) {func_020e3310();
+    if (*(u16 *)(battle + 0x1b8) & 0x40) {
+        if (func_020df38c(3, 1)) func_020e4028(sprite.unk, 1, 0x2c8, 2);
+        else func_020e4028(sprite.unk, 0, 0x2c8, 2);
     }
-    if (*(u16 *)(g + 0x1b8) & 0x80) func_020e419c(buf.unk, 0x2c8);
+    if (*(u16 *)(battle + 0x1b8) & 0x80) func_020e419c(sprite.unk, 0x2c8);
 
     }
-    if (*(u32 *)(g + 0x58) & 0x100) {
-        if (*(u16 *)(g + 0x1ba) & 1) {
-            if (func_020df38c(val, 0x100)) func_020e4028(buf.unk, 1, 0x2c6, val);
-            else func_020e4028(buf.unk, 0, 0x2c6, val);
+    if (*(u32 *)(battle + 0x58) & 0x100) {
+        if (*(u16 *)(battle + 0x1ba) & 1) {
+            if (func_020df38c(slot3, 0x100)) func_020e4028(sprite.unk, 1, 0x2c6, slot3);
+            else func_020e4028(sprite.unk, 0, 0x2c6, slot3);
         }
-        if (*(u16 *)(g + 0x1ba) & 4)
-            func_020e419c(buf.unk, 0x2c8);
+        if (*(u16 *)(battle + 0x1ba) & 4)
+            func_020e419c(sprite.unk, 0x2c8);
 
-    func_020e421c(buf.unk);
+    func_020e421c(sprite.unk);
 
     *(volatile u32 *)0x40004a4 = 0x1f00c0;
     func_020a3bbc(0x48);
-    buf.unk[1] = zero;
-    buf.unk[2] = zero;
-    buf.unk[3] = 0x40;
-    buf.unk[4] = 0x20;
-    buf.unk[8] = 0x40;
-    buf.unk[9] = 0x20;
-    buf.unk[7] = 0x2b9;
+    sprite.unk[1] = zero;
+    sprite.unk[2] = zero;
+    sprite.unk[3] = 0x40;
+    sprite.unk[4] = 0x20;
+    sprite.unk[8] = 0x40;
+    sprite.unk[9] = 0x20;
+    sprite.unk[7] = 0x2b9;
     {u8 *node;
-    p = data_02160a6c;
-    for (node = *(u8 **)(p + 0x70); node != NULL; node = *(u8 **)(node + 0x13c)) {
+    actors = data_02160a6c;
+    for (node = *(u8 **)(actors + 0x70); node != NULL; node = *(u8 **)(node + 0x13c)) {
         if (*(u32 *)(node + 0x80) & 0x1000) {
-            buf.unk[5] = (s16)(*(u32 *)(node + 0xfc) - 0x20);
-            buf.unk[6] = (s16)(*(u32 *)(node + 0x100) - 0x40);
-            v = *(u16 *)(node + 0x90);
-            if (v < 3) buf.unk[7] = (s16)(v + 0xb9 + 0x200);else buf.unk[7]=0x2b9;
-            func_021098ac(buf.unk);
+            sprite.unk[5] = (s16)(*(u32 *)(node + 0xfc) - 0x20);
+            sprite.unk[6] = (s16)(*(u32 *)(node + 0x100) - 0x40);
+            stage = *(u16 *)(node + 0x90);
+            if (stage < 3) sprite.unk[7] = (s16)(stage + 0xb9 + 0x200);else sprite.unk[7]=0x2b9;
+            func_021098ac(sprite.unk);
         }
     }
     }
 
     }
-    if (*(u32 *)(g + 0x58) & 0x2000) func_020e1bc4(0x1f4, zero);
-    if (*(u32 *)(g + 0x58) & 0x80000) func_020e1bc4(0x1f4, one);
+    if (*(u32 *)(battle + 0x58) & 0x2000) func_020e1bc4(0x1f4, zero);
+    if (*(u32 *)(battle + 0x58) & 0x80000) func_020e1bc4(0x1f4, one);
 
-    if ((*(u32 *)(g + 0x58) & 0x4000) && !(*(u8 *)(g + 0x1cb) & 2) &&
+    if ((*(u32 *)(battle + 0x58) & 0x4000) && !(*(u8 *)(battle + 0x1cb) & 2) &&
         *(u32 *)(*(u8 **)(data_02160a74 + 0x80) + 0x7c) == 1) {
         *(volatile u32 *)0x40004a4 = 0x1f00c0;
         func_020e3f30(zero, -6, 0x2cc);
     }
 
-    if (!(*(u8 *)(g + 0x1c0) & 4) && (*(u8 *)(g + 0x1c0) & 1)) {
+    if (!(*(u8 *)(battle + 0x1c0) & 4) && (*(u8 *)(battle + 0x1c0) & 1)) {
         *(volatile u32 *)0x40004a4 = 0x1f00c0;
-        val = zero;
+        slot3 = zero;
         func_020a3bbc(0x62);
-        if (*(u8 *)(g + 0x1c0) & 2) {
+        if (*(u8 *)(battle + 0x1c0) & 2) {
             func_020a3bbc(0x63);
-            val = one;
+            slot3 = one;
         }
-        buf.unk[1] = zero;
-        buf.unk[2] = zero;
-        buf.unk[3] = 0x4c;
-        buf.unk[4] = 0xe;
-        buf.unk[8] = 0x4c;
-        buf.unk[9] = 0xe;
-        buf.unk[7] = 0x2cc;
-        buf.unk[5] = (s16)(val + 6);
-        buf.unk[6] = (s16)(val + 5);
-        func_021098ac(buf.unk);
+        sprite.unk[1] = zero;
+        sprite.unk[2] = zero;
+        sprite.unk[3] = 0x4c;
+        sprite.unk[4] = 0xe;
+        sprite.unk[8] = 0x4c;
+        sprite.unk[9] = 0xe;
+        sprite.unk[7] = 0x2cc;
+        sprite.unk[5] = (s16)(slot3 + 6);
+        sprite.unk[6] = (s16)(slot3 + 5);
+        func_021098ac(sprite.unk);
     }
 
-    if (*(u32 *)(g + 0x58) & 0x100000) {
+    if (*(u32 *)(battle + 0x58) & 0x100000) {
         func_020e441c();
-        if (*(u16 *)(g + 0x1b8) & 0x40) {
-            if (func_020df38c(3, one)) func_020e4028(buf.unk, 1, 0x2c6, 4);
-            else func_020e4028(buf.unk, 0, 0x2c6, 4);
+        if (*(u16 *)(battle + 0x1b8) & 0x40) {
+            if (func_020df38c(3, one)) func_020e4028(sprite.unk, 1, 0x2c6, 4);
+            else func_020e4028(sprite.unk, 0, 0x2c6, 4);
         }
-        if (*(u16 *)(g + 0x1b8) & 0x80) func_020e419c(buf.unk, 0x2c8);
+        if (*(u16 *)(battle + 0x1b8) & 0x80) func_020e419c(sprite.unk, 0x2c8);
     }
 
-    if (*(u32 *)(g + 0x58) & 0x200000) {
-        func_020e421c(buf.unk);
+    if (*(u32 *)(battle + 0x58) & 0x200000) {
+        func_020e421c(sprite.unk);
         func_020e441c();
-        if (func_020df38c(3, one)) func_020e4028(buf.unk, 1, 0x2c6, 4);
-        else func_020e4028(buf.unk, 0, 0x2c6, 4);
-        if (*(u16 *)(g + 0x1b8) & 0x80) func_020e419c(buf.unk, 0x2c8);
+        if (func_020df38c(3, one)) func_020e4028(sprite.unk, 1, 0x2c6, 4);
+        else func_020e4028(sprite.unk, 0, 0x2c6, 4);
+        if (*(u16 *)(battle + 0x1b8) & 0x80) func_020e419c(sprite.unk, 0x2c8);
     }
 
-    if (*(u8 *)(g + 0x1cb) & 1) func_020e1d08((u16)(s8)*(u8 *)(g + 0x1cc));
-    if (*(u8 *)(g + 0x1cb) & 2) {
+    if (*(u8 *)(battle + 0x1cb) & 1) func_020e1d08((u16)(s8)*(u8 *)(battle + 0x1cc));
+    if (*(u8 *)(battle + 0x1cb) & 2) {
         *(volatile u32 *)0x40004a4 = 0x1f0080;
         func_020e3f30(zero, -0x60, 0x2ce);
     }
 
-    if (*(u16 *)(g + 0x9c) != 0x1b) return;
-    if (*(s16 *)(g + 0xc8) < 1) return;
+    if (*(u16 *)(battle + 0x9c) != 0x1b) return;
+    if (*(s16 *)(battle + 0xc8) < 1) return;
     if (func_020df38c(3, one)) {
-        func_020e4028(buf.unk, 1, 0x2c6, one);
+        func_020e4028(sprite.unk, 1, 0x2c6, one);
     } else {
-        func_020e4028(buf.unk, 0, 0x2c6, one);
+        func_020e4028(sprite.unk, 0, 0x2c6, one);
     }
 }
 
