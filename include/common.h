@@ -655,6 +655,15 @@ enum FieldControllerLayout {
     FIELD_CONTROLLER_TOUCH_MODE = 0x6e4
 };
 /* Scene transition opening: source marker, spawned model, and two camera tracks. */
+/* Dialogue input flags and the blinking advance prompt in its window. */
+enum DialogueAdvanceLayout {
+    DIALOGUE_TEXT_RUN = 0x4c, DIALOGUE_TEXT_REMAINING = 0x60,
+    DIALOGUE_PAGE_INDEX = 0x100, DIALOGUE_FLAGS = 0x108,
+    DIALOGUE_PROMPT_FLAGS = 0x10c, DIALOGUE_PROMPT_FRAME = 0x10e,
+    DIALOGUE_INPUT_ENABLED = 1, DIALOGUE_PAGE_REVEALED = 2,
+    DIALOGUE_FINISHED = 4, DIALOGUE_LAST_PAGE = 8,
+    DIALOGUE_PROMPT_VISIBLE = 0x40, DIALOGUE_PROMPT_PERIOD = 30
+};
 enum SceneOpeningSetup {
     SCENE_OPENING_MARKER_ID = 0x3e4, SCENE_OPENING_MODEL_ID = 0x2764,
     SCENE_OPENING_INSTANCE_ID = 0x1f5,
