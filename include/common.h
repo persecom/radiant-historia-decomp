@@ -30,6 +30,11 @@ typedef struct Elem_02089220 {
 /* Party menu records have a 26-byte stride. The flag view reaches the following record. */
 typedef struct { u8 pad[0x1a]; s16 flags; } PartyMenuFlagView;
 typedef struct { u8 bytes[0x1a]; } PartyMenuItem;
+/* Object kinds stored in the transient battle depth-ranking list. */
+enum BattleDepthObjectKind {
+    BATTLE_DEPTH_ACTOR = 1,
+    BATTLE_DEPTH_EFFECT = 2
+};
 enum PartyMenuWidgetFlags { MENU_WIDGET_TOUCHED = 2, MENU_WIDGET_ACTIVATED = 4 };
 enum PartyMenuInputMask {
     MENU_INPUT_CONFIRM = 1, MENU_INPUT_CANCEL = 2,
