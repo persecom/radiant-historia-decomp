@@ -315,12 +315,13 @@ void func_020e43e4(u16 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 extern const UnkBuf10_020e3f30 data_021449ac;
+/* Draw the battle command panel, including pressed button offsets and the selected label. */
 void func_020e441c(void)
 {
-    UnkBuf10_020e3f30 buf = data_021449ac;
-    s32 w;
-    s32 x;
-    s32 y;
+    TexturedQuadCommand quad = data_021449ac;
+    s32 centerWidth;
+    s32 pressedOffsetX;
+    s32 pressedOffsetY;
 
     *(volatile u32 *)0x040004a4 = 0x1f00c0;
     if (*(u32 *)(data_02160a74 + 0x58) & 0x4000) {
@@ -328,124 +329,124 @@ void func_020e441c(void)
     }
 
     func_020a3bbc(0x11);
-    buf.data[1] = 0x24;
-    buf.data[2] = 0x12;
-    buf.data[3] = 0x11;
-    buf.data[4] = 0x11;
-    buf.data[8] = 0x11;
-    buf.data[9] = 0x11;
-    buf.data[5] = 4;
-    buf.data[6] = 3;
-    func_021098ac(&buf);
+    quad.data[QUAD_SOURCE_X] = 0x24;
+    quad.data[QUAD_SOURCE_Y] = 0x12;
+    quad.data[QUAD_SOURCE_WIDTH] = 0x11;
+    quad.data[QUAD_SOURCE_HEIGHT] = 0x11;
+    quad.data[QUAD_WIDTH] = 0x11;
+    quad.data[QUAD_HEIGHT] = 0x11;
+    quad.data[QUAD_X] = 4;
+    quad.data[QUAD_Y] = 3;
+    func_021098ac(&quad);
 
     if (func_020df38c(3, 0x80000) != 0) {
         func_020a3bbc(0x4e);
-        x = 1;
+        pressedOffsetX = 1;
     } else {
         func_020a3bbc(0x4d);
-        x = 0;
+        pressedOffsetX = 0;
     }
-    func_020e3db4((u16 *)&buf, (s16)(x + 0xb), (s16)(x + 0x2f));
+    func_020e3db4((u16 *)&quad, (s16)(pressedOffsetX + 0xb), (s16)(pressedOffsetX + 0x2f));
 
     if (func_020df38c(3, 0x80000) != 0) {
         func_020a3bbc(0x6a);
-        x = 1;
+        pressedOffsetX = 1;
     } else {
         func_020a3bbc(0x69);
-        x = 0;
+        pressedOffsetX = 0;
     }
-    buf.data[1] = 0;
-    buf.data[2] = 1;
-    buf.data[3] = 9;
-    buf.data[4] = 5;
-    buf.data[8] = 9;
-    buf.data[9] = 5;
-    buf.data[5] = x + 0x53;
-    buf.data[6] = x + 0x35;
-    func_021098ac(&buf);
+    quad.data[QUAD_SOURCE_X] = 0;
+    quad.data[QUAD_SOURCE_Y] = 1;
+    quad.data[QUAD_SOURCE_WIDTH] = 9;
+    quad.data[QUAD_SOURCE_HEIGHT] = 5;
+    quad.data[QUAD_WIDTH] = 9;
+    quad.data[QUAD_HEIGHT] = 5;
+    quad.data[QUAD_X] = pressedOffsetX + 0x53;
+    quad.data[QUAD_Y] = pressedOffsetX + 0x35;
+    func_021098ac(&quad);
 
-    x = 0;
+    pressedOffsetX = 0;
     if (func_020df38c(3, 0x200000) != 0) {
         func_020a3bbc(0x4e);
-        x = 1;
-        y = 1;
+        pressedOffsetX = 1;
+        pressedOffsetY = 1;
     } else {
         func_020a3bbc(0x4d);
-        y = 0;
+        pressedOffsetY = 0;
     }
-    func_020e3db4((u16 *)&buf, (s16)(x + 0xb), (s16)(y + 0x53));
+    func_020e3db4((u16 *)&quad, (s16)(pressedOffsetX + 0xb), (s16)(pressedOffsetY + 0x53));
 
     if (func_020df38c(3, 0x200000) != 0) {
         func_020a3bbc(0x6a);
-        x = 1;
+        pressedOffsetX = 1;
     } else {
         func_020a3bbc(0x69);
-        x = 0;
+        pressedOffsetX = 0;
     }
-    buf.data[1] = 0;
-    buf.data[2] = 0xa;
-    buf.data[3] = 9;
-    buf.data[4] = 5;
-    buf.data[8] = 9;
-    buf.data[9] = 5;
-    buf.data[5] = x + 0x53;
-    buf.data[6] = x + 0x59;
-    func_021098ac(&buf);
+    quad.data[QUAD_SOURCE_X] = 0;
+    quad.data[QUAD_SOURCE_Y] = 0xa;
+    quad.data[QUAD_SOURCE_WIDTH] = 9;
+    quad.data[QUAD_SOURCE_HEIGHT] = 5;
+    quad.data[QUAD_WIDTH] = 9;
+    quad.data[QUAD_HEIGHT] = 5;
+    quad.data[QUAD_X] = pressedOffsetX + 0x53;
+    quad.data[QUAD_Y] = pressedOffsetX + 0x59;
+    func_021098ac(&quad);
 
-    x = 0;
+    pressedOffsetX = 0;
     if (func_020df38c(3, 0x100000) != 0) {
         func_020a3bbc(0x4e);
-        x = 1;
+        pressedOffsetX = 1;
     } else {
         func_020a3bbc(0x4d);
     }
     if (data_02160a74[0x1c3] == 1) {
         func_020a3bbc(0x4f);
     }
-    func_020e3db4((u16 *)&buf, (s16)(x + 0xb), (s16)(x + 0x41));
+    func_020e3db4((u16 *)&quad, (s16)(pressedOffsetX + 0xb), (s16)(pressedOffsetX + 0x41));
 
     func_020a3bbc(0x51);
-    buf.data[1] = 0;
-    buf.data[2] = 0;
-    buf.data[3] = 7;
-    buf.data[4] = 0x11;
-    buf.data[8] = 7;
-    buf.data[9] = 0x11;
-    buf.data[5] = 0x18;
-    buf.data[6] = 4;
-    func_021098ac(&buf);
+    quad.data[QUAD_SOURCE_X] = 0;
+    quad.data[QUAD_SOURCE_Y] = 0;
+    quad.data[QUAD_SOURCE_WIDTH] = 7;
+    quad.data[QUAD_SOURCE_HEIGHT] = 0x11;
+    quad.data[QUAD_WIDTH] = 7;
+    quad.data[QUAD_HEIGHT] = 0x11;
+    quad.data[QUAD_X] = 0x18;
+    quad.data[QUAD_Y] = 4;
+    func_021098ac(&quad);
 
-    buf.data[1] = 0xd;
-    buf.data[2] = 0;
-    buf.data[3] = 1;
+    quad.data[QUAD_SOURCE_X] = 0xd;
+    quad.data[QUAD_SOURCE_Y] = 0;
+    quad.data[QUAD_SOURCE_WIDTH] = 1;
     if (data_02160a74[0x1cd] == 1) {
-        w = 0x29;
+        centerWidth = 0x29;
     } else if (data_02160a74[0x1cd] == 0) {
-        w = 0x3d;
+        centerWidth = 0x3d;
     }
-    buf.data[8] = w;
-    buf.data[9] = 0x11;
-    buf.data[5] = 0x1f;
-    func_021098ac(&buf);
+    quad.data[QUAD_WIDTH] = centerWidth;
+    quad.data[QUAD_HEIGHT] = 0x11;
+    quad.data[QUAD_X] = 0x1f;
+    func_021098ac(&quad);
 
-    buf.data[1] = 0x1e;
-    buf.data[2] = 0;
-    buf.data[3] = 2;
-    buf.data[8] = 2;
-    buf.data[9] = 0x11;
-    buf.data[5] = w + 0x1f;
-    func_021098ac(&buf);
+    quad.data[QUAD_SOURCE_X] = 0x1e;
+    quad.data[QUAD_SOURCE_Y] = 0;
+    quad.data[QUAD_SOURCE_WIDTH] = 2;
+    quad.data[QUAD_WIDTH] = 2;
+    quad.data[QUAD_HEIGHT] = 0x11;
+    quad.data[QUAD_X] = centerWidth + 0x1f;
+    func_021098ac(&quad);
 
     func_020a3bbc(0x52);
-    buf.data[1] = 0;
-    buf.data[2] = *(s16 *)(data_02160a74 + 0xbc) * 0xd;
-    buf.data[3] = 0x40;
-    buf.data[4] = 0xd;
-    buf.data[8] = 0x40;
-    buf.data[9] = 0xd;
-    buf.data[5] = 0x1f;
-    buf.data[6] = 6;
-    func_021098ac(&buf);
+    quad.data[QUAD_SOURCE_X] = 0;
+    quad.data[QUAD_SOURCE_Y] = *(s16 *)(data_02160a74 + 0xbc) * 0xd;
+    quad.data[QUAD_SOURCE_WIDTH] = 0x40;
+    quad.data[QUAD_SOURCE_HEIGHT] = 0xd;
+    quad.data[QUAD_WIDTH] = 0x40;
+    quad.data[QUAD_HEIGHT] = 0xd;
+    quad.data[QUAD_X] = 0x1f;
+    quad.data[QUAD_Y] = 6;
+    func_021098ac(&quad);
 }
 
 #pragma push
