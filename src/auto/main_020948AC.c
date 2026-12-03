@@ -1,5 +1,6 @@
 /* 19 functions from 0x020948AC to 0x02095874 (main), found by ds-decomp. */
 #include "common.h"
+#include "actor_row_ui.h"
 extern u8 *data_02160244;
 extern u8 *data_0216011c;
 extern void func_02096670(s32,s16,s16);
@@ -395,69 +396,70 @@ extern s32 func_02093658(u16);
 extern u8 *func_020936f8(u16, u16, s16, s16, s32, s32, s32);
 extern void func_020938b0(void *, s32, s32);
 extern s32 func_020329d8(void *);
-void func_02095374(u32 arg0_raw, void *arg1_raw, s32 arg2, s32 arg3) {
-    u8 *arg0 = (u8 *)arg0_raw;
-    u8 *arg1 = (u8 *)arg1_raw;
+/* Create actor row icons and the turn-number badge, then attach their list entry. */
+void func_02095374(u32 actorAddress, void *turnEntryPointer, s32 rowIndex, s32 layoutMode) {
+    u8 *actor = (u8 *)actorAddress;
+    u8 *turnEntry = (u8 *)turnEntryPointer;
     s16 x = 0;
-    s16 y = (arg2 + *(s16 *)(data_02160110 + 0xb6)) * 19;
-    u16 id;
-    u8 *obj;
-    s32 val;
+    s16 y = (rowIndex + *(s16 *)(data_02160110 + ACTOR_ROW_SCROLL_OFFSET)) * ACTOR_ROW_HEIGHT;
+    u16 groupKey;
+    u8 *spriteGroup;
+    s32 turnNumber;
 
-    if (arg3 == 1) {
+    if (layoutMode == 1) {
         y -= 14;
         x = 0x4e;
-    } else if (arg3 == 3) {
+    } else if (layoutMode == 3) {
         y += 10;
     }
 
     for (;;) {
-        if (func_02093658((u16)(*(s32 *)(data_02160110 + 0xc8) + 500)) == 0) {
-            id = (u16)(*(s32 *)(data_02160110 + 0xc8) + 500);
+        if (func_02093658((u16)(*(s32 *)(data_02160110 + ACTOR_ROW_NEXT_KEY_OFFSET) + ACTOR_ROW_KEY_BASE)) == 0) {
+            groupKey = (u16)(*(s32 *)(data_02160110 + ACTOR_ROW_NEXT_KEY_OFFSET) + ACTOR_ROW_KEY_BASE);
             break;
         }
-        *(s32 *)(data_02160110 + 0xc8) += 1;
-        if (*(s32 *)(data_02160110 + 0xc8) > 100) {
-            *(s32 *)(data_02160110 + 0xc8) = 0;
+        *(s32 *)(data_02160110 + ACTOR_ROW_NEXT_KEY_OFFSET) += 1;
+        if (*(s32 *)(data_02160110 + ACTOR_ROW_NEXT_KEY_OFFSET) > ACTOR_ROW_KEY_LAST_INDEX) {
+            *(s32 *)(data_02160110 + ACTOR_ROW_NEXT_KEY_OFFSET) = 0;
         }
     }
 
-    if (**(u8 **)(arg0 + 0x118) == 0) {
-        obj = func_020936f8(0xe, id, x, y, 3, 2, 0xd);
-        func_020938b0(obj, 1, 0xd);
-        obj = func_020936f8(0x10, id, x, y, 4, 4, 2);
-        func_020938b0(obj, 1, 2);
-    } else if (**(u8 **)(arg0 + 0x118) == 1) {
-        obj = func_020936f8(0xf, id, x, y, 3, 2, 0xd);
-        func_020938b0(obj, 1, 0xd);
-        obj = func_020936f8(0x11, id, x, y, 4, 4, 2);
-        func_020938b0(obj, 1, 2);
-        obj = func_020936f8(0x28, id, x, y, 2, 4, 4);
-        func_020938b0(obj, 1, 4);
-        obj = func_020936f8(0x29, id, x, y, 2, 4, 5);
-        func_020938b0(obj, 1, 5);
+    if (**(u8 **)(actor + 0x118) == 0) {
+        spriteGroup = func_020936f8(0xe, groupKey, x, y, 3, 2, 0xd);
+        func_020938b0(spriteGroup, 1, 0xd);
+        spriteGroup = func_020936f8(0x10, groupKey, x, y, 4, 4, 2);
+        func_020938b0(spriteGroup, 1, 2);
+    } else if (**(u8 **)(actor + 0x118) == 1) {
+        spriteGroup = func_020936f8(0xf, groupKey, x, y, 3, 2, 0xd);
+        func_020938b0(spriteGroup, 1, 0xd);
+        spriteGroup = func_020936f8(0x11, groupKey, x, y, 4, 4, 2);
+        func_020938b0(spriteGroup, 1, 2);
+        spriteGroup = func_020936f8(0x28, groupKey, x, y, 2, 4, 4);
+        func_020938b0(spriteGroup, 1, 4);
+        spriteGroup = func_020936f8(0x29, groupKey, x, y, 2, 4, 5);
+        func_020938b0(spriteGroup, 1, 5);
     }
 
-    if (arg0[0x114] <= 2) {
-        obj = func_020936f8((u16)(arg0[0x114] + 1), id, x, y, 2, 4, 6);
-        func_020938b0(obj, 1, 6);
+    if (actor[0x114] <= 2) {
+        spriteGroup = func_020936f8((u16)(actor[0x114] + 1), groupKey, x, y, 2, 4, 6);
+        func_020938b0(spriteGroup, 1, 6);
     }
 
-    val = func_020329d8(arg1) + 1;
-    if (val <= 9) {
-        obj = func_020936f8((u16)(val % 10 + 0x55), id, x, y, 0, 4, 0x7c);
-        func_020938b0(obj, 1, 0x7c);
+    turnNumber = func_020329d8(turnEntry) + 1;
+    if (turnNumber <= 9) {
+        spriteGroup = func_020936f8((u16)(turnNumber % 10 + 0x55), groupKey, x, y, 0, 4, 0x7c);
+        func_020938b0(spriteGroup, 1, 0x7c);
     } else {
-        obj = func_020936f8(0x5f, id, x, y, 0, 4, 0x7d);
-        func_020938b0(obj, 1, 0x7d);
+        spriteGroup = func_020936f8(0x5f, groupKey, x, y, 0, 4, 0x7d);
+        func_020938b0(spriteGroup, 1, 0x7d);
     }
 
-    *(u8 **)(obj + 8) = arg0;
-    *(void **)(arg1 + 0x14) = func_02095228((u32)obj, (u16)arg2, (u32)arg1);
+    *(u8 **)(spriteGroup + 8) = actor;
+    *(void **)(turnEntry + 0x14) = func_02095228((u32)spriteGroup, (u16)rowIndex, (u32)turnEntry);
 
-    *(s32 *)(data_02160110 + 0xc8) += 1;
-    if (*(s32 *)(data_02160110 + 0xc8) > 100) {
-        *(s32 *)(data_02160110 + 0xc8) = 0;
+    *(s32 *)(data_02160110 + ACTOR_ROW_NEXT_KEY_OFFSET) += 1;
+    if (*(s32 *)(data_02160110 + ACTOR_ROW_NEXT_KEY_OFFSET) > ACTOR_ROW_KEY_LAST_INDEX) {
+        *(s32 *)(data_02160110 + ACTOR_ROW_NEXT_KEY_OFFSET) = 0;
     }
 }
 
