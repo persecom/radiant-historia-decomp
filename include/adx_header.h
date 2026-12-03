@@ -1,6 +1,15 @@
 #ifndef ADX_HEADER_H
 #define ADX_HEADER_H
 /* ADX loop metadata is big endian; version 4 inserts twelve bytes before it. */
+/* Four-byte copies preserve the two halfwords in each decoded loop field. */
+typedef struct AdxLoopFieldPair { u16 low, high; } AdxLoopFieldPair;
+enum AdxStreamHeaderConstants {
+    ADX_STREAM_READER_OFFSET = 0x1b0,
+    ADX_STREAM_INFO_OFFSET = 0x1e8,
+    ADX_STREAM_SAVED_KEY_OFFSET = 0xa24,
+    ADX_HEADER_PREFIX_BYTES = 4,
+    ADX_HEADER_BUFFER_BYTES = 512
+};
 enum AdxHeaderConstants {
     ADX_HEADER_MAGIC = 0x8000,
     ADX_HEADER_VERSION_4 = 4,
