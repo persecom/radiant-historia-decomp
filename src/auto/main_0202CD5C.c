@@ -440,7 +440,7 @@ void func_0202dacc(void *arg0, u8 *arg1, u16 arg2, s32 *arg3) {
     }
 }
 
-void func_0202dbc8(void *arg0,u8 *arg1,u16 arg2) {
+void battle_grid_place_on_axes(void *arg0,u8 *arg1,u16 arg2) {
 s32 col=(s8)arg1[0]%3;
 s32 row;
 s32 visited[9];

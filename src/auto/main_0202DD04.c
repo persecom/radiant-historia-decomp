@@ -17,7 +17,7 @@ extern u32 func_0202e98c(u32, u32);
 extern s32 battle_grid_cell_conflict(s32,u8);
 extern s32 battle_grid_try_nudge(void *,s32,s32);
 extern s32 battle_grid_try_shift(void *,s32,s32);
-extern void func_0202dbc8(void *,void *,s32);
+extern void battle_grid_place_on_axes(void *,void *,s32);
 extern void func_021168f8(void *,void *);
 s32 battle_grid_resolve_moves(void) {
 u8 *base=(u8 *)data_02160244;
@@ -107,7 +107,7 @@ node=*(u8 **)(node+0xc);
 }
 node=*(u8 **)(base+0x44);
 while(node) {
-if(*(s8 *)(node+3)!=-1) func_0202dbc8(base,node,*(s8 *)node);
+if(*(s8 *)(node+3)!=-1) battle_grid_place_on_axes(base,node,*(s8 *)node);
 node=*(u8 **)(node+0xc);
 }
 node=*(u8 **)(base+0x44);
