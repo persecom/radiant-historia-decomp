@@ -1,7 +1,8 @@
 /* 12 functions from 0x02054E14 to 0x02055E14 (main), found by ds-decomp. */
 #include "common.h"
 
-typedef struct { s32 x, y, z; } Vec_0205530c;
+#include "actor_motion.h"
+typedef ActorMotionVec3 Vec_0205530c;
 extern const s16 gSinCosTable[];
 static inline s16 Sin_0205530c(s32 a) { return gSinCosTable[((a % 65536) >> 4)*2]; }
 static inline s16 Cos_0205530c(s32 a) { return gSinCosTable[((a % 65536) >> 4)*2+1]; }
