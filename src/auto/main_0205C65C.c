@@ -215,78 +215,79 @@ if(*(s8 *)(q+0xa6)>5) q[0xa6]=0;
 }
 
 extern s32 func_020dddfc(void *, void *, s32);
-void func_0205cd64(u8 *p) {
-    u8 *r;
-    u8 *q = *(u8 **)(p + 0x128);
-    u8 *obj;
-    u16 i;
+/* Move the outbound effect toward its destination while spawning and advancing seven trail effects. */
+void func_0205cd64(u8 *actor) {
+    u8 *target;
+    u8 *action = *(u8 **)(actor + BATTLE_ACTOR_ACTION_CONTEXT);
+    u8 *primaryEffect;
+    u16 trailIndex;
     s32 zero = 0;
 
-    r = *(u8 **)q;
+    target = *(u8 **)action;
 
-    if (*(u16 *)(p + 0x8e) == 91) {
-        (*(volatile s8 *)(q + 0xa6))++;
-        if (*(s8 *)(q + 0xa6) == 1) {
+    if (*(u16 *)(actor + 0x8e) == 91) {
+        (*(volatile s8 *)(action + 0xa6))++;
+        if (*(s8 *)(action + 0xa6) == 1) {
             func_0210d27c(97);
         }
-    } else if (*(u16 *)(p + 0x8e) == 81) {
-        (*(volatile s8 *)(q + 0xa6))++;
-        if (*(s8 *)(q + 0xa6) == 1) {
+    } else if (*(u16 *)(actor + 0x8e) == 81) {
+        (*(volatile s8 *)(action + 0xa6))++;
+        if (*(s8 *)(action + 0xa6) == 1) {
             func_0210d27c(99);
         }
-    } else if (*(u16 *)(p + 0x8e) == 32) {
-        (*(volatile s8 *)(q + 0xa6))++;
-        if (*(s8 *)(q + 0xa6) == 1) {
+    } else if (*(u16 *)(actor + 0x8e) == 32) {
+        (*(volatile s8 *)(action + 0xa6))++;
+        if (*(s8 *)(action + 0xa6) == 1) {
             func_0210d27c(120);
         }
     }
 
-    obj = (u8 *)func_020dde4c(*(u16 *)(p + 0x90) + 600);
-    if (!obj) return;
+    primaryEffect = (u8 *)func_020dde4c(*(u16 *)(actor + 0x90) + BATTLE_RETURN_PRIMARY_ID_BASE);
+    if (!primaryEffect) return;
 
-    *(u32 *)(obj + 0x80) |= 2;
-    if (func_020dddfc(obj, obj + 0x24, 0xa000)) {
-        func_020d4eb8(p);
+    *(u32 *)(primaryEffect + 0x80) |= 2;
+    if (func_020dddfc(primaryEffect, primaryEffect + 0x24, 0xa000)) {
+        func_020d4eb8(actor);
         return;
     }
 
-    (*(u16 *)*(u8 **)(obj + 0x19c))++;
-    func_020020f8(obj, obj + 0x30, obj);
+    (*(u16 *)*(u8 **)(primaryEffect + BATTLE_RETURN_EFFECT_DATA))++;
+    func_020020f8(primaryEffect, primaryEffect + BATTLE_RETURN_VELOCITY_X, primaryEffect);
 
-    (*(s32 *)(q + 0x14))++;
-    if (*(s32 *)(q + 0x14) > 1) {
-        *(s32 *)(q + 0x14) = zero;
+    (*(s32 *)(action + 0x14))++;
+    if (*(s32 *)(action + 0x14) > 1) {
+        *(s32 *)(action + 0x14) = zero;
     }
-    if (*(s32 *)(q + 0x14) == 0) {
-        s32 pos[3];
-        pos[0] = *(s32 *)p + 0x1e000;
-        pos[1] = *(s32 *)(p + 4) + 0x1e000;
-        pos[2] = *(s32 *)(p + 8);
-        if (*(s16 *)(q + 0x1c) < 7) {
-            u8 *obj2;
-            u16 *sub;
-            if ((*(s16 *)(q + 0x1c) % 2) == 0) {
-                obj2 = func_020c17bc(pos, (u16)*(u32 *)(q + 0x34), (u16)(*(s16 *)(q + 0x1c) + 1100), 12, zero);
+    if (*(s32 *)(action + 0x14) == 0) {
+        s32 position[3];
+        position[0] = *(s32 *)actor + 0x1e000;
+        position[1] = *(s32 *)(actor + 4) + 0x1e000;
+        position[2] = *(s32 *)(actor + 8);
+        if (*(s16 *)(action + BATTLE_ACTION_PHASE) < BATTLE_RETURN_TRAIL_COUNT) {
+            u8 *trailEffect;
+            u16 *elapsedFrames;
+            if ((*(s16 *)(action + BATTLE_ACTION_PHASE) % 2) == 0) {
+                trailEffect = func_020c17bc(position, (u16)*(u32 *)(action + 0x34), (u16)(*(s16 *)(action + BATTLE_ACTION_PHASE) + BATTLE_RETURN_TRAIL_ID_BASE), 12, zero);
             } else {
-                obj2 = func_020c17bc(pos, (u16)*(u32 *)(q + 0x34), (u16)(*(s16 *)(q + 0x1c) + 1100), 13, zero);
+                trailEffect = func_020c17bc(position, (u16)*(u32 *)(action + 0x34), (u16)(*(s16 *)(action + BATTLE_ACTION_PHASE) + BATTLE_RETURN_TRAIL_ID_BASE), 13, zero);
             }
-            sub = *(u16 **)(obj2 + 0x19c);
-            pos[0] = *(s32 *)(r + 0x1a8);
-            pos[1] = *(s32 *)(r + 0x1ac) + 0x10000;
-            pos[2] = *(s32 *)(r + 0x1b0);
-            *(u32 *)(obj2 + 0x78) = 64;
-            *sub = 0;
-            func_020d2bf0(obj2, pos, 0, 0);
-            func_0205baf8(obj2);
-            (*(s16 *)(q + 0x1c))++;
+            elapsedFrames = *(u16 **)(trailEffect + BATTLE_RETURN_EFFECT_DATA);
+            position[0] = *(s32 *)(target + 0x1a8);
+            position[1] = *(s32 *)(target + 0x1ac) + 0x10000;
+            position[2] = *(s32 *)(target + 0x1b0);
+            *(u32 *)(trailEffect + 0x78) = 64;
+            *elapsedFrames = 0;
+            func_020d2bf0(trailEffect, position, 0, 0);
+            func_0205baf8(trailEffect);
+            (*(s16 *)(action + BATTLE_ACTION_PHASE))++;
         }
     }
 
-    for (i = 0; i < 7; i++) {
-        u8 *e = (u8 *)func_020dde4c(i + 1100);
-        if (e) {
-            (*(u16 *)*(u8 **)(e + 0x19c))++;
-            func_020020f8(e, e + 0x30, e);
+    for (trailIndex = 0; trailIndex < BATTLE_RETURN_TRAIL_COUNT; trailIndex++) {
+        u8 *trailEffect = (u8 *)func_020dde4c(trailIndex + BATTLE_RETURN_TRAIL_ID_BASE);
+        if (trailEffect) {
+            (*(u16 *)*(u8 **)(trailEffect + BATTLE_RETURN_EFFECT_DATA))++;
+            func_020020f8(trailEffect, trailEffect + BATTLE_RETURN_VELOCITY_X, trailEffect);
         }
     }
 }
