@@ -74,6 +74,12 @@ enum BattleCellOccupantLayout {
     BATTLE_GRID_ALL_CELLS_MASK = 0x1ff,
     BATTLE_TARGET_FILTER_ANY = -1
 };
+/* Cell preference order used when a party actor needs a replacement target. */
+typedef struct BattleTargetOrder { u16 ids[9]; } BattleTargetOrder;
+enum BattleTargetLookupLayout {
+    BATTLE_ACTION_PREVIOUS_TARGET = 4,
+    BATTLE_UNIT_TARGET_ELIGIBILITY = 0x70
+};
 enum BattleSceneViewMode {
     BATTLE_VIEW_DEFAULT = 0,
     BATTLE_VIEW_MODE_1 = 1,
