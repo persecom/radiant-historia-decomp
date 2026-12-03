@@ -19,6 +19,17 @@ typedef int BOOL;
 typedef struct NitroCompressionHeader { u32 type : 8; u32 size : 24; } NitroCompressionHeader;
 enum ResourcePathConstants { RESOURCE_PATH_CAPACITY = 32 };
 
+/* RNA streams use up to two source queues and four pooled playback handles. */
+enum RnaStreamLayout {
+    RNA_HANDLE_COUNT = 4, RNA_HANDLE_SIZE = 0xac,
+    RNA_MAX_CHANNELS = 2, RNA_INVALID_CHANNEL = 255,
+    RNA_DEFAULT_SAMPLE_RATE = 32728,
+    RNA_SOURCE_COUNT = 3, RNA_CHANNEL_COUNT = 2,
+    RNA_SOURCES = 0x10, RNA_VOLUME = 0x18,
+    RNA_CHANNELS = 0x20, RNA_SOUND_STREAM = 0x34,
+    RNA_FILTER_LENGTH = 0x98, RNA_FILTER_BUFFER = 0x9c
+};
+
 /* Save slots contain two 0x2400-byte copies; the checked record is 0x1698 bytes. */
 enum SaveSlotLoadConstants {
     SAVE_SLOT_STRIDE = 0x4800, SAVE_SLOT_BACKUP_OFFSET = 0x2400,
