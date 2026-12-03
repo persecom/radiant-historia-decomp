@@ -19,6 +19,32 @@ typedef int BOOL;
 /* Signed 16-bit PCM saturation limits used after crossfading samples. */
 enum Pcm16Limits { PCM16_MAX = 0x7fff, PCM16_MIN = -0x8000 };
 
+/* Four signed corner directions drive the pulsing quad's fixed-point dimensions. */
+typedef struct FxPulseDirection { u8 x, y; } FxPulseDirection;
+typedef struct FxPulseDirections { FxPulseDirection values[4]; } FxPulseDirections;
+typedef struct FxPulseParticle {
+    s32 x, y, z;
+    u8 unk_0c[4];
+    s16 scaleX, scaleY;
+    s32 fxScaleX, fxScaleY;
+    u8 unk_1c[0xa];
+    u8 alpha;
+    u8 unk_27[9];
+    s32 active;
+} FxPulseParticle;
+typedef struct FxPulseEffect {
+    s32 x, y;
+    u8 unk_08[0x28];
+    u16 timer, timer2, state;
+    u8 unk_36[0x12];
+    s32 finished;
+} FxPulseEffect;
+enum FxPulseConstants {
+    FX_PULSE_PARTS = 4, FX_PULSE_ALPHA = 24,
+    FX_PULSE_DURATION = 0x40, FX_PULSE_Y_STEP = 0x18000,
+    FX_PULSE_BASE_SIZE = 0x2d000
+};
+
 /* IEEE-754 binary64 high-word fields and the math library domain error code. */
 enum DoubleWordConstants {
     DOUBLE_HIGH_MIN_NORMAL = 0x00100000,
