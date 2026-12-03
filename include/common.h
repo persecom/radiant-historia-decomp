@@ -654,6 +654,12 @@ enum FieldControllerLayout {
     FIELD_CONTROLLER_OBJECT_ACTION_ID = 0x36a,
     FIELD_CONTROLLER_TOUCH_MODE = 0x6e4
 };
+/* Scene transition opening: source marker, spawned model, and two camera tracks. */
+enum SceneOpeningSetup {
+    SCENE_OPENING_MARKER_ID = 0x3e4, SCENE_OPENING_MODEL_ID = 0x2764,
+    SCENE_OPENING_INSTANCE_ID = 0x1f5,
+    SCENE_OPENING_CAMERA_FRAMES = 0x96, SCENE_OPENING_TARGET_FRAMES = 0x3c
+};
 enum FieldActorLayout {
     FIELD_ACTOR_FLAGS = 0xac,
     FIELD_ACTOR_MOVE_X = 0x30, FIELD_ACTOR_MOVE_Y = 0x34,
