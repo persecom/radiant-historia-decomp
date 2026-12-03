@@ -343,47 +343,48 @@ actor=*(u8 **)(actor+BATTLE_ACTOR_NEXT_FALL);
 }
 }
 
+/* Restore displaced actors to their grid cells and resolve landing traps after movement ends. */
 void func_0205b2ac(void){
  s32 zero=0;
- u8 *first,*r,*q;
- u8 *p=*data_02160244;
- if(p[0x3c]==0){
- u8 *node;
- p[0x9c]=zero;
- for(first=*(u8 **)(data_02160a6c+0xb8);first;first=*(u8 **)(first+0x174)){
- r=*(u8 **)(first+0x128);
- q=*(u8 **)(r+0x54);
- if(*(s8 *)(q+3)==-1){q[3]=zero;func_0202c328(first,q[2]);*(s32 *)(r+0x24)=0x13ee;r[0x7c]=zero;}q[4]=zero;
+ u8 *actor,*action,*footprintOrUnit;
+ u8 *battleFlow=*data_02160244;
+ if(battleFlow[BATTLE_RESTORE_PHASE]==0){
+ u8 *combatant;
+ battleFlow[BATTLE_RESTORE_TRAP_PHASE]=zero;
+ for(actor=*(u8 **)(data_02160a6c+BATTLE_SCENE_ACTORS_B8);actor;actor=*(u8 **)(actor+BATTLE_ACTOR_NEXT_B8)){
+ action=*(u8 **)(actor+BATTLE_FOOTPRINT_ACTOR_STATE);
+ footprintOrUnit=*(u8 **)(action+BATTLE_FOOTPRINT_STATE);
+ if(*(s8 *)(footprintOrUnit+3)==-1){footprintOrUnit[3]=zero;func_0202c328(actor,footprintOrUnit[2]);*(s32 *)(action+BATTLE_ACTION_NEXT_STATE)=BATTLE_RESTORE_MOVEMENT;action[0x7c]=zero;}footprintOrUnit[4]=zero;
  }
- p[0x3c]=1;
- }else if(p[0x3c]==1){
- u8 count;
- u8 *node;
- if(p[0x9c]==1){
- s32 v[3];
+ battleFlow[BATTLE_RESTORE_PHASE]=1;
+ }else if(battleFlow[BATTLE_RESTORE_PHASE]==1){
+ u8 movingCount;
+ u8 *combatant;
+ if(battleFlow[BATTLE_RESTORE_TRAP_PHASE]==1){
+ s32 cameraTarget[3];
  func_020d9ea8(8,48);
- v[0]=0x230000;v[1]=0x30000;v[2]=0x200000;
- func_020d907c(v);func_020d9090();
+ cameraTarget[0]=0x230000;cameraTarget[1]=0x30000;cameraTarget[2]=0x200000;
+ func_020d907c(cameraTarget);func_020d9090();
  }
- count=0;
- for(node=*(u8 **)(data_02160a6c+0xb8);node;node=*(u8 **)(node+0x174)){
- if(node && *(u8 **)(node+0x118)){
- u8 *q=*(u8 **)(node+0x118);
- if(*(s32 *)(q+4)>=1 && *(s32 *)(*(u8 **)(node+0x128)+0x24))count++;
+ movingCount=0;
+ for(combatant=*(u8 **)(data_02160a6c+BATTLE_SCENE_ACTORS_B8);combatant;combatant=*(u8 **)(combatant+BATTLE_ACTOR_NEXT_B8)){
+ if(combatant && *(u8 **)(combatant+BATTLE_ACTOR_UNIT_OFFSET)){
+ u8 *footprintOrUnit=*(u8 **)(combatant+BATTLE_ACTOR_UNIT_OFFSET);
+ if(*(s32 *)(footprintOrUnit+4)>=1 && *(s32 *)(*(u8 **)(combatant+BATTLE_FOOTPRINT_ACTOR_STATE)+BATTLE_ACTION_NEXT_STATE))movingCount++;
  }
  }
- if(count)return;
- if((*data_02160244)[0x9c]==1){
+ if(movingCount)return;
+ if((*data_02160244)[BATTLE_RESTORE_TRAP_PHASE]==1){
  if(!func_020da060(48))return;
- for(node=*(u8 **)(data_02160a6c+0xb8);node;node=*(u8 **)(node+0x174)){
- if(node && *(u8 **)(node+0x118))func_02030b7c(node,5,511);
+ for(combatant=*(u8 **)(data_02160a6c+BATTLE_SCENE_ACTORS_B8);combatant;combatant=*(u8 **)(combatant+BATTLE_ACTOR_NEXT_B8)){
+ if(combatant && *(u8 **)(combatant+BATTLE_ACTOR_UNIT_OFFSET))func_02030b7c(combatant,5,511);
  }
- (*data_02160244)[0x9c]=2;
- (*data_02160244)[0x9d]=zero;
- }else if((*data_02160244)[0x9c]==2){
- (*data_02160244)[0x9d]++;
- if((*data_02160244)[0x9d]>16){(*data_02160244)[0x9d]=zero;(*data_02160244)[0x9c]=zero;}
- }else if((*data_02160244)[0x9c]==0)*(s32 *)(p+12)=26;
+ (*data_02160244)[BATTLE_RESTORE_TRAP_PHASE]=2;
+ (*data_02160244)[BATTLE_RESTORE_DELAY]=zero;
+ }else if((*data_02160244)[BATTLE_RESTORE_TRAP_PHASE]==2){
+ (*data_02160244)[BATTLE_RESTORE_DELAY]++;
+ if((*data_02160244)[BATTLE_RESTORE_DELAY]>16){(*data_02160244)[BATTLE_RESTORE_DELAY]=zero;(*data_02160244)[BATTLE_RESTORE_TRAP_PHASE]=zero;}
+ }else if((*data_02160244)[BATTLE_RESTORE_TRAP_PHASE]==0)*(s32 *)(battleFlow+12)=26;
  }
 }
 
