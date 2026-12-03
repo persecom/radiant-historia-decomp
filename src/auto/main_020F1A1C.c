@@ -73,55 +73,56 @@ ret=1;
 return ret;
 }
 
-s32 func_020f1b70(void *obj, s32 mode) {
-    char path[32];
-    char ext3[8];
-    char ext5[8];
-    Header_020f1b70 header;
-    s32 info;
-    s32 ret = 0;
-    void *compressed = NULL, *buffer = NULL;
-    u16 i;
-    if (!mode) func_02005e80(path, data_02151db4, data_02160af0[3]);
+s32 func_020f1b70(void *model, s32 animationSlot) {
+    /* Load an NSBTA texture animation, decompressing BIN resources, into the selected model slot. */
+    char path[RESOURCE_PATH_CAPACITY];
+    char compressedExtension[8];
+    char animationExtension[8];
+    NitroCompressionHeader header;
+    s32 fileSize;
+    s32 loaded = 0;
+    void *compressedData = NULL, *animationData = NULL;
+    u16 pathIndex;
+    if (!animationSlot) func_02005e80(path, data_02151db4, data_02160af0[3]);
     else func_02005e80(path, data_02151db8, data_02160af0[4]);
     if (path[0] == '-') return 0;
-    for (i=0; i<32; i++) {
-        if (path[i] == 0) {
-            u16 len=i;
-            i-=3;
-            while (i<len) { ext3[3-(len-i)]=path[i]; i++; }
-            ext3[3-(len-i)]=0;
+    for (pathIndex=0; pathIndex<RESOURCE_PATH_CAPACITY; pathIndex++) {
+        if (path[pathIndex] == 0) {
+            u16 pathLength=pathIndex;
+            pathIndex-=3;
+            while (pathIndex<pathLength) { compressedExtension[3-(pathLength-pathIndex)]=path[pathIndex]; pathIndex++; }
+            compressedExtension[3-(pathLength-pathIndex)]=0;
             break;
         }
     }
-    if (func_020123f0(data_02151dbc, ext3)==0) {
+    if (func_020123f0(data_02151dbc, compressedExtension)==0) {
         data_02155bac=0;
-        compressed=func_02109b14(path,(s32)&info);
+        compressedData=func_02109b14(path,(s32)&fileSize);
         data_02155bac=1;
-        header.size=*(u32 *)compressed >> 8;
-        buffer=func_0210c594(header.size,data_02155c3c);
-        func_02009230(compressed,buffer);
-        if(compressed)func_0210c5dc(compressed);
-        if(!mode)func_0210b0c8(obj,buffer);
-        else func_0210b130(obj,buffer);
-        ret=1;
+        header.size=*(u32 *)compressedData >> 8;
+        animationData=func_0210c594(header.size,data_02155c3c);
+        func_02009230(compressedData,animationData);
+        if(compressedData)func_0210c5dc(compressedData);
+        if(!animationSlot)func_0210b0c8(model,animationData);
+        else func_0210b130(model,animationData);
+        loaded=1;
     } else {
-        for (i=0; i<32; i++) {
-            if (path[i] == 0) {
-                u16 len=i;
-                i-=5;
-                while(i<len) { ext5[5-(len-i)]=path[i]; i++; }
-                ext5[5-(len-i)]=0;
+        for (pathIndex=0; pathIndex<RESOURCE_PATH_CAPACITY; pathIndex++) {
+            if (path[pathIndex] == 0) {
+                u16 pathLength=pathIndex;
+                pathIndex-=5;
+                while(pathIndex<pathLength) { animationExtension[5-(pathLength-pathIndex)]=path[pathIndex]; pathIndex++; }
+                animationExtension[5-(pathLength-pathIndex)]=0;
                 break;
             }
         }
-        if(func_020123f0(data_02151dc0,ext5)==0) {
-            if(!mode)func_0210b0c8(obj,func_02109b14(path,0));
-            else func_0210b130(obj,func_02109b14(path,0));
-            ret=1;
+        if(func_020123f0(data_02151dc0,animationExtension)==0) {
+            if(!animationSlot)func_0210b0c8(model,func_02109b14(path,0));
+            else func_0210b130(model,func_02109b14(path,0));
+            loaded=1;
         }
     }
-    return ret;
+    return loaded;
 }
 
 void func_020f1dd4(s32 *arg0, s32 arg1) {
