@@ -15,6 +15,14 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Battle command selection stores a copy of the chosen twenty-byte list entry. */
+typedef struct BattleCommandSelectionEntry { u32 words[5]; } BattleCommandSelectionEntry;
+enum BattleCommandSelectionOffset {
+    BATTLE_COMMAND_STATE = 0x40, BATTLE_COMMAND_WIDGETS = 0x4c,
+    BATTLE_COMMAND_VISIBLE_ROW = 0x99, BATTLE_COMMAND_SCROLL_ROW = 0x9a,
+    BATTLE_COMMAND_SELECTED_INDEX = 0x9c, BATTLE_COMMAND_SELECTED_ENTRY = 0xa0
+};
+
 /* Text panels combine a texture, message resource, print task, and text cursor. */
 typedef struct BattleTextPanelTexture {
     u8 unk_00[0x44];
