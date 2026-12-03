@@ -148,39 +148,40 @@ void func_02089bb0(s32 category, s32 reloadMessages) {
     func_02108ffc();
 }
 
-s32 func_02089f94(u8 *arg0, s32 arg1, s32 arg2, u32 *arg3) {
-s32 id, value;
-arg3[2]=arg3[0];
-id=func_02092ab0(arg3);
-if(id!=-1) {
-value=func_02092994(arg3,0);
-while(value!=arg2) {
-func_02109444(arg3);
-id=func_02092ab0(arg3,arg1);
-if(id==-1) break;
-value=(u16)func_02092994(arg3,0);
+s32 func_02089f94(u8 *record, s32 category, s32 itemId, u32 *csv) {
+    /* Find the requested category/item row, load its numeric columns, and clear transient fields. */
+    s32 foundCategory, foundItemId;
+    csv[CSV_CURSOR_WORD]=csv[CSV_BUFFER_WORD];
+    foundCategory=func_02092ab0(csv);
+    if(foundCategory!=-1) {
+    foundItemId=func_02092994(csv,0);
+    while(foundItemId!=itemId) {
+    func_02109444(csv);
+    foundCategory=func_02092ab0(csv,category);
+    if(foundCategory==-1) break;
+    foundItemId=(u16)func_02092994(csv,0);
 }
 }
-if(id!=arg1 || value!=arg2) return 0;
-func_021091b4();
-*(u8 *)(arg0+0)=func_02092994(arg3,0);
-*(u16 *)(arg0+2)=func_02092994(arg3,0);
-*(u16 *)(arg0+4)=func_02092994(arg3,0);
-*(u8 *)(arg0+6)=func_02092994(arg3,0);
-*(u8 *)(arg0+7)=func_02092994(arg3,0);
-*(u16 *)(arg0+22)=func_02092994(arg3,0);
-*(u16 *)(arg0+24)=func_02092994(arg3,0);
-*(u8 *)(arg0+26)=func_02092994(arg3,0);
-*(u16 *)(arg0+28)=func_02092994(arg3,0);
-*(u8 *)(arg0+20)=func_02092994(arg3,0);
-*(u32 *)(arg0+8)=func_02092994(arg3,0);
-*(u16 *)(arg0+4)=func_02092994(arg3,0);
-*(u16 *)(arg0+2)=func_02092994(arg3,0);
-*(u8 *)(arg0+30)=func_02092994(arg3,0);
-*(u8 *)(arg0+36)=func_02092994(arg3,0);
-*(u16 *)(arg0+32)=func_02092994(arg3,0);
-*(u16 *)(arg0+34)=func_02092994(arg3,0);
-{u32 v=func_02092994(arg3,0); arg0[1]=arg1; *(u16 *)(arg0+38)=v;} *(u16 *)(arg0+56)=0; arg0[58]=0;
+    if(foundCategory!=category || foundItemId!=itemId) return 0;
+    func_021091b4();
+    *(u8 *)(record+0)=func_02092994(csv,0);
+    *(u16 *)(record+2)=func_02092994(csv,0);
+    *(u16 *)(record+4)=func_02092994(csv,0);
+    *(u8 *)(record+6)=func_02092994(csv,0);
+    *(u8 *)(record+7)=func_02092994(csv,0);
+    *(u16 *)(record+22)=func_02092994(csv,0);
+    *(u16 *)(record+24)=func_02092994(csv,0);
+    *(u8 *)(record+26)=func_02092994(csv,0);
+    *(u16 *)(record+28)=func_02092994(csv,0);
+    *(u8 *)(record+20)=func_02092994(csv,0);
+    *(u32 *)(record+8)=func_02092994(csv,0);
+    *(u16 *)(record+4)=func_02092994(csv,0);
+    *(u16 *)(record+2)=func_02092994(csv,0);
+    *(u8 *)(record+30)=func_02092994(csv,0);
+    *(u8 *)(record+36)=func_02092994(csv,0);
+    *(u16 *)(record+32)=func_02092994(csv,0);
+    *(u16 *)(record+34)=func_02092994(csv,0);
+    {u32 lastColumn=func_02092994(csv,0); record[INVENTORY_CSV_CATEGORY]=category; *(u16 *)(record+38)=lastColumn;} *(u16 *)(record+INVENTORY_CSV_RESET_HALFWORD)=0; record[INVENTORY_CSV_RESET_BYTE]=0;
 }
 
 void func_0208a168(u8 *arg0, s32 arg1, s32 arg2, u32 *arg3) {
