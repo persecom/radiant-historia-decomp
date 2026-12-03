@@ -7155,7 +7155,7 @@ gStrBtlTutorialMessA kind:data(any) addr:0x02151548
 gStrTrickexplain kind:data(any) addr:0x02151564
 gStrBtlTutorialMess kind:data(any) addr:0x02151574
 gStrBtlTutorialMess2 kind:data(any) addr:0x02151590
-data_021515ac kind:data(any) addr:0x021515ac
+gStrBtlTutorialMess3 kind:data(any) addr:0x021515ac
 data_021515c8 kind:data(any) addr:0x021515c8
 data_021515e4 kind:data(any) addr:0x021515e4
 gStrItemEx kind:data(any) addr:0x02151600
