@@ -352,31 +352,56 @@ void func_020a9b28(void *arg0) {
 
 /* Fill a map cell with one randomly selected decoration pattern. */
 void func_020a9b40(void *cell) {
-u8 *cellBytes=cell; u32 seed;
-seed=gLcgState[1]*gLcgState[0]+gLcgState[2];
-gLcgState[0]=seed;
-switch((s16)(u16)(((seed>>16)*3)>>16)){
-case 0: { MapCellPattern6 pattern=data_02143804; u16 entryIndex;
-for(entryIndex=0;entryIndex<6;entryIndex++){
-u8 *decoration=func_020a9a80();
-*(s16 *)(decoration)=pattern.v[entryIndex][MAP_PATTERN_X]; *(s16 *)(decoration+2)=pattern.v[entryIndex][MAP_PATTERN_Y]; decoration[4]=pattern.v[entryIndex][MAP_PATTERN_VARIANT];
-*(s16 *)(decoration+MAP_DECORATION_GRAPHIC_ID)=*(s16 *)(cellBytes+MAP_CELL_ROW)*10+80+pattern.v[entryIndex][MAP_PATTERN_GRAPHIC_OFFSET];
-func_021167f0(cellBytes,decoration);
-} break; }
-case 1: { MapCellPattern7 pattern=data_02143834; u16 entryIndex;
-for(entryIndex=0;entryIndex<7;entryIndex++){
-u8 *decoration=func_020a9a80();
-*(s16 *)(decoration)=pattern.v[entryIndex][MAP_PATTERN_X]; *(s16 *)(decoration+2)=pattern.v[entryIndex][MAP_PATTERN_Y]; decoration[4]=pattern.v[entryIndex][MAP_PATTERN_VARIANT];
-*(s16 *)(decoration+MAP_DECORATION_GRAPHIC_ID)=*(s16 *)(cellBytes+MAP_CELL_ROW)*10+80+pattern.v[entryIndex][MAP_PATTERN_GRAPHIC_OFFSET];
-func_021167f0(cellBytes,decoration);
-} break; }
-case 2: { MapCellPattern6 pattern=data_021437d4; u16 entryIndex;
-for(entryIndex=0;entryIndex<6;entryIndex++){
-u8 *decoration=func_020a9a80();
-*(s16 *)(decoration)=pattern.v[entryIndex][MAP_PATTERN_X]; *(s16 *)(decoration+2)=pattern.v[entryIndex][MAP_PATTERN_Y]; decoration[4]=pattern.v[entryIndex][MAP_PATTERN_VARIANT];
-*(s16 *)(decoration+MAP_DECORATION_GRAPHIC_ID)=*(s16 *)(cellBytes+MAP_CELL_ROW)*10+80+pattern.v[entryIndex][MAP_PATTERN_GRAPHIC_OFFSET];
-func_021167f0(cellBytes,decoration);
-} break; }
-}
+    u8 *cellBytes = cell;
+    u32 seed;
+    seed = gLcgState[1] * gLcgState[0] + gLcgState[2];
+    gLcgState[0] = seed;
+    switch ((s16)(u16)(((seed >> 16) * 3) >> 16)) {
+    case 0: {
+        MapCellPattern6 pattern = data_02143804;
+        u16 entryIndex;
+        for (entryIndex = 0; entryIndex < 6; entryIndex++) {
+            u8 *decoration = func_020a9a80();
+            *(s16 *)(decoration) = pattern.v[entryIndex][MAP_PATTERN_X];
+            *(s16 *)(decoration + 2) = pattern.v[entryIndex][MAP_PATTERN_Y];
+            decoration[4] = pattern.v[entryIndex][MAP_PATTERN_VARIANT];
+            *(s16 *)(decoration + MAP_DECORATION_GRAPHIC_ID) =
+                *(s16 *)(cellBytes + MAP_CELL_ROW) * 10 + 80 +
+                pattern.v[entryIndex][MAP_PATTERN_GRAPHIC_OFFSET];
+            func_021167f0(cellBytes, decoration);
+        }
+        break;
+    }
+    case 1: {
+        MapCellPattern7 pattern = data_02143834;
+        u16 entryIndex;
+        for (entryIndex = 0; entryIndex < 7; entryIndex++) {
+            u8 *decoration = func_020a9a80();
+            *(s16 *)(decoration) = pattern.v[entryIndex][MAP_PATTERN_X];
+            *(s16 *)(decoration + 2) = pattern.v[entryIndex][MAP_PATTERN_Y];
+            decoration[4] = pattern.v[entryIndex][MAP_PATTERN_VARIANT];
+            *(s16 *)(decoration + MAP_DECORATION_GRAPHIC_ID) =
+                *(s16 *)(cellBytes + MAP_CELL_ROW) * 10 + 80 +
+                pattern.v[entryIndex][MAP_PATTERN_GRAPHIC_OFFSET];
+            func_021167f0(cellBytes, decoration);
+        }
+        break;
+    }
+    case 2: {
+        MapCellPattern6 pattern = data_021437d4;
+        u16 entryIndex;
+        for (entryIndex = 0; entryIndex < 6; entryIndex++) {
+            u8 *decoration = func_020a9a80();
+            *(s16 *)(decoration) = pattern.v[entryIndex][MAP_PATTERN_X];
+            *(s16 *)(decoration + 2) = pattern.v[entryIndex][MAP_PATTERN_Y];
+            decoration[4] = pattern.v[entryIndex][MAP_PATTERN_VARIANT];
+            *(s16 *)(decoration + MAP_DECORATION_GRAPHIC_ID) =
+                *(s16 *)(cellBytes + MAP_CELL_ROW) * 10 + 80 +
+                pattern.v[entryIndex][MAP_PATTERN_GRAPHIC_OFFSET];
+            func_021167f0(cellBytes, decoration);
+        }
+        break;
+    }
+    }
 }
 
