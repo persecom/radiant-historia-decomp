@@ -576,6 +576,15 @@ enum BattleResultsExperienceLayout {
     BATTLE_RESULTS_PARTY_COUNT = 0x694, BATTLE_RESULTS_PHASE_COUNTER = 0x698
 };
 /* Nitro 3D resource-file signatures, stored little-endian. */
+enum CardVerificationConstants {
+    CARD_VERIFY_SECTOR_BYTES = 0x200,
+    CARD_VERIFY_SECTOR_COUNT = 3,
+    CARD_ROMCTRL_OFFSET = 0x1a4,
+    CARD_COMMAND_OFFSET = 0x1a8,
+    CARD_READ_COMMAND = 0xb7,
+    CARD_EXMEMCNT_OFFSET = 0x204,
+    CARD_DATA_OFFSET = 0x100010
+};
 enum Nitro3dResourceSignature {
     NITRO3D_BMD0 = 0x30444d42, NITRO3D_BTX0 = 0x30585442,
     NITRO3D_BCA0 = 0x30414342, NITRO3D_BMA0 = 0x30414d42,
