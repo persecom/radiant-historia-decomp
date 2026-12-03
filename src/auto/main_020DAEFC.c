@@ -30,128 +30,129 @@ typedef struct {
     u8 *p;
     s32 mode;
 } DaefcArgs;
-void func_020daefc(void *arg0, void *arg1, u8 *arg2, s32 arg3, void *arg4, s32 arg5, s32 arg6) {
-    u8 flags;
-    u8 *p = arg4;
-    s32 mode = arg6;
-    if (arg2 == NULL) {
+/* Apply a skill's damage and linked effects to one target using the requested hit mode. */
+void func_020daefc(void *attacker, void *defender, u8 *skill, s32 unused3, void *hitDamage, s32 unused5, s32 requestedHitMode) {
+    u8 hitFlags;
+    u8 *damageBytes = hitDamage;
+    s32 hitMode = requestedHitMode;
+    if (skill == NULL) {
         return;
     }
-    switch (arg2[7]) {
+    switch (skill[BATTLE_SKILL_CATEGORY]) {
     case 1:
     case 3:
-        switch (*((s8 *)(arg2 + 0x1a))) {
+        switch (*((s8 *)(skill + BATTLE_SKILL_DAMAGE_KIND))) {
         case 0:
         case 2:
-            if ((*((u32 *)(p + 8))) == 0) {
-                func_020da574(arg0, arg1, arg2, p, 0);
+            if ((*((u32 *)(damageBytes + 8))) == 0) {
+                func_020da574(attacker, defender, skill, damageBytes, 0);
             }
-            if (((*((u16 *)(p + 4))) & 0x10) == 0) {
-                flags = 1;
+            if (((*((u16 *)(damageBytes + 4))) & 0x10) == 0) {
+                hitFlags = BATTLE_HIT_LATER;
             } else {
-                flags = 2;
+                hitFlags = BATTLE_HIT_FIRST;
             }
-            if (mode == 1) {
-                flags = 1;
-            } else if (mode == 2) {
-                flags = 2;
+            if (hitMode == 1) {
+                hitFlags = BATTLE_HIT_LATER;
+            } else if (hitMode == 2) {
+                hitFlags = BATTLE_HIT_FIRST;
             }
-            if (mode == 3) {
-                flags = 0x12;
+            if (hitMode == 3) {
+                hitFlags = BATTLE_HIT_FIRST | BATTLE_HIT_ACCUMULATE;
             }
-            if (mode == 4) {
-                flags = 0x22;
+            if (hitMode == 4) {
+                hitFlags = BATTLE_HIT_FIRST | BATTLE_HIT_APPLY_TOTAL;
             }
-            if (mode != 3) {
-                func_02025f84(arg1, 0x89);
-                func_0205b710(arg0, 0x9f);
+            if (hitMode != 3) {
+                func_02025f84(defender, 0x89);
+                func_0205b710(attacker, 0x9f);
             }
-            func_020daa60(arg0, arg1, arg2, p, (u8)(flags | 4));
-            if ((mode != 3) && ((*((void **)(arg2 + 0x2c))) != NULL)) {
-                func_02023148(*((void **)(arg2 + 0x2c)), arg0, arg1, 0);
+            func_020daa60(attacker, defender, skill, damageBytes, (u8)(hitFlags | BATTLE_HIT_PHYSICAL));
+            if ((hitMode != 3) && ((*((void **)(skill + BATTLE_SKILL_EFFECTS))) != NULL)) {
+                func_02023148(*((void **)(skill + BATTLE_SKILL_EFFECTS)), attacker, defender, 0);
             }
-            func_020da8c0(arg1, 9);
+            func_020da8c0(defender, 9);
             break;
 
         case 1:
         case 3:
-            if ((*((u32 *)(p + 8))) == 0) {
-                func_020da574(arg0, arg1, arg2, p, 1);
+            if ((*((u32 *)(damageBytes + 8))) == 0) {
+                func_020da574(attacker, defender, skill, damageBytes, 1);
             }
-            if (((*((u16 *)(p + 4))) & 0x10) == 0) {
-                flags = 1;
+            if (((*((u16 *)(damageBytes + 4))) & 0x10) == 0) {
+                hitFlags = BATTLE_HIT_LATER;
             } else {
-                flags = 2;
+                hitFlags = BATTLE_HIT_FIRST;
             }
-            if (mode == 1) {
-                flags = 1;
-            } else if (mode == 2) {
-                flags = 2;
+            if (hitMode == 1) {
+                hitFlags = BATTLE_HIT_LATER;
+            } else if (hitMode == 2) {
+                hitFlags = BATTLE_HIT_FIRST;
             }
-            if (mode == 3) {
-                flags = 0x12;
+            if (hitMode == 3) {
+                hitFlags = BATTLE_HIT_FIRST | BATTLE_HIT_ACCUMULATE;
             }
-            if (mode == 4) {
-                flags = 0x22;
+            if (hitMode == 4) {
+                hitFlags = BATTLE_HIT_FIRST | BATTLE_HIT_APPLY_TOTAL;
             }
-            if (mode != 3) {
-                func_02025f84(arg1, 0x89);
-                func_0205b710(arg0, 0xa0);
+            if (hitMode != 3) {
+                func_02025f84(defender, 0x89);
+                func_0205b710(attacker, 0xa0);
             }
-            func_020daa60(arg0, arg1, arg2, p, (u8)(flags | 8));
-            if ((mode != 3) && ((*((void **)(arg2 + 0x2c))) != NULL)) {
-                func_02023148(*((void **)(arg2 + 0x2c)), arg0, arg1, 0);
+            func_020daa60(attacker, defender, skill, damageBytes, (u8)(hitFlags | BATTLE_HIT_MAGICAL));
+            if ((hitMode != 3) && ((*((void **)(skill + BATTLE_SKILL_EFFECTS))) != NULL)) {
+                func_02023148(*((void **)(skill + BATTLE_SKILL_EFFECTS)), attacker, defender, 0);
             }
-            func_020da8c0(arg1, 9);
+            func_020da8c0(defender, 9);
             break;
         }
-        if (arg2[0] == 5) {
-            func_0205b710(arg0, 0xa1);
+        if (skill[0] == 5) {
+            func_0205b710(attacker, 0xa1);
         }
         break;
 
     case 2:
     case 4:
     case 7:
-        if (arg2[0] == 5) {
-            func_0205b710(arg0, 0xa1);
+        if (skill[0] == 5) {
+            func_0205b710(attacker, 0xa1);
         }
-        if ((*((void **)(arg2 + 0x2c))) != NULL) {
-            func_02023148(*((void **)(arg2 + 0x2c)), arg0, arg1, 0);
+        if ((*((void **)(skill + BATTLE_SKILL_EFFECTS))) != NULL) {
+            func_02023148(*((void **)(skill + BATTLE_SKILL_EFFECTS)), attacker, defender, 0);
         }
         break;
 
     case 5:
-        if (arg2[0] == 5) {
-            func_0205b710(arg0, 0xa1);
+        if (skill[0] == 5) {
+            func_0205b710(attacker, 0xa1);
         }
-        if ((*((void **)(arg2 + 0x2c))) != NULL) {
-            func_02023148(*((void **)(arg2 + 0x2c)), arg0, arg1, 0);
+        if ((*((void **)(skill + BATTLE_SKILL_EFFECTS))) != NULL) {
+            func_02023148(*((void **)(skill + BATTLE_SKILL_EFFECTS)), attacker, defender, 0);
         }
         break;
 
     case 6:
     case 11:
-        if (arg2[0] == 5) {
-            func_0205b710(arg0, 0xa1);
+        if (skill[0] == 5) {
+            func_0205b710(attacker, 0xa1);
         }
-        if ((*((void **)(arg2 + 0x2c))) != NULL) {
-            func_02023148(*((void **)(arg2 + 0x2c)), arg0, arg1, 0);
+        if ((*((void **)(skill + BATTLE_SKILL_EFFECTS))) != NULL) {
+            func_02023148(*((void **)(skill + BATTLE_SKILL_EFFECTS)), attacker, defender, 0);
         }
         break;
 
     case 9:
-        if (arg2[0] == 5) {
-            func_0205b710(arg0, 0xa1);
+        if (skill[0] == 5) {
+            func_0205b710(attacker, 0xa1);
         }
-        if ((*((void **)(arg2 + 0x2c))) != NULL) {
-            func_02023148(*((void **)(arg2 + 0x2c)), arg0, arg1, 0);
+        if ((*((void **)(skill + BATTLE_SKILL_EFFECTS))) != NULL) {
+            func_02023148(*((void **)(skill + BATTLE_SKILL_EFFECTS)), attacker, defender, 0);
         }
         break;
 
     case 10:
-        if ((*((void **)(arg2 + 0x2c))) != NULL) {
-            func_02023148(*((void **)(arg2 + 0x2c)), arg0, arg1, 0);
+        if ((*((void **)(skill + BATTLE_SKILL_EFFECTS))) != NULL) {
+            func_02023148(*((void **)(skill + BATTLE_SKILL_EFFECTS)), attacker, defender, 0);
         }
         break;
 
