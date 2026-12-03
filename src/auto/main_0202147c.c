@@ -156,68 +156,69 @@ extern void func_0200f998(void);
 extern s32 func_020215bc(void);
 extern void func_0210e620(u32);
 void func_020217b4(void) {
-    u32 *buf = data_02160078;
-    switch ((s32)data_02160054[1]) {
-    case 0:
+    /* Load and validate both save copies, repairing the primary from a valid backup when needed. */
+    u32 *saveRecord = data_02160078;
+    switch ((s32)data_02160054[SAVE_LOAD_PHASE_INDEX]) {
+    case SAVE_LOAD_BEGIN:
         func_0200f998();
         if (!func_02021344(1)) {
-            func_0202147c(3);
-            data_02160204[0x14c] |= 1;
-            data_02160204[0x14c] |= 8;
+            func_0202147c(SAVE_RESULT_UNAVAILABLE);
+            data_02160204[SAVE_LOAD_FLAGS_OFFSET] |= SAVE_LOAD_UNAVAILABLE;
+            data_02160204[SAVE_LOAD_FLAGS_OFFSET] |= SAVE_LOAD_WARNING;
             return;
         }
-        func_02107334(data_02160204[0x7f] * 0x4800, (u32)buf, 0x1698);
-        data_02160054[1]++;
+        func_02107334(data_02160204[SAVE_SELECTED_SLOT_OFFSET] * SAVE_SLOT_STRIDE, (u32)saveRecord, SAVE_SLOT_RECORD_SIZE);
+        data_02160054[SAVE_LOAD_PHASE_INDEX]++;
         break;
-    case 1:
+    case SAVE_LOAD_CHECK_PRIMARY:
         if (func_02107294()) return;
         if (func_0200f984() == 0) {
             if (func_020215bc()) {
-                data_02160054[1] = 999;
+                data_02160054[SAVE_LOAD_PHASE_INDEX] = SAVE_LOAD_FINISH;
                 return;
             }
-            func_02107334(data_02160204[0x7f] * 0x4800 + 0x2400, (u32)buf, 0x1698);
-            data_02160054[1]++;
+            func_02107334(data_02160204[SAVE_SELECTED_SLOT_OFFSET] * SAVE_SLOT_STRIDE + SAVE_SLOT_BACKUP_OFFSET, (u32)saveRecord, SAVE_SLOT_RECORD_SIZE);
+            data_02160054[SAVE_LOAD_PHASE_INDEX]++;
             return;
         }
-        func_0202147c(5);
+        func_0202147c(SAVE_RESULT_IO_ERROR);
         break;
-    case 2:
+    case SAVE_LOAD_CHECK_BACKUP:
         if (func_02107294()) return;
         if (func_0200f984() == 0) {
             if (func_020215bc()) {
-                data_02160054[1]++;
-                data_02160204[0x14c] |= 2;
-                data_02160204[0x14c] |= 8;
-                func_02021bd0(data_02160204[0x7f] * 0x4800);
+                data_02160054[SAVE_LOAD_PHASE_INDEX]++;
+                data_02160204[SAVE_LOAD_FLAGS_OFFSET] |= SAVE_LOAD_BACKUP_USED;
+                data_02160204[SAVE_LOAD_FLAGS_OFFSET] |= SAVE_LOAD_WARNING;
+                func_02021bd0(data_02160204[SAVE_SELECTED_SLOT_OFFSET] * SAVE_SLOT_STRIDE);
                 return;
             }
-            if (*data_02160078 == 0x6d63) {
-                data_02160204[0x14c] |= 4;
-                data_02160204[0x14c] |= 8;
-                func_02021bd0(data_02160204[0x7f] * 0x4800);
-                func_02021bd0(data_02160204[0x7f] * 0x4800 + 0x2400);
+            if (*data_02160078 == SAVE_SLOT_RECORD_MAGIC) {
+                data_02160204[SAVE_LOAD_FLAGS_OFFSET] |= SAVE_LOAD_CORRUPT;
+                data_02160204[SAVE_LOAD_FLAGS_OFFSET] |= SAVE_LOAD_WARNING;
+                func_02021bd0(data_02160204[SAVE_SELECTED_SLOT_OFFSET] * SAVE_SLOT_STRIDE);
+                func_02021bd0(data_02160204[SAVE_SELECTED_SLOT_OFFSET] * SAVE_SLOT_STRIDE + SAVE_SLOT_BACKUP_OFFSET);
             }
-            func_0202147c(6);
+            func_0202147c(SAVE_RESULT_INVALID);
             return;
         }
-        func_0202147c(5);
+        func_0202147c(SAVE_RESULT_IO_ERROR);
         break;
-    case 3:
-        data_02160054[2] = 1;
+    case SAVE_LOAD_REPAIR_PRIMARY:
+        data_02160054[SAVE_LOAD_REPAIR_INDEX] = 1;
         func_02021514();
-        func_021072d0(data_02160204[0x7f] * 0x4800, (u32)buf, 0x1698);
-        data_02160054[1]++;
+        func_021072d0(data_02160204[SAVE_SELECTED_SLOT_OFFSET] * SAVE_SLOT_STRIDE, (u32)saveRecord, SAVE_SLOT_RECORD_SIZE);
+        data_02160054[SAVE_LOAD_PHASE_INDEX]++;
         break;
-    case 4:
+    case SAVE_LOAD_WAIT_REPAIR:
         if (func_02107294()) return;
         if (func_0200f984() == 0) {
-            data_02160054[1] = 0;
+            data_02160054[SAVE_LOAD_PHASE_INDEX] = 0;
         }
         break;
-    case 999:
-        func_0210e620(buf[9]);
-        func_0202147c(0);
+    case SAVE_LOAD_FINISH:
+        func_0210e620(saveRecord[9]);
+        func_0202147c(SAVE_RESULT_OK);
         break;
     }
 }
