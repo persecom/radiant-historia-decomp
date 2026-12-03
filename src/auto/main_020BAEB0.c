@@ -138,54 +138,55 @@ extern void func_020a8810(void *, s32);
 extern void *func_020a94b8(void *);
 extern void func_020a9830(void *, void *, s32, s32, s32, s32);
 extern void func_020bb294(u8 *, int);
-void *func_020bb034(s32 arg0) {
-    UnkCtx_020bb034 *p = func_0210c594(0x114, data_02155c3c);
-    u16 i;
+void *func_020bb034(s32 taskMode) {
+    /* Create the battle status, event-name, and system-message text panels. */
+    BattleTextPanels *panels = func_0210c594(0x114, data_02155c3c);
+    u16 panelIndex;
 
-    for (i = 0; i < 3; i++) {
-        if (i == 1) {
-            if (arg0 == 0) {
-                p->unk_00[i] = (UnkObj_020bb034 *)func_020a84b8(5, 3);
-            } else if (arg0 == 1) {
-                p->unk_00[i] = (UnkObj_020bb034 *)func_020a8604(5, 3);
+    for (panelIndex = 0; panelIndex < 3; panelIndex++) {
+        if (panelIndex == 1) {
+            if (taskMode == 0) {
+                panels->textures[panelIndex] = (BattleTextPanelTexture *)func_020a84b8(5, 3);
+            } else if (taskMode == 1) {
+                panels->textures[panelIndex] = (BattleTextPanelTexture *)func_020a8604(5, 3);
             }
-            p->unk_00[i]->unk_4c = 0x2bd000;
-            p->unk_00[i]->unk_44 = 0x1a000;
-            p->unk_00[i]->unk_48 = 0x14000;
-        } else if (i == 0) {
-            if (arg0 == 0) {
-                p->unk_00[i] = (UnkObj_020bb034 *)func_020a84b8(4, 1);
-            } else if (arg0 == 1) {
-                p->unk_00[i] = (UnkObj_020bb034 *)func_020a8604(4, 1);
+            panels->textures[panelIndex]->depth = 0x2bd000;
+            panels->textures[panelIndex]->x = 0x1a000;
+            panels->textures[panelIndex]->y = 0x14000;
+        } else if (panelIndex == 0) {
+            if (taskMode == 0) {
+                panels->textures[panelIndex] = (BattleTextPanelTexture *)func_020a84b8(4, 1);
+            } else if (taskMode == 1) {
+                panels->textures[panelIndex] = (BattleTextPanelTexture *)func_020a8604(4, 1);
             }
-            p->unk_00[i]->unk_4c = 0x2bd000;
-            p->unk_00[i]->unk_44 = 0x18000;
-            p->unk_00[i]->unk_48 = 0x2000;
-        } else if (i == 2) {
-            p->unk_00[i] = (UnkObj_020bb034 *)func_020a84b8(4, 1);
-            p->unk_00[i]->unk_4c = 0x2bd000;
-            p->unk_00[i]->unk_44 = 0x18000;
-            p->unk_00[i]->unk_48 = 0x2000;
+            panels->textures[panelIndex]->depth = 0x2bd000;
+            panels->textures[panelIndex]->x = 0x18000;
+            panels->textures[panelIndex]->y = 0x2000;
+        } else if (panelIndex == 2) {
+            panels->textures[panelIndex] = (BattleTextPanelTexture *)func_020a84b8(4, 1);
+            panels->textures[panelIndex]->depth = 0x2bd000;
+            panels->textures[panelIndex]->x = 0x18000;
+            panels->textures[panelIndex]->y = 0x2000;
         }
 
-        func_020a8810(p->unk_00[i], 7);
-        if (i == 1) {
-            p->unk_0c[i] = func_020a94b8(data_02151034);
-            func_020a9830(p->unk_18[i], p->unk_b4[i], 0xf0, 0x40, 0, 0);
-        } else if (i == 0) {
-            p->unk_0c[i] = func_020a94b8(data_0215103c);
-            func_020a8810(p->unk_00[i], 0x11);
-            func_020a9830(p->unk_18[i], p->unk_b4[i], 0x80, 0x10, 0, 0);
-        } else if (i == 2) {
-            p->unk_0c[i] = func_020a94b8(data_02151044);
-            func_020a9830(p->unk_18[i], p->unk_b4[i], 0x80, 0x10, 0, 0);
+        func_020a8810(panels->textures[panelIndex], 7);
+        if (panelIndex == 1) {
+            panels->messages[panelIndex] = func_020a94b8(data_02151034);
+            func_020a9830(panels->printTasks[panelIndex], panels->textCursors[panelIndex], 0xf0, 0x40, 0, 0);
+        } else if (panelIndex == 0) {
+            panels->messages[panelIndex] = func_020a94b8(data_0215103c);
+            func_020a8810(panels->textures[panelIndex], 0x11);
+            func_020a9830(panels->printTasks[panelIndex], panels->textCursors[panelIndex], 0x80, 0x10, 0, 0);
+        } else if (panelIndex == 2) {
+            panels->messages[panelIndex] = func_020a94b8(data_02151044);
+            func_020a9830(panels->printTasks[panelIndex], panels->textCursors[panelIndex], 0x80, 0x10, 0, 0);
         }
 
-        p->unk_fc[i] = 1;
-        func_020bb294((u8 *)p, (u8)i);
+        panels->messageIds[panelIndex] = 1;
+        func_020bb294((u8 *)panels, (u8)panelIndex);
     }
 
-    return p;
+    return panels;
 }
 
 void func_020bb234(u8 *arg0) {
