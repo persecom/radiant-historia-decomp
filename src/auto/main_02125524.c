@@ -1,5 +1,6 @@
 /* 54 functions from 0x021251A0 to 0x02126134 (main), found by ds-decomp. */
 #include "common.h"
+#include "adx_player.h"
 extern char data_02156390[], data_021563a0[];
 s32 func_0212646c(void *);
 void func_02126434(void *);
@@ -205,110 +206,80 @@ extern void *func_02126b68(void *, s32);
 extern void func_021357dc(void *, s32);
 extern void func_0200b888(void *);
 #pragma opt_propagation off
+/* Validate creation settings, allocate an ADX decoder, and initialize its channels. */
 s32 func_02125708(u32 *__restrict arg0) {
-    struct Alloc {
-        void *(*alloc)(u32);
-        void (*free)(void *);
-    };
-    struct Arg {
-        struct Alloc *f0;
-        void *f4;
-        u32 f8;
-        u32 fc;
-        u32 f10;
-    } *__restrict a = (void *)arg0;
-    struct Obj {
-        void *f0;
-        void *f4;
-        u32 f8;
-        struct Obj *fc;
-        struct Alloc alloc;
-        u32 f18;
-        u32 f1c;
-    };
+    AdxPlayerCreateArgs *__restrict args = (void *)arg0;
     s32 zero = 0;
-    struct Obj *__restrict obj;
-    s32 val;
-    struct {
-        u32 f0;
-        u32 f4;
-        u32 f8;
-        u32 fc;
-        u32 f10;
-        u8 f14;
-        u8 pad[3];
-        u32 f18;
-        u32 f1c;
-        u32 f20;
-        u32 f24;
-    } buf;
+    AdxPlayerSlot *__restrict player;
+    s32 bufferSize;
+    AdxDecoderCreateConfig config;
     u32 size;
-    s32 i;
+    s32 channel;
 
     if (data_02173194 == 0) {
         func_02125e68(data_021561f4[8], data_021561f4[1]);
         return zero;
     }
-    if (a->f0 == NULL && a->f4 == NULL) {
+    if (args->allocator == NULL && args->workMemory == NULL) {
         func_02125e68(data_021561f4[8], data_021561f4[3]);
         return zero;
     }
-    if (a->f0 != NULL && (a->f0->alloc == NULL || a->f0->free == NULL)) {
+    if (args->allocator != NULL && (args->allocator->alloc == NULL || args->allocator->free == NULL)) {
         func_02125e68(data_021561f4[8], data_021561f4[3]);
         return 0;
     }
-    if (a->f8 == 0 || a->f8 > 2) {
+    if (args->channels == 0 || args->channels > 2) {
         func_02125e68(data_021561f4[8], (u32)data_0215633c);
         return 0;
     }
-    obj = (void *)func_02125dc4((void *)zero);
-    if (obj == NULL) {
+    player = (void *)func_02125dc4((void *)zero);
+    if (player == NULL) {
         return zero;
     }
-    val = ((s8)data_02173198[2] + 1) * 0x1ff6;
-    func_02008f74(&buf, zero, sizeof(buf));
-    buf.f0 = 1;
-    buf.f4 = a->f8;
-    buf.f8 = val;
-    buf.fc = zero;
-    buf.f10 = 1;
-    buf.f14 = 1;
-    buf.f18 = a->fc;
-    buf.f20 = a->f10;
-    buf.f1c = zero;
-    size = func_02126900(&buf);
-    if (a->f0 != NULL) {
-        obj->f4 = a->f0->alloc(size);
+    bufferSize = ((s8)data_02173198[2] + 1) * 0x1ff6;
+    func_02008f74(&config, zero, sizeof(config));
+    config.unk_00 = 1;
+    config.channels = args->channels;
+    config.bufferSize = bufferSize;
+    config.unk_0c = zero;
+    config.unk_10 = 1;
+    config.unk_14 = 1;
+    config.unk_18 = args->unk_0c;
+    config.unk_20 = args->unk_10;
+    config.unk_1c = zero;
+    size = func_02126900(&config);
+    if (args->allocator != NULL) {
+        player->workMemory = args->allocator->alloc(size);
     } else {
-        obj->f4 = a->f4;
+        player->workMemory = args->workMemory;
     }
-    obj->f0 = func_02126868(&buf, obj->f4, size);
-    if (obj->f0 == NULL) {
+    player->decoder = func_02126868(&config, player->workMemory, size);
+    if (player->decoder == NULL) {
         func_02125e68(data_021561f4[8], (u32)data_0215635c);
         return 0;
     }
-    func_02126a28(obj->f0, 0x10);
-    func_02126a58(obj->f0, zero);
-    func_02126a88(obj->f0, zero);
-    func_02126ab8(obj->f0, zero);
-    func_02126ae8(obj->f0, zero);
-    if (a->f10 != 0) {
-        func_02126b18(obj->f0);
+    func_02126a28(player->decoder, 0x10);
+    func_02126a58(player->decoder, zero);
+    func_02126a88(player->decoder, zero);
+    func_02126ab8(player->decoder, zero);
+    func_02126ae8(player->decoder, zero);
+    if (args->unk_10 != 0) {
+        func_02126b18(player->decoder);
     }
-    obj->f18 = a->f10;
-    if (a->f0 != NULL) {
-        obj->alloc = *a->f0;
+    player->unk_18 = args->unk_10;
+    if (args->allocator != NULL) {
+        player->allocator = *args->allocator;
     } else {
-        obj->alloc.alloc = (void *(*)(u32))zero;
-        obj->alloc.free = (void (*)(void *))zero;
+        player->allocator.alloc = (void *(*)(u32))zero;
+        player->allocator.free = (void (*)(void *))zero;
     }
-    obj->fc = obj;
-    for (i = 0; i < func_02126ba0(obj->f0); i++) {
-        func_021357dc(func_02126b68(obj->f0, i), 1);
+    player->self = player;
+    for (channel = 0; channel < func_02126ba0(player->decoder); channel++) {
+        func_021357dc(func_02126b68(player->decoder, channel), 1);
     }
-    func_0200b888(&obj->f1c);
+    func_0200b888(&player->unk_1c);
     data_02173198[1]++;
-    return (s32)&obj->f8;
+    return (s32)&player->handle;
 }
 #pragma opt_propagation on
 extern u8 data_02156378[];
