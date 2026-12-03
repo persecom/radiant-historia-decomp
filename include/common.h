@@ -348,6 +348,12 @@ enum SelectionDetailLayout {
     SELECTION_DETAIL_TEXT_DEPTH = 0x6b000
 };
 /* Battle target cursor flags and coordinate sides. */
+enum BattlePendingHitLayout {
+    BATTLE_PENDING_HIT_FRAME = 0x1c,
+    BATTLE_PENDING_HIT_TIMEOUT = 0x24,
+    BATTLE_PENDING_HIT_TIMEOUT_VALUE = 300,
+    BATTLE_PENDING_HIT_FRAME_LIMIT = 10
+};
 enum BattleTargetSelection {
     TARGET_GROUP_SELECTION = 1,
     TARGET_SPECIAL_SELECTION = 2,
