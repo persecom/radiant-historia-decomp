@@ -15,6 +15,14 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* LCD power transitions use the shared VBlank counter to enforce settling time. */
+enum LcdPowerConstants {
+    LCD_POWER_OFF = 0, LCD_POWER_ON = 1,
+    LCD_POWER_REGISTER = 0x04000304, SYSTEM_VBLANK_COUNTER = 0x02fffc3c,
+    LCD_POWER_LAST_OFF_FRAME = 1, LCD_POWER_TRANSITION_FRAME = 2,
+    LCD_POWER_ON_COMMAND_VALUE = 5, LCD_POWER_RETRY_DELAY = 0x51d23
+};
+
 /* VRAM bank masks use bits A-I; allocation slots retain masks by graphics role. */
 enum VramAllocationSlot {
     VRAM_ALLOCATION_LCDC = 0,
