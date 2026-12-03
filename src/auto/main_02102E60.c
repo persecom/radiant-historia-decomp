@@ -39,7 +39,7 @@ s32 spawn_scene_objects(void)
     } Entry;
     extern u8 *data_02160204;
     extern u8 *data_02160200;
-    extern u8 data_02154018[];
+    extern u8 gSceneSpawnTableEarly[];
     extern u8 data_0215493c[];
     extern u8 data_02153860[];
     extern void *func_02046f90(u16, u16);
@@ -76,7 +76,7 @@ s32 spawn_scene_objects(void)
     one = 1;
     group = (scene - 1) / 20 + 1;
     if (group >= 1 && group < 11) {
-        entry = (Entry *)data_02154018;
+        entry = (Entry *)gSceneSpawnTableEarly;
     } else if (group >= 11 && group < 21) {
         entry = (Entry *)data_0215493c;
     } else {
@@ -232,7 +232,7 @@ s32 spawn_scene_objects(void)
     next_record:
         i++;
         if (group >= 1 && group < 11) {
-            entry = (Entry *)(data_02154018 + (s32)i * 0x34);
+            entry = (Entry *)(gSceneSpawnTableEarly + (s32)i * 0x34);
         } else if (group >= 11 && group < 21) {
             entry = (Entry *)(data_0215493c + (s32)i * 0x34);
         } else {
