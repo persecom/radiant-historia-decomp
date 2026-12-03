@@ -451,6 +451,13 @@ enum ShopListLayout {
     SHOP_LIST_QUANTITY = 0x2aac
 };
 
+/* Sprite instances used by scene effects; coordinates and depth are 20.12 fixed point. */
+enum SceneSpriteLayout {
+    SCENE_SPRITE_ID = 4, SCENE_SPRITE_GROUP = 8,
+    SCENE_SPRITE_FLAGS = 24, SCENE_SPRITE_X = 28,
+    SCENE_SPRITE_Y = 32, SCENE_SPRITE_DEPTH = 36
+};
+
 /* Phases and state offsets for the battle actor/camera intro sequence. */
 enum BattleIntroPhase {
     BATTLE_INTRO_GATHER = 0, BATTLE_INTRO_ANIMATE = 1,
