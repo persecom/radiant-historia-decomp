@@ -175,79 +175,80 @@ void func_020d6c9c(void) {
     }
 }
 
+/* Create and evenly space active party actors for the party preview display. */
 void func_020d6d88(void) {
-    s32 pos = 0;
-    s32 count = 0;
-    s32 i = 0;
+    s32 displayIndex = 0;
+    s32 activeCount = 0;
+    s32 countSlot = 0;
     s32 zero = 0;
-    s32 c96 = 0x96;
-    s32 c2bc = 0x2bc;
-    u8 *node;
-    u8 *p;
+    s32 baseY = PARTY_PREVIEW_BASE_Y;
+    s32 previewScale = PARTY_PREVIEW_SCALE;
+    u8 *actor;
+    u8 *unit;
 
-    for (i = 0; i < 3; i++) {
-        if (func_020bd490(zero, (u8)i) != 0) {
-            count++;
+    for (countSlot = 0; countSlot < BATTLE_MANAGER_PARTY_COUNT; countSlot++) {
+        if (func_020bd490(zero, (u8)countSlot) != 0) {
+            activeCount++;
         }
     }
     {
-        s32 j;
-        for (j = 0; j < 3; j++) {
-            if (func_020bd490(zero, (u8)j) == 0) {
+        s32 partySlot;
+        for (partySlot = 0; partySlot < BATTLE_MANAGER_PARTY_COUNT; partySlot++) {
+            if (func_020bd490(zero, (u8)partySlot) == 0) {
                 continue;
             }
-            *(u16 *)((u8 *)&data_02160248 + 0) = j;
-            *(u32 *)((u8 *)&data_02160248 + 0xc) = zero;
-            func_020d6f58(func_020bd490(1, (u8)j));
-            node = *(u8 **)((u8 *)&data_02160248 + 4);
-            *(u16 *)(node + 0x92) = zero;
-            *(u32 *)(node + 0) = zero;
-            *(u32 *)(node + 4) = c96;
-            *(u32 *)(node + 8) = zero;
-            *(u32 *)(node + 0) += (0x180 / (count + 1)) * (pos + 1) - 0x40;
-            switch (*(u16 *)(node + 0x8e)) {
+            *(u16 *)((u8 *)&data_02160248 + PARTY_PREVIEW_SLOT) = partySlot;
+            *(u32 *)((u8 *)&data_02160248 + PARTY_PREVIEW_MODE) = zero;
+            func_020d6f58(func_020bd490(1, (u8)partySlot));
+            actor = *(u8 **)((u8 *)&data_02160248 + PARTY_PREVIEW_ACTOR);
+            *(u16 *)(actor + 0x92) = zero;
+            *(u32 *)(actor + 0) = zero;
+            *(u32 *)(actor + 4) = baseY;
+            *(u32 *)(actor + 8) = zero;
+            *(u32 *)(actor + 0) += (PARTY_PREVIEW_SPAN / (activeCount + 1)) * (displayIndex + 1) - PARTY_PREVIEW_X_OFFSET;
+            switch (*(u16 *)(actor + 0x8e)) {
             case 1:
-                *(u32 *)(node + 4) += 0xc;
+                *(u32 *)(actor + 4) += 0xc;
                 break;
             case 21: 
-                *(u32 *)(node + 4) += 0x10;
+                *(u32 *)(actor + 4) += 0x10;
                 break;
             case 31: case 32:
-                *(u32 *)(node + 4) += 0x10;
+                *(u32 *)(actor + 4) += 0x10;
                 break;
             case 61: 
-                *(u32 *)(node + 4) += 0x10;
+                *(u32 *)(actor + 4) += 0x10;
                 break;
             case 81: 
-                *(u32 *)(node + 4) += 0x10;
+                *(u32 *)(actor + 4) += 0x10;
                 break;
             case 91: 
-                *(u32 *)(node + 4) += 0x10;
+                *(u32 *)(actor + 4) += 0x10;
                 break;
             case 11:
-                *(u32 *)(node + 4) += 0x10;
+                *(u32 *)(actor + 4) += 0x10;
                 break;
             case 71:
-                *(u32 *)(node + 4) += 0x10;
+                *(u32 *)(actor + 4) += 0x10;
                 break;
             case 41:
-                *(u32 *)(node + 4) += 0x10;
+                *(u32 *)(actor + 4) += 0x10;
                 break;
             case 51:
-                *(u32 *)(node + 0) -= 2;
-adjust_y:
-                *(u32 *)(node + 4) += 0x10;
+                *(u32 *)(actor + 0) -= 2;
+adjustPreviewY:
+                *(u32 *)(actor + 4) += 0x10;
                 break;
             }
-            *(u32 *)(node + 0x64) = c2bc;
-            *(u8 *)(node + 0xa1) |= 1;
-            *(u16 *)(node + 0x9a) = 0x1f;
-            actor_set_anim_state(node, 6, zero);
-            p = func_0202fb50(func_020bd490(1, (u8)j), zero);
-            *(u8 **)(node + 0x118) = p;
-            *(u8 *)p = zero;
-            func_021167f0(*(u8 **)&data_02160a6c + 0xac, node);
-            pos++;
+            *(u32 *)(actor + PARTY_PREVIEW_ACTOR_SCALE) = previewScale;
+            *(u8 *)(actor + PARTY_PREVIEW_ACTOR_FLAGS) |= 1;
+            *(u16 *)(actor + PARTY_PREVIEW_ACTOR_ALPHA) = 0x1f;
+            actor_set_anim_state(actor, 6, zero);
+            unit = func_0202fb50(func_020bd490(1, (u8)partySlot), zero);
+            *(u8 **)(actor + BATTLE_ACTOR_UNIT) = unit;
+            *(u8 *)unit = zero;
+            func_021167f0(*(u8 **)&data_02160a6c + PARTY_PREVIEW_LIST, actor);
+            displayIndex++;
         }
     }
 }
