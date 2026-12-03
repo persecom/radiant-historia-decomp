@@ -15,6 +15,18 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Camera offsets for applying bob, shake and horizontal tracking to the view. */
+enum CameraViewLayout {
+    CAMERA_VIEW_POSITION = 0x14, CAMERA_VIEW_TARGET = 0x20,
+    CAMERA_VIEW_UP = 0x2c, CAMERA_VIEW_PAN = 0x38,
+    CAMERA_VIEW_FORWARD_X = 0x54, CAMERA_VIEW_FORWARD_Z = 0x5c,
+    CAMERA_VIEW_INVERSE_ROTATION = 0x60,
+    CAMERA_VIEW_BOB = 0x98, CAMERA_VIEW_BOB_TARGET = 0x9c,
+    CAMERA_VIEW_BOB_REMAINING = 0xa4, CAMERA_VIEW_BOB_PHASE = 0xa8,
+    CAMERA_VIEW_BOB_SPEED = 0xac, CAMERA_VIEW_BOB_OFFSET = 0xb0,
+    CAMERA_VIEW_SHAKE_AMPLITUDE = 0xc8, CAMERA_VIEW_SHAKE_FRAMES = 0xc9
+};
+
 enum InventoryMenuInitLayout {
     INVENTORY_MENU_STATE_SIZE = 0x8450,
     INVENTORY_MENU_TEXT_SLOTS = 12,
