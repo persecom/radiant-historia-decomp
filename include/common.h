@@ -121,6 +121,15 @@ enum UiGridSpriteLayout {
     UI_SPRITE_WIDTH = 0x2c, UI_SPRITE_HEIGHT = 0x2e,
     UI_SPRITE_FLAGS = 0x30, UI_SPRITE_NEXT = 0x38
 };
+/* Grid view coordinates use 20.12 fixed point; the target lies in the X/Z plane. */
+typedef struct UiGridVector { s32 x, y, z; } UiGridVector;
+enum UiGridViewLayout {
+    UI_GRID_SCROLL_X = 0x50, UI_GRID_SCROLL_Y = 0x54,
+    UI_GRID_INTEGER_ZOOM = 0x70,
+    UI_GRID_TARGET_POSITION = 0xe4,
+    UI_GRID_VIEW_X = 0xf0, UI_GRID_VIEW_Z = 0xf8,
+    UI_GRID_FIXED_ONE = 4096, UI_GRID_FOLLOW_THRESHOLD = 0x3000
+};
 /* Seven records of source x/y/width/height, offset x/y/z, texture and ID. */
 typedef struct UiGridOverlayLayout { s16 v[63]; } UiGridOverlayLayout;
 
