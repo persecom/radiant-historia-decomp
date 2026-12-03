@@ -81,81 +81,82 @@ extern void func_020a4898(u32);
 
 #pragma pop
 
-void func_020a4c98(s32 arg0)
+/* Allocate ten display pieces from either template and initialize their slide-in state. */
+void func_020a4c98(s32 variant)
 {
-  int new_var4;
-  Buf220_020a4c98 bufA;
-  u8 *new_var3;
-  Buf220_020a4c98 bufB;
-  s16 i;
-  int new_var2;
-  s16 k;
-  UnkStruct_020a4f04 **new_var;
-  u8 *node;
-  s16 *r;
+  int slideOffset;
+  DisplayPieceTemplateSet firstTemplates;
+  u8 *thirdParameter;
+  DisplayPieceTemplateSet secondTemplates;
+  s16 pieceIndex;
+  int thirdParameterIndex;
+  s16 templateIndex;
+  UnkStruct_020a4f04 **stateSlot;
+  u8 *piece;
+  s16 *unusedRecord;
   if (data_02160134.unk00 != NULL)
   {
     return;
   }
-  data_02160134.unk00 = func_0210c594(0x58, data_02155c3c);
-  func_021167ac(&data_02160134.unk00->unk48, 0x18);
-  if (arg0 == 0)
+  data_02160134.unk00 = func_0210c594(DISPLAY_STATE_BYTES, data_02155c3c);
+  func_021167ac(&data_02160134.unk00->unk48, DISPLAY_PIECE_LINK_OFFSET);
+  if (variant == 0)
   {
-    bufA = data_021434a0;
-    for (i = 0; i < 10; i++)
+    firstTemplates = data_021434a0;
+    for (pieceIndex = 0; pieceIndex < DISPLAY_PIECE_COUNT; pieceIndex++)
     {
-      node = func_0210c594(0x20, data_02155c3c);
-      k = i;
-      k = k * 11;
+      piece = func_0210c594(DISPLAY_PIECE_BYTES, data_02155c3c);
+      templateIndex = pieceIndex;
+      templateIndex = templateIndex * DISPLAY_PIECE_TEMPLATE_WORDS;
       ;
-      *((s16 *) (node + 0x4)) = (&bufA.rec[0].v[k])[0];
-      *((s16 *) (node + 0x6)) = (&bufA.rec[0].v[k])[1];
-      *((s16 *) (node + 0x8)) = (&bufA.rec[0].v[k])[2];
-      *((s16 *) (node + 0xa)) = (&bufA.rec[0].v[k])[3];
-      *((s16 *) (node + 0x2)) = (&bufA.rec[0].v[k])[4];
-      *((s16 *) (node + 0xc)) = (&bufA.rec[0].v[k])[5];
-      *((s16 *) (node + 0x10)) = (&bufA.rec[0].v[k])[6];
-      *((s16 *) (node + 0xe)) = (&bufA.rec[0].v[k])[7];
-      *((s16 *) (node + 0x12)) = (&bufA.rec[0].v[k])[8];
-      *((s16 *) (node + 0x14)) = (&bufA.rec[0].v[k])[9];
-      *((u8 *) (node + 0x0)) = (&bufA.rec[0].v[k])[10];
-      new_var = &data_02160134.unk00;
-      func_021167f0(&(*new_var)->unk48, node);
+      *((s16 *) (piece + 0x4)) = (&firstTemplates.rec[0].v[templateIndex])[0];
+      *((s16 *) (piece + 0x6)) = (&firstTemplates.rec[0].v[templateIndex])[1];
+      *((s16 *) (piece + 0x8)) = (&firstTemplates.rec[0].v[templateIndex])[2];
+      *((s16 *) (piece + 0xa)) = (&firstTemplates.rec[0].v[templateIndex])[3];
+      *((s16 *) (piece + 0x2)) = (&firstTemplates.rec[0].v[templateIndex])[4];
+      *((s16 *) (piece + 0xc)) = (&firstTemplates.rec[0].v[templateIndex])[5];
+      *((s16 *) (piece + 0x10)) = (&firstTemplates.rec[0].v[templateIndex])[6];
+      *((s16 *) (piece + 0xe)) = (&firstTemplates.rec[0].v[templateIndex])[7];
+      *((s16 *) (piece + 0x12)) = (&firstTemplates.rec[0].v[templateIndex])[8];
+      *((s16 *) (piece + 0x14)) = (&firstTemplates.rec[0].v[templateIndex])[9];
+      *((u8 *) (piece + 0x0)) = (&firstTemplates.rec[0].v[templateIndex])[10];
+      stateSlot = &data_02160134.unk00;
+      func_021167f0(&(*stateSlot)->unk48, piece);
     }
 
-    *((s32 *) (((u8 *) data_02160134.unk00) + 0x3c)) = -180;
+    *((s32 *) (((u8 *) data_02160134.unk00) + DISPLAY_SLIDE_OFFSET)) = -180;
     *((s16 *) (((u8 *) data_02160134.unk00) + 0x2)) = 0;
     *((u16 *) data_02160134.unk00) = 0;
     return;
   }
-  if (arg0 != 1)
+  if (variant != 1)
   {
     return;
   }
-  new_var4 = 0x3c;
-  bufB = data_021433c4;
-  for (i = 0; i < 10; i++)
+  slideOffset = DISPLAY_SLIDE_OFFSET;
+  secondTemplates = data_021433c4;
+  for (pieceIndex = 0; pieceIndex < DISPLAY_PIECE_COUNT; pieceIndex++)
   {
-    node = func_0210c594(0x20, data_02155c3c);
-    k = i * 11;
+    piece = func_0210c594(DISPLAY_PIECE_BYTES, data_02155c3c);
+    templateIndex = pieceIndex * DISPLAY_PIECE_TEMPLATE_WORDS;
     ;
-    new_var3 = node + 0x8;
-    *((s16 *) (node + 0x4)) = (&bufB.rec[0].v[k])[0];
-    *((s16 *) (node + 0x6)) = (&bufB.rec[0].v[k])[1];
-    new_var2 = 2;
-    *((s16 *) new_var3) = (&bufB.rec[0].v[k])[new_var2];
-    *((s16 *) (node + 0xa)) = (&bufB.rec[0].v[k])[3];
-    *((s16 *) (node + 0x2)) = (&bufB.rec[0].v[k])[4];
-    *((s16 *) (node + 0xc)) = (&bufB.rec[0].v[k])[5];
-    *((s16 *) (node + 0x10)) = (&bufB.rec[0].v[k])[6];
-    *((s16 *) (node + 0xe)) = (&bufB.rec[0].v[k])[7];
-    *((s16 *) (node + 0x12)) = (&bufB.rec[0].v[k])[8];
-    *((s16 *) (node + 0x14)) = (&bufB.rec[0].v[k])[9];
-    *((u8 *) (node + 0x0)) = (&bufB.rec[0].v[k])[10];
-    func_021167f0(&data_02160134.unk00->unk48, node);
+    thirdParameter = piece + 0x8;
+    *((s16 *) (piece + 0x4)) = (&secondTemplates.rec[0].v[templateIndex])[0];
+    *((s16 *) (piece + 0x6)) = (&secondTemplates.rec[0].v[templateIndex])[1];
+    thirdParameterIndex = 2;
+    *((s16 *) thirdParameter) = (&secondTemplates.rec[0].v[templateIndex])[thirdParameterIndex];
+    *((s16 *) (piece + 0xa)) = (&secondTemplates.rec[0].v[templateIndex])[3];
+    *((s16 *) (piece + 0x2)) = (&secondTemplates.rec[0].v[templateIndex])[4];
+    *((s16 *) (piece + 0xc)) = (&secondTemplates.rec[0].v[templateIndex])[5];
+    *((s16 *) (piece + 0x10)) = (&secondTemplates.rec[0].v[templateIndex])[6];
+    *((s16 *) (piece + 0xe)) = (&secondTemplates.rec[0].v[templateIndex])[7];
+    *((s16 *) (piece + 0x12)) = (&secondTemplates.rec[0].v[templateIndex])[8];
+    *((s16 *) (piece + 0x14)) = (&secondTemplates.rec[0].v[templateIndex])[9];
+    *((u8 *) (piece + 0x0)) = (&secondTemplates.rec[0].v[templateIndex])[10];
+    func_021167f0(&data_02160134.unk00->unk48, piece);
   }
 
-  *((s32 *) (((u8 *) data_02160134.unk00) + new_var4)) = -260;
+  *((s32 *) (((u8 *) data_02160134.unk00) + slideOffset)) = -260;
   *((s16 *) (((u8 *) data_02160134.unk00) + 0x2)) = 0;
   *((u16 *) data_02160134.unk00) = 3;
 }
