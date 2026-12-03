@@ -118,54 +118,49 @@ void func_02050b0c(u8 *actor, s32 headingOffset) {
     }
 }
 #pragma optimization_level 0
-BOOL func_02050e2c(s32* arg0, s32* arg1, s32* arg2)
+/* Project a point onto the segment and offset it toward its original side. */
+BOOL func_02050e2c(s32* point, s32* segmentStart, s32* segmentEnd)
 {
     extern s32 func_02002404(s32, s32);
     extern s32 _s32_div_f(s32, s32);
     extern s16 gSinCosTable[];
 
-    struct {
-        s32 projected[2];
-        s32 scaled[2];
-        s32 relative[2];
-        s32 direction[2];
-        s32 cross;
-    } local;
+    SegmentProjectionWork projection;
 
     s32 percent;
     s32 angle;
     s32 normalX;
     s32 normalY;
 
-    local.direction[0] = arg2[0] - arg1[0];
-    local.direction[1] = arg2[1] - arg1[1];
-    local.relative[0] = arg0[0] - arg1[0];
-    local.relative[1] = arg0[1] - arg1[1];
+    projection.direction[0] = segmentEnd[0] - segmentStart[0];
+    projection.direction[1] = segmentEnd[1] - segmentStart[1];
+    projection.relative[0] = point[0] - segmentStart[0];
+    projection.relative[1] = point[1] - segmentStart[1];
 
     percent = _s32_div_f(
-        (local.direction[0] * local.relative[0] + local.direction[1] * local.relative[1]) * 100,
-        local.direction[0] * local.direction[0] + local.direction[1] * local.direction[1]);
+        (projection.direction[0] * projection.relative[0] + projection.direction[1] * projection.relative[1]) * 100,
+        projection.direction[0] * projection.direction[0] + projection.direction[1] * projection.direction[1]);
 
     if ((f64)percent < 0.0 || (f64)percent > 100.0) {
         return FALSE;
     }
 
-    local.scaled[0] = (local.direction[0] * percent) / 100;
-    local.scaled[1] = (local.direction[1] * percent) / 100;
-    local.projected[0] = arg1[0] + local.scaled[0];
-    local.projected[1] = arg1[1] + local.scaled[1];
+    projection.scaled[0] = (projection.direction[0] * percent) / 100;
+    projection.scaled[1] = (projection.direction[1] * percent) / 100;
+    projection.projected[0] = segmentStart[0] + projection.scaled[0];
+    projection.projected[1] = segmentStart[1] + projection.scaled[1];
 
-    angle = func_02002404(local.direction[0], local.direction[1]);
+    angle = func_02002404(projection.direction[0], projection.direction[1]);
     normalX = ((s16*)gSinCosTable)[(((angle + 0x8000) % 0x10000) >> 4) * 2 + 1] >> 12;
     normalY = ((s16*)gSinCosTable)[(((angle + 0x8000) % 0x10000) >> 4) * 2] >> 12;
-    local.cross = local.direction[0] * local.relative[1] - local.direction[1] * local.relative[0];
+    projection.cross = projection.direction[0] * projection.relative[1] - projection.direction[1] * projection.relative[0];
 
-    if (local.cross < 0) {
-        arg0[0] = local.projected[0] + normalX;
-        arg0[1] = local.projected[1] - normalY;
+    if (projection.cross < 0) {
+        point[0] = projection.projected[0] + normalX;
+        point[1] = projection.projected[1] - normalY;
     } else {
-        arg0[0] = local.projected[0] - normalX;
-        arg0[1] = local.projected[1] + normalY;
+        point[0] = projection.projected[0] - normalX;
+        point[1] = projection.projected[1] + normalY;
     }
     return TRUE;
 }
