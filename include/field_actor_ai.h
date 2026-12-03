@@ -28,4 +28,12 @@ enum FieldActorCreateLayout {
     FIELD_ACTOR_CHILD_LIST = 0xb8,
     FIELD_ACTOR_CHILD_LINK = 0x24
 };
+/* Touch sample indices and the actor selection rectangle in screen pixels. */
+enum FieldActorTouchConstants {
+    FIELD_TOUCH_X = 0,
+    FIELD_TOUCH_Y = 1,
+    FIELD_TOUCH_VALID = 2,
+    FIELD_TOUCH_HALF_WIDTH = 16,
+    FIELD_TOUCH_HEIGHT = 32
+};
 #endif
