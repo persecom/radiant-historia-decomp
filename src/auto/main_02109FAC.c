@@ -296,37 +296,38 @@ void *func_0210a4cc(void) {
     return p;
 }
 
-s32 func_0210a4fc(void *arg0, s32 arg1, s32 arg2) {
-u32 *p=arg0; void *allocation; u32 offset; u32 *info; u32 unused; u8 name[256];
-if(arg2==0) {
-func_02005e80(name,data_02155be0,arg1);
-allocation=func_0210aad0(&info,name,&unused);
-if(!allocation) return 0;
-func_02006dc4((void *)info[5],info[4]);
-offset=0;
-p[9]=func_0210f170(name,info[4],offset,offset);
-if(!p[9]) { if(allocation) func_0210c5dc(allocation); return 0; }
-p[10]=(u16)p[9]*8;
-func_0210e3dc(p[10]);
-if(info[2]==0) {
-func_0211883c(info,p[10],offset,p);
-if(func_021185c0(p,offset)) offset=func_021185b8(p,offset);
-p[11]=(offset>>3)|(p[5]<<26)|0x40000000|(p[3]<<20)|(p[4]<<23)|(p[7]<<29);
-} else func_02118624(info,p[10],offset,p);
-} else {
-u32 *next;
-func_02005e80(name,data_02155be8,arg1);
-allocation=func_0210aca0(&info,name,&unused);
-if(!allocation) return 0;
-func_02006dc4((void *)info[5],info[4]);
-next=(u32 *)data_02162610;
-if(arg2!=1) next=(u32 *)data_02162614;
-if(info[2]==0) func_0211883c(info,*next,arg2,p);
-else func_02118624(info,*next,arg2,p);
-*next+=info[4];
-}
-if(allocation) func_0210c5dc(allocation);
-return 1;
+s32 func_0210a4fc(void *imageProxy, s32 resourceName, s32 target) {
+    /* Load character graphics into allocated texture VRAM or the next object VRAM slot. */
+    u32 *proxy = imageProxy; void *allocation; u32 vramOffset; u32 *resource; u32 fileSize; u8 path[CHARACTER_UPLOAD_PATH_SIZE];
+    if (target == CHARACTER_UPLOAD_TEXTURE) {
+        func_02005e80(path, data_02155be0, resourceName);
+        allocation = func_0210aad0(&resource, path, &fileSize);
+        if (!allocation) return 0;
+        func_02006dc4((void *)resource[CHARACTER_RESOURCE_DATA], resource[CHARACTER_RESOURCE_BYTES]);
+        vramOffset = 0;
+        proxy[CHARACTER_PROXY_TEXTURE_KEY] = func_0210f170(path, resource[CHARACTER_RESOURCE_BYTES], vramOffset, vramOffset);
+        if (!proxy[CHARACTER_PROXY_TEXTURE_KEY]) { if (allocation) func_0210c5dc(allocation); return 0; }
+        proxy[CHARACTER_PROXY_TEXTURE_ADDRESS] = (u16)proxy[CHARACTER_PROXY_TEXTURE_KEY] * 8;
+        func_0210e3dc(proxy[CHARACTER_PROXY_TEXTURE_ADDRESS]);
+        if (resource[CHARACTER_RESOURCE_MAPPING] == 0) {
+            func_0211883c(resource, proxy[CHARACTER_PROXY_TEXTURE_ADDRESS], vramOffset, proxy);
+            if (func_021185c0(proxy, vramOffset)) vramOffset = func_021185b8(proxy, vramOffset);
+            proxy[CHARACTER_PROXY_TEXTURE_PARAMS] = (vramOffset >> 3) | (proxy[CHARACTER_PROXY_FORMAT] << 26) | 0x40000000 | (proxy[CHARACTER_PROXY_WIDTH] << 20) | (proxy[CHARACTER_PROXY_HEIGHT] << 23) | (proxy[CHARACTER_PROXY_MAPPING] << 29);
+        } else func_02118624(resource, proxy[CHARACTER_PROXY_TEXTURE_ADDRESS], vramOffset, proxy);
+    } else {
+        u32 *nextVramOffset;
+        func_02005e80(path, data_02155be8, resourceName);
+        allocation = func_0210aca0(&resource, path, &fileSize);
+        if (!allocation) return 0;
+        func_02006dc4((void *)resource[CHARACTER_RESOURCE_DATA], resource[CHARACTER_RESOURCE_BYTES]);
+        nextVramOffset = (u32 *)data_02162610;
+        if (target != CHARACTER_UPLOAD_MAIN_OBJ) nextVramOffset = (u32 *)data_02162614;
+        if (resource[CHARACTER_RESOURCE_MAPPING] == 0) func_0211883c(resource, *nextVramOffset, target, proxy);
+        else func_02118624(resource, *nextVramOffset, target, proxy);
+        *nextVramOffset += resource[CHARACTER_RESOURCE_BYTES];
+    }
+    if (allocation) func_0210c5dc(allocation);
+    return 1;
 }
 
 extern u8 data_02155bf0[8];
