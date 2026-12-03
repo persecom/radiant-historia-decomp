@@ -18,6 +18,12 @@ typedef int BOOL;
 /* Buffered file reader uses 2 KiB sectors and a vtable-backed destination queue. */
 /* Event script tasks retain raw offsets where related object types remain unknown. */
 /* UserTrick.csv groups battle tricks into eight fixed-size character records. */
+/* Enemy battle tricks are 64-byte objects with an effect list at 0x2c. */
+enum BattleTrickLayout {
+    BATTLE_TRICK_SIZE = 64,
+    BATTLE_TRICK_EFFECT_LIST = 44
+};
+
 enum UserTrickTableLayout {
     USER_TRICK_GROUP_COUNT = 8,
     USER_TRICK_GROUP_STRIDE = 0x844,
