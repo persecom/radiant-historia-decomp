@@ -9,4 +9,12 @@
 #define ADX_PCM_MAX 0x7fff
 #define ADX_PCM_MIN (-0x8000)
 
+/* Decoder format codes used by the ADXSJD streaming layer. */
+#define ADX_FORMAT_ADPCM 0
+#define ADX_FORMAT_WAVE 1
+#define ADX_FORMAT_EXTERNAL 10
+#define ADX_STREAM_STOPPED 3
+#define ADX_HEADER_SIGNATURE 0x8001
+#define ADX_WAVE_BITS_16 16
+
 #endif
