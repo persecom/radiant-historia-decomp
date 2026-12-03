@@ -25,70 +25,71 @@ s32 func_02065c44(void *);
 void *func_020de56c(void *);
 void func_020df224(void *, u8 *);
 void func_020e2788(u32);
-void *func_020de56c(void *arg) {
-u8 *obj=arg;
-u8 *result=*(u8 **)(*(u8 **)(obj+0x128)+4);
-if(result && *(u32 *)(*(u8 **)(result+0x118)+0x70))return result;
-switch(**(u8 **)(obj+0x118)){
-case 0:
-switch(func_0202c658(obj)){
-default:goto finish;
-case 9:{
-TargetOrder a=data_02144948;
-s32 i;
-for(i=0;i<9;i++){
-u8 *p=func_0202c920(a.ids[i]);
-if(p && *(u32 *)(*(u8 **)(p+0x118)+0x70))return p;
-}
-break;
-}
-case 10:{
-TargetOrder b=data_02144934;
-s32 i;
-for(i=0;i<9;i++){
-u8 *p=func_0202c920(b.ids[i]);
-if(p && *(u32 *)(*(u8 **)(p+0x118)+0x70))return p;
-}
-break;
-}
-case 11:{
-TargetOrder c=data_0214495c;
-s32 i;
-for(i=0;i<9;i++){
-u8 *p=func_0202c920(c.ids[i]);
-if(p && *(u32 *)(*(u8 **)(p+0x118)+0x70))return p;
-}
-break;
-}
-}
-result=0;
-finish:return result;
-case 1:{
-u8 *root=data_02160a6c;
-s32 count=0;
-u8 *p=*(u8 **)(root+0xac);
-s32 i;
-u16 chosen;
-while(p){
-if(*(u32 *)(*(u8 **)(p+0x118)+0x70))count++;
-p=*(u8 **)(p+0x16c);
-}
-if(count==0)return 0;
-chosen=0;
-if(count!=1){
-chosen=RandomRange_020de56c(count);
-}
-p=*(u8 **)(root+0xac);
-for(i=0;p;p=*(u8 **)(p+0x16c)){
-if(*(u32 *)(*(u8 **)(p+0x118)+0x70)){
-if(chosen==i)return p;
-i++;
-}
-}
-break;
-}
-}
-return 0;
+void *func_020de56c(void *actorObject) {
+    /* Reuse an eligible target, then choose by grid preference or random party member. */
+    u8 *actor=actorObject;
+    u8 *previousTarget=*(u8 **)(*(u8 **)(actor+BATTLE_ACTOR_ACTION_CONTEXT)+4);
+    if(previousTarget && *(u32 *)(*(u8 **)(previousTarget+BATTLE_ACTOR_UNIT)+BATTLE_UNIT_TARGET_ELIGIBILITY))return previousTarget;
+    switch(**(u8 **)(actor+BATTLE_ACTOR_UNIT)){
+        case 0:
+        switch(func_0202c658(actor)){
+            default:goto finish;
+            case 9:{
+                BattleTargetOrder slot9Order=data_02144948;
+                s32 targetIndex;
+                for(targetIndex=0;targetIndex<9;targetIndex++){
+                    u8 *candidate=func_0202c920(slot9Order.ids[targetIndex]);
+                    if(candidate && *(u32 *)(*(u8 **)(candidate+BATTLE_ACTOR_UNIT)+BATTLE_UNIT_TARGET_ELIGIBILITY))return candidate;
+                }
+                break;
+            }
+            case 10:{
+                BattleTargetOrder slot10Order=data_02144934;
+                s32 targetIndex;
+                for(targetIndex=0;targetIndex<9;targetIndex++){
+                    u8 *candidate=func_0202c920(slot10Order.ids[targetIndex]);
+                    if(candidate && *(u32 *)(*(u8 **)(candidate+BATTLE_ACTOR_UNIT)+BATTLE_UNIT_TARGET_ELIGIBILITY))return candidate;
+                }
+                break;
+            }
+            case 11:{
+                BattleTargetOrder slot11Order=data_0214495c;
+                s32 targetIndex;
+                for(targetIndex=0;targetIndex<9;targetIndex++){
+                    u8 *candidate=func_0202c920(slot11Order.ids[targetIndex]);
+                    if(candidate && *(u32 *)(*(u8 **)(candidate+BATTLE_ACTOR_UNIT)+BATTLE_UNIT_TARGET_ELIGIBILITY))return candidate;
+                }
+                break;
+            }
+        }
+        previousTarget=0;
+        finish:return previousTarget;
+        case 1:{
+            u8 *battleScene=data_02160a6c;
+            s32 eligibleCount=0;
+            u8 *candidate=*(u8 **)(battleScene+BATTLE_SCENE_ACTORS_AC);
+            s32 targetIndex;
+            u16 chosenIndex;
+            while(candidate){
+                if(*(u32 *)(*(u8 **)(candidate+BATTLE_ACTOR_UNIT)+BATTLE_UNIT_TARGET_ELIGIBILITY))eligibleCount++;
+                candidate=*(u8 **)(candidate+BATTLE_ACTOR_NEXT_AC);
+            }
+            if(eligibleCount==0)return 0;
+            chosenIndex=0;
+            if(eligibleCount!=1){
+                chosenIndex=RandomRange_020de56c(eligibleCount);
+            }
+            candidate=*(u8 **)(battleScene+BATTLE_SCENE_ACTORS_AC);
+            for(targetIndex=0;candidate;candidate=*(u8 **)(candidate+BATTLE_ACTOR_NEXT_AC)){
+                if(*(u32 *)(*(u8 **)(candidate+BATTLE_ACTOR_UNIT)+BATTLE_UNIT_TARGET_ELIGIBILITY)){
+                    if(chosenIndex==targetIndex)return candidate;
+                    targetIndex++;
+                }
+            }
+            break;
+        }
+    }
+    return 0;
 }
 
 u8 *func_020de810(void) {
