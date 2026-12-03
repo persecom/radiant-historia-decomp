@@ -1,0 +1,15 @@
+#ifndef UI_SCREEN_LAYOUT_H
+#define UI_SCREEN_LAYOUT_H
+/* Screen-owned widget list and refresh callbacks. */
+enum UiScreenOffset {
+    UI_SCREEN_CHILDREN = 0x30,
+    UI_SCREEN_REFRESH_CALLBACK = 0x4c,
+    UI_SCREEN_SECONDARY_CALLBACK = 0x50
+};
+/* Halfword positions in a ten-field widget layout row. */
+enum UiWidgetLayoutField {
+    UI_LAYOUT_SLOT, UI_LAYOUT_KIND, UI_LAYOUT_SOURCE_X, UI_LAYOUT_SOURCE_Y,
+    UI_LAYOUT_SOURCE_WIDTH, UI_LAYOUT_SOURCE_HEIGHT, UI_LAYOUT_WIDTH,
+    UI_LAYOUT_HEIGHT, UI_LAYOUT_SLICE_MODE, UI_LAYOUT_DEPTH
+};
+#endif
