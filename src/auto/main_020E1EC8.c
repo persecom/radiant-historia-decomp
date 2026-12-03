@@ -28,7 +28,7 @@ extern u32 gStrBtlComadHelp[];
 extern u32 gStrBtlTutorialMessB[];
 extern u32 gStrBtlTutorialMess2B[];
 extern u32 gStrBtlTutorialMess3B[];
-extern u32 data_02151674[];
+extern u32 gStrBtlTutorialMess4B[];
 extern u32 data_02151690[];
 extern u32 gStrBtlSearchHelp[];
 extern void *func_020a84b8(u32, u32);
@@ -166,7 +166,7 @@ void battle_ui_setup_panel(u8 *arg0, u32 arg1) {
         } else if (mode == 15) {
             *(u8 **)self = func_020a94b8(gStrBtlTutorialMess3B);
         } else if (mode == 16) {
-            *(u8 **)self = func_020a94b8(data_02151674);
+            *(u8 **)self = func_020a94b8(gStrBtlTutorialMess4B);
         } else if (mode == 17) {
             *(u8 **)self = func_020a94b8(data_02151690);
         }
