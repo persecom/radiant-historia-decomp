@@ -201,38 +201,43 @@ u8 *func_0210b27c(u8 *arg0, s32 arg1) {
 }
 
 #pragma opt_propagation off
-void func_0210b300(u8 *p) {
-u32 zero=0; s32 *anim; u8 *model; u32 scale[3]; u32 attr;
-if(!((Unk_0210b300 *)p)->sub.flags.bit0)return;
-anim=(*(s32 ***)(p+0x140))[((Unk_0210b300 *)p)->sub.unkA2];
-if(anim && ((Unk_0210b300 *)p)->sub.flags.bit3) {
-if(*(void **)(p+0x1b0)) {(*(void (**)(u32))(p+0x1b0))(*(u32 *)(p+0x1ac));*(u32 *)(p+0x1b0)=zero;}
-if(!((Unk_0210b300 *)p)->sub.flags.bit7) {
-s32 end=(*(u16 *)((u8 *)anim[2]+4)<<12);
-anim[0]+=*(s32 *)(p+0x104);
-if(anim[0]>=end) {
-if(((Unk_0210b300 *)p)->sub.flags.bit5)anim[0]=zero;
-else {func_0210b27c(p,zero);if(*(void **)(p+0x1b4)) {(*(void (**)(u32))(p+0x1b4))(*(u32 *)(p+0x1ac));*(u32 *)(p+0x1b4)=zero;}}
+void func_0210b300(u8 *instance) {
+/* Advance the active animation, fire callbacks, and draw the model with its attributes. */
+u32 zero=0;
+s32 *animation;
+u8 *modelResource;
+u32 scale[3];
+u32 polygonAttributes;
+if(!((Unk_0210b300 *)instance)->sub.flags.bit0)return;
+animation=(*(s32 ***)(instance+0x140))[((Unk_0210b300 *)instance)->sub.unkA2];
+if(animation && ((Unk_0210b300 *)instance)->sub.flags.bit3) {
+if(*(void **)(instance+0x1b0)) {(*(void (**)(u32))(instance+0x1b0))(*(u32 *)(instance+0x1ac));*(u32 *)(instance+0x1b0)=zero;}
+if(!((Unk_0210b300 *)instance)->sub.flags.bit7) {
+s32 endFrame=(*(u16 *)((u8 *)animation[2]+4)<<12);
+animation[0]+=*(s32 *)(instance+0x104);
+if(animation[0]>=endFrame) {
+if(((Unk_0210b300 *)instance)->sub.flags.bit5)animation[0]=zero;
+else {func_0210b27c(instance,zero);if(*(void **)(instance+0x1b4)) {(*(void (**)(u32))(instance+0x1b4))(*(u32 *)(instance+0x1ac));*(u32 *)(instance+0x1b4)=zero;}}
 }
 } else {
-anim[0]-=*(s32 *)(p+0x104);
-if(anim[0]<=0) {
-if(((Unk_0210b300 *)p)->sub.flags.bit5)anim[0]=*(u16 *)((u8 *)anim[2]+4)<<12;
-else {func_0210b27c(p,zero);if(*(void **)(p+0x1b4)) {(*(void (**)(u32))(p+0x1b4))(*(u32 *)(p+0x1ac));*(u32 *)(p+0x1b4)=zero;}}
+animation[0]-=*(s32 *)(instance+0x104);
+if(animation[0]<=0) {
+if(((Unk_0210b300 *)instance)->sub.flags.bit5)animation[0]=*(u16 *)((u8 *)animation[2]+4)<<12;
+else {func_0210b27c(instance,zero);if(*(void **)(instance+0x1b4)) {(*(void (**)(u32))(instance+0x1b4))(*(u32 *)(instance+0x1ac));*(u32 *)(instance+0x1b4)=zero;}}
 }
 }
 }
-model=*(u8 **)(p+0x108);
-if(model) {
-func_02120754(model,0,0,*(u32 *)(p+0x10c));
-scale[2]=scale[1]=scale[0]=*(u32 *)(*(u8 **)(model+4)+0x1c);
+modelResource=*(u8 **)(instance+0x108);
+if(modelResource) {
+func_02120754(modelResource,0,0,*(u32 *)(instance+0x10c));
+scale[2]=scale[1]=scale[0]=*(u32 *)(*(u8 **)(modelResource+4)+0x1c);
 func_021205ec(0x1b,scale,3);
 }
 func_021205ec(0x17,data_02170248,12);
-zero=*(u32 *)(p+0x130);
-attr=((*(u32 *)(p+0x12c)<<4)|*(s8 *)(p+0x128)|(zero<<6)|*(u32 *)(p+0x138))|(*(s8 *)(p+0x134)<<24)|(*(s8 *)(p+0x135)<<16);
-func_021205ec(0x29,&attr,1);
-func_0211e078(p);
+zero=*(u32 *)(instance+0x130);
+polygonAttributes=((*(u32 *)(instance+0x12c)<<4)|*(s8 *)(instance+0x128)|(zero<<6)|*(u32 *)(instance+0x138))|(*(s8 *)(instance+0x134)<<24)|(*(s8 *)(instance+0x135)<<16);
+func_021205ec(0x29,&polygonAttributes,1);
+func_0211e078(instance);
 }
 #pragma opt_propagation on
 static inline void FreeArrays_0210b4cc(u8 *p, s32 count) { s32 i;
