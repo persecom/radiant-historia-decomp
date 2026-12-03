@@ -95,4 +95,45 @@ enum BattleStatId {
     BATTLE_STAT_MDF = 3
 };
 
+/*
+ * Party unit as indexed from the save blob base (data_02160078[slot]).
+ * Slot 0's body begins at +0x38; pad0 absorbs that header so field offsets
+ * match absolute addresses used by ((PartySaveSlot *)data_02160078)[slot].
+ * Stride is 0x128 (see func_02021f10).
+ */
+typedef struct PartySaveSlot {
+    u8 pad0[0x44];
+    u32 skill_mask;     /* +0x44: bits for skills 11..40 */
+    u16 hp;             /* +0x48 */
+    u16 hp_max;         /* +0x4a */
+    u16 mp;             /* +0x4c */
+    u16 mp_max;         /* +0x4e */
+    u16 atk;            /* +0x50 */
+    u16 def;            /* +0x52 */
+    u16 mag;            /* +0x54 */
+    u16 mdf;            /* +0x56 */
+    u16 spd;            /* +0x58 */
+    u16 luk;            /* +0x5a */
+    u8 pad5c[4];
+    u16 unk_60;
+    u16 unk_62;
+    u16 unk_64;
+    u16 unk_66;
+    u16 unk_68;
+    u16 unk_6a;
+    u16 unk_6c;
+    u16 mana_mask;      /* +0x6e: bits for mana skills 101..115 */
+    u16 name_id;        /* +0x70 */
+    u16 portrait_id;    /* +0x72 */
+    u8 pad74[6];
+    u8 char_id;         /* +0x7a: species/row id in _User.csv */
+    u8 level;           /* +0x7b */
+    u8 unk_7c;
+    u8 unk_7d;
+    u8 equipment[8];    /* +0x7e */
+    u8 skills[30];      /* +0x86: skill ids (base 11) */
+    u8 mana_skills[15]; /* +0xa4: mana skill ids (base 101) */
+    u8 pad_b3[0x128 - 0xb3];
+} PartySaveSlot;
+
 #endif
