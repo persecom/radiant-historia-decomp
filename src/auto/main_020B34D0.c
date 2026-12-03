@@ -27,7 +27,7 @@ extern u8 *func_020adda8(void);
 extern void func_020b0ca0(void);
 extern void func_020b2aac(u8 *);
 extern void func_020b33b8(u8 *);
-extern void func_020b2520(u8 *,u32,u32);
+extern void draw_shop_item_panel(u8 *,u32,u32);
 extern void func_020b0e08(u8 *,u8 *);
 extern void func_020b1254(u8 *);
 extern void func_020b1790(u8 *,u32,u32);
@@ -42,8 +42,8 @@ void func_020b35e8(void) {
  if(*(u32 *)(p+0x3438)==0){
  switch(p[0x3442]){
  case 0:break;
- case 1:func_020b0ca0();func_020b2520(q,*(u32 *)(p+0x3438),p[0x3442]);break;
- case 2:func_020b0ca0();func_020b2aac(q);func_020b2520(q,*(u32 *)(p+0x3438),p[0x3442]);break;
+ case 1:func_020b0ca0();draw_shop_item_panel(q,*(u32 *)(p+0x3438),p[0x3442]);break;
+ case 2:func_020b0ca0();func_020b2aac(q);draw_shop_item_panel(q,*(u32 *)(p+0x3438),p[0x3442]);break;
  case 3:func_020b0ca0();func_020b33b8(q);break;
  case 4:func_020b0ca0();func_020b34d0(q);break;
  }
@@ -52,7 +52,7 @@ void func_020b35e8(void) {
  case 0:break;
  case 1:
  func_020b0ca0();
- func_020b2520(q,*(u32 *)(p+0x3438),p[0x3442]);break;
+ draw_shop_item_panel(q,*(u32 *)(p+0x3438),p[0x3442]);break;
  }
  }
  func_020b0e08(p,q);func_020b1254(q);

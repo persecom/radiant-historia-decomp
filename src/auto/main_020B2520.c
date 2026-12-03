@@ -13,7 +13,7 @@ extern void func_020a3128(void);
 extern s32 func_020b3f14(u16);
 extern u8 *func_020b3880(void);
 
-void func_020b2520(u8 *arg0, s32 arg1, s32 arg2) {
+void draw_shop_item_panel(u8 *arg0, s32 arg1, s32 arg2) {
     s32 zero = 0;
     s32 r6=0;
     s32 r7 = func_020b3fd8();
