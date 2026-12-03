@@ -17,6 +17,27 @@ typedef int BOOL;
 
 /* Buffered file reader uses 2 KiB sectors and a vtable-backed destination queue. */
 /* Event script tasks retain raw offsets where related object types remain unknown. */
+enum FieldTriggerLayout {
+    FIELD_TRIGGER_ID = 0x10,
+    FIELD_TRIGGER_TYPE = 0x12,
+    FIELD_TRIGGER_INITIAL_DELAY = 0x14,
+    FIELD_TRIGGER_INTERVAL = 0x16,
+    FIELD_TRIGGER_AMOUNT_OR_JITTER = 0x18,
+    FIELD_TRIGGER_TIMER = 0x1a,
+    FIELD_TRIGGER_ACTIVE = 0x1c,
+    FIELD_TRIGGER_RANDOM_DELAY = 0x1d,
+    FIELD_TRIGGER_SPAWN_X = 0x20,
+    FIELD_TRIGGER_SPAWN_Z = 0x28,
+    FIELD_TRIGGER_NEXT = 0x30
+};
+enum FieldTriggerType {
+    FIELD_TRIGGER_PARTY_DAMAGE = 1,
+    FIELD_TRIGGER_SPAWN_HAZARD = 2,
+    FIELD_TRIGGER_SPAWN_HAZARD_3 = 3,
+    FIELD_TRIGGER_SPAWN_HAZARD_4 = 4,
+    FIELD_TRIGGER_SPAWN_ONCE = 5
+};
+
 enum MenuFrameLayout {
     MENU_FRAME_PHASE = 0x3434,
     MENU_FRAME_MODE = 0x3438,
