@@ -17,9 +17,7 @@ typedef struct {
     s32 data[16];
 } Unk64;
 extern const Unk64 data_02143e4c;
-typedef struct {
-    s32 data[286];
-} Unk1144;
+typedef ActorPreloadIdTable Unk1144;
 extern const Unk1144 data_02143e8c;
 s32 _s32_div_f(s32,s32);
 extern u8 *data_02160a6c;
