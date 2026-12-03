@@ -1,5 +1,6 @@
 /* 14 functions from 0x02054118 to 0x02054E14 (main), found by ds-decomp. */
 #include "common.h"
+#include "field_actor_ai.h"
 extern const s16 gSinCosTable[];
 static inline s16 Sin_54a94(s32 a) { return gSinCosTable[((a%65536)>>4)*2]; }
 static inline s16 Cos_54a94(s32 a) { return gSinCosTable[((a%65536)>>4)*2+1]; }
@@ -404,60 +405,61 @@ s32 func_02054800(u8 *arg0) {
 }
 
 void func_02054d5c(u8 *);
-s32 func_02054a94(u8 *p) {
-    u8 *config = *(u8 **)(p + 0xd0);
-    s32 angle;
-    u16 id;
-    Vec_546c0 pos, next;
-    if ((func_02002388(p,p+0x1b4)>>12)<3) {
-        if (func_02054324(p)==1) {config[1]=2;func_02054d5c(p);return 0;}
-        else {config[1]=1;func_020477dc(p,2,1);return 0;}
+/* Move toward the AI target, resolving collisions and timing out when blocked. */
+s32 func_02054a94(u8 *actor) {
+    u8 *aiState = *(u8 **)(actor + FIELD_ACTOR_AI);
+    s32 headingIndex;
+    u16 unusedId;
+    Vec_546c0 unusedPosition, unusedNextPosition;
+    if ((func_02002388(actor,actor+FIELD_ACTOR_AI_TARGET)>>12)<3) {
+        if (func_02054324(actor)==1) {aiState[1]=2;func_02054d5c(actor);return 0;}
+        else {aiState[1]=1;func_020477dc(actor,2,1);return 0;}
         return 0;
     }
-    angle = *(u16 *)(p + 0x92);
-    angle = (angle % 65536) >> 4;
-    *(s32 *)(p + 0x30) = (s16)config[0x1a] * Sin_54a94(*(u16 *)(p+0x92));
-    *(s32 *)(p + 0x38) = (s16)config[0x1a] * Cos_54a94(*(u16 *)(p+0x92));
-    CopyVec_546c0((Vec_546c0 *)(p+0xc), (Vec_546c0 *)p);
-    CopyVec_546c0((Vec_546c0 *)(p+0xd4), (Vec_546c0 *)p);
-    SetVec_546c0((Vec_546c0 *)(p+0xe0), *(s32 *)p+*(s32 *)(p+0x30), *(s32 *)(p+4), *(s32 *)(p+8)+*(s32 *)(p+0x38));
-    if (*(u16 *)(p+0x8e) < 700) func_020477dc(p, 1, 1);
-    else func_020477dc(p, 0, 1);
-    if (*(u32 *)(p + 0xac) & 1) {
-        u8 *other;
-        *(u16 *)(*(u8 **)(p + 0xb0) + 4) = 0;
-        func_020495fc(p, 0);
-        func_02050b0c(p, 0);
-        func_02050b0c(p, 0x8000);
-        func_0205103c(p);
-        CopyVec_546c0((Vec_546c0 *)(p+0xd4), (Vec_546c0 *)(p+0xc));
-        CopyVec_546c0((Vec_546c0 *)(p+0xe0), (Vec_546c0 *)p);
-        *(s32 *)(p + 0x30) = *(s32 *)p - *(s32 *)(p + 0xc);
-        *(s32 *)(p + 0x38) = *(s32 *)(p + 8) - *(s32 *)(p + 0x14);
-        if (*(s32 *)(p + 0x30) == 0 && *(s32 *)(p + 0x38) == 0) p[0xa4] |= 8;
-        func_020510e8(p);
-        p[0xa4] &= 0xfe;
-        p[0xa4] &= 0xfd;
-        p[0xa4] &= 0xfb;
-        other = *(u8 **)(data_021600ac + 0x68);
-        if (other && *(u16 *)(p + 0x90) == *(u16 *)(*(u8 **)(other + 0xb0) + 4)) {
-            *(u16 *)(*(u8 **)(p + 0xb0) + 4) = 0;
-            *(u16 *)(*(u8 **)(other + 0xb0) + 4) = 0;
+    headingIndex = *(u16 *)(actor + FIELD_ACTOR_HEADING);
+    headingIndex = (headingIndex % 65536) >> 4;
+    *(s32 *)(actor + 0x30) = (s16)aiState[FIELD_AI_MOVE_SPEED] * Sin_54a94(*(u16 *)(actor+FIELD_ACTOR_HEADING));
+    *(s32 *)(actor + 0x38) = (s16)aiState[FIELD_AI_MOVE_SPEED] * Cos_54a94(*(u16 *)(actor+FIELD_ACTOR_HEADING));
+    CopyVec_546c0((Vec_546c0 *)(actor+0xc), (Vec_546c0 *)actor);
+    CopyVec_546c0((Vec_546c0 *)(actor+0xd4), (Vec_546c0 *)actor);
+    SetVec_546c0((Vec_546c0 *)(actor+0xe0), *(s32 *)actor+*(s32 *)(actor+0x30), *(s32 *)(actor+4), *(s32 *)(actor+8)+*(s32 *)(actor+0x38));
+    if (*(u16 *)(actor+0x8e) < 700) func_020477dc(actor, 1, 1);
+    else func_020477dc(actor, 0, 1);
+    if (*(u32 *)(actor + 0xac) & 1) {
+        u8 *player;
+        *(u16 *)(*(u8 **)(actor + 0xb0) + 4) = 0;
+        func_020495fc(actor, 0);
+        func_02050b0c(actor, 0);
+        func_02050b0c(actor, 0x8000);
+        func_0205103c(actor);
+        CopyVec_546c0((Vec_546c0 *)(actor+0xd4), (Vec_546c0 *)(actor+0xc));
+        CopyVec_546c0((Vec_546c0 *)(actor+0xe0), (Vec_546c0 *)actor);
+        *(s32 *)(actor + 0x30) = *(s32 *)actor - *(s32 *)(actor + 0xc);
+        *(s32 *)(actor + 0x38) = *(s32 *)(actor + 8) - *(s32 *)(actor + 0x14);
+        if (*(s32 *)(actor + 0x30) == 0 && *(s32 *)(actor + 0x38) == 0) actor[FIELD_ACTOR_MOVE_CONTACT_FLAGS] |= 8;
+        func_020510e8(actor);
+        actor[FIELD_ACTOR_MOVE_CONTACT_FLAGS] &= 0xfe;
+        actor[FIELD_ACTOR_MOVE_CONTACT_FLAGS] &= 0xfd;
+        actor[FIELD_ACTOR_MOVE_CONTACT_FLAGS] &= 0xfb;
+        player = *(u8 **)(data_021600ac + 0x68);
+        if (player && *(u16 *)(actor + 0x90) == *(u16 *)(*(u8 **)(player + 0xb0) + 4)) {
+            *(u16 *)(*(u8 **)(actor + 0xb0) + 4) = 0;
+            *(u16 *)(*(u8 **)(player + 0xb0) + 4) = 0;
         }
-        actor_resolve_collisions(p);
-        actor_resolve_prop_collisions(p);
-        *(s32 *)(p + 0x30) = 0;
-        *(s32 *)(p + 0x38) = 0;
-        if (*(s32 *)(p + 0xec) != *(s32 *)p || *(s32 *)(p + 0xf4) != *(s32 *)(p + 8))
-            CopyVec_546c0((Vec_546c0 *)(p + 0xec), (Vec_546c0 *)p);
+        actor_resolve_collisions(actor);
+        actor_resolve_prop_collisions(actor);
+        *(s32 *)(actor + 0x30) = 0;
+        *(s32 *)(actor + 0x38) = 0;
+        if (*(s32 *)(actor + 0xec) != *(s32 *)actor || *(s32 *)(actor + 0xf4) != *(s32 *)(actor + 8))
+            CopyVec_546c0((Vec_546c0 *)(actor + 0xec), (Vec_546c0 *)actor);
     } else {
-        *(s32 *)p += *(s32 *)(p + 0x30);
-        *(s32 *)(p + 8) += *(s32 *)(p + 0x38);
+        *(s32 *)actor += *(s32 *)(actor + 0x30);
+        *(s32 *)(actor + 8) += *(s32 *)(actor + 0x38);
     }
-    if(p[0xa4]&8) ++*(s16 *)(p+0x98);
-    else if(p[0xa4]&4) ++*(s16 *)(p+0x98);
-    else *(s16 *)(p+0x98)=0;
-    if(*(s16 *)(p+0x98)>60) {*(s16 *)(p+0x98)=0;return 1;}
+    if(actor[FIELD_ACTOR_MOVE_CONTACT_FLAGS]&8) ++*(s16 *)(actor+FIELD_ACTOR_MOVE_BLOCKED_TICKS);
+    else if(actor[FIELD_ACTOR_MOVE_CONTACT_FLAGS]&4) ++*(s16 *)(actor+FIELD_ACTOR_MOVE_BLOCKED_TICKS);
+    else *(s16 *)(actor+FIELD_ACTOR_MOVE_BLOCKED_TICKS)=0;
+    if(*(s16 *)(actor+FIELD_ACTOR_MOVE_BLOCKED_TICKS)>60) {*(s16 *)(actor+FIELD_ACTOR_MOVE_BLOCKED_TICKS)=0;return 1;}
     return 0;
 }
 
