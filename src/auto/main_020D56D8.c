@@ -285,7 +285,7 @@ extern void func_02095e34(void *);
 extern void func_020960f4(void);
 extern void func_02026c00(void *);
 extern void func_020220b0(u8, s32);
-extern void *func_0202662c(u16, u16);
+extern void *load_battle_motion(u16, u16);
 void func_020d626c(void *arg0_v) {
     u8 *arg0 = (u8 *)arg0_v;
     u8 *r4 = *(u8 **)(arg0 + 0x128);
@@ -381,10 +381,10 @@ void func_020d626c(void *arg0_v) {
             if (*(void **)(r4 + 8) == NULL) {
                 return;
             }
-            *(void **)(arg0 + 0x120) = func_0202662c(*(u16 *)(arg0 + 0x8c), *(u16 *)(r6 + 0x18));
+            *(void **)(arg0 + 0x120) = load_battle_motion(*(u16 *)(arg0 + 0x8c), *(u16 *)(r6 + 0x18));
         } else if (p[0] == 1) {
             u16 val = (u16)(((*(u16 *)(p + 0x4c) / 10) * 10) + 1);
-            *(void **)(arg0 + 0x120) = func_0202662c(val, *(u16 *)(r6 + 0x18));
+            *(void **)(arg0 + 0x120) = load_battle_motion(val, *(u16 *)(r6 + 0x18));
         }
     }
 }
