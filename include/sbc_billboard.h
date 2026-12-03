@@ -12,6 +12,12 @@ enum SbcBillboardFlags {
     SBC_SUPPRESS_GEOMETRY = 0x100,
     SBC_SKIP_BILLBOARD = 0x200
 };
+/* Callback timing values stored beside each SBC callback. */
+enum SbcCallbackTiming {
+    SBC_CALLBACK_BEFORE = 1,
+    SBC_CALLBACK_AFTER = 3
+};
+
 enum SbcMatrixCommand {
     SBC_MTX_STORE = 0x13,
     SBC_MTX_RESTORE = 0x14
