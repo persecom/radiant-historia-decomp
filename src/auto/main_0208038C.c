@@ -35,62 +35,63 @@ extern void func_021093b0(void *);
 extern s32 func_02089b38(const void *, const void *);
 extern void func_02015a3c(void *, s32, s32, s32 (*)(const void *, const void *));
 #pragma optimization_level 0
-void func_0208038c(u8 arg) {
-    u8 *p0 = *(u8 **)(data_0216010c + 0x44);
+/* Build and sort owned equipment usable by the selected character. */
+void func_0208038c(u8 equipmentKind) {
+    u8 *menuState = *(u8 **)(data_0216010c + 0x44);
     void *csv = 0;
-    s32 i;
-    u16 id;
-    s16 bits;
-    s16 mask;
-    u8 *actor = 0;
+    s32 statIndex;
+    u16 itemId;
+    s16 allowedCharacters;
+    s16 characterMask;
+    u8 *character = 0;
 
-    *(s16 *)(data_0216010c + 0x50d4) = 0;
-    actor = func_02021f10(func_02085110(data_0216010c[0x50dc]));
-    mask = 1 << func_02085110(data_0216010c[0x50dc]);
+    *(s16 *)(data_0216010c + INVENTORY_LIST_COUNT) = 0;
+    character = func_02021f10(func_02085110(data_0216010c[EQUIPMENT_LIST_CHARACTER]));
+    characterMask = 1 << func_02085110(data_0216010c[EQUIPMENT_LIST_CHARACTER]);
 
-    if (arg == 0) {
+    if (equipmentKind == 0) {
         csv = func_021092d8(data_021484f8);
-    } else if (arg == 1) {
+    } else if (equipmentKind == 1) {
         csv = func_021092d8(data_02148510);
     } else {
         csv = func_021092d8(data_02148524);
     }
 
-    func_02013878(data_0216010c + 0x5570, 0, 0x2ee0);
+    func_02013878(data_0216010c + INVENTORY_LIST_ENTRIES, 0, INVENTORY_LIST_BUFFER_SIZE);
 
     if (csv != 0) {
         do {
-            id = func_020f685c(csv, 0);
-            if (func_02022068(id) >= 1 && id >= 1) {
+            itemId = func_020f685c(csv, 0);
+            if (func_02022068(itemId) >= 1 && itemId >= 1) {
                 func_021093f0(csv);
                 func_021093f0(csv);
-                bits = func_020f685c(csv, 0);
-                if (bits & mask) {
+                allowedCharacters = func_020f685c(csv, 0);
+                if (allowedCharacters & characterMask) {
                     func_021093f0(csv);
                     func_021093f0(csv);
-                    for (i = 0; i < 0xf; i++) {
-                        ((s16 *)(data_0216010c + *(s16 *)(data_0216010c + 0x50d4) * 0x64 + 0x55b4))[i] = func_020f685c(csv, 0);
+                    for (statIndex = 0; statIndex < EQUIPMENT_LIST_STAT_COUNT; statIndex++) {
+                        ((s16 *)(data_0216010c + *(s16 *)(data_0216010c + INVENTORY_LIST_COUNT) * INVENTORY_LIST_ENTRY_SIZE + EQUIPMENT_LIST_STATS))[statIndex] = func_020f685c(csv, 0);
                     }
-                    *(u16 *)(data_0216010c + *(s16 *)(data_0216010c + 0x50d4) * 0x64 + 0x5570) = id;
-                    *(u8 *)(data_0216010c + *(s16 *)(data_0216010c + 0x50d4) * 0x64 + 0x5572) = func_02022068(id);
-                    *(s16 *)(data_0216010c + *(s16 *)(data_0216010c + 0x50d4) * 0x64 + 0x559a) = func_020f685c(csv, 0);
-                    (*(s16 *)(data_0216010c + 0x50d4))++;
+                    *(u16 *)(data_0216010c + *(s16 *)(data_0216010c + INVENTORY_LIST_COUNT) * INVENTORY_LIST_ENTRY_SIZE + INVENTORY_LIST_ENTRIES) = itemId;
+                    *(u8 *)(data_0216010c + *(s16 *)(data_0216010c + INVENTORY_LIST_COUNT) * INVENTORY_LIST_ENTRY_SIZE + INVENTORY_LIST_QUANTITY) = func_02022068(itemId);
+                    *(s16 *)(data_0216010c + *(s16 *)(data_0216010c + INVENTORY_LIST_COUNT) * INVENTORY_LIST_ENTRY_SIZE + EQUIPMENT_LIST_ORDER) = func_020f685c(csv, 0);
+                    (*(s16 *)(data_0216010c + INVENTORY_LIST_COUNT))++;
                 }
             }
         } while (func_02109444(csv) != 0);
         func_021093b0(csv);
     }
 
-    if (*(s16 *)(data_0216010c + 0x50d4) <= 6) {
-        data_0216010c[0x50d8] = 0x4e;
+    if (*(s16 *)(data_0216010c + INVENTORY_LIST_COUNT) <= 6) {
+        data_0216010c[INVENTORY_LIST_SCROLL_SIZE] = 0x4e;
     } else {
-        data_0216010c[0x50d8] = 0x1d4 / *(s16 *)(data_0216010c + 0x50d4);
-        if (data_0216010c[0x50d8] < 8) {
-            data_0216010c[0x50d8] = 8;
+        data_0216010c[INVENTORY_LIST_SCROLL_SIZE] = 0x1d4 / *(s16 *)(data_0216010c + INVENTORY_LIST_COUNT);
+        if (data_0216010c[INVENTORY_LIST_SCROLL_SIZE] < 8) {
+            data_0216010c[INVENTORY_LIST_SCROLL_SIZE] = 8;
         }
     }
 
-    func_02015a3c(data_0216010c + 0x5570, *(s16 *)(data_0216010c + 0x50d4), 0x64, func_02089b38);
+    func_02015a3c(data_0216010c + INVENTORY_LIST_ENTRIES, *(s16 *)(data_0216010c + INVENTORY_LIST_COUNT), INVENTORY_LIST_ENTRY_SIZE, func_02089b38);
 }
 s16 func_020806e8(u8 stat,s32 slot,u8 actor,u8 item) {
 u32 buf[25];
