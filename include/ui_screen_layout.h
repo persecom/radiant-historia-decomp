@@ -12,4 +12,8 @@ enum UiWidgetLayoutField {
     UI_LAYOUT_SOURCE_WIDTH, UI_LAYOUT_SOURCE_HEIGHT, UI_LAYOUT_WIDTH,
     UI_LAYOUT_HEIGHT, UI_LAYOUT_SLICE_MODE, UI_LAYOUT_DEPTH
 };
+/* Compact animated-widget setup: child slot, screen coordinates, and animation. */
+enum UiAnimatedWidgetField {
+    UI_ANIMATED_SLOT, UI_ANIMATED_X, UI_ANIMATED_Y, UI_ANIMATED_ANIMATION
+};
 #endif
