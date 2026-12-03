@@ -215,48 +215,50 @@ extern void func_020c8344(void *,s32,s32);
 extern void func_020c8640(void *,s32);
 extern void func_020c8598(void *,s32);
 s32 func_02110b94(u8 *screen) {
-/* Create the screen's layout widgets, selection marker, and animated preview. */
-struct Unk_02110b94Table layout;
-Unk_02110b94Small animatedLayout;
-u8 *widget;
-u16 rowIndex;
-func_020c6d78(screen);
-if(!*(void **)(screen+UI_SCREEN_CHILDREN)) {
-*(void **)(screen+UI_SCREEN_CHILDREN)=func_0210c594(8,data_02155c3c);
-func_020c992c(*(void **)(screen+UI_SCREEN_CHILDREN));
-}
-*(u32 *)(screen+0x40)=0;screen[0x44]=0;
-*(void (**)(u8 *))(screen+UI_SCREEN_REFRESH_CALLBACK)=func_0211137c;
-*(void (**)(u8 *))(screen+UI_SCREEN_SECONDARY_CALLBACK)=func_02111594;
-func_020c9a04(*(void **)(screen+UI_SCREEN_CHILDREN),6);
-layout=data_02144c34;
-for(rowIndex=0;rowIndex<2;rowIndex++) {
-s16 *layoutRow=layout.v[rowIndex];
-s16 widgetKind=layoutRow[UI_LAYOUT_KIND];
-widget=func_020c9b24(*(void **)(screen+UI_SCREEN_CHILDREN),(u16)layoutRow[UI_LAYOUT_SLOT],(u8)widgetKind);
-*(s16 *)(widget+0x32)=layoutRow[UI_LAYOUT_SOURCE_X];
-*(s16 *)(widget+0x34)=layoutRow[UI_LAYOUT_SOURCE_Y];
-*(s16 *)(widget+0x36)=layoutRow[UI_LAYOUT_SOURCE_WIDTH];
-*(s16 *)(widget+0x38)=layoutRow[UI_LAYOUT_SOURCE_HEIGHT];
-*(s16 *)(widget+0x3e)=layoutRow[UI_LAYOUT_WIDTH];
-*(s16 *)(widget+0x40)=layoutRow[UI_LAYOUT_HEIGHT];
-widget[0x43]+=(u8)layoutRow[UI_LAYOUT_DEPTH];
-if(widgetKind==5)func_020c7894(widget,(u8)layoutRow[UI_LAYOUT_SLICE_MODE]);
-}
-{ s32 enabled=1,widgetKind=25,spriteKind=4;
-widget=func_020c9b24(*(void **)(screen+UI_SCREEN_CHILDREN),enabled,widgetKind);
-((void (*)(void *,u8))(*(void **)(widget+0x1c)))(widget,widget[0x43]+2);
-((void (*)(void *,s32))(*(void **)(widget+0x10)))(widget,enabled);
-((void (*)(void *,s32))(*(void **)(widget+0x14)))(widget,-1);
-animatedLayout=*(const Unk_02110b94Small *)data_02144c00;
-widget=func_020c9b24(*(void **)(screen+UI_SCREEN_CHILDREN),animatedLayout.v[UI_ANIMATED_SLOT],spriteKind);
-((void (*)(void *,s32))(*(void **)(widget+0x10)))(widget,(s16)animatedLayout.v[UI_ANIMATED_X]);
-((void (*)(void *,s32))(*(void **)(widget+0x14)))(widget,(s16)animatedLayout.v[UI_ANIMATED_Y]);
-func_020c8344(widget,spriteKind,enabled);
-func_020c8640(widget,(s16)animatedLayout.v[UI_ANIMATED_ANIMATION]);
-func_020c8598(widget,enabled);
-}
-return 0;
+    /* Create the screen's layout widgets, selection marker, and animated preview. */
+    struct Unk_02110b94Table layout;
+    Unk_02110b94Small animatedLayout;
+    u8 *widget;
+    u16 rowIndex;
+    func_020c6d78(screen);
+    if(!*(void **)(screen+UI_SCREEN_CHILDREN)) {
+        *(void **)(screen+UI_SCREEN_CHILDREN)=func_0210c594(8,data_02155c3c);
+        func_020c992c(*(void **)(screen+UI_SCREEN_CHILDREN));
+    }
+    *(u32 *)(screen+0x40)=0;
+    screen[0x44]=0;
+    *(void (**)(u8 *))(screen+UI_SCREEN_REFRESH_CALLBACK)=func_0211137c;
+    *(void (**)(u8 *))(screen+UI_SCREEN_SECONDARY_CALLBACK)=func_02111594;
+    func_020c9a04(*(void **)(screen+UI_SCREEN_CHILDREN),6);
+    layout=data_02144c34;
+    for(rowIndex=0;rowIndex<2;rowIndex++) {
+        s16 *layoutRow=layout.v[rowIndex];
+        s16 widgetKind=layoutRow[UI_LAYOUT_KIND];
+        widget=func_020c9b24(*(void **)(screen+UI_SCREEN_CHILDREN),(u16)layoutRow[UI_LAYOUT_SLOT],(u8)widgetKind);
+        *(s16 *)(widget+0x32)=layoutRow[UI_LAYOUT_SOURCE_X];
+        *(s16 *)(widget+0x34)=layoutRow[UI_LAYOUT_SOURCE_Y];
+        *(s16 *)(widget+0x36)=layoutRow[UI_LAYOUT_SOURCE_WIDTH];
+        *(s16 *)(widget+0x38)=layoutRow[UI_LAYOUT_SOURCE_HEIGHT];
+        *(s16 *)(widget+0x3e)=layoutRow[UI_LAYOUT_WIDTH];
+        *(s16 *)(widget+0x40)=layoutRow[UI_LAYOUT_HEIGHT];
+        widget[0x43]+=(u8)layoutRow[UI_LAYOUT_DEPTH];
+        if(widgetKind==5)func_020c7894(widget,(u8)layoutRow[UI_LAYOUT_SLICE_MODE]);
+    }
+    {
+        s32 enabled=1,widgetKind=25,spriteKind=4;
+        widget=func_020c9b24(*(void **)(screen+UI_SCREEN_CHILDREN),enabled,widgetKind);
+        ((void (*)(void *,u8))(*(void **)(widget+0x1c)))(widget,widget[0x43]+2);
+        ((void (*)(void *,s32))(*(void **)(widget+0x10)))(widget,enabled);
+        ((void (*)(void *,s32))(*(void **)(widget+0x14)))(widget,-1);
+        animatedLayout=*(const Unk_02110b94Small *)data_02144c00;
+        widget=func_020c9b24(*(void **)(screen+UI_SCREEN_CHILDREN),animatedLayout.v[UI_ANIMATED_SLOT],spriteKind);
+        ((void (*)(void *,s32))(*(void **)(widget+0x10)))(widget,(s16)animatedLayout.v[UI_ANIMATED_X]);
+        ((void (*)(void *,s32))(*(void **)(widget+0x14)))(widget,(s16)animatedLayout.v[UI_ANIMATED_Y]);
+        func_020c8344(widget,spriteKind,enabled);
+        func_020c8640(widget,(s16)animatedLayout.v[UI_ANIMATED_ANIMATION]);
+        func_020c8598(widget,enabled);
+    }
+    return 0;
 }
 
 /* Build the screen's six child widgets and install its refresh callbacks. */
