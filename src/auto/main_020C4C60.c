@@ -166,100 +166,101 @@ extern u8 *func_020ec294(u16, u16, s32, s32);
 extern void func_0203bc34(void *, void *, u16, s32, s32, s32);
 extern void func_020a899c(void *);
 #pragma optimization_level 3
+/* Open the time travel information panel, reveal its text and portrait, and handle dismissal. */
 void func_020c52c0(void) {
-    u8 *p44;
-    u8 *p4c;
-    u8 *p40;
-    void *p3c;
-    u16 nextState = 0;
+    u8 *titleLayer;
+    u8 *subtitleLayer;
+    u8 *infoState;
+    void *transition;
+    u16 nextPhase = 0;
 
-    p40 = *(u8 **)(data_021601f4 + 0x40);
-    p44 = *(u8 **)(data_021601f4 + 0x44);
-    p4c = *(u8 **)(data_021601f4 + 0x4c);
-    p3c = *(void **)(data_021601f4 + 0x3c);
+    infoState = *(u8 **)(data_021601f4 + TIME_INFO_STATE);
+    titleLayer = *(u8 **)(data_021601f4 + TIME_INFO_TITLE);
+    subtitleLayer = *(u8 **)(data_021601f4 + TIME_INFO_SUBTITLE);
+    transition = *(void **)(data_021601f4 + TIME_INFO_TRANSITION);
 
-    switch (*(u16 *)(p40 + 0)) {
-    case 0:
-        *(u8 **)(p44 + 4) = func_020a8604(5, 2);
-        *(u8 **)(p4c + 4) = func_020a8604(5, 2);
-        func_020a8810(*(u8 **)(p44 + 4), 0x1e);
-        *(void **)(p44 + 0) = func_020a94b8(data_021512b8);
-        func_020a8810(*(u8 **)(p4c + 4), 0x1e);
-        *(void **)(p4c + 0) = func_020a94b8(data_021512d4);
-        if (*(u16 *)(p40 + 6) == 0) {
-            *(u16 *)(p40 + 6) = 1;
+    switch (*(u16 *)(infoState + TIME_INFO_PHASE)) {
+    case TIME_INFO_SETUP:
+        *(u8 **)(titleLayer + 4) = func_020a8604(5, 2);
+        *(u8 **)(subtitleLayer + 4) = func_020a8604(5, 2);
+        func_020a8810(*(u8 **)(titleLayer + 4), 0x1e);
+        *(void **)(titleLayer + 0) = func_020a94b8(data_021512b8);
+        func_020a8810(*(u8 **)(subtitleLayer + 4), 0x1e);
+        *(void **)(subtitleLayer + 0) = func_020a94b8(data_021512d4);
+        if (*(u16 *)(infoState + TIME_INFO_TEXT_ID) == 0) {
+            *(u16 *)(infoState + TIME_INFO_TEXT_ID) = 1;
         }
-        *(s32 *)(*(u8 **)(p44 + 4) + 0x44) = 0;
-        *(s32 *)(*(u8 **)(p44 + 4) + 0x48) = 0x2e000;
-        *(s32 *)(*(u8 **)(p44 + 4) + 0x4c) = 0xc8000;
-        (*(void (**)(void *))(*(u8 **)(p44 + 4) + 4))(*(u8 **)(p44 + 4));
-        *(s32 *)(*(u8 **)(p4c + 4) + 0x44) = 0;
-        *(s32 *)(*(u8 **)(p4c + 4) + 0x48) = 0x5a000;
-        *(s32 *)(*(u8 **)(p4c + 4) + 0x4c) = 0xc8000;
-        (*(void (**)(void *))(*(u8 **)(p4c + 4) + 4))(*(u8 **)(p4c + 4));
-        if (*(u8 **)(p40 + 8) != NULL) {
-            func_020ec548(*(u8 **)(p40 + 8));
-            *(u8 **)(p40 + 8) = NULL;
+        *(s32 *)(*(u8 **)(titleLayer + 4) + 0x44) = 0;
+        *(s32 *)(*(u8 **)(titleLayer + 4) + 0x48) = 0x2e000;
+        *(s32 *)(*(u8 **)(titleLayer + 4) + 0x4c) = 0xc8000;
+        (*(void (**)(void *))(*(u8 **)(titleLayer + 4) + 4))(*(u8 **)(titleLayer + 4));
+        *(s32 *)(*(u8 **)(subtitleLayer + 4) + 0x44) = 0;
+        *(s32 *)(*(u8 **)(subtitleLayer + 4) + 0x48) = 0x5a000;
+        *(s32 *)(*(u8 **)(subtitleLayer + 4) + 0x4c) = 0xc8000;
+        (*(void (**)(void *))(*(u8 **)(subtitleLayer + 4) + 4))(*(u8 **)(subtitleLayer + 4));
+        if (*(u8 **)(infoState + TIME_INFO_SPRITE) != NULL) {
+            func_020ec548(*(u8 **)(infoState + TIME_INFO_SPRITE));
+            *(u8 **)(infoState + TIME_INFO_SPRITE) = NULL;
         }
-        if (*(u16 *)(p40 + 0xc) == 0) {
-            *(u16 *)(p40 + 0xc) = 1;
+        if (*(u16 *)(infoState + TIME_INFO_SPRITE_ID) == 0) {
+            *(u16 *)(infoState + TIME_INFO_SPRITE_ID) = 1;
         }
         {
-            u8 *obj = func_020ec294((u16)(*(u16 *)(p40 + 0xc) + 0xfa0), 0x63, 0x8000, 0);
-            *(s32 *)(obj + 0x14) = 0x94000;
-            *(s32 *)(obj + 0x18) = 0x6a000;
-            *(s32 *)(obj + 0x1c) = 0x64000;
-            *(u32 *)(obj + 0x4) &= ~1;
-            *(s16 *)(p40 + 0xe) = -0x1e;
-            *(u8 **)(p40 + 8) = obj;
+            u8 *portrait = func_020ec294((u16)(*(u16 *)(infoState + TIME_INFO_SPRITE_ID) + 0xfa0), 0x63, 0x8000, 0);
+            *(s32 *)(portrait + 0x14) = 0x94000;
+            *(s32 *)(portrait + 0x18) = 0x6a000;
+            *(s32 *)(portrait + 0x1c) = 0x64000;
+            *(u32 *)(portrait + 0x4) &= ~1;
+            *(s16 *)(infoState + TIME_INFO_ALPHA) = -0x1e;
+            *(u8 **)(infoState + TIME_INFO_SPRITE) = portrait;
         }
-        func_020c50b4((u16 *)p3c, 0);
-        nextState = 1;
+        func_020c50b4((u16 *)transition, 0);
+        nextPhase = TIME_INFO_OPENING;
         break;
-    case 1:
-        if (func_020c5128((s16 *)p3c, 0) != 0) {
-            nextState = 2;
+    case TIME_INFO_OPENING:
+        if (func_020c5128((s16 *)transition, 0) != 0) {
+            nextPhase = TIME_INFO_WAIT;
         }
         break;
-    case 2:
+    case TIME_INFO_WAIT:
         data_0216bf84 = 1;
-        *(u16 *)(p40 + 4) |= 1;
-        if (!(*(u16 *)(p40 + 4) & 2)) {
-            *(u16 *)(p40 + 4) |= 2;
-            func_0203bc34(*(void **)(p44 + 0), *(void **)(p44 + 4), *(u16 *)(p40 + 6), 0x8a, 0, 1);
-            func_0203bc34(*(void **)(p4c + 0), *(void **)(p4c + 4), *(u16 *)(p40 + 6), 0x8a, 0, 1);
-            func_020a899c(*(void **)(p44 + 4));
-            func_020a899c(*(void **)(p4c + 4));
+        *(u16 *)(infoState + TIME_INFO_FLAGS) |= TIME_INFO_VISIBLE;
+        if (!(*(u16 *)(infoState + TIME_INFO_FLAGS) & TIME_INFO_TEXT_STARTED)) {
+            *(u16 *)(infoState + TIME_INFO_FLAGS) |= TIME_INFO_TEXT_STARTED;
+            func_0203bc34(*(void **)(titleLayer + 0), *(void **)(titleLayer + 4), *(u16 *)(infoState + TIME_INFO_TEXT_ID), 0x8a, 0, 1);
+            func_0203bc34(*(void **)(subtitleLayer + 0), *(void **)(subtitleLayer + 4), *(u16 *)(infoState + TIME_INFO_TEXT_ID), 0x8a, 0, 1);
+            func_020a899c(*(void **)(titleLayer + 4));
+            func_020a899c(*(void **)(subtitleLayer + 4));
         }
-        if (*(s32 *)(p44 + 0x20) == 0) {
-            *(u16 *)(p40 + 4) |= 4;
+        if (*(s32 *)(titleLayer + 0x20) == 0) {
+            *(u16 *)(infoState + TIME_INFO_FLAGS) |= TIME_INFO_TEXT_COMPLETE;
         }
-        *(s16 *)(p40 + 0xe) += 4;
-        if (*(s16 *)(p40 + 0xe) > 0x1f) {
-            *(s16 *)(p40 + 0xe) = 0x1f;
+        *(s16 *)(infoState + TIME_INFO_ALPHA) += 4;
+        if (*(s16 *)(infoState + TIME_INFO_ALPHA) > 0x1f) {
+            *(s16 *)(infoState + TIME_INFO_ALPHA) = 0x1f;
         }
-        if (*(s16 *)(p40 + 0xe) > 1) {
-            u8 *obj = *(u8 **)(p40 + 8);
-            *(*(u8 **)(*(u8 **)(obj + 0) + 8) + 0x71) = (u8)*(s16 *)(p40 + 0xe);
-            *(u32 *)(obj + 4) |= 1;
+        if (*(s16 *)(infoState + TIME_INFO_ALPHA) > 1) {
+            u8 *portrait = *(u8 **)(infoState + TIME_INFO_SPRITE);
+            *(*(u8 **)(*(u8 **)(portrait + 0) + 8) + 0x71) = (u8)*(s16 *)(infoState + TIME_INFO_ALPHA);
+            *(u32 *)(portrait + 4) |= 1;
         }
-        *(s16 *)(p40 + 2) += 1;
-        if (*(s16 *)(p40 + 2) > 0x32) {
-            *(s16 *)(p40 + 2) = 0x32;
+        *(s16 *)(infoState + TIME_INFO_TIMER) += 1;
+        if (*(s16 *)(infoState + TIME_INFO_TIMER) > 0x32) {
+            *(s16 *)(infoState + TIME_INFO_TIMER) = 0x32;
         }
         if ((data_021626a8 & 1) || data_021628f8 != 0) {
-            if (!(*(u16 *)(p40 + 4) & 4)) {
-                *(s16 *)(p40 + 0xe) = 0x1f;
-                *(u16 *)(p40 + 4) |= 4;
-            } else if (*(u16 *)(p40 + 4) & 4) {
-                *(s32 *)(data_021601f4 + 0x48) = 1;
+            if (!(*(u16 *)(infoState + TIME_INFO_FLAGS) & TIME_INFO_TEXT_COMPLETE)) {
+                *(s16 *)(infoState + TIME_INFO_ALPHA) = 0x1f;
+                *(u16 *)(infoState + TIME_INFO_FLAGS) |= TIME_INFO_TEXT_COMPLETE;
+            } else if (*(u16 *)(infoState + TIME_INFO_FLAGS) & TIME_INFO_TEXT_COMPLETE) {
+                *(s32 *)(data_021601f4 + TIME_INFO_DISMISSED) = 1;
             }
         }
         break;
     }
 
-    if (nextState != 0) {
-        *(u16 *)(p40 + 0) = nextState;
+    if (nextPhase != 0) {
+        *(u16 *)(infoState + TIME_INFO_PHASE) = nextPhase;
     }
 }
 #pragma optimization_level 4
