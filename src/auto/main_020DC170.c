@@ -178,51 +178,52 @@ func_020a4c98(1);
 extern s32 func_020bd490(s32, u8);
 extern void func_020e2834(u8 *, u8, u8);
 void func_020dc4b8(void) {
-s32 kind=3;
-u8 *p, *q, *r, *node;
-s8 i;
-u16 id;
-s32 one=1, zero=0;
-p=func_020f0a5c(*(u16 *)(data_02160204+0x7c));
-if(p){
-q=*(u8 **)p;
-*(u32 *)(p+0x14)|=1; r=((u8 *)data_0216025c[1]);
-*(u32 *)(q+0x6c)=*(u32 *)(r+0x6c);
-*(u32 *)(q+0x70)=*(u32 *)(r+0x70);
-*(u32 *)(q+0x74)=*(u32 *)(r+0x74);
-*(u32 *)(q+0xf4)=one;
-if(*(u16 *)(data_02160204+0x7c)==15){
+/* Restore the scene model, create encounter actors and UI, and initialize party battle records. */
+s32 partyMemberIndexQuery=3;
+u8 *sceneNode, *sceneModel, *savedModel, *partyActor;
+s8 partySlot;
+u16 actorId;
+s32 enabled=1, zero=0;
+sceneNode=func_020f0a5c(*(u16 *)(data_02160204+BATTLE_SCENE_MODEL_ID));
+if(sceneNode){
+sceneModel=*(u8 **)sceneNode;
+*(u32 *)(sceneNode+0x14)|=1; savedModel=((u8 *)data_0216025c[1]);
+*(u32 *)(sceneModel+0x6c)=*(u32 *)(savedModel+0x6c);
+*(u32 *)(sceneModel+0x70)=*(u32 *)(savedModel+0x70);
+*(u32 *)(sceneModel+0x74)=*(u32 *)(savedModel+0x74);
+*(u32 *)(sceneModel+0xf4)=enabled;
+if(*(u16 *)(data_02160204+BATTLE_SCENE_MODEL_ID)==15){
 *(u32 *)(((u8 *)data_0216025c[1])+0x6c)=0x160000;
 *(u32 *)(((u8 *)data_0216025c[1])+0x74)=0x1ba000;
 *(u16 *)(data_02160258+0x8e)=0x400;
 *(u16 *)(data_02160258+0x90)=0x400;
 *(u16 *)(data_02160258+0x92)=0x100;
 *(u16 *)(data_02160258+0x94)=0x80;
-r=((u8 *)data_0216025c[1]);
-*(u32 *)(q+0x6c)=*(u32 *)(r+0x6c);
-*(u32 *)(q+0x70)=*(u32 *)(r+0x70);
-*(u32 *)(q+0x74)=*(u32 *)(r+0x74);
-*(u32 *)(q+0xf4)=one;
+savedModel=((u8 *)data_0216025c[1]);
+*(u32 *)(sceneModel+0x6c)=*(u32 *)(savedModel+0x6c);
+*(u32 *)(sceneModel+0x70)=*(u32 *)(savedModel+0x70);
+*(u32 *)(sceneModel+0x74)=*(u32 *)(savedModel+0x74);
+*(u32 *)(sceneModel+0xf4)=enabled;
 }}
-if(*(u16 *)(data_02160204+0x72)==0 && data_02160204[0x89]==0){
-func_020d67f8(); func_020d708c(0,0,*(u16 *)(data_02160204+0x6a),0);
-}else if(*(u16 *)(data_02160204+0x72)==0 && data_02160204[0x89]==2){
-func_020d67f8(); func_020d708c(zero,1,*(u16 *)(data_02160204+0x6a),zero); data_02160204[0x89]=zero;
-}else if(data_02160204[0x89]==0 && *(s8 *)(data_02160204+0xe0)==1){
-func_020d67f8(); func_020d708c((u16)((*(u16 *)(data_02160204+0x72)-1)/20+1),0,*(u16 *)(data_02160204+0x6a),0);
-}else if(data_02160204[0x89]!=1){
-func_020d67f8(); func_020d7e7c((u16)((*(u16 *)(data_02160204+0x72)-1)/20+1),0,*(u16 *)(data_02160204+0x6a));
+if(*(u16 *)(data_02160204+BATTLE_SCENE_ENCOUNTER_GROUP)==0 && data_02160204[BATTLE_SCENE_ENTRY_MODE]==0){
+func_020d67f8(); func_020d708c(0,0,*(u16 *)(data_02160204+BATTLE_SCENE_ENCOUNTER_ID),0);
+}else if(*(u16 *)(data_02160204+BATTLE_SCENE_ENCOUNTER_GROUP)==0 && data_02160204[BATTLE_SCENE_ENTRY_MODE]==2){
+func_020d67f8(); func_020d708c(zero,1,*(u16 *)(data_02160204+BATTLE_SCENE_ENCOUNTER_ID),zero); data_02160204[BATTLE_SCENE_ENTRY_MODE]=zero;
+}else if(data_02160204[BATTLE_SCENE_ENTRY_MODE]==0 && *(s8 *)(data_02160204+0xe0)==1){
+func_020d67f8(); func_020d708c((u16)((*(u16 *)(data_02160204+BATTLE_SCENE_ENCOUNTER_GROUP)-1)/20+1),0,*(u16 *)(data_02160204+BATTLE_SCENE_ENCOUNTER_ID),0);
+}else if(data_02160204[BATTLE_SCENE_ENTRY_MODE]!=1){
+func_020d67f8(); func_020d7e7c((u16)((*(u16 *)(data_02160204+BATTLE_SCENE_ENCOUNTER_GROUP)-1)/20+1),0,*(u16 *)(data_02160204+BATTLE_SCENE_ENCOUNTER_ID));
 }
 func_020d2e98(); func_020d91bc(1); func_020d08d0();
-node=*(u8 **)(data_02160a6c+0xac);
-while(node){id=*(u16 *)(node+0x90); func_020e2834(node,func_020bd490(kind,id),id); node=*(u8 **)(node+0x16c);}
+partyActor=*(u8 **)(data_02160a6c+0xac);
+while(partyActor){actorId=*(u16 *)(partyActor+0x90); func_020e2834(partyActor,func_020bd490(partyMemberIndexQuery,actorId),actorId); partyActor=*(u8 **)(partyActor+0x16c);}
 func_02092b04();func_020c0e64();func_020c1038();func_020c11f4();func_0202b398();func_0202b41c();func_0202b694();func_020a31c8(1);
-p=*(u8 **)(data_02160a6c+0xb8);
-while(p){if(*(u32 *)(*(u8 **)(p+0x118)+0x8c)&8)data_02160244[0x170]=one;p=*(u8 **)(p+0x174);}
-for(i=0;i<3;i++){p=func_020ddb90((u16)i);if(p){
-*(u8 **)(data_02160244+0x60+i*4)=func_020bf4dc(i);
-**(u32 **)(data_02160244+0x60+i*4)=*(u16 *)(p+0x90)+1;
-*(u32 *)(*(u8 **)(data_02160244+0x60+i*4)+0x20)=*(u32 *)(p+0x1c0);
+sceneNode=*(u8 **)(data_02160a6c+0xb8);
+while(sceneNode){if(*(u32 *)(*(u8 **)(sceneNode+0x118)+0x8c)&8)data_02160244[0x170]=enabled;sceneNode=*(u8 **)(sceneNode+0x174);}
+for(partySlot=0;partySlot<BATTLE_SCENE_PARTY_SLOTS;partySlot++){sceneNode=func_020ddb90((u16)partySlot);if(sceneNode){
+*(u8 **)(data_02160244+0x60+partySlot*4)=func_020bf4dc(partySlot);
+**(u32 **)(data_02160244+0x60+partySlot*4)=*(u16 *)(sceneNode+0x90)+1;
+*(u32 *)(*(u8 **)(data_02160244+0x60+partySlot*4)+0x20)=*(u32 *)(sceneNode+0x1c0);
 }}
 data_02160204[0x140]=zero;
 if(!*(void **)(data_02160204+0x10c))*(void **)(data_02160204+0x10c)=func_020de270();
