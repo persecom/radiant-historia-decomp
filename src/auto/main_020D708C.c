@@ -110,34 +110,51 @@ void *func_020d7a68(u32 arg0, u8 *arg1, u32 arg2) {
     return p;
 }
 
-u16 func_020d7ab8(int a, int b, int c) {
-char name[64]; u8 weights[20]={0}; int zero=0; void *p; char *buf; int active; u16 chosen,total,count; int result; u32 roll; int i;
+/* Select an enemy setup index using the matching CSV rows' percentage weights. */
+u16 func_020d7ab8(int areaId, int setupFileId, int rowId) {
+    char path[ENEMY_SETUP_PATH_BYTES];
+    u8 weights[ENEMY_SETUP_WEIGHT_COUNT] = {0};
+    int zero = 0;
+    void *csv;
+    char *pathBuffer;
+    int readingRows;
+    u16 selectedIndex, totalWeight, entryCount;
+    int rowResult;
+    u32 roll;
+    int index;
 
-buf=name;
-func_02005e80(buf,data_0215142c,a,b);
-p=func_021092d8(buf);
-result=0; chosen=0; total=0; count=0; active=1;
-while(result<512) {
-while(active) {
-result=func_02092ab0(p,c);
-if(result!=-1) {
-chosen=(u16)func_02092994(p,zero);
-if(chosen<=19 && weights[chosen]==0) {
-u16 value=(u16)func_02092994(p,zero);
-weights[chosen]=value; count++;
-if(value<=100) total+=value;
-}
-} else {result=513;active=zero;}
-if(total>=100) {result=513;active=zero;}
-if(result<512) func_02109444(p);
-}
-}
-if(p) func_021093b0(p);
-{u32 next=gLcgState[1]*gLcgState[0]+gLcgState[2]; gLcgState[0]=next; roll=(u16)(((next>>16)*100)>>16);}
-if(roll==0 || roll>99) roll=10;
-total=0;
-for(i=0;i<=count;i++) {total+=weights[i]; if(roll<total) {chosen=(u16)i; break;}}
-return chosen;
+    pathBuffer = path;
+    func_02005e80(pathBuffer, data_0215142c, areaId, setupFileId);
+    csv = func_021092d8(pathBuffer);
+    rowResult = 0; selectedIndex = 0; totalWeight = 0; entryCount = 0; readingRows = 1;
+    while (rowResult < ENEMY_SETUP_SEARCH_LIMIT) {
+        while (readingRows) {
+            rowResult = func_02092ab0(csv, rowId);
+            if (rowResult != -1) {
+                selectedIndex = (u16)func_02092994(csv, zero);
+                if (selectedIndex <= ENEMY_SETUP_MAX_INDEX && weights[selectedIndex] == 0) {
+                    u16 weight = (u16)func_02092994(csv, zero);
+                    weights[selectedIndex] = weight; entryCount++;
+                    if (weight <= ENEMY_SETUP_PERCENT_TOTAL) totalWeight += weight;
+                }
+            } else { rowResult = ENEMY_SETUP_SEARCH_DONE; readingRows = zero; }
+            if (totalWeight >= ENEMY_SETUP_PERCENT_TOTAL) { rowResult = ENEMY_SETUP_SEARCH_DONE; readingRows = zero; }
+            if (rowResult < ENEMY_SETUP_SEARCH_LIMIT) func_02109444(csv);
+        }
+    }
+    if (csv) func_021093b0(csv);
+    {
+        u32 next = gLcgState[1] * gLcgState[0] + gLcgState[2];
+        gLcgState[0] = next;
+        roll = (u16)(((next >> 16) * ENEMY_SETUP_PERCENT_TOTAL) >> 16);
+    }
+    if (roll == 0 || roll > 99) roll = ENEMY_SETUP_FALLBACK_ROLL;
+    totalWeight = 0;
+    for (index = 0; index <= entryCount; index++) {
+        totalWeight += weights[index];
+        if (roll < totalWeight) { selectedIndex = (u16)index; break; }
+    }
+    return selectedIndex;
 }
 
 extern s32 func_02092a28(void *,void *);
