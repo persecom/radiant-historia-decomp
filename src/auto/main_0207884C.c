@@ -1,5 +1,6 @@
 /* 9 functions from 0x020783E8 to 0x02079374 (main), found by ds-decomp. */
 #include "common.h"
+#include "falling_field_hazards.h"
 extern s32 data_02170248[], data_02170204[];
 extern void func_02002028(s32);
 extern s64 func_02001fd0(void);
@@ -127,81 +128,82 @@ void func_0210d27c(s32);
 u32 func_02052a54(void *, s32);
 s32 func_02078d8c(Obj_02078d8c *, s32);
 void func_0207ae48(s32, s32);
+/* Spawn falling hazards near the player, animate impacts, and damage the party on contact. */
 void func_02078a40(void) {
-    u8 *node = (u8 *)gFieldMgr->unk_7c;
-    Obj_02078d8c *target_obj = data_021600ac->unk_68;
-    if (node == NULL) {
+    u8 *hazard = (u8 *)gFieldMgr->unk_7c;
+    Obj_02078d8c *player = data_021600ac->unk_68;
+    if (hazard == NULL) {
         return;
     }
     do {
-        u8 *obj = *(u8 **)(node + 0x28);
-        if (obj != NULL) {
-            if (node[0x1c] & 1) {
-                u32 v = gLcgState[1] * gLcgState[0] + gLcgState[2];
-                gLcgState[0] = v;
-                if ((u16)(((v >> 16) * 0x80) >> 16) == 0) {
-                    func_020477dc(obj, 0xd, 0);
-                    *(Vec3_02078d8c *)obj = *(Vec3_02078d8c *)data_0216244c;
-                    *(s32 *)(obj + 0x0) += (s32)(random_02078e1c(0x200000) - 0x100000);
-                    *(s32 *)(obj + 0x8) += (s32)(random_02078e1c(0x200000) - 0x100000);
-                    *(s32 *)(obj + 0x4) += 0xc0000;
-                    obj[0x9d] = 1;
-                    *(u16 *)(obj + 0x9a) = 0x1f;
-                    node[0x1c] = (node[0x1c] | 2) & 0xfe;
-                    *(u32 *)(obj + 0x80) |= 2;
+        u8 *actor = *(u8 **)(hazard + FALLING_HAZARD_ACTOR);
+        if (actor != NULL) {
+            if (hazard[FALLING_HAZARD_FLAGS] & FALLING_HAZARD_WAITING) {
+                u32 randomValue = gLcgState[1] * gLcgState[0] + gLcgState[2];
+                gLcgState[0] = randomValue;
+                if ((u16)(((randomValue >> 16) * 0x80) >> 16) == 0) {
+                    func_020477dc(actor, 0xd, 0);
+                    *(Vec3_02078d8c *)actor = *(Vec3_02078d8c *)data_0216244c;
+                    *(s32 *)(actor + 0x0) += (s32)(random_02078e1c(0x200000) - 0x100000);
+                    *(s32 *)(actor + 0x8) += (s32)(random_02078e1c(0x200000) - 0x100000);
+                    *(s32 *)(actor + 0x4) += 0xc0000;
+                    actor[0x9d] = 1;
+                    *(u16 *)(actor + 0x9a) = 0x1f;
+                    hazard[FALLING_HAZARD_FLAGS] = (hazard[FALLING_HAZARD_FLAGS] | 2) & 0xfe;
+                    *(u32 *)(actor + 0x80) |= 2;
                     func_0210d27c(0x69);
                 }
             }
-            if (node[0x1c] & 2) {
-                *(s32 *)(obj + 0x4) -= 0xa000;
-                if (!(node[0x1c] & 4)) {
-                    s32 y = *(s32 *)(obj + 0x4) >> 12;
-                    if (y >= 200) {
-                        y = 200;
+            if (hazard[FALLING_HAZARD_FLAGS] & FALLING_HAZARD_ACTIVE) {
+                *(s32 *)(actor + 0x4) -= 0xa000;
+                if (!(hazard[FALLING_HAZARD_FLAGS] & FALLING_HAZARD_IMPACT)) {
+                    s32 height = *(s32 *)(actor + 0x4) >> 12;
+                    if (height >= 200) {
+                        height = 200;
                     }
-                    obj[0x9d] = 6 - (y * 6) / 200;
-                    if (obj[0x9d] == 0) {
-                        obj[0x9d] = 1;
-                    } else if (obj[0x9d] >= 6) {
-                        obj[0x9d] = 6;
+                    actor[0x9d] = 6 - (height * 6) / 200;
+                    if (actor[0x9d] == 0) {
+                        actor[0x9d] = 1;
+                    } else if (actor[0x9d] >= 6) {
+                        actor[0x9d] = 6;
                     }
                 } else {
-                    obj[0x9d] = 0;
+                    actor[0x9d] = 0;
                 }
-                if (*(s32 *)(obj + 0x4) <= 0) {
-                    *(s32 *)(obj + 0x4) = 0;
-                    if ((node[0x1c] & 4) && (func_02052a54(obj, 0) & 2)) {
-                        *(u16 *)(obj + 0x9a) = 0;
-                        node[0x1c] = 0;
-                        node[0x1c] |= 1;
-                        *(s32 *)(obj + 0x4) = data_0216242c[9] + 0x100000;
-                        *(u32 *)(obj + 0x80) &= ~2;
+                if (*(s32 *)(actor + 0x4) <= 0) {
+                    *(s32 *)(actor + 0x4) = 0;
+                    if ((hazard[FALLING_HAZARD_FLAGS] & FALLING_HAZARD_IMPACT) && (func_02052a54(actor, 0) & 2)) {
+                        *(u16 *)(actor + 0x9a) = 0;
+                        hazard[FALLING_HAZARD_FLAGS] = 0;
+                        hazard[FALLING_HAZARD_FLAGS] |= FALLING_HAZARD_WAITING;
+                        *(s32 *)(actor + 0x4) = data_0216242c[9] + 0x100000;
+                        *(u32 *)(actor + 0x80) &= ~2;
                     }
-                    if (!(node[0x1c] & 4) && (*(u32 *)(obj + 0x80) & 2)) {
-                        func_0206e8f0(0x7c, obj, 2);
-                        func_020477dc(obj, 0x10, 0);
-                        obj[0x9d] = 0;
-                        node[0x1c] |= 4;
-                        if (func_0210c2f4(target_obj, (Vec3_02078d8c *)obj) <= 0x78000) {
+                    if (!(hazard[FALLING_HAZARD_FLAGS] & FALLING_HAZARD_IMPACT) && (*(u32 *)(actor + 0x80) & 2)) {
+                        func_0206e8f0(0x7c, actor, 2);
+                        func_020477dc(actor, 0x10, 0);
+                        actor[0x9d] = 0;
+                        hazard[FALLING_HAZARD_FLAGS] |= FALLING_HAZARD_IMPACT;
+                        if (func_0210c2f4(player, (Vec3_02078d8c *)actor) <= 0x78000) {
                             func_0210d27c(0x32);
                         }
                     }
                 }
-                if (func_02078d8c((Obj_02078d8c *)obj, 0x10) != 0 && (*(u16 *)((u8 *)data_021600ac + 0x36e) & 1) && !(node[0x1c] & 4)) {
-                    if (!(*(u32 *)(obj + 0xac) & 0x2000)) {
+                if (func_02078d8c((Obj_02078d8c *)actor, 0x10) != 0 && (*(u16 *)((u8 *)data_021600ac + 0x36e) & 1) && !(hazard[FALLING_HAZARD_FLAGS] & FALLING_HAZARD_IMPACT)) {
+                    if (!(*(u32 *)(actor + 0xac) & 0x2000)) {
                         func_0207ae48(0, 0x32);
-                        func_0206e8f0(8, obj, 2);
+                        func_0206e8f0(8, actor, 2);
                         func_0210d27c(0x70);
                     }
-                    *(u16 *)(obj + 0x9a) = 0;
-                    node[0x1c] = 0;
-                    node[0x1c] |= 1;
-                    *(u32 *)(obj + 0x80) &= ~2;
+                    *(u16 *)(actor + 0x9a) = 0;
+                    hazard[FALLING_HAZARD_FLAGS] = 0;
+                    hazard[FALLING_HAZARD_FLAGS] |= FALLING_HAZARD_WAITING;
+                    *(u32 *)(actor + 0x80) &= ~2;
                 }
             }
         }
-        node = *(u8 **)(node + 0x30);
-    } while (node != NULL);
+        hazard = *(u8 **)(hazard + FALLING_HAZARD_NEXT);
+    } while (hazard != NULL);
 }
 
 s32 func_02078d8c(Obj_02078d8c *obj, s32 arg1) {
