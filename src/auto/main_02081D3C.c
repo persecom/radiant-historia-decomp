@@ -87,99 +87,67 @@ u8 *func_02021f10(s32);
 void func_02022088(u16, u8);
 void func_02089bb0(s32, s32);
 s32 func_02082328(s32);
-s32 func_02081f4c(s32 arg0) {
-    struct Char {
-        u8 pad_00[0x10];
-        u16 hp;
-        u16 max_hp;
-        u16 mp;
-        u16 max_mp;
-        u8 pad_18[0xc];
-        s16 bonus_hp;
-        s16 bonus_mp;
-    };
-    struct Item {
-        u16 id;
-        u8 count;
-        u8 pad_03[3];
-        s16 val;
-        s16 type;
-        u8 target;
-        u8 pad_0b[0x59];
-    };
-    struct Mgr {
-        u8 pad_00[0x44];
-        u8 *state;
-        u8 pad_48[0x5cc];
-        u8 party_count;
-        u8 pad_615[0x4ac2];
-        u8 unk_50d7;
-        u8 pad_50d8[6];
-        u8 target_idx;
-        u8 pad_50df[0x2a3];
-        s16 flags_5382;
-        u8 pad_5384[0x1ec];
-        struct Item items[1];
-    };
-    u8 *r4 = ((struct Mgr *)data_0216010c)->state;
-    s32 all_full = 1;
+/* Restore HP or MP to the selected target or party and consume one item if effective. */
+s32 func_02081f4c(s32 itemIndex) {
+    u8 *menuState = ((struct InventoryHealingMenu *)data_0216010c)->state;
+    s32 allFull = 1;
 
-    if (((struct Mgr *)data_0216010c)->items[arg0].type == 501) {
-        if (((struct Mgr *)data_0216010c)->items[arg0].target == 12) {
-            s16 i;
-            for (i = 0; i < ((struct Mgr *)data_0216010c)->party_count; i++) {
-                struct Char *ch = (struct Char *)func_02021f10(func_02085110((u8)i));
-                if (ch->hp != ch->max_hp + ch->bonus_hp) {
-                    all_full = 0;
+    if (((struct InventoryHealingMenu *)data_0216010c)->items[itemIndex].effect == INVENTORY_HEAL_HP) {
+        if (((struct InventoryHealingMenu *)data_0216010c)->items[itemIndex].target == INVENTORY_HEAL_PARTY) {
+            s16 partyIndex;
+            for (partyIndex = 0; partyIndex < ((struct InventoryHealingMenu *)data_0216010c)->partyCount; partyIndex++) {
+                struct InventoryHealingCharacter *character = (struct InventoryHealingCharacter *)func_02021f10(func_02085110((u8)partyIndex));
+                if (character->hp != character->maxHp + character->bonusHp) {
+                    allFull = 0;
                 }
             }
-            if (all_full == 1) {
+            if (allFull == 1) {
                 return 0;
             }
-            for (i = 0; i < ((struct Mgr *)data_0216010c)->party_count; i++) {
-                struct Char *ch = (struct Char *)func_02021f10(func_02085110((u8)i));
-                ch->hp += data_02140c50[((struct Mgr *)data_0216010c)->items[arg0].val - 1];
-                if (ch->hp > ch->max_hp + ch->bonus_hp) {
-                    ch->hp = ch->max_hp + ch->bonus_hp;
+            for (partyIndex = 0; partyIndex < ((struct InventoryHealingMenu *)data_0216010c)->partyCount; partyIndex++) {
+                struct InventoryHealingCharacter *character = (struct InventoryHealingCharacter *)func_02021f10(func_02085110((u8)partyIndex));
+                character->hp += data_02140c50[((struct InventoryHealingMenu *)data_0216010c)->items[itemIndex].recoveryIndex - 1];
+                if (character->hp > character->maxHp + character->bonusHp) {
+                    character->hp = character->maxHp + character->bonusHp;
                 }
             }
         } else {
-            struct Char *ch = (struct Char *)func_02021f10(func_02085110(((struct Mgr *)data_0216010c)->target_idx));
-            if (ch->hp == ch->max_hp + ch->bonus_hp) {
+            struct InventoryHealingCharacter *character = (struct InventoryHealingCharacter *)func_02021f10(func_02085110(((struct InventoryHealingMenu *)data_0216010c)->targetIndex));
+            if (character->hp == character->maxHp + character->bonusHp) {
                 return 0;
             }
-            ch->hp += data_02140c50[((struct Mgr *)data_0216010c)->items[arg0].val - 1];
-            if (ch->hp > ch->max_hp + ch->bonus_hp) {
-                ch->hp = ch->max_hp + ch->bonus_hp;
+            character->hp += data_02140c50[((struct InventoryHealingMenu *)data_0216010c)->items[itemIndex].recoveryIndex - 1];
+            if (character->hp > character->maxHp + character->bonusHp) {
+                character->hp = character->maxHp + character->bonusHp;
             }
         }
-    } else if (((struct Mgr *)data_0216010c)->items[arg0].type == 502) {
-        if (((struct Mgr *)data_0216010c)->items[arg0].target == 12) {
-            s16 i;
-            for (i = 0; i < ((struct Mgr *)data_0216010c)->party_count; i++) {
-                struct Char *ch = (struct Char *)func_02021f10(func_02085110((u8)i));
-                if (ch->mp != ch->max_mp + ch->bonus_mp) {
-                    all_full = 0;
+    } else if (((struct InventoryHealingMenu *)data_0216010c)->items[itemIndex].effect == INVENTORY_HEAL_MP) {
+        if (((struct InventoryHealingMenu *)data_0216010c)->items[itemIndex].target == INVENTORY_HEAL_PARTY) {
+            s16 partyIndex;
+            for (partyIndex = 0; partyIndex < ((struct InventoryHealingMenu *)data_0216010c)->partyCount; partyIndex++) {
+                struct InventoryHealingCharacter *character = (struct InventoryHealingCharacter *)func_02021f10(func_02085110((u8)partyIndex));
+                if (character->mp != character->maxMp + character->bonusMp) {
+                    allFull = 0;
                 }
             }
-            if (all_full == 1) {
+            if (allFull == 1) {
                 return 0;
             }
-            for (i = 0; i < ((struct Mgr *)data_0216010c)->party_count; i++) {
-                struct Char *ch = (struct Char *)func_02021f10(func_02085110((u8)i));
-                ch->mp += data_02140c5e[((struct Mgr *)data_0216010c)->items[arg0].val - 1];
-                if (ch->mp > ch->max_mp + ch->bonus_mp) {
-                    ch->mp = ch->max_mp + ch->bonus_mp;
+            for (partyIndex = 0; partyIndex < ((struct InventoryHealingMenu *)data_0216010c)->partyCount; partyIndex++) {
+                struct InventoryHealingCharacter *character = (struct InventoryHealingCharacter *)func_02021f10(func_02085110((u8)partyIndex));
+                character->mp += data_02140c5e[((struct InventoryHealingMenu *)data_0216010c)->items[itemIndex].recoveryIndex - 1];
+                if (character->mp > character->maxMp + character->bonusMp) {
+                    character->mp = character->maxMp + character->bonusMp;
                 }
             }
         } else {
-            struct Char *ch = (struct Char *)func_02021f10(func_02085110(((struct Mgr *)data_0216010c)->target_idx));
-            if (ch->mp == ch->max_mp + ch->bonus_mp) {
+            struct InventoryHealingCharacter *character = (struct InventoryHealingCharacter *)func_02021f10(func_02085110(((struct InventoryHealingMenu *)data_0216010c)->targetIndex));
+            if (character->mp == character->maxMp + character->bonusMp) {
                 return 0;
             }
-            ch->mp += data_02140c5e[((struct Mgr *)data_0216010c)->items[arg0].val - 1];
-            if (ch->mp > ch->max_mp + ch->bonus_mp) {
-                ch->mp = ch->max_mp + ch->bonus_mp;
+            character->mp += data_02140c5e[((struct InventoryHealingMenu *)data_0216010c)->items[itemIndex].recoveryIndex - 1];
+            if (character->mp > character->maxMp + character->bonusMp) {
+                character->mp = character->maxMp + character->bonusMp;
             }
         }
     } else {
@@ -187,20 +155,20 @@ s32 func_02081f4c(s32 arg0) {
     }
 
     func_0210d27c(0x10);
-    if (((struct Mgr *)data_0216010c)->items[arg0].count == 1) {
-        func_02022088(((struct Mgr *)data_0216010c)->items[arg0].id, 0);
+    if (((struct InventoryHealingMenu *)data_0216010c)->items[itemIndex].count == 1) {
+        func_02022088(((struct InventoryHealingMenu *)data_0216010c)->items[itemIndex].id, 0);
         func_02089bb0(0, 1);
-        r4[0x36] = 1;
+        menuState[0x36] = 1;
     } else {
-        s32 off;
-        r4[0x36] = r4[0];
-        off = arg0 * 0x64;
-        ((u8 *)((u32)data_0216010c + 0x5572))[off]--;
-        func_02022088(*(u16 *)((u32)data_0216010c + off + 0x5570), *(u8 *)((u32)data_0216010c + off + 0x5572));
-        if (func_02082328(((struct Mgr *)data_0216010c)->unk_50d7) == 1) {
-            ((struct Mgr *)data_0216010c)->flags_5382 |= 1;
+        s32 entryOffset;
+        menuState[0x36] = menuState[0];
+        entryOffset = itemIndex * 0x64;
+        ((u8 *)((u32)data_0216010c + 0x5572))[entryOffset]--;
+        func_02022088(*(u16 *)((u32)data_0216010c + entryOffset + 0x5570), *(u8 *)((u32)data_0216010c + entryOffset + 0x5572));
+        if (func_02082328(((struct InventoryHealingMenu *)data_0216010c)->selectedItem) == 1) {
+            ((struct InventoryHealingMenu *)data_0216010c)->flags |= 1;
         } else {
-            ((struct Mgr *)data_0216010c)->flags_5382 &= ~1;
+            ((struct InventoryHealingMenu *)data_0216010c)->flags &= ~1;
         }
     }
     return 1;
