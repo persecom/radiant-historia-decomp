@@ -1,6 +1,7 @@
 /* 25 functions from 0x020E9354 to 0x020EA188 (main), found by ds-decomp. */
 #include "common.h"
 #include "quad_renderer.h"
+#include "battle_command.h"
 extern u8 *data_02160204;
 extern u8 **data_02160244;
 s32 func_020e586c(void *, u8, u8);
@@ -38,32 +39,33 @@ void func_020e9354(u16 arg0) {
     *(u16 *)(ptr + 0x14a) = arg0;
 }
 
-void func_020e9384(u8 *obj) {
-u8 *p=data_02160a74;
-*(u16 *)(p+0x1b0)=*(u16 *)(p+0x1b6);
-if(*(u16 *)(p+0x1b6)&2) {
-s32 found=0; u16 i;
-for(i=0;i<15;i++) if(func_020e586c(obj,(u8)*(u16 *)(obj+0x90),(u8)i)) found=1;
-if(!found) *(u16 *)(p+0x1b0)&=0xfffd;
+/* Filter configured battle commands by available skills, inventory, combatant status, and battle restrictions. */
+void func_020e9384(u8 *combatant) {
+u8 *battle=data_02160a74;
+*(u16 *)(battle + BATTLE_COMMAND_ENABLED_MASK)=*(u16 *)(battle + BATTLE_COMMAND_CONFIGURED_MASK);
+if(*(u16 *)(battle + BATTLE_COMMAND_CONFIGURED_MASK)&BATTLE_COMMAND_SKILLS) {
+s32 available=0; u16 candidate;
+for(candidate=0;candidate<15;candidate++) if(func_020e586c(combatant,(u8)*(u16 *)(combatant + BATTLE_COMMAND_ACTOR_ID),(u8)candidate)) available=1;
+if(!available) *(u16 *)(battle + BATTLE_COMMAND_ENABLED_MASK)&=0xfffd;
 }
-if(*(u32 *)(*(u8 **)(obj+0x118)+0x78)&4) *(u16 *)(p+0x1b0)&=0xfffd;
-if(*(u16 *)(p+0x1b6)&8) {
-s32 found=0; u16 i;
-for(i=1;i<61;i++) if(func_02022068(i)) {found=1;break;}
-if(!found) *(u16 *)(p+0x1b0)&=0xfff7;
+if(*(u32 *)(*(u8 **)(combatant + BATTLE_COMMAND_ACTOR_DATA) + BATTLE_COMMAND_STATUS_FLAGS)&4) *(u16 *)(battle + BATTLE_COMMAND_ENABLED_MASK)&=0xfffd;
+if(*(u16 *)(battle + BATTLE_COMMAND_CONFIGURED_MASK)&BATTLE_COMMAND_ITEMS) {
+s32 available=0; u16 candidate;
+for(candidate=1;candidate<61;candidate++) if(func_02022068(candidate)) {available=1;break;}
+if(!available) *(u16 *)(battle + BATTLE_COMMAND_ENABLED_MASK)&=0xfff7;
 }
-if(*(u16 *)(p+0x1b6)&0x40) {
-s32 found=0;
-if(func_020e55d8((u8)*(u16 *)(obj+0x90),0)) found=1;
-if(found) *(u16 *)(p+0x1b0)|=0x40;
-else *(u16 *)(p+0x1b0)&=0xffbf;
+if(*(u16 *)(battle + BATTLE_COMMAND_CONFIGURED_MASK)&0x40) {
+s32 available=0;
+if(func_020e55d8((u8)*(u16 *)(combatant + BATTLE_COMMAND_ACTOR_ID),0)) available=1;
+if(available) *(u16 *)(battle + BATTLE_COMMAND_ENABLED_MASK)|=0x40;
+else *(u16 *)(battle + BATTLE_COMMAND_ENABLED_MASK)&=0xffbf;
 }
-if(!data_02160204[0x11c]) *(u16 *)(p+0x1b0)&=0xffbf;
-if((*(u32 *)(*(u8 **)(obj+0x118)+0x78)&8) || (*(u32 *)(*(u8 **)(obj+0x118)+0x78)&0x10000000)) *(u16 *)(p+0x1b0)&=0xfff7;
-if(*(u32 *)(*(u8 **)(obj+0x118)+0x78)&0x4000000) *(u16 *)(p+0x1b0)&=0xfffe;
-if(*(u32 *)(*(u8 **)(obj+0x118)+0x78)&0x8000000) *(u16 *)(p+0x1b0)&=0xfffd;
-if((*data_02160244)[0x8c]==1) *(u16 *)(p+0x1b0)&=0xff7f;
-if(*(s16 *)(data_02160a74+0xc8)>=9) *(u16 *)(p+0x1b0)&=0xfffb;
+if(!data_02160204[0x11c]) *(u16 *)(battle + BATTLE_COMMAND_ENABLED_MASK)&=0xffbf;
+if((*(u32 *)(*(u8 **)(combatant + BATTLE_COMMAND_ACTOR_DATA) + BATTLE_COMMAND_STATUS_FLAGS)&8) || (*(u32 *)(*(u8 **)(combatant + BATTLE_COMMAND_ACTOR_DATA) + BATTLE_COMMAND_STATUS_FLAGS)&0x10000000)) *(u16 *)(battle + BATTLE_COMMAND_ENABLED_MASK)&=0xfff7;
+if(*(u32 *)(*(u8 **)(combatant + BATTLE_COMMAND_ACTOR_DATA) + BATTLE_COMMAND_STATUS_FLAGS)&0x4000000) *(u16 *)(battle + BATTLE_COMMAND_ENABLED_MASK)&=0xfffe;
+if(*(u32 *)(*(u8 **)(combatant + BATTLE_COMMAND_ACTOR_DATA) + BATTLE_COMMAND_STATUS_FLAGS)&0x8000000) *(u16 *)(battle + BATTLE_COMMAND_ENABLED_MASK)&=0xfffd;
+if((*data_02160244)[0x8c]==1) *(u16 *)(battle + BATTLE_COMMAND_ENABLED_MASK)&=0xff7f;
+if(*(s16 *)(data_02160a74+0xc8)>=9) *(u16 *)(battle + BATTLE_COMMAND_ENABLED_MASK)&=0xfffb;
 }
 
 void func_020e95d0(void) {
