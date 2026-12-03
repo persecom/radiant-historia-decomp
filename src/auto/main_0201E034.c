@@ -62,7 +62,7 @@ return x;
 }
 
 extern int func_020136ec(double);
-extern double func_0201de78(double, double);
+extern double dbl_copysign(double, double);
 double func_0201e2b8(double x, int n) {
     int k, hx, lx;
     if (func_020136ec(x) <= 2 || x == 0.0) {
@@ -80,14 +80,14 @@ double func_0201e2b8(double x, int n) {
     }
     if (k == 0x7ff) return x + x;
     k = k + n;
-    if (k > 0x7fe) return 1.0e300 * func_0201de78(1.0e300, x);
+    if (k > 0x7fe) return 1.0e300 * dbl_copysign(1.0e300, x);
     if (k > 0) {
         ((int *)&x)[1] = (hx & 0x800fffff) | (k << 20);
         return x;
     }
     if (k <= -54) {
-        if (n > 50000) return 1.0e300 * func_0201de78(1.0e300, x);
-        else return 1.0e-300 * func_0201de78(1.0e-300, x);
+        if (n > 50000) return 1.0e300 * dbl_copysign(1.0e300, x);
+        else return 1.0e-300 * dbl_copysign(1.0e-300, x);
     }
     k += 54;
     ((int *)&x)[1] = (hx & 0x800fffff) | (k << 20);

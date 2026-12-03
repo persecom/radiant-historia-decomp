@@ -30,7 +30,7 @@ void func_02018a04(void *, void *, void *);
 extern f32 gFloatInf;
 extern u8 gDecMaxDoubleDigits[];
 extern double gPow10Table[];
-extern double func_0201de78(double, double);
+extern double dbl_copysign(double, double);
 extern double func_0201e6c0(double, double);
 
 s32 func_02018fa0(u8 *arg0, u8 *arg1)
@@ -293,14 +293,14 @@ double decimal_to_double(const Decimal19160 *dec) {
     s32 up;
 
     if (dec->length == 0) {
-        return func_0201de78(0.0, dec->sign == 0 ? 1.0 : -1.0);
+        return dbl_copysign(0.0, dec->sign == 0 ? 1.0 : -1.0);
     }
 
     switch (dec->digits[0]) {
     case '0':
-        return func_0201de78(0.0, dec->sign == 0 ? 1.0 : -1.0);
+        return dbl_copysign(0.0, dec->sign == 0 ? 1.0 : -1.0);
     case 'I':
-        return func_0201de78((double)gFloatInf, dec->sign == 0 ? 1.0 : -1.0);
+        return dbl_copysign((double)gFloatInf, dec->sign == 0 ? 1.0 : -1.0);
     case 'N': {
         u64 *pnan = (u64 *)&nan_val;
         *pnan = 0x7ff0000000000000ULL;
@@ -325,7 +325,7 @@ double decimal_to_double(const Decimal19160 *dec) {
 
     func_02018b84(&max_dec, gDecMaxDoubleDigits, 0x134);
     if (func_02019080((const u8 *)&max_dec, (const u8 *)&d)) {
-        return func_0201de78((double)gFloatInf, dec->sign == 0 ? 1.0 : -1.0);
+        return dbl_copysign((double)gFloatInf, dec->sign == 0 ? 1.0 : -1.0);
     }
 
     p = d.digits;

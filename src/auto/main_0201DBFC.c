@@ -24,7 +24,7 @@ double func_0201dbfc(double x,double y,int iy) {
  return _dsub(x,_dsub(_dsub(z*_dsub(0.5*y,v*r),y),-0.16666666666666632*v));
 }
 
-double func_0201de78(double x, double y) {
+double dbl_copysign(double x, double y) {
     ((u32 *)&x)[1] = (((u32 *)&x)[1] & ~0x80000000) | (((u32 *)&y)[1] & 0x80000000);
     return x;
 }
