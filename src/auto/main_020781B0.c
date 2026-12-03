@@ -21,8 +21,9 @@ extern u16 data_02151fca;
 #pragma optimization_level 3
 #pragma opt_propagation off
 
-void func_020781b0(u8 *arg0, u16 *arg1, u32 *arg2) {
-    u32 r12 = 0;
+// Apply held directions relative to the camera, preserving yaw while a direction stays held.
+void func_020781b0(u8 *actor, u16 *heldDirectionYaw, u32 *previousDirection) {
+    u32 direction = 0;
     u16 keys;
     s32 angle;
 
@@ -31,26 +32,26 @@ void func_020781b0(u8 *arg0, u16 *arg1, u32 *arg2) {
     }
 
     keys = data_021626aa;
-    if (keys & 0x40) r12 |= 0x10;
-    if (keys & 0x80) r12 |= 0x4;
-    if (keys & 0x20) r12 |= 0x2;
-    if (keys & 0x10) r12 |= 0x8;
+    if (keys & 0x40) direction |= 0x10;
+    if (keys & 0x80) direction |= 0x4;
+    if (keys & 0x20) direction |= 0x2;
+    if (keys & 0x10) direction |= 0x8;
 
     if (keys & 2) {
-        *(u32 *)(arg0 + 0xac) |= 0x10;
+        *(u32 *)(actor + FIELD_ACTOR_FLAGS) |= 0x10;
     } else {
-        *(u32 *)(arg0 + 0xac) &= ~0x10;
+        *(u32 *)(actor + FIELD_ACTOR_FLAGS) &= ~0x10;
     }
 
-    if (r12 != 0) {
-        if ((r12 & 0x10) && (r12 & 4)) {
-            r12 &= ~0x14;
+    if (direction != 0) {
+        if ((direction & 0x10) && (direction & 4)) {
+            direction &= ~0x14;
         }
-        if ((r12 & 2) && (r12 & 8)) {
-            r12 &= ~0xa;
+        if ((direction & 2) && (direction & 8)) {
+            direction &= ~0xa;
         }
 
-        switch (r12) {
+        switch (direction) {
         case 0x12: angle = 0xa000; break;
         case 0x18: angle = 0xe000; break;
         case 0x6:  angle = 0x6000; break;
@@ -60,50 +61,50 @@ void func_020781b0(u8 *arg0, u16 *arg1, u32 *arg2) {
         case 0x2:  angle = 0x8000; break;
         case 0x8:  angle = 0x0; break;
         case 0x0:
-        default:   r12 |= 1; break;
+        default:   direction |= 1; break;
         }
 
-        if (!(r12 & 1)) {
+        if (!(direction & 1)) {
             u16 baseAngle;
-            s32 idx;
-            s16 sinv, cosv;
-            s16 *cosp;
-            s32 scale;
+            s32 angleIndex;
+            s16 sine, cosine;
+            s16 *cosineEntry;
+            s32 moveScale;
 
-            *(s32 *)(arg0 + 0x30) = 0;
-            *(s32 *)(arg0 + 0x34) = 0;
-            *(s32 *)(arg0 + 0x38) = 0;
+            *(s32 *)(actor + FIELD_ACTOR_MOVE_X) = 0;
+            *(s32 *)(actor + FIELD_ACTOR_MOVE_Y) = 0;
+            *(s32 *)(actor + FIELD_ACTOR_MOVE_Z) = 0;
 
-            if (*arg2 == r12) {
-                baseAngle = *arg1;
+            if (*previousDirection == direction) {
+                baseAngle = *heldDirectionYaw;
             } else {
                 baseAngle = gCameraYaw;
             }
 
             angle = (u16)((baseAngle + angle) % 0x10000);
-            idx = angle >> 4;
-            cosp = &gSinCosTable[idx * 2 + 1];
-            sinv = gSinCosTable[idx * 2];
-            scale = *(s32 *)(arg0 + 0x78);
-            cosv = *cosp;
-            *(s32 *)(arg0 + 0x38) = scale * sinv;
-            *(s32 *)(arg0 + 0x30) = scale * cosv;
+            angleIndex = angle >> 4;
+            cosineEntry = &gSinCosTable[angleIndex * 2 + 1];
+            sine = gSinCosTable[angleIndex * 2];
+            moveScale = *(s32 *)(actor + FIELD_ACTOR_MOVE_SCALE);
+            cosine = *cosineEntry;
+            *(s32 *)(actor + FIELD_ACTOR_MOVE_Z) = moveScale * sine;
+            *(s32 *)(actor + FIELD_ACTOR_MOVE_X) = moveScale * cosine;
 
             if (data_02151fca / 182 == 21) {
-                *(s32 *)(arg0 + 0x38) += (*(s32 *)(arg0 + 0x38) * 5) / 10;
+                *(s32 *)(actor + FIELD_ACTOR_MOVE_Z) += (*(s32 *)(actor + FIELD_ACTOR_MOVE_Z) * 5) / 10;
             }
 
-            *(u32 *)(arg0 + 0xac) &= ~0x40;
-            *(u32 *)(arg0 + 0xac) &= ~0x80;
-            *(u32 *)(arg0 + 0xac) |= 2;
+            *(u32 *)(actor + FIELD_ACTOR_FLAGS) &= ~0x40;
+            *(u32 *)(actor + FIELD_ACTOR_FLAGS) &= ~0x80;
+            *(u32 *)(actor + FIELD_ACTOR_FLAGS) |= 2;
         }
     } else {
-        *(u32 *)(arg0 + 0xac) &= ~2;
+        *(u32 *)(actor + FIELD_ACTOR_FLAGS) &= ~2;
     }
 
-    if (*arg2 != r12) {
-        *arg2 = r12;
-        *arg1 = gCameraYaw;
+    if (*previousDirection != direction) {
+        *previousDirection = direction;
+        *heldDirectionYaw = gCameraYaw;
     }
 }
 #pragma opt_propagation on
