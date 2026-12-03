@@ -44,6 +44,22 @@ enum ActionOverlayLayout {
     ACTION_OVERLAY_DIGIT_COUNT = 4
 };
 
+/* Party display markers carry their intrusive list links after the coordinates. */
+typedef struct PartyDisplayMarker {
+    s16 x, y;
+    void *previous, *next;
+} PartyDisplayMarker;
+
+enum PartyDisplayLayout {
+    PARTY_DISPLAY_STATE_SIZE = 0x38,
+    PARTY_DISPLAY_MARKERS = 0x2c,
+    PARTY_DISPLAY_LINK_OFFSET = 4,
+    PARTY_DISPLAY_SLOT_COUNT = 3,
+    PARTY_DISPLAY_LAYOUT_WIDTH = 384,
+    PARTY_DISPLAY_X_MARGIN = 64,
+    PARTY_DISPLAY_MARKER_Y = 130
+};
+
 /* Nitro compressed resources store an 8-bit format and a 24-bit decoded size. */
 typedef struct NitroCompressionHeader { u32 type : 8; u32 size : 24; } NitroCompressionHeader;
 enum ResourcePathConstants { RESOURCE_PATH_CAPACITY = 32 };
