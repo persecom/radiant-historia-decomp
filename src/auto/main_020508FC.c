@@ -214,41 +214,42 @@ BOOL func_0205103c(u8 *arg0)
 
 extern s32 func_020ef4c8(void *);
 #pragma optimization_level 3
-void func_020510e8(s32 *p){
-s32 negative=0x4000; s32 positive=negative; s32 h,d; s32 ok=0; s32 again; u8 tries=0;
-negative=-negative;
+void func_020510e8(s32 *actor){
+/* Resolve ground height, try axis-only movement, then redirect around diagonal terrain corners. */
+s32 negativeStep=FIELD_GROUND_CORNER_STEP; s32 positiveStep=negativeStep; s32 groundHeight,heightDifference; s32 groundFound=0; s32 retry; u8 attempts=0;
+negativeStep=-negativeStep;
 do {
-again=0;
-h=func_020ef4c8(p+56); d=(p[20]-h)>>12; if(d<0)d=-d;
-if(d<=18){ok=1;goto check;}
+retry=0;
+groundHeight=func_020ef4c8(actor+FIELD_GROUND_TRIAL_X); heightDifference=(actor[FIELD_GROUND_HEIGHT]-groundHeight)>>12; if(heightDifference<0)heightDifference=-heightDifference;
+if(heightDifference<=FIELD_GROUND_MAX_STEP_HEIGHT){groundFound=1;goto check;}
 {
-p[56]=p[53];
-h=func_020ef4c8(p+56); d=(p[20]-h)>>12;if(d<0)d=-d;
-if(d<=18){p[12]=0;ok=1;goto check;}
+actor[FIELD_GROUND_TRIAL_X]=actor[FIELD_GROUND_SAVED_TRIAL_X];
+groundHeight=func_020ef4c8(actor+FIELD_GROUND_TRIAL_X); heightDifference=(actor[FIELD_GROUND_HEIGHT]-groundHeight)>>12;if(heightDifference<0)heightDifference=-heightDifference;
+if(heightDifference<=FIELD_GROUND_MAX_STEP_HEIGHT){actor[FIELD_GROUND_STEP_X]=0;groundFound=1;goto check;}
 {
-p[58]=p[55];p[56]+=p[12];
-h=func_020ef4c8(p+56);d=(p[20]-h)>>12;if(d<0)d=-d;
-if(d<=18){p[14]=0;ok=1;goto check;}
+actor[FIELD_GROUND_TRIAL_Z]=actor[FIELD_GROUND_SAVED_TRIAL_Z];actor[FIELD_GROUND_TRIAL_X]+=actor[FIELD_GROUND_STEP_X];
+groundHeight=func_020ef4c8(actor+FIELD_GROUND_TRIAL_X);heightDifference=(actor[FIELD_GROUND_HEIGHT]-groundHeight)>>12;if(heightDifference<0)heightDifference=-heightDifference;
+if(heightDifference<=FIELD_GROUND_MAX_STEP_HEIGHT){actor[FIELD_GROUND_STEP_Z]=0;groundFound=1;goto check;}
 {
-u32 type;u8 *mgr;
-{s32 z=p[5];s32 x=p[3];p[2]=z;p[0]=x;}h=func_020ef4c8(p+3);
-mgr=data_02160aec;
-if(mgr){u8 *q=*(u8 **)(mgr+0x58be0);if(q)type=q[2];else type=0;}else type=0;
-if(type==5){s32 z; s32 y;again=1;z=p[5];y=p[1];p[14]=positive;p[12]=negative;p[57]=y;p[58]=z+p[14];p[56]=p[3]+p[12];}
-else if(type==8){p[12]=positive;p[14]=positive;again=1;{s32 z=p[5]+p[14];s32 y=p[1];p[57]=y;p[58]=z;}p[56]=p[3]+p[12];}
-else if(type==6){p[12]=negative;p[14]=negative;again=1;{s32 z=p[5]+p[14];s32 y=p[1];p[57]=y;p[58]=z;}p[56]=p[3]+p[12];}
-else if(type==7){p[57]=p[1];p[12]=positive;p[14]=negative;again=1;p[58]=p[5]+p[14];p[56]=p[3]+p[12];}
-else again=0;
-tries++;if(tries>=2)again=0;
+u32 terrainType;u8 *terrain;
+{s32 z=actor[FIELD_GROUND_BASE_Z];s32 x=actor[FIELD_GROUND_BASE_X];actor[FIELD_GROUND_Z]=z;actor[FIELD_GROUND_X]=x;}groundHeight=func_020ef4c8(actor+FIELD_GROUND_BASE_X);
+terrain=data_02160aec;
+if(terrain){u8 *cell=*(u8 **)(terrain+FIELD_GROUND_LAST_CELL);if(cell)terrainType=cell[2];else terrainType=0;}else terrainType=0;
+if(terrainType==5){s32 z; s32 y;retry=1;z=actor[FIELD_GROUND_BASE_Z];y=actor[FIELD_GROUND_Y];actor[FIELD_GROUND_STEP_Z]=positiveStep;actor[FIELD_GROUND_STEP_X]=negativeStep;actor[FIELD_GROUND_TRIAL_Y]=y;actor[FIELD_GROUND_TRIAL_Z]=z+actor[FIELD_GROUND_STEP_Z];actor[FIELD_GROUND_TRIAL_X]=actor[FIELD_GROUND_BASE_X]+actor[FIELD_GROUND_STEP_X];}
+else if(terrainType==8){actor[FIELD_GROUND_STEP_X]=positiveStep;actor[FIELD_GROUND_STEP_Z]=positiveStep;retry=1;{s32 z=actor[FIELD_GROUND_BASE_Z]+actor[FIELD_GROUND_STEP_Z];s32 y=actor[FIELD_GROUND_Y];actor[FIELD_GROUND_TRIAL_Y]=y;actor[FIELD_GROUND_TRIAL_Z]=z;}actor[FIELD_GROUND_TRIAL_X]=actor[FIELD_GROUND_BASE_X]+actor[FIELD_GROUND_STEP_X];}
+else if(terrainType==6){actor[FIELD_GROUND_STEP_X]=negativeStep;actor[FIELD_GROUND_STEP_Z]=negativeStep;retry=1;{s32 z=actor[FIELD_GROUND_BASE_Z]+actor[FIELD_GROUND_STEP_Z];s32 y=actor[FIELD_GROUND_Y];actor[FIELD_GROUND_TRIAL_Y]=y;actor[FIELD_GROUND_TRIAL_Z]=z;}actor[FIELD_GROUND_TRIAL_X]=actor[FIELD_GROUND_BASE_X]+actor[FIELD_GROUND_STEP_X];}
+else if(terrainType==7){actor[FIELD_GROUND_TRIAL_Y]=actor[FIELD_GROUND_Y];actor[FIELD_GROUND_STEP_X]=positiveStep;actor[FIELD_GROUND_STEP_Z]=negativeStep;retry=1;actor[FIELD_GROUND_TRIAL_Z]=actor[FIELD_GROUND_BASE_Z]+actor[FIELD_GROUND_STEP_Z];actor[FIELD_GROUND_TRIAL_X]=actor[FIELD_GROUND_BASE_X]+actor[FIELD_GROUND_STEP_X];}
+else retry=0;
+attempts++;if(attempts>=2)retry=0;
 }
 }
 }
 check:;
-}while(again);
-if(ok){
-u8 *mgr;p[1]=h;p[20]=h;mgr=data_02160aec;
-if(mgr){u8 *q=*(u8 **)(mgr+0x58be0);if(q)p[31]=q[3];else p[31]=0;}else p[31]=0;
-p[0]=p[3]+p[12];p[2]=p[5]+p[14];
+}while(retry);
+if(groundFound){
+u8 *terrain;actor[FIELD_GROUND_Y]=groundHeight;actor[FIELD_GROUND_HEIGHT]=groundHeight;terrain=data_02160aec;
+if(terrain){u8 *cell=*(u8 **)(terrain+FIELD_GROUND_LAST_CELL);if(cell)actor[FIELD_GROUND_CELL_HEIGHT]=cell[3];else actor[FIELD_GROUND_CELL_HEIGHT]=0;}else actor[FIELD_GROUND_CELL_HEIGHT]=0;
+actor[FIELD_GROUND_X]=actor[FIELD_GROUND_BASE_X]+actor[FIELD_GROUND_STEP_X];actor[FIELD_GROUND_Z]=actor[FIELD_GROUND_BASE_Z]+actor[FIELD_GROUND_STEP_Z];
 }
 }
 #pragma optimization_level 4
