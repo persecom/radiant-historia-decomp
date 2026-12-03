@@ -1,5 +1,6 @@
 /* 3 functions from 0x0208B398 to 0x0208C250 (main), found by ds-decomp. */
 #include "common.h"
+#include "quad_renderer.h"
 typedef struct { s16 v[10]; } Draw_0208bda0;
 typedef struct { s16 x,y,z; } Pos_0208bda0;
 extern const Draw_0208bda0 data_02140e3c, data_02140d88;
@@ -15,33 +16,34 @@ typedef struct { s32 mode; s16 counter; s8 flags; u8 pad[5]; } Entry_0208bff0;
 typedef struct { u8 pad[0x200]; Entry_0208bff0 entries[2]; } State_0208bff0;
 extern void func_020922bc(s32,s32,s32,s32,s32,s32,s32,s32);
 
-void func_0208bda0(s32 mode, s16 x, s16 y, Pos_0208bda0 pos, s16 arg5) {
-s16 py=pos.y;
-Draw_0208bda0 a=data_02140e3c;
-Draw_0208bda0 b=data_02140d88;
+/* Draw a highlighted or normal grid connector, clipping connectors outside the screen horizontally. */
+void func_0208bda0(s32 mode, s16 column, s16 row, Pos_0208bda0 origin, s16 highlighted) {
+s16 originY=origin.y;
+Draw_0208bda0 verticalQuad=data_02140e3c;
+Draw_0208bda0 horizontalQuad=data_02140d88;
 func_020a3bbc(16);
 switch(mode) {
 case 0:
-b.v[1]+=(s16)((1-arg5)*4);
-b.v[5]=pos.x+(x*40+20);
-b.v[6]=py+((y-1)*28+98);
-if(b.v[5]+b.v[8]<=0) return;
-if(b.v[5]>=256) return;
-func_021098ac(&b); break;
+horizontalQuad.v[QUAD_DESC_TEXTURE_X]+=(s16)((1-highlighted)*4);
+horizontalQuad.v[QUAD_DESC_POSITION_X]=origin.x+(column*40+20);
+horizontalQuad.v[QUAD_DESC_POSITION_Y]=originY+((row-1)*28+98);
+if(horizontalQuad.v[QUAD_DESC_POSITION_X]+horizontalQuad.v[QUAD_DESC_DISPLAY_WIDTH]<=0) return;
+if(horizontalQuad.v[QUAD_DESC_POSITION_X]>=256) return;
+func_021098ac(&horizontalQuad); break;
 case 1:
-a.v[2]-=(s16)((1-arg5)*4);
-a.v[5]=pos.x+(x*40+27);
-a.v[6]=py+(y*28+98);
-if(a.v[5]+a.v[8]<=0) return;
-if(a.v[5]>=256) return;
-func_021098ac(&a); break;
+verticalQuad.v[QUAD_DESC_TEXTURE_Y]-=(s16)((1-highlighted)*4);
+verticalQuad.v[QUAD_DESC_POSITION_X]=origin.x+(column*40+27);
+verticalQuad.v[QUAD_DESC_POSITION_Y]=originY+(row*28+98);
+if(verticalQuad.v[QUAD_DESC_POSITION_X]+verticalQuad.v[QUAD_DESC_DISPLAY_WIDTH]<=0) return;
+if(verticalQuad.v[QUAD_DESC_POSITION_X]>=256) return;
+func_021098ac(&verticalQuad); break;
 case 2:
-b.v[1]+=(s16)((1-arg5)*4);
-b.v[5]=pos.x+(x*40+20);
-b.v[6]=py+(y*28+98);
-if(b.v[5]+b.v[8]<=0) return;
-if(b.v[5]>=256) return;
-func_021098ac(&b); break;
+horizontalQuad.v[QUAD_DESC_TEXTURE_X]+=(s16)((1-highlighted)*4);
+horizontalQuad.v[QUAD_DESC_POSITION_X]=origin.x+(column*40+20);
+horizontalQuad.v[QUAD_DESC_POSITION_Y]=originY+(row*28+98);
+if(horizontalQuad.v[QUAD_DESC_POSITION_X]+horizontalQuad.v[QUAD_DESC_DISPLAY_WIDTH]<=0) return;
+if(horizontalQuad.v[QUAD_DESC_POSITION_X]>=256) return;
+func_021098ac(&horizontalQuad); break;
 }
 }
 
