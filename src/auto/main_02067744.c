@@ -1,7 +1,7 @@
 /* 2 functions from 0x02067744 to 0x02068380 (main), found by ds-decomp. */
 #include "common.h"
 
-    extern void *func_02067698(u8 *, u16);
+    extern void *fx_get_child_by_id(u8 *, u16);
     extern u8 data_0213fd14[];
     extern u8 data_0213fd1c[];
     extern u32 gLcgState[3];

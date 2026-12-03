@@ -6,7 +6,7 @@
 #pragma opt_common_subs off
 
 #pragma pop
-    extern void *func_02067698(u8 *, u16);
+    extern void *fx_get_child_by_id(u8 *, u16);
     extern u8 gSinCosTable[];
     extern u32 gLcgState[3];
 
@@ -49,7 +49,7 @@ static inline u16 Random_02068ac4(u32 limit) {
 #pragma opt_common_subs off
 void func_02068da0(u8 *arg0)
 {
-    extern void *func_02067698(u8 *, u16);
+    extern void *fx_get_child_by_id(u8 *, u16);
     extern u32 gLcgState[3];
     extern u8 data_0213fcfc[];
     extern u8 gSinCosTable[];
@@ -101,7 +101,7 @@ void func_02068da0(u8 *arg0)
     e->y += 0x10000;
 
     for (; i < 4; i++) {
-        p = (Particle *)func_02067698(arg0, i);
+        p = (Particle *)fx_get_child_by_id(arg0, i);
 
         if (p == NULL) {
             continue;
@@ -215,7 +215,7 @@ void func_02068da0(u8 *arg0)
         s32 active = 1;
 
         for (j = 4; j < 8; j++) {
-            p = (Particle *)func_02067698(arg0, j);
+            p = (Particle *)fx_get_child_by_id(arg0, j);
 
             p->active = active;
 
@@ -263,7 +263,7 @@ void func_02068da0(u8 *arg0)
             s32 absY;
             s8 dx, dy;
 
-            p = (Particle *)func_02067698(arg0, j);
+            p = (Particle *)fx_get_child_by_id(arg0, j);
 
             index = j - 4;
 

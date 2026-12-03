@@ -1,7 +1,7 @@
 /* 1 function from 0x0206A854 to 0x0206B3C0 (main), found by ds-decomp. */
 #include "common.h"
 
-    extern void *func_02067698(u8 *, u16);
+    extern void *fx_get_child_by_id(u8 *, u16);
     extern u32 gLcgState[3];
 
     typedef struct {
@@ -52,7 +52,7 @@ void func_0206a854(u8 *arg0)
         e->flags |= 1;
 
         for (i = inactive; i < 4; i++) {
-            p = (Particle *)func_02067698(arg0, i);
+            p = (Particle *)fx_get_child_by_id(arg0, i);
 
             if (p != NULL) {
                 p->active = active;
@@ -77,7 +77,7 @@ void func_0206a854(u8 *arg0)
         for (; i < 4; i++) {
             s32 h;
 
-            p = (Particle *)func_02067698(arg0, i);
+            p = (Particle *)fx_get_child_by_id(arg0, i);
 
             if (p == NULL) {
                 continue;
@@ -136,7 +136,7 @@ void func_0206a854(u8 *arg0)
             s32 sy;
             s32 h;
 
-            p = (Particle *)func_02067698(arg0, i);
+            p = (Particle *)fx_get_child_by_id(arg0, i);
 
             if (p == NULL) {
                 continue;
@@ -260,7 +260,7 @@ void func_0206a854(u8 *arg0)
         negativeWidth = -17;
 
         for (; i < 6; i++) {
-            p = (Particle *)func_02067698(arg0, i);
+            p = (Particle *)fx_get_child_by_id(arg0, i);
 
             if (p == NULL) {
                 continue;
@@ -301,7 +301,7 @@ void func_0206a854(u8 *arg0)
             s32 xProduct;
             s32 yProduct;
 
-            p = (Particle *)func_02067698(arg0, i);
+            p = (Particle *)fx_get_child_by_id(arg0, i);
 
             if (p == NULL) {
                 continue;
@@ -364,7 +364,7 @@ void func_0206a854(u8 *arg0)
         depth = -0xa000;
 
         for (; i < 14; i++) {
-            p = (Particle *)func_02067698(arg0, i);
+            p = (Particle *)fx_get_child_by_id(arg0, i);
 
             if (p != NULL) {
                 u32 seed;
@@ -386,7 +386,7 @@ void func_0206a854(u8 *arg0)
         for (; i < 14; i++) {
             s32 timer;
 
-            p = (Particle *)func_02067698(arg0, i);
+            p = (Particle *)fx_get_child_by_id(arg0, i);
 
             if (p == NULL) {
                 continue;
@@ -475,7 +475,7 @@ void func_0206a854(u8 *arg0)
         depth = -0x1e000;
 
         for (; i < 18; i++) {
-            p = (Particle *)func_02067698(arg0, i);
+            p = (Particle *)fx_get_child_by_id(arg0, i);
 
             if (p != NULL) {
                 u32 seed;
@@ -497,7 +497,7 @@ void func_0206a854(u8 *arg0)
         for (; i < 18; i++) {
             s32 timer;
 
-            p = (Particle *)func_02067698(arg0, i);
+            p = (Particle *)fx_get_child_by_id(arg0, i);
 
             if (p == NULL) {
                 continue;
@@ -558,7 +558,7 @@ void func_0206a854(u8 *arg0)
         depth = -0x28000;
 
         for (; i < 30; i++) {
-            p = (Particle *)func_02067698(arg0, i);
+            p = (Particle *)fx_get_child_by_id(arg0, i);
 
             if (p != NULL) {
                 u32 seed;
@@ -580,7 +580,7 @@ void func_0206a854(u8 *arg0)
         for (; i < 30; i++) {
             s32 timer;
 
-            p = (Particle *)func_02067698(arg0, i);
+            p = (Particle *)fx_get_child_by_id(arg0, i);
 
             if (p == NULL) {
                 continue;
@@ -650,7 +650,7 @@ void func_0206a854(u8 *arg0)
         for (i = inactive; i < 30; i++) {
             s32 alpha;
 
-            p = (Particle *)func_02067698(arg0, i);
+            p = (Particle *)fx_get_child_by_id(arg0, i);
 
             if (p != NULL) {
                 alpha = 31 - (e->timer * 31) / 30;

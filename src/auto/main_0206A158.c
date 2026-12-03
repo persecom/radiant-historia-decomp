@@ -12,7 +12,7 @@ extern u8 *func_02067674(void);
 extern void func_021167f0(void *, void *);
 void fx_update_expand_burst(u8 *arg0)
 {
-    extern void *func_02067698(u8 *, u16);
+    extern void *fx_get_child_by_id(u8 *, u16);
     extern u32 gLcgState[3];
     extern u16 data_0213fcec[];
 
@@ -66,7 +66,7 @@ void fx_update_expand_burst(u8 *arg0)
         for (i = 0; i < 27; i++) {
             Particle *p;
 
-            p = (Particle *)func_02067698(arg0, i);
+            p = (Particle *)fx_get_child_by_id(arg0, i);
 
             if (p != NULL) {
                 p->x += 0x20000;
@@ -93,7 +93,7 @@ void fx_update_expand_burst(u8 *arg0)
         for (i = 0; i < 3; i++) {
             Particle *p;
 
-            p = (Particle *)func_02067698(arg0, i);
+            p = (Particle *)fx_get_child_by_id(arg0, i);
 
             if (p != NULL) {
                 if (i == ((e->frame >> 1) % 3)) {
@@ -111,7 +111,7 @@ void fx_update_expand_burst(u8 *arg0)
         for (i = 3; i < e->count; i++) {
             Particle *p;
 
-            p = (Particle *)func_02067698(arg0, i);
+            p = (Particle *)fx_get_child_by_id(arg0, i);
 
             if (p == NULL) {
                 continue;
@@ -191,7 +191,7 @@ void fx_update_expand_burst(u8 *arg0)
                 for (j = 0; j < 3; j++) {
                     Particle *p;
 
-                    p = (Particle *)func_02067698(arg0, j);
+                    p = (Particle *)fx_get_child_by_id(arg0, j);
 
                     if (p != NULL) {
                         p->active = 0;

@@ -185,7 +185,7 @@ void func_02067674(void) {
     p[0x26] = 0x1f;
 }
 
-void *func_02067698(u8 *arg0, u16 arg1) {
+void *fx_get_child_by_id(u8 *arg0, u16 arg1) {
     u8 *node = *(u8 **)(arg0 + 0x54);
     while (node != NULL) {
         if (*(u16 *)(node + 0x2a) == arg1) {

@@ -1,7 +1,7 @@
 /* 4 functions from 0x0206923C to 0x0206A158 (main), found by ds-decomp. */
 #include "common.h"
 
-    extern void *func_02067698(u8 *, u16);
+    extern void *fx_get_child_by_id(u8 *, u16);
     extern u8 data_0213fcf4[];
     extern u32 gLcgState[3];
 
@@ -42,7 +42,7 @@ typedef struct { Pair values[4]; } Directions_020698e0;
 
 void func_02069f80(u8 *arg0)
 {
-    extern void *func_02067698(u8 *, u16);
+    extern void *fx_get_child_by_id(u8 *, u16);
     extern u8 data_0213fd0c[];
     extern u8 gSinCosTable[];
 
@@ -74,7 +74,7 @@ void func_02069f80(u8 *arg0)
             Particle *p;
             s32 sx;
             s32 sy;
-            p = (Particle *)func_02067698(arg0, i);
+            p = (Particle *)fx_get_child_by_id(arg0, i);
             p->active = active;
             sx = p->scaleX * 0x1000;
             p->fxScaleX = sx;
@@ -105,7 +105,7 @@ void func_02069f80(u8 *arg0)
             s32 dy;
             s32 sy;
 
-            p = (Particle *)func_02067698(arg0, i);
+            p = (Particle *)fx_get_child_by_id(arg0, i);
             angle = ((e->timer * 0x400) % 0x10000) >> 4;
             dir = &directions.values[i];
             wave = ((s16 *)gSinCosTable)[angle * 2];

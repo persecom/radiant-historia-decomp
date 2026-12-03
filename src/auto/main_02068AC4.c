@@ -7,7 +7,7 @@
 #pragma peephole off
 
 #pragma pop
-    extern void *func_02067698(u8 *, u16);
+    extern void *fx_get_child_by_id(u8 *, u16);
     extern u8 gSinCosTable[];
     extern u32 gLcgState[3];
 
@@ -49,7 +49,7 @@ void func_02068ac4(u8 *arg0)
 
     e->y += 0x10000;
 
-    anchor = (Particle *)func_02067698(arg0, 0);
+    anchor = (Particle *)fx_get_child_by_id(arg0, 0);
 
     {
         register s32 one = 1;
@@ -66,7 +66,7 @@ void func_02068ac4(u8 *arg0)
 
 
         for (i = 4; i < 7; i++) {
-            Particle *p = (Particle *)func_02067698(arg0, i);
+            Particle *p = (Particle *)fx_get_child_by_id(arg0, i);
 
             if (p->active != 0) {
                 p->active = zero;
@@ -105,7 +105,7 @@ void func_02068ac4(u8 *arg0)
         register u32 range = 36;
 
         for (i = 2; i < 4; i++) {
-            Particle *p = (Particle *)func_02067698(arg0, i);
+            Particle *p = (Particle *)fx_get_child_by_id(arg0, i);
 
             if (p->active != 0) {
                 u32 increment;

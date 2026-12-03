@@ -5,7 +5,7 @@
 #pragma optimization_level 4
 void func_0206923c(u8 *arg0)
 {
-    extern void *func_02067698(u8 *, u16);
+    extern void *fx_get_child_by_id(u8 *, u16);
     extern u32 gLcgState[3];
     extern u8 gSinCosTable[];
 
@@ -54,7 +54,7 @@ void func_0206923c(u8 *arg0)
     switch (phase) {
     case 0:
         for (i = zero; i < 8; i++) {
-            p = (Particle *)func_02067698(arg0, i);
+            p = (Particle *)fx_get_child_by_id(arg0, i);
 
             p->fxScaleY = 0x6000;
             p->fxScaleX = 0x6000;
@@ -99,10 +99,10 @@ void func_0206923c(u8 *arg0)
                 Particle *prev;
                 Particle *dst;
 
-                prev = (Particle *)func_02067698(
+                prev = (Particle *)fx_get_child_by_id(
                     arg0, (u16)(j - 1));
 
-                dst = (Particle *)func_02067698(arg0, j);
+                dst = (Particle *)fx_get_child_by_id(arg0, j);
 
                 dst->pos = prev->pos;
 
@@ -110,7 +110,7 @@ void func_0206923c(u8 *arg0)
                 dst->active = prev->active;
             }
 
-            p = (Particle *)func_02067698(arg0, (u16)start);
+            p = (Particle *)fx_get_child_by_id(arg0, (u16)start);
 
             p->pos.y = 0x60000 -
                 (s32)((u32)e->timer << 19) / 0x1000;
@@ -173,7 +173,7 @@ void func_0206923c(u8 *arg0)
             initialScale = 6;
 
             for (i = 8; i < 20; i++) {
-                p = (Particle *)func_02067698(arg0, i);
+                p = (Particle *)fx_get_child_by_id(arg0, i);
 
                 if (p->active != 0) {
                     switch (i) {
@@ -322,7 +322,7 @@ void func_0206923c(u8 *arg0)
     }
 }
 #pragma pop
-    extern void *func_02067698(u8 *, u16);
+    extern void *fx_get_child_by_id(u8 *, u16);
     extern u8 data_0213fcf4[];
     extern u32 gLcgState[3];
 
@@ -374,7 +374,7 @@ void func_020698e0(u8 *arg0)
         s32 active = 1;
 
         for (i = 0; i < 4; i++) {
-            p = (Particle *)func_02067698(arg0, i);
+            p = (Particle *)fx_get_child_by_id(arg0, i);
 
             p->active = active;
 
@@ -392,7 +392,7 @@ void func_020698e0(u8 *arg0)
             s32 sx;
             s32 sy;
 
-            p = (Particle *)func_02067698(arg0, i);
+            p = (Particle *)fx_get_child_by_id(arg0, i);
 
             sx = (0x1000 - e->timer) * ((s8 *)&table)[i*2];
             p->fxScaleX = sx;
@@ -435,7 +435,7 @@ void func_020698e0(u8 *arg0)
         u32 speedRange = 10;
 
         for (i = 4; i < 8; i++) {
-            p = (Particle *)func_02067698(arg0, i);
+            p = (Particle *)fx_get_child_by_id(arg0, i);
 
             if (p->active != 0) {
                 s32 x;
@@ -516,7 +516,7 @@ void func_020698e0(u8 *arg0)
 
 void func_02069c00(u8 *arg0)
 {
-    extern void *func_02067698(u8 *, u16);
+    extern void *fx_get_child_by_id(u8 *, u16);
     extern u32 gLcgState[3];
 
     typedef struct {
@@ -561,7 +561,7 @@ void func_02069c00(u8 *arg0)
         u16 i;
         for (i = 0; i < 4; i++) {
             s32 sx;
-            p = (Particle *)func_02067698(arg0, i);
+            p = (Particle *)fx_get_child_by_id(arg0, i);
             p->active = 1;
             sx = p->scaleX << 12;
             p->fxScaleX = sx;
@@ -579,7 +579,7 @@ void func_02069c00(u8 *arg0)
     case 1: {
         u16 i;
         for (i = 0; i < 4; i++) {
-            p = (Particle *)func_02067698(arg0, i);
+            p = (Particle *)fx_get_child_by_id(arg0, i);
             p->x = ((e->timer * 10) << 12) + p->fxScaleX / 2;
             p->y = p->fxScaleY / 2;
             if (i == 0 || i == 2) {
@@ -588,7 +588,7 @@ void func_02069c00(u8 *arg0)
         }
 
         for (i = 4; i < 10; i++) {
-            p = (Particle *)func_02067698(arg0, i);
+            p = (Particle *)fx_get_child_by_id(arg0, i);
             if (p->active != 0) {
                 p->x += p->speed << 12;
                 p->speed--;
@@ -606,7 +606,7 @@ void func_02069c00(u8 *arg0)
                     s32 d;
                     p->active = 1;
                     r = RH_RANDOM(64);
-                    anchor = (Particle *)func_02067698(arg0, 0);
+                    anchor = (Particle *)fx_get_child_by_id(arg0, 0);
                     d = r - 64;
                     p->x = anchor->x + (d << 12);
                     p->y = (RH_RANDOM(32) - 16) << 12;

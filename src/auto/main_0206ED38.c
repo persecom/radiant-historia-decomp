@@ -13,7 +13,7 @@ void func_0206ed38(void)
     extern u16 data_021409dc[], data_02140974[], data_021409ec[];
     extern u16 data_021409ac[], data_02140978[], data_02140a70[];
     extern u16 data_02140b20[], data_02140b70[];
-    extern void *func_02067698(u8 *, u16);
+    extern void *fx_get_child_by_id(u8 *, u16);
     extern void func_0206e7a0(u8, void *, void *, u16);
     extern void func_0206e990(s32, u16);
     extern void func_0206e8f0(u32, void *, u8);
@@ -154,7 +154,7 @@ void func_0206ed38(void)
 
     /* Keep these operations inline: the target is a single large dispatcher.
        ABS deliberately evaluates a random expression a second time. */
-#define FIND(i) ((Particle *)func_02067698((u8 *)e, (u16)(i)))
+#define FIND(i) ((Particle *)fx_get_child_by_id((u8 *)e, (u16)(i)))
 #define RAND(n) ((s32)func_02075c5c(rng, (n)))
 #define ABS(x) ((x) >= 0 ? (x) : -(x))
 #define FX(x) ((s32)(x) * 0x1000)

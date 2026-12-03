@@ -7,7 +7,7 @@
 #pragma opt_strength_reduction off
 void func_02068380(u8 *arg0)
 {
-    extern void *func_02067698(u8 *, u16);
+    extern void *fx_get_child_by_id(u8 *, u16);
     extern s32 func_0201fb1c(s32, s32);
     extern u8 data_0213fd04[];
     extern u8 gSinCosTable[];
@@ -34,7 +34,7 @@ void func_02068380(u8 *arg0)
     if (e->state == 0) {
         u16 i;
         for (i = 0; i < 4; i++) {
-            p = (Particle *)func_02067698(arg0, i);
+            p = (Particle *)fx_get_child_by_id(arg0, i);
             p->active = 1;
             p->x = -p->fxScaleX / 2;
             p->y = p->fxScaleY / 2;
@@ -48,7 +48,7 @@ void func_02068380(u8 *arg0)
         for (i = 0; i < 4; i++) {
             s32 height, absY, dx, dy, angle, wave, sy;
             const Pair *dir;
-            p = (Particle *)func_02067698(arg0, i);
+            p = (Particle *)fx_get_child_by_id(arg0, i);
             dir = &directions.entries[i];
             dx = dir->x; dy = dir->y;
             angle = ((e->timer * 0x800) % 0x10000) >> 4;
@@ -75,7 +75,7 @@ void func_02068380(u8 *arg0)
     {
         s32 n; Particle *p; u16 i; u32 rng; u16 random;
         for (i = 7; i < 10; i++) {
-            p = (Particle *)func_02067698(arg0, i);
+            p = (Particle *)fx_get_child_by_id(arg0, i);
             if (p->active != 0) {
                 s32 sx, sy;
                 sx = p->fxScaleX + 0xc00; p->fxScaleX = sx;
@@ -111,7 +111,7 @@ void func_02068380(u8 *arg0)
         s16 (*trig)[2] = (s16 (*)[2])gSinCosTable;
         u16 i; u32 rng; u16 random;
         for (i = 4; i < 7; i++) {
-            p = (Particle *)func_02067698(arg0, i);
+            p = (Particle *)fx_get_child_by_id(arg0, i);
             if (p->active != 0) {
                 s32 sx, sy;
                 p->x += trig[(p->angle % 0x10000) >> 4][0];
@@ -143,7 +143,7 @@ void func_02068380(u8 *arg0)
         u16 i;
         if (phase == 1) {
             for (i = 10; i < 16; i++) {
-                p = (Particle *)func_02067698(arg0, i);
+                p = (Particle *)fx_get_child_by_id(arg0, i);
                 p->active = 1; p->flag2f = 1;
                 p->x = 0; p->y = 0; p->z = 0;
                 p->scaleX = 8; p->scaleY = 8;
@@ -152,7 +152,7 @@ void func_02068380(u8 *arg0)
             e->velocity = -0x400; e->phase++;
         } else if (phase == 2) {
             for (i = 10; i < 16; i++) {
-                p = (Particle *)func_02067698(arg0, i);
+                p = (Particle *)fx_get_child_by_id(arg0, i);
                 p->y += e->velocity;
             }
             if (p->y < -0x10000) {
@@ -164,7 +164,7 @@ void func_02068380(u8 *arg0)
             s32 decay2 = decay91;
             for (i = 10; i < 16; i++) {
                 s32 index, sx, sy;
-                p = (Particle *)func_02067698(arg0, i);
+                p = (Particle *)fx_get_child_by_id(arg0, i);
                 index = ((((i - 10) * 0x2aa8) % 0x10000) >> 4) * 2;
                 p->y += e->velocity;
                 p->x += ((p->fxScaleX / 3) >> 12) * ((s16 *)gSinCosTable)[index];
@@ -180,7 +180,7 @@ void func_02068380(u8 *arg0)
 #pragma opt_strength_reduction reset
 #pragma peephole reset
 #pragma optimization_level reset
-    extern void *func_02067698(u8 *, u16);
+    extern void *fx_get_child_by_id(u8 *, u16);
     extern u8 gSinCosTable[];
     extern u32 gLcgState[3];
 

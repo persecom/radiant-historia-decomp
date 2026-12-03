@@ -1,7 +1,7 @@
 /* 2 functions from 0x02067744 to 0x02068380 (main), found by ds-decomp. */
 #include "common.h"
 
-    extern void *func_02067698(u8 *, u16);
+    extern void *fx_get_child_by_id(u8 *, u16);
     extern u8 data_0213fd14[];
     extern u8 data_0213fd1c[];
     extern u32 gLcgState[3];
@@ -104,7 +104,7 @@ void func_02067de0(u8 *arg0)
     {
       s32 sx;
       s32 sy;
-      p = (Particle *) func_02067698(arg0, i);
+      p = (Particle *) fx_get_child_by_id(arg0, i);
       sx = (p->scaleX * 0x1000) / 32;
       p->fxScaleX = sx;
       sy = (p->scaleY * 0x1000) / 32;
@@ -148,7 +148,7 @@ void func_02067de0(u8 *arg0)
         s32 sx;
         s32 sy;
         const Pair *dir;
-        p = (Particle *) func_02067698(arg0, i);
+        p = (Particle *) fx_get_child_by_id(arg0, i);
         dir = &tables.directions.values[i];
         sx = ((0x1000 - (*((u16 *) (arg0 + 0x32)))) * 45) * ((s8 *)tables.directions.values)[i*2];
         p->fxScaleX = sx;
@@ -176,7 +176,7 @@ void func_02067de0(u8 *arg0)
       while ((--count) != 0);
       for (; i < 11; i++)
       {
-        p = (Particle *) func_02067698(arg0, i);
+        p = (Particle *) fx_get_child_by_id(arg0, i);
         if (p->active != 0)
         {
           s32 x;
@@ -269,7 +269,7 @@ void func_02067de0(u8 *arg0)
 
       for (i = 11; i < 15; i++)
       {
-        p = (Particle *) func_02067698(arg0, i);
+        p = (Particle *) fx_get_child_by_id(arg0, i);
         if (p->active != 0)
         {
           s32 x;
