@@ -17,6 +17,17 @@ typedef int BOOL;
 
 /* Camera-controller byte offsets; a negative shake timer keeps shaking indefinitely. */
 /* Item menu state shared by its list and confirmation screens. */
+/* Loaded 2D character instance prefix and transform fields. */
+enum Character2DInstanceLayout {
+    CHARACTER2D_RESOURCE = 0,
+    CHARACTER2D_ACTIVE = 4,
+    CHARACTER2D_RESOURCE_ID = 8,
+    CHARACTER2D_VARIANT = 0xc,
+    CHARACTER2D_SCALE_X = 0x20,
+    CHARACTER2D_SCALE_Y = 0x24,
+    CHARACTER2D_COLOR = 0x3c,
+    CHARACTER2D_INSTANCE_SIZE = 0x4c
+};
 enum ItemMenuLayout {
     ITEM_MENU_STATE = 0x40,
     ITEM_MENU_CHILDREN = 0x4c,
