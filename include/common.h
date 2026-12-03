@@ -139,6 +139,15 @@ enum BattleUnitLayout {
     BATTLE_UNIT_MP = 0xc, BATTLE_UNIT_MAX_MP = 0xe,
     BATTLE_UNIT_STATUS_LIST = 0x60
 };
+/* Actor fields and overlay ID ranges used when displaying a battle status. */
+enum BattleStatusDisplayLayout {
+    BATTLE_ACTOR_ID_OFFSET = 0x90,
+    BATTLE_ACTOR_UNIT_OFFSET = 0x118,
+    BATTLE_UNIT_STATUS_ICONS_OFFSET = 0xa0,
+    BATTLE_STATUS_OVERLAY_ALLY_BASE = 0x190,
+    BATTLE_STATUS_OVERLAY_ENEMY_BASE = 0x135
+};
+
 enum BattleStatusId {
     BATTLE_STATUS_REGENERATE_HP = 0x98,
     BATTLE_STATUS_REGENERATE_MP = 0x99
