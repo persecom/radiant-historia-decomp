@@ -171,6 +171,14 @@ enum BattleCellOccupantLayout {
     BATTLE_TARGET_FILTER_ANY = -1
 };
 /* Consecutive action batch and action-list node offsets. */
+/* Field manager owns several intrusive lists; the A0 list owns nested lists. */
+enum FieldManagerCleanupLayout {
+    FIELD_MANAGER_LIST_88 = 136, FIELD_MANAGER_LIST_94 = 148,
+    FIELD_MANAGER_NESTED_LISTS = 0xa0, FIELD_MANAGER_LIST_AC = 172,
+    FIELD_MANAGER_LIST_B8 = 184, FIELD_MANAGER_LIST_C4 = 196,
+    FIELD_MANAGER_LIST_DC = 220, FIELD_MANAGER_SECOND_TASK = 0x14,
+    FIELD_STATE_ACTORS = 0xe8, FIELD_STATE_KEEP_TASKS = 0x7a
+};
 enum BattleActionBatchLayout {
     BATTLE_BATCH_ACTIONS = 0x10, BATTLE_BATCH_SIDE = 0x38,
     BATTLE_BATCH_COUNT = 0x39, BATTLE_BATCH_CAPACITY = 10,
