@@ -15,6 +15,16 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Scrollbar state in the shared menu context; bit 1 selects pressed graphics. */
+enum MenuScrollbarLayout {
+    MENU_SCROLL_ITEM_COUNT = 0x50d4, MENU_SCROLL_THUMB_HEIGHT = 0x50d8,
+    MENU_SCROLL_THUMB_Y = 0x50da, MENU_SCROLL_UP_FLAGS = 0x5300,
+    MENU_SCROLL_DOWN_FLAGS = 0x5334, MENU_SCROLL_THUMB_FLAGS = 0x5368,
+    MENU_SCROLL_PRESSED = 2, MENU_SCROLL_THUMB_TEXTURE = 0x35,
+    MENU_SCROLL_THUMB_PRESSED_TEXTURE = 0x36,
+    MENU_SCROLL_ARROW_TEXTURE = 0x37, MENU_SCROLL_ARROW_PRESSED_TEXTURE = 0x38
+};
+
 /* Script literals use prefixes for fixed point, degrees, hex, and centered coordinates. */
 enum ScriptLiteralConstants {
     SCRIPT_LITERAL_BUFFER_SIZE = 64, SCRIPT_LITERAL_SHIFT_COUNT = 63,
