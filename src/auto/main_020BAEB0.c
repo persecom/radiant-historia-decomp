@@ -209,36 +209,37 @@ void func_020bb294(u8 *arg0, s32 arg1) {
     func_020a9610(arg0 + 0xb4 + arg1 * 0x18, ((void **)(arg0 + 0xc))[arg1], ((void **)(arg0 + 0xfc))[arg1], ((void **)arg0)[arg1], 0, 0);
 }
 
-void func_020bb2d8(u8 *p){
-s32 fresh=0;
-if(!p)return;
-if(*(u32 *)(p+0x108)&1)data_02160204[0x121]|=1;
-if((*(u32 *)(p+0x108)&1)&&!(*(u32 *)(p+0x108)&4)){
+/* Handle dialogue reveal/advance input and animate the waiting prompt. */
+void func_020bb2d8(u8 *dialogue){
+s32 newSkipPress=0;
+if(!dialogue)return;
+if(*(u32 *)(dialogue+DIALOGUE_FLAGS)&1)data_02160204[0x121]|=1;
+if((*(u32 *)(dialogue+DIALOGUE_FLAGS)&1)&&!(*(u32 *)(dialogue+DIALOGUE_FLAGS)&4)){
 if((data_021626a8&1)||data_021628f8||(data_021626aa&0x400)||func_02064b3c(216,4,40,14)){
 if((data_021626aa&0x400)||func_02064b3c(216,4,40,14)){
-if(!(data_02160204[0x121]&2))fresh=1;
+if(!(data_02160204[0x121]&2))newSkipPress=1;
 data_02160204[0x121]|=2;
 }
-if(*(u32 *)(p+0x60)==0)*(u32 *)(p+0x108)|=2;
-if(!(*(u32 *)(p+0x108)&2)){
-func_020a98f4(p+0x4c);
-*(u32 *)(p+0x108)|=2;*(u16 *)(p+0x10c)|=0x40;
+if(*(u32 *)(dialogue+DIALOGUE_TEXT_REMAINING)==0)*(u32 *)(dialogue+DIALOGUE_FLAGS)|=2;
+if(!(*(u32 *)(dialogue+DIALOGUE_FLAGS)&2)){
+func_020a98f4(dialogue+DIALOGUE_TEXT_RUN);
+*(u32 *)(dialogue+DIALOGUE_FLAGS)|=2;*(u16 *)(dialogue+DIALOGUE_PROMPT_FLAGS)|=0x40;
 }else{
-func_020a994c(p+0x4c);
-if((data_021626a8&1)||data_021628f8||fresh)func_0210d27c(2);
-*(u32 *)(p+0x108)&=~2;
-if(*(u32 *)(p+0x108)&8)*(u32 *)(p+0x108)|=4;
+func_020a994c(dialogue+DIALOGUE_TEXT_RUN);
+if((data_021626a8&1)||data_021628f8||newSkipPress)func_0210d27c(2);
+*(u32 *)(dialogue+DIALOGUE_FLAGS)&=~2;
+if(*(u32 *)(dialogue+DIALOGUE_FLAGS)&8)*(u32 *)(dialogue+DIALOGUE_FLAGS)|=4;
 else{
-++*(u32 *)(p+0x100);func_020bb294(p,1);
-if(!*(u32 *)(p+0xdc))*(u32 *)(p+0x108)|=4;
-else{func_020a98ac(p+0x4c);*(u16 *)(p+0x10c)&=0xffbf;}
+++*(u32 *)(dialogue+DIALOGUE_PAGE_INDEX);func_020bb294(dialogue,1);
+if(!*(u32 *)(dialogue+0xdc))*(u32 *)(dialogue+DIALOGUE_FLAGS)|=4;
+else{func_020a98ac(dialogue+DIALOGUE_TEXT_RUN);*(u16 *)(dialogue+DIALOGUE_PROMPT_FLAGS)&=0xffbf;}
 }
 }
 }
 }
-if(!*(u32 *)(p+0x60))*(u16 *)(p+0x10c)|=0x40;
-if(!(*(u16 *)(p+0x10c)&0x40)){p[0x10e]=0;return;}
-++*(s8 *)(p+0x10e);*(s8 *)(p+0x10e)=*(s8 *)(p+0x10e)%30;
+if(!*(u32 *)(dialogue+DIALOGUE_TEXT_REMAINING))*(u16 *)(dialogue+DIALOGUE_PROMPT_FLAGS)|=0x40;
+if(!(*(u16 *)(dialogue+DIALOGUE_PROMPT_FLAGS)&0x40)){dialogue[DIALOGUE_PROMPT_FRAME]=0;return;}
+++*(s8 *)(dialogue+DIALOGUE_PROMPT_FRAME);*(s8 *)(dialogue+DIALOGUE_PROMPT_FRAME)=*(s8 *)(dialogue+DIALOGUE_PROMPT_FRAME)%30;
 }
 
 void func_020bb508(u8 *arg0) {
