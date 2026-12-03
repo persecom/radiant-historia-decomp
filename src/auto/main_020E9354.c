@@ -1,5 +1,6 @@
 /* 25 functions from 0x020E9354 to 0x020EA188 (main), found by ds-decomp. */
 #include "common.h"
+#include "quad_renderer.h"
 extern u8 *data_02160204;
 extern u8 **data_02160244;
 s32 func_020e586c(void *, u8, u8);
@@ -181,129 +182,130 @@ extern void func_02002bf4(void *);
 extern void func_020029ec(s32, s32);
 extern void func_02002028(s32);
 extern s32 func_02001ff4(void);
+/* Draw visible textured billboard quads and track whether each emitted polygons. */
 void func_020e9860(void) {
-    s32 mtx[12];
-    s32 inv_x;
-    u8 *mgr = data_02162880;
-    u32 cnt_before;
-    u8 *node2;
-    u8 *node1 = NULL;
+    s32 billboardMatrix[12];
+    s32 inverseScaleX;
+    u8 *renderer = data_02162880;
+    u32 polygonCountBefore;
+    u8 *material;
+    u8 *polygonGroup = NULL;
 
-    func_02001134(data_02170248, mtx);
+    func_02001134(data_02170248, billboardMatrix);
 
-    while ((node1 = (node1 == NULL ? *(u8 **)(mgr + 0x14) : *(u8 **)(node1 + *(u16 *)(mgr + 0x1e) + 4))) != NULL) {
-        if (*(u16 *)(node1 + 0x18) == 0) {
+    while ((polygonGroup = (polygonGroup == NULL ? *(u8 **)(renderer + 0x14) : *(u8 **)(polygonGroup + *(u16 *)(renderer + 0x1e) + 4))) != NULL) {
+        if (*(u16 *)(polygonGroup + 0x18) == 0) {
             continue;
         }
 
-        *(volatile u32 *)0x40004a4 = *(u32 *)(node1 + 0xc);
-        *(volatile u32 *)0x4000500 = 1;
-        node2 = NULL;
+        *(volatile u32 *)QUAD_GX_POLYGON_ATTR = *(u32 *)(polygonGroup + 0xc);
+        *(volatile u32 *)QUAD_GX_BEGIN = 1;
+        material = NULL;
 
-        while ((node2 = (node2 == NULL ? *(u8 **)(node1 + 0x10) : *(u8 **)(node2 + *(u16 *)(node1 + 0x1a) + 4))) != NULL) {
-            u8 *r10;
-            if (*(u16 *)(node2 + 0x28) == 0) {
+        while ((material = (material == NULL ? *(u8 **)(polygonGroup + 0x10) : *(u8 **)(material + *(u16 *)(polygonGroup + 0x1a) + 4))) != NULL) {
+            u8 *quad;
+            if (*(u16 *)(material + 0x28) == 0) {
                 continue;
             }
 
-            r10 = NULL;
-            *(volatile u32 *)0x40004a8 = *(u32 *)(node2 + 0x14);
-            *(volatile u32 *)0x40004ac = *(u32 *)(node2 + 0x18);
-            if (*(u16 **)(node2 + 0x10) != NULL) {
-                *(volatile u32 *)0x4000480 = **(u16 **)(node2 + 0x10);
+            quad = NULL;
+            *(volatile u32 *)QUAD_GX_TEXIMAGE_PARAM = *(u32 *)(material + 0x14);
+            *(volatile u32 *)QUAD_GX_TEXPLTT_BASE = *(u32 *)(material + 0x18);
+            if (*(u16 **)(material + 0x10) != NULL) {
+                *(volatile u32 *)QUAD_GX_COLOR = **(u16 **)(material + 0x10);
             } else {
-                *(volatile u32 *)0x4000480 = 0x7fff;
+                *(volatile u32 *)QUAD_GX_COLOR = 0x7fff;
             }
 
-            while ((r10 = (r10 != NULL ? *(u8 **)(r10 + *(u16 *)(node2 + 0x2a) + 4) : *(u8 **)(node2 + 0x20))) != NULL) {
-                if (*(u8 *)(r10 + 0x5a) & 1) {
-                    u32 cnt_after;
-                    while (*(volatile u32 *)0x4000600 & 0x8000000) {}
-                    cnt_before = *(volatile u16 *)0x4000604;
-                    *(volatile u32 *)0x4000444 = 0;
-                    mtx[9] = *(s32 *)(r10 + 0xc);
-                    mtx[10] = *(s32 *)(r10 + 0x10);
-                    mtx[11] = *(s32 *)(r10 + 0x14);
-                    func_02002bf4(mtx);
-                    if (*(u16 *)(r10 + 0x58) != 0) {
-                        s32 idx = (*(u16 *)(r10 + 0x58) >> 4) << 1;
-                        func_020029ec(gSinCosTable[idx], gSinCosTable[idx + 1]);
+            while ((quad = (quad != NULL ? *(u8 **)(quad + *(u16 *)(material + 0x2a) + 4) : *(u8 **)(material + 0x20))) != NULL) {
+                if (*(u8 *)(quad + 0x5a) & 1) {
+                    u32 polygonCountAfter;
+                    while (*(volatile u32 *)QUAD_GX_STATUS & QUAD_GX_BUSY) {}
+                    polygonCountBefore = *(volatile u16 *)QUAD_GX_POLYGON_COUNT;
+                    *(volatile u32 *)QUAD_GX_MTX_PUSH = 0;
+                    billboardMatrix[9] = *(s32 *)(quad + 0xc);
+                    billboardMatrix[10] = *(s32 *)(quad + 0x10);
+                    billboardMatrix[11] = *(s32 *)(quad + 0x14);
+                    func_02002bf4(billboardMatrix);
+                    if (*(u16 *)(quad + 0x58) != 0) {
+                        s32 sinCosIndex = (*(u16 *)(quad + 0x58) >> 4) << 1;
+                        func_020029ec(gSinCosTable[sinCosIndex], gSinCosTable[sinCosIndex + 1]);
                     }
-                    if (*(u16 *)(r10 + 0x54) == 0) {
-                        *(volatile u32 *)0x400046c = *(u32 *)(r10 + 0x18);
-                        *(volatile u32 *)0x400046c = *(u32 *)(r10 + 0x1c);
-                        *(volatile u32 *)0x400046c = 0x1000;
-                        *(volatile u32 *)0x4000488 = *(u32 *)(r10 + 0x20);
-                        *(volatile u32 *)0x4000490 = *(u32 *)(r10 + 0x24);
-                        *(volatile u32 *)0x4000488 = *(u32 *)(r10 + 0x28);
-                        *(volatile u32 *)0x4000490 = *(u32 *)(r10 + 0x2c);
-                        *(volatile u32 *)0x4000488 = *(u32 *)(r10 + 0x30);
-                        *(volatile u32 *)0x4000490 = *(u32 *)(r10 + 0x34);
-                        *(volatile u32 *)0x4000488 = *(u32 *)(r10 + 0x38);
-                        *(volatile u32 *)0x4000490 = *(u32 *)(r10 + 0x3c);
-                        *(volatile u32 *)0x4000448 = 1;
-                        while (*(volatile u32 *)0x4000600 & 0x8000000) {}
-                        cnt_after = *(volatile u16 *)0x4000604;
+                    if (*(u16 *)(quad + 0x54) == 0) {
+                        *(volatile u32 *)QUAD_GX_MTX_SCALE = *(u32 *)(quad + 0x18);
+                        *(volatile u32 *)QUAD_GX_MTX_SCALE = *(u32 *)(quad + 0x1c);
+                        *(volatile u32 *)QUAD_GX_MTX_SCALE = QUAD_FX_ONE;
+                        *(volatile u32 *)QUAD_GX_TEXCOORD = *(u32 *)(quad + 0x20);
+                        *(volatile u32 *)QUAD_GX_VTX_16 = *(u32 *)(quad + 0x24);
+                        *(volatile u32 *)QUAD_GX_TEXCOORD = *(u32 *)(quad + 0x28);
+                        *(volatile u32 *)QUAD_GX_VTX_16 = *(u32 *)(quad + 0x2c);
+                        *(volatile u32 *)QUAD_GX_TEXCOORD = *(u32 *)(quad + 0x30);
+                        *(volatile u32 *)QUAD_GX_VTX_16 = *(u32 *)(quad + 0x34);
+                        *(volatile u32 *)QUAD_GX_TEXCOORD = *(u32 *)(quad + 0x38);
+                        *(volatile u32 *)QUAD_GX_VTX_16 = *(u32 *)(quad + 0x3c);
+                        *(volatile u32 *)QUAD_GX_MTX_POP = 1;
+                        while (*(volatile u32 *)QUAD_GX_STATUS & QUAD_GX_BUSY) {}
+                        polygonCountAfter = *(volatile u16 *)QUAD_GX_POLYGON_COUNT;
                     } else {
-                        s32 inv_y;
-                        u8 *sub;
-                        func_02002028(*(s32 *)(r10 + 0x18));
-                        *(volatile u32 *)0x400046c = *(u32 *)(r10 + 0x18);
-                        *(volatile u32 *)0x400046c = *(u32 *)(r10 + 0x1c);
-                        *(volatile u32 *)0x400046c = 0x1000;
-                        inv_x = func_02001ff4();
-                        func_02002028(*(s32 *)(r10 + 0x1c));
-                        *(volatile u32 *)0x4000488 = *(u32 *)(r10 + 0x20);
-                        *(volatile u32 *)0x4000490 = *(u32 *)(r10 + 0x24);
-                        *(volatile u32 *)0x4000488 = *(u32 *)(r10 + 0x28);
-                        *(volatile u32 *)0x4000490 = *(u32 *)(r10 + 0x2c);
-                        *(volatile u32 *)0x4000488 = *(u32 *)(r10 + 0x30);
-                        *(volatile u32 *)0x4000490 = *(u32 *)(r10 + 0x34);
-                        *(volatile u32 *)0x4000488 = *(u32 *)(r10 + 0x38);
-                        *(volatile u32 *)0x4000490 = *(u32 *)(r10 + 0x3c);
-                        inv_y = func_02001ff4();
-                        *(volatile u32 *)0x400046c = inv_x;
-                        *(volatile u32 *)0x400046c = inv_y;
-                        *(volatile u32 *)0x400046c = 0x1000;
-                        while (*(volatile u32 *)0x4000600 & 0x8000000) {}
-                        cnt_after = *(volatile u16 *)0x4000604;
-                        sub = *(u8 **)(r10 + 0x4c);
-                        while (sub != NULL) {
-                            *(volatile u32 *)0x4000444 = 0;
-                            *(volatile u32 *)0x40004a8 = *(u32 *)(sub + 0x4c);
-                            *(volatile u32 *)0x40004ac = *(u32 *)(sub + 0x50);
-                            *(volatile u32 *)0x4000470 = *(u32 *)(sub + 0xc);
-                            *(volatile u32 *)0x4000470 = *(u32 *)(sub + 0x10);
-                            *(volatile u32 *)0x4000470 = *(u32 *)(sub + 0x14);
-                            *(volatile u32 *)0x400046c = *(u32 *)(sub + 0x18);
-                            *(volatile u32 *)0x400046c = *(u32 *)(sub + 0x1c);
-                            *(volatile u32 *)0x400046c = 0x1000;
-                            *(volatile u32 *)0x4000488 = *(u32 *)(sub + 0x20);
-                            *(volatile u32 *)0x4000490 = *(u32 *)(sub + 0x24);
-                            *(volatile u32 *)0x4000488 = *(u32 *)(sub + 0x28);
-                            *(volatile u32 *)0x4000490 = *(u32 *)(sub + 0x2c);
-                            *(volatile u32 *)0x4000488 = *(u32 *)(sub + 0x30);
-                            *(volatile u32 *)0x4000490 = *(u32 *)(sub + 0x34);
-                            *(volatile u32 *)0x4000488 = *(u32 *)(sub + 0x38);
-                            *(volatile u32 *)0x4000490 = *(u32 *)(sub + 0x3c);
-                            *(volatile u32 *)0x4000448 = 1;
-                            sub = *(u8 **)(sub + 4);
+                        s32 inverseScaleY;
+                        u8 *childQuad;
+                        func_02002028(*(s32 *)(quad + 0x18));
+                        *(volatile u32 *)QUAD_GX_MTX_SCALE = *(u32 *)(quad + 0x18);
+                        *(volatile u32 *)QUAD_GX_MTX_SCALE = *(u32 *)(quad + 0x1c);
+                        *(volatile u32 *)QUAD_GX_MTX_SCALE = QUAD_FX_ONE;
+                        inverseScaleX = func_02001ff4();
+                        func_02002028(*(s32 *)(quad + 0x1c));
+                        *(volatile u32 *)QUAD_GX_TEXCOORD = *(u32 *)(quad + 0x20);
+                        *(volatile u32 *)QUAD_GX_VTX_16 = *(u32 *)(quad + 0x24);
+                        *(volatile u32 *)QUAD_GX_TEXCOORD = *(u32 *)(quad + 0x28);
+                        *(volatile u32 *)QUAD_GX_VTX_16 = *(u32 *)(quad + 0x2c);
+                        *(volatile u32 *)QUAD_GX_TEXCOORD = *(u32 *)(quad + 0x30);
+                        *(volatile u32 *)QUAD_GX_VTX_16 = *(u32 *)(quad + 0x34);
+                        *(volatile u32 *)QUAD_GX_TEXCOORD = *(u32 *)(quad + 0x38);
+                        *(volatile u32 *)QUAD_GX_VTX_16 = *(u32 *)(quad + 0x3c);
+                        inverseScaleY = func_02001ff4();
+                        *(volatile u32 *)QUAD_GX_MTX_SCALE = inverseScaleX;
+                        *(volatile u32 *)QUAD_GX_MTX_SCALE = inverseScaleY;
+                        *(volatile u32 *)QUAD_GX_MTX_SCALE = QUAD_FX_ONE;
+                        while (*(volatile u32 *)QUAD_GX_STATUS & QUAD_GX_BUSY) {}
+                        polygonCountAfter = *(volatile u16 *)QUAD_GX_POLYGON_COUNT;
+                        childQuad = *(u8 **)(quad + 0x4c);
+                        while (childQuad != NULL) {
+                            *(volatile u32 *)QUAD_GX_MTX_PUSH = 0;
+                            *(volatile u32 *)QUAD_GX_TEXIMAGE_PARAM = *(u32 *)(childQuad + 0x4c);
+                            *(volatile u32 *)QUAD_GX_TEXPLTT_BASE = *(u32 *)(childQuad + 0x50);
+                            *(volatile u32 *)QUAD_GX_MTX_TRANSLATE = *(u32 *)(childQuad + 0xc);
+                            *(volatile u32 *)QUAD_GX_MTX_TRANSLATE = *(u32 *)(childQuad + 0x10);
+                            *(volatile u32 *)QUAD_GX_MTX_TRANSLATE = *(u32 *)(childQuad + 0x14);
+                            *(volatile u32 *)QUAD_GX_MTX_SCALE = *(u32 *)(childQuad + 0x18);
+                            *(volatile u32 *)QUAD_GX_MTX_SCALE = *(u32 *)(childQuad + 0x1c);
+                            *(volatile u32 *)QUAD_GX_MTX_SCALE = QUAD_FX_ONE;
+                            *(volatile u32 *)QUAD_GX_TEXCOORD = *(u32 *)(childQuad + 0x20);
+                            *(volatile u32 *)QUAD_GX_VTX_16 = *(u32 *)(childQuad + 0x24);
+                            *(volatile u32 *)QUAD_GX_TEXCOORD = *(u32 *)(childQuad + 0x28);
+                            *(volatile u32 *)QUAD_GX_VTX_16 = *(u32 *)(childQuad + 0x2c);
+                            *(volatile u32 *)QUAD_GX_TEXCOORD = *(u32 *)(childQuad + 0x30);
+                            *(volatile u32 *)QUAD_GX_VTX_16 = *(u32 *)(childQuad + 0x34);
+                            *(volatile u32 *)QUAD_GX_TEXCOORD = *(u32 *)(childQuad + 0x38);
+                            *(volatile u32 *)QUAD_GX_VTX_16 = *(u32 *)(childQuad + 0x3c);
+                            *(volatile u32 *)QUAD_GX_MTX_POP = 1;
+                            childQuad = *(u8 **)(childQuad + 4);
                         }
-                        *(volatile u32 *)0x40004a8 = *(u32 *)(node2 + 0x14);
-                        *(volatile u32 *)0x40004ac = *(u32 *)(node2 + 0x18);
-                        *(volatile u32 *)0x4000448 = 1;
+                        *(volatile u32 *)QUAD_GX_TEXIMAGE_PARAM = *(u32 *)(material + 0x14);
+                        *(volatile u32 *)QUAD_GX_TEXPLTT_BASE = *(u32 *)(material + 0x18);
+                        *(volatile u32 *)QUAD_GX_MTX_POP = 1;
                     }
-                    if ((s32)cnt_before < (s32)cnt_after) {
-                        *(u8 *)(r10 + 0x5a) |= 2;
+                    if ((s32)polygonCountBefore < (s32)polygonCountAfter) {
+                        *(u8 *)(quad + 0x5a) |= 2;
                     } else {
-                        *(u8 *)(r10 + 0x5a) &= 0xfd;
+                        *(u8 *)(quad + 0x5a) &= 0xfd;
                     }
                 } else {
-                    *(u8 *)(r10 + 0x5a) &= 0xfd;
+                    *(u8 *)(quad + 0x5a) &= 0xfd;
                 }
             }
         }
-        *(volatile u32 *)0x4000504 = 0;
+        *(volatile u32 *)QUAD_GX_END = 0;
     }
 }
 
