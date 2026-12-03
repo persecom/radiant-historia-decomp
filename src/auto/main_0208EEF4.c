@@ -31,15 +31,16 @@ extern s32 func_02085110(u8);
 #pragma push
 #pragma opt_lifetimes on
 #pragma opt_scheduling off
+/* Draw the scrollable item list: up to 6 rows with type icon, qty, scrollbar, and party header tabs. */
 void draw_item_list(s16 x, s16 y, s16 z)
 {
-  Unk_0208f7a0_10 top = gItemListTabSprite;
-  Unk_0208f7a0_10 icon = gItemListTypeIcon;
-  Unk_0208f7a0_10 amount = gItemListQtyMark;
+  Unk_0208f7a0_10 tab = gItemListTabSprite;
+  Unk_0208f7a0_10 type_icon = gItemListTypeIcon;
+  Unk_0208f7a0_10 qty_mark = gItemListQtyMark;
   Unk_0208eef4_4 styles = gItemListRowStyles;
   u8 count = 6;
   u8 *base = data_0216010c;
-  u8 offset = base[0x50d7] - base[0x50d6];
+  u8 scroll = base[0x50d7] - base[0x50d6];
   s32 row;
   s32 selected;
   s16 i;
@@ -65,11 +66,11 @@ void draw_item_list(s16 x, s16 y, s16 z)
     func_020a8810(*((void **) (((Unk_0208eef4_80 *) data_0216010c)[i].data + 0x70)), styles.data[selected]);
     row = (y + 26) + (i * 22);
     func_0209250c(selected + 47, 1, x + 8, row, 156, 18, 8, 16, 4, 2, 4, 4, z);
-    func_020895a0((u16) i, (x + 28) << 12, ((y + 28) + (i * 22)) << 12, 90, 0, *((u16 *) (((data_0216010c + (offset << 6)) + (i << 6)) + 0x4894)), 0, 0, 0);
-    icon.data[6] = row;
-    icon.data[5] = x + 9;
-    icon.data[7] = z + 1;
-    switch (*((u8 *) (((data_0216010c + (offset << 6)) + (i << 6)) + 0x489c)))
+    func_020895a0((u16) i, (x + 28) << 12, ((y + 28) + (i * 22)) << 12, 90, 0, *((u16 *) (((data_0216010c + (scroll << 6)) + (i << 6)) + 0x4894)), 0, 0, 0);
+    type_icon.data[6] = row;
+    type_icon.data[5] = x + 9;
+    type_icon.data[7] = z + 1;
+    switch (*((u8 *) (((data_0216010c + (scroll << 6)) + (i << 6)) + 0x489c)))
     {
       case 0:
         func_020a3bbc(70);
@@ -89,22 +90,22 @@ void draw_item_list(s16 x, s16 y, s16 z)
 
     }
 
-    func_021098ac(&icon);
-    if ((*((s8 *) (((data_0216010c + (offset << 6)) + (i << 6)) + 0x488e))) < 2)
+    func_021098ac(&type_icon);
+    if ((*((s8 *) (((data_0216010c + (scroll << 6)) + (i << 6)) + 0x488e))) < 2)
     {
       {
         s32 texture = row = selected + 73;
         func_020a3bbc(texture);
-        amount.data[5] = x + 128;
-        amount.data[6] = (y + 31) + (i * 22);
-        amount.data[7] = z + 1;
-        func_021098ac(&amount);
-        func_0208db04((u16) texture, *((s16 *) (((data_0216010c + (offset << 6)) + (i << 6)) + 0x4890)), x + 150, (y + 31) + (i * 22), 7, 8, 8, z + 1);
+        qty_mark.data[5] = x + 128;
+        qty_mark.data[6] = (y + 31) + (i * 22);
+        qty_mark.data[7] = z + 1;
+        func_021098ac(&qty_mark);
+        func_0208db04((u16) texture, *((s16 *) (((data_0216010c + (scroll << 6)) + (i << 6)) + 0x4890)), x + 150, (y + 31) + (i * 22), 7, 8, 8, z + 1);
       }
     }
   }
 
-  func_0208dcc8(x + 168, y + 26, 94, z, offset);
+  func_0208dcc8(x + 168, y + 26, 94, z, scroll);
   func_020a8810(*((void **) (data_0216010c + 0x2a0)), 22);
   func_020895a0(7, (x + 34) << 12, (y + 5) << 12, 90, 4, (u16) (func_02085110(data_0216010c[0x50dc]) + 1), 0, 0, 0);
   if (((*((s16 *) (data_0216010c + 0x534e))) & 2) || ((*((s16 *) (data_0216010c + 0x534e))) & 4))
@@ -116,12 +117,12 @@ void draw_item_list(s16 x, s16 y, s16 z)
   {
     func_020a3bbc(55);
   }
-  top.data[1] = 0;
-  top.data[2] = 0;
-  top.data[5] = x + 10;
-  top.data[6] = y + 4;
-  top.data[7] = z + 1;
-  func_021098ac(&top);
+  tab.data[1] = 0;
+  tab.data[2] = 0;
+  tab.data[5] = x + 10;
+  tab.data[6] = y + 4;
+  tab.data[7] = z + 1;
+  func_021098ac(&tab);
   if (((*((s16 *) (data_0216010c + 0x531a))) & 2) || ((*((s16 *) (data_0216010c + 0x531a))) & 4))
   {
     func_020a3bbc(56);
@@ -131,12 +132,12 @@ void draw_item_list(s16 x, s16 y, s16 z)
   {
     func_020a3bbc(55);
   }
-  top.data[1] = 16;
-  top.data[2] = 0;
-  top.data[5] = x + 87;
-  top.data[6] = y + 4;
-  top.data[7] = z + 1;
-  func_021098ac(&top);
+  tab.data[1] = 16;
+  tab.data[2] = 0;
+  tab.data[5] = x + 87;
+  tab.data[6] = y + 4;
+  tab.data[7] = z + 1;
+  func_021098ac(&tab);
   func_020922f8(8, 0, (s16) (x + 26), (s16) (y + 4), 60, 15, 8, 14, 4, 4, 4, 4, z + 1);
 }
 #pragma pop
