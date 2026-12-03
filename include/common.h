@@ -440,6 +440,13 @@ enum PartyEquipmentLayout {
     PARTY_ARMOR_BONUS_OFFSET = 214
 };
 enum EquipmentTableKind { EQUIPMENT_TABLE_WEAPON = 0, EQUIPMENT_TABLE_ARMOR = 1 };
+/* Equipment list fields within the shared inventory menu buffer. */
+enum EquipmentListLayout {
+    EQUIPMENT_LIST_CHARACTER = 0x50dc,
+    EQUIPMENT_LIST_ORDER = 0x559a,
+    EQUIPMENT_LIST_STATS = 0x55b4,
+    EQUIPMENT_LIST_STAT_COUNT = 15
+};
 
 enum CameraIntroPhase {
     CAMERA_INTRO_SETUP = 0, CAMERA_INTRO_IDLE = 1,
