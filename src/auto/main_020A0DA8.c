@@ -1,7 +1,7 @@
 /* 7 functions from 0x020A033C to 0x020A1234 (main), found by ds-decomp. */
 #include "common.h"
-typedef struct { s16 data[10]; } Unk14;
-typedef struct { s16 data[18]; } Unk24;
+typedef UiSignedTexturedQuadWords Unk14;
+typedef UiPairedQuadTemplates Unk24;
 extern const Unk14 data_02142c04, data_02142c2c;
 extern const Unk24 data_02142d30;
 extern s8 *data_021600b0;
