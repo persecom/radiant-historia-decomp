@@ -1,5 +1,6 @@
 /* 33 functions from 0x021098AC to 0x0210A7E4 (main), found by ds-decomp. */
 #include "common.h"
+#include "archive_index.h"
 extern u8 data_02155be0[], data_02155be8[];
 extern u32 func_02016da4(const char *);
 extern void func_02005e80(void *, void *, ...);
@@ -105,85 +106,77 @@ u32 func_0210a080(const s8 *s, u32 mask) {
 }
 
 #pragma opt_propagation off
-s32 func_0210a0f4(s32 arg0, void *out1, void *out2) {
-    typedef union {
-        u8 b[8];
-        struct {
-            u32 flag : 1;
-            u32 a : 25;
-            u32 off_lo : 6;
-            u32 off_hi : 16;
-        } s;
-    } Entry;
-    Entry u;
-    Entry *e = &u;
-    const u8 *name = (const u8 *)arg0;
-    s32 len;
-    u32 idx;
-    u8 *table, *ent;
+/* Find a normalized archive path and return its byte offset and size. */
+s32 func_0210a0f4(s32 pathAddress, void *outOffset, void *outSize) {
+    ArchiveIndexEntry entryStorage;
+    ArchiveIndexEntry *entry = &entryStorage;
+    const u8 *path = (const u8 *)pathAddress;
+    s32 pathLength;
+    u32 bucketIndex;
+    u8 *table, *packedEntry;
     s32 result = 0;
 
-    e->b[6] = 0;
-    e->b[7] = 0;
-    len = func_02016da4((const char *)name);
-    idx = func_0210a080((const s8 *)name, *(u32 *)data_02162578);
+    entry->bytes[6] = 0;
+    entry->bytes[7] = 0;
+    pathLength = func_02016da4((const char *)path);
+    bucketIndex = func_0210a080((const s8 *)path, *(u32 *)data_02162578);
     table = *(u8 **)(data_02162578 + 4);
-    ent = table + 8 + idx * 6;
-    e->b[0] = ent[0];
-    e->b[1] = ent[1];
-    e->b[2] = ent[2];
-    e->b[3] = ent[3];
-    e->b[4] = ent[4];
-    e->b[5] = ent[5];
-    if (e->s.flag == 0) {
-        *(u32 *)out2 = e->s.a << 2;
-        *(u32 *)out1 = e->s.off_lo + (e->s.off_hi << 6);
+    packedEntry = table + ARCHIVE_INDEX_HEADER_SIZE + bucketIndex * ARCHIVE_INDEX_ENTRY_SIZE;
+    entry->bytes[0] = packedEntry[0];
+    entry->bytes[1] = packedEntry[1];
+    entry->bytes[2] = packedEntry[2];
+    entry->bytes[3] = packedEntry[3];
+    entry->bytes[4] = packedEntry[4];
+    entry->bytes[5] = packedEntry[5];
+    if (entry->fields.hasCollisions == 0) {
+        *(u32 *)outSize = entry->fields.sizeOrListOffset << 2;
+        *(u32 *)outOffset = entry->fields.offsetLow + (entry->fields.offsetHigh << 6);
     } else {
-        s32 i;
-        u8 *p;
-        u8 *data;
-        s32 count;
-        s32 matched;
+        s32 candidateIndex;
+        u8 *signature;
+        u8 *candidateData;
+        s32 candidateCount;
+        s32 pathMatches;
         u32 offset;
-        u8 *list = table + e->s.a;
-        count = *list;
-        offset = e->s.off_lo + (e->s.off_hi << 6);
-        matched = 0;
-        i = 0;
-        p = list + 1;
-        if (count > 0) {
+        u8 *collisionList = table + entry->fields.sizeOrListOffset;
+        candidateCount = *collisionList;
+        offset = entry->fields.offsetLow + (entry->fields.offsetHigh << 6);
+        pathMatches = 0;
+        candidateIndex = 0;
+        signature = collisionList + 1;
+        if (candidateCount > 0) {
             do {
-                data = p;
-                p += 4;
-                if (i != 0) p += 4;
-                matched = 1;
-                while (*p != 0) {
-                    u8 c = *p;
-                    u8 j = p[1];
-                    if (len > j) {
-                        u8 ch = name[j];
-                        if (ch == '\\') ch = '/';
-                        if (ch >= 'A' && ch <= 'Z') ch = (ch + 0x20) & 0xff;
-                        if (ch != c) matched = 0;
+                candidateData = signature;
+                signature += 4;
+                if (candidateIndex != 0) signature += 4;
+                pathMatches = 1;
+                while (*signature != 0) {
+                    u8 expectedChar = *signature;
+                    u8 charIndex = signature[1];
+                    if (pathLength > charIndex) {
+                        u8 pathChar = path[charIndex];
+                        if (pathChar == '\\') pathChar = '/';
+                        if (pathChar >= 'A' && pathChar <= 'Z') pathChar = (pathChar + 0x20) & 0xff;
+                        if (pathChar != expectedChar) pathMatches = 0;
                     } else {
-                        matched = 0;
+                        pathMatches = 0;
                     }
-                    p += 2;
+                    signature += 2;
                 }
-                p++;
-                if (matched != 0) {
-                    u32 a = data[0] + (data[1] << 8) + (data[2] << 16) + (data[3] << 24);
-                    if (i != 0) {
-                        offset = data[4] + (data[5] << 8) + (data[6] << 16) + (data[7] << 24);
+                signature++;
+                if (pathMatches != 0) {
+                    u32 sizeInWords = candidateData[0] + (candidateData[1] << 8) + (candidateData[2] << 16) + (candidateData[3] << 24);
+                    if (candidateIndex != 0) {
+                        offset = candidateData[4] + (candidateData[5] << 8) + (candidateData[6] << 16) + (candidateData[7] << 24);
                     }
-                    *(u32 *)out2 = a << 2;
-                    *(u32 *)out1 = offset;
+                    *(u32 *)outSize = sizeInWords << 2;
+                    *(u32 *)outOffset = offset;
                     break;
                 }
-                i++;
-            } while (i < count);
+                candidateIndex++;
+            } while (candidateIndex < candidateCount);
         }
-        if (matched == 0) result = 1;
+        if (pathMatches == 0) result = 1;
     }
     return result;
 }
