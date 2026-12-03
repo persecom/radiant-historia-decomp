@@ -17,9 +17,6 @@ typedef int BOOL;
 
 /* Buffered file reader uses 2 KiB sectors and a vtable-backed destination queue. */
 /* Event script tasks retain raw offsets where related object types remain unknown. */
-/* UserTrick.csv groups battle tricks into eight fixed-size character records. */
-/* Enemy battle tricks are 64-byte objects with an effect list at 0x2c. */
-/* Four-stage battle transition: approach, pause, presentation, and release. */
 /* Geometry command payloads use signed halfword coordinates and dimensions. */
 typedef struct BattleUiTexturedQuad { s16 v[10]; } BattleUiTexturedQuad;
 typedef struct BattleUiColorQuad { s16 v[7]; } BattleUiColorQuad;
@@ -62,6 +59,7 @@ enum BattleActorLayout {
     BATTLE_ACTOR_SCRIPT = 0x12c
 };
 
+/* Four-stage battle transition: approach, pause, presentation, and release. */
 enum BattleTransitionLayout {
     BATTLE_TRANSITION_TIMER = 4,
     BATTLE_TRANSITION_MODE = 0x10,
@@ -69,11 +67,13 @@ enum BattleTransitionLayout {
     BATTLE_TRANSITION_CAMERA_POSITION = 0x14
 };
 
+/* Enemy battle tricks are 64-byte objects with an effect list at 0x2c. */
 enum BattleTrickLayout {
     BATTLE_TRICK_SIZE = 64,
     BATTLE_TRICK_EFFECT_LIST = 44
 };
 
+/* UserTrick.csv groups battle tricks into eight fixed-size character records. */
 enum UserTrickTableLayout {
     USER_TRICK_GROUP_COUNT = 8,
     USER_TRICK_GROUP_STRIDE = 0x844,
