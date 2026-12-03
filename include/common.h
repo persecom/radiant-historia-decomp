@@ -15,6 +15,15 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Battle action advancement selects a homeward move or the next queued action. */
+enum BattleActionAdvanceLayout {
+    BATTLE_ADVANCE_COUNTDOWN = 0x50, BATTLE_ADVANCE_FLAGS = 0x1e,
+    BATTLE_ADVANCE_APPLY_DOT = 0x100, BATTLE_ADVANCE_HOME_Y = 0x20000,
+    BATTLE_ADVANCE_SPEED = 0x78, BATTLE_ADVANCE_RETURN_SPEED = 0xaf0,
+    BATTLE_ADVANCE_RETURN_STATE = 0x389, BATTLE_ADVANCE_SPECIAL_STATE = 0x390,
+    BATTLE_ADVANCE_MOVE_STATE = 0x393
+};
+
 /* Dotted menu links skip points within four pixels of either exclusion center. */
 enum UiDottedLinkConstants {
     UI_LINK_EXCLUSION_RADIUS = 0x4000,
