@@ -1,5 +1,6 @@
 /* 8 functions from 0x0205317C to 0x02054118 (main), found by ds-decomp. */
 #include "common.h"
+#include "actor_motion.h"
 extern u8 *data_02155984,*data_02160204;
 extern s16 gSinCosTable[];
 int func_0205428c(void *);
@@ -404,61 +405,62 @@ void func_02053824(u8 *p) {
     }
 }
 #pragma pop
-void func_02053d90(u8 *arg0) {
-    u8 *r5 = *(u8 **)(arg0 + 0xd0);
+void func_02053d90(u8 *actor) {
+    /* Update roaming, return-home movement, and delayed reactions to the player. */
+    u8 *behavior = *(u8 **)(actor + ACTOR_BEHAVIOR);
 
-    switch (r5[0x28]) {
+    switch (behavior[ACTOR_ROAM_MODE]) {
         case 0:
-            if (func_0210c2f4(arg0, *(void **)(data_021600ac + 0x68)) > 0x80000 ||
-                func_0210c2f4(arg0 + 0x18, *(void **)(data_021600ac + 0x68)) > 0x80000) {
-                *(Vec3_0205366c *)arg0 = *(Vec3_0205366c *)(arg0 + 0x18);
-                func_02052240(arg0);
-                r5[1] = 1;
-                if (*(u16 *)(r5 + 0x26) == 0x20 || *(u16 *)(r5 + 0x26) == 0x21 ||
-                    *(u16 *)(r5 + 0x26) == 0x2a || *(u16 *)(r5 + 0x26) == 0x2b) {
-                    *(u16 *)(r5 + 6) = 0;
+            if (func_0210c2f4(actor, *(void **)(data_021600ac + ACTOR_WORLD_PLAYER)) > ACTOR_ROAM_MAX_PLAYER_DISTANCE ||
+                func_0210c2f4(actor + ACTOR_HOME_POSITION, *(void **)(data_021600ac + ACTOR_WORLD_PLAYER)) > ACTOR_ROAM_MAX_PLAYER_DISTANCE) {
+                *(ActorMotionVec3 *)actor = *(ActorMotionVec3 *)(actor + ACTOR_HOME_POSITION);
+                func_02052240(actor);
+                behavior[ACTOR_ROAM_STATE] = 1;
+                if (*(u16 *)(behavior + ACTOR_ROAM_ACTION) == 0x20 || *(u16 *)(behavior + ACTOR_ROAM_ACTION) == 0x21 ||
+                    *(u16 *)(behavior + ACTOR_ROAM_ACTION) == 0x2a || *(u16 *)(behavior + ACTOR_ROAM_ACTION) == 0x2b) {
+                    *(u16 *)(behavior + ACTOR_ROAM_ACTION_PHASE) = 0;
                 }
             } else {
-                r5[1] = 1;
+                behavior[ACTOR_ROAM_STATE] = 1;
             }
             break;
 
         case 1:
-            if (r5[0] >= 90) {
-            if (func_02054330(arg0) != 0) {
-                r5[1] = 3;
-                *(u16 *)(r5 + 4) = 0;
-                r5[0xd] = 1;
-                r5[0] = 0;
+            if (behavior[ACTOR_ROAM_TIMER] >= ACTOR_ROAM_REACTION_DELAY) {
+            if (func_02054330(actor) != 0) {
+                behavior[ACTOR_ROAM_STATE] = 3;
+                *(u16 *)(behavior + ACTOR_ROAM_PHASE) = 0;
+                behavior[ACTOR_ROAM_ALERTED] = 1;
+                behavior[ACTOR_ROAM_TIMER] = 0;
                 return;
             }
-            if (func_020541d8(arg0) != 0) {
-                r5[1] = 2;
-                *(u16 *)(r5 + 4) = 0;
-                r5[0xd] = 1;
-                r5[0] = 0;
-                func_02054d5c(arg0);
+            if (func_020541d8(actor) != 0) {
+                behavior[ACTOR_ROAM_STATE] = 2;
+                *(u16 *)(behavior + ACTOR_ROAM_PHASE) = 0;
+                behavior[ACTOR_ROAM_ALERTED] = 1;
+                behavior[ACTOR_ROAM_TIMER] = 0;
+                func_02054d5c(actor);
                 return;
             }
             }
-            if (r5[8] == 0) {
-                if (r5[0xb] == 0) {
-                    *(Vec3_0205366c *)(arg0 + 0x24) = *(Vec3_0205366c *)(arg0 + 0x18);
+            if (behavior[ACTOR_BEHAVIOR_MOVING] == 0) {
+                if (behavior[ACTOR_ROAM_DESTINATION_CYCLE] == 0) {
+                    *(ActorMotionVec3 *)(actor + ACTOR_DESTINATION) = *(ActorMotionVec3 *)(actor + ACTOR_HOME_POSITION);
                 } else {
-                    func_020546c0(arg0, *(u16 *)(r5 + 0x1c) / 3);
+                    func_020546c0(actor, *(u16 *)(behavior + ACTOR_ROAM_RADIUS) / 3);
                 }
-                r5[0xb] = (u8)(r5[0xb] + 1) % 3;
+                behavior[ACTOR_ROAM_DESTINATION_CYCLE] = (u8)(behavior[ACTOR_ROAM_DESTINATION_CYCLE] + 1) % 3;
             }
-            func_02055564(arg0, r5[0x19]);
-            if (func_0210c2f4(arg0, arg0 + 0x18) < (r5[0x19] << 12)) {
-                func_020477dc(arg0, 2, 1);
-                r5[1] = 1;
+            func_02055564(actor, behavior[ACTOR_ROAM_SPEED]);
+            if (func_0210c2f4(actor, actor + ACTOR_HOME_POSITION) < (behavior[ACTOR_ROAM_SPEED] << 12)) {
+                func_020477dc(actor, 2, 1);
+                behavior[ACTOR_ROAM_STATE] = 1;
             }
-            if (r5[8] == 0) {
-                r5[1] = 1;
+            if (behavior[ACTOR_BEHAVIOR_MOVING] == 0) {
+                behavior[ACTOR_ROAM_STATE] = 1;
             }
             break;
     }
-    if (r5[0] <= 150) r5[0]++;
+    if (behavior[ACTOR_ROAM_TIMER] <= ACTOR_ROAM_TIMER_LIMIT) behavior[ACTOR_ROAM_TIMER]++;
 }
 
