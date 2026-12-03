@@ -387,14 +387,15 @@ extern void func_0210f138(void);
 extern u32 data_02162858;
 extern u32 data_02162854;
 void func_02082958(void) {
+    /* Destroy menu lists, text resources, graphics systems, and scheduled tasks. */
     u8 *node;
     u8 *next;
-    u8 i;
+    u8 resourceIndex;
 
-    node = *(u8 **)(data_0216010c + 0x5f0);
+    node = *(u8 **)(data_0216010c + MENU_OWNED_LIST_5F0);
     while (node != NULL) {
-        next = *(u8 **)(node + 0x30);
-        linked_list_remove(data_0216010c + 0x5f0, node);
+        next = *(u8 **)(node + MENU_OWNED_NODE_NEXT_30);
+        linked_list_remove(data_0216010c + MENU_OWNED_LIST_5F0, node);
         if (node != NULL) {
             func_0210c5dc(node);
         }
@@ -402,40 +403,40 @@ void func_02082958(void) {
     }
 
     {
-        u8 *next2;
-        u8 *node2 = *(u8 **)(data_0216010c + 0x5fc);
-        while (node2 != NULL) {
-            next2 = *(u8 **)(node2 + 0x30);
-            linked_list_remove(data_0216010c + 0x5fc, node2);
-            if (node2 != NULL) {
-                func_0210c5dc(node2);
+        u8 *secondNext;
+        u8 *secondNode = *(u8 **)(data_0216010c + MENU_OWNED_LIST_5FC);
+        while (secondNode != NULL) {
+            secondNext = *(u8 **)(secondNode + MENU_OWNED_NODE_NEXT_30);
+            linked_list_remove(data_0216010c + MENU_OWNED_LIST_5FC, secondNode);
+            if (secondNode != NULL) {
+                func_0210c5dc(secondNode);
             }
-            node2 = next2;
+            secondNode = secondNext;
         }
     }
 
-    node = *(u8 **)(data_0216010c + 0x608);
+    node = *(u8 **)(data_0216010c + MENU_OWNED_LIST_608);
     while (node != NULL) {
-        next = *(u8 **)(node + 0xc);
-        linked_list_remove(data_0216010c + 0x608, node);
+        next = *(u8 **)(node + MENU_OWNED_NODE_NEXT_0C);
+        linked_list_remove(data_0216010c + MENU_OWNED_LIST_608, node);
         if (node != NULL) {
             func_0210c5dc(node);
         }
         node = next;
     }
 
-    for (i = 0; i < 12; i++) {
-        func_020a994c(data_0216010c + 0x74 + i * 0x50);
-        func_020a98a0(data_0216010c + 0x74 + i * 0x50);
+    for (resourceIndex = 0; resourceIndex < MENU_OWNED_TEXT_COUNT; resourceIndex++) {
+        func_020a994c(data_0216010c + MENU_OWNED_TEXT_PRINTERS + resourceIndex * MENU_OWNED_TEXT_STRIDE);
+        func_020a98a0(data_0216010c + MENU_OWNED_TEXT_PRINTERS + resourceIndex * MENU_OWNED_TEXT_STRIDE);
         {
-            u8 *obj = *(u8 **)(data_0216010c + i * 0x50 + 0x70);
-            ((void (*)(void *))(*(void **)(obj + 0xc)))(obj);
+            u8 *widget = *(u8 **)(data_0216010c + resourceIndex * MENU_OWNED_TEXT_STRIDE + MENU_OWNED_TEXT_WIDGETS);
+            ((void (*)(void *))(*(void **)(widget + MENU_OWNED_WIDGET_DESTROY)))(widget);
         }
     }
 
-    for (i = 0; i < 10; i++) {
-        if (*(void **)(data_0216010c + i * 4 + 0x48) != NULL) {
-            func_020a957c(data_0216010c + 0x48 + i * 4);
+    for (resourceIndex = 0; resourceIndex < MENU_OWNED_MESSAGE_COUNT; resourceIndex++) {
+        if (*(void **)(data_0216010c + resourceIndex * 4 + MENU_OWNED_MESSAGES) != NULL) {
+            func_020a957c(data_0216010c + MENU_OWNED_MESSAGES + resourceIndex * 4);
         }
     }
 
@@ -449,8 +450,8 @@ void func_02082958(void) {
     data_02162854 = 0;
     if (data_0216010c != NULL) {
         func_0210da14(data_0216010c);
-        func_0210dba0(data_0216010c + 0x14);
-        func_0210dbe8(data_0216010c + 0x28);
+        func_0210dba0(data_0216010c + MENU_OWNED_UPDATE_TASK);
+        func_0210dbe8(data_0216010c + MENU_OWNED_RENDER_TASK);
         if (data_0216010c != NULL) {
             func_0210c5dc(data_0216010c);
             data_0216010c = NULL;
