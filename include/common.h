@@ -695,6 +695,15 @@ extern void func_0200e314();
 #define NULL ((void*)0)
 #endif
 
+/* Credits texture streaming uses two staged upload buffers. */
+enum CreditsStreamLayout {
+    CREDITS_UPPER_BUFFER = 0x7c, CREDITS_LOWER_BUFFER = 0x80,
+    CREDITS_UPPER_PENDING = 0x90, CREDITS_UPPER_UPLOADED = 0x94,
+    CREDITS_LOWER_PENDING = 0x98, CREDITS_LOWER_UPLOADED = 0x9c,
+    CREDITS_START_FRAME = 180, CREDITS_PAGE_FRAMES = 300,
+    CREDITS_PAGE_COUNT = 24
+};
+
 /* Radiant Historia 3x3 battle grid (cells 0-8). */
 #define BATTLE_GRID_FREE       (-1)
 #define BATTLE_GRID_TAKEN      1
