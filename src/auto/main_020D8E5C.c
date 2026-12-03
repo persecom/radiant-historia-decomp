@@ -1,5 +1,6 @@
 /* 22 functions from 0x020D8E5C to 0x020D9E48 (main), found by ds-decomp. */
 #include "common.h"
+#include "camera_motion.h"
 
 extern u16 gCameraYaw;
 extern u16 data_02151fca;
@@ -187,90 +188,91 @@ extern void func_020d9d8c(u32);
 extern void func_020d9da8(u32);
 extern void func_020d9ea8(u32, s32);
 extern void func_020d914c(s32);
-void func_020d91bc(s32 arg0) {
+/* Select a battle camera mode and initialize its position and zoom transitions. */
+void func_020d91bc(s32 mode) {
     s32 zero = 0;
-    u8 **pp = &data_02160258;
-    u8 *p;
+    u8 **cameraAddress = &data_02160258;
+    u8 *camera;
 
-    *(s32 *)(*pp + 0x5c) = arg0;
-    *(s32 *)(*pp + 0x60) = zero;
-    func_020d9d8c(0x40);
+    *(s32 *)(*cameraAddress + BATTLE_CAMERA_MODE) = mode;
+    *(s32 *)(*cameraAddress + BATTLE_CAMERA_MODE_TIMER) = zero;
+    func_020d9d8c(BATTLE_CAMERA_RETURN_YAW);
 
-    switch (arg0) {
+    switch (mode) {
     case 2:
-        p = *pp;
-        *(s32 *)(p + 0x0) = 0x200000;
-        *(s32 *)(p + 0x4) = 0x30000;
-        *(s32 *)(p + 0x8) = 0x200000;
-        p = *pp;
-        *(s32 *)(p + 0xc) = 0x200000;
-        *(s32 *)(p + 0x10) = 0x30000;
-        *(s32 *)(p + 0x14) = 0x200000;
+        camera = *cameraAddress;
+        *(s32 *)(camera + 0x0) = 0x200000;
+        *(s32 *)(camera + 0x4) = 0x30000;
+        *(s32 *)(camera + 0x8) = 0x200000;
+        camera = *cameraAddress;
+        *(s32 *)(camera + 0xc) = 0x200000;
+        *(s32 *)(camera + 0x10) = 0x30000;
+        *(s32 *)(camera + 0x14) = 0x200000;
         break;
     case 3:
-        func_020d9ea8(8, 0x30);
-        *(s32 *)(*pp + 0x60) = zero;
+        func_020d9ea8(BATTLE_CAMERA_ZOOM_OUT, 0x30);
+        *(s32 *)(*cameraAddress + BATTLE_CAMERA_MODE_TIMER) = zero;
         func_020d914c(1);
         break;
     case 4:
-        *(s32 *)(*pp + 0x60) = zero;
-        *(s32 *)(*pp + 0x64) = zero;
-        p = *pp;
-        *(s32 *)(p + 0x18) = zero;
-        *(s32 *)(p + 0x1c) = zero;
-        *(s32 *)(p + 0x20) = zero;
+        *(s32 *)(*cameraAddress + BATTLE_CAMERA_MODE_TIMER) = zero;
+        *(s32 *)(*cameraAddress + BATTLE_CAMERA_MODE_FLAGS) = zero;
+        camera = *cameraAddress;
+        *(s32 *)(camera + 0x18) = zero;
+        *(s32 *)(camera + 0x1c) = zero;
+        *(s32 *)(camera + 0x20) = zero;
         {
             u32 x = gLcgState[0];
-            u32 mul = gLcgState[1];
-            u32 add = gLcgState[2];
-            x = mul * x + add;
+            u32 multiplier = gLcgState[1];
+            u32 increment = gLcgState[2];
+            x = multiplier * x + increment;
             gLcgState[0] = x;
             if ((u16)(((x >> 16) * 10) >> 16) > 5) {
-                *(u32 *)(*pp + 0x64) |= 1;
+                *(u32 *)(*cameraAddress + BATTLE_CAMERA_MODE_FLAGS) |= 1;
             }
         }
-        func_020d9da8(0x40);
+        BattleCamera_ClearFlags(0x40);
         break;
     case 5:
-        func_020d9ea8(0x80000000, zero);
-        func_020d9ea8(1, 0x30);
+        func_020d9ea8(BATTLE_CAMERA_ZOOM_RESET, zero);
+        func_020d9ea8(BATTLE_CAMERA_ZOOM_IN, 0x30);
         break;
     case 7:
         func_020d914c(1);
         break;
     case 8:
-        p = *pp;
-        {s32 z=*(s32 *)(p+8), y=*(s32 *)(p+4), x=*(s32 *)p;
-*(s32 *)(p+0x30)=x;
-*(s32 *)(p+0x34)=y;
-*(s32 *)(p+0x38)=z;}
+        camera = *cameraAddress;
+        {s32 z=*(s32 *)(camera+8), y=*(s32 *)(camera+4), x=*(s32 *)camera;
+*(s32 *)(camera+0x30)=x;
+*(s32 *)(camera+0x34)=y;
+*(s32 *)(camera+0x38)=z;}
         break;
     case 12:
-        p = *pp;
-        *(s32 *)(p + 0xc) = 0x200000;
-        *(s32 *)(p + 0x10) = 0x30000;
-        *(s32 *)(p + 0x14) = 0x1e0000;
-        func_020d9ea8(8, 0x30);
+        camera = *cameraAddress;
+        *(s32 *)(camera + 0xc) = 0x200000;
+        *(s32 *)(camera + 0x10) = 0x30000;
+        *(s32 *)(camera + 0x14) = 0x1e0000;
+        func_020d9ea8(BATTLE_CAMERA_ZOOM_OUT, 0x30);
         break;
     case 14:
-        p = *pp;
-        *(s32 *)(p + 0x0) = 0x1ae000;
-        *(s32 *)(p + 0x4) = 0x30000;
-        *(s32 *)(p + 0x8) = 0x200000;
-        p = *pp;
-        *(s32 *)(p + 0xc) = 0x1ae000;
-        *(s32 *)(p + 0x10) = 0x30000;
-        *(s32 *)(p + 0x14) = 0x200000;
+        camera = *cameraAddress;
+        *(s32 *)(camera + 0x0) = 0x1ae000;
+        *(s32 *)(camera + 0x4) = 0x30000;
+        *(s32 *)(camera + 0x8) = 0x200000;
+        camera = *cameraAddress;
+        *(s32 *)(camera + 0xc) = 0x1ae000;
+        *(s32 *)(camera + 0x10) = 0x30000;
+        *(s32 *)(camera + 0x14) = 0x200000;
         break;
     case 15:
-        p = *pp;
-        *(s32 *)(p + 0x0) = 0x294000;
-        *(s32 *)(p + 0x4) = 0x30000;
-        *(s32 *)(p + 0x8) = 0x200000;
-        p = *pp;
-        *(s32 *)(p + 0xc) = 0x294000;
-        *(s32 *)(p + 0x10) = 0x30000;
-        *(s32 *)(p + 0x14) = 0x200000;
+        camera = *cameraAddress;
+        *(s32 *)(camera + 0x0) = 0x294000;
+        *(s32 *)(camera + 0x4) = 0x30000;
+        *(s32 *)(camera + 0x8) = 0x200000;
+        camera = *cameraAddress;
+        *(s32 *)(camera + 0xc) = 0x294000;
+        *(s32 *)(camera + 0x10) = 0x30000;
+        *(s32 *)(camera + 0x14) = 0x200000;
         break;
     }
 }
