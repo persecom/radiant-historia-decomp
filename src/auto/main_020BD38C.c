@@ -136,27 +136,28 @@ void func_020bd608(void) {
 
 s32 func_020bdf24(volatile s32, ...);
 void func_020bd690(void) {
-u8 i,j;
-if(data_02160200 == NULL) data_02160200=func_0210c594(0x1a0,data_02155c3c);
-for(i=0;i<90;i++) *(u32*)(data_02160200+i*4)=*(u32*)(data_02160078+i*4+0x14f4);
-for(i=0;i<4;i++) data_02160200[i+0x16c]=data_02160078[i+0x1674];
-for(i=0;i<3;i++) {
-*(BDPair*)(data_02160200+i*4+0x170)=*(BDPair*)(data_02160078+i*4+0x1668);
-*(u16*)(data_02160200+i*2+0x17c)=*(u16*)(data_02160078+i*2+0x167a);
-*(u32*)(data_02160200+i*4+0x184)=*(u32*)(data_02160078+i*4+0x165c);
-for(j=0;j<5;j++) *(s8*)((u8*)(i*5)+(u32)data_02160200+j+0x190)=*(s8*)((u8*)(i*5)+(u32)data_02160078+j+0x1681);
-}
-data_02160204[0x110]=data_02160078[0x32];
-data_02160204[0x113]=*(s8*)(data_02160078+0x34);
-data_02160204[0x114]=data_02160078[0x35];
-data_02160204[0x11c]=data_02160078[0x36];
-*(u16*)(data_02160204+0x148)=*(u16*)(data_02160078+0x22);
-*(u16*)(data_02160204+0x72)=*(u16*)(data_02160078+0x1690);
-*(BDPair*)(data_02160204+0x74)=*(BDPair*)(data_02160078+0x1692);
-*(u16*)(data_02160204+0x78)=*(u16*)(data_02160078+0x1696);
-func_020bdf24((s32)data_0215111c);
-func_020bdf24((s32)data_02151134,*(s16*)(data_02160204+0xf6));
-func_020bdf24((s32)data_02151144,*(u16*)(data_02160204+0x72));
+    /* Restore runtime field flags and player position from the saved configuration. */
+    u8 entryIndex,groupByte;
+    if(data_02160200 == NULL) data_02160200=func_0210c594(0x1a0,data_02155c3c);
+    for(entryIndex=0;entryIndex<FIELD_SAVE_WORD_COUNT;entryIndex++) *(u32*)(data_02160200+entryIndex*4)=*(u32*)(data_02160078+entryIndex*4 + FIELD_SAVE_WORDS_OFFSET);
+    for(entryIndex=0;entryIndex<4;entryIndex++) data_02160200[entryIndex+0x16c]=data_02160078[entryIndex+0x1674];
+    for(entryIndex=0;entryIndex<FIELD_SAVE_GROUP_COUNT;entryIndex++) {
+        *(FieldSaveHalfwordPair*)(data_02160200+entryIndex*4+0x170)=*(FieldSaveHalfwordPair*)(data_02160078+entryIndex*4+0x1668);
+        *(u16*)(data_02160200+entryIndex*2+0x17c)=*(u16*)(data_02160078+entryIndex*2+0x167a);
+        *(u32*)(data_02160200+entryIndex*4+0x184)=*(u32*)(data_02160078+entryIndex*4+0x165c);
+        for(groupByte=0;groupByte<FIELD_SAVE_GROUP_BYTES;groupByte++) *(s8*)((u8*)(entryIndex*5)+(u32)data_02160200+groupByte+0x190)=*(s8*)((u8*)(entryIndex*5)+(u32)data_02160078+groupByte+0x1681);
+    }
+    data_02160204[0x110]=data_02160078[0x32];
+    data_02160204[0x113]=*(s8*)(data_02160078+0x34);
+    data_02160204[0x114]=data_02160078[0x35];
+    data_02160204[0x11c]=data_02160078[0x36];
+    *(u16*)(data_02160204+0x148)=*(u16*)(data_02160078+0x22);
+    *(u16*)(data_02160204 + FIELD_RUNTIME_AREA_TYPE)=*(u16*)(data_02160078 + FIELD_SAVE_AREA_TYPE);
+    *(FieldSaveHalfwordPair*)(data_02160204+0x74)=*(FieldSaveHalfwordPair*)(data_02160078 + FIELD_SAVE_PLAYER_X);
+    *(u16*)(data_02160204+0x78)=*(u16*)(data_02160078 + FIELD_SAVE_PLAYER_DIRECTION);
+    func_020bdf24((s32)data_0215111c);
+    func_020bdf24((s32)data_02151134,*(s16*)(data_02160204+0xf6));
+    func_020bdf24((s32)data_02151144,*(u16*)(data_02160204 + FIELD_RUNTIME_AREA_TYPE));
 }
 
 extern u8 *data_021600ac;
