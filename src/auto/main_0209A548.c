@@ -201,51 +201,89 @@ u16 func_0209ac28(u8 *arg0, s32 arg1) {
     return ret;
 }
 
-void func_0209acdc(u8 *arg0,s32 mode){
-char buf[32];
-u8 *p=0;
-void *file;
-s32 character=0, characterIndex;
-u16 index=0, i, skill;
-if(mode==0){
-if(func_020bd490(2,arg0[0])){p=func_02021f10(func_020bd490(1,arg0[0])-1);character=p[0x42];}
-else{characterIndex=func_020bd490(3,arg0[0]);character=func_020bd490(1,arg0[0]);p=func_02021f10(characterIndex);}
-}else if(mode==1){p=func_02021f10(arg0[0]);character=p[0x42];}
-func_02005e80(buf,data_021488f8,p[0x42]);
-file=func_021092d8(buf);
-if(!file)return;
-for(i=0;i<8;i++)*(s16 *)(arg0+0x1a+i*2)=index;
-while(*(s16 *)(arg0+0x10)!=p[0x43]){
-if(func_02092ab0(file,(u16)(p[0x43]+1))==-1)break;
-if(mode==1)func_0209b108(p[0x42],0);
-for(i=0;i<8;i++){((StatUpdate_0209acdc *)arg0)->gain[i]+=(s16)(u16)func_02092994(file,0);}
-index=0;
-skill=(u16)func_02092994(file,0);
-if(skill){
-if(skill<=100){
-do {if(p[0x4e + index]==0){p[0x4e + index]=skill;break;}index++;}while(index<30);
-}else if(skill>=101){
-do {if(p[0x6c+index]==0){p[0x6c+index]=skill;break;}index++;}while(index<15);
-}
-if(skill<=100){skill-=11;*(u32 *)(p+0xc)|=1<<skill;*(u16 *)(arg0+0x18)=func_02065884(character,(u16)(skill+11));}
-else{skill-=101;*(u16 *)(p+0x36)|=(u16)(1<<skill);*(u16 *)(arg0+0x18)=func_02065884(character,(u16)(skill+101));}
-if(mode==1)func_0209b108(p[0x42],*(u16 *)(arg0+0x18));
-}
-func_02109444(file);p[0x43]++;
-}
-*(u16 *)(p+0x10)+=*(u16 *)(arg0+0x1a);
-*(u16 *)(p+0x12)+=*(u16 *)(arg0+0x1a);
-if(*(u16 *)(p+0x10)>*(u16 *)(p+0x12))*(u16 *)(p+0x10)=*(u16 *)(p+0x12);
-*(u16 *)(p+0x14)+=*(u16 *)(arg0+0x1c);
-*(u16 *)(p+0x16)+=*(u16 *)(arg0+0x1c);
-if(*(u16 *)(p+0x14)>*(u16 *)(p+0x16))*(u16 *)(p+0x14)=*(u16 *)(p+0x16);
-*(u16 *)(p+24)+=*(u16 *)(arg0+30);
-*(u16 *)(p+26)+=*(u16 *)(arg0+32);
-*(u16 *)(p+28)+=*(u16 *)(arg0+34);
-*(u16 *)(p+30)+=*(u16 *)(arg0+36);
-*(u16 *)(p+32)+=*(u16 *)(arg0+38);
-*(u16 *)(p+34)+=*(u16 *)(arg0+40);
-if(file)func_021093b0(file);
+/* Apply CSV level-up stat gains and learned skills through the result entry's target level. */
+void func_0209acdc(u8 *levelResult,s32 mode){
+    char csvPath[32];
+    u8 *characterData=0;
+    void *growthCsv;
+    s32 characterId=0, characterIndex;
+    u16 skillSlot=0, statIndex, learnedSkill;
+    if(mode==0){
+        if(func_020bd490(2,levelResult[0])){
+            characterData=func_02021f10(func_020bd490(1,levelResult[0])-1);
+            characterId=characterData[CHARACTER_GROWTH_ID];
+        }
+        else{
+            characterIndex=func_020bd490(3,levelResult[0]);
+            characterId=func_020bd490(1,levelResult[0]);
+            characterData=func_02021f10(characterIndex);
+        }
+    }
+    else if(mode==1){
+        characterData=func_02021f10(levelResult[0]);
+        characterId=characterData[CHARACTER_GROWTH_ID];
+    }
+    func_02005e80(csvPath,data_021488f8,characterData[CHARACTER_GROWTH_ID]);
+    growthCsv=func_021092d8(csvPath);
+    if(!growthCsv)return;
+    for(statIndex=0;statIndex<8;statIndex++)*(s16 *)(levelResult+0x1a+statIndex*2)=skillSlot;
+    while(*(s16 *)(levelResult+0x10)!=characterData[CHARACTER_GROWTH_LEVEL]){
+        if(func_02092ab0(growthCsv,(u16)(characterData[CHARACTER_GROWTH_LEVEL]+1))==-1)break;
+        if(mode==1)func_0209b108(characterData[CHARACTER_GROWTH_ID],0);
+        for(statIndex=0;statIndex<8;statIndex++){
+            ((LevelUpStatGains *)levelResult)->gain[statIndex]+=(s16)(u16)func_02092994(growthCsv,0);
+        }
+        skillSlot=0;
+        learnedSkill=(u16)func_02092994(growthCsv,0);
+        if(learnedSkill){
+            if(learnedSkill<=100){
+                do {
+                    if(characterData[CHARACTER_GROWTH_SKILLS + skillSlot]==0){
+                        characterData[CHARACTER_GROWTH_SKILLS + skillSlot]=learnedSkill;
+                        break;
+                    }
+                    skillSlot++;
+                }
+                while(skillSlot<CHARACTER_GROWTH_SKILL_CAPACITY);
+            }
+            else if(learnedSkill>=101){
+                do {
+                    if(characterData[CHARACTER_GROWTH_SPECIAL_SKILLS+skillSlot]==0){
+                        characterData[CHARACTER_GROWTH_SPECIAL_SKILLS+skillSlot]=learnedSkill;
+                        break;
+                    }
+                    skillSlot++;
+                }
+                while(skillSlot<CHARACTER_GROWTH_SPECIAL_CAPACITY);
+            }
+            if(learnedSkill<=100){
+                learnedSkill-=11;
+                *(u32 *)(characterData+0xc)|=1<<learnedSkill;
+                *(u16 *)(levelResult+0x18)=func_02065884(characterId,(u16)(learnedSkill+11));
+            }
+            else{
+                learnedSkill-=101;
+                *(u16 *)(characterData+0x36)|=(u16)(1<<learnedSkill);
+                *(u16 *)(levelResult+0x18)=func_02065884(characterId,(u16)(learnedSkill+101));
+            }
+            if(mode==1)func_0209b108(characterData[CHARACTER_GROWTH_ID],*(u16 *)(levelResult+0x18));
+        }
+        func_02109444(growthCsv);
+        characterData[CHARACTER_GROWTH_LEVEL]++;
+    }
+    *(u16 *)(characterData+0x10)+=*(u16 *)(levelResult+0x1a);
+    *(u16 *)(characterData+0x12)+=*(u16 *)(levelResult+0x1a);
+    if(*(u16 *)(characterData+0x10)>*(u16 *)(characterData+0x12))*(u16 *)(characterData+0x10)=*(u16 *)(characterData+0x12);
+    *(u16 *)(characterData+0x14)+=*(u16 *)(levelResult+0x1c);
+    *(u16 *)(characterData+0x16)+=*(u16 *)(levelResult+0x1c);
+    if(*(u16 *)(characterData+0x14)>*(u16 *)(characterData+0x16))*(u16 *)(characterData+0x14)=*(u16 *)(characterData+0x16);
+    *(u16 *)(characterData+24)+=*(u16 *)(levelResult+30);
+    *(u16 *)(characterData+26)+=*(u16 *)(levelResult+32);
+    *(u16 *)(characterData+28)+=*(u16 *)(levelResult+34);
+    *(u16 *)(characterData+30)+=*(u16 *)(levelResult+36);
+    *(u16 *)(characterData+32)+=*(u16 *)(levelResult+38);
+    *(u16 *)(characterData+34)+=*(u16 *)(levelResult+40);
+    if(growthCsv)func_021093b0(growthCsv);
 }
 
 extern const char data_02148910[];
