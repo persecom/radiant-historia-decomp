@@ -15,6 +15,20 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Save slots contain two 0x2400-byte copies; the checked record is 0x1698 bytes. */
+enum SaveSlotLoadConstants {
+    SAVE_SLOT_STRIDE = 0x4800, SAVE_SLOT_BACKUP_OFFSET = 0x2400,
+    SAVE_SLOT_RECORD_SIZE = 0x1698, SAVE_SLOT_RECORD_MAGIC = 0x6d63,
+    SAVE_LOAD_BEGIN = 0, SAVE_LOAD_CHECK_PRIMARY = 1, SAVE_LOAD_CHECK_BACKUP = 2,
+    SAVE_LOAD_REPAIR_PRIMARY = 3, SAVE_LOAD_WAIT_REPAIR = 4, SAVE_LOAD_FINISH = 999,
+    SAVE_LOAD_PHASE_INDEX = 1, SAVE_LOAD_REPAIR_INDEX = 2,
+    SAVE_SELECTED_SLOT_OFFSET = 0x7f, SAVE_LOAD_FLAGS_OFFSET = 0x14c,
+    SAVE_LOAD_UNAVAILABLE = 1, SAVE_LOAD_BACKUP_USED = 2,
+    SAVE_LOAD_CORRUPT = 4, SAVE_LOAD_WARNING = 8,
+    SAVE_RESULT_OK = 0, SAVE_RESULT_UNAVAILABLE = 3,
+    SAVE_RESULT_IO_ERROR = 5, SAVE_RESULT_INVALID = 6
+};
+
 /* Credits texture handles: font, four image strips, and three selection/info resources. */
 enum CreditsTextureLayout {
     CREDITS_TEXTURE_FONT = 0x58,
