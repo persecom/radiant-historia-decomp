@@ -65,98 +65,265 @@ extern void func_020dde88(u8 *);
 typedef struct { u32 x, mul, add; } RandCtx_020c17bc;
 extern RandCtx_020c17bc gLcgState;
 extern s16 data_0213c394[];
-u32 *func_020c1370(int a, u32 *pos, int id, int variant, int arg) {
-int size;
-u32 *p;
-switch(id) {
-case 0x822: size=0x1800; break;
-case 0x823: size=0x940; break;
-case 0x824: size=0xcc0; break;
-case 0x7d2: case 0x7d4: case 0x7e8: case 0x7fc: case 0x825: size=0x3000; break;
-case 2003: switch(variant) {
-case 0: size=3776; break;
-case 1: size=3968; break;
-case 2: size=128; break;
-case 3: size=384; break;
-case 4: size=384; break;
-case 5: size=256; break;
-case 6: size=384; break;
-case 7: size=384; break;
-case 8: size=384; break;
-case 9: size=4096; break;
-} break;
-case 2033: switch(variant) {
-case 0: size=896; break;
-case 1: size=3456; break;
-case 2: size=128; break;
-case 3: size=384; break;
-case 4: size=256; break;
-case 5: size=256; break;
-case 6: size=256; break;
-case 7: size=1024; break;
-case 8: size=1024; break;
-case 9: size=1664; break;
-case 10: size=2432; break;
-case 11: size=3072; break;
-case 12: size=3072; break;
-} break;
-case 2043: switch(variant) {
-case 0: size=640; break;
-case 1: size=384; break;
-case 2: size=256; break;
-case 3: size=128; break;
-case 4: size=2688; break;
-case 5: size=640; break;
-case 6: size=640; break;
-case 7: size=640; break;
-case 8: size=2944; break;
-case 9: size=512; break;
-case 10: size=384; break;
-case 11: size=2176; break;
-case 12: size=128; break;
-case 13: size=768; break;
-case 14: size=768; break;
-case 15: size=768; break;
-case 16: size=1920; break;
-case 17: size=384; break;
-case 18: size=1920; break;
-case 19: size=512; break;
-case 20: size=640; break;
-case 21: size=640; break;
-case 22: size=1024; break;
-case 23: size=1024; break;
-case 24: size=256; break;
-} break;
-case 2023: switch(variant) {
-case 0: size=2304; break;
-case 1: size=512; break;
-case 2: size=320; break;
-case 3: size=320; break;
-case 4: size=320; break;
-case 5: size=3520; break;
-case 6: size=384; break;
-case 7: size=192; break;
-case 8: size=2816; break;
-} break;
-case 0: switch(variant) {
-case 0: size=2048; break;
-case 1: size=2048; break;
-case 2: size=128; break;
-case 3: size=384; break;
-} break;
-case 2093: switch(variant) {
-case 0: size=256; break;
-case 1: size=256; break;
-case 2: size=128; break;
-case 3: size=384; break;
-case 4: size=384; break;
-case 5: size=4736; break;
-case 6: size=4736; break;
-} break;
-}
-p=func_020ec294(id,a,size,arg);
-p[5]=pos[0]; p[6]=pos[1]; p[7]=pos[2]; p[8]=0x1000; p[9]=0x1000; p[1]|=1;
-func_020ec88c(p,variant,0); return p;
+/* Allocate an effect at pos for (id, variant) with the matching buffer size. */
+u32 *func_020c1370(int slot, u32 *pos, int id, int variant, int offset) {
+    int size;
+    u32 *effect;
+    switch (id) {
+    case 0x822:
+        size = 0x1800;
+        break;
+    case 0x823:
+        size = 0x940;
+        break;
+    case 0x824:
+        size = 0xcc0;
+        break;
+    case 0x7d2:
+    case 0x7d4:
+    case 0x7e8:
+    case 0x7fc:
+    case 0x825:
+        size = 0x3000;
+        break;
+    case 2003:
+        switch (variant) {
+        case 0:
+            size = 3776;
+            break;
+        case 1:
+            size = 3968;
+            break;
+        case 2:
+            size = 128;
+            break;
+        case 3:
+            size = 384;
+            break;
+        case 4:
+            size = 384;
+            break;
+        case 5:
+            size = 256;
+            break;
+        case 6:
+            size = 384;
+            break;
+        case 7:
+            size = 384;
+            break;
+        case 8:
+            size = 384;
+            break;
+        case 9:
+            size = 4096;
+            break;
+        }
+        break;
+    case 2033:
+        switch (variant) {
+        case 0:
+            size = 896;
+            break;
+        case 1:
+            size = 3456;
+            break;
+        case 2:
+            size = 128;
+            break;
+        case 3:
+            size = 384;
+            break;
+        case 4:
+            size = 256;
+            break;
+        case 5:
+            size = 256;
+            break;
+        case 6:
+            size = 256;
+            break;
+        case 7:
+            size = 1024;
+            break;
+        case 8:
+            size = 1024;
+            break;
+        case 9:
+            size = 1664;
+            break;
+        case 10:
+            size = 2432;
+            break;
+        case 11:
+            size = 3072;
+            break;
+        case 12:
+            size = 3072;
+            break;
+        }
+        break;
+    case 2043:
+        switch (variant) {
+        case 0:
+            size = 640;
+            break;
+        case 1:
+            size = 384;
+            break;
+        case 2:
+            size = 256;
+            break;
+        case 3:
+            size = 128;
+            break;
+        case 4:
+            size = 2688;
+            break;
+        case 5:
+            size = 640;
+            break;
+        case 6:
+            size = 640;
+            break;
+        case 7:
+            size = 640;
+            break;
+        case 8:
+            size = 2944;
+            break;
+        case 9:
+            size = 512;
+            break;
+        case 10:
+            size = 384;
+            break;
+        case 11:
+            size = 2176;
+            break;
+        case 12:
+            size = 128;
+            break;
+        case 13:
+            size = 768;
+            break;
+        case 14:
+            size = 768;
+            break;
+        case 15:
+            size = 768;
+            break;
+        case 16:
+            size = 1920;
+            break;
+        case 17:
+            size = 384;
+            break;
+        case 18:
+            size = 1920;
+            break;
+        case 19:
+            size = 512;
+            break;
+        case 20:
+            size = 640;
+            break;
+        case 21:
+            size = 640;
+            break;
+        case 22:
+            size = 1024;
+            break;
+        case 23:
+            size = 1024;
+            break;
+        case 24:
+            size = 256;
+            break;
+        }
+        break;
+    case 2023:
+        switch (variant) {
+        case 0:
+            size = 2304;
+            break;
+        case 1:
+            size = 512;
+            break;
+        case 2:
+            size = 320;
+            break;
+        case 3:
+            size = 320;
+            break;
+        case 4:
+            size = 320;
+            break;
+        case 5:
+            size = 3520;
+            break;
+        case 6:
+            size = 384;
+            break;
+        case 7:
+            size = 192;
+            break;
+        case 8:
+            size = 2816;
+            break;
+        }
+        break;
+    case 0:
+        switch (variant) {
+        case 0:
+            size = 2048;
+            break;
+        case 1:
+            size = 2048;
+            break;
+        case 2:
+            size = 128;
+            break;
+        case 3:
+            size = 384;
+            break;
+        }
+        break;
+    case 2093:
+        switch (variant) {
+        case 0:
+            size = 256;
+            break;
+        case 1:
+            size = 256;
+            break;
+        case 2:
+            size = 128;
+            break;
+        case 3:
+            size = 384;
+            break;
+        case 4:
+            size = 384;
+            break;
+        case 5:
+            size = 4736;
+            break;
+        case 6:
+            size = 4736;
+            break;
+        }
+        break;
+    }
+    effect = func_020ec294(id, slot, size, offset);
+    effect[5] = pos[0];
+    effect[6] = pos[1];
+    effect[7] = pos[2];
+    effect[8] = 0x1000;
+    effect[9] = 0x1000;
+    effect[1] |= 1;
+    func_020ec88c(effect, variant, 0);
+    return effect;
 }
 
 u8 *func_020c17bc(s32 *pos, s32 id, u16 arg2, u8 arg3, s16 arg4) {
