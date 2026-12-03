@@ -1,9 +1,7 @@
 /* 10 functions from 0x0208C250 to 0x0208D080 (main), found by ds-decomp. */
 #include "common.h"
 
-typedef struct {
-    u16 data[10];
-} Unk14;
+typedef UiTexturedQuadWords Unk14;
 extern const Unk14 data_02141328, data_02141314;
 extern const Unk14 data_021410d0, data_021412d8, data_021412c4;
 
