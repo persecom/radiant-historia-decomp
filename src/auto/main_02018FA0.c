@@ -118,12 +118,15 @@ s32 func_02019080(const u8 *a, const u8 *b) {
 
 #pragma push
 #pragma opt_peephole off
+#pragma opt_common_subs off
 void func_02019160(Decimal19160 *a,const Decimal19160 *b,const Decimal19160 *c){
 s32 i,n;
-register s32 shift;
-u8 *start,*end;
+u8 *start;
+s32 shift;
+u8 *end;
 const u8 *cs,*cp,*stop;
 s32 rd;
+s32 diff;
 *a=*b;
 if(c->digits[0]==0)return;
 i=a->length;n=i;
@@ -135,12 +138,10 @@ start=a->digits;
 end=start+n;
 i=c->length+shift;
 if(i<n)end=start+i;
-{
-s32 diff=end-start;
+diff=end-start;
 cs=c->digits;
 cp=cs+(diff-shift);
 stop=cp;
-}
 while(end>start&&cp>cs){
 --end;--cp;
 if(*end<*cp){
@@ -275,7 +276,7 @@ void func_02019580(u8 *arg0, double arg1, u8 *arg3)
     } while (j < num->unk04);
 }
 
-double func_0201962c(const Decimal19160 *dec) {
+double decimal_to_double(const Decimal19160 *dec) {
     Decimal19160 d;
     Decimal19160 max_dec;
     Decimal19160 d_val;
