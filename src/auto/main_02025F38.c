@@ -357,6 +357,7 @@ extern s32 func_02092a28(void *,const char *);
 extern void func_021093f0(void *);
 extern s32 func_02092994(void *,s32);
 extern void func_02109444(void *);
+/* Load a battle-motion CSV (party or enemy) and build the command entry list for section `number`. */
 void *load_battle_motion(u32 id,u32 number) {
 char path[48];
 s32 zero=0;
