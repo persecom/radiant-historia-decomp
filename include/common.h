@@ -39,6 +39,14 @@ typedef struct FxPulseEffect {
     u8 unk_36[0x12];
     s32 finished;
 } FxPulseEffect;
+/* Battle actor pulse sequence fields in the battle context. */
+enum BattleActorPulseLayout {
+    BATTLE_PULSE_FLAGS = 0x112, BATTLE_PULSE_TIMER = 0x114,
+    BATTLE_PULSE_ACTOR_ID = 0x116, BATTLE_PULSE_MOVE_TIMER = 0x118,
+    BATTLE_PULSE_INITIALIZED = 1, BATTLE_PULSE_DECREASING = 2,
+    BATTLE_PULSE_ACTOR_OFFSET_70 = 0x70,
+    BATTLE_PULSE_ACTOR_FLAG = 0x80
+};
 enum FxPulseConstants {
     FX_PULSE_PARTS = 4, FX_PULSE_ALPHA = 24,
     FX_PULSE_DURATION = 0x40, FX_PULSE_Y_STEP = 0x18000,
