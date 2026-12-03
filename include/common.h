@@ -1030,6 +1030,17 @@ enum UserTrickTableLayout {
     USER_TRICK_SCROLL_THUMB = 0x50d8
 };
 
+/* Circular actor switches remember one occupant and run enter/leave scripts. */
+enum FieldActorSwitchLayout {
+    FIELD_ACTOR_SWITCH_LIST = 0xc4,
+    FIELD_ACTOR_SWITCH_RADIUS = 12,
+    FIELD_ACTOR_SWITCH_ENTER_SCRIPT = 14,
+    FIELD_ACTOR_SWITCH_LEAVE_SCRIPT = 16,
+    FIELD_ACTOR_SWITCH_FILTER = 0x12,
+    FIELD_ACTOR_SWITCH_OCCUPANT_KIND = 0x14,
+    FIELD_ACTOR_SWITCH_OCCUPANT_ID = 0x16,
+    FIELD_ACTOR_SWITCH_NEXT = 0x1c
+};
 enum FieldTriggerLayout {
     FIELD_TRIGGER_ID = 0x10,
     FIELD_TRIGGER_TYPE = 0x12,
