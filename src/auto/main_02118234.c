@@ -17,37 +17,38 @@ extern void func_02118234(void *);
 extern void func_02118430(void *);
 #pragma push
 #pragma opt_peephole off
-void func_02118234(void *arg0)
+/* Upload the managed sprite attributes and affine matrices to hardware OAM. */
+void func_02118234(void *manager)
 {
-  u16 start;
-  u16 end;
-  OamFn fn;
-  u16 i;
-  u16 offset;
-  u16 count;
-  u8 *dst;
-  int new_var;
+  u16 firstEntry;
+  u16 lastEntry;
+  OamFn uploadAttributes;
+  u16 entryIndex;
+  u16 byteOffset;
+  u16 unusedCount;
+  u8 *unusedDestination;
+  int startByteOffset;
   u8 *oam;
   u32 type;
-  OamManager_2118234 *p = arg0;
-  if (p->full != 0)
+  OamManager_2118234 *range = manager;
+  if (range->full != 0)
   {
-    type = p->type;
-    start = p->first;
-    end = p->last;
+    type = range->type;
+    firstEntry = range->first;
+    lastEntry = range->last;
     oam = GetOamEntries(type);
-    i = ((end - start) + 1) * 8;
-    new_var = start * 8;
-    offset = new_var;
-    func_02006dc4(oam + (start * 8), i);
+    entryIndex = ((lastEntry - firstEntry) + 1) * OAM_ENTRY_BYTES;
+    startByteOffset = firstEntry * OAM_ENTRY_BYTES;
+    byteOffset = startByteOffset;
+    func_02006dc4(oam + (firstEntry * OAM_ENTRY_BYTES), entryIndex);
     switch (type)
     {
-      case 0:
-        func_02003770(oam + new_var, offset, i);
+      case OAM_MAIN_ENGINE:
+        func_02003770(oam + startByteOffset, byteOffset, entryIndex);
         break;
 
-      case 1:
-        func_020037d4(oam + new_var, offset, i);
+      case OAM_SUB_ENGINE:
+        func_020037d4(oam + startByteOffset, byteOffset, entryIndex);
         break;
 
     }
@@ -56,60 +57,60 @@ void func_02118234(void *arg0)
   }
   else
   {
-    u16 offset1;
-    u16 count1;
-    u8 *dst1;
-    type = p->type;
-    start = p->first;
-    end = p->last;
+    u16 attributeOffset;
+    u16 entryCount;
+    u8 *attributeSource;
+    type = range->type;
+    firstEntry = range->first;
+    lastEntry = range->last;
     oam = GetOamEntries(type);
-    dst1 = oam + (start * 8);
-    count1 = (end - start) + 1;
-    offset1 = start * 8;
-    fn = data_02155e9c[type];
-    for (i = 0; i < count1; i++)
+    attributeSource = oam + (firstEntry * OAM_ENTRY_BYTES);
+    entryCount = (lastEntry - firstEntry) + 1;
+    attributeOffset = firstEntry * OAM_ENTRY_BYTES;
+    uploadAttributes = data_02155e9c[type];
+    for (entryIndex = 0; entryIndex < entryCount; entryIndex++)
     {
-      fn(dst1, offset1, 6);
-      offset1 += 8;
-      dst1 += 8;
+      uploadAttributes(attributeSource, attributeOffset, OAM_ATTRIBUTE_BYTES);
+      attributeOffset += OAM_ENTRY_BYTES;
+      attributeSource += OAM_ENTRY_BYTES;
     }
 
   }
   {
-    s32 t = 0;
-    if (p->affineLimit <= (p->affineLast + 1))
+    s32 hasAffineRange = 0;
+    if (range->affineLimit <= (range->affineLast + 1))
     {
-      if (p->affineFirst <= p->affineLast)
+      if (range->affineFirst <= range->affineLast)
       {
-        t = 1;
+        hasAffineRange = 1;
       }
     }
-    if (t == 0)
+    if (hasAffineRange == 0)
     {
       return;
     }
   }
   {
-    OamFn fn2;
-    u16 i2;
-    u16 offset2;
-    u16 count2;
-    u8 *dst2;
-    type = p->type;
+    OamFn uploadAffine;
+    u16 matrixIndex;
+    u16 matrixOffset;
+    u16 matrixCount;
+    u8 *matrixSource;
+    type = range->type;
     oam = GetOamEntries(type);
-    start = p->affineFirst;
-    dst2 = oam + (start * 32);
-    count2 = (((volatile OamManager_2118234 *) p)->affineLast - start) + 1;
-    offset2 = start * 32;
-    fn2 = data_02155e9c[type];
-    for (i2 = 0; i2 < count2; i2++)
+    firstEntry = range->affineFirst;
+    matrixSource = oam + (firstEntry * OAM_AFFINE_STRIDE);
+    matrixCount = (((volatile OamManager_2118234 *) range)->affineLast - firstEntry) + 1;
+    matrixOffset = firstEntry * OAM_AFFINE_STRIDE;
+    uploadAffine = data_02155e9c[type];
+    for (matrixIndex = 0; matrixIndex < matrixCount; matrixIndex++)
     {
-      fn2(dst2 + 6, offset2 + 6, 2);
-      fn2(dst2 + 14, offset2 + 14, 2);
-      fn2(dst2 + 22, offset2 + 22, 2);
-      fn2(dst2 + 30, offset2 + 30, 2);
-      offset2 += 32;
-      dst2 += 32;
+      uploadAffine(matrixSource + 6, matrixOffset + 6, 2);
+      uploadAffine(matrixSource + 14, matrixOffset + 14, 2);
+      uploadAffine(matrixSource + 22, matrixOffset + 22, 2);
+      uploadAffine(matrixSource + 30, matrixOffset + 30, 2);
+      matrixOffset += OAM_AFFINE_STRIDE;
+      matrixSource += OAM_AFFINE_STRIDE;
     }
 
   }
