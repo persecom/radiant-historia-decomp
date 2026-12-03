@@ -15,6 +15,9 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Absolute high word of an IEEE-754 double smaller than 2^-27. */
+#define DBL_KERNEL_SIN_TINY_HIGH_WORD 0x3e400000
+
 /* Composite battle UI group 30 uses layout 15; flags 2/4 add primary/secondary parts. */
 enum BattleUiGroup30Setup {
     BATTLE_UI_GROUP_30 = 0x1e,
