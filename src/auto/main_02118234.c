@@ -2,8 +2,7 @@
 #include "common.h"
 typedef struct { u8 pad[0x100]; u16 entries[128][4]; u8 tail[0x40]; } UnkOamBuffer;
 extern UnkOamBuffer data_0216e274[];
-typedef struct { u32 type; u16 first, last, unk_08, affineFirst, affineLast, affineLimit; u32 unk_10, full; } OamManager_2118234;
-typedef void (*OamFn)(void *, u32, u32);
+#include "oam_transfer.h"
 extern OamFn data_02155e9c[5];
 extern void func_02003770(void *, u32, u32);
 extern void func_020037d4(void *, u32, u32);
