@@ -286,77 +286,78 @@ extern s32 func_020d9e38(void);
 extern void func_020d907c(void *);
 extern void func_020d9090(void);
 extern void actor_set_anim_state(void *, s32, s32);
-void func_020cf5d0(u8 *arg0, s32 arg1) {
+void func_020cf5d0(u8 *view, s32 mode) {
+    /* Select the battle view and restore actor positions relative to camera yaw. */
     s32 one = 1;
-    if (arg0 == NULL) {
+    if (view == NULL) {
         return;
     }
-    switch (arg1) {
-    case 0:
-        *(u16 *)(arg0 + 0x10) = 0;
-        *(s32 *)(arg0 + 4) = one;
-        *(s32 *)(arg0 + 8) = 0xa000;
-        *(s32 *)(arg0 + 0xc) = -0x2000;
+    switch (mode) {
+    case BATTLE_VIEW_DEFAULT:
+        *(u16 *)(view + BATTLE_VIEW_MODE) = 0;
+        *(s32 *)(view + BATTLE_VIEW_ACTIVE) = one;
+        *(s32 *)(view + BATTLE_VIEW_DISTANCE) = 0xa000;
+        *(s32 *)(view + BATTLE_VIEW_HEIGHT) = -0x2000;
         func_020d91bc(2);
         break;
-    case 1: {
-        u8 *it;
-        *(u16 *)(arg0 + 0x10) = one;
-        it = *(u8 **)(data_02160a6c + 0xb8);
-        while (it != NULL) {
-            if (func_020d0200(it) != 0) {
-                func_020ddfd0(it, one);
+    case BATTLE_VIEW_MODE_1: {
+        u8 *actor;
+        *(u16 *)(view + BATTLE_VIEW_MODE) = one;
+        actor = *(u8 **)(data_02160a6c + BATTLE_SCENE_ACTORS_B8);
+        while (actor != NULL) {
+            if (func_020d0200(actor) != 0) {
+                func_020ddfd0(actor, one);
             }
-            it = *(u8 **)(it + 0x174);
+            actor = *(u8 **)(actor + BATTLE_ACTOR_NEXT_B8);
         }
-        it = *(u8 **)(data_02160a6c + 0xac);
-        while (it != NULL) {
-            s32 *pos = func_0202c5a0(it);
-            *(s32 *)(it + 0) = pos[0] - ((const s16 (*)[2])gSinCosTable)[func_020d9e38() >> 4][1] * (s16)-0xa4;
-            *(s32 *)(it + 4) = pos[1];
-            *(s32 *)(it + 8) = pos[2] - ((const s16 (*)[2])gSinCosTable)[func_020d9e38() >> 4][0] * (s16)-0xa4;
-            *(u32 *)(it + 0x80) |= 2;
-            it = *(u8 **)(it + 0x16c);
+        actor = *(u8 **)(data_02160a6c + BATTLE_SCENE_ACTORS_AC);
+        while (actor != NULL) {
+            s32 *basePosition = func_0202c5a0(actor);
+            *(s32 *)(actor + 0) = basePosition[0] - ((const s16 (*)[2])gSinCosTable)[func_020d9e38() >> 4][1] * (s16)-0xa4;
+            *(s32 *)(actor + 4) = basePosition[1];
+            *(s32 *)(actor + 8) = basePosition[2] - ((const s16 (*)[2])gSinCosTable)[func_020d9e38() >> 4][0] * (s16)-0xa4;
+            *(u32 *)(actor + 0x80) |= 2;
+            actor = *(u8 **)(actor + BATTLE_ACTOR_NEXT_AC);
         }
-        *(s32 *)(arg0 + 0x14) = 0x1ae000;
-        *(s32 *)(arg0 + 0x18) = 0x30000;
-        *(s32 *)(arg0 + 0x1c) = 0x200000;
+        *(s32 *)(view + BATTLE_VIEW_TARGET) = 0x1ae000;
+        *(s32 *)(view + 0x18) = 0x30000;
+        *(s32 *)(view + 0x1c) = 0x200000;
         func_020d91bc(0xe);
-        func_020d907c(arg0 + 0x14);
+        func_020d907c(view + BATTLE_VIEW_TARGET);
         func_020d9090();
         func_020d91bc(6);
         break;
     }
-    case 2: {
-        u8 *it;
-        *(u16 *)(arg0 + 0x10) = 2;
-        it = *(u8 **)(data_02160a6c + 0xb8);
-        while (it != NULL) {
-            if (func_020d0200(it) != 0) {
-                s32 *pos = func_0202c5a0(it);
-                *(s32 *)(it + 0) = pos[0] - ((const s16 (*)[2])gSinCosTable)[func_020d9e38() >> 4][1] * (s16)0x94;
-                *(s32 *)(it + 4) = pos[1];
-                *(s32 *)(it + 8) = pos[2] - ((const s16 (*)[2])gSinCosTable)[func_020d9e38() >> 4][0] * (s16)0x94;
-                actor_set_anim_state(it, one, 0);
+    case BATTLE_VIEW_MODE_2: {
+        u8 *actor;
+        *(u16 *)(view + BATTLE_VIEW_MODE) = 2;
+        actor = *(u8 **)(data_02160a6c + BATTLE_SCENE_ACTORS_B8);
+        while (actor != NULL) {
+            if (func_020d0200(actor) != 0) {
+                s32 *basePosition = func_0202c5a0(actor);
+                *(s32 *)(actor + 0) = basePosition[0] - ((const s16 (*)[2])gSinCosTable)[func_020d9e38() >> 4][1] * (s16)0x94;
+                *(s32 *)(actor + 4) = basePosition[1];
+                *(s32 *)(actor + 8) = basePosition[2] - ((const s16 (*)[2])gSinCosTable)[func_020d9e38() >> 4][0] * (s16)0x94;
+                actor_set_anim_state(actor, one, 0);
             }
-            *(u32 *)(it + 0x80) |= 2;
-            it = *(u8 **)(it + 0x174);
+            *(u32 *)(actor + 0x80) |= 2;
+            actor = *(u8 **)(actor + BATTLE_ACTOR_NEXT_B8);
         }
-        it = *(u8 **)(data_02160a6c + 0xac);
-        while (it != NULL) {
-            s32 *pos = func_0202c5a0(it);
-            *(s32 *)(it + 0) = pos[0];
-            *(s32 *)(it + 4) = pos[1];
-            *(s32 *)(it + 8) = pos[2];
-            func_020ddfd0(it, 1);
-            actor_set_anim_state(it, 0, 0);
-            it = *(u8 **)(it + 0x16c);
+        actor = *(u8 **)(data_02160a6c + BATTLE_SCENE_ACTORS_AC);
+        while (actor != NULL) {
+            s32 *basePosition = func_0202c5a0(actor);
+            *(s32 *)(actor + 0) = basePosition[0];
+            *(s32 *)(actor + 4) = basePosition[1];
+            *(s32 *)(actor + 8) = basePosition[2];
+            func_020ddfd0(actor, 1);
+            actor_set_anim_state(actor, 0, 0);
+            actor = *(u8 **)(actor + BATTLE_ACTOR_NEXT_AC);
         }
-        *(s32 *)(arg0 + 0x14) = 0x294000;
-        *(s32 *)(arg0 + 0x18) = 0x30000;
-        *(s32 *)(arg0 + 0x1c) = 0x200000;
+        *(s32 *)(view + BATTLE_VIEW_TARGET) = 0x294000;
+        *(s32 *)(view + 0x18) = 0x30000;
+        *(s32 *)(view + 0x1c) = 0x200000;
         func_020d91bc(0xf);
-        func_020d907c(arg0 + 0x14);
+        func_020d907c(view + BATTLE_VIEW_TARGET);
         func_020d9090();
         func_020d91bc(6);
         break;
