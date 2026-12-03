@@ -73,70 +73,71 @@ s32 func_0200a6e4(s32,u32,s32);
 #pragma opt_strength_reduction off
 
 #pragma opt_lifetimes off
-s32 func_0200df4c(s16 *calibrate, u16 raw_x1, u16 raw_y1, u16 dx1, u16 dy1, u16 raw_x2, u16 raw_y2, u16 dx2, u16 dy2)
+/* Compute touch calibration offsets and pixel scales from two reference points. */
+s32 func_0200df4c(s16 *calibration, u16 rawX1, u16 rawY1, u16 screenX1, u16 screenY1, u16 rawX2, u16 rawY2, u16 screenX2, u16 screenY2)
 {
   s32 xDotSize;
   s32 yDotSize;
-  s32 x0;
-  s32 y0;
-  s32 rawdy;
-  s32 dy;
-  s32 irq;
-  if ((((raw_x1 >= 0x1000) || (raw_y1 >= 0x1000)) || (raw_x2 >= 0x1000)) || (raw_y2 >= 0x1000))
+  s32 xOrigin;
+  s32 yOrigin;
+  s32 rawDeltaY;
+  s32 screenDeltaY;
+  s32 interruptState;
+  if ((((rawX1 >= TP_RAW_COORD_LIMIT) || (rawY1 >= TP_RAW_COORD_LIMIT)) || (rawX2 >= TP_RAW_COORD_LIMIT)) || (rawY2 >= TP_RAW_COORD_LIMIT))
   {
     return 1;
   }
-  if ((((dx1 >= 0x100) || (dx2 >= 0x100)) || (dy1 >= 0xc0)) || (dy2 >= 0xc0))
+  if ((((screenX1 >= TP_SCREEN_WIDTH) || (screenX2 >= TP_SCREEN_WIDTH)) || (screenY1 >= TP_SCREEN_HEIGHT)) || (screenY2 >= TP_SCREEN_HEIGHT))
   {
     return 1;
   }
-  if ((((dx1 == dx2) || (dy1 == dy2)) || (raw_x1 == raw_x2)) || (raw_y1 == raw_y2))
+  if ((((screenX1 == screenX2) || (screenY1 == screenY2)) || (rawX1 == rawX2)) || (rawY1 == rawY2))
   {
     return 1;
   }
-  irq = func_02008128();
-  *((volatile u16 *) 0x04000280) = 0;
-  *((volatile s32 *) 0x04000290) = (raw_x1 - raw_x2) << 8;
-  *((volatile u64 *) 0x04000298) = (u32) (dx1 - dx2);
-  rawdy = raw_y1 - raw_y2;
-  dy = dy1 - dy2;
-  while ((*((volatile u16 *) 0x04000280)) & 0x8000)
+  interruptState = func_02008128();
+  *((volatile u16 *) TP_DIV_CONTROL) = 0;
+  *((volatile s32 *) TP_DIV_NUMERATOR) = (rawX1 - rawX2) << 8;
+  *((volatile u64 *) TP_DIV_DENOMINATOR) = (u32) (screenX1 - screenX2);
+  rawDeltaY = rawY1 - rawY2;
+  screenDeltaY = screenY1 - screenY2;
+  while ((*((volatile u16 *) TP_DIV_CONTROL)) & 0x8000)
   {
   }
 
-  xDotSize = *((volatile s32 *) 0x040002a0);
-  *((volatile u16 *) 0x04000280) = 0;
-  *((volatile s32 *) 0x04000290) = rawdy << 8;
-  *((u64 *) 0x04000298) = (u32) dy;
+  xDotSize = *((volatile s32 *) TP_DIV_QUOTIENT);
+  *((volatile u16 *) TP_DIV_CONTROL) = 0;
+  *((volatile s32 *) TP_DIV_NUMERATOR) = rawDeltaY << 8;
+  *((u64 *) TP_DIV_DENOMINATOR) = (u32) screenDeltaY;
   if ((xDotSize >= 0x8000) || (xDotSize < (-0x8000)))
   {
-    func_0200813c(irq);
+    func_0200813c(interruptState);
     return 1;
   }
-  calibrate[2] = (s16) xDotSize;
-  x0 = ((((raw_x1 + raw_x2) << 8) - (((s32) ((volatile s16 *) calibrate)[2]) * (dx1 + dx2))) << 9) >> 16;
-  if ((x0 >= 0x8000) || (x0 < (-0x8000)))
+  calibration[TP_CALIBRATE_X_DOT_SIZE] = (s16) xDotSize;
+  xOrigin = ((((rawX1 + rawX2) << 8) - (((s32) ((volatile s16 *) calibration)[TP_CALIBRATE_X_DOT_SIZE]) * (screenX1 + screenX2))) << 9) >> 16;
+  if ((xOrigin >= 0x8000) || (xOrigin < (-0x8000)))
   {
-    func_0200813c(irq);
+    func_0200813c(interruptState);
     return 1;
   }
-  calibrate[0] = (s16) x0;
-  while ((*((volatile u16 *) 0x04000280)) & 0x8000)
+  calibration[TP_CALIBRATE_X_ORIGIN] = (s16) xOrigin;
+  while ((*((volatile u16 *) TP_DIV_CONTROL)) & 0x8000)
   {
   }
 
-  yDotSize = *((volatile s32 *) 0x040002a0);
-  func_0200813c(irq);
+  yDotSize = *((volatile s32 *) TP_DIV_QUOTIENT);
+  func_0200813c(interruptState);
   if ((yDotSize >= 0x8000) || (yDotSize < (-0x8000)))
   {
     return 1;
   }
-  calibrate[3] = (s16) yDotSize;
-  y0 = (s16) ((((raw_y1 + raw_y2) << 8) - (((s32) calibrate[3]) * (dy1 + dy2))) >> 7);
-  if ((y0 >= 0x8000) || (y0 < (-0x8000)))
+  calibration[TP_CALIBRATE_Y_DOT_SIZE] = (s16) yDotSize;
+  yOrigin = (s16) ((((rawY1 + rawY2) << 8) - (((s32) calibration[TP_CALIBRATE_Y_DOT_SIZE]) * (screenY1 + screenY2))) >> 7);
+  if ((yOrigin >= 0x8000) || (yOrigin < (-0x8000)))
   {
     return 1;
   }
-  calibrate[1] = (s16) y0;
+  calibration[TP_CALIBRATE_Y_ORIGIN] = (s16) yOrigin;
   return 0;
 }
