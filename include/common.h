@@ -15,6 +15,22 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Nitro joint animation result: fx32 scales, row-major rotation and translation. */
+typedef struct JointAnimationResult {
+    u32 flags;
+    s32 scale[3];
+    s32 scaleEx0[3];
+    s32 scaleEx1[3];
+    s32 rotation[9];
+    s32 translation[3];
+} JointAnimationResult;
+enum JointAnimationFlags {
+    JOINT_SCALE_ONE = 1, JOINT_ROTATION_IDENTITY = 2, JOINT_TRANSLATION_ZERO = 4,
+    JOINT_SCALE_EX0_ONE = 8, JOINT_SCALE_EX1_ONE = 16,
+    JOINT_MAPPING_FLAGS = 0x300, JOINT_MAPPING_VALID = 0x100,
+    JOINT_MAPPING_INDEX = 0xff
+};
+
 typedef s32 (*IntegerScanReader)(void *context, s32 character, s32 operation);
 enum IntegerScanState {
     INT_SCAN_SPACE = 1, INT_SCAN_PREFIX = 2, INT_SCAN_LEADING_ZERO = 4,
