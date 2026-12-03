@@ -369,69 +369,70 @@ case 16: ctx[0x17] = *p <= v; break;
 }
 }
 
+/* Advance the event script after its waits complete, or destroy the finished task. */
 void func_020b4f18(void){
-u8 *p=data_02162880;
-s32 one=1,zero=0;
-u8 *script;
-func_020b49f0(*(u8 **)(data_021601e8+12));
-func_020b49f0(*(u8 **)(data_021601e8+16));
-script=*(u8 **)(p+20);
-if(*(s32 *)(script+8)!=0)goto cleanup;
-if(*(u32 *)(p+28)&4)return;
-if(*(s32 *)(p+24)){
-*(s32 *)(p+24)-=data_02162820[0];
-if(*(s32 *)(p+24)>0)return;
-*(s32 *)(p+24)=zero;
-}
-if(*(u32 *)(p+28)&1){
-if((*(u32 *)(data_02160c38+44)|*(u32 *)(data_02160c38+48)|*(u32 *)(data_02160c38+52))!=0)return;
-*(u32 *)(p+28)&=~1;
-}
-if(*(u32 *)(p+28)&2){
-if((*(u32 *)(p+64)|*(u32 *)(p+68)|*(u32 *)(p+72))!=0){
-s32 *cur=*(s32 **)(p+48);
-s32 before,after;
-before=((*(s32 *)(p+52)-cur[0])>=0)|(((*(s32 *)(p+56)-cur[1])>=0)<<1)|(((*(s32 *)(p+60)-cur[2])>=0)<<2);
-func_020020f8(cur,p+64,cur);
-{
-s32 *updated=*(s32 **)(p+48);
-after=((*(s32 *)(p+52)-updated[0])>=0)|(((*(s32 *)(p+56)-updated[1])>=0)<<1)|(((*(s32 *)(p+60)-updated[2])>=0)<<2);
-if(before==after)return;
-updated[0]=*(s32 *)(p+52);updated[1]=*(s32 *)(p+56);updated[2]=*(s32 *)(p+60);
-*(s32 *)(p+64)=zero;*(s32 *)(p+68)=zero;*(s32 *)(p+72)=zero;return;
-}
-}
-*(u32 *)(p+28)&=~2;
-}
-if(*(u32 *)(p+28)&8){
-s32 ready=0;u32 id=*(u32 *)(p+32);
-func_020dd9b4(id,&ready);
-if(!ready)return;
-actor_set_anim_state(id,p[87],zero);
-*(u32 *)(p+28)&=~8;
-}
-if(*(u32 *)(p+28)&16){
-s32 ready=0; s32 b=0;
-func_020dd9b4(*(u32 *)(p+32),&ready);
-if(func_02117d80()==0)b=1;
-if(p[87]==b)return;
-*(u32 *)(p+28)&=~16;
-}
-if(*(u32 *)(p+28)&32){if(!(*(u32 *)(*(u8 **)(data_021601e8+20)+0x108)&4))return;*(u32 *)(p+28)&=~32;}
-if(*(u32 *)(p+28)&64){if(!(*(u32 *)(*(u8 **)(data_021601e8+20)+0x108)&4))return;*(u32 *)(p+28)&=~64;}
-if(*(u32 *)(p+28)&128){if(!(*(u32 *)(data_02160244+0x7c)&4))return;*(u32 *)(p+28)&=~128;}
-if((*(u32 *)(p+28)&256) && data_021601d4){
-u8 *obj=*(u8 **)(data_021601e8+20);
-*(s32 *)(obj+256)+=1;
-if(*(s32 *)(obj+16)){
-func_020a994c(obj+76);func_020bb294(obj,one);
-*(u32 *)(obj+264)&=~8;
-if(*(s32 *)(obj+220)==0){data_021601d4=0;func_020b4cd8(256,0);}
-else{func_020a98ac(obj+76);*(u32 *)(obj+264)&=~4;*(u16 *)(obj+268)&=0xffbf;func_020b4cd8(32,one);data_021601d4=zero;func_0210cef8();}
-}
-}
-func_0210c9cc(script);return;
-cleanup:func_020b4c00(p);
+    u8 *task=data_02162880;
+    s32 one=1,zero=0;
+    u8 *script;
+    func_020b49f0(*(u8 **)(data_021601e8+12));
+    func_020b49f0(*(u8 **)(data_021601e8+16));
+    script=*(u8 **)(task + EVENT_TASK_SCRIPT);
+    if(*(s32 *)(script+8)!=0)goto cleanup;
+    if(*(u32 *)(task + EVENT_TASK_WAIT_FLAGS)&4)return;
+    if(*(s32 *)(task + EVENT_TASK_DELAY)){
+        *(s32 *)(task + EVENT_TASK_DELAY)-=data_02162820[0];
+        if(*(s32 *)(task + EVENT_TASK_DELAY)>0)return;
+        *(s32 *)(task + EVENT_TASK_DELAY)=zero;
+    }
+    if(*(u32 *)(task + EVENT_TASK_WAIT_FLAGS)&1){
+        if((*(u32 *)(data_02160c38+44)|*(u32 *)(data_02160c38+48)|*(u32 *)(data_02160c38+52))!=0)return;
+        *(u32 *)(task + EVENT_TASK_WAIT_FLAGS)&=~1;
+    }
+    if(*(u32 *)(task + EVENT_TASK_WAIT_FLAGS)&2){
+        if((*(u32 *)(task + EVENT_TASK_MOVE_STEP_X)|*(u32 *)(task + EVENT_TASK_MOVE_STEP_Y)|*(u32 *)(task + EVENT_TASK_MOVE_STEP_Z))!=0){
+            s32 *position=*(s32 **)(task + EVENT_TASK_MOVE_POSITION);
+            s32 signsBefore,signsAfter;
+            signsBefore=((*(s32 *)(task + EVENT_TASK_MOVE_TARGET_X)-position[0])>=0)|(((*(s32 *)(task + EVENT_TASK_MOVE_TARGET_Y)-position[1])>=0)<<1)|(((*(s32 *)(task + EVENT_TASK_MOVE_TARGET_Z)-position[2])>=0)<<2);
+            func_020020f8(position,task + EVENT_TASK_MOVE_STEP_X,position);
+            {
+                s32 *updatedPosition=*(s32 **)(task + EVENT_TASK_MOVE_POSITION);
+                signsAfter=((*(s32 *)(task + EVENT_TASK_MOVE_TARGET_X)-updatedPosition[0])>=0)|(((*(s32 *)(task + EVENT_TASK_MOVE_TARGET_Y)-updatedPosition[1])>=0)<<1)|(((*(s32 *)(task + EVENT_TASK_MOVE_TARGET_Z)-updatedPosition[2])>=0)<<2);
+                if(signsBefore==signsAfter)return;
+                updatedPosition[0]=*(s32 *)(task + EVENT_TASK_MOVE_TARGET_X);updatedPosition[1]=*(s32 *)(task + EVENT_TASK_MOVE_TARGET_Y);updatedPosition[2]=*(s32 *)(task + EVENT_TASK_MOVE_TARGET_Z);
+                *(s32 *)(task + EVENT_TASK_MOVE_STEP_X)=zero;*(s32 *)(task + EVENT_TASK_MOVE_STEP_Y)=zero;*(s32 *)(task + EVENT_TASK_MOVE_STEP_Z)=zero;return;
+            }
+        }
+        *(u32 *)(task + EVENT_TASK_WAIT_FLAGS)&=~2;
+    }
+    if(*(u32 *)(task + EVENT_TASK_WAIT_FLAGS)&8){
+        s32 animationReady=0;u32 actor=*(u32 *)(task + EVENT_TASK_ACTOR);
+        func_020dd9b4(actor,&animationReady);
+        if(!animationReady)return;
+        actor_set_anim_state(actor,task[EVENT_TASK_ANIM_STATE],zero);
+        *(u32 *)(task + EVENT_TASK_WAIT_FLAGS)&=~8;
+    }
+    if(*(u32 *)(task + EVENT_TASK_WAIT_FLAGS)&16){
+        s32 animationReady=0; s32 atStart=0;
+        func_020dd9b4(*(u32 *)(task + EVENT_TASK_ACTOR),&animationReady);
+        if(func_02117d80()==0)atStart=1;
+        if(task[EVENT_TASK_ANIM_STATE]==atStart)return;
+        *(u32 *)(task + EVENT_TASK_WAIT_FLAGS)&=~16;
+    }
+    if(*(u32 *)(task + EVENT_TASK_WAIT_FLAGS)&32){if(!(*(u32 *)(*(u8 **)(data_021601e8+20)+0x108)&4))return;*(u32 *)(task + EVENT_TASK_WAIT_FLAGS)&=~32;}
+    if(*(u32 *)(task + EVENT_TASK_WAIT_FLAGS)&64){if(!(*(u32 *)(*(u8 **)(data_021601e8+20)+0x108)&4))return;*(u32 *)(task + EVENT_TASK_WAIT_FLAGS)&=~64;}
+    if(*(u32 *)(task + EVENT_TASK_WAIT_FLAGS)&128){if(!(*(u32 *)(data_02160244+0x7c)&4))return;*(u32 *)(task + EVENT_TASK_WAIT_FLAGS)&=~128;}
+    if((*(u32 *)(task + EVENT_TASK_WAIT_FLAGS)&256) && data_021601d4){
+        u8 *message=*(u8 **)(data_021601e8+20);
+        *(s32 *)(message+256)+=1;
+        if(*(s32 *)(message+16)){
+            func_020a994c(message+76);func_020bb294(message,one);
+            *(u32 *)(message+264)&=~8;
+            if(*(s32 *)(message+220)==0){data_021601d4=0;func_020b4cd8(256,0);}
+            else{func_020a98ac(message+76);*(u32 *)(message+264)&=~4;*(u16 *)(message+268)&=0xffbf;func_020b4cd8(32,one);data_021601d4=zero;func_0210cef8();}
+        }
+    }
+    func_0210c9cc(script);return;
+    cleanup:func_020b4c00(task);
 }
 
 void func_020b52e0(u32 arg0) {
