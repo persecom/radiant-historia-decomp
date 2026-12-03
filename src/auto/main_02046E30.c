@@ -237,7 +237,8 @@ void func_02047278(u8 *arg0) {
     *(u8 **)(arg0 + 0xb0) = r5;
 }
 
-void func_02047490(void *arg0) {
+/* Unlink a field actor from its manager lists and release its scripts, attachments, and owned storage. */
+void func_02047490(void *actorObject) {
     extern void func_02047778(Obj_02046e30 *);
     extern void func_020ecaa4(void *);
     extern void *func_02044180(u16);
@@ -247,91 +248,91 @@ void func_02047490(void *arg0) {
     extern BOOL func_020f5364(void *, void *);
     extern u8 *data_02160a80;
     extern void *data_021600b8;
-    u8 *p = arg0;
-    void *zero = NULL;
-    u32 id;
-    u32 limit = 5000;
-    u8 *node;
-    u8 *next;
+    u8 *actor = actorObject;
+    void *nullPointer = NULL;
+    u32 actorId;
+    u32 eventTypeBase = 5000;
+    u8 *relatedNode;
+    u8 *pendingNode;
 
-    if (p == NULL) return;
-    if (*(void **)(p + 0x108) != NULL) {
-        func_020ecaa4(*(void **)(p + 0x108));
-        *(void **)(p + 0x108) = zero;
+    if (actor == NULL) return;
+    if (*(void **)(actor + 0x108) != NULL) {
+        func_020ecaa4(*(void **)(actor + 0x108));
+        *(void **)(actor + 0x108) = nullPointer;
     }
-    id = *(u16 *)(p + 0x8e);
-    if (id != 0 && id < 700) {
-        linked_list_remove((void **)((u8 *)gFieldMgr + 0x40), p);
-        linked_list_remove((void **)((u8 *)gFieldMgr + 0x64), p);
-    } else if (id > limit && id < limit + 1000) {
-        if (id > limit + 500) {
-            linked_list_remove((void **)((u8 *)gFieldMgr + 0x4c), p);
+    actorId = *(u16 *)(actor + 0x8e);
+    if (actorId != 0 && actorId < 700) {
+        linked_list_remove((void **)((u8 *)gFieldMgr + 0x40), actor);
+        linked_list_remove((void **)((u8 *)gFieldMgr + 0x64), actor);
+    } else if (actorId > eventTypeBase && actorId < eventTypeBase + 1000) {
+        if (actorId > eventTypeBase + 500) {
+            linked_list_remove((void **)((u8 *)gFieldMgr + 0x4c), actor);
         } else {
-            linked_list_remove((void **)((u8 *)gFieldMgr + 0x70), p);
+            linked_list_remove((void **)((u8 *)gFieldMgr + 0x70), actor);
         }
-        linked_list_remove((void **)((u8 *)gFieldMgr + 0x64), p);
-        if (*(u16 *)(p + 0x8e) == 5081) {
-            node = func_02044180(*(u16 *)(*(u8 **)(p + 0xd0) + 4));
-            if (node != NULL) {
-                linked_list_remove((void **)((u8 *)gFieldMgr + 0xb8), node);
-                if (node != NULL) func_0210c5dc(node);
+        linked_list_remove((void **)((u8 *)gFieldMgr + 0x64), actor);
+        if (*(u16 *)(actor + 0x8e) == 5081) {
+            relatedNode = func_02044180(*(u16 *)(*(u8 **)(actor + FIELD_ACTOR_AI) + 4));
+            if (relatedNode != NULL) {
+                linked_list_remove((void **)((u8 *)gFieldMgr + 0xb8), relatedNode);
+                if (relatedNode != NULL) func_0210c5dc(relatedNode);
             }
         }
-    } else if (id > 1000 && id < limit && id != 2000) {
-        linked_list_remove((void **)((u8 *)gFieldMgr + 0x40), p);
-        linked_list_remove((void **)((u8 *)gFieldMgr + 0x64), p);
-    } else if (id == 2000) {
-        linked_list_remove((void **)((u8 *)gFieldMgr + 0x40), p);
-    } else if (id > 10000 && id < 11009) {
-        linked_list_remove((void **)((u8 *)gFieldMgr + 0x70), p);
+    } else if (actorId > 1000 && actorId < eventTypeBase && actorId != 2000) {
+        linked_list_remove((void **)((u8 *)gFieldMgr + 0x40), actor);
+        linked_list_remove((void **)((u8 *)gFieldMgr + 0x64), actor);
+    } else if (actorId == 2000) {
+        linked_list_remove((void **)((u8 *)gFieldMgr + 0x40), actor);
+    } else if (actorId > 10000 && actorId < 11009) {
+        linked_list_remove((void **)((u8 *)gFieldMgr + 0x70), actor);
     }
-    id = *(u16 *)(p + 0x90);
-    if (id > 4000 && id < limit) {
-        linked_list_remove((void **)((u8 *)gFieldMgr + 0xd0), p);
+    actorId = *(u16 *)(actor + FIELD_ACTOR_ID);
+    if (actorId > 4000 && actorId < eventTypeBase) {
+        linked_list_remove((void **)((u8 *)gFieldMgr + 0xd0), actor);
     }
-    linked_list_remove((void **)(data_02160204 + 0xe8), p);
-    if (*(u8 **)(p + 0xd0) != NULL && (next = *(u8 **)(*(u8 **)(p + 0xd0) + 0x30)) != NULL) {
+    linked_list_remove((void **)(data_02160204 + 0xe8), actor);
+    if (*(u8 **)(actor + FIELD_ACTOR_AI) != NULL && (pendingNode = *(u8 **)(*(u8 **)(actor + FIELD_ACTOR_AI) + 0x30)) != NULL) {
         do {
-            node = *(u8 **)(next + 0x14);
-            linked_list_remove((void **)(*(u8 **)(p + 0xd0) + 0x30), next);
-            if (next != NULL) func_0210c5dc(next);
-            next = node;
-        } while (node != NULL);
+            relatedNode = *(u8 **)(pendingNode + 0x14);
+            linked_list_remove((void **)(*(u8 **)(actor + FIELD_ACTOR_AI) + 0x30), pendingNode);
+            if (pendingNode != NULL) func_0210c5dc(pendingNode);
+            pendingNode = relatedNode;
+        } while (relatedNode != NULL);
     }
-    if (*(u16 *)(p + 0x8e) != 2000) {
-        node = func_020ea0b8((u16)(*(u16 *)(p + 0x90) + 0xb9 + 0xb00));
-        if (node != NULL) {
-            linked_list_remove((void **)(data_02160a80 + 0x3c), node);
-            linked_list_remove((void **)(data_02160a80 + 0x48), node);
-            func_020ea164((void **)node);
+    if (*(u16 *)(actor + 0x8e) != 2000) {
+        relatedNode = func_020ea0b8((u16)(*(u16 *)(actor + FIELD_ACTOR_ID) + 0xb9 + 0xb00));
+        if (relatedNode != NULL) {
+            linked_list_remove((void **)(data_02160a80 + 0x3c), relatedNode);
+            linked_list_remove((void **)(data_02160a80 + 0x48), relatedNode);
+            func_020ea164((void **)relatedNode);
         }
     }
-    if (*(u32 *)(p + 0x80) & 1) {
-        if (*(void **)(p + 0x118) != NULL) {
-            func_0210c5dc(*(void **)(p + 0x118));
-            *(void **)(p + 0x118) = zero;
+    if (*(u32 *)(actor + 0x80) & 1) {
+        if (*(void **)(actor + 0x118) != NULL) {
+            func_0210c5dc(*(void **)(actor + 0x118));
+            *(void **)(actor + 0x118) = nullPointer;
         }
-        if (*(void **)(p + 0x128) != NULL) {
-            func_0210c5dc(*(void **)(p + 0x128));
-            *(void **)(p + 0x128) = zero;
-        }
-    }
-    if (*(void **)(p + 0xb0) != NULL) {
-        func_0207cc20((u32)*(void **)(p + 0xb0));
-        if (*(void **)(p + 0xb0) != NULL) {
-            func_0210c5dc(*(void **)(p + 0xb0));
-            *(void **)(p + 0xb0) = zero;
+        if (*(void **)(actor + 0x128) != NULL) {
+            func_0210c5dc(*(void **)(actor + 0x128));
+            *(void **)(actor + 0x128) = nullPointer;
         }
     }
-    if (*(void **)(p + 0xc4) != NULL) {
-        func_020f5364(data_021600b8, *(void **)(p + 0xc4));
+    if (*(void **)(actor + 0xb0) != NULL) {
+        func_0207cc20((u32)*(void **)(actor + 0xb0));
+        if (*(void **)(actor + 0xb0) != NULL) {
+            func_0210c5dc(*(void **)(actor + 0xb0));
+            *(void **)(actor + 0xb0) = nullPointer;
+        }
     }
-    if (*(void **)(p + 0xd0) != NULL) {
-        func_0210c5dc(*(void **)(p + 0xd0));
-        *(void **)(p + 0xd0) = zero;
+    if (*(void **)(actor + 0xc4) != NULL) {
+        func_020f5364(data_021600b8, *(void **)(actor + 0xc4));
     }
-    func_02047778((Obj_02046e30 *)p);
-    if (p != NULL) func_0210c5dc(p);
+    if (*(void **)(actor + FIELD_ACTOR_AI) != NULL) {
+        func_0210c5dc(*(void **)(actor + FIELD_ACTOR_AI));
+        *(void **)(actor + FIELD_ACTOR_AI) = nullPointer;
+    }
+    func_02047778((Obj_02046e30 *)actor);
+    if (actor != NULL) func_0210c5dc(actor);
 }
 
 void func_02047778(Obj_02046e30 *obj) {
