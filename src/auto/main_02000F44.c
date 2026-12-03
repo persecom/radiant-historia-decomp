@@ -170,64 +170,65 @@ s32 func_02001194(const Mtx43 *source, Mtx43 *destination)
 }
 
 #pragma opt_propagation off
-void func_02001508(const Mtx43 *a, const Mtx43 *b, Mtx43 *out)
+/* Concatenate Q20.12 affine matrices, allowing either input to be the destination. */
+void func_02001508(const Mtx43 *left, const Mtx43 *right, Mtx43 *destination)
 {
-  Mtx43 tmp;
-  Mtx43 *dst = out;
-  s32 x;
-  s32 y;
-  s32 z;
-  s32 t;
-  s32 t2;
-  s32 bx;
-  s32 by;
-  s32 bz;
-  if (out == b)
+  Mtx43 inPlaceResult;
+  Mtx43 *result = destination;
+  s32 rowX;
+  s32 rowY;
+  s32 rowZ;
+  s32 pendingElement;
+  s32 nextElement;
+  s32 columnX;
+  s32 columnY;
+  s32 columnZ;
+  if (destination == right)
   {
-    dst = &tmp;
+    result = &inPlaceResult;
   }
-  x = a->v[0];
-  y = a->v[1];
-  z = a->v[2];
-  dst->v[0] = (((((s64) x) * b->v[0]) + (((s64) y) * b->v[3])) + (((s64) z) * b->v[6])) >> 12;
-  dst->v[1] = (((((s64) x) * b->v[1]) + (((s64) y) * b->v[4])) + (((s64) z) * b->v[7])) >> 12;
-  bx = b->v[2];
-  by = b->v[5];
-  bz = b->v[8];
-  t = (((((s64) x) * bx) + (((s64) y) * by)) + (((s64) z) * bz)) >> 12;
-  x = a->v[3];
-  y = a->v[4];
-  z = a->v[5];
-  t2 = (((((s64) x) * bx) + (((s64) y) * by)) + (((s64) z) * bz)) >> 12;
-  dst->v[2] = t;
-  dst->v[5] = t2;
-  dst->v[4] = (((((s64) x) * b->v[1]) + (((s64) y) * b->v[4])) + (((s64) z) * b->v[7])) >> 12;
-  bx = b->v[0];
-  by = b->v[3];
-  bz = b->v[6];
-  t = (((((s64) x) * bx) + (((s64) y) * by)) + (((s64) z) * bz)) >> 12;
-  x = a->v[6];
-  y = a->v[7];
-  z = a->v[8];
-  t2 = (((((s64) x) * bx) + (((s64) y) * by)) + (((s64) z) * bz)) >> 12;
-  dst->v[3] = t;
-  dst->v[6] = t2;
-  dst->v[7] = (((((s64) x) * b->v[1]) + (((s64) y) * b->v[4])) + (((s64) z) * b->v[7])) >> 12;
-  t = (((((s64) x) * b->v[2]) + (((s64) y) * b->v[5])) + (((s64) z) * b->v[8])) >> 12;
-  y = a->v[10];
-  x = a->v[9];
-  z = a->v[11];
+  rowX = left->v[0];
+  rowY = left->v[1];
+  rowZ = left->v[2];
+  result->v[0] = (((((s64) rowX) * right->v[0]) + (((s64) rowY) * right->v[3])) + (((s64) rowZ) * right->v[6])) >> 12;
+  result->v[1] = (((((s64) rowX) * right->v[1]) + (((s64) rowY) * right->v[4])) + (((s64) rowZ) * right->v[7])) >> 12;
+  columnX = right->v[2];
+  columnY = right->v[5];
+  columnZ = right->v[8];
+  pendingElement = (((((s64) rowX) * columnX) + (((s64) rowY) * columnY)) + (((s64) rowZ) * columnZ)) >> 12;
+  rowX = left->v[3];
+  rowY = left->v[4];
+  rowZ = left->v[5];
+  nextElement = (((((s64) rowX) * columnX) + (((s64) rowY) * columnY)) + (((s64) rowZ) * columnZ)) >> 12;
+  result->v[2] = pendingElement;
+  result->v[5] = nextElement;
+  result->v[4] = (((((s64) rowX) * right->v[1]) + (((s64) rowY) * right->v[4])) + (((s64) rowZ) * right->v[7])) >> 12;
+  columnX = right->v[0];
+  columnY = right->v[3];
+  columnZ = right->v[6];
+  pendingElement = (((((s64) rowX) * columnX) + (((s64) rowY) * columnY)) + (((s64) rowZ) * columnZ)) >> 12;
+  rowX = left->v[6];
+  rowY = left->v[7];
+  rowZ = left->v[8];
+  nextElement = (((((s64) rowX) * columnX) + (((s64) rowY) * columnY)) + (((s64) rowZ) * columnZ)) >> 12;
+  result->v[3] = pendingElement;
+  result->v[6] = nextElement;
+  result->v[7] = (((((s64) rowX) * right->v[1]) + (((s64) rowY) * right->v[4])) + (((s64) rowZ) * right->v[7])) >> 12;
+  pendingElement = (((((s64) rowX) * right->v[2]) + (((s64) rowY) * right->v[5])) + (((s64) rowZ) * right->v[8])) >> 12;
+  rowY = left->v[10];
+  rowX = left->v[9];
+  rowZ = left->v[11];
   {
-    s64 value;
-    value = ((((s64) x) * b->v[2]) + (((s64) y) * b->v[5])) + (((s64) z) * b->v[8]);
-    dst->v[8] = t;
-    dst->v[11] = (s32)((s64)(u32)b->v[11] + (value >> 12));
+    s64 translationDot;
+    translationDot = ((((s64) rowX) * right->v[2]) + (((s64) rowY) * right->v[5])) + (((s64) rowZ) * right->v[8]);
+    result->v[8] = pendingElement;
+    result->v[11] = (s32)((s64)(u32)right->v[11] + (translationDot >> 12));
   }
-  dst->v[10] = b->v[10] + ((((((s64) x) * b->v[1]) + (((s64) y) * b->v[4])) + (((s64) z) * b->v[7])) >> 12);
-  dst->v[9] = b->v[9] + ((((((s64) x) * b->v[0]) + (((s64) y) * b->v[3])) + (((s64) z) * b->v[6])) >> 12);
-  if (dst == (&tmp))
+  result->v[10] = right->v[10] + ((((((s64) rowX) * right->v[1]) + (((s64) rowY) * right->v[4])) + (((s64) rowZ) * right->v[7])) >> 12);
+  result->v[9] = right->v[9] + ((((((s64) rowX) * right->v[0]) + (((s64) rowY) * right->v[3])) + (((s64) rowZ) * right->v[6])) >> 12);
+  if (result == (&inPlaceResult))
   {
-    *out = tmp;
+    *destination = inPlaceResult;
   }
 }
 #pragma opt_propagation on
