@@ -11,29 +11,9 @@
     extern u8 gSinCosTable[];
     extern u32 gLcgState[3];
 
-    typedef struct {
-        s32 x;
-        s32 y;
-        s32 z;
-        u8 pad0c[4];
-        volatile s16 scaleX;
-        volatile s16 scaleY;
-        s32 fxScaleX;
-        s32 fxScaleY;
-        u8 pad1c[0x12];
-        u8 phase;
-        u8 flag2f;
-        s32 active;
-    } Particle;
-
-    typedef struct {
-        s32 x;
-        s32 y;
-        u8 pad08[0x28];
-        u16 timer;
-        u8 pad32[0x16];
-        s32 finished;
-    } Effect;
+#include "oscillating_particle_effect.h"
+typedef OscillatingEffectParticle Particle;
+typedef OscillatingEffectState Effect;
 
 
 static inline u16 Random_02068ac4(u32 limit) {
