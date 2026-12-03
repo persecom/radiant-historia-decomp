@@ -110,59 +110,60 @@ void func_02001160(const Mtx43 *src, Mtx43 *dst, s32 x, s32 y, s32 z) {
 extern void func_02002028(s32);
 extern s32 func_02001ff4(void);
 extern void func_02008f24(const Mtx43 *, Mtx43 *);
-s32 func_02001194(const Mtx43 *a, Mtx43 *b)
+/* Invert a Q20.12 affine matrix, returning -1 if its basis is singular. */
+s32 func_02001194(const Mtx43 *source, Mtx43 *destination)
 {
-    Mtx43 tmp;
-    Mtx43 *p;
-    s32 det;
+    Mtx43 inPlaceResult;
+    Mtx43 *inverse;
+    s32 determinant;
     s32 det00, det01, det02;
     s32 c10, c20, c11, c21, c12, c22;
-    s32 inv;
+    s32 reciprocalDeterminant;
 
-    if (a == b) {
-        p = &tmp;
+    if (source == destination) {
+        inverse = &inPlaceResult;
     } else {
-        p = b;
+        inverse = destination;
     }
 
-    det00 = (((s64)a->v[4] * a->v[8] - (s64)a->v[5] * a->v[7]) + 0x800) >> 12;
-    det01 = (((s64)a->v[3] * a->v[8] - (s64)a->v[5] * a->v[6]) + 0x800) >> 12;
-    det02 = (((s64)a->v[3] * a->v[7] - (s64)a->v[4] * a->v[6]) + 0x800) >> 12;
+    det00 = (((s64)source->v[4] * source->v[8] - (s64)source->v[5] * source->v[7]) + FX_MATRIX_ROUND) >> FX_MATRIX_FRACTION_BITS;
+    det01 = (((s64)source->v[3] * source->v[8] - (s64)source->v[5] * source->v[6]) + FX_MATRIX_ROUND) >> FX_MATRIX_FRACTION_BITS;
+    det02 = (((s64)source->v[3] * source->v[7] - (s64)source->v[4] * source->v[6]) + FX_MATRIX_ROUND) >> FX_MATRIX_FRACTION_BITS;
 
-    det = (((s64)a->v[0] * det00 - (s64)a->v[1] * det01 + (s64)a->v[2] * det02) + 0x800) >> 12;
-    if (det == 0) {
+    determinant = (((s64)source->v[0] * det00 - (s64)source->v[1] * det01 + (s64)source->v[2] * det02) + FX_MATRIX_ROUND) >> FX_MATRIX_FRACTION_BITS;
+    if (determinant == 0) {
         return -1;
     }
 
-    func_02002028(det);
+    func_02002028(determinant);
 
-    c10 = ((s64)a->v[1] * a->v[8] - (s64)a->v[7] * a->v[2]) >> 12;
-    c20 = ((s64)a->v[1] * a->v[5] - (s64)a->v[4] * a->v[2]) >> 12;
-    c11 = ((s64)a->v[0] * a->v[8] - (s64)a->v[6] * a->v[2]) >> 12;
-    c21 = ((s64)a->v[0] * a->v[5] - (s64)a->v[3] * a->v[2]) >> 12;
+    c10 = ((s64)source->v[1] * source->v[8] - (s64)source->v[7] * source->v[2]) >> FX_MATRIX_FRACTION_BITS;
+    c20 = ((s64)source->v[1] * source->v[5] - (s64)source->v[4] * source->v[2]) >> FX_MATRIX_FRACTION_BITS;
+    c11 = ((s64)source->v[0] * source->v[8] - (s64)source->v[6] * source->v[2]) >> FX_MATRIX_FRACTION_BITS;
+    c21 = ((s64)source->v[0] * source->v[5] - (s64)source->v[3] * source->v[2]) >> FX_MATRIX_FRACTION_BITS;
 
-    inv = func_02001ff4();
+    reciprocalDeterminant = func_02001ff4();
 
-    p->v[0] = (s32)(((s64)inv * (s64)det00) >> 12);
-    p->v[1] = -(s32)(((s64)inv * c10) >> 12);
-    p->v[2] = (s32)(((s64)inv * c20) >> 12);
-    p->v[3] = -(s32)(((s64)inv * (s64)det01) >> 12);
-    p->v[4] = (s32)(((s64)inv * c11) >> 12);
-    p->v[5] = -(s32)(((s64)inv * c21) >> 12);
-    p->v[6] = (s32)(((s64)inv * (s64)det02) >> 12);
+    inverse->v[0] = (s32)(((s64)reciprocalDeterminant * (s64)det00) >> FX_MATRIX_FRACTION_BITS);
+    inverse->v[1] = -(s32)(((s64)reciprocalDeterminant * c10) >> FX_MATRIX_FRACTION_BITS);
+    inverse->v[2] = (s32)(((s64)reciprocalDeterminant * c20) >> FX_MATRIX_FRACTION_BITS);
+    inverse->v[3] = -(s32)(((s64)reciprocalDeterminant * (s64)det01) >> FX_MATRIX_FRACTION_BITS);
+    inverse->v[4] = (s32)(((s64)reciprocalDeterminant * c11) >> FX_MATRIX_FRACTION_BITS);
+    inverse->v[5] = -(s32)(((s64)reciprocalDeterminant * c21) >> FX_MATRIX_FRACTION_BITS);
+    inverse->v[6] = (s32)(((s64)reciprocalDeterminant * (s64)det02) >> FX_MATRIX_FRACTION_BITS);
 
-    c12 = ((s64)a->v[0] * a->v[7] - (s64)a->v[6] * a->v[1]) >> 12;
-    p->v[7] = -(s32)(((s64)inv * c12) >> 12);
+    c12 = ((s64)source->v[0] * source->v[7] - (s64)source->v[6] * source->v[1]) >> FX_MATRIX_FRACTION_BITS;
+    inverse->v[7] = -(s32)(((s64)reciprocalDeterminant * c12) >> FX_MATRIX_FRACTION_BITS);
 
-    c22 = ((s64)a->v[0] * a->v[4] - (s64)a->v[3] * a->v[1]) >> 12;
-    p->v[8] = (s32)(((s64)inv * c22) >> 12);
+    c22 = ((s64)source->v[0] * source->v[4] - (s64)source->v[3] * source->v[1]) >> FX_MATRIX_FRACTION_BITS;
+    inverse->v[8] = (s32)(((s64)reciprocalDeterminant * c22) >> FX_MATRIX_FRACTION_BITS);
 
-    p->v[9]  = -(s32)(((s64)p->v[0] * a->v[9] + (s64)p->v[3] * a->v[10] + (s64)p->v[6] * a->v[11]) >> 12);
-    p->v[10] = -(s32)(((s64)p->v[1] * a->v[9] + (s64)p->v[4] * a->v[10] + (s64)p->v[7] * a->v[11]) >> 12);
-    p->v[11] = -(s32)(((s64)p->v[2] * a->v[9] + (s64)p->v[5] * a->v[10] + (s64)p->v[8] * a->v[11]) >> 12);
+    inverse->v[9]  = -(s32)(((s64)inverse->v[0] * source->v[9] + (s64)inverse->v[3] * source->v[10] + (s64)inverse->v[6] * source->v[11]) >> FX_MATRIX_FRACTION_BITS);
+    inverse->v[10] = -(s32)(((s64)inverse->v[1] * source->v[9] + (s64)inverse->v[4] * source->v[10] + (s64)inverse->v[7] * source->v[11]) >> FX_MATRIX_FRACTION_BITS);
+    inverse->v[11] = -(s32)(((s64)inverse->v[2] * source->v[9] + (s64)inverse->v[5] * source->v[10] + (s64)inverse->v[8] * source->v[11]) >> FX_MATRIX_FRACTION_BITS);
 
-    if (p == &tmp) {
-        func_02008f24(&tmp, b);
+    if (inverse == &inPlaceResult) {
+        func_02008f24(&inPlaceResult, destination);
     }
 
     return 0;
