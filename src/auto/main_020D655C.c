@@ -11,13 +11,14 @@ extern void func_020bd2fc(u32, u16, u8, u8);
 extern void func_021093b0(void *);
 extern void func_020bd574(void);
 
-s32 func_020d655c(u8 *arg0, u8 *arg1)
+/* Identify actor/motion pairs that suppress the target-851 attached battle effect. */
+s32 func_020d655c(u8 *actor, u8 *action)
 {
-  int v = *((u16 *) (arg0 + 0x8e));
-  switch (v)
+  int actorId = *((u16 *) (actor + 0x8e));
+  switch (actorId)
   {
     case 1:
-      switch (*((u16 *) (arg1 + 0x18)))
+      switch (*((u16 *) (action + 0x18)))
     {
       case 7:
       case 0xa:
@@ -26,13 +27,13 @@ s32 func_020d655c(u8 *arg0, u8 *arg1)
     }
       break;
     case 0x15:
-      if ((*((u16 *) (arg1 + 0x18))) == 4)
+      if ((*((u16 *) (action + 0x18))) == 4)
     {
       return 1;
     }
       break;
     case 0x51:
-      switch (*((u16 *) (arg1 + 0x18)))
+      switch (*((u16 *) (action + 0x18)))
     {
       case 3:
       case 0xa:
@@ -46,7 +47,7 @@ s32 func_020d655c(u8 *arg0, u8 *arg1)
       break;
     case 0x1f:
     case 0x20:
-      switch (*((u16 *) (arg1 + 0x18)))
+      switch (*((u16 *) (action + 0x18)))
     {
       case 2:
       case 4:
@@ -59,13 +60,13 @@ s32 func_020d655c(u8 *arg0, u8 *arg1)
     }
       break;
     case 0x29:
-      if ((*((u16 *) (arg1 + 0x18))) == 0x12)
+      if ((*((u16 *) (action + 0x18))) == 0x12)
     {
       return 1;
     }
       break;
     case 0xb:
-      switch (*((u16 *) (arg1 + 0x18)))
+      switch (*((u16 *) (action + 0x18)))
     {
       case 2:
       case 9:
@@ -74,7 +75,7 @@ s32 func_020d655c(u8 *arg0, u8 *arg1)
     }
       break;
     case 0x5b:
-      if ((*((u16 *) (arg1 + 0x18))) == 0xb)
+      if ((*((u16 *) (action + 0x18))) == 0xb)
     {
       return 1;
     }
