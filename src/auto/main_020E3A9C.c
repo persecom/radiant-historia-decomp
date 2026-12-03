@@ -457,58 +457,82 @@ void func_020e441c(void)
 
 #pragma push
 #pragma opt_propagation off
-void func_020e47cc(TargetState *out,u8 *arg) {
-u8 *p=*(u8 **)(arg+8);
-u8 i=0;
-TargetState *dst=out;
-dst->flags=0;dst->active=0;
-if(p[6]==7 || p[6]==12){
-switch(p[7]){
-case 1:case 2:case 3:case 4:
-dst->flags|=1;dst->col=0;dst->row=0;dst->side=0;
-func_0202e568(*(u16 *)(p+0x38));return;
-case 5:case 6:case 9:case 11:
-dst->flags|=1;dst->col=0;dst->row=0;dst->side=1;dst->active=1;
-if(p[6]==12)func_0202e5d8(0xe00);else func_0202e5d8(*(u16 *)(p+0x38));
-return;
-}
-}else{
-switch(p[7]){
-case 1:case 2:case 3:case 4:case 8: {
-u8 *e=func_020de810();if(!e)return;
-e=*(u8 **)(e+0x128);
-if(e){
-s32 n=**(s8 **)(e+0x54);
-dst->col=2-n%3;dst->row=2-(n/3)%3;
-dst->side=i;
-}
-if(p[7]==8)dst->flags|=2;
-func_020e4c80(p,(u16)((2-(s8)dst->row)*3+(2-(s8)dst->col)));
-break;
-}
-case 5:case 6:case 9:case 11: {
-u8 *e;
-do {
-e=func_0202c920(i+9);
-if(e){
-e=*(u8 **)(e+0x128);
-dst->col=**(s8 **)(e+0x54)-9;dst->row=3;dst->side=1;break;
-}
-}while(++i<3);
-e=*(u8 **)(data_02160a6c+0xac);
-while(e){
-e[0x192]=0;*(u32 *)(e+0x80)&=~0x1000;
-func_0202eac4(1,*(u16 *)(e+0x8e));
-e=*(u8 **)(e+0x16c);
-}
-func_020e4c80(p,(u16)((s8)dst->col+9));break;
-}
-case 7: {
-u8 *e=func_020de844(i);if(!e)return;
-e=*(u8 **)(e+0x128);
-dst->col=**(s8 **)(e+0x54)-8;dst->row=3;dst->side=2;break;
-}
-}
-}
+void func_020e47cc(TargetState *target,u8 *action) {
+    /* Initialize the target cursor and actor highlights for the selected action. */
+    u8 *actionData=*(u8 **)(action+8);
+    u8 partyIndex=0;
+    TargetState *cursor=target;
+    cursor->flags=0;
+    cursor->active=0;
+    if(actionData[6]==7 || actionData[6]==12){
+        switch(actionData[7]){
+            case 1:case 2:case 3:case 4:
+            cursor->flags |= TARGET_GROUP_SELECTION;
+            cursor->col=0;
+            cursor->row=0;
+            cursor->side = TARGET_GRID_SIDE;
+            func_0202e568(*(u16 *)(actionData+0x38));
+            return;
+            case 5:case 6:case 9:case 11:
+            cursor->flags |= TARGET_GROUP_SELECTION;
+            cursor->col=0;
+            cursor->row=0;
+            cursor->side = TARGET_PARTY_SIDE;
+            cursor->active=1;
+            if(actionData[6]==12)func_0202e5d8(0xe00);
+            else func_0202e5d8(*(u16 *)(actionData+0x38));
+            return;
+        }
+    }
+    else{
+        switch(actionData[7]){
+            case 1:case 2:case 3:case 4:case 8: {
+                u8 *actor=func_020de810();
+                if(!actor)return;
+                actor=*(u8 **)(actor+0x128);
+                if(actor){
+                    s32 cellIndex=**(s8 **)(actor+0x54);
+                    cursor->col=2-cellIndex%3;
+                    cursor->row=2-(cellIndex/3)%3;
+                    cursor->side=partyIndex;
+                }
+                if(actionData[7]==8)cursor->flags |= TARGET_SPECIAL_SELECTION;
+                func_020e4c80(actionData,(u16)((2-(s8)cursor->row)*3+(2-(s8)cursor->col)));
+                break;
+            }
+            case 5:case 6:case 9:case 11: {
+                u8 *actor;
+                do {
+                    actor=func_0202c920(partyIndex+9);
+                    if(actor){
+                        actor=*(u8 **)(actor+0x128);
+                        cursor->col=**(s8 **)(actor+0x54)-9;
+                        cursor->row=3;
+                        cursor->side = TARGET_PARTY_SIDE;
+                        break;
+                    }
+                }
+                while(++partyIndex<3);
+                actor=*(u8 **)(data_02160a6c+0xac);
+                while(actor){
+                    actor[0x192]=0;
+                    *(u32 *)(actor+0x80)&=~0x1000;
+                    func_0202eac4(1,*(u16 *)(actor+0x8e));
+                    actor=*(u8 **)(actor+0x16c);
+                }
+                func_020e4c80(actionData,(u16)((s8)cursor->col+9));
+                break;
+            }
+            case 7: {
+                u8 *actor=func_020de844(partyIndex);
+                if(!actor)return;
+                actor=*(u8 **)(actor+0x128);
+                cursor->col=**(s8 **)(actor+0x54)-8;
+                cursor->row=3;
+                cursor->side = TARGET_OTHER_SIDE;
+                break;
+            }
+        }
+    }
 }
 #pragma pop
