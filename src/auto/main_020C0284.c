@@ -37,52 +37,53 @@ extern void update_field_objects(void);
 extern void func_0210d9e4(void *);
 extern void func_021167ac(void *, s32);
 extern void func_021167f0(void *, void *);
-void func_020c0284(s32 x, s32 y, s32 arg2, s32 value, s16 size) {
+/* Draw a right-aligned decimal battle value with size growth and a value-dependent texture band. */
+void func_020c0284(s32 x, s32 y, s32 depthOffset, s32 value, s16 sizeStep) {
     s32 divisor;
-    s16 index, width, height;
+    s16 digitIndex, width, height;
     s32 growth;
-    Unk20 buf = data_02143df4;
+    Unk20 quad = data_02143df4;
     *(volatile u32 *)0x40004a4 = 0x1f0080;
     if (value <= 6) {
-        func_020a3bbc(0x70);
+        func_020a3bbc(BATTLE_NUMBER_TEXTURE_0);
     } else if (value <= 12) {
-        func_020a3bbc(0x71);
+        func_020a3bbc(BATTLE_NUMBER_TEXTURE_1);
     } else if (value <= 18) {
-        func_020a3bbc(0x72);
+        func_020a3bbc(BATTLE_NUMBER_TEXTURE_2);
     } else if (value <= 24) {
-        func_020a3bbc(0x73);
+        func_020a3bbc(BATTLE_NUMBER_TEXTURE_3);
     } else {
-        func_020a3bbc(0x74);
+        func_020a3bbc(BATTLE_NUMBER_TEXTURE_4);
     }
-    buf.unk[1] = 0;
-    buf.unk[2] = 0;
-    growth = size * 3;
-    width = 15 + growth;
-    height = 16 + growth;
-    if (size == 0) {
-        buf.unk[3] = width;
-        buf.unk[4] = height;
+    quad.unk[UI_QUAD_SOURCE_X] = 0;
+    quad.unk[UI_QUAD_SOURCE_Y] = 0;
+    growth = sizeStep * BATTLE_NUMBER_GROWTH_STEP;
+    width = BATTLE_NUMBER_GLYPH_WIDTH + growth;
+    height = BATTLE_NUMBER_GLYPH_HEIGHT + growth;
+    if (sizeStep == 0) {
+        quad.unk[UI_QUAD_WIDTH] = width;
+        quad.unk[UI_QUAD_HEIGHT] = height;
     } else {
-        buf.unk[3] = 15;
-        buf.unk[4] = 16;
+        quad.unk[UI_QUAD_WIDTH] = BATTLE_NUMBER_GLYPH_WIDTH;
+        quad.unk[UI_QUAD_HEIGHT] = BATTLE_NUMBER_GLYPH_HEIGHT;
     }
-    buf.unk[7] = arg2 + 0x2bf;
-    buf.unk[8] = width;
-    buf.unk[9] = height;
+    quad.unk[UI_QUAD_Z] = depthOffset + BATTLE_NUMBER_DEPTH_BASE;
+    quad.unk[UI_QUAD_TEXTURE_WIDTH] = width;
+    quad.unk[UI_QUAD_TEXTURE_HEIGHT] = height;
     divisor = 1;
-    index = 0;
+    digitIndex = 0;
     do {
-        s16 current;
+        s16 digit;
         if (divisor == 1) {
-            current = value % 10;
+            digit = value % 10;
         } else {
-            current = (value / divisor) % 10;
+            digit = (value / divisor) % 10;
         }
-        buf.unk[1] = current * 15;
-        buf.unk[5] = x - index * width - ((s16)growth >> 1);
-        buf.unk[6] = y - ((s16)growth >> 1);
-        func_021098ac(&buf);
-        index++;
+        quad.unk[UI_QUAD_SOURCE_X] = digit * BATTLE_NUMBER_GLYPH_WIDTH;
+        quad.unk[UI_QUAD_X] = x - digitIndex * width - ((s16)growth >> 1);
+        quad.unk[UI_QUAD_Y] = y - ((s16)growth >> 1);
+        func_021098ac(&quad);
+        digitIndex++;
         divisor = (s16)divisor * (s16)10;
         if (value < divisor) {
             divisor = -1;
