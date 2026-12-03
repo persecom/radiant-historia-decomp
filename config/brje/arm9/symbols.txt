@@ -5406,7 +5406,7 @@ data_02143b50 kind:data(any) addr:0x02143b50
 data_02143c68 kind:data(any) addr:0x02143c68
 gTextboxSprite kind:data(any) addr:0x02143c7c
 data_02143c90 kind:data(any) addr:0x02143c90
-data_02143ca4 kind:data(any) addr:0x02143ca4
+gTextboxCapC kind:data(any) addr:0x02143ca4
 gTextboxCapA kind:data(any) addr:0x02143cbc
 gTextboxCapB kind:data(any) addr:0x02143cd4
 data_02143cec kind:data(any) addr:0x02143cec

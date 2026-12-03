@@ -7,7 +7,7 @@ typedef struct { s16 data[12]; } Unk_020bb558_12;
 #define ABS(x) ((x) >= 0 ? (x) : -(x))
 extern const Unk_020bbb1c_10 gTextboxSprite;
 extern const Unk_020bb558_24 gTextboxLeftLayout, gTextboxRightLayout;
-extern const Unk_020bb558_12 gTextboxCapA, gTextboxCapB, data_02143ca4;
+extern const Unk_020bb558_12 gTextboxCapA, gTextboxCapB, gTextboxCapC;
 extern const Unk_020bbb1c_18 data_02143d10;
 extern const Unk_020bbb1c_10 data_02143c90;
 extern const Unk_020bbb1c_18 data_02143cec;
@@ -85,7 +85,7 @@ void draw_textbox_frame(u8 *arg0) {
         func_021098ac(&other);
     }
     if (flags & 0x10) {
-        Unk_020bb558_12 buf = data_02143ca4;
+        Unk_020bb558_12 buf = gTextboxCapC;
         u16 idx = i * 6;
         other.data[1] = buf.data[idx];
         other.data[2] = buf.data[idx + 1];
