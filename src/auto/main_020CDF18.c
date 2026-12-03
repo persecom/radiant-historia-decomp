@@ -1,7 +1,7 @@
 /* 12 functions from 0x020CDCE8 to 0x020CEC8C (main), found by ds-decomp. */
 #include "common.h"
-typedef struct { s16 entries[12][14]; } SpriteTable12_020cdf18;
-typedef struct { s16 entries[11][14]; } SpriteTable11_020cdf18;
+typedef SaveMenuBaseSpriteTable SpriteTable12_020cdf18;
+typedef SaveMenuRowSpriteTable SpriteTable11_020cdf18;
 extern const SpriteTable12_020cdf18 data_021447c0;
 extern const SpriteTable11_020cdf18 data_0214468c;
 extern u32 data_02155c3c;
