@@ -301,42 +301,43 @@ void func_02127600(void *arg0) {
 
 extern void *func_02013858(void *, const void *, s32);
 void func_0212761c(s16 *src, s32 srcLen, s16 *dst, s32 dstLen) {
+    /* Resize a PCM16 block by crossfading overlapping sections, saturating the mix. */
     if (srcLen < dstLen) {
-        s32 diff = dstLen - srcLen;
-        s32 overlap = srcLen - diff;
-        s32 i;
-        for (i = 0; i < diff; i++) {
-            dst[i] = src[i];
+        s32 extension = dstLen - srcLen;
+        s32 overlap = srcLen - extension;
+        s32 sample;
+        for (sample = 0; sample < extension; sample++) {
+            dst[sample] = src[sample];
         }
-        for (i = 0; i < overlap; i++) {
-            s16 a = (s16)((overlap - i) * src[diff + i] / overlap);
-            s16 b = (s16)(i * src[i] / overlap);
-            s32 sum = a + b;
-            if (sum > 0x7fff) {
-                sum = 0x7fff;
-            } else if (sum < -0x8000) {
-                sum = -0x8000;
+        for (sample = 0; sample < overlap; sample++) {
+            s16 fadeOut = (s16)((overlap - sample) * src[extension + sample] / overlap);
+            s16 fadeIn = (s16)(sample * src[sample] / overlap);
+            s32 mixed = fadeOut + fadeIn;
+            if (mixed > PCM16_MAX) {
+                mixed = PCM16_MAX;
+            } else if (mixed < PCM16_MIN) {
+                mixed = PCM16_MIN;
             }
-            dst[diff + i] = sum;
+            dst[extension + sample] = mixed;
         }
-        for (i = 0; i < diff; i++) {
-            dst[srcLen + i] = src[overlap + i];
+        for (sample = 0; sample < extension; sample++) {
+            dst[srcLen + sample] = src[overlap + sample];
         }
     } else if (srcLen == dstLen) {
         func_02013858(dst, src, dstLen * 2);
     } else if (srcLen > dstLen) {
-        s32 diff = srcLen - dstLen;
-        s32 i;
-        for (i = 0; i < dstLen; i++) {
-            s16 a = (s16)(src[i] * (dstLen - i) / dstLen);
-            s16 b = (s16)(i * src[diff + i] / dstLen);
-            s32 sum = a + b;
-            if (sum > 0x7fff) {
-                sum = 0x7fff;
-            } else if (sum < -0x8000) {
-                sum = -0x8000;
+        s32 removed = srcLen - dstLen;
+        s32 sample;
+        for (sample = 0; sample < dstLen; sample++) {
+            s16 fadeOut = (s16)(src[sample] * (dstLen - sample) / dstLen);
+            s16 fadeIn = (s16)(sample * src[removed + sample] / dstLen);
+            s32 mixed = fadeOut + fadeIn;
+            if (mixed > PCM16_MAX) {
+                mixed = PCM16_MAX;
+            } else if (mixed < PCM16_MIN) {
+                mixed = PCM16_MIN;
             }
-            dst[i] = sum;
+            dst[sample] = mixed;
         }
     }
 }
