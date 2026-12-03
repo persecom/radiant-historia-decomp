@@ -15,6 +15,18 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Shared menu owns three node lists, twelve text rows, and ten message resources. */
+enum MenuOwnedResources {
+    MENU_OWNED_LIST_5F0 = 0x5f0, MENU_OWNED_LIST_5FC = 0x5fc,
+    MENU_OWNED_LIST_608 = 0x608,
+    MENU_OWNED_NODE_NEXT_30 = 0x30, MENU_OWNED_NODE_NEXT_0C = 0xc,
+    MENU_OWNED_TEXT_COUNT = 12, MENU_OWNED_TEXT_STRIDE = 0x50,
+    MENU_OWNED_TEXT_WIDGETS = 0x70, MENU_OWNED_TEXT_PRINTERS = 0x74,
+    MENU_OWNED_MESSAGE_COUNT = 10, MENU_OWNED_MESSAGES = 0x48,
+    MENU_OWNED_WIDGET_DESTROY = 0xc,
+    MENU_OWNED_UPDATE_TASK = 0x14, MENU_OWNED_RENDER_TASK = 0x28
+};
+
 /* Word indices in character resources and their texture/image proxy. */
 enum CharacterUploadLayout {
     CHARACTER_UPLOAD_TEXTURE = 0, CHARACTER_UPLOAD_MAIN_OBJ = 1,
