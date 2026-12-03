@@ -15,6 +15,11 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Equipment selection and touch-repeat state used by the equipment menu. */
+enum EquipmentMenuLayout { EQUIPMENT_MENU_SLOT = 0x2aa8 };
+enum EquipmentItemKind { EQUIPMENT_KIND_WEAPON = 1, EQUIPMENT_KIND_ARMOR = 2, EQUIPMENT_KIND_ACCESSORY = 3 };
+enum MenuTouchWord { MENU_TOUCH_TARGET = 0, MENU_TOUCH_FRAMES = 1, MENU_TOUCH_RELEASED = 2, MENU_TOUCH_REPEAT = 3 };
+
 /* Inventory menu list records are 100 bytes; item data begins four bytes in. */
 enum InventoryListLayout {
     INVENTORY_LIST_COUNT = 0x50d4,
