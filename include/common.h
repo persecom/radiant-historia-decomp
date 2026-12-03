@@ -28,6 +28,16 @@ enum BattleResultsConstants {
     BATTLE_RESULTS_ROW_HEIGHT = 56
 };
 
+enum BattleUnitLayout {
+    BATTLE_UNIT_HP = 4, BATTLE_UNIT_MAX_HP = 8,
+    BATTLE_UNIT_MP = 0xc, BATTLE_UNIT_MAX_MP = 0xe,
+    BATTLE_UNIT_STATUS_LIST = 0x60
+};
+enum BattleStatusId {
+    BATTLE_STATUS_REGENERATE_HP = 0x98,
+    BATTLE_STATUS_REGENERATE_MP = 0x99
+};
+
 enum BattleActorLayout {
     BATTLE_ACTOR_FLAGS = 0x80,
     BATTLE_ACTOR_UNIT_ID = 0x8c,
