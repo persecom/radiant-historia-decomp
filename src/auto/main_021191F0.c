@@ -194,41 +194,47 @@ void func_02119448(void *arg0, s32 arg1) {
     (*(Cb4_02119448 *)(sub + 0x3c))(p, sub, arg1, ctx);
 }
 
-void func_021194cc(u8 *arg0,s32 arg1,s32 arg2) {
-void *v=func_0211a4cc(data_0216f234.f8);
-u8 *p,*sub;
-void *ctx;
-if(v) ((Bits021194cc *)(arg0+0x3c))->palette=func_02118588(v,(u16)((*(u16 *)(arg0+0x3c)&0xf000)>>12));
-p=(u8 *)data_0216f234.f8;
-if(*(volatile u32 *)(p+0x84)){
-if(*(u32 *)(p+0x84)&1) ((Bits021194cc *)(arg0+0x3c))->mode=*(u16 *)(p+0x88);
-p=(u8 *)data_0216f234.f8;
-if(*(u32 *)(p+0x84)&2) ((Bits021194cc *)(arg0+0x3c))->palette=*(u16 *)(p+0x8a);
-p=(u8 *)data_0216f234.f8;
-if(*(u32 *)(p+0x84)&0x10) ((Bits021194cc *)(arg0+0x3c))->palette+=*(u16 *)(p+0x94);
-p=(u8 *)data_0216f234.f8;
-if(*(u32 *)(p+0x84)&4) {
-if(*(u32 *)(p+0x90)) *(u32 *)(arg0+0x38)|=0x1000;
-else *(u32 *)(arg0+0x38)&=~0x1000;
-}
-p=(u8 *)data_0216f234.f8;
-if(*(u32 *)(p+0x84)&8) {
-s32 pal = (*(volatile u16 *)(arg0 + 0x3c) & 0xf000) >> 12;
-*(u32 *)(arg0 + 0x38) = (*(u32 *)(p + 0x8c) << 10) | (*(u32 *)(arg0 + 0x38) & ~0xc00);
-*(u16 *)(arg0 + 0x3c) = (*(u16 *)(arg0 + 0x3c) & ~0xf000) | (pal << 12);
-}
-}
-p=(u8 *)data_0216f234.f8;
-sub=*(u8 **)(p+0x74);
-if(*(Cb5_02119694 *)(sub+0x40)==0)return;
-if(data_0216f234.f4==0) ctx=data_0216f3c4+data_0216f234.fc*0x18;
-else {
-s32 idx=data_0216f234.fc;
-*(volatile u32 *)(data_02155eb0+0x18)=*(volatile u32 *)(data_0216f3d4+idx*0x18);
-*(volatile u32 *)(data_02155eb0+0x1c)=*(volatile u32 *)(data_0216f3d8+idx*0x18);
-ctx=data_02155eb8;
-}
-(*(Cb5_02119694 *)(sub+0x40))(p,sub,arg1,arg2,ctx);
+/* Apply sprite palette and attribute overrides, then invoke its draw callback. */
+void func_021194cc(u8 *sprite, s32 callbackArg1, s32 callbackArg2) {
+    void *paletteMap = func_0211a4cc(data_0216f234.f8);
+    u8 *drawState, *callbacks;
+    void *drawContext;
+    if (paletteMap)
+        ((Bits021194cc *)(sprite+0x3c))->palette = func_02118588(paletteMap,(u16)((*(u16 *)(sprite+0x3c)&0xf000)>>12));
+    drawState = (u8 *)data_0216f234.f8;
+    if (*(volatile u32 *)(drawState+0x84)) {
+        if (*(u32 *)(drawState+0x84)&1)
+            ((Bits021194cc *)(sprite+0x3c))->mode = *(u16 *)(drawState+0x88);
+        drawState = (u8 *)data_0216f234.f8;
+        if (*(u32 *)(drawState+0x84)&2)
+            ((Bits021194cc *)(sprite+0x3c))->palette = *(u16 *)(drawState+0x8a);
+        drawState = (u8 *)data_0216f234.f8;
+        if (*(u32 *)(drawState+0x84)&0x10)
+            ((Bits021194cc *)(sprite+0x3c))->palette += *(u16 *)(drawState+0x94);
+        drawState = (u8 *)data_0216f234.f8;
+        if (*(u32 *)(drawState+0x84)&4) {
+            if (*(u32 *)(drawState+0x90)) *(u32 *)(sprite+0x38) |= 0x1000;
+            else *(u32 *)(sprite+0x38) &= ~0x1000;
+        }
+        drawState = (u8 *)data_0216f234.f8;
+        if (*(u32 *)(drawState+0x84)&8) {
+            s32 palette = (*(volatile u16 *)(sprite+0x3c)&0xf000)>>12;
+            *(u32 *)(sprite+0x38) = (*(u32 *)(drawState+0x8c)<<10) | (*(u32 *)(sprite+0x38)&~0xc00);
+            *(u16 *)(sprite+0x3c) = (*(u16 *)(sprite+0x3c)&~0xf000) | (palette<<12);
+        }
+    }
+    drawState = (u8 *)data_0216f234.f8;
+    callbacks = *(u8 **)(drawState+0x74);
+    if (*(Cb5_02119694 *)(callbacks+0x40)==0) return;
+    if (data_0216f234.f4==0)
+        drawContext = data_0216f3c4+data_0216f234.fc*0x18;
+    else {
+        s32 contextIndex = data_0216f234.fc;
+        *(volatile u32 *)(data_02155eb0+0x18) = *(volatile u32 *)(data_0216f3d4+contextIndex*0x18);
+        *(volatile u32 *)(data_02155eb0+0x1c) = *(volatile u32 *)(data_0216f3d8+contextIndex*0x18);
+        drawContext = data_02155eb8;
+    }
+    (*(Cb5_02119694 *)(callbacks+0x40))(drawState,callbacks,callbackArg1,callbackArg2,drawContext);
 }
 
 void func_02119694(void *arg0, s32 arg1, s32 arg2) {
