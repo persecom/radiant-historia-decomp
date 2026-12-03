@@ -173,34 +173,35 @@ void func_0208c788(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3) {
     }
 }
 
-void func_0208c8b8(s32 id) {
-Unk14 a=data_021413c8,b=data_021413b4,c=data_021413a0,d=data_0214138c;
-*(volatile u32 *)0x40004a4=0x1f00c0;
-func_020a3bbc(2);func_021098ac(&a);
-b.data[5]=(s16)a.data[5]+8;func_021098ac(&b);
-c.data[2]=id*13;
-if(id==2)c.data[2]=(id+1)*13;
-if(id==3)c.data[2]=(id-1)*13;
-if(id==5)c.data[2]=(id+1)*13;
-func_020a3bbc(3);func_021098ac(&c);
-a.data[4]=a.data[9]=8;
-a.data[5]=52;a.data[6]=29;
-func_020a3bbc(4);func_021098ac(&a);
-b.data[5]=(s16)a.data[5]+8;b.data[6]=29;
-b.data[4]=b.data[9]=8;
-func_021098ac(&b);
+void func_0208c8b8(s32 iconIndex) {
+    /* Draw the framed icon panel and select its label and icon from texture strips. */
+UiTexturedQuadWords leftPiece=data_021413c8,rightPiece=data_021413b4,label=data_021413a0,iconFrame=data_0214138c;
+REG_G3_POLYGON_ATTR=0x1f00c0;
+func_020a3bbc(2);func_021098ac(&leftPiece);
+rightPiece.data[UI_QUAD_X]=(s16)leftPiece.data[UI_QUAD_X]+8;func_021098ac(&rightPiece);
+label.data[UI_QUAD_SOURCE_Y]=iconIndex*13;
+if(iconIndex==2)label.data[UI_QUAD_SOURCE_Y]=(iconIndex+1)*13;
+if(iconIndex==3)label.data[UI_QUAD_SOURCE_Y]=(iconIndex-1)*13;
+if(iconIndex==5)label.data[UI_QUAD_SOURCE_Y]=(iconIndex+1)*13;
+func_020a3bbc(3);func_021098ac(&label);
+leftPiece.data[UI_QUAD_HEIGHT]=leftPiece.data[UI_QUAD_TEXTURE_HEIGHT]=8;
+leftPiece.data[UI_QUAD_X]=52;leftPiece.data[UI_QUAD_Y]=29;
+func_020a3bbc(4);func_021098ac(&leftPiece);
+rightPiece.data[UI_QUAD_X]=(s16)leftPiece.data[UI_QUAD_X]+8;rightPiece.data[UI_QUAD_Y]=29;
+rightPiece.data[UI_QUAD_HEIGHT]=rightPiece.data[UI_QUAD_TEXTURE_HEIGHT]=8;
+func_021098ac(&rightPiece);
 func_020a3bbc(5);
-a.data[1]=0;a.data[2]=0;
-a.data[3]=a.data[8]=16;
-a.data[4]=a.data[9]=14;a.data[5]=75;a.data[6]=34;
-func_021098ac(&a);
-b.data[1]=10;b.data[2]=0;b.data[3]=6;b.data[4]=b.data[9]=14;b.data[5]=91;b.data[6]=34;b.data[8]=200;
-func_021098ac(&b);
-func_020a3bbc(9);func_021098ac(&d);
-func_020a3bbc(id+10);
-b.data[5]=5;b.data[6]=4;b.data[1]=0;b.data[2]=0;
-b.data[3]=b.data[8]=32;b.data[4]=b.data[9]=32;b.data[7]=144;
-func_021098ac(&b);
+leftPiece.data[UI_QUAD_SOURCE_X]=0;leftPiece.data[UI_QUAD_SOURCE_Y]=0;
+leftPiece.data[UI_QUAD_WIDTH]=leftPiece.data[UI_QUAD_TEXTURE_WIDTH]=16;
+leftPiece.data[UI_QUAD_HEIGHT]=leftPiece.data[UI_QUAD_TEXTURE_HEIGHT]=14;leftPiece.data[UI_QUAD_X]=75;leftPiece.data[UI_QUAD_Y]=34;
+func_021098ac(&leftPiece);
+rightPiece.data[UI_QUAD_SOURCE_X]=10;rightPiece.data[UI_QUAD_SOURCE_Y]=0;rightPiece.data[UI_QUAD_WIDTH]=6;rightPiece.data[UI_QUAD_HEIGHT]=rightPiece.data[UI_QUAD_TEXTURE_HEIGHT]=14;rightPiece.data[UI_QUAD_X]=91;rightPiece.data[UI_QUAD_Y]=34;rightPiece.data[UI_QUAD_TEXTURE_WIDTH]=200;
+func_021098ac(&rightPiece);
+func_020a3bbc(9);func_021098ac(&iconFrame);
+func_020a3bbc(iconIndex+10);
+rightPiece.data[UI_QUAD_X]=5;rightPiece.data[UI_QUAD_Y]=4;rightPiece.data[UI_QUAD_SOURCE_X]=0;rightPiece.data[UI_QUAD_SOURCE_Y]=0;
+rightPiece.data[UI_QUAD_WIDTH]=rightPiece.data[UI_QUAD_TEXTURE_WIDTH]=32;rightPiece.data[UI_QUAD_HEIGHT]=rightPiece.data[UI_QUAD_TEXTURE_HEIGHT]=32;rightPiece.data[UI_QUAD_Z]=144;
+func_021098ac(&rightPiece);
 }
 
 void func_0208cb1c(void) {
