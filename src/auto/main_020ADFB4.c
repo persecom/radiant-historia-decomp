@@ -100,29 +100,30 @@ void func_020ae0f0(u32 arg0, s16 arg1, s32 arg2, s16 arg3, s16 arg4, s16 arg5)
 
 }
 
-void func_020ae180(u8 *p) {
-u8 i;
-*(u32 *)(p+316)=func_020a94b8(data_02150c38);
-*(u32 *)(p+320)=func_020a94b8(data_02150c40);
-*(u32 *)(p+324)=func_020a94b8(data_02150c54);
-*(u32 *)(p+328)=func_020a94b8(data_02150c68);
-*(u32 *)(p+332)=func_020a94b8(data_02150c70);
-for(i=0;i<5;i++){
-if(i!=0 && i!=3) *(u32 *)(p+i*0x50+0x16c)=func_020a8604(4,1);
-else *(u32 *)(p+i*0x50+0x16c)=func_020a84b8(4,1);
-func_020a8810(*(u32 *)(p+i*0x50+0x16c),22);
-func_020a9830(p+0x170+i*0x50,p+0x1a4+i*0x50,240,16,0,0);
-func_020a9610(p+0x1a4+i*0x50,*(u32 *)(p+i*4+0x13c),1,*(u32 *)(p+i*0x50+0x16c),0,0);
+void func_020ae180(u8 *shop) {
+/* Load shop messages and initialize the eight text widgets and printers. */
+u8 row;
+*(u32 *)(shop+SHOP_TEXT_RESOURCES)=func_020a94b8(data_02150c38);
+*(u32 *)(shop+SHOP_TEXT_HELP_RESOURCE)=func_020a94b8(data_02150c40);
+*(u32 *)(shop+SHOP_TEXT_HELP_ALT_RESOURCE)=func_020a94b8(data_02150c54);
+*(u32 *)(shop+SHOP_TEXT_NAME_RESOURCE)=func_020a94b8(data_02150c68);
+*(u32 *)(shop+SHOP_TEXT_WARNING_RESOURCE)=func_020a94b8(data_02150c70);
+for(row=0;row<SHOP_TEXT_RESOURCE_COUNT;row++){
+if(row!=0 && row!=3) *(u32 *)(shop+row*SHOP_TEXT_ROW_STRIDE+SHOP_TEXT_WIDGETS)=func_020a8604(4,1);
+else *(u32 *)(shop+row*SHOP_TEXT_ROW_STRIDE+SHOP_TEXT_WIDGETS)=func_020a84b8(4,1);
+func_020a8810(*(u32 *)(shop+row*SHOP_TEXT_ROW_STRIDE+SHOP_TEXT_WIDGETS),SHOP_TEXT_PALETTE);
+func_020a9830(shop+SHOP_TEXT_PRINTERS+row*SHOP_TEXT_ROW_STRIDE,shop+SHOP_TEXT_REQUESTS+row*SHOP_TEXT_ROW_STRIDE,SHOP_TEXT_WRAP_WIDTH,SHOP_TEXT_LINE_HEIGHT,0,0);
+func_020a9610(shop+SHOP_TEXT_REQUESTS+row*SHOP_TEXT_ROW_STRIDE,*(u32 *)(shop+row*4+SHOP_TEXT_RESOURCES),1,*(u32 *)(shop+row*SHOP_TEXT_ROW_STRIDE+SHOP_TEXT_WIDGETS),0,0);
 }
-*(u32 *)(p+0x2fc)=func_020a84b8(5,1);
-func_020a8810(*(u32 *)(p+0x2fc),22);
-func_020a9830(p+0x300,p+0x334,240,16,0,0);
-func_020a9610(p+0x334,*(u32 *)(p+0x14c),2,*(u32 *)(p+0x2fc),0,0);
-for(i=6;i<8;i++){
-*(u32 *)(p+i*0x50+0x16c)=func_020a8604(5,1);
-func_020a8810(*(u32 *)(p+i*0x50+0x16c),22);
-func_020a9830(p+0x170+i*0x50,p+0x1a4+i*0x50,240,16,0,0);
-func_020a9610(p+0x1a4+i*0x50,*(u32 *)(p+0x13c),1,*(u32 *)(p+i*0x50+0x16c),0,0);
+*(u32 *)(shop+SHOP_TEXT_WARNING_WIDGET)=func_020a84b8(5,1);
+func_020a8810(*(u32 *)(shop+SHOP_TEXT_WARNING_WIDGET),SHOP_TEXT_PALETTE);
+func_020a9830(shop+SHOP_TEXT_WARNING_PRINTER,shop+SHOP_TEXT_WARNING_REQUEST,SHOP_TEXT_WRAP_WIDTH,SHOP_TEXT_LINE_HEIGHT,0,0);
+func_020a9610(shop+SHOP_TEXT_WARNING_REQUEST,*(u32 *)(shop+SHOP_TEXT_WARNING_RESOURCE),2,*(u32 *)(shop+SHOP_TEXT_WARNING_WIDGET),0,0);
+for(row=6;row<SHOP_TEXT_ROW_COUNT;row++){
+*(u32 *)(shop+row*SHOP_TEXT_ROW_STRIDE+SHOP_TEXT_WIDGETS)=func_020a8604(5,1);
+func_020a8810(*(u32 *)(shop+row*SHOP_TEXT_ROW_STRIDE+SHOP_TEXT_WIDGETS),SHOP_TEXT_PALETTE);
+func_020a9830(shop+SHOP_TEXT_PRINTERS+row*SHOP_TEXT_ROW_STRIDE,shop+SHOP_TEXT_REQUESTS+row*SHOP_TEXT_ROW_STRIDE,SHOP_TEXT_WRAP_WIDTH,SHOP_TEXT_LINE_HEIGHT,0,0);
+func_020a9610(shop+SHOP_TEXT_REQUESTS+row*SHOP_TEXT_ROW_STRIDE,*(u32 *)(shop+SHOP_TEXT_RESOURCES),1,*(u32 *)(shop+row*SHOP_TEXT_ROW_STRIDE+SHOP_TEXT_WIDGETS),0,0);
 }
 }
 
