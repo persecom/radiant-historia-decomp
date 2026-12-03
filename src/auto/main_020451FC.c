@@ -53,12 +53,13 @@ extern void func_020a9544(void *arg0);
 extern void func_020a994c(void *arg0);
 extern void func_020a98a0(void *arg0);
 
+/* Boot the field scene: subsystems, Event archive, HUD widgets, and default player/NPC setup. */
 void field_scene_init(void)
 {
   s32 one;
   u8 *cur;
   u8 *next;
-  u8 *obj;
+  u8 *actor;
   u8 *p;
   s32 i;
   s32 off;
@@ -110,7 +111,7 @@ void field_scene_init(void)
   {
     if (data_02160204[0x7a] == 0)
     {
-      obj = func_02046f90(one, 0);
+      actor = func_02046f90(one, 0);
       p = func_020e9fe8(6001, 3001);
       *((s32 *) (p + 0x1c)) = 0;
       *((s32 *) (p + 0x20)) = 0;
@@ -121,13 +122,13 @@ void field_scene_init(void)
       *((s32 *) (p + 0x20)) = 0;
       *((s32 *) (p + 0x24)) = 0x32000;
       *((u32 *) (p + 0x18)) &= ~1;
-      *((u16 *) (obj + 0x92)) = 0;
-      *((s32 *) obj) = 0xd3000;
-      *((s32 *) (obj + 8)) = 0xc1000;
-      func_02052240(obj);
-      *((s32 *) (obj + 0x58)) = 0x1000;
-      func_020477dc(obj, 2, 0);
-      *((s32 *) (obj + 0x78)) = 3;
+      *((u16 *) (actor + 0x92)) = 0;
+      *((s32 *) actor) = 0xd3000;
+      *((s32 *) (actor + 8)) = 0xc1000;
+      func_02052240(actor);
+      *((s32 *) (actor + 0x58)) = 0x1000;
+      func_020477dc(actor, 2, 0);
+      *((s32 *) (actor + 0x78)) = 3;
     }
     else
     {
