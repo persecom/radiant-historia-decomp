@@ -241,56 +241,57 @@ void func_020c2824(u8 arg0, u8 arg1, u32 arg2, u16 arg3) {
     }
 }
 
-void func_020c2870(u8 id) {
-s16 count=0,sum=0,average,i,order;
-u8 *node=*(u8 **)(data_02160090+0x48),*next,*p;
+/* Rank a battle action group by speed, then randomly insert its bonus actions. */
+void func_020c2870(u8 groupId) {
+s16 memberCount=0,totalSpeed=0,averageSpeed,index,rank;
+u8 *entry=*(u8 **)(data_02160090+BATTLE_ORDER_ACTIVE_LIST),*nextEntry,*otherEntry;
 s32 zero=0,clear=0;
-while(node) {
-if(node[0]==id && !(*(u16 *)(node+24)&1)) { sum+=*(s16 *)(node+16);count++; }
-node=*(u8 **)(node+36);
+while(entry) {
+if(entry[0]==groupId && !(*(u16 *)(entry+BATTLE_ORDER_FLAGS)&1)) { totalSpeed+=*(s16 *)(entry+BATTLE_ORDER_SPEED);memberCount++; }
+entry=*(u8 **)(entry+BATTLE_ORDER_NEXT);
 }
-average=sum/count;
-for(i=0;i<20;i++) {
-node=func_020c2adc(id);
-if(node) {
-void *obj=*(void **)(node+4);
-*(s16 *)(node+22)=*(s16 *)(node+16)-average;
-if(*(volatile s16 *)(node+22)<0)*(s16 *)(node+22)=zero;
-func_020c32e8(obj,*(s16 *)(node+22),node[0]);
-node[26]=clear;*(s16 *)(node+22)=clear;
+averageSpeed=totalSpeed/memberCount;
+for(index=0;index<20;index++) {
+entry=func_020c2adc(groupId);
+if(entry) {
+void *actor=*(void **)(entry+BATTLE_ORDER_OBJECT);
+*(s16 *)(entry+BATTLE_ORDER_EXCESS_SPEED)=*(s16 *)(entry+BATTLE_ORDER_SPEED)-averageSpeed;
+if(*(volatile s16 *)(entry+BATTLE_ORDER_EXCESS_SPEED)<0)*(s16 *)(entry+BATTLE_ORDER_EXCESS_SPEED)=zero;
+func_020c32e8(actor,*(s16 *)(entry+BATTLE_ORDER_EXCESS_SPEED),entry[0]);
+entry[BATTLE_ORDER_NEEDS_NORMALIZATION]=clear;*(s16 *)(entry+BATTLE_ORDER_EXCESS_SPEED)=clear;
 }
 }
-order=1;
+rank=1;
 rank_next:
-node=func_020c2b20(id);
-if(node) {node[1]=order;order++;goto rank_next;}
-func_020c30b4(id,254);
-node=*(u8 **)(data_02160090+0x6c);
-while(node) {
-s16 insert;
-u16 range;
-u32 random,seed;
-next=*(u8 **)(node+36);
-linked_list_remove(data_02160090+0x6c,node);
-i=0;
-p=*(u8 **)(data_02160090+0x48);
-while(p) {if(p[0]==node[0])i++;p=*(u8 **)(p+36);}
-range=i+1;
+entry=func_020c2b20(groupId);
+if(entry) {entry[1]=rank;rank++;goto rank_next;}
+func_020c30b4(groupId,254);
+entry=*(u8 **)(data_02160090+BATTLE_ORDER_PENDING_LIST);
+while(entry) {
+s16 insertRank;
+u16 slotCount;
+u32 randomSlot,seed;
+nextEntry=*(u8 **)(entry+BATTLE_ORDER_NEXT);
+linked_list_remove(data_02160090+BATTLE_ORDER_PENDING_LIST,entry);
+index=0;
+otherEntry=*(u8 **)(data_02160090+BATTLE_ORDER_ACTIVE_LIST);
+while(otherEntry) {if(otherEntry[0]==entry[0])index++;otherEntry=*(u8 **)(otherEntry+BATTLE_ORDER_NEXT);}
+slotCount=index+1;
 seed=gLcgState[1]*gLcgState[0]+gLcgState[2];
 gLcgState[0]=seed;
-if(range)random=((seed>>16)*range)>>16;
-else random=seed>>16;
-insert=(u16)random+1;
-p=*(u8 **)(data_02160090+0x48);
-while(p) {
-if(p[0]==node[0] && p[1]>=insert)p[1]++;
-p=*(u8 **)(p+36);
+if(slotCount)randomSlot=((seed>>16)*slotCount)>>16;
+else randomSlot=seed>>16;
+insertRank=(u16)randomSlot+1;
+otherEntry=*(u8 **)(data_02160090+BATTLE_ORDER_ACTIVE_LIST);
+while(otherEntry) {
+if(otherEntry[0]==entry[0] && otherEntry[1]>=insertRank)otherEntry[1]++;
+otherEntry=*(u8 **)(otherEntry+BATTLE_ORDER_NEXT);
 }
-node[1]=insert;
-func_021167f0(data_02160090+0x48,node);
-node=next;
+entry[1]=insertRank;
+func_021167f0(data_02160090+BATTLE_ORDER_ACTIVE_LIST,entry);
+entry=nextEntry;
 }
-for(order=1;order<10;order++)func_020c2a98(id,order);
+for(rank=1;rank<10;rank++)func_020c2a98(groupId,rank);
 }
 
 void *func_020c2a98(u8 arg0, u32 arg1) {
