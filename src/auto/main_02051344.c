@@ -217,38 +217,39 @@ void actor_resolve_collisions(u8 *actor) {
     }
     *(u32 *)(actor + 0xac) |= 1;
 }
-void actor_resolve_prop_collisions(u8 *arg0) {
+/* Resolve collisions between an actor and field props; undo XY movement and record the hit. */
+void actor_resolve_prop_collisions(u8 *actor) {
     u8 *other = NULL;
-    u8 *info = NULL;
+    u8 *hit_info = NULL;
     s32 unused = 0;
-    s32 saved[3];
-    s32 diff[3];
-    info = *(u8 **)(arg0 + 0xb0);
-    saved[0] = *(s32 *)(arg0 + 0xc);
-    saved[1] = *(s32 *)(arg0 + 0x10);
-    saved[2] = *(s32 *)(arg0 + 0x14);
-    *(u32 *)(arg0 + 0xac) &= ~1;
+    s32 prev_pos[3];
+    s32 delta[3];
+    hit_info = *(u8 **)(actor + 0xb0);
+    prev_pos[0] = *(s32 *)(actor + 0xc);
+    prev_pos[1] = *(s32 *)(actor + 0x10);
+    prev_pos[2] = *(s32 *)(actor + 0x14);
+    *(u32 *)(actor + 0xac) &= ~1;
     for (other = *(u8 **)(gFieldMgr + 0x70); other; other = *(u8 **)(other + 0x17c)) {
         if (!check_active_02051344(other)) continue;
-        if (!check_id_0205196c(arg0, other)) continue;
-        if (check_hit_02051344(other, arg0)) {
-            diff[0] = *(s32 *)(arg0 + 0) - saved[0];
-            diff[2] = *(s32 *)(arg0 + 8) - saved[2];
-            *(s32 *)(arg0 + 0) -= diff[0];
-            *(s32 *)(arg0 + 8) -= diff[2];
-            if (*(u16 *)(info + 4) == 0) *(u16 *)(info + 4) = *(u16 *)(other + 0x90);
-            if (*(u16 *)(arg0 + 0x90) == 0) {
-                if ((*(u32 *)(arg0+0xac)&0x40)||(*(u32 *)(arg0+0xac)&0x80)) {
+        if (!check_id_0205196c(actor, other)) continue;
+        if (check_hit_02051344(other, actor)) {
+            delta[0] = *(s32 *)(actor + 0) - prev_pos[0];
+            delta[2] = *(s32 *)(actor + 8) - prev_pos[2];
+            *(s32 *)(actor + 0) -= delta[0];
+            *(s32 *)(actor + 8) -= delta[2];
+            if (*(u16 *)(hit_info + 4) == 0) *(u16 *)(hit_info + 4) = *(u16 *)(other + 0x90);
+            if (*(u16 *)(actor + 0x90) == 0) {
+                if ((*(u32 *)(actor+0xac)&0x40)||(*(u32 *)(actor+0xac)&0x80)) {
                     if (*(u16 *)((u8 *)data_02162908+4)==0) {
-                        *(u32 *)(arg0+0xac)&=~0x40;
-                        *(u32 *)(arg0+0xac)&=~0x80;
+                        *(u32 *)(actor+0xac)&=~0x40;
+                        *(u32 *)(actor+0xac)&=~0x80;
                     }
                 }
             }
-            if (*(u32 *)(arg0+0xd0)!=0) *(u8 *)(arg0+0xa4)|=(u8)4;
+            if (*(u32 *)(actor+0xd0)!=0) *(u8 *)(actor+0xa4)|=(u8)4;
         }
     }
-    *(u32 *)(arg0+0xac)|=1;
+    *(u32 *)(actor+0xac)|=1;
 }
 
 #pragma optimization_level 4
