@@ -20,6 +20,14 @@ typedef int BOOL;
 /* UserTrick.csv groups battle tricks into eight fixed-size character records. */
 /* Enemy battle tricks are 64-byte objects with an effect list at 0x2c. */
 /* Four-stage battle transition: approach, pause, presentation, and release. */
+/* Geometry command payloads use signed halfword coordinates and dimensions. */
+typedef struct BattleUiTexturedQuad { s16 v[10]; } BattleUiTexturedQuad;
+typedef struct BattleUiColorQuad { s16 v[7]; } BattleUiColorQuad;
+enum BattleResultsConstants {
+    BATTLE_RESULTS_MAX_LEVEL = 99,
+    BATTLE_RESULTS_ROW_HEIGHT = 56
+};
+
 enum BattleActorLayout {
     BATTLE_ACTOR_FLAGS = 0x80,
     BATTLE_ACTOR_UNIT_ID = 0x8c,
