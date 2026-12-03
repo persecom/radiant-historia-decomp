@@ -92,7 +92,7 @@ u8 *obj=NULL,*state;
 s32 result;
 func_02044e8c();
 data_02162870[0]=0;data_02162868[0]=1;data_0216bf84=0;
-func_0210968c(3,-16,1);func_02109790(3);func_020451fc();
+func_0210968c(3,-16,1);func_02109790(3);field_scene_init();
 state=(u8 *)func_02044f70();
 if(state) {
 if(*(s32 *)(state+4)==0x7d0)obj=func_020f52dc(data_021600b8,100,0x7d0);

@@ -53,7 +53,7 @@ extern void func_020a9544(void *arg0);
 extern void func_020a994c(void *arg0);
 extern void func_020a98a0(void *arg0);
 
-void func_020451fc(void)
+void field_scene_init(void)
 {
   s32 one;
   u8 *cur;
