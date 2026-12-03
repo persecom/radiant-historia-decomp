@@ -2,7 +2,7 @@
 #include "common.h"
 ;
 typedef struct { s32 v[9]; } Mtx33;
-typedef struct { s32 v[12]; } Mtx43;
+typedef FxAffineMatrix43 Mtx43;
 #include "fx_matrix44.h"
 
 typedef struct Mtx9 {
