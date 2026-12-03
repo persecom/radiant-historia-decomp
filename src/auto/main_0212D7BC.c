@@ -344,72 +344,107 @@ extern void func_02133300(void *,s32,s32);
 extern void func_02137f80(void *,s32,void *,void *);
 extern s32 func_0213363c(void *);
 extern s32 func_02133358(void *,s32,void *);
-void func_0212de3c(void *arg0) {
-s8 *p=arg0;
-void *obj=*(void **)(p+4);
-s32 zero=0;
-s32 status=func_021333e8(*(void **)(p+8));
-s32 b[2],c[2],a[2];
-s32 n,total;
-func_0212e57c();
-if(p[2]==1) {
-if(status==1) {
-p[2]=zero;func_0212e588();
-n=*(s32 *)(p+0x24);
-func_02137f80(p+0x28,n<<11,b,c);
-((void (*)(void *,s32,void *))(*(u32 **)obj)[8])(obj,1,b);
-((void (*)(void *,s32,void *))(*(u32 **)obj)[7])(obj,zero,c);
-*(s32 *)(p+0x38)+=n<<11;
-*(s32 *)(p+0x28)=zero;*(s32 *)(p+0x2c)=zero;
-*(s32 *)(p+0x5c)+=*(s32 *)(p+0x24);
-total=*(s32 *)(p+0x18);
-if(*(s32 *)(p+0x5c)==*(s32 *)(p+0x34)) {
-void (*cb)(void *)=*(void (**)(void *))(p+0x3c);
-if(cb) cb(*(void **)(p+0x40));
-}
-if(*(s32 *)(p+0x5c)>=total) p[1]=3;
-else if(*(u32 *)(p+0x60)<=(*(u32 *)(p+0x38)>>11) && *(u32 *)(p+0x60)<0xfffff) p[1]=3;
-*(s32 *)(p+0x50)=0;
-} else if(status==3) {
-p[2]=zero;func_0212e588();
-((void (*)(void *,s32,void *))(*(u32 **)obj)[7])(obj,zero,p+0x28);
-*(s32 *)(p+0x28)=zero;*(s32 *)(p+0x2c)=zero;
-if(func_0213363c(*(void **)(p+8))==0) p[1]=4;
-else if(data_021740d8[1]>=0 && *(s32 *)(p+0x50)>=data_021740d8[1]) p[1]=4;
-else if(*(s32 *)(p+0x50)<0x7fffffff) ++*(s32 *)(p+0x50);
-} else func_0212e588();
-} else func_0212e588();
-zero=0;
-if(p[1]==4)return;
-func_0212e57c();
-if(p[2]==0) {
-p[2]=1;*(s32 *)(p+0x28)=zero;*(s32 *)(p+0x2c)=zero;
-func_0212e588();
-if(p[0x48]==1 || p[0x4c]==1) {p[2]=zero;return;}
-if(*(s32 *)(p+0x18)==0) {p[2]=zero;*(s32 *)(p+0x24)=zero;p[1]=3;return;}
-if(!obj || !*(void **)obj) {p[2]=zero;func_0212de24();return;}
-n=((s32 (*)(void *,s32))(*(u32 **)obj)[9])(obj,zero);
-if(*(s32 *)(p+0x44)-n>=*(s32 *)(p+0x20)) {p[2]=zero;return;}
-((void (*)(void *,s32,s32,void *))(*(u32 **)obj)[6])(obj,zero,*(s32 *)(p+0x1c),a);
-n=a[1]/0x800;
-if(*(s32 *)(p+0x34)-*(s32 *)(p+0x5c)<=n) n=*(s32 *)(p+0x34)-*(s32 *)(p+0x5c);
-if(n>=*(s32 *)(p+0x18)-*(s32 *)(p+0x5c)) n=*(s32 *)(p+0x18)-*(s32 *)(p+0x5c);
-if(n>=*(s32 *)(p+0x30)) n=*(s32 *)(p+0x30);
-func_02133300(*(void **)(p+8),*(s32 *)(p+0xc)+*(s32 *)(p+0x5c),0);
-if(*(s32 *)(p+0x60)!=0xfffff) {
-s32 remain=*(s32 *)(p+0x60)-*(s32 *)(p+0x38)/0x800;
-if(n>=remain)n=remain;
-}
-*(s32 *)(p+0x24)=func_02133358(*(void **)(p+8),n,(void *)a[0]);
-*(s32 *)(p+0x28)=a[0];*(s32 *)(p+0x2c)=a[1];
-if(*(s32 *)(p+0x24)>0)return;
-((void (*)(void *,s32,void *))(*(u32 **)obj)[7])(obj,zero,p+0x28);
-*(s32 *)(p+0x28)=zero;*(s32 *)(p+0x2c)=zero;p[2]=zero;
-if(func_021333e8(*(void **)(p+8))!=3)return;
-if(func_0213363c(*(void **)(p+8))==0) {p[1]=4;return;}
-if(data_021740d8[1]>=0 && *(s32 *)(p+0x50)>=data_021740d8[1]) {p[1]=4;return;}
-if(*(s32 *)(p+0x50)<0x7fffffff) ++*(s32 *)(p+0x50);
-} else func_0212e588();
+/* Complete buffered sector reads, publish filled buffers, and issue the next bounded request or retry. */
+void func_0212de3c(void *readerState) {
+    s8 *reader=readerState;
+    void *destination=*(void **)(reader+BUFFERED_READ_DESTINATION);
+    s32 zero=0;
+    s32 fileStatus=func_021333e8(*(void **)(reader+BUFFERED_READ_FILE));
+    s32 completedBuffer[2],unusedBuffer[2],availableBuffer[2];
+    s32 sectorCount,totalSectors;
+    func_0212e57c();
+    if(reader[2]==1) {
+        if(fileStatus==1) {
+            reader[2]=zero;
+            func_0212e588();
+            sectorCount=*(s32 *)(reader+BUFFERED_READ_PENDING_SECTORS);
+            func_02137f80(reader+BUFFERED_READ_PENDING_BUFFER,sectorCount<<11,completedBuffer,unusedBuffer);
+            ((void (*)(void *,s32,void *))(*(u32 **)destination)[8])(destination,1,completedBuffer);
+            ((void (*)(void *,s32,void *))(*(u32 **)destination)[7])(destination,zero,unusedBuffer);
+            *(s32 *)(reader+BUFFERED_READ_COMPLETED_BYTES)+=sectorCount<<11;
+            *(s32 *)(reader+BUFFERED_READ_PENDING_BUFFER)=zero;
+            *(s32 *)(reader+BUFFERED_READ_PENDING_BYTES)=zero;
+            *(s32 *)(reader+BUFFERED_READ_COMPLETED_SECTORS)+=*(s32 *)(reader+BUFFERED_READ_PENDING_SECTORS);
+            totalSectors=*(s32 *)(reader+BUFFERED_READ_TOTAL_SECTORS);
+            if(*(s32 *)(reader+BUFFERED_READ_COMPLETED_SECTORS)==*(s32 *)(reader+BUFFERED_READ_NOTIFY_SECTOR)) {
+                void (*onBoundary)(void *)=*(void (**)(void *))(reader+BUFFERED_READ_CALLBACK);
+                if(onBoundary) onBoundary(*(void **)(reader+BUFFERED_READ_CALLBACK_CONTEXT));
+            }
+            if(*(s32 *)(reader+BUFFERED_READ_COMPLETED_SECTORS)>=totalSectors) reader[1]=3;
+            else if(*(u32 *)(reader+BUFFERED_READ_LIMIT)<=(*(u32 *)(reader+BUFFERED_READ_COMPLETED_BYTES)>>11) && *(u32 *)(reader+BUFFERED_READ_LIMIT)<BUFFERED_READ_NO_LIMIT) reader[1]=3;
+            *(s32 *)(reader+BUFFERED_READ_RETRY_COUNT)=0;
+        }
+        else if(fileStatus==3) {
+            reader[2]=zero;
+            func_0212e588();
+            ((void (*)(void *,s32,void *))(*(u32 **)destination)[7])(destination,zero,reader+BUFFERED_READ_PENDING_BUFFER);
+            *(s32 *)(reader+BUFFERED_READ_PENDING_BUFFER)=zero;
+            *(s32 *)(reader+BUFFERED_READ_PENDING_BYTES)=zero;
+            if(func_0213363c(*(void **)(reader+BUFFERED_READ_FILE))==0) reader[1]=4;
+            else if(data_021740d8[1]>=0 && *(s32 *)(reader+BUFFERED_READ_RETRY_COUNT)>=data_021740d8[1]) reader[1]=4;
+            else if(*(s32 *)(reader+BUFFERED_READ_RETRY_COUNT)<0x7fffffff) ++*(s32 *)(reader+BUFFERED_READ_RETRY_COUNT);
+        }
+        else func_0212e588();
+    }
+    else func_0212e588();
+    zero=0;
+    if(reader[1]==4)return;
+    func_0212e57c();
+    if(reader[2]==0) {
+        reader[2]=1;
+        *(s32 *)(reader+BUFFERED_READ_PENDING_BUFFER)=zero;
+        *(s32 *)(reader+BUFFERED_READ_PENDING_BYTES)=zero;
+        func_0212e588();
+        if(reader[BUFFERED_READ_PAUSED]==1 || reader[BUFFERED_READ_STOPPED]==1) {
+            reader[2]=zero;
+            return;
+        }
+        if(*(s32 *)(reader+BUFFERED_READ_TOTAL_SECTORS)==0) {
+            reader[2]=zero;
+            *(s32 *)(reader+BUFFERED_READ_PENDING_SECTORS)=zero;
+            reader[1]=3;
+            return;
+        }
+        if(!destination || !*(void **)destination) {
+            reader[2]=zero;
+            func_0212de24();
+            return;
+        }
+        sectorCount=((s32 (*)(void *,s32))(*(u32 **)destination)[9])(destination,zero);
+        if(*(s32 *)(reader+BUFFERED_READ_CAPACITY)-sectorCount>=*(s32 *)(reader+BUFFERED_READ_MIN_FREE)) {
+            reader[2]=zero;
+            return;
+        }
+        ((void (*)(void *,s32,s32,void *))(*(u32 **)destination)[6])(destination,zero,*(s32 *)(reader+BUFFERED_READ_BUFFER_REQUEST),availableBuffer);
+        sectorCount=availableBuffer[1]/BUFFERED_READ_SECTOR_SIZE;
+        if(*(s32 *)(reader+BUFFERED_READ_NOTIFY_SECTOR)-*(s32 *)(reader+BUFFERED_READ_COMPLETED_SECTORS)<=sectorCount) sectorCount=*(s32 *)(reader+BUFFERED_READ_NOTIFY_SECTOR)-*(s32 *)(reader+BUFFERED_READ_COMPLETED_SECTORS);
+        if(sectorCount>=*(s32 *)(reader+BUFFERED_READ_TOTAL_SECTORS)-*(s32 *)(reader+BUFFERED_READ_COMPLETED_SECTORS)) sectorCount=*(s32 *)(reader+BUFFERED_READ_TOTAL_SECTORS)-*(s32 *)(reader+BUFFERED_READ_COMPLETED_SECTORS);
+        if(sectorCount>=*(s32 *)(reader+BUFFERED_READ_MAX_BATCH)) sectorCount=*(s32 *)(reader+BUFFERED_READ_MAX_BATCH);
+        func_02133300(*(void **)(reader+BUFFERED_READ_FILE),*(s32 *)(reader+BUFFERED_READ_START_SECTOR)+*(s32 *)(reader+BUFFERED_READ_COMPLETED_SECTORS),0);
+        if(*(s32 *)(reader+BUFFERED_READ_LIMIT)!=BUFFERED_READ_NO_LIMIT) {
+            s32 remainingSectors=*(s32 *)(reader+BUFFERED_READ_LIMIT)-*(s32 *)(reader+BUFFERED_READ_COMPLETED_BYTES)/BUFFERED_READ_SECTOR_SIZE;
+            if(sectorCount>=remainingSectors)sectorCount=remainingSectors;
+        }
+        *(s32 *)(reader+BUFFERED_READ_PENDING_SECTORS)=func_02133358(*(void **)(reader+BUFFERED_READ_FILE),sectorCount,(void *)availableBuffer[0]);
+        *(s32 *)(reader+BUFFERED_READ_PENDING_BUFFER)=availableBuffer[0];
+        *(s32 *)(reader+BUFFERED_READ_PENDING_BYTES)=availableBuffer[1];
+        if(*(s32 *)(reader+BUFFERED_READ_PENDING_SECTORS)>0)return;
+        ((void (*)(void *,s32,void *))(*(u32 **)destination)[7])(destination,zero,reader+BUFFERED_READ_PENDING_BUFFER);
+        *(s32 *)(reader+BUFFERED_READ_PENDING_BUFFER)=zero;
+        *(s32 *)(reader+BUFFERED_READ_PENDING_BYTES)=zero;
+        reader[2]=zero;
+        if(func_021333e8(*(void **)(reader+BUFFERED_READ_FILE))!=3)return;
+        if(func_0213363c(*(void **)(reader+BUFFERED_READ_FILE))==0) {
+            reader[1]=4;
+            return;
+        }
+        if(data_021740d8[1]>=0 && *(s32 *)(reader+BUFFERED_READ_RETRY_COUNT)>=data_021740d8[1]) {
+            reader[1]=4;
+            return;
+        }
+        if(*(s32 *)(reader+BUFFERED_READ_RETRY_COUNT)<0x7fffffff) ++*(s32 *)(reader+BUFFERED_READ_RETRY_COUNT);
+    }
+    else func_0212e588();
 }
 
 extern char data_02156d80[];
