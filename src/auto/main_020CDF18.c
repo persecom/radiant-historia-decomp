@@ -106,185 +106,186 @@ void func_020cdf18(void) {
 }
 
 #pragma opt_schedule off
-void func_020ce170(s32 arg0, s32 arg1, s32 arg2) {
+/* Configure menu-panel widgets for save/party slot: sprites, digits, playtime, and portrait. */
+void func_020ce170(s32 panel, s32 slot_index, s32 mirrored) {
     U16x4_020ce170 tbl1 = data_02144650;
-    u8 *slot = data_02160238 + 0x710 + arg1 * 0x10;
-    u16 base = tbl1.v[arg0];
+    u8 *slot = data_02160238 + 0x710 + slot_index * 0x10;
+    u16 base = tbl1.v[panel];
     u16 idx = 0;
-    u8 active = 0;
-    u8 *p;
+    u8 occupied = 0;
+    u8 *widget;
     s32 i, k;
     U16x4_020ce170 tbl2;
     u16 base2;
     u16 base3;
     u16 j;
-    s32 a, b, c;
+    s32 hours, minutes, seconds;
     s16 y, x, x2;
     u8 *vobj;
 
     if (slot[0] != 0) {
-        active = 1;
+        occupied = 1;
     }
 
-    p = (u8 *)func_020cda08(2, base);
-    if (arg2 != 0) {
-        p[3] = 9;
+    widget = (u8 *)func_020cda08(2, base);
+    if (mirrored != 0) {
+        widget[3] = 9;
     } else {
-        p[3] = 8;
-    }
-
-    idx++;
-    p = (u8 *)func_020cda08(2, (u16)(base + idx));
-    *(u16 *)(p + 4) = 0;
-    *(u16 *)(p + 6) = 0;
-    *(u16 *)(p + 8) = 10;
-    *(u16 *)(p + 0xa) = 10;
-    *(u16 *)(p + 0x10) = 10;
-    *(u16 *)(p + 0x12) = 10;
-    if (arg2 != 0) {
-        p[3] = 10;
-    } else {
-        p[3] = 11;
-    }
-    p[2] = active;
-
-    idx++;
-    p = (u8 *)func_020cda08(2, (u16)(base + idx));
-    if (arg2 != 0) {
-        p[3] = 13;
-    } else {
-        p[3] = 12;
-    }
-    p[2] = active;
-
-    idx++;
-    p = (u8 *)func_020cda08(2, (u16)(base + idx));
-    if (arg2 != 0) {
-        p[3] = 14;
-    } else {
-        p[3] = 15;
-    }
-    p[2] = active;
-
-    idx++;
-    p = (u8 *)func_020cda08(2, (u16)(base + idx));
-    if (arg2 != 0) {
-        p[3] = 14;
-    } else {
-        p[3] = 15;
-    }
-    if (slot[1] != 0 && active != 0) {
-        p[2] = 1;
-    } else {
-        p[2] = 0;
+        widget[3] = 8;
     }
 
     idx++;
-    p = (u8 *)func_020cda08(2, (u16)(base + idx));
-    if (arg2 != 0) {
-        p[3] = 14;
+    widget = (u8 *)func_020cda08(2, (u16)(base + idx));
+    *(u16 *)(widget + 4) = 0;
+    *(u16 *)(widget + 6) = 0;
+    *(u16 *)(widget + 8) = 10;
+    *(u16 *)(widget + 0xa) = 10;
+    *(u16 *)(widget + 0x10) = 10;
+    *(u16 *)(widget + 0x12) = 10;
+    if (mirrored != 0) {
+        widget[3] = 10;
     } else {
-        p[3] = 15;
+        widget[3] = 11;
     }
-    if (slot[2] != 0 && active != 0) {
-        p[2] = 1;
+    widget[2] = occupied;
+
+    idx++;
+    widget = (u8 *)func_020cda08(2, (u16)(base + idx));
+    if (mirrored != 0) {
+        widget[3] = 13;
     } else {
-        p[2] = 0;
+        widget[3] = 12;
+    }
+    widget[2] = occupied;
+
+    idx++;
+    widget = (u8 *)func_020cda08(2, (u16)(base + idx));
+    if (mirrored != 0) {
+        widget[3] = 14;
+    } else {
+        widget[3] = 15;
+    }
+    widget[2] = occupied;
+
+    idx++;
+    widget = (u8 *)func_020cda08(2, (u16)(base + idx));
+    if (mirrored != 0) {
+        widget[3] = 14;
+    } else {
+        widget[3] = 15;
+    }
+    if (slot[1] != 0 && occupied != 0) {
+        widget[2] = 1;
+    } else {
+        widget[2] = 0;
     }
 
     idx++;
-    p = (u8 *)func_020cda08(2, (u16)(base + idx));
-    if (arg2 != 0) {
-        p[3] = 19;
+    widget = (u8 *)func_020cda08(2, (u16)(base + idx));
+    if (mirrored != 0) {
+        widget[3] = 14;
     } else {
-        p[3] = 18;
+        widget[3] = 15;
     }
-    p[2] = active;
+    if (slot[2] != 0 && occupied != 0) {
+        widget[2] = 1;
+    } else {
+        widget[2] = 0;
+    }
 
     idx++;
-    p = (u8 *)func_020cda08(2, (u16)(base + idx));
-    if (arg2 != 0) {
-        p[3] = 28;
+    widget = (u8 *)func_020cda08(2, (u16)(base + idx));
+    if (mirrored != 0) {
+        widget[3] = 19;
     } else {
-        p[3] = 29;
+        widget[3] = 18;
     }
-    p[2] = 0;
-    if (active != 0 && slot[7] != 0) {
-        p[2] = 1;
+    widget[2] = occupied;
+
+    idx++;
+    widget = (u8 *)func_020cda08(2, (u16)(base + idx));
+    if (mirrored != 0) {
+        widget[3] = 28;
+    } else {
+        widget[3] = 29;
+    }
+    widget[2] = 0;
+    if (occupied != 0 && slot[7] != 0) {
+        widget[2] = 1;
     }
 
     idx++;
     for (i = 0; i < 3; i++) {
-        p = (u8 *)func_020cda08(2, (u16)(base + idx));
+        widget = (u8 *)func_020cda08(2, (u16)(base + idx));
         if (slot[0] != 0 && slot[i] != 0) {
-            p[2] = 1;
-            p[3] = slot[i + 3] + 0x1d;
-            p[0x2b] = 1;
-            *(u16 *)(p + 0x28) = 0x29b0;
+            widget[2] = 1;
+            widget[3] = slot[i + 3] + 0x1d;
+            widget[0x2b] = 1;
+            *(u16 *)(widget + 0x28) = 0x29b0;
         } else {
-            p[2] = 0;
+            widget[2] = 0;
         }
         idx++;
     }
 
     tbl2 = data_02144670;
-    base2 = tbl2.v[arg0];
+    base2 = tbl2.v[panel];
     for (j = 0; j < 5; j++) {
-        p = func_020cdc8c((u16)(base2 + j), 2);
-        if (p != NULL) {
-            if (arg2 != 0) {
-                *(u16 *)(p + 0x1c) = 0x13;
+        widget = func_020cdc8c((u16)(base2 + j), 2);
+        if (widget != NULL) {
+            if (mirrored != 0) {
+                *(u16 *)(widget + 0x1c) = 0x13;
             } else {
-                *(u16 *)(p + 0x1c) = 0x12;
+                *(u16 *)(widget + 0x1c) = 0x12;
             }
-            p[2] = active;
+            widget[2] = occupied;
         }
     }
 
     k = 0;
-    base3 = ((volatile u16 *)&tbl2)[arg0];
+    base3 = ((volatile u16 *)&tbl2)[panel];
     for (; k < 3; k++) {
-        p = func_020cdc8c((u16)(k + base3), 2);
-        *(u32 *)(p + 4) = slot[k];
+        widget = func_020cdc8c((u16)(k + base3), 2);
+        *(u32 *)(widget + 4) = slot[k];
         if (slot[0] != 0 && slot[k] != 0) {
-            p[2] = 1;
+            widget[2] = 1;
         } else {
-            p[2] = 0;
+            widget[2] = 0;
         }
     }
 
-    func_020ceb74(&a, &b, &c, *(s32 *)(slot + 8));
-    p = func_020cdc8c((u16)(base2 + 3), 2);
-    *(s32 *)(p + 4) = a;
-    p = func_020cdc8c((u16)(base2 + 4), 2);
-    *(s32 *)(p + 4) = b;
+    func_020ceb74(&hours, &minutes, &seconds, *(s32 *)(slot + 8));
+    widget = func_020cdc8c((u16)(base2 + 3), 2);
+    *(s32 *)(widget + 4) = hours;
+    widget = func_020cdc8c((u16)(base2 + 4), 2);
+    *(s32 *)(widget + 4) = minutes;
 
-    x = (s16)(arg0 * 0x30 + 0x1e);
+    x = (s16)(panel * 0x30 + 0x1e);
     y = 0xf;
-    if (arg0 == 3) {
+    if (panel == 3) {
         y = 0x19;
         x = 0x4e;
     }
-    if (arg2 != 0) {
-        func_020a8810(*(void **)(data_02160238 + arg0 * 0x64 + 0x560), 0x13);
+    if (mirrored != 0) {
+        func_020a8810(*(void **)(data_02160238 + panel * 0x64 + 0x560), 0x13);
     } else {
-        func_020a8810(*(void **)(data_02160238 + arg0 * 0x64 + 0x560), 0x14);
+        func_020a8810(*(void **)(data_02160238 + panel * 0x64 + 0x560), 0x14);
     }
     {
-        u8 s6 = slot[6];
-        func_020ce664(arg0, 5, x, y, s6);
+        u8 portrait = slot[6];
+        func_020ce664(panel, 5, x, y, portrait);
     }
-    *(s32 *)(data_02160238 + arg0 * 0x64 + 0x5b8) = active;
+    *(s32 *)(data_02160238 + panel * 0x64 + 0x5b8) = occupied;
 
-    x2 = (s16)(arg0 * 0x30 + 0x28);
-    if (arg0 == 3) {
+    x2 = (s16)(panel * 0x30 + 0x28);
+    if (panel == 3) {
         x2 = 0x58;
     }
-    vobj = *(u8 **)(data_02160238 + arg0 * 4 + 0x6f0);
+    vobj = *(u8 **)(data_02160238 + panel * 4 + 0x6f0);
     ((void (*)(void *, s32))(*(void **)(vobj + 0x10)))(vobj, 0x19);
     ((void (*)(void *, s32))(*(void **)(vobj + 0x14)))(vobj, x2);
     ((void (*)(void *, s32))(*(void **)(vobj + 0x1c)))(vobj, 0x79);
-    func_020c738c(vobj, active, 1);
+    func_020c738c(vobj, occupied, 1);
 }
 void func_020ce664(s32 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4) {
     s32 idx = arg0 * 100;
