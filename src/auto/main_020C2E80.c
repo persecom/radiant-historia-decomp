@@ -1,5 +1,6 @@
 /* 24 functions from 0x020C2E80 to 0x020C3DF4 (main), found by ds-decomp. */
 #include "common.h"
+#include "ui_fade_sequence.h"
 extern u16 data_021626a8,data_021628f8;
 
 extern void *data_02155c3c;
@@ -378,89 +379,105 @@ void *func_020c3810(u16 arg0) {
 }
 
 extern void func_020c3da4(void *,u16,s32);
-void func_020c3850(u8 *self) {
-int five=5,zero=0,one=1;
-u8 *p;
-if(*(u32 *)(self+4)>=1 && *(u32 *)(self+4)<=6 && self[0x25]==0) {
-if((data_021626a8&1) || (data_021626a8&8) || data_021628f8!=0) self[0x25]=one;
-}
-if(self[0x25]==1 && *(u32 *)(self+4)<=6 && *(u32 *)(self+4)>=3) {
-*(u32 *)(self+4)=11; self[0x25]=2; *(u32 *)(data_02160140+0x4c)=one;
-}
-switch(*(u32 *)(self+4)) {
-case 0:
-func_020c3da4(func_020c3810(4),11,zero);
-func_020c3da4(func_020c3810(6),9,zero);
-(*(volatile s16 *)(self+0x1c))++;
-if(*(volatile s16 *)(self+0x1c)>2) {*(volatile s16 *)(self+0x1c)=zero; *(u32 *)(self+4)=one;}
-break;
-case 1:
-func_020c3da4(func_020c3810(0),3,zero);
-func_020c3da4(func_020c3810(5),11,zero);
-func_020c3da4(func_020c3810(3),1,zero);
-func_020c3da4(func_020c3810(7),9,zero);
-*(u32 *)(self+4)=2;
-break;
-case 2: {
-int step=1;
-if(self[0x25]==1) step=3;
-p=func_020c3810(5);
-step*=2;
-*(volatile s8 *)(p+0x18)-=(s8)step;
-if(*(volatile s8 *)(p+0x18)<=1) {
-func_020c3da4(p,1,1); *(u32 *)(self+4)=3;
-}
-p=func_020c3810(7);
-*(volatile s8 *)(p+0x18)-=(s8)step;
-if(*(volatile s8 *)(p+0x18)<=1) func_020c3da4(p,1,1);
-break;
-}
-case 3:
-(*(volatile s16 *)(self+0x1c))++;
-if(*(volatile s16 *)(self+0x1c)>70) {*(volatile s16 *)(self+0x1c)=zero; *(u32 *)(self+4)=4;}
-break;
-case 4:
-p=func_020c3810(5);
-*(volatile s8 *)(p+0x18)+=3;
-if(*(volatile s8 *)(p+0x18)>=2) func_020c3da4(p,1,0);
-if(*(volatile s8 *)(p+0x18)>=31) {
-*(volatile s8 *)(p+0x18)=31;
-func_020c3da4(func_020c3810(zero),3,one);
-func_020c3da4(func_020c3810(3),one,one);
-func_020c3da4(func_020c3810(one),3,zero);
-func_020c3da4(func_020c3810(2),one,zero);
-*(u32 *)(self+4)=five;
-}
-p=func_020c3810(7);
-*(volatile s8 *)(p+0x18)+=3;
-if(*(volatile s8 *)(p+0x18)>=2) func_020c3da4(p,1,0);
-if(*(volatile s8 *)(p+0x18)>=31) *(volatile s8 *)(p+0x18)=31;
-break;
-case 5:
-p=func_020c3810(5);
-*(volatile s8 *)(p+0x18)-=3;
-if(*(volatile s8 *)(p+0x18)<=1) {*(volatile s8 *)(p+0x18)=zero; func_020c3da4(p,1,1);}
-p=func_020c3810(7);
-*(volatile s8 *)(p+0x18)-=3;
-if(*(volatile s8 *)(p+0x18)<=1) {*(volatile s8 *)(p+0x18)=zero; func_020c3da4(p,1,1); *(u32 *)(self+4)=6;}
-break;
-case 6:
-(*(volatile s16 *)(self+0x1c))++;
-if(*(volatile s16 *)(self+0x1c)>70) {*(volatile s16 *)(self+0x1c)=zero; *(u32 *)(self+4)=11;}
-break;
-case 11:
-p=func_020c3810(5);
-*(volatile s8 *)(p+0x18)+=3;
-if(*(volatile s8 *)(p+0x18)>=31) *(volatile s8 *)(p+0x18)=31;
-func_020c3da4(p,1,0);
-p=func_020c3810(7);
-*(volatile s8 *)(p+0x18)+=3;
-if(*(volatile s8 *)(p+0x18)>=31) *(volatile s8 *)(p+0x18)=31;
-func_020c3da4(p,one,zero);
-(*(volatile s16 *)(self+0x1c))++;
-if(*(volatile s16 *)(self+0x1c)>16) {*(volatile s16 *)(self+0x1c)=zero; *(u32 *)(data_02160140+0x4c)=one;}
-break;
-}
+/* Advance paired UI fades and holds, allowing input to accelerate or finish the sequence. */
+void func_020c3850(u8 *sequence) {
+    int secondRevealState=5,zeroValue=0,oneValue=1;
+    u8 *element;
+    if(*(u32 *)(sequence+4)>=1 && *(u32 *)(sequence+4)<=6 && sequence[0x25]==0) {
+        if((data_021626a8&1) || (data_021626a8&8) || data_021628f8!=0) sequence[0x25]=oneValue;
+    }
+    if(sequence[0x25]==1 && *(u32 *)(sequence+4)<=6 && *(u32 *)(sequence+4)>=3) {
+        *(u32 *)(sequence+4)=11;
+        sequence[0x25]=2;
+        *(u32 *)(data_02160140+0x4c)=oneValue;
+    }
+    switch(*(u32 *)(sequence+4)) {
+        case UI_FADE_INITIAL_DELAY: func_020c3da4(func_020c3810(4),11,zeroValue);
+        func_020c3da4(func_020c3810(6),9,zeroValue);
+        (*(volatile s16 *)(sequence+0x1c))++;
+        if(*(volatile s16 *)(sequence+0x1c)>2) {
+            *(volatile s16 *)(sequence+0x1c)=zeroValue;
+            *(u32 *)(sequence+4)=oneValue;
+        }
+        break;
+        case UI_FADE_SETUP: func_020c3da4(func_020c3810(0),3,zeroValue);
+        func_020c3da4(func_020c3810(5),11,zeroValue);
+        func_020c3da4(func_020c3810(3),1,zeroValue);
+        func_020c3da4(func_020c3810(7),9,zeroValue);
+        *(u32 *)(sequence+4)=2;
+        break;
+        case UI_FADE_FIRST_REVEAL: {
+            int fadeStep=1;
+            if(sequence[0x25]==1) fadeStep=3;
+            element=func_020c3810(5);
+            fadeStep*=2;
+            *(volatile s8 *)(element+0x18)-=(s8)fadeStep;
+            if(*(volatile s8 *)(element+0x18)<=1) {
+                func_020c3da4(element,1,1);
+                *(u32 *)(sequence+4)=3;
+            }
+            element=func_020c3810(7);
+            *(volatile s8 *)(element+0x18)-=(s8)fadeStep;
+            if(*(volatile s8 *)(element+0x18)<=1) func_020c3da4(element,1,1);
+            break;
+        }
+        case UI_FADE_FIRST_HOLD: (*(volatile s16 *)(sequence+0x1c))++;
+        if(*(volatile s16 *)(sequence+0x1c)>70) {
+            *(volatile s16 *)(sequence+0x1c)=zeroValue;
+            *(u32 *)(sequence+4)=4;
+        }
+        break;
+        case UI_FADE_SWITCH_CONTENT: element=func_020c3810(5);
+        *(volatile s8 *)(element+0x18)+=3;
+        if(*(volatile s8 *)(element+0x18)>=2) func_020c3da4(element,1,0);
+        if(*(volatile s8 *)(element+0x18)>=UI_FADE_OPACITY_MAX) {
+            *(volatile s8 *)(element+0x18)=UI_FADE_OPACITY_MAX;
+            func_020c3da4(func_020c3810(zeroValue),3,oneValue);
+            func_020c3da4(func_020c3810(3),oneValue,oneValue);
+            func_020c3da4(func_020c3810(oneValue),3,zeroValue);
+            func_020c3da4(func_020c3810(2),oneValue,zeroValue);
+            *(u32 *)(sequence+4)=secondRevealState;
+        }
+        element=func_020c3810(7);
+        *(volatile s8 *)(element+0x18)+=3;
+        if(*(volatile s8 *)(element+0x18)>=2) func_020c3da4(element,1,0);
+        if(*(volatile s8 *)(element+0x18)>=UI_FADE_OPACITY_MAX) *(volatile s8 *)(element+0x18)=UI_FADE_OPACITY_MAX;
+        break;
+        case UI_FADE_SECOND_REVEAL: element=func_020c3810(5);
+        *(volatile s8 *)(element+0x18)-=3;
+        if(*(volatile s8 *)(element+0x18)<=1) {
+            *(volatile s8 *)(element+0x18)=zeroValue;
+            func_020c3da4(element,1,1);
+        }
+        element=func_020c3810(7);
+        *(volatile s8 *)(element+0x18)-=3;
+        if(*(volatile s8 *)(element+0x18)<=1) {
+            *(volatile s8 *)(element+0x18)=zeroValue;
+            func_020c3da4(element,1,1);
+            *(u32 *)(sequence+4)=6;
+        }
+        break;
+        case UI_FADE_SECOND_HOLD: (*(volatile s16 *)(sequence+0x1c))++;
+        if(*(volatile s16 *)(sequence+0x1c)>70) {
+            *(volatile s16 *)(sequence+0x1c)=zeroValue;
+            *(u32 *)(sequence+4)=11;
+        }
+        break;
+        case UI_FADE_FINISH: element=func_020c3810(5);
+        *(volatile s8 *)(element+0x18)+=3;
+        if(*(volatile s8 *)(element+0x18)>=UI_FADE_OPACITY_MAX) *(volatile s8 *)(element+0x18)=UI_FADE_OPACITY_MAX;
+        func_020c3da4(element,1,0);
+        element=func_020c3810(7);
+        *(volatile s8 *)(element+0x18)+=3;
+        if(*(volatile s8 *)(element+0x18)>=UI_FADE_OPACITY_MAX) *(volatile s8 *)(element+0x18)=UI_FADE_OPACITY_MAX;
+        func_020c3da4(element,oneValue,zeroValue);
+        (*(volatile s16 *)(sequence+0x1c))++;
+        if(*(volatile s16 *)(sequence+0x1c)>16) {
+            *(volatile s16 *)(sequence+0x1c)=zeroValue;
+            *(u32 *)(data_02160140+0x4c)=oneValue;
+        }
+        break;
+    }
 }
 
 void *func_020c3c78(void) {
