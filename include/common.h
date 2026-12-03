@@ -15,6 +15,18 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Field UI state begins with eight scheduler nodes, each callback followed by its priority. */
+enum FieldUiInitializationLayout {
+    FIELD_UI_STATE_SIZE = 0x4a1c,
+    FIELD_UI_MAIN_TASK_PRIORITY = 0x3f3,
+    FIELD_UI_INPUT_TASK_PRIORITY = 0x3ec,
+    FIELD_UI_RENDER_TASK_PRIORITY = 0x3f8,
+    FIELD_UI_OVERLAY_TASK_PRIORITY = 0x3e8,
+    FIELD_UI_LIST_A8 = 0xa8, FIELD_UI_ENTRIES = 0xb4,
+    FIELD_UI_LIST_1D4 = 0x1d4, FIELD_UI_LIST_134 = 0x134, FIELD_UI_LIST_140 = 0x140,
+    FIELD_UI_WIDGET = 0x1c0, FIELD_UI_SAVED_D6 = 0x1ba
+};
+
 /* Requested hit phases: normal, accumulation, then application of the accumulated total. */
 enum BattleRequestedHitMode {
     BATTLE_HIT_MODE_NORMAL = 2,
