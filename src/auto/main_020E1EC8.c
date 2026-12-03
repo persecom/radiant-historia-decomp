@@ -357,101 +357,102 @@ void func_020e2834(u8 *arg0, u32 arg1, u32 arg2) {
 }
 
 extern u32 gLcgState[3];
+/* Slide and shake battle party sprites while advancing their shared flash animation. */
 void func_020e291c(void) {
-    u8 *g = (u8 *)data_02160a74[0];
-    u8 *p = *(u8 **)(g + 0x40);
-    s32 flag = 1;
+    u8 *battleUi = (u8 *)data_02160a74[0];
+    u8 *node = *(u8 **)(battleUi + BATTLE_PARTY_STRIP_NODES);
+    s32 advanceFlash = 1;
 
-    while (p != NULL) {
-        if (*(*(u8 **)(p + 0x1c) + 0x29) == 1) {
-            flag = 1;
+    while (node != NULL) {
+        if (*(*(u8 **)(node + BATTLE_PARTY_NODE_SPRITE) + 0x29) == 1) {
+            advanceFlash = 1;
         }
-        p = *(u8 **)(p + 0x24);
+        node = *(u8 **)(node + BATTLE_PARTY_NODE_NEXT);
     }
 
-    if (flag != 0) {
-        *(s8 *)(g + 0x1e5) += 1;
-        if (*(s8 *)(g + 0x1e5) < 0x5a) {
-            *(s8 *)(g + 0x1e4) += 1;
-            *(s8 *)(g + 0x1e4) = *(s8 *)(g + 0x1e4) % 4;
+    if (advanceFlash != 0) {
+        *(s8 *)(battleUi + BATTLE_PARTY_STRIP_FLASH_TIMER) += 1;
+        if (*(s8 *)(battleUi + BATTLE_PARTY_STRIP_FLASH_TIMER) < 0x5a) {
+            *(s8 *)(battleUi + BATTLE_PARTY_STRIP_FLASH_FRAME) += 1;
+            *(s8 *)(battleUi + BATTLE_PARTY_STRIP_FLASH_FRAME) = *(s8 *)(battleUi + BATTLE_PARTY_STRIP_FLASH_FRAME) % 4;
         } else {
-            *(s8 *)(g + 0x1e5) = 0;
-            *(s8 *)(g + 0x1e4) = 0;
-            for (p = *(u8 **)(g + 0x40); p != NULL; p = *(u8 **)(p + 0x24)) {
-                *(*(u8 **)(p + 0x1c) + 0x29) = 0;
+            *(s8 *)(battleUi + BATTLE_PARTY_STRIP_FLASH_TIMER) = 0;
+            *(s8 *)(battleUi + BATTLE_PARTY_STRIP_FLASH_FRAME) = 0;
+            for (node = *(u8 **)(battleUi + BATTLE_PARTY_STRIP_NODES); node != NULL; node = *(u8 **)(node + BATTLE_PARTY_NODE_NEXT)) {
+                *(*(u8 **)(node + BATTLE_PARTY_NODE_SPRITE) + 0x29) = 0;
             }
         }
     } else {
-        *(s8 *)(g + 0x1e4) = 0;
-        *(s8 *)(g + 0x1e5) = 0;
+        *(s8 *)(battleUi + BATTLE_PARTY_STRIP_FLASH_FRAME) = 0;
+        *(s8 *)(battleUi + BATTLE_PARTY_STRIP_FLASH_TIMER) = 0;
     }
 
-    for (p = *(u8 **)(g + 0x40); p != NULL; p = *(u8 **)(p + 0x24)) {
-        u8 *q = *(u8 **)(p + 0x1c);
-        s32 mode = *(s32 *)(p + 0);
+    for (node = *(u8 **)(battleUi + BATTLE_PARTY_STRIP_NODES); node != NULL; node = *(u8 **)(node + BATTLE_PARTY_NODE_NEXT)) {
+        u8 *sprite = *(u8 **)(node + BATTLE_PARTY_NODE_SPRITE);
+        s32 mode = *(s32 *)(node + 0);
         if (mode == 0) {
-            if (*(s16 *)(p + 0xc) != 0x9e) {
-                if (*(s16 *)(p + 0xc) > 0x9e) {
-                    *(s16 *)(p + 0xc) -= 10;
-                    if (*(s16 *)(p + 0xc) < 0x9e) {
-                        *(s16 *)(p + 0xc) = 0x9e;
+            if (*(s16 *)(node + 0xc) != BATTLE_PARTY_Y_NORMAL) {
+                if (*(s16 *)(node + 0xc) > BATTLE_PARTY_Y_NORMAL) {
+                    *(s16 *)(node + 0xc) -= 10;
+                    if (*(s16 *)(node + 0xc) < BATTLE_PARTY_Y_NORMAL) {
+                        *(s16 *)(node + 0xc) = BATTLE_PARTY_Y_NORMAL;
                     }
-                } else if (*(s16 *)(p + 0xc) < 0x9e) {
-                    *(s16 *)(p + 0xc) += 10;
-                    if (*(s16 *)(p + 0xc) > 0x9e) {
-                        *(s16 *)(p + 0xc) = 0x9e;
+                } else if (*(s16 *)(node + 0xc) < BATTLE_PARTY_Y_NORMAL) {
+                    *(s16 *)(node + 0xc) += 10;
+                    if (*(s16 *)(node + 0xc) > BATTLE_PARTY_Y_NORMAL) {
+                        *(s16 *)(node + 0xc) = BATTLE_PARTY_Y_NORMAL;
                     }
                 }
             }
         } else if (mode == 1) {
-            if (*(s16 *)(p + 0xc) < 0xc1) {
-                *(s16 *)(p + 0xc) += 10;
-                if (*(s16 *)(p + 0xc) > 0xc1) {
-                    *(s16 *)(p + 0xc) = 0xc1;
+            if (*(s16 *)(node + 0xc) < BATTLE_PARTY_Y_HIDDEN) {
+                *(s16 *)(node + 0xc) += 10;
+                if (*(s16 *)(node + 0xc) > BATTLE_PARTY_Y_HIDDEN) {
+                    *(s16 *)(node + 0xc) = BATTLE_PARTY_Y_HIDDEN;
                 }
             }
         } else if (mode == 2) {
-            if (*(s16 *)(p + 0xc) > 0x94) {
-                *(s16 *)(p + 0xc) -= 10;
-                if (*(s16 *)(p + 0xc) < 0x94) {
-                    *(s16 *)(p + 0xc) = 0x94;
+            if (*(s16 *)(node + 0xc) > BATTLE_PARTY_Y_RAISED) {
+                *(s16 *)(node + 0xc) -= 10;
+                if (*(s16 *)(node + 0xc) < BATTLE_PARTY_Y_RAISED) {
+                    *(s16 *)(node + 0xc) = BATTLE_PARTY_Y_RAISED;
                 }
             }
         } else if (mode == 3) {
-            if (*(s16 *)(p + 0xc) != 0x9e) {
-                if (*(s16 *)(p + 0xc) > 0x9e) {
-                    *(s16 *)(p + 0xc) -= 10;
-                    if (*(s16 *)(p + 0xc) < 0x9e) {
-                        *(s16 *)(p + 0xc) = 0x9e;
+            if (*(s16 *)(node + 0xc) != BATTLE_PARTY_Y_NORMAL) {
+                if (*(s16 *)(node + 0xc) > BATTLE_PARTY_Y_NORMAL) {
+                    *(s16 *)(node + 0xc) -= 10;
+                    if (*(s16 *)(node + 0xc) < BATTLE_PARTY_Y_NORMAL) {
+                        *(s16 *)(node + 0xc) = BATTLE_PARTY_Y_NORMAL;
                     }
-                } else if (*(s16 *)(p + 0xc) < 0x9e) {
-                    *(s16 *)(p + 0xc) += 10;
-                    if (*(s16 *)(p + 0xc) > 0x9e) {
-                        *(s16 *)(p + 0xc) = 0x9e;
+                } else if (*(s16 *)(node + 0xc) < BATTLE_PARTY_Y_NORMAL) {
+                    *(s16 *)(node + 0xc) += 10;
+                    if (*(s16 *)(node + 0xc) > BATTLE_PARTY_Y_NORMAL) {
+                        *(s16 *)(node + 0xc) = BATTLE_PARTY_Y_NORMAL;
                     }
                 }
             }
         }
-        *(s16 *)(p + 0x10) = 0;
-        *(s16 *)(p + 0x12) = 0;
-        if (*(s16 *)(p + 8) != 0) {
+        *(s16 *)(node + 0x10) = 0;
+        *(s16 *)(node + 0x12) = 0;
+        if (*(s16 *)(node + BATTLE_PARTY_NODE_SHAKE_TIMER) != 0) {
             u32 seed;
-            *(s16 *)(p + 8) -= 1;
+            *(s16 *)(node + BATTLE_PARTY_NODE_SHAKE_TIMER) -= 1;
             seed = gLcgState[1] * gLcgState[0] + gLcgState[2];
             gLcgState[0] = seed;
-            *(s16 *)(p + 0x10) += (s16)((u16)(((seed >> 16) * 8) >> 16) - 4);
+            *(s16 *)(node + 0x10) += (s16)((u16)(((seed >> 16) * 8) >> 16) - 4);
             seed = gLcgState[1] * gLcgState[0] + gLcgState[2];
             gLcgState[0] = seed;
-            *(s16 *)(p + 0x12) += (s16)((u16)(((seed >> 16) * 8) >> 16) - 4);
+            *(s16 *)(node + 0x12) += (s16)((u16)(((seed >> 16) * 8) >> 16) - 4);
         }
-        *(s16 *)(p + 0xe) = 0x2bd;
-        *(s16 *)(q + 0x18) = *(s16 *)(p + 0xa) + *(s16 *)(p + 0x10);
-        *(s16 *)(q + 0x1a) = *(s16 *)(p + 0xc) + *(s16 *)(p + 0x12);
-        *(s16 *)(q + 0x1c) = *(s16 *)(p + 0xe) + *(s16 *)(p + 0x14);
-        if (*(u8 *)(q + 0x29) == 1) {
-            *(s8 *)(q + 0x28) = *(s8 *)(g + 0x1e4);
+        *(s16 *)(node + 0xe) = 0x2bd;
+        *(s16 *)(sprite + 0x18) = *(s16 *)(node + 0xa) + *(s16 *)(node + 0x10);
+        *(s16 *)(sprite + 0x1a) = *(s16 *)(node + 0xc) + *(s16 *)(node + 0x12);
+        *(s16 *)(sprite + 0x1c) = *(s16 *)(node + 0xe) + *(s16 *)(node + 0x14);
+        if (*(u8 *)(sprite + BATTLE_PARTY_SPRITE_FLASH_ENABLED) == 1) {
+            *(s8 *)(sprite + BATTLE_PARTY_SPRITE_FLASH_FRAME) = *(s8 *)(battleUi + BATTLE_PARTY_STRIP_FLASH_FRAME);
         } else {
-            *(s8 *)(q + 0x28) = 0;
+            *(s8 *)(sprite + BATTLE_PARTY_SPRITE_FLASH_FRAME) = 0;
         }
     }
 }
