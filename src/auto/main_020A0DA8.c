@@ -111,15 +111,16 @@ s32 func_020a0e5c(const char *arg0) {
 }
 
 void func_020a0fd4(s32 x,s32 y) {
-Unk14 a=data_02142c04;
-s8 *p=data_021600b0;
-if(!(*(s16 *)(p+*(s16 *)(p+0x1e8)*40+0x24e)&0x40))return;
-*(volatile u32 *)0x40004a4=0x1f00c0;
+    /* Draw the selected entry's banner, mirrored decoration, and optional kind-8 badge. */
+UiSignedTexturedQuadWords quad=data_02142c04;
+s8 *menu=data_021600b0;
+if(!(*(s16 *)(menu+*(s16 *)(menu+MENU_SELECTED_ENTRY)*MENU_ENTRY_STRIDE+MENU_ENTRY_FLAGS)&MENU_ENTRY_SHOW_BANNER))return;
+REG_G3_POLYGON_ATTR=0x1f00c0;
 func_020a3bbc(21);
-a.data[1]=0;a.data[2]=0;a.data[3]=128;a.data[4]=18;a.data[5]=64;a.data[6]=8;a.data[8]=128;a.data[9]=18;
-func_021098ac(&a);
-*(volatile u32 *)0x40004a4=0x1f00c0;
-switch(*(s8 *)(p+*(s16 *)(p+0x1e8)*40+0x23a)) {
+quad.data[UI_QUAD_SOURCE_X]=0;quad.data[UI_QUAD_SOURCE_Y]=0;quad.data[UI_QUAD_WIDTH]=128;quad.data[UI_QUAD_HEIGHT]=18;quad.data[UI_QUAD_X]=64;quad.data[UI_QUAD_Y]=8;quad.data[UI_QUAD_TEXTURE_WIDTH]=128;quad.data[UI_QUAD_TEXTURE_HEIGHT]=18;
+func_021098ac(&quad);
+REG_G3_POLYGON_ATTR=0x1f00c0;
+switch(*(s8 *)(menu+*(s16 *)(menu+MENU_SELECTED_ENTRY)*MENU_ENTRY_STRIDE+MENU_ENTRY_KIND)) {
 case 1:func_020a3bbc(36);break;
 case 2:func_020a3bbc(36);break;
 case 3:func_020a3bbc(5);break;
@@ -130,21 +131,21 @@ case 7:func_020a3bbc(36);break;
 case 8:func_020a3bbc(34);break;
 }
 {
-Unk24 table=data_02142d30;
-u16 i;
-for(i=0;i<2;i++) {
-u16 k=i*9;
-a.data[1]=table.data[k];a.data[2]=table.data[k+1];
-a.data[3]=table.data[k+2];a.data[4]=table.data[k+3];
-a.data[5]=x+table.data[k+4];a.data[6]=y+table.data[k+5];
-a.data[7]=table.data[k+6];a.data[8]=table.data[k+7];a.data[9]=table.data[k+8];
-func_021098ac(&a);
+UiPairedQuadTemplates pairTemplates=data_02142d30;
+u16 pieceIndex;
+for(pieceIndex=0;pieceIndex<2;pieceIndex++) {
+u16 templateOffset=pieceIndex*UI_QUAD_BODY_WORDS;
+quad.data[UI_QUAD_SOURCE_X]=pairTemplates.data[templateOffset];quad.data[UI_QUAD_SOURCE_Y]=pairTemplates.data[templateOffset+1];
+quad.data[UI_QUAD_WIDTH]=pairTemplates.data[templateOffset+2];quad.data[UI_QUAD_HEIGHT]=pairTemplates.data[templateOffset+3];
+quad.data[UI_QUAD_X]=x+pairTemplates.data[templateOffset+4];quad.data[UI_QUAD_Y]=y+pairTemplates.data[templateOffset+5];
+quad.data[UI_QUAD_Z]=pairTemplates.data[templateOffset+6];quad.data[UI_QUAD_TEXTURE_WIDTH]=pairTemplates.data[templateOffset+7];quad.data[UI_QUAD_TEXTURE_HEIGHT]=pairTemplates.data[templateOffset+8];
+func_021098ac(&quad);
 }
 }
 {
-Unk14 b=data_02142c2c;
-if((*(s16 *)(p+*(s16 *)(p+0x1e8)*40+0x24e)&0x80) && *(s8 *)(p+*(s16 *)(p+0x1e8)*40+0x23a)==8) {
-func_020a3bbc(29);func_021098ac(&b);
+UiSignedTexturedQuadWords extraBadge=data_02142c2c;
+if((*(s16 *)(menu+*(s16 *)(menu+MENU_SELECTED_ENTRY)*MENU_ENTRY_STRIDE+MENU_ENTRY_FLAGS)&MENU_ENTRY_SHOW_EXTRA) && *(s8 *)(menu+*(s16 *)(menu+MENU_SELECTED_ENTRY)*MENU_ENTRY_STRIDE+MENU_ENTRY_KIND)==8) {
+func_020a3bbc(29);func_021098ac(&extraBadge);
 }
 }
 }
