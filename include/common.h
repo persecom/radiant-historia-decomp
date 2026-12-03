@@ -15,6 +15,14 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Script literals use prefixes for fixed point, degrees, hex, and centered coordinates. */
+enum ScriptLiteralConstants {
+    SCRIPT_LITERAL_BUFFER_SIZE = 64, SCRIPT_LITERAL_SHIFT_COUNT = 63,
+    SCRIPT_LITERAL_DEGREES_PER_TURN = 360,
+    SCRIPT_LITERAL_COORDINATE_MODE_OFFSET = 0x146,
+    SCRIPT_LITERAL_SCREEN_COORDINATES = 2
+};
+
 /* Three nine-halfword rectangle templates form a full-height menu panel. */
 typedef struct MenuPanelRectTable { s16 data[27]; } MenuPanelRectTable;
 enum MenuPanelDrawConstants {
