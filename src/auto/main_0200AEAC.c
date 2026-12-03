@@ -187,22 +187,23 @@ s32 func_0200b24c(char *dst, s32 dst_len, const char *src, s32 src_len, s32 *tru
 
 s32 func_0200b24c(char *dst, s32 dst_len, const char *src, s32 src_len, s32 *truncated);
 u8 *func_0200b0ec(u8 *arg0, s8 *arg1);
-u8 *func_0200b2ac(const char *str, u32 *arg1, u8 *arg2)
+/* Resolve an archive and directory ID while normalizing relative, dot, and Shift-JIS path components. */
+u8 *func_0200b2ac(const char *path, u32 *directoryIdOut, u8 *normalizedPath)
 {
-  u32 cur = *((u32 *) (((u8 *) (&data_0215ed68)) + 4));
-  s32 len = 0;
-  u32 *argp = arg1;
-  const char *p = str;
-  u8 *buf = arg2;
+  u32 currentArchive = *((u32 *) (((u8 *) (&data_0215ed68)) + 4));
+  s32 outputLength = 0;
+  u32 *directoryOut = directoryIdOut;
+  const char *cursor = path;
+  u8 *output = normalizedPath;
   s32 truncated = 0;
   s32 one = 1;
   s32 zero = 0;
-  u8 *sp4;
-  u8 c;
-  short new_var;
-  s32 pos;
-  s32 step;
-  if (cur == 0)
+  u8 *archive;
+  u8 prefixByte;
+  short componentByte;
+  s32 prefixLength;
+  s32 prefixTrailByte;
+  if (currentArchive == 0)
   {
     *((u8 **) (((u8 *) (&data_0215ed68)) + 4)) = data_0215ed68;
     *((u16 *) (((u8 *) (&data_0215ed68)) + 8)) = 0;
@@ -210,123 +211,123 @@ u8 *func_0200b2ac(const char *str, u32 *arg1, u8 *arg2)
     *((u16 *) (((u8 *) (&data_0215ed68)) + 0xa)) = 0;
     data_0215ee78[0] = 0;
   }
-  c = *p;
-  if ((c == '/') || (c == '\\'))
+  prefixByte = *cursor;
+  if ((prefixByte == '/') || (prefixByte == '\\'))
   {
-    sp4 = *((u8 **) (((u8 *) (&data_0215ed68)) + 4));
-    p += 1;
-    if (arg1 != 0)
+    archive = *((u8 **) (((u8 *) (&data_0215ed68)) + 4));
+    cursor += 1;
+    if (directoryIdOut != 0)
     {
-      *arg1 = zero;
+      *directoryIdOut = zero;
     }
   }
   else
   {
-    pos = 0;
+    prefixLength = 0;
     for (;;)
     {
-      c = p[pos];
-      if (((c == 0) || (c == '/')) || (c == '\\'))
+      prefixByte = cursor[prefixLength];
+      if (((prefixByte == 0) || (prefixByte == '/')) || (prefixByte == '\\'))
       {
-        sp4 = *((u8 **) (((u8 *) (&data_0215ed68)) + 4));
-        if (argp != 0)
+        archive = *((u8 **) (((u8 *) (&data_0215ed68)) + 4));
+        if (directoryOut != 0)
         {
-          *argp = *((u16 *) (((u8 *) (&data_0215ed68)) + 8));
+          *directoryOut = *((u16 *) (((u8 *) (&data_0215ed68)) + 8));
         }
-        if (((buf != 0) && ((*((u16 *) (((u8 *) (&data_0215ed68)) + 8))) == 0)) && (data_0215ee78[0] != 0))
+        if (((output != 0) && ((*((u16 *) (((u8 *) (&data_0215ed68)) + 8))) == 0)) && (data_0215ee78[0] != 0))
         {
-          len += func_0200b24c(buf, 0x104, data_0215ee78, 0x104, &truncated);
-          len += func_0200b24c(buf + len, 0x104 - len, data_02145c00, 1, &truncated);
+          outputLength += func_0200b24c(output, FILE_PATH_CAPACITY, data_0215ee78, FILE_PATH_CAPACITY, &truncated);
+          outputLength += func_0200b24c(output + outputLength, FILE_PATH_CAPACITY - outputLength, data_02145c00, 1, &truncated);
         }
         break;
       }
-      if (c == ':')
+      if (prefixByte == ':')
       {
-        sp4 = (u8 *) func_0200b0ec((u8 *) p, (s8 *) pos);
-        c = *(p += pos + 1);
-        if ((c == '/') || (c == '\\'))
+        archive = (u8 *) func_0200b0ec((u8 *) cursor, (s8 *) prefixLength);
+        prefixByte = *(cursor += prefixLength + 1);
+        if ((prefixByte == '/') || (prefixByte == '\\'))
         {
-          p += 1;
+          cursor += 1;
         }
-        if (argp != 0)
+        if (directoryOut != 0)
         {
-          *argp = zero;
+          *directoryOut = zero;
         }
         break;
       }
-      step = (((u32) ((c ^ 0x20) - 0xa1)) < 0x3c) ? (one) : (zero);
-      pos = (pos + 1) + step;
+      prefixTrailByte = (((u32) ((prefixByte ^ 0x20) - 0xa1)) < 0x3c) ? (one) : (zero);
+      prefixLength = (prefixLength + 1) + prefixTrailByte;
     }
 
   }
-  if (buf != 0)
+  if (output != 0)
   {
-    s32 one2 = 1;
-    s32 pos2 = 0;
-    s32 sep;
-    s32 step2;
-    s8 c2;
+    s32 componentStep = 1;
+    s32 componentLength = 0;
+    s32 isSeparator;
+    s32 hasTrailByte;
+    s8 character;
     if (truncated == 0)
     {
       for (;;)
       {
-        c2 = p[pos2];
-        new_var = c2;
-        if (new_var != 0)
+        character = cursor[componentLength];
+        componentByte = character;
+        if (componentByte != 0)
         {
-          sep = one2;
-          if ((((u8) c2) != '/') && (((u8) c2) != '\\'))
+          isSeparator = componentStep;
+          if ((((u8) character) != '/') && (((u8) character) != '\\'))
           {
-            sep = zero;
+            isSeparator = zero;
           }
-          if (sep != 0)
+          if (isSeparator != 0)
           {
-            goto comp_end;
+            goto component_end;
           }
-          step2 = zero;
-          if (((u32) ((((u8) new_var) ^ 0x20) - 0xa1)) < 0x3c)
+          hasTrailByte = zero;
+          if (((u32) ((((u8) componentByte) ^ 0x20) - 0xa1)) < 0x3c)
           {
-            s8 next = p[pos2 + 1];
-            if ((next != 0x7f) && (((u8) (next - 0x40)) <= 0xbc))
+            s8 trailByte = cursor[componentLength + 1];
+            if ((trailByte != 0x7f) && (((u8) (trailByte - 0x40)) <= 0xbc))
             {
-              step2 = one2;
+              hasTrailByte = componentStep;
             }
           }
-          pos2 += (step2 != 0) ? (2) : (one2);
-          goto tail_check;
+          componentLength += (hasTrailByte != 0) ? (2) : (componentStep);
+          goto check_truncation;
         }
-        comp_end:
-        if (pos2 != 0)
+        component_end:
+        if (componentLength != 0)
         {
-          if ((pos2 == 1) && (p[0] == '.'))
+          if ((componentLength == 1) && (cursor[0] == '.'))
           {
-            goto shared;
+            goto advance_component;
           }
-          if (((pos2 == 2) && (p[0] == '.')) && (p[1] == '.'))
+          if (((componentLength == 2) && (cursor[0] == '.')) && (cursor[1] == '.'))
           {
-            if (len > 0)
+            if (outputLength > 0)
             {
-              len--;
+              outputLength--;
             }
-            len = func_0200b810(buf, len) + 1;
-            goto shared;
+            outputLength = func_0200b810(output, outputLength) + 1;
+            goto advance_component;
           }
-          len += func_0200b24c(buf + len, 0x104 - len, p, pos2, &truncated);
-          if (c2 != 0)
+          outputLength += func_0200b24c(output + outputLength, FILE_PATH_CAPACITY - outputLength, cursor, componentLength, &truncated);
+          if (character != 0)
           {
-            len += func_0200b24c(buf + len, 0x104 - len, data_02145c00, 1, &truncated);
+            outputLength += func_0200b24c(output + outputLength, FILE_PATH_CAPACITY - outputLength, data_02145c00, 1, &truncated);
           }
         }
 
-        shared:
-        if (new_var == 0)
+        advance_component:
+        if (componentByte == 0)
         {
           break;
         }
 
-        p += pos2 + 1;
-        pos2 = zero;
-        tail_check:
+        cursor += componentLength + 1;
+        componentLength = zero;
+        check_truncation:
         if (truncated != 0)
         {
           break;
@@ -335,14 +336,14 @@ u8 *func_0200b2ac(const char *str, u32 *arg1, u8 *arg2)
       }
 
     }
-    buf[len] = 0;
-    func_0200b844(buf);
+    output[outputLength] = 0;
+    func_0200b844(output);
   }
   if (truncated != 0)
   {
-    sp4 = 0;
+    archive = 0;
   }
-  return sp4;
+  return archive;
 }
 
 void func_0200b594(u8 *arg0) {
