@@ -429,41 +429,42 @@ void *func_020a6360(void *arg0, u8 arg1) {
 
 extern s32 func_020a66b8(s32 *,s32 *,s32 *,s32 *,s32,s32,s32,s32);
 #pragma optimization_level 3
-void func_020a638c(u8 **list,s32 scale,s32 *offset,s32 arg) {
- u8 *next;
- u8 *line=*list;
- s32 a[2],b[2],first[2],last[2];
- s32 unit;
- if(!line)return;
+/* Draw scaled dotted paths, carrying dot spacing across segments and excluding endpoint circles. */
+void func_020a638c(u8 **paths,s32 scale,s32 *offset,s32 extraHalfword) {
+ u8 *nextPoint;
+ u8 *path=*paths;
+ s32 segmentStart[2],segmentEnd[2],excludeStart[2],excludeEnd[2];
+ s32 remainingSpacing;
+ if(!path)return;
  do {
- u8 *point=*(u8 **)(line+4);
- unit=0x1000;
+ u8 *point=*(u8 **)(path+UI_PATH_FIRST_POINT);
+ remainingSpacing=UI_PATH_FIXED_ONE;
  if(point) {
- first[0]=offset[0]+(*(s16 *)(point+6)*scale)/0x1000-32;
- first[1]=offset[1]+(*(s16 *)(point+8)*scale)/0x1000+8;
- first[0]<<=12;first[1]<<=12;
+ excludeStart[0]=offset[0]+(*(s16 *)(point+UI_PATH_POINT_X)*scale)/UI_PATH_FIXED_ONE-UI_PATH_X_OFFSET;
+ excludeStart[1]=offset[1]+(*(s16 *)(point+UI_PATH_POINT_Y)*scale)/UI_PATH_FIXED_ONE+UI_PATH_Y_OFFSET;
+ excludeStart[0]<<=12;excludeStart[1]<<=12;
  }
- next=*(u8 **)(line+8);
- if(next) {
- last[0]=offset[0]+(*(s16 *)(next+6)*scale)/0x1000-32;
- last[1]=offset[1]+(*(s16 *)(next+8)*scale)/0x1000+8;
- last[0]<<=12;last[1]<<=12;
+ nextPoint=*(u8 **)(path+UI_PATH_END_POINT);
+ if(nextPoint) {
+ excludeEnd[0]=offset[0]+(*(s16 *)(nextPoint+UI_PATH_POINT_X)*scale)/UI_PATH_FIXED_ONE-UI_PATH_X_OFFSET;
+ excludeEnd[1]=offset[1]+(*(s16 *)(nextPoint+UI_PATH_POINT_Y)*scale)/UI_PATH_FIXED_ONE+UI_PATH_Y_OFFSET;
+ excludeEnd[0]<<=12;excludeEnd[1]<<=12;
  }
  while(point) {
- next=*(u8 **)(point+0x10);
- if(next) {
- a[0]=offset[0]+(*(s16 *)(point+6)*scale)/0x1000-32;
- a[1]=offset[1]+(*(s16 *)(point+8)*scale)/0x1000+8;
+ nextPoint=*(u8 **)(point+UI_PATH_POINT_NEXT);
+ if(nextPoint) {
+ segmentStart[0]=offset[0]+(*(s16 *)(point+UI_PATH_POINT_X)*scale)/UI_PATH_FIXED_ONE-UI_PATH_X_OFFSET;
+ segmentStart[1]=offset[1]+(*(s16 *)(point+UI_PATH_POINT_Y)*scale)/UI_PATH_FIXED_ONE+UI_PATH_Y_OFFSET;
  
- b[0]=offset[0]+(*(s16 *)(next+6)*scale)/0x1000-32;
- b[1]=offset[1]+(*(s16 *)(next+8)*scale)/0x1000+8;
- a[0]<<=12;a[1]<<=12;b[0]<<=12;b[1]<<=12;
- unit=func_020a66b8(a,b,first,last,0x8000,unit,arg,*(s32 *)(line+0x18));
+ segmentEnd[0]=offset[0]+(*(s16 *)(nextPoint+UI_PATH_POINT_X)*scale)/UI_PATH_FIXED_ONE-UI_PATH_X_OFFSET;
+ segmentEnd[1]=offset[1]+(*(s16 *)(nextPoint+UI_PATH_POINT_Y)*scale)/UI_PATH_FIXED_ONE+UI_PATH_Y_OFFSET;
+ segmentStart[0]<<=12;segmentStart[1]<<=12;segmentEnd[0]<<=12;segmentEnd[1]<<=12;
+ remainingSpacing=func_020a66b8(segmentStart,segmentEnd,excludeStart,excludeEnd,UI_PATH_DOT_SPACING,remainingSpacing,extraHalfword,*(s32 *)(path+UI_PATH_ALTERNATE_TEXTURE));
  }
- point=next;
+ point=nextPoint;
  }
- line=*(u8 **)(line+0x14);
- }while(line);
+ path=*(u8 **)(path+UI_PATH_NEXT);
+ }while(path);
 }
 #pragma optimization_level 4
 extern const s16 gSinCosTable[];
