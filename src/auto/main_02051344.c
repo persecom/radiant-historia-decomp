@@ -158,7 +158,7 @@ static inline s32 check_hit_02051344(u8 *other, u8 *arg0) {
     return 0;
 }
 #pragma optimization_level 0
-void func_02051344(u8 *arg0) {
+void actor_resolve_collisions(u8 *arg0) {
     u8 *other = NULL;
     u8 *info = NULL;
     s32 saved[3];

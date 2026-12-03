@@ -53,7 +53,7 @@ extern void func_020495fc(void *, s32);
 extern void func_02050b0c(void *, s32);
 extern void func_0205103c(void *);
 extern void func_020510e8(void *);
-extern void func_02051344(void *);
+extern void actor_resolve_collisions(void *);
 extern void func_0205196c(void *);
 
 void *func_02055dd8(u16);

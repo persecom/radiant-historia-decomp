@@ -53,7 +53,7 @@ extern void func_020495fc(void *, s32);
 extern void func_02050b0c(void *, s32);
 extern void func_0205103c(void *);
 extern void func_020510e8(void *);
-extern void func_02051344(void *);
+extern void actor_resolve_collisions(void *);
 extern void func_0205196c(void *);
 s32 func_02054e14(u8 *p) {
     u8 *config = *(u8 **)(p + 0xd0);
@@ -124,7 +124,7 @@ s32 func_02054e14(u8 *p) {
                 *(u16 *)(*(u8 **)(p + 0xb0) + 4) = 0;
                 *(u16 *)(*(u8 **)(other + 0xb0) + 4) = 0;
             }
-            func_02051344(p);
+            actor_resolve_collisions(p);
             func_0205196c(p);
             *(s32 *)(p + 0x30) = 0;
             *(s32 *)(p + 0x38) = 0;
@@ -231,7 +231,7 @@ void func_0205530c(u8 *p) {
             *(u16 *)(*(u8 **)(p + 0xb0) + 4) = 0;
             *(u16 *)(*(u8 **)(other + 0xb0) + 4) = 0;
         }
-        func_02051344(p);
+        actor_resolve_collisions(p);
         func_0205196c(p);
         *(s32 *)(p + 0x30) = 0;
         *(s32 *)(p + 0x38) = 0;
@@ -282,7 +282,7 @@ void func_02055564(u8 *p, s32 speed) {
             *(u16 *)(*(u8 **)(p + 0xb0) + 4) = zero;
             *(u16 *)(*(u8 **)(other + 0xb0) + 4) = zero;
         }
-        func_02051344(p);
+        actor_resolve_collisions(p);
         func_0205196c(p);
         *(s32 *)(p + 0x30) = zero;
         *(s32 *)(p + 0x38) = zero;
