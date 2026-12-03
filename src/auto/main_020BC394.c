@@ -1,5 +1,6 @@
 /* 14 functions from 0x020BC394 to 0x020BD38C (main), found by ds-decomp. */
 #include "common.h"
+#include "item_lookup.h"
 extern char data_02151064[], data_0215107c[];
 extern void *func_021092d8(void *);
 extern s32 func_020f685c(void *, s32);
@@ -349,73 +350,74 @@ void func_020bcf78(u8 arg0) {
     }
 }
 
-void *func_020bd058(u32 id) {
-    u8 *ret = NULL;
-    if (id >= 0x1 && id <= 0x33) {
-        u8 *p = *(u8 **)((u8 *)data_021601f8.unk00 + 0x10);
-        while (p != NULL) {
-            if (*(u16 *)(p + 4) == id) {
-                ret = p;
+/* Find a loaded item by ID in its category list, or return NULL. */
+void *func_020bd058(u32 itemId) {
+    u8 *foundItem = NULL;
+    if (itemId >= 0x1 && itemId <= 0x33) {
+        u8 *item = *(u8 **)((u8 *)data_021601f8.unk00 + ITEM_LIST_IDS_001_051);
+        while (item != NULL) {
+            if (*(u16 *)(item + ITEM_RECORD_ID) == itemId) {
+                foundItem = item;
                 break;
             }
-            p = *(u8 **)(p + 0x1c);
+            item = *(u8 **)(item + ITEM_SMALL_RECORD_NEXT);
         }
-    } else if (id >= 0x65 && id <= 0xc8) {
-        u8 *p = *(u8 **)((u8 *)data_021601f8.unk00 + 0x1c);
-        while (p != NULL) {
-            if (*(u16 *)(p + 4) == id) {
-                ret = p;
+    } else if (itemId >= 0x65 && itemId <= 0xc8) {
+        u8 *item = *(u8 **)((u8 *)data_021601f8.unk00 + ITEM_LIST_IDS_101_200);
+        while (item != NULL) {
+            if (*(u16 *)(item + ITEM_RECORD_ID) == itemId) {
+                foundItem = item;
                 break;
             }
-            p = *(u8 **)(p + 0x3c);
+            item = *(u8 **)(item + ITEM_EQUIPMENT_RECORD_NEXT);
         }
-    } else if (id >= 0xc9 && id <= 0x10f) {
-        u8 *p = *(u8 **)((u8 *)data_021601f8.unk00 + 0x28);
-        while (p != NULL) {
-            if (*(u16 *)(p + 4) == id) {
-                ret = p;
+    } else if (itemId >= 0xc9 && itemId <= 0x10f) {
+        u8 *item = *(u8 **)((u8 *)data_021601f8.unk00 + ITEM_LIST_IDS_201_271);
+        while (item != NULL) {
+            if (*(u16 *)(item + ITEM_RECORD_ID) == itemId) {
+                foundItem = item;
                 break;
             }
-            p = *(u8 **)(p + 0x18);
+            item = *(u8 **)(item + ITEM_COMPACT_RECORD_NEXT);
         }
-    } else if (id >= 0x12d && id <= 0x1a9) {
-        u8 *p = *(u8 **)((u8 *)data_021601f8.unk00 + 0x34);
-        while (p != NULL) {
-            if (*(u16 *)(p + 4) == id) {
-                ret = p;
+    } else if (itemId >= 0x12d && itemId <= 0x1a9) {
+        u8 *item = *(u8 **)((u8 *)data_021601f8.unk00 + ITEM_LIST_IDS_301_425);
+        while (item != NULL) {
+            if (*(u16 *)(item + ITEM_RECORD_ID) == itemId) {
+                foundItem = item;
                 break;
             }
-            p = *(u8 **)(p + 0x3c);
+            item = *(u8 **)(item + ITEM_EQUIPMENT_RECORD_NEXT);
         }
-    } else if (id >= 0x208 && id <= 0x26c) {
-        u8 *p = *(u8 **)((u8 *)data_021601f8.unk00 + 0x40);
-        while (p != NULL) {
-            if (*(u16 *)(p + 4) == id) {
-                ret = p;
+    } else if (itemId >= 0x208 && itemId <= 0x26c) {
+        u8 *item = *(u8 **)((u8 *)data_021601f8.unk00 + ITEM_LIST_IDS_520_620);
+        while (item != NULL) {
+            if (*(u16 *)(item + ITEM_RECORD_ID) == itemId) {
+                foundItem = item;
                 break;
             }
-            p = *(u8 **)(p + 0x3c);
+            item = *(u8 **)(item + ITEM_EQUIPMENT_RECORD_NEXT);
         }
-    } else if (id >= 0x2bd && id <= 0x31e) {
-        u8 *p = *(u8 **)((u8 *)data_021601f8.unk00 + 0x4c);
-        while (p != NULL) {
-            if (*(u16 *)(p + 4) == id) {
-                ret = p;
+    } else if (itemId >= 0x2bd && itemId <= 0x31e) {
+        u8 *item = *(u8 **)((u8 *)data_021601f8.unk00 + ITEM_LIST_IDS_701_798);
+        while (item != NULL) {
+            if (*(u16 *)(item + ITEM_RECORD_ID) == itemId) {
+                foundItem = item;
                 break;
             }
-            p = *(u8 **)(p + 0x3c);
+            item = *(u8 **)(item + ITEM_EQUIPMENT_RECORD_NEXT);
         }
-    } else if (id >= 0x321 && id <= 0x384) {
-        u8 *p = *(u8 **)((u8 *)data_021601f8.unk00 + 0x58);
-        while (p != NULL) {
-            if (*(u16 *)(p + 4) == id) {
-                ret = p;
+    } else if (itemId >= 0x321 && itemId <= 0x384) {
+        u8 *item = *(u8 **)((u8 *)data_021601f8.unk00 + ITEM_LIST_IDS_801_900);
+        while (item != NULL) {
+            if (*(u16 *)(item + ITEM_RECORD_ID) == itemId) {
+                foundItem = item;
                 break;
             }
-            p = *(u8 **)(p + 0x18);
+            item = *(u8 **)(item + ITEM_COMPACT_RECORD_NEXT);
         }
     }
-    return ret;
+    return foundItem;
 }
 
 s32 func_020bd250(void) {
