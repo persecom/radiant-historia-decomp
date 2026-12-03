@@ -21,4 +21,12 @@
 #define QUAD_VISIBLE 1
 #define QUAD_EMITTED_POLYGONS 2
 
+/* Halfword indices in the 20-byte textured-quad descriptor. */
+enum QuadDescriptorIndex {
+    QUAD_DESC_FLAGS = 0, QUAD_DESC_TEXTURE_X = 1, QUAD_DESC_TEXTURE_Y = 2,
+    QUAD_DESC_TEXTURE_WIDTH = 3, QUAD_DESC_TEXTURE_HEIGHT = 4,
+    QUAD_DESC_POSITION_X = 5, QUAD_DESC_POSITION_Y = 6, QUAD_DESC_POSITION_Z = 7,
+    QUAD_DESC_DISPLAY_WIDTH = 8, QUAD_DESC_DISPLAY_HEIGHT = 9
+};
+
 #endif
