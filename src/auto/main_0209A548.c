@@ -1,7 +1,7 @@
 /* 10 functions from 0x0209A548 to 0x0209B328 (main), found by ds-decomp. */
 #include "common.h"
-typedef struct Draw20 { s16 v[10]; } Draw20;
-typedef struct Draw14 { s16 v[7]; } Draw14;
+typedef BattleUiTexturedQuad Draw20;
+typedef BattleUiColorQuad Draw14;
 typedef struct StatUpdate_0209acdc { u8 pad_00[0x1a]; s16 gain[8]; } StatUpdate_0209acdc;
 extern const Draw20 data_02142074;
 extern const Draw20 data_02142088;
