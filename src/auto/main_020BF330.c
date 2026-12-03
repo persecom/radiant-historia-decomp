@@ -1,6 +1,6 @@
 /* 19 functions from 0x020BF330 to 0x020C0284 (main), found by ds-decomp. */
 #include "common.h"
-typedef struct { s16 v[10]; } Unk_020bfb44;
+#include "number_sprite.h"
 extern const Unk_020bfb44 data_02143de0;
 extern void func_020c0018(s16, s16, s32, s32, u8, s16);
 extern const Unk_020bfb44 data_02143e08;
