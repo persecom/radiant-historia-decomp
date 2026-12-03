@@ -240,6 +240,13 @@ typedef struct {
     s32 finished;
 } DriftingFxState;
 
+/* Battle flow retains its prior state when entering a new state. */
+enum BattleFlowLayout {
+    BATTLE_FLOW_PREVIOUS_STATE = 0x6e,
+    BATTLE_FLOW_TIMER = 4,
+    BATTLE_FLOW_ACTOR_UNIT = 0x118,
+    BATTLE_FLOW_TURN_NODE_NEXT = 0x1c
+};
 enum BattleActionContextLayout {
     BATTLE_ACTOR_ACTION_CONTEXT = 0x128,
     BATTLE_ACTION_PHASE = 0x1c,
