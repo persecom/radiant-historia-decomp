@@ -254,11 +254,12 @@ u8 *func_02013eb0(s32 value, u8 *end, FormatSpec spec) {
     return p;
 }
 
+/* Format a 64-bit integer backward into the buffer with precision, sign, and radix prefix. */
 u8 *func_02014100(s64 value, u8 *end, FormatSpec spec) {
     u64 base;
-    u8 *p = end;
-    s32 negative = 0;
-    s32 count = 0;
+    u8 *digits = end;
+    s32 isNegative = 0;
+    s32 digitCount = 0;
     s32 precision = spec.precision;
     s32 sign;
     u32 width;
@@ -268,16 +269,16 @@ u8 *func_02014100(s64 value, u8 *end, FormatSpec spec) {
     width = spec.width;
     sign=spec.sign;
     conversion=spec.conversion;
-    *--p = 0;
+    *--digits = 0;
     if (value == 0 && precision == 0) {
-        if (!alternate || conversion != 'o') return p;
+        if (!alternate || conversion != 'o') return digits;
     }
     switch (conversion) {
     case 'd': case 'i':
         base = 10;
         if (value < 0) {
             if ((s64)value != (-9223372036854775807LL - 1)) value = -value;
-            negative = 1;
+            isNegative = 1;
         }
         break;
     case 'o': base = 8; sign = 0; break;
@@ -290,22 +291,22 @@ u8 *func_02014100(s64 value, u8 *end, FormatSpec spec) {
         if (digit < 10) digit += '0';
         else if (conversion == 'x') digit += 'a' - 10;
         else digit += 'A' - 10;
-        *--p = digit;
-        count++;
+        *--digits = digit;
+        digitCount++;
     } while (value != 0);
-    if (base == 8 && alternate && *p != '0') {
-        *--p = '0'; count++;
+    if (base == 8 && alternate && *digits != '0') {
+        *--digits = '0'; digitCount++;
     }
-    if (spec.padding == 2) {
+    if (spec.padding == FORMAT_PAD_ZEROES) {
         precision = width;
-        if (negative || sign) precision--;
+        if (isNegative || sign) precision--;
         if (base == 16 && alternate) precision -= 2;
     }
-    if (precision + (end - p) > 509) return 0;
-    while (count < precision) { *--p = '0'; count++; }
-    if (base == 16 && alternate) { *--p = conversion; *--p = '0'; }
-    if (negative) *--p = '-';
-    else if (sign == 1) *--p = '+';
-    else if (sign == 2) *--p = ' ';
-    return p;
+    if (precision + (end - digits) > FORMAT_INTEGER_BUFFER_LIMIT) return 0;
+    while (digitCount < precision) { *--digits = '0'; digitCount++; }
+    if (base == 16 && alternate) { *--digits = conversion; *--digits = '0'; }
+    if (isNegative) *--digits = '-';
+    else if (sign == FORMAT_SIGN_ALWAYS) *--digits = '+';
+    else if (sign == FORMAT_SIGN_SPACE) *--digits = ' ';
+    return digits;
 }
