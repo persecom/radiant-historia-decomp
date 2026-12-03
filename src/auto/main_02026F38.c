@@ -139,100 +139,101 @@ if((*(u8 **)(a+8))[0x14]==1)*(u16 *)(a+0xe)|=2;else *(u16 *)(a+0xe)&=0xfffd;
 if(create||update)*(u16 *)(a+0xe)|=0x100;
 }
 
-s32 func_020274c0(u8 *arg0, u8 *arg1) {
+/* Evaluate one battle-script condition word (not/felT/felF/hp/tr/ar/cr/st/rad/ff/fc/ac) against actor. */
+s32 func_020274c0(u8 *actor, u8 *parser) {
     s32 zero = 0;
-    u8 *ctx = *(u8 **)(arg0 + 0x12c);
-    char *word = func_020929f4(arg1, zero);
-    s16 v1, v2;
-    s16 val;
+    u8 *ctx = *(u8 **)(actor + 0x12c);
+    char *word = func_020929f4(parser, zero);
+    s16 arg_a, arg_b;
+    s16 kind;
 
-    if (func_02026e9c(3, word, data_02146124)) {
-        func_021093f0(arg1);
-        func_021093f0(arg1);
-        func_021093f0(arg1);
+    if (func_02026e9c(3, word, data_02146124)) { /* "not" */
+        func_021093f0(parser);
+        func_021093f0(parser);
+        func_021093f0(parser);
         return 1;
-    } else if (func_02026e9c(4, word, data_02146128)) {
-        func_021093f0(arg1);
-        v1 = (s16)func_02092994(arg1, zero);
-        func_02092994(arg1, zero);
-        if (ctx[0x22] & (1 << (v1 - 1))) return 1;
-        goto quit;
-    } else if (func_02026e9c(4, word, data_02146130)) {
-        func_021093f0(arg1);
-        v1 = (s16)func_02092994(arg1, zero);
-        func_02092994(arg1, zero);
-        if (!(ctx[0x22] & (1 << (v1 - 1)))) return 1;
-        goto quit;
-    } else if (func_02026e9c(2, word, data_02146138)) {
-        s32 pct;
-        func_021093f0(arg1);
-        v1 = (s16)func_02092994(arg1, zero);
-        v2 = (s16)func_02092994(arg1, zero);
+    } else if (func_02026e9c(4, word, data_02146128)) { /* "felT": flag bit set */
+        func_021093f0(parser);
+        arg_a = (s16)func_02092994(parser, zero);
+        func_02092994(parser, zero);
+        if (ctx[0x22] & (1 << (arg_a - 1))) return 1;
+        goto fail;
+    } else if (func_02026e9c(4, word, data_02146130)) { /* "felF": flag bit clear */
+        func_021093f0(parser);
+        arg_a = (s16)func_02092994(parser, zero);
+        func_02092994(parser, zero);
+        if (!(ctx[0x22] & (1 << (arg_a - 1)))) return 1;
+        goto fail;
+    } else if (func_02026e9c(2, word, data_02146138)) { /* "hp": HP% in [lo,hi] */
+        s32 hp_pct;
+        func_021093f0(parser);
+        arg_a = (s16)func_02092994(parser, zero);
+        arg_b = (s16)func_02092994(parser, zero);
         {
-            u8 *stats = *(u8 **)(arg0 + 0x118);
-            pct = (*(s32 *)(stats + 4) * 100) / *(s32 *)(stats + 8);
+            u8 *stats = *(u8 **)(actor + 0x118);
+            hp_pct = (*(s32 *)(stats + 4) * 100) / *(s32 *)(stats + 8);
         }
-        if (pct < v1 || pct > v2) goto quit;
+        if (hp_pct < arg_a || hp_pct > arg_b) goto fail;
         return 1;
-    } else if (func_02026e9c(2, word, data_0214613c)) {
-        val = func_02026f38(word);
-        func_021093f0(arg1);
-        v1 = (s16)func_02092994(arg1, zero);
-        v2 = (s16)func_02092994(arg1, zero);
-        return func_0202af90((u16)val, v1, v2, arg0);
-    } else if (func_02026e9c(2, word, data_02146140)) {
-        val = func_02026f38(word);
-        func_021093f0(arg1);
-        v1 = (s16)func_02092994(arg1, zero);
-        v2 = (s16)func_02092994(arg1, zero);
-        return func_02029790((u16)val, v1, v2, arg0);
-    } else if (func_02026e9c(2, word, data_02146144)) {
-        val = func_02026f38(word);
-        func_021093f0(arg1);
-        v1 = (s16)func_02092994(arg1, zero);
-        v2 = (s16)func_02092994(arg1, zero);
-        return func_0202a5a4((u16)val, v1, v2, arg0);
-    } else if (func_02026e9c(2, word, data_02146148)) {
-        goto quit;
-    } else if (func_02026e9c(3, word, data_0214614c)) {
+    } else if (func_02026e9c(2, word, data_0214613c)) { /* "tr": turn / timeline */
+        kind = func_02026f38(word);
+        func_021093f0(parser);
+        arg_a = (s16)func_02092994(parser, zero);
+        arg_b = (s16)func_02092994(parser, zero);
+        return func_0202af90((u16)kind, arg_a, arg_b, actor);
+    } else if (func_02026e9c(2, word, data_02146140)) { /* "ar": battle-grid area */
+        kind = func_02026f38(word);
+        func_021093f0(parser);
+        arg_a = (s16)func_02092994(parser, zero);
+        arg_b = (s16)func_02092994(parser, zero);
+        return func_02029790((u16)kind, arg_a, arg_b, actor);
+    } else if (func_02026e9c(2, word, data_02146144)) { /* "cr": creature/status */
+        kind = func_02026f38(word);
+        func_021093f0(parser);
+        arg_a = (s16)func_02092994(parser, zero);
+        arg_b = (s16)func_02092994(parser, zero);
+        return func_0202a5a4((u16)kind, arg_a, arg_b, actor);
+    } else if (func_02026e9c(2, word, data_02146148)) { /* "st": always false */
+        goto fail;
+    } else if (func_02026e9c(3, word, data_0214614c)) { /* "rad": random % chance */
         u32 x;
-        u16 r;
-        func_021093f0(arg1);
-        v1 = (s16)func_02092994(arg1, zero);
-        func_02092994(arg1, zero);
+        u16 roll;
+        func_021093f0(parser);
+        arg_a = (s16)func_02092994(parser, zero);
+        func_02092994(parser, zero);
         x = gLcgState[1] * gLcgState[0] + gLcgState[2];
         gLcgState[0] = x;
-        r = (u16)(((x >> 16) * 100) >> 16) + 1;
-        if (r > v1) goto quit;
+        roll = (u16)(((x >> 16) * 100) >> 16) + 1;
+        if (roll > arg_a) goto fail;
         return 1;
-    } else if (func_02026e9c(2, word, data_02146150)) {
-        val = func_02026f38(word);
-        func_021093f0(arg1);
-        v1 = (s16)func_02092994(arg1, zero);
-        v2 = (s16)func_02092994(arg1, zero);
-        return func_0202aa68((u16)val, v1, v2, arg0);
-    } else if (func_02026e9c(2, word, data_02146154)) {
-        val = func_02026f38(word);
-        func_021093f0(arg1);
-        func_02092994(arg1, zero);
-        func_02092994(arg1, zero);
-        switch (val) {
+    } else if (func_02026e9c(2, word, data_02146150)) { /* "ff": formation file */
+        kind = func_02026f38(word);
+        func_021093f0(parser);
+        arg_a = (s16)func_02092994(parser, zero);
+        arg_b = (s16)func_02092994(parser, zero);
+        return func_0202aa68((u16)kind, arg_a, arg_b, actor);
+    } else if (func_02026e9c(2, word, data_02146154)) { /* "fc": formation flag bit2 */
+        kind = func_02026f38(word);
+        func_021093f0(parser);
+        func_02092994(parser, zero);
+        func_02092994(parser, zero);
+        switch (kind) {
         case 1:
             if (*(u32 *)(ctx + 0x10) & 2) return 1;
-            goto quit;
+            goto fail;
         case 2:
             if (!(*(u32 *)(ctx + 0x10) & 2)) return 1;
-            goto quit;
+            goto fail;
         }
-        goto quit;
-    } else if (func_02026e9c(2, word, data_02146158)) {
-        val = func_02026f38(word);
-        func_021093f0(arg1);
-        v1 = (s16)func_02092994(arg1, zero);
-        v2 = (s16)func_02092994(arg1, zero);
-        return func_0202aec4((u16)val, v1, v2, arg0);
+        goto fail;
+    } else if (func_02026e9c(2, word, data_02146158)) { /* "ac": action context */
+        kind = func_02026f38(word);
+        func_021093f0(parser);
+        arg_a = (s16)func_02092994(parser, zero);
+        arg_b = (s16)func_02092994(parser, zero);
+        return func_0202aec4((u16)kind, arg_a, arg_b, actor);
     }
-quit:
+fail:
     return 0;
 }
 
