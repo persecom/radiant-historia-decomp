@@ -243,25 +243,9 @@ s32 spawn_scene_objects(void)
     return 1;
 }
 
+/* Spawn actors and their effects for the current scene, applying story flag and behavior settings. */
 s32 func_0210344c(void)
 {
-    typedef struct {
-        s32 id;
-        s16 scene;
-        s16 angle;
-        s32 x;
-        s32 z;
-        s32 required;
-        s32 excluded;
-        s32 param;
-        s32 alternate;
-        s8 mode;
-        s8 value;
-        s8 field22;
-        s8 field23;
-        s16 field24;
-        s16 field26;
-    } Entry;
     extern u8 *data_02160204;
     extern u8 *data_02160200;
     extern u8 data_02152fa0[];
@@ -273,141 +257,141 @@ s32 func_0210344c(void)
     extern void func_02052240(u8 *);
     extern void func_0205440c(u8 *, s32);
     extern void func_020477dc(void *, s32, s32);
-    s32 no_flag;
-    u32 one;
-    s32 instance;
-    Entry *entry;
-    s16 i;
-    s32 group;
-    u8 *obj;
+    s32 noFlag;
+    u32 enabled;
+    s32 instanceId;
+    SceneActorSpawnEntry *entry;
+    s16 recordIndex;
+    s32 chapterGroup;
+    u8 *actor;
     s32 zero;
-    s16 count;
-    s32 scene;
-    s32 special, alternate_id, id, flag, v;
-    u32 mask;
-    u8 *state;
-    u8 *secondary;
-    u8 *config;
-    Entry *table;
-    i = 0;
-    config = data_02160204;
-    scene = *(u16 *)(config + 0x72);
-    zero = i;
-    group = (scene - 1) / 20 + 1;
-    count = i;
-    one = 1;
-    if (config[0x7a] == 1) {
+    s16 sceneActorCount;
+    s32 sceneId;
+    s32 specialActorId, alternateActorId, actorId, storyFlag, convertedValue;
+    u32 flagMask;
+    u8 *storyState;
+    u8 *effect;
+    u8 *sceneState;
+    SceneActorSpawnEntry *spawnTable;
+    recordIndex = 0;
+    sceneState = data_02160204;
+    sceneId = *(u16 *)(sceneState + 0x72);
+    zero = recordIndex;
+    chapterGroup = (sceneId - 1) / 20 + 1;
+    sceneActorCount = recordIndex;
+    enabled = 1;
+    if (sceneState[0x7a] == 1) {
         return 1;
     }
-    if (group >= 1 && group < 11) {
-        entry = (Entry *)data_02152fa0;
-    } else if (group >= 11 && group < 21) {
-        entry = (Entry *)data_02153388;
+    if (chapterGroup >= 1 && chapterGroup < 11) {
+        entry = (SceneActorSpawnEntry *)data_02152fa0;
+    } else if (chapterGroup >= 11 && chapterGroup < 21) {
+        entry = (SceneActorSpawnEntry *)data_02153388;
     } else {
-        entry = (Entry *)data_02152d48;
+        entry = (SceneActorSpawnEntry *)data_02152d48;
     }
-    special = 0x14d3;
-    no_flag = -1;
-    alternate_id = special - 10;
+    specialActorId = 0x14d3;
+    noFlag = -1;
+    alternateActorId = specialActorId - 10;
     do {
-        if (scene != entry->scene || data_02160204[0x7a] != 0) {
+        if (sceneId != entry->scene || data_02160204[0x7a] != 0) {
             goto next_record;
         }
-        id = entry->id;
-        instance = count + 0x68b;
-        count++;
+        actorId = entry->id;
+        instanceId = sceneActorCount + 0x68b;
+        sceneActorCount++;
         *(s32 *)(data_02160200 + 0x168) = entry->param;
-        flag = entry->required;
-        if (flag != no_flag) {
-            mask = one << (flag % 32);
-            if ((((u32 *)data_02160200)[flag / 32] & mask) == 0) {
+        storyFlag = entry->required;
+        if (storyFlag != noFlag) {
+            flagMask = enabled << (storyFlag % 32);
+            if ((((u32 *)data_02160200)[storyFlag / 32] & flagMask) == 0) {
                 goto next_record;
             }
         }
-        flag = entry->excluded;
-        if (flag != no_flag) {
-            mask = one << (flag % 32);
-            if (((u32 *)data_02160200)[flag / 32] & mask) {
+        storyFlag = entry->excluded;
+        if (storyFlag != noFlag) {
+            flagMask = enabled << (storyFlag % 32);
+            if (((u32 *)data_02160200)[storyFlag / 32] & flagMask) {
                 goto next_record;
             }
         }
-        if (entry->id == special) {
-            obj = func_02046f90((u16)id, (u16)(instance + 0xbb9));
+        if (entry->id == specialActorId) {
+            actor = func_02046f90((u16)actorId, (u16)(instanceId + 0xbb9));
         } else {
-            obj = func_02046f90((u16)id, (u16)instance);
+            actor = func_02046f90((u16)actorId, (u16)instanceId);
         }
-        secondary = func_020e9fe8((void *)0x1771, (u16)(instance + 0xbb9));
-        *(s32 *)(secondary + 0x1c) = zero;
-        *(s32 *)(secondary + 0x20) = zero;
-        *(s32 *)(secondary + 0x24) = 0x32000;
-        *(u32 *)(secondary + 0x18) &= ~1U;
-        *(u16 *)(obj + 0x92) = (u16)func_020f62f4(entry->angle, one);
-        v = func_020f62f4(entry->x, zero);
-        *(s32 *)(obj + 0) = v;
-        *(s32 *)(obj + 0x18) = v;
-        v = func_020f62f4(entry->z, zero);
-        *(s32 *)(obj + 8) = v;
-        *(s32 *)(obj + 0x20) = v;
-        if (entry->id == alternate_id) {
-            *(u16 *)(*(u8 **)(obj + 0xb0) + 0xa) = (u16)entry->field24;
+        effect = func_020e9fe8((void *)0x1771, (u16)(instanceId + 0xbb9));
+        *(s32 *)(effect + 0x1c) = zero;
+        *(s32 *)(effect + 0x20) = zero;
+        *(s32 *)(effect + 0x24) = 0x32000;
+        *(u32 *)(effect + 0x18) &= ~1U;
+        *(u16 *)(actor + 0x92) = (u16)func_020f62f4(entry->angle, enabled);
+        convertedValue = func_020f62f4(entry->x, zero);
+        *(s32 *)(actor + 0) = convertedValue;
+        *(s32 *)(actor + 0x18) = convertedValue;
+        convertedValue = func_020f62f4(entry->z, zero);
+        *(s32 *)(actor + 8) = convertedValue;
+        *(s32 *)(actor + 0x20) = convertedValue;
+        if (entry->id == alternateActorId) {
+            *(u16 *)(*(u8 **)(actor + 0xb0) + 0xa) = (u16)entry->field24;
         }
-        func_02052240(obj);
+        func_02052240(actor);
         switch (entry->mode) {
         default:
         case 0:
-            obj[0x9d] = zero;
-            *(s32 *)*(u8 **)(obj + 0xb0) = zero;
+            actor[0x9d] = zero;
+            *(s32 *)*(u8 **)(actor + 0xb0) = zero;
             break;
         case 1:
-            obj[0x9d] = entry->value;
+            actor[0x9d] = entry->value;
             break;
         case 2:
-            *(s32 *)*(u8 **)(obj + 0xb0) = (s32)entry->value * 4096;
+            *(s32 *)*(u8 **)(actor + 0xb0) = (s32)entry->value * 4096;
             break;
         }
-        v = entry->field22;
-        obj[0xce] = (u8)v;
-        if ((v & 0xff) == 3) {
-            *(u16 *)(*(u8 **)(obj + 0xb0) + 0x14) = (u16)entry->alternate;
-            *(u16 *)(*(u8 **)(obj + 0xb0) + 0x16) = (u16)entry->required;
-            *(u16 *)(*(u8 **)(obj + 0xb0) + 0x18) = (u16)entry->excluded;
-            state = data_02160200;
-            flag = *(s32 *)(state + 0x168);
-            mask = one << (flag % 32);
-            if (((u32 *)state)[flag / 32] & mask) {
-                func_0205440c(obj, one);
+        convertedValue = entry->field22;
+        actor[0xce] = (u8)convertedValue;
+        if ((convertedValue & 0xff) == 3) {
+            *(u16 *)(*(u8 **)(actor + 0xb0) + 0x14) = (u16)entry->alternate;
+            *(u16 *)(*(u8 **)(actor + 0xb0) + 0x16) = (u16)entry->required;
+            *(u16 *)(*(u8 **)(actor + 0xb0) + 0x18) = (u16)entry->excluded;
+            storyState = data_02160200;
+            storyFlag = *(s32 *)(storyState + 0x168);
+            flagMask = enabled << (storyFlag % 32);
+            if (((u32 *)storyState)[storyFlag / 32] & flagMask) {
+                func_0205440c(actor, enabled);
             } else {
-                flag = entry->alternate;
-                if (flag != no_flag) {
-                    mask = one << (flag % 32);
-                    if (((u32 *)state)[flag / 32] & mask) {
-                        func_0205440c(obj, one);
+                storyFlag = entry->alternate;
+                if (storyFlag != noFlag) {
+                    flagMask = enabled << (storyFlag % 32);
+                    if (((u32 *)storyState)[storyFlag / 32] & flagMask) {
+                        func_0205440c(actor, enabled);
                     } else {
-                        *(u32 *)(obj + 0xac) |= 0x80000;
-                        func_0205440c(obj, zero);
+                        *(u32 *)(actor + 0xac) |= 0x80000;
+                        func_0205440c(actor, zero);
                     }
                 }
                 if (data_02160200 != NULL) {
-                    *(u16 *)(*(u8 **)(obj + 0xb0) + 0x22) = (u16)*(s32 *)(data_02160200 + 0x168);
+                    *(u16 *)(*(u8 **)(actor + 0xb0) + 0x22) = (u16)*(s32 *)(data_02160200 + 0x168);
                 }
             }
         }
-        obj[0xcf] = entry->field23;
-        *(u32 *)(obj + 0x58) = 0x1000;
-        func_020477dc(obj, zero, zero);
-        if (entry->id == special) {
-            *(u16 *)(obj + 0x96) = one;
+        actor[0xcf] = entry->field23;
+        *(u32 *)(actor + 0x58) = 0x1000;
+        func_020477dc(actor, zero, zero);
+        if (entry->id == specialActorId) {
+            *(u16 *)(actor + 0x96) = enabled;
         }
     next_record:
-        i++;
-        if (group >= 1 && group < 11) {
-            entry = (Entry *)(data_02152fa0 + (s32)i * 0x28);
-        } else if (group >= 11 && group < 21) {
-            entry = (Entry *)(data_02153388 + (s32)i * 0x28);
+        recordIndex++;
+        if (chapterGroup >= 1 && chapterGroup < 11) {
+            entry = (SceneActorSpawnEntry *)(data_02152fa0 + (s32)recordIndex * 0x28);
+        } else if (chapterGroup >= 11 && chapterGroup < 21) {
+            entry = (SceneActorSpawnEntry *)(data_02153388 + (s32)recordIndex * 0x28);
         } else {
-            entry = (Entry *)(data_02152d48 + (s32)i * 0x28);
+            entry = (SceneActorSpawnEntry *)(data_02152d48 + (s32)recordIndex * 0x28);
         }
-    } while (entry->id != no_flag);
+    } while (entry->id != noFlag);
     return 1;
 }
 
