@@ -26,91 +26,92 @@ extern void func_0210c5dc(void *);
 extern u16 func_0209ac28(void *, u16);
 extern void func_0210d448(void);
 #pragma opt_propagation off
+/* Animate experience awards, level gains, and learned skills, then advance the results phase. */
 void func_0209b328(void) {
-    u8 *r9 = data_02160120;
-    u8 *r10 = func_0209ac14();
+    u8 *results = data_02160120;
+    u8 *member = func_0209ac14();
 
-    while (r10 != NULL) {
-        s16 lv = *(s16 *)(r10 + 0x10);
-        if (lv > 50) {
-            *(s32 *)(r10 + 0x14) += lv * 8;
-        } else if (lv > 10) {
-            *(s32 *)(r10 + 0x14) += lv * 4;
+    while (member != NULL) {
+        s16 level = *(s16 *)(member + RESULT_LEVEL);
+        if (level > 50) {
+            *(s32 *)(member + RESULT_EXP_ANIMATED) += level * 8;
+        } else if (level > 10) {
+            *(s32 *)(member + RESULT_EXP_ANIMATED) += level * 4;
         } else {
-            *(s32 *)(r10 + 0x14) += lv * 2;
+            *(s32 *)(member + RESULT_EXP_ANIMATED) += level * 2;
         }
 
         {
-            s32 limit = *(volatile s32 *)(r10 + 8);
-            if (*(s32 *)(r10 + 0x14) >= limit) {
-                *(u32 *)(r10 + 4) += *(u32 *)(r10 + 8);
-                *(s32 *)(r10 + 8) = 0;
-                *(s32 *)(r10 + 0x14) = 0;
-                if (*(s32 *)(r10 + 0xc) == 0) {
-                    *(s16 *)(r9 + 0x698) += 1;
+            s32 pendingExperience = *(volatile s32 *)(member + RESULT_EXP_PENDING);
+            if (*(s32 *)(member + RESULT_EXP_ANIMATED) >= pendingExperience) {
+                *(u32 *)(member + RESULT_EXP_TOTAL) += *(u32 *)(member + RESULT_EXP_PENDING);
+                *(s32 *)(member + RESULT_EXP_PENDING) = 0;
+                *(s32 *)(member + RESULT_EXP_ANIMATED) = 0;
+                if (*(s32 *)(member + RESULT_EXP_DEFERRED) == 0) {
+                    *(s16 *)(results + BATTLE_RESULTS_PHASE_COUNTER) += 1;
                 }
             }
         }
 
-        if (r10[0x2a] == 0) {
-            r10[0x2a] |= 1;
-        } else if (r10[0x2a] & 1) {
-            *(s16 *)(r10 + 0x2c) += 5;
-            if (*(s16 *)(r10 + 0x2c) > 17) {
-                r10[0x2a] = 0;
-                r10[0x2a] |= 2;
-                *(s16 *)(r10 + 0x2c) = 31;
+        if (member[RESULT_FLASH_STATE] == 0) {
+            member[RESULT_FLASH_STATE] |= 1;
+        } else if (member[RESULT_FLASH_STATE] & 1) {
+            *(s16 *)(member + RESULT_FLASH_INTENSITY) += 5;
+            if (*(s16 *)(member + RESULT_FLASH_INTENSITY) > 17) {
+                member[RESULT_FLASH_STATE] = 0;
+                member[RESULT_FLASH_STATE] |= 2;
+                *(s16 *)(member + RESULT_FLASH_INTENSITY) = 31;
             }
-        } else if (r10[0x2a] & 2) {
-            *(s16 *)(r10 + 0x2c) -= 2;
-            if (*(s16 *)(r10 + 0x2c) < 1) {
-                *(s16 *)(r10 + 0x2c) = 0;
-                *(s32 *)(r10 + 8) += *(s32 *)(r10 + 0xc);
-                *(s32 *)(r10 + 0xc) = 0;
+        } else if (member[RESULT_FLASH_STATE] & 2) {
+            *(s16 *)(member + RESULT_FLASH_INTENSITY) -= 2;
+            if (*(s16 *)(member + RESULT_FLASH_INTENSITY) < 1) {
+                *(s16 *)(member + RESULT_FLASH_INTENSITY) = 0;
+                *(s32 *)(member + RESULT_EXP_PENDING) += *(s32 *)(member + RESULT_EXP_DEFERRED);
+                *(s32 *)(member + RESULT_EXP_DEFERRED) = 0;
             }
         }
 
         {
-            s16 lv2 = *(s16 *)(r10 + 0x10);
-            if ((u32)(*(s32 *)(r10 + 4) + *(s32 *)(r10 + 0x14)) >= *(u32 *)(r9 + (r10[0] * 99 + lv2) * 4 + 0x64)) {
-                if (lv2 < 99) {
+            s16 currentLevel = *(s16 *)(member + RESULT_LEVEL);
+            if ((u32)(*(s32 *)(member + RESULT_EXP_TOTAL) + *(s32 *)(member + RESULT_EXP_ANIMATED)) >= *(u32 *)(results + (member[0] * BATTLE_RESULTS_MAX_LEVEL + currentLevel) * 4 + BATTLE_RESULTS_EXP_THRESHOLDS)) {
+                if (currentLevel < BATTLE_RESULTS_MAX_LEVEL) {
                     u16 skill;
-                    *(s16 *)(r10 + 0x10) = lv2 + 1;
-                    *(u16 *)(r10 + 0x12) |= 1;
-                    skill = func_0209ac28(r10, *(u16 *)(r10 + 0x10));
+                    *(s16 *)(member + RESULT_LEVEL) = currentLevel + 1;
+                    *(u16 *)(member + RESULT_LEVEL_FLAGS) |= 1;
+                    skill = func_0209ac28(member, *(u16 *)(member + RESULT_LEVEL));
                     if (skill != 0) {
-                        u16 *node = (u16 *)func_0210c594(0xc, data_02155c3c);
-                        *node = skill;
-                        func_021167f0(r10 + 0x3c, node);
-                        *(u16 *)(r10 + 0x12) |= 2;
+                        u16 *skillNode = (u16 *)func_0210c594(0xc, data_02155c3c);
+                        *skillNode = skill;
+                        func_021167f0(member + 0x3c, skillNode);
+                        *(u16 *)(member + RESULT_LEVEL_FLAGS) |= 2;
                     }
                 }
             }
         }
 
-        r10 = *(u8 **)(r10 + 0x38);
+        member = *(u8 **)(member + RESULT_NEXT);
     }
 
-    if (r9[0x694] == *(s16 *)(r9 + 0x698)) {
-        s16 count = 0;
-        u8 *r5 = func_0209ac14();
+    if (results[BATTLE_RESULTS_PARTY_COUNT] == *(s16 *)(results + BATTLE_RESULTS_PHASE_COUNTER)) {
+        s16 leveledCount = 0;
+        u8 *leveledMember = func_0209ac14();
         func_0210d448();
-        while (r5 != NULL) {
-            if (*(u16 *)(r5 + 0x12) & 1) {
-                u8 *p = (u8 *)func_0209c14c((u16)(r5[0] + 0x34));
-                *(u16 *)(p + 2) |= 1;
-                count++;
+        while (leveledMember != NULL) {
+            if (*(u16 *)(leveledMember + RESULT_LEVEL_FLAGS) & 1) {
+                u8 *levelLabel = (u8 *)func_0209c14c((u16)(leveledMember[0] + 0x34));
+                *(u16 *)(levelLabel + 2) |= 1;
+                leveledCount++;
             }
-            r5 = *(u8 **)(r5 + 0x38);
+            leveledMember = *(u8 **)(leveledMember + RESULT_NEXT);
         }
-        if (count != 0) {
+        if (leveledCount != 0) {
             func_0209b194(4);
             func_0210d27c(0x9a);
         } else {
             func_0209b194(7);
         }
     }
-    *(s16 *)(r9 + 0x698) = 0;
+    *(s16 *)(results + BATTLE_RESULTS_PHASE_COUNTER) = 0;
 }
 #pragma opt_propagation on
 void func_0209b570(void) {
