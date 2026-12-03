@@ -364,10 +364,11 @@ void func_0200ea34(u32 trigger, u32 logic, u32 keyPattern) {
                 func_020081a4(0x51d23);
             }
         }
-        *(volatile u32 *)0x4000000 = dispCnt;
         {
-            u32 addr = 0x4000000 + 0x1000;
-            *(volatile u32 *)addr = subDispCnt;
+            u32 reg = 0x4000000;
+            *(volatile u32 *)reg = dispCnt;
+            reg += 0x1000;
+            *(volatile u32 *)reg = subDispCnt;
             func_020081a4(0x360000);
         }
     }
@@ -382,27 +383,27 @@ void func_0200ea34(u32 trigger, u32 logic, u32 keyPattern) {
     }
     func_0200f05c((u32 *)data_0215f03c[6]);
 }
-#pragma scheduling reset
 extern void func_0200e350(void);
-s32 func_0200ed20(s32 mode,s32 arg,s32 force,s32 sync) {
-switch(mode) {
-case 1:
- if(!force && *(volatile u32 *)0x02fffc3c-data_0215f03c[1]<=7)return 0;
- if(arg) {
- if(sync) {while(func_0200e758(arg)!=0)func_020081a4(0x51d23);}
- else {while(func_0200e6f4(arg,0,0)!=0)func_020081a4(0x51d23);}
+s32 func_0200ed20(s32 power,s32 backlight,s32 forcePowerOn,s32 waitForBacklight) {
+/* Switch LCD power with settling delays and optional backlight commands. */
+switch(power) {
+case LCD_POWER_ON:
+ if(!forcePowerOn && *(volatile u32 *)SYSTEM_VBLANK_COUNTER-data_0215f03c[LCD_POWER_LAST_OFF_FRAME]<=7)return 0;
+ if(backlight) {
+ if(waitForBacklight) {while(func_0200e758(backlight)!=0)func_020081a4(LCD_POWER_RETRY_DELAY);}
+ else {while(func_0200e6f4(backlight,0,0)!=0)func_020081a4(LCD_POWER_RETRY_DELAY);}
  }
- *(volatile u16 *)0x04000304 |=1;
- while(func_0200e8e4(data_0215f03c[5])!=0)func_020081a4(0x51d23);
+ *(volatile u16 *)LCD_POWER_REGISTER |=1;
+ while(func_0200e8e4(data_0215f03c[LCD_POWER_ON_COMMAND_VALUE])!=0)func_020081a4(LCD_POWER_RETRY_DELAY);
  break;
-case 0:
- while(func_0200e8e4(0)!=0)func_020081a4(0x51d23);
- if(*(volatile u32 *)0x02fffc3c-data_0215f03c[2]<=2){func_0200e350();func_0200e350();}
- *(volatile u16 *)0x04000304 &=0xfffe;
- data_0215f03c[1]=*(volatile u32 *)0x02fffc3c;
- if(arg) {
- if(sync) {while(func_0200e758(arg)!=0)func_020081a4(0x51d23);}
- else {while(func_0200e6f4(arg,0,0)!=0)func_020081a4(0x51d23);}
+case LCD_POWER_OFF:
+ while(func_0200e8e4(0)!=0)func_020081a4(LCD_POWER_RETRY_DELAY);
+ if(*(volatile u32 *)SYSTEM_VBLANK_COUNTER-data_0215f03c[LCD_POWER_TRANSITION_FRAME]<=2){func_0200e350();func_0200e350();}
+ *(volatile u16 *)LCD_POWER_REGISTER &=0xfffe;
+ data_0215f03c[LCD_POWER_LAST_OFF_FRAME]=*(volatile u32 *)SYSTEM_VBLANK_COUNTER;
+ if(backlight) {
+ if(waitForBacklight) {while(func_0200e758(backlight)!=0)func_020081a4(LCD_POWER_RETRY_DELAY);}
+ else {while(func_0200e6f4(backlight,0,0)!=0)func_020081a4(LCD_POWER_RETRY_DELAY);}
  }
  break;
 }
