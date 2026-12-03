@@ -697,6 +697,14 @@ enum SceneOpeningSetup {
 };
 /* Entries used to rank each battle action group and insert bonus actions. */
 /* HUD bar renderer and widget use distinct visibility fields. */
+/* Main menu page is selected from a two-column grid. */
+enum MainMenuPageLayout {
+    MAIN_MENU_PAGE = 0x3f, MAIN_MENU_PAGE_STATE = 0x44,
+    MAIN_MENU_CURSOR_ROW = 0x50d1, MAIN_MENU_CURSOR_COLUMN = 0x50d2,
+    MAIN_MENU_PARTY_SELECTION = 0x50dc,
+    MAIN_MENU_TEXT_FIRST = 0x2f4, MAIN_MENU_TEXT_SECOND = 0x344,
+    MAIN_MENU_TEXT_THIRD = 0x394
+};
 enum PartyHudBarLayout {
     PARTY_HUD_WIDGET_X = 8, PARTY_HUD_WIDGET_VISIBLE = 0x20,
     PARTY_HUD_BAR_SCALE = 0x20, PARTY_HUD_BAR_VISIBLE = 0x28
