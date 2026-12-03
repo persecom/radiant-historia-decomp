@@ -25,48 +25,65 @@ extern void func_0208c788(u8, u8, s32 *, s32 *);
 
 /* Refresh party HP/MP numbers and the size and position of their HUD bars. */
 void func_02057f5c(void) {
-u8 *bar,*widget;
-s32 hpVisible=1;
-u8 *partyMember;
-u32 partyIndex;
-s32 widgetBaseId,numberBaseId;
-f32 currentValue,fillRatio,barRightEdge;
-s32 mpVisible=1;
-for(partyIndex=0;partyIndex<3;partyIndex=(u8)(partyIndex+1)) {
-u8 *slot=func_020bd438(partyIndex);
-if(!slot || !(*(u16 *)slot&1))continue;
-partyMember=func_02021f10(slot[2]);
-numberBaseId=partyIndex*100;
-func_02057a18((u16)(numberBaseId+202),*(u16 *)(partyMember+PARTY_CURRENT_HP),hpVisible);
-func_02057a18((u16)(numberBaseId+203),*(u16 *)(partyMember+PARTY_CURRENT_MP),hpVisible);
-widgetBaseId=partyIndex*23;
-widget=func_0205817c((u16)(widgetBaseId+7));
-if(widget && partyMember) {
-bar=func_020f4d40(partyIndex+1);
-if(!*(u16 *)(partyMember+PARTY_CURRENT_HP))*(s32 *)(widget+PARTY_HUD_WIDGET_VISIBLE)=0;
-else {
-currentValue=func_0201f8cc(*(u16 *)(partyMember+PARTY_CURRENT_HP));
-fillRatio=func_02020888(currentValue,func_0201f884(*(u16 *)(partyMember+PARTY_MAX_HP)+*(s16 *)(partyMember+PARTY_BONUS_HP)));
-*(s32 *)(bar+PARTY_HUD_BAR_SCALE)=func_0201ff0c(func_020201f4(4096.0f,fillRatio));
-barRightEdge=func_0201f884(partyIndex*81+52);
-*(s32 *)(widget+PARTY_HUD_WIDGET_X)=func_0201ff0c(func_02020604(barRightEdge,func_02020888(func_02020604(32.0f,func_020201f4(32.0f,fillRatio)),2.0f)));
-*(s32 *)(bar+PARTY_HUD_BAR_VISIBLE)=hpVisible;*(s32 *)(widget+PARTY_HUD_WIDGET_VISIBLE)=hpVisible;
-}
-}
-widget=func_0205817c((u16)(widgetBaseId+8));
-if(widget && partyMember) {
-bar=func_020f4d40(partyIndex+4);
-if(!*(u16 *)(partyMember+PARTY_CURRENT_MP))*(s32 *)(widget+PARTY_HUD_WIDGET_VISIBLE)=0;
-else {
-currentValue=func_0201f8cc(*(u16 *)(partyMember+PARTY_CURRENT_MP));
-fillRatio=func_02020888(currentValue,func_0201f884(*(u16 *)(partyMember+PARTY_MAX_MP)+*(s16 *)(partyMember+PARTY_BONUS_MP)));
-*(s32 *)(bar+PARTY_HUD_BAR_SCALE)=func_0201ff0c(func_020201f4(4096.0f,fillRatio));
-barRightEdge=func_0201f884(partyIndex*81+52);
-*(s32 *)(widget+PARTY_HUD_WIDGET_X)=func_0201ff0c(func_02020604(barRightEdge,func_02020888(func_02020604(32.0f,func_020201f4(32.0f,fillRatio)),2.0f)));
-*(s32 *)(bar+PARTY_HUD_BAR_VISIBLE)=mpVisible;*(s32 *)(widget+PARTY_HUD_WIDGET_VISIBLE)=mpVisible;
-}
-}
-}
+    u8 *bar, *widget;
+    s32 hpVisible = 1;
+    u8 *partyMember;
+    u32 partyIndex;
+    s32 widgetBaseId, numberBaseId;
+    f32 currentValue, fillRatio, barRightEdge;
+    s32 mpVisible = 1;
+    for (partyIndex = 0; partyIndex < 3; partyIndex = (u8)(partyIndex + 1)) {
+        u8 *slot = func_020bd438(partyIndex);
+        if (!slot || !(*(u16 *)slot & 1))
+            continue;
+        partyMember = func_02021f10(slot[2]);
+        numberBaseId = partyIndex * 100;
+        func_02057a18((u16)(numberBaseId + 202), *(u16 *)(partyMember + PARTY_CURRENT_HP),
+                      hpVisible);
+        func_02057a18((u16)(numberBaseId + 203), *(u16 *)(partyMember + PARTY_CURRENT_MP),
+                      hpVisible);
+        widgetBaseId = partyIndex * 23;
+        widget = func_0205817c((u16)(widgetBaseId + 7));
+        if (widget && partyMember) {
+            bar = func_020f4d40(partyIndex + 1);
+            if (!*(u16 *)(partyMember + PARTY_CURRENT_HP))
+                *(s32 *)(widget + PARTY_HUD_WIDGET_VISIBLE) = 0;
+            else {
+                currentValue = func_0201f8cc(*(u16 *)(partyMember + PARTY_CURRENT_HP));
+                fillRatio = func_02020888(currentValue,
+                                          func_0201f884(*(u16 *)(partyMember + PARTY_MAX_HP) +
+                                                        *(s16 *)(partyMember + PARTY_BONUS_HP)));
+                *(s32 *)(bar + PARTY_HUD_BAR_SCALE) =
+                    func_0201ff0c(func_020201f4(4096.0f, fillRatio));
+                barRightEdge = func_0201f884(partyIndex * 81 + 52);
+                *(s32 *)(widget + PARTY_HUD_WIDGET_X) = func_0201ff0c(func_02020604(
+                    barRightEdge,
+                    func_02020888(func_02020604(32.0f, func_020201f4(32.0f, fillRatio)), 2.0f)));
+                *(s32 *)(bar + PARTY_HUD_BAR_VISIBLE) = hpVisible;
+                *(s32 *)(widget + PARTY_HUD_WIDGET_VISIBLE) = hpVisible;
+            }
+        }
+        widget = func_0205817c((u16)(widgetBaseId + 8));
+        if (widget && partyMember) {
+            bar = func_020f4d40(partyIndex + 4);
+            if (!*(u16 *)(partyMember + PARTY_CURRENT_MP))
+                *(s32 *)(widget + PARTY_HUD_WIDGET_VISIBLE) = 0;
+            else {
+                currentValue = func_0201f8cc(*(u16 *)(partyMember + PARTY_CURRENT_MP));
+                fillRatio = func_02020888(currentValue,
+                                          func_0201f884(*(u16 *)(partyMember + PARTY_MAX_MP) +
+                                                        *(s16 *)(partyMember + PARTY_BONUS_MP)));
+                *(s32 *)(bar + PARTY_HUD_BAR_SCALE) =
+                    func_0201ff0c(func_020201f4(4096.0f, fillRatio));
+                barRightEdge = func_0201f884(partyIndex * 81 + 52);
+                *(s32 *)(widget + PARTY_HUD_WIDGET_X) = func_0201ff0c(func_02020604(
+                    barRightEdge,
+                    func_02020888(func_02020604(32.0f, func_020201f4(32.0f, fillRatio)), 2.0f)));
+                *(s32 *)(bar + PARTY_HUD_BAR_VISIBLE) = mpVisible;
+                *(s32 *)(widget + PARTY_HUD_WIDGET_VISIBLE) = mpVisible;
+            }
+        }
+    }
 }
 
 void *func_0205817c(u32 arg0) {
