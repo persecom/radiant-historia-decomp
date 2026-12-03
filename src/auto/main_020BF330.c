@@ -387,83 +387,84 @@ void func_020bfff4(s32 arg0) {
     }
 }
 
-void func_020c0018(s16 x, s16 y, s32 number, s32 kind, u8 style, s16 scale) {
-    Unk_020bfb44 draw = data_02143e08;
+/* Draw decimal digits right to left using the selected number texture and size. */
+void func_020c0018(s16 x, s16 y, s32 number, s32 textureKind, u8 style, s16 scale) {
+    NumberSpriteQuad quad = data_02143e08;
     s32 divisor;
-    s16 index;
-    s32 mode;
+    s16 digitIndex;
+    s32 glyphSize;
     s16 width, height;
     *(volatile u32 *)0x40004a4 = 0x1f0080;
-    if (kind == 0) {
+    if (textureKind == 0) {
         func_020a3bbc(1);
-    } else if (kind == 1) {
+    } else if (textureKind == 1) {
         func_020a3bbc(5);
-    } else if (kind == 2) {
+    } else if (textureKind == 2) {
         func_020a3bbc(6);
-    } else if (kind == 3) {
+    } else if (textureKind == 3) {
         func_020a3bbc(112);
-    } else if (kind == 4) {
+    } else if (textureKind == 4) {
         func_020a3bbc(7);
-    } else if (kind == 5) {
+    } else if (textureKind == 5) {
         func_020a3bbc(8);
     }
     if (style == 0) {
         width = 8;
         height = 10;
-        mode = 0;
+        glyphSize = 0;
     } else if (style == 4) {
-        draw.v[1] = 0;
-        draw.v[2] = 0;
+        quad.v[NUMBER_QUAD_TEXTURE_X] = 0;
+        quad.v[NUMBER_QUAD_TEXTURE_Y] = 0;
         width = scale * 3 + 15;
         height = scale * 3 + 16;
-        mode = 5;
+        glyphSize = 5;
     } else if (number < 100) {
         width = 8;
         height = 10;
-        mode = 0;
+        glyphSize = 0;
     } else if (number < 500) {
-        draw.v[1] = 140;
-        draw.v[2] = 0;
+        quad.v[NUMBER_QUAD_TEXTURE_X] = 140;
+        quad.v[NUMBER_QUAD_TEXTURE_Y] = 0;
         width = 11;
         height = 14;
-        mode = 1;
+        glyphSize = 1;
     } else {
-        draw.v[1] = 0;
-        draw.v[2] = 0;
+        quad.v[NUMBER_QUAD_TEXTURE_X] = 0;
+        quad.v[NUMBER_QUAD_TEXTURE_Y] = 0;
         width = 14;
         height = 19;
-        mode = 2;
+        glyphSize = 2;
     }
     if (scale == 0) {
-        draw.v[3] = width;
-        draw.v[4] = height;
+        quad.v[NUMBER_QUAD_TEXTURE_WIDTH] = width;
+        quad.v[NUMBER_QUAD_TEXTURE_HEIGHT] = height;
     } else {
-        draw.v[3] = 15;
-        draw.v[4] = 16;
+        quad.v[NUMBER_QUAD_TEXTURE_WIDTH] = 15;
+        quad.v[NUMBER_QUAD_TEXTURE_HEIGHT] = 16;
     }
-    draw.v[8] = width;
-    draw.v[9] = height;
+    quad.v[NUMBER_QUAD_WIDTH] = width;
+    quad.v[NUMBER_QUAD_HEIGHT] = height;
     divisor = 1;
-    index = 0;
+    digitIndex = 0;
     do {
-        s16 value;
+        s16 digit;
         if (divisor == 1) {
-            value = number % 10;
+            digit = number % 10;
         } else {
-            value = (number / divisor) % 10;
+            digit = (number / divisor) % 10;
         }
-        if (mode == 0 || mode == 2) {
-            draw.v[1] = value * width;
-        } else if (mode == 1) {
-            draw.v[1] = value * width + 140;
-            draw.v[2] = 0;
-        } else if (mode == 5) {
-            draw.v[1] = value * 15;
+        if (glyphSize == 0 || glyphSize == 2) {
+            quad.v[NUMBER_QUAD_TEXTURE_X] = digit * width;
+        } else if (glyphSize == 1) {
+            quad.v[NUMBER_QUAD_TEXTURE_X] = digit * width + 140;
+            quad.v[NUMBER_QUAD_TEXTURE_Y] = 0;
+        } else if (glyphSize == 5) {
+            quad.v[NUMBER_QUAD_TEXTURE_X] = digit * 15;
         }
-        draw.v[5] = x - index * width;
-        draw.v[6] = y;
-        func_021098ac(&draw);
-        index++;
+        quad.v[NUMBER_QUAD_X] = x - digitIndex * width;
+        quad.v[NUMBER_QUAD_Y] = y;
+        func_021098ac(&quad);
+        digitIndex++;
         divisor = (s16)divisor * 10;
         if (number < divisor) {
             divisor = -1;
