@@ -19,38 +19,39 @@ extern const UnkSprite_020A1564 data_02142cf4;
 extern void func_020a3bbc(s32);
 extern void func_021098ac(UnkSprite_020A1564 *);
 
-void func_020a1234(s32 index,s32 start,s32 end,s32 y) {
-UnkSprite_020A1564 d=data_02142cf4;
-u8 *p=data_021600b0;
+void func_020a1234(s32 buttonIndex,s32 hiddenX,s32 visibleX,s32 y) {
+/* Animate a menu button horizontally and draw its frame, icon, and label with highlight textures. */
+UiButtonQuad quad=data_02142cf4;
+u8 *menu=data_021600b0;
 s16 x;
-*(s8*)(p+0x206+index*12)&=~1;
-x=start+(end-start)* *(s16*)(p+0x204+index*12)/7;
-if(*(s32*)(p+0x200+index*12)==1) {
-if(*(s16*)(p+0x204+index*12)<7) ++*(s16*)(p+0x204+index*12);
-else *(s8*)(p+0x206+index*12)|=1;
-} else if(*(s32*)(p+0x200+index*12)==0) {
-if(*(s16*)(p+0x204+index*12)>0) --*(s16*)(p+0x204+index*12);
+*(s8*)(menu+UI_BUTTON_FLAGS+buttonIndex*UI_BUTTON_STRIDE)&=~UI_BUTTON_SLIDE_COMPLETE;
+x=hiddenX+(visibleX-hiddenX)* *(s16*)(menu+UI_BUTTON_FRAME+buttonIndex*UI_BUTTON_STRIDE)/UI_BUTTON_SLIDE_FRAMES;
+if(*(s32*)(menu+UI_BUTTON_DIRECTION+buttonIndex*UI_BUTTON_STRIDE)==1) {
+if(*(s16*)(menu+UI_BUTTON_FRAME+buttonIndex*UI_BUTTON_STRIDE)<UI_BUTTON_SLIDE_FRAMES) ++*(s16*)(menu+UI_BUTTON_FRAME+buttonIndex*UI_BUTTON_STRIDE);
+else *(s8*)(menu+UI_BUTTON_FLAGS+buttonIndex*UI_BUTTON_STRIDE)|=UI_BUTTON_SLIDE_COMPLETE;
+} else if(*(s32*)(menu+UI_BUTTON_DIRECTION+buttonIndex*UI_BUTTON_STRIDE)==0) {
+if(*(s16*)(menu+UI_BUTTON_FRAME+buttonIndex*UI_BUTTON_STRIDE)>0) --*(s16*)(menu+UI_BUTTON_FRAME+buttonIndex*UI_BUTTON_STRIDE);
 }
-s8 *flags=(s8*)(p+0x206);
-if((flags[index*12]&2)||(flags[index*12]&4))func_020a3bbc(24);else func_020a3bbc(23);
-d.textureX=0;d.textureY=0;d.textureWidth=4;d.textureHeight=16;d.x=x;d.y=y;d.z=115;d.width=4;d.height=16;
-func_021098ac(&d);
-if((flags[index*12]&2)||(flags[index*12]&4))func_020a3bbc(24);else func_020a3bbc(23);
-d.textureX=4;d.textureY=0;d.textureWidth=41;d.textureHeight=16;d.x=x+4;d.y=y;d.z=115;d.width=73;d.height=16;
-func_021098ac(&d);
-if((flags[index*12]&2)||(flags[index*12]&4))func_020a3bbc(24);else func_020a3bbc(23);
-d.textureX=46;d.textureY=0;d.textureWidth=6;d.textureHeight=16;d.x=x+77;d.y=y;d.z=115;d.width=6;d.height=16;
-func_021098ac(&d);
-if((flags[index*12]&2)||(flags[index*12]&4))func_020a3bbc(26);else func_020a3bbc(25);
-if(index==0){d.textureY=0;d.textureX=0;}else if(index==1){d.textureX=12;d.textureY=11;}
-d.textureWidth=12;d.textureHeight=11;d.x=x+2;s32 py=y+2;d.y=py;d.z=116;d.width=12;d.height=11;
-func_021098ac(&d);
-if((flags[index*12]&2)||(flags[index*12]&4))func_020a3bbc(28);else func_020a3bbc(27);
-if(index==0){d.textureX=58;d.textureWidth=57;d.x=x+20;d.width=57;}
-else if(index==1){d.textureX=8;d.textureWidth=45;d.x=x+18;d.width=45;}
-d.textureY=12;d.textureHeight=12;d.y=py;d.z=116;d.height=12;
-func_021098ac(&d);
-if(flags[index*12]&4)flags[index*12]&=~4;
+s8 *flags=(s8*)(menu+UI_BUTTON_FLAGS);
+if((flags[buttonIndex*UI_BUTTON_STRIDE]&UI_BUTTON_HIGHLIGHTED)||(flags[buttonIndex*UI_BUTTON_STRIDE]&UI_BUTTON_HIGHLIGHT_PULSE))func_020a3bbc(24);else func_020a3bbc(23);
+quad.textureX=0;quad.textureY=0;quad.textureWidth=4;quad.textureHeight=16;quad.x=x;quad.y=y;quad.z=115;quad.width=4;quad.height=16;
+func_021098ac(&quad);
+if((flags[buttonIndex*UI_BUTTON_STRIDE]&UI_BUTTON_HIGHLIGHTED)||(flags[buttonIndex*UI_BUTTON_STRIDE]&UI_BUTTON_HIGHLIGHT_PULSE))func_020a3bbc(24);else func_020a3bbc(23);
+quad.textureX=4;quad.textureY=0;quad.textureWidth=41;quad.textureHeight=16;quad.x=x+4;quad.y=y;quad.z=115;quad.width=73;quad.height=16;
+func_021098ac(&quad);
+if((flags[buttonIndex*UI_BUTTON_STRIDE]&UI_BUTTON_HIGHLIGHTED)||(flags[buttonIndex*UI_BUTTON_STRIDE]&UI_BUTTON_HIGHLIGHT_PULSE))func_020a3bbc(24);else func_020a3bbc(23);
+quad.textureX=46;quad.textureY=0;quad.textureWidth=6;quad.textureHeight=16;quad.x=x+77;quad.y=y;quad.z=115;quad.width=6;quad.height=16;
+func_021098ac(&quad);
+if((flags[buttonIndex*UI_BUTTON_STRIDE]&UI_BUTTON_HIGHLIGHTED)||(flags[buttonIndex*UI_BUTTON_STRIDE]&UI_BUTTON_HIGHLIGHT_PULSE))func_020a3bbc(26);else func_020a3bbc(25);
+if(buttonIndex==0){quad.textureY=0;quad.textureX=0;}else if(buttonIndex==1){quad.textureX=12;quad.textureY=11;}
+quad.textureWidth=12;quad.textureHeight=11;quad.x=x+2;s32 contentY=y+2;quad.y=contentY;quad.z=116;quad.width=12;quad.height=11;
+func_021098ac(&quad);
+if((flags[buttonIndex*UI_BUTTON_STRIDE]&UI_BUTTON_HIGHLIGHTED)||(flags[buttonIndex*UI_BUTTON_STRIDE]&UI_BUTTON_HIGHLIGHT_PULSE))func_020a3bbc(28);else func_020a3bbc(27);
+if(buttonIndex==0){quad.textureX=58;quad.textureWidth=57;quad.x=x+20;quad.width=57;}
+else if(buttonIndex==1){quad.textureX=8;quad.textureWidth=45;quad.x=x+18;quad.width=45;}
+quad.textureY=12;quad.textureHeight=12;quad.y=contentY;quad.z=116;quad.height=12;
+func_021098ac(&quad);
+if(flags[buttonIndex*UI_BUTTON_STRIDE]&UI_BUTTON_HIGHLIGHT_PULSE)flags[buttonIndex*UI_BUTTON_STRIDE]&=~UI_BUTTON_HIGHLIGHT_PULSE;
 }
 
 void func_020a1564(s32 arg0, s32 arg1) {
