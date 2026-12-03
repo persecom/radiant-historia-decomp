@@ -514,113 +514,89 @@ void func_020698e0(u8 *arg0)
     }
 }
 
-void func_02069c00(u8 *arg0)
+/* Move anchor sprites and emit slowing particles until the effect expires. */
+void func_02069c00(u8 *effectObject)
 {
     extern void *fx_get_child_by_id(u8 *, u16);
     extern u32 gLcgState[3];
 
-    typedef struct {
-        s32 x;
-        s32 y;
-        s32 z;
-        u8 pad0c[4];
-        s16 scaleX;
-        s16 scaleY;
-        s32 fxScaleX;
-        s32 fxScaleY;
-        u8 pad1c[0x10];
-        u16 speed;
-        u8 pad2e[2];
-        s32 active;
-    } Particle;
 
-    typedef struct {
-        s32 x;
-        s32 y;
-        u8 pad08[0x24];
-        u32 frame;
-        u16 timer;
-        u16 timer2;
-        u16 state;
-        u8 pad36[0x12];
-        s32 finished;
-    } Effect;
 
-    Effect *e = (Effect *)arg0;
-    Particle *p;
+    DriftingFxState *effect = (DriftingFxState *)effectObject;
+    DriftingFxParticle *particle;
 
 #define RH_RANDOM(n) \
     ((u16)((((gLcgState[0] = gLcgState[1] * gLcgState[0] + gLcgState[2]) >> 16) * (n)) >> 16))
 
 #define RH_ABS(x) ((x) >= 0 ? (x) : -(x))
 
-    e->y += 0x18000;
+    effect->y += 0x18000;
 
-    switch (e->state) {
+    switch (effect->state) {
     case 0: {
-        u16 i;
-        for (i = 0; i < 4; i++) {
-            s32 sx;
-            p = (Particle *)fx_get_child_by_id(arg0, i);
-            p->active = 1;
-            sx = p->scaleX << 12;
-            p->fxScaleX = sx;
-            p->fxScaleY = (p->scaleY * 0x8000) / 10;
-            p->x = sx / 2;
-            if (i == 0 || i == 2) {
-                p->x -= 0x1000;
+        u16 childId;
+        for (childId = 0; childId < 4; childId++) {
+            s32 fixedWidth;
+            particle = (DriftingFxParticle *)fx_get_child_by_id(effectObject, childId);
+            particle->active = 1;
+            fixedWidth = particle->scaleX << 12;
+            particle->fxScaleX = fixedWidth;
+            particle->fxScaleY = (particle->scaleY * 0x8000) / 10;
+            particle->x = fixedWidth / 2;
+            if (childId == 0 || childId == 2) {
+                particle->x -= 0x1000;
             }
-            p->y = p->fxScaleY / 2;
+            particle->y = particle->fxScaleY / 2;
         }
-        e->state = 1;
+        effect->state = 1;
         break;
     }
 
     case 1: {
-        u16 i;
-        for (i = 0; i < 4; i++) {
-            p = (Particle *)fx_get_child_by_id(arg0, i);
-            p->x = ((e->timer * 10) << 12) + p->fxScaleX / 2;
-            p->y = p->fxScaleY / 2;
-            if (i == 0 || i == 2) {
-                p->x -= 0x1000;
+        u16 childId;
+        for (childId = 0; childId < 4; childId++) {
+            particle = (DriftingFxParticle *)fx_get_child_by_id(effectObject, childId);
+            particle->x = ((effect->timer * 10) << 12) + particle->fxScaleX / 2;
+            particle->y = particle->fxScaleY / 2;
+            if (childId == 0 || childId == 2) {
+                particle->x -= 0x1000;
             }
         }
 
-        for (i = 4; i < 10; i++) {
-            p = (Particle *)fx_get_child_by_id(arg0, i);
-            if (p->active != 0) {
-                p->x += p->speed << 12;
-                p->speed--;
-                if (i >= 8) {
-                    p->fxScaleX = (p->fxScaleX * 70) / 100;
-                    p->scaleX = p->fxScaleX >> 12;
+        for (childId = 4; childId < 10; childId++) {
+            particle = (DriftingFxParticle *)fx_get_child_by_id(effectObject, childId);
+            if (particle->active != 0) {
+                particle->x += particle->speed << 12;
+                particle->speed--;
+                if (childId >= 8) {
+                    particle->fxScaleX = (particle->fxScaleX * 70) / 100;
+                    particle->scaleX = particle->fxScaleX >> 12;
                 }
-                if (p->speed == 0 || p->fxScaleX < 0x1000) {
-                    p->active = 0;
+                if (particle->speed == 0 || particle->fxScaleX < 0x1000) {
+                    particle->active = 0;
                 }
             } else {
                 if (RH_RANDOM(4) - 2 == 0) {
-                    u16 r;
-                    Particle *anchor;
-                    s32 d;
-                    p->active = 1;
-                    r = RH_RANDOM(64);
-                    anchor = (Particle *)fx_get_child_by_id(arg0, 0);
-                    d = r - 64;
-                    p->x = anchor->x + (d << 12);
-                    p->y = (RH_RANDOM(32) - 16) << 12;
-                    p->speed = RH_ABS(RH_RANDOM(20) - 10);
-                    if (i >= 8) {
-                        p->fxScaleX = (RH_ABS(RH_RANDOM(32) - 16) + 8) << 12;
+                    u16 randomOffset;
+                    DriftingFxParticle *anchor;
+                    s32 offsetX;
+                    particle->active = 1;
+                    randomOffset = RH_RANDOM(64);
+                    anchor = (DriftingFxParticle *)fx_get_child_by_id(effectObject, 0);
+                    offsetX = randomOffset - 64;
+                    particle->x = anchor->x + (offsetX << 12);
+                    particle->y = (RH_RANDOM(32) - 16) << 12;
+                    particle->speed = RH_ABS(RH_RANDOM(20) - 10);
+                    if (childId >= 8) {
+                        particle->fxScaleX = (RH_ABS(RH_RANDOM(32) - 16) + 8) << 12;
                     }
                 }
             }
         }
 
-        e->timer++;
-        if (((volatile Effect *)e)->timer > 0x20) {
-            e->finished = 1;
+        effect->timer++;
+        if (((volatile DriftingFxState *)effect)->timer > 0x20) {
+            effect->finished = 1;
         }
         break;
     }
@@ -629,7 +605,7 @@ void func_02069c00(u8 *arg0)
 #undef RH_ABS
 #undef RH_RANDOM
 
-    if (e->frame > 0x3c) {
-        e->finished = 1;
+    if (effect->frame > 0x3c) {
+        effect->finished = 1;
     }
 }
