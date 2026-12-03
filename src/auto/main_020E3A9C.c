@@ -15,9 +15,8 @@ void func_021098ac(void *);
 s32 func_020df38c(s32, s32);
 void func_020a3bbc(s32);
 
-typedef struct {
-    s16 data[10];
-} UnkBuf10_020e3f30;
+#include "textured_quad.h"
+typedef TexturedQuadCommand UnkBuf10_020e3f30;
 
 typedef struct {
     s16 data[30];
