@@ -5259,7 +5259,7 @@ data_02141058 kind:data(any) addr:0x02141058
 data_0214106c kind:data(any) addr:0x0214106c
 data_02141080 kind:data(any) addr:0x02141080
 data_02141094 kind:data(any) addr:0x02141094
-data_021410a8 kind:data(any) addr:0x021410a8
+gItemListTypeIcon kind:data(any) addr:0x021410a8
 gItemListTabSprite kind:data(any) addr:0x021410bc
 data_021410d0 kind:data(any) addr:0x021410d0
 data_021410e4 kind:data(any) addr:0x021410e4
