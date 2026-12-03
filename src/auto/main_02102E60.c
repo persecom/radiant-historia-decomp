@@ -414,7 +414,7 @@ s32 func_02103848(void) {
     s16 entryIndex;
     u32 scene;
     s16 spawnCount;
-    s32 collisionActorId5505;
+    s32 collisionActorId5081;
     s32 propIdUpperBound, tableEndId, actorTypeId, convertedValue;
     u32 actorType;
     u8 *shadow;
@@ -426,7 +426,7 @@ s32 func_02103848(void) {
 
     if (data_02160204[0x7a] == 1) return 1;
     unusedTable = entry;
-    collisionActorId5505 = 6001 - 0x398;
+    collisionActorId5081 = 6001 - 0x398;
     collisionActorId5301 = 501 + 0x12c0;
     propIdUpperBound = 6001 - 1;
     tableEndId = 500 - 501;
@@ -455,7 +455,7 @@ s32 func_02103848(void) {
             *(u16 *)(*(u8 **)(actor + 0xb0) + 0xa) = 1;
             func_02052240(actor);
             actorType = *(u16 *)(actor + 0x8e);
-            if (actorType != collisionActorId5301 && actorType != 2000 && actorType != collisionActorId5505 && actorType != 501) {
+            if (actorType != collisionActorId5301 && actorType != 2000 && actorType != collisionActorId5081 && actorType != 501) {
                 if (actorType > 5000 && actorType < (u32)propIdUpperBound) {
                     convertedValue = *(u32 *)(actor + 0x80) | 0x400;
                     *(u32 *)(actor + 0x80) = convertedValue | 2;
