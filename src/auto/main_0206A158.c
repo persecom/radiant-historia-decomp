@@ -10,7 +10,7 @@ extern u8 *data_021600e8;
 
 extern u8 *func_02067674(void);
 extern void func_021167f0(void *, void *);
-void func_0206a158(u8 *arg0)
+void fx_update_expand_burst(u8 *arg0)
 {
     extern void *func_02067698(u8 *, u16);
     extern u32 gLcgState[3];

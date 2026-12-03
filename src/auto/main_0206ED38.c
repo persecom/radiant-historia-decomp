@@ -36,7 +36,7 @@ void func_0206ed38(void)
     extern void func_020698e0(u8 *);
     extern void func_02069c00(u8 *);
     extern void func_02069f80(u8 *);
-    extern void func_0206a158(u8 *);
+    extern void fx_update_expand_burst(u8 *);
     extern void func_0206a854(u8 *);
 
     typedef struct Particle {
@@ -939,7 +939,7 @@ void func_0206ed38(void)
             for(i=4;i<8;i++){p=FIND(i);p->active=p->active?0:one;}
             END_IF(e->frame>64);break;
         }
-        case 0x42: func_0206a158((u8 *)e);break;
+        case 0x42: fx_update_expand_burst((u8 *)e);break;
         default: e->finished=one;break;
         }
         e->frame++;
