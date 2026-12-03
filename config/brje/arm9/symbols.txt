@@ -7152,7 +7152,7 @@ gStrTrickname kind:data(any) addr:0x0215152c
 gStrItem kind:data(any) addr:0x02151538
 gStrEname kind:data(any) addr:0x02151540
 data_02151548 kind:data(any) addr:0x02151548
-data_02151564 kind:data(any) addr:0x02151564
+gStrTrickexplain kind:data(any) addr:0x02151564
 data_02151574 kind:data(any) addr:0x02151574
 data_02151590 kind:data(any) addr:0x02151590
 data_021515ac kind:data(any) addr:0x021515ac
