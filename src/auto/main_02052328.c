@@ -80,36 +80,37 @@ s32 func_02052350(s32 actorId)
   return 0;
 }
 #pragma opt_propagation on
-s32 func_02052520(s32 *pos)
+s32 func_02052520(s32 *worldPosition)
 {
-  if ((data_02162908[2] != 0) && (data_021628f8 != 0))
+  /* Project a world position and test it against the active touch selection area. */
+  if ((data_02162908[FIELD_TOUCH_VALID] != 0) && (data_021628f8 != 0))
   {
-    const s32 *m = data_02170248;
-    const s32 *p = data_02170204;
-    s64 px = pos[0];
-    s64 py = pos[1];
-    s64 pz = pos[2];
-    s32 y = m[10] + (s32) (((px * m[1]) + (py * m[4]) + (pz * m[7])) >> 12);
-    s32 x = m[9] + (s32) (((px * ((volatile s32 *) m)[0]) + (py * m[3]) + (pz * m[6])) >> 12);
-    s32 z = m[11] + (s32) (((px * m[2]) + (py * m[5]) + (pz * m[8])) >> 12);
-    s32 w;
-    s32 sx;
-    s32 sy;
-    s64 inv;
-    s32 screenX;
-    s32 screenY;
-    w = p[15] + ((s32) ((((((s64) x) * p[3]) + (((s64) y) * p[7])) + (((s64) z) * p[11])) >> 12));
-    func_02002028(w);
-    sx = p[12] + ((s32) ((((((s64) x) * p[0]) + (((s64) y) * p[4])) + (((s64) z) * p[8])) >> 12));
-    sy = p[13] + ((s32) ((((((s64) x) * p[1]) + (((s64) y) * p[5])) + (((s64) z) * p[9])) >> 12));
-    inv = func_02001fd0();
-    screenY = (s32) (((inv * sy) + 0x80000000LL) >> 32);
-    sy = (screenY + 4096) >> 1;
-    sy = (((sy << 7) + (sy << 6)) + 2048) >> 12;
-    screenX = (s32) (((inv * sx) + 0x80000000LL) >> 32);
-    sx = ((((screenX + 4096) >> 1) << 8) + 2048) >> 12;
-    sy = 192 - sy;
-    if (((((data_02162908[0] - 16) < sx) && (sx < (data_02162908[0] + 16))) && (data_02162908[1] < sy)) && (sy < (data_02162908[1] + 32)))
+    const s32 *viewMatrix = data_02170248;
+    const s32 *projectionMatrix = data_02170204;
+    s64 worldX = worldPosition[0];
+    s64 worldY = worldPosition[1];
+    s64 worldZ = worldPosition[2];
+    s32 viewY = viewMatrix[10] + (s32) (((worldX * viewMatrix[1]) + (worldY * viewMatrix[4]) + (worldZ * viewMatrix[7])) >> 12);
+    s32 viewX = viewMatrix[9] + (s32) (((worldX * ((volatile s32 *) viewMatrix)[0]) + (worldY * viewMatrix[3]) + (worldZ * viewMatrix[6])) >> 12);
+    s32 viewZ = viewMatrix[11] + (s32) (((worldX * viewMatrix[2]) + (worldY * viewMatrix[5]) + (worldZ * viewMatrix[8])) >> 12);
+    s32 clipW;
+    s32 projectedX;
+    s32 projectedY;
+    s64 inverseW;
+    s32 normalizedX;
+    s32 normalizedY;
+    clipW = projectionMatrix[15] + ((s32) ((((((s64) viewX) * projectionMatrix[3]) + (((s64) viewY) * projectionMatrix[7])) + (((s64) viewZ) * projectionMatrix[11])) >> 12));
+    func_02002028(clipW);
+    projectedX = projectionMatrix[12] + ((s32) ((((((s64) viewX) * projectionMatrix[0]) + (((s64) viewY) * projectionMatrix[4])) + (((s64) viewZ) * projectionMatrix[8])) >> 12));
+    projectedY = projectionMatrix[13] + ((s32) ((((((s64) viewX) * projectionMatrix[1]) + (((s64) viewY) * projectionMatrix[5])) + (((s64) viewZ) * projectionMatrix[9])) >> 12));
+    inverseW = func_02001fd0();
+    normalizedY = (s32) (((inverseW * projectedY) + 0x80000000LL) >> 32);
+    projectedY = (normalizedY + 4096) >> 1;
+    projectedY = (((projectedY << 7) + (projectedY << 6)) + 2048) >> 12;
+    normalizedX = (s32) (((inverseW * projectedX) + 0x80000000LL) >> 32);
+    projectedX = ((((normalizedX + 4096) >> 1) << 8) + 2048) >> 12;
+    projectedY = 192 - projectedY;
+    if (((((data_02162908[FIELD_TOUCH_X] - FIELD_TOUCH_HALF_WIDTH) < projectedX) && (projectedX < (data_02162908[FIELD_TOUCH_X] + FIELD_TOUCH_HALF_WIDTH))) && (data_02162908[FIELD_TOUCH_Y] < projectedY)) && (projectedY < (data_02162908[FIELD_TOUCH_Y] + FIELD_TOUCH_HEIGHT)))
     {
       return 1;
     }
