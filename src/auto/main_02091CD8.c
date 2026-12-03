@@ -188,84 +188,85 @@ void func_020922bc(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s16 arg4, s16 arg5, s
 }
 
 #pragma opt_propagation off
-void func_020922f8(s32 id, s32 mode, s32 x, s32 y, s16 w, s16 h, s16 tw, s16 th, s16 bx, s16 cw, s16 by, s16 ch, s16 z)
+/* Draw a stretched textured panel, omitting its left or right border according to mode. */
+void func_020922f8(s32 textureId, s32 mode, s32 x, s32 y, s16 width, s16 height, s16 textureWidth, s16 textureHeight, s16 borderWidth, s16 centerSourceWidth, s16 borderHeight, s16 centerSourceHeight, s16 z)
 {
-  Unk_02092194 a = data_02141224;
-  Unk_02092194 *new_var;
-  func_020a3bbc(id);
-  a.data[7] = z;
-  new_var = &a;
+  TexturedQuadCommand quad = data_02141224;
+  TexturedQuadCommand *quadCommand;
+  func_020a3bbc(textureId);
+  quad.data[QUAD_Z] = z;
+  quadCommand = &quad;
   if (mode != 1)
   {
-    a.data[8] = bx;
-    a.data[9] = by;
-    a.data[1] = (a.data[2] = 0);
-    a.data[3] = a.data[8];
-    a.data[4] = a.data[9];
-    a.data[5] = x;
-    a.data[6] = y;
-    func_021098ac(new_var);
-    a.data[9] = h - (by * 2);
-    a.data[8] = bx;
-    a.data[1] = 0;
-    a.data[2] = ch;
-    a.data[3] = cw;
-    a.data[4] = ch;
-    a.data[5] = x;
-    a.data[6] = y + by;
-    func_021098ac(&a);
-    a.data[8] = bx;
-    a.data[9] = by;
-    a.data[1] = 0;
-    a.data[2] = th - by;
-    a.data[3] = a.data[8];
-    a.data[4] = a.data[9];
-    a.data[5] = x;
-    a.data[6] = (y + h) - by;
-    func_021098ac(&a);
+    quad.data[QUAD_WIDTH] = borderWidth;
+    quad.data[QUAD_HEIGHT] = borderHeight;
+    quad.data[QUAD_SOURCE_X] = (quad.data[QUAD_SOURCE_Y] = 0);
+    quad.data[QUAD_SOURCE_WIDTH] = quad.data[QUAD_WIDTH];
+    quad.data[QUAD_SOURCE_HEIGHT] = quad.data[QUAD_HEIGHT];
+    quad.data[QUAD_X] = x;
+    quad.data[QUAD_Y] = y;
+    func_021098ac(quadCommand);
+    quad.data[QUAD_HEIGHT] = height - (borderHeight * 2);
+    quad.data[QUAD_WIDTH] = borderWidth;
+    quad.data[QUAD_SOURCE_X] = 0;
+    quad.data[QUAD_SOURCE_Y] = centerSourceHeight;
+    quad.data[QUAD_SOURCE_WIDTH] = centerSourceWidth;
+    quad.data[QUAD_SOURCE_HEIGHT] = centerSourceHeight;
+    quad.data[QUAD_X] = x;
+    quad.data[QUAD_Y] = y + borderHeight;
+    func_021098ac(&quad);
+    quad.data[QUAD_WIDTH] = borderWidth;
+    quad.data[QUAD_HEIGHT] = borderHeight;
+    quad.data[QUAD_SOURCE_X] = 0;
+    quad.data[QUAD_SOURCE_Y] = textureHeight - borderHeight;
+    quad.data[QUAD_SOURCE_WIDTH] = quad.data[QUAD_WIDTH];
+    quad.data[QUAD_SOURCE_HEIGHT] = quad.data[QUAD_HEIGHT];
+    quad.data[QUAD_X] = x;
+    quad.data[QUAD_Y] = (y + height) - borderHeight;
+    func_021098ac(&quad);
   }
-  a.data[1] = cw;
-  a.data[2] = ch;
-  a.data[3] = cw;
-  a.data[4] = ch;
-  a.data[8] = w - (bx * 2);
-  a.data[9] = h;
-  a.data[5] = x + bx;
+  quad.data[QUAD_SOURCE_X] = centerSourceWidth;
+  quad.data[QUAD_SOURCE_Y] = centerSourceHeight;
+  quad.data[QUAD_SOURCE_WIDTH] = centerSourceWidth;
+  quad.data[QUAD_SOURCE_HEIGHT] = centerSourceHeight;
+  quad.data[QUAD_WIDTH] = width - (borderWidth * 2);
+  quad.data[QUAD_HEIGHT] = height;
+  quad.data[QUAD_X] = x + borderWidth;
   if (mode == 1)
   {
-    a.data[5] = x;
+    quad.data[QUAD_X] = x;
   }
-  a.data[6] = y;
-  func_021098ac(new_var);
+  quad.data[QUAD_Y] = y;
+  func_021098ac(quadCommand);
   if (mode != 2)
   {
-    a.data[1] = 0;
-    a.data[2] = 0;
-    a.data[3] = -bx;
-    a.data[8] = bx;
-    a.data[4] = th;
-    a.data[9] = by;
-    a.data[5] = (x + w) - bx;
-    a.data[6] = y;
-    func_021098ac(new_var);
-    a.data[3] = -bx;
-    a.data[1] = 0;
-    a.data[2] = th - by;
-    a.data[8] = bx;
-    a.data[4] = by;
-    a.data[9] = by;
-    a.data[5] = (x + w) - bx;
-    a.data[6] = (y + h) - by;
-    func_021098ac(new_var);
-    a.data[1] = 0;
-    a.data[2] = ch;
-    a.data[3] = cw;
-    a.data[4] = ch;
-    a.data[8] = bx;
-    a.data[9] = h - (by * 2);
-    a.data[5] = (x + w) - bx;
-    a.data[6] = y + by;
-    func_021098ac(&a);
+    quad.data[QUAD_SOURCE_X] = 0;
+    quad.data[QUAD_SOURCE_Y] = 0;
+    quad.data[QUAD_SOURCE_WIDTH] = -borderWidth;
+    quad.data[QUAD_WIDTH] = borderWidth;
+    quad.data[QUAD_SOURCE_HEIGHT] = textureHeight;
+    quad.data[QUAD_HEIGHT] = borderHeight;
+    quad.data[QUAD_X] = (x + width) - borderWidth;
+    quad.data[QUAD_Y] = y;
+    func_021098ac(quadCommand);
+    quad.data[QUAD_SOURCE_WIDTH] = -borderWidth;
+    quad.data[QUAD_SOURCE_X] = 0;
+    quad.data[QUAD_SOURCE_Y] = textureHeight - borderHeight;
+    quad.data[QUAD_WIDTH] = borderWidth;
+    quad.data[QUAD_SOURCE_HEIGHT] = borderHeight;
+    quad.data[QUAD_HEIGHT] = borderHeight;
+    quad.data[QUAD_X] = (x + width) - borderWidth;
+    quad.data[QUAD_Y] = (y + height) - borderHeight;
+    func_021098ac(quadCommand);
+    quad.data[QUAD_SOURCE_X] = 0;
+    quad.data[QUAD_SOURCE_Y] = centerSourceHeight;
+    quad.data[QUAD_SOURCE_WIDTH] = centerSourceWidth;
+    quad.data[QUAD_SOURCE_HEIGHT] = centerSourceHeight;
+    quad.data[QUAD_WIDTH] = borderWidth;
+    quad.data[QUAD_HEIGHT] = height - (borderHeight * 2);
+    quad.data[QUAD_X] = (x + width) - borderWidth;
+    quad.data[QUAD_Y] = y + borderHeight;
+    func_021098ac(&quad);
   }
 }
 #pragma opt_propagation on
