@@ -266,43 +266,44 @@ void func_020e419c(u16 *arg0, s32 arg1) {
 }
 
 void func_020e43e4(u16 *, s32, s32, s32);
-void func_020e421c(u16 *arg0) {
-    UnkBuf10_020e3f30 buf = data_021449d4;
+/* Draw the selected battle command button, icon, and optional two-digit value. */
+void func_020e421c(u16 *quad) {
+    TexturedQuadCommand valueIcon = data_021449d4;
     s16 x = *(s16 *)(data_02160a74 + 0x140);
     s16 y = *(s16 *)(data_02160a74 + 0x142);
     s32 depth = 0x2c6;
-    arg0[7] = depth;
+    quad[QUAD_Z] = depth;
     *(volatile u32 *)0x40004a4 = 0x1f00c0;
     func_020a3bbc(0x4e);
-    func_020e3db4(arg0, x, y);
+    func_020e3db4(quad, x, y);
     func_020a3bbc(*(u16 *)(data_02160a74 + 0x180));
     depth++;
-    func_020e43e4(arg0, (s16)(x + 2), (s16)(y - 2), depth);
+    func_020e43e4(quad, (s16)(x + 2), (s16)(y - 2), depth);
     if (*(s16 *)(data_02160a74 + 0xbc) == 3) {
         func_020a3bbc(0x19);
-        buf.data[1] = 0x47;
-        buf.data[2] = 1;
-        buf.data[3] = 7;
-        buf.data[4] = 7;
-        buf.data[8] = 7;
-        buf.data[9] = 7;
-        buf.data[5] = x + 0x7b;
-        buf.data[6] = y + 5;
-        buf.data[7] = depth;
-        func_021098ac(&buf);
+        valueIcon.data[QUAD_SOURCE_X] = 0x47;
+        valueIcon.data[QUAD_SOURCE_Y] = 1;
+        valueIcon.data[QUAD_SOURCE_WIDTH] = 7;
+        valueIcon.data[QUAD_SOURCE_HEIGHT] = 7;
+        valueIcon.data[QUAD_WIDTH] = 7;
+        valueIcon.data[QUAD_HEIGHT] = 7;
+        valueIcon.data[QUAD_X] = x + 0x7b;
+        valueIcon.data[QUAD_Y] = y + 5;
+        valueIcon.data[QUAD_Z] = depth;
+        func_021098ac(&valueIcon);
         func_020e3e2c((s16)(x + 0x8a), (s16)(y + 4), *(s16 *)(data_02160a74 + 0x19a));
     } else if (*(s16 *)(data_02160a74 + 0xbc) == 1) {
         func_020a3bbc(0x19);
-        buf.data[1] = 0x51;
-        buf.data[2] = 0;
-        buf.data[3] = 12;
-        buf.data[4] = 8;
-        buf.data[8] = 12;
-        buf.data[9] = 8;
-        buf.data[5] = x + 0x76;
-        buf.data[6] = y + 4;
-        buf.data[7] = depth;
-        func_021098ac(&buf);
+        valueIcon.data[QUAD_SOURCE_X] = 0x51;
+        valueIcon.data[QUAD_SOURCE_Y] = 0;
+        valueIcon.data[QUAD_SOURCE_WIDTH] = 12;
+        valueIcon.data[QUAD_SOURCE_HEIGHT] = 8;
+        valueIcon.data[QUAD_WIDTH] = 12;
+        valueIcon.data[QUAD_HEIGHT] = 8;
+        valueIcon.data[QUAD_X] = x + 0x76;
+        valueIcon.data[QUAD_Y] = y + 4;
+        valueIcon.data[QUAD_Z] = depth;
+        func_021098ac(&valueIcon);
         func_020e3e2c((s16)(x + 0x8a), (s16)(y + 4), *(s16 *)(data_02160a74 + 0x19a));
     }
 }
