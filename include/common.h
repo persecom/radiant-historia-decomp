@@ -15,6 +15,14 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Composite battle UI group 30 uses layout 15; flags 2/4 add primary/secondary parts. */
+enum BattleUiGroup30Setup {
+    BATTLE_UI_GROUP_30 = 0x1e,
+    BATTLE_UI_LAYOUT_15 = 0xf,
+    BATTLE_UI_PART_PRIMARY = 2,
+    BATTLE_UI_PART_SECONDARY = 4
+};
+
 /* Grid-backed UI sprites: pixel position, local offset, 20.12 scale and source rectangle. */
 enum UiGridSpriteLayout {
     UI_GRID_CREATE = 0, UI_GRID_UPDATE = 1, UI_GRID_CREATE_OVERLAY = 2,
