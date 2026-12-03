@@ -447,7 +447,8 @@ enum ShopBuyResult {
 enum ShopListLayout {
     SHOP_LIST_TOP = 0x2a98, SHOP_LIST_CURSOR = 0x2aa0,
     SHOP_LIST_CATEGORY = 0x2aa4, SHOP_LIST_CATEGORY_MASK = 0x2ab0,
-    SHOP_LIST_VISIBLE_ROWS = 5
+    SHOP_LIST_VISIBLE_ROWS = 5,
+    SHOP_LIST_QUANTITY = 0x2aac
 };
 
 /* Phases and state offsets for the battle actor/camera intro sequence. */
