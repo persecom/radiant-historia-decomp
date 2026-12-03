@@ -54,33 +54,34 @@ void func_0208480c(void) {
 }
 
 void func_02084828(void) {
-Init_02084828 init=data_02140ca0;
-UnkNode_02084a70 *p;
-u8 i;
-for(i=0;i<3;i++) {
-p=func_0210c594(0x34,data_02155c3c);
-s16 n=i*12;
-p->unk04=init.v[n];p->unk06=init.v[n+1];p->unk08=init.v[n+2];p->unk0a=init.v[n+3];
-p->unk10=init.v[n+4];p->unk12=init.v[n+5];p->unk0c=init.v[n+6];p->unk0e=init.v[n+7];
-p->unk24=init.v[n+8]+140;
-p->unk02=1;
-*(s16*)p=init.v[n+11];
-p->unk03=init.v[n+9];
-p->unk26=31;
-if(init.v[n+10]==1) func_021167f0(data_0216010c+0x5f0,p);
-else if(init.v[n+10]==2) func_021167f0(data_0216010c+0x5fc,p);
-if(i<=2) p->unk24=50;
+    /* Create initial sprites and duplicate 32 grid cells into both sprite lists. */
+Init_02084828 records=data_02140ca0;
+UnkNode_02084a70 *sprite;
+u8 spriteIndex;
+for(spriteIndex=0;spriteIndex<3;spriteIndex++) {
+sprite=func_0210c594(0x34,data_02155c3c);
+s16 recordOffset=spriteIndex*12;
+sprite->unk04=records.v[recordOffset];sprite->unk06=records.v[recordOffset+1];sprite->unk08=records.v[recordOffset+2];sprite->unk0a=records.v[recordOffset+3];
+sprite->unk10=records.v[recordOffset+4];sprite->unk12=records.v[recordOffset+5];sprite->unk0c=records.v[recordOffset+6];sprite->unk0e=records.v[recordOffset+7];
+sprite->unk24=records.v[recordOffset+8]+140;
+sprite->unk02=1;
+*(s16*)sprite=records.v[recordOffset+11];
+sprite->unk03=records.v[recordOffset+9];
+sprite->unk26=31;
+if(records.v[recordOffset+10]==1) func_021167f0(data_0216010c+0x5f0,sprite);
+else if(records.v[recordOffset+10]==2) func_021167f0(data_0216010c+0x5fc,sprite);
+if(spriteIndex<=2) sprite->unk24=50;
 }
-for(i=0;i<32;i++) {
-UnkNode_02084a70 *p=func_0210c594(0x34,data_02155c3c);
-UnkNode_02084a70 *q=func_0210c594(0x34,data_02155c3c);
-p->unk04=1;p->unk06=1;p->unk08=46;p->unk0a=44;
-p->unk0c=i%6*42;p->unk0e=i/6*44;
-p->unk10=46;p->unk12=44;p->unk24=51;p->unk02=1;
-*(s16*)p=i+0xbb8;p->unk03=1;p->unk26=31;
-*q=*p;
-func_021167f0(data_0216010c+0x5f0,p);
-func_021167f0(data_0216010c+0x5fc,q);
+for(spriteIndex=0;spriteIndex<32;spriteIndex++) {
+UnkNode_02084a70 *sprite=func_0210c594(0x34,data_02155c3c);
+UnkNode_02084a70 *mirrorSprite=func_0210c594(0x34,data_02155c3c);
+sprite->unk04=1;sprite->unk06=1;sprite->unk08=46;sprite->unk0a=44;
+sprite->unk0c=spriteIndex%6*42;sprite->unk0e=spriteIndex/6*44;
+sprite->unk10=46;sprite->unk12=44;sprite->unk24=51;sprite->unk02=1;
+*(s16*)sprite=spriteIndex+0xbb8;sprite->unk03=1;sprite->unk26=31;
+*mirrorSprite=*sprite;
+func_021167f0(data_0216010c+0x5f0,sprite);
+func_021167f0(data_0216010c+0x5fc,mirrorSprite);
 }
 }
 
