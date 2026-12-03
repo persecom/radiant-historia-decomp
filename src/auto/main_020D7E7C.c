@@ -305,128 +305,129 @@ u16 *func_020d865c(u16 *arg) {
 
 #pragma push
 #pragma opt_common_subs off
+/* Advance actors 60005-60007 through their scripted battle forms, rebuilding unit data, tricks, and queues. */
 void func_020d86d0(void) {
-    u8 *base;
-    u8 *s;
-    s32 found = 0;
-    s32 id;
-    u8 *g;
-    u8 *node;
+    u8 *battleState;
+    u8 *actor;
+    s32 foundPhaseActor = 0;
+    s32 phaseActorId;
+    u8 *battleContext;
+    u8 *queueEntry;
 
-    g = data_02160244;
-    base = *(u8 **)g;
-    s = func_020ddbcc(0xea67);
-    if (s != 0) {
-        *(u16 *)(g + 0x112) = 0;
-        *(u16 *)(g + 0x114) = 0;
+    battleContext = data_02160244;
+    battleState = *(u8 **)battleContext;
+    actor = func_020ddbcc(0xea67);
+    if (actor != 0) {
+        *(u16 *)(battleContext + 0x112) = 0;
+        *(u16 *)(battleContext + 0x114) = 0;
         func_020d91bc(6);
         func_020d9e7c();
-        node = *(u8 **)(data_02160090 + 8);
-        while (node != 0) {
-            if (*(u8 **)(node + 0x14) != 0) {
-                func_02093424(*(void **)(*(u8 **)(node + 0x14) + 8), 0);
+        queueEntry = *(u8 **)(data_02160090 + 8);
+        while (queueEntry != 0) {
+            if (*(u8 **)(queueEntry + 0x14) != 0) {
+                func_02093424(*(void **)(*(u8 **)(queueEntry + 0x14) + 8), 0);
             }
-            node = *(u8 **)(node + 0x1c);
+            queueEntry = *(u8 **)(queueEntry + 0x1c);
         }
-        g[0xe8] = 1;
-        func_02060408(s);
+        battleContext[0xe8] = 1;
+        func_02060408(actor);
         func_020d0a40(0x1c);
         return;
     }
 
-    s = func_020ddbcc(0xea65);
-    if (s != 0) {
-        func_02060408(s);
-        id = 0xea65;
-        found = 1;
+    actor = func_020ddbcc(0xea65);
+    if (actor != 0) {
+        func_02060408(actor);
+        phaseActorId = 0xea65;
+        foundPhaseActor = 1;
     } else {
-        s = func_020ddbcc(0xea66);
-        if (s != 0) {
-            func_02060408(s);
-            id = 0xea66;
-            found = 1;
+        actor = func_020ddbcc(0xea66);
+        if (actor != 0) {
+            func_02060408(actor);
+            phaseActorId = 0xea66;
+            foundPhaseActor = 1;
         }
     }
 
-    if (!found) {
+    if (!foundPhaseActor) {
         return;
     }
 
-    s = func_020ddbcc((u16)id);
-    *(u32 *)(s + 0x80) &= ~0x10000;
-    if (*(void **)(s + 0x118) != 0) {
-        func_0202fad8(*(void **)(s + 0x118));
-        *(void **)(s + 0x118) = 0;
+    actor = func_020ddbcc((u16)phaseActorId);
+    *(u32 *)(actor + BATTLE_ACTOR_FLAGS) &= ~0x10000;
+    if (*(void **)(actor + BATTLE_ACTOR_UNIT) != 0) {
+        func_0202fad8(*(void **)(actor + BATTLE_ACTOR_UNIT));
+        *(void **)(actor + BATTLE_ACTOR_UNIT) = 0;
     }
-    if (*(void **)(s + 0x11c) != 0) {
-        func_02064c18(*(void **)(s + 0x11c));
-        *(void **)(s + 0x11c) = 0;
+    if (*(void **)(actor + BATTLE_ACTOR_TRICKS) != 0) {
+        func_02064c18(*(void **)(actor + BATTLE_ACTOR_TRICKS));
+        *(void **)(actor + BATTLE_ACTOR_TRICKS) = 0;
     }
-    if (*(void **)(s + 0x12c) != 0) {
-        func_02026e64(*(void **)(s + 0x12c));
-        *(void **)(s + 0x12c) = 0;
-    }
-
-    *(u16 *)(s + 0x8c) = (u16)(id + 1);
-    *(u8 **)(s + 0x118) = func_0202fb50((u16)(id + 1), 1);
-    **(u8 **)(s + 0x118) = 1;
-    *(void **)(s + 0x11c) = func_02064be8();
-
-    {
-        u8 *unit = *(u8 **)(s + 0x118);
-        s32 item = *(u16 *)(unit + 0x40);
-        if (item != 0) {
-            u8 *itemp = func_02065298(*(void **)(s + 0x11c), item, 0xb, 0, unit);
-            itemp[1] = 0xb;
-        }
-    }
-    {
-        u8 *unit = *(u8 **)(s + 0x118);
-        s32 item = *(u16 *)(unit + 0x42);
-        if (item != 0) {
-            u8 *itemp = func_02065298(*(void **)(s + 0x11c), item, 0xb, 0, unit);
-            itemp[1] = 0xc;
-        }
-    }
-    {
-        u8 *unit = *(u8 **)(s + 0x118);
-        s32 item = *(u16 *)(unit + 0x44);
-        if (item != 0) {
-            u8 *itemp = func_02065298(*(void **)(s + 0x11c), item, 0xb, 0, unit);
-            itemp[1] = 0xd;
-        }
-    }
-    {
-        u8 *unit = *(u8 **)(s + 0x118);
-        s32 item = *(u16 *)(unit + 0x46);
-        if (item != 0) {
-            u8 *itemp = func_02065298(*(void **)(s + 0x11c), item, 0xb, 0, unit);
-            itemp[1] = 0xe;
-        }
-    }
-    {
-        u8 *unit = *(u8 **)(s + 0x118);
-        s32 item = *(u16 *)(unit + 0x48);
-        if (item != 0) {
-            u8 *itemp = func_02065298(*(void **)(s + 0x11c), item, 0xb, 0, unit);
-            itemp[1] = 0xf;
-        }
-    }
-    {
-        u8 *unit = *(u8 **)(s + 0x118);
-        s32 item = *(u16 *)(unit + 0x4a);
-        if (item != 0) {
-            u8 *itemp = func_02065298(*(void **)(s + 0x11c), item, 0xb, 0, unit);
-            itemp[1] = 0x10;
-        }
+    if (*(void **)(actor + BATTLE_ACTOR_SCRIPT) != 0) {
+        func_02026e64(*(void **)(actor + BATTLE_ACTOR_SCRIPT));
+        *(void **)(actor + BATTLE_ACTOR_SCRIPT) = 0;
     }
 
-    *(void **)(s + 0x12c) = func_02026e40((u16)(id + 1));
-    node = *(u8 **)(data_02160090 + 0x14);
-    while (node != 0) {
-        u8 *next = *(u8 **)(node + 0x24);
-        linked_list_remove(data_02160090 + 0x14, node);
-        node = next;
+    *(u16 *)(actor + BATTLE_ACTOR_UNIT_ID) = (u16)(phaseActorId + 1);
+    *(u8 **)(actor + BATTLE_ACTOR_UNIT) = func_0202fb50((u16)(phaseActorId + 1), 1);
+    **(u8 **)(actor + BATTLE_ACTOR_UNIT) = 1;
+    *(void **)(actor + BATTLE_ACTOR_TRICKS) = func_02064be8();
+
+    {
+        u8 *unit = *(u8 **)(actor + BATTLE_ACTOR_UNIT);
+        s32 trickId = *(u16 *)(unit + 0x40);
+        if (trickId != 0) {
+            u8 *trick = func_02065298(*(void **)(actor + BATTLE_ACTOR_TRICKS), trickId, 0xb, 0, unit);
+            trick[1] = 0xb;
+        }
+    }
+    {
+        u8 *unit = *(u8 **)(actor + BATTLE_ACTOR_UNIT);
+        s32 trickId = *(u16 *)(unit + 0x42);
+        if (trickId != 0) {
+            u8 *trick = func_02065298(*(void **)(actor + BATTLE_ACTOR_TRICKS), trickId, 0xb, 0, unit);
+            trick[1] = 0xc;
+        }
+    }
+    {
+        u8 *unit = *(u8 **)(actor + BATTLE_ACTOR_UNIT);
+        s32 trickId = *(u16 *)(unit + 0x44);
+        if (trickId != 0) {
+            u8 *trick = func_02065298(*(void **)(actor + BATTLE_ACTOR_TRICKS), trickId, 0xb, 0, unit);
+            trick[1] = 0xd;
+        }
+    }
+    {
+        u8 *unit = *(u8 **)(actor + BATTLE_ACTOR_UNIT);
+        s32 trickId = *(u16 *)(unit + 0x46);
+        if (trickId != 0) {
+            u8 *trick = func_02065298(*(void **)(actor + BATTLE_ACTOR_TRICKS), trickId, 0xb, 0, unit);
+            trick[1] = 0xe;
+        }
+    }
+    {
+        u8 *unit = *(u8 **)(actor + BATTLE_ACTOR_UNIT);
+        s32 trickId = *(u16 *)(unit + 0x48);
+        if (trickId != 0) {
+            u8 *trick = func_02065298(*(void **)(actor + BATTLE_ACTOR_TRICKS), trickId, 0xb, 0, unit);
+            trick[1] = 0xf;
+        }
+    }
+    {
+        u8 *unit = *(u8 **)(actor + BATTLE_ACTOR_UNIT);
+        s32 trickId = *(u16 *)(unit + 0x4a);
+        if (trickId != 0) {
+            u8 *trick = func_02065298(*(void **)(actor + BATTLE_ACTOR_TRICKS), trickId, 0xb, 0, unit);
+            trick[1] = 0x10;
+        }
+    }
+
+    *(void **)(actor + BATTLE_ACTOR_SCRIPT) = func_02026e40((u16)(phaseActorId + 1));
+    queueEntry = *(u8 **)(data_02160090 + 0x14);
+    while (queueEntry != 0) {
+        u8 *nextEntry = *(u8 **)(queueEntry + 0x24);
+        linked_list_remove(data_02160090 + 0x14, queueEntry);
+        queueEntry = nextEntry;
     }
 
     func_02033060();
@@ -437,27 +438,27 @@ void func_020d86d0(void) {
     func_020327b4();
     func_0202b754();
     func_02094bf4();
-    *(u16 *)(base + 8) = 0;
+    *(u16 *)(battleState + 8) = 0;
     func_020df9c8(0);
 
-    node = *(u8 **)(data_02160090 + 8);
-    while (node != 0) {
-        if (*(u8 **)(node + 0x14) != 0) {
-            func_02093424(*(void **)(*(u8 **)(node + 0x14) + 8), 0);
+    queueEntry = *(u8 **)(data_02160090 + 8);
+    while (queueEntry != 0) {
+        if (*(u8 **)(queueEntry + 0x14) != 0) {
+            func_02093424(*(void **)(*(u8 **)(queueEntry + 0x14) + 8), 0);
         }
-        node = *(u8 **)(node + 0x1c);
+        queueEntry = *(u8 **)(queueEntry + 0x1c);
     }
 
-    if (id == 0xea65) {
-        *(u16 *)(g + 0x116) = 0xea66;
-    } else if (id == 0xea66) {
-        *(u16 *)(g + 0x116) = 0xea67;
+    if (phaseActorId == 0xea65) {
+        *(u16 *)(battleContext + 0x116) = 0xea66;
+    } else if (phaseActorId == 0xea66) {
+        *(u16 *)(battleContext + 0x116) = 0xea67;
     }
     func_020d0a40(0x1a);
-    *(u16 *)(g + 0x112) = 0;
-    *(u16 *)(g + 0x114) = 0;
-    *(u16 *)(g + 0x118) = 0;
-    g[0xe8] = 1;
+    *(u16 *)(battleContext + 0x112) = 0;
+    *(u16 *)(battleContext + 0x114) = 0;
+    *(u16 *)(battleContext + 0x118) = 0;
+    battleContext[0xe8] = 1;
     *(u16 *)(data_02160110[0] + 0x72) &= 0xf7ff;
 }
 #pragma pop
