@@ -15,6 +15,18 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Unpacked character graphics and the proxy recording their VRAM locations.
+ * Texture dimensions use log2(size / 8); OBJ dimensions retain the resource values. */
+typedef struct CharacterGraphicsResource {
+    u16 width, height;
+    u32 format, type, unkC, size;
+    void *data;
+} CharacterGraphicsResource;
+typedef struct CharacterImageProxy {
+    u32 vramOffsets[3];
+    u32 height, width, format, zero, one, type;
+} CharacterImageProxy;
+
 /* Character graphics may reside in texture VRAM or either engine's OBJ VRAM. */
 enum CharacterGraphicsTarget {
     CHARACTER_GRAPHICS_TEXTURE = 0,
