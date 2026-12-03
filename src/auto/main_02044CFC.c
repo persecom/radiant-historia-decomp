@@ -65,7 +65,7 @@ extern s16 data_02162908[2];
 extern u8 *data_021600f0;
 extern u32 data_0216bf84;
 extern u8 *data_02160204;
-extern u8 *data_021600bc;
+extern u8 *gFieldMgr;
 extern u32 func_02109754(u32);
 extern void func_02059888(void);
 
@@ -88,7 +88,7 @@ void func_02044cfc(void)
     s32 one = 1;
     s32 one2 = 1;
     s32 zero = 0;
-    u8 *r6 = *(u8 **)(data_021600bc + 0x40);
+    u8 *r6 = *(u8 **)(gFieldMgr + 0x40);
     u8 *node;
     s32 flag;
 

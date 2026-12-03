@@ -86,7 +86,7 @@ extern char data_02155848[];
 extern char data_02155850[];
 extern u8 *data_021600c0;
 extern char data_02155854[];
-extern u8 *data_021600bc;
+extern u8 *gFieldMgr;
 extern char data_0215585c[];
 extern char data_02155860[];
 extern char data_02155868[];
@@ -152,7 +152,7 @@ if(func_0210cc54(data_02155838)){data_021600ac[0x3ac]&=(u8)~(1<<func_0210ce5c())
 if(func_0210cc54(data_0215583c)){if(func_0210ce5c()!=0)return 0;func_02057ae4();return 1;}
 if(func_0210cc54(data_02155844)){if(func_0210cc54(data_02155848)){func_02055804((data_02160204->f72-1)/20+1);return 1;}if(func_0210cc54(data_02155850)){if(!data_021600c0)return 0;data_021600c0[0]=1;return 1;}return 0;}return 0;
 }
-if(func_0210cc54(data_02155854)){if(!data_021600bc)return 0;data_021600bc[0x29]=func_0210ce5c();return 1;}
+if(func_0210cc54(data_02155854)){if(!gFieldMgr)return 0;gFieldMgr[0x29]=func_0210ce5c();return 1;}
 if(func_0210cc54(data_0215585c)){
 if(func_0210cc54(data_02155860)){int a=func_0210ce5c();int b=func_0210ce5c();func_020bd2fc((u8)a,1,(u8)b,0);return 1;}
 if(func_0210cc54(data_02155868)){func_020bd35c((u8)func_0210ce5c(),1);return 1;}

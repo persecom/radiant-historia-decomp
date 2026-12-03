@@ -35,7 +35,7 @@ extern void func_0210eb98(void *, u16, u16);
 extern u16 func_020f57e8(void);
 extern void func_021167f0(void *, void *);
 extern void func_021098ac(void *);
-extern u8 *data_021600bc;
+extern u8 *gFieldMgr;
 extern void func_0204798c(void);
 extern void func_02051ef4(void);
 extern void func_0210d9e4(void *);
@@ -309,55 +309,55 @@ void func_020469ac(void) {
 }
 
 void func_020469f4(void) {
-    if (data_021600bc != NULL) {
+    if (gFieldMgr != NULL) {
         return;
     }
-    data_021600bc = func_0210c594(0xe8, data_02155c3c);
+    gFieldMgr = func_0210c594(0xe8, data_02155c3c);
     func_021167ac(data_02160204 + 0xe8, 0x130);
-    func_021167ac(data_021600bc + 0x4c, 0x148);
-    func_021167ac(data_021600bc + 0x40, 0x138);
-    func_021167ac(data_021600bc + 0x58, 0x150);
-    func_021167ac(data_021600bc + 0x70, 0x178);
-    func_021167ac(data_021600bc + 0x64, 0x160);
-    func_021167ac(data_021600bc + 0x88, 0x24);
-    func_021167ac(data_021600bc + 0x94, 0x14);
-    func_021167ac(data_021600bc + 0xa0, 0x4);
-    func_021167ac(data_021600bc + 0xac, 0x14);
-    func_021167ac(data_021600bc + 0xb8, 0x2c);
-    func_021167ac(data_021600bc + 0xc4, 0x18);
-    func_021167ac(data_021600bc + 0xd0, 0x188);
-    func_021167ac(data_021600bc + 0xdc, 0xc);
-    func_021167ac(data_021600bc + 0x7c, 0x2c);
+    func_021167ac(gFieldMgr + 0x4c, 0x148);
+    func_021167ac(gFieldMgr + 0x40, 0x138);
+    func_021167ac(gFieldMgr + 0x58, 0x150);
+    func_021167ac(gFieldMgr + 0x70, 0x178);
+    func_021167ac(gFieldMgr + 0x64, 0x160);
+    func_021167ac(gFieldMgr + 0x88, 0x24);
+    func_021167ac(gFieldMgr + 0x94, 0x14);
+    func_021167ac(gFieldMgr + 0xa0, 0x4);
+    func_021167ac(gFieldMgr + 0xac, 0x14);
+    func_021167ac(gFieldMgr + 0xb8, 0x2c);
+    func_021167ac(gFieldMgr + 0xc4, 0x18);
+    func_021167ac(gFieldMgr + 0xd0, 0x188);
+    func_021167ac(gFieldMgr + 0xdc, 0xc);
+    func_021167ac(gFieldMgr + 0x7c, 0x2c);
     if (data_02160204[0x7e] == 0) {
-        data_021600bc[0x28] = 0;
+        gFieldMgr[0x28] = 0;
     } else {
-        data_021600bc[0x28] = 1;
+        gFieldMgr[0x28] = 1;
     }
-    data_021600bc[0x29] = 1;
-    *(u16 *)(data_021600bc + 0x2a) = 0;
-    data_021600bc[0x2c] = 0xf0;
+    gFieldMgr[0x29] = 1;
+    *(u16 *)(gFieldMgr + 0x2a) = 0;
+    gFieldMgr[0x2c] = 0xf0;
 }
 
 void func_02046b6c(void) {
-    *(void **)data_021600bc = (void *)func_0204798c;
-    *(u32 *)(data_021600bc + 4) = 0x3ed;
-    func_0210d9e4(data_021600bc);
-    *(void **)(data_021600bc + 0x14) = (void *)func_02051ef4;
-    *(u32 *)(data_021600bc + 0x18) = 0x3eb;
-    func_0210dae0(data_021600bc + 0x14);
+    *(void **)gFieldMgr = (void *)func_0204798c;
+    *(u32 *)(gFieldMgr + 4) = 0x3ed;
+    func_0210d9e4(gFieldMgr);
+    *(void **)(gFieldMgr + 0x14) = (void *)func_02051ef4;
+    *(u32 *)(gFieldMgr + 0x18) = 0x3eb;
+    func_0210dae0(gFieldMgr + 0x14);
 }
 
 void func_02046bcc(void) {
 u8 *node; u8 *outer; u8 *list; u8 *inner;
-if(!data_021600bc) return;
+if(!gFieldMgr) return;
 while(*(u32 *)(data_02160204+0xe8)) func_02047490();
 if(!data_02160204[0x7a]) {
-func_0210da14(data_021600bc);func_0210db10(data_021600bc+0x14);
+func_0210da14(gFieldMgr);func_0210db10(gFieldMgr+0x14);
 }
-while((node=*(u8 **)(data_021600bc+136))!=0) { func_021168f8(data_021600bc+136,node); if(node) func_0210c5dc(node); }
-while((node=*(u8 **)(data_021600bc+148))!=0) { func_021168f8(data_021600bc+148,node); if(node) func_0210c5dc(node); }
-while((outer=*(u8 **)(data_021600bc+0xa0))!=0) {
-func_021168f8(data_021600bc+0xa0,outer);
+while((node=*(u8 **)(gFieldMgr+136))!=0) { func_021168f8(gFieldMgr+136,node); if(node) func_0210c5dc(node); }
+while((node=*(u8 **)(gFieldMgr+148))!=0) { func_021168f8(gFieldMgr+148,node); if(node) func_0210c5dc(node); }
+while((outer=*(u8 **)(gFieldMgr+0xa0))!=0) {
+func_021168f8(gFieldMgr+0xa0,outer);
 list=*(u8 **)outer;
 if(list) {
 while((inner=*(u8 **)list)!=0) {
@@ -367,11 +367,11 @@ func_021168f8(list,inner); if(inner) func_0210c5dc(inner);
 if(*(u8 **)outer) {func_0210c5dc(*(u8 **)outer); *(u8 **)outer=0;}
 if(outer) func_0210c5dc(outer);
 }
-while((node=*(u8 **)(data_021600bc+172))!=0) { func_021168f8(data_021600bc+172,node); if(node) func_0210c5dc(node); }
-while((node=*(u8 **)(data_021600bc+184))!=0) { func_021168f8(data_021600bc+184,node); if(node) func_0210c5dc(node); }
-while((node=*(u8 **)(data_021600bc+196))!=0) { func_021168f8(data_021600bc+196,node); if(node) func_0210c5dc(node); }
-while((node=*(u8 **)(data_021600bc+220))!=0) { func_021168f8(data_021600bc+220,node); if(node) func_0210c5dc(node); }
+while((node=*(u8 **)(gFieldMgr+172))!=0) { func_021168f8(gFieldMgr+172,node); if(node) func_0210c5dc(node); }
+while((node=*(u8 **)(gFieldMgr+184))!=0) { func_021168f8(gFieldMgr+184,node); if(node) func_0210c5dc(node); }
+while((node=*(u8 **)(gFieldMgr+196))!=0) { func_021168f8(gFieldMgr+196,node); if(node) func_0210c5dc(node); }
+while((node=*(u8 **)(gFieldMgr+220))!=0) { func_021168f8(gFieldMgr+220,node); if(node) func_0210c5dc(node); }
 func_020789ec();
-if(data_021600bc) {func_0210c5dc(data_021600bc);data_021600bc=0;}
+if(gFieldMgr) {func_0210c5dc(gFieldMgr);gFieldMgr=0;}
 }
 

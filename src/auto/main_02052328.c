@@ -29,7 +29,7 @@ extern s32 func_020dd9b4(void *, s32 *);
 extern s32 func_02117d80();
 extern u32 *data_02155984;
 extern u8 *data_02160a80;
-extern u8 *data_021600bc;
+extern u8 *gFieldMgr;
 static void func_020526f0(Vec2_02052844, u16, s32, s32);
 extern void func_020477dc(void *, s32, s32);
 extern void *func_02047820(s32);
@@ -152,7 +152,7 @@ void func_02052844(u8 *arg0, s32 arg1, s32 arg2) {
 }
 
 void func_02052904(s32 arg0) {
-    u8 *node = *(u8 **)(data_021600bc + 0x40);
+    u8 *node = *(u8 **)(gFieldMgr + 0x40);
     while (node != NULL) {
         if (*(u16 *)(node + 0x8e) != 0x7d0 && *(s32 *)(node + 0xd0) != 0) {
             func_020477dc(node, arg0, 0);

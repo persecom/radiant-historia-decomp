@@ -3,7 +3,7 @@
 
 typedef struct Vec { s32 x, y, z; } Vec;
 
-extern u8 *data_021600ac, *data_021600bc;
+extern u8 *data_021600ac, *gFieldMgr;
 extern void func_02078a40(void), func_02078e1c(void), func_02078f58(void), func_02079094(void);
 extern void func_02079174(void), func_02079374(void), func_0207963c(void);
 extern void func_0207a6b4(void), func_0207a8cc(void);
@@ -70,7 +70,7 @@ void func_0204798c(void)
     func_0207a6b4();
     func_0207a8cc();
 
-    for (obj = (*(u8 **)(data_021600bc + 0x40)); obj != NULL; obj = (*(u8 **)(obj + 0x13c))) {
+    for (obj = (*(u8 **)(gFieldMgr + 0x40)); obj != NULL; obj = (*(u8 **)(obj + 0x13c))) {
         if ((*(u32 *)(obj + 0xac)) & 4) {
             (*(u16 *)(obj + 0x92)) = func_020ddc8c(obj, obj + 0x24);
             (*(u32 *)(obj + 0xac)) &= ~4;
@@ -149,7 +149,7 @@ void func_0204798c(void)
                 (*(s32 *)((*(u8 **)((*(u8 **)(obj + 0x108)) + 0)) + 0x18)) = 2;
                 (*(u32 *)(obj + 0xac)) |= 1;
                 if ((*(u16 *)(obj + 0x8e)) > 5000 && (*(u16 *)(obj + 0x8e)) < 6000) {
-                    func_021168f8(data_021600bc + 0x40, obj);
+                    func_021168f8(gFieldMgr + 0x40, obj);
                 }
             } else if (func_0210c2f4(obj, obj + 0x24) < ((*(s32 *)(obj + 0x78)) << 12)) {
                 (*(u32 *)(obj + 0xac)) &= ~8;
@@ -163,7 +163,7 @@ void func_0204798c(void)
                 (*(u32 *)(obj + 0xac)) |= 1;
                 (*(u32 *)(obj + 0xac)) &= ~0x1000000;
                 if ((*(u16 *)(obj + 0x8e)) > 5000 && (*(u16 *)(obj + 0x8e)) < 6000) {
-                    func_021168f8(data_021600bc + 0x40, obj);
+                    func_021168f8(gFieldMgr + 0x40, obj);
                 }
             }
         } else if ((*(u32 *)(obj + 0xac)) & 0x200000) {
@@ -240,14 +240,14 @@ void func_0204798c(void)
                 (*(s32 *)(obj + 0x78)) = (*(u8 *)(obj + 0x9e));
                 (*(u8 *)(obj + 0x9e)) = zero;
                 if ((*(u16 *)(obj + 0x8e)) > 5000 && (*(u16 *)(obj + 0x8e)) < 6000) {
-                    func_021168f8(data_021600bc + 0x40, obj);
+                    func_021168f8(gFieldMgr + 0x40, obj);
                 }
             } else if (func_0210c2f4(obj, obj + 0x24) < 0x9000 && !((*(u32 *)(obj + 0xac)) & 0x100000)) {
                 (*(u32 *)(obj + 0xac)) &= ~8;
                 (*(s32 *)(obj + 0x78)) = (*(u8 *)(obj + 0x9e));
                 (*(u8 *)(obj + 0x9e)) = zero;
                 if ((*(u16 *)(obj + 0x8e)) > 5000 && (*(u16 *)(obj + 0x8e)) < 6000) {
-                    func_021168f8(data_021600bc + 0x40, obj);
+                    func_021168f8(gFieldMgr + 0x40, obj);
                 }
             }
         } else if ((*(u32 *)(obj + 0xac)) & 0x100000) {
@@ -755,7 +755,7 @@ mode400_z:
     }
     func_02052b68();
 
-    for (obj = (*(u8 **)(data_021600bc + 0x4c)); obj != NULL; obj = (*(u8 **)(obj + 0x14c))) {
+    for (obj = (*(u8 **)(gFieldMgr + 0x4c)); obj != NULL; obj = (*(u8 **)(obj + 0x14c))) {
         if ((*(u32 *)(obj + 0xac)) & 0x100) {
             s32 vz;
             (*(s32 *)(obj + 0x30)) = func_0201ff80(0.6 * (f64)(*(s32 *)(obj + 0x78)) * (f64)((const s16 (*)[2])gSinCosTable)[(((*(u16 *)(obj + 0x92)) + 0) % 0x10000) >> 4][0]);
@@ -787,7 +787,7 @@ mode400_z:
         }
     }
 
-    for (obj = (*(u8 **)(data_021600bc + 0x70)); obj != NULL; obj = (*(u8 **)(obj + 0x17c))) {
+    for (obj = (*(u8 **)(gFieldMgr + 0x70)); obj != NULL; obj = (*(u8 **)(obj + 0x17c))) {
         switch ((*(u16 *)(obj + 0x8e))) {
         case 5081: {
             u8 *sub = (*(u8 **)(obj + 0xd0));

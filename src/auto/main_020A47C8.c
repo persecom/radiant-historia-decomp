@@ -57,7 +57,7 @@ typedef struct S16x10_020a49a4 { s16 m[10]; } S16x10_020a49a4;
 extern const Unk20 data_02143388;
 extern const Unk20 data_0214339c;
 extern const S16x10_020a49a4 data_02143360;
-extern u8 *data_021600bc;
+extern u8 *gFieldMgr;
 extern s32 func_02109754(s32);
 extern void func_02109840(void),func_020a56cc(void);
 extern void func_02109884(s32,s32),func_02108cc8(s32);

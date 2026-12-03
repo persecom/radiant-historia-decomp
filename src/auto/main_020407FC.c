@@ -17,7 +17,7 @@ void func_020407fc(void)
     extern u32 data_02155c3c;
     extern u8 *data_02161084;
     extern u32 *data_02161070[];
-    extern u8 *data_021600bc;
+    extern u8 *gFieldMgr;
     extern u8 *data_02155984;
     extern u8 data_02146354[];
     extern u8 data_0213f19c[];
@@ -123,7 +123,7 @@ void func_020407fc(void)
             *(s32 *)(obj + 0) = (s32)*(s16 *)(data_02160204 + 0x74) << 12;
             *(s32 *)(obj + 8) = (s32)*(s16 *)(data_02160204 + 0x76) << 12;
             if (data_02160204[0x85] == 1) {
-                u8 *node = *(u8 **)(data_021600bc + 0x94);
+                u8 *node = *(u8 **)(gFieldMgr + 0x94);
                 *(Vec407fc *)(obj + 0x24) = *(Vec407fc *)obj;
                 *(Vec407fc *)(data_02155984 + 0x20) = *(Vec407fc *)obj;
                 moved = 0;
@@ -208,7 +208,7 @@ void func_020407fc(void)
             }
             mode = data_02160204[0xd6];
             if (mode == 9 || mode == 1 || mode == 30) {
-                obj = *(u8 **)(data_021600bc + 0x40);
+                obj = *(u8 **)(gFieldMgr + 0x40);
                 while (obj != NULL) {
                     id = *(u16 *)(obj + 0x8e);
                     if (id > 100 && id < 700) {
@@ -260,7 +260,7 @@ void func_020407fc(void)
     ((u8 **)(void *)&data_021600a8)[1][0x8de] = 0;
     *(u32 *)(data_02146324 + 0xc) = 1;
     if (data_02160204[0x7e] != 0) {
-        data_021600bc[0x29] = 1;
+        gFieldMgr[0x29] = 1;
     }
     p = func_020a84b8(5, 3);
     *(u8 **)(((u8 **)(void *)&data_021600a8)[1] + 0x78) = p;
@@ -321,7 +321,7 @@ void func_021168f8(void *, void *);
 void func_02047490(void *);
 void func_020414f8(void);
 void func_02041160(void) {
-extern u8 *data_021600bc;
+extern u8 *gFieldMgr;
 extern u8 data_02146324[];
 s32 zero=0,one;
 u8 *next,*node;
@@ -350,7 +350,7 @@ if(data_021600a8[1]){func_0210c5dc(data_021600a8[1]);data_021600a8[1]=(void *)ze
 }else{
 func_02046e30();
 if(*(s8 *)(data_02160204+0xe0)==1){
-node=*(u8 **)(data_021600bc+0x40);
+node=*(u8 **)(gFieldMgr+0x40);
 while(node){if(*(s32 *)(node+0xc8))func_02047490(node);node=*(u8 **)(node+0x13c);}
 }
 func_020466f4();
@@ -422,7 +422,7 @@ void func_020414f8(void) {
 }
 
 extern s32 data_0216bf84;
-extern u8 *data_021600bc;
+extern u8 *gFieldMgr;
 extern s32 func_02109754(s32);
 extern u32 func_020a567c(void);
 extern void func_020781b0(void *, void *, void *);
@@ -454,7 +454,7 @@ void func_020415d0(void) {
             return;
         }
         func_020781b0(r4, r5 + 0x6c, r5 + 0x74);
-        func_020783e8(*(void **)((u8 *)data_021600a8[1] + 0x68), data_021600bc + 0x2c);
+        func_020783e8(*(void **)((u8 *)data_021600a8[1] + 0x68), gFieldMgr + 0x2c);
         *(u32 *)(r4 + 0xac) &= ~0x80000;
         if (func_020443a8(r4) != 0) {
             *(u32 *)(r4 + 0xac) |= 0x80000;

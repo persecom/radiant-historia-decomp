@@ -9,7 +9,7 @@ s32 func_021011a8(void)
     extern void *data_021626e8[];
     extern u8 *data_02160204;
     extern u32 data_02155c3c;
-    extern u8 *data_021600bc;
+    extern u8 *gFieldMgr;
     extern u8 *data_021600ac;
     extern u8 *data_02160200;
     extern u8 *data_02160078;
@@ -322,7 +322,7 @@ s32 func_021011a8(void)
         if (obj != NULL) {
             id = (*(u16 *)(obj + 0x8e));
             if ((u32)id > 5000U && (u32)id < 6000U) {
-                manager = data_021600bc;
+                manager = gFieldMgr;
                 node = (*(u8 **)(manager + 0x40));
                 while (node != NULL) {
                     if (node == obj) {

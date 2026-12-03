@@ -8414,7 +8414,7 @@ data_021600a8 kind:bss addr:0x021600a8
 data_021600ac kind:bss addr:0x021600ac
 data_021600b0 kind:bss addr:0x021600b0
 data_021600b8 kind:bss addr:0x021600b8
-data_021600bc kind:bss addr:0x021600bc
+gFieldMgr kind:bss addr:0x021600bc
 data_021600c0 kind:bss addr:0x021600c0
 data_021600c4 kind:bss addr:0x021600c4
 data_021600c8 kind:bss addr:0x021600c8

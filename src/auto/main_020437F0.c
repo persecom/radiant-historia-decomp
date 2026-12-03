@@ -11,7 +11,7 @@ extern u16 data_021626a8,data_021626a6;
 extern void func_020447a4(void *);
 extern void func_02046794(void);
 
-extern u8 *data_021600bc;
+extern u8 *gFieldMgr;
 extern u32 gLcgState[3];
 
 static inline s32 in_rect_02043de4(u8 *node, u8 *player) {
@@ -84,7 +84,7 @@ void func_02043870(void) {
     func_0203ef0c(zero);
     func_020f5798();
     {
-        u8 **pp = &data_021600bc;
+        u8 **pp = &gFieldMgr;
         if (*pp != NULL) {
             func_0210c5dc(*pp);
             *pp = NULL;
@@ -119,7 +119,7 @@ extern u8 *func_020f0aa4(void);
 extern void func_02047490(void);
 extern void func_0210d568(s32);
 u16 func_02043964(u16 arg0) {
-    u8 *node = *(u8 **)(data_021600bc + 0x40);
+    u8 *node = *(u8 **)(gFieldMgr + 0x40);
     while (node != NULL) {
         if (*(u16 *)(node + 0x90) == arg0) {
             break;
@@ -146,7 +146,7 @@ u32 func_020439a8(void) {
     s32 zero = 0;
 
     pos = *(u8 **)(*(u8 **)(data_021600a8 + 4) + 0x68);
-    node = *(u8 **)(data_021600bc + 0x88);
+    node = *(u8 **)(gFieldMgr + 0x88);
     if (node == NULL) {
         goto end;
     }
@@ -206,7 +206,7 @@ extern u8 *data_0216009c;
 void func_02043b28(void) {
     u32 val = 9;
     u8 *pos = *(u8 **)(*(u8 **)(data_021600a8 + 4) + 0x68);
-    u8 *node = *(u8 **)(data_021600bc + 0x94);
+    u8 *node = *(u8 **)(gFieldMgr + 0x94);
 
     if (node != NULL) {
         s32 x, z;
@@ -246,7 +246,7 @@ s32 func_02043c10(void) {
  u8 *pos=*(u8 **)(*(u8 **)(data_021600a8+4)+0x68);
  s32 one=1,three=3,two=2;
  if(*(u32 *)(pos+0xac)&0x400)return ret;
- node=*(u8 **)(data_021600bc+0xac);
+ node=*(u8 **)(gFieldMgr+0xac);
  while(node){
  s32 z=*(s32 *)(pos+8),x=*(s32 *)pos,hit;
  if(x>=*(s32 *)node && x<=*(s32 *)(node+8) && z>=*(s32 *)(node+4) && z<=*(s32 *)(node+12))hit=1;else hit=0;
@@ -293,7 +293,7 @@ void func_02043de4(void)
     u8 *player;
 
     player = *(u8 **)(*(u8 **)(data_021600a8 + 4) + 0x68);
-    node = *(u8 **)(data_021600bc + 0xb8);
+    node = *(u8 **)(gFieldMgr + 0xb8);
 
     while (node != NULL) {
         switch (*(u8 *)(node + 0x12)) {
@@ -363,7 +363,7 @@ void func_02043de4(void)
 }
 
 void *func_02044180(u16 arg0) {
-    u8 *node = *(u8 **)(data_021600bc + 0xb8);
+    u8 *node = *(u8 **)(gFieldMgr + 0xb8);
     while (node != NULL) {
         if (*(u16 *)(node + 0x10) == arg0) {
             return node;
@@ -374,7 +374,7 @@ void *func_02044180(u16 arg0) {
 }
 
 void func_020441bc(void) {
- u8 *node=*(u8 **)(data_021600bc+0xc4);
+ u8 *node=*(u8 **)(gFieldMgr+0xc4);
  u8 *p;
  if(!node)return;
  do {
@@ -418,7 +418,7 @@ void func_020441bc(void) {
 }
 
 BOOL func_020443a8(void *arg0) {
-    u8 *node = *(u8 **)(data_021600bc + 0xdc);
+    u8 *node = *(u8 **)(gFieldMgr + 0xdc);
     if (arg0 == NULL) {
         return FALSE;
     }

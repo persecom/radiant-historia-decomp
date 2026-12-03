@@ -6,7 +6,7 @@ extern u8 *data_021600ac;
 extern u8 data_02162820[16];
 extern u32 data_021600a0;
 extern u16 data_021626a6;
-extern u32 data_021600bc;
+extern u32 gFieldMgr;
 extern u8 *data_021600b8;
 extern u8 *data_02160200;
 extern u8 *data_02160204;
@@ -111,7 +111,7 @@ void func_020fdc0c(void) {
                    (u32)func_020a567c() >= 3) {
             u8 *a;
             func_020a5644(0);
-            a = *(u8 **)(*(u8 **)&data_021600bc + 0x40);
+            a = *(u8 **)(*(u8 **)&gFieldMgr + 0x40);
             while (a != NULL) {
                 if ((*(u32 *)(a + 0xac) & 0x1000) || (*(u32 *)(a + 0xac) & 8)) {
                     *(u32 *)(a + 0xac) |= 0x2000000;

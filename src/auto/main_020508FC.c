@@ -49,10 +49,10 @@ BOOL func_020508fc(s32 *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4) {
     return FALSE;
 }
 void func_02050b0c(u8 *arg0, s32 arg1) {
-    extern struct Mgr_02046e30 *data_021600bc;
+    extern struct Mgr_02046e30 *gFieldMgr;
     extern u8 *data_02160aec;
 
-    void *manager = data_021600bc;
+    void *manager = gFieldMgr;
     s32 rect[4];
     struct {
         s32 x, y, z;

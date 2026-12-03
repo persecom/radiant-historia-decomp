@@ -6,7 +6,7 @@ extern s16 gSinCosTable[];
 extern u32 data_02162908[2];
 extern s32 func_0210c2f4(u8 *, u8 *);
 extern s32 func_020ef4c8();
-extern u8 *data_021600bc, *data_021600ac;
+extern u8 *gFieldMgr, *data_021600ac;
 extern u8 *func_02047820(u16);
 extern void func_020477dc(void *, s32, s32);
 
@@ -170,7 +170,7 @@ void actor_resolve_collisions(u8 *arg0) {
     saved[2] = *(s32 *)(arg0 + 0x14);
     *(u32 *)(arg0 + 0xac) &= ~1;
 
-    for (other = *(u8 **)(data_021600bc + 0x40); other; other = *(u8 **)(other + 0x13c)) {
+    for (other = *(u8 **)(gFieldMgr + 0x40); other; other = *(u8 **)(other + 0x13c)) {
         if (!check_active_02051344(other)) {
             continue;
         }
@@ -227,7 +227,7 @@ void func_0205196c(u8 *arg0) {
     saved[1] = *(s32 *)(arg0 + 0x10);
     saved[2] = *(s32 *)(arg0 + 0x14);
     *(u32 *)(arg0 + 0xac) &= ~1;
-    for (other = *(u8 **)(data_021600bc + 0x70); other; other = *(u8 **)(other + 0x17c)) {
+    for (other = *(u8 **)(gFieldMgr + 0x70); other; other = *(u8 **)(other + 0x17c)) {
         if (!check_active_02051344(other)) continue;
         if (!check_id_0205196c(arg0, other)) continue;
         if (check_hit_02051344(other, arg0)) {
@@ -254,12 +254,12 @@ void func_0205196c(u8 *arg0) {
 void func_02051ef4(void){
 u8 *node,*obj;u32 size;
 *(volatile u32 *)0x40004a4=0x31f00c0;
-for(node=*(u8 **)(data_021600bc+0x7c);node;node=*(u8 **)(node+0x30)){
+for(node=*(u8 **)(gFieldMgr+0x7c);node;node=*(u8 **)(node+0x30)){
 obj=*(u8 **)(node+0x28);
 if(*(u32 *)(obj+0x80)&2){
-*(volatile u32 *)0x40004a4=((data_021600bc[0x29]==0?10:31)<<16)|0x80;
+*(volatile u32 *)0x40004a4=((gFieldMgr[0x29]==0?10:31)<<16)|0x80;
 func_020a3bbc(0);
-if(data_021600bc[0x29]==0) *(volatile u32 *)0x4000480=0;
+if(gFieldMgr[0x29]==0) *(volatile u32 *)0x4000480=0;
 else *(volatile u32 *)0x4000480=0x294a;
 
 *(volatile u32 *)0x4000444=0;
@@ -286,9 +286,9 @@ size=obj[0x9d];
 for(node=*(u8 **)(data_021600ac+0x384);node;node=*(u8 **)(node+0x38)){
 obj=func_02047820((u16)(*(u16 *)(node+4)+0x2ee1));
 if(obj){
-*(volatile u32 *)0x40004a4=((data_021600bc[0x29]==0?10:31)<<16)|0x80;
+*(volatile u32 *)0x40004a4=((gFieldMgr[0x29]==0?10:31)<<16)|0x80;
 func_020a3bbc(0);
-if(data_021600bc[0x29]==0) *(volatile u32 *)0x4000480=0;
+if(gFieldMgr[0x29]==0) *(volatile u32 *)0x4000480=0;
 else *(volatile u32 *)0x4000480=0x294a;
 
 size=obj[0x9d];

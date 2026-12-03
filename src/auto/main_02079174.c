@@ -51,7 +51,7 @@ typedef struct Mgr_020789ec {
     Node_020789ec *unk_7c;
 } Mgr_020789ec;
 
-extern Mgr_020789ec *data_021600bc;
+extern Mgr_020789ec *gFieldMgr;
 extern Mgr_02078d8c *data_021600ac;
 
 void func_021168f8(Node_020789ec **, Node_020789ec *);

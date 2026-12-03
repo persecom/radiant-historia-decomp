@@ -23,7 +23,7 @@ typedef struct {
     s32 x, y, z;
 } Vec3_0207adbc;
 
-extern void *data_021600bc;
+extern void *gFieldMgr;
 extern void *data_02160a80[];
 extern u8 data_02162908[];
 extern void func_021167f0(void *, s32);
@@ -91,7 +91,7 @@ u8 *func_0207a6b8(u8 *arg0) {
 
     func_021167f0((u8 *)data_021600ac + 0x384, (s32)r5);
     if (*(u8 *)(arg0 + 0x12) == 3 || *(u8 *)(arg0 + 0x12) == 4) {
-        func_021167f0((u8 *)data_021600bc + 0x40, *(s32 *)(r5 + 0));
+        func_021167f0((u8 *)gFieldMgr + 0x40, *(s32 *)(r5 + 0));
     }
     return r5;
 }
@@ -143,7 +143,7 @@ func_0207ae48(zero,50); func_0210d27c(0x2b); func_0206e8f0(8,player,2);
 }
 if(done) {
 obj=func_02044180((u16)(*(u16 *)(obj+0x90)-0x2ee1));
-if(obj) { func_021168f8((u8 *)data_021600bc+0xb8,obj); if(obj) func_0210c5dc(obj); }
+if(obj) { func_021168f8((u8 *)gFieldMgr+0xb8,obj); if(obj) func_0210c5dc(obj); }
 node[7]=one;
 func_02047820((u16)(*(u16 *)(node+4)+0x2ee1)); func_02047490();
 }
@@ -160,7 +160,7 @@ obj=*(u8 **)(base+0x68);
 if(data_021626a8&1) {
 *(s32 *)(base+0x10)=8;
 *(s32 *)(base+0x370)=arg0;
-func_021167f0((u8 *)data_021600bc+0x40,arg0);
+func_021167f0((u8 *)gFieldMgr+0x40,arg0);
 *(u32 *)(obj+0xac)|=0x2000000;
 node=*(u8 **)((u8 *)data_02160a80[0]+0x3c);
 while(node) {if(*(u32 *)(node+8)==0x32c9) goto found1;node=*(u8 **)(node+0x38);}
@@ -177,7 +177,7 @@ if(func_02052520()) {
 base[0x374]=0;
 *(s32 *)(base+0x10)=8;
 *(s32 *)(base+0x370)=arg0;
-func_021167f0((u8 *)data_021600bc+0x40,arg0);
+func_021167f0((u8 *)gFieldMgr+0x40,arg0);
 *(u32 *)(obj+0xac)|=0x2000000;
 obj=*(u8 **)((u8 *)data_02160a80[0]+0x3c);
 while(obj) {if(*(u32 *)(obj+8)==0x32c9) goto found2;obj=*(u8 **)(obj+0x38);}
@@ -203,7 +203,7 @@ void func_0207ace8(s32 arg0) {
     r4[0x374] = 0;
     *(s32 *)(r4 + 0x10) = 8;
     *(s32 *)(r4 + 0x370) = arg0;
-    func_021167f0((u8 *)data_021600bc + 0x40, arg0);
+    func_021167f0((u8 *)gFieldMgr + 0x40, arg0);
 
     r6 = *(u8 **)((u8 *)data_02160a80[0] + 0x3c);
     while (r6 != NULL) {

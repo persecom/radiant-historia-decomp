@@ -19,7 +19,7 @@ extern void func_0210d27c(s32);
 extern s32 data_02170248[];
 extern s32 data_02170204[];
 extern u8 *data_02160200;
-extern u8 *data_021600bc;
+extern u8 *gFieldMgr;
 extern u8 *data_02160204;
 extern u8 data_0214846c[];
 extern u32 gLcgState[];
@@ -217,7 +217,7 @@ void func_0207b398(void) {
                 }
             check_event:
                 if (hit != 0) {
-                    u8 *it = *(u8 **)(data_021600bc + 0xc4);
+                    u8 *it = *(u8 **)(gFieldMgr + 0xc4);
                     while (it != NULL) {
                         if (*(u16 *)(it + 0x16) == uid) {
                             s[0] = 3;

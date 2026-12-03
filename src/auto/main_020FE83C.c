@@ -16,7 +16,7 @@ s32 func_020fe83c(void)
   } VecFe83;
   extern void *data_021626e8[];
   extern u8 *data_02160204;
-  extern u8 *data_021600bc;
+  extern u8 *gFieldMgr;
   extern u8 *data_02160200;
   extern u8 *data_021600ac;
   extern u8 *data_02160078;
@@ -181,7 +181,7 @@ s32 func_020fe83c(void)
         }
         *((u32 *) (obj + 0xac)) = ((*((u32 *) (obj + 0xac))) & (~1U)) | 0x1000000;
         *((s32 *) ((*((u8 **) ((*((u8 **) (obj + 0x108))) + 0))) + 0x18)) = two;
-        node = *((u8 **) (data_021600bc + 0x40));
+        node = *((u8 **) (gFieldMgr + 0x40));
         if (node != NULL)
         {
           do
@@ -197,7 +197,7 @@ s32 func_020fe83c(void)
         if (node == NULL)
         {
           *((u32 *) (obj + 0xac)) &= ~1U;
-          func_021167f0(data_021600bc + 0x40, obj);
+          func_021167f0(gFieldMgr + 0x40, obj);
         }
       }
       func_0210cef8();
@@ -244,7 +244,7 @@ s32 func_020fe83c(void)
         *((u8 *) (obj + 0x9e)) = *((s32 *) (obj + 0x78));
         *((s32 *) (obj + 0x78)) = func_0210ce5c();
         *((u32 *) (obj + 0xac)) = ((*((u32 *) (obj + 0xac))) & (~1U)) | 0x1000000;
-        node = *((u8 **) (data_021600bc + 0x40));
+        node = *((u8 **) (gFieldMgr + 0x40));
         if (node != NULL)
         {
           do
@@ -260,7 +260,7 @@ s32 func_020fe83c(void)
         if (node == NULL)
         {
           *((u32 *) (obj + 0xac)) &= ~1U;
-          func_021167f0(data_021600bc + 0x40, obj);
+          func_021167f0(gFieldMgr + 0x40, obj);
         }
       }
       func_0210cef8();
@@ -342,7 +342,7 @@ s32 func_020fe83c(void)
         {
           *((s32 *) (obj + 0x60)) = ((*((s32 *) (obj + 0x5c))) * (*((u8 *) (obj + 0x9f)))) / 100;
         }
-        node = *((u8 **) (data_021600bc + 0x40));
+        node = *((u8 **) (gFieldMgr + 0x40));
         if (node != NULL)
         {
           do
@@ -358,7 +358,7 @@ s32 func_020fe83c(void)
         if (node == NULL)
         {
           *((u32 *) (obj + 0xac)) &= ~1U;
-          func_021167f0(data_021600bc + 0x40, obj);
+          func_021167f0(gFieldMgr + 0x40, obj);
         }
       }
       func_0210cef8();
@@ -654,7 +654,7 @@ s32 func_020fe83c(void)
       id = *((u16 *) (obj + 0x8e));
       if ((((u32) id) > 5000U) && (((u32) id) < 6000U))
       {
-        manager = data_021600bc;
+        manager = gFieldMgr;
         node = *((u8 **) (manager + 0x40));
         while (node != NULL)
         {

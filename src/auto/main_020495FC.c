@@ -7,7 +7,7 @@ typedef struct {u8 pad[0xBC8];u8 type,sub;} tile;typedef struct o{u32 D;s32 aa;s
 struct o*next;}o;typedef struct ac{s32 x,y,z;u8 pad0C[0x24];s32 al,deltaY,am;
 u8 pad3C[0x52];u16 at;u16 id;u16 ag;u8 pad94[0x10];u8 az;u8 padA5[7];u32 D;
 u8 padB0[4];u8 count;u8 padB5[3];o*aw;u8 padBC[0x14];void*aF;s32 s,oldY,v;
-s32 X,aG,M;}ac;extern u8*data_021600bc;extern u8*data_02160aec;extern s32 data_02155c3c;
+s32 X,aG,M;}ac;extern u8*gFieldMgr;extern u8*data_02160aec;extern s32 data_02155c3c;
 extern u16 data_02162908[];extern s16 gSinCosTable[];extern void*func_0210c594(u32,s32);
 extern void func_020477c0(void*,void*);extern void func_02047778(void*);
 extern void func_02050b0c(u8*,s32);extern BOOL func_020508fc(s32*,s32*,s32*,s32*,s32*);
@@ -16,7 +16,7 @@ extern s32 func_02002404(s32,s32);
 {register o*f=NULL;register s32 e;register u32 l;register s32 F;register u32 i;register s32 x;
 s32 N,S,O,T,z;u32 K;s32 C,G,w,n;u8 Y,ao;u32 H;BOOL d;s32 m[2],c[2],k[2],h[2],B[2];
 s32 J[2],Z[2],ae[2];s32 aj,ad;o*I=NULL;BOOL r=FALSE;u32 A[20]={0};u8*aC;
-l=0;aC=data_021600bc;if(!data_02160aec){return;}if(aB==2){return;}if((((ac*)aI)->D&0x1000000)!=0){
+l=0;aC=gFieldMgr;if(!data_02160aec){return;}if(aB==2){return;}if((((ac*)aI)->D&0x1000000)!=0){
 ((ac*)aI)->x+=((ac*)aI)->al;((ac*)aI)->z+=((ac*)aI)->am;return;}N=((ac*)aI)->s/0x10000-1;S=N+2;O=((ac*)aI)->v/0x10000-1;
 T=O+2;if(N<*(s32*)(data_02160aec+0x58BC8)){N=*(s32*)(data_02160aec+0x58BC8);}if(S>=*(s32*)(data_02160aec+0x58BCC)){
 S=*(s32*)(data_02160aec+0x58BCC);}if(O<*(s32*)(data_02160aec+0x58BD0)){O=*(s32*)(data_02160aec+0x58BD0);
@@ -71,7 +71,7 @@ h[0]=e+((w-((ac*)aI)->s)>>12);k[0]=((C-((ac*)aI)->s)>>12)-e; h[1]=e+((n-((ac*)aI
 f;f=f->next){s32 dz;s32 R;R=((ac*)aI)->x-f->x;dz=((ac*)aI)->z-f->z;if((aj>=0?aj:-aj)+(ad>=0?ad:-ad)>(R>=0?R:-R)+(dz>=0?dz:-dz)){
 aj=R;ad=dz;I=f;}}if(!I){goto ab;}((ac*)aI)->x=I->x;((ac*)aI)->z=I->z;J[0]=((ac*)aI)->X>>12;
 J[1]=((ac*)aI)->M>>12;Z[0]=I->a[0];Z[1]=I->a[1];ae[0]=I->b[0];ae[1]=I->b[1];func_02047778(((ac*)aI));
-if(aB==0){{s32 ak[3];s32 C,G,w,n;s32 N,S,O,T,x,z;u8 Y;u8*aC=data_021600bc;
+if(aB==0){{s32 ak[3];s32 C,G,w,n;s32 N,S,O,T,x,z;u8 Y;u8*aC=gFieldMgr;
 if(!data_02160aec||(((ac*)aI)->D&0x1000000)!=0){goto an;}ak[0]=((ac*)aI)->x;ak[1]=((ac*)aI)->y;ak[2]=((ac*)aI)->z;
 ak[0]+=-(gSinCosTable[(((((ac*)aI)->ag+0)%0x10000)>>4)*2+1]*2);ak[2]+=gSinCosTable[(((((ac*)aI)->ag+0)%0x10000)>>4)*2]*2;
 N=ak[0]/0x10000-1;S=N+2;O=ak[2]/0x10000-1;T=O+2;if(N<*(s32*)(data_02160aec+0x58BC8)){
@@ -80,7 +80,7 @@ N=*(s32*)(data_02160aec+0x58BC8);}if(S>=*(s32*)(data_02160aec+0x58BCC)){S=*(s32*
 T=*(s32*)(data_02160aec+0x58BD4);}for(z=T;z>=O;z--){for(x=S;x>=N;x--){Y=((tile*)(data_02160aec+((x+z**(s16*)(data_02160aec+0x58D36)))*0xC))->type;
 C=x<<16;w=(x<<16)+0x10000;G=z<<16;n=(z<<16)+0x10000; if(C<=ak[0]&&ak[0]<=w&&G<=ak[2]&&ak[2]<=n){switch(Y){case 1:case 6:case 7:((ac*)aI)->x-=-(gSinCosTable[(((((ac*)aI)->ag+0)%0x10000)>>4)*2+1]*2);
 ((ac*)aI)->z-=gSinCosTable[(((((ac*)aI)->ag+0)%0x10000)>>4)*2]*2;goto an;}}}}}an:;{s32 ak[3];s32 C,G,w,n;
-s32 N,S,O,T,x,z;u8 Y;u8*aC=data_021600bc;if(!data_02160aec||(((ac*)aI)->D&0x1000000)!=0){
+s32 N,S,O,T,x,z;u8 Y;u8*aC=gFieldMgr;if(!data_02160aec||(((ac*)aI)->D&0x1000000)!=0){
 goto af;}ak[0]=((ac*)aI)->x;ak[1]=((ac*)aI)->y;ak[2]=((ac*)aI)->z;ak[0]+=-(gSinCosTable[(((((ac*)aI)->ag+32768)%0x10000)>>4)*2+1]*2);
 ak[2]+=gSinCosTable[(((((ac*)aI)->ag+32768)%0x10000)>>4)*2]*2;N=ak[0]/0x10000-1;S=N+2;O=ak[2]/0x10000-1;
 T=O+2;if(N<*(s32*)(data_02160aec+0x58BC8)){N=*(s32*)(data_02160aec+0x58BC8);}if(S>=*(s32*)(data_02160aec+0x58BCC)){
@@ -101,7 +101,7 @@ goto ab;}if(((ac*)aI)->at==0x1483){goto ab;}((ac*)aI)->s=((ac*)aI)->x;((ac*)aI)-
 ((ac*)aI)->am=(J[1]<<12)-((ac*)aI)->z;{s32 M=((ac*)aI)->z+((ac*)aI)->am;((ac*)aI)->X=((ac*)aI)->x+((ac*)aI)->al;((ac*)aI)->aG=0;((ac*)aI)->M=M;
 }}{s32 N,S,O,T;s32 x,z;u32 K;u32 i,j;s32 C,G,w,n;u8 Y,ao;u32 H;BOOL d;s32 m[2],c[2];
 s32 k[2],h[2],B[2];s32 J[2],Z[2],ae[2];s32 aj,ad;o*f;o*I=NULL;BOOL r=FALSE;
-u32 l=0;u32 A[20]={0};u8*aC=data_021600bc;if(!data_02160aec||(u8)(aB+1)==2){goto ab;
+u32 l=0;u32 A[20]={0};u8*aC=gFieldMgr;if(!data_02160aec||(u8)(aB+1)==2){goto ab;
 }if((((ac*)aI)->D&0x1000000)!=0){((ac*)aI)->x+=((ac*)aI)->al;((ac*)aI)->z+=((ac*)aI)->am;goto ab;}N=((ac*)aI)->s/0x10000-1;
 S=N+2;O=((ac*)aI)->v/0x10000-1;T=O+2;if(N<*(s32*)(data_02160aec+0x58BC8)){N=*(s32*)(data_02160aec+0x58BC8);
 }if(S>=*(s32*)(data_02160aec+0x58BCC)){S=*(s32*)(data_02160aec+0x58BCC);}if(O<*(s32*)(data_02160aec+0x58BD0)){

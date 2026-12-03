@@ -23,7 +23,7 @@ typedef struct Mgr_02046e30 {
     u8 unk_a0;
 } Mgr_02046e30;
 
-extern Mgr_02046e30 *data_021600bc;
+extern Mgr_02046e30 *gFieldMgr;
 
 void func_021167f0(void **, void *);
 void func_021168f8(void **, void *);
@@ -54,9 +54,9 @@ void func_02046e30(void) {
   }
   node=*(u8 **)(node+0x134);
  }
- while(*(void **)((u8 *)data_021600bc+0xa0)) {
-  outer=*(void **)((u8 *)data_021600bc+0xa0);
-  func_021168f8((void **)((u8 *)data_021600bc+0xa0),outer);
+ while(*(void **)((u8 *)gFieldMgr+0xa0)) {
+  outer=*(void **)((u8 *)gFieldMgr+0xa0);
+  func_021168f8((void **)((u8 *)gFieldMgr+0xa0),outer);
   node=*(u8 **)outer;
   if(node) {
    while((prev=*(u8 **)node)!=NULL) {
@@ -67,13 +67,13 @@ void func_02046e30(void) {
   if(*(void **)outer) {func_0210c5dc(*(void **)outer); *(void **)outer=zero;}
   if(outer) func_0210c5dc(outer);
  }
- while(*(void **)((u8 *)data_021600bc+0xb8)) {
-  void *p=*(void **)((u8 *)data_021600bc+0xb8);
-  func_021168f8((void **)((u8 *)data_021600bc+0xb8),p);
+ while(*(void **)((u8 *)gFieldMgr+0xb8)) {
+  void *p=*(void **)((u8 *)gFieldMgr+0xb8);
+  func_021168f8((void **)((u8 *)gFieldMgr+0xb8),p);
   if(p) func_0210c5dc(p);
  }
- func_0210da14(data_021600bc);
- func_0210db10((u8 *)data_021600bc+0x14);
+ func_0210da14(gFieldMgr);
+ func_0210db10((u8 *)gFieldMgr+0x14);
 }
 
 void *func_02046f90(u16 arg0, u16 arg1) {
@@ -84,14 +84,14 @@ void *func_02046f90(u16 arg0, u16 arg1) {
     func_02108ffc();
     if (arg0 > 0 && arg0 < 700) {
         r7 = func_020eca60();
-        func_020ecd10(r7, arg0, (u8 *)data_021600bc + 0xa0);
+        func_020ecd10(r7, arg0, (u8 *)gFieldMgr + 0xa0);
         r6 |= 1;
     } else if (arg0 > 5000 && arg0 < 6000) {
         r7 = func_020eca60();
         func_020ecac8(r7, arg0);
     } else if (arg0 > 1000 && arg0 < 5000 && arg0 != 2000) {
         r7 = func_020eca60();
-        func_020ecd10(r7, arg0, (u8 *)data_021600bc + 0xa0);
+        func_020ecd10(r7, arg0, (u8 *)gFieldMgr + 0xa0);
         r6 |= 1;
     }
     func_02108ffc();
@@ -99,28 +99,28 @@ void *func_02046f90(u16 arg0, u16 arg1) {
     func_02108ffc();
 
     if (arg0 > 0 && arg0 < 700) {
-        func_021167f0((void **)((u8 *)data_021600bc + 0x40), r8);
-        func_021167f0((void **)((u8 *)data_021600bc + 0x64), r8);
+        func_021167f0((void **)((u8 *)gFieldMgr + 0x40), r8);
+        func_021167f0((void **)((u8 *)gFieldMgr + 0x64), r8);
     } else if (arg0 > 5000 && arg0 < 6000) {
         if (arg0 > 5500) {
-            func_021167f0((void **)((u8 *)data_021600bc + 0x4c), r8);
+            func_021167f0((void **)((u8 *)gFieldMgr + 0x4c), r8);
         } else {
-            func_021167f0((void **)((u8 *)data_021600bc + 0x70), r8);
+            func_021167f0((void **)((u8 *)gFieldMgr + 0x70), r8);
         }
-        func_021167f0((void **)((u8 *)data_021600bc + 0x64), r8);
+        func_021167f0((void **)((u8 *)gFieldMgr + 0x64), r8);
     } else if (arg0 > 1000 && arg0 < 5000 && arg0 != 2000) {
-        func_021167f0((void **)((u8 *)data_021600bc + 0x40), r8);
-        func_021167f0((void **)((u8 *)data_021600bc + 0x64), r8);
+        func_021167f0((void **)((u8 *)gFieldMgr + 0x40), r8);
+        func_021167f0((void **)((u8 *)gFieldMgr + 0x64), r8);
     } else if (arg0 == 2000) {
-        func_021167f0((void **)((u8 *)data_021600bc + 0x40), r8);
+        func_021167f0((void **)((u8 *)gFieldMgr + 0x40), r8);
         r6 = 0x400;
     } else if (arg0 > 10000 && arg0 < 11009) {
-        func_021167f0((void **)((u8 *)data_021600bc + 0x70), r8);
+        func_021167f0((void **)((u8 *)gFieldMgr + 0x70), r8);
         r6 = 0;
     }
 
     if (arg1 > 4000 && arg1 < 5000) {
-        func_021167f0((void **)((u8 *)data_021600bc + 0xd0), r8);
+        func_021167f0((void **)((u8 *)gFieldMgr + 0xd0), r8);
     }
     func_021167f0((void **)(data_02160204 + 0xe8), r8);
 
@@ -146,7 +146,7 @@ void func_020471b8(Obj_02046e30 *obj, u32 arg1) {
     }
     if (arg1 != 0 && arg1 < 700) {
         void *r6 = func_020eca60();
-        func_020ecd10(r6, arg1, &data_021600bc->unk_a0);
+        func_020ecd10(r6, arg1, &gFieldMgr->unk_a0);
         obj->unk_108 = r6;
     } else if (arg1 > 5000 && arg1 < 6000) {
         void *r6 = func_020eca60();
@@ -154,7 +154,7 @@ void func_020471b8(Obj_02046e30 *obj, u32 arg1) {
         obj->unk_108 = r6;
     } else if (arg1 > 1000 && arg1 < 5000 && arg1 != 2000) {
         void *r4 = func_020eca60();
-        func_020ecd10(r4, arg1, &data_021600bc->unk_a0);
+        func_020ecd10(r4, arg1, &gFieldMgr->unk_a0);
         obj->unk_108 = r4;
     }
 }
@@ -260,33 +260,33 @@ void func_02047490(void *arg0) {
     }
     id = *(u16 *)(p + 0x8e);
     if (id != 0 && id < 700) {
-        func_021168f8((void **)((u8 *)data_021600bc + 0x40), p);
-        func_021168f8((void **)((u8 *)data_021600bc + 0x64), p);
+        func_021168f8((void **)((u8 *)gFieldMgr + 0x40), p);
+        func_021168f8((void **)((u8 *)gFieldMgr + 0x64), p);
     } else if (id > limit && id < limit + 1000) {
         if (id > limit + 500) {
-            func_021168f8((void **)((u8 *)data_021600bc + 0x4c), p);
+            func_021168f8((void **)((u8 *)gFieldMgr + 0x4c), p);
         } else {
-            func_021168f8((void **)((u8 *)data_021600bc + 0x70), p);
+            func_021168f8((void **)((u8 *)gFieldMgr + 0x70), p);
         }
-        func_021168f8((void **)((u8 *)data_021600bc + 0x64), p);
+        func_021168f8((void **)((u8 *)gFieldMgr + 0x64), p);
         if (*(u16 *)(p + 0x8e) == 5081) {
             node = func_02044180(*(u16 *)(*(u8 **)(p + 0xd0) + 4));
             if (node != NULL) {
-                func_021168f8((void **)((u8 *)data_021600bc + 0xb8), node);
+                func_021168f8((void **)((u8 *)gFieldMgr + 0xb8), node);
                 if (node != NULL) func_0210c5dc(node);
             }
         }
     } else if (id > 1000 && id < limit && id != 2000) {
-        func_021168f8((void **)((u8 *)data_021600bc + 0x40), p);
-        func_021168f8((void **)((u8 *)data_021600bc + 0x64), p);
+        func_021168f8((void **)((u8 *)gFieldMgr + 0x40), p);
+        func_021168f8((void **)((u8 *)gFieldMgr + 0x64), p);
     } else if (id == 2000) {
-        func_021168f8((void **)((u8 *)data_021600bc + 0x40), p);
+        func_021168f8((void **)((u8 *)gFieldMgr + 0x40), p);
     } else if (id > 10000 && id < 11009) {
-        func_021168f8((void **)((u8 *)data_021600bc + 0x70), p);
+        func_021168f8((void **)((u8 *)gFieldMgr + 0x70), p);
     }
     id = *(u16 *)(p + 0x90);
     if (id > 4000 && id < limit) {
-        func_021168f8((void **)((u8 *)data_021600bc + 0xd0), p);
+        func_021168f8((void **)((u8 *)gFieldMgr + 0xd0), p);
     }
     func_021168f8((void **)(data_02160204 + 0xe8), p);
     if (*(u8 **)(p + 0xd0) != NULL && (next = *(u8 **)(*(u8 **)(p + 0xd0) + 0x30)) != NULL) {
@@ -376,12 +376,12 @@ void *func_02047820(u16 arg0) {
 
 void *func_0204785c(u32 type,u32 id) {
  u8 *node=NULL;
- if(type!=0 && type<700) node=*(u8 **)((u8 *)data_021600bc+0x40);
+ if(type!=0 && type<700) node=*(u8 **)((u8 *)gFieldMgr+0x40);
  else if(type>5000 && type<6000) {
-  if(type>5500) node=*(u8 **)((u8 *)data_021600bc+0x4c);
-  else node=*(u8 **)((u8 *)data_021600bc+0x70);
- } else if(type>1000 && type<5000) node=*(u8 **)((u8 *)data_021600bc+0x40);
- else if(type>10000 && type<11000) node=*(u8 **)((u8 *)data_021600bc+0x70);
+  if(type>5500) node=*(u8 **)((u8 *)gFieldMgr+0x4c);
+  else node=*(u8 **)((u8 *)gFieldMgr+0x70);
+ } else if(type>1000 && type<5000) node=*(u8 **)((u8 *)gFieldMgr+0x40);
+ else if(type>10000 && type<11000) node=*(u8 **)((u8 *)gFieldMgr+0x70);
  while(node) {
   if(*(u16 *)(node+0x90)==id) return node;
   if(type!=0 && type<700) node=*(u8 **)(node+0x13c);

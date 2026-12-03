@@ -17,7 +17,7 @@ extern s32 func_02020888(s32, s32);
 extern s32 func_020201f4(s32, s32);
 extern s32 func_0201ff0c(s32);
 extern u8 *data_02155984;
-extern u8 *data_021600bc;
+extern u8 *gFieldMgr;
 extern u32 data_02162834;
 extern u8 *data_02160210;
 extern u32 data_02162860;
@@ -31,21 +31,21 @@ void func_020ed0bc(void) {
     pos[0] = *(s32 *)(data_02155984 + 0x20) / 0x10000;
     pos[1] = *(s32 *)(data_02155984 + 0x28) / 0x10000;
 
-    if (data_021600bc != NULL) {
+    if (gFieldMgr != NULL) {
         u32 flag = 0;
-        if (*(u16 *)(data_021600bc + 0x2a) == 1) {
+        if (*(u16 *)(gFieldMgr + 0x2a) == 1) {
             flag = 0x80;
         }
         *(volatile u32 *)0x040004a4 = 0x31f00c0;
         *(volatile u32 *)0x04000480 = 0x7fff;
 
-        while ((p = (p != NULL) ? *(u8 **)(p + *(u16 *)(data_021600bc + 0x6e) + 4) : *(u8 **)(data_021600bc + 0x64)) != NULL) {
+        while ((p = (p != NULL) ? *(u8 **)(p + *(u16 *)(gFieldMgr + 0x6e) + 4) : *(u8 **)(gFieldMgr + 0x64)) != NULL) {
             if (*(u32 *)(p + 0x80) & 0x40000) {
                 *(volatile u32 *)0x040004a4 = 0x30000c0 | (*(s16 *)(p + 0x9a) << 16);
             } else {
                 *(volatile u32 *)0x040004a4 = 0x31f00c0;
             }
-            func_020ed4c4(p, pos, *(u16 *)(data_021600bc + 0x32), flag, 1, data_02162834);
+            func_020ed4c4(p, pos, *(u16 *)(gFieldMgr + 0x32), flag, 1, data_02162834);
             *(volatile u32 *)0x04000504 = 0;
         }
     }

@@ -1,6 +1,6 @@
 /* 2 functions from 0x02079874 to 0x0207A6B8 (main), found by ds-decomp. */
 #include "common.h"
-extern u8 *data_02160204, *data_021600ac, *data_021600bc;
+extern u8 *data_02160204, *data_021600ac, *gFieldMgr;
 extern u8 *data_02160a80;
 extern const s16 gSinCosTable[];
 extern u16 data_021626aa[3], data_02162908[4], gCameraYaw;

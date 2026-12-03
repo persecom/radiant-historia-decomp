@@ -4,7 +4,7 @@ typedef struct { s32 x,y,z; } Vec3_02059888;
 extern u8 *data_02160204;
 extern void *func_020bf308(s32);
 extern void func_020bf344(void *, Vec3_02059888 *, Vec3_02059888 *, s32);
-extern u8 *data_021600bc;
+extern u8 *gFieldMgr;
 extern s32 data_02162884[],data_02162814[];
 extern u8 *func_02044f70(void);
 extern void func_02044f80(void);
@@ -69,7 +69,7 @@ void func_02058a08(void) {
  if(*(u16*)(node+0x90)==0x1f5){*(s32*)(node+0)=0x10f000;*(s32*)(node+4)=0x43000;*(s32*)(node+8)=0xf7000;}
  if(*(u16*)(node+0x90)==0x1f6){*(s32*)(node+0)=0xa4000;*(s32*)(node+4)=0x4d000;*(s32*)(node+8)=0xed000;}
  next:
- node=node ? *(u8**)(node+*(u16*)(data_021600bc+0x6e)+4):*(u8**)(data_021600bc+0x64);
+ node=node ? *(u8**)(node+*(u16*)(gFieldMgr+0x6e)+4):*(u8**)(gFieldMgr+0x64);
  if(node)goto loop;
  *(s16 *)(data_0216020c+0xba)=0;
  *(u16 *)(*(u8* volatile*)&data_0216020c+0xbe)=4;
@@ -120,7 +120,7 @@ loop:
 if(*(u16*)(node+0x90)==0x1f5){*(s32*)(node+0)=0x10f000;*(s32*)(node+4)=0x43000;*(s32*)(node+8)=0xf7000;}
 if(*(u16*)(node+0x90)==0x1f6){*(s32*)(node+0)=0xa4000;*(s32*)(node+4)=0x4d000;*(s32*)(node+8)=0xed000;}
 next:
-node = node ? *(u8**)(node+*(u16*)(data_021600bc+0x6e)+4) : *(u8**)(data_021600bc+0x64);
+node = node ? *(u8**)(node+*(u16*)(gFieldMgr+0x6e)+4) : *(u8**)(gFieldMgr+0x64);
 if(node) goto loop;
 func_020468e0(1);break;
 case 2:*(u32*)(data_021600ac+16)=7;*(u32*)(state+16)=1;break;

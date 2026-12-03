@@ -13,7 +13,7 @@ extern u8 data_02152b44[];
 extern u8 *data_02160c74[2];
 
 extern u8 *data_02160200;
-extern u8 *data_021600bc;
+extern u8 *gFieldMgr;
 extern void func_02009008(void *, void *, u32);
 extern void func_02008f74(void *, s32, u32);
 extern void func_02052240(void *);
@@ -30,7 +30,10 @@ extern void func_020a9544(void *);
 extern void func_020a994c(void *);
 extern void func_020a98a0(void *);
 extern void func_020a899c(void *);
+#pragma push
 #pragma optimization_level 4
+#pragma common_subs off
+#pragma opt_global_invariant_sub_elimination off
 void func_020fcea0(void) {
     s8 digits[6];
     s32 i;
@@ -231,6 +234,7 @@ void func_020fcea0(void) {
         break;
     }
 }
+#pragma pop
 s32 func_020fd8bc(s32 index,void *arg1,s32 arg2,s32 x,s8 y) {
 s32 offset=index*0x50;
 u8 *obj;
@@ -270,7 +274,7 @@ void func_020fdb64(void) {
     if (*(u32 *)(data_02160200 + 0x15c) & 0x2000000) {
         return;
     }
-    node = *(u8 **)(data_021600bc + 0x70);
+    node = *(u8 **)(gFieldMgr + 0x70);
     while (node != NULL) {
         if (*(u16 *)(node + 0x8e) == 0x1483) {
             func_02009008(node + 0x18, node, 0xc);

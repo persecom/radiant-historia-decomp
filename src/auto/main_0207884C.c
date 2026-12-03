@@ -51,7 +51,7 @@ typedef struct Mgr_020789ec {
     Node_020789ec *unk_7c;
 } Mgr_020789ec;
 
-extern Mgr_020789ec *data_021600bc;
+extern Mgr_020789ec *gFieldMgr;
 extern Mgr_02078d8c *data_021600ac;
 
 void func_021168f8(Node_020789ec **, Node_020789ec *);
@@ -77,7 +77,7 @@ u8 *obj=0;
 s32 i;
 u32 v;
 u16 r;
-if(*(u16 *)((u8 *)data_021600bc+0x84)!=0) return;
+if(*(u16 *)((u8 *)gFieldMgr+0x84)!=0) return;
 x=gSinCosTable[1];z=gSinCosTable[0];
 for(i=0;i<24;i++) {
 p=func_0210c594(0x34,data_02155c3c);
@@ -107,14 +107,14 @@ pz+=z<<7;
 if(arg0==0) func_020477dc(obj,11,0);
 else func_020477dc(obj,0,0);
 *(void **)(p+0x28)=obj;
-func_021167f0((u8 *)data_021600bc+0x7c,p);
+func_021167f0((u8 *)gFieldMgr+0x7c,p);
 }
 }
 
 void func_020789ec(void) {
-    while (data_021600bc->unk_7c != NULL) {
-        Node_020789ec *node = data_021600bc->unk_7c;
-        func_021168f8(&data_021600bc->unk_7c, node);
+    while (gFieldMgr->unk_7c != NULL) {
+        Node_020789ec *node = gFieldMgr->unk_7c;
+        func_021168f8(&gFieldMgr->unk_7c, node);
         func_02047490(node->unk_28);
         if (node != NULL) {
             func_0210c5dc(node);
@@ -128,7 +128,7 @@ u32 func_02052a54(void *, s32);
 s32 func_02078d8c(Obj_02078d8c *, s32);
 void func_0207ae48(s32, s32);
 void func_02078a40(void) {
-    u8 *node = (u8 *)data_021600bc->unk_7c;
+    u8 *node = (u8 *)gFieldMgr->unk_7c;
     Obj_02078d8c *target_obj = data_021600ac->unk_68;
     if (node == NULL) {
         return;

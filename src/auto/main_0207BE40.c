@@ -19,7 +19,7 @@ extern void func_0210d27c(s32);
 extern s32 data_02170248[];
 extern s32 data_02170204[];
 extern u8 *data_02160200;
-extern u8 *data_021600bc;
+extern u8 *gFieldMgr;
 extern u8 *data_02160204;
 extern u8 data_0214846c[];
 extern u32 gLcgState[];
