@@ -85,6 +85,15 @@ enum BattleFootprintLayout {
     BATTLE_FOOTPRINT_CENTER_Z = 0x20
 };
 
+/* IEEE-754 double high-word layout and scaling bounds. */
+#define DBL_HIGH_EXPONENT_MASK 0x7ff00000
+#define DBL_HIGH_MAGNITUDE_MASK 0x7fffffff
+#define DBL_HIGH_SIGN_FRACTION_MASK 0x800fffff
+enum DoubleScaleConstants {
+    DBL_EXPONENT_SHIFT = 20, DBL_EXPONENT_SPECIAL = 0x7ff,
+    DBL_EXPONENT_MAX_FINITE = 0x7fe, DBL_SUBNORMAL_SCALE = 54,
+    DBL_SCALE_EXTREME = 50000, DBL_CLASS_INFINITY = 2
+};
 /* Absolute high word of an IEEE-754 double smaller than 2^-27. */
 #define DBL_KERNEL_SIN_TINY_HIGH_WORD 0x3e400000
 
