@@ -493,7 +493,8 @@ enum BufferedReadLayout {
     BUFFERED_READ_COMPLETED_SECTORS = 0x5c, BUFFERED_READ_LIMIT = 0x60
 };
 enum BufferedReadConstants {
-    BUFFERED_READ_SECTOR_SIZE = 0x800, BUFFERED_READ_NO_LIMIT = 0xfffff
+    BUFFERED_READ_SECTOR_SIZE = 0x800, BUFFERED_READ_NO_LIMIT = 0xfffff,
+    BUFFERED_READ_UNKNOWN_SIZE = 0x7ffff800
 };
 
 /* Camera offsets for applying bob, shake and horizontal tracking to the view. */
