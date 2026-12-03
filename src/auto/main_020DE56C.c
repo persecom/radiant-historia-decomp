@@ -120,121 +120,122 @@ u8 *func_020de844(s32 arg0) {
 #pragma opt_propagation off
 void func_020de888(void)
 {
-  u8 *node;
-  u8 *info;
-  u8 *base;
-  u8 *obj;
-  u8 *state;
-  s32 index = 0;
-  base = *((u8 **) data_02160244);
-  node = func_02032240();
-  while (node)
+  /* Group consecutive queued actions by actor side and mark their actors for execution. */
+  u8 *queuedAction;
+  u8 *actorOrAction;
+  u8 *batch;
+  u8 *actionOrActor;
+  u8 *actionState;
+  s32 batchIndex = 0;
+  batch = *((u8 **) data_02160244);
+  queuedAction = func_02032240();
+  while (queuedAction)
   {
-    if (index == 0)
+    if (batchIndex == 0)
     {
-      *((u8 **) ((base + 0x10) + (index * 4))) = node;
-      obj = *((u8 **) node);
-      base[0x38] = *(*((u8 **) (obj + 0x118)));
-      info = *((u8 **) (node + 8));
-      if (((info[0] == 4) && ((*((s32 *) (data_02160260 + 0x88))) == 0)) != 0)
+      *((u8 **) ((batch + BATTLE_BATCH_ACTIONS) + (batchIndex * 4))) = queuedAction;
+      actionOrActor = *((u8 **) queuedAction);
+      batch[BATTLE_BATCH_SIDE] = *(*((u8 **) (actionOrActor + BATTLE_ACTOR_UNIT)));
+      actorOrAction = *((u8 **) (queuedAction + 8));
+      if (((actorOrAction[0] == 4) && ((*((s32 *) (data_02160260 + 0x88))) == 0)) != 0)
       {
-        s32 sum = 0;
-        s32 other;
-        u8 *root = data_02160a6c;
-        u16 random;
-        u8 *p = *((u8 **) (root + 0xac));
-        while (p)
+        s32 partyStatTotal = 0;
+        s32 opposingStatAverage;
+        u8 *actorLists = data_02160a6c;
+        u16 randomPercent;
+        u8 *actor = *((u8 **) (actorLists + BATTLE_SCENE_ACTORS_AC));
+        while (actor)
         {
-          sum += *((s16 *) ((*((u8 **) (p + 0x118))) + 0xba));
-          p = *((u8 **) (p + 0x16c));
+          partyStatTotal += *((s16 *) ((*((u8 **) (actor + BATTLE_ACTOR_UNIT))) + BATTLE_UNIT_STAT_BA));
+          actor = *((u8 **) (actor + BATTLE_ACTOR_NEXT_AC));
         }
-        other = 0;
-        p = *((u8 **) (root + 0xb8));
-        while (p)
+        opposingStatAverage = 0;
+        actor = *((u8 **) (actorLists + BATTLE_SCENE_ACTORS_B8));
+        while (actor)
         {
-          other += *((s16 *) ((*((u8 **) (p + 0x118))) + 0xba));
-          p = *((u8 **) (p + 0x174));
+          opposingStatAverage += *((s16 *) ((*((u8 **) (actor + BATTLE_ACTOR_UNIT))) + BATTLE_UNIT_STAT_BA));
+          actor = *((u8 **) (actor + BATTLE_ACTOR_NEXT_B8));
         }
-        other /= *((u16 *) (root + 0xc0));
+        opposingStatAverage /= *((u16 *) (actorLists + BATTLE_SCENE_COUNT_C0));
         {
-          u32 tmp = ((gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2]) >> 16);
-          random = (u16) ((tmp * 100) >> 16);
+          u32 randomHigh = ((gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2]) >> 16);
+          randomPercent = (u16) ((randomHigh * 100) >> 16);
         }
-        if ((((sum / 3) - (other * 5)) + 60) >= random)
+        if ((((partyStatTotal / 3) - (opposingStatAverage * 5)) + 60) >= randomPercent)
         {
-          *((u32 *) ((*((u8 **) (obj + 0x128))) + 0x18)) |= 4;
+          *((u32 *) ((*((u8 **) (actionOrActor + BATTLE_ACTOR_ACTION_CONTEXT))) + BATTLE_ACTION_FLAGS)) |= 4;
         }
       }
-      if ((*((u16 *) (node + 0xe))) & 2)
+      if ((*((u16 *) (queuedAction + BATTLE_QUEUE_FLAGS))) & 2)
       {
         return;
       }
-      state = *((u8 **) (obj + 0x128));
-      (*((s8 *) (state + 0x50)))++;
-      *((u32 *) (state + 0x18)) |= 1;
-      *((u32 *) (state + 0x18)) &= ~0x10;
-      if (info[0] == 3)
+      actionState = *((u8 **) (actionOrActor + BATTLE_ACTOR_ACTION_CONTEXT));
+      (*((s8 *) (actionState + BATTLE_ACTION_BATCH_USES)))++;
+      *((u32 *) (actionState + BATTLE_ACTION_FLAGS)) |= 1;
+      *((u32 *) (actionState + BATTLE_ACTION_FLAGS)) &= ~BATTLE_ACTION_KIND_3_FLAG;
+      if (actorOrAction[0] == 3)
       {
-        *((u32 *) (state + 0x18)) |= 0x10;
+        *((u32 *) (actionState + BATTLE_ACTION_FLAGS)) |= BATTLE_ACTION_KIND_3_FLAG;
       }
     }
     else
-      if (index >= 1)
+      if (batchIndex >= 1)
     {
-      u8 *state2;
-      s32 valid;
-      s32 i;
-      u8 kind;
-      info = *((u8 **) node);
-      obj = *((u8 **) (node + 8));
-      kind = *(*((u8 **) (info + 0x118)));
-      if (kind != base[0x38])
+      u8 *candidateState;
+      s32 uniqueActor;
+      s32 priorIndex;
+      u8 actorSide;
+      actorOrAction = *((u8 **) queuedAction);
+      actionOrActor = *((u8 **) (queuedAction + 8));
+      actorSide = *(*((u8 **) (actorOrAction + BATTLE_ACTOR_UNIT)));
+      if (actorSide != batch[BATTLE_BATCH_SIDE])
       {
         return;
       }
-      if ((kind == 1) && (obj[0x14] == 1))
+      if ((actorSide == 1) && (actionOrActor[0x14] == 1))
       {
         return;
       }
-      if ((*((u16 *) (node + 0xe))) & 2)
+      if ((*((u16 *) (queuedAction + BATTLE_QUEUE_FLAGS))) & 2)
       {
         return;
       }
-      valid = 1;
-      if (kind == 1)
+      uniqueActor = 1;
+      if (actorSide == 1)
       {
-        for (i = 0; i < (*((s8 *) (base + 0x39))); i++)
+        for (priorIndex = 0; priorIndex < (*((s8 *) (batch + BATTLE_BATCH_COUNT))); priorIndex++)
         {
-          if (info == (*(*((u8 ***) ((base + 0x10) + (i * 4))))))
+          if (actorOrAction == (*(*((u8 ***) ((batch + BATTLE_BATCH_ACTIONS) + (priorIndex * 4))))))
           {
-            valid = 0;
+            uniqueActor = 0;
           }
         }
       }
-      if (!valid)
+      if (!uniqueActor)
       {
         return;
       }
-      if (kind == base[0x38])
+      if (actorSide == batch[BATTLE_BATCH_SIDE])
       {
-        state2 = *((u8 **) (info + 0x128));
-        (*((s8 *) (state2 + 0x50)))++;
-        *((u32 *) (state2 + 0x18)) |= 1;
-        *((u32 *) (state2 + 0x18)) &= ~0x10;
-        if (obj[0] == 3)
+        candidateState = *((u8 **) (actorOrAction + BATTLE_ACTOR_ACTION_CONTEXT));
+        (*((s8 *) (candidateState + BATTLE_ACTION_BATCH_USES)))++;
+        *((u32 *) (candidateState + BATTLE_ACTION_FLAGS)) |= 1;
+        *((u32 *) (candidateState + BATTLE_ACTION_FLAGS)) &= ~BATTLE_ACTION_KIND_3_FLAG;
+        if (actionOrActor[0] == 3)
         {
-          *((u32 *) (state2 + 0x18)) |= 0x10;
+          *((u32 *) (candidateState + BATTLE_ACTION_FLAGS)) |= BATTLE_ACTION_KIND_3_FLAG;
         }
-        (*((s8 *) (base + 0x39)))++;
-        *((u8 **) ((base + 0x10) + (index * 4))) = node;
+        (*((s8 *) (batch + BATTLE_BATCH_COUNT)))++;
+        *((u8 **) ((batch + BATTLE_BATCH_ACTIONS) + (batchIndex * 4))) = queuedAction;
       }
     }
-    index++;
-    if (*((s8 *) (base + 0x39)) >= 10)
+    batchIndex++;
+    if (*((s8 *) (batch + BATTLE_BATCH_COUNT)) >= 10)
     {
       return;
     }
-    node = *((u8 **) (node + 0x24));
+    queuedAction = *((u8 **) (queuedAction + BATTLE_QUEUE_NEXT));
   }
 }
 #pragma opt_propagation on
