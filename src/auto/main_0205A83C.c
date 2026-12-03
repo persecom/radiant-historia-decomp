@@ -116,23 +116,24 @@ void func_0205a8c8(void) {
 
 extern u8 *data_02160258;
 extern void func_020a5ce4(void *);
-void actor_apply_dot_effects(u8 *arg0) {
-    u8 *st = *(u8 **)(arg0 + 0x128);
+/* Apply pending DoT/status damage nodes (HP, MP, stored) on a battle actor and trigger hit reaction. */
+void actor_apply_dot_effects(u8 *actor) {
+    u8 *status = *(u8 **)(actor + 0x128);
     u8 *list;
     u8 *node;
     s32 hit;
 
-    if (arg0 == NULL) {
+    if (actor == NULL) {
         return;
     }
     {
-        u8 *stats0 = *(u8 **)(arg0 + 0x118);
-        if (*(u32 *)(stats0 + 0x70) == 0) {
+        u8 *stats = *(u8 **)(actor + 0x118);
+        if (*(u32 *)(stats + 0x70) == 0) {
             return;
         }
-        list = *(u8 **)(stats0 + 0x60);
-        if (*(u16 *)(st + 0x1e) & 0x100) {
-            *(u16 *)(st + 0x1e) &= ~0x100;
+        list = *(u8 **)(stats + 0x60);
+        if (*(u16 *)(status + 0x1e) & 0x100) {
+            *(u16 *)(status + 0x1e) &= ~0x100;
         }
     }
 
@@ -149,7 +150,7 @@ void actor_apply_dot_effects(u8 *arg0) {
 
         switch (*(u16 *)node) {
         case 0x85:
-            stats = *(u8 **)(arg0 + 0x118);
+            stats = *(u8 **)(actor + 0x118);
             if (*(u8 *)stats == 0) {
                 u8 *src = data_02160258;
                 u8 *g = *data_02160244;
@@ -159,29 +160,29 @@ void actor_apply_dot_effects(u8 *arg0) {
                 (*data_02160244)[0x6d] = (*data_02160244)[0x6c];
                 (*data_02160244)[0x6c] = 5;
                 (*data_02160244)[0x8d] = 0x32;
-                if (*(u16 *)(st + 0x1e) & 0x80) {
-                    *(u16 *)(st + 0x1e) &= ~0x80;
+                if (*(u16 *)(status + 0x1e) & 0x80) {
+                    *(u16 *)(status + 0x1e) &= ~0x80;
                     *(u16 *)(*data_02160244 + 0x3e) += 1;
                 }
                 dmg = *(s16 *)(node + 4) + *(s16 *)(node + 0xc) / 5;
-                *(s32 *)(*(u8 **)(arg0 + 0x118) + 4) -= dmg;
-                if (*(s32 *)(*(u8 **)(arg0 + 0x118) + 4) <= 1) {
-                    *(s32 *)(*(u8 **)(arg0 + 0x118) + 4) = 1;
+                *(s32 *)(*(u8 **)(actor + 0x118) + 4) -= dmg;
+                if (*(s32 *)(*(u8 **)(actor + 0x118) + 4) <= 1) {
+                    *(s32 *)(*(u8 **)(actor + 0x118) + 4) = 1;
                 }
-                func_020bfd78(0x80, 0x60, 0, 4, dmg, arg0, *(u16 *)(arg0 + 0x90), 2);
+                func_020bfd78(0x80, 0x60, 0, 4, dmg, actor, *(u16 *)(actor + 0x90), 2);
                 func_0210d27c(0x6b);
-                *(u16 *)(data_02160a74 + 0x1e0) |= (u16)(1 << *(u16 *)(arg0 + 0x90));
+                *(u16 *)(data_02160a74 + 0x1e0) |= (u16)(1 << *(u16 *)(actor + 0x90));
                 func_020a5ce4(*(void **)(data_02160a74 + 0x78));
                 hit = 1;
             } else {
                 if (!(*(u32 *)(stats + 0x8c) & 0x1000)) {
                     (*data_02160244)[0x6c] = 6;
                     dmg = *(s16 *)(node + 4) + *(s16 *)(node + 0xc) / 5;
-                    *(s32 *)(*(u8 **)(arg0 + 0x118) + 4) -= dmg;
-                    if (*(s32 *)(*(u8 **)(arg0 + 0x118) + 4) <= 1) {
-                        *(s32 *)(*(u8 **)(arg0 + 0x118) + 4) = 1;
+                    *(s32 *)(*(u8 **)(actor + 0x118) + 4) -= dmg;
+                    if (*(s32 *)(*(u8 **)(actor + 0x118) + 4) <= 1) {
+                        *(s32 *)(*(u8 **)(actor + 0x118) + 4) = 1;
                     }
-                    func_020bfd78(0x80, 0x60, 0, 4, dmg, arg0, *(u16 *)(arg0 + 0x90), 2);
+                    func_020bfd78(0x80, 0x60, 0, 4, dmg, actor, *(u16 *)(actor + 0x90), 2);
                     func_0210d27c(0x6b);
                     hit = 1;
                 }
@@ -189,7 +190,7 @@ void actor_apply_dot_effects(u8 *arg0) {
             break;
 
         case 0x86:
-            stats = *(u8 **)(arg0 + 0x118);
+            stats = *(u8 **)(actor + 0x118);
             if (*(u8 *)stats == 0) {
                 u8 *src = data_02160258;
                 u8 *g = *data_02160244;
@@ -199,29 +200,29 @@ void actor_apply_dot_effects(u8 *arg0) {
                 (*data_02160244)[0x6d] = (*data_02160244)[0x6c];
                 (*data_02160244)[0x6c] = 5;
                 (*data_02160244)[0x8d] = 0x32;
-                if (*(u16 *)(st + 0x1e) & 0x80) {
-                    *(u16 *)(st + 0x1e) &= ~0x80;
+                if (*(u16 *)(status + 0x1e) & 0x80) {
+                    *(u16 *)(status + 0x1e) &= ~0x80;
                     *(u16 *)(*data_02160244 + 0x3e) += 1;
                 }
                 dmg = *(s16 *)(node + 4) + *(s16 *)(node + 0xc) / 5;
-                *(s16 *)(*(u8 **)(arg0 + 0x118) + 0xc) -= (s16)dmg;
-                if (*(s16 *)(*(u8 **)(arg0 + 0x118) + 0xc) <= 0) {
-                    *(s16 *)(*(u8 **)(arg0 + 0x118) + 0xc) = 0;
+                *(s16 *)(*(u8 **)(actor + 0x118) + 0xc) -= (s16)dmg;
+                if (*(s16 *)(*(u8 **)(actor + 0x118) + 0xc) <= 0) {
+                    *(s16 *)(*(u8 **)(actor + 0x118) + 0xc) = 0;
                 }
-                func_020bfd78(0x80, 0x60, 0, 2, dmg, arg0, *(u16 *)(arg0 + 0x90), 2);
+                func_020bfd78(0x80, 0x60, 0, 2, dmg, actor, *(u16 *)(actor + 0x90), 2);
                 func_0210d27c(0x6b);
-                *(u16 *)(data_02160a74 + 0x1e0) |= (u16)(1 << *(u16 *)(arg0 + 0x90));
+                *(u16 *)(data_02160a74 + 0x1e0) |= (u16)(1 << *(u16 *)(actor + 0x90));
                 func_020a5ce4(*(void **)(data_02160a74 + 0x78));
                 hit = 1;
             } else {
                 if (!(*(u32 *)(stats + 0x8c) & 0x1000)) {
                     (*data_02160244)[0x6c] = 6;
                     dmg = *(s16 *)(node + 4) + *(s16 *)(node + 0xc) / 5;
-                    *(s16 *)(*(u8 **)(arg0 + 0x118) + 0xc) -= (s16)dmg;
-                    if (*(s16 *)(*(u8 **)(arg0 + 0x118) + 0xc) <= 0) {
-                        *(s16 *)(*(u8 **)(arg0 + 0x118) + 0xc) = 0;
+                    *(s16 *)(*(u8 **)(actor + 0x118) + 0xc) -= (s16)dmg;
+                    if (*(s16 *)(*(u8 **)(actor + 0x118) + 0xc) <= 0) {
+                        *(s16 *)(*(u8 **)(actor + 0x118) + 0xc) = 0;
                     }
-                    func_020bfd78(0x80, 0x60, 0, 2, dmg, arg0, *(u16 *)(arg0 + 0x90), 2);
+                    func_020bfd78(0x80, 0x60, 0, 2, dmg, actor, *(u16 *)(actor + 0x90), 2);
                     func_0210d27c(0x6b);
                     hit = 1;
                 }
@@ -229,7 +230,7 @@ void actor_apply_dot_effects(u8 *arg0) {
             break;
 
         case 0x88:
-            stats = *(u8 **)(arg0 + 0x118);
+            stats = *(u8 **)(actor + 0x118);
             if (*(u8 *)stats == 0) {
                 if (*(u32 *)(stats + 0x8c) & 0x400) {
                     *(u32 *)(stats + 0x8c) &= ~0x400;
@@ -243,24 +244,24 @@ void actor_apply_dot_effects(u8 *arg0) {
                     (*data_02160244)[0x6d] = (*data_02160244)[0x6c];
                     (*data_02160244)[0x6c] = 5;
                     (*data_02160244)[0x8d] = 0x32;
-                    if (*(u16 *)(st + 0x1e) & 0x80) {
-                        *(u16 *)(st + 0x1e) &= ~0x80;
+                    if (*(u16 *)(status + 0x1e) & 0x80) {
+                        *(u16 *)(status + 0x1e) &= ~0x80;
                         *(u16 *)(*data_02160244 + 0x3e) += 1;
                     }
-                    dmg = *(s16 *)(arg0 + 0x1c4) / 10;
-                    *(s16 *)(arg0 + 0x1c4) = 0;
-                    *(s32 *)(*(u8 **)(arg0 + 0x118) + 4) -= dmg;
-                    if (*(s32 *)(*(u8 **)(arg0 + 0x118) + 4) <= 1) {
-                        *(s32 *)(*(u8 **)(arg0 + 0x118) + 4) = 1;
+                    dmg = *(s16 *)(actor + 0x1c4) / 10;
+                    *(s16 *)(actor + 0x1c4) = 0;
+                    *(s32 *)(*(u8 **)(actor + 0x118) + 4) -= dmg;
+                    if (*(s32 *)(*(u8 **)(actor + 0x118) + 4) <= 1) {
+                        *(s32 *)(*(u8 **)(actor + 0x118) + 4) = 1;
                     }
-                    func_020bfd78(0x80, 0x60, 0, 6, dmg, arg0, *(u16 *)(arg0 + 0x90), 2);
+                    func_020bfd78(0x80, 0x60, 0, 6, dmg, actor, *(u16 *)(actor + 0x90), 2);
                     func_0210d27c(0x6b);
-                    *(u16 *)(data_02160a74 + 0x1e0) |= (u16)(1 << *(u16 *)(arg0 + 0x90));
+                    *(u16 *)(data_02160a74 + 0x1e0) |= (u16)(1 << *(u16 *)(actor + 0x90));
                     func_020a5ce4(*(void **)(data_02160a74 + 0x78));
                     hit = 1;
                 } else {
-                    if (*(u16 *)(st + 0x1e) & 0x80) {
-                        *(u16 *)(st + 0x1e) &= ~0x80;
+                    if (*(u16 *)(status + 0x1e) & 0x80) {
+                        *(u16 *)(status + 0x1e) &= ~0x80;
                         *(u16 *)(*data_02160244 + 0x3e) += 1;
                     }
                 }
@@ -268,13 +269,13 @@ void actor_apply_dot_effects(u8 *arg0) {
                 if (!(*(u32 *)(stats + 0x8c) & 0x1000) && (*(u32 *)(stats + 0x8c) & 0x400)) {
                     *(u32 *)(stats + 0x8c) &= ~0x400;
                     (*data_02160244)[0x6c] = 6;
-                    dmg = *(s16 *)(arg0 + 0x1c4) / 10;
-                    *(s16 *)(arg0 + 0x1c4) = 0;
-                    *(s32 *)(*(u8 **)(arg0 + 0x118) + 4) -= dmg;
-                    if (*(s32 *)(*(u8 **)(arg0 + 0x118) + 4) <= 1) {
-                        *(s32 *)(*(u8 **)(arg0 + 0x118) + 4) = 1;
+                    dmg = *(s16 *)(actor + 0x1c4) / 10;
+                    *(s16 *)(actor + 0x1c4) = 0;
+                    *(s32 *)(*(u8 **)(actor + 0x118) + 4) -= dmg;
+                    if (*(s32 *)(*(u8 **)(actor + 0x118) + 4) <= 1) {
+                        *(s32 *)(*(u8 **)(actor + 0x118) + 4) = 1;
                     }
-                    func_020bfd78(0x80, 0x60, 0, 6, dmg, arg0, *(u16 *)(arg0 + 0x90), 2);
+                    func_020bfd78(0x80, 0x60, 0, 6, dmg, actor, *(u16 *)(actor + 0x90), 2);
                     func_0210d27c(0x6b);
                     hit = 1;
                 }
@@ -287,9 +288,9 @@ void actor_apply_dot_effects(u8 *arg0) {
     if (hit == 0) {
         return;
     }
-    *(u16 *)(arg0 + 0x98) = 8;
-    arg0[0xa2] |= 4;
-    func_020da8c0(arg0, 9);
+    *(u16 *)(actor + 0x98) = 8;
+    actor[0xa2] |= 4;
+    func_020da8c0(actor, 9);
 }
 
 void func_0205b01c(void) {
