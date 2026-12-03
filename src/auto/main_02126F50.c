@@ -78,47 +78,48 @@ s32 func_02126f50(u8 *fader, s32 gain) {
     return (s32)decibels;
 }
 
-s32 func_0212716c(u8 *arg0, s32 arg1) {
-    f32 val;
+/* Convert tenths of a decibel to fader gain using the selected response curve. */
+s32 func_0212716c(u8 *fader, s32 decibels) {
+    f32 gain;
 
-    if (arg1 == 0) {
-        return 0x316938;
+    if (decibels == 0) {
+        return AUDIO_GAIN_FULL_SCALE;
     }
-    if (arg1 == -0x3c0) {
+    if (decibels == AUDIO_GAIN_SILENCE_DB10) {
         return 0;
     }
 
-    switch (*(s8 *)(arg0 + 0x18)) {
-    case 0:
+    switch (*(s8 *)(fader + AUDIO_GAIN_CURVE_FIELD)) {
+    case AUDIO_GAIN_CURVE_LOG:
     default:
-        val = 3238200.0f * (f32)func_0201e6c0(10.0, (f64)((f32)arg1 / 200.0f));
+        gain = 3238200.0f * (f32)func_0201e6c0(10.0, (f64)((f32)decibels / 200.0f));
         break;
-    case 1:
-        val = 3238200.0f * ((f32)(arg1 + 0x3c0) / 960.0f);
+    case AUDIO_GAIN_CURVE_LINEAR:
+        gain = 3238200.0f * ((f32)(decibels - AUDIO_GAIN_SILENCE_DB10) / 960.0f);
         break;
-    case 2:
-        val = 3238200.0f * (f32)func_0201e6c0(10.0, (f64)((f32)arg1 / 200.0f));
-        val = 3238200.0f * ((f32)func_0201e69c((f64)(val / 3238200.0f)) / 1.57079637f);
+    case AUDIO_GAIN_CURVE_SINE:
+        gain = 3238200.0f * (f32)func_0201e6c0(10.0, (f64)((f32)decibels / 200.0f));
+        gain = 3238200.0f * ((f32)func_0201e69c((f64)(gain / 3238200.0f)) / 1.57079637f);
         break;
-    case 3:
-        val = 3238200.0f * (f32)func_0201e6c0(10.0, (f64)((f32)arg1 / 200.0f));
-        val = 3238200.0f * ((f32)func_0201e690((f64)(1.0f - val / 3238200.0f)) / 1.57079637f);
+    case AUDIO_GAIN_CURVE_COSINE:
+        gain = 3238200.0f * (f32)func_0201e6c0(10.0, (f64)((f32)decibels / 200.0f));
+        gain = 3238200.0f * ((f32)func_0201e690((f64)(1.0f - gain / 3238200.0f)) / 1.57079637f);
         break;
-    case 4:
+    case AUDIO_GAIN_CURVE_EXPONENTIAL:
         {
-            f32 denom = (f32)func_0201e6b4(960.0);
-            val = 3238200.0f * (f32)func_0201e6b4((f64)(-arg1)) / denom;
+            f32 logSilenceMagnitude = (f32)func_0201e6b4(960.0);
+            gain = 3238200.0f * (f32)func_0201e6b4((f64)(-decibels)) / logSilenceMagnitude;
         }
         break;
     }
 
-    if (val <= 0.0f) {
-        val = 0.0f;
+    if (gain <= 0.0f) {
+        gain = 0.0f;
     }
-    if (val >= 3238200.0f) {
-        val = 3238200.0f;
+    if (gain >= 3238200.0f) {
+        gain = 3238200.0f;
     }
-    return (s32)val;
+    return (s32)gain;
 }
 
 BOOL func_02127350(void *arg0) {
