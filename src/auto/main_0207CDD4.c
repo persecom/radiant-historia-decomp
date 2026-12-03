@@ -12,7 +12,8 @@ extern u8 *data_02160204;
 
 typedef struct {
     s32 x, y, z;
-} Vec3_0207cdd4;
+} Vec3s32;
+#define Vec3_0207cdd4 Vec3s32
 
 extern void func_0210d27c(s32);
 extern void func_020477dc(void *, s32, s32);
