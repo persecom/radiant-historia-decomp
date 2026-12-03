@@ -483,7 +483,17 @@ enum FieldTerrainLayout {
     FIELD_TERRAIN_CELLS = 0xbc8, FIELD_TERRAIN_CELL_SIZE = 12,
     FIELD_TERRAIN_MIN_X = 0x58bc8, FIELD_TERRAIN_MAX_X = 0x58bcc,
     FIELD_TERRAIN_MIN_Z = 0x58bd0, FIELD_TERRAIN_MAX_Z = 0x58bd4,
-    FIELD_TERRAIN_ROW_STRIDE = 0x58d36
+    FIELD_TERRAIN_ROW_STRIDE = 0x58d36,
+    FIELD_TERRAIN_CELL_CAPACITY = 0x4000
+};
+/* Neighbor bits follow a 3-by-3 scan, including the unused center bit. */
+enum FieldTerrainNeighborMask {
+    FIELD_NEIGHBOR_NORTH = 0x2, FIELD_NEIGHBOR_WEST = 0x8,
+    FIELD_NEIGHBOR_EAST = 0x20, FIELD_NEIGHBOR_SOUTH = 0x80
+};
+enum FieldTerrainCellBytes {
+    FIELD_CELL_TYPE = 0, FIELD_CELL_EDGE_VARIANT = 1,
+    FIELD_CELL_NONE = 0xff
 };
 
 /* Sprite instances used by scene effects; coordinates and depth are 20.12 fixed point. */
