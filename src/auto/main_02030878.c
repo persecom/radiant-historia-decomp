@@ -1,5 +1,6 @@
 /* 11 functions from 0x02030878 to 0x02031724 (main), found by ds-decomp. */
 #include "common.h"
+#include "battle_cell_trap.h"
 
 extern u8 **data_02160244;
 extern u32 data_02155c3c;
@@ -31,53 +32,54 @@ extern void func_02031658(void);
 extern void func_02022fb0(void *);
 extern s32 func_02031384(u8 *, u32, s32);
 extern u8 *func_020314dc(void *, s32);
-s32 func_02030878(u8 *arg0, u8 *arg1, u8 *arg2, u32 arg3, u32 arg4, u8 arg5) {
-    u8 *node = NULL;
+/* Install the skill trap on an eligible grid cell and create its visual effects. */
+s32 func_02030878(u8 *owner, u8 *skill, u8 *cell, u32 targetMask, u32 unusedPositionMask, u8 allowOccupiedCell) {
+    u8 *effect = NULL;
 
-    if (arg1 != NULL) {
-        node = **(u8 ***)(arg1 + 0x2c);
-        while (node != NULL) {
-            u16 id = *(u16 *)node;
-            if (id >= 0x190 && id <= 0x1f3) {
+    if (skill != NULL) {
+        effect = **(u8 ***)(skill + 0x2c);
+        while (effect != NULL) {
+            u16 effectId = *(u16 *)effect;
+            if (effectId >= CELL_TRAP_EFFECT_FIRST && effectId <= CELL_TRAP_EFFECT_LAST) {
                 break;
             }
-            node = *(u8 **)(node + 0x1c);
+            effect = *(u8 **)(effect + 0x1c);
         }
     }
 
-    if (arg2 == NULL) {
+    if (cell == NULL) {
         return 0;
     }
 
-    if (arg0 != NULL && **(u8 **)(arg0 + 0x118) == 0 && arg5 == 0) {
-        if (arg2[2] != 0) {
+    if (owner != NULL && **(u8 **)(owner + 0x118) == 0 && allowOccupiedCell == 0) {
+        if (cell[2] != 0) {
             return 0;
         }
     }
 
-    if ((arg2[0x1c] & 1) != 0) {
+    if ((cell[CELL_TRAP_FLAGS] & CELL_TRAP_ACTIVE) != 0) {
         return 0;
     }
 
-    if (node != NULL) {
-        func_02022fb0(node);
-        arg2[0x1c] |= 1;
-        *(u16 *)(arg2 + 0x28) = *(u16 *)node;
-        *(u32 *)(arg2 + 0x2c) = arg3;
-        *(u8 **)(arg2 + 0x20) = arg0;
-        *(u8 **)(arg2 + 0x24) = arg1;
-        *(u32 *)(arg2 + 0x34) = *(u32 *)(node + 0x14);
-        *(u16 *)(arg2 + 0x1e) = 0;
+    if (effect != NULL) {
+        func_02022fb0(effect);
+        cell[CELL_TRAP_FLAGS] |= CELL_TRAP_ACTIVE;
+        *(u16 *)(cell + CELL_TRAP_EFFECT_ID) = *(u16 *)effect;
+        *(u32 *)(cell + CELL_TRAP_TARGET_MASK) = targetMask;
+        *(u8 **)(cell + CELL_TRAP_OWNER) = owner;
+        *(u8 **)(cell + CELL_TRAP_SKILL) = skill;
+        *(u32 *)(cell + CELL_TRAP_VISUAL) = *(u32 *)(effect + 0x14);
+        *(u16 *)(cell + CELL_TRAP_DURATION) = 0;
 
-        if (arg0 != NULL && **(u8 **)(arg0 + 0x118) == 1) {
-            arg2[0x1c] |= 4;
+        if (owner != NULL && **(u8 **)(owner + 0x118) == 1) {
+            cell[CELL_TRAP_FLAGS] |= CELL_TRAP_ENEMY_OWNER;
         }
 
-        if (*(s16 *)(node + 0x10) != 0) {
-            *(s16 *)(arg2 + 0x1e) = *(s16 *)(node + 0x10);
+        if (*(s16 *)(effect + 0x10) != 0) {
+            *(s16 *)(cell + CELL_TRAP_DURATION) = *(s16 *)(effect + 0x10);
         }
 
-        switch (*(u16 *)node) {
+        switch (*(u16 *)effect) {
             case 0x191:
             case 0x192:
             case 0x193:
@@ -90,8 +92,8 @@ s32 func_02030878(u8 *arg0, u8 *arg1, u8 *arg2, u32 arg3, u32 arg4, u8 arg5) {
             case 0x19b:
             case 0x1a2:
             case 0x1a3:
-                if (*(s16 *)(arg2 + 0x1e) == 0) {
-                    *(s16 *)(arg2 + 0x1e) = 15;
+                if (*(s16 *)(cell + CELL_TRAP_DURATION) == 0) {
+                    *(s16 *)(cell + CELL_TRAP_DURATION) = CELL_TRAP_DEFAULT_DURATION;
                 }
                 break;
             case 0x19a:
@@ -101,32 +103,32 @@ s32 func_02030878(u8 *arg0, u8 *arg1, u8 *arg2, u32 arg3, u32 arg4, u8 arg5) {
             case 0x19f:
             case 0x1a0:
             case 0x1a1:
-                arg2[0x1c] |= 2;
+                cell[CELL_TRAP_FLAGS] |= CELL_TRAP_PERSISTENT;
                 break;
         }
 
-        if (*(u16 *)node != 0x19a) {
-            if (*(u32 *)(node + 0x14) < 10000) {
-                func_02031384(arg2, 0, (s16)*(u32 *)(node + 0x14));
-                func_02031384(arg2, 1, (s16)*(u32 *)(node + 0x14));
-                func_02031384(arg2, 2, (s16)*(u32 *)(node + 0x14));
-                func_02031384(arg2, 3, (s16)*(u32 *)(node + 0x14));
+        if (*(u16 *)effect != 0x19a) {
+            if (*(u32 *)(effect + 0x14) < 10000) {
+                func_02031384(cell, 0, (s16)*(u32 *)(effect + 0x14));
+                func_02031384(cell, 1, (s16)*(u32 *)(effect + 0x14));
+                func_02031384(cell, 2, (s16)*(u32 *)(effect + 0x14));
+                func_02031384(cell, 3, (s16)*(u32 *)(effect + 0x14));
             } else {
-                u8 *res = func_020314dc(arg2, (s16)(*(u32 *)(node + 0x14) / 100));
-                *(u8 **)(res + 0x24) = arg2;
-                switch ((s16)(*(u32 *)(node + 0x14) % 100)) {
-                    case 1: res[0x28] = 1; break;
-                    case 2: res[0x28] = 2; break;
-                    case 3: res[0x28] = 3; break;
-                    case 4: res[0x28] = 4; break;
-                    case 5: res[0x28] = 5; break;
-                    case 6: res[0x28] = 6; break;
-                    case 7: res[0x28] = 7; break;
-                    case 8: res[0x28] = 8; break;
-                    case 9: res[0x28] = 9; break;
-                    case 10: res[0x28] = 10; break;
-                    case 11: res[0x28] = 11; break;
-                    case 12: res[0x28] = 12; break;
+                u8 *visual = func_020314dc(cell, (s16)(*(u32 *)(effect + 0x14) / 100));
+                *(u8 **)(visual + 0x24) = cell;
+                switch ((s16)(*(u32 *)(effect + 0x14) % 100)) {
+                    case 1: visual[0x28] = 1; break;
+                    case 2: visual[0x28] = 2; break;
+                    case 3: visual[0x28] = 3; break;
+                    case 4: visual[0x28] = 4; break;
+                    case 5: visual[0x28] = 5; break;
+                    case 6: visual[0x28] = 6; break;
+                    case 7: visual[0x28] = 7; break;
+                    case 8: visual[0x28] = 8; break;
+                    case 9: visual[0x28] = 9; break;
+                    case 10: visual[0x28] = 10; break;
+                    case 11: visual[0x28] = 11; break;
+                    case 12: visual[0x28] = 12; break;
                 }
             }
         }
