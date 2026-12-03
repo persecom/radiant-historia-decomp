@@ -698,6 +698,15 @@ enum SceneOpeningSetup {
 /* Entries used to rank each battle action group and insert bonus actions. */
 /* HUD bar renderer and widget use distinct visibility fields. */
 /* Main menu page is selected from a two-column grid. */
+/* Audio fader curves convert full-scale gain to tenths of a decibel. */
+enum AudioGainCurve {
+    AUDIO_GAIN_CURVE_FIELD = 0x18,
+    AUDIO_GAIN_FULL_SCALE = 3238200,
+    AUDIO_GAIN_SILENCE_DB10 = -960,
+    AUDIO_GAIN_CURVE_LOG = 0, AUDIO_GAIN_CURVE_LINEAR = 1,
+    AUDIO_GAIN_CURVE_SINE = 2, AUDIO_GAIN_CURVE_COSINE = 3,
+    AUDIO_GAIN_CURVE_EXPONENTIAL = 4
+};
 enum MainMenuPageLayout {
     MAIN_MENU_PAGE = 0x3f, MAIN_MENU_PAGE_STATE = 0x44,
     MAIN_MENU_CURSOR_ROW = 0x50d1, MAIN_MENU_CURSOR_COLUMN = 0x50d2,
