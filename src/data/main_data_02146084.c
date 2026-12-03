@@ -1,4 +1,4 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-char data_02146084[4] = "cmm";
+char gBtlMotionTokCmm[4] = "cmm";
