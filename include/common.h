@@ -64,6 +64,15 @@ enum BattleActionContextLayout {
     BATTLE_ACTION_NEXT_STATE = 0x24,
     BATTLE_ACTION_SOUND_ID = 0x90
 };
+/* Save selection displays three slots or a single enlarged selected slot. */
+typedef struct SavePanelIdTable { u16 v[4]; } SavePanelIdTable;
+enum SavePanelLayout {
+    SAVE_PANEL_OCCUPIED = 0x5b8,
+    SAVE_PANEL_STRIDE = 100,
+    SAVE_PANEL_LABELS = 0x6f0,
+    SAVE_PANEL_SELECTED_SLOT = 0x708,
+    SAVE_PANEL_LARGE_VISIBLE = 0x6e4
+};
 enum FSCommandDispatchConstants {
     FS_COMMAND_COUNT = 35,
     FS_RESULT_UNSUPPORTED = 4,
