@@ -14,36 +14,154 @@ void *func_020ddb90(u16);
 void func_020d2f44(void);
 void func_020c3020(void *);
 void func_020226ec(u8 *,u32);
-void func_02022a48(u8 *p,u32 flag) {
-u16 i;
-u32 flags;
-u16 *a0=*(u16 **)(*(u8 **)(p+0x118)+0xa0);
-u16 idx;void *res;
-int extra=0;
-switch(flag){
-case 1u:if(a0[1]==83){a0[0]=0;a0[1]=0;}func_020305b0(a0,func_02030630(a0,83));flag=3002;break;
-case 2u:if(a0[1]==84){a0[0]=0;a0[1]=0;}func_020305b0(a0,func_02030630(a0,84));flag=3003;break;
-case 4u:if(a0[1]==85){a0[0]=0;a0[1]=0;}func_020305b0(a0,func_02030630(a0,85));flag=3004;break;
-case 8u:if(a0[1]==86){a0[0]=0;a0[1]=0;}func_020305b0(a0,func_02030630(a0,86));flag=3005;break;
-case 16u:if(a0[1]==87){a0[0]=0;a0[1]=0;}func_020305b0(a0,func_02030630(a0,87));flag=3006;break;
-case 32u:if(a0[1]==88){a0[0]=0;a0[1]=0;}func_020305b0(a0,func_02030630(a0,88));flag=3007;extra=1;break;
-case 128u:case 512u:case 2048u:case 8192u:case 32768u:case 131072u:case 524288u:case 1048576u:case 2097152u:case 8388608u:case 16777216u:case 33554432u:case 536870912u:case 1073741824u:case 2147483648u:if(a0[1]==89){a0[0]=0;a0[1]=0;}func_020305b0(a0,func_02030630(a0,89));flag=3009;break;
-case 64u:case 256u:case 1024u:case 4096u:case 16384u:case 65536u:case 262144u:case 4194304u:if(a0[1]==90){a0[0]=0;a0[1]=0;}func_020305b0(a0,func_02030630(a0,90));flag=3010;break;
-case 67108864u:if(a0[1]==91){a0[0]=0;a0[1]=0;}func_020305b0(a0,func_02030630(a0,91));flag=3011;break;
-case 134217728u:if(a0[1]==92){a0[0]=0;a0[1]=0;}func_020305b0(a0,func_02030630(a0,92));flag=3012;break;
-case 268435456u:if(a0[1]==93){a0[0]=0;a0[1]=0;}func_020305b0(a0,func_02030630(a0,93));flag=3013;break;
-}
-{
-int done=0;
-if(flag){
-u8 type=**(u8 **)(p+0x118);
-if(type==0)idx=*(u16 *)(p+0x90)+0x190;
-else if(type==1)idx=*(u16 *)(p+0x90)+0x135;
-res=func_020ddb90(idx);
-if(res){func_020d2f44();func_020c3020(res);done=1;}
-}
-if(done||extra){flags=*(u32 *)(*(u8 **)(p+0x118)+0x78);i=0;for(;i<32;i++){if(flags&(1<<i)){func_020226ec(p,1<<i);return;}}}
-}
+/* Clear one battle status-flag icon on an actor, then show the next remaining flag. */
+void func_02022a48(u8 *actor, u32 mask) {
+    u16 i;
+    u32 status_flags;
+    u16 *icon = *(u16 **)(*(u8 **)(actor + 0x118) + 0xa0);
+    u16 lookup_id;
+    void *overlay;
+    int force_refresh = 0;
+
+    switch (mask) {
+    case 0x1u:
+        if (icon[1] == 0x53) {
+            icon[0] = 0;
+            icon[1] = 0;
+        }
+        func_020305b0(icon, func_02030630(icon, 0x53));
+        mask = 0xbba;
+        break;
+    case 0x2u:
+        if (icon[1] == 0x54) {
+            icon[0] = 0;
+            icon[1] = 0;
+        }
+        func_020305b0(icon, func_02030630(icon, 0x54));
+        mask = 0xbbb;
+        break;
+    case 0x4u:
+        if (icon[1] == 0x55) {
+            icon[0] = 0;
+            icon[1] = 0;
+        }
+        func_020305b0(icon, func_02030630(icon, 0x55));
+        mask = 0xbbc;
+        break;
+    case 0x8u:
+        if (icon[1] == 0x56) {
+            icon[0] = 0;
+            icon[1] = 0;
+        }
+        func_020305b0(icon, func_02030630(icon, 0x56));
+        mask = 0xbbd;
+        break;
+    case 0x10u:
+        if (icon[1] == 0x57) {
+            icon[0] = 0;
+            icon[1] = 0;
+        }
+        func_020305b0(icon, func_02030630(icon, 0x57));
+        mask = 0xbbe;
+        break;
+    case 0x20u:
+        if (icon[1] == 0x58) {
+            icon[0] = 0;
+            icon[1] = 0;
+        }
+        func_020305b0(icon, func_02030630(icon, 0x58));
+        mask = 0xbbf;
+        force_refresh = 1;
+        break;
+    case 0x80u:
+    case 0x200u:
+    case 0x800u:
+    case 0x2000u:
+    case 0x8000u:
+    case 0x20000u:
+    case 0x80000u:
+    case 0x100000u:
+    case 0x200000u:
+    case 0x800000u:
+    case 0x1000000u:
+    case 0x2000000u:
+    case 0x20000000u:
+    case 0x40000000u:
+    case 0x80000000u:
+        if (icon[1] == 0x59) {
+            icon[0] = 0;
+            icon[1] = 0;
+        }
+        func_020305b0(icon, func_02030630(icon, 0x59));
+        mask = 0xbc1;
+        break;
+    case 0x40u:
+    case 0x100u:
+    case 0x400u:
+    case 0x1000u:
+    case 0x4000u:
+    case 0x10000u:
+    case 0x40000u:
+    case 0x400000u:
+        if (icon[1] == 0x5a) {
+            icon[0] = 0;
+            icon[1] = 0;
+        }
+        func_020305b0(icon, func_02030630(icon, 0x5a));
+        mask = 0xbc2;
+        break;
+    case 0x4000000u:
+        if (icon[1] == 0x5b) {
+            icon[0] = 0;
+            icon[1] = 0;
+        }
+        func_020305b0(icon, func_02030630(icon, 0x5b));
+        mask = 0xbc3;
+        break;
+    case 0x8000000u:
+        if (icon[1] == 0x5c) {
+            icon[0] = 0;
+            icon[1] = 0;
+        }
+        func_020305b0(icon, func_02030630(icon, 0x5c));
+        mask = 0xbc4;
+        break;
+    case 0x10000000u:
+        if (icon[1] == 0x5d) {
+            icon[0] = 0;
+            icon[1] = 0;
+        }
+        func_020305b0(icon, func_02030630(icon, 0x5d));
+        mask = 0xbc5;
+        break;
+    }
+
+    {
+        int cleared = 0;
+        if (mask) {
+            u8 side = **(u8 **)(actor + 0x118);
+            if (side == 0)
+                lookup_id = *(u16 *)(actor + 0x90) + 0x190;
+            else if (side == 1)
+                lookup_id = *(u16 *)(actor + 0x90) + 0x135;
+            overlay = func_020ddb90(lookup_id);
+            if (overlay) {
+                func_020d2f44();
+                func_020c3020(overlay);
+                cleared = 1;
+            }
+        }
+        if (cleared || force_refresh) {
+            status_flags = *(u32 *)(*(u8 **)(actor + 0x118) + 0x78);
+            i = 0;
+            for (; i < 32; i++) {
+                if (status_flags & (1 << i)) {
+                    func_020226ec(actor, 1 << i);
+                    return;
+                }
+            }
+        }
+    }
 }
 
 void *func_02022ee0(void) {
