@@ -1,5 +1,6 @@
 /* 25 functions from 0x0210A7E4 to 0x0210B7A4 (main), found by ds-decomp. */
 #include "common.h"
+#include "model_instance.h"
 typedef struct { u32 flags; u8 pad4[0x30]; u32 field34, field38; } Header_0210b4cc;
 static inline void Set34_0210b4cc(Header_0210b4cc *p, u32 value) {
 p->field34=value;
@@ -250,123 +251,124 @@ if((*(void ***)(p+0x160))[i]) {func_0210c5dc((*(void ***)(p+0x160))[i]);(*(void 
 if((*(void ***)(p+0x164))[i]) {func_0210c5dc((*(void ***)(p+0x164))[i]);(*(void ***)(p+0x164))[i]=0;}
 }
 }
-void func_0210b4cc(u8 *p)
+/* Detach animations and release a model instance, its VRAM, and owned resources. */
+void func_0210b4cc(u8 *instance)
 {
-  s32 count;
-  long i;
-  u8 *new_var;
-  if ((*((void **) (p + 0x118))) && (!func_02109f84(*((void **) (p + 0x118)))))
+  s32 animationCount;
+  long animationIndex;
+  u8 *instanceAlias;
+  if ((*((void **) (instance + MODEL_INSTANCE_MODEL_RESOURCE))) && (!func_02109f84(*((void **) (instance + MODEL_INSTANCE_MODEL_RESOURCE)))))
   {
     s32 zero = 0;
-    func_02120a68(*((void **) (p + 0x118)));
+    func_02120a68(*((void **) (instance + MODEL_INSTANCE_MODEL_RESOURCE)));
   }
-  Set34_0210b4cc((Header_0210b4cc *) p, 0);
-  Set38_0210b4cc((Header_0210b4cc *) p, 0);
-  if (*((void **) (p + 0xfc)))
+  Set34_0210b4cc((Header_0210b4cc *) instance, 0);
+  Set38_0210b4cc((Header_0210b4cc *) instance, 0);
+  if (*((void **) (instance + MODEL_INSTANCE_ANIMATION_A)))
   {
-    func_0211cd24(p, *((void **) (p + 0xfc)));
+    func_0211cd24(instance, *((void **) (instance + MODEL_INSTANCE_ANIMATION_A)));
   }
-  func_0211cd78(p);
-  if (*((void **) (p + 0x100)))
+  func_0211cd78(instance);
+  if (*((void **) (instance + MODEL_INSTANCE_ANIMATION_B)))
   {
-    func_0211cd24(p, *((void **) (p + 0x100)));
+    func_0211cd24(instance, *((void **) (instance + MODEL_INSTANCE_ANIMATION_B)));
   }
-  func_0211cd78(p);
-  i = 0;
-  count = p[0x13c];
-  for (; i < count; i++)
+  func_0211cd78(instance);
+  animationIndex = 0;
+  animationCount = instance[MODEL_INSTANCE_ANIMATION_COUNT];
+  for (; animationIndex < animationCount; animationIndex++)
   {
-    if ((*((void ***) (p + 0x140)))[i])
+    if ((*((void ***) (instance + MODEL_INSTANCE_ANIMATION_OBJECTS_0)))[animationIndex])
     {
-      ((void (*)(void *, void *)) func_02120bb0)(data_02162648, (*((void ***) (p + 0x140)))[i]);
-      (*((void ***) (p + 0x140)))[i] = 0;
+      ((void (*)(void *, void *)) func_02120bb0)(data_02162648, (*((void ***) (instance + MODEL_INSTANCE_ANIMATION_OBJECTS_0)))[animationIndex]);
+      (*((void ***) (instance + MODEL_INSTANCE_ANIMATION_OBJECTS_0)))[animationIndex] = 0;
     }
-    if ((*((void ***) (p + 0x144)))[i])
+    if ((*((void ***) (instance + MODEL_INSTANCE_ANIMATION_OBJECTS_1)))[animationIndex])
     {
-      ((void (*)(void *, void *)) func_02120bb0)(data_02162648, (*((void ***) (p + 0x144)))[i]);
-      (*((void ***) (p + 0x144)))[i] = 0;
+      ((void (*)(void *, void *)) func_02120bb0)(data_02162648, (*((void ***) (instance + MODEL_INSTANCE_ANIMATION_OBJECTS_1)))[animationIndex]);
+      (*((void ***) (instance + MODEL_INSTANCE_ANIMATION_OBJECTS_1)))[animationIndex] = 0;
     }
-    if ((*((void ***) (p + 0x148)))[i])
+    if ((*((void ***) (instance + MODEL_INSTANCE_ANIMATION_OBJECTS_2)))[animationIndex])
     {
-      ((void (*)(void *, void *)) func_02120bb0)(data_02162648, (*((void ***) (p + 0x148)))[i]);
-      (*((void ***) (p + 0x148)))[i] = 0;
+      ((void (*)(void *, void *)) func_02120bb0)(data_02162648, (*((void ***) (instance + MODEL_INSTANCE_ANIMATION_OBJECTS_2)))[animationIndex]);
+      (*((void ***) (instance + MODEL_INSTANCE_ANIMATION_OBJECTS_2)))[animationIndex] = 0;
     }
-    new_var = p;
-    if ((*((void ***) (p + 0x14c)))[i])
+    instanceAlias = instance;
+    if ((*((void ***) (instance + MODEL_INSTANCE_ANIMATION_OBJECTS_3)))[animationIndex])
     {
-      ((void (*)(void *, void *)) func_02120bb0)(data_02162648, (*((void ***) (p + 0x14c)))[i]);
-      (*((void ***) (p + 0x14c)))[i] = 0;
+      ((void (*)(void *, void *)) func_02120bb0)(data_02162648, (*((void ***) (instance + MODEL_INSTANCE_ANIMATION_OBJECTS_3)))[animationIndex]);
+      (*((void ***) (instance + MODEL_INSTANCE_ANIMATION_OBJECTS_3)))[animationIndex] = 0;
     }
-    if ((*((void ***) (p + 0x150)))[i])
+    if ((*((void ***) (instance + MODEL_INSTANCE_ANIMATION_OBJECTS_4)))[animationIndex])
     {
-      ((void (*)(void *, void *)) func_02120bb0)(data_02162648, (*((void ***) (p + 0x150)))[i]);
-      (*((void ***) (p + 0x150)))[i] = 0;
+      ((void (*)(void *, void *)) func_02120bb0)(data_02162648, (*((void ***) (instance + MODEL_INSTANCE_ANIMATION_OBJECTS_4)))[animationIndex]);
+      (*((void ***) (instance + MODEL_INSTANCE_ANIMATION_OBJECTS_4)))[animationIndex] = 0;
     }
-    if ((*((void ***) (p + 0x154)))[i])
+    if ((*((void ***) (instance + MODEL_INSTANCE_ANIMATION_RESOURCES_0)))[animationIndex])
     {
-      func_0210c5dc((*((void ***) (p + 0x154)))[i]);
-      (*((void ***) (p + 0x154)))[i] = 0;
+      func_0210c5dc((*((void ***) (instance + MODEL_INSTANCE_ANIMATION_RESOURCES_0)))[animationIndex]);
+      (*((void ***) (instance + MODEL_INSTANCE_ANIMATION_RESOURCES_0)))[animationIndex] = 0;
     }
-    if ((*((void ***) (new_var + 0x158)))[i])
+    if ((*((void ***) (instanceAlias + MODEL_INSTANCE_ANIMATION_RESOURCES_1)))[animationIndex])
     {
-      func_0210c5dc((*((void ***) (p + 0x158)))[i]);
-      (*((void ***) (p + 0x158)))[i] = 0;
+      func_0210c5dc((*((void ***) (instance + MODEL_INSTANCE_ANIMATION_RESOURCES_1)))[animationIndex]);
+      (*((void ***) (instance + MODEL_INSTANCE_ANIMATION_RESOURCES_1)))[animationIndex] = 0;
     }
-    if ((*((void ***) (p + 0x15c)))[i])
+    if ((*((void ***) (instance + MODEL_INSTANCE_ANIMATION_RESOURCES_2)))[animationIndex])
     {
-      func_0210c5dc((*((void ***) (p + 0x15c)))[i]);
-      (*((void ***) (p + 0x15c)))[i] = 0;
+      func_0210c5dc((*((void ***) (instance + MODEL_INSTANCE_ANIMATION_RESOURCES_2)))[animationIndex]);
+      (*((void ***) (instance + MODEL_INSTANCE_ANIMATION_RESOURCES_2)))[animationIndex] = 0;
     }
-    if ((*((void ***) (p + 0x160)))[i])
+    if ((*((void ***) (instance + MODEL_INSTANCE_ANIMATION_RESOURCES_3)))[animationIndex])
     {
-      func_0210c5dc((*((void ***) (p + 0x160)))[i]);
-      (*((void ***) (p + 0x160)))[i] = 0;
+      func_0210c5dc((*((void ***) (instance + MODEL_INSTANCE_ANIMATION_RESOURCES_3)))[animationIndex]);
+      (*((void ***) (instance + MODEL_INSTANCE_ANIMATION_RESOURCES_3)))[animationIndex] = 0;
     }
-    if ((*((void ***) (p + 0x164)))[i])
+    if ((*((void ***) (instance + MODEL_INSTANCE_ANIMATION_RESOURCES_4)))[animationIndex])
     {
-      func_0210c5dc((*((void ***) (p + 0x164)))[i]);
-      (*((void ***) (p + 0x164)))[i] = 0;
+      func_0210c5dc((*((void ***) (instance + MODEL_INSTANCE_ANIMATION_RESOURCES_4)))[animationIndex]);
+      (*((void ***) (instance + MODEL_INSTANCE_ANIMATION_RESOURCES_4)))[animationIndex] = 0;
     }
   }
 
-  if (*((void **) (p + 0x140)))
+  if (*((void **) (instance + MODEL_INSTANCE_ANIMATION_OBJECTS_0)))
   {
-    func_0210c5dc(*((void **) (p + 0x140)));
-    *((void **) (p + 0x140)) = 0;
+    func_0210c5dc(*((void **) (instance + MODEL_INSTANCE_ANIMATION_OBJECTS_0)));
+    *((void **) (instance + MODEL_INSTANCE_ANIMATION_OBJECTS_0)) = 0;
   }
-  if (*((void **) (p + 0xfc)))
+  if (*((void **) (instance + MODEL_INSTANCE_ANIMATION_A)))
   {
-    func_0210c5dc(*((void **) (p + 0xfc)));
-    *((void **) (p + 0xfc)) = 0;
+    func_0210c5dc(*((void **) (instance + MODEL_INSTANCE_ANIMATION_A)));
+    *((void **) (instance + MODEL_INSTANCE_ANIMATION_A)) = 0;
   }
-  if (*((void **) (p + 0x100)))
+  if (*((void **) (instance + MODEL_INSTANCE_ANIMATION_B)))
   {
-    func_0210c5dc(*((void **) (p + 0x100)));
-    *((void **) (p + 0x100)) = 0;
+    func_0210c5dc(*((void **) (instance + MODEL_INSTANCE_ANIMATION_B)));
+    *((void **) (instance + MODEL_INSTANCE_ANIMATION_B)) = 0;
   }
-  if (*((void **) (p + 0x118)))
+  if (*((void **) (instance + MODEL_INSTANCE_MODEL_RESOURCE)))
   {
-    func_0210c5dc(*((void **) (p + 0x118)));
-    *((void **) (p + 0x118)) = 0;
+    func_0210c5dc(*((void **) (instance + MODEL_INSTANCE_MODEL_RESOURCE)));
+    *((void **) (instance + MODEL_INSTANCE_MODEL_RESOURCE)) = 0;
   }
-  if (*((void **) (p + 0x11c)))
+  if (*((void **) (instance + MODEL_INSTANCE_RESOURCE_11C)))
   {
-    func_0210c5dc(*((void **) (p + 0x11c)));
-    *((void **) (p + 0x11c)) = 0;
+    func_0210c5dc(*((void **) (instance + MODEL_INSTANCE_RESOURCE_11C)));
+    *((void **) (instance + MODEL_INSTANCE_RESOURCE_11C)) = 0;
   }
-  if (*((void **) (p + 0x120)))
+  if (*((void **) (instance + MODEL_INSTANCE_RESOURCE_120)))
   {
-    func_0210c5dc(*((void **) (p + 0x120)));
-    *((void **) (p + 0x120)) = 0;
+    func_0210c5dc(*((void **) (instance + MODEL_INSTANCE_RESOURCE_120)));
+    *((void **) (instance + MODEL_INSTANCE_RESOURCE_120)) = 0;
   }
-  if (*((void **) (p + 0x124)))
+  if (*((void **) (instance + MODEL_INSTANCE_RESOURCE_124)))
   {
-    func_0210c5dc(*((void **) (p + 0x124)));
-    *((void **) (p + 0x124)) = 0;
+    func_0210c5dc(*((void **) (instance + MODEL_INSTANCE_RESOURCE_124)));
+    *((void **) (instance + MODEL_INSTANCE_RESOURCE_124)) = 0;
   }
-  if (p)
+  if (instance)
   {
-    func_0210c5dc(p);
+    func_0210c5dc(instance);
   }
 }
 
