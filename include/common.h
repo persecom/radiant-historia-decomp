@@ -15,6 +15,14 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* New-game initialization clears eight party records and the field-state words. */
+enum NewGameSaveConstants {
+    NEW_GAME_PARTY_COUNT = 8, NEW_GAME_SKILL_COUNT = 30,
+    NEW_GAME_MANA_SKILL_COUNT = 15, NEW_GAME_CLEARED_FIELD_WORDS = 46,
+    NEW_GAME_SKILLS_OFFSET = 0x4e, NEW_GAME_MANA_SKILLS_OFFSET = 0x6c,
+    NEW_GAME_FIELD_WORDS_OFFSET = 0x14f4
+};
+
 /* Battle command selection stores a copy of the chosen twenty-byte list entry. */
 typedef struct BattleCommandSelectionEntry { u32 words[5]; } BattleCommandSelectionEntry;
 enum BattleCommandSelectionOffset {
