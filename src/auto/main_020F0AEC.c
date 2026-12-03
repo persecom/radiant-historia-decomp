@@ -59,11 +59,12 @@ static inline void ProjectMatrices_F0FD0(const Vec_F0FD0 *pos,s32 *outX,s32 *out
  sx=(s32)((inv*px+0x80000000LL)>>32);sx=((((sx+4096)>>1)<<8)+2048)>>12;
  sy=192-sy;*outX=sx;*outY=sy;
  }
- void func_020f0aec(void) {
+/* Per-frame update for 3D model nodes: advance UV scroll and primary/secondary anim timers. */
+void func_020f0aec(void) {
 
     u8 *mgr = data_02160af0;
     u8 *node;
-    u8 *obj;
+    u8 *model;
 
     if (mgr == NULL) {
         return;
@@ -72,41 +73,41 @@ static inline void ProjectMatrices_F0FD0(const Vec_F0FD0 *pos,s32 *outX,s32 *out
     node = *(u8 **)(mgr + 0x64);
     while (node != NULL) {
         u32 id = *(u32 *)(node + 0x10);
-        if (id < 10000 && id != 0 && (obj = *(u8 **)(node + 0)) != NULL) {
+        if (id < 10000 && id != 0 && (model = *(u8 **)(node + 0)) != NULL) {
             if (*(u32 *)(node + 0x14) & 1) {
                 u32 param;
-                if (*(u32 *)(obj + 0xf4) != 0) {
-                    func_0210bcc8(obj);
+                if (*(u32 *)(model + 0xf4) != 0) {
+                    func_0210bcc8(model);
                 }
                 func_021205ec(0x17, data_02170248, 0xc);
-                func_021205ec(0x19, obj + 0xa0, 0xc);
+                func_021205ec(0x19, model + 0xa0, 0xc);
                 param = 0x11f0080;
                 func_021205ec(0x29, &param, 1);
-                func_0211e078(obj);
+                func_0211e078(model);
 
                 if (*(u32 *)(node + 0x10) == 0x3e5) {
-                    if (obj != NULL) {
+                    if (model != NULL) {
                         {
-                            s32 *p = *(s32 **)(obj + 0xfc);
-                            if (p != NULL) {
+                            s32 *uv = *(s32 **)(model + 0xfc);
+                            if (uv != NULL) {
                                 u32 i;
                                 for (i = 0; i < data_0216281c; i++) {
-                                    *p += 0x1000;
+                                    *uv += 0x1000;
                                 }
-                                if (*p >= 0xc80000) {
-                                    *p = 0;
+                                if (*uv >= 0xc80000) {
+                                    *uv = 0;
                                 }
                             }
                         }
                         {
-                            s32 *p = *(s32 **)(obj + 0x100);
-                            if (p != NULL) {
+                            s32 *uv = *(s32 **)(model + 0x100);
+                            if (uv != NULL) {
                                 u32 i;
                                 for (i = 0; i < data_0216281c; i++) {
-                                    *p += 0x1000;
+                                    *uv += 0x1000;
                                 }
-                                if (*p >= 0xc80000) {
-                                    *p = 0;
+                                if (*uv >= 0xc80000) {
+                                    *uv = 0;
                                 }
                             }
                         }
@@ -114,72 +115,72 @@ static inline void ProjectMatrices_F0FD0(const Vec_F0FD0 *pos,s32 *outX,s32 *out
                         *(s32 *)(node + 0x1c) = 0;
                     }
                 } else if (*(u32 *)(node + 0x10) == 0x3e4) {
-                    if (obj != NULL) {
+                    if (model != NULL) {
                         *(s32 *)(node + 0x18) = 0;
                         if (node[0x45] == 0) {
-                            s32 *p = *(s32 **)(obj + 0xfc);
-                            if (p != NULL) {
+                            s32 *uv = *(s32 **)(model + 0xfc);
+                            if (uv != NULL) {
                                 u32 i;
                                 for (i = 0; i < data_0216281c; i++) {
-                                    *p += 0x800;
+                                    *uv += 0x800;
                                 }
-                                if (*p >= 0x4b0000) {
-                                    *p = 0x320000;
+                                if (*uv >= 0x4b0000) {
+                                    *uv = 0x320000;
                                 }
-                                if (*p < 0x320000) {
-                                    *p = 0x320000;
+                                if (*uv < 0x320000) {
+                                    *uv = 0x320000;
                                 }
                             }
                         } else if (node[0x45] == 1) {
-                            s32 *p = *(s32 **)(obj + 0xfc);
-                            if (p != NULL) {
+                            s32 *uv = *(s32 **)(model + 0xfc);
+                            if (uv != NULL) {
                                 u32 i;
                                 for (i = 0; i < data_0216281c; i++) {
-                                    *p += 0x800;
+                                    *uv += 0x800;
                                 }
-                                if (*p >= 0x320000) {
+                                if (*uv >= 0x320000) {
                                     node[0x45] = 0;
-                                    *p = 0x320000;
+                                    *uv = 0x320000;
                                 }
                             }
                         } else if (node[0x45] == 2) {
-                            s32 *p = *(s32 **)(obj + 0xfc);
-                            if (p != NULL) {
-                                *p = 0;
+                            s32 *uv = *(s32 **)(model + 0xfc);
+                            if (uv != NULL) {
+                                *uv = 0;
                             }
                         }
 
                         *(s32 *)(node + 0x1c) = 0;
                         if (node[0x45] == 0) {
-                            s32 *p = *(s32 **)(obj + 0x100);
-                            if (p != NULL) {
+                            s32 *uv = *(s32 **)(model + 0x100);
+                            if (uv != NULL) {
                                 u32 i;
                                 for (i = 0; i < data_0216281c; i++) {
-                                    *p += 0x800;
+                                    *uv += 0x800;
                                 }
-                                if (*p >= 0x4b0000) {
-                                    *p = 0x320000;
+                                if (*uv >= 0x4b0000) {
+                                    *uv = 0x320000;
                                 }
-                                if (*p < 0x320000) {
-                                    *p = 0x320000;
+                                if (*uv < 0x320000) {
+                                    *uv = 0x320000;
                                 }
                             }
                         } else if (node[0x45] == 1) {
-                            s32 *p = *(s32 **)(obj + 0x100);
-                            if (p != NULL) {
+                            s32 *uv = *(s32 **)(model + 0x100);
+                            if (uv != NULL) {
                                 u32 i;
                                 for (i = 0; i < data_0216281c; i++) {
-                                    *p += 0x800;
+                                    *uv += 0x800;
                                 }
-                                if (*p >= 0x320000) {
+                                if (*uv >= 0x320000) {
                                     node[0x45] = 0;
-                                    *p = 0x320000;
+                                    *uv = 0x320000;
                                 }
                             }
                         } else if (node[0x45] == 2) {
-                            s32 *p = *(s32 **)(obj + 0x100);
-                            if (p != NULL) {
-                                *p = 0;
+                            s32 *uv = *(s32 **)(model + 0x100);
+                            if (uv != NULL) {
+                                *uv = 0;
                             }
                         }
                     }
@@ -187,11 +188,11 @@ static inline void ProjectMatrices_F0FD0(const Vec_F0FD0 *pos,s32 *outX,s32 *out
             }
 
             if (*(s32 *)(node + 0x18) != 0) {
-                u8 *anim = *(u8 **)(obj + 0xfc);
-                if (((Flags_020f0aec *)(obj + 0x1a4))->b3 && anim != NULL) {
-                    if (*(void (**)(void *))(obj + 0x1b0) != NULL) {
-                        (*(void (**)(void *))(obj + 0x1b0))(obj);
-                        *(void **)(obj + 0x1b0) = NULL;
+                u8 *anim = *(u8 **)(model + 0xfc);
+                if (((Flags_020f0aec *)(model + 0x1a4))->b3 && anim != NULL) {
+                    if (*(void (**)(void *))(model + 0x1b0) != NULL) {
+                        (*(void (**)(void *))(model + 0x1b0))(model);
+                        *(void **)(model + 0x1b0) = NULL;
                     }
                     if (anim != NULL) {
                         s8 j;
@@ -201,14 +202,14 @@ static inline void ProjectMatrices_F0FD0(const Vec_F0FD0 *pos,s32 *outX,s32 *out
                         }
                         limit = *(u16 *)(*(u8 **)(anim + 8) + 4) << 12;
                         if (*(s32 *)anim >= limit) {
-                            if (((Flags_020f0aec *)(obj + 0x1a4))->b5) {
+                            if (((Flags_020f0aec *)(model + 0x1a4))->b5) {
                                 *(s32 *)anim = 0;
                             } else {
-                                ((Flags_020f0aec *)(obj + 0x1a4))->b3 = 0;
+                                ((Flags_020f0aec *)(model + 0x1a4))->b3 = 0;
                                 *(s32 *)anim = limit - 1;
-                                if (*(void (**)(void *))(obj + 0x1b4) != NULL) {
-                                    (*(void (**)(void *))(obj + 0x1b4))(*(void **)(obj + 0x1ac));
-                                    *(void **)(obj + 0x1b4) = NULL;
+                                if (*(void (**)(void *))(model + 0x1b4) != NULL) {
+                                    (*(void (**)(void *))(model + 0x1b4))(*(void **)(model + 0x1ac));
+                                    *(void **)(model + 0x1b4) = NULL;
                                 }
                             }
                         }
@@ -217,12 +218,12 @@ static inline void ProjectMatrices_F0FD0(const Vec_F0FD0 *pos,s32 *outX,s32 *out
             }
 
             if (*(s32 *)(node + 0x1c) != 0) {
-                u8 *anim = *(u8 **)(obj + 0x100);
-                if (((Flags_020f0aec *)(obj + 0x1a4))->b4 && anim != NULL) {
-                    s32 step = *(s32 *)(obj + 0x104);
-                    if (*(void (**)(void *))(obj + 0x1b0) != NULL) {
-                        (*(void (**)(void *))(obj + 0x1b0))(obj);
-                        *(void **)(obj + 0x1b0) = NULL;
+                u8 *anim = *(u8 **)(model + 0x100);
+                if (((Flags_020f0aec *)(model + 0x1a4))->b4 && anim != NULL) {
+                    s32 step = *(s32 *)(model + 0x104);
+                    if (*(void (**)(void *))(model + 0x1b0) != NULL) {
+                        (*(void (**)(void *))(model + 0x1b0))(model);
+                        *(void **)(model + 0x1b0) = NULL;
                     }
                     if (anim != NULL) {
                         s8 j;
@@ -232,14 +233,14 @@ static inline void ProjectMatrices_F0FD0(const Vec_F0FD0 *pos,s32 *outX,s32 *out
                         }
                         limit = *(u16 *)(*(u8 **)(anim + 8) + 4) << 12;
                         if (*(s32 *)anim >= limit) {
-                            if (((Flags_020f0aec *)(obj + 0x1a4))->b6) {
+                            if (((Flags_020f0aec *)(model + 0x1a4))->b6) {
                                 *(s32 *)anim = 0;
                             } else {
-                                ((Flags_020f0aec *)(obj + 0x1a4))->b4 = 0;
+                                ((Flags_020f0aec *)(model + 0x1a4))->b4 = 0;
                                 *(s32 *)anim = limit - 1;
-                                if (*(void (**)(void *))(obj + 0x1b4) != NULL) {
-                                    (*(void (**)(void *))(obj + 0x1b4))(*(void **)(obj + 0x1ac));
-                                    *(void **)(obj + 0x1b4) = NULL;
+                                if (*(void (**)(void *))(model + 0x1b4) != NULL) {
+                                    (*(void (**)(void *))(model + 0x1b4))(*(void **)(model + 0x1ac));
+                                    *(void **)(model + 0x1b4) = NULL;
                                 }
                             }
                         }
