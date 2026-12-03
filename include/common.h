@@ -15,6 +15,21 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Selected shop entry copied from the 12-byte catalog record. */
+typedef struct ShopPurchaseItem {
+    s32 price;
+    u16 itemId;
+    u8 unk_06[6];
+} ShopPurchaseItem;
+enum ShopBuyResult {
+    SHOP_BUY_ALLOWED = 1, SHOP_BUY_NO_MONEY = 3, SHOP_BUY_INVENTORY_FULL = 4
+};
+enum ShopListLayout {
+    SHOP_LIST_TOP = 0x2a98, SHOP_LIST_CURSOR = 0x2aa0,
+    SHOP_LIST_CATEGORY = 0x2aa4, SHOP_LIST_CATEGORY_MASK = 0x2ab0,
+    SHOP_LIST_VISIBLE_ROWS = 5
+};
+
 /* Phases and state offsets for the battle actor/camera intro sequence. */
 enum BattleIntroPhase {
     BATTLE_INTRO_GATHER = 0, BATTLE_INTRO_ANIMATE = 1,
