@@ -237,110 +237,111 @@ void func_020de888(void)
   }
 }
 #pragma opt_propagation on
-u32 func_020deaf0(u8 *arg0, s32 arg1, s32 side) {
+/* Build a 3x3(+sides) cell bitmask for a skill's AoE pattern around anchor cell. */
+u32 func_020deaf0(u8 *skill, s32 cell, s32 side) {
     s32 neighbor;
-    u32 mask = 1u << arg1;
-    if (arg0 == NULL) return 0;
-    switch (arg0[6]) {
-    case 2:
-        neighbor=arg1+3;
-        if (neighbor % 3 == arg1 % 3) mask |= 1u << neighbor;
-        neighbor=arg1+6;
-        if (neighbor % 3 == arg1 % 3) mask |= 1u << neighbor;
+    u32 mask = 1u << cell;
+    if (skill == NULL) return 0;
+    switch (skill[6]) {
+    case BATTLE_AOE_COL:
+        neighbor = cell + 3;
+        if (neighbor % 3 == cell % 3) mask |= 1u << neighbor;
+        neighbor = cell + 6;
+        if (neighbor % 3 == cell % 3) mask |= 1u << neighbor;
         break;
-    case 3:
-        neighbor=arg1+1;
-        if (neighbor / 3 == arg1 / 3) mask |= 1u << neighbor;
-        neighbor=arg1-1;
-        if (neighbor / 3 == arg1 / 3 && neighbor >= 0) mask |= 1u << neighbor;
+    case BATTLE_AOE_ROW_NEIGHBOR:
+        neighbor = cell + 1;
+        if (neighbor / 3 == cell / 3) mask |= 1u << neighbor;
+        neighbor = cell - 1;
+        if (neighbor / 3 == cell / 3 && neighbor >= 0) mask |= 1u << neighbor;
         break;
-    case 4:
-        neighbor=arg1+1;
-        if (neighbor / 3 == arg1 / 3) mask |= 1u << neighbor;
-        neighbor=arg1-1;
-        if (neighbor / 3 == arg1 / 3 && neighbor >= 0) mask |= 1u << neighbor;
-        neighbor=arg1+3;
-        if (neighbor % 3 == arg1 % 3) mask |= 1u << neighbor;
-        neighbor=arg1-3;
-        if (neighbor % 3 == arg1 % 3 && neighbor >= 0) mask |= 1u << neighbor;
+    case BATTLE_AOE_PLUS:
+        neighbor = cell + 1;
+        if (neighbor / 3 == cell / 3) mask |= 1u << neighbor;
+        neighbor = cell - 1;
+        if (neighbor / 3 == cell / 3 && neighbor >= 0) mask |= 1u << neighbor;
+        neighbor = cell + 3;
+        if (neighbor % 3 == cell % 3) mask |= 1u << neighbor;
+        neighbor = cell - 3;
+        if (neighbor % 3 == cell % 3 && neighbor >= 0) mask |= 1u << neighbor;
         break;
-    case 7: {
+    case BATTLE_AOE_CUSTOM_BITS: {
         u16 i;
-        u16 bits = *(u16 *)(arg0 + 0x38);
+        u16 bits = *(u16 *)(skill + 0x38);
         for (i = 0; i < 12; i++) {
             if (bits & (1u << i)) mask |= 1u << i;
         }
         break;
     }
-    case 8:
-        neighbor=arg1+1;
-        if (neighbor / 3 == arg1 / 3) mask |= 1u << neighbor;
-        neighbor=arg1-3;
-        if (neighbor % 3 == arg1 % 3 && neighbor >= 0) mask |= 1u << neighbor;
-        neighbor=arg1-2;
-        if (neighbor / 3 == (arg1 / 3) - 1 && neighbor >= 0) mask |= 1u << neighbor;
+    case BATTLE_AOE_L_SHAPE:
+        neighbor = cell + 1;
+        if (neighbor / 3 == cell / 3) mask |= 1u << neighbor;
+        neighbor = cell - 3;
+        if (neighbor % 3 == cell % 3 && neighbor >= 0) mask |= 1u << neighbor;
+        neighbor = cell - 2;
+        if (neighbor / 3 == (cell / 3) - 1 && neighbor >= 0) mask |= 1u << neighbor;
         break;
-    case 9:
-        neighbor=arg1+1;
-        if (neighbor / 3 == arg1 / 3) mask |= 1u << neighbor;
-        neighbor=arg1-1;
-        if (neighbor / 3 == arg1 / 3 && neighbor >= 0) mask |= 1u << neighbor;
-        neighbor=arg1-3;
-        if (neighbor % 3 == arg1 % 3 && arg1 - 3 >= 0) mask |= 1u << neighbor;
-        neighbor=arg1+3;
-        if (neighbor % 3 == arg1 % 3) mask |= 1u << neighbor;
-        if (arg1 % 3 <= 1 && arg1 / 3 >= 1) mask |= 1u << (arg1 - 2);
-        if (arg1 % 3 <= 1 && arg1 / 3 <= 1) mask |= 1u << (arg1 + 4);
-        if (arg1 % 3 >= 1 && arg1 / 3 <= 1) mask |= 1u << (arg1 + 2);
-        if (arg1 % 3 >= 1 && arg1 / 3 >= 1) mask |= 1u << (arg1 - 4);
+    case BATTLE_AOE_RING:
+        neighbor = cell + 1;
+        if (neighbor / 3 == cell / 3) mask |= 1u << neighbor;
+        neighbor = cell - 1;
+        if (neighbor / 3 == cell / 3 && neighbor >= 0) mask |= 1u << neighbor;
+        neighbor = cell - 3;
+        if (neighbor % 3 == cell % 3 && cell - 3 >= 0) mask |= 1u << neighbor;
+        neighbor = cell + 3;
+        if (neighbor % 3 == cell % 3) mask |= 1u << neighbor;
+        if (cell % 3 <= 1 && cell / 3 >= 1) mask |= 1u << (cell - 2);
+        if (cell % 3 <= 1 && cell / 3 <= 1) mask |= 1u << (cell + 4);
+        if (cell % 3 >= 1 && cell / 3 <= 1) mask |= 1u << (cell + 2);
+        if (cell % 3 >= 1 && cell / 3 >= 1) mask |= 1u << (cell - 4);
         break;
-    case 10:
-        neighbor=arg1+1;
-        if (neighbor / 3 == arg1 / 3) mask |= 1u << neighbor;
-        neighbor=arg1-1;
-        if (neighbor / 3 == arg1 / 3 && neighbor >= 0) mask |= 1u << neighbor;
-        neighbor=arg1+3;
-        if (neighbor % 3 == arg1 % 3 && arg1 + 3 < 9) mask |= 1u << neighbor;
-        if (arg1 % 3 <= 1 && arg1 / 3 <= 1) mask |= 1u << (arg1 + 4);
-        if (arg1 % 3 >= 1 && arg1 / 3 <= 1) mask |= 1u << (arg1 + 2);
+    case BATTLE_AOE_FORWARD_FAN:
+        neighbor = cell + 1;
+        if (neighbor / 3 == cell / 3) mask |= 1u << neighbor;
+        neighbor = cell - 1;
+        if (neighbor / 3 == cell / 3 && neighbor >= 0) mask |= 1u << neighbor;
+        neighbor = cell + 3;
+        if (neighbor % 3 == cell % 3 && cell + 3 < 9) mask |= 1u << neighbor;
+        if (cell % 3 <= 1 && cell / 3 <= 1) mask |= 1u << (cell + 4);
+        if (cell % 3 >= 1 && cell / 3 <= 1) mask |= 1u << (cell + 2);
         break;
-    case 5:
+    case BATTLE_AOE_SIDE:
         if (side == 0) mask |= 0xe00;
         else if (side == 1) mask |= 0x1ff;
         break;
-    case 11:
-        neighbor=arg1+1;
-        if (neighbor / 3 == arg1 / 3 && neighbor < 9) mask |= 1u << neighbor;
+    case BATTLE_AOE_RIGHT:
+        neighbor = cell + 1;
+        if (neighbor / 3 == cell / 3 && neighbor < 9) mask |= 1u << neighbor;
         break;
-    case 12:
+    case BATTLE_AOE_ENEMY_SIDE:
         mask |= 0xe00;
         break;
-    case 13: {
-        s32 q = arg1 % 3;
+    case BATTLE_AOE_FULL_COL: {
+        s32 q = cell % 3;
         if (q == 0) mask |= 0x49;
         else if (q == 1) mask |= 0x92;
         else if (q == 2) mask |= 0x124;
         break;
     }
-    case 14:
-        if (arg1 / 3 == 0) mask |= 0x7;
-        else if (arg1 / 3 == 1) mask |= 0x38;
-        else if (arg1 / 3 == 2) mask |= 0x1c0;
+    case BATTLE_AOE_FULL_ROW:
+        if (cell / 3 == 0) mask |= 0x7;
+        else if (cell / 3 == 1) mask |= 0x38;
+        else if (cell / 3 == 2) mask |= 0x1c0;
         break;
-    case 15:
-        if (arg1 / 3 == 0) mask |= 0x3f;
+    case BATTLE_AOE_TWO_ROWS:
+        if (cell / 3 == 0) mask |= 0x3f;
         else mask |= 0x1f8;
         break;
-    case 16:
-        mask |= 1u << arg1;
-        neighbor=arg1+1;
-        if (neighbor / 3 == arg1 / 3) mask |= 1u << neighbor;
-        neighbor=arg1-1;
-        if (neighbor / 3 == arg1 / 3 && neighbor >= 0) mask |= 1u << neighbor;
-        neighbor=arg1+3;
-        if (neighbor % 3 == arg1 % 3 && arg1 + 3 < 9) mask |= 1u << neighbor;
-        neighbor=arg1-3;
-        if (neighbor % 3 == arg1 % 3 && neighbor >= 0) mask |= 1u << neighbor;
+    case BATTLE_AOE_CROSS:
+        mask |= 1u << cell;
+        neighbor = cell + 1;
+        if (neighbor / 3 == cell / 3) mask |= 1u << neighbor;
+        neighbor = cell - 1;
+        if (neighbor / 3 == cell / 3 && neighbor >= 0) mask |= 1u << neighbor;
+        neighbor = cell + 3;
+        if (neighbor % 3 == cell % 3 && cell + 3 < 9) mask |= 1u << neighbor;
+        neighbor = cell - 3;
+        if (neighbor % 3 == cell % 3 && neighbor >= 0) mask |= 1u << neighbor;
         break;
     }
     return mask;
