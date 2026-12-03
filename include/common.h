@@ -256,6 +256,20 @@ enum BattleActionContextLayout {
 };
 /* Save selection displays three slots or a single enlarged selected slot. */
 typedef struct SavePanelIdTable { u16 v[4]; } SavePanelIdTable;
+/* Save-menu cleanup owns four lists, text windows, and resource handles. */
+enum SaveMenuResourceLayout {
+    SAVE_MENU_UPDATE_TASK = 4, SAVE_MENU_DRAW_TASK = 0x18,
+    SAVE_MENU_LATE_DRAW_TASK = 0x2c,
+    SAVE_MENU_RESOURCE_HANDLES = 0x40,
+    SAVE_MENU_TEXT_WINDOWS = 0x60, SAVE_MENU_TEXT_ANIMATIONS = 0x64,
+    SAVE_MENU_TEXT_STRIDE = 0x50,
+    SAVE_MENU_SLOT_WINDOWS = 0x560, SAVE_MENU_SLOT_ANIMATIONS = 0x564,
+    SAVE_MENU_SLOT_STRIDE = 0x64,
+    SAVE_MENU_PANELS = 0x6f0, SAVE_MENU_PANEL_RESOURCE = 0x700,
+    SAVE_MENU_SLOT_RESOURCE = 0x704,
+    SAVE_MENU_LIST_0 = 0x740, SAVE_MENU_LIST_1 = 0x74c,
+    SAVE_MENU_LIST_2 = 0x758, SAVE_MENU_LIST_3 = 0x764
+};
 enum SavePanelLayout {
     SAVE_PANEL_OCCUPIED = 0x5b8,
     SAVE_PANEL_STRIDE = 100,
