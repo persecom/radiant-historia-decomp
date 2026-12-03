@@ -109,65 +109,66 @@ void func_020a5858(u8 *arg0) {
     }
 }
 
-void func_020a58d8(u8 *p, int type, int index) {
-int width;
+/* Create or update a world-map text panel and position its rendered message. */
+void func_020a58d8(u8 *panel, int panelKind, int messageIndex) {
+int textWidth;
 int zero=0;
-switch(type) {
-case 0:
-*(void**)p=func_020a94b8(data_0214fe5c);
-*(void**)(p+8)=func_020a8844(16,0x1e0,16,2);
+switch(panelKind) {
+case WORLD_TEXT_POINTS:
+*(void**)panel=func_020a94b8(data_0214fe5c);
+*(void**)(panel+WORLD_TEXT_TILE_SURFACE)=func_020a8844(16,0x1e0,16,2);
 break;
-case 1:
-*(void**)p=func_020a94b8(data_0214fe6c);
-*(void**)(p+8)=func_020a8844(16,0x240,16,2);
+case WORLD_TEXT_LABELS:
+*(void**)panel=func_020a94b8(data_0214fe6c);
+*(void**)(panel+WORLD_TEXT_TILE_SURFACE)=func_020a8844(16,0x240,16,2);
 break;
-case 2:
-*(void**)(p+4)=func_020a84b8(5,1);
-func_020a8810(*(void**)(p+4),4);
-*(void**)p=func_020a94b8(data_0214fe78);
-func_020a9830(p+12,p+0x40,0xf0,16,zero,zero);
-func_020a9610(p+0x40,*(void**)p,(void*)1,*(void**)(p+4),zero,zero);
-*(u16*)(p+0x5c)|=1;
+case WORLD_TEXT_CAMP:
+*(void**)(panel+WORLD_TEXT_SURFACE)=func_020a84b8(5,1);
+func_020a8810(*(void**)(panel+WORLD_TEXT_SURFACE),4);
+*(void**)panel=func_020a94b8(data_0214fe78);
+func_020a9830(panel+WORLD_TEXT_REVEAL_TASK,panel+WORLD_TEXT_CURSOR,0xf0,16,zero,zero);
+func_020a9610(panel+WORLD_TEXT_CURSOR,*(void**)panel,(void*)1,*(void**)(panel+WORLD_TEXT_SURFACE),zero,zero);
+*(u16*)(panel+WORLD_TEXT_FLAGS)|=1;
 break;
-case 3:
-*(void**)(p+4)=func_020a84b8(5,1);
-func_020a8810(*(void**)(p+4),4);
-*(void**)p=func_020a94b8(data_0214fe84);
-func_020a9830(p+12,p+0x40,0xf0,16,zero,zero);
-func_020a9610(p+0x40,*(void**)p,(void*)4,*(void**)(p+4),zero,zero);
-width=func_020a9738(**(void***)(p+0x40),4);
-func_020a98ac(p+12);
-func_020a98f4(p+12);
-*(int*)(*(u8**)(p+4)+0x4c)=0x2bc000;
-*(int*)(*(u8**)(p+4)+0x44)=(128-width/2)<<12;
-*(int*)(*(u8**)(p+4)+0x48)=0x2000;
-*(u16*)(p+0x5c)|=1;
+case WORLD_TEXT_CAMP_HEADING:
+*(void**)(panel+WORLD_TEXT_SURFACE)=func_020a84b8(5,1);
+func_020a8810(*(void**)(panel+WORLD_TEXT_SURFACE),4);
+*(void**)panel=func_020a94b8(data_0214fe84);
+func_020a9830(panel+WORLD_TEXT_REVEAL_TASK,panel+WORLD_TEXT_CURSOR,0xf0,16,zero,zero);
+func_020a9610(panel+WORLD_TEXT_CURSOR,*(void**)panel,(void*)4,*(void**)(panel+WORLD_TEXT_SURFACE),zero,zero);
+textWidth=func_020a9738(**(void***)(panel+WORLD_TEXT_CURSOR),4);
+func_020a98ac(panel+WORLD_TEXT_REVEAL_TASK);
+func_020a98f4(panel+WORLD_TEXT_REVEAL_TASK);
+*(int*)(*(u8**)(panel+WORLD_TEXT_SURFACE)+0x4c)=0x2bc000;
+*(int*)(*(u8**)(panel+WORLD_TEXT_SURFACE)+0x44)=(128-textWidth/2)<<12;
+*(int*)(*(u8**)(panel+WORLD_TEXT_SURFACE)+0x48)=0x2000;
+*(u16*)(panel+WORLD_TEXT_FLAGS)|=1;
 break;
-case 4:
-func_020a994c(p+12);
-width=index-100;
-func_020a9610(p+0x40,*(void**)p,(void*)width,*(void**)(p+4),128,zero);
-width=func_020a9738(**(void***)(p+0x40),(u16)width);
-func_020a98ac(p+12);
-*(int*)(*(u8**)(p+4)+0x4c)=0x2bc000;
-*(int*)(*(u8**)(p+4)+0x44)=(128-width/2)<<12;
-*(int*)(*(u8**)(p+4)+0x48)=0xb2000;
-*(u16*)(p+0x5c)|=1;
+case WORLD_TEXT_CAMP_MESSAGE:
+func_020a994c(panel+WORLD_TEXT_REVEAL_TASK);
+textWidth=messageIndex-100;
+func_020a9610(panel+WORLD_TEXT_CURSOR,*(void**)panel,(void*)textWidth,*(void**)(panel+WORLD_TEXT_SURFACE),128,zero);
+textWidth=func_020a9738(**(void***)(panel+WORLD_TEXT_CURSOR),(u16)textWidth);
+func_020a98ac(panel+WORLD_TEXT_REVEAL_TASK);
+*(int*)(*(u8**)(panel+WORLD_TEXT_SURFACE)+0x4c)=0x2bc000;
+*(int*)(*(u8**)(panel+WORLD_TEXT_SURFACE)+0x44)=(128-textWidth/2)<<12;
+*(int*)(*(u8**)(panel+WORLD_TEXT_SURFACE)+0x48)=0xb2000;
+*(u16*)(panel+WORLD_TEXT_FLAGS)|=1;
 break;
-case 6:
-*(void**)(p+4)=func_020a84b8(5,1);
-func_020a8810(*(void**)(p+4),16);
-*(void**)p=func_020a94b8(data_0214fe90);
-func_020a9610(p+0x40,*(void**)p,(void*)1,*(void**)(p+4),zero,zero);
+case WORLD_TEXT_POINT_OVERLAY:
+*(void**)(panel+WORLD_TEXT_SURFACE)=func_020a84b8(5,1);
+func_020a8810(*(void**)(panel+WORLD_TEXT_SURFACE),16);
+*(void**)panel=func_020a94b8(data_0214fe90);
+func_020a9610(panel+WORLD_TEXT_CURSOR,*(void**)panel,(void*)1,*(void**)(panel+WORLD_TEXT_SURFACE),zero,zero);
 break;
-case 7:
-*(void**)(p+4)=func_020a84b8(5,4);
-func_020a8810(*(void**)(p+4),7);
-*(void**)p=func_020a94b8(data_0214fea0);
-func_020a9610(p+0x40,*(void**)p,(void*)1,*(void**)(p+4),zero,zero);
-*(int*)(*(u8**)(p+4)+0x4c)=0x2bc000;
-*(int*)(*(u8**)(p+4)+0x44)=0xf000;
-*(int*)(*(u8**)(p+4)+0x48)=0x3a000;
+case WORLD_TEXT_TIME_HELP:
+*(void**)(panel+WORLD_TEXT_SURFACE)=func_020a84b8(5,4);
+func_020a8810(*(void**)(panel+WORLD_TEXT_SURFACE),7);
+*(void**)panel=func_020a94b8(data_0214fea0);
+func_020a9610(panel+WORLD_TEXT_CURSOR,*(void**)panel,(void*)1,*(void**)(panel+WORLD_TEXT_SURFACE),zero,zero);
+*(int*)(*(u8**)(panel+WORLD_TEXT_SURFACE)+0x4c)=0x2bc000;
+*(int*)(*(u8**)(panel+WORLD_TEXT_SURFACE)+0x44)=0xf000;
+*(int*)(*(u8**)(panel+WORLD_TEXT_SURFACE)+0x48)=0x3a000;
 break;
 }
 }
