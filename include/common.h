@@ -75,6 +75,11 @@ enum BattleHitResolutionLayout {
 
 /* Battle actor footprint occupies one cell, two columns, two rows, or a 2x2 block. */
 /* Restore displaced combatants, wait for movement, then resolve landing traps. */
+/* Presence of surviving party/enemy actors selects the post-action flow. */
+enum BattleSurvivorMode {
+    BATTLE_SURVIVORS_PARTY_ONLY = 0, BATTLE_SURVIVORS_NO_PARTY = 1,
+    BATTLE_SURVIVORS_BOTH = 2
+};
 enum BattleRestoreLayout {
     BATTLE_RESTORE_PHASE = 0x3c, BATTLE_RESTORE_TRAP_PHASE = 0x9c,
     BATTLE_RESTORE_DELAY = 0x9d, BATTLE_RESTORE_MOVEMENT = 0x13ee,
