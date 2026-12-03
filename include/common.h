@@ -17,6 +17,16 @@ typedef int BOOL;
 
 /* Buffered file reader uses 2 KiB sectors and a vtable-backed destination queue. */
 /* Event script tasks retain raw offsets where related object types remain unknown. */
+enum AudioStreamPlayerLayout {
+    AUDIO_PLAYER_STATE = 1,
+    AUDIO_PLAYER_MODE = 2,
+    AUDIO_PLAYER_MAX_CHANNELS = 3,
+    AUDIO_PLAYER_DECODER = 4,
+    AUDIO_PLAYER_READER = 8,
+    AUDIO_PLAYER_OUTPUT = 0xc,
+    AUDIO_PLAYER_CHUNK_SAMPLES = 0x48
+};
+
 enum EventScriptTaskLayout {
     EVENT_TASK_SCRIPT = 0x14,
     EVENT_TASK_DELAY = 0x18,
