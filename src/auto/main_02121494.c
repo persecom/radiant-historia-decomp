@@ -450,82 +450,83 @@ interpolate:
  out[1]=(b*scale+((pos*(d-b))>>12))>>shift;
 }
 
-void func_02121de0(void *out, u32 pos, void *descArg, void *dataArg){
-s32 *m=out;
-u32 *desc=descArg;
-u8 *data=dataArg;
-u32 flags=desc[0],offset=desc[1];
-s32 index=(s32)pos>>12;
-u32 ofs2,ofs1;
-u16 *p=(u16 *)(data+offset);
-ofs1=*(u32 *)(data+12);ofs2=*(u32 *)(data+16);
-u32 end,rem,other;
-if(!(flags&0xc0000000))goto direct;
-end=(flags&0x1fff0000)>>16;
-if(flags&0x40000000){
-if(index&1){
-if((u32)index>end){index=(end>>1)+1;goto direct;}
-other=(u32)index>>1;goto half;
+/* Sample a compressed rotation track, blending skipped frames and rebuilding the third row when needed. */
+void func_02121de0(void *rotationOut, u32 frameFx12, void *trackArg, void *animationArg){
+s32 *rotation=rotationOut;
+AnimationRotationTrack *track=trackArg;
+u8 *animation=animationArg;
+u32 flags=track->flags,keyIndicesOffset=track->keyIndicesOffset;
+s32 keyIndex=(s32)frameFx12>>12;
+u32 packedTableOffset,pivotTableOffset;
+u16 *keyIndices=(u16 *)(animation+keyIndicesOffset);
+pivotTableOffset=*(u32 *)(animation+12);packedTableOffset=*(u32 *)(animation+16);
+u32 lastSampledFrame,frameRemainder,otherKeyIndex;
+if(!(flags&ANIMATION_TRACK_STEP_MASK))goto decodeDirect;
+lastSampledFrame=(flags&ANIMATION_TRACK_LAST_FRAME_MASK)>>16;
+if(flags&ANIMATION_TRACK_STEP_2){
+if(keyIndex&1){
+if((u32)keyIndex>lastSampledFrame){keyIndex=(lastSampledFrame>>1)+1;goto decodeDirect;}
+otherKeyIndex=(u32)keyIndex>>1;goto blendHalf;
 }
-index=(u32)index>>1;goto direct;
+keyIndex=(u32)keyIndex>>1;goto decodeDirect;
 }
-rem=index&3;
-if(rem){
-if((u32)index>end){index=(end>>2)+rem;goto direct;}
-if(index&1){
-s32 tmp[9];u32 cross=0;
-if(index&2){other=(u32)index>>2;index=other+1;}
-else{index=(u32)index>>2;other=index+1;}
-cross|=func_0212251c(m,data+ofs1,data+ofs2,p[index]);
-cross|=func_0212251c(tmp,data+ofs1,data+ofs2,p[other]);
-m[0]=tmp[0]+m[0]*3;
-m[1]=tmp[1]+m[1]*3;
-m[2]=tmp[2]+m[2]*3;
-m[3]=tmp[3]+m[3]*3;
-m[4]=tmp[4]+m[4]*3;
-m[5]=tmp[5]+m[5]*3;
-func_02002274(m,m);func_02002274(m+3,m+3);
-if(!cross){m[6]=tmp[6]+m[6]*3;
-m[7]=tmp[7]+m[7]*3;
-m[8]=tmp[8]+m[8]*3;func_02002274(m+6,m+6);}else {Mtx33_02121 *a=(Mtx33_02121 *)m;
-s32 _12=a->_12,_00=a->_00,_10=a->_10,_02=a->_02,_01=a->_01,_11=a->_11;
-a->_20=(_01*_12-_02*_11)>>12;
-a->_21=(_02*_10-_00*_12)>>12;
-a->_22=(_00*_11-_01*_10)>>12;
-}
-return;
-}
-other=(u32)index>>2;goto half;
-}
-index=(u32)index>>2;goto direct;
-half:{
-s32 tmp[9];u32 cross=0;
-cross|=func_0212251c(m,data+ofs1,data+ofs2,p[other]);
-cross|=func_0212251c(tmp,data+ofs1,data+ofs2,(p+other)[1]);
-m[0]=m[0]+tmp[0];
-m[1]=m[1]+tmp[1];
-m[2]=m[2]+tmp[2];
-m[3]=m[3]+tmp[3];
-m[4]=m[4]+tmp[4];
-m[5]=m[5]+tmp[5];
-func_02002274(m,m);func_02002274(m+3,m+3);
-if(!cross){m[6]=m[6]+tmp[6];
-m[7]=m[7]+tmp[7];
-m[8]=m[8]+tmp[8];func_02002274(m+6,m+6);}else {Mtx33_02121 *a=(Mtx33_02121 *)m;
-s32 _12=a->_12,_00=a->_00,_10=a->_10,_02=a->_02,_01=a->_01,_11=a->_11;
-a->_20=(_01*_12-_02*_11)>>12;
-a->_21=(_02*_10-_00*_12)>>12;
-a->_22=(_00*_11-_01*_10)>>12;
+frameRemainder=keyIndex&3;
+if(frameRemainder){
+if((u32)keyIndex>lastSampledFrame){keyIndex=(lastSampledFrame>>2)+frameRemainder;goto decodeDirect;}
+if(keyIndex&1){
+s32 otherRotation[9];u32 needsCrossProduct=0;
+if(keyIndex&2){otherKeyIndex=(u32)keyIndex>>2;keyIndex=otherKeyIndex+1;}
+else{keyIndex=(u32)keyIndex>>2;otherKeyIndex=keyIndex+1;}
+needsCrossProduct|=func_0212251c(rotation,animation+pivotTableOffset,animation+packedTableOffset,keyIndices[keyIndex]);
+needsCrossProduct|=func_0212251c(otherRotation,animation+pivotTableOffset,animation+packedTableOffset,keyIndices[otherKeyIndex]);
+rotation[0]=otherRotation[0]+rotation[0]*3;
+rotation[1]=otherRotation[1]+rotation[1]*3;
+rotation[2]=otherRotation[2]+rotation[2]*3;
+rotation[3]=otherRotation[3]+rotation[3]*3;
+rotation[4]=otherRotation[4]+rotation[4]*3;
+rotation[5]=otherRotation[5]+rotation[5]*3;
+func_02002274(rotation,rotation);func_02002274(rotation+3,rotation+3);
+if(!needsCrossProduct){rotation[6]=otherRotation[6]+rotation[6]*3;
+rotation[7]=otherRotation[7]+rotation[7]*3;
+rotation[8]=otherRotation[8]+rotation[8]*3;func_02002274(rotation+6,rotation+6);}else {Mtx33_02121 *matrix=(Mtx33_02121 *)rotation;
+s32 _12=matrix->_12,_00=matrix->_00,_10=matrix->_10,_02=matrix->_02,_01=matrix->_01,_11=matrix->_11;
+matrix->_20=(_01*_12-_02*_11)>>12;
+matrix->_21=(_02*_10-_00*_12)>>12;
+matrix->_22=(_00*_11-_01*_10)>>12;
 }
 return;
 }
-direct:
-if(func_0212251c(m,data+ofs1,data+ofs2,p[index])){Mtx33_02121 *a=(Mtx33_02121 *)m;
-s32 _12=a->_12,_00=a->_00,_10=a->_10,_02=a->_02,_01=a->_01,_11=a->_11;
-a->_20=(_01*_12-_02*_11)>>12;
-a->_21=(_02*_10-_00*_12)>>12;
-a->_22=(_00*_11-_01*_10)>>12;
+otherKeyIndex=(u32)keyIndex>>2;goto blendHalf;
 }
-else func_02002274(m+6,m+6);
+keyIndex=(u32)keyIndex>>2;goto decodeDirect;
+blendHalf:{
+s32 otherRotation[9];u32 needsCrossProduct=0;
+needsCrossProduct|=func_0212251c(rotation,animation+pivotTableOffset,animation+packedTableOffset,keyIndices[otherKeyIndex]);
+needsCrossProduct|=func_0212251c(otherRotation,animation+pivotTableOffset,animation+packedTableOffset,(keyIndices+otherKeyIndex)[1]);
+rotation[0]=rotation[0]+otherRotation[0];
+rotation[1]=rotation[1]+otherRotation[1];
+rotation[2]=rotation[2]+otherRotation[2];
+rotation[3]=rotation[3]+otherRotation[3];
+rotation[4]=rotation[4]+otherRotation[4];
+rotation[5]=rotation[5]+otherRotation[5];
+func_02002274(rotation,rotation);func_02002274(rotation+3,rotation+3);
+if(!needsCrossProduct){rotation[6]=rotation[6]+otherRotation[6];
+rotation[7]=rotation[7]+otherRotation[7];
+rotation[8]=rotation[8]+otherRotation[8];func_02002274(rotation+6,rotation+6);}else {Mtx33_02121 *matrix=(Mtx33_02121 *)rotation;
+s32 _12=matrix->_12,_00=matrix->_00,_10=matrix->_10,_02=matrix->_02,_01=matrix->_01,_11=matrix->_11;
+matrix->_20=(_01*_12-_02*_11)>>12;
+matrix->_21=(_02*_10-_00*_12)>>12;
+matrix->_22=(_00*_11-_01*_10)>>12;
+}
+return;
+}
+decodeDirect:
+if(func_0212251c(rotation,animation+pivotTableOffset,animation+packedTableOffset,keyIndices[keyIndex])){Mtx33_02121 *matrix=(Mtx33_02121 *)rotation;
+s32 _12=matrix->_12,_00=matrix->_00,_10=matrix->_10,_02=matrix->_02,_01=matrix->_01,_11=matrix->_11;
+matrix->_20=(_01*_12-_02*_11)>>12;
+matrix->_21=(_02*_10-_00*_12)>>12;
+matrix->_22=(_00*_11-_01*_10)>>12;
+}
+else func_02002274(rotation+6,rotation+6);
 }
 
