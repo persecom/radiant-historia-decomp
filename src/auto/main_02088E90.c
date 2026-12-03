@@ -19,60 +19,61 @@ void *func_021092d8(void *);
 s32 func_02092994(void *,s32);
 s32 func_02109444(void *);
 void func_021093b0(void *);
+/* Load per-character battle tricks from UserTrick.csv, retaining entries with usable actions. */
 void func_02088e90(void)
 {
-  void *file = func_021092d8(data_021485f0);
-  s16 i;
-  for (i = 0; i < 8; i++)
+  void *csv = func_021092d8(data_021485f0);
+  s16 groupIndex;
+  for (groupIndex = 0; groupIndex < USER_TRICK_GROUP_COUNT; groupIndex++)
   {
-    data_0216010c[(i * 0x844) + 0x650] = 0;
+    data_0216010c[(groupIndex * USER_TRICK_GROUP_STRIDE) + USER_TRICK_COUNT] = 0;
   }
 
   do
   {
-    s16 group = func_02092994(file, 0);
-    if (group > 0)
+    s16 groupId = func_02092994(csv, 0);
+    if (groupId > 0)
     {
-      s32 off = ((s16) (group - 1)) * 0x844;
-      unsigned char index = data_0216010c[off + 0x650];
-      *((s16 *) (((data_0216010c + off) + (index << 6)) + 0x690)) = (u8) func_02092994(file, 0);
-      *((u8 *) (((data_0216010c + off) + (index << 6)) + 0x654)) = func_02092994(file, 0);
-      *((s16 *) (((data_0216010c + off) + (index << 6)) + 0x656)) = func_02092994(file, 0);
-      *((s16 *) (((data_0216010c + off) + (index << 6)) + 0x658)) = func_02092994(file, 0);
-      *((u8 *) (((data_0216010c + off) + (index << 6)) + 0x65a)) = func_02092994(file, 0);
-      *((u8 *) (((data_0216010c + off) + (index << 6)) + 0x65b)) = func_02092994(file, 0);
-      *((s16 *) (((data_0216010c + off) + (index << 6)) + 0x66a)) = func_02092994(file, 0);
-      *((s16 *) (((data_0216010c + off) + (index << 6)) + 0x66c)) = func_02092994(file, 0);
-      *((s8 *) (((data_0216010c + off) + (index << 6)) + 0x66e)) = func_02092994(file, 0);
-      *((s16 *) (((data_0216010c + off) + (index << 6)) + 0x670)) = func_02092994(file, 0);
-      *((u8 *) (((data_0216010c + off) + (index << 6)) + 0x668)) = func_02092994(file, 0);
-      *((s32 *) (((data_0216010c + off) + (index << 6)) + 0x65c)) = func_02092994(file, 0);
-      *((s16 *) (((data_0216010c + off) + (index << 6)) + 0x658)) = func_02092994(file, 0);
-      *((s16 *) (((data_0216010c + off) + ((((((((((index & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) << 6)) + 0x656)) = func_02092994(file, 0);
-      func_02092994(file, 0);
-      *((u8 *) (((data_0216010c + off) + (index << 6)) + 0x672)) = func_02092994(file, 0);
-      *((u8 *) (((data_0216010c + off) + (index << 6)) + 0x678)) = func_02092994(file, 0);
-      *((s16 *) (((off + data_0216010c) + (index << 6)) + 0x68c)) = func_02092994(file, 0);
-      *((u8 *) (((data_0216010c + off) + (index << 6)) + 0x68e)) = func_02092994(file, 0);
-      *((s16 *) (((data_0216010c + off) + (index << 6)) + 0x674)) = func_02092994(file, 0);
-      *((s16 *) (((data_0216010c + off) + (index << 6)) + 0x676)) = func_02092994(file, 0);
-      *((s16 *) (((data_0216010c + off) + (index << 6)) + 0x67a)) = func_02092994(file, 0);
-      *((u8 *) (((data_0216010c + off) + (index << 6)) + 0x67c)) = func_02092994(file, 0);
-      if ((*((s16 *) (((data_0216010c + off) + (index << 6)) + 0x670))) > 0)
+      s32 groupOffset = ((s16) (groupId - 1)) * USER_TRICK_GROUP_STRIDE;
+      unsigned char trickIndex = data_0216010c[groupOffset + USER_TRICK_COUNT];
+      *((s16 *) (((data_0216010c + groupOffset) + (trickIndex << USER_TRICK_ENTRY_SHIFT)) + 0x690)) = (u8) func_02092994(csv, 0);
+      *((u8 *) (((data_0216010c + groupOffset) + (trickIndex << USER_TRICK_ENTRY_SHIFT)) + 0x654)) = func_02092994(csv, 0);
+      *((s16 *) (((data_0216010c + groupOffset) + (trickIndex << USER_TRICK_ENTRY_SHIFT)) + 0x656)) = func_02092994(csv, 0);
+      *((s16 *) (((data_0216010c + groupOffset) + (trickIndex << USER_TRICK_ENTRY_SHIFT)) + 0x658)) = func_02092994(csv, 0);
+      *((u8 *) (((data_0216010c + groupOffset) + (trickIndex << USER_TRICK_ENTRY_SHIFT)) + 0x65a)) = func_02092994(csv, 0);
+      *((u8 *) (((data_0216010c + groupOffset) + (trickIndex << USER_TRICK_ENTRY_SHIFT)) + 0x65b)) = func_02092994(csv, 0);
+      *((s16 *) (((data_0216010c + groupOffset) + (trickIndex << USER_TRICK_ENTRY_SHIFT)) + 0x66a)) = func_02092994(csv, 0);
+      *((s16 *) (((data_0216010c + groupOffset) + (trickIndex << USER_TRICK_ENTRY_SHIFT)) + 0x66c)) = func_02092994(csv, 0);
+      *((s8 *) (((data_0216010c + groupOffset) + (trickIndex << USER_TRICK_ENTRY_SHIFT)) + 0x66e)) = func_02092994(csv, 0);
+      *((s16 *) (((data_0216010c + groupOffset) + (trickIndex << USER_TRICK_ENTRY_SHIFT)) + 0x670)) = func_02092994(csv, 0);
+      *((u8 *) (((data_0216010c + groupOffset) + (trickIndex << USER_TRICK_ENTRY_SHIFT)) + 0x668)) = func_02092994(csv, 0);
+      *((s32 *) (((data_0216010c + groupOffset) + (trickIndex << USER_TRICK_ENTRY_SHIFT)) + 0x65c)) = func_02092994(csv, 0);
+      *((s16 *) (((data_0216010c + groupOffset) + (trickIndex << USER_TRICK_ENTRY_SHIFT)) + 0x658)) = func_02092994(csv, 0);
+      *((s16 *) (((data_0216010c + groupOffset) + ((((((((((trickIndex & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) << USER_TRICK_ENTRY_SHIFT)) + 0x656)) = func_02092994(csv, 0);
+      func_02092994(csv, 0);
+      *((u8 *) (((data_0216010c + groupOffset) + (trickIndex << USER_TRICK_ENTRY_SHIFT)) + 0x672)) = func_02092994(csv, 0);
+      *((u8 *) (((data_0216010c + groupOffset) + (trickIndex << USER_TRICK_ENTRY_SHIFT)) + 0x678)) = func_02092994(csv, 0);
+      *((s16 *) (((groupOffset + data_0216010c) + (trickIndex << USER_TRICK_ENTRY_SHIFT)) + 0x68c)) = func_02092994(csv, 0);
+      *((u8 *) (((data_0216010c + groupOffset) + (trickIndex << USER_TRICK_ENTRY_SHIFT)) + 0x68e)) = func_02092994(csv, 0);
+      *((s16 *) (((data_0216010c + groupOffset) + (trickIndex << USER_TRICK_ENTRY_SHIFT)) + 0x674)) = func_02092994(csv, 0);
+      *((s16 *) (((data_0216010c + groupOffset) + (trickIndex << USER_TRICK_ENTRY_SHIFT)) + 0x676)) = func_02092994(csv, 0);
+      *((s16 *) (((data_0216010c + groupOffset) + (trickIndex << USER_TRICK_ENTRY_SHIFT)) + 0x67a)) = func_02092994(csv, 0);
+      *((u8 *) (((data_0216010c + groupOffset) + (trickIndex << USER_TRICK_ENTRY_SHIFT)) + 0x67c)) = func_02092994(csv, 0);
+      if ((*((s16 *) (((data_0216010c + groupOffset) + (trickIndex << USER_TRICK_ENTRY_SHIFT)) + 0x670))) > 0)
       {
-        data_0216010c[off + 0x650]++;
+        data_0216010c[groupOffset + USER_TRICK_COUNT]++;
       }
       else
-        if ((*((s8 *) (((data_0216010c + off) + (index << 6)) + 0x66e))) >= 2)
+        if ((*((s8 *) (((data_0216010c + groupOffset) + (trickIndex << USER_TRICK_ENTRY_SHIFT)) + 0x66e))) >= 2)
       {
-        data_0216010c[off + 0x650]++;
+        data_0216010c[groupOffset + USER_TRICK_COUNT]++;
       }
     }
   }
-  while (func_02109444(file));
-  if (file)
+  while (func_02109444(csv));
+  if (csv)
   {
-    func_021093b0(file);
+    func_021093b0(csv);
   }
 }
 
