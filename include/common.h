@@ -15,6 +15,16 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Rotation tracks store a flags word followed by the key-index stream offset. */
+typedef struct {
+    u32 flags;
+    u32 keyIndicesOffset;
+} AnimationRotationTrack;
+#define ANIMATION_TRACK_STEP_MASK 0xc0000000u
+#define ANIMATION_TRACK_STEP_2 0x40000000u
+#define ANIMATION_TRACK_LAST_FRAME_MASK 0x1fff0000u
+
+
 typedef struct Unk_020895a0 {
     s32 unk0;
     s32 unk4;
