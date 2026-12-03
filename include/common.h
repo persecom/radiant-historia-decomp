@@ -15,6 +15,43 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Partial layouts used when applying a healing item from the inventory. */
+    struct InventoryHealingCharacter {
+        u8 unk_00[0x10];
+        u16 hp;
+        u16 maxHp;
+        u16 mp;
+        u16 maxMp;
+        u8 unk_18[0xc];
+        s16 bonusHp;
+        s16 bonusMp;
+    };
+    struct InventoryHealingItem {
+        u16 id;
+        u8 count;
+        u8 unk_03[3];
+        s16 recoveryIndex;
+        s16 effect;
+        u8 target;
+        u8 unk_0b[0x59];
+    };
+    struct InventoryHealingMenu {
+        u8 unk_00[0x44];
+        u8 *state;
+        u8 unk_48[0x5cc];
+        u8 partyCount;
+        u8 unk_615[0x4ac2];
+        u8 selectedItem;
+        u8 unk_50d8[6];
+        u8 targetIndex;
+        u8 unk_50df[0x2a3];
+        s16 flags;
+        u8 unk_5384[0x1ec];
+        struct InventoryHealingItem items[1];
+    };
+
+enum InventoryHealingEffect { INVENTORY_HEAL_HP = 501, INVENTORY_HEAL_MP = 502, INVENTORY_HEAL_PARTY = 12 };
+
 /* Animated battle popup node offsets; the linked-list link follows the delay. */
 enum BattlePopupLayout {
     BATTLE_POPUP_KIND = 0x0c, BATTLE_POPUP_AGE = 0x10,
