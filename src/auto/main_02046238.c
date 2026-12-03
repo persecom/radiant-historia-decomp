@@ -348,30 +348,31 @@ void func_02046b6c(void) {
 }
 
 void func_02046bcc(void) {
-u8 *node; u8 *outer; u8 *list; u8 *inner;
-if(!gFieldMgr) return;
-while(*(u32 *)(data_02160204+0xe8)) func_02047490();
-if(!data_02160204[0x7a]) {
-func_0210da14(gFieldMgr);func_0210db10(gFieldMgr+0x14);
-}
-while((node=*(u8 **)(gFieldMgr+136))!=0) { linked_list_remove(gFieldMgr+136,node); if(node) func_0210c5dc(node); }
-while((node=*(u8 **)(gFieldMgr+148))!=0) { linked_list_remove(gFieldMgr+148,node); if(node) func_0210c5dc(node); }
-while((outer=*(u8 **)(gFieldMgr+0xa0))!=0) {
-linked_list_remove(gFieldMgr+0xa0,outer);
-list=*(u8 **)outer;
-if(list) {
-while((inner=*(u8 **)list)!=0) {
-linked_list_remove(list,inner); if(inner) func_0210c5dc(inner);
-}
-}
-if(*(u8 **)outer) {func_0210c5dc(*(u8 **)outer); *(u8 **)outer=0;}
-if(outer) func_0210c5dc(outer);
-}
-while((node=*(u8 **)(gFieldMgr+172))!=0) { linked_list_remove(gFieldMgr+172,node); if(node) func_0210c5dc(node); }
-while((node=*(u8 **)(gFieldMgr+184))!=0) { linked_list_remove(gFieldMgr+184,node); if(node) func_0210c5dc(node); }
-while((node=*(u8 **)(gFieldMgr+196))!=0) { linked_list_remove(gFieldMgr+196,node); if(node) func_0210c5dc(node); }
-while((node=*(u8 **)(gFieldMgr+220))!=0) { linked_list_remove(gFieldMgr+220,node); if(node) func_0210c5dc(node); }
-func_020789ec();
-if(gFieldMgr) {func_0210c5dc(gFieldMgr);gFieldMgr=0;}
+    /* Remove field tasks and free the manager's actors, owned lists, and list entries. */
+    u8 *entry; u8 *listOwner; u8 *ownedList; u8 *ownedEntry;
+    if (!gFieldMgr) return;
+    while (*(u32 *)(data_02160204 + FIELD_STATE_ACTORS)) func_02047490();
+    if (!data_02160204[FIELD_STATE_KEEP_TASKS]) {
+        func_0210da14(gFieldMgr); func_0210db10(gFieldMgr + FIELD_MANAGER_SECOND_TASK);
+    }
+    while ((entry = *(u8 **)(gFieldMgr + FIELD_MANAGER_LIST_88)) != 0) { linked_list_remove(gFieldMgr + FIELD_MANAGER_LIST_88, entry); if (entry) func_0210c5dc(entry); }
+    while ((entry = *(u8 **)(gFieldMgr + FIELD_MANAGER_LIST_94)) != 0) { linked_list_remove(gFieldMgr + FIELD_MANAGER_LIST_94, entry); if (entry) func_0210c5dc(entry); }
+    while ((listOwner = *(u8 **)(gFieldMgr + FIELD_MANAGER_NESTED_LISTS)) != 0) {
+        linked_list_remove(gFieldMgr + FIELD_MANAGER_NESTED_LISTS, listOwner);
+        ownedList = *(u8 **)listOwner;
+        if (ownedList) {
+            while ((ownedEntry = *(u8 **)ownedList) != 0) {
+                linked_list_remove(ownedList, ownedEntry); if (ownedEntry) func_0210c5dc(ownedEntry);
+            }
+        }
+        if (*(u8 **)listOwner) { func_0210c5dc(*(u8 **)listOwner); *(u8 **)listOwner = 0; }
+        if (listOwner) func_0210c5dc(listOwner);
+    }
+    while ((entry = *(u8 **)(gFieldMgr + FIELD_MANAGER_LIST_AC)) != 0) { linked_list_remove(gFieldMgr + FIELD_MANAGER_LIST_AC, entry); if (entry) func_0210c5dc(entry); }
+    while ((entry = *(u8 **)(gFieldMgr + FIELD_MANAGER_LIST_B8)) != 0) { linked_list_remove(gFieldMgr + FIELD_MANAGER_LIST_B8, entry); if (entry) func_0210c5dc(entry); }
+    while ((entry = *(u8 **)(gFieldMgr + FIELD_MANAGER_LIST_C4)) != 0) { linked_list_remove(gFieldMgr + FIELD_MANAGER_LIST_C4, entry); if (entry) func_0210c5dc(entry); }
+    while ((entry = *(u8 **)(gFieldMgr + FIELD_MANAGER_LIST_DC)) != 0) { linked_list_remove(gFieldMgr + FIELD_MANAGER_LIST_DC, entry); if (entry) func_0210c5dc(entry); }
+    func_020789ec();
+    if (gFieldMgr) { func_0210c5dc(gFieldMgr); gFieldMgr = 0; }
 }
 
