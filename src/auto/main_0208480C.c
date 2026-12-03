@@ -115,38 +115,47 @@ void func_02084a70(UnkNode_02084a70 *arg0) {
 
 /* Open the page selected in the main menu grid and reset its text and party selection. */
 void func_02084b54(void) {
-u8 *menuState=data_0216010c;
-s32 reload=1;
-menuState[MAIN_MENU_PAGE]=((s8)menuState[MAIN_MENU_CURSOR_ROW]*2+1)+(s8)menuState[MAIN_MENU_CURSOR_COLUMN];
-data_0216010c[MAIN_MENU_PARTY_SELECTION]=0;
-func_0210d27c(11);
-func_020a994c(data_0216010c+MAIN_MENU_TEXT_FIRST);func_020a994c(data_0216010c+MAIN_MENU_TEXT_SECOND);func_020a994c(data_0216010c+MAIN_MENU_TEXT_THIRD);
-if(data_0216010c[MAIN_MENU_PAGE]==1){
-if(!*(u32 *)(data_0216010c+MAIN_MENU_PAGE_STATE))func_02080dc4();
-func_02089bb0(0,reload);
-func_02092010(reload,(u16)((s8)menuState[MAIN_MENU_CURSOR_COLUMN]+(s8)menuState[MAIN_MENU_CURSOR_ROW]*2));
-}
-else if(data_0216010c[MAIN_MENU_PAGE]==2) {
-if(!*(u32 *)(data_0216010c+MAIN_MENU_PAGE_STATE))func_0207d3d8();
-func_02080b58((u8)func_02085128(data_0216010c[MAIN_MENU_PARTY_SELECTION]));
-func_02092010(1,(u16)((s8)menuState[MAIN_MENU_CURSOR_COLUMN]+(s8)menuState[MAIN_MENU_CURSOR_ROW]*2));
-}
-else if(data_0216010c[MAIN_MENU_PAGE]==3) {
-if(!*(u32 *)(data_0216010c+MAIN_MENU_PAGE_STATE))func_02085f50();
-func_02080b58((u8)func_02085128(data_0216010c[MAIN_MENU_PARTY_SELECTION]));
-func_02092010(1,(u16)((s8)menuState[MAIN_MENU_CURSOR_COLUMN]+(s8)menuState[MAIN_MENU_CURSOR_ROW]*2));
-}
-else if(data_0216010c[MAIN_MENU_PAGE]==4) {
-if(!*(u32 *)(data_0216010c+MAIN_MENU_PAGE_STATE))func_02085240();
-func_02080b58((u8)func_02085128(data_0216010c[MAIN_MENU_PARTY_SELECTION]));
-func_02092010(1,(u16)((s8)menuState[MAIN_MENU_CURSOR_COLUMN]+(s8)menuState[MAIN_MENU_CURSOR_ROW]*2));
-}
-else if(data_0216010c[MAIN_MENU_PAGE]==5) {
-if(!*(u32 *)(data_0216010c+MAIN_MENU_PAGE_STATE))func_02087e90();
-func_02080b58((u8)func_02085128(data_0216010c[MAIN_MENU_PARTY_SELECTION]));
-func_02092010(1,(u16)((s8)menuState[MAIN_MENU_CURSOR_COLUMN]+(s8)menuState[MAIN_MENU_CURSOR_ROW]*2));
-}
-else if(data_0216010c[MAIN_MENU_PAGE]==6)func_0208a4f8();
+    u8 *menuState = data_0216010c;
+    s32 reload = 1;
+    menuState[MAIN_MENU_PAGE] =
+        ((s8)menuState[MAIN_MENU_CURSOR_ROW] * 2 + 1) + (s8)menuState[MAIN_MENU_CURSOR_COLUMN];
+    data_0216010c[MAIN_MENU_PARTY_SELECTION] = 0;
+    func_0210d27c(11);
+    func_020a994c(data_0216010c + MAIN_MENU_TEXT_FIRST);
+    func_020a994c(data_0216010c + MAIN_MENU_TEXT_SECOND);
+    func_020a994c(data_0216010c + MAIN_MENU_TEXT_THIRD);
+    if (data_0216010c[MAIN_MENU_PAGE] == 1) {
+        if (!*(u32 *)(data_0216010c + MAIN_MENU_PAGE_STATE))
+            func_02080dc4();
+        func_02089bb0(0, reload);
+        func_02092010(reload, (u16)((s8)menuState[MAIN_MENU_CURSOR_COLUMN] +
+                                    (s8)menuState[MAIN_MENU_CURSOR_ROW] * 2));
+    } else if (data_0216010c[MAIN_MENU_PAGE] == 2) {
+        if (!*(u32 *)(data_0216010c + MAIN_MENU_PAGE_STATE))
+            func_0207d3d8();
+        func_02080b58((u8)func_02085128(data_0216010c[MAIN_MENU_PARTY_SELECTION]));
+        func_02092010(1, (u16)((s8)menuState[MAIN_MENU_CURSOR_COLUMN] +
+                               (s8)menuState[MAIN_MENU_CURSOR_ROW] * 2));
+    } else if (data_0216010c[MAIN_MENU_PAGE] == 3) {
+        if (!*(u32 *)(data_0216010c + MAIN_MENU_PAGE_STATE))
+            func_02085f50();
+        func_02080b58((u8)func_02085128(data_0216010c[MAIN_MENU_PARTY_SELECTION]));
+        func_02092010(1, (u16)((s8)menuState[MAIN_MENU_CURSOR_COLUMN] +
+                               (s8)menuState[MAIN_MENU_CURSOR_ROW] * 2));
+    } else if (data_0216010c[MAIN_MENU_PAGE] == 4) {
+        if (!*(u32 *)(data_0216010c + MAIN_MENU_PAGE_STATE))
+            func_02085240();
+        func_02080b58((u8)func_02085128(data_0216010c[MAIN_MENU_PARTY_SELECTION]));
+        func_02092010(1, (u16)((s8)menuState[MAIN_MENU_CURSOR_COLUMN] +
+                               (s8)menuState[MAIN_MENU_CURSOR_ROW] * 2));
+    } else if (data_0216010c[MAIN_MENU_PAGE] == 5) {
+        if (!*(u32 *)(data_0216010c + MAIN_MENU_PAGE_STATE))
+            func_02087e90();
+        func_02080b58((u8)func_02085128(data_0216010c[MAIN_MENU_PARTY_SELECTION]));
+        func_02092010(1, (u16)((s8)menuState[MAIN_MENU_CURSOR_COLUMN] +
+                               (s8)menuState[MAIN_MENU_CURSOR_ROW] * 2));
+    } else if (data_0216010c[MAIN_MENU_PAGE] == 6)
+        func_0208a4f8();
 }
 
 void func_02084d70(void) {
