@@ -61,22 +61,23 @@ extern void func_0207b2c0(void);
 extern void func_0207c328(void);
 extern void func_0207ace8(u8 *);
 extern s32 func_0207ab34(u8 *);
-s32 func_020416d4(u8 *arg0)
+/* Dispatch available field actions from shoulder buttons, Y, or touch input and consume input while an action is active. */
+s32 func_020416d4(u8 *targetActor)
 {
-    u8 *r0;
-    u8 *r5;
-    s32 r6 = 0;
-    s32 r8 = (data_021628fa != 0) ? 1 : 0;
+    u8 *playerController;
+    u8 *playerActor;
+    s32 thirdActionActive = 0;
+    s32 touchActionsEnabled = (data_021628fa != 0) ? 1 : 0;
 
-    r0 = data_021600a8[1];
-    if (r0 == NULL) {
+    playerController = data_021600a8[1];
+    if (playerController == NULL) {
         return 0;
     }
-    r5 = *(u8 **)(r0 + 0x68);
-    if (r5 == NULL) {
+    playerActor = *(u8 **)(playerController + 0x68);
+    if (playerActor == NULL) {
         return 0;
     }
-    if (*(u32 *)(r5 + 0xac) & 0x800) {
+    if (*(u32 *)(playerActor + 0xac) & 0x800) {
         return 0;
     }
     if (func_02109754(3) == 1) {
@@ -95,12 +96,12 @@ s32 func_020416d4(u8 *arg0)
         return 1;
     }
     if (**(u8 **)(data_021600f0 + 0xc) != 0) {
-        r6 = 1;
+        thirdActionActive = 1;
     }
 
     if (*(u32 *)(data_02160200 + 0x34) & 0x8) {
-        s32 r7 = 0;
-        if ((data_021626a8 & 0x200) ||
+        s32 canUseTargetAction = 0;
+        if ((data_021626a8 & FIELD_INPUT_L) ||
             (func_02044c98() != 0 &&
              data_021628f8 != 0 &&
              *(u32 *)(data_021600a8[1] + 0xc) == 0 &&
@@ -108,37 +109,37 @@ s32 func_020416d4(u8 *arg0)
              !(*(u32 *)(*(u8 **)(data_021600a8[1] + 0x68) + 0xac) & 0x800) &&
              *(u32 *)(data_021600a8[1] + 0x10) == 0 &&
              *(u8 *)(data_02160204 + 0x7e) == 0) ||
-            (r8 != 0 && (*(u32 *)(r5 + 0xac) & 0x8000000))) {
+            (touchActionsEnabled != 0 && (*(u32 *)(playerActor + 0xac) & 0x8000000))) {
             if (func_0207ae24() != 0) {
-                r7 = 1;
-            } else if (arg0 != NULL) {
-                if (*(u16 *)(arg0 + 0x8e) == 0x13c5 ||
-                    (*(u16 *)(arg0 + 0x8e) == 0x14bf && (*(u32 *)(data_02160200 + 0x34) & 0x40))) {
-                    r7 = 1;
+                canUseTargetAction = 1;
+            } else if (targetActor != NULL) {
+                if (*(u16 *)(targetActor + 0x8e) == 0x13c5 ||
+                    (*(u16 *)(targetActor + 0x8e) == 0x14bf && (*(u32 *)(data_02160200 + 0x34) & 0x40))) {
+                    canUseTargetAction = 1;
                 }
             }
         }
-        if (r7 != 0) {
+        if (canUseTargetAction != 0) {
             if (func_0207ae24() == 1) {
                 func_0207c640();
                 return 1;
             }
-            if (r6 == 0 && arg0 != NULL) {
-                func_0207adbc(arg0);
+            if (thirdActionActive == 0 && targetActor != NULL) {
+                func_0207adbc(targetActor);
                 return 1;
             }
         }
     }
 
-    if (r6 != 0) {
-        if ((data_021626a8 & 0x100) || (r8 != 0 && (*(u32 *)(r5 + 0xac) & 0x800000))) {
+    if (thirdActionActive != 0) {
+        if ((data_021626a8 & FIELD_INPUT_R) || (touchActionsEnabled != 0 && (*(u32 *)(playerActor + 0xac) & 0x800000))) {
             func_0207c528();
         }
         return 1;
     }
 
     if (*(u32 *)(data_02160200 + 0x34) & 0x10) {
-        if ((data_021626a8 & 0x800) ||
+        if ((data_021626a8 & FIELD_INPUT_Y) ||
             (func_02044c98() != 0 &&
              data_021628f8 != 0 &&
              *(u32 *)(data_021600a8[1] + 0xc) == 0 &&
@@ -146,27 +147,27 @@ s32 func_020416d4(u8 *arg0)
              !(*(u32 *)(*(u8 **)(data_021600a8[1] + 0x68) + 0xac) & 0x800) &&
              *(u32 *)(data_021600a8[1] + 0x10) == 0 &&
              *(u8 *)(data_02160204 + 0x7e) == 0) ||
-            (r8 != 0 && (*(u32 *)(r5 + 0xac) & 0x400000))) {
+            (touchActionsEnabled != 0 && (*(u32 *)(playerActor + 0xac) & 0x400000))) {
             func_0207b2c0();
             return 1;
         }
     }
 
     if (*(u32 *)(data_02160200 + 0x34) & 0x20) {
-        if ((data_021626a8 & 0x100) || (r8 != 0 && (*(u32 *)(r5 + 0xac) & 0x800000))) {
+        if ((data_021626a8 & FIELD_INPUT_R) || (touchActionsEnabled != 0 && (*(u32 *)(playerActor + 0xac) & 0x800000))) {
             func_0207c328();
             return 1;
         }
     }
 
-    if ((*(u32 *)(data_02160200 + 0x34) & 0x4) && arg0 != NULL) {
-        u8 b = *(u8 *)(*(u8 **)(arg0 + 0xb0) + 0x26);
-        if ((b & 0x40) || (b & 0x80)) {
-            if (*(u32 *)(r5 + 0xac) & 0x2000000) {
-                func_0207ace8(arg0);
+    if ((*(u32 *)(data_02160200 + 0x34) & 0x4) && targetActor != NULL) {
+        u8 targetFlags = *(u8 *)(*(u8 **)(targetActor + 0xb0) + 0x26);
+        if ((targetFlags & 0x40) || (targetFlags & 0x80)) {
+            if (*(u32 *)(playerActor + 0xac) & 0x2000000) {
+                func_0207ace8(targetActor);
                 return 1;
             }
-            if (func_0207ab34(arg0) != 0) {
+            if (func_0207ab34(targetActor) != 0) {
                 return 1;
             }
         }
