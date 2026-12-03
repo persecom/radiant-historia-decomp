@@ -5,7 +5,7 @@ typedef struct {
     s16 data[10];
 } Unk_0208f7a0_10;
 
-extern const Unk_0208f7a0_10 data_021410bc, data_021410a8, data_02141094;
+extern const Unk_0208f7a0_10 gItemListTabSprite, data_021410a8, data_02141094;
 typedef struct { s32 data[4]; } Unk_0208eef4_4;
 typedef struct { u8 data[80]; } Unk_0208eef4_80;
 extern const Unk_0208eef4_4 data_02140f08;
@@ -33,7 +33,7 @@ extern s32 func_02085110(u8);
 #pragma opt_scheduling off
 void draw_item_list(s16 x, s16 y, s16 z)
 {
-  Unk_0208f7a0_10 top = data_021410bc;
+  Unk_0208f7a0_10 top = gItemListTabSprite;
   Unk_0208f7a0_10 icon = data_021410a8;
   Unk_0208f7a0_10 amount = data_02141094;
   Unk_0208eef4_4 styles = data_02140f08;
