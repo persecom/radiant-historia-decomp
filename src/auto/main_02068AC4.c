@@ -22,34 +22,35 @@ static inline u16 Random_02068ac4(u32 limit) {
     return (u16)(((seed >> 16) * limit) >> 16);
 }
 
-void func_02068ac4(u8 *arg0)
+/* Raise the effect while spawning flickering and pulsing particles around a sine-wave anchor. */
+void func_02068ac4(u8 *effectObject)
 {
-    Effect *e = (Effect *)arg0;
-    register Particle *anchor;
+    OscillatingEffectState *effect = (OscillatingEffectState *)effectObject;
+    register OscillatingEffectParticle *anchor;
 
-    e->y += 0x10000;
+    effect->y += 0x10000;
 
-    anchor = (Particle *)fx_get_child_by_id(arg0, 0);
+    anchor = (OscillatingEffectParticle *)fx_get_child_by_id(effectObject, 0);
 
     {
-        register s32 one = 1;
+        register s32 active = 1;
         register s32 depth = -0xa000;
-        register u16 i;
-        register s32 zero = 0;
+        register u16 childId;
+        register s32 inactive = 0;
 
-        anchor->active = one;
+        anchor->active = active;
 
         anchor->y =
             ((s16 *)gSinCosTable)
-            [(((e->timer * 0x400) % 0x10000) >> 4) * 2]
+            [(((effect->timer * 0x400) % 0x10000) >> 4) * 2]
             * 8;
 
 
-        for (i = 4; i < 7; i++) {
-            Particle *p = (Particle *)fx_get_child_by_id(arg0, i);
+        for (childId = 4; childId < 7; childId++) {
+            OscillatingEffectParticle *particle = (OscillatingEffectParticle *)fx_get_child_by_id(effectObject, childId);
 
-            if (p->active != 0) {
-                p->active = zero;
+            if (particle->active != 0) {
+                particle->active = inactive;
             } else {
                 u32 increment;
                 u32 multiplier;
@@ -61,17 +62,17 @@ void func_02068ac4(u8 *arg0)
                 if (random == 0) {
                     random = Random_02068ac4(32);
 
-                    p->x = (random - 16) * 0x1000;
+                    particle->x = (random - 16) * 0x1000;
 
                     seed = gLcgState[1] * gLcgState[0] + gLcgState[2];
 
                     random = (u16)(((seed >> 16) * 32) >> 16);
                     gLcgState[0] = seed;
 
-                    p->y = anchor->y + (random - 16) * 0x1000;
-                    p->z = depth;
+                    particle->y = anchor->y + (random - 16) * 0x1000;
+                    particle->z = depth;
 
-                    p->active = one;
+                    particle->active = active;
                 }
             }
         }
@@ -80,14 +81,14 @@ void func_02068ac4(u8 *arg0)
     {
         register s32 depth = -0xa000;
         register s32 inactive = 0;
-        register u16 i;
+        register u16 childId;
         register s32 initialScale = inactive;
         register u32 range = 36;
 
-        for (i = 2; i < 4; i++) {
-            Particle *p = (Particle *)fx_get_child_by_id(arg0, i);
+        for (childId = 2; childId < 4; childId++) {
+            OscillatingEffectParticle *particle = (OscillatingEffectParticle *)fx_get_child_by_id(effectObject, childId);
 
-            if (p->active != 0) {
+            if (particle->active != 0) {
                 u32 increment;
                 u32 multiplier;
                 u32 seed1;
@@ -102,31 +103,31 @@ void func_02068ac4(u8 *arg0)
                 direction = Random_02068ac4(2);
 
                 if (direction == 0) offset = -offset;
-                p->y -= 0x1000;
-                p->x += offset * 0x1000;
+                particle->y -= 0x1000;
+                particle->x += offset * 0x1000;
 
-                if (p->phase == 0) {
-                    scale = p->fxScaleX + 0x800;
+                if (particle->phase == 0) {
+                    scale = particle->fxScaleX + 0x800;
 
-                    p->fxScaleY = scale;
-                    p->fxScaleX = scale;
+                    particle->fxScaleY = scale;
+                    particle->fxScaleX = scale;
 
                     if (scale >= 0x7000) {
-                        p->phase = 1;
+                        particle->phase = 1;
                     }
                 } else {
-                    scale = p->fxScaleX - 0x800;
+                    scale = particle->fxScaleX - 0x800;
 
-                    p->fxScaleY = scale;
-                    p->fxScaleX = scale;
+                    particle->fxScaleY = scale;
+                    particle->fxScaleX = scale;
 
                     if (scale <= 0x1000) {
-                        p->active = inactive;
+                        particle->active = inactive;
                     }
                 }
 
-                p->scaleY = p->fxScaleX >> 12;
-                p->scaleX = p->scaleY;
+                particle->scaleY = particle->fxScaleX >> 12;
+                particle->scaleX = particle->scaleY;
             } else {
                 u32 seed;
                 u16 random;
@@ -137,29 +138,29 @@ void func_02068ac4(u8 *arg0)
                 gLcgState[0] = seed;
 
                 if (random == 0) {
-                    p->active = 1;
-                    p->phase = initialScale;
+                    particle->active = 1;
+                    particle->phase = initialScale;
 
                     seed = gLcgState[1] * gLcgState[0] + gLcgState[2];
 
                     random = (u16)(((seed >> 16) * range) >> 16);
                     gLcgState[0] = seed;
 
-                    p->x = (random - 18) * 0x1000;
+                    particle->x = (random - 18) * 0x1000;
 
                     seed = gLcgState[1] * gLcgState[0] + gLcgState[2];
 
                     gLcgState[0] = seed;
                     random = (u16)(((seed >> 16) * 16) >> 16);
 
-                    p->y = anchor->y + random * 0x1000;
-                    p->z = depth;
+                    particle->y = anchor->y + random * 0x1000;
+                    particle->z = depth;
 
-                    p->scaleX = initialScale;
-                    p->fxScaleX = p->scaleX;
+                    particle->scaleX = initialScale;
+                    particle->fxScaleX = particle->scaleX;
 
-                    p->scaleY = initialScale;
-                    p->fxScaleY = p->scaleY;
+                    particle->scaleY = initialScale;
+                    particle->fxScaleY = particle->scaleY;
                 }
             }
         }
@@ -168,10 +169,10 @@ void func_02068ac4(u8 *arg0)
     {
         register s32 finished = 1;
 
-        e->timer++;
+        effect->timer++;
 
-        if (e->timer >= 0x40) {
-            e->finished = finished;
+        if (effect->timer >= 0x40) {
+            effect->finished = finished;
         }
     }
 }
