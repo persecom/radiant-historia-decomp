@@ -15,6 +15,27 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Unsigned texture-quad payload used by sliding menu buttons. */
+typedef struct UiButtonQuad {
+    u16 flags;
+    u16 textureX, textureY;
+    u16 textureWidth, textureHeight;
+    u16 x, y, z;
+    u16 width, height;
+} UiButtonQuad;
+enum UiSlidingButtonLayout {
+    UI_BUTTON_DIRECTION = 0x200,
+    UI_BUTTON_FRAME = 0x204,
+    UI_BUTTON_FLAGS = 0x206,
+    UI_BUTTON_STRIDE = 12,
+    UI_BUTTON_SLIDE_FRAMES = 7
+};
+enum UiSlidingButtonFlags {
+    UI_BUTTON_SLIDE_COMPLETE = 1,
+    UI_BUTTON_HIGHLIGHTED = 2,
+    UI_BUTTON_HIGHLIGHT_PULSE = 4
+};
+
 /* Stream resynchronization uses two borrowed data/length buffer descriptors. */
 enum StreamResyncLayout {
     STREAM_RESYNC_DECODER = 4,
