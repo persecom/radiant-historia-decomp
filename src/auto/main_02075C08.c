@@ -125,89 +125,90 @@ extern char data_02148254[];
 extern char data_02148270[];
 extern s32 func_02008128(void);
 extern void func_0200813c(s32);
-void func_02075fb8(s32 arg0) {
-    char buf[0x40];
-    s32 r7;
-    s32 r8;
-    u8 *r9;
-    s32 irq;
-    s32 diff;
+/* Stage the next credits page textures and free buffers after their uploads finish. */
+void func_02075fb8(s32 frame) {
+    char texturePath[0x40];
+    s32 pageIndex;
+    s32 pageFrame;
+    u8 *credits;
+    s32 interruptState;
+    s32 elapsedFrames;
 
-    r9 = (u8 *)func_020764e4();
-    if (arg0 < 180) {
+    credits = (u8 *)func_020764e4();
+    if (frame < CREDITS_START_FRAME) {
         return;
     }
 
-    diff = arg0 - 180;
-    r7 = diff / 300;
-    r8 = diff - r7 * 300;
-    irq = func_02008128();
+    elapsedFrames = frame - CREDITS_START_FRAME;
+    pageIndex = elapsedFrames / CREDITS_PAGE_FRAMES;
+    pageFrame = elapsedFrames - pageIndex * CREDITS_PAGE_FRAMES;
+    interruptState = func_02008128();
 
-    if (*(s32 *)(r9 + 0x90) != 0 && *(s32 *)(r9 + 0x94) != 0) {
-        if (*(void **)(r9 + 0x7c) != NULL) {
-            func_0210c5dc(*(void **)(r9 + 0x7c));
-            *(void **)(r9 + 0x7c) = NULL;
+    if (*(s32 *)(credits + CREDITS_UPPER_PENDING) != 0 && *(s32 *)(credits + CREDITS_UPPER_UPLOADED) != 0) {
+        if (*(void **)(credits + CREDITS_UPPER_BUFFER) != NULL) {
+            func_0210c5dc(*(void **)(credits + CREDITS_UPPER_BUFFER));
+            *(void **)(credits + CREDITS_UPPER_BUFFER) = NULL;
         }
-        *(void **)(r9 + 0x7c) = NULL;
-        *(s32 *)(r9 + 0x90) = 0;
-        *(s32 *)(r9 + 0x94) = 0;
+        *(void **)(credits + CREDITS_UPPER_BUFFER) = NULL;
+        *(s32 *)(credits + CREDITS_UPPER_PENDING) = 0;
+        *(s32 *)(credits + CREDITS_UPPER_UPLOADED) = 0;
     }
 
-    if (*(s32 *)(r9 + 0x98) != 0 && *(s32 *)(r9 + 0x9c) != 0) {
-        if (*(void **)(r9 + 0x80) != NULL) {
-            func_0210c5dc(*(void **)(r9 + 0x80));
-            *(void **)(r9 + 0x80) = NULL;
+    if (*(s32 *)(credits + CREDITS_LOWER_PENDING) != 0 && *(s32 *)(credits + CREDITS_LOWER_UPLOADED) != 0) {
+        if (*(void **)(credits + CREDITS_LOWER_BUFFER) != NULL) {
+            func_0210c5dc(*(void **)(credits + CREDITS_LOWER_BUFFER));
+            *(void **)(credits + CREDITS_LOWER_BUFFER) = NULL;
         }
-        *(void **)(r9 + 0x80) = NULL;
-        *(s32 *)(r9 + 0x98) = 0;
-        *(s32 *)(r9 + 0x9c) = 0;
+        *(void **)(credits + CREDITS_LOWER_BUFFER) = NULL;
+        *(s32 *)(credits + CREDITS_LOWER_PENDING) = 0;
+        *(s32 *)(credits + CREDITS_LOWER_UPLOADED) = 0;
     }
 
-    if (r7 + 1 < 24) {
-        if (r8 == 0x10f) {
-            func_02008f74(buf, 0, 0x40);
-            func_02015a10(buf, data_021481bc, data_02148074[r7 + 1]);
-            func_02075f18((s32)buf, *(s32 *)(r9 + 0x5c));
-            *(s32 *)(r9 + 0x90) = 1;
-        } else if (r8 == 0x110) {
-            func_02008f74(buf, 0, 0x40);
-            func_02015a10(buf, data_021481d4, data_02148074[r7 + 1]);
-            func_02075f18((s32)buf, *(s32 *)(r9 + 0x60));
-            *(s32 *)(r9 + 0x90) = 1;
-        } else if (r8 == 0x111) {
-            func_02008f74(buf, 0, 0x40);
-            func_02015a10(buf, data_021481ec, data_02148074[r7 + 1]);
-            func_02075f18((s32)buf, *(s32 *)(r9 + 0x64));
-            *(s32 *)(r9 + 0x90) = 1;
-        } else if (r8 == 0x112) {
-            func_02008f74(buf, 0, 0x40);
-            func_02015a10(buf, data_02148208, data_02148074[r7 + 1]);
-            func_02075f18((s32)buf, *(s32 *)(r9 + 0x68));
-            *(s32 *)(r9 + 0x90) = 1;
-        } else if (r8 == 0x113) {
-            func_02008f74(buf, 0, 0x40);
-            func_02015a10(buf, data_02148224, data_02148074[r7 + 1]);
-            func_02075f6c((s32)buf, *(s32 *)(r9 + 0x5c));
-            *(s32 *)(r9 + 0x98) = 1;
-        } else if (r8 == 0x114) {
-            func_02008f74(buf, 0, 0x40);
-            func_02015a10(buf, data_0214823c, data_02148074[r7 + 1]);
-            func_02075f6c((s32)buf, *(s32 *)(r9 + 0x60));
-            *(s32 *)(r9 + 0x98) = 1;
-        } else if (r8 == 0x115) {
-            func_02008f74(buf, 0, 0x40);
-            func_02015a10(buf, data_02148254, data_02148074[r7 + 1]);
-            func_02075f6c((s32)buf, *(s32 *)(r9 + 0x64));
-            *(s32 *)(r9 + 0x98) = 1;
-        } else if (r8 == 0x116) {
-            func_02008f74(buf, 0, 0x40);
-            func_02015a10(buf, data_02148270, data_02148074[r7 + 1]);
-            func_02075f6c((s32)buf, *(s32 *)(r9 + 0x68));
-            *(s32 *)(r9 + 0x98) = 1;
+    if (pageIndex + 1 < CREDITS_PAGE_COUNT) {
+        if (pageFrame == 0x10f) {
+            func_02008f74(texturePath, 0, 0x40);
+            func_02015a10(texturePath, data_021481bc, data_02148074[pageIndex + 1]);
+            func_02075f18((s32)texturePath, *(s32 *)(credits + 0x5c));
+            *(s32 *)(credits + CREDITS_UPPER_PENDING) = 1;
+        } else if (pageFrame == 0x110) {
+            func_02008f74(texturePath, 0, 0x40);
+            func_02015a10(texturePath, data_021481d4, data_02148074[pageIndex + 1]);
+            func_02075f18((s32)texturePath, *(s32 *)(credits + 0x60));
+            *(s32 *)(credits + CREDITS_UPPER_PENDING) = 1;
+        } else if (pageFrame == 0x111) {
+            func_02008f74(texturePath, 0, 0x40);
+            func_02015a10(texturePath, data_021481ec, data_02148074[pageIndex + 1]);
+            func_02075f18((s32)texturePath, *(s32 *)(credits + 0x64));
+            *(s32 *)(credits + CREDITS_UPPER_PENDING) = 1;
+        } else if (pageFrame == 0x112) {
+            func_02008f74(texturePath, 0, 0x40);
+            func_02015a10(texturePath, data_02148208, data_02148074[pageIndex + 1]);
+            func_02075f18((s32)texturePath, *(s32 *)(credits + 0x68));
+            *(s32 *)(credits + CREDITS_UPPER_PENDING) = 1;
+        } else if (pageFrame == 0x113) {
+            func_02008f74(texturePath, 0, 0x40);
+            func_02015a10(texturePath, data_02148224, data_02148074[pageIndex + 1]);
+            func_02075f6c((s32)texturePath, *(s32 *)(credits + 0x5c));
+            *(s32 *)(credits + CREDITS_LOWER_PENDING) = 1;
+        } else if (pageFrame == 0x114) {
+            func_02008f74(texturePath, 0, 0x40);
+            func_02015a10(texturePath, data_0214823c, data_02148074[pageIndex + 1]);
+            func_02075f6c((s32)texturePath, *(s32 *)(credits + 0x60));
+            *(s32 *)(credits + CREDITS_LOWER_PENDING) = 1;
+        } else if (pageFrame == 0x115) {
+            func_02008f74(texturePath, 0, 0x40);
+            func_02015a10(texturePath, data_02148254, data_02148074[pageIndex + 1]);
+            func_02075f6c((s32)texturePath, *(s32 *)(credits + 0x64));
+            *(s32 *)(credits + CREDITS_LOWER_PENDING) = 1;
+        } else if (pageFrame == 0x116) {
+            func_02008f74(texturePath, 0, 0x40);
+            func_02015a10(texturePath, data_02148270, data_02148074[pageIndex + 1]);
+            func_02075f6c((s32)texturePath, *(s32 *)(credits + 0x68));
+            *(s32 *)(credits + CREDITS_LOWER_PENDING) = 1;
         }
     }
 
-    func_0200813c(irq);
+    func_0200813c(interruptState);
 }
 
 void func_0207628c(void) {
