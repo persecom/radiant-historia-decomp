@@ -1,5 +1,6 @@
 /* 34 functions from 0x020B34D0 to 0x020B44CC (main), found by ds-decomp. */
 #include "common.h"
+#include "shop_item_list.h"
 typedef struct { u32 value; u16 id, order; u8 owned; u8 pad[3]; } Entry_020b41b8;
 typedef struct { Entry_020b41b8 entries[901], selected; u16 ids[40]; s32 unk_2a98, count, unk_2aa0, filter, unk_2aa8, active; u8 flags; } Work_020b41b8;
 
@@ -114,59 +115,60 @@ extern u8 *func_020bd058(u16);
 extern s32 func_02022068(u16);
 extern u16 func_020bd294(u16);
 extern void func_02015a3c(void *,s32,s32,void *);
+/* Build buy stock or owned sell items, sorting sell entries within each category. */
 u8 *func_020b41b8(s32 mode) {
-Work_020b41b8 *base;
-u8 *item;
-register Entry_020b41b8 *entry;
-register s32 i;
-s32 count=0,owned;
-u32 end,start;
-base=(Work_020b41b8 *)func_020b3fd8();
-func_02008f74(base,0,0x2a3c);
-base->active=1;
-if(mode==0) {
-if(*((u8 *)func_020b3880()+0x3440)==1) {base->flags|=7;base->filter=0;}
-else if(*((u8 *)func_020b3880()+0x3440)==0){base->flags|=8;base->filter=3;}
-else {base->flags|=15;base->filter=3;}
-for(i=0;i<40;i++){
-if(base->ids[i]!=0 && func_020b3f14(base->ids[i])!=-1) {
-item=func_020bd058(base->ids[i]);
-if(item && item[7]==1) {
-entry=&base->entries[count];
-entry->id=base->ids[i];
-entry->value=*(u32 *)item;
-entry->owned=0;count++;
+ShopItemList *list;
+u8 *itemData;
+register ShopItemEntry *entry;
+register s32 stockIndex;
+s32 entryCount=0,owned;
+u32 categoryEnd,categoryStart;
+list=(ShopItemList *)func_020b3fd8();
+func_02008f74(list,0,SHOP_LIST_ITEMS_BYTES);
+list->active=1;
+if(mode==SHOP_LIST_BUY) {
+if(*((u8 *)func_020b3880()+0x3440)==1) {list->flags|=7;list->filter=0;}
+else if(*((u8 *)func_020b3880()+0x3440)==0){list->flags|=8;list->filter=3;}
+else {list->flags|=15;list->filter=3;}
+for(stockIndex=0;stockIndex<SHOP_STOCK_CAPACITY;stockIndex++){
+if(list->ids[stockIndex]!=0 && func_020b3f14(list->ids[stockIndex])!=-1) {
+itemData=func_020bd058(list->ids[stockIndex]);
+if(itemData && itemData[7]==1) {
+entry=&list->entries[entryCount];
+entry->id=list->ids[stockIndex];
+entry->value=*(u32 *)itemData;
+entry->owned=0;entryCount++;
 }
 }
 }
-base->count=count;
+list->count=entryCount;
 
-} else if(mode==1) {
-Entry_020b41b8 *slot;
-s32 j;
-end=0;start=0;
-base->flags|=15;
-if(base->filter==-1)base->filter=3;
-for(j=1;j<901;j++){
-if(func_020b3f14((u16)j)!=-1) {
-owned=func_02022068((u16)j);
+} else if(mode==SHOP_LIST_SELL) {
+ShopItemEntry *sellEntry;
+s32 itemId;
+categoryEnd=0;categoryStart=0;
+list->flags|=15;
+if(list->filter==-1)list->filter=3;
+for(itemId=1;itemId<SHOP_ITEM_ID_LIMIT;itemId++){
+if(func_020b3f14((u16)itemId)!=-1) {
+owned=func_02022068((u16)itemId);
 if(owned) {
-item=func_020bd058((u16)j);
-if(item && item[7]==1) {
-slot=&base->entries[count];
-slot->id=(u16)j;
-slot->value=*(u32 *)item>>1;
-slot->owned=owned;
-slot->order=func_020bd294((u16)j);
-count++;
+itemData=func_020bd058((u16)itemId);
+if(itemData && itemData[7]==1) {
+sellEntry=&list->entries[entryCount];
+sellEntry->id=(u16)itemId;
+sellEntry->value=*(u32 *)itemData>>1;
+sellEntry->owned=owned;
+sellEntry->order=func_020bd294((u16)itemId);
+entryCount++;
 }
 }
 }
 }
-base->count=count;
-for(i=0;i<4;i++){
-func_020b40a4(i,&end,&start);
-if((s32)(end-start)>2)func_02015a3c(&base->entries[start],end-start,12,func_020b4198);
+list->count=entryCount;
+for(stockIndex=0;stockIndex<SHOP_CATEGORY_COUNT;stockIndex++){
+func_020b40a4(stockIndex,&categoryEnd,&categoryStart);
+if((s32)(categoryEnd-categoryStart)>2)func_02015a3c(&list->entries[categoryStart],categoryEnd-categoryStart,SHOP_LIST_ENTRY_BYTES,func_020b4198);
 }
 }
 }
