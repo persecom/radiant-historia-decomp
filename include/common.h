@@ -28,6 +28,15 @@ enum BattleResultsConstants {
     BATTLE_RESULTS_ROW_HEIGHT = 56
 };
 
+/* Runtime decimal value: sign, decimal exponent, and up to 32 unpacked digits. */
+typedef struct RuntimeDecimal {
+    u8 sign;
+    u8 padding;
+    s16 exponent;
+    u8 length;
+    u8 digits[32];
+} RuntimeDecimal;
+
 enum FieldActionInput {
     FIELD_INPUT_A = 1,
     FIELD_INPUT_R = 0x100,
