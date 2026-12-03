@@ -18,32 +18,33 @@ static inline s16 FX_CosIdx_02050b0c(s32 idx) {
 }
 
 #pragma optimization_level 0
-BOOL func_020508fc(s32 *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4) {
-    s32 dx;
-    s32 bx;
-    s32 dy;
-    s32 ax;
-    s32 ay;
-    s32 by;
-    f32 det;
+/* Find the intersection of two finite 2D segments, rejecting parallel segments. */
+BOOL func_020508fc(s32 *startA, s32 *endA, s32 *startB, s32 *endB, s32 *intersection) {
+    s32 startDeltaX;
+    s32 directionBX;
+    s32 startDeltaY;
+    s32 directionAX;
+    s32 directionAY;
+    s32 directionBY;
+    f32 determinant;
 
-    dx = arg0[0] - arg2[0];
-    dy = arg0[1] - arg2[1];
-    ax = arg1[0] - arg0[0];
-    ay = arg1[1] - arg0[1];
-    bx = arg3[0] - arg2[0];
-    by = arg3[1] - arg2[1];
-    det = (f32)(ax * by - ay * bx);
+    startDeltaX = startA[0] - startB[0];
+    startDeltaY = startA[1] - startB[1];
+    directionAX = endA[0] - startA[0];
+    directionAY = endA[1] - startA[1];
+    directionBX = endB[0] - startB[0];
+    directionBY = endB[1] - startB[1];
+    determinant = (f32)(directionAX * directionBY - directionAY * directionBX);
 
-    if (0.0f != det) {
-        f32 t = (f32)((dy * bx - dx * by) * 100) / det;
-        f32 u = (f32)((dy * ax - dx * ay) * 100) / det;
+    if (0.0f != determinant) {
+        f32 percentA = (f32)((startDeltaY * directionBX - startDeltaX * directionBY) * 100) / determinant;
+        f32 percentB = (f32)((startDeltaY * directionAX - startDeltaX * directionAY) * 100) / determinant;
 
-        if (t < 0.0 || 100.0 < t || u < 0.0 || 100.0 < u) {
+        if (percentA < 0.0 || 100.0 < percentA || percentB < 0.0 || 100.0 < percentB) {
             return FALSE;
         }
-        arg4[0] = (s32)((f32)arg0[0] + ((f32)ax * t) / 100.0f);
-        arg4[1] = (s32)((f32)arg0[1] + ((f32)ay * t) / 100.0f);
+        intersection[0] = (s32)((f32)startA[0] + ((f32)directionAX * percentA) / 100.0f);
+        intersection[1] = (s32)((f32)startA[1] + ((f32)directionAY * percentA) / 100.0f);
         return TRUE;
     }
     return FALSE;
