@@ -35,7 +35,7 @@ extern char gBtlMotionTokLck[];
 extern char gBtlMotionTokCss[];
 extern char gBtlMotionTokMes[];
 extern char gBtlMotionTokDit[];
-extern char data_021460e4[];
+extern char gBtlMotionTokCgm[];
 
 extern void func_0210c5dc(void *);
 extern void func_021168f8(void *, void *);
@@ -409,7 +409,7 @@ else if(func_02092a28(word,gBtlMotionTokLck)) *(u16 *)entry=29;
 else if(func_02092a28(word,gBtlMotionTokCss)) *(u16 *)entry=32;
 else if(func_02092a28(word,gBtlMotionTokMes)) *(u16 *)entry=33;
 else if(func_02092a28(word,gBtlMotionTokDit)) *(u16 *)entry=34;
-else if(func_02092a28(word,data_021460e4)) *(u16 *)entry=35;else *(u16 *)entry=zero;}
+else if(func_02092a28(word,gBtlMotionTokCgm)) *(u16 *)entry=35;else *(u16 *)entry=zero;}
 else *(u16 *)entry=zero;
 func_021093f0(parser);
 *(s32 *)(entry+4)=func_02092994(parser,zero);
