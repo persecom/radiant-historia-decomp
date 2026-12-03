@@ -211,6 +211,13 @@ enum FieldActionInput {
     FIELD_INPUT_Y = 0x800
 };
 
+/* Damage is split into a first hit and equal remaining hits. */
+enum BattleDamageLayout {
+    BATTLE_SKILL_HIT_COUNT = 0x24, BATTLE_SKILL_EFFECTS = 0x2c,
+    BATTLE_DAMAGE_FIRST_HIT = 2, BATTLE_DAMAGE_LATER_HIT = 3,
+    BATTLE_DAMAGE_PHYSICAL = 0, BATTLE_DAMAGE_MAGICAL = 1
+};
+
 enum BattleUnitLayout {
     BATTLE_UNIT_HP = 4, BATTLE_UNIT_MAX_HP = 8,
     BATTLE_UNIT_MP = 0xc, BATTLE_UNIT_MAX_MP = 0xe,
