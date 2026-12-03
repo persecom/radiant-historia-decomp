@@ -46,40 +46,43 @@ extern u32 func_021265c4(void *);
 extern void func_02139034(void *, u32);
 extern void func_0213905c(void *);
 extern void func_021263ac(void *, void *);
-void *func_02126134(u32 unused, void *arg) {
- s32 *p=arg;
- s32 total=0;
- s32 base=0;
- base+=0xe4;
- s32 size;
- if (p[7]) {
-  total+=0x10;
-  if (p[9]) {
-   size = (((((p[0]+1) * (((p[2]/1000)*2500)/16)+2048)/2048)*2048)+0x24);
-   size = p[3]*(size+0x28c0);
-   total+=size+0x40;
-  } else {
-   size = p[3] * (((((p[0]+1) * (((p[2]/1000)*(p[1]*2500))/16)+2048)/2048)*2048)+0x24+((p[1]*0x1460)<<1));
-   total+=size+0x40;
-  }
- } else {
-  total+=0xc;
-  if(p[9]) {
-   size=p[4]*(((((p[0]+1)*(((p[2]/1000)*2500)/16)+2048)/2048)*2048)+0x24)+0x2900;
-   total+=size;
-  } else {
-   size=p[4]*(((((p[0]+1)*(((p[2]/1000)*(p[1]*2500))/16)+2048)/2048)*2048)+0x24)+((p[1]*0x1460)<<1);
-   total+=size+0x40;
-  }
- }
-
- if(p[8]) total+=0x1800;
- total+=0x44;
- if(p[6]) total*=2;
- base+=total;
- base+=0x100;
- if(p[7]) base+=p[3]*4;
- return (void *)base;
+void *func_02126134(u32 unused, void *configData) {
+    /* Calculate ACSV player and decoder work memory, including channel buffers and alignment slack. */
+    AcsvWorkSizeConfig *config=configData;
+    s32 decoderWorkSize=0;
+    s32 workSize=0;
+    workSize+=ACSV_PLAYER_WORK_SIZE;
+    s32 bufferSize;
+    if (config->separateDecoderWork) {
+        decoderWorkSize+=0x10;
+        if (config->unk_24) {
+            bufferSize = (((((config->unk_00+1) * (((config->unk_08/1000)*2500)/16)+ACSV_SECTOR_SIZE)/ACSV_SECTOR_SIZE)*ACSV_SECTOR_SIZE)+0x24);
+            bufferSize = config->unk_0c*(bufferSize+0x28c0);
+            decoderWorkSize+=bufferSize+0x40;
+        }
+        else {
+            bufferSize = config->unk_0c * (((((config->unk_00+1) * (((config->unk_08/1000)*(config->channelCount*2500))/16)+ACSV_SECTOR_SIZE)/ACSV_SECTOR_SIZE)*ACSV_SECTOR_SIZE)+0x24+((config->channelCount*ACSV_CHANNEL_WORK_SIZE)<<1));
+            decoderWorkSize+=bufferSize+0x40;
+        }
+    }
+    else {
+        decoderWorkSize+=0xc;
+        if(config->unk_24) {
+            bufferSize=config->unk_10*(((((config->unk_00+1)*(((config->unk_08/1000)*2500)/16)+ACSV_SECTOR_SIZE)/ACSV_SECTOR_SIZE)*ACSV_SECTOR_SIZE)+0x24)+0x2900;
+            decoderWorkSize+=bufferSize;
+        }
+        else {
+            bufferSize=config->unk_10*(((((config->unk_00+1)*(((config->unk_08/1000)*(config->channelCount*2500))/16)+ACSV_SECTOR_SIZE)/ACSV_SECTOR_SIZE)*ACSV_SECTOR_SIZE)+0x24)+((config->channelCount*ACSV_CHANNEL_WORK_SIZE)<<1);
+            decoderWorkSize+=bufferSize+0x40;
+        }
+    }
+    if(config->unk_20) decoderWorkSize+=0x1800;
+    decoderWorkSize+=0x44;
+    if(config->doubleWorkArea) decoderWorkSize*=2;
+    workSize+=decoderWorkSize;
+    workSize+=ACSV_ALIGNMENT_ALLOWANCE;
+    if(config->separateDecoderWork) workSize+=config->unk_0c*4;
+    return (void *)workSize;
 }
 
 void func_02126330(void *arg0) {
