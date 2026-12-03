@@ -15,4 +15,6 @@ enum ShopTouchRepeatField {
     SHOP_TOUCH_RELEASED,
     SHOP_TOUCH_REPEAT
 };
+/* Byte offset of the main option; -1 clears the touch selection. */
+enum ShopMainTouchLayout { SHOP_MAIN_SELECTED_OPTION = 0x3438, SHOP_TOUCH_NONE = -1 };
 #endif
