@@ -1,0 +1,19 @@
+#ifndef SCREEN_TEXTURE_H
+#define SCREEN_TEXTURE_H
+#include "common.h"
+
+/* CSV texture dimensions are encoded as log2(size) - 3 for the DS hardware. */
+typedef struct ScreenTextureConfig {
+    char *texturePath;
+    char *palettePath;
+    s32 widthCode;
+    s32 heightCode;
+    s32 unk_10;
+} ScreenTextureConfig;
+enum ScreenTextureConfigWord {
+    SCREEN_TEXTURE_PATH = 0, SCREEN_TEXTURE_PALETTE_PATH = 1,
+    SCREEN_TEXTURE_WIDTH = 2, SCREEN_TEXTURE_HEIGHT = 3,
+    SCREEN_TEXTURE_UNK_10 = 4,
+    SCREEN_TEXTURE_CONFIG_SIZE = 0x14
+};
+#endif
