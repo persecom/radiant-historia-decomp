@@ -16,7 +16,7 @@ extern void func_020a899c(void *);
 extern u32 gStrTrickname[];
 extern u32 gStrItem[];
 extern u32 gStrEname[];
-extern u32 data_02151548[];
+extern u32 gStrBtlTutorialMessA[];
 extern u32 gStrTrickexplain[];
 extern u32 data_02151574[];
 extern u32 data_02151590[];
@@ -72,7 +72,7 @@ void battle_ui_setup_panel(u8 *arg0, u32 arg1) {
     case 3:
         *(u8 **)(self + 4) = func_020a84b8(4, 1);
         func_020a8810(*(u8 **)(self + 4), 0x16);
-        *(u8 **)self = func_020a94b8(data_02151548);
+        *(u8 **)self = func_020a94b8(gStrBtlTutorialMessA);
         *(u32 *)(*(u8 **)(self + 4) + 0x44) = zero;
         *(u32 *)(*(u8 **)(self + 4) + 0x48) = zero;
         *(u32 *)(*(u8 **)(self + 4) + 0x4c) = dark;
