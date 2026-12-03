@@ -15,6 +15,14 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Enemy setup CSV selection uses up to twenty percentage-weighted entries. */
+enum EnemySetupSelectionConstants {
+    ENEMY_SETUP_PATH_BYTES = 64, ENEMY_SETUP_WEIGHT_COUNT = 20,
+    ENEMY_SETUP_MAX_INDEX = 19, ENEMY_SETUP_PERCENT_TOTAL = 100,
+    ENEMY_SETUP_SEARCH_LIMIT = 512, ENEMY_SETUP_SEARCH_DONE = 513,
+    ENEMY_SETUP_FALLBACK_ROLL = 10
+};
+
 /* Signed 16-bit PCM saturation limits used after crossfading samples. */
 enum Pcm16Limits { PCM16_MAX = 0x7fff, PCM16_MIN = -0x8000 };
 
