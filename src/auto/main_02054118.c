@@ -1,6 +1,7 @@
 /* 14 functions from 0x02054118 to 0x02054E14 (main), found by ds-decomp. */
 #include "common.h"
 #include "field_actor_ai.h"
+#include "actor_motion.h"
 extern const s16 gSinCosTable[];
 static inline s16 Sin_54a94(s32 a) { return gSinCosTable[((a%65536)>>4)*2]; }
 static inline s16 Cos_54a94(s32 a) { return gSinCosTable[((a%65536)>>4)*2+1]; }
