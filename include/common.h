@@ -42,6 +42,16 @@ extern void func_0200e314();
 #define BATTLE_GRID_UNIT_SETTLED 0x1 /* already at destination cell */
 #define BATTLE_GRID_UNIT_QUEUED  0x2 /* present in the priority queue */
 
+/* Axes accepted by the grid shift and nudge routines. */
+enum BattleGridMoveAxis {
+    BATTLE_GRID_MOVE_ROWS = 0,
+    BATTLE_GRID_MOVE_COLUMNS = 1,
+    BATTLE_GRID_MOVE_DIAGONAL = 2
+};
+
+#define BATTLE_GRID_WIDTH 3
+#define BATTLE_GRID_LAST_CELL 8
+
 enum BattleGridShape {
     BATTLE_GRID_SHAPE_1x1 = 0,
     BATTLE_GRID_SHAPE_2H  = 1, /* two cells horizontal */
