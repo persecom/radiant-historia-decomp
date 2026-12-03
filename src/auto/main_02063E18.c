@@ -72,7 +72,7 @@ extern u16 gCameraYaw;
 extern u32 gLcgState[3];
 extern s32 func_020dd9b4(void *, s32 *);
 extern s32 func_02117d80(s32);
-extern void func_020dd810(void *, s32, s32);
+extern void actor_set_anim_state(void *, s32, s32);
 extern void func_021168f8(void *, void *);
 extern void func_0210d27c(s32);
 extern void func_020ddf2c(void *);
@@ -120,7 +120,7 @@ void battle_entities_update(void) {
             switch (*(u16 *)(p + 0x8e)) {
             case 0x12d: case 0x12e: case 0x12f: case 0x130:
                 if (!(*(u32 *)(*(u8 **)(p + 0x118) + 0x78) & 0x30) && done)
-                    func_020dd810(p, 0, 0);
+                    actor_set_anim_state(p, 0, 0);
                 break;
             default:
                 if (!(*(u32 *)(*(u8 **)(p + 0x118) + 0x78) & 0x20)) {
@@ -132,7 +132,7 @@ void battle_entities_update(void) {
                         *(s32 *)(p + 8) += z * 30;
                         *(u32 *)(*(u8 **)(p + 0x118) + 0x6c) = 1;
                     }
-                    if (done) func_020dd810(p, 1, 0);
+                    if (done) actor_set_anim_state(p, 1, 0);
                 }
                 break;
             }
@@ -174,7 +174,7 @@ void battle_entities_update(void) {
                 func_020dd9b4(p, &done);
                 if (done) {
                     if (*(u32 *)(*(u8 **)(p + 0x128) + 0x18) & 2)
-                        func_020dd810(p, 13, 0);
+                        actor_set_anim_state(p, 13, 0);
                     else func_020de0a8(p);
                     p[0xa2] &= 0xfb;
                 }

@@ -56,7 +56,7 @@ sy=192-sy;
 *outX=sx;*outY=sy;
 }
 extern s32 func_020ebddc(void *, s32);
-extern void func_020dd810(void *, s32, s32);
+extern void actor_set_anim_state(void *, s32, s32);
 extern u8 *data_02160a6c;
 
 extern void func_0211a4c0(void *, s32, s32);

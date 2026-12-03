@@ -28,7 +28,7 @@ s->pos.x=a->pos.x;s->pos.y=a->pos.y;s->pos.z=a->pos.z;func_020d907c(&s->pos);
 (*(u8 **)data_02160244)[0x6c]=1;func_020d9ea8(0x80000000,0);func_020d9ea8(8,48);s->timer=0;next=1;break;
 case 1: s->timer=(s16)(s->timer+1);if(s->timer>10){s->timer=0;next=2;}break;
 case 2:
-if(!(s->flags&1)){func_020331d0(s,1,1);func_020dd810(a,14,0);a->speed=0x8fc;func_02033274(a,a->pos.x,a->pos.y+0xa0000,a->pos.z);a->alpha=100;func_0210d27c(96);}
+if(!(s->flags&1)){func_020331d0(s,1,1);actor_set_anim_state(a,14,0);a->speed=0x8fc;func_02033274(a,a->pos.x,a->pos.y+0xa0000,a->pos.z);a->alpha=100;func_0210d27c(96);}
 if(!(s->flags&2) && func_020331f0(a)) {func_020331d0(s,2,1);}
 if(!(s->flags&4) && func_020d2af4(0,1,31,1,300)){
 u8 *p=func_020f0a5c(*(u16 *)(data_02160204+0x7c));*(u32 *)(p+0x14)&=~1;
@@ -39,9 +39,9 @@ case 3:
 if(!(s->flags&1)){func_020331d0(s,1,1);pos.x=524288;pos.y=393216;pos.z=2052096;func_020ec8cc(func_020c1370(25,&pos,2043,19,3328),0,0);
 a->pos=*data_02160258;a->speed=0x8fc;a->pos.y-=0x64000;func_02033274(a,a->pos.x,data_02160258->y+0xa000,a->pos.z);}
 if(!(s->flags&2)){a->speed-=120;if(a->speed<100)a->speed=100;func_020ddd5c(a);func_020ddd8c(a);func_0205baf8(a);
-if(func_020331f0(a)){func_020dd810(a,15,0);a->pos.y-=0x14000;func_020331d0(s,2,1);s->timer30=0;}}
+if(func_020331f0(a)){actor_set_anim_state(a,15,0);a->pos.y-=0x14000;func_020331d0(s,2,1);s->timer30=0;}}
 if(a->anim==15 && (func_0205bcb0(a,4)&1))func_0210d27c(96);
-if((s->flags&2)&&!(s->flags&4)&&(func_0205bcb0(a,0)&2)){func_020dd810(a,16,0);func_020331d0(s,4,1);}
+if((s->flags&2)&&!(s->flags&4)&&(func_0205bcb0(a,0)&2)){actor_set_anim_state(a,16,0);func_020331d0(s,4,1);}
 if((s->flags&4)){s->timer30=0;next=4;}break;
 case 4:
 if(!(s->flags&1)){func_020ec8cc(func_020ec950(25),1,0);func_020331d0(s,1,1);}
@@ -116,8 +116,8 @@ e=func_020ec950(20);if(e){e->sx+=0x200;e->sy+=0x200;if(e->sx>0x2000){u8 *p=*(u8 
 if((s->flags&2)&&(s->flags&4))next=21;break;
 case 21:
 if(!(s->flags&1)){pos=s->pos;pos.x+=0x1e000;func_020d9058(&pos);func_020331d0(s,1,1);}
-if(!(s->flags&2)){s->timer=(s16)(s->timer+1);if(s->timer>15){a->pos=s->pos;a->pos.y+=0x3c000;func_020dd810(a,8,0);a->flags|=2;a->alpha=0;func_020331d0(s,2,1);}}
-if((s->flags&2)&&!(s->flags&4)){a->pos.y-=0xf000;if(a->pos.y<=s->pos.y){a->pos.y=s->pos.y;func_020dd810(a,8,0);func_0210d27c(96);func_020331d0(s,4,1);}}
+if(!(s->flags&2)){s->timer=(s16)(s->timer+1);if(s->timer>15){a->pos=s->pos;a->pos.y+=0x3c000;actor_set_anim_state(a,8,0);a->flags|=2;a->alpha=0;func_020331d0(s,2,1);}}
+if((s->flags&2)&&!(s->flags&4)){a->pos.y-=0xf000;if(a->pos.y<=s->pos.y){a->pos.y=s->pos.y;actor_set_anim_state(a,8,0);func_0210d27c(96);func_020331d0(s,4,1);}}
 if((s->flags&4)){s->timer=(s16)(s->timer+1);if(s->timer>1&&(func_0205bcb0(a,0)&2))next=26;}break;
 }
 if(next)func_020331b0(s,next);

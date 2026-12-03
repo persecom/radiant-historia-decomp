@@ -38,7 +38,7 @@ extern u8 *data_02160260;
 extern const s16 gSinCosTable[];
 extern s32 data_02151fcc;
 extern s32 func_02062570(s32 *);
-extern void func_020dd810(void *, s32, s32);
+extern void actor_set_anim_state(void *, s32, s32);
 extern void *func_020ddb90(u16);
 extern void *func_020ddb00(u8);
 extern void *func_020ddab4(u8);
@@ -708,7 +708,7 @@ void func_02062578(void) {
                     (*(u32 *)(o + 0x80) & 0x800) == 0 && o[0x104] != 6) {
                     if (!(data_02160260[0x8c] == 1 && *(u16 *)(o + 0x8c) == 1)) {
                         func_0210d27c(0x29);
-                        func_020dd810(o, 6, zero);
+                        actor_set_anim_state(o, 6, zero);
                     }
                     func_020c3020(o);
                 }

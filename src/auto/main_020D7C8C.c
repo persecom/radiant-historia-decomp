@@ -24,7 +24,7 @@ extern void *func_020ddc44(u16);
 extern void *func_020de160(void);
 extern void func_020de190(void*,u16);
 extern void func_020ddd5c(void*);
-extern void func_020dd810(void*,s32,s32);
+extern void actor_set_anim_state(void*,s32,s32);
 extern void *func_020d413c(void);
 extern void *func_02064be8(void);
 extern void *func_02026e40(u16);

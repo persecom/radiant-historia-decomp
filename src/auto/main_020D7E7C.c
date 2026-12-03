@@ -32,7 +32,7 @@ extern u8 *func_020dce1c(u16, s32, s32);
 extern void *func_020de160(void);
 extern void func_020de190(void *, u16);
 extern void func_020ddd5c(void *);
-extern void func_020dd810(void *, s32, s32);
+extern void actor_set_anim_state(void *, s32, s32);
 extern void *func_020d413c(void);
 extern void *func_02026548(void);
 extern void func_021093b0(void *);
@@ -193,7 +193,7 @@ void func_020d7e7c(s32 arg0, s32 arg1) {
                     *(void **)(actor + 0x1a4) = disp;
                     func_020de190(disp, *(u16 *)(actor + 0x8e));
                     func_020ddd5c(actor);
-                    func_020dd810(actor, 0, 0);
+                    actor_set_anim_state(actor, 0, 0);
                     model_id = *(u16 *)(actor + 0x8e);
                     if (model_id < 0x320 || model_id > 0x383) {
                         s32 *p = **(s32 ***)(actor + 0x108);

@@ -3,7 +3,7 @@
 extern u8 **data_02160244;
 extern u8 *data_02160a74, *data_02160a6c, *data_02160110, *data_02160090, *data_02160260;
 extern void func_020d0a40(s32);
-extern void func_020dd810(void *, s32, s32);
+extern void actor_set_anim_state(void *, s32, s32);
 extern u8 *func_020c2d80(void);
 extern void func_020e26f0(s32, s32, s32);
 extern void func_020d91bc(s32);
@@ -133,7 +133,7 @@ void func_0202218c(void) {
  if(*(u32 *)(data_02160260+0x60)&8) return;
  *(u32 *)(data_02160260+0x60)|=8;
  p=*(u8 **)(data_02160a6c+0xac);
- while(p) {q=*(u8 **)(p+0x118); if(*(s32 *)(q+4)<=0 && !(*(u32 *)(q+0x78)&32)) func_020dd810(p,6,zero); p=*(u8 **)(p+0x16c);}
+ while(p) {q=*(u8 **)(p+0x118); if(*(s32 *)(q+4)<=0 && !(*(u32 *)(q+0x78)&32)) actor_set_anim_state(p,6,zero); p=*(u8 **)(p+0x16c);}
  break;
  case 2:
  p=func_020c2d80(); p=*(u8 **)(p+4); q=*(u8 **)(p+0x118);

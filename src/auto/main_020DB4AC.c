@@ -39,7 +39,7 @@ void func_020db4fc(void) {
     }
 }
 
-extern void func_020dd810(void *, s32, s32);
+extern void actor_set_anim_state(void *, s32, s32);
 void func_020db56c(void) {
     u8 *node = *(u8 **)(data_02160a6c + 0xb8);
     while (node != NULL) {
@@ -56,7 +56,7 @@ void func_020db56c(void) {
                 }
                 if (*(s16 *)(node + 0x98) == 0) {
                     node[0xa2] &= ~4;
-                    func_020dd810(node, 0, 0);
+                    actor_set_anim_state(node, 0, 0);
                 }
             }
         }

@@ -72,8 +72,6 @@ if(w){
 Unk20 *p=&buf;
 buf.unk[5]=x;buf.unk[6]=y;buf.unk[7]=depth+0x2bf;
 func_021098ac(p);
-}else{
-(void)size;
 }
 break;
 case 8:
@@ -257,7 +255,7 @@ void func_020c0d1c(void) {
 extern void func_0210da14(void *);
 extern void *func_020dce1c(u16, s32, s32);
 extern void func_020dde88(void *);
-extern void func_020dd810(void *, s32, s32);
+extern void actor_set_anim_state(void *, s32, s32);
 extern void func_020ddb54(u16);
 extern void func_020dd51c(void);
 extern void func_021168f8(void *, void *);
@@ -280,7 +278,7 @@ void func_020c0d98(void) {
         *(u32 *)(obj + 0x8) = 0;
         *(u32 *)(obj + 0x4) = 0;
         func_020dde88(obj);
-        func_020dd810(obj, 0, 0);
+        actor_set_anim_state(obj, 0, 0);
         q = *(u8 **)(q + 8);
     }
 }

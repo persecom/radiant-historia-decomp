@@ -56,11 +56,11 @@ sy=192-sy;
 *outX=sx;*outY=sy;
 }
 extern s32 func_020ebddc(void *, s32);
-extern void func_020dd810(void *, s32, s32);
+extern void actor_set_anim_state(void *, s32, s32);
 extern u8 *data_02160a6c;
 #pragma push
 #pragma optimization_level 4
-#pragma opt_dead_assignments off
+#pragma scheduling off
 s32 func_020ea188(u8 *arg0, s32 id, u8 type)
 {
   char filename[40];
@@ -88,42 +88,39 @@ s32 func_020ea188(u8 *arg0, s32 id, u8 type)
       func_02005e80(filename, data_0215179c);
     }
   }
-  ((s32 *)(&data_02160a80))[1] = zero;
-  ((s32 *)(&data_02160a80))[2] = zero;
-  ((s32 *)(&data_02160a80))[3] = zero;
+  data_02160a80[1] = zero;
+  data_02160a80[2] = zero;
+  data_02160a80[3] = zero;
   if (!cached)
   {
     file = func_021092d8(filename);
   }
+  if (func_02092ab0(file, id) != -1)
   {
-    s32 res = func_02092ab0(file, id);
-    if (res != -1)
-    {
-      ((s32 *)(&data_02160a80))[1] = func_0210cd20(file, zero);
-      ((s32 *)(&data_02160a80))[2] = func_0210cd20(file, zero);
-      ((s32 *)(&data_02160a80))[3] = func_0210cd20(file, zero);
-      func_021091b4();
-    }
+    data_02160a80[1] = func_0210cd20(file, zero);
+    data_02160a80[2] = func_0210cd20(file, zero);
+    data_02160a80[3] = func_0210cd20(file, zero);
+    func_021091b4();
   }
-  if (((s32 *)(&data_02160a80))[1] && ((s32 *)(&data_02160a80))[2] && ((s32 *)(&data_02160a80))[3])
+  if (data_02160a80[1] && data_02160a80[2] && data_02160a80[3])
   {
     if (type == 0)
     {
-      func_02005e80(pathA, data_021517b4, ((s32 *)(&data_02160a80))[1]);
-      func_02005e80(pathB, data_021517c8, ((s32 *)(&data_02160a80))[2]);
-      func_02005e80(pathC, data_021517e4, ((s32 *)(&data_02160a80))[3]);
+      func_02005e80(pathA, data_021517b4, data_02160a80[1]);
+      func_02005e80(pathB, data_021517c8, data_02160a80[2]);
+      func_02005e80(pathC, data_021517e4, data_02160a80[3]);
     }
     else if (type == 1)
     {
-      func_02005e80(pathA, data_02151800, ((s32 *)(&data_02160a80))[1]);
-      func_02005e80(pathB, data_0215181c, ((s32 *)(&data_02160a80))[2]);
-      func_02005e80(pathC, data_0215183c, ((s32 *)(&data_02160a80))[3]);
+      func_02005e80(pathA, data_02151800, data_02160a80[1]);
+      func_02005e80(pathB, data_0215181c, data_02160a80[2]);
+      func_02005e80(pathC, data_0215183c, data_02160a80[3]);
     }
     else if (type == 2)
     {
-      func_02005e80(pathA, data_02151860, ((s32 *)(&data_02160a80))[1]);
-      func_02005e80(pathB, data_0215187c, ((s32 *)(&data_02160a80))[2]);
-      func_02005e80(pathC, data_0215189c, ((s32 *)(&data_02160a80))[3]);
+      func_02005e80(pathA, data_02151860, data_02160a80[1]);
+      func_02005e80(pathB, data_0215187c, data_02160a80[2]);
+      func_02005e80(pathC, data_0215189c, data_02160a80[3]);
     }
     if (!func_02108620(*((void **)arg0), pathA, pathB, pathC, zero))
     {

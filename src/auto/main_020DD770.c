@@ -27,7 +27,7 @@ extern void *data_02160a70;
 extern const s16 gSinCosTable[];
 extern void func_020de4ec(void);
 extern s32 _s32_div_f(s32, s32);
-extern void func_020dd810(void *, s32, s32);
+extern void actor_set_anim_state(void *, s32, s32);
 extern void func_021167f0(void *, void *);
 void *func_020de33c(void *arg0, u16 arg1, u8 arg2);
 extern s32 func_02002404(s32, s32);
@@ -84,7 +84,7 @@ void func_020dd80c(void) {
 extern void *func_020ddc08(u16);
 extern s32 func_020ebd5c(void *, s32);
 extern s32 func_020f402c(void *, s32);
-void func_020dd810(void *arg0_p, s32 arg1, s32 arg2) {
+void actor_set_anim_state(void *arg0_p, s32 arg1, s32 arg2) {
     u8 *arg0 = (u8 *)arg0_p;
 
     if (arg0 == NULL) {
@@ -92,28 +92,28 @@ void func_020dd810(void *arg0_p, s32 arg1, s32 arg2) {
     }
     switch (*(u16 *)(arg0 + 0x8e)) {
     case 801:
-        func_020dd810(func_020ddc08(802), arg1, 0);
-        func_020dd810(func_020ddc08(803), arg1, 0);
+        actor_set_anim_state(func_020ddc08(802), arg1, 0);
+        actor_set_anim_state(func_020ddc08(803), arg1, 0);
         break;
     case 811:
-        func_020dd810(func_020ddc08(813), arg1, 0);
+        actor_set_anim_state(func_020ddc08(813), arg1, 0);
         break;
     case 821:
-        func_020dd810(func_020ddc08(823), arg1, 0);
+        actor_set_anim_state(func_020ddc08(823), arg1, 0);
         break;
     case 831:
-        func_020dd810(func_020ddc08(832), arg1, 0);
-        func_020dd810(func_020ddc08(833), arg1, 0);
+        actor_set_anim_state(func_020ddc08(832), arg1, 0);
+        actor_set_anim_state(func_020ddc08(833), arg1, 0);
         break;
     case 841:
-        func_020dd810(func_020ddc08(843), arg1, 0);
+        actor_set_anim_state(func_020ddc08(843), arg1, 0);
         break;
     case 851:
-        func_020dd810(func_020ddc08(852), arg1, 0);
-        func_020dd810(func_020ddc08(853), arg1, 0);
+        actor_set_anim_state(func_020ddc08(852), arg1, 0);
+        actor_set_anim_state(func_020ddc08(853), arg1, 0);
         break;
     case 861:
-        func_020dd810(func_020ddc08(863), arg1, 0);
+        actor_set_anim_state(func_020ddc08(863), arg1, 0);
         break;
     }
     if (*(u8 **)(arg0 + 0x118) != NULL && *(s32 *)(*(u8 **)(arg0 + 0x118) + 0x70) == 0) {
@@ -411,14 +411,14 @@ void func_020de0a8(u8 *arg0) {
         return;
     }
     if (pct <= 30 && *(u8 *)(r5 + 0x0) == 0) {
-        func_020dd810(arg0, 7, 0);
+        actor_set_anim_state(arg0, 7, 0);
         return;
     }
     if ((*(u32 *)(r4 + 0x18) & 2) != 0 && *(u8 *)(r5 + 0x0) == 0) {
-        func_020dd810(arg0, 0xd, 0);
+        actor_set_anim_state(arg0, 0xd, 0);
         return;
     }
-    func_020dd810(arg0, 0, 0);
+    actor_set_anim_state(arg0, 0, 0);
     *(s32 *)(arg0 + 0xf8) = 0;
 }
 

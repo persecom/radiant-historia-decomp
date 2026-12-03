@@ -12,7 +12,7 @@
     extern void func_020306f8(u8 *,u16,s16,s16,s16);
     extern void *func_020d3e60(u32), *func_020de2a8(u8 *,u16,u8);
     extern s32 func_020db864(u8 *,u8 *,s32);
-    extern void func_020da8c0(u8 *,s32), func_02060560(u8 *), func_020dd810(void *,s32,s32);
+    extern void func_020da8c0(u8 *,s32), func_02060560(u8 *), actor_set_anim_state(void *,s32,s32);
     extern void func_0202bfa8(u8 *,s32), func_02032ff8(u8 *,s32);
     extern void func_02022584(u8 *,u16,s8,s16,s16,s16,s16);
     extern void func_020263b4(void *,u32), func_0202647c(u8 *,s32), func_020d0a40(u16);

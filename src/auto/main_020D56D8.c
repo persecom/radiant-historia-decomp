@@ -406,7 +406,7 @@ void func_020d64e4(void *arg0) {
  other=*(u8 **)(sub+0xc);
  if (!(*(u32 *)(*(u8 **)((u8 *)arg0+0x118)+0x78)&0x30) &&
      !(*(u16 *)(other+0xe)&0x200) && !flag)
-  func_020dd810(arg0,0x12,0);
+  actor_set_anim_state(arg0,0x12,0);
  *(u32 *)(sub+0x24)=0x14;
  *(u16 *)(sub+0x1c)=0;
  *(u32 *)(sub+0x14)=0;

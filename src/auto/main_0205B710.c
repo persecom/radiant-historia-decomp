@@ -312,7 +312,7 @@ void func_0205bed4(u8 *arg0) {
 
 extern void func_02031498(void *);
 extern void func_020223f8(void *,s32);
-extern void func_020dd810(void *,s32,s32);
+extern void actor_set_anim_state(void *,s32,s32);
 extern Vec5C04C *func_0202c5a0(void *);
 extern u16 func_020ddcb0(void *,void *);
 extern void func_020ddd8c(void *);
@@ -330,7 +330,7 @@ return;
 }
 *(s32 *)(arg0+0x78)=0xaf0;
 func_020ddd5c(arg0);
-func_020dd810(arg0,5,zero);
+actor_set_anim_state(arg0,5,zero);
 {
 Vec5C04C *v=func_0202c5a0(arg0);
 *(s32 *)(arg0+0x18)=v->x;
@@ -351,7 +351,7 @@ if(*(s32 *)(arg0+4)!=*(s32 *)(arg0+0x28)) func_0205baf8((s32 *)arg0);
 func_020223f8(sub,zero);
 func_020d626c(arg0);
 if(*(u16 *)(*(u8 **)(sub+12)+14)&1) {*(s32 *)(sub+0x24)=0x390;return;}
-if(!(*(u32 *)(*(u8 **)(arg0+0x118)+0x78)&0x30)) func_020dd810(arg0,5,zero);
+if(!(*(u32 *)(*(u8 **)(arg0+0x118)+0x78)&0x30)) actor_set_anim_state(arg0,5,zero);
 {
 Vec5C04C *v=func_0202c5a0(arg0);
 *(s32 *)(arg0+0x18)=v->x;

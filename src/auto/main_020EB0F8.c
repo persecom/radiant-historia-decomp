@@ -56,7 +56,7 @@ sy=192-sy;
 *outX=sx;*outY=sy;
 }
 extern s32 func_020ebddc(void *, s32);
-extern void func_020dd810(void *, s32, s32);
+extern void actor_set_anim_state(void *, s32, s32);
 extern u8 *data_02160a6c;
 
 extern void func_0211a4c0(void *, s32, s32);
@@ -110,7 +110,7 @@ void func_020eb0f8(void) {
         if (*(u32 *)(obj + 0xa8) == 0 && *(u32 *)(sub + 0x20) == 1) {
             u8 v = *(u8 *)(obj + 0x104);
             if (v == 3 || v == 8) {
-                func_020dd810(obj, arg, arg);
+                actor_set_anim_state(obj, arg, arg);
             }
         }
         obj = *(u8 **)(obj + 0x15c);

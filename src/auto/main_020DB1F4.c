@@ -2,7 +2,7 @@
 #include "common.h"
 extern u8 *data_02160260;
 extern void func_020da8c0(void *,s32);
-extern void func_020dd810(void *,s32,s32);
+extern void actor_set_anim_state(void *,s32,s32);
 extern void func_0202bec8(void *);
 extern void func_020db4ac(void *);
 extern void func_020c3020(void *);
@@ -84,7 +84,7 @@ if (**(u8 **)(p+0x118)==0 && (*(u32 *)(p+0x80)&0x20000)) {
 *(u16 *)(*(u8 **)(p+0x118)+0xbc)=zero;
 }
 if (**(u8 **)(p+0x118)==0 && !(data_02160260[0x8c]==1 && *(u16 *)(p+0x8c)==1)) {
-func_020dd810(p,6,0);
+actor_set_anim_state(p,6,0);
 }
 *(s32 *)(*(u8 **)(p+0x118)+0x70)=zero;
 p[0x9c]=zero;

@@ -5,7 +5,7 @@ extern void func_020676c4(s32,u16);
 extern void func_020de0a8(void *);
 extern const s16 gSinCosTable[];
 extern s32 data_02162814[],data_02162884[];
-void func_020dd810(void *,int,int);
+void actor_set_anim_state(void *,int,int);
 void func_020ddfd0(void *,int);
 s32 func_020d9e38(void);
 void func_0210d27c(int);
@@ -404,7 +404,7 @@ u8 *cur=*(u8 **)(data_02160a6c+0xac);
 int one=1,zero=0;
 while(cur) {
 if(*(u32 *)(*(u8 **)(cur+0x118)+0x70)) {
-func_020dd810(cur,one,zero);
+actor_set_anim_state(cur,one,zero);
 func_020ddfd0(cur,one);
 }
 cur=*(u8 **)(cur+0x16c);

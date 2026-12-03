@@ -10,7 +10,7 @@ extern void func_020e269c(void *,void *,s32);
 
 extern void func_020d9e7c(void);
 extern void func_020ddfd0(u8 *, s32);
-extern void func_020dd810(void *, s32, s32);
+extern void actor_set_anim_state(void *, s32, s32);
 void func_020d5648(u8 *,u8 *);
 #pragma push
 #pragma opt_lifetimes off
@@ -167,7 +167,7 @@ void func_020d5648(u8 *arg0, u8 *arg1) {
     v = *(s16 *)(arg1 + 0x18);
     if (v > -1) {
         if ((*(u32 *)(*(u8 **)(arg0 + 0x118) + 0x78) & 0x30) == 0) {
-            func_020dd810(arg0, v & 0xff, 0);
+            actor_set_anim_state(arg0, v & 0xff, 0);
         }
     }
     *(u16 *)(p + 0x1c) = 0;

@@ -633,7 +633,7 @@
                     (*(u32 *)(o + 0x80) & 0x800) == 0 && o[0x104] != 6) {
                     if (!(data_02160260[0x8c] == 1 && *(u16 *)(o + 0x8c) == 1)) {
                         func_0210d27c(0x29);
-                        func_020dd810(o, 6, zero);
+                        actor_set_anim_state(o, 6, zero);
                     }
                     func_020c3020(o);
                 }

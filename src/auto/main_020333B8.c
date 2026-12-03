@@ -27,7 +27,7 @@ typedef struct {
 extern void func_020d9ea8(u32, s32);
 extern void func_020d907c(void *);
 extern void func_020331d0(void *, s32, s32);
-extern void func_020dd810(void *, s32, s32);
+extern void actor_set_anim_state(void *, s32, s32);
 extern void func_02033274(void *, s32, s32, s32);
 extern void func_0210d27c(s32);
 extern s32 func_020331f0(void *);
@@ -51,7 +51,7 @@ extern void func_020331b0(u8 *, s32); extern void func_020332e8(void *);
 extern void func_020ec8cc(u8 *, s32, s32); extern void func_0206e7a0(u8, void *, void *, u16);
 extern void func_020d9d10(s32, s32, s32); extern void func_0205db90(u8 *, u8 *, u16, u16);
 register u8 *p = (u8 *)arg; register State *s = (State *)arg->obj->state;
-  register s32 zero = 0; register s32 two = 2; register s32 next = zero;
+register s32 zero = 0; register s32 two = 2; register s32 next = zero;
 Vec vec; EffectArgs effect; Vec temp;
 switch (s->phase) {
 case 0:
@@ -64,7 +64,7 @@ s->timer++; if (s->timer > 10) { s->timer = next; next = two; } break;
 case 2: {
 register s32 x = 0x80000;
 if (!(s->flags & 1)) {
-s32 z; s32 px, py; func_020331d0(s, 1, 1); func_020dd810(p, 5, next); *(s32 *)(p + 0x78) = 0x8fc;
+s32 z; s32 px, py; func_020331d0(s, 1, 1); actor_set_anim_state(p, 5, next); *(s32 *)(p + 0x78) = 0x8fc;
 z = *(s32 *)(p + 8); px = *(s32 *)(p + 0); py = *(s32 *)(p + 4);
 func_02033274(p, px - 0x12c000, py + 0x64000, z); func_0210d27c(0x60);
 }
@@ -101,7 +101,7 @@ break;
 case 4: case 5: case 6: case 7: case 8: break;
 case 9: {
 register s32 x = 0x80000; register s32 three = 3; register s32 bit = two;
-if (!(s->flags & 1)) { func_020dd810(p, 0xe, next); func_020331d0(s, 1, 1); }
+if (!(s->flags & 1)) { actor_set_anim_state(p, 0xe, next); func_020331d0(s, 1, 1); }
 if ((func_0205bcb0(p, bit) & 1) && !(s->flags & 2)) {
 func_020331d0(s, bit, 1); s->sound = 1; vec.y = 0x60000; vec.z = 0x28b000; vec.x = x;
 func_020c1370(3, &vec, 0x7e7, 0, 0x340);
@@ -109,7 +109,7 @@ func_020c1370(3, &vec, 0x7e7, 0, 0x340);
 if (!(s->flags & 4)) {
 u8 *e = func_020ec950(3);
 if (e != NULL && func_020332c8(e) == 0x1d) {
-func_020dd810(p, 0xf, zero); s->sound = zero; s->counter = zero; func_020331d0(s, 4, 1);
+actor_set_anim_state(p, 0xf, zero); s->sound = zero; s->counter = zero; func_020331d0(s, 4, 1);
 }
 }
 if (s->sound == 1) { s->counter++; if (s->counter % three == 0) func_0210d27c(0x71); }
@@ -129,7 +129,7 @@ case 10: {
 register s32 x = 0x80000; u16 i;
 if (!(s->flags & 1)) {
 register s32 z; register s32 y; register s32 px;
-func_020dd810(p, 0x10, next); z = 0x259000; px = x; y = 0x60000;
+actor_set_anim_state(p, 0x10, next); z = 0x259000; px = x; y = 0x60000;
 vec.x = px; vec.z = z; vec.y = y; func_020c1370(4, &vec, 0x7e7, 3, next);
 vec.x = px; vec.y = y; vec.z = z; func_020c1370(5, &vec, 0x7e7, 4, 0x140);
 vec.x = px; vec.y = y; vec.z = z; func_020c1370(6, &vec, 0x7e7, 6, 0x280);
@@ -164,7 +164,7 @@ break;
 }
 case 11: {
 register s32 bit = two;
-if (!(s->flags & 1)) { func_020dd810(p, 0x11, next); func_020331d0(s, 1, 1); }
+if (!(s->flags & 1)) { actor_set_anim_state(p, 0x11, next); func_020331d0(s, 1, 1); }
 if (func_0205bcb0(p, 0) & 1) func_0210d27c(0x64);
 if ((func_0205bcb0(p, 6) & 1) && !(s->flags & 2)) {
 if (s->counter == 0) { s->counter = 1; func_0210d27c(0x60); }
@@ -219,27 +219,30 @@ if (s->step >= 20) { s->step = zero; func_020331d0(s, 2, 1); }
 camera = (u8 *)data_02160258; *(Vec *)camera = *(Vec *)(camera + 0xc);
 }
 s->timer++;
-  for (i = 0; i < 5; i++) {
-    s32 threshold; u16 mask; func_020332e8(v); vec.y += 0xa000;
-    switch (i) {
-    case 0: vec.y += 0xa000; threshold = 15; goto add_xa000;
-    case 1: { u8 *camera; s32 cy, cz, cx; vec.y -= 0xa000; camera = (u8 *)data_02160258; vec.x -= 0xa000;
-    cy = *(s32 *)(camera + 0x10); cz = *(s32 *)(camera + 0x14); cx = *(s32 *)(camera + 0xc);
-    threshold = 20; vec.y = cy - 0xa000; vec.z = cz; vec.x = cx - 0xa000; break; }
-    case 2: vec.y -= 0xf000; threshold = 21; vec.x += 0x37000; break;
-    case 3: vec.y -= 0x19000; threshold = 27; vec.x -= 0x14000; break;
-    case 4: vec.y -= 0x37000; threshold = 30;
-    add_xa000: vec.x += 0xa000; break;
-    default: threshold = 0; break;
-    }
-    mask = (u16)(1 << (i + 2));
-  if (!(s->flags & mask) && s->timer > threshold) {
-  effect.mode = 2; effect.value0e = zero; effect.flags = zero; effect.value12 = zero; effect.value14 = zero;
-  effect.offset.x = zero; effect.offset.y = zero; effect.offset.z = zero;
-  func_0206e7a0(0x12, v, &effect, zero); func_0210d27c(0x73); func_020331d0(s, mask, 1);
-  }
-  }
-  flags = s->flags; count = 0;
+{
+register s32 four = 4;
+for (i = 0; i < 5; i++) {
+s32 threshold; u16 mask; func_020332e8(v); vec.y += 0xa000;
+switch (i) {
+case 0: vec.y += 0xa000; threshold = 15; goto add_xa000;
+case 1: { u8 *camera; s32 cy, cz, cx; vec.y -= 0xa000; camera = (u8 *)data_02160258; vec.x -= 0xa000;
+cy = *(s32 *)(camera + 0x10); cz = *(s32 *)(camera + 0x14); cx = *(s32 *)(camera + 0xc);
+threshold = 20; vec.y = cy - 0xa000; vec.z = cz; vec.x = cx - 0xa000; break; }
+case 2: vec.y -= 0xf000; threshold = 21; vec.x += 0x37000; break;
+case 3: vec.y -= 0x19000; threshold = 27; vec.x -= 0x14000; break;
+case 4: vec.y -= 0x37000; threshold = 30;
+add_xa000: vec.x += 0xa000; break;
+default: threshold = 0; break;
+}
+mask = (u16)(four << i);
+if (!(s->flags & mask) && s->timer > threshold) {
+effect.mode = 2; effect.value0e = zero; effect.flags = zero; effect.value12 = zero; effect.value14 = zero;
+effect.offset.x = zero; effect.offset.y = zero; effect.offset.z = zero;
+func_0206e7a0(0x12, v, &effect, zero); func_0210d27c(0x73); func_020331d0(s, mask, 1);
+}
+}
+}
+flags = s->flags; count = 0;
 for (i = 0; i < 7; i++) { if (flags & (u16)(1 << i)) count++; }
 if (count >= 7) { s->delay++; if (s->delay > 5) next = 22; }
 break;
@@ -266,7 +269,7 @@ e = func_020c1370(1, &vec, 0x7e8, two, 0x840); *(s32 *)(e + 0x20) = 0x800; *(s32
 func_020d9d10(next, 0x14, 0xa); func_0205db90(p, (u8 *)next, 4, two); func_0210d27c(0x90);
 node = *(u8 **)((u8 *)data_02160a6c + 0xb8);
 while (node != NULL) {
-if (!(*(u32 *)(*(u8 **)(node + 0x118) + 0x78) & 0x20)) func_020dd810(node, 9, zero);
+if (!(*(u32 *)(*(u8 **)(node + 0x118) + 0x78) & 0x20)) actor_set_anim_state(node, 9, zero);
 node = *(u8 **)(node + 0x174);
 }
 ((u8 *)data_02160a74)[0x1e2] = 0; func_020331d0(s, 1, 1);

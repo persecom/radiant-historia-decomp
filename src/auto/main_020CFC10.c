@@ -13,7 +13,7 @@ extern void func_021168f8(void *, void *);
 extern s32 func_0202bd60(u8, u8);
 extern void func_0202bfa8(void *, u8);
 extern void func_02030b7c(void *, s32, s32);
-extern void func_020dd810(void *, s32, s32);
+extern void actor_set_anim_state(void *, s32, s32);
 extern void func_0202bd08(void *);
 extern void func_0210da14(void *);
 extern void func_0210dba0(void *);
@@ -46,7 +46,7 @@ s32 func_020cfc10(u8 *p) {
  case 1:
  if(!(*(u32 *)p&1)) {
  *(u32 *)p|=1;
- for(node=*(u8 **)(data_02160a6c+0xac);node;node=*(u8 **)(node+0x16c))func_020dd810(node,8,zero);
+ for(node=*(u8 **)(data_02160a6c+0xac);node;node=*(u8 **)(node+0x16c))actor_set_anim_state(node,8,zero);
  }
  if(!(*(u32 *)p&2)) {
  *(u32 *)p|=2;
@@ -126,7 +126,7 @@ s32 func_020d0000(u8 *arg0) {
         if (!(*(u32 *)p & 1)) {
             *(u32 *)p |= 1;
             for (node = *(u8 **)(data_02160a6c + 0xac); node; node = *(u8 **)(node + 0x16c))
-                func_020dd810(node, 8, zero);
+                actor_set_anim_state(node, 8, zero);
         }
     }
     if (*(u32 *)p & 1) {
@@ -311,7 +311,7 @@ void func_020d08d0(void) {
  q=*(u8 **)(p+0x128);
  *(s32 *)(q+0x54)=func_0202bd60(id+9U,0);
  func_0202bfa8(p,id+9);
- func_020dd810(p,1,0);
+ actor_set_anim_state(p,1,0);
  *(s32 *)(p)=*(s32 *)(p)-((const s16 (*)[2])gSinCosTable)[func_020d9e38()>>4][1]*-90;
  *(s32 *)(p+4)+=0x1a000;
  *(s32 *)(p+8)=*(s32 *)(p+8)-gSinCosTable[(func_020d9e38()>>4)*2]*-90;
@@ -326,6 +326,6 @@ void func_020d09d8(u8 *arg0) {
     if (*(u8 *)(data_02160a74 + 0x1e3) != 1) {
         func_02030b7c(arg0, 1, 0x1ff);
     }
-    func_020dd810(arg0, 0, 0);
+    actor_set_anim_state(arg0, 0, 0);
 }
 

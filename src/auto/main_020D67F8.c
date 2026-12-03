@@ -30,7 +30,7 @@ extern u8 *data_02160248;
 extern u8 *data_02160a6c;
 extern u16 func_020bd490(s32, u8);
 extern void func_020d6f58(s32);
-extern void func_020dd810(void *, s32, s32);
+extern void actor_set_anim_state(void *, s32, s32);
 extern void *func_0202fb50(s32, s32);
 extern void func_021167f0(void *, void *);
 #pragma optimization_level 0
@@ -49,7 +49,7 @@ p->object=func_020de160();
 func_020de190(p->object,p->type);
 if(func_020bd490(2,j)==0)p->info=func_0202ffb0((u8)func_020bd490(3,j));
 else p->info=func_0202ffb0((u8)(id-1));
-if(func_020bd490(4,j)){func_020dd810(p,6,0);*(int *)(p->info+0x70)=0;*(int *)(p->info+4)=0;}
+if(func_020bd490(4,j)){actor_set_anim_state(p,6,0);*(int *)(p->info+0x70)=0;*(int *)(p->info+4)=0;}
 *(u16 *)(p->info+0x56)=*(u16 *)((u8 *)&data_02160248+2);
 *p->info=0;
 p->list=func_02064be8();
@@ -109,7 +109,7 @@ void func_020d6c9c(void) {
             *(u32 *)(node + 0x64) = 0x2bc;
             *(u8 *)(node + 0xa1) |= 1;
             *(u16 *)(node + 0x9a) = 0x1f;
-            func_020dd810(node, 1, 0);
+            actor_set_anim_state(node, 1, 0);
             p = func_0202fb50(func_020bd490(1, (u8)i), 0);
             *(u8 **)(node + 0x118) = p;
             *p = 0;
@@ -185,7 +185,7 @@ adjust_y:
             *(u32 *)(node + 0x64) = c2bc;
             *(u8 *)(node + 0xa1) |= 1;
             *(u16 *)(node + 0x9a) = 0x1f;
-            func_020dd810(node, 6, zero);
+            actor_set_anim_state(node, 6, zero);
             p = func_0202fb50(func_020bd490(1, (u8)j), zero);
             *(u8 **)(node + 0x118) = p;
             *(u8 *)p = zero;
@@ -212,7 +212,7 @@ void func_020d6f58(s32 arg0) {
  *(u16 *)((u8 *)&data_02160248+2)=b;
  *(s32 *)(p+0x78)=0x8fc;
  func_020ddd5c(p);
- func_020dd810(p,zero,zero);
+ actor_set_anim_state(p,zero,zero);
  *(s32 *)(p+0x128)=func_020d413c();
  *(u8 **)((u8 *)&data_02160248+4)=p;
  }

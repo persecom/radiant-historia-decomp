@@ -8,7 +8,7 @@ extern void func_020d9d8c(s32);
 extern void func_020d9dc8(u8 *, u16, s32, s32);
 extern u8 *func_0205bad4(u8 *);
 extern void func_02033274(u8 *, s32, s32, s32);
-extern void func_020dd810(u8 *, s32, s32);
+extern void actor_set_anim_state(u8 *, s32, s32);
 extern void func_020331d0(u8 *, u16, s32);
 extern void func_020331b0(u8 *, s32);
 extern s32 func_020331f0(u8 *);
@@ -64,7 +64,7 @@ case 1:
 if (!(state->flags & 1)) {
 *(s32 *)(actor + 0x78) = 0x8fc;
 func_02033274(actor, *(s32 *)(target + 0), *(s32 *)(target + 4), *(s32 *)(target + 8));
-func_020dd810(actor, one, next); func_020331d0((u8 *)state, one, one);
+actor_set_anim_state(actor, one, next); func_020331d0((u8 *)state, one, one);
 }
 if (func_020331f0(actor)) { func_020331d0((u8 *)state, 1, 0); next = 3; }
 break;
@@ -77,20 +77,20 @@ node = (Node *)func_0205bad4(ctx);
 while (node != NULL) {
 u8 *obj = node->obj;
 if (obj != NULL && *(u8 **)(obj + 0x118) != NULL) {
-if (!(*(u32 *)(*(u8 **)(obj + 0x118) + 0x78) & 0x20)) func_020dd810(obj, 9, zero);
+if (!(*(u32 *)(*(u8 **)(obj + 0x118) + 0x78) & 0x20)) actor_set_anim_state(obj, 9, zero);
 }
 node = node->next;
 }
 func_0210d27c(0x72);
 }
-if (result & 2) { func_020dd810(actor, 0xe, 0); next = 9; }
+if (result & 2) { actor_set_anim_state(actor, 0xe, 0); next = 9; }
 }
-if (!(state->flags & 1)) { func_020dd810(actor, 2, 0); func_020331d0((u8 *)state, 1, 1); }
+if (!(state->flags & 1)) { actor_set_anim_state(actor, 2, 0); func_020331d0((u8 *)state, 1, 1); }
 break;
 case 9:
 state->timer++;
 if (state->timer > 10) {
-func_020dd810(actor, 0x10, next); actor[0x192] = 0x28; *(s32 *)(actor + 0x64) = next; *(s32 *)(target + 0x64) = next; target[0x192] = 0x64;
+actor_set_anim_state(actor, 0x10, next); actor[0x192] = 0x28; *(s32 *)(actor + 0x64) = next; *(s32 *)(target + 0x64) = next; target[0x192] = 0x64;
 *(s32 *)(target + 0) = *(s32 *)(actor + 0); *(s32 *)(target + 8) = *(s32 *)(actor + 8); *(s32 *)(target + 4) = *(s32 *)(actor + 4) + 0x40000;
 func_02035c3c(target, 3);
 if (*(u16 *)(target + 0x8e) >= 0x320) { *(s32 *)(target + 0x64) = next; target[0x192] = 0x64; }
@@ -159,13 +159,13 @@ func_020331d0((u8 *)state, 1, 1);
 state->timer++; if (state->timer > 16) next = 13; break;
 case 13:
 if (!(state->flags & 1)) {
-for (i = 0; i < 6; i++) { u8 *obj = func_020dde4c((u16)(i + 1000)); *(s32 *)(obj + 0x78) = 8; func_020dd810(obj, 3, zero); }
+for (i = 0; i < 6; i++) { u8 *obj = func_020dde4c((u16)(i + 1000)); *(s32 *)(obj + 0x78) = 8; actor_set_anim_state(obj, 3, zero); }
 func_020331d0((u8 *)state, 1, 1);
 }
 state->timer++; if (state->timer > 8) next = 14; break;
 case 14:
 if (!(state->flags & 1)) {
-for (i = 0; i < 6; i++) { u8 *obj = func_020dde4c((u16)(i + 1000)); *(s32 *)(obj + 0x78) = 4; func_020dd810(obj, zero, zero); }
+for (i = 0; i < 6; i++) { u8 *obj = func_020dde4c((u16)(i + 1000)); *(s32 *)(obj + 0x78) = 4; actor_set_anim_state(obj, zero, zero); }
 func_020331d0((u8 *)state, 1, 1);
 }
 state->timer++; if (state->timer > 8) next = 15; break;
@@ -207,9 +207,9 @@ func_020331d0((u8 *)state, 1, 1);
 }
 state->timer++; if (state->timer > 20) next = 23; break;
 case 23:
-func_020dd810(actor, 0x11, next); func_0210d27c(0x7f);
+actor_set_anim_state(actor, 0x11, next); func_0210d27c(0x7f);
 for (i = 0; i < 6; i++) {
-u8 *obj = func_020dde4c((u16)(i + 1000)); *(s32 *)(obj + 0x78) = 8; func_020dd810(obj, 8, zero);
+u8 *obj = func_020dde4c((u16)(i + 1000)); *(s32 *)(obj + 0x78) = 8; actor_set_anim_state(obj, 8, zero);
 if (*(s32 *)(obj + 4) < 0) {
 u32 r = gLcgState[1] * gLcgState[0] + gLcgState[2]; u16 v = (u16)(((r >> 16) * 100U) >> 16);
 gLcgState[0] = r; *(s32 *)(obj + 4) = v + 0xc0;
@@ -316,7 +316,7 @@ break;
 case 20:
 if (!(state->flags & 1)) {
 (*(u8 **)data_02160244)[0x6c] = 2; *(s32 *)(actor + 4) = 0x12c000; *(u32 *)(actor + 0x80) |= 2;
-func_020dd810(actor, 5, next); func_020331d0((u8 *)state, one, one); state->timer = next; next = 21;
+actor_set_anim_state(actor, 5, next); func_020331d0((u8 *)state, one, one); state->timer = next; next = 21;
 }
 break;
 case 21:
@@ -363,8 +363,8 @@ break;
 }
 case 8:
 *(s32 *)(obj + 4) -= *(s32 *)(obj + 0x78);
-if (*(s32 *)(obj + 4) < -40) { *(s32 *)(obj + 4) = -40; func_020dd810(obj, 9, zero); }
-if (func_0205bcb0(obj, zero) & 2) { func_020dd810(obj, 9, zero); }
+if (*(s32 *)(obj + 4) < -40) { *(s32 *)(obj + 4) = -40; actor_set_anim_state(obj, 9, zero); }
+if (func_0205bcb0(obj, zero) & 2) { actor_set_anim_state(obj, 9, zero); }
 break;
 case 9:
 *(s32 *)(obj + 4) -= *(s32 *)(obj + 0x78);

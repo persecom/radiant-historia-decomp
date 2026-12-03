@@ -20,7 +20,7 @@
   extern s32 func_020db864(u8 *, u8 *, s32);
   extern void func_020da8c0(u8 *, s32);
   extern void func_02060560(u8 *);
-  extern void func_020dd810(void *, s32, s32);
+  extern void actor_set_anim_state(void *, s32, s32);
   u8 **new_var4;
   extern void func_0202bfa8(u8 *, s32);
   extern void func_02032ff8(u8 *, s32);
@@ -935,7 +935,7 @@
         }
         {
           *((s32 *) (((u8 *) dst) + 0x70)) = 1;
-          func_020dd810(b, 0, 0);
+          actor_set_anim_state(b, 0, 0);
           func_0202bfa8(b, (u8) ((*((u16 *) (((u8 *) b) + 0x90))) + 9));
           func_02032ff8(b, 1);
         }
@@ -959,7 +959,7 @@
         }
         {
           *((s32 *) (((u8 *) dst) + 0x70)) = 1;
-          func_020dd810(b, 0, 0);
+          actor_set_anim_state(b, 0, 0);
           func_0202bfa8(b, (u8) ((*((u16 *) (((u8 *) b) + 0x90))) + 9));
           func_02032ff8(b, 1);
         }
@@ -1260,7 +1260,7 @@
       if (!active)
       {
         *((s32 *) (((u8 *) dst) + 0x70)) = 1;
-        func_020dd810(b, 0, 0);
+        actor_set_anim_state(b, 0, 0);
         func_0202bfa8(b, (u8) ((*((u16 *) (((u8 *) b) + 0x90))) + 9));
         func_02032ff8(b, 1);
       }
@@ -1273,7 +1273,7 @@
       }
       func_020bfd78(0x80, 0x60, 1, 7, value, b, *((u16 *) (((u8 *) b) + 0x90)), 0);
       *((u16 *) (((u8 *) b) + 0x8a)) = 0x7fff;
-      func_020dd810(b, 0, 0);
+      actor_set_anim_state(b, 0, 0);
       *((s32 *) (((u8 *) b) + 0xf8)) = 0;
       func_020226ec(b, 0x80000000);
       break;

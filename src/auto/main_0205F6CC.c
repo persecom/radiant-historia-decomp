@@ -20,7 +20,7 @@ extern int func_020d3160(int, int, void *, int);
 extern void func_02030468(void *, int);
 extern void func_020d907c(void *);
 extern void func_020d56d8(void *, void *, int, int);
-extern void func_020dd810(void *, int, int);
+extern void actor_set_anim_state(void *, int, int);
 extern void func_020bfff4(u16);
 static inline void apply_self_action(u8 *self,u8 *action,u8 *ctx) {
 s32 zero=0;
@@ -93,7 +93,7 @@ if(*(s16*)(ctx+0x90)) *(s16*)(ctx+0x90)=0;
 break;
 }
 }
-if(flags&2) {func_020dd810(self,0,0); *(s16*)(ctx+0x1c)=2;}
+if(flags&2) {actor_set_anim_state(self,0,0); *(s16*)(ctx+0x1c)=2;}
 if(*(s16*)(ctx+0x1c)!=2) return;
 if(++*(int*)(ctx+0x14)<=10) return;
 func_020bfff4(*(u16*)(self+0x90));

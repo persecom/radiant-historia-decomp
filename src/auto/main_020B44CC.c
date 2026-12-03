@@ -4,7 +4,7 @@ extern u8 *data_02162880,*data_02160c38,*data_02160244;
 extern s32 data_02162820[],data_021601d4;
 extern void func_020020f8(void *,void *,void *);
 extern void func_020dd9b4(u32,void *);
-extern void func_020dd810(u32,u8,s32);
+extern void actor_set_anim_state(u32,u8,s32);
 extern s32 func_02117d80(void);
 extern void func_020a994c(void *),func_020a98ac(void *);
 extern void func_020bb294(void *,s32),func_0210cef8(void),func_0210c9cc(void *);
@@ -407,7 +407,7 @@ if(*(u32 *)(p+28)&8){
 s32 ready=0;u32 id=*(u32 *)(p+32);
 func_020dd9b4(id,&ready);
 if(!ready)return;
-func_020dd810(id,p[87],zero);
+actor_set_anim_state(id,p[87],zero);
 *(u32 *)(p+28)&=~8;
 }
 if(*(u32 *)(p+28)&16){

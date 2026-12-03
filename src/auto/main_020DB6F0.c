@@ -10,7 +10,7 @@ extern void func_020db35c(void *, s32);
 extern void func_020de0a8(void *);
 extern u8 *data_02160a6c;
 
-extern void func_020dd810(void *, s32, s32);
+extern void actor_set_anim_state(void *, s32, s32);
 
 extern void func_0206e7a0(u8, void *, void *, u16);
 extern void func_0210d27c(s32);

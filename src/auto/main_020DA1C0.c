@@ -10,7 +10,7 @@ extern u8 *data_02160258;
 extern s32 data_02151fcc;
 extern u32 gLcgState[3];
 extern s32 func_02002404(s32, s32);
-extern void func_020dd810(void *, s32, s32);
+extern void actor_set_anim_state(void *, s32, s32);
 extern u8 *data_02160080;
 extern void func_020d626c(void *, void *);
 extern void func_020223f8(void *, s32);

@@ -13,7 +13,7 @@ extern s32 func_0205bcb0(void *, u16);
 extern void func_0205baf8(void *);
 
 extern void func_0205bc60(void *, u8 *, s32);
-extern void func_020dd810(void *, s32, s32);
+extern void actor_set_anim_state(void *, s32, s32);
 extern void func_0205aa34(void *, s32);
 extern void func_020020f8(void *, void *, void *);
 extern void *func_0205bad4(void *);
@@ -174,7 +174,7 @@ if (count >= 2) {
 s32 zero = 0;
 arg0[0] = arg0[6]; arg0[1] = arg0[7]; arg0[2] = arg0[8];
 arg0[12] = zero; arg0[13] = zero; arg0[14] = zero;
-if (((u8 *)arg0)[0x104]) func_020dd810(arg0,zero,zero);
+if (((u8 *)arg0)[0x104]) actor_set_anim_state(arg0,zero,zero);
 func_0205aa34(arg0,2);
 *(s32 *)(p+0x24)=0;
 } else func_020020f8(arg0, arg0 + 12, arg0);
@@ -308,7 +308,7 @@ void func_0205cfa8(u8 *p) {
 
         *(s16 *)(q + 0x1c) = 1;
         func_020d9d10(zero, 2, zero);
-        func_020dd810(r, 9, zero);
+        actor_set_anim_state(r, 9, zero);
 
         if (*(u16 *)(p + 0x8e) == 32) {
             func_0210d27c(108);
@@ -342,7 +342,7 @@ void func_0205cfa8(u8 *p) {
         func_020d907c(r);
         func_020dd9b4(p, &sp0);
         if (sp0 && p[0x104] == 0x16) {
-            func_020dd810(p, 0x17, zero);
+            actor_set_anim_state(p, 0x17, zero);
         }
 
         for (i = 0; i < 7; i++) {

@@ -58,7 +58,7 @@ data_02160218[1]=0;
 extern u32 *func_020ec294(int, int, int, int);
 extern void func_020ec88c(void *, int, int);
 extern u8 *func_020dce1c(s32, s32, s32);
-extern void func_020dd810(u8 *, s32, s32);
+extern void actor_set_anim_state(u8 *, s32, s32);
 extern void func_020ddd5c(u8 *);
 extern u8 *func_020c0924(void);
 extern void func_020dde88(u8 *);
@@ -177,7 +177,7 @@ u8 *func_020c17bc(s32 *pos, s32 id, u16 arg2, u8 arg3, s16 arg4) {
         *(s32 *)(p + 8) = pos[2];
     }
 
-    func_020dd810(p, arg3, 0);
+    actor_set_anim_state(p, arg3, 0);
     if (arg3 <= 8) {
         *(s32 *)(p + 0x64) = 0x21c;
     }

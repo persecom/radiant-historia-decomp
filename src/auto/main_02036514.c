@@ -9,7 +9,7 @@ extern u8 *data_02160258;
 extern void func_020d9ea8(s32, s32);
 extern u8 *func_0205bad4(u8 *);
 extern void func_02033274(u8 *, s32, s32, s32);
-extern void func_020dd810(u8 *, s32, s32);
+extern void actor_set_anim_state(u8 *, s32, s32);
 extern void func_020d907c(u8 *);
 extern void func_020331d0(u8 *, u16, s32);
 extern void func_020331b0(u8 *, s32);
@@ -127,7 +127,7 @@ void func_02036514(u8 *arg0)
             if (target->id == 0x353) {
                 func_02033274(arg0, target->pos.x - 0x14000, target->pos.y, target->pos.z - 0x1e000);
             }
-            func_020dd810(arg0, one, zero);
+            actor_set_anim_state(arg0, one, zero);
             *(u16 *)(data_02160a74 + 0x1e0) = zero;
             func_020d907c(arg0);
             (*(u8 **)data_02160244)[0x6c] = one;
@@ -144,7 +144,7 @@ void func_02036514(u8 *arg0)
         s32 zero = 0;
 
         if (!(state->flags & 1)) {
-            func_020dd810(arg0, 0x14, next);
+            actor_set_anim_state(arg0, 0x14, next);
             func_020331d0((u8 *)state, 1, 1);
         }
         if ((state->flags & 1) && !(state->flags & 2) && (func_0205bcb0(arg0, 5) & 1)) {
@@ -153,14 +153,14 @@ void func_02036514(u8 *arg0)
             for (node = (Node *)func_0205bad4((u8 *)ctx); node != NULL; node = node->next) {
                 Actor *obj = node->actor;
                 if (obj != NULL && obj->model != NULL && !(*(u32 *)(obj->model + 0x78) & 0x20)) {
-                    func_020dd810((u8 *)obj, 9, zero);
+                    actor_set_anim_state((u8 *)obj, 9, zero);
                 }
             }
             state->timer30 = 0;
             func_0210d27c(0x6d);
         }
         if ((state->flags & 1) && (state->flags & 2) && !(state->flags & 8) && (func_0205bcb0(arg0, 5) & 2)) {
-            func_020dd810(arg0, 1, 0);
+            actor_set_anim_state(arg0, 1, 0);
             func_020331d0((u8 *)state, 8, 1);
         }
         if (state->flags & 2) {
@@ -222,7 +222,7 @@ void func_02036514(u8 *arg0)
             actor->pos = target->pos;
             target->flags |= 2;
             if (!(*(u32 *)(target->model + 0x78) & 0x20)) {
-                func_020dd810((u8 *)target, next, next);
+                actor_set_anim_state((u8 *)target, next, next);
             }
             target->unkf8 = one;
             func_020d2af4(0, 0x1f, 0x1f, one, 0x2bc);
@@ -274,13 +274,13 @@ void func_02036514(u8 *arg0)
                 state->timer = 0;
                 actor->pos = target->pos;
                 actor->pos.x -= 0x19000;
-                func_020dd810(arg0, 0xe, 0);
+                actor_set_anim_state(arg0, 0xe, 0);
                 func_020331d0((u8 *)state, 2, 1);
             }
         }
         if ((func_0205bcb0(arg0, 1) & 1) && (state->flags & 2)) {
             if (!(*(u32 *)(target->model + 0x78) & 0x20)) {
-                func_020dd810((u8 *)target, 9, 0);
+                actor_set_anim_state((u8 *)target, 9, 0);
             }
             func_0210d27c(0x72);
             target->unkf8 = 0;
@@ -462,7 +462,7 @@ void func_02036514(u8 *arg0)
         if (state->flags & 8) {
             actor->flags |= 2;
             target->flags &= ~2;
-            func_020dd810(arg0, 0xf, 0);
+            actor_set_anim_state(arg0, 0xf, 0);
             actor->pos = state->savedTarget;
             actor->pos.y = state->savedTarget.y + 0x54000;
             actor->pos.x -= 0x64000;
@@ -545,7 +545,7 @@ void func_02036514(u8 *arg0)
             }
         }
         if ((state->flags & 4) && !(state->flags & 8)) {
-            func_020dd810(arg0, 0x10, zero);
+            actor_set_anim_state(arg0, 0x10, zero);
             func_020ec8cc(func_020ec950(7), one, zero);
             func_020ec8cc(func_020ec950(8), one, zero);
             func_0205db90(arg0, (u8 *)target, 3, zero);
@@ -707,7 +707,7 @@ void func_02036514(u8 *arg0)
             actor->pos = state->savedActor;
             actor->pos.x += 0x32000;
             actor->pos.y += 0x3c000;
-            func_020dd810(arg0, 0x11, next);
+            actor_set_anim_state(arg0, 0x11, next);
             actor->flags |= 2;
             vec = state->savedActor;
             vec.x += 0x1e000;
@@ -720,7 +720,7 @@ void func_02036514(u8 *arg0)
             actor->pos.y -= 0x4000;
             if (state->timer >= 0xf) {
                 state->timer = 0;
-                func_020dd810(arg0, 8, 0);
+                actor_set_anim_state(arg0, 8, 0);
                 func_0210d27c(0x60);
                 func_020331d0((u8 *)state, 2, 1);
             }

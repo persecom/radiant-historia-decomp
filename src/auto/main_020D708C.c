@@ -24,7 +24,7 @@ extern void *func_020ddc44(u16);
 extern void *func_020de160(void);
 extern void func_020de190(void*,u16);
 extern void func_020ddd5c(void*);
-extern void func_020dd810(void*,s32,s32);
+extern void actor_set_anim_state(void*,s32,s32);
 extern void *func_020d413c(void);
 extern void *func_02064be8(void);
 extern void *func_02026e40(u16);
@@ -77,7 +77,7 @@ if(id&&enemy){u8 *obj; s16 i;obj=func_020dce1c(*(u16*)(enemy+0x4c),0,0);*(u16*)(
 *(s32*)obj=0x1000;*(s32*)(obj+4)=0x20000;*(s32*)(obj+8)=0x1000;*(u16*)(obj+0x8c)=id;*(u16*)(obj+0x90)=position+101;
 for(i=0;i<9;i++){s32 slot=(position+i)%9+101;if(!func_020ddc44((u16)slot)){*(u16*)(obj+0x90)=slot;break;}}
 obj[0x1a0]=position;*(void**)(obj+0x1a4)=func_020de160();func_020de190(*(void**)(obj+0x1a4),*(u16*)(obj+0x8e));
-*(void**)(obj+0x118)=enemy;*(s32*)(obj+0x78)=1600;func_020ddd5c(obj);func_020dd810(obj,0,0);
+*(void**)(obj+0x118)=enemy;*(s32*)(obj+0x78)=1600;func_020ddd5c(obj);actor_set_anim_state(obj,0,0);
 {u32 n=*(u16*)(obj+0x8e);if(!((n>=800&&n<=899)||(n>=900&&n<=999))){s32 *v=**(s32***)(obj+0x108);*v+=(result%4)*8;}}
 *(void**)(obj+0x128)=func_020d413c();*(void**)(obj+0x11c)=func_02064be8();
 if(*(u16*)(enemy+64)){u8*e=func_02065298(*(void**)(obj+0x11c),*(u16*)(enemy+64),11,0,enemy);e[1]=11;}

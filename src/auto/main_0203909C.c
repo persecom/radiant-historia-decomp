@@ -16,7 +16,7 @@ extern void func_020331b0(u8 *, s32);
 extern s32 func_020331f0(u8 *);
 extern void func_02033274(u8 *, s32, s32, s32);
 extern void func_020332e8(Vec_3909C *);
-extern void func_020dd810(u8 *, s32, s32);
+extern void actor_set_anim_state(u8 *, s32, s32);
 extern void func_0210d27c(s32);
 extern s32 func_020d2af4(s32, s32, s32, s32, s32);
 extern u8 *func_020f0a5c(u16);
@@ -81,7 +81,7 @@ void func_0203909c(u8 *actor)
         u8 **position = &data_02160258;
         if (!(s->flags & 1)) {
             func_020331d0((u8 *)s, one, one);
-            func_020dd810(actor, one, zero);
+            actor_set_anim_state(actor, one, zero);
             *(s32 *)(actor + 0x78) = 0x8fc;
             func_02033274(actor, *(s32 *)actor - 0x12c000, *(s32 *)(actor + 4), *(s32 *)(actor + 8));
             actor[0x192] = 0x64;
@@ -137,13 +137,13 @@ void func_0203909c(u8 *actor)
                 func_0210d27c(0x80);
             }
             if ((func_0205bcb0(actor, zero) & 2) && (s->flags & 8)) {
-                func_020dd810(actor, 0xf, zero);
+                actor_set_anim_state(actor, 0xf, zero);
                 s->timer30 = zero;
                 next = 4;
             }
         }
         if ((s->flags & 4) && !(s->flags & 8)) {
-            func_020dd810(actor, 0xe, 0);
+            actor_set_anim_state(actor, 0xe, 0);
             func_020331d0((u8 *)s, 8, 1);
         }
         break;
@@ -265,7 +265,7 @@ void func_0203909c(u8 *actor)
         break;
     case 11: {
         if (!(s->flags & 1)) {
-            func_020dd810(actor, 0x10, zero);
+            actor_set_anim_state(actor, 0x10, zero);
             *(u32 *)(actor + 0x80) |= 2;
             *(s32 *)actor = *(s32 *)data_02160258 - 0x6e000;
             pos.x = 0x141000;
@@ -399,7 +399,7 @@ void func_0203909c(u8 *actor)
                 u8 *node;
                 *(s32 *)(data_02160258 + 0xc) = pos.x;
                 for (node = *(u8 **)(data_02160a6c + 0xb8); node != NULL; node = *(u8 **)(node + 0x174)) {
-                    func_020dd810(node, zero, zero);
+                    actor_set_anim_state(node, zero, zero);
                     *(s32 *)(node + 0xf8) = one;
                 }
                 func_020331d0((u8 *)s, 2, 1);
@@ -493,11 +493,11 @@ void func_0203909c(u8 *actor)
             *(u32 *)(obj + 0x14) |= 1;
             func_020df3f4((u8 *)0, zero);
             *(Vec_3909C *)actor = s->saved;
-            func_020dd810(actor, zero, zero);
+            actor_set_anim_state(actor, zero, zero);
             func_020d2af4(zero, zero - 0x1f, zero, zero, 0x208);
             func_020de078();
             for (node = *(u8 **)(data_02160a6c + 0xb8); node != NULL; node = *(u8 **)(node + 0x174)) {
-                func_020dd810(node, 9, zero);
+                actor_set_anim_state(node, 9, zero);
                 *(s32 *)(node + 0xf8) = zero;
                 node[0x192] = zero;
                 *(u16 *)(node + 0x190) = zero;

@@ -19,7 +19,7 @@ extern void func_020d9090(void);
 extern u8 *data_02160260;
 
 extern void func_02060408(u8 *);
-extern void func_020dd810(u8 *, s32, s32);
+extern void actor_set_anim_state(u8 *, s32, s32);
 extern s32 func_0202cd5c(u8 *, u8 *, s32);
 extern void func_02030b7c(u8 *, s32, s32);
 extern void func_0202659c(u8 *, s32);
@@ -226,7 +226,7 @@ void func_0205fa44(u8 *a0) {
     }
 
     if (sp0c & 2) {
-        func_020dd810(arg0, zero, zero);
+        actor_set_anim_state(arg0, zero, zero);
         *(s16 *)(r6 + 0x1c) |= 4;
     }
 
@@ -287,7 +287,7 @@ void func_02060110(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3, s32 arg4) {
     if (!(*(u8 *)(*(u8 **)(arg0 + 0x118) + 0x64) & 2) && func_0202cd5c(arg0, arg1, arg4) != 0 && r6 != 0) {
         *(s32 *)(r5 + 0x24) = 0x13ec;
         if (!(*(u32 *)(*(u8 **)(arg0 + 0x118) + 0x78) & 0x20)) {
-            func_020dd810(arg0, 9, 0);
+            actor_set_anim_state(arg0, 9, 0);
         }
         if (*(u32 *)(arg1 + 8) & 0x40) {
             *(u16 *)(r5 + 0x1e) |= 0x400;
@@ -301,7 +301,7 @@ void func_02060110(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3, s32 arg4) {
     if (!(*(u8 *)(*(u8 **)(arg0 + 0x118) + 0x64) & 1) && (*(u32 *)(arg1 + 8) & 1) && r6 != 0) {
         *(s32 *)(r5 + 0x24) = 0x13ec;
         if (!(*(u32 *)(*(u8 **)(arg0 + 0x118) + 0x78) & 0x20)) {
-            func_020dd810(arg0, 9, 0);
+            actor_set_anim_state(arg0, 9, 0);
         }
         func_0202659c(r4, 1);
         *(u16 *)(r5 + 0x1e) |= 0x10;
@@ -350,13 +350,13 @@ void func_02060328(u8 *arg0)
     if (*(u32 *)(*(u8 **)(arg0 + 0x118) + 0x78) != 0) {
         func_02060408(arg0);
         *(u16 *)(arg0 + 0x8a) = 0x7fff;
-        func_020dd810(arg0, 6, zero);
+        actor_set_anim_state(arg0, 6, zero);
         *(u32 *)(arg0 + 0xf8) = zero;
     }
     if (*(data_02160260 + 0x8c) != 1 || *(u16 *)(arg0 + 0x8c) != 1) {
         if (*(u8 *)(arg0 + 0x104) != 6) {
             *(u32 *)(*(u8 **)(arg0 + 0x118) + 0x70) = 1;
-            func_020dd810(arg0, 6, zero);
+            actor_set_anim_state(arg0, 6, zero);
             *(u32 *)(*(u8 **)(arg0 + 0x118) + 0x70) = zero;
         }
     }
