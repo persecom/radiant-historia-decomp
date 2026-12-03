@@ -20,121 +20,122 @@ static inline u16 RandomRange_020295f0(u16 max) {
     }
     return value;
 }
-s16 func_02029130(u8 *arg0, u8 *arg1) {
-    const char *s = func_020929f4(arg1, 0);
-    if (func_02026e9c(2, s, data_02146168) != 0) {
-        s16 cmd = func_02026f38((char *)s);
-        s16 v1, v2;
-        func_02092994(arg1, 0);
-        v1 = (s16)func_02092994(arg1, 0);
-        v2 = (s16)func_02092994(arg1, 0);
-        switch (cmd) {
+/* Parse battle-script "gr" and return a 3x3 grid cell index (or -1). */
+s16 func_02029130(u8 *actor, u8 *parser) {
+    const char *word = func_020929f4(parser, 0);
+    if (func_02026e9c(2, word, data_02146168) != 0) {
+        s16 kind = func_02026f38((char *)word);
+        s16 row, col;
+        func_02092994(parser, 0);
+        row = (s16)func_02092994(parser, 0);
+        col = (s16)func_02092994(parser, 0);
+        switch (kind) {
         case 1:
-            return (v1 - 1) * 3 + (v2 - 1);
+            return (row - 1) * 3 + (col - 1);
         case 2: {
-            s16 arr[3] = {0};
-            s16 cnt = 0;
+            s16 free_cells[3] = {0};
+            s16 free_count = 0;
             s16 i;
             for (i = 0; i < 3; i++) {
-                s32 idx = (v1 - 1) * 3 + i;
-                u8 flag = func_0202e548((u8)idx)[0x1c];
-                if (flag == 0) {
-                    return (v1 - 1) * 3 + i;
+                s32 cell = (row - 1) * 3 + i;
+                u8 occupied = func_0202e548((u8)cell)[0x1c];
+                if (occupied == 0) {
+                    return (row - 1) * 3 + i;
                 }
-                if (flag == 0) {
-                    arr[cnt++] = idx;
+                if (occupied == 0) {
+                    free_cells[free_count++] = cell;
                 }
             }
-            if (cnt == 0) {
+            if (free_count == 0) {
                 return -1;
             }
-            if (cnt == 1) {
-                return arr[0];
+            if (free_count == 1) {
+                return free_cells[0];
             }
             {
-                s16 r = RandomRange_020295f0(100);
-                if (cnt == 2) {
-                    if (r < 50) {
-                        return arr[0];
+                s16 roll = RandomRange_020295f0(100);
+                if (free_count == 2) {
+                    if (roll < 50) {
+                        return free_cells[0];
                     }
-                    return arr[1];
+                    return free_cells[1];
                 }
-                if (cnt == 3) {
-                    if (r < 30) {
-                        return arr[0];
+                if (free_count == 3) {
+                    if (roll < 30) {
+                        return free_cells[0];
                     }
-                    if (r < 60) {
-                        return arr[1];
+                    if (roll < 60) {
+                        return free_cells[1];
                     }
-                    return arr[2];
+                    return free_cells[2];
                 }
             }
             break;
         }
         case 3: {
-            s16 arr[9] = {0};
-            s16 cnt = 0;
+            s16 free_cells[9] = {0};
+            s16 free_count = 0;
             s16 i;
             for (i = 0; i < 9; i++) {
                 if (func_0202e548((u8)i)[0x1c] == 0) {
-                    arr[cnt++] = i;
+                    free_cells[free_count++] = i;
                 }
             }
-            if (cnt == 0) {
+            if (free_count == 0) {
                 return -1;
             }
-            if (cnt == 1) {
-                return arr[0];
+            if (free_count == 1) {
+                return free_cells[0];
             }
-            if (cnt >= 2) {
-                s16 r = RandomRange_020295f0(cnt);
-                return arr[r];
+            if (free_count >= 2) {
+                s16 roll = RandomRange_020295f0(free_count);
+                return free_cells[roll];
             }
             break;
         }
         case 4:
-            return **(s8 **)(*(u8 **)(arg0 + 0x128) + 0x54);
+            return **(s8 **)(*(u8 **)(actor + 0x128) + 0x54);
         case 5: {
-            s16 arr[9] = {0};
-            s16 cnt = 0;
+            s16 free_cells[9] = {0};
+            s16 free_count = 0;
             s16 i;
             for (i = 0; i < 9; i++) {
-                u8 *info = func_0202e548((u8)i);
-                if (info[0x1c] == 0 && *(u32 *)(info + 0x10) != 0) {
-                    arr[cnt++] = i;
+                u8 *slot = func_0202e548((u8)i);
+                if (slot[0x1c] == 0 && *(u32 *)(slot + 0x10) != 0) {
+                    free_cells[free_count++] = i;
                 }
             }
-            if (cnt == 0) {
+            if (free_count == 0) {
                 return -1;
             }
-            if (cnt == 1) {
-                return arr[0];
+            if (free_count == 1) {
+                return free_cells[0];
             }
-            if (cnt >= 2) {
-                s16 r = RandomRange_020295f0(cnt);
-                return arr[r];
+            if (free_count >= 2) {
+                s16 roll = RandomRange_020295f0(free_count);
+                return free_cells[roll];
             }
             break;
         }
         case 6: {
-            s16 arr[9] = {0};
-            s16 cnt = 0;
+            s16 free_cells[9] = {0};
+            s16 free_count = 0;
             s16 i;
             for (i = 0; i < 9; i++) {
-                u8 *info = func_0202e548((u8)i);
-                if (info[0x1c] == 0 && *(u32 *)(info + 0x10) != 0) {
-                    arr[cnt++] = i;
+                u8 *slot = func_0202e548((u8)i);
+                if (slot[0x1c] == 0 && *(u32 *)(slot + 0x10) != 0) {
+                    free_cells[free_count++] = i;
                 }
             }
-            if (cnt == 0) {
+            if (free_count == 0) {
                 return -1;
             }
-            if (cnt == 1) {
-                return (arr[0] / 3) * 3 + (v2 - 1);
+            if (free_count == 1) {
+                return (free_cells[0] / 3) * 3 + (col - 1);
             }
-            if (cnt >= 2) {
-                s16 r = RandomRange_020295f0(cnt);
-                return (arr[r] / 3) * 3 + (v2 - 1);
+            if (free_count >= 2) {
+                s16 roll = RandomRange_020295f0(free_count);
+                return (free_cells[roll] / 3) * 3 + (col - 1);
             }
             break;
         }
