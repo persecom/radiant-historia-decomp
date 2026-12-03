@@ -14,7 +14,7 @@ extern void func_020477dc(void *,s32,s32),func_020bdb30(u16,s32),func_020f5714(s
 extern u8 *data_02160204,*data_021600a8[2],*data_02160aec;
 extern u16 data_02162908[4];
 extern s32 data_02160144;
-extern void func_02077684(void),func_02044618(void),func_02055fb8(void),func_02079874(void),func_020a4f04(void),func_0207cdd4(void),func_02056618(void),func_02056ac0(void);
+extern void func_02077684(void),func_02044618(void),func_02055fb8(void),func_02079874(void),func_020a4f04(void),field_update_node_warp(void),func_02056618(void),func_02056ac0(void);
 extern s32 func_02042118(void);
 extern s32 func_0203d960(s32),func_020a4f70(void);
 extern u8 *func_02047820(u16);
@@ -63,11 +63,10 @@ extern void func_0207c328(void);
 extern void func_0207ace8(u8 *);
 extern s32 func_0207ab34(u8 *);
 
-#pragma push
 #pragma optimization_level 3
 void func_02041a58(void) {
 u8 *screen;
-u8 one;
+s32 one;
 u16 id;
 s32 done;
 u8 *player,*obj;
@@ -192,4 +191,3 @@ data_021600a8[1][0x879]=0;
 end:
 if(!done) func_020416d4(obj);
 }
-#pragma pop

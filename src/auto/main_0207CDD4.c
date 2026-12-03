@@ -30,7 +30,7 @@ extern void func_02080d30(void);
 extern void func_0210c5dc(void *);
 extern void func_02089a98(void);
 
-void func_0207cdd4(void) {
+void field_update_node_warp(void) {
     u8 *s = data_021600ac;
     u8 *p = *(u8 **)(s + 0x68);
     u8 *obj;
