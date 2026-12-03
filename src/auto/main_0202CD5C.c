@@ -226,94 +226,97 @@ void func_0202d3ac(u8 *arg0) {
 }
 
 extern void linked_list_remove(void *, void *);
-void func_0202d444(u8 *arg0) {
-u8 *p;
-u8 *node = *(u8 **)(arg0+0x10);
-s32 x,bx,y,by,dx,a,b; s8 old; u8 flags;
-if (!node) return;
-do {
-u8 *obj=*(u8 **)node;
-if (!obj) goto next;
-p=*(u8 **)(*(u8 **)(obj+0x128)+0x54);
-*(u16 *)(p+0x24)=*(u16 *)(obj+0x90);
-if((s8)p[1]==4) goto next;
-old=(s8)p[3]; flags=p[4];
-if(flags&1) goto next;
-a=(s8)p[0]; b=(s8)p[2];
-if(b==a) {
-if(flags&2) {p[4]=flags&0xfd; linked_list_remove(data_02160244+0x44,p);} p[3]=1;
-func_0202d3ac(p);goto next;
-} else if(b!=a) {
-x=a/3; y=a%3; bx=b/3; by=b%3; dx=bx-x;
-if((dx>=0?dx:-dx)<=1 && by==y) {
-if(old!=0 && old<5) goto next;
-if(flags&2){p[4]&=0xfd;linked_list_remove(data_02160244+0x44,p);}
-switch((s8)p[1]){
-case 0:p[3]=5;break;
-case 1:p[3]=4;break;
-case 2:p[3]=3;break;
-case 3:p[3]=2;break;
-}
-func_0202d3ac(p);goto next;
-}
-else if(bx==x && ((by-y)>=0?(by-y):-(by-y))<=1) {
-if(old!=0 && old<9) goto next;
-if(flags&2){p[4]&=0xfd;linked_list_remove(data_02160244+0x44,p);}
-switch((s8)p[1]){
-case 0:p[3]=9;break;
-case 1:p[3]=8;break;
-case 2:p[3]=7;break;
-case 3:p[3]=6;break;
-}
-func_0202d3ac(p);goto next;
-}
-else if((dx>=0?dx:-dx)<=1 && ((by-y)>=0?(by-y):-(by-y))<=1) {
-if(old!=0 && old<13) goto next;
-if(flags&2){p[4]&=0xfd;linked_list_remove(data_02160244+0x44,p);}
-switch((s8)p[1]){
-case 0:p[3]=13;break;
-case 1:p[3]=12;break;
-case 2:p[3]=11;break;
-case 3:p[3]=10;break;
-}
-func_0202d3ac(p);goto next;
-}
-else if((dx>=0?dx:-dx)<=1 && ((by-y)>=0?(by-y):-(by-y))==2) {
-if(old!=0 && old<17) goto next;
-if(flags&2){p[4]&=0xfd;linked_list_remove(data_02160244+0x44,p);}
-switch((s8)p[1]){
-case 0:p[3]=17;break;
-case 1:p[3]=16;break;
-case 2:p[3]=15;break;
-case 3:p[3]=14;break;
-}
-func_0202d3ac(p);goto next;
-}
-else if((dx>=0?dx:-dx)==2 && ((by-y)>=0?(by-y):-(by-y))<=1) {
-if(old!=0 && old<21) goto next;
-if(flags&2){p[4]&=0xfd;linked_list_remove(data_02160244+0x44,p);}
-switch((s8)p[1]){
-case 0:p[3]=21;break;
-case 1:p[3]=20;break;
-case 2:p[3]=19;break;
-case 3:p[3]=18;break;
-}
-func_0202d3ac(p);goto next;
-}
-else {
-if(old!=0 && old<25) goto next;
-if(flags&2){p[4]&=0xfd;linked_list_remove(data_02160244+0x44,p);}
-switch((s8)p[1]){
-case 0:p[3]=25;break;
-case 1:p[3]=24;break;
-case 2:p[3]=23;break;
-case 3:p[3]=22;break;
-}
-}
-}else goto next;
-func_0202d3ac(p);
-next: node=*(u8 **)(node+12);
-}while(node);
+void func_0202d444(u8 *cell) {
+    /* Rank units in a battle cell by move distance and enqueue them for placement. */
+    u8 *info;
+    u8 *node = *(u8 **)(cell + 0x10);
+    s32 cur_row, dest_row, cur_col, dest_col, d_row, cur_cell, dest_cell;
+    s8 old_prio;
+    u8 flags;
+    if (!node) return;
+    do {
+        u8 *unit = *(u8 **)node;
+        if (!unit) goto next;
+        info = *(u8 **)(*(u8 **)(unit + 0x128) + 0x54);
+        *(u16 *)(info + 0x24) = *(u16 *)(unit + 0x90);
+        if ((s8)info[1] == 4) goto next;
+        old_prio = (s8)info[3]; flags = info[4];
+        if (flags & 1) goto next;
+        cur_cell = (s8)info[0]; dest_cell = (s8)info[2];
+        if (dest_cell == cur_cell) {
+            if (flags & 2) { info[4] = flags & 0xfd; linked_list_remove(data_02160244 + 0x44, info); } info[3] = 1;
+            func_0202d3ac(info); goto next;
+        } else if (dest_cell != cur_cell) {
+            cur_row = cur_cell / 3; cur_col = cur_cell % 3; dest_row = dest_cell / 3; dest_col = dest_cell % 3; d_row = dest_row - cur_row;
+            if ((d_row >= 0 ? d_row : -d_row) <= 1 && dest_col == cur_col) {
+                if (old_prio != 0 && old_prio < 5) goto next;
+                if (flags & 2) { info[4] &= 0xfd; linked_list_remove(data_02160244 + 0x44, info); }
+                switch ((s8)info[1]) {
+                case 0: info[3] = 5; break;
+                case 1: info[3] = 4; break;
+                case 2: info[3] = 3; break;
+                case 3: info[3] = 2; break;
+                }
+                func_0202d3ac(info); goto next;
+            }
+            else if (dest_row == cur_row && ((dest_col - cur_col) >= 0 ? (dest_col - cur_col) : -(dest_col - cur_col)) <= 1) {
+                if (old_prio != 0 && old_prio < 9) goto next;
+                if (flags & 2) { info[4] &= 0xfd; linked_list_remove(data_02160244 + 0x44, info); }
+                switch ((s8)info[1]) {
+                case 0: info[3] = 9; break;
+                case 1: info[3] = 8; break;
+                case 2: info[3] = 7; break;
+                case 3: info[3] = 6; break;
+                }
+                func_0202d3ac(info); goto next;
+            }
+            else if ((d_row >= 0 ? d_row : -d_row) <= 1 && ((dest_col - cur_col) >= 0 ? (dest_col - cur_col) : -(dest_col - cur_col)) <= 1) {
+                if (old_prio != 0 && old_prio < 13) goto next;
+                if (flags & 2) { info[4] &= 0xfd; linked_list_remove(data_02160244 + 0x44, info); }
+                switch ((s8)info[1]) {
+                case 0: info[3] = 13; break;
+                case 1: info[3] = 12; break;
+                case 2: info[3] = 11; break;
+                case 3: info[3] = 10; break;
+                }
+                func_0202d3ac(info); goto next;
+            }
+            else if ((d_row >= 0 ? d_row : -d_row) <= 1 && ((dest_col - cur_col) >= 0 ? (dest_col - cur_col) : -(dest_col - cur_col)) == 2) {
+                if (old_prio != 0 && old_prio < 17) goto next;
+                if (flags & 2) { info[4] &= 0xfd; linked_list_remove(data_02160244 + 0x44, info); }
+                switch ((s8)info[1]) {
+                case 0: info[3] = 17; break;
+                case 1: info[3] = 16; break;
+                case 2: info[3] = 15; break;
+                case 3: info[3] = 14; break;
+                }
+                func_0202d3ac(info); goto next;
+            }
+            else if ((d_row >= 0 ? d_row : -d_row) == 2 && ((dest_col - cur_col) >= 0 ? (dest_col - cur_col) : -(dest_col - cur_col)) <= 1) {
+                if (old_prio != 0 && old_prio < 21) goto next;
+                if (flags & 2) { info[4] &= 0xfd; linked_list_remove(data_02160244 + 0x44, info); }
+                switch ((s8)info[1]) {
+                case 0: info[3] = 21; break;
+                case 1: info[3] = 20; break;
+                case 2: info[3] = 19; break;
+                case 3: info[3] = 18; break;
+                }
+                func_0202d3ac(info); goto next;
+            }
+            else {
+                if (old_prio != 0 && old_prio < 25) goto next;
+                if (flags & 2) { info[4] &= 0xfd; linked_list_remove(data_02160244 + 0x44, info); }
+                switch ((s8)info[1]) {
+                case 0: info[3] = 25; break;
+                case 1: info[3] = 24; break;
+                case 2: info[3] = 23; break;
+                case 3: info[3] = 22; break;
+                }
+            }
+        } else goto next;
+        func_0202d3ac(info);
+    next: node = *(u8 **)(node + 12);
+    } while (node);
 }
 
 s32 battle_grid_cell_conflict(s8 arg0, s16 arg1) {
