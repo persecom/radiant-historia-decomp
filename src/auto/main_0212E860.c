@@ -444,66 +444,67 @@ void func_0212f0f0(u32 *arg0, void *arg1) {
 }
 
 void func_0212f384(s32 *, s32, s32 *, s32 *);
-void func_0212f178(u8 *p) {
-    s32 count = (32 - *(s32 *)(p+0xc)) / 8;
-    Buffer_0212f178 a, b;
-    void *obj;
-    if (*(s32 *)(p+0x24) < 4) {
-        a = *(Buffer_0212f178 *)(p+0x1c);
-        if (a.len) {
-            func_0212f384((s32 *)&a, a.len-*(s32 *)(p+0x24), (s32 *)&a, (s32 *)&b);
-            obj = *(void **)(p+4);
-            ((void (*)(void *,s32,s32 *))(*(u32 **)obj)[8])(obj,0,(s32 *)&a);
-            obj = *(void **)(p+4);
-            ((void (*)(void *,s32,s32 *))(*(u32 **)obj)[7])(obj,1,(s32 *)&b);
+/* Refill the big-endian bit accumulator from the stream's buffered bytes. */
+void func_0212f178(u8 *reader) {
+    s32 bytesToRead = (32 - *(s32 *)(reader+0xc)) / 8;
+    StreamByteSpan consumedSpan, remainingSpan;
+    void *stream;
+    if (*(s32 *)(reader+0x24) < 4) {
+        consumedSpan = *(StreamByteSpan *)(reader+0x1c);
+        if (consumedSpan.len) {
+            func_0212f384((s32 *)&consumedSpan, consumedSpan.len-*(s32 *)(reader+0x24), (s32 *)&consumedSpan, (s32 *)&remainingSpan);
+            stream = *(void **)(reader+4);
+            ((void (*)(void *,s32,s32 *))(*(u32 **)stream)[8])(stream,0,(s32 *)&consumedSpan);
+            stream = *(void **)(reader+4);
+            ((void (*)(void *,s32,s32 *))(*(u32 **)stream)[7])(stream,1,(s32 *)&remainingSpan);
         }
-        obj = *(void **)(p+4);
-        ((void (*)(void *,s32,s32,s32 *))(*(u32 **)obj)[6])(obj,1,*(s32 *)(p+0x18),(s32 *)(p+0x1c));
-        *(s32 *)(p+0x28) = *(s32 *)(p+0x1c);
-        *(s32 *)(p+0x24) = *(s32 *)(p+0x20);
+        stream = *(void **)(reader+4);
+        ((void (*)(void *,s32,s32,s32 *))(*(u32 **)stream)[6])(stream,1,*(s32 *)(reader+0x18),(s32 *)(reader+0x1c));
+        *(s32 *)(reader+0x28) = *(s32 *)(reader+0x1c);
+        *(s32 *)(reader+0x24) = *(s32 *)(reader+0x20);
     }
-    if (count >= *(s32 *)(p+0x24)) count = *(s32 *)(p+0x24);
-    if (count == 3) {
-        u8 *src = *(u8 **)(p+0x28);
-        u32 bits = *(u32 *)(p+8);
-        bits = src[0] | (bits << 8);
-        bits = src[1] | (bits << 8);
-        bits = src[2] | (bits << 8);
-        *(u8 **)(p+0x28) = src + 3;
-        *(u32 *)(p+8) = bits;
-        *(s32 *)(p+0xc) += 24;
-        *(s32 *)(p+0x24) -= 3;
+    if (bytesToRead >= *(s32 *)(reader+0x24)) bytesToRead = *(s32 *)(reader+0x24);
+    if (bytesToRead == 3) {
+        u8 *source = *(u8 **)(reader+0x28);
+        u32 bits = *(u32 *)(reader+8);
+        bits = source[0] | (bits << 8);
+        bits = source[1] | (bits << 8);
+        bits = source[2] | (bits << 8);
+        *(u8 **)(reader+0x28) = source + 3;
+        *(u32 *)(reader+8) = bits;
+        *(s32 *)(reader+0xc) += 24;
+        *(s32 *)(reader+0x24) -= 3;
     }
-    else if (count == 2) {
-        u8 *src = *(u8 **)(p+0x28);
-        u32 bits = *(u32 *)(p+8);
-        bits = src[0] | (bits << 8);
-        bits = src[1] | (bits << 8);
-        *(u8 **)(p+0x28) = src + 2;
-        *(u32 *)(p+8) = bits;
-        *(s32 *)(p+0xc) += 16;
-        *(s32 *)(p+0x24) -= 2;
+    else if (bytesToRead == 2) {
+        u8 *source = *(u8 **)(reader+0x28);
+        u32 bits = *(u32 *)(reader+8);
+        bits = source[0] | (bits << 8);
+        bits = source[1] | (bits << 8);
+        *(u8 **)(reader+0x28) = source + 2;
+        *(u32 *)(reader+8) = bits;
+        *(s32 *)(reader+0xc) += 16;
+        *(s32 *)(reader+0x24) -= 2;
     }
-    else if (count == 1) {
-        u8 *src = *(u8 **)(p+0x28);
-        u32 bits = *(u32 *)(p+8);
-        bits = src[0] | (bits << 8);
-        *(u8 **)(p+0x28) = src + 1;
-        *(u32 *)(p+8) = bits;
-        *(s32 *)(p+0xc) += 8;
-        *(s32 *)(p+0x24) -= 1;
+    else if (bytesToRead == 1) {
+        u8 *source = *(u8 **)(reader+0x28);
+        u32 bits = *(u32 *)(reader+8);
+        bits = source[0] | (bits << 8);
+        *(u8 **)(reader+0x28) = source + 1;
+        *(u32 *)(reader+8) = bits;
+        *(s32 *)(reader+0xc) += 8;
+        *(s32 *)(reader+0x24) -= 1;
     }
-    else if (count == 4) {
-        u8 *src = *(u8 **)(p+0x28);
-        u32 bits = *(u32 *)(p+8);
-        bits = src[0] | (bits << 8);
-        bits = src[1] | (bits << 8);
-        bits = src[2] | (bits << 8);
-        bits = src[3] | (bits << 8);
-        *(u8 **)(p+0x28) = src + 4;
-        *(u32 *)(p+8) = bits;
-        *(s32 *)(p+0xc) += 32;
-        *(s32 *)(p+0x24) -= 4;
+    else if (bytesToRead == 4) {
+        u8 *source = *(u8 **)(reader+0x28);
+        u32 bits = *(u32 *)(reader+8);
+        bits = source[0] | (bits << 8);
+        bits = source[1] | (bits << 8);
+        bits = source[2] | (bits << 8);
+        bits = source[3] | (bits << 8);
+        *(u8 **)(reader+0x28) = source + 4;
+        *(u32 *)(reader+8) = bits;
+        *(s32 *)(reader+0xc) += 32;
+        *(s32 *)(reader+0x24) -= 4;
     }
 }
 
