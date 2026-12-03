@@ -1,5 +1,6 @@
 /* 37 functions from 0x0212C824 to 0x0212D7BC (main), found by ds-decomp. */
 #include "common.h"
+#include "adx_decode.h"
 extern char data_02156d20[],data_02156d44[];
 typedef struct { u32 head; void *ctx; void *obj; void *objs[2]; s32 pair[2]; s32 pairs[2][2]; s32 a,b,c,d,e,f,g; u32 pad[4]; void (*callback)(void *,s32,s32,s32); void *user; } Unk0212CFC4;
 typedef struct { s8 unk00[2]; s8 count; u8 unk03[9]; void *objs[4]; u8 unk1c[0x8c]; s32 unkA8; s32 remaining; } Unk0212D3B4;
@@ -66,77 +67,85 @@ extern s32 func_0212bcd0(void *,s32,void *);
 extern void func_0212a4c0(void *,void *,s32);
 extern void func_0212a528(void *);
 extern u32 func_0212d70c(void *);
-void func_0212cbb8(void *arg) {
-u8 *p=arg;
-void *ctx=*(void **)(p+4);
-void *obj=*(void **)(p+8);
-s32 stop=0;
-s32 one=1;
-s16 header;
-s32 tail[2],extra[2];
-s32 end;
-if(*(s32 *)(p+0x3c)>=0 && *(s32 *)(p+0x40)>=*(s32 *)(p+0x3c) && *(void **)(p+0x48))
-(*(void (**)(void *))(p+0x48))(*(void **)(p+0x4c));
-if(*(s8 *)(p+3)==1) {
-if((*(s32 (**)(void *,s32))(*(u8 **)obj+0x24))(obj,1)==0) {p[1]=3; return;}
-}
-(*(void (**)(void *,s32,s32,void *))(*(u8 **)obj+0x18))(obj,one,0x7fffffff,p+0x14);
-if(func_0212a1dc(ctx)==0 && *(s32 *)(p+0x18)>=4 && (u16)(s16)(((*(s16 **)(p+0x14))[0]>>8&255)|(((*(s16 **)(p+0x14))[0]<<8)&0xff00))==0x8001) {
-p[1]=3;
-if(func_0212bcd0(*(void **)(p+0x14),*(s32 *)(p+0x18),&header)==0) {
-if(header>*(s32 *)(p+0x18)) {
-(*(void (**)(void *,s32,void *))(*(u8 **)obj+0x1c))(obj,one,p+0x14); return;
-}
-func_02137f80(p+0x14,header,p+0x14,tail);
-(*(void (**)(void *,s32,void *))(*(u8 **)obj+0x20))(obj,0,p+0x14);
-(*(void (**)(void *,s32,void *))(*(u8 **)obj+0x1c))(obj,one,tail);
-}
-if(*(s32 *)(p+0xa4)==0) return;
-while(1) {
-s32 i,len;
-(*(void (**)(void *,s32,s32,void *))(*(u8 **)obj+0x18))(obj,1,0x7fffffff,p+0x14);
-len=*(s32 *)(p+0x18);
-if(len==0) return;
-for(i=0;i<len;i++) if((*(s8 **)(p+0x14))[i]!=0) break;
-func_02137f80(p+0x14,i,p+0x14,tail);
-(*(void (**)(void *,s32,void *))(*(u8 **)obj+0x20))(obj,0,p+0x14);
-(*(void (**)(void *,s32,void *))(*(u8 **)obj+0x1c))(obj,1,tail);
-if(i<len) return;
-}
-}
-end=func_0212d5e0(p);
-if(*(s32 *)(p+0x34)>=end) {
-if(func_0212a1dc(ctx)!=1 || func_0212d70c(p)!=1) stop=1;
-} else if(func_0212a1dc(ctx)==10) {
-if(*(s32 *)(p+0x34)>0 && *(s32 *)(p+0x34)+0x240>=end) stop=1;
-if(end<=0) stop=1;
-}
-if(stop) {
-p[1]=3;
-(*(void (**)(void *,s32,void *))(*(u8 **)obj+0x1c))(obj,1,p+0x14); return;
-}
-{
-s32 buffered=func_0212d5d0(p);
-void *other=*(void **)(p+12);
-if(buffered > (*(s32 (**)(void *,s32))(*(u8 **)other+0x24))(other,0)/2) {
-(*(void (**)(void *,s32,void *))(*(u8 **)obj+0x1c))(obj,1,p+0x14); return;
-}
-}
-if(func_0212d70c(p)!=1 && func_0212a1dc(ctx)==1) {
-if(func_0212a210(ctx)==16) {
-s32 rate=func_0212a1ec(*(void **)(p+4));
-s32 used=*(s32 *)(p+0x34);
-if(used+(*(s32 *)(p+0x18)/rate)/2>end) {
-func_02137f80(p+0x14,2*(rate*(end-used)),p+0x14,extra);
-(*(void (**)(void *,s32,void *))(*(u8 **)obj+0x1c))(obj,1,extra);
-}
-} else func_0212be08(data_02156d20,data_02156d44);
-}
-if(func_0212a1dc(ctx)==10) {
-(*(void (**)(void *,s32,void *))(*(u8 **)obj+0x1c))(obj,1,p+0x14);
-}
-func_0212a4c0(ctx,*(void **)(p+0x14),*(s32 *)(p+0x18));
-func_0212a528(ctx);
+/* Feed a streaming decoder after handling ADX headers, padding, output capacity and end-of-stream limits. */
+void func_0212cbb8(void *streamArg) {
+    u8 *stream=streamArg;
+    void *decoder=*(void **)(stream+4);
+    void *inputBuffer=*(void **)(stream+8);
+    s32 shouldStop=0;
+    s32 inputChannel=1;
+    s16 headerBytes;
+    s32 remainingInput[2],excessInput[2];
+    s32 totalSamples;
+    if(*(s32 *)(stream+0x3c)>=0 && *(s32 *)(stream+0x40)>=*(s32 *)(stream+0x3c) && *(void **)(stream+0x48)) (*(void (**)(void *))(stream+0x48))(*(void **)(stream+0x4c));
+    if(*(s8 *)(stream+3)==1) {
+        if((*(s32 (**)(void *,s32))(*(u8 **)inputBuffer+0x24))(inputBuffer,1)==0) {
+            stream[1]=ADX_STREAM_STOPPED;
+            return;
+        }
+    }
+    (*(void (**)(void *,s32,s32,void *))(*(u8 **)inputBuffer+0x18))(inputBuffer,inputChannel,0x7fffffff,stream+0x14);
+    if(func_0212a1dc(decoder)==ADX_FORMAT_ADPCM && *(s32 *)(stream+0x18)>=4 && (u16)(s16)(((*(s16 **)(stream+0x14))[0]>>8&255)|(((*(s16 **)(stream+0x14))[0]<<8)&0xff00))==ADX_HEADER_SIGNATURE) {
+        stream[1]=ADX_STREAM_STOPPED;
+        if(func_0212bcd0(*(void **)(stream+0x14),*(s32 *)(stream+0x18),&headerBytes)==0) {
+            if(headerBytes>*(s32 *)(stream+0x18)) {
+                (*(void (**)(void *,s32,void *))(*(u8 **)inputBuffer+0x1c))(inputBuffer,inputChannel,stream+0x14);
+                return;
+            }
+            func_02137f80(stream+0x14,headerBytes,stream+0x14,remainingInput);
+            (*(void (**)(void *,s32,void *))(*(u8 **)inputBuffer+0x20))(inputBuffer,0,stream+0x14);
+            (*(void (**)(void *,s32,void *))(*(u8 **)inputBuffer+0x1c))(inputBuffer,inputChannel,remainingInput);
+        }
+        if(*(s32 *)(stream+0xa4)==0) return;
+        while(1) {
+            s32 paddingBytes,inputBytes;
+            (*(void (**)(void *,s32,s32,void *))(*(u8 **)inputBuffer+0x18))(inputBuffer,1,0x7fffffff,stream+0x14);
+            inputBytes=*(s32 *)(stream+0x18);
+            if(inputBytes==0) return;
+            for(paddingBytes=0;paddingBytes<inputBytes;paddingBytes++) if((*(s8 **)(stream+0x14))[paddingBytes]!=0) break;
+            func_02137f80(stream+0x14,paddingBytes,stream+0x14,remainingInput);
+            (*(void (**)(void *,s32,void *))(*(u8 **)inputBuffer+0x20))(inputBuffer,0,stream+0x14);
+            (*(void (**)(void *,s32,void *))(*(u8 **)inputBuffer+0x1c))(inputBuffer,1,remainingInput);
+            if(paddingBytes<inputBytes) return;
+        }
+    }
+    totalSamples=func_0212d5e0(stream);
+    if(*(s32 *)(stream+0x34)>=totalSamples) {
+        if(func_0212a1dc(decoder)!=ADX_FORMAT_WAVE || func_0212d70c(stream)!=1) shouldStop=1;
+    }
+    else if(func_0212a1dc(decoder)==ADX_FORMAT_EXTERNAL) {
+        if(*(s32 *)(stream+0x34)>0 && *(s32 *)(stream+0x34)+0x240>=totalSamples) shouldStop=1;
+        if(totalSamples<=0) shouldStop=1;
+    }
+    if(shouldStop) {
+        stream[1]=ADX_STREAM_STOPPED;
+        (*(void (**)(void *,s32,void *))(*(u8 **)inputBuffer+0x1c))(inputBuffer,1,stream+0x14);
+        return;
+    }
+    {
+        s32 bufferedSamples=func_0212d5d0(stream);
+        void *outputBuffer=*(void **)(stream+12);
+        if(bufferedSamples > (*(s32 (**)(void *,s32))(*(u8 **)outputBuffer+0x24))(outputBuffer,0)/2) {
+            (*(void (**)(void *,s32,void *))(*(u8 **)inputBuffer+0x1c))(inputBuffer,1,stream+0x14);
+            return;
+        }
+    }
+    if(func_0212d70c(stream)!=1 && func_0212a1dc(decoder)==ADX_FORMAT_WAVE) {
+        if(func_0212a210(decoder)==ADX_WAVE_BITS_16) {
+            s32 channelCount=func_0212a1ec(*(void **)(stream+4));
+            s32 decodedSamples=*(s32 *)(stream+0x34);
+            if(decodedSamples+(*(s32 *)(stream+0x18)/channelCount)/2>totalSamples) {
+                func_02137f80(stream+0x14,2*(channelCount*(totalSamples-decodedSamples)),stream+0x14,excessInput);
+                (*(void (**)(void *,s32,void *))(*(u8 **)inputBuffer+0x1c))(inputBuffer,1,excessInput);
+            }
+        }
+        else func_0212be08(data_02156d20,data_02156d44);
+    }
+    if(func_0212a1dc(decoder)==ADX_FORMAT_EXTERNAL) {
+        (*(void (**)(void *,s32,void *))(*(u8 **)inputBuffer+0x1c))(inputBuffer,1,stream+0x14);
+    }
+    func_0212a4c0(decoder,*(void **)(stream+0x14),*(s32 *)(stream+0x18));
+    func_0212a528(decoder);
 }
 
 s32 func_0212a1dc(void *);
