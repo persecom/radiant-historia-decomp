@@ -1,5 +1,6 @@
 /* 13 functions from 0x0209B328 to 0x0209C2AC (main), found by ds-decomp. */
 #include "common.h"
+#include "quad_renderer.h"
 typedef struct { u16 unk[10]; } Unk20;
 typedef struct { s16 data[1080]; } Unk870;
 extern const Unk20 data_0214209c;
@@ -244,34 +245,35 @@ func_021099f8(p);
 }
 }
 
-void func_0209ba4c(u16 arg0, u16 arg1, u16 arg2, s32 arg3, s32 arg4, u8 arg5) {
- Unk20 s = data_021420c4;
- s32 nine=9;
- s16 width;
- *(volatile u32 *)0x040004a4 = (arg5 << 16) | 0x80;
- func_020a3bbc(nine);
- s.unk[7] = arg2;
- width = 0;
- if(arg4==0) {
- s.unk[1]=width; s.unk[2]=width; width=12; s.unk[3]=width; s.unk[4]=17; s.unk[8]=width; s.unk[9]=17; 
- } else if(arg4==1) {
- s.unk[1]=width; s.unk[2]=17; width=7; s.unk[3]=width; s.unk[4]=nine; s.unk[8]=width; s.unk[9]=nine;
- } else if(arg4==2) {
+/* Draw a right-aligned decimal number using large, small, or small suffixed digits. */
+void func_0209ba4c(u16 rightX, u16 y, u16 depth, s32 value, s32 numberStyle, u8 alpha) {
+ Unk20 digitQuad = data_021420c4;
+ s32 smallDigitHeight=9;
+ s16 digitWidth;
+ REG_G3_POLYGON_ATTR = (alpha << 16) | 0x80;
+ func_020a3bbc(smallDigitHeight);
+ digitQuad.unk[QUAD_DESC_POSITION_Z] = depth;
+ digitWidth = 0;
+ if(numberStyle==0) {
+ digitQuad.unk[QUAD_DESC_TEXTURE_X]=digitWidth; digitQuad.unk[QUAD_DESC_TEXTURE_Y]=digitWidth; digitWidth=12; digitQuad.unk[QUAD_DESC_TEXTURE_WIDTH]=digitWidth; digitQuad.unk[QUAD_DESC_TEXTURE_HEIGHT]=17; digitQuad.unk[QUAD_DESC_DISPLAY_WIDTH]=digitWidth; digitQuad.unk[QUAD_DESC_DISPLAY_HEIGHT]=17; 
+ } else if(numberStyle==1) {
+ digitQuad.unk[QUAD_DESC_TEXTURE_X]=digitWidth; digitQuad.unk[QUAD_DESC_TEXTURE_Y]=17; digitWidth=7; digitQuad.unk[QUAD_DESC_TEXTURE_WIDTH]=digitWidth; digitQuad.unk[QUAD_DESC_TEXTURE_HEIGHT]=smallDigitHeight; digitQuad.unk[QUAD_DESC_DISPLAY_WIDTH]=digitWidth; digitQuad.unk[QUAD_DESC_DISPLAY_HEIGHT]=smallDigitHeight;
+ } else if(numberStyle==2) {
  func_020a3bbc(26);
- s.unk[1]=width; s.unk[2]=17; width=7; s.unk[3]=width; s.unk[4]=nine; s.unk[8]=width; s.unk[9]=nine;
+ digitQuad.unk[QUAD_DESC_TEXTURE_X]=digitWidth; digitQuad.unk[QUAD_DESC_TEXTURE_Y]=17; digitWidth=7; digitQuad.unk[QUAD_DESC_TEXTURE_WIDTH]=digitWidth; digitQuad.unk[QUAD_DESC_TEXTURE_HEIGHT]=smallDigitHeight; digitQuad.unk[QUAD_DESC_DISPLAY_WIDTH]=digitWidth; digitQuad.unk[QUAD_DESC_DISPLAY_HEIGHT]=smallDigitHeight;
  }
- if(arg4==0) {
- s.unk[5]=arg0-width*2; s.unk[6]=arg1; s.unk[1]=width*(s16)((arg3/10)%10); func_021098ac(&s);
- s.unk[5]=arg0-width; s.unk[6]=arg1; s.unk[1]=width*(s16)(arg3%10); func_021098ac(&s);
+ if(numberStyle==0) {
+ digitQuad.unk[QUAD_DESC_POSITION_X]=rightX-digitWidth*2; digitQuad.unk[QUAD_DESC_POSITION_Y]=y; digitQuad.unk[QUAD_DESC_TEXTURE_X]=digitWidth*(s16)((value/10)%10); func_021098ac(&digitQuad);
+ digitQuad.unk[QUAD_DESC_POSITION_X]=rightX-digitWidth; digitQuad.unk[QUAD_DESC_POSITION_Y]=y; digitQuad.unk[QUAD_DESC_TEXTURE_X]=digitWidth*(s16)(value%10); func_021098ac(&digitQuad);
  } else {
- s16 div=1;
- s16 i=0;
+ s16 placeValue=1;
+ s16 digitIndex=0;
  do {
- s.unk[5]=arg0-(i+1)*width; s.unk[6]=arg1; s.unk[1]=(s16)((arg3/div)%10)*width; func_021098ac(&s);
- div*=10; i++;
- }while((s16)(arg3/div)!=0);
- if(arg4==2) {
- s.unk[1]=70; s.unk[2]=18; s.unk[3]=7; s.unk[4]=7; s.unk[8]=7; s.unk[9]=7; s.unk[5]=arg0-(i*7+6); s.unk[6]=arg1+1; func_021098ac(&s);
+ digitQuad.unk[QUAD_DESC_POSITION_X]=rightX-(digitIndex+1)*digitWidth; digitQuad.unk[QUAD_DESC_POSITION_Y]=y; digitQuad.unk[QUAD_DESC_TEXTURE_X]=(s16)((value/placeValue)%10)*digitWidth; func_021098ac(&digitQuad);
+ placeValue*=10; digitIndex++;
+ }while((s16)(value/placeValue)!=0);
+ if(numberStyle==2) {
+ digitQuad.unk[QUAD_DESC_TEXTURE_X]=70; digitQuad.unk[QUAD_DESC_TEXTURE_Y]=18; digitQuad.unk[QUAD_DESC_TEXTURE_WIDTH]=7; digitQuad.unk[QUAD_DESC_TEXTURE_HEIGHT]=7; digitQuad.unk[QUAD_DESC_DISPLAY_WIDTH]=7; digitQuad.unk[QUAD_DESC_DISPLAY_HEIGHT]=7; digitQuad.unk[QUAD_DESC_POSITION_X]=rightX-(digitIndex*7+6); digitQuad.unk[QUAD_DESC_POSITION_Y]=y+1; func_021098ac(&digitQuad);
  }
  }
 }
