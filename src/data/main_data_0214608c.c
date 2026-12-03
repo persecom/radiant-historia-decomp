@@ -2,4 +2,4 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 
 char gBtlMotionTokCur[4] = "cur";
-char data_02146090[8] = "cur2";
+char gBtlMotionTokCur2[8] = "cur2";
