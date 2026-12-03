@@ -458,101 +458,102 @@ extern void func_02133300(void *, s32, s32);
 extern s32 func_021332a8(void *);
 extern s32 func_021333e8(void *);
 extern void func_0212de3c(void *);
-void func_0212e204(void *arg0) {
-    s8 *p = (s8 *)arg0;
-    s32 flag;
+/* Process stream-file open/close requests, clamp the read range, and advance buffered reads. */
+void func_0212e204(void *readerState) {
+    s8 *reader = (s8 *)readerState;
+    s32 openedThisTick;
 
-    if (p[2] != 0) {
+    if (reader[BUFFERED_READ_IO_PENDING] != 0) {
         goto end;
     }
 
-    if (p[0x4c] == 1) {
-        p[0x4c] = 0;
-        if (p[0x4b] == 0) {
-            p[1] = 1;
+    if (reader[BUFFERED_READ_STOPPED] == 1) {
+        reader[BUFFERED_READ_STOPPED] = 0;
+        if (reader[BUFFERED_READ_RESET_PENDING] == 0) {
+            reader[BUFFERED_READ_STATE] = 1;
         }
     }
 
-    if (p[0x4a] == 1) {
-        void *fp = *(void **)(p + 8);
-        if (fp != NULL) {
-            *(void **)(p + 8) = NULL;
-            func_02133258(fp);
+    if (reader[BUFFERED_READ_CLOSE_REQUESTED] == 1) {
+        void *file = *(void **)(reader + BUFFERED_READ_FILE);
+        if (file != NULL) {
+            *(void **)(reader + BUFFERED_READ_FILE) = NULL;
+            func_02133258(file);
         }
         func_0212e57c();
-        p[0x4a] = 0;
-        p[0x4d] = 0;
+        reader[BUFFERED_READ_CLOSE_REQUESTED] = 0;
+        reader[BUFFERED_READ_OPENED] = 0;
         func_0212e588();
     }
 
     func_0212e57c();
-    flag = 0;
-    if (p[0x49] == 1) {
-        if (p[0x49] == 1 && p[0x4a] == 1) {
+    openedThisTick = 0;
+    if (reader[BUFFERED_READ_OPEN_REQUESTED] == 1) {
+        if (reader[BUFFERED_READ_OPEN_REQUESTED] == 1 && reader[BUFFERED_READ_CLOSE_REQUESTED] == 1) {
             return;
         }
-        if (p[0x4d] == 0) {
-            flag = 1;
-            p[0x4d] = 1;
+        if (reader[BUFFERED_READ_OPENED] == 0) {
+            openedThisTick = 1;
+            reader[BUFFERED_READ_OPENED] = 1;
             func_0212e588();
-            if (*(void **)(p + 8) == NULL) {
-                void *fp = func_02132fa4(*(void **)(p + 0x54), *(s32 *)(p + 0x58), 0);
-                *(void **)(p + 8) = fp;
-                if (fp == NULL) {
-                    func_0212be08(data_02156d80, *(void **)(p + 0x54));
-                    p[1] = 4;
-                    p[0x4d] = 0;
-                    p[0x49] = 0;
+            if (*(void **)(reader + BUFFERED_READ_FILE) == NULL) {
+                void *file = func_02132fa4(*(void **)(reader + BUFFERED_READ_FILENAME), *(s32 *)(reader + BUFFERED_READ_OPEN_MODE), 0);
+                *(void **)(reader + BUFFERED_READ_FILE) = file;
+                if (file == NULL) {
+                    func_0212be08(data_02156d80, *(void **)(reader + BUFFERED_READ_FILENAME));
+                    reader[BUFFERED_READ_STATE] = 4;
+                    reader[BUFFERED_READ_OPENED] = 0;
+                    reader[BUFFERED_READ_OPEN_REQUESTED] = 0;
                     return;
                 }
             }
         }
-        if (p[0x4d] == 1) {
-            s64 size;
-            s32 sectors;
-            if (flag == 0) {
+        if (reader[BUFFERED_READ_OPENED] == 1) {
+            s64 fileSize;
+            s32 fileSectors;
+            if (openedThisTick == 0) {
                 func_0212e588();
             }
-            if (p[0x49] == 1 && p[0x4a] == 1) {
+            if (reader[BUFFERED_READ_OPEN_REQUESTED] == 1 && reader[BUFFERED_READ_CLOSE_REQUESTED] == 1) {
                 return;
             }
-            if (*(s32 *)(p + 0x58) == 0) {
-                size = func_02133500(*(void **)(p + 8));
-                if (size < 0) {
-                    size = func_02133440(*(void **)(p + 0x54));
+            if (*(s32 *)(reader + BUFFERED_READ_OPEN_MODE) == 0) {
+                fileSize = func_02133500(*(void **)(reader + BUFFERED_READ_FILE));
+                if (fileSize < 0) {
+                    fileSize = func_02133440(*(void **)(reader + BUFFERED_READ_FILENAME));
                 }
-                sectors = (size + 0x7ff) / 0x800;
+                fileSectors = (fileSize + 0x7ff) / BUFFERED_READ_SECTOR_SIZE;
             } else {
-                func_02133300(*(void **)(p + 8), 0, 2);
-                sectors = func_021332a8(*(void **)(p + 8));
-                size = (s32)(sectors << 11);
-                func_02133300(*(void **)(p + 8), 0, 0);
+                func_02133300(*(void **)(reader + BUFFERED_READ_FILE), 0, 2);
+                fileSectors = func_021332a8(*(void **)(reader + BUFFERED_READ_FILE));
+                fileSize = (s32)(fileSectors << 11);
+                func_02133300(*(void **)(reader + BUFFERED_READ_FILE), 0, 0);
             }
-            if (*(s64 *)(p + 0x10) == 0x7ffff800) {
-                *(s64 *)(p + 0x10) = size;
-                *(s32 *)(p + 0x18) = sectors;
+            if (*(s64 *)(reader + BUFFERED_READ_TOTAL_BYTES) == BUFFERED_READ_UNKNOWN_SIZE) {
+                *(s64 *)(reader + BUFFERED_READ_TOTAL_BYTES) = fileSize;
+                *(s32 *)(reader + BUFFERED_READ_TOTAL_SECTORS) = fileSectors;
             }
-            if (*(s32 *)(p + 0xc) > sectors) {
-                *(s32 *)(p + 0xc) = sectors;
+            if (*(s32 *)(reader + BUFFERED_READ_START_SECTOR) > fileSectors) {
+                *(s32 *)(reader + BUFFERED_READ_START_SECTOR) = fileSectors;
             }
-            if (*(s32 *)(p + 0x18) + *(s32 *)(p + 0xc) > sectors) {
-                s32 rem = sectors - *(s32 *)(p + 0xc);
-                *(s32 *)(p + 0x18) = rem;
-                *(s64 *)(p + 0x10) = (s64)rem << 11;
+            if (*(s32 *)(reader + BUFFERED_READ_TOTAL_SECTORS) + *(s32 *)(reader + BUFFERED_READ_START_SECTOR) > fileSectors) {
+                s32 remainingSectors = fileSectors - *(s32 *)(reader + BUFFERED_READ_START_SECTOR);
+                *(s32 *)(reader + BUFFERED_READ_TOTAL_SECTORS) = remainingSectors;
+                *(s64 *)(reader + BUFFERED_READ_TOTAL_BYTES) = (s64)remainingSectors << 11;
             }
-            func_0212dc14(p, NULL);
-            p[0x49] = 0;
-            if (func_021333e8(*(void **)(p + 8)) == 3) {
-                void *fp;
-                func_0212be08(data_02156dac, *(void **)(p + 0x54));
-                fp = *(void **)(p + 8);
-                if (fp != NULL) {
-                    *(void **)(p + 8) = NULL;
-                    func_02133258(fp);
+            func_0212dc14(reader, NULL);
+            reader[BUFFERED_READ_OPEN_REQUESTED] = 0;
+            if (func_021333e8(*(void **)(reader + BUFFERED_READ_FILE)) == 3) {
+                void *file;
+                func_0212be08(data_02156dac, *(void **)(reader + BUFFERED_READ_FILENAME));
+                file = *(void **)(reader + BUFFERED_READ_FILE);
+                if (file != NULL) {
+                    *(void **)(reader + BUFFERED_READ_FILE) = NULL;
+                    func_02133258(file);
                 }
-                p[1] = 4;
-                p[0x4d] = 0;
-                p[0x49] = 0;
+                reader[BUFFERED_READ_STATE] = 4;
+                reader[BUFFERED_READ_OPENED] = 0;
+                reader[BUFFERED_READ_OPEN_REQUESTED] = 0;
                 return;
             }
         }
@@ -560,13 +561,13 @@ void func_0212e204(void *arg0) {
         func_0212e588();
     }
 
-    if (p[0x4b] == 1) {
-        p[0x4b] = 0;
+    if (reader[BUFFERED_READ_RESET_PENDING] == 1) {
+        reader[BUFFERED_READ_RESET_PENDING] = 0;
     }
 
 end:
-    if (p[1] == 2 && p[0x4d] == 1 && p[0x49] == 0) {
-        func_0212de3c(p);
+    if (reader[BUFFERED_READ_STATE] == 2 && reader[BUFFERED_READ_OPENED] == 1 && reader[BUFFERED_READ_OPEN_REQUESTED] == 0) {
+        func_0212de3c(reader);
     }
 }
 
