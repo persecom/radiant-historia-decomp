@@ -33,7 +33,7 @@ extern s32 func_020dd9b4(void *, u32 *);
 extern s32 func_02117d80();
 extern s32 func_020dddfc(void *, void *, s32);
 extern void func_020020f8(void *, void *, void *);
-extern void func_020c1fec(void);
+extern void update_field_objects(void);
 extern void func_0210d9e4(void *);
 extern void func_021167ac(void *, s32);
 extern void func_021167f0(void *, void *);

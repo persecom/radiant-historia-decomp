@@ -33,7 +33,7 @@ extern s32 func_020dd9b4(void *, u32 *);
 extern s32 func_02117d80();
 extern s32 func_020dddfc(void *, void *, s32);
 extern void func_020020f8(void *, void *, void *);
-extern void func_020c1fec(void);
+extern void update_field_objects(void);
 extern void func_0210d9e4(void *);
 extern void func_021167ac(void *, s32);
 extern void func_021167f0(void *, void *);
@@ -247,7 +247,7 @@ void func_020c0a58(u8 *arg0) {
 
 void func_020c0d1c(void) {
     data_02160218 = func_0210c594(0x14, data_02155c3c);
-    *(void (**)(void))data_02160218 = func_020c1fec;
+    *(void (**)(void))data_02160218 = update_field_objects;
     *(u32 *)((u8 *)data_02160218 + 4) = 0x3ed;
     func_0210d9e4(data_02160218);
 }

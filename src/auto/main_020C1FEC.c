@@ -34,7 +34,7 @@ extern void func_02108ffc(void);
 void func_020c2734(u8 arg0, s8 arg1, u32 arg2);
 #pragma push
 #pragma optimization_level 3
-void func_020c1fec(void) {
+void update_field_objects(void) {
     int zero = 0, one = 1;
     u8 *p, *parent = NULL, *state;
     if (data_02160a6c == NULL || (p = *(u8 **)(data_02160a6c + 0xa0)) == NULL) return;
