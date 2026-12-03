@@ -2,7 +2,7 @@
 #include "common.h"
 typedef BattleUiTexturedQuad Draw20;
 typedef BattleUiColorQuad Draw14;
-typedef struct StatUpdate_0209acdc { u8 pad_00[0x1a]; s16 gain[8]; } StatUpdate_0209acdc;
+typedef LevelUpStatGains StatUpdate_0209acdc;
 extern const Draw20 data_02142074;
 extern const Draw20 data_02142088;
 extern const Draw14 data_02142064;
