@@ -29,24 +29,25 @@ extern void func_02021e78(void);
 extern void func_020bddb0(void *);
 extern void func_0210e620(s32);
 void func_02021c7c(void) {
-    u8 *p;
-    s32 i;
-    s32 j;
-    s32 k;
+    /* Initialize a new save record, party defaults, equipment bonuses, and field state. */
+    u8 *partyMember;
+    s32 partyIndex;
+    s32 skillIndex;
+    s32 fieldWordIndex;
 
-    func_02008e68(0, (void *)data_02160078, 0x1698);
+    func_02008e68(0, (void *)data_02160078, SAVE_SLOT_RECORD_SIZE);
     *(u8 *)(data_02160078 + 0x10) &= ~7;
     *(u8 *)(data_02160078 + 0x11) |= 0x40;
     *(u8 *)(data_02160078 + 0x10) = (*(u8 *)(data_02160078 + 0x10) & ~0x38) | 0x10;
 
-    for (i = 0; i < 8; i++) {
-        p = func_02021f10(i);
+    for (partyIndex = 0; partyIndex < NEW_GAME_PARTY_COUNT; partyIndex++) {
+        partyMember = func_02021f10(partyIndex);
         func_020bbd2c();
-        for (j = 0; j < 0x1e; j++) {
-            p[0x4e + j] = 0;
+        for (skillIndex = 0; skillIndex < NEW_GAME_SKILL_COUNT; skillIndex++) {
+            partyMember[NEW_GAME_SKILLS_OFFSET + skillIndex] = 0;
         }
-        for (j = 0; j < 0xf; j++) {
-            p[0x6c + j] = 0;
+        for (skillIndex = 0; skillIndex < 0xf; skillIndex++) {
+            partyMember[NEW_GAME_MANA_SKILLS_OFFSET + skillIndex] = 0;
         }
     }
 
@@ -65,16 +66,16 @@ void func_02021c7c(void) {
     func_020bd574();
     func_02021e78();
     func_020bddb0((u8 *)data_02160078 + 0x14ec);
-    for (k = 0; k < 0x2e; k++) {
-        *(u32 *)(data_02160078 + 0x14f4 + k * 4) = 0;
+    for (fieldWordIndex = 0; fieldWordIndex < NEW_GAME_CLEARED_FIELD_WORDS; fieldWordIndex++) {
+        *(u32 *)(data_02160078 + NEW_GAME_FIELD_WORDS_OFFSET + fieldWordIndex * 4) = 0;
     }
     *(u32 *)(data_02160078 + 0x28) = 0;
     func_0210e620(0);
     *(s8 *)(data_02160078 + 0x34) = -1;
     *(u8 *)(data_02160078 + 0x35) = 0;
-    *(u32 *)(data_02160078 + 0x00) = 0x6d63;
+    *(u32 *)(data_02160078 + 0x00) = SAVE_SLOT_RECORD_MAGIC;
     *(u32 *)(data_02160078 + 0x04) = 0;
     *(u16 *)(data_02160078 + 0x0c) = 0;
-    *(u16 *)(data_02160078 + 0x0e) = 0x1698;
+    *(u16 *)(data_02160078 + 0x0e) = SAVE_SLOT_RECORD_SIZE;
 }
 
