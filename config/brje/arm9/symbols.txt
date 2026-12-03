@@ -7162,7 +7162,7 @@ gStrItemEx kind:data(any) addr:0x02151600
 gStrBtlComadHelp kind:data(any) addr:0x02151608
 gStrBtlTutorialMessB kind:data(any) addr:0x02151620
 gStrBtlTutorialMess2B kind:data(any) addr:0x0215163c
-data_02151658 kind:data(any) addr:0x02151658
+gStrBtlTutorialMess3B kind:data(any) addr:0x02151658
 data_02151674 kind:data(any) addr:0x02151674
 data_02151690 kind:data(any) addr:0x02151690
 gStrBtlSearchHelp kind:data(any) addr:0x021516ac
