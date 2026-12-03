@@ -451,6 +451,12 @@ enum ShopListLayout {
     SHOP_LIST_QUANTITY = 0x2aac
 };
 
+/* Expanding four-corner effect with four randomly respawned inward-moving sparks. */
+enum CornerSparkEffectState {
+    CORNER_SPARK_SETUP = 0, CORNER_SPARK_EXPAND = 1, CORNER_SPARK_HOLD = 2,
+    CORNER_SPARK_SPAWN_FRAMES = 32, CORNER_SPARK_LIFETIME = 128
+};
+
 /* Twelve-byte field terrain cells and the active collision-search bounds. */
 enum FieldTerrainLayout {
     FIELD_TERRAIN_CELLS = 0xbc8, FIELD_TERRAIN_CELL_SIZE = 12,
