@@ -1,6 +1,7 @@
 /* 26 functions from 0x020A7598 to 0x020A84B8 (main), found by ds-decomp. */
 #include "common.h"
-typedef struct {s32 x,y,z;} Position_020a7b18;
+#include "scene_setup.h"
+typedef ScenePosition3D Position_020a7b18;
 static inline void SetPosition_020a7b18(u8 *obj,s32 x,s32 y,s32 z) {u8 *m=*(u8 **)obj;*(s32 *)(m+0x6c)=x;*(s32 *)(m+0x70)=y;*(s32 *)(m+0x74)=z;*(s32 *)(m+0xf4)=1;}
 extern void func_020a7b18(void);
 extern void func_020a7fe8(void),func_020a8010(void),func_020a8064(void),func_020a809c(void),func_020a80cc(void),func_020a80d0(void),func_020a80d4(void),func_020a80d8(void);
