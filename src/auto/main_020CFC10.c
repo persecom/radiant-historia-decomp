@@ -127,49 +127,50 @@ s32 func_020cfc10(u8 *introState) {
     return 0;
 }
 
-s32 func_020d0000(u8 *arg0) {
-    u8 *p = arg0;
+s32 func_020d0000(u8 *entranceState) {
+    /* Drop the formation into place, start its animations, and pull the camera back. */
+    u8 *state = entranceState;
     s32 zero = 0;
-    u8 *node;
-    s32 *base;
-    s32 radius;
-    if (*(u16 *)(p + 0x10) != 0) return zero;
+    u8 *actor;
+    s32 *homePosition;
+    s32 formationOffset;
+    if (*(u16 *)(state + BATTLE_INTRO_MODE_OFFSET) != 0) return zero;
     {
-        *(s32 *)(p + 8) -= *(s32 *)(p + 0xc);
-        *(s32 *)(p + 0xc) += 0x480;
-        if (*(s32 *)(p + 8) < 0) *(s32 *)(p + 8) = zero;
+        *(s32 *)(state + BATTLE_ENTRANCE_HEIGHT) -= *(s32 *)(state + BATTLE_ENTRANCE_FALL_SPEED);
+        *(s32 *)(state + BATTLE_ENTRANCE_FALL_SPEED) += BATTLE_ENTRANCE_GRAVITY;
+        if (*(s32 *)(state + BATTLE_ENTRANCE_HEIGHT) < 0) *(s32 *)(state + BATTLE_ENTRANCE_HEIGHT) = zero;
     }
-    if (!(*(u32 *)p & 1)) {
-        for (node = *(u8 **)(data_02160a6c + 0xac); node; node = *(u8 **)(node + 0x16c)) {
-            base = func_0202c5a0(node);
-            radius = 90 - *(s32 *)(p + 4) * 90 / 20;
-            { s32 trig = ((const s16 (*)[2])gSinCosTable)[func_020d9e38() >> 4][1];
-            radius = -radius;
-            *(s32 *)node = base[0] - radius * trig; }
-            *(s32 *)(node + 4) = base[1] + *(s32 *)(p + 8);
-            *(s32 *)(node + 8) = base[2] - gSinCosTable[(func_020d9e38() >> 4) * 2] * radius;
+    if (!(*(u32 *)state & 1)) {
+        for (actor = *(u8 **)(data_02160a6c + 0xac); actor; actor = *(u8 **)(actor + BATTLE_ACTOR_NEXT_AC)) {
+            homePosition = func_0202c5a0(actor);
+            formationOffset = 90 - *(s32 *)(state + BATTLE_INTRO_FRAME_OFFSET) * 90 / 20;
+            { s32 cameraCosine = ((const s16 (*)[2])gSinCosTable)[func_020d9e38() >> 4][1];
+            formationOffset = -formationOffset;
+            *(s32 *)actor = homePosition[0] - formationOffset * cameraCosine; }
+            *(s32 *)(actor + 4) = homePosition[1] + *(s32 *)(state + BATTLE_ENTRANCE_HEIGHT);
+            *(s32 *)(actor + 8) = homePosition[2] - gSinCosTable[(func_020d9e38() >> 4) * 2] * formationOffset;
         }
     }
-    if (++*(s32 *)(p + 4) > 20) {
+    if (++*(s32 *)(state + BATTLE_INTRO_FRAME_OFFSET) > 20) {
         *(s32 *)(data_02160a6c + 0x100) = 1;
-        if (!(*(u32 *)p & 1)) {
-            *(u32 *)p |= 1;
-            for (node = *(u8 **)(data_02160a6c + 0xac); node; node = *(u8 **)(node + 0x16c))
-                actor_set_anim_state(node, 8, zero);
+        if (!(*(u32 *)state & 1)) {
+            *(u32 *)state |= 1;
+            for (actor = *(u8 **)(data_02160a6c + 0xac); actor; actor = *(u8 **)(actor + BATTLE_ACTOR_NEXT_AC))
+                actor_set_anim_state(actor, 8, zero);
         }
     }
-    if (*(u32 *)p & 1) {
-        s16 time = *(s32 *)(p + 4);
-        if (time > 30) time = 30;
-        *(s32 *)(p + 0x14) = (time * 160 / 30 + 430) << 12;
-        *(s32 *)(p + 0x18) = 0x30000;
-        *(s32 *)(p + 0x1c) = 0x200000;
-        func_020d907c(p + 0x14);
+    if (*(u32 *)state & 1) {
+        s16 cameraFrame = *(s32 *)(state + BATTLE_INTRO_FRAME_OFFSET);
+        if (cameraFrame > 30) cameraFrame = 30;
+        *(s32 *)(state + BATTLE_INTRO_CAMERA_OFFSET) = (cameraFrame * 160 / 30 + 430) << 12;
+        *(s32 *)(state + 0x18) = 0x30000;
+        *(s32 *)(state + 0x1c) = 0x200000;
+        func_020d907c(state + BATTLE_INTRO_CAMERA_OFFSET);
         func_020d9090();
     }
-    if (*(s32 *)(p + 4) >= 45) func_020e26f0(7, 0, 999);
-    if (*(s32 *)(p + 4) > 50) {
-        *(s32 *)(p + 4) = 50;
+    if (*(s32 *)(state + BATTLE_INTRO_FRAME_OFFSET) >= 45) func_020e26f0(7, 0, 999);
+    if (*(s32 *)(state + BATTLE_INTRO_FRAME_OFFSET) > 50) {
+        *(s32 *)(state + BATTLE_INTRO_FRAME_OFFSET) = 50;
         return 1;
     }
     return 0;
