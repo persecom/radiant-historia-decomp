@@ -696,6 +696,11 @@ enum SceneOpeningSetup {
     SCENE_OPENING_CAMERA_FRAMES = 0x96, SCENE_OPENING_TARGET_FRAMES = 0x3c
 };
 /* Entries used to rank each battle action group and insert bonus actions. */
+/* HUD bar renderer and widget use distinct visibility fields. */
+enum PartyHudBarLayout {
+    PARTY_HUD_WIDGET_X = 8, PARTY_HUD_WIDGET_VISIBLE = 0x20,
+    PARTY_HUD_BAR_SCALE = 0x20, PARTY_HUD_BAR_VISIBLE = 0x28
+};
 enum BattleActionOrderLayout {
     BATTLE_ORDER_ACTIVE_LIST = 0x48, BATTLE_ORDER_PENDING_LIST = 0x6c,
     BATTLE_ORDER_GROUP = 0, BATTLE_ORDER_RANK = 1,
