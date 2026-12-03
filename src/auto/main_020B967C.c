@@ -158,42 +158,79 @@ p[0x98]=1;
 func_020b9f6c();
 }
 
+/* Handle the item-use confirmation choices, cancellation, and selection feedback. */
 void func_020b9c84(void) {
-u8 *p=data_021601ec;
-s32 one=1;
-s32 accept, pressed, cancel;
-u16 i;
-u8 *obj;
-*(s32 *)(p+0x94)=(*(s32 *)(p+0x94)*50)/100;
-func_020b9f6c();
-{
-Unk_020b9c84_table a=data_02143978;
-pressed=0;accept=0;cancel=0;
-for(i=0;i<2;i++){
-Unk_020b9c84_entry *e=&a.data[i];
-obj=ui_child_list_get(*(void **)(p+0x4c),e->id);
-if(e->flag==0&&!((s32 (*)(void *))(*(void **)(obj+0x18)))(obj)&&!func_020c73d8(obj)){
-u8 v=e->value;
-if(p[0x98]==v)accept=one;
-else {p[0x98]=v;func_0210d27c(2);}
-}
-}
-}
-obj=ui_child_list_get(*(void **)(p+0x4c),1);
-if(!((s32 (*)(void *))(*(void **)(obj+0x18)))(obj)&&!func_020c73d8(obj))cancel=1;
-obj=ui_child_list_get(*(void **)(p+0x4c),3);
-if(!((s32 (*)(void *))(*(void **)(obj+0x18)))(obj)&&!func_020c73d8(obj))accept=1;
-if(data_021626a8&2)func_020c7090(ui_child_list_get(*(void **)(p+0x4c),1));
-if(data_021626a8&1){func_020c7090(ui_child_list_get(*(void **)(p+0x4c),3));pressed=1;}
-if(data_021626a8&0x40){{u8 v=p[0x98];if(v!=0)p[0x98]=v-1;else p[0x98]=0;}func_0210d27c(2);}
-if(data_021626a8&0x80){if(p[0x98]<1)p[0x98]++;else p[0x98]=1;func_0210d27c(2);}
-if(pressed){
-Unk_020b9b78_2 a=data_021438f4;
-for(i=0;i<2;i++){obj=ui_child_list_get(*(void **)(p+0x4c),a.data[i]);if(i==p[0x98])func_020c7090(obj);}
-}
-if(accept){switch(p[0x98]){case 0:func_020ba520();func_0210d27c(12);break;case 1:cancel=1;break;}}
-if(cancel){p[0x44]=1;*(s32 *)(p+0x40)=2;func_020b8aac();func_0210d27c(5);}
-func_02111bf0(ui_child_list_get(*(void **)(p+0x4c),2));func_020ba034();
+    u8 *menu=data_021601ec;
+    s32 one=1;
+    s32 confirm, confirmPressed, cancel;
+    u16 choiceIndex;
+    u8 *widget;
+    *(s32 *)(menu+0x94)=(*(s32 *)(menu+0x94)*50)/100;
+    func_020b9f6c();
+    {
+        Unk_020b9c84_table choices=data_02143978;
+        confirmPressed=0;
+        confirm=0;
+        cancel=0;
+        for(choiceIndex=0;choiceIndex<2;choiceIndex++){
+            Unk_020b9c84_entry *choice=&choices.data[choiceIndex];
+            widget=ui_child_list_get(*(void **)(menu+0x4c),choice->id);
+            if(choice->flag==0&&!((s32 (*)(void *))(*(void **)(widget+0x18)))(widget)&&!func_020c73d8(widget)){
+                u8 selection=choice->value;
+                if(menu[0x98]==selection)confirm=one;
+                else {
+                    menu[0x98]=selection;
+                    func_0210d27c(2);
+                }
+            }
+        }
+    }
+    widget=ui_child_list_get(*(void **)(menu+0x4c),1);
+    if(!((s32 (*)(void *))(*(void **)(widget+0x18)))(widget)&&!func_020c73d8(widget))cancel=1;
+    widget=ui_child_list_get(*(void **)(menu+0x4c),3);
+    if(!((s32 (*)(void *))(*(void **)(widget+0x18)))(widget)&&!func_020c73d8(widget))confirm=1;
+    if(data_021626a8&2)func_020c7090(ui_child_list_get(*(void **)(menu+0x4c),1));
+    if(data_021626a8&1){
+        func_020c7090(ui_child_list_get(*(void **)(menu+0x4c),3));
+        confirmPressed=1;
+    }
+    if(data_021626a8&0x40){
+        {
+            u8 selection=menu[0x98];
+            if(selection!=0)menu[0x98]=selection-1;
+            else menu[0x98]=0;
+        }
+        func_0210d27c(2);
+    }
+    if(data_021626a8&0x80){
+        if(menu[0x98]<1)menu[0x98]++;
+        else menu[0x98]=1;
+        func_0210d27c(2);
+    }
+    if(confirmPressed){
+        Unk_020b9b78_2 choices=data_021438f4;
+        for(choiceIndex=0;choiceIndex<2;choiceIndex++){
+            widget=ui_child_list_get(*(void **)(menu+0x4c),choices.data[choiceIndex]);
+            if(choiceIndex==menu[0x98])func_020c7090(widget);
+        }
+    }
+    if(confirm){
+        switch(menu[0x98]){
+            case 0:func_020ba520();
+            func_0210d27c(12);
+            break;
+            case 1:cancel=1;
+            break;
+        }
+    }
+    if(cancel){
+        menu[0x44]=1;
+        *(s32 *)(menu+0x40)=2;
+        func_020b8aac();
+        func_0210d27c(5);
+    }
+    func_02111bf0(ui_child_list_get(*(void **)(menu+0x4c),2));
+    func_020ba034();
 }
 
 extern u16 data_02143948[6];
