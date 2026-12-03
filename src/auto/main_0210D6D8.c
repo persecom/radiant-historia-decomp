@@ -1,5 +1,6 @@
 /* 36 functions from 0x0210D6D8 to 0x0210E694 (main), found by ds-decomp. */
 #include "common.h"
+#include "vblank_dispatch.h"
 typedef struct { u64 state, multiplier, increment; } Rng64_0210ddfc;
 typedef struct { u32 attr; u32 tile; } Sprite_0210e290;
 extern s32 data_02155c3c;
@@ -537,43 +538,44 @@ extern void func_02005228(s32);
 extern void func_0200283c(s32);
 extern void func_021091b0(void);
 extern u8 data_027e0000[];
+/* Swap capture displays when requested, dispatch VBlank callbacks, and advance frame counters. */
 void func_0210e404(void) {
-register u8 *node=0; u8 *base; base=data_0216280c;
-if(*(volatile u32 *)(base+0x58)) {
-if((s32)*(volatile u16 *)0x4000006<=193) func_020081a4(392);
-if(!(*(volatile u32 *)0x4000600&0x8000000) && *(volatile u32 *)(base+0x50)) {
-if(!*(volatile u32 *)(base+0x54)) {
-*(volatile u16 *)0x4000304|=0x8000;
+register u8 *callbackNode=0; u8 *dispatcher; dispatcher=data_0216280c;
+if(*(volatile u32 *)(dispatcher+FRAME_SWAP_ENABLED)) {
+if((s32)*(volatile u16 *)FRAME_REG_VCOUNT<=193) func_020081a4(392);
+if(!(*(volatile u32 *)FRAME_REG_GX_STATUS&0x8000000) && *(volatile u32 *)(dispatcher+FRAME_SWAP_REQUESTED)) {
+if(!*(volatile u32 *)(dispatcher+FRAME_SWAP_PHASE)) {
+*(volatile u16 *)FRAME_REG_POWER|=0x8000;
 func_02005468(); func_0200518c(4); func_02005168(8);
-*(volatile u32 *)0x4000064=0x80330010;
-if(*(void (**)(void))(base+0x4c)) (*(void (**)(void))(base+0x4c))();
+*(volatile u32 *)FRAME_REG_CAPTURE=0x80330010;
+if(*(void (**)(void))(dispatcher+FRAME_SWAP_CALLBACK_B)) (*(void (**)(void))(dispatcher+FRAME_SWAP_CALLBACK_B))();
 func_0200283c(5);
-*(volatile u32 *)0x4001000=(*(volatile u32 *)0x4001000&~0x1f00)|0x400;
-*(volatile u16 *)0x400100c=(*(volatile u16 *)0x400100c&0x43)|0x4084;
-*(volatile u16 *)0x400100c&=~3;
-*(volatile u16 *)0x400100c&=0xffbf;
+*(volatile u32 *)FRAME_REG_SUB_DISPLAY=(*(volatile u32 *)FRAME_REG_SUB_DISPLAY&~0x1f00)|0x400;
+*(volatile u16 *)FRAME_REG_SUB_BG2=(*(volatile u16 *)FRAME_REG_SUB_BG2&0x43)|0x4084;
+*(volatile u16 *)FRAME_REG_SUB_BG2&=~3;
+*(volatile u16 *)FRAME_REG_SUB_BG2&=0xffbf;
 } else {
-*(volatile u16 *)0x4000304&=~0x8000;
+*(volatile u16 *)FRAME_REG_POWER&=~0x8000;
 func_02005454();func_02005228(8);func_02005168(4);
-*(volatile u32 *)0x4000064=0x80320010;
-if(*(void (**)(void))(base+0x48)) (*(void (**)(void))(base+0x48))();
+*(volatile u32 *)FRAME_REG_CAPTURE=0x80320010;
+if(*(void (**)(void))(dispatcher+FRAME_SWAP_CALLBACK_A)) (*(void (**)(void))(dispatcher+FRAME_SWAP_CALLBACK_A))();
 func_0200283c(5);
-*(volatile u32 *)0x4001000=(*(volatile u32 *)0x4001000&~0x1f00)|0x1000;
+*(volatile u32 *)FRAME_REG_SUB_DISPLAY=(*(volatile u32 *)FRAME_REG_SUB_DISPLAY&~0x1f00)|0x1000;
 }
-*(volatile u32 *)(base+0x50)=0;
-*(volatile u32 *)(base+0x54)=!*(volatile u32 *)(base+0x54);
+*(volatile u32 *)(dispatcher+FRAME_SWAP_REQUESTED)=0;
+*(volatile u32 *)(dispatcher+FRAME_SWAP_PHASE)=!*(volatile u32 *)(dispatcher+FRAME_SWAP_PHASE);
 }
 }
 goto next;
 loop: {
-*(volatile u32 *)(base+0x70)=*(u32 *)(node+8);
-(*(void (**)(void))node)();
+*(volatile u32 *)(dispatcher+FRAME_CURRENT_CALLBACK_TAG)=*(u32 *)(callbackNode+8);
+(*(void (**)(void))callbackNode)();
 }
-next: if(!node) node=*(u8 **)(base+0xbc); else node=*(u8 **)(node+*(u16 *)(base+0xc6)+4); if(node) goto loop;
-(*(volatile u32 *)(base+0x18))++;
-(*(volatile u32 *)(base+0x60))++;
-{ s32 count=*(volatile s32 *)(base+4); if(count!=-1) *(volatile s32 *)(base+4)=count+1; }
-if(*(volatile u32 *)(base+0x64)==1) func_021091b0();
+next: if(!callbackNode) callbackNode=*(u8 **)(dispatcher+FRAME_CALLBACK_HEAD); else callbackNode=*(u8 **)(callbackNode+*(u16 *)(dispatcher+FRAME_CALLBACK_LINK_OFFSET)+4); if(callbackNode) goto loop;
+(*(volatile u32 *)(dispatcher+FRAME_COUNT_TOTAL))++;
+(*(volatile u32 *)(dispatcher+FRAME_COUNT_VBLANK))++;
+{ s32 frameCount=*(volatile s32 *)(dispatcher+FRAME_COUNT_LIMITED); if(frameCount!=-1) *(volatile s32 *)(dispatcher+FRAME_COUNT_LIMITED)=frameCount+1; }
+if(*(volatile u32 *)(dispatcher+FRAME_DEBUG_HOOK_ENABLED)==1) func_021091b0();
 *(volatile u32 *)((u32)data_027e0000+0x3ff8)|=1;
 }
 
