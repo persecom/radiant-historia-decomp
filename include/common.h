@@ -451,6 +451,18 @@ enum ShopListLayout {
     SHOP_LIST_QUANTITY = 0x2aac
 };
 
+/* World-map text panel: resource, rendering surfaces, reveal task, and text cursor. */
+enum WorldMapTextPanelLayout {
+    WORLD_TEXT_SURFACE = 4, WORLD_TEXT_TILE_SURFACE = 8,
+    WORLD_TEXT_REVEAL_TASK = 12, WORLD_TEXT_CURSOR = 0x40,
+    WORLD_TEXT_FLAGS = 0x5c
+};
+enum WorldMapTextPanelKind {
+    WORLD_TEXT_POINTS = 0, WORLD_TEXT_LABELS = 1, WORLD_TEXT_CAMP = 2,
+    WORLD_TEXT_CAMP_HEADING = 3, WORLD_TEXT_CAMP_MESSAGE = 4,
+    WORLD_TEXT_POINT_OVERLAY = 6, WORLD_TEXT_TIME_HELP = 7
+};
+
 /* Expanding four-corner effect with four randomly respawned inward-moving sparks. */
 enum CornerSparkEffectState {
     CORNER_SPARK_SETUP = 0, CORNER_SPARK_EXPAND = 1, CORNER_SPARK_HOLD = 2,
