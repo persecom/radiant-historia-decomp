@@ -16,6 +16,20 @@ typedef double f64;
 typedef int BOOL;
 
 /* Archive command dispatch uses the FSFile request and archive procedure table. */
+/* Item CSV records have a common prefix and category-specific payloads. */
+enum ItemRecordLayout {
+    ITEM_RECORD_ID = 4,
+    ITEM_RECORD_CATEGORY = 6,
+    ITEM_RECORD_PAYLOAD = 0x14,
+    ITEM_DATABASE_ALL_ITEMS = 4,
+    ITEM_CATEGORY_CONSUMABLE = 0,
+    ITEM_CATEGORY_WEAPON = 1,
+    ITEM_CATEGORY_KEY_ITEM = 2,
+    ITEM_CATEGORY_ARMOR = 3,
+    ITEM_CATEGORY_HEADGEAR = 4,
+    ITEM_CATEGORY_ACCESSORY = 5,
+    ITEM_CATEGORY_MATERIAL = 6
+};
 enum FSCommandDispatchConstants {
     FS_COMMAND_COUNT = 35,
     FS_RESULT_UNSUPPORTED = 4,
