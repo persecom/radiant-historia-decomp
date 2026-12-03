@@ -298,87 +298,88 @@ extern s32 func_0212fc58(void *, void *, s32, s32);
 extern s32 func_0212fd08(void *);
 extern void func_02132a24(s32 *, s32, s32 *, s32 *);
 extern s32 func_0212f468(void *);
-void func_021327cc(u8 *arg0) {
-    s32 buf1[2];
-    s32 buf0[2];
-    void *obj = *(void **)(arg0 + 0x0);
+void func_021327cc(u8 *pump) {
+    /* Decode one available audio block, discard priming samples, and publish output with progress callbacks. */
+    s32 outputBuffer[2];
+    s32 unusedBuffer[2];
+    void *decoder = *(void **)(pump + AUDIO_PUMP_DECODER);
     s32 bytesPerSample;
-    s32 nsamples;
+    s32 blockSamples;
     void *stream;
-    s32 avail;
+    s32 availableBytes;
     s32 decoded;
     s32 outSamples;
-    s32 total;
+    s32 totalSamples;
 
-    nsamples = func_02132ac8((void **)arg0);
-    bytesPerSample = func_02132ab8((void **)arg0) / 8;
+    blockSamples = func_02132ac8((void **)pump);
+    bytesPerSample = func_02132ab8((void **)pump) / 8;
 
-    stream = *(void **)(arg0 + 0x14);
-    avail = ((s32 (*)(void *, s32))(*(void ***)stream)[9])(stream, 0);
-    if (avail / bytesPerSample < nsamples) {
+    stream = *(void **)(pump + AUDIO_PUMP_STREAM);
+    availableBytes = ((s32 (*)(void *, s32))(*(void ***)stream)[9])(stream, 0);
+    if (availableBytes / bytesPerSample < blockSamples) {
         return;
     }
 
-    if (func_0212fc44(obj) != 0) {
-        s32 st = func_0212fb8c(obj);
-        if (st == 1) {
-            if (*(s32 *)(arg0 + 0x38) == 0) {
-                arg0[9] = 3;
+    if (func_0212fc44(decoder) != 0) {
+        s32 decoderStatus = func_0212fb8c(decoder);
+        if (decoderStatus == 1) {
+            if (*(s32 *)(pump + AUDIO_PUMP_LOOPING) == 0) {
+                pump[AUDIO_PUMP_STATE] = AUDIO_PUMP_FINISHED;
                 return;
             }
-            *(s32 *)(arg0 + 0x20) = 0;
-            *(s32 *)(arg0 + 0x2c) += *(s32 *)(arg0 + 0x28);
-            *(s32 *)(arg0 + 0x28) = 0;
+            *(s32 *)(pump + AUDIO_PUMP_DECODED) = 0;
+            *(s32 *)(pump + AUDIO_PUMP_PRIOR_OUTPUT) += *(s32 *)(pump + AUDIO_PUMP_OUTPUT_SAMPLES);
+            *(s32 *)(pump + AUDIO_PUMP_OUTPUT_SAMPLES) = 0;
             return;
         }
-        if (st == -1) {
+        if (decoderStatus == -1) {
             return;
         }
     }
 
-    stream = *(void **)(arg0 + 0x14);
-    ((void (*)(void *, s32, s32, void *))(*(void ***)stream)[6])(stream, 0, nsamples * bytesPerSample, buf1);
-    if (nsamples != buf1[1] / bytesPerSample) {
-        stream = *(void **)(arg0 + 0x14);
-        ((void (*)(void *, s32, void *))(*(void ***)stream)[7])(stream, 0, buf1);
+    stream = *(void **)(pump + AUDIO_PUMP_STREAM);
+    ((void (*)(void *, s32, s32, void *))(*(void ***)stream)[6])(stream, 0, blockSamples * bytesPerSample, outputBuffer);
+    if (blockSamples != outputBuffer[1] / bytesPerSample) {
+        stream = *(void **)(pump + AUDIO_PUMP_STREAM);
+        ((void (*)(void *, s32, void *))(*(void ***)stream)[7])(stream, 0, outputBuffer);
         return;
     }
 
-    decoded = func_0212fc58(obj, (void *)buf1[0], 0, nsamples);
+    decoded = func_0212fc58(decoder, (void *)outputBuffer[0], 0, blockSamples);
     outSamples = 0;
-    if (*(s32 *)(arg0 + 0x20) >= 0x1e0) {
+    if (*(s32 *)(pump + AUDIO_PUMP_DECODED) >= AUDIO_PUMP_PRIMING_SAMPLES) {
         outSamples = decoded;
     }
-    total = func_0212fd08(*(void **)(arg0 + 0x0));
-    if (outSamples + *(s32 *)(arg0 + 0x28) > total) {
-        outSamples = total - *(s32 *)(arg0 + 0x28);
+    totalSamples = func_0212fd08(*(void **)(pump + AUDIO_PUMP_DECODER));
+    if (outSamples + *(s32 *)(pump + AUDIO_PUMP_OUTPUT_SAMPLES) > totalSamples) {
+        outSamples = totalSamples - *(s32 *)(pump + AUDIO_PUMP_OUTPUT_SAMPLES);
     }
 
-    func_02132a24(buf1, outSamples * bytesPerSample, buf1, buf0);
+    func_02132a24(outputBuffer, outSamples * bytesPerSample, outputBuffer, unusedBuffer);
 
-    if (*(void **)(arg0 + 0x54) != NULL && outSamples > 0) {
-        ((void (*)(void *, s32, s32, s32))(*(void **)(arg0 + 0x54)))(*(void **)(arg0 + 0x58), 0, buf1[0], buf1[1]);
+    if (*(void **)(pump + AUDIO_PUMP_OUTPUT_CALLBACK) != NULL && outSamples > 0) {
+        ((void (*)(void *, s32, s32, s32))(*(void **)(pump + AUDIO_PUMP_OUTPUT_CALLBACK)))(*(void **)(pump + AUDIO_PUMP_OUTPUT_ARGUMENT), 0, outputBuffer[0], outputBuffer[1]);
     }
 
-    stream = *(void **)(arg0 + 0x14);
-    ((void (*)(void *, s32, void *))(*(void ***)stream)[8])(stream, 1, buf1);
-    stream = *(void **)(arg0 + 0x14);
-    ((void (*)(void *, s32, void *))(*(void ***)stream)[7])(stream, 0, buf0);
+    stream = *(void **)(pump + AUDIO_PUMP_STREAM);
+    ((void (*)(void *, s32, void *))(*(void ***)stream)[8])(stream, 1, outputBuffer);
+    stream = *(void **)(pump + AUDIO_PUMP_STREAM);
+    ((void (*)(void *, s32, void *))(*(void ***)stream)[7])(stream, 0, unusedBuffer);
 
-    *(s32 *)(arg0 + 0x20) += decoded;
-    *(s32 *)(arg0 + 0x24) = (func_0212f468(*(void **)(arg0 + 0x4)) + 7) / 8;
-    *(s32 *)(arg0 + 0x28) += outSamples;
-    *(s32 *)(arg0 + 0x30) += decoded;
-    *(s32 *)(arg0 + 0x40) += decoded;
+    *(s32 *)(pump + AUDIO_PUMP_DECODED) += decoded;
+    *(s32 *)(pump + AUDIO_PUMP_SOURCE_BYTES) = (func_0212f468(*(void **)(pump + AUDIO_PUMP_SOURCE)) + 7) / 8;
+    *(s32 *)(pump + AUDIO_PUMP_OUTPUT_SAMPLES) += outSamples;
+    *(s32 *)(pump + AUDIO_PUMP_TOTAL_DECODED) += decoded;
+    *(s32 *)(pump + AUDIO_PUMP_NOTIFY_PROGRESS) += decoded;
 
-    if (*(s32 *)(arg0 + 0x3c) >= 0 && *(s32 *)(arg0 + 0x40) >= *(s32 *)(arg0 + 0x3c)) {
-        if (*(void **)(arg0 + 0x4c) != NULL) {
-            ((void (*)(void *))(*(void **)(arg0 + 0x4c)))(*(void **)(arg0 + 0x50));
+    if (*(s32 *)(pump + AUDIO_PUMP_NOTIFY_SAMPLE) >= 0 && *(s32 *)(pump + AUDIO_PUMP_NOTIFY_PROGRESS) >= *(s32 *)(pump + AUDIO_PUMP_NOTIFY_SAMPLE)) {
+        if (*(void **)(pump + AUDIO_PUMP_NOTIFY_CALLBACK) != NULL) {
+            ((void (*)(void *))(*(void **)(pump + AUDIO_PUMP_NOTIFY_CALLBACK)))(*(void **)(pump + AUDIO_PUMP_NOTIFY_ARGUMENT));
         }
     }
 
-    if (*(s32 *)(arg0 + 0x38) == 0 && *(s32 *)(arg0 + 0x28) >= total) {
-        arg0[9] = 3;
+    if (*(s32 *)(pump + AUDIO_PUMP_LOOPING) == 0 && *(s32 *)(pump + AUDIO_PUMP_OUTPUT_SAMPLES) >= totalSamples) {
+        pump[AUDIO_PUMP_STATE] = AUDIO_PUMP_FINISHED;
     }
 }
 
