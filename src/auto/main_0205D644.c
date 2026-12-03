@@ -28,214 +28,215 @@ extern s32 func_02032c14(u8 *, u8 *);
 extern void func_020de0a8(u8 *);
 extern void func_020db35c(u8 *, s32);
 #pragma scheduling off
-void func_0205d644(u8 *self, char mode, char force)
+void func_0205d644(u8 *actor, char mode, char force)
 {
-  u8 *obj;
-  u8 *p = *((u8 **) (self + 0x128));
+  /* Resolve a skill's hits against its target list (script op 0xBE). */
+  u8 *target;
+  u8 *ctx = *((u8 **) (actor + 0x128));
   u8 *node;
-  u8 *info;
-  u8 *arg;
-  u32 res;
-  unsigned int count;
-  int run = 0;
-  u32 *new_var;
+  u8 *skill_info;
+  u8 *skill_arg;
+  u32 timing;
+  unsigned int hit_count;
+  int should_run = 0;
+  u32 *manual_flag;
   int one = 1;
   if (mode == 0)
   {
-    res = func_0205bcb0(self, (u16) (*((u32 *) (p + 0x34))));
-    if (res & 1)
+    timing = func_0205bcb0(actor, (u16) (*((u32 *) (ctx + 0x34))));
+    if (timing & 1)
     {
-      run = one;
+      should_run = one;
     }
   }
   else
     if (mode == 1)
   {
-    run = one;
+    should_run = one;
   }
   if (force)
   {
-    *((s16 *) (p + 0x1c)) = 0;
+    *((s16 *) (ctx + 0x1c)) = 0;
   }
-  if (run && ((*((s16 *) (p + 0x1c))) == 0))
+  if (should_run && ((*((s16 *) (ctx + 0x1c))) == 0))
   {
-    *((s16 *) (p + 0x1c)) = one;
+    *((s16 *) (ctx + 0x1c)) = one;
     data_02160244[0x16c] = 0;
-    if (!(*((u32 *) (p + 0x30))))
+    if (!(*((u32 *) (ctx + 0x30))))
     {
       func_02031498();
     }
-    node = func_0205bad4(p);
-    info = *((u8 **) (p + 8));
-    arg = *((u8 **) (p + 12));
-    func_020d3fe8(self, node, info);
-    func_020d3160(1, (u8) (*((s16 *) (info + 0x16))), arg, (u8) (*((u16 *) (self + 0x90))));
+    node = func_0205bad4(ctx);
+    skill_info = *((u8 **) (ctx + 8));
+    skill_arg = *((u8 **) (ctx + 12));
+    func_020d3fe8(actor, node, skill_info);
+    func_020d3160(1, (u8) (*((s16 *) (skill_info + 0x16))), skill_arg, (u8) (*((u16 *) (actor + 0x90))));
     if (((u16) func_020d3160(8, 0, 0, 0)) >= 2)
     {
-      func_02030468(*((void **) (self + 0x118)), 5);
+      func_02030468(*((void **) (actor + 0x118)), 5);
     }
-    count = 0;
+    hit_count = 0;
     while (node)
     {
-      int counter = 0;
-      obj = *((u8 **) node);
-      func_020d9e1c(obj);
-      if (!(*((u32 *) (p + 0x30))))
+      int did_counter = 0;
+      target = *((u8 **) node);
+      func_020d9e1c(target);
+      if (!(*((u32 *) (ctx + 0x30))))
       {
         *((u16 *) (node + 4)) |= 16;
       }
-      func_020daefc(self, obj, info, counter, node, counter, force);
-      *((u32 *) (obj + 0x80)) |= 128;
-      if (*((s16 *) (p + 0x90)))
+      func_020daefc(actor, target, skill_info, did_counter, node, did_counter, force);
+      *((u32 *) (target + 0x80)) |= 128;
+      if (*((s16 *) (ctx + 0x90)))
       {
-        func_0210d27c(*((s16 *) (p + 0x90)));
-        *((s16 *) (p + 0x90)) = 0;
+        func_0210d27c(*((s16 *) (ctx + 0x90)));
+        *((s16 *) (ctx + 0x90)) = 0;
       }
       if (mode == 0)
       {
         if (data_02160244[0x14d] == 1)
         {
-          if (count == 0)
+          if (hit_count == 0)
           {
-            func_020d56d8(self, (s32) obj, 0, 1);
-            func_020d56d8(self, (s32) obj, 0, 2);
+            func_020d56d8(actor, (s32) target, 0, 1);
+            func_020d56d8(actor, (s32) target, 0, 2);
           }
         }
         else
         {
-          func_020d56d8(self, (s32) obj, 0, 1);
-          func_020d56d8(self, (s32) obj, 0, 2);
+          func_020d56d8(actor, (s32) target, 0, 1);
+          func_020d56d8(actor, (s32) target, 0, 2);
         }
       }
       skip:
-      if (!(*((u32 *) (p + 0x30))))
+      if (!(*((u32 *) (ctx + 0x30))))
       {
-        counter = 0;
-        if (((((!((*((u16 *) (p + 0x1e))) & 8)) && ((*((u16 *) (node + 0x10))) == 0)) && ((*((s8 *) (info + 0x1a))) == 0)) && (!((*((u32 *) ((*((u8 **) (obj + 0x128))) + 0x18))) & 8))) && ((*((s32 *) ((*((u8 **) (obj + 0x118))) + 4))) >= 1))
+        did_counter = 0;
+        if (((((!((*((u16 *) (ctx + 0x1e))) & 8)) && ((*((u16 *) (node + 0x10))) == 0)) && ((*((s8 *) (skill_info + 0x1a))) == 0)) && (!((*((u32 *) ((*((u8 **) (target + 0x128))) + 0x18))) & 8))) && ((*((s32 *) ((*((u8 **) (target + 0x118))) + 4))) >= 1))
         {
-          u8 *stat = *((u8 **) (obj + 0x118));
+          u8 *stats = *((u8 **) (target + 0x118));
           int amount;
-          u8 *skill = 0;
+          u8 *counter_skill = 0;
           amount = 1;
-          u32 flags = *((u32 *) (stat + 0x8c));
+          u32 flags = *((u32 *) (stats + 0x8c));
           if (flags & 0x20)
           {
-            skill = func_02022558(*((void **) (stat + 0x60)), 166);
-            counter = 1;
+            counter_skill = func_02022558(*((void **) (stats + 0x60)), 166);
+            did_counter = 1;
           }
           else
             if (flags & 0x200)
           {
-            skill = func_02022558(*((void **) (stat + 0x60)), 170);
-            counter = 1;
+            counter_skill = func_02022558(*((void **) (stats + 0x60)), 170);
+            did_counter = 1;
           }
           else
             if (flags & 0x40)
           {
-            u8 *test = func_02023108(*((u32 *) (info + 0x2c)));
-            if (test && ((*((u16 *) test)) == 211))
+            u8 *item = func_02023108(*((u32 *) (skill_info + 0x2c)));
+            if (item && ((*((u16 *) item)) == 211))
             {
-              skill = func_02022558(*((void **) ((*((u8 **) (obj + 0x118))) + 0x60)), 167);
-              counter = 1;
+              counter_skill = func_02022558(*((void **) ((*((u8 **) (target + 0x118))) + 0x60)), 167);
+              did_counter = 1;
             }
           }
           else
             if (flags & 0x80)
           {
-            u8 *test = func_02023108(*((u32 *) (info + 0x2c)));
-            if (test && ((*((u16 *) test)) == 212))
+            u8 *item = func_02023108(*((u32 *) (skill_info + 0x2c)));
+            if (item && ((*((u16 *) item)) == 212))
             {
-              skill = func_02022558(*((void **) ((*((u8 **) (obj + 0x118))) + 0x60)), 168);
-              counter = 1;
+              counter_skill = func_02022558(*((void **) ((*((u8 **) (target + 0x118))) + 0x60)), 168);
+              did_counter = 1;
             }
           }
           else
             if (flags & 0x100)
           {
-            u8 *test = func_02023108(*((u32 *) (info + 0x2c)));
-            if (test && ((*((u16 *) test)) == 213))
+            u8 *item = func_02023108(*((u32 *) (skill_info + 0x2c)));
+            if (item && ((*((u16 *) item)) == 213))
             {
-              skill = func_02022558(*((void **) ((*((u8 **) (obj + 0x118))) + 0x60)), 169);
-              counter = 1;
+              counter_skill = func_02022558(*((void **) ((*((u8 **) (target + 0x118))) + 0x60)), 169);
+              did_counter = 1;
             }
           }
-          if (counter)
+          if (did_counter)
           {
-            u8 *q;
-            if (skill)
+            u8 *party_actor;
+            if (counter_skill)
             {
-              amount = (*((s16 *) (skill + 4))) + ((*((s32 *) (node + 8))) * ((*((s16 *) (skill + 6))) / 100));
+              amount = (*((s16 *) (counter_skill + 4))) + ((*((s32 *) (node + 8))) * ((*((s16 *) (counter_skill + 6))) / 100));
             }
-            q = *((u8 **) (data_02160a6c + 0xb8));
-            while (q)
+            party_actor = *((u8 **) (data_02160a6c + 0xb8));
+            while (party_actor)
             {
-              if ((q && (*((void **) (q + 0x118)))) && ((*((s32 *) (q + 0x1c0))) == 1))
+              if ((party_actor && (*((void **) (party_actor + 0x118)))) && ((*((s32 *) (party_actor + 0x1c0))) == 1))
               {
                 break;
               }
-              q = *((u8 **) (q + 0x174));
+              party_actor = *((u8 **) (party_actor + 0x174));
             }
 
-            if (!q)
+            if (!party_actor)
             {
-              if (!((*((u16 *) (p + 0x1e))) & 8))
+              if (!((*((u16 *) (ctx + 0x1e))) & 8))
               {
-                func_020d4e54(obj, self, amount);
-                ++(*((s8 *) (p + 0xac)));
-                *((u16 *) (p + 0x1e)) |= 8;
+                func_020d4e54(target, actor, amount);
+                ++(*((s8 *) (ctx + 0xac)));
+                *((u16 *) (ctx + 0x1e)) |= 8;
               }
             }
             else
-              if (q == obj)
+              if (party_actor == target)
             {
-              if (!((*((u16 *) (p + 0x1e))) & 8))
+              if (!((*((u16 *) (ctx + 0x1e))) & 8))
               {
-                func_020d4e54(obj, self, amount);
-                ++(*((s8 *) (p + 0xac)));
-                *((u16 *) (p + 0x1e)) |= 8;
+                func_020d4e54(target, actor, amount);
+                ++(*((s8 *) (ctx + 0xac)));
+                *((u16 *) (ctx + 0x1e)) |= 8;
               }
             }
             else
             {
-              counter = 0;
+              did_counter = 0;
             }
           }
         }
-        if ((obj && (counter == 0)) && ((*(*((u8 **) (obj + 0x118)))) == 1))
+        if ((target && (did_counter == 0)) && ((*(*((u8 **) (target + 0x118)))) == 1))
         {
-          if ((*((s8 *) (info + 0x1a))) == 1)
+          if ((*((s8 *) (skill_info + 0x1a))) == 1)
           {
-            func_02060110(obj, info, node, 1, p);
+            func_02060110(target, skill_info, node, 1, ctx);
           }
           else
           {
-            func_02060110(obj, info, node, 0, p);
+            func_02060110(target, skill_info, node, 0, ctx);
           }
         }
       }
 
-      count = (u16)(count + 1);
+      hit_count = (u16)(hit_count + 1);
       node = *((u8 **) (node + 24));
     }
 
-    new_var = (u32 *) (p + 0x30);
+    manual_flag = (u32 *) (ctx + 0x30);
     if (mode == 0)
     {
-      func_020d5fd0(self);
+      func_020d5fd0(actor);
     }
-    if (!(*new_var))
+    if (!(*manual_flag))
     {
-      if ((*((u16 *) (arg + 0xe))) & 4)
+      if ((*((u16 *) (skill_arg + 0xe))) & 4)
       {
-        *((u16 *) (p + 0x1e)) |= 0x20;
+        *((u16 *) (ctx + 0x1e)) |= 0x20;
       }
-      if (count)
+      if (hit_count)
       {
-        func_02030468(*((void **) (self + 0x118)), 1);
+        func_02030468(*((void **) (actor + 0x118)), 1);
       }
-      *((u16 *) (p + 0x1e)) |= 0x40;
+      *((u16 *) (ctx + 0x1e)) |= 0x40;
     }
-    if (!(*new_var))
+    if (!(*manual_flag))
     {
       if (data_02160244[0x16c] & 1)
       {
@@ -262,9 +263,9 @@ void func_0205d644(u8 *self, char mode, char force)
     func_020d9ea8(8, 0);
   }
   data_02160244[0x14d] = 0;
-  if ((mode == 0) && (res & 2))
+  if ((mode == 0) && (timing & 2))
   {
-    func_020d4eb8(self);
+    func_020d4eb8(actor);
   }
 }
 #pragma scheduling reset
