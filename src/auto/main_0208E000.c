@@ -1,5 +1,6 @@
 /* 4 functions from 0x0208E000 to 0x0208EEF4 (main), found by ds-decomp. */
 #include "common.h"
+#include "ui_sprite_node.h"
 extern u8 *data_0216010c;
 void func_0209250c(s16,s32,s16,s16,s16,s16,s16,s16,s16,s16,s16,s16,s16);
 void func_020a8810(void *,s32);
@@ -124,22 +125,23 @@ void func_0208e1cc(u8 detail_id, u8 detail_mode) {
     }
 }
 
-void func_0208e67c(s16 x, s16 y, s32 unused, s32 selected) {
- s16 i;
- s32 spacing = 19;
- for(i=0;i<data_0216010c[0x614];i++) {
- if(selected == -1) {
- func_0209250c(0x30,1,x,(s16)(y+i*spacing),127,17,8,16,4,2,4,4,177);
- func_020a8810(*(void **)(((u8 (*)[0x50])data_0216010c)[i]+0x70),spacing);
- } else if (i == selected) {
- func_0209250c(0x30,1,x,(s16)(y+i*spacing),127,17,8,16,4,2,4,4,177);
- func_020a8810(*(void **)(((u8 (*)[0x50])data_0216010c)[i]+0x70),spacing);
+/* Draw party rows with selection backgrounds, character names, and HP/MP summaries. */
+void func_0208e67c(s16 x, s16 y, s32 unused, s32 selectedRow) {
+ s16 row;
+ s32 rowSpacing = 19;
+ for(row=0;row<data_0216010c[MENU_CHARACTER_LIST_COUNT];row++) {
+ if(selectedRow == -1) {
+ func_0209250c(0x30,1,x,(s16)(y+row*rowSpacing),127,17,8,16,4,2,4,4,177);
+ func_020a8810(*(void **)(((u8 (*)[INVENTORY_MENU_TEXT_STRIDE])data_0216010c)[row]+INVENTORY_MENU_TEXT_OBJECTS),rowSpacing);
+ } else if (row == selectedRow) {
+ func_0209250c(0x30,1,x,(s16)(y+row*rowSpacing),127,17,8,16,4,2,4,4,177);
+ func_020a8810(*(void **)(((u8 (*)[INVENTORY_MENU_TEXT_STRIDE])data_0216010c)[row]+INVENTORY_MENU_TEXT_OBJECTS),rowSpacing);
  } else {
- func_0209250c(0x2f,1,x,(s16)(y+i*spacing),127,17,8,16,4,2,4,4,177);
- func_020a8810(*(void **)(((u8 (*)[0x50])data_0216010c)[i]+0x70),20);
+ func_0209250c(0x2f,1,x,(s16)(y+row*rowSpacing),127,17,8,16,4,2,4,4,177);
+ func_020a8810(*(void **)(((u8 (*)[INVENTORY_MENU_TEXT_STRIDE])data_0216010c)[row]+INVENTORY_MENU_TEXT_OBJECTS),20);
  }
- func_020895a0((u16)i,(x+4)<<12,(y+1+i*spacing)<<12,90,4,(u16)(func_02085110((u8)i)+1),0,0,0);
- func_0208d5c0((u8)func_02085110((u8)(i & 0xff)),x,(s16)(y+2+i*spacing),179);
+ func_020895a0((u16)row,(x+4)<<12,(y+1+row*rowSpacing)<<12,90,4,(u16)(func_02085110((u8)row)+1),0,0,0);
+ func_0208d5c0((u8)func_02085110((u8)(row & 0xff)),x,(s16)(y+2+row*rowSpacing),179);
  }
 }
 
