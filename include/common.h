@@ -27,6 +27,16 @@ enum BattleSceneViewLayout {
     BATTLE_ACTOR_NEXT_AC = 0x16c,
     BATTLE_ACTOR_NEXT_B8 = 0x174
 };
+/* Deferred field actor destruction: a four-frame fuse spreads explosions nearby. */
+enum FieldPendingDestructionLayout {
+    FIELD_DESTRUCTION_KIND = 0,
+    FIELD_DESTRUCTION_ACTOR_ID = 4,
+    FIELD_DESTRUCTION_DELAY = 8,
+    FIELD_DESTRUCTION_NEXT = 0x10,
+    FIELD_DESTRUCTION_LIST = 0x18,
+    FIELD_EXPLOSION_RADIUS = 0x40000,
+    FIELD_EXPLOSION_CHAIN_DELAY = 4
+};
 enum BattleSceneViewMode {
     BATTLE_VIEW_DEFAULT = 0,
     BATTLE_VIEW_MODE_1 = 1,
