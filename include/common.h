@@ -15,6 +15,17 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Texture bundle blocks have 256-byte headers and payloads padded to 64 bytes. */
+enum TextureBundleLayout {
+    TEXTURE_BUNDLE_HEADER_BYTES = 256, TEXTURE_BUNDLE_SIZE_OFFSET = 252,
+    TEXTURE_BUNDLE_ALIGNMENT = 64, TEXTURE_BUNDLE_ALIGNMENT_MASK = 63,
+    TEXTURE_BUNDLE_SPEC_BYTES = 20, TEXTURE_BUNDLE_RECORD_BYTES = 28,
+    TEXTURE_BUNDLE_PALETTE_RECORD = 8,
+    TEXTURE_BUNDLE_WIDTH_OFFSET = 16, TEXTURE_BUNDLE_HEIGHT_OFFSET = 20,
+    TEXTURE_BUNDLE_FORMAT_OFFSET = 24,
+    TEXTURE_BUNDLE_EXTERNAL_FIRST = 134, TEXTURE_BUNDLE_EXTERNAL_RANGE = 2
+};
+
 /* Shared menu owns three node lists, twelve text rows, and ten message resources. */
 enum MenuOwnedResources {
     MENU_OWNED_LIST_5F0 = 0x5f0, MENU_OWNED_LIST_5FC = 0x5fc,
