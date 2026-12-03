@@ -56,111 +56,112 @@ extern void func_0205103c(void *);
 extern void func_020510e8(void *);
 extern void actor_resolve_collisions(void *);
 extern void actor_resolve_prop_collisions(void *);
-s32 func_02054e14(u8 *p) {
-    u8 *config = *(u8 **)(p + 0xd0);
-    s32 i;
-    s32 angle;
-    Vec_0205530c vel;
+/* Move toward the target in two collision-checked steps, then choose the next behavior when the burst ends. */
+s32 func_02054e14(u8 *actor) {
+    u8 *behavior = *(u8 **)(actor + 0xd0);
+    s32 movementPass;
+    s32 heading;
+    Vec_0205530c velocity;
 
-    if ((func_02002388(p, p + 0x1b4) >> 12) < 3) {
-        u32 r;
-        *(s16 *)(p + 0x98) = 0;
-        r = gLcgState[1] * gLcgState[0] + gLcgState[2];
-        gLcgState[0] = r;
-        if ((u16)(((r >> 16) * 100) >> 16) < 50) {
-            func_02052844(p, 0, -1);
-            func_02052844(p, 3, 0);
-            config[1] = 8;
-            *(u16 *)(config + 4) = 0;
-            if (config[0x25] != 0x47 && config[0x25] != 0x51) {
-                *(u16 *)(config + 6) = 0;
+    if ((func_02002388(actor, actor + 0x1b4) >> 12) < 3) {
+        u32 randomValue;
+        *(s16 *)(actor + 0x98) = 0;
+        randomValue = gLcgState[1] * gLcgState[0] + gLcgState[2];
+        gLcgState[0] = randomValue;
+        if ((u16)(((randomValue >> 16) * 100) >> 16) < 50) {
+            func_02052844(actor, 0, -1);
+            func_02052844(actor, 3, 0);
+            behavior[1] = 8;
+            *(u16 *)(behavior + 4) = 0;
+            if (behavior[0x25] != 0x47 && behavior[0x25] != 0x51) {
+                *(u16 *)(behavior + 6) = 0;
             }
             func_0210d27c(0x8a);
         } else {
-            *(u16 *)(config + 4) = 0;
-            if (config[0x25] == 0x47 || config[0x25] == 0x51) {
-                *(u16 *)(config + 6) = 2;
-                config[1] = 3;
+            *(u16 *)(behavior + 4) = 0;
+            if (behavior[0x25] == 0x47 || behavior[0x25] == 0x51) {
+                *(u16 *)(behavior + 6) = 2;
+                behavior[1] = 3;
             } else {
-                *(u16 *)(config + 6) = 0;
-                config[1] = 1;
+                *(u16 *)(behavior + 6) = 0;
+                behavior[1] = 1;
             }
         }
         return 0;
     }
 
-    angle = func_020ddc8c(p, p + 0x1b4);
-    *(s32 *)(p + 0x30) = Sin_0205530c(angle) * 8;
-    *(s32 *)(p + 0x38) = Cos_0205530c(angle) * 8;
-    *(s32 *)(p + 0x30) = (*(s32 *)(p + 0x30) * (s32)((f32)(*(s16 *)(p + 0x98) + 10) / 10.0f)) / 2;
-    *(s32 *)(p + 0x38) = (*(s32 *)(p + 0x38) * (s32)((f32)(*(s16 *)(p + 0x98) + 10) / 10.0f)) / 2;
-    CopyVec_0205530c(&vel, (Vec_0205530c *)(p + 0x30));
+    heading = func_020ddc8c(actor, actor + 0x1b4);
+    *(s32 *)(actor + 0x30) = Sin_0205530c(heading) * 8;
+    *(s32 *)(actor + 0x38) = Cos_0205530c(heading) * 8;
+    *(s32 *)(actor + 0x30) = (*(s32 *)(actor + 0x30) * (s32)((f32)(*(s16 *)(actor + 0x98) + 10) / 10.0f)) / 2;
+    *(s32 *)(actor + 0x38) = (*(s32 *)(actor + 0x38) * (s32)((f32)(*(s16 *)(actor + 0x98) + 10) / 10.0f)) / 2;
+    CopyVec_0205530c(&velocity, (Vec_0205530c *)(actor + 0x30));
 
-    for (i = 0; i < 2; i++) {
-        CopyVec_0205530c((Vec_0205530c *)(p + 0x30), &vel);
-        CopyVec_0205530c((Vec_0205530c *)(p + 0xc), (Vec_0205530c *)p);
-        CopyVec_0205530c((Vec_0205530c *)(p + 0xd4), (Vec_0205530c *)p);
-        SetVec_0205530c((Vec_0205530c *)(p + 0xe0), *(s32 *)p + vel.x, *(s32 *)(p + 4), *(s32 *)(p + 8) + vel.z);
-        func_020477dc(p, 2, 1);
-        if (*(u32 *)(p + 0xac) & 1) {
-            u8 *other;
-            *(u16 *)(*(u8 **)(p + 0xb0) + 4) = 0;
-            func_020495fc(p, 0);
-            func_02050b0c(p, 0);
-            func_02050b0c(p, 0x8000);
-            func_0205103c(p);
-            CopyVec_0205530c((Vec_0205530c *)(p + 0xd4), (Vec_0205530c *)(p + 0xc));
-            CopyVec_0205530c((Vec_0205530c *)(p + 0xe0), (Vec_0205530c *)p);
-            *(s32 *)(p + 0x30) = *(s32 *)p - *(s32 *)(p + 0xc);
-            *(s32 *)(p + 0x38) = *(s32 *)(p + 8) - *(s32 *)(p + 0x14);
-            if (*(s32 *)(p + 0x30) == 0 && *(s32 *)(p + 0x38) == 0) {
-                p[0xa4] |= 8;
+    for (movementPass = 0; movementPass < 2; movementPass++) {
+        CopyVec_0205530c((Vec_0205530c *)(actor + 0x30), &velocity);
+        CopyVec_0205530c((Vec_0205530c *)(actor + 0xc), (Vec_0205530c *)actor);
+        CopyVec_0205530c((Vec_0205530c *)(actor + 0xd4), (Vec_0205530c *)actor);
+        SetVec_0205530c((Vec_0205530c *)(actor + 0xe0), *(s32 *)actor + velocity.x, *(s32 *)(actor + 4), *(s32 *)(actor + 8) + velocity.z);
+        func_020477dc(actor, 2, 1);
+        if (*(u32 *)(actor + 0xac) & 1) {
+            u8 *otherActor;
+            *(u16 *)(*(u8 **)(actor + 0xb0) + 4) = 0;
+            func_020495fc(actor, 0);
+            func_02050b0c(actor, 0);
+            func_02050b0c(actor, 0x8000);
+            func_0205103c(actor);
+            CopyVec_0205530c((Vec_0205530c *)(actor + 0xd4), (Vec_0205530c *)(actor + 0xc));
+            CopyVec_0205530c((Vec_0205530c *)(actor + 0xe0), (Vec_0205530c *)actor);
+            *(s32 *)(actor + 0x30) = *(s32 *)actor - *(s32 *)(actor + 0xc);
+            *(s32 *)(actor + 0x38) = *(s32 *)(actor + 8) - *(s32 *)(actor + 0x14);
+            if (*(s32 *)(actor + 0x30) == 0 && *(s32 *)(actor + 0x38) == 0) {
+                actor[0xa4] |= 8;
             }
-            func_020510e8(p);
-            p[0xa4] &= 0xfe;
-            p[0xa4] &= 0xfd;
-            p[0xa4] &= 0xfb;
-            other = *(u8 **)(data_021600ac + 0x68);
-            if (other && *(u16 *)(p + 0x90) == *(u16 *)(*(u8 **)(other + 0xb0) + 4)) {
-                *(u16 *)(*(u8 **)(p + 0xb0) + 4) = 0;
-                *(u16 *)(*(u8 **)(other + 0xb0) + 4) = 0;
+            func_020510e8(actor);
+            actor[0xa4] &= 0xfe;
+            actor[0xa4] &= 0xfd;
+            actor[0xa4] &= 0xfb;
+            otherActor = *(u8 **)(data_021600ac + 0x68);
+            if (otherActor && *(u16 *)(actor + 0x90) == *(u16 *)(*(u8 **)(otherActor + 0xb0) + 4)) {
+                *(u16 *)(*(u8 **)(actor + 0xb0) + 4) = 0;
+                *(u16 *)(*(u8 **)(otherActor + 0xb0) + 4) = 0;
             }
-            actor_resolve_collisions(p);
-            actor_resolve_prop_collisions(p);
-            *(s32 *)(p + 0x30) = 0;
-            *(s32 *)(p + 0x38) = 0;
-            if (*(s32 *)(p + 0xec) != *(s32 *)p || *(s32 *)(p + 0xf4) != *(s32 *)(p + 8)) {
-                CopyVec_0205530c((Vec_0205530c *)(p + 0xec), (Vec_0205530c *)p);
+            actor_resolve_collisions(actor);
+            actor_resolve_prop_collisions(actor);
+            *(s32 *)(actor + 0x30) = 0;
+            *(s32 *)(actor + 0x38) = 0;
+            if (*(s32 *)(actor + 0xec) != *(s32 *)actor || *(s32 *)(actor + 0xf4) != *(s32 *)(actor + 8)) {
+                CopyVec_0205530c((Vec_0205530c *)(actor + 0xec), (Vec_0205530c *)actor);
             }
         } else {
-            *(s32 *)p += vel.x;
-            *(s32 *)(p + 8) += vel.z;
+            *(s32 *)actor += velocity.x;
+            *(s32 *)(actor + 8) += velocity.z;
         }
     }
 
-    *(s16 *)(p + 0x98) += 1;
-    if (*(s16 *)(p + 0x98) > 7) {
-        u32 r;
-        *(s16 *)(p + 0x98) = 0;
-        r = gLcgState[1] * gLcgState[0] + gLcgState[2];
-        gLcgState[0] = r;
-        if ((u16)(((r >> 16) * 100) >> 16) < 50) {
-            func_02052844(p, 0, -1);
-            func_02052844(p, 3, 0);
-            config[1] = 8;
-            *(u16 *)(config + 4) = 0;
-            if (config[0x25] != 0x47 && config[0x25] != 0x51) {
-                *(u16 *)(config + 6) = 0;
+    *(s16 *)(actor + 0x98) += 1;
+    if (*(s16 *)(actor + 0x98) > 7) {
+        u32 randomValue;
+        *(s16 *)(actor + 0x98) = 0;
+        randomValue = gLcgState[1] * gLcgState[0] + gLcgState[2];
+        gLcgState[0] = randomValue;
+        if ((u16)(((randomValue >> 16) * 100) >> 16) < 50) {
+            func_02052844(actor, 0, -1);
+            func_02052844(actor, 3, 0);
+            behavior[1] = 8;
+            *(u16 *)(behavior + 4) = 0;
+            if (behavior[0x25] != 0x47 && behavior[0x25] != 0x51) {
+                *(u16 *)(behavior + 6) = 0;
             }
             func_0210d27c(0x8a);
         } else {
-            *(u16 *)(config + 4) = 0;
-            if (config[0x25] == 0x47 || config[0x25] == 0x51) {
-                *(u16 *)(config + 6) = 2;
-                config[1] = 3;
+            *(u16 *)(behavior + 4) = 0;
+            if (behavior[0x25] == 0x47 || behavior[0x25] == 0x51) {
+                *(u16 *)(behavior + 6) = 2;
+                behavior[1] = 3;
             } else {
-                *(u16 *)(config + 6) = 0;
-                config[1] = 1;
+                *(u16 *)(behavior + 6) = 0;
+                behavior[1] = 1;
             }
         }
     }
