@@ -370,108 +370,109 @@ extern void func_020bb294(void *, s32);
 extern void func_020a98ac(void *);
 extern void func_020a98f4(void *);
 extern void func_020e26f0(s32, s32, s32);
-s32 func_020cf884(u8 *p)
+/* Animate the battle camera and actors through approach, presentation, and release phases. */
+s32 func_020cf884(u8 *transition)
 {
     s32 zero = 0;
-    u8 *node;
-    s32 *base;
-    s32 radius;
+    u8 *actor;
+    s32 *homePosition;
+    s32 approachDistance;
 
-    if (*(u16 *)(p + 0x10) != 2) {
+    if (*(u16 *)(transition + BATTLE_TRANSITION_MODE) != 2) {
         return zero;
     }
 
-    switch (*(u16 *)(p + 0x12)) {
+    switch (*(u16 *)(transition + BATTLE_TRANSITION_PHASE)) {
     case 0:
-        if (++*(s32 *)(p + 4) > 16) {
-            *(u16 *)(p + 0x12) = 1;
-            *(s32 *)(p + 4) = 16;
+        if (++*(s32 *)(transition + BATTLE_TRANSITION_TIMER) > 16) {
+            *(u16 *)(transition + BATTLE_TRANSITION_PHASE) = 1;
+            *(s32 *)(transition + BATTLE_TRANSITION_TIMER) = 16;
         }
-        *(s32 *)(p + 0x14) = (*(s32 *)(p + 4) * (-0x94) / 16 + 0x294) << 12;
-        *(s32 *)(p + 0x18) = 0x30000;
-        *(s32 *)(p + 0x1c) = 0x200000;
-        func_020d907c(p + 0x14);
+        *(s32 *)(transition + BATTLE_TRANSITION_CAMERA_POSITION) = (*(s32 *)(transition + BATTLE_TRANSITION_TIMER) * (-0x94) / 16 + 0x294) << 12;
+        *(s32 *)(transition + 0x18) = 0x30000;
+        *(s32 *)(transition + 0x1c) = 0x200000;
+        func_020d907c(transition + BATTLE_TRANSITION_CAMERA_POSITION);
         func_020d9090();
-        for (node = *(u8 **)(data_02160a6c + 0xb8); node; node = *(u8 **)(node + 0x174)) {
-            if (func_020d0200(node) != 0) {
-                base = func_0202c5a0(node);
-                radius = *(s32 *)(p + 4) * 0x94 / 16 - 0x94;
+        for (actor = *(u8 **)(data_02160a6c + 0xb8); actor; actor = *(u8 **)(actor + 0x174)) {
+            if (func_020d0200(actor) != 0) {
+                homePosition = func_0202c5a0(actor);
+                approachDistance = *(s32 *)(transition + BATTLE_TRANSITION_TIMER) * 0x94 / 16 - 0x94;
                 {
-                    s32 trig = ((const s16 (*)[2])gSinCosTable)[func_020d9e38() >> 4][1];
-                    radius = -radius;
-                    *(s32 *)node = base[0] - radius * trig;
+                    s32 yawCosine = ((const s16 (*)[2])gSinCosTable)[func_020d9e38() >> 4][1];
+                    approachDistance = -approachDistance;
+                    *(s32 *)actor = homePosition[0] - approachDistance * yawCosine;
                 }
-                *(s32 *)(node + 4) = base[1];
-                *(s32 *)(node + 8) = base[2] - gSinCosTable[(func_020d9e38() >> 4) * 2] * radius;
+                *(s32 *)(actor + 4) = homePosition[1];
+                *(s32 *)(actor + 8) = homePosition[2] - gSinCosTable[(func_020d9e38() >> 4) * 2] * approachDistance;
             }
-            *(u32 *)(node + 0x80) |= 2;
+            *(u32 *)(actor + 0x80) |= 2;
         }
-        if (*(u16 *)(p + 0x12) != 0) {
-            *(s32 *)(p + 4) = zero;
+        if (*(u16 *)(transition + BATTLE_TRANSITION_PHASE) != 0) {
+            *(s32 *)(transition + BATTLE_TRANSITION_TIMER) = zero;
         }
         break;
 
     case 1:
-        if (!(*(u32 *)p & 1)) {
-            *(u32 *)p |= 1;
-            for (node = *(u8 **)(data_02160a6c + 0xb8); node; node = *(u8 **)(node + 0x174)) {
-                if (func_020d0200(node) != 0) {
-                    actor_set_anim_state(node, zero, zero);
+        if (!(*(u32 *)transition & 1)) {
+            *(u32 *)transition |= 1;
+            for (actor = *(u8 **)(data_02160a6c + 0xb8); actor; actor = *(u8 **)(actor + 0x174)) {
+                if (func_020d0200(actor) != 0) {
+                    actor_set_anim_state(actor, zero, zero);
                 }
-                *(u32 *)(node + 0x80) |= 2;
+                *(u32 *)(actor + 0x80) |= 2;
             }
         }
-        if (!(*(u32 *)p & 2)) {
-            *(u32 *)p |= 2;
-            for (node = *(u8 **)(data_02160a6c + 0xac); node; node = *(u8 **)(node + 0x16c)) {
-                *(u32 *)(node + 0x80) |= 0x4000;
-                *(s32 *)(node + 0xf8) = 1;
+        if (!(*(u32 *)transition & 2)) {
+            *(u32 *)transition |= 2;
+            for (actor = *(u8 **)(data_02160a6c + 0xac); actor; actor = *(u8 **)(actor + 0x16c)) {
+                *(u32 *)(actor + 0x80) |= 0x4000;
+                *(s32 *)(actor + 0xf8) = 1;
             }
         }
-        if (++*(s32 *)(p + 4) >= 10) {
-            *(u16 *)(p + 0x12) = 2;
-            *(s32 *)(p + 4) = zero;
+        if (++*(s32 *)(transition + BATTLE_TRANSITION_TIMER) >= 10) {
+            *(u16 *)(transition + BATTLE_TRANSITION_PHASE) = 2;
+            *(s32 *)(transition + BATTLE_TRANSITION_TIMER) = zero;
         }
         break;
 
     case 2: {
-        u8 *q = *(u8 **)(data_021601e8 + 0x14);
-        if (!(*(u32 *)p & 4)) {
-            *(u32 *)p |= 4;
-            *(u32 *)(q + 0x108) |= 0x10;
-            *(s32 *)(q + 0x104) = 2;
-            *(s32 *)(*(u8 **)(q + 8) + 0x4c) = 0x2bd000;
-            *(s32 *)(*(u8 **)(q + 8) + 0x44) = 0x50000;
-            *(s32 *)(*(u8 **)(q + 8) + 0x48) = 0x7000;
-            func_020a8810(*(u8 **)(q + 8), 0x16);
-            func_020bb294(q, 2);
-            func_020a994c(q + 0x80);
-            func_020a98ac(q + 0x80);
-            func_020a98f4(q + 0x80);
+        u8 *presentation = *(u8 **)(data_021601e8 + 0x14);
+        if (!(*(u32 *)transition & 4)) {
+            *(u32 *)transition |= 4;
+            *(u32 *)(presentation + 0x108) |= 0x10;
+            *(s32 *)(presentation + 0x104) = 2;
+            *(s32 *)(*(u8 **)(presentation + 8) + 0x4c) = 0x2bd000;
+            *(s32 *)(*(u8 **)(presentation + 8) + 0x44) = 0x50000;
+            *(s32 *)(*(u8 **)(presentation + 8) + 0x48) = 0x7000;
+            func_020a8810(*(u8 **)(presentation + 8), 0x16);
+            func_020bb294(presentation, 2);
+            func_020a994c(presentation + 0x80);
+            func_020a98ac(presentation + 0x80);
+            func_020a98f4(presentation + 0x80);
         }
-        if (++*(s32 *)(p + 4) >= 20) {
-            *(u32 *)(q + 0x108) &= ~0x10;
-            func_020a994c(q + 0x80);
-            *(s32 *)(p + 4) = zero;
-            *(u16 *)(p + 0x12) = 3;
+        if (++*(s32 *)(transition + BATTLE_TRANSITION_TIMER) >= 20) {
+            *(u32 *)(presentation + 0x108) &= ~0x10;
+            func_020a994c(presentation + 0x80);
+            *(s32 *)(transition + BATTLE_TRANSITION_TIMER) = zero;
+            *(u16 *)(transition + BATTLE_TRANSITION_PHASE) = 3;
         }
         break;
     }
 
     case 3:
-        if (!(*(u32 *)p & 8)) {
-            *(u32 *)p |= 8;
-            for (node = *(u8 **)(data_02160a6c + 0xac); node; node = *(u8 **)(node + 0x16c)) {
-                *(u32 *)(node + 0x80) &= ~0x4000;
-                func_020ddfd0(node, zero);
-                *(s32 *)(node + 0xf8) = zero;
+        if (!(*(u32 *)transition & 8)) {
+            *(u32 *)transition |= 8;
+            for (actor = *(u8 **)(data_02160a6c + 0xac); actor; actor = *(u8 **)(actor + 0x16c)) {
+                *(u32 *)(actor + 0x80) &= ~0x4000;
+                func_020ddfd0(actor, zero);
+                *(s32 *)(actor + 0xf8) = zero;
             }
         }
-        if (++*(s32 *)(p + 4) >= 20) {
+        if (++*(s32 *)(transition + BATTLE_TRANSITION_TIMER) >= 20) {
             func_020e26f0(7, 0, 999);
         }
-        if (*(s32 *)(p + 4) > 25) {
-            *(s32 *)(p + 4) = 25;
+        if (*(s32 *)(transition + BATTLE_TRANSITION_TIMER) > 25) {
+            *(s32 *)(transition + BATTLE_TRANSITION_TIMER) = 25;
             return 1;
         }
         break;
