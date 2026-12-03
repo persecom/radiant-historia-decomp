@@ -230,25 +230,26 @@ void field_scene_init(void)
 }
 
 void func_02045800(void) {
+/* Allocate field UI state, register its callbacks, and load its lists and widgets. */
 s32 priority;
 s32 x,y,z;
-u8 *obj,*dest;
+u8 *player,*unusedDestination;
 if(data_021600b0)return;
-data_021600b0=func_0210c594(0x4a1c,data_02155c3c);
+data_021600b0=func_0210c594(FIELD_UI_STATE_SIZE,data_02155c3c);
 *(void (**)(void))data_021600b0=func_02045e60;
-*(s32 *)(data_021600b0+4)=0x3f3;
+*(s32 *)(data_021600b0+4)=FIELD_UI_MAIN_TASK_PRIORITY;
 func_0210d9e4(data_021600b0);
 *(u32 (**)(void))(data_021600b0+0x14)=func_02045e28;
-*(s32 *)(data_021600b0+0x18)=0x3ec;
+*(s32 *)(data_021600b0+0x18)=FIELD_UI_INPUT_TASK_PRIORITY;
 func_0210d9e4(data_021600b0+0x14);
-priority=0x3f8;
+priority=FIELD_UI_RENDER_TASK_PRIORITY;
 *(void (**)(void))(data_021600b0+0x28)=func_020be6a0;
 *(s32 *)(data_021600b0+0x2c)=priority;
 func_0210d9e4(data_021600b0+0x28);
 *(void (**)(void))(data_021600b0+0x3c)=func_020be704;
 *(s32 *)(data_021600b0+0x40)=priority;
 func_0210dab0(data_021600b0+0x3c);
-priority=0x3e8;
+priority=FIELD_UI_OVERLAY_TASK_PRIORITY;
 *(void (**)(void))(data_021600b0+0x50)=func_02046238;
 *(s32 *)(data_021600b0+0x54)=priority;
 func_0210db70(data_021600b0+0x50);
@@ -267,20 +268,20 @@ func_021167ac(data_021600b0+0xb4,160);
 func_021167ac(data_021600b0+0x1d4,4);
 priority=1;
 func_020a5d68(data_021600b0+0xb4,priority);
-func_020a033c(data_021600b0+0x1d4);
+func_020a033c(data_021600b0+FIELD_UI_LIST_1D4);
 *(s16 *)(data_021600b0+0x1e2)=priority-11;
 priority=0;
 *(s16 *)(data_021600b0+0xc0)=priority;
-func_020a6cdc(data_021600b0+0xb4);
+func_020a6cdc(data_021600b0+FIELD_UI_ENTRIES);
 *(s16 *)(data_021600b0+0xde)=priority;
 func_0209e78c();
 func_021167ac(data_021600b0+0x134,12);
 func_021167ac(data_021600b0+0x140,24);
 func_020a2850();func_020a28e0();func_020a2a08();func_020a2a98();
-obj=*(u8 **)(data_021600ac+0x68);
-set_xyz_02045800(*(s32 *)obj-0xc8000,*(s32 *)(obj+4)-0xa000,*(s32 *)(obj+8));
-*(void **)(data_021600b0+0x1c0)=func_0209decc();
-data_021600b0[0x1ba]=data_02160204[0xd6];
+player=*(u8 **)(data_021600ac+0x68);
+set_xyz_02045800(*(s32 *)player-0xc8000,*(s32 *)(player+4)-0xa000,*(s32 *)(player+8));
+*(void **)(data_021600b0+FIELD_UI_WIDGET)=func_0209decc();
+data_021600b0[FIELD_UI_SAVED_D6]=data_02160204[0xd6];
 }
 
 void func_02045a78(void) {
