@@ -15,6 +15,22 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Sliding notification banner embedded in the UI manager at 0x53ba. */
+typedef struct UiNotificationState {
+    u8 pad[0x53ba];
+    s16 kind, x, slideStartX;
+    u8 pad_c0[0xf];
+    u8 pendingKind;
+    s16 flags, timer;
+} UiNotificationState;
+enum UiNotificationFlags {
+    UI_NOTICE_VISIBLE = 1,
+    UI_NOTICE_SLIDING = 8,
+    UI_NOTICE_ENTERING = 0x10,
+    UI_NOTICE_PENDING = 0x20,
+    UI_NOTICE_PERSISTENT = 0x40
+};
+
 /* Scroll-list button bindings are stored as two packed halfword triples. */
 typedef struct UiScrollButtonBinding {
     u16 id;
