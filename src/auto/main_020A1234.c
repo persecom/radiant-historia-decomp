@@ -12,18 +12,7 @@ extern void func_02046448(void);
 extern u8 *data_021600b0;
 extern void func_020a1750(u32 arg0);
 
-typedef struct {
-    u16 unk_00;
-    u16 unk_02;
-    u16 unk_04;
-    u16 unk_06;
-    u16 unk_08;
-    u16 unk_0a;
-    u16 unk_0c;
-    u16 unk_0e;
-    u16 unk_10;
-    u16 unk_12;
-} UnkSprite_020A1564;
+typedef UiButtonQuad UnkSprite_020A1564;
 
 extern const UnkSprite_020A1564 data_02142c54;
 extern const UnkSprite_020A1564 data_02142cf4;
@@ -44,22 +33,22 @@ if(*(s16*)(p+0x204+index*12)>0) --*(s16*)(p+0x204+index*12);
 }
 s8 *flags=(s8*)(p+0x206);
 if((flags[index*12]&2)||(flags[index*12]&4))func_020a3bbc(24);else func_020a3bbc(23);
-d.unk_02=0;d.unk_04=0;d.unk_06=4;d.unk_08=16;d.unk_0a=x;d.unk_0c=y;d.unk_0e=115;d.unk_10=4;d.unk_12=16;
+d.textureX=0;d.textureY=0;d.textureWidth=4;d.textureHeight=16;d.x=x;d.y=y;d.z=115;d.width=4;d.height=16;
 func_021098ac(&d);
 if((flags[index*12]&2)||(flags[index*12]&4))func_020a3bbc(24);else func_020a3bbc(23);
-d.unk_02=4;d.unk_04=0;d.unk_06=41;d.unk_08=16;d.unk_0a=x+4;d.unk_0c=y;d.unk_0e=115;d.unk_10=73;d.unk_12=16;
+d.textureX=4;d.textureY=0;d.textureWidth=41;d.textureHeight=16;d.x=x+4;d.y=y;d.z=115;d.width=73;d.height=16;
 func_021098ac(&d);
 if((flags[index*12]&2)||(flags[index*12]&4))func_020a3bbc(24);else func_020a3bbc(23);
-d.unk_02=46;d.unk_04=0;d.unk_06=6;d.unk_08=16;d.unk_0a=x+77;d.unk_0c=y;d.unk_0e=115;d.unk_10=6;d.unk_12=16;
+d.textureX=46;d.textureY=0;d.textureWidth=6;d.textureHeight=16;d.x=x+77;d.y=y;d.z=115;d.width=6;d.height=16;
 func_021098ac(&d);
 if((flags[index*12]&2)||(flags[index*12]&4))func_020a3bbc(26);else func_020a3bbc(25);
-if(index==0){d.unk_04=0;d.unk_02=0;}else if(index==1){d.unk_02=12;d.unk_04=11;}
-d.unk_06=12;d.unk_08=11;d.unk_0a=x+2;s32 py=y+2;d.unk_0c=py;d.unk_0e=116;d.unk_10=12;d.unk_12=11;
+if(index==0){d.textureY=0;d.textureX=0;}else if(index==1){d.textureX=12;d.textureY=11;}
+d.textureWidth=12;d.textureHeight=11;d.x=x+2;s32 py=y+2;d.y=py;d.z=116;d.width=12;d.height=11;
 func_021098ac(&d);
 if((flags[index*12]&2)||(flags[index*12]&4))func_020a3bbc(28);else func_020a3bbc(27);
-if(index==0){d.unk_02=58;d.unk_06=57;d.unk_0a=x+20;d.unk_10=57;}
-else if(index==1){d.unk_02=8;d.unk_06=45;d.unk_0a=x+18;d.unk_10=45;}
-d.unk_04=12;d.unk_08=12;d.unk_0c=py;d.unk_0e=116;d.unk_12=12;
+if(index==0){d.textureX=58;d.textureWidth=57;d.x=x+20;d.width=57;}
+else if(index==1){d.textureX=8;d.textureWidth=45;d.x=x+18;d.width=45;}
+d.textureY=12;d.textureHeight=12;d.y=py;d.z=116;d.height=12;
 func_021098ac(&d);
 if(flags[index*12]&4)flags[index*12]&=~4;
 }
@@ -78,24 +67,24 @@ void func_020a1564(s32 arg0, s32 arg1) {
         } else {
             func_020a3bbc(0x1e);
         }
-        s.unk_04 = 0;
-        s.unk_02 = 0;
-        s.unk_06 = 0x10;
-        s.unk_08 = 0xe;
-        s.unk_0a = 0xa;
-        s.unk_0c = 0x50;
-        s.unk_10 = 0x10;
-        s.unk_12 = 0xe;
+        s.textureY = 0;
+        s.textureX = 0;
+        s.textureWidth = 0x10;
+        s.textureHeight = 0xe;
+        s.x = 0xa;
+        s.y = 0x50;
+        s.width = 0x10;
+        s.height = 0xe;
         func_021098ac(&s);
         func_020a3bbc(0x20);
-        s.unk_04 = 0;
-        s.unk_02 = 0;
-        s.unk_06 = 8;
-        s.unk_08 = 0xc;
-        s.unk_0a = 0;
-        s.unk_0c = 0x51;
-        s.unk_10 = 8;
-        s.unk_12 = 0xc;
+        s.textureY = 0;
+        s.textureX = 0;
+        s.textureWidth = 8;
+        s.textureHeight = 0xc;
+        s.x = 0;
+        s.y = 0x51;
+        s.width = 8;
+        s.height = 0xc;
         func_021098ac(&s);
     }
 
@@ -109,24 +98,24 @@ void func_020a1564(s32 arg0, s32 arg1) {
         } else {
             func_020a3bbc(0x1e);
         }
-        s.unk_02 = 0x10;
-        s.unk_04 = 0;
-        s.unk_06 = 0x10;
-        s.unk_08 = 0xe;
-        s.unk_0a = 0xe7;
-        s.unk_0c = 0x50;
-        s.unk_10 = 0x10;
-        s.unk_12 = 0xe;
+        s.textureX = 0x10;
+        s.textureY = 0;
+        s.textureWidth = 0x10;
+        s.textureHeight = 0xe;
+        s.x = 0xe7;
+        s.y = 0x50;
+        s.width = 0x10;
+        s.height = 0xe;
         func_021098ac(&s);
         func_020a3bbc(0x20);
-        s.unk_02 = 8;
-        s.unk_04 = 0;
-        s.unk_06 = 8;
-        s.unk_08 = 0xc;
-        s.unk_0a = 0xf9;
-        s.unk_0c = 0x51;
-        s.unk_10 = 8;
-        s.unk_12 = 0xc;
+        s.textureX = 8;
+        s.textureY = 0;
+        s.textureWidth = 8;
+        s.textureHeight = 0xc;
+        s.x = 0xf9;
+        s.y = 0x51;
+        s.width = 8;
+        s.height = 0xc;
         func_021098ac(&s);
     }
 }
