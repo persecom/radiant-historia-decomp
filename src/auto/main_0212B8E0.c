@@ -1,5 +1,6 @@
 /* 40 functions from 0x0212B8E0 to 0x0212C824 (main), found by ds-decomp. */
 #include "common.h"
+#include "adx_header.h"
 extern void *memset(void *, int, unsigned long);
 extern u32 data_02173df4[5];
 typedef struct { s8 active; u8 rest[0xb3]; } UnkSlot_0212c660;
@@ -84,74 +85,75 @@ extern void func_02128580(s32);
 extern s32 data_02173ac0[];
 extern u32 data_02173ad4[196];
 extern s32 func_0212b72c(u8 *, s32, u8 *, u8 *);
-s32 func_0212b8e0(u8 *p, s32 len, s32 *arg2, s16 *arg3, s16 *arg4, s32 *arg5, s32 *arg6, s32 *arg7, s32 *arg8) {
-    u8 type;
-    u8 other;
-    s32 err;
-    s32 minLen;
-    s32 off;
-    u16 v;
-    s16 sv;
-    s16 sw;
-    s32 w;
-    u8 *q;
+/* Validate and decode the big-endian ADX loop metadata. */
+s32 func_0212b8e0(u8 *header, s32 headerBytes, s32 *outField00, s16 *outField02, s16 *outLoopFlag, s32 *outLoopStartSample, s32 *outLoopStartByte, s32 *outLoopEndSample, s32 *outLoopEndByte) {
+    u8 version;
+    u8 revision;
+    s32 error;
+    s32 minimumBytes;
+    s32 metadataOffset;
+    u16 rawMagic;
+    s16 rawHalfword;
+    s16 swappedHalfword;
+    s32 rawWord;
+    u8 *loopMetadata;
 
-    *arg3 = 0;
-    err = func_0212b72c(p, len, &type, &other);
-    if (err != 0) {
-        return err;
+    *outField02 = 0;
+    error = func_0212b72c(header, headerBytes, &version, &revision);
+    if (error != 0) {
+        return error;
     }
 
-    minLen = 0x18;
-    minLen += 0x18;
-    if (type == 4) {
-        minLen += 0xc;
+    minimumBytes = 0x18;
+    minimumBytes += 0x18;
+    if (version == ADX_HEADER_VERSION_4) {
+        minimumBytes += ADX_VERSION_4_EXTENSION_BYTES;
     }
-    if (len < minLen) {
-        return -1;
-    }
-
-    v = *(u16 *)p;
-    sw = ((v >> 8) & 0xff) | ((v << 8) & 0xff00);
-    if ((u16)sw != 0x8000) {
-        return -2;
+    if (headerBytes < minimumBytes) {
+        return ADX_ERROR_TRUNCATED;
     }
 
-    sv = *(s16 *)(p + 2);
-    sw = ((sv >> 8) & 0xff) | ((sv << 8) & 0xff00);
-    if (sw < minLen - 4) {
-        return -1;
+    rawMagic = *(u16 *)header;
+    swappedHalfword = ((rawMagic >> 8) & 0xff) | ((rawMagic << 8) & 0xff00);
+    if ((u16)swappedHalfword != ADX_HEADER_MAGIC) {
+        return ADX_ERROR_FORMAT;
     }
 
-    off = 0x14;
-    if (type == 4) {
-        off += 0xc;
-    }
-    q = p + off;
-
-    sv = *(s16 *)q;
-    *arg2 = (s16)(((sv >> 8) & 0xff) | ((sv << 8) & 0xff00));
-
-    sv = *(s16 *)(q + 2);
-    *arg3 = ((sv >> 8) & 0xff) | ((sv << 8) & 0xff00);
-    if (*arg3 != 1) {
-        return -2;
+    rawHalfword = *(s16 *)(header + 2);
+    swappedHalfword = ((rawHalfword >> 8) & 0xff) | ((rawHalfword << 8) & 0xff00);
+    if (swappedHalfword < minimumBytes - 4) {
+        return ADX_ERROR_TRUNCATED;
     }
 
-    sv = *(s16 *)(q + 6);
-    *arg4 = ((sv >> 8) & 0xff) | ((sv << 8) & 0xff00);
+    metadataOffset = ADX_LOOP_METADATA_OFFSET;
+    if (version == ADX_HEADER_VERSION_4) {
+        metadataOffset += ADX_VERSION_4_EXTENSION_BYTES;
+    }
+    loopMetadata = header + metadataOffset;
 
-    w = *(s32 *)(q + 8);
-    *arg5 = ((w >> 24) & 0xff) | ((w >> 8) & 0xff00) | ((w << 8) & 0xff0000) | (w << 24);
+    rawHalfword = *(s16 *)loopMetadata;
+    *outField00 = (s16)(((rawHalfword >> 8) & 0xff) | ((rawHalfword << 8) & 0xff00));
 
-    w = *(s32 *)(q + 0xc);
-    *arg6 = ((w >> 24) & 0xff) | ((w >> 8) & 0xff00) | ((w << 8) & 0xff0000) | (w << 24);
+    rawHalfword = *(s16 *)(loopMetadata + 2);
+    *outField02 = ((rawHalfword >> 8) & 0xff) | ((rawHalfword << 8) & 0xff00);
+    if (*outField02 != 1) {
+        return ADX_ERROR_FORMAT;
+    }
 
-    w = *(s32 *)(q + 0x10);
-    *arg7 = ((w >> 24) & 0xff) | ((w >> 8) & 0xff00) | ((w << 8) & 0xff0000) | (w << 24);
+    rawHalfword = *(s16 *)(loopMetadata + 6);
+    *outLoopFlag = ((rawHalfword >> 8) & 0xff) | ((rawHalfword << 8) & 0xff00);
 
-    w = *(s32 *)(q + 0x14);
-    *arg8 = ((w >> 24) & 0xff) | ((w >> 8) & 0xff00) | ((w << 8) & 0xff0000) | (w << 24);
+    rawWord = *(s32 *)(loopMetadata + ADX_LOOP_START_SAMPLE);
+    *outLoopStartSample = ((rawWord >> 24) & 0xff) | ((rawWord >> 8) & 0xff00) | ((rawWord << 8) & 0xff0000) | (rawWord << 24);
+
+    rawWord = *(s32 *)(loopMetadata + ADX_LOOP_START_BYTE);
+    *outLoopStartByte = ((rawWord >> 24) & 0xff) | ((rawWord >> 8) & 0xff00) | ((rawWord << 8) & 0xff0000) | (rawWord << 24);
+
+    rawWord = *(s32 *)(loopMetadata + ADX_LOOP_END_SAMPLE);
+    *outLoopEndSample = ((rawWord >> 24) & 0xff) | ((rawWord >> 8) & 0xff00) | ((rawWord << 8) & 0xff0000) | (rawWord << 24);
+
+    rawWord = *(s32 *)(loopMetadata + ADX_LOOP_END_BYTE);
+    *outLoopEndByte = ((rawWord >> 24) & 0xff) | ((rawWord >> 8) & 0xff00) | ((rawWord << 8) & 0xff0000) | (rawWord << 24);
 
     return 0;
 }
