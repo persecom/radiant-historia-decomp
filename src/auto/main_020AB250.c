@@ -135,46 +135,47 @@ s32 func_020ab250(u8 *purchaseResult) {
     return 0;
 }
 
-s32 func_020ab638(u8 *arg0) {
+/* Adjust purchase quantity and confirm or cancel, enforcing wallet and stack limits. */
+s32 func_020ab638(u8 *purchaseResult) {
 s32 two=2,one=1;
-u8 *a,*p,*q;
-s32 dir=0;
-s32 amount=0;
-a=func_020b3890();
-p=func_020b4044();
-q=func_020b3fd8();
-s32 type=func_020b3f14(*(u16*)(p+4));
-if(data_021626a6&16) dir=one;
-else if(data_021626a6&32) dir--;
+u8 *partyPreview,*selectedItem,*shopList;
+s32 quantityDelta=0;
+s32 quantity=0;
+partyPreview=func_020b3890();
+selectedItem=func_020b4044();
+shopList=func_020b3fd8();
+s32 itemType=func_020b3f14(*(u16*)(selectedItem+4));
+if(data_021626a6&16) quantityDelta=one;
+else if(data_021626a6&32) quantityDelta--;
 else if(data_021626a8&1) {
-*(s32*)(a+0x258)-=*(s32*)p * *(s32*)(q+0x2aac);
-if(a[0x263]==2) {
-if(type==1) *(s32*)(q+0x2aa8)=dir;
-else if(type==2) *(s32*)(q+0x2aa8)=one;
-else {func_020ade8c(3);*(s32*)(q+0x2aa8)=two;}
+*(s32*)(partyPreview+0x258)-=*(s32*)selectedItem * *(s32*)(shopList+SHOP_LIST_QUANTITY);
+if(partyPreview[0x263]==2) {
+if(itemType==1) *(s32*)(shopList+0x2aa8)=quantityDelta;
+else if(itemType==2) *(s32*)(shopList+0x2aa8)=one;
+else {func_020ade8c(3);*(s32*)(shopList+0x2aa8)=two;}
 func_020ade8c(4);
-*arg0=two;
+*purchaseResult=two;
 } else {
-func_020220b0(*(u16*)(p+4),*(s32*)(q+0x2aac));
-*arg0=dir;
+func_020220b0(*(u16*)(selectedItem+4),*(s32*)(shopList+SHOP_LIST_QUANTITY));
+*purchaseResult=quantityDelta;
 }
 func_020ae50c(6);func_020ae50c(7);func_020ade30(18);func_0210d27c(15);
-*(s32*)(q+0x2aac)=1;return 2;
+*(s32*)(shopList+SHOP_LIST_QUANTITY)=1;return 2;
 } else if(data_021626a8&2) {
-*arg0=dir;
-*(s32*)(q+0x2aac)=one;
+*purchaseResult=quantityDelta;
+*(s32*)(shopList+SHOP_LIST_QUANTITY)=one;
 func_020ae50c(6);func_020ae50c(7);func_020ade30(two);func_0210d27c(5);
 return two;
 }
-if(dir!=0 && type==0) {
-s32 old=*(s32*)(q+0x2aac);
-amount=old;
-func_020aaf88(&amount,dir,1,100,0);
-s32 money=*(s32*)(a+0x258)-*(s32*)p*amount;
-if(old!=amount) {
-if(money>=0 && amount+func_02022068(*(u16*)(p+4))<=99) {
+if(quantityDelta!=0 && itemType==0) {
+s32 previousQuantity=*(s32*)(shopList+SHOP_LIST_QUANTITY);
+quantity=previousQuantity;
+func_020aaf88(&quantity,quantityDelta,1,100,0);
+s32 remainingMoney=*(s32*)(partyPreview+0x258)-*(s32*)selectedItem*quantity;
+if(previousQuantity!=quantity) {
+if(remainingMoney>=0 && quantity+func_02022068(*(u16*)(selectedItem+4))<=99) {
 func_0210d27c(2);
-*(s32*)(q+0x2aac)=amount;
+*(s32*)(shopList+SHOP_LIST_QUANTITY)=quantity;
 } else { func_0210d490(7); }
 } else { func_0210d490(7); }
 }
