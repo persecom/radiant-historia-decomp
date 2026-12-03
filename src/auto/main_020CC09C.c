@@ -1,5 +1,6 @@
 /* 7 functions from 0x020CC09C to 0x020CCD34 (main), found by ds-decomp. */
 #include "common.h"
+#include "file_menu_input.h"
 extern u8 *data_02160204,*data_02160078;
 extern u8 data_021512f0[8];
 extern s32 func_02064b84(s32,s32,s32,s32);
@@ -175,33 +176,83 @@ void func_020cc09c(void) {
     func_020ce738();
 }
 
+/* Handle file-slot selection, confirmation, copying and cancellation by touch or buttons. */
 void func_020cc5a8(void) {
- s32 one=1;
- u8 *p=data_02160238;
- s32 two=2;
- u16 *list;
- s32 changed=0;
- if(p[0x772]||p[0x70d]||p[0x771])return;
- if(data_021628f8) {
- u8 old=p[0x708];
- u16 ids[4]={data_02144668[0],data_02144668[1],data_02144668[2],data_02144668[3]};
- 
- u16 i;
- s32 handled=0;
- 
- list=ids;
- for(i=0;i<3;i++){u16 id=list[i];func_020cda08(two,id);if(func_020ce9c0(id)){p[0x708]=i;handled=one;}}
- if(handled){if(old!=p[0x708]){p[0x709]=old;changed=1;func_0210d27c(2);}else{func_020ced5c();return;}}
- if(!handled&&func_020ce9c0(2)){p[0x70d]=4;if((p+p[0x708]*16)[0x710])func_0210d27c(11);else func_0210d27c(7);handled=1;}
- if(!handled&&func_020ce9c0(1)){p[0x772]=4;func_0210d27c(5);}
- }else{
- if(data_021626a8&0x40){p[0x709]=p[0x708];if(p[0x708])p[0x708]--;else p[0x708]=two;changed=1;func_0210d27c(2);}
- else if(data_021626a8&0x80){p[0x709]=p[0x708];p[0x708]++;p[0x708]=(s32)p[0x708]%3;changed=one;func_0210d27c(two);}
- else if(data_021626a8&2){p[0x772]=4;func_0210d27c(5);}
- else if(data_021626a8&0x400){p[0x70d]=4;if((p+p[0x708]*16)[0x710])func_0210d27c(11);else func_0210d27c(7);}
- else if(data_021626a8&1){func_020ced5c();return;}
- }
- if(changed)func_020ccadc();
+    s32 one=1;
+    u8 *menu=data_02160238;
+    s32 two=2;
+    u16 *slotHitboxes;
+    s32 selectionChanged=0;
+    if(menu[FILE_MENU_CANCEL_STATE]||menu[FILE_MENU_COPY_STATE]||menu[FILE_MENU_TRANSITION_STATE])return;
+    if(data_021628f8) {
+        u8 previousSlot=menu[FILE_MENU_SELECTED_SLOT];
+        u16 slotHitboxIds[4]={
+            data_02144668[0],data_02144668[1],data_02144668[2],data_02144668[3]
+        }
+        ;
+        u16 slotIndex;
+        s32 touchHandled=0;
+        slotHitboxes=slotHitboxIds;
+        for(slotIndex=0;slotIndex<3;slotIndex++){
+            u16 hitboxId=slotHitboxes[slotIndex];
+            func_020cda08(two,hitboxId);
+            if(func_020ce9c0(hitboxId)){
+                menu[FILE_MENU_SELECTED_SLOT]=slotIndex;
+                touchHandled=one;
+            }
+        }
+        if(touchHandled){
+            if(previousSlot!=menu[FILE_MENU_SELECTED_SLOT]){
+                menu[FILE_MENU_PREVIOUS_SLOT]=previousSlot;
+                selectionChanged=1;
+                func_0210d27c(2);
+            }
+            else{
+                func_020ced5c();
+                return;
+            }
+        }
+        if(!touchHandled&&func_020ce9c0(2)){
+            menu[FILE_MENU_COPY_STATE]=4;
+            if((menu+menu[FILE_MENU_SELECTED_SLOT]*16)[FILE_MENU_SLOT_PRESENT])func_0210d27c(11);
+            else func_0210d27c(7);
+            touchHandled=1;
+        }
+        if(!touchHandled&&func_020ce9c0(1)){
+            menu[FILE_MENU_CANCEL_STATE]=4;
+            func_0210d27c(5);
+        }
+    }
+    else{
+        if(data_021626a8&FILE_MENU_KEY_UP){
+            menu[FILE_MENU_PREVIOUS_SLOT]=menu[FILE_MENU_SELECTED_SLOT];
+            if(menu[FILE_MENU_SELECTED_SLOT])menu[FILE_MENU_SELECTED_SLOT]--;
+            else menu[FILE_MENU_SELECTED_SLOT]=two;
+            selectionChanged=1;
+            func_0210d27c(2);
+        }
+        else if(data_021626a8&FILE_MENU_KEY_DOWN){
+            menu[FILE_MENU_PREVIOUS_SLOT]=menu[FILE_MENU_SELECTED_SLOT];
+            menu[FILE_MENU_SELECTED_SLOT]++;
+            menu[FILE_MENU_SELECTED_SLOT]=(s32)menu[FILE_MENU_SELECTED_SLOT]%3;
+            selectionChanged=one;
+            func_0210d27c(two);
+        }
+        else if(data_021626a8&2){
+            menu[FILE_MENU_CANCEL_STATE]=4;
+            func_0210d27c(5);
+        }
+        else if(data_021626a8&FILE_MENU_KEY_X){
+            menu[FILE_MENU_COPY_STATE]=4;
+            if((menu+menu[FILE_MENU_SELECTED_SLOT]*16)[FILE_MENU_SLOT_PRESENT])func_0210d27c(11);
+            else func_0210d27c(7);
+        }
+        else if(data_021626a8&1){
+            func_020ced5c();
+            return;
+        }
+    }
+    if(selectionChanged)func_020ccadc();
 }
 
 void func_020cc814(void) {
