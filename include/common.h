@@ -15,6 +15,24 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Inventory menu list records are 100 bytes; item data begins four bytes in. */
+enum InventoryListLayout {
+    INVENTORY_LIST_COUNT = 0x50d4,
+    INVENTORY_LIST_SELECTION = 0x50d6,
+    INVENTORY_LIST_TOP = 0x50d7,
+    INVENTORY_LIST_SCROLL_SIZE = 0x50d8,
+    INVENTORY_LIST_ENTRIES = 0x5570,
+    INVENTORY_LIST_QUANTITY = 0x5572,
+    INVENTORY_LIST_ITEM_DATA = 0x5574,
+    INVENTORY_LIST_ENTRY_SIZE = 100,
+    INVENTORY_LIST_BUFFER_SIZE = 0x2ee0
+};
+enum InventoryListCategory {
+    INVENTORY_LIST_ITEMS = 0, INVENTORY_LIST_VALUABLES = 1,
+    INVENTORY_LIST_WEAPONS = 2, INVENTORY_LIST_ARMOR = 3,
+    INVENTORY_LIST_ACCESSORIES = 4
+};
+
 /* Selected shop entry copied from the 12-byte catalog record. */
 typedef struct ShopPurchaseItem {
     s32 price;
