@@ -22,72 +22,78 @@ extern void *func_0210c594(u32, u32);
 extern void func_021167ac(void *, u32);
 extern void func_021091b4(void);
 extern void *func_02109b14(void *, void *);
+/* Load weapon and armor CSV bonuses into equipped party slots and add them to the effective stats. */
 void func_020bc394(void) {
-void *stream=0;
-s16 type;
-s32 id;
-s16 v0,v1,v2,v3,v4,v5,v6;
-s16 i;
-s16 v7;
-for(type=0;type<2;type++){
-if(type==0)stream=func_021092d8(data_02151064);
-else if(type==1)stream=func_021092d8(data_0215107c);
-do {
-id=(u16)func_020f685c(stream,0);
-func_021093f0(stream);func_021093f0(stream);func_021093f0(stream);func_021093f0(stream);func_021093f0(stream);
-v0=(s16)func_020f685c(stream,0);
-v1=(s16)func_020f685c(stream,0);
-v2=(s16)func_020f685c(stream,0);
-v3=(s16)func_020f685c(stream,0);
-v4=(s16)func_020f685c(stream,0);
-v5=(s16)func_020f685c(stream,0);
-v6=(s16)func_020f685c(stream,0);
-v7=(s16)func_020f685c(stream,0);
-for(i=0;i<8;i++){
-if(type==0){
-if(id==*(u16 *)(data_02160078+i*0x128+112)){
-*(s16 *)(data_02160078+i*0x128+180)=v0;
-*(s16 *)(data_02160078+i*0x128+182)=v1;
-*(s16 *)(data_02160078+i*0x128+184)=v2;
-*(s16 *)(data_02160078+i*0x128+186)=v3;
-*(s16 *)(data_02160078+i*0x128+188)=v4;
-*(s16 *)(data_02160078+i*0x128+190)=v5;
-*(s16 *)(data_02160078+i*0x128+192)=v6;
-*(s16 *)(data_02160078+i*0x128+194)=v7;
-*(s16 *)(data_02160078+i*0x128+92)+=*(s16 *)(data_02160078+i*0x128+180);
-*(s16 *)(data_02160078+i*0x128+94)+=*(s16 *)(data_02160078+i*0x128+182);
-*(s16 *)(data_02160078+i*0x128+96)+=*(s16 *)(data_02160078+i*0x128+184);
-*(s16 *)(data_02160078+i*0x128+100)+=*(s16 *)(data_02160078+i*0x128+186);
-*(s16 *)(data_02160078+i*0x128+98)+=*(s16 *)(data_02160078+i*0x128+188);
-*(s16 *)(data_02160078+i*0x128+102)+=*(s16 *)(data_02160078+i*0x128+190);
-*(s16 *)(data_02160078+i*0x128+104)+=*(s16 *)(data_02160078+i*0x128+192);
-*(s16 *)(data_02160078+i*0x128+106)+=*(s16 *)(data_02160078+i*0x128+194);
-}
-}
-else if(type==1){
-if(id==*(u16 *)(data_02160078+i*0x128+114)){
-*(s16 *)(data_02160078+i*0x128+214)=v0;
-*(s16 *)(data_02160078+i*0x128+216)=v1;
-*(s16 *)(data_02160078+i*0x128+218)=v2;
-*(s16 *)(data_02160078+i*0x128+220)=v3;
-*(s16 *)(data_02160078+i*0x128+222)=v4;
-*(s16 *)(data_02160078+i*0x128+224)=v5;
-*(s16 *)(data_02160078+i*0x128+226)=v6;
-*(s16 *)(data_02160078+i*0x128+228)=v7;
-*(s16 *)(data_02160078+i*0x128+92)+=*(s16 *)(data_02160078+i*0x128+214);
-*(s16 *)(data_02160078+i*0x128+94)+=*(s16 *)(data_02160078+i*0x128+216);
-*(s16 *)(data_02160078+i*0x128+96)+=*(s16 *)(data_02160078+i*0x128+218);
-*(s16 *)(data_02160078+i*0x128+100)+=*(s16 *)(data_02160078+i*0x128+220);
-*(s16 *)(data_02160078+i*0x128+98)+=*(s16 *)(data_02160078+i*0x128+222);
-*(s16 *)(data_02160078+i*0x128+102)+=*(s16 *)(data_02160078+i*0x128+224);
-*(s16 *)(data_02160078+i*0x128+104)+=*(s16 *)(data_02160078+i*0x128+226);
-*(s16 *)(data_02160078+i*0x128+106)+=*(s16 *)(data_02160078+i*0x128+228);
-}
-}
-}
-}while(func_02109444(stream));
-func_021093b0(stream);
-}
+    void *equipmentCsv=0;
+    s16 tableKind;
+    s32 equipmentId;
+    s16 hpBonus,mpBonus,attackBonus,magicBonus,defenseBonus,magicDefenseBonus,speedBonus;
+    s16 partySlot;
+    s16 luckBonus;
+    for(tableKind=0;tableKind<2;tableKind++){
+        if(tableKind==EQUIPMENT_TABLE_WEAPON)equipmentCsv=func_021092d8(data_02151064);
+        else if(tableKind==EQUIPMENT_TABLE_ARMOR)equipmentCsv=func_021092d8(data_0215107c);
+        do {
+            equipmentId=(u16)func_020f685c(equipmentCsv,0);
+            func_021093f0(equipmentCsv);
+            func_021093f0(equipmentCsv);
+            func_021093f0(equipmentCsv);
+            func_021093f0(equipmentCsv);
+            func_021093f0(equipmentCsv);
+            hpBonus=(s16)func_020f685c(equipmentCsv,0);
+            mpBonus=(s16)func_020f685c(equipmentCsv,0);
+            attackBonus=(s16)func_020f685c(equipmentCsv,0);
+            magicBonus=(s16)func_020f685c(equipmentCsv,0);
+            defenseBonus=(s16)func_020f685c(equipmentCsv,0);
+            magicDefenseBonus=(s16)func_020f685c(equipmentCsv,0);
+            speedBonus=(s16)func_020f685c(equipmentCsv,0);
+            luckBonus=(s16)func_020f685c(equipmentCsv,0);
+            for(partySlot=0;partySlot<PARTY_EQUIPMENT_SLOT_COUNT;partySlot++){
+                if(tableKind==EQUIPMENT_TABLE_WEAPON){
+                    if(equipmentId==*(u16 *)(data_02160078+partySlot*PARTY_EQUIPMENT_SLOT_STRIDE+PARTY_WEAPON_ID_OFFSET)){
+                        *(s16 *)(data_02160078+partySlot*PARTY_EQUIPMENT_SLOT_STRIDE+PARTY_WEAPON_BONUS_OFFSET)=hpBonus;
+                        *(s16 *)(data_02160078+partySlot*PARTY_EQUIPMENT_SLOT_STRIDE+182)=mpBonus;
+                        *(s16 *)(data_02160078+partySlot*PARTY_EQUIPMENT_SLOT_STRIDE+184)=attackBonus;
+                        *(s16 *)(data_02160078+partySlot*PARTY_EQUIPMENT_SLOT_STRIDE+186)=magicBonus;
+                        *(s16 *)(data_02160078+partySlot*PARTY_EQUIPMENT_SLOT_STRIDE+188)=defenseBonus;
+                        *(s16 *)(data_02160078+partySlot*PARTY_EQUIPMENT_SLOT_STRIDE+190)=magicDefenseBonus;
+                        *(s16 *)(data_02160078+partySlot*PARTY_EQUIPMENT_SLOT_STRIDE+192)=speedBonus;
+                        *(s16 *)(data_02160078+partySlot*PARTY_EQUIPMENT_SLOT_STRIDE+194)=luckBonus;
+                        *(s16 *)(data_02160078+partySlot*PARTY_EQUIPMENT_SLOT_STRIDE+92)+=*(s16 *)(data_02160078+partySlot*PARTY_EQUIPMENT_SLOT_STRIDE+PARTY_WEAPON_BONUS_OFFSET);
+                        *(s16 *)(data_02160078+partySlot*PARTY_EQUIPMENT_SLOT_STRIDE+94)+=*(s16 *)(data_02160078+partySlot*PARTY_EQUIPMENT_SLOT_STRIDE+182);
+                        *(s16 *)(data_02160078+partySlot*PARTY_EQUIPMENT_SLOT_STRIDE+96)+=*(s16 *)(data_02160078+partySlot*PARTY_EQUIPMENT_SLOT_STRIDE+184);
+                        *(s16 *)(data_02160078+partySlot*PARTY_EQUIPMENT_SLOT_STRIDE+100)+=*(s16 *)(data_02160078+partySlot*PARTY_EQUIPMENT_SLOT_STRIDE+186);
+                        *(s16 *)(data_02160078+partySlot*PARTY_EQUIPMENT_SLOT_STRIDE+98)+=*(s16 *)(data_02160078+partySlot*PARTY_EQUIPMENT_SLOT_STRIDE+188);
+                        *(s16 *)(data_02160078+partySlot*PARTY_EQUIPMENT_SLOT_STRIDE+102)+=*(s16 *)(data_02160078+partySlot*PARTY_EQUIPMENT_SLOT_STRIDE+190);
+                        *(s16 *)(data_02160078+partySlot*PARTY_EQUIPMENT_SLOT_STRIDE+104)+=*(s16 *)(data_02160078+partySlot*PARTY_EQUIPMENT_SLOT_STRIDE+192);
+                        *(s16 *)(data_02160078+partySlot*PARTY_EQUIPMENT_SLOT_STRIDE+106)+=*(s16 *)(data_02160078+partySlot*PARTY_EQUIPMENT_SLOT_STRIDE+194);
+                    }
+                }
+                else if(tableKind==EQUIPMENT_TABLE_ARMOR){
+                    if(equipmentId==*(u16 *)(data_02160078+partySlot*PARTY_EQUIPMENT_SLOT_STRIDE+PARTY_ARMOR_ID_OFFSET)){
+                        *(s16 *)(data_02160078+partySlot*PARTY_EQUIPMENT_SLOT_STRIDE+PARTY_ARMOR_BONUS_OFFSET)=hpBonus;
+                        *(s16 *)(data_02160078+partySlot*PARTY_EQUIPMENT_SLOT_STRIDE+216)=mpBonus;
+                        *(s16 *)(data_02160078+partySlot*PARTY_EQUIPMENT_SLOT_STRIDE+218)=attackBonus;
+                        *(s16 *)(data_02160078+partySlot*PARTY_EQUIPMENT_SLOT_STRIDE+220)=magicBonus;
+                        *(s16 *)(data_02160078+partySlot*PARTY_EQUIPMENT_SLOT_STRIDE+222)=defenseBonus;
+                        *(s16 *)(data_02160078+partySlot*PARTY_EQUIPMENT_SLOT_STRIDE+224)=magicDefenseBonus;
+                        *(s16 *)(data_02160078+partySlot*PARTY_EQUIPMENT_SLOT_STRIDE+226)=speedBonus;
+                        *(s16 *)(data_02160078+partySlot*PARTY_EQUIPMENT_SLOT_STRIDE+228)=luckBonus;
+                        *(s16 *)(data_02160078+partySlot*PARTY_EQUIPMENT_SLOT_STRIDE+92)+=*(s16 *)(data_02160078+partySlot*PARTY_EQUIPMENT_SLOT_STRIDE+PARTY_ARMOR_BONUS_OFFSET);
+                        *(s16 *)(data_02160078+partySlot*PARTY_EQUIPMENT_SLOT_STRIDE+94)+=*(s16 *)(data_02160078+partySlot*PARTY_EQUIPMENT_SLOT_STRIDE+216);
+                        *(s16 *)(data_02160078+partySlot*PARTY_EQUIPMENT_SLOT_STRIDE+96)+=*(s16 *)(data_02160078+partySlot*PARTY_EQUIPMENT_SLOT_STRIDE+218);
+                        *(s16 *)(data_02160078+partySlot*PARTY_EQUIPMENT_SLOT_STRIDE+100)+=*(s16 *)(data_02160078+partySlot*PARTY_EQUIPMENT_SLOT_STRIDE+220);
+                        *(s16 *)(data_02160078+partySlot*PARTY_EQUIPMENT_SLOT_STRIDE+98)+=*(s16 *)(data_02160078+partySlot*PARTY_EQUIPMENT_SLOT_STRIDE+222);
+                        *(s16 *)(data_02160078+partySlot*PARTY_EQUIPMENT_SLOT_STRIDE+102)+=*(s16 *)(data_02160078+partySlot*PARTY_EQUIPMENT_SLOT_STRIDE+224);
+                        *(s16 *)(data_02160078+partySlot*PARTY_EQUIPMENT_SLOT_STRIDE+104)+=*(s16 *)(data_02160078+partySlot*PARTY_EQUIPMENT_SLOT_STRIDE+226);
+                        *(s16 *)(data_02160078+partySlot*PARTY_EQUIPMENT_SLOT_STRIDE+106)+=*(s16 *)(data_02160078+partySlot*PARTY_EQUIPMENT_SLOT_STRIDE+228);
+                    }
+                }
+            }
+        }
+        while(func_02109444(equipmentCsv));
+        func_021093b0(equipmentCsv);
+    }
 }
 
 void func_020bc794(void) {
