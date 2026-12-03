@@ -5706,7 +5706,7 @@ data_02146408 kind:data(any) addr:0x02146408
 data_02146410 kind:data(any) addr:0x02146410
 data_02146438 kind:data(any) addr:0x02146438
 data_02146460 kind:data(any) addr:0x02146460
-data_02146488 kind:data(any) addr:0x02146488
+gStrEvent kind:data(any) addr:0x02146488
 data_02146490 kind:data(any) addr:0x02146490
 data_0214649c kind:data(any) addr:0x0214649c
 data_021464a4 kind:data(any) addr:0x021464a4

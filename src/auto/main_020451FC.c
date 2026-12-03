@@ -2,7 +2,7 @@
 #include "common.h"
 extern void func_020be650(void),func_020be678(void);
 extern u8 *gFieldMgr;
-extern char data_02146488[],data_02146490[],data_0214649c[],data_021464a4[];
+extern char gStrEvent[],data_02146490[],data_0214649c[],data_021464a4[];
 extern s32 data_02162834[],data_02162830,data_0216281c,data_02162820;
 extern u8 *func_02046f90(s32,s32),*func_020e9fe8(s32,s32),*func_02047820(s32);
 extern void func_02052240(void *),func_020477dc(void *,s32,s32),func_02047490(void *);
@@ -167,7 +167,7 @@ void field_scene_init(void)
   }
   else
   {
-    func_0204680c(data_02146488, one);
+    func_0204680c(gStrEvent, one);
   }
   if (data_02160204[0x7e] == 0)
   {
