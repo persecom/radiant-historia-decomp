@@ -576,6 +576,18 @@ enum BattleResultsExperienceLayout {
     BATTLE_RESULTS_PARTY_COUNT = 0x694, BATTLE_RESULTS_PHASE_COUNTER = 0x698
 };
 /* Nitro 3D resource-file signatures, stored little-endian. */
+/* TimeMove information-panel variants and byte offsets. */
+enum TimeMoveInfoPanelMode {
+    TIME_MOVE_INFO = 0, TIME_MOVE_BASE_TITLE = 1,
+    TIME_MOVE_BASE_EPISODE_A = 2, TIME_MOVE_BASE_EPISODE_B = 3,
+    TIME_MOVE_EVENT_TITLE = 4, TIME_MOVE_DESCRIPTION = 5
+};
+enum TimeMoveInfoPanelLayout {
+    TIME_MOVE_PANEL_WIDGET = 4, TIME_MOVE_PANEL_SCROLL_TASK = 0xc,
+    TIME_MOVE_PANEL_SCROLL_DATA = 0x40, TIME_MOVE_PANEL_FLAGS = 0x5c,
+    UI_TEXTURE_POSITION_X = 0x44, UI_TEXTURE_POSITION_Y = 0x48,
+    UI_TEXTURE_POSITION_Z = 0x4c
+};
 enum CardVerificationConstants {
     CARD_VERIFY_SECTOR_BYTES = 0x200,
     CARD_VERIFY_SECTOR_COUNT = 3,
