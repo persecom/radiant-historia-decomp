@@ -319,58 +319,59 @@ extern void actor_set_anim_state(void *,s32,s32);
 extern Vec5C04C *func_0202c5a0(void *);
 extern u16 func_020ddcb0(void *,void *);
 extern void func_020ddd8c(void *);
-void func_0205c04c(u8 *arg0) {
-u8 *sub=*(u8 **)(arg0+0x128);
+/* Advance the action queue, then prepare movement home or toward the next action position. */
+void func_0205c04c(u8 *actor) {
+u8 *actionContext=*(u8 **)(actor+BATTLE_ACTOR_ACTION_CONTEXT);
 s32 zero=0;
-func_02031498(arg0);
-(*(s8 *)(sub+0x50))--;
-if(*(volatile s8 *)(sub+0x50)<=0) {
-func_020223f8(sub,zero);
-if(*(s32 *)arg0==*(s32 *)(arg0+0x18) && *(s32 *)(arg0+8)==*(s32 *)(arg0+0x20) && *(s32 *)(arg0+4)==0x20000) {
-if(*(u16 *)(sub+0x1e)&0x100) actor_apply_dot_effects(arg0,20);
-*(s32 *)(sub+0x24)=zero;
+func_02031498(actor);
+(*(s8 *)(actionContext+BATTLE_ADVANCE_COUNTDOWN))--;
+if(*(volatile s8 *)(actionContext+BATTLE_ADVANCE_COUNTDOWN)<=0) {
+func_020223f8(actionContext,zero);
+if(*(s32 *)actor==*(s32 *)(actor+0x18) && *(s32 *)(actor+8)==*(s32 *)(actor+0x20) && *(s32 *)(actor+4)==BATTLE_ADVANCE_HOME_Y) {
+if(*(u16 *)(actionContext+BATTLE_ADVANCE_FLAGS)&BATTLE_ADVANCE_APPLY_DOT) actor_apply_dot_effects(actor,20);
+*(s32 *)(actionContext+BATTLE_ACTION_NEXT_STATE)=zero;
 return;
 }
-*(s32 *)(arg0+0x78)=0xaf0;
-func_020ddd5c(arg0);
-actor_set_anim_state(arg0,5,zero);
+*(s32 *)(actor+BATTLE_ADVANCE_SPEED)=BATTLE_ADVANCE_RETURN_SPEED;
+func_020ddd5c(actor);
+actor_set_anim_state(actor,5,zero);
 {
-Vec5C04C *v=func_0202c5a0(arg0);
-*(s32 *)(arg0+0x18)=v->x;
-*(s32 *)(arg0+0x1c)=v->y;
-*(s32 *)(arg0+0x20)=v->z;
-*(s32 *)(arg0+0x24)=*(s32 *)(arg0+0x18);
-*(s32 *)(arg0+0x28)=*(s32 *)(arg0+0x1c);
-*(s32 *)(arg0+0x2c)=*(s32 *)(arg0+0x20);
+ActorMotionVec3 *homePosition=func_0202c5a0(actor);
+*(s32 *)(actor+0x18)=homePosition->x;
+*(s32 *)(actor+0x1c)=homePosition->y;
+*(s32 *)(actor+0x20)=homePosition->z;
+*(s32 *)(actor+ACTOR_DESTINATION)=*(s32 *)(actor+0x18);
+*(s32 *)(actor+0x28)=*(s32 *)(actor+0x1c);
+*(s32 *)(actor+0x2c)=*(s32 *)(actor+0x20);
 }
-*(u16 *)(arg0+0x92)=func_020ddcb0(arg0,arg0+0x24);
-*(s32 *)(arg0+0x30)=zero;
-*(s32 *)(arg0+0x34)=zero;
-*(s32 *)(arg0+0x38)=zero;
-func_020ddd8c(arg0);
-if(*(s32 *)(arg0+4)!=*(s32 *)(arg0+0x28)) func_0205baf8((s32 *)arg0);
-*(s32 *)(sub+0x24)=0x389;
+*(u16 *)(actor+ACTOR_HEADING)=func_020ddcb0(actor,actor+ACTOR_DESTINATION);
+*(s32 *)(actor+0x30)=zero;
+*(s32 *)(actor+0x34)=zero;
+*(s32 *)(actor+0x38)=zero;
+func_020ddd8c(actor);
+if(*(s32 *)(actor+4)!=*(s32 *)(actor+0x28)) func_0205baf8((s32 *)actor);
+*(s32 *)(actionContext+BATTLE_ACTION_NEXT_STATE)=BATTLE_ADVANCE_RETURN_STATE;
 } else {
-func_020223f8(sub,zero);
-func_020d626c(arg0);
-if(*(u16 *)(*(u8 **)(sub+12)+14)&1) {*(s32 *)(sub+0x24)=0x390;return;}
-if(!(*(u32 *)(*(u8 **)(arg0+0x118)+0x78)&0x30)) actor_set_anim_state(arg0,5,zero);
+func_020223f8(actionContext,zero);
+func_020d626c(actor);
+if(*(u16 *)(*(u8 **)(actionContext+12)+14)&1) {*(s32 *)(actionContext+BATTLE_ACTION_NEXT_STATE)=BATTLE_ADVANCE_SPECIAL_STATE;return;}
+if(!(*(u32 *)(*(u8 **)(actor+BATTLE_SETUP_UNIT)+0x78)&0x30)) actor_set_anim_state(actor,5,zero);
 {
-Vec5C04C *v=func_0202c5a0(arg0);
-*(s32 *)(arg0+0x18)=v->x;
-*(s32 *)(arg0+0x1c)=v->y;
-*(s32 *)(arg0+0x20)=v->z;
-*(s32 *)(arg0+0x24)=*(s32 *)(arg0+0x18);
-*(s32 *)(arg0+0x28)=*(s32 *)(arg0+0x1c);
-*(s32 *)(arg0+0x2c)=*(s32 *)(arg0+0x20);
+ActorMotionVec3 *homePosition=func_0202c5a0(actor);
+*(s32 *)(actor+0x18)=homePosition->x;
+*(s32 *)(actor+0x1c)=homePosition->y;
+*(s32 *)(actor+0x20)=homePosition->z;
+*(s32 *)(actor+ACTOR_DESTINATION)=*(s32 *)(actor+0x18);
+*(s32 *)(actor+0x28)=*(s32 *)(actor+0x1c);
+*(s32 *)(actor+0x2c)=*(s32 *)(actor+0x20);
 }
-*(u16 *)(arg0+0x92)=func_020ddcb0(arg0,arg0+0x24);
-*(s32 *)(arg0+0x30)=zero;
-*(s32 *)(arg0+0x34)=zero;
-*(s32 *)(arg0+0x38)=zero;
-func_020ddd8c(arg0);
-if(*(s32 *)(arg0+4)!=*(s32 *)(arg0+0x28)) func_0205baf8((s32 *)arg0);
-*(s32 *)(sub+0x24)=0x393;
+*(u16 *)(actor+ACTOR_HEADING)=func_020ddcb0(actor,actor+ACTOR_DESTINATION);
+*(s32 *)(actor+0x30)=zero;
+*(s32 *)(actor+0x34)=zero;
+*(s32 *)(actor+0x38)=zero;
+func_020ddd8c(actor);
+if(*(s32 *)(actor+4)!=*(s32 *)(actor+0x28)) func_0205baf8((s32 *)actor);
+*(s32 *)(actionContext+BATTLE_ACTION_NEXT_STATE)=BATTLE_ADVANCE_MOVE_STATE;
 }}
 
 void func_0205c21c(s32 *arg0) {
