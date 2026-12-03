@@ -8,7 +8,7 @@ extern void func_0210da14(void *);
 extern void func_0210c5dc(void *);
 extern void *func_0210c594(u32, u32);
 extern void func_0210d9e4(void *);
-extern void func_02063f68(void);
+extern void battle_entities_update(void);
 extern void func_02064590(void);
 extern void func_02064a30(void);
 extern void func_0202d444(void *);
@@ -36,12 +36,15 @@ void func_020637e4(void) {
         ((s8 *)data_02160244)[0x38 + i] = -1;
     }
 
-    for (i = 0; i < 9; i++) {
-        saved[i] = -1;
+    {
+        s32 j;
+        for (j = 0; j < 9; j++) {
+            saved[j] = -1;
+        }
     }
 
     count = 0;
-    for (i = 0; i < 9; i++) {
+    for (i = count; i < 9; i++) {
         u8 *cell = ((u8 **)((u8 *)data_02160244 + 8))[i];
         u8 *node = *(u8 **)(cell + 0x10);
         while (node != NULL && node[4] == 0) {
@@ -222,4 +225,3 @@ void func_020637e4(void) {
     *(s32 *)(p0 + 0xc) = 0x10;
     p0[0x3c] = 0;
 }
-#pragma pop

@@ -8,7 +8,7 @@ extern void func_0210da14(void *);
 extern void func_0210c5dc(void *);
 extern void *func_0210c594(u32, u32);
 extern void func_0210d9e4(void *);
-extern void func_02063f68(void);
+extern void battle_entities_update(void);
 extern void func_02064590(void);
 extern void func_02064a30(void);
 extern void func_0202d444(void *);
@@ -44,7 +44,7 @@ s16 func_02063e18(void) {
 
 void func_02063e84(void) {
     data_021600c4 = (u8 *)func_0210c594(0x3c, data_02155c3c);
-    *(void **)(data_021600c4 + 0x0) = (void *)func_02063f68;
+    *(void **)(data_021600c4 + 0x0) = (void *)battle_entities_update;
     *(u32 *)(data_021600c4 + 0x4) = 0x3ed;
     func_0210d9e4(data_021600c4);
     *(void **)(data_021600c4 + 0x14) = (void *)func_02064590;
@@ -79,7 +79,7 @@ extern void func_020ddf2c(void *);
 extern void func_020dde88(void *);
 extern void func_020f1dd4(void *, s32);
 extern void *func_02030630(u8 *, u16);
-void func_02063f68(void) {
+void battle_entities_update(void) {
     u8 *p, *q, *n;
     s32 done = 0;
     if (data_02160a6c == NULL) return;
