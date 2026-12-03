@@ -93,78 +93,79 @@ extern void *func_02021f10(s32);
 extern void func_02013858(void *, void *, s32);
 extern void func_02015a3c(void *, s32, s32, void *);
 extern void func_02088e10(void);
-void func_02089284(s32 arg0, s32 arg1) {
-    s16 i;
-    s16 count = 0;
-    u8 *p;
-    data_0216010c[0x4870] = count;
-    func_02013878(data_0216010c + 0x4870, count, 0x844);
-    p = (u8 *)func_02021f10(arg0);
-    if (arg1 == 0) {
-        s32 off = arg0 * 0x844;
-        for (i = 0; i < 0x1e; i++) {
-            u8 val = p[i + 0x4e];
-            if (val != 0) {
-                s32 idx = func_02089220(arg0, val);
-                if (idx != -1) {
-                    if (*(s16 *)((u8 *)(off + (u32)data_0216010c) + (idx << 6) + 0x670) != 0 ||
-                        *(s8 *)((u8 *)(off + (u32)data_0216010c) + (idx << 6) + 0x66e) >= 2) {
-                        func_02013858(data_0216010c + 0x4874 + (count << 6),
-                                      data_0216010c + 0x654 + off + (idx << 6),
+/* Build and sort the character's available trick list, then size its scroll thumb. */
+void func_02089284(s32 characterId, s32 specialOnly) {
+    s16 slot;
+    s16 filteredCount = 0;
+    u8 *character;
+    data_0216010c[USER_TRICK_FILTERED_COUNT] = filteredCount;
+    func_02013878(data_0216010c + USER_TRICK_FILTERED_COUNT, filteredCount, USER_TRICK_GROUP_STRIDE);
+    character = (u8 *)func_02021f10(characterId);
+    if (specialOnly == 0) {
+        s32 groupOffset = characterId * USER_TRICK_GROUP_STRIDE;
+        for (slot = 0; slot < 0x1e; slot++) {
+            u8 trickId = character[slot + 0x4e];
+            if (trickId != 0) {
+                s32 trickIndex = func_02089220(characterId, trickId);
+                if (trickIndex != -1) {
+                    if (*(s16 *)((u8 *)(groupOffset + (u32)data_0216010c) + (trickIndex << 6) + 0x670) != 0 ||
+                        *(s8 *)((u8 *)(groupOffset + (u32)data_0216010c) + (trickIndex << 6) + 0x66e) >= 2) {
+                        func_02013858(data_0216010c + USER_TRICK_FILTERED_ENTRIES + (filteredCount << 6),
+                                      data_0216010c + USER_TRICK_ENTRIES + groupOffset + (trickIndex << 6),
                                       0x40);
-                        count++;
-                        data_0216010c[0x4870] = count;
+                        filteredCount++;
+                        data_0216010c[USER_TRICK_FILTERED_COUNT] = filteredCount;
                     }
                 }
             }
         }
-        for (i = 0; i < 3; i++) {
-            u8 val = p[i + 0x6c];
-            if (val != 0) {
-                s32 idx = func_02089220(arg0, val);
-                if (idx != -1) {
-                    if (*(s8 *)((u8 *)(off + (u32)data_0216010c) + (idx << 6) + 0x66e) >= 2) {
-                        func_02013858(data_0216010c + 0x4874 + (count << 6),
-                                      data_0216010c + 0x654 + off + (idx << 6),
+        for (slot = 0; slot < 3; slot++) {
+            u8 trickId = character[slot + 0x6c];
+            if (trickId != 0) {
+                s32 trickIndex = func_02089220(characterId, trickId);
+                if (trickIndex != -1) {
+                    if (*(s8 *)((u8 *)(groupOffset + (u32)data_0216010c) + (trickIndex << 6) + 0x66e) >= 2) {
+                        func_02013858(data_0216010c + USER_TRICK_FILTERED_ENTRIES + (filteredCount << 6),
+                                      data_0216010c + USER_TRICK_ENTRIES + groupOffset + (trickIndex << 6),
                                       0x40);
-                        count++;
-                        data_0216010c[0x4870] = count;
+                        filteredCount++;
+                        data_0216010c[USER_TRICK_FILTERED_COUNT] = filteredCount;
                     }
                 }
             }
         }
     } else {
-        s32 off = arg0 * 0x844;
-        for (i = 0; i < 0x1e; i++) {
-            u8 val = p[i + 0x4e];
-            if (val != 0) {
-                s32 idx = func_02089220(arg0, val);
-                if (idx != -1) {
-                    if (*(u8 *)((u8 *)(off + (u32)data_0216010c) + (idx << 6) + 0x65b) == 5) {
-                        func_02013858(data_0216010c + 0x4874 + (count << 6),
-                                      data_0216010c + 0x654 + off + (idx << 6),
+        s32 groupOffset = characterId * USER_TRICK_GROUP_STRIDE;
+        for (slot = 0; slot < 0x1e; slot++) {
+            u8 trickId = character[slot + 0x4e];
+            if (trickId != 0) {
+                s32 trickIndex = func_02089220(characterId, trickId);
+                if (trickIndex != -1) {
+                    if (*(u8 *)((u8 *)(groupOffset + (u32)data_0216010c) + (trickIndex << 6) + 0x65b) == 5) {
+                        func_02013858(data_0216010c + USER_TRICK_FILTERED_ENTRIES + (filteredCount << 6),
+                                      data_0216010c + USER_TRICK_ENTRIES + groupOffset + (trickIndex << 6),
                                       0x40);
-                        count++;
-                        data_0216010c[0x4870] = count;
+                        filteredCount++;
+                        data_0216010c[USER_TRICK_FILTERED_COUNT] = filteredCount;
                     }
                 }
             }
         }
     }
-    func_02015a3c(data_0216010c + 0x4874, data_0216010c[0x4870], 0x40, func_02088e10);
-    *(s16 *)(data_0216010c + 0x50d4) = data_0216010c[0x4870];
-    if (*(s16 *)(data_0216010c + 0x50d4) <= 6) {
-        data_0216010c[0x50d8] = 0x5f;
+    func_02015a3c(data_0216010c + USER_TRICK_FILTERED_ENTRIES, data_0216010c[USER_TRICK_FILTERED_COUNT], 0x40, func_02088e10);
+    *(s16 *)(data_0216010c + USER_TRICK_VISIBLE_COUNT) = data_0216010c[USER_TRICK_FILTERED_COUNT];
+    if (*(s16 *)(data_0216010c + USER_TRICK_VISIBLE_COUNT) <= 6) {
+        data_0216010c[USER_TRICK_SCROLL_THUMB] = 0x5f;
         return;
     }
-    data_0216010c[0x50d8] = 0x23a / *(s16 *)(data_0216010c + 0x50d4);
+    data_0216010c[USER_TRICK_SCROLL_THUMB] = 0x23a / *(s16 *)(data_0216010c + USER_TRICK_VISIBLE_COUNT);
     {
         struct {
-            u8 pad[0x50d8];
-            u8 f;
-        } *s = (void *)data_0216010c;
-        if (s->f < 8) {
-            s->f = 8;
+            u8 pad[USER_TRICK_SCROLL_THUMB];
+            u8 scrollThumb;
+        } *listView = (void *)data_0216010c;
+        if (listView->scrollThumb < 8) {
+            listView->scrollThumb = 8;
         }
     }
 }
