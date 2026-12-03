@@ -292,6 +292,18 @@ enum UiSlidingButtonFlags {
 };
 
 /* Stream resynchronization uses two borrowed data/length buffer descriptors. */
+/* Audio decode pump counters are sample counts; stream buffers carry address/byte-length pairs. */
+enum AudioDecodePumpLayout {
+    AUDIO_PUMP_DECODER = 0, AUDIO_PUMP_SOURCE = 4, AUDIO_PUMP_STATE = 9,
+    AUDIO_PUMP_STREAM = 0x14, AUDIO_PUMP_DECODED = 0x20,
+    AUDIO_PUMP_SOURCE_BYTES = 0x24, AUDIO_PUMP_OUTPUT_SAMPLES = 0x28,
+    AUDIO_PUMP_PRIOR_OUTPUT = 0x2c, AUDIO_PUMP_TOTAL_DECODED = 0x30,
+    AUDIO_PUMP_LOOPING = 0x38, AUDIO_PUMP_NOTIFY_SAMPLE = 0x3c,
+    AUDIO_PUMP_NOTIFY_PROGRESS = 0x40, AUDIO_PUMP_NOTIFY_CALLBACK = 0x4c,
+    AUDIO_PUMP_NOTIFY_ARGUMENT = 0x50, AUDIO_PUMP_OUTPUT_CALLBACK = 0x54,
+    AUDIO_PUMP_OUTPUT_ARGUMENT = 0x58, AUDIO_PUMP_PRIMING_SAMPLES = 480,
+    AUDIO_PUMP_FINISHED = 3
+};
 enum StreamResyncLayout {
     STREAM_RESYNC_DECODER = 4,
     STREAM_RESYNC_SOURCE = 0x14,
