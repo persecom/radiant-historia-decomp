@@ -15,6 +15,18 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Animated battle popup node offsets; the linked-list link follows the delay. */
+enum BattlePopupLayout {
+    BATTLE_POPUP_KIND = 0x0c, BATTLE_POPUP_AGE = 0x10,
+    BATTLE_POPUP_HOLD = 0x18, BATTLE_POPUP_OFFSET_X = 0x1c,
+    BATTLE_POPUP_OFFSET_Y = 0x20, BATTLE_POPUP_VELOCITY_X = 0x24,
+    BATTLE_POPUP_VELOCITY_Y = 0x28, BATTLE_POPUP_GRAVITY = 0x2c,
+    BATTLE_POPUP_REVERSE = 0x30, BATTLE_POPUP_PAUSED = 0x34,
+    BATTLE_POPUP_PHASE = 0x36, BATTLE_POPUP_FINISHED = 0x38,
+    BATTLE_POPUP_OWNER = 0x3c, BATTLE_POPUP_DELAY = 0x40,
+    BATTLE_POPUP_NEXT = 0x48
+};
+
 /* Two-choice confirmation prompt, with a second confirmation page. */
 enum ConfirmationPromptLayout {
     CONFIRM_PROMPT_PAGE = 164, CONFIRM_PROMPT_CHOICE = 168,
