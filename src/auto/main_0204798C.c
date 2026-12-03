@@ -16,7 +16,7 @@ extern void func_02050b0c(u8 *, s32);
 extern void func_0205103c(u8 *);
 extern void func_020510e8(u8 *);
 extern void actor_resolve_collisions(u8 *);
-extern void func_0205196c(u8 *);
+extern void actor_resolve_prop_collisions(u8 *);
 extern s32 func_020ef4c8(u8 *);
 extern s32 func_0210c2f4(u8 *, u8 *);
 extern void func_021168f8(u8 *, u8 *);
@@ -126,7 +126,7 @@ void func_0204798c(void)
                     if (!((*(u32 *)(obj + 0xac)) & 0x40000)) {
                         actor_resolve_collisions(obj);
                     }
-                    func_0205196c(obj);
+                    actor_resolve_prop_collisions(obj);
                 }
                 (*(s32 *)(obj + 0x30)) = zero;
                 (*(s32 *)(obj + 0x38)) = zero;
@@ -352,7 +352,7 @@ mode400_z:
                     if (!((*(u32 *)(obj + 0xac)) & 0x40000)) {
                         actor_resolve_collisions(obj);
                     }
-                    func_0205196c(obj);
+                    actor_resolve_prop_collisions(obj);
                 }
                 (*(s32 *)(obj + 0x30)) = zero;
                 (*(s32 *)(obj + 0x38)) = zero;
@@ -418,7 +418,7 @@ mode400_z:
                     if (!((*(u32 *)(obj + 0xac)) & 0x40000)) {
                         actor_resolve_collisions(obj);
                     }
-                    func_0205196c(obj);
+                    actor_resolve_prop_collisions(obj);
                 }
                 (*(s32 *)(obj + 0x30)) = zero;
                 (*(s32 *)(obj + 0x38)) = zero;
@@ -482,7 +482,7 @@ mode400_z:
                     if (!((*(u32 *)(obj + 0xac)) & 0x40000)) {
                         actor_resolve_collisions(obj);
                     }
-                    func_0205196c(obj);
+                    actor_resolve_prop_collisions(obj);
                 }
                 (*(s32 *)(obj + 0x30)) = zero;
                 (*(s32 *)(obj + 0x38)) = zero;
@@ -555,7 +555,7 @@ mode400_z:
                         if (!((*(u32 *)(obj + 0xac)) & 0x40000)) {
                             actor_resolve_collisions(obj);
                         }
-                        func_0205196c(obj);
+                        actor_resolve_prop_collisions(obj);
                     }
                     (*(s32 *)(obj + 0x30)) = zero;
                     (*(s32 *)(obj + 0x38)) = zero;

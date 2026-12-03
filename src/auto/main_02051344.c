@@ -217,7 +217,7 @@ void actor_resolve_collisions(u8 *actor) {
     }
     *(u32 *)(actor + 0xac) |= 1;
 }
-void func_0205196c(u8 *arg0) {
+void actor_resolve_prop_collisions(u8 *arg0) {
     u8 *other = NULL;
     u8 *info = NULL;
     s32 unused = 0;
