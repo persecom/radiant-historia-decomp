@@ -276,6 +276,7 @@ void func_02019580(u8 *arg0, double arg1, u8 *arg3)
     } while (j < num->unk04);
 }
 
+/* Convert a Decimal19160 (sign/exponent/digits) to the nearest IEEE double. */
 double decimal_to_double(const Decimal19160 *dec) {
     Decimal19160 d;
     Decimal19160 max_dec;
