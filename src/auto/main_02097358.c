@@ -149,43 +149,44 @@ void func_02097358(void) {
 }
 
 void func_02097fb4(void) {
-u8 *base=data_0216011c;
-u8 *a=*(u8 **)(base+0x30), *b=*(u8 **)(base+0x34);
-Draw_02097fb4 d=data_02141fb0;
-u16 i;
-switch(*(u16 *)(base+0x2a)) {
+/* Draw the two-choice overlay, its sliding panel, and the follow-up prompt. */
+u8 *overlay=data_0216011c;
+u8 *choices=*(u8 **)(overlay+0x30), *panel=*(u8 **)(overlay+0x34);
+Draw_02097fb4 quad=data_02141fb0;
+u16 choiceIndex;
+switch(*(u16 *)(overlay+0x2a)) {
 case 0: return;
 case 1:
 func_020e1bc4(0x2d2,0);
-*(volatile u32 *)0x40004a4=0x1f0080;
+REG_G3_POLYGON_ATTR=0x1f0080;
 func_020a3bbc(0x5f);
-for(i=0;i<2;i++) {
-if(a[3+i]) {
-if(a[2]==i) {
+for(choiceIndex=0;choiceIndex<2;choiceIndex++) {
+if(choices[3+choiceIndex]) {
+if(choices[2]==choiceIndex) {
 if(*(u16 *)(data_02160a74+0x1be)==0) func_020a3bbc(0x60);
 else func_020a3bbc(0x61);
 } else func_020a3bbc(0x5f);
-d.v[5]=*(s32 *)(a+8+4*i)>>12;
-d.v[6]=192-(2-i)*23;
-d.v[7]=0x2d3;
-func_021098ac(&d);
+quad.v[UI_QUAD_X]=*(s32 *)(choices+8+4*choiceIndex)>>12;
+quad.v[UI_QUAD_Y]=192-(2-choiceIndex)*23;
+quad.v[UI_QUAD_Z]=0x2d3;
+func_021098ac(&quad);
 }
 }
-*(volatile u32 *)0x40004a4=0x1f0080;
+REG_G3_POLYGON_ATTR=0x1f0080;
 func_020a3bbc(0x5e);
-d.v[1]=0; d.v[2]=1; d.v[3]=1; d.v[4]=33; d.v[8]=163; d.v[9]=33;
-d.v[5]=*(s32 *)(b+0x9c)>>12;
-d.v[6]=*(s32 *)(b+0xa0)>>12;
-d.v[7]=0x2d3; func_021098ac(&d);
-d.v[1]=54; d.v[2]=1; d.v[3]=10; d.v[8]=10; d.v[4]=33; d.v[9]=33;
-d.v[5]=(*(s32 *)(b+0x9c)>>12)+163;
-d.v[6]=*(s32 *)(b+0xa0)>>12;
-d.v[7]=0x2d3; func_021098ac(&d);
+quad.v[UI_QUAD_SOURCE_X]=0; quad.v[UI_QUAD_SOURCE_Y]=1; quad.v[UI_QUAD_WIDTH]=1; quad.v[UI_QUAD_HEIGHT]=33; quad.v[UI_QUAD_TEXTURE_WIDTH]=163; quad.v[UI_QUAD_TEXTURE_HEIGHT]=33;
+quad.v[UI_QUAD_X]=*(s32 *)(panel+0x9c)>>12;
+quad.v[UI_QUAD_Y]=*(s32 *)(panel+0xa0)>>12;
+quad.v[UI_QUAD_Z]=0x2d3; func_021098ac(&quad);
+quad.v[UI_QUAD_SOURCE_X]=54; quad.v[UI_QUAD_SOURCE_Y]=1; quad.v[UI_QUAD_WIDTH]=10; quad.v[UI_QUAD_TEXTURE_WIDTH]=10; quad.v[UI_QUAD_HEIGHT]=33; quad.v[UI_QUAD_TEXTURE_HEIGHT]=33;
+quad.v[UI_QUAD_X]=(*(s32 *)(panel+0x9c)>>12)+163;
+quad.v[UI_QUAD_Y]=*(s32 *)(panel+0xa0)>>12;
+quad.v[UI_QUAD_Z]=0x2d3; func_021098ac(&quad);
 break;
 case 2:
-if(!(*(u16 *)(base+0x28)&2)) func_020e1bc4(0x2d2,0);
-if(*(u16 *)(base+0x28)&0x20) {
-*(volatile u32 *)0x40004a4=0x1f0080;
+if(!(*(u16 *)(overlay+0x28)&2)) func_020e1bc4(0x2d2,0);
+if(*(u16 *)(overlay+0x28)&0x20) {
+REG_G3_POLYGON_ATTR=0x1f0080;
 func_020e3f30(0,-96,0x2d3);
 }
 break;
