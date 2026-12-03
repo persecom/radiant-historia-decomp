@@ -281,6 +281,9 @@ enum BattleTrickLayout {
     BATTLE_TRICK_EFFECT_LIST = 44
 };
 
+/* Filesystem normalization reserves one byte of this buffer for the terminator. */
+enum FilePathLimits { FILE_PATH_CAPACITY = 0x104 };
+
 /* Layer-II audio uses three scale-factor groups per subband. */
 enum AudioScaleFactorLayout {
     AUDIO_SUBBAND_COUNT = 32,
