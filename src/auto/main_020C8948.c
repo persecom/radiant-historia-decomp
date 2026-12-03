@@ -1,7 +1,7 @@
 /* 52 functions from 0x020C83F4 to 0x020C93F4 (main), found by ds-decomp. */
 #include "common.h"
-typedef struct Row_020c9000 { u16 id; s16 dir; u16 mask; } Row_020c9000;
-typedef struct Table_020c9000 { u16 v[6]; } Table_020c9000;
+typedef UiScrollButtonBinding Row_020c9000;
+typedef UiScrollButtonTable Table_020c9000;
 extern const Table_020c9000 data_0214460c;
 extern u16 data_021626a6;
 s32 func_020c70c0(void *, u16);
