@@ -230,7 +230,7 @@ void func_020bcbf8(void *path, s32 firstItemId, s32 lastItemId) {
             field10=(u8)func_02092994(csvReader[0],0);
             func_021091b4();
             switch(category) {
-                case 0:
+                case ITEM_CATEGORY_IDS_001_051:
                 item=func_0210c594(32,data_02155c3c);
                 *(u16*)(item+ITEM_RECORD_ID)=itemId;
                 item[ITEM_RECORD_CATEGORY]=category;
@@ -243,7 +243,7 @@ void func_020bcbf8(void *path, s32 firstItemId, s32 lastItemId) {
                 item[0x15]=func_02092994(csvReader[0],0);
                 func_021167f0((u8*)data_021601f8.unk00+16,item);
                 break;
-                case 1:
+                case ITEM_CATEGORY_IDS_101_200:
                 item=func_0210c594(64,data_02155c3c);
                 *(u16*)(item+ITEM_RECORD_ID)=itemId;
                 item[ITEM_RECORD_CATEGORY]=category;
@@ -255,7 +255,7 @@ void func_020bcbf8(void *path, s32 firstItemId, s32 lastItemId) {
                 func_020bca10(item+ITEM_RECORD_PAYLOAD,csvReader[0]);
                 func_021167f0((u8*)data_021601f8.unk00+28,item);
                 break;
-                case 2:
+                case ITEM_CATEGORY_IDS_201_271:
                 item=func_0210c594(28,data_02155c3c);
                 *(u16*)(item+ITEM_RECORD_ID)=itemId;
                 item[ITEM_RECORD_CATEGORY]=category;
@@ -266,7 +266,7 @@ void func_020bcbf8(void *path, s32 firstItemId, s32 lastItemId) {
                 item[10]=field10;
                 func_021167f0((u8*)data_021601f8.unk00+40,item);
                 break;
-                case 3:
+                case ITEM_CATEGORY_IDS_301_425:
                 item=func_0210c594(64,data_02155c3c);
                 *(u16*)(item+ITEM_RECORD_ID)=itemId;
                 item[ITEM_RECORD_CATEGORY]=category;
@@ -278,7 +278,7 @@ void func_020bcbf8(void *path, s32 firstItemId, s32 lastItemId) {
                 func_020bcae4(item+ITEM_RECORD_PAYLOAD,csvReader[0]);
                 func_021167f0((u8*)data_021601f8.unk00+52,item);
                 break;
-                case 4:
+                case ITEM_CATEGORY_IDS_520_620:
                 item=func_0210c594(64,data_02155c3c);
                 *(u16*)(item+ITEM_RECORD_ID)=itemId;
                 item[ITEM_RECORD_CATEGORY]=category;
@@ -290,7 +290,7 @@ void func_020bcbf8(void *path, s32 firstItemId, s32 lastItemId) {
                 func_020bcae4(item+ITEM_RECORD_PAYLOAD,csvReader[0]);
                 func_021167f0((u8*)data_021601f8.unk00+64,item);
                 break;
-                case 5:
+                case ITEM_CATEGORY_IDS_701_798:
                 item=func_0210c594(64,data_02155c3c);
                 *(u16*)(item+ITEM_RECORD_ID)=itemId;
                 item[ITEM_RECORD_CATEGORY]=category;
@@ -302,7 +302,7 @@ void func_020bcbf8(void *path, s32 firstItemId, s32 lastItemId) {
                 func_020bcae4(item+ITEM_RECORD_PAYLOAD,csvReader[0]);
                 func_021167f0((u8*)data_021601f8.unk00+76,item);
                 break;
-                case 6:
+                case ITEM_CATEGORY_IDS_801_900:
                 item=func_0210c594(28,data_02155c3c);
                 *(u16*)(item+ITEM_RECORD_ID)=itemId;
                 item[ITEM_RECORD_CATEGORY]=category;
