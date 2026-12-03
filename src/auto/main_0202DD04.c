@@ -19,7 +19,7 @@ extern s32 func_0202ef78(void *,s32,s32);
 extern s32 func_0202ec9c(void *,s32,s32);
 extern void func_0202dbc8(void *,void *,s32);
 extern void func_021168f8(void *,void *);
-s32 func_0202dd04(void) {
+s32 battle_grid_resolve_moves(void) {
 u8 *base=(u8 *)data_02160244;
 u8 *node=*(u8 **)(base+0x44);
 s32 result=0;

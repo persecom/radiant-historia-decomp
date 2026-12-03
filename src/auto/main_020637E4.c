@@ -12,7 +12,7 @@ extern void battle_entities_update(void);
 extern void func_02064590(void);
 extern void func_02064a30(void);
 extern void func_0202d444(void *);
-extern s32 func_0202dd04(void *);
+extern s32 battle_grid_resolve_moves(void *);
 s16 func_02063e18(void);
 #pragma push
 #pragma optimization_level 3
@@ -206,7 +206,7 @@ void func_020637e4(void) {
     if (list == NULL) {
         return;
     }
-    if (func_0202dd04(list) != 0) {
+    if (battle_grid_resolve_moves(list) != 0) {
         register count = 0;
         for (i = 0; i < 9; i++) {
             u8 *cell = ((u8 **)((u8 *)data_02160244 + 8))[i];
