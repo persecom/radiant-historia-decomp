@@ -1,4 +1,4 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-char data_021460d4[4] = "lck";
+char gBtlMotionTokLck[4] = "lck";
