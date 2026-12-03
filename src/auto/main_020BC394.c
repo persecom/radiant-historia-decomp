@@ -211,86 +211,115 @@ extern int func_02109444(void *);
 extern void func_0210c970(void *);
 /* Load the requested item ID range from CSV into the common and category lists. */
 void func_020bcbf8(void *path, s32 firstItemId, s32 lastItemId) {
-u32 category;
-void **csvReader;
-u8 *item;
-u32 itemId,field7,field8,field9,field10;
-s32 price;
-csvReader=func_0210c594(0x60,data_02155c3c);
-csvReader[0]=func_021092d8(path);
-do {
-item=0;
-itemId=(u16)func_02092994(csvReader[0],0);
-if((u32)firstItemId<=itemId && itemId<=(u32)lastItemId) {
-category=func_020bc954(itemId);
-price=func_02092994(csvReader[0],0);
-field7=(u8)func_02092994(csvReader[0],0);
-field8=(u8)func_02092994(csvReader[0],0);
-field9=(u8)func_02092994(csvReader[0],0);
-field10=(u8)func_02092994(csvReader[0],0);
-func_021091b4();
-switch(category) {
-case ITEM_CATEGORY_CONSUMABLE:
-item=func_0210c594(32,data_02155c3c);
-*(u16*)(item+ITEM_RECORD_ID)=itemId;
-item[ITEM_RECORD_CATEGORY]=category;
-*(s32*)item=price;
-item[7]=field7; item[8]=field8; item[9]=field9; item[10]=field10;
-item[0x14]=func_02092994(csvReader[0],0);
-item[0x15]=func_02092994(csvReader[0],0);
-func_021167f0((u8*)data_021601f8.unk00+16,item); break;
-case ITEM_CATEGORY_WEAPON:
-item=func_0210c594(64,data_02155c3c);
-*(u16*)(item+ITEM_RECORD_ID)=itemId;
-item[ITEM_RECORD_CATEGORY]=category;
-*(s32*)item=price;
-item[7]=field7; item[8]=field8; item[9]=field9; item[10]=field10;
-func_020bca10(item+ITEM_RECORD_PAYLOAD,csvReader[0]);
-func_021167f0((u8*)data_021601f8.unk00+28,item); break;
-case ITEM_CATEGORY_KEY_ITEM:
-item=func_0210c594(28,data_02155c3c);
-*(u16*)(item+ITEM_RECORD_ID)=itemId;
-item[ITEM_RECORD_CATEGORY]=category;
-*(s32*)item=price;
-item[7]=field7; item[8]=field8; item[9]=field9; item[10]=field10;
-func_021167f0((u8*)data_021601f8.unk00+40,item); break;
-case ITEM_CATEGORY_ARMOR:
-item=func_0210c594(64,data_02155c3c);
-*(u16*)(item+ITEM_RECORD_ID)=itemId;
-item[ITEM_RECORD_CATEGORY]=category;
-*(s32*)item=price;
-item[7]=field7; item[8]=field8; item[9]=field9; item[10]=field10;
-func_020bcae4(item+ITEM_RECORD_PAYLOAD,csvReader[0]);
-func_021167f0((u8*)data_021601f8.unk00+52,item); break;
-case ITEM_CATEGORY_HEADGEAR:
-item=func_0210c594(64,data_02155c3c);
-*(u16*)(item+ITEM_RECORD_ID)=itemId;
-item[ITEM_RECORD_CATEGORY]=category;
-*(s32*)item=price;
-item[7]=field7; item[8]=field8; item[9]=field9; item[10]=field10;
-func_020bcae4(item+ITEM_RECORD_PAYLOAD,csvReader[0]);
-func_021167f0((u8*)data_021601f8.unk00+64,item); break;
-case ITEM_CATEGORY_ACCESSORY:
-item=func_0210c594(64,data_02155c3c);
-*(u16*)(item+ITEM_RECORD_ID)=itemId;
-item[ITEM_RECORD_CATEGORY]=category;
-*(s32*)item=price;
-item[7]=field7; item[8]=field8; item[9]=field9; item[10]=field10;
-func_020bcae4(item+ITEM_RECORD_PAYLOAD,csvReader[0]);
-func_021167f0((u8*)data_021601f8.unk00+76,item); break;
-case ITEM_CATEGORY_MATERIAL:
-item=func_0210c594(28,data_02155c3c);
-*(u16*)(item+ITEM_RECORD_ID)=itemId;
-item[ITEM_RECORD_CATEGORY]=category;
-*(s32*)item=price;
-item[7]=field7; item[8]=field8; item[9]=field9; item[10]=field10;
-func_021167f0((u8*)data_021601f8.unk00+88,item); break;
-}
-}
-if(item) func_021167f0((u8*)data_021601f8.unk00+ITEM_DATABASE_ALL_ITEMS,item);
-if((u32)lastItemId<=itemId) break;
-} while(func_02109444(csvReader[0]));
-func_0210c970(csvReader);
+    u32 category;
+    void **csvReader;
+    u8 *item;
+    u32 itemId,field7,field8,field9,field10;
+    s32 csvValue;
+    csvReader=func_0210c594(0x60,data_02155c3c);
+    csvReader[0]=func_021092d8(path);
+    do {
+        item=0;
+        itemId=(u16)func_02092994(csvReader[0],0);
+        if((u32)firstItemId<=itemId && itemId<=(u32)lastItemId) {
+            category=func_020bc954(itemId);
+            csvValue=func_02092994(csvReader[0],0);
+            field7=(u8)func_02092994(csvReader[0],0);
+            field8=(u8)func_02092994(csvReader[0],0);
+            field9=(u8)func_02092994(csvReader[0],0);
+            field10=(u8)func_02092994(csvReader[0],0);
+            func_021091b4();
+            switch(category) {
+                case 0:
+                item=func_0210c594(32,data_02155c3c);
+                *(u16*)(item+ITEM_RECORD_ID)=itemId;
+                item[ITEM_RECORD_CATEGORY]=category;
+                *(s32*)item=csvValue;
+                item[7]=field7;
+                item[8]=field8;
+                item[9]=field9;
+                item[10]=field10;
+                item[0x14]=func_02092994(csvReader[0],0);
+                item[0x15]=func_02092994(csvReader[0],0);
+                func_021167f0((u8*)data_021601f8.unk00+16,item);
+                break;
+                case 1:
+                item=func_0210c594(64,data_02155c3c);
+                *(u16*)(item+ITEM_RECORD_ID)=itemId;
+                item[ITEM_RECORD_CATEGORY]=category;
+                *(s32*)item=csvValue;
+                item[7]=field7;
+                item[8]=field8;
+                item[9]=field9;
+                item[10]=field10;
+                func_020bca10(item+ITEM_RECORD_PAYLOAD,csvReader[0]);
+                func_021167f0((u8*)data_021601f8.unk00+28,item);
+                break;
+                case 2:
+                item=func_0210c594(28,data_02155c3c);
+                *(u16*)(item+ITEM_RECORD_ID)=itemId;
+                item[ITEM_RECORD_CATEGORY]=category;
+                *(s32*)item=csvValue;
+                item[7]=field7;
+                item[8]=field8;
+                item[9]=field9;
+                item[10]=field10;
+                func_021167f0((u8*)data_021601f8.unk00+40,item);
+                break;
+                case 3:
+                item=func_0210c594(64,data_02155c3c);
+                *(u16*)(item+ITEM_RECORD_ID)=itemId;
+                item[ITEM_RECORD_CATEGORY]=category;
+                *(s32*)item=csvValue;
+                item[7]=field7;
+                item[8]=field8;
+                item[9]=field9;
+                item[10]=field10;
+                func_020bcae4(item+ITEM_RECORD_PAYLOAD,csvReader[0]);
+                func_021167f0((u8*)data_021601f8.unk00+52,item);
+                break;
+                case 4:
+                item=func_0210c594(64,data_02155c3c);
+                *(u16*)(item+ITEM_RECORD_ID)=itemId;
+                item[ITEM_RECORD_CATEGORY]=category;
+                *(s32*)item=csvValue;
+                item[7]=field7;
+                item[8]=field8;
+                item[9]=field9;
+                item[10]=field10;
+                func_020bcae4(item+ITEM_RECORD_PAYLOAD,csvReader[0]);
+                func_021167f0((u8*)data_021601f8.unk00+64,item);
+                break;
+                case 5:
+                item=func_0210c594(64,data_02155c3c);
+                *(u16*)(item+ITEM_RECORD_ID)=itemId;
+                item[ITEM_RECORD_CATEGORY]=category;
+                *(s32*)item=csvValue;
+                item[7]=field7;
+                item[8]=field8;
+                item[9]=field9;
+                item[10]=field10;
+                func_020bcae4(item+ITEM_RECORD_PAYLOAD,csvReader[0]);
+                func_021167f0((u8*)data_021601f8.unk00+76,item);
+                break;
+                case 6:
+                item=func_0210c594(28,data_02155c3c);
+                *(u16*)(item+ITEM_RECORD_ID)=itemId;
+                item[ITEM_RECORD_CATEGORY]=category;
+                *(s32*)item=csvValue;
+                item[7]=field7;
+                item[8]=field8;
+                item[9]=field9;
+                item[10]=field10;
+                func_021167f0((u8*)data_021601f8.unk00+88,item);
+                break;
+            }
+        }
+        if(item) func_021167f0((u8*)data_021601f8.unk00+ITEM_DATABASE_ALL_ITEMS,item);
+        if((u32)lastItemId<=itemId) break;
+    }
+    while(func_02109444(csvReader[0]));
+    func_0210c970(csvReader);
 }
 
 extern u8 data_02151090[];
