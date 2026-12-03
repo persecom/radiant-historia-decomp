@@ -199,38 +199,49 @@ s32 func_0202a5a4(u32 kind, s32 arg_a, s32 arg_b, u8 *actor) {
     return 0;
 }
 
-int func_0202aa68(int mode, int name, int unused, u8 *obj) {
+/* Match the live battle grid against a BtlBrain formation CSV (Fom/_NNN.csv). */
+int func_0202aa68(int mode, int form_id, int unused, u8 *actor) {
     void *file;
-    u16 parse;
+    u16 col;
     u16 i;
-    s16 count;
+    s16 match_count;
     u16 row = 0;
     int found;
     char path[32];
     u16 values[11] = {0};
-    u8 *state = *(u8 **)(obj + 0x12c);
+    u8 *state = *(u8 **)(actor + 0x12c);
 
-    func_02005e80(path, data_02146170, name);
+    func_02005e80(path, data_02146170, form_id);
     file = func_021092d8(path);
     found = 0;
     do {
-        count = 0;
-        parse = 0;
-        values[parse] = func_02092994(file, count); parse++;
-        values[parse] = func_02092994(file, count); parse++;
-        values[parse] = func_02092994(file, count); parse++;
-        values[parse] = func_02092994(file, count); parse++;
-        values[parse] = func_02092994(file, count); parse++;
-        values[parse] = func_02092994(file, count); parse++;
-        values[parse] = func_02092994(file, count); parse++;
-        values[parse] = func_02092994(file, count); parse++;
-        values[parse] = func_02092994(file, count); parse++;
-        values[parse] = func_02092994(file, count); parse++;
-        values[parse] = func_02092994(file, count);
+        match_count = 0;
+        col = 0;
+        values[col] = func_02092994(file, match_count);
+        col++;
+        values[col] = func_02092994(file, match_count);
+        col++;
+        values[col] = func_02092994(file, match_count);
+        col++;
+        values[col] = func_02092994(file, match_count);
+        col++;
+        values[col] = func_02092994(file, match_count);
+        col++;
+        values[col] = func_02092994(file, match_count);
+        col++;
+        values[col] = func_02092994(file, match_count);
+        col++;
+        values[col] = func_02092994(file, match_count);
+        col++;
+        values[col] = func_02092994(file, match_count);
+        col++;
+        values[col] = func_02092994(file, match_count);
+        col++;
+        values[col] = func_02092994(file, match_count);
         if (row % 2 == 0) {
             for (i = 0; i < 9; i++) {
                 if (func_0202bf4c(values[i + 2], (u8)i)) {
-                    count++;
+                    match_count++;
                 }
             }
             if (data_02160080[0] & 16) {
@@ -239,15 +250,15 @@ int func_0202aa68(int mode, int name, int unused, u8 *obj) {
                 }
                 break;
             }
-            if (count == values[1] && count != 0) {
+            if (match_count == values[1] && match_count != 0) {
                 if (mode == 0) {
-                    int slot = func_0202c658(obj);
-                    u16 id = *(u16 *)(obj + 0x8c);
+                    int slot = func_0202c658(actor);
+                    u16 unit_id = *(u16 *)(actor + 0x8c);
                     for (i = 0; i < 9; i++) {
-                        if (id == values[i + 2] && slot == i) {
+                        if (unit_id == values[i + 2] && slot == i) {
                             if (*(s16 *)((u8 *)data_02160244 + 0xf8) == 0 && *(u16 *)((u8 *)data_02160244 + 0xf6) == 0) {
                                 *(u16 *)((u8 *)data_02160244 + 0xf6) = values[0];
-                                *(s16 *)((u8 *)data_02160244 + 0xf8) = count - 1;
+                                *(s16 *)((u8 *)data_02160244 + 0xf8) = match_count - 1;
                                 found = 1;
                             } else if (*(u16 *)((u8 *)data_02160244 + 0xf6) == values[0]) {
                                 if (*(s16 *)((u8 *)data_02160244 + 0xf8) - 1 >= 0) {
