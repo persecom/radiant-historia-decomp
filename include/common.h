@@ -15,6 +15,15 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Menu dotted paths contain linked points with signed screen coordinates. */
+enum UiDottedPathLayout {
+    UI_PATH_FIRST_POINT = 4, UI_PATH_END_POINT = 8,
+    UI_PATH_NEXT = 0x14, UI_PATH_ALTERNATE_TEXTURE = 0x18,
+    UI_PATH_POINT_X = 6, UI_PATH_POINT_Y = 8, UI_PATH_POINT_NEXT = 0x10,
+    UI_PATH_FIXED_ONE = 0x1000, UI_PATH_DOT_SPACING = 0x8000,
+    UI_PATH_X_OFFSET = 32, UI_PATH_Y_OFFSET = 8
+};
+
 /* Party preview setup shares the battle actor creation scratch area. */
 enum PartyPreviewLayout {
     PARTY_PREVIEW_SLOT = 0, PARTY_PREVIEW_ACTOR = 4, PARTY_PREVIEW_MODE = 12,
