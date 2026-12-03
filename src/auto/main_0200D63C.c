@@ -1,5 +1,6 @@
 /* 25 functions from 0x0200D63C to 0x0200E5E8 (main), found by ds-decomp. */
 #include "common.h"
+#include "touch_panel.h"
 typedef struct { u8 pad0[4]; void (*callback)(s32,s32,s32); u8 pad8[8]; u16 f10, f12; u8 *entries; u16 count; u8 pad1a[0x1a]; u16 f34, f36; volatile u16 f38, f3a; } State0200dcd4;
 
 extern u8 data_0215f000[];
@@ -102,113 +103,85 @@ void func_0200d7c0(s32 arg0) {
 }
 
 extern void func_02008414(void);
-void func_0200d868(s32 tag, u32 data, s32 err) {
-    typedef struct {
-        u8 pad0[4];
-        void (*callback)(s32, s32, s32);
-        TPData0200dddc latest;
-        u16 f10, f12;
-        TPData0200dddc *entries;
-        u16 count;
-        u8 pad1a[0x1a];
-        u16 f34, f36;
-        volatile u16 f38, f3a;
-    } TPState;
-    u16 data16 = (u16)data;
-    u16 cmd = (u16)((data16 & 0x7f00) >> 8);
-    s32 res;
+/* Receive ARM7 touch samples and command completions, then notify the client. */
+void func_0200d868(s32 fifoTag, u32 fifoData, s32 fifoError) {
+    u16 response = (u16)fifoData;
+    u16 command = (u16)((response & 0x7f00) >> 8);
+    s32 result;
 
-    if (err != 0) {
-        ((TPState *)data_0215f000)->f38 |= (u16)(1 << cmd);
-        if (((TPState *)data_0215f000)->callback) {
-            ((TPState *)data_0215f000)->callback(cmd, 4, 0);
+    if (fifoError != 0) {
+        ((TPTouchState *)data_0215f000)->errorFlags |= (u16)(1 << command);
+        if (((TPTouchState *)data_0215f000)->callback) {
+            ((TPTouchState *)data_0215f000)->callback(command, TP_RESULT_FIFO_ERROR, 0);
         }
         return;
     }
 
-    if (cmd == 0x10) {
-        union {
-            struct {
-                u32 x : 12;
-                u32 y : 12;
-                u32 touch : 1;
-                u32 validity : 2;
-            } e;
-            u32 raw;
-            u16 half[2];
-        } raw;
-        TPData0200dddc *dst;
+    if (command == TP_COMMAND_AUTO_NOTIFY) {
+        TPPackedSample raw;
+        TPTouchSample *sample;
 
-        ((TPState *)data_0215f000)->f10++;
-        if (((TPState *)data_0215f000)->f10 >= ((TPState *)data_0215f000)->count) {
-            ((TPState *)data_0215f000)->f10 = 0;
+        ((TPTouchState *)data_0215f000)->sampleIndex++;
+        if (((TPTouchState *)data_0215f000)->sampleIndex >= ((TPTouchState *)data_0215f000)->sampleCount) {
+            ((TPTouchState *)data_0215f000)->sampleIndex = 0;
         }
         raw.half[0] = *(u16 *)0x02ffffaa;
         raw.half[1] = *(u16 *)0x02ffffac;
-        dst = &((TPState *)data_0215f000)->entries[((TPState *)data_0215f000)->f10];
-        dst->x = raw.e.x;
-        dst->y = raw.e.y;
-        dst->touch = (u8)raw.e.touch;
-        dst->validity = (u8)raw.e.validity;
-        if (((TPState *)data_0215f000)->callback) {
-            ((TPState *)data_0215f000)->callback(cmd, 0, (u8)((TPState *)data_0215f000)->f10);
+        sample = &((TPTouchState *)data_0215f000)->samples[((TPTouchState *)data_0215f000)->sampleIndex];
+        sample->x = raw.e.x;
+        sample->y = raw.e.y;
+        sample->touch = (u8)raw.e.touch;
+        sample->validity = (u8)raw.e.validity;
+        if (((TPTouchState *)data_0215f000)->callback) {
+            ((TPTouchState *)data_0215f000)->callback(command, 0, (u8)((TPTouchState *)data_0215f000)->sampleIndex);
         }
         return;
     }
 
-    if (!(data & 0x01000000)) {
+    if (!(fifoData & TP_RESPONSE_COMPLETE)) {
         return;
     }
 
-    switch (data16 & 0xff) {
+    switch (response & 0xff) {
     case 0:
-        switch (cmd) {
+        switch (command) {
         case 0:
             {
-                union {
-                    struct {
-                        u32 x : 12;
-                        u32 y : 12;
-                        u32 touch : 1;
-                        u32 validity : 2;
-                    } e;
-                    u32 raw;
-                    u16 half[2];
-                } raw;
+                TPPackedSample raw;
                 raw.half[0] = *(u16 *)0x02ffffaa;
                 raw.half[1] = *(u16 *)0x02ffffac;
-                ((TPState *)data_0215f000)->latest.x = raw.e.x;
-                ((TPState *)data_0215f000)->latest.y = raw.e.y;
-                ((TPState *)data_0215f000)->latest.touch = (u8)raw.e.touch;
-                ((TPState *)data_0215f000)->latest.validity = (u8)raw.e.validity;
-                ((TPState *)data_0215f000)->f36 = 0;
+                ((TPTouchState *)data_0215f000)->latest.x = raw.e.x;
+                ((TPTouchState *)data_0215f000)->latest.y = raw.e.y;
+                ((TPTouchState *)data_0215f000)->latest.touch = (u8)raw.e.touch;
+                ((TPTouchState *)data_0215f000)->latest.validity = (u8)raw.e.validity;
+                ((TPTouchState *)data_0215f000)->samplingState = 0;
             }
             break;
         case 1:
-            ((TPState *)data_0215f000)->f36 = 2;
+            ((TPTouchState *)data_0215f000)->samplingState = 2;
             break;
         case 2:
-            ((TPState *)data_0215f000)->f36 = 0;
+            ((TPTouchState *)data_0215f000)->samplingState = 0;
             break;
         }
-        ((TPState *)data_0215f000)->f3a &= (u16)~(1 << cmd);
-        if (((TPState *)data_0215f000)->callback) {
-            ((TPState *)data_0215f000)->callback(cmd, 0, 0);
+        ((TPTouchState *)data_0215f000)->busyFlags &= (u16)~(1 << command);
+        if (((TPTouchState *)data_0215f000)->callback) {
+            ((TPTouchState *)data_0215f000)->callback(command, 0, 0);
         }
         break;
     case 4:
-        res = 3;
-        goto err_cb;
+        result = 3;
+        goto report_error;
     case 2:
-        res = 1;
-        goto err_cb;
+        result = 1;
+        goto report_error;
     case 3:
-        res = 2;
-    err_cb:
-        ((TPState *)data_0215f000)->f38 |= (u16)(1 << cmd);
-        ((TPState *)data_0215f000)->f3a &= (u16)~(1 << cmd);
-        if (((TPState *)data_0215f000)->callback) {
-            ((TPState *)data_0215f000)->callback(cmd, (u8)res, 0);
+        result = 2;
+    report_error:
+        ((TPTouchState *)data_0215f000)->errorFlags |= (u16)(1 << command);
+        ((TPTouchState *)data_0215f000)->busyFlags &= (u16)~(1 << command);
+        if (((TPTouchState *)data_0215f000)->callback) {
+            ((TPTouchState *)data_0215f000)->callback(command, (u8)result, 0);
         }
         break;
     default:
