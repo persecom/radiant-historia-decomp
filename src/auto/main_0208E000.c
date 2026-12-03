@@ -47,7 +47,8 @@ extern void func_020a30c4(u16);
 extern void func_0208dcc8(s32, s32, s32, s32, s32);
 extern void func_0208dea4(u32, s32, s16, s16, s16, u8);
 extern const Unk10 data_02141008;
-void func_0208e1cc(u8 arg0, u8 arg1) {
+/* Draw the inventory item list (6 rows): highlight, qty digits, icon, and detail pane. */
+void func_0208e1cc(u8 detail_id, u8 detail_mode) {
     typedef struct {
         u8 pad[0x5570];
         struct {
@@ -55,65 +56,70 @@ void func_0208e1cc(u8 arg0, u8 arg1) {
             u8 cnt;
             u8 pad[97];
         } entries[1];
-    } BigS;
-    Unk10 a = data_02141008;
+    } ItemListBase;
+    Unk10 sprite = data_02141008;
     s16 i;
     s16 stride = 0x50;
-    u8 *page;
-    s32 diff, id, cnt;
-    u8 limit;
+    u8 *list_hdr;
+    s32 scroll, item_id, qty;
+    u8 visible;
 
-    diff = (u8)(data_0216010c[0x50d7] - data_0216010c[0x50d6]);
-    limit = 6;
-    if (*(s16 *)(data_0216010c + 0x50d4) < 6) limit = (u8)*(s16 *)(data_0216010c + 0x50d4);
-    page = data_0216010c + 0x5000;
+    scroll = (u8)(data_0216010c[0x50d7] - data_0216010c[0x50d6]);
+    visible = 6;
+    if (*(s16 *)(data_0216010c + 0x50d4) < 6)
+        visible = (u8)*(s16 *)(data_0216010c + 0x50d4);
+    list_hdr = data_0216010c + 0x5000;
 
     for (i = 0; i < 6; i++) {
-        if (limit <= i) {
+        if (visible <= i) {
             func_020a994c(((Entry_0208e1cc *)(data_0216010c + 0x74))[i].data);
             continue;
         }
-        id = ((BigS *)data_0216010c)->entries[diff + i].id;
-        cnt = ((BigS *)data_0216010c)->entries[diff + i].cnt;
-        if (i == page[0xd6]) {
+        item_id = ((ItemListBase *)data_0216010c)->entries[scroll + i].id;
+        qty = ((ItemListBase *)data_0216010c)->entries[scroll + i].cnt;
+        if (i == list_hdr[0xd6]) {
             func_0209250c(0x30, 1, 10, (s16)(i * 19 + 53), 156, 18, 8, 16, 4, 2, 4, 4, 177);
             func_020a8810(*(void **)(((Entry_0208e1cc *)data_0216010c)[i].data + 0x70), 19);
-            if (cnt >= 10) {
-                func_0208da7c(0x3e, (cnt / 10) & 0xff, 0x92, (s16)(i * 19 + 56), 8, 10, 179);
-                func_0208da7c(0x3e, (cnt % 10) & 0xff, 0x9a, (s16)(i * 19 + 56), 8, 10, 179);
+            if (qty >= 10) {
+                func_0208da7c(0x3e, (qty / 10) & 0xff, 0x92, (s16)(i * 19 + 56), 8, 10, 179);
+                func_0208da7c(0x3e, (qty % 10) & 0xff, 0x9a, (s16)(i * 19 + 56), 8, 10, 179);
             } else {
-                func_0208da7c(0x3e, cnt & 0xff, 0x96, (s16)(i * 19 + 56), 8, 10, 179);
+                func_0208da7c(0x3e, qty & 0xff, 0x96, (s16)(i * 19 + 56), 8, 10, 179);
             }
             func_0208da7c(0x3e, 10, 0x86, (s16)(i * 19 + 56), 8, 10, 179);
         } else {
             func_0209250c(0x2f, 1, 10, (s16)(i * 19 + 53), 156, 18, 8, 16, 4, 2, 4, 4, 177);
             func_020a8810(*(void **)(((Entry_0208e1cc *)data_0216010c)[i].data + 0x70), 20);
-            if (cnt >= 10) {
-                func_0208da7c(0x3d, (cnt / 10) & 0xff, 0x92, (s16)(i * 19 + 56), 8, 10, 179);
-                func_0208da7c(0x3d, (cnt % 10) & 0xff, 0x9a, (s16)(i * 19 + 56), 8, 10, 179);
+            if (qty >= 10) {
+                func_0208da7c(0x3d, (qty / 10) & 0xff, 0x92, (s16)(i * 19 + 56), 8, 10, 179);
+                func_0208da7c(0x3d, (qty % 10) & 0xff, 0x9a, (s16)(i * 19 + 56), 8, 10, 179);
             } else {
-                func_0208da7c(0x3d, cnt & 0xff, 0x96, (s16)(i * 19 + 56), 8, 10, 179);
+                func_0208da7c(0x3d, qty & 0xff, 0x96, (s16)(i * 19 + 56), 8, 10, 179);
             }
             func_0208da7c(0x3d, 10, 0x86, (s16)(i * 19 + 56), 8, 10, 179);
         }
-        { u16 item = (u16)id;
-        func_020895a0((u16)i, 0x1e000, (i * 19 + 55) << 12, 0x5a, 0, item, 0, 0, 0);
-                a.f5 = 11;
-        a.f6 = (s16)(i * 19 + 53);
-        a.f7 = 179;
-        func_020a30c4(item); }
-        func_021098ac(&a);
+        {
+            u16 item = (u16)item_id;
+            func_020895a0((u16)i, 0x1e000, (i * 19 + 55) << 12, 0x5a, 0, item, 0, 0, 0);
+            sprite.f5 = 11;
+            sprite.f6 = (s16)(i * 19 + 53);
+            sprite.f7 = 179;
+            func_020a30c4(item);
+        }
+        func_021098ac(&sprite);
     }
 
-    func_0208dcc8(0xaa, 0x35, 0x4e, 0xb1, diff);
-    if (arg0 == 10) return;
-    if (*(s16 *)(data_0216010c + 0x50d4) < 1) return;
+    func_0208dcc8(0xaa, 0x35, 0x4e, 0xb1, scroll);
+    if (detail_id == 10)
+        return;
+    if (*(s16 *)(data_0216010c + 0x50d4) < 1)
+        return;
     {
         s32 flags = *(s16 *)(data_0216010c + 0x5382);
         if ((flags & 2) || (flags & 4)) {
-            func_0208dea4(arg0, arg1, 0xc5, 0x89, 0x8e, 1);
+            func_0208dea4(detail_id, detail_mode, 0xc5, 0x89, 0x8e, 1);
         } else {
-            func_0208dea4(arg0, arg1, 0xc5, 0x89, 0x8e, 0);
+            func_0208dea4(detail_id, detail_mode, 0xc5, 0x89, 0x8e, 0);
         }
     }
 }
