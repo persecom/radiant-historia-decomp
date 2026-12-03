@@ -13,7 +13,7 @@ extern void func_020d9018(void);
 extern void func_020d9cc0(void *);
 extern void func_020f4668(void *);
 extern const s16 data_0213a394[];
-extern u32 data_0216263c[3];
+extern u32 gLcgState[3];
 
 static inline u16 Rand16_020d9a08(u32 *ctx, u16 max) {
     ctx[0] = ctx[1] * ctx[0] + ctx[2];
@@ -182,7 +182,7 @@ void func_020d914c(s32 arg0) {
     }
 }
 
-extern u32 data_0216263c[3];
+extern u32 gLcgState[3];
 extern void func_020d9d8c(u32);
 extern void func_020d9da8(u32);
 extern void func_020d9ea8(u32, s32);
@@ -220,11 +220,11 @@ void func_020d91bc(s32 arg0) {
         *(s32 *)(p + 0x1c) = zero;
         *(s32 *)(p + 0x20) = zero;
         {
-            u32 x = data_0216263c[0];
-            u32 mul = data_0216263c[1];
-            u32 add = data_0216263c[2];
+            u32 x = gLcgState[0];
+            u32 mul = gLcgState[1];
+            u32 add = gLcgState[2];
             x = mul * x + add;
-            data_0216263c[0] = x;
+            gLcgState[0] = x;
             if ((u16)(((x >> 16) * 10) >> 16) > 5) {
                 *(u32 *)(*pp + 0x64) |= 1;
             }
@@ -446,33 +446,33 @@ void func_020d93b8(void) {
         if (timer == -1) {
             s32 idx = (((s32)data_02151fc8) >> 4) * 2;
             s32 cosv = data_0213a394[((((s32)data_02151fc8) >> 4) * 2) + 1];
-            s32 dx = (*(u16 *)(p + 0x78) != 0) ? (s32)Rand16_020d9a08(data_0216263c, *(u16 *)(p + 0x78) * 2) - *(u16 *)(p + 0x78) : 0;
+            s32 dx = (*(u16 *)(p + 0x78) != 0) ? (s32)Rand16_020d9a08(gLcgState, *(u16 *)(p + 0x78) * 2) - *(u16 *)(p + 0x78) : 0;
             s32 sinv;
             s32 dz;
             *(s32 *)(p + 0) += cosv * dx;
             sinv = data_0213a394[idx];
-            dz = (*(u16 *)(p + 0x78) != 0) ? (s32)Rand16_020d9a08(data_0216263c, *(u16 *)(p + 0x78) * 2) - *(u16 *)(p + 0x78) : 0;
+            dz = (*(u16 *)(p + 0x78) != 0) ? (s32)Rand16_020d9a08(gLcgState, *(u16 *)(p + 0x78) * 2) - *(u16 *)(p + 0x78) : 0;
             *(s32 *)(p + 8) += sinv * dz;
         } else {
             if (*(u16 *)(p + 0x78) == 0) {
                 s32 idx = (((s32)data_02151fc8) >> 4) * 2;
                 s32 cosv = data_0213a394[((((s32)data_02151fc8) >> 4) * 2) + 1];
-                s32 dx = (*(s16 *)(p + 0x76) != 0) ? (s32)Rand16_020d9a08(data_0216263c, *(s16 *)(p + 0x76) * 2) - *(s16 *)(p + 0x76) : 0;
+                s32 dx = (*(s16 *)(p + 0x76) != 0) ? (s32)Rand16_020d9a08(gLcgState, *(s16 *)(p + 0x76) * 2) - *(s16 *)(p + 0x76) : 0;
                 s32 sinv;
                 s32 dz;
                 *(s32 *)(p + 0) += cosv * dx;
                 sinv = data_0213a394[idx];
-                dz = (*(s16 *)(p + 0x76) != 0) ? (s32)Rand16_020d9a08(data_0216263c, *(s16 *)(p + 0x76) * 2) - *(s16 *)(p + 0x76) : 0;
+                dz = (*(s16 *)(p + 0x76) != 0) ? (s32)Rand16_020d9a08(gLcgState, *(s16 *)(p + 0x76) * 2) - *(s16 *)(p + 0x76) : 0;
                 *(s32 *)(p + 8) += sinv * dz;
             } else {
                 s32 idx = (((s32)data_02151fc8) >> 4) * 2;
                 s32 cosv = data_0213a394[((((s32)data_02151fc8) >> 4) * 2) + 1];
-                s32 dx = (*(u16 *)(p + 0x78) != 0) ? (s32)Rand16_020d9a08(data_0216263c, *(u16 *)(p + 0x78) * 2) - *(u16 *)(p + 0x78) : 0;
+                s32 dx = (*(u16 *)(p + 0x78) != 0) ? (s32)Rand16_020d9a08(gLcgState, *(u16 *)(p + 0x78) * 2) - *(u16 *)(p + 0x78) : 0;
                 s32 sinv;
                 s32 dz;
                 *(s32 *)(p + 0) += cosv * dx;
                 sinv = data_0213a394[idx];
-                dz = (*(u16 *)(p + 0x78) != 0) ? (s32)Rand16_020d9a08(data_0216263c, *(u16 *)(p + 0x78) * 2) - *(u16 *)(p + 0x78) : 0;
+                dz = (*(u16 *)(p + 0x78) != 0) ? (s32)Rand16_020d9a08(gLcgState, *(u16 *)(p + 0x78) * 2) - *(u16 *)(p + 0x78) : 0;
                 *(s32 *)(p + 8) += sinv * dz;
             }
             (*(s16 *)(p + 0x76))--;
@@ -502,12 +502,12 @@ void func_020d9a08(void)
     {
       s32 idx = (((s32) data_02151fc8) >> 4) * 2;
       s32 cosv = data_0213a394[((((s32) data_02151fc8) >> 4) * 2) + 1];
-      s32 dx = ((*((u16 *) (p + 0x78))) != 0) ? (((s32) Rand16_020d9a08(data_0216263c, (*((u16 *) (p + 0x78))) * 2)) - (*((u16 *) (p + 0x78)))) : (0);
+      s32 dx = ((*((u16 *) (p + 0x78))) != 0) ? (((s32) Rand16_020d9a08(gLcgState, (*((u16 *) (p + 0x78))) * 2)) - (*((u16 *) (p + 0x78)))) : (0);
       s32 sinv;
       s32 dz;
       pos[0] += cosv * dx;
       sinv = data_0213a394[idx];
-      dz = ((*((u16 *) (p + 0x78))) != 0) ? (((s32) Rand16_020d9a08(data_0216263c, (*((u16 *) (p + 0x78))) * 2)) - (*((u16 *) (p + 0x78)))) : (0);
+      dz = ((*((u16 *) (p + 0x78))) != 0) ? (((s32) Rand16_020d9a08(gLcgState, (*((u16 *) (p + 0x78))) * 2)) - (*((u16 *) (p + 0x78)))) : (0);
       pos[2] += sinv * dz;
     }
     else
@@ -517,24 +517,24 @@ void func_020d9a08(void)
       {
         s32 idx = (((s32) data_02151fc8) >> 4) * 2;
         s32 cosv = data_0213a394[((((s32) data_02151fc8) >> 4) * 2) + new_var];
-        s32 dx = (timer != 0) ? (((s32) Rand16_020d9a08(data_0216263c, timer * 2)) - (*((s16 *) (p + 0x76)))) : (0);
+        s32 dx = (timer != 0) ? (((s32) Rand16_020d9a08(gLcgState, timer * 2)) - (*((s16 *) (p + 0x76)))) : (0);
         s32 sinv;
         s32 dz;
         pos[0] += cosv * dx;
         sinv = data_0213a394[idx];
-        dz = ((*((s16 *) (p + 0x76))) != 0) ? (((s32) Rand16_020d9a08(data_0216263c, (*((s16 *) (p + 0x76))) * 2)) - (*((s16 *) (p + 0x76)))) : (0);
+        dz = ((*((s16 *) (p + 0x76))) != 0) ? (((s32) Rand16_020d9a08(gLcgState, (*((s16 *) (p + 0x76))) * 2)) - (*((s16 *) (p + 0x76)))) : (0);
         pos[2] += sinv * dz;
       }
       else
       {
         s32 idx = (((s32) data_02151fc8) >> 4) * 2;
         s32 cosv = data_0213a394[((((s32) data_02151fc8) >> 4) * 2) + new_var];
-        s32 dx = ((*((u16 *) (p + 0x78))) != 0) ? (((s32) Rand16_020d9a08(data_0216263c, (*((u16 *) (p + 0x78))) * 2)) - (*((u16 *) (p + 0x78)))) : (0);
+        s32 dx = ((*((u16 *) (p + 0x78))) != 0) ? (((s32) Rand16_020d9a08(gLcgState, (*((u16 *) (p + 0x78))) * 2)) - (*((u16 *) (p + 0x78)))) : (0);
         s32 sinv;
         s32 dz;
         pos[0] += cosv * dx;
         sinv = data_0213a394[idx];
-        dz = ((*((u16 *) (p + 0x78))) != 0) ? (((s32) Rand16_020d9a08(data_0216263c, (*((u16 *) (p + 0x78))) * 2)) - (*((u16 *) (p + 0x78)))) : (0);
+        dz = ((*((u16 *) (p + 0x78))) != 0) ? (((s32) Rand16_020d9a08(gLcgState, (*((u16 *) (p + 0x78))) * 2)) - (*((u16 *) (p + 0x78)))) : (0);
         pos[2] += sinv * dz;
       }
       new_var2 = p + 0x76;

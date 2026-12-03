@@ -9,13 +9,12 @@ extern s64 func_02001fd0(void);
 extern u8 *data_021600ac;
 extern u32 func_020ddc8c(void *, void *);
 
-extern u32 data_0216263c[3];
+extern u32 gLcgState[3];
 extern u32 data_0216244c[43];
 extern u64 data_02162658[3];
 extern void func_0206e8f0(u32, void *, u32);
 #pragma optimization_level 2
 void func_02079374(void) {
-    register s32 hold asm("r4") = 0;
     Vec3_B793 pos = *(Vec3_B793 *)data_0216244c;
     s32 x, y, z, sx, sy, w;
     s64 inv;
@@ -25,7 +24,6 @@ void func_02079374(void) {
     u32 *rng;
     u32 seed;
     u16 r;
-    (void)hold;
     x = m[9] + (s32)(((s64)pos.x * m[0] + (s64)pos.y * m[3] + (s64)pos.z * m[6]) >> 12);
     y = m[10] + (s32)(((s64)pos.x * m[1] + (s64)pos.y * m[4] + (s64)pos.z * m[7]) >> 12);
     z = m[11] + (s32)(((s64)pos.x * m[2] + (s64)pos.y * m[5] + (s64)pos.z * m[8]) >> 12);
@@ -42,7 +40,7 @@ void func_02079374(void) {
     screenX = (s32)((inv * sx + 0x80000000LL) >> 32);
     screenX = ((((screenX + 4096) >> 1) * 256 + 2048) >> 12);
     screenY = 192 - screenY;
-    rng = data_0216263c;
+    rng = gLcgState;
     seed = rng[1] * rng[0] + rng[2];
     r = ((seed >> 16) * 8) >> 16;
     rng[0] = seed;
@@ -52,7 +50,7 @@ void func_02079374(void) {
         pos.z = 0;
         func_0206e8f0(128, &pos, 3);
     }
-    rng = data_0216263c;
+    rng = gLcgState;
     seed = rng[1] * rng[0] + rng[2];
     r = ((seed >> 16) * 8) >> 16;
     rng[0] = seed;

@@ -7,8 +7,8 @@ extern const Unk_020bfb44 data_02143e08;
 extern void func_020a3bbc(s32);
 extern void func_021098ac(void *);
 typedef struct { s32 a,b; u16 c,pad; s32 d,e,f,g; s32 x,y,z,w,speed; u16 kind,h,i,j; s32 timer; u8 *owner; u16 state; u8 rest[10]; } Unk_020bfd78;
-extern u32 data_0216263c[3];
-#define RH_RANDOM(n) ((u16)((((data_0216263c[0] = data_0216263c[1] * data_0216263c[0] + data_0216263c[2]) >> 16) * (n)) >> 16))
+extern u32 gLcgState[3];
+#define RH_RANDOM(n) ((u16)((((gLcgState[0] = gLcgState[1] * gLcgState[0] + gLcgState[2]) >> 16) * (n)) >> 16))
 extern u8 *data_02160244;
 extern u8 *func_020ec950(s32);
 extern void func_020ec548(void *);

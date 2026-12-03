@@ -3,7 +3,7 @@
 typedef struct { s32 x,y,z; } Vec_02077688;
 typedef struct { u8 *head; u8 *tail; u16 count,offset; } List_02077688;
 extern u8 *data_021600ac;
-extern u32 data_02155c3c,data_0216263c[3];
+extern u32 data_02155c3c,gLcgState[3];
 extern void *func_0210c594(u32,u32);
 extern u16 func_02043964(u16);
 extern u8 *func_02047820(u16);

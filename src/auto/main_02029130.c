@@ -8,15 +8,15 @@ extern char data_0214616c[];
 extern s16 func_02026f38(char *);
 extern u8 *func_0202e548(u32);
 extern char data_02146168[];
-extern u32 data_0216263c[3];
+extern u32 gLcgState[3];
 typedef struct {u32 seed, multiplier, increment;} RandomState_020295f0;
 static inline u16 RandomRange_020295f0(u16 max) {
     u32 value;
-    data_0216263c[0] = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
+    gLcgState[0] = gLcgState[1] * gLcgState[0] + gLcgState[2];
     if (!max) {
-        value = data_0216263c[0] >> 16;
+        value = gLcgState[0] >> 16;
     } else {
-        value = ((data_0216263c[0] >> 16) * max) >> 16;
+        value = ((gLcgState[0] >> 16) * max) >> 16;
     }
     return value;
 }

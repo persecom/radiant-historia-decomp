@@ -5,7 +5,7 @@ extern char data_021460f4[],data_02146110[],data_02146114[],data_02146118[],data
 extern char data_02146124[],data_02146128[],data_02146130[],data_02146138[],data_0214613c[];
 extern char data_02146140[],data_02146144[],data_02146148[],data_0214614c[],data_02146150[];
 extern char data_02146154[],data_02146158[];
-extern u32 data_0216263c[3];
+extern u32 gLcgState[3];
 extern s32 _s32_div_f(s32, s32);
 extern s32 func_02026e9c(s32, char *, char *);
 extern s32 func_02092994(u8 *, s32);
@@ -200,8 +200,8 @@ s32 func_020274c0(u8 *arg0, u8 *arg1) {
         func_021093f0(arg1);
         v1 = (s16)func_02092994(arg1, zero);
         func_02092994(arg1, zero);
-        x = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
-        data_0216263c[0] = x;
+        x = gLcgState[1] * gLcgState[0] + gLcgState[2];
+        gLcgState[0] = x;
         r = (u16)(((x >> 16) * 100) >> 16) + 1;
         if (r > v1) goto quit;
         return 1;

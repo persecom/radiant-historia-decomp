@@ -15,7 +15,7 @@ extern u8 *data_02160078;
 extern u8 *data_0216020c;
 extern u8 *data_02160204;
 extern s32 data_02162884[], data_02162814[];
-extern u32 data_0216263c[];
+extern u32 gLcgState[];
 extern void func_020477dc(void *, s32, s32);
 extern void func_020468e0(u8);
 extern u8 *func_02044f70(void);
@@ -121,8 +121,8 @@ void func_020581b8(void) {
         *(s32 *)(data_021600ac + 0x10) = 0;
         func_020468e0(0);
         *(u16 *)(data_0216020c + 0xbe) = 3;
-        data_0216263c[0] = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
-        if ((u16)(((data_0216263c[0] >> 16) * 2) >> 16) == 0) {
+        gLcgState[0] = gLcgState[1] * gLcgState[0] + gLcgState[2];
+        if ((u16)(((gLcgState[0] >> 16) * 2) >> 16) == 0) {
             *(u8 *)(data_0216020c + 0xd0) |= 3;
         } else {
             *(u8 *)(data_0216020c + 0xd0) |= 5;
@@ -143,8 +143,8 @@ void func_020581b8(void) {
         }
         switch (*(u8 *)(data_0216020c + 0xc0)) {
         case 0:
-            data_0216263c[0] = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
-            *(u8 *)(data_0216020c + 0xc0) = (u8)((u16)(((data_0216263c[0] >> 16) * 4) >> 16) + 1);
+            gLcgState[0] = gLcgState[1] * gLcgState[0] + gLcgState[2];
+            *(u8 *)(data_0216020c + 0xc0) = (u8)((u16)(((gLcgState[0] >> 16) * 4) >> 16) + 1);
             ++*(s16 *)(data_0216020c + 0xba);
             break;
         case 1:
@@ -194,8 +194,8 @@ void func_020581b8(void) {
         }
         switch (*(u8 *)(data_0216020c + 0xc0)) {
         case 0:
-            data_0216263c[0] = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
-            *(u8 *)(data_0216020c + 0xc0) = (u8)((u16)(((data_0216263c[0] >> 16) * 4) >> 16) + 1);
+            gLcgState[0] = gLcgState[1] * gLcgState[0] + gLcgState[2];
+            *(u8 *)(data_0216020c + 0xc0) = (u8)((u16)(((gLcgState[0] >> 16) * 4) >> 16) + 1);
             ++*(s16 *)(data_0216020c + 0xba);
             break;
         case 1:

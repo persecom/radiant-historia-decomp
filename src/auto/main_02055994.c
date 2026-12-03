@@ -44,7 +44,7 @@ extern void *func_0203be60(void *, void *, void *);
 extern void func_021167f0(void *, void *);
 extern void func_0210c5dc(void *);
 
-extern u32 data_0216263c[3];
+extern u32 gLcgState[3];
 extern void func_02052844(void *, s32, s32);
 extern void func_0210d27c(s32);
 extern s32 func_020ddc8c(void *, void *);

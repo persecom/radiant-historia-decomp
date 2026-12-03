@@ -10,7 +10,7 @@ extern void func_020db35c(void *, s32);
 extern void func_020de0a8(void *);
 extern u8 *data_02160a6c;
 
-extern u32 data_0216263c[3];
+extern u32 gLcgState[3];
 extern u8 *data_02160244;
 extern void func_0205b710(void *, s32);
 extern void *func_02022558(void *, s32);
@@ -98,8 +98,8 @@ void func_020daa60(u8 *arg0, u8 *arg1, u32 arg2, u8 *arg3, u32 arg4)
   }
   dmg = val * (baseDmg * mult);
   dmg = ((dmg / 100000) * critMult) / 100;
-  data_0216263c[0] = (data_0216263c[1] * data_0216263c[0]) + data_0216263c[2];
-  dmg = (dmg * ((u16) (((data_0216263c[0] >> 16) * 5) >> 16) + 98)) / 100;
+  gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2];
+  dmg = (dmg * ((u16) (((gLcgState[0] >> 16) * 5) >> 16) + 98)) / 100;
   if (dmg <= 0)
   {
     dmg = 1;

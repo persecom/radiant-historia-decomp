@@ -4,7 +4,7 @@
     extern void *func_02067698(u8 *, u16);
     extern u8 data_0213fd14[];
     extern u8 data_0213fd1c[];
-    extern u32 data_0216263c[3];
+    extern u32 gLcgState[3];
 
     typedef struct {
         s8 x;
@@ -51,8 +51,8 @@ static inline void Spawn_02067de0(Particle *p, const Spawn *entry, const Pair *d
  p->x=x*4096; p->y=y*4096;
 }
 static inline u16 Random_02067de0(u32 limit) {
-    u32 seed=data_0216263c[1]*data_0216263c[0]+data_0216263c[2];
-    data_0216263c[0]=seed;
+    u32 seed=gLcgState[1]*gLcgState[0]+gLcgState[2];
+    gLcgState[0]=seed;
     return (u16)(((seed>>16)*limit)>>16);
 }
 extern u8 *data_021600e8;
@@ -198,9 +198,9 @@ void func_02067de0(u8 *arg0)
         }
         else
         {
-          rng = (data_0216263c[1] * data_0216263c[0]) + data_0216263c[2];
+          rng = (gLcgState[1] * gLcgState[0]) + gLcgState[2];
           random = (u16) (((rng >> 16) * 4) >> 16);
-          data_0216263c[0] = rng;
+          gLcgState[0] = rng;
           if ((random - 2) != 0)
           {
             s32 index;
@@ -228,10 +228,10 @@ void func_02067de0(u8 *arg0)
               dst += 2;
             }
             while ((--count) != 0);
-            rng = (data_0216263c[1] * rng) + data_0216263c[2];
+            rng = (gLcgState[1] * rng) + gLcgState[2];
             random = (u16) (((rng >> 16) * 6) >> 16);
             new_var = i - 4;
-            data_0216263c[0] = rng;
+            gLcgState[0] = rng;
             index = (s8) (random - 3);
             index = (s8) ((index < 0) ? (-index) : (index));
             entry = &tables.temp.values[new_var];
@@ -253,9 +253,9 @@ void func_02067de0(u8 *arg0)
             p->fxScaleY = p->scaleY * 0x1000;
             p->x = x * 0x1000;
             p->y = y * 0x1000;
-            rng = (data_0216263c[1] * data_0216263c[0]) + data_0216263c[2];
+            rng = (gLcgState[1] * gLcgState[0]) + gLcgState[2];
             random = (u16) (((rng >> 16) * 20) >> 16);
-            data_0216263c[0] = rng;
+            gLcgState[0] = rng;
             speed = (s8) (random - 10);
             if (speed < 0)
             {
@@ -291,13 +291,13 @@ void func_02067de0(u8 *arg0)
         }
         else
         {
-          rng = (data_0216263c[1] * data_0216263c[0]) + data_0216263c[2];
+          rng = (gLcgState[1] * gLcgState[0]) + gLcgState[2];
           random = (u16) (((rng >> 16) * 128) >> 16);
-          data_0216263c[0] = rng;
+          gLcgState[0] = rng;
           p->x = (random - 64) * 0x1000;
-          rng = (data_0216263c[1] * data_0216263c[0]) + data_0216263c[2];
+          rng = (gLcgState[1] * gLcgState[0]) + gLcgState[2];
           random = (u16) (((rng >> 16) * 128) >> 16);
-          data_0216263c[0] = rng;
+          gLcgState[0] = rng;
           p->y = (random - 64) * 0x1000;
           p->scaleX = 5;
           p->scaleY = 5;

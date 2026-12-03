@@ -8,7 +8,7 @@ extern u8 *data_02160080;
 
 extern u8 *data_02160258;
 extern s32 data_02151fcc;
-extern u32 data_0216263c[3];
+extern u32 gLcgState[3];
 extern s32 func_02002404(s32, s32);
 extern void func_020dd810(void *, s32, s32);
 extern u8 *data_02160080;
@@ -113,8 +113,8 @@ BOOL func_020da4f0(u8 *arg0, s32 arg1) {
     if (val >= 75) {
         val = 74;
     }
-    x = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
-    data_0216263c[0] = x;
+    x = gLcgState[1] * gLcgState[0] + gLcgState[2];
+    gLcgState[0] = x;
     r = ((x >> 16) * 100) >> 16;
     return val >= r;
 }

@@ -8,17 +8,17 @@ extern s16 func_02026f38(char *);
 extern s32 func_0202b4d8(s32, u8 *);
 extern u8 *data_02160a6c;
 extern u8 *data_0216007c;
-extern u32 data_0216263c[3];
+extern u32 gLcgState[3];
 static inline u16 Random_02028420(u32 max) {
- u32 x=data_0216263c[1]*data_0216263c[0]+data_0216263c[2];
- data_0216263c[0]=x;
+ u32 x=gLcgState[1]*gLcgState[0]+gLcgState[2];
+ gLcgState[0]=x;
  if(max==0)return (u16)(x>>16);
  return (u16)(((x>>16)*max)>>16);
 }
 extern char data_02146164[];
 static inline u16 RandomA_02028420(u32 max) {
- u32 x=data_0216263c[1]*data_0216263c[0]+data_0216263c[2];
- data_0216263c[0]=x;
+ u32 x=gLcgState[1]*gLcgState[0]+gLcgState[2];
+ gLcgState[0]=x;
  if(max!=0)x=(x>>16)*max;
  return (u16)(x>>16);
 }

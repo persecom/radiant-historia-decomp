@@ -4,7 +4,7 @@
 extern u8 *data_02160120;
 extern u16 data_021628f8;
 extern u16 data_021626a8;
-extern u32 data_0216263c[3];
+extern u32 gLcgState[3];
 extern u16 data_021626a6;
 extern void func_0209b1c4(void);
 extern void func_0209b2b4(void);
@@ -201,11 +201,11 @@ void func_020996e0(void) {
         u32 r;
         *(s16 *)(work + 0x5c) = 0;
         *(s16 *)(work + 0x5e) = 0;
-        r = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
-        data_0216263c[0] = r;
+        r = gLcgState[1] * gLcgState[0] + gLcgState[2];
+        gLcgState[0] = r;
         *(s16 *)(work + 0x5c) = (s16)(((u16)(((r >> 16) * 8) >> 16)) - 4);
-        r = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
-        data_0216263c[0] = r;
+        r = gLcgState[1] * gLcgState[0] + gLcgState[2];
+        gLcgState[0] = r;
         *(s16 *)(work + 0x5e) = (s16)(((u16)(((r >> 16) * 8) >> 16)) - 4);
         *(s16 *)(work + 0x5a) += 1;
         if (*(volatile s16 *)(work + 0x5a) >= sixteen) {
@@ -303,7 +303,6 @@ void func_020996e0(void) {
         s32 min1, min3, max4;
         s32 max1 = 0x1a9;
         s32 max3 = 0x31e;
-        s32 next;
         row = 0;
         if (*(volatile s16 *)(scroll + 0x36) == index) return;
         if (*(volatile u16 *)(scroll + 0x14) > index) {
@@ -394,9 +393,12 @@ void func_020996e0(void) {
                 }
                 row = (s16)(row + 1);
                 if (row >= 7) break;
-                next = (s16)(index + 1);
-                index = next;
-            } while (*(volatile u16 *)(scroll + 0x14) > next);
+                {
+                    s32 next = (s16)(index + 1);
+                    index = next;
+                    if (*(volatile u16 *)(scroll + 0x14) <= next) break;
+                }
+            } while (1);
         }
         *(s16 *)(work + 0x736) = *(s16 *)(work + 0x734);
     }

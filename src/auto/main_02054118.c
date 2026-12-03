@@ -3,7 +3,7 @@
 extern const s16 data_0213a394[];
 static inline s16 Sin_54a94(s32 a) { return data_0213a394[((a%65536)>>4)*2]; }
 static inline s16 Cos_54a94(s32 a) { return data_0213a394[((a%65536)>>4)*2+1]; }
-extern u32 data_0216263c[3];
+extern u32 gLcgState[3];
 extern u8 *data_02160aec;
 typedef struct { s32 x,y,z; } Vec_546c0;
 static inline void CopyVec_546c0(Vec_546c0 *dst, const Vec_546c0 *src) {
@@ -18,9 +18,9 @@ static inline void SetVec_546c0(Vec_546c0 *dst, s32 x, s32 y, s32 z) {
 }
 typedef struct { u32 seed, multiplier, increment; } RandomState_546c0;
 static inline u16 RandomRange_546c0(u16 max) {
- u32 seed=data_0216263c[1]*data_0216263c[0]+data_0216263c[2];
+ u32 seed=gLcgState[1]*gLcgState[0]+gLcgState[2];
  u32 value;
- data_0216263c[0]=seed;
+ gLcgState[0]=seed;
  value=seed>>16;
  if(max) value=(value*max)>>16;
  return value;
@@ -236,7 +236,7 @@ s32 func_0205453c(u8 *arg0) {
         return 0;
     }
     while (1) {
-        u32 seed = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
+        u32 seed = gLcgState[1] * gLcgState[0] + gLcgState[2];
         s32 angle = (u16)(((seed >> 16) * 0xfffe) >> 16) - 65535;
         s32 dist;
         s32 idx;
@@ -244,7 +244,7 @@ s32 func_0205453c(u8 *arg0) {
         u32 half;
         u16 r;
 
-        data_0216263c[0] = seed;
+        gLcgState[0] = seed;
         if (angle < 0) {
             angle = -angle;
         }
@@ -252,8 +252,8 @@ s32 func_0205453c(u8 *arg0) {
         half = (u32)*(u16 *)(s + 0x1c) >> 1;
         if (half != 0) {
             u16 max = half * 2;
-            seed = data_0216263c[1] * seed + data_0216263c[2];
-            data_0216263c[0] = seed;
+            seed = gLcgState[1] * seed + gLcgState[2];
+            gLcgState[0] = seed;
             if (max == 0) {
                 r = seed >> 16;
             } else {
@@ -292,15 +292,15 @@ s32 func_020546c0(u8 *arg0, s32 arg1) {
     u16 tries = 0;
     u32 range = (u16)(arg1 * 2);
     for (;;) {
-        u32 seed = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
+        u32 seed = gLcgState[1] * gLcgState[0] + gLcgState[2];
         s32 angle = (u16)(((seed >> 16) * 0xfffe) >> 16) - 65535;
         s32 radius;
-        data_0216263c[0] = seed;
+        gLcgState[0] = seed;
         if (angle < 0) angle = -angle;
         if (arg1 != 0) {
             u16 val;
-            seed = data_0216263c[1] * seed + data_0216263c[2];
-            data_0216263c[0] = seed;
+            seed = gLcgState[1] * seed + gLcgState[2];
+            gLcgState[0] = seed;
             if (range == 0) {
                 val = seed >> 16;
             } else {

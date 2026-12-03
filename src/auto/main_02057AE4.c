@@ -15,7 +15,7 @@ extern u8 *data_02160078;
 extern u8 *data_0216020c;
 extern u8 *data_02160204;
 extern s32 data_02162884[], data_02162814[];
-extern u32 data_0216263c[];
+extern u32 gLcgState[];
 extern void func_020477dc(void *, s32, s32);
 extern void func_020468e0(u8);
 extern u8 *func_02044f70(void);
@@ -32,10 +32,8 @@ void func_02057ae4(void) {
     f32 ratio;
     s32 sp2c;
     s32 sp28;
-    s32 one = 1;
-    s32 zero = 0;
 
-    func_02057a18(999, *(u32 *)(data_02160078 + 0x28), zero);
+    func_02057a18(999, *(u32 *)(data_02160078 + 0x28), 0);
 
     for (i = 0; i < 3; i++) {
         slot = func_020bd438(i);
@@ -43,9 +41,9 @@ void func_02057ae4(void) {
             s32 base;
             actor = func_02021f10(slot[2]);
             base = i * 100;
-            func_02057a18((u16)(base + 201), *(u8 *)(actor + 0x43), one);
-            func_02057a18((u16)(base + 202), *(u16 *)(actor + 0x10), one);
-            func_02057a18((u16)(base + 203), *(u16 *)(actor + 0x14), one);
+            func_02057a18((u16)(base + 201), *(u8 *)(actor + 0x43), 1);
+            func_02057a18((u16)(base + 202), *(u16 *)(actor + 0x10), 1);
+            func_02057a18((u16)(base + 203), *(u16 *)(actor + 0x14), 1);
         }
     }
 
@@ -67,10 +65,10 @@ void func_02057ae4(void) {
                         ratio = (f32)*(u16 *)(actor + 0x10) / (f32)(*(u16 *)(actor + 0x12) + *(s16 *)(actor + 0x24));
                         *(s32 *)(bar + 0x20) = (s32)(4096.0f * ratio);
                         *(s32 *)(widget + 0x8) = (s32)((f32)(i * 81 + 52) - (32.0f - 32.0f * ratio) / 2.0f);
-                        *(s32 *)(bar + 0x28) = one;
-                        *(s32 *)(widget + 0x20) = one;
+                        *(s32 *)(bar + 0x28) = 1;
+                        *(s32 *)(widget + 0x20) = 1;
                     } else {
-                        *(s32 *)(widget + 0x20) = zero;
+                        *(s32 *)(widget + 0x20) = 0;
                     }
                     break;
                 case 8:
@@ -79,16 +77,16 @@ void func_02057ae4(void) {
                         ratio = (f32)*(u16 *)(actor + 0x14) / (f32)(*(u16 *)(actor + 0x16) + *(s16 *)(actor + 0x26));
                         *(s32 *)(bar + 0x20) = (s32)(4096.0f * ratio);
                         *(s32 *)(widget + 0x8) = (s32)((f32)(i * 81 + 52) - (32.0f - 32.0f * ratio) / 2.0f);
-                        *(s32 *)(bar + 0x28) = one;
-                        *(s32 *)(widget + 0x20) = one;
+                        *(s32 *)(bar + 0x28) = 1;
+                        *(s32 *)(widget + 0x20) = 1;
                     } else {
-                        *(s32 *)(widget + 0x20) = zero;
+                        *(s32 *)(widget + 0x20) = 0;
                     }
                     break;
                 case 20:
                     bar = func_020f4d40(i + 7);
-                    sp2c = zero;
-                    sp28 = zero;
+                    sp2c = 0;
+                    sp28 = 0;
                     func_0208c788(*(u8 *)(actor + 0x42), *(u8 *)(actor + 0x43), &sp2c, &sp28);
                     if (*(u32 *)(actor + 0x4) != 0) {
                         ratio = (f32)(*(u32 *)(actor + 0x4) - sp28) / (f32)sp2c;
@@ -96,16 +94,16 @@ void func_02057ae4(void) {
                             ratio = 1.0f;
                         }
                         if (0.0f == ratio) {
-                            *(s32 *)(widget + 0x20) = zero;
+                            *(s32 *)(widget + 0x20) = 0;
                         } else {
                             *(s32 *)(bar + 0x20) = (s32)(4096.0f * ratio);
                             *(s32 *)(widget + 0x8) = (s32)((f32)(i * 81 + 29) - (64.0f - 64.0f * ratio) / 2.0f);
-                            *(s32 *)(widget + 0x20) = one;
+                            *(s32 *)(widget + 0x20) = 1;
                         }
                     } else {
-                        *(s32 *)(widget + 0x20) = zero;
+                        *(s32 *)(widget + 0x20) = 0;
                     }
-                    *(s32 *)(bar + 0x28) = one;
+                    *(s32 *)(bar + 0x28) = 1;
                     break;
                 case 21:
                 case 22:
@@ -115,29 +113,29 @@ void func_02057ae4(void) {
                 if (*(u8 *)(data_02160204 + 0x11c) != 0) {
                     u16 val = *(u16 *)(actor + 0x34);
                     if (val == 100) {
-                        *(s32 *)(widget + 0x20) = one;
+                        *(s32 *)(widget + 0x20) = 1;
                     } else if ((s32)(j - 9) < (val % 100) / 9) {
-                        *(s32 *)(widget + 0x20) = one;
+                        *(s32 *)(widget + 0x20) = 1;
                     } else {
-                        *(s32 *)(widget + 0x20) = zero;
+                        *(s32 *)(widget + 0x20) = 0;
                     }
                 } else {
-                    *(s32 *)(widget + 0x20) = zero;
+                    *(s32 *)(widget + 0x20) = 0;
                 }
             }
             if (*(u8 *)(data_02160204 + 0x11c) == 0) {
                 if (j == 21) {
-                    *(s32 *)(widget + 0x20) = one;
+                    *(s32 *)(widget + 0x20) = 1;
                 }
                 if (j == 22) {
-                    *(s32 *)(widget + 0x20) = one;
+                    *(s32 *)(widget + 0x20) = 1;
                 }
             } else {
                 if (j == 21) {
-                    *(s32 *)(widget + 0x20) = zero;
+                    *(s32 *)(widget + 0x20) = 0;
                 }
                 if (j == 22) {
-                    *(s32 *)(widget + 0x20) = zero;
+                    *(s32 *)(widget + 0x20) = 0;
                 }
             }
         }

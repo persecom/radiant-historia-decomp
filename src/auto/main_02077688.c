@@ -3,7 +3,7 @@
 typedef struct { s32 x,y,z; } Vec_02077688;
 typedef struct { u8 *head; u8 *tail; u16 count,offset; } List_02077688;
 extern u8 *data_021600ac;
-extern u32 data_02155c3c,data_0216263c[3];
+extern u32 data_02155c3c,gLcgState[3];
 extern void *func_0210c594(u32,u32);
 extern u16 func_02043964(u16);
 extern u8 *func_02047820(u16);
@@ -16,11 +16,12 @@ extern u16 data_021626aa;
 extern s16 data_0213a394[];
 extern u16 data_02151fc8;
 extern u16 data_02151fca;
+#pragma push
 #pragma optimization_level 4
+#pragma opt_ldm_stm off
 void func_02077688(void) {
 List_02077688 a,b,c;
 Vec_02077688 pos,other;
-
 u16 ids[3]={0,0,0};
 s16 cell;
 s32 value;
@@ -99,51 +100,24 @@ shape=func_020d7c8c((u16)((*(u16*)(data_02160204+0x72)-1)/20+1),0,*(u16*)(node+1
 placed=0;
 if(value){
 if(cell==9){
-data_0216263c[0]=data_0216263c[1]*data_0216263c[0]+data_0216263c[2];
-cell=(u8)(u16)(((data_0216263c[0]>>16)*9)>>16);
+gLcgState[0]=gLcgState[1]*gLcgState[0]+gLcgState[2];
+cell=(u8)(u16)(((gLcgState[0]>>16)*9)>>16);
 }
 if(shape==99)cell=-1;
 if(cell!=-1){
 switch(shape){
-case 0:
-i=0;do{
-if(!occupied[cell]){occupied[cell]++;placed=1;}
-else cell=(s16)(cell+1)%9;
-i++;
-}while(i<=9 && !placed);break;
-case 1:
-i=0;do{
-if(!occupied[cell] && !occupied[cell+1] && cell%3!=2){occupied[cell]++;occupied[cell+1]++;placed=1;}
-else cell=(s16)(cell+1)%9;
-i++;
-}while(i<=9 && !placed);break;
-case 2:
-i=0;do{
-if(!occupied[cell] && !occupied[cell-3] && cell>=3){occupied[cell]++;occupied[cell-3]++;placed=1;}
-else cell=(s16)(cell+1)%9;
-i++;
-}while(i<=9 && !placed);break;
-case 3:
-i=0;do{
-if(cell>=3 && cell%3<2 && !occupied[cell] && !occupied[cell+1] && !occupied[cell-3] && !occupied[cell-2]){
-occupied[cell]++;occupied[cell-3]++;occupied[cell+1]++;occupied[cell-2]++;placed=1;
-}else cell=(s16)(cell+1)%9;
-i++;
-}while(i<=9 && !placed);break;
+case 0:i=0;do{if(!occupied[cell]){occupied[cell]++;placed=1;}else cell=(s16)(cell+1)%9;i++;}while(i<=9 && !placed);break;
+case 1:i=0;do{if(!occupied[cell] && !occupied[cell+1] && cell%3!=2){occupied[cell]++;occupied[cell+1]++;placed=1;}else cell=(s16)(cell+1)%9;i++;}while(i<=9 && !placed);break;
+case 2:i=0;do{if(!occupied[cell] && !occupied[cell-3] && cell>=3){occupied[cell]++;occupied[cell-3]++;placed=1;}else cell=(s16)(cell+1)%9;i++;}while(i<=9 && !placed);break;
+case 3:i=0;do{if(cell>=3 && cell%3<2 && !occupied[cell] && !occupied[cell+1] && !occupied[cell-3] && !occupied[cell-2]){occupied[cell]++;occupied[cell-3]++;occupied[cell+1]++;occupied[cell-2]++;placed=1;}else cell=(s16)(cell+1)%9;i++;}while(i<=9 && !placed);break;
 }
-if(placed){
-scan=func_0210c594(20,data_02155c3c);scan[0]=cell;*(u16*)(scan+2)=value-1;scan[16]=1;*(u16*)(scan+4)=*(u16*)(node+2);func_021167f0(result,scan);
-}
-}else if(shape==99){
-scan=func_0210c594(20,data_02155c3c);scan[0]=99;*(u16*)(scan+2)=value-1;scan[16]=1;*(u16*)(scan+4)=99;func_021167f0(result,scan);
-}
+if(placed){scan=func_0210c594(20,data_02155c3c);scan[0]=cell;*(u16*)(scan+2)=value-1;scan[16]=1;*(u16*)(scan+4)=*(u16*)(node+2);func_021167f0(result,scan);}
+}else if(shape==99){scan=func_0210c594(20,data_02155c3c);scan[0]=99;*(u16*)(scan+2)=value-1;scan[16]=1;*(u16*)(scan+4)=99;func_021167f0(result,scan);}
 }
 }
 func_021168f8(&c,node);if(node)func_0210c5dc(node);
 }else{
-if(total<9){
-scan=func_0210c594(20,data_02155c3c);scan[0]=0;*(u16*)(scan+2)=0;scan[16]=0;*(u16*)(scan+4)=*(u16*)(node+2);func_021167f0(result,scan);
-}
+if(total<9){scan=func_0210c594(20,data_02155c3c);scan[0]=0;*(u16*)(scan+2)=0;scan[16]=0;*(u16*)(scan+4)=*(u16*)(node+2);func_021167f0(result,scan);}
 total++;
 }
 }
@@ -153,5 +127,4 @@ for(node=b.head;node;node=next){next=*(u8**)(node+24);if(node)func_0210c5dc(node
 for(node=c.head;node;node=next){next=*(u8**)(node+24);if(node)func_0210c5dc(node);}
 *(List_02077688**)(data_02160204+0x6c)=result;
 }
-#pragma optimization_level 3
-#pragma opt_propagation off
+#pragma pop

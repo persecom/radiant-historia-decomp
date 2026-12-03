@@ -8,7 +8,7 @@ extern u8 *data_02160080;
 
 extern u8 *data_02160258;
 extern s32 data_02151fcc;
-extern u32 data_0216263c[3];
+extern u32 gLcgState[3];
 extern s32 func_02002404(s32, s32);
 extern void func_020dd810(void *, s32, s32);
 extern u8 *data_02160080;

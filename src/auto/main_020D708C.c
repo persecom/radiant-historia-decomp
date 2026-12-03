@@ -33,7 +33,7 @@ extern void func_021167f0(void*,void*);
 extern void func_021168f8(void*,void*);
 extern char data_02151454[],data_0215147c[],data_02151484[];
 extern char data_0215142c[];
-extern u32 data_0216263c[3];
+extern u32 gLcgState[3];
 extern void func_02005e80(void *, const char *, ...);
 extern void *func_021092d8(void *);
 extern int func_02092ab0(void *, int);
@@ -133,7 +133,7 @@ if(result<512) func_02109444(p);
 }
 }
 if(p) func_021093b0(p);
-{u32 next=data_0216263c[1]*data_0216263c[0]+data_0216263c[2]; data_0216263c[0]=next; roll=(u16)(((next>>16)*100)>>16);}
+{u32 next=gLcgState[1]*gLcgState[0]+gLcgState[2]; gLcgState[0]=next; roll=(u16)(((next>>16)*100)>>16);}
 if(roll==0 || roll>99) roll=10;
 total=0;
 for(i=0;i<=count;i++) {total+=weights[i]; if(roll<total) {chosen=(u16)i; break;}}

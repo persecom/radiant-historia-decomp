@@ -8,7 +8,7 @@
 #pragma pop
     extern void *func_02067698(u8 *, u16);
     extern u8 data_0213a394[];
-    extern u32 data_0216263c[3];
+    extern u32 gLcgState[3];
 
     typedef struct {
         s32 x;
@@ -36,8 +36,8 @@
 
 
 static inline u16 Random_02068ac4(u32 limit) {
-    u32 seed = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
-    data_0216263c[0] = seed;
+    u32 seed = gLcgState[1] * gLcgState[0] + gLcgState[2];
+    gLcgState[0] = seed;
     return (u16)(((seed >> 16) * limit) >> 16);
 }
 
@@ -50,9 +50,9 @@ static inline u16 Random_02068ac4(u32 limit) {
 void func_02068da0(u8 *arg0)
 {
     extern void *func_02067698(u8 *, u16);
-    extern u32 data_0216263c[3];
-    extern u8 data_0213a394[];
+    extern u32 gLcgState[3];
     extern u8 data_0213fcfc[];
+    extern u8 data_0213a394[];
 
     typedef struct {
         s8 x;
@@ -78,7 +78,7 @@ void func_02068da0(u8 *arg0)
 
     typedef struct {
         s32 x;
-        s32 y;
+        int y;
         u8 pad08[0x28];
         u16 timer;
         u16 timer2;
@@ -89,7 +89,7 @@ void func_02068da0(u8 *arg0)
 
     Effect *e = (Effect *)arg0;
     Particle *p;
-    s16 flipY;
+    register s16 flipY;
     s16 flipX;
     s32 depth = -0x10000;
     s32 zero = 0;
@@ -119,20 +119,20 @@ void func_02068da0(u8 *arg0)
             u32 seed;
             u32 multiplier;
             u32 increment;
-            u32 next;
+            unsigned next;
             s32 first;
-            s32 result;
+            unsigned int result;
             u16 random;
 
-            seed = data_0216263c[0];
-            multiplier = data_0216263c[1];
-            increment = data_0216263c[2];
+            seed = gLcgState[0];
+            multiplier = gLcgState[1];
+            increment = gLcgState[2];
 
             seed = seed * multiplier + increment;
             next = seed * multiplier + increment;
 
             first = (u16)(((seed >> 16) * 8) >> 16) - 4;
-            data_0216263c[0] = next;
+            gLcgState[0] = next;
 
             if (first >= 0) {
                 result = (s32)(u16)(((next >> 16) * 8) >> 16) - 4;
@@ -146,15 +146,15 @@ void func_02068da0(u8 *arg0)
 
             p->active = one;
 
-            seed = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
-            data_0216263c[0] = seed;
+            seed = gLcgState[1] * gLcgState[0] + gLcgState[2];
+            gLcgState[0] = seed;
 
             random = (u16)(((seed >> 16) * 28) >> 16);
 
             p->x = (random - 14) * 0x1000;
 
-            seed = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
-            data_0216263c[0] = seed;
+            seed = gLcgState[1] * gLcgState[0] + gLcgState[2];
+            gLcgState[0] = seed;
 
             random = (u16)(((seed >> 16) * 28) >> 16);
 
@@ -168,15 +168,15 @@ void func_02068da0(u8 *arg0)
             p->timer = 0;
             p->alpha = 31;
 
-            seed = data_0216263c[0];
-            multiplier = data_0216263c[1];
-            increment = data_0216263c[2];
+            seed = gLcgState[0];
+            multiplier = gLcgState[1];
+            increment = gLcgState[2];
 
             seed = seed * multiplier + increment;
             next = seed * multiplier + increment;
 
             first = (u16)(((seed >> 16) * 2) >> 16) - 1;
-            data_0216263c[0] = next;
+            gLcgState[0] = (unsigned short)next;
 
             if (first >= 0) {
                 result = (s32)(u16)(((next >> 16) * 2) >> 16) - 1;
@@ -184,19 +184,19 @@ void func_02068da0(u8 *arg0)
                 result = -((s32)(u16)(((next >> 16) * 2) >> 16) - 1);
             }
 
-            if (result != 0) {
+            if (result) {
                 p->scaleX *= flipX;
             }
 
-            seed = data_0216263c[0];
-            multiplier = data_0216263c[1];
-            increment = data_0216263c[2];
+            seed = gLcgState[0];
+            multiplier = gLcgState[1];
+            increment = gLcgState[2];
 
             seed = seed * multiplier + increment;
             next = seed * multiplier + increment;
 
             first = (u16)(((seed >> 16) * 2) >> 16) - 1;
-            data_0216263c[0] = next;
+            gLcgState[0] = (unsigned short)next;
 
             if (first >= 0) {
                 result = (s32)(u16)(((next >> 16) * 2) >> 16) - 1;
@@ -236,7 +236,7 @@ void func_02068da0(u8 *arg0)
 
     {
         Pair directions[4];
-        u32 count = 4;
+        unsigned long count = 4;
         u8 *dst = (u8 *)directions;
         const u8 *src = data_0213fcfc;
         s16 (*trig)[2];
@@ -246,8 +246,8 @@ void func_02068da0(u8 *arg0)
             u8 y = src[1];
             u8 x = src[0];
 
-            src += 2;
             dst[1] = y;
+            src += 2;
             dst[0] = x;
             dst += 2;
         } while (--count != 0);
@@ -287,7 +287,7 @@ void func_02068da0(u8 *arg0)
 
             absY = p->fxScaleY;
 
-            if (absY < 0) {
+            if (0 > absY) {
                 absY = -absY;
             }
 
@@ -302,7 +302,7 @@ void func_02068da0(u8 *arg0)
         }
     }
 
-    e->timer++;
+    e->timer += 1;
 
     if (e->timer >= 0x40) {
         e->finished = 1;

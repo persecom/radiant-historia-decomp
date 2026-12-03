@@ -4,7 +4,7 @@
 extern u8 *data_02160244;
 extern u8 *data_02160258;
 extern u8 *data_02160a74;
-extern volatile u32 data_0216263c[3];
+extern volatile u32 gLcgState[3];
 extern u8 *data_02160080;
 extern u8 *data_02160a6c;
 extern void func_020d3c98(s32);
@@ -128,8 +128,8 @@ void func_02062578(void) {
                 if ((*(u8 **)(obj + 0x118))[0] == 1) {
                     func_02096504(*(void **)(e + 0x14), zero, (u16)index, zero);
                     if (*(u32 *)(*(u8 **)(obj + 0x118) + 0x78) & 4) {
-                        data_0216263c[0] = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
-                        if ((u16)(((data_0216263c[0] >> 16) * 100) >> 16) < 0x19) {
+                        gLcgState[0] = gLcgState[1] * gLcgState[0] + gLcgState[2];
+                        if ((u16)(((gLcgState[0] >> 16) * 100) >> 16) < 0x19) {
                             *(u16 *)(e + 0xe) |= 0x200;
                             continue;
                         }

@@ -34,11 +34,11 @@ typedef struct {
     s32 z;
 } VecFx32;
 
-extern u32 data_0216263c[3];
+extern u32 gLcgState[3];
 
 static inline u16 rand_range_02107e4c(u16 max) {
-    u32 x = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
-    data_0216263c[0] = x;
+    u32 x = gLcgState[1] * gLcgState[0] + gLcgState[2];
+    gLcgState[0] = x;
     if (max == 0) {
         return (u16)(x >> 16);
     }

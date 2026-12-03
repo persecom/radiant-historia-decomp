@@ -20,9 +20,9 @@ case 0x72:case 0x73:case 0x82:case 0x83:case 0x84:case 0x8e:case 0x8f:case 0x90:
           if(((u8 *)(data_02160204))[(0x140)]==0)((u8 *)(data_02160204))[(0x140)]=1;
           node=func_020d3e60(((u8 *)(data_02160204))[(0x140)]);chance=(s16)(((*(s16 *)((u8 *)(arg1)+(8)))+(*(s32 *)((u8 *)(src)+(0x30)))/5)*10);if(chance>1000)chance=1000;bonus=chance*(*(u16 *)((u8 *)(node)+(4)))/1000;items=(*(u8 **)((u8 *)(dst)+(0x88)));
           if(items){if((*(u16 *)((u8 *)(items)+(0)))==0&&(*(u16 *)((u8 *)(items)+(2)))==0){((u8 *)(data_02160244))[(0x16c)]|=4;break;}
-              roll=(s16)(((u16)((((data_0216263c[0]=data_0216263c[1]*data_0216263c[0]+data_0216263c[2])>>16)*(100))>>16))+1);if(roll>=100)roll=100;limit=(*(u16 *)((u8 *)(items)+(4)))*(bonus+1000)/1000;
+              roll=(s16)(((u16)((((gLcgState[0]=gLcgState[1]*gLcgState[0]+gLcgState[2])>>16)*(100))>>16))+1);if(roll>=100)roll=100;limit=(*(u16 *)((u8 *)(items)+(4)))*(bonus+1000)/1000;
               if((*(u16 *)((u8 *)(items)+(0)))&&roll<=limit){func_020de2a8((*(u8 **)((u8 *)(data_02160204)+(0x10c))),(*(u16 *)((u8 *)(items)+(0))),1);(*(u16 *)((u8 *)(items)+(0)))=0;got=1;}
-              roll=(s16)(((u16)((((data_0216263c[0]=data_0216263c[1]*data_0216263c[0]+data_0216263c[2])>>16)*(100))>>16))+1);if(roll>=100)roll=100;limit=(*(u16 *)((u8 *)(items)+(6)))*(bonus+1000)/1000;
+              roll=(s16)(((u16)((((gLcgState[0]=gLcgState[1]*gLcgState[0]+gLcgState[2])>>16)*(100))>>16))+1);if(roll>=100)roll=100;limit=(*(u16 *)((u8 *)(items)+(6)))*(bonus+1000)/1000;
               if(!got&&(*(u16 *)((u8 *)(items)+(2)))&&roll<=limit){func_020de2a8((*(u8 **)((u8 *)(data_02160204)+(0x10c))),(*(u16 *)((u8 *)(items)+(2))),1);(*(u16 *)((u8 *)(items)+(2)))=0;got=1;}
               if(got)((u8 *)(data_02160244))[(0x16c)]|=1;else ((u8 *)(data_02160244))[(0x16c)]|=2;
           }else ((u8 *)(data_02160244))[(0x16c)]|=4;}break;

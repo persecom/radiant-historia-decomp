@@ -9,7 +9,7 @@
 #pragma pop
     extern void *func_02067698(u8 *, u16);
     extern u8 data_0213a394[];
-    extern u32 data_0216263c[3];
+    extern u32 gLcgState[3];
 
     typedef struct {
         s32 x;
@@ -37,8 +37,8 @@
 
 
 static inline u16 Random_02068ac4(u32 limit) {
-    u32 seed = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
-    data_0216263c[0] = seed;
+    u32 seed = gLcgState[1] * gLcgState[0] + gLcgState[2];
+    gLcgState[0] = seed;
     return (u16)(((seed >> 16) * limit) >> 16);
 }
 
@@ -83,10 +83,10 @@ void func_02068ac4(u8 *arg0)
 
                     p->x = (random - 16) * 0x1000;
 
-                    seed = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
+                    seed = gLcgState[1] * gLcgState[0] + gLcgState[2];
 
                     random = (u16)(((seed >> 16) * 32) >> 16);
-                    data_0216263c[0] = seed;
+                    gLcgState[0] = seed;
 
                     p->y = anchor->y + (random - 16) * 0x1000;
                     p->z = depth;
@@ -151,25 +151,25 @@ void func_02068ac4(u8 *arg0)
                 u32 seed;
                 u16 random;
 
-                seed = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
+                seed = gLcgState[1] * gLcgState[0] + gLcgState[2];
 
                 random = (u16)(((seed >> 16) * 5) >> 16);
-                data_0216263c[0] = seed;
+                gLcgState[0] = seed;
 
                 if (random == 0) {
                     p->active = 1;
                     p->phase = initialScale;
 
-                    seed = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
+                    seed = gLcgState[1] * gLcgState[0] + gLcgState[2];
 
                     random = (u16)(((seed >> 16) * range) >> 16);
-                    data_0216263c[0] = seed;
+                    gLcgState[0] = seed;
 
                     p->x = (random - 18) * 0x1000;
 
-                    seed = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
+                    seed = gLcgState[1] * gLcgState[0] + gLcgState[2];
 
-                    data_0216263c[0] = seed;
+                    gLcgState[0] = seed;
                     random = (u16)(((seed >> 16) * 16) >> 16);
 
                     p->y = anchor->y + random * 0x1000;

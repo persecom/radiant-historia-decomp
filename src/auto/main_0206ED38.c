@@ -4,7 +4,7 @@
 void func_0206ed38(void)
 {
     extern u8 *data_021600e8;
-    extern u32 data_0216263c[3];
+    extern u32 gLcgState[3];
     extern u16 data_02140990[], data_02140bc0[], data_02140ae0[];
     extern u16 data_02140980[], data_02140a28[], data_02140a4c[];
     extern u8 data_02140970[];
@@ -204,7 +204,7 @@ void func_0206ed38(void)
     { const u16 *src = (const u16 *)data_02140a70; u16 *dst = (u16 *)&t0a70; u32 n = sizeof(Triples8) / 4; if (sizeof(Triples8) >= 16) { do { dst[1] = src[1]; *dst = *src; src += 2; dst += 2; } while (--n); } else t0a70 = *(const Triples8 *)data_02140a70; }
     { const u16 *src = (const u16 *)data_02140b20; u16 *dst = (u16 *)&t0b20; u32 n = sizeof(Poses8) / 4; if (sizeof(Poses8) >= 16) { do { dst[1] = src[1]; *dst = *src; src += 2; dst += 2; } while (--n); } else t0b20 = *(const Poses8 *)data_02140b20; }
     { const u16 *src = (const u16 *)data_02140b70; u16 *dst = (u16 *)&t0b70; u32 n = sizeof(Poses8) / 4; if (sizeof(Poses8) >= 16) { do { dst[1] = src[1]; *dst = *src; src += 2; dst += 2; } while (--n); } else t0b70 = *(const Poses8 *)data_02140b70; }
-    rng = data_0216263c;
+    rng = gLcgState;
 
     do {
         next = e->next;

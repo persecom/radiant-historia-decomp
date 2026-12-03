@@ -33,7 +33,7 @@
   extern void func_020d09d8(u8 *);
   extern void func_020dde88(u8 *);
   u8 *new_var2;
-  extern u32 data_0216263c[3];
+  extern u32 gLcgState[3];
   extern u8 *data_02160204;
   extern u8 *data_02160244;
   extern u8 *data_02160a6c;
@@ -102,15 +102,15 @@
       {
         break;
       }
-      value = ((((*((s16 *) (((u8 *) arg1) + 6))) + (((*((s16 *) (((u8 *) src) + 0x2c))) * 150) / 100)) + ((*((s16 *) (((u8 *) src) + 0x34))) * 5)) * (((s32) ((u16) ((((data_0216263c[0] = (data_0216263c[1] * data_0216263c[0]) + data_0216263c[2]) >> 16) * 4) >> 16))) + 98)) / 100;
+      value = ((((*((s16 *) (((u8 *) arg1) + 6))) + (((*((s16 *) (((u8 *) src) + 0x2c))) * 150) / 100)) + ((*((s16 *) (((u8 *) src) + 0x34))) * 5)) * (((s32) ((u16) ((((gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2]) >> 16) * 4) >> 16))) + 98)) / 100;
       cap = *((s16 *) (((u8 *) arg1) + 8));
       if (value >= cap)
       {
-        value = (cap * (((s32) ((u16) ((((data_0216263c[0] = (data_0216263c[1] * data_0216263c[0]) + data_0216263c[2]) >> 16) * 4) >> 16))) + 98)) / 100;
+        value = (cap * (((s32) ((u16) ((((gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2]) >> 16) * 4) >> 16))) + 98)) / 100;
       }
       else
       {
-        value = (value * (((s32) ((u16) ((((data_0216263c[0] = (data_0216263c[1] * data_0216263c[0]) + data_0216263c[2]) >> 16) * 4) >> 16))) + 98)) / 100;
+        value = (value * (((s32) ((u16) ((((gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2]) >> 16) * 4) >> 16))) + 98)) / 100;
       }
       *((s32 *) (((u8 *) dst) + 4)) += value;
       if ((*((s32 *) (((u8 *) dst) + 8))) < (*((s32 *) (((u8 *) dst) + 4))))
@@ -136,15 +136,15 @@
       {
         break;
       }
-      value = ((((*((s16 *) (((u8 *) arg1) + 6))) + ((*((s16 *) (((u8 *) src) + 0x2c))) / 20)) + ((*((s16 *) (((u8 *) src) + 0x34))) / 5)) * (((s32) ((u16) ((((data_0216263c[0] = (data_0216263c[1] * data_0216263c[0]) + data_0216263c[2]) >> 16) * 4) >> 16))) + 98)) / 100;
+      value = ((((*((s16 *) (((u8 *) arg1) + 6))) + ((*((s16 *) (((u8 *) src) + 0x2c))) / 20)) + ((*((s16 *) (((u8 *) src) + 0x34))) / 5)) * (((s32) ((u16) ((((gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2]) >> 16) * 4) >> 16))) + 98)) / 100;
       cap = *((s16 *) (((u8 *) arg1) + 8));
       if (value >= cap)
       {
-        value = (cap * (((s32) ((u16) ((((data_0216263c[0] = (data_0216263c[1] * data_0216263c[0]) + data_0216263c[2]) >> 16) * 4) >> 16))) + 98)) / 100;
+        value = (cap * (((s32) ((u16) ((((gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2]) >> 16) * 4) >> 16))) + 98)) / 100;
       }
       else
       {
-        value = (value * (((s32) ((u16) ((((data_0216263c[0] = (data_0216263c[1] * data_0216263c[0]) + data_0216263c[2]) >> 16) * 4) >> 16))) + 98)) / 100;
+        value = (value * (((s32) ((u16) ((((gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2]) >> 16) * 4) >> 16))) + 98)) / 100;
       }
       *((s16 *) (((u8 *) dst) + 0xc)) += (s16) value;
       if ((*((s16 *) (((u8 *) dst) + 0xe))) < (*((s16 *) (((u8 *) dst) + 0xc))))
@@ -165,15 +165,15 @@
       {
         break;
       }
-      value = ((((*((s16 *) (((u8 *) arg1) + 6))) + ((*((s16 *) (((u8 *) src) + 0x2c))) / 50)) + ((*((s16 *) (((u8 *) src) + 0x34))) / 10)) * (((s32) ((u16) ((((data_0216263c[0] = (data_0216263c[1] * data_0216263c[0]) + data_0216263c[2]) >> 16) * 4) >> 16))) + 98)) / 100;
+      value = ((((*((s16 *) (((u8 *) arg1) + 6))) + ((*((s16 *) (((u8 *) src) + 0x2c))) / 50)) + ((*((s16 *) (((u8 *) src) + 0x34))) / 10)) * (((s32) ((u16) ((((gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2]) >> 16) * 4) >> 16))) + 98)) / 100;
       cap = *((s16 *) (((u8 *) arg1) + 8));
       if (value >= cap)
       {
-        value = (cap * (((s32) ((u16) ((((data_0216263c[0] = (data_0216263c[1] * data_0216263c[0]) + data_0216263c[2]) >> 16) * 4) >> 16))) + 98)) / 100;
+        value = (cap * (((s32) ((u16) ((((gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2]) >> 16) * 4) >> 16))) + 98)) / 100;
       }
       else
       {
-        value = (value * (((s32) ((u16) ((((data_0216263c[0] = (data_0216263c[1] * data_0216263c[0]) + data_0216263c[2]) >> 16) * 4) >> 16))) + 98)) / 100;
+        value = (value * (((s32) ((u16) ((((gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2]) >> 16) * 4) >> 16))) + 98)) / 100;
       }
       if (op == 0x67)
       {
@@ -276,15 +276,15 @@
       {
         break;
       }
-      value = ((((*((s16 *) (((u8 *) arg1) + 6))) + ((*((s16 *) (((u8 *) src) + 0x2c))) / 50)) + ((*((s16 *) (((u8 *) src) + 0x34))) / 10)) * (((s32) ((u16) ((((data_0216263c[0] = (data_0216263c[1] * data_0216263c[0]) + data_0216263c[2]) >> 16) * 4) >> 16))) + 98)) / 100;
+      value = ((((*((s16 *) (((u8 *) arg1) + 6))) + ((*((s16 *) (((u8 *) src) + 0x2c))) / 50)) + ((*((s16 *) (((u8 *) src) + 0x34))) / 10)) * (((s32) ((u16) ((((gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2]) >> 16) * 4) >> 16))) + 98)) / 100;
       cap = *((s16 *) (((u8 *) arg1) + 8));
       if (value >= cap)
       {
-        value = (cap * (((s32) ((u16) ((((data_0216263c[0] = (data_0216263c[1] * data_0216263c[0]) + data_0216263c[2]) >> 16) * 4) >> 16))) + 98)) / 100;
+        value = (cap * (((s32) ((u16) ((((gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2]) >> 16) * 4) >> 16))) + 98)) / 100;
       }
       else
       {
-        value = (value * (((s32) ((u16) ((((data_0216263c[0] = (data_0216263c[1] * data_0216263c[0]) + data_0216263c[2]) >> 16) * 4) >> 16))) + 98)) / 100;
+        value = (value * (((s32) ((u16) ((((gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2]) >> 16) * 4) >> 16))) + 98)) / 100;
       }
       func_02025f84(b, 0x89);
       func_020da8a4(b);
@@ -349,7 +349,7 @@
         chance = 100;
       }
       bits = 0;
-      if (((s32) ((u16) ((((data_0216263c[0] = (data_0216263c[1] * data_0216263c[0]) + data_0216263c[2]) >> 16) * 100) >> 16))) < chance)
+      if (((s32) ((u16) ((((gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2]) >> 16) * 100) >> 16))) < chance)
       {
         bits |= 1;
       }
@@ -379,7 +379,7 @@
         chance = 100;
       }
       bits = 0;
-      if (chance > ((s32) ((u16) ((((data_0216263c[0] = (data_0216263c[1] * data_0216263c[0]) + data_0216263c[2]) >> 16) * 100) >> 16))))
+      if (chance > ((s32) ((u16) ((((gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2]) >> 16) * 100) >> 16))))
       {
         bits |= 1;
       }
@@ -551,7 +551,7 @@
             ((u8 *) data_02160244)[0x16c] |= 4;
             break;
           }
-          roll = (s16) (((u16) ((((data_0216263c[0] = (data_0216263c[1] * data_0216263c[0]) + data_0216263c[2]) >> 16) * 100) >> 16)) + 1);
+          roll = (s16) (((u16) ((((gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2]) >> 16) * 100) >> 16)) + 1);
           if (roll >= 100)
           {
             roll = 100;
@@ -563,7 +563,7 @@
             *((u16 *) (((u8 *) items) + 0)) = 0;
             got = 1;
           }
-          roll = (s16) (((u16) ((((data_0216263c[0] = (data_0216263c[1] * data_0216263c[0]) + data_0216263c[2]) >> 16) * 100) >> 16)) + 1);
+          roll = (s16) (((u16) ((((gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2]) >> 16) * 100) >> 16)) + 1);
           if (roll >= 100)
           {
             roll = 100;
@@ -642,7 +642,7 @@
           chance = 100;
         }
         chance = (s16) (chance - ((resist * 10) + (func_020db864(b, 0, 3) / 5)));
-        if (((s32) ((u16) ((((data_0216263c[0] = (data_0216263c[1] * data_0216263c[0]) + data_0216263c[2]) >> 16) * 100) >> 16))) < chance)
+        if (((s32) ((u16) ((((gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2]) >> 16) * 100) >> 16))) < chance)
         {
           bits |= 1;
         }
@@ -768,7 +768,7 @@
           chance = 100;
         }
         chance = (s16) (chance - ((resist * 10) + (func_020db864(b, 0, 3) / 5)));
-        if (((s32) ((u16) ((((data_0216263c[0] = (data_0216263c[1] * data_0216263c[0]) + data_0216263c[2]) >> 16) * 100) >> 16))) < chance)
+        if (((s32) ((u16) ((((gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2]) >> 16) * 100) >> 16))) < chance)
         {
           bits |= 1;
         }
@@ -1265,7 +1265,7 @@
         func_02032ff8(b, 1);
       }
       ;
-      value = (((*((s16 *) (((u8 *) src) + 0x34))) * 5) * (((s32) ((u16) ((((data_0216263c[0] = (data_0216263c[1] * data_0216263c[0]) + data_0216263c[2]) >> 16) * 4) >> 16))) + 98)) / 100;
+      value = (((*((s16 *) (((u8 *) src) + 0x34))) * 5) * (((s32) ((u16) ((((gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2]) >> 16) * 4) >> 16))) + 98)) / 100;
       *((s32 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 4)) += value;
       if ((*((s32 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 8))) < (*((s32 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 4))))
       {
@@ -1352,7 +1352,7 @@
           chance = 100;
         }
         chance = (s16) (chance - ((resist * 10) + (func_020db864(b, 0, 3) / 5)));
-        if (((s32) ((u16) ((((data_0216263c[0] = (data_0216263c[1] * data_0216263c[0]) + data_0216263c[2]) >> 16) * 100) >> 16))) < chance)
+        if (((s32) ((u16) ((((gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2]) >> 16) * 100) >> 16))) < chance)
         {
           bits |= 1;
         }

@@ -4,7 +4,7 @@
     extern void *func_02067698(u8 *, u16);
     extern u8 data_0213fd14[];
     extern u8 data_0213fd1c[];
-    extern u32 data_0216263c[3];
+    extern u32 gLcgState[3];
 
     typedef struct {
         s8 x;
@@ -51,8 +51,8 @@ static inline void Spawn_02067de0(Particle *p, const Spawn *entry, const Pair *d
  p->x=x*4096; p->y=y*4096;
 }
 static inline u16 Random_02067de0(u32 limit) {
-    u32 seed=data_0216263c[1]*data_0216263c[0]+data_0216263c[2];
-    data_0216263c[0]=seed;
+    u32 seed=gLcgState[1]*gLcgState[0]+gLcgState[2];
+    gLcgState[0]=seed;
     return (u16)(((seed>>16)*limit)>>16);
 }
 extern u8 *data_021600e8;

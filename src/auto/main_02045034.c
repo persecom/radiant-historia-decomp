@@ -1,6 +1,6 @@
 /* 16 functions from 0x020447A4 to 0x020451FC (main), found by ds-decomp. */
 #include "common.h"
-extern u32 data_0216263c[3];
+extern u32 gLcgState[3];
 extern u8 *data_0216009c;
 extern u8 *data_02155984;
 extern void func_02108c24(s32,s32);
@@ -13,9 +13,9 @@ extern void func_0207c124(void);
 extern void func_0203d970(void *);
 extern void func_0203df40(void *);
 static inline u16 random_4487c(u16 max) {
- u32 seed=data_0216263c[1]*data_0216263c[0]+data_0216263c[2];
+ u32 seed=gLcgState[1]*gLcgState[0]+gLcgState[2];
  u32 value;
- data_0216263c[0]=seed;
+ gLcgState[0]=seed;
  value=seed>>16;
  if(max) value=(value*max)>>16;
  return value;
@@ -84,6 +84,8 @@ extern void func_02045800(void);
 #pragma optimization_level 3
 
 #pragma push
+#pragma optimization_level 3
+#pragma push
 #pragma optimization_level 4
 s32 func_02045034(void) {
 u8 *obj=NULL,*state;
@@ -93,8 +95,8 @@ data_02162870[0]=0;data_02162868[0]=1;data_0216bf84=0;
 func_0210968c(3,-16,1);func_02109790(3);func_020451fc();
 state=(u8 *)func_02044f70();
 if(state) {
-if(*(s32 *)(state+4)==2000)obj=func_020f52dc(data_021600b8,100,2000);
-else if(*(s32 *)(state+4)==2001)obj=func_020f52dc(data_021600b8,100,2001);
+if(*(s32 *)(state+4)==0x7d0)obj=func_020f52dc(data_021600b8,100,0x7d0);
+else if(*(s32 *)(state+4)==0x7d1)obj=func_020f52dc(data_021600b8,100,0x7d1);
 if(obj)for(;;){if(*(s32 *)(*(u8 **)(obj+20)+8)!=0)break;func_0210dc88();}
 func_02108c24(0,0);func_02108c24(1,0);
 }
@@ -116,4 +118,5 @@ func_02045b44();func_02045a78();func_02044f48();func_0210dc88();
 data_02162868[0]=0;
 return result;
 }
+#pragma pop
 #pragma pop

@@ -3,7 +3,7 @@
 
     extern void *func_02067698(u8 *, u16);
     extern u8 data_0213fcf4[];
-    extern u32 data_0216263c[3];
+    extern u32 gLcgState[3];
 
     typedef struct {
         s8 x;

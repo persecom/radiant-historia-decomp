@@ -15,11 +15,11 @@ static inline u32 random_02078e1c(u32 limit) {
     data_02162658[0] = value;
     return (u32)(((u64)(u32)(value >> 32) * limit) >> 32);
 }
-extern u32 data_0216263c[3];
+extern u32 gLcgState[3];
 extern u32 data_0216244c[43];
 extern u64 data_02162658[3];
 extern void func_0206e8f0(u32, void *, u32);
-extern u32 data_0216263c[3];
+extern u32 gLcgState[3];
 extern u32 data_0216244c[43];
 extern u64 data_02162658[3];
 extern void func_0206e8f0(u32, void *, u32);
@@ -81,13 +81,13 @@ if(*(u16 *)((u8 *)data_021600bc+0x84)!=0) return;
 x=data_0213a394[1];z=data_0213a394[0];
 for(i=0;i<24;i++) {
 p=func_0210c594(0x34,data_02155c3c);
-v=data_0216263c[1]*data_0216263c[0]+data_0216263c[2];
-data_0216263c[0]=v;
+v=gLcgState[1]*gLcgState[0]+gLcgState[2];
+gLcgState[0]=v;
 r=((v>>16)*29)>>16;
 *(s32 *)(p)=((r*32)+16)<<12;
 *(s32 *)(p+4)=4096;
-v=data_0216263c[1]*data_0216263c[0]+data_0216263c[2];
-data_0216263c[0]=v;
+v=gLcgState[1]*gLcgState[0]+gLcgState[2];
+gLcgState[0]=v;
 r=((v>>16)*69)>>16;
 *(s32 *)(p+8)=((r*32)+16)<<12;
 p[0x1c]|=1;
@@ -137,8 +137,8 @@ void func_02078a40(void) {
         u8 *obj = *(u8 **)(node + 0x28);
         if (obj != NULL) {
             if (node[0x1c] & 1) {
-                u32 v = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
-                data_0216263c[0] = v;
+                u32 v = gLcgState[1] * gLcgState[0] + gLcgState[2];
+                gLcgState[0] = v;
                 if ((u16)(((v >> 16) * 0x80) >> 16) == 0) {
                     func_020477dc(obj, 0xd, 0);
                     *(Vec3_02078d8c *)obj = *(Vec3_02078d8c *)data_0216244c;
@@ -223,9 +223,9 @@ s32 func_02078d8c(Obj_02078d8c *obj, s32 arg1) {
 void func_02078e1c(void) {
 u8 i;
 for(i=0;i<8;i++) {
-u32 x=data_0216263c[1]*data_0216263c[0]+data_0216263c[2];
+u32 x=gLcgState[1]*gLcgState[0]+gLcgState[2];
 u16 r;
-data_0216263c[0]=x;
+gLcgState[0]=x;
 r=((x>>16)*8)>>16;
 if(r-4==0) {
 Vec3_02078d8c v=*(Vec3_02078d8c *)data_0216244c;
@@ -242,10 +242,10 @@ func_0206e8f0(0x77,&v,2);
 void func_02078f58(void) {
 u8 i;
 for(i=0;i<8;i++) {
-u32 x=data_0216263c[1]*data_0216263c[0]+data_0216263c[2];
+u32 x=gLcgState[1]*gLcgState[0]+gLcgState[2];
 u16 r;
 Vec3_02078d8c v;
-data_0216263c[0]=x;
+gLcgState[0]=x;
 r=((x>>16)*4)>>16;
 switch((s32)r-2) {
 case 0:
@@ -262,13 +262,13 @@ break;
 }
 }
 
-extern u32 data_0216263c[3];
+extern u32 gLcgState[3];
 extern u32 data_0216244c[43];
 extern u64 data_02162658[3];
 extern void func_0206e8f0(u32, void *, u32);
 void func_02079094(void){
-u32 x=data_0216263c[1]*data_0216263c[0]+data_0216263c[2];u16 r;Vec3_02078d8c v;s32 dx,dz;
-data_0216263c[0]=x;
+u32 x=gLcgState[1]*gLcgState[0]+gLcgState[2];u16 r;Vec3_02078d8c v;s32 dx,dz;
+gLcgState[0]=x;
 r=((x>>16)*5)>>16;
 if(r!=0)return;
 v=*(Vec3_02078d8c *)data_0216244c;

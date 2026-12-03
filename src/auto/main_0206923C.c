@@ -6,7 +6,7 @@
 void func_0206923c(u8 *arg0)
 {
     extern void *func_02067698(u8 *, u16);
-    extern u32 data_0216263c[3];
+    extern u32 gLcgState[3];
     extern u8 data_0213a394[];
 
     typedef struct {
@@ -48,8 +48,8 @@ void func_0206923c(u8 *arg0)
     u16 phase = e->phase;
 
 #define RH_RANDOM(n) \
-    ((u16)((((data_0216263c[0] = data_0216263c[1] * data_0216263c[0] \
-    + data_0216263c[2]) >> 16) * (n)) >> 16))
+    ((u16)((((gLcgState[0] = gLcgState[1] * gLcgState[0] \
+    + gLcgState[2]) >> 16) * (n)) >> 16))
 
     switch (phase) {
     case 0:
@@ -66,11 +66,11 @@ void func_0206923c(u8 *arg0)
                 u32 seed;
                 u32 value;
 
-                seed = data_0216263c[1] * data_0216263c[0]
-                    + data_0216263c[2];
+                seed = gLcgState[1] * gLcgState[0]
+                    + gLcgState[2];
                 value = (seed >> 16) * 40;
 
-                data_0216263c[0] = seed;
+                gLcgState[0] = seed;
 
                 p->timer = value >> 16;
             }
@@ -324,7 +324,7 @@ void func_0206923c(u8 *arg0)
 #pragma pop
     extern void *func_02067698(u8 *, u16);
     extern u8 data_0213fcf4[];
-    extern u32 data_0216263c[3];
+    extern u32 gLcgState[3];
 
     typedef struct {
         s8 x;
@@ -467,41 +467,41 @@ void func_020698e0(u8 *arg0)
                 s32 offset;
                 s32 spawn;
 
-                seed = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
+                seed = gLcgState[1] * gLcgState[0] + gLcgState[2];
 
                 random = (u16)(((seed >> 16) * 4) >> 16);
-                data_0216263c[0] = seed;
+                gLcgState[0] = seed;
 
                 spawn = random - 2;
 
                 if (spawn == 0 && e->frame < 0x20) {
                     p->active = active;
 
-                    seed = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
+                    seed = gLcgState[1] * gLcgState[0] + gLcgState[2];
 
                     random = (u16)(((seed >> 16) * 48) >> 16);
                     offset = random - 24;
 
-                    data_0216263c[0] = seed;
+                    gLcgState[0] = seed;
 
                     p->x = offset * 0x1000;
 
-                    seed = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
+                    seed = gLcgState[1] * gLcgState[0] + gLcgState[2];
 
                     random = (u16)(
                         ((seed >> 16) * positionRange) >> 16);
                     offset = random - 24;
 
-                    data_0216263c[0] = seed;
+                    gLcgState[0] = seed;
 
                     p->y = offset * 0x1000;
 
-                    seed = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
+                    seed = gLcgState[1] * gLcgState[0] + gLcgState[2];
 
                     random = (u16)(
                         ((seed >> 16) * speedRange) >> 16);
 
-                    data_0216263c[0] = seed;
+                    gLcgState[0] = seed;
 
                     p->speed = random + 86;
                 }
@@ -517,7 +517,7 @@ void func_020698e0(u8 *arg0)
 void func_02069c00(u8 *arg0)
 {
     extern void *func_02067698(u8 *, u16);
-    extern u32 data_0216263c[3];
+    extern u32 gLcgState[3];
 
     typedef struct {
         s32 x;
@@ -550,7 +550,7 @@ void func_02069c00(u8 *arg0)
     Particle *p;
 
 #define RH_RANDOM(n) \
-    ((u16)((((data_0216263c[0] = data_0216263c[1] * data_0216263c[0] + data_0216263c[2]) >> 16) * (n)) >> 16))
+    ((u16)((((gLcgState[0] = gLcgState[1] * gLcgState[0] + gLcgState[2]) >> 16) * (n)) >> 16))
 
 #define RH_ABS(x) ((x) >= 0 ? (x) : -(x))
 

@@ -63,7 +63,7 @@ extern void func_020ddd5c(u8 *);
 extern u8 *func_020c0924(void);
 extern void func_020dde88(u8 *);
 typedef struct { u32 x, mul, add; } RandCtx_020c17bc;
-extern RandCtx_020c17bc data_0216263c;
+extern RandCtx_020c17bc gLcgState;
 extern s16 data_0213c394[];
 u32 *func_020c1370(int a, u32 *pos, int id, int variant, int arg) {
 int size;
@@ -258,11 +258,11 @@ u8 *func_020c17bc(s32 *pos, s32 id, u16 arg2, u8 arg3, s16 arg4) {
         if (arg3 == 2) {
             u32 r;
             *(s32 *)(p + 0x78) = 0x14;
-            data_0216263c.x = data_0216263c.mul * data_0216263c.x + data_0216263c.add;
-            r = (u16)(((data_0216263c.x >> 16) * 0xf0) >> 16);
+            gLcgState.x = gLcgState.mul * gLcgState.x + gLcgState.add;
+            r = (u16)(((gLcgState.x >> 16) * 0xf0) >> 16);
             *(s32 *)(p + 0) = r + 10;
-            data_0216263c.x = data_0216263c.mul * data_0216263c.x + data_0216263c.add;
-            r = (u16)(((data_0216263c.x >> 16) * 0xc8) >> 16);
+            gLcgState.x = gLcgState.mul * gLcgState.x + gLcgState.add;
+            r = (u16)(((gLcgState.x >> 16) * 0xc8) >> 16);
             tmp = -(s32)(r + 10);
             goto store_tmp;
         } else if (arg3 == 5 || arg3 == 6) {

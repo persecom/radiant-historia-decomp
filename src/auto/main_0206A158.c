@@ -13,7 +13,7 @@ extern void func_021167f0(void *, void *);
 void func_0206a158(u8 *arg0)
 {
     extern void *func_02067698(u8 *, u16);
-    extern u32 data_0216263c[3];
+    extern u32 gLcgState[3];
     extern u16 data_0213fcec[];
 
     typedef struct {
@@ -51,7 +51,7 @@ void func_0206a158(u8 *arg0)
     Effect *e = (Effect *)arg0;
 
 #define RH_RANDOM(n) \
-    ((u16)((((data_0216263c[0] = data_0216263c[1] * data_0216263c[0] + data_0216263c[2]) >> 16) * (n)) >> 16))
+    ((u16)((((gLcgState[0] = gLcgState[1] * gLcgState[0] + gLcgState[2]) >> 16) * (n)) >> 16))
 
 #define RH_ABS(x) ((x) >= 0 ? (x) : -(x))
 

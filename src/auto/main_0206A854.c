@@ -2,7 +2,7 @@
 #include "common.h"
 
     extern void *func_02067698(u8 *, u16);
-    extern u32 data_0216263c[3];
+    extern u32 gLcgState[3];
 
     typedef struct {
         s32 x;
@@ -46,7 +46,7 @@ void func_0206a854(u8 *arg0)
     s32 range;
 
 #define RH_RANDOM(n) \
-    ((u16)((((data_0216263c[0] = data_0216263c[1] * data_0216263c[0] + data_0216263c[2]) >> 16) * (n)) >> 16))
+    ((u16)((((gLcgState[0] = gLcgState[1] * gLcgState[0] + gLcgState[2]) >> 16) * (n)) >> 16))
 
     if (!(e->flags & 1)) {
         e->flags |= 1;
@@ -370,9 +370,9 @@ void func_0206a854(u8 *arg0)
                 u32 seed;
                 u32 value;
 
-                seed = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
+                seed = gLcgState[1] * gLcgState[0] + gLcgState[2];
                 value = (seed >> 16) * range;
-                data_0216263c[0] = seed;
+                gLcgState[0] = seed;
 
                 p->timer = value >> 16;
                 p->z = depth;
@@ -398,12 +398,12 @@ void func_0206a854(u8 *arg0)
                 u32 seed;
                 u16 random;
 
-                seed = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
+                seed = gLcgState[1] * gLcgState[0] + gLcgState[2];
 
                 random = (u16)(
                     ((seed >> 16) * 40) >> 16);
 
-                data_0216263c[0] = seed;
+                gLcgState[0] = seed;
 
                 p->timer = random + 10;
             }
@@ -434,21 +434,21 @@ void func_0206a854(u8 *arg0)
                 u16 random;
                 s32 offset;
 
-                seed = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
+                seed = gLcgState[1] * gLcgState[0] + gLcgState[2];
 
                 random = (u16)(
                     ((seed >> 16) * 32) >> 16);
 
-                data_0216263c[0] = seed;
+                gLcgState[0] = seed;
 
                 p->offsetX = random - 16;
 
-                seed = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
+                seed = gLcgState[1] * gLcgState[0] + gLcgState[2];
 
                 random = (u16)(
                     ((seed >> 16) * range) >> 16);
 
-                data_0216263c[0] = seed;
+                gLcgState[0] = seed;
 
                 offset = random;
                 p->offsetY = offset;
@@ -481,9 +481,9 @@ void func_0206a854(u8 *arg0)
                 u32 seed;
                 u32 value;
 
-                seed = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
+                seed = gLcgState[1] * gLcgState[0] + gLcgState[2];
                 value = (seed >> 16) * range;
-                data_0216263c[0] = seed;
+                gLcgState[0] = seed;
 
                 p->timer = value >> 16;
                 p->z = depth;
@@ -564,9 +564,9 @@ void func_0206a854(u8 *arg0)
                 u32 seed;
                 u32 value;
 
-                seed = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
+                seed = gLcgState[1] * gLcgState[0] + gLcgState[2];
                 value = (seed >> 16) * range;
-                data_0216263c[0] = seed;
+                gLcgState[0] = seed;
 
                 p->timer = value >> 16;
                 p->z = depth;

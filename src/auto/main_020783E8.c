@@ -15,11 +15,11 @@ static inline u32 random_02078e1c(u32 limit) {
     data_02162658[0] = value;
     return (u32)(((u64)(u32)(value >> 32) * limit) >> 32);
 }
-extern u32 data_0216263c[3];
+extern u32 gLcgState[3];
 extern u32 data_0216244c[43];
 extern u64 data_02162658[3];
 extern void func_0206e8f0(u32, void *, u32);
-extern u32 data_0216263c[3];
+extern u32 gLcgState[3];
 extern u32 data_0216244c[43];
 extern u64 data_02162658[3];
 extern void func_0206e8f0(u32, void *, u32);
@@ -66,13 +66,13 @@ extern s32 func_02044c98(void);
 extern void func_02002128(void *, void *, void *);
 extern void func_020020f8(void *, void *, void *);
 #pragma push
+#pragma optimization_level 4
 #pragma opt_lifetimes off
 void func_020783e8(u8 *arg0)
 {
   u8 *p00ac;
   s32 ty;
   s32 tx;
-  u8 *base;
   u32 flags;
   u8 *p68;
   int new_var = 0xac;
@@ -88,23 +88,18 @@ void func_020783e8(u8 *arg0)
     {
       return;
     }
-    base = data_02160200;
-    flags = *((u32 *) (base + 0x34));
+    flags = *((u32 *) (data_02160200 + 0x34));
     tx = *((s16 *) (&data_02162908[0]));
     ty = *((s16 *) (&data_02162908[1]));
-    if (flags & 0x10) {
-      u8 hit = (u8) ((((tx >= 0xe0) && (tx <= 0x100)) && (ty >= 0xa0)) && (ty <= 0xc0));
-      if (hit) {
-        *((u32 *) (arg0 + new_var)) |= 0x400000;
-        return;
-      }
+    if ((flags & 0x10) && (u8) ((((tx >= 0xe0) && (tx <= 0x100)) && (ty >= 0xa0)) && (ty <= 0xc0)))
+    {
+      *((u32 *) (arg0 + new_var)) |= 0x400000;
+      return;
     }
-    if (flags & 0x20) {
-      u8 hit = (u8) ((((tx >= 0xb8) && (tx <= 0xd8)) && (ty >= 0xa0)) && (ty <= 0xc0));
-      if (hit) {
-        *((u32 *) (arg0 + new_var)) |= 0x800000;
-        return;
-      }
+    if ((flags & 0x20) && (u8) ((((tx >= 0xb8) && (tx <= 0xd8)) && (ty >= 0xa0)) && (ty <= 0xc0)))
+    {
+      *((u32 *) (arg0 + new_var)) |= 0x800000;
+      return;
     }
     p00ac = (u8 *) data_021600ac;
     if ((*((s32 *) (p00ac + 0x844))) == 1)

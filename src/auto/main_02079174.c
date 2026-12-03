@@ -15,11 +15,11 @@ static inline u32 random_02078e1c(u32 limit) {
     data_02162658[0] = value;
     return (u32)(((u64)(u32)(value >> 32) * limit) >> 32);
 }
-extern u32 data_0216263c[3];
+extern u32 gLcgState[3];
 extern u32 data_0216244c[43];
 extern u64 data_02162658[3];
 extern void func_0206e8f0(u32, void *, u32);
-extern u32 data_0216263c[3];
+extern u32 gLcgState[3];
 extern u32 data_0216244c[43];
 extern u64 data_02162658[3];
 extern void func_0206e8f0(u32, void *, u32);
@@ -76,7 +76,7 @@ u32 func_02052a54(void *, s32);
 s32 func_02078d8c(Obj_02078d8c *, s32);
 void func_0207ae48(s32, s32);
 
-extern u32 data_0216263c[3];
+extern u32 gLcgState[3];
 extern u32 data_0216244c[43];
 extern u64 data_02162658[3];
 extern void func_0206e8f0(u32, void *, u32);
@@ -88,7 +88,7 @@ extern void func_0206e8f0(u32, void *, u32);
 #pragma opt_lifetimes off
 void func_02079174(void)
 {
-  u32 seed = (data_0216263c[1] * data_0216263c[0]) + data_0216263c[2];
+  u32 seed = (gLcgState[1] * gLcgState[0]) + gLcgState[2];
   u16 r;
   Vec3_02078d8c pos;
   s32 x;
@@ -99,7 +99,7 @@ void func_02079174(void)
   s64 inv;
   const s32 *m;
   const s32 *p;
-  data_0216263c[0] = seed;
+  gLcgState[0] = seed;
   r = ((seed >> 16) * 16) >> 16;
   if (r != 0)
   {

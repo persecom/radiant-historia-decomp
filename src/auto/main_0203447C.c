@@ -36,7 +36,7 @@ extern void func_020d9d10(s32, s32, s32);
 extern void func_0205db90(u8 *, u8 *, s32, s32);
 extern void func_02002028(s32);
 extern s64 func_02001fd0(void);
-extern u32 data_0216263c[];
+extern u32 gLcgState[];
 extern s32 data_02170248[];
 extern s32 data_02170204[];
 u8 *ctx = *(u8 **)(actor + 0x128);
@@ -178,8 +178,8 @@ effect = (Effect *)func_020c1370(one, &pos, 0x823, one, 0x940); effect->sx = one
 func_0210d27c(0x7a); func_020331d0((u8 *)state, one, one);
 }
 for (i = 0; i < 2; i++) {
-u32 *rng = data_0216263c;
 Effect *effect = (Effect *)func_020ec950(i);
+u32 *rng = gLcgState;
 if (i == 0) { effect->x = 0x2e000; effect->y = 0x2d000; }
 else if (i == 1) { effect->x = 0xcb000; effect->y = 0x96000; }
 effect->sx += 0x200; effect->sy += 0x200;
@@ -211,8 +211,8 @@ func_020dd810(actor, 0x11, next); func_0210d27c(0x7f);
 for (i = 0; i < 6; i++) {
 u8 *obj = func_020dde4c((u16)(i + 1000)); *(s32 *)(obj + 0x78) = 8; func_020dd810(obj, 8, zero);
 if (*(s32 *)(obj + 4) < 0) {
-u32 r = data_0216263c[1] * data_0216263c[0] + data_0216263c[2]; u16 v = (u16)(((r >> 16) * 100U) >> 16);
-data_0216263c[0] = r; *(s32 *)(obj + 4) = v + 0xc0;
+u32 r = gLcgState[1] * gLcgState[0] + gLcgState[2]; u16 v = (u16)(((r >> 16) * 100U) >> 16);
+gLcgState[0] = r; *(s32 *)(obj + 4) = v + 0xc0;
 }
 }
 state->timer = 0; next = 24; break;
@@ -277,7 +277,7 @@ func_0205db90(actor, target, 4, 3); func_0210d27c(0x90); func_020331d0((u8 *)sta
 }
 }
 if (state->flags & 2) {
-s32 y, x, z, ty, tx, tz, w, py, px; s32 sy, sx; s64 inv; Effect *effect; u8 *obj;
+s32 x, y, z, tx, ty, tz, w, px, py; s32 sx, sy; s64 inv; Effect *effect; u8 *obj;
 y = *(s32 *)(target + 4); x = *(s32 *)(target + 0); z = *(s32 *)(target + 8);
 ty = data_02170248[10] + (s32)(((s64)y * data_02170248[4] + (s64)x * data_02170248[1] + (s64)z * data_02170248[7]) >> 12);
 tx = data_02170248[9] + (s32)(((s64)y * data_02170248[3] + (s64)x * data_02170248[0] + (s64)z * data_02170248[6]) >> 12);
@@ -329,32 +329,35 @@ u8 *obj = func_020dde4c((u16)(i + 1000));
 if (obj != NULL) {
 switch (obj[0x104]) {
 case 0: case 2: case 3: {
-s32 half; s32 val; u16 r; u16 range;
+s32 half; s32 val; u16 r; u16 range; u32 *rng;
 obj[0xa1] |= 2;
+rng = gLcgState;
 half = *(s32 *)(obj + 0x78) / 2;
 if (half != 0) {
-data_0216263c[0] = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
+u32 rval = rng[1] * rng[0] + rng[2];
 range = (u16)(half * 2);
-if (range == 0) r = (u16)(data_0216263c[0] >> 16);
-else r = (u16)(((data_0216263c[0] >> 16) * range) >> 16);
-val = (s32)r - half;
+rng[0] = rval;
+if (range == 0) r = (u16)(rval >> 16);
+else r = (u16)(((rval >> 16) * range) >> 16);
+val = (s32)r - *(s32 *)(obj + 0x78) / 2;
 } else { val = zero; }
 *(s32 *)(obj + 0x68) = val;
 half = *(s32 *)(obj + 0x78) / 2;
 if (half != 0) {
-data_0216263c[0] = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
+u32 rval = rng[1] * rng[0] + rng[2];
 range = (u16)(half * 2);
-if (range == 0) r = (u16)(data_0216263c[0] >> 16);
-else r = (u16)(((data_0216263c[0] >> 16) * range) >> 16);
-val = (s32)r - half;
+rng[0] = rval;
+if (range == 0) r = (u16)(rval >> 16);
+else r = (u16)(((rval >> 16) * range) >> 16);
+val = (s32)r - *(s32 *)(obj + 0x78) / 2;
 } else { val = zero; }
 *(s32 *)(obj + 0x70) = val;
 *(s32 *)(obj + 4) += *(s32 *)(obj + 0x78);
 if (*(s32 *)(obj + 4) > 0x124) {
-data_0216263c[0] = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
-*(s32 *)(obj + 0) = (u16)(((data_0216263c[0] >> 16) * 0xf0U) >> 16) + 10;
-data_0216263c[0] = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
-*(s32 *)(obj + 4) = -((s32)(u16)(((data_0216263c[0] >> 16) * 0xc8U) >> 16) + 10);
+rng[0] = rng[1] * rng[0] + rng[2];
+*(s32 *)(obj + 0) = (u16)(((rng[0] >> 16) * 0xf0U) >> 16) + 10;
+rng[0] = rng[1] * rng[0] + rng[2];
+*(s32 *)(obj + 4) = -((s32)(u16)(((rng[0] >> 16) * 0xc8U) >> 16) + 10);
 }
 break;
 }

@@ -8529,7 +8529,7 @@ data_02162614 kind:bss addr:0x02162614
 data_02162618 kind:bss addr:0x02162618
 data_02162624 kind:bss addr:0x02162624
 data_02162638 kind:bss addr:0x02162638
-data_0216263c kind:bss addr:0x0216263c
+gLcgState kind:bss addr:0x0216263c
 data_02162648 kind:bss addr:0x02162648
 data_02162658 kind:bss addr:0x02162658
 data_02162670 kind:bss addr:0x02162670

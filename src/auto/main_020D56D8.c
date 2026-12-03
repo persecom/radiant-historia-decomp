@@ -279,7 +279,7 @@ void func_020d622c(void) {
 }
 
 extern u8 *data_02160244;
-extern u32 data_0216263c[3];
+extern u32 gLcgState[3];
 extern s32 func_02065840(s32, u8);
 extern void func_02095e34(void *);
 extern void func_020960f4(void);
@@ -356,10 +356,10 @@ void func_020d626c(void *arg0_v) {
             u8 *res = (u8 *)func_02022494(r4, 0);
             r5 = *(u8 **)(res + 4);
             {
-                u32 seed = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
+                u32 seed = gLcgState[1] * gLcgState[0] + gLcgState[2];
                 u16 rnd = (u16)(((seed >> 16) * 100) >> 16);
                 r6 = *(u8 **)(r5 + 8);
-                data_0216263c[0] = seed;
+                gLcgState[0] = seed;
                 if (rnd < 25) {
                     if (r6[0] == 5) {
                         func_020220b0(r6[1], 1);

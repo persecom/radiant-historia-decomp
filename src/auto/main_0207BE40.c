@@ -22,7 +22,7 @@ extern u8 *data_02160200;
 extern u8 *data_021600bc;
 extern u8 *data_02160204;
 extern u8 data_0214846c[];
-extern u32 data_0216263c[];
+extern u32 gLcgState[];
 extern u8 data_02148494[];
 extern u8 data_021484ac[];
 extern u8 data_021484c4[];

@@ -22,7 +22,7 @@ extern u8 *data_02160200;
 extern u8 *data_021600bc;
 extern u8 *data_02160204;
 extern u8 data_0214846c[];
-extern u32 data_0216263c[];
+extern u32 gLcgState[];
 extern u8 data_02148494[];
 extern u8 data_021484ac[];
 extern u8 data_021484c4[];
@@ -49,17 +49,15 @@ extern void func_0205443c(s32);
 #pragma optimization_level 4
 #pragma scheduling off
 #pragma opt_propagation off
+#pragma opt_common_subs off
 void func_0207b398(void) {
     extern void func_020f5714(s32, s32);
     typedef u8 *(*CreateEvent)(void *);
     typedef void *(*FormatEvent)(void *, ...);
-    struct SPN { u8 *s; u8 *node; u8 *player; } spn;
-    spn.s = *(u8 **)(data_021600f0 + 4);
-    spn.player = *(u8 **)(data_021600ac + 0x68);
-#define s (spn.s)
-#define player (spn.player)
-#define node (spn.node)
+    u8 *s = *(u8 **)(data_021600f0 + 4);
+    u8 *player = *(u8 **)(data_021600ac + 0x68);
     s32 hit;
+    u8 *node;
     if (s[0] != 0 && *(u16 *)(s + 2) != 0) {
         (*(u16 *)(s + 2))--;
     }
@@ -71,9 +69,9 @@ void func_0207b398(void) {
             hit = 0;
             node = *(u8 **)(s + 4);
             while (node != NULL) {
-                register u8 *obj = *(u8 **)(node + 0x2c);
-                u16 uid;
+                u8 *obj = *(u8 **)(node + 0x2c);
                 u16 id;
+                u16 uid;
                 node = *(u8 **)(node + 0x3c);
                 id = *(u16 *)(obj + 0x8e);
                 uid = *(u16 *)(obj + 0x90);
@@ -88,27 +86,11 @@ void func_0207b398(void) {
                             !(*(u32 *)(obj + 0xac) & 0x4000)) {
                             Vec3 pos;
                             switch ((s32)*(u16 *)(obj + 0x8e)) {
-                            case 0x1a5:
-                            case 0x1a6:
-                            case 0x1a7:
-                            case 0x1a8:
-                            case 0x1a9:
-                            case 0x1c3:
-                            case 0x1c4:
-                            case 0x1c5:
-                            case 0x1c6:
-                            case 0x1cd:
-                            case 0x1ce:
-                            case 0x1cf:
-                            case 0x1d0:
-                            case 0x1d7:
-                            case 0x1e1:
-                            case 0x1e2:
-                            case 0x1eb:
-                            case 0x1f5:
-                            case 0x1ff:
-                            case 0x200:
-                            case 0x213:
+                            case 0x1a5: case 0x1a6: case 0x1a7: case 0x1a8: case 0x1a9:
+                            case 0x1c3: case 0x1c4: case 0x1c5: case 0x1c6:
+                            case 0x1cd: case 0x1ce: case 0x1cf: case 0x1d0:
+                            case 0x1d7: case 0x1e1: case 0x1e2: case 0x1eb:
+                            case 0x1f5: case 0x1ff: case 0x200: case 0x213:
                                 break;
                             default:
                                 func_02055240(obj);
@@ -130,33 +112,34 @@ void func_0207b398(void) {
                             func_0206e8f0(1, &pos, 2);
                             func_0210d27c(0x28);
                         }
-                        goto check_event;
+                        break;
                     case 2:
-                        goto mark_hit;
+                        hit = 1;
+                        break;
                     default:
                         if (func_0207bee0(obj)) {
                             func_02047490(obj);
-                            goto mark_hit;
+                            hit = 1;
                         }
-                        goto check_event;
+                        break;
                     }
                 } else {
                     const s32 *m = data_02170248;
                     const s32 *p = data_02170204;
-                    s32 y = *(s32 *)(obj + 4);
-                    s32 x = *(s32 *)(obj + 0);
-                    s32 z = *(s32 *)(obj + 8);
-                    s32 tx = m[9] + (s32)(((s64)y * m[3] + (s64)x * m[0] + (s64)z * m[6]) >> 12);
-                    s32 ty = m[10] + (s32)(((s64)y * m[4] + (s64)x * m[1] + (s64)z * m[7]) >> 12);
-                    s32 tz = m[11] + (s32)(((s64)y * m[5] + (s64)x * m[2] + (s64)z * m[8]) >> 12);
-                    s32 px, py, sx, sy;
+                    s64 vx = *(s32 *)(obj + 0);
+                    s64 vy = *(s32 *)(obj + 4);
+                    s64 vz = *(s32 *)(obj + 8);
+                    s32 tx, ty, tz, px, py, sx, sy;
                     u64 inv;
                     u16 special;
                     void *e;
                     Vec3 pos;
-                    func_02002028(p[15] + (s32)((((s64)ty) * p[7] + ((s64)tx) * p[3] + ((s64)tz) * p[11]) >> 12));
-                    px = p[12] + (s32)((((s64)ty) * p[4] + ((s64)tx) * p[0] + ((s64)tz) * p[8]) >> 12);
-                    py = p[13] + (s32)((((s64)ty) * p[5] + ((s64)tx) * p[1] + ((s64)tz) * p[9]) >> 12);
+                    tx = m[9] + (s32)((vx * m[0] + vy * m[3] + vz * m[6]) >> 12);
+                    ty = m[10] + (s32)((vx * m[1] + vy * m[4] + vz * m[7]) >> 12);
+                    tz = m[11] + (s32)((vx * m[2] + vy * m[5] + vz * m[8]) >> 12);
+                    func_02002028(p[15] + (s32)((((s64)tx) * p[3] + ((s64)ty) * p[7] + ((s64)tz) * p[11]) >> 12));
+                    px = p[12] + (s32)((((s64)tx) * p[0] + ((s64)ty) * p[4] + ((s64)tz) * p[8]) >> 12);
+                    py = p[13] + (s32)((((s64)tx) * p[1] + ((s64)ty) * p[5] + ((s64)tz) * p[9]) >> 12);
                     inv = func_02001fd0();
                     sy = ((s32)(((s64)inv * py + 0x80000000LL) >> 32) + 0x1000) >> 1;
                     sy = (sy << 6) + (sy << 7);
@@ -165,7 +148,6 @@ void func_0207b398(void) {
                     sx = (sx + 0x1000) >> 1;
                     *(s32 *)(obj + 0xfc) = ((sx << 8) + 0x800) >> 12;
                     *(s32 *)(obj + 0x100) = 0xc0 - sy;
-
                     if (!func_0207bff0(obj, 0.8f)) {
                         goto check_event;
                     }
@@ -180,11 +162,12 @@ void func_0207b398(void) {
                         s[0] = 4;
                         func_02047490(obj);
                         if (e == NULL) {
-                            goto mark_hit;
+                            hit = 1;
+                            goto check_event;
                         }
                     remove_event:
                         func_020f09d4(e);
-                        goto mark_hit;
+                        hit = 1;
                     } else if (special == 0x13ed) {
                         s32 bit;
                         u32 *flags;
@@ -193,16 +176,16 @@ void func_0207b398(void) {
                         flags = (u32 *)data_02160200;
                         if (flags[bit / 32] & (1u << (bit % 32))) {
                             s[0] = 6;
-                            goto mark_hit;
-                        }
-                        if (!(flags[0x15c / 4] & 0x20000000)) {
+                            hit = 1;
+                        } else if (!(flags[0x15c / 4] & 0x20000000)) {
                             s[0] = 6;
-                            goto mark_hit;
+                            hit = 1;
+                        } else {
+                            s[0] = 5;
+                            bit = *(s16 *)(*(u8 **)(obj + 0xb0) + 0xe);
+                            ((u32 *)data_02160200)[bit / 32] |= 1u << (bit % 32);
+                            hit = 1;
                         }
-                        s[0] = 5;
-                        bit = *(s16 *)(*(u8 **)(obj + 0xb0) + 0xe);
-                        ((u32 *)data_02160200)[bit / 32] |= 1u << (bit % 32);
-                        goto mark_hit;
                     } else if (special == 0x14d3) {
                         u32 *flags = (u32 *)data_02160200;
                         if (flags[0x34 / 4] & 0x40) {
@@ -215,7 +198,8 @@ void func_0207b398(void) {
                         func_0210d27c(0x28);
                         func_02047490(obj);
                         if (e == NULL) {
-                            goto mark_hit;
+                            hit = 1;
+                            goto check_event;
                         }
                         goto remove_event;
                     } else if (special == 0x14a1 ||
@@ -223,15 +207,14 @@ void func_0207b398(void) {
                         func_0210d27c(0x28);
                         func_02047490(obj);
                         if (e == NULL) {
-                            goto mark_hit;
+                            hit = 1;
+                            goto check_event;
                         }
                         goto remove_event;
                     } else {
                         func_0210d27c(0x4d);
                     }
                 }
-            mark_hit:
-                hit = 1;
             check_event:
                 if (hit != 0) {
                     u8 *it = *(u8 **)(data_021600bc + 0xc4);
@@ -286,8 +269,8 @@ void func_0207b398(void) {
         s[0] = 0;
         *(u32 *)(player + 0xac) &= ~0x800;
         func_020f5714(0, 1);
-        rnd = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
-        data_0216263c[0] = rnd;
+        rnd = gLcgState[1] * gLcgState[0] + gLcgState[2];
+        gLcgState[0] = rnd;
         func_020f5714(1, (u16)(((rnd >> 16) * 10u) >> 16) + 5);
         func_020f5714(2, 1);
         func_020f5714(3, 1);
@@ -303,10 +286,10 @@ void func_0207b398(void) {
         func_0205443c(1);
     }
     if (s[0] == 5) {
-        u32 rnd = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
+        u32 rnd = gLcgState[1] * gLcgState[0] + gLcgState[2];
         u16 roll = (u16)(((rnd >> 16) * 1000u) >> 16);
         u8 *p;
-        data_0216263c[0] = rnd;
+        gLcgState[0] = rnd;
         s[0] = 0;
         *(u32 *)(player + 0xac) &= ~0x800;
         if (roll < 150) {
@@ -350,8 +333,5 @@ void func_0207b398(void) {
         func_02052904(2);
         func_0205443c(1);
     }
-#undef s
-#undef player
-#undef node
 }
 #pragma pop

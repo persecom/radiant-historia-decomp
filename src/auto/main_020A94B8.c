@@ -4,7 +4,7 @@ typedef struct { s16 v[6][4]; } Table6_020a9b40;
 typedef struct { s16 v[7][4]; } Table7_020a9b40;
 extern const Table6_020a9b40 data_02143804,data_021437d4;
 extern const Table7_020a9b40 data_02143834;
-extern u32 data_0216263c[3];
+extern u32 gLcgState[3];
 extern void *func_020a9a80(void);
 extern void func_021167f0(void *,void *);
 
@@ -351,8 +351,8 @@ void func_020a9b28(void *arg0) {
 
 void func_020a9b40(void *arg) {
 u8 *p=arg; u32 n;
-n=data_0216263c[1]*data_0216263c[0]+data_0216263c[2];
-data_0216263c[0]=n;
+n=gLcgState[1]*gLcgState[0]+gLcgState[2];
+gLcgState[0]=n;
 switch((s16)(u16)(((n>>16)*3)>>16)){
 case 0: { Table6_020a9b40 t=data_02143804; u16 i;
 for(i=0;i<6;i++){

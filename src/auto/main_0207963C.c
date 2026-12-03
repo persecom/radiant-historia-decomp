@@ -9,18 +9,18 @@ extern s64 func_02001fd0(void);
 extern u8 *data_021600ac;
 extern u32 func_020ddc8c(void *, void *);
 
-extern u32 data_0216263c[3];
+extern u32 gLcgState[3];
 extern u32 data_0216244c[43];
 extern u64 data_02162658[3];
 extern void func_0206e8f0(u32, void *, u32);
 #pragma optimization_level 2
 
 void func_0207963c(void) {
-    u32 x = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
+    u32 x = gLcgState[1] * gLcgState[0] + gLcgState[2];
     u16 r;
     Vec3_B793 v;
     s32 dx, dz;
-    data_0216263c[0] = x;
+    gLcgState[0] = x;
     r = ((x >> 16) * 4) >> 16;
     if (r == 0) {
         return;

@@ -10,7 +10,7 @@ extern void func_020db35c(void *, s32);
 extern void func_020de0a8(void *);
 extern u8 *data_02160a6c;
 
-extern u32 data_0216263c[3];
+extern u32 gLcgState[3];
 extern u8 *data_02160244;
 extern void func_0205b710(void *, s32);
 extern void *func_02022558(void *, s32);

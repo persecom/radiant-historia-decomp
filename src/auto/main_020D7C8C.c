@@ -33,7 +33,7 @@ extern void func_021167f0(void*,void*);
 extern void func_021168f8(void*,void*);
 extern char data_02151454[],data_0215147c[],data_02151484[];
 extern char data_0215142c[];
-extern u32 data_0216263c[3];
+extern u32 gLcgState[3];
 extern void func_02005e80(void *, const char *, ...);
 extern void *func_021092d8(void *);
 extern int func_02092ab0(void *, int);
@@ -51,7 +51,7 @@ extern void func_0202fad8(void *);
 #pragma optimization_level 3
 
 #pragma push
-#pragma opt_schedule off
+#pragma optimization_level 3
 s32 func_020d7c8c(s32 a,s32 b,s32 c,u32 match,u16 index,s16 *out,s32 *text) {
  char name[64];
  s32 zero;
@@ -116,3 +116,4 @@ s32 func_020d7c8c(s32 a,s32 b,s32 c,u32 match,u16 index,s16 *out,s32 *text) {
  }
  return value;
 }
+#pragma pop

@@ -9,7 +9,7 @@ void func_020d0d1c(void)
 {
     extern u8 *data_02160244, *data_02160110, *data_02160204, *data_02160a6c, *data_02160090, *data_0216011c, *data_02160a74, *data_02160260, *data_021601e8, *data_02160250;
     extern u16 data_021626a8, data_021628f8;
-    extern u32 data_0216263c[3];
+    extern u32 gLcgState[3];
     extern void func_0202218c();extern void func_0202b754();extern void func_0202b928();extern void * func_0202c5a0();extern void func_0202f698();extern void func_02030b7c();extern void func_02031498();extern void * func_0203222c();extern u8 * func_02032240();extern void func_020327b4();extern void func_020328fc();extern void func_02032a1c();extern void func_02032cac();extern void func_02032eb8(u8 *, u16);extern void func_02032efc();extern void func_02032f34();extern void * func_02032f80();extern void * func_02032fbc();extern u32 func_0205bcb0();extern void func_02062530();extern void func_02062578();extern void func_02093424();extern void func_0209353c();extern void func_02094bf4();extern void func_020952b4();extern u8 * func_020952f8(u16);extern void func_02095770();extern void func_020a4f04();extern s32 func_020a4f70();extern void func_020a5ce4();extern void func_020a8810();extern void func_020a9544();extern void func_020b52f4();extern void func_020bb2d8();extern s32 func_020bd490();extern u8 * func_020cf5a0();extern void func_020cf5bc();extern void func_020cf5d0();extern s32 func_020cf884();extern s32 func_020cfc10();extern s32 func_020d0000();extern s32 func_020d0200();extern void func_020d0a40();extern void func_020d0cd4();extern s32 func_020d2e14();extern s32 func_020d3160();extern void func_020d3c98();extern void * func_020d3e60();extern void func_020d60b8();extern void func_020d622c();extern void * func_020d7a68();extern void func_020d86d0();extern void func_020d8a5c();extern void func_020d8c30();extern void func_020d8c70();extern void func_020d907c();extern void func_020d9090();extern void func_020d91bc();extern void func_020d93b8();extern void func_020d9a08();extern BOOL func_020d9ea8();extern BOOL func_020da060();extern void func_020da0dc();extern s32 func_020db680();extern void func_020dd810();extern void func_020de0a8();extern void func_020de29c();extern void * func_020de2a8();extern void func_020df260();extern void func_020df9c8();extern void func_020e1850();extern void func_020e1ec8();extern void func_020e24bc();extern void func_020e26f0();extern void func_020e2788();extern void func_02108ffc();
     u8 *mgr = data_02160244;
     u8 *st = (*(u8 **)((u8 *)(mgr)+(0)));
@@ -310,8 +310,8 @@ void func_020d0d1c(void)
           }
           for(p=(*(u8 **)((u8 *)(data_02160250)+(0)));p;p=(*(u8 **)((u8 *)(p)+(0x10)))) {
               u16 i;for(i=0;i<(one+one+one);++i) {u16 random,weight;
-                  data_0216263c[0]=data_0216263c[1]*data_0216263c[0]+data_0216263c[2];
-                  random=(u16)(((data_0216263c[0]>>16)*1000)>>16);if(random==0)random=1;else if(random>=1000)random=999;
+                  gLcgState[0]=gLcgState[1]*gLcgState[0]+gLcgState[2];
+                  random=(u16)(((gLcgState[0]>>16)*1000)>>16);if(random==0)random=1;else if(random>=1000)random=999;
                   weight=(u16)((*(u16 *)((u16 *)p + i + (one+one+one)))*10);
                   if(random<=weight+(u16)((s32)(weight*bonus)/1000)&&(*(u16 *)((u8 *)(p)+(i*2))))func_020de2a8((*(u8 **)((u8 *)(data_02160204)+(0x10c))),(*(u16 *)((u8 *)(p)+(i*2))),zero);
               }

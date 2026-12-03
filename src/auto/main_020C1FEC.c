@@ -7,7 +7,7 @@ void *func_020c2adc(u8);
 void *func_020c2b20(u8);
 
 extern u32 data_02155c3c;
-extern u32 data_0216263c[3];
+extern u32 gLcgState[3];
 
 extern u8 *func_0210c594(u32,u32);
 extern s32 func_020330b8(void *);
@@ -170,9 +170,9 @@ u8 *func_020c2584(u8 *arg0,u32 arg1) {
  *(u8 **)(p+4)=arg0;
  p[1]=255;p[0]=0;p[0x14]=0;p[0x1a]=1;
  if(arg1==0) {
- u32 seed=data_0216263c[1]*data_0216263c[0]+data_0216263c[2];
+ u32 seed=gLcgState[1]*gLcgState[0]+gLcgState[2];
  u16 random=((seed>>16)*3)>>16;
- data_0216263c[0]=seed;
+ gLcgState[0]=seed;
  *(s16 *)(p+0x12)=random+1;
  }
  p[2]=1;
@@ -275,8 +275,8 @@ i=0;
 p=*(u8 **)(data_02160090+0x48);
 while(p) {if(p[0]==node[0])i++;p=*(u8 **)(p+36);}
 range=i+1;
-seed=data_0216263c[1]*data_0216263c[0]+data_0216263c[2];
-data_0216263c[0]=seed;
+seed=gLcgState[1]*gLcgState[0]+gLcgState[2];
+gLcgState[0]=seed;
 if(range)random=((seed>>16)*range)>>16;
 else random=seed>>16;
 insert=(u16)random+1;

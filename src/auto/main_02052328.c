@@ -203,7 +203,7 @@ u32 func_02052a54(void *arg0, s32 arg1) {
 }
 extern void func_02053824(void *);
 extern void func_02052d30(void *);
-extern u32 data_0216263c[3];
+extern u32 gLcgState[3];
 extern const s16 data_0213a394[];
 extern void func_02053fdc(void *);
 extern void func_02054118(void *);
@@ -385,8 +385,8 @@ void func_02052d30(void *arg0) {
         goto done;
     case 0x34:
         if (*(u16 *)(r5 + 4) == 0 && r5[0] == r5[0x1b] - 1 && *(u16 *)(r5 + 6) == 0) {
-            s32 t = (s8)((u16)((((data_0216263c[0] = data_0216263c[1] * data_0216263c[0]
-                         + data_0216263c[2]) >> 16) * 0xc8) >> 16) - 0x64);
+            s32 t = (s8)((u16)((((gLcgState[0] = gLcgState[1] * gLcgState[0]
+                         + gLcgState[2]) >> 16) * 0xc8) >> 16) - 0x64);
             s8 v;
             if (t < 0) t = -t;
             v = (s8)t;

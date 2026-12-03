@@ -5,7 +5,7 @@ typedef struct { u8 cells[9]; } Grid_020279b8;
 typedef struct { s8 cells[9]; } SignedGrid_020279b8;
 typedef union {s8 cells[9];u8 unsignedCells[9];} MixedGrid_020279b8;
 typedef struct {u32 seed, multiplier, increment;} RandomState_020279b8;
-extern RandomState_020279b8 data_0216263c;
+extern RandomState_020279b8 gLcgState;
 extern const Grid_020279b8 data_0213ee7c, data_0213ee70, data_0213ee64, data_0213ee88, data_0213ee58;
 extern char data_0214615c[], data_02146160[];
 extern char *func_020929f4(void *,s32);
@@ -26,7 +26,7 @@ static inline u16 RandomStateRange_020279b8(RandomState_020279b8 *state,u16 max)
  return value;
 }
   static inline u16 Random_020279b8(u16 max) {
-     RandomState_020279b8 *state=&data_0216263c;
+     RandomState_020279b8 *state=&gLcgState;
      u32 value;
      state->seed=state->multiplier*state->seed+state->increment;
      value=state->seed>>16;

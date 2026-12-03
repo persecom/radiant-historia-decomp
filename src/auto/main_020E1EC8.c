@@ -355,7 +355,7 @@ void func_020e2834(u8 *arg0, u32 arg1, u32 arg2) {
     func_021167f0((u8 *)data_02160a74[0] + 0x40, p);
 }
 
-extern u32 data_0216263c[3];
+extern u32 gLcgState[3];
 void func_020e291c(void) {
     u8 *g = (u8 *)data_02160a74[0];
     u8 *p = *(u8 **)(g + 0x40);
@@ -436,11 +436,11 @@ void func_020e291c(void) {
         if (*(s16 *)(p + 8) != 0) {
             u32 seed;
             *(s16 *)(p + 8) -= 1;
-            seed = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
-            data_0216263c[0] = seed;
+            seed = gLcgState[1] * gLcgState[0] + gLcgState[2];
+            gLcgState[0] = seed;
             *(s16 *)(p + 0x10) += (s16)((u16)(((seed >> 16) * 8) >> 16) - 4);
-            seed = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
-            data_0216263c[0] = seed;
+            seed = gLcgState[1] * gLcgState[0] + gLcgState[2];
+            gLcgState[0] = seed;
             *(s16 *)(p + 0x12) += (s16)((u16)(((seed >> 16) * 8) >> 16) - 4);
         }
         *(s16 *)(p + 0xe) = 0x2bd;

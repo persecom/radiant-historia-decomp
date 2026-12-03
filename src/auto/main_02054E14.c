@@ -44,7 +44,7 @@ extern void *func_0203be60(void *, void *, void *);
 extern void func_021167f0(void *, void *);
 extern void func_0210c5dc(void *);
 
-extern u32 data_0216263c[3];
+extern u32 gLcgState[3];
 extern void func_02052844(void *, s32, s32);
 extern void func_0210d27c(s32);
 extern s32 func_020ddc8c(void *, void *);
@@ -64,8 +64,8 @@ s32 func_02054e14(u8 *p) {
     if ((func_02002388(p, p + 0x1b4) >> 12) < 3) {
         u32 r;
         *(s16 *)(p + 0x98) = 0;
-        r = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
-        data_0216263c[0] = r;
+        r = gLcgState[1] * gLcgState[0] + gLcgState[2];
+        gLcgState[0] = r;
         if ((u16)(((r >> 16) * 100) >> 16) < 50) {
             func_02052844(p, 0, -1);
             func_02052844(p, 3, 0);
@@ -141,8 +141,8 @@ s32 func_02054e14(u8 *p) {
     if (*(s16 *)(p + 0x98) > 7) {
         u32 r;
         *(s16 *)(p + 0x98) = 0;
-        r = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
-        data_0216263c[0] = r;
+        r = gLcgState[1] * gLcgState[0] + gLcgState[2];
+        gLcgState[0] = r;
         if ((u16)(((r >> 16) * 100) >> 16) < 50) {
             func_02052844(p, 0, -1);
             func_02052844(p, 3, 0);

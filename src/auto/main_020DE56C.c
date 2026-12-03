@@ -5,9 +5,9 @@ extern const TargetOrder data_02144948,data_02144934,data_0214495c;
 extern s32 func_0202c658(void *);
 extern u8 *func_0202c920(u8);
 extern u8 *data_02160244,*data_02160260;
-extern u32 data_0216263c[3];
+extern u32 gLcgState[3];
 static inline u16 RandomRange_020de56c(u16 max) {
- u32 *state=data_0216263c;
+ u32 *state=gLcgState;
  u32 value=state[1]*state[0]+state[2];
  state[0]=value;
  if(max==0)return (u16)(value>>16);
@@ -156,7 +156,7 @@ void func_020de888(void)
         }
         other /= *((u16 *) (root + 0xc0));
         {
-          u32 tmp = ((data_0216263c[0] = (data_0216263c[1] * data_0216263c[0]) + data_0216263c[2]) >> 16);
+          u32 tmp = ((gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2]) >> 16);
           random = (u16) ((tmp * 100) >> 16);
         }
         if ((((sum / 3) - (other * 5)) + 60) >= random)

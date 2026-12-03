@@ -5,12 +5,12 @@ extern const Unk_020be490 data_02143db8;
 extern void func_020a9ebc(s16 *,s16 *);
 extern void func_020a3bbc(s32);
 extern void func_021098ac(void *);
-extern u32 data_0216263c[3];
+extern u32 gLcgState[3];
 static inline u16 RandomRange_bedf8(u32 limit) {
 u32 value;
 u16 max=limit;
-data_0216263c[0]=data_0216263c[1]*data_0216263c[0]+data_0216263c[2];
-value=data_0216263c[0]>>16;
+gLcgState[0]=gLcgState[1]*gLcgState[0]+gLcgState[2];
+value=gLcgState[0]>>16;
 if(max) value=(value*max)>>16;
 return value;
 }
@@ -383,16 +383,16 @@ s32 func_020bedf8(u8 *p) {
     x >>= 12; y >>= 12;
     if (x > 0) {
         u16 value;
-        data_0216263c[0] = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
-        if ((u16)x == 0) value = data_0216263c[0] >> 16;
-        else value = ((data_0216263c[0] >> 16) * (u16)x) >> 16;
+        gLcgState[0] = gLcgState[1] * gLcgState[0] + gLcgState[2];
+        if ((u16)x == 0) value = gLcgState[0] >> 16;
+        else value = ((gLcgState[0] >> 16) * (u16)x) >> 16;
         dx = value + (x >> 1);
     }
     if (y > 0) {
         u16 value;
-        data_0216263c[0] = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
-        if ((u16)y == 0) value = data_0216263c[0] >> 16;
-        else value = ((data_0216263c[0] >> 16) * (u16)y) >> 16;
+        gLcgState[0] = gLcgState[1] * gLcgState[0] + gLcgState[2];
+        if ((u16)y == 0) value = gLcgState[0] >> 16;
+        else value = ((gLcgState[0] >> 16) * (u16)y) >> 16;
         dy = value + (y >> 1);
     }
     rx = RandomRange_bedf8(1) * 2 - 1;

@@ -13,7 +13,7 @@ extern void func_020d9018(void);
 extern void func_020d9cc0(void *);
 extern void func_020f4668(void *);
 extern const s16 data_0213a394[];
-extern u32 data_0216263c[3];
+extern u32 gLcgState[3];
 
 static inline u16 Rand16_020d9a08(u32 *ctx, u16 max) {
     ctx[0] = ctx[1] * ctx[0] + ctx[2];
@@ -38,7 +38,7 @@ typedef struct {
 extern u32 data_02155c3c;
 extern u8 *func_0210c594(s32, u32);
 
-extern u32 data_0216263c[3];
+extern u32 gLcgState[3];
 extern void func_020d9d8c(u32);
 extern void func_020d9da8(u32);
 extern void func_020d9ea8(u32, s32);

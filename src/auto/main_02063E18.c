@@ -69,7 +69,7 @@ extern u8 *data_02160a6c;
 extern void func_020de0a8(void *);
 extern const s16 data_0213a394[];
 extern u16 data_02151fc8;
-extern u32 data_0216263c[3];
+extern u32 gLcgState[3];
 extern s32 func_020dd9b4(void *, s32 *);
 extern s32 func_02117d80(s32);
 extern void func_020dd810(void *, s32, s32);
@@ -182,11 +182,11 @@ void battle_entities_update(void) {
         }
         if (*(u32 *)(p + 0x80) & 0x80) {
             u32 v;
-            v = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
-            data_0216263c[0] = v;
+            v = gLcgState[1] * gLcgState[0] + gLcgState[2];
+            gLcgState[0] = v;
             *(u32 *)(p + 0x3c) = (u16)(((v >> 16) * 6) >> 16);
-            v = data_0216263c[1] * data_0216263c[0] + data_0216263c[2];
-            data_0216263c[0] = v;
+            v = gLcgState[1] * gLcgState[0] + gLcgState[2];
+            gLcgState[0] = v;
             *(u32 *)(p + 0x44) = (u16)(((v >> 16) * 6) >> 16);
             if (++p[0xa6] > 10) {
                 p[0xa6] = 0;

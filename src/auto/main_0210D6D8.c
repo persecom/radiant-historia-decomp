@@ -311,7 +311,7 @@ extern u8 data_02155c84[];
 extern u32 data_02162b80;
 extern u32 data_021624f8;
 extern u32 data_021626f8;
-extern u32 data_0216263c;
+extern u32 gLcgState;
 extern u32 data_02162658;
 extern void *data_0216267c;
 #pragma push
@@ -475,7 +475,7 @@ void func_0210ddfc(void) {
     }
 
     (*(s32 *)(base + 0x68))++;
-    ((u32 *)&data_0216263c)[0] = ((u32 *)&data_0216263c)[1] * ((u32 *)&data_0216263c)[0] + ((u32 *)&data_0216263c)[2];
+    ((u32 *)&gLcgState)[0] = ((u32 *)&gLcgState)[1] * ((u32 *)&gLcgState)[0] + ((u32 *)&gLcgState)[2];
     {
         u64 *q = (u64 *)&data_02162658;
         void *cb = data_0216267c;
