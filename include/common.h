@@ -15,6 +15,12 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Linked actor parts share bit 12 of the actor flags; its rendering meaning is unknown. */
+enum ActorLinkedPartFlags {
+    ACTOR_FLAGS_OFFSET = 0x80,
+    ACTOR_FLAG_1000 = 0x1000
+};
+
 /* Texture bundle blocks have 256-byte headers and payloads padded to 64 bytes. */
 enum TextureBundleLayout {
     TEXTURE_BUNDLE_HEADER_BYTES = 256, TEXTURE_BUNDLE_SIZE_OFFSET = 252,
