@@ -54,87 +54,88 @@ extern void func_020d9dc8(void *, u16, s32, s32);
 extern void func_020d9da8(s32);
 extern void func_020d9ea8(s32, s32);
 extern void func_020d5fd0(void *);
-void func_0205c780(u8 *arg0) {
-    u8 *sp14;
-    s32 base;
-    s32 flags;
+/* Spawn each target's hit effect at the action trigger frame and advance finished animations. */
+void func_0205c780(u8 *attacker) {
+    u8 *skill;
+    s32 effectIdBase;
+    s32 animationFlags;
     u8 *target;
-    u8 *r5;
-    u8 *eff;
-    u8 *r7;
-    u8 *node;
-    u16 count;
-    s32 r9_val;
-    u16 ret;
+    u8 *primaryTarget;
+    u8 *effectActor;
+    u8 *actionState;
+    u8 *targetNode;
+    u16 targetIndex;
+    s32 hitValue;
+    u16 hitCount;
 
-    r7 = *(u8 **)(arg0 + 0x128);
-    flags = func_0205bcb0(arg0, (u16)*(s32 *)(r7 + 0x34));
+    actionState = *(u8 **)(attacker + BATTLE_ACTOR_ACTION_CONTEXT);
+    animationFlags = func_0205bcb0(attacker, (u16)*(s32 *)(actionState + 0x34));
 
-    if ((flags & 1) && *(s16 *)(r7 + 0x1c) == 0) {
-        *(s16 *)(r7 + 0x1c) = 1;
-        node = (u8 *)func_0205bad4(r7);
-        sp14 = *(u8 **)(r7 + 0x8);
-        r9_val = *(s32 *)(r7 + 0xc);
-        r5 = *(u8 **)(r7 + 0x0);
+    if ((animationFlags & 1) && *(s16 *)(actionState + BATTLE_ACTION_PHASE) == 0) {
+        *(s16 *)(actionState + BATTLE_ACTION_PHASE) = 1;
+        targetNode = (u8 *)func_0205bad4(actionState);
+        skill = *(u8 **)(actionState + 0x8);
+        hitValue = *(s32 *)(actionState + 0xc);
+        primaryTarget = *(u8 **)(actionState + 0x0);
         data_02160244[0][0x6c] = 0;
 
-        func_020d3fe8(arg0, node, sp14);
-        func_020d3160(1, (u8)*(s16 *)(sp14 + 0x16), r9_val, (u8)*(u16 *)(arg0 + 0x90));
-        ret = func_020d3160(8, 0, 0, 0);
-        if (*(u8 *)(*(u8 **)(arg0 + 0x118)) == 0 && ret >= 2) {
-            func_02030468(*(u8 **)(arg0 + 0x118), 5);
+        func_020d3fe8(attacker, targetNode, skill);
+        func_020d3160(1, (u8)*(s16 *)(skill + 0x16), hitValue, (u8)*(u16 *)(attacker + 0x90));
+        hitCount = func_020d3160(8, 0, 0, 0);
+        if (*(u8 *)(*(u8 **)(attacker + 0x118)) == 0 && hitCount >= 2) {
+            func_02030468(*(u8 **)(attacker + 0x118), 5);
         }
 
-        base = *(u16 *)(arg0 + 0x90) * 10;
-        count = 0;
-        while (node != NULL) {
-            target = *(u8 **)(node + 0x0);
-            if (r5 == NULL) {
-                r5 = target;
+        effectIdBase = *(u16 *)(attacker + 0x90) * 10;
+        targetIndex = 0;
+        while (targetNode != NULL) {
+            target = *(u8 **)(targetNode + 0x0);
+            if (primaryTarget == NULL) {
+                primaryTarget = target;
             }
-            eff = (u8 *)func_020d56d8(arg0, target, NULL, 1);
-            if (eff != NULL) {
-                s32 flag;
-                *(u16 *)(eff + 0x90) = count + 0x276 + base;
-                func_020d2b78(eff, target, 0, 1);
-                if (*(u16 *)(*(u8 **)(eff + 0x19c) + 2) & 4) {
-                    *(u16 *)(node + 4) |= 0x10;
-                    flag = 1;
+            effectActor = (u8 *)func_020d56d8(attacker, target, NULL, 1);
+            if (effectActor != NULL) {
+                s32 specialHit;
+                *(u16 *)(effectActor + 0x90) = targetIndex + 0x276 + effectIdBase;
+                func_020d2b78(effectActor, target, 0, 1);
+                if (*(u16 *)(*(u8 **)(effectActor + 0x19c) + 2) & 4) {
+                    *(u16 *)(targetNode + 4) |= 0x10;
+                    specialHit = 1;
                 } else {
-                    flag = 0;
+                    specialHit = 0;
                 }
-                func_0202f41c(eff, arg0, target, sp14, node, 0, flag);
-                *(s32 *)(eff + 0x28) += 0x10000;
-                if (*(s32 *)(eff + 0x4) != *(s32 *)(eff + 0x28)) {
-                    func_0205baf8(eff);
+                func_0202f41c(effectActor, attacker, target, skill, targetNode, 0, specialHit);
+                *(s32 *)(effectActor + 0x28) += 0x10000;
+                if (*(s32 *)(effectActor + 0x4) != *(s32 *)(effectActor + 0x28)) {
+                    func_0205baf8(effectActor);
                 }
-                if (*(s16 *)(r7 + 0x90) != 0) {
-                    func_0210d27c(*(s16 *)(r7 + 0x90));
-                    *(s16 *)(r7 + 0x90) = 0;
+                if (*(s16 *)(actionState + BATTLE_ACTION_SOUND_ID) != 0) {
+                    func_0210d27c(*(s16 *)(actionState + BATTLE_ACTION_SOUND_ID));
+                    *(s16 *)(actionState + BATTLE_ACTION_SOUND_ID) = 0;
                 }
-                if (r5 == target && *(u16 *)(arg0 + 0x90) == func_020d9df4()) {
-                    func_020d9e48(eff, r5 + 0x1a8);
-                    func_020d9dc8(eff, *(u16 *)(eff + 0x90), 10, 1);
+                if (primaryTarget == target && *(u16 *)(attacker + 0x90) == func_020d9df4()) {
+                    func_020d9e48(effectActor, primaryTarget + 0x1a8);
+                    func_020d9dc8(effectActor, *(u16 *)(effectActor + 0x90), 10, 1);
                     func_020d9da8(0x20);
                     func_020d9ea8(8, 0);
                 }
-                func_020d56d8(arg0, target, eff, 2);
+                func_020d56d8(attacker, target, effectActor, 2);
             }
             if (target != NULL) {
-                (*(u8 **)(target + 0x128))[0x7c] = 0;
+                (*(u8 **)(target + BATTLE_ACTOR_ACTION_CONTEXT))[0x7c] = 0;
             }
-            count++;
-            node = *(u8 **)(node + 0x18);
+            targetIndex++;
+            targetNode = *(u8 **)(targetNode + 0x18);
         }
 
-        func_020d5fd0(arg0);
-        if (count != 0 && *(u8 *)(*(u8 **)(arg0 + 0x118)) == 0) {
-            func_02030468(*(u8 **)(arg0 + 0x118), 1);
+        func_020d5fd0(attacker);
+        if (targetIndex != 0 && *(u8 *)(*(u8 **)(attacker + 0x118)) == 0) {
+            func_02030468(*(u8 **)(attacker + 0x118), 1);
         }
     }
 
-    if (flags & 2) {
-        func_020d4eb8(arg0);
+    if (animationFlags & 2) {
+        func_020d4eb8(attacker);
     }
 }
 
