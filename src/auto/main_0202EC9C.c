@@ -175,7 +175,7 @@ s32 func_0202ec9c(s8 *arg0, s32 arg1, s32 arg2) {
 }
 
 extern s32 battle_grid_cell_conflict(s8, u8);
-s32 func_0202ef78(s8 *arg0, s32 arg1, s32 arg2) {
+s32 battle_grid_try_nudge(s8 *arg0, s32 arg1, s32 arg2) {
     u8 *r7 = data_02160244;
     s32 drow;
     s32 src_row;
