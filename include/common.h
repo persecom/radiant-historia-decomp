@@ -15,6 +15,17 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+typedef s32 (*IntegerScanReader)(void *context, s32 character, s32 operation);
+enum IntegerScanState {
+    INT_SCAN_SPACE = 1, INT_SCAN_PREFIX = 2, INT_SCAN_LEADING_ZERO = 4,
+    INT_SCAN_FIRST_DIGIT = 8, INT_SCAN_DIGITS = 16,
+    INT_SCAN_DONE = 32, INT_SCAN_FAILED = 64,
+    INT_SCAN_STOP_MASK = 96, INT_SCAN_VALID_MASK = 52
+};
+enum AsciiCharacterClass {
+    ASCII_CLASS_ALPHA = 1, ASCII_CLASS_DIGIT = 8, ASCII_CLASS_SPACE = 256
+};
+
 /* 0x28-byte scene actor spawn record; -1 terminates the table and disables flag tests. */
 typedef struct {
     s32 id;
