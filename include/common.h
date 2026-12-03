@@ -404,6 +404,14 @@ enum BattleFlowLayout {
     BATTLE_FLOW_ACTOR_UNIT = 0x118,
     BATTLE_FLOW_TURN_NODE_NEXT = 0x1c
 };
+/* Returning battle effects retrace their velocity for the elapsed outbound frames. */
+enum BattleReturnMotionLayout {
+    BATTLE_RETURN_VELOCITY_X = 0x30, BATTLE_RETURN_VELOCITY_Y = 0x34,
+    BATTLE_RETURN_VELOCITY_Z = 0x38, BATTLE_RETURN_EFFECT_DATA = 0x19c,
+    BATTLE_RETURN_DELETE_PENDING = 0xa5,
+    BATTLE_RETURN_PRIMARY_ID_BASE = 600, BATTLE_RETURN_TRAIL_ID_BASE = 1100,
+    BATTLE_RETURN_TRAIL_COUNT = 7
+};
 enum BattleActionContextLayout {
     BATTLE_ACTOR_ACTION_CONTEXT = 0x128,
     BATTLE_ACTION_PHASE = 0x1c,
