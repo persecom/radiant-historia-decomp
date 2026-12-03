@@ -1,5 +1,6 @@
 /* 22 functions from 0x020111D4 to 0x02011EF4 (main), found by ds-decomp. */
 #include "common.h"
+#include "sha1_context.h"
 typedef struct { u16 x; u8 bytes[3]; u8 pad; u16 y; u32 z; } Unk_020113e4_Info;
 extern u8 data_0215fa60[],data_0215fa64[];
 extern u32 func_02005988(u32);
@@ -407,29 +408,30 @@ void func_02011950(u8 *ctx, u8 *src, u32 len) {
     } while (len != 0);
 }
 
-void func_020119e4(u32 *ctx, void *digest) {
-    u32 len[2];
-    u32 lo = (ctx[22] << 9) + (ctx[21] << 3);
-    u32 hi;
+/* Pad the SHA-1 message, append its bit length, and emit the big-endian digest. */
+void func_020119e4(u32 *context, void *digest) {
+    u32 bigEndianBitLength[2];
+    u32 bitLengthLow = (context[SHA1_BLOCK_COUNT_LOW_WORD] << 9) + (context[SHA1_BUFFERED_BYTES_WORD] << 3);
+    u32 bitLengthHigh;
 
-    len[1] = ((lo >> 24) & 0xff) | ((lo >> 8) & 0xff00) | ((lo << 8) & 0xff0000) | ((lo << 24) & 0xff000000);
-    hi = (ctx[23] << 9) + (ctx[22] >> 23);
-    len[0] = ((hi >> 24) & 0xff) | ((hi >> 8) & 0xff00) | ((hi << 8) & 0xff0000) | ((hi << 24) & 0xff000000);
+    bigEndianBitLength[1] = ((bitLengthLow >> 24) & 0xff) | ((bitLengthLow >> 8) & 0xff00) | ((bitLengthLow << 8) & 0xff0000) | ((bitLengthLow << 24) & 0xff000000);
+    bitLengthHigh = (context[SHA1_BLOCK_COUNT_HIGH_WORD] << 9) + (context[SHA1_BLOCK_COUNT_LOW_WORD] >> 23);
+    bigEndianBitLength[0] = ((bitLengthHigh >> 24) & 0xff) | ((bitLengthHigh >> 8) & 0xff00) | ((bitLengthHigh << 8) & 0xff0000) | ((bitLengthHigh << 24) & 0xff000000);
 
-    func_02011950((u8 *)ctx, data_0213ea6c, 1);
-    if (0x40 - ctx[21] < 8) {
-        func_02011950((u8 *)ctx, data_0213ea6d, 0x40 - ctx[21]);
+    func_02011950((u8 *)context, data_0213ea6c, 1);
+    if (SHA1_BLOCK_BYTES - context[SHA1_BUFFERED_BYTES_WORD] < 8) {
+        func_02011950((u8 *)context, data_0213ea6d, SHA1_BLOCK_BYTES - context[SHA1_BUFFERED_BYTES_WORD]);
     }
-    func_02011830((u8 *)ctx, 0, 0x38 - ctx[21]);
-    func_02011950((u8 *)ctx, (u8 *)len, 8);
+    func_02011830((u8 *)context, 0, SHA1_LENGTH_OFFSET - context[SHA1_BUFFERED_BYTES_WORD]);
+    func_02011950((u8 *)context, (u8 *)bigEndianBitLength, 8);
 
-    ctx[0] = ((ctx[0] >> 24) & 0xff) | ((ctx[0] >> 8) & 0xff00) | ((ctx[0] << 8) & 0xff0000) | ((ctx[0] << 24) & 0xff000000);
-    ctx[1] = ((ctx[1] >> 24) & 0xff) | ((ctx[1] >> 8) & 0xff00) | ((ctx[1] << 8) & 0xff0000) | ((ctx[1] << 24) & 0xff000000);
-    ctx[2] = ((ctx[2] >> 24) & 0xff) | ((ctx[2] >> 8) & 0xff00) | ((ctx[2] << 8) & 0xff0000) | ((ctx[2] << 24) & 0xff000000);
-    ctx[3] = ((ctx[3] >> 24) & 0xff) | ((ctx[3] >> 8) & 0xff00) | ((ctx[3] << 8) & 0xff0000) | ((ctx[3] << 24) & 0xff000000);
-    ctx[4] = ((ctx[4] >> 24) & 0xff) | ((ctx[4] >> 8) & 0xff00) | ((ctx[4] << 8) & 0xff0000) | ((ctx[4] << 24) & 0xff000000);
+    context[0] = ((context[0] >> 24) & 0xff) | ((context[0] >> 8) & 0xff00) | ((context[0] << 8) & 0xff0000) | ((context[0] << 24) & 0xff000000);
+    context[1] = ((context[1] >> 24) & 0xff) | ((context[1] >> 8) & 0xff00) | ((context[1] << 8) & 0xff0000) | ((context[1] << 24) & 0xff000000);
+    context[2] = ((context[2] >> 24) & 0xff) | ((context[2] >> 8) & 0xff00) | ((context[2] << 8) & 0xff0000) | ((context[2] << 24) & 0xff000000);
+    context[3] = ((context[3] >> 24) & 0xff) | ((context[3] >> 8) & 0xff00) | ((context[3] << 8) & 0xff0000) | ((context[3] << 24) & 0xff000000);
+    context[4] = ((context[4] >> 24) & 0xff) | ((context[4] >> 8) & 0xff00) | ((context[4] << 8) & 0xff0000) | ((context[4] << 24) & 0xff000000);
 
-    func_02009008(ctx, digest, 0x14);
+    func_02009008(context, digest, SHA1_DIGEST_BYTES);
 }
 
 extern void func_020119e4(u32 *, void *);
