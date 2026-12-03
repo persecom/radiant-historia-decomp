@@ -88,47 +88,48 @@ void *func_02067294(void *arg0, u32 arg1) {
     return result;
 }
 
-void *func_02067354(void *arg0,s32 arg1) {
-u32 size;
-u8 skip[256], header[256];
-u8 *file;
-s32 i;
-u16 index=0;
-u8 *p,*a,*b;
-u32 *entry;
-file=func_02109c60(data_02147f84,&size);
-func_0210fe1c(file,size,data_02147fa0,1);
-p=file;
-for(i=0;i<arg1;i=(s16)(i+1)) {
-a=func_0210c594(28,data_02155c3c);
-b=func_0210c594(16,data_02155c3c);
-if(i!=0) {
-func_02013858(skip,p,256);
-p=p+256+((*(s32 *)(skip+252)+63)/64)*64;
+/* Upload particle textures and palettes from the packed archive into the texture list. */
+void *func_02067354(void *textureSpecs,s32 textureCount) {
+u32 archiveSize;
+u8 skipHeader[PARTICLE_ARCHIVE_HEADER_SIZE], payloadHeader[PARTICLE_ARCHIVE_HEADER_SIZE];
+u8 *archive;
+s32 textureIndex;
+u16 textureId=0;
+u8 *cursor,*textureRecord,*listNode;
+u32 *spec;
+archive=func_02109c60(data_02147f84,&archiveSize);
+func_0210fe1c(archive,archiveSize,data_02147fa0,1);
+cursor=archive;
+for(textureIndex=0;textureIndex<textureCount;textureIndex=(s16)(textureIndex+1)) {
+textureRecord=func_0210c594(PARTICLE_TEXTURE_RECORD_SIZE,data_02155c3c);
+listNode=func_0210c594(PARTICLE_TEXTURE_NODE_SIZE,data_02155c3c);
+if(textureIndex!=0) {
+func_02013858(skipHeader,cursor,PARTICLE_ARCHIVE_HEADER_SIZE);
+cursor=cursor+PARTICLE_ARCHIVE_HEADER_SIZE+((*(s32 *)(skipHeader+PARTICLE_ARCHIVE_SIZE_OFFSET)+63)/64)*64;
 }
-func_02013858(header,p,256);
-if(p+256==0) return 0;
-entry=(u32 *)((u8 *)arg0+(u32)i*20);
-func_0210e9e8(p+256,*(s32 *)(header+252),entry[0],a);
-func_02013858(skip,p,256);
-p=p+256+((*(s32 *)(skip+252)+63)/64)*64;
-func_02013858(header,p,256);
-if(entry[1]==0) {
-if(p+256==0) return 0;
-func_0210ea6c(p+256,*(s32 *)(header+252),entry[0],a+8);
+func_02013858(payloadHeader,cursor,PARTICLE_ARCHIVE_HEADER_SIZE);
+if(cursor+PARTICLE_ARCHIVE_HEADER_SIZE==0) return 0;
+spec=(u32 *)((u8 *)textureSpecs+(u32)textureIndex*PARTICLE_TEXTURE_SPEC_SIZE);
+func_0210e9e8(cursor+PARTICLE_ARCHIVE_HEADER_SIZE,*(s32 *)(payloadHeader+PARTICLE_ARCHIVE_SIZE_OFFSET),spec[0],textureRecord);
+func_02013858(skipHeader,cursor,PARTICLE_ARCHIVE_HEADER_SIZE);
+cursor=cursor+PARTICLE_ARCHIVE_HEADER_SIZE+((*(s32 *)(skipHeader+PARTICLE_ARCHIVE_SIZE_OFFSET)+63)/64)*64;
+func_02013858(payloadHeader,cursor,PARTICLE_ARCHIVE_HEADER_SIZE);
+if(spec[1]==0) {
+if(cursor+PARTICLE_ARCHIVE_HEADER_SIZE==0) return 0;
+func_0210ea6c(cursor+PARTICLE_ARCHIVE_HEADER_SIZE,*(s32 *)(payloadHeader+PARTICLE_ARCHIVE_SIZE_OFFSET),spec[0],textureRecord+8);
 } else {
-if(p+256==0) return 0;
-func_0210ea6c(p+256,*(s32 *)(header+252),entry[1],a+8);
+if(cursor+PARTICLE_ARCHIVE_HEADER_SIZE==0) return 0;
+func_0210ea6c(cursor+PARTICLE_ARCHIVE_HEADER_SIZE,*(s32 *)(payloadHeader+PARTICLE_ARCHIVE_SIZE_OFFSET),spec[1],textureRecord+8);
 }
-*(u32 *)(a+16)=entry[2];
-*(u32 *)(a+20)=entry[3];
-*(u32 *)(a+24)=entry[4];
-*(void **)b=a;
-*(u16 *)(b+4)=index;
-func_021167f0(data_021600e8+60,b);
-index++;
+*(u32 *)(textureRecord+16)=spec[2];
+*(u32 *)(textureRecord+20)=spec[3];
+*(u32 *)(textureRecord+24)=spec[4];
+*(void **)listNode=textureRecord;
+*(u16 *)(listNode+4)=textureId;
+func_021167f0(data_021600e8+60,listNode);
+textureId++;
 }
-if(file) func_0210c5dc(file);
+if(archive) func_0210c5dc(archive);
 }
 
 void func_0206753c(u16 arg0) {
