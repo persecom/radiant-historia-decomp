@@ -420,14 +420,81 @@ u32 func_02111dbc(u8 *arg0, u32 arg1) {
 }
 
 extern s32 func_02022068(u32);
-void func_02111dc8(u8 *p,u32 flags) {
-func_02111ccc(p);
-if(flags&1){u16 i;for(i=1;i<51;i++){s32 n=func_02022068(i);if(n){u8 *q=func_02111d3c(p);*(u16 *)(q+2)=i;*(s32 *)(q+8)=n;*(u16 *)(q+4)=0;}}}
-if(flags&2){u16 k; s32 n; u16 i;for(i=301;i<425;i++){n=func_02022068(i);if(n){for(k=0;k<n;k++){u8 *q=func_02111d3c(p);*(u16 *)(q+2)=i;*(s32 *)(q+8)=1;*(u16 *)(q+4)=1;q[6]|=4;}}}}
-if(flags&4){s32 n; u16 i; u16 k;for(i=520;i<620;i++){n=func_02022068(i);if(n){for(k=0;k<n;k++){u8 *q=func_02111d3c(p);*(u16 *)(q+2)=i;*(s32 *)(q+8)=1;*(u16 *)(q+4)=2;q[6]|=4;}}}}
-if(flags&8){s32 n; u16 i; u16 k;for(i=701;i<798;i++){n=func_02022068(i);if(n){for(k=0;k<n;k++){u8 *q=func_02111d3c(p);*(u16 *)(q+2)=i;*(s32 *)(q+8)=1;*(u16 *)(q+4)=3;q[6]|=4;}}}}
-if(flags&16){u16 i;for(i=201;i<271;i++){s32 n=func_02022068(i);if(n){u8 *q=func_02111d3c(p);*(u16 *)(q+2)=i;*(s32 *)(q+8)=n;*(u16 *)(q+4)=4;}}}
-*(u16 *)(p+0x70)=flags;func_02111ff0(p);}
+/* Rebuild the inventory rows, keeping a separate row for each equipment copy. */
+void func_02111dc8(u8 *list, u32 categoryMask) {
+    func_02111ccc(list);
+    if (categoryMask & 1) {
+        u16 itemId;
+        for (itemId = 1; itemId < 51; itemId++) {
+            s32 count = func_02022068(itemId);
+            if (count) {
+                u8 *entry = func_02111d3c(list);
+                *(u16 *)(entry + 2) = itemId;
+                *(s32 *)(entry + 8) = count;
+                *(u16 *)(entry + 4) = 0;
+            }
+        }
+    }
+    if (categoryMask & 2) {
+        u16 copyIndex; s32 count; u16 itemId;
+        for (itemId = 301; itemId < 425; itemId++) {
+            count = func_02022068(itemId);
+            if (count) {
+                for (copyIndex = 0; copyIndex < count; copyIndex++) {
+                    u8 *entry = func_02111d3c(list);
+                    *(u16 *)(entry + 2) = itemId;
+                    *(s32 *)(entry + 8) = 1;
+                    *(u16 *)(entry + 4) = 1;
+                    entry[6] |= 4;
+                }
+            }
+        }
+    }
+    if (categoryMask & 4) {
+        s32 count; u16 itemId; u16 copyIndex;
+        for (itemId = 520; itemId < 620; itemId++) {
+            count = func_02022068(itemId);
+            if (count) {
+                for (copyIndex = 0; copyIndex < count; copyIndex++) {
+                    u8 *entry = func_02111d3c(list);
+                    *(u16 *)(entry + 2) = itemId;
+                    *(s32 *)(entry + 8) = 1;
+                    *(u16 *)(entry + 4) = 2;
+                    entry[6] |= 4;
+                }
+            }
+        }
+    }
+    if (categoryMask & 8) {
+        s32 count; u16 itemId; u16 copyIndex;
+        for (itemId = 701; itemId < 798; itemId++) {
+            count = func_02022068(itemId);
+            if (count) {
+                for (copyIndex = 0; copyIndex < count; copyIndex++) {
+                    u8 *entry = func_02111d3c(list);
+                    *(u16 *)(entry + 2) = itemId;
+                    *(s32 *)(entry + 8) = 1;
+                    *(u16 *)(entry + 4) = 3;
+                    entry[6] |= 4;
+                }
+            }
+        }
+    }
+    if (categoryMask & 16) {
+        u16 itemId;
+        for (itemId = 201; itemId < 271; itemId++) {
+            s32 count = func_02022068(itemId);
+            if (count) {
+                u8 *entry = func_02111d3c(list);
+                *(u16 *)(entry + 2) = itemId;
+                *(s32 *)(entry + 8) = count;
+                *(u16 *)(entry + 4) = 4;
+            }
+        }
+    }
+    *(u16 *)(list + 0x70) = categoryMask;
+    func_02111ff0(list);
+}
 
 void func_02111ff0(u8 *arg0) {
     u32 count = func_020c9c34(*(void **)(arg0 + 0x34));
