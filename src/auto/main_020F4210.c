@@ -1,5 +1,6 @@
 /* 10 functions from 0x020F36B0 to 0x020F46A0 (main), found by ds-decomp. */
 #include "common.h"
+#include "camera_motion.h"
 static inline s32 positionSide(const s32 *target, const s32 *current) {
 s32 z = target[2]-current[2]>=0;
 s32 x = target[0]-current[0]>=0;
@@ -101,89 +102,151 @@ extern void func_020f4774(u32,u8);
 #pragma push
 #pragma optimization_level 4
 #pragma opt_strength_reduction off
+/* Advance camera tracking, distance, yaw and pitch, snapping completed motion to its target. */
 void func_020f4210(void){
-s32 before=0,after=0,zero=0,changed=0;
-s32 *q;
-s32 *p=(s32 *)data_02160c34.field_4;
-s32 step,next; u16 current,target;
-Unk_02151fc8 *c;
-s32 side;
-if(*(u16 *)((u8 *)p+0x38)==0){
-{u32 moving=*(u32 *)((u8 *)p+0x2c)|*(u32 *)((u8 *)p+0x30)|*(u32 *)((u8 *)p+0x34);if(moving!=0){
-q=(s32 *)data_02155984;
-changed=((s32)(*(u32 *)((u8 *)p+0x20)-*(u32 *)((u8 *)q+0x20))>=0) | (((s32)(*(u32 *)((u8 *)p+0x24)-*(u32 *)((u8 *)q+0x24))>=0)<<1) | (((s32)(*(u32 *)((u8 *)p+0x28)-*(u32 *)((u8 *)q+0x28))>=0)<<2);
-func_020020f8(q+8,(s32 *)((u8 *)p+0x2c),q+8);
-q=(s32 *)data_02155984;p=(s32 *)data_02160c34.field_4;
-side=((s32)(*(u32 *)((u8 *)p+0x20)-*(u32 *)((u8 *)q+0x20))>=0) | (((s32)(*(u32 *)((u8 *)p+0x24)-*(u32 *)((u8 *)q+0x24))>=0)<<1) | (((s32)(*(u32 *)((u8 *)p+0x28)-*(u32 *)((u8 *)q+0x28))>=0)<<2);
-if(changed!=side){p=*(s32 *volatile *)&data_02160c34.field_4;*(Trip *)((u8 *)q+0x20)=*(Trip *)((u8 *)p+0x20);*(u32 *)((u8 *)p+0x2c)=before;*(u32 *)((u8 *)p+0x30)=before;*(u32 *)((u8 *)p+0x34)=before;}changed=1;
-}}
-}else if(*(u16 *)((u8 *)p+0x38)&1){
-func_020f4774(*(u32 *)((u8 *)p+0x3c),*((u8 *)p+0x40));
-p=(s32 *)data_02160c34.field_4;
-{u32 moving=*(u32 *)((u8 *)p+0x2c)|*(u32 *)((u8 *)p+0x30)|*(u32 *)((u8 *)p+0x34);if(moving!=0){
-s32 distance=0;
-long d;
-q=(s32 *)data_02155984;
-before=((s32)(*(u32 *)((u8 *)p+0x20)-*(u32 *)((u8 *)q+0x20))>=0) | (((s32)(*(u32 *)((u8 *)p+0x24)-*(u32 *)((u8 *)q+0x24))>=0)<<1) | (((s32)(*(u32 *)((u8 *)p+0x28)-*(u32 *)((u8 *)q+0x28))>=0)<<2);
-func_020020f8(q+8,(s32 *)((u8 *)p+0x2c),q+8);
-{s32 *camera=(s32 *)data_02155984;s32 *entity=(s32 *)data_02160c34.field_4;
-side=((s32)(*(u32 *)((u8 *)entity+0x20)-*(u32 *)((u8 *)camera+0x20))>=0) | (((s32)(*(u32 *)((u8 *)entity+0x24)-*(u32 *)((u8 *)camera+0x24))>=0)<<1) | (((s32)(*(u32 *)((u8 *)entity+0x28)-*(u32 *)((u8 *)camera+0x28))>=0)<<2);
-d=*(s32 *)((u8 *)entity+32)-*(s32 *)((u8 *)camera+32);distance+=(d<0?-d:d);
-d=*(s32 *)((u8 *)entity+36)-*(s32 *)((u8 *)camera+36);distance+=(d<0?-d:d);
-d=*(s32 *)((u8 *)entity+40)-*(s32 *)((u8 *)camera+40);distance+=(d<0?-d:d);
-if(before!=side || distance<0x2000){
-entity=*(s32 *volatile *)&data_02160c34.field_4;*(Trip *)((u8 *)camera+0x20)=*(Trip *)((u8 *)entity+0x20);*(u32 *)((u8 *)entity+0x2c)=after;*(u32 *)((u8 *)entity+0x30)=after;*(u32 *)((u8 *)entity+0x34)=after;
-entity=(s32 *)data_02160c34.field_4;*(u16 *)((u8 *)entity+0x38)&=0xfffe;
-entity=(s32 *)data_02160c34.field_4;*(u32 *)((u8 *)entity+0x3c)=after;
-}}
-changed=1;
-}}
-}
-p=(s32 *)data_02160c34.field_4;
-c=(Unk_02151fc8 *)gCameraYaw;
-if(*(u16 *)((u8 *)p+0x4c)){
-c->field_4+=*(u32 *)((u8 *)p+0x48);
---*(u16 *)((u8 *)p+0x4c);
-p=(s32 *)data_02160c34.field_4;
-if(*(u16 *)((u8 *)p+0x4c)==0){c->field_4=*(u32 *)((u8 *)p+0x48);*(u32 *)((u8 *)p+0x44)=zero;}
-}
-p=(s32 *)data_02160c34.field_4;
-if(*(u16 *)((u8 *)p+26)){
-step=*(u16 *)((u8 *)p+26);
-target=*(u16 *)((u8 *)p+24),current=c->field_0;
-if(current<target){if(target-current>=0x8000)goto negate0;}else{if(current-target<0x8000){
-negate0:
-step=-step;}}
-c->field_0+=(u16)step;
-{s32 *n=(s32 *)data_02160c34.field_4;
-target=*(u16 *)((u8 *)n+24);
-current=*(volatile u16 *)&c->field_0;
-next=*(u16 *)((u8 *)n+26);
-if(current<target){if(target-current>=0x8000)goto negate1;}else{if(current-target<0x8000){
-negate1:
-next=-next;}}
-}
-if(step!=next){*(u16 *)((u8 *)p+26)=zero;p=(s32 *)data_02160c34.field_4;c->field_0=*(u16 *)((u8 *)p+24);}
-changed=1;
-}
-if(*(u16 *)((u8 *)p+30)){
-step=*(u16 *)((u8 *)p+30);
-target=*(u16 *)((u8 *)p+28),current=c->field_2;
-if(current<target){if(target-current>=0x8000)goto negate2;}else{if(current-target<0x8000){
-negate2:
-step=-step;}}
-c->field_2+=(u16)step;
-{s32 *n=(s32 *)data_02160c34.field_4;
-target=*(u16 *)((u8 *)n+28);
-current=*(volatile u16 *)&c->field_2;
-next=*(u16 *)((u8 *)n+30);
-if(current<target){if(target-current>=0x8000)goto negate3;}else{if(current-target<0x8000){
-negate3:
-next=-next;}}
-}
-if(step!=next){*(u16 *)((u8 *)p+30)=zero;p=(s32 *)data_02160c34.field_4;c->field_2=*(u16 *)((u8 *)p+28);}
-changed=1;
-}
-if(changed)func_02107d58(c->field_4,c->field_2,c->field_0);
+    s32 sideBefore=0,zeroVelocity=0,zeroValue=0,cameraChanged=0;
+    s32 *camera;
+    s32 *motion=(s32 *)data_02160c34.field_4;
+    s32 angleStep,nextAngleStep;
+    u16 currentAngle,targetAngle;
+    Unk_02151fc8 *orbit;
+    s32 sideAfter;
+    if(*(u16 *)((u8 *)motion+0x38)==0){
+        {
+            u32 moving=*(u32 *)((u8 *)motion+0x2c)|*(u32 *)((u8 *)motion+0x30)|*(u32 *)((u8 *)motion+0x34);
+            if(moving!=0){
+                camera=(s32 *)data_02155984;
+                cameraChanged=((s32)(*(u32 *)((u8 *)motion+0x20)-*(u32 *)((u8 *)camera+0x20))>=0) | (((s32)(*(u32 *)((u8 *)motion+0x24)-*(u32 *)((u8 *)camera+0x24))>=0)<<1) | (((s32)(*(u32 *)((u8 *)motion+0x28)-*(u32 *)((u8 *)camera+0x28))>=0)<<2);
+                func_020020f8(camera+8,(s32 *)((u8 *)motion+0x2c),camera+8);
+                camera=(s32 *)data_02155984;
+                motion=(s32 *)data_02160c34.field_4;
+                sideAfter=((s32)(*(u32 *)((u8 *)motion+0x20)-*(u32 *)((u8 *)camera+0x20))>=0) | (((s32)(*(u32 *)((u8 *)motion+0x24)-*(u32 *)((u8 *)camera+0x24))>=0)<<1) | (((s32)(*(u32 *)((u8 *)motion+0x28)-*(u32 *)((u8 *)camera+0x28))>=0)<<2);
+                if(cameraChanged!=sideAfter){
+                    motion=*(s32 *volatile *)&data_02160c34.field_4;
+                    *(Trip *)((u8 *)camera+0x20)=*(Trip *)((u8 *)motion+0x20);
+                    *(u32 *)((u8 *)motion+0x2c)=sideBefore;
+                    *(u32 *)((u8 *)motion+0x30)=sideBefore;
+                    *(u32 *)((u8 *)motion+0x34)=sideBefore;
+                }
+                cameraChanged=1;
+            }
+        }
+    }
+    else if(*(u16 *)((u8 *)motion+0x38)&1){
+        func_020f4774(*(u32 *)((u8 *)motion+0x3c),*((u8 *)motion+0x40));
+        motion=(s32 *)data_02160c34.field_4;
+        {
+            u32 moving=*(u32 *)((u8 *)motion+0x2c)|*(u32 *)((u8 *)motion+0x30)|*(u32 *)((u8 *)motion+0x34);
+            if(moving!=0){
+                s32 distance=0;
+                long axisDistance;
+                camera=(s32 *)data_02155984;
+                sideBefore=((s32)(*(u32 *)((u8 *)motion+0x20)-*(u32 *)((u8 *)camera+0x20))>=0) | (((s32)(*(u32 *)((u8 *)motion+0x24)-*(u32 *)((u8 *)camera+0x24))>=0)<<1) | (((s32)(*(u32 *)((u8 *)motion+0x28)-*(u32 *)((u8 *)camera+0x28))>=0)<<2);
+                func_020020f8(camera+8,(s32 *)((u8 *)motion+0x2c),camera+8);
+                {
+                    s32 *camera=(s32 *)data_02155984;
+                    s32 *trackingMotion=(s32 *)data_02160c34.field_4;
+                    sideAfter=((s32)(*(u32 *)((u8 *)trackingMotion+0x20)-*(u32 *)((u8 *)camera+0x20))>=0) | (((s32)(*(u32 *)((u8 *)trackingMotion+0x24)-*(u32 *)((u8 *)camera+0x24))>=0)<<1) | (((s32)(*(u32 *)((u8 *)trackingMotion+0x28)-*(u32 *)((u8 *)camera+0x28))>=0)<<2);
+                    axisDistance=*(s32 *)((u8 *)trackingMotion+32)-*(s32 *)((u8 *)camera+32);
+                    distance+=(axisDistance<0?-axisDistance:axisDistance);
+                    axisDistance=*(s32 *)((u8 *)trackingMotion+36)-*(s32 *)((u8 *)camera+36);
+                    distance+=(axisDistance<0?-axisDistance:axisDistance);
+                    axisDistance=*(s32 *)((u8 *)trackingMotion+40)-*(s32 *)((u8 *)camera+40);
+                    distance+=(axisDistance<0?-axisDistance:axisDistance);
+                    if(sideBefore!=sideAfter || distance<CAMERA_TRACKING_SNAP_DISTANCE){
+                        trackingMotion=*(s32 *volatile *)&data_02160c34.field_4;
+                        *(Trip *)((u8 *)camera+0x20)=*(Trip *)((u8 *)trackingMotion+0x20);
+                        *(u32 *)((u8 *)trackingMotion+0x2c)=zeroVelocity;
+                        *(u32 *)((u8 *)trackingMotion+0x30)=zeroVelocity;
+                        *(u32 *)((u8 *)trackingMotion+0x34)=zeroVelocity;
+                        trackingMotion=(s32 *)data_02160c34.field_4;
+                        *(u16 *)((u8 *)trackingMotion+0x38)&=0xfffe;
+                        trackingMotion=(s32 *)data_02160c34.field_4;
+                        *(u32 *)((u8 *)trackingMotion+0x3c)=zeroVelocity;
+                    }
+                }
+                cameraChanged=1;
+            }
+        }
+    }
+    motion=(s32 *)data_02160c34.field_4;
+    orbit=(Unk_02151fc8 *)gCameraYaw;
+    if(*(u16 *)((u8 *)motion+0x4c)){
+        orbit->field_4+=*(u32 *)((u8 *)motion+0x48);
+        --*(u16 *)((u8 *)motion+0x4c);
+        motion=(s32 *)data_02160c34.field_4;
+        if(*(u16 *)((u8 *)motion+0x4c)==0){
+            orbit->field_4=*(u32 *)((u8 *)motion+0x48);
+            *(u32 *)((u8 *)motion+0x44)=zeroValue;
+        }
+    }
+    motion=(s32 *)data_02160c34.field_4;
+    if(*(u16 *)((u8 *)motion+26)){
+        angleStep=*(u16 *)((u8 *)motion+26);
+        targetAngle=*(u16 *)((u8 *)motion+24),currentAngle=orbit->field_0;
+        if(currentAngle<targetAngle){
+            if(targetAngle-currentAngle>=CAMERA_HALF_TURN)goto negate0;
+        }
+        else{
+            if(currentAngle-targetAngle<CAMERA_HALF_TURN){
+                negate0: angleStep=-angleStep;
+            }
+        }
+        orbit->field_0+=(u16)angleStep;
+        {
+            s32 *motionReloaded=(s32 *)data_02160c34.field_4;
+            targetAngle=*(u16 *)((u8 *)motionReloaded+24);
+            currentAngle=*(volatile u16 *)&orbit->field_0;
+            nextAngleStep=*(u16 *)((u8 *)motionReloaded+26);
+            if(currentAngle<targetAngle){
+                if(targetAngle-currentAngle>=CAMERA_HALF_TURN)goto negate1;
+            }
+            else{
+                if(currentAngle-targetAngle<CAMERA_HALF_TURN){
+                    negate1: nextAngleStep=-nextAngleStep;
+                }
+            }
+        }
+        if(angleStep!=nextAngleStep){
+            *(u16 *)((u8 *)motion+26)=zeroValue;
+            motion=(s32 *)data_02160c34.field_4;
+            orbit->field_0=*(u16 *)((u8 *)motion+24);
+        }
+        cameraChanged=1;
+    }
+    if(*(u16 *)((u8 *)motion+30)){
+        angleStep=*(u16 *)((u8 *)motion+30);
+        targetAngle=*(u16 *)((u8 *)motion+28),currentAngle=orbit->field_2;
+        if(currentAngle<targetAngle){
+            if(targetAngle-currentAngle>=CAMERA_HALF_TURN)goto negate2;
+        }
+        else{
+            if(currentAngle-targetAngle<CAMERA_HALF_TURN){
+                negate2: angleStep=-angleStep;
+            }
+        }
+        orbit->field_2+=(u16)angleStep;
+        {
+            s32 *motionReloaded=(s32 *)data_02160c34.field_4;
+            targetAngle=*(u16 *)((u8 *)motionReloaded+28);
+            currentAngle=*(volatile u16 *)&orbit->field_2;
+            nextAngleStep=*(u16 *)((u8 *)motionReloaded+30);
+            if(currentAngle<targetAngle){
+                if(targetAngle-currentAngle>=CAMERA_HALF_TURN)goto negate3;
+            }
+            else{
+                if(currentAngle-targetAngle<CAMERA_HALF_TURN){
+                    negate3: nextAngleStep=-nextAngleStep;
+                }
+            }
+        }
+        if(angleStep!=nextAngleStep){
+            *(u16 *)((u8 *)motion+30)=zeroValue;
+            motion=(s32 *)data_02160c34.field_4;
+            orbit->field_2=*(u16 *)((u8 *)motion+28);
+        }
+        cameraChanged=1;
+    }
+    if(cameraChanged)func_02107d58(orbit->field_4,orbit->field_2,orbit->field_0);
 }
 #pragma pop
