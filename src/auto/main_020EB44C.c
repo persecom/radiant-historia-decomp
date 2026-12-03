@@ -77,27 +77,30 @@ extern u8 *func_02109f3c(void *);
 extern void *func_020ec00c(u8 *);
 #pragma optimization_level 0
 
+#pragma optimization_level 0
+#pragma scheduling off
 s32 func_020eb44c(u8 *arg0, u16 arg1, s32 arg2, void *arg3, s32 arg4) {
+    u8 *r8;
     char buf_list[0x1a];
     char buf_d8[50];
     char buf_a6[50];
     char buf_74[50];
     char buf_34[64];
+    s32 mode = arg4;
     void *handle = NULL;
     void *v30 = NULL;
     void *v2c = NULL;
     u32 v28;
     u32 v24 = 0;
     s32 idx;
-    u8 *r8;
 
-    if (arg4 == 0) {
+    if (mode == 0) {
         func_02005e80(buf_list, data_021518c8);
-    } else if (arg4 == 1) {
+    } else if (mode == 1) {
         func_02005e80(buf_list, data_021518e8);
-    } else if (arg4 == 2) {
+    } else if (mode == 2) {
         func_02005e80(buf_list, data_02151900);
-    } else if (arg4 == 3) {
+    } else if (mode == 3) {
         func_02005e80(buf_list, data_02151918);
     }
 
@@ -121,22 +124,22 @@ s32 func_020eb44c(u8 *arg0, u16 arg1, s32 arg2, void *arg3, s32 arg4) {
     }
 
     if (((u32 *)&data_02160aa4)[1] != 0 && ((u32 *)&data_02160aa4)[2] != 0 && ((u32 *)&data_02160aa4)[3] != 0) {
-        if (arg4 == 0) {
+        if (mode == 0) {
             func_02005e80(buf_d8, data_02151934, ((u32 *)&data_02160aa4)[1]);
             func_02005e80(buf_a6, data_02151950, ((u32 *)&data_02160aa4)[1]);
             func_02005e80(buf_74, data_0215196c, ((u32 *)&data_02160aa4)[2]);
             func_02005e80(buf_34, data_0215198c, ((u32 *)&data_02160aa4)[3]);
-        } else if (arg4 == 1) {
+        } else if (mode == 1) {
             func_02005e80(buf_d8, data_021519b0, ((u32 *)&data_02160aa4)[1]);
             func_02005e80(buf_a6, data_021519c4, ((u32 *)&data_02160aa4)[1]);
             func_02005e80(buf_74, data_021519d8, ((u32 *)&data_02160aa4)[2]);
             func_02005e80(buf_34, data_021519f4, ((u32 *)&data_02160aa4)[3]);
-        } else if (arg4 == 2) {
+        } else if (mode == 2) {
             func_02005e80(buf_d8, data_02151a10, ((u32 *)&data_02160aa4)[1]);
             func_02005e80(buf_a6, data_02151a24, ((u32 *)&data_02160aa4)[1]);
             func_02005e80(buf_74, data_02151a38, ((u32 *)&data_02160aa4)[2]);
             func_02005e80(buf_34, data_02151a54, ((u32 *)&data_02160aa4)[3]);
-        } else if (arg4 == 3) {
+        } else if (mode == 3) {
             func_02005e80(buf_d8, data_02151a70, ((u32 *)&data_02160aa4)[1]);
             func_02005e80(buf_a6, data_02151a88, ((u32 *)&data_02160aa4)[1]);
             func_02005e80(buf_74, data_02151aa0, ((u32 *)&data_02160aa4)[2]);
@@ -160,10 +163,10 @@ s32 func_020eb44c(u8 *arg0, u16 arg1, s32 arg2, void *arg3, s32 arg4) {
             func_02005e80(buf_74, data_02151adc, buf_74);
             src = func_02109b14(buf_74, &v10);
             hdr.a = 0;
-            arg4 = *src & 0xf0;
-            hdr.b = (s32)arg4 >> 4;
-            arg4 = *src >> 8;
-            hdr.c = arg4;
+            mode = *src & 0xf0;
+            hdr.b = (s32)mode >> 4;
+            mode = *src >> 8;
+            hdr.c = mode;
             dst = func_0210c594(hdr.c, data_02155c3c);
             func_02009354(src, dst);
             if (src) {
@@ -187,10 +190,10 @@ s32 func_020eb44c(u8 *arg0, u16 arg1, s32 arg2, void *arg3, s32 arg4) {
             func_02005e80(buf_74, data_02151ae8, buf_74);
             src = func_02109b14(buf_74, &v00);
             hdr.a = 0;
-            arg4 = *src & 0xf0;
-            hdr.b = (s32)arg4 >> 4;
-            arg4 = *src >> 8;
-            hdr.c = arg4;
+            mode = *src & 0xf0;
+            hdr.b = (s32)mode >> 4;
+            mode = *src >> 8;
+            hdr.c = mode;
             dst = func_0210c594(hdr.c, data_02155c3c);
             func_02009230(src, dst);
             if (src) {
@@ -249,6 +252,7 @@ s32 func_020eb44c(u8 *arg0, u16 arg1, s32 arg2, void *arg3, s32 arg4) {
     *(u16 *)(arg0 + 0x1e) = arg1;
     return 1;
 }
+#pragma scheduling reset
 #pragma optimization_level 4
 void func_020ebc24(u8 *arg0) {
     if (*(void **)arg0 != NULL) {
@@ -308,122 +312,123 @@ s32 func_020ebd5c(u8 *arg0, s32 arg1) {
     return 0;
 }
 
-void func_020ebddc(u8 *obj, s32 update)
+/* Advance a sprite cell animation, apply its frame transform, and update transfer data. */
+void func_020ebddc(u8 *sprite, s32 advance)
 {
   s32 one = 1;
   s32 zero = 0;
-  s32 changed;
-  int new_var2;
-  u8 *p = *((u8 **) (obj + 8));
-  s32 delta;
-  if (!update)
+  s32 frameChanged;
+  int flagMask;
+  u8 *animation = *((u8 **) (sprite + 8));
+  s32 tickDelta;
+  if (!advance)
   {
     return;
   }
-  delta = (*((s32 *) (p + 96))) << data_02162834[0];
-  changed = zero;
-  *((s32 *) (obj + 32)) = changed;
-  if (*((s32 *) (p + 12)))
+  tickDelta = (*((s32 *) (animation + CELL_ANIM_TICK))) << data_02162834[0];
+  frameChanged = zero;
+  *((s32 *) (sprite + 32)) = frameChanged;
+  if (*((s32 *) (animation + CELL_ANIM_PLAYING)))
   {
-    s32 step = (s32) (((((long long) (*((s32 *) (p + 20)))) * delta) + 0x800) >> 12);
-    if (step < 0)
+    s32 elapsedStep = (s32) (((((long long) (*((s32 *) (animation + CELL_ANIM_RATE)))) * tickDelta) + 0x800) >> 12);
+    if (elapsedStep < 0)
     {
-      step = -step;
+      elapsedStep = -elapsedStep;
     }
-    *((s32 *) (p + 16)) += step;
-    while ((*((s32 *) (p + 12))) && ((*((s32 *) (p + 16))) >= ((*((u16 *) ((*((u8 **) p)) + 4))) << 12)))
+    *((s32 *) (animation + CELL_ANIM_ELAPSED)) += elapsedStep;
+    while ((*((s32 *) (animation + CELL_ANIM_PLAYING))) && ((*((s32 *) (animation + CELL_ANIM_ELAPSED))) >= ((*((u16 *) ((*((u8 **) animation)) + 4))) << 12)))
     {
-      s32 end;
-      s32 mode;
-      u8 *seq;
-      s32 fwd;
-      *((s32 *) (p + 16)) -= (*((u16 *) ((*((u8 **) p)) + 4))) << 12;
-      changed = one;
-      *((u32 *) p) += 8;
-      fwd = (*((s32 *) (p + 20))) > zero;
-      if (fwd ^ (*((s32 *) (p + 8))))
+      s32 atEnd;
+      s32 playMode;
+      u8 *sequence;
+      s32 forward;
+      *((s32 *) (animation + CELL_ANIM_ELAPSED)) -= (*((u16 *) ((*((u8 **) animation)) + 4))) << 12;
+      frameChanged = one;
+      *((u32 *) animation) += 8;
+      forward = (*((s32 *) (animation + CELL_ANIM_RATE))) > zero;
+      if (forward ^ (*((s32 *) (animation + CELL_ANIM_REVERSE))))
       {
-        seq = *((u8 **) (p + 28));
-        if ((*((u8 **) p)) >= ((*((u8 **) (seq + 12))) + ((*((u16 *) seq)) * 8)))
+        sequence = *((u8 **) (animation + CELL_ANIM_SEQUENCE));
+        if ((*((u8 **) animation)) >= ((*((u8 **) (sequence + 12))) + ((*((u16 *) sequence)) * 8)))
         {
-          end = one;
+          atEnd = one;
         }
         else
         {
-          end = zero;
+          atEnd = zero;
         }
       }
       else
       {
-        seq = *((u8 **) (p + 28));
-        if ((*((u8 **) p)) <= (((*((u8 **) (seq + 12))) + ((*((u16 *) (seq + 2))) * 8)) - 8))
+        sequence = *((u8 **) (animation + CELL_ANIM_SEQUENCE));
+        if ((*((u8 **) animation)) <= (((*((u8 **) (sequence + 12))) + ((*((u16 *) (sequence + 2))) * 8)) - 8))
         {
-          end = one;
+          atEnd = one;
         }
         else
         {
-          end = zero;
+          atEnd = zero;
         }
       }
-      if (obj)
+      if (sprite)
       {
-        *((s32 *) (obj + 32)) = end;
+        *((s32 *) (sprite + 32)) = atEnd;
       }
-      if (end)
+      if (atEnd)
       {
-        mode = *((s32 *) (p + 24));
-        if (!mode)
+        playMode = *((s32 *) (animation + CELL_ANIM_PLAY_MODE));
+        if (!playMode)
         {
-          mode = *((s32 *) ((*((u8 **) (p + 28))) + 8));
+          playMode = *((s32 *) ((*((u8 **) (animation + CELL_ANIM_SEQUENCE))) + 8));
         }
-        if ((mode == 2) || (mode == 4))
+        if ((playMode == CELL_SEQUENCE_LOOP) || (playMode == CELL_SEQUENCE_LOOP_REVERSE))
         {
-          seq = *((u8 **) (p + 28));
-          *((u8 **) p) = (*((u8 **) (seq + 12))) + ((*((u16 *) (seq + 2))) * 8);
-          *((s32 *) (p + 16)) = zero;
-          func_02117be0(p, zero);
+          sequence = *((u8 **) (animation + CELL_ANIM_SEQUENCE));
+          *((u8 **) animation) = (*((u8 **) (sequence + 12))) + ((*((u16 *) (sequence + 2))) * 8);
+          *((s32 *) (animation + CELL_ANIM_ELAPSED)) = zero;
+          func_02117be0(animation, zero);
         }
         else
         {
-          *((s32 *) (p + 12)) = zero;
+          *((s32 *) (animation + CELL_ANIM_PLAYING)) = zero;
         }
-        if ((*((u8 **) p)) > (((*((u8 **) ((*((u8 **) (p + 28))) + 12))) + ((*((u16 *) (*((u8 **) (p + 28))))) * 8)) - 8))
+        if ((*((u8 **) animation)) > (((*((u8 **) ((*((u8 **) (animation + CELL_ANIM_SEQUENCE))) + 12))) + ((*((u16 *) (*((u8 **) (animation + CELL_ANIM_SEQUENCE))))) * 8)) - 8))
         {
-          *((u8 **) p) = ((*((u8 **) ((*((u8 **) (p + 28))) + 12))) + ((*((u16 *) (*((u8 **) (p + 28))))) * 8)) - 8;
+          *((u8 **) animation) = ((*((u8 **) ((*((u8 **) (animation + CELL_ANIM_SEQUENCE))) + 12))) + ((*((u16 *) (*((u8 **) (animation + CELL_ANIM_SEQUENCE))))) * 8)) - 8;
         }
-        else if ((*((u8 **) p)) < (*((u8 **) ((*((u8 **) (p + 28))) + 12))))
+        else if ((*((u8 **) animation)) < (*((u8 **) ((*((u8 **) (animation + CELL_ANIM_SEQUENCE))) + 12))))
         {
-          *((u8 **) p) = *((u8 **) ((*((u8 **) (p + 28))) + 12));
+          *((u8 **) animation) = *((u8 **) ((*((u8 **) (animation + CELL_ANIM_SEQUENCE))) + 12));
         }
       }
     }
   }
-  if (changed && (*((u16 *) ((*((u8 **) p)) + 4))))
+  if (frameChanged && (*((u16 *) ((*((u8 **) animation)) + 4))))
   {
-    u8 *frame = *(*((u8 ***) p));
-    u8 *bank = *((u8 **) (p + 52));
-    u8 flag;
-    s32 valid;
-    *((void **) (p + 48)) = func_021176b0(bank, *((u16 *) frame));
-    new_var2 = 255;
-    flag = (*((u32 *) ((*((u8 **) (p + 28))) + 4))) & new_var2;
-    func_02118eec(p + 60, 1);
-    if (flag)
+    u8 *frame = *(*((u8 ***) animation));
+    u8 *cellBank = *((u8 **) (animation + CELL_ANIM_BANK));
+    u8 sequenceFlags;
+    s32 hasTransfer;
+    *((void **) (animation + CELL_ANIM_CURRENT_CELL)) = func_021176b0(cellBank, *((u16 *) frame));
+    flagMask = 255;
+    sequenceFlags = (*((u32 *) ((*((u8 **) (animation + CELL_ANIM_SEQUENCE))) + 4))) & flagMask;
+    func_02118eec(animation + CELL_ANIM_TRANSFORM, 1);
+    if (sequenceFlags)
     {
-      func_02118e94(p + 60, *((s16 *) (frame + 4)), *((s16 *) (frame + 6)));
+      func_02118e94(animation + CELL_ANIM_TRANSFORM, *((s16 *) (frame + 4)), *((s16 *) (frame + 6)));
     }
-    valid = has_02118f24_data(bank);
-    if (valid)
+    hasTransfer = has_02118f24_data(cellBank);
+    if (hasTransfer)
     {
-      valid = (u32) ((*((s32 *) (p + 56))) != (-1));
-      if (valid == 0)
+      hasTransfer = (u32) ((*((s32 *) (animation + CELL_ANIM_TRANSFER_HANDLE))) != (-1));
+      if (hasTransfer == 0)
       {
         goto done;
       }
-      if (valid)
+      if (hasTransfer)
       {
-        u32 *entry = (u32 *) ((*((u8 **) ((*((u8 **) (bank + 12))) + 4))) + ((*((u16 *) frame)) * 8));
-        func_0211a7ec(*((volatile s32 *) (p + 56)), entry[0], entry[1]);
+        u32 *transferEntry = (u32 *) ((*((u8 **) ((*((u8 **) (cellBank + 12))) + 4))) + ((*((u16 *) frame)) * 8));
+        func_0211a7ec(*((volatile s32 *) (animation + CELL_ANIM_TRANSFER_HANDLE)), transferEntry[0], transferEntry[1]);
       }
     }
   }
