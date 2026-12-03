@@ -241,43 +241,58 @@ void func_02043b28(void) {
 }
 
 s32 func_02043c10(void) {
- s32 ret=0;
- u8 *node;
- u8 *pos=*(u8 **)(*(u8 **)(data_021600a8+4)+0x68);
- s32 one=1,three=3,two=2;
- if(*(u32 *)(pos+0xac)&0x400)return ret;
- node=*(u8 **)(gFieldMgr+0xac);
- while(node){
- s32 z=*(s32 *)(pos+8),x=*(s32 *)pos,hit;
- if(x>=*(s32 *)node && x<=*(s32 *)(node+8) && z>=*(s32 *)(node+4) && z<=*(s32 *)(node+12))hit=1;else hit=0;
- if(hit){
- ret=one;
- if(node[0x10]){
- u8 *p;
- *(u16 *)(data_02160204+0xd4)=node[0x10];
- p=func_0204680c(data_02146408,*(u16 *)(node+0x12));
- if(p)p[0x1c1]=7;
- data_02160204[0x7e]=1;
- func_020522d4(pos,0,0);
- func_02052904(2);
- func_0205443c(1);
- func_0207c2dc();func_0207af60();break;
- }
- *(u32 *)(*(u8 **)(data_021600a8+4)+0x10)=three;
- func_020522d4(pos,0,0);
- func_020468b0(one);func_02052904(two);func_0205443c(one);
- func_0210eb98(data_02146410,((s32)*(u16 *)(data_02160204+0x72)-1)/20+1,*(u16 *)(data_02160204+0x72),*(u16 *)(node+0x12));
- {u8 *p=func_020f57e8(); p[0x1c1]=two;
- func_021167f0(data_021600b8,p);}
- if(*(u8 **)(data_021600a8+4)){
- u8 *p=*(u8 **)(*(u8 **)(data_021600a8+4)+0x68);
- if(p){func_0207af60();*(u32 *)(p+0xac)&=~0x44a;}
- }
- func_0207c2dc();
- }
- node=*(u8 **)(node+0x18);
- }
- return ret;
+    /* Start event or entry scripts when the player enters an enabled field rectangle. */
+    s32 triggered = 0;
+    u8 *trigger;
+    u8 *player = *(u8 **)(*(u8 **)(data_021600a8 + 4) + 0x68);
+    s32 one = 1, three = 3, two = 2;
+    if (*(u32 *)(player + FIELD_ENTRY_PLAYER_FLAGS) & FIELD_ENTRY_DISABLED) return triggered;
+    trigger = *(u8 **)(gFieldMgr + FIELD_ENTRY_LIST);
+    while (trigger) {
+        s32 z = *(s32 *)(player + 8), x = *(s32 *)player, inside;
+        if (x >= *(s32 *)trigger && x <= *(s32 *)(trigger + FIELD_ENTRY_MAX_X) &&
+            z >= *(s32 *)(trigger + FIELD_ENTRY_MIN_Z) && z <= *(s32 *)(trigger + FIELD_ENTRY_MAX_Z))
+            inside = 1;
+        else inside = 0;
+        if (inside) {
+            triggered = one;
+            if (trigger[FIELD_ENTRY_EVENT_GROUP]) {
+                u8 *script;
+                *(u16 *)(data_02160204 + 0xd4) = trigger[FIELD_ENTRY_EVENT_GROUP];
+                script = func_0204680c(data_02146408, *(u16 *)(trigger + FIELD_ENTRY_SCRIPT_ID));
+                if (script) script[FIELD_ENTRY_SCRIPT_STATE] = 7;
+                data_02160204[0x7e] = 1;
+                func_020522d4(player, 0, 0);
+                func_02052904(2);
+                func_0205443c(1);
+                func_0207c2dc();
+                func_0207af60();
+                break;
+            }
+            *(u32 *)(*(u8 **)(data_021600a8 + 4) + 0x10) = three;
+            func_020522d4(player, 0, 0);
+            func_020468b0(one);
+            func_02052904(two);
+            func_0205443c(one);
+            func_0210eb98(data_02146410, ((s32)*(u16 *)(data_02160204 + 0x72) - 1) / 20 + 1,
+                         *(u16 *)(data_02160204 + 0x72), *(u16 *)(trigger + FIELD_ENTRY_SCRIPT_ID));
+            {
+                u8 *script = func_020f57e8();
+                script[FIELD_ENTRY_SCRIPT_STATE] = two;
+                func_021167f0(data_021600b8, script);
+            }
+            if (*(u8 **)(data_021600a8 + 4)) {
+                u8 *playerActor = *(u8 **)(*(u8 **)(data_021600a8 + 4) + 0x68);
+                if (playerActor) {
+                    func_0207af60();
+                    *(u32 *)(playerActor + FIELD_ENTRY_PLAYER_FLAGS) &= ~0x44a;
+                }
+            }
+            func_0207c2dc();
+        }
+        trigger = *(u8 **)(trigger + FIELD_ENTRY_NEXT);
+    }
+    return triggered;
 }
 
 extern u32 data_02155c3c;
