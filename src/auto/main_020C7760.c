@@ -1,6 +1,8 @@
 /* 38 functions from 0x020C7408 to 0x020C83F4 (main), found by ds-decomp. */
 #include "common.h"
-struct Copy28_020c7930 {u32 words[7];};
+/* 28-byte geometry block at widget+0x30 (copied wholesale to slice children). */
+struct UiWidgetGeomBlk { u32 words[7]; };
+#define Copy28_020c7930 UiWidgetGeomBlk
 
 extern void func_0210c5dc(void *);
 extern u32 func_020c73b8(void);
