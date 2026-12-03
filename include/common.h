@@ -1232,6 +1232,11 @@ enum BattleIntroPhase {
     BATTLE_INTRO_PRESENT = 2, BATTLE_INTRO_CAMERA_OUT = 3,
     BATTLE_INTRO_FINISH = 4
 };
+/* Alternate battle entrance drops actors onto their home positions. */
+enum BattleEntranceLayout {
+    BATTLE_ENTRANCE_HEIGHT = 8, BATTLE_ENTRANCE_FALL_SPEED = 0xc,
+    BATTLE_ENTRANCE_LANDED = 1, BATTLE_ENTRANCE_GRAVITY = 0x480
+};
 enum BattleIntroLayout {
     BATTLE_INTRO_FRAME_OFFSET = 4, BATTLE_INTRO_MODE_OFFSET = 0x10,
     BATTLE_INTRO_PHASE_OFFSET = 0x12, BATTLE_INTRO_CAMERA_OFFSET = 0x14
