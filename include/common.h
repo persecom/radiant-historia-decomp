@@ -16,6 +16,13 @@ typedef double f64;
 typedef int BOOL;
 
 /* Touch calibration stores offsets and raw-coordinate increments per screen pixel. */
+/* Prompt font atlas uses 13-pixel cells arranged in nine columns. */
+enum PromptFontConstants {
+    PROMPT_FONT_CELL_SIZE = 13, PROMPT_FONT_COLUMNS = 9,
+    PROMPT_FONT_LOWERCASE_Y = 39, PROMPT_FONT_DIGITS_Y = 78,
+    PROMPT_FONT_COLOR_REGISTER = 0x04000480,
+    PROMPT_FONT_WHITE = 0x7fff, PROMPT_FONT_ACCENT = 0x4b7f
+};
 enum TouchCalibrationConstants {
     TP_CALIBRATE_X_ORIGIN = 0, TP_CALIBRATE_Y_ORIGIN = 1,
     TP_CALIBRATE_X_DOT_SIZE = 2, TP_CALIBRATE_Y_DOT_SIZE = 3,
