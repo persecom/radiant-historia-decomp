@@ -529,34 +529,35 @@ got_node:
     *(u32 *)(jointResult + SBC_JOINT_TRANSLATION_Z) = *(u32 *)(node + SBC_NODE_TRANSLATION_Z);
 }
 
-void func_02121284(void *arg0) {
-    Unk_02170460 *p = data_02170460;
-    u8 *base = p->unk00;
-    u8 index = base[1];
-    u8 *dict = p->unkd4;
+/* Locate the node's scale data and pass it to the active joint-scale callback. */
+void func_02121284(void *jointResult) {
+    Unk_02170460 *renderState = data_02170460;
+    u8 *command = renderState->unk00;
+    u8 nodeIndex = command[1];
+    u8 *nodeDictionary = renderState->unkd4;
     u8 *node;
     u16 flags;
-    u8 *v;
-    if (dict != NULL) {
+    u8 *scaleData;
+    if (nodeDictionary != NULL) {
         u32 *entry;
-        if (dict != NULL && index < *(u8 *)(dict + 1)) {
-            u16 off = *(u16 *)(dict + 6);
-            u16 size = *(u16 *)(dict + off);
-            entry = (u32 *)(dict + off + 4 + size * index);
+        if (nodeDictionary != NULL && nodeIndex < *(u8 *)(nodeDictionary + RESOURCE_DICT_COUNT)) {
+            u16 entryOffset = *(u16 *)(nodeDictionary + RESOURCE_DICT_ENTRY_OFFSET);
+            u16 entrySize = *(u16 *)(nodeDictionary + entryOffset);
+            entry = (u32 *)(nodeDictionary + entryOffset + RESOURCE_DICT_ENTRY_HEADER_BYTES + entrySize * nodeIndex);
         } else { entry = NULL; }
-        if (entry != NULL) { node = dict + *entry; goto got_node; }
+        if (entry != NULL) { node = nodeDictionary + *entry; goto got_node; }
     }
     node = NULL;
 got_node:
     flags = *(u16 *)node;
     node += 4;
-    v = node;
-    if (!(flags & 1)) v += 0xc;
-    if (!(flags & 2)) {
-        if (flags & 8) v += 4;
-        else v += 0x10;
+    scaleData = node;
+    if (!(flags & MODEL_NODE_TRANSLATION_ZERO)) scaleData += 0xc;
+    if (!(flags & MODEL_NODE_ROTATION_IDENTITY)) {
+        if (flags & MODEL_NODE_ROTATION_PIVOT) scaleData += 4;
+        else scaleData += 0x10;
     }
-    ((void (*)(void *, u8 *, u8 *, u32))p->unke8)(arg0, v, base, flags);
+    ((void (*)(void *, u8 *, u8 *, u32))renderState->unke8)(jointResult, scaleData, command, flags);
 }
 
 void func_02121314(u8 *jointResult) {
