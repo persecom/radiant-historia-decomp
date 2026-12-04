@@ -233,24 +233,25 @@ void func_020d60b8(s32 arg0) {
     }
 }
 
-void func_020d612c(s32 arg0, s32 arg1) {
+/* Clear the battle prompt, optionally showing a centered trick-name message. */
+void func_020d612c(s32 showPrompt, s32 messageId) {
     s32 zero = 0;
     s32 one = 1;
-    void *p = *(void **)(data_02160a74 + 0x94);
-    if (arg0 == 1) {
+    void *promptPanel = *(void **)(data_02160a74 + 0x94);
+    if (showPrompt == 1) {
         func_020b52f4(one);
     } else {
         func_020b52f4(zero);
     }
-    func_020a5ce4(p);
-    func_020a9544(*(void **)p);
-    *(u32 *)p = zero;
-    if (arg0 != 1) {
+    func_020a5ce4(promptPanel);
+    func_020a9544(*(void **)promptPanel);
+    *(u32 *)promptPanel = zero;
+    if (showPrompt != 1) {
         return;
     }
-    battle_ui_setup_panel(p, zero);
-    func_020a8810(*(void **)((u8 *)p + 4), 0x10);
-    func_020e24bc(p, zero, 7, arg1, one);
+    battle_ui_setup_panel(promptPanel, zero);
+    func_020a8810(*(void **)((u8 *)promptPanel + BATTLE_TEXT_OBJECT), 0x10);
+    func_020e24bc(promptPanel, zero, 7, messageId, one);
 }
 
 void func_020d61b8(s32 arg0, s32 arg1) {
