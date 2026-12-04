@@ -904,6 +904,7 @@ enum MaterialTextureBindingLayout {
     TEXTURE_FIXED_ONE = 0x1000,
     MATERIAL_TEXTURE_BINDING_FLAGS = 3, MATERIAL_TEXTURE_BOUND = 1,
     MATERIAL_DICTIONARY_OFFSET = 4,
+    MATERIAL_TEXTURE_DICT_OFFSET = 0,
     MATERIAL_UNBOUND_TEXTURE_PARAM_MASK = 0xc00f0000
 };
 /* Loaded credit CSV rows contain a numeric value, 32-byte text, and a trailing value. */
