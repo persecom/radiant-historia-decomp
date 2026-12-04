@@ -27,4 +27,9 @@ enum InventoryCategoryPanelLayout {
     INVENTORY_CATEGORY_QUANTITY = 0x4890,
     INVENTORY_CATEGORY_ICON = 0x489c
 };
+/* Square sprite culling extends 100 pixels beyond the 256 by 192 viewport. */
+enum UiSquareSpriteLayout {
+    UI_SQUARE_SPRITE_SIZE = 68, UI_SQUARE_SPRITE_CULL_MARGIN = 100,
+    UI_SQUARE_SPRITE_CULL_RIGHT = 356, UI_SQUARE_SPRITE_CULL_BOTTOM = 292
+};
 #endif
