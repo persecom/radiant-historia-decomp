@@ -250,33 +250,34 @@ void func_02139200(u8 *sound, void *command) {
     if (ready == 1) func_0213937c(sound, command);
 }
 
-void func_0213937c(void *arg0, void *arg1) {
-    u32 *p = arg1;
-    void *obj;
-    switch (p[0]) {
+/* Dispatch a source command to the current ACSSND player. */
+void func_0213937c(void *sound, void *commandData) {
+    u32 *command = commandData;
+    void *player;
+    switch (command[0]) {
         case 0:
-            obj = *(void **)((u8 *)arg0 + 8);
-            (*(void (**)(void *, u32))(*(u8 **)obj + 8))(obj, p[1]);
+            player = *(void **)((u8 *)sound + ACS_SOUND_CURRENT_PLAYER);
+            (*(void (**)(void *, u32))(*(u8 **)player + 8))(player, command[1]);
             break;
         case 1:
-            obj = *(void **)((u8 *)arg0 + 8);
-            (*(void (**)(void *, u32))(*(u8 **)obj + 12))(obj, p[1]);
+            player = *(void **)((u8 *)sound + ACS_SOUND_CURRENT_PLAYER);
+            (*(void (**)(void *, u32))(*(u8 **)player + 12))(player, command[1]);
             break;
         case 2:
-            obj = *(void **)((u8 *)arg0 + 8);
-            (*(void (**)(void *, u32, u32, u32))(*(u8 **)obj + 16))(obj, p[1], p[8], p[9]);
+            player = *(void **)((u8 *)sound + ACS_SOUND_CURRENT_PLAYER);
+            (*(void (**)(void *, u32, u32, u32))(*(u8 **)player + 16))(player, command[1], command[8], command[9]);
             break;
         case 3:
-            obj = *(void **)((u8 *)arg0 + 8);
-            (*(void (**)(void *, u32, u32))(*(u8 **)obj + 20))(obj, p[2], p[3]);
+            player = *(void **)((u8 *)sound + ACS_SOUND_CURRENT_PLAYER);
+            (*(void (**)(void *, u32, u32))(*(u8 **)player + 20))(player, command[2], command[3]);
             break;
         case 4:
-            obj = *(void **)((u8 *)arg0 + 8);
-            (*(void (**)(void *, u32, u32))(*(u8 **)obj + 24))(obj, p[4], p[5]);
+            player = *(void **)((u8 *)sound + ACS_SOUND_CURRENT_PLAYER);
+            (*(void (**)(void *, u32, u32))(*(u8 **)player + 24))(player, command[4], command[5]);
             break;
         case 5:
-            obj = *(void **)((u8 *)arg0 + 8);
-            (*(void (**)(void *, u32, u32))(*(u8 **)obj + 28))(obj, p[6], p[7]);
+            player = *(void **)((u8 *)sound + ACS_SOUND_CURRENT_PLAYER);
+            (*(void (**)(void *, u32, u32))(*(u8 **)player + 28))(player, command[6], command[7]);
             break;
     }
 }
