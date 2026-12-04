@@ -233,56 +233,57 @@ done:
 
 #pragma push
 #pragma optimization_level 3
-void func_0200dbe4(const s16 *arg0)
+/* Set touch calibration and cache hardware-divider reciprocals with interrupts disabled. */
+void func_0200dbe4(const s16 *calibration)
 {
-  s32 state;
-  s16 d;
-  if (arg0 == NULL)
+  s32 interruptState;
+  s16 dotSize;
+  if (calibration == NULL)
   {
-    *((u16 *) (data_0215f000 + 0x34)) = 0;
+    *((u16 *) (data_0215f000 + TP_STATE_CALIBRATION_ENABLED)) = 0;
     return;
   }
-  state = func_02008128();
-  d = arg0[2];
-  if (d != 0)
+  interruptState = func_02008128();
+  dotSize = calibration[TP_CALIBRATE_X_DOT_SIZE];
+  if (dotSize != 0)
   {
-    *((volatile u16 *) 0x4000280) = 0;
-    *((volatile u32 *) 0x4000290) = 0x10000000;
-    *((volatile u64 *) 0x4000298) = (u32) (s32) d;
-    *((s32 *) (data_0215f000 + 0x1c)) = arg0[0];
-    *((s32 *) (data_0215f000 + 0x20)) = d;
-    while ((*((volatile u16 *) 0x4000280)) & 0x8000)
+    *((volatile u16 *) TP_DIV_CONTROL) = 0;
+    *((volatile u32 *) TP_DIV_NUMERATOR) = TP_CALIBRATION_RECIPROCAL_NUMERATOR;
+    *((volatile u64 *) TP_DIV_DENOMINATOR) = (u32) (s32) dotSize;
+    *((s32 *) (data_0215f000 + TP_STATE_X_ORIGIN)) = calibration[TP_CALIBRATE_X_ORIGIN];
+    *((s32 *) (data_0215f000 + TP_STATE_X_DOT_SIZE)) = dotSize;
+    while ((*((volatile u16 *) TP_DIV_CONTROL)) & TP_DIV_BUSY)
     {
     }
-    *((s32 *) (data_0215f000 + 0x24)) = *((volatile s32 *) 0x40002a0);
+    *((s32 *) (data_0215f000 + TP_STATE_X_RECIPROCAL)) = *((volatile s32 *) TP_DIV_QUOTIENT);
   }
   else
   {
-    *((s32 *) (data_0215f000 + 0x1c)) = 0;
-    *((s32 *) (data_0215f000 + 0x20)) = 0;
-    *((s32 *) (data_0215f000 + 0x24)) = 0;
+    *((s32 *) (data_0215f000 + TP_STATE_X_ORIGIN)) = 0;
+    *((s32 *) (data_0215f000 + TP_STATE_X_DOT_SIZE)) = 0;
+    *((s32 *) (data_0215f000 + TP_STATE_X_RECIPROCAL)) = 0;
   }
-  d = arg0[3];
-  if (d != 0)
+  dotSize = calibration[TP_CALIBRATE_Y_DOT_SIZE];
+  if (dotSize != 0)
   {
-    *((volatile u16 *) 0x4000280) = 0;
-    *((volatile u32 *) 0x4000290) = 0x10000000;
-    *((volatile u64 *) 0x4000298) = (u32) (s32) d;
-    *((s32 *) (data_0215f000 + 0x28)) = arg0[1];
-    *((s32 *) (data_0215f000 + 0x2c)) = d;
-    while ((*((volatile u16 *) 0x4000280)) & 0x8000)
+    *((volatile u16 *) TP_DIV_CONTROL) = 0;
+    *((volatile u32 *) TP_DIV_NUMERATOR) = TP_CALIBRATION_RECIPROCAL_NUMERATOR;
+    *((volatile u64 *) TP_DIV_DENOMINATOR) = (u32) (s32) dotSize;
+    *((s32 *) (data_0215f000 + TP_STATE_Y_ORIGIN)) = calibration[TP_CALIBRATE_Y_ORIGIN];
+    *((s32 *) (data_0215f000 + TP_STATE_Y_DOT_SIZE)) = dotSize;
+    while ((*((volatile u16 *) TP_DIV_CONTROL)) & TP_DIV_BUSY)
     {
     }
-    *((s32 *) (data_0215f000 + 0x30)) = *((volatile s32 *) 0x40002a0);
+    *((s32 *) (data_0215f000 + TP_STATE_Y_RECIPROCAL)) = *((volatile s32 *) TP_DIV_QUOTIENT);
   }
   else
   {
-    *((s32 *) (data_0215f000 + 0x28)) = 0;
-    *((s32 *) (data_0215f000 + 0x2c)) = 0;
-    *((s32 *) (data_0215f000 + 0x30)) = 0;
+    *((s32 *) (data_0215f000 + TP_STATE_Y_ORIGIN)) = 0;
+    *((s32 *) (data_0215f000 + TP_STATE_Y_DOT_SIZE)) = 0;
+    *((s32 *) (data_0215f000 + TP_STATE_Y_RECIPROCAL)) = 0;
   }
-  func_0200813c(state);
-  *((u16 *) (data_0215f000 + 0x34)) = 1;
+  func_0200813c(interruptState);
+  *((u16 *) (data_0215f000 + TP_STATE_CALIBRATION_ENABLED)) = 1;
 }
 #pragma pop
 s32 func_0200a6e4(s32,u32,s32);
