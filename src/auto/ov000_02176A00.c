@@ -170,24 +170,25 @@ u32 func_ov000_02176f50(void) {
 }
 
 u32 func_ov000_0217706c(void) {
-    u8 *p = (u8 *)((u32)(func_ov000_02177a00 + 0x1000) - 0x2000) + 0x1000;
-    if (p[0] != 0x0f) return 0xaa65;
-    if (p[1] != 0xc0) return 0xaa65;
-    if (p[2] != 0x8f) return 0xaa65;
-    if (p[3] != 0xe1) return 0xaa65;
-    if (p[4] != 0x0c) return 0xaa65;
-    if (p[5] != 0xc0) return 0xaa65;
-    if (p[6] != 0x1c) return 0xaa65;
-    if (p[7] != 0xe0) return 0xaa65;
-    if (p[8] != 0x00) return 0xaa65;
-    if (p[9] != 0xc0) return 0xaa65;
-    if (p[10] != 0xa0) return 0xaa65;
-    if (p[11] != 0x03) return 0xaa65;
-    if (p[12] != 0x1c) return 0xaa65;
-    if (p[13] != 0xc0) return 0xaa65;
-    if (p[14] != 0x8c) return 0xaa65;
-    if (p[15] != 0x12) return 0xaa65;
-    return 0xb177;
+    /* Check the DSProt dispatch signature, returning the inverted result tokens. */
+    u8 *stubCode = (u8 *)((u32)(func_ov000_02177a00 + 0x1000) - 0x2000) + 0x1000;
+    if (stubCode[0] != 0x0f) return DSPROT_SIGNATURE_MATCH;
+    if (stubCode[1] != 0xc0) return DSPROT_SIGNATURE_MATCH;
+    if (stubCode[2] != 0x8f) return DSPROT_SIGNATURE_MATCH;
+    if (stubCode[3] != 0xe1) return DSPROT_SIGNATURE_MATCH;
+    if (stubCode[4] != 0x0c) return DSPROT_SIGNATURE_MATCH;
+    if (stubCode[5] != 0xc0) return DSPROT_SIGNATURE_MATCH;
+    if (stubCode[6] != 0x1c) return DSPROT_SIGNATURE_MATCH;
+    if (stubCode[7] != 0xe0) return DSPROT_SIGNATURE_MATCH;
+    if (stubCode[8] != 0x00) return DSPROT_SIGNATURE_MATCH;
+    if (stubCode[9] != 0xc0) return DSPROT_SIGNATURE_MATCH;
+    if (stubCode[10] != 0xa0) return DSPROT_SIGNATURE_MATCH;
+    if (stubCode[11] != 0x03) return DSPROT_SIGNATURE_MATCH;
+    if (stubCode[12] != 0x1c) return DSPROT_SIGNATURE_MATCH;
+    if (stubCode[13] != 0xc0) return DSPROT_SIGNATURE_MATCH;
+    if (stubCode[14] != 0x8c) return DSPROT_SIGNATURE_MATCH;
+    if (stubCode[15] != 0x12) return DSPROT_SIGNATURE_MATCH;
+    return DSPROT_SIGNATURE_MISMATCH;
 }
 
 u32 func_ov000_02177188(void) {
