@@ -417,41 +417,42 @@ void func_02060560(u8 *arg0) {
 }
 
 #pragma opt_propagation off
+/* Focus the battle camera on the average actor position with an eight-unit height offset. */
 void func_02060604(void)
 {
-  s32 x;
-  s32 y;
-  s32 *new_var;
-  s32 z;
-  u8 *node;
-  u8 *b;
-  s16 n;
-  if ((*((u16 *) (data_02160a6c + 0xc0))) == 0)
-  {
-    return;
-  }
-  node = *((u8 **) (data_02160a6c + 0xb8));
-  x = 0;
-  y = 0;
-  z = 0;
-  n = 0;
-  while (node != NULL)
-  {
-    node = (s32 *) node;
-    new_var = node;
-    x += *new_var;
-    y += *((s32 *) (node + 4));
-    z += *((s32 *) (node + 8));
-    node = *((u8 **) (node + 0x174));
-    n++;
-  }
+    s32 totalX;
+    s32 totalY;
+    s32 *positionX;
+    s32 totalZ;
+    u8 *actor;
+    u8 *battleUi;
+    s16 actorCount;
+    if ((*((u16 *)(data_02160a6c + BATTLE_SCENE_COUNT_C0))) == 0)
+    {
+        return;
+    }
+    actor = *((u8 **)(data_02160a6c + BATTLE_SCENE_ACTORS_B8));
+    totalX = 0;
+    totalY = 0;
+    totalZ = 0;
+    actorCount = 0;
+    while (actor != NULL)
+    {
+        actor = (s32 *)actor;
+        positionX = actor;
+        totalX += *positionX;
+        totalY += *((s32 *)(actor + ACTOR_POSITION_Y));
+        totalZ += *((s32 *)(actor + ACTOR_POSITION_Z));
+        actor = *((u8 **)(actor + BATTLE_ACTOR_NEXT_B8));
+        actorCount++;
+    }
 
-  b = data_02160a74;
-  *((s32 *) (b + 0x1e8)) = _s32_div_f(x, n);
-  *((s32 *) (b + 0x1ec)) = _s32_div_f(y, n) + 0x8000;
-  *((s32 *) (b + 0x1f0)) = _s32_div_f(z, n);
-  func_020d907c((u32) (data_02160a74 + 0x1e8));
-  func_020d9090();
+    battleUi = data_02160a74;
+    *((s32 *)(battleUi + BATTLE_CENTROID_FOCUS_X)) = _s32_div_f(totalX, actorCount);
+    *((s32 *)(battleUi + BATTLE_CENTROID_FOCUS_Y)) = _s32_div_f(totalY, actorCount) + BATTLE_CENTROID_HEIGHT_BIAS;
+    *((s32 *)(battleUi + BATTLE_CENTROID_FOCUS_Z)) = _s32_div_f(totalZ, actorCount);
+    func_020d907c((u32)(data_02160a74 + BATTLE_CENTROID_FOCUS_X));
+    func_020d9090();
 }
 #pragma opt_propagation on
 /* Move an actor back toward its formation slot and adjust its vertical motion. */
