@@ -502,21 +502,22 @@ void func_020c6e2c(void *arg0, void *arg1) {
 
 #pragma opt_lifetimes off
 extern u32 data_02160218[2];
-s32 func_020c6e40(void *arg0, u8 *__restrict arg1, s32 arg2, s32 arg3) {
+/* Bind a visible widget's image and draw its quad with the requested position offset. */
+s32 func_020c6e40(void *widget, u8 *__restrict image, s32 offsetX, s32 offsetY) {
     if (func_020c73c0() == 0) {
         return 2;
     }
-    (*(void (**)(void *))(arg1 + 0x18))(arg0);
-    data_02160220[0] = 1;
-    data_02160220[1] = *(s16 *)(arg1 + 2);
-    data_02160220[2] = *(s16 *)(arg1 + 4);
-    data_02160220[3] = *(s16 *)(arg1 + 6);
-    data_02160220[4] = *(s16 *)(arg1 + 8);
-    data_02160220[5] = arg2 + (*(s16 *)(arg1 + 0xa) + arg1[0x14]);
-    data_02160220[6] = arg3 + (*(s16 *)(arg1 + 0xc) + arg1[0x15]);
-    data_02160220[7] = arg1[0x13];
-    data_02160220[8] = *(s16 *)(arg1 + 0xe);
-    data_02160220[9] = *(s16 *)(arg1 + 0x10);
+    (*(void (**)(void *))(image + UI_IMAGE_BIND_CALLBACK))(widget);
+    data_02160220[UI_QUAD_FLAGS] = 1;
+    data_02160220[UI_QUAD_SOURCE_X] = *(s16 *)(image + UI_IMAGE_SOURCE_X);
+    data_02160220[UI_QUAD_SOURCE_Y] = *(s16 *)(image + UI_IMAGE_SOURCE_Y);
+    data_02160220[UI_QUAD_WIDTH] = *(s16 *)(image + UI_IMAGE_WIDTH);
+    data_02160220[UI_QUAD_HEIGHT] = *(s16 *)(image + UI_IMAGE_HEIGHT);
+    data_02160220[UI_QUAD_X] = offsetX + (*(s16 *)(image + UI_IMAGE_X) + image[UI_IMAGE_INSET_X]);
+    data_02160220[UI_QUAD_Y] = offsetY + (*(s16 *)(image + UI_IMAGE_Y) + image[UI_IMAGE_INSET_Y]);
+    data_02160220[UI_QUAD_Z] = image[UI_IMAGE_Z];
+    data_02160220[UI_QUAD_TEXTURE_WIDTH] = *(s16 *)(image + UI_IMAGE_TEXTURE_WIDTH);
+    data_02160220[UI_QUAD_TEXTURE_HEIGHT] = *(s16 *)(image + UI_IMAGE_TEXTURE_HEIGHT);
     func_021098ac((void *)(data_02160218 + 2));
     return 0;
 }
