@@ -30,4 +30,10 @@ enum {
     TP_INVALID_X = 1, TP_INVALID_Y = 2, TP_INVALID_XY = 3,
     TP_TOUCH_ON = 1
 };
+/* Rectangle tests use current coordinates, or the last sample for a release. */
+enum TouchRectangleMode {
+    TOUCH_RECT_CONTACT = 0, TOUCH_RECT_PRESS = 1,
+    TOUCH_RECT_RELEASE = 2, TOUCH_RECT_PRESS_ALTERNATE = 3
+};
+enum TouchSampleIndex { TOUCH_SAMPLE_X, TOUCH_SAMPLE_Y, TOUCH_SAMPLE_CONTACT };
 #endif
