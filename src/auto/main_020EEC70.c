@@ -99,21 +99,22 @@ void func_020eec70(void)
 }
 
 #pragma opt_propagation off
-void func_020eed30(s32 arg0) {
-    if (data_02160aec == NULL || *(u16 *)(data_02160aec + 0xc) == 0) {
+/* Register or remove the loaded terrain's draw callback. */
+void func_020eed30(s32 enabled) {
+    if (data_02160aec == NULL || *(u16 *)(data_02160aec + FIELD_TERRAIN_LOADED) == 0) {
         return;
     }
-    if (arg0 != 0) {
+    if (enabled != 0) {
         if (*(void **)data_02151c8c == NULL) {
             *(void **)data_02151c8c = func_020eeea4;
-            func_0210dae0(data_02151c8c + 4);
-            *(u32 *)(data_02160aec + 0x58bdc) = 1;
+            func_0210dae0(data_02151c8c + FIELD_TERRAIN_DRAW_TASK_LINK);
+            *(u32 *)(data_02160aec + FIELD_TERRAIN_DRAW_REGISTERED) = 1;
         }
     } else {
         if (*(void **)data_02151c8c != NULL) {
-            func_0210db10(data_02151c8c + 4);
+            func_0210db10(data_02151c8c + FIELD_TERRAIN_DRAW_TASK_LINK);
             *(void **)data_02151c8c = NULL;
-            *(u32 *)(data_02160aec + 0x58bdc) = 0;
+            *(u32 *)(data_02160aec + FIELD_TERRAIN_DRAW_REGISTERED) = 0;
         }
     }
 }
