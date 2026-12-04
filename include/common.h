@@ -2359,6 +2359,21 @@ typedef struct {
 } RotationMatrixFx12;
 #define ROTATION_FX12_ONE 4096
 
+/* Intrusive list objects store their two link pointers at linkOffset. */
+typedef struct {
+    void *head;
+    void *tail;
+    u16 count;
+    u16 linkOffset;
+} IntrusiveObjectList;
+enum ItemTrickCatalogLayout {
+    ITEM_TRICK_LINK_OFFSET = 0x30,
+    ITEM_TRICK_NEXT = 0x34,
+    ITEM_TRICK_SORT_ORDER = 0x26,
+    ITEM_TRICK_VARIANT = 5,
+    ITEM_TRICK_ID_LIMIT = 0x33
+};
+
 /* Effect spawn positions are copied as three words to preserve their fixed-point bits. */
 typedef struct { u32 x, y, z; } EffectPositionWords;
 enum EffectSpawnLayout {
