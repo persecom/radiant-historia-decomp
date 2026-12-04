@@ -349,25 +349,26 @@ void func_020b4d14(u8 *arg0, u32 *arg1, u32 arg2) {
     *(Unk12_020b4d14 *)(arg0 + 0x34) = *(Unk12_020b4d14 *)arg1;
 }
 
-void func_020b4d84(s32 *p, u32 op, s32 v) {
-s32 *ctx = *(s32 **)(data_021626e8 + 0x10);
-switch(op) {
-case 1: *p += v; break;
-case 2: *p -= v; break;
-case 3: *p *= v; break;
-case 4: *p /= v; break;
-case 5: *p %= v; break;
-case 6: *p = v; break;
-case 7: *p &= v; break;
-case 8: *p |= v; break;
-case 9: *p ^= v; break;
-case 10: *p = ~v; break;
-case 11: ctx[0x17] = *p == v; break;
-case 12: ctx[0x17] = *p != v; break;
-case 13: ctx[0x17] = *p > v; break;
-case 14: ctx[0x17] = *p >= v; break;
-case 15: ctx[0x17] = *p < v; break;
-case 16: ctx[0x17] = *p <= v; break;
+/* Apply an event expression, storing comparison results in the event accumulator. */
+void func_020b4d84(s32 *destination, u32 operator, s32 operand) {
+s32 *event_variables = *(s32 **)(data_021626e8 + 0x10);
+switch(operator) {
+case SCRIPT_OPERATOR_ADD: *destination += operand; break;
+case SCRIPT_OPERATOR_SUBTRACT: *destination -= operand; break;
+case SCRIPT_OPERATOR_MULTIPLY: *destination *= operand; break;
+case SCRIPT_OPERATOR_DIVIDE: *destination /= operand; break;
+case SCRIPT_OPERATOR_REMAINDER: *destination %= operand; break;
+case SCRIPT_OPERATOR_ASSIGN: *destination = operand; break;
+case SCRIPT_OPERATOR_AND: *destination &= operand; break;
+case SCRIPT_OPERATOR_OR: *destination |= operand; break;
+case SCRIPT_OPERATOR_XOR: *destination ^= operand; break;
+case SCRIPT_OPERATOR_COMPLEMENT: *destination = ~operand; break;
+case SCRIPT_OPERATOR_EQUAL: event_variables[EVENT_EXPRESSION_ACCUMULATOR_WORD] = *destination == operand; break;
+case SCRIPT_OPERATOR_NOT_EQUAL: event_variables[EVENT_EXPRESSION_ACCUMULATOR_WORD] = *destination != operand; break;
+case SCRIPT_OPERATOR_GREATER: event_variables[EVENT_EXPRESSION_ACCUMULATOR_WORD] = *destination > operand; break;
+case SCRIPT_OPERATOR_GREATER_EQUAL: event_variables[EVENT_EXPRESSION_ACCUMULATOR_WORD] = *destination >= operand; break;
+case SCRIPT_OPERATOR_LESS: event_variables[EVENT_EXPRESSION_ACCUMULATOR_WORD] = *destination < operand; break;
+case SCRIPT_OPERATOR_LESS_EQUAL: event_variables[EVENT_EXPRESSION_ACCUMULATOR_WORD] = *destination <= operand; break;
 }
 }
 
