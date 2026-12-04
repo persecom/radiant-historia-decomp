@@ -344,27 +344,28 @@ void func_020b8ef4(void) {
     else func_0210d27c(7);
 }
 
+/* Populate the reward item list with pending drops and refresh its visible rows. */
 void func_020b90f0(void) {
-void *obj;
-u8 *item = NULL;
-u8 *p;
-void *node;
-obj = ui_child_list_get(*(void **)(data_021601ec + 0x4c),2);
-p = *(u8 **)(data_02160204 + 0x10c);
-if(p != NULL) item = *(u8 **)p;
-func_02111ccc(obj);
-while(item != NULL) {
-node = func_02111d3c(obj);
-*(u16 *)((u8 *)node+2) = *(u16 *)(item+8);
-*(u16 *)((u8 *)node+4) = func_02110b38(*(u16 *)((u8 *)node+2));
-*(u32 *)((u8 *)node+8) = *(u16 *)(item+10);
-*((u8 *)node+6) |= 4;
-item = *(u8 **)(item+4);
-}
-func_021108f0(func_02112688(obj),0);
-func_02112068(obj);
-func_02111bf0(obj);
-func_02111ff0(obj);
+    void *itemList;
+    u8 *rewardItem = NULL;
+    u8 *pendingItems;
+    void *listEntry;
+    itemList = ui_child_list_get(*(void **)(data_021601ec + UI_SLIDE_LIST_WIDGETS), BATTLE_REWARD_ITEM_LIST_CHILD);
+    pendingItems = *(u8 **)(data_02160204 + BATTLE_REWARD_PENDING_ITEMS);
+    if (pendingItems != NULL) rewardItem = *(u8 **)pendingItems;
+    func_02111ccc(itemList);
+    while (rewardItem != NULL) {
+        listEntry = func_02111d3c(itemList);
+        *(u16 *)((u8 *)listEntry + BATTLE_REWARD_LIST_ITEM_ID) = *(u16 *)(rewardItem + BATTLE_REWARD_ITEM_ID);
+        *(u16 *)((u8 *)listEntry + BATTLE_REWARD_LIST_CATEGORY) = func_02110b38(*(u16 *)((u8 *)listEntry + BATTLE_REWARD_LIST_ITEM_ID));
+        *(u32 *)((u8 *)listEntry + BATTLE_REWARD_LIST_COUNT) = *(u16 *)(rewardItem + BATTLE_REWARD_ITEM_COUNT);
+        *((u8 *)listEntry + BATTLE_REWARD_LIST_FLAGS) |= BATTLE_REWARD_LIST_HAS_COUNT;
+        rewardItem = *(u8 **)(rewardItem + BATTLE_REWARD_ITEM_NEXT);
+    }
+    func_021108f0(func_02112688(itemList), 0);
+    func_02112068(itemList);
+    func_02111bf0(itemList);
+    func_02111ff0(itemList);
 }
 
 void func_020b91a8(void) {
