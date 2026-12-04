@@ -133,26 +133,27 @@ void func_0202b6ec(void) {
 }
 
 extern s32 func_0202c658(void *);
+/* Run formation scripts for the B8 actor list and collect their flagged grid cells. */
 void func_0202b754(void) {
-u8 *p;
-if(data_02160a6c==0)return;
-*(u32 *)(data_02160244+0xf0)=0;
-*(u16 *)(data_02160244+0xf6)=0;
-*(u16 *)(data_02160244+0xf8)=0;
-*(u16 *)data_02160080 &= 0xfffe;
-*(u16 *)data_02160080 |= 2;
-p=*(u8 **)(data_02160a6c+0xb8);
-while(p){
-func_02027004(p,0);
-if((*(u32 *)(*(u8 **)(p+0x12c)+0x10)&2) && p){
-s32 bit=func_0202c658(p);
-*(u32 *)(data_02160244+0xf0) |= 1<<bit;
-}
-p=*(u8 **)(p+0x174);
-}
-*(u16 *)data_02160080 &= 0xfffd;
-*(u16 *)data_02160080 |= 1;
-if(*(u32 *)(data_02160244+0xf0)==0) data_02160244[0x10a]=0;
+    u8 *actor;
+    if (data_02160a6c == 0) return;
+    *(u32 *)(data_02160244 + 0xf0) = 0;
+    *(u16 *)(data_02160244 + 0xf6) = 0;
+    *(u16 *)(data_02160244 + 0xf8) = 0;
+    *(u16 *)data_02160080 &= 0xfffe;
+    *(u16 *)data_02160080 |= 2;
+    actor = *(u8 **)(data_02160a6c + BATTLE_SCENE_ACTORS_B8);
+    while (actor) {
+        func_02027004(actor, 0);
+        if ((*(u32 *)(*(u8 **)(actor + BATTLE_ACTOR_SCRIPT) + 0x10) & 2) && actor) {
+            s32 gridCell = func_0202c658(actor);
+            *(u32 *)(data_02160244 + 0xf0) |= 1 << gridCell;
+        }
+        actor = *(u8 **)(actor + BATTLE_ACTOR_NEXT_B8);
+    }
+    *(u16 *)data_02160080 &= 0xfffd;
+    *(u16 *)data_02160080 |= 1;
+    if (*(u32 *)(data_02160244 + 0xf0) == 0) data_02160244[0x10a] = 0;
 }
 
 extern s32 func_020329a0(void);
