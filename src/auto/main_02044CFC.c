@@ -117,19 +117,20 @@ void func_02044cfc(void)
     *(u32 *)(data_021600a8[1] + 0x10) = 10;
 }
 #pragma pop
+/* Check whether player state and field blockers permit a field action. */
 u32 func_02044dd0(void) {
-    u8 *q;
-    u8 *p = data_021600a8[1];
-    u8 *base = data_021600f0;
-    u32 val = data_0216bf84;
-    q = *(u8 **)(p + 0x68);
-    u8 *s = *(u8 **)(base + 4);
-    if (val != 1) return 0;
-    if ((*(u32 *)(q + 0xac) & 0x800) && *s == 0) return 0;
-    if (func_02109754(3) == 1) return 0;
-    switch (*(u32 *)(p + 0x10)) {
+    u8 *playerControl;
+    u8 *player = data_021600a8[1];
+    u8 *objectGroups = data_021600f0;
+    u32 actionsEnabled = data_0216bf84;
+    playerControl = *(u8 **)(player + FIELD_ACTION_PLAYER_CONTROL);
+    u8 *group0 = *(u8 **)(objectGroups + 4);
+    if (actionsEnabled != 1) return 0;
+    if ((*(u32 *)(playerControl + FIELD_ACTION_CONTROL_FLAGS) & FIELD_ACTION_NEEDS_GROUP_0) && *group0 == 0) return 0;
+    if (func_02109754(FIELD_ACTION_CHANNEL_MASK) == 1) return 0;
+    switch (*(u32 *)(player + FIELD_ACTION_PLAYER_STATE)) {
     case 0: case 8:
-        if (*(u8 *)(data_02160204 + 0x85) != 0 || (*(u32 *)(q + 0xac) & 0x400)) return 0;
+        if (*(u8 *)(data_02160204 + FIELD_ACTION_SCENE_BLOCKED) != 0 || (*(u32 *)(playerControl + FIELD_ACTION_CONTROL_FLAGS) & FIELD_ACTION_CONTROL_BLOCKED)) return 0;
         return 1;
     default: return 0;
     }
