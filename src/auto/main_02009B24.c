@@ -292,25 +292,26 @@ extern const u8 data_0213e61c[724];
 extern void func_0200986c(void);
 extern void func_02009880(void);
 extern void func_02006da8(void *, s32);
-u16 func_0200a108(s32 arg0) {
-    u32 val;
-    s32 shift;
-    if (arg0 < -723) {
-        arg0 = -723;
-    } else if (arg0 > 0) {
-        arg0 = 0;
+u16 func_0200a108(s32 decibels) {
+    /* Convert attenuation in tenths of a decibel to packed hardware gain and divider. */
+    u32 gain;
+    s32 divider;
+    if (decibels < SOUND_VOLUME_MIN_DECIBELS) {
+        decibels = SOUND_VOLUME_MIN_DECIBELS;
+    } else if (decibels > 0) {
+        decibels = 0;
     }
-    val = data_0213e61c[arg0 + 723];
-    if (arg0 < -240) {
-        shift = 3;
-    } else if (arg0 < -120) {
-        shift = 2;
-    } else if (arg0 < -60) {
-        shift = 1;
+    gain = data_0213e61c[decibels + SOUND_VOLUME_TABLE_BIAS];
+    if (decibels < SOUND_VOLUME_DIVIDE_16_THRESHOLD) {
+        divider = 3;
+    } else if (decibels < SOUND_VOLUME_DIVIDE_4_THRESHOLD) {
+        divider = 2;
+    } else if (decibels < SOUND_VOLUME_DIVIDE_2_THRESHOLD) {
+        divider = 1;
     } else {
-        shift = 0;
+        divider = 0;
     }
-    return (u16)(val | (shift << 8));
+    return (u16)(gain | (divider << SOUND_VOLUME_DIVIDER_SHIFT));
 }
 
 /* Replace a bank's wave archive slot and maintain the archives' referencing-bank lists. */
