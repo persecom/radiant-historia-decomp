@@ -435,22 +435,23 @@ void func_020441bc(void) {
  }while(actorSwitch);
 }
 
-BOOL func_020443a8(void *arg0) {
-    u8 *node = *(u8 **)(gFieldMgr + 0xdc);
-    if (arg0 == NULL) {
+/* Test whether a position lies strictly inside any circular field region (XZ distance). */
+BOOL func_020443a8(void *position) {
+    u8 *region = *(u8 **)(gFieldMgr + FIELD_RADIUS_REGION_LIST);
+    if (position == NULL) {
         return FALSE;
     }
-    while (node != NULL) {
-        s32 x = *(s32 *)(node + 0);
-        s32 z = *(s32 *)(node + 4);
-        s32 vec[3];
-        vec[0] = x;
-        vec[1] = 0;
-        vec[2] = z;
-        if (func_0210c2f4(arg0, vec) < (*(u8 *)(node + 8) << 12)) {
+    while (region != NULL) {
+        s32 centerX = *(s32 *)(region + FIELD_RADIUS_REGION_X);
+        s32 centerZ = *(s32 *)(region + FIELD_RADIUS_REGION_Z);
+        s32 center[3];
+        center[0] = centerX;
+        center[1] = 0;
+        center[2] = centerZ;
+        if (func_0210c2f4(position, center) < (*(u8 *)(region + FIELD_RADIUS_REGION_RADIUS) << FIELD_RADIUS_REGION_FX_SHIFT)) {
             return TRUE;
         }
-        node = *(u8 **)(node + 0x10);
+        region = *(u8 **)(region + FIELD_RADIUS_REGION_NEXT);
     }
     return FALSE;
 }
