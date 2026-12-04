@@ -407,48 +407,50 @@ void func_02121a8c(s32 *out, s32 pos, u32 *desc, u8 *data)
 
 }
 #pragma pop
-void func_02121c60(s32 *out, s32 pos, u32 *desc, u8 *data) {
- u8 *p = data + desc[1];
- s32 index = pos >> 12;
- u32 flags = desc[0];
- s32 next, scale, shift;
- s32 a, b, c, d;
- u32 end;
- if (*(u16 *)(data+4)-1 == index) {
-  if (flags & 0xc0000000) {
-   if (flags & 0x40000000) index = (index & 1) + ((u32)index >> 1);
-   else index = (index & 3) + ((u32)index >> 2);
-  }
-  if (*(u32 *)(data+8) & 2) {next=0; goto single;}
-  { s32 x, y;
-  if (flags & 0x20000000) {
-   y = ((s16 (*)[2])p)[index][1]; x = ((s16 (*)[2])p)[index][0];
-  } else {x=((s32 (*)[2])p)[index][0]; y=((s32 (*)[2])p)[index][1];}
-  out[0]=x; out[1]=y; return;
- }
- }
- if (flags & 0xc0000000) {
-  end = (flags & 0x1fff0000) >> 16;
-  if (flags & 0x40000000) {
-   if ((u32)index >= end) {index=end>>1; next=index+1; goto single;}
-   index = (u32)index >> 1; next=index+1; pos &= 0x1fff; scale=2; shift=1; goto interpolate;
-  }
-  if ((u32)index >= end) {index=(index&3)+((u32)index>>2); next=index+1; goto single;}
-  index=(u32)index>>2; next=index+1; pos &= 0x3fff; scale=4; shift=2; goto interpolate;
- }
- next=index+1;
+/* Interpolate a joint scale and its inverse, including sparse keys and loop wraparound. */
+void func_02121c60(s32 *result, s32 frameFx12, u32 *track, u8 *animation) {
+    u8 *keys = animation + track[1];
+    s32 keyIndex = frameFx12 >> 12;
+    u32 flags = track[0];
+    s32 nextIndex, frameStep, stepShift;
+    s32 scale0, inverse0, scale1, inverse1;
+    u32 lastFrame;
+    if (*(u16 *)(animation + 4) - 1 == keyIndex) {
+        if (flags & ANIMATION_TRACK_STEP_MASK) {
+            if (flags & ANIMATION_TRACK_STEP_2) keyIndex = (keyIndex & 1) + ((u32)keyIndex >> 1);
+            else keyIndex = (keyIndex & 3) + ((u32)keyIndex >> 2);
+        }
+        if (*(u32 *)(animation + 8) & 2) { nextIndex = 0; goto single; }
+        {
+            s32 scale, inverse;
+            if (flags & 0x20000000) {
+                inverse = ((s16 (*)[2])keys)[keyIndex][1]; scale = ((s16 (*)[2])keys)[keyIndex][0];
+            } else { scale = ((s32 (*)[2])keys)[keyIndex][0]; inverse = ((s32 (*)[2])keys)[keyIndex][1]; }
+            result[0] = scale; result[1] = inverse; return;
+        }
+    }
+    if (flags & ANIMATION_TRACK_STEP_MASK) {
+        lastFrame = (flags & ANIMATION_TRACK_LAST_FRAME_MASK) >> 16;
+        if (flags & ANIMATION_TRACK_STEP_2) {
+            if ((u32)keyIndex >= lastFrame) { keyIndex = lastFrame >> 1; nextIndex = keyIndex + 1; goto single; }
+            keyIndex = (u32)keyIndex >> 1; nextIndex = keyIndex + 1; frameFx12 &= 0x1fff; frameStep = 2; stepShift = 1; goto interpolate;
+        }
+        if ((u32)keyIndex >= lastFrame) { keyIndex = (keyIndex & 3) + ((u32)keyIndex >> 2); nextIndex = keyIndex + 1; goto single; }
+        keyIndex = (u32)keyIndex >> 2; nextIndex = keyIndex + 1; frameFx12 &= 0x3fff; frameStep = 4; stepShift = 2; goto interpolate;
+    }
+    nextIndex = keyIndex + 1;
 single:
- pos &= 0xfff; scale=1; shift=0;
+    frameFx12 &= 0xfff; frameStep = 1; stepShift = 0;
 interpolate:
- if (flags & 0x20000000) {
-  a=((s16 (*)[2])p)[index][0]; b=((s16 (*)[2])p)[index][1];
-  c=((s16 (*)[2])p)[next][0]; d=((s16 (*)[2])p)[next][1];
- } else {
-  a=((s32 (*)[2])p)[index][0]; b=((s32 (*)[2])p)[index][1];
-  c=((s32 (*)[2])p)[next][0]; d=((s32 (*)[2])p)[next][1];
- }
- out[0]=(a*scale+((pos*(c-a))>>12))>>shift;
- out[1]=(b*scale+((pos*(d-b))>>12))>>shift;
+    if (flags & 0x20000000) {
+        scale0 = ((s16 (*)[2])keys)[keyIndex][0]; inverse0 = ((s16 (*)[2])keys)[keyIndex][1];
+        scale1 = ((s16 (*)[2])keys)[nextIndex][0]; inverse1 = ((s16 (*)[2])keys)[nextIndex][1];
+    } else {
+        scale0 = ((s32 (*)[2])keys)[keyIndex][0]; inverse0 = ((s32 (*)[2])keys)[keyIndex][1];
+        scale1 = ((s32 (*)[2])keys)[nextIndex][0]; inverse1 = ((s32 (*)[2])keys)[nextIndex][1];
+    }
+    result[0] = (scale0 * frameStep + ((frameFx12 * (scale1 - scale0)) >> 12)) >> stepShift;
+    result[1] = (inverse0 * frameStep + ((frameFx12 * (inverse1 - inverse0)) >> 12)) >> stepShift;
 }
 
 /* Sample a compressed rotation track, blending skipped frames and rebuilding the third row when needed. */
