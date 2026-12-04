@@ -170,35 +170,37 @@ extern s32 func_02113a1c(void);
 extern void func_020096d4(u32,u32,u32,u32,u32,u32,u32,u32,u32,u32);
 extern void func_0200960c(s32,u32,u32,void *,void *);
 extern void func_021167f0(void *,void *);
-s32 func_02114518(u8 *p,u32 mode,u32 base,u32 size,u32 rate,u32 count,u32 cb,u32 ctx) {
-u32 n, period, irq; s32 i;
-if ((*(s32 *)(p+0x2c)<<31)>>31) func_0211470c(p);
-n=func_0201fd28(size, *(u32 *)(p+0x50)*(count<<5));
-n *= count;
-n <<= 5;
-*(u32 *)(p+0x30)=n;
-if(mode==1) n>>=1;
-period=func_0201fd28(rate*n,count);
-*(s32 *)(p+0x48)=func_02113a1c();
-if(*(s32 *)(p+0x48)<0) return 0;
-for(i=0;i<*(s32 *)(p+0x50);i++){
-u32 ch=p[0x54+i];
-*(u32 *)(data_0216c8f4+ch*8)=base+*(u32 *)(p+0x30)*i;
-*(u32 *)(data_0216c8f4+ch*8+4)=0;
-func_020096d4(ch,mode,*(u32 *)(data_0216c8f4+ch*8),1,0,*(u32 *)(p+0x30)>>2,127,0,rate<<5,64);
-}
-func_0200960c(*(s32 *)(p+0x48),period,period,(void *)func_021148bc,p);
-func_021167f0(data_0216c8a8,p);
-*(u32 *)(p+0x28)=mode; *(u32 *)(p+0x34)=count;
-*(u32 *)(p+0x38)=cb; *(u32 *)(p+0x3c)=ctx;
-*(u32 *)(p+0x40)=0; *(u32 *)(p+0x44)=0;
-*(u32 *)(p+0x2c)=(*(u32 *)(p+0x2c)&~1)|1;
-irq=func_02008128();
-*(u32 *)(p+0x34)=1;
-func_021148cc(p,0);
-*(u32 *)(p+0x34)=count;
-func_0200813c(irq);
-return 1;
+/* Configure planar PCM channels and prime the stream callback buffers. */
+s32 func_02114518(u8 *stream, u32 format, u32 bufferAddress, u32 bufferSize, u32 timer, u32 blockCount, u32 callback, u32 callbackArg) {
+    u32 channelBytes, alarmPeriod, interrupts;
+    s32 channelIndex;
+    if ((*(s32 *)(stream + SOUND_STREAM_FLAGS) << 31) >> 31) sound_stream_stop_if_setup(stream);
+    channelBytes = func_0201fd28(bufferSize, *(u32 *)(stream + SOUND_STREAM_CHANNEL_COUNT) * (blockCount << SOUND_STREAM_BUFFER_ALIGNMENT_SHIFT));
+    channelBytes *= blockCount;
+    channelBytes <<= SOUND_STREAM_BUFFER_ALIGNMENT_SHIFT;
+    *(u32 *)(stream + SOUND_STREAM_CHANNEL_BYTES) = channelBytes;
+    if (format == SOUND_STREAM_PCM16) channelBytes >>= 1;
+    alarmPeriod = func_0201fd28(timer * channelBytes, blockCount);
+    *(s32 *)(stream + SOUND_STREAM_ALARM) = func_02113a1c();
+    if (*(s32 *)(stream + SOUND_STREAM_ALARM) < 0) return 0;
+    for (channelIndex = 0; channelIndex < *(s32 *)(stream + SOUND_STREAM_CHANNEL_COUNT); channelIndex++) {
+        u32 channel = stream[SOUND_STREAM_CHANNELS + channelIndex];
+        *(u32 *)(data_0216c8f4 + channel * 8) = bufferAddress + *(u32 *)(stream + SOUND_STREAM_CHANNEL_BYTES) * channelIndex;
+        *(u32 *)(data_0216c8f4 + channel * 8 + 4) = 0;
+        func_020096d4(channel, format, *(u32 *)(data_0216c8f4 + channel * 8), 1, 0, *(u32 *)(stream + SOUND_STREAM_CHANNEL_BYTES) >> 2, 127, 0, timer << 5, 64);
+    }
+    func_0200960c(*(s32 *)(stream + SOUND_STREAM_ALARM), alarmPeriod, alarmPeriod, (void *)func_021148bc, stream);
+    func_021167f0(data_0216c8a8, stream);
+    *(u32 *)(stream + SOUND_STREAM_FORMAT) = format; *(u32 *)(stream + SOUND_STREAM_BLOCK_COUNT) = blockCount;
+    *(u32 *)(stream + SOUND_STREAM_CALLBACK) = callback; *(u32 *)(stream + SOUND_STREAM_CALLBACK_ARG) = callbackArg;
+    *(u32 *)(stream + SOUND_STREAM_BLOCK_INDEX) = 0; *(u32 *)(stream + SOUND_STREAM_VOLUME) = 0;
+    *(u32 *)(stream + SOUND_STREAM_FLAGS) = (*(u32 *)(stream + SOUND_STREAM_FLAGS) & ~1) | 1;
+    interrupts = func_02008128();
+    *(u32 *)(stream + SOUND_STREAM_BLOCK_COUNT) = 1;
+    func_021148cc(stream, 0);
+    *(u32 *)(stream + SOUND_STREAM_BLOCK_COUNT) = blockCount;
+    func_0200813c(interrupts);
+    return 1;
 }
 
 void func_021146b8(u8 *arg0) {
