@@ -389,6 +389,7 @@ enum BattleMoveActionLayout {
 /* Alpha-fade task fields, callback slot, modes and update results. */
 enum UiAlphaFadeConstant {
     UI_FADE_TARGET = 0x30, UI_FADE_MODE = 0x34,
+    UI_FADE_PHASE = 0x3a,
     UI_FADE_TICK = 0x36, UI_FADE_DURATION = 0x38,
     UI_FADE_SET_ALPHA = 0x20, UI_FADE_IN = 1, UI_FADE_OUT = 2,
     UI_FADE_RUNNING = 0, UI_FADE_NO_TARGET = 1, UI_FADE_COMPLETE = 2,
