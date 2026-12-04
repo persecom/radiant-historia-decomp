@@ -51,4 +51,11 @@ enum ModelResourceHeapConstants {
     MODEL_RESOURCE_ALLOCATOR_OFFSET = 0x10
 };
 
+/* Animation slots A and B have independent playback-active bits in the shared flags. */
+enum ModelInstanceAnimationFlags {
+    MODEL_INSTANCE_ANIMATION_A_ACTIVE = 8,
+    MODEL_INSTANCE_ANIMATION_B_ACTIVE = 0x10,
+    MODEL_INSTANCE_ANIMATION_FLAGS_FROM_B = 0xa4
+};
+
 #endif
