@@ -2366,6 +2366,9 @@ typedef struct UiScrollButtonBinding {
 typedef struct UiScrollButtonTable { u16 v[6]; } UiScrollButtonTable;
 enum UiScrollListLayout {
     UI_SCROLL_CHILDREN = 0x30,
+    UI_SCROLL_X = 0x34, UI_SCROLL_Y = 0x36,
+    UI_SCROLL_RIGHT_OFFSET = 0x52, UI_SCROLL_BOTTOM_OFFSET = 0x54,
+    UI_SCROLL_CHILD_WIDTH = 0x3e, UI_SCROLL_CHILD_HEIGHT = 0x40,
     UI_SCROLL_SELECTION = 0x3a,
     UI_SCROLL_PREVIOUS_SELECTION = 0x3c,
     UI_SCROLL_FIRST_VISIBLE = 0x3e,
