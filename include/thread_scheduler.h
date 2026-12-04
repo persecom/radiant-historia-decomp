@@ -1,5 +1,15 @@
 #ifndef THREAD_SCHEDULER_H
 #define THREAD_SCHEDULER_H
+/* Message queue wait lists contain head/tail thread pointers. */
+typedef struct OsMessageQueue {
+    u32 sendWaiters[2];
+    u32 receiveWaiters[2];
+    void **msgArray;
+    s32 msgCount;
+    s32 firstIndex;
+    s32 usedCount;
+} OsMessageQueue;
+enum OsMessageFlags { OS_MESSAGE_BLOCK = 1 };
 /* ARM9 scheduler context and runnable-thread state. */
 enum ThreadSchedulerConstants {
     THREAD_CONTEXT_STATE_OFFSET = 0x64,
