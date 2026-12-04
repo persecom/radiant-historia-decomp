@@ -2743,6 +2743,12 @@ enum WorldPointTableKind {
 };
 
 /* Frame palette VRAM allocator keeps ascending and descending allocation edges. */
+/* Tracking hooks preserve the texture/palette allocator and release callbacks. */
+enum VramTrackingHookLayout {
+    VRAM_HOOK_SAVED_PALETTE_ALLOC = 4, VRAM_HOOK_SAVED_TEXTURE_FREE = 8,
+    VRAM_HOOK_SAVED_TEXTURE_ALLOC = 0xc, VRAM_HOOK_SAVED_PALETTE_FREE = 0x14,
+    VRAM_HOOK_TEXTURE_SLOTS = 4, VRAM_HOOK_PALETTE_BYTES = 0x8000
+};
 enum PaletteVramFrameLayout {
     PALETTE_VRAM_LOW_EDGE = 0, PALETTE_VRAM_HIGH_EDGE = 1,
     PALETTE_VRAM_CAPACITY = 2, PALETTE_VRAM_ALLOCATE_LOW = 1,
