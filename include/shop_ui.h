@@ -72,4 +72,14 @@ enum ShopStockLayout {
     SHOP_STOCK_COUNT = 0x2a9c, SHOP_STOCK_ITEM_AVAILABILITY = 7,
     SHOP_STOCK_ITEM_AVAILABLE = 1, SHOP_STOCK_PATH_SIZE = 0x40
 };
+/* Framed message panel used by shop submenu state 4. */
+enum ShopSubmenuPanelLayout {
+    SHOP_SUBMENU_PANEL_TEXTURE = 0x94,
+    SHOP_SUBMENU_PANEL_FRAME = 0x6a,
+    SHOP_SUBMENU_PANEL_ICON = 0x6b,
+    SHOP_SUBMENU_PANEL_TEXT_ROW = 6,
+    SHOP_SUBMENU_PANEL_TEXT_PALETTE = 0x1e,
+    SHOP_SUBMENU_PANEL_MESSAGE = 2,
+    SHOP_PANEL_OPAQUE_ALPHA = 0x1f
+};
 #endif
