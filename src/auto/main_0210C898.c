@@ -220,13 +220,14 @@ s32 func_0210cba0(u8 *arg0, s32 arg1) {
     return 0;
 }
 
+/* Consume end, nop, or out; end also marks the section finished and stops parsing. */
 s32 func_0210cbd0(void) {
     if (func_0210cc54(data_02155c4c)) {
-        u8 *p = data_02160204;
-        if (p[0x12a] & 0x10) {
-            p[0x12a] &= 0x10;
+        u8 *state = data_02160204;
+        if (state[0x12a] & 0x10) {
+            state[0x12a] &= 0x10;
         }
-        *(s32 *)((u8 *)data_021626e8.f0 + 8) = 1;
+        *(s32 *)((u8 *)data_021626e8.f0 + SECTION_FILE_REACHED_END) = 1;
         func_0210cef8();
         return 1;
     }
