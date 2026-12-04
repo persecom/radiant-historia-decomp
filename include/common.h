@@ -2,6 +2,16 @@
  * in new headers next to it. */
 #ifndef COMMON_H
 #define COMMON_H
+/* Each of nine battle cells selects four shared corner-marker IDs. */
+typedef struct BattleCellCornerTable {
+    short values[36];
+} BattleCellCornerTable;
+enum BattleCornerMarkerConstant {
+    BATTLE_CORNER_MARKER_HIDDEN = 2,
+    BATTLE_CORNER_MARKER_HIDE = -1,
+    BATTLE_CORNER_MARKER_FLAGS = 0x18,
+    BATTLE_CORNER_MARKER_VALUE = 0x20
+};
 /* Battle movement action offsets; positions and velocity are three fixed-point words. */
 enum BattleMoveActionLayout {
     BATTLE_MOVE_ACTION = 0x128,
