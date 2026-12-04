@@ -229,33 +229,34 @@ s32 func_020d2e14(s32 arg0, s32 arg1) {
     return 0;
 }
 
+/* Clear action scratch state and motion parameters for status-enabled battle actors. */
 void func_020d2e98(void) {
-    u8 *node = *(u8 **)((u8 *)data_02160a6c + 0x70);
-    while (node != NULL) {
-        if (*(u32 *)(*(u8 **)(node + 0x118) + 0x70) != 0) {
-            u8 *p = *(u8 **)(node + 0x128);
-            if (p != NULL) {
-                *(u8 *)(p + 0x50) = 0;
-                *(u32 *)(p + 0x18) &= ~1;
-                *(u16 *)(p + 0x10) = 0;
-                *(u16 *)(p + 0x1c) = 0;
-                *(u16 *)(p + 0x28) = 0;
-                *(u16 *)(p + 0x1e) = 0;
-                *(u32 *)(p + 0x30) = 0;
-                *(u32 *)(p + 0x34) = 0;
-                *(u32 *)(p + 0x38) = 0;
-                *(u32 *)(p + 0x3c) = 0;
-                *(u16 *)(p + 0xaa) = 0;
-                *(u16 *)(p + 0x40) = 0;
-                *(u8 *)(p + 0x20) = 0;
-                *(u32 *)(p + 0x44) = 0;
-                *(u32 *)(p + 0x48) = 0;
-                *(u32 *)(p + 0x4c) = 0;
+    u8 *actor = *(u8 **)((u8 *)data_02160a6c + BATTLE_SCENE_ACTORS_70);
+    while (actor != NULL) {
+        if (*(u32 *)(*(u8 **)(actor + ACTOR_RESOURCE_118) + BATTLE_UNIT_STATUS_ENABLED) != 0) {
+            u8 *actionState = *(u8 **)(actor + BATTLE_IDLE_AUX_STATE);
+            if (actionState != NULL) {
+                *(u8 *)(actionState + 0x50) = 0;
+                *(u32 *)(actionState + BATTLE_IDLE_AUX_FLAGS) &= ~1;
+                *(u16 *)(actionState + 0x10) = 0;
+                *(u16 *)(actionState + 0x1c) = 0;
+                *(u16 *)(actionState + 0x28) = 0;
+                *(u16 *)(actionState + 0x1e) = 0;
+                *(u32 *)(actionState + 0x30) = 0;
+                *(u32 *)(actionState + 0x34) = 0;
+                *(u32 *)(actionState + 0x38) = 0;
+                *(u32 *)(actionState + 0x3c) = 0;
+                *(u16 *)(actionState + 0xaa) = 0;
+                *(u16 *)(actionState + 0x40) = 0;
+                *(u8 *)(actionState + 0x20) = 0;
+                *(u32 *)(actionState + 0x44) = 0;
+                *(u32 *)(actionState + 0x48) = 0;
+                *(u32 *)(actionState + 0x4c) = 0;
             }
-            func_02026578(*(void **)(node + 0x124));
-            *(u32 *)(*(u8 **)(node + 0x118) + 0x8c) &= ~0x800;
+            func_02026578(*(void **)(actor + ACTOR_RESOURCE_124));
+            *(u32 *)(*(u8 **)(actor + ACTOR_RESOURCE_118) + 0x8c) &= ~0x800;
         }
-        node = *(u8 **)(node + 0x13c);
+        actor = *(u8 **)(actor + BATTLE_ACTOR_NEXT_70);
     }
 }
 
