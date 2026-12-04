@@ -315,27 +315,38 @@ void func_02131e2c(s16 *p, s16 *coef, s16 *out) {
     } while (--count > 0);
 }
 
-void func_02131f74(s16 *arg0, s16 *arg1, s16 *arg2) {
-s32 hi = 0x7fff; s32 lo = -0x8000; s32 n = 0x20;
-do { s16 *s = arg0; s32 acc = 0;
-acc += *arg1++ * *arg0++;
-acc += *arg1++ * s[96];
-acc += *arg1++ * s[128];
-acc += *arg1++ * s[-800];
-acc += *arg1++ * s[-768];
-acc += *arg1++ * s[-672];
-acc += *arg1++ * s[-640];
-acc += *arg1++ * s[-544];
-acc += *arg1++ * s[-512];
-acc += *arg1++ * s[-416];
-acc += *arg1++ * s[-384];
-acc += *arg1++ * s[-288];
-acc += *arg1++ * s[-256];
-acc += *arg1++ * s[-160];
-acc += *arg1++ * s[-128];
-acc += *arg1++ * s[-32];
-if (acc > 0x3fff800) { *arg2++ = hi; } else if (acc < (s32)0xfc000000) { *arg2++ = lo; } else { *arg2++ = acc >> 11; }
-} while (--n > 0);
+/* Apply a wrapped synthesis window to produce 32 saturated PCM16 samples. */
+void func_02131f74(s16 *samples, s16 *windowCoefficients, s16 *pcmOutput) {
+    s32 maximumSample = AUDIO_PCM16_MAX;
+    s32 minimumSample = AUDIO_PCM16_MIN;
+    s32 samplesRemaining = AUDIO_SYNTHESIS_SAMPLES;
+    do {
+        s16 *sampleBase = samples;
+        s32 windowSum = 0;
+        windowSum += *windowCoefficients++ * *samples++;
+        windowSum += *windowCoefficients++ * sampleBase[96];
+        windowSum += *windowCoefficients++ * sampleBase[128];
+        windowSum += *windowCoefficients++ * sampleBase[-800];
+        windowSum += *windowCoefficients++ * sampleBase[-768];
+        windowSum += *windowCoefficients++ * sampleBase[-672];
+        windowSum += *windowCoefficients++ * sampleBase[-640];
+        windowSum += *windowCoefficients++ * sampleBase[-544];
+        windowSum += *windowCoefficients++ * sampleBase[-512];
+        windowSum += *windowCoefficients++ * sampleBase[-416];
+        windowSum += *windowCoefficients++ * sampleBase[-384];
+        windowSum += *windowCoefficients++ * sampleBase[-288];
+        windowSum += *windowCoefficients++ * sampleBase[-256];
+        windowSum += *windowCoefficients++ * sampleBase[-160];
+        windowSum += *windowCoefficients++ * sampleBase[-128];
+        windowSum += *windowCoefficients++ * sampleBase[-32];
+        if (windowSum > AUDIO_SYNTHESIS_MAX_SUM) {
+            *pcmOutput++ = maximumSample;
+        } else if (windowSum < (s32)AUDIO_SYNTHESIS_MIN_SUM) {
+            *pcmOutput++ = minimumSample;
+        } else {
+            *pcmOutput++ = windowSum >> AUDIO_SYNTHESIS_SHIFT;
+        }
+    } while (--samplesRemaining > 0);
 }
 
 /* Apply a wrapped synthesis window to produce 32 saturated PCM16 samples. */
