@@ -385,26 +385,27 @@ void func_0207b214(void) {
 }
 
 void func_0207b218(void) {
-    u32 arr[4];
+    u32 eligible[4];
     u32 flags;
+    /* Walk the field object selection backward until it names an eligible entry. */
     if (data_021600f0 == NULL) {
         return;
     }
     flags = *(u32 *)((u8 *)data_02160200 + 0x34);
-    arr[0] = flags & 0x10;
-    arr[1] = flags & 0x8;
-    arr[2] = flags & 0x20;
-    arr[3] = flags & 0x40;
-    if (arr[2] == 0 && arr[3] == 0 && arr[1] == 0 && arr[0] == 0) {
+    eligible[0] = flags & 0x10;
+    eligible[1] = flags & 0x8;
+    eligible[2] = flags & 0x20;
+    eligible[3] = flags & 0x40;
+    if (eligible[2] == 0 && eligible[3] == 0 && eligible[1] == 0 && eligible[0] == 0) {
         return;
     }
     while (1) {
-        u8 idx = *(u8 *)data_021600f0;
-        if (arr[idx] != 0) {
+        u8 selection = *(u8 *)data_021600f0;
+        if (eligible[selection] != 0) {
             return;
         }
-        if (idx != 0) {
-            *(u8 *)data_021600f0 = idx - 1;
+        if (selection != 0) {
+            *(u8 *)data_021600f0 = selection - 1;
         } else {
             *(u8 *)data_021600f0 = 3;
         }
