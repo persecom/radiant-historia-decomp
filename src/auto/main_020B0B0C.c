@@ -20,15 +20,16 @@ void func_020b0b0c(u8 *unused0, u32 unused1) {
     func_020ae3f8(0, 0x18, 6, 0xc6, 0x25, 0x6b);
 }
 
-void func_020b0b78(u8 *p) {
-func_020adfe8(0x1f,0);
-func_02076380(*(void **)(p+0x94));
-func_020ae004(0x6a,0,0,8,0x11,3,0x53,8,0x11);
-func_020ae004(0x6a,8,0,1,0x11,0xb,0x53,0xb7,0x11);
-func_020ae004(0x6a,0x18,0,8,0x11,0xc2,0x53,8,0x11);
-func_020ae004(0x6b,0,0x11,7,0xd,0xa,0x55,7,0xd);
-func_020ae3f8(5,0x18,1,0x18,0x56,0x6b);
-func_020adfe8(0x1f,0);
+/* Draw a stretched menu strip, its icon, and the attached text label. */
+void func_020b0b78(u8 *menuResources) {
+    func_020adfe8(MENU_POLYGON_OPAQUE,0);
+    func_02076380(*(void **)(menuResources+MENU_STRIP_TEXTURE));
+    func_020ae004(MENU_STRIP_DEPTH,0,0,8,0x11,3,0x53,8,0x11);
+    func_020ae004(MENU_STRIP_DEPTH,8,0,1,0x11,0xb,0x53,0xb7,0x11);
+    func_020ae004(MENU_STRIP_DEPTH,0x18,0,8,0x11,0xc2,0x53,8,0x11);
+    func_020ae004(MENU_STRIP_LABEL_DEPTH,0,0x11,7,0xd,0xa,0x55,7,0xd);
+    func_020ae3f8(MENU_STRIP_LABEL_SLOT,MENU_STRIP_LABEL_STYLE,1,0x18,0x56,MENU_STRIP_LABEL_DEPTH);
+    func_020adfe8(MENU_POLYGON_OPAQUE,0);
 }
 
 void func_020b0ca0(void) {
