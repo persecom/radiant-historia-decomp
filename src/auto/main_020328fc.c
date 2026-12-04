@@ -1,6 +1,7 @@
 /* 38 functions from 0x02032488 to 0x020333B8 (main), found by ds-decomp. */
 #include "common.h"
 #include "battle_bounds.h"
+#include "field_save_snapshot.h"
 extern void func_020c2694(s32);
 extern void func_020c2734(s32,s32,s32);
 extern void func_020c2870(s32);
@@ -359,25 +360,26 @@ void func_02033060(void) {
     }
 }
 
-void *func_020330b8(u8 *arg0) {
-    s32 id;
-    u8 *p;
-    void *res;
-    if (func_020bd490(2, *(u16 *)(arg0 + 0x90)) != 0) {
-        id = func_020bd490(1, *(u16 *)(arg0 + 0x90)) - 1;
+void *func_020330b8(u8 *actor) {
+    /* Find the actor's first learned skill, honoring party-slot character overrides. */
+    s32 characterIndex;
+    u8 *partyBody;
+    void *skillEntry;
+    if (func_020bd490(PARTY_SLOT_QUERY_OVERRIDE, *(u16 *)(actor + BATTLE_ACTOR_ID_OFFSET)) != 0) {
+        characterIndex = func_020bd490(PARTY_SLOT_QUERY_CHARACTER_ID, *(u16 *)(actor + BATTLE_ACTOR_ID_OFFSET)) - 1;
     } else {
-        id = func_020bd490(3, *(u16 *)(arg0 + 0x90));
+        characterIndex = func_020bd490(PARTY_SLOT_QUERY_CHARACTER_INDEX, *(u16 *)(actor + BATTLE_ACTOR_ID_OFFSET));
     }
-    p = func_02021f10(id);
-    if (p != NULL) {
-        res = func_02064cb8(*(void **)(arg0 + 0x11c), p[0x4e]);
+    partyBody = func_02021f10(characterIndex);
+    if (partyBody != NULL) {
+        skillEntry = func_02064cb8(*(void **)(actor + BATTLE_ACTOR_TRICKS), partyBody[PARTY_BODY_SKILLS]);
     } else {
-        res = func_02064cb8(*(void **)(arg0 + 0x11c), 0xb);
+        skillEntry = func_02064cb8(*(void **)(actor + BATTLE_ACTOR_TRICKS), BATTLE_ACTOR_SKILL_FALLBACK);
     }
-    if (res == NULL) {
+    if (skillEntry == NULL) {
         return NULL;
     }
-    return res;
+    return skillEntry;
 }
 
 void func_0203312c(void) {
