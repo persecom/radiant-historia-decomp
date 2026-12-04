@@ -300,6 +300,7 @@ void func_0210bcc8(u8 *object) {
 }
 
 void func_02008e68(u32, void *, u32);
+/* Initialize hardware, clear video memory, and seed the 32-bit and 64-bit random generators. */
 void func_0210be4c(void) {
     func_02006e3c();
     func_02002594();
@@ -307,23 +308,23 @@ void func_0210be4c(void) {
     func_0210e7d0();
     func_0200d7c0(-1);
     func_0210c6e0();
-    func_02005168(0x1ff);
-    func_02008e68(0, (void *)0x6800000, 0xa4000);
+    func_02005168(STARTUP_VRAM_BANKS);
+    func_02008e68(0, (void *)STARTUP_LCDC_VRAM, STARTUP_VRAM_BYTES);
     func_0200558c();
-    func_02008e68(0xc0, (void *)0x7000000, 0x400);
-    func_02008e68(0xc0, (void *)0x7000400, 0x400);
-    func_02008e68(0, (void *)0x5000000, 0x400);
-    func_02008e68(0, (void *)0x5000400, 0x400);
+    func_02008e68(STARTUP_HIDDEN_OBJ, (void *)STARTUP_MAIN_OAM, STARTUP_OAM_PALETTE_BYTES);
+    func_02008e68(STARTUP_HIDDEN_OBJ, (void *)STARTUP_SUB_OAM, STARTUP_OAM_PALETTE_BYTES);
+    func_02008e68(0, (void *)STARTUP_MAIN_PALETTE, STARTUP_OAM_PALETTE_BYTES);
+    func_02008e68(0, (void *)STARTUP_SUB_PALETTE, STARTUP_OAM_PALETTE_BYTES);
     func_0200781c();
     func_02007a2c();
     func_0200617c();
     func_0200f1d8();
-    ((u32 *)&data_02162638)[1] = 1;
-    ((u32 *)&data_02162638)[2] = 0x5d588b65;
-    ((u32 *)&data_02162638)[3] = 0x269ec3;
-    *(u64 *)((u8 *)&data_02162638 + 0x20) = 1;
-    *(u64 *)((u8 *)&data_02162638 + 0x28) = 0x5d588b656c078965ULL;
-    *(u64 *)((u8 *)&data_02162638 + 0x30) = 0x269ec3;
+    ((u32 *)&data_02162638)[STARTUP_RNG32_SEED_WORD] = 1;
+    ((u32 *)&data_02162638)[STARTUP_RNG32_MULTIPLIER_WORD] = RNG32_MULTIPLIER;
+    ((u32 *)&data_02162638)[STARTUP_RNG32_INCREMENT_WORD] = RNG_INCREMENT;
+    *(u64 *)((u8 *)&data_02162638 + STARTUP_RNG64_SEED) = 1;
+    *(u64 *)((u8 *)&data_02162638 + STARTUP_RNG64_MULTIPLIER) = RNG64_MULTIPLIER;
+    *(u64 *)((u8 *)&data_02162638 + STARTUP_RNG64_INCREMENT) = RNG_INCREMENT;
 }
 
 void func_0210bf38(void *arg0, u32 arg1) {
