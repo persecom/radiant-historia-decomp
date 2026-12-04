@@ -51,6 +51,13 @@ enum AdxStreamLayout {
     ADX_STREAM_DECODED_BYTES = 0x94,
     ADX_STREAM_STEREO = 2
 };
+/* CRISS fade times are rounded to player ticks using raw IEEE-754 helper arguments. */
+#define CRISS_FADE_ROUND_BIAS_BITS 0x4184cccdu
+#define CRISS_FADE_TICK_MILLISECONDS_BITS 0x4185999au
+enum CriSsFadeErrorIndex {
+    CRISS_FADE_FUNCTION_NAME = 0, CRISS_FADE_NOT_INITIALIZED = 1,
+    CRISS_FADE_NULL_HANDLE = 5
+};
 /* ACSSVR owns four ACSSND objects, each constructed in 0xe4 caller-owned bytes. */
 enum AcsSoundServerConstant {
     ACS_SOUND_SERVER_SLOTS = 4,
