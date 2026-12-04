@@ -350,23 +350,24 @@ s32 func_020aaa60(u8 *value, s32 start, s32 target, s32 duration, s32 elapsed) {
     return 0;
 }
 
-s32 func_020aaaec(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+/* Interpolate toward the target, clamp on completion, and report whether it was reached. */
+s32 func_020aaaec(s32 *valueOut, s32 startValue, s32 targetValue, s32 duration, s32 elapsed) {
     s32 done = 0;
-    *arg0 = func_020aaa20(arg1, arg2, arg3, arg4);
-    if (arg4 == arg3) {
+    *valueOut = func_020aaa20(startValue, targetValue, duration, elapsed);
+    if (elapsed == duration) {
         done = 1;
     }
-    if (arg2 - arg1 > 0) {
-        if (*arg0 >= arg2) {
+    if (targetValue - startValue > 0) {
+        if (*valueOut >= targetValue) {
             done = 1;
         }
     } else {
-        if (*arg0 <= arg2) {
+        if (*valueOut <= targetValue) {
             done = 1;
         }
     }
     if (done != 0) {
-        *arg0 = arg2;
+        *valueOut = targetValue;
         return 1;
     }
     return 0;
