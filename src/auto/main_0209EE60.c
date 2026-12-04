@@ -12,35 +12,36 @@ void func_020a3bbc(s32);
 void func_021098ac(void *);
 
 extern u8 *data_021600b0;
-void func_0209ee60(s16 arg1) {
- u8 *p=data_021600b0;
- Params_0209ee60 other=data_02142bdc;
- u16 i;
- s16 xOff;
- *(volatile u32 *)0x040004a4=0x1f00c0;
- func_020a3bbc(4);
- *(volatile u32 *)0x04000480=(u16)(*(s16 *)(p+0x11e)|(*(s16 *)(p+0x11e)<<5)|(*(s16 *)(p+0x11e)<<10));
- {
- Table_0209ee60 buf=data_02142d8c;
- xOff=0;
- for(i=0;i<3;i++) {
- u16 idx=i*9;
- s16 w;
- other.data[1]=buf.data[idx];
- other.data[2]=buf.data[idx+1];
- other.data[3]=buf.data[idx+2];
- other.data[4]=buf.data[idx+3];
- if(i==0) other.data[5]=*(s16 *)(p+0x124)+(256-*(s16 *)(p+0x11a))+buf.data[idx+4];
- else if(i==1||i==2) other.data[5]=xOff+(*(s16 *)(p+0x124)+(256-*(s16 *)(p+0x11a)));
- other.data[6]=*(s16 *)(p+0x122);
- other.data[7]=arg1;
- w=(*(s16 *)(p+0x118)*buf.data[idx+2])/100;
- other.data[8]=w;
- other.data[9]=*(s16 *)(p+0x120);
- xOff+=w;
- func_021098ac(other.data);
- }
- }
+void func_0209ee60(s16 depth) {
+    /* Draw the flipped three-piece panel with animated scale, slide, and brightness. */
+    u8 *menu = data_021600b0;
+    Params_0209ee60 quad = data_02142bdc;
+    u16 piece;
+    s16 accumulatedWidth;
+    *(volatile u32 *)MENU_PANEL_POLYGON_REGISTER = MENU_PANEL_POLYGON_ATTRIBUTES;
+    func_020a3bbc(MENU_PANEL_TEXTURE);
+    *(volatile u32 *)MENU_PANEL_COLOR_REGISTER = (u16)(*(s16 *)(menu + MENU_PANEL_BRIGHTNESS) | (*(s16 *)(menu + MENU_PANEL_BRIGHTNESS) << 5) | (*(s16 *)(menu + MENU_PANEL_BRIGHTNESS) << 10));
+    {
+        MenuPanelRectTable layout = data_02142d8c;
+        accumulatedWidth = 0;
+        for (piece = 0; piece < MENU_PANEL_RECT_COUNT; piece++) {
+            u16 offset = piece * MENU_PANEL_RECT_WORDS;
+            s16 scaledWidth;
+            quad.data[MENU_RECT_U] = layout.data[offset];
+            quad.data[MENU_RECT_V] = layout.data[offset + 1];
+            quad.data[MENU_RECT_U_SIZE] = layout.data[offset + 2];
+            quad.data[MENU_RECT_V_SIZE] = layout.data[offset + 3];
+            if (piece == 0) quad.data[MENU_RECT_X] = *(s16 *)(menu + MENU_PANEL_EXTRA_X) + (256 - *(s16 *)(menu + MENU_PANEL_SLIDE)) + layout.data[offset + 4];
+            else if (piece == 1 || piece == 2) quad.data[MENU_RECT_X] = accumulatedWidth + (*(s16 *)(menu + MENU_PANEL_EXTRA_X) + (256 - *(s16 *)(menu + MENU_PANEL_SLIDE)));
+            quad.data[MENU_RECT_Y] = *(s16 *)(menu + MENU_PANEL_LEFT_X);
+            quad.data[MENU_RECT_Z] = depth;
+            scaledWidth = (*(s16 *)(menu + MENU_PANEL_SCALE_PERCENT) * layout.data[offset + 2]) / 100;
+            quad.data[MENU_RECT_WIDTH] = scaledWidth;
+            quad.data[MENU_RECT_HEIGHT] = *(s16 *)(menu + MENU_PANEL_RIGHT_X);
+            accumulatedWidth += scaledWidth;
+            func_021098ac(quad.data);
+        }
+    }
 }
 
 /* Draw three menu-panel pieces with animated horizontal scale, slide, and grayscale brightness. */
