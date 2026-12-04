@@ -1,6 +1,10 @@
 #ifndef BATTLE_PENDING_LISTS_H
 #define BATTLE_PENDING_LISTS_H
 /* Two intrusive lists hold records with six and four halfwords of payload. */
+enum {
+    BATTLE_DROP_VALUE_COUNT = 2,
+    BATTLE_DROP_RECORD_SIZE = 0x10 /* Four halfwords followed by intrusive list links. */
+};
 typedef struct BattlePendingLists {
     void *unk00;
     u8 sixValueListTail[8];
