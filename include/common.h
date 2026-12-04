@@ -2448,6 +2448,7 @@ enum BattleResultsExperienceLayout {
 /* Nitro 3D resource-file signatures, stored little-endian. */
 /* TimeMove information-panel variants and byte offsets. */
 enum TimeMoveInfoPanelMode {
+    TIME_MOVE_PANEL_COUNT = 13, TIME_MOVE_PANELS_OFFSET = 0xe4,
     TIME_MOVE_INFO = 0, TIME_MOVE_BASE_TITLE = 1,
     TIME_MOVE_BASE_EPISODE_A = 2, TIME_MOVE_BASE_EPISODE_B = 3,
     TIME_MOVE_EVENT_TITLE = 4, TIME_MOVE_DESCRIPTION = 5
