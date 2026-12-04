@@ -138,18 +138,19 @@ void func_02137fc8(s32 arg0) {
     data_02176644[3]++;
 }
 
-void func_0213800c(s32 arg0) {
-    if (data_02176644[6] == 0) {
+void func_0213800c(s32 lockType) {
+    /* Release one SVM lock level and report a mismatched outer lock type. */
+    if (data_02176644[SVM_UNLOCK_CALLBACK] == 0) {
         return;
     }
-    ((volatile u32 *)data_02176644)[3] = ((volatile u32 *)data_02176644)[3] - 1;
-    if (((volatile u32 *)data_02176644)[3] == 0) {
-        if (((volatile u32 *)data_02176644)[1] != (u32)arg0) {
-            func_021380bc(data_0215c65c, ((volatile u32 *)data_02176644)[1], arg0);
+    ((volatile u32 *)data_02176644)[SVM_LOCK_DEPTH] = ((volatile u32 *)data_02176644)[SVM_LOCK_DEPTH] - 1;
+    if (((volatile u32 *)data_02176644)[SVM_LOCK_DEPTH] == 0) {
+        if (((volatile u32 *)data_02176644)[SVM_LOCK_TYPE] != (u32)lockType) {
+            func_021380bc(data_0215c65c, ((volatile u32 *)data_02176644)[SVM_LOCK_TYPE], lockType);
         }
-        ((volatile u32 *)data_02176644)[1] = 0;
+        ((volatile u32 *)data_02176644)[SVM_LOCK_TYPE] = 0;
     }
-    ((void (*)(u32))data_02176644[6])(data_02176644[7]);
+    ((void (*)(u32))data_02176644[SVM_UNLOCK_CALLBACK])(data_02176644[SVM_UNLOCK_ARGUMENT]);
 }
 
 void func_0213807c(void) {
