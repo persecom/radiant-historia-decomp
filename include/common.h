@@ -1080,6 +1080,10 @@ typedef struct UiNotificationState {
     u8 pendingKind;
     s16 flags, timer;
 } UiNotificationState;
+enum UiNotificationAction {
+    UI_NOTICE_SHOW = 1, UI_NOTICE_DISMISS = 2, UI_NOTICE_HIDE = 3,
+    UI_NOTICE_OFFSCREEN_X = 260
+};
 enum UiNotificationFlags {
     UI_NOTICE_VISIBLE = 1,
     UI_NOTICE_SLIDING = 8,
