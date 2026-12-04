@@ -3,6 +3,16 @@
 #ifndef COMMON_H
 #define COMMON_H
 
+/* Input cursor passed to the C runtime string-scanning reader. */
+typedef struct RuntimeStringInput {
+    const char *cursor;
+    signed int endOfInput;
+} RuntimeStringInput;
+enum RuntimeConversionLimits {
+    RUNTIME_SCAN_MAX_CHARS = 0x7fffffff,
+    RUNTIME_RANGE_ERROR = 0x22
+};
+
 /* Priority-ordered power-management callback record. */
 typedef struct PMCallbackRecord {
     void (*callback)(void *);
