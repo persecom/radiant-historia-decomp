@@ -257,6 +257,13 @@ enum PaletteResourceWord {
 };
 
 /* Cached files pack a 24-bit byte count with an ownership flag. */
+/* Indexed palette uploads map packed source blocks to destination palette indices. */
+enum PaletteUploadConstant {
+    PALETTE_FORMAT_16_COLORS = 3, PALETTE_16_COLOR_BYTES = 0x20,
+    PALETTE_256_COLOR_BYTES = 0x200,
+    PALETTE_TARGET_TEXTURE = 0, PALETTE_TARGET_MAIN_OBJ = 1,
+    PALETTE_TARGET_SUB_OBJ = 2
+};
 enum FileCacheEntryLayout {
     FILE_CACHE_DATA = 8, FILE_CACHE_SIZE_FLAGS = 0xc,
     FILE_CACHE_AGE = 0x10, FILE_CACHE_REFERENCES = 0x14,
