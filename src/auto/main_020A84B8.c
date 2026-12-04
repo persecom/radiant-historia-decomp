@@ -143,34 +143,36 @@ void func_020a8a84(void *);
 void func_020a8ab8(u8 *);
 void func_020a8958(void *);
 void func_020a8d4c();
-void *func_020a8844(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-u8 *p=func_0210c594(0x3c,data_02155c3c);
-u32 count=arg2*arg3;
-u32 size;
-u32 *buf;
-*(u32 *)(p+0x14)=count<<5;
-*(void **)(p+0x10)=func_0210c594(count<<5,0x10);
-size=((count+31)>>5)<<2;
-buf=func_0210c594(size+8,data_02155c3c);
-buf[0]=count; buf[1]=size;
-*(u32 **)(p+0x38)=buf;
-*(s32 *)(p+0x20)=arg0;
-*(s32 *)(p+0x24)=arg1;
-*(s32 *)(p+0x28)=arg2;
-*(s32 *)(p+0x2c)=arg3;
-*(s32 *)(p+0x18)=arg2<<3;
-*(s32 *)(p+0x1c)=arg3<<3;
-for(*(s32 *)(p+0x30)=6; *(s32 *)(p+0x30)!=0; --*(s32 *)(p+0x30)) {
-if((1<<*(s32 *)(p+0x30))==arg2) break;
-}
-for(*(s32 *)(p+0x34)=6; *(s32 *)(p+0x34)!=0; --*(s32 *)(p+0x34)) {
-if((1<<*(s32 *)(p+0x34))==arg0) break;
-}
-*(void (**)(void))(p+0)=func_020a8d4c;
-*(void (**)(void *))(p+4)=func_020a8a84;
-*(void (**)(u8 *))(p+8)=func_020a8ab8;
-*(void (**)(void *))(p+12)=func_020a8958;
-return p;
+void *func_020a8844(s32 destinationRowWidth, s32 destinationBaseTile, s32 columns, s32 rows) {
+    /* Allocate a tiled font surface, its pixel buffer, and a dirty-tile bitmap. */
+    u8 *surface = func_0210c594(FONT_TILED_SURFACE_SIZE, data_02155c3c);
+    u32 tileCount = columns * rows;
+    u32 bitmapBytes;
+    u32 *dirtyTiles;
+    *(u32 *)(surface + FONT_TILED_PIXEL_BYTES) = tileCount << FONT_TILE_BYTE_SHIFT;
+    *(void **)(surface + FONT_SURFACE_PIXELS) = func_0210c594(tileCount << FONT_TILE_BYTE_SHIFT, 0x10);
+    bitmapBytes = ((tileCount + 31) >> 5) << 2;
+    dirtyTiles = func_0210c594(bitmapBytes + 8, data_02155c3c);
+    dirtyTiles[0] = tileCount;
+    dirtyTiles[1] = bitmapBytes;
+    *(u32 **)(surface + FONT_SURFACE_DIRTY_BITMAP) = dirtyTiles;
+    *(s32 *)(surface + FONT_TILED_DEST_ROW_WIDTH) = destinationRowWidth;
+    *(s32 *)(surface + FONT_TILED_DEST_BASE_TILE) = destinationBaseTile;
+    *(s32 *)(surface + FONT_TILED_COLUMNS) = columns;
+    *(s32 *)(surface + FONT_TILED_ROWS) = rows;
+    *(s32 *)(surface + FONT_SURFACE_WIDTH) = columns << FONT_TILE_PIXEL_SHIFT;
+    *(s32 *)(surface + FONT_SURFACE_HEIGHT) = rows << FONT_TILE_PIXEL_SHIFT;
+    for (*(s32 *)(surface + FONT_SURFACE_TILE_ROW_SHIFT) = 6; *(s32 *)(surface + FONT_SURFACE_TILE_ROW_SHIFT) != 0; --*(s32 *)(surface + FONT_SURFACE_TILE_ROW_SHIFT)) {
+        if ((1 << *(s32 *)(surface + FONT_SURFACE_TILE_ROW_SHIFT)) == columns) break;
+    }
+    for (*(s32 *)(surface + FONT_TILED_DEST_ROW_SHIFT) = 6; *(s32 *)(surface + FONT_TILED_DEST_ROW_SHIFT) != 0; --*(s32 *)(surface + FONT_TILED_DEST_ROW_SHIFT)) {
+        if ((1 << *(s32 *)(surface + FONT_TILED_DEST_ROW_SHIFT)) == destinationRowWidth) break;
+    }
+    *(void (**)(void))(surface + 0) = func_020a8d4c;
+    *(void (**)(void *))(surface + 4) = func_020a8a84;
+    *(void (**)(u8 *))(surface + 8) = func_020a8ab8;
+    *(void (**)(void *))(surface + 12) = func_020a8958;
+    return surface;
 }
 
 void func_020a8958(void *arg0) {
