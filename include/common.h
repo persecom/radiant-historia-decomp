@@ -2,6 +2,9 @@
  * in new headers next to it. */
 #ifndef COMMON_H
 #define COMMON_H
+/* Word-at-a-time string copying: subtract one per byte and test high bits. */
+#define STRING_ZERO_BYTE_BIAS 0xfefefeffu
+#define STRING_BYTE_HIGH_BITS 0x80808080u
 /* Wave archive header: loaded-wave pointers precede the original file-offset table. */
 enum WaveArchiveLoadLayout {
     WAVE_ARCHIVE_FILE_SIZE = 8, WAVE_ARCHIVE_WAVE_COUNT = 0x38,
