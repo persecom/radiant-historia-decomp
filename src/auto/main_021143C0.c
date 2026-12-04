@@ -245,19 +245,20 @@ void func_021147e8(u8 *arg0, s32 arg1, s32 arg2) {
     func_020096b4(1u << (arg0 + arg1)[0x54], arg2);
 }
 
-void func_02114818(void *arg0p) {
-    u8 *arg0 = (u8 *)arg0p;
-    if (((*(s32 *)(arg0 + 0x2c) << 30) >> 31) != 0) {
-        s32 tag;
-        func_020095a8(*(void **)(arg0 + 0x4c), 0, 1u << *(s32 *)(arg0 + 0x48), 0);
-        func_0200f0e4(arg0 + 8);
-        func_0200f0fc(arg0 + 0x18);
-        *(u32 *)(arg0 + 0x2c) &= ~2u;
-        tag = func_02009d2c();
-        func_02009b24(1);
-        func_02009cc0(tag);
+/* Stop active stream playback, wait for the sound command, and release its setup. */
+void func_02114818(void *streamState) {
+    u8 *stream = (u8 *)streamState;
+    if (((*(s32 *)(stream + SOUND_STREAM_FLAGS) << 30) >> 31) != 0) {
+        s32 commandTag;
+        func_020095a8(*(void **)(stream + SOUND_STREAM_CHANNEL_MASK), 0, 1u << *(s32 *)(stream + SOUND_STREAM_ALARM), 0);
+        func_0200f0e4(stream + 8);
+        func_0200f0fc(stream + 0x18);
+        *(u32 *)(stream + SOUND_STREAM_FLAGS) &= ~2u;
+        commandTag = func_02009d2c();
+        func_02009b24(SOUND_COMMAND_BLOCK);
+        func_02009cc0(commandTag);
     }
-    func_0211488c(arg0);
+    func_0211488c(stream);
 }
 
 void func_0211488c(void *arg0p) {
