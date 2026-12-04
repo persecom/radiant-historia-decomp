@@ -1,5 +1,6 @@
 /* 33 functions from 0x0211242C to 0x021133F8 (main), found by ds-decomp. */
 #include "common.h"
+#include "ui_screen_layout.h"
 typedef struct { u16 id; s16 x,y; } InitPosition_021128fc;
 typedef struct { InitPosition_021128fc entries[9]; } InitPositions_021128fc;
 extern const InitPositions_021128fc data_02144cc0;
@@ -358,25 +359,26 @@ u32 func_02112d88(u8 *arg0) {
     return ret;
 }
 
-void func_02112dcc(void *arg0, s32 arg1, s32 arg2) {
-    u8 *p = (u8 *)arg0;
-    u16 vals[2];
-    u16 *dst = vals;
-    u16 i;
-    u8 *obj;
+/* Move the two child widgets while preserving their offsets from the screen origin. */
+void func_02112dcc(void *screenArg, s32 originX, s32 originY) {
+    u8 *screen = (u8 *)screenArg;
+    u16 childIds[2];
+    u16 *ids = childIds;
+    u16 childIndex;
+    u8 *child;
     s16 x;
     s16 y;
-    vals[0] = data_02144cf8[0];
-    vals[1] = data_02144cf8[1];
-    for (i = 0; i < 2; i++) {
-        obj = ui_child_list_get(*(void **)(p + 0x30), dst[i]);
-        x = arg1 + (*(s16 *)(obj + 0x3a) - *(s16 *)(p + 0x34));
-        y = arg2 + (*(s16 *)(obj + 0x3c) - *(s16 *)(p + 0x36));
-        ((void (*)(u8 *, s32))(*(void **)(obj + 0x10)))(obj, x);
-        ((void (*)(u8 *, s32))(*(void **)(obj + 0x14)))(obj, y);
+    childIds[0] = data_02144cf8[0];
+    childIds[1] = data_02144cf8[1];
+    for (childIndex = 0; childIndex < 2; childIndex++) {
+        child = ui_child_list_get(*(void **)(screen + UI_SCREEN_CHILDREN), ids[childIndex]);
+        x = originX + (*(s16 *)(child + UI_PANEL_CHILD_X) - *(s16 *)(screen + UI_TAB_X_OFFSET));
+        y = originY + (*(s16 *)(child + UI_PANEL_CHILD_Y) - *(s16 *)(screen + UI_TAB_Y_OFFSET));
+        ((void (*)(u8 *, s32))(*(void **)(child + UI_CHILD_SET_X)))(child, x);
+        ((void (*)(u8 *, s32))(*(void **)(child + UI_CHILD_SET_Y)))(child, y);
     }
-    *(s16 *)(p + 0x34) = arg1;
-    *(s16 *)(p + 0x36) = arg2;
+    *(s16 *)(screen + UI_TAB_X_OFFSET) = originX;
+    *(s16 *)(screen + UI_TAB_Y_OFFSET) = originY;
 }
 
 s32 func_02112e80(void) {
