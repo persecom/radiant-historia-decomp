@@ -266,25 +266,26 @@ void func_020b8d94(void) {
 }
 
 s32 func_020b8dbc(void) {
-u8 *p=data_021601ec;
-u8 *obj=ui_child_list_get(*(void **)(p+0x4c),2);
-s32 val=(*(s32 *)(p+0x5c)*60)/100;
-*(s32 *)(p+0x5c)=val;
-((void (*)(u8 *,s32))(*(void **)(obj+0x10)))(obj,(s16)(-(val>>12)));
-((void (*)(u8 *,s32))(*(void **)(obj+0x14)))(obj,0x19);
-obj=ui_child_list_get(*(void **)(p+0x4c),0xd);
-val=(*(s32 *)(p+0x5c)*60)/100;
-*(s32 *)(p+0x5c)=val;
-((void (*)(u8 *,s32))(*(void **)(obj+0x10)))(obj,(s16)(-5-(val>>12)));
-obj=ui_child_list_get(*(void **)(p+0x4c),0xf);
-val=(*(s32 *)(p+0x5c)*60)/100;
-*(s32 *)(p+0x5c)=val;
-((void (*)(u8 *,s32))(*(void **)(obj+0x10)))(obj,(s16)(28-(val>>12)));
-obj=ui_child_list_get(*(void **)(p+0x4c),0xc);
-val=(*(s32 *)(p+0x5c)*60)/100;
-*(s32 *)(p+0x5c)=val;
-((void (*)(u8 *,s32))(*(void **)(obj+0x10)))(obj,(s16)(5-(val>>12)));
-return *(s32 *)(p+0x5c)>=0x800;
+    /* Ease the command panel into place, decaying the shared offset once per widget. */
+    u8 *menu = data_021601ec;
+    u8 *widget = ui_child_list_get(*(void **)(menu + BATTLE_COMMAND_WIDGETS), 2);
+    s32 slideOffset = (*(s32 *)(menu + BATTLE_COMMAND_SLIDE_OFFSET) * BATTLE_COMMAND_SLIDE_RETAIN_PERCENT) / 100;
+    *(s32 *)(menu + BATTLE_COMMAND_SLIDE_OFFSET) = slideOffset;
+    ((void (*)(u8 *, s32))(*(void **)(widget + 0x10)))(widget, (s16)(-(slideOffset >> 12)));
+    ((void (*)(u8 *, s32))(*(void **)(widget + 0x14)))(widget, 0x19);
+    widget = ui_child_list_get(*(void **)(menu + BATTLE_COMMAND_WIDGETS), 0xd);
+    slideOffset = (*(s32 *)(menu + BATTLE_COMMAND_SLIDE_OFFSET) * BATTLE_COMMAND_SLIDE_RETAIN_PERCENT) / 100;
+    *(s32 *)(menu + BATTLE_COMMAND_SLIDE_OFFSET) = slideOffset;
+    ((void (*)(u8 *, s32))(*(void **)(widget + 0x10)))(widget, (s16)(-5 - (slideOffset >> 12)));
+    widget = ui_child_list_get(*(void **)(menu + BATTLE_COMMAND_WIDGETS), 0xf);
+    slideOffset = (*(s32 *)(menu + BATTLE_COMMAND_SLIDE_OFFSET) * BATTLE_COMMAND_SLIDE_RETAIN_PERCENT) / 100;
+    *(s32 *)(menu + BATTLE_COMMAND_SLIDE_OFFSET) = slideOffset;
+    ((void (*)(u8 *, s32))(*(void **)(widget + 0x10)))(widget, (s16)(28 - (slideOffset >> 12)));
+    widget = ui_child_list_get(*(void **)(menu + BATTLE_COMMAND_WIDGETS), 0xc);
+    slideOffset = (*(s32 *)(menu + BATTLE_COMMAND_SLIDE_OFFSET) * BATTLE_COMMAND_SLIDE_RETAIN_PERCENT) / 100;
+    *(s32 *)(menu + BATTLE_COMMAND_SLIDE_OFFSET) = slideOffset;
+    ((void (*)(u8 *, s32))(*(void **)(widget + 0x10)))(widget, (s16)(5 - (slideOffset >> 12)));
+    return *(s32 *)(menu + BATTLE_COMMAND_SLIDE_OFFSET) >= BATTLE_COMMAND_SLIDE_ACTIVE_THRESHOLD;
 }
 
 void func_020b8ef4(void) {
