@@ -107,20 +107,21 @@ void func_02126330(void *arg0) {
     }
 }
 
-void func_021263ac(void *arg0, void *arg1) {
-    if (!func_0212646c(arg0)) {
+/* Apply active automatic fade attenuation before updating an initialized ACS sound. */
+void func_021263ac(void *player, void *sound) {
+    if (!func_0212646c(player)) {
         return;
     }
-    if (!func_02138ae8(arg1)) {
+    if (!func_02138ae8(sound)) {
         return;
     }
-    func_0213904c(arg1);
-    if (func_021265b4(*(void **)((u8 *)arg0 + 0x10))
-        && (func_021265bc)(*(void **)((u8 *)arg0 + 0x10))
-        && func_02138d60(arg1) == 1) {
-        func_02139034(arg1, func_021265c4(*(void **)((u8 *)arg0 + 0x10)));
+    func_0213904c(sound);
+    if (func_021265b4(*(void **)((u8 *)player + ACSV_SOUND_FADE_CONTROLLER))
+        && (func_021265bc)(*(void **)((u8 *)player + ACSV_SOUND_FADE_CONTROLLER))
+        && func_02138d60(sound) == 1) {
+        func_02139034(sound, func_021265c4(*(void **)((u8 *)player + ACSV_SOUND_FADE_CONTROLLER)));
     }
-    func_0213905c(arg1);
+    func_0213905c(sound);
 }
 
 void *func_0212642c(void *arg0) {
