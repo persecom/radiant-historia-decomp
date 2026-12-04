@@ -406,13 +406,14 @@ extern void func_02137f1c(void);
 extern void func_0212a9b4(void);
 extern void func_02127e58(void *);
 void func_0212c200(void) {
-    s32 i;
-    if (data_02173ac0[4] <= 0) {
+    /* Release an ADXT initialization reference and tear down services after the last one. */
+    s32 playerIndex;
+    if (data_02173ac0[ADXT_INITIALIZATION_REFERENCES] <= 0) {
         func_02138130(data_02156bb0);
         return;
     }
-    data_02173ac0[4]--;
-    if (data_02173ac0[4] != 0) {
+    data_02173ac0[ADXT_INITIALIZATION_REFERENCES]--;
+    if (data_02173ac0[ADXT_INITIALIZATION_REFERENCES] != 0) {
         return;
     }
     func_02127fe0();
@@ -421,9 +422,9 @@ void func_0212c200(void) {
     func_0212d76c();
     func_0212e5e0();
     func_0212a9dc();
-    func_0213825c(2, 1);
-    func_0213825c(4, data_02173ac0[1]);
-    func_0213825c(5, data_02173ac0[3]);
+    func_0213825c(ADXT_TIME_SERVER_GROUP, 1);
+    func_0213825c(ADXT_FILESYSTEM_SERVER_GROUP, data_02173ac0[ADXT_FILESYSTEM_SERVER_ID]);
+    func_0213825c(ADXT_MAIN_THREAD_SERVER_GROUP, data_02173ac0[ADXT_MAIN_THREAD_SERVER_ID]);
     func_02138618();
     func_0212c5cc();
     func_0212bd78();
@@ -432,10 +433,10 @@ void func_0212c200(void) {
     func_02137f1c();
     func_0212a9e8();
     func_0212a9b4();
-    for (i = 0; i < 4; i++) {
-        if (((s8 (*)[196])data_02173ad4)[i][0] != 0) {
+    for (playerIndex = 0; playerIndex < ADXT_MAIN_PLAYER_COUNT; playerIndex++) {
+        if (((s8 (*)[196])data_02173ad4)[playerIndex][0] != 0) {
             func_02138130(data_02156bfc);
-            func_02127e58(((s8 (*)[196])data_02173ad4)[i]);
+            func_02127e58(((s8 (*)[196])data_02173ad4)[playerIndex]);
         }
     }
 }
