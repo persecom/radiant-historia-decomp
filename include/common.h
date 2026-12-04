@@ -217,6 +217,12 @@ enum UiChildSlideLayout {
 };
 
 /* Scanline alarms store a callback, frame/scanline deadline and periodic/cancel flags. */
+/* Tick alarm nodes form a deadline-sorted doubly linked queue. */
+enum TickAlarmLayout {
+    TICK_ALARM_DEADLINE = 0x0c, TICK_ALARM_PREVIOUS = 0x14,
+    TICK_ALARM_NEXT = 0x18, TICK_ALARM_PERIOD = 0x1c,
+    TICK_ALARM_START = 0x24, TICK_ALARM_QUEUE_HEAD = 4, TICK_ALARM_QUEUE_TAIL = 8
+};
 enum VAlarmLayout {
     VALARM_ARGUMENT = 4, VALARM_FRAME = 0xc, VALARM_SCANLINE = 0x10,
     VALARM_PERIODIC = 0x1c, VALARM_CANCELLED = 0x24,
