@@ -17,4 +17,14 @@ typedef struct {
     u8 unk_34[0x48];
     Stats_020806e8 weapon, armor, accessory1, accessory2, accessory3;
 } CharacterEquipmentBonuses;
+/* Paired character portraits share a decaying slide-in offset. */
+enum EquipmentPortraitSlideLayout {
+    EQUIP_SLIDE_LEFT_PORTRAIT = 0x5564,
+    EQUIP_SLIDE_RIGHT_PORTRAIT = 0x5568,
+    EQUIP_SLIDE_TICKS = 0x556c,
+    EQUIP_SLIDE_SPRITE_X = 0x14,
+    EQUIP_SLIDE_PIXELS_PER_TICK = 6,
+    EQUIP_SLIDE_FINAL_X = 0x82,
+    EQUIP_SLIDE_FRACTION_BITS = 12
+};
 #endif
