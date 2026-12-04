@@ -2,6 +2,13 @@
  * in new headers next to it. */
 #ifndef COMMON_H
 #define COMMON_H
+/* Text-widget hit rectangle and the three outcomes of touch tracking. */
+enum TextWidgetHitLayout {
+    TEXT_WIDGET_DRAWABLE = 0x30, TEXT_WIDGET_HIT_X = 0x3a,
+    TEXT_WIDGET_HIT_Y = 0x3c, TEXT_DRAWABLE_WIDTH = 0x18,
+    TEXT_DRAWABLE_HEIGHT = 0x1c,
+    UI_TOUCH_HIT = 0, UI_TOUCH_NO_EVENT = 1, UI_TOUCH_MISS = 2
+};
 /* Parsed MPEG audio frame header, stored as twelve 32-bit fields. */
 enum MpegAudioHeaderLayout {
     MPEG_HEADER_VERSION_ID = 0, MPEG_HEADER_LAYER = 4,
