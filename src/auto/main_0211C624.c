@@ -206,20 +206,21 @@ s32 func_0211c9c8(u8 *arg0, u8 *arg1) {
     }
 }
 
-void func_0211ca28(u8 *arg0, u8 *arg1, u32 arg2, s32 arg3) {
-    u32 i;
-    *(u32 *)(arg0 + 0x0) = 0;
-    *(u32 *)(arg0 + 0x8) = (u32)arg1;
-    *(u32 *)(arg0 + 0x10) = 0;
-    arg0[0x18] = 0x7f;
-    *(u32 *)(arg0 + 0x4) = 0x1000;
-    *(u32 *)(arg0 + 0x14) = arg3;
-    arg0[0x19] = 0;
-    *(u32 *)(arg0 + 0xc) = 0;
-    for (i = 0; i < (u32)data_02155ed4; i++) {
-        if (arg1[0] == data_02155ef8[i].code && *(u16 *)(arg1 + 2) == data_02155ef8[i].id) {
-            if (data_02155efc[i].func != NULL) {
-                ((void (*)(u8 *, u8 *, u32))data_02155efc[i].func)(arg0,arg1,arg2);
+void func_0211ca28(u8 *animationObject, u8 *animationResource, u32 model, s32 textureBase) {
+    /* Initialize an animation object and dispatch the matching resource-format initializer. */
+    u32 formatIndex;
+    *(u32 *)(animationObject + 0x0) = 0;
+    *(u32 *)(animationObject + MATERIAL_ANIM_RESOURCE) = (u32)animationResource;
+    *(u32 *)(animationObject + RESOURCE_CHAIN_NEXT) = 0;
+    animationObject[RESOURCE_CHAIN_PRIORITY] = 0x7f;
+    *(u32 *)(animationObject + 0x4) = 0x1000;
+    *(u32 *)(animationObject + 0x14) = textureBase;
+    animationObject[0x19] = 0;
+    *(u32 *)(animationObject + MATERIAL_ANIM_EVALUATOR) = 0;
+    for (formatIndex = 0; formatIndex < (u32)data_02155ed4; formatIndex++) {
+        if (animationResource[0] == data_02155ef8[formatIndex].code && *(u16 *)(animationResource + 2) == data_02155ef8[formatIndex].id) {
+            if (data_02155efc[formatIndex].func != NULL) {
+                ((void (*)(u8 *, u8 *, u32))data_02155efc[formatIndex].func)(animationObject, animationResource, model);
             }
             return;
         }
