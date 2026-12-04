@@ -1142,6 +1142,14 @@ enum SaveSlotLoadConstants {
     SAVE_RECORD_PAYLOAD_WORD = 4, SAVE_ANY_SLOT_AVAILABLE_OFFSET = 0x68
 };
 
+/* Credits state begins with four scheduler nodes (callback then priority). */
+enum CreditsSceneLayout {
+    CREDITS_STATE_BYTES = 0x1ac, CREDITS_TASK_PRIORITY = 1000,
+    CREDITS_UPDATE_CALLBACK = 0, CREDITS_UPDATE_PRIORITY = 4,
+    CREDITS_MAIN_DRAW_TASK = 0x14, CREDITS_MAIN_DRAW_PRIORITY = 0x18,
+    CREDITS_SUB_DRAW_TASK = 0x28, CREDITS_SUB_DRAW_PRIORITY = 0x2c,
+    CREDITS_TRANSFER_TASK = 0x3c, CREDITS_TRANSFER_PRIORITY = 0x40
+};
 /* Credits texture handles: font, four image strips, and three selection/info resources. */
 enum CreditsTextureLayout {
     CREDITS_TEXTURE_FONT = 0x58,
