@@ -485,16 +485,17 @@ extern void *func_020a94b8(void *);
 extern u8 data_0214888c[12];
 extern u8 data_02148898[12];
 extern u8 data_021488a4[12];
+/* Allocate the battle text surfaces and load their associated text assets. */
 void func_020947e8(void) {
-    u8 *p = data_02160110;
-    u16 i;
-    *(void **)(p + 0x40) = func_020a8844(0x20, 0x1c0, 0x10, 2);
-    *(void **)(p + 0x18) = func_020a94b8(data_0214888c);
-    for (i = 1; i < 9; i++) {
-        *(void **)(p + 0x40 + i * 4) = func_020a8844(0x20, ((i - 1) << 6) + 0x10, 0x10, 2);
-        *(void **)(p + 0x18 + i * 4) = func_020a94b8(data_02148898);
+    u8 *battleUi = data_02160110;
+    u16 index;
+    *(void **)(battleUi + BATTLE_TEXT_SURFACES) = func_020a8844(BATTLE_TEXT_ROW_WIDTH, 0x1c0, BATTLE_TEXT_COLUMNS, BATTLE_TEXT_ROWS);
+    *(void **)(battleUi + BATTLE_TEXT_ASSETS) = func_020a94b8(data_0214888c);
+    for (index = 1; index < BATTLE_TEXT_LIST_END; index++) {
+        *(void **)(battleUi + BATTLE_TEXT_SURFACES + index * 4) = func_020a8844(BATTLE_TEXT_ROW_WIDTH, ((index - 1) << 6) + 0x10, BATTLE_TEXT_COLUMNS, BATTLE_TEXT_ROWS);
+        *(void **)(battleUi + BATTLE_TEXT_ASSETS + index * 4) = func_020a94b8(data_02148898);
     }
-    *(void **)(p + 0x64) = func_020a8844(0x20, 0x180, 0x10, 2);
-    *(void **)(p + 0x3c) = func_020a94b8(data_021488a4);
+    *(void **)(battleUi + BATTLE_TEXT_LAST_SURFACE) = func_020a8844(BATTLE_TEXT_ROW_WIDTH, 0x180, BATTLE_TEXT_COLUMNS, BATTLE_TEXT_ROWS);
+    *(void **)(battleUi + BATTLE_TEXT_LAST_ASSET) = func_020a94b8(data_021488a4);
 }
 
