@@ -65,27 +65,28 @@ extern s32 func_020ee098(void);
 
 void func_020eec70(void)
 {
-  u8 **pp = &data_02160aec;
-  if ((*pp) != NULL)
+  u8 **terrainState = &data_02160aec;
+  /* Release terrain resource nodes and callbacks, then shut down field resources. */
+  if ((*terrainState) != NULL)
   {
-    if ((*((u16 *) ((*pp) + 0xc))) != 0)
+    if ((*((u16 *) ((*terrainState) + FIELD_TERRAIN_LOADED))) != 0)
     {
-      u8 *node;
-      func_0210eb80((*pp) + 0x58be4);
-      node = *((u8 **) (*pp));
-      while (node != NULL)
+      u8 *resourceNode;
+      func_0210eb80((*terrainState) + FIELD_TERRAIN_RESOURCE);
+      resourceNode = *((u8 **) (*terrainState));
+      while (resourceNode != NULL)
       {
-        linked_list_remove(*pp, node);
-        func_0210eb80(node + 8);
-        if (node != NULL)
+        linked_list_remove(*terrainState, resourceNode);
+        func_0210eb80(resourceNode + FIELD_TERRAIN_NODE_RESOURCE);
+        if (resourceNode != NULL)
         {
-          func_0210c5dc(node);
+          func_0210c5dc(resourceNode);
         }
-        node = *((u8 **) (*pp));
+        resourceNode = *((u8 **) (*terrainState));
       }
 
-      func_0210eb80((*pp) + 0x58be4);
-      func_020e9620(((*(&data_02160aec)) + 0x58be4) + 0x10);
+      func_0210eb80((*terrainState) + FIELD_TERRAIN_RESOURCE);
+      func_020e9620(((*(&data_02160aec)) + FIELD_TERRAIN_RESOURCE) + FIELD_TERRAIN_RESOURCE_CALLBACK);
       func_020eed30(0);
     }
     if (data_02160aec != NULL)
