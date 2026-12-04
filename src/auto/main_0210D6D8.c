@@ -1,6 +1,7 @@
 /* 36 functions from 0x0210D6D8 to 0x0210E694 (main), found by ds-decomp. */
 #include "common.h"
 #include "vblank_dispatch.h"
+#include "audio_sequence_update.h"
 typedef struct { u64 state, multiplier, increment; } Rng64_0210ddfc;
 typedef struct { u32 attr; u32 tile; } Sprite_0210e290;
 extern s32 data_02155c3c;
@@ -69,29 +70,32 @@ void func_0210d6f4(void *arg0) {
 }
 
 void func_0210d844(s16);
+/* Service deferred audio requests, expire sound timers, and restart selected pending sequences. */
 void func_0210d710(void) {
- s32 i; s16 step, id;
- func_021138c0();
- if (*(s32 *)(*(u8 **)data_02162730 + 8) > -1 && *(s32 *)(data_02162730 + 0x14) == 0)
- func_0210d5dc(*(s32 *)(*(u8 **)data_02162730 + 8));
- step = data_0216281c;
- for(i=0;i<8;i++) {
- if(data_0216274c[i][0] != -1) {
- data_0216274c[i][1] -= step;
- if(*(volatile s16 *)&data_0216274c[i][1] <= 0) {
- data_0216274c[i][1]=0; data_0216274c[i][0]=-1;
- }
- }
- }
- id=*(s16 *)(data_02162730+4);
- if(id==-1) return;
- if(*(s32 *)(data_02162730+8)!=0) return;
- if(id==0x33 || id==0x4f || id==0x51 || id==0x53 || id==0x54 || id==0x56 || id==0x57 || id==0x58 || id==0x59 || id==0x5a || id==0x5d || id==0x5f) {
- if(data_02160c74[0]==0) return;
- func_0210d6f4(data_02160c74[0]);
- func_0210d6a8(data_02160c74[0],*(s16 *)(data_02162730+4));
- func_0210d844(*(s16 *)(data_02162730+4));
- }
+    s32 timerIndex;
+    s16 elapsedFrames, sequenceId;
+    func_021138c0();
+    if (*(s32 *)(*(u8 **)data_02162730 + AUDIO_DEFERRED_SEQUENCE_ID) > AUDIO_SEQUENCE_NONE && *(s32 *)(data_02162730 + AUDIO_DEFERRED_SEQUENCE_BLOCKED) == 0)
+        func_0210d5dc(*(s32 *)(*(u8 **)data_02162730 + AUDIO_DEFERRED_SEQUENCE_ID));
+    elapsedFrames = data_0216281c;
+    for (timerIndex = 0; timerIndex < AUDIO_SEQUENCE_TIMER_COUNT; timerIndex++) {
+        if (data_0216274c[timerIndex][AUDIO_SEQUENCE_TIMER_ID] != AUDIO_SEQUENCE_NONE) {
+            data_0216274c[timerIndex][AUDIO_SEQUENCE_TIMER_REMAINING] -= elapsedFrames;
+            if (*(volatile s16 *)&data_0216274c[timerIndex][AUDIO_SEQUENCE_TIMER_REMAINING] <= 0) {
+                data_0216274c[timerIndex][AUDIO_SEQUENCE_TIMER_REMAINING] = 0;
+                data_0216274c[timerIndex][AUDIO_SEQUENCE_TIMER_ID] = AUDIO_SEQUENCE_NONE;
+            }
+        }
+    }
+    sequenceId = *(s16 *)(data_02162730 + AUDIO_PENDING_SEQUENCE_ID);
+    if (sequenceId == AUDIO_SEQUENCE_NONE) return;
+    if (*(s32 *)(data_02162730 + AUDIO_PENDING_SEQUENCE_HANDLED) != 0) return;
+    if (sequenceId == 0x33 || sequenceId == 0x4f || sequenceId == 0x51 || sequenceId == 0x53 || sequenceId == 0x54 || sequenceId == 0x56 || sequenceId == 0x57 || sequenceId == 0x58 || sequenceId == 0x59 || sequenceId == 0x5a || sequenceId == 0x5d || sequenceId == 0x5f) {
+        if (data_02160c74[0] == 0) return;
+        func_0210d6f4(data_02160c74[0]);
+        func_0210d6a8(data_02160c74[0], *(s16 *)(data_02162730 + AUDIO_PENDING_SEQUENCE_ID));
+        func_0210d844(*(s16 *)(data_02162730 + AUDIO_PENDING_SEQUENCE_ID));
+    }
 }
 
 void func_0210d828(void) {
