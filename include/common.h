@@ -2,6 +2,15 @@
  * in new headers next to it. */
 #ifndef COMMON_H
 #define COMMON_H
+/* Six selection-dependent widths copied from the menu's read-only table. */
+typedef struct MenuSelectionWidths { short values[6]; } MenuSelectionWidths;
+enum MenuSelectionFrameLayout {
+    MENU_SELECTION_CHILDREN = 0x4c, MENU_SELECTION_FRAME_CHILD = 14,
+    MENU_SELECTION_RECT_X = 0x32, MENU_SELECTION_RECT_Y = 0x34,
+    MENU_SELECTION_RECT_WIDTH = 0x36, MENU_SELECTION_RECT_HEIGHT = 0x38,
+    MENU_SELECTION_FRAME_WIDTH = 0x3e, MENU_SELECTION_FRAME_HEIGHT = 0x40,
+    MENU_SELECTION_ROW_HEIGHT = 13, MENU_SELECTION_FRAME_PADDING = 12
+};
 /* Retained effect requests own a position copy only in position-copy attachment mode. */
 /* Field action eligibility reads player state and scene input blockers. */
 enum FieldActionEligibilityLayout {
