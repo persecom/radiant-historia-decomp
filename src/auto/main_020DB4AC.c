@@ -82,18 +82,19 @@ s32 func_020db630(void) {
     return 1;
 }
 
+/* Process defeated enemies and report whether any were found. */
 s32 func_020db680(void) {
-    u8 *node = *(u8 **)(data_02160a6c + 0x70);
-    s32 result = 0;
-    while (node != NULL) {
-        u8 *sub = *(u8 **)(node + 0x118);
-        if (sub[0] == 1 && *(void **)(sub + 0x70) != NULL && *(s32 *)(sub + 4) <= 0) {
-            func_020db35c(node, 0);
-            result = 1;
+    u8 *actor = *(u8 **)(data_02160a6c + BATTLE_SCENE_ACTORS_70);
+    s32 foundDefeatedEnemy = 0;
+    while (actor != NULL) {
+        u8 *unit = *(u8 **)(actor + BATTLE_ACTOR_UNIT);
+        if (unit[BATTLE_IDLE_UNIT_SIDE] == 1 && *(void **)(unit + BATTLE_UNIT_STATUS_ENABLED) != NULL && *(s32 *)(unit + BATTLE_UNIT_HP) <= 0) {
+            func_020db35c(actor, 0);
+            foundDefeatedEnemy = 1;
         }
-        node = *(u8 **)(node + 0x13c);
+        actor = *(u8 **)(actor + BATTLE_ACTOR_NEXT_70);
     }
-    return result;
+    return foundDefeatedEnemy;
 }
 
 extern void func_0205b710(void *, s32);
