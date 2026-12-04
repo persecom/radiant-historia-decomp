@@ -206,17 +206,18 @@ void func_020c2708(u8 arg0) {
     func_020c27b4(arg0, 3, 0);
 }
 
-void func_020c2734(u8 arg0, s8 arg1, u32 arg2) {
-    u8 *node = *(u8 **)(data_02160a6c + 0xac);
-    while (node != NULL) {
-        if (*(u32 *)(*(u8 **)(node + 0x118) + 0x70) != 0) {
-            u8 *res = func_020c2584(node, arg2);
-            res[0] = arg0;
-            res[0x14] = arg1;
-            func_021167f0(data_02160090 + 0x48, res);
-            arg1++;
+void func_020c2734(u8 groupId, s8 tieBreak, u32 suppressSpeedJitter) {
+    /* Append order entries for actors whose unit state field 0x70 is nonzero. */
+    u8 *actor = *(u8 **)(data_02160a6c + 0xac);
+    while (actor != NULL) {
+        if (*(u32 *)(*(u8 **)(actor + 0x118) + 0x70) != 0) {
+            u8 *entry = func_020c2584(actor, suppressSpeedJitter);
+            entry[BATTLE_ORDER_GROUP] = groupId;
+            entry[BATTLE_ORDER_TIE_BREAK] = tieBreak;
+            func_021167f0(data_02160090 + BATTLE_ORDER_ACTIVE_LIST, entry);
+            tieBreak++;
         }
-        node = *(u8 **)(node + 0x16c);
+        actor = *(u8 **)(actor + BATTLE_ACTOR_NEXT_AC);
     }
 }
 
