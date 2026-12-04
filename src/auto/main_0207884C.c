@@ -25,22 +25,10 @@ extern u32 data_0216244c[43];
 extern u64 data_02162658[3];
 extern void func_0206e8f0(u32, void *, u32);
 
-typedef struct Vec3_02078d8c {
-    s32 x;
-    s32 y;
-    s32 z;
-} Vec3_02078d8c;
-
-typedef struct Obj_02078d8c {
-    Vec3_02078d8c pos;
-    u8 pad_0c[0x91];
-    u8 unk_9d;
-} Obj_02078d8c;
-
-typedef struct Mgr_02078d8c {
-    u8 pad_00[0x68];
-    Obj_02078d8c *unk_68;
-} Mgr_02078d8c;
+#include "actor_motion.h"
+typedef ActorMotionVec3 Vec3_02078d8c;
+typedef FieldContactActor Obj_02078d8c;
+typedef FieldContactManager Mgr_02078d8c;
 
 typedef struct Node_020789ec {
     u8 pad_00[0x28];
@@ -134,7 +122,7 @@ void func_0207ae48(s32, s32);
 /* Spawn falling hazards near the player, animate impacts, and damage the party on contact. */
 void func_02078a40(void) {
     u8 *hazard = (u8 *)gFieldMgr->unk_7c;
-    Obj_02078d8c *player = data_021600ac->unk_68;
+    Obj_02078d8c *player = data_021600ac->player;
     if (hazard == NULL) {
         return;
     }
@@ -210,12 +198,12 @@ void func_02078a40(void) {
 }
 
 s32 func_02078d8c(Obj_02078d8c *obj, s32 arg1) {
-    Obj_02078d8c *target = data_021600ac->unk_68;
+    Obj_02078d8c *target = data_021600ac->player;
     Vec3_02078d8c pos = obj->pos;
-    pos.z -= ((u32)obj->unk_9d >> 1) << 12;
+    pos.z -= ((u32)obj->collisionRadius >> 1) << 12;
 
     if (obj != NULL && target != NULL) {
-        if (func_0210c2f4(target, &pos) <= ((target->unk_9d + arg1) << 12) &&
+        if (func_0210c2f4(target, &pos) <= ((target->collisionRadius + arg1) << 12) &&
             obj->pos.y <= target->pos.y + 0x10000) {
             if (obj->pos.y >= target->pos.y) {
                 return 1;
