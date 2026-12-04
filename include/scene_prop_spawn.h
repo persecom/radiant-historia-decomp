@@ -21,4 +21,13 @@ enum ScenePropCollisionMode {
     SCENE_PROP_CIRCLE_COLLISION = 1,
     SCENE_PROP_BOX_COLLISION = 2
 };
+/* Result of selecting a row from Script/Sheet%d.csv. */
+typedef struct ScriptSheetSelection {
+    u16 entryId;
+    u16 groupId;
+} ScriptSheetSelection;
+enum ScriptSheetConstants {
+    SCRIPT_SHEET_PATH_BYTES = 0x50,
+    SCRIPT_SHEET_SAVED_GROUP_OFFSET = 0x16c
+};
 #endif
