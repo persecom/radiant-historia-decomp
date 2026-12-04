@@ -291,11 +291,12 @@ s32 func_0212afc0(s8 *src, s32 nblk, s16 *dst, s16 *dly, s16 *dstR, s16 *dlyR, s
     return nblk;
 }
 #pragma pop
-s32 func_0212b354(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s16 a6, s16 a7, s32 a8, s16 a9, s16 a10) {
+/* Decode encrypted stereo ADX blocks, selecting separate channels or a duplicated mono mix. */
+s32 func_0212b354(s32 encoded, s32 blockCount, s32 outputLeft, s32 historyLeft, s32 outputRight, s32 historyRight, s16 predictorCoef1, s16 predictorCoef2, s32 scaleKey, s16 keyMultiplier, s16 keyIncrement) {
     if (data_0217397c == 0) {
-        return func_0212afc0(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10);
+        return func_0212afc0(encoded, blockCount, outputLeft, historyLeft, outputRight, historyRight, predictorCoef1, predictorCoef2, scaleKey, keyMultiplier, keyIncrement);
     }
-    return func_0212abac(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10);
+    return func_0212abac(encoded, blockCount, outputLeft, historyLeft, outputRight, historyRight, predictorCoef1, predictorCoef2, scaleKey, keyMultiplier, keyIncrement);
 }
 
 /* Calculate the two Q12 ADX prediction coefficients from cutoff and sample rate. */
