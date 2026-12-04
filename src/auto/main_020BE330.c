@@ -483,37 +483,38 @@ s32 func_020bf118(void *out, VecBf118 *controlPoints, s32 pointCount, f32 fracti
     return 1;
 }
 
-void func_020bf24c(s32 arg0, u8 arg1) {
-    u8 *p;
-    u8 *q;
+/* Copy the battle camera into the active view, optionally restoring its target and target height. */
+void func_020bf24c(s32 preserveTargetHeight, u8 flags) {
+    u8 *viewVector;
+    u8 *cameraVector;
 
     func_020befb4();
-    p = func_020bf3fc();
-    q = func_020bed24();
-    *(s32 *)(p + 0x0) = *(s32 *)(q + 0x0);
-    p = func_020bf3fc();
-    q = func_020bed24();
-    *(s32 *)(p + 0x4) = *(s32 *)(q + 0x4);
-    p = func_020bf3fc();
-    q = func_020bed24();
-    *(s32 *)(p + 0x8) = *(s32 *)(q + 0x8);
+    viewVector = func_020bf3fc();
+    cameraVector = func_020bed24();
+    *(s32 *)(viewVector + CAMERA_VECTOR_X) = *(s32 *)(cameraVector + CAMERA_VECTOR_X);
+    viewVector = func_020bf3fc();
+    cameraVector = func_020bed24();
+    *(s32 *)(viewVector + CAMERA_VECTOR_Y) = *(s32 *)(cameraVector + CAMERA_VECTOR_Y);
+    viewVector = func_020bf3fc();
+    cameraVector = func_020bed24();
+    *(s32 *)(viewVector + CAMERA_VECTOR_Z) = *(s32 *)(cameraVector + CAMERA_VECTOR_Z);
 
-    if ((arg1 & 0x80) != 0) {
-        p = func_020bf408();
-        q = func_020bed34();
-        *(s32 *)(p + 0x0) = *(s32 *)(q + 0x0);
-        p = func_020bf408();
-        q = func_020bed34();
-        *(s32 *)(p + 0x8) = *(s32 *)(q + 0x8);
-        p = func_020bf408();
-        q = func_020bed34();
-        *(s32 *)(p + 0x4) = *(s32 *)(q + 0x4);
+    if ((flags & BATTLE_CAMERA_APPLY_TARGET) != 0) {
+        viewVector = func_020bf408();
+        cameraVector = func_020bed34();
+        *(s32 *)(viewVector + CAMERA_VECTOR_X) = *(s32 *)(cameraVector + CAMERA_VECTOR_X);
+        viewVector = func_020bf408();
+        cameraVector = func_020bed34();
+        *(s32 *)(viewVector + CAMERA_VECTOR_Z) = *(s32 *)(cameraVector + CAMERA_VECTOR_Z);
+        viewVector = func_020bf408();
+        cameraVector = func_020bed34();
+        *(s32 *)(viewVector + CAMERA_VECTOR_Y) = *(s32 *)(cameraVector + CAMERA_VECTOR_Y);
     }
 
-    if (arg0 == 0) {
-        p = func_020bf408();
-        q = func_020bed44();
-        *(s32 *)(p + 0x4) = *(s32 *)(p + 0x4) + *(s32 *)(q + 0x4);
+    if (preserveTargetHeight == 0) {
+        viewVector = func_020bf408();
+        cameraVector = func_020bed44();
+        *(s32 *)(viewVector + CAMERA_VECTOR_Y) = *(s32 *)(viewVector + CAMERA_VECTOR_Y) + *(s32 *)(cameraVector + CAMERA_VECTOR_Y);
     }
     func_02108240();
 }
