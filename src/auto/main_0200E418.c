@@ -120,22 +120,23 @@ void func_0200e418(u32 arg0, u32 arg1, u32 arg2)
 extern s32 func_02008128(void);
 extern void func_0200813c(s32);
 extern void func_0200e974(u32);
-s32 func_0200e4a0(u32 *arg0, s32 arg1, u32 arg2, u32 arg3, u32 arg4) {
-    s32 irq = func_02008128();
-    if (*(u32 *)(data_0215f03c + 0x2c) != 0) {
-        func_0200813c(irq);
+/* Reserve the power-manager command slot and send its FIFO words with interrupts disabled. */
+s32 func_0200e4a0(u32 *commandWords, s32 wordCount, u32 registerResult, u32 callback, u32 callbackArgument) {
+    s32 interruptState = func_02008128();
+    if (*(u32 *)(data_0215f03c + PM_COMMAND_BUSY) != 0) {
+        func_0200813c(interruptState);
         return 1;
     }
-    *(u32 *)(data_0215f03c + 0x2c) = 1;
-    *(u32 *)(data_0215f03c + 0x38) = arg2;
-    *(u32 *)(data_0215f03c + 0x30) = arg3;
-    *(u32 *)(data_0215f03c + 0x34) = arg4;
+    *(u32 *)(data_0215f03c + PM_COMMAND_BUSY) = 1;
+    *(u32 *)(data_0215f03c + PM_REGISTER_RESULT) = registerResult;
+    *(u32 *)(data_0215f03c + PM_COMPLETION_CALLBACK) = callback;
+    *(u32 *)(data_0215f03c + PM_COMPLETION_ARGUMENT) = callbackArgument;
     {
-        s32 i;
-        for (i = 0; i < arg1; i++) {
-            func_0200e974(arg0[i]);
+        s32 wordIndex;
+        for (wordIndex = 0; wordIndex < wordCount; wordIndex++) {
+            func_0200e974(commandWords[wordIndex]);
         }
     }
-    func_0200813c(irq);
+    func_0200813c(interruptState);
     return 0;
 }
