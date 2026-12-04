@@ -15,6 +15,23 @@ typedef struct BattlePopup {
     u8 links[10];
 } BattlePopup;
 
+/* Update and draw task nodes precede the intrusive popup list. */
+typedef struct BattlePopupManager {
+    void (*update)(void);
+    s32 updatePriority;
+    u8 updateLinks[0xc];
+    void (*draw)(void);
+    s32 drawPriority;
+    u8 drawLinks[0xc];
+    u8 popups[0xc];
+    s32 unk34;
+} BattlePopupManager;
+enum BattlePopupManagerConstants {
+    BATTLE_POPUP_MANAGER_SIZE = 0x38, BATTLE_POPUP_NODE_SIZE = 0x44,
+    BATTLE_POPUP_UPDATE_PRIORITY = 0x3f6, BATTLE_POPUP_DRAW_PRIORITY_DELTA = 0xc,
+    BATTLE_POPUP_DRAW_TASK_OFFSET = 0x14
+};
+
 /* Three battle display models are created, positioned, and removed by slot state. */
 enum BattleDisplaySlotLayout {
     BATTLE_DISPLAY_SLOTS = 0x60, BATTLE_DISPLAY_SLOT_COUNT = 3,
