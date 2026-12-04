@@ -176,30 +176,31 @@ void *func_0209ac14(void) {
     return data_02160120->unk_6d4;
 }
 
-u16 func_0209ac28(u8 *arg0, s32 arg1) {
-    char buf[0x20];
-    void *r5;
-    u16 ret;
+/* Read the learned skill after the eight stat fields in a character's level row. */
+u16 func_0209ac28(u8 *levelResult, s32 level) {
+    char csvPath[0x20];
+    void *setupCsv;
+    u16 learnedSkill;
 
-    func_02005e80(buf, data_021488e0, func_020bd490(1, *arg0));
-    r5 = func_021092d8(buf);
-    if (r5 == NULL) {
+    func_02005e80(csvPath, data_021488e0, func_020bd490(1, *levelResult));
+    setupCsv = func_021092d8(csvPath);
+    if (setupCsv == NULL) {
         return 0;
     }
 
-    ret = 0;
-    if (func_02092ab0(r5, arg1) != -1) {
-        u16 i;
-        for (i = 0; i < 8; i++) {
-            func_02092994(r5, 0);
+    learnedSkill = 0;
+    if (func_02092ab0(setupCsv, level) != -1) {
+        u16 statIndex;
+        for (statIndex = 0; statIndex < 8; statIndex++) {
+            func_02092994(setupCsv, 0);
         }
-        ret = func_02092994(r5, 0);
+        learnedSkill = func_02092994(setupCsv, 0);
     }
 
-    if (r5 != NULL) {
-        func_021093b0(r5);
+    if (setupCsv != NULL) {
+        func_021093b0(setupCsv);
     }
-    return ret;
+    return learnedSkill;
 }
 
 /* Apply CSV level-up stat gains and learned skills through the result entry's target level. */
