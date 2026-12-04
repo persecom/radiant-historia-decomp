@@ -84,63 +84,64 @@ void func_020dd80c(void) {
 extern void *func_020ddc08(u16);
 extern s32 func_020ebd5c(void *, s32);
 extern s32 func_020f402c(void *, s32);
-void actor_set_anim_state(void *arg0_p, s32 arg1, s32 arg2) {
-    u8 *arg0 = (u8 *)arg0_p;
+void actor_set_anim_state(void *actorPtr, s32 animationState, s32 updateMode) {
+    /* Synchronize companion parts and select the actor's animation backend. */
+    u8 *actor = (u8 *)actorPtr;
 
-    if (arg0 == NULL) {
+    if (actor == NULL) {
         return;
     }
-    switch (*(u16 *)(arg0 + 0x8e)) {
+    switch (*(u16 *)(actor + ACTOR_ANIMATION_KIND)) {
     case 801:
-        actor_set_anim_state(func_020ddc08(802), arg1, 0);
-        actor_set_anim_state(func_020ddc08(803), arg1, 0);
+        actor_set_anim_state(func_020ddc08(802), animationState, 0);
+        actor_set_anim_state(func_020ddc08(803), animationState, 0);
         break;
     case 811:
-        actor_set_anim_state(func_020ddc08(813), arg1, 0);
+        actor_set_anim_state(func_020ddc08(813), animationState, 0);
         break;
     case 821:
-        actor_set_anim_state(func_020ddc08(823), arg1, 0);
+        actor_set_anim_state(func_020ddc08(823), animationState, 0);
         break;
     case 831:
-        actor_set_anim_state(func_020ddc08(832), arg1, 0);
-        actor_set_anim_state(func_020ddc08(833), arg1, 0);
+        actor_set_anim_state(func_020ddc08(832), animationState, 0);
+        actor_set_anim_state(func_020ddc08(833), animationState, 0);
         break;
     case 841:
-        actor_set_anim_state(func_020ddc08(843), arg1, 0);
+        actor_set_anim_state(func_020ddc08(843), animationState, 0);
         break;
     case 851:
-        actor_set_anim_state(func_020ddc08(852), arg1, 0);
-        actor_set_anim_state(func_020ddc08(853), arg1, 0);
+        actor_set_anim_state(func_020ddc08(852), animationState, 0);
+        actor_set_anim_state(func_020ddc08(853), animationState, 0);
         break;
     case 861:
-        actor_set_anim_state(func_020ddc08(863), arg1, 0);
+        actor_set_anim_state(func_020ddc08(863), animationState, 0);
         break;
     }
-    if (*(u8 **)(arg0 + 0x118) != NULL && *(s32 *)(*(u8 **)(arg0 + 0x118) + 0x70) == 0) {
+    if (*(u8 **)(actor + BATTLE_ACTOR_UNIT) != NULL && *(s32 *)(*(u8 **)(actor + BATTLE_ACTOR_UNIT) + ACTOR_ANIMATION_UNIT_ENABLED) == 0) {
         return;
     }
-    if (arg0[0x104] == arg1) {
+    if (actor[ACTOR_ANIMATION_STATE] == animationState) {
         return;
     }
-    if (arg2 == 0) {
-        arg2 = 1;
+    if (updateMode == 0) {
+        updateMode = 1;
     }
-    if (arg2 == 0) {
+    if (updateMode == 0) {
         return;
     }
     {
-        u16 id = *(u16 *)(arg0 + 0x8e);
-        if (id <= 99 || (id >= 5000 && id <= 5099)) {
-            if (func_020ebd5c(*(void **)(arg0 + 0x108), arg1) != 0) {
-                arg0[0x104] = arg1;
+        u16 actorKind = *(u16 *)(actor + ACTOR_ANIMATION_KIND);
+        if (actorKind <= 99 || (actorKind >= 5000 && actorKind <= 5099)) {
+            if (func_020ebd5c(*(void **)(actor + ACTOR_ANIMATION_CONTROLLER), animationState) != 0) {
+                actor[ACTOR_ANIMATION_STATE] = animationState;
             }
             return;
         }
-        if (id >= 900 && id <= 999) {
+        if (actorKind >= 900 && actorKind <= 999) {
             return;
         }
-        if (func_020f402c(*(void **)(arg0 + 0x108), arg1) != 0) {
-            arg0[0x104] = arg1;
+        if (func_020f402c(*(void **)(actor + ACTOR_ANIMATION_CONTROLLER), animationState) != 0) {
+            actor[ACTOR_ANIMATION_STATE] = animationState;
         }
     }
 }
