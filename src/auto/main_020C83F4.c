@@ -39,15 +39,16 @@ extern void func_020c8f20(u8 *);
 extern void func_020c80ac(u8 *, s32, s32);
 extern u8 *func_020c9b24(void *, s32, s32);
 extern void func_020c8b58(u8 *, u8 *);
-void func_020c83f4(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    (*(void (**)(void *))(*(u8 **)(arg0 + 0x30) + 4))(*(void **)(arg0 + 0x30));
-    (*(void (**)(void *))(*(u8 **)(arg0 + 0x30) + 8))(*(void **)(arg0 + 0x30));
-    if (*(void **)(arg0 + 0x40) != NULL) {
-        func_020a9610(arg0 + 0x44, arg1, arg2, *(void **)(arg0 + 0x30), 0, 0);
-        func_020a98ac(*(void **)(arg0 + 0x40));
-        func_020a98f4(*(void **)(arg0 + 0x40));
+/* Prepare the text drawable and print a message through its persistent printer or a temporary one. */
+void func_020c83f4(u8 *widget, s32 messageFile, s32 messageId, s32 alignment) {
+    (*(void (**)(void *))(*(u8 **)(widget + TEXT_WIDGET_DRAWABLE) + TEXT_DRAWABLE_PREPARE_METHOD))(*(void **)(widget + TEXT_WIDGET_DRAWABLE));
+    (*(void (**)(void *))(*(u8 **)(widget + TEXT_WIDGET_DRAWABLE) + TEXT_DRAWABLE_CLEAR_METHOD))(*(void **)(widget + TEXT_WIDGET_DRAWABLE));
+    if (*(void **)(widget + TEXT_WIDGET_PRINTER) != NULL) {
+        func_020a9610(widget + TEXT_WIDGET_PRINT_STATE, messageFile, messageId, *(void **)(widget + TEXT_WIDGET_DRAWABLE), 0, 0);
+        func_020a98ac(*(void **)(widget + TEXT_WIDGET_PRINTER));
+        func_020a98f4(*(void **)(widget + TEXT_WIDGET_PRINTER));
     } else {
-        func_0203bc34(arg1, *(void **)(arg0 + 0x30), arg2, 0, 0, arg3);
+        func_0203bc34(messageFile, *(void **)(widget + TEXT_WIDGET_DRAWABLE), messageId, 0, 0, alignment);
     }
 }
 
