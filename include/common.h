@@ -103,6 +103,11 @@ enum UiImageDescriptorLayout {
 };
 /* SVM dispatches six callback slots for each of eight server types. */
 /* Each server callback occupies three words: function, argument, and diagnostic name. */
+enum TextBackgroundControlLayout {
+    TEXT_BG_SIZE_SHIFT = 14, TEXT_BG_SCREEN_BASE_SHIFT = 8,
+    TEXT_BG_CHARACTER_BASE_SHIFT = 2, TEXT_BG_PALETTE_SLOT_SHIFT = 13,
+    TEXT_BG_COLOR_MODE_SHIFT = 7, TEXT_BG_PRESERVE_MASK = 0x43
+};
 enum SvmCallbackLayout {
     SVM_CALLBACK_BYTES = 0xc, SVM_CALLBACK_TYPE_BYTES = 0x48,
     SVM_CALLBACK_ARGUMENT_OFFSET = 4, SVM_CALLBACK_NAME_OFFSET = 8
