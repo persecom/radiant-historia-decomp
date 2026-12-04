@@ -118,19 +118,20 @@ if(touchState[MENU_TOUCH_FRAMES]>100)touchState[MENU_TOUCH_FRAMES]=20;
 return 0;
 }
 
-s32 func_020ad26c(u8 *arg0) {
-    u8 *p = func_020b442c();
-    if (func_020abf5c(0, 0, 0x100, 0xC0, 1) != 0) {
-        *arg0 = 0;
+/* Dismiss the active panel on a new touch and update its stylus-release state. */
+s32 func_020ad26c(u8 *active) {
+    u8 *touchState = func_020b442c();
+    if (func_020abf5c(0, 0, TP_SCREEN_WIDTH, TP_SCREEN_HEIGHT, TOUCH_RECT_PRESS) != 0) {
+        *active = 0;
         func_020ae50c(6);
         func_020abf3c();
         return 2;
     }
-    if (*(u16 *)(data_02162908 + 4) == 0) {
-        *(s32 *)(p + 4) = 0;
-        *(s32 *)(p + 8) = 1;
+    if (*(u16 *)(data_02162908 + TOUCH_SAMPLE_CONTACT * 2) == 0) {
+        *(s32 *)(touchState + MENU_TOUCH_FRAMES * 4) = 0;
+        *(s32 *)(touchState + MENU_TOUCH_RELEASED * 4) = 1;
     } else {
-        *(s32 *)(p + 8) = 0;
+        *(s32 *)(touchState + MENU_TOUCH_RELEASED * 4) = 0;
     }
     return 0;
 }
