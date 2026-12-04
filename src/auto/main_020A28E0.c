@@ -150,28 +150,35 @@ void func_020a2c38(u16 arg0, u32 arg1) {
     }
 }
 
-int func_020a2c5c(u32 arg0, u32 arg1, u32 arg2, int id, u16 flags) {
-u8 path[32], a[64], b[64], c[64];
-void *file; u32 *obj;
-func_02005e80(path,data_02148b08);
-file=func_021092d8(path);
-if(func_02092ab0(file,(u16)id)==-1) {
-if(file){func_021093b0(file);file=NULL;}
-} else {
-if(flags&4)func_02005e80(a,data_02148b1c,func_02092a40(file,0));
-if(flags&1)func_02005e80(b,data_02148b28,func_02092a40(file,0));
-if(flags&2)func_02005e80(c,data_02148b34,func_02092a40(file,0));
-}
-obj=func_02107390();
-if(func_02107594(obj,a,b,c)==0) {
-func_021073d0(obj);
-if(file)func_021093b0(file);
-return 0;
-}
-func_0211b96c(arg0,obj[3],obj[4],obj[5],obj[6],obj[7],arg1,arg2);
-func_021073d0(obj);
-if(file)func_021093b0(file);
-return 1;
+int func_020a2c5c(u32 backgroundId, u32 characterBase, u32 screenBase, int resourceId, u16 loadFlags) {
+    /* Load a background's CSV-selected screen, character, and palette resources into VRAM. */
+    u8 csvPath[32], screenPath[64], characterPath[64], palettePath[64];
+    void *csv;
+    u32 *resources;
+    func_02005e80(csvPath, data_02148b08);
+    csv = func_021092d8(csvPath);
+    if (func_02092ab0(csv, (u16)resourceId) == -1) {
+        if (csv) {
+            func_021093b0(csv);
+            csv = NULL;
+        }
+    } else {
+        if (loadFlags & BACKGROUND_LOAD_SCREEN) func_02005e80(screenPath, data_02148b1c, func_02092a40(csv, 0));
+        if (loadFlags & BACKGROUND_LOAD_CHARACTER) func_02005e80(characterPath, data_02148b28, func_02092a40(csv, 0));
+        if (loadFlags & BACKGROUND_LOAD_PALETTE) func_02005e80(palettePath, data_02148b34, func_02092a40(csv, 0));
+    }
+    resources = func_02107390();
+    if (func_02107594(resources, screenPath, characterPath, palettePath) == 0) {
+        func_021073d0(resources);
+        if (csv) func_021093b0(csv);
+        return 0;
+    }
+    func_0211b96c(backgroundId, resources[BACKGROUND_RESOURCE_SCREEN], resources[BACKGROUND_RESOURCE_CHARACTER],
+        resources[BACKGROUND_RESOURCE_PALETTE], resources[BACKGROUND_RESOURCE_CHARACTER_INFO],
+        resources[BACKGROUND_RESOURCE_PALETTE_INFO], characterBase, screenBase);
+    func_021073d0(resources);
+    if (csv) func_021093b0(csv);
+    return 1;
 }
 
 s32 func_020a2dd0(void) {
