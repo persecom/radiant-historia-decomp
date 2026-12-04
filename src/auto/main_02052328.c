@@ -143,24 +143,25 @@ static void func_020526f0(Vec2_02052844 screenPosition, u16 indicatorId, s32 ani
     }
 }
 
-void func_02052844(u8 *arg0, s32 arg1, s32 arg2) {
-    u8 *node;
+void func_02052844(u8 *actor, s32 animationMode, s32 visibility) {
+    /* Update the actor's screen indicator, then show, hide, or deactivate it. */
+    u8 *indicator;
 
-    func_020526f0(*(Vec2_02052844 *)(arg0 + 0xfc), (u16)(*(u16 *)(arg0 + 0x90) + 0xbb9), arg1, 1);
-    node = find_node_02052844(*(u16 *)(arg0 + 0x90) + 0xbb9);
-    if (node == NULL) {
+    func_020526f0(*(FieldIndicatorScreenPosition *)(actor + FIELD_ACTOR_SCREEN_POSITION), (u16)(*(u16 *)(actor + FIELD_ACTOR_ID) + FIELD_ACTOR_INDICATOR_ID_BASE), animationMode, 1);
+    indicator = find_node_02052844(*(u16 *)(actor + FIELD_ACTOR_ID) + FIELD_ACTOR_INDICATOR_ID_BASE);
+    if (indicator == NULL) {
         return;
     }
-    if (arg2 == 1) {
-        *(u32 *)(node + 0x18) &= ~8;
+    if (visibility == 1) {
+        *(u32 *)(indicator + MAP_MARKER_SPRITE_FLAGS) &= ~FIELD_ACTOR_INDICATOR_HIDDEN;
         return;
     }
-    if (arg2 == 0) {
-        *(u32 *)(node + 0x18) |= 8;
+    if (visibility == 0) {
+        *(u32 *)(indicator + MAP_MARKER_SPRITE_FLAGS) |= FIELD_ACTOR_INDICATOR_HIDDEN;
         return;
     }
-    if (arg2 == -1) {
-        *(u32 *)(node + 0x18) &= ~1;
+    if (visibility == -1) {
+        *(u32 *)(indicator + MAP_MARKER_SPRITE_FLAGS) &= ~FIELD_INDICATOR_ACTIVE;
     }
 }
 
