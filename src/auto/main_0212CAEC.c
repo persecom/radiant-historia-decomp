@@ -284,18 +284,19 @@ static void func_0212d3b4(void *streamArg) {
     stream->remaining -= sampleCount;
 }
 
+/* Service each active ADX stream between the registered before/after callbacks. */
 void func_0212d4d0(void) {
-    s32 i;
-    if (*(void (**)(void *))(data_02173df4 + 0xc) != NULL) {
-        (*(void (**)(void *))(data_02173df4 + 0xc))(*(void **)(data_02173df4 + 0x8));
+    s32 slot;
+    if (*(void (**)(void *))(data_02173df4 + ADX_STREAM_SERVICE_BEFORE_CALLBACK) != NULL) {
+        (*(void (**)(void *))(data_02173df4 + ADX_STREAM_SERVICE_BEFORE_CALLBACK))(*(void **)(data_02173df4 + ADX_STREAM_SERVICE_BEFORE_CONTEXT));
     }
-    for (i = 0; i < 4; i++) {
-        if ((s8)data_02173e08[i * 0xb4] == 1) {
-            func_0212d21c(&data_02173e08[i * 0xb4]);
+    for (slot = 0; slot < ADX_STREAM_SLOT_COUNT; slot++) {
+        if ((s8)data_02173e08[slot * ADX_STREAM_SLOT_BYTES] == ADX_STREAM_SLOT_ACTIVE) {
+            func_0212d21c(&data_02173e08[slot * ADX_STREAM_SLOT_BYTES]);
         }
     }
-    if (*(void (**)(void *))(data_02173df4 + 0x4) != NULL) {
-        (*(void (**)(void *))(data_02173df4 + 0x4))(*(void **)(data_02173df4 + 0x0));
+    if (*(void (**)(void *))(data_02173df4 + ADX_STREAM_SERVICE_AFTER_CALLBACK) != NULL) {
+        (*(void (**)(void *))(data_02173df4 + ADX_STREAM_SERVICE_AFTER_CALLBACK))(*(void **)(data_02173df4 + ADX_STREAM_SERVICE_AFTER_CONTEXT));
     }
 }
 
