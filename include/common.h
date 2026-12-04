@@ -3814,6 +3814,9 @@ typedef struct CsvReader {
 
 /* ACSSND owns decoder pointers followed by 12-byte channel records. */
 enum AcssndDecoderLayout {
+    ACSSND_CHANNEL_DECODER = 0x18,
+    ACSSND_PAUSED = 0x68,
+    ACSSND_DECODER_PAUSE_METHOD = 9,
     ACSSND_CHANNEL_FADER = 0x20,
     ACSSND_CHANNEL_BYTES = 0x0c,
     ACSSND_INITIALIZED = 0x58,
