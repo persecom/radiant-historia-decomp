@@ -367,28 +367,29 @@ void func_020e9dc0(void) {
 }
 
 void func_020e9e0c(void) {
-    u8 *p = data_02160a7c;
-    if (p == NULL) {
+    /* Pulse the fog-table index between zero and fifteen while fog is enabled. */
+    u8 *fogState = data_02160a7c;
+    if (fogState == NULL) {
         return;
     }
-    if (*(u32 *)(p + 0x14) & 1) {
-        u32 flag = *(u32 *)(p + 0x14) & 2;
-        if (flag == 0) {
-            *(volatile s8 *)(p + 0x1a) += 1;
-            if (*(volatile s8 *)(p + 0x1a) > 0xf) {
-                *(volatile s8 *)(p + 0x1a) = 0xf;
-                *(u32 *)(p + 0x14) |= 2;
+    if (*(u32 *)(fogState + BATTLE_FOG_FLAGS) & BATTLE_FOG_ENABLED) {
+        u32 descending = *(u32 *)(fogState + BATTLE_FOG_FLAGS) & BATTLE_FOG_DESCENDING;
+        if (descending == 0) {
+            *(volatile s8 *)(fogState + BATTLE_FOG_TABLE_INDEX) += 1;
+            if (*(volatile s8 *)(fogState + BATTLE_FOG_TABLE_INDEX) > BATTLE_FOG_MAX_INDEX) {
+                *(volatile s8 *)(fogState + BATTLE_FOG_TABLE_INDEX) = BATTLE_FOG_MAX_INDEX;
+                *(u32 *)(fogState + BATTLE_FOG_FLAGS) |= BATTLE_FOG_DESCENDING;
             }
-        } else if (flag != 0) {
-            *(volatile s8 *)(p + 0x1a) -= 1;
-            if (*(volatile s8 *)(p + 0x1a) < 0) {
-                *(volatile s8 *)(p + 0x1a) = 0;
-                *(u32 *)(p + 0x14) &= ~2;
+        } else if (descending != 0) {
+            *(volatile s8 *)(fogState + BATTLE_FOG_TABLE_INDEX) -= 1;
+            if (*(volatile s8 *)(fogState + BATTLE_FOG_TABLE_INDEX) < 0) {
+                *(volatile s8 *)(fogState + BATTLE_FOG_TABLE_INDEX) = 0;
+                *(u32 *)(fogState + BATTLE_FOG_FLAGS) &= ~BATTLE_FOG_DESCENDING;
             }
         }
     } else {
-        *(u16 *)(p + 0x18) = 0;
-        *(u32 *)(p + 0x14) &= ~2;
+        *(u16 *)(fogState + BATTLE_FOG_RESET_VALUE) = 0;
+        *(u32 *)(fogState + BATTLE_FOG_FLAGS) &= ~BATTLE_FOG_DESCENDING;
     }
 }
 
