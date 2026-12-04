@@ -339,32 +339,33 @@ void func_02060110(u8 *actor, u8 *skill, u8 *hitResult, s32 hitIndex, s32 collis
     }
 }
 
-void func_02060328(u8 *arg0)
+void func_02060328(u8 *actor)
 {
-    u8 *r4 = *(u8 **)(arg0 + 0x128);
-    u32 flags = *(u32 *)(arg0 + 0x80);
+    /* Clear statuses, select the defeated animation, and remove the unit from battle. */
+    u8 *actionContext = *(u8 **)(actor + BATTLE_ACTOR_ACTION_CONTEXT);
+    u32 flags = *(u32 *)(actor + BATTLE_ACTOR_FLAGS);
     s32 zero = 0;
 
-    if (flags & 0x20000) {
-        *(u32 *)(arg0 + 0x80) = flags & ~0x20000;
-        *(u16 *)(*(u8 **)(arg0 + 0x118) + 0xbc) = zero;
+    if (flags & BATTLE_ACTOR_FLAG_SPECIAL_STATUS) {
+        *(u32 *)(actor + BATTLE_ACTOR_FLAGS) = flags & ~BATTLE_ACTOR_FLAG_SPECIAL_STATUS;
+        *(u16 *)(*(u8 **)(actor + BATTLE_ACTOR_UNIT) + 0xbc) = zero;
     }
-    if (*(u32 *)(*(u8 **)(arg0 + 0x118) + 0x78) != 0) {
-        func_02060408(arg0);
-        *(u16 *)(arg0 + 0x8a) = 0x7fff;
-        actor_set_anim_state(arg0, 6, zero);
-        *(u32 *)(arg0 + 0xf8) = zero;
+    if (*(u32 *)(*(u8 **)(actor + BATTLE_ACTOR_UNIT) + BATTLE_SETUP_UNIT_STATUS) != 0) {
+        func_02060408(actor);
+        *(u16 *)(actor + 0x8a) = 0x7fff;
+        actor_set_anim_state(actor, BATTLE_DEFEAT_ANIMATION, zero);
+        *(u32 *)(actor + 0xf8) = zero;
     }
-    if (*(data_02160260 + 0x8c) != 1 || *(u16 *)(arg0 + 0x8c) != 1) {
-        if (*(u8 *)(arg0 + 0x104) != 6) {
-            *(u32 *)(*(u8 **)(arg0 + 0x118) + 0x70) = 1;
-            actor_set_anim_state(arg0, 6, zero);
-            *(u32 *)(*(u8 **)(arg0 + 0x118) + 0x70) = zero;
+    if (*(data_02160260 + 0x8c) != 1 || *(u16 *)(actor + BATTLE_ACTOR_UNIT_ID) != 1) {
+        if (*(u8 *)(actor + ACTOR_ANIMATION_STATE) != BATTLE_DEFEAT_ANIMATION) {
+            *(u32 *)(*(u8 **)(actor + BATTLE_ACTOR_UNIT) + ACTOR_ANIMATION_UNIT_ENABLED) = 1;
+            actor_set_anim_state(actor, BATTLE_DEFEAT_ANIMATION, zero);
+            *(u32 *)(*(u8 **)(actor + BATTLE_ACTOR_UNIT) + ACTOR_ANIMATION_UNIT_ENABLED) = zero;
         }
     }
-    *(u32 *)(r4 + 0x18) &= ~2;
-    *(u32 *)(*(u8 **)(arg0 + 0x118) + 0x70) = zero;
-    *(u32 *)(*(u8 **)(arg0 + 0x118) + 4) = zero;
+    *(u32 *)(actionContext + BATTLE_DEFEAT_ACTION_FLAGS) &= ~BATTLE_DEFEAT_ACTION_ACTIVE;
+    *(u32 *)(*(u8 **)(actor + BATTLE_ACTOR_UNIT) + ACTOR_ANIMATION_UNIT_ENABLED) = zero;
+    *(u32 *)(*(u8 **)(actor + BATTLE_ACTOR_UNIT) + BATTLE_UNIT_HP) = zero;
 }
 
 /* Clear the actor's removable battle statuses in the original cleanup order. */
