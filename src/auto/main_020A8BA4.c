@@ -1,5 +1,6 @@
 /* 19 functions from 0x020A84B8 to 0x020A94B8 (main), found by ds-decomp. */
 #include "common.h"
+#include "font_surface.h"
 extern u8 *data_02160078, *data_02160204;
 extern u8 *data_02162880;
 void func_020a87b0(void *arg0);
@@ -43,52 +44,61 @@ void func_020a8d4c();
 
 #pragma push
 #pragma opt_propagation off
-void func_020a8ba4(u8 *p, s32 x, s32 y, s32 ch) {
-s32 zero = 0;
-s32 width, n, skip, row, col, pixel, shift, valid;
-u8 *dst, *src;
-if(x < 0) valid = 0;
-else if(x + func_020a916c(ch) > *(s32 *)(p+0x18)) valid = 0;
-else if(y < 0) valid = 0;
-else if(y + 12 > *(s32 *)(p+0x1c)) valid = 0;
-else valid = 1;
-if(!valid) return;
-width = *(s32 *)(p+0x18);
-dst = *(u8 **)(p+0x10) + (x >> 2) + y * (width >> 2);
-shift = (x & 3)*2;
-if(ch < 0) {src = (u8 *)data_02160148[33] + (ch<<4) + (ch<<3); n=2;}
-else {src = (u8 *)data_02160148[33] + (ch<<5) + (ch<<2); n=3;}
-skip = width - n*4;
-row = 0;
-do {
-s32 sh=shift;
-u8 *q = dst;
-u8 bits;
-u8 value = *q;
-col = zero;
-if (n > 0) {
-do {
-bits=*src++;
-pixel = zero;
-do {
-s32 next = (s32)bits >> 2;
-u8 v = bits & 3;
-bits = (u8)next;
-{ u8 mask = ~(3u<<sh); u8 part = v<<sh;
-value &= mask;
-value |= part; }
-sh=(sh+2)&7;
-if(sh==0) { *q++=value; value=*q; }
-} while (++pixel < 4);
-} while (++col < n);
-}
-if(sh==0) *q=value;
-dst = q + (skip >> 2);
-} while (++row < 12);
-row = 0;
-do {
-u32 line = y+row;
-(*(u32 **)(p+0x50))[2+(line>>5)] |= 1 << (line&31);
-} while (++row < 12);
+void func_020a8ba4(u8 *surface, s32 x, s32 y, s32 glyph) {
+    /* Copy a packed 2-bit glyph into the surface and mark its twelve rows dirty. */
+    s32 zero = 0;
+    s32 width, bytesPerGlyphRow, skipPixels, row, byteColumn, pixel, initialShift, fits;
+    u8 *dst, *src;
+    if (x < 0) fits = 0;
+    else if (x + func_020a916c(glyph) > *(s32 *)(surface + FONT_SURFACE_WIDTH)) fits = 0;
+    else if (y < 0) fits = 0;
+    else if (y + FONT_GLYPH_SIZE > *(s32 *)(surface + FONT_SURFACE_HEIGHT)) fits = 0;
+    else fits = 1;
+    if (!fits) return;
+    width = *(s32 *)(surface + FONT_SURFACE_WIDTH);
+    dst = *(u8 **)(surface + FONT_SURFACE_PIXELS) + (x >> 2) + y * (width >> 2);
+    initialShift = (x & 3) * 2;
+    if (glyph < 0) {
+        src = (u8 *)data_02160148[FONT_GLYPH_BITMAP_SLOT] + (glyph << 4) + (glyph << 3);
+        bytesPerGlyphRow = 2;
+    } else {
+        src = (u8 *)data_02160148[FONT_GLYPH_BITMAP_SLOT] + (glyph << 5) + (glyph << 2);
+        bytesPerGlyphRow = 3;
+    }
+    skipPixels = width - bytesPerGlyphRow * 4;
+    row = 0;
+    do {
+        s32 bitShift = initialShift;
+        u8 *writePtr = dst;
+        u8 sourceBits;
+        u8 packedPixels = *writePtr;
+        byteColumn = zero;
+        if (bytesPerGlyphRow > 0) {
+            do {
+                sourceBits = *src++;
+                pixel = zero;
+                do {
+                    s32 remainingBits = (s32)sourceBits >> 2;
+                    u8 pixelValue = sourceBits & 3;
+                    sourceBits = (u8)remainingBits;
+                    {
+                        u8 clearMask = ~(3u << bitShift);
+                        u8 positionedPixel = pixelValue << bitShift;
+                        packedPixels &= clearMask;
+                        packedPixels |= positionedPixel;
+                    }
+                    bitShift = (bitShift + 2) & 7;
+                    if (bitShift == 0) { *writePtr++ = packedPixels; packedPixels = *writePtr; }
+                } while (++pixel < 4);
+            } while (++byteColumn < bytesPerGlyphRow);
+        }
+        if (bitShift == 0) *writePtr = packedPixels;
+        dst = writePtr + (skipPixels >> 2);
+    } while (++row < FONT_GLYPH_SIZE);
+    row = 0;
+    do {
+        u32 scanline = y + row;
+        (*(u32 **)(surface + 0x50))[2 + (scanline >> 5)] |= 1 << (scanline & 31);
+    } while (++row < FONT_GLYPH_SIZE);
 }
 #pragma pop
