@@ -120,27 +120,28 @@ void func_02064590(void) {
 }
 
 void func_02064a30(void) {
- u8 *p=data_02160a6c;
- u8 *node;
- if (!p) return;
- node=*(u8 **)(p+0x70);
- while (node) {
-  u8 *sub=*(u8 **)(node+0x1a4);
-  s32 z;
-  if (sub) {
-   *(s32 *)(node+0x1a8)=*(s32 *)node+*(s32 *)(sub+0x18);
-   *(s32 *)(node+0x1ac)=*(s32 *)(node+4)+*(s32 *)(sub+0x1c);
-   z=*(s32 *)(node+8)+*(s32 *)(sub+0x20);
-  } else {
-   *(s32 *)(node+0x1a8)=*(s32 *)node;
-   *(s32 *)(node+0x1ac)=*(s32 *)(node+4);
-   z=*(s32 *)(node+8);
-   goto store_z;
-  }
-store_z:
-  *(s32 *)(node+0x1b0)=z;
-  node=*(u8 **)(node+0x13c);
- }
+    /* Add each actor's optional resource translation to its display position. */
+    u8 *scene = data_02160a6c;
+    u8 *actor;
+    if (!scene) return;
+    actor = *(u8 **)(scene + BATTLE_SCENE_ACTORS_70);
+    while (actor) {
+        u8 *resource = *(u8 **)(actor + ACTOR_DISPLAY_RESOURCE);
+        s32 displayZ;
+        if (resource) {
+            *(s32 *)(actor + ACTOR_DISPLAY_X) = *(s32 *)actor + *(s32 *)(resource + ACTOR_RESOURCE_OFFSET_X);
+            *(s32 *)(actor + ACTOR_DISPLAY_Y) = *(s32 *)(actor + 4) + *(s32 *)(resource + ACTOR_RESOURCE_OFFSET_Y);
+            displayZ = *(s32 *)(actor + 8) + *(s32 *)(resource + ACTOR_RESOURCE_OFFSET_Z);
+        } else {
+            *(s32 *)(actor + ACTOR_DISPLAY_X) = *(s32 *)actor;
+            *(s32 *)(actor + ACTOR_DISPLAY_Y) = *(s32 *)(actor + 4);
+            displayZ = *(s32 *)(actor + 8);
+            goto store_display_z;
+        }
+store_display_z:
+        *(s32 *)(actor + ACTOR_DISPLAY_Z) = displayZ;
+        actor = *(u8 **)(actor + BATTLE_ACTOR_NEXT_70);
+    }
 }
 
 s32 func_02064aac(s32 *rectangle) {
