@@ -33,47 +33,41 @@ extern double gPow10Table[];
 extern double dbl_copysign(double, double);
 extern double func_0201e6c0(double, double);
 
-s32 func_02018fa0(u8 *arg0, u8 *arg1)
+s32 func_02018fa0(u8 *left, u8 *right)
 {
-    typedef struct {
-        u8 unk00[2];
-        s16 unk02;
-        u8 unk04;
-        u8 digits[1];
-    } UnkNum;
+    /* Test decimal magnitudes for equality, ignoring trailing zero digits and sign. */
+    RuntimeDecimal *leftDecimal = (RuntimeDecimal *)left;
+    RuntimeDecimal *rightDecimal = (RuntimeDecimal *)right;
+    s32 digitIndex;
+    s32 commonLength;
+    RuntimeDecimal *longerDecimal;
 
-    UnkNum *a = (UnkNum *)arg0;
-    UnkNum *b = (UnkNum *)arg1;
-    s32 i;
-    s32 n;
-    UnkNum *p;
-
-    if (a->digits[0] == 0) {
-        return b->digits[0] == 0;
+    if (leftDecimal->digits[0] == 0) {
+        return rightDecimal->digits[0] == 0;
     }
-    if (b->digits[0] == 0) {
-        s32 ret = 1;
-        if (a->digits[0] != 0) {
-            ret = 0;
+    if (rightDecimal->digits[0] == 0) {
+        s32 equal = 1;
+        if (leftDecimal->digits[0] != 0) {
+            equal = 0;
         }
-        return ret;
+        return equal;
     }
-    if (a->unk02 == b->unk02) {
-        n = a->unk04;
-        if (n > b->unk04) {
-            n = b->unk04;
+    if (leftDecimal->exponent == rightDecimal->exponent) {
+        commonLength = leftDecimal->length;
+        if (commonLength > rightDecimal->length) {
+            commonLength = rightDecimal->length;
         }
-        for (i = 0; i < n; i++) {
-            if (a->digits[i] != b->digits[i]) {
+        for (digitIndex = 0; digitIndex < commonLength; digitIndex++) {
+            if (leftDecimal->digits[digitIndex] != rightDecimal->digits[digitIndex]) {
                 return 0;
             }
         }
-        p = a;
-        if (n == a->unk04) {
-            p = b;
+        longerDecimal = leftDecimal;
+        if (commonLength == leftDecimal->length) {
+            longerDecimal = rightDecimal;
         }
-        for (; i < ((volatile UnkNum *)p)->unk04; i++) {
-            if (p->digits[i] != 0) {
+        for (; digitIndex < ((volatile RuntimeDecimal *)longerDecimal)->length; digitIndex++) {
+            if (longerDecimal->digits[digitIndex] != 0) {
                 return 0;
             }
         }
