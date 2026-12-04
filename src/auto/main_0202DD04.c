@@ -476,35 +476,36 @@ s32 func_0202e930(void) {
     return result;
 }
 
-u32 func_0202e98c(u32 arg0, u32 arg1) {
-    switch (arg0) {
-    case 0: {
+/* Build the occupied-cell mask for a footprint anchored on the 3x3 battle grid. */
+u32 func_0202e98c(u32 shape, u32 anchorCell) {
+    switch (shape) {
+    case BATTLE_GRID_SHAPE_1x1: {
         u32 mask = 0;
-        mask |= 1 << arg1;
+        mask |= 1 << anchorCell;
         return mask;
     }
-    case 1: {
+    case BATTLE_GRID_SHAPE_2H: {
         u32 mask = 0;
-        mask |= 1 << arg1;
-        mask |= 1 << (arg1 + 1);
+        mask |= 1 << anchorCell;
+        mask |= 1 << (anchorCell + 1);
         return mask;
     }
-    case 2: {
+    case BATTLE_GRID_SHAPE_2V: {
         u32 mask = 0;
-        mask |= 1 << arg1;
-        mask |= 1 << (arg1 - 3);
+        mask |= 1 << anchorCell;
+        mask |= 1 << (anchorCell - 3);
         return mask;
     }
-    case 3: {
+    case BATTLE_GRID_SHAPE_2x2: {
         u32 mask = 0;
-        mask |= 1 << arg1;
-        mask |= 1 << (arg1 + 1);
-        mask |= 1 << (arg1 - 3);
-        mask |= 1 << (arg1 - 2);
+        mask |= 1 << anchorCell;
+        mask |= 1 << (anchorCell + 1);
+        mask |= 1 << (anchorCell - 3);
+        mask |= 1 << (anchorCell - 2);
         return mask;
     }
-    case 4:
-        return 0x1ff;
+    case BATTLE_GRID_SHAPE_NONE:
+        return BATTLE_GRID_ALL_CELLS_MASK;
     default:
         return 0;
     }
