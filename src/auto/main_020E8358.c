@@ -88,18 +88,19 @@ void func_020e8504(s32 labelId) {
     }
 }
 
-s32 func_020e85a0(s32 arg0, s32 arg1) {
-    u8 i;
+/* Return the first battle grid touch rectangle containing the point, or -1. */
+s32 func_020e85a0(s32 touchX, s32 touchY) {
+    u8 rectangleIndex;
 
-    for (i = 0; i < 9; i++) {
-        s32 *e = (s32 *)data_021516c4 + i * 4;
-        s16 a = (s16)e[0];
-        s16 b = (s16)e[1];
-        s16 c = (s16)(e[0] + e[2]);
-        s16 d = (s16)(e[1] + e[3]);
+    for (rectangleIndex = 0; rectangleIndex < BATTLE_GRID_TOUCH_COUNT; rectangleIndex++) {
+        s32 *rectangle = (s32 *)data_021516c4 + rectangleIndex * BATTLE_TOUCH_RECT_WORDS;
+        s16 left = (s16)rectangle[BATTLE_TOUCH_RECT_X];
+        s16 top = (s16)rectangle[BATTLE_TOUCH_RECT_Y];
+        s16 right = (s16)(rectangle[BATTLE_TOUCH_RECT_X] + rectangle[BATTLE_TOUCH_RECT_WIDTH]);
+        s16 bottom = (s16)(rectangle[BATTLE_TOUCH_RECT_Y] + rectangle[BATTLE_TOUCH_RECT_HEIGHT]);
 
-        if (arg0 >= a && arg0 <= c && b <= arg1 && arg1 <= d) {
-            return (s8)i;
+        if (touchX >= left && touchX <= right && top <= touchY && touchY <= bottom) {
+            return (s8)rectangleIndex;
         }
     }
     return -1;
