@@ -269,22 +269,23 @@ void *func_0210aca0(void *characterDataOut, s32 fileName, s32 sizeOut) {
 }
 
 extern s32 func_021177c0(void *, void *);
-void *func_0210ad14(void *arg0, s32 arg1, s32 arg2) {
-    void *p;
-    p = func_02109b14(arg1, arg2);
-    if (p != NULL) {
-        if (func_02109f84(p) == 0) {
-            if (func_021177c0(p, arg0) == 0) {
-                if (p != NULL) {
-                    func_0210c5dc(p);
-                    p = NULL;
+void *func_0210ad14(void *characterDataOut, s32 fileName, s32 sizeOut) {
+    void *resource;
+    /* Load the alternate character block, unpacking it only when unshared. */
+    resource = func_02109b14(fileName, sizeOut);
+    if (resource != NULL) {
+        if (func_02109f84(resource) == 0) {
+            if (func_021177c0(resource, characterDataOut) == 0) {
+                if (resource != NULL) {
+                    func_0210c5dc(resource);
+                    resource = NULL;
                 }
             }
         } else {
-            *(void **)arg0 = (u8 *)func_02117904(p, 0x43484152) + 8;
+            *(void **)characterDataOut = (u8 *)func_02117904(resource, NITRO_CHARACTER_BLOCK_SIGNATURE) + NITRO_RESOURCE_BLOCK_HEADER_BYTES;
         }
     }
-    return p;
+    return resource;
 }
 
 /* Upload character graphics to the selected OBJ engine and advance its VRAM allocation cursor. */
