@@ -154,35 +154,36 @@ void func_02124eac(u32 arg0, s32 arg1) {
     }
 }
 
-u32 func_02124ef8(u32 size, s32 small, s32 dir) {
-u32 addr=0; s32 ok; u32 total, edge, pad, end;
-if(size==0) size=8; else size=(size+7)&~7;
-if(size>=0x7fff8) return 0;
-if(dir==1) {
-edge=data_02173174[0];
-if(small) pad=(8-(edge&7))&7; else pad=(16-(edge&15))&15;
-total=size+pad;
-if(data_02173174[1]-edge>=total) {
-end=edge+total;
-if(small && end>0x10000) ok=0;
-else {addr=edge+pad; data_02173174[0]+=total; ok=1;}
-} else ok=0;
-} else {
-edge=data_02173174[1];
-if(edge>=size) {
-if(small) pad=(edge-size)&7; else pad=(edge-size)&15;
-total=size+pad;
-if(edge-data_02173174[0]>=total) {
-if(small && edge>0x10000) ok=0;
-else {ok=1; addr=*(volatile u32 *)&data_02173174[1]-total; data_02173174[1]=addr;}
-} else goto fail;
-} else goto fail;
-}
-goto done;
-fail: ok=0;
+/* Allocate aligned palette VRAM from either edge and encode its address and size in a key. */
+u32 func_02124ef8(u32 size, s32 fourColor, s32 direction) {
+    u32 address = 0; s32 allocated; u32 totalSize, edge, padding, end;
+    if (size == 0) size = 8; else size = (size + 7) & ~7;
+    if (size >= 0x7fff8) return 0;
+    if (direction == PALETTE_VRAM_ALLOCATE_LOW) {
+        edge = data_02173174[PALETTE_VRAM_LOW_EDGE];
+        if (fourColor) padding = (8 - (edge & 7)) & 7; else padding = (16 - (edge & 15)) & 15;
+        totalSize = size + padding;
+        if (data_02173174[PALETTE_VRAM_HIGH_EDGE] - edge >= totalSize) {
+            end = edge + totalSize;
+            if (fourColor && end > PALETTE_VRAM_4COLOR_LIMIT) allocated = 0;
+            else { address = edge + padding; data_02173174[PALETTE_VRAM_LOW_EDGE] += totalSize; allocated = 1; }
+        } else allocated = 0;
+    } else {
+        edge = data_02173174[PALETTE_VRAM_HIGH_EDGE];
+        if (edge >= size) {
+            if (fourColor) padding = (edge - size) & 7; else padding = (edge - size) & 15;
+            totalSize = size + padding;
+            if (edge - data_02173174[PALETTE_VRAM_LOW_EDGE] >= totalSize) {
+                if (fourColor && edge > PALETTE_VRAM_4COLOR_LIMIT) allocated = 0;
+                else { allocated = 1; address = *(volatile u32 *)&data_02173174[PALETTE_VRAM_HIGH_EDGE] - totalSize; data_02173174[PALETTE_VRAM_HIGH_EDGE] = address; }
+            } else goto fail;
+        } else goto fail;
+    }
+    goto done;
+fail: allocated = 0;
 done:
-if(ok) { u32 a=(addr<<13)>>16; u32 b=size>>3; return (b<<16)|a; }
-return 0;
+    if (allocated) { u32 addressUnits = (address << 13) >> 16; u32 sizeUnits = size >> 3; return (sizeUnits << 16) | addressUnits; }
+    return 0;
 }
 
 s32 func_02125014(void) {
