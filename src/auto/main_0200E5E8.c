@@ -456,20 +456,21 @@ void func_0200f0fc(s32 arg0) {
     func_0200f004(data_0215f054, arg0);
 }
 
+/* Wait for LCD power-on, temporarily enabling all power-command wait checks. */
 void func_0200f114(void) {
-    u32 old;
+    u32 savedWaitChecks;
     func_020081a4(0x360000);
-    old = data_02145c18;
+    savedWaitChecks = data_02145c18;
     data_02145c18 = 0xe;
     if (func_0200ef5c() != 1) {
         while (func_0200e808(2, 0) != 0) {
-            func_020081a4(0x51d23);
+            func_020081a4(LCD_POWER_RETRY_DELAY);
         }
         while (((s32 (*)(s32))func_0200ef20)(1) == 0) {
             func_020081a4(5);
         }
     }
-    data_02145c18 = old;
+    data_02145c18 = savedWaitChecks;
 }
 
 extern u32 data_0215f03c[4];
