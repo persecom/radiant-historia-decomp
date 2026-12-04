@@ -2,6 +2,14 @@
  * in new headers next to it. */
 #ifndef COMMON_H
 #define COMMON_H
+/* Deduplicated battle-result notification; skillMessageId zero denotes a level up. */
+typedef struct LevelUpNotification {
+    unsigned char characterId;
+    unsigned char pad_1;
+    unsigned short skillMessageId;
+    unsigned char pad_4[4];
+    struct LevelUpNotification *next;
+} LevelUpNotification;
 /* First resource in each character's paired equipment-menu portrait. */
 enum EquipmentPortraitResource {
     EQUIPMENT_PORTRAIT_CHARACTER_1 = 0x1f41,
