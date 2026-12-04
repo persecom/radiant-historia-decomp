@@ -344,28 +344,27 @@ void func_021375c4(void *arg0) {
     func_021369b4();
 }
 
-void func_021375e0(void *arg0)
+/* Reset a valid SJRBF ring buffer to empty with its full capacity available for writing. */
+void func_021375e0(void *ring)
 {
-  u32 v;
-  if (arg0 == NULL)
-  {
-    func_02137250(data_0215c31c, data_0215c328);
-    return;
-  }
-  if ((*((void **) (((u8 *) arg0) + 4))) == NULL)
-  {
-    func_02137250(data_0215c344, data_0215c350);
-    return;
-  }
-  ;
-  *((u32 *) (((u8 *) arg0) + 0xc)) = 0;
-  *((u32 *) (((u8 *) arg0) + 0x10)) = *((u32 *) (((u8 *) arg0) + 0x20));
-  *((u32 *) (((u8 *) arg0) + 0x14)) = 0;
-  *((u32 *) (((u8 *) arg0) + 0x18)) = 0;
-  *((u32 *) (((u8 *) arg0) + 0x28)) = 0;
-  *((u32 *) (((u8 *) arg0) + 0x2c)) = 0;
-  *((u32 *) (((u8 *) arg0) + 0x30)) = 0;
-  *((u32 *) (((u8 *) arg0) + 0x34)) = 0;
+    u32 unused;
+    if (ring == NULL) {
+        func_02137250(data_0215c31c, data_0215c328);
+        return;
+    }
+    if (*((void **)((u8 *)ring + SJRBF_VALID)) == NULL) {
+        func_02137250(data_0215c344, data_0215c350);
+        return;
+    }
+    ;
+    *((u32 *)((u8 *)ring + SJRBF_READ_AVAILABLE)) = 0;
+    *((u32 *)((u8 *)ring + SJRBF_WRITE_AVAILABLE)) = *((u32 *)((u8 *)ring + SJRBF_CAPACITY));
+    *((u32 *)((u8 *)ring + SJRBF_WRITE_OFFSET)) = 0;
+    *((u32 *)((u8 *)ring + SJRBF_READ_OFFSET)) = 0;
+    *((u32 *)((u8 *)ring + SJRBF_WRITE_RESERVED)) = 0;
+    *((u32 *)((u8 *)ring + SJRBF_WRITE_RETURNED)) = 0;
+    *((u32 *)((u8 *)ring + SJRBF_READ_RESERVED)) = 0;
+    *((u32 *)((u8 *)ring + SJRBF_READ_RETURNED)) = 0;
 }
 
 extern s32 func_02137680(void *, void *);
