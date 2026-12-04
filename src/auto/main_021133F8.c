@@ -51,9 +51,9 @@ typedef struct {
     u8 pad_01[3];
     u32 unk_04;
     u32 unk_08;
-    u32 unk_0c;
-    u32 unk_10;
-    u32 unk_14;
+    u32 unk_0c; /* Initialization latch. */
+    u32 unk_10; /* Pre-sleep sound callback. */
+    u32 unk_14; /* Pre-sleep callback argument. */
     u32 unk_18;
     u32 unk_1c;
     u32 unk_20;
