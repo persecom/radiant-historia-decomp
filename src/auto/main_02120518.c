@@ -67,16 +67,17 @@ void func_02120524(s32 arg0) {
     *(s32 *)(data_02173164 + 8) = arg0;
 }
 
-void func_02120534(u32 *arg0, u32 arg1) {
-    if (arg1 < 0x100 || data_02145ba4 == (u32)-1) {
-        func_021205ec(*arg0, arg0 + 1, (arg1 >> 2) - 1);
+/* Send a geometry command block directly or start an asynchronous FIFO transfer for large blocks. */
+void func_02120534(u32 *commands, u32 byteCount) {
+    if (byteCount < GX_COMMAND_DMA_MIN_BYTES || data_02145ba4 == (u32)-1) {
+        func_021205ec(*commands, commands + 1, (byteCount >> 2) - 1);
     } else {
         func_021204a8();
-        *(u32 *)(data_02173164 + 4) = 1;
-        if (*(s32 *)(data_02173164 + 8) != 0) {
-            func_02008d08(data_02145ba4 <= 3 ? data_02145ba4 : (u32)-1, arg0, arg1, func_02120518, &data_02173168);
+        *(u32 *)(data_02173164 + GX_COMMAND_DMA_BUSY) = 1;
+        if (*(s32 *)(data_02173164 + GX_COMMAND_USE_FIFO_DMA) != 0) {
+            func_02008d08(data_02145ba4 <= GX_COMMAND_LAST_DMA_CHANNEL ? data_02145ba4 : (u32)-1, commands, byteCount, func_02120518, &data_02173168);
         } else {
-            func_02008b08(data_02145ba4 <= 3 ? data_02145ba4 : (u32)-1, arg0, arg1, func_02120518, &data_02173168);
+            func_02008b08(data_02145ba4 <= GX_COMMAND_LAST_DMA_CHANNEL ? data_02145ba4 : (u32)-1, commands, byteCount, func_02120518, &data_02173168);
         }
     }
 }
