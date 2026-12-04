@@ -1,5 +1,6 @@
 /* 50 functions from 0x02133134 to 0x02134134 (main), found by ds-decomp. */
 #include "common.h"
+#include "adx_player.h"
 
 extern void func_021336c0(s32, void *);
 extern char data_02145a20[];
@@ -464,24 +465,25 @@ void func_02133878(u8 *arg0) {
     *(s8 *)(arg0 + 0) = 1;
 }
 
-void *func_021338c8(void *arg0, s32 arg1, s32 arg2) {
-    u8 *p;
-    if (arg0 == NULL) {
+/* Open a read-only CRI file handle from the fixed pool and initialize its sector state. */
+void *func_021338c8(void *filename, s32 unused, s32 readWriteMode) {
+    u8 *file;
+    if (filename == NULL) {
         func_021336c0(0, data_0215ba2c);
         return NULL;
     }
-    if (arg2 != 0) {
+    if (readWriteMode != MF_CI_READ_ONLY) {
         func_021336c0(0, data_0215ba50);
         return NULL;
     }
-    p = func_02133828();
-    if (p == NULL) {
+    file = func_02133828();
+    if (file == NULL) {
         func_021336c0(0, data_0215ba74);
         return NULL;
     }
-    func_02132bf8(p + 0x1c, 0x12, arg0);
-    func_02133878(p);
-    return p;
+    func_02132bf8(file + MF_CI_FILENAME, MF_CI_FILENAME_COPY_LIMIT, filename);
+    func_02133878(file);
+    return file;
 }
 
 void func_0213395c(u8 *arg0) {
