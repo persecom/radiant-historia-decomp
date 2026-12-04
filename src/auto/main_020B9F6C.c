@@ -77,20 +77,23 @@ if(prev!=*(u16 *)(obj+0x30)) ui_widget_layout_slices(obj);
 }
 
 void func_020ba118(void) {
-u8 *p = data_021601ec;
-u16 arr[5] = {11,16,13,15,12};
-u16 i;
-u8 *obj;
-for (i=0;i<5;i++) func_020c738c(ui_child_list_get(*(void **)(p+0x4c),arr[i]),0,1);
-func_020ba63c(1);
-obj = ui_child_list_get(*(void **)(data_021601ec+0x4c),13);
-obj = (u8 *)func_020c8adc(obj);
-func_020c83f4(obj,*(void **)(data_021601ec+0x88),2,0);
-{ u16 arr2[1] = {1};
-func_020c738c(ui_child_list_get(*(void **)(p+0x4c),arr2[0]),1,1);
-}
-*(u32 *)(p+0x94)=0x5a000;
-func_020b8d94(); func_020b90f0(); func_020b91a8(); func_020ba2d0();
+    /* Prepare the list panel, populate its entries, and set its starting slide displacement. */
+    u8 *menu = data_021601ec;
+    u16 clearedWidgetIds[5] = {11, 16, 13, 15, 12};
+    u16 widgetIndex;
+    u8 *textWidget;
+    for (widgetIndex = 0; widgetIndex < 5; widgetIndex++)
+        func_020c738c(ui_child_list_get(*(void **)(menu + UI_SLIDE_LIST_WIDGETS), clearedWidgetIds[widgetIndex]), 0, UI_WIDGET_FLAG_BIT0);
+    func_020ba63c(1);
+    textWidget = ui_child_list_get(*(void **)(data_021601ec + UI_SLIDE_LIST_WIDGETS), 13);
+    textWidget = (u8 *)func_020c8adc(textWidget);
+    func_020c83f4(textWidget, *(void **)(data_021601ec + UI_SLIDE_LIST_TEXT_RESOURCE), 2, 0);
+    {
+        u16 enabledWidgetIds[1] = {1};
+        func_020c738c(ui_child_list_get(*(void **)(menu + UI_SLIDE_LIST_WIDGETS), enabledWidgetIds[0]), 1, UI_WIDGET_FLAG_BIT0);
+    }
+    *(u32 *)(menu + UI_SLIDE_LIST_DISPLACEMENT) = UI_SLIDE_LIST_START_DISPLACEMENT;
+    func_020b8d94(); func_020b90f0(); func_020b91a8(); func_020ba2d0();
 }
 
 void func_020ba214(void) {
