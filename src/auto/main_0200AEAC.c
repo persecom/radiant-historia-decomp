@@ -60,22 +60,23 @@ void func_0200aeac(u8 *request) {
     }
 }
 
-void func_0200af30(u8 *s) {
-    u32 r4 = func_02008128();
-    while (!(*(u32 *)(s + 0xc) & 0x40) && (*(u32 *)(s + 0xc) & 1)) {
-        func_02006510(s + 0x18);
+/* Wait for a synchronous archive request, execute it when selected, then dispatch the next request. */
+void func_0200af30(u8 *file) {
+    u32 interruptState = func_02008128();
+    while (!(*(u32 *)(file + FS_FILE_FLAGS_OFFSET) & FS_FILE_OPERATING) && (*(u32 *)(file + FS_FILE_FLAGS_OFFSET) & 1)) {
+        func_02006510(file + FS_FILE_WAIT_QUEUE_OFFSET);
     }
-    func_0200813c(r4);
-    if (!(*(u32 *)(s + 0xc) & 0x40)) {
+    func_0200813c(interruptState);
+    if (!(*(u32 *)(file + FS_FILE_FLAGS_OFFSET) & FS_FILE_OPERATING)) {
         return;
     }
-    u8 *r4b = *(u8 **)(s + 8);
-    func_0200a884(s, func_0200a980(s, (*(volatile u32 *)(s + 0xc) >> 8) & 0xff));
-    s32 next = func_0200ad00(r4b, 1);
-    if (next == 0) {
+    u8 *archive = *(u8 **)(file + FS_FILE_ARCHIVE_OFFSET);
+    func_0200a884(file, func_0200a980(file, (*(volatile u32 *)(file + FS_FILE_FLAGS_OFFSET) >> FS_FILE_COMMAND_SHIFT) & FS_FILE_COMMAND_MASK));
+    s32 nextRequest = func_0200ad00(archive, 1);
+    if (nextRequest == 0) {
         return;
     }
-    func_0200aeac((void *)next);
+    func_0200aeac((void *)nextRequest);
 }
 
 /* Queue an archive command and optionally wait for its synchronous completion. */
