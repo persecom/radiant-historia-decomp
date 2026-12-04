@@ -108,19 +108,20 @@ fifteen:*(u16 *)(arg0+12)=0xffff;return func_020ed270(arg0,*(u16 *)(p+arg1*4+2),
 done:return 0;
 }
 
-void func_020ed3a4(u8 *arg0, s32 arg1, s32 arg2) {
-    s32 i;
-    s32 j;
-    s32 v;
-    UnkF_020ed3a4 *f;
+void func_020ed3a4(u8 *sprite, s32 tileXOffset, s32 tileYOffset) {
+    /* Adjust each frame entry's tile field using the offset and its low tile index in 16-tile units. */
+    s32 frameIndex;
+    s32 entryIndex;
+    s32 tileAdjustment;
+    UnkF_020ed3a4 *entry;
 
-    for (i = 0; i < *(u16 *)(*(u8 **)(*(u8 **)(*(u8 **)arg0 + 0x58) + 4)); i++) {
-        for (j = 0; j < (*(UnkE_020ed3a4 **)(*(u8 **)(*(u8 **)(*(u8 **)arg0 + 0x58) + 4) + 4))[i].count; j++) {
-            f = &(*(UnkE_020ed3a4 **)(*(u8 **)(*(u8 **)(*(u8 **)arg0 + 0x58) + 4) + 4))[i].items[j];
-            f->unk04 += (u16)(arg1 + (arg2 << 5));
-            f = &(*(UnkE_020ed3a4 **)(*(u8 **)(*(u8 **)(*(u8 **)arg0 + 0x58) + 4) + 4))[i].items[j];
-            v = func_0201ff0c(func_020201f4(0x42000000, func_02020888(func_0201f884((f->unk04 % 0x1000 % 0x400) / 0x10), 0x40000000)));
-            f->unk04 += (u16)(v - (arg1 + (arg2 << 5)));
+    for (frameIndex = 0; frameIndex < *(u16 *)(*(u8 **)(*(u8 **)(*(u8 **)sprite + 0x58) + 4)); frameIndex++) {
+        for (entryIndex = 0; entryIndex < (*(UnkE_020ed3a4 **)(*(u8 **)(*(u8 **)(*(u8 **)sprite + 0x58) + 4) + 4))[frameIndex].count; entryIndex++) {
+            entry = &(*(UnkE_020ed3a4 **)(*(u8 **)(*(u8 **)(*(u8 **)sprite + 0x58) + 4) + 4))[frameIndex].items[entryIndex];
+            entry->unk04 += (u16)(tileXOffset + (tileYOffset << 5));
+            entry = &(*(UnkE_020ed3a4 **)(*(u8 **)(*(u8 **)(*(u8 **)sprite + 0x58) + 4) + 4))[frameIndex].items[entryIndex];
+            tileAdjustment = func_0201ff0c(func_020201f4(0x42000000, func_02020888(func_0201f884((entry->unk04 % 0x1000 % 0x400) / 0x10), 0x40000000)));
+            entry->unk04 += (u16)(tileAdjustment - (tileXOffset + (tileYOffset << 5)));
         }
     }
 }
