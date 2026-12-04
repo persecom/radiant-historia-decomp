@@ -231,33 +231,34 @@ void func_0211ae60(s32 bank,u32 *paletteData,u8 *indexMap){
  }else {beginUpload();copyPalette((void *)paletteData[PALETTE_DATA_PIXELS],bankOffset,paletteData[PALETTE_DATA_SIZE]);endUpload();}
 }
 
-void func_0211af90(s32 bank, u32 *arg1, u8 *arg2) {
- s32 size=bank;
- u8 *dest;
- u8 *map=arg2;
- u32 *p=arg1;
- s32 count, i;
- func_02006dc4((void *)p[3],p[2]);
-  if(size<=3) dest=(u8 *)0x5000000; else dest=(u8 *)0x5000400;
+/* Upload palette data to palette RAM, optionally remapping palette slots. */
+void func_0211af90(s32 bank, u32 *paletteData, u8 *paletteMap) {
+ s32 paletteSize=bank;
+ u8 *destination;
+ u8 *map=paletteMap;
+ u32 *palette=paletteData;
+ s32 paletteCount, paletteIndex;
+ func_02006dc4((void *)palette[3],palette[2]);
+  if(paletteSize<=3) destination=(u8 *)PALETTE_RAM_MAIN; else destination=(u8 *)PALETTE_RAM_SUB;
  if(map){
- switch(p[0]) {case 3:size=32;break;case 4:size=512;break;default:size=0;break;}
- count=*(u16 *)map;
- for(i=0;i<count;i++){
- u32 offset=(*(u16 **)(map+4))[i]*size;
- u32 srcOff=size*i;
- u32 channel=data_02145ba4;
- u8 *src=(u8 *)p[3];
- if(channel>3) channel=-1;
- if(channel!=-1) func_02008690(channel,src+srcOff,dest+offset,size,1);
- else func_02008e08(src+srcOff,dest+offset,size);
+ switch(palette[0]) {case PALETTE_FORMAT_16:paletteSize=PALETTE_16_BYTES;break;case PALETTE_FORMAT_256:paletteSize=PALETTE_256_BYTES;break;default:paletteSize=0;break;}
+ paletteCount=*(u16 *)map;
+ for(paletteIndex=0;paletteIndex<paletteCount;paletteIndex++){
+ u32 destinationOffset=(*(u16 **)(map+4))[paletteIndex]*paletteSize;
+ u32 sourceOffset=paletteSize*paletteIndex;
+ u32 dmaChannel=data_02145ba4;
+ u8 *source=(u8 *)palette[3];
+ if(dmaChannel>PALETTE_DMA_CHANNEL_MAX) dmaChannel=-1;
+ if(dmaChannel!=-1) func_02008690(dmaChannel,source+sourceOffset,destination+destinationOffset,paletteSize,1);
+ else func_02008e08(source+sourceOffset,destination+destinationOffset,paletteSize);
  }
  }else{
- u32 channel=data_02145ba4;
- u32 n=p[2];
- void *src=(void *)p[3];
- if(channel>3)channel=-1;
- if(channel!=-1)func_02008690(channel,src,dest,n,1);
- else func_02008e08(src,dest,n);
+ u32 dmaChannel=data_02145ba4;
+ u32 byteCount=palette[2];
+ void *source=(void *)palette[3];
+ if(dmaChannel>PALETTE_DMA_CHANNEL_MAX)dmaChannel=-1;
+ if(dmaChannel!=-1)func_02008690(dmaChannel,source,destination,byteCount,1);
+ else func_02008e08(source,destination,byteCount);
  }
 }
 
