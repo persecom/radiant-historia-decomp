@@ -1672,6 +1672,13 @@ enum InventoryMenuInitLayout {
 
 enum InventoryHealingEffect { INVENTORY_HEAL_HP = 501, INVENTORY_HEAL_MP = 502, INVENTORY_HEAL_PARTY = 12 };
 
+/* Recovery conditions used by the menu's 0x40-byte action entries. */
+enum MenuRecoveryCondition {
+    MENU_RECOVERY_HP = 101,
+    MENU_RECOVERY_MP = 102,
+    MENU_RECOVERY_ALL_TARGETS = -1
+};
+
 /* Animated battle popup node offsets; the linked-list link follows the delay. */
 enum BattlePopupLayout {
     BATTLE_POPUP_KIND = 0x0c, BATTLE_POPUP_AGE = 0x10,
