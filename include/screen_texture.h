@@ -33,4 +33,8 @@ enum ScreenTextureResourceLayout {
     SCREEN_TEXTURE_NODE_ID = 4,
     HUD_TEXTURE_RESOURCE_LIST = 0x40
 };
+/* The field HUD loads a fixed texture and an area-specific texture as a pair. */
+typedef struct FieldHudTextureConfigs {
+    ScreenTextureConfig entries[2];
+} FieldHudTextureConfigs;
 #endif
