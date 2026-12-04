@@ -306,32 +306,33 @@ extern u32 data_02155c3c;
 extern u32 data_02162858, data_02162854;
 extern u32 data_02162830,data_02162834,data_0216281c,data_02162820;
 void func_020bad3c(void) {
- u16 value;
- u8 *base=&data_021601f0;
-#define OBJ (*(u8 **)(base+4))
- if(OBJ)return;
- func_020a2c20();func_0210f6d4();
- data_02162858=(u32)func_020bafb4;data_02162854=(u32)func_020bafb4;
- func_020a31c8(20);func_020eb180(3,1);func_020ec12c();
- OBJ=func_0210c594(0x50,data_02155c3c);
- *(u32 *)(OBJ)=(u32)func_020bafdc;
- *(u32 *)(OBJ+4)=1011;
- func_0210d9e4(OBJ);
- *(u32 *)(OBJ+0x14)=(u32)func_020bafe8;
- *(u32 *)(OBJ+0x18)=1000;
- func_0210db70(OBJ+0x14);
- *(u32 *)(OBJ+0x28)=(u32)func_020bb008;
- *(u32 *)(OBJ+0x2c)=1000;
- func_0210dbd0(OBJ+0x28);
- *(u8 **)(OBJ+0x40)=func_020c4bd0();
- value=*base;
- *(u16 *)(*(u8 **)(OBJ+0x40)+0xc)=value;
- *(u16 *)(*(u8 **)(OBJ+0x40)+6)=value;
- *(u8 **)(OBJ+0x3c)=func_020c4c00();
- *(u8 **)(OBJ+0x44)=func_020c4c30();
- *(u8 **)(OBJ+0x4c)=func_020c4c30();
- *(u32 *)(OBJ+0x48)=0;
- data_02162830=30;data_02162834=1;data_0216281c=2;data_02162820=2;
-#undef OBJ
+    /* Create the menu controller, register both screen callbacks, and initialize its owned buffers. */
+    u16 initialValue;
+    u8 *controllerState = &data_021601f0;
+#define MENU_CONTROLLER (*(u8 **)(controllerState + 4))
+    if (MENU_CONTROLLER) return;
+    func_020a2c20(); func_0210f6d4();
+    data_02162858 = (u32)func_020bafb4; data_02162854 = (u32)func_020bafb4;
+    func_020a31c8(20); func_020eb180(3, 1); func_020ec12c();
+    MENU_CONTROLLER = func_0210c594(MENU_SCREEN_CONTROLLER_SIZE, data_02155c3c);
+    *(u32 *)(MENU_CONTROLLER) = (u32)func_020bafdc;
+    *(u32 *)(MENU_CONTROLLER + 4) = MENU_SCREEN_UPDATE_PRIORITY;
+    func_0210d9e4(MENU_CONTROLLER);
+    *(u32 *)(MENU_CONTROLLER + MENU_SCREEN_DRAW_MAIN) = (u32)func_020bafe8;
+    *(u32 *)(MENU_CONTROLLER + 0x18) = MENU_SCREEN_DRAW_PRIORITY;
+    func_0210db70(MENU_CONTROLLER + MENU_SCREEN_DRAW_MAIN);
+    *(u32 *)(MENU_CONTROLLER + MENU_SCREEN_DRAW_SUB) = (u32)func_020bb008;
+    *(u32 *)(MENU_CONTROLLER + 0x2c) = MENU_SCREEN_DRAW_PRIORITY;
+    func_0210dbd0(MENU_CONTROLLER + MENU_SCREEN_DRAW_SUB);
+    *(u8 **)(MENU_CONTROLLER + MENU_SCREEN_STATE) = func_020c4bd0();
+    initialValue = *controllerState;
+    *(u16 *)(*(u8 **)(MENU_CONTROLLER + MENU_SCREEN_STATE) + 0xc) = initialValue;
+    *(u16 *)(*(u8 **)(MENU_CONTROLLER + MENU_SCREEN_STATE) + 6) = initialValue;
+    *(u8 **)(MENU_CONTROLLER + MENU_SCREEN_FRAME) = func_020c4c00();
+    *(u8 **)(MENU_CONTROLLER + MENU_SCREEN_MAIN_WORK) = func_020c4c30();
+    *(u8 **)(MENU_CONTROLLER + MENU_SCREEN_SUB_WORK) = func_020c4c30();
+    *(u32 *)(MENU_CONTROLLER + MENU_SCREEN_FLAGS) = 0;
+    data_02162830 = 30; data_02162834 = 1; data_0216281c = 2; data_02162820 = 2;
+#undef MENU_CONTROLLER
 }
 
