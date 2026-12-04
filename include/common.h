@@ -2,6 +2,18 @@
  * in new headers next to it. */
 #ifndef COMMON_H
 #define COMMON_H
+/* Battle movement action offsets; positions and velocity are three fixed-point words. */
+enum BattleMoveActionLayout {
+    BATTLE_MOVE_ACTION = 0x128,
+    BATTLE_MOVE_SAVED_POSITION = 0x18,
+    BATTLE_MOVE_DESTINATION = 0x24,
+    BATTLE_MOVE_VELOCITY = 0x30,
+    BATTLE_MOVE_HEADING = 0x92,
+    BATTLE_MOVE_PHASE = 0x1c,
+    BATTLE_MOVE_COMPLETION = 0x24,
+    BATTLE_MOVE_TARGET_CELL = 0x74,
+    BATTLE_MOVE_COMPLETE = 9999
+};
 /* Alpha-fade task fields, callback slot, modes and update results. */
 enum UiAlphaFadeConstant {
     UI_FADE_TARGET = 0x30, UI_FADE_MODE = 0x34,
