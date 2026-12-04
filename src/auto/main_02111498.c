@@ -1,5 +1,6 @@
 /* 45 functions from 0x02111498 to 0x0211242C (main), found by ds-decomp. */
 #include "common.h"
+#include "ui_list_selection.h"
 
 typedef struct {
     u8 pad[0x6c];
@@ -319,23 +320,24 @@ void func_02111ac0(u8 *arg0, u16 arg1, u16 arg2, u16 arg3, u16 arg4) {
 extern s32 func_020c73d8(void *);
 extern void func_020c93f4(void *, u32);
 extern s32 func_020c9488(void *);
-void func_02111ad8(u8 *p) {
-u32 count = func_020c9c34(*(void **)(p+0x34));
-s16 selected = func_020c94a0(*(void **)(p+0x6c));
-u16 i;
-for(i=0;i<count;i++) {
-u8 *item=ui_child_list_get(*(void **)(p+0x34),i);
-if (((s32 (*)(void *))*(void **)(item+0x18))(item)==0 && func_020c73d8(item)) {
-if(selected==*(u16 *)(item+0x3a)) p[0x75]=1;
-else func_020c93f4(*(void **)(p+0x6c),*(u16 *)(item+0x3a));
-}
-}
-if(func_020c9488(*(void **)(p+0x6c))) {
-s16 index=func_020c94a0(*(void **)(p+0x6c))-func_020c94a8(*(void **)(p+0x6c));
-if((s32)count<=index) func_02111598(ui_child_list_get(*(void **)(p+0x34),(u16)(count-1)));
-else if(index<0) func_02111598(ui_child_list_get(*(void **)(p+0x34),0));
-else func_02111598(ui_child_list_get(*(void **)(p+0x34),(u16)index));
-}
+/* Update selection from active rows and pulse the newly selected visible row. */
+void func_02111ad8(u8 *list) {
+    u32 visibleCount = func_020c9c34(*(void **)(list + UI_LIST_VISIBLE_ROWS));
+    s16 selectedIndex = func_020c94a0(*(void **)(list + UI_LIST_SCROLL_WIDGET));
+    u16 rowIndex;
+    for (rowIndex = 0; rowIndex < visibleCount; rowIndex++) {
+        u8 *row = ui_child_list_get(*(void **)(list + UI_LIST_VISIBLE_ROWS), rowIndex);
+        if (((s32 (*)(void *))*(void **)(row + UI_LIST_ROW_UPDATE))(row) == 0 && func_020c73d8(row)) {
+            if (selectedIndex == *(u16 *)(row + UI_LIST_ROW_INDEX)) list[UI_LIST_CONFIRMED] = 1;
+            else func_020c93f4(*(void **)(list + UI_LIST_SCROLL_WIDGET), *(u16 *)(row + UI_LIST_ROW_INDEX));
+        }
+    }
+    if (func_020c9488(*(void **)(list + UI_LIST_SCROLL_WIDGET))) {
+        s16 visibleIndex = func_020c94a0(*(void **)(list + UI_LIST_SCROLL_WIDGET)) - ui_scroll_get_first_visible(*(void **)(list + UI_LIST_SCROLL_WIDGET));
+        if ((s32)visibleCount <= visibleIndex) func_02111598(ui_child_list_get(*(void **)(list + UI_LIST_VISIBLE_ROWS), (u16)(visibleCount - 1)));
+        else if (visibleIndex < 0) func_02111598(ui_child_list_get(*(void **)(list + UI_LIST_VISIBLE_ROWS), 0));
+        else func_02111598(ui_child_list_get(*(void **)(list + UI_LIST_VISIBLE_ROWS), (u16)visibleIndex));
+    }
 }
 
 extern void func_0211164c(u8 *);
