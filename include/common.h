@@ -6,6 +6,10 @@
 /* TimeMove page owns a list of transient nodes and three message files. */
 /* Shared graphics resource state stores three allocation keys and two task records. */
 /* Item reward lists retain a saturated count for each (item, kind) pair. */
+#define BIT_COUNT_PAIRS_U64 0x5555555555555555ull
+#define BIT_COUNT_QUADS_U64 0x3333333333333333ull
+#define BIT_COUNT_NIBBLES_U64 0x0f0f0f0f0f0f0f0full
+
 enum ItemRewardListLayout {
     ITEM_REWARD_NODE_SIZE = 0x10,
     ITEM_REWARD_ID = 8,
