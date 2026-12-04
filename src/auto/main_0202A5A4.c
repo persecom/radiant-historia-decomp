@@ -319,34 +319,35 @@ int func_0202aa68(int mode, int form_id, int unused, u8 *actor) {
     return 0;
 }
 
-s32 func_0202aec4(s32 arg0, s32 arg1, s32 arg2, u8 *arg3) {
-    u8 *p = *(u8 **)(arg3 + 0x12c);
-    u8 *r1 = *(u8 **)(p + 0x18);
-    switch (arg0) {
-    case 1:
-        if (r1 != NULL) {
+/* Test the current action's presence, kind, or turn-slot state for an "ac" script condition. */
+s32 func_0202aec4(s32 condition, s32 unusedArgA, s32 unusedArgB, u8 *actor) {
+    u8 *scriptContext = *(u8 **)(actor + 0x12c);
+    u8 *action = *(u8 **)(scriptContext + 0x18);
+    switch (condition) {
+    case BATTLE_AC_PRESENT:
+        if (action != NULL) {
             return 1;
         }
         break;
-    case 2:
-        if (r1 != NULL && r1[0] == 1) {
+    case BATTLE_AC_KIND1:
+        if (action != NULL && action[0] == 1) {
             return 1;
         }
         break;
-    case 3:
-        if (r1 != NULL && r1[0] == 7) {
+    case BATTLE_AC_KIND7:
+        if (action != NULL && action[0] == 7) {
             return 1;
         }
         break;
-    case 4:
-        if (r1 != NULL && r1[0] == 8) {
+    case BATTLE_AC_KIND8:
+        if (action != NULL && action[0] == 8) {
             return 1;
         }
         break;
-    case 5:
-        if (r1 != NULL && r1[7] == 8) {
-            u8 *info = func_0202e548(*(u8 *)(*(u8 **)(p + 0x1c) + 0x43));
-            if (info[0x1c] == 0) {
+    case BATTLE_AC_FIELD7_IS8_SLOT_FIELD1C_CLEAR:
+        if (action != NULL && action[7] == 8) {
+            u8 *slotInfo = func_0202e548(*(u8 *)(*(u8 **)(scriptContext + 0x1c) + 0x43));
+            if (slotInfo[0x1c] == 0) {
                 return 1;
             }
         }
