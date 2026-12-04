@@ -35,30 +35,31 @@ extern u16 func_02122684(u8 *, u32, u32);
 
 #pragma push
 #pragma optimization_level 3
+/* Sample a scalar texture track, interpolating half-rate and quarter-rate keys. */
 s32 func_02122aa8(u8 *base, u32 flags, s32 offset, u32 frame) {
-    u32 end, a;
-    s32 x, y;
-    if (flags & 0x20000000) return offset;
+    u32 lastFrame, otherIndex;
+    s32 weightedSample, otherSample;
+    if (flags & TEXTURE_TRACK_CONSTANT) return offset;
     base += offset;
-    if (flags & 0xc0000000) {
-        end = (u16)flags;
-        if (flags & 0x40000000) {
+    if (flags & TEXTURE_TRACK_RATE_MASK) {
+        lastFrame = (u16)flags;
+        if (flags & TEXTURE_TRACK_HALF_RATE) {
             if (frame & 1) {
-                if (frame > end) { frame = (end >> 1) + 1; goto sample; }
+                if (frame > lastFrame) { frame = (lastFrame >> 1) + 1; goto sample; }
                 frame >>= 1; goto average;
             }
             frame >>= 1;
         } else {
-            u32 rem = frame & 3;
-            if (rem) {
-                if (frame > end) { frame = (end >> 2) + rem; goto sample; }
+            u32 subframe = frame & 3;
+            if (subframe) {
+                if (frame > lastFrame) { frame = (lastFrame >> 2) + subframe; goto sample; }
                 if (frame & 1) {
-                    if (frame & 2) { frame >>= 2; a = frame + 1; } else { a = frame >> 2; frame = a + 1; }
-                    if (flags & 0x10000000) { x = ((s16 *)base)[a]; y = ((s16 *)base)[frame]; }
-                    else { x = ((s32 *)base)[a]; y = ((s32 *)base)[frame]; }
-                    x *= 3;
-                    x += y;
-                    return x >> 2;
+                    if (frame & 2) { frame >>= 2; otherIndex = frame + 1; } else { otherIndex = frame >> 2; frame = otherIndex + 1; }
+                    if (flags & TEXTURE_TRACK_S16_SAMPLES) { weightedSample = ((s16 *)base)[otherIndex]; otherSample = ((s16 *)base)[frame]; }
+                    else { weightedSample = ((s32 *)base)[otherIndex]; otherSample = ((s32 *)base)[frame]; }
+                    weightedSample *= 3;
+                    weightedSample += otherSample;
+                    return weightedSample >> 2;
                 }
                 frame >>= 2; goto average;
             }
@@ -66,17 +67,17 @@ s32 func_02122aa8(u8 *base, u32 flags, s32 offset, u32 frame) {
         }
     }
 sample:
-    if (flags & 0x10000000) return ((s16 *)base)[frame];
+    if (flags & TEXTURE_TRACK_S16_SAMPLES) return ((s16 *)base)[frame];
     return ((s32 *)base)[frame];
 average:
-    if (flags & 0x10000000) {
-        u8 *b = base;
-        base = (u8 *)((s16 *)b)[frame];
-        flags = (((s16 *)b) + frame)[1];
+    if (flags & TEXTURE_TRACK_S16_SAMPLES) {
+        u8 *samples = base;
+        base = (u8 *)((s16 *)samples)[frame];
+        flags = (((s16 *)samples) + frame)[1];
     } else {
-        s32 *p = (s32 *)base + frame;
-        base = (u8 *)p[0];
-        flags = p[1];
+        s32 *samplePair = (s32 *)base + frame;
+        base = (u8 *)samplePair[0];
+        flags = samplePair[1];
     }
     return ((s32)base + (s32)flags) >> 1;
 }
