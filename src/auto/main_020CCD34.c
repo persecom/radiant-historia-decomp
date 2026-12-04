@@ -284,27 +284,28 @@ void func_020cda64(int panelIndex, int x, int y, int depth, u8 fontSlot, void *t
 extern void *data_02155c3c;
 extern void *func_0210c594(s32, void *);
 extern void func_021167f0(void *, void *);
-u8 *func_020cdbc4(u16 arg0, u32 arg1, u16 arg2, u16 arg3, s16 arg4, s8 arg5, u16 arg6, u8 arg7, u8 mode) {
-    u8 *node = func_0210c594(0x28, data_02155c3c);
-    node[2] = 1;
-    *(u16 *)(node + 0) = arg0;
-    *(u32 *)(node + 4) = arg1;
-    *(u16 *)(node + 8) = arg2;
-    *(u16 *)(node + 0xa) = arg3;
-    *(s16 *)(node + 0xc) = arg4;
-    node[0xe] = arg5;
-    *(u16 *)(node + 0x1c) = arg6;
-    node[0x1e] = arg7;
-    *(u32 *)(node + 0x10) = 0;
-    *(u32 *)(node + 0x14) = 0;
-    *(u32 *)(node + 0x18) = 0;
-    node[3] = 0x1f;
-    if (mode == 1) {
-        func_021167f0((u8 *)data_02160238 + 0x758, node);
-    } else if (mode == 2) {
-        func_021167f0((u8 *)data_02160238 + 0x764, node);
+/* Allocate a visible numeric display node and append it to the requested save-screen list. */
+u8 *func_020cdbc4(u16 widgetId, u32 value, u16 x, u16 y, s16 z, s8 spacing, u16 font, u8 alignment, u8 mode) {
+    u8 *number = func_0210c594(SAVE_NUMBER_BYTES, data_02155c3c);
+    number[SAVE_NUMBER_VISIBLE] = 1;
+    *(u16 *)(number + SAVE_NUMBER_ID) = widgetId;
+    *(u32 *)(number + SAVE_NUMBER_VALUE) = value;
+    *(u16 *)(number + SAVE_NUMBER_X) = x;
+    *(u16 *)(number + SAVE_NUMBER_Y) = y;
+    *(s16 *)(number + SAVE_NUMBER_Z) = z;
+    number[SAVE_NUMBER_SPACING] = spacing;
+    *(u16 *)(number + SAVE_NUMBER_FONT) = font;
+    number[SAVE_NUMBER_ALIGNMENT] = alignment;
+    *(u32 *)(number + SAVE_NUMBER_OFFSET_X) = 0;
+    *(u32 *)(number + SAVE_NUMBER_OFFSET_Y) = 0;
+    *(u32 *)(number + SAVE_NUMBER_OFFSET_Z) = 0;
+    number[SAVE_NUMBER_ALPHA] = SAVE_NUMBER_ALPHA_OPAQUE;
+    if (mode == SAVE_NUMBER_MODE_1) {
+        func_021167f0((u8 *)data_02160238 + SAVE_NUMBER_LIST_1, number);
+    } else if (mode == SAVE_NUMBER_MODE_2) {
+        func_021167f0((u8 *)data_02160238 + SAVE_NUMBER_LIST_2, number);
     }
-    return node;
+    return number;
 }
 
 void *func_020cdc8c(u16 arg0, u32 mode) {
