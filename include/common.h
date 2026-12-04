@@ -3,6 +3,23 @@
 #ifndef COMMON_H
 #define COMMON_H
 
+/* Text-run storage and positioning in the field message display. */
+enum FieldMessageTextLayout {
+    FIELD_MESSAGE_RUN_STRIDE = 0x50,
+    FIELD_MESSAGE_RUN_FONT = 0x48,
+    FIELD_MESSAGE_RUN_TASK = 0x4c,
+    FIELD_MESSAGE_RUN_TEXT = 0x80,
+    FIELD_MESSAGE_RUN_STRING = 0x90,
+    FIELD_MESSAGE_TEXT_OBJECTS = 0x2c8,
+    FIELD_MESSAGE_RUN_COUNT = 0x300,
+    FIELD_MESSAGE_TEXT_WIDTH = 240,
+    FIELD_MESSAGE_TEXT_HEIGHT = 16,
+    FIELD_MESSAGE_TEXT_LEFT = 24,
+    FIELD_MESSAGE_TEXT_TOP = 82,
+    FIELD_MESSAGE_LINE_HEIGHT = 14,
+    FIELD_MESSAGE_TEXT_DEPTH = 0x26c
+};
+
 /* Rendering startup owns two allocation contexts, three views, and two fixed pools. */
 enum RenderStartupConstants {
     RENDER_ALLOCATION_CONTEXT_SIZE = 28,
