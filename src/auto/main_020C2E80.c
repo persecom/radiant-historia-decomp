@@ -303,26 +303,27 @@ void func_020c34c8(u32 *translation, s32 textureX, s32 textureY, s32 textureWidt
     *(volatile u32 *)GX_REG_MTX_POP = 1;
 }
 
-void func_020c35c4(u32 *arg0, u32 arg1, u32 arg2, u32 arg3, u32 unused, u32 arg4, u32 arg5, u16 arg6, u32 arg7) {
-    u32 v0 = arg0[0];
-    u32 v1 = arg0[1];
-    u32 v2 = arg0[2];
+/* Draw a colored, untextured quad in the XZ plane at the supplied position. */
+void func_020c35c4(u32 *position, u32 unused1, u32 unused2, u32 unused3, u32 unused4, u32 halfWidth, u32 halfDepth, u16 color, u32 unused8) {
+    u32 x = position[0];
+    u32 y = position[1];
+    u32 z = position[2];
     *(volatile u32 *)0x40004a8 = 0;
-    *(volatile u32 *)0x4000444 = 0;
-    *(volatile u32 *)0x4000470 = v0;
-    *(volatile u32 *)0x4000470 = v1;
-    *(volatile u32 *)0x4000470 = v2;
-    *(volatile u32 *)0x400046c = arg4 << 12;
-    *(volatile u32 *)0x400046c = 0x1000;
-    *(volatile u32 *)0x400046c = arg5 << 12;
-    *(volatile u32 *)0x4000500 = 1;
-    *(volatile u32 *)0x4000480 = arg6;
-    *(volatile u32 *)0x4000490 = 0x3c0003c0;
-    *(volatile u32 *)0x4000490 = 0x040003c0;
-    *(volatile u32 *)0x4000490 = 0x04000040;
-    *(volatile u32 *)0x4000490 = 0x3c000040;
-    *(volatile u32 *)0x4000504 = 0;
-    *(volatile u32 *)0x4000448 = 1;
+    *(volatile u32 *)GX_REG_MTX_PUSH = 0;
+    *(volatile u32 *)GX_REG_MTX_TRANSLATE = x;
+    *(volatile u32 *)GX_REG_MTX_TRANSLATE = y;
+    *(volatile u32 *)GX_REG_MTX_TRANSLATE = z;
+    *(volatile u32 *)GX_REG_MTX_SCALE = halfWidth << 12;
+    *(volatile u32 *)GX_REG_MTX_SCALE = GX_FIXED_ONE;
+    *(volatile u32 *)GX_REG_MTX_SCALE = halfDepth << 12;
+    *(volatile u32 *)GX_REG_BEGIN = GX_PRIMITIVE_QUADS;
+    *(volatile u32 *)GX_REG_COLOR = color;
+    *(volatile u32 *)GX_REG_VERTEX_XY = QUAD_VERTEX_RIGHT_BOTTOM;
+    *(volatile u32 *)GX_REG_VERTEX_XY = QUAD_VERTEX_RIGHT_TOP;
+    *(volatile u32 *)GX_REG_VERTEX_XY = QUAD_VERTEX_LEFT_TOP;
+    *(volatile u32 *)GX_REG_VERTEX_XY = QUAD_VERTEX_LEFT_BOTTOM;
+    *(volatile u32 *)GX_REG_END = 0;
+    *(volatile u32 *)GX_REG_MTX_POP = 1;
 }
 
 /* Create the twelve UI quad sprites from the long preset table. */
