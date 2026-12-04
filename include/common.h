@@ -120,6 +120,12 @@ enum MaterialTextureBindingLayout {
     TEXTURE_FORMAT_MASK = 0x1c000000, TEXTURE_FORMAT_COMPRESSED_4X4 = 0x14000000,
     TEXTURE_FIXED_ONE = 0x1000
 };
+/* Loaded credit CSV rows contain a numeric value, 32-byte text, and a trailing value. */
+enum CreditsEntryLayout {
+    CREDITS_ENTRY_BYTES = 40, CREDITS_ENTRY_TEXT = 4,
+    CREDITS_ENTRY_TRAILING_VALUE = 0x24,
+    CREDITS_ENTRY_COUNT = 0x74, CREDITS_ENTRY_TABLE = 0x78
+};
 enum VramUploadLayout {
     VRAM_UPLOAD_FIRST_BASE = 1,
     VRAM_UPLOAD_SECOND_BASE = 6,
