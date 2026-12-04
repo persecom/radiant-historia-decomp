@@ -2547,6 +2547,12 @@ typedef struct CampNumberResources {
     u32 paletteSize;
 } CampNumberResources;
 enum CampNumberResourceLayout { CAMP_NUMBER_RESOURCE_ALLOCATION_SIZE = 0x24 };
+/* Critical chance uses a signed unit bonus and stat, capped before an inclusive roll. */
+enum BattleCriticalLayout {
+    BATTLE_CRITICAL_UNIT_BONUS = 0x36, BATTLE_CRITICAL_STAT_DIVISOR = 30,
+    BATTLE_CRITICAL_BASE_CHANCE = 5, BATTLE_CRITICAL_CHANCE_LIMIT = 75,
+    BATTLE_CRITICAL_MAX_CHANCE = 74
+};
 enum BattleActionBatchLayout {
     BATTLE_BATCH_ACTIONS = 0x10, BATTLE_BATCH_SIDE = 0x38,
     BATTLE_BATCH_COUNT = 0x39, BATTLE_BATCH_CAPACITY = 10,
