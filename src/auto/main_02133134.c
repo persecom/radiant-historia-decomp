@@ -497,33 +497,34 @@ void func_0213395c(u8 *arg0) {
     }
 }
 
-s32 func_0213398c(u8 *arg0, s32 arg1, s32 arg2) {
-    s32 max;
-    s32 val;
-    if (arg0 == NULL) {
+s32 func_0213398c(u8 *file, s32 blockOffset, s32 origin) {
+    /* Seek in logical blocks, clamping the position to the file's bounds. */
+    s32 blockCount;
+    s32 position;
+    if (file == NULL) {
         func_021336c0(0, data_0215baa4);
         return 0;
     }
     func_02133688();
-    if (arg2 == 0) {
-        *(s32 *)(arg0 + 0x10) = arg1;
-    } else if (arg2 == 2) {
-        *(s32 *)(arg0 + 0x10) = *(s32 *)(arg0 + 0xc) + arg1;
-    } else if (arg2 == 1) {
-        *(s32 *)(arg0 + 0x10) += arg1;
+    if (origin == 0) {
+        *(s32 *)(file + 0x10) = blockOffset;
+    } else if (origin == 2) {
+        *(s32 *)(file + 0x10) = *(s32 *)(file + 0xc) + blockOffset;
+    } else if (origin == 1) {
+        *(s32 *)(file + 0x10) += blockOffset;
     }
-    max = *(s32 *)(arg0 + 0xc);
-    val = *(s32 *)(arg0 + 0x10);
-    if (val >= max) {
-        val = max;
+    blockCount = *(s32 *)(file + 0xc);
+    position = *(s32 *)(file + 0x10);
+    if (position >= blockCount) {
+        position = blockCount;
     }
-    *(s32 *)(arg0 + 0x10) = val;
-    if (val <= 0) {
-        val = 0;
+    *(s32 *)(file + 0x10) = position;
+    if (position <= 0) {
+        position = 0;
     }
-    *(s32 *)(arg0 + 0x10) = val;
+    *(s32 *)(file + 0x10) = position;
     func_02133694();
-    return *(s32 *)(arg0 + 0x10);
+    return *(s32 *)(file + 0x10);
 }
 
 s32 func_02133a1c(u8 *arg0) {
