@@ -173,23 +173,24 @@ void func_02095e34(u8 *entry) {
     } while (spriteIndex < 4);
 }
 #pragma opt_propagation on
-void func_02095f68(u8 *arg0) {
-    u8 *p;
-    if (arg0 == NULL) {
+/* Remove an entry's action overlay frame, value icon, and four digit sprites. */
+void func_02095f68(u8 *entry) {
+    u8 *spriteGroup;
+    if (entry == NULL) {
         return;
     }
-    p = *(u8 **)(arg0 + 8);
-    if ((*(u8 *)(arg0 + 0x16) & 1) == 0) {
+    spriteGroup = *(u8 **)(entry + ACTION_OVERLAY_GROUP);
+    if ((*(u8 *)(entry + ACTION_OVERLAY_FLAGS) & ACTION_OVERLAY_CREATED) == 0) {
         return;
     }
-    func_02093510(p, 0x10);
-    func_02093510(p, 0x12);
-    func_02093510(p, 7);
-    func_02093510(p, 0x77);
-    func_02093510(p, 0x78);
-    func_02093510(p, 0x79);
-    func_02093510(p, 0x7a);
-    *(u8 *)(arg0 + 0x16) &= 0xfe;
+    func_02093510(spriteGroup, 0x10);
+    func_02093510(spriteGroup, 0x12);
+    func_02093510(spriteGroup, ACTION_OVERLAY_VALUE_TAG);
+    func_02093510(spriteGroup, ACTION_OVERLAY_DIGIT_TAG);
+    func_02093510(spriteGroup, ACTION_OVERLAY_DIGIT_TAG + 1);
+    func_02093510(spriteGroup, ACTION_OVERLAY_DIGIT_TAG + 2);
+    func_02093510(spriteGroup, ACTION_OVERLAY_DIGIT_TAG + 3);
+    *(u8 *)(entry + ACTION_OVERLAY_FLAGS) &= 0xfe;
 }
 
 #pragma opt_lifetimes off
