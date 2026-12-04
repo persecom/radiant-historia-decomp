@@ -214,33 +214,34 @@ void func_02132598(void *arg0) {
 
 extern void *func_0212f038(void *,void *,u32);
 extern void *func_0212f7c0(void *,u32);
-void *func_021325d4(void *arg,s32 count,u32 *values,void *buffer,u32 size) {
-s32 i=0;
-u8 *end=(u8 *)buffer+size;
-u8 *p=(u8 *)(((u32)buffer+7)&~7);
-u8 *next;
-u8 *after;
-func_02013878(p,0,0x5c);
-next=(u8 *)(((u32)p+0x63)&~7);
-after=next+0x34;
-if(after>end) return NULL;
-*(void **)(p+4)=func_0212f038(arg,next,0x34);
-if(!*(void **)(p+4)) return NULL;
-next=(u8 *)(((u32)after+7)&~7);
-if(next+0x1250>end) {func_0212f0d4(*(void **)(p+4));return NULL;}
-*(void **)p=func_0212f7c0(next,0x1250);
-if(!*(void **)p) {func_0212f0d4(*(void **)(p+4));return NULL;}
-p[10]=count;
-*(void **)(p+0x10)=arg;
-for(;i<count;i++) *(u32 *)(p+0x14+i*4)=values[i];
-p[9]=0;
-func_02132598(p);
-*(u32 *)(p+0x4c)=0;
-*(u32 *)(p+0x50)=0;
-*(u32 *)(p+0x54)=0;
-*(u32 *)(p+0x58)=0;
-p[8]=1;
-return p;
+/* Construct an audio decoding pump and its source and decoder in caller-supplied work memory. */
+void *func_021325d4(void *inputStream, s32 streamCount, u32 *streams, void *workBuffer, u32 workSize) {
+    s32 streamIndex = 0;
+    u8 *workEnd = (u8 *)workBuffer + workSize;
+    u8 *pump = (u8 *)(((u32)workBuffer + 7) & ~7);
+    u8 *nextWork;
+    u8 *sourceEnd;
+    func_02013878(pump, 0, AUDIO_PUMP_SIZE);
+    nextWork = (u8 *)(((u32)pump + 0x63) & ~7);
+    sourceEnd = nextWork + AUDIO_PUMP_SOURCE_WORK_SIZE;
+    if (sourceEnd > workEnd) return NULL;
+    *(void **)(pump + AUDIO_PUMP_SOURCE) = func_0212f038(inputStream, nextWork, AUDIO_PUMP_SOURCE_WORK_SIZE);
+    if (!*(void **)(pump + AUDIO_PUMP_SOURCE)) return NULL;
+    nextWork = (u8 *)(((u32)sourceEnd + 7) & ~7);
+    if (nextWork + AUDIO_PUMP_DECODER_WORK_SIZE > workEnd) { func_0212f0d4(*(void **)(pump + AUDIO_PUMP_SOURCE)); return NULL; }
+    *(void **)pump = func_0212f7c0(nextWork, AUDIO_PUMP_DECODER_WORK_SIZE);
+    if (!*(void **)pump) { func_0212f0d4(*(void **)(pump + AUDIO_PUMP_SOURCE)); return NULL; }
+    pump[AUDIO_PUMP_STREAM_COUNT] = streamCount;
+    *(void **)(pump + AUDIO_PUMP_INPUT_STREAM) = inputStream;
+    for (; streamIndex < streamCount; streamIndex++) *(u32 *)(pump + AUDIO_PUMP_STREAM + streamIndex * 4) = streams[streamIndex];
+    pump[AUDIO_PUMP_STATE] = 0;
+    func_02132598(pump);
+    *(u32 *)(pump + AUDIO_PUMP_NOTIFY_CALLBACK) = 0;
+    *(u32 *)(pump + AUDIO_PUMP_NOTIFY_ARGUMENT) = 0;
+    *(u32 *)(pump + AUDIO_PUMP_OUTPUT_CALLBACK) = 0;
+    *(u32 *)(pump + AUDIO_PUMP_OUTPUT_ARGUMENT) = 0;
+    pump[AUDIO_PUMP_VALID] = 1;
+    return pump;
 }
 
 extern void func_0212f0d4(void *);
