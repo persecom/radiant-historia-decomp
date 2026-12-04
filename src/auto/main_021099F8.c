@@ -41,27 +41,28 @@ typedef struct {
 } Args_021099f8;
 
 #pragma opt_propagation off
-void func_021099f8(s16 *__restrict arg0) {
+/* Draw an untextured quad: flags, XYZ translation, XY scale and one or four RGB15 colors. */
+void func_021099f8(s16 *__restrict quad) {
     *(volatile u32 *)0x40004a8 = 0;
     *(volatile u32 *)0x4000444 = 0;
-    *(volatile s32 *)0x4000470 = arg0[1] << 12;
-    *(volatile s32 *)0x4000470 = arg0[2] << 12;
-    *(volatile s32 *)0x4000470 = arg0[3] << 12;
-    *(volatile s32 *)0x400046c = arg0[4] << 12;
-    *(volatile s32 *)0x400046c = arg0[5] << 12;
+    *(volatile s32 *)0x4000470 = quad[1] << 12;
+    *(volatile s32 *)0x4000470 = quad[2] << 12;
+    *(volatile s32 *)0x4000470 = quad[3] << 12;
+    *(volatile s32 *)0x400046c = quad[4] << 12;
+    *(volatile s32 *)0x400046c = quad[5] << 12;
     *(volatile s32 *)0x400046c = 0x1000;
     *(volatile u32 *)0x4000500 = 1;
-    if (arg0[0] & 2) {
-        *(volatile u32 *)0x4000480 = arg0[6];
+    if (quad[0] & 2) {
+        *(volatile u32 *)0x4000480 = quad[6];
         *(volatile u32 *)0x4000490 = 0;
-        *(volatile u32 *)0x4000480 = arg0[7];
+        *(volatile u32 *)0x4000480 = quad[7];
         *(volatile u32 *)0x4000490 = 0x10000;
-        *(volatile u32 *)0x4000480 = arg0[8];
+        *(volatile u32 *)0x4000480 = quad[8];
         *(volatile u32 *)0x4000490 = 0x10040;
-        *(volatile u32 *)0x4000480 = arg0[9];
+        *(volatile u32 *)0x4000480 = quad[9];
         *(volatile u32 *)0x4000490 = 0x40;
     } else {
-        *(volatile u32 *)0x4000480 = arg0[6];
+        *(volatile u32 *)0x4000480 = quad[6];
         *(volatile u32 *)0x4000490 = 0;
         *(volatile u32 *)0x4000490 = 0x10000;
         *(volatile u32 *)0x4000490 = 0x10040;
