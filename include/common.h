@@ -3306,6 +3306,16 @@ typedef struct PartySaveSlot {
     u8 pad_b3[0x128 - 0xb3];
 } PartySaveSlot;
 
+/* Touching either horizontal edge scrolls the active menu strip. */
+enum MenuEdgeScrollLayout {
+    MENU_EDGE_SCROLL_TOUCH_Y = 0x1ce, MENU_EDGE_SCROLL_OFFSET = 0x1e0,
+    MENU_EDGE_SCROLL_LEFT_ENABLED = 0x224, MENU_EDGE_SCROLL_RIGHT_ENABLED = 0x230,
+    MENU_EDGE_SCROLL_STEP = 0x238,
+    MENU_EDGE_SCROLL_LEFT_MIN = 0, MENU_EDGE_SCROLL_LEFT_MAX = 32,
+    MENU_EDGE_SCROLL_RIGHT_MIN = 230, MENU_EDGE_SCROLL_RIGHT_MAX = 262,
+    MENU_EDGE_SCROLL_TOP = -20, MENU_EDGE_SCROLL_BOTTOM = 212
+};
+
 /* Widget slide rules are copied as four halfwords to preserve the table's layout. */
 typedef struct UiSlideWidgetRule { s16 widgetId; s16 edge; } UiSlideWidgetRule;
 typedef struct UiSlideRulePairStorage { u16 halfwords[4]; } UiSlideRulePairStorage;
