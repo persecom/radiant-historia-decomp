@@ -76,29 +76,30 @@ void *func_02093278(void) {
     return ptr;
 }
 
-void func_020932a8(u16 id, s16 x, s16 y) {
-    u8 *ptr = (u8 *)func_02093658(id);
+/* Reposition a sprite group, preserving quad offsets and culling by the group origin. */
+void func_020932a8(u16 groupId, s16 x, s16 y) {
+    u8 *group = (u8 *)func_02093658(groupId);
     s16 oldX, oldY;
-    u8 *node;
-    if (ptr == NULL) {
+    u8 *quad;
+    if (group == NULL) {
         return;
     }
-    oldX = *(s16 *)(ptr + 0xc);
-    oldY = *(s16 *)(ptr + 0xe);
-    *(s16 *)(ptr + 0xc) = x;
-    *(s16 *)(ptr + 0xe) = y;
-    node = *(u8 **)(ptr + 0x20);
-    while (node != NULL) {
-        s16 dx = (s16)(oldX - *(s32 *)(node + 8));
-        s16 dy = (s16)(oldY - *(s32 *)(node + 0xc));
-        *(s32 *)(node + 8) = x - dx;
-        *(s32 *)(node + 0xc) = y - dy;
-        if (x > -64 && x < 256 && y > -32 && y < 192) {
-            func_020f5114(node, 1);
+    oldX = *(s16 *)(group + UI_SPRITE_GROUP_X);
+    oldY = *(s16 *)(group + UI_SPRITE_GROUP_Y);
+    *(s16 *)(group + UI_SPRITE_GROUP_X) = x;
+    *(s16 *)(group + UI_SPRITE_GROUP_Y) = y;
+    quad = *(u8 **)(group + UI_SPRITE_GROUP_QUADS);
+    while (quad != NULL) {
+        s16 offsetX = (s16)(oldX - *(s32 *)(quad + UI_GROUP_QUAD_X));
+        s16 offsetY = (s16)(oldY - *(s32 *)(quad + UI_GROUP_QUAD_Y));
+        *(s32 *)(quad + UI_GROUP_QUAD_X) = x - offsetX;
+        *(s32 *)(quad + UI_GROUP_QUAD_Y) = y - offsetY;
+        if (x > -64 && x < UI_GROUP_SCREEN_WIDTH && y > -32 && y < UI_GROUP_SCREEN_HEIGHT) {
+            func_020f5114(quad, 1);
         } else {
-            func_020f5114(node, 0);
+            func_020f5114(quad, 0);
         }
-        node = *(u8 **)(node + 0x50);
+        quad = *(u8 **)(quad + UI_GROUP_QUAD_NEXT);
     }
 }
 
