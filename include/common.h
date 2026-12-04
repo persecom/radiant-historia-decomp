@@ -794,6 +794,13 @@ enum SevenEntryMenuLayout {
     SEVEN_MENU_ENTRY_COUNT = 7, SEVEN_MENU_ROW_STEP = 25
 };
 /* ID-keyed field-node list and its ten-entry distinct-ID scratch table. */
+/* Circular field regions use fixed-point X/Z centers and an integer radius. */
+enum FieldRadiusRegionLayout {
+    FIELD_RADIUS_REGION_LIST = 0xdc,
+    FIELD_RADIUS_REGION_X = 0, FIELD_RADIUS_REGION_Z = 4,
+    FIELD_RADIUS_REGION_RADIUS = 8, FIELD_RADIUS_REGION_NEXT = 0x10,
+    FIELD_RADIUS_REGION_FX_SHIFT = 12
+};
 enum FieldNodeListLayout {
     FIELD_NODE_LIST_HEAD = 0x48, FIELD_NODE_NEXT = 0x24,
     FIELD_NODE_DISTINCT_CAPACITY = 10
