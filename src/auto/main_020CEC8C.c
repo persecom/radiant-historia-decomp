@@ -213,18 +213,19 @@ s32 func_020cf284(void) {
 }
 
 void func_020cf3b4(void) {
-    u8 i;
-    u8 *src;
-    void **pp1;
-    void **pp2;
-    for (i = 0; i < 3; i++) {
-        src = func_020bd438(i);
-        func_020bd2fc(i, *(u16 *)src, *(u8 *)(src + 2), *(u8 *)(src + 3));
+    /* Save frontline party slots, formation selection and field state before writing a save. */
+    u8 slot;
+    u8 *partySlot;
+    void **runtimeState;
+    void **saveState;
+    for (slot = 0; slot < PARTY_SLOT_FRONTLINE_COUNT; slot++) {
+        partySlot = func_020bd438(slot);
+        func_020bd2fc(slot, *(u16 *)partySlot, *(u8 *)(partySlot + PARTY_SLOT_CHARACTER_INDEX), *(u8 *)(partySlot + PARTY_SLOT_OVERRIDE_CHARACTER_ID));
     }
-    pp1 = &data_02160204;
-    pp2 = &data_02160078;
-    *(s16 *)((u8 *)*pp2 + 0x30) = *(s16 *)((u8 *)*pp1 + 0xf6);
-    *(u16 *)((u8 *)*pp2 + 0x20) = *(u16 *)((u8 *)*pp1 + 0x14a);
+    runtimeState = &data_02160204;
+    saveState = &data_02160078;
+    *(s16 *)((u8 *)*saveState + FIELD_SAVE_SELECTED_FORMATION) = *(s16 *)((u8 *)*runtimeState + BATTLE_FORMATION_SELECTED_ID);
+    *(u16 *)((u8 *)*saveState + FIELD_SAVE_FIELD_ID) = *(u16 *)((u8 *)*runtimeState + FIELD_RUNTIME_FIELD_ID);
     func_020bd8c8();
 }
 
