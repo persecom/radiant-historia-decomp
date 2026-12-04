@@ -16,4 +16,10 @@ enum ScreenTextureConfigWord {
     SCREEN_TEXTURE_UNK_10 = 4,
     SCREEN_TEXTURE_CONFIG_SIZE = 0x14
 };
+/* Resource nodes own a texture/palette allocation pair; callback list entries are embedded. */
+enum ScreenTextureRendererLayout {
+    SCREEN_TEXTURE_DRAW_CALLBACK = 0x14,
+    SCREEN_TEXTURE_RESOURCE_LIST = 0x28,
+    SCREEN_TEXTURE_QUAD_LIST = 0x34
+};
 #endif
