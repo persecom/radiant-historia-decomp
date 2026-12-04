@@ -250,29 +250,30 @@ arg1=(u8 *)arg1+chunk;arg2+=chunk;arg3-=chunk;
 func_0201076c();func_02010f58();data_02145c1c=cached_page;return ret;
 }
 #pragma pop
+/* Advance the ROM DMA by one page, then stop the transfer and invoke its completion callback. */
 void func_020109f4(void) {
-    u32 *p = *(u32 **)(data_0215f760 + 8);
-    if (p == NULL) {
+    u32 *request = *(u32 **)(data_0215f760 + CARD_DMA_ACTIVE_REQUEST);
+    if (request == NULL) {
         return;
     }
-    p[3] += 0x200;
-    p[4] += 0x200;
-    p[5] -= 0x200;
-    if (p[5] != 0) {
-        func_02010738(p[3]);
+    request[CARD_DMA_REQUEST_SOURCE] += CARD_DMA_PAGE_BYTES;
+    request[CARD_DMA_REQUEST_DESTINATION] += CARD_DMA_PAGE_BYTES;
+    request[CARD_DMA_REQUEST_REMAINING] -= CARD_DMA_PAGE_BYTES;
+    if (request[CARD_DMA_REQUEST_REMAINING] != 0) {
+        func_02010738(request[CARD_DMA_REQUEST_SOURCE]);
         return;
     }
     {
-        void (**fn)(u32) = *(void (***)(u32))(data_0215f120 + 0x50c);
-        fn[1](*(u32 *)(data_0215f120 + 0x508));
+        void (**dmaOperations)(u32) = *(void (***)(u32))(data_0215f120 + CARD_READ_DMA_OPERATIONS);
+        dmaOperations[CARD_DMA_OPERATION_STOP](*(u32 *)(data_0215f120 + CARD_READ_DMA_CHANNEL));
     }
-    func_020059e4(0x80000);
-    func_02005a14(0x80000);
-    *(u32 **)(data_0215f760 + 8) = NULL;
+    func_020059e4(CARD_TRANSFER_IRQ_MASK);
+    func_02005a14(CARD_TRANSFER_IRQ_MASK);
+    *(u32 **)(data_0215f760 + CARD_DMA_ACTIVE_REQUEST) = NULL;
     func_0201076c();
     func_02010f58();
-    if (p[1] != 0) {
-        ((void (*)(u32))p[1])(p[2]);
+    if (request[CARD_DMA_REQUEST_CALLBACK] != 0) {
+        ((void (*)(u32))request[CARD_DMA_REQUEST_CALLBACK])(request[CARD_DMA_REQUEST_CALLBACK_ARGUMENT]);
     }
 }
 
