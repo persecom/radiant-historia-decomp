@@ -262,27 +262,28 @@ s32 func_02133440(void *fileName) {
     return 0;
 }
 
-s32 func_02133500(void *arg0) {
-    s32 ret;
-    void *p;
-    s32 (*cb)(void *, s32, s32, s32);
+/* Query a native file's byte size through its CVFS device command callback. */
+s32 func_02133500(void *fileHandle) {
+    s32 fileSize;
+    void *deviceInterface;
+    CvFsCommandCallback command;
 
-    if (arg0 == NULL) {
+    if (fileHandle == NULL) {
         func_02132ca0(data_0215b930);
         return -1;
     }
 
-    ret = 0x7fffffff;
-    p = *(void **)arg0;
-    cb = *(s32 (**)(void *, s32, s32, s32))((u8 *)p + 0x60);
-    if (cb != NULL) {
-        ret = cb(*(void **)((u8 *)arg0 + 4), 0x12c, 0, 0);
-        if (ret == -1) {
+    fileSize = CVFS_UNKNOWN_FILE_SIZE;
+    deviceInterface = *(void **)fileHandle;
+    command = *(CvFsCommandCallback *)((u8 *)deviceInterface + CVFS_COMMAND_CALLBACK_OFFSET);
+    if (command != NULL) {
+        fileSize = command(*(void **)((u8 *)fileHandle + CVFS_NATIVE_HANDLE_OFFSET), CVFS_COMMAND_GET_FILE_SIZE, 0, 0);
+        if (fileSize == -1) {
             func_02132ca0(data_0215b960);
             return -1;
         }
     }
-    return ret;
+    return fileSize;
 }
 
 void func_02133578(void *arg0, void *arg1) {
