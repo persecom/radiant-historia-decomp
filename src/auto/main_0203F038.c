@@ -216,36 +216,37 @@ void func_0203faf4(void) {
     }
 }
 
-void *func_0203fb58(void *arg0, u16 arg1) {
-    void *result;
-    u8 *p1;
-    u8 *p2;
-    void *second;
+void *func_0203fb58(void *request, u16 textureId) {
+    void *loadResult;
+    u8 *texture;
+    u8 *listNode;
+    void *paletteName;
 
-    p1 = func_0210c594(0x1c, data_02155c3c);
-    p2 = func_0210c594(0x10, data_02155c3c);
-    second = *(void **)((u8 *)arg0 + 4);
-    if (second == NULL) {
-        result = func_0203be60(p1, *(void **)arg0, *(void **)arg0);
+    /* Load a texture/palette pair and register its dimensions, format, and lookup ID. */
+    texture = func_0210c594(TEXTURE_RESOURCE_BYTES, data_02155c3c);
+    listNode = func_0210c594(TEXTURE_RESOURCE_NODE_BYTES, data_02155c3c);
+    paletteName = *(void **)((u8 *)request + 4);
+    if (paletteName == NULL) {
+        loadResult = func_0203be60(texture, *(void **)request, *(void **)request);
     } else {
-        result = func_0203be60(p1, *(void **)arg0, second);
+        loadResult = func_0203be60(texture, *(void **)request, paletteName);
     }
-    if (result != NULL) {
-        *(s32 *)(p1 + 0x10) = *(s32 *)((u8 *)arg0 + 0x8);
-        *(s32 *)(p1 + 0x14) = *(s32 *)((u8 *)arg0 + 0xc);
-        *(s32 *)(p1 + 0x18) = *(s32 *)((u8 *)arg0 + 0x10);
-        *(void **)p2 = p1;
-        *(u16 *)(p2 + 0x4) = arg1;
-        func_021167f0(&data_021600a0->unk28, p2);
+    if (loadResult != NULL) {
+        *(s32 *)(texture + TEXTURE_RESOURCE_WIDTH_SHIFT) = *(s32 *)((u8 *)request + TEXTURE_REQUEST_WIDTH_SHIFT);
+        *(s32 *)(texture + TEXTURE_RESOURCE_HEIGHT_SHIFT) = *(s32 *)((u8 *)request + TEXTURE_REQUEST_HEIGHT_SHIFT);
+        *(s32 *)(texture + TEXTURE_RESOURCE_FORMAT) = *(s32 *)((u8 *)request + TEXTURE_REQUEST_FORMAT);
+        *(void **)listNode = texture;
+        *(u16 *)(listNode + TEXTURE_RESOURCE_NODE_ID) = textureId;
+        func_021167f0(&data_021600a0->unk28, listNode);
     } else {
-        if (p1 != NULL) {
-            func_0210c5dc(p1);
+        if (texture != NULL) {
+            func_0210c5dc(texture);
         }
-        if (p2 != NULL) {
-            func_0210c5dc(p2);
+        if (listNode != NULL) {
+            func_0210c5dc(listNode);
         }
     }
-    return result;
+    return loadResult;
 }
 
 void func_0203fc18(u16 arg0) {
