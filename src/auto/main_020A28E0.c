@@ -1,5 +1,6 @@
 /* 25 functions from 0x020A28E0 to 0x020A3814 (main), found by ds-decomp. */
 #include "common.h"
+#include "time_move_event.h"
 typedef struct {u32 words[156];} Table_020a3244;
 extern const Table_020a3244 data_021430e0;
 extern u8 data_0214e304[],data_0214f1f0[],data_0214fd14[],data_0214fcf8[],data_0214fcdc[],data_0214fcc0[],data_0214fca4[],data_0214fd30[],data_0214fd4c[],data_0214fd68[],data_0214fd84[],data_02149d64[],data_02149e18[],data_0214d508[],data_02149da0[],data_02149dc8[],data_0214eb24[],data_0214d738[],data_0214dff8[],data_0214da1c[],data_0214e624[],data_0214dd00[],data_0214d3e0[],data_0214d430[],data_0214d490[],data_02149df0[],data_02149d78[],data_0214fda0[],data_0214fdb8[],data_0214fdd0[],data_0214fde8[],data_0214fe00[];
@@ -103,32 +104,33 @@ void func_020a2a50(void) {
 }
 
 void func_020a2a98(void) {
+/* Load time-move event parameters and merge their two saved completion flags. */
 u8 path[32];
-u8 *base=(u8 *)data_021600b0[0];
-u8 *node;
+u8 *timeMove=(u8 *)data_021600b0[0];
+u8 *event;
 void *file;
-u32 id;
+u32 eventId;
 func_02005e80(path,data_02148aec);
-node=*(u8 **)(base+0x140);
-while(node){
+event=*(u8 **)(timeMove+TIME_MOVE_EVENT_LIST);
+while(event){
 file=func_021092d8(path);
-if(func_02092ab0(file,*(u16 *)node)!=-1){
-*(u16 *)(node+2)=func_02092994(file,0);
-*(u16 *)(node+4)=func_02092994(file,0);
-*(u16 *)(node+6)=func_02092994(file,0);
-*(u16 *)(node+8)=func_02092994(file,0);
-*(u16 *)(node+10)=func_02092994(file,0);
-*(u16 *)(node+14)=func_02092994(file,0);
-*(u16 *)(node+16)=func_02092994(file,0);
-*(u16 *)(node+18)=func_02092994(file,0);
-*(u16 *)(node+20)=func_02092994(file,0);
-id=*(u16 *)node;
-if(func_020bdba0((u16)((id>=65 && id<=75)?id+0x480:id+0x11f))==1) node[12]|=1;
-id=*(u16 *)node;
-if(func_020bdba0((u16)((id>=65 && id<=75)?id+0x4e0:id+0x15f))==1) node[12]|=2;
+if(func_02092ab0(file,*(u16 *)event)!=-1){
+*(u16 *)(event+2)=func_02092994(file,0);
+*(u16 *)(event+4)=func_02092994(file,0);
+*(u16 *)(event+6)=func_02092994(file,0);
+*(u16 *)(event+8)=func_02092994(file,0);
+*(u16 *)(event+10)=func_02092994(file,0);
+*(u16 *)(event+14)=func_02092994(file,0);
+*(u16 *)(event+16)=func_02092994(file,0);
+*(u16 *)(event+18)=func_02092994(file,0);
+*(u16 *)(event+20)=func_02092994(file,0);
+eventId=*(u16 *)event;
+if(func_020bdba0((u16)((eventId>=65 && eventId<=75)?eventId+0x480:eventId+0x11f))==1) event[TIME_MOVE_EVENT_FLAGS]|=1;
+eventId=*(u16 *)event;
+if(func_020bdba0((u16)((eventId>=65 && eventId<=75)?eventId+0x4e0:eventId+0x15f))==1) event[TIME_MOVE_EVENT_FLAGS]|=2;
 }
 if(file) func_021093b0(file);
-node=*(u8 **)(node+28);
+event=*(u8 **)(event+TIME_MOVE_EVENT_NEXT);
 }
 }
 
