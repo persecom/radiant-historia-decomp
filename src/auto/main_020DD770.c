@@ -467,22 +467,23 @@ void func_020de29c(void) {
     func_020de404();
 }
 
-void *func_020de2a8(u8 *arg0, u16 arg1, u8 arg2) {
-    u8 *node = func_020de33c(arg0, arg1, arg2);
+/* Add one item reward, saturating its quantity and the distinct-item count at 99. */
+void *func_020de2a8(u8 *rewards, u16 itemId, u8 kind) {
+    u8 *node = func_020de33c(rewards, itemId, kind);
     if (node != NULL) {
-        *(volatile u16 *)(node + 0xa) = *(volatile u16 *)(node + 0xa) + 1;
-        if (*(volatile u16 *)(node + 0xa) >= 99) {
-            *(volatile u16 *)(node + 0xa) = 99;
+        *(volatile u16 *)(node + ITEM_REWARD_COUNT) = *(volatile u16 *)(node + ITEM_REWARD_COUNT) + 1;
+        if (*(volatile u16 *)(node + ITEM_REWARD_COUNT) >= ITEM_REWARD_COUNT_MAX) {
+            *(volatile u16 *)(node + ITEM_REWARD_COUNT) = ITEM_REWARD_COUNT_MAX;
         }
     } else {
-        node = func_0210c594(0x10, data_02155c3c);
-        *(u16 *)(node + 0x8) = arg1;
-        *(u8 *)(node + 0xc) = arg2;
-        *(u16 *)(node + 0xa) = 1;
-        func_021167f0(arg0, node);
-        *(volatile u16 *)(arg0 + 0xc) = *(volatile u16 *)(arg0 + 0xc) + 1;
-        if (*(volatile u16 *)(arg0 + 0xc) >= 99) {
-            *(volatile u16 *)(arg0 + 0xc) = 99;
+        node = func_0210c594(ITEM_REWARD_NODE_SIZE, data_02155c3c);
+        *(u16 *)(node + ITEM_REWARD_ID) = itemId;
+        *(u8 *)(node + ITEM_REWARD_KIND) = kind;
+        *(u16 *)(node + ITEM_REWARD_COUNT) = 1;
+        func_021167f0(rewards, node);
+        *(volatile u16 *)(rewards + ITEM_REWARD_DISTINCT_COUNT) = *(volatile u16 *)(rewards + ITEM_REWARD_DISTINCT_COUNT) + 1;
+        if (*(volatile u16 *)(rewards + ITEM_REWARD_DISTINCT_COUNT) >= ITEM_REWARD_COUNT_MAX) {
+            *(volatile u16 *)(rewards + ITEM_REWARD_DISTINCT_COUNT) = ITEM_REWARD_COUNT_MAX;
         }
     }
     return node;
