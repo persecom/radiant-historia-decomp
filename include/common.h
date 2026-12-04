@@ -5,6 +5,15 @@
 
 /* Expandable-heap block headers use FR/UD signatures and packed allocation attributes. */
 /* Eight text slots share update and draw registrations in the numeric overlay. */
+/* Battle-grid icon nodes hold world X/Z and a one-based icon selector. */
+enum BattleGridIconLayout {
+    BATTLE_GRID_ICON_CELL_COUNT = 9,
+    BATTLE_GRID_ICON_X = 4, BATTLE_GRID_ICON_Z = 12,
+    BATTLE_GRID_ICON_KIND = 0x38,
+    BATTLE_GRID_ICONS_HIDDEN = 0x15c,
+    BATTLE_GRID_ICON_HEIGHT = 0x24000
+};
+
 enum NumericOverlayLayout {
     NUMERIC_OVERLAY_SIZE = 0x304, NUMERIC_OVERLAY_SLOT_COUNT = 8,
     NUMERIC_OVERLAY_SLOT_STRIDE = 0x50,
