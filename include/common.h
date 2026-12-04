@@ -1770,6 +1770,17 @@ enum FieldMenuTextLayout {
     FIELD_MENU_TEXT_RIGHT = 1,
     FIELD_MENU_TEXT_CENTER = 2
 };
+/* Stream-player control flags and volume controls; unconfirmed fields retain offset names. */
+typedef struct SoundStreamPlayerState {
+    u8 unk_000[0x118];
+    s32 active:1; s32 playing:1; s32 startPending:1; s32 stopAfterFade:1;
+    s32 unk_11c, unk_120;
+    u8 unk_124[0x30];
+    void **handle;
+    s32 unk_158, volume, initialVolume, appliedDecibels;
+    u8 unk_168[0x14];
+} SoundStreamPlayerState;
+enum SoundStreamUpdateConstants { SOUND_STREAM_PLAYER_COUNT = 4, SOUND_STREAM_VOLUME_FADE_OFFSET = 0xf0 };
 /* Texture rotation keys store signed sine then cosine in one packed word. */
 typedef struct TextureRotationKey { s16 sine, cosine; } TextureRotationKey;
 enum TextureAnimationTrackFlags {
