@@ -2,6 +2,22 @@
  * in new headers next to it. */
 #ifndef COMMON_H
 #define COMMON_H
+/* NitroSDK ARM9 thread/context offsets; stacks grow down from stackBottom. */
+enum OSThreadLayout {
+    OS_THREAD_ARGUMENT = 4, OS_THREAD_RETURN = 0x3c,
+    OS_THREAD_STATE = 0x64, OS_THREAD_NEXT = 0x68,
+    OS_THREAD_ID = 0x6c, OS_THREAD_PRIORITY = 0x70,
+    OS_THREAD_SUSPEND_COUNT = 0x74, OS_THREAD_QUEUE = 0x78,
+    OS_THREAD_QUEUE_PREV = 0x7c, OS_THREAD_QUEUE_NEXT = 0x80,
+    OS_THREAD_MUTEX_HEAD = 0x84, OS_THREAD_MUTEX_TAIL = 0x88,
+    OS_THREAD_MUTEX = 0x8c, OS_THREAD_STACK_TOP = 0x90,
+    OS_THREAD_STACK_BOTTOM = 0x94, OS_THREAD_STACK_WARNING = 0x98,
+    OS_THREAD_ALARM = 0x9c, OS_THREAD_USER_PARAMETER = 0xa0,
+    OS_THREAD_JOIN_QUEUE = 0xa4, OS_THREAD_SPECIFIC = 0xb0,
+    OS_THREAD_DESTRUCTOR = 0xb4
+};
+#define OS_THREAD_STACK_BOTTOM_MAGIC 0xfddb597d
+#define OS_THREAD_STACK_TOP_MAGIC 0x7bf9dd5b
 /* Field overlay widgets own optional text resources and an embedded printer task. */
 enum FieldOverlayWidgetLayout {
     FIELD_OVERLAY_WIDGET_LIST = 0, FIELD_OVERLAY_SECOND_WIDGET_LIST = 0xc,
