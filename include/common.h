@@ -1226,6 +1226,14 @@ enum MenuSelectedEntryLayout {
     MENU_ENTRY_SHOW_BANNER = 0x40, MENU_ENTRY_SHOW_EXTRA = 0x80,
     UI_QUAD_BODY_WORDS = 9
 };
+/* Camera-follow state stores an anchor position and an optional locked yaw. */
+enum CameraFollowStateOffset {
+    CAMERA_FOLLOW_ANCHOR_X = 0xa0,
+    CAMERA_FOLLOW_ANCHOR_Y = 0xa4,
+    CAMERA_FOLLOW_ANCHOR_Z = 0xa8,
+    CAMERA_FOLLOW_LOCKED_YAW = 0xd4,
+    CAMERA_FOLLOW_FREE_YAW = 0xd8
+};
 enum UiTexturedQuadWord {
     UI_QUAD_FLAGS = 0, UI_QUAD_SOURCE_X = 1, UI_QUAD_SOURCE_Y = 2,
     UI_QUAD_WIDTH = 3, UI_QUAD_HEIGHT = 4,
