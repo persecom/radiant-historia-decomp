@@ -15,6 +15,15 @@ enum StreamChunkBufferLayout {
  STREAM_CHUNK_CAPACITY = 0x18, STREAM_CHUNK_ERROR_CALLBACK = 0x1c,
  STREAM_CHUNK_ERROR_CONTEXT = 0x20, STREAM_CHUNK_INVALID_MODE = -3
 };
+/* Equipment character-name label slides from x=256 to x=90 in ten ticks. */
+enum EquipmentNameLabelLayout {
+    EQUIPMENT_NAME_X = 0x50e4, EQUIPMENT_NAME_FLAGS = 0x50f8,
+    EQUIPMENT_NAME_SLIDE_TICK = 0x50fa, EQUIPMENT_NAME_SLIDING = 8,
+    EQUIPMENT_NAME_START_X = 256, EQUIPMENT_NAME_SLIDE_DELTA = -166,
+    EQUIPMENT_NAME_SLIDE_FRAMES = 10, EQUIPMENT_NAME_Y_FX = 0x23000,
+    EQUIPMENT_NAME_SLOT = 11, EQUIPMENT_NAME_DEPTH = 20,
+    EQUIPMENT_NAME_MESSAGE_BANK = 4
+};
 /* Paired character sprites in the equipment menu and their slide-in state. */
 enum EquipmentPortraitLayout {
  EQUIPMENT_PORTRAIT_LEFT = 0x5564, EQUIPMENT_PORTRAIT_RIGHT = 0x5568,
