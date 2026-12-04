@@ -85,37 +85,38 @@ extern void func_02107a44(s32, s32);
 extern void func_02107a7c(s32);
 #pragma push
 #pragma opt_propagation off
+/* Initialize main/sub 2D render surfaces and attach each to its renderer. */
 void func_02107938(void)
 {
-  u8 *s0;
-  u8 (*new_var)[72];
+  u8 *mainRenderer;
+  u8 (*mainSurface)[SCREEN_SURFACE_SIZE];
   func_02119d48(data_021610c0);
-  new_var = &data_021610c0;
+  mainSurface = &data_021610c0;
   func_02119d48(data_02161108);
   {
-    u32 sp8[2] = {0, 0};
-    *((u32 *) (data_021610c0 + 0x0)) = 0;
-    *((u32 *) ((*new_var) + 0x8)) = 0x100000;
-    *((u32 *) ((*new_var) + 0x4)) = 0;
-    *((u32 *) ((*new_var) + 0xc)) = 0xc0000;
-    *((void **) (data_021610c0 + 0x28)) = (void *) func_02107a24;
-    *((void **) (data_021610c0 + 0x2c)) = (void *) func_02107a64;
-    *((u32 *) (data_02161108 + 0x0)) = 0;
-    *((u32 *) (data_02161108 + 0x8)) = 0x100000;
-    *((u32 *) (data_02161108 + 0x4)) = 0;
-    *((u32 *) ((*new_var) + 0x14)) = 1;
-    *((u32 *) (data_02161108 + 0xc)) = 0xc0000;
-    s0 = data_02161230;
-    *((void **) (data_02161108 + 0x28)) = (void *) func_02107a44;
-    *((void **) (data_02161108 + 0x2c)) = (void *) func_02107a7c;
+    u32 mainOrigin[2] = {0, 0};
+    *((u32 *) (data_021610c0 + SCREEN_SURFACE_X)) = 0;
+    *((u32 *) ((*mainSurface) + SCREEN_SURFACE_WIDTH)) = SCREEN_WIDTH_FX;
+    *((u32 *) ((*mainSurface) + SCREEN_SURFACE_Y)) = 0;
+    *((u32 *) ((*mainSurface) + SCREEN_SURFACE_HEIGHT)) = SCREEN_HEIGHT_FX;
+    *((void **) (data_021610c0 + SCREEN_SURFACE_OAM_CALLBACK)) = (void *) func_02107a24;
+    *((void **) (data_021610c0 + SCREEN_SURFACE_AFFINE_CALLBACK)) = (void *) func_02107a64;
+    *((u32 *) (data_02161108 + SCREEN_SURFACE_X)) = 0;
+    *((u32 *) (data_02161108 + SCREEN_SURFACE_WIDTH)) = SCREEN_WIDTH_FX;
+    *((u32 *) (data_02161108 + SCREEN_SURFACE_Y)) = 0;
+    *((u32 *) ((*mainSurface) + SCREEN_SURFACE_TARGET)) = SCREEN_TARGET_MAIN;
+    *((u32 *) (data_02161108 + SCREEN_SURFACE_HEIGHT)) = SCREEN_HEIGHT_FX;
+    mainRenderer = data_02161230;
+    *((void **) (data_02161108 + SCREEN_SURFACE_OAM_CALLBACK)) = (void *) func_02107a44;
+    *((void **) (data_02161108 + SCREEN_SURFACE_AFFINE_CALLBACK)) = (void *) func_02107a7c;
     {
-      u32 sp0[2] = {0, 0};
-      *((u32 *) (data_02161108 + 0x14)) = 2;
-      func_02119c80(s0);
+      u32 subOrigin[2] = {0, 0};
+      *((u32 *) (data_02161108 + SCREEN_SURFACE_TARGET)) = SCREEN_TARGET_SUB;
+      func_02119c80(mainRenderer);
       func_02119c80(data_02161198);
-      func_02119d38(s0, *new_var);
+      func_02119d38(mainRenderer, *mainSurface);
       func_02119d38(data_02161198, data_02161108);
-      *((s32 *) (s0 + 0x80)) = -0x1000;
+      *((s32 *) (mainRenderer + SCREEN_RENDERER_Z)) = -0x1000;
     }
   }
 }
