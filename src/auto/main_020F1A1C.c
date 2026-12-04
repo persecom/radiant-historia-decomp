@@ -241,21 +241,22 @@ extern void func_020f4870(void);
 extern void *func_0210a4cc(void);
 extern void *func_0210a7b4(void);
 extern void func_020f4860(void *);
-BOOL func_020f2104(void *arg0, s32 arg1, s32 arg2, void *arg3) {
-    char buf[0x100];
-    void *sp4 = NULL;
-    s32 sp0;
-    s32 r4;
+/* Load an NCLR palette, apply optional bank patches, then upload it to palette VRAM. */
+BOOL func_020f2104(void *paletteProxy, s32 resourceName, s32 vramTarget, void *patchList) {
+    char path[PALETTE_PATCH_PATH_BYTES];
+    void *paletteData = NULL;
+    s32 fileSize;
+    s32 fileAllocation;
 
-    func_02005e80(buf, (const char *)data_02151dd8, arg1);
-    r4 = func_0210ab44(&sp4, buf, &sp0);
-    if (r4 == 0) {
+    func_02005e80(path, (const char *)data_02151dd8, resourceName);
+    fileAllocation = func_0210ab44(&paletteData, path, &fileSize);
+    if (fileAllocation == 0) {
         return 0;
     }
-    if (arg3 != NULL) {
-        func_020f242c(sp4, arg3);
+    if (patchList != NULL) {
+        func_020f242c(paletteData, patchList);
     }
-    if (func_0210aee0(arg0, sp4, arg2, r4) == 0) {
+    if (func_0210aee0(paletteProxy, paletteData, vramTarget, fileAllocation) == 0) {
         return 0;
     }
     return 1;
