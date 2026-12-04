@@ -287,30 +287,30 @@ void func_0200dbe4(const s16 *arg0)
 #pragma pop
 s32 func_0200a6e4(s32,u32,s32);
 #pragma opt_propagation off
-void func_0200dcd4(u32 arg0,u32 arg1,void *arg2,u32 arg3) {
- u32 i;
- s32 state;
- u8 ok;
- 
- ((State0200dcd4 *)data_0215f000)->entries=arg2;
- ((State0200dcd4 *)data_0215f000)->f10=0;
- ((State0200dcd4 *)data_0215f000)->f12=arg1;
- ((State0200dcd4 *)data_0215f000)->count=arg3;
- for(i=0;i<arg3;i++) {
- *(u16 *)(((State0200dcd4 *)data_0215f000)->entries+i*8+4)=0;
- }
- state=func_02008128();
- ok=Send0200dcd4(arg0,arg1);
- if(!ok) {
- func_0200813c(state);
- ((State0200dcd4 *)data_0215f000)->f38 = 2 | ((State0200dcd4 *)data_0215f000)->f38;
- if(((State0200dcd4 *)data_0215f000)->callback)
- (((State0200dcd4 *)data_0215f000)->callback)(1,4,0);
- } else {
- ((State0200dcd4 *)data_0215f000)->f3a = 2 | ((State0200dcd4 *)data_0215f000)->f3a;
- ((State0200dcd4 *)data_0215f000)->f38 = 0xfffd & ((State0200dcd4 *)data_0215f000)->f38;
- func_0200813c(state);
- }
+/* Clear the touch sample ring and request automatic ARM7 sampling through the FIFO. */
+void func_0200dcd4(u32 samplingInterval, u32 samplingFrequency, void *sampleBuffer, u32 sampleCount) {
+    u32 sample;
+    s32 interruptState;
+    u8 sent;
+    ((TPTouchState *)data_0215f000)->samples = sampleBuffer;
+    ((TPTouchState *)data_0215f000)->sampleIndex = 0;
+    ((TPTouchState *)data_0215f000)->samplingFrequency = samplingFrequency;
+    ((TPTouchState *)data_0215f000)->sampleCount = sampleCount;
+    for (sample = 0; sample < sampleCount; sample++) {
+        *(u16 *)((u8 *)((TPTouchState *)data_0215f000)->samples + sample * 8 + 4) = 0;
+    }
+    interruptState = func_02008128();
+    sent = Send0200dcd4(samplingInterval, samplingFrequency);
+    if (!sent) {
+        func_0200813c(interruptState);
+        ((TPTouchState *)data_0215f000)->errorFlags = 2 | ((TPTouchState *)data_0215f000)->errorFlags;
+        if (((TPTouchState *)data_0215f000)->callback)
+            (((TPTouchState *)data_0215f000)->callback)(TP_COMMAND_AUTO_START, TP_RESULT_FIFO_ERROR, 0);
+    } else {
+        ((TPTouchState *)data_0215f000)->busyFlags = 2 | ((TPTouchState *)data_0215f000)->busyFlags;
+        ((TPTouchState *)data_0215f000)->errorFlags = 0xfffd & ((TPTouchState *)data_0215f000)->errorFlags;
+        func_0200813c(interruptState);
+    }
 }
 
 /* Combine recent automatic touch samples until both coordinates are valid or touch is released. */
