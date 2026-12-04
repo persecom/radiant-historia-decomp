@@ -155,28 +155,29 @@ void func_02108bb8(u32 arg0, u32 arg1, u32 arg2) {
     func_02125b78(*ptr);
 }
 
-void func_02108c24(u32 arg0, s32 arg1) {
-    u32 *ptr = NULL;
-    if (arg0 == 0) {
-        ptr = &data_021624f8->primary_player;
-    } else if (arg0 == 1) {
-        ptr = &data_021624f8->secondary_player;
+/* Pause or resume an allocated ADX music channel and record its pause state. */
+void func_02108c24(u32 channel, s32 playing) {
+    u32 *playerHandle = NULL;
+    if (channel == 0) {
+        playerHandle = &data_021624f8->primary_player;
+    } else if (channel == 1) {
+        playerHandle = &data_021624f8->secondary_player;
     }
-    if (arg0 >= 2) {
+    if (channel >= ADX_MUSIC_PLAYER_COUNT) {
         return;
     }
-    if (ptr == NULL) {
+    if (playerHandle == NULL) {
         return;
     }
-    if (data_021624f8->flags[arg0] & 8) {
+    if (data_021624f8->flags[channel] & ADX_MUSIC_PLAYER_RELEASED) {
         return;
     }
-    if (arg1 == 0) {
-        func_02125bd4(*ptr, 1);
-        data_021624f8->flags[arg0] |= 4;
+    if (playing == 0) {
+        func_02125bd4(*playerHandle, 1);
+        data_021624f8->flags[channel] |= ADX_MUSIC_PLAYER_PAUSED;
     } else {
-        func_02125bd4(*ptr, 0);
-        data_021624f8->flags[arg0] &= 0xfb;
+        func_02125bd4(*playerHandle, 0);
+        data_021624f8->flags[channel] &= ADX_MUSIC_CLEAR_PAUSED_MASK;
     }
 }
 
