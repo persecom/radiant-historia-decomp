@@ -2358,6 +2358,21 @@ typedef struct {
     s32 _20, _21, _22;
 } RotationMatrixFx12;
 #define ROTATION_FX12_ONE 4096
+
+/* Effect spawn positions are copied as three words to preserve their fixed-point bits. */
+typedef struct { u32 x, y, z; } EffectPositionWords;
+enum EffectSpawnLayout {
+    EFFECT_SPAWN_POSITION = 0,
+    EFFECT_SPAWN_ATTACHMENT_MODE = 0xc,
+    EFFECT_SPAWN_PARAMETER = 0xe,
+    EFFECT_SPAWN_FLAGS = 0x10,
+    EFFECT_SPAWN_FIELD_12 = 0x12,
+    EFFECT_SPAWN_VARIANT = 0x14,
+    EFFECT_ATTACH_ACTOR = 0,
+    EFFECT_ATTACH_REFERENCE = 1,
+    EFFECT_ATTACH_POSITION_COPY = 2,
+    EFFECT_ATTACH_REFERENCE_4 = 4
+};
 /* Battle actor views used when health reaches zero. */
 enum BattleActorDefeatLayout {
     BATTLE_DEFEAT_ACTOR_FLAGS = 0x80,
