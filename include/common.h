@@ -15,6 +15,15 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* ARM branch encodings recognized by the overlay instruction cipher. */
+enum InstructionCipherConstants {
+    CIPHER_BRANCH_NONE = 0, CIPHER_BRANCH_BLX = 1,
+    CIPHER_BRANCH_BL = 2, CIPHER_BRANCH_B = 3,
+    CIPHER_BRANCH_LINK_BIT = 0x01000000,
+    CIPHER_BRANCH_DISPLACEMENT_BIAS = 0x402,
+    CIPHER_BYTE_TABLE_SIZE = 256
+};
+
 /* SJRBF ring buffer tracks separately reserved read and write chunks. */
 enum SjrbfLayout {
     SJRBF_VALID = 4, SJRBF_READ_AVAILABLE = 0xc,
