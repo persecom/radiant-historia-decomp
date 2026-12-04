@@ -177,25 +177,27 @@ void func_020dcad8(void) {
 }
 
 void func_020dcca4(void) {
-u8 **g=data_02160a68;
-u8 *list; void *node;
-if(!g[1])return;
-func_020d30a0();
-while(*(void **)(g[1]+0xf4))func_020dd770(*(void **)(g[1]+0xf4));
-func_0210da14(g[1]);
-func_0210db10(g[1]+0x28);
-func_0210dba0(g[1]+0x3c);
-func_0210dc70(g[1]+0x50);
-if(*(void **)(g[1]+0x110))func_0210a76c(*(void **)(g[1]+0x110));
-if(*(void **)(g[1]+0x114))func_0210a76c(*(void **)(g[1]+0x114));
-if(*(void **)(g[1]+0x118))func_0210a76c(*(void **)(g[1]+0x118));
-list=g[1]+0xd0;
-if(list) {while((node=*(void **)list)!=NULL){linked_list_remove(list,node);if(node)func_0210c5dc(node);}}
-list=g[1]+0xdc;
-if(list) {while((node=*(void **)list)!=NULL){linked_list_remove(list,node);if(node)func_0210c5dc(node);}}
-list=g[1]+0xe8;
-if(list) {while((node=*(void **)list)!=NULL){linked_list_remove(list,node);if(node)func_0210c5dc(node);}}
-if(g[1]){func_0210c5dc(g[1]);g[1]=NULL;}
+    /* Unregister the actor scene callbacks and release its objects and resources. */
+    u8 **sceneSlots = data_02160a68;
+    u8 *ownedList;
+    void *node;
+    if (!sceneSlots[1]) return;
+    func_020d30a0();
+    while (*(void **)(sceneSlots[1] + 0xf4)) func_020dd770(*(void **)(sceneSlots[1] + 0xf4));
+    func_0210da14(sceneSlots[1]);
+    func_0210db10(sceneSlots[1] + 0x28);
+    func_0210dba0(sceneSlots[1] + 0x3c);
+    func_0210dc70(sceneSlots[1] + 0x50);
+    if (*(void **)(sceneSlots[1] + 0x110)) func_0210a76c(*(void **)(sceneSlots[1] + 0x110));
+    if (*(void **)(sceneSlots[1] + 0x114)) func_0210a76c(*(void **)(sceneSlots[1] + 0x114));
+    if (*(void **)(sceneSlots[1] + 0x118)) func_0210a76c(*(void **)(sceneSlots[1] + 0x118));
+    ownedList = sceneSlots[1] + 0xd0;
+    if (ownedList) { while ((node = *(void **)ownedList) != NULL) { linked_list_remove(ownedList, node); if (node) func_0210c5dc(node); } }
+    ownedList = sceneSlots[1] + 0xdc;
+    if (ownedList) { while ((node = *(void **)ownedList) != NULL) { linked_list_remove(ownedList, node); if (node) func_0210c5dc(node); } }
+    ownedList = sceneSlots[1] + 0xe8;
+    if (ownedList) { while ((node = *(void **)ownedList) != NULL) { linked_list_remove(ownedList, node); if (node) func_0210c5dc(node); } }
+    if (sceneSlots[1]) { func_0210c5dc(sceneSlots[1]); sceneSlots[1] = NULL; }
 }
 
 #pragma optimization_level 0
