@@ -249,26 +249,27 @@ void *func_0203fb58(void *request, u16 textureId) {
     return loadResult;
 }
 
-void func_0203fc18(u16 arg0) {
-    UnkStruct_0203fc18 *p;
-    UnkNode_0203fb58 *node;
+void func_0203fc18(u16 textureId) {
+    /* Bind this overlay's registered texture and palette and reset vertex color to white. */
+    UnkStruct_0203fc18 *overlay;
+    UnkNode_0203fb58 *entry;
 
-    p = data_021600a0;
-    if (p == NULL) return;
-    node = p->unk28;
-    if (node == NULL) return;
+    overlay = data_021600a0;
+    if (overlay == NULL) return;
+    entry = overlay->unk28;
+    if (entry == NULL) return;
     for (;;) {
-        if (node->unk04 == arg0) {
-            UnkStruct_0203fb58 *d = node->unk00;
-            *(volatile u32 *)0x040004a8 = (d->unk04 >> 3) | (d->unk18 << 26) |
-                                          0x40000000 | (d->unk10 << 20) |
-                                          (d->unk14 << 23) | 0x20000000;
-            *(volatile u32 *)0x040004ac = d->unk0c >> (4 - (d->unk18 == 2));
-            *(volatile u32 *)0x04000480 = 0x7fff;
+        if (entry->unk04 == textureId) {
+            UnkStruct_0203fb58 *texture = entry->unk00;
+            *(volatile u32 *)FIELD_TEXTURE_IMAGE_PORT = (texture->unk04 >> 3) | (texture->unk18 << 26) |
+                                          FIELD_TEXTURE_TRANSFORM_TEXCOORD | (texture->unk10 << 20) |
+                                          (texture->unk14 << 23) | FIELD_TEXTURE_COLOR_ZERO_TRANSPARENT;
+            *(volatile u32 *)FIELD_TEXTURE_PALETTE_PORT = texture->unk0c >> (4 - (texture->unk18 == FIELD_TEXTURE_FORMAT_FOUR_COLOR));
+            *(volatile u32 *)FIELD_TEXTURE_COLOR_PORT = FIELD_TEXTURE_COLOR_WHITE;
             return;
         }
-        node = node->unk0c;
-        if (node == NULL) return;
+        entry = entry->unk0c;
+        if (entry == NULL) return;
     }
 }
 
