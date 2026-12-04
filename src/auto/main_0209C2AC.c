@@ -164,38 +164,39 @@ func_02109444(csv);
 if(csv)func_021093b0(csv);
 }
 
+/* Copy pending reward items to the results list, grant them, then dispose of the pending list. */
 void func_0209c778(void) {
-u8 *base=data_02160120;
-u8 *list=*(u8 **)(data_02160204+0x10c);
-u8 *node;
-u16 i;
-if(!list)return;
-node=*(u8 **)list;
-i=0;
-while(node){
-if(node){
-u8 *n=func_0210c594(16,data_02155c3c);
-*(u16 *)n=i;
-*(u16 *)(n+2)=*(u16 *)(node+8);
-*(u16 *)(n+4)=*(u16 *)(node+10);
-n[6]=node[12];
-++*(u16 *)(base+0x714);
-func_021167f0(base+0x708,n);
-i++;
-}
-node=*(u8 **)(node+4);
-}
-node=*(u8 **)list;
-while(node){
-u8 *next=*(u8 **)(node+4);
-if(!func_0209cb98(*(u16 *)(node+8))){
-func_020220b0(*(u16 *)(node+8),*(u16 *)(node+10));
-func_020de374(list,node);
-}
-node=next;
-}
-func_020de404(list);
-*(u32 *)(data_02160204+0x10c)=0;
+    u8 *results = data_02160120;
+    u8 *pendingItems = *(u8 **)(data_02160204 + BATTLE_REWARD_PENDING_ITEMS);
+    u8 *item;
+    u16 displayIndex;
+    if (!pendingItems) return;
+    item = *(u8 **)pendingItems;
+    displayIndex = 0;
+    while (item) {
+        if (item) {
+            u8 *displayItem = func_0210c594(BATTLE_REWARD_RESULT_SIZE, data_02155c3c);
+            *(u16 *)displayItem = displayIndex;
+            *(u16 *)(displayItem + 2) = *(u16 *)(item + BATTLE_REWARD_ITEM_ID);
+            *(u16 *)(displayItem + 4) = *(u16 *)(item + BATTLE_REWARD_ITEM_COUNT);
+            displayItem[6] = item[BATTLE_REWARD_ITEM_FLAGS];
+            ++*(u16 *)(results + BATTLE_REWARD_RESULT_COUNT);
+            func_021167f0(results + BATTLE_RESULTS_LIST_708, displayItem);
+            displayIndex++;
+        }
+        item = *(u8 **)(item + 4);
+    }
+    item = *(u8 **)pendingItems;
+    while (item) {
+        u8 *nextItem = *(u8 **)(item + 4);
+        if (!func_0209cb98(*(u16 *)(item + BATTLE_REWARD_ITEM_ID))) {
+            func_020220b0(*(u16 *)(item + BATTLE_REWARD_ITEM_ID), *(u16 *)(item + BATTLE_REWARD_ITEM_COUNT));
+            func_020de374(pendingItems, item);
+        }
+        item = nextItem;
+    }
+    func_020de404(pendingItems);
+    *(u32 *)(data_02160204 + BATTLE_REWARD_PENDING_ITEMS) = 0;
 }
 
 void *func_0209c888(u32 arg0, u32 arg1) {
