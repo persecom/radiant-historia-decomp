@@ -339,14 +339,15 @@ void func_021394f8(u8 *sound, u8 *slot, s32 delay, u8 action) {
     slot[ACS_SOUND_SLOT_ACTION] = action;
 }
 
-void func_02139664(u8 *arg0, u8 *arg1, u32 arg2, u8 arg3, u32 arg4) {
-    void *r5 = *(void **)(arg1 + 8);
-    func_021396e8(arg0, 1);
-    func_02126cb0(r5, arg4, *(u32 *)(arg0 + 0xb8), arg2, *(u32 *)(arg0 + 0xc0));
-    func_02126e50(r5, (void *)func_02139a9c, arg0, 2);
-    func_02126e60(r5, (void *)func_02139a9c, arg0, 5);
-    arg1[5] = arg3;
-    arg1[4] = 3;
+/* Schedule a slot volume fade and its start and completion notifications. */
+void func_02139664(u8 *sound, u8 *slot, u32 delay, u8 action, u32 targetVolume) {
+    void *fader = *(void **)(slot + ACS_SOUND_SLOT_FADER);
+    func_021396e8(sound, 1);
+    func_02126cb0(fader, targetVolume, *(u32 *)(sound + ACS_SOUND_VOLUME_FADE_DURATION), delay, *(u32 *)(sound + ACS_SOUND_FADE_INTERVAL));
+    func_02126e50(fader, (void *)func_02139a9c, sound, ACS_SOUND_VOLUME_FADE_STARTED_EVENT);
+    func_02126e60(fader, (void *)func_02139a9c, sound, ACS_SOUND_VOLUME_FADE_FINISHED_EVENT);
+    slot[ACS_SOUND_SLOT_ACTION] = action;
+    slot[ACS_SOUND_SLOT_STATE] = ACS_SOUND_SLOT_VOLUME_FADING;
 }
 
 void func_021396e8(u8 *arg0, u32 arg1) {
