@@ -103,20 +103,21 @@ s32 func_0201f884(s32);
 s32 func_02020888(s32,s32);
 s32 func_020203d4(s32,s32);
 s32 func_0201ff0c(s32);
-s32 func_02135e18(void *arg0, s32 rate) {
-u8 *p = arg0;
-if (p == NULL) return 0;
-if (*(s16 *)(p+0x26)) {
-if (rate == 4091) { *(s16 *)(p+0x28)=1; rate=32728; }
-else if (rate == 8182) { *(s16 *)(p+0x28)=2; rate=32728; }
-else if (rate == 12273) { *(s16 *)(p+0x28)=3; rate=32728; }
-else if (rate == 16364) { *(s16 *)(p+0x28)=4; rate=32728; }
-else if (rate == 20455) { *(s16 *)(p+0x28)=5; rate=32728; }
-else if (rate == 24546) { *(s16 *)(p+0x28)=6; rate=32728; }
-else *(s16 *)(p+0x28)=8;
-} else *(s16 *)(p+0x28)=8;
-*(s32 *)(p+8)=func_0201ff0c(func_020203d4(0x3f000000,func_02020888(0x48ffb0e0,func_0201f884(rate))));
-return rate;
+/* Select the RNA voice's rate-conversion step and rounded hardware timer period. */
+s32 func_02135e18(void *voicePtr, s32 sampleRate) {
+    u8 *voice = voicePtr;
+    if (voice == NULL) return 0;
+    if (*(s16 *)(voice + RNA_VOICE_RATE_CONVERSION)) {
+        if (sampleRate == RNA_VOICE_RATE_UNIT) { *(s16 *)(voice + RNA_VOICE_RATE_STEP) = 1; sampleRate = RNA_DEFAULT_SAMPLE_RATE; }
+        else if (sampleRate == RNA_VOICE_RATE_UNIT * 2) { *(s16 *)(voice + RNA_VOICE_RATE_STEP) = 2; sampleRate = RNA_DEFAULT_SAMPLE_RATE; }
+        else if (sampleRate == RNA_VOICE_RATE_UNIT * 3) { *(s16 *)(voice + RNA_VOICE_RATE_STEP) = 3; sampleRate = RNA_DEFAULT_SAMPLE_RATE; }
+        else if (sampleRate == RNA_VOICE_RATE_UNIT * 4) { *(s16 *)(voice + RNA_VOICE_RATE_STEP) = 4; sampleRate = RNA_DEFAULT_SAMPLE_RATE; }
+        else if (sampleRate == RNA_VOICE_RATE_UNIT * 5) { *(s16 *)(voice + RNA_VOICE_RATE_STEP) = 5; sampleRate = RNA_DEFAULT_SAMPLE_RATE; }
+        else if (sampleRate == RNA_VOICE_RATE_UNIT * 6) { *(s16 *)(voice + RNA_VOICE_RATE_STEP) = 6; sampleRate = RNA_DEFAULT_SAMPLE_RATE; }
+        else *(s16 *)(voice + RNA_VOICE_RATE_STEP) = RNA_VOICE_FULL_RATE_STEP;
+    } else *(s16 *)(voice + RNA_VOICE_RATE_STEP) = RNA_VOICE_FULL_RATE_STEP;
+    *(s32 *)(voice + RNA_VOICE_TIMER) = func_0201ff0c(func_020203d4(RNA_HALF_FLOAT_BITS, func_02020888(RNA_TIMER_CLOCK_FLOAT_BITS, func_0201f884(sampleRate))));
+    return sampleRate;
 }
 
 void func_02135f0c(void *arg0, u16 *arg1, u16 *arg2) {
