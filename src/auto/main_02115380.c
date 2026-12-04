@@ -283,40 +283,41 @@ s32 func_021157d0(u16 groupId, u32 loadFlags, void *loadContext, s32 cacheResour
 }
 
 #pragma opt_peephole off
-s32 func_02115910(void *arg0, u32 arg1, void *arg2, s32 arg3, void **arg4)
+/* Resolve a wave archive, loading it into the sound heap when requested. */
+s32 func_02115910(void *waveArchiveId, u32 loadFlags, void *soundHeap, s32 cacheArchive, void **outWaveArchive)
 {
   typedef struct {
-    u32 addr : 24;
+    u32 fileId : 24;
     u32 flags : 8;
-  } Entry;
-  Entry *p = (Entry *)func_021150ac(arg0);
-  void *val;
-  if (!p)
+  } WaveArchiveInfo;
+  WaveArchiveInfo *info = (WaveArchiveInfo *)func_021150ac(waveArchiveId);
+  void *waveArchive;
+  if (!info)
   {
     return 5;
   }
-  if (arg1 & 4)
+  if (loadFlags & 4)
   {
-    if (p->flags & 1)
+    if (info->flags & 1)
     {
-      val = func_02115be8((void *)p->addr, arg2, arg3);
+      waveArchive = func_02115be8((void *)info->fileId, soundHeap, cacheArchive);
     }
     else
     {
-      val = func_02115b7c((void *)p->addr, arg2, arg3);
+      waveArchive = func_02115b7c((void *)info->fileId, soundHeap, cacheArchive);
     }
-    if (!val)
+    if (!waveArchive)
     {
       return 9;
     }
   }
   else
   {
-    val = func_02115264((void *)p->addr);
+    waveArchive = func_02115264((void *)info->fileId);
   }
-  if (arg4)
+  if (outWaveArchive)
   {
-    *arg4 = val;
+    *outWaveArchive = waveArchive;
   }
   return 0;
 }
