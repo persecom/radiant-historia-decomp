@@ -282,19 +282,20 @@ void func_0213937c(void *sound, void *commandData) {
     }
 }
 
-void func_02139450(u8 *arg0, u8 *arg1, s32 arg2, u8 arg3) {
-    void *r5 = *(void **)(arg1 + 8);
-    void *obj;
-    func_021396e8(arg0, 1);
-    obj = *(void **)(arg0 + 8);
-    (*(void (**)(void *, s32))(*(u8 **)obj + 0x24))(obj, 1);
-    *(u32 *)(arg0 + 0x6c) = 1;
-    func_02126c98(r5, -0x3c0);
-    func_02126cb0(r5, *(u32 *)(arg0 + 0xc4), *(u32 *)(arg0 + 0xb4), arg2, *(u32 *)(arg0 + 0xc0));
-    func_02126e50(r5, (void *)func_02139a9c, arg0, 1);
-    func_02126e60(r5, (void *)func_02139a9c, arg0, 4);
-    arg1[5] = arg3;
-    arg1[4] = 2;
+/* Start the current player's fade from silence and register fade-in event callbacks. */
+void func_02139450(u8 *sound, u8 *slot, s32 delay, u8 action) {
+    void *fader = *(void **)(slot + ACS_SOUND_SLOT_FADER);
+    void *player;
+    func_021396e8(sound, 1);
+    player = *(void **)(sound + ACS_SOUND_CURRENT_PLAYER);
+    (*(void (**)(void *, s32))(*(u8 **)player + ACS_SOUND_PLAYER_PLAY_METHOD))(player, 1);
+    *(u32 *)(sound + ACS_SOUND_PLAYING) = 1;
+    func_02126c98(fader, ACS_SOUND_VOLUME_SILENT);
+    func_02126cb0(fader, *(u32 *)(sound + ACS_SOUND_TARGET_VOLUME), *(u32 *)(sound + ACS_SOUND_FADE_IN_DURATION), delay, *(u32 *)(sound + ACS_SOUND_FADE_INTERVAL));
+    func_02126e50(fader, (void *)func_02139a9c, sound, 1);
+    func_02126e60(fader, (void *)func_02139a9c, sound, 4);
+    slot[ACS_SOUND_SLOT_ACTION] = action;
+    slot[ACS_SOUND_SLOT_STATE] = 2;
 }
 
 extern void func_02126d1c(void *);
