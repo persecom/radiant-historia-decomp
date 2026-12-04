@@ -372,18 +372,19 @@ s32 func_0210922c(u32 arg0) {
     return *(f32 *)&data_021624f8->volume_bits[arg0] < 1.0f;
 }
 
-s32 func_02109264(u32 arg0) {
-    u32 *ptr = NULL;
-    if (arg0 >= 2 || (data_021624f8->flags[arg0] & 8)) {
+/* Release an allocated music player and mark its channel as released. */
+s32 func_02109264(u32 channel) {
+    u32 *playerHandle = NULL;
+    if (channel >= ADX_MUSIC_PLAYER_COUNT || (data_021624f8->flags[channel] & ADX_MUSIC_PLAYER_RELEASED)) {
         return 0;
     }
-    if (arg0 == 0) {
-        ptr = &data_021624f8->primary_player;
-    } else if (arg0 == 1) {
-        ptr = &data_021624f8->secondary_player;
+    if (channel == 0) {
+        playerHandle = &data_021624f8->primary_player;
+    } else if (channel == 1) {
+        playerHandle = &data_021624f8->secondary_player;
     }
-    func_02125994(*ptr);
-    data_021624f8->flags[arg0] |= 8;
+    func_02125994(*playerHandle);
+    data_021624f8->flags[channel] |= ADX_MUSIC_PLAYER_RELEASED;
     return 1;
 }
 
