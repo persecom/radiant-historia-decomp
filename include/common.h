@@ -3538,6 +3538,11 @@ enum ArchiveReadConstants {
 };
 /* Texture/palette records use DS texture size exponents and texture format codes. */
 /* Geometry texture binding uses texcoord transformation and transparent color zero. */
+/* Per-character battle result records carry the value copied back to party body word 04. */
+enum BattleResultCommitLayout {
+    BATTLE_RESULT_BODY_WORD_04 = 4, BATTLE_RESULT_CHARACTER_NEXT = 0x38,
+    BATTLE_RESULT_MONEY_DELTA = 0x108
+};
 enum FieldTextureBindingConstants {
     FIELD_TEXTURE_TRANSFORM_TEXCOORD = 0x40000000,
     FIELD_TEXTURE_COLOR_ZERO_TRANSPARENT = 0x20000000,
