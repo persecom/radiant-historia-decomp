@@ -313,21 +313,22 @@ s32 func_0211d520(u8 *modelSet, void *textureResource) {
     return allFound;
 }
 
-void func_0211d5d0(u8 *arg0) {
-    u32 i;
-    for (i = 0; i < *(u8 *)(arg0 + 9); i++) {
-        u8 *mdl;
-        if (arg0 != NULL) {
-            u32 *entry = (u32 *)get_res_data_by_idx(arg0 + 8, i);
+/* Remove texture and palette bindings from every model in a model-set resource. */
+void func_0211d5d0(u8 *modelSet) {
+    u32 modelIndex;
+    for (modelIndex = 0; modelIndex < *(u8 *)(modelSet + MODEL_SET_COUNT); modelIndex++) {
+        u8 *model;
+        if (modelSet != NULL) {
+            u32 *entry = (u32 *)get_res_data_by_idx(modelSet + MODEL_SET_DICTIONARY, modelIndex);
             if (entry != NULL) {
-                mdl = arg0 + *entry;
-                goto got_mdl;
+                model = modelSet + *entry;
+                goto got_model;
             }
         }
-        mdl = NULL;
-    got_mdl:
-        func_0211d238(mdl);
-        func_0211d49c(mdl);
+        model = NULL;
+    got_model:
+        func_0211d238(model);
+        func_0211d49c(model);
     }
 }
 
