@@ -21,54 +21,54 @@ extern void func_0210c5dc(void *);
 extern void func_021167f0(void *, void *);
 extern void func_0206e7a0(u8, void *, void *, u16);
 
-void func_0206e7a0(u8 arg0, void *arg1_, void *arg2_, u16 arg3) {
-    typedef struct { u32 a, b, c; } Vec3;
-    u8 *arg1 = (u8 *)arg1_;
-    u8 *arg2 = (u8 *)arg2_;
-    u8 *r4 = (u8 *)func_020675e4(arg0, *(u16 *)(data_021600e8 + 0x50));
-    *(u16 *)(r4 + 0x50) = arg3;
-    r4[0x18] = arg0;
-    r4[0x40] = arg2[0x10];
-    *(s16 *)(r4 + 0x22) = *(s16 *)(arg2 + 0xe);
-    r4[0x20] = arg2[0xc];
-    *(Vec3 *)(r4 + 0xc) = *(Vec3 *)arg2;
-    *(s16 *)(r4 + 0x1e) = *(s16 *)(arg2 + 0x12);
-    r4[0x28] = arg2[0x14];
+/* Create an effect with actor, reference or copied-position attachment data. */
+void func_0206e7a0(u8 effectId, void *attachmentPtr, void *spawnParamsPtr, u16 field50) {
+    u8 *attachment = (u8 *)attachmentPtr;
+    u8 *spawnParams = (u8 *)spawnParamsPtr;
+    u8 *effect = (u8 *)func_020675e4(effectId, *(u16 *)(data_021600e8 + 0x50));
+    *(u16 *)(effect + 0x50) = field50;
+    effect[0x18] = effectId;
+    effect[0x40] = spawnParams[EFFECT_SPAWN_FLAGS];
+    *(s16 *)(effect + 0x22) = *(s16 *)(spawnParams + EFFECT_SPAWN_PARAMETER);
+    effect[0x20] = spawnParams[EFFECT_SPAWN_ATTACHMENT_MODE];
+    *(EffectPositionWords *)(effect + 0xc) = *(EffectPositionWords *)spawnParams;
+    *(s16 *)(effect + 0x1e) = *(s16 *)(spawnParams + EFFECT_SPAWN_FIELD_12);
+    effect[0x28] = spawnParams[EFFECT_SPAWN_VARIANT];
 
-    switch (arg2[0xc]) {
-    case 0:
-        *(void **)(r4 + 0x4c) = arg1;
-        *(u16 *)(r4 + 0x24) = *(u16 *)(arg1 + 0x90);
-        if (arg0 == 0x68 || arg0 == 0x69 || arg0 == 0x6a || arg0 == 0x87) {
-            r4[0x40] = (arg2[0x10] ^ 2) & 2;
+    switch (spawnParams[EFFECT_SPAWN_ATTACHMENT_MODE]) {
+    case EFFECT_ATTACH_ACTOR:
+        *(void **)(effect + 0x4c) = attachment;
+        *(u16 *)(effect + 0x24) = *(u16 *)(attachment + 0x90);
+        if (effectId == 0x68 || effectId == 0x69 || effectId == 0x6a || effectId == 0x87) {
+            effect[0x40] = (spawnParams[EFFECT_SPAWN_FLAGS] ^ 2) & 2;
         } else {
-            r4[0x40] = arg2[0x10];
+            effect[0x40] = spawnParams[EFFECT_SPAWN_FLAGS];
         }
-        if (arg2[0x10] & 4) {
-            r4[0x40] |= 4;
+        if (spawnParams[EFFECT_SPAWN_FLAGS] & 4) {
+            effect[0x40] |= 4;
         }
-        func_0206b3c0(r4);
+        func_0206b3c0(effect);
         break;
-    case 1:
-        *(void **)(r4 + 0x4c) = arg1;
-        func_0206b3c0(r4);
+    case EFFECT_ATTACH_REFERENCE:
+        *(void **)(effect + 0x4c) = attachment;
+        func_0206b3c0(effect);
         break;
-    case 2: {
-        u32 *p = (u32 *)func_0210c594(0xc, data_02155c3c);
-        *(u32 **)(r4 + 0x4c) = p;
-        p[0] = ((u32 *)arg1)[0];
-        p[1] = ((u32 *)arg1)[1];
-        p[2] = ((u32 *)arg1)[2];
-        func_0206b3c0(r4);
+    case EFFECT_ATTACH_POSITION_COPY: {
+        u32 *positionCopy = (u32 *)func_0210c594(0xc, data_02155c3c);
+        *(u32 **)(effect + 0x4c) = positionCopy;
+        positionCopy[0] = ((u32 *)attachment)[0];
+        positionCopy[1] = ((u32 *)attachment)[1];
+        positionCopy[2] = ((u32 *)attachment)[2];
+        func_0206b3c0(effect);
         break;
     }
-    case 4:
-        *(void **)(r4 + 0x4c) = arg1;
-        func_0206b3c0(r4);
+    case EFFECT_ATTACH_REFERENCE_4:
+        *(void **)(effect + 0x4c) = attachment;
+        func_0206b3c0(effect);
         break;
     default:
-        if (r4 != NULL) {
-            func_0210c5dc(r4);
+        if (effect != NULL) {
+            func_0210c5dc(effect);
         }
         break;
     }
