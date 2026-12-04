@@ -68,21 +68,22 @@ extern void func_02006dc4(void *, s32);
 extern void func_0200a674(s32, void *);
 extern void func_0200fedc(u32, u32, u32);
 
-s32 func_0200fca4(void (*cb)(void *), s32 arg1) {
-    u8 *base = data_0215f120;
-    if (arg1 != 0) {
-        func_02006638(base + 0x28, *(u32 *)(base + 8));
-        *(void (**)(void *))(base + 0x4e8) = cb;
-        *(u32 *)(base + 4) |= 8;
-        func_020065c8(base + 0x28);
+s32 func_0200fca4(void (*workCallback)(void *), s32 asynchronous) {
+    /* Queue work on the operation thread, or run it now and report its result. */
+    u8 *operation = data_0215f120;
+    if (asynchronous != 0) {
+        func_02006638(operation + ASYNC_OPERATION_THREAD, *(u32 *)(operation + ASYNC_OPERATION_THREAD_PRIORITY));
+        *(void (**)(void *))(operation + ASYNC_OPERATION_WORK_CALLBACK) = workCallback;
+        *(u32 *)(operation + ASYNC_OPERATION_FLAGS) |= ASYNC_OPERATION_WORK_READY;
+        func_020065c8(operation + ASYNC_OPERATION_THREAD);
     } else {
-        cb(base);
-        func_0200fddc(base);
+        workCallback(operation);
+        func_0200fddc(operation);
     }
-    if (arg1 != 0) {
+    if (asynchronous != 0) {
         return 1;
     }
-    return **(u32 **)base == 0;
+    return **(u32 **)operation == 0;
 }
 
 void func_0200fd18(void) {
