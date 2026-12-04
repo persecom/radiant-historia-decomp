@@ -39,22 +39,23 @@ extern void func_0210da44(void);
 extern void func_020aa65c(void);
 extern void func_02066b7c(s32, s32, void *);
 extern void func_02066bdc(void);
-void *func_020a94b8(s32 arg0) {
-    char buf[0x40];
-    void **ptr = func_0210c594(4, data_02155c3c);
-    if (ptr == NULL) {
+/* Load a Japanese message archive into an owned handle, freeing the handle if loading fails. */
+void *func_020a94b8(s32 archiveName) {
+    char path[0x40];
+    void **archiveHandle = func_0210c594(4, data_02155c3c);
+    if (archiveHandle == NULL) {
         return NULL;
     }
-    func_02005e80(buf, data_02150098, arg0);
-    *ptr = func_02109b14(buf, 0);
-    if (*ptr == NULL) {
-        if (ptr != NULL) {
-            func_0210c5dc(ptr);
+    func_02005e80(path, data_02150098, archiveName);
+    *archiveHandle = func_02109b14(path, 0);
+    if (*archiveHandle == NULL) {
+        if (archiveHandle != NULL) {
+            func_0210c5dc(archiveHandle);
         }
         return NULL;
     }
     func_021091b4();
-    return ptr;
+    return archiveHandle;
 }
 
 void func_020a9544(void **arg0) {
