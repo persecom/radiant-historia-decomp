@@ -31,6 +31,12 @@ enum GraphicsAttachmentLayout {
     GRAPHICS_ATTACHMENT_BUFFER_8 = 8,
     GRAPHICS_ATTACHMENT_RESOURCE = 0x14
 };
+/* Owned resource entries belong to a type list and may occupy a two-dimensional cache slot. */
+enum OwnedResourceEntryLayout {
+    OWNED_RESOURCE_PAYLOAD = 0x1c, OWNED_RESOURCE_LIST_INDEX = 0x20,
+    OWNED_RESOURCE_CACHE_X = 0x21, OWNED_RESOURCE_CACHE_Y = 0x22,
+    OWNED_RESOURCE_LIST_BYTES = 12, OWNED_RESOURCE_CACHE_VALUE_WORD = 2
+};
 /* Registered character graphics pair: character resource followed by its palette. */
 enum GraphicsResourcePairLayout {
     GRAPHICS_RESOURCE_PAIR_BYTES = 8,
