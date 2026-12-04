@@ -286,29 +286,30 @@ u8 func_02106ce4(u16 textureId) {
     return found;
 }
 
-void *func_02106f6c(void *arg0, u16 arg1) {
-    u8 *p1;
-    void *result;
-    u8 *p2;
-    p1 = func_0210c594(0x1c, data_02155c3c);
-    p2 = func_0210c594(0x10, data_02155c3c);
-    result = func_0203be60(p1, *(void **)arg0, *(void **)arg0);
-    if (result != NULL) {
-        *(s32 *)(p1 + 0x10) = *(s32 *)((u8 *)arg0 + 0x8);
-        *(s32 *)(p1 + 0x14) = *(s32 *)((u8 *)arg0 + 0xc);
-        *(s32 *)(p1 + 0x18) = *(s32 *)((u8 *)arg0 + 0x10);
-        *(void **)p2 = p1;
-        *(u16 *)(p2 + 0x4) = arg1;
-        func_021167f0(&data_02161064->resourceList, p2);
+/* Load a texture/palette resource and register it under the supplied texture ID. */
+void *func_02106f6c(void *config, u16 textureId) {
+    u8 *resource;
+    void *loaded;
+    u8 *node;
+    resource = func_0210c594(SCREEN_TEXTURE_RESOURCE_SIZE, data_02155c3c);
+    node = func_0210c594(SCREEN_TEXTURE_NODE_SIZE, data_02155c3c);
+    loaded = func_0203be60(resource, *(void **)config, *(void **)config);
+    if (loaded != NULL) {
+        *(s32 *)(resource + SCREEN_TEXTURE_RESOURCE_WIDTH) = *(s32 *)((u8 *)config + 0x8);
+        *(s32 *)(resource + SCREEN_TEXTURE_RESOURCE_HEIGHT) = *(s32 *)((u8 *)config + 0xc);
+        *(s32 *)(resource + SCREEN_TEXTURE_RESOURCE_FORMAT) = *(s32 *)((u8 *)config + 0x10);
+        *(void **)node = resource;
+        *(u16 *)(node + SCREEN_TEXTURE_NODE_ID) = textureId;
+        func_021167f0(&data_02161064->resourceList, node);
     } else {
-        if (p1 != NULL) {
-            func_0210c5dc(p1);
+        if (resource != NULL) {
+            func_0210c5dc(resource);
         }
-        if (p2 != NULL) {
-            func_0210c5dc(p2);
+        if (node != NULL) {
+            func_0210c5dc(node);
         }
     }
-    return result;
+    return loaded;
 }
 
 void func_0210701c(u16 arg0) {
