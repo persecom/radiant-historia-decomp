@@ -33,39 +33,40 @@ extern u16 func_02122684(u8 *, u32, u32);
 
 #pragma optimization_level 3
 
-u32 func_02122b9c(u8 *base,u32 flags,u32 offset,s32 frame) {
-u32 f=(u32)frame,end,a;
-s32 x,y;
-if(flags&0x20000000) return offset;
-base+=offset;
-if(flags&0xc0000000) {
-end=(u16)flags;
-if(flags&0x40000000) {
-if(f&1) {
-if(f>end) {f=(end>>1)+1;goto sample;}
-a=f>>1;goto average;
-}
-f>>=1;
-} else {
-u32 rem=f&3;
-if(rem) {
-if(f>end) {f=(end>>2)+rem;goto sample;}
-if(f&1) {
-if(f&2) {f>>=2;a=f+1;} else {a=f>>2;f=a+1;}
-x=3*((Pair_02122b9c *)base)[a].x; x+=((Pair_02122b9c *)base)[f].x; x>>=2;
-y=3*((Pair_02122b9c *)base)[a].y; y+=((Pair_02122b9c *)base)[f].y; y>>=2;
-return (u16)x|((u32)y<<16);
-}
-a=f>>2;goto average;
-}
-f>>=2;
-}
-}
-sample: return ((u32 *)base)[f];
+u32 func_02122b9c(u8 *animation, u32 trackFlags, u32 valueOrOffset, s32 frame) {
+    /* Sample packed sine/cosine keys, interpolating half- or quarter-rate rotation tracks. */
+    u32 sampleFrame = (u32)frame, lastSampleFrame, firstIndex;
+    s32 sine, cosine;
+    if (trackFlags & TEXTURE_TRACK_CONSTANT) return valueOrOffset;
+    animation += valueOrOffset;
+    if (trackFlags & TEXTURE_TRACK_RATE_MASK) {
+        lastSampleFrame = (u16)trackFlags;
+        if (trackFlags & TEXTURE_TRACK_HALF_RATE) {
+            if (sampleFrame & 1) {
+                if (sampleFrame > lastSampleFrame) { sampleFrame = (lastSampleFrame >> 1) + 1; goto sample; }
+                firstIndex = sampleFrame >> 1; goto average;
+            }
+            sampleFrame >>= 1;
+        } else {
+            u32 remainder = sampleFrame & 3;
+            if (remainder) {
+                if (sampleFrame > lastSampleFrame) { sampleFrame = (lastSampleFrame >> 2) + remainder; goto sample; }
+                if (sampleFrame & 1) {
+                    if (sampleFrame & 2) { sampleFrame >>= 2; firstIndex = sampleFrame + 1; } else { firstIndex = sampleFrame >> 2; sampleFrame = firstIndex + 1; }
+                    sine = 3 * ((TextureRotationKey *)animation)[firstIndex].sine; sine += ((TextureRotationKey *)animation)[sampleFrame].sine; sine >>= 2;
+                    cosine = 3 * ((TextureRotationKey *)animation)[firstIndex].cosine; cosine += ((TextureRotationKey *)animation)[sampleFrame].cosine; cosine >>= 2;
+                    return (u16)sine | ((u32)cosine << 16);
+                }
+                firstIndex = sampleFrame >> 2; goto average;
+            }
+            sampleFrame >>= 2;
+        }
+    }
+sample: return ((u32 *)animation)[sampleFrame];
 average:
-x=(((Pair_02122b9c *)base)[a].x+(((Pair_02122b9c *)base)+a)[1].x)>>1;
-y=(((Pair_02122b9c *)base)[a].y+(((Pair_02122b9c *)base)+a)[1].y)>>1;
-return (u16)x|((u32)y<<16);
+    sine = (((TextureRotationKey *)animation)[firstIndex].sine + (((TextureRotationKey *)animation) + firstIndex)[1].sine) >> 1;
+    cosine = (((TextureRotationKey *)animation)[firstIndex].cosine + (((TextureRotationKey *)animation) + firstIndex)[1].cosine) >> 1;
+    return (u16)sine | ((u32)cosine << 16);
 }
 
 extern u32 func_02122b9c(u8 *, u32, u32, s32);
