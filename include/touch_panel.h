@@ -29,7 +29,8 @@ enum {
     TP_RESULT_ILLEGAL_STATUS = 2, TP_RESULT_EXCLUSIVE = 3,
     TP_RESULT_FIFO_ERROR = 4,
     TP_INVALID_X = 1, TP_INVALID_Y = 2, TP_INVALID_XY = 3,
-    TP_TOUCH_ON = 1
+    TP_TOUCH_ON = 1,
+    TP_PXI_FIFO_TAG = 6, TP_PXI_ARM7 = 1
 };
 /* Rectangle tests use current coordinates, or the last sample for a release. */
 enum TouchRectangleMode {
