@@ -131,27 +131,28 @@ void func_0210d86c(void) {
     *(void (**)(void))(data_0216280c + FRAME_MAIN_CALLBACK) = func_0210ddfc;
 }
 
-void func_0210d92c(u8 *arg0, u8 *arg1) {
-    s32 val = *(s32 *)(arg1 + 4);
-    u8 *cur = NULL;
-    if (val < 0) {
-        val = -val;
+/* Insert a task in ascending absolute priority, preserving order among equal priorities. */
+void func_0210d92c(u8 *list, u8 *task) {
+    s32 priority = *(s32 *)(task + FRAME_TASK_PRIORITY);
+    u8 *current = NULL;
+    if (priority < 0) {
+        priority = -priority;
     }
-    while ((cur = (cur != NULL) ? *(u8 **)(cur + *(u16 *)(arg0 + 0xa) + 4) : *(u8 **)arg0) != NULL) {
-        s32 curVal = *(s32 *)(cur + 4);
-        if (curVal < 0) {
-            curVal = -curVal;
+    while ((current = (current != NULL) ? *(u8 **)(current + *(u16 *)(list + FRAME_TASK_LIST_LINK_OFFSET) + FRAME_TASK_LINK_NEXT) : *(u8 **)list) != NULL) {
+        s32 currentPriority = *(s32 *)(current + FRAME_TASK_PRIORITY);
+        if (currentPriority < 0) {
+            currentPriority = -currentPriority;
         }
-        if (val < curVal) {
+        if (priority < currentPriority) {
             break;
         }
     }
-    if (cur == NULL) {
-        func_021167f0(arg0, arg1);
-    } else if (cur == *(u8 **)arg0) {
-        func_02116844(arg0, arg1);
+    if (current == NULL) {
+        func_021167f0(list, task);
+    } else if (current == *(u8 **)list) {
+        func_02116844(list, task);
     } else {
-        func_02116894(arg0, cur, arg1);
+        func_02116894(list, current, task);
     }
 }
 
