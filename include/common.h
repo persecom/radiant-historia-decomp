@@ -15,6 +15,13 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Party list entries blink their three HUD sprites on a twenty-frame cycle. */
+enum PartyHudBlinkLayout {
+    PARTY_HUD_BLINK_FLAGS = 0x41, PARTY_HUD_BLINK_TIMER = 0x42,
+    PARTY_HUD_BLINK_PERIOD = 20, PARTY_HUD_BLINK_HALF_PERIOD = 10,
+    PARTY_HUD_BLINK_ALTERNATE = 4, PARTY_HUD_BLINK_NORMAL = 2
+};
+
 /* Three textured strips share a horizontal panel opening animation. */
 enum StripPanelAnimationField {
     STRIP_PANEL_SCALE_PERCENT = 0, STRIP_PANEL_REVEAL_X = 1,
