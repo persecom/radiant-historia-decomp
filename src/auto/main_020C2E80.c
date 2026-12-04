@@ -346,25 +346,25 @@ void func_020c3660(void *arg0) {
     }
 }
 
-void func_020c3738(void *arg0) {
-    struct UnkB0 buf = data_02144318;
-    u16 i;
-
-    for (i = 0; i < 8; i++) {
-        u16 idx = i * 11;
-        u8 *p = (u8 *)func_020c3d24(arg0);
-        *(s16 *)(p + 0x22) = buf.data[idx + 0];
-        *(s16 *)(p + 0x24) = buf.data[idx + 1];
-        *(s16 *)(p + 0x26) = buf.data[idx + 2];
-        *(s16 *)(p + 0x28) = buf.data[idx + 3];
-        *(s32 *)(p + 0x00) = buf.data[idx + 4];
-        *(s32 *)(p + 0x04) = buf.data[idx + 5];
-        *(s32 *)(p + 0x08) = buf.data[idx + 6];
-        *(s16 *)(p + 0x1e) = buf.data[idx + 7];
-        *(s16 *)(p + 0x20) = buf.data[idx + 8];
-        *(s16 *)(p + 0x14) = buf.data[idx + 9];
-        *(s16 *)(p + 0x16) = buf.data[idx + 10];
-        p[0x18] = 0x1f;
+void func_020c3738(void *spriteList) {
+    /* Create the eight UI quad sprites from the short preset table. */
+    struct UnkB0 presets = data_02144318;
+    u16 spriteIndex;
+    for (spriteIndex = 0; spriteIndex < UI_QUAD_SPRITE_SHORT_PRESET_COUNT; spriteIndex++) {
+        u16 presetOffset = spriteIndex * UI_QUAD_SPRITE_PRESET_FIELDS;
+        u8 *sprite = (u8 *)func_020c3d24(spriteList);
+        *(s16 *)(sprite + UI_QUAD_SPRITE_TEXTURE_X) = presets.data[presetOffset + 0];
+        *(s16 *)(sprite + UI_QUAD_SPRITE_TEXTURE_Y) = presets.data[presetOffset + 1];
+        *(s16 *)(sprite + UI_QUAD_SPRITE_TEXTURE_WIDTH) = presets.data[presetOffset + 2];
+        *(s16 *)(sprite + UI_QUAD_SPRITE_TEXTURE_HEIGHT) = presets.data[presetOffset + 3];
+        *(s32 *)(sprite + UI_QUAD_SPRITE_X) = presets.data[presetOffset + 4];
+        *(s32 *)(sprite + UI_QUAD_SPRITE_Y) = presets.data[presetOffset + 5];
+        *(s32 *)(sprite + UI_QUAD_SPRITE_Z) = presets.data[presetOffset + 6];
+        *(s16 *)(sprite + UI_QUAD_SPRITE_SOLID_WIDTH) = presets.data[presetOffset + 7];
+        *(s16 *)(sprite + UI_QUAD_SPRITE_SOLID_HEIGHT) = presets.data[presetOffset + 8];
+        *(s16 *)(sprite + UI_QUAD_SPRITE_RESOURCE) = presets.data[presetOffset + 9];
+        *(s16 *)(sprite + UI_QUAD_SPRITE_ID) = presets.data[presetOffset + 10];
+        sprite[UI_QUAD_SPRITE_ALPHA] = UI_FADE_OPACITY_MAX;
     }
 }
 
