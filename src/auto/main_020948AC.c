@@ -35,16 +35,17 @@ extern u32 data_02155c3c;
 extern void *func_0210c594(u32, u32);
 extern void func_021167f0(void *, void *);
 void func_020948ac(void) {
-    u8 *p = data_02160110;
-    u16 i;
-    for (i = 0; i < 10; i++) {
-        if (((void **)(p + 0x18))[i] != NULL) {
-            func_020a9544(((void **)(p + 0x18))[i]);
-            ((void **)(p + 0x18))[i] = NULL;
+    /* Release every HUD text asset and drawing surface, clearing the stored handles. */
+    u8 *textResources = data_02160110;
+    u16 slot;
+    for (slot = 0; slot < BATTLE_HUD_TEXT_SLOT_COUNT; slot++) {
+        if (((void **)(textResources + BATTLE_TEXT_ASSETS))[slot] != NULL) {
+            func_020a9544(((void **)(textResources + BATTLE_TEXT_ASSETS))[slot]);
+            ((void **)(textResources + BATTLE_TEXT_ASSETS))[slot] = NULL;
         }
-        if (((void **)(p + 0x40))[i] != NULL) {
-            (*(void (**)(void *))((u8 *)((void **)(p + 0x40))[i] + 0xc))(((void **)(p + 0x40))[i]);
-            ((void **)(p + 0x40))[i] = NULL;
+        if (((void **)(textResources + BATTLE_TEXT_SURFACES))[slot] != NULL) {
+            (*(void (**)(void *))((u8 *)((void **)(textResources + BATTLE_TEXT_SURFACES))[slot] + BATTLE_HUD_SURFACE_DESTROY))(((void **)(textResources + BATTLE_TEXT_SURFACES))[slot]);
+            ((void **)(textResources + BATTLE_TEXT_SURFACES))[slot] = NULL;
         }
     }
 }
