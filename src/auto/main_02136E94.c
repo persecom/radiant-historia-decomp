@@ -243,32 +243,33 @@ s32 func_0213737c(s32 arg0, s32 arg1, s32 arg2) {
     return ret;
 }
 
-s32 func_021373b0(s32 arg0, s32 arg1, s32 arg2) {
-    s32 i;
-    u32 *p;
-    for (i = 0; i < 0x18; i++) {
-        if (data_02175d40[i][1] == 0) {
+/* Allocate and initialize an SJRBF ring-buffer handle from the fixed pool. */
+s32 func_021373b0(s32 bufferAddress, s32 capacity, s32 extraBytes) {
+    s32 slot;
+    u32 *ring;
+    for (slot = 0; slot < SJRBF_POOL_COUNT; slot++) {
+        if (data_02175d40[slot][SJRBF_VALID_WORD] == 0) {
             break;
         }
     }
-    if (i == 0x18) {
-        p = NULL;
+    if (slot == SJRBF_POOL_COUNT) {
+        ring = NULL;
         goto done;
     }
-    p = (u32 *)data_02175d40[i];
-    p[1] = 1;
-    p[0] = (u32)data_0215c1e4;
-    p[7] = (u32)arg0;
-    p[8] = (u32)arg1;
-    p[9] = (u32)arg2;
-    p[2] = (u32)data_02145af8;
-    p[14] = (u32)func_0213723c;
-    p[15] = (u32)p;
-    p[16] = 0;
-    p[17] = 0;
-    func_021375e0(p);
+    ring = (u32 *)data_02175d40[slot];
+    ring[SJRBF_VALID_WORD] = 1;
+    ring[SJRBF_VTABLE_WORD] = (u32)data_0215c1e4;
+    ring[SJRBF_BUFFER_WORD] = (u32)bufferAddress;
+    ring[SJRBF_CAPACITY_WORD] = (u32)capacity;
+    ring[SJRBF_EXTRA_BYTES_WORD] = (u32)extraBytes;
+    ring[SJRBF_INTERFACE_ID_WORD] = (u32)data_02145af8;
+    ring[SJRBF_ERROR_CALLBACK_WORD] = (u32)func_0213723c;
+    ring[SJRBF_ERROR_CONTEXT_WORD] = (u32)ring;
+    ring[SJRBF_UNK_40_WORD] = 0;
+    ring[SJRBF_UNK_44_WORD] = 0;
+    func_021375e0(ring);
 done:
-    return (s32)p;
+    return (s32)ring;
 }
 
 void func_02137454(void *arg0) {
