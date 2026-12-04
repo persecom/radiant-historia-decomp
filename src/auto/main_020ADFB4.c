@@ -216,14 +216,35 @@ func_020a9830(shop+SHOP_EQUIPMENT_DESCRIPTION_PRINTER,shop+SHOP_EQUIPMENT_DESCRI
 func_020a9610(shop+SHOP_EQUIPMENT_DESCRIPTION_REQUEST,*(u32 *)(shop+SHOP_EQUIPMENT_EXTRA_RESOURCE),1,*(u32 *)(shop+SHOP_EQUIPMENT_DESCRIPTION_WIDGET),0,0);
 }
 
-void func_020ae6e8(u8 *arg0) {
- s32 i;
- if (*(void **)(arg0+0x15c) != NULL) {func_020a9544(*(void **)(arg0+0x15c)); *(u32 *)(arg0+0x15c)=0;}
- if (*(void **)(arg0+0x164) != NULL) {func_020a9544(*(void **)(arg0+0x164)); *(u32 *)(arg0+0x164)=0;}
- if (*(void **)(arg0+0x160) != NULL) {func_020a9544(*(void **)(arg0+0x160)); *(u32 *)(arg0+0x160)=0;}
- if (*(void **)(arg0+0x168) != NULL) {func_020a9544(*(void **)(arg0+0x168)); *(u32 *)(arg0+0x168)=0;}
-for (i=0;i<5;i++) {s32 off=i*0x50; u8 *obi; func_020a994c(arg0+0x3f0+off);func_020a98a0(arg0+0x3f0+off);obi=*(u8 **)(arg0+off+0x3ec);if(obi!=NULL){((void (*)(u8 *))(*(void **)(obi+0xc)))(obi);*(u8 **)(arg0+i*0x50+0x3ec)=NULL;}}
-for (i=0;i<2;i++) {s32 off=i*0x50; u8 *obi; func_020a994c(arg0+0x580+off);func_020a98a0(arg0+0x580+off);obi=*(u8 **)(arg0+off+0x57c);if(obi!=NULL){((void (*)(u8 *))(*(void **)(obi+0xc)))(obi);*(u8 **)(arg0+i*0x50+0x57c)=NULL;}}
+/* Release shop item-name resources, stop their printers, and destroy the associated text widgets. */
+void func_020ae6e8(u8 *shop) {
+    s32 row;
+    if (*(void **)(shop + SHOP_ITEM_NAME_RESOURCE) != NULL) { func_020a9544(*(void **)(shop + SHOP_ITEM_NAME_RESOURCE)); *(u32 *)(shop + SHOP_ITEM_NAME_RESOURCE) = 0; }
+    if (*(void **)(shop + SHOP_ITEM_EXTRA_RESOURCE) != NULL) { func_020a9544(*(void **)(shop + SHOP_ITEM_EXTRA_RESOURCE)); *(u32 *)(shop + SHOP_ITEM_EXTRA_RESOURCE) = 0; }
+    if (*(void **)(shop + SHOP_EQUIPMENT_NAME_RESOURCE) != NULL) { func_020a9544(*(void **)(shop + SHOP_EQUIPMENT_NAME_RESOURCE)); *(u32 *)(shop + SHOP_EQUIPMENT_NAME_RESOURCE) = 0; }
+    if (*(void **)(shop + SHOP_EQUIPMENT_EXTRA_RESOURCE) != NULL) { func_020a9544(*(void **)(shop + SHOP_EQUIPMENT_EXTRA_RESOURCE)); *(u32 *)(shop + SHOP_EQUIPMENT_EXTRA_RESOURCE) = 0; }
+    for (row = 0; row < SHOP_ITEM_NAME_COUNT; row++) {
+        s32 rowOffset = row * SHOP_ITEM_NAME_STRIDE;
+        u8 *widget;
+        func_020a994c(shop + SHOP_ITEM_NAME_PRINTERS + rowOffset);
+        func_020a98a0(shop + SHOP_ITEM_NAME_PRINTERS + rowOffset);
+        widget = *(u8 **)(shop + rowOffset + SHOP_ITEM_NAME_WIDGETS);
+        if (widget != NULL) {
+            ((void (*)(u8 *))(*(void **)(widget + 0xc)))(widget);
+            *(u8 **)(shop + row * SHOP_ITEM_NAME_STRIDE + SHOP_ITEM_NAME_WIDGETS) = NULL;
+        }
+    }
+    for (row = 0; row < 2; row++) {
+        s32 rowOffset = row * SHOP_ITEM_NAME_STRIDE;
+        u8 *widget;
+        func_020a994c(shop + SHOP_SELECTED_NAME_PRINTER + rowOffset);
+        func_020a98a0(shop + SHOP_SELECTED_NAME_PRINTER + rowOffset);
+        widget = *(u8 **)(shop + rowOffset + SHOP_SELECTED_NAME_WIDGET);
+        if (widget != NULL) {
+            ((void (*)(u8 *))(*(void **)(widget + 0xc)))(widget);
+            *(u8 **)(shop + row * SHOP_ITEM_NAME_STRIDE + SHOP_SELECTED_NAME_WIDGET) = NULL;
+        }
+    }
 }
 
 /* Render one item name from the shop list or the equipped-item panel. */
