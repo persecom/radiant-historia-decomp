@@ -402,18 +402,19 @@ void *func_0209decc(void)
   return renderer;
 }
 
-void func_0209df60(void **arr) {
-    s16 i;
-    for (i = 0; i < 7; i++) {
-        void *obj = arr[i + 1];
-        void **vt = *(void ***)obj;
-        ((void (*)(void *))vt[3])(vt);
-        obj = arr[i + 1];
-        if (obj != NULL) {
-            func_0210c5dc(obj);
-            arr[i + 1] = NULL;
+void func_0209df60(void **renderer) {
+    /* Destroy the seven info-list text surfaces, their handles, and the shared resource. */
+    s16 surfaceIndex;
+    for (surfaceIndex = 0; surfaceIndex < INFO_LIST_SURFACE_COUNT; surfaceIndex++) {
+        void *surfaceHandle = renderer[surfaceIndex + 1];
+        void **surface = *(void ***)surfaceHandle;
+        ((void (*)(void *))surface[3])(surface);
+        surfaceHandle = renderer[surfaceIndex + 1];
+        if (surfaceHandle != NULL) {
+            func_0210c5dc(surfaceHandle);
+            renderer[surfaceIndex + 1] = NULL;
         }
     }
-    if (arr[0] != NULL) func_020a957c((void ***)arr);
-    if (arr != NULL) func_0210c5dc(arr);
+    if (renderer[0] != NULL) func_020a957c((void ***)renderer);
+    if (renderer != NULL) func_0210c5dc(renderer);
 }
