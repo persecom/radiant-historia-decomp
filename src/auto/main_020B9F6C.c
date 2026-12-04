@@ -52,28 +52,34 @@ void func_020b9f6c(void) {
 }
 
 void func_020c8640(s32, s32);
+/* Refresh the two selection widgets and relayout them when their style changes. */
 void func_020ba034(void) {
-u16 vals[4];
-u16 *table=vals;
-u8 *p=data_021601ec;
-u8 *obj;
-u16 i;
-s32 v;
-s32 mode;
+    u16 widgetRules[4];
+    u16 *table = widgetRules;
+    u8 *menu = data_021601ec;
+    u8 *widget;
+    u16 optionIndex;
+    s32 textComponent;
+    s32 mode;
+    u16 previousStyle;
+    widgetRules[0] = data_02143914[0]; widgetRules[1] = data_02143914[1]; widgetRules[2] = data_02143914[2]; widgetRules[3] = data_02143914[3];
 
-u16 prev;
-vals[0]=data_02143914[0]; vals[1]=data_02143914[1]; vals[2]=data_02143914[2]; vals[3]=data_02143914[3];
-
-for(i=0;i<2;i++){
-obj=ui_child_list_get(*(void **)(p+0x4c),table[i*2]);
-v=func_020c8adc(obj);
-prev=*(u16 *)(obj+0x30);
-if(p[0x98]==i){ *(u16 *)(obj+0x30)=0x11; func_020c8640(v,0x13); }
-else { *(u16 *)(obj+0x30)=0x10; func_020c8640(v,0x14); }
-
-if(func_020c73d8(obj)==0) ((void (*)(u8 *,s32,s32))(*(void **)(obj+0x24)))(obj,0,0);
-if(prev!=*(u16 *)(obj+0x30)) ui_widget_layout_slices(obj);
-}
+    for (optionIndex = 0; optionIndex < 2; optionIndex++) {
+        widget = ui_child_list_get(*(void **)(menu + UI_SLIDE_LIST_WIDGETS), table[optionIndex * 2]);
+        textComponent = func_020c8adc(widget);
+        previousStyle = *(u16 *)(widget + 0x30);
+        if (menu[0x98] == optionIndex) {
+            *(u16 *)(widget + 0x30) = 0x11;
+            func_020c8640(textComponent, 0x13);
+        } else {
+            *(u16 *)(widget + 0x30) = 0x10;
+            func_020c8640(textComponent, 0x14);
+        }
+        if (func_020c73d8(widget) == 0)
+            ((void (*)(u8 *, s32, s32))(*(void **)(widget + 0x24)))(widget, 0, 0);
+        if (previousStyle != *(u16 *)(widget + 0x30))
+            ui_widget_layout_slices(widget);
+    }
 }
 
 void func_020ba118(void) {
