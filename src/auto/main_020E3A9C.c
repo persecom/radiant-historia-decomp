@@ -222,28 +222,29 @@ void func_020e4028(u16 *quad, s32 pressed, s32 depth, s32 slot) {
     func_021098ac(quad);
 }
 
-void func_020e410c(u16 *arg0, s32 arg1, s32 arg2) {
-    s32 offset = 0;
-    if (arg2 == 0) {
+void func_020e410c(u16 *quad, s32 depth, s32 disabled) {
+    /* Draw a battle button with disabled or pressed texture and a one-pixel pressed inset. */
+    s32 pressedOffset = 0;
+    if (disabled == 0) {
         if (func_020df38c(3, 2) != 0) {
             func_020a3bbc(0x77);
-            offset = 1;
+            pressedOffset = 1;
         } else {
             func_020a3bbc(0x76);
         }
     } else {
         func_020a3bbc(0x78);
     }
-    arg0[1] = 0;
-    arg0[2] = 0;
-    arg0[3] = 0x54;
-    arg0[4] = 0xe;
-    arg0[8] = 0x54;
-    arg0[9] = 0xe;
-    arg0[5] = offset + 0x76;
-    arg0[6] = offset + 4;
-    arg0[7] = arg1;
-    func_021098ac(arg0);
+    quad[QUAD_SOURCE_X] = 0;
+    quad[QUAD_SOURCE_Y] = 0;
+    quad[QUAD_SOURCE_WIDTH] = 0x54;
+    quad[QUAD_SOURCE_HEIGHT] = 0xe;
+    quad[QUAD_WIDTH] = 0x54;
+    quad[QUAD_HEIGHT] = 0xe;
+    quad[QUAD_X] = pressedOffset + 0x76;
+    quad[QUAD_Y] = pressedOffset + 4;
+    quad[QUAD_Z] = depth;
+    func_021098ac(quad);
 }
 
 void func_020e419c(u16 *arg0, s32 arg1) {
