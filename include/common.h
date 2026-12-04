@@ -2,6 +2,11 @@
  * in new headers next to it. */
 #ifndef COMMON_H
 #define COMMON_H
+/* Initial party selection uses one-based character indices; zero means an empty slot. */
+enum DebugPartySetupLayout {
+    DEBUG_PARTY_PATH_BYTES = 0x30, DEBUG_PARTY_SLOT_COUNT = 3,
+    DEBUG_PARTY_OVERRIDE_CHARACTERS = 0x12b
+};
 /* Sprite actions select animation sequences; restarting invalidates the cached direction. */
 enum SpriteActionLayout {
     SPRITE_ACTION_DIRECTION = 0xc, SPRITE_ACTION_TABLE = 0x10,
