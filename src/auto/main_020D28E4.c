@@ -103,16 +103,17 @@ void func_020d28e4(void) {
     }
 }
 
-void func_020d2a44(s8 arg0, u8 arg1, s16 arg2) {
-    Unk14 buf = data_02144910;
-    if (arg1 == 0) {
-        buf.unk[6] = 0x7fff;
-    } else if (arg1 == 1) {
-        buf.unk[6] = 0;
+/* Draw a full-screen battle HUD fade with the requested alpha, color, and depth. */
+void func_020d2a44(s8 alpha, u8 colorSelection, s16 depth) {
+    BattleHudFadeQuad quad = data_02144910;
+    if (colorSelection == 0) {
+        quad.unk[HUD_FADE_QUAD_COLOR] = HUD_FADE_WHITE;
+    } else if (colorSelection == 1) {
+        quad.unk[HUD_FADE_QUAD_COLOR] = HUD_FADE_BLACK;
     }
-    *(volatile u32 *)0x040004A4 = (arg0 << 16) | 0xc0;
-    buf.unk[3] = arg2;
-    func_021099f8(&buf);
+    *(volatile u32 *)0x040004A4 = (alpha << 16) | 0xc0;
+    quad.unk[HUD_FADE_QUAD_DEPTH] = depth;
+    func_021099f8(&quad);
 }
 
 void func_020d2ac4(Unk3 *arg) {
