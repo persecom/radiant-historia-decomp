@@ -340,23 +340,24 @@ s32 func_02125a5c(void *handle) {
     return 0;
 }
 
-void func_02125af0(void *arg0, void *arg1) {
-    void **p;
+/* Validate a CRISS player and playback argument, synchronize it, and start playback. */
+void func_02125af0(void *playerHandle, void *playbackArgument) {
+    void **playerSlot;
     if (!data_02173194) {
-        func_02125e68(data_021561f4[10], data_021561f4[1]);
+        func_02125e68(data_021561f4[CRISS_PLAY_FUNCTION_NAME], data_021561f4[CRISS_FADE_NOT_INITIALIZED]);
         return;
     }
-    if (arg0 == NULL) {
-        func_02125e68(data_021561f4[10], data_021561f4[5]);
+    if (playerHandle == NULL) {
+        func_02125e68(data_021561f4[CRISS_PLAY_FUNCTION_NAME], data_021561f4[CRISS_FADE_NULL_HANDLE]);
         return;
     }
-    if (arg1 == NULL) {
-        func_02125e68(data_021561f4[10], data_021561f4[4]);
+    if (playbackArgument == NULL) {
+        func_02125e68(data_021561f4[CRISS_PLAY_FUNCTION_NAME], data_021561f4[CRISS_PLAY_NULL_ARGUMENT]);
         return;
     }
-    p = func_02125dc4(arg0);
-    func_02125e20(p);
-    func_02126940(*p, arg1);
+    playerSlot = func_02125dc4(playerHandle);
+    func_02125e20(playerSlot);
+    func_02126940(*playerSlot, playbackArgument);
 }
 
 void func_02125b78(void *arg0) {
