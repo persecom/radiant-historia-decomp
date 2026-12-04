@@ -197,24 +197,25 @@ void *func_0206ec3c(u16 arg0) {
 }
 
 extern void linked_list_remove(void *, void *);
-void func_0206ec84(u16 arg0) {
-    u8 *base = data_021600e8;
-    u8 *p = *(u8 **)(base + 0x54);
-    while (p != NULL) {
-        if (*(u16 *)p == arg0) {
-            linked_list_remove(base + 0x54, p);
-            if (*(u8 *)(p + 0x14) == 2) {
-                if (*(void **)(p + 0x4) != NULL) {
-                    func_0210c5dc(*(void **)(p + 0x4));
-                    *(void **)(p + 0x4) = NULL;
+/* Remove a retained effect request and free its copied position attachment. */
+void func_0206ec84(u16 requestId) {
+    u8 *manager = data_021600e8;
+    u8 *request = *(u8 **)(manager + EFFECT_MANAGER_REQUEST_LIST);
+    while (request != NULL) {
+        if (*(u16 *)request == requestId) {
+            linked_list_remove(manager + EFFECT_MANAGER_REQUEST_LIST, request);
+            if (*(u8 *)(request + EFFECT_REQUEST_PARAMS + EFFECT_SPAWN_ATTACHMENT_MODE) == EFFECT_ATTACH_POSITION_COPY) {
+                if (*(void **)(request + EFFECT_REQUEST_ATTACHMENT) != NULL) {
+                    func_0210c5dc(*(void **)(request + EFFECT_REQUEST_ATTACHMENT));
+                    *(void **)(request + EFFECT_REQUEST_ATTACHMENT) = NULL;
                 }
             }
-            if (p != NULL) {
-                func_0210c5dc(p);
+            if (request != NULL) {
+                func_0210c5dc(request);
             }
             return;
         }
-        p = *(u8 **)(p + 0x28);
+        request = *(u8 **)(request + 0x28);
     }
 }
 
