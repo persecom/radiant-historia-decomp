@@ -465,69 +465,59 @@ extern s32 func_02114518(void *, s32, void *, u32, u32, s32, void *, void *);
 extern void func_021147e8(void *, s32, u32);
 extern void func_02114728(void *, s32);
 extern void func_02114794(void *, s32, s32);
-s32 func_02134d50(u8 *arg0) {
-    struct {
-        u8 pad0[2];
-        s8 f2;
-        s8 f3;
-        s8 f4;
-        u8 pad5[0x13];
-        s16 f18;
-        u8 pad1a[6];
-        u8 *ch[4];
-        u8 pad30[4];
-        u8 f34[1];
-    } *s = (void *)arg0;
-    s32 i;
-    s32 count;
-    s32 ret;
+/* Clear RNA channel buffers and prepare PCM16 streaming with initial pan and volume. */
+s32 func_02134d50(u8 *playback) {
+    RnaPlaybackState *state = (void *)playback;
+    s32 channelIndex;
+    s32 outputChannels;
+    s32 setupResult;
 
-    if (s->f4 >= 1 && s->f3 == 1 && s->f2 == 2) {
-        count = 2;
+    if (state->unk_04 >= 1 && state->sourceCount == 1 && state->channelCount == 2) {
+        outputChannels = 2;
     } else {
-        count = s->f3;
+        outputChannels = state->sourceCount;
     }
 
-    for (i = 0; i < count; i++) {
-        u16 ime;
-        if (*(u16 *)s->ch[i] & 8) {
+    for (channelIndex = 0; channelIndex < outputChannels; channelIndex++) {
+        u16 savedInterruptEnable;
+        if (*(u16 *)state->channels[channelIndex] & RNA_CHANNEL_ACTIVE) {
             return 0;
         }
-        func_02008e68(0, *(void **)(s->ch[i] + 4), *(u16 *)(s->ch[i] + 0x18));
-        ime = *(volatile u16 *)0x04000208;
+        func_02008e68(0, *(void **)(state->channels[channelIndex] + 4), *(u16 *)(state->channels[channelIndex] + 0x18));
+        savedInterruptEnable = *(volatile u16 *)0x04000208;
         *(volatile u16 *)0x04000208 = 0;
-        *(u16 *)(s->ch[i] + 0x1a) = 0;
-        *(u16 *)(s->ch[i] + 0x1e) = 0x1800;
-        *(u16 *)(s->ch[i] + 0x1c) = 0;
-        *(u32 *)(s->ch[i] + 0xc) = 0;
-        *(u32 *)(s->ch[i] + 0x10) = 0;
-        *(u16 *)(s->ch[i]) &= 0xfffd;
+        *(u16 *)(state->channels[channelIndex] + 0x1a) = 0;
+        *(u16 *)(state->channels[channelIndex] + 0x1e) = RNA_RING_BUFFER_BYTES;
+        *(u16 *)(state->channels[channelIndex] + 0x1c) = 0;
+        *(u32 *)(state->channels[channelIndex] + 0xc) = 0;
+        *(u32 *)(state->channels[channelIndex] + 0x10) = 0;
+        *(u16 *)(state->channels[channelIndex]) &= RNA_CHANNEL_RESET_MASK;
         (void)*(volatile u16 *)0x04000208;
-        *(volatile u16 *)0x04000208 = ime;
+        *(volatile u16 *)0x04000208 = savedInterruptEnable;
     }
 
     {
-        u8 *ch0 = s->ch[0];
-        ret = func_02114518(
-            s->f34,
+        u8 *firstChannel = state->channels[0];
+        setupResult = func_02114518(
+            state->soundStream,
             1,
-            *(void **)(ch0 + 4),
-            *(u16 *)(ch0 + 0x18) * s->f2,
-            *(u32 *)(ch0 + 8),
-            *(s16 *)(ch0 + 0x2c),
+            *(void **)(firstChannel + 4),
+            *(u16 *)(firstChannel + 0x18) * state->channelCount,
+            *(u32 *)(firstChannel + 8),
+            *(s16 *)(firstChannel + 0x2c),
             (void *)func_021357e8,
-            s
+            state
         );
     }
 
-    for (i = 0; i < count; i++) {
-        func_021147e8(s->f34, i, *(u16 *)(s->ch[i] + 0x20));
-        func_02114728(s->f34, s->f18);
-        func_02114794(s->f34, i, 0);
-        *(u16 *)(s->ch[i] + 0x2a) = 0;
-        *(u16 *)(s->ch[i]) |= 8;
+    for (channelIndex = 0; channelIndex < outputChannels; channelIndex++) {
+        func_021147e8(state->soundStream, channelIndex, *(u16 *)(state->channels[channelIndex] + 0x20));
+        func_02114728(state->soundStream, state->volume);
+        func_02114794(state->soundStream, channelIndex, 0);
+        *(u16 *)(state->channels[channelIndex] + 0x2a) = 0;
+        *(u16 *)(state->channels[channelIndex]) |= RNA_CHANNEL_ACTIVE;
     }
 
-    return ret;
+    return setupResult;
 }
 
