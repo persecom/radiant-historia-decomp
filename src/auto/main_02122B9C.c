@@ -70,51 +70,52 @@ average:
 }
 
 extern u32 func_02122b9c(u8 *, u32, u32, s32);
-void func_02122ca8(u8 *arg0, u16 arg1, s32 arg2, u32 *arg3) {
-    u32 flag;
-    s32 v1;
-    s32 v2;
-    u32 rot;
-    u32 *r4;
+void func_02122ca8(u8 *animation, u16 materialIndex, s32 frame, u32 *result) {
+    /* Sample texture scale, rotation and translation, marking identity components. */
+    u32 flags;
+    s32 valueS;
+    s32 valueT;
+    u32 rotation;
+    u32 *tracks;
 
-    if ((arg0 + 8) != NULL && (u32)arg1 < arg0[9]) {
-        u8 *p = (arg0 + 8) + *(u16 *)((arg0 + 8) + 6);
-        r4 = (u32 *)(p + 4 + *(u16 *)p * (u32)arg1);
+    if ((animation + TEXTURE_SRT_DICT) != NULL && (u32)materialIndex < animation[9]) {
+        u8 *entryBlock = (animation + TEXTURE_SRT_DICT) + *(u16 *)((animation + TEXTURE_SRT_DICT) + RESOURCE_DICT_ENTRY_OFFSET);
+        tracks = (u32 *)(entryBlock + 4 + *(u16 *)entryBlock * (u32)materialIndex);
     } else {
-        r4 = NULL;
+        tracks = NULL;
     }
 
-    flag = arg3[0];
-    v1 = func_02122aa8(arg0, r4[6], r4[7], arg2);
-    v2 = func_02122aa8(arg0, r4[8], r4[9], arg2);
-    if (v1 == 0 && v2 == 0) {
-        flag |= 4;
+    flags = result[0];
+    valueS = func_02122aa8(animation, tracks[TEXTURE_SRT_TRANSLATE_S_TRACK], tracks[TEXTURE_SRT_TRANSLATE_S_TRACK + 1], frame);
+    valueT = func_02122aa8(animation, tracks[TEXTURE_SRT_TRANSLATE_T_TRACK], tracks[TEXTURE_SRT_TRANSLATE_T_TRACK + 1], frame);
+    if (valueS == 0 && valueT == 0) {
+        flags |= TEXTURE_SRT_TRANSLATION_IDENTITY;
     } else {
-        arg3[10] = v2;
-        arg3[9] = v1;
-        flag &= ~4;
+        result[TEX_SRT_TRANSLATE_T / 4] = valueT;
+        result[TEX_SRT_TRANSLATE_S / 4] = valueS;
+        flags &= ~TEXTURE_SRT_TRANSLATION_IDENTITY;
     }
 
-    rot = func_02122b9c(arg0, r4[4], r4[5], arg2);
-    if (rot == 0x10000000) {
-        flag |= 2;
+    rotation = func_02122b9c(animation, tracks[TEXTURE_SRT_ROTATION_TRACK], tracks[TEXTURE_SRT_ROTATION_TRACK + 1], frame);
+    if (rotation == TEXTURE_SRT_PACKED_IDENTITY_ROTATION) {
+        flags |= TEXTURE_SRT_ROTATION_IDENTITY;
     } else {
-        *(u16 *)((u8 *)arg3 + 0x20) = (u16)rot;
-        *(u16 *)((u8 *)arg3 + 0x22) = (u16)(rot >> 16);
-        flag &= ~2;
+        *(u16 *)((u8 *)result + TEX_SRT_SIN) = (u16)rotation;
+        *(u16 *)((u8 *)result + TEX_SRT_COS) = (u16)(rotation >> 16);
+        flags &= ~TEXTURE_SRT_ROTATION_IDENTITY;
     }
 
-    v1 = func_02122aa8(arg0, r4[0], r4[1], arg2);
-    v2 = func_02122aa8(arg0, r4[2], r4[3], arg2);
-    if (v1 == 0x1000 && v2 == 0x1000) {
-        flag |= 1;
+    valueS = func_02122aa8(animation, tracks[TEXTURE_SRT_SCALE_S_TRACK], tracks[TEXTURE_SRT_SCALE_S_TRACK + 1], frame);
+    valueT = func_02122aa8(animation, tracks[TEXTURE_SRT_SCALE_T_TRACK], tracks[TEXTURE_SRT_SCALE_T_TRACK + 1], frame);
+    if (valueS == TEXTURE_SRT_UNIT_SCALE && valueT == TEXTURE_SRT_UNIT_SCALE) {
+        flags |= TEXTURE_SRT_SCALE_IDENTITY;
     } else {
-        flag &= ~1;
-        arg3[6] = v1;
-        arg3[7] = v2;
+        flags &= ~TEXTURE_SRT_SCALE_IDENTITY;
+        result[TEX_SRT_SCALE_S / 4] = valueS;
+        result[TEX_SRT_SCALE_T / 4] = valueT;
     }
 
-    arg3[0] = flag;
+    result[0] = flags;
 }
 
 extern void *data_02155ee0;
