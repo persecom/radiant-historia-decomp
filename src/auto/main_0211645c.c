@@ -47,29 +47,23 @@ void func_02116488(u8 *arg0, s32 arg1) {
     *(void **)(arg0 + 0x158) = NULL;
 }
 
-void func_021164e0(u8 *arg0) {
-    typedef struct {
-        u8 pad[0x118];
-        s32 b0 : 1;
-        s32 b1 : 1;
-        s32 b2 : 1;
-        s32 b3 : 1;
-    } SndStrmPlayer;
-    SndStrmPlayer *p = (SndStrmPlayer *)arg0;
+/* Stop playback, invoke the stream stop callback, and release queued work under both mutexes. */
+void func_021164e0(u8 *player) {
+    SoundStreamPlayerStatus *status = (SoundStreamPlayerStatus *)player;
     func_02006afc(data_0216e1f8);
     if (data_0216cb10[1] != NULL) {
-        func_02006afc(data_0216cb10[1] + 0x10c8);
+        func_02006afc(data_0216cb10[1] + SOUND_STREAM_WORKER_MUTEX);
     }
-    if (p->b1) {
-        func_0211470c(arg0);
+    if (status->playing) {
+        func_0211470c(player);
     }
-    if (p->b0) {
-        ((void (*)(u8 *))(*(void **)(arg0 + 0x178)))(arg0);
+    if (status->allocated) {
+        ((void (*)(u8 *))(*(void **)(player + SOUND_STREAM_STOP_CALLBACK)))(player);
     }
-    func_02116578(arg0);
+    func_02116578(player);
     func_02006b4c(data_0216e1f8);
     if (data_0216cb10[1] != NULL) {
-        func_02006b4c(data_0216cb10[1] + 0x10c8);
+        func_02006b4c(data_0216cb10[1] + SOUND_STREAM_WORKER_MUTEX);
     }
 }
 
