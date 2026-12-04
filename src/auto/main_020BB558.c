@@ -159,26 +159,27 @@ func_021098ac(&other);
 }
 }
 
+/* Draw a three-piece textured strip, stretching its center piece to 180 pixels. */
 void func_020bbc24(void) {
- Unk_020bbb1c_10 other;
- Unk_020bbb1c_18 buf;
- s16 i;
- other = data_02143c68;
- buf = data_02143d34;
- *(volatile u32 *)0x40004a4 = 0x1f0080;
- func_020a3bbc(10);
- other.data[7] = 700;
- for(i=0;i<3;i++){
- s16 idx=i*6;
- other.data[1]=buf.data[idx];
- other.data[2]=buf.data[idx+1];
- other.data[3]=buf.data[idx+4];
- other.data[4]=buf.data[idx+5];
- other.data[5]=buf.data[idx+2];
- other.data[6]=buf.data[idx+3];
- other.data[8]=buf.data[idx+4];
- other.data[9]=buf.data[idx+5];
- if(i==1) other.data[8]=180;
- func_021098ac(other.data);
- }
+    Unk_020bbb1c_10 quad;
+    Unk_020bbb1c_18 layout;
+    s16 piece;
+    quad = data_02143c68;
+    layout = data_02143d34;
+    *(volatile u32 *)QUAD_GX_POLYGON_ATTR = 0x1f0080;
+    func_020a3bbc(10);
+    quad.data[QUAD_DESC_POSITION_Z] = 700;
+    for (piece = 0; piece < 3; piece++) {
+        s16 layoutIndex = piece * 6;
+        quad.data[QUAD_DESC_TEXTURE_X] = layout.data[layoutIndex];
+        quad.data[QUAD_DESC_TEXTURE_Y] = layout.data[layoutIndex + 1];
+        quad.data[QUAD_DESC_TEXTURE_WIDTH] = layout.data[layoutIndex + 4];
+        quad.data[QUAD_DESC_TEXTURE_HEIGHT] = layout.data[layoutIndex + 5];
+        quad.data[QUAD_DESC_POSITION_X] = layout.data[layoutIndex + 2];
+        quad.data[QUAD_DESC_POSITION_Y] = layout.data[layoutIndex + 3];
+        quad.data[QUAD_DESC_DISPLAY_WIDTH] = layout.data[layoutIndex + 4];
+        quad.data[QUAD_DESC_DISPLAY_HEIGHT] = layout.data[layoutIndex + 5];
+        if (piece == 1) quad.data[QUAD_DESC_DISPLAY_WIDTH] = 180;
+        func_021098ac(quad.data);
+    }
 }
