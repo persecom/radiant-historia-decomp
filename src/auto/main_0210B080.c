@@ -178,26 +178,27 @@ void func_0210b198(Unk_0210b300 *instance, u16 animationIndex, u32 startFrame, s
 #pragma pop
 extern void func_0211cd24(u8 *, u8 *);
 extern void func_02120bb0(void *);
-u8 *func_0210b27c(u8 *arg0, s32 arg1) {
-    if (*(u8 **)(arg0 + 0xfc) != NULL) {
-        func_0211cd24(arg0, *(u8 **)(arg0 + 0xfc));
+/* Detach both model animations, optionally free them, and clear their playback-active flags. */
+u8 *func_0210b27c(u8 *instance, s32 freeAnimations) {
+    if (*(u8 **)(instance + MODEL_INSTANCE_ANIMATION_A) != NULL) {
+        func_0211cd24(instance, *(u8 **)(instance + MODEL_INSTANCE_ANIMATION_A));
     }
-    if (*(u8 **)(arg0 + 0x100) != NULL) {
-        func_0211cd24(arg0, *(u8 **)(arg0 + 0x100));
+    if (*(u8 **)(instance + MODEL_INSTANCE_ANIMATION_B) != NULL) {
+        func_0211cd24(instance, *(u8 **)(instance + MODEL_INSTANCE_ANIMATION_B));
     }
-    if (arg1 != 0) {
-        if (*(u8 **)(arg0 + 0xfc) != NULL) {
-            ((void (*)(void *, u8 *))func_02120bb0)(data_02162648, *(u8 **)(arg0 + 0xfc));
+    if (freeAnimations != 0) {
+        if (*(u8 **)(instance + MODEL_INSTANCE_ANIMATION_A) != NULL) {
+            ((void (*)(void *, u8 *))func_02120bb0)(data_02162648, *(u8 **)(instance + MODEL_INSTANCE_ANIMATION_A));
         }
-        if (*(u8 **)(arg0 + 0x100) != NULL) {
-            ((void (*)(void *, u8 *))func_02120bb0)(data_02162648, *(u8 **)(arg0 + 0x100));
+        if (*(u8 **)(instance + MODEL_INSTANCE_ANIMATION_B) != NULL) {
+            ((void (*)(void *, u8 *))func_02120bb0)(data_02162648, *(u8 **)(instance + MODEL_INSTANCE_ANIMATION_B));
         }
     }
     {
-        u8 *p = arg0 + 0x100;
-        *(volatile u16 *)(p + 0xa4) &= ~8;
-        *(volatile u16 *)(p + 0xa4) &= ~0x10;
-        return p;
+        u8 *animationSlotB = instance + MODEL_INSTANCE_ANIMATION_B;
+        *(volatile u16 *)(animationSlotB + MODEL_INSTANCE_ANIMATION_FLAGS_FROM_B) &= ~MODEL_INSTANCE_ANIMATION_A_ACTIVE;
+        *(volatile u16 *)(animationSlotB + MODEL_INSTANCE_ANIMATION_FLAGS_FROM_B) &= ~MODEL_INSTANCE_ANIMATION_B_ACTIVE;
+        return animationSlotB;
     }
 }
 
