@@ -3,6 +3,12 @@
 #ifndef COMMON_H
 #define COMMON_H
 
+/* Event task script paths select either a battle event part or a time-move script. */
+enum EventScriptPathConstant {
+    EVENT_SCRIPT_PATH_BYTES = 0x20, EVENT_SCRIPT_PATH_BATTLE = 0,
+    EVENT_SCRIPT_PATH_TIME_MOVE = 1
+};
+
 /* Object-grid cell visibility bits and marker chain link. */
 enum ObjectGridMarkerLayout {
     OBJECT_GRID_CELL_ACTIVE_MASK = 3, OBJECT_GRID_CELL_HIDE_MARKERS = 4,
