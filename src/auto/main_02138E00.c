@@ -296,40 +296,41 @@ void func_02139450(u8 *arg0, u8 *arg1, s32 arg2, u8 arg3) {
 }
 
 extern void func_02126d1c(void *);
-void func_021394f8(u8 *arg0, u8 *arg1, s32 arg2, u8 arg3) {
-    void *r5 = *(void **)(arg1 + 8);
-    s32 r6 = 1;
-    func_021396e8(arg0, 1);
-    if (*(void **)(arg1 + 0) != *(void **)(arg0 + 8) || *(s32 *)(arg0 + 0x6c) != 1) {
-        void *obj = *(void **)(arg1 + 0);
-        if (((s32 (*)(void *))(*(void **)(*(u8 **)obj + 0x2c)))(obj) == 2 && *(s32 *)(arg0 + 0x68) == 0) {
-            r6 = 0;
+void func_021394f8(u8 *sound, u8 *slot, s32 delay, u8 action) {
+    /* Fade a sound slot to silence, or stop its player immediately when fading is unavailable. */
+    void *fader = *(void **)(slot + ACS_SOUND_SLOT_FADER);
+    s32 stop_immediately = 1;
+    func_021396e8(sound, 1);
+    if (*(void **)(slot + ACS_SOUND_SLOT_PLAYER) != *(void **)(sound + ACS_SOUND_CURRENT_PLAYER) || *(s32 *)(sound + ACS_SOUND_PLAYING) != 1) {
+        void *player = *(void **)(slot + ACS_SOUND_SLOT_PLAYER);
+        if (((s32 (*)(void *))(*(void **)(*(u8 **)player + ACS_SOUND_PLAYER_STATE_METHOD)))(player) == 2 && *(s32 *)(sound + ACS_SOUND_STOP_MODE) == 0) {
+            stop_immediately = 0;
         } else {
-            r6 = 1;
+            stop_immediately = 1;
         }
     }
-    if (r6 == 1) {
-        void *obj;
-        func_02126cb0(r5, (u32)-0x3c0, 0, 0, 0);
-        func_02126e50(r5, (void *)func_02139a9c, arg0, 0);
-        func_02126e60(r5, (void *)func_02139a9c, arg0, 3);
-        func_02126d1c(r5);
-        obj = *(void **)(arg1 + 0);
-        ((void (*)(void *))(*(void **)(*(u8 **)obj + 0x20)))(obj);
+    if (stop_immediately == 1) {
+        void *player;
+        func_02126cb0(fader, (u32)ACS_SOUND_VOLUME_SILENT, 0, 0, 0);
+        func_02126e50(fader, (void *)func_02139a9c, sound, 0);
+        func_02126e60(fader, (void *)func_02139a9c, sound, 3);
+        func_02126d1c(fader);
+        player = *(void **)(slot + ACS_SOUND_SLOT_PLAYER);
+        ((void (*)(void *))(*(void **)(*(u8 **)player + ACS_SOUND_PLAYER_STOP_METHOD)))(player);
     } else {
-        func_02126cb0(r5, (u32)-0x3c0, *(u32 *)(arg0 + 0xb0), arg2, *(u32 *)(arg0 + 0xc0));
-        func_02126e50(r5, (void *)func_02139a9c, arg0, 0);
-        func_02126e60(r5, (void *)func_02139a9c, arg0, 3);
+        func_02126cb0(fader, (u32)ACS_SOUND_VOLUME_SILENT, *(u32 *)(sound + ACS_SOUND_FADE_OUT_DURATION), delay, *(u32 *)(sound + ACS_SOUND_FADE_INTERVAL));
+        func_02126e50(fader, (void *)func_02139a9c, sound, 0);
+        func_02126e60(fader, (void *)func_02139a9c, sound, 3);
     }
-    if (*(void **)(arg1 + 0) == *(void **)(arg0 + 8)) {
-        if (*(s32 *)(arg0 + 0x68) == 0 && *(s32 *)(arg0 + 0x6c) == 1) {
-            void *obj = *(void **)(arg0 + 8);
-            ((void (*)(void *, s32))(*(void **)(*(u8 **)obj + 0x24)))(obj, 0);
+    if (*(void **)(slot + ACS_SOUND_SLOT_PLAYER) == *(void **)(sound + ACS_SOUND_CURRENT_PLAYER)) {
+        if (*(s32 *)(sound + ACS_SOUND_STOP_MODE) == 0 && *(s32 *)(sound + ACS_SOUND_PLAYING) == 1) {
+            void *player = *(void **)(sound + ACS_SOUND_CURRENT_PLAYER);
+            ((void (*)(void *, s32))(*(void **)(*(u8 **)player + ACS_SOUND_PLAYER_PLAY_METHOD)))(player, 0);
         }
-        *(s32 *)(arg0 + 0x6c) = 0;
+        *(s32 *)(sound + ACS_SOUND_PLAYING) = 0;
     }
-    arg1[4] = 1;
-    arg1[5] = arg3;
+    slot[ACS_SOUND_SLOT_STATE] = 1;
+    slot[ACS_SOUND_SLOT_ACTION] = action;
 }
 
 void func_02139664(u8 *arg0, u8 *arg1, u32 arg2, u8 arg3, u32 arg4) {
