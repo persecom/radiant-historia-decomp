@@ -215,38 +215,39 @@ data_0215cd40[6]=b;
 data_0215cd40[7]=c;
 }
 #pragma pop
-void func_020043f8(void *arg0,u32 offset,u32 size) {
- u32 second=data_0215cd40[6];
- u32 dst;
- if(second==0) {
-  dst=data_0215cd40[1]+offset;
- } else {
-  u32 boundary=data_0215cd40[7];
-  if(offset+size<boundary) {
-   dst=data_0215cd40[1]+offset;
-  } else if(offset>=boundary) {
-   dst=second+offset-boundary;
-  } else {
-   u32 firstSize=boundary-offset;
-   u32 first=data_0215cd40[1];
-   if(data_02145ba4!=-1 && firstSize>0x30) {
-    func_020085ec(data_02145ba4,arg0,first+offset,firstSize,1);
-   } else {
-    func_02008e38(arg0,first+offset,firstSize);
-   }
-   if(data_02145ba4!=-1) {
-    func_02008840(data_02145ba4,(u8 *)arg0+firstSize,second,size-firstSize,0,0,1);
-   } else {
-    func_02008e38((u8 *)arg0+firstSize,second,size-firstSize);
-   }
-   return;
-  }
- }
- if(data_02145ba4!=-1) {
-  func_02008840(data_02145ba4,arg0,dst,size,0,0,1);
- } else {
-  func_02008e38(arg0,dst,size);
- }
+/* Upload bytes across up to two VRAM banks, finishing the first bank before starting the second. */
+void func_020043f8(void *source, u32 offset, u32 size) {
+    u32 secondBank = data_0215cd40[VRAM_UPLOAD_SECOND_BASE];
+    u32 destination;
+    if (secondBank == 0) {
+        destination = data_0215cd40[VRAM_UPLOAD_FIRST_BASE] + offset;
+    } else {
+        u32 splitOffset = data_0215cd40[VRAM_UPLOAD_SPLIT_OFFSET];
+        if (offset + size < splitOffset) {
+            destination = data_0215cd40[VRAM_UPLOAD_FIRST_BASE] + offset;
+        } else if (offset >= splitOffset) {
+            destination = secondBank + offset - splitOffset;
+        } else {
+            u32 firstSize = splitOffset - offset;
+            u32 firstBank = data_0215cd40[VRAM_UPLOAD_FIRST_BASE];
+            if (data_02145ba4 != VRAM_UPLOAD_DMA_DISABLED && firstSize > VRAM_UPLOAD_DMA_THRESHOLD) {
+                func_020085ec(data_02145ba4, source, firstBank + offset, firstSize, 1);
+            } else {
+                func_02008e38(source, firstBank + offset, firstSize);
+            }
+            if (data_02145ba4 != VRAM_UPLOAD_DMA_DISABLED) {
+                func_02008840(data_02145ba4, (u8 *)source + firstSize, secondBank, size - firstSize, 0, 0, 1);
+            } else {
+                func_02008e38((u8 *)source + firstSize, secondBank, size - firstSize);
+            }
+            return;
+        }
+    }
+    if (data_02145ba4 != VRAM_UPLOAD_DMA_DISABLED) {
+        func_02008840(data_02145ba4, source, destination, size, 0, 0, 1);
+    } else {
+        func_02008e38(source, destination, size);
+    }
 }
 
 void func_02004544(void) {
