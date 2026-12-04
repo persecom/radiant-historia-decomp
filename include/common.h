@@ -1430,6 +1430,18 @@ enum BattleActionContextLayout {
     BATTLE_ACTION_NEXT_STATE = 0x24,
     BATTLE_ACTION_SOUND_ID = 0x90
 };
+/* Field menu text slots own a window, a task, and a text-reader context. */
+enum FieldMenuTextLayout {
+    FIELD_MENU_TEXT_BANKS = 0x9c,
+    FIELD_MENU_TEXT_WINDOWS = 0xb4,
+    FIELD_MENU_TEXT_TASKS = 0xb8,
+    FIELD_MENU_TEXT_READERS = 0xec,
+    FIELD_MENU_TEXT_STRIDE = 0x50,
+    FIELD_MENU_TEXT_DEPTH = 0x2bc000,
+    FIELD_MENU_TEXT_LEFT = 0,
+    FIELD_MENU_TEXT_RIGHT = 1,
+    FIELD_MENU_TEXT_CENTER = 2
+};
 /* Compressed material-color tracks: constants or RGB555 samples at full, half, or quarter rate. */
 enum MaterialColorTrackConstants {
     MATERIAL_COLOR_CONSTANT = 0x20000000,
