@@ -1,5 +1,6 @@
 /* 26 functions from 0x02138E00 to 0x02139CDC (main), found by ds-decomp. */
 #include "common.h"
+#include "audio_synthesis.h"
 typedef struct {
  u8 pad0; u8 state; u8 flag2; u8 pad3[5];
  u32 field8; u8 padc[0x54]; s16 field60; u8 pad62[0x46];
@@ -115,19 +116,20 @@ s32 func_02139ab8(u8 *arg0, s32 arg1, u16 *arg2) {
     return -1;
 }
 
-void func_02139b34(u8 *arg0, s32 arg1, s32 arg2, void *arg3) {
-    s32 val = (*(s32 *)(arg0 + arg2 * 4 + 4) - 0x40) & 0x3ff;
-    u8 *p = arg0 + 0x14 + (arg2 << 11);
-    u8 *dst = p + val * 2;
-    s32 c;
-    *(s32 *)(arg0 + arg2 * 4 + 4) = val;
-    c = *(s32 *)(arg0 + 0xc);
-    if ((arg1 & 0x1f) != 0 || (c & 0x1f) != 0) {
+/* Transform subband values into the channel ring and window them into 32 PCM16 samples. */
+void func_02139b34(u8 *workspace, s32 subbandAddress, s32 channel, void *pcmOutput) {
+    s32 cursor = (*(s32 *)(workspace + channel * 4 + AUDIO_SYNTHESIS_CURSOR) - AUDIO_SYNTHESIS_BLOCK_SAMPLES) & AUDIO_SYNTHESIS_RING_MASK;
+    u8 *ring = workspace + AUDIO_SYNTHESIS_RING + (channel << AUDIO_SYNTHESIS_RING_BYTE_SHIFT);
+    u8 *transformOutput = ring + cursor * 2;
+    s32 transformTableAddress;
+    *(s32 *)(workspace + channel * 4 + AUDIO_SYNTHESIS_CURSOR) = cursor;
+    transformTableAddress = *(s32 *)(workspace + AUDIO_SYNTHESIS_TRANSFORM_TABLE);
+    if ((subbandAddress & AUDIO_SYNTHESIS_ALIGNMENT_MASK) != 0 || (transformTableAddress & AUDIO_SYNTHESIS_ALIGNMENT_MASK) != 0) {
         while (1) {
         }
     }
-    func_02130b48(arg1, c, dst);
-    data_0215cc6c[*(s32 *)((u8 *)arg0 + 4 + arg2 * 4) >> 6](p + *(s32 *)((u8 *)arg0 + 4 + arg2 * 4) * 2, *(u32 *)(arg0 + 0x10), arg3);
+    AudioSynthesis_Transform32(subbandAddress, transformTableAddress, transformOutput);
+    data_0215cc6c[*(s32 *)((u8 *)workspace + AUDIO_SYNTHESIS_CURSOR + channel * 4) >> AUDIO_SYNTHESIS_PHASE_SHIFT](ring + *(s32 *)((u8 *)workspace + AUDIO_SYNTHESIS_CURSOR + channel * 4) * 2, *(u32 *)(workspace + AUDIO_SYNTHESIS_WINDOW_TABLE), pcmOutput);
 }
 
 void func_02139bbc(u32 arg0, u32 arg1, u32 arg2) {
