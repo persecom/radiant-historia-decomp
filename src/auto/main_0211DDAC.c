@@ -148,55 +148,56 @@ void func_0211e180(u8 *arg0)
   *((u32 *) (arg0 + 8)) |= 0x20;
 }
 
-void func_0211e1a8(u8 *arg0) {
-    u32 flags = *(u32 *)(arg0 + 8);
-    if (!(flags & 0x200)) {
-        u32 idx = (*(u8 **)arg0)[1];
-        u32 mode;
+void func_0211e1a8(u8 *state) {
+    /* Evaluate an SBC NODE visibility command with callbacks before evaluation, application, and completion. */
+    u32 flags = *(u32 *)(state + 8);
+    if (!(flags & SBC_SKIP_NODE)) {
+        u32 nodeId = (*(u8 **)state)[1];
+        u32 callbackTiming;
         u32 handled;
 
-        arg0[0xac] = (u8)idx;
-        *(u32 *)(arg0 + 8) = flags | 4;
-        *(u32 *)(arg0 + 0xb8) = (u32)(arg0 + 0x184);
+        state[SBC_CURRENT_NODE_ID] = (u8)nodeId;
+        *(u32 *)(state + 8) = flags | SBC_STATE_NODE_VALID;
+        *(u32 *)(state + SBC_VISIBILITY_RESULT_POINTER) = (u32)(state + SBC_VISIBILITY_RESULT_BUFFER);
 
-        mode = *(void **)(arg0 + 0x14) != NULL ? arg0[0x8e] : 0;
-        if (mode == 1) {
-            *(u32 *)(arg0 + 8) &= ~0x40;
-            (*(void (**)(void *))(arg0 + 0x14))(arg0);
-            mode = *(void **)(arg0 + 0x14) != NULL ? arg0[0x8e] : 0;
-            handled = *(u32 *)(arg0 + 8) & 0x40;
+        callbackTiming = *(void **)(state + SBC_NODE_CALLBACK) != NULL ? state[SBC_NODE_CALLBACK_TIMING] : 0;
+        if (callbackTiming == 1) {
+            *(u32 *)(state + 8) &= ~SBC_STATE_CALLBACK_HANDLED;
+            (*(void (**)(void *))(state + SBC_NODE_CALLBACK))(state);
+            callbackTiming = *(void **)(state + SBC_NODE_CALLBACK) != NULL ? state[SBC_NODE_CALLBACK_TIMING] : 0;
+            handled = *(u32 *)(state + 8) & SBC_STATE_CALLBACK_HANDLED;
         } else {
             handled = 0;
         }
         if (!handled) {
-            u8 *ctx = *(u8 **)(arg0 + 4);
-            void *p = *(void **)(ctx + 0x18);
-            if (p == NULL || !(*(u32 *)(ctx + 0x4c + (idx >> 5) * 4) & (1 << (idx & 0x1f))) ||
-                !(*(s32 (**)(void *, void *, u32))(ctx + 0x1c))(*(void **)(arg0 + 0xb8), p, idx)) {
-                **(u32 **)(arg0 + 0xb8) = (*(u8 **)arg0)[2] & 1;
+            u8 *renderObject = *(u8 **)(state + 4);
+            void *visibilityAnimation = *(void **)(renderObject + SBC_OBJECT_VISIBILITY_ANIMATION);
+            if (visibilityAnimation == NULL || !(*(u32 *)(renderObject + SBC_OBJECT_VISIBILITY_MASK + (nodeId >> 5) * 4) & (1 << (nodeId & 0x1f))) ||
+                !(*(s32 (**)(void *, void *, u32))(renderObject + SBC_OBJECT_VISIBILITY_EVALUATOR))(*(void **)(state + SBC_VISIBILITY_RESULT_POINTER), visibilityAnimation, nodeId)) {
+                **(u32 **)(state + SBC_VISIBILITY_RESULT_POINTER) = (*(u8 **)state)[2] & 1;
             }
         }
-        if (mode == 2) {
-            *(u32 *)(arg0 + 8) &= ~0x40;
-            (*(void (**)(void *))(arg0 + 0x14))(arg0);
-            mode = *(void **)(arg0 + 0x14) != NULL ? arg0[0x8e] : 0;
-            handled = *(u32 *)(arg0 + 8) & 0x40;
+        if (callbackTiming == 2) {
+            *(u32 *)(state + 8) &= ~SBC_STATE_CALLBACK_HANDLED;
+            (*(void (**)(void *))(state + SBC_NODE_CALLBACK))(state);
+            callbackTiming = *(void **)(state + SBC_NODE_CALLBACK) != NULL ? state[SBC_NODE_CALLBACK_TIMING] : 0;
+            handled = *(u32 *)(state + 8) & SBC_STATE_CALLBACK_HANDLED;
         } else {
             handled = 0;
         }
         if (!handled) {
-            if (**(u32 **)(arg0 + 0xb8) != 0) {
-                *(u32 *)(arg0 + 8) |= 1;
+            if (**(u32 **)(state + SBC_VISIBILITY_RESULT_POINTER) != 0) {
+                *(u32 *)(state + 8) |= SBC_STATE_VISIBLE;
             } else {
-                *(u32 *)(arg0 + 8) &= ~1;
+                *(u32 *)(state + 8) &= ~SBC_STATE_VISIBLE;
             }
         }
-        if (mode == 3) {
-            *(u32 *)(arg0 + 8) &= ~0x40;
-            (*(void (**)(void *))(arg0 + 0x14))(arg0);
+        if (callbackTiming == 3) {
+            *(u32 *)(state + 8) &= ~SBC_STATE_CALLBACK_HANDLED;
+            (*(void (**)(void *))(state + SBC_NODE_CALLBACK))(state);
         }
     }
-    *(u8 **)arg0 += 3;
+    *(u8 **)state += 3;
 }
 
 extern void func_021205ec(u32, void *, u32);
