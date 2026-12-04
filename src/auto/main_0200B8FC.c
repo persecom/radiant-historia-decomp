@@ -161,21 +161,22 @@ s32 func_0200bb3c(u8 *arg0, void *arg1, s32 arg2) {
     return arg2;
 }
 
-u32 func_0200bb90(u8 *arg0, void *arg1, u32 arg2) {
-    u32 sp4;
-    u32 sp0;
-    u32 *ptr;
-    if (func_0200d4a0(arg0, &sp0) != 0 && func_0200d460(arg0, &sp4) != 0) {
-        if (sp0 + arg2 > sp4) {
-            arg2 = sp4 - sp0;
+/* Queue an asynchronous file read, clamping its length to the remaining bytes. */
+u32 func_0200bb90(u8 *file, void *destination, u32 length) {
+    u32 fileLength;
+    u32 position;
+    u32 *readArguments;
+    if (func_0200d4a0(file, &position) != 0 && func_0200d460(file, &fileLength) != 0) {
+        if (position + length > fileLength) {
+            length = fileLength - position;
         }
     }
-    ptr = (u32 *)(arg0 + 0x30);
-    *(u32 **)(arg0 + 0x10) = ptr;
-    ptr[0] = (u32)arg1;
-    ptr[1] = arg2;
-    func_0200afb4(arg0, 0, 0);
-    return arg2;
+    readArguments = (u32 *)(file + FS_READ_ARGUMENTS_OFFSET);
+    *(u32 **)(file + FS_FILE_ARGUMENTS_OFFSET) = readArguments;
+    readArguments[0] = (u32)destination;
+    readArguments[1] = length;
+    func_0200afb4(file, FS_COMMAND_READ_FILE, FS_COMMAND_ASYNCHRONOUS);
+    return length;
 }
 
 s32 func_0200bc08(void *arg0, void *arg1) {
