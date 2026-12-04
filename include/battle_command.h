@@ -1,5 +1,12 @@
 #ifndef BATTLE_COMMAND_H
 #define BATTLE_COMMAND_H
+
+/* Touch rectangles are stored as four words: x, y, width and height. */
+enum BattleTouchRectLayout {
+    BATTLE_GRID_TOUCH_COUNT = 9, BATTLE_TOUCH_RECT_WORDS = 4,
+    BATTLE_TOUCH_RECT_X = 0, BATTLE_TOUCH_RECT_Y = 1,
+    BATTLE_TOUCH_RECT_WIDTH = 2, BATTLE_TOUCH_RECT_HEIGHT = 3
+};
 /* Battle target cursor coordinates map the enemy grid and party row to cell IDs. */
 enum BattleTargetCursorLayout {
     BATTLE_TARGET_CURSOR = 0xb8,
