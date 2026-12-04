@@ -126,37 +126,38 @@ extern void func_02115dc0(void *, s32, s32, s32);
 #pragma opt_propagation reset
 extern s32 func_0200a4f4(void *);
 
-s32 func_02115e58(s32 arg0, u16 arg1, s32 arg2, s32 arg3) {
-    u8 *obj = (u8 *)arg0;
-    u32 count;
-    u8 *entry;
-    u32 field3c;
-    s32 len;
-    void *buf;
+/* Load one uncached wave archive entry into a managed buffer and publish its pointer. */
+s32 func_02115e58(s32 waveArchive, u16 waveIndex, s32 fileId, s32 loadContext) {
+    u8 *archive = (u8 *)waveArchive;
+    u32 waveCount;
+    u8 *offsetEntry;
+    u32 fileOffset;
+    s32 byteCount;
+    void *buffer;
 
-    if (func_0200a530((void *)arg0, arg1) != 0) {
+    if (func_0200a530((void *)waveArchive, waveIndex) != 0) {
         return 1;
     }
-    count = func_0200a4f4((void *)arg0);
-    entry = (u8 *)arg0 + (*(u32 *)((u8 *)arg0 + 0x38) + arg1) * 4;
-    field3c = *(u32 *)(entry + 0x3c);
-    if (arg1 < count - 1) {
-        len = *(u32 *)(entry + 0x40) - field3c;
+    waveCount = func_0200a4f4((void *)waveArchive);
+    offsetEntry = (u8 *)waveArchive + (*(u32 *)((u8 *)waveArchive + WAVE_ARCHIVE_WAVE_COUNT) + waveIndex) * 4;
+    fileOffset = *(u32 *)(offsetEntry + WAVE_ARCHIVE_TABLE);
+    if (waveIndex < waveCount - 1) {
+        byteCount = *(u32 *)(offsetEntry + WAVE_ARCHIVE_NEXT_TABLE_WORD) - fileOffset;
     } else {
-        len = *(u32 *)((u8 *)arg0 + 8) - field3c;
+        byteCount = *(u32 *)((u8 *)waveArchive + WAVE_ARCHIVE_FILE_SIZE) - fileOffset;
     }
-    if (arg3 == 0) {
+    if (loadContext == 0) {
         return 0;
     }
-    buf = func_0211543c((void *)arg3, len + 0x20, (void *)func_02115e10, arg0, arg1);
-    if (buf == NULL) {
+    buffer = func_0211543c((void *)loadContext, byteCount + WAVE_ARCHIVE_LOAD_PADDING, (void *)func_02115e10, waveArchive, waveIndex);
+    if (buffer == NULL) {
         return 0;
     }
-    if ((s32)func_0211519c((void *)arg2, buf, (void *)len, (void *)field3c) != len) {
+    if ((s32)func_0211519c((void *)fileId, buffer, (void *)byteCount, (void *)fileOffset) != byteCount) {
         return 0;
     }
-    func_02006da8(buf, (void *)len);
-    func_0200a4fc((void *)arg0, arg1, buf);
+    func_02006da8(buffer, (void *)byteCount);
+    func_0200a4fc((void *)waveArchive, waveIndex, buffer);
     return 1;
 }
 
