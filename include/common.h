@@ -364,7 +364,8 @@ enum BattleEntranceCallbackLayout {
     BATTLE_ENTRANCE_RENDER_CALLBACK = 0x3c,
     BATTLE_ENTRANCE_SUB_RENDER_CALLBACK = 0x50,
     BATTLE_ENTRANCE_EFFECT_CALLBACK = 0x64,
-    BATTLE_ENTRANCE_SUB_EFFECT_CALLBACK = 0x78
+    BATTLE_ENTRANCE_SUB_EFFECT_CALLBACK = 0x78,
+    BATTLE_ENTRANCE_FINISHED = 0x90
 };
 /* Geometry-engine command ports used for a translated/scaled textured quad. */
 #define GX_REG_MTX_PUSH 0x04000444
