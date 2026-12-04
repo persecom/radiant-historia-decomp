@@ -642,47 +642,53 @@ void *func_020d3fac(u8 arg0) {
     return NULL;
 }
 
-void func_020d3fe8(u8 *p,u8 *list,u8 *arg2) {
-s32 found=0;
-ObjectList_020d3fe8 *node=(ObjectList_020d3fe8 *)list;
-Mgr_020d3160 *mgr;
-u16 count;
-func_020d3160(6,**(u8 **)(p+0x118),0,*(u16 *)(p+0x90)&255);
-mgr=data_02160244;
-count=mgr->unk_168;
-while(node) {
-void *obj=node->object;
-if(obj) {
-u8 *entry=mgr->unk_160;
-while(entry) {
-if(*(void **)entry==obj) {found=1;break;}
-entry=*(u8 **)(entry+8);
-}
-}
-if(found) break;
-node=node->next;
-}
-if(arg2[7]!=8) {
-func_020d0884();
-while(list) {
-void *obj=*(void **)list;
-if(obj) {
-u8 *entry=func_0210c594(12,data_02155c3c);
-*(void **)entry=obj;
-func_021167f0((u8 *)data_02160244+0x160,entry);
-}
-list=*(u8 **)(list+0x18);
-}
-}
-mgr=data_02160244;
-if(mgr->unk_144==4 && count==0) found=1;
-if(found) mgr->unk_144=*(s16 *)(arg2+0x16);
-else {
-s32 value=*(s16 *)(arg2+0x16);
-s32 zero=0;
-mgr->unk_144=value;
-func_020d3160(7,zero,zero,zero);
-func_020d3160(zero,zero,zero,zero);
-}
+/* Track transition objects and reset combo feedback when the new objects do not overlap the old list. */
+void func_020d3fe8(u8 *actor, u8 *objects, u8 *transition) {
+    s32 overlapsPrevious = 0;
+    ObjectList_020d3fe8 *objectNode = (ObjectList_020d3fe8 *)objects;
+    Mgr_020d3160 *manager;
+    u16 previousObjectCount;
+    func_020d3160(BATTLE_COMBO_SET_PAUSED, **(u8 **)(actor + BATTLE_OBJECT_PAUSE_SOURCE), 0, *(u16 *)(actor + BATTLE_OBJECT_ID) & 255);
+    manager = data_02160244;
+    previousObjectCount = manager->unk_168;
+    while (objectNode) {
+        void *object = objectNode->object;
+        if (object) {
+            u8 *trackedEntry = manager->unk_160;
+            while (trackedEntry) {
+                if (*(void **)trackedEntry == object) {
+                    overlapsPrevious = 1;
+                    break;
+                }
+                trackedEntry = *(u8 **)(trackedEntry + 8);
+            }
+        }
+        if (overlapsPrevious) break;
+        objectNode = objectNode->next;
+    }
+    if (transition[BATTLE_TRANSITION_KIND] != BATTLE_TRANSITION_KEEP_OBJECTS) {
+        func_020d0884();
+        while (objects) {
+            void *object = *(void **)objects;
+            if (object) {
+                u8 *trackedEntry = func_0210c594(12, data_02155c3c);
+                *(void **)trackedEntry = object;
+                func_021167f0((u8 *)data_02160244 + BATTLE_TRACKED_OBJECTS, trackedEntry);
+            }
+            objects = *(u8 **)(objects + 0x18);
+        }
+    }
+    manager = data_02160244;
+    if (manager->unk_144 == BATTLE_TRANSITION_EMPTY_STATE && previousObjectCount == 0)
+        overlapsPrevious = 1;
+    if (overlapsPrevious)
+        manager->unk_144 = *(s16 *)(transition + BATTLE_TRANSITION_STATE);
+    else {
+        s32 nextState = *(s16 *)(transition + BATTLE_TRANSITION_STATE);
+        s32 zero = 0;
+        manager->unk_144 = nextState;
+        func_020d3160(BATTLE_COMBO_FINISH, zero, zero, zero);
+        func_020d3160(zero, zero, zero, zero);
+    }
 }
 
