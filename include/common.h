@@ -15,6 +15,19 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Script expression tokens map punctuation to arithmetic, bitwise and comparison operations. */
+enum ScriptOperator {
+    SCRIPT_OPERATOR_NONE = 0, SCRIPT_OPERATOR_ADD = 1,
+    SCRIPT_OPERATOR_SUBTRACT = 2, SCRIPT_OPERATOR_MULTIPLY = 3,
+    SCRIPT_OPERATOR_DIVIDE = 4, SCRIPT_OPERATOR_REMAINDER = 5,
+    SCRIPT_OPERATOR_ASSIGN = 6, SCRIPT_OPERATOR_AND = 7,
+    SCRIPT_OPERATOR_OR = 8, SCRIPT_OPERATOR_XOR = 9,
+    SCRIPT_OPERATOR_COMPLEMENT = 10, SCRIPT_OPERATOR_EQUAL = 11,
+    SCRIPT_OPERATOR_NOT_EQUAL = 12, SCRIPT_OPERATOR_GREATER = 13,
+    SCRIPT_OPERATOR_GREATER_EQUAL = 14, SCRIPT_OPERATOR_LESS = 15,
+    SCRIPT_OPERATOR_LESS_EQUAL = 16
+};
+
 /* Nitro resource dictionaries use 16-byte names and four-byte Patricia nodes. */
 enum ResourceDictionaryLayout {
     RESOURCE_DICT_COUNT = 1, RESOURCE_DICT_ENTRY_OFFSET = 6,
