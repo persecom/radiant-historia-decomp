@@ -335,16 +335,17 @@ s32 func_020bdf24(volatile s32 arg0, ...) {
     return 0;
 }
 
+/* Dispatch game modes and preserve the previous mode and transition flags. */
 void func_020bdf38(void){
 s32 mode=35;
-s32 zero=0,otherZero=0,two=2,arg=35;
+s32 clearedRequest=0,clearedTransitionFlags=0,fieldMode=2,initialMode=35;
 for(;;){
-u8 next=data_02160204[0xd8];
-if(next){mode=next;data_02160204[0xd8]=zero;func_020212fc();}
-data_02160204[0xd6]=data_02160204[0xd7];
-data_02160204[0xd7]=mode;
-*(u16*)(data_02160204+0x104)=*(u16*)(data_02160204+0x102);
-*(u16*)(data_02160204+0x102)=otherZero;
+u8 requestedMode=data_02160204[FIELD_RUNTIME_REQUESTED_MODE];
+if(requestedMode){mode=requestedMode;data_02160204[FIELD_RUNTIME_REQUESTED_MODE]=clearedRequest;func_020212fc();}
+data_02160204[FIELD_RUNTIME_PREVIOUS_MODE]=data_02160204[FIELD_RUNTIME_CURRENT_MODE];
+data_02160204[FIELD_RUNTIME_CURRENT_MODE]=mode;
+*(u16*)(data_02160204+FIELD_RUNTIME_PREVIOUS_TRANSITION_FLAGS)=*(u16*)(data_02160204+FIELD_RUNTIME_TRANSITION_FLAGS);
+*(u16*)(data_02160204+FIELD_RUNTIME_TRANSITION_FLAGS)=clearedTransitionFlags;
 switch(mode){
 case 1:mode=func_020dbd0c();break;
 case 2:mode=func_0203fd08();break;
@@ -358,8 +359,8 @@ case 15:mode=func_0203c3bc();break;
 case 35:mode=func_020a80dc();break;
 case 36:mode=func_020a79a4();break;
 case 18:mode=func_02045034();break;
-case 30:mode=func_020b72e4(two);break;
-case 31:mode=func_020764f4(arg);break;
+case 30:mode=func_020b72e4(fieldMode);break;
+case 31:mode=func_020764f4(initialMode);break;
 case 37:mode=func_020bac80();break;
 case 38:mode=func_020c9c3c();break;
 case 29:mode=func_020cbfa8();break;
