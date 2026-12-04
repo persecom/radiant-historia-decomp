@@ -88,26 +88,27 @@ void *func_020a583c(void) {
     return func_0210c594(0x80, data_02155c3c);
 }
 
-void func_020a5858(u8 *arg0) {
-    if (arg0 == NULL) {
+/* Stop text reveal and release a world-map text panel and both rendering surfaces. */
+void func_020a5858(u8 *panel) {
+    if (panel == NULL) {
         return;
     }
-    if (*(u16 *)(arg0 + 0x5c) & 1) {
-        func_020a994c(arg0 + 0xc);
-        func_020a98a0(arg0 + 0xc);
+    if (*(u16 *)(panel + WORLD_TEXT_FLAGS) & WORLD_TEXT_REVEAL_ACTIVE) {
+        func_020a994c(panel + WORLD_TEXT_REVEAL_TASK);
+        func_020a98a0(panel + WORLD_TEXT_REVEAL_TASK);
     }
-    func_020a9544(*(void **)(arg0 + 0));
-    *(void **)(arg0 + 0) = NULL;
-    if (*(u8 **)(arg0 + 4) != NULL) {
-        (*(void (**)(void *))(*(u8 **)(arg0 + 4) + 0xc))(*(void **)(arg0 + 4));
-        *(void **)(arg0 + 4) = NULL;
+    func_020a9544(*(void **)(panel + 0));
+    *(void **)(panel + 0) = NULL;
+    if (*(u8 **)(panel + WORLD_TEXT_SURFACE) != NULL) {
+        (*(void (**)(void *))(*(u8 **)(panel + WORLD_TEXT_SURFACE) + WORLD_TEXT_SURFACE_DESTROY_CALLBACK))(*(void **)(panel + WORLD_TEXT_SURFACE));
+        *(void **)(panel + WORLD_TEXT_SURFACE) = NULL;
     }
-    if (*(u8 **)(arg0 + 8) != NULL) {
-        (*(void (**)(void *))(*(u8 **)(arg0 + 8) + 0xc))(*(void **)(arg0 + 8));
-        *(void **)(arg0 + 8) = NULL;
+    if (*(u8 **)(panel + WORLD_TEXT_TILE_SURFACE) != NULL) {
+        (*(void (**)(void *))(*(u8 **)(panel + WORLD_TEXT_TILE_SURFACE) + WORLD_TEXT_SURFACE_DESTROY_CALLBACK))(*(void **)(panel + WORLD_TEXT_TILE_SURFACE));
+        *(void **)(panel + WORLD_TEXT_TILE_SURFACE) = NULL;
     }
-    if (arg0 != NULL) {
-        func_0210c5dc(arg0);
+    if (panel != NULL) {
+        func_0210c5dc(panel);
     }
 }
 
