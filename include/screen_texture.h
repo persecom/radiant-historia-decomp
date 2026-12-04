@@ -22,4 +22,14 @@ enum ScreenTextureRendererLayout {
     SCREEN_TEXTURE_RESOURCE_LIST = 0x28,
     SCREEN_TEXTURE_QUAD_LIST = 0x34
 };
+/* Loaded texture/palette pair followed by DS texture size and format codes. */
+enum ScreenTextureResourceLayout {
+    SCREEN_TEXTURE_RESOURCE_SIZE = 0x1c,
+    SCREEN_TEXTURE_RESOURCE_WIDTH = 0x10,
+    SCREEN_TEXTURE_RESOURCE_HEIGHT = 0x14,
+    SCREEN_TEXTURE_RESOURCE_FORMAT = 0x18,
+    SCREEN_TEXTURE_NODE_SIZE = 0x10,
+    SCREEN_TEXTURE_NODE_RESOURCE = 0,
+    SCREEN_TEXTURE_NODE_ID = 4
+};
 #endif
