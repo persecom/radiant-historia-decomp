@@ -15,6 +15,15 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* ACSV automatic attenuation tracks four players and reverses fades as activity changes. */
+enum AcsvAutoFadeConstants {
+    ACSV_AUTO_FADE_PLAYER_COUNT = 4, ACSV_AUTO_FADE_STATE_OFFSET = 0x50,
+    ACSV_AUTO_FADE_TWEEN_WORD = 1, ACSV_AUTO_FADE_DOWN_TIME_WORD = 0x15,
+    ACSV_AUTO_FADE_UP_TIME_WORD = 0x16, ACSV_AUTO_FADE_DEPTH_WORD = 0x17,
+    ACSV_AUTO_FADE_IDLE = 0, ACSV_AUTO_FADE_DOWN = 1,
+    ACSV_AUTO_FADE_HELD = 2, ACSV_AUTO_FADE_UP = 3
+};
+
 /* ARM9 sound command batches are sent to ARM7 through FIFO tag 7. */
 enum SoundCommandQueueConstants {
     SOUND_COMMAND_PENDING_HEAD = 2, SOUND_COMMAND_PENDING_TAIL = 3,
