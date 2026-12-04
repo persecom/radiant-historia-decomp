@@ -277,27 +277,24 @@ void *func_02116b74(void *region, u16 signature) {
 }
 
 extern void func_02116a5c(void *, u32, void *, void *, u16);
-void *func_02116ba0(void *start, void *end, u16 opt) {
-    typedef struct {
-        u8 *start;
-        u8 *end;
-    } Region;
-    u8 *p = (u8 *)start;
-    Region region;
-    void *block;
-    void *ret;
-    func_02116a5c(p, 0x45585048, p + 0x38, end, opt);
-    *(u16 *)(p + 0x34) = 0;
-    *(u16 *)(p + 0x36) = *(u16 *)(p + 0x34) & ~1;
-    region.start = *(void **)(p + 0x18);
-    region.end = *(void **)(p + 0x1c);
-    block = func_02116b74(&region, 0x4652);
-    *(void **)(p + 0x24) = block;
-    *(void **)(p + 0x28) = block;
-    ret = p;
-    *(u32 *)(p + 0x2c) = 0;
-    *(u32 *)(p + 0x30) = 0;
-    return ret;
+void *func_02116ba0(void *start, void *end, u16 options) {
+    /* Initialize an expandable heap containing one free block and no allocations. */
+    ExpHeapHeader *heap = (ExpHeapHeader *)start;
+    ExpHeapRegion region;
+    void *freeBlock;
+    void *result;
+    func_02116a5c(heap, EXP_HEAP_SIGNATURE, (u8 *)heap + EXP_HEAP_HEADER_SIZE, end, options);
+    heap->groupId = 0;
+    heap->allocationMode = heap->groupId & ~EXP_HEAP_BEST_FIT;
+    region.start = heap->common.start;
+    region.end = heap->common.end;
+    freeBlock = func_02116b74(&region, EXP_HEAP_FREE_SIGNATURE);
+    heap->freeHead = freeBlock;
+    heap->freeTail = freeBlock;
+    result = heap;
+    heap->usedHead = 0;
+    heap->usedTail = 0;
+    return result;
 }
 
 extern void func_02116af0(void *, void *);
