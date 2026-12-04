@@ -85,7 +85,7 @@ void func_02055bac(void) {
 
 /* Load the fixed and area-specific HUD textures, then snapshot allocation counters. */
 void func_02055c90(s32 areaId) {
-    UnkData_02055c90 textureConfigs;
+    FieldHudTextureConfigs textureConfigs;
     u8 allocatorCounters[0x28];
     u8 allocationTotals[0x8];
     u8 textureIndex;
@@ -93,7 +93,7 @@ void func_02055c90(s32 areaId) {
     textureConfigs = data_0213f31c;
     for (textureIndex = 0; textureIndex < 2; textureIndex++) {
         if (textureIndex == 1) {
-            func_02005e80(*(char **)&textureConfigs.entries[textureIndex], data_02146550, areaId);
+            func_02005e80(textureConfigs.entries[textureIndex].texturePath, data_02146550, areaId);
         }
         func_02055d28(&textureConfigs.entries[textureIndex], textureIndex);
     }
