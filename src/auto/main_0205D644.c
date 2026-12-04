@@ -345,24 +345,25 @@ s16 func_0205de70(void) {
     return count;
 }
 
-void func_0205deb4(u8 *arg0) {
-    u8 *node;
+void func_0205deb4(u8 *action) {
+    /* Refresh defeat or idle state for active actors outside this action's target list, stopping at one survivor. */
+    u8 *actor;
     if (func_0205de70() < 2) {
         return;
     }
-    node = *(u8 **)(data_02160a6c + 0xb8);
-    while (node != NULL) {
-        if (*(u32 *)(*(u8 **)(node + 0x118) + 0x70) != 0 && func_02032c14(arg0, node) != 0) {
-            if (*(s32 *)(*(u8 **)(node + 0x118) + 4) <= 0) {
-                func_020db35c(node, 0);
+    actor = *(u8 **)(data_02160a6c + BATTLE_SCENE_ACTORS_B8);
+    while (actor != NULL) {
+        if (*(u32 *)(*(u8 **)(actor + BATTLE_ACTOR_UNIT) + ACTOR_ANIMATION_UNIT_ENABLED) != 0 && func_02032c14(action, actor) != 0) {
+            if (*(s32 *)(*(u8 **)(actor + BATTLE_ACTOR_UNIT) + BATTLE_UNIT_HP) <= 0) {
+                func_020db35c(actor, 0);
             } else {
-                func_020de0a8(node);
+                func_020de0a8(actor);
             }
         }
         if (func_0205de70() <= 1) {
             return;
         }
-        node = *(u8 **)(node + 0x174);
+        actor = *(u8 **)(actor + BATTLE_ACTOR_NEXT_B8);
     }
 }
 
