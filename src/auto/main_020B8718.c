@@ -143,45 +143,49 @@ func_020b8944();
 }
 
 void func_020b8944(void) {
-u8 *p=data_021601ec;
-s32 v;
-s16 pos=3;
-u8 *obj;
-switch(p[0x8c]) {
-case 0:
-*(s32 *)(p+0x90)=0x100000;
-p[0x8c]=1;
-break;
-case 1:
-v=(*(s32 *)(p+0x90)*80)/100;
-*(s32 *)(p+0x90)=v;
-pos+=(s16)(v>>12);
-obj=ui_child_list_get(*(void **)(p+0x4c),7);
-((void (*)(u8 *,s32))(*(void **)(obj+0x10)))(obj,pos);
-((void (*)(u8 *,s32))(*(void **)(obj+0x14)))(obj,0xb1);
-if(*(s32 *)(p+0x90)<0x400) {
-*(s32 *)(p+0x90)=0;p[0x8c]=2;
-}
-break;
-case 2:
-(*(s32 *)(p+0x90))++;
-if(*(s32 *)(p+0x90)>=60) {
-*(s32 *)(p+0x90)=-4096;p[0x8c]=pos;
-}
-break;
-case 3:
-v=*(s32 *)(p+0x90);
-v+=v*35/100;
-*(s32 *)(p+0x90)=v;
-pos+=(s16)(v>>12);
-obj=ui_child_list_get(*(void **)(p+0x4c),7);
-((void (*)(u8 *,s32))(*(void **)(obj+0x10)))(obj,pos);
-((void (*)(u8 *,s32))(*(void **)(obj+0x14)))(obj,0xb1);
-if(*(s32 *)(p+0x90)<-0x37000) {
-*(s32 *)(p+0x90)=0;p[0x8c]=0;
-}
-break;
-}
+    /* Slide child 7 into view, pause, and accelerate it offscreen. */
+    u8 *screen = data_021601ec;
+    s32 offset;
+    s16 x = 3;
+    u8 *child;
+    switch (screen[UI_CHILD_SLIDE_PHASE]) {
+    case UI_CHILD_SLIDE_INIT:
+        *(s32 *)(screen + UI_CHILD_SLIDE_OFFSET) = 0x100000;
+        screen[UI_CHILD_SLIDE_PHASE] = UI_CHILD_SLIDE_ENTER;
+        break;
+    case UI_CHILD_SLIDE_ENTER:
+        offset = (*(s32 *)(screen + UI_CHILD_SLIDE_OFFSET) * 80) / 100;
+        *(s32 *)(screen + UI_CHILD_SLIDE_OFFSET) = offset;
+        x += (s16)(offset >> 12);
+        child = ui_child_list_get(*(void **)(screen + UI_CHILD_SLIDE_LIST), UI_CHILD_SLIDE_CHILD);
+        ((void (*)(u8 *, s32))(*(void **)(child + UI_CHILD_SET_X)))(child, x);
+        ((void (*)(u8 *, s32))(*(void **)(child + UI_CHILD_SET_Y)))(child, 0xb1);
+        if (*(s32 *)(screen + UI_CHILD_SLIDE_OFFSET) < 0x400) {
+            *(s32 *)(screen + UI_CHILD_SLIDE_OFFSET) = 0;
+            screen[UI_CHILD_SLIDE_PHASE] = UI_CHILD_SLIDE_PAUSE;
+        }
+        break;
+    case UI_CHILD_SLIDE_PAUSE:
+        (*(s32 *)(screen + UI_CHILD_SLIDE_OFFSET))++;
+        if (*(s32 *)(screen + UI_CHILD_SLIDE_OFFSET) >= 60) {
+            *(s32 *)(screen + UI_CHILD_SLIDE_OFFSET) = -4096;
+            screen[UI_CHILD_SLIDE_PHASE] = x;
+        }
+        break;
+    case UI_CHILD_SLIDE_EXIT:
+        offset = *(s32 *)(screen + UI_CHILD_SLIDE_OFFSET);
+        offset += offset * 35 / 100;
+        *(s32 *)(screen + UI_CHILD_SLIDE_OFFSET) = offset;
+        x += (s16)(offset >> 12);
+        child = ui_child_list_get(*(void **)(screen + UI_CHILD_SLIDE_LIST), UI_CHILD_SLIDE_CHILD);
+        ((void (*)(u8 *, s32))(*(void **)(child + UI_CHILD_SET_X)))(child, x);
+        ((void (*)(u8 *, s32))(*(void **)(child + UI_CHILD_SET_Y)))(child, 0xb1);
+        if (*(s32 *)(screen + UI_CHILD_SLIDE_OFFSET) < -0x37000) {
+            *(s32 *)(screen + UI_CHILD_SLIDE_OFFSET) = 0;
+            screen[UI_CHILD_SLIDE_PHASE] = UI_CHILD_SLIDE_INIT;
+        }
+        break;
+    }
 }
 
 /* Reset shared widget flags and initialize the selected item-menu mode. */
