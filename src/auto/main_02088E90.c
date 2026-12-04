@@ -1,5 +1,6 @@
 /* 13 functions from 0x02088E90 to 0x02089BB0 (main), found by ds-decomp. */
 #include "common.h"
+#include "battle_text.h"
 
 extern u16 data_02162908[4];
 extern u8 *data_0216010c;
@@ -185,24 +186,29 @@ void func_020a9610(void *,void *,void *,void *,int,int);
 int func_020a96f0(void *);
 void func_020a98ac(void *);
 void func_020a98f4(void *);
-int func_020895a0(int index, int x, int y, int z, u8 slot, void *arg, u8 mode, int a, int b) {
-u32 off=index*0x50;
-int ret=0;
-func_020a994c(data_0216010c+0x74+off);
-if(!arg)return ret;
-*(int *)(*(u8 **)(data_0216010c+off+0x70)+0x4c)=(z+140)<<12;
-*(int *)(*(u8 **)(data_0216010c+off+0x70)+0x44)=x;
-*(int *)(*(u8 **)(data_0216010c+off+0x70)+0x48)=y;
-switch(mode) {
-case 2: func_0203bc34(*(void **)(data_0216010c+0x48+slot*4),*(void **)(data_0216010c+off+0x70),arg,a,b,2);break;
-case 1: func_0203bc34(*(void **)(data_0216010c+0x48+slot*4),*(void **)(data_0216010c+off+0x70),arg,a,b,1);break;
-default:
-func_020a9610(data_0216010c+0xa8+off,*(void **)(data_0216010c+0x48+slot*4),arg,*(void **)(data_0216010c+off+0x70),0,0);
-ret=func_020a96f0(*(void **)(data_0216010c+off+0xb8));
-func_020a98ac(data_0216010c+0x74+off);
-func_020a98f4(data_0216010c+0x74+off);
-}
-return ret;
+/* Position a battle text window and print a message with animated or immediate alignment. */
+int func_020895a0(int textSlot, int windowX, int windowY, int depth, u8 messageBank, void *messageKey, u8 alignment, int textX, int textY) {
+    u32 slotOffset = textSlot * BATTLE_TEXT_SLOT_BYTES;
+    int textWidth = 0;
+    func_020a994c(data_0216010c + BATTLE_TEXT_PRINTER + slotOffset);
+    if (!messageKey) return textWidth;
+    *(int *)(*(u8 **)(data_0216010c + slotOffset + BATTLE_TEXT_WINDOW) + BATTLE_TEXT_WINDOW_Z) = (depth + BATTLE_TEXT_DEPTH_BIAS) << 12;
+    *(int *)(*(u8 **)(data_0216010c + slotOffset + BATTLE_TEXT_WINDOW) + BATTLE_TEXT_WINDOW_X) = windowX;
+    *(int *)(*(u8 **)(data_0216010c + slotOffset + BATTLE_TEXT_WINDOW) + BATTLE_TEXT_WINDOW_Y) = windowY;
+    switch (alignment) {
+    case BATTLE_TEXT_RIGHT_ALIGNED:
+        func_0203bc34(*(void **)(data_0216010c + BATTLE_TEXT_BANKS + messageBank * 4), *(void **)(data_0216010c + slotOffset + BATTLE_TEXT_WINDOW), messageKey, textX, textY, BATTLE_TEXT_RIGHT_ALIGNED);
+        break;
+    case BATTLE_TEXT_CENTERED:
+        func_0203bc34(*(void **)(data_0216010c + BATTLE_TEXT_BANKS + messageBank * 4), *(void **)(data_0216010c + slotOffset + BATTLE_TEXT_WINDOW), messageKey, textX, textY, BATTLE_TEXT_CENTERED);
+        break;
+    default:
+        func_020a9610(data_0216010c + BATTLE_TEXT_REQUEST + slotOffset, *(void **)(data_0216010c + BATTLE_TEXT_BANKS + messageBank * 4), messageKey, *(void **)(data_0216010c + slotOffset + BATTLE_TEXT_WINDOW), 0, 0);
+        textWidth = func_020a96f0(*(void **)(data_0216010c + slotOffset + BATTLE_TEXT_STRING));
+        func_020a98ac(data_0216010c + BATTLE_TEXT_PRINTER + slotOffset);
+        func_020a98f4(data_0216010c + BATTLE_TEXT_PRINTER + slotOffset);
+    }
+    return textWidth;
 }
 
 void func_0203bcf8(void *, void *, void *, s32, s32, s32, s32, s32);
