@@ -57,6 +57,12 @@ enum AdxStreamLayout {
     ADX_STREAM_DECODED_BYTES = 0x94,
     ADX_STREAM_STEREO = 2
 };
+/* The stream acquires a buffer, decodes it, then publishes the completed block. */
+enum AdxStreamDecodeState {
+    ADX_STREAM_WAITING_FOR_JOB = 1,
+    ADX_STREAM_DECODING = 2,
+    ADX_STREAM_BLOCK_READY = 3
+};
 /* CRISS fade times are rounded to player ticks using raw IEEE-754 helper arguments. */
 #define CRISS_FADE_ROUND_BIAS_BITS 0x4184cccdu
 #define CRISS_FADE_TICK_MILLISECONDS_BITS 0x4185999au
