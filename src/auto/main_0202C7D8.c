@@ -51,30 +51,31 @@ u8 *func_0202c850(u32 arg0) {
     return NULL;
 }
 
-u32 func_0202c898(u32 arg0, void *arg1, u32 arg2) {
+/* Find a cell occupant absent from the action's targets, excluding one actor. */
+u32 func_0202c898(u32 gridCell, void *actionState, u32 excludedActor) {
     u32 zero = 0;
-    u8 *entry;
-    u8 *node;
-    u8 *p;
-    u32 v;
-    if (arg0 > 8) goto fail;
-    entry = *(u8 **)((u8 *)data_02160244 + arg0 * 4 + 8);
-    node = *(u8 **)(entry + 0x10);
-    if (node == NULL) goto fail;
+    u8 *cell;
+    u8 *occupant;
+    u8 *target;
+    u32 actor;
+    if (gridCell > BATTLE_GRID_LAST_CELL) goto fail;
+    cell = *(u8 **)((u8 *)data_02160244 + gridCell * 4 + BATTLE_GRID_CELL_TABLE);
+    occupant = *(u8 **)(cell + BATTLE_CELL_OCCUPANT_LIST);
+    if (occupant == NULL) goto fail;
     do {
-        v = *(u32 *)(node + 0);
-        p = func_0205bad4(arg1);
-        while (p != NULL) {
-            if (v == *(u32 *)(p + 0)) {
-                v = zero;
+        actor = *(u32 *)(occupant + 0);
+        target = func_0205bad4(actionState);
+        while (target != NULL) {
+            if (actor == *(u32 *)(target + BATTLE_TARGET_ACTOR)) {
+                actor = zero;
             }
-            p = *(u8 **)(p + 0x18);
+            target = *(u8 **)(target + BATTLE_TARGET_NEXT);
         }
-        if (v != 0 && v != arg2) {
-            return v;
+        if (actor != 0 && actor != excludedActor) {
+            return actor;
         }
-        node = *(u8 **)(node + 0xc);
-    } while (node != NULL);
+        occupant = *(u8 **)(occupant + BATTLE_OCCUPANT_NEXT);
+    } while (occupant != NULL);
 fail:
     return 0;
 }
