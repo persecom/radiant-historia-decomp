@@ -65,27 +65,28 @@ s32 func_0207be40(s32 *arg0, s32 *arg1, s32 arg2, s32 arg3) {
 }
 #pragma opt_propagation on
 extern const s16 gSinCosTable[];
-s32 func_0207bee0(u8 *arg0) {
-    u8 *r4 = *(u8 **)(data_021600ac + 0x68);
-    s32 scale = 0x18;
-    s32 param = 0x3f800000;
-    Vec3 v0;
-    Vec3 v1;
+/* Test the forward interaction ellipse and a 32-unit height tolerance. */
+s32 func_0207bee0(u8 *object) {
+    u8 *referenceObject = *(u8 **)(data_021600ac + 0x68);
+    s32 forwardOffset = 0x18;
+    s32 depthScaleBits = 0x3f800000;
+    Vec3 interactionOrigin;
+    Vec3 objectPosition;
 
-    if (*(u16 *)(r4 + 0x92) == 0x8000) {
-        scale = 0x12;
-        param = 0x3f8ccccd;
+    if (*(u16 *)(referenceObject + 0x92) == 0x8000) {
+        forwardOffset = 0x12;
+        depthScaleBits = 0x3f8ccccd;
     }
 
-    v0.x = (*(s32 *)(r4 + 0xfc) << 12) - gSinCosTable[((*(u16 *)(r4 + 0x92) % 0x10000) >> 4) * 2] * 0x18;
-    v0.y = (*(s32 *)(r4 + 0x100) << 12) - scale * gSinCosTable[((*(u16 *)(r4 + 0x92) % 0x10000) >> 4) * 2 + 1];
-    v1.x = *(s32 *)(arg0 + 0xfc) << 12;
-    v1.y = *(s32 *)(arg0 + 0x100) << 12;
+    interactionOrigin.x = (*(s32 *)(referenceObject + 0xfc) << 12) - gSinCosTable[((*(u16 *)(referenceObject + 0x92) % 0x10000) >> 4) * 2] * 0x18;
+    interactionOrigin.y = (*(s32 *)(referenceObject + 0x100) << 12) - forwardOffset * gSinCosTable[((*(u16 *)(referenceObject + 0x92) % 0x10000) >> 4) * 2 + 1];
+    objectPosition.x = *(s32 *)(object + 0xfc) << 12;
+    objectPosition.y = *(s32 *)(object + 0x100) << 12;
 
-    if (func_0207be40(&v0.x, &v1.x, 0x3f19999a, param) < ((*(u8 *)(arg0 + 0x9d) + 0x1c) << 12)) {
-        s32 y0 = *(s32 *)(arg0 + 4);
-        s32 y1 = *(s32 *)(r4 + 4);
-        if (y1 <= y0 + 0x20000 && y1 >= y0 - 0x20000) {
+    if (func_0207be40(&interactionOrigin.x, &objectPosition.x, 0x3f19999a, depthScaleBits) < ((*(u8 *)(object + 0x9d) + 0x1c) << 12)) {
+        s32 objectHeight = *(s32 *)(object + 4);
+        s32 referenceHeight = *(s32 *)(referenceObject + 4);
+        if (referenceHeight <= objectHeight + 0x20000 && referenceHeight >= objectHeight - 0x20000) {
             return 1;
         }
     }
