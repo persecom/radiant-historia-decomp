@@ -45,15 +45,24 @@ fail:
 }
 
 #pragma optimization_level 0
-void *func_02021f54(s32 arg0){
-u8 *p;
-s32 index;
-if(arg0>=1 && arg0<=271) p=(u8 *)data_02160078+0x978+arg0*3;
-else if(arg0>=301 && arg0<=620){index=arg0-301;p=(u8 *)data_02160078+0xd00+index*3;}
-else if(arg0>=701 && arg0<=798){index=arg0-701;p=(u8 *)data_02160078+0x11b0+index*4;}
-else if(arg0>=801 && arg0<=900){index=arg0-801;p=(u8 *)data_02160078+0x1340+index*4;}
-else if(arg0==0)p=(u8 *)data_02160078+0x978;
-return p;
+void *func_02021f54(s32 itemId) {
+    /* Locate the persistent inventory entry for an item ID in one of the supported ranges. */
+    u8 *entry;
+    s32 rangeIndex;
+    if (itemId >= 1 && itemId <= SAVED_INVENTORY_ITEMS_LAST_ID)
+        entry = (u8 *)data_02160078 + SAVED_INVENTORY_ITEMS + itemId * SAVED_INVENTORY_ITEM_STRIDE;
+    else if (itemId >= SAVED_INVENTORY_EQUIPMENT_FIRST_ID && itemId <= SAVED_INVENTORY_EQUIPMENT_LAST_ID) {
+        rangeIndex = itemId - SAVED_INVENTORY_EQUIPMENT_FIRST_ID;
+        entry = (u8 *)data_02160078 + SAVED_INVENTORY_EQUIPMENT + rangeIndex * SAVED_INVENTORY_ITEM_STRIDE;
+    } else if (itemId >= SAVED_INVENTORY_ACCESSORY_FIRST_ID && itemId <= SAVED_INVENTORY_ACCESSORY_LAST_ID) {
+        rangeIndex = itemId - SAVED_INVENTORY_ACCESSORY_FIRST_ID;
+        entry = (u8 *)data_02160078 + SAVED_INVENTORY_ACCESSORIES + rangeIndex * SAVED_INVENTORY_ACCESSORY_STRIDE;
+    } else if (itemId >= SAVED_INVENTORY_SPECIAL_FIRST_ID && itemId <= SAVED_INVENTORY_SPECIAL_LAST_ID) {
+        rangeIndex = itemId - SAVED_INVENTORY_SPECIAL_FIRST_ID;
+        entry = (u8 *)data_02160078 + SAVED_INVENTORY_SPECIAL_ITEMS + rangeIndex * SAVED_INVENTORY_ACCESSORY_STRIDE;
+    } else if (itemId == 0)
+        entry = (u8 *)data_02160078 + SAVED_INVENTORY_ITEMS;
+    return entry;
 }
 #pragma optimization_level 4
 s32 func_02022068(s32 arg0, ...) {
