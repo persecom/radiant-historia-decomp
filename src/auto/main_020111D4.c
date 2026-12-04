@@ -123,26 +123,27 @@ void func_020112a4(s32 arg0)
 
 }
 
+/* Initialize cartridge metadata, FIFO callbacks, and the worker thread once. */
 void func_02011334(void) {
-    u32 *p = data_0215fa34;
-    if (p[2] != 0) return;
-    p[2] = 1;
-    func_0201101c();
-    p[3] = 0;
+    u32 *cartridgeState = data_0215fa34;
+    if (cartridgeState[2] != 0) return;
+    cartridgeState[2] = 1;
+    CTRDGi_InitLock();
+    cartridgeState[3] = 0;
     func_0200a56c();
     {
-        s32 mode = 0xd;
-        s32 val = 1;
-        while (func_0200a6c0(mode, val) == 0) {}
-        func_0200a674(mode, (void *)func_020115c8);
+        s32 fifoTag = 0xd;
+        s32 handshakeValue = 1;
+        while (func_0200a6c0(fifoTag, handshakeValue) == 0) {}
+        func_0200a674(fifoTag, (void *)func_020115c8);
         func_020113e4();
-        val = 0;
-        func_0200a674(mode, (void *)val);
-        func_0200a674(mode, (void *)func_020115f0);
-        data_0215fa34[6] = val;
+        handshakeValue = 0;
+        func_0200a674(fifoTag, (void *)handshakeValue);
+        func_0200a674(fifoTag, (void *)func_020115f0);
+        data_0215fa34[6] = handshakeValue;
         func_02011674(data_0215fb20);
         func_0200a674(0x11, (void *)func_02011660);
-        func_020112a4(val);
+        func_020112a4(handshakeValue);
     }
 }
 
