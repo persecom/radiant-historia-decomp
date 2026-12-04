@@ -1,5 +1,6 @@
 /* 12 functions from 0x020C55BC to 0x020C641C (main), found by ds-decomp. */
 #include "common.h"
+#include "scene_setup.h"
 typedef struct {s32 x,y,z;} Vec_020c55bc;
 extern u8 *data_02160200;
 extern const s16 gSinCosTable[];
@@ -297,18 +298,19 @@ void func_020c6124(void) {
     *(u16 *)(ptr + 0x19c) |= 0x20;
 }
 
-void func_020c6160(void *arg0, u16 arg1) {
-    u8 *node;
-    u8 *obj;
+/* Create an inactive sprite and append its instance reference to the scene list. */
+void func_020c6160(void *resourceId, u16 instanceId) {
+    u8 *reference;
+    u8 *sprite;
     if (data_021600e4 == NULL) {
         return;
     }
-    node = func_0210c594(0x10, data_02155c3c);
-    obj = func_020e9fe8(arg0, arg1);
-    *(u32 *)(obj + 0x18) &= ~1;
-    *(void **)(node + 4) = obj;
-    *(u16 *)node = arg1;
-    func_021167f0((u8 *)data_021600e4 + 0x1a0, node);
+    reference = func_0210c594(SCENE_SPRITE_REFERENCE_BYTES, data_02155c3c);
+    sprite = func_020e9fe8(resourceId, instanceId);
+    *(u32 *)(sprite + SCENE_REFERENCED_SPRITE_FLAGS) &= ~SCENE_REFERENCED_SPRITE_ACTIVE;
+    *(void **)(reference + SCENE_SPRITE_REFERENCE_OBJECT) = sprite;
+    *(u16 *)reference = instanceId;
+    func_021167f0((u8 *)data_021600e4 + SCENE_SPRITE_REFERENCE_LIST, reference);
 }
 
 void *func_020c61cc(u16 arg0) {
