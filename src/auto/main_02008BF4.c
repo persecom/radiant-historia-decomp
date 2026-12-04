@@ -15,16 +15,15 @@ extern s32 data_0215d19c;
 extern u32 *data_0215d1b8[9];
 extern s32 func_02006afc(u16 *);
 extern s32 func_02006b4c(u16 *);
-typedef struct {
-    u32 field_0;
-    u32 field_4;
-    u32 field_8;
-    u32 field_c;
-    u32 field_10;
-    u32 field_14;
-    u32 field_18;
-    u32 field_1c;
-} Data_215d17c;
+typedef GxFifoDmaState Data_215d17c;
+#define field_0 busy
+#define field_4 channel
+#define field_8 source
+#define field_c remainingBytes
+#define field_10 callback
+#define field_14 callbackArg
+#define field_18 savedFifoIrqMode
+#define field_1c savedIrqHandler
 extern Data_215d17c data_0215d17c;
 extern void func_020058fc(u32, u32, u32);
 extern void func_01ff845c(u32, u32, u32, u32, u32);
