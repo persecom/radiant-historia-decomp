@@ -66,38 +66,39 @@ extern u32 data_0215ce00[];
 extern s32 func_0200a6c0(s32, s32);
 extern void func_020081a4(s32);
 
-s32 func_0200ff10(u8 *arg0, s32 arg1, s32 arg2) {
-    u32 cpsr;
-    u32 res;
+/* Send a card request to ARM7, wait for completion and retry timeouts. */
+s32 func_0200ff10(u8 *context, s32 command, s32 attempts) {
+    u32 interruptState;
+    u32 result;
 
-    if ((*(volatile u32 *)(arg0 + 4) & 2) == 0) {
-        *(volatile u32 *)(arg0 + 4) |= 2;
-        while (!func_0200a6c0(0xb, 1)) {
+    if ((*(volatile u32 *)(context + 4) & CARD_REQUEST_INITIALIZED) == 0) {
+        *(volatile u32 *)(context + 4) |= CARD_REQUEST_INITIALIZED;
+        while (!func_0200a6c0(CARD_PXI_TAG, 1)) {
             func_020081a4(0x32);
         }
-        func_0200ff10(arg0, 0, 1);
+        func_0200ff10(context, 0, 1);
     }
-    func_02006dc4(*(void **)arg0, 0x60);
+    func_02006dc4(*(void **)context, CARD_REQUEST_SIZE);
     func_02006de8();
-    *(u32 *)(arg0 + 0x51c) = data_0215ce00[1];
+    *(u32 *)(context + 0x51c) = data_0215ce00[1];
     do {
-        *(volatile u32 *)(arg0 + 4) |= 0x20;
-        while (func_0200a6e4(0xb, arg1, 1) < 0) {
+        *(volatile u32 *)(context + 4) |= CARD_REQUEST_PENDING;
+        while (func_0200a6e4(CARD_PXI_TAG, command, 1) < 0) {
         }
-        if (arg1 == 0) {
-            s32 val = *(s32 *)arg0;
-            while (func_0200a6e4(0xb, val, 1) < 0) {
+        if (command == 0) {
+            s32 requestAddress = *(s32 *)context;
+            while (func_0200a6e4(CARD_PXI_TAG, requestAddress, 1) < 0) {
             }
         }
-        cpsr = func_02008128();
-        while ((*(volatile u32 *)(arg0 + 4) & 0x20) != 0) {
+        interruptState = func_02008128();
+        while ((*(volatile u32 *)(context + 4) & CARD_REQUEST_PENDING) != 0) {
             func_02006510(NULL);
         }
-        func_0200813c(cpsr);
-        func_02006d8c(*(u32 *)arg0, 0x60);
-        res = **(u32 **)arg0;
-    } while (res == 4 && --arg2 > 0);
-    return res == 0;
+        func_0200813c(interruptState);
+        func_02006d8c(*(u32 *)context, CARD_REQUEST_SIZE);
+        result = **(u32 **)context;
+    } while (result == CARD_RESULT_TIMEOUT && --attempts > 0);
+    return result == CARD_RESULT_SUCCESS;
 }
 
 #pragma peephole on
