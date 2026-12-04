@@ -1,5 +1,6 @@
 /* 27 functions from 0x02120518 to 0x02121494 (main), found by ds-decomp. */
 #include "common.h"
+#include "sbc_render.h"
 extern u32 (*data_02156150)(u32, u32, u32);
 extern u32 (*data_02156158)(u32, u32, u32);
 u32 func_0211cd8c(void *);
@@ -132,32 +133,33 @@ void func_021206c8(void *arg0, void *arg1) {
     *(volatile u32 *)0x4000440 = 2;
 }
 
-s32 func_02120754(u8 *arg0, void *arg1, void *arg2, u32 arg3) {
-    u8 *dict = *(u8 **)(arg0 + 4) + 0x40;
+/* Restore a model node's cached matrix and optionally read its position and normal matrices. */
+s32 func_02120754(u8 *renderObject, void *positionMatrix, void *normalMatrix, u32 nodeIndex) {
+    u8 *dictionary = *(u8 **)(renderObject + MODEL_RENDER_MODEL_POINTER) + MODEL_NODE_DICT_OFFSET;
     u8 *node;
-    u32 val;
-    if (dict != NULL) {
+    u32 matrixIndex;
+    if (dictionary != NULL) {
         u32 *entry;
-        if (dict != NULL && arg3 < *(u8 *)(dict + 1)) {
-            u16 off = *(u16 *)(dict + 6);
-            u16 size = *(u16 *)(dict + off);
-            entry = (u32 *)(dict + off + 4 + size * arg3);
+        if (dictionary != NULL && nodeIndex < *(u8 *)(dictionary + RESOURCE_DICT_COUNT)) {
+            u16 entryOffset = *(u16 *)(dictionary + RESOURCE_DICT_ENTRY_OFFSET);
+            u16 entrySize = *(u16 *)(dictionary + entryOffset);
+            entry = (u32 *)(dictionary + entryOffset + RESOURCE_DICT_ENTRY_HEADER_BYTES + entrySize * nodeIndex);
         } else {
             entry = NULL;
         }
         if (entry != NULL) {
-            node = dict + *entry;
+            node = dictionary + *entry;
             goto got_node;
         }
     }
     node = NULL;
 got_node:
-    val = ((u32)(*(u16 *)node & 0xf800)) >> 11;
-    if (val != 0x1f) {
-        u32 cmd = val;
-        func_021205ec(0x14, &cmd, 1);
-        if (arg1 != NULL || arg2 != NULL) {
-            func_021206c8(arg1, arg2);
+    matrixIndex = ((u32)(*(u16 *)node & MODEL_NODE_MATRIX_INDEX_MASK)) >> MODEL_NODE_MATRIX_INDEX_SHIFT;
+    if (matrixIndex != MODEL_NODE_NO_MATRIX) {
+        u32 commandParameter = matrixIndex;
+        func_021205ec(SBC_MATRIX_RESTORE_COMMAND, &commandParameter, 1);
+        if (positionMatrix != NULL || normalMatrix != NULL) {
+            func_021206c8(positionMatrix, normalMatrix);
         }
         return 1;
     }
