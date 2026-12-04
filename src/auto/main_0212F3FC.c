@@ -151,24 +151,25 @@ BOOL func_0212f470(u8 *arg0) {
     return 0;
 }
 
-s32 func_0212f4b0(void *arg0) {
-    u32 a;
-    u32 v;
-    a = (u32)func_0212f468(arg0) & 7;
-    if (a != 0) {
-        func_0212f3fc(arg0, 8 - a);
+/* Byte-align the reader, then scan nibbles for a sync or end marker. */
+s32 func_0212f4b0(void *bitstream) {
+    u32 bitOffset;
+    u32 markerWindow;
+    bitOffset = (u32)func_0212f468(bitstream) & 7;
+    if (bitOffset != 0) {
+        func_0212f3fc(bitstream, 8 - bitOffset);
     }
-    v = func_0212f3fc(arg0, 12);
-    while (func_0212f470(arg0) == 0) {
-        if ((v & 0xfff) == 0xfff) {
-            return 1;
+    markerWindow = func_0212f3fc(bitstream, 12);
+    while (func_0212f470(bitstream) == 0) {
+        if ((markerWindow & AUDIO_BITS_SYNC_MASK) == AUDIO_BITS_SYNC_MARKER) {
+            return AUDIO_BITS_FOUND_SYNC;
         }
-        if (v == 0x8001000c) {
-            return 2;
+        if (markerWindow == AUDIO_BITS_END_MARKER) {
+            return AUDIO_BITS_FOUND_END;
         }
-        v = func_0212f3fc(arg0, 4) | (v << 4);
+        markerWindow = func_0212f3fc(bitstream, 4) | (markerWindow << 4);
     }
-    return -1;
+    return AUDIO_BITS_EXHAUSTED;
 }
 
 extern u32 data_0217479c;
