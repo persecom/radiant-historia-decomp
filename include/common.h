@@ -2,6 +2,14 @@
  * in new headers next to it. */
 #ifndef COMMON_H
 #define COMMON_H
+/* Model material block and palette-name binding records in NitroSystem resources. */
+enum ModelPaletteBindingLayout {
+    MODEL_MATERIAL_BLOCK_OFFSET = 8,
+    MATERIAL_PALETTE_DICT_OFFSET = 2,
+    TEXTURE_PALETTE_DICT_OFFSET = 0x34,
+    MATERIAL_PALETTE_BINDING_FLAGS = 3,
+    MATERIAL_PALETTE_BOUND = 1
+};
 /* List-panel displacement is 20.12 fixed point. */
 enum UiSlideListPanelLayout {
     UI_SLIDE_LIST_WIDGETS = 0x4c,
