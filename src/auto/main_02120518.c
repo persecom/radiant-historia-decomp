@@ -552,54 +552,55 @@ got_node:
     ((void (*)(void *, u8 *, u8 *, u32))p->unke8)(arg0, v, base, flags);
 }
 
-void func_02121314(u8 *arg0) {
-u8 index=data_02170460->unk00[1];
-u8 *dict=data_02170460->unkd4;
-s32 axis;
-u8 *node;
-u16 flags;
-s16 *v;
-if(dict!=NULL) {
-u32 *entry;
-if(dict!=NULL && index<dict[1]) {
-u16 off=*(u16 *)(dict+6);
-u16 size=*(u16 *)(dict+off);
-entry=(u32 *)(dict+off+4+size*index);
-} else entry=NULL;
-if(entry!=NULL) { node=dict+*entry; goto got_node; }
-}
-node=NULL;
-got_node:
-flags=*(u16 *)node;
-v=(s16 *)(node+4);
-if(!(flags&1)) v+=6;
-if(!(flags&2)) {
-if(flags&8) {
-axis=(flags&0xf0)>>4;
-s32 b;
-s32 a=v[0];
-b=v[1];
-s32 unit;
-func_02009138(arg0+0x28);
-unit=(*(u16 *)node&0x100) ? -0x1000 : 0x1000;
-*(s32 *)(arg0+axis*4+0x28)=unit;
-*(s32 *)(arg0+data_02144f4c[axis*4]*4+0x28)=a;
-*(s32 *)(arg0+data_02144f4d[axis*4]*4+0x28)=b;
-if(*(u16 *)node&0x200) b=-b;
-*(s32 *)(arg0+data_02144f4e[axis*4]*4+0x28)=b;
-if(*(u16 *)node&0x400) a=-a;
-*(s32 *)(arg0+data_02144f4f[axis*4]*4+0x28)=a;
-} else {
-*(s32 *)(arg0+0x28)=*(s16 *)(node+2);
-*(s32 *)(arg0+0x2c)=v[0];
-*(s32 *)(arg0+0x30)=v[1];
-*(s32 *)(arg0+0x34)=v[2];
-*(s32 *)(arg0+0x38)=v[3];
-*(s32 *)(arg0+0x3c)=v[4];
-*(s32 *)(arg0+0x40)=v[5];
-*(s32 *)(arg0+0x44)=v[6];
-*(s32 *)(arg0+0x48)=v[7];
-}
-} else *(u32 *)arg0|=2;
+void func_02121314(u8 *jointResult) {
+    /* Decode the current model node's full or pivot-compressed joint rotation. */
+    u8 nodeIndex=data_02170460->unk00[1];
+    u8 *nodeDictionary=data_02170460->unkd4;
+    s32 pivotIndex;
+    u8 *node;
+    u16 flags;
+    s16 *rotationValues;
+    if(nodeDictionary!=NULL) {
+        u32 *entry;
+        if(nodeDictionary!=NULL && nodeIndex<nodeDictionary[1]) {
+            u16 entryOffset=*(u16 *)(nodeDictionary+6);
+            u16 entrySize=*(u16 *)(nodeDictionary+entryOffset);
+            entry=(u32 *)(nodeDictionary+entryOffset+4+entrySize*nodeIndex);
+        } else entry=NULL;
+        if(entry!=NULL) { node=nodeDictionary+*entry; goto got_node; }
+    }
+    node=NULL;
+    got_node:
+    flags=*(u16 *)node;
+    rotationValues=(s16 *)(node+4);
+    if(!(flags&MODEL_NODE_TRANSLATION_ZERO)) rotationValues+=6;
+    if(!(flags&MODEL_NODE_ROTATION_IDENTITY)) {
+        if(flags&MODEL_NODE_ROTATION_PIVOT) {
+            pivotIndex=(flags&MODEL_NODE_PIVOT_INDEX_MASK)>>4;
+            s32 pivotB;
+            s32 pivotA=rotationValues[0];
+            pivotB=rotationValues[1];
+            s32 pivotUnit;
+            func_02009138(jointResult+MODEL_JOINT_ROTATION_MATRIX);
+            pivotUnit=(*(u16 *)node&MODEL_NODE_PIVOT_NEGATIVE) ? -0x1000 : 0x1000;
+            *(s32 *)(jointResult+pivotIndex*4+MODEL_JOINT_ROTATION_MATRIX)=pivotUnit;
+            *(s32 *)(jointResult+data_02144f4c[pivotIndex*4]*4+MODEL_JOINT_ROTATION_MATRIX)=pivotA;
+            *(s32 *)(jointResult+data_02144f4d[pivotIndex*4]*4+MODEL_JOINT_ROTATION_MATRIX)=pivotB;
+            if(*(u16 *)node&MODEL_NODE_PIVOT_B_NEGATIVE) pivotB=-pivotB;
+            *(s32 *)(jointResult+data_02144f4e[pivotIndex*4]*4+MODEL_JOINT_ROTATION_MATRIX)=pivotB;
+            if(*(u16 *)node&MODEL_NODE_PIVOT_A_NEGATIVE) pivotA=-pivotA;
+            *(s32 *)(jointResult+data_02144f4f[pivotIndex*4]*4+MODEL_JOINT_ROTATION_MATRIX)=pivotA;
+        } else {
+            *(s32 *)(jointResult+MODEL_JOINT_ROTATION_MATRIX)=*(s16 *)(node+2);
+            *(s32 *)(jointResult+0x2c)=rotationValues[0];
+            *(s32 *)(jointResult+0x30)=rotationValues[1];
+            *(s32 *)(jointResult+0x34)=rotationValues[2];
+            *(s32 *)(jointResult+0x38)=rotationValues[3];
+            *(s32 *)(jointResult+0x3c)=rotationValues[4];
+            *(s32 *)(jointResult+0x40)=rotationValues[5];
+            *(s32 *)(jointResult+0x44)=rotationValues[6];
+            *(s32 *)(jointResult+0x48)=rotationValues[7];
+        }
+    } else *(u32 *)jointResult|=2;
 }
 
