@@ -37,27 +37,28 @@ extern void func_02013858(void *, void *, s32);
 
 #pragma pop
 
-s32 func_0212caec(u8 *arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
-    void *first = *(void **)(arg0 + 0xc);
-    s32 i;
+/* Query channel output chunks and report buffered, writable, and remaining sample counts. */
+s32 func_0212caec(u8 *stream, s32 *bufferedSamples, s32 *writableSamples, s32 *remainingSamples) {
+    void *firstBuffer = *(void **)(stream + ADX_STREAM_BUFFERS);
+    s32 channel;
 
-    for (i = 0; i < func_0212a1ec(*(void **)(arg0 + 4)); i++) {
-        void *obj = *(void **)(arg0 + 0xc + i * 4);
-        (*(void (**)(void *, s32, s32, void *))(*(u8 **)obj + 0x18))(obj, 0, 0x4000, arg0 + 0x1c + i * 8);
+    for (channel = 0; channel < func_0212a1ec(*(void **)(stream + ADX_STREAM_DECODER)); channel++) {
+        void *buffer = *(void **)(stream + ADX_STREAM_BUFFERS + channel * 4);
+        (*(void (**)(void *, s32, s32, void *))(*(u8 **)buffer + 0x18))(buffer, 0, ADX_OUTPUT_QUERY_BYTES, stream + ADX_STREAM_OUTPUT_CHUNKS + channel * 8);
     }
 
-    *arg1 = (*(s32 *)(arg0 + 0x1c) - func_02137d44(first)) / 2;
+    *bufferedSamples = (*(s32 *)(stream + ADX_STREAM_OUTPUT_CHUNKS) - func_02137d44(firstBuffer)) / 2;
     {
-        s32 half = *(s32 *)(arg0 + 0x20) / 2;
-        s32 v = *(s32 *)(arg0 + 0x38);
-        *arg2 = v > half ? half : v;
+        s32 availableSamples = *(s32 *)(stream + ADX_STREAM_OUTPUT_CHUNKS + 4) / 2;
+        s32 sampleCap = *(s32 *)(stream + ADX_STREAM_MAX_OUTPUT_SAMPLES);
+        *writableSamples = sampleCap > availableSamples ? availableSamples : sampleCap;
     }
-    if (*(s32 *)(arg0 + 0x3c) >= 0) {
-        *arg3 = *(s32 *)(arg0 + 0x3c) - *(s32 *)(arg0 + 0x40);
+    if (*(s32 *)(stream + ADX_STREAM_SAMPLE_LIMIT) >= 0) {
+        *remainingSamples = *(s32 *)(stream + ADX_STREAM_SAMPLE_LIMIT) - *(s32 *)(stream + ADX_STREAM_TOTAL_SAMPLES);
     } else {
-        *arg3 = 0x1fffffff;
+        *remainingSamples = ADX_OUTPUT_UNLIMITED_SAMPLES;
     }
-    return func_0212a1d4(*(void **)(arg0 + 4));
+    return func_0212a1d4(*(void **)(stream + ADX_STREAM_DECODER));
 }
 
 extern s32 func_0212d5e0(void *);
