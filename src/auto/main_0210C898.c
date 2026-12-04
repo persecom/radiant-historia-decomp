@@ -353,20 +353,21 @@ void func_0210cef8(void) {
 }
 
 void func_0210cf10(void) {
-    if (data_021626f0[0] != 0) {
+    /* Initialize and register the callbacks that monitor the console lid. */
+    if (data_021626f0[LID_MONITOR_STATE] != 0) {
         return;
     }
-    data_021626f0[0] = (u32)func_0210c594(8, data_02155c3c);
-    *(void **)(data_021626f0[0] + 4) = (void *)func_0210d03c;
-    data_021626f0[7] = (u32)func_0210cfc4;
-    data_021626f0[8] = (u32)data_021626f4;
-    data_021626f0[3] = (u32)func_0210cfc8;
-    data_021626f0[4] = 0;
+    data_021626f0[LID_MONITOR_STATE] = (u32)func_0210c594(8, data_02155c3c);
+    *(void **)(data_021626f0[LID_MONITOR_STATE] + 4) = (void *)func_0210d03c;
+    data_021626f0[LID_MONITOR_CALLBACK_1] = (u32)func_0210cfc4;
+    data_021626f0[LID_MONITOR_CALLBACK_1_ARGUMENT] = (u32)data_021626f4;
+    data_021626f0[LID_MONITOR_CALLBACK_0] = (u32)func_0210cfc8;
+    data_021626f0[LID_MONITOR_CALLBACK_0_ARGUMENT] = 0;
     func_0200f084(data_0216270c);
     func_0200f0c4(data_021626fc);
-    data_021626f0[11] = (u32)func_0210d014;
-    data_021626f0[12] = 0x270f;
-    *(u32 *)data_021626f0[0] = 1;
+    data_021626f0[LID_MONITOR_UPDATE] = (u32)func_0210d014;
+    data_021626f0[LID_MONITOR_PRIORITY] = LID_MONITOR_UPDATE_PRIORITY;
+    *(u32 *)data_021626f0[LID_MONITOR_STATE] = 1;
     func_0210d9e4(data_0216271c);
 }
 
