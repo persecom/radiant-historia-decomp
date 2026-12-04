@@ -2,6 +2,16 @@
  * in new headers next to it. */
 #ifndef COMMON_H
 #define COMMON_H
+/* Geometry matrix commands and GXSTAT stack control. */
+enum G3MatrixRegisters {
+    G3_MATRIX_MODE_REGISTER = 0x04000440,
+    G3_MATRIX_POP_REGISTER = 0x04000448,
+    G3_MATRIX_IDENTITY_REGISTER = 0x04000454,
+    G3_STATUS_REGISTER = 0x04000600,
+    G3_STACK_ERROR_RESET = 0x8000,
+    G3_MATRIX_PROJECTION = 0, G3_MATRIX_POSITION_VECTOR = 2,
+    G3_MATRIX_TEXTURE = 3
+};
 /* Callback polling chooses the highest-priority enabled entry. */
 enum UiChildGroupPosition {
     UI_CHILD_GROUP_LIST = 0x30, UI_CHILD_GROUP_X = 0x34, UI_CHILD_GROUP_Y = 0x36
