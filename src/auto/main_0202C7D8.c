@@ -198,18 +198,19 @@ u32 func_0202cc74(u32 selectedCells) {
     return occupiedCells;
 }
 
-void func_0202ccec(u32 arg0, void *arg1) {
-    u8 *node;
-    u32 i;
-    for (i = 9; i <= 11; i++) {
-        if (arg0 & (1 << i)) {
-            node = *(u8 **)(data_02160244[2 + i] + 0x10);
-            while (node != NULL) {
-                void *obj = *(void **)node;
-                if (obj != NULL) {
-                    func_02032b98(arg1, obj, 0);
+/* Append every occupant of the selected off-grid cells 9 through 11 to the action targets. */
+void func_0202ccec(u32 requestedCells, void *action) {
+    u8 *occupant;
+    u32 cellIndex;
+    for (cellIndex = 9; cellIndex <= 11; cellIndex++) {
+        if (requestedCells & (1 << cellIndex)) {
+            occupant = *(u8 **)(data_02160244[2 + cellIndex] + BATTLE_CELL_OCCUPANT_LIST);
+            while (occupant != NULL) {
+                void *actor = *(void **)occupant;
+                if (actor != NULL) {
+                    func_02032b98(action, actor, 0);
                 }
-                node = *(u8 **)(node + 0xc);
+                occupant = *(u8 **)(occupant + BATTLE_OCCUPANT_NEXT);
             }
         }
     }
