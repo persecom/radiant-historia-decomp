@@ -1768,6 +1768,20 @@ enum FieldMenuTextLayout {
     FIELD_MENU_TEXT_RIGHT = 1,
     FIELD_MENU_TEXT_CENTER = 2
 };
+/* Material-color animation offsets and packed geometry-command fields. */
+enum MaterialColorAnimationLayout {
+    MATERIAL_ANM_FRAME = 0, MATERIAL_ANM_RESOURCE = 8,
+    MATERIAL_RES_FRAME_COUNT = 4, MATERIAL_RES_DICTIONARY = 8,
+    MATERIAL_RES_ENTRY_COUNT = 9, MATERIAL_RES_ENTRY_OFFSET = 14,
+    MATERIAL_TRACK_DIFFUSE = 0, MATERIAL_TRACK_AMBIENT = 4,
+    MATERIAL_TRACK_SPECULAR = 8, MATERIAL_TRACK_EMISSION = 12,
+    MATERIAL_TRACK_ALPHA = 16,
+    MATERIAL_RESULT_DIFFUSE_AMBIENT = 4,
+    MATERIAL_RESULT_SPECULAR_EMISSION = 8,
+    MATERIAL_RESULT_POLYGON_ATTR = 12,
+    MATERIAL_COLOR_COMMAND_FLAG = 0x8000,
+    MATERIAL_POLYGON_ALPHA_MASK = 0x1f0000
+};
 /* Compressed material-color tracks: constants or RGB555 samples at full, half, or quarter rate. */
 enum MaterialColorTrackConstants {
     MATERIAL_COLOR_CONSTANT = 0x20000000,
