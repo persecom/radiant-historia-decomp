@@ -1,5 +1,6 @@
 /* 11 functions from 0x020ACE8C to 0x020ADE8C (main), found by ds-decomp. */
 #include "common.h"
+#include "touch_panel.h"
 extern u8 func_020b3be8(u16,u8);
 extern void func_020ac094(s32 *,s32 *);
 extern void func_020b3fb4(u8,s32 *,s32 *);
@@ -134,19 +135,20 @@ s32 func_020ad26c(u8 *arg0) {
     return 0;
 }
 
-s32 func_020ad2dc(u8 *arg0) {
-    u8 *p = func_020b442c();
-    if (func_020abf5c(0, 0, 0x100, 0xC0, 1) != 0) {
-        *arg0 = 0;
+s32 func_020ad2dc(u8 *active) {
+    /* Dismiss the active panel on a new touch and track whether the stylus is released. */
+    u8 *touchState = func_020b442c();
+    if (func_020abf5c(0, 0, TP_SCREEN_WIDTH, TP_SCREEN_HEIGHT, TOUCH_RECT_PRESS) != 0) {
+        *active = 0;
         func_020ae50c(6);
         func_020abf3c();
         return 2;
     }
-    if (*(u16 *)(data_02162908 + 4) == 0) {
-        *(s32 *)(p + 4) = 0;
-        *(s32 *)(p + 8) = 1;
+    if (*(u16 *)(data_02162908 + TOUCH_SAMPLE_CONTACT * 2) == 0) {
+        *(s32 *)(touchState + MENU_TOUCH_FRAMES * 4) = 0;
+        *(s32 *)(touchState + MENU_TOUCH_RELEASED * 4) = 1;
     } else {
-        *(s32 *)(p + 8) = 0;
+        *(s32 *)(touchState + MENU_TOUCH_RELEASED * 4) = 0;
     }
     return 0;
 }
