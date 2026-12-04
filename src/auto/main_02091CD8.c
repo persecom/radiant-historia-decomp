@@ -110,36 +110,37 @@ void func_02091cd8(void) {
     }
 }
 
-void func_02092010(s32 arg0, s32 arg1) {
-switch(arg0) {
-case 1:
-if (!(((Unk_02092010 *)data_0216010c)->flags & 8)) {
-((Unk_02092010 *)data_0216010c)->flags |= 1;
-((Unk_02092010 *)data_0216010c)->flags |= 8;
-((Unk_02092010 *)data_0216010c)->flags |= 0x10;
-((Unk_02092010 *)data_0216010c)->flags |= 0x40;
-*(s16 *)(data_0216010c+0x53d2)=0;
-*(s16 *)(data_0216010c+0x53bc)=0x104;
-*(s16 *)(data_0216010c+0x53ba)=arg1;
-((Unk_02092010 *)data_0216010c)->flags &= ~0x20;
-} else {
-((Unk_02092010 *)data_0216010c)->flags |= 0x20;
-data_0216010c[0x53cf]=arg1;
-}
-break;
-case 2:
-*(s16 *)(data_0216010c+0x53be)=*(s16 *)(data_0216010c+0x53bc);
-((Unk_02092010 *)data_0216010c)->flags |= 1;
-((Unk_02092010 *)data_0216010c)->flags |= 8;
-((Unk_02092010 *)data_0216010c)->flags &= ~0x10;
-((Unk_02092010 *)data_0216010c)->flags &= ~0x40;
-*(s16 *)(data_0216010c+0x53d2)=0;
-break;
-case 3:
-((Unk_02092010 *)data_0216010c)->flags &= ~1;
-*(s16 *)(data_0216010c+0x53d2)=0;
-break;
-}
+void func_02092010(s32 action, s32 kind) {
+    /* Show, queue, dismiss, or immediately hide the notification banner. */
+    switch(action) {
+        case UI_NOTICE_SHOW:
+        if (!(((UiNotificationState *)data_0216010c)->flags & UI_NOTICE_SLIDING)) {
+            ((UiNotificationState *)data_0216010c)->flags |= UI_NOTICE_VISIBLE;
+            ((UiNotificationState *)data_0216010c)->flags |= UI_NOTICE_SLIDING;
+            ((UiNotificationState *)data_0216010c)->flags |= UI_NOTICE_ENTERING;
+            ((UiNotificationState *)data_0216010c)->flags |= UI_NOTICE_PERSISTENT;
+            ((UiNotificationState *)data_0216010c)->timer=0;
+            ((UiNotificationState *)data_0216010c)->x=UI_NOTICE_OFFSCREEN_X;
+            ((UiNotificationState *)data_0216010c)->kind=kind;
+            ((UiNotificationState *)data_0216010c)->flags &= ~UI_NOTICE_PENDING;
+        } else {
+            ((UiNotificationState *)data_0216010c)->flags |= UI_NOTICE_PENDING;
+            ((UiNotificationState *)data_0216010c)->pendingKind=kind;
+        }
+        break;
+        case UI_NOTICE_DISMISS:
+        ((UiNotificationState *)data_0216010c)->slideStartX=((UiNotificationState *)data_0216010c)->x;
+        ((UiNotificationState *)data_0216010c)->flags |= UI_NOTICE_VISIBLE;
+        ((UiNotificationState *)data_0216010c)->flags |= UI_NOTICE_SLIDING;
+        ((UiNotificationState *)data_0216010c)->flags &= ~UI_NOTICE_ENTERING;
+        ((UiNotificationState *)data_0216010c)->flags &= ~UI_NOTICE_PERSISTENT;
+        ((UiNotificationState *)data_0216010c)->timer=0;
+        break;
+        case UI_NOTICE_HIDE:
+        ((UiNotificationState *)data_0216010c)->flags &= ~UI_NOTICE_VISIBLE;
+        ((UiNotificationState *)data_0216010c)->timer=0;
+        break;
+    }
 }
 
 void func_02092190(void) {
