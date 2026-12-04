@@ -833,6 +833,16 @@ enum DoubleScaleConstants {
 /* Magnitude high-word cutoff for trigonometric arguments within pi/4. */
 #define DBL_TRIG_PI_OVER_4_HIGH_WORD 0x3fe921fb
 
+/* Callback nodes and owned buffers in the two-screen menu controller. */
+enum MenuScreenControllerLayout {
+    MENU_SCREEN_CONTROLLER_SIZE = 0x50,
+    MENU_SCREEN_DRAW_MAIN = 0x14, MENU_SCREEN_DRAW_SUB = 0x28,
+    MENU_SCREEN_FRAME = 0x3c, MENU_SCREEN_STATE = 0x40,
+    MENU_SCREEN_MAIN_WORK = 0x44, MENU_SCREEN_FLAGS = 0x48,
+    MENU_SCREEN_SUB_WORK = 0x4c,
+    MENU_SCREEN_UPDATE_PRIORITY = 1011, MENU_SCREEN_DRAW_PRIORITY = 1000
+};
+
 /* Composite battle UI group 30 uses layout 15; flags 2/4 add primary/secondary parts. */
 enum BattleUiGroup30Setup {
     BATTLE_UI_GROUP_30 = 0x1e,
