@@ -82,4 +82,10 @@ enum GxObjExtendedPaletteConstants {
     VRAM_ALLOCATION_MAIN_OBJ_EXT_PALETTE = 8,
     VRAM_MAIN_OBJ_EXT_PALETTE = 0x85
 };
+/* Sub-engine BG banks: C uses mode 4; H and I use mode 1. */
+enum GxSubBackgroundBankConstants {
+    VRAM_ALLOCATION_SUB_BG = 9,
+    VRAM_SUB_BG_BANK_C = 0x84,
+    VRAM_SUB_BG_BANK_HI = 0x81
+};
 #endif
