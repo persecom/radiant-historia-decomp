@@ -287,20 +287,21 @@ void func_0209ca18(u8 *arg0, u32 arg1, u32 arg2, s16 arg3, s16 arg4, s16 arg5) {
     *(s32 *)(arg0 + 0x4c) = z;
 }
 
-void func_0209ca84(u32 arg0, u16 arg1, u16 arg2, u16 arg3) {
-    Unk20 buf = data_02142bb4;
-    *(volatile u32 *)0x040004a4 = 0x001f0080;
-    func_020a30c4(arg0);
-    buf.unk[1] = 0;
-    buf.unk[2] = 0;
-    buf.unk[3] = 0x10;
-    buf.unk[4] = 0x10;
-    buf.unk[8] = 0x10;
-    buf.unk[9] = 0x10;
-    buf.unk[5] = arg1;
-    buf.unk[6] = arg2;
-    buf.unk[7] = arg3;
-    func_021098ac(&buf);
+void func_0209ca84(u32 textureId, u16 x, u16 y, u16 z) {
+    /* Bind a texture and draw an opaque 16-by-16 quad at the requested position. */
+    Unk20 quad = data_02142bb4;
+    REG_G3_POLYGON_ATTR = 0x001f0080;
+    func_020a30c4(textureId);
+    quad.unk[UI_QUAD_SOURCE_X] = 0;
+    quad.unk[UI_QUAD_SOURCE_Y] = 0;
+    quad.unk[UI_QUAD_WIDTH] = 0x10;
+    quad.unk[UI_QUAD_HEIGHT] = 0x10;
+    quad.unk[UI_QUAD_TEXTURE_WIDTH] = 0x10;
+    quad.unk[UI_QUAD_TEXTURE_HEIGHT] = 0x10;
+    quad.unk[UI_QUAD_X] = x;
+    quad.unk[UI_QUAD_Y] = y;
+    quad.unk[UI_QUAD_Z] = z;
+    func_021098ac(&quad);
 }
 
 u32 func_0209cb14(s32 cmd, u32 mask) {
