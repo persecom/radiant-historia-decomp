@@ -325,19 +325,20 @@ void func_020c805c(u8 *arg0, s32 arg1) {
     }
 }
 
-void func_020c80ac(u8 *arg0, u8 arg1, u8 arg2) {
-    u16 i;
-    u32 count;
-    if (*(u8 *)(arg0 + 0x44) == arg1 && *(u8 *)(arg0 + 0x45) == arg2) {
+void func_020c80ac(u8 *widget, u8 offsetX, u8 offsetY) {
+    /* Propagate changed draw offsets to every slice child. */
+    u16 childIndex;
+    u32 childCount;
+    if (*(u8 *)(widget + UI_WIDGET_DRAW_OFFSET_X) == offsetX && *(u8 *)(widget + UI_WIDGET_DRAW_OFFSET_Y) == offsetY) {
         return;
     }
-    count = func_020c9c34(*(void **)(arg0 + 0x4c));
-    for (i = 0; i < count; i++) {
-        u8 *obj = ui_child_list_get(*(void **)(arg0 + 0x4c), i);
-        ((void (*)(u8 *, u8, u8))(*(void **)(obj + 0x24)))(obj, arg1, arg2);
+    childCount = func_020c9c34(*(void **)(widget + UI_WIDGET_SLICE_CHILDREN));
+    for (childIndex = 0; childIndex < childCount; childIndex++) {
+        u8 *child = ui_child_list_get(*(void **)(widget + UI_WIDGET_SLICE_CHILDREN), childIndex);
+        ((void (*)(u8 *, u8, u8))(*(void **)(child + UI_WIDGET_SET_DRAW_OFFSET)))(child, offsetX, offsetY);
     }
-    *(u8 *)(arg0 + 0x44) = arg1;
-    *(u8 *)(arg0 + 0x45) = arg2;
+    *(u8 *)(widget + UI_WIDGET_DRAW_OFFSET_X) = offsetX;
+    *(u8 *)(widget + UI_WIDGET_DRAW_OFFSET_Y) = offsetY;
 }
 
 s32 func_020c8124(void) {
