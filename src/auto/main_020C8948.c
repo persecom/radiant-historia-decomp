@@ -1,5 +1,6 @@
 /* 52 functions from 0x020C83F4 to 0x020C93F4 (main), found by ds-decomp. */
 #include "common.h"
+#include "ui_screen_layout.h"
 typedef UiScrollButtonBinding Row_020c9000;
 typedef UiScrollButtonTable Table_020c9000;
 extern const Table_020c9000 data_0214460c;
@@ -74,24 +75,25 @@ void func_020c8958(u8 *arg0, s32 arg1) {
     func_020c888c(arg0, *(s16 *)(arg0 + 0x58), arg1);
 }
 
-void func_020c896c(u8 *arg0, u8 arg1) {
-    u8 *obj;
-    u16 i;
-    u32 count = func_020c9c34(*(void **)(arg0 + 0x54));
-    for (i = 0; i < count; i++) {
-        obj = ui_child_list_get(*(void **)(arg0 + 0x54), i);
-        if (obj != NULL) {
-            u8 val;
-            if (((s32 (*)(u8 *))(*(void **)(obj + 0x28)))(obj) == 4) {
-                val = arg1 + (func_020c85cc(obj) - arg0[0x5c]);
+void func_020c896c(u8 *widget, u8 depth) {
+    /* Shift child depths by the origin change, preserving their relative draw order. */
+    u8 *child;
+    u16 childIndex;
+    u32 childCount = func_020c9c34(*(void **)(widget + UI_RELATIVE_DEPTH_CHILDREN));
+    for (childIndex = 0; childIndex < childCount; childIndex++) {
+        child = ui_child_list_get(*(void **)(widget + UI_RELATIVE_DEPTH_CHILDREN), childIndex);
+        if (child != NULL) {
+            u8 childDepth;
+            if (((s32 (*)(u8 *))(*(void **)(child + UI_DEPTH_CHILD_GET_KIND)))(child) == UI_DEPTH_CHILD_TEXT_KIND) {
+                childDepth = depth + (func_020c85cc(child) - widget[UI_RELATIVE_DEPTH_ORIGIN]);
             } else {
-                val = arg1 + (obj[0x43] - arg0[0x5c]);
+                childDepth = depth + (child[UI_DEPTH_CHILD_DEPTH] - widget[UI_RELATIVE_DEPTH_ORIGIN]);
             }
-            ((void (*)(u8 *, u8))(*(void **)(obj + 0x1c)))(obj, val);
+            ((void (*)(u8 *, u8))(*(void **)(child + UI_DEPTH_CHILD_SET_DEPTH)))(child, childDepth);
         }
     }
-    arg0[0x5c] = arg1;
-    func_020c8008(arg0, arg1);
+    widget[UI_RELATIVE_DEPTH_ORIGIN] = depth;
+    func_020c8008(widget, depth);
 }
 
 void func_020c8a08(void) {
