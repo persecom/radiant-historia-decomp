@@ -1,5 +1,6 @@
 /* 12 functions from 0x02054E14 to 0x02055E14 (main), found by ds-decomp. */
 #include "common.h"
+#include "quad_renderer.h"
 
 typedef struct { s32 x, y, z; } Vec_0205530c;
 extern const s16 gSinCosTable[];
@@ -63,28 +64,29 @@ void *func_02055dd8(u16);
 
 #pragma pop
 
+/* Draw visible HUD elements with their animated position, dimensions, and alpha. */
 void func_02055bac(void) {
-u8 *node = *(u8 **)(data_021600c0 + 0x34);
-s16 sp[10];
-if (node == NULL) return;
-do {
-if (node[2] != 0 && node[0x26] != 0) {
-*(volatile u32 *)0x040004a4 = (node[0x26] << 16) | 0xc0;
-func_02055e14(node[3]);
-sp[0] = 1;
-sp[1] = *(s16 *)(node + 4);
-sp[2] = *(s16 *)(node + 6);
-sp[3] = *(s16 *)(node + 8);
-sp[4] = *(s16 *)(node + 10);
-sp[5] = *(s16 *)(node + 12) + (*(s32 *)(node + 20) >> 12);
-sp[6] = *(s16 *)(node + 14) + (*(s32 *)(node + 24) >> 12);
-sp[7] = *(s16 *)(node + 36);
-sp[8] = *(s16 *)(node + 16) + (*(s32 *)(node + 28) >> 12);
-sp[9] = *(s16 *)(node + 18) + (*(s32 *)(node + 32) >> 12);
-func_021098ac(sp);
-}
-node = *(u8 **)(node + 0x30);
-} while (node != NULL);
+    u8 *element = *(u8 **)(data_021600c0 + HUD_ELEMENT_LIST);
+    s16 quad[10];
+    if (element == NULL) return;
+    do {
+        if (element[HUD_ELEMENT_VISIBLE] != 0 && element[HUD_ELEMENT_ALPHA] != 0) {
+            *(volatile u32 *)QUAD_GX_POLYGON_ATTR = (element[HUD_ELEMENT_ALPHA] << 16) | QUAD_POLYGON_CULL_NONE;
+            func_02055e14(element[HUD_ELEMENT_TEXTURE]);
+            quad[QUAD_DESC_FLAGS] = QUAD_DESC_EXPLICIT_DISPLAY_SIZE;
+            quad[QUAD_DESC_TEXTURE_X] = *(s16 *)(element + HUD_ELEMENT_TEXTURE_X);
+            quad[QUAD_DESC_TEXTURE_Y] = *(s16 *)(element + HUD_ELEMENT_TEXTURE_Y);
+            quad[QUAD_DESC_TEXTURE_WIDTH] = *(s16 *)(element + HUD_ELEMENT_TEXTURE_WIDTH);
+            quad[QUAD_DESC_TEXTURE_HEIGHT] = *(s16 *)(element + HUD_ELEMENT_TEXTURE_HEIGHT);
+            quad[QUAD_DESC_POSITION_X] = *(s16 *)(element + HUD_ELEMENT_POSITION_X) + (*(s32 *)(element + HUD_ELEMENT_DELTA_X) >> 12);
+            quad[QUAD_DESC_POSITION_Y] = *(s16 *)(element + HUD_ELEMENT_POSITION_Y) + (*(s32 *)(element + HUD_ELEMENT_DELTA_Y) >> 12);
+            quad[QUAD_DESC_POSITION_Z] = *(s16 *)(element + HUD_ELEMENT_POSITION_Z);
+            quad[QUAD_DESC_DISPLAY_WIDTH] = *(s16 *)(element + HUD_ELEMENT_DISPLAY_WIDTH) + (*(s32 *)(element + HUD_ELEMENT_DELTA_WIDTH) >> 12);
+            quad[QUAD_DESC_DISPLAY_HEIGHT] = *(s16 *)(element + HUD_ELEMENT_DISPLAY_HEIGHT) + (*(s32 *)(element + HUD_ELEMENT_DELTA_HEIGHT) >> 12);
+            func_021098ac(quad);
+        }
+        element = *(u8 **)(element + HUD_ELEMENT_NEXT);
+    } while (element != NULL);
 }
 
 void func_02055c90(s32 arg0) {
