@@ -1,6 +1,7 @@
 /* 9 functions from 0x020DC7EC to 0x020DD770 (main), found by ds-decomp. */
 #include "common.h"
 #include "actor_motion.h"
+#include "battle_scene_init.h"
 extern s32 data_02155c3c;
 void func_020dd804(void),func_020dd808(void),func_020dd80c(void),func_020eb0f8(void);
 u8 *func_0210c594(s32,s32);
@@ -100,43 +101,44 @@ extern void func_020d914c(s32);
 extern void func_020d0a40(s32);
 extern void func_020d0cd4(s32, u32);
 extern void func_020e26f0(s32, s32, s32);
-void func_020dc9a0(s32 arg0, s32 arg1) {
-    switch (arg0) {
-    case 0:
-        *(u16 *)(data_02160204 + 0x7c) = (u16)arg1;
-        func_020f0154((u16)arg1);
-        if (*(u16 *)(data_02160204 + 0x7c) == 0x18) {
+/* Dispatch scene model, clear color, initialization and battle-flow controls. */
+void func_020dc9a0(s32 operation, s32 value) {
+    switch (operation) {
+    case BATTLE_SCENE_CONTROL_SET_MODEL:
+        *(u16 *)(data_02160204 + BATTLE_SCENE_MODEL_ID) = (u16)value;
+        func_020f0154((u16)value);
+        if (*(u16 *)(data_02160204 + BATTLE_SCENE_MODEL_ID) == 0x18) {
             *(u16 *)(data_0216025c[1] + 0x8e) = 1;
         }
         return;
-    case 1:
-        *(u16 *)(data_0216025c[1] + 0x48) = arg1;
+    case BATTLE_SCENE_CONTROL_SET_CLEAR_COLOR:
+        *(u16 *)(data_0216025c[1] + BATTLE_SCENE_CLEAR_COLOR) = value;
         return;
-    case 2:
+    case BATTLE_SCENE_CONTROL_INITIALIZE_ACTORS:
         func_020dc4b8();
         return;
     case 3:
-        if (arg1 == 1) {
+        if (value == 1) {
             func_020d914c(1);
             func_020d0a40(3);
             func_020e26f0(7, 0, 999);
-        } else if (arg1 == 99) {
+        } else if (value == 99) {
             func_020d0a40(1);
         }
         return;
     case 4:
-        func_020d0cd4((u16)arg1, 1);
+        func_020d0cd4((u16)value, 1);
         return;
     case 5:
-        func_020d0cd4((u16)arg1, 2);
+        func_020d0cd4((u16)value, 2);
         return;
     case 6:
-        func_020d0cd4((u16)arg1, 8);
+        func_020d0cd4((u16)value, 8);
         func_020d0cd4(0, 4);
         data_02160a74[0x1c0] &= 0xfb;
         return;
-    case 7:
-        func_020d0a40((u16)arg1);
+    case BATTLE_SCENE_CONTROL_SET_FLOW_STATE:
+        func_020d0a40((u16)value);
         return;
     }
 }
