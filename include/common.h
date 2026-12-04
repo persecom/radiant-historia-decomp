@@ -8,6 +8,16 @@
 /* Battle-grid icon nodes hold world X/Z and a one-based icon selector. */
 /* Scanline alarms store a callback, frame/scanline deadline and periodic/cancel flags. */
 /* Child 7 slides in, pauses for one second, then accelerates offscreen. */
+/* A pivot key supplies one unit matrix element and two signed components. */
+enum AnimationRotationKeyEncoding {
+    ANIMATION_ROTATION_PIVOT_KEY = 0x8000,
+    ANIMATION_ROTATION_KEY_INDEX_MASK = 0x7fff,
+    ANIMATION_ROTATION_PIVOT_ELEMENT_MASK = 15,
+    ANIMATION_ROTATION_PIVOT_NEGATIVE = 16,
+    ANIMATION_ROTATION_NEGATE_SECOND = 32,
+    ANIMATION_ROTATION_NEGATE_FIRST = 64
+};
+
 enum UiChildSlideLayout {
     UI_CHILD_SLIDE_LIST = 0x4c, UI_CHILD_SLIDE_PHASE = 0x8c,
     UI_CHILD_SLIDE_OFFSET = 0x90, UI_CHILD_SLIDE_CHILD = 7,
