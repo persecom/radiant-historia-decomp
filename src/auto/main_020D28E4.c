@@ -1,6 +1,7 @@
 /* 13 functions from 0x020D28E4 to 0x020D3160 (main), found by ds-decomp. */
 #include "common.h"
 #include "battle_search_ui.h"
+#include "actor_motion.h"
 typedef struct { u16 unk[10]; } Unk20;
 extern const Unk20 data_02144920;
 extern u8 *data_02160260;
@@ -272,59 +273,60 @@ extern void func_020de17c(void *);
 extern void func_020bffb8(void *);
 extern void func_02067708(void *);
 extern void func_020dd51c(void *);
-void func_020d2f44(u8 *arg0) {
-    if ((*(u32 *)(arg0 + 0x80) & 1) != 0) {
-        if (**(u8 **)(arg0 + 0x118) == 0) {
-            linked_list_remove((u8 *)data_02160a6c + 0xac, arg0);
+/* Release owned resources, clear external actor references, and destroy the actor. */
+void func_020d2f44(u8 *actor) {
+    if ((*(u32 *)(actor + ACTOR_FLAGS_OFFSET) & 1) != 0) {
+        if (**(u8 **)(actor + ACTOR_RESOURCE_118) == 0) {
+            linked_list_remove((u8 *)data_02160a6c + 0xac, actor);
         }
-        if (**(u8 **)(arg0 + 0x118) == 1) {
-            linked_list_remove((u8 *)data_02160a6c + 0xb8, arg0);
+        if (**(u8 **)(actor + ACTOR_RESOURCE_118) == 1) {
+            linked_list_remove((u8 *)data_02160a6c + 0xb8, actor);
         }
     }
-    if (*(void **)(arg0 + 0x118) != NULL) {
-        func_0202fad8(*(void **)(arg0 + 0x118));
-        *(void **)(arg0 + 0x118) = NULL;
+    if (*(void **)(actor + ACTOR_RESOURCE_118) != NULL) {
+        func_0202fad8(*(void **)(actor + ACTOR_RESOURCE_118));
+        *(void **)(actor + ACTOR_RESOURCE_118) = NULL;
     }
-    if (*(void **)(arg0 + 0x128) != NULL) {
-        func_020d4184(*(void **)(arg0 + 0x128));
-        *(void **)(arg0 + 0x128) = NULL;
+    if (*(void **)(actor + ACTOR_RESOURCE_128) != NULL) {
+        func_020d4184(*(void **)(actor + ACTOR_RESOURCE_128));
+        *(void **)(actor + ACTOR_RESOURCE_128) = NULL;
     }
-    if (*(void **)(arg0 + 0x11c) != NULL) {
-        func_02064c18(*(void **)(arg0 + 0x11c));
-        *(void **)(arg0 + 0x11c) = NULL;
+    if (*(void **)(actor + ACTOR_RESOURCE_11C) != NULL) {
+        func_02064c18(*(void **)(actor + ACTOR_RESOURCE_11C));
+        *(void **)(actor + ACTOR_RESOURCE_11C) = NULL;
     }
-    if (*(void **)(arg0 + 0x120) != NULL) {
-        func_02026c00(*(void **)(arg0 + 0x120));
-        *(void **)(arg0 + 0x120) = NULL;
+    if (*(void **)(actor + ACTOR_RESOURCE_120) != NULL) {
+        func_02026c00(*(void **)(actor + ACTOR_RESOURCE_120));
+        *(void **)(actor + ACTOR_RESOURCE_120) = NULL;
     }
-    if (*(void **)(arg0 + 0x124) != NULL) {
-        func_02026564(*(void **)(arg0 + 0x124));
-        *(void **)(arg0 + 0x124) = NULL;
+    if (*(void **)(actor + ACTOR_RESOURCE_124) != NULL) {
+        func_02026564(*(void **)(actor + ACTOR_RESOURCE_124));
+        *(void **)(actor + ACTOR_RESOURCE_124) = NULL;
     }
-    if (*(void **)(arg0 + 0x12c) != NULL) {
-        func_02026e64(*(void **)(arg0 + 0x12c));
-        *(void **)(arg0 + 0x12c) = NULL;
+    if (*(void **)(actor + ACTOR_RESOURCE_12C) != NULL) {
+        func_02026e64(*(void **)(actor + ACTOR_RESOURCE_12C));
+        *(void **)(actor + ACTOR_RESOURCE_12C) = NULL;
     }
-    func_02093224(arg0);
+    func_02093224(actor);
     if (data_02160080 != NULL) {
-        if (*(u8 **)(data_02160080 + 0x38) == arg0) {
+        if (*(u8 **)(data_02160080 + 0x38) == actor) {
             *(void **)(data_02160080 + 0x38) = NULL;
         }
-        if (*(u8 **)(data_02160080 + 0x3c) == arg0) {
+        if (*(u8 **)(data_02160080 + 0x3c) == actor) {
             *(void **)(data_02160080 + 0x3c) = NULL;
         }
     }
-    if (*(void **)(arg0 + 0x19c) != NULL) {
-        func_020c0940(*(void **)(arg0 + 0x19c));
-        *(void **)(arg0 + 0x19c) = NULL;
+    if (*(void **)(actor + ACTOR_RESOURCE_19C) != NULL) {
+        func_020c0940(*(void **)(actor + ACTOR_RESOURCE_19C));
+        *(void **)(actor + ACTOR_RESOURCE_19C) = NULL;
     }
-    if (*(void **)(arg0 + 0x1a4) != NULL) {
-        func_020de17c(*(void **)(arg0 + 0x1a4));
-        *(void **)(arg0 + 0x1a4) = NULL;
+    if (*(void **)(actor + ACTOR_RESOURCE_1A4) != NULL) {
+        func_020de17c(*(void **)(actor + ACTOR_RESOURCE_1A4));
+        *(void **)(actor + ACTOR_RESOURCE_1A4) = NULL;
     }
-    func_020bffb8(arg0);
-    func_02067708(arg0);
-    func_020dd51c(arg0);
+    func_020bffb8(actor);
+    func_02067708(actor);
+    func_020dd51c(actor);
 }
 
 void func_020d30a0(void) {
