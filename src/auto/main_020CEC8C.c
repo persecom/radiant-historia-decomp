@@ -1,5 +1,6 @@
 /* 15 functions from 0x020CEC8C to 0x020CFC10 (main), found by ds-decomp. */
 #include "common.h"
+#include "field_save_snapshot.h"
 extern u16 data_021626a8;
 extern void func_0210968c(s32, s32, s32);
 extern void func_02109790(s32);
@@ -140,24 +141,26 @@ void func_020cefe4(void) {
 }
 
 #pragma optimization_level 0
+/* Restore saved field state and clear transient flags, retaining coordinates only when requested. */
 void func_020cf110(void) {
-func_020bd574();
-*(s16 *)((u8 *)data_02160204+0xf6)=*(s16 *)((u8 *)data_02160078+0x30);
-*(u16 *)((u8 *)data_02160204+0x14a)=*(u16 *)((u8 *)data_02160078+0x20);
-func_020bd690();func_0207afc8();
-*((u8 *)data_02160204+0x7a)=0;
-*((u8 *)data_02160204+0x7e)=0;
-*((u8 *)data_02160204+0x11d)=0;
-*((u8 *)data_02160204+0x85)=0;
-*((u8 *)data_02160204+0xde)=0;
-*(u16 *)((u8 *)data_02160204+0xda)=0;
-*(u16 *)((u8 *)data_02160204+0xdc)=0;
-if(*(u32 *)(data_02160200+0x160)&0x80) {
-*(u32 *)(data_02160200+0x160)&=~0x80;
-} else {
-*(u16 *)((u8 *)data_02160204+0x74)=0;
-*(u16 *)((u8 *)data_02160204+0x76)=0;
-}
+    func_020bd574();
+    *(s16 *)((u8 *)data_02160204 + 0xf6) = *(s16 *)((u8 *)data_02160078 + 0x30);
+    *(u16 *)((u8 *)data_02160204 + 0x14a) = *(u16 *)((u8 *)data_02160078 + 0x20);
+    func_020bd690();
+    func_0207afc8();
+    *((u8 *)data_02160204 + 0x7a) = 0;
+    *((u8 *)data_02160204 + 0x7e) = 0;
+    *((u8 *)data_02160204 + 0x11d) = 0;
+    *((u8 *)data_02160204 + 0x85) = 0;
+    *((u8 *)data_02160204 + 0xde) = 0;
+    *(u16 *)((u8 *)data_02160204 + 0xda) = 0;
+    *(u16 *)((u8 *)data_02160204 + 0xdc) = 0;
+    if (*(u32 *)(data_02160200 + FIELD_RUNTIME_FLAGS) & FIELD_RUNTIME_SAVE_POSITION) {
+        *(u32 *)(data_02160200 + FIELD_RUNTIME_FLAGS) &= ~FIELD_RUNTIME_SAVE_POSITION;
+    } else {
+        *(u16 *)((u8 *)data_02160204 + FIELD_RUNTIME_PLAYER_X) = 0;
+        *(u16 *)((u8 *)data_02160204 + FIELD_RUNTIME_PLAYER_Z) = 0;
+    }
 }
 #pragma optimization_level 4
 
