@@ -67,6 +67,15 @@ enum MenuRowRenderConstant {
     MENU_ROW_POLYGON_ATTR = 0x1f00c0, MENU_ROW_BOTTOM = 194, MENU_ROW_SPACING = 25
 };
 
+/* Sliding menu label slots contain a drawable, printer, and encoded-text cursor. */
+enum MenuRowTextLayout {
+    MENU_ROW_TEXT_STRIDE = 0x50, MENU_ROW_TEXT_RESOURCE = 0xac,
+    MENU_ROW_TEXT_DRAWABLE = 0xb4, MENU_ROW_TEXT_PRINTER = 0xb8,
+    MENU_ROW_TEXT_CURSOR = 0xec, MENU_ROW_TEXT_X = 0x44,
+    MENU_ROW_TEXT_Y = 0x48, MENU_ROW_TEXT_Z = 0x4c,
+    MENU_ROW_TEXT_DEPTH = 0x2bc000, MENU_ROW_TEXT_BOTTOM = 197
+};
+
 /* Textured overlay owns update/draw scheduler nodes and a texture resource list. */
 enum TexturedOverlayLayout {
     TEXTURED_OVERLAY_SIZE = 0x40, TEXTURED_OVERLAY_TEXTURES = 0x28,
