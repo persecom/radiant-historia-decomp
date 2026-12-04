@@ -438,43 +438,44 @@ out[1] = func_0201ff0c(func_020203d4(func_020201f4(func_02020604(0x3f800000,t),f
 out[2] = func_0201ff0c(func_020203d4(func_020201f4(func_02020604(0x3f800000,t),func_0201f884(a[2])),func_020201f4(t,func_0201f884(b[2]))));
 }
 
-s32 func_020bf118(void *out, VecBf118 *input, s32 count, f32 t)
+/* Evaluate a 3D Bezier curve by repeatedly interpolating adjacent control points. */
+s32 func_020bf118(void *out, VecBf118 *controlPoints, s32 pointCount, f32 fraction)
 {
-    s32 i, j, k, l;
+    s32 factor, pairIndex, pointIndex, rowLength;
     s32 factorial = 1;
-    s32 n = 0;
-    s32 consumed = 0;
-    VecBf118 *work;
-    s32 base = 0;
+    s32 nextIndex = 0;
+    s32 rowEnd = 0;
+    VecBf118 *interpolatedPoints;
+    s32 rowStart = 0;
 
-    if (t > 1.0f) {
+    if (fraction > 1.0f) {
         return 0;
     }
 
-    for (i = count - 1; i > 0; i--) {
-        factorial *= i;
+    for (factor = pointCount - 1; factor > 0; factor--) {
+        factorial *= factor;
     }
 
-    work = (VecBf118 *)func_0210c594((factorial + count) * 0x90, data_02155c3c);
+    interpolatedPoints = (VecBf118 *)func_0210c594((factorial + pointCount) * 0x90, data_02155c3c);
 
-    for (k = 0; k < count; k++) {
-        work[k] = input[k];
-        n++;
+    for (pointIndex = 0; pointIndex < pointCount; pointIndex++) {
+        interpolatedPoints[pointIndex] = controlPoints[pointIndex];
+        nextIndex++;
     }
 
-    for (l = count - 1; l > 0; l--) {
-        for (j = 0; j < l; j++) {
-            ((void (*)(void *, void *, void *, f32))func_020bf00c)(&work[n], &work[base + j], &work[(base + j) + 1], t);
-            n++;
-            consumed++;
+    for (rowLength = pointCount - 1; rowLength > 0; rowLength--) {
+        for (pairIndex = 0; pairIndex < rowLength; pairIndex++) {
+            ((void (*)(void *, void *, void *, f32))func_020bf00c)(&interpolatedPoints[nextIndex], &interpolatedPoints[rowStart + pairIndex], &interpolatedPoints[(rowStart + pairIndex) + 1], fraction);
+            nextIndex++;
+            rowEnd++;
         }
-        consumed++;
-        base = consumed;
+        rowEnd++;
+        rowStart = rowEnd;
     }
 
-    func_02009008(&work[base], out, 12);
-    if (work) {
-        func_0210c5dc(work);
+    func_02009008(&interpolatedPoints[rowStart], out, 12);
+    if (interpolatedPoints) {
+        func_0210c5dc(interpolatedPoints);
     }
     return 1;
 }
