@@ -15,6 +15,14 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Three textured strips share a horizontal panel opening animation. */
+enum StripPanelAnimationField {
+    STRIP_PANEL_SCALE_PERCENT = 0, STRIP_PANEL_REVEAL_X = 1,
+    STRIP_PANEL_BRIGHTNESS = 3, STRIP_PANEL_HEIGHT = 4,
+    STRIP_PANEL_TRANSLATE_X = 6, STRIP_PANEL_TEMPLATE_STRIDE = 9,
+    STRIP_PANEL_PIECE_COUNT = 3
+};
+
 /* Actor animation dispatch selects a backend by actor kind. */
 enum ActorAnimationLayout {
     ACTOR_ANIMATION_KIND = 0x8e,
