@@ -40,28 +40,29 @@ typedef struct { u32 a[12]; } Copy48B;
 typedef struct { u32 f0, f4, f8, fc; } Queue;
 
 void func_02008bf4(void) {
-    u32 base;
-    u32 size;
-    u32 remaining;
-    size = *(volatile u32 *)&data_0215d17c.remainingBytes;
-    if (size == 0) {
+    /* Submit the next geometry FIFO DMA chunk and install the final completion callback when done. */
+    u32 source;
+    u32 chunkBytes;
+    u32 remainingBytes;
+    chunkBytes = *(volatile u32 *)&data_0215d17c.remainingBytes;
+    if (chunkBytes == 0) {
         return;
     }
-    if (size >= 0x1d8) {
-        size = 0x1d8;
+    if (chunkBytes >= GX_DMA_CHUNK_BYTES) {
+        chunkBytes = GX_DMA_CHUNK_BYTES;
     }
-    base = data_0215d17c.source;
-    remaining = data_0215d17c.remainingBytes - size;
-    data_0215d17c.remainingBytes = remaining;
-    data_0215d17c.source = base + size;
-    if (remaining == 0) {
+    source = data_0215d17c.source;
+    remainingBytes = data_0215d17c.remainingBytes - chunkBytes;
+    data_0215d17c.remainingBytes = remainingBytes;
+    data_0215d17c.source = source + chunkBytes;
+    if (remainingBytes == 0) {
         func_020058fc(data_0215d17c.channel, (u32)func_02008ca8, 0);
-        func_01ff845c(data_0215d17c.channel, base, 0x4000400, 0xc4400000 | (size >> 2), 0);
-        func_02005a14(0x200000);
+        func_01ff845c(data_0215d17c.channel, source, GEOMETRY_FIFO_REGISTER, GX_DMA_FINAL_CHUNK_CONTROL | (chunkBytes >> 2), 0);
+        func_02005a14(GX_DMA_FIFO_IRQ);
         return;
     }
-    func_01ff845c(data_0215d17c.channel, base, 0x4000400, 0x84400000 | (size >> 2), 0);
-    func_02005a14(0x200000);
+    func_01ff845c(data_0215d17c.channel, source, GEOMETRY_FIFO_REGISTER, GX_DMA_CHUNK_CONTROL | (chunkBytes >> 2), 0);
+    func_02005a14(GX_DMA_FIFO_IRQ);
 }
 
 void func_02008ca8(void) {
