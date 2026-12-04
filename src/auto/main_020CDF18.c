@@ -439,30 +439,31 @@ void func_020ceb74(s32 *hours, s32 *minutes, s32 *seconds, s32 frames) {
     }
 }
 
+/* Advance the cancel countdown and show the cancel button's active or normal style. */
 void func_020cec18(void) {
-    u8 *p = data_02160238;
-    s32 flag = 0;
-    u8 *node = NULL;
+    u8 *menu = data_02160238;
+    s32 cancelPending = 0;
+    u8 *cancelButton = NULL;
 
-    if (p == NULL) {
+    if (menu == NULL) {
         return;
     }
-    if (*(u8 *)(p + 0x772) != 0) {
-        (*(u8 *)(p + 0x772))--;
-        flag = 1;
-        if (*(u8 *)(p + 0x772) == 0) {
+    if (*(u8 *)(menu + FILE_MENU_CANCEL_STATE) != 0) {
+        (*(u8 *)(menu + FILE_MENU_CANCEL_STATE))--;
+        cancelPending = 1;
+        if (*(u8 *)(menu + FILE_MENU_CANCEL_STATE) == 0) {
             func_020cec8c();
-            flag = 0;
+            cancelPending = 0;
         }
     }
-    node = func_020cda08(2, 1);
-    if (node == NULL) {
+    cancelButton = func_020cda08(FILE_MENU_BUTTON_LIST, FILE_MENU_CANCEL_TARGET);
+    if (cancelButton == NULL) {
         return;
     }
-    if (flag != 0) {
-        *(u8 *)(node + 3) = 5;
+    if (cancelPending != 0) {
+        *(u8 *)(cancelButton + FILE_MENU_WIDGET_STYLE) = 5;
     } else {
-        *(u8 *)(node + 3) = 4;
+        *(u8 *)(cancelButton + FILE_MENU_WIDGET_STYLE) = 4;
     }
 }
 
