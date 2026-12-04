@@ -335,38 +335,39 @@ extern void func_02008250(s32);
 static void func_0203c780(void);
 extern void func_0203c780();
 #pragma dont_inline on
+/* Clear field objects, show the party display until confirmation, then restart the game. */
 s32 func_0203c3bc(void) {
-s32 one=1,zero=0;
-u8 *node,*next;
-data_02162868[0]=one;data_0216bf84=zero;
-func_0210968c(3,-16,one);
-func_02108e54(zero);func_02108e54(one);
-data_02160204[0x7a]=zero;
+s32 enabled=1,clearedState=0;
+u8 *node,*nextNode;
+data_02162868[0]=enabled;data_0216bf84=clearedState;
+func_0210968c(3,-16,enabled);
+func_02108e54(clearedState);func_02108e54(enabled);
+data_02160204[0x7a]=clearedState;
 func_020414b0();
 if(*(void **)(data_02160204+0x6c)) {
 node=**(u8 ***)(data_02160204+0x6c);
 while(node) {
-next=*(u8 **)(node+0xc);
+nextNode=*(u8 **)(node+0xc);
 if(node[0]!=20 && func_02047820(*(u16 *)(node+4))) func_02047490();
 linked_list_remove(*(void **)(data_02160204+0x6c),node);
 if(node)func_0210c5dc(node);
-node=next;
+node=nextNode;
 }
 if(*(void **)(data_02160204+0x6c))func_0210c5dc(*(void **)(data_02160204+0x6c));
 *(void **)(data_02160204+0x6c)=0;
 }
 func_0203c570();
-{ s32 z=0,three=3;
-func_02109264(z);func_021089e8(z,19,three);func_0210968c(three,z,30);
+{ s32 channelZero=0,bothScreens=3;
+func_02109264(channelZero);func_021089e8(channelZero,19,bothScreens);func_0210968c(bothScreens,channelZero,30);
 }
 for(;;) {if(data_021626a8&8)break; if((data_021626a8&1)||data_021628f8)break; func_0210dc88();}
-{ s32 three=3,z=0;
-func_0210968c(three,-16,30);func_02109790(three);
-func_02108eec(z,1000);data_0216bf84=z;
+{ s32 bothScreens=3,channelZero=0;
+func_0210968c(bothScreens,-16,30);func_02109790(bothScreens);
+func_02108eec(channelZero,1000);data_0216bf84=channelZero;
 func_0203c780();func_0210dc88();
 func_02008250(*(u32 *)0x02fffc20+1);
-data_02162868[0]=z;
-return z-1;
+data_02162868[0]=channelZero;
+return channelZero-1;
 }
 }
 
