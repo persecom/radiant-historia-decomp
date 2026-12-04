@@ -153,20 +153,21 @@ int func_020bf508(u32 slotIndex, int requestedState, int screenX, int screenY, s
     return 1;
 }
 
+/* Create the battle popup manager and register its update and draw tasks once. */
 void func_020bf65c(void) {
-    s32 val = 0x3f6;
+    s32 updatePriority = BATTLE_POPUP_UPDATE_PRIORITY;
     if (data_02160214 != NULL) {
         return;
     }
-    data_02160214 = (u8 *)func_0210c594(0x38, data_02155c3c);
-    func_021167ac(((Unk_020bf65c *)data_02160214)->unk28, 0x44);
-    ((Unk_020bf65c *)data_02160214)->unk34 = 0;
-    ((Unk_020bf65c *)data_02160214)->unk00 = func_020bf768;
-    ((Unk_020bf65c *)data_02160214)->unk04 = val;
+    data_02160214 = (u8 *)func_0210c594(BATTLE_POPUP_MANAGER_SIZE, data_02155c3c);
+    func_021167ac(((BattlePopupManager *)data_02160214)->popups, BATTLE_POPUP_NODE_SIZE);
+    ((BattlePopupManager *)data_02160214)->unk34 = 0;
+    ((BattlePopupManager *)data_02160214)->update = func_020bf768;
+    ((BattlePopupManager *)data_02160214)->updatePriority = updatePriority;
     func_0210d9e4(data_02160214);
-    ((Unk_020bf65c *)data_02160214)->unk14 = func_020bfb44;
-    ((Unk_020bf65c *)data_02160214)->unk18 = val - 0xc;
-    func_0210db70(data_02160214 + 0x14);
+    ((BattlePopupManager *)data_02160214)->draw = func_020bfb44;
+    ((BattlePopupManager *)data_02160214)->drawPriority = updatePriority - BATTLE_POPUP_DRAW_PRIORITY_DELTA;
+    func_0210db70(data_02160214 + BATTLE_POPUP_DRAW_TASK_OFFSET);
     func_02066eac(1);
 }
 
