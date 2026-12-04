@@ -1352,7 +1352,12 @@ enum SoundCommandQueueConstants {
 typedef struct SoundCaptureState {
     s32 active;
     u32 resetOnStop;
-    u8 unk_08[0x18];
+    u32 unk_08;
+    void *leftBuffer;
+    void *rightBuffer;
+    u32 bufferBytes;
+    u32 unk_18;
+    s32 unk_1c;
     u32 lockedChannelMask;
     void *timerChannelMask;
     s32 captureUnitMask;
