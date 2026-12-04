@@ -404,21 +404,22 @@ void func_0205c314(void) {
     func_020d4eb8();
 }
 
-void func_0205c320(Unk0205B710 *arg0) {
-    u8 flag = 0;
-    func_0205bc60((s32 *)arg0, &flag, 0x14);
-    arg0->unk04 += arg0->unk34;
-    if (arg0->unk04 < arg0->unk28) {
-        arg0->unk34 = 0;
-        arg0->unk04 = arg0->unk28;
-        flag++;
+void func_0205c320(BattleApproachActor *actor) {
+    /* Fall toward the destination height while approaching horizontally, then advance commands. */
+    u8 completedAxes = 0;
+    func_0205bc60((s32 *)actor, &completedAxes, ACTOR_RISE_STOP_DISTANCE);
+    actor->positionY += actor->velocityY;
+    if (actor->positionY < actor->destinationY) {
+        actor->velocityY = 0;
+        actor->positionY = actor->destinationY;
+        completedAxes++;
     } else {
-        arg0->unk34 -= 0xa00;
+        actor->velocityY -= ACTOR_FALL_GRAVITY;
     }
-    if (flag >= 2) {
-        func_020d4eb8(arg0);
+    if (completedAxes >= ACTOR_MOVEMENT_COMPLETE_AXES) {
+        func_020d4eb8(actor);
     } else {
-        func_020020f8(arg0, &arg0->unk30, arg0);
+        func_020020f8(actor, &actor->velocityX, actor);
     }
 }
 
