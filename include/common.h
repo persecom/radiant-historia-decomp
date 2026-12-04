@@ -15,6 +15,17 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* SJRBF ring buffer tracks separately reserved read and write chunks. */
+enum SjrbfLayout {
+    SJRBF_VALID = 4, SJRBF_READ_AVAILABLE = 0xc,
+    SJRBF_WRITE_AVAILABLE = 0x10, SJRBF_WRITE_OFFSET = 0x14,
+    SJRBF_READ_OFFSET = 0x18, SJRBF_BUFFER = 0x1c,
+    SJRBF_CAPACITY = 0x20, SJRBF_EXTRA_BYTES = 0x24,
+    SJRBF_WRITE_RESERVED = 0x28, SJRBF_READ_RESERVED = 0x30,
+    SJRBF_ERROR_CALLBACK = 0x38, SJRBF_ERROR_CONTEXT = 0x3c,
+    SJRBF_WRITE = 0, SJRBF_READ = 1, SJRBF_INVALID_MODE = -3
+};
+
 /* Encoded text has four extended glyph banks and one level of substituted text. */
 enum EncodedTextConstants {
     TEXT_CODE_END = 0xff00, TEXT_BYTE_END = 0xff,
