@@ -13,4 +13,13 @@ enum AudioSynthesisConstants {
     AUDIO_SYNTHESIS_MIN_SUM = -0x4000000
 };
 
+/* AHXSJD playback wrapper fields used while servicing its decode pump. */
+enum AhxPlaybackLayout {
+    AHX_PLAYBACK_STATE = 4, AHX_PLAYBACK_OUTPUT_SAMPLES = 0x88,
+    AHX_PLAYBACK_NEW_SAMPLES = 0x90, AHX_PLAYBACK_SOURCE_BYTES = 0x94,
+    AHX_PLAYBACK_LOOPING = 0xac, AHX_PLAYBACK_PUMP = 0xb8,
+    AHX_PLAYBACK_PUMP_STEPS = 0xc0,
+    AHX_PLAYBACK_IDLE = 0, AHX_PLAYBACK_START = 1, AHX_PLAYBACK_RUNNING = 2
+};
+
 #endif
