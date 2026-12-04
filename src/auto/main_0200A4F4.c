@@ -99,44 +99,42 @@ extern void func_020057e8(u32, void *);
 extern void func_020059b4(u32);
 extern void func_0200a75c(void);
 void func_0200a578(void) {
-    struct {
-        u8 pad[0x388];
-        u32 flags;
-    } *work = (void *)0x02fffc00;
-    s32 i;
-    s32 irq = func_02008128();
+    /* Initialize PXI FIFO callbacks and synchronize with the other CPU once. */
+    PxiSystemWork *work = (void *)0x02fffc00;
+    s32 tag;
+    s32 savedInterrupts = func_02008128();
     if (!data_0215ece4) {
         s32 timeout;
-        u32 val;
-        s32 count;
+        u32 syncValue;
+        s32 handshakeCount;
         data_0215ece4 = 1;
-        work->flags = 0;
-        for (i = 0; i < 32; i++) {
-            data_0215ece8[i] = NULL;
+        work->callbackReady = 0;
+        for (tag = 0; tag < PXI_FIFO_TAG_COUNT; tag++) {
+            data_0215ece8[tag] = NULL;
         }
-        *(volatile u16 *)0x04000184 = 0xc408;
-        func_02005a14(0x40000);
-        func_020057e8(0x40000, func_0200a75c);
-        func_020059b4(0x40000);
-        count = 0;
+        *(volatile u16 *)0x04000184 = PXI_FIFO_INIT_CONTROL;
+        func_02005a14(PXI_FIFO_RECV_IRQ);
+        func_020057e8(PXI_FIFO_RECV_IRQ, func_0200a75c);
+        func_020059b4(PXI_FIFO_RECV_IRQ);
+        handshakeCount = 0;
         while (1) {
-            val = *(volatile u16 *)0x04000180 & 0xf;
-            *(volatile u16 *)0x04000180 = (u16)(val << 8);
-            if (val == 0 && count > 4) {
+            syncValue = *(volatile u16 *)0x04000180 & PXI_SYNC_INPUT_MASK;
+            *(volatile u16 *)0x04000180 = (u16)(syncValue << PXI_SYNC_OUTPUT_SHIFT);
+            if (syncValue == 0 && handshakeCount > 4) {
                 break;
             }
-            timeout = 1000;
-            while ((*(volatile u16 *)0x04000180 & 0xf) == val) {
+            timeout = PXI_SYNC_POLL_TIMEOUT;
+            while ((*(volatile u16 *)0x04000180 & PXI_SYNC_INPUT_MASK) == syncValue) {
                 if (timeout <= 0) {
-                    count = 0;
+                    handshakeCount = 0;
                     break;
                 }
                 timeout--;
             }
-            count++;
+            handshakeCount++;
         }
     }
-    func_0200813c(irq);
+    func_0200813c(savedInterrupts);
 }
 
 void func_0200a674(s32 arg0, void *arg1) {
