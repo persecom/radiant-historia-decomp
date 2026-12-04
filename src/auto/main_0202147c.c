@@ -253,26 +253,27 @@ s32 func_02021a60(u32 arg0) {
 }
 
 void func_02021ac4(void) {
-s32 offset;
-s32 ok=func_02021344(1);
-s32 flags[3]={0,0,0};
-register s32 *p=flags;
-s32 any=0;
-s32 i,first;
+    /* Scan both record headers per slot and select the first available save. */
+    s32 slotOffset;
+    s32 backupReady = func_02021344(1);
+    s32 availableSlots[SAVE_SLOT_COUNT] = {0,0,0};
+    register s32 *slotFlags = availableSlots;
+    s32 anyAvailable = 0;
+    s32 slot, selectFirst;
 
-if(ok) {
-for(i=0;i<3;i++) {
-offset=i*0x4800;
-p[i]=(func_02021a60(offset)||func_02021a60(offset+0x2400))?1:0;
-if(p[i]) any=1;
-}
-}
-if(!ok||!any) ((SaveFlag_02021ac4 *)(data_02160204+0x68))->value=0;
-else ((SaveFlag_02021ac4 *)(data_02160204+0x68))->value=1;
-first=1;
-for(i=0;i<3;i++) {
-if(first && flags[i]) {data_02160204[0x7f]=i;first=0;}
-}
+    if (backupReady) {
+        for (slot = 0; slot < SAVE_SLOT_COUNT; slot++) {
+            slotOffset = slot * SAVE_SLOT_STRIDE;
+            slotFlags[slot] = (func_02021a60(slotOffset) || func_02021a60(slotOffset + SAVE_SLOT_BACKUP_OFFSET)) ? 1 : 0;
+            if (slotFlags[slot]) anyAvailable = 1;
+        }
+    }
+    if (!backupReady || !anyAvailable) ((SaveSlotAvailabilityFlag *)(data_02160204 + SAVE_ANY_SLOT_AVAILABLE_OFFSET))->value = 0;
+    else ((SaveSlotAvailabilityFlag *)(data_02160204 + SAVE_ANY_SLOT_AVAILABLE_OFFSET))->value = 1;
+    selectFirst = 1;
+    for (slot = 0; slot < SAVE_SLOT_COUNT; slot++) {
+        if (selectFirst && availableSlots[slot]) { data_02160204[SAVE_SELECTED_SLOT_OFFSET] = slot; selectFirst = 0; }
+    }
 }
 
 extern void func_021072d0(u32, u32, u32);
