@@ -222,33 +222,34 @@ void func_020b8aac(void) {
 void func_020b8d94(void);
 void func_020b90f0(void);
 void func_020b91a8(void);
+/* Populate the menu list, restore its scroll position, and refresh the selected entry's details. */
 void func_020b8c44(void) {
-    u8 *p = data_021601ec;
-    u16 arr[3];
-    u16 *q;
-    u16 i;
-    u8 *obj;
+    u8 *screen = data_021601ec;
+    u16 childIds[3];
+    u16 *hiddenChildIds;
+    u16 index;
+    u8 *widget;
 
-    arr[0] = *(u16 *)data_021438f0;
-    func_020c738c(ui_child_list_get(*(void **)(p + 0x4c), arr[0]), 0, 4);
-    q = arr + 1;
-    arr[1] = *(u16 *)data_02143908;
-    arr[2] = *(u16 *)((u8 *)data_02143908 + 2);
-    for (i = 0; i < 2; i++) {
-        func_020c738c(ui_child_list_get(*(void **)(p + 0x4c), q[i]), 0, 1);
+    childIds[0] = *(u16 *)data_021438f0;
+    func_020c738c(ui_child_list_get(*(void **)(screen + 0x4c), childIds[0]), 0, 4);
+    hiddenChildIds = childIds + 1;
+    childIds[1] = *(u16 *)data_02143908;
+    childIds[2] = *(u16 *)((u8 *)data_02143908 + 2);
+    for (index = 0; index < 2; index++) {
+        func_020c738c(ui_child_list_get(*(void **)(screen + 0x4c), hiddenChildIds[index]), 0, 1);
     }
     func_020ba63c(1);
-    obj = func_020c8adc(ui_child_list_get(*(void **)(data_021601ec + 0x4c), 13));
-    func_020c83f4(obj, *(void **)(data_021601ec + 0x88), 2, 0);
+    widget = func_020c8adc(ui_child_list_get(*(void **)(data_021601ec + 0x4c), 13));
+    func_020c83f4(widget, *(void **)(data_021601ec + 0x88), 2, 0);
     func_020b8d94();
     func_020b90f0();
     if (func_020b8d60() != 0) {
-        *(u32 *)(p + 0x40) = 7;
+        *(u32 *)(screen + 0x40) = 7;
     }
-    obj = ui_child_list_get(*(void **)(p + 0x4c), 2);
-    func_020c93f4(*(void **)(obj + 0x6c), *(u16 *)(p + 0x9c));
-    *(u8 *)(p + 0x9a) = func_020c94a8(*(void **)(obj + 0x6c));
-    *(u8 *)(p + 0x99) = func_020c94b0(*(void **)(obj + 0x6c));
+    widget = ui_child_list_get(*(void **)(screen + 0x4c), 2);
+    func_020c93f4(*(void **)(widget + 0x6c), *(u16 *)(screen + 0x9c));
+    *(u8 *)(screen + 0x9a) = func_020c94a8(*(void **)(widget + 0x6c));
+    *(u8 *)(screen + 0x99) = func_020c94b0(*(void **)(widget + 0x6c));
     func_020b91a8();
 }
 
