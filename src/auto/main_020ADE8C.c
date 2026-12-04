@@ -1,5 +1,6 @@
 /* 23 functions from 0x020ADE8C to 0x020AEDC0 (main), found by ds-decomp. */
 #include "common.h"
+#include "shop_ui.h"
 
 typedef struct Unk_02150788 {
     u32 field_0;
@@ -20,19 +21,20 @@ extern void func_020ae530(void);
 extern void func_0203be4c(void *);
 extern void func_021098ac(void *);
 
-void func_020ade8c(s32 arg0) {
-    u8 *p = func_020ade60(arg0);
-    s32 size = 0x10;
-    if (p == NULL) {
+/* Clear a shop animation record and restore its starting position or alpha. */
+void func_020ade8c(s32 animationIndex) {
+    u8 *animation = func_020ade60(animationIndex);
+    s32 recordBytes = SHOP_ANIMATION_RECORD_BYTES;
+    if (animation == NULL) {
         return;
     }
-    func_02008f74(p, 0, size);
-    switch (arg0) {
-    case 0: *(s32 *)p = 0x100; break;
-    case 1: *(s32 *)(p + 4) = 0x39; break;
-    case 2: p[0xc] = 1; p[0xd] = 1; break;
-    case 3: *(s32 *)p = size - 0xEC; break;
-    case 4: p[0xc] = 1; p[0xd] = 1; break;
+    func_02008f74(animation, 0, recordBytes);
+    switch (animationIndex) {
+    case SHOP_CYCLE_ANIMATION: *(s32 *)animation = SHOP_PANEL_START_X; break;
+    case SHOP_LOWER_PANEL_ANIMATION: *(s32 *)(animation + SHOP_PANEL_ANIMATION_Y) = SHOP_PANEL_ENTRANCE_START_Y; break;
+    case SHOP_PANEL_ALPHA_ANIMATION: animation[SHOP_PANEL_ENTRANCE_ALPHA] = 1; animation[SHOP_PANEL_CYCLE_STATE] = 1; break;
+    case SHOP_SIDE_PANEL_ANIMATION: *(s32 *)animation = recordBytes - (SHOP_ANIMATION_RECORD_BYTES + SHOP_SIDE_PANEL_START_DISTANCE); break;
+    case SHOP_SECOND_ALPHA_ANIMATION: animation[SHOP_PANEL_ENTRANCE_ALPHA] = 1; animation[SHOP_PANEL_CYCLE_STATE] = 1; break;
     }
 }
 
