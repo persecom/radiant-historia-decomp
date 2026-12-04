@@ -186,16 +186,17 @@ void func_0207d3cc(void) {
     func_0207d4cc();
 }
 #pragma optimization_level 0
+/* Allocate name-entry work storage and reload the name_id archive. */
 void func_0207d3d8(void) {
-    s32 i = 0;
+    s32 unusedIndex = 0;
     u8 unused[4];
-    *(void **)(data_0216010c + 0x44) = func_0210c594(0x20, data_02155c3c);
-    if (*(void **)(data_0216010c + 0x58)) {
-        if (**(void ***)(data_0216010c + 0x58)) {
-            func_020a9544(*(void **)(data_0216010c + 0x58));
+    *(void **)(data_0216010c + NAME_ENTRY_WORK_BUFFER) = func_0210c594(NAME_ENTRY_WORK_BUFFER_BYTES, data_02155c3c);
+    if (*(void **)(data_0216010c + NAME_ENTRY_ARCHIVE_HANDLE)) {
+        if (**(void ***)(data_0216010c + NAME_ENTRY_ARCHIVE_HANDLE)) {
+            func_020a9544(*(void **)(data_0216010c + NAME_ENTRY_ARCHIVE_HANDLE));
         }
     }
-    *(void **)(data_0216010c + 0x58) = func_020a94b8(&data_021484dc);
+    *(void **)(data_0216010c + NAME_ENTRY_ARCHIVE_HANDLE) = func_020a94b8(&data_021484dc);
 }
 void func_0207d464(void) {
     func_02080d30();
