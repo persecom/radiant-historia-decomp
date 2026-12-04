@@ -136,6 +136,15 @@ enum WorldMapMarkerConstant {
     QUAD_COLOR_WHITE = 0x7fff
 };
 
+/* HUD overlay embeds two scheduler tasks and two intrusive lists. */
+enum HudOverlayLayout {
+    HUD_OVERLAY_SIZE = 0x4c, HUD_OVERLAY_UPDATE_TASK = 0xc,
+    HUD_OVERLAY_UPDATE_PRIORITY = 0x10, HUD_OVERLAY_DRAW_TASK = 0x20,
+    HUD_OVERLAY_DRAW_PRIORITY = 0x24, HUD_OVERLAY_ELEMENTS = 0x34,
+    HUD_OVERLAY_TEXTURES = 0x40, HUD_OVERLAY_TASK_PRIORITY = 0x3f3,
+    HUD_OVERLAY_ELEMENT_LINK = 0x2c, HUD_OVERLAY_TEXTURE_LINK = 8
+};
+
 /* HUD element byte offsets; animation deltas use 20.12 fixed point. */
 enum HudElementLayout {
     HUD_ELEMENT_LIST = 0x34,
