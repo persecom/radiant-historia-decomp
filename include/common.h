@@ -4321,6 +4321,13 @@ enum BattleIntroLayout {
 
 /* Nitro joint animation weights and scale components use 12 fractional bits. */
 enum { JOINT_ANIMATION_FX_SHIFT = 12 };
+/* NitroSDK lock word: atomic flag followed by the current and extension owner IDs. */
+typedef struct OSLockWord {
+    u32 lockFlag;
+    u16 ownerID;
+    u16 extension;
+} OSLockWord;
+enum { OS_LOCK_WORD_OWNER_OFFSET = 4 };
 /* Nitro joint animation result: fx32 scales, row-major rotation and translation. */
 typedef struct JointAnimationResult {
     u32 flags;
