@@ -86,40 +86,41 @@ s32 func_0200cb38(void) {
 typedef s32 (*CmdFunc_0200cb40)(void *);
 extern CmdFunc_0200cb40 data_0213e930[];
 extern s32 func_0200a928(void *, s32);
-s32 func_0200cb40(void *arg0, s32 arg1, s32 arg2) {
-    void *r6 = *(void **)((u8 *)*(void **)((u8 *)arg0 + 0x8) + 0x20);
-    s32 res = 0x101;
+s32 func_0200cb40(void *file, s32 command, s32 waitForCompletion) {
+    /* Dispatch an archive command through its procedure or the default handler and optionally wait. */
+    void *commandTable = *(void **)((u8 *)*(void **)((u8 *)file + FS_FILE_ARCHIVE_OFFSET) + FS_DISPATCH_ARCHIVE_TABLE);
+    s32 result = FS_DISPATCH_DEFAULT;
 
-    if (*(u32 *)((u8 *)r6 + 0x30) & (1 << arg1)) {
-        res = (*(s32 (**)(void *, s32))((u8 *)r6 + 0x2c))(arg0, arg1);
-        switch (res) {
-        case 0:
-        case 1:
-        case 4:
-        case 0x100:
+    if (*(u32 *)((u8 *)commandTable + FS_DISPATCH_MASK) & (1 << command)) {
+        result = (*(s32 (**)(void *, s32))((u8 *)commandTable + FS_DISPATCH_PROCEDURE))(file, command);
+        switch (result) {
+        case FS_DISPATCH_SUCCESS:
+        case FS_DISPATCH_FAILURE:
+        case FS_DISPATCH_UNSUPPORTED:
+        case FS_DISPATCH_ASYNC:
             break;
-        case 0x102:
-            *(u32 *)((u8 *)r6 + 0x30) &= ~(1 << arg1);
-            res = 0x101;
+        case FS_DISPATCH_UNKNOWN:
+            *(u32 *)((u8 *)commandTable + FS_DISPATCH_MASK) &= ~(1 << command);
+            result = FS_DISPATCH_DEFAULT;
             break;
         default:
             break;
         }
     }
 
-    if (res == 0x101) {
-        if ((u32)arg1 >= 0xd) {
-            res = 4;
+    if (result == FS_DISPATCH_DEFAULT) {
+        if ((u32)command >= FS_DISPATCH_COMMAND_COUNT) {
+            result = FS_DISPATCH_UNSUPPORTED;
         } else {
-            res = data_0213e930[arg1](arg0);
+            result = data_0213e930[command](file);
         }
     }
 
-    if (arg2 != 0) {
-        res = func_0200a928(arg0, res);
+    if (waitForCompletion != 0) {
+        result = func_0200a928(file, result);
     }
 
-    return res;
+    return result;
 }
 
 s32 func_0200cc10(void *arg0, void *arg1, void *arg2, u32 *arg3) {
