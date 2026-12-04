@@ -129,17 +129,18 @@ void func_0211b17c(s32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
 }
 
 extern u8 data_02144e38[16];
-void func_0211b1f8(s32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
-    u16 *reg;
+/* Configure an extended affine background and select a compatible display mode. */
+void func_0211b1f8(s32 background, u32 screenSize, u32 wraparound, u32 screenBase, u32 characterBase) {
+    u16 *control;
     u32 bits;
-    if (arg0 <= 3) {
-        func_0211adf4(data_02144e38 + (arg0 - 2) * 8);
+    if (background <= 3) {
+        func_0211adf4(data_02144e38 + (background - 2) * 8);
     } else {
-        func_0211ae38(data_02144e38 + (arg0 - 6) * 8);
+        func_0211ae38(data_02144e38 + (background - 6) * 8);
     }
-    reg = data_02144ee8[arg0];
-    bits = (arg1 << 14) | (arg3 << 8) | (arg4 << 2) | (arg2 << 13);
-    *reg = (*reg & 0x43) | (u16)bits;
+    control = data_02144ee8[background];
+    bits = (screenSize << EXT_BG_SIZE_SHIFT) | (screenBase << EXT_BG_SCREEN_BASE_SHIFT) | (characterBase << EXT_BG_CHARACTER_BASE_SHIFT) | (wraparound << EXT_BG_WRAP_SHIFT);
+    *control = (*control & EXT_BG_PRESERVE_MASK) | (u16)bits;
 }
 
 void func_0211b274(s32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5) {
