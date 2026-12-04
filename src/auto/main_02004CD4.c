@@ -235,20 +235,21 @@ void func_0200518c(unsigned long bankMask)
  done: func_02004810(data_0215cd60[VRAM_ALLOCATION_LCDC]);
 }
 
-void func_02005228(s32 arg0) {
-    data_0215cd60[0] = (data_0215cd60[0] | data_0215cd60[10]) & ~arg0;
-    data_0215cd60[10] = arg0;
-    switch (arg0) {
-    case 0x8:
-        *(volatile u8 *)0x04000243 = 0x84;
+/* Assign sub-engine OBJ graphics banks and return released banks to LCDC. */
+void func_02005228(s32 bankMask) {
+    data_0215cd60[VRAM_ALLOCATION_LCDC] = (data_0215cd60[VRAM_ALLOCATION_LCDC] | data_0215cd60[VRAM_ALLOCATION_SUB_OBJ]) & ~bankMask;
+    data_0215cd60[VRAM_ALLOCATION_SUB_OBJ] = bankMask;
+    switch (bankMask) {
+    case VRAM_BANK_D:
+        *(volatile u8 *)VRAM_CONTROL_D = VRAM_SUB_OBJ_BANK_D;
         break;
-    case 0x100:
-        *(volatile u8 *)0x04000249 = 0x82;
+    case VRAM_BANK_I:
+        *(volatile u8 *)VRAM_CONTROL_I = VRAM_SUB_OBJ_BANK_I;
         break;
     case 0:
         break;
     }
-    func_02004810(data_0215cd60[0]);
+    func_02004810(data_0215cd60[VRAM_ALLOCATION_LCDC]);
 }
 
 /* Assign bank H to sub-engine BG extended palettes and return released banks to LCDC. */
