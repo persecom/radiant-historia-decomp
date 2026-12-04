@@ -153,28 +153,29 @@ void func_020ae35c(u8 *arg0) {
     }
 }
 
-void func_020ae3f8(s32 index,s32 arg1,s32 arg2,s16 x,s16 y,s8 z){
-u8 *p;
-u32 data=0;
-s32 off;
-p=func_020adda8();
-off=index*0x50;
-func_020a994c(p+0x170+off);
-*(u32 *)(*(u8 **)(p+0x16c+off)+0x40)=1;
-func_020a8810(*(u8 **)(p+0x16c+off),arg1);
-*(s32 *)(*(u8 **)(p+0x16c+off)+0x4c)=z<<12;
-*(s32 *)(*(u8 **)(p+0x16c+off)+0x44)=x<<12;
-*(s32 *)(*(u8 **)(p+0x16c+off)+0x48)=y<<12;
-if(index<5)data=*(u32 *)(p+0x13c+index*4);
-else if(index==5)data=*(u32 *)(p+0x14c);
-else if(index==6)data=*(u32 *)(p+0x13c);
-else if(index==7){
-if((u32)(func_020b3f14((u16)arg2)-1)<=2)data=*(u32 *)(p+0x160);
-else data=*(u32 *)(p+0x15c);
-}
-func_020a9610(p+0x1a4+index*0x50U,data,arg2,*(u8 **)(p+0x16c+off),0,0);
-func_020a98ac(p+0x170+index*0x50U);
-func_020a98f4(p+0x170+index*0x50U);
+void func_020ae3f8(s32 row, s32 palette, s32 messageId, s16 x, s16 y, s8 z) {
+    /* Select a shop message resource, position its widget, and print the text row. */
+    u8 *shop;
+    u32 resource = 0;
+    s32 rowOffset;
+    shop = func_020adda8();
+    rowOffset = row * SHOP_TEXT_ROW_STRIDE;
+    func_020a994c(shop + SHOP_TEXT_PRINTERS + rowOffset);
+    *(u32 *)(*(u8 **)(shop + SHOP_TEXT_WIDGETS + rowOffset) + SHOP_TEXT_WIDGET_VISIBLE) = 1;
+    func_020a8810(*(u8 **)(shop + SHOP_TEXT_WIDGETS + rowOffset), palette);
+    *(s32 *)(*(u8 **)(shop + SHOP_TEXT_WIDGETS + rowOffset) + SHOP_TEXT_WIDGET_Z) = z << SHOP_TEXT_COORD_SHIFT;
+    *(s32 *)(*(u8 **)(shop + SHOP_TEXT_WIDGETS + rowOffset) + SHOP_TEXT_WIDGET_X) = x << SHOP_TEXT_COORD_SHIFT;
+    *(s32 *)(*(u8 **)(shop + SHOP_TEXT_WIDGETS + rowOffset) + SHOP_TEXT_WIDGET_Y) = y << SHOP_TEXT_COORD_SHIFT;
+    if (row < SHOP_TEXT_RESOURCE_COUNT) resource = *(u32 *)(shop + SHOP_TEXT_RESOURCES + row * 4);
+    else if (row == 5) resource = *(u32 *)(shop + SHOP_TEXT_WARNING_RESOURCE);
+    else if (row == 6) resource = *(u32 *)(shop + SHOP_TEXT_RESOURCES);
+    else if (row == 7) {
+        if ((u32)(Item_GetCategory((u16)messageId) - 1) <= 2) resource = *(u32 *)(shop + SHOP_EQUIPMENT_NAME_RESOURCE);
+        else resource = *(u32 *)(shop + SHOP_ITEM_NAME_RESOURCE);
+    }
+    func_020a9610(shop + SHOP_TEXT_REQUESTS + row * (u32)SHOP_TEXT_ROW_STRIDE, resource, messageId, *(u8 **)(shop + SHOP_TEXT_WIDGETS + rowOffset), 0, 0);
+    func_020a98ac(shop + SHOP_TEXT_PRINTERS + row * (u32)SHOP_TEXT_ROW_STRIDE);
+    func_020a98f4(shop + SHOP_TEXT_PRINTERS + row * (u32)SHOP_TEXT_ROW_STRIDE);
 }
 
 void func_020ae50c(s32 arg0) {
