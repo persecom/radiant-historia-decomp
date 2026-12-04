@@ -187,25 +187,26 @@ s32 func_021136b0(u16 arg0, ...) {
 extern void func_0211379c(s32, u16 *, u16 *);
 extern s32 func_02022068(u16);
 #pragma optimization_level 0
-s32 func_021136e4(s32 arg0) {
-    u16 sum = 0;
-    u16 i;
-    s32 count = 0;
-    u16 start;
-    u16 end;
+s32 func_021136e4(s32 category) {
+    /* Count owned quantities in equipment groups, or distinct owned IDs in other groups. */
+    u16 total = 0;
+    u16 itemId;
+    s32 quantity = 0;
+    u16 firstItemId;
+    u16 endItemId;
 
-    func_0211379c(arg0, &start, &end);
-    for (i = start; i < end; i++) {
-        count = func_02022068(i);
-        if (count != 0) {
-            if ((arg0 == 1 ? 1 : (arg0 == 2 ? 1 : (arg0 == 3 ? 1 : 0))) != 0) {
-                sum += count;
+    func_0211379c(category, &firstItemId, &endItemId);
+    for (itemId = firstItemId; itemId < endItemId; itemId++) {
+        quantity = func_02022068(itemId);
+        if (quantity != 0) {
+            if ((category == INVENTORY_MENU_IDS_301_424 ? 1 : (category == INVENTORY_MENU_IDS_520_619 ? 1 : (category == INVENTORY_MENU_IDS_701_797 ? 1 : 0))) != 0) {
+                total += quantity;
             } else {
-                sum++;
+                total++;
             }
         }
     }
-    return sum;
+    return total;
 }
 
 #pragma optimization_level 0
