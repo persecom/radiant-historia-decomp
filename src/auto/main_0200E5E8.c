@@ -158,34 +158,35 @@ s32 func_0200e758(u32 arg0) {
     return result;
 }
 
-s32 func_0200e780(u32 arg0, u32 arg1, void *arg2, void *arg3) {
-    u32 val = 0;
-    if (arg0 == 0) {
-        if (arg1 == 1) {
-            val = 6;
+/* Queue the backlight switch command for the selected LCD target. */
+s32 func_0200e780(u32 target, u32 power, void *callback, void *callbackArgument) {
+    u32 command = PM_COMMAND_NONE;
+    if (target == PM_BACKLIGHT_TARGET_0) {
+        if (power == PM_BACKLIGHT_ON) {
+            command = PM_COMMAND_BACKLIGHT_0_ON;
         }
-        if (arg1 == 0) {
-            val = 7;
+        if (power == PM_BACKLIGHT_OFF) {
+            command = PM_COMMAND_BACKLIGHT_0_OFF;
         }
-    } else if (arg0 == 1) {
-        if (arg1 == 1) {
-            val = 4;
+    } else if (target == PM_BACKLIGHT_TARGET_1) {
+        if (power == PM_BACKLIGHT_ON) {
+            command = PM_COMMAND_BACKLIGHT_1_ON;
         }
-        if (arg1 == 0) {
-            val = 5;
+        if (power == PM_BACKLIGHT_OFF) {
+            command = PM_COMMAND_BACKLIGHT_1_OFF;
         }
-    } else if (arg0 == 2) {
-        if (arg1 == 1) {
-            val = 8;
+    } else if (target == PM_BACKLIGHT_BOTH) {
+        if (power == PM_BACKLIGHT_ON) {
+            command = PM_COMMAND_BACKLIGHT_BOTH_ON;
         }
-        if (arg1 == 0) {
-            val = 9;
+        if (power == PM_BACKLIGHT_OFF) {
+            command = PM_COMMAND_BACKLIGHT_BOTH_OFF;
         }
     }
-    if (val == 0) {
-        return 0xffff;
+    if (command == PM_COMMAND_NONE) {
+        return PM_INVALID_ARGUMENT;
     }
-    return func_0200e674(val, 0, NULL, arg2, arg3);
+    return func_0200e674(command, 0, NULL, callback, callbackArgument);
 }
 
 s32 func_0200e808(u32 arg0, u32 arg1) {
