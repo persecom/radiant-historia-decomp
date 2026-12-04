@@ -15,6 +15,12 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* PCM resampling expands input bytes by eight divided by this rate numerator. */
+enum PcmResampleLayout {
+    PCM_RESAMPLE_RATE = 0x28, PCM_RESAMPLE_RATE_DENOMINATOR = 8,
+    PCM_RESAMPLE_CHUNK_BYTES = 0xc00
+};
+
 /* Eight source-actor to temporary-actor rules drive this preload pass. */
 typedef struct ActorPreloadRuleTable { s32 data[16]; } ActorPreloadRuleTable;
 enum ActorPreloadRuleLayout {
