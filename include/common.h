@@ -1855,6 +1855,7 @@ enum DoubleWordConstants {
 /* Linked actor parts share bit 12 of the actor flags; its rendering meaning is unknown. */
 enum ActorLinkedPartFlags {
     ACTOR_FLAGS_OFFSET = 0x80,
+    ACTOR_LINKED_PART_KIND = 0x8e,
     ACTOR_FLAG_1000 = 0x1000
 };
 
