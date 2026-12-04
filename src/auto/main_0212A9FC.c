@@ -384,30 +384,31 @@ s32 func_0212b69c(s16 *header, s32 headerBytes, u16 *cutoffFrequency) {
     return 0;
 }
 
-s32 func_0212b72c(u8 *arg0, s32 arg1, u8 *arg2, u8 *arg3) {
-    u16 v0;
+/* Validate the ADX header prefix and extract its version and revision bytes. */
+s32 func_0212b72c(u8 *header, s32 headerBytes, u8 *version, u8 *revision) {
+    u16 rawMagic;
     s16 swapped;
-    s16 v1;
-    s32 ret;
+    s16 rawDataOffset;
+    s32 result;
 
-    if (arg1 < 0x14) {
-        return -1;
+    if (headerBytes < ADX_VERSION_HEADER_BYTES) {
+        return ADX_ERROR_TRUNCATED;
     }
-    v0 = *(u16 *)arg0;
-    swapped = ((v0 >> 8) & 0xff) | ((v0 << 8) & 0xff00);
-    if ((u16)swapped != 0x8000) {
-        return -2;
+    rawMagic = *(u16 *)header;
+    swapped = ((rawMagic >> 8) & 0xff) | ((rawMagic << 8) & 0xff00);
+    if ((u16)swapped != ADX_HEADER_MAGIC) {
+        return ADX_ERROR_FORMAT;
     }
-    v1 = *(s16 *)(arg0 + 2);
-    swapped = ((v1 >> 8) & 0xff) | ((v1 << 8) & 0xff00);
-    if (swapped < 0x10) {
-        ret = -1;
+    rawDataOffset = *(s16 *)(header + 2);
+    swapped = ((rawDataOffset >> 8) & 0xff) | ((rawDataOffset << 8) & 0xff00);
+    if (swapped < ADX_VERSION_MIN_DATA_OFFSET) {
+        result = ADX_ERROR_TRUNCATED;
     } else {
-        *arg2 = arg0[0x12];
-        *arg3 = arg0[0x13];
-        ret = 0;
+        *version = header[ADX_HEADER_VERSION_OFFSET];
+        *revision = header[ADX_HEADER_REVISION_OFFSET];
+        result = 0;
     }
-    return ret;
+    return result;
 }
 
 /* Read each channel's initial predictor history, or zero it for older ADX versions. */
