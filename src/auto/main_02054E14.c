@@ -3,6 +3,7 @@
 
 #include "actor_motion.h"
 #include "quad_renderer.h"
+#include "field_actor_ai.h"
 typedef ActorMotionVec3 Vec_0205530c;
 extern const s16 gSinCosTable[];
 static inline s16 Sin_0205530c(s32 a) { return gSinCosTable[((a % 65536) >> 4)*2]; }
@@ -169,20 +170,21 @@ s32 func_02054e14(u8 *actor) {
     return 0;
 }
 
-void func_02055240(u8 *arg0) {
-    u8 *p = *(u8 **)(data_021600ac + 0x68);
-    struct { s32 x, y, z; } vec1 = { 0, 0, 0 };
-    struct { s32 x, y, z; } vec2 = { 0, 0, 0 };
-    s32 dist;
+/* Extend the player-to-actor direction by 80 units to choose a retreat destination. */
+void func_02055240(u8 *actor) {
+    u8 *player = *(u8 **)(data_021600ac + ACTOR_WORLD_PLAYER);
+    ActorMotionVec3 retreatDirection = { 0, 0, 0 };
+    ActorMotionVec3 retreatOffset = { 0, 0, 0 };
+    s32 retreatDistance;
 
-    *(s32 *)(arg0 + 0x1b8) = 0;
-    func_02002128(arg0, p, &vec1);
-    dist = (func_02002388(arg0, p) >> 12) + 0x50;
-    func_02002274(&vec1, &vec1);
-    vec2.x = vec1.x * dist;
-    vec2.z = vec1.z * dist;
-    func_020020f8(p, &vec2, arg0 + 0x1b4);
-    *(s16 *)(arg0 + 0x98) = 0;
+    *(s32 *)(actor + FIELD_ACTOR_AI_TARGET_Y) = 0;
+    func_02002128(actor, player, &retreatDirection);
+    retreatDistance = (func_02002388(actor, player) >> 12) + FIELD_AI_RETREAT_EXTENSION;
+    func_02002274(&retreatDirection, &retreatDirection);
+    retreatOffset.x = retreatDirection.x * retreatDistance;
+    retreatOffset.z = retreatDirection.z * retreatDistance;
+    func_020020f8(player, &retreatOffset, actor + FIELD_ACTOR_AI_TARGET);
+    *(s16 *)(actor + FIELD_ACTOR_MOVE_BLOCKED_TICKS) = 0;
 }
 
 s32 func_020552e4(u8 *arg0) {
