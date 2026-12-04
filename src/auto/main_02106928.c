@@ -94,27 +94,28 @@ void func_02106928(void) {
 
 extern void func_0210eb80(void *);
 extern void func_0210da14(void *);
+/* Release texture resources and animated quads, then unregister both renderer callbacks. */
 void func_021069c4(void) {
     if (data_02161064 == NULL) {
         return;
     }
     while (*(void **)data_02161064->resourceList != NULL) {
-        void *node = *(void **)data_02161064->resourceList;
-        linked_list_remove(data_02161064->resourceList, node);
-        func_0210eb80(*(void **)node);
-        if (*(void **)node != NULL) {
-            func_0210c5dc(*(void **)node);
-            *(void **)node = NULL;
+        void *resourceNode = *(void **)data_02161064->resourceList;
+        linked_list_remove(data_02161064->resourceList, resourceNode);
+        func_0210eb80(*(void **)resourceNode);
+        if (*(void **)resourceNode != NULL) {
+            func_0210c5dc(*(void **)resourceNode);
+            *(void **)resourceNode = NULL;
         }
-        if (node != NULL) {
-            func_0210c5dc(node);
+        if (resourceNode != NULL) {
+            func_0210c5dc(resourceNode);
         }
     }
     while (data_02161064->quadListHead != NULL) {
-        void *node = data_02161064->quadListHead;
-        linked_list_remove(&data_02161064->quadListHead, node);
-        if (node != NULL) {
-            func_0210c5dc(node);
+        void *quadNode = data_02161064->quadListHead;
+        linked_list_remove(&data_02161064->quadListHead, quadNode);
+        if (quadNode != NULL) {
+            func_0210c5dc(quadNode);
         }
     }
     func_0210da14(data_02161064);
