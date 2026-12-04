@@ -202,27 +202,28 @@ while(*(volatile u16 *)0x40002b0&0x8000){}
 return (*(volatile s32 *)0x40002b4+1)>>1;
 }
 
+/* Return atan2(y, x) as a binary angle, with 0x10000 units per turn. */
 u16 func_02002404(s32 y, s32 x)
 {
     extern s32 func_02001fb0(s32, s32);
     extern const s16 data_0213e394[];
 
-    u32 positive, bias, denominator, numerator;
+    u32 addTableAngle, quadrantAngle, denominator, numerator;
 
     if (y > 0) {
         if (x > 0) {
             if (x > y) {
                 numerator = (u32)y;
                 denominator = (u32)x;
-                bias = 0;
-                positive = TRUE;
+                quadrantAngle = 0;
+                addTableAngle = TRUE;
             } else if (x < y) {
                 numerator = (u32)x;
                 denominator = (u32)y;
-                bias = 0x4000;
-                positive = FALSE;
+                quadrantAngle = FX_ANGLE_90;
+                addTableAngle = FALSE;
             } else {
-                return 0x2000;
+                return FX_ANGLE_45;
             }
         } else if (x < 0) {
             x = -x;
@@ -230,18 +231,18 @@ u16 func_02002404(s32 y, s32 x)
             if (x < y) {
                 numerator = (u32)x;
                 denominator = (u32)y;
-                bias = 0x4000;
-                positive = TRUE;
+                quadrantAngle = FX_ANGLE_90;
+                addTableAngle = TRUE;
             } else if (x > y) {
                 numerator = (u32)y;
                 denominator = (u32)x;
-                bias = 0x8000;
-                positive = FALSE;
+                quadrantAngle = FX_ANGLE_180;
+                addTableAngle = FALSE;
             } else {
-                return 0x6000;
+                return FX_ANGLE_135;
             }
         } else {
-            return 0x4000;
+            return FX_ANGLE_90;
         }
     } else if (y < 0) {
         y = -y;
@@ -252,53 +253,53 @@ u16 func_02002404(s32 y, s32 x)
             if (x > y) {
                 numerator = (u32)y;
                 denominator = (u32)x;
-                bias = (u32)-0x8000;
-                positive = TRUE;
+                quadrantAngle = (u32)-FX_ANGLE_180;
+                addTableAngle = TRUE;
             } else if (x < y) {
                 numerator = (u32)x;
                 denominator = (u32)y;
-                bias = (u32)-0x4000;
-                positive = FALSE;
+                quadrantAngle = (u32)-FX_ANGLE_90;
+                addTableAngle = FALSE;
             } else {
-                return 0xA000;
+                return FX_ANGLE_225;
             }
         } else if (x > 0) {
             if (x < y) {
                 numerator = (u32)x;
                 denominator = (u32)y;
-                bias = (u32)-0x4000;
-                positive = TRUE;
+                quadrantAngle = (u32)-FX_ANGLE_90;
+                addTableAngle = TRUE;
             } else if (x > y) {
                 numerator = (u32)y;
                 denominator = (u32)x;
-                bias = 0;
-                positive = FALSE;
+                quadrantAngle = 0;
+                addTableAngle = FALSE;
             } else {
-                return 0xE000;
+                return FX_ANGLE_315;
             }
         } else {
-            return 0xC000;
+            return FX_ANGLE_270;
         }
     } else {
-        u16 result = 0;
+        u16 angle = 0;
 
         if (x < 0) {
-            result = 0x8000;
+            angle = FX_ANGLE_180;
         }
 
-        return result;
+        return angle;
     }
 
     if (denominator == 0) {
         return 0;
     }
 
-    if (positive) {
-        return (u16)(bias + data_0213e394[
+    if (addTableAngle) {
+        return (u16)(quadrantAngle + data_0213e394[
             func_02001fb0((s32)numerator, (s32)denominator) >> 5
         ]);
     } else {
-        return (u16)(bias - data_0213e394[
+        return (u16)(quadrantAngle - data_0213e394[
             func_02001fb0((s32)numerator, (s32)denominator) >> 5
         ]);
     }
