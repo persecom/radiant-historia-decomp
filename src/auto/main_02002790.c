@@ -123,25 +123,26 @@ void func_020029ec(u32 arg0, u32 arg1) {
     *(volatile u32 *)0x04000468 = 0x1000;
 }
 
-void func_02002a28(const u32 *arg0) {
-    volatile u32 *reg = (volatile u32 *)0x04000440;
-    reg[0] = 3;
-    reg[6] = arg0[0];
-    reg[6] = arg0[1];
-    reg[6] = arg0[2];
-    reg[6] = arg0[3];
-    reg[6] = arg0[4];
-    reg[6] = arg0[5];
-    reg[6] = arg0[6];
-    reg[6] = arg0[7];
-    reg[6] = arg0[8] << 4;
-    reg[6] = arg0[9] << 4;
-    reg[6] = arg0[10] << 4;
-    reg[6] = arg0[11] << 4;
-    reg[6] = arg0[12] << 4;
-    reg[6] = arg0[13] << 4;
-    reg[6] = arg0[14] << 4;
-    reg[6] = arg0[15] << 4;
+void func_02002a28(const u32 *matrix) {
+    /* Load the texture matrix, converting its final two rows to texture-coordinate units. */
+    volatile u32 *matrixRegisters = (volatile u32 *)0x04000440;
+    matrixRegisters[0] = GX_FRAME_TEXTURE_MATRIX;
+    matrixRegisters[GX_MATRIX_LOAD_4X4_WORD_OFFSET] = matrix[0];
+    matrixRegisters[GX_MATRIX_LOAD_4X4_WORD_OFFSET] = matrix[1];
+    matrixRegisters[GX_MATRIX_LOAD_4X4_WORD_OFFSET] = matrix[2];
+    matrixRegisters[GX_MATRIX_LOAD_4X4_WORD_OFFSET] = matrix[3];
+    matrixRegisters[GX_MATRIX_LOAD_4X4_WORD_OFFSET] = matrix[4];
+    matrixRegisters[GX_MATRIX_LOAD_4X4_WORD_OFFSET] = matrix[5];
+    matrixRegisters[GX_MATRIX_LOAD_4X4_WORD_OFFSET] = matrix[6];
+    matrixRegisters[GX_MATRIX_LOAD_4X4_WORD_OFFSET] = matrix[7];
+    matrixRegisters[GX_MATRIX_LOAD_4X4_WORD_OFFSET] = matrix[8] << GX_TEXTURE_MATRIX_TEXEL_SHIFT;
+    matrixRegisters[GX_MATRIX_LOAD_4X4_WORD_OFFSET] = matrix[9] << GX_TEXTURE_MATRIX_TEXEL_SHIFT;
+    matrixRegisters[GX_MATRIX_LOAD_4X4_WORD_OFFSET] = matrix[10] << GX_TEXTURE_MATRIX_TEXEL_SHIFT;
+    matrixRegisters[GX_MATRIX_LOAD_4X4_WORD_OFFSET] = matrix[11] << GX_TEXTURE_MATRIX_TEXEL_SHIFT;
+    matrixRegisters[GX_MATRIX_LOAD_4X4_WORD_OFFSET] = matrix[12] << GX_TEXTURE_MATRIX_TEXEL_SHIFT;
+    matrixRegisters[GX_MATRIX_LOAD_4X4_WORD_OFFSET] = matrix[13] << GX_TEXTURE_MATRIX_TEXEL_SHIFT;
+    matrixRegisters[GX_MATRIX_LOAD_4X4_WORD_OFFSET] = matrix[14] << GX_TEXTURE_MATRIX_TEXEL_SHIFT;
+    matrixRegisters[GX_MATRIX_LOAD_4X4_WORD_OFFSET] = matrix[15] << GX_TEXTURE_MATRIX_TEXEL_SHIFT;
 }
 
 /* Load a texture matrix, converting its first three rows to texel fixed point. */
