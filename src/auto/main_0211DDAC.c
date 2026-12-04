@@ -17,25 +17,26 @@ extern void func_0211de7c(void *, void *);
 extern void (*data_02156070[])(void *, u32);
 extern void (*data_02155f80[])(void *);
 extern void (*data_02155f90[])(void *);
-s32 func_0211ddac(u32 *arg0, u8 *arg1, u32 arg2) {
-    s32 ret = 0;
-    *arg0 = 0;
+/* OR together mapped animation results, reporting whether any evaluator ran. */
+s32 func_0211ddac(u32 *result, u8 *animation, u32 modelIndex) {
+    s32 evaluated = 0;
+    *result = 0;
     do {
-        if (arg2 < *(u8 *)(arg1 + 0x19)) {
-            u16 val = *(u16 *)(arg1 + 0x1A + arg2 * 2);
-            if ((val & 0x300) == 0x100) {
-                void (*fn)(u32 *, u8 *, u32) = *(void (**)(u32 *, u8 *, u32))(arg1 + 0xC);
-                if (fn != NULL) {
-                    u32 tmp;
-                    fn(&tmp, arg1, val & 0xFF);
-                    *arg0 |= tmp;
-                    ret = 1;
+        if (modelIndex < *(u8 *)(animation + NITRO_ANIM_MAP_COUNT)) {
+            u16 mapping = *(u16 *)(animation + NITRO_ANIM_MAP + modelIndex * 2);
+            if ((mapping & NITRO_ANIM_MAP_FLAGS) == NITRO_ANIM_MAP_ENABLED) {
+                void (*evaluate)(u32 *, u8 *, u32) = *(void (**)(u32 *, u8 *, u32))(animation + NITRO_ANIM_EVALUATE);
+                if (evaluate != NULL) {
+                    u32 animationResult;
+                    evaluate(&animationResult, animation, mapping & NITRO_ANIM_MAP_INDEX);
+                    *result |= animationResult;
+                    evaluated = 1;
                 }
             }
         }
-        arg1 = *(u8 **)(arg1 + 0x10);
-    } while (arg1 != NULL);
-    return ret;
+        animation = *(u8 **)(animation + NITRO_ANIM_NEXT);
+    } while (animation != NULL);
+    return evaluated;
 }
 
 void func_0211de34(u8 *arg0) {
