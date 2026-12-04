@@ -6,6 +6,7 @@ typedef s32 (*CvFsOpenCallback)(s8 *path, s32 openMode, s32 openOptions);
 /* mfCiOpen uses a fixed pool and accepts read-only mode. */
 enum MfCiFileLayout {
     MF_CI_READ_ONLY = 0, MF_CI_FILENAME = 0x1c,
-    MF_CI_FILENAME_COPY_LIMIT = 0x12
+    MF_CI_FILENAME_COPY_LIMIT = 0x12,
+    MF_CI_BLOCK_COUNT = 0x0c, MF_CI_POSITION = 0x10
 };
 #endif
