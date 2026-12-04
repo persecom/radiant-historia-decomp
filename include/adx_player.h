@@ -36,6 +36,21 @@ typedef struct AdxDecoderCreateConfig {
     u32 unk_20;
     u32 unk_24;
 } AdxDecoderCreateConfig;
+/* ADX streaming decoder offsets; buffer positions and lengths count PCM samples. */
+enum AdxStreamLayout {
+    ADX_STREAM_JOB = 8,
+    ADX_STREAM_BUFFER_SAMPLES = 0x40,
+    ADX_STREAM_CHANNEL_STRIDE = 0x44,
+    ADX_STREAM_CHANNELS = 0x50,
+    ADX_STREAM_BLOCK_BYTES = 0x54,
+    ADX_STREAM_BLOCK_SAMPLES = 0x58,
+    ADX_STREAM_PCM_BUFFER = 0x5c,
+    ADX_STREAM_WRITE_POSITION = 0x68,
+    ADX_STREAM_REMAINING_SAMPLES = 0x70,
+    ADX_STREAM_DECODED_SAMPLES = 0x90,
+    ADX_STREAM_DECODED_BYTES = 0x94,
+    ADX_STREAM_STEREO = 2
+};
 /* ACSSVR owns four ACSSND objects, each constructed in 0xe4 caller-owned bytes. */
 enum AcsSoundServerConstant {
     ACS_SOUND_SERVER_SLOTS = 4,
