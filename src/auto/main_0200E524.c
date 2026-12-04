@@ -80,24 +80,25 @@ extern void func_0200e974(u32);
 #pragma push
 #pragma opt_propagation off
 #pragma opt_schedule off
-void func_0200e524(u32 *arg0, s32 arg1) {
+/* Send power-management command words and retry until the callback reports success. */
+void func_0200e524(u32 *commandWords, s32 wordCount) {
     volatile s32 result;
-    s32 status;
-    s32 delay = 0x51d23;
+    s32 sendStatus;
+    s32 pollDelay = PM_COMMAND_POLL_DELAY;
     u32 callback = (u32)func_0200e314;
-    register volatile s32 *presult asm("r7");
-    register s32 sentinel asm("r8") = -0x10000;
+    register volatile s32 *resultPtr asm("r7");
+    register s32 pendingResult asm("r8") = PM_COMMAND_RESULT_PENDING;
     for (;;) {
-        result = sentinel;
-        presult = &result;
-        status = func_0200e4a0(arg0, arg1, 0, callback, presult);
-        while (status != 0) {
-            func_020081a4(delay);
-            status = func_0200e4a0(arg0, arg1, 0, callback, presult);
+        result = pendingResult;
+        resultPtr = &result;
+        sendStatus = func_0200e4a0(commandWords, wordCount, 0, callback, resultPtr);
+        while (sendStatus != 0) {
+            func_020081a4(pollDelay);
+            sendStatus = func_0200e4a0(commandWords, wordCount, 0, callback, resultPtr);
         }
-        while (result == sentinel) func_020081a4(delay);
+        while (result == pendingResult) func_020081a4(pollDelay);
         if (result == 0) return;
-        func_020081a4(delay);
+        func_020081a4(pollDelay);
     }
 }
 #pragma pop
