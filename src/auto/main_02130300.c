@@ -250,19 +250,34 @@ extern void func_02132744(void *);
 extern void func_02132a6c(void *);
 extern s32 func_02132a9c(void *);
 extern s32 func_02132a94(void *);
-void func_02130a5c(u8 *p) {
-void *v=*(void **)(p+0xb8);s32 zero=0,i,delta,old;
-if(func_02132734(v)==0){*(s32 *)(p+0x90)=zero;*(s32 *)(p+0x88)=zero;func_02132770(v);}
-if(*(s32 *)(p+4)==1) {
-if(*(s32 *)(p+0xac)==0)func_02132afc(v,0);else func_02132afc(v,1);
-*(s32 *)(p+0x88)=zero;func_02132744(v);*(s32 *)(p+4)=2;
-} else if(*(s32 *)(p+4)==2) {
-for(i=0;i<*(s32 *)(p+0xc0);i++)func_02132a6c(v);
-delta=func_02132a9c(v);old=*(s32 *)(p+0x88);delta-=old;
-*(s32 *)(p+0x90)=delta;*(s32 *)(p+0x88)=old+delta;
-*(s32 *)(p+0x94)=func_02132a94(v);
-if(func_02132734(v)==3){func_02132770(v);*(s32 *)(p+4)=zero;}
-}
+/* Start or service the AHX decode pump and publish sample and input-byte progress. */
+void func_02130a5c(u8 *playback) {
+    void *pump = *(void **)(playback + AHX_PLAYBACK_PUMP);
+    s32 zero = 0, step, newSamples, priorSamples;
+    if (func_02132734(pump) == 0) {
+        *(s32 *)(playback + AHX_PLAYBACK_NEW_SAMPLES) = zero;
+        *(s32 *)(playback + AHX_PLAYBACK_OUTPUT_SAMPLES) = zero;
+        func_02132770(pump);
+    }
+    if (*(s32 *)(playback + AHX_PLAYBACK_STATE) == AHX_PLAYBACK_START) {
+        if (*(s32 *)(playback + AHX_PLAYBACK_LOOPING) == 0) func_02132afc(pump, 0);
+        else func_02132afc(pump, 1);
+        *(s32 *)(playback + AHX_PLAYBACK_OUTPUT_SAMPLES) = zero;
+        func_02132744(pump);
+        *(s32 *)(playback + AHX_PLAYBACK_STATE) = AHX_PLAYBACK_RUNNING;
+    } else if (*(s32 *)(playback + AHX_PLAYBACK_STATE) == AHX_PLAYBACK_RUNNING) {
+        for (step = 0; step < *(s32 *)(playback + AHX_PLAYBACK_PUMP_STEPS); step++) func_02132a6c(pump);
+        newSamples = func_02132a9c(pump);
+        priorSamples = *(s32 *)(playback + AHX_PLAYBACK_OUTPUT_SAMPLES);
+        newSamples -= priorSamples;
+        *(s32 *)(playback + AHX_PLAYBACK_NEW_SAMPLES) = newSamples;
+        *(s32 *)(playback + AHX_PLAYBACK_OUTPUT_SAMPLES) = priorSamples + newSamples;
+        *(s32 *)(playback + AHX_PLAYBACK_SOURCE_BYTES) = func_02132a94(pump);
+        if (func_02132734(pump) == AUDIO_PUMP_FINISHED) {
+            func_02132770(pump);
+            *(s32 *)(playback + AHX_PLAYBACK_STATE) = zero;
+        }
+    }
 }
 
 void func_02130b48(const s32 *a,const s32 *b,s16 *out) {
