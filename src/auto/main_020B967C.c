@@ -101,24 +101,25 @@ void func_020b9990(void) {
 }
 
 void func_020b99d8(void) {
-u8 *p=data_021601ec;
-u8 *obj=ui_child_list_get(*(void **)(p+0x4c),2);
-s32 val=(*(s32 *)(p+0x5c)*60)/100;
-*(s32 *)(p+0x5c)=val;
-((void (*)(u8 *,s32))(*(void **)(obj+0x10)))(obj,(s16)((val>>12)-0xe6));
-((void (*)(u8 *,s32))(*(void **)(obj+0x14)))(obj,0x19);
-obj=ui_child_list_get(*(void **)(p+0x4c),0xd);
-val=(*(s32 *)(p+0x5c)*60)/100;
-*(s32 *)(p+0x5c)=val;
-((void (*)(u8 *,s32))(*(void **)(obj+0x10)))(obj,(s16)((val>>12)-0xe6));
-obj=ui_child_list_get(*(void **)(p+0x4c),0xe);
-val=(*(s32 *)(p+0x5c)*60)/100;
-*(s32 *)(p+0x5c)=val;
-((void (*)(u8 *,s32))(*(void **)(obj+0x10)))(obj,(s16)((val>>12)-0xca));
-if(*(s32 *)(p+0x5c)<0x800) {
-*(s32 *)(p+0x40)=0;
-func_020b8aac();
-}
+    /* Slide the item-list widgets left, then return to the default menu state. */
+    u8 *menu = data_021601ec;
+    u8 *widget = ui_child_list_get(*(void **)(menu + ITEM_MENU_CHILDREN), 2);
+    s32 slideOffset = (*(s32 *)(menu + ITEM_MENU_SLIDE_OFFSET) * 60) / 100;
+    *(s32 *)(menu + ITEM_MENU_SLIDE_OFFSET) = slideOffset;
+    ((void (*)(u8 *,s32))(*(void **)(widget + UI_CHILD_SET_X)))(widget, (s16)((slideOffset >> 12) - 0xe6));
+    ((void (*)(u8 *,s32))(*(void **)(widget + UI_CHILD_SET_Y)))(widget, 0x19);
+    widget = ui_child_list_get(*(void **)(menu + ITEM_MENU_CHILDREN), 0xd);
+    slideOffset = (*(s32 *)(menu + ITEM_MENU_SLIDE_OFFSET) * 60) / 100;
+    *(s32 *)(menu + ITEM_MENU_SLIDE_OFFSET) = slideOffset;
+    ((void (*)(u8 *,s32))(*(void **)(widget + UI_CHILD_SET_X)))(widget, (s16)((slideOffset >> 12) - 0xe6));
+    widget = ui_child_list_get(*(void **)(menu + ITEM_MENU_CHILDREN), 0xe);
+    slideOffset = (*(s32 *)(menu + ITEM_MENU_SLIDE_OFFSET) * 60) / 100;
+    *(s32 *)(menu + ITEM_MENU_SLIDE_OFFSET) = slideOffset;
+    ((void (*)(u8 *,s32))(*(void **)(widget + UI_CHILD_SET_X)))(widget, (s16)((slideOffset >> 12) - 0xca));
+    if (*(s32 *)(menu + ITEM_MENU_SLIDE_OFFSET) < 0x800) {
+        *(s32 *)(menu + ITEM_MENU_STATE) = 0;
+        func_020b8aac();
+    }
 }
 
 void func_020b9ad8(void) {
