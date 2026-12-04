@@ -10,6 +10,16 @@ enum BattleTextResourceLayout {
     BATTLE_TEXT_ROW_WIDTH = 0x20, BATTLE_TEXT_COLUMNS = 0x10,
     BATTLE_TEXT_ROWS = 2, BATTLE_TEXT_LIST_END = 9
 };
+/* Actor cleanup restores saved ground coordinates before returning to idle. */
+enum BattleActorIdleResetLayout {
+    BATTLE_IDLE_ACTOR_LIST = 0xb8,
+    BATTLE_IDLE_POSITION_X = 0, BATTLE_IDLE_POSITION_Z = 8,
+    BATTLE_IDLE_SAVED_X = 0xec, BATTLE_IDLE_SAVED_Z = 0xf4,
+    BATTLE_IDLE_RESTORE_POSITION = 0x1c0,
+    BATTLE_IDLE_ACTOR_FIELD_98 = 0x98, BATTLE_IDLE_ACTOR_FLAGS = 0xa2,
+    BATTLE_IDLE_UNIT_FLAGS = 0x78, BATTLE_IDLE_UNIT_INHIBIT = 0x10,
+    BATTLE_IDLE_ANIMATION = 0, BATTLE_IDLE_PRESERVED_STATE_13 = 0x13
+};
 #define STRING_ZERO_BYTE_BIAS 0xfefefeffu
 #define STRING_BYTE_HIGH_BITS 0x80808080u
 /* Wave archive header: loaded-wave pointers precede the original file-offset table. */
