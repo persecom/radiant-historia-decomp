@@ -64,33 +64,34 @@ void *func_020bd450(u8 arg0) {
 }
 
 extern u8 *func_02021f10(u8);
-u16 func_020bd490(u32 arg0, u8 arg1) {
-    u8 *p = func_020bd438(arg1);
-    if (p == NULL) {
+/* Query a party slot's flags or character identity, or set its persistent flag 0x04. */
+u16 func_020bd490(u32 query, u8 slotIndex) {
+    u8 *slot = func_020bd438(slotIndex);
+    if (slot == NULL) {
         return 0;
     }
-    switch (arg0) {
-        case 0:
-            if (p == NULL) {
+    switch (query) {
+        case PARTY_SLOT_QUERY_ACTIVE:
+            if (slot == NULL) {
                 return 0;
             }
-            return (*(u16 *)p & 1) ? 1 : 0;
-        case 1:
-            if (*(u16 *)p & 2) {
-                return p[3];
+            return (*(u16 *)slot & PARTY_SLOT_ACTIVE) ? 1 : 0;
+        case PARTY_SLOT_QUERY_CHARACTER_ID:
+            if (*(u16 *)slot & PARTY_SLOT_OVERRIDE_ID) {
+                return slot[PARTY_SLOT_OVERRIDE_CHARACTER_ID];
             }
-            return func_02021f10(p[2])[0x42];
-        case 2:
-            return (*(u16 *)p & 2) ? 1 : 0;
-        case 3:
-            if (p == NULL) {
+            return func_02021f10(slot[PARTY_SLOT_CHARACTER_INDEX])[PARTY_BODY_CHARACTER_ID];
+        case PARTY_SLOT_QUERY_OVERRIDE:
+            return (*(u16 *)slot & PARTY_SLOT_OVERRIDE_ID) ? 1 : 0;
+        case PARTY_SLOT_QUERY_CHARACTER_INDEX:
+            if (slot == NULL) {
                 break;
             }
-            return p[2];
-        case 4:
-            return (*(u16 *)p & 4) ? 1 : 0;
-        case 5:
-            *(u16 *)p |= 4;
+            return slot[PARTY_SLOT_CHARACTER_INDEX];
+        case PARTY_SLOT_QUERY_FLAG_04:
+            return (*(u16 *)slot & PARTY_SLOT_FLAG_04) ? 1 : 0;
+        case PARTY_SLOT_SET_FLAG_04:
+            *(u16 *)slot |= PARTY_SLOT_FLAG_04;
             break;
     }
     return 0;
