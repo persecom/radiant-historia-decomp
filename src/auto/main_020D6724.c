@@ -11,27 +11,28 @@ extern void func_020bd2fc(u32, u16, u8, u8);
 extern void func_021093b0(void *);
 extern void func_020bd574(void);
 
+/* Initialize the three party slots from debug CSV values or configured overrides. */
 void func_020d6724(void) {
-    char buf[0x30];
-    void *r5;
-    u16 i;
-    func_02005e80(buf, data_021513a8);
-    r5 = func_021092d8(buf);
-    for (i = 0; i < 3; i++) {
-        u16 x = func_02092994(r5, 0);
-        s8 y = data_02160204[i + 0x12b];
-        if (y == 0) {
-            if (x != 0) {
-                func_020bd2fc((u8)i, 1, (u8)(x - 1), 0);
-            } else if (x == 0) {
-                func_020bd2fc((u8)i, 0, (u8)x, 0);
+    char csvPath[DEBUG_PARTY_PATH_BYTES];
+    void *csv;
+    u16 slotIndex;
+    func_02005e80(csvPath, data_021513a8);
+    csv = func_021092d8(csvPath);
+    for (slotIndex = 0; slotIndex < DEBUG_PARTY_SLOT_COUNT; slotIndex++) {
+        u16 csvCharacter = func_02092994(csv, 0);
+        s8 overrideCharacter = data_02160204[slotIndex + DEBUG_PARTY_OVERRIDE_CHARACTERS];
+        if (overrideCharacter == 0) {
+            if (csvCharacter != 0) {
+                func_020bd2fc((u8)slotIndex, 1, (u8)(csvCharacter - 1), 0);
+            } else if (csvCharacter == 0) {
+                func_020bd2fc((u8)slotIndex, 0, (u8)csvCharacter, 0);
             }
         } else {
-            func_020bd2fc((u8)i, 1, (u8)(y - 1), 0);
+            func_020bd2fc((u8)slotIndex, 1, (u8)(overrideCharacter - 1), 0);
         }
     }
-    if (r5 != NULL) {
-        func_021093b0(r5);
+    if (csv != NULL) {
+        func_021093b0(csv);
     }
     func_020bd574();
 }
