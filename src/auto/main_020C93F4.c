@@ -128,16 +128,17 @@ void func_020c94dc(u8 *scrollList) {
     func_020c9590(scrollList);
 }
 
-void func_020c9590(u8 *arg0) {
- s16 v=func_020c9808(arg0);
- s16 diff=(s16)(*(u16 *)(arg0+0x42)-*(u16 *)(arg0+0x40));
- u8 *obj1=ui_child_list_get(*(void **)(arg0+0x30),1);
- s16 v1=*(s16 *)(obj1+0x3e);
- u8 *obj2=ui_child_list_get(*(void **)(arg0+0x30),2);
- if(diff>0) v-=(s16)(diff+func_020c9924(obj2+0x30));
- if(v<0xc) v=0xc;
- *(u16 *)(obj2+0x40)=v;
- *(u16 *)(obj2+0x3e)=v1;
+void func_020c9590(u8 *scrollList) {
+    s16 thumbHeight = func_020c9808(scrollList);
+    s16 hiddenItemCount = (s16)(*(u16 *)(scrollList + UI_SCROLL_ITEM_COUNT) - *(u16 *)(scrollList + UI_SCROLL_VISIBLE_COUNT));
+    u8 *topDecoration = ui_child_list_get(*(void **)(scrollList + UI_SCROLL_CHILDREN), UI_SCROLL_TOP_CHILD);
+    s16 thumbWidth = *(s16 *)(topDecoration + UI_SCROLL_CHILD_WIDTH);
+    u8 *thumb = ui_child_list_get(*(void **)(scrollList + UI_SCROLL_CHILDREN), UI_SCROLL_THUMB_CHILD);
+    /* Size the scrollbar thumb from the hidden-item count, retaining a minimum height. */
+    if (hiddenItemCount > 0) thumbHeight -= (s16)(hiddenItemCount + func_020c9924(thumb + UI_SCROLL_THUMB_CHILDREN));
+    if (thumbHeight < UI_SCROLL_THUMB_MIN_HEIGHT) thumbHeight = UI_SCROLL_THUMB_MIN_HEIGHT;
+    *(u16 *)(thumb + UI_SCROLL_CHILD_HEIGHT) = thumbHeight;
+    *(u16 *)(thumb + UI_SCROLL_CHILD_WIDTH) = thumbWidth;
 }
 
 void func_020c9610(u8 *arg0) {
