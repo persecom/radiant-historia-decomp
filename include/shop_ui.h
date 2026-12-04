@@ -1,5 +1,7 @@
 #ifndef SHOP_UI_H
 #define SHOP_UI_H
+/* Digit atlas index used to suppress leading zeroes. */
+enum ShopNumberDigit { SHOP_NUMBER_BLANK_DIGIT = 10 };
 /* Shop entry/exit brightness transitions and Select-triggered shared-state toggle. */
 enum ShopSessionConstant {
     SHOP_BOTH_SCREENS = 3, SHOP_FADE_IN_FRAMES = 16,
