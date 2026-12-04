@@ -593,26 +593,27 @@ void func_02128944(u8 *playback) {
     *(s32 *)(playback + ADXT_TRAP_COUNT) += 1;
 }
 
-void func_02128ab0(Unk_02128030 *arg0) {
-    void *a = arg0->f4;
-    void *b = arg0->f8;
-    s32 val;
-    if (b == NULL || a == NULL) {
+/* Update the ADXT stream's loop boundary, disabling decoder looping when playback reaches its limit. */
+void func_02128ab0(Unk_02128030 *playback) {
+    void *decoder = playback->f4;
+    void *stream = playback->f8;
+    s32 loopStart;
+    if (stream == NULL || decoder == NULL) {
         return;
     }
-    val = func_0212d610(a);
-    if (arg0->f2 == 4) {
-        func_0212ddf0(arg0->f8, (void *)0x7fffffff);
+    loopStart = func_0212d610(decoder);
+    if (playback->f2 == 4) {
+        func_0212ddf0(playback->f8, (void *)0x7fffffff);
         return;
     }
-    if (*(s8 *)((u8 *)arg0 + 0x6c) == 0) {
-        if (func_0212d540(arg0->f4) >= (s32)arg0->fc0) {
-            func_0212d578(arg0->f4, -1);
+    if (*(s8 *)((u8 *)playback + ADXT_LOOP_ENABLED) == 0) {
+        if (func_0212d540(playback->f4) >= (s32)playback->fc0) {
+            func_0212d578(playback->f4, -1);
         }
-        func_0212ddf0(arg0->f8, (void *)0x7fffffff);
+        func_0212ddf0(playback->f8, (void *)0x7fffffff);
         return;
     }
-    func_0212dc14(b, (void *)(val / 2048));
+    func_0212dc14(stream, (void *)(loopStart / 2048));
 }
 
 void func_02128b3c(void *arg0) {
