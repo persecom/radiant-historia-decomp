@@ -196,42 +196,43 @@ void func_020c70a0(u8 *arg0, u8 arg1) {
     arg0[0x46] = arg1;
 }
 
-s32 func_020c70c0(u8 *arg0, u32 arg1) {
+/* Update touch selection and its repeat delay, clearing touch flags when input ends. */
+s32 func_020c70c0(u8 *widget, u32 heldKeyMask) {
     if (((u16 *)data_02162908)[2] == 0) {
-        goto block_c;
+        goto checkHeldKeys;
     }
     if (data_021628f8 == 0) {
-        goto block_a;
+        goto continueTouch;
     }
-    if (func_020c6fe4(arg0) != 0) {
-        goto block_a;
+    if (func_020c6fe4(widget) != 0) {
+        goto continueTouch;
     }
-    func_020c7090(arg0);
-    func_020c738c(arg0, 0x10, 0x10);
-    arg0[0x47] = 0xc;
+    func_020c7090(widget);
+    func_020c738c(widget, 0x10, 0x10);
+    widget[UI_TOUCH_REPEAT_COUNTDOWN] = UI_TOUCH_REPEAT_DELAY;
     return 1;
-block_a:
-    if (func_020c6fe4(arg0) != 0) {
-        goto block_b;
+continueTouch:
+    if (func_020c6fe4(widget) != 0) {
+        goto clearTouchFlags;
     }
-    if (arg0[0x47] != 0) {
-        goto decrement;
+    if (widget[UI_TOUCH_REPEAT_COUNTDOWN] != 0) {
+        goto advanceRepeatCountdown;
     }
-    if (func_020c73d8(arg0) == 0) {
-        goto block_b;
+    if (func_020c73d8(widget) == 0) {
+        goto clearTouchFlags;
     }
     return 1;
-decrement:
-    arg0[0x47]--;
+advanceRepeatCountdown:
+    widget[UI_TOUCH_REPEAT_COUNTDOWN]--;
     return 0;
-block_c:
-    if ((data_021626aa & arg1) != 0) {
+checkHeldKeys:
+    if ((data_021626aa & heldKeyMask) != 0) {
         return 0;
     }
-block_b:
-    if (func_020c7048(arg0) != 0) {
-        func_020c738c(arg0, 0, 2);
-        func_020c738c(arg0, 0, 0x10);
+clearTouchFlags:
+    if (func_020c7048(widget) != 0) {
+        func_020c738c(widget, 0, 2);
+        func_020c738c(widget, 0, 0x10);
     }
     return 0;
 }
