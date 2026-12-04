@@ -141,21 +141,22 @@ void func_020c9590(u8 *scrollList) {
     *(u16 *)(thumb + UI_SCROLL_CHILD_WIDTH) = thumbWidth;
 }
 
-void func_020c9610(u8 *arg0) {
-    s16 b = 0;
-    s16 a = 0;
-    s32 v;
-    s32 q;
-    u8 *obj;
-    func_020c9680(arg0, &b, &a);
-    v = func_020c9888(arg0);
-    q = func_0201f8cc(*(u16 *)(arg0 + 0x3e));
-    func_020201f4(q, v);
-    a += func_0201ff0c();
-    obj = ui_child_list_get(*(void **)(arg0 + 0x30), 2);
-    *(s16 *)(obj + 0x3c) = a;
-    *(s16 *)(obj + 0x3a) = b;
-    ui_widget_layout_slices(obj);
+/* Position the scrollbar thumb from the first visible item and track origin. */
+void func_020c9610(u8 *scrollbar) {
+    s16 trackX = 0;
+    s16 trackY = 0;
+    s32 pixelsPerItemBits;
+    s32 firstVisibleBits;
+    u8 *thumb;
+    func_020c9680(scrollbar, &trackX, &trackY);
+    pixelsPerItemBits = func_020c9888(scrollbar);
+    firstVisibleBits = func_0201f8cc(*(u16 *)(scrollbar + UI_SCROLL_FIRST_VISIBLE));
+    func_020201f4(firstVisibleBits, pixelsPerItemBits);
+    trackY += func_0201ff0c();
+    thumb = ui_child_list_get(*(void **)(scrollbar + UI_SCROLL_CHILDREN), UI_SCROLL_THUMB_CHILD);
+    *(s16 *)(thumb + 0x3c) = trackY;
+    *(s16 *)(thumb + 0x3a) = trackX;
+    ui_widget_layout_slices(thumb);
 }
 
 void func_020c9680(u8 *arg0, s16 *arg1, s16 *arg2) {
