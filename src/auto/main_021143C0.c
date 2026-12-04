@@ -43,10 +43,7 @@ typedef struct {
 } UnkStruct_0216c9bc;
 extern void func_02008e24(s32, void *, u32);
 extern void func_02006dc4(void *, u32);
-typedef struct {
-    u32 a;
-    u32 b;
-} UnkPair8;
+typedef SoundArchiveFileId UnkPair8;
 extern s32 func_0200b8fc(void *, void *);
 extern void func_0200b888(void *);
 extern s32 func_0200b9c8(void *, UnkPair8);
