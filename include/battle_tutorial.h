@@ -15,4 +15,13 @@ enum BattleTutorialLayout {
     BATTLE_TUTORIAL_SELECTION_GATE = 0x38,
     BATTLE_TUTORIAL_GATE_TIMER = 0x42
 };
+/* Partial overlay layout: two scheduler nodes followed by owned UI buffers. */
+typedef struct BattleTutorialOverlay {
+    u8 updateTask[0x14];
+    u8 *drawCallback;
+    u8 unk_18[0x18];
+    void *choices;
+    void *messagePanel;
+} BattleTutorialOverlay;
+enum { BATTLE_TUTORIAL_DRAW_TASK = 0x14 };
 #endif
