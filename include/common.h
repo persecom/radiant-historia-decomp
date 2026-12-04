@@ -86,6 +86,12 @@ enum TextDisplaySetupLayout {
     TEXT_RENDERER_POSITION_Y = 0x48,
     TEXT_RENDERER_POSITION_Z = 0x4c
 };
+/* Name-entry resources stored in the shared UI state. */
+enum NameEntryResourceLayout {
+    NAME_ENTRY_WORK_BUFFER = 0x44,
+    NAME_ENTRY_ARCHIVE_HANDLE = 0x58,
+    NAME_ENTRY_WORK_BUFFER_BYTES = 0x20
+};
 enum G3MatrixRegisters {
     G3_MATRIX_MODE_REGISTER = 0x04000440,
     G3_MATRIX_POP_REGISTER = 0x04000448,
