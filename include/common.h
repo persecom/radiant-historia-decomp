@@ -4054,7 +4054,13 @@ enum AdxtMainServiceLayout {
 /* ADXT file ranges and reader buffer sizes are expressed in 2048-byte sectors. */
 enum AdxtFileRangeConstants { ADXT_SECTOR_BYTE_SHIFT = 11 };
 /* ADXT channel streams expose reset as virtual method five. */
-enum AdxtStreamMethods { ADXT_STREAM_RESET_SLOT = 5 };
+enum AdxtStreamMethods { ADXT_STREAM_DESTROY_SLOT = 3, ADXT_STREAM_RESET_SLOT = 5 };
+
+/* ADXT source ownership and stop-state fields. */
+enum AdxtStopConstants {
+    ADXT_SOURCE_OWNED_STREAM = 2, ADXT_STOPPED = 0,
+    ADXT_PLAYBACK_STATE = 1, ADXT_UNK_A8 = 0xa8
+};
 /* Limit archive reads to one sector and service audio after forty milliseconds. */
 enum ArchiveReadConstants {
     ARCHIVE_READ_CHUNK_BYTES = 0x800,
