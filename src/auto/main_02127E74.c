@@ -542,20 +542,21 @@ extern void func_0212d550(void *, s32);
 extern void func_0212d56c(void *, void *, void *);
 void func_02128944(u8 *);
 extern s32 func_0212d540(void *);
-void func_021288c0(u8 *arg0) {
-    void *p = *(void **)(arg0 + 4);
-    s32 a = func_0212d600(p);
-    s32 b = func_0212d610(p);
-    s32 c = func_0212d62c(p);
-    s32 d;
-    func_0212d6ec(p);
-    func_0212d580(p, 0);
-    d = c - a;
-    *(s32 *)(arg0 + 0x90) = d;
-    func_0212d578(p, d);
-    func_0212d588(p, b);
-    func_0212d550(p, a);
-    func_0212d56c(p, (void *)func_02128944, arg0);
+/* Configure decoding of the current region and install the loop-region completion callback. */
+void func_021288c0(u8 *playback) {
+    void *decoder = *(void **)(playback + ADXT_DECODER);
+    s32 regionStart = func_0212d600(decoder);
+    s32 loopStart = func_0212d610(decoder);
+    s32 regionEnd = func_0212d62c(decoder);
+    s32 regionRemaining;
+    func_0212d6ec(decoder);
+    func_0212d580(decoder, 0);
+    regionRemaining = regionEnd - regionStart;
+    *(s32 *)(playback + ADXT_REGION_REMAINING) = regionRemaining;
+    func_0212d578(decoder, regionRemaining);
+    func_0212d588(decoder, loopStart);
+    func_0212d550(decoder, regionStart);
+    func_0212d56c(decoder, (void *)func_02128944, playback);
 }
 
 extern u8 data_021569e8[];
