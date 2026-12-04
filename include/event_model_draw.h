@@ -1,0 +1,22 @@
+#ifndef EVENT_MODEL_DRAW_H
+#define EVENT_MODEL_DRAW_H
+/* Event model list entries retain visibility and 20.12 transform values. */
+enum EventModelDrawLayout {
+    EVENT_MODEL_FLAGS = 4,
+    EVENT_MODEL_X = 0x14,
+    EVENT_MODEL_Y = 0x18,
+    EVENT_MODEL_Z = 0x1c,
+    EVENT_MODEL_SCALE_X = 0x20,
+    EVENT_MODEL_SCALE_Y = 0x24,
+    EVENT_MODEL_COLOR = 0x3c,
+    EVENT_MODEL_NEXT = 0x48,
+    EVENT_MODEL_LIST = 0x50,
+    EVENT_MODEL_ENABLED = 1,
+    EVENT_MODEL_DRAWN = 2,
+    EVENT_MODEL_ALPHA = 0x71,
+    EVENT_MODEL_FIXED_ONE = 0x1000,
+    EVENT_MODEL_FRONT_FACE = 2,
+    EVENT_MODEL_BACK_FACE = 1,
+    EVENT_MODEL_COLOR_REGISTER = 0x04000480
+};
+#endif
