@@ -43,4 +43,12 @@ enum ModelInstanceUpdateLayout {
     MODEL_INSTANCE_LIST_LINK_OFFSET = 10,
     MODEL_INSTANCE_LIST_NEXT = 4
 };
+/* Main-arena heap and allocator used by model-instance resources. */
+enum ModelResourceHeapConstants {
+    MODEL_RESOURCE_HEAP_ALIGNMENT = 16,
+    MODEL_RESOURCE_HEAP_ALIGNMENT_MASK = 15,
+    MODEL_RESOURCE_ALLOCATOR_ALIGNMENT = 4,
+    MODEL_RESOURCE_ALLOCATOR_OFFSET = 0x10
+};
+
 #endif
