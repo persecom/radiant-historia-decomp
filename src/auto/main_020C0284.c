@@ -91,23 +91,24 @@ void func_020c0284(s32 x, s32 y, s32 depthOffset, s32 value, s16 sizeStep) {
     } while (divisor > 0);
 }
 
-void func_020c0454(u8 *arg0, s32 arg1) {
-Unk20 buf=data_02143e1c;
-s32 percent;
-s32 width;
-if(!arg1) return;
-percent=_s32_div_f(*(s32 *)(*(u8 **)(arg0+0x118)+4)*100,*(s32 *)(*(u8 **)(arg0+0x118)+8));
-*(volatile u32 *)0x40004a4=0x1f00c0;
-func_020a3bbc(0x20);
-buf.unk[1]=0;buf.unk[2]=0;buf.unk[3]=0xc2;buf.unk[4]=5;
-buf.unk[8]=0xc2;buf.unk[9]=5;buf.unk[5]=4;buf.unk[6]=0xb7;
-func_021098ac(&buf);
-if(*(s32 *)(*(u8 **)(arg0+0x118)+4)<=0) return;
-buf.unk[7]++;
-width=percent*192/100;
-buf.unk[1]=0;buf.unk[2]=5;buf.unk[3]=width;buf.unk[4]=3;
-buf.unk[8]=width;buf.unk[9]=3;buf.unk[5]=5;buf.unk[6]=0xb8;
-func_021098ac(&buf);
+/* Draw the ratio meter frame and current-value fill when visible. */
+void func_020c0454(u8 *owner, s32 visible) {
+    Unk20 quad = data_02143e1c;
+    s32 percent;
+    s32 width;
+    if (!visible) return;
+    percent = _s32_div_f(*(s32 *)(*(u8 **)(owner + RATIO_BAR_RECORD) + RATIO_BAR_CURRENT) * 100, *(s32 *)(*(u8 **)(owner + RATIO_BAR_RECORD) + RATIO_BAR_MAXIMUM));
+    *(volatile u32 *)0x40004a4 = 0x1f00c0;
+    func_020a3bbc(RATIO_BAR_TEXTURE);
+    quad.unk[UI_QUAD_SOURCE_X] = 0; quad.unk[UI_QUAD_SOURCE_Y] = 0; quad.unk[UI_QUAD_WIDTH] = 0xc2; quad.unk[UI_QUAD_HEIGHT] = 5;
+    quad.unk[UI_QUAD_TEXTURE_WIDTH] = 0xc2; quad.unk[UI_QUAD_TEXTURE_HEIGHT] = 5; quad.unk[UI_QUAD_X] = 4; quad.unk[UI_QUAD_Y] = 0xb7;
+    func_021098ac(&quad);
+    if (*(s32 *)(*(u8 **)(owner + RATIO_BAR_RECORD) + RATIO_BAR_CURRENT) <= 0) return;
+    quad.unk[UI_QUAD_Z]++;
+    width = percent * RATIO_BAR_FILL_WIDTH / 100;
+    quad.unk[UI_QUAD_SOURCE_X] = 0; quad.unk[UI_QUAD_SOURCE_Y] = 5; quad.unk[UI_QUAD_WIDTH] = width; quad.unk[UI_QUAD_HEIGHT] = 3;
+    quad.unk[UI_QUAD_TEXTURE_WIDTH] = width; quad.unk[UI_QUAD_TEXTURE_HEIGHT] = 3; quad.unk[UI_QUAD_X] = 5; quad.unk[UI_QUAD_Y] = 0xb8;
+    func_021098ac(&quad);
 }
 
 void func_020c0588(void){
