@@ -100,35 +100,36 @@ void func_0206e8f0(u32 arg0, UnkVec12 *arg1, u8 arg2) {
 }
 
 extern u8 *func_020ddb90(u16);
-void func_0206e990(u32 arg0, u16 arg1) {
-    u8 *p = func_020675e4(arg0, *(u16 *)(data_021600e8 + 0x50));
-    u8 *q = func_020ddb90(arg1);
+/* Spawn an actor-attached effect, deriving its facing from the actor's render parts. */
+void func_0206e990(u32 effectId, u16 actorId) {
+    u8 *effect = func_020675e4(effectId, *(u16 *)(data_021600e8 + FX_MANAGER_SPAWN_GROUP));
+    u8 *actor = func_020ddb90(actorId);
 
-    *(u8 *)(p + 0x20) = 0;
-    *(u16 *)(p + 0x24) = arg1;
-    if (q != NULL) {
-        *(u8 **)(p + 0x4c) = q;
-        if (**(u8 **)(q + 0x118) == 0) {
-            if (((u32)(*(u8 *)(*(u8 **)(*(u8 **)(q + 0x108) + 8) + 0x70)) << 30) >> 31) {
-                *(u8 *)(p + 0x40) |= 2;
+    *(u8 *)(effect + FX_EFFECT_ATTACHMENT_KIND) = EFFECT_ATTACH_ACTOR;
+    *(u16 *)(effect + FX_EFFECT_ACTOR_ID) = actorId;
+    if (actor != NULL) {
+        *(u8 **)(effect + FX_EFFECT_ATTACHMENT) = actor;
+        if (**(u8 **)(actor + FX_ACTOR_UNIT) == 0) {
+            if (((u32)(*(u8 *)(*(u8 **)(*(u8 **)(actor + FX_ACTOR_RENDER_RESOURCE) + 8) + FX_RENDER_PART_FLAGS)) << 30) >> 31) {
+                *(u8 *)(effect + FX_EFFECT_FLAGS) |= FX_EFFECT_FACING;
             }
         } else {
-            *(u8 *)(p + 0x40) |= 2;
-            if (((u32)(*(u8 *)(*(u8 **)(*(u8 **)(q + 0x108) + 0) + 0x70)) << 30) >> 31) {
-                *(u8 *)(p + 0x40) &= 0xfd;
+            *(u8 *)(effect + FX_EFFECT_FLAGS) |= FX_EFFECT_FACING;
+            if (((u32)(*(u8 *)(*(u8 **)(*(u8 **)(actor + FX_ACTOR_RENDER_RESOURCE) + 0) + FX_RENDER_PART_FLAGS)) << 30) >> 31) {
+                *(u8 *)(effect + FX_EFFECT_FLAGS) &= FX_EFFECT_CLEAR_FACING;
             }
         }
-        if (arg0 == 0x68 || arg0 == 0x69 || arg0 == 0x6a || arg0 == 0x87) {
-            *(u8 *)(p + 0x40) = (*(u8 *)(p + 0x40) ^ 2) & 2;
+        if (effectId == 0x68 || effectId == 0x69 || effectId == 0x6a || effectId == 0x87) {
+            *(u8 *)(effect + FX_EFFECT_FLAGS) = (*(u8 *)(effect + FX_EFFECT_FLAGS) ^ FX_EFFECT_FACING) & FX_EFFECT_FACING;
         }
     } else {
-        if (p != NULL) {
-            func_0210c5dc(p);
-            p = NULL;
+        if (effect != NULL) {
+            func_0210c5dc(effect);
+            effect = NULL;
         }
     }
-    if (p != NULL) {
-        func_0206b3c0(p);
+    if (effect != NULL) {
+        func_0206b3c0(effect);
     }
 }
 
