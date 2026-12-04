@@ -608,34 +608,28 @@ return 1;
 }
 #pragma push
 #pragma optimization_level 4
-s32 func_0211809c(u8 *arg0, const u16 * __restrict arg1, u16 arg2) {
-    u16 end = *(u16 *)(arg0 + 6);
-    u16 cur = *(u16 *)(arg0 + 8);
-    s32 valid = 0;
-    u32 avail;
-    if (cur <= end + 1 && *(u16 *)(arg0 + 4) <= end) valid = 1;
-    avail = valid ? (u16)(end - cur + 1) : 0;
-    if ((s32)(avail >= 1) != 0) {
-        u32 bank = *(volatile u32 *)arg0;
-        u8 *base = data_0216e274 + bank * 0x540;
-        u16 *oam = (u16 *)(base + 0x100 + *(volatile u16 *)(arg0 + 8) * 8);
-        oam[0] = arg1[0];
-        oam[1] = arg1[1];
-        oam[2] = arg1[2];
-        if (arg2 != 0xfffe) {
-            typedef struct {
-                u32 y : 8;
-                u32 rsMode : 2;
-                u32 pad : 15;
-                u32 rsParam : 5;
-                u32 pad2 : 2;
-            } OamBit;
-            OamBit *b = (OamBit *)oam;
-            if (b->rsMode & 1) {
-                b->rsParam = arg2;
+s32 func_0211809c(u8 *manager, const u16 * __restrict attributes, u16 affineIndex) {
+    /* Append one OAM entry, optionally replacing its affine matrix index. */
+    u16 lastEntry = *(u16 *)(manager + OAM_MANAGER_LAST);
+    u16 currentEntry = *(u16 *)(manager + OAM_MANAGER_CURRENT);
+    s32 validRange = 0;
+    u32 availableEntries;
+    if (currentEntry <= lastEntry + 1 && *(u16 *)(manager + OAM_MANAGER_FIRST) <= lastEntry) validRange = 1;
+    availableEntries = validRange ? (u16)(lastEntry - currentEntry + 1) : 0;
+    if ((s32)(availableEntries >= 1) != 0) {
+        u32 bank = *(volatile u32 *)manager;
+        u8 *bankBase = data_0216e274 + bank * OAM_MANAGER_BANK_BYTES;
+        u16 *oam = (u16 *)(bankBase + OAM_MANAGER_ATTRIBUTES + *(volatile u16 *)(manager + OAM_MANAGER_CURRENT) * OAM_MANAGER_ENTRY_BYTES);
+        oam[0] = attributes[0];
+        oam[1] = attributes[1];
+        oam[2] = attributes[2];
+        if (affineIndex != OAM_AFFINE_INDEX_UNCHANGED) {
+            OamAttributeBits *attributeBits = (OamAttributeBits *)oam;
+            if (attributeBits->rsMode & 1) {
+                attributeBits->rsParam = affineIndex;
             }
         }
-        *(u16 *)(arg0 + 8) = *(u16 *)(arg0 + 8) + 1;
+        *(u16 *)(manager + OAM_MANAGER_CURRENT) = *(u16 *)(manager + OAM_MANAGER_CURRENT) + 1;
         return 1;
     }
     return 0;
