@@ -163,6 +163,10 @@ enum G3MatrixRegisters {
 };
 /* Callback polling chooses the highest-priority enabled entry. */
 /* A single-child wrapper tracks its previous position to preserve the child's offset. */
+enum ActionOverlayScrollLayout {
+    ACTION_SCROLL_NEXT = 4, ACTION_SCROLL_GROUP = 8, ACTION_SCROLL_ACTIVE = 0x15,
+    ACTION_SCROLL_ROW_HEIGHT = 19, ACTION_SCROLL_LAST_ROW = 21, ACTION_SCROLL_STEP = -8
+};
 enum UiSingleChildPosition {
     UI_SINGLE_CHILD_LIST = 0x30, UI_SINGLE_CHILD_X = 0x38, UI_SINGLE_CHILD_Y = 0x3a
 };
