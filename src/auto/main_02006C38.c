@@ -186,11 +186,12 @@ u32 func_02007008(s32 arg0) {
 extern u8 data_027e0000[];
 extern u8 SDK_SYS_STACKSIZE[];
 extern u8 SDK_IRQ_STACKSIZE[];
-u32 func_0200701c(s32 arg0) {
-    switch (arg0) {
-    case 0:
+u32 func_0200701c(s32 arenaId) {
+    /* Return the initial low address for an ARM9 memory arena. */
+    switch (arenaId) {
+    case OS_ARENA_MAIN:
         return 0x023e0000;
-    case 2:
+    case OS_ARENA_MAINEX:
         if (data_0215d058[1] == 0) {
             return 0;
         }
@@ -198,22 +199,22 @@ u32 func_0200701c(s32 arg0) {
             return 0;
         }
         return 0x02700000;
-    case 3:
+    case OS_ARENA_ITCM:
         return 0x02000000;
-    case 4: {
-        u32 base = (u32)data_027e0000;
-        u32 hi = base + 0x3f80 - (u32)SDK_IRQ_STACKSIZE;
+    case OS_ARENA_DTCM: {
+        u32 arenaBase = (u32)data_027e0000;
+        u32 irqStackBottom = arenaBase + 0x3f80 - (u32)SDK_IRQ_STACKSIZE;
         if ((s32)SDK_SYS_STACKSIZE == 0) {
-            return (base < 0x027e0080) ? 0x027e0080 : base;
+            return (arenaBase < 0x027e0080) ? 0x027e0080 : arenaBase;
         } else if ((s32)SDK_SYS_STACKSIZE < 0) {
             return 0x027e0080 - (s32)SDK_SYS_STACKSIZE;
         } else {
-            return hi - (s32)SDK_SYS_STACKSIZE;
+            return irqStackBottom - (s32)SDK_SYS_STACKSIZE;
         }
     }
-    case 5:
+    case OS_ARENA_SHARED:
         return 0x02fff680;
-    case 6:
+    case OS_ARENA_WRAM_MAIN:
         return 0x037f8000;
     default:
         return 0;
