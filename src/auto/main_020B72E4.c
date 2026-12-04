@@ -90,35 +90,36 @@ void func_020b748c(void) {
  }
 }
 
+/* Advance the second widget slide phase with decaying horizontal and vertical offsets. */
 void func_020b7624(void) {
- AnimTable_020b7624 table;
- u16 i;
- AnimObj_020b748c *obj;
- AnimEntry_020b748c *entry;
+ UiSlideTable5 table;
+ u16 widgetIndex;
+ UiSlideWidget *widget;
+ UiSlideEntry *entry;
  s32 frame;
- s32 next;
- if (((u8 *)data_021601ec)[0x50] != 2) return;
- frame = *(u16 *)((u8 *)data_021601ec+0x52);
+ s32 nextFrame;
+ if (((u8 *)data_021601ec)[UI_SLIDE_PHASE] != 2) return;
+ frame = *(u16 *)((u8 *)data_021601ec+UI_SLIDE_FRAME);
  table = data_021439d4;
- *(s32 *)((u8 *)data_021601ec+0x54) = (*(s32 *)((u8 *)data_021601ec+0x54)*65)/100;
- *(s32 *)((u8 *)data_021601ec+0x58) = (*(s32 *)((u8 *)data_021601ec+0x58)*65)/100;
- next = frame+1;
- for (i=0;i<5;i++) {
-  entry = &table.entries[i];
-  obj = ui_child_list_get(*(void **)((u8 *)data_021601ec+0x48),entry->id);
+ *(s32 *)((u8 *)data_021601ec+UI_SLIDE_OFFSET_X) = (*(s32 *)((u8 *)data_021601ec+UI_SLIDE_OFFSET_X)*65)/100;
+ *(s32 *)((u8 *)data_021601ec+UI_SLIDE_OFFSET_Y) = (*(s32 *)((u8 *)data_021601ec+UI_SLIDE_OFFSET_Y)*65)/100;
+ nextFrame = frame+1;
+ for (widgetIndex=0;widgetIndex<5;widgetIndex++) {
+  entry = &table.entries[widgetIndex];
+  widget = ui_child_list_get(*(void **)((u8 *)data_021601ec+UI_SLIDE_WIDGETS),entry->id);
   if (frame < entry->end) {
    s16 x = entry->x + frame*entry->dx;
    s16 y = entry->y + frame*entry->dy;
-   if (entry->flag == 1) {
-    if (entry->end > next) x += (*(s32 *)((u8 *)data_021601ec+0x54)<<4)>>16;
-   } else if (entry->flag == 2) {
-    if (entry->end > next) y += (*(s32 *)((u8 *)data_021601ec+0x58)<<4)>>16;
+   if (entry->flag == UI_SLIDE_AXIS_X) {
+    if (entry->end > nextFrame) x += (*(s32 *)((u8 *)data_021601ec+UI_SLIDE_OFFSET_X)<<4)>>16;
+   } else if (entry->flag == UI_SLIDE_AXIS_Y) {
+    if (entry->end > nextFrame) y += (*(s32 *)((u8 *)data_021601ec+UI_SLIDE_OFFSET_Y)<<4)>>16;
    }
-   obj->setX(obj,x);
-   obj->setY(obj,y);
-   func_020c738c(obj,0,1);
+   widget->setX(widget,x);
+   widget->setY(widget,y);
+   func_020c738c(widget,0,1);
   }
  }
- if (*(u16 *)((u8 *)data_021601ec+0x52)<50) ++*(u16 *)((u8 *)data_021601ec+0x52);
+ if (*(u16 *)((u8 *)data_021601ec+UI_SLIDE_FRAME)<50) ++*(u16 *)((u8 *)data_021601ec+UI_SLIDE_FRAME);
 }
 
