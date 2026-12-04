@@ -218,31 +218,32 @@ void *func_020a5d4c(void) {
 }
 
 extern char *func_02092a40(void *,char *);
-void func_020a5d68(void *out,s32 type) {
-char buf[32];
-u8 *entry;
-void *file;
-u16 i=0;
-if(type==0)func_02005e80(buf,data_0214feb0);
-else if(type==1)func_02005e80(buf,data_0214fed0);
-file=func_021092d8(buf);
-if(!file)return;
-do {
-entry=func_020a5d4c();
-*(u16 *)(entry)=func_02092994(file,0);
-*(u16 *)(entry+2)=i;
-*(u16 *)(entry+6)=func_02092994(file,0);
-*(u16 *)(entry+8)=func_02092994(file,0);
-entry[0x18]=func_02092994(file,0);
-entry[0x19]=func_02092994(file,0);
-entry[0x1a]=func_02092994(file,0);
-entry[0x1b]=func_02092994(file,0);
-func_02005e80(entry+0x1c,data_0214fef4,func_02092a40(file,data_0214fef0));
-func_02005e80(entry+0x5c,data_0214fefc,func_02092a40(file,data_0214fef8));
-func_021167f0(out,entry);
-i++;
-}while(func_02109444(file));
-if(file)func_021093b0(file);
+void func_020a5d68(void *points, s32 table_kind) {
+    char path[32];
+    u8 *point;
+    void *csv;
+    u16 row_index = 0;
+    /* Load world or time-move map point rows and append them to the destination list. */
+    if (table_kind == WORLD_POINT_TABLE_WORLD) func_02005e80(path, data_0214feb0);
+    else if (table_kind == WORLD_POINT_TABLE_TIME_MOVE) func_02005e80(path, data_0214fed0);
+    csv = func_021092d8(path);
+    if (!csv) return;
+    do {
+        point = func_020a5d4c();
+        *(u16 *)(point) = func_02092994(csv, 0);
+        *(u16 *)(point + WORLD_POINT_ROW) = row_index;
+        *(u16 *)(point + WORLD_POINT_X) = func_02092994(csv, 0);
+        *(u16 *)(point + WORLD_POINT_Y) = func_02092994(csv, 0);
+        point[0x18] = func_02092994(csv, 0);
+        point[0x19] = func_02092994(csv, 0);
+        point[0x1a] = func_02092994(csv, 0);
+        point[0x1b] = func_02092994(csv, 0);
+        func_02005e80(point + WORLD_POINT_NAME, data_0214fef4, func_02092a40(csv, data_0214fef0));
+        func_02005e80(point + WORLD_POINT_DESCRIPTION, data_0214fefc, func_02092a40(csv, data_0214fef8));
+        func_021167f0(points, point);
+        row_index++;
+    } while (func_02109444(csv));
+    if (csv) func_021093b0(csv);
 }
 
 void func_020a5ed4(void **arg0) {
