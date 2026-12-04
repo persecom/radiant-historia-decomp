@@ -227,44 +227,46 @@ direct:
  return;
 }
 
-void func_02121938(s32 *out, s32 pos, u32 *desc, u8 *data) {
-u8 *p=data+desc[1];
-u32 index=pos>>12;
-u32 flags=desc[0];
-u32 end; s32 scale,shift,frac,a,b;
-if(*(u16 *)(data+4)-1==(pos>>12)) {
-if(flags&0xc0000000) {
-if(flags&0x40000000)index=(index&1)+(index>>1);
-else index=(index&3)+(index>>2);
-}
-if(*(u32 *)(data+8)&2) {
-frac=pos&0xfff;
-if(flags&0x20000000){a=((s16 *)p)[index];b=((s16 *)p)[0];}
-else {a=((s32 *)p)[index];b=((s32 *)p)[0];}
-*out=a+((frac*(b-a))>>12);
-} else {
-if(flags&0x20000000)a=((s16 *)p)[index];
-else a=((s32 *)p)[index];
-*out=a;
-}
-return;
-}
-if(flags&0xc0000000) {
-end=(flags&0x1fff0000)>>16;
-if(flags&0x40000000) {
-if(index>=end){index=end>>1;goto normal;}
-index>>=1;pos&=0x1fff;scale=2;shift=1;goto interp;
-} else {
-if(index>=end){index=(index&3)+(index>>2);goto normal;}
-index>>=2;pos&=0x3fff;scale=4;shift=2;goto interp;
-}
-}
-normal:
-pos&=0xfff;scale=1;shift=0;
-interp:
-if(flags&0x20000000){a=((s16 *)p)[index];s16 *q=(s16 *)p+index;b=q[1];}
-else {s32 *q=(s32 *)p+index; a=*q++; b=*q;}
-*out=(a*scale+((pos*(b-a))>>12))>>shift;
+/* Interpolate one translation component, including the final frame's optional loop seam. */
+void func_02121938(s32 *out, s32 frameFx12, u32 *track, u8 *animation) {
+    u8 *samples = animation + track[1];
+    u32 keyIndex = frameFx12 >> 12;
+    u32 flags = track[0];
+    u32 lastSampledFrame;
+    s32 interval, intervalShift, fraction, value, nextValue;
+    if (*(u16 *)(animation + 4) - 1 == (frameFx12 >> 12)) {
+        if (flags & ANIMATION_TRACK_STEP_MASK) {
+            if (flags & ANIMATION_TRACK_STEP_2) keyIndex = (keyIndex & 1) + (keyIndex >> 1);
+            else keyIndex = (keyIndex & 3) + (keyIndex >> 2);
+        }
+        if (*(u32 *)(animation + 8) & 2) {
+            fraction = frameFx12 & 0xfff;
+            if (flags & 0x20000000) { value = ((s16 *)samples)[keyIndex]; nextValue = ((s16 *)samples)[0]; }
+            else { value = ((s32 *)samples)[keyIndex]; nextValue = ((s32 *)samples)[0]; }
+            *out = value + ((fraction * (nextValue - value)) >> 12);
+        } else {
+            if (flags & 0x20000000) value = ((s16 *)samples)[keyIndex];
+            else value = ((s32 *)samples)[keyIndex];
+            *out = value;
+        }
+        return;
+    }
+    if (flags & ANIMATION_TRACK_STEP_MASK) {
+        lastSampledFrame = (flags & ANIMATION_TRACK_LAST_FRAME_MASK) >> 16;
+        if (flags & ANIMATION_TRACK_STEP_2) {
+            if (keyIndex >= lastSampledFrame) { keyIndex = lastSampledFrame >> 1; goto fullRate; }
+            keyIndex >>= 1; frameFx12 &= 0x1fff; interval = 2; intervalShift = 1; goto interpolate;
+        } else {
+            if (keyIndex >= lastSampledFrame) { keyIndex = (keyIndex & 3) + (keyIndex >> 2); goto fullRate; }
+            keyIndex >>= 2; frameFx12 &= 0x3fff; interval = 4; intervalShift = 2; goto interpolate;
+        }
+    }
+fullRate:
+    frameFx12 &= 0xfff; interval = 1; intervalShift = 0;
+interpolate:
+    if (flags & 0x20000000) { value = ((s16 *)samples)[keyIndex]; s16 *key = (s16 *)samples + keyIndex; nextValue = key[1]; }
+    else { s32 *key = (s32 *)samples + keyIndex; value = *key++; nextValue = *key; }
+    *out = (value * interval + ((frameFx12 * (nextValue - value)) >> 12)) >> intervalShift;
 }
 
 #pragma push
