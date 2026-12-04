@@ -1437,6 +1437,14 @@ enum CharacterGraphicsTarget {
     CHARACTER_GRAPHICS_SUB_OBJ = 2
 };
 
+/* ACSSND slot-fader completion polling. */
+enum AcsSoundPollLayout {
+    ACS_SOUND_SLOTS = 0x18, ACS_SOUND_SLOT_BYTES = 12,
+    ACS_SOUND_SLOT_COUNT = 0xa8, ACS_SOUND_POLL_ACTIVE = 0xac,
+    ACS_SOUND_EVENT_CALLBACK = 0xe0, ACS_SOUND_FINISHED_EVENT = 6,
+    ACS_SOUND_PLAYER_FINISHED = 3
+};
+
 /* Stream playback polls per-channel decoder state and dispatches completion actions. */
 enum StreamPlaybackPollLayout {
     STREAM_PLAYBACK_CHANNELS = 0x18, STREAM_PLAYBACK_CHANNEL_BYTES = 12,
