@@ -109,45 +109,46 @@ s32 func_ov000_021781c4(u32 *p) {
 }
 
 s32 func_ov000_021774e4(u32);
-s32 func_ov000_021781fc(void *arg0, void *arg1, u32 arg2, u32 size) {
-    u8 table[256];
-    Rc4State *state = arg0;
-    u8 *src = arg1, *dst = (u8 *)arg2;
-    unsigned long i;
-    u8 *q;
-    if (size & 3) return -1;
-    func_ov000_021781c4((u32 *)table);
-    for (i = 0; i < size; i += 4) {
-        s32 kind;
-        u8 *p = src + i;
-        kind = func_ov000_021774e4(*(u32 *)p);
-        switch (kind) {
-        case 1:
-        case 2: {
-            u32 v;
-            u32 low;
-            u32 high;
-            *(u32 *)(dst + i) = *(u32 *)p;
-            v = *(u32 *)(dst + i);
-            low = v & 0xffffff;
-            high = v & 0xff000000;
-            low += 0x402;
-            high ^= 0x1000000;
-            state->field_0 += high >> 24;
-            *(u32 *)(dst + i) = high | (low & 0xffffff);
+s32 func_ov000_021781fc(void *cipherState, void *input, u32 outputAddress, u32 byteCount) {
+    /* Decode ARM words while restoring transformed branches and updating cipher feedback. */
+    u8 complementTable[CIPHER_BYTE_TABLE_SIZE];
+    Rc4State *state = cipherState;
+    u8 *inputBytes = input, *outputBytes = (u8 *)outputAddress;
+    unsigned long offset;
+    u8 *outputWord;
+    if (byteCount & 3) return -1;
+    func_ov000_021781c4((u32 *)complementTable);
+    for (offset = 0; offset < byteCount; offset += 4) {
+        s32 branchKind;
+        u8 *inputWord = inputBytes + offset;
+        branchKind = func_ov000_021774e4(*(u32 *)inputWord);
+        switch (branchKind) {
+        case CIPHER_BRANCH_BLX:
+        case CIPHER_BRANCH_BL: {
+            u32 word;
+            u32 displacement;
+            u32 opcode;
+            *(u32 *)(outputBytes + offset) = *(u32 *)inputWord;
+            word = *(u32 *)(outputBytes + offset);
+            displacement = word & 0xffffff;
+            opcode = word & 0xff000000;
+            displacement += CIPHER_BRANCH_DISPLACEMENT_BIAS;
+            opcode ^= CIPHER_BRANCH_LINK_BIT;
+            state->field_0 += opcode >> 24;
+            *(u32 *)(outputBytes + offset) = opcode | (displacement & 0xffffff);
             break;
         }
-        case 3:
-            *(u32 *)p ^= 0x1000000;
+        case CIPHER_BRANCH_B:
+            *(u32 *)inputWord ^= CIPHER_BRANCH_LINK_BIT;
         default:
-            state->field_0 = p[0] ^ func_ov000_0217816c(state);
-            q = dst + i;
-            q[0] = state->field_0;
-            state->field_0 = p[1] ^ func_ov000_0217816c(state);
-            q[1] = state->field_0;
-            q[2] = table[p[2]];
-            q[3] = p[3];
-            state->field_0 = state->field_0 * q[2] - q[3];
+            state->field_0 = inputWord[0] ^ func_ov000_0217816c(state);
+            outputWord = outputBytes + offset;
+            outputWord[0] = state->field_0;
+            state->field_0 = inputWord[1] ^ func_ov000_0217816c(state);
+            outputWord[1] = state->field_0;
+            outputWord[2] = complementTable[inputWord[2]];
+            outputWord[3] = inputWord[3];
+            state->field_0 = state->field_0 * outputWord[2] - outputWord[3];
         }
     }
     return 0;
