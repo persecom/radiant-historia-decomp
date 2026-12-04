@@ -69,24 +69,25 @@ extern u8 *data_02160204;
 extern u8 *gFieldMgr;
 extern u32 func_02109754(u32);
 extern void func_02059888(void);
-void func_020447a4(u8 *arg0) {
+/* Unlink a script runner, stop its callback, and release its loaded script resource. */
+void func_020447a4(u8 *runner) {
     u8 *node;
-    if (arg0 == NULL) {
+    if (runner == NULL) {
         return;
     }
     node = *(u8 **)data_021600b8;
     while (node != NULL) {
-        if (node == arg0) {
+        if (node == runner) {
             linked_list_remove(data_021600b8, node);
             break;
         }
-        node = *(u8 **)(node + 0x1dc);
+        node = *(u8 **)(node + SCRIPT_RUNNER_NEXT);
     }
-    if (*(void **)(arg0 + 0x128) != NULL && **(void ***)(arg0 + 0x128) != NULL) {
-        (*(u32 *)(arg0 + 0x178))++;
-        func_020a994c(arg0 + 0x144);
-        func_020a98a0(arg0 + 0x144);
-        func_020a9544(*(void **)(arg0 + 0x128));
+    if (*(void **)(runner + SCRIPT_RUNNER_RESOURCE) != NULL && **(void ***)(runner + SCRIPT_RUNNER_RESOURCE) != NULL) {
+        (*(u32 *)(runner + SCRIPT_RUNNER_STOP_COUNT))++;
+        func_020a994c(runner + SCRIPT_RUNNER_CALLBACK);
+        func_020a98a0(runner + SCRIPT_RUNNER_CALLBACK);
+        func_020a9544(*(void **)(runner + SCRIPT_RUNNER_RESOURCE));
     }
 }
 
