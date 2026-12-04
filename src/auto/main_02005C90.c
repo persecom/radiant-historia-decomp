@@ -661,23 +661,24 @@ BOOL func_0200698c(void) {
     return (func_02006940() & 0x10000000) != 0;
 }
 
-BOOL func_020069a4(Unk69A4 *arg0, void *arg1, s32 arg2) {
-    u32 enabled = func_02008128();
-    s32 lastIndex;
+/* Append a message, optionally sleeping for queue space, then wake waiting receivers. */
+BOOL func_020069a4(OsMessageQueue *queue, void *message, s32 flags) {
+    u32 interruptState = func_02008128();
+    s32 writeIndex;
 
-    while (arg0->msgCount <= arg0->usedCount) {
-        if (!(arg2 & 1)) {
-            func_0200813c(enabled);
+    while (queue->msgCount <= queue->usedCount) {
+        if (!(flags & OS_MESSAGE_BLOCK)) {
+            func_0200813c(interruptState);
             return 0;
         }
-        func_02006510(arg0);
+        func_02006510(queue);
     }
 
-    lastIndex = (arg0->firstIndex + arg0->usedCount) % arg0->msgCount;
-    arg0->msgArray[lastIndex] = arg1;
-    arg0->usedCount++;
-    ((void (*)(void *))func_02006560)(&arg0->unk8);
-    func_0200813c(enabled);
+    writeIndex = (queue->firstIndex + queue->usedCount) % queue->msgCount;
+    queue->msgArray[writeIndex] = message;
+    queue->usedCount++;
+    ((void (*)(void *))func_02006560)(&queue->receiveWaiters);
+    func_0200813c(interruptState);
     return 1;
 }
 
