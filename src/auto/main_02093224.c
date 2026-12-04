@@ -245,22 +245,23 @@ void *func_02093658(u16 arg0) {
     return NULL;
 }
 
-void func_0209368c(u16 arg0, s32 arg1, s32 arg2) {
-    u8 *ptr = (u8 *)func_02093658(arg0);
-    u8 *node;
-    if (ptr == NULL) {
+/* Set one quad's palette in a sprite group and refresh its packed OAM attributes. */
+void func_0209368c(u16 groupId, s32 palette, s32 quadId) {
+    u8 *group = (u8 *)func_02093658(groupId);
+    u8 *quad;
+    if (group == NULL) {
         return;
     }
-    node = *(u8 **)(ptr + 0x20);
-    while (node != NULL) {
-        if (*(s32 *)(node + 0x48) == arg2) {
-            u8 *sub = *(u8 **)node;
-            *(s32 *)(sub + 0x14) = arg1;
-            *(u32 *)sub = (*(u32 *)(sub + 8) << 10) | (*(u32 *)sub & ~0xc00);
-            *(u16 *)(sub + 4) = (*(u16 *)(sub + 4) & ~0xf000) | (arg1 << 12);
+    quad = *(u8 **)(group + UI_SPRITE_GROUP_QUADS);
+    while (quad != NULL) {
+        if (*(s32 *)(quad + UI_GROUP_QUAD_ID) == quadId) {
+            u8 *sprite = *(u8 **)quad;
+            *(s32 *)(sprite + UI_SPRITE_PALETTE) = palette;
+            *(u32 *)sprite = (*(u32 *)(sprite + UI_SPRITE_OBJECT_MODE) << UI_SPRITE_OBJECT_MODE_SHIFT) | (*(u32 *)sprite & ~UI_SPRITE_OBJECT_MODE_MASK);
+            *(u16 *)(sprite + UI_SPRITE_ATTRIBUTE_2) = (*(u16 *)(sprite + UI_SPRITE_ATTRIBUTE_2) & ~UI_SPRITE_PALETTE_MASK) | (palette << UI_SPRITE_PALETTE_SHIFT);
             return;
         }
-        node = *(u8 **)(node + 0x50);
+        quad = *(u8 **)(quad + UI_GROUP_QUAD_NEXT);
     }
 }
 
