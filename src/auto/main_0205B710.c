@@ -148,26 +148,27 @@ void func_0205baf8(s32 *motion) {
     if (ticks <= ACTOR_HEIGHT_MIN_TICKS) motion[ACTOR_MOTION_VY_WORD] = heightDelta / ACTOR_HEIGHT_MIN_TICKS;
 }
 
-void func_0205bbd8(void *arg0) {
-    u8 *p = *(u8 **)(data_02160a6c + 0xb8);
-    while (p != NULL) {
-        u16 *ptr = *(u16 **)(p + 0x124);
-        if (*ptr != 0) {
-            *ptr = 7;
+/* Restart active falls while keeping stacked enemy hit targets stacked. */
+void func_0205bbd8(void *actionState) {
+    u8 *actorOrTarget = *(u8 **)(data_02160a6c + BATTLE_SCENE_ACTORS_B8);
+    while (actorOrTarget != NULL) {
+        u16 *fallState = *(u16 **)(actorOrTarget + BATTLE_ACTOR_FALL);
+        if (*fallState != BATTLE_FALL_IDLE) {
+            *fallState = BATTLE_FALL_START;
         }
-        p = *(u8 **)(p + 0x174);
+        actorOrTarget = *(u8 **)(actorOrTarget + BATTLE_ACTOR_NEXT_FALL);
     }
-    p = func_0205bad4(arg0);
-    while (p != NULL) {
-        u8 *obj = *(u8 **)p;
-        u8 *a = *(u8 **)(obj + 0x118);
-        u16 *b = *(u16 **)(obj + 0x124);
-        if (*a == 1) {
-            if (*(s16 *)(b + 1) != 0 && *b != 0) {
-                *b = 3;
+    actorOrTarget = func_0205bad4(actionState);
+    while (actorOrTarget != NULL) {
+        u8 *targetActor = *(u8 **)actorOrTarget;
+        u8 *unit = *(u8 **)(targetActor + BATTLE_ACTOR_UNIT);
+        u16 *fallState = *(u16 **)(targetActor + BATTLE_ACTOR_FALL);
+        if (*unit == 1) {
+            if (*(s16 *)(fallState + 1) != 0 && *fallState != BATTLE_FALL_IDLE) {
+                *fallState = BATTLE_FALL_STACKED;
             }
         }
-        p = *(u8 **)(p + 0x18);
+        actorOrTarget = *(u8 **)(actorOrTarget + BATTLE_HIT_TARGET_NEXT);
     }
 }
 
