@@ -91,13 +91,14 @@ void func_020d8f50(void) {
 }
 
 void func_020d8f78(void) {
-    gCameraYaw = 0x8000;
+    /* Restore the battle camera's default orbit, distance limits and target. */
+    gCameraYaw = CAMERA_HALF_TURN;
     data_02151fca = 0xccc;
-    *(u16 *)(data_02160258 + 0x90) = 0x300;
+    *(u16 *)(data_02160258 + FIELD_CAMERA_BASE_DISTANCE) = 0x300;
     *(u16 *)(data_02160258 + 0x8e) = 0x2c0;
     *(u16 *)(data_02160258 + 0x92) = 0x100;
     *(u16 *)(data_02160258 + 0x94) = 0x80;
-    data_02151fcc = *(u16 *)(data_02160258 + 0x90) << 12;
+    data_02151fcc = *(u16 *)(data_02160258 + FIELD_CAMERA_BASE_DISTANCE) << 12;
     data_02155984[0] = 0x165;
     data_02155984[1] = 0xff0;
     func_020d9018();
