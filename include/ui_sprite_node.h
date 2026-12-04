@@ -23,6 +23,10 @@ typedef struct UnkNode_02084a70 {
     struct UnkNode_02084a70 *next;
 } UnkNode_02084a70;
 
+/* Stable menu ordering uses seven one-based IDs; empty summaries have both bytes zero. */
+typedef struct { u8 characterId, summaryByte; u32 nextExperience; } MenuCharacterSummary;
+typedef struct { u8 bytes[7]; } MenuCharacterOrder;
+
 /* Menu experience thresholds and per-character summary records. */
 enum MenuExperienceLayout {
     MENU_EXPERIENCE_TABLE = 0x53d4, MENU_EXPERIENCE_NEXT = 0x53d8,
