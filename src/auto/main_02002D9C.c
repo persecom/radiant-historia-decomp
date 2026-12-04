@@ -109,16 +109,17 @@ void func_02002fb0(u32 arg0, u32 arg1, u16 arg2, u32 arg3, s32 arg4) {
 }
 
 void func_02002fd8(void) {
-    s32 i;
+    /* Clear edge colors, fog and toon tables, and the shininess table using DMA when available. */
+    s32 wordIndex;
     if (data_02145ba4 != -1) {
-        func_02008738(data_02145ba4, (void *)0x04000330, 0, 0x10, 0, 0, 1);
-        func_02008568(data_02145ba4, (void *)0x04000360, 0, 0x60, 1);
+        func_02008738(data_02145ba4, (void *)G3_EDGE_COLOR_TABLE, 0, G3_EDGE_COLOR_BYTES, 0, 0, 1);
+        func_02008568(data_02145ba4, (void *)G3_FOG_AND_TOON_TABLES, 0, G3_FOG_AND_TOON_BYTES, 1);
     } else {
-        func_02008e24(0, (void *)0x04000330, 0x10);
-        func_02008e24(0, (void *)0x04000360, 0x60);
+        func_02008e24(0, (void *)G3_EDGE_COLOR_TABLE, G3_EDGE_COLOR_BYTES);
+        func_02008e24(0, (void *)G3_FOG_AND_TOON_TABLES, G3_FOG_AND_TOON_BYTES);
     }
-    for (i = 0; i < 0x20; i++) {
-        *(volatile u32 *)0x040004d0 = 0;
+    for (wordIndex = 0; wordIndex < G3_SHININESS_WORD_COUNT; wordIndex++) {
+        *(volatile u32 *)G3_SHININESS_COMMAND = 0;
     }
 }
 
