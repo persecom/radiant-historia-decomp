@@ -466,53 +466,47 @@ ctx->init(ctx->ctx);ctx->update(ctx->ctx,outerPad,ctx->blockSize);
 ctx->update(ctx->ctx,ctx->digest,ctx->digestSize);ctx->finish(ctx->ctx,(void*)output);
 }
 
-void func_02011e20(u16 *ctx, const void *buf, u32 len) {
-    s32 odd = 0;
+/* Accumulate a folded 16-bit one's-complement sum, handling unaligned input. */
+void func_02011e20(u16 *checksum, const void *buffer, u32 byteCount) {
+    s32 unaligned = 0;
     u32 sum = 0;
-    const u8 *p = (const u8 *)buf;
-
-    if ((u32)p & 1) {
-        sum += (*p++) << 8;
-        len--;
-        odd = 1;
+    const u8 *input = (const u8 *)buffer;
+    if ((u32)input & 1) {
+        sum += (*input++) << 8;
+        byteCount--;
+        unaligned = 1;
     }
-
-    while ((len >> 17) != 0) {
-        u32 n = 0x10000;
-        len -= 0x20000;
+    while ((byteCount >> 17) != 0) {
+        u32 halfwordCount = 0x10000;
+        byteCount -= 0x20000;
         do {
-            sum += *(const u16 *)p;
-            p += 2;
-        } while (--n != 0);
+            sum += *(const u16 *)input;
+            input += 2;
+        } while (--halfwordCount != 0);
         sum = (sum >> 16) + (sum & 0xffff);
         sum = (u16)(sum + (sum >> 16));
     }
-
     {
-        u32 n = len >> 1;
-        if (n != 0) {
+        u32 halfwordCount = byteCount >> 1;
+        if (halfwordCount != 0) {
             do {
-                sum += *(const u16 *)p;
-                p += 2;
-            } while (--n != 0);
+                sum += *(const u16 *)input;
+                input += 2;
+            } while (--halfwordCount != 0);
         }
     }
-
-    if (len & 1) {
-        sum += *p;
+    if (byteCount & 1) {
+        sum += *input;
     }
-
     sum = (sum >> 16) + (sum & 0xffff);
     sum = (sum >> 16) + (sum & 0xffff);
-
-    if (odd) {
+    if (unaligned) {
         sum = ((sum << 24) | (sum << 8)) >> 16;
     }
-
     {
-        u32 total = sum + *ctx;
+        u32 total = sum + *checksum;
         total += (total >> 16);
-        *ctx = (u16)total;
+        *checksum = (u16)total;
     }
 }
 
