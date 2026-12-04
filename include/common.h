@@ -276,7 +276,8 @@ enum CallbackSelectionLayout {
     CALLBACK_SELECTION_FOUND = 0x2c, CALLBACK_SELECTION_DISABLED = 0x2d,
     CALLBACK_SELECTION_ENTRIES = 0x34, CALLBACK_SELECTION_BEST = 0x38,
     CALLBACK_SELECTION_COUNT = 0x3c, CALLBACK_ENTRY_PRIORITY = 4,
-    CALLBACK_ENTRY_DISABLED = 0xb, CALLBACK_ENTRY_POLL = 0x10
+    CALLBACK_ENTRY_DISABLED = 0xb, CALLBACK_ENTRY_POLL = 0x10,
+    CALLBACK_ENTRY_DESTROY = 0x14
 };
 /* DSProt combines the six-byte MAC with the SDK owner-info record. */
 /* DSProt checksum uses the reflected CRC-32 polynomial, applying it when the low bit is zero. */
