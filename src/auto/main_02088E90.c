@@ -8,12 +8,9 @@ extern void func_020a8810(void *, u32);
 extern int func_020895a0(int, int, int, int, u8, void *, u8, int, int);
 extern void func_020a994c(void *);
 
-typedef struct {
-    u32 pad[10];
-    u16 pad28;
-    s16 field_2a;
-    u32 pad2[14];
-} Unk_02089b38;
+#include "equipment_stats.h"
+#define Unk_02089b38 InventorySortEntry
+#define field_2a sortOrder
 
 extern char data_021485f0[];
 void *func_021092d8(void *);
