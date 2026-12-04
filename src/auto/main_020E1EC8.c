@@ -1,5 +1,6 @@
 /* 11 functions from 0x020E1EC8 to 0x020E2BE4 (main), found by ds-decomp. */
 #include "common.h"
+#include "battle_ui_text_panel.h"
 
 extern u32 data_02160a74[];
 extern void func_020a5ce4(void *);
@@ -223,20 +224,21 @@ void func_020e25c4(void) {
     }
 }
 
-s32 func_020e25fc(u32 arg0, u32 arg1, u32 arg2) {
-    u8 *base = (u8 *)data_02160a74[0];
-    u8 *p = *(u8 **)(base + (arg0 << 2) + 0x60);
-    u8 *q = p + 0xc;
-    if (arg2 != 0) {
-        func_020a994c(q);
-        func_020a9610(p + 0x40, *(u32 *)(p + 0), arg1, *(u32 *)(p + 4), 0, 0);
-        func_020a98ac(q);
-        func_020a98f4(q);
-        *(u32 *)(p + 0x7c) = 1;
+/* Stop the panel's current text and optionally print the selected message. */
+s32 func_020e25fc(u32 panelIndex, u32 messageId, u32 show) {
+    u8 *manager = (u8 *)data_02160a74[0];
+    u8 *panel = *(u8 **)(manager + (panelIndex << 2) + BATTLE_TEXT_PANEL_TABLE);
+    u8 *printer = panel + BATTLE_TEXT_PANEL_PRINTER;
+    if (show != 0) {
+        func_020a994c(printer);
+        func_020a9610(panel + BATTLE_TEXT_PANEL_PRINT_REQUEST, *(u32 *)(panel + BATTLE_TEXT_PANEL_RESOURCE), messageId, *(u32 *)(panel + BATTLE_TEXT_PANEL_WINDOW), 0, 0);
+        func_020a98ac(printer);
+        func_020a98f4(printer);
+        *(u32 *)(panel + BATTLE_TEXT_PANEL_VISIBLE) = 1;
         return 1;
     }
-    func_020a994c(q);
-    *(u32 *)(p + 0x7c) = 0;
+    func_020a994c(printer);
+    *(u32 *)(panel + BATTLE_TEXT_PANEL_VISIBLE) = 0;
     return 0;
 }
 
