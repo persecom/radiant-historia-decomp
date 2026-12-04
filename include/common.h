@@ -2437,6 +2437,11 @@ enum FieldManagerCleanupLayout {
     FIELD_MANAGER_LIST_DC = 220, FIELD_MANAGER_SECOND_TASK = 0x14,
     FIELD_STATE_ACTORS = 0xe8, FIELD_STATE_KEEP_TASKS = 0x7a
 };
+/* Completion also waits for the AI state words and flow byte whose meanings remain unknown. */
+enum BattleBatchCompletionLayout {
+    BATTLE_AI_UNK_14 = 0x14, BATTLE_AI_UNK_16 = 0x16,
+    BATTLE_FLOW_UNK_7A = 0x7a
+};
 enum BattleActionBatchLayout {
     BATTLE_BATCH_ACTIONS = 0x10, BATTLE_BATCH_SIDE = 0x38,
     BATTLE_BATCH_COUNT = 0x39, BATTLE_BATCH_CAPACITY = 10,
