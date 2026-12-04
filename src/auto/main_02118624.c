@@ -192,15 +192,24 @@ extern void func_02004588(void);
 extern void func_020045bc(void *,u32,u32);
 extern void func_0200462c(void);
 extern void func_021185f4(void *,s32,u32);
-void func_02118c14(u32 *p,u32 addr,s32 type,u32 *out){
-void *data=(void *)p[3];u32 size=p[2];
-func_02006dc4(data,size);
-switch(type){
-case 1: if(p[1]){func_02004138();func_02004180(data,addr,size);func_020041f0();}else func_020036b8(data,addr,size);break;
-case 2: if(p[1]){func_020042e4();func_020042fc(data,addr,size);func_02004364();}else func_02003714(data,addr,size);break;
-case 0: func_02004588();func_020045bc(data,addr,size);func_0200462c();break;
-}
-{u32 a=((volatile u32 *)p)[0],b=((volatile u32 *)p)[1];out[0]=a;out[1]=b;}func_021185f4(out,type,addr);
+/* Flush and upload palette data, then record its format and VRAM location in the proxy. */
+void func_02118c14(u32 *palette, u32 vramOffset, s32 target, u32 *proxy) {
+    void *data = (void *)palette[PALETTE_RESOURCE_DATA_WORD]; u32 size = palette[PALETTE_RESOURCE_SIZE_WORD];
+    func_02006dc4(data, size);
+    switch (target) {
+    case PALETTE_UPLOAD_MAIN_OBJ:
+        if (palette[PALETTE_RESOURCE_EXTENDED_WORD]) { func_02004138(); func_02004180(data, vramOffset, size); func_020041f0(); }
+        else func_020036b8(data, vramOffset, size);
+        break;
+    case PALETTE_UPLOAD_SUB_OBJ:
+        if (palette[PALETTE_RESOURCE_EXTENDED_WORD]) { func_020042e4(); func_020042fc(data, vramOffset, size); func_02004364(); }
+        else func_02003714(data, vramOffset, size);
+        break;
+    case PALETTE_UPLOAD_TEXTURE:
+        func_02004588(); func_020045bc(data, vramOffset, size); func_0200462c(); break;
+    }
+    { u32 format = ((volatile u32 *)palette)[PALETTE_RESOURCE_FORMAT_WORD], extended = ((volatile u32 *)palette)[PALETTE_RESOURCE_EXTENDED_WORD]; proxy[0] = format; proxy[1] = extended; }
+    func_021185f4(proxy, target, vramOffset);
 }
 
 #pragma scheduling off
