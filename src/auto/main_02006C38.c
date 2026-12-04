@@ -329,59 +329,60 @@ ret_new:
     return arg1;
 }
 
+/* Allocate the first fitting heap cell, splitting usable free space while interrupts are disabled. */
 void *func_02007320(s32 arena, s32 heap, u32 size) {
-    u8 *hd;
+    u8 *descriptor;
     u8 *cell;
-    u8 *newCell;
-    s32 leftover;
-    u32 enabled = func_02008128();
-    u8 *info = data_0215d060[arena];
+    u8 *splitCell;
+    s32 remainingSize;
+    u32 interruptState = func_02008128();
+    u8 *arenaInfo = data_0215d060[arena];
 
-    if (info == NULL) {
-        func_0200813c(enabled);
+    if (arenaInfo == NULL) {
+        func_0200813c(interruptState);
         return NULL;
     }
 
     if (heap < 0) {
-        heap = *(s32 *)info;
+        heap = *(s32 *)arenaInfo;
     }
 
-    hd = *(u8 **)(info + 0x10) + heap * 0xc;
-    size = (size + 0x3f) & ~0x1f;
+    descriptor = *(u8 **)(arenaInfo + ARENA_HEAP_DESCRIPTORS) + heap * ARENA_HEAP_DESCRIPTOR_SIZE;
+    size = (size + ARENA_HEAP_ALLOCATION_ROUNDUP) & ~ARENA_HEAP_ALIGNMENT_MASK;
 
-    for (cell = *(u8 **)(hd + 4); cell != NULL; cell = *(u8 **)(cell + 4)) {
-        if ((s32)size <= *(s32 *)(cell + 8)) {
+    for (cell = *(u8 **)(descriptor + ARENA_HEAP_FREE_LIST); cell != NULL; cell = *(u8 **)(cell + ARENA_HEAP_CELL_NEXT)) {
+        if ((s32)size <= *(s32 *)(cell + ARENA_HEAP_CELL_SIZE)) {
             break;
         }
     }
 
     if (cell == NULL) {
-        func_0200813c(enabled);
+        func_0200813c(interruptState);
         return NULL;
     }
 
-    leftover = *(s32 *)(cell + 8) - size;
-    if ((u32)leftover < 0x40) {
-        *(void **)(hd + 4) = func_02007250(*(void **)(hd + 4), cell);
+    remainingSize = *(s32 *)(cell + ARENA_HEAP_CELL_SIZE) - size;
+    if ((u32)remainingSize < ARENA_HEAP_MIN_SPLIT) {
+        *(void **)(descriptor + ARENA_HEAP_FREE_LIST) = func_02007250(*(void **)(descriptor + ARENA_HEAP_FREE_LIST), cell);
     } else {
-        *(u32 *)(cell + 8) = size;
-        newCell = cell + size;
-        *(s32 *)(newCell + 8) = leftover;
-        *(void **)newCell = *(void **)cell;
-        *(void **)(newCell + 4) = *(void **)(cell + 4);
-        if (*(void **)(newCell + 4) != NULL) {
-            *(void **)*(void **)(newCell + 4) = newCell;
+        *(u32 *)(cell + ARENA_HEAP_CELL_SIZE) = size;
+        splitCell = cell + size;
+        *(s32 *)(splitCell + ARENA_HEAP_CELL_SIZE) = remainingSize;
+        *(void **)splitCell = *(void **)cell;
+        *(void **)(splitCell + ARENA_HEAP_CELL_NEXT) = *(void **)(cell + ARENA_HEAP_CELL_NEXT);
+        if (*(void **)(splitCell + ARENA_HEAP_CELL_NEXT) != NULL) {
+            *(void **)*(void **)(splitCell + ARENA_HEAP_CELL_NEXT) = splitCell;
         }
-        if (*(void **)newCell != NULL) {
-            *(void **)((u8 *)*(void **)newCell + 4) = newCell;
+        if (*(void **)splitCell != NULL) {
+            *(void **)((u8 *)*(void **)splitCell + ARENA_HEAP_CELL_NEXT) = splitCell;
         } else {
-            *(void **)(hd + 4) = newCell;
+            *(void **)(descriptor + ARENA_HEAP_FREE_LIST) = splitCell;
         }
     }
 
-    *(void **)(hd + 8) = func_02007234(*(void **)(hd + 8), cell);
-    func_0200813c(enabled);
-    return cell + 0x20;
+    *(void **)(descriptor + ARENA_HEAP_ALLOCATED_LIST) = func_02007234(*(void **)(descriptor + ARENA_HEAP_ALLOCATED_LIST), cell);
+    func_0200813c(interruptState);
+    return cell + ARENA_HEAP_CELL_HEADER;
 }
 
 void func_02007428(s32 arg0, s32 arg1, void *arg2) {
