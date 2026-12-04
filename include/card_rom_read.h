@@ -58,4 +58,11 @@ enum CardRemovalStateWord {
     CARD_REMOVAL_DETECTED = 1,
     CARD_REMOVAL_CALLBACK = 2
 };
+/* Command writes select the ROM bus and enable transfer-complete interrupts. */
+enum CardCommandRegisters {
+    CARD_AUXSPICNT_REGISTER = 0x040001a0,
+    CARD_COMMAND_SECOND_REGISTER = 0x040001ac,
+    CARD_AUXSPICNT_SPI_MODE = 0x2000,
+    CARD_AUXSPICNT_ROM_ENABLE_IRQ = 0xc000
+};
 #endif
