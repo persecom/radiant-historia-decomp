@@ -490,27 +490,28 @@ void func_02113da8(void) {
 }
 
 void func_02113e5c(void) {
- u32 mask=func_0200a040();
- u8 *p=func_02116958(data_0216bfd8,0);
- while(p) {
- u8 *next=func_02116958(data_0216bfd8,p);
- if(!p[0x2d]) {if(func_02009d58(*(s32 *)(p+0x30))) p[0x2d]=1;}
- if(p[0x2d] && !(mask & (1<<p[0x3c]))) func_021142f0(p);
+/* Advance sound volume ramps, submit volume changes, and retire finished instances. */
+ u32 activeChannels=func_0200a040();
+ u8 *instance=func_02116958(data_0216bfd8,0);
+ while(instance) {
+ u8 *nextInstance=func_02116958(data_0216bfd8,instance);
+ if(!instance[ACTIVE_SOUND_COMMAND_DONE]) {if(func_02009d58(*(s32 *)(instance+ACTIVE_SOUND_COMMAND_TAG))) instance[ACTIVE_SOUND_COMMAND_DONE]=1;}
+ if(instance[ACTIVE_SOUND_COMMAND_DONE] && !(activeChannels & (1<<instance[ACTIVE_SOUND_CHANNEL]))) func_021142f0(instance);
  else {
- s32 b,c,a,v,t;
- func_0211677c(p+0x1c);
- b=data_0213e51c[p[0x41]];
- c=data_0213e51c[p[0x40]];
- a=data_0213e51c[(*(u8 **)(p+4))[0x20]];
- t=func_02116748(p+0x1c);
- v=data_0213e51c[t>>8];
- v += a+(c+b);
- if(v < -32768) v=-32768; else if(v>32767) v=32767;
- if(v!=*(s16 *)(p+0x3e)) {func_02009528(p[0x3c],v); *(s16 *)(p+0x3e)=v;}
- if(p[0x2c]==2 && func_02116794(p+0x1c)) func_0211424c(p);
- if(p[0x2f]) {func_02009508(p[0x3c]);p[0x2f]=0;}
+ s32 volume41,volume40,groupVolume,volumeDb,fadeVolume;
+ func_0211677c(instance+ACTIVE_SOUND_VOLUME_RAMP);
+ volume41=data_0213e51c[instance[ACTIVE_SOUND_VOLUME_41]];
+ volume40=data_0213e51c[instance[ACTIVE_SOUND_VOLUME_40]];
+ groupVolume=data_0213e51c[(*(u8 **)(instance+4))[0x20]];
+ fadeVolume=func_02116748(instance+ACTIVE_SOUND_VOLUME_RAMP);
+ volumeDb=data_0213e51c[fadeVolume>>8];
+ volumeDb += groupVolume+(volume40+volume41);
+ if(volumeDb < -32768) volumeDb=-32768; else if(volumeDb>32767) volumeDb=32767;
+ if(volumeDb!=*(s16 *)(instance+ACTIVE_SOUND_LAST_VOLUME)) {func_02009528(instance[ACTIVE_SOUND_CHANNEL],volumeDb); *(s16 *)(instance+ACTIVE_SOUND_LAST_VOLUME)=volumeDb;}
+ if(instance[ACTIVE_SOUND_STATE]==2 && func_02116794(instance+ACTIVE_SOUND_VOLUME_RAMP)) func_0211424c(instance);
+ if(instance[ACTIVE_SOUND_PENDING_COMMAND]) {func_02009508(instance[ACTIVE_SOUND_CHANNEL]);instance[ACTIVE_SOUND_PENDING_COMMAND]=0;}
  }
- p=next;
+ instance=nextInstance;
  }
 }
 
