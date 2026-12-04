@@ -329,22 +329,26 @@ void func_0212926c(player)
     }
 }
 
-void func_021293c0(arg0)
-u8 *arg0;
+void func_021293c0(player)
+u8 *player;
 {
-s32 i, count;
-if (*(s8 *)(arg0+0x6c)==0 && *(s32 *)(arg0+0xc0)!=0 && func_0212d540(*(u32 *)(arg0+4)) >= *(s32 *)(arg0+0xc0))
-func_0212d578(*(u32 *)(arg0+4), -1);
-if(func_0212c7b0(*(u32 *)(arg0+4)) != 3) return;
-count=func_0212d5b0(*(u32 *)(arg0+4));
-data_02173478[3]=count;
-func_0212eb98(*(u32 *)(arg0+0xc));
-for(i=0;i<count;i++){
-void *p=*(void **)(arg0+0x18+i*4);
-data_02173478[0]=(*(s32 (**)(void *,s32))(*(u8 **)p+0x24))(p,1);
-if((s32)data_02173478[0]>=64) break;
-}
-if(i==count){func_0212eb10(*(u32 *)(arg0+0xc),0);arg0[1]=4;}
+    /* Finish decoding at the byte limit and advance once every channel buffer has drained. */
+    s32 channel, channelCount;
+    if (*(s8 *)(player + 0x6c) == 0 && *(s32 *)(player + AUDIO_PLAYER_DECODE_BYTE_LIMIT) != 0 && func_0212d540(*(u32 *)(player + AUDIO_PLAYER_DECODER)) >= *(s32 *)(player + AUDIO_PLAYER_DECODE_BYTE_LIMIT))
+        func_0212d578(*(u32 *)(player + AUDIO_PLAYER_DECODER), -1);
+    if (func_0212c7b0(*(u32 *)(player + AUDIO_PLAYER_DECODER)) != AUDIO_DECODER_FINISHED) return;
+    channelCount = func_0212d5b0(*(u32 *)(player + AUDIO_PLAYER_DECODER));
+    data_02173478[3] = channelCount;
+    func_0212eb98(*(u32 *)(player + AUDIO_PLAYER_OUTPUT));
+    for (channel = 0; channel < channelCount; channel++) {
+        void *buffer = *(void **)(player + AUDIO_PLAYER_CHANNEL_BUFFERS + channel * 4);
+        data_02173478[0] = (*(s32 (**)(void *, s32))(*(u8 **)buffer + 0x24))(buffer, 1);
+        if ((s32)data_02173478[0] >= AUDIO_PLAYER_DRAIN_THRESHOLD) break;
+    }
+    if (channel == channelCount) {
+        func_0212eb10(*(u32 *)(player + AUDIO_PLAYER_OUTPUT), 0);
+        player[AUDIO_PLAYER_STATE] = AUDIO_PLAYER_DRAINING;
+    }
 }
 
 void func_02129490(arg0)
