@@ -169,21 +169,22 @@ void func_020a6a88(s32 mapMode, s32 worldId) {
     if (csv != NULL) func_021093b0(csv);
 }
 
-void func_020a6b88(void *arg0, void *arg1) {
-    u8 *node = *(u8 **)arg0;
-    while (node != NULL) {
-        u8 *sub = *(u8 **)(node + 4);
-        while (sub != NULL) {
-            if (*(u16 *)(sub + 4) != 0) {
-                func_020a6c74(arg1, *(u16 *)(sub + 4), *(u16 *)node);
-                func_020a6c04(arg1, *(u16 *)(sub + 4), *(u8 *)(node + 0x20));
-                if (*(u32 *)(node + 0x1c) != 0) {
-                    func_020a6c44(arg1, *(u16 *)(sub + 4));
+/* Propagate each map node's owner, flags, and discovery state to its linked destination nodes. */
+void func_020a6b88(void *mapNodes, void *destinationNodes) {
+    u8 *mapNode = *(u8 **)mapNodes;
+    while (mapNode != NULL) {
+        u8 *link = *(u8 **)(mapNode + MAP_NODE_LINKS);
+        while (link != NULL) {
+            if (*(u16 *)(link + MAP_NODE_LINK_TARGET) != 0) {
+                func_020a6c74(destinationNodes, *(u16 *)(link + MAP_NODE_LINK_TARGET), *(u16 *)mapNode);
+                func_020a6c04(destinationNodes, *(u16 *)(link + MAP_NODE_LINK_TARGET), *(u8 *)(mapNode + MAP_NODE_FLAGS));
+                if (*(u32 *)(mapNode + MAP_NODE_DISCOVERED) != 0) {
+                    func_020a6c44(destinationNodes, *(u16 *)(link + MAP_NODE_LINK_TARGET));
                 }
             }
-            sub = *(u8 **)(sub + 0x10);
+            link = *(u8 **)(link + MAP_NODE_LINK_NEXT);
         }
-        node = *(u8 **)(node + 0x14);
+        mapNode = *(u8 **)(mapNode + MAP_NODE_NEXT);
     }
 }
 
