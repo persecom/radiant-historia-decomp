@@ -496,36 +496,37 @@ void func_021211b4(u32 *arg0, u8 *arg1, u32 arg2) {
     func_02121494(ptr, arg2, frame, arg0);
 }
 
-void func_021211f0(u8 *arg0) {
-    Unk_02170460 *p = data_02170460;
-    u8 index = *(u8 *)(p->unk00 + 1);
-    u8 *dict = p->unkd4;
+/* Copy the current model node's translation into a joint result, or mark it as zero. */
+void func_021211f0(u8 *jointResult) {
+    Unk_02170460 *renderState = data_02170460;
+    u8 nodeIndex = *(u8 *)(renderState->unk00 + 1);
+    u8 *nodeDictionary = renderState->unkd4;
     u8 *node;
     u16 flags;
-    if (dict != NULL) {
+    if (nodeDictionary != NULL) {
         u32 *entry;
-        if (dict != NULL && index < *(u8 *)(dict + 1)) {
-            u16 off = *(u16 *)(dict + 6);
-            u16 size = *(u16 *)(dict + off);
-            entry = (u32 *)(dict + off + 4 + size * index);
+        if (nodeDictionary != NULL && nodeIndex < *(u8 *)(nodeDictionary + RESOURCE_DICT_COUNT)) {
+            u16 entryOffset = *(u16 *)(nodeDictionary + RESOURCE_DICT_ENTRY_OFFSET);
+            u16 entrySize = *(u16 *)(nodeDictionary + entryOffset);
+            entry = (u32 *)(nodeDictionary + entryOffset + RESOURCE_DICT_ENTRY_HEADER_BYTES + entrySize * nodeIndex);
         } else {
             entry = NULL;
         }
         if (entry != NULL) {
-            node = dict + *entry;
+            node = nodeDictionary + *entry;
             goto got_node;
         }
     }
     node = NULL;
 got_node:
     flags = *(u16 *)node;
-    if (flags & 1) {
-        *(u32 *)arg0 |= 4;
+    if (flags & MODEL_NODE_TRANSLATION_ZERO) {
+        *(u32 *)jointResult |= SBC_JOINT_TRANSLATION_ZERO;
         return;
     }
-    *(u32 *)(arg0 + 0x4c) = *(u32 *)(node + 4);
-    *(u32 *)(arg0 + 0x50) = *(u32 *)(node + 8);
-    *(u32 *)(arg0 + 0x54) = *(u32 *)(node + 0xc);
+    *(u32 *)(jointResult + SBC_JOINT_TRANSLATION_X) = *(u32 *)(node + SBC_NODE_TRANSLATION_X);
+    *(u32 *)(jointResult + SBC_JOINT_TRANSLATION_Y) = *(u32 *)(node + SBC_NODE_TRANSLATION_Y);
+    *(u32 *)(jointResult + SBC_JOINT_TRANSLATION_Z) = *(u32 *)(node + SBC_NODE_TRANSLATION_Z);
 }
 
 void func_02121284(void *arg0) {
