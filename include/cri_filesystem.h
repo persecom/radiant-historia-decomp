@@ -17,4 +17,9 @@ typedef struct CvFsDeviceEntry {
     void *ptr; /* Device interface returned by its factory. */
     char name[CVFS_DEVICE_NAME_BYTES];
 } CvFsDeviceEntry;
+/* A rooted path keeps the two-character device prefix from the current path. */
+enum CvFsCurrentPathLayout {
+    CVFS_CURRENT_DEVICE_FIRST = 0x528,
+    CVFS_CURRENT_DEVICE_SECOND = 0x529
+};
 #endif
