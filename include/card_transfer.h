@@ -1,0 +1,34 @@
+#ifndef CARD_TRANSFER_H
+#define CARD_TRANSFER_H
+#include "common.h"
+
+/* ARM9 card worker state; transfer addresses may refer to backup storage. */
+typedef struct CardTransferContext {
+    u32 *request;
+    volatile u32 flags;
+    u8 unk_0x008[0x4f4];
+    u32 source;
+    u32 destination;
+    u32 remaining;
+    u8 unk_0x508[8];
+    u32 command;
+    u32 retries;
+    u32 mode;
+    u32 unk_0x51c;
+} CardTransferContext;
+
+enum CardTransferMode {
+    CARD_TRANSFER_READ = 0,
+    CARD_TRANSFER_WRITE = 1,
+    CARD_TRANSFER_WRITE_VERIFY = 2,
+    CARD_TRANSFER_DIRECT = 3
+};
+enum CardTransferConstants {
+    CARD_TRANSFER_BUFFER_SIZE = 256,
+    CARD_TRANSFER_CANCEL = 0x40,
+    CARD_RESULT_CANCELLED = 7,
+    CARD_COMMAND_VERIFY = 9,
+    CARD_COMMAND_PROGRAM = 11,
+    CARD_COMMAND_SECTOR_ERASE = 15
+};
+#endif
