@@ -345,17 +345,18 @@ void func_0209bca0(u16 rightX, u16 y, u16 depth, s32 value, u8 style, u8 alpha) 
     }
 }
 
-void func_0209beb8(s32 x,s32 y,s32 h,s32 arg3) {
-Unk20 buf=data_0214209c;
-*(volatile u32 *)0x40004a4=0x1f0080;
-func_020a3bbc(arg3);
-buf.unk[1]=0; buf.unk[2]=0; buf.unk[3]=14; buf.unk[4]=3;
-buf.unk[8]=14; buf.unk[9]=3; buf.unk[5]=x; buf.unk[6]=y;
-func_021098ac(&buf);
-buf.unk[1]=0; buf.unk[2]=2; buf.unk[4]=1; buf.unk[9]=h; buf.unk[6]=y+3;
-func_021098ac(&buf);
-buf.unk[1]=0; buf.unk[2]=13; buf.unk[4]=3; buf.unk[9]=3; buf.unk[6]=y+h+3;
-func_021098ac(&buf);
+/* Draw a fourteen-pixel-wide panel using top, stretched middle, and bottom texture strips. */
+void func_0209beb8(s32 x, s32 y, s32 height, s32 textureIndex) {
+    Unk20 quad = data_0214209c;
+    *(volatile u32 *)QUAD_GX_POLYGON_ATTR = 0x1f0080;
+    func_020a3bbc(textureIndex);
+    quad.unk[QUAD_DESC_TEXTURE_X] = 0; quad.unk[QUAD_DESC_TEXTURE_Y] = 0; quad.unk[QUAD_DESC_TEXTURE_WIDTH] = 14; quad.unk[QUAD_DESC_TEXTURE_HEIGHT] = 3;
+    quad.unk[QUAD_DESC_DISPLAY_WIDTH] = 14; quad.unk[QUAD_DESC_DISPLAY_HEIGHT] = 3; quad.unk[QUAD_DESC_POSITION_X] = x; quad.unk[QUAD_DESC_POSITION_Y] = y;
+    func_021098ac(&quad);
+    quad.unk[QUAD_DESC_TEXTURE_X] = 0; quad.unk[QUAD_DESC_TEXTURE_Y] = 2; quad.unk[QUAD_DESC_TEXTURE_HEIGHT] = 1; quad.unk[QUAD_DESC_DISPLAY_HEIGHT] = height; quad.unk[QUAD_DESC_POSITION_Y] = y + 3;
+    func_021098ac(&quad);
+    quad.unk[QUAD_DESC_TEXTURE_X] = 0; quad.unk[QUAD_DESC_TEXTURE_Y] = 13; quad.unk[QUAD_DESC_TEXTURE_HEIGHT] = 3; quad.unk[QUAD_DESC_DISPLAY_HEIGHT] = 3; quad.unk[QUAD_DESC_POSITION_Y] = y + height + 3;
+    func_021098ac(&quad);
 }
 
 #pragma push
