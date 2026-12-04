@@ -278,18 +278,19 @@ void func_020109f4(void) {
     }
 }
 
-void func_02010a94(u8 *arg0) {
-    u32 bak = func_02008128();
-    *(u32 **)(data_0215f760 + 8) = arg0;
-    func_020057e8(0x80000, func_020109f4);
-    func_02005a14(0x80000);
-    func_020059b4(0x80000);
-    func_0200813c(bak);
+/* Arm the card-transfer IRQ and DMA for the first 512-byte page of a ROM read request. */
+void func_02010a94(u8 *request) {
+    u32 interruptState = func_02008128();
+    *(u32 **)(data_0215f760 + CARD_DMA_ACTIVE_REQUEST) = request;
+    func_020057e8(CARD_TRANSFER_IRQ_MASK, func_020109f4);
+    func_02005a14(CARD_TRANSFER_IRQ_MASK);
+    func_020059b4(CARD_TRANSFER_IRQ_MASK);
+    func_0200813c(interruptState);
     {
-        void (**fn)(u32, u32, u32, u32) = *(void (***)(u32, u32, u32, u32))(data_0215f120 + 0x50c);
-        fn[0](*(u32 *)(data_0215f120 + 0x508), 0x4100010, *(u32 *)(arg0 + 0x10), 0x200);
+        void (**dmaOperations)(u32, u32, u32, u32) = *(void (***)(u32, u32, u32, u32))(data_0215f120 + CARD_READ_DMA_OPERATIONS);
+        dmaOperations[CARD_DMA_OPERATION_START](*(u32 *)(data_0215f120 + CARD_READ_DMA_CHANNEL), CARD_DMA_DATA_REGISTER, *(u32 *)(request + CARD_DMA_REQUEST_DESTINATION * 4), CARD_DMA_PAGE_BYTES);
     }
-    func_02010738(*(u32 *)(arg0 + 0xc));
+    func_02010738(*(u32 *)(request + CARD_DMA_REQUEST_SOURCE * 4));
 }
 
 #pragma peephole off
