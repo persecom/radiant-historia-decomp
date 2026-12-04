@@ -352,30 +352,31 @@ void func_021396e8(u8 *arg0, u32 arg1) {
     *(u8 *)(arg0 + 0xac) = arg1;
 }
 
-void func_021396f0(u8 *arg0, u8 *arg1) {
-    switch ((s8)arg1[5]) {
-        case 0:
+/* Execute a slot's deferred restart, stop, or play action after its fade. */
+void func_021396f0(u8 *sound, u8 *slot) {
+    switch ((s8)slot[ACS_SOUND_SLOT_ACTION]) {
+        case ACS_SOUND_ACTION_NONE:
             break;
-        case 1: {
-            s32 diff;
+        case ACS_SOUND_ACTION_RESTART: {
+            s32 restartDelay;
             func_02126c00();
-            diff = *(s32 *)(arg0 + 0xbc) - *(s32 *)(arg0 + 0xb0);
-            if (*(s32 *)(arg0 + 0xbc) <= *(s32 *)(arg0 + 0xb0)) {
-                diff = 0;
+            restartDelay = *(s32 *)(sound + ACS_SOUND_RESTART_DELAY) - *(s32 *)(sound + ACS_SOUND_FADE_OUT_DURATION);
+            if (*(s32 *)(sound + ACS_SOUND_RESTART_DELAY) <= *(s32 *)(sound + ACS_SOUND_FADE_OUT_DURATION)) {
+                restartDelay = 0;
             }
-            func_02139450(arg0, arg1, diff, 0);
+            func_02139450(sound, slot, restartDelay, 0);
             func_02126c0c();
-            func_0213937c(arg0, arg0 + 0x30);
+            func_0213937c(sound, sound + ACS_SOUND_COMMAND);
             break;
         }
-        case 2: {
-            void *obj = *(void **)arg1;
-            (*(void (**)(void *))(*(u8 **)obj + 0x20))(obj);
+        case ACS_SOUND_ACTION_STOP: {
+            void *player = *(void **)slot;
+            (*(void (**)(void *))(*(u8 **)player + ACS_SOUND_PLAYER_STOP_METHOD))(player);
             break;
         }
-        case 3: {
-            void *obj = *(void **)arg1;
-            (*(void (**)(void *, s32))(*(u8 **)obj + 0x24))(obj, 1);
+        case ACS_SOUND_ACTION_PLAY: {
+            void *player = *(void **)slot;
+            (*(void (**)(void *, s32))(*(u8 **)player + ACS_SOUND_PLAYER_PLAY_METHOD))(player, 1);
             break;
         }
     }
