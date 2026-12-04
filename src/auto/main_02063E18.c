@@ -1,5 +1,6 @@
 /* 5 functions from 0x020637E4 to 0x02064590 (main), found by ds-decomp. */
 #include "common.h"
+#include "vblank_dispatch.h"
 
 extern u8 *data_021600c4;
 extern u8 **data_02160244;
@@ -42,16 +43,17 @@ s16 func_02063e18(void) {
     return ret;
 }
 
+/* Register the battle entity, actor part synchronization and attachment position tasks. */
 void func_02063e84(void) {
-    data_021600c4 = (u8 *)func_0210c594(0x3c, data_02155c3c);
+    data_021600c4 = (u8 *)heap_alloc_zeroed(BATTLE_FRAME_TASKS_BYTES, data_02155c3c);
     *(void **)(data_021600c4 + 0x0) = (void *)battle_entities_update;
-    *(u32 *)(data_021600c4 + 0x4) = 0x3ed;
+    *(u32 *)(data_021600c4 + 0x4) = BATTLE_ENTITY_UPDATE_PRIORITY;
     func_0210d9e4(data_021600c4);
-    *(void **)(data_021600c4 + 0x14) = (void *)func_02064590;
-    *(u32 *)(data_021600c4 + 0x18) = 0x3fc;
-    func_0210d9e4(data_021600c4 + 0x14);
+    *(void **)(data_021600c4 + BATTLE_FRAME_TASK_BYTES) = (void *)func_02064590;
+    *(u32 *)(data_021600c4 + 0x18) = BATTLE_PART_SYNC_PRIORITY;
+    func_0210d9e4(data_021600c4 + BATTLE_FRAME_TASK_BYTES);
     *(void **)(data_021600c4 + 0x28) = (void *)func_02064a30;
-    *(u32 *)(data_021600c4 + 0x2c) = 0x3e8;
+    *(u32 *)(data_021600c4 + 0x2c) = BATTLE_POSITION_UPDATE_PRIORITY;
     func_0210d9e4(data_021600c4 + 0x28);
 }
 
