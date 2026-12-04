@@ -181,7 +181,6 @@ enum QuadRendererResourceLayout {
     QUAD_MATERIAL_SIZE = 0x2c,
     QUAD_MATERIAL_TEXTURE_RESOURCE = 0xc
 };
-#endif
 /* Intrusive list and scheduler records in the world/field sprite manager. */
 enum FieldSpriteManagerLayout {
     FIELD_SPRITE_MANAGER_UPDATE_TASK = 0x14,
@@ -189,3 +188,4 @@ enum FieldSpriteManagerLayout {
     FIELD_SPRITE_MANAGER_SPRITES = 0x3c,
     FIELD_SPRITE_MANAGER_INSTANCE_LOOKUP = 0x48
 };
+#endif
