@@ -205,56 +205,57 @@ void func_02007ee4(u8 *alarm) {
 extern s32 func_0200808c(u8 *, s32, s32);
 extern void func_02007e0c(u8 *);
 void func_02007f24(void) {
+    /* Dispatch due scanline alarms and reschedule periodic or late alarms. */
     u8 *alarm;
-    u16 dispstat;
-    u16 vcount;
+    u16 displayStatus;
+    u16 scanline;
     u32 frame;
-    s32 check;
-    void (*cb)(void *);
+    s32 alarmStatus;
+    void (*callback)(void *);
 
     func_020059e4(4);
     *(volatile u16 *)0x04000004 &= 0xffdf;
     *(volatile u32 *)((u32)data_027e0000 + 0x3ff8) |= 4;
-    dispstat = *(volatile u16 *)0x04000004;
-    func_020080d8(((((s32)dispstat >> 8) & 0xff) | (((s32)dispstat << 1) & 0x100)) - 1);
+    displayStatus = *(volatile u16 *)0x04000004;
+    func_020080d8(((((s32)displayStatus >> 8) & 0xff) | (((s32)displayStatus << 1) & 0x100)) - 1);
 
-    alarm = *(u8 **)(data_0215d144 + 0xc);
+    alarm = *(u8 **)(data_0215d144 + VALARM_QUEUE_HEAD);
     while (alarm != NULL) {
-        vcount = *(volatile u16 *)0x04000006;
-        frame = func_020080d8(vcount);
-        check = func_0200808c(alarm, frame, vcount);
+        scanline = *(volatile u16 *)0x04000006;
+        frame = func_020080d8(scanline);
+        alarmStatus = func_0200808c(alarm, frame, scanline);
 
-        switch (check) {
-        case 0:
+        switch (alarmStatus) {
+        case VALARM_PENDING:
             func_02007ee4(alarm);
-            vcount = *(volatile u16 *)0x04000006;
-            if (*(s16 *)(alarm + 0x10) != vcount || *(u32 *)(alarm + 0xc) != frame) {
+            scanline = *(volatile u16 *)0x04000006;
+            if (*(s16 *)(alarm + VALARM_SCANLINE) != scanline || *(u32 *)(alarm + VALARM_FRAME) != frame) {
                 return;
             }
             func_020059e4(4);
             *(volatile u16 *)0x04000004 &= 0xffdf;
             func_02005a14(4);
             /* fallthrough */
-        case 1:
-            cb = *(void (**)(void *))alarm;
+        case VALARM_READY:
+            callback = *(void (**)(void *))alarm;
             func_02007e0c(alarm);
             *(u32 *)alarm = 0;
-            if (cb != NULL) {
-                cb(*(void **)(alarm + 4));
+            if (callback != NULL) {
+                callback(*(void **)(alarm + VALARM_ARGUMENT));
             }
-            if (*(u32 *)(alarm + 0x1c) != 0 && *(u32 *)(alarm + 0x24) == 0) {
-                *(void (**)(void *))alarm = cb;
+            if (*(u32 *)(alarm + VALARM_PERIODIC) != 0 && *(u32 *)(alarm + VALARM_CANCELLED) == 0) {
+                *(void (**)(void *))alarm = callback;
                 goto reinsert;
             }
             break;
-        case 2:
+        case VALARM_LATE:
             func_02007e0c(alarm);
         reinsert:
-            *(u32 *)(alarm + 0xc) = *(u32 *)(data_0215d144 + 8) + 1;
+            *(u32 *)(alarm + VALARM_FRAME) = *(u32 *)(data_0215d144 + VALARM_QUEUE_FRAME) + 1;
             func_02007d58(alarm);
             break;
         }
-        alarm = *(u8 **)(data_0215d144 + 0xc);
+        alarm = *(u8 **)(data_0215d144 + VALARM_QUEUE_HEAD);
     }
 }
 
