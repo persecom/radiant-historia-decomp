@@ -3052,6 +3052,17 @@ enum BattleResultsEntryLayout {
     BATTLE_RESULTS_ENTRY_ALPHA = 32
 };
 /* Byte offsets in a party member's animated experience result. */
+/* Shared counters used while showing the level-up transition. */
+enum BattleResultsLevelAnimationLayout {
+    BATTLE_RESULTS_LEVEL_FRAME = 0x69a,
+    BATTLE_RESULTS_LEVEL_PROGRESS = 0x69c,
+    BATTLE_RESULTS_UNK_5A = 0x5a,
+    BATTLE_RESULTS_LEVEL_FRAME_COUNT = 4,
+    BATTLE_RESULTS_LEVEL_PROGRESS_STEP = 32,
+    BATTLE_RESULTS_LEVEL_PROGRESS_MAX = 100,
+    BATTLE_RESULTS_LEVEL_DELAY = 60,
+    BATTLE_RESULTS_PHASE_APPLY_LEVELS = 5
+};
 enum BattleResultsExperienceLayout {
     RESULT_EXP_TOTAL = 4, RESULT_EXP_PENDING = 8, RESULT_EXP_DEFERRED = 12,
     RESULT_LEVEL = 16, RESULT_LEVEL_FLAGS = 18, RESULT_EXP_ANIMATED = 20,
