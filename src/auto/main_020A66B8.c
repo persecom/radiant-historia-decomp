@@ -3,7 +3,8 @@
 typedef UiGridOverlayLayout Table_020a6ed0;
 extern const Table_020a6ed0 data_021435cc;
 extern u8 *data_02160200;
-typedef struct { s16 data[10]; } Unk_020a7194;
+#include "textured_quad.h"
+typedef TexturedQuadCommand Unk_020a7194;
 extern const Unk_020a7194 data_021435a4;
 extern const Unk_020a7194 data_02143590;
 extern const s16 gSinCosTable[];
