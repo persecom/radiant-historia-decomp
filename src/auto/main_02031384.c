@@ -1,5 +1,6 @@
 /* 11 functions from 0x02030878 to 0x02031724 (main), found by ds-decomp. */
 #include "common.h"
+#include "battle_marker_manager.h"
 
 extern u8 **data_02160244;
 extern u32 data_02155c3c;
@@ -119,16 +120,17 @@ void func_02031534(u8 *arg0) {
     }
 }
 
+/* Allocate the battle marker manager, register its callbacks, and initialize its list once. */
 void func_0203157c(void) {
     if (data_0216008c != NULL) {
         return;
     }
-    data_0216008c = func_0210c594(0x38, data_02155c3c);
+    data_0216008c = func_0210c594(BATTLE_MARKER_MANAGER_BYTES, data_02155c3c);
     data_0216008c->unk00 = func_02031724;
-    data_0216008c->unk04 = 0x3ea;
+    data_0216008c->unk04 = BATTLE_MARKER_UPDATE_PRIORITY;
     func_0210d9e4(data_0216008c);
     data_0216008c->unk14 = func_02031658;
-    data_0216008c->unk18 = 0x3ea - 1;
+    data_0216008c->unk18 = BATTLE_MARKER_UPDATE_PRIORITY - 1;
     func_0210db70(&data_0216008c->unk14);
     func_021167ac(&data_0216008c->unk2c, 0);
 }
