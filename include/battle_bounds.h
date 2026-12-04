@@ -47,4 +47,8 @@ enum BattleActionTargetLayout {
     BATTLE_UNIT_PRIMARY_TARGET_FLAG = 0x800
 };
 
+/* Character skill lookup falls back to skill 11 when no party body exists. */
+enum BattleActorSkillLookup {
+    BATTLE_ACTOR_SKILL_FALLBACK = 11
+};
 #endif
