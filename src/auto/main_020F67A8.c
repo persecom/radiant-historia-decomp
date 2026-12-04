@@ -18,7 +18,8 @@ extern u8 data_0215204c[4];
 extern s32 func_021093f0(void *);
 extern void func_02012590(const char *, const char *, ...);
 
-void func_020f67a8(u8 *arg0) {
+void func_020f67a8(u8 *manager) {
+    /* Reset camera, attached UI, state flags, and audio once both transition channels are idle. */
     if (func_02109754(3) != 0) {
         return;
     }
@@ -28,16 +29,16 @@ void func_020f67a8(u8 *arg0) {
         *(u16 *)(data_021600a4 + 0x34) = 0xff;
         *(u16 *)(data_021600a4 + 0x3a) = 0xff;
     }
-    if (*(void **)(arg0 + 0x158) != NULL) {
-        func_020a994c(arg0 + 0x144);
+    if (*(void **)(manager + 0x158) != NULL) {
+        func_020a994c(manager + 0x144);
     }
-    *(u32 *)(arg0 + 0x2c) = 0;
-    *(u32 *)(arg0 + 0x38) &= ~8;
-    *(u32 *)(arg0 + 0x38) &= ~0x1000;
-    *(u32 *)(arg0 + 0x18) &= ~1;
-    *(u32 *)(arg0 + 0x18) &= ~0x100;
-    *(u32 *)(arg0 + 0x18) &= ~0x400;
-    *(u32 *)(arg0 + 0x18) &= ~0x800;
+    *(u32 *)(manager + 0x2c) = 0;
+    *(u32 *)(manager + 0x38) &= ~8;
+    *(u32 *)(manager + 0x38) &= ~0x1000;
+    *(u32 *)(manager + 0x18) &= ~1;
+    *(u32 *)(manager + 0x18) &= ~0x100;
+    *(u32 *)(manager + 0x18) &= ~0x400;
+    *(u32 *)(manager + 0x18) &= ~0x800;
     func_0210d6f4(*(void **)data_02160c74);
     func_0210d828();
     func_0210d648(-1, 0);
