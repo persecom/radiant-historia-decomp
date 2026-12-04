@@ -187,23 +187,24 @@ void func_020bca10(u8 *arg0, void *arg1) {
     }
 }
 
-void func_020bcae4(u8 *arg0, void *arg1) {
-    *(u16 *)(arg0 + 0x0) = func_02092994(arg1, 0);
-    *(u16 *)(arg0 + 0x2) = func_02092994(arg1, 0);
-    *(u16 *)(arg0 + 0x4) = func_02092994(arg1, 0);
-    *(u16 *)(arg0 + 0x6) = func_02092994(arg1, 0);
-    *(u16 *)(arg0 + 0x8) = func_02092994(arg1, 0);
-    *(u16 *)(arg0 + 0xa) = func_02092994(arg1, 0);
-    *(u16 *)(arg0 + 0xc) = func_02092994(arg1, 0);
-    *(u16 *)(arg0 + 0xe) = func_02092994(arg1, 0);
-    arg0[0x19] = func_02092994(arg1, 0);
-    arg0[0x1a] = func_02092994(arg1, 0);
-    arg0[0x1b] = func_02092994(arg1, 0);
-    arg0[0x1c] = func_02092994(arg1, 0);
-    arg0[0x1d] = func_02092994(arg1, 0);
-    arg0[0x1e] = func_02092994(arg1, 0);
-    arg0[0x1f] = func_02092994(arg1, 0);
-    arg0[0x20] = func_02092994(arg1, 0);
+void func_020bcae4(u8 *payload, void *csv) {
+    /* Read the item's eight halfword fields and eight byte fields from CSV. */
+    *(u16 *)(payload + ITEM_CSV_PAYLOAD_HALFWORDS + 0x0) = func_02092994(csv, 0);
+    *(u16 *)(payload + ITEM_CSV_PAYLOAD_HALFWORDS + 0x2) = func_02092994(csv, 0);
+    *(u16 *)(payload + ITEM_CSV_PAYLOAD_HALFWORDS + 0x4) = func_02092994(csv, 0);
+    *(u16 *)(payload + ITEM_CSV_PAYLOAD_HALFWORDS + 0x6) = func_02092994(csv, 0);
+    *(u16 *)(payload + ITEM_CSV_PAYLOAD_HALFWORDS + 0x8) = func_02092994(csv, 0);
+    *(u16 *)(payload + ITEM_CSV_PAYLOAD_HALFWORDS + 0xa) = func_02092994(csv, 0);
+    *(u16 *)(payload + ITEM_CSV_PAYLOAD_HALFWORDS + 0xc) = func_02092994(csv, 0);
+    *(u16 *)(payload + ITEM_CSV_PAYLOAD_HALFWORDS + 0xe) = func_02092994(csv, 0);
+    payload[ITEM_CSV_PAYLOAD_BYTES + 0] = func_02092994(csv, 0);
+    payload[ITEM_CSV_PAYLOAD_BYTES + 1] = func_02092994(csv, 0);
+    payload[ITEM_CSV_PAYLOAD_BYTES + 2] = func_02092994(csv, 0);
+    payload[ITEM_CSV_PAYLOAD_BYTES + 3] = func_02092994(csv, 0);
+    payload[ITEM_CSV_PAYLOAD_BYTES + 4] = func_02092994(csv, 0);
+    payload[ITEM_CSV_PAYLOAD_BYTES + 5] = func_02092994(csv, 0);
+    payload[ITEM_CSV_PAYLOAD_BYTES + 6] = func_02092994(csv, 0);
+    payload[ITEM_CSV_PAYLOAD_BYTES + 7] = func_02092994(csv, 0);
 }
 
 extern void *func_021092d8(void *);
