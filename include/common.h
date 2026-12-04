@@ -75,6 +75,14 @@ enum BattleTextResourceLayout {
     BATTLE_TEXT_ROWS = 2, BATTLE_TEXT_LIST_END = 9
 };
 /* Actor cleanup restores saved ground coordinates before returning to idle. */
+/* Idle selection prioritizes low HP over the alternate stance flag. */
+enum BattleActorIdleSelection {
+    BATTLE_IDLE_AUX_STATE = 0x128, BATTLE_IDLE_AUX_FLAGS = 0x18,
+    BATTLE_IDLE_ALTERNATE_STANCE = 2, BATTLE_IDLE_SUPPRESS_MASK = 0x30,
+    BATTLE_IDLE_UNIT_SIDE = 0, BATTLE_IDLE_LOW_HP_PERCENT = 30,
+    BATTLE_IDLE_LOW_HP_ANIMATION = 7, BATTLE_IDLE_ALTERNATE_ANIMATION = 13,
+    BATTLE_IDLE_RESET_FIELD_F8 = 0xf8
+};
 enum BattleActorIdleResetLayout {
     BATTLE_IDLE_ACTOR_LIST = 0xb8,
     BATTLE_IDLE_POSITION_X = 0, BATTLE_IDLE_POSITION_Z = 8,
