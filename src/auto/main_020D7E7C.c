@@ -254,19 +254,20 @@ void func_020d850c(void) {
     func_021167ac((u8 *)p->unk08 + 0xc, 8);
 }
 
+/* Free both pending battle record lists and their shared list container. */
 void func_020d8558(void) {
     while (data_02160248.unk08->unk00 != NULL) {
-        void *node = data_02160248.unk08->unk00;
-        linked_list_remove(&data_02160248.unk08->unk00, node);
-        if (node != NULL) {
-            func_0210c5dc(node);
+        void *sixValueRecord = data_02160248.unk08->unk00;
+        linked_list_remove(&data_02160248.unk08->unk00, sixValueRecord);
+        if (sixValueRecord != NULL) {
+            func_0210c5dc(sixValueRecord);
         }
     }
     while (data_02160248.unk08->unk0c != NULL) {
-        void *node = data_02160248.unk08->unk0c;
-        linked_list_remove(&data_02160248.unk08->unk0c, node);
-        if (node != NULL) {
-            func_0210c5dc(node);
+        void *fourValueRecord = data_02160248.unk08->unk0c;
+        linked_list_remove(&data_02160248.unk08->unk0c, fourValueRecord);
+        if (fourValueRecord != NULL) {
+            func_0210c5dc(fourValueRecord);
         }
     }
     if (data_02160248.unk08 != NULL) {
