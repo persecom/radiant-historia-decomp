@@ -504,39 +504,40 @@ s32 func_020aaf08(void)
     return 0;
 }
 
-BOOL func_020aaf88(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    s32 v = *arg0 + arg1;
-    *arg0 = v;
-    if (v < arg2) {
-        if (arg4 == 1) {
-            if (arg3 == arg2) {
-                *arg0 = arg2;
+/* Add a step, apply the selected range boundary rule, and report boundary crossing. */
+BOOL func_020aaf88(s32 *value, s32 step, s32 minimum, s32 end, s32 boundaryMode) {
+    s32 next = *value + step;
+    *value = next;
+    if (next < minimum) {
+        if (boundaryMode == RANGE_BOUNDARY_WRAP_TO_END) {
+            if (end == minimum) {
+                *value = minimum;
             } else {
-                v = arg3 - 1;
-                *arg0 = v;
+                next = end - 1;
+                *value = next;
             }
-        } else if (arg4 == 2) {
-            *arg0 = arg3 - (arg2 - v);
+        } else if (boundaryMode == RANGE_BOUNDARY_WRAP_REMAINDER) {
+            *value = end - (minimum - next);
         } else {
-            *arg0 = arg2;
+            *value = minimum;
         }
         return TRUE;
     }
-    if (v < arg3) {
-        goto fail;
+    if (next < end) {
+        goto inRange;
     }
-    if (arg4 == 1) {
-        *arg0 = arg2;
-    } else if (arg4 == 2) {
-        *arg0 = arg2 + (v - arg3);
-    } else if (arg3 == arg2) {
-        *arg0 = arg2;
+    if (boundaryMode == RANGE_BOUNDARY_WRAP_TO_END) {
+        *value = minimum;
+    } else if (boundaryMode == RANGE_BOUNDARY_WRAP_REMAINDER) {
+        *value = minimum + (next - end);
+    } else if (end == minimum) {
+        *value = minimum;
     } else {
-        v = arg3 - 1;
-        *arg0 = v;
+        next = end - 1;
+        *value = next;
     }
     return TRUE;
-fail:
+inRange:
     return FALSE;
 }
 
