@@ -184,28 +184,29 @@ void func_020c31f0(void) {
     } while (*(u16 *)(data_02160090 + 0x50) != 0);
 }
 
-void func_020c3244(u8 arg0) {
-    u8 *node;
-    s8 v = -1;
-    u8 flag;
-    if (*(u16 *)(data_02160090 + 0x5c) == 0) {
+/* Restore staged turns, advancing groups and numbering ranks within each group. */
+void func_020c3244(u8 groupDecrement) {
+    u8 *turn;
+    s8 previousGroup = -1;
+    u8 rank;
+    if (*(u16 *)(data_02160090 + BATTLE_ORDER_STAGED_COUNT) == 0) {
         return;
     }
     do {
-        node = *(u8 **)(data_02160090 + 0x54);
-        node[0] -= arg0;
-        if (v == -1) {
-            flag = 1;
-            v = (s8)node[0];
-        } else if (v != node[0]) {
-            v = (s8)node[0];
-            flag = 1;
+        turn = *(u8 **)(data_02160090 + BATTLE_ORDER_STAGED_LIST);
+        turn[BATTLE_ORDER_GROUP] -= groupDecrement;
+        if (previousGroup == -1) {
+            rank = 1;
+            previousGroup = (s8)turn[BATTLE_ORDER_GROUP];
+        } else if (previousGroup != turn[BATTLE_ORDER_GROUP]) {
+            previousGroup = (s8)turn[BATTLE_ORDER_GROUP];
+            rank = 1;
         }
-        node[1] = flag;
-        flag++;
-        linked_list_remove((void **)(data_02160090 + 0x54), node);
-        func_021167f0((void **)(data_02160090 + 0x48), node);
-    } while (*(u16 *)(data_02160090 + 0x5c) != 0);
+        turn[BATTLE_ORDER_RANK] = rank;
+        rank++;
+        linked_list_remove((void **)(data_02160090 + BATTLE_ORDER_STAGED_LIST), turn);
+        func_021167f0((void **)(data_02160090 + BATTLE_ORDER_ACTIVE_LIST), turn);
+    } while (*(u16 *)(data_02160090 + BATTLE_ORDER_STAGED_COUNT) != 0);
 }
 
 extern void *func_020c2584(void *, s32);
