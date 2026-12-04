@@ -314,24 +314,25 @@ void func_0211cc30(u8 *renderObject, u8 *animation) {
     }
 }
 
-s32 func_0211ccb0(u8 *arg0, u8 *arg1) {
-    u8 *cur;
-    u8 *prev = *(u8 **)arg0;
-    if (prev == NULL) {
+/* Unlink an animation from its chain, clearing its next link when found. */
+s32 func_0211ccb0(u8 *listHead, u8 *animation) {
+    u8 *current;
+    u8 *previous = *(u8 **)listHead;
+    if (previous == NULL) {
         return 0;
     }
-    if (prev == arg1) {
-        *(void **)arg0 = *(void **)(prev + 0x10);
-        *(void **)(arg1 + 0x10) = NULL;
+    if (previous == animation) {
+        *(void **)listHead = *(void **)(previous + RESOURCE_CHAIN_NEXT);
+        *(void **)(animation + RESOURCE_CHAIN_NEXT) = NULL;
         return 1;
     }
-    while ((cur = *(u8 **)(prev + 0x10)) != NULL) {
-        if (cur == arg1) {
-            *(void **)(prev + 0x10) = *(void **)(cur + 0x10);
-            *(void **)(cur + 0x10) = NULL;
+    while ((current = *(u8 **)(previous + RESOURCE_CHAIN_NEXT)) != NULL) {
+        if (current == animation) {
+            *(void **)(previous + RESOURCE_CHAIN_NEXT) = *(void **)(current + RESOURCE_CHAIN_NEXT);
+            *(void **)(current + RESOURCE_CHAIN_NEXT) = NULL;
             return 1;
         }
-        prev = cur;
+        previous = current;
     }
     return 0;
 }
