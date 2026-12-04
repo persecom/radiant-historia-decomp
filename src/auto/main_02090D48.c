@@ -297,22 +297,23 @@ void func_02091814(s16 mode, s16 x, s16 y, s16 width, s16 height, s16 sourceWidt
     *(volatile u32 *)QUAD_GX_POLYGON_ATTR = 0x001F00C0;
 }
 
-void func_02091b38(s32 kind, s16 x, s16 y, s16 dx, s16 dy, s16 z) {
- Unk20 b = data_02141120;
- s16 w, h;
+/* Draw four mirrored corner decorations at the bounds of a rectangular UI region. */
+void func_02091b38(s32 kind, s16 x, s16 y, s16 horizontalSpan, s16 verticalSpan, s16 depth) {
+ Unk20 quad = data_02141120;
+ s16 cornerWidth, cornerHeight;
  func_020a3bbc(0x4d);
- ((s16 *)b.unk)[7]=z;
- if(kind == 1) { ((s16 *)b.unk)[1]=18; h=8; ((s16 *)b.unk)[2]=h; w=7; }
- else { w=17; h=11; ((s16 *)b.unk)[1]=((s16 *)b.unk)[2]=0; }
- ((s16 *)b.unk)[5]=x; ((s16 *)b.unk)[6]=y;
- ((s16 *)b.unk)[3]=w; ((s16 *)b.unk)[4]=h; ((s16 *)b.unk)[8]=w; ((s16 *)b.unk)[9]=h;
- func_021098ac(&b);
- ((s16 *)b.unk)[3]=w; ((s16 *)b.unk)[4]=-h; ((s16 *)b.unk)[8]=w; ((s16 *)b.unk)[9]=h; ((s16 *)b.unk)[5]=x; ((s16 *)b.unk)[6]=y+dy;
- func_021098ac(&b);
- ((s16 *)b.unk)[3]=-w; ((s16 *)b.unk)[4]=h; ((s16 *)b.unk)[8]=w; ((s16 *)b.unk)[9]=h; ((s16 *)b.unk)[5]=x+dx; ((s16 *)b.unk)[6]=y;
- func_021098ac(&b);
- ((s16 *)b.unk)[3]=-w; ((s16 *)b.unk)[4]=-h; ((s16 *)b.unk)[8]=w; ((s16 *)b.unk)[9]=h; ((s16 *)b.unk)[5]=x+dx; ((s16 *)b.unk)[6]=y+dy;
- func_021098ac(&b);
+ ((s16 *)quad.unk)[QUAD_Z]=depth;
+ if(kind == 1) { ((s16 *)quad.unk)[QUAD_SOURCE_X]=18; cornerHeight=8; ((s16 *)quad.unk)[QUAD_SOURCE_Y]=cornerHeight; cornerWidth=7; }
+ else { cornerWidth=17; cornerHeight=11; ((s16 *)quad.unk)[QUAD_SOURCE_X]=((s16 *)quad.unk)[QUAD_SOURCE_Y]=0; }
+ ((s16 *)quad.unk)[QUAD_X]=x; ((s16 *)quad.unk)[QUAD_Y]=y;
+ ((s16 *)quad.unk)[QUAD_SOURCE_WIDTH]=cornerWidth; ((s16 *)quad.unk)[QUAD_SOURCE_HEIGHT]=cornerHeight; ((s16 *)quad.unk)[QUAD_WIDTH]=cornerWidth; ((s16 *)quad.unk)[QUAD_HEIGHT]=cornerHeight;
+ func_021098ac(&quad);
+ ((s16 *)quad.unk)[QUAD_SOURCE_WIDTH]=cornerWidth; ((s16 *)quad.unk)[QUAD_SOURCE_HEIGHT]=-cornerHeight; ((s16 *)quad.unk)[QUAD_WIDTH]=cornerWidth; ((s16 *)quad.unk)[QUAD_HEIGHT]=cornerHeight; ((s16 *)quad.unk)[QUAD_X]=x; ((s16 *)quad.unk)[QUAD_Y]=y+verticalSpan;
+ func_021098ac(&quad);
+ ((s16 *)quad.unk)[QUAD_SOURCE_WIDTH]=-cornerWidth; ((s16 *)quad.unk)[QUAD_SOURCE_HEIGHT]=cornerHeight; ((s16 *)quad.unk)[QUAD_WIDTH]=cornerWidth; ((s16 *)quad.unk)[QUAD_HEIGHT]=cornerHeight; ((s16 *)quad.unk)[QUAD_X]=x+horizontalSpan; ((s16 *)quad.unk)[QUAD_Y]=y;
+ func_021098ac(&quad);
+ ((s16 *)quad.unk)[QUAD_SOURCE_WIDTH]=-cornerWidth; ((s16 *)quad.unk)[QUAD_SOURCE_HEIGHT]=-cornerHeight; ((s16 *)quad.unk)[QUAD_WIDTH]=cornerWidth; ((s16 *)quad.unk)[QUAD_HEIGHT]=cornerHeight; ((s16 *)quad.unk)[QUAD_X]=x+horizontalSpan; ((s16 *)quad.unk)[QUAD_Y]=y+verticalSpan;
+ func_021098ac(&quad);
 }
 
 void func_02091c54(u16 arg0, u16 arg1, u16 arg2) {
