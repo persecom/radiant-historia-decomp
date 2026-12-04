@@ -224,6 +224,14 @@ enum AnimationRotationKeyEncoding {
 };
 
 /* Child 7 slides in, pauses for one second, then accelerates offscreen. */
+/* Composite panel positions preserve each child's offset from the panel origin. */
+enum UiCompositePanelLayout {
+    UI_PANEL_CHILDREN = 0x8c, UI_PANEL_DECORATION = 0x90,
+    UI_PANEL_ORIGIN_X = 0x94, UI_PANEL_ORIGIN_Y = 0x96,
+    UI_PANEL_BASE_X = 0x44, UI_PANEL_BASE_Y = 0x46,
+    UI_PANEL_CHILD_X = 0x3a, UI_PANEL_CHILD_Y = 0x3c,
+    UI_PANEL_DECORATION_X = 0x34, UI_PANEL_DECORATION_Y = 0x36
+};
 enum UiChildSlideLayout {
     UI_CHILD_SLIDE_LIST = 0x4c, UI_CHILD_SLIDE_PHASE = 0x8c,
     UI_CHILD_SLIDE_OFFSET = 0x90, UI_CHILD_SLIDE_CHILD = 7,
