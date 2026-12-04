@@ -49,17 +49,18 @@ s32 func_0205a83c(void) {
 extern void func_02025f84(void *, u16);
 extern void func_020263b4(void *, u16);
 void func_0205a8c8(void) {
-    u8 *cur = *(u8 **)(data_02160a6c + 0x70);
+    /* Decrement unpaused status timers and remove expired effects from each enabled actor. */
+    u8 *actor = *(u8 **)(data_02160a6c + BATTLE_SCENE_ACTORS_70);
 
-    while (cur != NULL) {
-        u8 *sub = *(u8 **)(cur + 0x118);
-        if (*(u32 *)(sub + 0x70) != 0) {
-            u8 *list = *(u8 **)(sub + 0x60);
-            if (*(u16 *)list >= 1) {
-                u8 *node = *(u8 **)(list + 4);
-                while (node != NULL) {
-                    u8 *next = *(u8 **)(node + 0x14);
-                    switch (*(u16 *)node) {
+    while (actor != NULL) {
+        u8 *unit = *(u8 **)(actor + BATTLE_ACTOR_UNIT);
+        if (*(u32 *)(unit + BATTLE_UNIT_STATUS_ENABLED) != 0) {
+            u8 *status_list = *(u8 **)(unit + BATTLE_UNIT_STATUS_LIST);
+            if (*(u16 *)status_list >= 1) {
+                u8 *status = *(u8 **)(status_list + BATTLE_STATUS_LIST_HEAD);
+                while (status != NULL) {
+                    u8 *next_status = *(u8 **)(status + BATTLE_STATUS_NEXT);
+                    switch (*(u16 *)status) {
                     case 0x8c:
                     case 0x8d:
                     case 0x8e:
@@ -72,8 +73,8 @@ void func_0205a8c8(void) {
                     case 0x95:
                     case 0x96:
                     case 0x97:
-                    case 0x98:
-                    case 0x99:
+                    case BATTLE_STATUS_REGENERATE_HP:
+                    case BATTLE_STATUS_REGENERATE_MP:
                     case 0x9a:
                     case 0x9b:
                     case 0x9c:
@@ -85,10 +86,10 @@ void func_0205a8c8(void) {
                     case 0xa5:
                     case 0xad:
                     case 0xae:
-                        if ((node[0xe] & 1) == 0) {
-                            ((s8 *)node)[0xa]--;
-                            if (((s8 *)node)[0xa] <= 0) {
-                                func_02025f84(cur, *(u16 *)node);
+                        if ((status[BATTLE_STATUS_TIMER_FLAGS] & BATTLE_STATUS_TIMER_PAUSED) == 0) {
+                            ((s8 *)status)[BATTLE_STATUS_TURNS]--;
+                            if (((s8 *)status)[BATTLE_STATUS_TURNS] <= 0) {
+                                func_02025f84(actor, *(u16 *)status);
                             }
                         }
                         break;
@@ -98,19 +99,19 @@ void func_0205a8c8(void) {
                     case 0xa7:
                     case 0xa8:
                     case 0xa9:
-                        if ((node[0xe] & 1) == 0) {
-                            ((s8 *)node)[0xa]--;
-                            if (((s8 *)node)[0xa] <= 0) {
-                                func_020263b4(cur, *(u16 *)node);
+                        if ((status[BATTLE_STATUS_TIMER_FLAGS] & BATTLE_STATUS_TIMER_PAUSED) == 0) {
+                            ((s8 *)status)[BATTLE_STATUS_TURNS]--;
+                            if (((s8 *)status)[BATTLE_STATUS_TURNS] <= 0) {
+                                func_020263b4(actor, *(u16 *)status);
                             }
                         }
                         break;
                     }
-                    node = next;
+                    status = next_status;
                 }
             }
         }
-        cur = *(u8 **)(cur + 0x13c);
+        actor = *(u8 **)(actor + BATTLE_ACTOR_NEXT_70);
     }
 }
 
