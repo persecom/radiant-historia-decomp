@@ -936,6 +936,14 @@ enum BattleCellOccupantLayout {
 };
 /* Consecutive action batch and action-list node offsets. */
 /* Field manager owns several intrusive lists; the A0 list owns nested lists. */
+/* Each field manager list stores its nodes' embedded-link offset at initialization. */
+enum FieldManagerInitLayout {
+    FIELD_MANAGER_SIZE = 0xe8,
+    FIELD_MANAGER_LIST_40 = 0x40, FIELD_MANAGER_LIST_4C = 0x4c,
+    FIELD_MANAGER_LIST_58 = 0x58, FIELD_MANAGER_LIST_64 = 0x64,
+    FIELD_MANAGER_LIST_70 = 0x70, FIELD_MANAGER_LIST_7C = 0x7c,
+    FIELD_MANAGER_LIST_D0 = 0xd0
+};
 enum FieldManagerCleanupLayout {
     FIELD_MANAGER_LIST_88 = 136, FIELD_MANAGER_LIST_94 = 148,
     FIELD_MANAGER_NESTED_LISTS = 0xa0, FIELD_MANAGER_LIST_AC = 172,
