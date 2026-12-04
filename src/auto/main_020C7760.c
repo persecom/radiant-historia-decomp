@@ -353,26 +353,31 @@ void func_020c813c(void *arg0) {
     }
 }
 
-s32 func_020c8150(u8 *p) {
-u8 *obj=*(u8 **)(p+0x30);
-u16 duration;
-if(!obj) return 1;
-duration=*(u16 *)(p+0x38);
-++*(u16 *)(p+0x36);
-if(*(u16 *)(p+0x36)>duration) {
-switch(p[0x34]) {
-case 2: ((void (*)(void *,s32))*(void **)(obj+0x20))(obj,0); break;
-case 1: ((void (*)(void *,s32))*(void **)(obj+0x20))(obj,31); break;
-}
-*(void **)(p+0x30)=0;
-*(u16 *)(p+0x36)=0;
-return 2;
-}
-switch(p[0x34]) {
-case 2: ((void (*)(void *,s32))*(void **)(obj+0x20))(obj,(u8)(31-(s32)(31.0f*((float)*(u16 *)(p+0x36)/(float)duration)))); break;
-case 1: { u8 alpha=(s32)(31.0f*((float)*(u16 *)(p+0x36)/(float)duration)); ((void (*)(void *,s32))*(void **)(obj+0x20))(obj,alpha); break; }
-}
-return 0;
+s32 func_020c8150(u8 *fade) {
+    /* Advance the target's alpha fade and detach it once the duration has elapsed. */
+    u8 *target = *(u8 **)(fade + UI_FADE_TARGET);
+    u16 duration;
+    if (!target) return UI_FADE_NO_TARGET;
+    duration = *(u16 *)(fade + UI_FADE_DURATION);
+    ++*(u16 *)(fade + UI_FADE_TICK);
+    if (*(u16 *)(fade + UI_FADE_TICK) > duration) {
+        switch (fade[UI_FADE_MODE]) {
+        case UI_FADE_OUT: ((void (*)(void *, s32))*(void **)(target + UI_FADE_SET_ALPHA))(target, 0); break;
+        case UI_FADE_IN: ((void (*)(void *, s32))*(void **)(target + UI_FADE_SET_ALPHA))(target, UI_FADE_MAX_ALPHA); break;
+        }
+        *(void **)(fade + UI_FADE_TARGET) = 0;
+        *(u16 *)(fade + UI_FADE_TICK) = 0;
+        return UI_FADE_COMPLETE;
+    }
+    switch (fade[UI_FADE_MODE]) {
+    case UI_FADE_OUT: ((void (*)(void *, s32))*(void **)(target + UI_FADE_SET_ALPHA))(target, (u8)(UI_FADE_MAX_ALPHA - (s32)(31.0f * ((float)*(u16 *)(fade + UI_FADE_TICK) / (float)duration)))); break;
+    case UI_FADE_IN: {
+        u8 alpha = (s32)(31.0f * ((float)*(u16 *)(fade + UI_FADE_TICK) / (float)duration));
+        ((void (*)(void *, s32))*(void **)(target + UI_FADE_SET_ALPHA))(target, alpha);
+        break;
+    }
+    }
+    return UI_FADE_RUNNING;
 }
 
 s32 func_020c8268(u8 *arg0) {
