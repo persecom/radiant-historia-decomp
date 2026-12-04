@@ -159,28 +159,29 @@ void func_0205c780(u8 *attacker) {
     }
 }
 
-void func_0205ca14(u8 *arg0) {
- u8 *p=*(u8 **)(arg0+0x128);
- u8 *n;
- u8 *q=*(u8 **)(p+8);
- s32 base, i, count;
- n=func_0205bad4(p);
- base=*(u16 *)(arg0+0x90)*10; i=0; count=0;
- s32 zero=0, one=1;
- while(n) {
- if(func_020dde4c((u16)(i+0x276+base)) == 0) {
- u8 *v=*(u8 **)n;
- if(**(u8 **)(v+0x118)==1) {
- if (!(*(u32 *)(q+8)&1)) func_02060110(v,q,n,one,p);
- else func_02060110(v,q,n,zero,p);
- }
- } else {count++;}
- n=*(u8 **)(n+0x18); i++;
- }
- if(count) return;
- *(u32 *)(p+0x14)=0;
- *(u16 *)(p+0x1e)|=0x100;
- func_020d4eb8(arg0);
+/* Apply hit reactions to targets whose effect actors have finished, then resume the action. */
+void func_0205ca14(u8 *actor) {
+    u8 *action = *(u8 **)(actor + 0x128);
+    u8 *target;
+    u8 *skill = *(u8 **)(action + 8);
+    s32 effectIdBase, targetIndex, pendingCount;
+    target = func_0205bad4(action);
+    effectIdBase = *(u16 *)(actor + 0x90) * 10; targetIndex = 0; pendingCount = 0;
+    s32 zero = 0, one = 1;
+    while (target) {
+        if (func_020dde4c((u16)(targetIndex + 0x276 + effectIdBase)) == 0) {
+            u8 *targetActor = *(u8 **)target;
+            if (**(u8 **)(targetActor + 0x118) == 1) {
+                if (!(*(u32 *)(skill + 8) & 1)) func_02060110(targetActor, skill, target, one, action);
+                else func_02060110(targetActor, skill, target, zero, action);
+            }
+        } else { pendingCount++; }
+        target = *(u8 **)(target + BATTLE_WAIT_TARGET_NEXT); targetIndex++;
+    }
+    if (pendingCount) return;
+    *(u32 *)(action + 0x14) = 0;
+    *(u16 *)(action + 0x1e) |= 0x100;
+    func_020d4eb8(actor);
 }
 
 void func_0205cafc(s32 *arg0) {
