@@ -287,41 +287,42 @@ extern u8 *func_02032c44(void);
 extern void func_021167f0(void *, void *);
 extern void func_02116844(void *, void *);
 extern void func_02116894(void *, void *, void *);
-u8 *func_02031ec8(s32 arg0, s32 arg1, u8 *arg2, s32 arg3, u16 arg4) {
-    u8 *node = func_02032c44();
-    u8 *cur;
-    u16 i;
-    *(s32 *)(node + 0) = arg0;
-    *(s32 *)(node + 4) = arg1;
-    *(u8 **)(node + 8) = arg2;
-    *(u8 **)(node + 0x3c) = arg2;
-    *(s32 *)(node + 0x38) = arg1;
-    *(s32 *)(node + 0x34) = arg0;
-    *(u16 *)(node + 0x4c) = arg4;
-    *(s32 *)(node + 0x48) = arg3;
-    if (arg2 != NULL) {
-        if (arg2[0x14] == 1) {
-            *(u16 *)(node + 0xe) |= 2;
+/* Insert a battle queue entry at the requested zero-based position, retaining its original request. */
+u8 *func_02031ec8(s32 actorAddress, s32 argument, u8 *request, s32 auxiliary, u16 position) {
+    u8 *entry = func_02032c44();
+    u8 *current;
+    u16 index;
+    *(s32 *)(entry + BATTLE_INSERT_ACTOR) = actorAddress;
+    *(s32 *)(entry + BATTLE_INSERT_ARGUMENT) = argument;
+    *(u8 **)(entry + BATTLE_INSERT_REQUEST) = request;
+    *(u8 **)(entry + BATTLE_INSERT_SAVED_REQUEST) = request;
+    *(s32 *)(entry + BATTLE_INSERT_SAVED_ARGUMENT) = argument;
+    *(s32 *)(entry + BATTLE_INSERT_SAVED_ACTOR) = actorAddress;
+    *(u16 *)(entry + BATTLE_INSERT_PRIORITY) = position;
+    *(s32 *)(entry + BATTLE_INSERT_AUXILIARY) = auxiliary;
+    if (request != NULL) {
+        if (request[BATTLE_INSERT_REQUEST_KIND] == 1) {
+            *(u16 *)(entry + BATTLE_INSERT_FLAGS) |= BATTLE_INSERT_SPECIAL_REQUEST;
         }
     }
-    cur = *(u8 **)((u8 *)data_02160090 + 8);
-    i = 0;
-    while (cur != NULL) {
-        if (arg4 == i) {
+    current = *(u8 **)((u8 *)data_02160090 + BATTLE_INSERT_QUEUE_LIST);
+    index = 0;
+    while (current != NULL) {
+        if (position == index) {
             break;
         }
-        i++;
-        cur = *(u8 **)(cur + 0x1c);
+        index++;
+        current = *(u8 **)(current + BATTLE_INSERT_NEXT);
     }
-    if (cur == NULL) {
-        func_021167f0((u8 *)data_02160090 + 8, node);
-    } else if (cur == *(u8 ** volatile)((u8 *)data_02160090 + 8)) {
-        func_02116844((u8 *)data_02160090 + 8, node);
+    if (current == NULL) {
+        func_021167f0((u8 *)data_02160090 + BATTLE_INSERT_QUEUE_LIST, entry);
+    } else if (current == *(u8 ** volatile)((u8 *)data_02160090 + BATTLE_INSERT_QUEUE_LIST)) {
+        func_02116844((u8 *)data_02160090 + BATTLE_INSERT_QUEUE_LIST, entry);
     } else {
-        func_02116894((u8 *)data_02160090 + 8, cur, node);
+        func_02116894((u8 *)data_02160090 + BATTLE_INSERT_QUEUE_LIST, current, entry);
     }
     *(u16 *)data_02160090 += 1;
-    return node;
+    return entry;
 }
 
 void func_02031fbc(s32 arg0, s32 arg1, s32 arg2) {
