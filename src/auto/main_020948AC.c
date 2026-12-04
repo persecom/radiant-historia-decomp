@@ -518,27 +518,28 @@ void func_0209568c(u32 arg0, u16 arg1) {
 
 void func_0209353c(u16, s16, s16);
 void func_02093424(void *, int);
+/* Refresh actor row positions after scrolling and hide rows past the visible range. */
 void func_02095770(void) {
-u8 *p=data_02160110;
-u8 *obj;
-u16 i;
-s32 y;
-u16 count=0;
-y=(*(s16 *)(p+0x78)+*(s16 *)(p+0xc2))*19;
-if (*(s32 *)(p+0x6c)==y && !(*(u16 *)(p+0x72)&0x200) && *(u16 *)(p+0xb4)==0) return;
-*(u16 *)(p+0xb4)=0;
-*(s32 *)(p+0x6c)=y;
-for(i=0;i<24;i++) {
-u8 *node;
-count++;
-node=func_020952f8(i);
-if(node) {
-obj=*(u8 **)(node+8);
-u8 kind=**(u8 **)(**(u8 ***)(node+12)+0x118);
-if(kind==0) func_0209353c(*(u16 *)obj,*(s16 *)(p+0xd4),(s16)(y+i*19+3));
-else if(kind==1) func_0209353c(*(u16 *)obj,*(s16 *)(p+0xd6),(s16)(y+i*19+3));
-if(count>11) func_02093424(obj,0);
-}
-}
+    u8 *hud = data_02160110;
+    u8 *spriteGroup;
+    u16 rowIndex;
+    s32 baseY;
+    u16 rowCount = 0;
+    baseY = (*(s16 *)(hud + ACTOR_ROW_BASE_SCROLL_OFFSET) + *(s16 *)(hud + ACTOR_ROW_SCROLL_ADJUST_OFFSET)) * ACTOR_ROW_HEIGHT;
+    if (*(s32 *)(hud + ACTOR_ROW_CACHED_Y_OFFSET) == baseY && !(*(u16 *)(hud + ACTOR_ROW_LAYOUT_FLAGS_OFFSET) & ACTOR_ROW_FORCE_LAYOUT) && *(u16 *)(hud + ACTOR_ROW_POSITION_DIRTY_OFFSET) == 0) return;
+    *(u16 *)(hud + ACTOR_ROW_POSITION_DIRTY_OFFSET) = 0;
+    *(s32 *)(hud + ACTOR_ROW_CACHED_Y_OFFSET) = baseY;
+    for (rowIndex = 0; rowIndex < ACTOR_ROW_LAYOUT_CAPACITY; rowIndex++) {
+        u8 *row;
+        rowCount++;
+        row = func_020952f8(rowIndex);
+        if (row) {
+            spriteGroup = *(u8 **)(row + 8);
+            u8 actorKind = **(u8 **)(**(u8 ***)(row + 12) + 0x118);
+            if (actorKind == 0) func_0209353c(*(u16 *)spriteGroup, *(s16 *)(hud + ACTOR_ROW_KIND0_X_OFFSET), (s16)(baseY + rowIndex * ACTOR_ROW_HEIGHT + ACTOR_ROW_ICON_Y_OFFSET));
+            else if (actorKind == 1) func_0209353c(*(u16 *)spriteGroup, *(s16 *)(hud + ACTOR_ROW_KIND1_X_OFFSET), (s16)(baseY + rowIndex * ACTOR_ROW_HEIGHT + ACTOR_ROW_ICON_Y_OFFSET));
+            if (rowCount > ACTOR_ROW_VISIBLE_COUNT) func_02093424(spriteGroup, 0);
+        }
+    }
 }
 
