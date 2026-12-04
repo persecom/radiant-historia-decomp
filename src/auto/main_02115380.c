@@ -391,23 +391,24 @@ void *func_02115b7c(void *arg0, void *arg1, s32 arg2) {
 
 #pragma optimization_level 2
 #pragma opt_common_subs off
-void *func_02115be8(void *arg0,void *arg1,s32 arg2) {
-u32 total; u8 *p=func_02115264(arg0); u32 size; void *ctx;
-if(!p) {
-ctx=0;
-if((s32)func_0211519c(arg0,(void *)(data_0216cad0+1),(void *)0x3c,0)!=0x3c)return 0;
-{u32 *hdr = (u32 *)&data_0216cad4; size=hdr[14]*4;}total=size*2;
-if(!arg1)return 0;
-if(arg2)ctx=func_02114f70();
-p=func_0211543c(arg1,total+0x5c,func_02115df0,(u32)ctx,(u32)arg0);
-if(!p)return 0;
-{s32 got=(s32)func_0211519c(arg0,p,(void *)(size+0x3c),0); if(got!=(s32)size+0x3c)return 0;}
-func_02009008(p+0x3c,p+0x3c+*(u32 *)(p+0x38)*4,size);
-func_02008f74(p+0x3c,0,size);
-func_02006da8(p,(void *)(total+0x3c));
-if(arg2)func_0211528c(arg0,p);
-}
-return p;
+/* Load a wave archive's header and offset table, preserving file offsets for deferred wave loads. */
+void *func_02115be8(void *fileId, void *soundHeap, s32 cacheArchive) {
+    u32 totalTableBytes; u8 *waveArchive = func_02115264(fileId); u32 tableBytes; void *archiveContext;
+    if (!waveArchive) {
+        archiveContext = 0;
+        if ((s32)func_0211519c(fileId, (void *)(data_0216cad0 + 1), (void *)SOUND_WAVE_ARCHIVE_HEADER_SIZE, 0) != SOUND_WAVE_ARCHIVE_HEADER_SIZE) return 0;
+        { u32 *header = (u32 *)&data_0216cad4; tableBytes = header[SOUND_WAVE_ARCHIVE_COUNT_WORD] * SOUND_WAVE_ARCHIVE_OFFSET_SIZE; } totalTableBytes = tableBytes * 2;
+        if (!soundHeap) return 0;
+        if (cacheArchive) archiveContext = func_02114f70();
+        waveArchive = func_0211543c(soundHeap, totalTableBytes + SOUND_WAVE_ARCHIVE_ALLOCATION_OVERHEAD, func_02115df0, (u32)archiveContext, (u32)fileId);
+        if (!waveArchive) return 0;
+        { s32 bytesRead = (s32)func_0211519c(fileId, waveArchive, (void *)(tableBytes + SOUND_WAVE_ARCHIVE_HEADER_SIZE), 0); if (bytesRead != (s32)tableBytes + SOUND_WAVE_ARCHIVE_HEADER_SIZE) return 0; }
+        func_02009008(waveArchive + SOUND_WAVE_ARCHIVE_HEADER_SIZE, waveArchive + SOUND_WAVE_ARCHIVE_HEADER_SIZE + *(u32 *)(waveArchive + SOUND_WAVE_ARCHIVE_COUNT) * SOUND_WAVE_ARCHIVE_OFFSET_SIZE, tableBytes);
+        func_02008f74(waveArchive + SOUND_WAVE_ARCHIVE_HEADER_SIZE, 0, tableBytes);
+        func_02006da8(waveArchive, (void *)(totalTableBytes + SOUND_WAVE_ARCHIVE_HEADER_SIZE));
+        if (cacheArchive) func_0211528c(fileId, waveArchive);
+    }
+    return waveArchive;
 }
 #pragma opt_common_subs on
 #pragma optimization_level reset
