@@ -482,37 +482,38 @@ void func_02095374(u32 actorAddress, void *turnEntryPointer, s32 rowIndex, s32 l
 }
 
 extern void *func_02032254(u16);
-void func_0209568c(u32 arg0, u16 arg1) {
-    u8 *node;
+/* Create missing HUD rows from the requested turn-list position onward. */
+void func_0209568c(u32 layoutMode, u16 turnIndex) {
+    ActorRowTurnEntry *entry;
 
-    if (arg0 == 0 || arg0 == 3) {
-        node = (u8 *)func_02032254(arg1);
-        if (node == NULL) {
+    if (layoutMode == ACTOR_ROW_MODE_DEFAULT || layoutMode == ACTOR_ROW_MODE_SHIFTED) {
+        entry = (ActorRowTurnEntry *)func_02032254(turnIndex);
+        if (entry == NULL) {
             return;
         }
         do {
-            if (*(u32 *)(node + 0x14) == 0 && arg1 < 10) {
-                if (arg0 == 3) {
-                    func_02095374(*(u32 *)node, node, arg1, 3);
+            if (entry->row == 0 && turnIndex < ACTOR_ROW_LIST_LIMIT) {
+                if (layoutMode == ACTOR_ROW_MODE_SHIFTED) {
+                    func_02095374(entry->actorAddress, entry, turnIndex, ACTOR_ROW_MODE_SHIFTED);
                 } else {
-                    func_02095374(*(u32 *)node, node, arg1, 0);
+                    func_02095374(entry->actorAddress, entry, turnIndex, ACTOR_ROW_MODE_DEFAULT);
                 }
             }
-            arg1 = (u16)(arg1 + 1);
-            node = *(u8 **)(node + 0x1c);
-        } while (node != NULL);
-    } else if (arg0 == 1) {
-        node = (u8 *)func_02032254(arg1);
-        if (node == NULL) {
+            turnIndex = (u16)(turnIndex + 1);
+            entry = entry->next;
+        } while (entry != NULL);
+    } else if (layoutMode == ACTOR_ROW_MODE_SIDE) {
+        entry = (ActorRowTurnEntry *)func_02032254(turnIndex);
+        if (entry == NULL) {
             return;
         }
         do {
-            if (*(u32 *)(node + 0x14) == 0 && arg1 < 10) {
-                func_02095374(*(u32 *)node, node, arg1, 1);
+            if (entry->row == 0 && turnIndex < ACTOR_ROW_LIST_LIMIT) {
+                func_02095374(entry->actorAddress, entry, turnIndex, ACTOR_ROW_MODE_SIDE);
             }
-            arg1 = (u16)(arg1 + 1);
-            node = *(u8 **)(node + 0x1c);
-        } while (node != NULL);
+            turnIndex = (u16)(turnIndex + 1);
+            entry = entry->next;
+        } while (entry != NULL);
     }
 }
 
