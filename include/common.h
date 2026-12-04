@@ -15,6 +15,15 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* ARM9 sound command batches are sent to ARM7 through FIFO tag 7. */
+enum SoundCommandQueueConstants {
+    SOUND_COMMAND_PENDING_HEAD = 2, SOUND_COMMAND_PENDING_TAIL = 3,
+    SOUND_COMMAND_SEND_INDEX = 6, SOUND_COMMAND_IN_FLIGHT = 7,
+    SOUND_COMMAND_NEXT_TAG = 8, SOUND_COMMAND_QUEUE_LIMIT = 8,
+    SOUND_COMMAND_BLOCK = 1, SOUND_COMMAND_IMMEDIATE = 2,
+    SOUND_COMMAND_FIFO_TAG = 7, SOUND_COMMAND_POOL_BYTES = 0x1800
+};
+
 /* Streaming audio uses planar channel buffers split into callback blocks. */
 enum SoundStreamLayout {
     SOUND_STREAM_FORMAT = 0x28, SOUND_STREAM_FLAGS = 0x2c,
