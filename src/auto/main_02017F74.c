@@ -117,18 +117,19 @@ s32 func_02017f74(s32 base,s32 width,void *reader,void *readerContext,s32 *chara
     return magnitude;
 }
 #pragma opt_lifetimes on
-s32 func_020182e4(const char *str, char **endptr, s32 base) {
- s32 result, chars_scanned, negative, overflow;
- struct { const char *p; s32 n; } isc;
- isc.p=str; isc.n=0;
- result=func_02017f74(base,0x7fffffff,(void *)func_02016c84,&isc,&chars_scanned,&negative,&overflow);
- if(endptr) *endptr=(char *)str+chars_scanned;
+/* Parse a 32-bit unsigned magnitude with optional sign, setting the range error on overflow. */
+s32 func_020182e4(const char *text, char **endPointer, s32 base) {
+ s32 magnitude, charactersScanned, negative, overflow;
+ IntegerStringInput input;
+ input.cursor=text; input.endOfInput=0;
+ magnitude=func_02017f74(base,0x7fffffff,(void *)func_02016c84,&input,&charactersScanned,&negative,&overflow);
+ if(endPointer) *endPointer=(char *)text+charactersScanned;
  if(overflow) {
-  s32 ret = -1;
-  data_02160034=0x22;
-  return ret;
+  s32 overflowResult = -1;
+  data_02160034=INTEGER_RANGE_ERROR;
+  return overflowResult;
  }
- return negative ? -result : result;
+ return negative ? -magnitude : magnitude;
 }
 #pragma opt_propagation on
 /* Parse a signed 32-bit integer and clamp overflow while setting the range error. */
