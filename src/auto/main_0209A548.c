@@ -366,19 +366,20 @@ void func_0209b1c4(void) {
     }
 }
 
+/* After a 30-frame pause, start the experience sound if needed and advance the results phase. */
 void func_0209b2b4(void) {
-    Mgr_0209a548 *mgr = data_02160120;
-    mgr->unk_698++;
-    if (mgr->unk_698 > 30) {
-        s32 found = 0;
-        u8 *node = func_0209ac14();
-        while (node != NULL) {
-            if (*(s32 *)(node + 8) > 0) {
-                found = 1;
+    Mgr_0209a548 *results = data_02160120;
+    results->unk_698++;
+    if (results->unk_698 > 30) {
+        s32 hasPendingExperience = 0;
+        u8 *partyResult = func_0209ac14();
+        while (partyResult != NULL) {
+            if (*(s32 *)(partyResult + RESULT_EXP_PENDING) > 0) {
+                hasPendingExperience = 1;
             }
-            node = *(u8 **)(node + 0x38);
+            partyResult = *(u8 **)(partyResult + RESULT_NEXT);
         }
-        if (found != 0) {
+        if (hasPendingExperience != 0) {
             func_0210d27c(0x99);
         }
         func_0209b194(2);
