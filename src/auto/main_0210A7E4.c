@@ -286,21 +286,22 @@ void *func_0210ad14(void *arg0, s32 arg1, s32 arg2) {
     return p;
 }
 
-s32 func_0210ad88(u32 arg0, u32 *arg1, s32 arg2) {
-    u32 *vram;
-    if ((u32)(arg2 == 0) == 0) {
-        func_02006dc4(arg1[5], arg1[4]);
-        if (arg2 == 1) {
-            vram = func_0210a4b4();
+/* Upload character graphics to the selected OBJ engine and advance its VRAM allocation cursor. */
+s32 func_0210ad88(u32 imageProxy, u32 *characterResource, s32 target) {
+    u32 *vramCursor;
+    if ((u32)(target == CHARACTER_UPLOAD_TEXTURE) == 0) {
+        func_02006dc4(characterResource[CHARACTER_RESOURCE_DATA], characterResource[CHARACTER_RESOURCE_BYTES]);
+        if (target == CHARACTER_UPLOAD_MAIN_OBJ) {
+            vramCursor = func_0210a4b4();
         } else {
-            vram = func_0210a4c0();
+            vramCursor = func_0210a4c0();
         }
-        if (arg1[2] == 0) {
-            func_0211883c(arg1, *vram, arg2, arg0);
+        if (characterResource[CHARACTER_RESOURCE_MAPPING] == 0) {
+            func_0211883c(characterResource, *vramCursor, target, imageProxy);
         } else {
-            func_02118624(arg1, *vram, arg2, arg0);
+            func_02118624(characterResource, *vramCursor, target, imageProxy);
         }
-        *vram += arg1[4];
+        *vramCursor += characterResource[CHARACTER_RESOURCE_BYTES];
     }
     return 1;
 }
