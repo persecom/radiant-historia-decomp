@@ -1005,6 +1005,15 @@ enum ScriptOperator {
     SCRIPT_OPERATOR_LESS_EQUAL = 16
 };
 
+/* Animation objects map model materials to resource tracks with a validity bit. */
+enum MaterialAnimationBindingLayout {
+    MATERIAL_ANIM_RESOURCE = 8, MATERIAL_ANIM_EVALUATOR = 0xc,
+    MATERIAL_ANIM_MATERIAL_COUNT = 0x19, MATERIAL_ANIM_MAP = 0x1a,
+    MATERIAL_ANIM_MAP_VALID = 0x100,
+    MODEL_MATERIAL_OFFSET = 8, MODEL_MATERIAL_COUNT = 0x18,
+    MODEL_MATERIAL_DICT = 4, TEXTURE_PATTERN_ANIM_DICT = 0xc
+};
+
 /* Nitro resource dictionaries use 16-byte names and four-byte Patricia nodes. */
 enum ResourceDictionaryLayout {
     RESOURCE_DICT_COUNT = 1, RESOURCE_DICT_ENTRY_OFFSET = 6,
