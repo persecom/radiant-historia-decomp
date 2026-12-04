@@ -65,49 +65,50 @@ extern u32 func_02111dbc(u8 *, u32);
 extern void func_020c738c(u8 *, s32, s32);
 extern void func_020c83f4(void *, u32, u16, s32);
 extern void func_021115bc(u8 *, u16);
-void func_02111498(u8 *arg0) {
-    u8 *p48 = *(u8 **)(arg0 + 0x48);
-    u32 r4 = 0;
-    u8 *r5;
-    u8 *sub = p48 + 0x30;
-    u32 r7 = 0;
-    u8 *r9;
-    u16 anim;
-    void *v7;
-    u8 *v6;
+void func_02111498(u8 *row) {
+    /* Refresh a list row's label, text resource and selected/disabled frame. */
+    u8 *list = *(u8 **)(row + UI_LIST_ROW_OWNER);
+    u32 textResource = 0;
+    u8 *entry;
+    u8 *style = list + UI_LIST_OWNER_STYLE;
+    u32 disabledIndex = 0;
+    u8 *labelWidget;
+    u16 animationId;
+    void *textWidget;
+    u8 *extraWidget;
 
-    r5 = func_02111d7c(p48, *(u16 *)(arg0 + 0x3a));
-    if (r5 != NULL) {
-        r4 = func_02111dbc(p48, *(u16 *)(r5 + 4));
+    entry = func_02111d7c(list, *(u16 *)(row + UI_LIST_ROW_ENTRY_ID));
+    if (entry != NULL) {
+        textResource = func_02111dbc(list, *(u16 *)(entry + UI_LIST_ENTRY_RESOURCE_INDEX));
     }
 
-    r9 = ui_child_list_get(*(void **)(arg0 + 0x30), 1);
-    if (r5 != NULL) {
-        func_020c738c(r9, 0, 1);
-        *(u16 *)(r9 + 0x4c) = *(u16 *)(r5 + 2);
+    labelWidget = ui_child_list_get(*(void **)(row + UI_LIST_ROW_CHILDREN), 1);
+    if (entry != NULL) {
+        func_020c738c(labelWidget, 0, UI_WIDGET_FLAG_BIT0);
+        *(u16 *)(labelWidget + UI_LIST_ROW_LABEL_ID) = *(u16 *)(entry + UI_LIST_ENTRY_TEXT_ID);
     } else {
-        func_020c738c(r9, 1, 1);
+        func_020c738c(labelWidget, 1, UI_WIDGET_FLAG_BIT0);
     }
 
-    if (r5 != NULL && (r5[6] & 1)) {
-        r7 = 1;
+    if (entry != NULL && (entry[UI_LIST_ENTRY_FLAGS] & UI_LIST_ENTRY_DISABLED)) {
+        disabledIndex = 1;
     }
 
-    if (*(u16 *)(arg0 + 0x3c) != 0) {
-        anim = ((u16 *)(sub + 0x1a))[r7];
+    if (*(u16 *)(row + UI_LIST_ROW_SELECTED) != 0) {
+        animationId = ((u16 *)(style + UI_LIST_STYLE_SELECTED_FRAMES))[disabledIndex];
     } else {
-        anim = ((u16 *)(sub + 0x1e))[r7];
+        animationId = ((u16 *)(style + UI_LIST_STYLE_NORMAL_FRAMES))[disabledIndex];
     }
-    func_021115bc(arg0, anim);
+    func_021115bc(row, animationId);
 
-    v7 = ui_child_list_get(*(void **)(arg0 + 0x30), 2);
-    if (r5 == NULL) {
+    textWidget = ui_child_list_get(*(void **)(row + UI_LIST_ROW_CHILDREN), 2);
+    if (entry == NULL) {
         return;
     }
 
-    v6 = ui_child_list_get(*(void **)(arg0 + 0x30), 3);
-    func_020c83f4(v7, r4, *(u16 *)(r5 + 2), 0);
-    func_020c738c(v6, 1, 1);
+    extraWidget = ui_child_list_get(*(void **)(row + UI_LIST_ROW_CHILDREN), 3);
+    func_020c83f4(textWidget, textResource, *(u16 *)(entry + UI_LIST_ENTRY_TEXT_ID), 0);
+    func_020c738c(extraWidget, 1, UI_WIDGET_FLAG_BIT0);
 }
 
 void func_02111594(void) {
