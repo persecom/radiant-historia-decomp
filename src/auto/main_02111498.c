@@ -295,18 +295,19 @@ void func_02111a28(u8 *arg0, s32 arg1) {
     func_0211192c(arg0, *(s16 *)(arg0 + 0x44), arg1);
 }
 
-void func_02111a3c(u8 *arg0, u8 arg1) {
-    u32 count = func_020c9c34(*(void **)(arg0 + 0x34));
-    u16 i;
-    u8 *obj;
+/* Change list depth while preserving each visible row and scroll widget's depth offset. */
+void func_02111a3c(u8 *list, u8 depth) {
+    u32 rowCount = func_020c9c34(*(void **)(list + UI_LIST_VISIBLE_ROWS));
+    u16 rowIndex;
+    u8 *child;
 
-    for (i = 0; i < count; i++) {
-        obj = ui_child_list_get(*(void **)(arg0 + 0x34), i);
-        ((void (*)(u8 *, u8))*(void **)(obj + 0x1c))(obj, (u8)(arg1 + (obj[0x38] - arg0[0x48])));
+    for (rowIndex = 0; rowIndex < rowCount; rowIndex++) {
+        child = ui_child_list_get(*(void **)(list + UI_LIST_VISIBLE_ROWS), rowIndex);
+        ((void (*)(u8 *, u8))*(void **)(child + UI_LIST_CHILD_SET_DEPTH))(child, (u8)(depth + (child[UI_LIST_CHILD_DEPTH] - list[UI_LIST_DEPTH])));
     }
-    obj = *(u8 **)(arg0 + 0x6c);
-    ((void (*)(u8 *, u8))*(void **)(obj + 0x1c))(obj, (u8)(arg1 + (obj[0x38] - arg0[0x48])));
-    arg0[0x48] = arg1;
+    child = *(u8 **)(list + UI_LIST_SCROLL_WIDGET);
+    ((void (*)(u8 *, u8))*(void **)(child + UI_LIST_CHILD_SET_DEPTH))(child, (u8)(depth + (child[UI_LIST_CHILD_DEPTH] - list[UI_LIST_DEPTH])));
+    list[UI_LIST_DEPTH] = depth;
 }
 
 void func_02111ac0(u8 *arg0, u16 arg1, u16 arg2, u16 arg3, u16 arg4) {
