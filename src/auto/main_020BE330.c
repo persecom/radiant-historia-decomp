@@ -1,5 +1,6 @@
 /* 37 functions from 0x020BE330 to 0x020BF330 (main), found by ds-decomp. */
 #include "common.h"
+#include "camera_motion.h"
 typedef BattleUiTexturedQuad Unk_020be490;
 extern const Unk_020be490 data_02143db8;
 extern void func_020a9ebc(s16 *,s16 *);
@@ -202,11 +203,12 @@ void func_020be844(void) {
     data_0216020c = NULL;
 }
 
+/* Reset camera projection and position, then apply the initial yaw-based offset. */
 void func_020be874(void) {
-u8 *p;
-s32 idx;
-s16 cs,sn;
-gCameraYaw=0x8000;
+u8 *cameraState;
+s32 trigIndex;
+s16 yawCosine,yawSine;
+gCameraYaw=CAMERA_HALF_TURN;
 data_02151fca=0xccc;
 data_02151fcc=0x200000;
 data_02155984=data_02162360;
@@ -215,18 +217,18 @@ data_02155984[1]=0xff0;
 data_02155984=data_0216242c;
 data_02155984[0]=0x165;
 data_02155984[1]=0xff0;
-p=data_0216020c;
-*(s32 *)(p+0xc)=0x200000;
-*(s32 *)(p+0x10)=0;
-*(s32 *)(p+0x14)=0x200000;
+cameraState=data_0216020c;
+*(s32 *)(cameraState+0xc)=0x200000;
+*(s32 *)(cameraState+0x10)=0;
+*(s32 *)(cameraState+0x14)=0x200000;
 *(s32 *)(data_0216020c+0x84)=32;
 *(s32 *)(data_0216020c+0x80)=180;
 *(s16 *)(data_0216020c+0x8e)=1024;
-idx=(gCameraYaw>>4)*2;
-cs=gSinCosTable[idx+1];
-sn=gSinCosTable[idx];
-*(s32 *)(data_0216020c+0xc)=*(s16 *)(data_0216020c+0x8e)*cs;
-*(s32 *)(data_0216020c+0x14)=*(s16 *)(data_0216020c+0x8e)*sn;
+trigIndex=(gCameraYaw>>4)*2;
+yawCosine=gSinCosTable[trigIndex+1];
+yawSine=gSinCosTable[trigIndex];
+*(s32 *)(data_0216020c+0xc)=*(s16 *)(data_0216020c+0x8e)*yawCosine;
+*(s32 *)(data_0216020c+0x14)=*(s16 *)(data_0216020c+0x8e)*yawSine;
 *(s32 *)(data_0216020c+0)=0xc4000;
 *(s32 *)(data_0216020c+4)=0;
 *(s32 *)(data_0216020c+8)=0x90000;
