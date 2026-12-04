@@ -87,31 +87,32 @@ u8 *func_0202c5a0(u8 *arg0) {
     return NULL;
 }
 
-s32 func_0202c5d8(u8 *arg0) {
-    u8 *p118;
-    u8 x;
-    u8 *p128;
-    s8 *pidx;
-    s8 idx;
-    u8 *sub;
-    u8 i;
-    u8 *node;
-    if (arg0 == NULL) goto fail;
-    p118 = *(u8 **)(arg0 + 0x118);
-    x = *p118;
-    if (x == 0) return 1;
-    if (x != 1) goto fail;
-    p128 = *(u8 **)(arg0 + 0x128);
-    pidx = *(s8 **)(p128 + 0x54);
-    idx = *pidx;
-    i = 0;
-    sub = *(u8 **)((u8 *)data_02160244 + idx * 4 + 8);
-    sub = *(u8 **)(sub + 0x10);
-    while (sub != NULL) {
-        node = *(u8 **)sub;
-        if (node == arg0) return i;
-        sub = *(u8 **)(sub + 0xc);
-        i++;
+s32 func_0202c5d8(u8 *actor) {
+    u8 *unitData;
+    u8 unitKind;
+    u8 *actorState;
+    s8 *cellIndexPtr;
+    s8 cellIndex;
+    u8 *occupantLink;
+    u8 occupantIndex;
+    u8 *occupant;
+    /* Return the actor's index in its cell's occupant list; kind zero uses index one. */
+    if (actor == NULL) goto fail;
+    unitData = *(u8 **)(actor + BATTLE_ACTOR_UNIT);
+    unitKind = *unitData;
+    if (unitKind == 0) return 1;
+    if (unitKind != 1) goto fail;
+    actorState = *(u8 **)(actor + BATTLE_FOOTPRINT_ACTOR_STATE);
+    cellIndexPtr = *(s8 **)(actorState + BATTLE_FOOTPRINT_STATE);
+    cellIndex = *cellIndexPtr;
+    occupantIndex = 0;
+    occupantLink = *(u8 **)((u8 *)data_02160244 + cellIndex * 4 + BATTLE_GRID_CELL_TABLE);
+    occupantLink = *(u8 **)(occupantLink + BATTLE_CELL_OCCUPANT_LIST);
+    while (occupantLink != NULL) {
+        occupant = *(u8 **)occupantLink;
+        if (occupant == actor) return occupantIndex;
+        occupantLink = *(u8 **)(occupantLink + BATTLE_OCCUPANT_NEXT);
+        occupantIndex++;
     }
 fail:
     return -1;
