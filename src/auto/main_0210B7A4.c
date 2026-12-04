@@ -426,18 +426,19 @@ s32 func_0210c0e8(Vec *arg0, Vec *arg1, Vec *arg2, Vec *arg3, Vec *arg4) {
 }
 #pragma pop
 extern void func_0210c094(void *, void *, void *, void *);
-s32 func_0210c1dc(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
-    s32 vec[3];
-    func_0210c094(arg3, arg0, arg1, vec);
-    if (func_02002158(vec, arg4) < 0) {
+/* Test whether the point lies inside all three oriented triangle edges using the supplied normal. */
+s32 func_0210c1dc(void *vertexA, void *vertexB, void *vertexC, void *point, void *normal) {
+    s32 edgeCross[3];
+    func_0210c094(point, vertexA, vertexB, edgeCross);
+    if (func_02002158(edgeCross, normal) < 0) {
         return 0;
     }
-    func_0210c094(arg3, arg1, arg2, vec);
-    if (func_02002158(vec, arg4) < 0) {
+    func_0210c094(point, vertexB, vertexC, edgeCross);
+    if (func_02002158(edgeCross, normal) < 0) {
         return 0;
     }
-    func_0210c094(arg3, arg2, arg0, vec);
-    if (func_02002158(vec, arg4) >= 0) {
+    func_0210c094(point, vertexC, vertexA, edgeCross);
+    if (func_02002158(edgeCross, normal) >= 0) {
         return 1;
     }
     return 0;
