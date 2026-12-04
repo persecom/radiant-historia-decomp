@@ -1,5 +1,6 @@
 /* 36 functions from 0x0200F244 to 0x020101F8 (main), found by ds-decomp. */
 #include "common.h"
+#include "card_rom_read.h"
 
 extern u32 data_0215f0a0[4];
 extern void func_0200fa74(void *, s32);
