@@ -498,23 +498,24 @@ u32 func_020444a0(u32 messageId) {
 }
 
 void func_02044568(void) {
-    u8 *r5 = func_020f0aa4();
-    u8 *r6 = *(u8 **)r5;
-    *(s32 *)(r5 + 0x24) -= 0x6000;
-    if (*(s32 *)(r5 + 0x24) < -0x76000) {
-        *(s32 *)(r5 + 0x24) = -0x76000;
-        *(u8 *)(*(u8 **)(data_021600a8 + 4) + 0x368) = 0;
-        func_02047820((u16)*(s32 *)(r5 + 0x2c));
+    /* Lower the model each frame, then remove its actor and finish the object action at the limit. */
+    u8 *motion = func_020f0aa4();
+    u8 *model = *(u8 **)motion;
+    *(s32 *)(motion + 0x24) -= 0x6000;
+    if (*(s32 *)(motion + 0x24) < -0x76000) {
+        *(s32 *)(motion + 0x24) = -0x76000;
+        *(u8 *)(*(u8 **)(data_021600a8 + 4) + FIELD_CONTROLLER_OBJECT_ACTION) = 0;
+        func_02047820((u16)*(s32 *)(motion + 0x2c));
         func_02047490();
-        *(u32 *)(*(u8 **)(*(u8 **)(data_021600a8 + 4) + 0x68) + 0xac) &= ~0x800;
-        *(u16 *)(*(u8 **)(*(u8 **)(*(u8 **)(data_021600a8 + 4) + 0x68) + 0xb0) + 4) = 0;
+        *(u32 *)(*(u8 **)(*(u8 **)(data_021600a8 + 4) + FIELD_CONTROLLER_PLAYER) + 0xac) &= ~0x800;
+        *(u16 *)(*(u8 **)(*(u8 **)(*(u8 **)(data_021600a8 + 4) + FIELD_CONTROLLER_PLAYER) + 0xb0) + 4) = 0;
         func_0210d568(0x33);
         *(u8 *)(*(u8 **)(data_021600a8 + 4) + 0x8de) = 0;
     }
-    *(s32 *)(r6 + 0x6c) = *(s32 *)(r5 + 0x20);
-    *(s32 *)(r6 + 0x70) = *(s32 *)(r5 + 0x24);
-    *(s32 *)(r6 + 0x74) = *(s32 *)(r5 + 0x28);
-    *(u32 *)(r6 + 0xf4) = 1;
+    *(s32 *)(model + 0x6c) = *(s32 *)(motion + 0x20);
+    *(s32 *)(model + 0x70) = *(s32 *)(motion + 0x24);
+    *(s32 *)(model + 0x74) = *(s32 *)(motion + 0x28);
+    *(u32 *)(model + 0xf4) = 1;
 }
 
 /* Update a field choice window, wrapping left/right and committing confirm or cancel. */
