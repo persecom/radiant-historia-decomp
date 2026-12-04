@@ -3,6 +3,15 @@
 #ifndef COMMON_H
 #define COMMON_H
 
+/* Ratio meter drawn from the current and maximum values of an attached record. */
+enum RatioBarLayout {
+    RATIO_BAR_RECORD = 0x118,
+    RATIO_BAR_CURRENT = 4,
+    RATIO_BAR_MAXIMUM = 8,
+    RATIO_BAR_TEXTURE = 0x20,
+    RATIO_BAR_FILL_WIDTH = 192
+};
+
 /* Command-panel entrance animation uses one shared 20.12 offset, decayed per widget. */
 enum BattleCommandSlideConstants {
     BATTLE_COMMAND_SLIDE_OFFSET = 0x5c,
