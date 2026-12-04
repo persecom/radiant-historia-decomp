@@ -403,27 +403,28 @@ s32 func_02136b08(void *arg0, void *arg1) {
     return ret;
 }
 
-int func_02136b34(void *arg0, void *arg1) {
-    s32 i;
-    u32 *p;
-    for (i = 0; i < 6; i++) {
-        if (data_02175c64[i][1] == 0) {
+int func_02136b34(void *data, void *byteCount) {
+    /* Allocate a memory-backed stream and reset its available bytes and read offset. */
+    s32 slotIndex;
+    u32 *stream;
+    for (slotIndex = 0; slotIndex < MEMORY_STREAM_SLOT_COUNT; slotIndex++) {
+        if (data_02175c64[slotIndex][MEMORY_STREAM_ALLOCATED] == 0) {
             break;
         }
     }
-    if (i == 6) {
+    if (slotIndex == MEMORY_STREAM_SLOT_COUNT) {
         return 0;
     }
-    p = data_02175c64[i];
-    p[1] = 1;
-    p[0] = (u32)data_0215beb0;
-    p[5] = (u32)arg0;
-    p[6] = (u32)arg1;
-    p[2] = (u32)data_02145ae8;
-    p[7] = (u32)func_021369cc;
-    p[8] = (u32)p;
-    func_02136d54(p);
-    return (int)p;
+    stream = data_02175c64[slotIndex];
+    stream[MEMORY_STREAM_ALLOCATED] = 1;
+    stream[MEMORY_STREAM_VTABLE] = (u32)data_0215beb0;
+    stream[MEMORY_STREAM_BASE] = (u32)data;
+    stream[MEMORY_STREAM_SIZE] = (u32)byteCount;
+    stream[MEMORY_STREAM_INTERFACE_ID] = (u32)data_02145ae8;
+    stream[MEMORY_STREAM_ERROR_CALLBACK] = (u32)func_021369cc;
+    stream[MEMORY_STREAM_ERROR_CONTEXT] = (u32)stream;
+    func_02136d54(stream);
+    return (int)stream;
 }
 
 extern void func_02136be4(void *);
