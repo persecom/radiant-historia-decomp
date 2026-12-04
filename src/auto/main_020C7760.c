@@ -1,6 +1,7 @@
 /* 38 functions from 0x020C7408 to 0x020C83F4 (main), found by ds-decomp. */
 #include "common.h"
 #include "ui_widget_slices.h"
+#include "sprite_manager.h"
 /* 28-byte geometry block at widget+0x30 (copied wholesale to slice children). */
 struct UiWidgetGeomBlk { u32 words[7]; };
 #define Copy28_020c7930 UiWidgetGeomBlk
@@ -42,17 +43,18 @@ extern void func_020c8640(void *, s32);
 extern void func_0210dba0(void *);
 
 #pragma opt_propagation off
-s32 func_020c7760(u8 *arg0, s32 arg1, s32 arg2) {
-    u8 *obj = *(u8 **)(arg0 + 0x30);
-    u8 *sub = *(u8 **)(obj + 4);
-    s32 b = 0x2000 - *(s32 *)(sub + 0x20);
-    s32 c = 0x2000 - *(s32 *)(sub + 0x24);
-    s32 q = _s32_div_f(*(s32 *)(obj + 0x14) << 12, b);
-    s32 q2;
-    arg1 = (s16)(arg1 - q / 2);
-    q2 = _s32_div_f(*(s32 *)(obj + 0x18) << 12, c);
-    *(s32 *)(obj + 8) = arg1;
-    *(s32 *)(*(u8 **)(arg0 + 0x30) + 0xc) = (s16)(arg2 - q2 / 2);
+s32 func_020c7760(u8 *widget, s32 centerX, s32 centerY) {
+    u8 *sprite = *(u8 **)(widget + UI_CURSOR_SPRITE);
+    u8 *affine = *(u8 **)(sprite + SPRITE_AFFINE);
+    s32 scaleDivisorX = 2 * SPRITE_AFFINE_UNIT_SCALE - *(s32 *)(affine + SPRITE_AFFINE_SCALE_X);
+    s32 scaleDivisorY = 2 * SPRITE_AFFINE_UNIT_SCALE - *(s32 *)(affine + SPRITE_AFFINE_SCALE_Y);
+    s32 scaledWidth = _s32_div_f(*(s32 *)(sprite + SPRITE_WIDTH_WORD * 4) << 12, scaleDivisorX);
+    s32 scaledHeight;
+    /* Position the cursor sprite around the requested center using its affine scale. */
+    centerX = (s16)(centerX - scaledWidth / 2);
+    scaledHeight = _s32_div_f(*(s32 *)(sprite + SPRITE_HEIGHT_WORD * 4) << 12, scaleDivisorY);
+    *(s32 *)(sprite + SPRITE_X) = centerX;
+    *(s32 *)(*(u8 **)(widget + UI_CURSOR_SPRITE) + SPRITE_Y) = (s16)(centerY - scaledHeight / 2);
     return 0;
 }
 #pragma opt_propagation on
