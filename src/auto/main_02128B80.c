@@ -436,33 +436,34 @@ void func_02129624(void) {
     __clear(data_0217348c, 240);
 }
 
+/* Reserve an ADX decode job and initialize its predictor coefficients and sample history. */
 u8 *func_0212965c(void) {
-    s32 i;
-    for (i = 0; i < 4; i++) {
-        if (*(u32 *)((u8 *)data_0217348c + i * 0x3c) == 0) {
+    s32 slot;
+    for (slot = 0; slot < 4; slot++) {
+        if (*(u32 *)((u8 *)data_0217348c + slot * 0x3c) == 0) {
             break;
         }
     }
-    if (i == 4) {
+    if (slot == 4) {
         return 0;
     }
     {
-        u8 *e = (u8 *)data_0217348c + i * 0x3c;
-        func_02013878(e, 0, 0x3c);
-        *(u32 *)((u8 *)data_0217348c + i * 0x3c) = 1;
-        *(u32 *)(e + 4) = i;
-        *(u32 *)(e + 8) = 0;
-        *(u32 *)(e + 0xc) = 0;
-        func_0212b3f8(0x1f4, 0xac44, e + 0x30, e + 0x32);
-        *(u8 *)(e + 0x28) = 0;
-        *(u8 *)(e + 0x29) = 0;
-        *(u8 *)(e + 0x2a) = 0;
-        *(u8 *)(e + 0x2b) = 0;
-        *(u8 *)(e + 0x2c) = 0;
-        *(u8 *)(e + 0x2d) = 0;
-        *(u8 *)(e + 0x2e) = 0;
-        *(u8 *)(e + 0x2f) = 0;
-        return e;
+        u8 *job = (u8 *)data_0217348c + slot * 0x3c;
+        func_02013878(job, 0, 0x3c);
+        *(u32 *)((u8 *)data_0217348c + slot * 0x3c) = 1;
+        *(u32 *)(job + 4) = slot;
+        *(u32 *)(job + 8) = 0;
+        *(u32 *)(job + ADX_JOB_STATE) = 0;
+        func_0212b3f8(0x1f4, 0xac44, job + ADX_JOB_COEF1, job + ADX_JOB_COEF2);
+        *(u8 *)(job + ADX_JOB_HISTORY_LEFT) = 0;
+        *(u8 *)(job + ADX_JOB_HISTORY_LEFT + 1) = 0;
+        *(u8 *)(job + ADX_JOB_HISTORY_LEFT + 2) = 0;
+        *(u8 *)(job + ADX_JOB_HISTORY_LEFT + 3) = 0;
+        *(u8 *)(job + ADX_JOB_HISTORY_RIGHT) = 0;
+        *(u8 *)(job + ADX_JOB_HISTORY_RIGHT + 1) = 0;
+        *(u8 *)(job + ADX_JOB_HISTORY_RIGHT + 2) = 0;
+        *(u8 *)(job + ADX_JOB_HISTORY_RIGHT + 3) = 0;
+        return job;
     }
 }
 
