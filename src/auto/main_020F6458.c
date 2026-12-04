@@ -60,25 +60,26 @@ s32 func_020f6458(void) {
     return SCRIPT_OPERATOR_NONE;
 }
 
-void func_020f6614(s32 *p, u32 op, s32 v) {
-s32 *ctx = *(s32 **)(data_021626e8[0] + 0x10);
-switch(op) {
-case 1: *p += v; break;
-case 2: *p -= v; break;
-case 3: *p *= v; break;
-case 4: *p /= v; break;
-case 5: *p %= v; break;
-case 6: *p = v; break;
-case 7: *p &= v; break;
-case 8: *p |= v; break;
-case 9: *p ^= v; break;
-case 10: *p = ~v; break;
-case 11: ctx[0x49] = *p == v; break;
-case 12: ctx[0x49] = *p != v; break;
-case 13: ctx[0x49] = *p > v; break;
-case 14: ctx[0x49] = *p >= v; break;
-case 15: ctx[0x49] = *p < v; break;
-case 16: ctx[0x49] = *p <= v; break;
+/* Apply an expression operator; comparisons store their result in the script accumulator. */
+void func_020f6614(s32 *destination, u32 operator, s32 operand) {
+s32 *script_variables = *(s32 **)(data_021626e8[0] + 0x10);
+switch(operator) {
+case SCRIPT_OPERATOR_ADD: *destination += operand; break;
+case SCRIPT_OPERATOR_SUBTRACT: *destination -= operand; break;
+case SCRIPT_OPERATOR_MULTIPLY: *destination *= operand; break;
+case SCRIPT_OPERATOR_DIVIDE: *destination /= operand; break;
+case SCRIPT_OPERATOR_REMAINDER: *destination %= operand; break;
+case SCRIPT_OPERATOR_ASSIGN: *destination = operand; break;
+case SCRIPT_OPERATOR_AND: *destination &= operand; break;
+case SCRIPT_OPERATOR_OR: *destination |= operand; break;
+case SCRIPT_OPERATOR_XOR: *destination ^= operand; break;
+case SCRIPT_OPERATOR_COMPLEMENT: *destination = ~operand; break;
+case SCRIPT_OPERATOR_EQUAL: script_variables[SCRIPT_OPERAND_ACCUMULATOR / sizeof(s32)] = *destination == operand; break;
+case SCRIPT_OPERATOR_NOT_EQUAL: script_variables[SCRIPT_OPERAND_ACCUMULATOR / sizeof(s32)] = *destination != operand; break;
+case SCRIPT_OPERATOR_GREATER: script_variables[SCRIPT_OPERAND_ACCUMULATOR / sizeof(s32)] = *destination > operand; break;
+case SCRIPT_OPERATOR_GREATER_EQUAL: script_variables[SCRIPT_OPERAND_ACCUMULATOR / sizeof(s32)] = *destination >= operand; break;
+case SCRIPT_OPERATOR_LESS: script_variables[SCRIPT_OPERAND_ACCUMULATOR / sizeof(s32)] = *destination < operand; break;
+case SCRIPT_OPERATOR_LESS_EQUAL: script_variables[SCRIPT_OPERAND_ACCUMULATOR / sizeof(s32)] = *destination <= operand; break;
 }
 }
 
