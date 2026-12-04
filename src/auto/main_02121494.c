@@ -184,46 +184,47 @@ void func_02121494(u8 *animation, u32 nodeIndex, u32 frameFx12, u8 *result) {
     ((void (*)(void *, void *, u32, s32))(*(void **)(data_02170460 + 0xe8)))(result, &scale, *(u32 *)data_02170460, (*(u32 *)result & 1) ? 4 : 0);
 }
 
-void func_021217e8(s32 *out, s32 pos, u32 *desc, u8 *data) {
- s32 index = pos >> 12;
- u8 *p = data + desc[1];
- u32 flags = desc[0];
- u32 end, rem; s32 other;
- if (!(flags & 0xc0000000)) goto direct;
+/* Sample one translation component at an integer frame, interpolating sparse keys. */
+void func_021217e8(s32 *out, s32 frameFx12, u32 *track, u8 *animation) {
+ s32 sampleIndex = frameFx12 >> 12;
+ u8 *samples = animation + track[JOINT_TRACK_DATA_OFFSET_WORD];
+ u32 flags = track[JOINT_TRACK_FLAGS_WORD];
+ u32 lastSampledFrame, frameRemainder; s32 weightedSampleIndex;
+ if (!(flags & ANIMATION_TRACK_STEP_MASK)) goto direct;
  {
-  end = (flags & 0x1fff0000) >> 16;
-  if (flags & 0x40000000) {
-   if (index & 1) {
-    if ((u32)index > end) {index = (end >> 1) + 1; goto direct;}
-    index = (u32)index >> 1; goto half;
+  lastSampledFrame = (flags & ANIMATION_TRACK_LAST_FRAME_MASK) >> 16;
+  if (flags & ANIMATION_TRACK_STEP_2) {
+   if (sampleIndex & 1) {
+    if ((u32)sampleIndex > lastSampledFrame) {sampleIndex = (lastSampledFrame >> 1) + 1; goto direct;}
+    sampleIndex = (u32)sampleIndex >> 1; goto half;
    }
-   index = (u32)index >> 1; goto direct;
+   sampleIndex = (u32)sampleIndex >> 1; goto direct;
   }
-  rem = index & 3;
-  if (rem) {
-   if ((u32)index > end) {index = (end >> 2) + rem; goto direct;}
-   if (index & 1) {
-    if (index & 2) {index = (u32)index >> 2; other = index + 1;}
-    else {other = (u32)index >> 2; index = other + 1;}
-    if (flags & 0x20000000) { s32 a=((s16 *)p)[other]*3; s32 b=((s16 *)p)[index]; *out=(a+b)>>2; }
-    else { s64 a=(s64)((s32 *)p)[other]*3; s64 b=((s32 *)p)[index]; *out=(a+b)>>2; }
+  frameRemainder = sampleIndex & 3;
+  if (frameRemainder) {
+   if ((u32)sampleIndex > lastSampledFrame) {sampleIndex = (lastSampledFrame >> 2) + frameRemainder; goto direct;}
+   if (sampleIndex & 1) {
+    if (sampleIndex & 2) {sampleIndex = (u32)sampleIndex >> 2; weightedSampleIndex = sampleIndex + 1;}
+    else {weightedSampleIndex = (u32)sampleIndex >> 2; sampleIndex = weightedSampleIndex + 1;}
+    if (flags & ANIMATION_TRACK_S16_SAMPLES) { s32 weightedValue=((s16 *)samples)[weightedSampleIndex]*3; s32 value=((s16 *)samples)[sampleIndex]; *out=(weightedValue+value)>>2; }
+    else { s64 weightedValue=(s64)((s32 *)samples)[weightedSampleIndex]*3; s64 value=((s32 *)samples)[sampleIndex]; *out=(weightedValue+value)>>2; }
     return;
    }
-   index = (u32)index >> 2; goto half;
+   sampleIndex = (u32)sampleIndex >> 2; goto half;
   }
-  index = (u32)index >> 2; goto direct;
+  sampleIndex = (u32)sampleIndex >> 2; goto direct;
  }
  goto direct;
 half:
  { s32 value;
- if (flags & 0x20000000) value = (((s16 *)p)[index] + ((s16 *)p + index)[1]) >> 1;
- else value = (((s32 *)p)[index] >> 1) + (((s32 *)p + index)[1] >> 1);
+ if (flags & ANIMATION_TRACK_S16_SAMPLES) value = (((s16 *)samples)[sampleIndex] + ((s16 *)samples + sampleIndex)[1]) >> 1;
+ else value = (((s32 *)samples)[sampleIndex] >> 1) + (((s32 *)samples + sampleIndex)[1] >> 1);
  *out=value;
  }
  return;
 direct:
- if (flags & 0x20000000) { *out = ((s16 *)p)[index]; }
- else { *out = ((s32 *)p)[index]; }
+ if (flags & ANIMATION_TRACK_S16_SAMPLES) { *out = ((s16 *)samples)[sampleIndex]; }
+ else { *out = ((s32 *)samples)[sampleIndex]; }
  return;
 }
 
