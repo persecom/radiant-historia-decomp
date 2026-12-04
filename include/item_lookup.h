@@ -14,4 +14,10 @@ enum ItemCsvPayloadOffset {
     ITEM_CSV_PAYLOAD_HALFWORDS = 0,
     ITEM_CSV_PAYLOAD_BYTES = 0x19
 };
+/* Database flags record which CSV categories have already been loaded. */
+enum ItemDatabaseLoadFlag {
+    ITEM_LOAD_CONSUMABLES = 1, ITEM_LOAD_VALUABLES = 4,
+    ITEM_LOAD_WEAPONS = 8, ITEM_LOAD_ARMOR = 0x10,
+    ITEM_LOAD_ACCESSORIES = 0x20
+};
 #endif
