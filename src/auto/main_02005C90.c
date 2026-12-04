@@ -685,24 +685,25 @@ extern u32 data_0215ce00[];
 extern void func_02006d10(u8 *, u8 *);
 extern u64 _s32_div_f(u32, u32);
 #pragma opt_propagation off
-BOOL func_02006a38(Unk69A4 *arg0, void **arg1, s32 arg2) {
-    u32 enabled = func_02008128();
+/* Receive and remove the oldest message, optionally sleeping until one arrives. */
+BOOL func_02006a38(OsMessageQueue *queue, void **messageOut, s32 flags) {
+    u32 interruptState = func_02008128();
 
-    while (arg0->usedCount == 0) {
-        if (!(arg2 & 1)) {
-            func_0200813c(enabled);
+    while (queue->usedCount == 0) {
+        if (!(flags & OS_MESSAGE_BLOCK)) {
+            func_0200813c(interruptState);
             return 0;
         }
-        func_02006510(&arg0->unk8);
+        func_02006510(&queue->receiveWaiters);
     }
 
-    if (arg1 != NULL) {
-        *arg1 = arg0->msgArray[arg0->firstIndex];
+    if (messageOut != NULL) {
+        *messageOut = queue->msgArray[queue->firstIndex];
     }
-    arg0->firstIndex = (arg0->firstIndex + 1) % arg0->msgCount;
-    arg0->usedCount--;
-    ((void (*)(void *))func_02006560)(arg0);
-    func_0200813c(enabled);
+    queue->firstIndex = (queue->firstIndex + 1) % queue->msgCount;
+    queue->usedCount--;
+    ((void (*)(void *))func_02006560)(queue);
+    func_0200813c(interruptState);
     return 1;
 }
 #pragma opt_propagation on
