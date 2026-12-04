@@ -443,25 +443,26 @@ void func_0202dacc(void *arg0, u8 *arg1, u16 arg2, s32 *arg3) {
     }
 }
 
-void battle_grid_place_on_axes(void *arg0,u8 *arg1,u16 arg2) {
-s32 col=(s8)arg1[0]%3;
-s32 row;
-s32 visited[9];
-s32 i;
-if(col==(s8)arg1[2]%3){
-func_0202d998(arg0,arg1,(u16)col);
-func_0202d998(arg0,arg1,(u16)(col+3));
-func_0202d998(arg0,arg1,(u16)(col+6));
-}
-row=(s8)arg1[0]/3;
-if(row==(s8)arg1[2]/3) {
-s32 pos=row*3;
-func_0202d998(arg0,arg1,(u16)pos);
-func_0202d998(arg0,arg1,(u16)(pos+1));
-func_0202d998(arg0,arg1,(u16)(pos+2));
-}
-if((s8)arg1[3]==-1) return;
-for(i=0;i<9;i++) visited[i]=0;
-func_0202dacc(arg0,arg1,arg2,visited);
+/* Try cells along a shared row or column, then search neighboring cells if placement remains unresolved. */
+void battle_grid_place_on_axes(void *grid,u8 *move,u16 searchCell) {
+    s32 column=(s8)move[BATTLE_GRID_SOURCE_CELL]%BATTLE_GRID_WIDTH;
+    s32 row;
+    s32 visited[9];
+    s32 cellIndex;
+    if(column==(s8)move[BATTLE_GRID_DESTINATION_CELL]%BATTLE_GRID_WIDTH){
+        func_0202d998(grid,move,(u16)column);
+        func_0202d998(grid,move,(u16)(column+3));
+        func_0202d998(grid,move,(u16)(column+6));
+    }
+    row=(s8)move[BATTLE_GRID_SOURCE_CELL]/BATTLE_GRID_WIDTH;
+    if(row==(s8)move[BATTLE_GRID_DESTINATION_CELL]/BATTLE_GRID_WIDTH) {
+        s32 rowStart=row*BATTLE_GRID_WIDTH;
+        func_0202d998(grid,move,(u16)rowStart);
+        func_0202d998(grid,move,(u16)(rowStart+1));
+        func_0202d998(grid,move,(u16)(rowStart+2));
+    }
+    if((s8)move[BATTLE_GRID_PLACEMENT_STATUS]==-1) return;
+    for(cellIndex=0;cellIndex<9;cellIndex++) visited[cellIndex]=0;
+    func_0202dacc(grid,move,searchCell,visited);
 }
 
