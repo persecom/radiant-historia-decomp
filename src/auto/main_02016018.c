@@ -275,44 +275,45 @@ u32 func_02016da4(const char *s) {
 #pragma optimization_level 2
 #pragma scheduling off
 #pragma peephole off
-u8 *func_02016dc0(u8 *dst, u8 *src) {
- u8 *p=dst;
- s32 c;
- u32 align=(u32)src&3;
- if(((u32)dst&3)!=align) goto tail;
- if(align!=0) {
- c=*src; *p=c;
- if((c&255)==0) return dst;
- align=3-align;
- if(align!=0) do {
- c=*++src;
- *++p=c;
- if((c&255)==0) return dst;
- } while(--align!=0);
- p++; src++;
- }
- {
- u32 w=*(u32 *)src;
- if(((w+0xfefefeffu)&~w&0x80808080u)!=0) goto tail;
- p-=4;
- for(;;) {
- u32 t;
- p+=4; *(u32 *)p=w;
- src+=4; w=*(u32 *)src;
- t=w+0xfefefeffu;
- t&=~w;
- t&=0x80808080u;
- if(t!=0) break;
- }
- p+=4;
- }
- tail:
- c=*src; *p=c;
- if((c&255)==0) return dst;
- do {
- c=*++src; *++p=c;
- }while((c&255)!=0);
- return dst;
+/* Copy a NUL-terminated string using aligned words when both pointers permit it. */
+u8 *func_02016dc0(u8 *destination, u8 *source) {
+    u8 *cursor = destination;
+    s32 byte;
+    u32 alignment = (u32)source & 3;
+    if (((u32)destination & 3) != alignment) goto copy_bytes;
+    if (alignment != 0) {
+        byte = *source; *cursor = byte;
+        if ((byte & 255) == 0) return destination;
+        alignment = 3 - alignment;
+        if (alignment != 0) do {
+            byte = *++source;
+            *++cursor = byte;
+            if ((byte & 255) == 0) return destination;
+        } while (--alignment != 0);
+        cursor++; source++;
+    }
+    {
+        u32 word = *(u32 *)source;
+        if (((word + STRING_ZERO_BYTE_BIAS) & ~word & STRING_BYTE_HIGH_BITS) != 0) goto copy_bytes;
+        cursor -= 4;
+        for (;;) {
+            u32 zeroBytes;
+            cursor += 4; *(u32 *)cursor = word;
+            source += 4; word = *(u32 *)source;
+            zeroBytes = word + STRING_ZERO_BYTE_BIAS;
+            zeroBytes &= ~word;
+            zeroBytes &= STRING_BYTE_HIGH_BITS;
+            if (zeroBytes != 0) break;
+        }
+        cursor += 4;
+    }
+copy_bytes:
+    byte = *source; *cursor = byte;
+    if ((byte & 255) == 0) return destination;
+    do {
+        byte = *++source; *++cursor = byte;
+    } while ((byte & 255) != 0);
+    return destination;
 }
 #pragma pop
 char *func_02016e88(char *dst, const char *src, u32 n) {
