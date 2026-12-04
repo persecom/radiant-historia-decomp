@@ -23,21 +23,22 @@ extern u32 data_02162564[];
 extern u32 func_0210a498(u32 *);
 
 extern void func_02109c54(u8 *);
-void *func_02109c60(u8 *arg0, u32 *arg1) {
-    u8 stack[0x10];
-    u32 size = 0;
-    void *p = NULL;
-    if (func_02109c04(stack, arg0) == 1) {
-        size = func_0210a498((u32 *)stack);
-        p = func_0210c518(size, data_02155c3c);
-        func_02109c24((u32)stack, (u32)p, 0, size);
-        func_02109c54(stack);
+/* Read an entire file into heap memory, report its size, and flush its data-cache range. */
+void *func_02109c60(u8 *fileName, u32 *sizeOut) {
+    u8 fileHandle[0x10];
+    u32 fileSize = 0;
+    void *fileData = NULL;
+    if (func_02109c04(fileHandle, fileName) == 1) {
+        fileSize = func_0210a498((u32 *)fileHandle);
+        fileData = func_0210c518(fileSize, data_02155c3c);
+        func_02109c24((u32)fileHandle, (u32)fileData, 0, fileSize);
+        func_02109c54(fileHandle);
     }
-    if (arg1 != NULL) {
-        *arg1 = size;
+    if (sizeOut != NULL) {
+        *sizeOut = fileSize;
     }
-    func_02006dc4(p, size);
-    return p;
+    func_02006dc4(fileData, fileSize);
+    return fileData;
 }
 
 s32 func_02109cf0(s8 *arg0) {
