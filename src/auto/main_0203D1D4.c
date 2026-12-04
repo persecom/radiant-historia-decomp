@@ -26,23 +26,24 @@ extern void func_020da0c8(s32);
 extern void func_020e86c0(s32);
 extern void func_020df0c0(void);
 
+/* Collapse the Change picker, restore party display and return to command selection. */
 void func_0203d1d4(void) {
-    register u8 **ctx asm("r5") = &data_02160a74;
-    register void *p asm("r4") = *(void **)(data_02160a74 + 0x94);
+    register u8 **uiStateAddress asm("r5") = &data_02160a74;
+    register void *changePanel asm("r4") = *(void **)(data_02160a74 + BATTLE_CHANGE_PICKER_PANEL);
     if (func_020df03c(1) != 0) {
-        func_020a5ce4(p);
-        p = NULL;
-        func_020df38c((s32)p, (s32)p);
+        func_020a5ce4(changePanel);
+        changePanel = NULL;
+        func_020df38c((s32)changePanel, (s32)changePanel);
         func_020de078();
-        *(u32 *)(*ctx + 0x58) &= ~0x80000;
-        *(u32 *)(*ctx + 0x58) &= ~0x2000;
-        func_020df3f4((s32)p, (s32)p);
-        (*ctx)[0x1c2] &= 0xfb;
+        *(u32 *)(*uiStateAddress + BATTLE_UI_FLAGS) &= ~0x80000;
+        *(u32 *)(*uiStateAddress + BATTLE_UI_FLAGS) &= ~0x2000;
+        func_020df3f4((s32)changePanel, (s32)changePanel);
+        (*uiStateAddress)[BATTLE_CHANGE_PICKER_FLAGS] &= 0xfb;
         data_02160110[0xdc] |= 4;
-        *(u32 *)(*ctx + 0x58) &= ~0x100000;
-        func_020e25fc(8, (s32)p, (s32)p);
-        func_020e26f0(7, (s32)p, 999);
-        *(u32 *)(*ctx + 0x58) &= ~4;
+        *(u32 *)(*uiStateAddress + BATTLE_UI_FLAGS) &= ~0x100000;
+        func_020e25fc(8, (s32)changePanel, (s32)changePanel);
+        func_020e26f0(7, (s32)changePanel, 999);
+        *(u32 *)(*uiStateAddress + BATTLE_UI_FLAGS) &= ~4;
         func_020d91bc(3);
         func_020da0c8(*(u16 *)(data_02160258 + 0x90));
         func_020e86c0(2);
