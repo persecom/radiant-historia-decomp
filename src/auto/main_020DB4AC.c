@@ -24,18 +24,19 @@ void func_020db4ac(void *arg0) {
     }
 }
 
+/* Handle defeated enemies and refresh idle animations for the remaining enemies. */
 void func_020db4fc(void) {
-    u8 *node = *(u8 **)(data_02160a6c + 0x70);
-    while (node != NULL) {
-        u8 *sub = *(u8 **)(node + 0x118);
-        if (sub[0] == 1) {
-            if (*(s32 *)(sub + 0x70) != 0 && *(s32 *)(sub + 4) <= 0) {
-                func_020db35c(node, 0);
+    u8 *actor = *(u8 **)(data_02160a6c + BATTLE_SCENE_ACTORS_70);
+    while (actor != NULL) {
+        u8 *unit = *(u8 **)(actor + BATTLE_ACTOR_UNIT);
+        if (unit[BATTLE_IDLE_UNIT_SIDE] == 1) {
+            if (*(s32 *)(unit + BATTLE_UNIT_STATUS_ENABLED) != 0 && *(s32 *)(unit + BATTLE_UNIT_HP) <= 0) {
+                func_020db35c(actor, 0);
             } else {
-                func_020de0a8(node);
+                func_020de0a8(actor);
             }
         }
-        node = *(u8 **)(node + 0x13c);
+        actor = *(u8 **)(actor + BATTLE_ACTOR_NEXT_70);
     }
 }
 
