@@ -2,6 +2,7 @@
 #include "common.h"
 #include "screen_texture.h"
 #include "gx_registers.h"
+#include "quad_renderer.h"
 
 typedef struct UnkNode_02106aa0 {
     s16 unk00;
@@ -137,32 +138,33 @@ void func_02106aa0(void) {
     }
 }
 
+/* Draw visible animated overlay quads with nonzero alpha and display dimensions. */
 void func_02106b18(void) {
-    UnkNode_02106aa0 *node;
-    s16 sp[10];
+    UnkNode_02106aa0 *quad;
+    s16 descriptor[10];
 
-    node = data_02161064->quadListHead;
-    if (node == NULL) {
+    quad = data_02161064->quadListHead;
+    if (quad == NULL) {
         return;
     }
     do {
-        if (node->unk02 != 0 && node->unk26 != 0 && node->unk10 != 0 && node->unk12 != 0) {
-            *(volatile u32 *)0x040004a4 = (u32)(node->unk26 << 16) | 0xc0;
-            func_0210701c(node->unk03);
-            sp[0] = 1;
-            sp[1] = node->unk04;
-            sp[2] = node->unk06;
-            sp[3] = node->unk08;
-            sp[4] = node->unk0a;
-            sp[5] = node->unk0c;
-            sp[6] = node->unk0e;
-            sp[7] = node->unk24;
-            sp[8] = node->unk10;
-            sp[9] = node->unk12;
-            func_021098ac(sp);
+        if (quad->unk02 != 0 && quad->unk26 != 0 && quad->unk10 != 0 && quad->unk12 != 0) {
+            *(volatile u32 *)QUAD_GX_POLYGON_ATTR = (u32)(quad->unk26 << 16) | QUAD_POLYGON_CULL_NONE;
+            func_0210701c(quad->unk03);
+            descriptor[QUAD_DESC_FLAGS] = QUAD_DESC_EXPLICIT_DISPLAY_SIZE;
+            descriptor[QUAD_DESC_TEXTURE_X] = quad->unk04;
+            descriptor[QUAD_DESC_TEXTURE_Y] = quad->unk06;
+            descriptor[QUAD_DESC_TEXTURE_WIDTH] = quad->unk08;
+            descriptor[QUAD_DESC_TEXTURE_HEIGHT] = quad->unk0a;
+            descriptor[QUAD_DESC_POSITION_X] = quad->unk0c;
+            descriptor[QUAD_DESC_POSITION_Y] = quad->unk0e;
+            descriptor[QUAD_DESC_POSITION_Z] = quad->unk24;
+            descriptor[QUAD_DESC_DISPLAY_WIDTH] = quad->unk10;
+            descriptor[QUAD_DESC_DISPLAY_HEIGHT] = quad->unk12;
+            func_021098ac(descriptor);
         }
-        node = node->next;
-    } while (node != NULL);
+        quad = quad->next;
+    } while (quad != NULL);
 }
 
 void func_02106bec(s16 *arg0) {
