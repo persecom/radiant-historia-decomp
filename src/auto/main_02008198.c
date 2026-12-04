@@ -423,26 +423,27 @@ void func_02008ab4(s32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     }
 }
 
-void func_02008b08(s32 channel, u32 src, u32 size, void (*callback)(void *), void *arg) {
-u32 state;
-if (size == 0) { if(callback) callback(arg); return; }
-while(data_0215d17c[0]) {}
-while (!(((*(volatile u32 *)0x04000600 & 0x07000000) >> 24) & 2)) {}
-data_0215d17c[0]=1;
-data_0215d17c[1]=channel;
-data_0215d17c[2]=src;
-data_0215d17c[3]=size;
-data_0215d17c[4]=(u32)callback;
-data_0215d17c[5]=(u32)arg;
-func_02008ab4(channel,src,size,0);
-func_0200893c(channel);
-state=func_02008128();
-data_0215d17c[6]=(*(volatile u32 *)0x04000600 & 0xc0000000)>>30;
-data_0215d17c[7]=func_02005870(0x200000);
-*(volatile u32 *)0x04000600=(*(volatile u32 *)0x04000600 & ~0xc0000000)|0x40000000;
-func_020057e8(0x200000,func_02008bf4);
-func_020059b4(0x200000);
-func_02008bf4();
-func_0200813c(state);
+/* Start an asynchronous geometry FIFO transfer using FIFO interrupts to feed DMA. */
+void func_02008b08(s32 channel, u32 source, u32 size, void (*callback)(void *), void *callbackArg) {
+    u32 interruptState;
+    if (size == 0) { if (callback) callback(callbackArg); return; }
+    while (data_0215d17c[GX_DMA_BUSY]) {}
+    while (!(((*(volatile u32 *)GX_DMA_STATUS_ADDR & GX_DMA_FIFO_STATUS_MASK) >> GX_DMA_FIFO_STATUS_SHIFT) & GX_DMA_FIFO_LESS_THAN_HALF)) {}
+    data_0215d17c[GX_DMA_BUSY] = 1;
+    data_0215d17c[GX_DMA_CHANNEL] = channel;
+    data_0215d17c[GX_DMA_SOURCE] = source;
+    data_0215d17c[GX_DMA_REMAINING] = size;
+    data_0215d17c[GX_DMA_CALLBACK] = (u32)callback;
+    data_0215d17c[GX_DMA_CALLBACK_ARG] = (u32)callbackArg;
+    func_02008ab4(channel, source, size, 0);
+    func_0200893c(channel);
+    interruptState = func_02008128();
+    data_0215d17c[GX_DMA_SAVED_FIFO_IRQ_MODE] = (*(volatile u32 *)GX_DMA_STATUS_ADDR & GX_DMA_FIFO_IRQ_MODE_MASK) >> GX_DMA_FIFO_IRQ_MODE_SHIFT;
+    data_0215d17c[GX_DMA_SAVED_IRQ_HANDLER] = func_02005870(GX_DMA_FIFO_IRQ);
+    *(volatile u32 *)GX_DMA_STATUS_ADDR = (*(volatile u32 *)GX_DMA_STATUS_ADDR & ~GX_DMA_FIFO_IRQ_MODE_MASK) | GX_DMA_FIFO_IRQ_LESS_THAN_HALF;
+    func_020057e8(GX_DMA_FIFO_IRQ, func_02008bf4);
+    func_020059b4(GX_DMA_FIFO_IRQ);
+    func_02008bf4();
+    func_0200813c(interruptState);
 }
 
