@@ -468,19 +468,20 @@ fail:
     return NULL;
 }
 
-void func_02121138(u8 *arg0, u8 *arg1, u8 * __restrict arg2) {
-    u32 i;
-    u8 val;
-    u8 *table;
-    *(u32 *)(arg0 + 8) = (u32)arg1;
-    *(u32 *)(arg0 + 0xc) = data_02155edc;
-    val = *(u8 *)(arg2 + 0x17);
-    arg0[0x19] = val;
-    func_02008df0(0, arg0 + 0x1a, (u32)val * 2);
-    table = arg1 + 0x14;
-    for (i = 0; i < *(u16 *)(arg1 + 6); i++) {
-        u16 idx = *(u16 *)(table + i * 2);
-        *(u16 *)(arg0 + 0x1a + i * 2) = (*(u32 *)(arg1 + idx) >> 24) | 0x100;
+void func_02121138(u8 *animation, u8 *resource, u8 * __restrict model) {
+    /* Initialize the joint animation's node map from its track headers. */
+    u32 trackIndex;
+    u8 nodeCount;
+    u8 *trackOffsets;
+    *(u32 *)(animation + JOINT_ANIMATION_RESOURCE) = (u32)resource;
+    *(u32 *)(animation + JOINT_ANIMATION_EVALUATOR) = data_02155edc;
+    nodeCount = *(u8 *)(model + MODEL_NODE_COUNT);
+    animation[JOINT_ANIMATION_NODE_COUNT] = nodeCount;
+    func_02008df0(0, animation + JOINT_ANIMATION_NODE_MAP, (u32)nodeCount * 2);
+    trackOffsets = resource + JOINT_ANIMATION_TRACK_OFFSETS;
+    for (trackIndex = 0; trackIndex < *(u16 *)(resource + JOINT_ANIMATION_TRACK_COUNT); trackIndex++) {
+        u16 trackOffset = *(u16 *)(trackOffsets + trackIndex * 2);
+        *(u16 *)(animation + JOINT_ANIMATION_NODE_MAP + trackIndex * 2) = (*(u32 *)(resource + trackOffset) >> 24) | JOINT_ANIMATION_MAP_VALID;
     }
 }
 
