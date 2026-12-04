@@ -24,34 +24,35 @@ void func_020f0984(u32 *arg0) {
     }
 }
 
-void func_020f09d4(void *arg0)
+/* Remove an entry and its matching resource-list record, then free the entry. */
+void func_020f09d4(void *entry)
 {
   void *head;
-  void *p;
-  register void *q;
-  linked_list_remove(data_02160af0 + 0x70, arg0);
+  void *resourceRecord;
+  register void *nextRecord;
+  linked_list_remove(data_02160af0 + 0x70, entry);
   head = *((void **) data_02162618);
-  p = head;
+  resourceRecord = head;
   if (head != NULL)
   {
     do
     {
-      u16 off = *((u16 *) (data_02162618 + 0xa));
-      void *key = *((void **) arg0);
+      u16 linkOffset = *((u16 *) (data_02162618 + 0xa));
+      void *resource = *((void **) entry);
       head = *((void **) data_02162618);
-      q = (p != NULL) ? (*((void **) ((((u8 *) p) + off) + 4))) : (head);
-      if ((*((void **) p)) == (*((void **) arg0)))
+      nextRecord = (resourceRecord != NULL) ? (*((void **) ((((u8 *) resourceRecord) + linkOffset) + 4))) : (head);
+      if ((*((void **) resourceRecord)) == (*((void **) entry)))
       {
-        func_0210b860((void **) p);
+        func_0210b860((void **) resourceRecord);
         break;
       }
-      p = q;
+      resourceRecord = nextRecord;
     }
-    while (p != NULL);
+    while (resourceRecord != NULL);
   }
-  if (arg0 != NULL)
+  if (entry != NULL)
   {
-    func_0210c5dc(arg0);
+    func_0210c5dc(entry);
   }
 }
 
