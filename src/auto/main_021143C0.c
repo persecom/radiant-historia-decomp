@@ -560,47 +560,48 @@ u32 func_02115174(u32 arg0) {
 
 extern s32 func_0200bb10(u8 *, u32, u32);
 extern s32 func_0200bb3c(u8 *, void *, s32);
-s32 func_0211519c(u32 arg0, u8 *arg1, s32 arg2, s32 arg3) {
-    s32 total, maxchunk, chunk, written;
-    u32 avail;
-    void *g;
-    u8 *p, *elem, *base;
-    g = (void *)data_0216cad0[0];
-    p = *(u8 **)((u8 *)g + 0x90);
-    if (arg0 >= *(u32 *)(p + 8)) {
+/* Read a sound archive file range in bounded chunks, stopping at its end. */
+s32 func_0211519c(u32 fileId, u8 *destination, s32 length, s32 offset) {
+    s32 total, maxChunk, chunk, bytesRead;
+    u32 available;
+    void *archive;
+    u8 *fat, *entry, *entries;
+    archive = (void *)data_0216cad0[0];
+    fat = *(u8 **)((u8 *)archive + SOUND_ARCHIVE_FAT);
+    if (fileId >= *(u32 *)(fat + SOUND_ARCHIVE_FAT_COUNT)) {
         return -1;
     }
-    maxchunk = *(s32 *)((u8 *)g + 0x9c);
-    base = p + 12;
-    elem = base + arg0 * 16;
-    if (maxchunk == 0) {
-        maxchunk = arg2;
+    maxChunk = *(s32 *)((u8 *)archive + SOUND_ARCHIVE_READ_CHUNK_SIZE);
+    entries = fat + SOUND_ARCHIVE_FAT_ENTRIES;
+    entry = entries + fileId * SOUND_ARCHIVE_FAT_ENTRY_SIZE;
+    if (maxChunk == 0) {
+        maxChunk = length;
     }
     total = 0;
-    if (arg2 > 0) {
+    if (length > 0) {
         do {
-            chunk = arg2 - total;
-            if (chunk > maxchunk) {
-                chunk = maxchunk;
+            chunk = length - total;
+            if (chunk > maxChunk) {
+                chunk = maxChunk;
             }
-            avail = *(u32 *)(elem + 4) - arg3;
-            if (chunk > avail) {
-                chunk = avail;
+            available = *(u32 *)(entry + SOUND_ARCHIVE_FAT_FILE_SIZE) - offset;
+            if (chunk > available) {
+                chunk = available;
             }
             if (chunk == 0) {
                 break;
             }
-            if (func_0200bb10((u8 *)g + 0x34, *(u32 *)elem + arg3, 0) == 0) {
+            if (func_0200bb10((u8 *)archive + SOUND_ARCHIVE_FILE, *(u32 *)entry + offset, 0) == 0) {
                 return -1;
             }
-            written = func_0200bb3c((u8 *)g + 0x34, arg1, chunk);
-            if (written < 0) {
-                return written;
+            bytesRead = func_0200bb3c((u8 *)archive + SOUND_ARCHIVE_FILE, destination, chunk);
+            if (bytesRead < 0) {
+                return bytesRead;
             }
-            total += written;
-            arg3 += written;
-            arg1 += written;
-        } while (total < arg2);
+            total += bytesRead;
+            offset += bytesRead;
+            destination += bytesRead;
+        } while (total < length);
     }
     return total;
 }
