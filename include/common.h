@@ -3,6 +3,19 @@
 #ifndef COMMON_H
 #define COMMON_H
 
+/* Five field object groups each own a list and a removal callback. */
+enum FieldObjectGroupLayout {
+    FIELD_OBJECT_GROUPS_SIZE = 24,
+    FIELD_OBJECT_GROUP_0 = 4, FIELD_OBJECT_GROUP_1 = 8,
+    FIELD_OBJECT_GROUP_2 = 12, FIELD_OBJECT_GROUP_3 = 16,
+    FIELD_OBJECT_GROUP_4 = 20,
+    FIELD_OBJECT_GROUP_LIST = 4, FIELD_OBJECT_GROUP_REMOVE_CALLBACK = 16,
+    FIELD_OBJECT_GROUP_1_AUX_LIST = 24,
+    FIELD_OBJECT_GROUP_0_LINK = 56, FIELD_OBJECT_GROUP_1_LINK = 64,
+    FIELD_OBJECT_GROUP_2_LINK = 72, FIELD_OBJECT_GROUP_3_LINK = 80,
+    FIELD_OBJECT_GROUP_4_LINK = 48
+};
+
 /* Transform component offsets in the scene object; angles are unsigned turns. */
 enum SceneTransformOffsets {
     SCENE_TRANSLATION_X = 0x6c, SCENE_TRANSLATION_Y = 0x70,
