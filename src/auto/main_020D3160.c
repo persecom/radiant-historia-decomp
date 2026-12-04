@@ -1,5 +1,6 @@
 /* 10 functions from 0x020D3160 to 0x020D413C (main), found by ds-decomp. */
 #include "common.h"
+#include "battle_search_ui.h"
 typedef struct ObjectList_020d3fe8 { void *object; u8 pad[0x14]; struct ObjectList_020d3fe8 *next; } ObjectList_020d3fe8;
 static inline s32 HasObject(u8 *entry, void *obj) {
 while(entry) { if (*(void **)entry == obj) return 1; entry=*(u8 **)(entry+8); }
@@ -604,19 +605,20 @@ void *func_020d3e60(u32 arg0) {
     return NULL;
 }
 
-void func_020d3e9c(s32 arg0, u32 arg1) {
-    s32 one = 1;
-    void *p = *(void **)(data_02160a74 + 0x94);
-    if (arg0 == 0) {
-        func_020b52f4(one);
-        func_020a5ce4(p);
-        func_020a9544(*(void **)p);
-        battle_ui_setup_panel(p, 0xe);
-        func_020a8810(*(void **)((u8 *)p + 4), 0x10);
-        func_020e24bc(p, 0, 8, arg1, one);
-    } else if (arg0 == 1) {
+/* Show a centered search-help message, or clear the prompt when closing it. */
+void func_020d3e9c(s32 closePrompt, u32 messageId) {
+    s32 enabled = 1;
+    void *promptPanel = *(void **)(data_02160a74 + BATTLE_SEARCH_UI_PROMPT_PANEL);
+    if (closePrompt == 0) {
+        func_020b52f4(enabled);
+        func_020a5ce4(promptPanel);
+        func_020a9544(*(void **)promptPanel);
+        battle_ui_setup_panel(promptPanel, BATTLE_PANEL_SEARCH_HELP);
+        func_020a8810(*(void **)((u8 *)promptPanel + BATTLE_TEXT_OBJECT), 0x10);
+        func_020e24bc(promptPanel, 0, 8, messageId, enabled);
+    } else if (closePrompt == 1) {
         func_020b52f4(0);
-        func_020a5ce4(p);
+        func_020a5ce4(promptPanel);
     }
 }
 
