@@ -275,25 +275,28 @@ s32 func_020a2fa0(void) {
 }
 
 s32 func_020a2fe4(void) {
- void *file;
- func_020a2ee4();
- file=func_021092d8(data_02149188);
- if(file) {
- do {
- u16 a=func_020f685c(file,0);
- u16 b=func_020f685c(file,0);
- u16 c=func_020f685c(file,0);
- if(a!=0 && b!=0) {
- u16 *entry=func_0210c594(16,data_02155c3c);
- entry[0]=a;entry[1]=b;entry[2]=c;
- func_021167f0((u8 *)data_02160128+4,entry);
- }
- } while(func_02109444(file));
- if(file) func_021093b0(file);
- return 0;
- }
- if(file) func_021093b0(file);
- return 1;
+    /* Load inclusive item-ID ranges and their shared icons from _ItemIcon.csv. */
+    void *csv;
+    func_020a2ee4();
+    csv = func_021092d8(data_02149188);
+    if (csv) {
+        do {
+            u16 firstItemId = func_020f685c(csv, 0);
+            u16 lastItemId = func_020f685c(csv, 0);
+            u16 iconId = func_020f685c(csv, 0);
+            if (firstItemId != 0 && lastItemId != 0) {
+                u16 *range = func_0210c594(16, data_02155c3c);
+                range[0] = firstItemId;
+                range[1] = lastItemId;
+                range[2] = iconId;
+                func_021167f0((u8 *)data_02160128 + 4, range);
+            }
+        } while (func_02109444(csv));
+        if (csv) func_021093b0(csv);
+        return 0;
+    }
+    if (csv) func_021093b0(csv);
+    return 1;
 }
 
 void func_020a30c4(u16 arg0) {
