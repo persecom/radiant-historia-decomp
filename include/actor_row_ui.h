@@ -40,4 +40,13 @@ enum ActorRowMode {
     ACTOR_ROW_MODE_SHIFTED = 3,
     ACTOR_ROW_LIST_LIMIT = 10
 };
+/* Two linked HUD sprites share group 0x24 and layout preset 5. */
+enum BattleHudPairConstants {
+    HUD_PAIR_CREATE = 0, HUD_PAIR_MOVE = 1, HUD_PAIR_DESTROY = 2,
+    HUD_PAIR_GROUP = 0x24, HUD_PAIR_BASE_X = 0x56,
+    HUD_PAIR_FIRST_SPRITE = 0x61, HUD_PAIR_SECOND_SPRITE = 0x62,
+    HUD_PAIR_FIRST_TAG = 0x7f, HUD_PAIR_SECOND_TAG = 0x80,
+    HUD_PAIR_LAYOUT = 5, HUD_PAIR_GROUP_ANCHOR = 2,
+    HUD_PAIR_GROUP_CHILD = 4
+};
 #endif
