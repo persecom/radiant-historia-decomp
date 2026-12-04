@@ -1,6 +1,7 @@
 /* 19 functions from 0x020A84B8 to 0x020A94B8 (main), found by ds-decomp. */
 #include "common.h"
 #include "font_surface.h"
+#include "quad_renderer.h"
 extern u8 *data_02160078, *data_02160204;
 extern u8 *data_02162880;
 void func_020a87b0(void *arg0);
@@ -163,36 +164,37 @@ void func_020a9058(void) {
 }
 
 void func_020a9068(u32 alpha) {
-u8 *p=data_02162880;
-s32 w,h;
-s16 s,t;
-*(volatile u32 *)0x40004a4=(alpha<<16)|0xc0;
-*(volatile u32 *)0x4000480=0x7fff;
-if(!*(s32 *)(p+0x40)) return;
-w=*(s32 *)(p+0x18)<<12;
-h=*(s32 *)(p+0x1c)<<12;
-*(volatile u32 *)0x4000444=0;
-*(volatile u32 *)0x40004a8=*(u32 *)(p+0x38);
-*(volatile u32 *)0x40004ac=*(u32 *)(p+0x3c);
-*(volatile u32 *)0x4000470=*(u32 *)(p+0x44);
-*(volatile u32 *)0x4000470=*(u32 *)(p+0x48);
-*(volatile u32 *)0x4000470=*(u32 *)(p+0x4c);
-*(volatile u32 *)0x400046c=w;
-*(volatile u32 *)0x400046c=h;
-*(volatile u32 *)0x400046c=0x1000;
-s=(s16)(w>>8);
-t=(s16)(h>>8);
-*(volatile u32 *)0x4000500=1;
-*(volatile u32 *)0x4000488=0;
-*(volatile u32 *)0x4000490=0;
-*(volatile u32 *)0x4000488=(u16)t<<16;
-*(volatile u32 *)0x4000490=0x10000;
-*(volatile u32 *)0x4000488=(u16)s|((u16)t<<16);
-*(volatile u32 *)0x4000490=0x10040;
-*(volatile u32 *)0x4000488=(u16)s;
-*(volatile u32 *)0x4000490=0x40;
-*(volatile u32 *)0x4000504=0;
-*(volatile u32 *)0x4000448=1;
+    /* Draw the current font texture surface as a white textured quad with the requested alpha. */
+    u8 *surface = data_02162880;
+    s32 widthFx, heightFx;
+    s16 textureS, textureT;
+    *(volatile u32 *)QUAD_GX_POLYGON_ATTR = (alpha << 16) | 0xc0;
+    *(volatile u32 *)QUAD_GX_COLOR = 0x7fff;
+    if (!*(s32 *)(surface + FONT_TEXTURE_FIELD_40)) return;
+    widthFx = *(s32 *)(surface + FONT_SURFACE_WIDTH) << 12;
+    heightFx = *(s32 *)(surface + FONT_SURFACE_HEIGHT) << 12;
+    *(volatile u32 *)QUAD_GX_MTX_PUSH = 0;
+    *(volatile u32 *)QUAD_GX_TEXIMAGE_PARAM = *(u32 *)(surface + FONT_TEXTURE_IMAGE_PARAMS);
+    *(volatile u32 *)QUAD_GX_TEXPLTT_BASE = *(u32 *)(surface + FONT_TEXTURE_PALETTE_BASE);
+    *(volatile u32 *)QUAD_GX_MTX_TRANSLATE = *(u32 *)(surface + FONT_TEXTURE_POSITION_X);
+    *(volatile u32 *)QUAD_GX_MTX_TRANSLATE = *(u32 *)(surface + FONT_TEXTURE_POSITION_Y);
+    *(volatile u32 *)QUAD_GX_MTX_TRANSLATE = *(u32 *)(surface + FONT_TEXTURE_POSITION_Z);
+    *(volatile u32 *)QUAD_GX_MTX_SCALE = widthFx;
+    *(volatile u32 *)QUAD_GX_MTX_SCALE = heightFx;
+    *(volatile u32 *)QUAD_GX_MTX_SCALE = 0x1000;
+    textureS = (s16)(widthFx >> 8);
+    textureT = (s16)(heightFx >> 8);
+    *(volatile u32 *)QUAD_GX_BEGIN = 1;
+    *(volatile u32 *)QUAD_GX_TEXCOORD = 0;
+    *(volatile u32 *)QUAD_GX_VTX_16 = 0;
+    *(volatile u32 *)QUAD_GX_TEXCOORD = (u16)textureT << 16;
+    *(volatile u32 *)QUAD_GX_VTX_16 = 0x10000;
+    *(volatile u32 *)QUAD_GX_TEXCOORD = (u16)textureS | ((u16)textureT << 16);
+    *(volatile u32 *)QUAD_GX_VTX_16 = 0x10040;
+    *(volatile u32 *)QUAD_GX_TEXCOORD = (u16)textureS;
+    *(volatile u32 *)QUAD_GX_VTX_16 = 0x40;
+    *(volatile u32 *)QUAD_GX_END = 0;
+    *(volatile u32 *)QUAD_GX_MTX_POP = 1;
 }
 
 extern s8 data_02150008[128];
