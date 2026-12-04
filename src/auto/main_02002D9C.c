@@ -261,27 +261,28 @@ u32 func_02003210(void) {
     return 0x06200000 + (offset << 11);
 }
 
+/* Return the main BG2 screen-map or bitmap address for the current display mode. */
 u32 func_02003230(void) {
-    volatile u8 *reg = (volatile u8 *)0x04000000;
-    u32 mode = *(volatile u32 *)reg & 7;
-    u16 cnt = *(volatile u16 *)(reg + 0xc);
-    u32 base = ((*(volatile u32 *)reg & 0x38000000) >> 27) << 16;
-    u32 offset = (u32)(cnt & 0x1f00) >> 8;
-    switch (mode) {
+    volatile u8 *displayRegisters = (volatile u8 *)GX_REG_DISPCNT;
+    u32 bgMode = *(volatile u32 *)displayRegisters & GX_BG_MODE_MASK;
+    u16 bgControl = *(volatile u16 *)(displayRegisters + GX_BG2_CONTROL_OFFSET);
+    u32 screenBase = ((*(volatile u32 *)displayRegisters & GX_BG_SCREEN_BASE_MASK) >> 27) << 16;
+    u32 screenBlock = (u32)(bgControl & GX_BG_SCREEN_BLOCK_MASK) >> 8;
+    switch (bgMode) {
     case 0:
     case 1:
     case 2:
     case 3:
     case 4:
-        return 0x06000000 + base + (offset << 11);
+        return GX_BG_MAIN_VRAM_BASE + screenBase + (screenBlock << 11);
     case 5:
-        if (cnt & 0x80) {
-            return 0x06000000 + (offset << 14);
+        if (bgControl & GX_BG_BITMAP_ENABLE) {
+            return GX_BG_MAIN_VRAM_BASE + (screenBlock << 14);
         } else {
-            return 0x06000000 + base + (offset << 11);
+            return GX_BG_MAIN_VRAM_BASE + screenBase + (screenBlock << 11);
         }
     case 6:
-        return 0x06000000;
+        return GX_BG_MAIN_VRAM_BASE;
     default:
         return 0;
     }
