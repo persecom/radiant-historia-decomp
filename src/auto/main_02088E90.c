@@ -235,25 +235,26 @@ s32 func_020896f4(s32 textIndex, s32 x, s32 y, s32 z, u8 fontSlot, void *text, u
     return uploadResult;
 }
 
+/* Refresh the selected inventory item's name and description, or clear empty entries. */
 void func_02089878(void)
 {
-    u8 **pp = &data_0216010c;
+    u8 **menuState = &data_0216010c;
     s32 zero = 0;
-    s32 n = 50;
-    s32 v;
-    u8 *base = *pp;
-    u8 idx = *(u8 *)(base + 0x50d7);
+    s32 depth = 50;
+    s32 itemId;
+    u8 *menu = *menuState;
+    u8 selectedEntry = *(u8 *)(menu + INVENTORY_LIST_TOP);
 
-    v = *(s16 *)(base + idx * 100 + 0x5570);
-    if (v >= 1) {
-        func_020a8810(*(void **)(*pp + 0x340), 0x18);
-        v = (u16)v;
-        func_020895a0(9, 0x12000, 0x86000, n, zero, v, zero, zero, zero);
-        func_020a8810(*(void **)(*pp + 0x2f0), 0x16);
-        func_020895a0(8, 0x14000, 0x98000, n, 1, v, zero, zero, zero);
+    itemId = *(s16 *)(menu + selectedEntry * INVENTORY_LIST_ENTRY_SIZE + INVENTORY_LIST_ENTRIES);
+    if (itemId >= 1) {
+        func_020a8810(*(void **)(*menuState + 0x340), BATTLE_TEXT_ITEM_NAME_COLOR);
+        itemId = (u16)itemId;
+        func_020895a0(BATTLE_TEXT_ITEM_NAME_SLOT, 0x12000, 0x86000, depth, zero, itemId, zero, zero, zero);
+        func_020a8810(*(void **)(*menuState + 0x2f0), BATTLE_TEXT_ITEM_DESCRIPTION_COLOR);
+        func_020895a0(BATTLE_TEXT_ITEM_DESCRIPTION_SLOT, 0x14000, 0x98000, depth, 1, itemId, zero, zero, zero);
     } else {
-        func_020a994c(base + 0x2f4);
-        func_020a994c(*pp + 0x344);
+        func_020a994c(menu + 0x2f4);
+        func_020a994c(*menuState + 0x344);
     }
 }
 
