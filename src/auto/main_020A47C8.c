@@ -99,24 +99,23 @@ void func_020a4898(u32 arg0) {
     *(u32 *)(ptr + 0x1c) = (u16)(*(u32 *)(ptr + arg0 * 4 + 0x14)) & 0x1fffffff;
 }
 
-void func_020a48d0(u32 arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4, s32 arg5, s32 arg6) {
-    UnkStruct_020a48d0 sp = data_02143350;
-    s32 i;
-
-    sp.x = arg2;
-    sp.y = arg3;
-    sp.z = arg4;
-
-    for (i = 0; i < arg1; i++) {
-        sp.sourceX = (arg0 % 10) * 6;
-        func_021098ac(&sp);
-        if (arg0 != 0) {
-            arg0 /= 10;
+/* Draw an unsigned decimal value right to left, optionally padding with zeroes. */
+void func_020a48d0(u32 value, s32 digitCount, s16 x, s16 y, s16 z, s32 digitSpacing, s32 padZeroes) {
+    UiDigitQuad digitQuad = data_02143350;
+    s32 digitIndex;
+    digitQuad.x = x;
+    digitQuad.y = y;
+    digitQuad.z = z;
+    for (digitIndex = 0; digitIndex < digitCount; digitIndex++) {
+        digitQuad.sourceX = (value % 10) * UI_SMALL_DIGIT_WIDTH;
+        func_021098ac(&digitQuad);
+        if (value != 0) {
+            value /= 10;
         }
-        if (arg6 == 0 && arg0 == 0) {
+        if (padZeroes == 0 && value == 0) {
             return;
         }
-        sp.x -= (s16)arg5;
+        digitQuad.x -= (s16)digitSpacing;
     }
 }
 
