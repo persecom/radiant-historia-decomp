@@ -2720,6 +2720,15 @@ enum BattleTransitionLayout {
     BATTLE_TRANSITION_CAMERA_POSITION = 0x14
 };
 
+/* Script runners own a CSV interpreter and register an update task. */
+enum ScriptRunnerLayout {
+    SCRIPT_RUNNER_SIZE = 0x1f8,
+    SCRIPT_RUNNER_INTERPRETER = 0x14,
+    SCRIPT_RUNNER_SELECTION = 0x1b4,
+    SCRIPT_RUNNER_TASK_ID = 1001,
+    SCRIPT_INTERPRETER_CONTEXT = 0x10
+};
+
 /* Enemy battle tricks are 64-byte objects with an effect list at 0x2c. */
 enum BattleTrickLayout {
     BATTLE_TRICK_CSV_PATH_BYTES = 64,
