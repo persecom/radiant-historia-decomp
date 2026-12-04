@@ -26,7 +26,7 @@ typedef struct { u32 kind : 8; u32 size : 24; } Unk_0203bfdc;
 extern char data_021462b0[12];
 extern char data_021462bc[8];
 extern u8 *data_02160094;
-typedef struct { u32 kind : 8; u32 size : 24; } ResourceHeader;
+typedef NitroCompressionHeader ResourceHeader;
 extern char data_0214629c[12];
 extern char data_021462a8[8];
 extern void *func_02109b14(void *, void *);
