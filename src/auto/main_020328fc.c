@@ -51,26 +51,27 @@ extern void func_020020f8(void *, void *, void *);
 extern void func_020c2e80(void);
 
 void func_020328fc(void) {
-    u8 *node = *(u8 **)(data_02160090 + 0x14);
-    s32 count;
-    while (node != NULL) {
-        u8 *next = *(u8 **)(node + 0x24);
-        linked_list_remove(data_02160090 + 0x14, node);
-        node = next;
+    /* Rebuild the current side's batch from at most ten consecutive queued actions. */
+    u8 *actionEntry = *(u8 **)(data_02160090 + BATTLE_SIDE_BATCH_LIST);
+    s32 actionCount;
+    while (actionEntry != NULL) {
+        u8 *nextEntry = *(u8 **)(actionEntry + BATTLE_SIDE_BATCH_NEXT);
+        linked_list_remove(data_02160090 + BATTLE_SIDE_BATCH_LIST, actionEntry);
+        actionEntry = nextEntry;
     }
-    count = 0;
-    node = func_0203222c();
-    while (node != NULL) {
-        if (*(s8 *)(data_02160110 + 0xc4) != **(u8 **)(*(u8 **)node + 0x118)) {
+    actionCount = 0;
+    actionEntry = func_0203222c();
+    while (actionEntry != NULL) {
+        if (*(s8 *)(data_02160110 + BATTLE_SIDE_BATCH_SIDE) != **(u8 **)(*(u8 **)actionEntry + BATTLE_ACTOR_UNIT)) {
             break;
         }
-        if (count >= 10) {
+        if (actionCount >= BATTLE_SIDE_BATCH_LIMIT) {
             break;
         }
-        node[0xc] = 1;
-        func_021167f0(data_02160090 + 0x14, node);
-        node = *(u8 **)(node + 0x1c);
-        count++;
+        actionEntry[BATTLE_SIDE_BATCH_SELECTED] = 1;
+        func_021167f0(data_02160090 + BATTLE_SIDE_BATCH_LIST, actionEntry);
+        actionEntry = *(u8 **)(actionEntry + BATTLE_FLOW_TURN_NODE_NEXT);
+        actionCount++;
     }
 }
 
