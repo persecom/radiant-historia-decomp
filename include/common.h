@@ -15,6 +15,13 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Nitro resource dictionaries use 16-byte names and four-byte Patricia nodes. */
+enum ResourceDictionaryLayout {
+    RESOURCE_DICT_COUNT = 1, RESOURCE_DICT_ENTRY_OFFSET = 6,
+    RESOURCE_DICT_NODES = 8, RESOURCE_DICT_LINEAR_LIMIT = 16,
+    RESOURCE_DICT_NAME_BYTES = 16, RESOURCE_DICT_NODE_BYTES = 4
+};
+
 /* Fading linked markers use signed offsets, depth and five-bit opacity. */
 enum UiMarkerLayout {
     UI_MARKER_X = 0, UI_MARKER_Y = 2, UI_MARKER_VARIANT = 4,
