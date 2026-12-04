@@ -1,0 +1,19 @@
+#ifndef UI_SLIDE_ANIMATION_H
+#define UI_SLIDE_ANIMATION_H
+#include "common.h"
+/* Per-widget linear motion plus a decaying offset on the chosen axis. */
+typedef struct { u16 id; s16 end, x, dx, y, dy, flag; } UiSlideEntry;
+typedef struct { UiSlideEntry entries[6]; } UiSlideTable6;
+typedef struct { UiSlideEntry entries[5]; } UiSlideTable5;
+typedef struct UiSlideWidget {
+    u8 pad[16];
+    void (*setX)(struct UiSlideWidget *, s32);
+    void (*setY)(struct UiSlideWidget *, s32);
+} UiSlideWidget;
+enum UiSlideConstants {
+    UI_SLIDE_AXIS_X = 1, UI_SLIDE_AXIS_Y = 2,
+    UI_SLIDE_SECOND_PHASE = 2, UI_SLIDE_SECOND_PHASE_LIMIT = 50,
+    UI_SLIDE_WIDGETS = 0x48, UI_SLIDE_PHASE = 0x50,
+    UI_SLIDE_FRAME = 0x52, UI_SLIDE_OFFSET_X = 0x54, UI_SLIDE_OFFSET_Y = 0x58
+};
+#endif
