@@ -157,15 +157,16 @@ void func_020bc844(void) {
     }
 }
 
-u32 func_020bc954(u32 arg0) {
-    if (arg0 >= 1 && arg0 <= 0x33) return 0;
-    if (arg0 >= 0x65 && arg0 <= 0xc8) return 1;
-    if (arg0 >= 0xc9 && arg0 <= 0x10f) return 2;
-    if (arg0 >= 0x12d && arg0 <= 0x1a9) return 3;
-    if (arg0 >= 0x208 && arg0 <= 0x26c) return 4;
-    if (arg0 >= 0x2bd && arg0 <= 0x31e) return 5;
-    if (arg0 >= 0x321 && arg0 <= 0x384) return 6;
-    return 0xff;
+u32 func_020bc954(u32 itemId) {
+    /* Map the seven supported item ID ranges to their database category indices. */
+    if (itemId >= 1 && itemId <= 51) return ITEM_CATEGORY_IDS_001_051;
+    if (itemId >= 101 && itemId <= 200) return ITEM_CATEGORY_IDS_101_200;
+    if (itemId >= 201 && itemId <= 271) return ITEM_CATEGORY_IDS_201_271;
+    if (itemId >= 301 && itemId <= 425) return ITEM_CATEGORY_IDS_301_425;
+    if (itemId >= 520 && itemId <= 620) return ITEM_CATEGORY_IDS_520_620;
+    if (itemId >= 701 && itemId <= 798) return ITEM_CATEGORY_IDS_701_798;
+    if (itemId >= 801 && itemId <= 900) return ITEM_CATEGORY_IDS_801_900;
+    return ITEM_CATEGORY_INVALID;
 }
 
 extern s32 func_02092994(void *, s32);
