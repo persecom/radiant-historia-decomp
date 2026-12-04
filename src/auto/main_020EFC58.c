@@ -149,8 +149,9 @@ void func_020efc58(u8 *cell, s32 cellX, s32 cellY) {
 void func_020eff58(void) {
 }
 
-void func_020eff5c(s32 arg0) {
-    s32 val = 0x3f3;
+/* Allocate the model manager and register its update and model-render callbacks. */
+void func_020eff5c(s32 registerAlternateDrawPass) {
+    s32 updatePriority = 0x3f3;
     if (data_02160af0 != NULL) {
         return;
     }
@@ -158,20 +159,20 @@ void func_020eff5c(s32 arg0) {
     func_021167ac(data_02160af0 + 0x64, 0x48);
     func_021167ac(data_02160af0 + 0x70, 0x50);
     *(void (**)(void))(data_02160af0 + 0x0) = func_020f0a58;
-    *(s32 *)(data_02160af0 + 0x4) = val;
+    *(s32 *)(data_02160af0 + 0x4) = updatePriority;
     func_0210d9e4(data_02160af0);
     *(void (**)(void))(data_02160af0 + 0x14) = func_020f0aec;
-    *(s32 *)(data_02160af0 + 0x18) = val - 9;
+    *(s32 *)(data_02160af0 + 0x18) = updatePriority - 9;
     func_0210dae0(data_02160af0 + 0x14);
-    if (arg0 == 1) {
+    if (registerAlternateDrawPass == 1) {
         *(void (**)(void))(data_02160af0 + 0x28) = func_020f0aec;
-        *(s32 *)(data_02160af0 + 0x2c) = val - 9;
+        *(s32 *)(data_02160af0 + 0x2c) = updatePriority - 9;
         func_0210db40(data_02160af0 + 0x28);
     }
     *(void (**)(void))(data_02160af0 + 0x3c) = func_020f0fd0;
     *(s32 *)(data_02160af0 + 0x40) = 0x3ea;
     func_0210dae0(data_02160af0 + 0x3c);
-    if (arg0 == 1) {
+    if (registerAlternateDrawPass == 1) {
         *(void (**)(void))(data_02160af0 + 0x50) = func_020f0fd0;
         *(s32 *)(data_02160af0 + 0x54) = 0x3ea;
         func_0210db40(data_02160af0 + 0x50);
