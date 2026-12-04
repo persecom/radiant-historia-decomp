@@ -21,26 +21,27 @@ extern u8 *data_02160a6c;
 extern void func_020d90bc(s32);
 
 s32 func_0205a83c(void) {
-    u8 *p = *data_02160244;
-    s32 i;
-    for (i = 0; i < *(s8 *)(p + 0x39); i++) {
-        u8 *q = ((u8 **)(p + 0x10))[i];
-        u8 *r = *(u8 **)q;
-        u8 *s = *(u8 **)(r + 0x128);
-        if (*(u32 *)(s + 0x24) != 0) {
+    /* Check that every batched actor has finished and no flow or AI gate remains. */
+    u8 *battleFlow = *data_02160244;
+    s32 actionIndex;
+    for (actionIndex = 0; actionIndex < *(s8 *)(battleFlow + BATTLE_BATCH_COUNT); actionIndex++) {
+        u8 *queuedActor = ((u8 **)(battleFlow + BATTLE_BATCH_ACTIONS))[actionIndex];
+        u8 *actor = *(u8 **)queuedActor;
+        u8 *action = *(u8 **)(actor + BATTLE_ACTOR_ACTION_CONTEXT);
+        if (*(u32 *)(action + BATTLE_ACTION_NEXT_STATE) != 0) {
             return 0;
         }
     }
     {
-        u8 *g = data_02160080;
-        if (*(u16 *)(g + 0x14) == 1) {
+        u8 *aiState = data_02160080;
+        if (*(u16 *)(aiState + BATTLE_AI_UNK_14) == 1) {
             return 0;
         }
-        if (*(u16 *)(g + 0x16) != 0) {
+        if (*(u16 *)(aiState + BATTLE_AI_UNK_16) != 0) {
             return 0;
         }
     }
-    if (*(u8 *)(p + 0x7a) != 0) {
+    if (*(u8 *)(battleFlow + BATTLE_FLOW_UNK_7A) != 0) {
         return 0;
     }
     return 1;
