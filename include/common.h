@@ -3,6 +3,9 @@
 #ifndef COMMON_H
 #define COMMON_H
 
+/* ACSV player points to its automatic fade controller at byte 0x10. */
+enum AcsvSoundUpdateLayout { ACSV_SOUND_FADE_CONTROLLER = 0x10 };
+
 /* Script-runner links and embedded callback state used during destruction. */
 enum ScriptRunnerRemovalLayout {
     SCRIPT_RUNNER_RESOURCE = 0x128, SCRIPT_RUNNER_CALLBACK = 0x144,
