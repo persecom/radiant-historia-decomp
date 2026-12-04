@@ -40,27 +40,28 @@ void func_020db4fc(void) {
 }
 
 extern void actor_set_anim_state(void *, s32, s32);
+/* Handle defeated actors and restore eligible actors to their saved positions and idle animation. */
 void func_020db56c(void) {
-    u8 *node = *(u8 **)(data_02160a6c + 0xb8);
-    while (node != NULL) {
-        u8 *sub = *(u8 **)(node + 0x118);
-        if (*(s32 *)(sub + 0x70) != 0 && *(s32 *)(sub + 4) <= 0) {
-            func_020db35c(node, 0);
+    u8 *actor = *(u8 **)(data_02160a6c + BATTLE_IDLE_ACTOR_LIST);
+    while (actor != NULL) {
+        u8 *unit = *(u8 **)(actor + BATTLE_ACTOR_UNIT);
+        if (*(s32 *)(unit + ACTOR_ANIMATION_UNIT_ENABLED) != 0 && *(s32 *)(unit + BATTLE_UNIT_HP) <= 0) {
+            func_020db35c(actor, 0);
         } else {
-            u8 state = node[0x104];
-            if (state != 0 && state != 0x13 && (*(u32 *)(sub + 0x78) & 0x10) == 0) {
-                if (*(s32 *)(node + 0x1c0) == 1) {
-                    *(u32 *)(node + 0x0) = *(u32 *)(node + 0xec);
-                    *(u32 *)(node + 0x8) = *(u32 *)(node + 0xf4);
-                    *(s32 *)(node + 0x1c0) = 0;
+            u8 animationState = actor[ACTOR_ANIMATION_STATE];
+            if (animationState != BATTLE_IDLE_ANIMATION && animationState != BATTLE_IDLE_PRESERVED_STATE_13 && (*(u32 *)(unit + BATTLE_IDLE_UNIT_FLAGS) & BATTLE_IDLE_UNIT_INHIBIT) == 0) {
+                if (*(s32 *)(actor + BATTLE_IDLE_RESTORE_POSITION) == 1) {
+                    *(u32 *)(actor + BATTLE_IDLE_POSITION_X) = *(u32 *)(actor + BATTLE_IDLE_SAVED_X);
+                    *(u32 *)(actor + BATTLE_IDLE_POSITION_Z) = *(u32 *)(actor + BATTLE_IDLE_SAVED_Z);
+                    *(s32 *)(actor + BATTLE_IDLE_RESTORE_POSITION) = 0;
                 }
-                if (*(s16 *)(node + 0x98) == 0) {
-                    node[0xa2] &= ~4;
-                    actor_set_anim_state(node, 0, 0);
+                if (*(s16 *)(actor + BATTLE_IDLE_ACTOR_FIELD_98) == 0) {
+                    actor[BATTLE_IDLE_ACTOR_FLAGS] &= ~4;
+                    actor_set_anim_state(actor, BATTLE_IDLE_ANIMATION, 0);
                 }
             }
         }
-        node = *(u8 **)(node + 0x174);
+        actor = *(u8 **)(actor + BATTLE_ACTOR_NEXT_B8);
     }
 }
 
