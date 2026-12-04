@@ -2,6 +2,14 @@
  * in new headers next to it. */
 #ifndef COMMON_H
 #define COMMON_H
+/* List-panel displacement is 20.12 fixed point. */
+enum UiSlideListPanelLayout {
+    UI_SLIDE_LIST_WIDGETS = 0x4c,
+    UI_SLIDE_LIST_TEXT_RESOURCE = 0x88,
+    UI_SLIDE_LIST_DISPLACEMENT = 0x94,
+    UI_SLIDE_LIST_START_DISPLACEMENT = 0x5a000,
+    UI_WIDGET_FLAG_BIT0 = 1
+};
 /* DMA fill32: fixed source, 32-bit units, optional IRQ and immediate enable. */
 /* Incrementing 32-bit DMA copy control words, with optional enable and IRQ bits. */
 #define DMA_COPY32_CONTROL 0x04000000
