@@ -3,6 +3,10 @@
 /* Completion callback and wait queue layout shared by asynchronous operations. */
 enum AsyncOperationLayout {
     ASYNC_OPERATION_FLAGS = 4,
+    ASYNC_OPERATION_THREAD_PRIORITY = 8,
+    ASYNC_OPERATION_THREAD = 0x28,
+    ASYNC_OPERATION_WORK_CALLBACK = 0x4e8,
+    ASYNC_OPERATION_WORK_READY = 8,
     ASYNC_OPERATION_PENDING = 4,
     ASYNC_OPERATION_CALLBACK = 0x4ec,
     ASYNC_OPERATION_CALLBACK_ARG = 0x4f0,
