@@ -2351,6 +2351,14 @@ typedef struct {
 #define ANIMATION_TRACK_S16_SAMPLES 0x20000000u
 #define ANIMATION_LOOP_INTERPOLATION 2
 
+/* Row-major 3x3 matrix with signed 20.12 fixed-point entries. */
+typedef struct {
+    s32 _00, _01, _02;
+    s32 _10, _11, _12;
+    s32 _20, _21, _22;
+} RotationMatrixFx12;
+#define ROTATION_FX12_ONE 4096
+
 
 typedef struct Unk_020895a0 {
     s32 unk0;
