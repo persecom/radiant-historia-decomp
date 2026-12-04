@@ -3644,6 +3644,14 @@ enum AcsSoundFadeLayout {
     ACS_SOUND_AHX_WORK_PER_PLAYER = 0x1800
 };
 
+/* Actor display positions include an optional resource translation. */
+enum ActorDisplayPositionLayout {
+    ACTOR_DISPLAY_RESOURCE = 0x1a4,
+    ACTOR_DISPLAY_X = 0x1a8, ACTOR_DISPLAY_Y = 0x1ac, ACTOR_DISPLAY_Z = 0x1b0,
+    ACTOR_RESOURCE_OFFSET_X = 0x18, ACTOR_RESOURCE_OFFSET_Y = 0x1c,
+    ACTOR_RESOURCE_OFFSET_Z = 0x20
+};
+
 enum BattleStatusTimerLayout {
     BATTLE_SCENE_ACTORS_70 = 0x70,
     BATTLE_ACTOR_NEXT_70 = 0x13c,
