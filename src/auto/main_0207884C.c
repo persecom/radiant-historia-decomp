@@ -197,15 +197,16 @@ void func_02078a40(void) {
     } while (hazard != NULL);
 }
 
-s32 func_02078d8c(Obj_02078d8c *obj, s32 arg1) {
-    Obj_02078d8c *target = data_021600ac->player;
-    Vec3_02078d8c pos = obj->pos;
-    pos.z -= ((u32)obj->collisionRadius >> 1) << 12;
+s32 func_02078d8c(Obj_02078d8c *actor, s32 extraRadius) {
+    /* Test player contact using a rearward-shifted point and a 16-unit vertical range. */
+    Obj_02078d8c *player = data_021600ac->player;
+    Vec3_02078d8c contactPosition = actor->pos;
+    contactPosition.z -= ((u32)actor->collisionRadius >> 1) << 12;
 
-    if (obj != NULL && target != NULL) {
-        if (func_0210c2f4(target, &pos) <= ((target->collisionRadius + arg1) << 12) &&
-            obj->pos.y <= target->pos.y + 0x10000) {
-            if (obj->pos.y >= target->pos.y) {
+    if (actor != NULL && player != NULL) {
+        if (func_0210c2f4(player, &contactPosition) <= ((player->collisionRadius + extraRadius) << 12) &&
+            actor->pos.y <= player->pos.y + FIELD_CONTACT_HEIGHT_TOLERANCE) {
+            if (actor->pos.y >= player->pos.y) {
                 return 1;
             }
         }
