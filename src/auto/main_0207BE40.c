@@ -160,40 +160,41 @@ void func_0207c17c(void) {
 
 extern s32 func_0210c2f4(void *, void *);
 extern s32 func_020bdba0(u16);
+/* Scan nearby field actors and copy an eligible actor ID to the reference actor's state. */
 void func_0207c200(void) {
-    u8 *p = *(u8 **)(data_021600f0 + 0x10);
-    u8 *r5;
-    u8 *obj;
+    u8 *scan = *(u8 **)(data_021600f0 + FIELD_OBJECT_SCAN_STATE);
+    u8 *actor;
+    u8 *referenceActor;
     u8 *node;
 
-    if (*(u8 *)(p + 0) == 0) {
+    if (*(u8 *)(scan + FIELD_OBJECT_SCAN_ACTIVE) == 0) {
         return;
     }
-    obj = *(u8 **)(data_021600ac + 0x68);
-    *(u16 *)(p + 2) = *(u16 *)(p + 2) - 1;
-    if (*(volatile u16 *)(p + 2) == 0) {
-        *(u16 *)(p + 2) = 0x1c2;
+    referenceActor = *(u8 **)(data_021600ac + FIELD_MP_ABILITY_PLAYER);
+    *(u16 *)(scan + FIELD_OBJECT_SCAN_TIMER) = *(u16 *)(scan + FIELD_OBJECT_SCAN_TIMER) - 1;
+    if (*(volatile u16 *)(scan + FIELD_OBJECT_SCAN_TIMER) == 0) {
+        *(u16 *)(scan + FIELD_OBJECT_SCAN_TIMER) = FIELD_OBJECT_SCAN_PERIOD;
     }
-    node = *(u8 **)(p + 4);
+    node = *(u8 **)(scan + FIELD_OBJECT_SCAN_HEAD);
     if (node == NULL) {
         return;
     }
     while (node != NULL) {
-        r5 = *(u8 **)(node + 0x2c);
-        if (r5 != NULL) {
-            if (*(u16 *)(*(u8 **)(obj + 0xb0) + 4) == 0 &&
-                *(u16 *)(r5 + 0x8e) == 0x14c9) {
-                if (func_0210c2f4(r5, obj) < 0x20000) {
-                    if (func_020bdba0(*(u16 *)(*(u8 **)(r5 + 0xb0) + 0x22)) == 0) {
-                        *(u16 *)(*(u8 **)(obj + 0xb0) + 4) = *(u16 *)(r5 + 0x90);
+        actor = *(u8 **)(node + FIELD_OBJECT_NODE_ACTOR);
+        if (actor != NULL) {
+            if (*(u16 *)(*(u8 **)(referenceActor + 0xb0) + 4) == 0 &&
+                *(u16 *)(actor + 0x8e) == 0x14c9) {
+                if (func_0210c2f4(actor, referenceActor) < FIELD_OBJECT_SCAN_RANGE) {
+                    if (func_020bdba0(*(u16 *)(*(u8 **)(actor + 0xb0) + 0x22)) == 0) {
+                        *(u16 *)(*(u8 **)(referenceActor + 0xb0) + 4) = *(u16 *)(actor + 0x90);
                     }
                 }
             }
-            if (*(u16 *)(p + 2) == 0) {
-                *(u32 *)(r5 + 0xac) |= 0x80000;
+            if (*(u16 *)(scan + FIELD_OBJECT_SCAN_TIMER) == 0) {
+                *(u32 *)(actor + 0xac) |= 0x80000;
             }
         }
-        node = *(u8 **)(node + 0x54);
+        node = *(u8 **)(node + FIELD_OBJECT_NODE_NEXT);
     }
 }
 
