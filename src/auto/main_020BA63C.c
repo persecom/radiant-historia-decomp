@@ -39,26 +39,27 @@ extern void func_02108e54(u32);
 extern void func_020bad3c(void);
 extern void func_020baeb0(void);
 extern void func_0210dc88(void);
-void func_020ba63c(s32 arg0) {
-    void *root = (void *)data_021601ec;
-    void *obj5 = ui_child_list_get(*(void **)((u8 *)root + 0x4c), 5);
-    void *obj6 = ui_child_list_get(*(void **)((u8 *)root + 0x4c), 6);
-    void *obj4;
+/* Switch the list controls and their shared frame between active and inactive states. */
+void func_020ba63c(s32 listControlsActive) {
+    void *menu = (void *)data_021601ec;
+    void *activeControl = ui_child_list_get(*(void **)((u8 *)menu + UI_SLIDE_LIST_WIDGETS), 5);
+    void *inactiveControl = ui_child_list_get(*(void **)((u8 *)menu + UI_SLIDE_LIST_WIDGETS), 6);
+    void *frame;
 
-    if (arg0 != 0) {
-        func_020c738c(obj5, 0, 1);
-        func_020c738c(obj6, 1, 1);
+    if (listControlsActive != 0) {
+        func_020c738c(activeControl, 0, UI_WIDGET_FLAG_BIT0);
+        func_020c738c(inactiveControl, 1, UI_WIDGET_FLAG_BIT0);
     } else {
-        func_020c738c(obj6, 0, 1);
-        func_020c738c(obj5, 1, 1);
+        func_020c738c(inactiveControl, 0, UI_WIDGET_FLAG_BIT0);
+        func_020c738c(activeControl, 1, UI_WIDGET_FLAG_BIT0);
     }
-    obj4 = ui_child_list_get(*(void **)((u8 *)root + 0x4c), 4);
-    if (arg0 != 0) {
-        *(u16 *)((u8 *)obj4 + 0x32) = 0;
-        *(u16 *)((u8 *)obj4 + 0x34) = 0;
+    frame = ui_child_list_get(*(void **)((u8 *)menu + UI_SLIDE_LIST_WIDGETS), 4);
+    if (listControlsActive != 0) {
+        *(u16 *)((u8 *)frame + MENU_SELECTION_RECT_X) = 0;
+        *(u16 *)((u8 *)frame + MENU_SELECTION_RECT_Y) = 0;
     } else {
-        *(u16 *)((u8 *)obj4 + 0x32) = 0;
-        *(u16 *)((u8 *)obj4 + 0x34) = 0xb;
+        *(u16 *)((u8 *)frame + MENU_SELECTION_RECT_X) = 0;
+        *(u16 *)((u8 *)frame + MENU_SELECTION_RECT_Y) = 0xb;
     }
 }
 
