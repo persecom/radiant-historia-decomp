@@ -293,22 +293,23 @@ void func_0200462c(void) {
 }
 
 void func_02004668(void) {
-    s32 val = func_02005440();
-    data_0215cd40[0] = val;
-    switch (val) {
-    case 2:
-    case 3:
-        data_0215cd40[4] = 0x06800000;
+    /* Map the clear-image banks to LCDC and save their mask and upload base. */
+    s32 bankMask = func_02005440();
+    data_0215cd40[CLEAR_IMAGE_SAVED_BANKS] = bankMask;
+    switch (bankMask) {
+    case VRAM_BANK_B:
+    case VRAM_BANK_A | VRAM_BANK_B:
+        data_0215cd40[CLEAR_IMAGE_UPLOAD_BASE] = CLEAR_IMAGE_BANK_B_BASE;
         break;
-    case 8:
-    case 0xc:
-        data_0215cd40[4] = 0x06840000;
+    case VRAM_BANK_D:
+    case VRAM_BANK_C | VRAM_BANK_D:
+        data_0215cd40[CLEAR_IMAGE_UPLOAD_BASE] = CLEAR_IMAGE_BANK_D_BASE;
         break;
-    case 1:
-        data_0215cd40[4] = 0x067e0000;
+    case VRAM_BANK_A:
+        data_0215cd40[CLEAR_IMAGE_UPLOAD_BASE] = CLEAR_IMAGE_BANK_A_BASE;
         break;
-    case 4:
-        data_0215cd40[4] = 0x06820000;
+    case VRAM_BANK_C:
+        data_0215cd40[CLEAR_IMAGE_UPLOAD_BASE] = CLEAR_IMAGE_BANK_C_BASE;
         break;
     }
 }
