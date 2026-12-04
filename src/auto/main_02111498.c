@@ -8,12 +8,6 @@ typedef struct {
 } MainSub_6C;
 
 typedef struct {
-    u16 f0;
-    s16 f2;
-    s16 f4;
-} Unk_02144c84;
-
-typedef struct {
     u16 f00;
     s16 f02;
     s16 f04;
