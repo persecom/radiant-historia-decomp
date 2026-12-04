@@ -209,33 +209,32 @@ void func_020c3244(u8 arg0) {
 }
 
 extern void *func_020c2584(void *, s32);
-void func_020c32e8(void *arg0, s16 arg1, u8 arg2) {
-    u8 *node = *(u8 **)(data_02160090 + 0x60);
-
+/* Accumulate an actor's excess speed and queue an extra turn when it exceeds 50. */
+void func_020c32e8(void *actor, s16 excessSpeed, u8 turnGroup) {
+    u8 *node = *(u8 **)(data_02160090 + BATTLE_ORDER_EXCESS_LIST);
     while (node != NULL) {
-        if (*(void **)(node + 4) == arg0) {
+        if (*(void **)(node + BATTLE_EXCESS_ACTOR) == actor) {
             break;
         }
-        node = *(u8 **)(node + 0xc);
+        node = *(u8 **)(node + BATTLE_EXCESS_NEXT);
     }
-
     if (node == NULL) {
-        node = (u8 *)func_0210c594(0x10, data_02155c3c);
-        *(s16 *)node = arg1;
-        *(void **)(node + 4) = arg0;
-        func_021167f0((void **)(data_02160090 + 0x60), node);
+        node = (u8 *)func_0210c594(BATTLE_EXCESS_NODE_SIZE, data_02155c3c);
+        *(s16 *)node = excessSpeed;
+        *(void **)(node + BATTLE_EXCESS_ACTOR) = actor;
+        func_021167f0((void **)(data_02160090 + BATTLE_ORDER_EXCESS_LIST), node);
     } else {
-        *(u16 *)node = *(s16 *)node + arg1;
-        s32 count = *(volatile s16 *)node;
-        if (count > 0x32) {
-            *(s16 *)node = count - 0x32;
-            if (data_02160090[0x80] != 1) {
-                u8 *p = (u8 *)func_020c2584(arg0, 0);
-                p[0] = arg2;
-                p[0x14] = 0;
-                p[0x1a] = 0;
-                *(u16 *)(p + 0x18) |= 1;
-                func_021167f0((void **)(data_02160090 + 0x6c), p);
+        *(u16 *)node = *(s16 *)node + excessSpeed;
+        s32 accumulatedSpeed = *(volatile s16 *)node;
+        if (accumulatedSpeed > BATTLE_EXTRA_TURN_THRESHOLD) {
+            *(s16 *)node = accumulatedSpeed - BATTLE_EXTRA_TURN_THRESHOLD;
+            if (data_02160090[BATTLE_ORDER_SUPPRESS_EXTRA_TURNS] != 1) {
+                u8 *extraTurn = (u8 *)func_020c2584(actor, 0);
+                extraTurn[BATTLE_ORDER_GROUP] = turnGroup;
+                extraTurn[BATTLE_ORDER_TIE_BREAK] = 0;
+                extraTurn[BATTLE_ORDER_NEEDS_NORMALIZATION] = 0;
+                *(u16 *)(extraTurn + BATTLE_ORDER_FLAGS) |= 1;
+                func_021167f0((void **)(data_02160090 + BATTLE_ORDER_PENDING_LIST), extraTurn);
             }
         }
     }
