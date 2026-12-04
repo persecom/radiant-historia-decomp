@@ -94,22 +94,23 @@ void func_020767a0(void) {
     }
 }
 
+/* Draw the lower credits image and scrolling text, or the skip prompt while ending. */
 void func_020767fc(void) {
-    u8 *r4 = (u8 *)func_020764e4();
-    switch (*(u8 *)(r4 + 0x54)) {
-    case 0:
+    u8 *credits = (u8 *)func_020764e4();
+    switch (*(u8 *)(credits + CREDITS_PHASE)) {
+    case CREDITS_PHASE_PLAYING:
         func_020772b8();
-        if (*(s32 *)(r4 + 0x6c) <= 0x1cd4) {
-            func_02077180(1, *(s32 *)(r4 + 0x70));
+        if (*(s32 *)(credits + CREDITS_FRAME) <= CREDITS_LAST_IMAGE_FRAME) {
+            func_02077180(1, *(s32 *)(credits + CREDITS_PAGE_FRAME));
         }
-        func_02077110(*(s32 *)(r4 + 0x6c) + 0xf2);
+        func_02077110(*(s32 *)(credits + CREDITS_FRAME) + CREDITS_SUB_TEXT_SCROLL_OFFSET);
         break;
-    case 1:
+    case CREDITS_PHASE_SKIP_REQUESTED:
         break;
-    case 2:
-        func_020763ec(*(u32 *)(r4 + 0xa8));
+    case CREDITS_PHASE_ENDING:
+        func_020763ec(*(u32 *)(credits + CREDITS_SELECTED_OPTION));
         break;
-    case 3:
+    case CREDITS_PHASE_FINISHED:
         break;
     }
 }
