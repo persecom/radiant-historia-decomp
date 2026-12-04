@@ -113,28 +113,29 @@ void func_020767fc(void) {
     }
 }
 
+/* Advance credits playback, handle skipping, and prepare upcoming page textures. */
 void func_02076868(void) {
-    u8 *r4 = (u8 *)func_020764e4();
-    s32 val = *(s32 *)(r4 + 0x6c);
-    if (val <= 0x1fc2) {
-        *(s32 *)(r4 + 0x6c) = val + 1;
+    u8 *credits = (u8 *)func_020764e4();
+    s32 frame = *(s32 *)(credits + CREDITS_FRAME);
+    if (frame <= CREDITS_LAST_FRAME) {
+        *(s32 *)(credits + CREDITS_FRAME) = frame + 1;
     } else {
         func_0207763c();
-        *(u8 *)(r4 + 0x54) = 2;
+        *(u8 *)(credits + CREDITS_PHASE) = CREDITS_PHASE_ENDING;
         return;
     }
-    val = *(s32 *)(r4 + 0x6c);
-    if (val < 180) {
-        *(s32 *)(r4 + 0x70) = 0;
+    frame = *(s32 *)(credits + CREDITS_FRAME);
+    if (frame < CREDITS_START_FRAME) {
+        *(s32 *)(credits + CREDITS_PAGE_FRAME) = 0;
     } else {
-        *(s32 *)(r4 + 0x70) = (val - 180) % 300;
+        *(s32 *)(credits + CREDITS_PAGE_FRAME) = (frame - CREDITS_START_FRAME) % CREDITS_PAGE_FRAMES;
     }
-    if (data_021626a8 & 8) {
-        *(u8 *)(r4 + 0x54) = 1;
-        func_02108ea4(0, 1000, 1);
+    if (data_021626a8 & CREDITS_SKIP_BUTTON) {
+        *(u8 *)(credits + CREDITS_PHASE) = CREDITS_PHASE_SKIP_REQUESTED;
+        func_02108ea4(0, CREDITS_MUSIC_STOP_TIME, 1);
         return;
     }
-    func_02075fb8(*(s32 *)(r4 + 0x6c));
+    func_02075fb8(*(s32 *)(credits + CREDITS_FRAME));
 }
 
 u8 func_02076914(unsigned long arg0)
