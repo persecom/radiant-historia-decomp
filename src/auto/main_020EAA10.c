@@ -95,20 +95,21 @@ void func_020eaa10(u32 arg0) {
     *(u32 *)(data_02160a80 + 0x54) = arg0;
 }
 
-void *func_020eaa24(s32 arg0, s32 arg1) {
-    void *r5 = func_0210a4cc();
-    if (r5 == NULL) {
+/* Load patched character graphics and register them under their NCBR resource name. */
+void *func_020eaa24(s32 resourceName, s32 patchList) {
+    void *graphics = func_0210a4cc();
+    if (graphics == NULL) {
         return NULL;
     }
-    if (!func_020f1ffc(r5, arg0, 0, arg1)) {
-        if (r5 != NULL) {
-            func_0210c5dc(r5);
+    if (!func_020f1ffc(graphics, resourceName, 0, patchList)) {
+        if (graphics != NULL) {
+            func_0210c5dc(graphics);
         }
         return NULL;
     }
-    func_0210f3ac(func_0210eb98(&data_021518c0, arg0), r5, 0);
-    *(s32 *)((u8 *)r5 + 0x30) = 1;
-    return r5;
+    func_0210f3ac(func_0210eb98(&data_021518c0, resourceName), graphics, 0);
+    *(s32 *)((u8 *)graphics + CHARACTER_GRAPHICS_UNK_30) = 1;
+    return graphics;
 }
 
 #pragma opt_propagation off
