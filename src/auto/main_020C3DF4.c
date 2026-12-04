@@ -42,52 +42,53 @@ extern u8 data_021512a0[];
 extern u8 *func_0203be10(s32);
 extern void func_0203be60(void *, void *, void *);
 extern void func_0203be4c(void *);
-void func_020c3df4(u8 **arg0, s32 arg1) {
-    Unk20 buf1 = data_021444f0;
-    Unk14 buf2 = data_021444e0;
-    u8 *p = *arg0;
+void func_020c3df4(u8 **sprites, s32 drawPass) {
+    /* Draw enabled sprites for this pass as textured or solid-color quads. */
+    Unk20 texturedQuad = data_021444f0;
+    Unk14 colorQuad = data_021444e0;
+    u8 *sprite = *sprites;
 
-    while (p != NULL) {
-        if ((arg1 == 1 && (*(u16 *)(p + 0x2a) & 2)) || (arg1 == 0 && !(*(u16 *)(p + 0x2a) & 2))) {
-            if (*(u16 *)(p + 0x2a) & 1) {
-                if (!(*(u16 *)(p + 0x2a) & 8)) {
-                    *(volatile u32 *)0x040004a4 = 0x20000880 | ((*(s8 *)(p + 0x18)) << 16);
-                    if (*(u16 *)(p + 0x2a) & 4) {
-                        func_020a3c54(*(u16 *)(p + 0x14));
+    while (sprite != NULL) {
+        if ((drawPass == 1 && (*(u16 *)(sprite + 0x2a) & 2)) || (drawPass == 0 && !(*(u16 *)(sprite + 0x2a) & 2))) {
+            if (*(u16 *)(sprite + 0x2a) & 1) {
+                if (!(*(u16 *)(sprite + 0x2a) & 8)) {
+                    *(volatile u32 *)0x040004a4 = 0x20000880 | ((*(s8 *)(sprite + 0x18)) << 16);
+                    if (*(u16 *)(sprite + 0x2a) & 4) {
+                        func_020a3c54(*(u16 *)(sprite + 0x14));
                     } else {
-                        func_020a3bbc(*(u16 *)(p + 0x14));
+                        func_020a3bbc(*(u16 *)(sprite + 0x14));
                     }
-                    buf1.v[1] = *(s16 *)(p + 0x22);
-                    buf1.v[2] = *(s16 *)(p + 0x24);
-                    buf1.v[3] = *(s16 *)(p + 0x26);
-                    buf1.v[4] = *(s16 *)(p + 0x28);
+                    texturedQuad.v[1] = *(s16 *)(sprite + 0x22);
+                    texturedQuad.v[2] = *(s16 *)(sprite + 0x24);
+                    texturedQuad.v[3] = *(s16 *)(sprite + 0x26);
+                    texturedQuad.v[4] = *(s16 *)(sprite + 0x28);
                     {
-                        s32 x = *(s32 *)(p + 0x0);
-                        s32 y = *(s32 *)(p + 0x4);
-                        buf1.v[5] = x;
-                        buf1.v[6] = y;
+                        s32 x = *(s32 *)(sprite + 0x0);
+                        s32 y = *(s32 *)(sprite + 0x4);
+                        texturedQuad.v[5] = x;
+                        texturedQuad.v[6] = y;
                     }
-                    buf1.v[7] = *(s32 *)(p + 0x8);
+                    texturedQuad.v[7] = *(s32 *)(sprite + 0x8);
                     {
-                        s32 h = (*(s16 *)(p + 0x28) * *(s32 *)(p + 0x10)) >> 12;
-                        s32 w = (*(s16 *)(p + 0x26) * *(s32 *)(p + 0xc)) >> 12;
-                        buf1.v[8] = w;
-                        buf1.v[9] = h;
+                        s32 scaledHeight = (*(s16 *)(sprite + 0x28) * *(s32 *)(sprite + 0x10)) >> 12;
+                        s32 scaledWidth = (*(s16 *)(sprite + 0x26) * *(s32 *)(sprite + 0xc)) >> 12;
+                        texturedQuad.v[8] = scaledWidth;
+                        texturedQuad.v[9] = scaledHeight;
                     }
-                    func_021098ac(&buf1);
+                    func_021098ac(&texturedQuad);
                 } else {
-                    *(volatile u32 *)0x040004a4 = 0x20000880 | ((*(s8 *)(p + 0x18)) << 16);
-                    buf2.v[1] = *(s32 *)(p + 0x0);
-                    buf2.v[2] = *(s32 *)(p + 0x4);
-                    buf2.v[3] = *(s32 *)(p + 0x8);
-                    buf2.v[4] = *(s16 *)(p + 0x1e);
-                    buf2.v[5] = *(s16 *)(p + 0x20);
-                    buf2.v[6] = *(u16 *)(p + 0x14);
-                    func_021099f8(&buf2);
+                    *(volatile u32 *)0x040004a4 = 0x20000880 | ((*(s8 *)(sprite + 0x18)) << 16);
+                    colorQuad.v[1] = *(s32 *)(sprite + 0x0);
+                    colorQuad.v[2] = *(s32 *)(sprite + 0x4);
+                    colorQuad.v[3] = *(s32 *)(sprite + 0x8);
+                    colorQuad.v[4] = *(s16 *)(sprite + 0x1e);
+                    colorQuad.v[5] = *(s16 *)(sprite + 0x20);
+                    colorQuad.v[6] = *(u16 *)(sprite + 0x14);
+                    func_021099f8(&colorQuad);
                 }
             }
         }
-        p = *(u8 **)(p + 0x30);
+        sprite = *(u8 **)(sprite + 0x30);
     }
 }
 
