@@ -888,6 +888,15 @@ enum CreditsEntryLayout {
     CREDITS_ENTRY_TRAILING_VALUE = 0x24,
     CREDITS_ENTRY_COUNT = 0x74, CREDITS_ENTRY_TABLE = 0x78
 };
+/* Main BG extended-palette uploads temporarily expose banks E/F/G through LCDC. */
+enum BgExtPaletteUploadLayout {
+    BG_EXT_UPLOAD_LOGICAL_OFFSET = 3, BG_EXT_UPLOAD_LCDC_BASE = 4,
+    BG_EXT_UPLOAD_SAVED_BANKS = 5,
+    VRAM_LCDC_BANK_E_BASE = 0x06880000,
+    VRAM_LCDC_BANK_F_BASE = 0x06890000,
+    VRAM_LCDC_BANK_G_BASE = 0x06894000,
+    BG_EXT_PALETTE_BANK_G_OFFSET = 0x4000
+};
 enum VramUploadLayout {
     VRAM_UPLOAD_FIRST_BASE = 1,
     VRAM_UPLOAD_SECOND_BASE = 6,
