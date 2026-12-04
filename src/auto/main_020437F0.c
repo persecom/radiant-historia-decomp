@@ -1,5 +1,6 @@
 /* 15 functions from 0x020437F0 to 0x020447A4 (main), found by ds-decomp. */
 #include "common.h"
+#include "scene_callbacks.h"
 extern u8 data_02146438[],data_02146460[];
 extern u8 data_02146408[],data_02146410[];
 extern void *data_021600b8;
@@ -96,17 +97,18 @@ void func_02043870(void) {
     func_0210f138();
 }
 
+/* Register the field controller, player interaction, and HUD frame tasks. */
 void func_020438d8(void) {
-    register u32 v = 0x3ec;
-    *(void **)(*(u8 **)(data_021600a8 + 4) + 0x18) = (void *)func_020423f8;
-    *(u32 *)(*(u8 **)(data_021600a8 + 4) + 0x1c) = 0x3f3;
-    func_0210d9e4(*(u8 **)(data_021600a8 + 4) + 0x18);
-    *(void **)(*(u8 **)(data_021600a8 + 4) + 0x2c) = (void *)func_020415d0;
-    *(u32 *)(*(u8 **)(data_021600a8 + 4) + 0x30) = v;
-    func_0210d9e4(*(u8 **)(data_021600a8 + 4) + 0x2c);
-    *(void **)(*(u8 **)(data_021600a8 + 4) + 0x40) = (void *)func_02042634;
-    *(u32 *)(*(u8 **)(data_021600a8 + 4) + 0x44) = v - 3;
-    func_0210db70(*(u8 **)(data_021600a8 + 4) + 0x40);
+    register u32 interactionPriority = FIELD_INTERACTION_PRIORITY;
+    *(void **)(*(u8 **)(data_021600a8 + FIELD_CONTROLLER_SLOT) + FIELD_UPDATE_TASK) = (void *)func_020423f8;
+    *(u32 *)(*(u8 **)(data_021600a8 + FIELD_CONTROLLER_SLOT) + FIELD_UPDATE_TASK_PRIORITY) = FIELD_UPDATE_PRIORITY;
+    func_0210d9e4(*(u8 **)(data_021600a8 + FIELD_CONTROLLER_SLOT) + FIELD_UPDATE_TASK);
+    *(void **)(*(u8 **)(data_021600a8 + FIELD_CONTROLLER_SLOT) + FIELD_INTERACTION_TASK) = (void *)func_020415d0;
+    *(u32 *)(*(u8 **)(data_021600a8 + FIELD_CONTROLLER_SLOT) + FIELD_INTERACTION_TASK_PRIORITY) = interactionPriority;
+    func_0210d9e4(*(u8 **)(data_021600a8 + FIELD_CONTROLLER_SLOT) + FIELD_INTERACTION_TASK);
+    *(void **)(*(u8 **)(data_021600a8 + FIELD_CONTROLLER_SLOT) + FIELD_HUD_TASK) = (void *)func_02042634;
+    *(u32 *)(*(u8 **)(data_021600a8 + FIELD_CONTROLLER_SLOT) + FIELD_HUD_TASK_PRIORITY) = interactionPriority - FIELD_HUD_PRIORITY_DELTA;
+    func_0210db70(*(u8 **)(data_021600a8 + FIELD_CONTROLLER_SLOT) + FIELD_HUD_TASK);
 }
 
 extern s32 func_0210c2f4(void *, s32 *);
