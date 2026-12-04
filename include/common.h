@@ -2,6 +2,11 @@
  * in new headers next to it. */
 #ifndef COMMON_H
 #define COMMON_H
+/* Paired character sprites in the equipment menu and their slide-in state. */
+enum EquipmentPortraitLayout {
+ EQUIPMENT_PORTRAIT_LEFT = 0x5564, EQUIPMENT_PORTRAIT_RIGHT = 0x5568,
+ EQUIPMENT_PORTRAIT_SLIDE_TICKS = 0x556c, EQUIPMENT_PORTRAIT_CHARACTER = 0x556d
+};
 /* Each of nine battle cells selects four shared corner-marker IDs. */
 typedef struct BattleCellCornerTable {
     short values[36];
