@@ -119,18 +119,31 @@ s32 func_02052520(s32 *worldPosition)
 }
 #pragma opt_propagation on
 extern void func_020ea5d4(void *, s32);
-static void func_020526f0(Vec2_02052844 pos, u16 id, s32 mode, s32 enable) {
- u8 *node = find_node_02052844(id);
- if (!node) return;
- *(s32 *)(node+0x1c)=pos.x<<12;
- *(s32 *)(node+0x20)=(pos.y-48)<<12;
- if (*(u32 *)(node+0x18)&1) {
- void *obj = *(void **)node;
- if(mode==0) {if(func_02117d80(obj)==9) *(u32 *)(node+0x18)&=~1;}
- else if(mode==1) {if(func_02117d80(obj)==10) *(u32 *)(node+0x18)&=~1;}
- else if(mode==2) {if(func_02117d80(obj)==12) *(u32 *)(node+0x18)&=~1;}
- else if(mode==3) {if(func_02117d80(obj)==15) *(u32 *)(node+0x18)&=~1;}
- } else if(enable) {*(u32 *)(node+0x18)|=1; func_020ea5d4(node,mode);}
+/* Position a field indicator and start or finish its selected animation. */
+static void func_020526f0(Vec2_02052844 screenPosition, u16 indicatorId, s32 animationMode, s32 enable) {
+    u8 *node = find_node_02052844(indicatorId);
+    if (!node) return;
+    *(s32 *)(node + MAP_MARKER_SPRITE_X) = screenPosition.x << 12;
+    *(s32 *)(node + MAP_MARKER_SPRITE_Y) = (screenPosition.y - FIELD_INDICATOR_Y_OFFSET) << 12;
+    if (*(u32 *)(node + MAP_MARKER_SPRITE_FLAGS) & FIELD_INDICATOR_ACTIVE) {
+        void *sprite = *(void **)node;
+        if (animationMode == 0) {
+            if (func_02117d80(sprite) == FIELD_INDICATOR_MODE_0_END)
+                *(u32 *)(node + MAP_MARKER_SPRITE_FLAGS) &= ~FIELD_INDICATOR_ACTIVE;
+        } else if (animationMode == 1) {
+            if (func_02117d80(sprite) == FIELD_INDICATOR_MODE_1_END)
+                *(u32 *)(node + MAP_MARKER_SPRITE_FLAGS) &= ~FIELD_INDICATOR_ACTIVE;
+        } else if (animationMode == 2) {
+            if (func_02117d80(sprite) == FIELD_INDICATOR_MODE_2_END)
+                *(u32 *)(node + MAP_MARKER_SPRITE_FLAGS) &= ~FIELD_INDICATOR_ACTIVE;
+        } else if (animationMode == 3) {
+            if (func_02117d80(sprite) == FIELD_INDICATOR_MODE_3_END)
+                *(u32 *)(node + MAP_MARKER_SPRITE_FLAGS) &= ~FIELD_INDICATOR_ACTIVE;
+        }
+    } else if (enable) {
+        *(u32 *)(node + MAP_MARKER_SPRITE_FLAGS) |= FIELD_INDICATOR_ACTIVE;
+        func_020ea5d4(node, animationMode);
+    }
 }
 
 void func_02052844(u8 *arg0, s32 arg1, s32 arg2) {
