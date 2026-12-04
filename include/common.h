@@ -3,6 +3,16 @@
 #ifndef COMMON_H
 #define COMMON_H
 
+/* Battle actors keep their pending motion-command queue at offset 0x120. */
+typedef struct BattleMotionQueueOwner {
+    unsigned char unk_00[0x120];
+    void *motionCommands;
+} BattleMotionQueueOwner;
+enum BattleMotionEffectCommand {
+    BATTLE_MOTION_SPAWN_OBJECT = 6, BATTLE_MOTION_SPAWN_EFFECT = 7,
+    BATTLE_MOTION_COMMAND_08 = 8, BATTLE_MOTION_SPAWN_OBJECT_EXTENDED = 0x18
+};
+
 /* Event task script paths select either a battle event part or a time-move script. */
 enum EventScriptPathConstant {
     EVENT_SCRIPT_PATH_BYTES = 0x20, EVENT_SCRIPT_PATH_BATTLE = 0,
