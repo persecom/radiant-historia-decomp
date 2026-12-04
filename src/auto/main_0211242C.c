@@ -152,30 +152,31 @@ void func_021126fc(u8 *arg0, u32 arg1) {
 }
 
 void *func_02112f88(u16);
-void func_02112724(u8 *arg0) {
- u8 *table;
- u8 *p=*(u8 **)(arg0+0x48);
- s32 index=0;
- u8 *node, *obj;
- table=p+0x30;
- func_0211137c(arg0);
- node=func_02111d7c(*(void **)(arg0+0x48),*(u16 *)(arg0+0x3a));
- if(node != NULL && (node[6]&1)) index=1;
- obj=ui_child_list_get(*(void **)(arg0+0x30),4);
- if(*(u16 *)(arg0+0x3c)) *(u16 *)(obj+0x30)=((u16 *)(table+0x26))[index];
- else *(u16 *)(obj+0x30)=((u16 *)(table+0x22))[index];
- obj=ui_child_list_get(*(void **)(arg0+0x30),5);
- if(*(u16 *)(arg0+0x3c)) *(u16 *)(obj+0x30)=((u16 *)(table+0x26))[index];
- else *(u16 *)(obj+0x30)=((u16 *)(table+0x22))[index];
- if(node != NULL) {
- void *v=func_02112f88(*(u16 *)(node+2));
- if(v != NULL) {
- u32 val;
- if(func_02112620(p)&1) val=func_02113624(v);
- else val=func_0211361c(v);
- func_021126fc(arg0,val);
- } else func_021126fc(arg0,0);
- }
+/* Refresh the selected entry's value widgets and choose their active or inactive style. */
+void func_02112724(u8 *screen) {
+    u8 *style;
+    u8 *screenData = *(u8 **)(screen + UI_LIST_ROW_OWNER);
+    s32 styleIndex = 0;
+    u8 *entry, *widget;
+    style = screenData + UI_LIST_OWNER_STYLE;
+    func_0211137c(screen);
+    entry = func_02111d7c(*(void **)(screen + UI_LIST_ROW_OWNER), *(u16 *)(screen + UI_LIST_ROW_ENTRY_ID));
+    if (entry != NULL && (entry[UI_LIST_ENTRY_FLAGS] & UI_LIST_ENTRY_DISABLED)) styleIndex = 1;
+    widget = ui_child_list_get(*(void **)(screen + UI_LIST_ROW_CHILDREN), 4);
+    if (*(u16 *)(screen + UI_LIST_ROW_SELECTED)) *(u16 *)(widget + 0x30) = ((u16 *)(style + 0x26))[styleIndex];
+    else *(u16 *)(widget + 0x30) = ((u16 *)(style + 0x22))[styleIndex];
+    widget = ui_child_list_get(*(void **)(screen + UI_LIST_ROW_CHILDREN), 5);
+    if (*(u16 *)(screen + UI_LIST_ROW_SELECTED)) *(u16 *)(widget + 0x30) = ((u16 *)(style + 0x26))[styleIndex];
+    else *(u16 *)(widget + 0x30) = ((u16 *)(style + 0x22))[styleIndex];
+    if (entry != NULL) {
+        void *valueRecord = func_02112f88(*(u16 *)(entry + UI_LIST_ENTRY_TEXT_ID));
+        if (valueRecord != NULL) {
+            u32 displayValue;
+            if (func_02112620(screenData) & 1) displayValue = func_02113624(valueRecord);
+            else displayValue = func_0211361c(valueRecord);
+            func_021126fc(screen, displayValue);
+        } else func_021126fc(screen, 0);
+    }
 }
 
 void func_021127fc(u8 *arg0) {
