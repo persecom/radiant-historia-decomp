@@ -30,6 +30,11 @@ enum BattleTextPanelLayout {
 };
 /* GBA cartridge header marker used to select the module-ID location. */
 enum CartridgeHeaderConstant { CTRDG_GBA_FIXED_VALUE = 0x96 };
+/* ID-keyed field-node list and its ten-entry distinct-ID scratch table. */
+enum FieldNodeListLayout {
+    FIELD_NODE_LIST_HEAD = 0x48, FIELD_NODE_NEXT = 0x24,
+    FIELD_NODE_DISTINCT_CAPACITY = 10
+};
 /* Texture SRT result: fixed-point scales, rotation, translation and texel dimensions. */
 enum TextureSrtLayout {
     TEX_SRT_SCALE_S = 0x18, TEX_SRT_SCALE_T = 0x1c,
