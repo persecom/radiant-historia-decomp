@@ -247,25 +247,26 @@ void func_020e410c(u16 *quad, s32 depth, s32 disabled) {
     func_021098ac(quad);
 }
 
-void func_020e419c(u16 *arg0, s32 arg1) {
-    s32 offset;
-    if (func_020df38c(3, 0x4000) != 0) {
-        func_020a3bbc(0x2a);
-        offset = 1;
+/* Draw the battle corner indicator using the variant selected by battle flags. */
+void func_020e419c(u16 *quad, s32 depth) {
+    s32 variantOffset;
+    if (func_020df38c(3, BATTLE_CORNER_VARIANT_FLAG) != 0) {
+        func_020a3bbc(BATTLE_CORNER_ALTERNATE_TEXTURE);
+        variantOffset = 1;
     } else {
-        func_020a3bbc(0x29);
-        offset = 0;
+        func_020a3bbc(BATTLE_CORNER_TEXTURE);
+        variantOffset = 0;
     }
-    arg0[1] = 0;
-    arg0[2] = 0;
-    arg0[3] = 0x2d;
-    arg0[4] = 0xe;
-    arg0[8] = 0x2d;
-    arg0[9] = 0xe;
-    arg0[5] = offset + 0xcf;
-    arg0[6] = offset + 4;
-    arg0[7] = arg1;
-    func_021098ac(arg0);
+    quad[QUAD_SOURCE_X] = 0;
+    quad[QUAD_SOURCE_Y] = 0;
+    quad[QUAD_SOURCE_WIDTH] = BATTLE_CORNER_WIDTH;
+    quad[QUAD_SOURCE_HEIGHT] = BATTLE_CORNER_HEIGHT;
+    quad[QUAD_WIDTH] = BATTLE_CORNER_WIDTH;
+    quad[QUAD_HEIGHT] = BATTLE_CORNER_HEIGHT;
+    quad[QUAD_X] = variantOffset + BATTLE_CORNER_X;
+    quad[QUAD_Y] = variantOffset + BATTLE_CORNER_Y;
+    quad[QUAD_Z] = depth;
+    func_021098ac(quad);
 }
 
 void func_020e43e4(u16 *, s32, s32, s32);
