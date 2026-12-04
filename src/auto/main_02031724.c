@@ -1,5 +1,6 @@
 /* 18 functions from 0x02031724 to 0x02032488 (main), found by ds-decomp. */
 #include "common.h"
+#include "battle_bounds.h"
 extern u8 *data_02160a74;
 extern void func_0203218c(u8 *);
 extern s32 func_02032f80(void *);
@@ -233,11 +234,12 @@ void func_02031c64(void) {
 }
 
 void func_02031d2c(void) {
-    void *node = *(void **)((u8 *)data_02160090 + 0x14);
-    while (node != NULL) {
-        void *next = *(void **)((u8 *)node + 0x24);
-        linked_list_remove((u8 *)data_02160090 + 0x14, node);
-        node = next;
+    /* Detach the current action batch, destroy all battle queues, and free their context. */
+    void *actionEntry = *(void **)((u8 *)data_02160090 + BATTLE_SIDE_BATCH_LIST);
+    while (actionEntry != NULL) {
+        void *nextEntry = *(void **)((u8 *)actionEntry + BATTLE_SIDE_BATCH_NEXT);
+        linked_list_remove((u8 *)data_02160090 + BATTLE_SIDE_BATCH_LIST, actionEntry);
+        actionEntry = nextEntry;
     }
     func_02033060();
     func_02032de8();
