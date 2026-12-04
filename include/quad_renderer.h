@@ -113,6 +113,12 @@ enum CreditsImageRenderConstant {
 };
 
 /* Halfword indices in the 20-byte textured-quad descriptor. */
+typedef struct TexturedQuadDescriptor { u16 values[10]; } TexturedQuadDescriptor;
+enum BattleSmallMarkerConstants {
+    BATTLE_SMALL_MARKER_TEXTURE = 0x79, BATTLE_SMALL_MARKER_SIZE = 12,
+    BATTLE_SMALL_MARKER_X = 0x74, BATTLE_SMALL_MARKER_Y_OFFSET = 0x3c,
+    BATTLE_SMALL_MARKER_Z = 0x2cc, BATTLE_SMALL_MARKER_POLYGON_ATTR = 0x1f00c0
+};
 enum QuadDescriptorIndex {
     QUAD_DESC_FLAGS = 0, QUAD_DESC_TEXTURE_X = 1, QUAD_DESC_TEXTURE_Y = 2,
     QUAD_DESC_TEXTURE_WIDTH = 3, QUAD_DESC_TEXTURE_HEIGHT = 4,
