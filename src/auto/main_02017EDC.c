@@ -11,24 +11,22 @@ extern s32 data_02160034;
 
 #pragma pop
 
-f64 func_02017edc(const char *str, char **endptr) {
+/* Convert a string to double, returning the consumed end pointer and reporting range errors. */
+f64 func_02017edc(const char *string, char **endPointer) {
     f64 value;
-    s32 chars_scanned;
-    s32 overflow;
-    struct {
-        const char *p;
-        s32 n;
-    } isc;
+    s32 charactersScanned;
+    s32 rangeError;
+    RuntimeStringInput input;
 
-    isc.p = str;
-    isc.n = 0;
-    value = func_02016fc4(0x7fffffff, (void *)func_02016c84, &isc, &chars_scanned, &overflow);
-    if (endptr != NULL) {
-        *endptr = (char *)str + chars_scanned;
+    input.cursor = string;
+    input.endOfInput = 0;
+    value = func_02016fc4(RUNTIME_SCAN_MAX_CHARS, (void *)func_02016c84, &input, &charactersScanned, &rangeError);
+    if (endPointer != NULL) {
+        *endPointer = (char *)string + charactersScanned;
     }
     func_0201e014(value);
-    if (overflow) {
-        data_02160034 = 0x22;
+    if (rangeError) {
+        data_02160034 = RUNTIME_RANGE_ERROR;
     }
     return value;
 }
