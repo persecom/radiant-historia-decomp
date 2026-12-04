@@ -132,41 +132,42 @@ void func_020607f4(u8 *actor) {
     }
 }
 
-void func_02060b4c(u8 *p){
-s32 id;
-u8 *r=*(u8 **)(p+0x128);
-u8 *node,*b,*a;
-s32 flags;
-if(r[0x76]&1){
-u8 *q=*(u8 **)(r+0x78);
-b=*(u8 **)(q+0xc);a=*(u8 **)(q+4);node=*(u8 **)(b+0x28);
+void func_02060b4c(u8 *actor){
+    /* Apply a triggered action to each target once, then advance pending commands. */
+s32 targetActor;
+u8 *actionState=*(u8 **)(actor+BATTLE_ACTOR_ACTION_CONTEXT);
+u8 *node,*targetData,*skill;
+s32 triggerFlags;
+if(actionState[BATTLE_SETUP_OVERRIDE_FLAGS]&1){
+u8 *overrideAction=*(u8 **)(actionState+BATTLE_SETUP_OVERRIDE);
+targetData=*(u8 **)(overrideAction+0xc);skill=*(u8 **)(overrideAction+4);node=*(u8 **)(targetData+0x28);
 }else{
-a=*(u8 **)(r+8);node=func_0205bad4(r);b=*(u8 **)(r+0xc);
+skill=*(u8 **)(actionState+BATTLE_ACTION_SKILL);node=func_0205bad4(actionState);targetData=*(u8 **)(actionState+BATTLE_ACTION_TARGET_DATA);
 }
-flags=func_0205bcb0(p,(u16)*(s32 *)(r+0x34));
-if((flags&1) && *(s16 *)(r+0x1c)==0){
+triggerFlags=func_0205bcb0(actor,(u16)*(s32 *)(actionState+BATTLE_ACTION_TRIGGER_ID));
+if((triggerFlags&1) && *(s16 *)(actionState+BATTLE_ACTION_PHASE)==0){
 s32 one=1;
-*(s16 *)(r+0x1c)=one;
-func_020d3fe8(p,node,a);
-func_020d3160(one,*(u16 *)(a+0x16),b,*(u16 *)(p+0x90)&255);
+*(s16 *)(actionState+BATTLE_ACTION_PHASE)=one;
+func_020d3fe8(actor,node,skill);
+func_020d3160(one,*(u16 *)(skill+0x16),targetData,*(u16 *)(actor+0x90)&255);
 if(node){
-s32 zero=0,one=1,other=0;
+s32 zero=0,one=1,effectArgument=0;
 do{
-id=*(s32 *)node;
-func_020d9e48(p,id);
-if(*(s32 *)(r+0x30)==0)*(u16 *)(node+4)|=0x10;
-func_020d56d8(p,id,zero,one);
-func_020d56d8(p,id,zero,2);
-if(*(s16 *)(r+0x90)){func_0210d27c(*(s16 *)(r+0x90));*(s16 *)(r+0x90)=zero;}
-func_020daefc(p,id,a,other,node,other,other);
+targetActor=*(s32 *)node;
+func_020d9e48(actor,targetActor);
+if(*(s32 *)(actionState+BATTLE_ACTION_ARGUMENT_0)==0)*(u16 *)(node+4)|=0x10;
+func_020d56d8(actor,targetActor,zero,one);
+func_020d56d8(actor,targetActor,zero,2);
+if(*(s16 *)(actionState+BATTLE_ACTION_SOUND_ID)){func_0210d27c(*(s16 *)(actionState+BATTLE_ACTION_SOUND_ID));*(s16 *)(actionState+BATTLE_ACTION_SOUND_ID)=zero;}
+func_020daefc(actor,targetActor,skill,effectArgument,node,effectArgument,effectArgument);
 node=*(u8 **)(node+0x18);
 }while(node);
 }
-func_020d5fd0(p);
+func_020d5fd0(actor);
 func_020d9da8(32);
 func_020d9ea8(8,0);
 }
-if(flags&2)func_020d4eb8(p);
+if(triggerFlags&2)func_020d4eb8(actor);
 }
 
 void func_02060cc4(u8 *p){
