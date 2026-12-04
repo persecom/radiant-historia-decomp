@@ -76,26 +76,28 @@ static inline void *GetMdlByIdx(u8 *res, u32 idx) {
     return NULL;
 }
 
+/* Destroy removed model instances, then invoke each active instance's update callback. */
 void func_0210b7a4(void) {
- u8 *p = *(u8 **)data_02162618;
- u8 *cur = NULL;
- u8 *next;
- while (p != NULL) {
-  u8 *obj = *(u8 **)p;
-  next = p ? *(u8 **)(p + *(u16 *)(data_02162618+10)+4) : *(u8 **)data_02162618;
-  if (((ObjectFlags *)(obj+0x1a4))->removed) func_0210b860((void **)p);
-  p=next;
- }
- goto advance;
- while(cur) {
-  p=*(u8 **)cur;
-  if (((ObjectFlags *)(p+0x1a4))->active) {
-   void (*cb)(void *)=*(void (**)(void *))(p+0x1a8);
-   if(cb) cb(p);
-  }
- advance:
-  cur = cur ? *(u8 **)(cur+*(u16 *)(data_02162618+10)+4) : *(u8 **)data_02162618;
- }
+    u8 *entry = *(u8 **)data_02162618;
+    u8 *currentEntry = NULL;
+    u8 *nextEntry;
+    while (entry != NULL) {
+        u8 *instance = *(u8 **)entry;
+        nextEntry = entry ? *(u8 **)(entry + *(u16 *)(data_02162618 + MODEL_INSTANCE_LIST_LINK_OFFSET) + MODEL_INSTANCE_LIST_NEXT) : *(u8 **)data_02162618;
+        if (((ModelInstanceFlags *)(instance + MODEL_INSTANCE_FLAGS))->removed)
+            func_0210b860((void **)entry);
+        entry = nextEntry;
+    }
+    goto advance;
+    while (currentEntry) {
+        entry = *(u8 **)currentEntry;
+        if (((ModelInstanceFlags *)(entry + MODEL_INSTANCE_FLAGS))->active) {
+            void (*updateCallback)(void *) = *(void (**)(void *))(entry + MODEL_INSTANCE_UPDATE_CALLBACK);
+            if (updateCallback) updateCallback(entry);
+        }
+    advance:
+        currentEntry = currentEntry ? *(u8 **)(currentEntry + *(u16 *)(data_02162618 + MODEL_INSTANCE_LIST_LINK_OFFSET) + MODEL_INSTANCE_LIST_NEXT) : *(u8 **)data_02162618;
+    }
 }
 
 void func_0210b848(s32 arg0) {
