@@ -162,6 +162,10 @@ enum G3MatrixRegisters {
     G3_MATRIX_TEXTURE = 3
 };
 /* Callback polling chooses the highest-priority enabled entry. */
+/* A single-child wrapper tracks its previous position to preserve the child's offset. */
+enum UiSingleChildPosition {
+    UI_SINGLE_CHILD_LIST = 0x30, UI_SINGLE_CHILD_X = 0x38, UI_SINGLE_CHILD_Y = 0x3a
+};
 enum UiChildGroupPosition {
     UI_CHILD_GROUP_LIST = 0x30, UI_CHILD_GROUP_X = 0x34, UI_CHILD_GROUP_Y = 0x36
 };
