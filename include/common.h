@@ -2,6 +2,18 @@
  * in new headers next to it. */
 #ifndef COMMON_H
 #define COMMON_H
+/* Main-engine BG extended palettes use VRAM E, F, G, or the F/G pair. */
+enum MainBgExtendedPaletteLayout {
+    VRAM_STATE_MAIN_BG_EXT_PALETTE = 7,
+    VRAM_BANK_FG = 0x60,
+    GX_MAIN_DISPLAY_CONTROL = 0x04000000,
+    GX_VRAM_CONTROL_E = 0x04000244,
+    GX_VRAM_CONTROL_F = 0x04000245,
+    GX_VRAM_CONTROL_G = 0x04000246,
+    GX_BG_EXT_PALETTE_ENABLE = 0x40000000,
+    VRAM_BG_EXT_PALETTE_SLOT_0 = 0x84,
+    VRAM_BG_EXT_PALETTE_SLOT_1 = 0x8c
+};
 /* Query dispatch for a hexadecimal memory-file handle; unsupported queries return -1. */
 enum HexFileQueryLayout {
     HEX_FILE_BYTE_SIZE = 8,
