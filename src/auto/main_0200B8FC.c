@@ -456,27 +456,28 @@ s32 func_0200c2a8(u8 *arg0, u32 arg1) {
     return func_0200cb40(arg0, 2, 1);
 }
 
-s32 func_0200c2d4(u8 *arg0) {
-    u32 sp0[4];
-    u8 *file = *(u8 **)(arg0 + 8);
-    u32 *vtbl = *(u32 **)(file + 0x20);
-    FSFilePos *pos = (FSFilePos *)(arg0 + 0x30);
-    s32 ret;
+/* Seek to a filename-table directory, restoring a saved cursor or its initial position. */
+s32 func_0200c2d4(u8 *file) {
+    u32 tableRead[4];
+    u8 *archive = *(u8 **)(file + FS_FILE_ARCHIVE);
+    u32 *archiveTable = *(u32 **)(archive + FS_DIR_ARCHIVE_TABLE);
+    FsDirectoryPosition *position = (FsDirectoryPosition *)(file + FS_FILE_DIRECTORY_ARGUMENT);
+    s32 result;
 
-    sp0[0] = (u32)file;
-    sp0[1] = vtbl[3] + (pos->unk4 << 3);
-    ret = func_0200c248(sp0, &sp0[2], 8);
-    if (ret != 0) {
+    tableRead[0] = (u32)archive;
+    tableRead[1] = archiveTable[FS_ARCHIVE_NAME_TABLE_INDEX] + (position->directoryId << FS_NAME_DIRECTORY_RECORD_SHIFT);
+    result = func_0200c248(tableRead, &tableRead[2], FS_NAME_DIRECTORY_RECORD_SIZE);
+    if (result != 0) {
         goto quit;
     }
-    *(FSFilePos *)(arg0 + 0x20) = *pos;
-    if (pos->unk6 == 0 && pos->unk8 == 0) {
-        *(u16 *)(arg0 + 0x26) = *(u16 *)((u8 *)sp0 + 0xc);
-        *(u32 *)(arg0 + 0x28) = vtbl[3] + sp0[2];
+    *(FsDirectoryPosition *)(file + FS_FILE_DIRECTORY_POSITION) = *position;
+    if (position->fileId == 0 && position->nameOffset == 0) {
+        *(u16 *)(file + FS_FILE_DIRECTORY_FILE_ID) = *(u16 *)((u8 *)tableRead + 0xc);
+        *(u32 *)(file + FS_FILE_DIRECTORY_NAME_OFFSET) = archiveTable[FS_ARCHIVE_NAME_TABLE_INDEX] + tableRead[2];
     }
-    *(u32 *)(arg0 + 0x2c) = *(u16 *)((u8 *)sp0 + 0xe) & 0xfff;
+    *(u32 *)(file + FS_FILE_PARENT_DIRECTORY) = *(u16 *)((u8 *)tableRead + 0xe) & FS_DIRECTORY_ID_MASK;
 quit:
-    return ret;
+    return result;
 }
 
 /* Read the next Nitro filename-table entry, optionally skipping its name. */
