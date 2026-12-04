@@ -45,38 +45,39 @@ void func_0212f79c(void) {
     }
 }
 
-u8 *func_0212f7c0(u8 *arg0, u32 arg1) {
-    u8 *aligned = (u8 *)(((u32)arg0 + 7) & ~7);
-    u8 *tmp;
-    u8 *end;
-    void *p;
-    u32 val;
+u8 *func_0212f7c0(u8 *decoder, u32 bufferLimit) {
+    /* Initialize a decoder and its aligned workspace within the supplied memory. */
+    u8 *alignedDecoder = (u8 *)(((u32)decoder + 7) & ~7);
+    u8 *decoderEnd;
+    u8 *workspaceStart;
+    void *workspace;
+    u32 outputAddress;
 
-    func_02013878(aligned, 0, 0xa2c);
-    tmp = aligned + 0x22c + 0x800;
-    end = (u8 *)(((u32)tmp + 7) & ~7);
-    if ((u32)end + 0x81c < arg1) {
+    func_02013878(alignedDecoder, 0, AUDIO_DECODER_BYTES);
+    decoderEnd = alignedDecoder + 0x22c + 0x800;
+    workspaceStart = (u8 *)(((u32)decoderEnd + 7) & ~7);
+    if ((u32)workspaceStart + AUDIO_DECODER_WORKSPACE_BYTES < bufferLimit) {
         return NULL;
     }
-    p = func_02132424(end, 0x81c);
-    *(void **)(arg0 + 0x1b4) = p;
-    if (p == NULL) {
+    workspace = func_02132424(workspaceStart, AUDIO_DECODER_WORKSPACE_BYTES);
+    *(void **)(decoder + AUDIO_DECODER_WORKSPACE) = workspace;
+    if (workspace == NULL) {
         return NULL;
     }
-    val = (u32)(arg0 + 0x23) & ~0x1f;
-    *(u32 *)arg0 = val;
-    *(u8 *)(arg0 + 0x1e8) = 0;
-    *(u8 *)(arg0 + 0x1e9) = 0;
-    *(u8 *)(arg0 + 0x1ea) = 0;
-    *(u8 *)(arg0 + 0x1eb) = 0;
-    *(u8 *)(arg0 + 0x1ec) = 0;
-    *(u8 *)(arg0 + 0x1ed) = 0;
-    *(u8 *)(arg0 + 0x1ee) = 0;
-    *(u8 *)(arg0 + 0x1ef) = 0;
-    *(u32 *)(arg0 + 0x1a4) = data_021747a0[2];
-    *(u8 *)(arg0 + 0x1ab) = 0x10;
-    *(u8 *)(arg0 + 0x1a8) = 1;
-    return arg0;
+    outputAddress = (u32)(decoder + 0x23) & ~0x1f;
+    *(u32 *)decoder = outputAddress;
+    *(u8 *)(decoder + ADX_STREAM_INFO_OFFSET) = 0;
+    *(u8 *)(decoder + ADX_STREAM_INFO_OFFSET + 1) = 0;
+    *(u8 *)(decoder + ADX_STREAM_INFO_OFFSET + 2) = 0;
+    *(u8 *)(decoder + ADX_STREAM_INFO_OFFSET + 3) = 0;
+    *(u8 *)(decoder + ADX_STREAM_INFO_OFFSET + 4) = 0;
+    *(u8 *)(decoder + ADX_STREAM_INFO_OFFSET + 5) = 0;
+    *(u8 *)(decoder + ADX_STREAM_INFO_OFFSET + 6) = 0;
+    *(u8 *)(decoder + ADX_STREAM_INFO_OFFSET + 7) = 0;
+    *(u32 *)(decoder + AUDIO_DECODER_CONFIG_1A4) = data_021747a0[2];
+    *(u8 *)(decoder + AUDIO_DECODER_SAMPLE_BITS) = AUDIO_DECODER_DEFAULT_SAMPLE_BITS;
+    *(u8 *)(decoder + AUDIO_DECODER_ACTIVE) = 1;
+    return decoder;
 }
 
 void func_0212f880(u8 *a0) {
