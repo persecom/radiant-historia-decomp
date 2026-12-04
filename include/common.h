@@ -15,6 +15,16 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Map marker nodes contain two sprites and fixed-point map coordinates. */
+enum MapMarkerLayout {
+    MAP_MARKER_LIST = 0x10c, MAP_MARKER_NEXT = 0x70,
+    MAP_VIEW_FLAGS = 0x3c, MAP_VIEW_X = 0x44, MAP_VIEW_Y = 0x48,
+    MAP_VIEW_SCALE = 0x6c, MAP_VIEW_HIDE_MARKERS = 2,
+    MAP_MARKER_SPRITE_FLAGS = 0x18, MAP_MARKER_SPRITE_X = 0x1c,
+    MAP_MARKER_SPRITE_Y = 0x20, MAP_MARKER_SPRITE_RESOURCE = 7001,
+    MAP_MARKER_UNIT_SCALE = 4096
+};
+
 /* CRI Nitro file handles retain an embedded FSFile or an externally supplied handle. */
 enum NitroCiFileLayout {
     NITRO_CI_HANDLE_COUNT = 10, NITRO_CI_HANDLE_SIZE = 0x84,
