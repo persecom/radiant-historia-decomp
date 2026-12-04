@@ -1,6 +1,8 @@
 /* 7 functions from 0x0211F518 to 0x02120518 (main), found by ds-decomp. */
 #include "common.h"
 #include "texture_matrix_commands.h"
+#include "sbc_render.h"
+#include "sbc_billboard.h"
 extern u32 data_02155f70[], data_02155f7c[];
 extern u32 data_02155f74[], data_02155fa0[];
 extern u8 data_021702dc[];
@@ -169,26 +171,29 @@ void func_0211f518(u8 *arg0) {
     ctx->src += (ctx->src[2] + 1) * 3;
 }
 #pragma pop
-void func_0211fc60(u8 *arg0) {
-s32 mode,r1;u8 *p;u32 off,val;
-mode=*(void **)(arg0+0x34)!=NULL?arg0[0x96]:0;
-if(mode==1){
-*(u32 *)(arg0+8)&=~0x40;
-(*(void (**)(u8 *))(arg0+0x34))(arg0);
-mode=*(void **)(arg0+0x34)!=NULL?arg0[0x96]:0;
-r1=*(u32 *)(arg0+8)&0x40;
-}else r1=0;
-if(!(*(u32 *)(arg0+8)&0x100)&&r1==0){
-p=*(u8 **)arg0;
-off=(u32)p[1]|((u32)p[2]<<8)|((u32)p[3]<<16)|((u32)p[4]<<24);
-val=(u32)p[5]|((u32)p[6]<<8)|((u32)p[7]<<16)|((u32)p[8]<<24);
-func_02120534((u32 *)(p+off),val);
-}
-if(mode==3){
-*(u32 *)(arg0+8)&=~0x40;
-(*(void (**)(u8 *))(arg0+0x34))(arg0);
-}
-*(u8 **)arg0+=9;
+/* Run display-list callbacks and submit the command's referenced geometry data unless skipped. */
+void func_0211fc60(u8 *renderState) {
+    s32 callbackTiming, callbackHandled;
+    u8 *command;
+    u32 dataOffset, dataSize;
+    callbackTiming = *(void **)(renderState + SBC_DISPLAY_LIST_CALLBACK) != NULL ? renderState[SBC_DISPLAY_LIST_CALLBACK_TIMING] : 0;
+    if (callbackTiming == SBC_CALLBACK_BEFORE) {
+        *(u32 *)(renderState + 8) &= ~SBC_STATE_CALLBACK_HANDLED;
+        (*(void (**)(u8 *))(renderState + SBC_DISPLAY_LIST_CALLBACK))(renderState);
+        callbackTiming = *(void **)(renderState + SBC_DISPLAY_LIST_CALLBACK) != NULL ? renderState[SBC_DISPLAY_LIST_CALLBACK_TIMING] : 0;
+        callbackHandled = *(u32 *)(renderState + 8) & SBC_STATE_CALLBACK_HANDLED;
+    } else callbackHandled = 0;
+    if (!(*(u32 *)(renderState + 8) & SBC_SUPPRESS_GEOMETRY) && callbackHandled == 0) {
+        command = *(u8 **)renderState;
+        dataOffset = (u32)command[1] | ((u32)command[2] << 8) | ((u32)command[3] << 16) | ((u32)command[4] << 24);
+        dataSize = (u32)command[5] | ((u32)command[6] << 8) | ((u32)command[7] << 16) | ((u32)command[8] << 24);
+        func_02120534((u32 *)(command + dataOffset), dataSize);
+    }
+    if (callbackTiming == SBC_CALLBACK_AFTER) {
+        *(u32 *)(renderState + 8) &= ~SBC_STATE_CALLBACK_HANDLED;
+        (*(void (**)(u8 *))(renderState + SBC_DISPLAY_LIST_CALLBACK))(renderState);
+    }
+    *(u8 **)renderState += SBC_DISPLAY_LIST_COMMAND_BYTES;
 }
 
 void func_0211fd3c(u8 *arg0, s32 arg1) {
