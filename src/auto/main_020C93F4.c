@@ -66,27 +66,28 @@ void func_020c93f4(u8 *arg0, u16 arg1) {
     func_020c9404(arg0, arg1);
 }
 
-void func_020c9404(u8 *arg0, u16 arg1) {
-    u16 max = *(u16 *)(arg0 + 0x42);
-    s16 diff = max - *(u16 *)(arg0 + 0x40);
-    u16 old = *(u16 *)(arg0 + 0x3a);
-    if (max != 0) {
-        if (old >= max) {
-            *(u16 *)(arg0 + 0x3a) = max - 1;
+/* Clamp the list selection and scroll range, flagging a changed selection. */
+void func_020c9404(u8 *list, u16 unusedSelection) {
+    u16 itemCount = *(u16 *)(list + UI_SCROLL_ITEM_COUNT);
+    s16 lastFirstVisible = itemCount - *(u16 *)(list + UI_SCROLL_VISIBLE_COUNT);
+    u16 oldSelection = *(u16 *)(list + UI_SCROLL_SELECTION);
+    if (itemCount != 0) {
+        if (oldSelection >= itemCount) {
+            *(u16 *)(list + UI_SCROLL_SELECTION) = itemCount - 1;
         }
     } else {
-        *(u16 *)(arg0 + 0x3a) = 0;
+        *(u16 *)(list + UI_SCROLL_SELECTION) = 0;
     }
-    if (diff > 0) {
-        if (*(u16 *)(arg0 + 0x3e) > diff) {
-            *(u16 *)(arg0 + 0x3e) = diff;
+    if (lastFirstVisible > 0) {
+        if (*(u16 *)(list + UI_SCROLL_FIRST_VISIBLE) > lastFirstVisible) {
+            *(u16 *)(list + UI_SCROLL_FIRST_VISIBLE) = lastFirstVisible;
         }
     } else {
-        *(u16 *)(arg0 + 0x3e) = 0;
+        *(u16 *)(list + UI_SCROLL_FIRST_VISIBLE) = 0;
     }
-    if (old != *(u16 *)(arg0 + 0x3a)) {
-        func_020c9348(arg0, 1);
-        *(u8 *)(arg0 + 0x44) = 1;
+    if (oldSelection != *(u16 *)(list + UI_SCROLL_SELECTION)) {
+        func_020c9348(list, 1);
+        *(u8 *)(list + UI_SCROLL_SELECTION_CHANGED) = 1;
     }
 }
 
