@@ -847,6 +847,15 @@ enum NNSG3dGlobalLayout {
     G3D_FX_ONE = 0x1000
 };
 
+/* Clear-image uploads keep the saved bank mask in word 0 and an LCDC base in word 4.
+ * The base precedes the depth bank by 0x20000 bytes; a single A bank uses 0x067e0000. */
+enum ClearImageUploadLayout {
+    CLEAR_IMAGE_SAVED_BANKS = 0, CLEAR_IMAGE_UPLOAD_BASE = 4,
+    CLEAR_IMAGE_BANK_A_BASE = 0x067e0000,
+    CLEAR_IMAGE_BANK_B_BASE = 0x06800000,
+    CLEAR_IMAGE_BANK_C_BASE = 0x06820000,
+    CLEAR_IMAGE_BANK_D_BASE = 0x06840000
+};
 /* Split VRAM upload state, indexed in words. */
 /* VRAM bank selection masks and indices in the SDK's four-halfword bank state. */
 enum VramBankMask {
