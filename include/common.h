@@ -1927,6 +1927,15 @@ enum {
     TIMED_STRIP_SEGMENT_FRAMES = 30, TIMED_STRIP_SEGMENT_WIDTH = 212,
     TIMED_STRIP_HEIGHT = 16
 };
+/* Number widgets use adjacent source and destination rectangles. */
+typedef struct { s16 x, y, w, h; } UiNumberRect;
+enum {
+    UI_NUMBER_QUAD = 0x30, UI_NUMBER_SOURCE_RECT = 0x32,
+    UI_NUMBER_DEST_RECT = 0x3a, UI_NUMBER_ALPHA = 0x42,
+    UI_NUMBER_VALUE = 0x4c, UI_NUMBER_ALIGNMENT = 0x50,
+    UI_NUMBER_ALIGN_LEFT = 0, UI_NUMBER_ALIGN_RIGHT = 1,
+    UI_NUMBER_ALIGN_RIGHT_TIGHT = 2
+};
 #define TRUE 1
 extern void func_0200e314();
 #define FALSE 0
