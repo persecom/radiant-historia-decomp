@@ -90,32 +90,33 @@ data_021624f8->volume_bits[1]=0;
 }
 
 void func_02108d34(u32,u32);
-void func_021089e8(u32 arg0, s32 arg1, u32 arg2) {
-u32 *ptr = NULL;
-AdxTrackPathTable table = data_02155ae0;
-char name[64];
-if(arg0 == 0) ptr=&data_021624f8->primary_player;
-else if(arg0 == 1) ptr=&data_021624f8->secondary_player;
-if(arg0>=2) return;
-func_02005e80(name,data_02155b40,arg1+1);
-if(!func_02109cf0(name)) return;
-func_02108d34(arg0,0x3f800000);
-if(data_021624f8->flags[arg0]&8) {
-if(arg0 == 0) {
-data_021624f8->primary_player=func_021256d4(data_021624f8,2,0);
-ptr=&data_021624f8->primary_player;
-} else {
-data_021624f8->secondary_player=func_021256d4(data_021624f8,2,0);
-ptr=&data_021624f8->secondary_player;
-}
-data_021624f8->flags[arg0]&=0xf7;
-}
-func_02125af0(*ptr,table.paths[arg1]);
-data_021624f8->track_ids[arg0]=arg1;
-data_021624f8->flags[arg0]=0;
-data_021624f8->flags[arg0]|=arg2;
-data_021624f8->volume_bits[arg0]=0x3f800000;
-func_02125bd4(*ptr,0);
+void func_021089e8(u32 channel, s32 track_id, u32 flags) {
+    u32 *player_handle = NULL;
+    AdxTrackPathTable track_paths = data_02155ae0;
+    char path[64];
+    /* Start an ADX track on one of two channels, recreating a released player as needed. */
+    if (channel == 0) player_handle = &data_021624f8->primary_player;
+    else if (channel == 1) player_handle = &data_021624f8->secondary_player;
+    if (channel >= ADX_MUSIC_PLAYER_COUNT) return;
+    func_02005e80(path, data_02155b40, track_id + 1);
+    if (!func_02109cf0(path)) return;
+    func_02108d34(channel, ADX_MUSIC_VOLUME_ONE_BITS);
+    if (data_021624f8->flags[channel] & ADX_MUSIC_PLAYER_RELEASED) {
+        if (channel == 0) {
+            data_021624f8->primary_player = func_021256d4(data_021624f8, 2, 0);
+            player_handle = &data_021624f8->primary_player;
+        } else {
+            data_021624f8->secondary_player = func_021256d4(data_021624f8, 2, 0);
+            player_handle = &data_021624f8->secondary_player;
+        }
+        data_021624f8->flags[channel] &= ADX_MUSIC_KEEP_PLAYER_MASK;
+    }
+    func_02125af0(*player_handle, track_paths.paths[track_id]);
+    data_021624f8->track_ids[channel] = track_id;
+    data_021624f8->flags[channel] = 0;
+    data_021624f8->flags[channel] |= flags;
+    data_021624f8->volume_bits[channel] = ADX_MUSIC_VOLUME_ONE_BITS;
+    func_02125bd4(*player_handle, 0);
 }
 
 void func_02108b54(u32 arg0) {
