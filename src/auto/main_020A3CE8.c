@@ -82,25 +82,26 @@ extern void func_021091b4(void);
 
 #pragma pop
 
-void func_020a3ce8(s16 *arg0) {
-    s16 sp[10];
-    sp[1] = arg0[0];
-    sp[2] = arg0[1];
-    sp[3] = arg0[2];
-    sp[4] = arg0[3];
-    sp[5] = arg0[4];
-    sp[6] = arg0[5];
-    sp[7] = arg0[6];
-    if ((arg0[7] != 0 && arg0[7] != arg0[2]) || (arg0[8] != 0 && arg0[8] != arg0[3])) {
-        sp[0] = 1;
-        sp[8] = arg0[7];
-        sp[9] = arg0[8];
+/* Expand a compact textured quad, selecting explicit draw dimensions when supplied. */
+void func_020a3ce8(s16 *quadBody) {
+    s16 quad[10];
+    quad[UI_QUAD_SOURCE_X] = quadBody[UI_QUAD_BODY_SOURCE_X];
+    quad[UI_QUAD_SOURCE_Y] = quadBody[UI_QUAD_BODY_SOURCE_Y];
+    quad[UI_QUAD_WIDTH] = quadBody[UI_QUAD_BODY_WIDTH];
+    quad[UI_QUAD_HEIGHT] = quadBody[UI_QUAD_BODY_HEIGHT];
+    quad[UI_QUAD_X] = quadBody[UI_QUAD_BODY_X];
+    quad[UI_QUAD_Y] = quadBody[UI_QUAD_BODY_Y];
+    quad[UI_QUAD_Z] = quadBody[UI_QUAD_BODY_Z];
+    if ((quadBody[UI_QUAD_BODY_DRAW_WIDTH] != 0 && quadBody[UI_QUAD_BODY_DRAW_WIDTH] != quadBody[UI_QUAD_BODY_WIDTH]) || (quadBody[UI_QUAD_BODY_DRAW_HEIGHT] != 0 && quadBody[UI_QUAD_BODY_DRAW_HEIGHT] != quadBody[UI_QUAD_BODY_HEIGHT])) {
+        quad[UI_QUAD_FLAGS] = UI_QUAD_USE_DRAW_SIZE;
+        quad[UI_QUAD_TEXTURE_WIDTH] = quadBody[UI_QUAD_BODY_DRAW_WIDTH];
+        quad[UI_QUAD_TEXTURE_HEIGHT] = quadBody[UI_QUAD_BODY_DRAW_HEIGHT];
     } else {
-        sp[0] = 0;
-        sp[8] = arg0[2];
-        sp[9] = arg0[3];
+        quad[UI_QUAD_FLAGS] = 0;
+        quad[UI_QUAD_TEXTURE_WIDTH] = quadBody[UI_QUAD_BODY_WIDTH];
+        quad[UI_QUAD_TEXTURE_HEIGHT] = quadBody[UI_QUAD_BODY_HEIGHT];
     }
-    func_021098ac(sp);
+    func_021098ac(quad);
 }
 
 extern void func_020a46cc(s16, s16, s16, s16, s16, s16, s16);
