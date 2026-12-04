@@ -88,26 +88,27 @@ void func_0212f880(u8 *a0) {
     func_02013878(a0, 0, 0xa2c);
 }
 
-void func_0212f8b8(void *arg0) {
-    u8 *a0 = (u8 *)arg0;
-    void *saved = *(void **)(a0 + 0x1b4);
-    func_02013878(a0 + 0x1b8, 0, 0x30);
-    func_02013878(a0 + 0x1e8, 0, 0x3c);
-    func_02013878(a0 + 0x224, 0, 0x100);
-    func_02013878(a0 + 0x324, 0, 0x100);
-    func_02013878(a0 + 0x424, 0, 0x300);
-    func_02013878(*(void **)(a0 + 0x0), 0, 0x180);
-    func_02013878(a0 + 0x724, 0, 0x300);
+/* Clear stream decoding state and reinitialize the existing decode workspace. */
+void func_0212f8b8(void *decoderState) {
+    u8 *decoder = (u8 *)decoderState;
+    void *savedWorkspace = *(void **)(decoder + AUDIO_DECODER_WORKSPACE);
+    func_02013878(decoder + AUDIO_DECODER_HEADER, 0, AUDIO_DECODER_HEADER_BYTES);
+    func_02013878(decoder + ADX_STREAM_INFO_OFFSET, 0, AUDIO_DECODER_INFO_BYTES);
+    func_02013878(decoder + AUDIO_DECODER_TABLE_0, 0, AUDIO_DECODER_TABLE_BYTES);
+    func_02013878(decoder + AUDIO_DECODER_TABLE_1, 0, AUDIO_DECODER_TABLE_BYTES);
+    func_02013878(decoder + AUDIO_DECODER_HISTORY_0, 0, AUDIO_DECODER_HISTORY_BYTES);
+    func_02013878(*(void **)(decoder + 0x0), 0, AUDIO_DECODER_OUTPUT_BYTES);
+    func_02013878(decoder + AUDIO_DECODER_HISTORY_1, 0, AUDIO_DECODER_HISTORY_BYTES);
     {
-        void *p = *(void **)(a0 + 0x1b4);
-        *(u8 *)(a0 + 0x1a9) = 0;
-        *(u32 *)(a0 + 0x1ac) = 0;
-        if (p == NULL) {
+        void *workspace = *(void **)(decoder + AUDIO_DECODER_WORKSPACE);
+        *(u8 *)(decoder + AUDIO_DECODER_HEADER_READY) = 0;
+        *(u32 *)(decoder + AUDIO_DECODER_BUFFERED_COUNT) = 0;
+        if (workspace == NULL) {
             return;
         }
-        *(void **)(a0 + 0x1b4) = NULL;
-        func_0213246c(p);
-        *(void **)(a0 + 0x1b4) = func_02132424(saved, 0x81c);
+        *(void **)(decoder + AUDIO_DECODER_WORKSPACE) = NULL;
+        func_0213246c(workspace);
+        *(void **)(decoder + AUDIO_DECODER_WORKSPACE) = func_02132424(savedWorkspace, AUDIO_DECODER_WORKSPACE_BYTES);
     }
 }
 
