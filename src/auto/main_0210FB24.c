@@ -329,17 +329,18 @@ void func_02110288(void *arg0, u32 arg1, u32 arg2) {
     ((void (*)(u8 *, u32, u32))(*(void **)(obj + 0x24)))(obj, arg1, arg2);
 }
 
-void func_021102bc(u8 *arg0, u32 arg1, u32 arg2) {
-    volatile u16 i = 0;
-    s16 x;
-    s16 y;
-    u8 *obj = ui_child_list_get(*(void **)(arg0 + 0x30), i);
-    x = arg1 + (*(s16 *)(obj + 0x3a) - *(s16 *)(arg0 + 0x38));
-    y = arg2 + (*(s16 *)(obj + 0x3c) - *(s16 *)(arg0 + 0x3a));
-    ((void (*)(u8 *, s32))(*(void **)(obj + 0x10)))(obj, x);
-    ((void (*)(u8 *, s32))(*(void **)(obj + 0x14)))(obj, y);
-    *(s16 *)(arg0 + 0x38) = arg1;
-    *(s16 *)(arg0 + 0x3a) = arg2;
+/* Move the wrapper and its first child, preserving the child's relative position. */
+void func_021102bc(u8 *widget, u32 x, u32 y) {
+    volatile u16 childIndex = 0;
+    s16 childX;
+    s16 childY;
+    u8 *child = ui_child_list_get(*(void **)(widget + UI_SINGLE_CHILD_LIST), childIndex);
+    childX = x + (*(s16 *)(child + UI_PANEL_CHILD_X) - *(s16 *)(widget + UI_SINGLE_CHILD_X));
+    childY = y + (*(s16 *)(child + UI_PANEL_CHILD_Y) - *(s16 *)(widget + UI_SINGLE_CHILD_Y));
+    ((void (*)(u8 *, s32))(*(void **)(child + UI_CHILD_SET_X)))(child, childX);
+    ((void (*)(u8 *, s32))(*(void **)(child + UI_CHILD_SET_Y)))(child, childY);
+    *(s16 *)(widget + UI_SINGLE_CHILD_X) = x;
+    *(s16 *)(widget + UI_SINGLE_CHILD_Y) = y;
 }
 
 void func_02110340(u8 *arg0, u32 arg1) {
