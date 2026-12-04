@@ -322,30 +322,55 @@ void func_020d0418(void) {
 }
 
 void func_020d069c(void) {
- extern void func_020d0838(void);
- extern void func_020d0884(void);
- extern void func_020d0824(void *);
- s32 i;
- if(!data_02160244)return;
-#define FIELD(off) (*(void **)(data_02160244+(off)))
- if(FIELD(0)){func_0210c5dc(FIELD(0));FIELD(0)=NULL;}
- if(FIELD(4)){func_0210c5dc(FIELD(4));FIELD(4)=NULL;}
- for(i=0;i<3;i++){if((*(void **)(data_02160244+i*4+0x60))){func_0210c5dc((*(void **)(data_02160244+i*4+0x60)));(*(void **)(data_02160244+i*4+0x60))=NULL;}}
- for(i=0;i<12;i++)func_0202bd08((*(void **)(data_02160244+i*4+8)));
- func_020d0838();func_020d0884();
- func_020d0824(FIELD(0xfc));func_020d0824(FIELD(0x100));
- func_0210da14(data_02160244+0x84);
- func_0210da14(data_02160244+0x98);
- func_0210da14(data_02160244+0xd4);
- func_0210dba0(data_02160244+0xac);
- if(FIELD(0x104)){func_020cf5bc(FIELD(0x104));FIELD(0x104)=NULL;}
- if(FIELD(0x13c))func_0210c5dc(FIELD(0x13c));
- FIELD(0x13c)=NULL;
- if(FIELD(0x148)){func_0210c5dc(FIELD(0x148));FIELD(0x148)=NULL;}
- FIELD(0x148)=NULL;
- if(data_02160244){func_0210c5dc(data_02160244);data_02160244=NULL;}
- func_02031d2c();
-#undef FIELD
+    extern void func_020d0838(void);
+    extern void func_020d0884(void);
+    extern void func_020d0824(void *);
+    s32 slot_index;
+    /* Release battle manager allocations, grid cells, lists and tasks, then tear down the scene. */
+    if (!data_02160244) return;
+#define BATTLE_MANAGER_POINTER(offset) (*(void **)(data_02160244 + (offset)))
+    if (BATTLE_MANAGER_POINTER(0)) {
+        func_0210c5dc(BATTLE_MANAGER_POINTER(0));
+        BATTLE_MANAGER_POINTER(0) = NULL;
+    }
+    if (BATTLE_MANAGER_POINTER(BATTLE_MANAGER_INTRO)) {
+        func_0210c5dc(BATTLE_MANAGER_POINTER(BATTLE_MANAGER_INTRO));
+        BATTLE_MANAGER_POINTER(BATTLE_MANAGER_INTRO) = NULL;
+    }
+    for (slot_index = 0; slot_index < BATTLE_MANAGER_PARTY_COUNT; slot_index++) {
+        if (*(void **)(data_02160244 + slot_index * 4 + 0x60)) {
+            func_0210c5dc(*(void **)(data_02160244 + slot_index * 4 + 0x60));
+            *(void **)(data_02160244 + slot_index * 4 + 0x60) = NULL;
+        }
+    }
+    for (slot_index = 0; slot_index < BATTLE_MANAGER_GRID_COUNT; slot_index++)
+        func_0202bd08(*(void **)(data_02160244 + slot_index * 4 + BATTLE_MANAGER_GRID));
+    func_020d0838();
+    func_020d0884();
+    func_020d0824(BATTLE_MANAGER_POINTER(0xfc));
+    func_020d0824(BATTLE_MANAGER_POINTER(0x100));
+    func_0210da14(data_02160244 + BATTLE_MANAGER_FLOW_TASK);
+    func_0210da14(data_02160244 + BATTLE_MANAGER_ACTOR_TASK);
+    func_0210da14(data_02160244 + BATTLE_MANAGER_REMOVE_TASK);
+    func_0210dba0(data_02160244 + BATTLE_MANAGER_DRAW_TASK);
+    if (BATTLE_MANAGER_POINTER(0x104)) {
+        func_020cf5bc(BATTLE_MANAGER_POINTER(0x104));
+        BATTLE_MANAGER_POINTER(0x104) = NULL;
+    }
+    if (BATTLE_MANAGER_POINTER(0x13c))
+        func_0210c5dc(BATTLE_MANAGER_POINTER(0x13c));
+    BATTLE_MANAGER_POINTER(0x13c) = NULL;
+    if (BATTLE_MANAGER_POINTER(0x148)) {
+        func_0210c5dc(BATTLE_MANAGER_POINTER(0x148));
+        BATTLE_MANAGER_POINTER(0x148) = NULL;
+    }
+    BATTLE_MANAGER_POINTER(0x148) = NULL;
+    if (data_02160244) {
+        func_0210c5dc(data_02160244);
+        data_02160244 = NULL;
+    }
+    func_02031d2c();
+#undef BATTLE_MANAGER_POINTER
 }
 
 void *func_020d0808(void) {
