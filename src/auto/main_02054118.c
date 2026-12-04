@@ -89,22 +89,23 @@ void func_02054118(void *actor) {
     }
 }
 
-s32 func_020541d8(void *arg0) {
-    u8 *s;
-    u8 *obj;
-    s32 r;
+s32 func_020541d8(void *actor) {
+    /* Check whether the player is close enough and available for this actor's proximity action. */
+    u8 *behavior;
+    u8 *player;
+    s32 distance;
     if (data_021600ac == NULL) return 0;
-    obj = *(u8 **)(data_021600ac + 0x68);
-    if (obj == NULL) return 0;
-    s = *(u8 **)((u8 *)arg0 + 0xd0);
-    if (s == NULL) return 0;
+    player = *(u8 **)(data_021600ac + ACTOR_WORLD_PLAYER);
+    if (player == NULL) return 0;
+    behavior = *(u8 **)((u8 *)actor + FIELD_ACTOR_AI);
+    if (behavior == NULL) return 0;
     if (*(u32 *)(data_02160200 + 0x160) & 0x400) return 0;
-    r = func_0210c2f4(obj, arg0);
-    if (r >= (*(u16 *)(s + 0x1e) << 12)) goto fail;
-    if (*(u32 *)(obj + 0xac) & 0x2000) goto fail;
-    if (func_020543e4(arg0) == 0) goto fail;
+    distance = func_0210c2f4(player, actor);
+    if (distance >= (*(u16 *)(behavior + FIELD_AI_NEAR_RADIUS) << 12)) goto fail;
+    if (*(u32 *)(player + ACTOR_MOTION_FLAGS) & 0x2000) goto fail;
+    if (func_020543e4(actor) == 0) goto fail;
     if (func_02044dd0() != 1) goto fail;
-    if ((*(u32 *)(obj + 0xac) & 0x80000) == 0) {
+    if ((*(u32 *)(player + ACTOR_MOTION_FLAGS) & 0x80000) == 0) {
         return 1;
     }
 fail:
