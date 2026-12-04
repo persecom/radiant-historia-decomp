@@ -2,6 +2,12 @@
  * in new headers next to it. */
 #ifndef COMMON_H
 #define COMMON_H
+/* Actor data stores a shared status list and a second bank of active status bits. */
+enum BattleSecondaryStatusLayout {
+    BATTLE_SECONDARY_ACTOR_DATA = 0x118,
+    BATTLE_SECONDARY_STATUS_LIST = 0x60,
+    BATTLE_SECONDARY_STATUS_FLAGS = 0x8c
+};
 /* Row-major 3x3 matrix with signed 20.12 fixed-point elements. */
 typedef struct Matrix33Fx {
     int m00, m01, m02;
