@@ -249,16 +249,17 @@ s32 func_020babc8(u8 *arg0) {
 void func_020babe8(void) {
 }
 
-void func_020babec(u8 *arg0, u32 arg1, u8 *arg2) {
-    u8 *obj = ui_child_list_get(*(void **)(arg0 + 0x30), 2);
-    func_020c8640(obj, 0x16);
-    func_020c83f4(obj, arg1, *(u16 *)(arg2 + 2), 0);
-    obj = ui_child_list_get(*(void **)(arg0 + 0x30), 1);
-    if (arg2 != NULL) {
-        func_020c738c(obj, 0, 1);
-        *(u16 *)(obj + 0x4c) = *(u16 *)(arg2 + 2);
+/* Refresh the detail text and the companion widget's entry ID. */
+void func_020babec(u8 *row, u32 messageFile, u8 *entry) {
+    u8 *widget = ui_child_list_get(*(void **)(row + UI_LIST_ROW_CHILDREN), UI_LIST_DETAIL_TEXT_CHILD);
+    func_020c8640(widget, UI_LIST_DETAIL_TEXT_STYLE);
+    func_020c83f4(widget, messageFile, *(u16 *)(entry + UI_LIST_ENTRY_TEXT_ID), 0);
+    widget = ui_child_list_get(*(void **)(row + UI_LIST_ROW_CHILDREN), UI_LIST_DETAIL_ID_CHILD);
+    if (entry != NULL) {
+        func_020c738c(widget, 0, UI_WIDGET_FLAG_BIT0);
+        *(u16 *)(widget + UI_LIST_DETAIL_WIDGET_TEXT_ID) = *(u16 *)(entry + UI_LIST_ENTRY_TEXT_ID);
     } else {
-        func_020c738c(obj, 1, 1);
+        func_020c738c(widget, 1, UI_WIDGET_FLAG_BIT0);
     }
 }
 
