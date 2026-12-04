@@ -3105,6 +3105,7 @@ typedef struct AdxMusicPlayers {
 } AdxMusicPlayers;
 enum AdxMusicConstants {
     ADX_MUSIC_PLAYER_COUNT = 2, ADX_MUSIC_PLAYER_RELEASED = 8,
+    ADX_MUSIC_PLAYER_PAUSED = 4, ADX_MUSIC_CLEAR_PAUSED_MASK = 0xfb,
     ADX_MUSIC_KEEP_PLAYER_MASK = 0xf7, ADX_MUSIC_VOLUME_ONE_BITS = 0x3f800000
 };
 
