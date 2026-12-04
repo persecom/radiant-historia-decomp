@@ -307,31 +307,32 @@ sum+=(s16)a[15]*(s16)b[15];sum+=(s16)(a[15]>>16)*(s16)(b[15]>>16);
  *last=-(((const s16 *)a)[0]+((const s16 *)a)[1]+((const s16 *)a)[2]+((const s16 *)a)[3]+((const s16 *)a)[4]+((const s16 *)a)[5]+((const s16 *)a)[6]+((const s16 *)a)[7]+((const s16 *)a)[8]+((const s16 *)a)[9]+((const s16 *)a)[10]+((const s16 *)a)[11]+((const s16 *)a)[12]+((const s16 *)a)[13]+((const s16 *)a)[14]+((const s16 *)a)[15]+((const s16 *)a)[16]+((const s16 *)a)[17]+((const s16 *)a)[18]+((const s16 *)a)[19]+((const s16 *)a)[20]+((const s16 *)a)[21]+((const s16 *)a)[22]+((const s16 *)a)[23]+((const s16 *)a)[24]+((const s16 *)a)[25]+((const s16 *)a)[26]+((const s16 *)a)[27]+((const s16 *)a)[28]+((const s16 *)a)[29]+((const s16 *)a)[30]+((const s16 *)a)[31]);
 }
 
-void func_02130ecc(s16 *samples, s16 *coeff, s16 *out) {
- int n = 32;
+/* Apply the unwrapped synthesis window to produce 32 saturated PCM16 samples. */
+void func_02130ecc(s16 *samples, s16 *windowCoefficients, s16 *pcmOutput) {
+ int samplesRemaining = AUDIO_SYNTHESIS_SAMPLES;
  do {
-  s16 *base = samples;
-  s32 sum = 0;
-  sum += *coeff++ * *samples++;
-  sum += *coeff++ * base[96];
-  sum += *coeff++ * base[128];
-  sum += *coeff++ * base[224];
-  sum += *coeff++ * base[256];
-  sum += *coeff++ * base[352];
-  sum += *coeff++ * base[384];
-  sum += *coeff++ * base[480];
-  sum += *coeff++ * base[512];
-  sum += *coeff++ * base[608];
-  sum += *coeff++ * base[640];
-  sum += *coeff++ * base[736];
-  sum += *coeff++ * base[768];
-  sum += *coeff++ * base[864];
-  sum += *coeff++ * base[896];
-  sum += *coeff++ * base[992];
-  if (sum > 0x3fff800) *out++ = 32767;
-  else if (sum < -0x4000000) *out++ = -32768;
-  else *out++ = sum >> 11;
- } while (--n > 0);
+  s16 *sampleBase = samples;
+  s32 windowSum = 0;
+  windowSum += *windowCoefficients++ * *samples++;
+  windowSum += *windowCoefficients++ * sampleBase[96];
+  windowSum += *windowCoefficients++ * sampleBase[128];
+  windowSum += *windowCoefficients++ * sampleBase[224];
+  windowSum += *windowCoefficients++ * sampleBase[256];
+  windowSum += *windowCoefficients++ * sampleBase[352];
+  windowSum += *windowCoefficients++ * sampleBase[384];
+  windowSum += *windowCoefficients++ * sampleBase[480];
+  windowSum += *windowCoefficients++ * sampleBase[512];
+  windowSum += *windowCoefficients++ * sampleBase[608];
+  windowSum += *windowCoefficients++ * sampleBase[640];
+  windowSum += *windowCoefficients++ * sampleBase[736];
+  windowSum += *windowCoefficients++ * sampleBase[768];
+  windowSum += *windowCoefficients++ * sampleBase[864];
+  windowSum += *windowCoefficients++ * sampleBase[896];
+  windowSum += *windowCoefficients++ * sampleBase[992];
+  if (windowSum > AUDIO_SYNTHESIS_MAX_SUM) *pcmOutput++ = AUDIO_PCM16_MAX;
+  else if (windowSum < AUDIO_SYNTHESIS_MIN_SUM) *pcmOutput++ = AUDIO_PCM16_MIN;
+  else *pcmOutput++ = windowSum >> AUDIO_SYNTHESIS_SHIFT;
+ } while (--samplesRemaining > 0);
 }
 
 void func_02131014(s16 *p, s16 *coef, s16 *out) {
