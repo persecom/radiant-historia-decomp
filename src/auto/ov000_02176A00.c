@@ -331,12 +331,20 @@ done:
     return 0xc1 * result;
 }
 
-u32 func_ov000_02177a3c(const u8 *p, u32 n) {u32 crc=~0U; while(n--) { crc ^= *p++; if (crc & 1) crc >>= 1; else crc = 0xedb88320 ^ (crc >> 1);
-if (crc & 1) crc >>= 1; else crc = 0xedb88320 ^ (crc >> 1);
-if (crc & 1) crc >>= 1; else crc = 0xedb88320 ^ (crc >> 1);
-if (crc & 1) crc >>= 1; else crc = 0xedb88320 ^ (crc >> 1);
-if (crc & 1) crc >>= 1; else crc = 0xedb88320 ^ (crc >> 1);
-if (crc & 1) crc >>= 1; else crc = 0xedb88320 ^ (crc >> 1);
-if (crc & 1) crc >>= 1; else crc = 0xedb88320 ^ (crc >> 1);
-if (crc & 1) crc >>= 1; else crc = 0xedb88320 ^ (crc >> 1); } return ~crc;}
+u32 func_ov000_02177a3c(const u8 *data, u32 byteCount) {
+    /* Compute the DSProt checksum, XORing the CRC-32 polynomial when each low bit is zero. */
+    u32 checksum = ~0U;
+    while (byteCount--) {
+        checksum ^= *data++;
+        if (checksum & 1) checksum >>= 1; else checksum = DSPROT_CHECKSUM_POLYNOMIAL ^ (checksum >> 1);
+        if (checksum & 1) checksum >>= 1; else checksum = DSPROT_CHECKSUM_POLYNOMIAL ^ (checksum >> 1);
+        if (checksum & 1) checksum >>= 1; else checksum = DSPROT_CHECKSUM_POLYNOMIAL ^ (checksum >> 1);
+        if (checksum & 1) checksum >>= 1; else checksum = DSPROT_CHECKSUM_POLYNOMIAL ^ (checksum >> 1);
+        if (checksum & 1) checksum >>= 1; else checksum = DSPROT_CHECKSUM_POLYNOMIAL ^ (checksum >> 1);
+        if (checksum & 1) checksum >>= 1; else checksum = DSPROT_CHECKSUM_POLYNOMIAL ^ (checksum >> 1);
+        if (checksum & 1) checksum >>= 1; else checksum = DSPROT_CHECKSUM_POLYNOMIAL ^ (checksum >> 1);
+        if (checksum & 1) checksum >>= 1; else checksum = DSPROT_CHECKSUM_POLYNOMIAL ^ (checksum >> 1);
+    }
+    return ~checksum;
+}
 
