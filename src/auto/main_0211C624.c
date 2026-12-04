@@ -1,5 +1,6 @@
 /* 30 functions from 0x0211BDE8 to 0x0211CDC8 (main), found by ds-decomp. */
 #include "common.h"
+#include "gx_registers.h"
 typedef struct { s32 a,b,c,d; } Mat22_0211bd;
 typedef struct { s32 x,y; } Vec2_0211bd;
 typedef struct { u32 tile:10; u32 rest:22; } Tile_0211bd;
@@ -175,19 +176,20 @@ void func_0211c850(void *cell, s32 matrixCacheIndex) {
         (*(void (**)(void *, void *))(surface + CELL_SURFACE_AFTER))(data_021701f8, cell);
 }
 
-void func_0211c934(s32 *arg0, s32 *arg1, s32 arg2) {
-    s32 bg = arg2 & 3;
-    s32 size = (*(volatile u16 *)data_02144ee8[arg2] & 0xc000) >> 14;
+/* Read the selected background's tilemap width and height in tiles. */
+void func_0211c934(s32 *outWidth, s32 *outHeight, s32 background) {
+    s32 layer = background & GX_BG_LAYER_MASK;
+    s32 size = (*(volatile u16 *)data_02144ee8[background] & GX_BG_SIZE_MASK) >> GX_BG_SIZE_SHIFT;
     s32 mode;
-    if(arg2 <= 3) mode = *(volatile u32 *)0x04000000 & 7;
-    else mode = *(volatile u32 *)0x04001000 & 7;
-    if ((bg == 2 && (mode == 2 || mode >= 4)) || (bg == 3 && mode >= 1)) {
-        s32 v = 0x10 << size;
-        *arg0 = v;
-        *arg1 = v;
+    if (background <= GX_BG_MAIN_LAST) mode = *(volatile u32 *)GX_REG_DISPCNT & GX_BG_MODE_MASK;
+    else mode = *(volatile u32 *)GXS_REG_DISPCNT & GX_BG_MODE_MASK;
+    if ((layer == 2 && (mode == 2 || mode >= 4)) || (layer == 3 && mode >= 1)) {
+        s32 sideTiles = GX_BG_AFFINE_BASE_TILES << size;
+        *outWidth = sideTiles;
+        *outHeight = sideTiles;
     } else {
-        *arg0 = (size & 1) ? 0x40 : 0x20;
-        *arg1 = (size & 2) ? 0x40 : 0x20;
+        *outWidth = (size & 1) ? GX_BG_TEXT_LARGE_TILES : GX_BG_TEXT_SMALL_TILES;
+        *outHeight = (size & 2) ? GX_BG_TEXT_LARGE_TILES : GX_BG_TEXT_SMALL_TILES;
     }
 }
 
