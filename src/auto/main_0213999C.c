@@ -53,20 +53,21 @@ extern void func_0212a9f8(void);
 
 extern void func_02126d40(void *);
 
-void func_0213999c(u8 *arg0, u8 *arg1) {
-    s32 i;
-    void *p = *(void **)(arg1 + 8);
-    if (*(s32 *)(arg0 + 0x9c) == 1) {
-        for (i = 0; i < *(s32 *)(arg0 + 0x8c); i++) {
-            s32 extra = *(s32 *)(arg0 + 0xcc) + ((*(s32 **)(arg0 + 0xc8))[i] + (s32)func_02126c90(p));
-            void *obj = *(void **)arg1;
-            (*(void (**)(void *, s32, s32))(*(u8 **)obj + 0x38))(obj, i, extra);
+/* Apply the slot's faded volume and sound-wide offsets to its player or individual channels. */
+void func_0213999c(u8 *sound, u8 *slot) {
+    s32 channel;
+    void *fader = *(void **)(slot + ACS_SOUND_SLOT_FADER);
+    if (*(s32 *)(sound + ACS_SOUND_PLAYER_KIND) == 1) {
+        for (channel = 0; channel < *(s32 *)(sound + ACS_SOUND_CHANNEL_COUNT); channel++) {
+            s32 volume = *(s32 *)(sound + ACS_SOUND_VOLUME_OFFSET) + ((*(s32 **)(sound + ACS_SOUND_CHANNEL_VOLUMES))[channel] + (s32)func_02126c90(fader));
+            void *player = *(void **)slot;
+            (*(void (**)(void *, s32, s32))(*(u8 **)player + ACS_SOUND_PLAYER_CHANNEL_VOLUME_METHOD))(player, channel, volume);
         }
     } else {
-        s32 v = func_02126c90(p);
-        void *obj = *(void **)arg1;
-        (*(void (**)(void *, s32))(*(u8 **)obj + 0x30))(
-            obj, *(s32 *)(arg0 + 0xcc) + v);
+        s32 fadedVolume = func_02126c90(fader);
+        void *player = *(void **)slot;
+        (*(void (**)(void *, s32))(*(u8 **)player + ACS_SOUND_PLAYER_VOLUME_METHOD))(
+            player, *(s32 *)(sound + ACS_SOUND_VOLUME_OFFSET) + fadedVolume);
     }
 }
 
