@@ -25,27 +25,28 @@ extern void *func_0200b6b8(void *);
 extern u32 func_02012348(void *);
 extern u8 data_02145c08[];
 
-s32 func_0200ca2c(void *arg0) {
-    void *r3 = *(void **)((u8 *)arg0 + 0x8);
-    u32 r4 = *(u32 *)((u8 *)arg0 + 0x34);
-    void *r1 = *(void **)((u8 *)r3 + 0x20);
-    u32 r2 = r4 * 8;
-    struct { u32 a; u32 b; } sp8;
-    struct { void *a; u32 b; } sp0;
-    s32 res;
-    if (r2 >= *(u32 *)((u8 *)r1 + 0x8)) {
-        return 0xb;
+/* Resolve a file ID through the archive allocation table and open its byte range. */
+s32 func_0200ca2c(void *file) {
+    void *archive = *(void **)((u8 *)file + FS_FILE_ARCHIVE_OFFSET);
+    u32 fileId = *(u32 *)((u8 *)file + FS_OPEN_END_OR_ID);
+    void *archiveTable = *(void **)((u8 *)archive + FS_DISPATCH_ARCHIVE_TABLE);
+    u32 allocationOffset = fileId * FS_ALLOCATION_ENTRY_SIZE;
+    FsAllocationRange range;
+    FsArchiveReadPosition position;
+    s32 result;
+    if (allocationOffset >= *(u32 *)((u8 *)archiveTable + FS_DIR_ALLOCATION_SIZE)) {
+        return FS_PATH_NOT_FOUND;
     }
-    sp0.a = r3;
-    sp0.b = *(u32 *)((u8 *)r1 + 0x4) + r2;
-    res = func_0200c248(&sp0, &sp8, 8);
-    if (res == 0) {
-        *(u32 *)((u8 *)arg0 + 0x30) = sp8.a;
-        *(u32 *)((u8 *)arg0 + 0x34) = sp8.b;
-        *(u32 *)((u8 *)arg0 + 0x38) = r4;
-        res = func_0200cb40(arg0, 7, 1);
+    position.archive = archive;
+    position.offset = *(u32 *)((u8 *)archiveTable + FS_DIR_ALLOCATION_BASE) + allocationOffset;
+    result = func_0200c248(&position, &range, FS_ALLOCATION_ENTRY_SIZE);
+    if (result == 0) {
+        *(u32 *)((u8 *)file + FS_OPEN_START) = range.start;
+        *(u32 *)((u8 *)file + FS_OPEN_END_OR_ID) = range.end;
+        *(u32 *)((u8 *)file + FS_OPEN_FILE_ID) = fileId;
+        result = func_0200cb40(file, FS_COMMAND_OPEN_FILE_DIRECT, 1);
     }
-    return res;
+    return result;
 }
 
 s32 func_0200cab4(void *arg0) {
