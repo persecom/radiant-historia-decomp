@@ -143,28 +143,29 @@ void func_020a6a20(void *arg0) {
     }
 }
 
-void func_020a6a88(s32 arg0, s32 arg1) {
- char buf[32];
- void *p;
- s32 a;
- u16 x, i, y;
- s32 b;
- if(arg0==0) func_02005e80(buf,data_0214ff8c,arg1);
- else if(arg0==1) func_02005e80(buf,data_0214ffa4,arg1);
- p=func_021092d8(buf);
- if(p==NULL) return;
- i=1;
- do {
-  x=func_02092994(p,0);
-  y=func_02092994(p,0);
-  if(arg0==0) {a=i+0x7f;b=i+0x4a0;}
-  if(arg0==0) {
-   func_020bdb30((u16)a,(u8)x);
-   if(func_020bdba0((u16)b)==0) func_020bdb30((u16)b,(u8)y);
-  }
-  i++;
- } while(func_02109444(p));
- if(p!=NULL) func_021093b0(p);
+void func_020a6a88(s32 mapMode, s32 worldId) {
+    /* Load world-map flag defaults, preserving flags that are already set. */
+    char csvPath[32];
+    void *csv;
+    s32 enabledFlagId;
+    u16 enabled, nodeIndex, discovered;
+    s32 discoveredFlagId;
+    if (mapMode == 0) func_02005e80(csvPath, data_0214ff8c, worldId);
+    else if (mapMode == 1) func_02005e80(csvPath, data_0214ffa4, worldId);
+    csv = func_021092d8(csvPath);
+    if (csv == NULL) return;
+    nodeIndex = 1;
+    do {
+        enabled = func_02092994(csv, 0);
+        discovered = func_02092994(csv, 0);
+        if (mapMode == 0) { enabledFlagId = nodeIndex + 0x7f; discoveredFlagId = nodeIndex + 0x4a0; }
+        if (mapMode == 0) {
+            func_020bdb30((u16)enabledFlagId, (u8)enabled);
+            if (func_020bdba0((u16)discoveredFlagId) == 0) func_020bdb30((u16)discoveredFlagId, (u8)discovered);
+        }
+        nodeIndex++;
+    } while (func_02109444(csv));
+    if (csv != NULL) func_021093b0(csv);
 }
 
 void func_020a6b88(void *arg0, void *arg1) {
