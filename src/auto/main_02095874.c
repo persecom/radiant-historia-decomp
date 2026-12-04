@@ -15,24 +15,25 @@ extern void func_0209353c(s32, s32, s16);
 extern void *func_020936f8(s32, s32, s32, s32, s32, s32, s32);
 extern void func_020938b0(void *, s32, s32);
 
+/* Scroll active action overlays upward until each reaches its row position. */
 void func_02095874(void) {
-    u8 *p;
-    u8 *node;
-    u16 i = 0;
-    node = func_02095198();
-    while (node != NULL) {
-        if (*(u8 *)(node + 0x15) == 1) {
-            p = *(u8 **)(node + 8);
-            if (*(s16 *)(p + 0xe) != i * 0x13) {
-                func_02093358(*(u16 *)p, 0, -8);
-                func_02093424(p, 1);
+    u8 *spriteGroup;
+    u8 *entry;
+    u16 rowIndex = 0;
+    entry = func_02095198();
+    while (entry != NULL) {
+        if (*(u8 *)(entry + ACTION_SCROLL_ACTIVE) == 1) {
+            spriteGroup = *(u8 **)(entry + ACTION_SCROLL_GROUP);
+            if (*(s16 *)(spriteGroup + UI_SPRITE_GROUP_Y) != rowIndex * ACTION_SCROLL_ROW_HEIGHT) {
+                func_02093358(*(u16 *)spriteGroup, 0, ACTION_SCROLL_STEP);
+                func_02093424(spriteGroup, 1);
             }
-            i++;
-            if (i > 0x15) {
+            rowIndex++;
+            if (rowIndex > ACTION_SCROLL_LAST_ROW) {
                 return;
             }
         }
-        node = *(u8 **)(node + 4);
+        entry = *(u8 **)(entry + ACTION_SCROLL_NEXT);
     }
 }
 
