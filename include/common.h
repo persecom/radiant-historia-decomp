@@ -1015,6 +1015,14 @@ enum BackupMessageLayout {
  TEXT_ALIGN_CENTER = 1, TEXT_ALIGN_RIGHT = 2
 };
 
+/* Renderer core records retain the selected surface and cached VRAM bases. */
+enum RendererCoreLayout {
+    RENDERER_CORE_IMAGE_PROXY = 8, RENDERER_CORE_PALETTE_PROXY = 12,
+    RENDERER_CORE_OBJ_BASE = 16, RENDERER_CORE_TEXTURE_BASE = 20,
+    RENDERER_CORE_PALETTE_BASE = 24, RENDERER_SURFACE_TARGET = 20,
+    RENDERER_IMAGE_OBJ_MAPPING = 0x20,
+    RENDERER_OBJ_MAPPING_MASK = 0x700000, RENDERER_OBJ_MAPPING_SHIFT = 20
+};
 /* Renderer state stacks retain 2D affine transforms in six 32-bit words. */
 typedef struct RendererAffineState { u32 words[6]; } RendererAffineState;
 enum RendererStateStackConstants {
