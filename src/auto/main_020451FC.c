@@ -364,35 +364,25 @@ if(*(s32 *)func_02044f70()==4) {
 }
 
 void func_02045d84(void) {
-    typedef struct G {
-        u8 pad0[0x9c];
-        void *field_9c;
-        void *field_a0;
-        void *field_a4;
-        void *field_a8;
-        void *field_ac;
-        void *field_b0;
-        void *field_b4;
-        u8 field_b8[1];
-    } G;
-    s32 i;
-    s32 offset;
-    void *obj;
-    void (*fn)(void *);
+    /* Release the six presentation resources, unregister animations and destroy their objects. */
+    s32 slotIndex;
+    s32 slotOffset;
+    void *animatedObject;
+    void (*destroyObject)(void *);
 
-    func_020a9544(((G *)data_021600ac)->field_9c);
-    func_020a9544(((G *)data_021600ac)->field_a0);
-    func_020a9544(((G *)data_021600ac)->field_a4);
-    func_020a9544(((G *)data_021600ac)->field_a8);
-    func_020a9544(((G *)data_021600ac)->field_ac);
-    func_020a9544(((G *)data_021600ac)->field_b0);
-    for (i = 0; i < 6; i++) {
-        offset = i * 0x50;
-        func_020a994c(((G *)data_021600ac)->field_b8 + offset);
-        func_020a98a0(((G *)data_021600ac)->field_b8 + offset);
-        obj = *(void **)((u8 *)data_021600ac + offset + 0xb4);
-        fn = *(void (**)(void *))((u8 *)obj + 0xc);
-        fn(obj);
+    func_020a9544(((FieldPresentationPrefix *)data_021600ac)->resources[0]);
+    func_020a9544(((FieldPresentationPrefix *)data_021600ac)->resources[1]);
+    func_020a9544(((FieldPresentationPrefix *)data_021600ac)->resources[2]);
+    func_020a9544(((FieldPresentationPrefix *)data_021600ac)->resources[3]);
+    func_020a9544(((FieldPresentationPrefix *)data_021600ac)->resources[4]);
+    func_020a9544(((FieldPresentationPrefix *)data_021600ac)->resources[5]);
+    for (slotIndex = 0; slotIndex < FIELD_PRESENTATION_SLOT_COUNT; slotIndex++) {
+        slotOffset = slotIndex * FIELD_PRESENTATION_SLOT_STRIDE;
+        func_020a994c(((FieldPresentationPrefix *)data_021600ac)->firstAnimation + slotOffset);
+        func_020a98a0(((FieldPresentationPrefix *)data_021600ac)->firstAnimation + slotOffset);
+        animatedObject = *(void **)((u8 *)data_021600ac + slotOffset + 0xb4);
+        destroyObject = *(void (**)(void *))((u8 *)animatedObject + 0xc);
+        destroyObject(animatedObject);
     }
 }
 
