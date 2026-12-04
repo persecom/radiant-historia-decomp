@@ -133,34 +133,35 @@ void func_0209c510(s32 partySlot, s32 setupId) {
     if(csv)func_021093b0(csv);
 }
 
-void func_0209c64c(s32 arg0,s32 arg1){
-char buf[32];
-void *fp;
-s32 offset;
-u8 i;
-func_02005e80(buf,data_02148940,arg1);
-fp=func_021092d8(buf);
-if(!fp)return;
-offset=arg0*99;
+/* Load cumulative experience thresholds from the alternate character setup CSV. */
+void func_0209c64c(s32 partySlot,s32 setupId){
+char path[32];
+void *csv;
+s32 thresholdOffset;
+u8 level;
+func_02005e80(path,data_02148940,setupId);
+csv=func_021092d8(path);
+if(!csv)return;
+thresholdOffset=partySlot*BATTLE_RESULTS_MAX_LEVEL;
 *(u32 *)(data_02160120+0x508)=0;
-for(i=1;i<99;i++){
-s32 val;
-func_02092994(fp,0);
-func_02092994(fp,0);
-func_02092994(fp,0);
-func_02092994(fp,0);
-func_02092994(fp,0);
-func_02092994(fp,0);
-func_02092994(fp,0);
-func_02092994(fp,0);
-func_02092994(fp,0);
-func_02092994(fp,0);
+for(level=1;level<BATTLE_RESULTS_MAX_LEVEL;level++){
+s32 experience;
+func_02092994(csv,0);
+func_02092994(csv,0);
+func_02092994(csv,0);
+func_02092994(csv,0);
+func_02092994(csv,0);
+func_02092994(csv,0);
+func_02092994(csv,0);
+func_02092994(csv,0);
+func_02092994(csv,0);
+func_02092994(csv,0);
 
-val=func_02092994(fp,0);
-*(s32 *)(data_02160120+offset*4+i*4+0x64)=val+*(s32 *)(data_02160120+offset*4+i*4+0x60);
-func_02109444(fp);
+experience=func_02092994(csv,0);
+*(s32 *)(data_02160120+thresholdOffset*4+level*4+BATTLE_RESULTS_EXP_THRESHOLDS)=experience+*(s32 *)(data_02160120+thresholdOffset*4+level*4+0x60);
+func_02109444(csv);
 }
-if(fp)func_021093b0(fp);
+if(csv)func_021093b0(csv);
 }
 
 void func_0209c778(void) {
