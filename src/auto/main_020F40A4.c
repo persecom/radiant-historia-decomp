@@ -104,21 +104,22 @@ sy=192-sy;
 #pragma opt_peephole off
 
 void func_020f40a4(void) {
-    void *p;
+    /* Allocate the camera motion task and initialize the default orbit. */
+    void *cameraTask;
 
     if (data_02160c34.field_4 != NULL) {
         return;
     }
-    p = func_0210c518(0x50, (void *)data_02155c3c);
-    data_02160c34.field_4 = p;
-    func_02008e68(0, p, 0x50);
-    *(u32 *)(gCameraYaw + 4) = 0x226000;
-    *(u16 *)(gCameraYaw + 2) = 0x1555;
-    *(u16 *)gCameraYaw = 0x2000;
+    cameraTask = func_0210c518(FIELD_CAMERA_TASK_SIZE, (void *)data_02155c3c);
+    data_02160c34.field_4 = cameraTask;
+    func_02008e68(0, cameraTask, FIELD_CAMERA_TASK_SIZE);
+    *(u32 *)(gCameraYaw + 4) = FIELD_CAMERA_DEFAULT_DISTANCE;
+    *(u16 *)(gCameraYaw + 2) = FIELD_CAMERA_DEFAULT_PITCH;
+    *(u16 *)gCameraYaw = FIELD_CAMERA_DEFAULT_YAW;
     data_02160c34.field_0 = 0;
-    func_02107d58(0x226000, 0x1555, 0x2000);
+    func_02107d58(FIELD_CAMERA_DEFAULT_DISTANCE, FIELD_CAMERA_DEFAULT_PITCH, FIELD_CAMERA_DEFAULT_YAW);
     *(void **)data_02160c34.field_4 = func_020f4210;
-    *(u32 *)((u8 *)data_02160c34.field_4 + 4) = 0x3f8;
+    *(u32 *)((u8 *)data_02160c34.field_4 + 4) = FIELD_CAMERA_TASK_PRIORITY;
     func_0210d9e4(data_02160c34.field_4);
 }
 
