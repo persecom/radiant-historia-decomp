@@ -483,19 +483,25 @@ void func_020df260(u8 *arg0, u8 *arg1) {
     func_020e2788((s16)(1U << *(u16 *)(arg0 + 0x90)));
 }
 
-BOOL func_020df2ec(u8 *arg0, u8 *arg1) {
-u8 v; u8 *p;
-if(arg1[0]==5){if((u32)func_02022068(arg1[1])<1)return FALSE;func_020220b0(arg1[1],-1);return TRUE;}
-v=(u8)(s8)(*(s8 *)(arg1+0x1a)-2);
-if(v<=1){
-u32 one=1;
-p=*(u8 **)(arg0+0x118);
-if(*(s16 *)(p+0x5a)<100)return FALSE;
-*(s16 *)(p+0x5a)-=100;
-((void (*)(u32,s32))func_020e2788)((s16)(one << *(u16 *)(arg0+0x90)),0);
-return one;
-}
-return TRUE;
+/* Consume one item or a full battle gauge when the selected action requires it. */
+BOOL func_020df2ec(u8 *actor, u8 *action) {
+    u8 gaugeActionKind;
+    u8 *unit;
+    if (action[0] == 5) {
+        if ((u32)func_02022068(action[1]) < 1) return FALSE;
+        func_020220b0(action[1], -1);
+        return TRUE;
+    }
+    gaugeActionKind = (u8)(s8)(*(s8 *)(action + 0x1a) - 2);
+    if (gaugeActionKind <= 1) {
+        u32 one = 1;
+        unit = *(u8 **)(actor + BATTLE_ACTOR_UNIT);
+        if (*(s16 *)(unit + BATTLE_UNIT_GAUGE) < BATTLE_GAUGE_FULL) return FALSE;
+        *(s16 *)(unit + BATTLE_UNIT_GAUGE) -= BATTLE_GAUGE_FULL;
+        ((void (*)(u32,s32))func_020e2788)((s16)(one << *(u16 *)(actor + 0x90)), 0);
+        return one;
+    }
+    return TRUE;
 }
 
 extern void func_020220b0(u32, u32);
