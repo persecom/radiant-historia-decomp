@@ -177,42 +177,43 @@ u32 func_0200a928(u8 *arg0, u32 arg1) {
     }
     return ret;
 }
-void func_0200a884(u8 *arg0, u32 arg1) {
-    s32 irq = func_02008128();
-    u8 *p = *(u8 **)(arg0 + 8);
-    u8 **link;
-    u8 *cur;
-    u8 id;
+/* Unlink a completed file command, record its result, and wake waiting threads. */
+void func_0200a884(u8 *file, u32 result) {
+    s32 savedInterrupts = func_02008128();
+    u8 *archive = *(u8 **)(file + FS_FILE_ARCHIVE_OFFSET);
+    u8 **queueLink;
+    u8 *queuedFile;
+    u8 command;
     u32 flags;
 
-    if (p != NULL) {
-        link = (u8 **)(p + 8);
-        cur = *link;
-        if (cur != NULL) {
+    if (archive != NULL) {
+        queueLink = (u8 **)(archive + FS_ARCHIVE_QUEUE_OFFSET);
+        queuedFile = *queueLink;
+        if (queuedFile != NULL) {
             while (1) {
-                if (cur == arg0) {
-                    *link = *(u8 **)arg0;
+                if (queuedFile == file) {
+                    *queueLink = *(u8 **)file;
                     break;
                 }
-                link = (u8 **)cur;
-                cur = *(u8 **)cur;
-                if (cur == NULL) break;
+                queueLink = (u8 **)queuedFile;
+                queuedFile = *(u8 **)queuedFile;
+                if (queuedFile == NULL) break;
             }
         }
-        *(u8 **)arg0 = NULL;
+        *(u8 **)file = NULL;
     }
-    id = (u8)((*(u32 *)(arg0 + 0xc) >> 8) & 0xff);
-    if (func_0200a85c(id) == 0) {
-        if (p != NULL) {
-            *(u32 *)(p + 0x18) = id;
-            *(u32 *)(p + 0x1c) = arg1;
+    command = (u8)((*(u32 *)(file + FS_FILE_FLAGS_OFFSET) >> 8) & 0xff);
+    if (func_0200a85c(command) == 0) {
+        if (archive != NULL) {
+            *(u32 *)(archive + FS_ARCHIVE_LAST_COMMAND_OFFSET) = command;
+            *(u32 *)(archive + FS_ARCHIVE_LAST_RESULT_OFFSET) = result;
         }
     }
-    flags = *(u32 *)(arg0 + 0xc) & ~0xcf;
-    *(u32 *)(arg0 + 0x14) = arg1;
-    *(u32 *)(arg0 + 0xc) = flags;
-    func_02006560(arg0 + 0x18, flags);
-    func_0200813c(irq);
+    flags = *(u32 *)(file + FS_FILE_FLAGS_OFFSET) & ~FS_FILE_COMPLETION_CLEAR_FLAGS;
+    *(u32 *)(file + FS_FILE_RESULT_OFFSET) = result;
+    *(u32 *)(file + FS_FILE_FLAGS_OFFSET) = flags;
+    func_02006560(file + FS_FILE_WAIT_QUEUE_OFFSET, flags);
+    func_0200813c(savedInterrupts);
 }
 
 s32 func_0200a6e4(s32 arg0, u32 arg1, s32 arg2) {
