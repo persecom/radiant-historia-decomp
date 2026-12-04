@@ -28,6 +28,8 @@ enum BattleTextPanelLayout {
     BATTLE_TEXT_X = 0x44, BATTLE_TEXT_Y = 0x48, BATTLE_TEXT_Z = 0x4c,
     BATTLE_TEXT_DEPTH_FX = 0x2d0000
 };
+/* GBA cartridge header marker used to select the module-ID location. */
+enum CartridgeHeaderConstant { CTRDG_GBA_FIXED_VALUE = 0x96 };
 /* Texture SRT result: fixed-point scales, rotation, translation and texel dimensions. */
 enum TextureSrtLayout {
     TEX_SRT_SCALE_S = 0x18, TEX_SRT_SCALE_T = 0x1c,
