@@ -83,14 +83,15 @@ u16 func_020c9808(u8 *scrollbar) {
     return trackHeight;
 }
 
-s32 func_020c9888(u8 *arg0) {
-    s16 v = (s16)(*(u16 *)(arg0 + 0x42) - *(u16 *)(arg0 + 0x40));
-    s32 r4 = func_0201f8cc(func_020c9808(arg0));
-    if (v <= 0) {
+/* Return float bits for thumb travel per hidden item, or zero when all items fit. */
+s32 func_020c9888(u8 *scrollbar) {
+    s16 hiddenItemCount = (s16)(*(u16 *)(scrollbar + UI_SCROLL_ITEM_COUNT) - *(u16 *)(scrollbar + UI_SCROLL_VISIBLE_COUNT));
+    s32 thumbTravelFloatBits = func_0201f8cc(func_020c9808(scrollbar));
+    if (hiddenItemCount <= 0) {
         return 0;
     }
-    r4 = func_02020604(r4, func_0201f884(*(s16 *)((u8 *)ui_child_list_get(*(void **)(arg0 + 0x30), 2) + 0x40)));
-    return func_02020888(r4, func_0201f884(v));
+    thumbTravelFloatBits = func_02020604(thumbTravelFloatBits, func_0201f884(*(s16 *)((u8 *)ui_child_list_get(*(void **)(scrollbar + UI_SCROLL_CHILDREN), UI_SCROLL_THUMB_CHILD) + UI_SCROLL_CHILD_HEIGHT)));
+    return func_02020888(thumbTravelFloatBits, func_0201f884(hiddenItemCount));
 }
 
 void func_020c98f8(u8 *arg0) {
