@@ -9,4 +9,10 @@ enum BattleTutorialState {
 };
 #define BATTLE_TUTORIAL_PROMPT_VISIBLE 0x8000
 
+/* Tutorial script step and the command-selection gate it currently enforces. */
+enum BattleTutorialLayout {
+    BATTLE_TUTORIAL_STEP = 0x2c,
+    BATTLE_TUTORIAL_SELECTION_GATE = 0x38,
+    BATTLE_TUTORIAL_GATE_TIMER = 0x42
+};
 #endif
