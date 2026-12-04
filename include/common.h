@@ -3310,6 +3310,8 @@ enum AdxtMainServiceLayout {
 };
 /* ADXT file ranges and reader buffer sizes are expressed in 2048-byte sectors. */
 enum AdxtFileRangeConstants { ADXT_SECTOR_BYTE_SHIFT = 11 };
+/* ADXT channel streams expose reset as virtual method five. */
+enum AdxtStreamMethods { ADXT_STREAM_RESET_SLOT = 5 };
 /* Battle unit gauge gains depend on the event code and an unlock flag in battle state. */
 enum BattleUnitGaugeLayout {
     BATTLE_UNIT_GAUGE = 0x5a, BATTLE_GAUGE_ENABLED = 0x11c,
