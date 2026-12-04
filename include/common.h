@@ -1227,6 +1227,12 @@ enum MenuSelectedEntryLayout {
     UI_QUAD_BODY_WORDS = 9
 };
 /* Camera-follow state stores an anchor position and an optional locked yaw. */
+enum UiPromptTextureLayout {
+    UI_PROMPT_ICON_TEXTURE = 0x3b, UI_PROMPT_LABEL_TEXTURE = 0x39,
+    UI_PROMPT_FRAME_TEXTURE = 0x33, UI_PROMPT_LABELS_PER_COLUMN = 5,
+    UI_PROMPT_LABEL_HEIGHT = 11, UI_PROMPT_LABEL_COLUMN_WIDTH = 32,
+    UI_PROMPT_ICON_COLUMN_WIDTH = 12
+};
 enum CameraFollowStateOffset {
     CAMERA_FOLLOW_ANCHOR_X = 0xa0,
     CAMERA_FOLLOW_ANCHOR_Y = 0xa4,
