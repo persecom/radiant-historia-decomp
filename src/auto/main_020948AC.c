@@ -77,24 +77,25 @@ void func_020949f4(void) {
     func_02094a34(buf.data, 0x5e, 8);
 }
 
-void func_02094a34(u32 *arg0, s32 arg1, s32 arg2) {
-    s32 i;
-    for (i = 0; i < arg1; i++) {
-        u8 *node = (u8 *)func_0210c594(0x44, data_02155c3c);
-        u32 *src = &arg0[i * arg2];
+void func_02094a34(u32 *templates, s32 templateCount, s32 strideWords) {
+    /* Allocate HUD template nodes, copy their configuration and append them to the HUD list. */
+    s32 templateIndex;
+    for (templateIndex = 0; templateIndex < templateCount; templateIndex++) {
+        u8 *node = (u8 *)func_0210c594(HUD_TEMPLATE_BYTES, data_02155c3c);
+        u32 *source = &templates[templateIndex * strideWords];
         *(u32 *)(node + 0x0) = 0;
         *(u32 *)(node + 0x4) = 0;
         *(u32 *)(node + 0x8) = 0;
         *(u32 *)(node + 0xc) = 0;
-        *(u32 *)(node + 0x20) = src[0];
-        *(u32 *)(node + 0x24) = src[1];
-        *(u32 *)(node + 0x2c) = src[3];
-        *(u32 *)(node + 0x28) = src[5];
-        *(u32 *)(node + 0x30) = src[4];
-        *(u32 *)(node + 0x14) = src[7];
-        *(u32 *)(node + 0x18) = src[2];
-        *(u8 *)(node + 0x34) = src[6];
-        func_021167f0(data_02160110 + 0x84, node);
+        *(u32 *)(node + 0x20) = source[0];
+        *(u32 *)(node + 0x24) = source[1];
+        *(u32 *)(node + 0x2c) = source[3];
+        *(u32 *)(node + 0x28) = source[5];
+        *(u32 *)(node + 0x30) = source[4];
+        *(u32 *)(node + 0x14) = source[7];
+        *(u32 *)(node + 0x18) = source[2];
+        *(u8 *)(node + 0x34) = source[6];
+        func_021167f0(data_02160110 + HUD_TEMPLATE_LIST, node);
     }
 }
 
