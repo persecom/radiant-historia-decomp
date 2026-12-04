@@ -121,16 +121,17 @@ func_020a3bbc(21);func_021098ac(&extraBadge);
 }
 }
 
-void func_0208c680(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u16 arg4) {
-    func_020a8810(*(void **)(data_0216010c + 0x340), 0x18);
-    func_020896f4(9, 0x40, 0xb, 0x46, 7, arg0, 1);
-    func_020a8810(*(void **)(data_0216010c + 0x3e0), 0x18);
-    func_020896f4(0xb, 0x40, 0x21, 0x46, 8, arg1, 1);
-    func_020896f4(8, 0x17, 0x3c, 0x14, 9, arg2, 3);
-    if (arg4 != 0) {
-        func_020896f4(0xa, 0x17, 0x74 - arg3 * 0xe, 0x14, 9, arg4, 3);
+void func_0208c680(s32 headingText, s32 subheadingText, s32 bodyText, s32 extraLineCount, u16 extraText) {
+    /* Render two headings and a description, positioning an optional extra block by its line count. */
+    func_020a8810(*(void **)(data_0216010c + ENTRY_DETAIL_HEADING_OBJECT), ENTRY_DETAIL_PALETTE);
+    func_020896f4(ENTRY_DETAIL_HEADING_SLOT, ENTRY_DETAIL_CENTER_X, ENTRY_DETAIL_HEADING_Y, ENTRY_DETAIL_HEADING_Z, ENTRY_DETAIL_HEADING_FONT, headingText, ENTRY_DETAIL_CENTER_ALIGN);
+    func_020a8810(*(void **)(data_0216010c + ENTRY_DETAIL_SUBHEADING_OBJECT), ENTRY_DETAIL_PALETTE);
+    func_020896f4(ENTRY_DETAIL_SUBHEADING_SLOT, ENTRY_DETAIL_CENTER_X, ENTRY_DETAIL_SUBHEADING_Y, ENTRY_DETAIL_HEADING_Z, ENTRY_DETAIL_SUBHEADING_FONT, subheadingText, ENTRY_DETAIL_CENTER_ALIGN);
+    func_020896f4(ENTRY_DETAIL_BODY_SLOT, ENTRY_DETAIL_BODY_X, ENTRY_DETAIL_BODY_Y, ENTRY_DETAIL_BODY_Z, ENTRY_DETAIL_BODY_FONT, bodyText, ENTRY_DETAIL_WRAP_ALIGN);
+    if (extraText != 0) {
+        func_020896f4(ENTRY_DETAIL_EXTRA_SLOT, ENTRY_DETAIL_BODY_X, ENTRY_DETAIL_EXTRA_BOTTOM - extraLineCount * ENTRY_DETAIL_LINE_HEIGHT, ENTRY_DETAIL_BODY_Z, ENTRY_DETAIL_BODY_FONT, extraText, ENTRY_DETAIL_WRAP_ALIGN);
     } else {
-        func_020a994c(data_0216010c + 0x394);
+        func_020a994c(data_0216010c + ENTRY_DETAIL_EXTRA_TEXT);
     }
 }
 
