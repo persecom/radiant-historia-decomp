@@ -1,5 +1,6 @@
 /* 18 functions from 0x0211B0E8 to 0x0211BDE8 (main), found by ds-decomp. */
 #include "common.h"
+#include "screen_blit.h"
 typedef struct { s32 x,y; } Vec2_bb3c;
 extern const u16 data_02144d84[3][4];
 extern const u16 data_02144d6c[3][4];
@@ -322,21 +323,22 @@ void func_0211b96c(s32 arg0, u16 *arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5, 
 }
 #pragma pop
 extern void func_0211b614(void *, void *, s32,s32,s32,s32,s32,s32,s32,s32);
-void func_0211b9e8(void *dst, void *src, s32 x, s32 y, s32 dx, s32 dy, s32 dw, s32 dh, s32 w, s32 h) {
- if(dx<0) {dx=-dx; x+=dx; w-=dx; dx=0;}
- if(dy<0) {dy=-dy; y+=dy; h-=dy; dy=0;}
- if(dx+w>dw) w-=dx+w-dw;
- if(dy+h>dh) h-=dy+h-dh;
- if(x<0) {x=-x; dx+=x; w-=x; x=0;}
- if(y<0) {y=-y; dy+=y; h-=y; y=0;}
- if(x+w>(s32)((u32)*(u16 *)src>>3)) w-=x+w-((u32)*(u16 *)src>>3);
- if(y+h>(s32)((u32)((u16 *)src)[1]>>3)) h-=y+h-((u32)((u16 *)src)[1]>>3);
- if(w<=0||h<=0) return;
- switch(((u16 *)src)[3]) {
- case 0:func_0211b614(dst,src,x,y,dx,dy,dw,dh,w,h);break;
- case 1:func_0211b83c(dst,src,x,y,dx,dy,dw,w,h);break;
- case 2:func_0211b8a4(dst,src,x,y,dx,dy,dw,w,h);break;
- }
+/* Clip a tile rectangle against source and destination bounds, then copy it by screen format. */
+void func_0211b9e8(void *destination, void *source, s32 sourceX, s32 sourceY, s32 destinationX, s32 destinationY, s32 destinationWidth, s32 destinationHeight, s32 copyWidth, s32 copyHeight) {
+    if (destinationX < 0) { destinationX = -destinationX; sourceX += destinationX; copyWidth -= destinationX; destinationX = 0; }
+    if (destinationY < 0) { destinationY = -destinationY; sourceY += destinationY; copyHeight -= destinationY; destinationY = 0; }
+    if (destinationX + copyWidth > destinationWidth) copyWidth -= destinationX + copyWidth - destinationWidth;
+    if (destinationY + copyHeight > destinationHeight) copyHeight -= destinationY + copyHeight - destinationHeight;
+    if (sourceX < 0) { sourceX = -sourceX; destinationX += sourceX; copyWidth -= sourceX; sourceX = 0; }
+    if (sourceY < 0) { sourceY = -sourceY; destinationY += sourceY; copyHeight -= sourceY; sourceY = 0; }
+    if (sourceX + copyWidth > (s32)((u32)*(u16 *)source >> SCREEN_BLIT_TILE_SHIFT)) copyWidth -= sourceX + copyWidth - ((u32)*(u16 *)source >> SCREEN_BLIT_TILE_SHIFT);
+    if (sourceY + copyHeight > (s32)((u32)((u16 *)source)[SCREEN_BLIT_HEIGHT_HALFWORD] >> SCREEN_BLIT_TILE_SHIFT)) copyHeight -= sourceY + copyHeight - ((u32)((u16 *)source)[SCREEN_BLIT_HEIGHT_HALFWORD] >> SCREEN_BLIT_TILE_SHIFT);
+    if (copyWidth <= 0 || copyHeight <= 0) return;
+    switch (((u16 *)source)[SCREEN_BLIT_FORMAT_HALFWORD]) {
+    case SCREEN_BLIT_TEXT_16: func_0211b614(destination, source, sourceX, sourceY, destinationX, destinationY, destinationWidth, destinationHeight, copyWidth, copyHeight); break;
+    case SCREEN_BLIT_AFFINE_8: func_0211b83c(destination, source, sourceX, sourceY, destinationX, destinationY, destinationWidth, copyWidth, copyHeight); break;
+    case SCREEN_BLIT_AFFINE_16: func_0211b8a4(destination, source, sourceX, sourceY, destinationX, destinationY, destinationWidth, copyWidth, copyHeight); break;
+    }
 }
 
 #pragma push
