@@ -11,6 +11,10 @@
 
 /* Battle camera controller offsets; positions are signed 20.12 fixed point. */
 enum BattleCameraOffset {
+    BATTLE_CAMERA_BYTES = 0x98,
+    BATTLE_CAMERA_POSITION = 0, BATTLE_CAMERA_TARGET = 0xc,
+    BATTLE_CAMERA_VECTOR_18 = 0x18, BATTLE_CAMERA_VECTOR_24 = 0x24,
+    BATTLE_CAMERA_TRACKED_POSITION = 0x54,
     BATTLE_CAMERA_MODE = 0x5c,
     BATTLE_CAMERA_MODE_TIMER = 0x60,
     BATTLE_CAMERA_MODE_FLAGS = 0x64,
