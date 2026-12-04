@@ -91,28 +91,29 @@ extern void func_0210dae0(void *);
 extern void func_021167ac(void *, s32);
 extern void func_020e1da0(void);
 extern void func_020e8698(void);
+/* Allocate battle UI state, register its callbacks and initialize owned lists and records. */
 void func_020df6d4(void) {
-    u16 i;
+    u16 recordIndex;
 
-    data_02160a74 = func_0210c594(0x1fc, data_02155c3c);
-    *(void **)(data_02160a74 + 0x0) = (void *)func_020df9fc;
-    *(u32 *)(data_02160a74 + 0x4) = 0x3eb;
+    data_02160a74 = func_0210c594(BATTLE_UI_STATE_SIZE, data_02155c3c);
+    *(void **)(data_02160a74 + BATTLE_UI_UPDATE_TASK) = (void *)func_020df9fc;
+    *(u32 *)(data_02160a74 + 0x4) = BATTLE_UI_UPDATE_PRIORITY;
     func_0210d9e4(data_02160a74);
-    *(void **)(data_02160a74 + 0x14) = (void *)battle_ui_draw;
-    *(u32 *)(data_02160a74 + 0x18) = 0x3e8;
-    func_0210db70(data_02160a74 + 0x14);
-    *(void **)(data_02160a74 + 0x28) = (void *)func_020dff7c;
-    *(u32 *)(data_02160a74 + 0x2c) = 0x3eb;
-    func_0210dae0(data_02160a74 + 0x28);
-    func_021167ac(data_02160a74 + 0x40, 0x20);
-    func_021167ac(data_02160a74 + 0x4c, 0xc);
+    *(void **)(data_02160a74 + BATTLE_UI_DRAW_TASK) = (void *)battle_ui_draw;
+    *(u32 *)(data_02160a74 + 0x18) = BATTLE_UI_DRAW_PRIORITY;
+    func_0210db70(data_02160a74 + BATTLE_UI_DRAW_TASK);
+    *(void **)(data_02160a74 + BATTLE_UI_GRID_DRAW_TASK) = (void *)func_020dff7c;
+    *(u32 *)(data_02160a74 + 0x2c) = BATTLE_UI_UPDATE_PRIORITY;
+    func_0210dae0(data_02160a74 + BATTLE_UI_GRID_DRAW_TASK);
+    func_021167ac(data_02160a74 + BATTLE_UI_OBJECT_LIST, 0x20);
+    func_021167ac(data_02160a74 + BATTLE_UI_ENTRY_LIST, 0xc);
     func_020e1da0();
     func_020e8698();
     *(void **)(data_02160a74 + 0xb8) = func_0210c594(0x1c, data_02155c3c);
-    for (i = 0; i < 10; i++) {
-        *(void **)(data_02160a74 + i * 4 + 0x110) = func_0210c594(0x10, data_02155c3c);
+    for (recordIndex = 0; recordIndex < BATTLE_UI_AUX_RECORD_COUNT; recordIndex++) {
+        *(void **)(data_02160a74 + recordIndex * 4 + BATTLE_UI_AUX_RECORDS) = func_0210c594(BATTLE_UI_AUX_RECORD_SIZE, data_02155c3c);
     }
-    func_021167ac(data_02160a74 + 0x1a4, 0xc);
+    func_021167ac(data_02160a74 + BATTLE_UI_LIST_1A4, 0xc);
     *(u16 *)(data_02160a74 + 0x1b6) = 0xffff;
     *(u16 *)(data_02160a74 + 0x1b8) = 0xff;
     *(u16 *)(data_02160a74 + 0x1ba) = 7;
