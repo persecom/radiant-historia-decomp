@@ -1,5 +1,6 @@
 /* 12 functions from 0x020C55BC to 0x020C641C (main), found by ds-decomp. */
 #include "common.h"
+#include "ui_slide.h"
 typedef struct {s32 x,y,z;} Vec_020c55bc;
 extern u8 *data_02160200;
 extern const s16 gSinCosTable[];
