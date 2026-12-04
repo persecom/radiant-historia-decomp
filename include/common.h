@@ -6,6 +6,14 @@
 /* Fixed scratch size used when extracting decimal digits from an AI script token. */
 enum { BATTLE_BRAIN_TOKEN_BUFFER_SIZE = 32 };
 
+/* Operations on the battle controller's flag words at offsets 0x68 and 0x70. */
+enum BattleControllerFlagOperation {
+    BATTLE_CONTROLLER_TEST_FLAGS_68 = 2,
+    BATTLE_CONTROLLER_CLEAR_FLAGS_70 = 3,
+    BATTLE_CONTROLLER_SET_FLAGS_70 = 4,
+    BATTLE_CONTROLLER_TEST_FLAGS_70 = 5
+};
+
 /* Partial views of battle trick combo records and active effect records. */
 typedef struct BattleTrickComboEntry {
     unsigned char unk_0; /* combo lookup ID */
