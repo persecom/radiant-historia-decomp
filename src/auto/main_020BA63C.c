@@ -197,17 +197,18 @@ void func_020ba9c4(u8 *row) {
     }
 }
 
-void func_020baa74(u8 *arg0) {
-    u8 *r4 = func_020c9b24(*(void **)(arg0 + 0x30), 4, 2);
-    *(u16 *)(r4 + 0x32) = 0;
-    *(u16 *)(r4 + 0x34) = 0;
-    *(u16 *)(r4 + 0x36) = 7;
-    *(u16 *)(r4 + 0x38) = 8;
-    *(u16 *)(r4 + 0x3e) = 7;
-    *(u16 *)(r4 + 0x40) = 8;
-    *(u8 *)(r4 + 0x43) += 1;
-    ((void (*)(u8 *, s32))(*(void **)(r4 + 0x10)))(r4, 0x1b);
-    ((void (*)(u8 *, s32))(*(void **)(r4 + 0x14)))(r4, 2);
+/* Configure the 7-by-8 glyph quad in child slot four. */
+void func_020baa74(u8 *parent) {
+    u8 *glyph = func_020c9b24(*(void **)(parent + 0x30), 4, 2);
+    *(u16 *)(glyph + UI_NUMBER_SOURCE_RECT) = 0;
+    *(u16 *)(glyph + UI_NUMBER_SOURCE_RECT + 2) = 0;
+    *(u16 *)(glyph + UI_NUMBER_SOURCE_RECT + 4) = 7;
+    *(u16 *)(glyph + UI_NUMBER_SOURCE_RECT + 6) = 8;
+    *(u16 *)(glyph + UI_NUMBER_DEST_RECT + 4) = 7;
+    *(u16 *)(glyph + UI_NUMBER_DEST_RECT + 6) = 8;
+    *(u8 *)(glyph + 0x43) += 1;
+    ((void (*)(u8 *, s32))(*(void **)(glyph + 0x10)))(glyph, 0x1b);
+    ((void (*)(u8 *, s32))(*(void **)(glyph + 0x14)))(glyph, 2);
 }
 
 /* Configure the two 7-by-8 UI glyph quads in child slots four and five. */
