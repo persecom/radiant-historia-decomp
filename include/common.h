@@ -210,6 +210,18 @@ enum ActorAnimationLayout {
 };
 
 /* Party HUD replacement marker hides the underlying numeric sprites. */
+/* Party HUD owns a display group and creates its value widgets once. */
+enum PartyHudWidgetLayout {
+    PARTY_HUD_SPRITE_GROUP = 8,
+    PARTY_HUD_WIDGET_FLAGS = 0x16,
+    PARTY_HUD_WIDGETS_CREATED = 1,
+    PARTY_HUD_GROUP_KEY = 0,
+    PARTY_HUD_GROUP_X = 0xc, PARTY_HUD_GROUP_Y = 0xe,
+    PARTY_HUD_VALUE_SPRITE_BASE = 0x2b,
+    PARTY_HUD_VALUE_TAG_BASE = 0x77,
+    PARTY_HUD_VALUE_COUNT = 4
+};
+
 enum PartyHudReplacementLayout {
     PARTY_HUD_REPLACEMENT_SPRITE = 0x60,
     PARTY_HUD_REPLACEMENT_TAG = 0x7e,
