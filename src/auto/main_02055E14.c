@@ -8,7 +8,7 @@ extern void func_020a957c(void *);
 extern void *func_020a94b8(void *);
 extern void func_0210d27c(s32);
 extern void func_0210c5dc(void *);
-typedef struct Unk_02055ebc { s16 field[44]; } Unk_02055ebc;
+typedef HudElementInitTable Unk_02055ebc;
 extern const Unk_02055ebc data_0213f344;
 extern u32 data_02155c3c;
 extern void *func_0210c594(u32, u32);
