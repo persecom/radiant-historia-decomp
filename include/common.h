@@ -2,6 +2,16 @@
  * in new headers next to it. */
 #ifndef COMMON_H
 #define COMMON_H
+/* NitroSDK arena heaps use doubly linked free/allocated cells and 32-byte allocation alignment. */
+enum ArenaHeapLayout {
+    ARENA_HEAP_CURRENT = 0, ARENA_HEAP_DESCRIPTORS = 0x10,
+    ARENA_HEAP_DESCRIPTOR_SIZE = 0xc,
+    ARENA_HEAP_FREE_LIST = 4, ARENA_HEAP_ALLOCATED_LIST = 8,
+    ARENA_HEAP_CELL_PREVIOUS = 0, ARENA_HEAP_CELL_NEXT = 4,
+    ARENA_HEAP_CELL_SIZE = 8, ARENA_HEAP_CELL_HEADER = 0x20,
+    ARENA_HEAP_ALLOCATION_ROUNDUP = 0x3f,
+    ARENA_HEAP_ALIGNMENT_MASK = 0x1f, ARENA_HEAP_MIN_SPLIT = 0x40
+};
 /* Battle text panels retain a message resource and a texture-backed text object. */
 enum BattleTextPanelLayout {
     BATTLE_TEXT_RESOURCE = 0, BATTLE_TEXT_OBJECT = 4,
