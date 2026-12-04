@@ -2372,6 +2372,14 @@ enum CameraFollowStateOffset {
     CAMERA_FOLLOW_LOCKED_YAW = 0xd4,
     CAMERA_FOLLOW_FREE_YAW = 0xd8
 };
+/* Nine-word quad input omits flags; optional dimensions override its texture size. */
+enum UiQuadBodyWord {
+    UI_QUAD_BODY_SOURCE_X, UI_QUAD_BODY_SOURCE_Y,
+    UI_QUAD_BODY_WIDTH, UI_QUAD_BODY_HEIGHT,
+    UI_QUAD_BODY_X, UI_QUAD_BODY_Y, UI_QUAD_BODY_Z,
+    UI_QUAD_BODY_DRAW_WIDTH, UI_QUAD_BODY_DRAW_HEIGHT,
+    UI_QUAD_USE_DRAW_SIZE = 1
+};
 enum UiTexturedQuadWord {
     UI_QUAD_FLAGS = 0, UI_QUAD_SOURCE_X = 1, UI_QUAD_SOURCE_Y = 2,
     UI_QUAD_WIDTH = 3, UI_QUAD_HEIGHT = 4,
