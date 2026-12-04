@@ -1,5 +1,6 @@
 /* 38 functions from 0x020C7408 to 0x020C83F4 (main), found by ds-decomp. */
 #include "common.h"
+#include "sprite_manager.h"
 
 extern void func_0210c5dc(void *);
 extern u32 func_020c73b8(void);
@@ -160,30 +161,31 @@ extern void *func_020f4ec4(void);
 extern void func_020f50bc(void *, void *, void *);
 extern void func_020f5114(void *, s32);
 extern void func_020c7760(void *, s16, s16);
-s32 func_020c7654(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8) {
-    s32 sp0[5];
-    u8 *r5;
+s32 func_020c7654(u8 *widget, s32 affineId, s32 spriteSize, s32 centerX, s32 centerY, s32 tileIndex, s32 drawLayer, s32 paletteIndex, s32 affineIndex) {
+    /* Create a hidden cursor sprite and center it on the requested point. */
+    s32 oamParams[5];
+    u8 *affine;
 
-    func_020c7630(arg0 + 0x30);
-    r5 = func_020f4d40(arg1);
-    if (r5 == NULL) {
-        r5 = func_020f4c2c(arg1);
-        *(s32 *)(r5 + 0x20) = 0x1000;
-        *(s32 *)(r5 + 0x24) = 0x1000;
+    func_020c7630(widget + UI_CURSOR_SPRITE);
+    affine = func_020f4d40(affineId);
+    if (affine == NULL) {
+        affine = func_020f4c2c(affineId);
+        *(s32 *)(affine + SPRITE_AFFINE_SCALE_X) = UI_CURSOR_UNIT_SCALE;
+        *(s32 *)(affine + SPRITE_AFFINE_SCALE_Y) = UI_CURSOR_UNIT_SCALE;
     }
-    *(u8 **)(arg0 + 0x30) = func_020f4ec4();
-    *(s32 *)(*(u8 **)(arg0 + 0x30) + 0x8) = arg3;
-    *(s32 *)(*(u8 **)(arg0 + 0x30) + 0xc) = arg4;
-    *(u16 *)(*(u8 **)(arg0 + 0x30) + 0x44) = arg6;
-    *(s32 *)(*(u8 **)(arg0 + 0x30) + 0x48) = arg8;
-    sp0[0] = 0;
-    sp0[1] = arg2;
-    sp0[2] = arg5;
-    sp0[3] = arg7;
-    sp0[4] = 0x300;
-    func_020f50bc(*(void **)(arg0 + 0x30), sp0, r5);
-    func_020f5114(*(void **)(arg0 + 0x30), 1);
-    func_020c7760(arg0, (s16)arg3, (s16)arg4);
+    *(u8 **)(widget + UI_CURSOR_SPRITE) = func_020f4ec4();
+    *(s32 *)(*(u8 **)(widget + UI_CURSOR_SPRITE) + SPRITE_X) = centerX;
+    *(s32 *)(*(u8 **)(widget + UI_CURSOR_SPRITE) + SPRITE_Y) = centerY;
+    *(u16 *)(*(u8 **)(widget + UI_CURSOR_SPRITE) + SPRITE_DRAW_LAYER) = drawLayer;
+    *(s32 *)(*(u8 **)(widget + UI_CURSOR_SPRITE) + SPRITE_AFFINE_INDEX) = affineIndex;
+    oamParams[0] = 0;
+    oamParams[1] = spriteSize;
+    oamParams[2] = tileIndex;
+    oamParams[3] = paletteIndex;
+    oamParams[4] = UI_CURSOR_OAM_FLAGS;
+    func_020f50bc(*(void **)(widget + UI_CURSOR_SPRITE), oamParams, affine);
+    func_020f5114(*(void **)(widget + UI_CURSOR_SPRITE), 1);
+    func_020c7760(widget, (s16)centerX, (s16)centerY);
     return 0;
 }
 
