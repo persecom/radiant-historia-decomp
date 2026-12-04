@@ -7,51 +7,52 @@ extern const Unk_020bbb1c_18 data_02143cec;
 extern const Unk_020bbb1c_10 data_02143c68;
 extern const Unk_020bbb1c_18 data_02143d34;
 
-void func_020bbd2c(u8 *arg0) {
-    u16 i;
-    register u8 one asm("r1");
-    one = 1;
-    arg0[0x42] = 0;
-    *(u16 *)(arg0 + 0x10) = 0;
-    *(u16 *)(arg0 + 0x12) = 0;
-    *(u16 *)(arg0 + 0x14) = 0;
-    *(u16 *)(arg0 + 0x16) = 0;
-    *(u16 *)(arg0 + 0x18) = 0;
-    *(u16 *)(arg0 + 0x1a) = 0;
-    *(u16 *)(arg0 + 0x1c) = 0;
-    *(u16 *)(arg0 + 0x1e) = 0;
-    *(u16 *)(arg0 + 0x20) = 0;
-    *(u16 *)(arg0 + 0x22) = 0;
-    arg0[0x43] = 0;
-    arg0[0x45] = 0;
-    for (i = 0; i < 8; i++) {
-        u8 *p = arg0 + i;
-        p[0x46] = 0;
+/* Reset a party save body, clearing stats, equipment, and learned skill lists. */
+void func_020bbd2c(u8 *member) {
+    u16 index;
+    register u8 defaultValue asm("r1");
+    defaultValue = 1;
+    member[PARTY_BODY_CHARACTER_ID] = 0;
+    *(u16 *)(member + PARTY_BODY_HP) = 0;
+    *(u16 *)(member + PARTY_BODY_MAX_HP) = 0;
+    *(u16 *)(member + PARTY_BODY_MP) = 0;
+    *(u16 *)(member + PARTY_BODY_MAX_MP) = 0;
+    *(u16 *)(member + PARTY_BODY_ATK) = 0;
+    *(u16 *)(member + PARTY_BODY_DEF) = 0;
+    *(u16 *)(member + PARTY_BODY_MAG) = 0;
+    *(u16 *)(member + PARTY_BODY_MDF) = 0;
+    *(u16 *)(member + PARTY_BODY_SPD) = 0;
+    *(u16 *)(member + PARTY_BODY_LUK) = 0;
+    member[PARTY_BODY_LEVEL] = 0;
+    member[PARTY_BODY_UNK_45] = 0;
+    for (index = 0; index < PARTY_EQUIPMENT_COUNT; index++) {
+        u8 *equipmentSlot = member + index;
+        equipmentSlot[PARTY_BODY_EQUIPMENT] = 0;
     }
-    *(u16 *)(arg0 + 0x28) = 0;
-    *(u16 *)(arg0 + 0x2a) = 0;
-    *(u16 *)(arg0 + 0x2c) = 0;
-    *(u16 *)(arg0 + 0x2e) = 0;
-    *(u16 *)(arg0 + 0x34) = 0;
-    arg0[0x44] = one;
-    *(u32 *)(arg0 + 0x0) = 0;
-    *(u32 *)(arg0 + 0x4) = 0;
-    *(u32 *)(arg0 + 0x8) = 0;
-    *(u16 *)(arg0 + 0x38) = 0;
-    *(u16 *)(arg0 + 0x3a) = 0;
-    *(u16 *)(arg0 + 0x30) = 0;
-    *(u16 *)(arg0 + 0x32) = 0;
-    for (i = 0; i < 3; i++) {
-        u8 *p = arg0 + i * 2;
-        *(u16 *)(p + 0x3c) = 0;
+    *(u16 *)(member + PARTY_BODY_UNK_28) = 0;
+    *(u16 *)(member + PARTY_BODY_UNK_2A) = 0;
+    *(u16 *)(member + PARTY_BODY_UNK_2C) = 0;
+    *(u16 *)(member + PARTY_BODY_UNK_2E) = 0;
+    *(u16 *)(member + PARTY_BODY_UNK_34) = 0;
+    member[PARTY_BODY_UNK_44] = defaultValue;
+    *(u32 *)(member + PARTY_BODY_UNK_00) = 0;
+    *(u32 *)(member + PARTY_BODY_UNK_04) = 0;
+    *(u32 *)(member + PARTY_BODY_UNK_08) = 0;
+    *(u16 *)(member + PARTY_BODY_NAME_ID) = 0;
+    *(u16 *)(member + PARTY_BODY_PORTRAIT_ID) = 0;
+    *(u16 *)(member + PARTY_BODY_UNK_30) = 0;
+    *(u16 *)(member + PARTY_BODY_UNK_32) = 0;
+    for (index = 0; index < 3; index++) {
+        u8 *unknownWord = member + index * 2;
+        *(u16 *)(unknownWord + PARTY_BODY_UNK_3C) = 0;
     }
-    for (i = 0; i < 30; i++) {
-        u8 *p = arg0 + i;
-        p[0x4e] = 0;
+    for (index = 0; index < PARTY_SKILL_COUNT; index++) {
+        u8 *skillSlot = member + index;
+        skillSlot[PARTY_BODY_SKILLS] = 0;
     }
-    for (i = 0; i < 15; i++) {
-        u8 *p = arg0 + i;
-        p[0x6c] = 0;
+    for (index = 0; index < PARTY_MANA_SKILL_COUNT; index++) {
+        u8 *manaSkillSlot = member + index;
+        manaSkillSlot[PARTY_BODY_MANA_SKILLS] = 0;
     }
 }
 
