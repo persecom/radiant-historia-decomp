@@ -1,6 +1,7 @@
 /* 15 functions from 0x0207A6B8 to 0x0207B398 (main), found by ds-decomp. */
 #include "common.h"
 #include "falling_hazard.h"
+#include "party_hp_adjustment.h"
 extern u8 data_0216242c[];
 s32 func_02052a54(void *, s32);
 s32 func_0210c2f4(void *, void *);
@@ -260,42 +261,43 @@ BOOL func_0207ae24(void) {
 void *func_020bd438(u8);
 void *func_02021f10(u8);
 void func_02057f5c(void);
-void func_0207ae48(s32 mode, s32 amount) {
- u16 adjustment;
- u8 i;
- if (amount == 0) return;
- adjustment=(u16)amount;
- for(i=0;i<7;i++) {
-  u8 *entry=func_020bd438(i);
-  u8 *p;
-  if(!entry || !(*(u16 *)entry & 1)) continue;
-  p=func_02021f10(entry[2]);
-  if(!p) continue;
-  if(mode==0) {
-   if(amount>0) {
-    if(*(u16 *)(p+0x10)>amount) *(u16 *)(p+0x10)-=adjustment;
-    else *(u16 *)(p+0x10)=1;
-   } else {
-    s32 max=*(u16 *)(p+0x12)+*(s16 *)(p+0x24);
-    if(*(u16 *)(p+0x10)-amount>max) *(u16 *)(p+0x10)=max;
-    else *(u16 *)(p+0x10)-=adjustment;
-   }
-  } else {
-   s32 max=*(u16 *)(p+0x12)+*(s16 *)(p+0x24);
-   s32 magnitude=amount;
-   u16 delta;
-   if(amount<0) magnitude=-amount;
-   delta=max*magnitude/100;
-   if(amount>0) {
-    if(*(u16 *)(p+0x10)>delta) *(u16 *)(p+0x10)-=delta;
-    else *(u16 *)(p+0x10)=1;
-   } else {
-    if(*(u16 *)(p+0x10)+delta>max) *(u16 *)(p+0x10)=max;
-    else *(u16 *)(p+0x10)+=delta;
-   }
-  }
- }
- func_02057f5c();
+/* Damage or heal active party members by a fixed amount or max-HP percentage, then refresh the HUD. */
+void func_0207ae48(s32 adjustmentMode, s32 amount) {
+    u16 adjustment;
+    u8 slotIndex;
+    if (amount == 0) return;
+    adjustment = (u16)amount;
+    for (slotIndex = 0; slotIndex < PARTY_HP_ADJUST_SLOT_COUNT; slotIndex++) {
+        u8 *slot = func_020bd438(slotIndex);
+        u8 *member;
+        if (!slot || !(*(u16 *)slot & PARTY_HP_ADJUST_SLOT_ACTIVE)) continue;
+        member = func_02021f10(slot[PARTY_HP_ADJUST_SLOT_CHARACTER]);
+        if (!member) continue;
+        if (adjustmentMode == PARTY_HP_ADJUST_FIXED) {
+            if (amount > 0) {
+                if (*(u16 *)(member + PARTY_CURRENT_HP) > amount) *(u16 *)(member + PARTY_CURRENT_HP) -= adjustment;
+                else *(u16 *)(member + PARTY_CURRENT_HP) = 1;
+            } else {
+                s32 maxHp = *(u16 *)(member + PARTY_MAX_HP) + *(s16 *)(member + PARTY_BONUS_HP);
+                if (*(u16 *)(member + PARTY_CURRENT_HP) - amount > maxHp) *(u16 *)(member + PARTY_CURRENT_HP) = maxHp;
+                else *(u16 *)(member + PARTY_CURRENT_HP) -= adjustment;
+            }
+        } else {
+            s32 maxHp = *(u16 *)(member + PARTY_MAX_HP) + *(s16 *)(member + PARTY_BONUS_HP);
+            s32 magnitude = amount;
+            u16 hpDelta;
+            if (amount < 0) magnitude = -amount;
+            hpDelta = maxHp * magnitude / PARTY_HP_ADJUST_PERCENT_SCALE;
+            if (amount > 0) {
+                if (*(u16 *)(member + PARTY_CURRENT_HP) > hpDelta) *(u16 *)(member + PARTY_CURRENT_HP) -= hpDelta;
+                else *(u16 *)(member + PARTY_CURRENT_HP) = 1;
+            } else {
+                if (*(u16 *)(member + PARTY_CURRENT_HP) + hpDelta > maxHp) *(u16 *)(member + PARTY_CURRENT_HP) = maxHp;
+                else *(u16 *)(member + PARTY_CURRENT_HP) += hpDelta;
+            }
+        }
+    }
+    func_02057f5c();
 }
 
 void func_0207af60(void) {
