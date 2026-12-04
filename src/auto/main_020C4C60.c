@@ -122,41 +122,42 @@ void func_020c50b4(u16 *a, s32 mode) {
     a[6] = 0;
 }
 
-s32 func_020c5128(s16 *p, s32 arg1) {
-    if (arg1 == 0) {
-        p[2]++;
-        p[0] = (p[2] * 100) / 8;
-        p[1] = (p[2] * 256) / 8;
-        p[3] = (p[2] * 10) / 8 + 21;
-        p[4] = 232 - (p[2] * 40) / 8;
-        p[5] = (p[2] * 40) / 8 - 40;
-        p[6] = 100 - (p[2] * 100) / 8;
-        if (p[2] > 8) {
-            p[0] = 100;
-            p[1] = 256;
-            p[2] = 8;
-            p[3] = 31;
-            p[4] = 192;
-            p[5] = 0;
-            p[6] = 0;
+/* Advance the panel opening or closing animation; return one after clamping its endpoint. */
+s32 func_020c5128(s16 *animation, s32 direction) {
+    if (direction == STRIP_PANEL_OPEN) {
+        animation[STRIP_PANEL_FRAME]++;
+        animation[STRIP_PANEL_SCALE_PERCENT] = (animation[STRIP_PANEL_FRAME] * 100) / STRIP_PANEL_DURATION;
+        animation[STRIP_PANEL_REVEAL_X] = (animation[STRIP_PANEL_FRAME] * 256) / STRIP_PANEL_DURATION;
+        animation[STRIP_PANEL_BRIGHTNESS] = (animation[STRIP_PANEL_FRAME] * 10) / STRIP_PANEL_DURATION + 21;
+        animation[STRIP_PANEL_HEIGHT] = 232 - (animation[STRIP_PANEL_FRAME] * 40) / STRIP_PANEL_DURATION;
+        animation[STRIP_PANEL_TRANSLATE_Y] = (animation[STRIP_PANEL_FRAME] * 40) / STRIP_PANEL_DURATION - 40;
+        animation[STRIP_PANEL_TRANSLATE_X] = 100 - (animation[STRIP_PANEL_FRAME] * 100) / STRIP_PANEL_DURATION;
+        if (animation[STRIP_PANEL_FRAME] > STRIP_PANEL_DURATION) {
+            animation[STRIP_PANEL_SCALE_PERCENT] = 100;
+            animation[STRIP_PANEL_REVEAL_X] = 256;
+            animation[STRIP_PANEL_FRAME] = STRIP_PANEL_DURATION;
+            animation[STRIP_PANEL_BRIGHTNESS] = 31;
+            animation[STRIP_PANEL_HEIGHT] = 192;
+            animation[STRIP_PANEL_TRANSLATE_Y] = 0;
+            animation[STRIP_PANEL_TRANSLATE_X] = 0;
             return 1;
         }
-    } else if (arg1 == 1) {
-        p[2]--;
-        p[0] = (p[2] * 100) / 8;
-        p[1] = (p[2] * 256) / 8;
-        p[3] = (p[2] * 10) / 8 + 21;
-        p[4] = 232 - (p[2] * 40) / 8;
-        p[5] = (p[2] * 40) / 8 - 40;
-        p[6] = 100 - (p[2] * 100) / 8;
-        if (p[2] < 0) {
-            p[0] = 1;
-            p[1] = 0;
-            p[2] = 0;
-            p[3] = 0;
-            p[4] = 0;
-            p[5] = 0;
-            p[6] = 0;
+    } else if (direction == STRIP_PANEL_CLOSE) {
+        animation[STRIP_PANEL_FRAME]--;
+        animation[STRIP_PANEL_SCALE_PERCENT] = (animation[STRIP_PANEL_FRAME] * 100) / STRIP_PANEL_DURATION;
+        animation[STRIP_PANEL_REVEAL_X] = (animation[STRIP_PANEL_FRAME] * 256) / STRIP_PANEL_DURATION;
+        animation[STRIP_PANEL_BRIGHTNESS] = (animation[STRIP_PANEL_FRAME] * 10) / STRIP_PANEL_DURATION + 21;
+        animation[STRIP_PANEL_HEIGHT] = 232 - (animation[STRIP_PANEL_FRAME] * 40) / STRIP_PANEL_DURATION;
+        animation[STRIP_PANEL_TRANSLATE_Y] = (animation[STRIP_PANEL_FRAME] * 40) / STRIP_PANEL_DURATION - 40;
+        animation[STRIP_PANEL_TRANSLATE_X] = 100 - (animation[STRIP_PANEL_FRAME] * 100) / STRIP_PANEL_DURATION;
+        if (animation[STRIP_PANEL_FRAME] < 0) {
+            animation[STRIP_PANEL_SCALE_PERCENT] = 1;
+            animation[STRIP_PANEL_REVEAL_X] = 0;
+            animation[STRIP_PANEL_FRAME] = 0;
+            animation[STRIP_PANEL_BRIGHTNESS] = 0;
+            animation[STRIP_PANEL_HEIGHT] = 0;
+            animation[STRIP_PANEL_TRANSLATE_Y] = 0;
+            animation[STRIP_PANEL_TRANSLATE_X] = 0;
             return 1;
         }
     }
