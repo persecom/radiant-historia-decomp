@@ -204,30 +204,31 @@ void func_020baa74(u8 *arg0) {
     ((void (*)(u8 *, s32))(*(void **)(r4 + 0x14)))(r4, 2);
 }
 
-void func_020baae0(u8 *arg0) {
-    u8 *r4;
+/* Configure the two 7-by-8 UI glyph quads in child slots four and five. */
+void func_020baae0(u8 *parent) {
+    u8 *widget;
 
-    r4 = func_020c9b24(*(void **)(arg0 + 0x30), 4, 2);
-    *(u16 *)(r4 + 0x32) = 0;
-    *(u16 *)(r4 + 0x34) = 0;
-    *(u16 *)(r4 + 0x36) = 7;
-    *(u16 *)(r4 + 0x38) = 8;
-    *(u16 *)(r4 + 0x3e) = 7;
-    *(u16 *)(r4 + 0x40) = 8;
-    r4[0x43]++;
-    (*(void (**)(u8 *, s32))(r4 + 0x10))(r4, 0x8a);
-    (*(void (**)(u8 *, s32))(r4 + 0x14))(r4, 5);
+    widget = func_020c9b24(*(void **)(parent + 0x30), 4, 2);
+    *(u16 *)(widget + UI_NUMBER_SOURCE_RECT) = 0;
+    *(u16 *)(widget + UI_NUMBER_SOURCE_RECT + 2) = 0;
+    *(u16 *)(widget + UI_NUMBER_SOURCE_RECT + 4) = 7;
+    *(u16 *)(widget + UI_NUMBER_SOURCE_RECT + 6) = 8;
+    *(u16 *)(widget + UI_NUMBER_DEST_RECT + 4) = 7;
+    *(u16 *)(widget + UI_NUMBER_DEST_RECT + 6) = 8;
+    widget[0x43]++;
+    (*(void (**)(u8 *, s32))(widget + 0x10))(widget, 0x8a);
+    (*(void (**)(u8 *, s32))(widget + 0x14))(widget, 5);
 
-    r4 = func_020c9b24(*(void **)(arg0 + 0x30), 5, 1);
-    *(u16 *)(r4 + 0x32) = 0x46;
-    *(u16 *)(r4 + 0x34) = 0;
-    *(u16 *)(r4 + 0x36) = 7;
-    *(u16 *)(r4 + 0x38) = 8;
-    *(u16 *)(r4 + 0x3e) = 7;
-    *(u16 *)(r4 + 0x40) = 8;
-    r4[0x43]++;
-    (*(void (**)(u8 *, s32))(r4 + 0x10))(r4, 0x7c);
-    (*(void (**)(u8 *, s32))(r4 + 0x14))(r4, 5);
+    widget = func_020c9b24(*(void **)(parent + 0x30), 5, 1);
+    *(u16 *)(widget + UI_NUMBER_SOURCE_RECT) = 0x46;
+    *(u16 *)(widget + UI_NUMBER_SOURCE_RECT + 2) = 0;
+    *(u16 *)(widget + UI_NUMBER_SOURCE_RECT + 4) = 7;
+    *(u16 *)(widget + UI_NUMBER_SOURCE_RECT + 6) = 8;
+    *(u16 *)(widget + UI_NUMBER_DEST_RECT + 4) = 7;
+    *(u16 *)(widget + UI_NUMBER_DEST_RECT + 6) = 8;
+    widget[0x43]++;
+    (*(void (**)(u8 *, s32))(widget + 0x10))(widget, 0x7c);
+    (*(void (**)(u8 *, s32))(widget + 0x14))(widget, 5);
 }
 
 s32 func_020baba8(u8 *arg0) {
