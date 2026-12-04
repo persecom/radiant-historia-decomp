@@ -487,25 +487,26 @@ void func_020057d0(void) {
     *(u32 *)data_027e0060 = 0;
 }
 
-void func_020057e8(u32 arg0, u32 arg1) {
-    s32 i;
-    for (i = 0; i < 0x16; i++) {
-        if (arg0 & 1) {
-            u8 *rec = NULL;
-            if (i >= 8 && i <= 0xb) {
-                rec = ((u8 (*)[12])data_0215cd7c)[i - 8];
-            } else if (i >= 3 && i <= 6) {
-                rec = ((u8 (*)[12])data_0215cd7c)[i + 1];
+/* Install the handler for selected IRQs, resetting DMA and timer callback records. */
+void func_020057e8(u32 irqMask, u32 handler) {
+    s32 irqIndex;
+    for (irqIndex = 0; irqIndex < 0x16; irqIndex++) {
+        if (irqMask & 1) {
+            u8 *callbackRecord = NULL;
+            if (irqIndex >= 8 && irqIndex <= 0xb) {
+                callbackRecord = ((u8 (*)[12])data_0215cd7c)[irqIndex - 8];
+            } else if (irqIndex >= 3 && irqIndex <= 6) {
+                callbackRecord = ((u8 (*)[12])data_0215cd7c)[irqIndex + 1];
             } else {
-                *(u32 *)(data_027e0000 + i * 4) = arg1;
+                *(u32 *)(data_027e0000 + irqIndex * 4) = handler;
             }
-            if (rec != NULL) {
-                *(u32 *)(rec + 0) = arg1;
-                *(u32 *)(rec + 8) = 0;
-                *(u32 *)(rec + 4) = 1;
+            if (callbackRecord != NULL) {
+                *(u32 *)(callbackRecord + 0) = handler;
+                *(u32 *)(callbackRecord + 8) = 0;
+                *(u32 *)(callbackRecord + 4) = 1;
             }
         }
-        arg0 >>= 1;
+        irqMask >>= 1;
     }
 }
 
