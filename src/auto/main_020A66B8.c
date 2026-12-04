@@ -64,69 +64,70 @@ distance+=spacing;
 return distance-length;
 }
 
-void func_020a6888(s32 arg0, s32 arg1, void *arg2) {
-    char buf1[0x20];
-    char buf2[0x20];
-    void *file;
+/* Apply CSV and saved discovery flags to world-map or time-travel nodes. */
+void func_020a6888(s32 mapMode, s32 worldId, void *nodeList) {
+    char csvPath[0x20];
+    char nodeName[0x20];
+    void *csv;
     u8 *node;
-    u16 val;
-    u16 idx;
+    u16 enabled;
+    u16 nodeIndex;
 
-    if (arg0 == 0) {
-        func_02005e80(buf1, data_0214ff40, arg1);
-    } else if (arg0 == 1) {
-        func_02005e80(buf1, data_0214ff58, 1);
+    if (mapMode == MAP_NODE_MODE_WORLD) {
+        func_02005e80(csvPath, data_0214ff40, worldId);
+    } else if (mapMode == MAP_NODE_MODE_TIME) {
+        func_02005e80(csvPath, data_0214ff58, 1);
     }
 
-    file = func_021092d8(buf1);
-    if (file == NULL) {
+    csv = func_021092d8(csvPath);
+    if (csv == NULL) {
         return;
     }
 
-    node = *(u8 **)arg2;
-    idx = 1;
+    node = *(u8 **)nodeList;
+    nodeIndex = 1;
     while (node != NULL) {
-        val = func_02092994(file, 0);
-        if (arg0 == 0) {
-            if (val == 0) {
-                *(u32 *)(node + 0x18) = 0;
-            } else if (val == 1) {
-                *(u32 *)(node + 0x18) = 1;
+        enabled = func_02092994(csv, 0);
+        if (mapMode == MAP_NODE_MODE_WORLD) {
+            if (enabled == 0) {
+                *(u32 *)(node + MAP_NODE_ENABLED) = 0;
+            } else if (enabled == 1) {
+                *(u32 *)(node + MAP_NODE_ENABLED) = 1;
             }
-        } else if (arg0 == 1) {
-            val = 0;
+        } else if (mapMode == MAP_NODE_MODE_TIME) {
+            enabled = 0;
         }
-        func_02109444(file);
+        func_02109444(csv);
 
-        if (arg0 == 0) {
-            func_02005e80(buf2, data_0214ff78, idx);
-        } else if (arg0 == 1) {
-            func_02005e80(buf2, data_0214ff80, idx);
+        if (mapMode == MAP_NODE_MODE_WORLD) {
+            func_02005e80(nodeName, data_0214ff78, nodeIndex);
+        } else if (mapMode == MAP_NODE_MODE_TIME) {
+            func_02005e80(nodeName, data_0214ff80, nodeIndex);
         }
 
-        if (arg0 == 0) {
-            func_020bdb30((u16)(idx + 0x7f), (u8)val);
-        } else if (arg0 == 1) {
-            s32 id = idx + 0xbf;
-            if (val != 1 && val == 0) {
-                if (func_020bdba0((u16)id) == 1) {
-                    *(u32 *)(node + 0x18) = 1;
+        if (mapMode == MAP_NODE_MODE_WORLD) {
+            func_020bdb30((u16)(nodeIndex + MAP_NODE_WORLD_FLAG_BASE), (u8)enabled);
+        } else if (mapMode == MAP_NODE_MODE_TIME) {
+            s32 flagId = nodeIndex + MAP_NODE_TIME_FLAG_BASE;
+            if (enabled != 1 && enabled == 0) {
+                if (func_020bdba0((u16)flagId) == 1) {
+                    *(u32 *)(node + MAP_NODE_ENABLED) = 1;
                 }
             }
-            if (*(u32 *)(node + 0x18) != 0) {
-                node[0x20] |= 2;
+            if (*(u32 *)(node + MAP_NODE_ENABLED) != 0) {
+                node[MAP_NODE_FLAGS] |= MAP_NODE_KNOWN;
             } else {
-                *(u32 *)(node + 0x18) = 1;
-                node[0x20] |= 1;
+                *(u32 *)(node + MAP_NODE_ENABLED) = 1;
+                node[MAP_NODE_FLAGS] |= MAP_NODE_NEW;
             }
         }
 
-        node = *(u8 **)(node + 0x14);
-        idx++;
+        node = *(u8 **)(node + MAP_NODE_NEXT);
+        nodeIndex++;
     }
 
-    if (file != NULL) {
-        func_021093b0(file);
+    if (csv != NULL) {
+        func_021093b0(csv);
     }
 }
 
