@@ -74,6 +74,14 @@ enum SolidQuadDescriptorIndex {
     SOLID_QUAD_WIDTH, SOLID_QUAD_HEIGHT, SOLID_QUAD_COLOR
 };
 
+/* Compact solid rectangle descriptor; a uniform color uses only seven halfwords. */
+typedef struct SolidQuadDescriptor { u16 values[9]; } SolidQuadDescriptor;
+enum BattleScreenShadeConstants {
+    BATTLE_SCREEN_SHADE_ALPHA_20 = 0x01480c0,
+    BATTLE_SCREEN_SHADE_ALPHA_24 = 0x01880c0,
+    BATTLE_SCREEN_SHADE_COLOR = 0
+};
+
 /* Experience fill dimensions and the four-frame level-up blink cycle. */
 enum BattleResultsExpBarConstant {
     RESULTS_EXP_BAR_WIDTH = 83, RESULTS_EXP_BAR_HEIGHT = 4,
