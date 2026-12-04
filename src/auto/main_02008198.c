@@ -207,31 +207,32 @@ void func_02008460(u32 *arg0) {
     arg0[0] = 0;
 }
 
+/* Wait for all or any requested event bits, return the bits, and clear the requested mask. */
 u32 func_02008474(volatile u32 *event, u32 pattern, s32 mode, u32 clearBitPattern) {
-    u32 ret = 0;
-    u32 enabled = func_02008128();
+    u32 matchedBits = 0;
+    u32 interruptState = func_02008128();
 
     switch (mode) {
-    case 0:
+    case EVENT_WAIT_ALL:
         while ((*event & pattern) != pattern) {
             func_02006510((void *)(event + 1));
         }
-        ret = *event;
+        matchedBits = *event;
         break;
-    case 1:
+    case EVENT_WAIT_ANY:
         while ((*event & pattern) == 0) {
             func_02006510((void *)(event + 1));
         }
-        ret = *event;
+        matchedBits = *event;
         break;
     }
 
-    if (ret != 0) {
+    if (matchedBits != 0) {
         *event &= ~clearBitPattern;
     }
 
-    func_0200813c(enabled);
-    return ret;
+    func_0200813c(interruptState);
+    return matchedBits;
 }
 
 extern void func_02006560(void *, u32);
