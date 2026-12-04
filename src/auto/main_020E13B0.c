@@ -1,6 +1,7 @@
 /* 12 functions from 0x020E13B0 to 0x020E1EC8 (main), found by ds-decomp. */
 #include "common.h"
 #include "quad_renderer.h"
+#include "battle_search_ui.h"
 
 typedef struct {
     u16 unk[9];
@@ -294,20 +295,21 @@ void func_020e1d08(u16 arg0) {
 extern u32 func_020a583c(void);
 extern void battle_ui_setup_panel(void *, s32);
 void func_020e1da0(void) {
-    u16 i;
-    for (i = 0; i < 0xe; i++) {
-        *(u32 *)(data_02160a74 + i * 4 + 0x60) = func_020a583c();
+    /* Allocate battle text panels and configure skill, enemy and search-help text. */
+    u16 panelIndex;
+    for (panelIndex = 0; panelIndex < BATTLE_UI_PANEL_COUNT; panelIndex++) {
+        *(u32 *)(data_02160a74 + panelIndex * 4 + BATTLE_UI_PANELS) = func_020a583c();
     }
-    battle_ui_setup_panel(*(void **)(data_02160a74 + 0x60), 0);
-    battle_ui_setup_panel(*(void **)(data_02160a74 + 0x64), 0);
-    battle_ui_setup_panel(*(void **)(data_02160a74 + 0x68), 0);
-    battle_ui_setup_panel(*(void **)(data_02160a74 + 0x6c), 0);
-    battle_ui_setup_panel(*(void **)(data_02160a74 + 0x70), 0);
-    battle_ui_setup_panel(*(void **)(data_02160a74 + 0x74), 0);
-    battle_ui_setup_panel(*(void **)(data_02160a74 + 0x78), 2);
-    battle_ui_setup_panel(*(void **)(data_02160a74 + 0x7c), 0);
-    battle_ui_setup_panel(*(void **)(data_02160a74 + 0x80), 4);
-    battle_ui_setup_panel(*(void **)(data_02160a74 + 0x94), 0xe);
+    battle_ui_setup_panel(*(void **)(data_02160a74 + 0x60), BATTLE_PANEL_SKILL_NAME);
+    battle_ui_setup_panel(*(void **)(data_02160a74 + 0x64), BATTLE_PANEL_SKILL_NAME);
+    battle_ui_setup_panel(*(void **)(data_02160a74 + 0x68), BATTLE_PANEL_SKILL_NAME);
+    battle_ui_setup_panel(*(void **)(data_02160a74 + 0x6c), BATTLE_PANEL_SKILL_NAME);
+    battle_ui_setup_panel(*(void **)(data_02160a74 + 0x70), BATTLE_PANEL_SKILL_NAME);
+    battle_ui_setup_panel(*(void **)(data_02160a74 + 0x74), BATTLE_PANEL_SKILL_NAME);
+    battle_ui_setup_panel(*(void **)(data_02160a74 + 0x78), BATTLE_PANEL_ENEMY_NAME);
+    battle_ui_setup_panel(*(void **)(data_02160a74 + BATTLE_SEARCH_UI_TITLE_PANEL), BATTLE_PANEL_SKILL_NAME);
+    battle_ui_setup_panel(*(void **)(data_02160a74 + BATTLE_SEARCH_UI_HELP_PANEL), BATTLE_PANEL_SKILL_DESCRIPTION);
+    battle_ui_setup_panel(*(void **)(data_02160a74 + BATTLE_SEARCH_UI_PROMPT_PANEL), BATTLE_PANEL_SEARCH_HELP);
 }
 
 void func_020e1e80(void) {
