@@ -2915,6 +2915,15 @@ enum ItemTrickCatalogLayout {
 
 /* Effect spawn positions are copied as three words to preserve their fixed-point bits. */
 typedef struct { u32 x, y, z; } EffectPositionWords;
+/* Parameters copied by the effect spawner; padding follows the DS ABI. */
+typedef struct EffectSpawnParams {
+    u32 x, y, z;
+    u8 attachmentMode;
+    u16 parameter;
+    u8 flags;
+    u16 field12;
+    u8 variant;
+} EffectSpawnParams;
 enum EffectSpawnLayout {
     EFFECT_SPAWN_POSITION = 0,
     EFFECT_SPAWN_ATTACHMENT_MODE = 0xc,
