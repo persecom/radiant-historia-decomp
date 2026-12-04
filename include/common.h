@@ -1430,6 +1430,15 @@ enum BattleActionContextLayout {
     BATTLE_ACTION_NEXT_STATE = 0x24,
     BATTLE_ACTION_SOUND_ID = 0x90
 };
+/* Compressed material-color tracks: constants or RGB555 samples at full, half, or quarter rate. */
+enum MaterialColorTrackConstants {
+    MATERIAL_COLOR_CONSTANT = 0x20000000,
+    MATERIAL_COLOR_HALF_RATE = 0x40000000,
+    MATERIAL_COLOR_RATE_MASK = 0xc0000000,
+    MATERIAL_COLOR_LAST_FRAME_MASK = 0x1fff0000,
+    RGB555_RED_BLUE_MASK = 0x7c1f,
+    RGB555_GREEN_MASK = 0x03e0
+};
 /* Save selection displays three slots or a single enlarged selected slot. */
 typedef struct SavePanelIdTable { u16 v[4]; } SavePanelIdTable;
 /* Save-menu sprite templates contain fourteen halfwords per entry. */
