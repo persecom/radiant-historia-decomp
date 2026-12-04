@@ -4382,6 +4382,16 @@ enum ActorScriptCommandLayout {
     ACTOR_SCRIPT_FLAGS = 0x40
 };
 
+/* Texture-pattern animation keys select a texture and an optional palette. */
+enum TexturePatternAnimationLayout {
+    TEXTURE_PATTERN_ANIMATION_FRAME = 0,
+    TEXTURE_PATTERN_ANIMATION_RESOURCE = 8,
+    TEXTURE_PATTERN_ANIMATION_TEXTURE_RESOURCE = 0x14,
+    TEXTURE_PATTERN_FRAME_COUNT = 4,
+    TEXTURE_PATTERN_KEY_TEXTURE = 2, TEXTURE_PATTERN_KEY_PALETTE = 3,
+    TEXTURE_PATTERN_NO_PALETTE = 0xff
+};
+
 enum FieldCameraInitialSettings {
     FIELD_CAMERA_TASK_SIZE = 0x50,
     FIELD_CAMERA_DEFAULT_DISTANCE = 0x226000,
