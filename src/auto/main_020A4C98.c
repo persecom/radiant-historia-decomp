@@ -274,18 +274,19 @@ void func_020a5138(void) {
 }
 
 void func_020a5290(void) {
-    UnkStruct_02160134 *p = &data_02160134;
-    if (p->unk04 != NULL) {
+    /* Allocate the display transition in its idle phase and clear its rendering control flags. */
+    UnkStruct_02160134 *display = &data_02160134;
+    if (display->unk04 != NULL) {
         return;
     }
-    p->unk04 = func_0210c594(0x14, data_02155c3c);
+    display->unk04 = func_0210c594(DISPLAY_TRANSITION_STATE_BYTES, data_02155c3c);
     data_02160200->unk160 &= ~0x8;
     data_02160200->unk160 &= ~0x4;
     data_02160200->unk15c &= ~0x8000000;
     data_02160200->unk160 &= ~0x2;
     data_02160200->unk160 &= ~0x10;
     data_02160200->unk160 &= ~0x20;
-    *(u16 *)p->unk04 = 8;
+    *(u16 *)display->unk04 = DISPLAY_TRANSITION_IDLE;
 }
 
 void func_020a5338(void) {
