@@ -108,28 +108,29 @@ return key;
 
 s32 func_02001fb0(s32,s32);
 #pragma peephole off
-void func_0211cf5c(void *arg0,void *arg1,void *arg2,void *arg3){
- u8 *base=arg0,*desc=arg1,*tex=arg2;
- u32 *info=arg3;
- u32 i=0;
- u32 addr;
- u8 *indices=base+*(u16 *)desc;
- u32 key;
- if((info[0]&0x1c000000)!=0x14000000)key=((u16)*(u32 *)(tex+8)) & ~0xe0000000;
- else key=((u16)*(u32 *)(tex+0x18)) & ~0xe0000000;
- addr=key;
- for(;i<desc[2];i++){
- u32 h;
- u8 *mat;
- u32 idx=indices[i];
- mat=get_material_0211cf5c(base,idx);
- *(u32 *)(mat+0x14)|=info[0]+addr;
- {u32 wh=info[1];u32 w=wh&0x7ff;h=(wh&0x3ff800)>>11;
- *(u32 *)(mat+0x24)=w==*(u16 *)(mat+0x20)?0x1000:func_02001fb0(w<<12,*(u16 *)(mat+0x20)<<12);
+/* Bind a texture address and dimension scales to every material named by the descriptor. */
+void func_0211cf5c(void *materials,void *binding,void *textureResource,void *textureInfo){
+ u8 *materialBase=materials,*descriptor=binding,*texture=textureResource;
+ u32 *info=textureInfo;
+ u32 materialIndex=0;
+ u32 textureAddress;
+ u8 *indices=materialBase+*(u16 *)descriptor;
+ u32 textureKey;
+ if((info[0]&TEXTURE_FORMAT_MASK)!=TEXTURE_FORMAT_COMPRESSED_4X4)textureKey=((u16)*(u32 *)(texture+8)) & ~0xe0000000;
+ else textureKey=((u16)*(u32 *)(texture+0x18)) & ~0xe0000000;
+ textureAddress=textureKey;
+ for(;materialIndex<descriptor[2];materialIndex++){
+ u32 height;
+ u8 *material;
+ u32 index=indices[materialIndex];
+ material=get_material_0211cf5c(materialBase,index);
+ *(u32 *)(material+MATERIAL_TEXTURE_PARAM)|=info[0]+textureAddress;
+ {u32 dimensions=info[1];u32 width=dimensions&0x7ff;height=(dimensions&0x3ff800)>>11;
+ *(u32 *)(material+MATERIAL_TEXTURE_SCALE_S)=width==*(u16 *)(material+MATERIAL_ORIGINAL_WIDTH)?TEXTURE_FIXED_ONE:func_02001fb0(width<<12,*(u16 *)(material+MATERIAL_ORIGINAL_WIDTH)<<12);
  }
- *(u32 *)(mat+0x28)=h==*(u16 *)(mat+0x22)?0x1000:func_02001fb0(h<<12,*(u16 *)(mat+0x22)<<12);
+ *(u32 *)(material+MATERIAL_TEXTURE_SCALE_T)=height==*(u16 *)(material+MATERIAL_ORIGINAL_HEIGHT)?TEXTURE_FIXED_ONE:func_02001fb0(height<<12,*(u16 *)(material+MATERIAL_ORIGINAL_HEIGHT)<<12);
  }
- desc[3]|=1;
+ descriptor[3]|=1;
 }
 #pragma peephole on
 void func_0211d08c(u8 *arg0, u8 *arg1) {
