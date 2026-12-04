@@ -1,5 +1,6 @@
 /* 16 functions from 0x0202DD04 to 0x0202EC9C (main), found by ds-decomp. */
 #include "common.h"
+#include "battle_cell_trap.h"
 
 static inline u8 *list_end_dd04(u8 *node) {
  u8 *p;
@@ -420,45 +421,46 @@ s32 func_0202e84c(u8 *arg0) {
     return func_0202e98c(*(s8 *)(p + 1), *(s8 *)(p + 0));
 }
 
-void func_0202e874(u8 *arg0) {
-    u8 *node;
-    u8 *sub;
-    u32 flag;
-    if (arg0 == NULL) {
+/* Release a cell trap's owned resources, clear it, and refresh the affected units' trap effects. */
+void func_0202e874(u8 *trap) {
+    u8 *affectedNode;
+    u8 *owner;
+    u32 refreshMode;
+    if (trap == NULL) {
         return;
     }
-    if (arg0[0x30] & 1) {
-        arg0[0x30] &= 0xfe;
-        sub = *(u8 **)(arg0 + 0x20);
-        func_0202fad8(*(u32 *)(sub + 0x118));
-        if (sub != NULL) {
-            func_0210c5dc(sub);
+    if (trap[CELL_TRAP_OWNERSHIP] & 1) {
+        trap[CELL_TRAP_OWNERSHIP] &= 0xfe;
+        owner = *(u8 **)(trap + CELL_TRAP_OWNER);
+        func_0202fad8(*(u32 *)(owner + CELL_TRAP_OWNER_STATE));
+        if (owner != NULL) {
+            func_0210c5dc(owner);
         }
     }
-    if (arg0[0x30] & 2) {
-        arg0[0x30] &= 0xfd;
-        func_02064c80(*(u32 *)(arg0 + 0x24));
+    if (trap[CELL_TRAP_OWNERSHIP] & 2) {
+        trap[CELL_TRAP_OWNERSHIP] &= 0xfd;
+        func_02064c80(*(u32 *)(trap + CELL_TRAP_SKILL));
     }
-    func_02031534(arg0);
-    *(u16 *)(arg0 + 0x28) = 0;
-    *(u16 *)(arg0 + 0x1e) = 0;
-    *(u8 *)(arg0 + 0x1c) = 0;
-    *(u32 *)(arg0 + 0x2c) = 0;
-    *(u32 *)(arg0 + 0x20) = 0;
-    *(u32 *)(arg0 + 0x24) = 0;
-    *(u32 *)(arg0 + 0x34) = 0;
-    *(u8 *)(arg0 + 0x38) = 0;
-    node = *(u8 **)(arg0 + 0x10);
-    if (node == NULL) {
+    func_02031534(trap);
+    *(u16 *)(trap + CELL_TRAP_EFFECT_ID) = 0;
+    *(u16 *)(trap + CELL_TRAP_DURATION) = 0;
+    *(u8 *)(trap + CELL_TRAP_FLAGS) = 0;
+    *(u32 *)(trap + CELL_TRAP_TARGET_MASK) = 0;
+    *(u32 *)(trap + CELL_TRAP_OWNER) = 0;
+    *(u32 *)(trap + CELL_TRAP_SKILL) = 0;
+    *(u32 *)(trap + CELL_TRAP_VISUAL) = 0;
+    *(u8 *)(trap + CELL_TRAP_FIELD_38) = 0;
+    affectedNode = *(u8 **)(trap + CELL_TRAP_AFFECTED_UNITS);
+    if (affectedNode == NULL) {
         return;
     }
-    flag = 1;
-    while (node != NULL) {
-        u32 val = *(u32 *)(node + 0);
-        if (val != 0) {
-            func_02030b7c((void *)val, flag, arg0[0]);
+    refreshMode = 1;
+    while (affectedNode != NULL) {
+        u32 unit = *(u32 *)(affectedNode + 0);
+        if (unit != 0) {
+            func_02030b7c((void *)unit, refreshMode, trap[0]);
         }
-        node = *(u8 **)(node + 0xc);
+        affectedNode = *(u8 **)(affectedNode + CELL_TRAP_AFFECTED_NEXT);
     }
 }
 
