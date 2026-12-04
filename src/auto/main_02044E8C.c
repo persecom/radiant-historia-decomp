@@ -119,20 +119,21 @@ void func_02044f80(void) {
     func_0205a3cc(p);
 }
 
-void func_02044fb0(u32 arg0, u32 arg1) {
-    u8 *p = (u8 *)func_02044f70();
-    if (*(u32 *)(data_02160200 + 0x15c) & 0x80000000) {
-        *(u32 *)(p + 0xc) = 0;
-        *(u32 *)(p + 0xc) |= 5;
-        if (arg0 == 1) {
-            *(u32 *)(p + 0xc) |= 0x10;
-            if (arg1 != 0) *(u32 *)(p + 0xc) |= 0x40;
-        } else if (arg0 == 2) {
-            *(u32 *)(p + 0xc) |= 0x20;
-            if (arg1 != 0) *(u32 *)(p + 0xc) |= 0x40;
+/* Select the special field opening variant and initialize it unless setup is deferred. */
+void func_02044fb0(u32 openingVariant, u32 deferOpening) {
+    u8 *request = (u8 *)func_02044f70();
+    if (*(u32 *)(data_02160200 + FIELD_REQUEST_RUNTIME_FLAGS) & FIELD_REQUEST_SPECIAL_RUNTIME_FLAG) {
+        *(u32 *)(request + FIELD_REQUEST_FLAGS) = 0;
+        *(u32 *)(request + FIELD_REQUEST_FLAGS) |= FIELD_REQUEST_OPENING_FLAGS;
+        if (openingVariant == 1) {
+            *(u32 *)(request + FIELD_REQUEST_FLAGS) |= FIELD_REQUEST_OPENING_VARIANT_1;
+            if (deferOpening != 0) *(u32 *)(request + FIELD_REQUEST_FLAGS) |= FIELD_REQUEST_DEFER_OPENING;
+        } else if (openingVariant == 2) {
+            *(u32 *)(request + FIELD_REQUEST_FLAGS) |= FIELD_REQUEST_OPENING_VARIANT_2;
+            if (deferOpening != 0) *(u32 *)(request + FIELD_REQUEST_FLAGS) |= FIELD_REQUEST_DEFER_OPENING;
         }
     }
-    if (!(*(u32 *)(p + 0xc) & 0x40)) func_02059888();
+    if (!(*(u32 *)(request + FIELD_REQUEST_FLAGS) & FIELD_REQUEST_DEFER_OPENING)) func_02059888();
 }
 
 extern void func_02045800(void);
