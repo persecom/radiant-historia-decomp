@@ -308,23 +308,24 @@ next:node=*(u8**)(node+0x54);
 func_0211d7a4();func_021204a8();
 }
 #pragma pop
-void func_020f18ec(void *arg0, s32 arg1) {
-    u16 i;
+/* Load numbered joint and texture-transform animations 1 through 24 for a model. */
+void func_020f18ec(void *model, s32 modelId) {
+    u16 animationId;
 
-    for (i = 1; i < 0x19; i++) {
+    for (animationId = 1; animationId < 0x19; animationId++) {
         func_02008e68(0, data_02160b10, 0x100);
-        func_02005e80(data_02160b10, data_02151d4c, arg1, i);
+        func_02005e80(data_02160b10, data_02151d4c, modelId, animationId);
         if (func_02109cf0(data_02160b10) != 0) {
             func_02008e68(0, data_02160b10, 0x100);
-            func_02005e80(data_02160b10, data_02151d60, arg1, i);
-            func_0210b0c8(arg0, func_02109b14(data_02160b10, 0));
+            func_02005e80(data_02160b10, data_02151d60, modelId, animationId);
+            func_0210b0c8(model, func_02109b14(data_02160b10, 0));
         }
         func_02008e68(0, data_02160b10, 0x100);
-        func_02005e80(data_02160b10, data_02151d74, arg1, i);
+        func_02005e80(data_02160b10, data_02151d74, modelId, animationId);
         if (func_02109cf0(data_02160b10) != 0) {
             func_02008e68(0, data_02160b10, 0x100);
-            func_02005e80(data_02160b10, data_02151d88, arg1, i);
-            func_0210b130(arg0, func_02109b14(data_02160b10, 0));
+            func_02005e80(data_02160b10, data_02151d88, modelId, animationId);
+            func_0210b130(model, func_02109b14(data_02160b10, 0));
         }
     }
 }
