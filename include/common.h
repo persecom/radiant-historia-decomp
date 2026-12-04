@@ -2825,6 +2825,17 @@ enum BattleActorDefeatLayout {
 };
 
 /* Battle UI owns three scheduled callbacks and ten auxiliary records. */
+/* Closing the Change picker restores command selection after its panel collapses. */
+enum BattleChangePickerLayout {
+    BATTLE_CHANGE_PICKER_PANEL = 0x94,
+    BATTLE_CHANGE_PICKER_FLAGS = 0x1c2,
+    BATTLE_CHANGE_PICKER_ACTIVE = 4,
+    BATTLE_UI_INPUT_FLAGS = 0x144,
+    BATTLE_UI_INPUT_CLEAR = 0,
+    BATTLE_UI_INPUT_SET = 1,
+    BATTLE_UI_INPUT_REMOVE = 2,
+    BATTLE_UI_INPUT_TEST = 3
+};
 enum BattleUiInitialization {
     BATTLE_UI_STATE_SIZE = 0x1fc,
     BATTLE_UI_UPDATE_PRIORITY = 0x3eb,
