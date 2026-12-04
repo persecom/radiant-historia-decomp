@@ -218,29 +218,30 @@ s32 func_0200ccf0(void *archive, void *directory, void *stat) {
     return result;
 }
 
-s32 func_0200ce18(void *arg0, u16 arg1, void *arg2, u32 *arg3, s32 arg4) {
-    u8 file[0x48];
-    u32 sp0[3];
-    s32 res;
+/* Resolve a path relative to an archive directory and return its file or directory ID. */
+s32 func_0200ce18(void *archive, u16 directoryId, void *path, u32 *entryId, s32 isDirectory) {
+    u8 file[FS_FIND_PATH_FILE_BYTES];
+    u32 pathResult[3];
+    s32 result;
 
     func_0200b888(file);
-    *(void **)(file + 0x8) = arg0;
-    *(void **)(file + 0x30) = arg0;
-    *(u16 *)(file + 0x34) = arg1;
-    *(u16 *)(file + 0x36) = 0;
-    *(u32 *)(file + 0x38) = 0;
-    *(void **)(file + 0x3c) = arg2;
-    *(s32 *)(file + 0x40) = arg4;
-    *(void **)(file + 0x44) = sp0;
-    res = func_0200cb40(file, 4, 1);
-    if (res == 0) {
-        if (arg4 != 0) {
-            *arg3 = *(u16 *)((u8 *)sp0 + 4);
+    *(void **)(file + FS_FILE_ARCHIVE_OFFSET) = archive;
+    *(void **)(file + FS_FIND_PATH_ARCHIVE) = archive;
+    *(u16 *)(file + FS_FIND_PATH_DIRECTORY) = directoryId;
+    *(u16 *)(file + FS_FIND_PATH_FILE_ID) = 0;
+    *(u32 *)(file + FS_FIND_PATH_NAME_OFFSET) = 0;
+    *(void **)(file + FS_FIND_PATH_STRING) = path;
+    *(s32 *)(file + FS_FIND_PATH_IS_DIRECTORY) = isDirectory;
+    *(void **)(file + FS_FIND_PATH_RESULT) = pathResult;
+    result = func_0200cb40(file, FS_FIND_PATH_COMMAND, 1);
+    if (result == 0) {
+        if (isDirectory != 0) {
+            *entryId = *(u16 *)((u8 *)pathResult + 4);
         } else {
-            *arg3 = sp0[1];
+            *entryId = pathResult[1];
         }
     }
-    return res;
+    return result;
 }
 
 s32 func_0200cea4(void *arg0, u8 *arg1, u32 arg2, u32 arg3, u32 *arg4) {
