@@ -66,5 +66,12 @@ enum ActorRoamLayout {
     ACTOR_ROAM_REACTION_DELAY = 90, ACTOR_ROAM_TIMER_LIMIT = 150,
     ACTOR_ROAM_MAX_PLAYER_DISTANCE = 0x80000
 };
+/* Route movement selects a numbered waypoint, then advances cyclically. */
+enum ActorRouteLayout {
+    ACTOR_ROUTE_INDEX = 0xa, ACTOR_ROUTE_LIST = 0x30, ACTOR_ROUTE_COUNT = 0x38,
+    ACTOR_ROUTE_NODE_ID = 0, ACTOR_ROUTE_NODE_X = 4,
+    ACTOR_ROUTE_NODE_Z = 0xc, ACTOR_ROUTE_NODE_NEXT = 0x14,
+    ACTOR_ROUTE_BEHAVIOR = 0x25, ACTOR_ROUTE_BEHAVIOR_KIND = 2
+};
 #endif
 
