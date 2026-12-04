@@ -3,6 +3,20 @@
 #ifndef COMMON_H
 #define COMMON_H
 
+/* Battle status entries retain three effect arguments and a signed duration byte. */
+enum BattleStatusEntryLayout {
+    BATTLE_STATUS_ENTRY_SIZE = 0x18,
+    BATTLE_STATUS_ENTRY_KIND = 2,
+    BATTLE_STATUS_ENTRY_ARG0 = 4,
+    BATTLE_STATUS_ENTRY_ARG1 = 6,
+    BATTLE_STATUS_ENTRY_ARG2 = 8,
+    BATTLE_STATUS_ENTRY_DURATION = 10,
+    BATTLE_STATUS_ENTRY_FLAGS = 14,
+    BATTLE_STATUS_ENTRY_INDEFINITE = 1,
+    BATTLE_STATUS_LIST_LINKS = 4,
+    BATTLE_STATUS_INDEFINITE_DURATION = -1
+};
+
 /* Byte offsets in the NitroSystem global 3D command and transform state. */
 /* Result-scene completion and saved battle outcome fields. */
 enum ResourceGroupLoadConstants {
