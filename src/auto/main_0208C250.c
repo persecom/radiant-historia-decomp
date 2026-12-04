@@ -209,11 +209,12 @@ func_021098ac(&rightPiece);
 }
 
 void func_0208cb1c(void) {
-    Unk14 buf = data_02141378;
+    /* Draw the menu description panel, its current message, and its marker quad. */
+    UiTexturedQuadWords markerQuad = data_02141378;
     func_02092814(6, 0, 0, 0x38, 0xef, 0x2d, 0x8d);
     func_020895a0(0xa, 0x15000, 0x3a000, 0x14, 6, *(u8 *)(data_02160200 + 0x16c), 0, 0, 0);
     func_020a3bbc(0x50);
-    func_021098ac(&buf);
+    func_021098ac(&markerQuad);
 }
 
 extern const Unk14 data_02141364;
