@@ -73,16 +73,17 @@ void func_02000cb4(u64 *p) {
     p[3] = 0;
 }
 
-void func_02000cd8(const MtxFields *src, MtxFields *dst, s32 x, s32 y, s32 z) {
-dst->a0=(s64)x*src->a0>>12;
-dst->a1=(s64)x*src->a1>>12;
-dst->a2=(s64)x*src->a2>>12;
-dst->a3=(s64)y*src->a3>>12;
-dst->a4=(s64)y*src->a4>>12;
-dst->a5=(s64)y*src->a5>>12;
-dst->a6=(s64)z*src->a6>>12;
-dst->a7=(s64)z*src->a7>>12;
-dst->a8=(s64)z*src->a8>>12;
+/* Scale each row of a 20.12 fixed-point matrix by its corresponding axis factor. */
+void func_02000cd8(const Matrix33Fx *source, Matrix33Fx *destination, s32 scaleX, s32 scaleY, s32 scaleZ) {
+    destination->m00 = (s64)scaleX * source->m00 >> MATRIX33_FRACTION_BITS;
+    destination->m01 = (s64)scaleX * source->m01 >> MATRIX33_FRACTION_BITS;
+    destination->m02 = (s64)scaleX * source->m02 >> MATRIX33_FRACTION_BITS;
+    destination->m10 = (s64)scaleY * source->m10 >> MATRIX33_FRACTION_BITS;
+    destination->m11 = (s64)scaleY * source->m11 >> MATRIX33_FRACTION_BITS;
+    destination->m12 = (s64)scaleY * source->m12 >> MATRIX33_FRACTION_BITS;
+    destination->m20 = (s64)scaleZ * source->m20 >> MATRIX33_FRACTION_BITS;
+    destination->m21 = (s64)scaleZ * source->m21 >> MATRIX33_FRACTION_BITS;
+    destination->m22 = (s64)scaleZ * source->m22 >> MATRIX33_FRACTION_BITS;
 }
 
 #pragma thumb on
