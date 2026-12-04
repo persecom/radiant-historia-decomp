@@ -32,24 +32,25 @@ void func_02008414(void);
 #pragma optimization_level 4
 #pragma opt_propagation off
 
-void func_02000df0(MtxFields *m, const MtxFields *v, s32 sn, s32 cs) {
-    s64 t = 4096 - cs;
-    s64 x = v->a0, y = v->a1, z = v->a2;
-    s32 a, b;
-    { s32 d = (t * (x * x)) >> 24; d += cs; m->a0 = d; }
-    { s32 d = (t * (y * y)) >> 24; d += cs; m->a4 = d; }
-    { s32 d = (t * (z * z)) >> 24; d += cs; m->a8 = d; }
-    a = (t * x * y) >> 24;
-    b = (sn * z) >> 12;
-    m->a1 = a + b;
-    m->a3 = a - b;
-    a = (t * x * z) >> 24;
-    b = (sn * y) >> 12;
-    m->a2 = a - b;
-    m->a6 = a + b;
-    a = (t * y * z) >> 24;
-    b = (sn * x) >> 12;
-    m->a5 = a + b;
-    m->a7 = a - b;
+/* Build a fixed-point rotation matrix from a unit axis and the angle's sine and cosine. */
+void func_02000df0(RotationMatrixFx12 *matrix, const RotationMatrixFx12 *axis, s32 sine, s32 cosine) {
+    s64 oneMinusCosine = ROTATION_FX12_ONE - cosine;
+    s64 x = axis->_00, y = axis->_01, z = axis->_02;
+    s32 symmetric, skew;
+    { s32 diagonal = (oneMinusCosine * (x * x)) >> 24; diagonal += cosine; matrix->_00 = diagonal; }
+    { s32 diagonal = (oneMinusCosine * (y * y)) >> 24; diagonal += cosine; matrix->_11 = diagonal; }
+    { s32 diagonal = (oneMinusCosine * (z * z)) >> 24; diagonal += cosine; matrix->_22 = diagonal; }
+    symmetric = (oneMinusCosine * x * y) >> 24;
+    skew = (sine * z) >> 12;
+    matrix->_01 = symmetric + skew;
+    matrix->_10 = symmetric - skew;
+    symmetric = (oneMinusCosine * x * z) >> 24;
+    skew = (sine * y) >> 12;
+    matrix->_02 = symmetric - skew;
+    matrix->_20 = symmetric + skew;
+    symmetric = (oneMinusCosine * y * z) >> 24;
+    skew = (sine * x) >> 12;
+    matrix->_12 = symmetric + skew;
+    matrix->_21 = symmetric - skew;
 }
 #pragma opt_propagation on
