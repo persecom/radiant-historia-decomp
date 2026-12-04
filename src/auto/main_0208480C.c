@@ -1,6 +1,7 @@
 /* 17 functions from 0x0208480C to 0x02085328 (main), found by ds-decomp. */
 #include "common.h"
 #include "ui_sprite_node.h"
+#include "quad_renderer.h"
 extern const Init_02084828 data_02140ca0;
 void func_0210d27c(s32);
 void func_020a994c(void *);
@@ -85,32 +86,33 @@ func_021167f0(data_0216010c+0x5fc,mirrorSprite);
 }
 }
 
-void func_02084a70(UnkNode_02084a70 *arg0) {
-    UnkNode_02084a70 *node;
-    s16 sp[10];
+/* Draw each visible sprite, including its shared diagonal offset and animated dimensions. */
+void func_02084a70(UnkNode_02084a70 *firstSprite) {
+    UnkNode_02084a70 *sprite;
+    s16 quad[10];
 
-    node = arg0;
-    if (node == NULL) {
+    sprite = firstSprite;
+    if (sprite == NULL) {
         return;
     }
     do {
-        if (node->unk02 != 0 && node->unk26 != 0) {
-            *(volatile u32 *)0x040004a4 = (u32)(node->unk26 << 16) | 0xc0;
-            func_020a3bbc(node->unk03);
-            sp[0] = 1;
-            sp[1] = node->unk04;
-            sp[2] = node->unk06;
-            sp[3] = node->unk08;
-            sp[4] = node->unk0a;
-            sp[5] = node->unk0c + (node->unk14 >> 12) + node->unk2a;
-            sp[6] = node->unk0e + (node->unk18 >> 12) + node->unk2a;
-            sp[7] = node->unk24;
-            sp[8] = node->unk10 + (node->unk1c >> 12);
-            sp[9] = node->unk12 + (node->unk20 >> 12);
-            func_021098ac(sp);
+        if (sprite->unk02 != 0 && sprite->unk26 != 0) {
+            *(volatile u32 *)QUAD_GX_POLYGON_ATTR = (u32)(sprite->unk26 << 16) | QUAD_POLYGON_CULL_NONE;
+            func_020a3bbc(sprite->unk03);
+            quad[QUAD_DESC_FLAGS] = QUAD_DESC_EXPLICIT_DISPLAY_SIZE;
+            quad[QUAD_DESC_TEXTURE_X] = sprite->unk04;
+            quad[QUAD_DESC_TEXTURE_Y] = sprite->unk06;
+            quad[QUAD_DESC_TEXTURE_WIDTH] = sprite->unk08;
+            quad[QUAD_DESC_TEXTURE_HEIGHT] = sprite->unk0a;
+            quad[QUAD_DESC_POSITION_X] = sprite->unk0c + (sprite->unk14 >> 12) + sprite->unk2a;
+            quad[QUAD_DESC_POSITION_Y] = sprite->unk0e + (sprite->unk18 >> 12) + sprite->unk2a;
+            quad[QUAD_DESC_POSITION_Z] = sprite->unk24;
+            quad[QUAD_DESC_DISPLAY_WIDTH] = sprite->unk10 + (sprite->unk1c >> 12);
+            quad[QUAD_DESC_DISPLAY_HEIGHT] = sprite->unk12 + (sprite->unk20 >> 12);
+            func_021098ac(quad);
         }
-        node = node->next;
-    } while (node != NULL);
+        sprite = sprite->next;
+    } while (sprite != NULL);
 }
 
 /* Open the page selected in the main menu grid and reset its text and party selection. */
