@@ -15,6 +15,16 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* SDAT headers identify the optional symbols, sound metadata, and file allocation table. */
+enum SoundArchiveLayout {
+    SOUND_ARCHIVE_HEADER_SIZE = 0x30, SOUND_ARCHIVE_FILE = 0x34,
+    SOUND_ARCHIVE_SYMBOL_OFFSET = 0x10, SOUND_ARCHIVE_SYMBOL_SIZE = 0x14,
+    SOUND_ARCHIVE_INFO_OFFSET = 0x18, SOUND_ARCHIVE_INFO_SIZE = 0x1c,
+    SOUND_ARCHIVE_FAT_OFFSET = 0x20, SOUND_ARCHIVE_FAT_SIZE = 0x24,
+    SOUND_ARCHIVE_FAT = 0x90, SOUND_ARCHIVE_SYMBOLS = 0x94,
+    SOUND_ARCHIVE_INFO = 0x98
+};
+
 /* Palette resources retain their VRAM allocation key and byte address. */
 enum PaletteResourceWord {
     PALETTE_RESOURCE_VRAM_KEY = 5, PALETTE_RESOURCE_VRAM_ADDRESS = 6,
