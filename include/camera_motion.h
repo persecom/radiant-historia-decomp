@@ -40,4 +40,10 @@ enum FieldCameraInitLayout {
 /* Axis offsets shared by the camera's signed 20.12 vectors. */
 enum CameraVectorLayout { CAMERA_VECTOR_X = 0, CAMERA_VECTOR_Y = 4, CAMERA_VECTOR_Z = 8 };
 enum BattleCameraApplyFlags { BATTLE_CAMERA_APPLY_TARGET = 0x80 };
+/* Finite shake extension is capped at thirty frames. */
+enum CameraShakeOperation {
+    CAMERA_SHAKE_SET = 0, CAMERA_SHAKE_EXTEND = 1,
+    CAMERA_SHAKE_STOP = 2, CAMERA_SHAKE_START_CONTINUOUS = 3,
+    CAMERA_SHAKE_MAX_FRAMES = 30
+};
 #endif
