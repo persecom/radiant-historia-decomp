@@ -3,6 +3,17 @@
 #ifndef COMMON_H
 #define COMMON_H
 
+/* Expandable-heap block headers use FR/UD signatures and packed allocation attributes. */
+enum ExpHeapBlockConstants {
+    EXP_HEAP_BLOCK_HEADER_SIZE = 0x10,
+    EXP_HEAP_MIN_FREE_REGION = 0x14,
+    EXP_HEAP_FREE_SIGNATURE = 0x4652,
+    EXP_HEAP_USED_SIGNATURE = 0x5544,
+    EXP_HEAP_ALLOC_FROM_TAIL = 0x8000,
+    EXP_HEAP_ALIGNMENT_GAP_MASK = 0x7f00,
+    EXP_HEAP_GROUP_ID_MASK = 0xff
+};
+
 /* Nitro model node rotation encoding and joint-result matrix offset. */
 enum ModelNodeRotationEncoding {
     MODEL_NODE_TRANSLATION_ZERO = 1, MODEL_NODE_ROTATION_IDENTITY = 2,
