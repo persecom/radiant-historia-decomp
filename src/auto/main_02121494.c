@@ -239,13 +239,13 @@ void func_02121938(s32 *out, s32 frameFx12, u32 *track, u8 *animation) {
             if (flags & ANIMATION_TRACK_STEP_2) keyIndex = (keyIndex & 1) + (keyIndex >> 1);
             else keyIndex = (keyIndex & 3) + (keyIndex >> 2);
         }
-        if (*(u32 *)(animation + 8) & 2) {
+        if (*(u32 *)(animation + 8) & ANIMATION_LOOP_INTERPOLATION) {
             fraction = frameFx12 & 0xfff;
-            if (flags & 0x20000000) { value = ((s16 *)samples)[keyIndex]; nextValue = ((s16 *)samples)[0]; }
+            if (flags & ANIMATION_TRACK_S16_SAMPLES) { value = ((s16 *)samples)[keyIndex]; nextValue = ((s16 *)samples)[0]; }
             else { value = ((s32 *)samples)[keyIndex]; nextValue = ((s32 *)samples)[0]; }
             *out = value + ((fraction * (nextValue - value)) >> 12);
         } else {
-            if (flags & 0x20000000) value = ((s16 *)samples)[keyIndex];
+            if (flags & ANIMATION_TRACK_S16_SAMPLES) value = ((s16 *)samples)[keyIndex];
             else value = ((s32 *)samples)[keyIndex];
             *out = value;
         }
@@ -264,7 +264,7 @@ void func_02121938(s32 *out, s32 frameFx12, u32 *track, u8 *animation) {
 fullRate:
     frameFx12 &= 0xfff; interval = 1; intervalShift = 0;
 interpolate:
-    if (flags & 0x20000000) { value = ((s16 *)samples)[keyIndex]; s16 *key = (s16 *)samples + keyIndex; nextValue = key[1]; }
+    if (flags & ANIMATION_TRACK_S16_SAMPLES) { value = ((s16 *)samples)[keyIndex]; s16 *key = (s16 *)samples + keyIndex; nextValue = key[1]; }
     else { s32 *key = (s32 *)samples + keyIndex; value = *key++; nextValue = *key; }
     *out = (value * interval + ((frameFx12 * (nextValue - value)) >> 12)) >> intervalShift;
 }
