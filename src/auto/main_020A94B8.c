@@ -210,21 +210,22 @@ u32 func_020a97e4(void **arg0, u32 arg1) {
     }
 }
 
-void func_020a9830(u8 *arg0, u8 *arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5) {
-    *(u8 **)(arg0 + 0x18) = arg1;
-    *(void (**)(void))(arg0 + 0) = func_020a9a58;
-    *(u32 *)(arg0 + 4) = 1000;
-    *(u8 **)(arg0 + 8) = arg0;
-    func_0210d9e4(arg0);
-    *(u32 *)(arg0 + 0x20) = arg2;
-    *(u32 *)(arg0 + 0x24) = arg3;
-    *(u32 *)(arg0 + 0x28) = arg4;
-    *(u32 *)(arg0 + 0x2c) = arg5;
-    *(u32 *)(*(u8 **)(arg0 + 0x18) + 8) = arg4;
-    *(u32 *)(*(u8 **)(arg0 + 0x18) + 0xc) = arg5;
-    *(u32 *)(arg0 + 0x1c) = 0xe;
-    *(u32 *)(arg0 + 0x30) = 0;
-    *(u32 *)(arg0 + 0x14) = 0;
+void func_020a9830(u8 *printer, u8 *textState, u32 unk20, u32 unk24, u32 startX, u32 startY) {
+    /* Register a text printer callback and initialize its origin and line spacing. */
+    *(u8 **)(printer + TEXT_TASK_TEXT_STATE) = textState;
+    *(void (**)(void))(printer + TEXT_TASK_CALLBACK) = func_020a9a58;
+    *(u32 *)(printer + TEXT_TASK_PRIORITY) = TEXT_TASK_DEFAULT_PRIORITY;
+    *(u8 **)(printer + TEXT_TASK_CONTEXT) = printer;
+    func_0210d9e4(printer);
+    *(u32 *)(printer + TEXT_TASK_UNK20) = unk20;
+    *(u32 *)(printer + TEXT_TASK_UNK24) = unk24;
+    *(u32 *)(printer + TEXT_TASK_START_X) = startX;
+    *(u32 *)(printer + TEXT_TASK_START_Y) = startY;
+    *(u32 *)(*(u8 **)(printer + TEXT_TASK_TEXT_STATE) + TEXT_STATE_CURSOR_X) = startX;
+    *(u32 *)(*(u8 **)(printer + TEXT_TASK_TEXT_STATE) + TEXT_STATE_CURSOR_Y) = startY;
+    *(u32 *)(printer + TEXT_TASK_LINE_HEIGHT) = TEXT_TASK_DEFAULT_LINE_HEIGHT;
+    *(u32 *)(printer + TEXT_TASK_DELAY) = 0;
+    *(u32 *)(printer + TEXT_TASK_ACTIVE) = 0;
 }
 
 void func_020a98a0(void) {
