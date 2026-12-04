@@ -3,6 +3,14 @@
 #ifndef COMMON_H
 #define COMMON_H
 
+/* World-map route records own waypoint lists; endpoint waypoints carry one extra CSV value. */
+enum WorldRouteLayout {
+    WORLD_ROUTE_ID = 0, WORLD_ROUTE_POINTS = 4, WORLD_ROUTE_FIELD_18 = 0x18,
+    WORLD_ROUTE_POINT_ID = 0, WORLD_ROUTE_POINT_ENDPOINT_VALUE = 4,
+    WORLD_ROUTE_POINT_X = 6, WORLD_ROUTE_POINT_Y = 8,
+    WORLD_ROUTE_TABLE_WORLD = 0, WORLD_ROUTE_TABLE_TM = 1
+};
+
 /* Four triangular faces use three fixed-point vertices and a preceding cross-product normal. */
 enum EffectFaceGeometryConstants {
     EFFECT_FACE_FIRST_VERTEX = 0x58c74,
