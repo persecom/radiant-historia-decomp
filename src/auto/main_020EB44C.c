@@ -294,19 +294,20 @@ func_020ebc94(arg0,arg1,arg2);
 return 1;
 }
 #pragma optimization_level 4
-s32 func_020ebd5c(u8 *arg0, s32 arg1) {
-    u8 *r3 = *(u8 **)(arg0 + 0xc);
-    if (r3 != NULL) {
-        if (*(u16 *)(*(u8 **)(*(u8 **)(*(u8 **)(arg0 + 8) + 0x58) + 0xc)) <= arg1 * 2) {
+/* Play the sequence mapped to a sprite state when its mapping and animation data are valid. */
+s32 func_020ebd5c(u8 *sprite, s32 stateIndex) {
+    u8 *stateMap = *(u8 **)(sprite + SPRITE_STATE_MAP);
+    if (stateMap != NULL) {
+        if (*(u16 *)(*(u8 **)(*(u8 **)(*(u8 **)(sprite + SPRITE_STATE_CONTROLLER) + SPRITE_ANIMATION_RESOURCES) + SPRITE_ANIMATION_BANK)) <= stateIndex * 2) {
             return 0;
         }
-        switch (r3[arg1 * 4]) {
-        case 0:
+        switch (stateMap[stateIndex * SPRITE_STATE_ENTRY_BYTES]) {
+        case SPRITE_STATE_UNAVAILABLE:
             return 0;
-        case 1:
-            return func_020ebcfc(arg0, *(u16 *)(r3 + arg1 * 4 + 2), 1);
-        case 3:
-            return func_020ebcfc(arg0, *(u16 *)(r3 + arg1 * 4 + 2), 1);
+        case SPRITE_STATE_KIND_1:
+            return func_020ebcfc(sprite, *(u16 *)(stateMap + stateIndex * SPRITE_STATE_ENTRY_BYTES + SPRITE_STATE_SEQUENCE_OFFSET), 1);
+        case SPRITE_STATE_KIND_3:
+            return func_020ebcfc(sprite, *(u16 *)(stateMap + stateIndex * SPRITE_STATE_ENTRY_BYTES + SPRITE_STATE_SEQUENCE_OFFSET), 1);
         }
     }
     return 0;
