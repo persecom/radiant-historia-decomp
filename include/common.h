@@ -2,6 +2,12 @@
  * in new headers next to it. */
 #ifndef COMMON_H
 #define COMMON_H
+/* UI context owns a widget list, render state and three scheduler records. */
+enum UiContextCleanupLayout {
+    UI_CONTEXT_DRAW_TASK = 0, UI_CONTEXT_TASK_14 = 0x14,
+    UI_CONTEXT_TASK_28 = 0x28, UI_CONTEXT_WIDGET_LIST = 0x3c,
+    UI_CONTEXT_RENDER_STATE = 0x40
+};
 /* RTC dates count years from 2000; weekday arithmetic uses a March-based month. */
 /* Affine coefficients occupy the fourth halfword of each OAM attribute record. */
 enum OamAffineAllocationLayout {
