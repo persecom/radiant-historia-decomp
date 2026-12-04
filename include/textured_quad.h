@@ -6,6 +6,12 @@
  * With flag bit 0 set, WIDTH/HEIGHT scale it independently of the source size.
  */
 typedef struct { s16 data[10]; } TexturedQuadCommand;
+/* Some quad templates are copied as five pairs of consecutive halfwords. */
+typedef struct TexturedQuadHalfwordPair {
+    u16 first;
+    u16 second;
+} TexturedQuadHalfwordPair;
+enum { QUAD_TEMPLATE_PAIR_COUNT = 5, MENU_BANNER_PANEL_DEPTH = 10, MENU_PANEL_FULL_BRIGHTNESS = 31 };
 /* Rounded panels may omit either vertical cap; the cap atlas cell is eight pixels. */
 enum UiPanelCapLayout {
     UI_PANEL_RIGHT_CAP_ONLY = 0, UI_PANEL_LEFT_CAP_ONLY = 2,
