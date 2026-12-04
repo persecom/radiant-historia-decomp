@@ -3,6 +3,13 @@
 #ifndef COMMON_H
 #define COMMON_H
 
+/* Menu entry types select the field-opening transition variant. */
+enum MenuEntryOpeningVariant {
+    MENU_ENTRY_OPENING_DEFAULT = 0,
+    MENU_ENTRY_OPENING_VARIANT_1 = 1,
+    MENU_ENTRY_OPENING_VARIANT_2 = 2
+};
+
 /* Unassigned battle group actions sort by descending score then ascending tie rank. */
 enum BattleGroupActionSelectionLayout {
     BATTLE_GROUP_ACTION_ASSIGNMENT = 1, BATTLE_GROUP_ACTION_UNASSIGNED = 0xff,
