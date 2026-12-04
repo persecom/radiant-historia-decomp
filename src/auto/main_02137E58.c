@@ -352,16 +352,17 @@ void func_02138510(void) {
 }
 
 #pragma optimization_level 3
+/* Reset SVM dispatch flags, state pairs, counters, and registered server callbacks. */
 void func_02138520(void) {
-    s32 i;
-    __clear(data_0217667c, 0x20);
-    __clear(data_02176654, 8);
-    __clear(data_02176674, 8);
-    __clear(data_0217665c, 8);
-    __clear(data_02176664, 8);
-    for (i = 0; i < 6; i++) data_0217669c[i] = 0;
+    s32 serverType;
+    __clear(data_0217667c, SVM_ACTIVE_FLAGS_BYTES);
+    __clear(data_02176654, SVM_STATE_PAIR_BYTES);
+    __clear(data_02176674, SVM_STATE_PAIR_BYTES);
+    __clear(data_0217665c, SVM_STATE_PAIR_BYTES);
+    __clear(data_02176664, SVM_STATE_PAIR_BYTES);
+    for (serverType = 0; serverType < SVM_RESET_COUNTER_COUNT; serverType++) data_0217669c[serverType] = 0;
     data_02176644[2] = 0;
-    __clear(data_021767bc, 0x240);
+    __clear(data_021767bc, SVM_CALLBACK_TABLE_BYTES);
 }
 #pragma optimization_level 4
 void func_021385d4(void) {
