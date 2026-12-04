@@ -37,4 +37,13 @@ enum PartySlotLayout {
     PARTY_SLOT_ACTIVE = 1, PARTY_SLOT_OVERRIDE_ID = 2, PARTY_SLOT_FLAG_04 = 4,
     PARTY_SLOT_CHARACTER_INDEX = 2, PARTY_SLOT_OVERRIDE_CHARACTER_ID = 3
 };
+/* Most recently requested event, retained even when its script cannot be loaded. */
+enum FieldEventRequestLayout {
+    FIELD_EVENT_REQUEST_BASE = 0x100,
+    FIELD_EVENT_REQUEST_GROUP = 0x26,
+    FIELD_EVENT_REQUEST_SCRIPT = 0x28,
+    FIELD_EVENT_ACTOR_POINTER = 0x68,
+    FIELD_EVENT_ACTOR_FLAGS = 0xac
+};
+
 #endif
