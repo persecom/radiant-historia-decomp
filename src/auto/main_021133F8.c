@@ -137,19 +137,20 @@ func_021167f0(data_0216bf88+36,record);
  if(csv!=NULL) func_021093b0(csv);
 }
 
+/* Load the valuables CSV into the valuables record list. */
 void func_0211355c(void) {
-    void *file = func_021092d8(data_02155dac);
-    if (file != NULL) {
+    void *csv = func_021092d8(data_02155dac);
+    if (csv != NULL) {
         do {
-            u8 *entry = func_0210c594(0x2c, data_02155c3c);
-            *(u16 *)(entry + 0) = func_020f685c(file, 0);
-            *(s32 *)(entry + 4) = func_020f685c(file, 0);
-            *(u16 *)(entry + 8) |= (u16)(func_020f685c(file, 0) != 0 ? 1 : 0);
-            func_021167f0(data_0216bf88 + 0x30, entry);
-        } while (func_02109444(file) != 0);
+            u8 *record = func_0210c594(LIST_ITEM_RECORD_SIZE, data_02155c3c);
+            *(u16 *)(record + LIST_ITEM_ID) = func_020f685c(csv, 0);
+            *(s32 *)(record + LIST_ITEM_FIELD_04) = func_020f685c(csv, 0);
+            *(u16 *)(record + LIST_ITEM_FLAGS) |= (u16)(func_020f685c(csv, 0) != 0 ? LIST_ITEM_FLAG_COLUMN_BOOLEAN : 0);
+            func_021167f0(data_0216bf88 + LIST_ITEM_VALUABLES_LIST, record);
+        } while (func_02109444(csv) != 0);
     }
-    if (file != NULL) {
-        func_021093b0(file);
+    if (csv != NULL) {
+        func_021093b0(csv);
     }
 }
 
