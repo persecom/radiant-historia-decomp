@@ -312,49 +312,44 @@ u16 func_0200a108(s32 arg0) {
     return (u16)(val | (shift << 8));
 }
 
-void func_0200a178(u8 *arg0, s32 arg1, u8 *arg2) {
-    struct {
-        u8 pad[0x18];
-        struct {
-            u8 *node;
-            u8 *next;
-        } links[4];
-    } *s = (void *)arg0;
-    u8 *node;
+/* Replace a bank's wave archive slot and maintain the archives' referencing-bank lists. */
+void func_0200a178(u8 *bankData, s32 archiveSlot, u8 *waveArchive) {
+    SoundBankWaveArchiveSlots *bank = (void *)bankData;
+    u8 *previousArchive;
     func_0200986c();
-    node = s->links[arg1].node;
-    if (node != NULL) {
-        if (arg2 == node) {
+    previousArchive = bank->links[archiveSlot].waveArchive;
+    if (previousArchive != NULL) {
+        if (waveArchive == previousArchive) {
             func_02009880();
             return;
         }
         {
-            u8 *cur = *(u8 **)(node + 0x18);
-            u8 *target = (u8 *)&s->links[arg1];
-            if (target == cur) {
-                *(u8 **)(node + 0x18) = s->links[arg1].next;
-                func_02006da8(s->links[arg1].node, 0x3c);
+            u8 *link = *(u8 **)(previousArchive + SOUND_WAVE_ARCHIVE_BANK_LINKS);
+            u8 *slotLink = (u8 *)&bank->links[archiveSlot];
+            if (slotLink == link) {
+                *(u8 **)(previousArchive + SOUND_WAVE_ARCHIVE_BANK_LINKS) = bank->links[archiveSlot].next;
+                func_02006da8(bank->links[archiveSlot].waveArchive, SOUND_WAVE_ARCHIVE_HEADER_SIZE);
             } else {
-                while (cur != NULL) {
-                    if (target == *(u8 **)(cur + 4)) {
+                while (link != NULL) {
+                    if (slotLink == *(u8 **)(link + SOUND_BANK_WAVE_LINK_NEXT)) {
                         break;
                     }
-                    cur = *(u8 **)(cur + 4);
+                    link = *(u8 **)(link + SOUND_BANK_WAVE_LINK_NEXT);
                 }
-                *(u8 **)(cur + 4) = s->links[arg1].next;
-                func_02006da8(cur, 8);
+                *(u8 **)(link + SOUND_BANK_WAVE_LINK_NEXT) = bank->links[archiveSlot].next;
+                func_02006da8(link, SOUND_BANK_WAVE_LINK_BYTES);
             }
         }
     }
     {
-        u8 *old = *(u8 **)(arg2 + 0x18);
-        *(u8 **)(arg2 + 0x18) = (u8 *)&s->links[arg1];
-        s->links[arg1].next = old;
-        s->links[arg1].node = arg2;
+        u8 *oldHead = *(u8 **)(waveArchive + SOUND_WAVE_ARCHIVE_BANK_LINKS);
+        *(u8 **)(waveArchive + SOUND_WAVE_ARCHIVE_BANK_LINKS) = (u8 *)&bank->links[archiveSlot];
+        bank->links[archiveSlot].next = oldHead;
+        bank->links[archiveSlot].waveArchive = waveArchive;
     }
     func_02009880();
-    func_02006da8(arg0, 0x3c);
-    func_02006da8(arg2, 0x3c);
+    func_02006da8(bankData, SOUND_WAVE_ARCHIVE_HEADER_SIZE);
+    func_02006da8(waveArchive, SOUND_WAVE_ARCHIVE_HEADER_SIZE);
 }
 
 void func_0200a248(u8 *arg0) {
