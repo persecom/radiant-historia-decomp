@@ -136,29 +136,30 @@ void func_02127ff4(void) {
     }
 }
 
-void func_02128030(Unk_02128030 *arg0, void *arg1) {
-    s32 i;
-    for (i = 0; i < (s8)arg0->f3; i++) {
-        void *obj = arg0->arr[i];
-        ((void (**)(void *))*(void **)obj)[5](obj);
+void func_02128030(Unk_02128030 *playback, void *inputStream) {
+    s32 channel;
+    /* Reset channel streams, attach decoder input, and initialize ADXT playback state. */
+    for (channel = 0; channel < (s8)playback->f3; channel++) {
+        void *channelStream = playback->arr[channel];
+        ((void (**)(void *))*(void **)channelStream)[5](channelStream);
     }
-    func_0212c7b8(arg0->f4, arg1);
-    arg0->f14 = (u32)arg1;
-    func_0212c7f0(arg0->f4);
-    arg0->f1 = 1;
-    arg0->f4c = 0;
-    arg0->f71 = 0;
-    arg0->f8c = 0x7fffffff;
-    arg0->f90 = -1;
-    arg0->f9c = 0;
-    arg0->fa4 = 0;
-    arg0->fa0 = (u32)data_02173ac0;
-    arg0->fc0 = 0;
-    if (arg0->f2 == 4) {
-        func_0212869c(arg0, 0);
+    func_0212c7b8(playback->f4, inputStream);
+    playback->f14 = (u32)inputStream;
+    func_0212c7f0(playback->f4);
+    playback->f1 = 1;
+    playback->f4c = 0;
+    playback->f71 = 0;
+    playback->f8c = 0x7fffffff;
+    playback->f90 = -1;
+    playback->f9c = 0;
+    playback->fa4 = 0;
+    playback->fa0 = (u32)data_02173ac0;
+    playback->fc0 = 0;
+    if (playback->f2 == 4) {
+        func_0212869c(playback, 0);
     }
-    if (arg0->f74 != NULL) {
-        func_0212e5b8(arg0->f74);
+    if (playback->f74 != NULL) {
+        func_0212e5b8(playback->f74);
     }
 }
 
