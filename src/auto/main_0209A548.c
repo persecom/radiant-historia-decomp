@@ -21,13 +21,7 @@ void func_020a3bbc(u16);
 void func_021098ac(void *);
 void func_021099f8(void *);
 
-typedef struct Node_0209b108 {
-    u8 unk_0;
-    u8 pad_1;
-    u16 unk_2;
-    u8 pad_4[4];
-    struct Node_0209b108 *next;
-} Node_0209b108;
+typedef LevelUpNotification Node_0209b108;
 
 typedef struct Mgr_0209a548 {
     u8 pad_00[0x60];
@@ -317,7 +311,7 @@ void func_0209b108(u8 arg0, u16 arg1) {
     s32 found = 0;
 
     while (cur != NULL) {
-        if (cur->unk_0 == arg0 && cur->unk_2 == arg1) {
+        if (cur->characterId == arg0 && cur->skillMessageId == arg1) {
             found = 1;
             break;
         }
@@ -326,8 +320,8 @@ void func_0209b108(u8 arg0, u16 arg1) {
 
     if (found == 0) {
         Node_0209b108 *node = func_0210c594(0xc, data_02155c3c);
-        node->unk_0 = arg0;
-        node->unk_2 = arg1;
+        node->characterId = arg0;
+        node->skillMessageId = arg1;
         func_021167f0(&data_02160120->unk_6ec, node);
     }
 }
