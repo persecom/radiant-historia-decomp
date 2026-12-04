@@ -241,41 +241,42 @@ void *func_020a36ac(void *arg0, s32 arg1) {
     return first;
 }
 
-void *func_020a3730(void *arg0, s32 arg1) {
-    s32 i;
-    void *first;
-    void *dst;
-    first = func_0203be10(arg1);
-    dst = first;
-    i = 0;
-    if (arg1 > 0 && i < arg1) {
+void *func_020a3730(void *requests, s32 textureCount) {
+    s32 textureIndex;
+    void *textures;
+    void *texture;
+    /* Load texture requests using their selected compression and copy GPU format metadata. */
+    textures = func_0203be10(textureCount);
+    texture = textures;
+    textureIndex = 0;
+    if (textureCount > 0 && textureIndex < textureCount) {
         do {
-            u8 *src = (u8 *)arg0 + i * 0x18;
-            s32 type = src[0x14];
-            if (type == 1) {
-                s32 a = *(s32 *)src;
-                func_0203bef0(dst, a, a);
-            } else if (type == 2) {
-                s32 a = *(s32 *)src;
-                func_0203bfdc(dst, a, a);
+            u8 *request = (u8 *)requests + textureIndex * TEXTURE_REQUEST_BYTES;
+            s32 compression = request[TEXTURE_REQUEST_COMPRESSION];
+            if (compression == TEXTURE_COMPRESSION_LZ) {
+                s32 imageName = *(s32 *)request;
+                func_0203bef0(texture, imageName, imageName);
+            } else if (compression == TEXTURE_COMPRESSION_HUFFMAN) {
+                s32 imageName = *(s32 *)request;
+                func_0203bfdc(texture, imageName, imageName);
             } else {
-                s32 b = *(s32 *)(src + 4);
-                if (b == 0) {
-                    s32 a = *(s32 *)src;
-                    func_0203be60(dst, a, a);
+                s32 paletteName = *(s32 *)(request + 4);
+                if (paletteName == 0) {
+                    s32 imageName = *(s32 *)request;
+                    func_0203be60(texture, imageName, imageName);
                 } else {
-                    s32 a = *(s32 *)src;
-                    func_0203be60(dst, a, b);
+                    s32 imageName = *(s32 *)request;
+                    func_0203be60(texture, imageName, paletteName);
                 }
             }
-            *(u32 *)((u8 *)dst + 0x10) = *(u32 *)(src + 8);
-            *(u32 *)((u8 *)dst + 0x14) = *(u32 *)(src + 0xc);
-            *(u32 *)((u8 *)dst + 0x18) = *(u32 *)(src + 0x10);
-            dst = (u8 *)dst + 0x1c;
-            i++;
-        } while (i < arg1);
+            *(u32 *)((u8 *)texture + TEXTURE_RESOURCE_WIDTH_SHIFT) = *(u32 *)(request + TEXTURE_REQUEST_WIDTH_SHIFT);
+            *(u32 *)((u8 *)texture + TEXTURE_RESOURCE_HEIGHT_SHIFT) = *(u32 *)(request + TEXTURE_REQUEST_HEIGHT_SHIFT);
+            *(u32 *)((u8 *)texture + TEXTURE_RESOURCE_FORMAT) = *(u32 *)(request + TEXTURE_REQUEST_FORMAT);
+            texture = (u8 *)texture + TEXTURE_RESOURCE_BYTES;
+            textureIndex++;
+        } while (textureIndex < textureCount);
     }
-    return first;
+    return textures;
 }
 
 extern u32 data_02155c3c;
