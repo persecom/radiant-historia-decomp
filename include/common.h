@@ -2358,6 +2358,16 @@ typedef struct {
     s32 _20, _21, _22;
 } RotationMatrixFx12;
 #define ROTATION_FX12_ONE 4096
+/* Battle actor views used when health reaches zero. */
+enum BattleActorDefeatLayout {
+    BATTLE_DEFEAT_ACTOR_FLAGS = 0x80,
+    BATTLE_DEFEAT_ACTOR_KIND = 0x8c,
+    BATTLE_DEFEAT_UNIT = 0x118,
+    BATTLE_DEFEAT_ACTION_CONTEXT = 0x128,
+    BATTLE_DEFEAT_UNIT_HP = 4,
+    BATTLE_DEFEAT_UNIT_GRID_MASK = 0x70,
+    BATTLE_DEFEAT_UNIT_FIELD_BC = 0xbc
+};
 
 /* Battle UI owns three scheduled callbacks and ten auxiliary records. */
 enum BattleUiInitialization {
