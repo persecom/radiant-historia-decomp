@@ -15,6 +15,16 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Effect manager owns texture resources, live particle effects, and scheduled spawns. */
+enum EffectManagerLayout {
+    FX_MANAGER_DRAW_TASK = 0x14, FX_MANAGER_EXTRA_DRAW_TASK = 0x28,
+    FX_MANAGER_RESOURCES = 0x3c, FX_MANAGER_EFFECTS = 0x48,
+    FX_MANAGER_SCHEDULED = 0x54,
+    FX_EFFECT_ATTACHMENT_KIND = 0x20, FX_EFFECT_ATTACHMENT = 0x4c,
+    FX_EFFECT_PARTICLES = 0x54,
+    FX_SCHEDULED_ATTACHMENT_KIND = 0x14, FX_SCHEDULED_ATTACHMENT = 4
+};
+
 /* SDAT headers identify the optional symbols, sound metadata, and file allocation table. */
 enum SoundArchiveLayout {
     SOUND_ARCHIVE_HEADER_SIZE = 0x30, SOUND_ARCHIVE_FILE = 0x34,
