@@ -2231,6 +2231,14 @@ enum GxFifoDmaLayout {
     GX_DMA_FIFO_IRQ_MODE_SHIFT = 30, GX_DMA_FIFO_IRQ_LESS_THAN_HALF = 0x40000000
 };
 /* Eight fixed-size RNA playback voices share one ring buffer per channel. */
+/* Shared ARM7 sound status: sixteen players with sixteen variables each. */
+enum SoundSharedWorkLayout {
+    SOUND_SHARED_PLAYER_COUNT = 16, SOUND_SHARED_VARIABLE_COUNT = 16,
+    SOUND_SHARED_PLAYER_STRIDE = 0x24, SOUND_SHARED_PLAYER_VARIABLES = 0x20,
+    SOUND_SHARED_PLAYER_STATUS = 0x40, SOUND_SHARED_GLOBAL_VARIABLES = 0x260,
+    SOUND_SHARED_WORK_BYTES = 0x280, SOUND_SHARED_VARIABLE_UNSET = -1
+};
+
 enum RnaVoiceLayout {
     RNA_VOICE_COUNT = 8, RNA_VOICE_SIZE = 0x34,
     RNA_VOICE_ALLOCATED = 0, RNA_VOICE_BUFFER = 4,
