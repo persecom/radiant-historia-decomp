@@ -116,4 +116,14 @@ enum HudElementLayout {
     QUAD_DESC_EXPLICIT_DISPLAY_SIZE = 1, QUAD_POLYGON_CULL_NONE = 0xc0
 };
 
+/* Battle cell overlays use the grid's cell pointers and per-cell highlight bitmask. */
+enum BattleCellHighlightRenderConstant {
+    BATTLE_CELL_POINTERS = 8, BATTLE_CELL_HIGHLIGHT_MASK = 0xf0,
+    BATTLE_CELL_HIGHLIGHTS_HIDDEN = 0x10c,
+    BATTLE_CELL_HIGHLIGHT_TEXTURE = 0x28, BATTLE_CELL_HIGHLIGHT_HEIGHT = 0x23000,
+    BATTLE_CELL_HIGHLIGHT_TEXTURE_SIZE = 0x3f,
+    BATTLE_CELL_HALF_WIDTH = 0x11, BATTLE_CELL_HALF_DEPTH = 0x18,
+    BATTLE_CELL_POLYGON_ATTR = 0x1f00c0
+};
+
 #endif
