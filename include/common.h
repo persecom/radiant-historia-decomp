@@ -1747,7 +1747,8 @@ enum AcsSoundPollLayout {
     ACS_SOUND_SLOTS = 0x18, ACS_SOUND_SLOT_BYTES = 12,
     ACS_SOUND_SLOT_COUNT = 0xa8, ACS_SOUND_POLL_ACTIVE = 0xac,
     ACS_SOUND_EVENT_CALLBACK = 0xe0, ACS_SOUND_FINISHED_EVENT = 6,
-    ACS_SOUND_PLAYER_FINISHED = 3
+    ACS_SOUND_PLAYER_FINISHED = 3,
+    ACS_SOUND_APPLY_VOLUME_TO_ALL_SLOTS = 0xd0
 };
 
 /* Field HUD numbers preserve placement and digit style when their value changes. */
