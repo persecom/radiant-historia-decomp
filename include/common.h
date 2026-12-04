@@ -4,6 +4,16 @@
 #define COMMON_H
 /* Standard palette RAM addresses and per-palette transfer sizes. */
 /* Textured menu strip and its attached label. */
+/* View motion and projection fields in the active screen state. */
+enum ScreenViewLayout {
+    SCREEN_VIEW_SCREEN_X = 0x44, SCREEN_VIEW_SCREEN_Y = 0x48,
+    SCREEN_VIEW_DEFAULT_POSITION = 0x50, SCREEN_VIEW_SCALE = 0x6c,
+    SCREEN_VIEW_MODE = 0xe0, SCREEN_VIEW_POSITION = 0xfc,
+    SCREEN_VIEW_TARGET = 0x160, SCREEN_VIEW_MOTION_POSITION = 0x16c,
+    SCREEN_VIEW_ARRIVAL_CALLBACK = 0x178,
+    SCREEN_VIEW_MOVING_MODE_3 = 3, SCREEN_VIEW_MOVING_MODE_4 = 4,
+    SCREEN_VIEW_STEP = 3, SCREEN_VIEW_CENTER_X = 160, SCREEN_VIEW_CENTER_Y = 88
+};
 enum MenuStripDrawConstants {
     MENU_STRIP_TEXTURE = 0x94, MENU_STRIP_DEPTH = 0x6a,
     MENU_STRIP_LABEL_DEPTH = 0x6b, MENU_STRIP_LABEL_SLOT = 5,
