@@ -1,6 +1,7 @@
 /* 48 functions from 0x02007C2C to 0x02008BF4 (main), found by ds-decomp. */
 #include "common.h"
 #include "event_flags.h"
+#include "dma_setup.h"
 extern volatile u32 data_0215d17c[8];
 extern u32 func_02005870(u32);
 extern void func_02008bf4(void);
@@ -292,25 +293,26 @@ void func_020085ec(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
     }
 }
 
-void func_02008690(u32 dmaNo, const void *src, void *dest, u32 size, u32 arg4) {
-    volatile u32 *dmaReg;
+void func_02008690(u32 channel, const void *source, void *destination, u32 byteCount, u32 enableNow) {
+    volatile u32 *controlRegister;
 
-    if (size == 0) {
+    /* Configure a 16-bit DMA copy and wait for the channel to become idle. */
+    if (byteCount == 0) {
         return;
     }
 
-    func_02008ab4(dmaNo, (u32)src, size, 0);
-    dmaReg = (volatile u32 *)(0x040000b0 + (dmaNo * 3 + 2) * 4);
-    while (*dmaReg & 0x80000000) {
+    func_02008ab4(channel, (u32)source, byteCount, 0);
+    controlRegister = (volatile u32 *)(DMA_REGISTER_BASE + (channel * 3 + 2) * 4);
+    while (*controlRegister & 0x80000000) {
     }
 
-    if (arg4 != 0) {
-        func_01ff845c(dmaNo, src, dest, (size >> 1) | 0x80000000, 2);
+    if (enableNow != 0) {
+        func_01ff845c(channel, source, destination, (byteCount >> 1) | 0x80000000, DMA_SETUP_READBACK);
     } else {
-        func_01ff845c(dmaNo, src, dest, size >> 1, 6);
+        func_01ff845c(channel, source, destination, byteCount >> 1, DMA_SETUP_READBACK | DMA_SETUP_KEEP_CHANNEL_0);
     }
 
-    while (*dmaReg & 0x80000000) {
+    while (*controlRegister & 0x80000000) {
     }
 }
 
