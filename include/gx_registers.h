@@ -32,6 +32,14 @@ enum Captured3dDisplaySetup {
     GX_CLEAR_COLOR_LIMIT = 0x8000, GX_CAPTURE_DMA_CHANNEL = 2,
     GX_CAPTURE_WORK_BYTES = 0x4000
 };
+/* Background dimensions in 8-pixel tiles, selected by BGxCNT and display mode. */
+enum GxBackgroundDimensions {
+    GX_BG_LAYER_MASK = 3, GX_BG_MAIN_LAST = 3,
+    GX_BG_SIZE_MASK = 0xc000, GX_BG_SIZE_SHIFT = 14,
+    GX_BG_MODE_MASK = 7,
+    GX_BG_AFFINE_BASE_TILES = 16,
+    GX_BG_TEXT_SMALL_TILES = 32, GX_BG_TEXT_LARGE_TILES = 64
+};
 enum GxInitConstants {
     GX_POWER_DISPLAY_SWAP = 0x8000,
     GX_POWER_ENGINES = 0x20e,
