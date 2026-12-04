@@ -184,32 +184,33 @@ break;
 }
 }
 
-void func_020b8aac(void){
-u8 *p=data_021601ec;
-u16 arr[4];
-u16 *q;
-Unk_020b8aacIds ids;
-u16 i;
-arr[1]=data_021438e8[0];
-func_020c738c(ui_child_list_get(*(void **)(p+0x4c),arr[1]),4,4);
-q=arr+2;
-arr[2]=data_021438fc[0];arr[3]=data_021438fc[1];
-for(i=0;i<2;i++)func_020c738c(ui_child_list_get(*(void **)(p+0x48),q[i]),1,1);
-*((u8 *)ui_child_list_get(*(void **)(p+0x4c),2)+0x73)=0;
-arr[0]=data_021438dc[0];
-func_020c738c(ui_child_list_get(*(void **)(p+0x4c),arr[0]),0,1);
-ids=data_021439a4;
-for(i=0;i<8;i++)func_020c738c(ui_child_list_get(*(void **)(p+0x4c),ids.values[i]),1,1);
-switch(*(u32 *)(p+0x40)){
-case 0:func_020b8c44();break;
-case 1:func_020b92d4();break;
-case 2:func_020b948c();break;
-case 3:func_020b9990();break;
-case 5:func_020b9ad8();break;
-case 4:func_020b9b78();break;
-case 6:func_020ba118();break;
-}
-p[0x44]=0;
+/* Reset shared widget flags and initialize the selected item-menu mode. */
+void func_020b8aac(void) {
+    u8 *menu=data_021601ec;
+    u16 childIds[4];
+    u16 *panelIds;
+    Unk_020b8aacIds resetChildIds;
+    u16 childIndex;
+    childIds[1]=data_021438e8[0];
+    func_020c738c(ui_child_list_get(*(void **)(menu+ITEM_MENU_CHILDREN),childIds[1]),4,4);
+    panelIds=childIds+2;
+    childIds[2]=data_021438fc[0];childIds[3]=data_021438fc[1];
+    for(childIndex=0;childIndex<2;childIndex++)func_020c738c(ui_child_list_get(*(void **)(menu+ITEM_MENU_PANEL_CHILDREN),panelIds[childIndex]),1,1);
+    *((u8 *)ui_child_list_get(*(void **)(menu+ITEM_MENU_CHILDREN),2)+0x73)=0;
+    childIds[0]=data_021438dc[0];
+    func_020c738c(ui_child_list_get(*(void **)(menu+ITEM_MENU_CHILDREN),childIds[0]),0,1);
+    resetChildIds=data_021439a4;
+    for(childIndex=0;childIndex<8;childIndex++)func_020c738c(ui_child_list_get(*(void **)(menu+ITEM_MENU_CHILDREN),resetChildIds.values[childIndex]),1,1);
+    switch(*(u32 *)(menu+ITEM_MENU_STATE)) {
+    case 0:func_020b8c44();break;
+    case 1:func_020b92d4();break;
+    case 2:func_020b948c();break;
+    case 3:func_020b9990();break;
+    case 5:func_020b9ad8();break;
+    case 4:func_020b9b78();break;
+    case 6:func_020ba118();break;
+    }
+    menu[ITEM_MENU_MODE_READY]=0;
 }
 
 void func_020b8d94(void);
