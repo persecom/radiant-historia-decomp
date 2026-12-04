@@ -174,7 +174,7 @@ s32 func_02111674(u8 *list) {
         *(void **)(list + UI_LIST_VISIBLE_ROWS) = visibleRows;
         func_020c992c(visibleRows);
     }
-    list[UI_LIST_INPUT_FLAGS] = UI_LIST_DEFAULT_INPUT_FLAGS;
+    list[UI_LIST_ROW_WIDGET_TYPE] = UI_LIST_DEFAULT_ROW_WIDGET_TYPE;
     func_021167ac(list + UI_LIST_ENTRIES, UI_LIST_ENTRY_LINK_OFFSET);
     return 0;
 }
