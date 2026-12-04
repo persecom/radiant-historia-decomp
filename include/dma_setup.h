@@ -12,6 +12,8 @@ enum DmaSetupConstant {
     DMA_SETUP_FILL_WORD = 0x10,
     DMA_SETUP_FILL_HALFWORD = 0x20
 };
+/* DMA control words use bit 31 as enable/busy; transfers count 32-bit words. */
+#define DMA_CONTROL_ENABLE_BUSY 0x80000000U
 #define DMA_CHANNEL_0_DUMMY_CONTROL 0x81400001U
 
 #endif
