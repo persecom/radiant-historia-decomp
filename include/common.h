@@ -2656,6 +2656,15 @@ enum FSCommandDispatchConstants {
 /* Event script tasks retain raw offsets where related object types remain unknown. */
 /* Geometry command payloads use signed halfword coordinates and dimensions. */
 typedef struct BattleUiTexturedQuad { s16 v[10]; } BattleUiTexturedQuad;
+/* Geometry lookup tables cleared together during renderer initialization. */
+enum G3LookupTableReset {
+    G3_EDGE_COLOR_TABLE = 0x04000330,
+    G3_EDGE_COLOR_BYTES = 0x10,
+    G3_FOG_AND_TOON_TABLES = 0x04000360,
+    G3_FOG_AND_TOON_BYTES = 0x60,
+    G3_SHININESS_COMMAND = 0x040004d0,
+    G3_SHININESS_WORD_COUNT = 0x20
+};
 /* Texture rectangle, screen translation, and optional scaled dimensions. */
 typedef struct BattleUiSpriteQuad {
     s16 flags, textureX, textureY, textureWidth, textureHeight;
