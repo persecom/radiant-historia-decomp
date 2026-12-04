@@ -317,24 +317,25 @@ void func_020c4720(int stripIndex,u32 frame) {
     }
 }
 
+/* Draw the background, bind the strip texture, and render all nine timed strips. */
 void func_020c48b8(void) {
-u8 *base=func_020c46ac();
-u32 *obj=*(u32 **)(base+0x10);
-Unk14 table=data_021444d0;
-*(volatile u32 *)0x40004a4=0x1f00c0;
-func_021099f8(&table);
-*(volatile u32 *)0x40004a8=(obj[1]>>3 | obj[6]<<26 | 0x40000000 | obj[4]<<20 | obj[5]<<23 | 0x20000000);
-*(volatile u32 *)0x40004ac=obj[3] >> (4-(obj[6]==2));
-*(volatile u32 *)0x4000480=0x7fff;
-func_020c4720(0,*(u32 *)(base+4));
-func_020c4720(1,*(u32 *)(base+4));
-func_020c4720(2,*(u32 *)(base+4));
-func_020c4720(3,*(u32 *)(base+4));
-func_020c4720(4,*(u32 *)(base+4));
-func_020c4720(5,*(u32 *)(base+4));
-func_020c4720(6,*(u32 *)(base+4));
-func_020c4720(7,*(u32 *)(base+4));
-func_020c4720(8,*(u32 *)(base+4));
+    u8 *stripState = func_020c46ac();
+    u32 *texture = *(u32 **)(stripState + 0x10);
+    Unk14 backgroundQuad = data_021444d0;
+    *(volatile u32 *)0x40004a4 = 0x1f00c0;
+    func_021099f8(&backgroundQuad);
+    *(volatile u32 *)0x40004a8 = (texture[1] >> 3 | texture[6] << 26 | 0x40000000 | texture[4] << 20 | texture[5] << 23 | 0x20000000);
+    *(volatile u32 *)0x40004ac = texture[3] >> (4 - (texture[6] == 2));
+    *(volatile u32 *)0x4000480 = 0x7fff;
+    func_020c4720(0, *(u32 *)(stripState + 4));
+    func_020c4720(1, *(u32 *)(stripState + 4));
+    func_020c4720(2, *(u32 *)(stripState + 4));
+    func_020c4720(3, *(u32 *)(stripState + 4));
+    func_020c4720(4, *(u32 *)(stripState + 4));
+    func_020c4720(5, *(u32 *)(stripState + 4));
+    func_020c4720(6, *(u32 *)(stripState + 4));
+    func_020c4720(7, *(u32 *)(stripState + 4));
+    func_020c4720(8, *(u32 *)(stripState + 4));
 }
 
 /* Wait for timeout or skip input, request exit, fade both screens, and finish the task. */
