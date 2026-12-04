@@ -194,32 +194,33 @@ void func_0212a0d0(u8 *arg0) {
     func_0212a0e4(arg0, v);
 }
 
-void func_0212a0e4(u8 *p) {
-*(u16 *)(p+2)=1;
-*(u32 *)(p+20)=48000;
-*(u8 *)(p+14)=2;
-*(u8 *)(p+13)=16;
-*(u32 *)(p+24)=2147483647;
-*(u8 *)(p+15)=127;
-*(u32 *)(p+16)=1024;
-*(u32 *)(p+80)=2;
-*(u32 *)(p+84)=127;
-*(u32 *)(p+88)=1024;
-*(u32 *)(p+92)=*(u32 *)(p+60);
-*(u32 *)(p+96)=*(u32 *)(p+64);
-*(u32 *)(p+100)=*(u32 *)(p+68);
-*(u32 *)(p+140)=0;
-*(u16 *)(p+28)=0;
-*(u16 *)(p+36)=0;
-*(u16 *)(p+38)=0;
-*(u32 *)(p+32)=0;
-*(u32 *)(p+40)=0;
-*(u32 *)(p+44)=0;
-*(u32 *)(p+48)=0;
-*(u32 *)(p+52)=0;
-*(u32 *)(p+136)=0;
-*(u8 *)(p+222)=0;
-*(u8 *)(p+223)=0;
+/* Reset an ADXB decoder to default stereo PCM parameters and clear stream counters. */
+void func_0212a0e4(u8 *decoder) {
+    *(u16 *)(decoder+2)=1;
+    *(u32 *)(decoder+ADXB_HEADER_SAMPLE_RATE)=48000;
+    *(u8 *)(decoder+ADXB_HEADER_CHANNELS)=2;
+    *(u8 *)(decoder+ADXB_HEADER_SAMPLE_BITS)=16;
+    *(u32 *)(decoder+ADXB_HEADER_SAMPLE_COUNT)=2147483647;
+    *(u8 *)(decoder+ADXB_HEADER_BLOCK_BYTES)=127;
+    *(u32 *)(decoder+ADXB_HEADER_SAMPLES_PER_BLOCK)=1024;
+    *(u32 *)(decoder+80)=2;
+    *(u32 *)(decoder+84)=127;
+    *(u32 *)(decoder+88)=1024;
+    *(u32 *)(decoder+92)=*(u32 *)(decoder+ADXB_OUTPUT_BUFFER);
+    *(u32 *)(decoder+96)=*(u32 *)(decoder+ADXB_OUTPUT_CAPACITY);
+    *(u32 *)(decoder+100)=*(u32 *)(decoder+ADXB_OUTPUT_CONFIG_44);
+    *(u32 *)(decoder+140)=0;
+    *(u16 *)(decoder+28)=0;
+    *(u16 *)(decoder+36)=0;
+    *(u16 *)(decoder+38)=0;
+    *(u32 *)(decoder+32)=0;
+    *(u32 *)(decoder+40)=0;
+    *(u32 *)(decoder+44)=0;
+    *(u32 *)(decoder+48)=0;
+    *(u32 *)(decoder+52)=0;
+    *(u32 *)(decoder+136)=0;
+    *(u8 *)(decoder+222)=0;
+    *(u8 *)(decoder+223)=0;
 }
 
 s32 func_0212a180(void *arg0, u8 *arg1, u32 arg2) {
