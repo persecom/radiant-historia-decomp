@@ -169,22 +169,23 @@ u32 func_020bc954(u32 arg0) {
 }
 
 extern s32 func_02092994(void *, s32);
-void func_020bca10(u8 *arg0, void *arg1) {
-    s32 i;
-    *(u16 *)(arg0 + 0x0) = func_02092994(arg1, 0);
-    *(u16 *)(arg0 + 0x2) = func_02092994(arg1, 0);
-    *(u16 *)(arg0 + 0x4) = func_02092994(arg1, 0);
-    *(u16 *)(arg0 + 0x6) = func_02092994(arg1, 0);
-    *(u16 *)(arg0 + 0x8) = func_02092994(arg1, 0);
-    *(u16 *)(arg0 + 0xa) = func_02092994(arg1, 0);
-    *(u16 *)(arg0 + 0xc) = func_02092994(arg1, 0);
-    *(u16 *)(arg0 + 0xe) = func_02092994(arg1, 0);
-    for (i = 0; i < 3; i++) {
-        arg0[0x16 + i] = func_02092994(arg1, 0);
-        if (arg0[0x16 + i] == 0) {
+/* Read eight equipment bonuses and up to three optional kind/value pairs from CSV. */
+void func_020bca10(u8 *equipmentPayload, void *csv) {
+    s32 extraIndex;
+    *(u16 *)(equipmentPayload + 0x0) = func_02092994(csv, 0);
+    *(u16 *)(equipmentPayload + 0x2) = func_02092994(csv, 0);
+    *(u16 *)(equipmentPayload + 0x4) = func_02092994(csv, 0);
+    *(u16 *)(equipmentPayload + 0x6) = func_02092994(csv, 0);
+    *(u16 *)(equipmentPayload + 0x8) = func_02092994(csv, 0);
+    *(u16 *)(equipmentPayload + 0xa) = func_02092994(csv, 0);
+    *(u16 *)(equipmentPayload + 0xc) = func_02092994(csv, 0);
+    *(u16 *)(equipmentPayload + 0xe) = func_02092994(csv, 0);
+    for (extraIndex = 0; extraIndex < ITEM_EQUIPMENT_EXTRA_COUNT; extraIndex++) {
+        equipmentPayload[ITEM_EQUIPMENT_EXTRA_KINDS + extraIndex] = func_02092994(csv, 0);
+        if (equipmentPayload[ITEM_EQUIPMENT_EXTRA_KINDS + extraIndex] == 0) {
             return;
         }
-        *(u16 *)(arg0 + 0x10 + i * 2) = func_02092994(arg1, 0);
+        *(u16 *)(equipmentPayload + ITEM_EQUIPMENT_EXTRA_VALUES + extraIndex * 2) = func_02092994(csv, 0);
     }
 }
 
