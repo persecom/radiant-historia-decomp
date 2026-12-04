@@ -3306,4 +3306,17 @@ typedef struct PartySaveSlot {
     u8 pad_b3[0x128 - 0xb3];
 } PartySaveSlot;
 
+/* A cartridge worker copies each request before executing and completing it. */
+typedef struct CartridgeTask {
+    u32 execute;
+    u32 complete;
+    u32 result;
+    u32 arguments[6];
+} CartridgeTask;
+enum CartridgeWorkerLayout {
+    CARTRIDGE_WORKER_PENDING_TASK = 0xc0,
+    CARTRIDGE_TASK_BYTES = 0x24,
+    CARTRIDGE_WORKER_BUSY_FROM_GLOBAL = 0x26
+};
+
 #endif
