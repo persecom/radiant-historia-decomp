@@ -82,32 +82,33 @@ void func_02046238(void) {
     func_020a2534();
 }
 
+/* Update field menus and draw a pending status indicator before clearing its request. */
 void func_02046370(void)
 {
-    Unk20 buf;
-    u32 val;
+    Unk20 indicator;
+    u32 indicatorFlags;
 
     if (*(u32 *)(data_021600b0 + 0xa0) & 1) {
         func_0209dfdc();
     }
-    buf = data_0213f2f4;
-    val = *(u8 *)(data_02160204 + 0x121);
-    if (val & 1) {
-        if ((val & 2) == 0) {
+    indicator = data_0213f2f4;
+    indicatorFlags = *(u8 *)(data_02160204 + 0x121);
+    if (indicatorFlags & 1) {
+        if ((indicatorFlags & 2) == 0) {
             func_020a3bbc(0xa);
         } else {
             func_020a3bbc(0xb);
         }
-        buf.unk[1] = 0;
-        buf.unk[2] = 0;
-        buf.unk[3] = 0x28;
-        buf.unk[4] = 0xe;
-        buf.unk[7] = 0x2bc;
-        buf.unk[8] = 0x28;
-        buf.unk[9] = 0xe;
-        buf.unk[5] = 0xd8;
-        buf.unk[6] = 4;
-        func_021098ac(&buf);
+        indicator.unk[QUAD_DESC_TEXTURE_X] = 0;
+        indicator.unk[QUAD_DESC_TEXTURE_Y] = 0;
+        indicator.unk[QUAD_DESC_TEXTURE_WIDTH] = 0x28;
+        indicator.unk[QUAD_DESC_TEXTURE_HEIGHT] = 0xe;
+        indicator.unk[QUAD_DESC_POSITION_Z] = 0x2bc;
+        indicator.unk[QUAD_DESC_DISPLAY_WIDTH] = 0x28;
+        indicator.unk[QUAD_DESC_DISPLAY_HEIGHT] = 0xe;
+        indicator.unk[QUAD_DESC_POSITION_X] = 0xd8;
+        indicator.unk[QUAD_DESC_POSITION_Y] = 4;
+        func_021098ac(&indicator);
         *(u8 *)(data_02160204 + 0x121) = 0;
     }
     func_020a2574();
