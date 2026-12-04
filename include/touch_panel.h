@@ -43,5 +43,13 @@ enum TouchCalibrationStateOffset {
     TP_STATE_CALIBRATION_ENABLED = 0x34,
     TP_CALIBRATION_RECIPROCAL_NUMERATOR = 0x10000000
 };
+/* Firmware user settings contain two raw/screen calibration point pairs. */
+#define TP_USER_SETTINGS_ADDRESS 0x02fffc80
+enum TouchUserCalibrationOffset {
+    TP_USER_RAW_X1_HALF = 0x2c, TP_USER_RAW_Y1_HALF = 0x2d,
+    TP_USER_RAW_X2_HALF = 0x2f, TP_USER_RAW_Y2_HALF = 0x30,
+    TP_USER_SCREEN_X1 = 0x5c, TP_USER_SCREEN_Y1 = 0x5d,
+    TP_USER_SCREEN_X2 = 0x62, TP_USER_SCREEN_Y2 = 0x63
+};
 enum TouchSampleIndex { TOUCH_SAMPLE_X, TOUCH_SAMPLE_Y, TOUCH_SAMPLE_CONTACT };
 #endif
