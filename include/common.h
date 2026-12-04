@@ -2,6 +2,13 @@
  * in new headers next to it. */
 #ifndef COMMON_H
 #define COMMON_H
+/* Scoped allocation groups retain cleanup callbacks beside 32-byte-aligned payloads. */
+enum ScopedHeapLayout {
+    SCOPED_HEAP_GROUPS = 4, SCOPED_HEAP_GROUP_COUNT = 0xc,
+    SCOPED_ALLOCATION_SIZE = 8, SCOPED_ALLOCATION_CLEANUP = 0xc,
+    SCOPED_ALLOCATION_CLEANUP_ARG1 = 0x10, SCOPED_ALLOCATION_CLEANUP_ARG2 = 0x14,
+    SCOPED_ALLOCATION_PAYLOAD = 0x20
+};
 /* Common list records loaded from prm/list CSV tables; unknown column meanings retain offsets. */
 enum ListItemRecordLayout {
     LIST_ITEM_RECORD_SIZE = 0x2c, LIST_ITEM_ID = 0,
