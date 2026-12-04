@@ -402,21 +402,22 @@ void func_02119130(u8 *arg0) {
 }
 
 #pragma optimization_level 3
+/* Reset the current 2D matrix stack slot, or only its translation in translation-only mode. */
 void func_02119150(void) {
-    u32 index = *(u32 *)(data_0216f234 + 0xc);
+    u32 stackIndex = *(u32 *)(data_0216f234 + 0xc);
     if (*(u32 *)(data_0216f234 + 4) != 0) {
-        *(u32 *)(data_0216f3d4 + index * 0x18) = 0;
-        *(u32 *)(data_0216f3d8 + index * 0x18) = 0;
+        *(u32 *)(data_0216f3d4 + stackIndex * 0x18) = 0;
+        *(u32 *)(data_0216f3d8 + stackIndex * 0x18) = 0;
     } else {
-        S_02119150 *p = &((S_02119150 *)data_0216f3c4)[index];
-        p->w[0] = 0x1000;
-        p->w[1] = 0;
-        p->w[2] = 0;
-        p->w[3] = 0x1000;
-        p->w[4] = 0;
-        p->w[5] = 0;
-        ((S_02119150 *)data_0216f6c4)[index] = *p;
+        Affine2DWords *matrix = &((Affine2DWords *)data_0216f3c4)[stackIndex];
+        matrix->w[0] = 0x1000;
+        matrix->w[1] = 0;
+        matrix->w[2] = 0;
+        matrix->w[3] = 0x1000;
+        matrix->w[4] = 0;
+        matrix->w[5] = 0;
+        ((Affine2DWords *)data_0216f6c4)[stackIndex] = *matrix;
     }
-    data_0216f244[index] = 0;
+    data_0216f244[stackIndex] = 0;
 }
 #pragma optimization_level 4
