@@ -70,4 +70,12 @@ enum SbcRenderConstants {
     SBC_DISPLAY_LIST_CALLBACK_TIMING = 0x96,
     SBC_DISPLAY_LIST_COMMAND_BYTES = 9
 };
+/* Joint-animation objects map animation tracks to model node IDs. */
+enum JointAnimationMapLayout {
+    JOINT_ANIMATION_RESOURCE = 8, JOINT_ANIMATION_EVALUATOR = 0xc,
+    JOINT_ANIMATION_NODE_COUNT = 0x19, JOINT_ANIMATION_NODE_MAP = 0x1a,
+    MODEL_NODE_COUNT = 0x17,
+    JOINT_ANIMATION_TRACK_COUNT = 6, JOINT_ANIMATION_TRACK_OFFSETS = 0x14,
+    JOINT_ANIMATION_MAP_VALID = 0x100
+};
 #endif
