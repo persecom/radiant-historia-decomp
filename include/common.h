@@ -593,7 +593,9 @@ enum NumericOverlayLayout {
     NUMERIC_OVERLAY_SLOT_STRIDE = 0x50,
     NUMERIC_OVERLAY_TEXT_BUFFER = 0x48,
     NUMERIC_OVERLAY_WIDGETS = 0x2c8,
-    NUMERIC_OVERLAY_SCREEN = 0x302
+    NUMERIC_OVERLAY_SCREEN = 0x302,
+    NUMERIC_OVERLAY_RESOURCES = 0x28, NUMERIC_OVERLAY_DRAW_NODE = 0x14,
+    NUMERIC_OVERLAY_TEXT_RELEASE = 0xc
 };
 
 /* Expandable-heap block headers use FR/UD signatures and packed allocation attributes. */
