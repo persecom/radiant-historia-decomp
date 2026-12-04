@@ -1,6 +1,6 @@
 /* 37 functions from 0x020BE330 to 0x020BF330 (main), found by ds-decomp. */
 #include "common.h"
-typedef struct { s16 v[10]; } Unk_020be490;
+typedef BattleUiTexturedQuad Unk_020be490;
 extern const Unk_020be490 data_02143db8;
 extern void func_020a9ebc(s16 *,s16 *);
 extern void func_020a3bbc(s32);
