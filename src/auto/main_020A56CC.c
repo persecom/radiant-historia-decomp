@@ -294,32 +294,33 @@ s32 func_020a5f6c(u8 *arg0, u8 *arg1, u16 arg2, u16 arg3) {
 }
 
 void func_020a6020(void) {
-    Unk20 buf = data_0214357c;
-    u8 *node;
+    /* Draw centered 16-pixel markers for visible points on the world map. */
+    Unk20 markerQuad = data_0214357c;
+    u8 *point;
 
-    *(volatile u32 *)0x40004a4 = 0x1f0080;
-    *(volatile u32 *)0x4000480 = 0x7fff;
-    buf.unk[1] = 0;
-    buf.unk[2] = 0;
-    buf.unk[3] = 0x10;
-    buf.unk[4] = 0x10;
-    buf.unk[8] = 0x10;
-    buf.unk[9] = 0x10;
-    func_020a3bbc(4);
+    *(volatile u32 *)QUAD_GX_POLYGON_ATTR = WORLD_MAP_MARKER_POLYGON_ATTR;
+    *(volatile u32 *)QUAD_GX_COLOR = QUAD_COLOR_WHITE;
+    markerQuad.unk[QUAD_DESC_TEXTURE_X] = 0;
+    markerQuad.unk[QUAD_DESC_TEXTURE_Y] = 0;
+    markerQuad.unk[QUAD_DESC_TEXTURE_WIDTH] = WORLD_MAP_MARKER_SIZE;
+    markerQuad.unk[QUAD_DESC_TEXTURE_HEIGHT] = WORLD_MAP_MARKER_SIZE;
+    markerQuad.unk[QUAD_DESC_DISPLAY_WIDTH] = WORLD_MAP_MARKER_SIZE;
+    markerQuad.unk[QUAD_DESC_DISPLAY_HEIGHT] = WORLD_MAP_MARKER_SIZE;
+    map_bind_texture(WORLD_MAP_MARKER_TEXTURE);
 
-    node = *(u8 **)((u8 *)data_021600e4 + 0x124);
-    while (node != NULL) {
-        u8 *base = (u8 *)data_021600e4;
-        s32 x = *(s16 *)(node + 6);
-        s32 y = *(s16 *)(node + 8);
-        x = (x * *(s32 *)(base + 0x6c)) / 0x1000 - 0x20;
-        y = (y * *(s32 *)(base + 0x6c)) / 0x1000 + 8;
-        if (x > 0 && y > 0) {
-            buf.unk[5] = *(s32 *)(base + 0x44) + x - 8;
-            buf.unk[6] = *(s32 *)(base + 0x48) + y - 8;
-            func_021098ac(&buf);
+    point = *(u8 **)((u8 *)data_021600e4 + WORLD_MAP_MARKER_LIST);
+    while (point != NULL) {
+        u8 *mapState = (u8 *)data_021600e4;
+        s32 screenX = *(s16 *)(point + WORLD_MAP_POINT_X);
+        s32 screenY = *(s16 *)(point + WORLD_MAP_POINT_Y);
+        screenX = (screenX * *(s32 *)(mapState + WORLD_MAP_SCALE)) / QUAD_FX_ONE - 0x20;
+        screenY = (screenY * *(s32 *)(mapState + WORLD_MAP_SCALE)) / QUAD_FX_ONE + 8;
+        if (screenX > 0 && screenY > 0) {
+            markerQuad.unk[QUAD_DESC_POSITION_X] = *(s32 *)(mapState + WORLD_MAP_OFFSET_X) + screenX - 8;
+            markerQuad.unk[QUAD_DESC_POSITION_Y] = *(s32 *)(mapState + WORLD_MAP_OFFSET_Y) + screenY - 8;
+            func_021098ac(&markerQuad);
         }
-        node = *(u8 **)(node + 0xa4);
+        point = *(u8 **)(point + WORLD_MAP_POINT_NEXT);
     }
 }
 
