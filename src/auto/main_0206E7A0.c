@@ -161,21 +161,21 @@ void func_0206ea84(u32 effectId, u16 actorId, u16 effectParameter) {
 }
 
 /* Retain an effect request and spawn it immediately, copying owned position attachments. */
-void func_0206eb80(u16 requestId, u8 field20, u8 effectId, UnkVec12 *attachment, UnkStruct24 *spawnParams) {
+void func_0206eb80(u16 requestId, u8 field20, u8 effectId, EffectPositionWords *attachment, EffectSpawnParamWords *spawnParams) {
     u8 *request = func_0210c594(EFFECT_REQUEST_SIZE, data_02155c3c);
     *(u8 *)(request + EFFECT_REQUEST_EFFECT_ID) = effectId;
     *(u16 *)(request + EFFECT_REQUEST_ID) = requestId;
     *(u8 *)(request + EFFECT_REQUEST_FIELD_20) = field20;
     if (*(u8 *)((u8 *)spawnParams + EFFECT_SPAWN_ATTACHMENT_MODE) == EFFECT_ATTACH_POSITION_COPY) {
-        UnkVec12 *positionCopy = func_0210c594(0xc, data_02155c3c);
-        *(UnkVec12 **)(request + EFFECT_REQUEST_ATTACHMENT) = positionCopy;
+        EffectPositionWords *positionCopy = func_0210c594(0xc, data_02155c3c);
+        *(EffectPositionWords **)(request + EFFECT_REQUEST_ATTACHMENT) = positionCopy;
         positionCopy->x = attachment->x;
         positionCopy->y = attachment->y;
         positionCopy->z = attachment->z;
     } else {
-        *(UnkVec12 **)(request + EFFECT_REQUEST_ATTACHMENT) = attachment;
+        *(EffectPositionWords **)(request + EFFECT_REQUEST_ATTACHMENT) = attachment;
     }
-    *(UnkStruct24 *)(request + EFFECT_REQUEST_PARAMS) = *spawnParams;
+    *(EffectSpawnParamWords *)(request + EFFECT_REQUEST_PARAMS) = *spawnParams;
     func_021167f0(data_021600e8 + EFFECT_MANAGER_REQUEST_LIST, request);
     func_0206e7a0(effectId, attachment, spawnParams, requestId);
 }
