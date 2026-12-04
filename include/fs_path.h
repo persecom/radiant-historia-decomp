@@ -8,6 +8,14 @@ enum FsPathConstants {
     FS_DIRECTORY_NAME_LENGTH = 0x10, FS_DIRECTORY_IS_DIRECTORY = 0x0c,
     FS_DIRECTORY_NAME = 0x14, FS_DIRECTORY_ID_MASK = 0x0fff
 };
+/* Archive file-allocation records and cursors used by metadata reads. */
+typedef struct { unsigned int start; unsigned int end; } FsAllocationRange;
+typedef struct { void *archive; unsigned int offset; } FsArchiveReadPosition;
+enum FsStatConstants {
+    FS_STAT_SIZE = 0x54, FS_STAT_ID = 0x50, FS_STAT_LENGTH = 0x4c,
+    FS_STAT_DIRECTORY = 0x100, FS_STAT_VALID = 0x200, FS_STAT_SPECIAL = 0x400,
+    FS_ALLOCATION_ENTRY_SIZE = 8, FS_STAT_NOT_FOUND = 5
+};
 /* Nintendo DS ARM9/ARM7 overlay table entries occupy 32 bytes. */
 enum FSOverlayInfoLayout {
     FS_OVERLAY_TABLE_ENTRY_SIZE = 32,
