@@ -34,4 +34,8 @@ enum BattleSearchSelectionLayout {
     BATTLE_SEARCH_PROMPT_ENABLED = 0x14,
     BATTLE_SEARCH_PROMPT_DISABLED = 0x17
 };
+/* Fourteen panel handles begin at 0x60; some are configured lazily. */
+enum BattleUiPanelArray {
+    BATTLE_UI_PANEL_COUNT = 14, BATTLE_UI_PANELS = 0x60
+};
 #endif
