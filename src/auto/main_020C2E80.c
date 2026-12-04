@@ -22,70 +22,71 @@ extern const struct Unk108 data_021443c8;
 extern void *func_020c3d24(void *);
 extern void func_02116844(void *, void *);
 extern void func_02116894(void *, void *, void *);
-void func_020c2e80(u8 *a, u8 *b) {
-    u8 *next = NULL;
+/* Exchange turn-order ranks and reposition the entries in the active list. */
+void func_020c2e80(u8 *firstEntry, u8 *secondEntry) {
+    u8 *secondNext = NULL;
     s32 adjacent;
 
-    if (a == NULL || b == NULL) {
+    if (firstEntry == NULL || secondEntry == NULL) {
         return;
     }
-    if (a[0] == b[0]) {
-        u8 tmp = a[1];
-        a[1] = b[1];
-        b[1] = tmp;
+    if (firstEntry[BATTLE_ORDER_GROUP] == secondEntry[BATTLE_ORDER_GROUP]) {
+        u8 savedRank = firstEntry[BATTLE_ORDER_RANK];
+        firstEntry[BATTLE_ORDER_RANK] = secondEntry[BATTLE_ORDER_RANK];
+        secondEntry[BATTLE_ORDER_RANK] = savedRank;
     } else {
-        u8 tmp1, tmp0;
-        *(u16 *)(a + 0x18) |= 1;
-        *(u16 *)(b + 0x18) |= 1;
-        tmp1 = a[1];
-        a[1] = b[1];
-        b[1] = tmp1;
-        tmp0 = a[0];
-        a[0] = b[0];
-        b[0] = tmp0;
+        u8 savedRank, savedGroup;
+        *(u16 *)(firstEntry + BATTLE_ORDER_FLAGS) |= 1;
+        *(u16 *)(secondEntry + BATTLE_ORDER_FLAGS) |= 1;
+        savedRank = firstEntry[BATTLE_ORDER_RANK];
+        firstEntry[BATTLE_ORDER_RANK] = secondEntry[BATTLE_ORDER_RANK];
+        secondEntry[BATTLE_ORDER_RANK] = savedRank;
+        savedGroup = firstEntry[BATTLE_ORDER_GROUP];
+        firstEntry[BATTLE_ORDER_GROUP] = secondEntry[BATTLE_ORDER_GROUP];
+        secondEntry[BATTLE_ORDER_GROUP] = savedGroup;
     }
     adjacent = 0;
-    if (a == *(u8 **)(b + 0x20) || a == *(u8 **)(b + 0x24)) {
+    if (firstEntry == *(u8 **)(secondEntry + BATTLE_ORDER_PREV) || firstEntry == *(u8 **)(secondEntry + BATTLE_ORDER_NEXT)) {
         adjacent = 1;
     }
     if (adjacent == 1) {
-        u8 *p;
-        next = *(u8 **)(b + 0x24);
-        linked_list_remove(data_02160090 + 0x48, b);
-        p = data_02160090;
-        if (a == NULL) {
-            func_021167f0(p + 0x48, b);
-        } else if (a == *(u8 **)(p + 0x48)) {
-            func_02116844(p + 0x48, b);
+        u8 *orderManager;
+        secondNext = *(u8 **)(secondEntry + BATTLE_ORDER_NEXT);
+        linked_list_remove(data_02160090 + BATTLE_ORDER_ACTIVE_LIST, secondEntry);
+        orderManager = data_02160090;
+        if (firstEntry == NULL) {
+            func_021167f0(orderManager + BATTLE_ORDER_ACTIVE_LIST, secondEntry);
+        } else if (firstEntry == *(u8 **)(orderManager + BATTLE_ORDER_ACTIVE_LIST)) {
+            func_02116844(orderManager + BATTLE_ORDER_ACTIVE_LIST, secondEntry);
         } else {
-            func_02116894(p + 0x48, a, b);
+            func_02116894(orderManager + BATTLE_ORDER_ACTIVE_LIST, firstEntry, secondEntry);
         }
     } else if (adjacent == 0) {
-        u8 *p;
-        next = *(u8 **)(b + 0x24);
-        linked_list_remove(data_02160090 + 0x48, b);
-        p = data_02160090;
-        if (a == NULL) {
-            func_021167f0(p + 0x48, b);
-        } else if (a == *(u8 **)(p + 0x48)) {
-            func_02116844(p + 0x48, b);
+        u8 *orderManager;
+        secondNext = *(u8 **)(secondEntry + BATTLE_ORDER_NEXT);
+        linked_list_remove(data_02160090 + BATTLE_ORDER_ACTIVE_LIST, secondEntry);
+        orderManager = data_02160090;
+        if (firstEntry == NULL) {
+            func_021167f0(orderManager + BATTLE_ORDER_ACTIVE_LIST, secondEntry);
+        } else if (firstEntry == *(u8 **)(orderManager + BATTLE_ORDER_ACTIVE_LIST)) {
+            func_02116844(orderManager + BATTLE_ORDER_ACTIVE_LIST, secondEntry);
         } else {
-            func_02116894(p + 0x48, a, b);
+            func_02116894(orderManager + BATTLE_ORDER_ACTIVE_LIST, firstEntry, secondEntry);
         }
     }
     if (adjacent != 0) {
         return;
     }
     {
-        u8 *p;
-        linked_list_remove(data_02160090 + 0x48, a);
-        p = data_02160090;
-        if (next == NULL) {
-            func_021167f0(p + 0x48, a);
-        } else if (next == *(u8 **)(p + 0x48)) {
-            func_02116844(p + 0x48, a);
+        u8 *orderManager;
+        linked_list_remove(data_02160090 + BATTLE_ORDER_ACTIVE_LIST, firstEntry);
+        orderManager = data_02160090;
+        if (secondNext == NULL) {
+            func_021167f0(orderManager + BATTLE_ORDER_ACTIVE_LIST, firstEntry);
+        } else if (secondNext == *(u8 **)(orderManager + BATTLE_ORDER_ACTIVE_LIST)) {
+            func_02116844(orderManager + BATTLE_ORDER_ACTIVE_LIST, firstEntry);
         } else {
-            func_02116894(p + 0x48, next, a);
+            func_02116894(orderManager + BATTLE_ORDER_ACTIVE_LIST, secondNext, firstEntry);
         }
     }
 }
