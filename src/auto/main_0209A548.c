@@ -342,28 +342,29 @@ void func_0209b194(u16 arg0) {
 
 extern u8 *data_02160a6c;
 void actor_set_anim_state(void *, s32, s32);
+/* Slide party actors into their result-screen rows, then advance the results phase after 50 frames. */
 void func_0209b1c4(void) {
-    Mgr_0209a548 *mgr = data_02160120;
-    u8 *node = *(u8 **)(data_02160a6c + 0xac);
+    Mgr_0209a548 *results = data_02160120;
+    u8 *actor = *(u8 **)(data_02160a6c + 0xac);
 
-    while (node != NULL) {
-        *(s32 *)node -= 10;
-        if (*(s32 *)node < 50) {
-            *(s32 *)node = 50;
-            *(s32 *)(node + 0x64) = *(u16 *)(node + 0x90) * 40 + 500;
-            if (*(u8 *)(node + 0x104) == 1) {
-                actor_set_anim_state(node, 8, 0);
+    while (actor != NULL) {
+        *(s32 *)actor -= 10;
+        if (*(s32 *)actor < 50) {
+            *(s32 *)actor = 50;
+            *(s32 *)(actor + 0x64) = *(u16 *)(actor + BATTLE_ACTOR_ID_OFFSET) * 40 + 500;
+            if (*(u8 *)(actor + ACTOR_ANIMATION_STATE) == 1) {
+                actor_set_anim_state(actor, 8, 0);
             }
-            if (*(u8 *)(node + 0x104) != 8) {
-                actor_set_anim_state(node, 12, 0);
+            if (*(u8 *)(actor + ACTOR_ANIMATION_STATE) != 8) {
+                actor_set_anim_state(actor, 12, 0);
             }
         }
-        *(s32 *)(node + 4) = *(u16 *)(node + 0x90) * 56 + 68;
-        node = *(u8 **)(node + 0x16c);
+        *(s32 *)(actor + 4) = *(u16 *)(actor + BATTLE_ACTOR_ID_OFFSET) * 56 + 68;
+        actor = *(u8 **)(actor + BATTLE_ACTOR_NEXT_AC);
     }
 
-    mgr->unk_698++;
-    if (mgr->unk_698 > 50) {
+    results->unk_698++;
+    if (results->unk_698 > 50) {
         func_0209b194(1);
     }
 }
