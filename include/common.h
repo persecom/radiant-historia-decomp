@@ -1793,6 +1793,12 @@ enum BattleHitResolutionLayout {
 /* OAM manager cursor offsets and the software bank's attribute buffer. */
 /* Maximum scanned characters when separating a device prefix from a path. */
 enum DevicePathLimits { DEVICE_PATH_SCAN_LIMIT = 0x129 };
+/* Known prefix of the filesystem device's callback table. */
+typedef struct CvFsDeviceOps {
+    u32 unk_0x00;
+    u32 unk_0x04;
+    s32 (*getFileSize)(s8 *path);
+} CvFsDeviceOps;
 enum OamManagerLayout {
     OAM_MANAGER_FIRST = 4, OAM_MANAGER_LAST = 6, OAM_MANAGER_CURRENT = 8,
     OAM_MANAGER_BANK_BYTES = 0x540, OAM_MANAGER_ATTRIBUTES = 0x100,
