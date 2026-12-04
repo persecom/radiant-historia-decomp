@@ -462,27 +462,28 @@ void func_0209ed58(s32 arg0, s32 arg1)
   func_020a0fd4(arg0, arg1);
 }
 
-void func_0209edc8(s32 arg0, s32 arg1)
+void func_0209edc8(s32 x, s32 y)
 {
-  u8 *base = data_021600b0;
-  Unk_02142c40 arr[5];
-  u32 count = 5;
-  u16 new_var;
-  Unk_02142c40 *dst = arr;
-  Unk_02142c40 *src = data_02142bf0;
-  if ((base && base) && base)
+  /* Draw the menu panel followed by the scrolled map and its selected entry. */
+  u8 *menuState = data_021600b0;
+  Unk_02142c40 panelRect[5];
+  u32 pairsRemaining = 5;
+  u16 firstHalfword;
+  Unk_02142c40 *destination = panelRect;
+  Unk_02142c40 *source = data_02142bf0;
+  if ((menuState && menuState) && menuState)
   {
   }
   do
   {
-    new_var = src->f0;
-    dst->f2 = src->f2;
-    dst->f0 = new_var;
-    src++;
-    dst++;
+    firstHalfword = source->f0;
+    destination->f2 = source->f2;
+    destination->f0 = firstHalfword;
+    source++;
+    destination++;
   }
-  while ((--count) != 0);
-  func_0209f1c4(1, 0xa, arg0, arg1, arr, 0x1f);
-  func_0209f684(0, *((Unk_0209edc8_vec *) (base + 0x1e0)), *((s16 *) (base + 0x1ea)));
+  while ((--pairsRemaining) != 0);
+  func_0209f1c4(1, 0xa, x, y, panelRect, 0x1f);
+  func_0209f684(0, *((Unk_0209edc8_vec *) (menuState + 0x1e0)), *((s16 *) (menuState + 0x1ea)));
 }
 
