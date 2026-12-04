@@ -436,21 +436,22 @@ void func_020de17c(void *arg0) {
     }
 }
 
-void func_020de190(s32 *arg0, s32 arg1) {
-void *p = func_021092d8(data_02151510);
-if (func_02092ab0(p,arg1) != -1) {
-s32 zero = 0;
-arg0[0]=func_02092994(p,zero);
-arg0[1]=func_02092994(p,zero);
-arg0[2]=func_02092994(p,zero);
-arg0[3]=func_02092994(p,zero);
-arg0[4]=func_02092994(p,zero);
-arg0[5]=func_02092994(p,zero);
-arg0[6]=func_02092994(p,zero)<<12;
-arg0[7]=func_02092994(p,zero)<<12;
-arg0[8]=func_02092994(p,zero)<<12;
-}
-if(p != NULL) func_021093b0(p);
+/* Load the actor's battle-offset record, converting its final three values to 20.12 fixed point. */
+void func_020de190(s32 *offsetRecord, s32 actorType) {
+    void *csv = func_021092d8(data_02151510);
+    if (func_02092ab0(csv, actorType) != -1) {
+        s32 defaultValue = 0;
+        offsetRecord[0] = func_02092994(csv, defaultValue);
+        offsetRecord[1] = func_02092994(csv, defaultValue);
+        offsetRecord[2] = func_02092994(csv, defaultValue);
+        offsetRecord[3] = func_02092994(csv, defaultValue);
+        offsetRecord[4] = func_02092994(csv, defaultValue);
+        offsetRecord[5] = func_02092994(csv, defaultValue);
+        offsetRecord[6] = func_02092994(csv, defaultValue) << 12;
+        offsetRecord[7] = func_02092994(csv, defaultValue) << 12;
+        offsetRecord[8] = func_02092994(csv, defaultValue) << 12;
+    }
+    if (csv != NULL) func_021093b0(csv);
 }
 
 extern void func_021167ac(void *, s32);
