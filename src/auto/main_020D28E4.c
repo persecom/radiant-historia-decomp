@@ -16,9 +16,8 @@ extern void func_020c0588(void);
 extern void func_020a3bbc(int);
 extern void func_021098ac(void *);
 
-typedef struct {
-    u16 unk[7];
-} Unk14;
+#include "textured_quad.h"
+typedef BattleHudFadeQuad Unk14;
 
 typedef struct {
     u8 unk0;
