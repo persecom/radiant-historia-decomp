@@ -51,20 +51,20 @@ void func_02081d3c(void) {
     *(s16 *)(data_0216010c+0x5382)|=4;
 }
 
-/* Release the inventory list and text resources and clear their active printers. */
+/* Release the inventory page state and text resources and clear their active printers. */
 void func_02081e78(void) {
-    u8 **menuForList = &data_0216010c;
+    u8 **menuForPage = &data_0216010c;
     u16 resourceIndex;
     u8 **menuForText;
     void *nullResource;
-    if (*(void **)(*menuForList + 0x44) != NULL) {
-        func_0210c5dc(*(void **)(*menuForList + 0x44));
-        *(void **)(*menuForList + 0x44) = 0;
+    if (*(void **)(*menuForPage + MAIN_MENU_PAGE_STATE) != NULL) {
+        func_0210c5dc(*(void **)(*menuForPage + MAIN_MENU_PAGE_STATE));
+        *(void **)(*menuForPage + MAIN_MENU_PAGE_STATE) = 0;
     }
     menuForText = &data_0216010c;
     resourceIndex = 0;
-    *(void **)(*menuForText + 0x44) = resourceIndex;
-    (*menuForText)[0x3f] = resourceIndex;
+    *(void **)(*menuForText + MAIN_MENU_PAGE_STATE) = resourceIndex;
+    (*menuForText)[MAIN_MENU_PAGE] = resourceIndex;
     func_02089a98();
     nullResource = resourceIndex;
     for (; resourceIndex < 2; resourceIndex++) {
