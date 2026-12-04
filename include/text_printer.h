@@ -11,4 +11,10 @@ enum TextPrinterStepResult {
     TEXT_PRINTER_MARKER = 5
 };
 
+/* Control codes used while measuring an encoded text line. */
+enum TextMeasureCode {
+    TEXT_MEASURE_GLYPH_LIMIT = 0x500,
+    TEXT_MEASURE_NEWLINE = 0xfd00,
+    TEXT_MEASURE_MARKER = 0xfd14
+};
 #endif
