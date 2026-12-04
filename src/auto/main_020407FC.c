@@ -446,22 +446,12 @@ void func_020414b0(void) {
 extern void func_020a957c(void *);
 extern void func_020a994c(void *);
 extern void func_020a98a0(void *);
+/* Release field presentation resources and reset and destroy its animated objects. */
 void func_020414f8(void) {
-    typedef struct G {
-        u8 pad0[0x9c];
-        void *field_9c;
-        void *field_a0;
-        void *field_a4;
-        void *field_a8;
-        void *field_ac;
-        void *field_b0;
-        void *field_b4;
-        u8 field_b8[1];
-    } G;
-    s32 i;
-    s32 offset;
-    void *obj;
-    void (*fn)(void *);
+    s32 slotIndex;
+    s32 slotOffset;
+    void *object;
+    void (*destroy)(void *);
 
     func_020a957c((u8 *)data_021600a8[1] + 0x9c);
     func_020a957c((u8 *)data_021600a8[1] + 0xa0);
@@ -469,22 +459,22 @@ void func_020414f8(void) {
     func_020a957c((u8 *)data_021600a8[1] + 0xa8);
     func_020a957c((u8 *)data_021600a8[1] + 0xac);
     func_020a957c((u8 *)data_021600a8[1] + 0xb0);
-    for (i = 0; i < 6; i++) {
-        offset = i * 0x50;
-        func_020a994c(((G *)data_021600a8[1])->field_b8 + offset);
-        func_020a98a0(((G *)data_021600a8[1])->field_b8 + offset);
-        obj = *(void **)((u8 *)data_021600a8[1] + offset + 0xb4);
-        fn = *(void (**)(void *))((u8 *)obj + 0xc);
-        fn(obj);
+    for (slotIndex = 0; slotIndex < FIELD_PRESENTATION_SLOT_COUNT; slotIndex++) {
+        slotOffset = slotIndex * FIELD_PRESENTATION_SLOT_STRIDE;
+        func_020a994c(((FieldPresentationPrefix *)data_021600a8[1])->firstAnimation + slotOffset);
+        func_020a98a0(((FieldPresentationPrefix *)data_021600a8[1])->firstAnimation + slotOffset);
+        object = *(void **)((u8 *)data_021600a8[1] + slotOffset + 0xb4);
+        destroy = *(void (**)(void *))((u8 *)object + 0xc);
+        destroy(object);
     }
-    func_020a994c((u8 *)data_021600a8[1] + 0x300);
-    func_020a98a0((u8 *)data_021600a8[1] + 0x300);
-    obj = *(void **)((u8 *)data_021600a8[1] + 0x2e4);
-    if (obj == NULL) {
+    func_020a994c((u8 *)data_021600a8[1] + FIELD_PRESENTATION_EXTRA_ANIMATION);
+    func_020a98a0((u8 *)data_021600a8[1] + FIELD_PRESENTATION_EXTRA_ANIMATION);
+    object = *(void **)((u8 *)data_021600a8[1] + FIELD_PRESENTATION_EXTRA_OBJECT);
+    if (object == NULL) {
         return;
     }
-    fn = *(void (**)(void *))((u8 *)obj + 0xc);
-    fn(obj);
+    destroy = *(void (**)(void *))((u8 *)object + 0xc);
+    destroy(object);
 }
 
 extern s32 data_0216bf84;
