@@ -139,27 +139,28 @@ void func_020e3db4(u16 *arg0, s32 arg1, s32 arg2) {
     func_021098ac(arg0);
 }
 
-void func_020e3e2c(s16 arg0, s16 arg1, s32 arg2) {
-    UnkBuf10_020e3f30 other;
-    s16 i;
+void func_020e3e2c(s16 rightX, s16 y, s32 value) {
+    /* Draw the two least significant decimal digits, placing tens to the left of units. */
+    TexturedQuadCommand quad;
+    s16 digitIndex;
 
-    other = data_021449fc;
-    other.data[7] = 0x2cb;
-    other.data[2] = 0;
-    other.data[3] = 7;
-    other.data[8] = 7;
-    other.data[4] = 8;
-    other.data[9] = 8;
+    quad = data_021449fc;
+    quad.data[QUAD_Z] = 0x2cb;
+    quad.data[QUAD_SOURCE_Y] = 0;
+    quad.data[QUAD_SOURCE_WIDTH] = 7;
+    quad.data[QUAD_WIDTH] = 7;
+    quad.data[QUAD_SOURCE_HEIGHT] = 8;
+    quad.data[QUAD_HEIGHT] = 8;
 
-    for (i = 0; i < 2; i++) {
-        if (i == 0) {
-            other.data[1] = (arg2 % 10) * 7;
-        } else if (i == 1) {
-            other.data[1] = ((arg2 / 10) % 10) * 7;
+    for (digitIndex = 0; digitIndex < 2; digitIndex++) {
+        if (digitIndex == 0) {
+            quad.data[QUAD_SOURCE_X] = (value % 10) * 7;
+        } else if (digitIndex == 1) {
+            quad.data[QUAD_SOURCE_X] = ((value / 10) % 10) * 7;
         }
-        other.data[5] = arg0 - i * 7;
-        other.data[6] = arg1;
-        func_021098ac(other.data);
+        quad.data[QUAD_X] = rightX - digitIndex * 7;
+        quad.data[QUAD_Y] = y;
+        func_021098ac(quad.data);
     }
 }
 
