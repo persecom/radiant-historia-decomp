@@ -178,22 +178,23 @@ void func_02119334(u8 *renderer, s32 cellAddress) {
     (*(Cb4_02119448 *)(surface + CELL_SURFACE_BEFORE_CELL_CALLBACK))((void *)data_0216f234.f8, surface, cellAddress, transform);
 }
 
-void func_02119448(void *arg0, s32 arg1) {
-    u8 *p = (u8 *)data_0216f234.f8;
-    u8 *sub = *(u8 **)(p + 0x74);
-    void *ctx;
-    if (*(Cb4_02119448 *)(sub + 0x3c) == NULL) {
+/* Invoke the surface's post-cell hook with the active affine transform. */
+void func_02119448(void *unused, s32 cellAddress) {
+    u8 *renderer = (u8 *)data_0216f234.f8;
+    u8 *surface = *(u8 **)(renderer + CELL_RENDERER_CURRENT_SURFACE);
+    void *transform;
+    if (*(CellDrawCallback *)(surface + CELL_SURFACE_AFTER_CELL_CALLBACK) == NULL) {
         return;
     }
     if (data_0216f234.f4 != 0) {
-        s32 idx = data_0216f234.fc;
-        *(volatile u32 *)(data_02155eb0 + 0x18) = *(volatile u32 *)(data_0216f3d4 + idx * 0x18);
-        *(volatile u32 *)(data_02155eb0 + 0x1c) = *(volatile u32 *)(data_0216f3d8 + idx * 0x18);
-        ctx = data_02155eb8;
+        s32 stackDepth = data_0216f234.fc;
+        *(volatile u32 *)(data_02155eb0 + CELL_TRANSFORM_SCRATCH_X) = *(volatile u32 *)(data_0216f3d4 + stackDepth * CELL_AFFINE_TRANSFORM_BYTES);
+        *(volatile u32 *)(data_02155eb0 + CELL_TRANSFORM_SCRATCH_Y) = *(volatile u32 *)(data_0216f3d8 + stackDepth * CELL_AFFINE_TRANSFORM_BYTES);
+        transform = data_02155eb8;
     } else {
-        ctx = data_0216f3c4 + data_0216f234.fc * 0x18;
+        transform = data_0216f3c4 + data_0216f234.fc * CELL_AFFINE_TRANSFORM_BYTES;
     }
-    (*(Cb4_02119448 *)(sub + 0x3c))(p, sub, arg1, ctx);
+    (*(CellDrawCallback *)(surface + CELL_SURFACE_AFTER_CELL_CALLBACK))(renderer, surface, cellAddress, transform);
 }
 
 /* Apply sprite palette and attribute overrides, then invoke its draw callback. */
