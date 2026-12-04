@@ -3291,6 +3291,8 @@ enum AdxtMainServiceLayout {
     ADXT_MAIN_BEGIN_ARGUMENT = 0x38, ADXT_MAIN_BEGIN_CALLBACK = 0x3c,
     ADXT_MAIN_PLAYER_COUNT = 4
 };
+/* ADXT file ranges and reader buffer sizes are expressed in 2048-byte sectors. */
+enum AdxtFileRangeConstants { ADXT_SECTOR_BYTE_SHIFT = 11 };
 enum AdxtTrapLayout {
     ADXT_SOURCE_MODE = 2, ADXT_CHANNEL_COUNT = 3,
     ADXT_DECODER = 4, ADXT_OUTPUT = 8, ADXT_FILE = 0xc,
