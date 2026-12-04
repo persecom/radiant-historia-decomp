@@ -3537,6 +3537,16 @@ enum ArchiveReadConstants {
     ARCHIVE_TICK_MS_DENOMINATOR = 33514
 };
 /* Texture/palette records use DS texture size exponents and texture format codes. */
+/* Geometry texture binding uses texcoord transformation and transparent color zero. */
+enum FieldTextureBindingConstants {
+    FIELD_TEXTURE_TRANSFORM_TEXCOORD = 0x40000000,
+    FIELD_TEXTURE_COLOR_ZERO_TRANSPARENT = 0x20000000,
+    FIELD_TEXTURE_FORMAT_FOUR_COLOR = 2,
+    FIELD_TEXTURE_COLOR_WHITE = 0x7fff,
+    FIELD_TEXTURE_IMAGE_PORT = 0x040004a8,
+    FIELD_TEXTURE_PALETTE_PORT = 0x040004ac,
+    FIELD_TEXTURE_COLOR_PORT = 0x04000480
+};
 enum TextureResourceLayout {
     TEXTURE_RESOURCE_BYTES = 0x1c, TEXTURE_RESOURCE_NODE_BYTES = 0x10,
     TEXTURE_RESOURCE_WIDTH_SHIFT = 0x10, TEXTURE_RESOURCE_HEIGHT_SHIFT = 0x14,
