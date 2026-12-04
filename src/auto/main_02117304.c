@@ -425,48 +425,49 @@ u32 func_02117bd4(u32 **a0) {
     return *a0[1];
 }
 
-s32 func_02117be0(arg0,delta)
-void *arg0;
+/* Advance cell animation frames by elapsed time, handling sequence boundaries and frame callbacks. */
+s32 func_02117be0(controller,delta)
+void *controller;
 s32 delta;
 {
- u8 *a=arg0;
- s32 zero=0,one=1,changed=0;
- if(*(s32 *)(a+12)!=1)return changed;
- *(s32 *)(a+16)+=func_02013630((s32)(((long long)*(s32 *)(a+20)*delta+0x800)>>12));
+ u8 *animation=controller;
+ s32 zero=0,one=1,frame_changed=0;
+ if(*(s32 *)(animation+CELL_ANIM_PLAYING)!=1)return frame_changed;
+ *(s32 *)(animation+CELL_ANIM_ELAPSED)+=func_02013630((s32)(((long long)*(s32 *)(animation+CELL_ANIM_RATE)*delta+0x800)>>12));
  goto test;
  for(;;){
  {
- u8 *p,*table;
- s32 end;
- *(s32 *)(a+16)-=*(u16 *)(*(u8 **)a+4)<<12;
- if((*(s32 *)(a+20)>0)^*(u32 *)(a+8))p=*(u8 **)a+8;else p=*(u8 **)a-8;
- *(u8 **)a=p;
+ u8 *frame,*sequence;
+ s32 at_end;
+ *(s32 *)(animation+CELL_ANIM_ELAPSED)-=*(u16 *)(*(u8 **)animation+4)<<12;
+ if((*(s32 *)(animation+CELL_ANIM_RATE)>0)^*(u32 *)(animation+CELL_ANIM_REVERSE))frame=*(u8 **)animation+CELL_ANIM_REVERSE;else frame=*(u8 **)animation-CELL_SEQUENCE_FRAME_BYTES;
+ *(u8 **)animation=frame;
 
- changed=one;
- if((*(s32 *)(a+20)>0)^*(u32 *)(a+8)){
- table=*(u8 **)(a+28);
- if(p>=*(u8 **)(table+12)+(*(u16 *)table<<3))end=one;else end=zero;
+ frame_changed=one;
+ if((*(s32 *)(animation+CELL_ANIM_RATE)>0)^*(u32 *)(animation+CELL_ANIM_REVERSE)){
+ sequence=*(u8 **)(animation+CELL_ANIM_SEQUENCE);
+ if(frame>=*(u8 **)(sequence+CELL_SEQUENCE_FRAMES)+(*(u16 *)sequence<<3))at_end=one;else at_end=zero;
  }else{
- table=*(u8 **)(a+28);
- if(p<=*(u8 **)(table+12)+(*(u16 *)(table+2)<<3)-8)end=one;else end=zero;
+ sequence=*(u8 **)(animation+CELL_ANIM_SEQUENCE);
+ if(frame<=*(u8 **)(sequence+CELL_SEQUENCE_FRAMES)+(*(u16 *)(sequence+CELL_SEQUENCE_LOOP_START)<<3)-8)at_end=one;else at_end=zero;
  }
- if(end)func_02117a8c(a);
- p=*(u8 **)a;
- if(*(u16 *)(p+4))*(u8 **)(a+4)=p;
- if(*(volatile u32 *)(a+32)){
- u16 index=(u16)(((u32)*(u8 **)a-*(u32 *)(*(u8 **)(a+28)+12))>>3);
- switch(*(u32 *)(a+32)){
- case 2: if(index==*(u16 *)(a+44)) (*(void (**)(u32,u32))(a+40))(*(u32 *)(a+36),index); break;
- case 3: (*(void (**)(u32,u32))(a+40))(*(u32 *)(a+36),index);break;
+ if(at_end)func_02117a8c(animation);
+ frame=*(u8 **)animation;
+ if(*(u16 *)(frame+CELL_FRAME_DURATION))*(u8 **)(animation+4)=frame;
+ if(*(volatile u32 *)(animation+CELL_ANIM_CALLBACK_TYPE)){
+ u16 frame_index=(u16)(((u32)*(u8 **)animation-*(u32 *)(*(u8 **)(animation+CELL_ANIM_SEQUENCE)+12))>>3);
+ switch(*(u32 *)(animation+CELL_ANIM_CALLBACK_TYPE)){
+ case CELL_ANIM_CALLBACK_SPECIFIC_FRAME: if(frame_index==*(u16 *)(animation+CELL_ANIM_CALLBACK_FRAME)) (*(void (**)(u32,u32))(animation+CELL_ANIM_CALLBACK_FUNCTION))(*(u32 *)(animation+CELL_ANIM_CALLBACK_ARGUMENT),frame_index); break;
+ case CELL_ANIM_CALLBACK_EVERY_FRAME: (*(void (**)(u32,u32))(animation+CELL_ANIM_CALLBACK_FUNCTION))(*(u32 *)(animation+CELL_ANIM_CALLBACK_ARGUMENT),frame_index);break;
  }
  }
  }
  test:
- {s32 ready;
- if(*(s32 *)(a+12)!=0 && *(s32 *)(a+16)>=(*(u16 *)(*(u8 **)a+4)<<12))ready=one;else ready=zero;
- if(!ready)break;}
+ {s32 frame_elapsed;
+ if(*(s32 *)(animation+CELL_ANIM_PLAYING)!=0 && *(s32 *)(animation+CELL_ANIM_ELAPSED)>=(*(u16 *)(*(u8 **)animation+4)<<12))frame_elapsed=one;else frame_elapsed=zero;
+ if(!frame_elapsed)break;}
  }
- return changed;
+ return frame_changed;
 }
 
 extern BOOL func_02117b9c();
