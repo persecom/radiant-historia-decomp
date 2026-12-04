@@ -183,17 +183,18 @@ void func_020a5bf4(u8 *arg0, void *arg1) {
     func_020a899c(*(void **)(arg0 + 4));
 }
 
-void func_020a5c40(u8 *arg0, void *arg1) {
-    func_020a9610(arg0 + 0x40, *(void **)(arg0 + 0), arg1, *(void **)(arg0 + 4), 0, 0);
-    func_020a5bf4(arg0, arg1);
-    *(u32 *)(arg0 + 0x78) = func_020a96f0(*(void **)(arg0 + 0x50));
-    *(s32 *)(*(u8 **)(arg0 + 4) + 0x44) = 0x5000;
-    *(s32 *)(*(u8 **)(arg0 + 4) + 0x48) = 0x4000;
-    *(s32 *)(*(u8 **)(arg0 + 4) + 0x4c) = 0x2bc000;
-    *(Vec3s32_020A56CC *)(arg0 + 0x60) = *(Vec3s32_020A56CC *)(*(u8 **)(arg0 + 4) + 0x44);
-    *(s32 *)(arg0 + 0x6c) = -0x96000;
-    *(s32 *)(arg0 + 0x70) = 0;
-    *(s32 *)(arg0 + 0x74) = 0;
+void func_020a5c40(u8 *display, void *text) {
+    /* Set up the text cursor and renderer, cache text width, and initialize position and motion. */
+    func_020a9610(display + TEXT_DISPLAY_CURSOR, *(void **)(display + TEXT_DISPLAY_RESOURCES), text, *(void **)(display + TEXT_DISPLAY_RENDERER), 0, 0);
+    func_020a5bf4(display, text);
+    *(u32 *)(display + TEXT_DISPLAY_WIDTH) = func_020a96f0(*(void **)(display + TEXT_DISPLAY_TEXT));
+    *(s32 *)(*(u8 **)(display + TEXT_DISPLAY_RENDERER) + TEXT_RENDERER_POSITION_X) = 0x5000;
+    *(s32 *)(*(u8 **)(display + TEXT_DISPLAY_RENDERER) + TEXT_RENDERER_POSITION_Y) = 0x4000;
+    *(s32 *)(*(u8 **)(display + TEXT_DISPLAY_RENDERER) + TEXT_RENDERER_POSITION_Z) = 0x2bc000;
+    *(Vec3s32_020A56CC *)(display + TEXT_DISPLAY_INITIAL_POSITION) = *(Vec3s32_020A56CC *)(*(u8 **)(display + TEXT_DISPLAY_RENDERER) + TEXT_RENDERER_POSITION_X);
+    *(s32 *)(display + TEXT_DISPLAY_MOTION_X) = -0x96000;
+    *(s32 *)(display + TEXT_DISPLAY_MOTION_Y) = 0;
+    *(s32 *)(display + TEXT_DISPLAY_MOTION_Z) = 0;
 }
 
 void func_020a5cd4(void *arg0) {
