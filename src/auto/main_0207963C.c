@@ -17,26 +17,27 @@ extern u64 data_02162658[3];
 extern void func_0206e8f0(u32, void *, u32);
 #pragma optimization_level 2
 
+/* Usually spawn effect 0x7f at a random ground position around the current effect origin. */
 void func_0207963c(void) {
-    u32 x = gLcgState[1] * gLcgState[0] + gLcgState[2];
-    u16 r;
-    Vec3_B793 v;
-    s32 dx, dz;
-    gLcgState[0] = x;
-    r = ((x >> 16) * 4) >> 16;
-    if (r == 0) {
+    u32 randomState = gLcgState[1] * gLcgState[0] + gLcgState[2];
+    u16 spawnRoll;
+    Vec3_B793 position;
+    s32 offsetX, offsetZ;
+    gLcgState[0] = randomState;
+    spawnRoll = ((randomState >> 16) * 4) >> 16;
+    if (spawnRoll == 0) {
         return;
     }
-    v = *(Vec3_B793 *)data_0216244c;
+    position = *(Vec3_B793 *)data_0216244c;
     data_02162658[0] = data_02162658[1] * data_02162658[0] + data_02162658[2];
-    dx = (s32)(((u64)(u32)(data_02162658[0] >> 32) * 0x180000) >> 32) - 0xc0000;
+    offsetX = (s32)(((u64)(u32)(data_02162658[0] >> 32) * 0x180000) >> 32) - 0xc0000;
     data_02162658[0] = data_02162658[1] * data_02162658[0] + data_02162658[2];
-    dz = (s32)(((u64)(u32)(data_02162658[0] >> 32) * 0x200000) >> 32) - 0x100000;
-    v.y = 0;
-    v.x += dx;
-    v.z += dz;
-    v.z -= 0x10000;
-    func_0206e8f0(0x7f, &v, 2);
+    offsetZ = (s32)(((u64)(u32)(data_02162658[0] >> 32) * 0x200000) >> 32) - 0x100000;
+    position.y = 0;
+    position.x += offsetX;
+    position.z += offsetZ;
+    position.z -= 0x10000;
+    func_0206e8f0(0x7f, &position, 2);
 }
 
 /* Choose the actor's cardinal facing sector, preferring a sector consistent with the target bearing. */
