@@ -348,24 +348,25 @@ void func_0200bfb8(u8 *overlayInfo) {
     }
 }
 
-void func_0200c0a8(u8 *arg0) {
+/* Drain registered destructors belonging to the overlay, including newly registered ones. */
+void func_0200c0a8(u8 *overlayInfo) {
     for (;;) {
         CallbackNode *extractedHead = NULL;
         CallbackNode *tail = NULL;
-        u32 start = *(u32 *)(arg0 + 4);
-        u32 end = start + (*(u32 *)(arg0 + 8) + *(u32 *)(arg0 + 0xc));
-        u32 ime = func_02008128();
-        CallbackNode *prev = NULL;
+        u32 overlayStart = *(u32 *)(overlayInfo + FS_OVERLAY_RAM_ADDRESS);
+        u32 overlayEnd = overlayStart + (*(u32 *)(overlayInfo + FS_OVERLAY_RAM_SIZE) + *(u32 *)(overlayInfo + FS_OVERLAY_BSS_SIZE));
+        u32 interruptState = func_02008128();
+        CallbackNode *previous = NULL;
         CallbackNode *head = data_0216004c;
         CallbackNode *node = head;
         CallbackNode *next;
 
         for (; node != NULL; node = next) {
-            u32 arg = node->arg;
+            u32 objectAddress = node->arg;
             next = node->next;
-            u32 cbAddr = (u32)node->callback;
-            if ((arg == 0 && cbAddr >= start && cbAddr < end)
-                || (arg >= start && arg < end)) {
+            u32 callbackAddress = (u32)node->callback;
+            if ((objectAddress == 0 && callbackAddress >= overlayStart && callbackAddress < overlayEnd)
+                || (objectAddress >= overlayStart && objectAddress < overlayEnd)) {
                 if (tail != NULL) {
                     tail->next = node;
                 } else {
@@ -377,22 +378,22 @@ void func_0200c0a8(u8 *arg0) {
                 }
                 node->next = NULL;
                 tail = node;
-                if (prev != NULL) {
-                    prev->next = next;
+                if (previous != NULL) {
+                    previous->next = next;
                 }
             } else {
-                prev = node;
+                previous = node;
             }
         }
-        func_0200813c(ime);
+        func_0200813c(interruptState);
         if (extractedHead == NULL) {
             return;
         }
         do {
-            void (*cb)(u32) = extractedHead->callback;
+            void (*destructor)(u32) = extractedHead->callback;
             next = extractedHead->next;
-            if (cb != NULL) {
-                cb(extractedHead->arg);
+            if (destructor != NULL) {
+                destructor(extractedHead->arg);
             }
             extractedHead = next;
         } while (extractedHead != NULL);
