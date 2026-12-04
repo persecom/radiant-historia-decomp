@@ -122,19 +122,20 @@ void func_021143c0(u8 *arg0, u8 arg1) {
     func_021141f8(arg0);
 }
 
-void func_02114420(u8 *arg0) {
+/* Initialize PCM stream callbacks and clear its channel allocation and playback state. */
+void func_02114420(u8 *stream) {
     if (data_0216c8a4 == 0) {
         func_021167ac((u32)data_0216c8a8, 0);
         data_0216c8a4 = 1;
     }
-    *(u32 *)(arg0 + 8) = (u32)func_0211497c;
-    *(u32 *)(arg0 + 0xc) = (u32)arg0;
-    *(u32 *)(arg0 + 0x18) = (u32)func_021149c8;
-    *(u32 *)(arg0 + 0x1c) = (u32)arg0;
-    *(u32 *)(arg0 + 0x4c) = 0;
-    *(u32 *)(arg0 + 0x50) = 0;
-    *(u32 *)(arg0 + 0x2c) &= ~1;
-    *(u32 *)(arg0 + 0x2c) &= ~2;
+    *(u32 *)(stream + SOUND_PCM_STREAM_STOP_CALLBACK) = (u32)func_0211497c;
+    *(u32 *)(stream + SOUND_PCM_STREAM_STOP_CONTEXT) = (u32)stream;
+    *(u32 *)(stream + SOUND_PCM_STREAM_RESTART_CALLBACK) = (u32)func_021149c8;
+    *(u32 *)(stream + SOUND_PCM_STREAM_RESTART_CONTEXT) = (u32)stream;
+    *(u32 *)(stream + SOUND_STREAM_CHANNEL_MASK) = 0;
+    *(u32 *)(stream + SOUND_STREAM_CHANNEL_COUNT) = 0;
+    *(u32 *)(stream + SOUND_STREAM_FLAGS) &= ~SOUND_PCM_STREAM_SETUP;
+    *(u32 *)(stream + SOUND_STREAM_FLAGS) &= ~SOUND_PCM_STREAM_PLAYING;
 }
 
 s32 func_02114494(u8 *arg0, s32 arg1, u8 *arg2) {
