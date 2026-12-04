@@ -55,6 +55,9 @@ enum AudioBitAllocationConstants {
 };
 /* Decoder work areas are cleared independently when a new stream is attached. */
 enum AudioDecoderWorkConstants {
+    AUDIO_DECODER_READER = 0x1b0,
+    AUDIO_DECODER_FRAME_INFO = 0x1e8,
+    AUDIO_MPEG_HEADER_BITS = 20,
     AUDIO_DECODER_WORKSPACE = 0x1b4,
     AUDIO_DECODER_HEADER_READY = 0x1a9,
     AUDIO_DECODER_BUFFERED_COUNT = 0x1ac,
