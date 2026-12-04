@@ -300,9 +300,10 @@ s32 func_020fc50c(void)
     return handled;
 }
 
-void func_020fcbec(u8 arg0) {
-    s32 i;
-    data_02160c74.unk_04 = (Unk020FC50C_Sub *)func_0210c594(0x304, data_02155c3c);
+void func_020fcbec(u8 screen) {
+    /* Allocate eight numeric-overlay text slots and register their callbacks. */
+    s32 slot;
+    data_02160c74.unk_04 = (Unk020FC50C_Sub *)func_0210c594(NUMERIC_OVERLAY_SIZE, data_02155c3c);
     *(void **)((u8 *)data_02160c74.unk_04 + 0x0) = (void *)func_020fce9c;
     *(s32 *)((u8 *)data_02160c74.unk_04 + 0x4) = 0x3e9;
     *(void **)((u8 *)data_02160c74.unk_04 + 0x8) = data_02160c74.unk_04;
@@ -310,22 +311,22 @@ void func_020fcbec(u8 arg0) {
     *(void **)((u8 *)data_02160c74.unk_04 + 0x14) = (void *)func_020fcea0;
     *(s32 *)((u8 *)data_02160c74.unk_04 + 0x18) = 0x3ec;
     *(void **)((u8 *)data_02160c74.unk_04 + 0x1c) = data_02160c74.unk_04;
-    if (arg0 == 0) {
+    if (screen == 0) {
         func_0210db70((u8 *)data_02160c74.unk_04 + 0x14);
     } else {
         func_0210dbd0((u8 *)data_02160c74.unk_04 + 0x14);
     }
-    *((u8 *)data_02160c74.unk_04 + 0x302) = arg0;
-    for (i = 0; i < 8; i++) {
-        *(void **)((u8 *)data_02160c74.unk_04 + i * 0x50 + 0x48) = func_020a84b8(4, 1);
+    *((u8 *)data_02160c74.unk_04 + NUMERIC_OVERLAY_SCREEN) = screen;
+    for (slot = 0; slot < NUMERIC_OVERLAY_SLOT_COUNT; slot++) {
+        *(void **)((u8 *)data_02160c74.unk_04 + slot * NUMERIC_OVERLAY_SLOT_STRIDE + NUMERIC_OVERLAY_TEXT_BUFFER) = func_020a84b8(4, 1);
     }
     data_02160c74.unk_04->unk_2f0 = 0;
     data_02160c74.unk_04->unk_300 = 0;
-    for (i = 0; i < 8; i++) {
-        *(void **)((u8 *)data_02160c74.unk_04 + i * 4 + 0x2c8) = func_020c6d5c(4);
-        func_020c8344(*(void **)((u8 *)data_02160c74.unk_04 + i * 4 + 0x2c8), 4, 1);
-        func_020c8640(*(void **)((u8 *)data_02160c74.unk_04 + i * 4 + 0x2c8), 7);
-        func_020c84e8(*(void **)((u8 *)data_02160c74.unk_04 + i * 4 + 0x2c8), 0xc8, 0x20);
+    for (slot = 0; slot < NUMERIC_OVERLAY_SLOT_COUNT; slot++) {
+        *(void **)((u8 *)data_02160c74.unk_04 + slot * 4 + NUMERIC_OVERLAY_WIDGETS) = func_020c6d5c(4);
+        func_020c8344(*(void **)((u8 *)data_02160c74.unk_04 + slot * 4 + NUMERIC_OVERLAY_WIDGETS), 4, 1);
+        func_020c8640(*(void **)((u8 *)data_02160c74.unk_04 + slot * 4 + NUMERIC_OVERLAY_WIDGETS), 7);
+        func_020c84e8(*(void **)((u8 *)data_02160c74.unk_04 + slot * 4 + NUMERIC_OVERLAY_WIDGETS), 0xc8, 0x20);
     }
 }
 
