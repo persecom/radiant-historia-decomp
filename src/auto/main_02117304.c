@@ -1,8 +1,9 @@
 /* 56 functions from 0x02117304 to 0x02118234 (main), found by ds-decomp. */
 #include "common.h"
 typedef struct { u16 attr[3]; } OamEntry6;
-typedef struct { u32 offset, value; } RelocPair174;
-typedef struct { u16 count, pad; u32 unk4, unk8; RelocPair174 *pairs; } RelocEntry174;
+#include "animation_bank.h"
+typedef AnimationBankFrame RelocPair174;
+typedef AnimationBankSequence RelocEntry174;
  extern u8 data_0216e274[];
  extern u16 data_0216e270;
 extern void func_02008df0(s32, void *, s32);
