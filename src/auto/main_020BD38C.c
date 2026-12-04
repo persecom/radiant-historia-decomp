@@ -372,26 +372,29 @@ case 39:mode=func_02139fc4();break;
 }
 
 void func_020be30c(s16 *, s16 *);
+/* Draw objects in visible grid cells and optionally outline each cell. */
 void func_020be0ec(void) {
-u8 **list;
-s16 i;
-s32 n;
-u8 *p = data_021600e4;
-n = func_020be1b0();
-s16 x,y;
-i=0;
-if(n<=0) return;
-list=(u8 **)(p+0x1234);
-do {
-func_020be330(list[i]);
-x=*(s16 *)(list[i]+0x1a);
-y=*(s16 *)(list[i]+0x1c);
-func_020be30c(&x,&y);
-func_020a9e38(&x,&y);
-y/=8; x/=4;
-if(p[0x13c4]&1) func_020be3a8(list[i]);
-i++;
-}while(i<n);
+    u8 **visibleCells;
+    s16 cellIndex;
+    s32 visibleCount;
+    u8 *screen = data_021600e4;
+    visibleCount = func_020be1b0();
+    s16 screenX, screenY;
+    cellIndex = 0;
+    if (visibleCount <= 0) return;
+    visibleCells = (u8 **)(screen + OBJECT_GRID_VISIBLE_CELLS);
+    do {
+        func_020be330(visibleCells[cellIndex]);
+        screenX = *(s16 *)(visibleCells[cellIndex] + OBJECT_GRID_CELL_ROW);
+        screenY = *(s16 *)(visibleCells[cellIndex] + OBJECT_GRID_CELL_COLUMN);
+        func_020be30c(&screenX, &screenY);
+        func_020a9e38(&screenX, &screenY);
+        screenY /= 8;
+        screenX /= 4;
+        if (screen[OBJECT_GRID_DEBUG_FLAGS] & OBJECT_GRID_DEBUG_DRAW_CELLS)
+            func_020be3a8(visibleCells[cellIndex]);
+        cellIndex++;
+    } while (cellIndex < visibleCount);
 }
 
 void func_020be2d8(s16 *, s16 *);
