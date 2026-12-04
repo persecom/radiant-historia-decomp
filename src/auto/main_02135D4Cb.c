@@ -78,25 +78,26 @@ s16 func_02135d94(u8 *arg0) {
     return *(s16 *)(arg0 + 0x26);
 }
 
-u8 *func_02135d9c(s32 arg0, s32 arg1, u16 arg2) {
-    s32 i;
-    u8 *entry;
-    for (i = 0; i < 8; i++) {
-        if (*(u16 *)((u8 *)data_02175ab8 + i * 0x34) == 0) {
+/* Reserve an RNA voice and assign its channel's ring buffer. */
+u8 *func_02135d9c(s32 channelIndex, s32 bufferAddress, u16 channelId) {
+    s32 slot;
+    u8 *voice;
+    for (slot = 0; slot < RNA_VOICE_COUNT; slot++) {
+        if (*(u16 *)((u8 *)data_02175ab8 + slot * RNA_VOICE_SIZE) == 0) {
             break;
         }
     }
-    if (i == 8) {
+    if (slot == RNA_VOICE_COUNT) {
         return NULL;
     }
-    entry = (u8 *)data_02175ab8 + i * 0x34;
-    *(u32 *)(entry + 4) = arg0 * 0x1800 + arg1;
-    *(u32 *)(entry + 8) = 0x10;
-    *(u16 *)(entry + 0x18) = 0x1800;
-    *(u16 *)(entry + 0) = 1;
-    *(u16 *)(entry + 2) = arg2;
-    *(u32 *)(entry + 0x14) = 0;
-    return entry;
+    voice = (u8 *)data_02175ab8 + slot * RNA_VOICE_SIZE;
+    *(u32 *)(voice + RNA_VOICE_BUFFER) = channelIndex * RNA_RING_BUFFER_BYTES + bufferAddress;
+    *(u32 *)(voice + RNA_VOICE_TIMER) = RNA_VOICE_INITIAL_TIMER;
+    *(u16 *)(voice + RNA_VOICE_BUFFER_SIZE) = RNA_RING_BUFFER_BYTES;
+    *(u16 *)(voice + RNA_VOICE_ALLOCATED) = 1;
+    *(u16 *)(voice + RNA_CHANNEL_ID) = channelId;
+    *(u32 *)(voice + RNA_VOICE_BUFFER_POSITION) = 0;
+    return voice;
 }
 
 s32 func_0201f884(s32);
