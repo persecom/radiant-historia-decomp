@@ -28,22 +28,23 @@ extern u32 data_02155c3c;
 extern void *func_0210c594(s32, u32);
 extern void func_021167f0(void *, void *);
 extern void func_020df9dc(void *, void *);
-void func_020df56c(void *arg0, s32 arg1) {
-    u8 *node;
+/* Clear party actors' flag 2 except for the selected actor, or set it on every actor. */
+void func_020df56c(void *selectedActor, s32 excludeSelected) {
+    u8 *partyActor;
 
-    if (arg1 != 0) {
-        node = *(u8 **)(data_02160a6c + 0xb8);
-        while (node != NULL) {
-            if (arg0 != node) {
-                *(u32 *)(node + 0x80) &= ~2;
+    if (excludeSelected != 0) {
+        partyActor = *(u8 **)(data_02160a6c + 0xb8);
+        while (partyActor != NULL) {
+            if (selectedActor != partyActor) {
+                *(u32 *)(partyActor + BATTLE_ACTOR_FLAGS) &= ~2;
             }
-            node = *(u8 **)(node + 0x174);
+            partyActor = *(u8 **)(partyActor + BATTLE_ACTOR_NEXT_B8);
         }
     } else {
-        node = *(u8 **)(data_02160a6c + 0xb8);
-        while (node != NULL) {
-            *(u32 *)(node + 0x80) |= 2;
-            node = *(u8 **)(node + 0x174);
+        partyActor = *(u8 **)(data_02160a6c + 0xb8);
+        while (partyActor != NULL) {
+            *(u32 *)(partyActor + BATTLE_ACTOR_FLAGS) |= 2;
+            partyActor = *(u8 **)(partyActor + BATTLE_ACTOR_NEXT_B8);
         }
     }
 }
