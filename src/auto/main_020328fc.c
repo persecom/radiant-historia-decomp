@@ -155,20 +155,22 @@ next_actor:
     }
 }
 
-void *func_02032b98(u8 *arg0,u8 *arg1,s32 arg2) {
-if(func_02032c14(arg0,arg1)!=0){
-u8 *node=func_0210c594(0x1c,data_02155c3c);
-*(u8 **)node=arg1;
-if(arg2==1){
-u8 *sub;
-*(u16 *)(node+4)|=0x20;
-sub=*(u8 **)(arg1+0x118);
-if(*(u32 *)(sub+0x8c)&8) *(u32 *)(sub+0x8c)|=0x800;
-}
-func_021167f0(arg0+0x28,node);
-return node;
-}
-return NULL;
+void *func_02032b98(u8 *action, u8 *targetActor, s32 primaryTarget) {
+    /* Append a target once, recording primary-target flags when requested. */
+    if (func_02032c14(action, targetActor) != 0) {
+        u8 *targetEntry = func_0210c594(BATTLE_ACTION_TARGET_SIZE, data_02155c3c);
+        *(u8 **)targetEntry = targetActor;
+        if (primaryTarget == 1) {
+            u8 *unit;
+            *(u16 *)(targetEntry + BATTLE_ACTION_TARGET_FLAGS) |= BATTLE_ACTION_TARGET_PRIMARY;
+            unit = *(u8 **)(targetActor + BATTLE_ACTOR_UNIT);
+            if (*(u32 *)(unit + BATTLE_UNIT_TARGET_FLAGS) & BATTLE_UNIT_TARGET_FLAG_8)
+                *(u32 *)(unit + BATTLE_UNIT_TARGET_FLAGS) |= BATTLE_UNIT_PRIMARY_TARGET_FLAG;
+        }
+        func_021167f0(action + BATTLE_ACTION_TARGET_LIST, targetEntry);
+        return targetEntry;
+    }
+    return NULL;
 }
 
 s32 func_02032c14(u8 *arg0, void *arg1) {
