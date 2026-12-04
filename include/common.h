@@ -833,6 +833,14 @@ enum DoubleScaleConstants {
 /* Magnitude high-word cutoff for trigonometric arguments within pi/4. */
 #define DBL_TRIG_PI_OVER_4_HIGH_WORD 0x3fe921fb
 
+/* Animated 64x18 prompt: cycle frames while idle, then slide left over four ticks. */
+enum SlidingPromptLayout {
+    SLIDING_PROMPT_FRAME = 4, SLIDING_PROMPT_FRAME_TIMER = 5,
+    SLIDING_PROMPT_X = 6, SLIDING_PROMPT_SETTLED_X = 8,
+    SLIDING_PROMPT_FLAGS = 10, SLIDING_PROMPT_SLIDE_TICK = 12,
+    SLIDING_PROMPT_MOVING = 8, SLIDING_PROMPT_SLIDE_LEFT = 16
+};
+
 /* Text resource categories cached by the field message display. */
 enum FieldMessageTextResource {
     FIELD_MESSAGE_TEXT_ITEM = 0, FIELD_MESSAGE_TEXT_WEAPON = 1,
