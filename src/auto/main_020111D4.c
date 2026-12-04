@@ -274,47 +274,41 @@ void func_02011700(void *arg0) {
 
 extern void func_02006510(void *);
 extern void func_020063c8(void);
-void func_02011714(void *arg0)
+/* Run pending cartridge tasks and completion callbacks until the worker is stopped. */
+void func_02011714(void *workerArgument)
 {
-    typedef struct {
-        u32 func0;
-        u32 func1;
-        u32 result;
-        u32 rest[6];
-    } Work;
-
-    u8 *ctx = arg0;
-    s32 z0 = 0;
-    s32 z1 = 0;
-    s32 z2 = 0;
-    s32 z3 = 0;
-    Work buf;
-    u32 saved;
-    u32 saved2;
-    u32 cb;
+    u8 *worker = workerArgument;
+    s32 sleepQueue = 0;
+    s32 noPendingTask = 0;
+    s32 notBusy = 0;
+    s32 clearValue = 0;
+    CartridgeTask task;
+    u32 dequeueInterruptState;
+    u32 completionInterruptState;
+    u32 completionCallback;
 
     for (;;) {
-        func_02008f74(&buf, z3, 0x24);
-        saved = func_02008128();
-        if (*(u32 *)(ctx + 0xc0) == 0) {
+        func_02008f74(&task, clearValue, CARTRIDGE_TASK_BYTES);
+        dequeueInterruptState = func_02008128();
+        if (*(u32 *)(worker + CARTRIDGE_WORKER_PENDING_TASK) == 0) {
             do {
-                func_02006510(z0);
-            } while (*(u32 *)(ctx + 0xc0) == 0);
+                func_02006510(sleepQueue);
+            } while (*(u32 *)(worker + CARTRIDGE_WORKER_PENDING_TASK) == 0);
         }
-        buf = *(Work *)*(u32 **)(ctx + 0xc0);
-        func_0200813c(saved);
-        if (buf.func0 != 0) {
-            buf.result = ((u32 (*)(Work *))buf.func0)(&buf);
+        task = *(CartridgeTask *)*(u32 **)(worker + CARTRIDGE_WORKER_PENDING_TASK);
+        func_0200813c(dequeueInterruptState);
+        if (task.execute != 0) {
+            task.result = ((u32 (*)(CartridgeTask *))task.execute)(&task);
         }
-        saved2 = func_02008128();
-        cb = buf.func1;
-        *(u8 *)((u8 *)&data_0215fc08 + 0x26) = z2;
-        if (cb != 0) {
-            ((void (*)(Work *))cb)(&buf);
+        completionInterruptState = func_02008128();
+        completionCallback = task.complete;
+        *(u8 *)((u8 *)&data_0215fc08 + CARTRIDGE_WORKER_BUSY_FROM_GLOBAL) = notBusy;
+        if (completionCallback != 0) {
+            ((void (*)(CartridgeTask *))completionCallback)(&task);
         }
         if (data_0215fc08 != 0) {
-            *(u32 *)(ctx + 0xc0) = z1;
-            func_0200813c(saved2);
+            *(u32 *)(worker + CARTRIDGE_WORKER_PENDING_TASK) = noPendingTask;
+            func_0200813c(completionInterruptState);
         } else {
             break;
         }
