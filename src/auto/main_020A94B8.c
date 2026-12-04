@@ -111,26 +111,27 @@ void func_020a9610(u32 *arg0, void **arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg
     arg0[5] = 0;
 }
 
-s32 func_020a9648(u32 *arg0) {
-    s32 val = func_020a9194(arg0 + 4);
-    if (val < 0x500) {
-        if (val != 0) {
-            void *obj = (void *)arg0[1];
-            (*(void (**)(void *, u32, u32, s32))obj)(obj, arg0[2], arg0[3], val);
+/* Draw the next decoded glyph, advance its horizontal position, and classify text controls. */
+s32 func_020a9648(u32 *printer) {
+    s32 code = func_020a9194(printer + 4);
+    if (code < TEXT_MEASURE_GLYPH_LIMIT) {
+        if (code != 0) {
+            void *renderer = (void *)printer[1];
+            (*(void (**)(void *, u32, u32, s32))renderer)(renderer, printer[2], printer[3], code);
         }
-        arg0[2] += func_020a916c(val);
-        return (val == 0) ? 1 : 2;
+        printer[2] += func_020a916c(code);
+        return (code == 0) ? TEXT_PRINTER_EMPTY : TEXT_PRINTER_GLYPH;
     }
-    if (val == 0xff00) {
-        return 0;
+    if (code == 0xff00) {
+        return TEXT_PRINTER_END;
     }
-    if (val == 0xfd14) {
-        return 5;
+    if (code == TEXT_MEASURE_MARKER) {
+        return TEXT_PRINTER_MARKER;
     }
-    if (val == 0xfd00) {
-        return 3;
+    if (code == TEXT_MEASURE_NEWLINE) {
+        return TEXT_PRINTER_NEWLINE;
     }
-    return 4;
+    return TEXT_PRINTER_CONTROL;
 }
 
 s32 func_020a96d4(u32 *arg0) {
