@@ -431,23 +431,24 @@ void func_020331d0(u8 *arg0, u16 arg1, s32 arg2) {
     }
 }
 
-s32 func_020331f0(u8 *arg0) {
-    u8 cnt = 0;
-    s32 d;
-    func_0205bc60(arg0, &cnt, 0x14);
-    d = (*(s32 *)(arg0 + 0x28) - *(s32 *)(arg0 + 4)) >> 12;
-    if (d < 0) {
-        d = -d;
+/* Stop near the target on each axis group, or advance the actor by its velocity. */
+s32 func_020331f0(u8 *actor) {
+    u8 completedAxes = 0;
+    s32 verticalDistance;
+    func_0205bc60(actor, &completedAxes, BATTLE_ACTOR_XZ_ARRIVAL_RANGE);
+    verticalDistance = (*(s32 *)(actor + BATTLE_ACTOR_TARGET_Y) - *(s32 *)(actor + BATTLE_ACTOR_POSITION_Y)) >> BATTLE_ACTOR_FIXED_SHIFT;
+    if (verticalDistance < 0) {
+        verticalDistance = -verticalDistance;
     }
-    if (d < 10) {
-        *(s32 *)(arg0 + 4) = *(s32 *)(arg0 + 0x28);
-        *(s32 *)(arg0 + 0x34) = 0;
-        cnt++;
+    if (verticalDistance < BATTLE_ACTOR_Y_ARRIVAL_RANGE) {
+        *(s32 *)(actor + BATTLE_ACTOR_POSITION_Y) = *(s32 *)(actor + BATTLE_ACTOR_TARGET_Y);
+        *(s32 *)(actor + BATTLE_ACTOR_VELOCITY_Y) = 0;
+        completedAxes++;
     }
-    if (cnt >= 2) {
+    if (completedAxes >= 2) {
         return 1;
     }
-    func_020020f8(arg0, arg0 + 0x30, arg0);
+    func_020020f8(actor, actor + BATTLE_ACTOR_VELOCITY, actor);
     return 0;
 }
 
