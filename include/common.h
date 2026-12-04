@@ -1020,6 +1020,23 @@ enum MenuTransitionLayout {
     MENU_GRID_ROW = 0x1c6, MENU_GRID_COLUMN = 0x1c8,
     MENU_GRID_COLUMNS = 5
 };
+/* Timeline entry tags decoded from the menu resource's string names. */
+enum TimelineEntryTag {
+    TIMELINE_TAG_UNKNOWN = 0,
+    TIMELINE_TAG_TIME_MOVE = 1,
+    TIMELINE_TAG_CHAPTER = 2,
+    TIMELINE_TAG_EVENT = 3,
+    TIMELINE_TAG_PARALLEL = 4,
+    TIMELINE_TAG_QUEST = 5,
+    TIMELINE_TAG_NO_TIME_MOVE = 6,
+    TIMELINE_TAG_NO_CHAPTER = 7,
+    TIMELINE_TAG_CLEAR_QUEST = 8,
+    TIMELINE_TAG_CORNER_DR = 9,
+    TIMELINE_TAG_CORNER_LU = 10,
+    TIMELINE_TAG_CORNER_LD = 11,
+    TIMELINE_TAG_CORNER_UR = 12,
+    TIMELINE_TAG_CORNER_LR = 13
+};
 enum MenuSelectedEntryLayout {
     MENU_SELECTED_ENTRY = 0x1e8, MENU_ENTRY_STRIDE = 40,
     MENU_ENTRY_KIND = 0x23a, MENU_ENTRY_FLAGS = 0x24e,
