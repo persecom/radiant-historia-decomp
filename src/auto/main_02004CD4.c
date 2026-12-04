@@ -143,19 +143,36 @@ void func_02004ee8(s32 arg0) {
     func_02004810(data_0215cd60[0]);
 }
 #pragma optimization_level 4
-void func_02004fc4(s32 arg0) {
-data_0215cd60[0] = (data_0215cd60[0] | data_0215cd60[6]) & ~arg0;
-data_0215cd60[6] = arg0;
-switch (arg0) {
-case 3: *(volatile u8 *)0x04000240 = 0x93;
-case 2: *(volatile u8 *)0x04000241 = 0x9b; *(volatile u16 *)0x04000060 |= 0x4000; break;
-case 12: *(volatile u8 *)0x04000242 = 0x93;
-case 8: *(volatile u8 *)0x04000243 = 0x9b; *(volatile u16 *)0x04000060 |= 0x4000; break;
-case 0: *(volatile u16 *)0x04000060 &= 0xbfff; break;
-case 1: *(volatile u8 *)0x04000240 = 0x9b; *(volatile u16 *)0x04000060 |= 0x4000; break;
-case 4: *(volatile u8 *)0x04000242 = 0x9b; *(volatile u16 *)0x04000060 |= 0x4000; break;
-}
-func_02004810(data_0215cd60[0]);
+void func_02004fc4(s32 bankMask) {
+    /* Assign VRAM banks to the 3D clear image and return released banks to LCDC. */
+    data_0215cd60[VRAM_ALLOCATION_LCDC] = (data_0215cd60[VRAM_ALLOCATION_LCDC] | data_0215cd60[6]) & ~bankMask;
+    data_0215cd60[6] = bankMask;
+    switch (bankMask) {
+    case 3:
+        *(volatile u8 *)VRAM_CONTROL_A = VRAM_TEXTURE_SLOT_2;
+    case 2:
+        *(volatile u8 *)VRAM_CONTROL_B = VRAM_TEXTURE_SLOT_3;
+        *(volatile u16 *)GX_DISPLAY_3D_CONTROL |= 0x4000;
+        break;
+    case 12:
+        *(volatile u8 *)VRAM_CONTROL_C = VRAM_TEXTURE_SLOT_2;
+    case 8:
+        *(volatile u8 *)VRAM_CONTROL_D = VRAM_TEXTURE_SLOT_3;
+        *(volatile u16 *)GX_DISPLAY_3D_CONTROL |= 0x4000;
+        break;
+    case 0:
+        *(volatile u16 *)GX_DISPLAY_3D_CONTROL &= 0xbfff;
+        break;
+    case 1:
+        *(volatile u8 *)VRAM_CONTROL_A = VRAM_TEXTURE_SLOT_3;
+        *(volatile u16 *)GX_DISPLAY_3D_CONTROL |= 0x4000;
+        break;
+    case 4:
+        *(volatile u8 *)VRAM_CONTROL_C = VRAM_TEXTURE_SLOT_3;
+        *(volatile u16 *)GX_DISPLAY_3D_CONTROL |= 0x4000;
+        break;
+    }
+    func_02004810(data_0215cd60[VRAM_ALLOCATION_LCDC]);
 }
 
 #pragma opt_common_subs on
