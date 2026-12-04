@@ -1,5 +1,6 @@
 /* 11 functions from 0x0209DFDC to 0x0209EE60 (main), found by ds-decomp. */
 #include "common.h"
+#include "textured_quad.h"
 extern u8 data_02148964[],data_02148978[],data_02148994[],data_021489ac[],data_021489c4[],data_021489e0[];
 extern void *func_020a8604(s32,s32);
 extern void *func_020a84b8(s32,s32);
@@ -262,41 +263,33 @@ void func_0209dfdc(void) {
 
 void func_0209e688(void)
 {
-  int new_var2;
-  u8 *p = *((u8 **) (data_021600b0 + 0x1c0));
-  Unk_0209e688 buf = data_02142bc8;
-  s32 new_var;
-  u16 i;
-  u16 count;
- count=0; i=count;
-  *((volatile u32 *) 0x040004a4) = 0x1f00c0;
-  for (; i < 7; i++)
-  {
-    if (p[0x21 + i])
-    {
-      new_var2 = i * 4;
-      if (p[0x8f] == i)
-      {
-        if (p[0x20] == 3)
-        {
-          func_020a3bbc(3);
+    /* Draw enabled menu rows using normal, selected or pressed textures. */
+    int positionOffset;
+    u8 *menu = *((u8 **)(data_021600b0 + SEVEN_MENU_STATE_POINTER));
+    Unk_0209e688 quad = data_02142bc8;
+    s32 positionFx;
+    u16 entry;
+    u16 visibleRow;
+    visibleRow = 0; entry = visibleRow;
+    *((volatile u32 *)0x040004a4) = 0x1f00c0;
+    for (; entry < SEVEN_MENU_ENTRY_COUNT; entry++) {
+        if (menu[SEVEN_MENU_ENABLED + entry]) {
+            positionOffset = entry * 4;
+            if (menu[SEVEN_MENU_SELECTION] == entry) {
+                if (menu[SEVEN_MENU_STATE] == 3) {
+                    func_020a3bbc(3);
+                } else {
+                    func_020a3bbc(2);
+                }
+            } else {
+                func_020a3bbc(1);
+            }
+            quad.field[QUAD_X] = (positionFx = *((s32 *)((menu + SEVEN_MENU_X_POSITIONS) + positionOffset))) >> 12;
+            quad.field[QUAD_Y] = 194 - ((menu[SEVEN_MENU_VISIBLE_COUNT] - visibleRow) * SEVEN_MENU_ROW_STEP);
+            func_021098ac(&quad);
+            visibleRow++;
         }
-        else
-        {
-          func_020a3bbc(2);
-        }
-      }
-      else
-      {
-        func_020a3bbc(1);
-      }
-      buf.field[5] = (new_var = *((s32 *) ((p + 0x28) + new_var2))) >> 12;
-      buf.field[6] = 194 - ((p[0x90] - count) * 25);
-      func_021098ac(&buf);
-      count++;
     }
-  }
-
 }
 
 void func_0209e78c(void) {
