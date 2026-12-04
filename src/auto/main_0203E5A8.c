@@ -96,25 +96,26 @@ void func_0203e61c(void) {
     portraits->manager->removeRightSlot = 0;
 }
 
+/* Free all dialogue portraits, unregister their update task, and destroy the manager. */
 void func_0203e6bc(void) {
-    DialoguePortraitGlobals *g;
-    DialoguePortraitManager *ptr;
+    DialoguePortraitGlobals *portraits;
+    DialoguePortraitManager *manager;
     if (data_021600a0.manager != NULL) {
-        void *node = data_021600a0.manager->portraits;
-        if (node != NULL) {
+        void *portrait = data_021600a0.manager->portraits;
+        if (portrait != NULL) {
             do {
-                linked_list_remove(&data_021600a0.manager->portraits, node);
-                if (node != NULL) func_0210c5dc(node);
-                node = data_021600a0.manager->portraits;
-            } while (node != NULL);
+                linked_list_remove(&data_021600a0.manager->portraits, portrait);
+                if (portrait != NULL) func_0210c5dc(portrait);
+                portrait = data_021600a0.manager->portraits;
+            } while (portrait != NULL);
         }
         func_0210da14();
     }
-    g = &data_021600a0;
-    ptr = g->manager;
-    if (ptr == NULL) return;
-    func_0210c5dc(ptr);
-    g->manager = NULL;
+    portraits = &data_021600a0;
+    manager = portraits->manager;
+    if (manager == NULL) return;
+    func_0210c5dc(manager);
+    portraits->manager = NULL;
 }
 
 /* Create a dialogue portrait, replacing the portrait with the same slot ID. */
