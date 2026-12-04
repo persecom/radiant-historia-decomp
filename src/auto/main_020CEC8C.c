@@ -233,18 +233,19 @@ void func_020cf424(void) {
 extern void func_020cf424(void);
 extern s32 data_0215138c;
 s32 func_020cf464(void) {
-    func_0210968c(3, 0, 30);
+    /* Run the save-slot input loop, dismissing status messages before accepting another save. */
+    func_0210968c(3, 0, SAVE_SCREEN_FADE_FRAMES);
     data_02160240 = 0;
 
     while (1) {
         func_0210dc88();
-        if (data_021626a8 & 1) {
+        if (data_021626a8 & MENU_INPUT_CONFIRM) {
             if (data_02160240 != 0) {
                 data_02160240 = 0;
             } else {
                 func_020cf424();
             }
-        } else if (data_021626a8 & 2) {
+        } else if (data_021626a8 & MENU_INPUT_CANCEL) {
             if (*(s16 *)((u8 *)data_02160204 + 0xf6) != 0) {
                 data_0215138c = 4;
             }
@@ -252,17 +253,17 @@ s32 func_020cf464(void) {
         }
 
         if (data_02160240 == 0) {
-            if (data_021626a8 & 0x10) {
-                ((u8 *)data_02160204)[0x7f]++;
-                ((u8 *)data_02160204)[0x7f] %= 3;
-            } else if (data_021626a8 & 0x20) {
-                ((u8 *)data_02160204)[0x7f]--;
-                ((u8 *)data_02160204)[0x7f] %= 3;
+            if (data_021626a8 & MENU_INPUT_RIGHT) {
+                ((u8 *)data_02160204)[SAVE_SELECTED_SLOT_OFFSET]++;
+                ((u8 *)data_02160204)[SAVE_SELECTED_SLOT_OFFSET] %= SAVE_SLOT_COUNT;
+            } else if (data_021626a8 & MENU_INPUT_LEFT) {
+                ((u8 *)data_02160204)[SAVE_SELECTED_SLOT_OFFSET]--;
+                ((u8 *)data_02160204)[SAVE_SELECTED_SLOT_OFFSET] %= SAVE_SLOT_COUNT;
             }
         }
     }
 
-    func_0210968c(3, -16, 30);
+    func_0210968c(3, -16, SAVE_SCREEN_FADE_FRAMES);
     func_02109790(3);
     return data_0215138c;
 }
