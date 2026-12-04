@@ -56,34 +56,35 @@ default:break;
 }
 
 void func_020ced5c(void) {
- u8 *p=data_02160238;
- s32 zero,one;
- if(data_021512f0==0){
- one=1;
- func_020ccc30(one);
- zero=0;
- func_020cda64(zero,0x12000,0x2d000,30,zero,one,zero,zero,zero);
- func_020cda64(one,0x92000,0x86000,30,zero,0x65,zero,zero,zero);
- func_020cda64(2,0x92000,0x9a000,30,zero,0x66,zero,zero,zero);
- *(s32 *)(*(u8 **)(data_02160238+0x60)+0x40)=one;
- *(s32 *)(*(u8 **)(data_02160238+0xb0)+0x40)=one;
- *(s32 *)(*(u8 **)(data_02160238+0x100)+0x40)=one;
- p[0]=one;
- func_0210d27c(11);
- return;
- }
- if((p+p[0x708]*16)[0x710]){
- func_0210d27c(11);
- ((u8 *)data_02160204)[0x7f]=p[0x708];
- func_02021a3c();
- zero=0;
- func_020cda64(zero,0x12000,0x2d000,30,zero,9,zero,zero,zero);
- *(s32 *)(*(u8 **)(data_02160238+0x60)+0x40)=1;
- func_020ccc30(1);
- func_020cda08(2,7)[2]=zero;
- func_020cda08(2,8)[2]=zero;
- p[0]=5;
- }else func_0210d27c(7);
+    /* Open the save-slot prompt, or begin loading an occupied selected slot. */
+    u8 *menu = data_02160238;
+    s32 zero, one;
+    if (data_021512f0 == 0) {
+        one = 1;
+        func_020ccc30(one);
+        zero = 0;
+        func_020cda64(zero, 0x12000, 0x2d000, 30, zero, one, zero, zero, zero);
+        func_020cda64(one, 0x92000, 0x86000, 30, zero, 0x65, zero, zero, zero);
+        func_020cda64(2, 0x92000, 0x9a000, 30, zero, 0x66, zero, zero, zero);
+        *(s32 *)(*(u8 **)(data_02160238 + SAVE_MENU_TEXT_WINDOWS) + SAVE_CONFIRM_OBJECT_ACTIVE) = one;
+        *(s32 *)(*(u8 **)(data_02160238 + 0xb0) + SAVE_CONFIRM_OBJECT_ACTIVE) = one;
+        *(s32 *)(*(u8 **)(data_02160238 + 0x100) + SAVE_CONFIRM_OBJECT_ACTIVE) = one;
+        menu[SAVE_CONFIRM_STATE] = one;
+        func_0210d27c(11);
+        return;
+    }
+    if ((menu + menu[SAVE_PANEL_SELECTED_SLOT] * SAVE_CONFIRM_RECORD_STRIDE)[SAVE_CONFIRM_SLOT_AVAILABLE]) {
+        func_0210d27c(11);
+        ((u8 *)data_02160204)[SAVE_CONFIRM_GAME_SLOT] = menu[SAVE_PANEL_SELECTED_SLOT];
+        func_02021a3c();
+        zero = 0;
+        func_020cda64(zero, 0x12000, 0x2d000, 30, zero, 9, zero, zero, zero);
+        *(s32 *)(*(u8 **)(data_02160238 + SAVE_MENU_TEXT_WINDOWS) + SAVE_CONFIRM_OBJECT_ACTIVE) = 1;
+        func_020ccc30(1);
+        func_020cda08(2, 7)[SAVE_CONFIRM_WIDGET_VISIBLE] = zero;
+        func_020cda08(2, 8)[SAVE_CONFIRM_WIDGET_VISIBLE] = zero;
+        menu[SAVE_CONFIRM_STATE] = SAVE_CONFIRM_STATE_LOADING;
+    } else func_0210d27c(7);
 }
 
 void func_020cef00(void) {
