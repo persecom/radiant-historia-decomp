@@ -72,14 +72,15 @@ void func_020be330(u8 *arg0) {
 }
 
 #pragma opt_propagation off
-void func_020be3a8(u8 *arg0) {
-s16 a=*(s16*)(arg0+0x1a); s16 b=*(s16*)(arg0+0x1c);
-s32 w=(*(s32*)(data_021600e4+0x6c)<<5)/4096;
-func_020be30c(&a,&b); func_020a9e38(&a,&b); w=(s16)w;
-func_020a9d9c(a,b,(s16)(a+w),b);
-{ s16 x=a+w; func_020a9d9c(x,b,(s16)(a+w),(s16)(b+w)); }
-func_020a9d9c(a,(s16)(b+w),(s16)(a+w),(s16)(b+w));
-func_020a9d9c(a,b,a,(s16)(b+w));
+/* Draw the outline of a battle-grid cell using the current UI scale and offset. */
+void func_020be3a8(u8 *cell) {
+    s16 screenX = *(s16 *)(cell + 0x1a); s16 screenY = *(s16 *)(cell + 0x1c);
+    s32 cellSize = (*(s32 *)(data_021600e4 + 0x6c) << 5) / 4096;
+    func_020be30c(&screenX, &screenY); func_020a9e38(&screenX, &screenY); cellSize = (s16)cellSize;
+    func_020a9d9c(screenX, screenY, (s16)(screenX + cellSize), screenY);
+    { s16 right = screenX + cellSize; func_020a9d9c(right, screenY, (s16)(screenX + cellSize), (s16)(screenY + cellSize)); }
+    func_020a9d9c(screenX, (s16)(screenY + cellSize), (s16)(screenX + cellSize), (s16)(screenY + cellSize));
+    func_020a9d9c(screenX, screenY, screenX, (s16)(screenY + cellSize));
 }
 #pragma opt_propagation on
 /* Draw a centered, view-scaled marker using its texture variant and fade alpha. */
