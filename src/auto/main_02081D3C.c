@@ -27,27 +27,28 @@ extern void func_0210968c(u32, u32, u32);
 extern void func_02109790(u32);
 
 void func_02081d3c(void) {
-Data_02081f08 buf, temp;
-u8 *state=*(u8 **)(data_0216010c+0x44);
-void **obj;
-if(state[2]!=0) return;
-if(*(s16 *)(data_0216010c+0x50d4)==0) return;
-func_02081f08((u32 *)&temp,data_0216010c[0x50d7]);
-buf=temp;
-if(*(s16 *)((u8 *)&buf+8)!=501 && *(s16 *)((u8 *)&buf+8)!=502) {
-func_0210d27c(7);
-return;
-}
-data_0216010c[0x50de]=0;
-if(((u8 *)&buf)[10]==12) *(s8 *)(data_0216010c+0x50de)=-1;
-else data_0216010c[0x50de]=0;
-state[0]=2;
-obj=*(void ***)(data_0216010c+0x58);
-if(obj!=NULL && *obj!=NULL) func_020a9544(obj);
-*(void **)(data_0216010c+0x58)=func_020a94b8(data_02148538);
-func_0210d27c(11);
-func_020a994c(data_0216010c+0x2a4);
-*(s16 *)(data_0216010c+0x5382)|=4;
+    /* Open target selection for an HP/MP recovery item, selecting the whole party when required. */
+    Data_02081f08 selectedItem, copiedItem;
+    u8 *pageState=*(u8 **)(data_0216010c+MAIN_MENU_PAGE_STATE);
+    void **namePanel;
+    if(pageState[2]!=0) return;
+    if(*(s16 *)(data_0216010c+INVENTORY_LIST_COUNT)==0) return;
+    func_02081f08((u32 *)&copiedItem,data_0216010c[INVENTORY_LIST_TOP]);
+    selectedItem=copiedItem;
+    if(*(s16 *)((u8 *)&selectedItem+8)!=INVENTORY_HEAL_HP && *(s16 *)((u8 *)&selectedItem+8)!=INVENTORY_HEAL_MP) {
+        func_0210d27c(7);
+        return;
+    }
+    data_0216010c[0x50de]=0;
+    if(((u8 *)&selectedItem)[10]==INVENTORY_HEAL_PARTY) *(s8 *)(data_0216010c+0x50de)=-1;
+    else data_0216010c[0x50de]=0;
+    pageState[0]=2;
+    namePanel=*(void ***)(data_0216010c+0x58);
+    if(namePanel!=NULL && *namePanel!=NULL) func_020a9544(namePanel);
+    *(void **)(data_0216010c+0x58)=func_020a94b8(data_02148538);
+    func_0210d27c(11);
+    func_020a994c(data_0216010c+0x2a4);
+    *(s16 *)(data_0216010c+0x5382)|=4;
 }
 
 void func_02081e78(void) {
