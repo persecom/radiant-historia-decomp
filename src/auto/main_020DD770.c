@@ -279,18 +279,19 @@ s32 func_020ddcb0(u32 *arg0, u32 *arg1) {
     return func_02002404(dy, dx);
 }
 
-void func_020ddcd4(u8 *arg0) {
-    s32 scale = *(s32 *)data_02160a68.unk00;
-    s32 val = *(s32 *)(arg0 + 0x78);
-    s32 angle = (s32)(((s64)scale * (val << 12) + 0x800) >> 12);
-    s32 idx = *(u16 *)(arg0 + 0x92) >> 4;
-    s32 j = idx * 2;
-    s32 s = gSinCosTable[j];
-    s32 c = gSinCosTable[j + 1];
-    s32 x = (s32)(((s64)s * angle + 0x800) >> 12);
-    s32 z = (s32)(((s64)c * angle + 0x800) >> 12);
-    *(s32 *)(arg0 + 0x30) = x;
-    *(s32 *)(arg0 + 0x38) = z;
+/* Convert scaled movement speed and heading into the actor's X/Z velocity. */
+void func_020ddcd4(u8 *actor) {
+    s32 movementScale = *(s32 *)data_02160a68.unk00;
+    s32 speed = *(s32 *)(actor + 0x78);
+    s32 scaledSpeed = (s32)(((s64)movementScale * (speed << 12) + 0x800) >> 12);
+    s32 headingIndex = *(u16 *)(actor + 0x92) >> 4;
+    s32 tableIndex = headingIndex * 2;
+    s32 sine = gSinCosTable[tableIndex];
+    s32 cosine = gSinCosTable[tableIndex + 1];
+    s32 velocityX = (s32)(((s64)sine * scaledSpeed + 0x800) >> 12);
+    s32 velocityZ = (s32)(((s64)cosine * scaledSpeed + 0x800) >> 12);
+    *(s32 *)(actor + 0x30) = velocityX;
+    *(s32 *)(actor + 0x38) = velocityZ;
 }
 
 void func_020ddd5c(u8 *arg0) {
