@@ -258,16 +258,17 @@ void func_02089878(void)
     }
 }
 
-void func_0208994c(s32 arg0) {
-    u8 **pp = &data_0216010c;
+/* Set the colors and display the battle item's name and description. */
+void func_0208994c(s32 messageId) {
+    u8 **battleText = &data_0216010c;
     s32 zero = 0;
-    s32 n = 50;
-    s32 v;
-    func_020a8810(*(void **)(*pp + 0x340), 0x18);
-    v = (u16)arg0;
-    func_020895a0(9, 0x12000, 0x86000, n, zero, v, zero, zero, zero);
-    func_020a8810(*(void **)(*pp + 0x2f0), 0x16);
-    func_020895a0(8, 0x14000, 0x98000, n, 1, v, zero, zero, zero);
+    s32 depth = BATTLE_TEXT_DETAIL_DEPTH;
+    s32 itemMessageId;
+    func_020a8810(*(void **)(*battleText + BATTLE_TEXT_NAME_WINDOW), BATTLE_TEXT_ITEM_NAME_COLOR);
+    itemMessageId = (u16)messageId;
+    func_020895a0(BATTLE_TEXT_ITEM_NAME_SLOT, BATTLE_TEXT_NAME_X, BATTLE_TEXT_NAME_Y, depth, zero, itemMessageId, zero, zero, zero);
+    func_020a8810(*(void **)(*battleText + BATTLE_TEXT_DESCRIPTION_WINDOW), BATTLE_TEXT_ITEM_DESCRIPTION_COLOR);
+    func_020895a0(BATTLE_TEXT_ITEM_DESCRIPTION_SLOT, BATTLE_TEXT_DESCRIPTION_X, BATTLE_TEXT_DESCRIPTION_Y, depth, 1, itemMessageId, zero, zero, zero);
 }
 
 #pragma opt_common_subs off
