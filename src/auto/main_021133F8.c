@@ -233,6 +233,7 @@ u32 func_02113834(void) {
     return data_0216bf8c[0];
 }
 
+/* Initialize sound once, register sleep/wake callbacks, and reset playback pools. */
 void func_02113844(void) {
     if (data_0216bf90.unk_0c != 0) {
         return;
