@@ -2,6 +2,17 @@
  * in new headers next to it. */
 #ifndef COMMON_H
 #define COMMON_H
+/* Texture SRT animation dictionaries contain five flag/value track pairs. */
+enum TextureSrtAnimationLayout {
+    TEXTURE_SRT_DICT = 8,
+    TEXTURE_SRT_SCALE_S_TRACK = 0, TEXTURE_SRT_SCALE_T_TRACK = 2,
+    TEXTURE_SRT_ROTATION_TRACK = 4, TEXTURE_SRT_TRANSLATE_S_TRACK = 6,
+    TEXTURE_SRT_TRANSLATE_T_TRACK = 8,
+    TEXTURE_SRT_SCALE_IDENTITY = 1, TEXTURE_SRT_ROTATION_IDENTITY = 2,
+    TEXTURE_SRT_TRANSLATION_IDENTITY = 4,
+    TEXTURE_SRT_PACKED_IDENTITY_ROTATION = 0x10000000,
+    TEXTURE_SRT_UNIT_SCALE = 0x1000
+};
 /* Shared PXI FIFO readiness word in the OS system work area. */
 typedef struct PxiSystemWork {
     unsigned char reserved[0x388];
