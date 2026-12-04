@@ -5,6 +5,13 @@
 enum BattleHudTemplateLayout {
     HUD_TEMPLATE_BYTES = 0x44, HUD_TEMPLATE_LIST = 0x84
 };
+/* Row-list nodes own a sprite group and refer back to the battle turn entry. */
+enum ActorRowNodeLayout {
+    ACTOR_ROW_NODE_SIZE = 0x1c, ACTOR_ROW_NODE_NEXT = 4,
+    ACTOR_ROW_NODE_SPRITE_GROUP = 8, ACTOR_ROW_NODE_TURN_ENTRY = 0xc,
+    ACTOR_ROW_NODE_INDEX = 0x10, ACTOR_ROW_NODE_STATE = 0x14,
+    ACTOR_ROW_NODE_SECONDARY_STATE = 0x15, ACTOR_ROW_NODE_LIST = 0x9c
+};
 enum ActorRowLayout {
     ACTOR_ROW_HEIGHT = 19,
     ACTOR_ROW_KEY_BASE = 500,
