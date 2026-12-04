@@ -1,6 +1,7 @@
 /* 52 functions from 0x020C83F4 to 0x020C93F4 (main), found by ds-decomp. */
 #include "common.h"
 #include "ui_screen_layout.h"
+#include "ui_widget_slices.h"
 typedef UiScrollButtonBinding Row_020c9000;
 typedef UiScrollButtonTable Table_020c9000;
 extern const Table_020c9000 data_0214460c;
@@ -111,16 +112,17 @@ void func_020c8a14(u8 *arg0, s32 arg1) {
     }
 }
 
-void func_020c8a6c(u8 *arg0, s32 arg1, s32 arg2) {
-    u16 i;
-    u32 count = func_020c9c34(*(void **)(arg0 + 0x54));
-    for (i = 0; i < count; i++) {
-        u8 *obj = ui_child_list_get(*(void **)(arg0 + 0x54), i);
-        if (obj != NULL) {
-            ((void (*)(u8 *, s32, s32))(*(void **)(obj + 0x24)))(obj, arg1, arg2);
+/* Apply draw offsets to the widget's content children and slice children. */
+void func_020c8a6c(u8 *widget, s32 offsetX, s32 offsetY) {
+    u16 childIndex;
+    u32 childCount = func_020c9c34(*(void **)(widget + UI_RELATIVE_DEPTH_CHILDREN));
+    for (childIndex = 0; childIndex < childCount; childIndex++) {
+        u8 *child = ui_child_list_get(*(void **)(widget + UI_RELATIVE_DEPTH_CHILDREN), childIndex);
+        if (child != NULL) {
+            ((void (*)(u8 *, s32, s32))(*(void **)(child + UI_WIDGET_SET_DRAW_OFFSET)))(child, offsetX, offsetY);
         }
     }
-    func_020c80ac(arg0, arg1, arg2);
+    func_020c80ac(widget, offsetX, offsetY);
 }
 
 u8 *func_020c8adc(u8 *arg0) {
