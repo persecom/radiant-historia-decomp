@@ -174,28 +174,29 @@ void func_02046594(void) {
 
 extern void func_020466f4(void);
 extern void func_0210c5dc(void *);
+/* Destroy both field overlay widget lists, clear remaining overlays, and free their manager. */
 void func_02046600(void) {
-    u8 *node;
+    u8 *widget;
     if (data_021600b8 == NULL) {
         return;
     }
-    while ((node = *(u8 **)data_021600b8) != NULL) {
-        if (*(u32 *)(node + 0x128) != 0) {
-            *(u32 *)(node + 0x178) += 1;
-            func_020a994c(node + 0x144);
-            func_020a98a0(node + 0x144);
+    while ((widget = *(u8 **)data_021600b8) != NULL) {
+        if (*(u32 *)(widget + FIELD_OVERLAY_WIDGET_TEXT_RESOURCE) != 0) {
+            *(u32 *)(widget + FIELD_OVERLAY_WIDGET_TEXT_REQUEST) += 1;
+            func_020a994c(widget + FIELD_OVERLAY_WIDGET_PRINTER);
+            func_020a98a0(widget + FIELD_OVERLAY_WIDGET_PRINTER);
         }
-        linked_list_remove(data_021600b8, node);
-        func_020f58c0(node);
+        linked_list_remove(data_021600b8, widget);
+        func_020f58c0(widget);
     }
-    while ((node = *(u8 **)(data_021600b8 + 0xc)) != NULL) {
-        if (*(u32 *)(node + 0x128) != 0) {
-            *(u32 *)(node + 0x178) += 1;
-            func_020a994c(node + 0x144);
-            func_020a98a0(node + 0x144);
+    while ((widget = *(u8 **)(data_021600b8 + FIELD_OVERLAY_SECOND_WIDGET_LIST)) != NULL) {
+        if (*(u32 *)(widget + FIELD_OVERLAY_WIDGET_TEXT_RESOURCE) != 0) {
+            *(u32 *)(widget + FIELD_OVERLAY_WIDGET_TEXT_REQUEST) += 1;
+            func_020a994c(widget + FIELD_OVERLAY_WIDGET_PRINTER);
+            func_020a98a0(widget + FIELD_OVERLAY_WIDGET_PRINTER);
         }
-        linked_list_remove(data_021600b8 + 0xc, node);
-        func_020f58c0(node);
+        linked_list_remove(data_021600b8 + FIELD_OVERLAY_SECOND_WIDGET_LIST, widget);
+        func_020f58c0(widget);
     }
     func_020466f4();
     if (data_021600b8 != NULL) {
