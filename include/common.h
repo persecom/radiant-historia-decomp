@@ -2,6 +2,12 @@
  * in new headers next to it. */
 #ifndef COMMON_H
 #define COMMON_H
+/* SVM dispatches six callback slots for each of eight server types. */
+enum SvmServerLayout {
+    SVM_SERVER_TYPE_COUNT = 8, SVM_CALLBACKS_PER_TYPE = 6,
+    SVM_ACTIVE_FLAGS_BYTES = 0x20, SVM_STATE_PAIR_BYTES = 8,
+    SVM_RESET_COUNTER_COUNT = 6, SVM_CALLBACK_TABLE_BYTES = 0x240
+};
 /* Battle AI modes and shared formation-selection scratch fields. */
 enum BattleAiMode {
     BATTLE_AI_ACTION = 1, BATTLE_AI_FORMATION = 2,
