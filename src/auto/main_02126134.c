@@ -599,23 +599,24 @@ void func_02126c98(void *arg0, s32 arg1) {
     *(s32 *)((u8 *)arg0 + 0x20) = func_0212716c((s32)arg0, arg1);
 }
 
-void func_02126cb0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    s32 prev = *(s32 *)((u8 *)arg0 + 0x24);
-    s32 ret;
-    *(s32 *)((u8 *)arg0 + 0x28) = prev;
-    *(s32 *)((u8 *)arg0 + 0x24) = arg1;
-    ret = func_02126f08((s32)arg0, *(s32 *)((u8 *)arg0 + 0x1c), arg1, arg2);
-    *(s32 *)((u8 *)arg0 + 0x10) = arg3;
-    *(s32 *)((u8 *)arg0 + 0x14) = arg4;
-    *(s32 *)((u8 *)arg0 + 4) = ret;
-    *(s32 *)((u8 *)arg0 + 8) = 0;
-    *(s32 *)((u8 *)arg0 + 0xc) = 0;
-    if (arg3 > 0) {
-        *(u8 *)arg0 = 1;
+/* Configure a gain ramp and its delays, invoking the start callback immediately when no delay is needed. */
+void func_02126cb0(void *fader, s32 targetDb10, s32 rampFrames, s32 startDelay, s32 endDelay) {
+    s32 previousTarget = *(s32 *)((u8 *)fader + AUDIO_GAIN_TARGET_DB10);
+    s32 gainStep;
+    *(s32 *)((u8 *)fader + 0x28) = previousTarget;
+    *(s32 *)((u8 *)fader + AUDIO_GAIN_TARGET_DB10) = targetDb10;
+    gainStep = func_02126f08((s32)fader, *(s32 *)((u8 *)fader + AUDIO_GAIN_DB10), targetDb10, rampFrames);
+    *(s32 *)((u8 *)fader + AUDIO_GAIN_START_DELAY) = startDelay;
+    *(s32 *)((u8 *)fader + AUDIO_GAIN_END_DELAY) = endDelay;
+    *(s32 *)((u8 *)fader + AUDIO_GAIN_STEP) = gainStep;
+    *(s32 *)((u8 *)fader + AUDIO_GAIN_TICK) = 0;
+    *(s32 *)((u8 *)fader + AUDIO_GAIN_HOLD_START) = 0;
+    if (startDelay > 0) {
+        *(u8 *)fader = AUDIO_GAIN_WAITING;
         return;
     }
-    *(u8 *)arg0 = 2;
-    func_02127350(arg0);
+    *(u8 *)fader = AUDIO_GAIN_RAMPING;
+    func_02127350(fader);
 }
 
 void func_02126d1c(void *arg0) {
