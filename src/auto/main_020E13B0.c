@@ -3,9 +3,7 @@
 #include "quad_renderer.h"
 #include "battle_search_ui.h"
 
-typedef struct {
-    u16 unk[9];
-} Unk18;
+typedef SolidQuadDescriptor Unk18;
 
 typedef struct {
     u16 unk[10];
