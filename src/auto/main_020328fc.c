@@ -1,5 +1,6 @@
 /* 38 functions from 0x02032488 to 0x020333B8 (main), found by ds-decomp. */
 #include "common.h"
+#include "battle_bounds.h"
 extern void func_020c2694(s32);
 extern void func_020c2734(s32,s32,s32);
 extern void func_020c2870(s32);
@@ -478,44 +479,45 @@ s32 func_020332c8(void *arg0) {
 }
 
 extern u8 *data_02160a6c;
-struct Vec3_020332e8 { s32 x; s32 y; s32 z; } func_020332e8(void) {
-    s32 max_x, min_x, max_y, min_y, max_z, min_z;
-    u8 *node = *(u8 **)(data_02160a6c + 0xb8);
+/* Find the center of the bounding box of the battle scene B8 actor list (must be nonempty). */
+BattleBoundsCenter func_020332e8(void) {
+    s32 maxX, minX, maxY, minY, maxZ, minZ;
+    u8 *actor = *(u8 **)(data_02160a6c + BATTLE_SCENE_ACTORS_B8);
     s32 first = 1;
-    struct Vec3_020332e8 ret;
+    BattleBoundsCenter center;
 
-    while (node != NULL) {
+    while (actor != NULL) {
         if (first != 0) {
-            min_x = max_x = *(s32 *)(node + 0);
-            min_y = max_y = *(s32 *)(node + 4);
-            min_z = max_z = *(s32 *)(node + 8);
+            minX = maxX = *(s32 *)(actor + 0);
+            minY = maxY = *(s32 *)(actor + 4);
+            minZ = maxZ = *(s32 *)(actor + 8);
             first = 0;
         } else {
-            if (*(s32 *)(node + 0) > max_x) {
-                max_x = *(s32 *)(node + 0);
+            if (*(s32 *)(actor + 0) > maxX) {
+                maxX = *(s32 *)(actor + 0);
             }
-            if (*(s32 *)(node + 0) < min_x) {
-                min_x = *(s32 *)(node + 0);
+            if (*(s32 *)(actor + 0) < minX) {
+                minX = *(s32 *)(actor + 0);
             }
-            if (*(s32 *)(node + 4) > max_y) {
-                max_y = *(s32 *)(node + 4);
+            if (*(s32 *)(actor + 4) > maxY) {
+                maxY = *(s32 *)(actor + 4);
             }
-            if (*(s32 *)(node + 4) < min_y) {
-                min_y = *(s32 *)(node + 4);
+            if (*(s32 *)(actor + 4) < minY) {
+                minY = *(s32 *)(actor + 4);
             }
-            if (*(s32 *)(node + 8) > max_z) {
-                max_z = *(s32 *)(node + 8);
+            if (*(s32 *)(actor + 8) > maxZ) {
+                maxZ = *(s32 *)(actor + 8);
             }
-            if (*(s32 *)(node + 8) < min_z) {
-                min_z = *(s32 *)(node + 8);
+            if (*(s32 *)(actor + 8) < minZ) {
+                minZ = *(s32 *)(actor + 8);
             }
         }
-        node = *(u8 **)(node + 0x174);
+        actor = *(u8 **)(actor + BATTLE_ACTOR_NEXT_B8);
     }
 
-    ret.x = (max_x + min_x) >> 1;
-    ret.y = (max_y + min_y) >> 1;
-    ret.z = (max_z + min_z) >> 1;
-    return ret;
+    center.x = (maxX + minX) >> 1;
+    center.y = (maxY + minY) >> 1;
+    center.z = (maxZ + minZ) >> 1;
+    return center;
 }
 
