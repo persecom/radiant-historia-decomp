@@ -175,26 +175,27 @@ void func_0202cbf8(u32 requestedCells, void *targetList) {
     }
 }
 
-u32 func_0202cc74(u32 arg0) {
-    u8 *node;
-    u32 i;
-    u32 ret = 0;
-    for (i = 9; i <= 11; i++) {
-        if (arg0 & (1 << i)) {
-            node = *(u8 **)(data_02160244[2 + i] + 0x10);
-            while (node != NULL) {
-                u8 *obj = *(u8 **)node;
-                if (obj != NULL) {
-                    u8 *p = *(u8 **)(obj + 0x118);
-                    if (*(u32 *)(p + 0x70) != 0) {
-                        ret |= (u16)(1 << (i - 9));
+u32 func_0202cc74(u32 selectedCells) {
+    /* Return bits for cells 9 through 11 containing an actor with nonzero unit field 0x70. */
+    u8 *occupant;
+    u32 cellIndex;
+    u32 occupiedCells = 0;
+    for (cellIndex = 9; cellIndex <= 11; cellIndex++) {
+        if (selectedCells & (1 << cellIndex)) {
+            occupant = *(u8 **)(data_02160244[2 + cellIndex] + BATTLE_CELL_OCCUPANT_LIST);
+            while (occupant != NULL) {
+                u8 *actor = *(u8 **)occupant;
+                if (actor != NULL) {
+                    u8 *unit = *(u8 **)(actor + BATTLE_ACTOR_UNIT);
+                    if (*(u32 *)(unit + 0x70) != 0) {
+                        occupiedCells |= (u16)(1 << (cellIndex - 9));
                     }
                 }
-                node = *(u8 **)(node + 0xc);
+                occupant = *(u8 **)(occupant + BATTLE_OCCUPANT_NEXT);
             }
         }
     }
-    return ret;
+    return occupiedCells;
 }
 
 void func_0202ccec(u32 arg0, void *arg1) {
