@@ -1,5 +1,6 @@
 /* 12 functions from 0x02017F74 to 0x02018C20 (main), found by ds-decomp. */
 #include "common.h"
+#include "integer_string_input.h"
 extern const u16 data_0213eb14[];
 extern const u8 data_0213ea94[];
 
@@ -134,19 +135,21 @@ s32 func_020182e4(const char *str, char **endptr, s32 base) {
  return negative ? -result : result;
 }
 #pragma opt_propagation on
-s32 func_02018378(const char *str, char **endptr, s32 base) {
- u32 result;
- s32 chars_scanned,negative,overflow;
- Input_02018378 isc;
- isc.p=str;isc.n=0;
- result=func_02017f74(base,0x7fffffff,(void *)func_02016c84,&isc,&chars_scanned,&negative,&overflow);
- if(endptr) *endptr=(char *)str+chars_scanned;
- if(overflow || (!negative && result>0x7fffffff) || (negative && result>0x80000000)) {
- result=negative ? (s32)0x80000000 : 0x7fffffff;
- data_02160034=0x22;
- return result;
- }
- return negative ? -result : result;
+/* Parse a signed 32-bit integer and clamp overflow while setting the range error. */
+s32 func_02018378(const char *text, char **endPointer, s32 base) {
+    u32 magnitude;
+    s32 charactersScanned, negative, overflow;
+    IntegerStringInput input;
+    input.cursor = text;
+    input.endOfInput = 0;
+    magnitude = func_02017f74(base, 0x7fffffff, (void *)func_02016c84, &input, &charactersScanned, &negative, &overflow);
+    if (endPointer) *endPointer = (char *)text + charactersScanned;
+    if (overflow || (!negative && magnitude > 0x7fffffff) || (negative && magnitude > 0x80000000)) {
+        magnitude = negative ? (s32)0x80000000 : 0x7fffffff;
+        data_02160034 = INTEGER_RANGE_ERROR;
+        return magnitude;
+    }
+    return negative ? -magnitude : magnitude;
 }
 
 #pragma push
