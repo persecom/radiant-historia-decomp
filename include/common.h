@@ -889,6 +889,10 @@ enum NumericOverlayLayout {
 
 /* Expandable-heap block headers use FR/UD signatures and packed allocation attributes. */
 enum ExpHeapBlockConstants {
+    EXP_HEAP_COMMON_HEADER_SIZE = 0x24,
+    EXP_HEAP_FREE_LIST_TAIL = 4,
+    EXP_HEAP_ALLOCATION_MODE = 0x12,
+    EXP_HEAP_BEST_FIT = 1,
     EXP_HEAP_BLOCK_HEADER_SIZE = 0x10,
     EXP_HEAP_MIN_FREE_REGION = 0x14,
     EXP_HEAP_FREE_SIGNATURE = 0x4652,
