@@ -1,6 +1,7 @@
 /* 52 functions from 0x02008BF4 to 0x02009B24 (main), found by ds-decomp. */
 #include "common.h"
 #include "sound_command_pool.h"
+#include "dma_setup.h"
 extern u8 data_0215d480[];
 extern u8 data_0215e480[];
 extern u32 data_0215ec68[];
@@ -466,17 +467,18 @@ goto outer;
 }
 }
 
-void func_0200942c(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
-    func_02008a28(arg0, ~0u);
-    func_02008ab4(arg0, arg1, arg3, 0x1000000);
-    if (arg3 == 0) {
+/* Wait for the channel to become idle, then receive card data by DMA. */
+void func_0200942c(u32 dmaChannel, u32 sourceAddress, u32 destinationAddress, u32 byteCount) {
+    func_02008a28(dmaChannel, ~0u);
+    func_02008ab4(dmaChannel, sourceAddress, byteCount, DMA_SOURCE_FIXED);
+    if (byteCount == 0) {
         return;
     }
     {
-        volatile u32 *reg = (volatile u32 *)(0x04000000 + 0xb0 + ((arg0 * 3) + 2) * 4);
-        while (*reg & 0x80000000) {
+        volatile u32 *controlRegister = (volatile u32 *)(DMA_IO_REGISTER_BASE + 0xb0 + ((dmaChannel * 3) + 2) * 4);
+        while (*controlRegister & DMA_CONTROL_ENABLE_BUSY) {
         }
-        func_01ff845c(arg0, arg1, arg2, 0xaf000001, 0);
+        func_01ff845c(dmaChannel, sourceAddress, destinationAddress, DMA_CARD_RECEIVE_CONTROL, 0);
     }
 }
 
