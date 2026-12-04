@@ -2496,6 +2496,12 @@ enum BattleFootprintLayout {
 #define DBL_HIGH_EXPONENT_MASK 0x7ff00000
 #define DBL_HIGH_MAGNITUDE_MASK 0x7fffffff
 #define DBL_HIGH_SIGN_FRACTION_MASK 0x800fffff
+/* Runtime classification codes for IEEE-754 floating-point values. */
+enum RuntimeFloatClass {
+    RUNTIME_FP_NAN = 1, RUNTIME_FP_INFINITY = 2, RUNTIME_FP_ZERO = 3,
+    RUNTIME_FP_NORMAL = 4, RUNTIME_FP_SUBNORMAL = 5
+};
+
 enum DoubleScaleConstants {
     DBL_EXPONENT_SHIFT = 20, DBL_EXPONENT_SPECIAL = 0x7ff,
     DBL_EXPONENT_MAX_FINITE = 0x7fe, DBL_SUBNORMAL_SCALE = 54,
