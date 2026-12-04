@@ -229,6 +229,7 @@ u16 func_020c9c34(u8 *arg0) {
 }
 
 s32 func_020c9c3c(void) {
+    /* Fade into the battle entrance, run frames until it finishes, then release the scene. */
     data_02162868 = 0;
     data_0216bf84 = 0;
     func_0210968c(3, -16, 1);
@@ -238,7 +239,7 @@ s32 func_020c9c3c(void) {
     func_0210968c(3, 0, 30);
     func_02109790(3);
     for (;;) {
-        if (*(u32 *)(data_02160234 + 0x90) != 0) {
+        if (*(u32 *)(data_02160234 + BATTLE_ENTRANCE_FINISHED) != 0) {
             break;
         }
         func_0210dc88();
