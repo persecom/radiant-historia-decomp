@@ -2438,6 +2438,13 @@ enum FieldManagerCleanupLayout {
     FIELD_STATE_ACTORS = 0xe8, FIELD_STATE_KEEP_TASKS = 0x7a
 };
 /* Completion also waits for the AI state words and flow byte whose meanings remain unknown. */
+/* Fixed pool used to rank battle actors and effects for drawing. */
+enum BattleDepthPoolLayout {
+    BATTLE_DEPTH_POOL_SIZE = 0x10, BATTLE_DEPTH_POOL_CAPACITY = 64,
+    BATTLE_DEPTH_POOL_ACTIVE_COUNT = 0xc,
+    BATTLE_DEPTH_NODE_SIZE = 0x18, BATTLE_DEPTH_NODE_DEPTH = 8,
+    BATTLE_DEPTH_NODE_OBJECT = 0x10, BATTLE_DEPTH_NODE_RANK = 0xc
+};
 enum BattleBatchCompletionLayout {
     BATTLE_AI_UNK_14 = 0x14, BATTLE_AI_UNK_16 = 0x16,
     BATTLE_FLOW_UNK_7A = 0x7a
