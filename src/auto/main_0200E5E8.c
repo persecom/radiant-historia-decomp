@@ -94,15 +94,16 @@ extern void func_0200893c(u32);
 extern void func_02008998(u32);
 extern s32 func_02002740(void);
 extern void func_02002750(void);
-s32 func_0200e5e8(u32 arg0, u32 arg1) {
-    u32 buf[2];
-    buf[0] = 0x03006000;
-    func_0200e524(buf, 1);
+/* Synchronize power management, turn off the LCD, and send the sleep request parameters. */
+s32 func_0200e5e8(u32 sleepTrigger, u32 keyInterruptData) {
+    u32 commandWords[2];
+    commandWords[0] = 0x03006000;
+    func_0200e524(commandWords, 1);
     while ((func_0200ed20)(0, 2, 0, 1) != 1) {
     }
-    buf[0] = 0x02006200 | (arg0 & 0xff);
-    buf[1] = 0x01010000 | (u16)arg1;
-    func_0200e524(buf, 2);
+    commandWords[0] = 0x02006200 | (sleepTrigger & 0xff);
+    commandWords[1] = 0x01010000 | (u16)keyInterruptData;
+    func_0200e524(commandWords, 2);
     return 0;
 }
 
