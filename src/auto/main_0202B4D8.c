@@ -198,19 +198,20 @@ void func_0202b950(u32 arg0) {
     *(u16 *)data_02160080 |= 1;
 }
 
-void func_0202ba04(u32 arg0) {
-    u16 mask = 0xfffe;
+void func_0202ba04(u32 actor) {
+    /* Evaluate the actor's battle AI with temporary mode flags and cleared scratch fields. */
+    u16 clearPrimaryModeMask = 0xfffe;
     s32 zero = 0;
-    *(u16 *)data_02160080 &= mask;
+    *(u16 *)data_02160080 &= clearPrimaryModeMask;
     *(u16 *)data_02160080 |= 2;
     *(u16 *)data_02160080 |= 0x10;
-    *(u16 *)(data_02160244 + 0xf8) = zero;
+    *(u16 *)(data_02160244 + BATTLE_IDLE_RESET_FIELD_F8) = zero;
     *(u16 *)(data_02160244 + 0xf6) = zero;
-    func_02027004(arg0, zero);
-    *(u16 *)(data_02160244 + 0xf8) = zero;
+    func_02027004(actor, zero);
+    *(u16 *)(data_02160244 + BATTLE_IDLE_RESET_FIELD_F8) = zero;
     *(u16 *)(data_02160244 + 0xf6) = zero;
-    *(u16 *)data_02160080 &= mask - 1;
-    *(u16 *)data_02160080 &= mask - 0xf;
+    *(u16 *)data_02160080 &= clearPrimaryModeMask - 1;
+    *(u16 *)data_02160080 &= clearPrimaryModeMask - 0xf;
     *(u16 *)data_02160080 |= 1;
 }
 
