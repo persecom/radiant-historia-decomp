@@ -2316,7 +2316,8 @@ enum ItemRecordLayout {
     ITEM_CATEGORY_IDS_301_425 = 3,
     ITEM_CATEGORY_IDS_520_620 = 4,
     ITEM_CATEGORY_IDS_701_798 = 5,
-    ITEM_CATEGORY_IDS_801_900 = 6
+    ITEM_CATEGORY_IDS_801_900 = 6,
+    ITEM_CATEGORY_INVALID = 0xff
 };
 typedef struct {
     s32 x;
