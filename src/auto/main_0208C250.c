@@ -268,26 +268,27 @@ void func_0208ce74(void) {
 }
 
 void func_0208cef8(s32 value) {
- Unk14 a=data_021410d0;
- Unk14 b=data_021412d8;
- Unk14 c=data_021412c4;
- s16 i=0;
+ /* Draw frameQuad framed numeric value right-aligned, followed by its unit glyph. */
+ UiTexturedQuadWords frameQuad=data_021410d0;
+ UiTexturedQuadWords labelQuad=data_021412d8;
+ UiTexturedQuadWords digitQuad=data_021412c4;
+ s16 digitIndex=0;
  func_020a3bbc(5);
- a.data[1]=0; a.data[2]=0; a.data[3]=a.data[8]=16; a.data[4]=a.data[9]=14;
- func_021098ac(&a);
- a.data[1]=10; a.data[2]=0; a.data[3]=6; a.data[4]=a.data[9]=14; a.data[5]=(s16)a.data[5]+16; a.data[8]=90;
- func_021098ac(&a);
+ frameQuad.data[UI_QUAD_SOURCE_X]=0; frameQuad.data[UI_QUAD_SOURCE_Y]=0; frameQuad.data[UI_QUAD_WIDTH]=frameQuad.data[UI_QUAD_TEXTURE_WIDTH]=16; frameQuad.data[UI_QUAD_HEIGHT]=frameQuad.data[UI_QUAD_TEXTURE_HEIGHT]=14;
+ func_021098ac(&frameQuad);
+ frameQuad.data[UI_QUAD_SOURCE_X]=10; frameQuad.data[UI_QUAD_SOURCE_Y]=0; frameQuad.data[UI_QUAD_WIDTH]=6; frameQuad.data[UI_QUAD_HEIGHT]=frameQuad.data[UI_QUAD_TEXTURE_HEIGHT]=14; frameQuad.data[UI_QUAD_X]=(s16)frameQuad.data[UI_QUAD_X]+16; frameQuad.data[UI_QUAD_TEXTURE_WIDTH]=90;
+ func_021098ac(&frameQuad);
  func_020a3bbc(27);
- func_021098ac(&b);
+ func_021098ac(&labelQuad);
  func_020a3bbc(28);
  do {
- c.data[1]=(value%10)*8;
- c.data[5]=237-i*8;
- func_021098ac(&c);
+ digitQuad.data[UI_QUAD_SOURCE_X]=(value%10)*8;
+ digitQuad.data[UI_QUAD_X]=237-digitIndex*8;
+ func_021098ac(&digitQuad);
  value/=10;
- i++;
+ digitIndex++;
  } while(value!=0);
- c.data[1]=80; c.data[5]=245;
- func_021098ac(&c);
+ digitQuad.data[UI_QUAD_SOURCE_X]=80; digitQuad.data[UI_QUAD_X]=245;
+ func_021098ac(&digitQuad);
 }
 
