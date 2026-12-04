@@ -1,5 +1,6 @@
 /* 36 functions from 0x0200F244 to 0x020101F8 (main), found by ds-decomp. */
 #include "common.h"
+#include "card_rom_read.h"
 
 extern u32 data_0215f0a0[4];
 extern void func_0200fa74(void *, s32);
@@ -70,22 +71,23 @@ extern void func_0200a674(s32, void *);
 extern void func_0200fedc(u32, u32, u32);
 
 #pragma opt_lifetimes off
-void func_0200fc34(s32 arg0, s32 arg1) {
-    u32 irq = func_02008128();
-    void ***prev = (void ***)&data_0215f660[-8];
-    void **node = *(void ***)&data_0215f640;
-    while (node != NULL) {
-        void (*cb)(void *, s32, s32) = (void (*)(void *, s32, s32))node[2];
-        if (cb != NULL) {
-            cb(node[1], arg0, arg1);
+void func_0200fc34(s32 event, s32 detail) {
+    /* Dispatch card events with interrupts disabled, allowing listeners to unlink themselves. */
+    u32 interruptState = func_02008128();
+    CardEventListener **previousLink = (CardEventListener **)&data_0215f660[-CARD_EVENT_HEAD_WORDS_BEFORE_TRANSFER_BUFFER];
+    CardEventListener *listener = *(CardEventListener **)&data_0215f640;
+    while (listener != NULL) {
+        CardEventCallback callback = listener->callback;
+        if (callback != NULL) {
+            callback(listener->argument, event, detail);
         }
         {
-            void **cur = *prev;
-            if (cur == node) {
-                prev = (void ***)cur;
+            CardEventListener *current = *previousLink;
+            if (current == listener) {
+                previousLink = (CardEventListener **)current;
             }
         }
-        node = *prev;
+        listener = *previousLink;
     }
-    func_0200813c(irq);
+    func_0200813c(interruptState);
 }
