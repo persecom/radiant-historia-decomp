@@ -1,6 +1,7 @@
 /* 15 functions from 0x020C0284 to 0x020C11F4 (main), found by ds-decomp. */
 #include "common.h"
 #include "battle_hit_effect.h"
+#include "actor_motion.h"
 
 typedef struct {
     s16 unk[10];
@@ -106,30 +107,31 @@ s16 func_020c0954(u8 *arg0) {
     return func_02117d80(ret);
 }
 
-s32 func_020c09b0(u8 *arg0, s32 arg1, s32 arg2) {
-    u16 cnt = 0;
-    s32 d;
-    if (func_020dddfc(arg0, arg0 + 0x24, arg1 << 12) != 0) {
-        *(s32 *)(arg0 + 0x30) = 0;
-        *(s32 *)(arg0 + 0x38) = 0;
-        cnt++;
-        if (*(s32 *)(arg0 + 0x34) == 0) {
-            cnt++;
+s32 func_020c09b0(u8 *actor, s32 horizontalTolerance, s32 heightTolerance) {
+    /* Stop motion axes near the destination and otherwise advance by the current velocity. */
+    u16 stoppedAxes = 0;
+    s32 heightDistance;
+    if (func_020dddfc(actor, actor + ACTOR_DESTINATION, horizontalTolerance << 12) != 0) {
+        *(s32 *)(actor + ACTOR_VELOCITY_X) = 0;
+        *(s32 *)(actor + ACTOR_VELOCITY_Z) = 0;
+        stoppedAxes++;
+        if (*(s32 *)(actor + ACTOR_VELOCITY_Y) == 0) {
+            stoppedAxes++;
         }
     }
-    d = (*(s32 *)(arg0 + 0x28) - *(s32 *)(arg0 + 4)) >> 12;
-    if (d < 0) {
-        d = -d;
+    heightDistance = (*(s32 *)(actor + ACTOR_DESTINATION_Y) - *(s32 *)(actor + ACTOR_POSITION_Y)) >> 12;
+    if (heightDistance < 0) {
+        heightDistance = -heightDistance;
     }
-    if (d < arg2) {
-        *(s32 *)(arg0 + 4) = *(s32 *)(arg0 + 0x28);
-        *(s32 *)(arg0 + 0x34) = 0;
-        cnt++;
+    if (heightDistance < heightTolerance) {
+        *(s32 *)(actor + ACTOR_POSITION_Y) = *(s32 *)(actor + ACTOR_DESTINATION_Y);
+        *(s32 *)(actor + ACTOR_VELOCITY_Y) = 0;
+        stoppedAxes++;
     }
-    if (cnt >= 2) {
+    if (stoppedAxes >= 2) {
         return 1;
     }
-    func_020020f8(arg0, arg0 + 0x30, arg0);
+    func_020020f8(actor, actor + ACTOR_VELOCITY_X, actor);
     return 0;
 }
 
