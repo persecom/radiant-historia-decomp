@@ -343,22 +343,23 @@ void func_02134844(u8 *arg0, s32 arg1) {
 }
 
 #pragma opt_propagation off
+/* Reserve a playback channel through the callback or the first unused pool slot. */
 u8 func_02134884(void) {
- volatile u8 result = 0xff;
- void (*cb)(u8 *) = *(void * volatile *)((u8 *)data_021756d8 + 0x2d0);
- if (cb != NULL) cb((u8 *)&result);
- else {
- s32 count = *(s32 *)((u8 *)data_021756d8 + 0x2bc);
- s32 i;
- for(i=0;i<count;i++) {
- if(((u8 *)data_021756d8)[i+0x2c8]==0) {
- ((volatile u8 *)data_021759a0)[i]=1;
- result=((volatile u8 *)data_02175998)[i];
- break;
- }
- }
- }
- return result;
+    volatile u8 channelId = RNA_INVALID_CHANNEL;
+    void (*reserveChannel)(u8 *) = *(void * volatile *)((u8 *)data_021756d8 + 0x2d0);
+    if (reserveChannel != NULL) reserveChannel((u8 *)&channelId);
+    else {
+        s32 channelCount = *(s32 *)((u8 *)data_021756d8 + RNA_POOL_CHANNEL_COUNT);
+        s32 poolSlot;
+        for (poolSlot = 0; poolSlot < channelCount; poolSlot++) {
+            if (((u8 *)data_021756d8)[poolSlot + RNA_POOL_CHANNEL_USED] == 0) {
+                ((volatile u8 *)data_021759a0)[poolSlot] = 1;
+                channelId = ((volatile u8 *)data_02175998)[poolSlot];
+                break;
+            }
+        }
+    }
+    return channelId;
 }
 #pragma opt_propagation on
 /* Create an RNA audio stream and reserve its playback channels. */
