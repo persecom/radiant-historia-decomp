@@ -16,31 +16,31 @@ extern void func_021098ac(void *);
 extern u8 *func_020adda8(void);
 extern void func_020a994c(void *);
 
-void func_020adf34(void **arg0)
+void func_020adf34(void **resources)
 {
-  s32 i;
-  u8 *obj;
-  TextureResourceInitEntry *entry;
-  for (i = 0;; i++)
-  {
-    entry = &data_02150788[i];
-    if ((&data_02150788[i])->textureName == 0)
+    s32 resourceIndex;
+    u8 *resource;
+    TextureResourceInitEntry *entry;
+    /* Load each listed texture and palette, then apply its dimensions and texture format. */
+    for (resourceIndex = 0;; resourceIndex++)
     {
-      return;
+        entry = &data_02150788[resourceIndex];
+        if ((&data_02150788[resourceIndex])->textureName == 0)
+        {
+            return;
+        }
+        resource = func_0203be10(1);
+        if ((&data_02150788[resourceIndex])->paletteName != 0)
+        {
+            func_0203be60(resource, entry->textureName, entry->paletteName);
+        }
+        else
+        {
+            func_0203be60(resource, entry->textureName, entry->textureName);
+        }
+        *((u32 *)(resource + TEXTURE_RESOURCE_WIDTH_SHIFT)) = entry->widthShift;
+        *((u32 *)(resource + TEXTURE_RESOURCE_HEIGHT_SHIFT)) = entry->heightShift;
+        *((u32 *)(resource + TEXTURE_RESOURCE_FORMAT)) = entry->format;
+        resources[resourceIndex] = resource;
     }
-    obj = func_0203be10(1);
-    if ((&data_02150788[i])->paletteName != 0)
-    {
-      func_0203be60(obj, entry->textureName, entry->paletteName);
-    }
-    else
-    {
-      func_0203be60(obj, entry->textureName, entry->textureName);
-    }
-    *((u32 *) (obj + 0x10)) = entry->widthShift;
-    *((u32 *) (obj + 0x14)) = entry->heightShift;
-    *((u32 *) (obj + 0x18)) = entry->format;
-    arg0[i] = obj;
-  }
-
 }
