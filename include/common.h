@@ -1576,6 +1576,8 @@ enum BattleHitResolutionLayout {
 /* Presence of surviving party/enemy actors selects the post-action flow. */
 /* Cell animation controller: 20.12 elapsed time and playback rate, plus sequence and cell bank. */
 /* OAM manager cursor offsets and the software bank's attribute buffer. */
+/* Maximum scanned characters when separating a device prefix from a path. */
+enum DevicePathLimits { DEVICE_PATH_SCAN_LIMIT = 0x129 };
 enum OamManagerLayout {
     OAM_MANAGER_FIRST = 4, OAM_MANAGER_LAST = 6, OAM_MANAGER_CURRENT = 8,
     OAM_MANAGER_BANK_BYTES = 0x540, OAM_MANAGER_ATTRIBUTES = 0x100,
