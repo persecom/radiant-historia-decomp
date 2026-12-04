@@ -73,17 +73,18 @@ void *func_020e84c0(s32 arg0) {
     }
 }
 
-void func_020e8504(s32 arg0) {
-    if (*(u32 *)(data_02160a74 + 0x58) & 0x4000) {
+/* Update party panel states and the optional command label for the current battle turn. */
+void func_020e8504(s32 labelId) {
+    if (*(u32 *)(data_02160a74 + BATTLE_UI_FLAGS) & 0x4000) {
         func_020e26f0(7, 1, 999);
-        func_020e25fc(8, arg0, 1);
+        func_020e25fc(8, labelId, 1);
     } else {
         func_020e26f0(7, 0, 999);
-        func_020e25fc(8, arg0, 0);
-        u8 *q = *(u8 **)(data_02160a74 + 0xa0);
-        u8 *r = *(u8 **)q;
-        u8 *s = *(u8 **)r;
-        func_020e26f0(1 << *(u16 *)(s + 0x90), 3, 999);
+        func_020e25fc(8, labelId, 0);
+        u8 *turn = *(u8 **)(data_02160a74 + BATTLE_UI_CURRENT_TURN);
+        u8 *actorEntry = *(u8 **)turn;
+        u8 *actor = *(u8 **)actorEntry;
+        func_020e26f0(1 << *(u16 *)(actor + BATTLE_COMMAND_ACTOR_ID), 3, 999);
     }
 }
 
