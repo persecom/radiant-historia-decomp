@@ -81,33 +81,34 @@ func_020a9d9c(a,(s16)(b+w),(s16)(a+w),(s16)(b+w));
 func_020a9d9c(a,b,a,(s16)(b+w));
 }
 #pragma opt_propagation on
-void func_020be490(u8 *p,s16 x,s16 y) {
-Unk_020be490 desc=data_02143db8;
-s16 width=30,height=15;
-s32 visible=1,alpha;
-x+=*(s16 *)p;y+=*(s16 *)(p+2);
-func_020a9e38(&x,&y);
-if(*(s8 *)(p+8)<=0)visible=0;
-if(!visible)return;
-func_020a9ebc(&width,&height);
-alpha=*(s8 *)(p+8);
-if(alpha<0 || alpha>31)alpha=0;
-*(volatile u32 *)0x040004a4=(alpha<<16)|0xc0;
-switch(p[4]) {
-case 0:
-func_020a3bbc(11);
-desc.v[0]=1;desc.v[1]=0;desc.v[2]=0;desc.v[3]=64;desc.v[4]=32;
-desc.v[5]=x-width/2;desc.v[6]=y-height/2;desc.v[8]=width;desc.v[9]=height;
-desc.v[7]=*(s16 *)(p+6);
-break;
-case 1:
-func_020a3bbc(11);
-desc.v[0]=1;desc.v[1]=0;desc.v[2]=32;desc.v[3]=64;desc.v[4]=32;
-desc.v[5]=x-width/2;desc.v[6]=y-height/2;desc.v[8]=width;desc.v[9]=height;
-desc.v[7]=*(s16 *)(p+6);
-break;
-}
-func_021098ac(&desc);
+/* Draw a centered, view-scaled marker using its texture variant and fade alpha. */
+void func_020be490(u8 *marker, s16 x, s16 y) {
+    BattleUiTexturedQuad quad = data_02143db8;
+    s16 width = UI_MARKER_WIDTH, height = UI_MARKER_HEIGHT;
+    s32 visible = 1, alpha;
+    x += *(s16 *)marker; y += *(s16 *)(marker + UI_MARKER_Y);
+    func_020a9e38(&x, &y);
+    if (*(s8 *)(marker + UI_MARKER_ALPHA) <= 0) visible = 0;
+    if (!visible) return;
+    func_020a9ebc(&width, &height);
+    alpha = *(s8 *)(marker + UI_MARKER_ALPHA);
+    if (alpha < 0 || alpha > 31) alpha = 0;
+    REG_G3_POLYGON_ATTR = (alpha << 16) | 0xc0;
+    switch (marker[UI_MARKER_VARIANT]) {
+    case 0:
+        func_020a3bbc(UI_MARKER_TEXTURE);
+        quad.v[UI_QUAD_FLAGS]=1; quad.v[UI_QUAD_SOURCE_X]=0; quad.v[UI_QUAD_SOURCE_Y]=0; quad.v[UI_QUAD_WIDTH]=64; quad.v[UI_QUAD_HEIGHT]=32;
+        quad.v[UI_QUAD_X]=x-width/2; quad.v[UI_QUAD_Y]=y-height/2; quad.v[UI_QUAD_TEXTURE_WIDTH]=width; quad.v[UI_QUAD_TEXTURE_HEIGHT]=height;
+        quad.v[UI_QUAD_Z]=*(s16 *)(marker+UI_MARKER_DEPTH);
+        break;
+    case 1:
+        func_020a3bbc(UI_MARKER_TEXTURE);
+        quad.v[UI_QUAD_FLAGS]=1; quad.v[UI_QUAD_SOURCE_X]=0; quad.v[UI_QUAD_SOURCE_Y]=32; quad.v[UI_QUAD_WIDTH]=64; quad.v[UI_QUAD_HEIGHT]=32;
+        quad.v[UI_QUAD_X]=x-width/2; quad.v[UI_QUAD_Y]=y-height/2; quad.v[UI_QUAD_TEXTURE_WIDTH]=width; quad.v[UI_QUAD_TEXTURE_HEIGHT]=height;
+        quad.v[UI_QUAD_Z]=*(s16 *)(marker+UI_MARKER_DEPTH);
+        break;
+    }
+    func_021098ac(&quad);
 }
 
 void func_020be650(void) {
