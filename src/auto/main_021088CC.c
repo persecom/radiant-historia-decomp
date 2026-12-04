@@ -1,7 +1,6 @@
 /* 38 functions from 0x021088CC to 0x021098AC (main), found by ds-decomp. */
 #include "common.h"
-typedef struct { u32 v[24]; } Unk02155AE0;
-extern Unk02155AE0 data_02155ae0;
+extern AdxTrackPathTable data_02155ae0;
 extern char data_02155b40[];
 void func_02005e80(char *, const char *, ...);
 s32 func_02109cf0(char *);
@@ -10,16 +9,6 @@ extern u32 data_02155c3c;
 void *func_0210c518(u32, u32);
 u8 *func_02109b14(u32, s32 *);
 
-typedef struct {
-    u8 unk_00[0x08];
-    u32 unk_08;
-    u32 unk_0c;
-    u8 unk_10[0x08];
-    u8 unk_18[2];
-    s8 unk_1a[2];
-    u8 unk_1c[0x08];
-    u32 unk_24[2];
-} Unk021624F8;
 
 typedef struct {
     u32 unk00;
@@ -28,7 +17,7 @@ typedef struct {
     u32 unk0c;
 } Unk02162544;
 
-extern Unk021624F8 *data_021624f8;
+extern AdxMusicPlayers *data_021624f8;
 extern u32 data_02162504[];
 extern u32 data_02162870;
 typedef struct {
@@ -88,53 +77,53 @@ data_021624f8 = func_0210c594(0x2c, data_02155c3c);
 ((u8 *)data_021624f8)[0x16] = 6;
 ((u8 *)data_021624f8)[0x17] = 7;
 func_02125510(data_021624f8,4,(u8 *)data_021624f8+0x14,func_021088c8);
-data_021624f8->unk_08 = func_021256d4(data_021624f8,2,0);
-func_02125c38(data_021624f8->unk_08,0x3f800000);
-data_021624f8->unk_18[0]=0;
-data_021624f8->unk_0c = func_021256d4(data_021624f8,2,0);
-func_02125c38(data_021624f8->unk_0c,0x3f800000);
-data_021624f8->unk_18[1]=0;
-data_021624f8->unk_1a[0]=-1;
-data_021624f8->unk_1a[1]=-1;
-data_021624f8->unk_24[0]=0;
-data_021624f8->unk_24[1]=0;
+data_021624f8->primary_player = func_021256d4(data_021624f8,2,0);
+func_02125c38(data_021624f8->primary_player,0x3f800000);
+data_021624f8->flags[0]=0;
+data_021624f8->secondary_player = func_021256d4(data_021624f8,2,0);
+func_02125c38(data_021624f8->secondary_player,0x3f800000);
+data_021624f8->flags[1]=0;
+data_021624f8->track_ids[0]=-1;
+data_021624f8->track_ids[1]=-1;
+data_021624f8->volume_bits[0]=0;
+data_021624f8->volume_bits[1]=0;
 }
 
 void func_02108d34(u32,u32);
 void func_021089e8(u32 arg0, s32 arg1, u32 arg2) {
 u32 *ptr = NULL;
-Unk02155AE0 table = data_02155ae0;
+AdxTrackPathTable table = data_02155ae0;
 char name[64];
-if(arg0 == 0) ptr=&data_021624f8->unk_08;
-else if(arg0 == 1) ptr=&data_021624f8->unk_0c;
+if(arg0 == 0) ptr=&data_021624f8->primary_player;
+else if(arg0 == 1) ptr=&data_021624f8->secondary_player;
 if(arg0>=2) return;
 func_02005e80(name,data_02155b40,arg1+1);
 if(!func_02109cf0(name)) return;
 func_02108d34(arg0,0x3f800000);
-if(data_021624f8->unk_18[arg0]&8) {
+if(data_021624f8->flags[arg0]&8) {
 if(arg0 == 0) {
-data_021624f8->unk_08=func_021256d4(data_021624f8,2,0);
-ptr=&data_021624f8->unk_08;
+data_021624f8->primary_player=func_021256d4(data_021624f8,2,0);
+ptr=&data_021624f8->primary_player;
 } else {
-data_021624f8->unk_0c=func_021256d4(data_021624f8,2,0);
-ptr=&data_021624f8->unk_0c;
+data_021624f8->secondary_player=func_021256d4(data_021624f8,2,0);
+ptr=&data_021624f8->secondary_player;
 }
-data_021624f8->unk_18[arg0]&=0xf7;
+data_021624f8->flags[arg0]&=0xf7;
 }
-func_02125af0(*ptr,table.v[arg1]);
-data_021624f8->unk_1a[arg0]=arg1;
-data_021624f8->unk_18[arg0]=0;
-data_021624f8->unk_18[arg0]|=arg2;
-data_021624f8->unk_24[arg0]=0x3f800000;
+func_02125af0(*ptr,table.paths[arg1]);
+data_021624f8->track_ids[arg0]=arg1;
+data_021624f8->flags[arg0]=0;
+data_021624f8->flags[arg0]|=arg2;
+data_021624f8->volume_bits[arg0]=0x3f800000;
 func_02125bd4(*ptr,0);
 }
 
 void func_02108b54(u32 arg0) {
     u32 *ptr = NULL;
     if (arg0 == 0) {
-        ptr = &data_021624f8->unk_08;
+        ptr = &data_021624f8->primary_player;
     } else if (arg0 == 1) {
-        ptr = &data_021624f8->unk_0c;
+        ptr = &data_021624f8->secondary_player;
     }
     if (arg0 >= 2) {
         return;
@@ -142,7 +131,7 @@ void func_02108b54(u32 arg0) {
     if (ptr == NULL) {
         return;
     }
-    if (data_021624f8->unk_18[arg0] & 8) {
+    if (data_021624f8->flags[arg0] & 8) {
         return;
     }
     func_02125b78(*ptr);
@@ -151,9 +140,9 @@ void func_02108b54(u32 arg0) {
 void func_02108bb8(u32 arg0, u32 arg1, u32 arg2) {
     u32 *ptr = NULL;
     if (arg0 == 0) {
-        ptr = &data_021624f8->unk_08;
+        ptr = &data_021624f8->primary_player;
     } else if (arg0 == 1) {
-        ptr = &data_021624f8->unk_0c;
+        ptr = &data_021624f8->secondary_player;
     }
     if (arg0 >= 2) {
         return;
@@ -161,7 +150,7 @@ void func_02108bb8(u32 arg0, u32 arg1, u32 arg2) {
     if (ptr == NULL) {
         return;
     }
-    if (data_021624f8->unk_18[arg0] & 8) {
+    if (data_021624f8->flags[arg0] & 8) {
         return;
     }
     func_02125d00(*ptr, arg1, arg2);
@@ -171,9 +160,9 @@ void func_02108bb8(u32 arg0, u32 arg1, u32 arg2) {
 void func_02108c24(u32 arg0, s32 arg1) {
     u32 *ptr = NULL;
     if (arg0 == 0) {
-        ptr = &data_021624f8->unk_08;
+        ptr = &data_021624f8->primary_player;
     } else if (arg0 == 1) {
-        ptr = &data_021624f8->unk_0c;
+        ptr = &data_021624f8->secondary_player;
     }
     if (arg0 >= 2) {
         return;
@@ -181,24 +170,24 @@ void func_02108c24(u32 arg0, s32 arg1) {
     if (ptr == NULL) {
         return;
     }
-    if (data_021624f8->unk_18[arg0] & 8) {
+    if (data_021624f8->flags[arg0] & 8) {
         return;
     }
     if (arg1 == 0) {
         func_02125bd4(*ptr, 1);
-        data_021624f8->unk_18[arg0] |= 4;
+        data_021624f8->flags[arg0] |= 4;
     } else {
         func_02125bd4(*ptr, 0);
-        data_021624f8->unk_18[arg0] &= 0xfb;
+        data_021624f8->flags[arg0] &= 0xfb;
     }
 }
 
 void func_02108cc8(u32 arg0) {
     u32 *ptr = NULL;
     if (arg0 == 0) {
-        ptr = &data_021624f8->unk_08;
+        ptr = &data_021624f8->primary_player;
     } else if (arg0 == 1) {
-        ptr = &data_021624f8->unk_0c;
+        ptr = &data_021624f8->secondary_player;
     }
     if (arg0 >= 2) {
         return;
@@ -206,10 +195,10 @@ void func_02108cc8(u32 arg0) {
     if (ptr == NULL) {
         return;
     }
-    if (data_021624f8->unk_18[arg0] & 8) {
+    if (data_021624f8->flags[arg0] & 8) {
         return;
     }
-    if (!(data_021624f8->unk_18[arg0] & 4)) {
+    if (!(data_021624f8->flags[arg0] & 4)) {
         return;
     }
     func_02108c24(arg0, 1);
@@ -218,9 +207,9 @@ void func_02108cc8(u32 arg0) {
 void func_02108d34(u32 arg0, u32 arg1) {
     u32 *ptr = NULL;
     if (arg0 == 0) {
-        ptr = &data_021624f8->unk_08;
+        ptr = &data_021624f8->primary_player;
     } else if (arg0 == 1) {
-        ptr = &data_021624f8->unk_0c;
+        ptr = &data_021624f8->secondary_player;
     }
     if (arg0 >= 2) {
         return;
@@ -228,10 +217,10 @@ void func_02108d34(u32 arg0, u32 arg1) {
     if (ptr == NULL) {
         return;
     }
-    if (data_021624f8->unk_18[arg0] & 8) {
+    if (data_021624f8->flags[arg0] & 8) {
         return;
     }
-    data_021624f8->unk_24[arg0] = arg1;
+    data_021624f8->volume_bits[arg0] = arg1;
     func_02125c38(*ptr);
 }
 
@@ -243,7 +232,7 @@ void func_02108da0(u32 arg0, u32 arg1) {
     if (data_021624f8 == NULL) {
         return;
     }
-    v = data_021624f8->unk_1a[arg0];
+    v = data_021624f8->track_ids[arg0];
     if (arg1 == (u32)v || arg1 == 0xff) {
         func_02108c24(arg0, 1);
         return;
@@ -282,8 +271,8 @@ void func_02108ea4(u32 arg0, u32 arg1) {
         return;
     }
     func_02108bb8(arg0, 0, arg1);
-    data_021624f8->unk_1a[arg0] = -1;
-    data_021624f8->unk_24[arg0] = 0;
+    data_021624f8->track_ids[arg0] = -1;
+    data_021624f8->volume_bits[arg0] = 0;
 }
 
 void func_02108eec(u32 arg0, u32 arg1) {
@@ -297,8 +286,8 @@ void func_02108eec(u32 arg0, u32 arg1) {
         }
         func_02108ffc();
     }
-    data_021624f8->unk_1a[arg0] = -1;
-    data_021624f8->unk_24[arg0] = 0;
+    data_021624f8->track_ids[arg0] = -1;
+    data_021624f8->volume_bits[arg0] = 0;
     func_02109264(arg0);
 }
 
@@ -316,11 +305,11 @@ void func_02108f58(u32 arg0) {
 }
 
 static void func_02108ffc(void) {
-    Unk021624F8 *p = data_021624f8;
+    AdxMusicPlayers *p = data_021624f8;
     if (p == NULL) {
         return;
     }
-    if (!(p->unk_18[0] & 1) && !(p->unk_18[1] & 1)) {
+    if (!(p->flags[0] & 1) && !(p->flags[1] & 1)) {
         return;
     }
     *(u64 *)((u8 *)&data_021624f8 + 4) = func_02007904();
@@ -329,22 +318,22 @@ static void func_02108ffc(void) {
 
 void func_02109040(void) {
     u32 i = 0;
-    Unk021624F8 *p;
+    AdxMusicPlayers *p;
     if (func_021090f4(i, 1) == 3) {
         p = data_021624f8;
-        if (p->unk_18[i] & 2) {
-            func_021089e8(i, p->unk_1a[i], 3);
+        if (p->flags[i] & 2) {
+            func_021089e8(i, p->track_ids[i], 3);
         }
     }
     i = 1;
     if (func_021090f4(i, 1) == 3) {
         p = data_021624f8;
-        if (p->unk_18[i] & 2) {
-            func_021089e8(i, p->unk_1a[i], 3);
+        if (p->flags[i] & 2) {
+            func_021089e8(i, p->track_ids[i], 3);
         }
     }
     p = data_021624f8;
-    if (!(p->unk_18[0] & 1) && !(p->unk_18[1] & 1)) {
+    if (!(p->flags[0] & 1) && !(p->flags[1] & 1)) {
         return;
     }
     *(u64 *)((u8 *)&data_021624f8 + 4) = func_02007904();
@@ -358,7 +347,7 @@ void func_021091b4(void) {
     if (data_021624f8 == NULL) {
         return;
     }
-    if ((data_021624f8->unk_18[0] & 1) == 0 && (data_021624f8->unk_18[1] & 1) == 0) {
+    if ((data_021624f8->flags[0] & 1) == 0 && (data_021624f8->flags[1] & 1) == 0) {
         return;
     }
     if (data_02162870 != 1) {
@@ -371,28 +360,28 @@ void func_021091b4(void) {
 extern void func_02125c38(u32);
 extern void func_021089e8(u32, s32, u32);
 s32 func_0210920c(u32 arg0) {
-    return arg0 >= 2 ? -1 : data_021624f8->unk_1a[arg0];
+    return arg0 >= 2 ? -1 : data_021624f8->track_ids[arg0];
 }
 
 s32 func_0210922c(u32 arg0) {
     if (arg0 >= 2) {
         return 1;
     }
-    return *(f32 *)&data_021624f8->unk_24[arg0] < 1.0f;
+    return *(f32 *)&data_021624f8->volume_bits[arg0] < 1.0f;
 }
 
 s32 func_02109264(u32 arg0) {
     u32 *ptr = NULL;
-    if (arg0 >= 2 || (data_021624f8->unk_18[arg0] & 8)) {
+    if (arg0 >= 2 || (data_021624f8->flags[arg0] & 8)) {
         return 0;
     }
     if (arg0 == 0) {
-        ptr = &data_021624f8->unk_08;
+        ptr = &data_021624f8->primary_player;
     } else if (arg0 == 1) {
-        ptr = &data_021624f8->unk_0c;
+        ptr = &data_021624f8->secondary_player;
     }
     func_02125994(*ptr);
-    data_021624f8->unk_18[arg0] |= 8;
+    data_021624f8->flags[arg0] |= 8;
     return 1;
 }
 
@@ -610,14 +599,14 @@ void func_02109884(u32 arg0, u32 arg1) {
 s32 func_021090f4(u32 arg0, s32 arg1) {
     u32 *ptr = NULL;
     if (arg0 == 0) {
-        ptr = &data_021624f8->unk_08;
+        ptr = &data_021624f8->primary_player;
     } else if (arg0 == 1) {
-        ptr = &data_021624f8->unk_0c;
+        ptr = &data_021624f8->secondary_player;
     }
     if (arg0 >= 2 || ptr == NULL) {
         return -1;
     }
-    if (data_021624f8->unk_18[arg0] & 8) {
+    if (data_021624f8->flags[arg0] & 8) {
         return 0;
     }
     switch (func_02125a5c(*ptr)) {
