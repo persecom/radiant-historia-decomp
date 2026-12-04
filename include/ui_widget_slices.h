@@ -3,6 +3,7 @@
 /* Slice widgets own a child list and select horizontal or nine-slice layout. */
 enum UiWidgetSliceLayout {
     UI_WIDGET_SLICE_CHILDREN = 0x4c,
+    UI_WIDGET_SLICE_X = 0x3a, UI_WIDGET_SLICE_Y = 0x3c,
     UI_WIDGET_SLICE_MODE = 0x50,
     UI_WIDGET_SLICE_HORIZONTAL = 1,
     UI_WIDGET_SLICE_NINE = 3,
