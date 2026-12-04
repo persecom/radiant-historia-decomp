@@ -36,33 +36,34 @@ void func_01ff81b8(void) {
 void func_01ff82b4(u32 val,s32 dst,s32 size) { s32 end=dst+size; again: if(dst<end) { *(u32*)dst=val;dst+=4;goto again; } }
 
 extern u32 data_02fffe60;
-void func_01ff8388(u32 arg0, u8 *arg1, s32 arg2) {
-    u32 ctrl = (*(u32 *)0x02fffe60 & ~0x7000000U) | 0xa1000000U;
-    s32 pos = -(s32)(arg0 & 0x1ff);
+/* Read ROM sectors by polling the card bus, copying only the requested word range. */
+void func_01ff8388(u32 romOffset, u8 *destination, s32 byteCount) {
+    u32 control = (*(u32 *)CARD_BOOT_ROMCTRL & ~CARD_ROMCTRL_BLOCK_SIZE_MASK) | CARD_ROMCTRL_READ_512;
+    s32 position = -(s32)(romOffset & CARD_ROM_SECTOR_MASK);
     u32 status;
 
-    while (*(volatile u32 *)0x040001a4 & 0x80000000) {}
-    *(volatile u8 *)0x040001a1 = 0x80;
-    for (arg0 += pos; pos < arg2; arg0 += 0x200) {
-        *(volatile u8 *)0x040001a8 = 0xb7;
-        *(volatile u8 *)0x040001a9 = arg0 >> 24;
-        *(volatile u8 *)0x040001aa = arg0 >> 16;
-        *(volatile u8 *)0x040001ab = arg0 >> 8;
-        *(volatile u8 *)0x040001ac = arg0;
-        *(volatile u8 *)0x040001ad = 0;
-        *(volatile u8 *)0x040001ae = 0;
-        *(volatile u8 *)0x040001af = 0;
-        *(volatile u32 *)0x040001a4 = ctrl;
+    while (*(volatile u32 *)CARD_ROMCTRL_REGISTER & CARD_ROMCTRL_BUSY) {}
+    *(volatile u8 *)CARD_AUXSPICNT_HIGH = CARD_BUS_ENABLE;
+    for (romOffset += position; position < byteCount; romOffset += CARD_ROM_SECTOR_BYTES) {
+        *(volatile u8 *)CARD_COMMAND_REGISTER = CARD_READ_COMMAND;
+        *(volatile u8 *)(CARD_COMMAND_REGISTER + 1) = romOffset >> 24;
+        *(volatile u8 *)(CARD_COMMAND_REGISTER + 2) = romOffset >> 16;
+        *(volatile u8 *)(CARD_COMMAND_REGISTER + 3) = romOffset >> 8;
+        *(volatile u8 *)(CARD_COMMAND_REGISTER + 4) = romOffset;
+        *(volatile u8 *)(CARD_COMMAND_REGISTER + 5) = 0;
+        *(volatile u8 *)(CARD_COMMAND_REGISTER + 6) = 0;
+        *(volatile u8 *)(CARD_COMMAND_REGISTER + 7) = 0;
+        *(volatile u32 *)CARD_ROMCTRL_REGISTER = control;
         do {
-            status = *(volatile u32 *)0x040001a4;
-            if (status & 0x800000) {
-                u32 val = *(volatile u32 *)0x04100010;
-                if (pos >= 0 && pos < arg2) {
-                    *(u32 *)(arg1 + pos) = val;
+            status = *(volatile u32 *)CARD_ROMCTRL_REGISTER;
+            if (status & CARD_ROMCTRL_DATA_READY) {
+                u32 word = *(volatile u32 *)CARD_DATA_REGISTER;
+                if (position >= 0 && position < byteCount) {
+                    *(u32 *)(destination + position) = word;
                 }
-                pos += 4;
+                position += 4;
             }
-        } while (status & 0x80000000);
+        } while (status & CARD_ROMCTRL_BUSY);
     }
 }
 
