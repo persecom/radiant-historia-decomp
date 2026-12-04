@@ -76,44 +76,45 @@ extern UnkEntry_021333b0 data_02174b64[32];
 
 extern void func_0213807c(void);
 extern void func_02132e0c(s8 *);
-void func_02133134(s8 *dst1, s8 *dst2, void *src_ptr) {
-    s8 *src = (s8 *)src_ptr;
-    s32 i;
-    s32 j;
+void func_02133134(s8 *deviceName, s8 *path, void *sourcePath) {
+    /* Split a device prefix from a path and uppercase the device name. */
+    s8 *source = (s8 *)sourcePath;
+    s32 prefixEnd;
+    s32 pathEnd;
 
-    if (src == NULL) {
+    if (source == NULL) {
         return;
     }
 
-    for (i = 0; i < 0x129; i++) {
-        if (src[i] == ':' || src[i] == '\0') {
+    for (prefixEnd = 0; prefixEnd < DEVICE_PATH_SCAN_LIMIT; prefixEnd++) {
+        if (source[prefixEnd] == ':' || source[prefixEnd] == '\0') {
             break;
         }
-        dst1[i] = src[i];
+        deviceName[prefixEnd] = source[prefixEnd];
     }
 
-    if (src[i] == '\0') {
-        dst1[i] = '\0';
-        func_02013858((u8 *)dst2, dst1, func_02016da4(dst1) + 1);
-        dst1[0] = '\0';
+    if (source[prefixEnd] == '\0') {
+        deviceName[prefixEnd] = '\0';
+        func_02013858((u8 *)path, deviceName, func_02016da4(deviceName) + 1);
+        deviceName[0] = '\0';
         return;
     }
 
-    dst1[i] = '\0';
-    i++;
-    if (i == 2) {
-        i = 0;
-        dst1[0] = '\0';
+    deviceName[prefixEnd] = '\0';
+    prefixEnd++;
+    if (prefixEnd == 2) {
+        prefixEnd = 0;
+        deviceName[0] = '\0';
     }
 
-    for (j = i; j < 0x129; j++) {
-        if (src[j] == '\0') {
+    for (pathEnd = prefixEnd; pathEnd < DEVICE_PATH_SCAN_LIMIT; pathEnd++) {
+        if (source[pathEnd] == '\0') {
             break;
         }
-        dst2[j - i] = src[j];
+        path[pathEnd - prefixEnd] = source[pathEnd];
     }
-    dst2[j - i] = '\0';
-    func_02132e0c(dst1);
+    path[pathEnd - prefixEnd] = '\0';
+    func_02132e0c(deviceName);
 }
 
 void func_0213320c(u8 *arg0) {
