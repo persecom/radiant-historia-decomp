@@ -597,20 +597,21 @@ void func_02109884(u32 arg0, u32 arg1) {
         *(u32 *)((u8 *)&data_02162510 + 0x44) = arg1 << 0xc;
     }
 }
-s32 func_021090f4(u32 arg0, s32 arg1) {
-    u32 *ptr = NULL;
-    if (arg0 == 0) {
-        ptr = &data_021624f8->primary_player;
-    } else if (arg0 == 1) {
-        ptr = &data_021624f8->secondary_player;
+/* Query one of the two ADX players, optionally exposing status 3 to the caller. */
+s32 func_021090f4(u32 playerIndex, s32 includeStatus3) {
+    u32 *playerHandle = NULL;
+    if (playerIndex == 0) {
+        playerHandle = &data_021624f8->primary_player;
+    } else if (playerIndex == 1) {
+        playerHandle = &data_021624f8->secondary_player;
     }
-    if (arg0 >= 2 || ptr == NULL) {
+    if (playerIndex >= ADX_MUSIC_PLAYER_COUNT || playerHandle == NULL) {
         return -1;
     }
-    if (data_021624f8->flags[arg0] & 8) {
+    if (data_021624f8->flags[playerIndex] & ADX_MUSIC_PLAYER_RELEASED) {
         return 0;
     }
-    switch (func_02125a5c(*ptr)) {
+    switch (func_02125a5c(*playerHandle)) {
         case 0:
             return 0;
         case 1:
@@ -618,7 +619,7 @@ s32 func_021090f4(u32 arg0, s32 arg1) {
         case 2:
             return 2;
         case 3:
-            if (arg1 == 0) {
+            if (includeStatus3 == 0) {
                 return 0;
             }
             return 3;
