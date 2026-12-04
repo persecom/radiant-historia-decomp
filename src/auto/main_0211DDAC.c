@@ -1,5 +1,6 @@
 /* 13 functions from 0x0211DDAC to 0x0211EA84 (main), found by ds-decomp. */
 #include "common.h"
+#include "sbc_render.h"
 typedef struct {u32 x,y;} Pair_0211e3ec;
 extern u8 data_02170464[];
 extern const u32 data_02144f08[];
@@ -46,54 +47,55 @@ void func_0211de34(u8 *arg0) {
     } while ((*(u32 *)(arg0 + 8) & 0x20) == 0);
 }
 
-void func_0211de7c(void *arg0, void *arg1) {
-    func_02008e68(0, arg0, 0x188);
-    *(u32 *)((u8 *)arg0 + 0xc4) = 1;
-    *(u32 *)((u8 *)arg0 + 8) = 1;
-    if (*(u32 *)((u8 *)arg1 + 0x30) == 0) {
-        u8 *t = *(u8 **)((u8 *)arg1 + 4);
-        *(u32 *)((u8 *)arg0 + 0) = (u32)(t + *(u32 *)(t + 4));
+/* Initialize the model's SBC render state, install its callback, and execute its commands. */
+void func_0211de7c(void *state, void *render_object) {
+    func_02008e68(0, state, SBC_RENDER_STATE_SIZE);
+    ((SbcRenderState *)state)->unk_0xc4 = 1;
+    ((SbcRenderState *)state)->flags = 1;
+    if (*(u32 *)((u8 *)render_object + 0x30) == 0) {
+        u8 *model = *(u8 **)((u8 *)render_object + 4);
+        ((SbcRenderState *)state)->command = (u32)(model + *(u32 *)(model + 4));
     } else {
-        *(u32 *)((u8 *)arg0 + 0) = *(u32 *)((u8 *)arg1 + 0x30);
+        ((SbcRenderState *)state)->command = *(u32 *)((u8 *)render_object + 0x30);
     }
-    *(u32 *)((u8 *)arg0 + 4) = (u32)arg1;
-    *(u32 *)((u8 *)arg0 + 0xd4) = (u32)(*(u8 **)((u8 *)arg1 + 4) ? *(u8 **)((u8 *)arg1 + 4) + 0x40 : 0);
+    ((SbcRenderState *)state)->render_object = (u32)render_object;
+    ((SbcRenderState *)state)->node_info = (u32)(*(u8 **)((u8 *)render_object + 4) ? *(u8 **)((u8 *)render_object + 4) + 0x40 : 0);
     {
-        u32 val;
-        if (*(u8 **)((u8 *)arg1 + 4) != 0 && *(u32 *)(*(u8 **)((u8 *)arg1 + 4) + 8) != 0) {
-            val = (u32)(*(u8 **)((u8 *)arg1 + 4) + *(u32 *)(*(u8 **)((u8 *)arg1 + 4) + 8));
+        u32 resolved_address;
+        if (*(u8 **)((u8 *)render_object + 4) != 0 && *(u32 *)(*(u8 **)((u8 *)render_object + 4) + 8) != 0) {
+            resolved_address = (u32)(*(u8 **)((u8 *)render_object + 4) + *(u32 *)(*(u8 **)((u8 *)render_object + 4) + 8));
         } else {
-            val = 0;
+            resolved_address = 0;
         }
-        *(u32 *)((u8 *)arg0 + 0xd8) = val;
+        ((SbcRenderState *)state)->materials = resolved_address;
     }
     {
-        u32 val;
-        if (*(u8 **)((u8 *)arg1 + 4) != 0 && *(u32 *)(*(u8 **)((u8 *)arg1 + 4) + 0xc) != 0) {
-            val = (u32)(*(u8 **)((u8 *)arg1 + 4) + *(u32 *)(*(u8 **)((u8 *)arg1 + 4) + 0xc));
+        u32 resolved_address;
+        if (*(u8 **)((u8 *)render_object + 4) != 0 && *(u32 *)(*(u8 **)((u8 *)render_object + 4) + 0xc) != 0) {
+            resolved_address = (u32)(*(u8 **)((u8 *)render_object + 4) + *(u32 *)(*(u8 **)((u8 *)render_object + 4) + 0xc));
         } else {
-            val = 0;
+            resolved_address = 0;
         }
-        *(u32 *)((u8 *)arg0 + 0xdc) = val;
+        ((SbcRenderState *)state)->shapes = resolved_address;
     }
-    *(u32 *)((u8 *)arg0 + 0xe8) = data_02155f54[*(u8 *)(*(u8 **)((u8 *)arg1 + 4) + 0x15)];
-    *(u32 *)((u8 *)arg0 + 0xec) = data_02155f48[*(u8 *)(*(u8 **)((u8 *)arg1 + 4) + 0x15)];
-    *(u32 *)((u8 *)arg0 + 0xf0) = data_02155f60[*(u8 *)(*(u8 **)((u8 *)arg1 + 4) + 0x16)];
-    *(u32 *)((u8 *)arg0 + 0xe0) = *(u32 *)(*(u8 **)((u8 *)arg1 + 4) + 0x1c);
-    *(u32 *)((u8 *)arg0 + 0xe4) = *(u32 *)(*(u8 **)((u8 *)arg1 + 4) + 0x20);
-    if (*(u32 *)((u8 *)arg1 + 0x20) != 0 && *(u8 *)((u8 *)arg1 + 0x24) < 0x20) {
-        *(u32 *)((u8 *)arg0 + 0xc + *(u8 *)((u8 *)arg1 + 0x24) * 4) = *(u32 *)((u8 *)arg1 + 0x20);
-        *(u8 *)((u8 *)arg0 + 0x8c + *(u8 *)((u8 *)arg1 + 0x24)) = *(u8 *)((u8 *)arg1 + 0x25);
+    ((SbcRenderState *)state)->get_joint_scale = data_02155f54[*(u8 *)(*(u8 **)((u8 *)render_object + 4) + 0x15)];
+    ((SbcRenderState *)state)->send_joint_srt = data_02155f48[*(u8 *)(*(u8 **)((u8 *)render_object + 4) + 0x15)];
+    ((SbcRenderState *)state)->send_texture_srt = data_02155f60[*(u8 *)(*(u8 **)((u8 *)render_object + 4) + 0x16)];
+    ((SbcRenderState *)state)->position_scale = *(u32 *)(*(u8 **)((u8 *)render_object + 4) + 0x1c);
+    ((SbcRenderState *)state)->inverse_position_scale = *(u32 *)(*(u8 **)((u8 *)render_object + 4) + 0x20);
+    if (*(u32 *)((u8 *)render_object + 0x20) != 0 && *(u8 *)((u8 *)render_object + 0x24) < SBC_CALLBACK_COUNT) {
+        ((SbcRenderState *)state)->callbacks[*(u8 *)((u8 *)render_object + 0x24)] = *(u32 *)((u8 *)render_object + 0x20);
+        ((SbcRenderState *)state)->callback_timing[*(u8 *)((u8 *)render_object + 0x24)] = *(u8 *)((u8 *)render_object + 0x25);
     }
-    if (*(u32 *)((u8 *)arg1 + 0) & 1) *(u32 *)((u8 *)arg0 + 8) |= 0x80;
-    if (*(u32 *)((u8 *)arg1 + 0) & 2) *(u32 *)((u8 *)arg0 + 8) |= 0x100;
-    if (*(u32 *)((u8 *)arg1 + 0) & 4) *(u32 *)((u8 *)arg0 + 8) |= 0x200;
-    if (*(u32 *)((u8 *)arg1 + 0) & 8) *(u32 *)((u8 *)arg0 + 8) |= 0x400;
-    if (*(u32 *)((u8 *)arg1 + 0x28) != 0) {
-        ((void (*)(u8 *))(*(u32 *)((u8 *)arg1 + 0x28)))(arg0);
+    if (*(u32 *)((u8 *)render_object + 0) & 1) ((SbcRenderState *)state)->flags |= SBC_NO_MATERIAL_CACHE;
+    if (*(u32 *)((u8 *)render_object + 0) & 2) ((SbcRenderState *)state)->flags |= SBC_SUPPRESS_GEOMETRY;
+    if (*(u32 *)((u8 *)render_object + 0) & 4) ((SbcRenderState *)state)->flags |= SBC_SKIP_BILLBOARD;
+    if (*(u32 *)((u8 *)render_object + 0) & 8) ((SbcRenderState *)state)->flags |= SBC_SKIP_DRAW;
+    if (*(u32 *)((u8 *)render_object + 0x28) != 0) {
+        ((void (*)(u8 *))(*(u32 *)((u8 *)render_object + 0x28)))(state);
     }
-    func_0211de34(arg0);
-    *(u32 *)((u8 *)arg1 + 0) &= ~1;
+    func_0211de34(state);
+    *(u32 *)((u8 *)render_object + 0) &= ~1;
 }
 
 void func_0211e014(u32 *arg0, u8 *arg1) {
