@@ -9,4 +9,12 @@ enum MfCiFileLayout {
     MF_CI_FILENAME_COPY_LIMIT = 0x12,
     MF_CI_BLOCK_COUNT = 0x0c, MF_CI_POSITION = 0x10
 };
+/* Device names are uppercased before insertion into the fixed CVFS registry. */
+enum CvFsDeviceRegistryLimits {
+    CVFS_DEVICE_CAPACITY = 32, CVFS_DEVICE_NAME_BYTES = 12
+};
+typedef struct CvFsDeviceEntry {
+    void *interface;
+    char name[CVFS_DEVICE_NAME_BYTES];
+} CvFsDeviceEntry;
 #endif
