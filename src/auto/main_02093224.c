@@ -102,30 +102,31 @@ void func_020932a8(u16 id, s16 x, s16 y) {
     }
 }
 
-void func_02093358(u16 id, s16 x, s16 y) {
-    u8 *ptr = (u8 *)func_02093658(id);
-    u8 *node;
-    if (ptr == NULL) {
+void func_02093358(u16 groupId, s16 deltaX, s16 deltaY) {
+    /* Move a sprite group and update each quad's visibility against screen bounds. */
+    u8 *group = (u8 *)func_02093658(groupId);
+    u8 *quad;
+    if (group == NULL) {
         return;
     }
-    *(s16 *)(ptr + 0xc) += x;
-    *(s16 *)(ptr + 0xe) += y;
-    node = *(u8 **)(ptr + 0x20);
-    if (node == NULL) {
+    *(s16 *)(group + UI_SPRITE_GROUP_X) += deltaX;
+    *(s16 *)(group + UI_SPRITE_GROUP_Y) += deltaY;
+    quad = *(u8 **)(group + UI_SPRITE_GROUP_QUADS);
+    if (quad == NULL) {
         return;
     }
     do {
-        *(s32 *)(node + 8) += x;
-        *(s32 *)(node + 0xc) += y;
-        func_020f5114(node, 0);
-        if (*(s32 *)(node + 8) + *(u16 *)(node + 0x40) > 0 && *(s32 *)(node + 8) < 256 &&
-            *(s32 *)(node + 0xc) + *(u16 *)(node + 0x42) > 0 && *(s32 *)(node + 0xc) < 192) {
-            func_020f5114(node, 1);
+        *(s32 *)(quad + UI_GROUP_QUAD_X) += deltaX;
+        *(s32 *)(quad + UI_GROUP_QUAD_Y) += deltaY;
+        func_020f5114(quad, 0);
+        if (*(s32 *)(quad + UI_GROUP_QUAD_X) + *(u16 *)(quad + UI_GROUP_QUAD_WIDTH) > 0 && *(s32 *)(quad + UI_GROUP_QUAD_X) < UI_GROUP_SCREEN_WIDTH &&
+            *(s32 *)(quad + UI_GROUP_QUAD_Y) + *(u16 *)(quad + UI_GROUP_QUAD_HEIGHT) > 0 && *(s32 *)(quad + UI_GROUP_QUAD_Y) < UI_GROUP_SCREEN_HEIGHT) {
+            func_020f5114(quad, 1);
         } else {
-            func_020f5114(node, 0);
+            func_020f5114(quad, 0);
         }
-        node = *(u8 **)(node + 0x50);
-    } while (node != NULL);
+        quad = *(u8 **)(quad + UI_GROUP_QUAD_NEXT);
+    } while (quad != NULL);
 }
 
 void func_020f4f04(void *);
