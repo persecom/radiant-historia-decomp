@@ -1,5 +1,6 @@
 /* 29 functions from 0x0210B7A4 to 0x0210C6E0 (main), found by ds-decomp. */
 #include "common.h"
+#include "model_instance.h"
 extern const s16 gSinCosTable[];
 extern const u32 data_02144b70[];
 extern void func_020010d8(void *);
@@ -172,73 +173,71 @@ extern s32 data_02155c3c;
 extern void *func_0210c594(u32, s32);
 extern void func_02009354(void *, void *);
 #pragma optimization_level 4
-void func_0210ba48(u8 *p, u32 a, u32 b, u32 index) {
-    u32 x;
-    u32 y;
-    struct {
-        u32 compType : 8;
-        u32 destSize : 24;
-    } hdr;
-    void *first;
-    void *tmp;
-    void *second;
-    void *uncomp;
-    void *res;
-    u8 *base;
-    u8 *dict;
+/* Load a model and Huffman-compressed texture resource, then bind their textures. */
+void func_0210ba48(u8 *instance, u32 modelPath, u32 texturePath, u32 modelIndex) {
+    u32 modelFileSize;
+    u32 textureFileSize;
+    NitroCompressionHeader compression;
+    void *modelFile;
+    void *scratch;
+    void *compressedTextureFile;
+    void *textureFile;
+    void *texture;
+    u8 *modelSet;
+    u8 *dictionary;
     u8 *entry;
-    u8 *value;
+    u8 *model;
 
-    tmp = func_0210c594(0x14, data_02155c3c);
+    scratch = func_0210c594(0x14, data_02155c3c);
     data_02155bac = 0;
-    first = func_02109b14(a, &x);
-    second = func_02109b14(b, &y);
+    modelFile = func_02109b14(modelPath, &modelFileSize);
+    compressedTextureFile = func_02109b14(texturePath, &textureFileSize);
     data_02155bac = 1;
 
-    hdr.destSize = *(u32 *)second >> 8;
-    uncomp = func_0210c594(hdr.destSize, data_02155c3c);
-    func_02009354(second, uncomp);
+    compression.size = *(u32 *)compressedTextureFile >> 8;
+    textureFile = func_0210c594(compression.size, data_02155c3c);
+    func_02009354(compressedTextureFile, textureFile);
     func_02108ffc();
-    if (second) {
-        func_0210c5dc(second);
+    if (compressedTextureFile) {
+        func_0210c5dc(compressedTextureFile);
     }
 
-    func_02120828(first);
+    func_02120828(modelFile);
     func_0210e3dc();
     func_02108ffc();
-    func_02120828(uncomp);
+    func_02120828(textureFile);
     func_0210e3dc();
     func_02108ffc();
 
-    base = func_02120f94(first);
-    if (base) {
-        dict = base + 8;
-        if (dict && index < base[9]) {
-            entry = dict + *(u16 *)(base + 14);
-            entry = entry + 4 + *(u16 *)entry * index;
+    modelSet = func_02120f94(modelFile);
+    if (modelSet) {
+        dictionary = modelSet + 8;
+        if (dictionary && modelIndex < modelSet[9]) {
+            entry = dictionary + *(u16 *)(modelSet + 14);
+            entry = entry + 4 + *(u16 *)entry * modelIndex;
         } else {
             entry = 0;
         }
         if (entry) {
-            value = base + *(u32 *)entry;
+            model = modelSet + *(u32 *)entry;
             goto found;
         }
     }
-    value = 0;
+    model = 0;
 found:
-    *(void **)(p + 0x54) = value;
-    res = func_02120fa4(uncomp);
-    *(void **)(p + 0x58) = res;
-    if (res) {
-        func_0211d520(func_02120f94(first), res);
+    *(void **)(instance + 0x54) = model;
+    texture = func_02120fa4(textureFile);
+    *(void **)(instance + 0x58) = texture;
+    if (texture) {
+        func_0211d520(func_02120f94(modelFile), texture);
     }
-    *(void **)(p + 0x118) = first;
-    *(u32 *)(p + 0x11c) = 0;
-    if (uncomp) {
-        func_0210c5dc(uncomp);
+    *(void **)(instance + MODEL_INSTANCE_MODEL_RESOURCE) = modelFile;
+    *(u32 *)(instance + MODEL_INSTANCE_RESOURCE_11C) = 0;
+    if (textureFile) {
+        func_0210c5dc(textureFile);
     }
-    if (tmp) {
-        func_0210c5dc(tmp);
+    if (scratch) {
+        func_0210c5dc(scratch);
     }
 }
 void *func_02109b14(u32, u32 *);
