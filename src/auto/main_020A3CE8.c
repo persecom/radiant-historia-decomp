@@ -28,10 +28,6 @@ typedef struct {
 } UnkPair_021430cc;
 
 typedef CampNumberResources UnkStruct_020a473c;
-#define unk0 textureData
-#define unk4 textureSize
-#define unk8 paletteData
-#define unkc paletteSize
 
 extern UnkPair_021430cc data_021430cc[5];
 extern u32 data_02155c3c;
