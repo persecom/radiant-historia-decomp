@@ -352,33 +352,28 @@ void func_0200a178(u8 *bankData, s32 archiveSlot, u8 *waveArchive) {
     func_02006da8(waveArchive, SOUND_WAVE_ARCHIVE_HEADER_SIZE);
 }
 
-void func_0200a248(u8 *arg0) {
-    struct {
-        u8 pad[0x18];
-        struct {
-            u8 *node;
-            u8 *next;
-        } links[4];
-    } *s = (void *)arg0;
-    s32 i;
+void func_0200a248(u8 *bank) {
+    /* Unlink this bank's four wave archive references and flush the changed links. */
+    SoundBankWaveArchiveSlots *slots = (void *)bank;
+    s32 slotIndex;
     func_0200986c();
-    for (i = 0; i < 4; i++) {
-        u8 *node = s->links[i].node;
-        if (node != NULL) {
-            u8 *cur = *(u8 **)(node + 0x18);
-            u8 *target = (u8 *)&s->links[i];
-            if (target == cur) {
-                *(u8 **)(node + 0x18) = s->links[i].next;
-                func_02006da8(node, 0x3c);
+    for (slotIndex = 0; slotIndex < 4; slotIndex++) {
+        u8 *waveArchive = slots->links[slotIndex].waveArchive;
+        if (waveArchive != NULL) {
+            u8 *currentLink = *(u8 **)(waveArchive + SOUND_WAVE_ARCHIVE_BANK_LINKS);
+            u8 *bankLink = (u8 *)&slots->links[slotIndex];
+            if (bankLink == currentLink) {
+                *(u8 **)(waveArchive + SOUND_WAVE_ARCHIVE_BANK_LINKS) = slots->links[slotIndex].next;
+                func_02006da8(waveArchive, 0x3c);
             } else {
-                while (cur != NULL) {
-                    if (target == *(u8 **)(cur + 4)) {
+                while (currentLink != NULL) {
+                    if (bankLink == *(u8 **)(currentLink + SOUND_BANK_WAVE_LINK_NEXT)) {
                         break;
                     }
-                    cur = *(u8 **)(cur + 4);
+                    currentLink = *(u8 **)(currentLink + SOUND_BANK_WAVE_LINK_NEXT);
                 }
-                *(u8 **)(cur + 4) = s->links[i].next;
-                func_02006da8(cur, 8);
+                *(u8 **)(currentLink + SOUND_BANK_WAVE_LINK_NEXT) = slots->links[slotIndex].next;
+                func_02006da8(currentLink, SOUND_BANK_WAVE_LINK_BYTES);
             }
         }
     }
