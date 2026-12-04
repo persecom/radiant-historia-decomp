@@ -167,14 +167,15 @@ void func_02080c68(void) {
     }
 }
 
+/* Destroy both equipment-menu portraits and clear the displayed character. */
 void func_02080d30(void) {
-    if (*(void **)(data_0216010c + 0x5000 + 0x564)) {
-        func_020ec548(*(void **)(data_0216010c + 0x5000 + 0x564));
-        *(void **)(data_0216010c + 0x5000 + 0x564) = NULL;
-        func_020ec548(*(void **)(data_0216010c + 0x5000 + 0x568));
-        *(void **)(data_0216010c + 0x5000 + 0x568) = NULL;
+    if (*(void **)(data_0216010c + EQUIPMENT_PORTRAIT_LEFT)) {
+        func_020ec548(*(void **)(data_0216010c + EQUIPMENT_PORTRAIT_LEFT));
+        *(void **)(data_0216010c + EQUIPMENT_PORTRAIT_LEFT) = NULL;
+        func_020ec548(*(void **)(data_0216010c + EQUIPMENT_PORTRAIT_RIGHT));
+        *(void **)(data_0216010c + EQUIPMENT_PORTRAIT_RIGHT) = NULL;
     }
-    *(s8 *)(data_0216010c + 0x5000 + 0x56d) = -1;
+    *(s8 *)(data_0216010c + EQUIPMENT_PORTRAIT_CHARACTER) = -1;
 }
 #pragma optimization_level 4
 void func_02080db8(void) {
