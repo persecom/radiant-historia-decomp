@@ -402,40 +402,32 @@ s32 func_020f62f4(s32 arg0, s32 arg1) {
 extern const char data_02152040[], data_02152044[];
 void *func_020f635c(void)
 {
-  u8 *p;
-  char *new_var;
-  char buf[0x40];
-  s32 i;
-  s8 ch;
-  s32 val = 0;
-  p = *((u8 **) (((u8 *) data_021626e8.f0) + 0x10));
-  func_02005e80(buf, data_02152040, func_0210cce4(NULL));
-  new_var = buf;
-  ch = new_var[0];
-  for (i = 0; i < 0x3f; i++)
-  {
-    buf[i] = new_var[i + 1];
-  }
-
-  func_02012590(new_var, data_02152044, &val);
-  switch (ch)
-  {
+    /* Resolve a prefixed script operand to its writable variable storage. */
+    u8 *variables;
+    char *operandText;
+    char text[SCRIPT_LITERAL_BUFFER_SIZE];
+    s32 character;
+    s8 prefix;
+    s32 index = 0;
+    variables = *((u8 **)(((u8 *)data_021626e8.f0) + 0x10));
+    func_02005e80(text, data_02152040, func_0210cce4(NULL));
+    operandText = text;
+    prefix = operandText[0];
+    for (character = 0; character < SCRIPT_LITERAL_SHIFT_COUNT; character++) {
+        text[character] = operandText[character + 1];
+    }
+    func_02012590(operandText, data_02152044, &index);
+    switch (prefix) {
     case 'b':
-      return (p + 0x44) + val;
-
+        return (variables + SCRIPT_OPERAND_BYTES) + index;
     case 'n':
-      return ((u32 *) (p + 0x64)) + val;
-
+        return ((u32 *)(variables + SCRIPT_OPERAND_NUMBERS)) + index;
     case 'l':
-      return ((u32 *) (p + 0xe4)) + val;
-
+        return ((u32 *)(variables + SCRIPT_OPERAND_LONGS)) + index;
     case 'a':
-      return p + 0x124;
-
+        return variables + SCRIPT_OPERAND_ACCUMULATOR;
     default:
-      return NULL;
-
-  }
-
+        return NULL;
+    }
 }
 
