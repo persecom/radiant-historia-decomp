@@ -280,32 +280,33 @@ void func_020a8810(void *,s32);
 void func_020e24bc(void *,s32,s32,u32,s32);
 void func_020e2be4(void *,u16,s32);
 void func_0205a6d4(void) {
-u8 *p=data_02160a74;
+/* Commit the selected action, save its menu selection, and begin target selection. */
+u8 *battleUi=data_02160a74;
 s32 zero=0,one=1;
-u8 *obj=func_020e5630((u8)*(s16 *)(p+0xbc),*(u32 *)(p+0x1c4),zero);
-func_020e580c(**(void ***)(p+0xa0),obj,one);
-*(s16 *)(p+0xb2)=zero;
-*(s16 *)(p+0xce)=zero;
-*(u8 **)(p+0xc0)=obj;
-*(s16 *)(p+0x138)=zero;
-*(u16 *)(p+0x13a)=*(u16 *)(obj+0x20);
-*(s16 *)(p+0x13c)=*(s16 *)(p+0xbc);
-*(u16 *)(*(u8 **)(p+0x110+*(s16 *)(p+0xc8)*4))|=2;
-*(s16 *)(*(u8 **)(p+0x110+*(s16 *)(p+0xc8)*4)+2)=*(s16 *)(p+0xbc);
-*(s16 *)(*(u8 **)(p+0x110+*(s16 *)(p+0xc8)*4)+4)=*(s16 *)(p+0xce);
-*(s16 *)(*(u8 **)(p+0x110+*(s16 *)(p+0xc8)*4)+6)=zero;
-*(u8 **)(*(u8 **)(p+0x110+*(s16 *)(p+0xc8)*4)+8)=obj;
-*(u32 *)(p+0x58)|=0x900;
-*(s16 *)(p+0x13e)=zero;
-*(s16 *)(p+0x140)=one;
-*(s16 *)(p+0x142)=30;
-func_020a8810(*(void **)(*(u8 **)(p+0x7c)+4),19);
-func_020e24bc(*(void **)(p+0x7c),zero,zero,*(u16 *)(obj+0x20),zero);
-*(u16 *)(p+0x19a)=*(u16 *)(p+0x18e);
-*(u16 *)(p+0x180)=*(u16 *)(p+0x182);
+u8 *action=func_020e5630((u8)*(s16 *)(battleUi+BATTLE_UI_SELECTED_COMMAND),*(u32 *)(battleUi+BATTLE_UI_ACTIVE_ACTOR),zero);
+func_020e580c(**(void ***)(battleUi+0xa0),action,one);
+*(s16 *)(battleUi+BATTLE_UI_SELECTION_COLUMN)=zero;
+*(s16 *)(battleUi+BATTLE_UI_SELECTION_ROW)=zero;
+*(u8 **)(battleUi+BATTLE_UI_SELECTED_ACTION)=action;
+*(s16 *)(battleUi+BATTLE_UI_ACTION_ANIMATION)=zero;
+*(u16 *)(battleUi+BATTLE_UI_ACTION_NAME_ID)=*(u16 *)(action+0x20);
+*(s16 *)(battleUi+BATTLE_UI_ACTION_COMMAND)=*(s16 *)(battleUi+BATTLE_UI_SELECTED_COMMAND);
+*(u16 *)(*(u8 **)(battleUi+BATTLE_UI_AUX_RECORDS+*(s16 *)(battleUi+BATTLE_UI_SELECTED_RECORD)*4))|=2;
+*(s16 *)(*(u8 **)(battleUi+BATTLE_UI_AUX_RECORDS+*(s16 *)(battleUi+BATTLE_UI_SELECTED_RECORD)*4)+2)=*(s16 *)(battleUi+BATTLE_UI_SELECTED_COMMAND);
+*(s16 *)(*(u8 **)(battleUi+BATTLE_UI_AUX_RECORDS+*(s16 *)(battleUi+BATTLE_UI_SELECTED_RECORD)*4)+4)=*(s16 *)(battleUi+BATTLE_UI_SELECTION_ROW);
+*(s16 *)(*(u8 **)(battleUi+BATTLE_UI_AUX_RECORDS+*(s16 *)(battleUi+BATTLE_UI_SELECTED_RECORD)*4)+6)=zero;
+*(u8 **)(*(u8 **)(battleUi+BATTLE_UI_AUX_RECORDS+*(s16 *)(battleUi+BATTLE_UI_SELECTED_RECORD)*4)+8)=action;
+*(u32 *)(battleUi+0x58)|=0x900;
+*(s16 *)(battleUi+0x13e)=zero;
+*(s16 *)(battleUi+0x140)=one;
+*(s16 *)(battleUi+0x142)=30;
+func_020a8810(*(void **)(*(u8 **)(battleUi+0x7c)+4),19);
+func_020e24bc(*(void **)(battleUi+0x7c),zero,zero,*(u16 *)(action+0x20),zero);
+*(u16 *)(battleUi+0x19a)=*(u16 *)(battleUi+0x18e);
+*(u16 *)(battleUi+0x180)=*(u16 *)(battleUi+0x182);
 func_020e86c0(10);
-u16 id=*(volatile u16 *)(p+0xbc);
-func_020e2be4(*(void *volatile *)(p+0xa0),id,2);
+u16 commandType=*(volatile u16 *)(battleUi+BATTLE_UI_SELECTED_COMMAND);
+func_020e2be4(*(void *volatile *)(battleUi+0xa0),commandType,2);
 }
 
 void func_0205a810(void) {
