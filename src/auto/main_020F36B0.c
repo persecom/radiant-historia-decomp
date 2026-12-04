@@ -56,7 +56,7 @@ extern Unk_02160c34 data_02160c34;
 
 extern void func_020f4210(void);
 void func_020f36b0(u8 *sprite, s32 tileXOffset, s32 tileYOffset) {
-    /* Offset each frame entry's tile field and align its low tile index to a 16-tile boundary. */
+    /* Adjust each frame entry's tile field using the offset and its low tile index in 16-tile units. */
     s32 frameIndex;
     s32 entryIndex;
     s32 alignedTileIndex;
