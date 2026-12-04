@@ -226,22 +226,23 @@ void *func_0203c0d8(void) {
     return ((void *(*)(u32, void *))func_0210c594)(0x40, data_02155c3c);
 }
 
-void func_0203c0f4(u8 *arg0) {
-    s32 i;
-    if (*(void **)(arg0 + 0x34) == NULL) {
+/* Destroy each selection entry, release the entry array, and reset its count. */
+void func_0203c0f4(u8 *selection) {
+    s32 entryIndex;
+    if (*(void **)(selection + CALLBACK_SELECTION_ENTRIES) == NULL) {
         return;
     }
-    for (i = 0; i < *(u16 *)(arg0 + 0x3c); i++) {
-        u8 *elem = ((u8 **)(*(void **)(arg0 + 0x34)))[i];
-        if (elem != NULL && *(void **)(elem + 0x14) != NULL) {
-            ((void (*)(u8 *))(*(void **)(elem + 0x14)))(elem);
+    for (entryIndex = 0; entryIndex < *(u16 *)(selection + CALLBACK_SELECTION_COUNT); entryIndex++) {
+        u8 *entry = ((u8 **)(*(void **)(selection + CALLBACK_SELECTION_ENTRIES)))[entryIndex];
+        if (entry != NULL && *(void **)(entry + CALLBACK_ENTRY_DESTROY) != NULL) {
+            ((void (*)(u8 *))(*(void **)(entry + CALLBACK_ENTRY_DESTROY)))(entry);
         }
     }
-    if (*(void **)(arg0 + 0x34) != NULL) {
-        func_0210c5dc(*(void **)(arg0 + 0x34));
-        *(void **)(arg0 + 0x34) = NULL;
+    if (*(void **)(selection + CALLBACK_SELECTION_ENTRIES) != NULL) {
+        func_0210c5dc(*(void **)(selection + CALLBACK_SELECTION_ENTRIES));
+        *(void **)(selection + CALLBACK_SELECTION_ENTRIES) = NULL;
     }
-    *(u16 *)(arg0 + 0x3c) = 0;
+    *(u16 *)(selection + CALLBACK_SELECTION_COUNT) = 0;
 }
 
 void func_0203c168(u8 *arg0) {
