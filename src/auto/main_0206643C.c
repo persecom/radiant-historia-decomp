@@ -199,36 +199,37 @@ void func_02066868(void) {
 }
 
 void func_020ea5d4(void *, s32);
+/* Position both marker sprites at the current map zoom and update their visibility. */
 void func_020669e0(s32 enable) {
- u8 *node;
+ u8 *marker;
  s32 x,y;
- if (!enable || !(node=*(u8 **)((*(u8 *volatile *)&data_021600e0[1])+0x10c))) return;
+ if (!enable || !(marker=*(u8 **)((*(u8 *volatile *)&data_021600e0[1])+MAP_MARKER_LIST))) return;
  do {
- u8 *base=(*(u8 *volatile *)&data_021600e0[1]);
- u8 *obj;
+ u8 *view=(*(u8 *volatile *)&data_021600e0[1]);
+ u8 *sprite;
  s32 scale;
- x=*(s32 *)(node+8)>>12;
- y=*(s32 *)(node+12)>>12;
- scale=*(s32 *)(base+0x6c);
- x=(x*scale)/4096;
- y=(y*scale)/4096;
- obj=*(u8 **)node;
- *(s32 *)(obj+0x1c)=(*(s32 *)(base+0x44)+(x-32))<<12;
- *(s32 *)(obj+0x20)=(*(s32 *)((*(u8 *volatile *)&data_021600e0[1])+0x48)+(y+8))<<12;
- *(u32 *)(obj+0x18)|=1;
- if (*(u32 *)((*(u8 *volatile *)&data_021600e0[1])+0x3c)&2) *(u32 *)(obj+0x18)&=~1;
- if (*(s32 *)(obj+4)==7001) {
- if (*(s32 *)((*(u8 *volatile *)&data_021600e0[1])+0x6c)<4096) func_020ea5d4(obj,1);
- else { s32 id=*(s32 *)(obj+8); if(id==101||id==102||id==103||id==105||id==107) func_020ea5d4(obj,0); else func_020ea5d4(obj,1); }
+ x=*(s32 *)(marker+8)>>12;
+ y=*(s32 *)(marker+12)>>12;
+ scale=*(s32 *)(view+MAP_VIEW_SCALE);
+ x=(x*scale)/MAP_MARKER_UNIT_SCALE;
+ y=(y*scale)/MAP_MARKER_UNIT_SCALE;
+ sprite=*(u8 **)marker;
+ *(s32 *)(sprite+MAP_MARKER_SPRITE_X)=(*(s32 *)(view+MAP_VIEW_X)+(x-32))<<12;
+ *(s32 *)(sprite+MAP_MARKER_SPRITE_Y)=(*(s32 *)((*(u8 *volatile *)&data_021600e0[1])+MAP_VIEW_Y)+(y+8))<<12;
+ *(u32 *)(sprite+MAP_MARKER_SPRITE_FLAGS)|=1;
+ if (*(u32 *)((*(u8 *volatile *)&data_021600e0[1])+MAP_VIEW_FLAGS)&2) *(u32 *)(sprite+MAP_MARKER_SPRITE_FLAGS)&=~1;
+ if (*(s32 *)(sprite+4)==MAP_MARKER_SPRITE_RESOURCE) {
+ if (*(s32 *)((*(u8 *volatile *)&data_021600e0[1])+MAP_VIEW_SCALE)<MAP_MARKER_UNIT_SCALE) func_020ea5d4(sprite,1);
+ else { s32 id=*(s32 *)(sprite+8); if(id==101||id==102||id==103||id==105||id==107) func_020ea5d4(sprite,0); else func_020ea5d4(sprite,1); }
  }
- obj=*(u8 **)(node+4);
- *(s32 *)(obj+0x1c)=(*(s32 *)((*(u8 *volatile *)&data_021600e0[1])+0x44)+(x-32))<<12;
- *(s32 *)(obj+0x20)=(*(s32 *)((*(u8 *volatile *)&data_021600e0[1])+0x48)+(y+8))<<12;
- *(u32 *)(obj+0x18)|=1;
- if (*(u32 *)((*(u8 *volatile *)&data_021600e0[1])+0x3c)&2) *(u32 *)(obj+0x18)&=~1;
- if (*(s32 *)(obj+4)==7001 && *(s32 *)((*(u8 *volatile *)&data_021600e0[1])+0x6c)<4096) *(u32 *)(obj+0x18)&=~1;
- node=*(u8 **)(node+0x70);
- } while(node);
+ sprite=*(u8 **)(marker+4);
+ *(s32 *)(sprite+MAP_MARKER_SPRITE_X)=(*(s32 *)((*(u8 *volatile *)&data_021600e0[1])+MAP_VIEW_X)+(x-32))<<12;
+ *(s32 *)(sprite+MAP_MARKER_SPRITE_Y)=(*(s32 *)((*(u8 *volatile *)&data_021600e0[1])+MAP_VIEW_Y)+(y+8))<<12;
+ *(u32 *)(sprite+MAP_MARKER_SPRITE_FLAGS)|=1;
+ if (*(u32 *)((*(u8 *volatile *)&data_021600e0[1])+MAP_VIEW_FLAGS)&2) *(u32 *)(sprite+MAP_MARKER_SPRITE_FLAGS)&=~1;
+ if (*(s32 *)(sprite+4)==MAP_MARKER_SPRITE_RESOURCE && *(s32 *)((*(u8 *volatile *)&data_021600e0[1])+MAP_VIEW_SCALE)<MAP_MARKER_UNIT_SCALE) *(u32 *)(sprite+MAP_MARKER_SPRITE_FLAGS)&=~1;
+ marker=*(u8 **)(marker+MAP_MARKER_NEXT);
+ } while(marker);
 }
 
 void func_02066b7c(u32 arg0, u32 arg1, u32 arg2) {
