@@ -2603,6 +2603,9 @@ enum UiActionFlagOperation {
 };
 typedef struct UiGridOverlayLayout { s16 v[63]; } UiGridOverlayLayout;
 
+/* Actor count accumulated from both battle scene actor lists. */
+enum BattleActorCountLayout { BATTLE_ACTOR_COUNT = 0x7d };
+
 /* Battle scene view state and the actor links traversed when changing views. */
 enum BattleSceneViewLayout {
     BATTLE_VIEW_ACTIVE = 4,
