@@ -698,33 +698,34 @@ s32 func_02009964(s32 flags) {
     return (s32)completedList;
 }
 
-u32 *func_02009a64(s32 arg0) {
-    u32 *cmd;
+/* Allocate a sound command, optionally flushing and waiting for completed lists to free space. */
+u32 *func_02009a64(s32 flags) {
+    u32 *command;
     if (!func_02009f34()) {
         return NULL;
     }
-    cmd = func_02009eec();
-    if (cmd != NULL) {
-        return cmd;
+    command = func_02009eec();
+    if (command != NULL) {
+        return command;
     }
-    if (!(arg0 & 1)) {
+    if (!(flags & SOUND_COMMAND_WAIT)) {
         return NULL;
     }
     if (func_02009e20() > 0) {
         while (func_02009964(0) != 0);
-        cmd = func_02009eec();
-        if (cmd != NULL) {
-            return cmd;
+        command = func_02009eec();
+        if (command != NULL) {
+            return command;
         }
     } else {
-        func_02009b24(1);
+        func_02009b24(SOUND_COMMAND_WAIT);
     }
     func_02009ec4();
     do {
-        func_02009964(1);
-        cmd = func_02009eec();
-    } while (cmd == NULL);
-    return cmd;
+        func_02009964(SOUND_COMMAND_WAIT);
+        command = func_02009eec();
+    } while (command == NULL);
+    return command;
 }
 
 void func_02009aec(u32 *arg0)
