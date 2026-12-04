@@ -32,30 +32,31 @@ extern void func_0211106c(void *);
 extern s32 func_020c7408();
 extern void func_021103a8(void *);
 extern u8 *func_02113834(void);
-void func_02110518(u8 *p) {
-u8 old=p[0x39];
-s32 count=func_020c9c34(*(void **)(p+0x30));
-u16 i;
-u8 *obj;
-for(i=0;i<(u32)count;i++) {
-obj=ui_child_list_get(*(void **)(p+0x30),i);
-if(!((s32 (*)(void *))(*(void **)(obj+0x18)))(obj) && func_020c73d8((u16 *)obj)) p[0x39]=i;
+/* Update the selected tab from widget input and refresh the selection indicator. */
+void func_02110518(u8 *screen) {
+u8 previousSelection=screen[UI_SCREEN_TAB_SELECTION];
+s32 tabCount=func_020c9c34(*(void **)(screen+UI_SCREEN_CHILDREN));
+u16 tabIndex;
+u8 *tab;
+for(tabIndex=0;tabIndex<(u32)tabCount;tabIndex++) {
+tab=ui_child_list_get(*(void **)(screen+UI_SCREEN_CHILDREN),tabIndex);
+if(!((s32 (*)(void *))(*(void **)(tab+0x18)))(tab) && func_020c73d8((u16 *)tab)) screen[UI_SCREEN_TAB_SELECTION]=tabIndex;
 }
-if(data_021626a6&16) {p[0x39]++;p[0x39]%=count;}
+if(data_021626a6&16) {screen[UI_SCREEN_TAB_SELECTION]++;screen[UI_SCREEN_TAB_SELECTION]%=tabCount;}
 if(data_021626a6&32) {
-if(p[0x39]) p[0x39]--;
-else {if(count==0)p[0x39]=0;else p[0x39]=count-1;}
+if(screen[UI_SCREEN_TAB_SELECTION]) screen[UI_SCREEN_TAB_SELECTION]--;
+else {if(tabCount==0)screen[UI_SCREEN_TAB_SELECTION]=0;else screen[UI_SCREEN_TAB_SELECTION]=tabCount-1;}
 }
-obj=ui_child_list_get(*(void **)(p+0x30),p[0x39]);
-if(obj && func_020c7408(obj))p[0x39]=old;
-p[0x76]=old!=p[0x39];
-if(p[0x76]) {
-obj=ui_child_list_get(*(void **)(p+0x30),p[0x39]);
-if(obj) {func_021103a8(obj);func_0210d27c(1);}
+tab=ui_child_list_get(*(void **)(screen+UI_SCREEN_CHILDREN),screen[UI_SCREEN_TAB_SELECTION]);
+if(tab && func_020c7408(tab))screen[UI_SCREEN_TAB_SELECTION]=previousSelection;
+screen[UI_SCREEN_TAB_SELECTION_CHANGED]=previousSelection!=screen[UI_SCREEN_TAB_SELECTION];
+if(screen[UI_SCREEN_TAB_SELECTION_CHANGED]) {
+tab=ui_child_list_get(*(void **)(screen+UI_SCREEN_CHILDREN),screen[UI_SCREEN_TAB_SELECTION]);
+if(tab) {func_021103a8(tab);func_0210d27c(1);}
 }
-obj=ui_child_list_get(*(void **)(p+0x30),p[0x39]);
-if(!obj)return;
-switch(*(u16 *)(obj+0x3e)) {
+tab=ui_child_list_get(*(void **)(screen+UI_SCREEN_CHILDREN),screen[UI_SCREEN_TAB_SELECTION]);
+if(!tab)return;
+switch(*(u16 *)(tab+0x3e)) {
 case 1:case 2:if(func_02113834())func_02113834()[0x90]=1;break;
 case 3:if(func_02113834())func_02113834()[0x90]=4;break;
 case 0:case 4:if(func_02113834())func_02113834()[0x90]=2;break;
