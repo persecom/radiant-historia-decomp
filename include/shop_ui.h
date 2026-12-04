@@ -1,5 +1,12 @@
 #ifndef SHOP_UI_H
 #define SHOP_UI_H
+/* Shop entry/exit brightness transitions and Select-triggered shared-state toggle. */
+enum ShopSessionConstant {
+    SHOP_BOTH_SCREENS = 3, SHOP_FADE_IN_FRAMES = 16,
+    SHOP_FADE_OUT_FRAMES = 1, SHOP_BLACK_BRIGHTNESS = -16,
+    SHOP_SELECT_BUTTON = 4, SHOP_SHARED_TOGGLE = 0x12a,
+    SHOP_SESSION_RETURN = 2
+};
 
 /* Byte offsets in the shop's shared menu records. */
 /* Five visible item names have independent text-rendering work records. */
