@@ -173,19 +173,20 @@ void func_021324a8(void) {
     func_0212f760();
 }
 
+/* Initialize AHX from saved configuration on the first acquire and increment its reference count. */
 void func_021324b4(void) {
-    void *a;
-    void *b;
+    void *configValue;
+    void *configContext;
     data_0215b1cc = data_02145998;
     if (data_021749c4 == 0) {
-        func_0212efe8(&a, &b);
-        ((void (*)(void *, void *))func_02132484)(a, b);
-        func_0212f010(&a, &b);
-        ((void (*)(void *, void *))func_02132490)(a, b);
-        func_02130858(&a, &b);
-        ((void (*)(void *, void *))func_0213249c)(a, b);
-        func_02132b10(&a, &b);
-        ((void (*)(void *, void *))func_021324a8)(a, b);
+        func_0212efe8(&configValue, &configContext);
+        ((AudioInitConfigSetter)func_02132484)(configValue, configContext);
+        func_0212f010(&configValue, &configContext);
+        ((AudioInitConfigSetter)func_02132490)(configValue, configContext);
+        func_02130858(&configValue, &configContext);
+        ((AudioInitConfigSetter)func_0213249c)(configValue, configContext);
+        func_02132b10(&configValue, &configContext);
+        ((AudioInitConfigSetter)func_021324a8)(configValue, configContext);
         func_0212f76c();
     }
     data_021749c4++;
