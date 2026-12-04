@@ -250,13 +250,14 @@ void func_02111828(u8 *list) {
     func_021118bc(list);
 }
 
-void func_021118bc(u8 *arg0) {
-    u16 i;
-    u32 count = func_020c9c34(*(void **)(arg0 + 0x34));
-    for (i = 0; i < count; i++) {
-        u8 *obj = ui_child_list_get(*(void **)(arg0 + 0x34), i);
-        ((void (*)(u8 *, s16))*(void **)(obj + 0x10))(obj, *(s16 *)(arg0 + 0x44));
-        ((void (*)(u8 *, s16))*(void **)(obj + 0x14))(obj, (s16)(i * 0x13 + *(s16 *)(arg0 + 0x46)));
+/* Position visible list rows at a common x coordinate with 19-pixel spacing. */
+void func_021118bc(u8 *list) {
+    u16 rowIndex;
+    u32 rowCount = func_020c9c34(*(void **)(list + UI_LIST_VISIBLE_ROWS));
+    for (rowIndex = 0; rowIndex < rowCount; rowIndex++) {
+        u8 *row = ui_child_list_get(*(void **)(list + UI_LIST_VISIBLE_ROWS), rowIndex);
+        ((void (*)(u8 *, s16))*(void **)(row + UI_CHILD_SET_X))(row, *(s16 *)(list + UI_LIST_POSITION_X));
+        ((void (*)(u8 *, s16))*(void **)(row + UI_CHILD_SET_Y))(row, (s16)(rowIndex * 0x13 + *(s16 *)(list + UI_LIST_POSITION_Y)));
     }
 }
 
