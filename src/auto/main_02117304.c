@@ -548,16 +548,17 @@ extern u8 data_0216ecf4[];
 extern u8 data_0216e774[];
 extern u8 data_0216ecb4[];
 extern u8 data_0216f1f4[];
+/* Hide all sprites and release sprite and affine ownership in all three OAM banks. */
 void func_02117e80(void) {
-    func_02008df0(0xc0, data_0216e374, 0x400);
-    func_02008df0(0xc0, data_0216e8b4, 0x400);
-    func_02008df0(0xc0, data_0216edf4, 0x400);
-    func_02008df0(0xffff, data_0216e274, 0x100);
-    func_02008df0(0xffff, data_0216e7b4, 0x100);
-    func_02008df0(0xffff, data_0216ecf4, 0x100);
-    func_02008df0(0xffff, data_0216e774, 0x40);
-    func_02008df0(0xffff, data_0216ecb4, 0x40);
-    func_02008df0(0xffff, data_0216f1f4, 0x40);
+    func_02008df0(OAM_MANAGER_HIDDEN_FILL, data_0216e374, OAM_MANAGER_ATTRIBUTE_BYTES);
+    func_02008df0(OAM_MANAGER_HIDDEN_FILL, data_0216e8b4, OAM_MANAGER_ATTRIBUTE_BYTES);
+    func_02008df0(OAM_MANAGER_HIDDEN_FILL, data_0216edf4, OAM_MANAGER_ATTRIBUTE_BYTES);
+    func_02008df0(OAM_MANAGER_UNALLOCATED, data_0216e274, OAM_MANAGER_OWNER_BYTES);
+    func_02008df0(OAM_MANAGER_UNALLOCATED, data_0216e7b4, OAM_MANAGER_OWNER_BYTES);
+    func_02008df0(OAM_MANAGER_UNALLOCATED, data_0216ecf4, OAM_MANAGER_OWNER_BYTES);
+    func_02008df0(OAM_MANAGER_UNALLOCATED, data_0216e774, OAM_MANAGER_AFFINE_OWNER_BYTES);
+    func_02008df0(OAM_MANAGER_UNALLOCATED, data_0216ecb4, OAM_MANAGER_AFFINE_OWNER_BYTES);
+    func_02008df0(OAM_MANAGER_UNALLOCATED, data_0216f1f4, OAM_MANAGER_AFFINE_OWNER_BYTES);
 }
 
 #pragma opt_propagation off
