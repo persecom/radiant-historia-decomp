@@ -206,19 +206,23 @@ void func_02055fb8(void) {
     (*(u16 *)(menu + 0x98))++;
 }
 
+/* Draw enabled sliding menu rows with textures reflecting selection and confirmation. */
 void func_02056460(void) {
- u8 i;
- Unk_02056460 buf = data_0213f39c;
- u8 *p = *(u8 **)(data_021600ac + 0x3a8);
- *(volatile u32 *)0x040004a4 = 0x1f00c0;
- for (i=0;i<4;i++) {
-  if (p[3+i] != 0) {
-   if(p[2]==i) {if(p[1]==3) func_020a3bbc(3); else func_020a3bbc(2);} else func_020a3bbc(1);
-   buf.field[5]=*(s32 *)(p+8+i*4)>>12;
-   buf.field[6]=194-(4-i)*25;
-   func_021098ac(&buf);
-  }
- }
+    u8 row;
+    MenuRowQuad quad = data_0213f39c;
+    u8 *menu = *(u8 **)(data_021600ac + MENU_ROW_STATE_PTR);
+    *(volatile u32 *)QUAD_GX_POLYGON_ATTR = MENU_ROW_POLYGON_ATTR;
+    for (row = 0; row < MENU_ROW_COUNT; row++) {
+        if (menu[MENU_ROW_ENABLED + row] != 0) {
+            if (menu[MENU_ROW_SELECTED] == row) {
+                if (menu[MENU_ROW_PHASE] == MENU_ROW_CONFIRMING) func_020a3bbc(MENU_ROW_TEXTURE_CONFIRMED);
+                else func_020a3bbc(MENU_ROW_TEXTURE_SELECTED);
+            } else func_020a3bbc(MENU_ROW_TEXTURE_NORMAL);
+            quad.field[QUAD_DESC_POSITION_X] = *(s32 *)(menu + MENU_ROW_X + row * 4) >> 12;
+            quad.field[QUAD_DESC_POSITION_Y] = MENU_ROW_BOTTOM - (MENU_ROW_COUNT - row) * MENU_ROW_SPACING;
+            func_021098ac(&quad);
+        }
+    }
 }
 
 extern u8 *data_021600ac;
