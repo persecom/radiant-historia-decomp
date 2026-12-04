@@ -378,47 +378,32 @@ void *func_02116c10(void *expHeap, void *freeBlock, void *allocation, s32 size, 
     return allocation;
 }
 #pragma pop
-void* func_02116d7c(void* heap, u32 size, s32 alignment)
-{
-    typedef struct Block {
-        u16 signature;
-        u16 attribute;
-        u32 blockSize;
-        struct Block* prev;
-        struct Block* next;
-    } Block;
-
-    u8* expHeap = (u8*)heap + 0x24;
-    const BOOL allocFirst = (u16)(*(u16*)(expHeap + 0x12) & 1) == 0;
-
-    Block* block = NULL;
-    Block* found = NULL;
-    u32 foundSize = 0xFFFFFFFF;
-    void* foundMem = NULL;
-
+/* Allocate from the heap head using first-fit or best-fit free-block selection. */
+void *func_02116d7c(void *heap, u32 size, s32 alignment) {
+    u8 *expHeap = (u8 *)heap + 0x24;
+    const BOOL allocateFirstFit = (u16)(*(u16 *)(expHeap + 0x12) & 1) == 0;
+    ExpHeapFreeBlock *freeBlock = NULL;
+    ExpHeapFreeBlock *selectedBlock = NULL;
+    u32 selectedSize = 0xFFFFFFFF;
+    void *selectedMemory = NULL;
     alignment -= 1;
-
-    for (block = *(Block**)expHeap; block != NULL; block = block->next) {
-        void* const mem = (void*)(block + 1);
-        void* const aligned = (void*)((alignment + (u32)mem) & ~alignment);
-        const u32 offset = (u32)aligned - (u32)mem;
-
-        if (block->blockSize >= size + offset && foundSize > block->blockSize) {
-            found = block;
-            foundSize = block->blockSize;
-            foundMem = aligned;
-
-            if (allocFirst || foundSize == size) {
+    for (freeBlock = *(ExpHeapFreeBlock **)expHeap; freeBlock != NULL; freeBlock = freeBlock->next) {
+        void *const memory = (void *)(freeBlock + 1);
+        void *const alignedMemory = (void *)((alignment + (u32)memory) & ~alignment);
+        const u32 alignmentGap = (u32)alignedMemory - (u32)memory;
+        if (freeBlock->blockSize >= size + alignmentGap && selectedSize > freeBlock->blockSize) {
+            selectedBlock = freeBlock;
+            selectedSize = freeBlock->blockSize;
+            selectedMemory = alignedMemory;
+            if (allocateFirstFit || selectedSize == size) {
                 break;
             }
         }
     }
-
-    if (found == NULL) {
+    if (selectedBlock == NULL) {
         return NULL;
     }
-
-    return func_02116c10(expHeap, found, foundMem, size, 0);
+    return func_02116c10(expHeap, selectedBlock, selectedMemory, size, 0);
 }
 
 void *func_02116e30(void *heap, u32 size, s32 alignment)
