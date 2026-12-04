@@ -150,16 +150,17 @@ s32 func_020d2af4(s32 fadeIndex, s32 alphaStep, s8 alphaLimit, u8 colorSelection
     return 0;
 }
 
-void func_020d2b78(UnkA *a, UnkB *b, s32 c, s32 d) {
-    s32 idx = c >> 4;
-    a->unk18 = a->unk0;
-    a->unk1c = a->unk4;
-    a->unk20 = a->unk8;
-    a->unk24 = b->unk1a8 + d * gSinCosTable[idx * 2 + 1];
-    a->unk28 = b->unk1ac;
-    a->unk2c = b->unk1b0 + d * gSinCosTable[idx * 2];
-    a->unk92 = func_020ddcb0(a, &a->unk24);
-    func_020ddd8c(a);
+void func_020d2b78(BattleActorRadialMotion *actor, BattleActorFormationAnchor *anchor, s32 angle, s32 radius) {
+    /* Save the movement start and aim at a radial offset from the formation anchor. */
+    s32 angleIndex = angle >> 4;
+    actor->startX = actor->x;
+    actor->startY = actor->y;
+    actor->startZ = actor->z;
+    actor->destinationX = anchor->x + radius * gSinCosTable[angleIndex * 2 + 1];
+    actor->destinationY = anchor->y;
+    actor->destinationZ = anchor->z + radius * gSinCosTable[angleIndex * 2];
+    actor->heading = func_020ddcb0(actor, &actor->destinationX);
+    func_020ddd8c(actor);
 }
 
 void func_020d2bf0(UnkA *a, Unk_020895a0 *b, s32 c, s32 d) {
