@@ -1437,6 +1437,15 @@ enum CharacterGraphicsTarget {
     CHARACTER_GRAPHICS_SUB_OBJ = 2
 };
 
+/* Sprite groups own a list of screen-space quads, each with pixel bounds. */
+enum UiSpriteGroupQuadLayout {
+    UI_SPRITE_GROUP_QUADS = 0x20,
+    UI_GROUP_QUAD_X = 8, UI_GROUP_QUAD_Y = 0xc,
+    UI_GROUP_QUAD_WIDTH = 0x40, UI_GROUP_QUAD_HEIGHT = 0x42,
+    UI_GROUP_QUAD_NEXT = 0x50,
+    UI_GROUP_SCREEN_WIDTH = 256, UI_GROUP_SCREEN_HEIGHT = 192
+};
+
 /* Action overlays attach tagged sprites to the UI entry's sprite group. */
 enum ActionOverlayLayout {
     ACTION_OVERLAY_GROUP = 8, ACTION_OVERLAY_FLAGS = 0x16,
