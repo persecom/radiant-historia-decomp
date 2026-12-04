@@ -396,19 +396,20 @@ BOOL func_020f250c(void *arg0, s32 arg1, s32 arg2, void *arg3) {
     return func_020f2104(arg0, arg1, arg2, arg3) != 0;
 }
 
-BOOL func_020f2524(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
-    void **r4 = func_0210c594(8, data_02155c3c);
+/* Replace the active graphics pair, load its character and palette resources, and register it. */
+BOOL func_020f2524(s32 characterName, s32 paletteName, s32 uploadMode, s32 characterPatchList, void *palettePatchList) {
+    void **resources = func_0210c594(GRAPHICS_RESOURCE_PAIR_BYTES, data_02155c3c);
     func_0210a4a0();
     func_020f4870();
-    r4[0] = func_0210a4cc();
-    if (!func_020f24f4(r4[0], arg0, arg2, arg3)) {
+    resources[GRAPHICS_RESOURCE_PAIR_CHARACTER] = func_0210a4cc();
+    if (!func_020f24f4(resources[GRAPHICS_RESOURCE_PAIR_CHARACTER], characterName, uploadMode, characterPatchList)) {
         return 0;
     }
-    r4[1] = func_0210a7b4();
-    if (!func_020f250c(r4[1], arg1, arg2, arg4)) {
+    resources[GRAPHICS_RESOURCE_PAIR_PALETTE] = func_0210a7b4();
+    if (!func_020f250c(resources[GRAPHICS_RESOURCE_PAIR_PALETTE], paletteName, uploadMode, palettePatchList)) {
         return 0;
     }
-    func_020f4860(r4);
+    func_020f4860(resources);
     return 1;
 }
 
