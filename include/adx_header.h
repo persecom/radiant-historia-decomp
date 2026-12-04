@@ -1,5 +1,11 @@
 #ifndef ADX_HEADER_H
 #define ADX_HEADER_H
+
+/* ADXT filename playback retains a copy and passes the requested range to its reader. */
+enum AdxtFilenamePlaybackLayout {
+    ADXT_FILENAME_READER = 0x94, ADXT_FILENAME_BUFFER = 0xac,
+    ADXT_ACTIVE_FILENAME = 0xb0, ADXT_FILENAME_BUFFER_BYTES = 0x100
+};
 /* ADX loop metadata is big endian; version 4 inserts twelve bytes before it. */
 /* Four-byte copies preserve the two halfwords in each decoded loop field. */
 typedef struct AdxLoopFieldPair { u16 low, high; } AdxLoopFieldPair;
