@@ -237,36 +237,37 @@ break;
 return code;
 }
 
-u16 func_020a932c(u8 **p) {
-s32 c;
-if (*p == 0) return 0xff00;
-for (;;) {
-c = *(*p)++;
-if (c < 0xfd || c == 0xfe || ((u32)(c - 0xfa) <= 2)) {
-switch(c) {
-case 0xfe: c = *(*p)++ | 0x100; break;
-case 0xfc: c = *(*p)++ | 0x200; break;
-case 0xfb: c = *(*p)++ | 0x300; break;
-case 0xfa: c = *(*p)++ | 0x400; break;
-}
-break;
-}
-if(c == 0xff) continue;
-c = *(*p)++ | ((u16)c << 8);
-if(c >= 0xfd10 && c <= 0xfd13) {
-p[1] = *p;
-switch(c) {
-case 0xfd10: *p = data_02160078+0x12; break;
-case 0xfd11: *p = data_02160204+2; break;
-case 0xfd12: *p = data_02160204+0x22; break;
-case 0xfd13: *p = data_02160204+0x42; break;
-}
-continue;
-}
-if (c == 0xfd14) c = 0xfd14;
-else if (c == 0xfd00) c = 0xfd00;
-break;
-}
-return c;
+/* Decode the next glyph/control code, expanding saved and runtime name references. */
+u16 func_020a932c(u8 **textCursor) {
+    s32 code;
+    if (*textCursor == 0) return TEXT_CODE_END;
+    for (;;) {
+        code = *(*textCursor)++;
+        if (code < TEXT_BYTE_CONTROL || code == TEXT_BANK1_PREFIX || ((u32)(code - TEXT_BANK4_PREFIX) <= 2)) {
+            switch(code) {
+            case TEXT_BANK1_PREFIX: code = *(*textCursor)++ | 0x100; break;
+            case TEXT_BANK2_PREFIX: code = *(*textCursor)++ | 0x200; break;
+            case TEXT_BANK3_PREFIX: code = *(*textCursor)++ | 0x300; break;
+            case TEXT_BANK4_PREFIX: code = *(*textCursor)++ | 0x400; break;
+            }
+            break;
+        }
+        if(code == TEXT_BYTE_END) continue;
+        code = *(*textCursor)++ | ((u16)code << 8);
+        if(code >= TEXT_INSERT_SAVE_NAME && code <= TEXT_INSERT_NAME_2) {
+            textCursor[1] = *textCursor;
+            switch(code) {
+            case TEXT_INSERT_SAVE_NAME: *textCursor = data_02160078+TEXT_SAVE_NAME_OFFSET; break;
+            case TEXT_INSERT_NAME_0: *textCursor = data_02160204+TEXT_NAME_0_OFFSET; break;
+            case TEXT_INSERT_NAME_1: *textCursor = data_02160204+TEXT_NAME_1_OFFSET; break;
+            case TEXT_INSERT_NAME_2: *textCursor = data_02160204+TEXT_NAME_2_OFFSET; break;
+            }
+            continue;
+        }
+        if (code == 0xfd14) code = 0xfd14;
+        else if (code == 0xfd00) code = 0xfd00;
+        break;
+    }
+    return code;
 }
 
