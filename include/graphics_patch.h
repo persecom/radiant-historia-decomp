@@ -10,6 +10,16 @@ enum GraphicsPatchLayout {
     GRAPHICS_PATCH_WIDTH = 0x108, GRAPHICS_PATCH_HEIGHT = 0x10a,
     GRAPHICS_PATCH_BITMAP = 0x10c, GRAPHICS_PATCH_NEXT = 0x118
 };
+/* NCLR palette patches reuse the region descriptor's Y fields as bank indices. */
+enum PalettePatchLayout {
+    PALETTE_PATCH_DATA = 0xc,
+    PALETTE_PATCH_DEST_BANK = 0x102,
+    PALETTE_PATCH_SOURCE_BANK = 0x106,
+    PALETTE_PATCH_NEXT = 0x118,
+    PALETTE_PATCH_BANK_BYTES = 0x20,
+    PALETTE_PATCH_MAX_BANK = 0xf,
+    PALETTE_PATCH_PATH_BYTES = 0x100
+};
 enum GraphicsPatchFormat {
     GRAPHICS_PATCH_FORMAT_4BPP = 3, GRAPHICS_PATCH_FORMAT_8BPP = 4
 };
