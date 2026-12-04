@@ -118,29 +118,30 @@ void func_02004d70(s32 bankMask) {
 }
 
 #pragma optimization_level 2
-void func_02004ee8(s32 arg0) {
-    data_0215cd60[0] = (data_0215cd60[0] | data_0215cd60[5]) & ~arg0;
-    data_0215cd60[5] = arg0;
-    switch (arg0) {
+void func_02004ee8(s32 bankMask) {
+    /* Assign texture palette banks and return released banks to LCDC. */
+    data_0215cd60[VRAM_ALLOCATION_LCDC] = (data_0215cd60[VRAM_ALLOCATION_LCDC] | data_0215cd60[VRAM_ALLOCATION_TEXTURE_PALETTE]) & ~bankMask;
+    data_0215cd60[VRAM_ALLOCATION_TEXTURE_PALETTE] = bankMask;
+    switch (bankMask) {
     case 0:
         break;
-    case 0x40:
-        *(volatile u8 *)0x04000246 = 0x83;
+    case VRAM_BANK_G:
+        *(volatile u8 *)VRAM_CONTROL_G = VRAM_TEXTURE_SLOT_0;
         break;
-    case 0x60:
-        *(volatile u8 *)0x04000246 = 0x8b;
-    case 0x20:
-        *(volatile u8 *)0x04000245 = 0x83;
+    case VRAM_BANK_FG:
+        *(volatile u8 *)VRAM_CONTROL_G = VRAM_TEXTURE_SLOT_1;
+    case VRAM_BANK_F:
+        *(volatile u8 *)VRAM_CONTROL_F = VRAM_TEXTURE_SLOT_0;
         break;
-    case 0x70:
-        *(volatile u8 *)0x04000246 = 0x9b;
-    case 0x30:
-        *(volatile u8 *)0x04000245 = 0x93;
-    case 0x10:
-        *(volatile u8 *)0x04000244 = 0x83;
+    case VRAM_BANK_E | VRAM_BANK_F | VRAM_BANK_G:
+        *(volatile u8 *)VRAM_CONTROL_G = VRAM_TEXTURE_SLOT_3;
+    case VRAM_BANK_E | VRAM_BANK_F:
+        *(volatile u8 *)VRAM_CONTROL_F = VRAM_TEXTURE_SLOT_2;
+    case VRAM_BANK_E:
+        *(volatile u8 *)VRAM_CONTROL_E = VRAM_TEXTURE_SLOT_0;
         break;
     }
-    func_02004810(data_0215cd60[0]);
+    func_02004810(data_0215cd60[VRAM_ALLOCATION_LCDC]);
 }
 #pragma optimization_level 4
 void func_02004fc4(s32 bankMask) {
