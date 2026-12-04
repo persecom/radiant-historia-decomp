@@ -277,21 +277,22 @@ s32 func_020136d0(s32 arg0, ...) {
     return (args[1] & 0x80000000) != 0;
 }
 
-s32 func_020136ec(s32 arg0, ...) {
-    u32 hi = ((u32 *)&arg0)[1];
-    switch (hi & 0x7ff00000) {
-        case 0x7ff00000:
-            if ((hi & 0x000fffff) || ((u32 *)&arg0)[0]) {
-                return 1;
+/* Classify the binary64 argument from its two ABI words, ignoring the sign bit. */
+s32 func_020136ec(s32 valueLowWord, ...) {
+    u32 highWord = ((u32 *)&valueLowWord)[1];
+    switch (highWord & DBL_HIGH_EXPONENT_MASK) {
+        case DOUBLE_HIGH_INFINITY:
+            if ((highWord & DOUBLE_HIGH_FRACTION_MASK) || ((u32 *)&valueLowWord)[0]) {
+                return RUNTIME_FP_NAN;
             }
-            return 2;
+            return RUNTIME_FP_INFINITY;
         case 0:
-            if ((hi & 0x000fffff) || ((u32 *)&arg0)[0]) {
-                return 5;
+            if ((highWord & DOUBLE_HIGH_FRACTION_MASK) || ((u32 *)&valueLowWord)[0]) {
+                return RUNTIME_FP_SUBNORMAL;
             }
-            return 3;
+            return RUNTIME_FP_ZERO;
         default:
-            return 4;
+            return RUNTIME_FP_NORMAL;
     }
 }
 
