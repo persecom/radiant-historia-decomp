@@ -103,12 +103,13 @@ void func_02003ff8(void) {
     }
 }
 
-void func_02004084(void *arg0, u32 arg1, u32 arg2) {
-    u32 dst = data_0215cd24[4] + arg1 - data_0215cd24[3];
+void func_02004084(void *source, u32 paletteOffset, u32 byteCount) {
+    u32 destination = data_0215cd24[BG_EXT_UPLOAD_LCDC_BASE] + paletteOffset - data_0215cd24[BG_EXT_UPLOAD_LOGICAL_OFFSET];
+    /* Upload main BG extended palette data through its temporary LCDC mapping. */
     if (data_02145ba4 != -1) {
-        func_02008840(data_02145ba4, arg0, dst, arg2, 0, 0, 1);
+        func_02008840(data_02145ba4, source, destination, byteCount, 0, 0, 1);
     } else {
-        func_02008e38(arg0, dst, arg2);
+        func_02008e38(source, destination, byteCount);
     }
 }
 
