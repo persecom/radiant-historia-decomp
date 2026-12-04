@@ -186,28 +186,29 @@ void func_02111708(void *arg0) {
     }
 }
 
-void func_02111728(void *arg0) {
-    u8 *p = (u8 *)arg0;
-    if (*(void **)(p + 0x30) != NULL) {
-        func_020c9940(*(void **)(p + 0x30));
-        if (*(void **)(p + 0x30) != NULL) {
-            func_0210c5dc(*(void **)(p + 0x30));
-            *(void **)(p + 0x30) = NULL;
+/* Destroy the list's child containers and scroll widget, then free its entries. */
+void func_02111728(void *listObject) {
+    u8 *list = (u8 *)listObject;
+    if (*(void **)(list + UI_LIST_CHILDREN) != NULL) {
+        func_020c9940(*(void **)(list + UI_LIST_CHILDREN));
+        if (*(void **)(list + UI_LIST_CHILDREN) != NULL) {
+            func_0210c5dc(*(void **)(list + UI_LIST_CHILDREN));
+            *(void **)(list + UI_LIST_CHILDREN) = NULL;
         }
-        *(void **)(p + 0x30) = NULL;
+        *(void **)(list + UI_LIST_CHILDREN) = NULL;
     }
-    if (*(u8 **)(p + 0x6c) != NULL) {
-        (*(void (**)(void *))(*(u8 **)(p + 0x6c) + 4))(*(void **)(p + 0x6c));
+    if (*(u8 **)(list + UI_LIST_SCROLL_WIDGET) != NULL) {
+        (*(void (**)(void *))(*(u8 **)(list + UI_LIST_SCROLL_WIDGET) + 4))(*(void **)(list + UI_LIST_SCROLL_WIDGET));
     }
-    if (*(void **)(p + 0x34) != NULL) {
-        func_020c9940(*(void **)(p + 0x34));
-        if (*(void **)(p + 0x34) != NULL) {
-            func_0210c5dc(*(void **)(p + 0x34));
-            *(void **)(p + 0x34) = NULL;
+    if (*(void **)(list + UI_LIST_VISIBLE_ROWS) != NULL) {
+        func_020c9940(*(void **)(list + UI_LIST_VISIBLE_ROWS));
+        if (*(void **)(list + UI_LIST_VISIBLE_ROWS) != NULL) {
+            func_0210c5dc(*(void **)(list + UI_LIST_VISIBLE_ROWS));
+            *(void **)(list + UI_LIST_VISIBLE_ROWS) = NULL;
         }
-        *(void **)(p + 0x34) = NULL;
+        *(void **)(list + UI_LIST_VISIBLE_ROWS) = NULL;
     }
-    func_02111ccc(p);
+    func_02111ccc(list);
 }
 
 extern void func_020c9b64(void *);
