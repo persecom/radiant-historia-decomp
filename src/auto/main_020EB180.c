@@ -73,15 +73,16 @@ void func_020eb180(u32 arg0, s32 arg1) {
  }
 }
 #pragma pop
-void func_020eb344(s32 arg0, s32 arg1) {
-    if (arg0 == 0) {
+void func_020eb344(s32 allocationMode, s32 secondaryTaskEnabled) {
+    /* Release graphics allocation keys, unregister tasks and free their shared state. */
+    if (allocationMode == 0) {
         data_02156154(*(void **)data_02160aa4);
     }
-    data_02156154(*(void **)(data_02160aa4 + 8));
-    data_02156154(*(void **)(data_02160aa4 + 0x10));
-    func_0210dba0(data_02160aa4 + 0x1c);
-    if (arg1 == 1) {
-        func_0210dbe8(data_02160aa4 + 0x30);
+    data_02156154(*(void **)(data_02160aa4 + GRAPHICS_RESOURCE_SECOND_KEY));
+    data_02156154(*(void **)(data_02160aa4 + GRAPHICS_RESOURCE_THIRD_KEY));
+    func_0210dba0(data_02160aa4 + GRAPHICS_RESOURCE_PRIMARY_TASK);
+    if (secondaryTaskEnabled == 1) {
+        func_0210dbe8(data_02160aa4 + GRAPHICS_RESOURCE_SECONDARY_TASK);
     }
     if (data_02160aa4 != NULL) {
         func_0210c5dc(data_02160aa4);
