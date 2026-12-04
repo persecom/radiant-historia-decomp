@@ -15,6 +15,17 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Encoded text has four extended glyph banks and one level of substituted text. */
+enum EncodedTextConstants {
+    TEXT_CODE_END = 0xff00, TEXT_BYTE_END = 0xff,
+    TEXT_BYTE_CONTROL = 0xfd, TEXT_BANK1_PREFIX = 0xfe,
+    TEXT_BANK2_PREFIX = 0xfc, TEXT_BANK3_PREFIX = 0xfb, TEXT_BANK4_PREFIX = 0xfa,
+    TEXT_INSERT_SAVE_NAME = 0xfd10, TEXT_INSERT_NAME_0 = 0xfd11,
+    TEXT_INSERT_NAME_1 = 0xfd12, TEXT_INSERT_NAME_2 = 0xfd13,
+    TEXT_SAVE_NAME_OFFSET = 0x12, TEXT_NAME_0_OFFSET = 2,
+    TEXT_NAME_1_OFFSET = 0x22, TEXT_NAME_2_OFFSET = 0x42
+};
+
 /* Map marker nodes contain two sprites and fixed-point map coordinates. */
 enum MapMarkerLayout {
     MAP_MARKER_LIST = 0x10c, MAP_MARKER_NEXT = 0x70,
