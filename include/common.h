@@ -2,6 +2,16 @@
  * in new headers next to it. */
 #ifndef COMMON_H
 #define COMMON_H
+/* Shared PXI FIFO readiness word in the OS system work area. */
+typedef struct PxiSystemWork {
+    unsigned char reserved[0x388];
+    unsigned int callbackReady;
+} PxiSystemWork;
+enum PxiFifoInitConstant {
+    PXI_FIFO_TAG_COUNT = 32, PXI_FIFO_INIT_CONTROL = 0xc408,
+    PXI_FIFO_RECV_IRQ = 0x40000, PXI_SYNC_INPUT_MASK = 0xf,
+    PXI_SYNC_OUTPUT_SHIFT = 8, PXI_SYNC_POLL_TIMEOUT = 1000
+};
 /* Text-widget hit rectangle and the three outcomes of touch tracking. */
 enum TextWidgetHitLayout {
     TEXT_WIDGET_DRAWABLE = 0x30, TEXT_WIDGET_HIT_X = 0x3a,
