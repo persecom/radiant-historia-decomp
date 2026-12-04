@@ -143,18 +143,19 @@ store_z:
  }
 }
 
-s32 func_02064aac(s32 *rect) {
-    TouchData_02064aac tp = data_02162908;
-    if (tp.touch == 1) {
-        s32 y = tp.y;
-        s32 x = tp.x;
-        s32 hit;
-        if (x >= rect[0] && x <= rect[2] && y >= rect[1] && y <= rect[3]) {
-            hit = 1;
+s32 func_02064aac(s32 *rectangle) {
+    /* Test whether the current touch lies inside the inclusive screen rectangle. */
+    ScreenTouchSample sample = data_02162908;
+    if (sample.touch == TP_TOUCH_ON) {
+        s32 touchY = sample.y;
+        s32 touchX = sample.x;
+        s32 inside;
+        if (touchX >= rectangle[TOUCH_RECT_LEFT] && touchX <= rectangle[TOUCH_RECT_RIGHT] && touchY >= rectangle[TOUCH_RECT_TOP] && touchY <= rectangle[TOUCH_RECT_BOTTOM]) {
+            inside = 1;
         } else {
-            hit = 0;
+            inside = 0;
         }
-        if (hit) {
+        if (inside) {
             return 1;
         }
     }
