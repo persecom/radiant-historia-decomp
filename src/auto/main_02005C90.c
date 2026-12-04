@@ -34,27 +34,28 @@ extern u16 func_020081e0(void);
 extern u32 data_0213e508[];
 extern u8 data_0215ce10[];
 void func_02006780(void *);
-s32 func_02005c90(u16 arg0, void *arg1, void (*arg2)(void), BOOL arg3) {
-    u32 r5;
-    s32 r4;
-    if (arg3) {
-        r5 = func_02008154();
+/* Try to acquire a lock word with IRQs (and optionally FIQs) masked, then record its owner. */
+s32 func_02005c90(u16 lockID, void *lockWord, void (*onAcquire)(void), BOOL maskFiq) {
+    u32 savedInterruptMask;
+    s32 previousLock;
+    if (maskFiq) {
+        savedInterruptMask = func_02008154();
     } else {
-        r5 = func_02008128();
+        savedInterruptMask = func_02008128();
     }
-    r4 = func_02009148(arg0, arg1);
-    if (r4 == 0) {
-        if (arg2 != NULL) {
-            arg2();
+    previousLock = func_02009148(lockID, lockWord);
+    if (previousLock == 0) {
+        if (onAcquire != NULL) {
+            onAcquire();
         }
-        *(u16 *)((u8 *)arg1 + 4) = arg0;
+        *(u16 *)((u8 *)lockWord + OS_LOCK_WORD_OWNER_OFFSET) = lockID;
     }
-    if (arg3) {
-        func_02008168(r5);
+    if (maskFiq) {
+        func_02008168(savedInterruptMask);
     } else {
-        func_0200813c(r5);
+        func_0200813c(savedInterruptMask);
     }
-    return r4;
+    return previousLock;
 }
 
 s32 func_02005cfc(u16 arg0, void *arg1, void *arg2) {
