@@ -3,14 +3,10 @@
 #ifndef COMMON_H
 #define COMMON_H
 
-/* Joint scalar tracks store flags followed by a byte offset into the animation. */
-enum JointScalarTrackEncoding {
+/* Joint scalar track words: encoding flags, then byte offset into the animation. */
+enum JointScalarTrackLayout {
     JOINT_TRACK_FLAGS_WORD = 0,
-    JOINT_TRACK_DATA_OFFSET_WORD = 1,
-    JOINT_TRACK_STEP_MASK = 0xc0000000,
-    JOINT_TRACK_STEP_TWO = 0x40000000,
-    JOINT_TRACK_VALUE_S16 = 0x20000000,
-    JOINT_TRACK_LAST_FRAME_MASK = 0x1fff0000
+    JOINT_TRACK_DATA_OFFSET_WORD = 1
 };
 
 /* Battle object transitions compare the incoming objects with the previously tracked list. */
