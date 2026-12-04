@@ -311,21 +311,22 @@ s32 func_02089ae4(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
   return !(!ret);
 }
 
-s32 func_02089b38(Unk_02089b38 *arg0, Unk_02089b38 *arg1)
+/* Compare inventory entries by ascending CSV display order. */
+s32 func_02089b38(InventorySortEntry *left, InventorySortEntry *right)
 {
-  Unk_02089b38 a;
-  int new_var;
-  s16 new_var2;
-  Unk_02089b38 b;
-  a = *arg0;
-  b = *arg1;
-  new_var2 = a.field_2a;
-  if (a.field_2a < b.field_2a)
+  InventorySortEntry leftEntry;
+  int isGreater;
+  s16 leftOrder;
+  InventorySortEntry rightEntry;
+  leftEntry = *left;
+  rightEntry = *right;
+  leftOrder = leftEntry.sortOrder;
+  if (leftEntry.sortOrder < rightEntry.sortOrder)
   {
     return -1;
   }
-  new_var = new_var2 > b.field_2a;
-  if (new_var)
+  isGreater = leftOrder > rightEntry.sortOrder;
+  if (isGreater)
   {
     return 1;
   }
