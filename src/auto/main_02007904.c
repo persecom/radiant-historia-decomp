@@ -1,5 +1,6 @@
 /* 73 functions from 0x02006C38 to 0x02007C2C (main), found by ds-decomp. */
 #include "common.h"
+#include "thread_scheduler.h"
 
 extern void func_02006e48(void);
 extern void func_0200a56c(void);
