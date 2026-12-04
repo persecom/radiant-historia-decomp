@@ -147,22 +147,23 @@ void *func_02046f90(u16 modelId, u16 instanceId) {
     return actor;
 }
 
-void func_020471b8(Obj_02046e30 *obj, u32 arg1) {
-    if (arg1 == 2000) {
+/* Allocate and load the actor's model resource according to its model-ID range. */
+void func_020471b8(Obj_02046e30 *actor, u32 modelId) {
+    if (modelId == FIELD_MODEL_RESOURCELESS) {
         return;
     }
-    if (arg1 != 0 && arg1 < 700) {
-        void *r6 = func_020eca60();
-        func_020ecd10(r6, arg1, &gFieldMgr->unk_a0);
-        obj->unk_108 = r6;
-    } else if (arg1 > 5000 && arg1 < 6000) {
-        void *r6 = func_020eca60();
-        func_020ecac8(r6, arg1);
-        obj->unk_108 = r6;
-    } else if (arg1 > 1000 && arg1 < 5000 && arg1 != 2000) {
-        void *r4 = func_020eca60();
-        func_020ecd10(r4, arg1, &gFieldMgr->unk_a0);
-        obj->unk_108 = r4;
+    if (modelId != 0 && modelId < FIELD_MODEL_STANDARD_END) {
+        void *modelResource = func_020eca60();
+        func_020ecd10(modelResource, modelId, &gFieldMgr->unk_a0);
+        actor->unk_108 = modelResource;
+    } else if (modelId > FIELD_MODEL_SPECIAL_BASE && modelId < FIELD_MODEL_SPECIAL_END) {
+        void *modelResource = func_020eca60();
+        func_020ecac8(modelResource, modelId);
+        actor->unk_108 = modelResource;
+    } else if (modelId > FIELD_MODEL_EXTENDED_BASE && modelId < FIELD_MODEL_SPECIAL_BASE && modelId != FIELD_MODEL_RESOURCELESS) {
+        void *modelResource = func_020eca60();
+        func_020ecd10(modelResource, modelId, &gFieldMgr->unk_a0);
+        actor->unk_108 = modelResource;
     }
 }
 
