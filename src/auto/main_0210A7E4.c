@@ -159,22 +159,23 @@ void func_0210aa14(void *arg0) {
     }
 }
 
-void *func_0210aa5c(void *arg0, s32 arg1, s32 arg2) {
-    void *p;
-    p = func_02109b14(arg1, arg2);
-    if (p != NULL) {
-        if (func_02109f84(p) == 0) {
-            if (func_021178d4(p, arg0) == 0) {
-                if (p != NULL) {
-                    func_0210c5dc(p);
-                    p = NULL;
+void *func_0210aa5c(void *screenDataOut, s32 fileName, s32 sizeOut) {
+    /* Load screen graphics, unpacking a new file or returning its cached screen block. */
+    void *file;
+    file = func_02109b14(fileName, sizeOut);
+    if (file != NULL) {
+        if (func_02109f84(file) == 0) {
+            if (func_021178d4(file, screenDataOut) == 0) {
+                if (file != NULL) {
+                    func_0210c5dc(file);
+                    file = NULL;
                 }
             }
         } else {
-            *(void **)arg0 = (u8 *)func_02117904(p, 0x4e534352) + 8;
+            *(void **)screenDataOut = (u8 *)func_02117904(file, NITRO_SCREEN_BLOCK_SIGNATURE) + NITRO_RESOURCE_BLOCK_HEADER_BYTES;
         }
     }
-    return p;
+    return file;
 }
 
 void *func_0210aad0(void *characterDataOut, s32 fileName, s32 sizeOut) {
