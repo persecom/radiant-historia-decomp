@@ -85,25 +85,26 @@ void *func_02126134(u32 unused, void *configData) {
     return (void *)workSize;
 }
 
-void func_02126330(void *arg0) {
-    s32 i;
-    if (!func_0212646c(arg0)) {
+void func_02126330(void *player) {
+    /* Update automatic fading and each sound between the player's update callbacks. */
+    s32 soundIndex;
+    if (!func_0212646c(player)) {
         return;
     }
-    if (*(void (**)(void *))((u8 *)arg0 + 0x80) != NULL) {
-        (*(void (**)(void *))((u8 *)arg0 + 0x80))(*(void **)((u8 *)arg0 + 0x84));
+    if (*(void (**)(void *))((u8 *)player + ACSV_SOUND_PRE_UPDATE_CALLBACK) != NULL) {
+        (*(void (**)(void *))((u8 *)player + ACSV_SOUND_PRE_UPDATE_CALLBACK))(*(void **)((u8 *)player + ACSV_SOUND_PRE_UPDATE_ARGUMENT));
     }
-    if (func_021265b4(*(void **)((u8 *)arg0 + 0x10))) {
-        func_021265dc(*(void **)((u8 *)arg0 + 0x10));
+    if (func_021265b4(*(void **)((u8 *)player + ACSV_SOUND_FADE_CONTROLLER))) {
+        func_021265dc(*(void **)((u8 *)player + ACSV_SOUND_FADE_CONTROLLER));
     }
-    for (i = 0; i < 4; i++) {
-        void *item = ((void **)arg0)[i];
-        if (item != NULL) {
-            func_021263ac(arg0, item);
+    for (soundIndex = 0; soundIndex < ACSV_AUTO_FADE_PLAYER_COUNT; soundIndex++) {
+        void *sound = ((void **)player)[soundIndex];
+        if (sound != NULL) {
+            func_021263ac(player, sound);
         }
     }
-    if (*(void (**)(void *))((u8 *)arg0 + 0x88) != NULL) {
-        (*(void (**)(void *))((u8 *)arg0 + 0x88))(*(void **)((u8 *)arg0 + 0x8c));
+    if (*(void (**)(void *))((u8 *)player + ACSV_SOUND_POST_UPDATE_CALLBACK) != NULL) {
+        (*(void (**)(void *))((u8 *)player + ACSV_SOUND_POST_UPDATE_CALLBACK))(*(void **)((u8 *)player + ACSV_SOUND_POST_UPDATE_ARGUMENT));
     }
 }
 
