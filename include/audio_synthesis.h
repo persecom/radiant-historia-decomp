@@ -38,6 +38,6 @@ enum AudioSynthesisWorkspaceLayout {
     AUDIO_SYNTHESIS_ALIGNMENT_MASK = 0x1f
 };
 
-#include "cri_error.h"
+
 
 #endif
