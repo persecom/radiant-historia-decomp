@@ -144,26 +144,27 @@ s16 func_02029130(u8 *actor, u8 *parser) {
     return -1;
 }
 
-s32 func_020295f0(u8 *arg0, u8 *arg1) {
-    s32 zero = 0;
-    s16 a = func_02092994(arg1, zero);
-    s16 w1 = func_02092994(arg1, zero);
-    s16 b = func_02092994(arg1, zero);
-    s16 w2 = func_02092994(arg1, zero);
-    s16 c = func_02092994(arg1, zero);
-    s16 w3 = func_02092994(arg1, zero);
-    s16 sum = (w1 + w2) + w3;
+/* Read three value/weight pairs and return a weighted random value, or -1. */
+s32 func_020295f0(u8 *actor, u8 *parser) {
+    s32 defaultValue = 0;
+    s16 firstValue = func_02092994(parser, defaultValue);
+    s16 firstWeight = func_02092994(parser, defaultValue);
+    s16 secondValue = func_02092994(parser, defaultValue);
+    s16 secondWeight = func_02092994(parser, defaultValue);
+    s16 thirdValue = func_02092994(parser, defaultValue);
+    s16 thirdWeight = func_02092994(parser, defaultValue);
+    s16 totalWeight = (firstWeight + secondWeight) + thirdWeight;
     s16 roll;
-    if (sum > 0) {
-        roll = RandomRange_020295f0(sum) + 1;
-        if (roll > 0 && roll <= w1) {
-            return a;
+    if (totalWeight > 0) {
+        roll = RandomRange_020295f0(totalWeight) + 1;
+        if (roll > 0 && roll <= firstWeight) {
+            return firstValue;
         }
-        if (w1 < roll && roll <= (w1 + w2)) {
-            return b;
+        if (firstWeight < roll && roll <= (firstWeight + secondWeight)) {
+            return secondValue;
         }
-        if ((w1 + w2) < roll && roll <= ((w1 + w2) + w3)) {
-            return c;
+        if ((firstWeight + secondWeight) < roll && roll <= ((firstWeight + secondWeight) + thirdWeight)) {
+            return thirdValue;
         }
     }
     return -1;
