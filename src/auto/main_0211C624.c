@@ -122,30 +122,31 @@ void func_0211c738(void) {
     data_021701f8 = NULL;
 }
 
-void func_0211c79c(void *arg0) {
-    u8 *r4 = *(u8 **)data_021701f8;
-    if (*(s32 *)(r4 + 0x10) == 0) {
+void func_0211c79c(void *cell) {
+    /* Draw a cell through the active surface, honoring its before and after callbacks. */
+    u8 *surface = *(u8 **)data_021701f8;
+    if (*(s32 *)(surface + RENDERER_SURFACE_ACTIVE) == 0) {
         return;
     }
-    *(s32 *)(data_021701f8 + 0x30) = 1;
-    if (*(void (**)(void *, void *))(r4 + 0x18) != NULL) {
-        (*(void (**)(void *, void *))(r4 + 0x18))(data_021701f8, arg0);
+    *(s32 *)(data_021701f8 + RENDERER_CORE_DRAW_ENABLED) = 1;
+    if (*(void (**)(void *, void *))(surface + RENDERER_SURFACE_BEFORE_CELL) != NULL) {
+        (*(void (**)(void *, void *))(surface + RENDERER_SURFACE_BEFORE_CELL))(data_021701f8, cell);
     }
-    if (*(s32 *)(data_021701f8 + 0x30) != 0) {
-        switch (*(u32 *)(r4 + 0x14)) {
-            case 0:
-                func_0211c424(r4, arg0);
+    if (*(s32 *)(data_021701f8 + RENDERER_CORE_DRAW_ENABLED) != 0) {
+        switch (*(u32 *)(surface + RENDERER_SURFACE_TARGET)) {
+            case CHARACTER_GRAPHICS_TEXTURE:
+                func_0211c424(surface, cell);
                 break;
-            case 1:
-            case 2:
-                func_0211bde8(r4, arg0);
+            case CHARACTER_GRAPHICS_MAIN_OBJ:
+            case CHARACTER_GRAPHICS_SUB_OBJ:
+                func_0211bde8(surface, cell);
                 break;
             case 3:
                 break;
         }
     }
-    if (*(void (**)(void *, void *))(r4 + 0x1c) != NULL) {
-        (*(void (**)(void *, void *))(r4 + 0x1c))(data_021701f8, arg0);
+    if (*(void (**)(void *, void *))(surface + RENDERER_SURFACE_AFTER_CELL) != NULL) {
+        (*(void (**)(void *, void *))(surface + RENDERER_SURFACE_AFTER_CELL))(data_021701f8, cell);
     }
 }
 
