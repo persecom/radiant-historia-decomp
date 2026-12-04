@@ -359,27 +359,28 @@ s32 func_0212b5ac(u8 *header, s32 headerSize, u16 *headerBytes, s8 *encoding, s8
     return 0;
 }
 
-s32 func_0212b69c(s16 *arg0, s32 arg1, u16 *arg2) {
-    u16 v0;
+/* Validate the ADX header and read its big-endian high-pass cutoff frequency. */
+s32 func_0212b69c(s16 *header, s32 headerBytes, u16 *cutoffFrequency) {
+    u16 rawMagic;
     s16 swapped;
-    s16 v1;
-    u16 v2;
+    s16 rawDataOffset;
+    u16 rawCutoff;
 
-    if (arg1 < 0x12) {
-        return -1;
+    if (headerBytes < ADX_CUTOFF_HEADER_BYTES) {
+        return ADX_ERROR_TRUNCATED;
     }
-    v0 = (u16)arg0[0];
-    swapped = ((v0 >> 8) & 0xff) | ((v0 << 8) & 0xff00);
-    if ((u16)swapped != 0x8000) {
-        return -2;
+    rawMagic = (u16)header[0];
+    swapped = ((rawMagic >> 8) & 0xff) | ((rawMagic << 8) & 0xff00);
+    if ((u16)swapped != ADX_HEADER_MAGIC) {
+        return ADX_ERROR_FORMAT;
     }
-    v1 = arg0[1];
-    swapped = ((v1 >> 8) & 0xff) | ((v1 << 8) & 0xff00);
-    if (swapped < 0xe) {
-        return -1;
+    rawDataOffset = header[1];
+    swapped = ((rawDataOffset >> 8) & 0xff) | ((rawDataOffset << 8) & 0xff00);
+    if (swapped < ADX_CUTOFF_MIN_DATA_OFFSET) {
+        return ADX_ERROR_TRUNCATED;
     }
-    v2 = (u16)arg0[8];
-    *arg2 = ((v2 >> 8) & 0xff) | ((v2 << 8) & 0xff00);
+    rawCutoff = (u16)header[ADX_CUTOFF_HALFWORD_INDEX];
+    *cutoffFrequency = ((rawCutoff >> 8) & 0xff) | ((rawCutoff << 8) & 0xff00);
     return 0;
 }
 
