@@ -140,38 +140,39 @@ extern void *func_021092d8(char *);
 extern s32 func_02092994(void *, s32);
 extern s32 func_02109444(void *);
 extern void func_021093b0(void *);
-void func_0208c788(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3) {
-    char buf[0x20];
-    void *fp;
-    u16 i;
-    s32 limit;
-    func_02005e80(buf, data_02148734, arg0);
-    fp = func_021092d8(buf);
-    if (fp == NULL) return;
-    limit = arg1 - 1;
-    for (i = 0; i <= limit; i++) {
-        s32 val;
-        func_02092994(fp, 0);
-        func_02092994(fp, 0);
-        func_02092994(fp, 0);
-        func_02092994(fp, 0);
-        func_02092994(fp, 0);
-        func_02092994(fp, 0);
-        func_02092994(fp, 0);
-        func_02092994(fp, 0);
-        func_02092994(fp, 0);
-        func_02092994(fp, 0);
-        val = func_02092994(fp, 0);
-        if (i < limit) {
-            *arg3 += val;
+/* Read the eleventh character-setup column for a level and accumulate preceding rows. */
+void func_0208c788(s32 characterId, s32 level, s32 *levelValue, s32 *previousTotal) {
+    char path[0x20];
+    void *csv;
+    u16 rowIndex;
+    s32 targetRow;
+    func_02005e80(path, data_02148734, characterId);
+    csv = func_021092d8(path);
+    if (csv == NULL) return;
+    targetRow = level - 1;
+    for (rowIndex = 0; rowIndex <= targetRow; rowIndex++) {
+        s32 value;
+        func_02092994(csv, 0);
+        func_02092994(csv, 0);
+        func_02092994(csv, 0);
+        func_02092994(csv, 0);
+        func_02092994(csv, 0);
+        func_02092994(csv, 0);
+        func_02092994(csv, 0);
+        func_02092994(csv, 0);
+        func_02092994(csv, 0);
+        func_02092994(csv, 0);
+        value = func_02092994(csv, 0);
+        if (rowIndex < targetRow) {
+            *previousTotal += value;
         }
-        if (i == limit) {
-            *arg2 = val;
+        if (rowIndex == targetRow) {
+            *levelValue = value;
         }
-        if (func_02109444(fp) == 0) break;
+        if (func_02109444(csv) == 0) break;
     }
-    if (fp != NULL) {
-        func_021093b0(fp);
+    if (csv != NULL) {
+        func_021093b0(csv);
     }
 }
 
