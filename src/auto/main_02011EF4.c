@@ -63,29 +63,30 @@ done:
     return length;
 }
 
-int func_02012348(const char *s) {
-    register u32 i = 0;
-    const u32 *p;
-    u32 mask = 0x7f7f7f7f;
-    if (((u32)s & 3) != 0) {
+/* Return the string length, scanning aligned words for zero bytes. */
+int func_02012348(const char *string) {
+    register u32 length = 0;
+    const u32 *wordCursor;
+    u32 byteLowBits = 0x7f7f7f7f;
+    if (((u32)string & 3) != 0) {
         do {
-            if (s[i] == 0) return i;
-            i++;
-        } while (((u32)(s + i) & 3) != 0);
+            if (string[length] == 0) return length;
+            length++;
+        } while (((u32)(string + length) & 3) != 0);
     }
-    p = (const u32 *)(s + i);
+    wordCursor = (const u32 *)(string + length);
     for (;;) {
-        u32 w = *p;
-        u32 t = (w & mask) + mask;
-        t |= w;
-        t |= mask;
-        u32 z = ~t;
-        if (z == 0) { p++; i += 4; } else break;
+        u32 word = *wordCursor;
+        u32 zeroByteTest = (word & byteLowBits) + byteLowBits;
+        zeroByteTest |= word;
+        zeroByteTest |= byteLowBits;
+        u32 zeroByteBits = ~zeroByteTest;
+        if (zeroByteBits == 0) { wordCursor++; length += 4; } else break;
     }
-    if (s[i] == 0) goto done;
-    do { i++; } while (s[i] != 0);
+    if (string[length] == 0) goto done;
+    do { length++; } while (string[length] != 0);
 done:
-    return i;
+    return length;
 }
 
 char *func_020123cc(char *dst, const char *src) {
