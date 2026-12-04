@@ -442,28 +442,29 @@ void func_0203c820(void) {
 }
 
 void func_0203c824(void) {
- u8 *p=data_02160094;
- Unk20_0203c824 buf=data_0213eedc;
- u8 *node;
+    /* Draw the header strip and four mirrored textured quadrants around each marker. */
+ u8 *displayState=data_02160094;
+ Unk20_0203c824 quad=data_0213eedc;
+ u8 *marker;
  *(volatile u32 *)0x40004a4=0x1f00c0;
  func_020a3bbc(0);
- buf.unk[1]=0;buf.unk[2]=0;buf.unk[3]=256;buf.unk[4]=32;
- buf.unk[5]=0;buf.unk[6]=48;buf.unk[7]+=2;buf.unk[8]=256;buf.unk[9]=32;
- func_021098ac(&buf);
+ quad.unk[1]=0;quad.unk[2]=0;quad.unk[3]=256;quad.unk[4]=32;
+ quad.unk[5]=0;quad.unk[6]=48;quad.unk[7]+=2;quad.unk[8]=256;quad.unk[9]=32;
+ func_021098ac(&quad);
  *(volatile u32 *)0x40004a4=0x1f00c0;
  func_020a3bbc(1);
- node=*(u8 **)(p+0x2c);
- while(node) {
- u8 i;
- buf.unk[1]=0;buf.unk[2]=0;buf.unk[3]=64;buf.unk[4]=32;
- for(i=0;i<4;i++) {
- if(i%2==0) {buf.unk[8]=64;buf.unk[5]=*(s16 *)node-64;}
- else if(i%2==1) {buf.unk[8]=-64;buf.unk[5]=*(s16 *)node+64;}
- if((u32)i>>1==0) {buf.unk[9]=32;buf.unk[6]=*(s16 *)(node+2);}
- else if(((u32)i>>1)==1) {buf.unk[9]=-32;buf.unk[6]=*(s16 *)(node+2)+64;}
- func_021098ac(&buf);
+ marker=*(u8 **)(displayState+0x2c);
+ while(marker) {
+ u8 quadrant;
+ quad.unk[1]=0;quad.unk[2]=0;quad.unk[3]=64;quad.unk[4]=32;
+ for(quadrant=0;quadrant<4;quadrant++) {
+ if(quadrant%2==0) {quad.unk[8]=64;quad.unk[5]=*(s16 *)marker-64;}
+ else if(quadrant%2==1) {quad.unk[8]=-64;quad.unk[5]=*(s16 *)marker+64;}
+ if((u32)quadrant>>1==0) {quad.unk[9]=32;quad.unk[6]=*(s16 *)(marker+2);}
+ else if(((u32)quadrant>>1)==1) {quad.unk[9]=-32;quad.unk[6]=*(s16 *)(marker+2)+64;}
+ func_021098ac(&quad);
  }
- node=*(u8 **)(node+8);
+ marker=*(u8 **)(marker+8);
  }
 }
 
