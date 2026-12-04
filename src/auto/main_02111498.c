@@ -232,20 +232,21 @@ s32 func_021117dc(u8 *arg0) {
     return 0;
 }
 
-void func_02111828(u8 *arg0) {
-    u16 i;
-    u32 count;
-    func_020c9a04(*(void **)(arg0 + 0x34));
-    count = func_020c9c34(*(void **)(arg0 + 0x34));
-    for (i = 0; i < count; i++) {
-        if (ui_child_list_get(*(void **)(arg0 + 0x34), i) == NULL) {
-            u8 *obj = func_020c9b24(*(void **)(arg0 + 0x34), i, arg0[0x72]);
-            *(u16 *)(obj + 0x3a) = i + func_020c94a8(*(void **)(arg0 + 0x6c));
-            func_02111374(obj, arg0);
-            ((void (*)(u8 *))*(void **)(obj + 0x50))(obj);
+/* Create missing visible rows, assign their scrolled entry indices, and position them. */
+void func_02111828(u8 *list) {
+    u16 rowIndex;
+    u32 rowCount;
+    func_020c9a04(*(void **)(list + UI_LIST_VISIBLE_ROWS));
+    rowCount = func_020c9c34(*(void **)(list + UI_LIST_VISIBLE_ROWS));
+    for (rowIndex = 0; rowIndex < rowCount; rowIndex++) {
+        if (ui_child_list_get(*(void **)(list + UI_LIST_VISIBLE_ROWS), rowIndex) == NULL) {
+            u8 *row = func_020c9b24(*(void **)(list + UI_LIST_VISIBLE_ROWS), rowIndex, list[UI_LIST_ROW_WIDGET_TYPE]);
+            *(u16 *)(row + UI_LIST_ROW_ENTRY_ID) = rowIndex + func_020c94a8(*(void **)(list + UI_LIST_SCROLL_WIDGET));
+            func_02111374(row, list);
+            ((void (*)(u8 *))*(void **)(row + UI_LIST_ROW_REFRESH_METHOD))(row);
         }
     }
-    func_021118bc(arg0);
+    func_021118bc(list);
 }
 
 void func_021118bc(u8 *arg0) {
