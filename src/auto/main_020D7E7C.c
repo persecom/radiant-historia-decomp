@@ -286,15 +286,16 @@ void func_020d85f4(u16 *arg) {
     func_021167f0(data_02160248.unk08, dst);
 }
 
-u16 *func_020d865c(u16 *arg) {
-    u16 *dst = func_0210c594(0x10, data_02155c3c);
-    u16 i;
-    for (i = 0; i < 2; i++) {
-        dst[i] = arg[i];
-        dst[i + 2] = arg[i + 2];
+/* Copy a unit's drop values into an owned record and append it to the pending list. */
+u16 *func_020d865c(u16 *dropValues) {
+    u16 *record = func_0210c594(BATTLE_DROP_RECORD_SIZE, data_02155c3c);
+    u16 index;
+    for (index = 0; index < BATTLE_DROP_VALUE_COUNT; index++) {
+        record[index] = dropValues[index];
+        record[index + BATTLE_DROP_VALUE_COUNT] = dropValues[index + BATTLE_DROP_VALUE_COUNT];
     }
-    func_021167f0(&data_02160248.unk08->unk0c, dst);
-    return dst;
+    func_021167f0(&data_02160248.unk08->unk0c, record);
+    return record;
 }
 
 #pragma push
