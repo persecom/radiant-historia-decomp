@@ -275,19 +275,20 @@ BOOL func_020f3fcc(u8 *arg0, s32 arg1, s32 arg2)
     return TRUE;
 }
 
-s32 func_020f402c(u8 *arg0, s32 arg1) {
-    u8 *r2 = *(u8 **)arg0;
-    u8 *r3 = *(u8 **)(arg0 + 0x10);
-    if (*(u16 *)(*(u8 **)(*(u8 **)(r2 + 0x58) + 0xc)) <= arg1 * 2) {
+/* Start a sprite action's mapped animation for the supported mapping kinds. */
+s32 func_020f402c(u8 *sprite, s32 actionIndex) {
+    u8 *controller = *(u8 **)sprite;
+    u8 *actionTable = *(u8 **)(sprite + SPRITE_ACTION_TABLE);
+    if (*(u16 *)(*(u8 **)(*(u8 **)(controller + SPRITE_ANIMATION_RESOURCES) + SPRITE_ANIMATION_BANK)) <= actionIndex * 2) {
         return 0;
     }
-    switch (r3[arg1 * 4]) {
-    case 0:
+    switch (actionTable[actionIndex * SPRITE_ACTION_ENTRY_BYTES]) {
+    case SPRITE_ACTION_NONE:
         return 0;
-    case 1:
-        return func_020f3fcc(arg0, *(u16 *)(r3 + arg1 * 4 + 2), 1);
-    case 3:
-        return func_020f3fcc(arg0, *(u16 *)(r3 + arg1 * 4 + 2), 1);
+    case SPRITE_ACTION_KIND_1:
+        return func_020f3fcc(sprite, *(u16 *)(actionTable + actionIndex * SPRITE_ACTION_ENTRY_BYTES + SPRITE_ACTION_SEQUENCE), 1);
+    case SPRITE_ACTION_KIND_3:
+        return func_020f3fcc(sprite, *(u16 *)(actionTable + actionIndex * SPRITE_ACTION_ENTRY_BYTES + SPRITE_ACTION_SEQUENCE), 1);
     default:
         return 0;
     }
