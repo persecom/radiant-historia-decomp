@@ -58,4 +58,13 @@ enum FSOverlayInfoLayout {
     FS_OVERLAY_INFO_FILE_START = 0x24,
     FS_OVERLAY_INFO_FILE_LENGTH = 0x28
 };
+/* Archive procedures may defer commands to the built-in handler table. */
+enum FsDispatchConstants {
+    FS_DISPATCH_SUCCESS = 0, FS_DISPATCH_FAILURE = 1,
+    FS_DISPATCH_UNSUPPORTED = 4, FS_DISPATCH_ASYNC = 0x100,
+    FS_DISPATCH_DEFAULT = 0x101, FS_DISPATCH_UNKNOWN = 0x102,
+    FS_DISPATCH_COMMAND_COUNT = 13,
+    FS_DISPATCH_ARCHIVE_TABLE = 0x20,
+    FS_DISPATCH_PROCEDURE = 0x2c, FS_DISPATCH_MASK = 0x30
+};
 #endif
