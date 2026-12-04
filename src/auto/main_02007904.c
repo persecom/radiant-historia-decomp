@@ -58,17 +58,18 @@ extern void func_0200777c(void);
 
 extern u16 data_0215d128;
 
+/* Read the 64-bit tick count atomically, accounting for a pending timer overflow IRQ. */
 u64 func_02007904(void) {
-    volatile u16 countL;
-    volatile u64 countH;
-    u32 cookie = func_02008128();
-    countL = *(volatile u16 *)0x04000100;
-    countH = *(volatile u64 *)((u8 *)&data_0215d128 + 8) & 0xffffffffffffULL;
-    if ((*(volatile u32 *)0x04000214 & 8) != 0 && !(countL & 0x8000)) {
-        countH++;
+    volatile u16 timerCount;
+    volatile u64 overflowCount;
+    u32 savedInterrupts = func_02008128();
+    timerCount = *(volatile u16 *)SYSTEM_TICK_TIMER_COUNT;
+    overflowCount = *(volatile u64 *)((u8 *)&data_0215d128 + SYSTEM_TICK_OVERFLOW_OFFSET) & SYSTEM_TICK_OVERFLOW_MASK;
+    if ((*(volatile u32 *)SYSTEM_TICK_IRQ_FLAGS & SYSTEM_TICK_TIMER_IRQ) != 0 && !(timerCount & SYSTEM_TICK_HALF_PERIOD)) {
+        overflowCount++;
     }
-    func_0200813c(cookie);
-    return (countH << 16) | countL;
+    func_0200813c(savedInterrupts);
+    return (overflowCount << SYSTEM_TICK_LOW_BITS) | timerCount;
 }
 
 extern void func_020059e4(u32);
