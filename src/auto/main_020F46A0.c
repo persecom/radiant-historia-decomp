@@ -334,21 +334,22 @@ void func_020f4f04(u8 *arg0) {
     }
 }
 
-void func_020f4f38(void *arg0,void *arg1) {
- s32 *p=arg0;
- switch(*(s32 *)((u8 *)arg1+4)) {
- case 0:p[5]=8;p[6]=8;break;
- case 0x4000:p[5]=16;p[6]=8;break;
- case 0x40000000:p[5]=16;p[6]=16;break;
- case 0x40004000:p[5]=32;p[6]=8;break;
- case 0x8000:p[5]=8;p[6]=16;break;
- case 0x40008000:p[5]=8;p[6]=32;break;
- case (s32)0x80000000:p[5]=32;p[6]=32;break;
- case (s32)0x80004000:p[5]=32;p[6]=16;break;
- case (s32)0x80008000:p[5]=16;p[6]=32;break;
- case (s32)0xc0000000:p[5]=64;p[6]=64;break;
- case (s32)0xc0004000:p[5]=64;p[6]=32;break;
- case (s32)0xc0008000:p[5]=32;p[6]=64;break;
+/* Set pixel dimensions from the resource's packed OAM shape and size. */
+void func_020f4f38(void *sprite, void *resource) {
+ s32 *spriteWords=sprite;
+ switch(*(s32 *)((u8 *)resource+4)) {
+ case SPRITE_SIZE_8X8:spriteWords[5]=8;spriteWords[6]=8;break;
+ case SPRITE_SIZE_16X8:spriteWords[5]=16;spriteWords[6]=8;break;
+ case SPRITE_SIZE_16X16:spriteWords[5]=16;spriteWords[6]=16;break;
+ case SPRITE_SIZE_32X8:spriteWords[5]=32;spriteWords[6]=8;break;
+ case SPRITE_SIZE_8X16:spriteWords[5]=8;spriteWords[6]=16;break;
+ case SPRITE_SIZE_8X32:spriteWords[5]=8;spriteWords[6]=32;break;
+ case SPRITE_SIZE_32X32:spriteWords[5]=32;spriteWords[6]=32;break;
+ case SPRITE_SIZE_32X16:spriteWords[5]=32;spriteWords[6]=16;break;
+ case SPRITE_SIZE_16X32:spriteWords[5]=16;spriteWords[6]=32;break;
+ case SPRITE_SIZE_64X64:spriteWords[5]=64;spriteWords[6]=64;break;
+ case SPRITE_SIZE_64X32:spriteWords[5]=64;spriteWords[6]=32;break;
+ case SPRITE_SIZE_32X64:spriteWords[5]=32;spriteWords[6]=64;break;
  }
 }
 
