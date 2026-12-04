@@ -1,6 +1,7 @@
 /* 57 functions from 0x02132204 to 0x02133134 (main), found by ds-decomp. */
 #include "common.h"
 #include "audio_synthesis.h"
+#include "cri_filesystem.h"
 extern char data_0215b6d8[],data_0215b6f8[],data_0215b718[],data_0215b73c[],data_0215b75c[],data_0215b774[];
 extern void func_02133134(void *,void *,const char *);
 extern void *func_021330e8(void);
@@ -661,23 +662,24 @@ done:
     return (s32)p;
 }
 
-void *func_02132fa4(const char *name,s32 a,s32 b) {
-s8 prefix[0x12a];
-s8 path[0x12a];
+/* Open a device-qualified file through its CVFS device operations, releasing the handle on failure. */
+void *func_02132fa4(const char *fileName,s32 openMode,s32 openOptions) {
+s8 devicePrefix[CVFS_PATH_BUFFER_BYTES];
+s8 devicePath[CVFS_PATH_BUFFER_BYTES];
 u32 *handle;
-u8 *ops;
-s32 (*open)(s8 *,s32,s32);
-if(!name) {func_02132ca0(data_0215b6d8);return NULL;}
-func_02133134(prefix,path,name);
-if(!path[0]) {func_02132ca0(data_0215b6f8);return NULL;}
+u8 *deviceOperations;
+CvFsOpenCallback openFile;
+if(!fileName) {func_02132ca0(data_0215b6d8);return NULL;}
+func_02133134(devicePrefix,devicePath,fileName);
+if(!devicePath[0]) {func_02132ca0(data_0215b6f8);return NULL;}
 handle=func_021330e8();
 if(!handle) {func_02132ca0(data_0215b718);return NULL;}
-handle[0]=func_02132f20(prefix,(s32)path,(s32)name);
+handle[0]=func_02132f20(devicePrefix,(s32)devicePath,(s32)fileName);
 if(!handle[0]) {func_02133124(handle);func_02132ca0(data_0215b73c);return NULL;}
-ops=(u8 *)handle[0];
-open=*(s32 (**)(s8 *,s32,s32))(ops+0x10);
-if(open) {
-handle[1]=open(path,a,b);
+deviceOperations=(u8 *)handle[0];
+openFile=*(CvFsOpenCallback *)(deviceOperations+0x10);
+if(openFile) {
+handle[1]=openFile(devicePath,openMode,openOptions);
 } else {
 func_02133124(handle);func_02132ca0(data_0215b75c);return NULL;
 }
