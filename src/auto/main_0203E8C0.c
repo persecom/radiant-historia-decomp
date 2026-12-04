@@ -326,15 +326,17 @@ void func_0203ef0c(s32 drawListMode) {
     }
 }
 
+/* Advance the enabled overlay blink timer, toggling its visible phase every 16 frames. */
 void func_0203efc4(void) {
- u16 v=*(u16*)(data_021600a0+0x36);
- u32 count; u16 flag;
- if(!(v&0x8000)) return;
- count=(u16)(v&~0xc000);
- count++;
- flag=v&0x4000;
- count=(u16)count;
- if(count>15) { flag^=0x4000; count=0; }
- *(u16*)(data_021600a0+0x36)=count;
- *(u16*)(data_021600a0+0x36)|=(u16)(flag|0x8000);
+    u16 blinkState = *(u16 *)(data_021600a0 + TEXTURED_OVERLAY_BLINK);
+    u32 frameCount;
+    u16 visiblePhase;
+    if (!(blinkState & TEXTURED_OVERLAY_BLINK_ENABLED)) return;
+    frameCount = (u16)(blinkState & ~TEXTURED_OVERLAY_BLINK_FLAGS);
+    frameCount++;
+    visiblePhase = blinkState & TEXTURED_OVERLAY_BLINK_PHASE;
+    frameCount = (u16)frameCount;
+    if (frameCount > TEXTURED_OVERLAY_BLINK_LAST_FRAME) { visiblePhase ^= TEXTURED_OVERLAY_BLINK_PHASE; frameCount = 0; }
+    *(u16 *)(data_021600a0 + TEXTURED_OVERLAY_BLINK) = frameCount;
+    *(u16 *)(data_021600a0 + TEXTURED_OVERLAY_BLINK) |= (u16)(visiblePhase | TEXTURED_OVERLAY_BLINK_ENABLED);
 }
