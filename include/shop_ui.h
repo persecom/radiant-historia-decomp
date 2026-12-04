@@ -104,4 +104,9 @@ enum ShopEquipmentPreviewResult {
     SHOP_PREVIEW_NOT_EQUIPMENT = 0, SHOP_PREVIEW_INCOMPATIBLE = 1,
     SHOP_PREVIEW_COMPATIBLE = 2
 };
+/* Input handlers return a transition request; confirmed actions pause input for six frames. */
+enum ShopInputResult {
+ SHOP_INPUT_IDLE = 0, SHOP_INPUT_CONFIRM = 2, SHOP_INPUT_CANCEL = 3,
+ SHOP_INPUT_COMPLETE = 4, SHOP_INPUT_DELAY_TICKS = 6
+};
 #endif
