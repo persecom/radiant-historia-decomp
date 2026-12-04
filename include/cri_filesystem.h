@@ -22,4 +22,6 @@ enum CvFsCurrentPathLayout {
     CVFS_CURRENT_DEVICE_FIRST = 0x528,
     CVFS_CURRENT_DEVICE_SECOND = 0x529
 };
+/* The default device name begins 12 bytes after the CVFS callback-state base. */
+enum CvFsCallbackStateLayout { CVFS_DEFAULT_DEVICE_NAME_OFFSET = 0x0c };
 #endif
