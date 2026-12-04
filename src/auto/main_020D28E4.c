@@ -208,22 +208,23 @@ func_020e26f0(7,1,999);
 if(actorMask)func_020e26f0(actorMask,0,999);
 }
 
-s32 func_020d2e14(s32 arg0, s32 arg1) {
-    UnkE *g = data_02160110[0];
-    switch (arg0) {
-    case 2:
-        if (g->unk68 & arg1) return 1;
+/* Test controller flags or update the secondary flag word. */
+s32 func_020d2e14(s32 operation, s32 flags) {
+    UnkE *controller = data_02160110[0];
+    switch (operation) {
+    case BATTLE_CONTROLLER_TEST_FLAGS_68:
+        if (controller->unk68 & flags) return 1;
         break;
-    case 3: {
-        u16 mask = ~arg1;
-        g->unk70 &= mask;
+    case BATTLE_CONTROLLER_CLEAR_FLAGS_70: {
+        u16 keepMask = ~flags;
+        controller->unk70 &= keepMask;
         break;
     }
-    case 4:
-        g->unk70 |= (u16)arg1;
+    case BATTLE_CONTROLLER_SET_FLAGS_70:
+        controller->unk70 |= (u16)flags;
         break;
-    case 5:
-        if (g->unk70 & arg1) return 1;
+    case BATTLE_CONTROLLER_TEST_FLAGS_70:
+        if (controller->unk70 & flags) return 1;
         break;
     }
     return 0;
