@@ -87,18 +87,22 @@ void func_02008ca8(void) {
     }
 }
 
-void func_02008d08(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
- if(arg2==0) { if(arg3) ((Fn_U32)arg3)(arg4); return; }
- while(*(volatile u32 *)&data_0215d17c.field_0) {}
- *(volatile u32 *)&data_0215d17c.field_0=1;
- *(volatile u32 *)&data_0215d17c.field_4=arg0;
- data_0215d17c.field_10=arg3;
- data_0215d17c.field_14=arg4;
- func_02008a28(arg0,0x38000000);
- func_02008ab4(arg0,arg1,arg2,0);
- func_0200893c(arg0);
- func_020058fc(arg0,(u32)func_02008dc4,0);
- func_01ff845c(arg0,arg1,0x4000400,(-0x3c00000)|(arg2>>2),0);
+/* Start an asynchronous DMA transfer to the geometry FIFO and save its completion callback. */
+void func_02008d08(u32 dmaChannel, u32 source, u32 byteCount, u32 callback, u32 callbackArg) {
+    if (byteCount == 0) {
+        if (callback) ((Fn_U32)callback)(callbackArg);
+        return;
+    }
+    while (*(volatile u32 *)&data_0215d17c.field_0) {}
+    *(volatile u32 *)&data_0215d17c.field_0 = 1;
+    *(volatile u32 *)&data_0215d17c.field_4 = dmaChannel;
+    data_0215d17c.field_10 = callback;
+    data_0215d17c.field_14 = callbackArg;
+    func_02008a28(dmaChannel, GEOMETRY_FIFO_DMA_TIMING);
+    func_02008ab4(dmaChannel, source, byteCount, 0);
+    func_0200893c(dmaChannel);
+    func_020058fc(dmaChannel, (u32)func_02008dc4, 0);
+    func_01ff845c(dmaChannel, source, GEOMETRY_FIFO_REGISTER, GEOMETRY_FIFO_DMA_CONTROL | (byteCount >> 2), 0);
 }
 
 void func_02008dc4(void) {
