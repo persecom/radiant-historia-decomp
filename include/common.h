@@ -2230,6 +2230,14 @@ enum GxFifoDmaLayout {
     GX_DMA_FIFO_IRQ_MODE_MASK = 0xc0000000,
     GX_DMA_FIFO_IRQ_MODE_SHIFT = 30, GX_DMA_FIFO_IRQ_LESS_THAN_HALF = 0x40000000
 };
+/* Eight fixed-size RNA playback voices share one ring buffer per channel. */
+enum RnaVoiceLayout {
+    RNA_VOICE_COUNT = 8, RNA_VOICE_SIZE = 0x34,
+    RNA_VOICE_ALLOCATED = 0, RNA_VOICE_BUFFER = 4,
+    RNA_VOICE_BUFFER_POSITION = 0x14, RNA_VOICE_BUFFER_SIZE = 0x18,
+    RNA_VOICE_INITIAL_TIMER = 0x10
+};
+
 /* RNA voice rate conversion optionally maps eighth-rate steps to 32728 Hz output. */
 enum RnaVoiceRateLayout {
     RNA_VOICE_TIMER = 8, RNA_VOICE_RATE_CONVERSION = 0x26,
