@@ -66,4 +66,10 @@ enum NamedVramAllocationLayout {
     NAMED_VRAM_LIST_HEAD = 0x20, NAMED_VRAM_LIST_LINK_OFFSET = 0x2a,
     NAMED_VRAM_ANY_KIND = 2
 };
+/* Palette keys encode their VRAM byte offset in units of eight bytes. */
+enum TexturePaletteUploadConstants {
+    TEXTURE_PALETTE_FOUR_COLOR_BYTES = 8,
+    TEXTURE_PALETTE_MIN_BYTES = 0x20,
+    VRAM_ALLOCATION_KEY = 0, VRAM_ALLOCATION_BYTE_OFFSET = 1
+};
 #endif
