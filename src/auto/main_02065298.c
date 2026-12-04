@@ -227,54 +227,50 @@ extern void *func_02065624(u16, s32, void *);
 extern void func_021167f0(void *, void *);
 extern void func_02064c80(void *);
 extern void linked_list_remove(void *, void *);
+/* Load item tricks from CSV and append enabled entries in their configured sort order. */
 void func_02065a30(void) {
-    struct {
-        void *head;
-        void *tail;
-        u16 count;
-        u16 pad;
-    } list;
-    u64 t;
-    u8 *r5;
-    u8 *node;
+    IntrusiveObjectList pendingTricks;
+    u64 currentTick;
+    u8 *trickCollection;
+    u8 *trick;
     u8 *next;
-    u16 i;
-    s16 idx;
-    void *r6;
+    u16 trickId;
+    s16 sortOrder;
+    void *csv;
 
-    t = func_02007904();
-    *(u64 *)((u8 *)data_021600c8 + 0x10) = t;
-    *(u64 *)((u8 *)data_021600c8 + 0x8) = t;
-    func_021167ac(&list, 0x30);
+    currentTick = func_02007904();
+    *(u64 *)((u8 *)data_021600c8 + 0x10) = currentTick;
+    *(u64 *)((u8 *)data_021600c8 + 0x8) = currentTick;
+    func_021167ac(&pendingTricks, ITEM_TRICK_LINK_OFFSET);
     data_021600c8[0] = func_0210c594(4, data_02155c3c);
     func_021091b4();
     *data_021600c8[0] = func_02064be8();
-    r5 = *data_021600c8[0];
-    r6 = func_021092d8(data_021466c8);
-    for (i = 1; i < 0x33; i++) {
-        node = func_02065624(i, 5, r6);
-        if (node != NULL) {
-            if (*(s16 *)(node + 0x26) != 0) {
-                func_021167f0(&list, node);
+    trickCollection = *data_021600c8[0];
+    csv = func_021092d8(data_021466c8);
+    for (trickId = 1; trickId < ITEM_TRICK_ID_LIMIT; trickId++) {
+        trick = func_02065624(trickId, ITEM_TRICK_VARIANT, csv);
+        if (trick != NULL) {
+            if (*(s16 *)(trick + ITEM_TRICK_SORT_ORDER) != 0) {
+                func_021167f0(&pendingTricks, trick);
             } else {
-                func_02064c80(node);
+                func_02064c80(trick);
             }
         }
     }
-    if (r6 != NULL) {
-        func_021093b0(r6);
+    if (csv != NULL) {
+        func_021093b0(csv);
     }
-    idx = 0;
-    while (list.count != 0) {
-        for (node = list.head; node != NULL; node = next) {
-            next = *(u8 **)(node + 0x34);
-            if (*(s16 *)(node + 0x26) == idx) {
-                linked_list_remove(&list, node);
-                func_021167f0(r5 + 4, node);
+    sortOrder = 0;
+    while (pendingTricks.count != 0) {
+        for (trick = pendingTricks.head; trick != NULL; trick = next) {
+            next = *(u8 **)(trick + ITEM_TRICK_NEXT);
+            if (*(s16 *)(trick + ITEM_TRICK_SORT_ORDER) == sortOrder) {
+                linked_list_remove(&pendingTricks, trick);
+                func_021167f0(trickCollection + 4, trick);
                 break;
             }
         }
-        idx++;
+        sortOrder++;
     }
 }
 
