@@ -1,5 +1,6 @@
 /* 29 functions from 0x0200E5E8 to 0x0200F244 (main), found by ds-decomp. */
 #include "common.h"
+#include "dma_setup.h"
 extern u32 data_0215f03c[4];
 extern u8 data_0215f054[8];
 
@@ -254,24 +255,25 @@ void func_0200e974(u32 arg0) {
     while (func_0200a6e4(8, arg0, 0) != 0) {}
 }
 
+/* Save DMA controls and quiesce each channel before entering sleep. */
 void func_0200e9a0(void) {
-    u32 i;
-    for (i = 0; i <= 3; i++) {
-        volatile u32 *reg = (volatile u32 *)(0x040000b8 + i * 0xc);
-        data_0215f058[i] = *reg;
-        switch (*reg & 0x38000000) {
-        case 0x28000000:
-            while (*(volatile u32 *)0x040001a4 & 0x80000000) {}
+    u32 channel;
+    for (channel = 0; channel <= DMA_LAST_CHANNEL; channel++) {
+        volatile u32 *control = (volatile u32 *)(DMA_CONTROL_REGISTER_BASE + channel * DMA_CHANNEL_REGISTER_BYTES);
+        data_0215f058[channel] = *control;
+        switch (*control & DMA_START_TIMING_MASK) {
+        case DMA_START_CARD:
+            while (*(volatile u32 *)0x040001a4 & CARD_ROMCTRL_BUSY) {}
             break;
-        case 0x18000000:
-        case 0x20000000:
-            func_0200893c(i);
+        case DMA_START_MAIN_MEMORY_DISPLAY:
+        case DMA_START_DISPLAY_FIFO:
+            func_0200893c(channel);
             break;
         default:
-            if ((*reg & 0x02000000) == 0) {
-                func_0200893c(i);
+            if ((*control & DMA_REPEAT) == 0) {
+                func_0200893c(channel);
             } else {
-                func_02008998(i);
+                func_02008998(channel);
             }
             break;
         }
