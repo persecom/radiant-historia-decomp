@@ -196,6 +196,9 @@ enum ActorPreloadRuleLayout {
     ACTOR_PRELOAD_RULE_SOURCE_NEXT = 0x13c
 };
 
+/* The event-task expression evaluator keeps its comparison result at byte 0x5c. */
+enum { EVENT_EXPRESSION_ACCUMULATOR_WORD = 0x17 };
+
 /* Script expression tokens map punctuation to arithmetic, bitwise and comparison operations. */
 enum ScriptOperator {
     SCRIPT_OPERATOR_NONE = 0, SCRIPT_OPERATOR_ADD = 1,
