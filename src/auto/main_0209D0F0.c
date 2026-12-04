@@ -385,20 +385,21 @@ void func_0209da34(void) {
     }
 }
 
+/* Create the info-list resource and its seven palette-backed text surfaces. */
 void *func_0209decc(void)
 {
-  void **p = (void **) func_0210c594(0x94, data_02155c3c);
-  u16 i;
-  void **heap = (void **) (&data_02155c3c);
-  p[0] = func_020a94b8(data_02148958);
-  for (i = 0; i < 7; i++)
+  void **renderer = (void **) func_0210c594(INFO_LIST_RENDERER_SIZE, data_02155c3c);
+  u16 surfaceIndex;
+  void **heapId = (void **) (&data_02155c3c);
+  renderer[0] = func_020a94b8(data_02148958);
+  for (surfaceIndex = 0; surfaceIndex < INFO_LIST_SURFACE_COUNT; surfaceIndex++)
   {
-    p[i + 1] = func_0210c594(4, *heap);
-    *((void **) p[i + 1]) = func_020a8604(4, 1);
-    func_020a8810(*((void **) p[i + 1]), 7);
+    renderer[surfaceIndex + 1] = func_0210c594(INFO_LIST_SURFACE_HANDLE_SIZE, *heapId);
+    *((void **) renderer[surfaceIndex + 1]) = func_020a8604(INFO_LIST_WIDTH_SHIFT, INFO_LIST_HEIGHT_SHIFT);
+    func_020a8810(*((void **) renderer[surfaceIndex + 1]), INFO_LIST_PALETTE_INDEX);
   }
 
-  return p;
+  return renderer;
 }
 
 void func_0209df60(void **arr) {
