@@ -1,5 +1,6 @@
 /* 15 functions from 0x021191F0 to 0x0211A178 (main), found by ds-decomp. */
 #include "common.h"
+#include "sprite_draw.h"
 typedef struct {u16 index,pad; void *entries[256]; u32 enabled;} Cache02119728;
 extern Cache02119728 data_0216fdc4;
 extern void *data_0216fdc8[];
@@ -392,59 +393,60 @@ extern void func_0211a178(s32, s32, s32);
 extern void func_0211a3ac(s32, s32);
 extern void func_0211a26c(s32, s32, s32);
 extern void func_0211a128();
-void func_02119b34(u32 arg0) {
-    u8 *p = (u8 *)arg0;
-    u32 f30 = *(u32 *)(p + 0x30);
+/* Draw an animation cell with its SRT transform and optional VRAM transfer handle. */
+void func_02119b34(u32 animationAddress) {
+    u8 *animation = (u8 *)animationAddress;
+    u32 cell = *(u32 *)(animation + CELL_DRAW_CELL);
 
-    if (*(u16 *)(p + 0x4e) == 0) {
-        s32 f38 = *(s32 *)(p + 0x38);
-        switch (f38 != -1) {
+    if (*(u16 *)(animation + CELL_DRAW_TRANSFORM_FLAGS) == 0) {
+        s32 transferHandle = *(s32 *)(animation + CELL_DRAW_TRANSFER_HANDLE);
+        switch (transferHandle != -1) {
         default:
-            *(s32 *)(data_02155eb0 + 4) = f38;
-            func_02119728(f30);
-            *(s32 *)(data_02155eb0 + 4) = -1;
+            *(s32 *)(data_02155eb0 + CELL_DRAW_ACTIVE_TRANSFER_HANDLE) = transferHandle;
+            func_02119728(cell);
+            *(s32 *)(data_02155eb0 + CELL_DRAW_ACTIVE_TRANSFER_HANDLE) = -1;
             return;
         case 0:
-            func_02119728(f30);
+            func_02119728(cell);
             return;
         }
     }
 
     func_02119f1c();
 
-    if (*(u16 *)(p + 0x4e) & 8) {
-        s32 x;
-        s32 y;
-        y = *(s16 *)(p + 0x4a);
-        x = *(s16 *)(p + 0x48);
+    if (*(u16 *)(animation + CELL_DRAW_TRANSFORM_FLAGS) & CELL_DRAW_APPLY_TRANSLATION) {
+        s32 translationX;
+        s32 translationY;
+        translationY = *(s16 *)(animation + CELL_DRAW_TRANSLATE_Y);
+        translationX = *(s16 *)(animation + CELL_DRAW_TRANSLATE_X);
         if (func_0211c5d4(data_0216f234.f8) != 0) {
-            x = -x;
+            translationX = -translationX;
         }
         if (func_0211c5e8(data_0216f234.f8) != 0) {
-            y = -y;
+            translationY = -translationY;
         }
-        func_0211a178(x << 12, y << 12, 0);
+        func_0211a178(translationX << 12, translationY << 12, 0);
     }
 
-    if (*(u16 *)(p + 0x4e) & 4) {
-        s32 idx = ((s32)*(u16 *)(p + 0x4c) >> 4) * 2;
-        func_0211a3ac(gSinCosTable[idx], gSinCosTable[idx + 1]);
+    if (*(u16 *)(animation + CELL_DRAW_TRANSFORM_FLAGS) & CELL_DRAW_APPLY_ROTATION) {
+        s32 sinCosIndex = ((s32)*(u16 *)(animation + CELL_DRAW_ANGLE) >> 4) * 2;
+        func_0211a3ac(gSinCosTable[sinCosIndex], gSinCosTable[sinCosIndex + 1]);
     }
 
-    if (*(u16 *)(p + 0x4e) & 2) {
-        func_0211a26c(*(s32 *)(p + 0x40), *(s32 *)(p + 0x44), 0x1000);
+    if (*(u16 *)(animation + CELL_DRAW_TRANSFORM_FLAGS) & CELL_DRAW_APPLY_SCALE) {
+        func_0211a26c(*(s32 *)(animation + CELL_DRAW_SCALE_X), *(s32 *)(animation + CELL_DRAW_SCALE_Y), SPRITE_DRAW_UNIT_SCALE);
     }
 
     {
-        s32 f38 = *(s32 *)(p + 0x38);
-        switch (f38 != -1) {
+        s32 transferHandle = *(s32 *)(animation + CELL_DRAW_TRANSFER_HANDLE);
+        switch (transferHandle != -1) {
         default:
-            *(s32 *)(data_02155eb0 + 4) = f38;
-            func_02119728(f30);
-            *(s32 *)(data_02155eb0 + 4) = -1;
+            *(s32 *)(data_02155eb0 + CELL_DRAW_ACTIVE_TRANSFER_HANDLE) = transferHandle;
+            func_02119728(cell);
+            *(s32 *)(data_02155eb0 + CELL_DRAW_ACTIVE_TRANSFER_HANDLE) = -1;
             break;
         case 0:
-            func_02119728(f30);
+            func_02119728(cell);
             break;
         }
     }
