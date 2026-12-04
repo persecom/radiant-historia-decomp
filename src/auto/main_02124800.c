@@ -37,18 +37,12 @@ extern int func_02124e60(void);
 #pragma optimization_level 1
 
 void func_02124800(s32 *arg0, u8 *arg1) {
-    register u32 h;
-    register u32 ty;
-    register u32 tx;
-    register u32 w;
-    register u32 s;
-    register u32 t;
-    register u32 nh;
-
-    h = *(u16 *)(arg1 + 0x2e);
-    ty = (u32)*(s32 *)(arg1 + 0x28);
-    tx = (u32)*(s32 *)(arg1 + 0x24);
-    w = *(u16 *)(arg1 + 0x2c);
+    u32 h = *(u16 *)(arg1 + 0x2e);
+    u32 ty = (u32)*(s32 *)(arg1 + 0x28);
+    u32 tx = (u32)*(s32 *)(arg1 + 0x24);
+    u32 w = *(u16 *)(arg1 + 0x2c);
+    u32 s, t, nh;
+    s32 one, zero;
 
     tx = 0u - tx;
     ty = 0u - ty;
@@ -56,28 +50,27 @@ void func_02124800(s32 *arg0, u8 *arg1) {
     nh = 0u - (u32)h;
     t = nh * ty;
 
-    {
-        register s32 one = 0x1000;
-        register s32 zero = 0;
+    one = 0x1000;
+    zero = 0;
 
-        arg0[5] = one;
-        arg0[0] = one;
-        arg0[1] = zero;
+    arg0[5] = one;
+    arg0[0] = one;
+    arg0[1] = zero;
 
-        s <<= 4;
-        t <<= 4;
+    s <<= 4;
+    t <<= 4;
 
-        arg0[12] = (s32)s;
-        arg0[13] = (s32)t;
-        arg0[4] = zero;
-    }
+    arg0[12] = (s32)s;
+    arg0[13] = (s32)t;
+    arg0[4] = zero;
 }
 #pragma optimization_level 3
 #pragma opt_propagation off
-void func_02124850(s32 *out, u8 *p) {
+void func_02124850(s32 *__restrict out, u8 *__restrict p) {
     s32 w = *(u16 *)(p + 0x2c) << 12;
     s32 h = *(u16 *)(p + 0x2e) << 12;
-    s32 c, s, sx, cx, ss, sy, cy;
+    s32 c, s, sx, cx, ss, cy;
+    s32 sy;
     func_02002058(h, w);
     c = *(s16 *)(p + 0x22);
     sx = *(s32 *)(p + 0x18);
@@ -90,34 +83,31 @@ void func_02124850(s32 *out, u8 *p) {
     out[5] = cy;
     out[1] = (((s32)(((s64)sy * s) >> 12)) * func_02001ff4()) >> 12;
     func_02002058(w, h);
-    {
-        s32 w2 = *(u16 *)(p + 0x2c);
-        s32 h2 = *(u16 *)(p + 0x2e);
-        out[12] = (w2 * ss) << 4;
-        out[13] = (-h2 * (cy - 0x1000)) << 4;
-    }
+    out[12] = (*(u16 *)(p + 0x2c) * ss) << 4;
+    out[13] = (-(s32)*(u16 *)(p + 0x2e) * (cy - 0x1000)) << 4;
     out[4] = (-ss * func_02001ff4()) >> 12;
 }
-void func_0212491c(s32 *arg0, u8 *arg1) {
-    s32 w = *(u16 *)(arg1 + 0x2c) << 12;
-    s32 h = *(u16 *)(arg1 + 0x2e) << 12;
-    s32 val;
+void func_0212491c(s32 *matrix, u8 *textureSrt) {
+    /* Build the rotation-only texture matrix, correcting for the texture aspect ratio. */
+    s32 widthFx = *(u16 *)(textureSrt + TEX_SRT_WIDTH) << 12;
+    s32 heightFx = *(u16 *)(textureSrt + TEX_SRT_HEIGHT) << 12;
+    s32 cosine;
 
-    func_02002058(h, w);
-    val = *(s16 *)(arg1 + 0x22);
-    arg0[0] = val;
-    arg0[5] = val;
-    arg0[1] = (*(s16 *)(arg1 + 0x20) * func_02001ff4()) >> 12;
-    func_02002058(w, h);
+    func_02002058(heightFx, widthFx);
+    cosine = *(s16 *)(textureSrt + TEX_SRT_COS);
+    matrix[0] = cosine;
+    matrix[5] = cosine;
+    matrix[1] = (*(s16 *)(textureSrt + TEX_SRT_SIN) * func_02001ff4()) >> 12;
+    func_02002058(widthFx, heightFx);
     {
-        u16 h2 = *(u16 *)(arg1 + 0x2e);
-        s16 s2 = *(s16 *)(arg1 + 0x22);
-        u16 w2 = *(u16 *)(arg1 + 0x2c);
-        s16 s1 = *(s16 *)(arg1 + 0x20);
-        arg0[12] = (w2 * s1) << 4;
-        arg0[13] = (-h2 * (s2 - 0x1000)) << 4;
+        u16 height = *(u16 *)(textureSrt + TEX_SRT_HEIGHT);
+        s16 rotationCosine = *(s16 *)(textureSrt + TEX_SRT_COS);
+        u16 width = *(u16 *)(textureSrt + TEX_SRT_WIDTH);
+        s16 sine = *(s16 *)(textureSrt + TEX_SRT_SIN);
+        matrix[12] = (width * sine) << 4;
+        matrix[13] = (-height * (rotationCosine - TEXTURE_SRT_UNIT_SCALE)) << 4;
     }
-    arg0[4] = (-*(s16 *)(arg1 + 0x20) * func_02001ff4()) >> 12;
+    matrix[4] = (-*(s16 *)(textureSrt + TEX_SRT_SIN) * func_02001ff4()) >> 12;
 }
 
 #pragma opt_propagation off
