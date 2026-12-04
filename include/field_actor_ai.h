@@ -1,5 +1,12 @@
 #ifndef FIELD_ACTOR_AI_H
 #define FIELD_ACTOR_AI_H
+/* Screen-space position passed by value to field indicator updates. */
+typedef struct FieldIndicatorScreenPosition { s32 x, y; } FieldIndicatorScreenPosition;
+enum FieldActorIndicatorLayout {
+    FIELD_ACTOR_SCREEN_POSITION = 0xfc,
+    FIELD_ACTOR_INDICATOR_ID_BASE = 3001,
+    FIELD_ACTOR_INDICATOR_HIDDEN = 8
+};
 /* Byte offsets in a field actor and its movement/behavior state. */
 enum FieldActorAiOffset {
     FIELD_ACTOR_AI = 0xd0,
