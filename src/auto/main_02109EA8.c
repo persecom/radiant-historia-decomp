@@ -38,26 +38,27 @@ extern u8 data_02162578[];
 extern u8 data_02162580[];
 extern u8 data_021625c8[];
 
-void func_02109ea8(void *arg0) {
-    u8 *p = arg0;
-    u16 count = *(u16 *)(p + 0x14);
-    *(u16 *)(p + 0x14) = count - 1;
-    if (*(u16 *)(p + 0x14) != 0) {
+/* Release a cached file reference and free an unretained entry when its count reaches zero. */
+void func_02109ea8(void *entry) {
+    u8 *cacheEntry = entry;
+    u16 referenceCount = *(u16 *)(cacheEntry + FILE_CACHE_REFERENCES);
+    *(u16 *)(cacheEntry + FILE_CACHE_REFERENCES) = referenceCount - 1;
+    if (*(u16 *)(cacheEntry + FILE_CACHE_REFERENCES) != 0) {
         return;
     }
     if (data_02162564[1] != 0) {
         return;
     }
-    if (((*(u32 *)(p + 0xc) << 7) >> 31) != 0) {
+    if (((*(u32 *)(cacheEntry + FILE_CACHE_SIZE_FLAGS) << 7) >> 31) != 0) {
         return;
     }
-    linked_list_remove(data_0216256c, p);
-    func_0210c674(*(void **)(p + 8));
-    if (*(void **)(p + 0x10) != NULL) {
-        func_0210c5dc(*(void **)(p + 0x10));
-        *(void **)(p + 0x10) = NULL;
+    linked_list_remove(data_0216256c, cacheEntry);
+    func_0210c674(*(void **)(cacheEntry + FILE_CACHE_DATA));
+    if (*(void **)(cacheEntry + FILE_CACHE_AGE) != NULL) {
+        func_0210c5dc(*(void **)(cacheEntry + FILE_CACHE_AGE));
+        *(void **)(cacheEntry + FILE_CACHE_AGE) = NULL;
     }
-    func_0210c674(p);
+    func_0210c674(cacheEntry);
 }
 
 void func_02109f24(void) {
