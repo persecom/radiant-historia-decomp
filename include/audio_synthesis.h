@@ -38,12 +38,6 @@ enum AudioSynthesisWorkspaceLayout {
     AUDIO_SYNTHESIS_ALIGNMENT_MASK = 0x1f
 };
 
-/* CRI error dispatcher uses a 256-byte shared message and two callback words. */
-enum CriErrorMessageLayout {
-    CRI_ERROR_MESSAGE_BYTES = 0x100,
-    CRI_ERROR_STRING_LIMIT = 0xff,
-    CRI_ERROR_CALLBACK_FUNCTION = 0,
-    CRI_ERROR_CALLBACK_CONTEXT = 1
-};
+#include "cri_error.h"
 
 #endif
