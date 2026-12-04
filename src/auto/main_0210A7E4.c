@@ -84,29 +84,30 @@ extern u8 data_02170248[];
 extern void func_02120754(void *,s32,s32,u32);
 extern void func_021205ec(u32,const void *,u32);
 extern void func_0211e078(void *);
-s32 func_0210a7e4(void *arg0,s32 arg1,s32 arg2) {
-void *allocation; u32 *p=arg0; u32 zero; u32 *info; u32 extra; u32 size; u8 name[256];
-func_02005e80(name,data_02155c00,arg1);
-zero=0;info=0;extra=0;
-allocation=func_0210ab44(&info,(s32)name,(s32)&size);
+/* Load an NCLR palette, allocate texture-palette VRAM when needed, and upload its colors. */
+s32 func_0210a7e4(void *resource,s32 baseName,s32 vramType) {
+void *allocation; u32 *palette=resource; u32 zero; u32 *paletteData; u32 compressionInfo; u32 paletteSize; u8 fileName[256];
+func_02005e80(fileName,data_02155c00,baseName);
+zero=0;paletteData=0;compressionInfo=0;
+allocation=func_0210ab44(&paletteData,(s32)fileName,(s32)&paletteSize);
 if(!allocation)return zero;
-if(!func_02117878(allocation,&extra))extra=zero;
-func_02006dc4(info[3],info[2]);
-if(arg2==0) {
-p[5]=func_0210f20c(name,(size+3)&~3,size<=8,zero);
-if(p[5]==0) {
-data_02156154(p[5]);
+if(!func_02117878(allocation,&compressionInfo))compressionInfo=zero;
+func_02006dc4(paletteData[PALETTE_DATA_PIXELS],paletteData[PALETTE_DATA_SIZE]);
+if(vramType==0) {
+palette[PALETTE_RESOURCE_VRAM_KEY]=func_0210f20c(fileName,(paletteSize+3)&~3,paletteSize<=8,zero);
+if(palette[PALETTE_RESOURCE_VRAM_KEY]==0) {
+data_02156154(palette[PALETTE_RESOURCE_VRAM_KEY]);
 if(allocation)func_0210c5dc(allocation);
 return 0;
 }
-p[6]=(u16)p[5]*8;
+palette[PALETTE_RESOURCE_VRAM_ADDRESS]=(u16)palette[PALETTE_RESOURCE_VRAM_KEY]*8;
 func_0210e3dc();
-if(extra)func_02118d0c(info,extra,p[6],zero,(u32)p);
-else func_02118c14(info,p[6],zero,(u32)p);
-if(func_0211860c(p,zero))p[7]=func_02118600(p,zero);
+if(compressionInfo)func_02118d0c(paletteData,compressionInfo,palette[PALETTE_RESOURCE_VRAM_ADDRESS],zero,(u32)palette);
+else func_02118c14(paletteData,palette[PALETTE_RESOURCE_VRAM_ADDRESS],zero,(u32)palette);
+if(func_0211860c(palette,zero))palette[PALETTE_RESOURCE_LOADED_ADDRESS]=func_02118600(palette,zero);
 } else {
-if(extra)func_02118d0c(info,extra,0,arg2,(u32)p);
-else func_02118c14(info,0,arg2,(u32)p);
+if(compressionInfo)func_02118d0c(paletteData,compressionInfo,0,vramType,(u32)palette);
+else func_02118c14(paletteData,0,vramType,(u32)palette);
 }
 if(allocation)func_0210c5dc(allocation);
 return 1;
