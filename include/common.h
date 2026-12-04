@@ -4,6 +4,13 @@
 #define COMMON_H
 
 /* Byte offsets in the NitroSystem global 3D command and transform state. */
+/* Result-scene completion and saved battle outcome fields. */
+enum BattleResultsFlowLayout {
+    BATTLE_RESULTS_FINISHED = 0x3c,
+    BATTLE_RESULTS_OUTCOME = 0x135,
+    BATTLE_RESULTS_PENDING_ACTORS = 0x10c
+};
+
 enum NNSG3dGlobalLayout {
     G3D_GLB_BASE_TRANSLATION_X = 0xe0,
     G3D_GLB_BASE_TRANSLATION_Y = 0xe4,
