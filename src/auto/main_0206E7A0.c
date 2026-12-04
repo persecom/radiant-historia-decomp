@@ -1,15 +1,8 @@
 /* 8 functions from 0x0206E7A0 to 0x0206ED38 (main), found by ds-decomp. */
 #include "common.h"
 
-typedef struct {
-    u32 x;
-    u32 y;
-    u32 z;
-} UnkVec12;
-
-typedef struct {
-    u32 unk0[6];
-} UnkStruct24;
+typedef EffectPositionWords UnkVec12;
+typedef EffectSpawnParamWords UnkStruct24;
 
 extern u8 *data_021600e8;
 extern u32 data_02155c3c;
