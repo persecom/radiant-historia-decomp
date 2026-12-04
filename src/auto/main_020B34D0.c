@@ -203,22 +203,25 @@ u16 func_020b39f4(u8 *arg0, u32 arg1) {
 
 s32 func_020b3a28(void)
 {
-  int new_var;
-  u8 *r4 = func_020b3880();
-  u8 *r5 = func_020b3fd8();
-  if ((((*((s32 *) (r4 + 0x3438))) == 0) && ((*((u32 *) (r5 + 0x2aa4))) <= 2)) && ((*((u16 *) (func_020b4044() + 4))) != 0))
-  {
-    new_var = 2;
-    if ((*((s32 *) (r5 + 0x2aa4))) != 2)
+    /* Allow the selected buy item for categories 0/1, or category 2 in submenu state 2. */
+    int requiredSubmenu;
+    u8 *menuState = func_020b3880();
+    u8 *itemList = func_020b3fd8();
+    if ((((*(s32 *)(menuState + SHOP_MAIN_SELECTED_OPTION) == 0) &&
+          (*(u32 *)(itemList + SHOP_LIST_CATEGORY_FILTER) <= 2))) &&
+        (*(u16 *)(func_020b4044() + SHOP_ITEM_ID) != 0))
     {
-      return 1;
+        requiredSubmenu = 2;
+        if (*(s32 *)(itemList + SHOP_LIST_CATEGORY_FILTER) != 2)
+        {
+            return 1;
+        }
+        if (*(u8 *)(menuState + SHOP_SUBMENU_STATE) == requiredSubmenu)
+        {
+            return 1;
+        }
     }
-    if ((*((u8 *) (r4 + 0x3442))) == new_var)
-    {
-      return 1;
-    }
-  }
-  return 0;
+    return 0;
 }
 
 /* Recalculate eight equipment bonuses from the weapon, armor and three accessory slots. */
