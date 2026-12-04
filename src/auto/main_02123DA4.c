@@ -57,71 +57,72 @@ typedef struct { u32 f; } Flags_02123934;
 
 #pragma opt_lifetimes off
 
-void func_02123da4(const u8 *p)
+void func_02123da4(const u8 *transform)
 {
-  u32 v[15];
-  s32 sx;
-  s32 sy;
-  if ((*((u32 *) p)) & 8)
+  /* Submit a texture scale/translation matrix, then restore position/vector matrix mode. */
+  u32 commands[15];
+  s32 textureScaleX;
+  s32 textureScaleY;
+  if ((*((u32 *) transform)) & 8)
   {
-    v[0] = 0x101710;
+    commands[0] = 0x101710;
   }
   else
   {
-    v[0] = 0x101910;
+    commands[0] = 0x101910;
   }
-  v[1] = 3;
-  v[14] = 2;
-  v[13] = 0;
-  v[10] = 0;
-  v[9] = 0;
-  v[8] = 0;
-  v[7] = 0;
-  v[5] = 0;
-  v[4] = 0;
-  v[3] = 0;
-  if ((*((u32 *) p)) & 4)
+  commands[1] = 3;
+  commands[14] = 2;
+  commands[13] = 0;
+  commands[10] = 0;
+  commands[9] = 0;
+  commands[8] = 0;
+  commands[7] = 0;
+  commands[5] = 0;
+  commands[4] = 0;
+  commands[3] = 0;
+  if ((*((u32 *) transform)) & 4)
   {
-    v[11] = 0;
-    v[12] = 0;
-    if ((*((u32 *) p)) & 1)
+    commands[11] = 0;
+    commands[12] = 0;
+    if ((*((u32 *) transform)) & 1)
     {
-      v[2] = 4096;
-      v[6] = 4096;
+      commands[2] = 4096;
+      commands[6] = 4096;
     }
     else
     {
-      v[2] = *((const s32 *) (p + 24));
-      v[6] = *((const s32 *) (p + 28));
+      commands[2] = *((const s32 *) (transform + 24));
+      commands[6] = *((const s32 *) (transform + 28));
     }
   }
-  else if ((*((u32 *) p)) & 1)
+  else if ((*((u32 *) transform)) & 1)
   {
-    v[11] = -((*((const s32 *) (p + 36))) << 4) * (*((const u16 *) (p + 44)));
-    v[12] = -((*((const s32 *) (p + 40))) << 4) * (*((const u16 *) (p + 46)));
-    v[2] = 4096;
-    v[6] = 4096;
+    commands[11] = -((*((const s32 *) (transform + 36))) << 4) * (*((const u16 *) (transform + 44)));
+    commands[12] = -((*((const s32 *) (transform + 40))) << 4) * (*((const u16 *) (transform + 46)));
+    commands[2] = 4096;
+    commands[6] = 4096;
   }
   else
   {
-    v[11] = -((s32)((((s64) *((const s32 *) (p + 24))) * (*((const s32 *) (p + 36)))) >> 8)) * (*((const u16 *) (p + 44)));
-    v[12] = -((s32)((((s64) *((const s32 *) (p + 28))) * (*((const s32 *) (p + 40)))) >> 8)) * (*((const u16 *) (p + 46)));
-    v[2] = *((const s32 *) (p + 24));
-    v[6] = *((const s32 *) (p + 28));
+    commands[11] = -((s32)((((s64) *((const s32 *) (transform + 24))) * (*((const s32 *) (transform + 36)))) >> 8)) * (*((const u16 *) (transform + 44)));
+    commands[12] = -((s32)((((s64) *((const s32 *) (transform + 28))) * (*((const s32 *) (transform + 40)))) >> 8)) * (*((const u16 *) (transform + 46)));
+    commands[2] = *((const s32 *) (transform + 24));
+    commands[6] = *((const s32 *) (transform + 28));
   }
-  sx = *((const s32 *) (p + 48));
-  if (sx != 4096)
+  textureScaleX = *((const s32 *) (transform + 48));
+  if (textureScaleX != 4096)
   {
-    v[2] = (((s64) sx) * ((s32) v[2])) >> 12;
-    v[11] = (((s64) sx) * ((s32) v[11])) >> 12;
+    commands[2] = (((s64) textureScaleX) * ((s32) commands[2])) >> 12;
+    commands[11] = (((s64) textureScaleX) * ((s32) commands[11])) >> 12;
   }
-  sy = *((const s32 *) (p + 52));
-  if (sy != 4096)
+  textureScaleY = *((const s32 *) (transform + 52));
+  if (textureScaleY != 4096)
   {
-    v[6] = (((s64) sy) * ((s32) v[6])) >> 12;
-    v[12] = (((s64) sy) * ((s32) v[12])) >> 12;
+    commands[6] = (((s64) textureScaleY) * ((s32) commands[6])) >> 12;
+    commands[12] = (((s64) textureScaleY) * ((s32) commands[12])) >> 12;
   }
-  func_021205ec(v[0], (void *) (((u32) v) + 4), 14);
+  func_021205ec(commands[0], (void *) (((u32) commands) + 4), 14);
 }
 
 void func_02123f54(s32 *out,u8 *p) {
@@ -182,17 +183,15 @@ void func_02124130(s32 *__restrict arg0, u8 *__restrict arg1) {
     s32 b = *(s32 *)(arg1 + 0x1c);
     s32 y = *(s32 *)(arg1 + 0x28);
     s32 x = *(s32 *)(arg1 + 0x24);
-    u16 h = *(u16 *)(arg1 + 0x2e);
-    u16 w = *(u16 *)(arg1 + 0x2c);
+    s32 h = *(u16 *)(arg1 + 0x2e);
+    s32 w = *(u16 *)(arg1 + 0x2c);
     arg0[0] = a;
     arg0[5] = b;
     arg0[1] = 0;
-    {
-      s32 ww = (s32)(((s64)a * (((-(s32)w) << 11) - ((s32)w * x))) >> 8) + ((s32)w << 15);
-      s32 hh = (s32)(((s64)b * (((s32)h * y) + ((-(s32)h) << 11))) >> 8) + ((s32)h << 15);
-      arg0[12] = ww;
-      arg0[13] = hh;
-    }
+    w = (s32)(((s64)a * (((-w) << 11) - (w * x))) >> 8) + (w << 15);
+    h = (s32)(((s64)b * ((h * y) + ((-h) << 11))) >> 8) + (h << 15);
+    arg0[12] = w;
+    arg0[13] = h;
     arg0[4] = 0;
 }
 #pragma pop
