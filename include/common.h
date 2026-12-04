@@ -3306,6 +3306,15 @@ typedef struct PartySaveSlot {
     u8 pad_b3[0x128 - 0xb3];
 } PartySaveSlot;
 
+/* Widget slide rules are copied as four halfwords to preserve the table's layout. */
+typedef struct UiSlideWidgetRule { s16 widgetId; s16 edge; } UiSlideWidgetRule;
+typedef struct UiSlideRulePairStorage { u16 halfwords[4]; } UiSlideRulePairStorage;
+enum UiSlideRuleConstant {
+    UI_SLIDE_EDGE_BOTTOM = 0, UI_SLIDE_EDGE_TOP = 1,
+    UI_SLIDE_SCREEN_HEIGHT = 160, UI_SLIDE_TEXT_WIDGET = 13,
+    UI_SLIDE_TEXT_INSET = 5, UI_SLIDE_RULE_PAIR_COUNT = 2
+};
+
 /* A cartridge worker copies each request before executing and completing it. */
 typedef struct CartridgeTask {
     u32 execute;
