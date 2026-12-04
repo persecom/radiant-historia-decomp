@@ -79,39 +79,40 @@ void *func_020aa4d0(s32 arg0) {
     return NULL;
 }
 
+/* Load world fog groups and their pairs of parameters from _WorldFog.csv. */
 s32 func_020aa50c(void) {
-    void *list = data_021601d8;
-    void *file;
-    if (list == NULL) {
+    void *fogGroups = data_021601d8;
+    void *csv;
+    if (fogGroups == NULL) {
         return 1;
     }
-    file = func_021092d8(data_021500a8);
-    if (file != NULL) {
+    csv = func_021092d8(data_021500a8);
+    if (csv != NULL) {
         do {
-            s16 a = func_020f685c(file, 0);
-            s16 count = func_020f685c(file, 0);
-            if (a != 0 && count != 0) {
-                u8 *node = func_020aa3b0();
-                s16 i;
-                *(s16 *)(node + 0x14) = a;
-                for (i = 0; i < count; i++) {
-                    s32 v1;
-                    s32 v2;
-                    u8 *item;
-                    func_02109444(file);
-                    v1 = func_020f685c(file, 0);
-                    v2 = func_020f685c(file, 1);
-                    item = func_020aa380();
-                    *(s16 *)(item + 8) = v1;
-                    *(s16 *)(item + 0xa) = v2;
-                    func_021167f0(node + 8, item);
+            s16 groupId = func_020f685c(csv, 0);
+            s16 entryCount = func_020f685c(csv, 0);
+            if (groupId != 0 && entryCount != 0) {
+                u8 *group = func_020aa3b0();
+                s16 entryIndex;
+                *(s16 *)(group + 0x14) = groupId;
+                for (entryIndex = 0; entryIndex < entryCount; entryIndex++) {
+                    s32 firstParameter;
+                    s32 secondParameter;
+                    u8 *entry;
+                    func_02109444(csv);
+                    firstParameter = func_020f685c(csv, 0);
+                    secondParameter = func_020f685c(csv, 1);
+                    entry = func_020aa380();
+                    *(s16 *)(entry + 8) = firstParameter;
+                    *(s16 *)(entry + 0xa) = secondParameter;
+                    func_021167f0(group + 8, entry);
                 }
-                func_021167f0(list, node);
+                func_021167f0(fogGroups, group);
             }
-        } while (func_02109444(file) != 0);
+        } while (func_02109444(csv) != 0);
     }
-    if (file != NULL) {
-        func_021093b0(file);
+    if (csv != NULL) {
+        func_021093b0(csv);
     }
     return 0;
 }
