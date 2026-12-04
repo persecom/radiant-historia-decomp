@@ -3,6 +3,19 @@
 #ifndef COMMON_H
 #define COMMON_H
 
+/* Word indices in the cached background affine transform and its four hardware slots. */
+enum BackgroundAffineCacheLayout {
+    BG_AFFINE_CENTER_X_WORD = 0xe,
+    BG_AFFINE_CENTER_Y_WORD = 0xf,
+    BG_AFFINE_ORIGIN_X_WORD = 0x10,
+    BG_AFFINE_ORIGIN_Y_WORD = 0x11,
+    BG_AFFINE_DIRTY_WORD = 0x13,
+    BG_AFFINE_MAIN_BG2_SLOT = 4,
+    BG_AFFINE_MAIN_BG3_SLOT = 3,
+    BG_AFFINE_SUB_BG2_SLOT = 2,
+    BG_AFFINE_SUB_BG3_SLOT = 1
+};
+
 /* Text-run storage and positioning in the field message display. */
 enum FieldMessageTextLayout {
     FIELD_MESSAGE_RUN_STRIDE = 0x50,
