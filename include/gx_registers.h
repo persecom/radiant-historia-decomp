@@ -96,4 +96,12 @@ enum GxSubBackgroundBankConstants {
     VRAM_SUB_BG_BANK_C = 0x84,
     VRAM_SUB_BG_BANK_HI = 0x81
 };
+/* Main-engine background screen and bitmap address fields. */
+enum GxBackgroundScreenAddress {
+    GX_BG_MAIN_VRAM_BASE = 0x06000000,
+    GX_BG_SCREEN_BASE_MASK = 0x38000000,
+    GX_BG_SCREEN_BLOCK_MASK = 0x1f00,
+    GX_BG_BITMAP_ENABLE = 0x80,
+    GX_BG3_CONTROL_OFFSET = 0xe
+};
 #endif
