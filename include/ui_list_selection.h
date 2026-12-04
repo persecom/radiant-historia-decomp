@@ -13,6 +13,10 @@ enum UiListSelectionOffset {
     UI_LIST_POSITION_X = 0x44, UI_LIST_POSITION_Y = 0x46,
     UI_LIST_SCROLL_WIDGET = 0x6c,
     UI_LIST_CONFIRMED = 0x75,
+    /* Extended lists own a second child container and a styled panel widget. */
+    UI_LIST_PANEL_CHILDREN = 0x8c, UI_LIST_PANEL_WIDGET = 0x90,
+    UI_LIST_PANEL_WIDGET_TYPE = 0x0f,
+    UI_LIST_PANEL_STYLE_X = 5, UI_LIST_PANEL_STYLE_Y = 3,
     UI_LIST_ROW_UPDATE = 0x18,
     UI_LIST_ROW_INDEX = 0x3a
 };
