@@ -1,6 +1,9 @@
 #ifndef CAMERA_MOTION_H
 #define CAMERA_MOTION_H
 
+/* IEEE-754 single precision 1.0, passed as bits to the soft-float runtime. */
+#define CAMERA_LERP_ONE_BITS 0x3f800000
+
 /* Orbit angles wrap over a full unsigned 16-bit turn. */
 #define CAMERA_HALF_TURN 0x8000
 /* Finish tracking when the summed fixed-point axis distances are below two units. */
