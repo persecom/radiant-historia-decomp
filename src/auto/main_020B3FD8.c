@@ -55,34 +55,35 @@ void func_020b4058(s32 arg0) {
     func_02008f74(func_020b4044(), 0, 0xc);
 }
 
-void func_020b40a4(s32 arg0, u32 *arg1, u32 *arg2) {
-    u8 *work;
-    s32 i;
-    s32 n = 0;
+/* Find the first shop entry and exclusive end for the requested equipment category. */
+void func_020b40a4(s32 equipmentTab, u32 *categoryEnd, u32 *categoryStart) {
+    ShopItemList *list;
+    s32 index;
+    s32 count = 0;
     s32 first = -1;
-    s32 cat = 0;
-    work = func_020b3fd8();
-    if (arg0 == 0) {
-        cat = 1;
-    } else if (arg0 == 1) {
-        cat = 2;
-    } else if (arg0 == 2) {
-        cat = 3;
+    s32 category = 0;
+    list = (ShopItemList *)func_020b3fd8();
+    if (equipmentTab == 0) {
+        category = INVENTORY_MENU_IDS_301_424;
+    } else if (equipmentTab == 1) {
+        category = INVENTORY_MENU_IDS_520_619;
+    } else if (equipmentTab == 2) {
+        category = INVENTORY_MENU_IDS_701_797;
     }
-    for (i = 0; i < *(s32 *)(work + 0x2a9c); i++) {
-        u8 *item = func_020b4008(i);
+    for (index = 0; index < list->count; index++) {
+        ShopItemEntry *item = (ShopItemEntry *)func_020b4008(index);
         if (item != NULL) {
-            s32 x = func_020b3f14(*(u16 *)(item + 4));
-            if (x != -1 && x == cat) {
+            s32 itemCategory = func_020b3f14(item->id);
+            if (itemCategory != -1 && itemCategory == category) {
                 if (first == -1) {
-                    first = i;
+                    first = index;
                 }
-                n++;
+                count++;
             }
         }
     }
-    *arg1 = n + first;
-    *arg2 = first;
+    *categoryEnd = count + first;
+    *categoryStart = first;
 }
 
 void func_020b4150(void) {
