@@ -110,17 +110,18 @@ break;
 }
 }
 
-void func_02098694(u32 arg0) {
-    u8 *out = (u8 *)data_0216011c;
-    struct Table32 { s16 v[16]; } buf = *(const struct Table32 *)data_0214200c;
-    if (arg0 == 4 || arg0 == 6) {
+void func_02098694(u32 step) {
+    /* Load this tutorial step's value pair, leaving steps four and six unchanged. */
+    u8 *tutorial = (u8 *)data_0216011c;
+    BattleTutorialStepValues stepValues = *(const BattleTutorialStepValues *)data_0214200c;
+    if (step == 4 || step == 6) {
         return;
     }
-    u16 idx = arg0 * 2;
-    s16 v0 = buf.v[idx];
-    s16 v1 = buf.v[idx + 1];
-    *(s16 *)(out + 0x3a) = v0;
-    *(s16 *)(out + 0x3c) = v1;
+    u16 valueIndex = step * 2;
+    s16 stepValue3A = stepValues.values[valueIndex];
+    s16 stepValue3C = stepValues.values[valueIndex + 1];
+    *(s16 *)(tutorial + BATTLE_TUTORIAL_STEP_VALUE_3A) = stepValue3A;
+    *(s16 *)(tutorial + BATTLE_TUTORIAL_STEP_VALUE_3C) = stepValue3C;
 }
 
 void func_02098710(u16 arg0) {
