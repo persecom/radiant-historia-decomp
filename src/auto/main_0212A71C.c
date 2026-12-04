@@ -126,23 +126,24 @@ void func_0212a788(u8 *stream) {
         func_0212a774((u16 *)pcmBuffer, bufferSamples, channelStride, writePosition);
 }
 
-void func_0212a864(u8 *arg0) {
-    if (*(u32 *)(arg0 + 4) == 1) {
-        if (func_021297b8(*(u32 *)(arg0 + 8)) == 0) {
-            ((void (*)(u32, u8 *, u8 *, u8 *))(*(u32 *)(arg0 + 0x78)))(
-                *(u32 *)(arg0 + 0x7c), arg0 + 0x68, arg0 + 0x6c, arg0 + 0x70);
-            func_0212a61c(arg0);
-            *(u32 *)(arg0 + 4) = 2;
+void func_0212a864(u8 *stream) {
+    /* Acquire PCM space, run the decode job, and publish the completed block. */
+    if (*(u32 *)(stream + ADX_STREAM_STATE) == ADX_STREAM_WAITING_FOR_JOB) {
+        if (func_021297b8(*(u32 *)(stream + ADX_STREAM_JOB)) == 0) {
+            ((void (*)(u32, u8 *, u8 *, u8 *))(*(u32 *)(stream + ADX_STREAM_ACQUIRE_CALLBACK)))(
+                *(u32 *)(stream + ADX_STREAM_ACQUIRE_CONTEXT), stream + ADX_STREAM_WRITE_POSITION, stream + ADX_STREAM_AVAILABLE_SAMPLES, stream + ADX_STREAM_REMAINING_SAMPLES);
+            func_0212a61c(stream);
+            *(u32 *)(stream + ADX_STREAM_STATE) = ADX_STREAM_DECODING;
         }
     }
-    if (*(u32 *)(arg0 + 4) == 2) {
-        func_021298a8(*(u32 *)(arg0 + 8));
-        if (func_021297b8(*(u32 *)(arg0 + 8)) == 3) {
-            func_0212a788(arg0);
-            func_02129878((void *)*(u32 *)(arg0 + 8));
-            ((void (*)(u32, u32, u32))*(u32 *)(arg0 + 0x80))(
-                *(u32 *)(arg0 + 0x84), *(u32 *)(arg0 + 0x94), *(u32 *)(arg0 + 0x90));
-            *(u32 *)(arg0 + 4) = 3;
+    if (*(u32 *)(stream + ADX_STREAM_STATE) == ADX_STREAM_DECODING) {
+        func_021298a8(*(u32 *)(stream + ADX_STREAM_JOB));
+        if (func_021297b8(*(u32 *)(stream + ADX_STREAM_JOB)) == 3) {
+            func_0212a788(stream);
+            func_02129878((void *)*(u32 *)(stream + ADX_STREAM_JOB));
+            ((void (*)(u32, u32, u32))*(u32 *)(stream + ADX_STREAM_PUBLISH_CALLBACK))(
+                *(u32 *)(stream + ADX_STREAM_PUBLISH_CONTEXT), *(u32 *)(stream + ADX_STREAM_DECODED_BYTES), *(u32 *)(stream + ADX_STREAM_DECODED_SAMPLES));
+            *(u32 *)(stream + ADX_STREAM_STATE) = ADX_STREAM_BLOCK_READY;
         }
     }
 }
