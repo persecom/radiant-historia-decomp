@@ -114,23 +114,29 @@ void func_02095a9c(u8 *entry, u8 *action, s32 valueSlot, s32 variant) {
 }
 
 #pragma opt_propagation off
-void func_02095cb8(u8 *arg,s32 a,s32 b) {
-s32 id; u16 i; s32 x,y; u8 *p;
-if(!arg)return;
-p=*(u8 **)(arg+8); id=*(u16 *)p;
-if(arg[0x16]&1)return;
-arg[0x16]|=1;arg[0x16]|=4;arg[0x18]=a;
-y=*(s16 *)(p+0xe);x=*(s16 *)(p+0xc);
-func_020938b0(func_020936f8(0x53,id,x,(s16)(y-16),4,4,16),1,16);
-func_020938b0(func_020936f8(0x54,id,x,y,4,4,18),1,18);
-func_020938b0(func_020936f8(0x26,id,x,y,3,4,7),1,7);
-i=0;
-func_02094990(a,0);func_0209491c(a,b,1);
-do {s32 tag=i+0x77;void *obj;
-obj=func_020936f8((u16)(i+(a*4+0x2b)),id,x,y,3,4,(u16)tag);
-func_020938b0(obj,1,(u16)(i+0x77));
-i++;
-}while(i<4);
+/* Create an action overlay's frame and four tagged value sprites for the selected slot. */
+void func_02095cb8(u8 *entry, s32 slot, s32 value) {
+    s32 groupKey;
+    u16 digitIndex;
+    s32 x, y;
+    u8 *group;
+    if (!entry) return;
+    group = *(u8 **)(entry + ACTION_OVERLAY_GROUP); groupKey = *(u16 *)group;
+    if (entry[ACTION_OVERLAY_FLAGS] & ACTION_OVERLAY_CREATED) return;
+    entry[ACTION_OVERLAY_FLAGS] |= ACTION_OVERLAY_CREATED; entry[ACTION_OVERLAY_FLAGS] |= ACTION_OVERLAY_SPECIAL; entry[ACTION_OVERLAY_SLOT] = slot;
+    y = *(s16 *)(group + UI_SPRITE_GROUP_Y); x = *(s16 *)(group + UI_SPRITE_GROUP_X);
+    func_020938b0(func_020936f8(0x53, groupKey, x, (s16)(y - 16), 4, 4, 16), 1, 16);
+    func_020938b0(func_020936f8(0x54, groupKey, x, y, 4, 4, 18), 1, 18);
+    func_020938b0(func_020936f8(0x26, groupKey, x, y, 3, 4, ACTION_OVERLAY_VALUE_TAG), 1, ACTION_OVERLAY_VALUE_TAG);
+    digitIndex = 0;
+    func_02094990(slot, 0); func_0209491c(slot, value, 1);
+    do {
+        s32 tag = digitIndex + ACTION_OVERLAY_DIGIT_TAG;
+        void *spriteGroup;
+        spriteGroup = func_020936f8((u16)(digitIndex + (slot * 4 + 0x2b)), groupKey, x, y, 3, 4, (u16)tag);
+        func_020938b0(spriteGroup, 1, (u16)(digitIndex + ACTION_OVERLAY_DIGIT_TAG));
+        digitIndex++;
+    } while (digitIndex < ACTION_OVERLAY_DIGIT_COUNT);
 }
 #pragma opt_propagation on
 extern void func_02094990(s32,s32);
