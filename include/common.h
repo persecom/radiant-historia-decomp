@@ -741,7 +741,9 @@ enum VramBankMask {
     VRAM_BANK_A = 1, VRAM_BANK_B = 2, VRAM_BANK_C = 4, VRAM_BANK_D = 8,
     VRAM_BANK_E = 0x10, VRAM_BANK_F = 0x20, VRAM_BANK_G = 0x40,
     VRAM_BANK_H = 0x80, VRAM_BANK_I = 0x100,
-    VRAM_STATE_LCDC = 0, VRAM_STATE_MAIN_OBJ = 2
+    VRAM_STATE_LCDC = 0, VRAM_STATE_MAIN_OBJ = 2,
+    VRAM_STATE_ARM7 = 3,
+    VRAM_ARM7_SLOT_0 = 0x82, VRAM_ARM7_SLOT_1 = 0x8a
 };
 /* Nitro 3D material texture binding fields and packed texture formats. */
 enum MaterialTextureBindingLayout {
