@@ -163,29 +163,30 @@ s32 battle_grid_resolve_moves(void) {
     return result;
 }
 
-s32 func_0202e260(u32 arg0) {
-    u8 *sub;
-    u32 i;
-    u32 start;
-    u32 end;
-    if (arg0 == 0) {
-        start = 0;
-        end = 9;
-    } else if (arg0 == 1) {
-        start = 9;
-        end = 12;
+/* Find the first actor with an enabled unit on the selected battle side. */
+s32 func_0202e260(u32 side) {
+    u8 *occupant;
+    u32 cellIndex;
+    u32 firstCell;
+    u32 endCell;
+    if (side == 0) {
+        firstCell = 0;
+        endCell = 9;
+    } else if (side == 1) {
+        firstCell = 9;
+        endCell = 12;
     }
-    for (i = start; i < end; i++) {
-        u8 *entry = data_02160244[2 + i];
-        sub = *(u8 **)(entry + 0x10);
-        while (sub != NULL) {
-            u8 *a = *(u8 **)(sub + 0);
-            if (a != NULL && *(u8 **)(a + 0x118) != NULL) {
-                if (*(u8 **)(*(u8 **)(a + 0x118) + 0x70) != NULL) {
-                    return (s32)a;
+    for (cellIndex = firstCell; cellIndex < endCell; cellIndex++) {
+        u8 *cell = data_02160244[2 + cellIndex];
+        occupant = *(u8 **)(cell + BATTLE_CELL_OCCUPANT_LIST);
+        while (occupant != NULL) {
+            u8 *actor = *(u8 **)(occupant + 0);
+            if (actor != NULL && *(u8 **)(actor + BATTLE_ACTOR_UNIT) != NULL) {
+                if (*(u8 **)(*(u8 **)(actor + BATTLE_ACTOR_UNIT) + BATTLE_UNIT_STATUS_ENABLED) != NULL) {
+                    return (s32)actor;
                 }
             }
-            sub = *(u8 **)(sub + 0xc);
+            occupant = *(u8 **)(occupant + BATTLE_OCCUPANT_NEXT);
         }
     }
     return 0;
