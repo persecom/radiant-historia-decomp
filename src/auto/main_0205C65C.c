@@ -184,22 +184,30 @@ void func_0205ca14(u8 *actor) {
     func_020d4eb8(actor);
 }
 
-void func_0205cafc(s32 *arg0) {
-u8 count = 0;
-u8 *p = *(u8 **)((u8 *)arg0 + 0x128);
-s32 dy;
-func_0205bc60(arg0, &count, 20);
-dy = (arg0[10] - arg0[1]) >> 12;
-if (dy < 0) dy = -dy;
-if (dy < 10) { arg0[13] = 0; count++; }
-if (count >= 2) {
-s32 zero = 0;
-arg0[0] = arg0[6]; arg0[1] = arg0[7]; arg0[2] = arg0[8];
-arg0[12] = zero; arg0[13] = zero; arg0[14] = zero;
-if (((u8 *)arg0)[0x104]) actor_set_anim_state(arg0,zero,zero);
-actor_apply_dot_effects(arg0,2);
-*(s32 *)(p+0x24)=0;
-} else func_020020f8(arg0, arg0 + 12, arg0);
+void func_0205cafc(s32 *actor) {
+    /* Stop near home, restore the home position, and finish the return action. */
+    u8 stoppedCount = 0;
+    u8 *action = *(u8 **)((u8 *)actor + BATTLE_ACTOR_ACTION_CONTEXT);
+    s32 heightDifference;
+    func_0205bc60(actor, &stoppedCount, BATTLE_RETURN_HORIZONTAL_TOLERANCE);
+    heightDifference = (actor[BATTLE_RETURN_TARGET_Y] - actor[BATTLE_RETURN_Y]) >> 12;
+    if (heightDifference < 0) heightDifference = -heightDifference;
+    if (heightDifference < BATTLE_RETURN_HEIGHT_TOLERANCE) {
+        actor[BATTLE_RETURN_STEP_Y] = 0;
+        stoppedCount++;
+    }
+    if (stoppedCount >= 2) {
+        s32 zero = 0;
+        actor[BATTLE_RETURN_X] = actor[BATTLE_RETURN_HOME_X];
+        actor[BATTLE_RETURN_Y] = actor[BATTLE_RETURN_HOME_Y];
+        actor[BATTLE_RETURN_Z] = actor[BATTLE_RETURN_HOME_Z];
+        actor[BATTLE_RETURN_STEP_X] = zero;
+        actor[BATTLE_RETURN_STEP_Y] = zero;
+        actor[BATTLE_RETURN_STEP_Z] = zero;
+        if (((u8 *)actor)[ACTOR_ANIMATION_STATE]) actor_set_anim_state(actor, zero, zero);
+        actor_apply_dot_effects(actor, 2);
+        *(s32 *)(action + BATTLE_ACTION_NEXT_STATE) = 0;
+    } else func_020020f8(actor, actor + BATTLE_RETURN_STEP_X, actor);
 }
 
 extern s32 func_0205bcb0(void *, u16);
