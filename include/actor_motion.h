@@ -89,5 +89,23 @@ enum ActorRouteLayout {
     ACTOR_ROUTE_NODE_Z = 0xc, ACTOR_ROUTE_NODE_NEXT = 0x14,
     ACTOR_ROUTE_BEHAVIOR = 0x25, ACTOR_ROUTE_BEHAVIOR_KIND = 2
 };
+/* Partial layouts used to prepare a battle approach with an elevated destination. */
+typedef struct BattleApproachCommand {
+    u8 *targetActor;
+    u8 unk_04[0x2a];
+    s16 heightOffset;
+    u8 unk_30[0x22];
+    s16 angleVariant;
+} BattleApproachCommand;
+typedef struct BattleApproachActor {
+    u8 unk_00[4];
+    s32 positionY;
+    u8 unk_08[0x20];
+    s32 destinationY;
+    u8 unk_2c[4];
+    s32 velocityX, velocityY, velocityZ;
+    u8 unk_3c[0xec];
+    BattleApproachCommand *command;
+} BattleApproachActor;
 #endif
 
