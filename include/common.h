@@ -2,6 +2,15 @@
  * in new headers next to it. */
 #ifndef COMMON_H
 #define COMMON_H
+/* Fixed-point view rectangles and OAM callbacks for the two 2D render surfaces. */
+enum ScreenRenderSurfaceLayout {
+    SCREEN_SURFACE_X = 0, SCREEN_SURFACE_Y = 4,
+    SCREEN_SURFACE_WIDTH = 8, SCREEN_SURFACE_HEIGHT = 12,
+    SCREEN_SURFACE_TARGET = 0x14, SCREEN_SURFACE_OAM_CALLBACK = 0x28,
+    SCREEN_SURFACE_AFFINE_CALLBACK = 0x2c, SCREEN_SURFACE_SIZE = 72,
+    SCREEN_RENDERER_Z = 0x80, SCREEN_WIDTH_FX = 0x100000,
+    SCREEN_HEIGHT_FX = 0xc0000, SCREEN_TARGET_MAIN = 1, SCREEN_TARGET_SUB = 2
+};
 /* Cell-animation VRAM transfers: texture, main OBJ, and sub OBJ destinations. */
 enum CellTransferLayout {
     CELL_TRANSFER_CALLBACK_WORD = 0, CELL_TRANSFER_COUNT_WORD = 1,
