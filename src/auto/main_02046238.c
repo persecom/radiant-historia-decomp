@@ -282,24 +282,25 @@ void func_020468e0(u8 arg0) {
     }
 }
 
-void func_0204690c(u32 arg0, s32 arg1) {
-    Unk20 buf;
-    if (arg1 == 0) {
+/* Draw the enabled full-screen fade using the requested polygon alpha. */
+void func_0204690c(u32 alpha, s32 enabled) {
+    Unk20 fadeQuad;
+    if (enabled == 0) {
         return;
     }
-    buf = data_0213f308;
-    *(volatile u32 *)0x040004A4 = 0x3000080 | (arg0 << 16);
-    *(volatile u32 *)0x04000480 = 0x7fff;
-    buf.unk[1] = 0;
-    buf.unk[2] = 0;
-    buf.unk[3] = 0x100;
-    buf.unk[4] = 0xc0;
-    buf.unk[8] = 0x100;
-    buf.unk[9] = 0xc0;
-    buf.unk[5] = 0;
-    buf.unk[6] = 0;
-    *(volatile u32 *)0x040004A8 = 0;
-    func_021098ac(&buf);
+    fadeQuad = data_0213f308;
+    *(volatile u32 *)QUAD_GX_POLYGON_ATTR = FIELD_FADE_POLYGON_ATTR | (alpha << 16);
+    *(volatile u32 *)QUAD_GX_COLOR = QUAD_COLOR_WHITE;
+    fadeQuad.unk[QUAD_DESC_TEXTURE_X] = 0;
+    fadeQuad.unk[QUAD_DESC_TEXTURE_Y] = 0;
+    fadeQuad.unk[QUAD_DESC_TEXTURE_WIDTH] = FIELD_SCREEN_WIDTH;
+    fadeQuad.unk[QUAD_DESC_TEXTURE_HEIGHT] = FIELD_SCREEN_HEIGHT;
+    fadeQuad.unk[QUAD_DESC_DISPLAY_WIDTH] = FIELD_SCREEN_WIDTH;
+    fadeQuad.unk[QUAD_DESC_DISPLAY_HEIGHT] = FIELD_SCREEN_HEIGHT;
+    fadeQuad.unk[QUAD_DESC_POSITION_X] = 0;
+    fadeQuad.unk[QUAD_DESC_POSITION_Y] = 0;
+    *(volatile u32 *)QUAD_GX_TEXIMAGE_PARAM = 0;
+    func_021098ac(&fadeQuad);
 }
 
 void func_020469ac(void) {
