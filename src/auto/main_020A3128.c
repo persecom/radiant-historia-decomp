@@ -84,7 +84,8 @@ extern void *func_0203be10(s32);
 extern void func_0203be60(void *, s32, s32);
 extern void func_0203bef0();
 extern void func_0203bfdc();
-void func_020a31c8(s32 arg0) {
+/* Create the UI sprite callback manager once, load the screen's entries, and register its tasks. */
+void func_020a31c8(s32 screenMode) {
     if (data_0216012c != 0) {
         return;
     }
@@ -92,8 +93,8 @@ void func_020a31c8(s32 arg0) {
     func_02108ffc();
     *data_0216012c = func_0203c0d8();
     **(u32 **)data_0216012c = (u32)func_020a3bb8;
-    func_020a3244(arg0);
-    func_0203c1c0(*data_0216012c, 0x3f3, 0x3e9);
+    func_020a3244(screenMode);
+    func_0203c1c0(*data_0216012c, UI_SPRITE_SELECTION_TASK_PRIORITY, UI_SPRITE_UPDATE_TASK_PRIORITY);
 }
 
 extern void *func_020a3730(void *,s32);
