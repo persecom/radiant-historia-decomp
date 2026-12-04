@@ -174,27 +174,28 @@ void func_02096ad4(u8 *entry, u8 *selectedCombatant, s32 paletteMode) {
     }
 }
 
-void func_02096cfc(u8 *p){
-u8 *node;
-if(*(u8 **)(data_02160110+0x104)==0){
-node=func_020936f8(14,0x321,0,0,3,2,13);
-func_020938b0(node,1,13);
-node=func_020936f8(16,0x321,0,0,4,4,2);
-func_020938b0(node,1,2);
-node=func_020936f8((u16)(p[0x114]+1),0x321,0,0,2,4,6);
-func_020938b0(node,1,6);
-*(u8 **)(node+8)=p;
-*(u8 **)(data_02160110+0x104)=node;
+/* Rebuild the temporary three-sprite overlay for the specified combatant. */
+void func_02096cfc(u8 *combatant){
+u8 *spriteGroup;
+if(*(u8 **)(data_02160110+BATTLE_OVERLAY_ACTIVE_GROUP)==0){
+spriteGroup=func_020936f8(14,BATTLE_OVERLAY_GROUP_KEY,0,0,3,2,13);
+func_020938b0(spriteGroup,1,13);
+spriteGroup=func_020936f8(16,BATTLE_OVERLAY_GROUP_KEY,0,0,4,4,2);
+func_020938b0(spriteGroup,1,2);
+spriteGroup=func_020936f8((u16)(combatant[BATTLE_PALETTE_COMBATANT_SLOT]+1),BATTLE_OVERLAY_GROUP_KEY,0,0,2,4,6);
+func_020938b0(spriteGroup,1,6);
+*(u8 **)(spriteGroup+BATTLE_OVERLAY_COMBATANT)=combatant;
+*(u8 **)(data_02160110+BATTLE_OVERLAY_ACTIVE_GROUP)=spriteGroup;
 }else{
-func_020934ac(*(u8 **)(data_02160110+0x104));
-node=func_020936f8(14,0x321,0,0,3,2,13);
-func_020938b0(node,1,13);
-node=func_020936f8(16,0x321,0,0,4,4,2);
-func_020938b0(node,1,2);
-node=func_020936f8((u16)(p[0x114]+1),0x321,0,0,2,4,6);
-func_020938b0(node,1,6);
-*(u8 **)(node+8)=p;
-*(u8 **)(data_02160110+0x104)=node;
+func_020934ac(*(u8 **)(data_02160110+BATTLE_OVERLAY_ACTIVE_GROUP));
+spriteGroup=func_020936f8(14,BATTLE_OVERLAY_GROUP_KEY,0,0,3,2,13);
+func_020938b0(spriteGroup,1,13);
+spriteGroup=func_020936f8(16,BATTLE_OVERLAY_GROUP_KEY,0,0,4,4,2);
+func_020938b0(spriteGroup,1,2);
+spriteGroup=func_020936f8((u16)(combatant[BATTLE_PALETTE_COMBATANT_SLOT]+1),BATTLE_OVERLAY_GROUP_KEY,0,0,2,4,6);
+func_020938b0(spriteGroup,1,6);
+*(u8 **)(spriteGroup+BATTLE_OVERLAY_COMBATANT)=combatant;
+*(u8 **)(data_02160110+BATTLE_OVERLAY_ACTIVE_GROUP)=spriteGroup;
 }
 }
 
