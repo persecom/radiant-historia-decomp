@@ -203,19 +203,20 @@ void func_020d5fd0(BattleMotionQueueOwner *actor) {
     } while (skippedCommand != zero);
 }
 
-void func_020d6048(s32 arg0) {
-    s32 one = 1;
-    void *p = *(void **)(data_02160a74 + 0x94);
+/* Recreate the battle action-name panel and display the centered trick-name message. */
+void func_020d6048(s32 messageId) {
+    s32 centered = 1;
+    void *panel = *(void **)(data_02160a74 + 0x94);
 
-    func_020b52f4(one);
-    func_020a5ce4(p);
-    func_020a9544(*(void **)p);
+    func_020b52f4(centered);
+    func_020a5ce4(panel);
+    func_020a9544(*(void **)panel);
     {
         s32 zero = 0;
-        *(u32 *)p = zero;
-        battle_ui_setup_panel(p, zero);
-        func_020a8810(*(void **)((u8 *)p + 4), 0x10);
-        func_020e24bc(p, zero, 7, arg0, one);
+        *(u32 *)panel = zero;
+        battle_ui_setup_panel(panel, zero);
+        func_020a8810(*(void **)((u8 *)panel + BATTLE_TEXT_OBJECT), 0x10);
+        func_020e24bc(panel, zero, 7, messageId, centered);
     }
 }
 
