@@ -315,24 +315,25 @@ static void func_02108ffc(void) {
     func_021256b4();
 }
 
+/* Restart looping ADX tracks that have ended, then service active playback. */
 void func_02109040(void) {
-    u32 i = 0;
-    AdxMusicPlayers *p;
-    if (func_021090f4(i, 1) == 3) {
-        p = data_021624f8;
-        if (p->flags[i] & 2) {
-            func_021089e8(i, p->track_ids[i], 3);
+    u32 playerIndex = 0;
+    AdxMusicPlayers *players;
+    if (func_021090f4(playerIndex, 1) == 3) {
+        players = data_021624f8;
+        if (players->flags[playerIndex] & 2) {
+            func_021089e8(playerIndex, players->track_ids[playerIndex], 3);
         }
     }
-    i = 1;
-    if (func_021090f4(i, 1) == 3) {
-        p = data_021624f8;
-        if (p->flags[i] & 2) {
-            func_021089e8(i, p->track_ids[i], 3);
+    playerIndex = 1;
+    if (func_021090f4(playerIndex, 1) == 3) {
+        players = data_021624f8;
+        if (players->flags[playerIndex] & 2) {
+            func_021089e8(playerIndex, players->track_ids[playerIndex], 3);
         }
     }
-    p = data_021624f8;
-    if (!(p->flags[0] & 1) && !(p->flags[1] & 1)) {
+    players = data_021624f8;
+    if (!(players->flags[0] & 1) && !(players->flags[1] & 1)) {
         return;
     }
     *(u64 *)((u8 *)&data_021624f8 + 4) = func_02007904();
