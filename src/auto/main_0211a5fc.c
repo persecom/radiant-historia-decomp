@@ -59,22 +59,23 @@ extern void func_02118e84(void *, s32, s32);
 extern s32 func_0200283c(s32);
 extern s32 func_020027d4(s32, s32, s32);
 
-void func_0211a5fc(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u32 arg4, u32 arg5, u32 arg6, u32 arg7) {
-    u8 *ptr = (u8 *)data_021701cc[2] + arg0 * 0x30;
-    func_02118e68(ptr);
-    if (arg1 != -1) {
-        func_02118e84(ptr, 0, arg1);
+/* Configure VRAM destinations and source buffers for a cell-transfer state. */
+void func_0211a5fc(s32 stateIndex, s32 textureDestination, s32 mainObjDestination, s32 subObjDestination, u32 destinationBytes, u32 objSource, u32 textureSource, u32 sourceBytes) {
+    u8 *state = (u8 *)data_021701cc[CELL_TRANSFER_STATES_WORD] + stateIndex * CELL_TRANSFER_STATE_SIZE;
+    func_02118e68(state);
+    if (textureDestination != -1) {
+        func_02118e84(state, 0, textureDestination);
     }
-    if (arg2 != -1) {
-        func_02118e84(ptr, 1, arg2);
+    if (mainObjDestination != -1) {
+        func_02118e84(state, 1, mainObjDestination);
     }
-    if (arg3 != -1) {
-        func_02118e84(ptr, 2, arg3);
+    if (subObjDestination != -1) {
+        func_02118e84(state, 2, subObjDestination);
     }
-    *(u32 *)(ptr + 0xc) = arg4;
-    *(u32 *)(ptr + 0x10) = arg5;
-    *(u32 *)(ptr + 0x14) = arg6;
-    *(u32 *)(ptr + 0x18) = arg7;
+    *(u32 *)(state + CELL_TRANSFER_DESTINATION_BYTES) = destinationBytes;
+    *(u32 *)(state + CELL_TRANSFER_OBJ_SOURCE) = objSource;
+    *(u32 *)(state + CELL_TRANSFER_TEXTURE_SOURCE) = textureSource;
+    *(u32 *)(state + CELL_TRANSFER_SOURCE_BYTES) = sourceBytes;
 }
 
 #pragma push
