@@ -1,5 +1,13 @@
 #ifndef BATTLE_COMMAND_H
 #define BATTLE_COMMAND_H
+/* Battle target cursor coordinates map the enemy grid and party row to cell IDs. */
+enum BattleTargetCursorLayout {
+    BATTLE_TARGET_CURSOR = 0xb8,
+    BATTLE_TARGET_CURSOR_X = 2,
+    BATTLE_TARGET_CURSOR_Y = 3,
+    BATTLE_TARGET_CURSOR_MODE = 9,
+    BATTLE_TARGET_CURSOR_DISABLED = 1
+};
 
 /* Byte offsets used while filtering the active combatant's command menu. */
 enum BattleCommandOffset {
