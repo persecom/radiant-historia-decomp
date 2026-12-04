@@ -63,32 +63,33 @@ s32 func_020db298(void *arg0, u8 *arg1, s32 arg2, s32 arg3) {
     return -1;
 }
 
-void func_020db35c(void *arg0,s32 arg1) {
-u8 *p=arg0;
-u8 *q=*(u8 **)(p+0x128);
-s32 zero=0;
-if (!p) return;
-if ((u16)(*(u16 *)(p+0x8c)+0x159b)<=2) {
-u8 *t=*(u8 **)(p+0x118);
-if (*(s32 *)(t+4)<=0) {
-*(s32 *)(t+4)=1; *(u32 *)(p+0x80)|=0x10000;
-}
-}
-if (*(s32 *)(*(u8 **)(p+0x118)+4)<0) *(s32 *)(*(u8 **)(p+0x118)+4)=zero;
-if (arg1==1) *(s32 *)(*(u8 **)(p+0x118)+4)=zero;
-if ((*(u32 *)(p+0x80)&0x800) || *(s32 *)(*(u8 **)(p+0x118)+4)!=0) return;
-if (**(u8 **)(p+0x118)==1) func_020da8c0(p,9);
-if (**(u8 **)(p+0x118)==0 && (*(u32 *)(p+0x80)&0x20000)) {
-*(u32 *)(p+0x80)&=~0x20000;
-*(u32 *)(q+0x18)&=~2;
-*(u16 *)(*(u8 **)(p+0x118)+0xbc)=zero;
-}
-if (**(u8 **)(p+0x118)==0 && !(data_02160260[0x8c]==1 && *(u16 *)(p+0x8c)==1)) {
-actor_set_anim_state(p,6,0);
-}
-*(s32 *)(*(u8 **)(p+0x118)+0x70)=zero;
-p[0x9c]=zero;
-p[0xa2]|=1;
-func_0202bec8(p);func_020db4ac(p);func_020c3020(p);func_02030748(1);
+/* Handle zero-health actors, preserving special survivors and clearing combat references. */
+void func_020db35c(void *actorPtr, s32 forceDefeat) {
+    u8 *actor = actorPtr;
+    u8 *actionContext = *(u8 **)(actor + BATTLE_DEFEAT_ACTION_CONTEXT);
+    s32 zero = 0;
+    if (!actor) return;
+    if ((u16)(*(u16 *)(actor + BATTLE_DEFEAT_ACTOR_KIND) + 0x159b) <= 2) {
+        u8 *unit = *(u8 **)(actor + BATTLE_DEFEAT_UNIT);
+        if (*(s32 *)(unit + BATTLE_DEFEAT_UNIT_HP) <= 0) {
+            *(s32 *)(unit + BATTLE_DEFEAT_UNIT_HP) = 1; *(u32 *)(actor + BATTLE_DEFEAT_ACTOR_FLAGS) |= 0x10000;
+        }
+    }
+    if (*(s32 *)(*(u8 **)(actor + BATTLE_DEFEAT_UNIT) + BATTLE_DEFEAT_UNIT_HP) < 0) *(s32 *)(*(u8 **)(actor + BATTLE_DEFEAT_UNIT) + BATTLE_DEFEAT_UNIT_HP) = zero;
+    if (forceDefeat == 1) *(s32 *)(*(u8 **)(actor + BATTLE_DEFEAT_UNIT) + BATTLE_DEFEAT_UNIT_HP) = zero;
+    if ((*(u32 *)(actor + BATTLE_DEFEAT_ACTOR_FLAGS) & 0x800) || *(s32 *)(*(u8 **)(actor + BATTLE_DEFEAT_UNIT) + BATTLE_DEFEAT_UNIT_HP) != 0) return;
+    if (**(u8 **)(actor + BATTLE_DEFEAT_UNIT) == 1) func_020da8c0(actor, 9);
+    if (**(u8 **)(actor + BATTLE_DEFEAT_UNIT) == 0 && (*(u32 *)(actor + BATTLE_DEFEAT_ACTOR_FLAGS) & 0x20000)) {
+        *(u32 *)(actor + BATTLE_DEFEAT_ACTOR_FLAGS) &= ~0x20000;
+        *(u32 *)(actionContext + 0x18) &= ~2;
+        *(u16 *)(*(u8 **)(actor + BATTLE_DEFEAT_UNIT) + BATTLE_DEFEAT_UNIT_FIELD_BC) = zero;
+    }
+    if (**(u8 **)(actor + BATTLE_DEFEAT_UNIT) == 0 && !(data_02160260[0x8c] == 1 && *(u16 *)(actor + BATTLE_DEFEAT_ACTOR_KIND) == 1)) {
+        actor_set_anim_state(actor, 6, 0);
+    }
+    *(s32 *)(*(u8 **)(actor + BATTLE_DEFEAT_UNIT) + BATTLE_DEFEAT_UNIT_GRID_MASK) = zero;
+    actor[0x9c] = zero;
+    actor[0xa2] |= 1;
+    func_0202bec8(actor); func_020db4ac(actor); func_020c3020(actor); func_02030748(1);
 }
 
