@@ -20,4 +20,10 @@ enum FallingHazardLayout {
     FALLING_HAZARD_MAX_SHADOW = 6
 };
 
+/* Ambient effect spawning makes eight independent one-in-four attempts per update. */
+enum FieldAmbientEffectConstants {
+    FIELD_AMBIENT_SPAWN_ATTEMPTS = 8,
+    FIELD_AMBIENT_EFFECT_ID = 0x78,
+    FIELD_AMBIENT_COPY_POSITION = 2
+};
 #endif
