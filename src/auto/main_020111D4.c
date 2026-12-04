@@ -254,19 +254,20 @@ void func_02011660(void) {
     data_0215fa34[1] = 0;
 }
 
-void func_02011674(void *arg0) {
-    u8 *p = (u8 *)arg0;
-    u32 saved = func_02008128();
+void func_02011674(void *workerArgument) {
+    /* Initialize and start the cartridge task worker once, with interrupts disabled. */
+    u8 *worker = (u8 *)workerArgument;
+    u32 interruptState = func_02008128();
 
     if (data_0215fc08 == NULL) {
-        data_0215fc08 = arg0;
-        func_02011700(p + 0xc4);
+        data_0215fc08 = workerArgument;
+        func_02011700(worker + CARTRIDGE_WORKER_TASK_STORAGE);
         func_02011700(data_0215fc0c);
-        *(u32 *)(p + 0xc0) = 0;
-        func_020062d8(arg0, func_02011714, arg0, &data_02160030, 0x400, 0x14);
-        func_020065c8(arg0);
+        *(u32 *)(worker + CARTRIDGE_WORKER_PENDING_TASK) = 0;
+        func_020062d8(workerArgument, func_02011714, workerArgument, &data_02160030, CARTRIDGE_WORKER_STACK_BYTES, CARTRIDGE_WORKER_PRIORITY);
+        func_020065c8(workerArgument);
     }
-    func_0200813c(saved);
+    func_0200813c(interruptState);
 }
 
 void func_02011700(void *arg0) {
