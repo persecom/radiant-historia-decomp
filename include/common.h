@@ -23,6 +23,14 @@ enum ActiveSoundInstanceLayout {
     ACTIVE_SOUND_VOLUME_41 = 0x41, ACTIVE_SOUND_FADING_OUT = 2
 };
 
+/* Field-camera distance control flags and configured distance increments. */
+enum FieldCameraDistanceLayout {
+    FIELD_CAMERA_DISTANCE_FLAGS = 0x88, FIELD_CAMERA_BASE_DISTANCE = 0x90,
+    FIELD_CAMERA_FAR_INCREMENT = 0x92, FIELD_CAMERA_NEAR_INCREMENT = 0x94,
+    FIELD_CAMERA_DISTANCE_STEP_FX = 0x20000,
+    FIELD_CAMERA_MIN_DISTANCE = 0x200
+};
+
 /* A pivot key supplies one unit matrix element and two signed components. */
 enum AnimationRotationKeyEncoding {
     ANIMATION_ROTATION_PIVOT_KEY = 0x8000,
