@@ -192,37 +192,38 @@ void func_0208a168(u8 *arg0, s32 arg1, s32 arg2, u32 *arg3) {
     *(u16 *)(arg0 + 0x26) = func_02092994(arg3, 0);
 }
 
-void func_0208a1a0(s32 arg0) {
-void *stream;
-if(arg0==0) stream=func_021092d8(data_021486a4);
-else if(arg0==1) stream=func_021092d8(data_021486bc);
-else stream=func_021092d8(data_021486d0);
-do {
-s16 i=0;
-s16 id=(u16)func_02092994(stream,0);
-if(func_02022068(id)>=1 && id>0) {
-func_021093f0(stream);func_021093f0(stream);func_021093f0(stream);
-func_021093f0(stream);func_021093f0(stream);
-do {
-func_021093f0(stream);
-i++;
-}while(i<15);
-*(s16 *)(data_0216010c+*(s16 *)(data_0216010c+0x50d4)*100+0x5570)=id;
-{
-u8 *p=data_0216010c;
-u32 result=func_02022068(id);
-*(u8 *)(p+*(s16 *)(p+0x50d4)*100+0x5572)=result;
-}
-{
-u8 *p=data_0216010c;
-u16 result=func_02092994(stream,0);
-*(u16 *)(p+*(s16 *)(p+0x50d4)*100+0x559a)=result;
-}
-*(s16 *)(data_0216010c+0x50d4)+=1;
-}
-}while(func_02109444(stream)!=0);
-func_021093b0(stream);
-func_02015a3c(data_0216010c+0x5570,*(s16 *)(data_0216010c+0x50d4),100,func_02089b38);
+void func_0208a1a0(s32 equipmentCategory) {
+    /* Load owned equipment from its category CSV and sort the inventory entries. */
+    void *csv;
+    if (equipmentCategory == 0) csv = func_021092d8(data_021486a4);
+    else if (equipmentCategory == 1) csv = func_021092d8(data_021486bc);
+    else csv = func_021092d8(data_021486d0);
+    do {
+        s16 skippedColumn = 0;
+        s16 itemId = (u16)func_02092994(csv, 0);
+        if (func_02022068(itemId) >= 1 && itemId > 0) {
+            func_021093f0(csv); func_021093f0(csv); func_021093f0(csv);
+            func_021093f0(csv); func_021093f0(csv);
+            do {
+                func_021093f0(csv);
+                skippedColumn++;
+            } while (skippedColumn < 15);
+            *(s16 *)(data_0216010c + *(s16 *)(data_0216010c + INVENTORY_LIST_COUNT) * INVENTORY_LIST_ENTRY_SIZE + INVENTORY_LIST_ENTRIES) = itemId;
+            {
+                u8 *menuState = data_0216010c;
+                u32 quantity = func_02022068(itemId);
+                *(u8 *)(menuState + *(s16 *)(menuState + INVENTORY_LIST_COUNT) * INVENTORY_LIST_ENTRY_SIZE + INVENTORY_LIST_QUANTITY) = quantity;
+            }
+            {
+                u8 *menuState = data_0216010c;
+                u16 sortKey = func_02092994(csv, 0);
+                *(u16 *)(menuState + *(s16 *)(menuState + INVENTORY_LIST_COUNT) * INVENTORY_LIST_ENTRY_SIZE + INVENTORY_LIST_SORT_KEY) = sortKey;
+            }
+            *(s16 *)(data_0216010c + INVENTORY_LIST_COUNT) += 1;
+        }
+    } while (func_02109444(csv) != 0);
+    func_021093b0(csv);
+    func_02015a3c(data_0216010c + INVENTORY_LIST_ENTRIES, *(s16 *)(data_0216010c + INVENTORY_LIST_COUNT), INVENTORY_LIST_ENTRY_SIZE, func_02089b38);
 }
 
 s32 func_0208a318(s32 arg0) {
