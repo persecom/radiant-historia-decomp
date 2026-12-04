@@ -25,25 +25,26 @@ extern const Unk_02056460 data_0213f39c;
 extern void func_020a3bbc(s32);
 extern void func_021098ac(void *);
 
-void func_02055e14(u16 arg0) {
-    u8 *p;
-    u8 *node;
-    p = data_021600c0;
-    if (p == NULL) return;
-    node = *(u8 **)(p + 0x40);
-    if (node == NULL) return;
+void func_02055e14(u16 textureId) {
+    /* Bind the HUD texture and palette registered under this ID, with white vertex color. */
+    u8 *hud;
+    u8 *entry;
+    hud = data_021600c0;
+    if (hud == NULL) return;
+    entry = *(u8 **)(hud + HUD_OVERLAY_TEXTURES);
+    if (entry == NULL) return;
     for (;;) {
-        if (*(u16 *)(node + 4) == arg0) {
-            u8 *d = *(u8 **)node;
-            *(volatile u32 *)0x040004a8 = (*(u32 *)(d + 4) >> 3) | (*(u32 *)(d + 0x18) << 26) |
-                                          0x40000000 | (*(u32 *)(d + 0x10) << 20) |
-                                          (*(u32 *)(d + 0x14) << 23) | 0x20000000;
-            *(volatile u32 *)0x040004ac = *(u32 *)(d + 0xc) >> (4 - (*(u32 *)(d + 0x18) == 2));
-            *(volatile u32 *)0x04000480 = 0x7fff;
+        if (*(u16 *)(entry + TEXTURE_RESOURCE_NODE_ID) == textureId) {
+            u8 *texture = *(u8 **)entry;
+            *(volatile u32 *)FIELD_TEXTURE_IMAGE_PORT = (*(u32 *)(texture + TEXTURE_RESOURCE_VRAM_OFFSET) >> 3) | (*(u32 *)(texture + TEXTURE_RESOURCE_FORMAT) << 26) |
+                                          FIELD_TEXTURE_TRANSFORM_TEXCOORD | (*(u32 *)(texture + TEXTURE_RESOURCE_WIDTH_SHIFT) << 20) |
+                                          (*(u32 *)(texture + TEXTURE_RESOURCE_HEIGHT_SHIFT) << 23) | FIELD_TEXTURE_COLOR_ZERO_TRANSPARENT;
+            *(volatile u32 *)FIELD_TEXTURE_PALETTE_PORT = *(u32 *)(texture + TEXTURE_PALETTE_VRAM_OFFSET) >> (4 - (*(u32 *)(texture + TEXTURE_RESOURCE_FORMAT) == FIELD_TEXTURE_FORMAT_FOUR_COLOR));
+            *(volatile u32 *)FIELD_TEXTURE_COLOR_PORT = FIELD_TEXTURE_COLOR_WHITE;
             return;
         }
-        node = *(u8 **)(node + 0xc);
-        if (node == NULL) return;
+        entry = *(u8 **)(entry + TEXTURE_RESOURCE_NODE_NEXT);
+        if (entry == NULL) return;
     }
 }
 
