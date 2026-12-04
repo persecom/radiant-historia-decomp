@@ -49,6 +49,16 @@ enum FieldOverlayConstant {
     FIELD_LETTERBOX_POLYGON_ATTR = 0x1f0080
 };
 
+/* Four sliding menu rows share a packed textured-quad descriptor. */
+typedef struct MenuRowQuad { s16 field[10]; } MenuRowQuad;
+enum MenuRowRenderConstant {
+    MENU_ROW_STATE_PTR = 0x3a8, MENU_ROW_PHASE = 1, MENU_ROW_SELECTED = 2,
+    MENU_ROW_ENABLED = 3, MENU_ROW_X = 8, MENU_ROW_COUNT = 4,
+    MENU_ROW_CONFIRMING = 3, MENU_ROW_TEXTURE_NORMAL = 1,
+    MENU_ROW_TEXTURE_SELECTED = 2, MENU_ROW_TEXTURE_CONFIRMED = 3,
+    MENU_ROW_POLYGON_ATTR = 0x1f00c0, MENU_ROW_BOTTOM = 194, MENU_ROW_SPACING = 25
+};
+
 #define QUAD_VISIBLE 1
 #define QUAD_EMITTED_POLYGONS 2
 
