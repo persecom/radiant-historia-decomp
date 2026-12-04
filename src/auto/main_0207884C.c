@@ -273,18 +273,22 @@ extern u32 gLcgState[3];
 extern u32 data_0216244c[43];
 extern u64 data_02162658[3];
 extern void func_0206e8f0(u32, void *, u32);
-void func_02079094(void){
-u32 x=gLcgState[1]*gLcgState[0]+gLcgState[2];u16 r;Vec3_02078d8c v;s32 dx,dz;
-gLcgState[0]=x;
-r=((x>>16)*5)>>16;
-if(r!=0)return;
-v=*(Vec3_02078d8c *)data_0216244c;
-data_02162658[0]=data_02162658[1]*data_02162658[0]+data_02162658[2];
-dx=(s32)(((u64)(u32)(data_02162658[0]>>32)*0x180000)>>32)-0x100000;
-data_02162658[0]=data_02162658[1]*data_02162658[0]+data_02162658[2];
-dz=(s32)(((u64)(u32)(data_02162658[0]>>32)*0x180000)>>32)-0xc0000;
-v.y=0;v.x+=dx;v.z+=dz;v.z-=0x40000;
-func_0206e8f0(0x7d,&v,2);
+void func_02079094(void) {
+    /* Occasionally spawn effect 0x7d on the ground near the reference position. */
+    u32 randomValue = gLcgState[1] * gLcgState[0] + gLcgState[2];
+    u16 spawnRoll;
+    Vec3_02078d8c position;
+    s32 xOffset, zOffset;
+    gLcgState[0] = randomValue;
+    spawnRoll = ((randomValue >> 16) * FIELD_AMBIENT_EFFECT_7D_ROLL_RANGE) >> 16;
+    if (spawnRoll != 0) return;
+    position = *(Vec3_02078d8c *)data_0216244c;
+    data_02162658[0] = data_02162658[1] * data_02162658[0] + data_02162658[2];
+    xOffset = (s32)(((u64)(u32)(data_02162658[0] >> 32) * FIELD_AMBIENT_EFFECT_7D_OFFSET_RANGE) >> 32) - FIELD_AMBIENT_EFFECT_7D_X_BIAS;
+    data_02162658[0] = data_02162658[1] * data_02162658[0] + data_02162658[2];
+    zOffset = (s32)(((u64)(u32)(data_02162658[0] >> 32) * FIELD_AMBIENT_EFFECT_7D_OFFSET_RANGE) >> 32) - FIELD_AMBIENT_EFFECT_7D_Z_BIAS;
+    position.y = 0; position.x += xOffset; position.z += zOffset; position.z -= FIELD_AMBIENT_EFFECT_7D_Z_SHIFT;
+    func_0206e8f0(FIELD_AMBIENT_EFFECT_7D_ID, &position, FIELD_AMBIENT_COPY_POSITION);
 }
 
 
