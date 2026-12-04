@@ -425,22 +425,23 @@ sprite=nextSprite;
 }
 }
 
-u16 func_020f52dc(void *arg0, s16 arg1, s16 arg2) {
-    u16 val = *(u16 *)(data_02160204 + 0x72);
-    s16 a = (val - 1) / 20 + 1;
-    s16 b = val;
-    if (arg1 != 0) {
-        a = arg1;
-        b = arg2;
+/* Start the selected map's area-parameter script and append its handle to the list. */
+u16 func_020f52dc(void *runnerList, s16 areaOverride, s16 mapOverride) {
+    u16 mapId = *(u16 *)(data_02160204 + FIELD_SUBSCREEN_MAP_ID);
+    s16 areaId = (mapId - 1) / FIELD_SUBSCREEN_MAPS_PER_AREA + 1;
+    s16 scriptMapId = mapId;
+    if (areaOverride != 0) {
+        areaId = areaOverride;
+        scriptMapId = mapOverride;
     }
-    func_0210eb98(data_02151fd0, a, b);
+    format_shared_string(data_02151fd0, areaId, scriptMapId);
     {
-        u16 ret = func_020f57e8();
-        if (ret == 0) {
+        u16 runnerHandle = func_020f57e8();
+        if (runnerHandle == 0) {
             return 0;
         }
-        func_021167f0(arg0, (void *)ret);
-        return ret;
+        func_021167f0(runnerList, (void *)runnerHandle);
+        return runnerHandle;
     }
 }
 
