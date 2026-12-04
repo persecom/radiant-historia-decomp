@@ -315,34 +315,35 @@ extern void func_02000950(void *);
 extern void func_02006dc4(void *, u32);
 extern u8 data_0215cd08[];
 extern u8 data_0215cd08_end[];
-void func_0200bfb8(u8 *arg0) {
-    u32 r4 = func_0200bc94(arg0);
-    if (func_020081e0() != 1) {
-        s32 r3 = 0;
-        if (((*(u32 *)(arg0 + 0x1c) >> 24) & 2) != 0) {
-            u32 cnt = (s32)(data_0215cd08_end - data_0215cd08) / 20;
-            if (*(u32 *)arg0 < cnt) {
-                r3 = func_0200bef8(data_0215cd08 + *(u32 *)arg0 * 20, *(void **)(arg0 + 4), r4, 0);
+/* Authenticate and decompress an overlay, flush its image, then run its initializers. */
+void func_0200bfb8(u8 *overlayInfo) {
+    u32 imageSize = func_0200bc94(overlayInfo);
+    if (func_020081e0() != FS_OVERLAY_DOWNLOAD_PLAY_CHILD) {
+        s32 authenticated = 0;
+        if (((*(u32 *)(overlayInfo + FS_OVERLAY_SIZE_AND_FLAGS) >> 24) & FS_OVERLAY_AUTHENTICATED) != 0) {
+            u32 digestCount = (s32)(data_0215cd08_end - data_0215cd08) / FS_OVERLAY_DIGEST_BYTES;
+            if (*(u32 *)overlayInfo < digestCount) {
+                authenticated = func_0200bef8(data_0215cd08 + *(u32 *)overlayInfo * FS_OVERLAY_DIGEST_BYTES, *(void **)(overlayInfo + FS_OVERLAY_RAM_ADDRESS), imageSize, 0);
             }
         }
-        if (r3 == 0) {
-            func_02008f74(*(void **)(arg0 + 4), 0, r4);
+        if (authenticated == 0) {
+            func_02008f74(*(void **)(overlayInfo + FS_OVERLAY_RAM_ADDRESS), 0, imageSize);
             func_02008414();
             return;
         }
     }
-    if (((*(u32 *)(arg0 + 0x1c) >> 24) & 1) != 0) {
-        func_02000950(*(u8 **)(arg0 + 4) + r4);
+    if (((*(u32 *)(overlayInfo + FS_OVERLAY_SIZE_AND_FLAGS) >> 24) & FS_OVERLAY_COMPRESSED) != 0) {
+        func_02000950(*(u8 **)(overlayInfo + FS_OVERLAY_RAM_ADDRESS) + imageSize);
     }
-    func_02006dc4(*(void **)(arg0 + 4), *(u32 *)(arg0 + 8));
+    func_02006dc4(*(void **)(overlayInfo + FS_OVERLAY_RAM_ADDRESS), *(u32 *)(overlayInfo + FS_OVERLAY_RAM_SIZE));
     {
-        void (**p)(void) = *(void (***)(void))(arg0 + 0x10);
-        void (**end)(void) = *(void (***)(void))(arg0 + 0x14);
-        while (p < end) {
-            if (*p != NULL) {
-                (*p)();
+        void (**initializer)(void) = *(void (***)(void))(overlayInfo + FS_OVERLAY_INITIALIZERS_START);
+        void (**initializersEnd)(void) = *(void (***)(void))(overlayInfo + FS_OVERLAY_INITIALIZERS_END);
+        while (initializer < initializersEnd) {
+            if (*initializer != NULL) {
+                (*initializer)();
             }
-            p++;
+            initializer++;
         }
     }
 }
