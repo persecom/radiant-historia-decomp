@@ -3293,6 +3293,11 @@ enum AdxtMainServiceLayout {
 };
 /* ADXT file ranges and reader buffer sizes are expressed in 2048-byte sectors. */
 enum AdxtFileRangeConstants { ADXT_SECTOR_BYTE_SHIFT = 11 };
+/* Battle unit gauge gains depend on the event code and an unlock flag in battle state. */
+enum BattleUnitGaugeLayout {
+    BATTLE_UNIT_GAUGE = 0x5a, BATTLE_GAUGE_ENABLED = 0x11c,
+    BATTLE_GAUGE_FULL = 100, BATTLE_GAUGE_SPEND_EVENT = 6
+};
 enum AdxtTrapLayout {
     ADXT_SOURCE_MODE = 2, ADXT_CHANNEL_COUNT = 3,
     ADXT_DECODER = 4, ADXT_OUTPUT = 8, ADXT_FILE = 0xc,
