@@ -91,9 +91,9 @@ void func_0211d94c(s32 *accumulatedScale, s32 *sampleScale, s32 weight, s32 scal
   }
   else
   {
-    s32 x = accumulatedScale[0] + ((weight * sampleScale[0]) >> 12);
-    s32 y = accumulatedScale[1] + ((weight * sampleScale[1]) >> 12);
-    s32 z = accumulatedScale[2] + ((weight * sampleScale[2]) >> 12);
+    s32 x = accumulatedScale[0] + ((weight * sampleScale[0]) >> JOINT_ANIMATION_FX_SHIFT);
+    s32 y = accumulatedScale[1] + ((weight * sampleScale[1]) >> JOINT_ANIMATION_FX_SHIFT);
+    s32 z = accumulatedScale[2] + ((weight * sampleScale[2]) >> JOINT_ANIMATION_FX_SHIFT);
     *((volatile s32 *) accumulatedScale) = x;
     *((volatile s32 *) (accumulatedScale + 1)) = y;
     *((volatile s32 *) (accumulatedScale + 2)) = z;
