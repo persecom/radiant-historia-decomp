@@ -306,12 +306,13 @@ void func_0209b03c(void) {
     }
 }
 
-void func_0209b108(u8 arg0, u16 arg1) {
-    Node_0209b108 *cur = data_02160120->unk_6ec;
+/* Queue a character's level-up or learned-skill notification unless already queued. */
+void func_0209b108(u8 characterId, u16 skillMessageId) {
+    LevelUpNotification *cur = data_02160120->unk_6ec;
     s32 found = 0;
 
     while (cur != NULL) {
-        if (cur->characterId == arg0 && cur->skillMessageId == arg1) {
+        if (cur->characterId == characterId && cur->skillMessageId == skillMessageId) {
             found = 1;
             break;
         }
@@ -319,9 +320,9 @@ void func_0209b108(u8 arg0, u16 arg1) {
     }
 
     if (found == 0) {
-        Node_0209b108 *node = func_0210c594(0xc, data_02155c3c);
-        node->characterId = arg0;
-        node->skillMessageId = arg1;
+        LevelUpNotification *node = func_0210c594(0xc, data_02155c3c);
+        node->characterId = characterId;
+        node->skillMessageId = skillMessageId;
         func_021167f0(&data_02160120->unk_6ec, node);
     }
 }
