@@ -56,31 +56,32 @@ void *func_020579dc(u16 arg0) {
     return NULL;
 }
 
-void func_02057a18(u16 arg0, s32 arg1, s32 arg2) {
-    u8 *node = (u8 *)func_020579dc(arg0);
-    if (node != NULL) {
-        u8 *child = *(u8 **)(node + 0x14);
-        while (child != NULL) {
-            void *v = *(void **)(child + 4);
-            u8 *child_next = *(u8 **)(child + 0xc);
-            func_020f4f04(v);
-            linked_list_remove((void **)(node + 0x14), child);
-            if (child != NULL) func_0210c5dc(child);
-            child = child_next;
+void func_02057a18(u16 numberId, s32 value, s32 renderMode) {
+    /* Recreate a HUD number with a new value, preserving its placement and digit style. */
+    u8 *number = (u8 *)func_020579dc(numberId);
+    if (number != NULL) {
+        u8 *digit = *(u8 **)(number + FIELD_HUD_NUMBER_DIGITS);
+        while (digit != NULL) {
+            void *sprite = *(void **)(digit + FIELD_HUD_DIGIT_SPRITE);
+            u8 *nextDigit = *(u8 **)(digit + FIELD_HUD_DIGIT_NEXT);
+            func_020f4f04(sprite);
+            linked_list_remove((void **)(number + FIELD_HUD_NUMBER_DIGITS), digit);
+            if (digit != NULL) func_0210c5dc(digit);
+            digit = nextDigit;
         }
-        linked_list_remove((void **)(data_021600ac + 0x8d0), node);
+        linked_list_remove((void **)(data_021600ac + FIELD_HUD_NUMBER_LIST), number);
         func_02057764(
-            *(u16 *)node,
-            arg1,
-            *(s16 *)(node + 8),
-            *(s16 *)(node + 0xa),
-            *(s16 *)(node + 0xc),
-            *(s8 *)(node + 0xe),
-            *(u16 *)(node + 0x10),
-            *(u8 *)(node + 0x12),
-            arg2
+            *(u16 *)number,
+            value,
+            *(s16 *)(number + FIELD_HUD_NUMBER_X),
+            *(s16 *)(number + FIELD_HUD_NUMBER_Y),
+            *(s16 *)(number + FIELD_HUD_NUMBER_DEPTH),
+            *(s8 *)(number + FIELD_HUD_NUMBER_SPACING),
+            *(u16 *)(number + FIELD_HUD_NUMBER_BASE_GLYPH),
+            *(u8 *)(number + FIELD_HUD_NUMBER_RIGHT_ALIGNED),
+            renderMode
         );
-        if (node != NULL) func_0210c5dc(node);
+        if (number != NULL) func_0210c5dc(number);
     }
 }
 
