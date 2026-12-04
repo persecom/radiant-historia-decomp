@@ -659,49 +659,45 @@ void func_02009894(void) {
 extern void *data_0215d1dc[];
 extern void func_020081a4(u32);
 extern u32 func_0200a068(void);
-s32 func_02009964(s32 arg0) {
-    s32 intr = func_02008128();
-    u32 *r5;
-    u32 *r1;
-    s32 idx;
-
-    if (arg0 & 1) {
-        while ((u32)data_0215d1b8[1] == func_0200a068()) {
-            func_0200813c(intr);
+s32 func_02009964(s32 flags) {
+    /* Reclaim one completed sound command list, optionally waiting for ARM7 completion. */
+    s32 irqState = func_02008128();
+    u32 *completedList;
+    u32 *listTail;
+    s32 ringIndex;
+    if (flags & SOUND_COMMAND_WAIT) {
+        while ((u32)data_0215d1b8[SOUND_COMMAND_COMPLETED_COUNT] == func_0200a068()) {
+            func_0200813c(irqState);
             func_020081a4(50);
-            intr = func_02008128();
+            irqState = func_02008128();
         }
     } else {
-        if ((u32)data_0215d1b8[1] == func_0200a068()) {
-            func_0200813c(intr);
+        if ((u32)data_0215d1b8[SOUND_COMMAND_COMPLETED_COUNT] == func_0200a068()) {
+            func_0200813c(irqState);
             return 0;
         }
     }
-
-    idx = (s32)data_0215d1b8[5];
-    r5 = (u32 *)data_0215d1dc[idx];
-    idx++;
-    data_0215d1b8[5] = (u32 *)idx;
-    if (idx > 8) {
-        data_0215d1b8[5] = (u32 *)0;
+    ringIndex = (s32)data_0215d1b8[SOUND_COMMAND_RECLAIM_INDEX];
+    completedList = (u32 *)data_0215d1dc[ringIndex];
+    ringIndex++;
+    data_0215d1b8[SOUND_COMMAND_RECLAIM_INDEX] = (u32 *)ringIndex;
+    if (ringIndex > SOUND_COMMAND_RING_LAST) {
+        data_0215d1b8[SOUND_COMMAND_RECLAIM_INDEX] = (u32 *)0;
     }
-
-    r1 = r5;
-    while (*r1 != 0) {
-        r1 = (u32 *)*r1;
+    listTail = completedList;
+    while (*listTail != 0) {
+        listTail = (u32 *)*listTail;
     }
-
-    if (data_0215d1b8[4] != NULL) {
-        *data_0215d1b8[4] = (u32)r5;
+    if (data_0215d1b8[SOUND_COMMAND_FREE_TAIL] != NULL) {
+        *data_0215d1b8[SOUND_COMMAND_FREE_TAIL] = (u32)completedList;
     } else {
-        data_0215d1b8[0] = r5;
+        data_0215d1b8[SOUND_COMMAND_FREE_HEAD] = completedList;
     }
-    data_0215d1b8[4] = r1;
-    data_0215d1b8[7] = (u32 *)((s32)data_0215d1b8[7] - 1);
-    data_0215d1b8[1] = (u32 *)((s32)data_0215d1b8[1] + 1);
-
-    func_0200813c(intr);
-    return (s32)r5;
+    data_0215d1b8[SOUND_COMMAND_FREE_TAIL] = listTail;
+    data_0215d1b8[SOUND_COMMAND_PENDING_COUNT] = (u32 *)((s32)data_0215d1b8[SOUND_COMMAND_PENDING_COUNT] - 1);
+    data_0215d1b8[SOUND_COMMAND_COMPLETED_COUNT] = (u32 *)((s32)data_0215d1b8[SOUND_COMMAND_COMPLETED_COUNT] + 1);
+    func_0200813c(irqState);
+    return (s32)completedList;
 }
 
 u32 *func_02009a64(s32 arg0) {
