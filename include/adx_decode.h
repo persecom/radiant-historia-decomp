@@ -9,6 +9,10 @@
 #define ADX_PCM_MAX 0x7fff
 #define ADX_PCM_MIN (-0x8000)
 
+/* ADX predictor coefficients use twelve fractional bits. */
+#define ADX_PREDICTOR_SCALE 4096.0f
+#define ADX_TWO_PI 6.2831855f
+
 /* Decoder format codes used by the ADXSJD streaming layer. */
 #define ADX_FORMAT_ADPCM 0
 #define ADX_FORMAT_WAVE 1
