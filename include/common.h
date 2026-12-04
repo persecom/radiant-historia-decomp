@@ -2968,6 +2968,8 @@ enum BattleQueueInsertLayout {
 };
 enum BattleActionOrderLayout {
     BATTLE_ORDER_ACTIVE_LIST = 0x48, BATTLE_ORDER_PENDING_LIST = 0x6c,
+    /* Staged turns are restored to the active list after group advancement. */
+    BATTLE_ORDER_STAGED_LIST = 0x54, BATTLE_ORDER_STAGED_COUNT = 0x5c,
     BATTLE_ORDER_EXCESS_LIST = 0x60, BATTLE_ORDER_SUPPRESS_EXTRA_TURNS = 0x80,
     BATTLE_EXCESS_NODE_SIZE = 0x10, BATTLE_EXCESS_ACTOR = 4,
     BATTLE_EXCESS_NEXT = 0xc, BATTLE_EXTRA_TURN_THRESHOLD = 50,
