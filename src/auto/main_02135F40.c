@@ -132,22 +132,23 @@ u16 func_02135f7c(u8 *stream, u32 requestedInputBytes, u16 *outputBytes) {
 }
 
 extern u32 func_0201fd28(u32, u32);
-u32 func_02136138(u8 *arg0, s16 *arg1, u32 arg2) {
-    func_02135f40(arg0, arg2);
-    arg1 = func_02136210(arg0, arg1, arg2);
-    if ((*(u16 *)arg0 & 4) && arg2 >= 2) {
-        u32 sum = 0;
-        u32 i;
-        for (i = 0; i < arg2; i++) {
-            s32 v = arg1[i];
-            if (v < 0) {
-                v = -v;
+/* Write PCM data and optionally update the mean absolute sample level. */
+u32 func_02136138(u8 *pcmState, s16 *samples, u32 byteCount) {
+    func_02135f40(pcmState, byteCount);
+    samples = func_02136210(pcmState, samples, byteCount);
+    if ((*(u16 *)pcmState & PCM_STATE_MEASURE_LEVEL) && byteCount >= 2) {
+        u32 magnitudeSum = 0;
+        u32 sampleIndex;
+        for (sampleIndex = 0; sampleIndex < byteCount; sampleIndex++) {
+            s32 magnitude = samples[sampleIndex];
+            if (magnitude < 0) {
+                magnitude = -magnitude;
             }
-            sum += v;
+            magnitudeSum += magnitude;
         }
-        *(u16 *)(arg0 + 0x24) = func_0201fd28(sum, arg2 >> 1);
+        *(u16 *)(pcmState + PCM_STATE_MEAN_ABSOLUTE_LEVEL) = func_0201fd28(magnitudeSum, byteCount >> 1);
     }
-    return arg2;
+    return byteCount;
 }
 
 u32 func_021361bc(u8 *arg0, u16 *arg1, u16 *arg2) {
