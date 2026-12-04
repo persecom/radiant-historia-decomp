@@ -114,42 +114,43 @@ s32 func_020215bc(void) {
     return res;
 }
 
+/* Write the selected save slot's primary record, then its backup copy. */
 void func_02021618(void) {
-u32 *p=data_02160078;
-switch(data_02160054[1]) {
-case 0:
-if(func_02021344(0)==0) {
-func_0202153c(3);
-data_02160204[0x14c]|=0x10;
-data_02160204[0x14c]|=8;
-return;
-}
-p[9]=func_0210e600();
-p[2]=func_02021368((u8 *)(p+4),0x1688);
-data_02160054[2]=1;
-func_02021514();
-func_021072d0(data_02160204[0x7f]*0x4800,(u32)p,0x1698);
-data_02160054[1]++;
-return;
-case 1:
-if(func_02107294()!=0)return;
-if(func_0200f984()==0) {
-func_021072d0(data_02160204[0x7f]*0x4800+0x2400,(u32)p,0x1698);
-data_02160054[1]++;
-return;
-}
-data_02160204[0x14c]|=0x10;
-data_02160204[0x14c]|=8;
-func_0202153c(4);
-return;
-case 2:
-if(func_02107294()!=0)return;
-if(func_0200f984()==0){func_0202153c(0);return;}
-data_02160204[0x14c]|=0x10;
-data_02160204[0x14c]|=8;
-func_0202153c(4);
-return;
-}
+    u32 *saveRecord = data_02160078;
+    switch (data_02160054[SAVE_LOAD_PHASE_INDEX]) {
+    case 0:
+        if (func_02021344(0) == 0) {
+            func_0202153c(SAVE_RESULT_UNAVAILABLE);
+            data_02160204[SAVE_LOAD_FLAGS_OFFSET] |= SAVE_WRITE_FAILED;
+            data_02160204[SAVE_LOAD_FLAGS_OFFSET] |= SAVE_LOAD_WARNING;
+            return;
+        }
+        saveRecord[SAVE_RECORD_TIMESTAMP_WORD] = func_0210e600();
+        saveRecord[SAVE_RECORD_CHECKSUM_WORD] = func_02021368((u8 *)(saveRecord + SAVE_RECORD_PAYLOAD_WORD), SAVE_RECORD_PAYLOAD_SIZE);
+        data_02160054[SAVE_LOAD_REPAIR_INDEX] = 1;
+        func_02021514();
+        func_021072d0(data_02160204[SAVE_SELECTED_SLOT_OFFSET] * SAVE_SLOT_STRIDE, (u32)saveRecord, SAVE_SLOT_RECORD_SIZE);
+        data_02160054[SAVE_LOAD_PHASE_INDEX]++;
+        return;
+    case 1:
+        if (func_02107294() != 0) return;
+        if (func_0200f984() == 0) {
+            func_021072d0(data_02160204[SAVE_SELECTED_SLOT_OFFSET] * SAVE_SLOT_STRIDE + SAVE_SLOT_BACKUP_OFFSET, (u32)saveRecord, SAVE_SLOT_RECORD_SIZE);
+            data_02160054[SAVE_LOAD_PHASE_INDEX]++;
+            return;
+        }
+        data_02160204[SAVE_LOAD_FLAGS_OFFSET] |= SAVE_WRITE_FAILED;
+        data_02160204[SAVE_LOAD_FLAGS_OFFSET] |= SAVE_LOAD_WARNING;
+        func_0202153c(SAVE_RESULT_WRITE_ERROR);
+        return;
+    case 2:
+        if (func_02107294() != 0) return;
+        if (func_0200f984() == 0) { func_0202153c(SAVE_RESULT_OK); return; }
+        data_02160204[SAVE_LOAD_FLAGS_OFFSET] |= SAVE_WRITE_FAILED;
+        data_02160204[SAVE_LOAD_FLAGS_OFFSET] |= SAVE_LOAD_WARNING;
+        func_0202153c(SAVE_RESULT_WRITE_ERROR);
+        return;
+    }
 }
 
 extern void func_0200f998(void);
