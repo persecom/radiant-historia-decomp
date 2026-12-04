@@ -1,6 +1,7 @@
 /* 25 functions from 0x0200D63C to 0x0200E5E8 (main), found by ds-decomp. */
 #include "common.h"
 #include "touch_panel.h"
+#include "rom_archive.h"
 typedef struct { u8 pad0[4]; void (*callback)(s32,s32,s32); u8 pad8[8]; u16 f10, f12; u8 *entries; u16 count; u8 pad1a[0x1a]; u16 f34, f36; volatile u16 f38, f3a; } State0200dcd4;
 
 extern u8 data_0215f000[];
@@ -60,27 +61,28 @@ extern void func_0200d558(void);
 extern void func_0200d610(void);
 extern void func_0200d624(void);
 extern void func_0200d62c(void);
-void func_0200d63c(u32 arg0) {
+/* Register the ROM archive from cartridge FAT/FNT tables, with a rejecting fallback when unavailable. */
+void func_0200d63c(u32 defaultDmaChannel) {
     func_0200f858();
-    data_0215ef98[0] = arg0;
+    data_0215ef98[0] = defaultDmaChannel;
     data_0215ef98[1] = func_02005df8();
     func_0200b594(data_0215efa0);
     func_0200b5b8(data_0215efa0, data_02145c0c, 3);
     if (func_020081e0() == 1) {
-        u8 *h1 = func_0200f9a4();
-        u8 *h2 = func_0200f9a4();
-        func_0200d4e0(data_0215efa0, func_0200d5a0, 0x682);
+        u8 *nameTableHeader = func_0200f9a4();
+        u8 *allocationTableHeader = func_0200f9a4();
+        func_0200d4e0(data_0215efa0, func_0200d5a0, ROM_ARCHIVE_PROCEDURE_MASK);
         {
-            u32 f40 = *(u32 *)(h1 + 0x40);
-            u32 f48;
-            if (f40 != (u32)-1 && f40 != 0 && (f48 = *(u32 *)(h2 + 0x48)) != (u32)-1 && f48 != 0) {
-                func_0200d3f4(data_0215efa0, 0, f48, *(u32 *)(h2 + 0x4c), f40, *(u32 *)(h1 + 0x44), func_0200d558, NULL);
+            u32 nameTableOffset = *(u32 *)(nameTableHeader + ROM_HEADER_FNT_OFFSET);
+            u32 allocationTableOffset;
+            if (nameTableOffset != (u32)-1 && nameTableOffset != 0 && (allocationTableOffset = *(u32 *)(allocationTableHeader + ROM_HEADER_FAT_OFFSET)) != (u32)-1 && allocationTableOffset != 0) {
+                func_0200d3f4(data_0215efa0, 0, allocationTableOffset, *(u32 *)(allocationTableHeader + ROM_HEADER_FAT_SIZE), nameTableOffset, *(u32 *)(nameTableHeader + ROM_HEADER_FNT_SIZE), func_0200d558, NULL);
             }
         }
     } else {
         func_0200d634(data_0215efa0);
     }
-    switch ((*(u32 *)(data_0215efa0 + 0x14) & 2) != 0) {
+    switch ((*(u32 *)(data_0215efa0 + ROM_ARCHIVE_FLAGS) & ROM_ARCHIVE_LOADED) != 0) {
     case 0:
         func_0200d4e0(data_0215efa0, func_0200d610, -1);
         func_0200d3f4(data_0215efa0, 0, 0, 0, 0, 0, func_0200d624, func_0200d62c);
