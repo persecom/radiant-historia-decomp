@@ -75,25 +75,25 @@ void func_0208b144(void) {
 }
 
 void func_0208b198(void) {
-    UnkBuf10_0208b198 other;
-    UnkBuf27_0208b198 buf;
-    u16 i;
-
-    other = data_02140d4c;
-    buf = data_02140ec0;
+    /* Draw three atlas panels, retaining the shared command's flags and depth. */
+    UnkBuf10_0208b198 quad;
+    UnkBuf27_0208b198 panelRecords;
+    u16 panel;
+    quad = data_02140d4c;
+    panelRecords = data_02140ec0;
     *(volatile u32 *)0x040004a4 = 0x1f00c0;
     func_020a3bbc(0x1e);
-    for (i = 0; i < 3; i++) {
-        u16 idx = i * 9;
-        other.data[1] = buf.data[idx + 0];
-        other.data[2] = buf.data[idx + 1];
-        other.data[3] = buf.data[idx + 2];
-        other.data[4] = buf.data[idx + 3];
-        other.data[5] = buf.data[idx + 4];
-        other.data[6] = buf.data[idx + 5];
-        other.data[8] = buf.data[idx + 7];
-        other.data[9] = buf.data[idx + 8];
-        func_021098ac(other.data);
+    for (panel = 0; panel < ATLAS_PANEL_COUNT; panel++) {
+        u16 recordOffset = panel * ATLAS_PANEL_RECORD_WORDS;
+        quad.data[QUAD_SOURCE_X] = panelRecords.data[recordOffset + 0];
+        quad.data[QUAD_SOURCE_Y] = panelRecords.data[recordOffset + 1];
+        quad.data[QUAD_SOURCE_WIDTH] = panelRecords.data[recordOffset + 2];
+        quad.data[QUAD_SOURCE_HEIGHT] = panelRecords.data[recordOffset + 3];
+        quad.data[QUAD_X] = panelRecords.data[recordOffset + 4];
+        quad.data[QUAD_Y] = panelRecords.data[recordOffset + 5];
+        quad.data[QUAD_WIDTH] = panelRecords.data[recordOffset + 7];
+        quad.data[QUAD_HEIGHT] = panelRecords.data[recordOffset + 8];
+        func_021098ac(quad.data);
     }
 }
 
