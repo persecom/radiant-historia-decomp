@@ -2232,6 +2232,9 @@ enum GxFifoDmaLayout {
 };
 /* Eight fixed-size RNA playback voices share one ring buffer per channel. */
 /* Shared ARM7 sound status: sixteen players with sixteen variables each. */
+/* Character graphics resource field set after registration in the resource cache. */
+enum CharacterGraphicsCacheLayout { CHARACTER_GRAPHICS_UNK_30 = 0x30 };
+
 enum SoundSharedWorkLayout {
     SOUND_SHARED_PLAYER_COUNT = 16, SOUND_SHARED_VARIABLE_COUNT = 16,
     SOUND_SHARED_PLAYER_STRIDE = 0x24, SOUND_SHARED_PLAYER_VARIABLES = 0x20,
