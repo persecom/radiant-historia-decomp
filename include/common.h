@@ -4,6 +4,12 @@
 #define COMMON_H
 /* UI context owns a widget list, render state and three scheduler records. */
 /* Resource chains are ordered by their unsigned byte priority. */
+/* Inventory menu groups use their own ordering of item ID ranges. */
+enum InventoryMenuCategory {
+    INVENTORY_MENU_IDS_001_050 = 0, INVENTORY_MENU_IDS_301_424 = 1,
+    INVENTORY_MENU_IDS_520_619 = 2, INVENTORY_MENU_IDS_701_797 = 3,
+    INVENTORY_MENU_IDS_201_270 = 4
+};
 enum ResourceChainLayout {
     RESOURCE_CHAIN_NEXT = 0x10, RESOURCE_CHAIN_PRIORITY = 0x18
 };
