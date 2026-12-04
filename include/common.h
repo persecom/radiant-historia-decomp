@@ -2,6 +2,11 @@
  * in new headers next to it. */
 #ifndef COMMON_H
 #define COMMON_H
+/* Power-management commands wait between retries and callback polls. */
+enum PmCommandWait {
+    PM_COMMAND_POLL_DELAY = 0x51d23,
+    PM_COMMAND_RESULT_PENDING = -0x10000
+};
 /* Embedded callback records and owned lists in the field model manager. */
 enum FieldModelManagerLayout {
     FIELD_MODEL_UPDATE_CALLBACK = 0,
