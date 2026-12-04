@@ -146,4 +146,12 @@ enum BattleCellHighlightRenderConstant {
     BATTLE_CELL_BASE_COLOR = 0x7fea
 };
 
+/* Owned polygon group and material array released with a quad-renderer task. */
+enum QuadRendererResourceLayout {
+    QUAD_RENDERER_POLYGON_GROUP = 0x20,
+    QUAD_RENDERER_MATERIAL_COUNT = 0x24,
+    QUAD_RENDERER_MATERIALS = 0x28,
+    QUAD_MATERIAL_SIZE = 0x2c,
+    QUAD_MATERIAL_TEXTURE_RESOURCE = 0xc
+};
 #endif
