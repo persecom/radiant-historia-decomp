@@ -97,18 +97,19 @@ s32 func_020ba78c(u8 *arg0) {
     return 0;
 }
 
-s32 func_020ba7f8(u8 *arg0) {
-    u8 *obj;
-    func_02110b94(arg0);
-    *(void **)(arg0 + 0x4c) = (void *)func_020ba9c4;
-    *(void **)(arg0 + 0x50) = (void *)func_020baae0;
-    obj = ui_child_list_get(*(void **)(arg0 + 0x30), 0);
-    *(u16 *)(obj + 0x3e) = 0x96;
-    obj = ui_child_list_get(*(void **)(arg0 + 0x30), 3);
-    *(u16 *)(obj + 0x3e) = 0x96;
-    obj = ui_child_list_get(*(void **)(arg0 + 0x30), 2);
-    ((void (*)(u8 *, s32))(*(void **)(obj + 0x10)))(obj, 0x1b);
-    ((void (*)(u8 *, s32))(*(void **)(obj + 0x14)))(obj, 1);
+s32 func_020ba7f8(u8 *row) {
+    /* Initialize an inventory row with two value widgets and a wider label area. */
+    u8 *widget;
+    func_02110b94(row);
+    *(void **)(row + 0x4c) = (void *)func_020ba9c4;
+    *(void **)(row + 0x50) = (void *)func_020baae0;
+    widget = ui_child_list_get(*(void **)(row + UI_LIST_ROW_CHILDREN), 0);
+    *(u16 *)(widget + UI_SCROLL_CHILD_WIDTH) = 0x96;
+    widget = ui_child_list_get(*(void **)(row + UI_LIST_ROW_CHILDREN), 3);
+    *(u16 *)(widget + UI_SCROLL_CHILD_WIDTH) = 0x96;
+    widget = ui_child_list_get(*(void **)(row + UI_LIST_ROW_CHILDREN), 2);
+    ((void (*)(u8 *, s32))(*(void **)(widget + UI_CHILD_SET_X)))(widget, 0x1b);
+    ((void (*)(u8 *, s32))(*(void **)(widget + UI_CHILD_SET_Y)))(widget, 1);
     return 0;
 }
 
