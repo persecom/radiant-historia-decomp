@@ -3,6 +3,9 @@
 #ifndef COMMON_H
 #define COMMON_H
 
+/* Fixed scratch size used when extracting decimal digits from an AI script token. */
+enum { BATTLE_BRAIN_TOKEN_BUFFER_SIZE = 32 };
+
 /* Partial views of battle trick combo records and active effect records. */
 typedef struct BattleTrickComboEntry {
     unsigned char unk_0; /* combo lookup ID */
