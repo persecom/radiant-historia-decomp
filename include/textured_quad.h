@@ -13,6 +13,10 @@ enum UiPanelCapLayout {
 };
 /* Atlas panels use three records of nine halfwords, omitting the command flags. */
 enum AtlasPanelLayout { ATLAS_PANEL_COUNT = 3, ATLAS_PANEL_RECORD_WORDS = 9 };
+/* This two-part ornament reuses its top atlas cell with a vertically flipped bottom. */
+enum UiMirroredPairLayout {
+    UI_MIRRORED_PAIR_TEXTURE = 0x4e, UI_MIRRORED_PAIR_HEIGHT = 24
+};
 enum TexturedQuadField {
     QUAD_FLAGS, QUAD_SOURCE_X, QUAD_SOURCE_Y, QUAD_SOURCE_WIDTH,
     QUAD_SOURCE_HEIGHT, QUAD_X, QUAD_Y, QUAD_Z, QUAD_WIDTH, QUAD_HEIGHT
