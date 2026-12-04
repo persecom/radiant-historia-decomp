@@ -102,6 +102,7 @@ enum GxBackgroundScreenAddress {
     GX_BG_SCREEN_BASE_MASK = 0x38000000,
     GX_BG_SCREEN_BLOCK_MASK = 0x1f00,
     GX_BG_BITMAP_ENABLE = 0x80,
+    GX_BG2_CONTROL_OFFSET = 0xc,
     GX_BG3_CONTROL_OFFSET = 0xe
 };
 #endif
