@@ -1,6 +1,7 @@
 /* 34 functions from 0x020B34D0 to 0x020B44CC (main), found by ds-decomp. */
 #include "common.h"
 #include "shop_item_list.h"
+#include "shop_ui.h"
 typedef struct { u32 value; u16 id, order; u8 owned; u8 pad[3]; } Entry_020b41b8;
 typedef struct { Entry_020b41b8 entries[901], selected; u16 ids[40]; s32 unk_2a98, count, unk_2aa0, filter, unk_2aa8, active; u8 flags; } Work_020b41b8;
 
