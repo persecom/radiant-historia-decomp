@@ -44,16 +44,19 @@ void func_020b7350(u16 arg0) {
 extern void *ui_child_list_get(void *,u32);
 extern void func_020c738c(void *,s32,s32);
 extern void func_020b748c(void);
+/* Reset widget flags and start the first menu slide animation. */
 void func_020b7360(void) {
-u16 a[6]={1,9,2,3,5,8};
-u16 b[5]={4,10,6,7,11};
-u16 i;
-for(i=0;i<6;i++) func_020c738c(ui_child_list_get(*(void **)((u8 *)data_021601ec+0x48),a[i]),0,1);
-for(i=0;i<5;i++) func_020c738c(ui_child_list_get(*(void **)((u8 *)data_021601ec+0x48),b[i]),1,1);
-*((u8 *)data_021601ec+0x50)=1;
-*(u16 *)((u8 *)data_021601ec+0x52)=0;
-*(u32 *)((u8 *)data_021601ec+0x54)=0x50000;
-func_020b748c();
+    u16 firstPhaseWidgetIds[6] = {1,9,2,3,5,8};
+    u16 secondPhaseWidgetIds[5] = {4,10,6,7,11};
+    u16 widgetIndex;
+    for (widgetIndex=0;widgetIndex<6;widgetIndex++)
+        func_020c738c(ui_child_list_get(*(void **)((u8 *)data_021601ec+UI_SLIDE_WIDGETS),firstPhaseWidgetIds[widgetIndex]),0,1);
+    for (widgetIndex=0;widgetIndex<5;widgetIndex++)
+        func_020c738c(ui_child_list_get(*(void **)((u8 *)data_021601ec+UI_SLIDE_WIDGETS),secondPhaseWidgetIds[widgetIndex]),1,1);
+    *((u8 *)data_021601ec+UI_SLIDE_PHASE)=1;
+    *(u16 *)((u8 *)data_021601ec+UI_SLIDE_FRAME)=0;
+    *(u32 *)((u8 *)data_021601ec+UI_SLIDE_OFFSET_X)=0x50000;
+    func_020b748c();
 }
 
 /* Slide the first six menu widgets into place, then start the second animation phase. */
