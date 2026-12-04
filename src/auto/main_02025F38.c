@@ -525,23 +525,24 @@ void func_02026e64(u8 *arg0) {
     }
 }
 
-s32 func_02026e9c(u32 arg0, char *arg1, char *arg2) {
-    u8 i;
-    u8 j;
-    s32 result;
-    char buf1[32];
-    char buf2[32];
+/* Compare a fixed-length prefix after copying both tokens into zero-padded buffers. */
+s32 func_02026e9c(u32 prefixLength, char *token, char *expected) {
+    u8 clearIndex;
+    u8 compareIndex;
+    s32 matches;
+    char expectedBuffer[32];
+    char tokenBuffer[32];
 
-    for (i = 0; i < 32; i++) {
-        buf1[i] = 0;
-        buf2[i] = 0;
+    for (clearIndex = 0; clearIndex < 32; clearIndex++) {
+        expectedBuffer[clearIndex] = 0;
+        tokenBuffer[clearIndex] = 0;
     }
-    func_02005e80(buf1, data_021460e8, arg2);
-    func_02005e80(buf2, data_021460ec, arg1);
-    result = 1;
-    for (j = 0; j < arg0; j++) {
-        if ((s8)buf1[j] != (s8)buf2[j]) result = 0;
+    func_02005e80(expectedBuffer, data_021460e8, expected);
+    func_02005e80(tokenBuffer, data_021460ec, token);
+    matches = 1;
+    for (compareIndex = 0; compareIndex < prefixLength; compareIndex++) {
+        if ((s8)expectedBuffer[compareIndex] != (s8)tokenBuffer[compareIndex]) matches = 0;
     }
-    return result;
+    return matches;
 }
 
