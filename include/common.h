@@ -2,6 +2,16 @@
  * in new headers next to it. */
 #ifndef COMMON_H
 #define COMMON_H
+/* Battle AI modes and shared formation-selection scratch fields. */
+enum BattleAiMode {
+    BATTLE_AI_ACTION = 1, BATTLE_AI_FORMATION = 2,
+    BATTLE_AI_FOLLOW_UP = 4, BATTLE_AI_FORMATION_PREVIEW = 8,
+    BATTLE_AI_FORMATION_CAPTURE = 16, BATTLE_AI_CLEAR_ACTION = 0xfffe
+};
+enum BattleFormationScratchLayout {
+    BATTLE_FORMATION_SELECTED_ID = 0xf6,
+    BATTLE_FORMATION_REMAINING_MATCHES = 0xf8
+};
 /* UI context owns a widget list, render state and three scheduler records. */
 /* Resource chains are ordered by their unsigned byte priority. */
 /* Inventory menu groups use their own ordering of item ID ranges. */
