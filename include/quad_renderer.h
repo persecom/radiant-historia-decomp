@@ -41,6 +41,14 @@ enum SolidQuadDescriptorIndex {
     SOLID_QUAD_WIDTH, SOLID_QUAD_HEIGHT, SOLID_QUAD_COLOR
 };
 
+/* Experience fill dimensions and the four-frame level-up blink cycle. */
+enum BattleResultsExpBarConstant {
+    RESULTS_EXP_BAR_WIDTH = 83, RESULTS_EXP_BAR_HEIGHT = 4,
+    RESULTS_EXP_BAR_Z = 24, RESULTS_EXP_BAR_COLOR = 0x33f7,
+    RESULTS_EXP_BAR_POLYGON_ATTR = 0x1f0080,
+    RESULTS_EXP_BAR_BLINK_PHASE = 0x69a
+};
+
 /* Field letterbox animation is eight steps of two pixels. */
 enum FieldOverlayConstant {
     FIELD_LETTERBOX_ENABLED = 0x334, FIELD_LETTERBOX_STEP = 0x335,
