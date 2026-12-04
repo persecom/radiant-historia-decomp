@@ -344,24 +344,25 @@ void func_02111ad8(u8 *list) {
 
 extern void func_0211164c(u8 *);
 extern void func_020c738c(u8 *, s32, s32);
-void func_02111bf0(u8 *arg0) {
-    u8 *obj;
-    u32 count = func_020c9c34(*(void **)(arg0 + 0x34));
-    u16 max = func_02111d10(arg0);
-    u16 i;
-    for (i = 0; i < count; i++) {
-        u16 idx;
-        obj = ui_child_list_get(*(void **)(arg0 + 0x34), i);
-        idx = i + func_020c94a8(*(void **)(arg0 + 0x6c));
-        if (func_02111630((u32 *)obj) != 0) {
-            ((void (*)(u8 *, s32, s32))(*(void **)(obj + 0x24)))(obj, 1, 1);
+/* Refresh visible row indices, visibility, selection and pulse state. */
+void func_02111bf0(u8 *list) {
+    u8 *row;
+    u32 visibleCount = func_020c9c34(*(void **)(list + UI_LIST_VISIBLE_ROWS));
+    u16 entryCount = func_02111d10(list);
+    u16 rowIndex;
+    for (rowIndex = 0; rowIndex < visibleCount; rowIndex++) {
+        u16 entryIndex;
+        row = ui_child_list_get(*(void **)(list + UI_LIST_VISIBLE_ROWS), rowIndex);
+        entryIndex = rowIndex + func_020c94a8(*(void **)(list + UI_LIST_SCROLL_WIDGET));
+        if (func_02111630((u32 *)row) != 0) {
+            ((void (*)(u8 *, s32, s32))(*(void **)(row + 0x24)))(row, 1, 1);
         } else {
-            ((void (*)(u8 *, s32, s32))(*(void **)(obj + 0x24)))(obj, 0, 0);
+            ((void (*)(u8 *, s32, s32))(*(void **)(row + 0x24)))(row, 0, 0);
         }
-        func_0211164c(obj);
-        *(u16 *)(obj + 0x3a) = idx;
-        func_020c738c(obj, idx < max ? 0 : 1, 1);
-        func_021115b0(obj, idx == func_020c94a0(*(u8 **)(arg0 + 0x6c)) ? 1 : 0);
+        func_0211164c(row);
+        *(u16 *)(row + UI_LIST_ROW_INDEX) = entryIndex;
+        func_020c738c(row, entryIndex < entryCount ? 0 : 1, UI_WIDGET_FLAG_BIT0);
+        func_021115b0(row, entryIndex == func_020c94a0(*(u8 **)(list + UI_LIST_SCROLL_WIDGET)) ? 1 : 0);
     }
 }
 
