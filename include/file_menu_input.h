@@ -44,4 +44,12 @@ enum FileMenuPlayTimeConstants {
     FILE_MENU_MAX_MINUTES = 59,
     FILE_MENU_MAX_SECONDS = 59
 };
+/* Button bounds combine signed pixel dimensions with Q12 animation offsets. */
+enum FileMenuHitTestLayout {
+    FILE_MENU_BUTTON_X = 0xc, FILE_MENU_BUTTON_Y = 0xe,
+    FILE_MENU_BUTTON_WIDTH = 0x10, FILE_MENU_BUTTON_HEIGHT = 0x12,
+    FILE_MENU_BUTTON_OFFSET_X = 0x14, FILE_MENU_BUTTON_OFFSET_Y = 0x18,
+    FILE_MENU_BUTTON_WIDTH_OFFSET = 0x1c, FILE_MENU_BUTTON_HEIGHT_OFFSET = 0x20,
+    FILE_MENU_TOUCH_X = 0, FILE_MENU_TOUCH_Y = 1, FILE_MENU_TOUCH_VALID = 2
+};
 #endif
