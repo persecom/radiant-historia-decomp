@@ -5,6 +5,13 @@
 
 /* Byte offsets in the NitroSystem global 3D command and transform state. */
 /* Result-scene completion and saved battle outcome fields. */
+enum ResourceGroupLoadConstants {
+    RESOURCE_GROUP_CHILD_COUNT = 4,
+    RESOURCE_GROUP_NO_CHILD = 0xffff,
+    RESOURCE_GROUP_LOAD_BASE = 2,
+    RESOURCE_GROUP_LOAD_CHILDREN = 4
+};
+
 enum BattleResultsFlowLayout {
     BATTLE_RESULTS_FINISHED = 0x3c,
     BATTLE_RESULTS_OUTCOME = 0x135,
