@@ -93,31 +93,32 @@ void func_0211e910(u8 *state, u32 unused, u8 *shape) {
     }
 }
 
-void func_0211e9e4(u8 *arg0, u32 arg1) {
-    u32 flags = *(u32 *)(arg0 + 8);
-    if (!(flags & 0x200) && (flags & 1) && !(flags & 2)) {
-        u8 *base = *(u8 **)arg0;
-        u8 index = base[1];
-        u8 *dict = *(u8 **)(arg0 + 0xdc);
-        u8 *node;
-        if (dict != NULL) {
+/* Dispatch the indexed SBC shape when the current node is visible. */
+void func_0211e9e4(u8 *state, u32 command) {
+    u32 flags = *(u32 *)(state + 8);
+    if (!(flags & SBC_SKIP_NODE) && (flags & SBC_STATE_VISIBLE) && !(flags & SBC_STATE_SKIP_SHAPE)) {
+        u8 *commandBytes = *(u8 **)state;
+        u8 shapeIndex = commandBytes[1];
+        u8 *dictionary = *(u8 **)(state + SBC_SHAPE_TABLE);
+        u8 *shape;
+        if (dictionary != NULL) {
             u32 *entry;
-            if (dict != NULL && index < *(u8 *)(dict + 1)) {
-                u16 off = *(u16 *)(dict + 6);
-                u16 size = *(u16 *)(dict + off);
-                entry = (u32 *)(dict + off + 4 + size * index);
+            if (dictionary != NULL && shapeIndex < *(u8 *)(dictionary + 1)) {
+                u16 entryOffset = *(u16 *)(dictionary + 6);
+                u16 entrySize = *(u16 *)(dictionary + entryOffset);
+                entry = (u32 *)(dictionary + entryOffset + 4 + entrySize * shapeIndex);
             } else {
                 entry = NULL;
             }
             if (entry != NULL) {
-                node = dict + *entry;
-                goto got_node;
+                shape = dictionary + *entry;
+                goto got_shape;
             }
         }
-        node = NULL;
-got_node:
-        ((void (*)(u8 *, u32, u8 *, u8))data_02155f90[*(u16 *)node])(arg0, arg1, node, index);
+        shape = NULL;
+got_shape:
+        ((void (*)(u8 *, u32, u8 *, u8))data_02155f90[*(u16 *)shape])(state, command, shape, shapeIndex);
     }
-    *(u8 **)arg0 += 2;
+    *(u8 **)state += 2;
 }
 
