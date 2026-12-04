@@ -243,29 +243,30 @@ void func_021100d8(void) {
 }
 
 #pragma opt_propagation off
-s32 func_021100e4(u8 *arg0) {
-    Config_021100e4 cfg;
-    Config_021100e4 *p;
-    u8 *obj;
-    s32 type;
-    func_020c6d78(arg0);
-    if (*(void **)(arg0 + 0x30) == 0) {
-        *(void **)(arg0 + 0x30) = func_0210c594(8, data_02155c3c);
+/* Reset the widget and configure its single child from the default layout. */
+s32 func_021100e4(u8 *widget) {
+    Config_021100e4 layout;
+    Config_021100e4 *config;
+    u8 *child;
+    s32 childType;
+    func_020c6d78(widget);
+    if (*(void **)(widget + 0x30) == 0) {
+        *(void **)(widget + 0x30) = func_0210c594(8, data_02155c3c);
         func_020c992c();
     }
-    func_020c9a04(*(void **)(arg0 + 0x30), 1);
-    cfg = data_02144bb8;
-    p = &cfg;
-    type = p->v[1];
-    obj = func_020c9b24(*(void **)(arg0 + 0x30), (u16)p->v[0], (u8)type);
-    *(s16 *)(obj + 0x32) = p->v[2];
-    *(s16 *)(obj + 0x34) = p->v[3];
-    *(s16 *)(obj + 0x36) = p->v[4];
-    *(s16 *)(obj + 0x38) = p->v[5];
-    *(s16 *)(obj + 0x3e) = p->v[6];
-    *(s16 *)(obj + 0x40) = p->v[7];
-    obj[0x43] += (u8)p->v[9];
-    if (type == 5) func_020c7894(obj, (u8)p->v[8]);
+    func_020c9a04(*(void **)(widget + 0x30), 1);
+    layout = data_02144bb8;
+    config = &layout;
+    childType = config->v[1];
+    child = func_020c9b24(*(void **)(widget + 0x30), (u16)config->v[0], (u8)childType);
+    *(s16 *)(child + 0x32) = config->v[2];
+    *(s16 *)(child + 0x34) = config->v[3];
+    *(s16 *)(child + 0x36) = config->v[4];
+    *(s16 *)(child + 0x38) = config->v[5];
+    *(s16 *)(child + 0x3e) = config->v[6];
+    *(s16 *)(child + 0x40) = config->v[7];
+    child[0x43] += (u8)config->v[9];
+    if (childType == 5) func_020c7894(child, (u8)config->v[8]);
     return 0;
 }
 #pragma opt_propagation on
