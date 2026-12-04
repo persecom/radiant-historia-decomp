@@ -33,6 +33,18 @@ enum PartySlotQuery {
     PARTY_SLOT_QUERY_OVERRIDE = 2, PARTY_SLOT_QUERY_CHARACTER_INDEX = 3,
     PARTY_SLOT_QUERY_FLAG_04 = 4, PARTY_SLOT_SET_FLAG_04 = 5
 };
+/* Seven four-byte party slots are stored consecutively in the save record. */
+enum PartySlotSaveLayout {
+    PARTY_SLOT_COUNT = 7, PARTY_SLOT_RECORD_SIZE = 4,
+    PARTY_SLOT_SAVE_FLAGS = 0x14d0,
+    PARTY_SLOT_SAVE_CHARACTER_INDEX = 0x14d2,
+    PARTY_SLOT_SAVE_OVERRIDE_CHARACTER_ID = 0x14d3
+};
+typedef struct PartySlotRecord {
+    u16 flags;
+    u8 characterIndex;
+    u8 overrideCharacterId;
+} PartySlotRecord;
 enum PartySlotLayout {
     PARTY_SLOT_ACTIVE = 1, PARTY_SLOT_OVERRIDE_ID = 2, PARTY_SLOT_FLAG_04 = 4,
     PARTY_SLOT_CHARACTER_INDEX = 2, PARTY_SLOT_OVERRIDE_CHARACTER_ID = 3
