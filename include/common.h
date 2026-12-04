@@ -2,6 +2,13 @@
  * in new headers next to it. */
 #ifndef COMMON_H
 #define COMMON_H
+/* Field overlay widgets own optional text resources and an embedded printer task. */
+enum FieldOverlayWidgetLayout {
+    FIELD_OVERLAY_WIDGET_LIST = 0, FIELD_OVERLAY_SECOND_WIDGET_LIST = 0xc,
+    FIELD_OVERLAY_WIDGET_TEXT_RESOURCE = 0x128,
+    FIELD_OVERLAY_WIDGET_PRINTER = 0x144,
+    FIELD_OVERLAY_WIDGET_TEXT_REQUEST = 0x178
+};
 /* Main-engine BG extended palettes use VRAM E, F, G, or the F/G pair. */
 enum MainBgExtendedPaletteLayout {
     VRAM_STATE_MAIN_BG_EXT_PALETTE = 7,
