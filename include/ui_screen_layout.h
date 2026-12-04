@@ -3,6 +3,8 @@
 /* Screen-owned widget list and refresh callbacks. */
 enum UiScreenOffset {
     UI_SCREEN_CHILDREN = 0x30,
+    UI_SCREEN_TAB_SELECTION = 0x39,
+    UI_SCREEN_TAB_SELECTION_CHANGED = 0x76,
     UI_SCREEN_REFRESH_CALLBACK = 0x4c,
     UI_SCREEN_SECONDARY_CALLBACK = 0x50
 };
