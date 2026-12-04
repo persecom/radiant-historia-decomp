@@ -18,23 +18,24 @@ extern void func_020db35c(void *, s32);
 extern void func_020de0a8(void *);
 extern u8 *data_02160a6c;
 
-s32 func_020db1f4(void *arg0, u8 *arg1, s32 arg2, s32 arg3) {
-    register void *a0 asm("r9") = arg0;
-    register u8 *a1 asm("r8") = arg1;
-    register s32 a3 asm("r7") = arg3;
+s32 func_020db1f4(void *owner, u8 *skill, s32 targetCell, s32 eligibleCells) {
+    /* Install the trap skill on eligible cells in its area and return the area mask. */
+    register void *trapOwner asm("r9") = owner;
+    register u8 *trapSkill asm("r8") = skill;
+    register s32 eligibleMask asm("r7") = eligibleCells;
     register s32 one asm("r4") = 1;
-    register s32 mask asm("r5");
-    register s32 bit asm("r6");
-    register u16 i asm("r10");
-    if (a1[7] == 8) {
-        bit = one << arg2;
-        mask = func_020deaf0(a1, arg2, one);
-        for (i = 0; i < 9; i++) {
-            if ((mask & (one << i)) != 0 && (a3 & (one << i)) != 0) {
-                func_02030878(a0, a1, func_0202e548(i), mask, bit, one);
+    register s32 areaMask asm("r5");
+    register s32 targetBit asm("r6");
+    register u16 cellIndex asm("r10");
+    if (trapSkill[BATTLE_SKILL_CATEGORY] == CELL_TRAP_SKILL_CATEGORY) {
+        targetBit = one << targetCell;
+        areaMask = func_020deaf0(trapSkill, targetCell, one);
+        for (cellIndex = 0; cellIndex < CELL_TRAP_PLAYER_GRID_CELLS; cellIndex++) {
+            if ((areaMask & (one << cellIndex)) != 0 && (eligibleMask & (one << cellIndex)) != 0) {
+                func_02030878(trapOwner, trapSkill, func_0202e548(cellIndex), areaMask, targetBit, one);
             }
         }
-        return mask;
+        return areaMask;
     }
     return 0;
 }
