@@ -18,6 +18,21 @@ enum TimeMoveCleanupLayout {
     TIMEMOVE_MESSAGE_FILES = 0x64,
     TIMEMOVE_MESSAGE_FILE_COUNT = 3
 };
+/* Text display state embeds a text cursor and keeps its initial position and motion. */
+enum TextDisplaySetupLayout {
+    TEXT_DISPLAY_RESOURCES = 0,
+    TEXT_DISPLAY_RENDERER = 4,
+    TEXT_DISPLAY_CURSOR = 0x40,
+    TEXT_DISPLAY_TEXT = 0x50,
+    TEXT_DISPLAY_INITIAL_POSITION = 0x60,
+    TEXT_DISPLAY_MOTION_X = 0x6c,
+    TEXT_DISPLAY_MOTION_Y = 0x70,
+    TEXT_DISPLAY_MOTION_Z = 0x74,
+    TEXT_DISPLAY_WIDTH = 0x78,
+    TEXT_RENDERER_POSITION_X = 0x44,
+    TEXT_RENDERER_POSITION_Y = 0x48,
+    TEXT_RENDERER_POSITION_Z = 0x4c
+};
 enum G3MatrixRegisters {
     G3_MATRIX_MODE_REGISTER = 0x04000440,
     G3_MATRIX_POP_REGISTER = 0x04000448,
