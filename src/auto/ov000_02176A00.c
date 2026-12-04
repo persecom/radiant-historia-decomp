@@ -295,14 +295,41 @@ done:
 }
 
 u32 func_ov000_02177914(void) {
-u8 buf[0x5c]; u32 result; u8 *b; u8 *p2; const u8 *d; int i; int matched;
-func_020082b8(buf);
-d=data_ov000_021785b0; b=buf; matched=0;
-do {if(*d != (*b ^ 0xff)) break; matched++; b++; d++;}while(matched<6);
-func_020082d4(&buf[6]);
-if(matched==6 && buf[8]==1 && buf[9]==1 && *(u16 *)&buf[0x20]==0) result=0xf1;
-else {i=0;p2=buf;do {if(*p2!=0){result=0xfb;goto done;}i++;p2++;}while(i<6);result=0xf1;}
-done: return 0xc1*result;
+    /* Return an encoded check result for the MAC address and firmware user profile. */
+    u8 deviceInfo[0x5c];
+    u32 result;
+    u8 *macByte;
+    u8 *nonzeroByte;
+    const u8 *invertedExpectedMac;
+    int byteIndex;
+    int matchedBytes;
+    func_020082b8(deviceInfo);
+    invertedExpectedMac = data_ov000_021785b0;
+    macByte = deviceInfo;
+    matchedBytes = 0;
+    do {
+        if (*invertedExpectedMac != (*macByte ^ 0xff)) break;
+        matchedBytes++;
+        macByte++;
+        invertedExpectedMac++;
+    } while (matchedBytes < 6);
+    func_020082d4(&deviceInfo[6]);
+    if (matchedBytes == 6 && deviceInfo[8] == 1 && deviceInfo[9] == 1 && *(u16 *)&deviceInfo[0x20] == 0) result = 0xf1;
+    else {
+        byteIndex = 0;
+        nonzeroByte = deviceInfo;
+        do {
+            if (*nonzeroByte != 0) {
+                result = 0xfb;
+                goto done;
+            }
+            byteIndex++;
+            nonzeroByte++;
+        } while (byteIndex < 6);
+        result = 0xf1;
+    }
+done:
+    return 0xc1 * result;
 }
 
 u32 func_ov000_02177a3c(const u8 *p, u32 n) {u32 crc=~0U; while(n--) { crc ^= *p++; if (crc & 1) crc >>= 1; else crc = 0xedb88320 ^ (crc >> 1);
