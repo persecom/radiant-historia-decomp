@@ -1,5 +1,6 @@
 /* 31 functions from 0x02134134 to 0x02134F44 (main), found by ds-decomp. */
 #include "common.h"
+#include "fs_path.h"
 extern u8 data_0215be68[];
 extern void *func_02135d9c(s32,s32,u8);
 extern u8 data_0215bd44[], data_0215bd5c[], data_0215bd80[], data_0215bda4[];
@@ -274,22 +275,23 @@ s32 func_021346c4(u8 *arg0) {
     return *(s32 *)(arg0 + 0x68);
 }
 
-s32 func_021346cc(u32 arg0) {
-    u32 a, b, c;
-    u32 buf[18];
-    s32 res;
-    if (func_0213413c(arg0, &a, &b, &c) == 1) {
-        arg0 = c;
+s32 func_021346cc(u32 filenameAddress) {
+    /* Return the encoded NitroFs size or open the named file to query its size. */
+    u32 externalHandle, baseOffset, encodedSize;
+    u32 file[FS_FIND_PATH_FILE_BYTES / sizeof(u32)];
+    s32 fileSize;
+    if (func_0213413c(filenameAddress, &externalHandle, &baseOffset, &encodedSize) == 1) {
+        filenameAddress = encodedSize;
     } else {
-        func_0200b888(buf);
-        if (func_0200bc08(buf, arg0) == 0) {
+        func_0200b888(file);
+        if (func_0200bc08(file, filenameAddress) == 0) {
             return 0;
         }
-        res = func_0200bc18(buf);
-        func_0200baa4(buf);
-        arg0 = (u32)res;
+        fileSize = func_0200bc18(file);
+        func_0200baa4(file);
+        filenameAddress = (u32)fileSize;
     }
-    return (s32)arg0;
+    return (s32)filenameAddress;
 }
 
 void func_0213473c(void) {
