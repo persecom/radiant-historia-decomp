@@ -232,23 +232,24 @@ s32 func_02082328(s32 itemIndex) {
 }
 
 u16 func_020824e0(void) {
+    /* Run the inventory menu through fade-in, exit selection, fade-out and cleanup. */
     data_02162870 = 1;
     func_02082584();
     data_02162870 = 0;
-    func_0210968c(3, 0, 6);
-    func_02109790(3);
+    func_0210968c(INVENTORY_MENU_DISPLAY_MASK, INVENTORY_MENU_BRIGHTNESS_NORMAL, INVENTORY_MENU_FADE_FRAMES);
+    func_02109790(INVENTORY_MENU_DISPLAY_MASK);
     for (;;) {
-        if (*(u8 *)(data_0216010c + 0x5000 + 0xb4) != 0) {
+        if (*(u8 *)(data_0216010c + INVENTORY_MENU_EXIT_REGION + INVENTORY_MENU_EXIT_FLAG) != 0) {
             break;
         }
         func_0210dc88();
     }
     data_02162870 = 1;
-    func_0210968c(3, -16, 6);
-    func_02109790(3);
+    func_0210968c(INVENTORY_MENU_DISPLAY_MASK, INVENTORY_MENU_BRIGHTNESS_BLACK, INVENTORY_MENU_FADE_FRAMES);
+    func_02109790(INVENTORY_MENU_DISPLAY_MASK);
     func_02082958();
     func_0210dc88();
-    return *(u16 *)(data_02160204 + 0x100 + 0x1a);
+    return *(u16 *)(data_02160204 + INVENTORY_MENU_RETURN_REGION + INVENTORY_MENU_RETURN_VALUE);
 }
 
 extern u32 data_02155c3c;
