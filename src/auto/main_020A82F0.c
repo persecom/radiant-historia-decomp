@@ -52,6 +52,7 @@ extern void func_02109790(s32);
 extern void func_0210dc88(void);
 extern void func_020a82f0(void);
 
+/* Destroy the UI context's widgets and render state, unregister its tasks and finish the transition. */
 void func_020a82f0(void) {
     if (data_02160140 == NULL) {
         return;
@@ -62,13 +63,13 @@ void func_020a82f0(void) {
     data_02162858[0] = 0;
     data_02162854 = 0;
     if (data_02160140 != NULL) {
-        func_020c3cd4(*(void **)(data_02160140 + 0x3c));
-        *(void **)(data_02160140 + 0x3c) = NULL;
-        func_020c3c94(*(void **)(data_02160140 + 0x40));
-        *(void **)(data_02160140 + 0x40) = NULL;
+        func_020c3cd4(*(void **)(data_02160140 + UI_CONTEXT_WIDGET_LIST));
+        *(void **)(data_02160140 + UI_CONTEXT_WIDGET_LIST) = NULL;
+        func_020c3c94(*(void **)(data_02160140 + UI_CONTEXT_RENDER_STATE));
+        *(void **)(data_02160140 + UI_CONTEXT_RENDER_STATE) = NULL;
         func_0210da14(data_02160140);
-        func_0210dba0(data_02160140 + 0x14);
-        func_0210dbe8(data_02160140 + 0x28);
+        func_0210dba0(data_02160140 + UI_CONTEXT_TASK_14);
+        func_0210dbe8(data_02160140 + UI_CONTEXT_TASK_28);
         if (data_02160140 != NULL) {
             func_0210c5dc(data_02160140);
             data_02160140 = NULL;
