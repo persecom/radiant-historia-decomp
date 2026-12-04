@@ -33,4 +33,13 @@ enum UiTabBuildConstants {
     UI_TAB_STANDARD_MASK = 31,
     UI_TAB_DISABLED_FLAG = 4
 };
+/* Screen depth changes preserve each child's relative draw order. */
+enum UiScreenDepthLayout {
+    UI_SCREEN_DEPTH = 0x38,
+    UI_SCREEN_DEPTH_CHILD_COUNT = 6,
+    UI_DEPTH_CHILD_SET_DEPTH = 0x1c,
+    UI_DEPTH_CHILD_GET_KIND = 0x28,
+    UI_DEPTH_CHILD_DEPTH = 0x43,
+    UI_DEPTH_CHILD_TEXT_KIND = 4
+};
 #endif
