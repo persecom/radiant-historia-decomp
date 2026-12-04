@@ -1,5 +1,6 @@
 /* 43 functions from 0x020A94B8 to 0x020AA464 (main), found by ds-decomp. */
 #include "common.h"
+#include "object_grid_occupancy.h"
 
 extern void *data_02155c3c;
 extern char data_02150098[];
@@ -193,27 +194,28 @@ void func_020aa1b4(void) {
     }
 }
 
-s32 func_020aa1f4(u8 *arg0) {
-    s32 flag = (s8) *(u32 *)(arg0 + 0xac);
-    u8 *node;
-    u32 a, b;
-    if (flag != 0) {
-        return 4;
+/* Classify an object's grid occupancy as blocked, selected, or unselected. */
+s32 func_020aa1f4(u8 *object) {
+    s32 blocked = (s8) *(u32 *)(object + OBJECT_GRID_OBJECT_BLOCKED);
+    u8 *selectionNode;
+    u32 firstSelection, secondSelection;
+    if (blocked != 0) {
+        return OBJECT_GRID_BLOCKED;
     }
-    node = (u8 *)func_020aa724();
-    while (node != NULL) {
-        a = 0;
-        b = 0;
-        func_020a795c(*(u32 *)node, &a, &b);
-        if (a != 0 && *(u16 *)(a + 4) == *(u16 *)arg0) {
-            return 2;
+    selectionNode = (u8 *)func_020aa724();
+    while (selectionNode != NULL) {
+        firstSelection = 0;
+        secondSelection = 0;
+        func_020a795c(*(u32 *)selectionNode, &firstSelection, &secondSelection);
+        if (firstSelection != 0 && *(u16 *)(firstSelection + OBJECT_GRID_SELECTION_OBJECT_ID) == *(u16 *)object) {
+            return OBJECT_GRID_SELECTED;
         }
-        if (b != 0 && *(u16 *)(b + 4) == *(u16 *)arg0) {
-            return 2;
+        if (secondSelection != 0 && *(u16 *)(secondSelection + OBJECT_GRID_SELECTION_OBJECT_ID) == *(u16 *)object) {
+            return OBJECT_GRID_SELECTED;
         }
-        node = *(u8 **)(node + 8);
+        selectionNode = *(u8 **)(selectionNode + OBJECT_GRID_SELECTION_NEXT);
     }
-    return flag ? 0 : 1;
+    return blocked ? 0 : OBJECT_GRID_UNSELECTED;
 }
 
 void func_020aa2b0(void) {
