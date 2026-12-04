@@ -46,24 +46,25 @@ typedef struct { u8 pad[0x30]; Fn2 f30; } Vt2;
 extern void func_0212a9f4(void);
 extern void func_02139be8(u32, u32, u32);
 extern void func_0212a9f8(void);
-void func_02138e00(u8 *arg0) {
-    s32 i;
-    void *p;
-    if (*(u32 *)(arg0 + 0x58) == 0) {
+/* Attach AHX decoder workspaces to each player in an initialized ACSSND object. */
+void func_02138e00(u8 *sound) {
+    s32 playerIndex;
+    void *player;
+    if (*(u32 *)(sound + ACS_SOUND_INITIALIZED) == 0) {
         func_02126c20(data_0215cab0);
         return;
     }
-    if (*(u32 *)(arg0 + 0xa0) == 0) {
+    if (*(u32 *)(sound + ACS_SOUND_AHX_ENABLED) == 0) {
         func_02126c20(data_0215cae0);
         return;
     }
-    for (i = 0; i < *(s32 *)(arg0 + 0xa8); i++) {
-        if (*(s32 *)(arg0 + 0x9c) == 1) {
-            func_02138fd0(arg0, i);
+    for (playerIndex = 0; playerIndex < *(s32 *)(sound + ACS_SOUND_SLOT_COUNT); playerIndex++) {
+        if (*(s32 *)(sound + ACS_SOUND_PLAYER_KIND) == 1) {
+            func_02138fd0(sound, playerIndex);
         } else {
-            p = func_02138f34(arg0, i);
+            player = func_02138f34(sound, playerIndex);
         }
-        func_02130880(p, *(u8 **)(arg0 + 0x74) + i * 0x1800, 0x1800);
+        func_02130880(player, *(u8 **)(sound + ACS_SOUND_AHX_WORK) + playerIndex * ACS_SOUND_AHX_WORK_PER_PLAYER, ACS_SOUND_AHX_WORK_PER_PLAYER);
     }
 }
 
