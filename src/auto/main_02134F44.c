@@ -1,5 +1,6 @@
 /* 35 functions from 0x02134F44 to 0x02135F40 (main), found by ds-decomp. */
 #include "common.h"
+#include "adx_header.h"
 
 extern u8 data_021759b4[256];
 extern u32 data_021759ac[2];
@@ -210,16 +211,20 @@ void func_02135650(u8 *arg0) {
     }
 }
 
-void func_02135698(u8 *arg0, s32 arg1, s32 arg2) {
- s32 val;
- if(arg0 == NULL || arg1 >= *(s8 *)(arg0+2)) return;
- if(arg2 >= 15) arg2=15;
- val=(s16)arg2;
- if(-15 >= val) val=-15;
- ((s16 *)(arg0+0x1a))[arg1]=val;
- if(*(volatile s8 *)(arg0+4)>=1 && *(s8 *)(arg0+3)==1 && *(s8 *)(arg0+2)==2) {
- func_02135984(arg0,0,-15); func_02135984(arg0,1,15);
- } else { func_02135984(arg0,arg1,*(s16 *)(arg0+arg1*2+0x1a)); }
+/* Store a clamped channel pan, forcing left/right separation for mono-to-stereo routing. */
+void func_02135698(u8 *output, s32 channel, s32 pan) {
+    s32 clampedPan;
+    if (output == NULL || channel >= *(s8 *)(output + ADX_OUTPUT_CHANNEL_COUNT)) return;
+    if (pan >= ADX_OUTPUT_PAN_RIGHT) pan = ADX_OUTPUT_PAN_RIGHT;
+    clampedPan = (s16)pan;
+    if (ADX_OUTPUT_PAN_LEFT >= clampedPan) clampedPan = ADX_OUTPUT_PAN_LEFT;
+    ((s16 *)(output + ADX_OUTPUT_CHANNEL_PAN))[channel] = clampedPan;
+    if (*(volatile s8 *)(output + ADX_OUTPUT_STEREO_ROUTING) >= 1 && *(s8 *)(output + ADX_OUTPUT_SOURCE_CHANNEL_COUNT) == ADX_OUTPUT_MONO_CHANNELS && *(s8 *)(output + ADX_OUTPUT_CHANNEL_COUNT) == ADX_OUTPUT_STEREO_CHANNELS) {
+        func_02135984(output, 0, ADX_OUTPUT_PAN_LEFT);
+        func_02135984(output, 1, ADX_OUTPUT_PAN_RIGHT);
+    } else {
+        func_02135984(output, channel, *(s16 *)(output + channel * 2 + ADX_OUTPUT_CHANNEL_PAN));
+    }
 }
 
 void func_02135724(u16 *arg0, u16 arg1) {
