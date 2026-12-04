@@ -341,15 +341,16 @@ void func_020b4cd8(u32 arg0, s32 arg1) {
     }
 }
 
-void func_020b4d14(u8 *arg0, u32 *arg1, u32 arg2) {
-    u32 field = *(u32 *)(arg0 + 0x30);
-    u32 v = arg2;
-    v >>= data_02162834;
-    func_02002128(arg1, field, arg0 + 0x40);
-    *(u32 *)(arg0 + 0x40) = func_02002080(*(u32 *)(arg0 + 0x40), v);
-    *(u32 *)(arg0 + 0x44) = func_02002080(*(u32 *)(arg0 + 0x44), v);
-    *(u32 *)(arg0 + 0x48) = func_02002080(*(u32 *)(arg0 + 0x48), v);
-    *(Unk12_020b4d14 *)(arg0 + 0x34) = *(Unk12_020b4d14 *)arg1;
+void func_020b4d14(u8 *motion, u32 *targetPosition, u32 duration) {
+    /* Divide target displacement by the adjusted duration and retain the target position. */
+    u32 currentPosition = *(u32 *)(motion + EVENT_MOTION_POSITION_POINTER);
+    u32 frameCount = duration;
+    frameCount >>= data_02162834;
+    func_02002128(targetPosition, currentPosition, motion + EVENT_MOTION_STEP_X);
+    *(u32 *)(motion + EVENT_MOTION_STEP_X) = func_02002080(*(u32 *)(motion + EVENT_MOTION_STEP_X), frameCount);
+    *(u32 *)(motion + EVENT_MOTION_STEP_Y) = func_02002080(*(u32 *)(motion + EVENT_MOTION_STEP_Y), frameCount);
+    *(u32 *)(motion + EVENT_MOTION_STEP_Z) = func_02002080(*(u32 *)(motion + EVENT_MOTION_STEP_Z), frameCount);
+    *(EventMotionVector *)(motion + EVENT_MOTION_TARGET) = *(EventMotionVector *)targetPosition;
 }
 
 /* Apply an event expression, storing comparison results in the event accumulator. */
