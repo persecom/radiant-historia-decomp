@@ -44,25 +44,26 @@ void main(void) {
 #pragma opt_propagation off
 void func_02000bec(u32 *p) { p[2]=0; p[1]=0; p[3]=0x1000; p[0]=0x1000; }
 #pragma opt_propagation on
-void func_02000c04(const MatA *a, Mat4 *b, Mat4 *out) {
-    Mat4 tmp;
-    Mat4 *p;
-    s32 x, y;
-    if (out == b) {
-        p = &tmp;
+/* Multiply two fixed-point 2x2 matrices, allowing the destination to alias the right operand. */
+void func_02000c04(const FxMatrix22Left *left, FxMatrix22 *right, FxMatrix22 *result) {
+    FxMatrix22 temporary;
+    FxMatrix22 *destination;
+    s32 rowX, rowY;
+    if (result == right) {
+        destination = &temporary;
     } else {
-        p = out;
+        destination = result;
     }
-    x = a->v[0];
-    y = a->v[1];
-    p->v[0] = (s32)(((s64)x * b->v[0] + (s64)y * b->v[2]) >> 12);
-    p->v[1] = (s32)(((s64)x * b->v[1] + (s64)y * b->v[3]) >> 12);
-    x = a->v[2];
-    y = a->v[3];
-    p->v[2] = (s32)(((s64)x * b->v[0] + (s64)y * b->v[2]) >> 12);
-    p->v[3] = (s32)(((s64)x * b->v[1] + (s64)y * b->v[3]) >> 12);
-    if (p == &tmp) {
-        *out = tmp;
+    rowX = left->v[0];
+    rowY = left->v[1];
+    destination->v[0] = (s32)(((s64)rowX * right->v[0] + (s64)rowY * right->v[2]) >> FX_MATRIX22_FRACTION_BITS);
+    destination->v[1] = (s32)(((s64)rowX * right->v[1] + (s64)rowY * right->v[3]) >> FX_MATRIX22_FRACTION_BITS);
+    rowX = left->v[2];
+    rowY = left->v[3];
+    destination->v[2] = (s32)(((s64)rowX * right->v[0] + (s64)rowY * right->v[2]) >> FX_MATRIX22_FRACTION_BITS);
+    destination->v[3] = (s32)(((s64)rowX * right->v[1] + (s64)rowY * right->v[3]) >> FX_MATRIX22_FRACTION_BITS);
+    if (destination == &temporary) {
+        *result = temporary;
     }
 }
 
