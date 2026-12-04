@@ -167,20 +167,21 @@ mpFill.z=z+1;func_020a3bbc(0x2b);func_021098ac(&mpFill);
 }
 }
 
-void func_0208d84c(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
-    Unk10 a = data_02141210;
-    Unk10 b = data_021411fc;
+/* Draw the outer and inset strips of a party status bar background. */
+void func_0208d84c(s16 x, s16 y, s16 width, s16 depth) {
+    BattleUiSpriteQuad outerStrip = data_02141210;
+    BattleUiSpriteQuad insetStrip = data_021411fc;
     func_020a3bbc(0x2a);
-    a.x = arg0;
-    a.y = arg1;
-    a.width = arg2;
-    a.z = arg3;
-    func_021098ac(&a);
-    b.x = arg0 + 1;
-    b.y = arg1;
-    b.width = arg2 - 2;
-    b.z = arg3 + 1;
-    func_021098ac(&b);
+    outerStrip.x = x;
+    outerStrip.y = y;
+    outerStrip.width = width;
+    outerStrip.z = depth;
+    func_021098ac(&outerStrip);
+    insetStrip.x = x + 1;
+    insetStrip.y = y;
+    insetStrip.width = width - 2;
+    insetStrip.z = depth + 1;
+    func_021098ac(&insetStrip);
 }
 
 void func_0208d900(s32 x, s32 y, s32 z, s32 experiencePercent) {
