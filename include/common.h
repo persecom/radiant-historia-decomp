@@ -1260,6 +1260,10 @@ enum NumericOverlayLayout {
 /* Word offsets used by the two SVM service threads. */
 enum SvmServiceThreadWords {
     SVM_SERVICE_RUNNING = 2,
+    SVM_THREAD_MODE = 8,
+    SVM_THREADED_MODE = 2,
+    SVM_NONTHREADED_MODE_MAX = 1,
+    SVM_INITIALIZATION_RESET_BYTES = 20,
     SVM_SECONDARY_STOPPED = 5,
     SVM_SERVICE_WAKE_THREAD = 0x264 / 4,
     SVM_SERVICE_LOOP_COUNT = 0x268 / 4
