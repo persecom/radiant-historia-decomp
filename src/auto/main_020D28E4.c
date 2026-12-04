@@ -122,27 +122,28 @@ void func_020d2ac4(Unk3 *arg) {
     func_020d2a44(arg->unk1, arg->unk0, arg->unk2);
 }
 
-s32 func_020d2af4(s32 arg0, s32 arg1, s8 arg2, u8 arg3, s16 arg4) {
-    u8 *p = NULL;
-    s8 cur;
-    if (arg0 == 0) {
-        p = data_02160244->ptrFc;
-    } else if (arg0 == 1) {
-        p = data_02160244->ptr100;
+/* Step a battle HUD polygon's alpha and clamp it after crossing the requested limit. */
+s32 func_020d2af4(s32 fadeIndex, s32 alphaStep, s8 alphaLimit, u8 colorSelection, s16 depth) {
+    u8 *fade = NULL;
+    s8 alpha;
+    if (fadeIndex == BATTLE_HUD_FADE_FIRST) {
+        fade = data_02160244->ptrFc;
+    } else if (fadeIndex == BATTLE_HUD_FADE_SECOND) {
+        fade = data_02160244->ptr100;
     }
-    p[0] = arg3;
-    *(s16 *)(p + 2) = arg4;
-    cur = (s8)p[1];
-    p[1] = cur + (s8)arg1;
-    cur = *(volatile s8 *)(p + 1);
-    if (arg1 > 0) {
-        if (cur > arg2) {
-            p[1] = arg2;
+    fade[BATTLE_HUD_FADE_COLOR] = colorSelection;
+    *(s16 *)(fade + BATTLE_HUD_FADE_DEPTH) = depth;
+    alpha = (s8)fade[BATTLE_HUD_FADE_ALPHA];
+    fade[BATTLE_HUD_FADE_ALPHA] = alpha + (s8)alphaStep;
+    alpha = *(volatile s8 *)(fade + BATTLE_HUD_FADE_ALPHA);
+    if (alphaStep > 0) {
+        if (alpha > alphaLimit) {
+            fade[BATTLE_HUD_FADE_ALPHA] = alphaLimit;
             return 1;
         }
     } else {
-        if (cur < arg2) {
-            p[1] = arg2;
+        if (alpha < alphaLimit) {
+            fade[BATTLE_HUD_FADE_ALPHA] = alphaLimit;
             return 1;
         }
     }
