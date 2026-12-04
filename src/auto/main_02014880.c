@@ -1,61 +1,62 @@
 /* 5 functions from 0x020139A4 to 0x02014994 (main), found by ds-decomp. */
 #include "common.h"
 
-void func_02014880(u8 *arg0, s32 arg1) {
-    s32 up, one = 1;
+void func_02014880(RuntimeDecimal *decimal, s32 retainedDigits) {
+    /* Round ASCII decimal digits to the requested precision, breaking exact ties toward even. */
+    s32 carry, one = 1;
     u8 *digits;
-    u8 *dp;
-    u8 *p;
-    u8 d, dig;
-    s16 e;
+    u8 *roundPosition;
+    u8 *lastDigit;
+    u8 discardedDigit, roundedDigit;
+    s16 exponent;
 
-    if (arg1 < 0) {
-    L_reset:
-        arg0[4] = one;
-        *(s16 *)(arg0 + 2) = 0;
-        arg0[5] = '0';
+    if (retainedDigits < 0) {
+    resetToZero:
+        decimal->length = one;
+        decimal->exponent = 0;
+        decimal->digits[0] = '0';
         return;
     }
-    if (arg1 >= arg0[4]) {
+    if (retainedDigits >= decimal->length) {
         return;
     }
-    digits = arg0 + 5;
-    dp = digits + arg1 + 1;
-    d = *--dp - '0';
-    if (d == 5) {
-        p = digits + arg0[4];
+    digits = decimal->digits;
+    roundPosition = digits + retainedDigits + 1;
+    discardedDigit = *--roundPosition - '0';
+    if (discardedDigit == 5) {
+        lastDigit = digits + decimal->length;
         do {
-            p--;
-        } while (p > dp && *p == '0');
-        if (p == dp) {
-            up = dp[-1] & 1;
+            lastDigit--;
+        } while (lastDigit > roundPosition && *lastDigit == '0');
+        if (lastDigit == roundPosition) {
+            carry = roundPosition[-1] & 1;
         } else {
-            up = one;
+            carry = one;
         }
     } else {
-        up = d > 5 ? one : 0;
+        carry = discardedDigit > 5 ? one : 0;
     }
-    if (arg1 != 0) {
+    if (retainedDigits != 0) {
         do {
-            dig = (*--dp - '0') + up;
-            up = dig > 9 ? one : 0;
-            if (up != 0 || dig == 0) {
-                arg1--;
+            roundedDigit = (*--roundPosition - '0') + carry;
+            carry = roundedDigit > 9 ? one : 0;
+            if (carry != 0 || roundedDigit == 0) {
+                retainedDigits--;
             } else {
-                *dp = dig + '0';
+                *roundPosition = roundedDigit + '0';
                 break;
             }
-        } while (arg1 != 0);
+        } while (retainedDigits != 0);
     }
-    if (up != 0) {
-        e = *(s16 *)(arg0 + 2) + 1;
-        arg0[4] = one;
-        arg0[5] = '1';
-        *(s16 *)(arg0 + 2) = e;
+    if (carry != 0) {
+        exponent = decimal->exponent + 1;
+        decimal->length = one;
+        decimal->digits[0] = '1';
+        decimal->exponent = exponent;
         return;
     }
-    if (arg1 == 0) {
-        goto L_reset;
+    if (retainedDigits == 0) {
+        goto resetToZero;
     }
-    arg0[4] = arg1;
+    decimal->length = retainedDigits;
 }
