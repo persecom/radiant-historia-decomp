@@ -180,12 +180,13 @@ void func_02003ab8(void *source, u32 destinationOffset, u32 byteCount) {
 }
 
 extern u32 func_020032b4(void);
-void func_02003b28(void *arg0, u32 arg1, u32 arg2) {
-    u32 base = func_020032b4();
-    if (data_02145ba4 != -1 && arg2 > 0x1c) {
-        func_02008690(data_02145ba4, arg0, base + arg1, arg2, 1);
+void func_02003b28(void *source, u32 destinationOffset, u32 byteCount) {
+    /* Upload the sub-engine BG2 screen map, using DMA for larger transfers. */
+    u32 screenBase = func_020032b4();
+    if (data_02145ba4 != GX_UPLOAD_DMA_DISABLED && byteCount > GX_UPLOAD_CPU_COPY_MAX_BYTES) {
+        func_02008690(data_02145ba4, source, screenBase + destinationOffset, byteCount, 1);
     } else {
-        func_02008e08(arg0, base + arg1, arg2);
+        func_02008e08(source, screenBase + destinationOffset, byteCount);
     }
 }
 
