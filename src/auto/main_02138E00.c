@@ -144,22 +144,23 @@ void func_0213904c(u32 *arg0) {
     arg0[0x34] = 0;
 }
 
-void func_0213905c(u8 *arg0) {
-    s32 i;
-    if (*(u32 *)(arg0 + 0x58) == 0) {
+/* Apply current slot volumes and poll pending playback and fade completion. */
+void func_0213905c(u8 *sound) {
+    s32 slotIndex;
+    if (*(u32 *)(sound + ACS_SOUND_INITIALIZED) == 0) {
         func_02126c20(data_0215cc04);
         return;
     }
     func_02126c00();
-    if (*(s8 *)(arg0 + 0xac) == 1) {
-        func_02139804(arg0);
+    if (*(s8 *)(sound + ACS_SOUND_POLL_ACTIVE) == 1) {
+        func_02139804(sound);
     }
-    for (i = 0; i < *(s32 *)(arg0 + 0xa8); i++) {
-        if (*(s32 *)(arg0 + 0xd0) == 1 || *(s8 *)(arg0 + i * 0xc + 0x1c) != 0) {
-            func_0213999c(arg0, arg0 + 0x18 + i * 0xc);
+    for (slotIndex = 0; slotIndex < *(s32 *)(sound + ACS_SOUND_SLOT_COUNT); slotIndex++) {
+        if (*(s32 *)(sound + ACS_SOUND_APPLY_VOLUME_TO_ALL_SLOTS) == 1 || *(s8 *)(sound + slotIndex * ACS_SOUND_SLOT_BYTES + ACS_SOUND_SLOTS + ACS_SOUND_SLOT_STATE) != 0) {
+            func_0213999c(sound, sound + ACS_SOUND_SLOTS + slotIndex * ACS_SOUND_SLOT_BYTES);
         }
     }
-    func_021398d0(arg0);
+    func_021398d0(sound);
     func_02126c0c();
 }
 
