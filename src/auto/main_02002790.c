@@ -231,15 +231,16 @@ void func_02002c2c(void) {
     *(volatile u32 *)QUAD_GX_TEXPLTT_BASE = 0;
 }
 
+/* Wait for geometry idle, clear engine errors, and restore matrix and polygon defaults. */
 void func_02002d30(void) {
-    while (*(volatile u32 *)0x04000600 & 0x08000000) {
+    while (*(volatile u32 *)G3_STATUS_REGISTER & GX_GEOMETRY_BUSY) {
     }
-    *(volatile u32 *)0x04000600 |= 0x8000;
-    *(volatile u16 *)0x04000060 |= 0x2000;
-    *(volatile u16 *)0x04000060 |= 0x1000;
+    *(volatile u32 *)G3_STATUS_REGISTER |= G3_STACK_ERROR_RESET;
+    *(volatile u16 *)GX_FRAME_DISP3DCNT |= GX_DISPLAY_LINE_UNDERFLOW;
+    *(volatile u16 *)GX_FRAME_DISP3DCNT |= GX_DISPLAY_RAM_OVERFLOW;
     func_02002e58();
-    *(volatile u32 *)0x040004a4 = 0x1f0080;
-    *(volatile u32 *)0x040004a8 = 0;
-    *(volatile u32 *)0x040004ac = 0;
+    *(volatile u32 *)GX_RESET_POLYGON_ATTR_REGISTER = GX_RESET_POLYGON_ATTR;
+    *(volatile u32 *)GX_RESET_TEXTURE_PARAM_REGISTER = 0;
+    *(volatile u32 *)GX_RESET_PALETTE_BASE_REGISTER = 0;
 }
 
