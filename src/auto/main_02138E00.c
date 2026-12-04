@@ -68,24 +68,25 @@ void func_02138e00(u8 *sound) {
     }
 }
 
-void func_02138ea4(u8 *arg0) {
-    s32 i;
-    void *p;
-    if (*(u32 *)(arg0 + 0x58) == 0) {
+void func_02138ea4(u8 *sound) {
+    /* Detach AHX decoder support from every player in an initialized ACSSND object. */
+    s32 playerIndex;
+    void *player;
+    if (*(u32 *)(sound + ACS_SOUND_INITIALIZED) == 0) {
         func_02126c20(data_0215cb10);
         return;
     }
-    if (*(u32 *)(arg0 + 0xa0) == 0) {
+    if (*(u32 *)(sound + ACS_SOUND_AHX_ENABLED) == 0) {
         func_02126c20(data_0215cb40);
         return;
     }
-    for (i = 0; i < *(s32 *)(arg0 + 0xa8); i++) {
-        if (*(s32 *)(arg0 + 0x9c) == 1) {
-            func_02138fd0(arg0, i);
+    for (playerIndex = 0; playerIndex < *(s32 *)(sound + ACS_SOUND_SLOT_COUNT); playerIndex++) {
+        if (*(s32 *)(sound + ACS_SOUND_PLAYER_KIND) == 1) {
+            func_02138fd0(sound, playerIndex);
         } else {
-            p = func_02138f34(arg0, i);
+            player = func_02138f34(sound, playerIndex);
         }
-        func_021309c8(p);
+        func_021309c8(player);
     }
 }
 
