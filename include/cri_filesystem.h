@@ -30,4 +30,6 @@ enum CvFsHandleCommandLayout {
     CVFS_NATIVE_HANDLE_OFFSET = 4, CVFS_COMMAND_CALLBACK_OFFSET = 0x60,
     CVFS_COMMAND_GET_FILE_SIZE = 0x12c, CVFS_UNKNOWN_FILE_SIZE = 0x7fffffff
 };
+/* Device interface slot used to install the shared CVFS error callback. */
+enum CvFsDeviceInterfaceLayout { CVFS_DEVICE_SET_ERROR_CALLBACK_WORD = 1 };
 #endif
