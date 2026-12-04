@@ -167,22 +167,23 @@ s32 func_0210e848(const char *arg0, u32 *arg1) {
     return 1;
 }
 
-void *func_0210e8b4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    u32 *out = (u32 *)arg3;
-    u32 val;
+/* Allocate a texture key and upload its source pixels when the allocation is not shared. */
+void *func_0210e8b4(void *pixels, s32 byteCount, s32 contextName, s32 resultAddress) {
+    u32 *allocation = (u32 *)resultAddress;
+    u32 textureKey;
 
     if (data_02162950 != 0) {
-        arg1 = data_02162950;
+        byteCount = data_02162950;
     }
-    val = func_0210f170((const char *)arg2, arg1, 0, 0);
-    out[0] = val;
-    if (val == 0) {
+    textureKey = func_0210f170((const char *)contextName, byteCount, 0, 0);
+    allocation[0] = textureKey;
+    if (textureKey == 0) {
         return (void *)0;
     }
-    out[1] = (u16)val << 3;
-    if (!func_0210f2e4(val)) {
+    allocation[1] = (u16)textureKey << 3;
+    if (!func_0210f2e4(textureKey)) {
         func_0200439c();
-        func_020043f8(arg0, out[1], arg1);
+        func_020043f8(pixels, allocation[1], byteCount);
         func_02004544();
     }
     func_021091b4();
