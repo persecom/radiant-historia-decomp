@@ -4,6 +4,15 @@
 #define COMMON_H
 
 /* Expandable-heap block headers use FR/UD signatures and packed allocation attributes. */
+/* Eight text slots share update and draw registrations in the numeric overlay. */
+enum NumericOverlayLayout {
+    NUMERIC_OVERLAY_SIZE = 0x304, NUMERIC_OVERLAY_SLOT_COUNT = 8,
+    NUMERIC_OVERLAY_SLOT_STRIDE = 0x50,
+    NUMERIC_OVERLAY_TEXT_BUFFER = 0x48,
+    NUMERIC_OVERLAY_WIDGETS = 0x2c8,
+    NUMERIC_OVERLAY_SCREEN = 0x302
+};
+
 enum ExpHeapBlockConstants {
     EXP_HEAP_BLOCK_HEADER_SIZE = 0x10,
     EXP_HEAP_MIN_FREE_REGION = 0x14,
