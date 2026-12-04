@@ -13,4 +13,15 @@ enum SpriteDrawLayout {
     SPRITE_DRAW_RENDERER_INDEX = 0x78,
     SPRITE_DRAW_UNIT_SCALE = 0x1000
 };
+/* Cell animation SRT values begin at 0x3c; flags select scale, rotation and translation. */
+enum CellDrawLayout {
+    CELL_DRAW_CELL = 0x30,
+    CELL_DRAW_TRANSFER_HANDLE = 0x38,
+    CELL_DRAW_SCALE_X = 0x40, CELL_DRAW_SCALE_Y = 0x44,
+    CELL_DRAW_TRANSLATE_X = 0x48, CELL_DRAW_TRANSLATE_Y = 0x4a,
+    CELL_DRAW_ANGLE = 0x4c, CELL_DRAW_TRANSFORM_FLAGS = 0x4e,
+    CELL_DRAW_APPLY_SCALE = 2, CELL_DRAW_APPLY_ROTATION = 4,
+    CELL_DRAW_APPLY_TRANSLATION = 8,
+    CELL_DRAW_ACTIVE_TRANSFER_HANDLE = 4
+};
 #endif
