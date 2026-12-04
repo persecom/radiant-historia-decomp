@@ -39,5 +39,11 @@ enum AudioSynthesisWorkspaceLayout {
 };
 
 
-
+/* Shared synthesis tables are moved upward in place to a 32-byte boundary once. */
+enum AudioSynthesisTableState {
+    AUDIO_TABLE_WINDOW_SOURCE = 0, AUDIO_TABLES_ALIGNED = 1,
+    AUDIO_TABLE_REFERENCE_COUNT = 2, AUDIO_TABLE_WINDOW_ALIGNED = 3,
+    AUDIO_TABLE_TRANSFORM_ALIGNED = 4, AUDIO_TABLE_TRANSFORM_SOURCE = 5,
+    AUDIO_TABLE_WINDOW_LAST_BYTE = 0x400, AUDIO_TABLE_TRANSFORM_LAST_BYTE = 0x1000
+};
 #endif
