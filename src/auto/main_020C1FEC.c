@@ -386,24 +386,25 @@ void func_020c2c30(void) {
 }
 
 u8 func_020c2c7c(void) {
- s16 ids[10]={-1,-1,-1,-1,-1,-1,-1,-1,-1,-1};
- u16 i,used;
- u32 count=0;
- u8 *node=*(u8 **)(data_02160090+0x48);
- while(node) {
- u8 id=node[0]; s32 found=0;
- for(i=0;i<10;i++) {
- if(id==ids[i]) {found=1;break;}
- }
- if(!found) {
- ids[count]=id; count=(u16)(count+1);
- if(count>10) break;
- }
- node=*(u8 **)(node+0x24);
- }
- used=0;
- for(i=0;i<10;i++) if(ids[i]!=-1) used++;
- return used;
+    /* Count distinct IDs in the active field-node list. */
+    s16 distinctIds[FIELD_NODE_DISTINCT_CAPACITY] = {-1,-1,-1,-1,-1,-1,-1,-1,-1,-1};
+    u16 slot, usedSlots;
+    u32 distinctCount = 0;
+    u8 *node = *(u8 **)(data_02160090 + FIELD_NODE_LIST_HEAD);
+    while (node) {
+        u8 id = node[0]; s32 alreadySeen = 0;
+        for (slot = 0; slot < FIELD_NODE_DISTINCT_CAPACITY; slot++) {
+            if (id == distinctIds[slot]) { alreadySeen = 1; break; }
+        }
+        if (!alreadySeen) {
+            distinctIds[distinctCount] = id; distinctCount = (u16)(distinctCount + 1);
+            if (distinctCount > FIELD_NODE_DISTINCT_CAPACITY) break;
+        }
+        node = *(u8 **)(node + FIELD_NODE_NEXT);
+    }
+    usedSlots = 0;
+    for (slot = 0; slot < FIELD_NODE_DISTINCT_CAPACITY; slot++) if (distinctIds[slot] != -1) usedSlots++;
+    return usedSlots;
 }
 
 void *func_020c2d80(void) {
