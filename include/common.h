@@ -3,6 +3,16 @@
 #ifndef COMMON_H
 #define COMMON_H
 
+/* Nitro model node rotation encoding and joint-result matrix offset. */
+enum ModelNodeRotationEncoding {
+    MODEL_NODE_TRANSLATION_ZERO = 1, MODEL_NODE_ROTATION_IDENTITY = 2,
+    MODEL_NODE_ROTATION_PIVOT = 8, MODEL_NODE_PIVOT_INDEX_MASK = 0xf0,
+    MODEL_NODE_PIVOT_NEGATIVE = 0x100,
+    MODEL_NODE_PIVOT_B_NEGATIVE = 0x200,
+    MODEL_NODE_PIVOT_A_NEGATIVE = 0x400,
+    MODEL_JOINT_ROTATION_MATRIX = 0x28
+};
+
 /* Five field object groups each own a list and a removal callback. */
 enum FieldObjectGroupLayout {
     FIELD_OBJECT_GROUPS_SIZE = 24,
