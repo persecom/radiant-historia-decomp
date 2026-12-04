@@ -1,5 +1,6 @@
 /* 8 functions from 0x02058A08 to 0x02059888 (main), found by ds-decomp. */
 #include "common.h"
+#include "field_camera_effect.h"
 typedef struct { s32 x,y,z; } Vec3_02059888;
 extern u8 *data_02160204;
 extern void *func_020bf308(s32);
@@ -310,51 +311,52 @@ s32 func_0205965c(u8 *arg0) {
 }
 
 s32 func_02059700(void) {
-    u32 vec[3];
-    u8 *A, *p, *p1, *p2;
-    u8 *r4;
-    s32 value;
+    /* Trigger position-dependent camera shake, advance active effects, and finish when they stop. */
+    u32 shakeOrigin[3];
+    u8 *scene, *sceneObject, *actor, *actorPosition;
+    u8 *camera;
+    s32 actorX;
 
     func_020becfc();
-    A = data_02160af0;
-    r4 = data_0216020c;
-    p = *(u8 **)(A + 0x64);
-    if (p != NULL && *(u32 *)(p + 0x10) == 0x3e4) {
-        p1 = *(u8 **)(p + 0);
-        if (p1 != NULL && (p2 = *(u8 **)(p1 + 0xfc)) != NULL) {
-            value = *(s32 *)(p2 + 0) >> 12;
-            if (value == 0x21c) {
-                vec[0] = *(u32 *)(r4 + 0xac);
-                vec[1] = *(u32 *)(r4 + 0xb4);
-                vec[2] = *(u32 *)(r4 + 0xb0);
-                func_020bedb4(func_020bed94(), (s32)vec, 10, 10, 0, 0xc);
-            } else if (value == 0x2ac) {
-                vec[0] = *(u32 *)(r4 + 0xac);
-                vec[1] = *(u32 *)(r4 + 0xb4);
-                vec[2] = *(u32 *)(r4 + 0xb0);
-                func_020bedb4(func_020bed94(), (s32)vec, 10, 10, 0, 0x8);
+    scene = data_02160af0;
+    camera = data_0216020c;
+    sceneObject = *(u8 **)(scene + 0x64);
+    if (sceneObject != NULL && *(u32 *)(sceneObject + 0x10) == 0x3e4) {
+        actor = *(u8 **)(sceneObject + 0);
+        if (actor != NULL && (actorPosition = *(u8 **)(actor + 0xfc)) != NULL) {
+            actorX = *(s32 *)(actorPosition + 0) >> 12;
+            if (actorX == 0x21c) {
+                shakeOrigin[0] = *(u32 *)(camera + FIELD_CAMERA_TRACKED_X);
+                shakeOrigin[1] = *(u32 *)(camera + FIELD_CAMERA_TRACKED_Y);
+                shakeOrigin[2] = *(u32 *)(camera + FIELD_CAMERA_TRACKED_Z);
+                func_020bedb4(func_020bed94(), (s32)shakeOrigin, 10, 10, 0, 0xc);
+            } else if (actorX == 0x2ac) {
+                shakeOrigin[0] = *(u32 *)(camera + FIELD_CAMERA_TRACKED_X);
+                shakeOrigin[1] = *(u32 *)(camera + FIELD_CAMERA_TRACKED_Y);
+                shakeOrigin[2] = *(u32 *)(camera + FIELD_CAMERA_TRACKED_Z);
+                func_020bedb4(func_020bed94(), (s32)shakeOrigin, 10, 10, 0, 0x8);
             } else {
-                goto flags;
+                goto updateEffects;
             }
             func_020bed54(2, 1);
             func_0210d27c(0x18);
         }
     }
-flags:
-    if (*(u16 *)(func_020becfc() + 0xd8) & 4) {
+updateEffects:
+    if (*(u16 *)(func_020becfc() + FIELD_CAMERA_EFFECT_FLAGS) & 4) {
         func_02059460(func_020befb4());
     }
-    if (*(u16 *)(func_020becfc() + 0xd8) & 2) {
-        ((s32 (*)(u8 *))func_0205951c)(r4);
+    if (*(u16 *)(func_020becfc() + FIELD_CAMERA_EFFECT_FLAGS) & 2) {
+        ((s32 (*)(u8 *))func_0205951c)(camera);
     }
-    if (*(u16 *)(func_020becfc() + 0xd8) & 2) goto ret1;
-    if (*(u16 *)(func_020becfc() + 0xd8) & 4) goto ret1;
+    if (*(u16 *)(func_020becfc() + FIELD_CAMERA_EFFECT_FLAGS) & 2) goto effectsActive;
+    if (*(u16 *)(func_020becfc() + FIELD_CAMERA_EFFECT_FLAGS) & 4) goto effectsActive;
     func_020bed54(1, 1);
-    *(u16 *)(r4 + 0xba) = 0;
+    *(u16 *)(camera + FIELD_CAMERA_EFFECT_PHASE) = 0;
     *(u32 *)(data_021600ac + 0x10) = 0xc;
     func_020468e0(0);
     return 0;
-ret1:
+effectsActive:
     return 1;
 }
 
