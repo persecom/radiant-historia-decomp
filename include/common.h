@@ -1168,6 +1168,8 @@ enum SavePanelLayout {
     SAVE_PANEL_LARGE_VISIBLE = 0x6e4
 };
 /* Row-major affine matrix: three basis rows followed by the translation row, all Q20.12. */
+/* Row-major 3 by 3 basis matrix with signed Q20.12 elements. */
+typedef struct FxMatrix33 { s32 v[9]; } FxMatrix33;
 typedef struct FxAffineMatrix43 { s32 v[12]; } FxAffineMatrix43;
 enum FxMatrixConstants { FX_MATRIX_FRACTION_BITS = 12, FX_MATRIX_ROUND = 0x800 };
 /* Result entry accumulates eight level-up stat gains beginning at byte 0x1a. */
