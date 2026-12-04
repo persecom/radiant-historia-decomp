@@ -131,29 +131,32 @@ void func_0211088c(u8 *arg0, u8 arg1) {
     arg0[0x38] = arg1;
 }
 
-void func_021108f0(u8 *arg0, u32 flags) {
-Unk10 table = data_02144bcc;
-u16 count=0;
-u16 i;
-u16 n;
-u8 *obj;
-u32 mask;
-u16 bit;
-for(i=0;i<5;i++) { if(flags & (1 << table.v[i])) count++; }
-func_020c9980(*(void **)(arg0+0x30));
-func_020c9a04(*(void **)(arg0+0x30),count);
-n=0;
-for(i=0;i<5;i++) {
-bit=table.v[i]; mask=1 << bit;
-if(flags & mask) {
-obj=func_020c9b24(*(void **)(arg0+0x30),n,14);
-*(u16 *)(obj+0x3e)=bit;
-((void (*)(u8 *, s32))(*(void **)(obj+0x10)))(obj,(s16)(*(s16 *)(arg0+0x34)+n*20));
-((void (*)(u8 *, s32))(*(void **)(obj+0x14)))(obj,*(s16 *)(arg0+0x36));
-if(!(mask & 31)) func_020c738c(obj,4,4);
-n++;
-}
-}
+void func_021108f0(u8 *screen, u32 visibleTabs) {
+    /* Rebuild the visible tabs in table order and place them horizontally. */
+    UiTabBitOrder tabOrder = data_02144bcc;
+    u16 visibleCount = 0;
+    u16 orderIndex;
+    u16 tabIndex;
+    u8 *tab;
+    u32 tabMask;
+    u16 tabBit;
+    for (orderIndex = 0; orderIndex < UI_TAB_ORDER_COUNT; orderIndex++) {
+        if (visibleTabs & (1 << tabOrder.v[orderIndex])) visibleCount++;
+    }
+    func_020c9980(*(void **)(screen + UI_SCREEN_CHILDREN));
+    func_020c9a04(*(void **)(screen + UI_SCREEN_CHILDREN), visibleCount);
+    tabIndex = 0;
+    for (orderIndex = 0; orderIndex < UI_TAB_ORDER_COUNT; orderIndex++) {
+        tabBit = tabOrder.v[orderIndex]; tabMask = 1 << tabBit;
+        if (visibleTabs & tabMask) {
+            tab = func_020c9b24(*(void **)(screen + UI_SCREEN_CHILDREN), tabIndex, UI_TAB_WIDGET_KIND);
+            *(u16 *)(tab + UI_TAB_ID_OFFSET) = tabBit;
+            ((void (*)(u8 *, s32))(*(void **)(tab + 0x10)))(tab, (s16)(*(s16 *)(screen + UI_TAB_X_OFFSET) + tabIndex * UI_TAB_SPACING));
+            ((void (*)(u8 *, s32))(*(void **)(tab + 0x14)))(tab, *(s16 *)(screen + UI_TAB_Y_OFFSET));
+            if (!(tabMask & UI_TAB_STANDARD_MASK)) func_020c738c(tab, UI_TAB_DISABLED_FLAG, UI_TAB_DISABLED_FLAG);
+            tabIndex++;
+        }
+    }
 }
 
 void func_02110a28(u8 *arg0) {
