@@ -1437,6 +1437,15 @@ enum CharacterGraphicsTarget {
     CHARACTER_GRAPHICS_SUB_OBJ = 2
 };
 
+/* Auxiliary battle statuses retain unidentified per-status halfword values. */
+enum BattleAuxStatusLayout {
+    BATTLE_AUX_ACTOR_DATA = 0x118, BATTLE_AUX_STATUS_LIST = 0x60,
+    BATTLE_AUX_STATUS_FLAGS = 0x90,
+    BATTLE_AUX_STATUS_AB_VALUE_0 = 0x94, BATTLE_AUX_STATUS_AB_VALUE_1 = 0x96,
+    BATTLE_AUX_STATUS_AC_VALUE_0 = 0x98, BATTLE_AUX_STATUS_AC_VALUE_1 = 0x9a,
+    BATTLE_AUX_STATUS_AF_VALUE = 0x9c
+};
+
 /* ACSSND slot-fader completion polling. */
 enum AcsSoundPollLayout {
     ACS_SOUND_SLOTS = 0x18, ACS_SOUND_SLOT_BYTES = 12,
