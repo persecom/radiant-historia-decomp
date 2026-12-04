@@ -3,6 +3,11 @@
 #ifndef COMMON_H
 #define COMMON_H
 /* RTC dates count years from 2000; weekday arithmetic uses a March-based month. */
+/* Affine coefficients occupy the fourth halfword of each OAM attribute record. */
+enum OamAffineAllocationLayout {
+    OAM_AFFINE_FIRST = 10, OAM_AFFINE_LAST = 12, OAM_AFFINE_CURRENT = 14,
+    OAM_AFFINE_MATRIX_BYTES = 32, OAM_AFFINE_FX32_TO_FX16_SHIFT = 4
+};
 enum RtcCalendarConstants {
     RTC_YEAR_EPOCH = 2000, RTC_YEAR_WORD = 0, RTC_MONTH_WORD = 1,
     RTC_DAY_WORD = 2, RTC_MONTHS_PER_YEAR = 12, RTC_DAYS_PER_WEEK = 7
