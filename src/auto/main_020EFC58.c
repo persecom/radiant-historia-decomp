@@ -391,35 +391,32 @@ s32 func_020f0154(u16 arg0) {
 #pragma optimization_level 4
 extern u8 *func_0210c594(s32, u32);
 extern void func_021167f0(void *, void *);
-void func_020f07b0(Unk_Vec3_020f07b0 arg0, u32 arg1, u16 arg2) {
-    u8 *r4 = NULL;
-    u8 *node = *(u8 **)(data_02160af0 + 0x64);
-    u8 *r3;
-
-    while (node != NULL) {
-        r4 = *(u8 **)node;
-        node = *(u8 **)(node + 0x4c);
+/* Append an instance of the last loaded scene model, preserving its animation availability. */
+void func_020f07b0(Unk_Vec3_020f07b0 position, u32 resourceId, u16 instanceId) {
+    u8 *resource = NULL;
+    u8 *resourceNode = *(u8 **)(data_02160af0 + SCENE_MODEL_RESOURCE_LIST);
+    u8 *instance;
+    while (resourceNode != NULL) {
+        resource = *(u8 **)resourceNode;
+        resourceNode = *(u8 **)(resourceNode + SCENE_MODEL_RESOURCE_NEXT);
     }
-
-    if (r4 == NULL) {
+    if (resource == NULL) {
         return;
     }
-
-    if (arg1 <= 0x2710 || arg1 >= 0x2b01) {
+    if (resourceId <= SCENE_MODEL_INSTANCE_RESOURCE_MIN_EXCLUSIVE || resourceId >= SCENE_MODEL_LAST_RESOURCE_INSTANCE_MAX_EXCLUSIVE) {
         return;
     }
-
-    r3 = func_0210c594(0x58, data_02155c3c);
-    *(Unk_Vec3_020f07b0 *)(r3 + 4) = arg0;
-    *(u32 *)(r3 + 0x2c) = arg2;
-    if (*(u32 *)(r4 + 0xfc) != 0) {
-        *(u32 *)(r3 + 0x18) = 1;
+    instance = func_0210c594(SCENE_MODEL_INSTANCE_BYTES, data_02155c3c);
+    *(Unk_Vec3_020f07b0 *)(instance + SCENE_MODEL_INSTANCE_POSITION) = position;
+    *(u32 *)(instance + SCENE_MODEL_INSTANCE_ID) = instanceId;
+    if (*(u32 *)(resource + SCENE_MODEL_RESOURCE_FIELD_FC) != 0) {
+        *(u32 *)(instance + SCENE_MODEL_INSTANCE_FIELD_18) = 1;
     }
-    if (*(u32 *)(r4 + 0x100) != 0) {
-        *(u32 *)(r3 + 0x1c) = 1;
+    if (*(u32 *)(resource + SCENE_MODEL_RESOURCE_FIELD_100) != 0) {
+        *(u32 *)(instance + SCENE_MODEL_INSTANCE_FIELD_1C) = 1;
     }
-    *(u8 **)r3 = r4;
-    func_021167f0(data_02160af0 + 0x70, r3);
+    *(u8 **)instance = resource;
+    func_021167f0(data_02160af0 + SCENE_MODEL_INSTANCE_LIST, instance);
 }
 
 /* Find a loaded scene model by resource ID and append an instance at the requested position. */
