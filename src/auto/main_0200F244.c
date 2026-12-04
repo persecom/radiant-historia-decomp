@@ -400,15 +400,16 @@ void *func_0200f9a4(void) {
     return (void *)0x02fffe00;
 }
 
-void func_0200f9b0(struct { u16 unk0; u16 unk2; u32 unk4[3]; } arg0) {
-    u8 buf[0x40];
-    func_0200fa74((void *)(u32)arg0.unk0, 1);
-    func_02008460(buf);
-    func_02007e44(buf + 0xc);
-    *(void **)(buf + 0x34) = (void *)func_0200f83c;
-    *(void **)(buf + 0x38) = &arg0;
-    func_0200f7e4(buf);
-    func_02008474(buf, 1, 0, 1);
+void func_0200f9b0(CardRomLockRequest request) {
+    /* Acquire card ownership and wait until the hardware ROM lock succeeds. */
+    u8 waitState[CARD_LOCK_WAIT_BYTES];
+    func_0200fa74((void *)(u32)request.lockId, 1);
+    func_02008460(waitState);
+    func_02007e44(waitState + CARD_LOCK_WAIT_ALARM);
+    *(void **)(waitState + CARD_LOCK_WAIT_PREDICATE) = (void *)func_0200f83c;
+    *(void **)(waitState + CARD_LOCK_WAIT_ARGUMENT) = &request;
+    func_0200f7e4(waitState);
+    func_02008474(waitState, 1, 0, 1);
 }
 
 void func_0200fa20(u32 arg0) {
