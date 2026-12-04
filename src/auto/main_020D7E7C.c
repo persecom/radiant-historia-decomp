@@ -38,16 +38,9 @@ extern void *func_02026548(void);
 extern void func_021093b0(void *);
 
 
-typedef struct UnkNode_020d60248 {
-    void *unk00;
-    u8 unk04[8];
-    void *unk0c;
-} UnkNode_020d60248;
-
-typedef struct UnkStruct_020d60248 {
-    u8 unk00[8];
-    UnkNode_020d60248 *unk08;
-} UnkStruct_020d60248;
+#include "battle_pending_lists.h"
+typedef BattlePendingLists UnkNode_020d60248;
+typedef BattlePendingListOwner UnkStruct_020d60248;
 
 extern UnkStruct_020d60248 data_02160248;
 extern u32 data_02155c3c;
