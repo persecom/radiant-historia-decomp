@@ -18,6 +18,15 @@
 #define QUAD_GX_POLYGON_COUNT 0x04000604
 #define QUAD_GX_BUSY 0x08000000
 #define QUAD_FX_ONE 0x1000
+
+/* Untextured line strips use fixed-point XY scale and opaque, uncullled polygons. */
+enum LineStripRenderConstant {
+    LINE_STRIP_XY_SCALE = 0x1000000,
+    LINE_STRIP_POLYGON_ATTR = 0x1f20c0,
+    LINE_STRIP_COLOR_MUTED = 0x4694,
+    LINE_STRIP_COLOR_RED = 0x1f,
+    GX_PRIMITIVE_QUAD_STRIP = 3
+};
 #define QUAD_VISIBLE 1
 #define QUAD_EMITTED_POLYGONS 2
 
