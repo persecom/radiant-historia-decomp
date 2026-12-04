@@ -29,11 +29,11 @@ typedef struct UnkStruct_02106928 {
     void (*unk00)(void);
     s32 unk04;
     u8 unk08[0xC];
-    void (*unk14)(void);
+    void (*drawCallback)(void);
     s32 unk18;
     u8 unk1c[0xC];
-    u8 unk28[0xC];
-    UnkNode_02106aa0 *unk34;
+    u8 resourceList[0xC];
+    UnkNode_02106aa0 *quadListHead;
     u8 unk38[0x8];
 } UnkStruct_02106928;
 
@@ -85,11 +85,11 @@ void func_02106928(void) {
     data_02161064->unk00 = func_02106aa0;
     data_02161064->unk04 = 0x3f3;
     func_0210d9e4(data_02161064);
-    data_02161064->unk14 = func_02106b18;
+    data_02161064->drawCallback = func_02106b18;
     data_02161064->unk18 = 0x3f3;
-    func_0210d9e4(&data_02161064->unk14);
-    func_021167ac(&data_02161064->unk28, 8);
-    func_021167ac(&data_02161064->unk34, 0x2c);
+    func_0210d9e4(&data_02161064->drawCallback);
+    func_021167ac(&data_02161064->resourceList, 8);
+    func_021167ac(&data_02161064->quadListHead, 0x2c);
 }
 
 extern void func_0210eb80(void *);
@@ -98,9 +98,9 @@ void func_021069c4(void) {
     if (data_02161064 == NULL) {
         return;
     }
-    while (*(void **)data_02161064->unk28 != NULL) {
-        void *node = *(void **)data_02161064->unk28;
-        linked_list_remove(data_02161064->unk28, node);
+    while (*(void **)data_02161064->resourceList != NULL) {
+        void *node = *(void **)data_02161064->resourceList;
+        linked_list_remove(data_02161064->resourceList, node);
         func_0210eb80(*(void **)node);
         if (*(void **)node != NULL) {
             func_0210c5dc(*(void **)node);
@@ -110,15 +110,15 @@ void func_021069c4(void) {
             func_0210c5dc(node);
         }
     }
-    while (data_02161064->unk34 != NULL) {
-        void *node = data_02161064->unk34;
-        linked_list_remove(&data_02161064->unk34, node);
+    while (data_02161064->quadListHead != NULL) {
+        void *node = data_02161064->quadListHead;
+        linked_list_remove(&data_02161064->quadListHead, node);
         if (node != NULL) {
             func_0210c5dc(node);
         }
     }
     func_0210da14(data_02161064);
-    func_0210da14(&data_02161064->unk14);
+    func_0210da14(&data_02161064->drawCallback);
     if (data_02161064 != NULL) {
         func_0210c5dc(data_02161064);
         data_02161064 = NULL;
@@ -126,7 +126,7 @@ void func_021069c4(void) {
 }
 
 void func_02106aa0(void) {
-    UnkNode_02106aa0 *node = data_02161064->unk34;
+    UnkNode_02106aa0 *node = data_02161064->quadListHead;
     while (node != NULL) {
         node->unk0c += (s16)node->unk14;
         node->unk0e += (s16)node->unk18;
@@ -140,7 +140,7 @@ void func_02106b18(void) {
     UnkNode_02106aa0 *node;
     s16 sp[10];
 
-    node = data_02161064->unk34;
+    node = data_02161064->quadListHead;
     if (node == NULL) {
         return;
     }
@@ -183,7 +183,7 @@ void func_02106bec(s16 *arg0) {
     node->unk26 = arg0[10];
     node->unk00 = arg0[11];
     node->unk02 = 1;
-    func_021167f0(&data_02161064->unk34, node);
+    func_021167f0(&data_02161064->quadListHead, node);
 }
 
 UnkNode_02106aa0 *func_02106c9c(u16 arg0) {
@@ -191,7 +191,7 @@ UnkNode_02106aa0 *func_02106c9c(u16 arg0) {
     if (data_02161064 == NULL) {
         return NULL;
     }
-    node = data_02161064->unk34;
+    node = data_02161064->quadListHead;
     while (node != NULL) {
         if (*(u16 *)node == arg0) {
             return node;
@@ -295,7 +295,7 @@ void *func_02106f6c(void *arg0, u16 arg1) {
         *(s32 *)(p1 + 0x18) = *(s32 *)((u8 *)arg0 + 0x10);
         *(void **)p2 = p1;
         *(u16 *)(p2 + 0x4) = arg1;
-        func_021167f0(&data_02161064->unk28, p2);
+        func_021167f0(&data_02161064->resourceList, p2);
     } else {
         if (p1 != NULL) {
             func_0210c5dc(p1);
@@ -313,7 +313,7 @@ void func_0210701c(u16 arg0) {
 
     p = data_02161064;
     if (p == NULL) return;
-    node = *(u8 **)p->unk28;
+    node = *(u8 **)p->resourceList;
     if (node == NULL) return;
     for (;;) {
         if (*(u16 *)(node + 4) == arg0) {
