@@ -231,45 +231,39 @@ void func_02019400(void *result, double value) {
     decimal[0] = negative;
 }
 
-void func_02019580(u8 *arg0, double arg1, u8 *arg3)
+/* Convert a double to rounded, zero-padded ASCII decimal digits at the requested precision. */
+void func_02019580(u8 *format, double value, u8 *result)
 {
-    typedef struct {
-        u8 unk00[2];
-        s16 unk02;
-        u8 unk04;
-        u8 digits[1];
-    } UnkNum;
+    RuntimeDecimal *decimal = (RuntimeDecimal *)result;
+    s32 precision = *(s16 *)(format + 2);
+    s32 digitIndex;
+    s32 asciiIndex;
+    s32 digitCount;
+    s16 exponent;
 
-    UnkNum *num = (UnkNum *)arg3;
-    s32 max = *(s16 *)(arg0 + 2);
-    s32 i;
-    s32 j;
-    s32 cnt;
-    s16 val;
-
-    func_02019400(arg3, arg1);
-    if (num->digits[0] > 9) {
+    func_02019400(result, value);
+    if (decimal->digits[0] > 9) {
         return;
     }
-    if (max > 0x20) {
-        max = 0x20;
+    if (precision > 0x20) {
+        precision = 0x20;
     }
-    func_02018900(arg3, max);
-    for (i = num->unk04; i < max; i = num->unk04) {
-        num->unk04++;
-        num->digits[i] = 0;
+    func_02018900(result, precision);
+    for (digitIndex = decimal->length; digitIndex < precision; digitIndex = decimal->length) {
+        decimal->length++;
+        decimal->digits[digitIndex] = 0;
     }
-    val = num->unk02;
-    cnt = arg3[4];
-    val -= (s16)(i - 1);
-    num->unk02 = val;
-    j = 0;
-    if (cnt <= 0) {
+    exponent = decimal->exponent;
+    digitCount = result[4];
+    exponent -= (s16)(digitIndex - 1);
+    decimal->exponent = exponent;
+    asciiIndex = 0;
+    if (digitCount <= 0) {
         return;
     }
     do {
-        num->digits[j++] += 0x30;
-    } while (j < num->unk04);
+        decimal->digits[asciiIndex++] += 0x30;
+    } while (asciiIndex < decimal->length);
 }
 
 /* Convert a Decimal19160 (sign/exponent/digits) to the nearest IEEE double. */
