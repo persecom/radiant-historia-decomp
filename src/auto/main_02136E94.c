@@ -157,31 +157,32 @@ s32 func_02137154(u8 *arg0, s32 arg1, s32 arg2, s32 *arg3) {
     return ret;
 }
 
-s32 func_02137190(u8 *arg0, s32 arg1, s32 arg2, s32 *arg3) {
-    s32 val;
-    if (arg0 == NULL) {
+/* Report how many requested bytes are available without consuming the stream buffer. */
+s32 func_02137190(u8 *buffer, s32 mode, s32 requestedBytes, s32 *availableBytes) {
+    s32 count;
+    if (buffer == NULL) {
         func_021369e0(data_0215c18c, data_0215c198);
         return 0;
     }
-    if (*(u32 *)(arg0 + 4) == 0) {
+    if (*(u32 *)(buffer + STREAM_CHUNK_VALID) == 0) {
         func_021369e0(data_0215c1b4, data_0215c1c0);
         return 0;
     }
-    if (arg1 == 0) {
-        val = 0;
-    } else if (arg1 == 1) {
-        val = *(s32 *)(arg0 + 0xc);
-        if (val >= arg2) {
-            val = arg2;
+    if (mode == 0) {
+        count = 0;
+    } else if (mode == 1) {
+        count = *(s32 *)(buffer + STREAM_CHUNK_AVAILABLE);
+        if (count >= requestedBytes) {
+            count = requestedBytes;
         }
     } else {
-        val = 0;
-        if (*(u32 *)(arg0 + 0x1c) != 0) {
-            ((void (*)(u32, s32))(*(u32 *)(arg0 + 0x1c)))(*(u32 *)(arg0 + 0x20), -3);
+        count = 0;
+        if (*(u32 *)(buffer + STREAM_CHUNK_ERROR_CALLBACK) != 0) {
+            ((void (*)(u32, s32))(*(u32 *)(buffer + STREAM_CHUNK_ERROR_CALLBACK)))(*(u32 *)(buffer + STREAM_CHUNK_ERROR_CONTEXT), STREAM_CHUNK_INVALID_MODE);
         }
     }
-    *arg3 = val;
-    return val == arg2;
+    *availableBytes = count;
+    return count == requestedBytes;
 }
 
 s32 func_0213723c(void) {
