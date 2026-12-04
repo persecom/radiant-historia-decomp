@@ -1860,6 +1860,13 @@ enum PartyDisplayLayout {
 typedef struct NitroCompressionHeader { u32 type : 8; u32 size : 24; } NitroCompressionHeader;
 enum ResourcePathConstants { RESOURCE_PATH_CAPACITY = 32 };
 /* Integer range updates use an exclusive upper bound. */
+/* Sound player lists are sorted from lowest playback priority to highest. */
+enum SoundPlayerAllocationLayout {
+    SOUND_PLAYER_STATE_BYTES = 0x24,
+    SOUND_PLAYER_PLAYBACK_COUNT = 8,
+    SOUND_PLAYER_PLAYBACK_LIMIT = 0x18,
+    SOUND_PLAYBACK_PRIORITY = 0x3d
+};
 enum RangeBoundaryMode {
     RANGE_BOUNDARY_CLAMP = 0,
     RANGE_BOUNDARY_WRAP_TO_END = 1,
