@@ -3,7 +3,7 @@
 #include "adx_decode.h"
 extern char data_02156d20[],data_02156d44[];
 
-typedef struct { s8 unk00[2]; s8 count; u8 unk03[9]; void *objs[4]; u8 unk1c[0x8c]; s32 unkA8; s32 remaining; } Unk0212D3B4;
+typedef AdxOutputBufferState Unk0212D3B4;
 
 extern u8 data_02173df4[20];
 extern u8 data_02173e08[720];
