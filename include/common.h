@@ -2,6 +2,25 @@
  * in new headers next to it. */
 #ifndef COMMON_H
 #define COMMON_H
+/* Hardware memory cleared at startup and NitroSDK linear-congruential RNG defaults. */
+#define STARTUP_VRAM_BANKS 0x1ff
+#define STARTUP_LCDC_VRAM 0x06800000
+#define STARTUP_VRAM_BYTES 0xa4000
+#define STARTUP_MAIN_OAM 0x07000000
+#define STARTUP_SUB_OAM 0x07000400
+#define STARTUP_MAIN_PALETTE 0x05000000
+#define STARTUP_SUB_PALETTE 0x05000400
+#define STARTUP_OAM_PALETTE_BYTES 0x400
+#define STARTUP_HIDDEN_OBJ 0xc0
+#define RNG32_MULTIPLIER 0x5d588b65
+#define RNG64_MULTIPLIER 0x5d588b656c078965ULL
+#define RNG_INCREMENT 0x269ec3
+/* RNG fields are stored relative to the main-heap handle in the startup state block. */
+enum StartupRandomLayout {
+    STARTUP_RNG32_SEED_WORD = 1, STARTUP_RNG32_MULTIPLIER_WORD = 2,
+    STARTUP_RNG32_INCREMENT_WORD = 3, STARTUP_RNG64_SEED = 0x20,
+    STARTUP_RNG64_MULTIPLIER = 0x28, STARTUP_RNG64_INCREMENT = 0x30
+};
 /* NitroSDK ARM9 thread/context offsets; stacks grow down from stackBottom. */
 enum OSThreadLayout {
     OS_THREAD_ARGUMENT = 4, OS_THREAD_RETURN = 0x3c,
