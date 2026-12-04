@@ -125,17 +125,18 @@ s32 func_020ef4c8(s32 *arg0) {
     return height << 15;
 }
 
-void *func_020efb74(s32 arg0, s32 arg1) {
-    u8 *p = data_02160aec;
-    s32 w;
-    if (arg1 > *(s16 *)(p + 0x58D38) - 1 || arg1 < 0) {
+void *func_020efb74(s32 column, s32 row) {
+    /* Return a terrain cell by grid coordinates, or NULL outside the map. */
+    u8 *terrain = data_02160aec;
+    s32 width;
+    if (row > *(s16 *)(terrain + FIELD_TERRAIN_ROW_COUNT) - 1 || row < 0) {
         return NULL;
     }
-    w = *(s16 *)(p + 0x58D36);
-    if (arg0 > w - 1 || arg0 < 0) {
+    width = *(s16 *)(terrain + FIELD_TERRAIN_ROW_STRIDE);
+    if (column > width - 1 || column < 0) {
         return NULL;
     }
-    return (p + 0xBC8) + (arg1 * w + arg0) * 0xC;
+    return (terrain + FIELD_TERRAIN_CELLS) + (row * width + column) * FIELD_TERRAIN_CELL_SIZE;
 }
 
 void *func_020efbe4(s32 arg0, s32 arg1) {
