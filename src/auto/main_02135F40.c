@@ -523,20 +523,21 @@ extern u8 data_0215c03c[];
 extern u8 data_0215c048[];
 extern u8 data_0215c064[];
 extern u8 data_0215c070[];
-s32 func_02136dd8(void *arg0, void *arg1) {
-    s32 mode = (s32)arg1;
-    if (arg0 == NULL) {
+/* Query available memory-stream bytes, reporting unsupported query modes to its callback. */
+s32 func_02136dd8(void *stream, void *queryMode) {
+    s32 mode = (s32)queryMode;
+    if (stream == NULL) {
         func_021369e0(data_0215c03c, data_0215c048);
         return 0;
     }
-    if (*(u32 *)((u8 *)arg0 + 4) == 0) {
+    if (*(u32 *)((u8 *)stream + MEMORY_STREAM_ALLOCATED * 4) == 0) {
         func_021369e0(data_0215c064, data_0215c070);
         return 0;
     }
-    if (mode == 1) return *(s32 *)((u8 *)arg0 + 0xc);
+    if (mode == 1) return *(s32 *)((u8 *)stream + MEMORY_STREAM_AVAILABLE_BYTES * 4);
     if (mode == 0) return 0;
-    if (*(void **)((u8 *)arg0 + 0x1c) != NULL) {
-        ((void (*)(s32, s32))(*(u32 *)((u8 *)arg0 + 0x1c)))(*(u32 *)((u8 *)arg0 + 0x20), -3);
+    if (*(void **)((u8 *)stream + MEMORY_STREAM_ERROR_CALLBACK * 4) != NULL) {
+        ((void (*)(s32, s32))(*(u32 *)((u8 *)stream + MEMORY_STREAM_ERROR_CALLBACK * 4)))(*(u32 *)((u8 *)stream + MEMORY_STREAM_ERROR_CONTEXT * 4), -3);
     }
     return 0;
 }
