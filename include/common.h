@@ -6,6 +6,14 @@
 /* Expandable-heap block headers use FR/UD signatures and packed allocation attributes. */
 /* Eight text slots share update and draw registrations in the numeric overlay. */
 /* Battle-grid icon nodes hold world X/Z and a one-based icon selector. */
+/* Scanline alarms store a callback, frame/scanline deadline and periodic/cancel flags. */
+enum VAlarmLayout {
+    VALARM_ARGUMENT = 4, VALARM_FRAME = 0xc, VALARM_SCANLINE = 0x10,
+    VALARM_PERIODIC = 0x1c, VALARM_CANCELLED = 0x24,
+    VALARM_QUEUE_FRAME = 8, VALARM_QUEUE_HEAD = 0xc,
+    VALARM_IRQ_MASK = 4, VALARM_PENDING = 0, VALARM_READY = 1, VALARM_LATE = 2
+};
+
 enum BattleGridIconLayout {
     BATTLE_GRID_ICON_CELL_COUNT = 9,
     BATTLE_GRID_ICON_X = 4, BATTLE_GRID_ICON_Z = 12,
