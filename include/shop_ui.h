@@ -1,5 +1,11 @@
 #ifndef SHOP_UI_H
 #define SHOP_UI_H
+/* Three embedded scheduler records drive shop logic and rendering. */
+enum ShopTaskLayout {
+    SHOP_WORK_BYTES = 0x3448, SHOP_TASK_CALLBACK = 0, SHOP_TASK_PRIORITY = 4,
+    SHOP_UPDATE_TASK = 0, SHOP_SCENE_DRAW_TASK = 0x14,
+    SHOP_PANEL_DRAW_TASK = 0x28, SHOP_TASK_DEFAULT_PRIORITY = 1000
+};
 /* Digit atlas index used to suppress leading zeroes. */
 enum ShopNumberDigit { SHOP_NUMBER_BLANK_DIGIT = 10 };
 /* Shop entry/exit brightness transitions and Select-triggered shared-state toggle. */
