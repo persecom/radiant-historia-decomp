@@ -460,24 +460,25 @@ s32 func_02092ab0(u8 *arg0, s32 arg1) {
 }
 
 void func_02092b04(void) {
-    u8 *p;
+    u8 *battleUi;
+    /* Create the battle UI, initialize its object lists, and load its graphics and text resources. */
     if (data_02160110 != NULL) {
         return;
     }
-    p = func_0210c594(0x10c, data_02155c3c);
-    data_02160110 = p;
+    battleUi = func_0210c594(0x10c, data_02155c3c);
+    data_02160110 = battleUi;
     func_02094700();
-    func_021167ac(p + 0x84, 0x3c);
-    func_021167ac(p + 0x90, 0x18);
-    func_021167ac(p + 0x9c, 0);
+    func_021167ac(battleUi + 0x84, 0x3c);
+    func_021167ac(battleUi + 0x90, 0x18);
+    func_021167ac(battleUi + 0x9c, 0);
     func_020949f4();
-    *(u32 *)(p + 0x6c) = 0;
-    *(u16 *)(p + 0x70) = 0;
-    *(s16 *)(p + 0xce) = -1;
+    *(u32 *)(battleUi + 0x6c) = 0;
+    *(u16 *)(battleUi + 0x70) = 0;
+    *(s16 *)(battleUi + 0xce) = -1;
     func_02094aec();
-    *(void **)p = func_02094cc0;
-    *(u32 *)(p + 4) = 0x3fa;
-    func_0210d9e4(p);
+    *(void **)battleUi = func_02094cc0;
+    *(u32 *)(battleUi + 4) = 0x3fa;
+    func_0210d9e4(battleUi);
     func_02092cec();
     func_02096e94();
     func_020947e8();
