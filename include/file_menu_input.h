@@ -1,5 +1,13 @@
 #ifndef FILE_MENU_INPUT_H
 #define FILE_MENU_INPUT_H
+/* Four portrait panels include the extra panel used during slot copying. */
+enum SavePortraitPanelLayout {
+    SAVE_PORTRAIT_PANEL_COUNT = 4, SAVE_PORTRAIT_OCCUPIED = 0x5b8,
+    SAVE_PORTRAIT_OFFSET_X = 0x5bc, SAVE_PORTRAIT_OFFSET_Y = 0x5c0,
+    SAVE_PORTRAIT_DEPTH_BIAS = 0x65,
+    SAVE_PORTRAIT_OBJECT_VISIBLE = 0x40, SAVE_PORTRAIT_OBJECT_X = 0x44,
+    SAVE_PORTRAIT_OBJECT_Y = 0x48, SAVE_PORTRAIT_OBJECT_Z = 0x4c
+};
 /* Byte offsets in the three-slot save-file menu. */
 enum FileMenuInputConstants {
     FILE_MENU_SELECTED_SLOT = 0x708, FILE_MENU_PREVIOUS_SLOT = 0x709,
