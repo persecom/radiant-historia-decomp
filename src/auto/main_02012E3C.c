@@ -257,18 +257,19 @@ s32 func_02013630(s32 x) {
     return x < 0 ? -x : x;
 }
 
-unsigned int func_0201363c(u64 x)
+/* Count set bits by summing pairs, nibbles, bytes, and larger groups in parallel. */
+unsigned int func_0201363c(u64 bits)
 {
-  x = x - ((x >> 1) & 0x5555555555555555ull);
-  x = (x & 0x3333333333333333ull) + ((x >> 2) & 0x3333333333333333ull);
-  x = (x + (x >> 4)) & 0x0f0f0f0f0f0f0f0full;
-  x += x >> 8;
-  x += x >> 16;
-  x += x >> 32;
-  if (x)
-  {
-  }
-  return x & 0xff;
+    bits = bits - ((bits >> 1) & BIT_COUNT_PAIRS_U64);
+    bits = (bits & BIT_COUNT_QUADS_U64) + ((bits >> 2) & BIT_COUNT_QUADS_U64);
+    bits = (bits + (bits >> 4)) & BIT_COUNT_NIBBLES_U64;
+    bits += bits >> 8;
+    bits += bits >> 16;
+    bits += bits >> 32;
+    if (bits)
+    {
+    }
+    return bits & 0xff;
 }
 
 s32 func_020136d0(s32 arg0, ...) {
