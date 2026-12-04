@@ -158,37 +158,38 @@ void func_020ba948(u8 *arg0) {
     }
 }
 
-void func_020ba9c4(u8 *arg0) {
-    u8 *p = *(u8 **)(arg0 + 0x48);
-    u8 *r4 = p + 0x30;
-    s32 r6 = 0;
-    u8 *r5;
-    u8 *obj;
-    func_0211137c(arg0, p);
-    r5 = func_02111d7c(*(void **)(arg0 + 0x48), *(u16 *)(arg0 + 0x3a));
-    if (r5 != NULL && (*(u8 *)(r5 + 6) & 1)) {
-        r6 = 1;
+void func_020ba9c4(u8 *row) {
+    /* Refresh row value styles and resolve the selected entry's inline or stored value. */
+    u8 *list = *(u8 **)(row + UI_LIST_ROW_OWNER);
+    u8 *style = list + UI_LIST_OWNER_STYLE;
+    s32 disabledIndex = 0;
+    u8 *entry;
+    u8 *valueWidget;
+    func_0211137c(row, list);
+    entry = func_02111d7c(*(void **)(row + UI_LIST_ROW_OWNER), *(u16 *)(row + UI_LIST_ROW_ENTRY_ID));
+    if (entry != NULL && (*(u8 *)(entry + UI_LIST_ENTRY_FLAGS) & UI_LIST_ENTRY_DISABLED)) {
+        disabledIndex = 1;
     }
-    obj = ui_child_list_get(*(void **)(arg0 + 0x30), 4);
-    if (*(u16 *)(arg0 + 0x3c) != 0) {
-        *(u16 *)(obj + 0x30) = ((u16 *)(r4 + 0x26))[r6];
+    valueWidget = ui_child_list_get(*(void **)(row + UI_LIST_ROW_CHILDREN), 4);
+    if (*(u16 *)(row + UI_LIST_ROW_SELECTED) != 0) {
+        *(u16 *)(valueWidget + UI_LIST_VALUE_WIDGET_STYLE) = ((u16 *)(style + UI_LIST_STYLE_SELECTED_VALUES))[disabledIndex];
     } else {
-        *(u16 *)(obj + 0x30) = ((u16 *)(r4 + 0x22))[r6];
+        *(u16 *)(valueWidget + UI_LIST_VALUE_WIDGET_STYLE) = ((u16 *)(style + UI_LIST_STYLE_NORMAL_VALUES))[disabledIndex];
     }
-    obj = ui_child_list_get(*(void **)(arg0 + 0x30), 5);
-    if (*(u16 *)(arg0 + 0x3c) != 0) {
-        *(u16 *)(obj + 0x30) = ((u16 *)(r4 + 0x26))[r6];
+    valueWidget = ui_child_list_get(*(void **)(row + UI_LIST_ROW_CHILDREN), 5);
+    if (*(u16 *)(row + UI_LIST_ROW_SELECTED) != 0) {
+        *(u16 *)(valueWidget + UI_LIST_VALUE_WIDGET_STYLE) = ((u16 *)(style + UI_LIST_STYLE_SELECTED_VALUES))[disabledIndex];
     } else {
-        *(u16 *)(obj + 0x30) = ((u16 *)(r4 + 0x22))[r6];
+        *(u16 *)(valueWidget + UI_LIST_VALUE_WIDGET_STYLE) = ((u16 *)(style + UI_LIST_STYLE_NORMAL_VALUES))[disabledIndex];
     }
-    if (r5 != NULL) {
-        void *r1;
-        if (*(u8 *)(r5 + 6) & 4) {
-            r1 = *(void **)(r5 + 8);
+    if (entry != NULL) {
+        void *value;
+        if (*(u8 *)(entry + UI_LIST_ENTRY_FLAGS) & UI_LIST_ENTRY_INLINE_VALUE) {
+            value = *(void **)(entry + UI_LIST_ENTRY_VALUE);
         } else {
-            r1 = func_02022068(*(u16 *)(r5 + 2));
+            value = func_02022068(*(u16 *)(entry + UI_LIST_ENTRY_TEXT_ID));
         }
-        func_020ba8c4(arg0, r1);
+        func_020ba8c4(row, value);
     }
 }
 
