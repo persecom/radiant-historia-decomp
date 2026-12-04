@@ -316,15 +316,16 @@ void func_02091b38(s32 kind, s16 x, s16 y, s16 horizontalSpan, s16 verticalSpan,
  func_021098ac(&quad);
 }
 
-void func_02091c54(u16 arg0, u16 arg1, u16 arg2) {
-    Unk20 buf = data_02140f54;
-    func_020a3bbc(0x4e);
-    buf.unk[7] = arg2;
-    buf.unk[5] = arg0;
-    buf.unk[6] = arg1;
-    func_021098ac(&buf);
-    *(s16 *)&buf.unk[4] = -0x18;
-    buf.unk[5] = arg0;
-    buf.unk[6] = arg1 + 0x18;
-    func_021098ac(&buf);
+/* Draw an atlas ornament and its vertically mirrored lower half at the supplied position. */
+void func_02091c54(u16 x, u16 y, u16 depth) {
+    Unk20 quad = data_02140f54;
+    func_020a3bbc(UI_MIRRORED_PAIR_TEXTURE);
+    quad.unk[QUAD_Z] = depth;
+    quad.unk[QUAD_X] = x;
+    quad.unk[QUAD_Y] = y;
+    func_021098ac(&quad);
+    *(s16 *)&quad.unk[QUAD_SOURCE_HEIGHT] = -UI_MIRRORED_PAIR_HEIGHT;
+    quad.unk[QUAD_X] = x;
+    quad.unk[QUAD_Y] = y + UI_MIRRORED_PAIR_HEIGHT;
+    func_021098ac(&quad);
 }
