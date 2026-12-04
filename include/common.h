@@ -1911,6 +1911,13 @@ enum PartyMenuInputMask {
     MENU_INPUT_RIGHT = 0x10, MENU_INPUT_LEFT = 0x20,
     MENU_INPUT_UP = 0x40, MENU_INPUT_DOWN = 0x80
 };
+/* World and time-travel map node discovery fields. */
+enum {
+    MAP_NODE_MODE_WORLD = 0, MAP_NODE_MODE_TIME = 1,
+    MAP_NODE_NEXT = 0x14, MAP_NODE_ENABLED = 0x18,
+    MAP_NODE_FLAGS = 0x20, MAP_NODE_NEW = 1, MAP_NODE_KNOWN = 2,
+    MAP_NODE_WORLD_FLAG_BASE = 0x7f, MAP_NODE_TIME_FLAG_BASE = 0xbf
+};
 #define TRUE 1
 extern void func_0200e314();
 #define FALSE 0
