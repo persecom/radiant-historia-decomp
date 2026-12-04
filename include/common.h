@@ -191,6 +191,11 @@ enum DsProtOwnerCheck {
     DSPROT_PROFILE_TOKEN_SCALE = 0xc5
 };
 /* Value widgets share selected/normal style pairs and optional inline entry values. */
+enum UiListValuePairLayout {
+    UI_LIST_VALUE_VISIBILITY_FLAGS = 0x74, UI_LIST_VALUE_HIDDEN = 1,
+    UI_LIST_VALUE_FIRST_CHILD = 4, UI_LIST_VALUE_SECOND_CHILD = 5,
+    UI_LIST_VALUE_NUMBER_TYPE = 2, UI_LIST_VALUE_GLYPH_TYPE = 1
+};
 enum UiListValueLayout {
     UI_LIST_STYLE_NORMAL_VALUES = 0x22,
     UI_LIST_STYLE_SELECTED_VALUES = 0x26,
