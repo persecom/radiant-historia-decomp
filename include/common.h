@@ -1642,6 +1642,22 @@ enum BattleStatusDisplayLayout {
 };
 
 /* Timed status list nodes retain their successor while expiration removes them. */
+typedef struct AdxTrackPathTable { u32 paths[24]; } AdxTrackPathTable;
+typedef struct AdxMusicPlayers {
+    u8 unk_00[8];
+    u32 primary_player;
+    u32 secondary_player;
+    u8 unk_10[8];
+    u8 flags[2];
+    s8 track_ids[2];
+    u8 unk_1c[8];
+    u32 volume_bits[2];
+} AdxMusicPlayers;
+enum AdxMusicConstants {
+    ADX_MUSIC_PLAYER_COUNT = 2, ADX_MUSIC_PLAYER_RELEASED = 8,
+    ADX_MUSIC_KEEP_PLAYER_MASK = 0xf7, ADX_MUSIC_VOLUME_ONE_BITS = 0x3f800000
+};
+
 enum AcsSoundFadeLayout {
     ACS_SOUND_CURRENT_PLAYER = 8,
     ACS_SOUND_STOP_MODE = 0x68,
