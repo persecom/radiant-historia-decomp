@@ -62,23 +62,24 @@ void func_020ba63c(s32 arg0) {
     }
 }
 
-void func_020ba6d0(u32 arg0) {
-    Unk_020ba6d0_Values vals;
+/* Set the selected row's rectangle and resize its three-slice frame. */
+void func_020ba6d0(u32 selection) {
+    MenuSelectionWidths widths;
     void *root = (void *)data_021601ec;
-    void *obj, *obj2;
-    s16 *v = vals.values;
-    vals = *(Unk_020ba6d0_Values *)data_02143954;
-    obj = ui_child_list_get(*(void **)((u8 *)root + 0x4c), 0xe);
-    obj2 = func_020c8b10();
-    *(u16 *)((u8 *)obj2 + 0x32) = 0;
-    *(u16 *)((u8 *)obj2 + 0x34) = arg0 * 13;
-    *(u16 *)((u8 *)obj + 0x3e) = v[arg0] + 0xc;
-    *(u16 *)((u8 *)obj + 0x32) = 0;
-    *(u16 *)((u8 *)obj + 0x34) = 0;
-    *(u16 *)((u8 *)obj + 0x36) = 0x20;
-    *(u16 *)((u8 *)obj + 0x38) = 0x11;
-    *(u16 *)((u8 *)obj + 0x40) = 0x11;
-    func_020c7894(obj,1);
+    void *frame, *row;
+    s16 *widthTable = widths.values;
+    widths = *(MenuSelectionWidths *)data_02143954;
+    frame = ui_child_list_get(*(void **)((u8 *)root + MENU_SELECTION_CHILDREN), MENU_SELECTION_FRAME_CHILD);
+    row = func_020c8b10();
+    *(u16 *)((u8 *)row + MENU_SELECTION_RECT_X) = 0;
+    *(u16 *)((u8 *)row + MENU_SELECTION_RECT_Y) = selection * MENU_SELECTION_ROW_HEIGHT;
+    *(u16 *)((u8 *)frame + MENU_SELECTION_FRAME_WIDTH) = widthTable[selection] + MENU_SELECTION_FRAME_PADDING;
+    *(u16 *)((u8 *)frame + MENU_SELECTION_RECT_X) = 0;
+    *(u16 *)((u8 *)frame + MENU_SELECTION_RECT_Y) = 0;
+    *(u16 *)((u8 *)frame + MENU_SELECTION_RECT_WIDTH) = 0x20;
+    *(u16 *)((u8 *)frame + MENU_SELECTION_RECT_HEIGHT) = 0x11;
+    *(u16 *)((u8 *)frame + MENU_SELECTION_FRAME_HEIGHT) = 0x11;
+    func_020c7894(frame,1);
 }
 
 s32 func_020ba78c(u8 *arg0) {
