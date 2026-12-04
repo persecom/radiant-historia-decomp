@@ -117,6 +117,14 @@ enum QuadDescriptorIndex {
     QUAD_DESC_DISPLAY_WIDTH = 8, QUAD_DESC_DISPLAY_HEIGHT = 9
 };
 
+/* Two atlas pieces form a special prompt text row. */
+enum PromptSpecialTextRowConstant {
+    PROMPT_SPECIAL_COLOR = 0x4b7f, PROMPT_SPECIAL_FIRST_Y = 0x68,
+    PROMPT_SPECIAL_SECOND_Y = 0x75, PROMPT_SPECIAL_FIRST_WIDTH = 0x5d,
+    PROMPT_SPECIAL_SECOND_WIDTH = 0x7c, PROMPT_SPECIAL_HEIGHT = 0xb,
+    PROMPT_SPECIAL_Z = 0x66
+};
+
 /* World-map marker rendering uses byte offsets into the map and point records. */
 enum WorldMapMarkerConstant {
     WORLD_MAP_OFFSET_X = 0x44, WORLD_MAP_OFFSET_Y = 0x48,
