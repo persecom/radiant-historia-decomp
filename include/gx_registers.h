@@ -118,6 +118,11 @@ enum GxSubObjBankConstants {
     VRAM_SUB_OBJ_BANK_D = 0x84,
     VRAM_SUB_OBJ_BANK_I = 0x82
 };
+/* Small graphics uploads use CPU copies; larger uploads may use the configured DMA channel. */
+enum GxUploadConstants {
+    GX_UPLOAD_DMA_DISABLED = -1,
+    GX_UPLOAD_CPU_COPY_MAX_BYTES = 0x1c
+};
 /* Main-engine background screen and bitmap address fields. */
 enum GxBackgroundScreenAddress {
     GX_BG_MAIN_VRAM_BASE = 0x06000000,
