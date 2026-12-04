@@ -4374,6 +4374,14 @@ enum CartridgeWorkerLayout {
 };
 
 /* Initial orbit and update-task settings for the field camera controller. */
+/* Common tail fields of actor script commands and their execution state. */
+enum ActorScriptCommandLayout {
+    ACTOR_SCRIPT_STATE = 0x128,
+    ACTOR_COMMAND_FLAGS = 0x14, ACTOR_COMMAND_ANIMATION = 0x18,
+    ACTOR_SCRIPT_TIMER = 0x1c, ACTOR_SCRIPT_PROGRESS = 0x14,
+    ACTOR_SCRIPT_FLAGS = 0x40
+};
+
 enum FieldCameraInitialSettings {
     FIELD_CAMERA_TASK_SIZE = 0x50,
     FIELD_CAMERA_DEFAULT_DISTANCE = 0x226000,
