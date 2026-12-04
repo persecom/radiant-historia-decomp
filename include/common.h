@@ -733,6 +733,17 @@ enum SoundCommandQueueConstants {
 };
 
 /* Streaming audio uses planar channel buffers split into callback blocks. */
+/* Active sound capture owns channel, capture-unit, and optional alarm reservations. */
+typedef struct SoundCaptureState {
+    s32 active;
+    u32 resetOnStop;
+    u8 unk_08[0x18];
+    u32 channelMask;
+    void *captureMask;
+    s32 lockedChannels;
+    s32 alarmIndex;
+} SoundCaptureState;
+
 enum SoundStreamLayout {
     SOUND_STREAM_FORMAT = 0x28, SOUND_STREAM_FLAGS = 0x2c,
     SOUND_STREAM_CHANNEL_BYTES = 0x30, SOUND_STREAM_BLOCK_COUNT = 0x34,
