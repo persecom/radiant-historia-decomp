@@ -604,20 +604,21 @@ void func_02132e0c(char *str) {
 }
 
 extern u8 data_021749dc[];
-void func_02132e4c(char *arg0) {
-    u32 len;
-    if (arg0 == NULL) {
+/* Uppercase and select a registered default device, or clear it for an empty name. */
+void func_02132e4c(char *deviceName) {
+    u32 nameLength;
+    if (deviceName == NULL) {
         func_02132ca0(data_0215b688);
         return;
     }
-    len = func_02016da4(arg0);
-    if (len == 0) {
-        *(u8 *)((u8 *)data_021749d0 + 0xc) = 0;
+    nameLength = func_02016da4(deviceName);
+    if (nameLength == 0) {
+        *(u8 *)((u8 *)data_021749d0 + CVFS_DEFAULT_DEVICE_NAME_OFFSET) = 0;
         return;
     }
-    func_02132e0c(arg0);
-    if (func_02132ec8(arg0, len) == 1) {
-        func_02013858(data_021749dc, arg0, len + 1);
+    func_02132e0c(deviceName);
+    if (func_02132ec8(deviceName, nameLength) == 1) {
+        func_02013858(data_021749dc, deviceName, nameLength + 1);
         return;
     }
     func_02132ca0(data_0215b6b0);
