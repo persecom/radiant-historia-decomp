@@ -2666,6 +2666,13 @@ typedef struct SoundStreamPlayerState {
     s32 unk_158, volume, initialVolume, appliedDecibels;
     u8 unk_168[0x14];
 } SoundStreamPlayerState;
+/* Nibble-scanned audio stream markers and the scanner's result codes. */
+enum AudioBitstreamMarker {
+    AUDIO_BITS_SYNC_MASK = 0xfff, AUDIO_BITS_SYNC_MARKER = 0xfff,
+    AUDIO_BITS_END_MARKER = 0x8001000c,
+    AUDIO_BITS_FOUND_SYNC = 1, AUDIO_BITS_FOUND_END = 2,
+    AUDIO_BITS_EXHAUSTED = -1
+};
 enum SoundStreamUpdateConstants {
     SOUND_STREAM_PLAYER_COUNT = 4, SOUND_STREAM_VOLUME_FADE_OFFSET = 0xf0,
     SOUND_STREAM_STOP_CALLBACK = 0x178, SOUND_STREAM_WORKER_MUTEX = 0x10c8
