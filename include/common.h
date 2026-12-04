@@ -3078,7 +3078,7 @@ enum FieldTerrainLayout {
     FIELD_TERRAIN_CELLS = 0xbc8, FIELD_TERRAIN_CELL_SIZE = 12,
     FIELD_TERRAIN_MIN_X = 0x58bc8, FIELD_TERRAIN_MAX_X = 0x58bcc,
     FIELD_TERRAIN_MIN_Z = 0x58bd0, FIELD_TERRAIN_MAX_Z = 0x58bd4,
-    FIELD_TERRAIN_ROW_STRIDE = 0x58d36,
+    FIELD_TERRAIN_ROW_STRIDE = 0x58d36, FIELD_TERRAIN_ROW_COUNT = 0x58d38,
     FIELD_TERRAIN_CELL_CAPACITY = 0x4000
 };
 /* Neighbor bits follow a 3-by-3 scan, including the unused center bit. */
