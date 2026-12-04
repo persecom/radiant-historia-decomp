@@ -340,18 +340,33 @@ menu[SAVE_CONFIRM_STATE]=6;
 menu[SAVE_CONFIRM_ACTION]=zero;
 }
 
+/* Update copy-button visibility and flashing styles, opening confirmation when the timer expires. */
 void func_020ce8d4(void) {
-u8 *p = data_02160238; s32 flag = 0; s32 enabled = 1; u8 *node;
-if (p[0x770] == 0) return;
-if (p[0x70d] != 0) { p[0x70d]--; flag = 1; if (p[0x70d] == 0) func_020ce7d8(); }
-if (p[0] == 1 || p[0] == 2 || (u8)(p[0]+252) <= 2) enabled = 0;
-{ u8 values[2] = { 0x17, 0x18 };
-node = func_020cda08(2,2); node[3] = values[flag]; node[2] = enabled;
-node = func_020cda08(2,3); node[2] = enabled;
-}
-{ u8 values[2] = { 0x1a, 0x1b };
-node = func_020cda08(2,4); node[3] = values[flag]; node[2] = enabled;
-}
+    u8 *menu = data_02160238;
+    s32 flashing = 0;
+    s32 visible = 1;
+    u8 *widget;
+    if (menu[FILE_MENU_COPY_BUTTONS_ACTIVE] == 0) return;
+    if (menu[FILE_MENU_COPY_STATE] != 0) {
+        menu[FILE_MENU_COPY_STATE]--;
+        flashing = 1;
+        if (menu[FILE_MENU_COPY_STATE] == 0) func_020ce7d8();
+    }
+    if (menu[FILE_MENU_PHASE] == 1 || menu[FILE_MENU_PHASE] == 2 || (u8)(menu[FILE_MENU_PHASE] + 252) <= 2) visible = 0;
+    {
+        u8 styles[2] = { FILE_MENU_COPY_STYLE_NORMAL, FILE_MENU_COPY_STYLE_FLASH };
+        widget = func_020cda08(FILE_MENU_BUTTON_LIST, FILE_MENU_COPY_BUTTON);
+        widget[FILE_MENU_WIDGET_STYLE] = styles[flashing];
+        widget[FILE_MENU_WIDGET_VISIBLE] = visible;
+        widget = func_020cda08(FILE_MENU_BUTTON_LIST, FILE_MENU_COPY_LABEL);
+        widget[FILE_MENU_WIDGET_VISIBLE] = visible;
+    }
+    {
+        u8 styles[2] = { FILE_MENU_COPY_SECOND_STYLE_NORMAL, FILE_MENU_COPY_SECOND_STYLE_FLASH };
+        widget = func_020cda08(FILE_MENU_BUTTON_LIST, FILE_MENU_COPY_SECOND_BUTTON);
+        widget[FILE_MENU_WIDGET_STYLE] = styles[flashing];
+        widget[FILE_MENU_WIDGET_VISIBLE] = visible;
+    }
 }
 
 u8 func_020ce9c0(u16 arg0) {
