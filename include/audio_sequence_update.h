@@ -1,0 +1,15 @@
+#ifndef AUDIO_SEQUENCE_UPDATE_H
+#define AUDIO_SEQUENCE_UPDATE_H
+
+/* Pending sequence request and the eight short-lived sound ID timers. */
+enum AudioSequenceUpdateLayout {
+    AUDIO_PENDING_SEQUENCE_ID = 4,
+    AUDIO_PENDING_SEQUENCE_HANDLED = 8,
+    AUDIO_DEFERRED_SEQUENCE_ID = 8,
+    AUDIO_DEFERRED_SEQUENCE_BLOCKED = 0x14,
+    AUDIO_SEQUENCE_TIMER_COUNT = 8,
+    AUDIO_SEQUENCE_TIMER_ID = 0,
+    AUDIO_SEQUENCE_TIMER_REMAINING = 1,
+    AUDIO_SEQUENCE_NONE = -1
+};
+#endif
