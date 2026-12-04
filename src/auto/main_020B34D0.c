@@ -310,26 +310,27 @@ s32 func_020b3be8(u32 itemId, u32 accessorySlot) {
     return result;
 }
 
+/* Build the shop preview's active-character list and initialize the first comparison. */
 void func_020b3cfc(void) {
-    s32 count = 0;
-    u8 *base = func_020b3890();
-    func_02008f74(base, 0, 0x264);
+    s32 characterCount = 0;
+    u8 *preview = func_020b3890();
+    func_02008f74(preview, 0, SHOP_PREVIEW_STATE_BYTES);
     {
-        u8 i;
-        for (i = 0; i < 7; i++) {
-            u8 *node = func_020bd438(i);
-            if (node != NULL && (*(u16 *)node & 1) != 0) {
-                if (func_02021f10(node[2]) != NULL) {
-                    base[0x25c + count] = node[2];
-                    count++;
+        u8 partySlot;
+        for (partySlot = 0; partySlot < SHOP_PREVIEW_PARTY_SLOT_COUNT; partySlot++) {
+            u8 *partyEntry = func_020bd438(partySlot);
+            if (partyEntry != NULL && (*(u16 *)partyEntry & 1) != 0) {
+                if (func_02021f10(partyEntry[2]) != NULL) {
+                    preview[SHOP_PREVIEW_CHARACTER_IDS + characterCount] = partyEntry[2];
+                    characterCount++;
                 }
             }
         }
     }
-    *(u32 *)(base + 0x254) = count;
-    *(u32 *)(base + 0x250) = 0;
-    *(u32 *)(base + 0x258) = (u32)func_0202214c();
-    func_020b38c0(*(u32 *)(base + 0x250) & 0xff);
+    *(u32 *)(preview + SHOP_PREVIEW_CHARACTER_COUNT) = characterCount;
+    *(u32 *)(preview + SHOP_PREVIEW_CHARACTER_INDEX) = 0;
+    *(u32 *)(preview + SHOP_PREVIEW_PARTY_STATE) = (u32)func_0202214c();
+    func_020b38c0(*(u32 *)(preview + SHOP_PREVIEW_CHARACTER_INDEX) & 0xff);
 }
 
 s32 func_020b3d88(void) {
