@@ -12,14 +12,7 @@ static inline void AddVec_0205530c(Vec_0205530c *dst, const Vec_0205530c *a, con
 static inline void CopyVec_0205530c(Vec_0205530c *dst, const Vec_0205530c *src) { dst->x = src->x; dst->y = src->y; dst->z = src->z; }
 static inline s16 Table_02055564(s32 index) { return gSinCosTable[index]; }
 
-typedef struct {
-    void *f0;
-    u32 f4[4];
-} UnkEntry_02055c90;
-
-typedef struct {
-    UnkEntry_02055c90 entries[2];
-} UnkData_02055c90;
+typedef FieldHudTextureConfigs UnkData_02055c90;
 
 extern u8 *data_021600ac;
 extern u8 *data_021600c0;
