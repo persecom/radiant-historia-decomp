@@ -476,16 +476,30 @@ u32 func_020f53e4(void (*arg0)(void)) {
 #pragma opt_propagation off
 s32 func_020f53fc(void) {
     /* Select script sections according to the six protection-check results. */
-const char *scopeName = "";
-u8 *scriptState = *(u8 **)(data_021626e8[0] + PROTECTION_SCRIPT_CONTEXT);
-u8 sectionIndex = 0;
-func_0200c1a8(0,scopeName);
-do { *(u32 *)(scriptState+PROTECTION_SCRIPT_SECTIONS+4*sectionIndex)=func_0210cd50(); sectionIndex++; } while(sectionIndex<2);
-{ s32 expectedResult = -1;
-if (check_f53_result(expectedResult,(void *)func_020f53e4,func_ov000_02176da0)) func_0210cba0(*(u32 *)(scriptState+PROTECTION_SCRIPT_FILE),*(u32 *)(scriptState+PROTECTION_SCRIPT_SECTIONS));
-if (check_f53_result(expectedResult,(void *)func_020f53e4,func_ov000_02176e18)) func_0210cba0(*(u32 *)(scriptState+PROTECTION_SCRIPT_FILE),*(u32 *)(scriptState+PROTECTION_SCRIPT_SECTIONS));
-if (check_f53_result(expectedResult,(void *)func_020f53e4,func_ov000_02176e90)) func_0210cba0(*(u32 *)(scriptState+PROTECTION_SCRIPT_FILE),*(u32 *)(scriptState+PROTECTION_SCRIPT_SECTIONS));
-if (check_f53_result(expectedResult,(void *)func_020f53e4,func_ov000_02176ddc) && check_f53_result(expectedResult,(void *)func_020f53e4,func_ov000_02176e54) && check_f53_result(expectedResult,(void *)func_020f53e4,func_ov000_02176ecc)) func_0210cba0(*(u32 *)(scriptState+PROTECTION_SCRIPT_FILE),*(u32 *)(scriptState+PROTECTION_SCRIPT_ALTERNATE_SECTION));
-else func_0210cba0(*(u32 *)(scriptState+PROTECTION_SCRIPT_FILE),*(u32 *)(scriptState+PROTECTION_SCRIPT_SECTIONS));
-func_0200c1fc(0,scopeName); return 1; } }
+    const char *scopeName = "";
+    u8 *scriptState = *(u8 **)(data_021626e8[0] + PROTECTION_SCRIPT_CONTEXT);
+    u8 sectionIndex = 0;
+    func_0200c1a8(0, scopeName);
+    do {
+        *(u32 *)(scriptState + PROTECTION_SCRIPT_SECTIONS + 4 * sectionIndex) = func_0210cd50();
+        sectionIndex++;
+    } while (sectionIndex < PROTECTION_SCRIPT_SECTION_COUNT);
+    {
+        s32 expectedResult = -1;
+        if (check_f53_result(expectedResult, (void *)func_020f53e4, func_ov000_02176da0))
+            func_0210cba0(*(u32 *)(scriptState + PROTECTION_SCRIPT_FILE), *(u32 *)(scriptState + PROTECTION_SCRIPT_SECTIONS));
+        if (check_f53_result(expectedResult, (void *)func_020f53e4, func_ov000_02176e18))
+            func_0210cba0(*(u32 *)(scriptState + PROTECTION_SCRIPT_FILE), *(u32 *)(scriptState + PROTECTION_SCRIPT_SECTIONS));
+        if (check_f53_result(expectedResult, (void *)func_020f53e4, func_ov000_02176e90))
+            func_0210cba0(*(u32 *)(scriptState + PROTECTION_SCRIPT_FILE), *(u32 *)(scriptState + PROTECTION_SCRIPT_SECTIONS));
+        if (check_f53_result(expectedResult, (void *)func_020f53e4, func_ov000_02176ddc) &&
+            check_f53_result(expectedResult, (void *)func_020f53e4, func_ov000_02176e54) &&
+            check_f53_result(expectedResult, (void *)func_020f53e4, func_ov000_02176ecc))
+            func_0210cba0(*(u32 *)(scriptState + PROTECTION_SCRIPT_FILE), *(u32 *)(scriptState + PROTECTION_SCRIPT_ALTERNATE_SECTION));
+        else
+            func_0210cba0(*(u32 *)(scriptState + PROTECTION_SCRIPT_FILE), *(u32 *)(scriptState + PROTECTION_SCRIPT_SECTIONS));
+        func_0200c1fc(0, scopeName);
+        return 1;
+    }
+}
 #pragma opt_propagation on
