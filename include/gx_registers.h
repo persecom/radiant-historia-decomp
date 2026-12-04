@@ -115,6 +115,10 @@ enum GxSubObjExtendedPaletteConstants {
 /* Main-engine background screen and bitmap address fields. */
 enum GxBackgroundScreenAddress {
     GX_BG_MAIN_VRAM_BASE = 0x06000000,
+    GX_BG_SUB_VRAM_BASE = 0x06200000,
+    GX_BG_SCREEN_BLOCK_SHIFT = 8,
+    GX_BG_TEXT_BLOCK_BYTE_SHIFT = 11,
+    GX_BG_BITMAP_BLOCK_BYTE_SHIFT = 14,
     GX_BG_SCREEN_BASE_MASK = 0x38000000,
     GX_BG_SCREEN_BLOCK_MASK = 0x1f00,
     GX_BG_BITMAP_ENABLE = 0x80,
