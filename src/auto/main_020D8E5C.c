@@ -47,38 +47,39 @@ void func_020d8e5c(s32 arg0) {
 extern u32 data_02155c3c;
 extern u8 *func_0210c594(s32, u32);
 void func_020d8e80(void) {
-    u8 **pp = &data_02160258;
-    u8 *p;
-    if (*pp != NULL) {
+    /* Allocate the battle camera once and initialize its position and mode state. */
+    u8 **cameraAddress = &data_02160258;
+    u8 *camera;
+    if (*cameraAddress != NULL) {
         return;
     }
-    *pp = func_0210c594(0x98, data_02155c3c);
-    *(u32 *)(*pp + 0x5c) = 0;
-    *(u32 *)(*pp + 0x60) = 0;
-    *(u32 *)(*pp + 0x64) = 0;
-    *(u16 *)(*pp + 0x68) = 0;
-    *(u32 *)(*pp + 0x6c) = 0;
-    *(u32 *)(*pp + 0x70) = 0;
-    *(u32 *)(*pp + 0x7c) = 0;
-    *(u16 *)(*pp + 0x76) = 0;
-    *(u16 *)(*pp + 0x78) = 0;
-    *(u32 *)(*pp + 0x54) = 0;
-    p = *pp;
-    *(u32 *)(p + 0x18) = 0;
-    *(u32 *)(p + 0x1c) = 0;
-    *(u32 *)(p + 0x20) = 0;
-    p = *pp;
-    *(u32 *)(p + 0x00) = 0;
-    *(u32 *)(p + 0x04) = 0;
-    *(u32 *)(p + 0x08) = 0;
-    p = *pp;
-    *(u32 *)(p + 0x0c) = 0;
-    *(u32 *)(p + 0x10) = 0;
-    *(u32 *)(p + 0x14) = 0;
-    p = *pp;
-    *(u32 *)(p + 0x24) = 0x220000;
-    *(u32 *)(p + 0x28) = 0x30000;
-    *(u32 *)(p + 0x2c) = 0x1e0000;
+    *cameraAddress = func_0210c594(BATTLE_CAMERA_BYTES, data_02155c3c);
+    *(u32 *)(*cameraAddress + BATTLE_CAMERA_MODE) = 0;
+    *(u32 *)(*cameraAddress + BATTLE_CAMERA_MODE_TIMER) = 0;
+    *(u32 *)(*cameraAddress + BATTLE_CAMERA_MODE_FLAGS) = 0;
+    *(u16 *)(*cameraAddress + 0x68) = 0;
+    *(u32 *)(*cameraAddress + 0x6c) = 0;
+    *(u32 *)(*cameraAddress + 0x70) = 0;
+    *(u32 *)(*cameraAddress + BATTLE_CAMERA_FLAGS) = 0;
+    *(u16 *)(*cameraAddress + 0x76) = 0;
+    *(u16 *)(*cameraAddress + 0x78) = 0;
+    *(u32 *)(*cameraAddress + BATTLE_CAMERA_TRACKED_POSITION) = 0;
+    camera = *cameraAddress;
+    *(u32 *)(camera + BATTLE_CAMERA_VECTOR_18) = 0;
+    *(u32 *)(camera + BATTLE_CAMERA_VECTOR_18 + 4) = 0;
+    *(u32 *)(camera + BATTLE_CAMERA_VECTOR_18 + 8) = 0;
+    camera = *cameraAddress;
+    *(u32 *)(camera + BATTLE_CAMERA_POSITION) = 0;
+    *(u32 *)(camera + BATTLE_CAMERA_POSITION + 4) = 0;
+    *(u32 *)(camera + BATTLE_CAMERA_POSITION + 8) = 0;
+    camera = *cameraAddress;
+    *(u32 *)(camera + BATTLE_CAMERA_TARGET) = 0;
+    *(u32 *)(camera + BATTLE_CAMERA_TARGET + 4) = 0;
+    *(u32 *)(camera + BATTLE_CAMERA_TARGET + 8) = 0;
+    camera = *cameraAddress;
+    *(u32 *)(camera + BATTLE_CAMERA_VECTOR_24) = 0x220000;
+    *(u32 *)(camera + BATTLE_CAMERA_VECTOR_24 + 4) = 0x30000;
+    *(u32 *)(camera + BATTLE_CAMERA_VECTOR_24 + 8) = 0x1e0000;
 }
 
 void func_020d8f50(void) {
