@@ -1,6 +1,7 @@
 /* 15 functions from 0x020437F0 to 0x020447A4 (main), found by ds-decomp. */
 #include "common.h"
 #include "scene_callbacks.h"
+#include "field_save_snapshot.h"
 extern u8 data_02146438[],data_02146460[];
 extern u8 data_02146408[],data_02146410[];
 extern void *data_021600b8;
@@ -66,12 +67,26 @@ extern void func_0210db70(void *);
 extern void func_020423f8(void);
 extern void func_020415d0(void);
 extern void func_02042634(void);
+/* Initialize field graphics, camera, dialogue, sprites, and conditional field tasks. */
 void func_020437f0(void) {
-u32 zero=0;
-func_0210f978(); func_020eff5c(zero); func_020f40a4(); func_0203d7c0(); func_020eb180(1,zero); func_020ec12c(); func_0203e61c(); func_0203ee20(zero); func_020f5760();
-if(data_02160204[0x7a]==0){func_020469f4();func_02046594();}
-func_020e9eb0();
-if(data_02160204[0xd7]!=3) func_020a31c8(0);
+    u32 zero = 0;
+    func_0210f978();
+    func_020eff5c(zero);
+    func_020f40a4();
+    func_0203d7c0();
+    func_020eb180(1, zero);
+    func_020ec12c();
+    func_0203e61c();
+    func_0203ee20(zero);
+    func_020f5760();
+    if (data_02160204[FIELD_STATE_KEEP_TASKS] == 0) {
+        func_020469f4();
+        func_02046594();
+    }
+    func_020e9eb0();
+    if (data_02160204[FIELD_RUNTIME_CURRENT_MODE] != 3) {
+        func_020a31c8(0);
+    }
 }
 
 void func_02043870(void) {
