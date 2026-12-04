@@ -36,6 +36,14 @@ typedef struct AdxStreamBuffers {
     void *user;
 } AdxStreamBuffers;
 
+/* Output channel buffers and pending silence/drain sample counts. */
+typedef struct AdxOutputBufferState {
+    s8 unk00[2]; s8 count; u8 unk03[9];
+    void *objs[4]; u8 unk1c[0x8c];
+    s32 unkA8; /* Samples of silence still to append. */
+    s32 remaining;
+} AdxOutputBufferState;
+
 enum AdxStreamBufferOffset {
     ADX_STREAM_INPUT_CHUNK = 0x14, ADX_STREAM_OUTPUT_CHUNKS = 0x1c,
     ADX_STREAM_BUFFERED_SAMPLES = 0x2c, ADX_STREAM_INPUT_BYTES = 0x30,
