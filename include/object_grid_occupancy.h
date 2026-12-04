@@ -8,4 +8,10 @@ enum ObjectGridSelectionLayout {
     OBJECT_GRID_OBJECT_ID = 0, OBJECT_GRID_OBJECT_BLOCKED = 0xac,
     OBJECT_GRID_SELECTION_OBJECT_ID = 4, OBJECT_GRID_SELECTION_NEXT = 8
 };
+/* Fixed-point point transform stored in the active grid state. */
+enum ObjectGridPointTransform {
+    OBJECT_GRID_POINT_TRANSLATE_X = 0x44, OBJECT_GRID_POINT_TRANSLATE_Y = 0x48,
+    OBJECT_GRID_POINT_SCALE = 0x6c, OBJECT_GRID_POINT_SCALE_ONE = 4096,
+    OBJECT_GRID_POINT_BIAS_X = 32, OBJECT_GRID_POINT_BIAS_Y = 20
+};
 #endif
