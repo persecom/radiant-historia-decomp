@@ -1,5 +1,6 @@
 /* 58 functions from 0x0212E764 to 0x0212F760 (main), found by ds-decomp. */
 #include "common.h"
+#include "adx_header.h"
 typedef struct { u32 words[9]; } Config_0212e860;
 typedef struct { s32 ptr, len; } Buffer_0212f178;
 static inline u32 stack_top_0212e860(u32 size,u32 base) { return ((size+3)&~3)+base; }
@@ -325,42 +326,43 @@ void func_0212ee04(u8 *arg0, u8 *arg1) {
 }
 
 #pragma opt_common_subs off
-s32 func_0212ee80(u8 *src, s32 size, s32 *length, u8 *out) {
-    s32 i;
-    u8 *s = src;
-    u8 *o = out;
-    s32 left;
-    s16 count;
-    if (length) *length = 0;
-    if (size < 4) return -1;
-    if ((u16)((s[0] << 8) | s[1]) != 0x8000) return -4;
-    left = (s[2] << 8) | s[3];
-    if (length) *length = left;
-    if (!o) return 0;
-    if (size < left + 4) return -2;
-    if (left - 6 < 16) return -2;
-    func_0212ecb0(s + 4, o);
-    s += 0x14;
-    left -= 0x16;
-    if (*(s8 *)(o + 0x3c) == 4) {
-        s += 12;
-        left -= 12;
+s32 func_0212ee80(u8 *source, s32 sourceSize, s32 *headerLength, u8 *decodedHeader) {
+    /* Decode a big-endian ADX header, its loop metadata, and channel records. */
+    s32 recordIndex;
+    u8 *cursor = source;
+    u8 *header = decodedHeader;
+    s32 remaining;
+    s16 loopCount;
+    if (headerLength) *headerLength = 0;
+    if (sourceSize < 4) return ADX_ERROR_TRUNCATED;
+    if ((u16)((cursor[0] << 8) | cursor[1]) != ADX_HEADER_MAGIC) return ADX_ERROR_BAD_MAGIC;
+    remaining = (cursor[2] << 8) | cursor[3];
+    if (headerLength) *headerLength = remaining;
+    if (!header) return 0;
+    if (sourceSize < remaining + 4) return ADX_ERROR_FORMAT;
+    if (remaining - 6 < 16) return ADX_ERROR_FORMAT;
+    func_0212ecb0(cursor + 4, header);
+    cursor += ADX_LOOP_METADATA_OFFSET;
+    remaining -= 0x16;
+    if (*(s8 *)(header + ADX_DECODED_VERSION) == 4) {
+        cursor += 12;
+        remaining -= 12;
     }
-    if (left < 4) return 0;
-    func_0212ed3c(s, o);
-    s += 4;
-    count = *(s16 *)(o + 14);
-    if (left < count * 20) return 0;
-    for (i = 0; i < count; i++) {
-        func_0212ed50(s, o + 16 + i * 20);
-        count = *(s16 *)(o + 14);
+    if (remaining < 4) return 0;
+    func_0212ed3c(cursor, header);
+    cursor += 4;
+    loopCount = *(s16 *)(header + ADX_DECODED_LOOP_COUNT);
+    if (remaining < loopCount * ADX_LOOP_RECORD_BYTES) return 0;
+    for (recordIndex = 0; recordIndex < loopCount; recordIndex++) {
+        func_0212ed50(cursor, header + ADX_DECODED_LOOPS + recordIndex * ADX_LOOP_RECORD_BYTES);
+        loopCount = *(s16 *)(header + ADX_DECODED_LOOP_COUNT);
     }
-    left -= count * 20;
-    for (i = 0; i < *(s8 *)(o + 3); i++) {
-        if (left < 12) return 0;
-        func_0212ee04(s, o + 36 + i * 12);
-        s += 12;
-        left -= 12;
+    remaining -= loopCount * ADX_LOOP_RECORD_BYTES;
+    for (recordIndex = 0; recordIndex < *(s8 *)(header + ADX_DECODED_CHANNEL_COUNT); recordIndex++) {
+        if (remaining < 12) return 0;
+        func_0212ee04(cursor, header + ADX_DECODED_CHANNEL_RECORDS + recordIndex * ADX_CHANNEL_RECORD_BYTES);
+        cursor += 12;
+        remaining -= 12;
     }
     return 0;
 }
