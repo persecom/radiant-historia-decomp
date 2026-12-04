@@ -824,6 +824,8 @@ enum DoubleScaleConstants {
 };
 /* Absolute high word of an IEEE-754 double smaller than 2^-27. */
 #define DBL_KERNEL_SIN_TINY_HIGH_WORD 0x3e400000
+/* Magnitude high-word cutoff for trigonometric arguments within pi/4. */
+#define DBL_TRIG_PI_OVER_4_HIGH_WORD 0x3fe921fb
 
 /* Composite battle UI group 30 uses layout 15; flags 2/4 add primary/secondary parts. */
 enum BattleUiGroup30Setup {
