@@ -15,6 +15,13 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Timed camera shake stores signed offsets, amplitudes, delay and duration. */
+enum TimedCameraShakeLayout {
+    TIMED_SHAKE_OFFSET_X = 0xc, TIMED_SHAKE_OFFSET_Y = 0xe,
+    TIMED_SHAKE_AMPLITUDE_X = 0x10, TIMED_SHAKE_AMPLITUDE_Y = 0x12,
+    TIMED_SHAKE_FRAME = 0x14, TIMED_SHAKE_DURATION = 0x18
+};
+
 /* Random battle targets are cached separately for the two actor lists. */
 enum BattleRandomTargetLayout {
     BATTLE_RANDOM_TARGET_LIST_B8 = 1, BATTLE_RANDOM_TARGET_LIST_AC = 2,
