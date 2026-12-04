@@ -1,5 +1,6 @@
 /* 47 functions from 0x02002D9C to 0x02003D58 (main), found by ds-decomp. */
 #include "common.h"
+#include "gx_registers.h"
 
 typedef struct Unk_020030f4 {
     u32 a, b, c, d;
@@ -311,24 +312,25 @@ u32 func_020032b4(void) {
     }
 }
 
+/* Return the main-engine BG3 screen or bitmap address for the current display mode. */
 u32 func_02003328(void) {
-    volatile u8 *reg = (volatile u8 *)0x04000000;
-    u32 mode = *(volatile u32 *)reg & 7;
-    u16 cnt = *(volatile u16 *)(reg + 0xe);
-    u32 base = ((*(volatile u32 *)reg & 0x38000000) >> 27) << 16;
-    u32 offset = (u32)(cnt & 0x1f00) >> 8;
-    switch (mode) {
+    volatile u8 *displayRegisters = (volatile u8 *)GX_REG_DISPCNT;
+    u32 backgroundMode = *(volatile u32 *)displayRegisters & GX_BG_MODE_MASK;
+    u16 bg3Control = *(volatile u16 *)(displayRegisters + GX_BG3_CONTROL_OFFSET);
+    u32 screenBase = ((*(volatile u32 *)displayRegisters & GX_BG_SCREEN_BASE_MASK) >> 27) << 16;
+    u32 screenBlock = (u32)(bg3Control & GX_BG_SCREEN_BLOCK_MASK) >> 8;
+    switch (backgroundMode) {
     case 0:
     case 1:
     case 2:
-        return 0x06000000 + base + (offset << 11);
+        return GX_BG_MAIN_VRAM_BASE + screenBase + (screenBlock << 11);
     case 3:
     case 4:
     case 5:
-        if (cnt & 0x80) {
-            return 0x06000000 + (offset << 14);
+        if (bg3Control & GX_BG_BITMAP_ENABLE) {
+            return GX_BG_MAIN_VRAM_BASE + (screenBlock << 14);
         } else {
-            return 0x06000000 + base + (offset << 11);
+            return GX_BG_MAIN_VRAM_BASE + screenBase + (screenBlock << 11);
         }
     case 6:
         return 0;
