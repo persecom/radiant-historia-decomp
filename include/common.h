@@ -3,6 +3,15 @@
 #ifndef COMMON_H
 #define COMMON_H
 
+/* Rendering startup owns two allocation contexts, three views, and two fixed pools. */
+enum RenderStartupConstants {
+    RENDER_ALLOCATION_CONTEXT_SIZE = 28,
+    RENDER_VIEW_SIZE = 152,
+    RENDER_VIEW_CALLBACKS_SIZE = 72,
+    RENDER_DEFAULT_PRIORITY = 31,
+    RENDER_POOL_CAPACITY = 64
+};
+
 /* Battle status entries retain three effect arguments and a signed duration byte. */
 enum BattleStatusEntryLayout {
     BATTLE_STATUS_ENTRY_SIZE = 0x18,
