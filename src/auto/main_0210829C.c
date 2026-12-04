@@ -150,43 +150,44 @@ extern void *func_0210a6d8(u32);
 extern void *func_0210a7b4(void);
 extern s32 func_0210a7e4(void *,u32,u32);
 extern void *func_0210a984(u32);
-s32 func_021083d8(void *arg,u32 name,u32 a,u32 b,u32 type) {
-u8 *p=arg;
-char path[256];
-u32 size;
-void *obj;
-func_02005e80(path,data_021559b0,name);
-*(void **)(p+0)=func_0210abb8(p+4,path,&size);
-if(!*(void **)(p+0)) return 0;
-func_02108ffc();
-func_02005e80(path,data_021559b8,name);
-*(void **)(p+8)=func_0210ac2c(p+12,path,&size);
-if(!*(void **)(p+8)) return 0;
-func_02108ffc();
-if(type) {
-obj=func_0210a4cc();
-if(!func_0210a4fc(obj,a,type)) {
-if(obj) func_0210c5dc(obj);
-return 0;
-}
-} else {
-obj=func_0210a6d8(a);
-if(!obj) return 0;
-}
-*(void **)(p+0x10)=obj;
-func_02108ffc();
-if(type) {
-obj=func_0210a7b4();
-if(!func_0210a7e4(obj,b,type)) {
-if(obj) func_0210c5dc(obj);
-return 0;
-}
-} else {
-obj=func_0210a984(b);
-if(!obj) return 0;
-}
-*(void **)(p+0x14)=obj;
-return 1;
+s32 func_021083d8(void *resource, u32 cellBaseName, u32 imageBaseName, u32 paletteBaseName, u32 vramType) {
+    /* Load sprite cell/animation banks and acquire their graphics and palette resources. */
+    u8 *sprite = resource;
+    char path[256];
+    u32 fileSize;
+    void *upload;
+    func_02005e80(path, data_021559b0, cellBaseName);
+    *(void **)(sprite + 0) = func_0210abb8(sprite + 4, path, &fileSize);
+    if (!*(void **)(sprite + 0)) return 0;
+    func_02108ffc();
+    func_02005e80(path, data_021559b8, cellBaseName);
+    *(void **)(sprite + 8) = func_0210ac2c(sprite + 12, path, &fileSize);
+    if (!*(void **)(sprite + 8)) return 0;
+    func_02108ffc();
+    if (vramType) {
+        upload = CharacterImage_Create();
+        if (!func_0210a4fc(upload, imageBaseName, vramType)) {
+            if (upload) func_0210c5dc(upload);
+            return 0;
+        }
+    } else {
+        upload = func_0210a6d8(imageBaseName);
+        if (!upload) return 0;
+    }
+    *(void **)(sprite + 0x10) = upload;
+    func_02108ffc();
+    if (vramType) {
+        upload = func_0210a7b4();
+        if (!func_0210a7e4(upload, paletteBaseName, vramType)) {
+            if (upload) func_0210c5dc(upload);
+            return 0;
+        }
+    } else {
+        upload = func_0210a984(paletteBaseName);
+        if (!upload) return 0;
+    }
+    *(void **)(sprite + 0x14) = upload;
+    return 1;
 }
 
 void *func_0210853c(void) {
