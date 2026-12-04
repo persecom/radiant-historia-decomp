@@ -29,24 +29,60 @@ extern void func_020a8810(void *, s32);
 extern void func_020a994c(void *);
 extern s32 func_02085110(u8);
 extern u8 *func_02021f10(s32);
-void func_02090d48(s32 kind,s16 x,s16 y,s16 w,s16 w2,s16 z) {
-Unk20 b=data_02140fb8;
-s32 extra=0;
+void func_02090d48(s32 separatorKind,s16 x,s16 y,s16 leftWidth,s16 rightWidth,s16 depth) {
+/* Draw a capped horizontal strip with an optional separator between its two spans. */
+Unk20 quad=data_02140fb8;
+s32 separatorWidth=0;
 func_020a3bbc(0x40);
-((s16 *)b.unk)[7]=z;
-((s16 *)b.unk)[2]=((s16 *)b.unk)[1]=0;((s16 *)b.unk)[8]=2;((s16 *)b.unk)[3]=2;((s16 *)b.unk)[5]=x;((s16 *)b.unk)[6]=y;
-func_021098ac(&b);
-s32 px=x+2;
-((s16 *)b.unk)[1]=1;((s16 *)b.unk)[2]=0;((s16 *)b.unk)[3]=2;((s16 *)b.unk)[5]=px;((s16 *)b.unk)[6]=y;((s16 *)b.unk)[8]=w;
-func_021098ac(&b);
-if(kind==1) {
-((s16 *)b.unk)[2]=0;extra=7;((s16 *)b.unk)[1]=4;((s16 *)b.unk)[8]=extra;((s16 *)b.unk)[3]=extra;((s16 *)b.unk)[5]=px+w;((s16 *)b.unk)[6]=y;func_021098ac(&b);
-} else if(kind==2) {
-((s16 *)b.unk)[2]=0;extra=5;((s16 *)b.unk)[1]=11;((s16 *)b.unk)[8]=extra;((s16 *)b.unk)[3]=extra;((s16 *)b.unk)[5]=px+w;((s16 *)b.unk)[6]=y;func_021098ac(&b);
+((s16 *)quad.unk)[QUAD_Z]=depth;
+((s16 *)quad.unk)[QUAD_SOURCE_Y]=((s16 *)quad.unk)[QUAD_SOURCE_X]=0;
+((s16 *)quad.unk)[QUAD_WIDTH]=2;
+((s16 *)quad.unk)[QUAD_SOURCE_WIDTH]=2;
+((s16 *)quad.unk)[QUAD_X]=x;
+((s16 *)quad.unk)[QUAD_Y]=y;
+func_021098ac(&quad);
+s32 bodyX=x+2;
+((s16 *)quad.unk)[QUAD_SOURCE_X]=1;
+((s16 *)quad.unk)[QUAD_SOURCE_Y]=0;
+((s16 *)quad.unk)[QUAD_SOURCE_WIDTH]=2;
+((s16 *)quad.unk)[QUAD_X]=bodyX;
+((s16 *)quad.unk)[QUAD_Y]=y;
+((s16 *)quad.unk)[QUAD_WIDTH]=leftWidth;
+func_021098ac(&quad);
+if(separatorKind==1) {
+((s16 *)quad.unk)[QUAD_SOURCE_Y]=0;
+separatorWidth=7;
+((s16 *)quad.unk)[QUAD_SOURCE_X]=4;
+((s16 *)quad.unk)[QUAD_WIDTH]=separatorWidth;
+((s16 *)quad.unk)[QUAD_SOURCE_WIDTH]=separatorWidth;
+((s16 *)quad.unk)[QUAD_X]=bodyX+leftWidth;
+((s16 *)quad.unk)[QUAD_Y]=y;
+func_021098ac(&quad);
+} else if(separatorKind==2) {
+((s16 *)quad.unk)[QUAD_SOURCE_Y]=0;
+separatorWidth=5;
+((s16 *)quad.unk)[QUAD_SOURCE_X]=11;
+((s16 *)quad.unk)[QUAD_WIDTH]=separatorWidth;
+((s16 *)quad.unk)[QUAD_SOURCE_WIDTH]=separatorWidth;
+((s16 *)quad.unk)[QUAD_X]=bodyX+leftWidth;
+((s16 *)quad.unk)[QUAD_Y]=y;
+func_021098ac(&quad);
 }
-s32 end=extra+(px+w);
-((s16 *)b.unk)[1]=1;((s16 *)b.unk)[2]=0;((s16 *)b.unk)[3]=2;((s16 *)b.unk)[5]=end;((s16 *)b.unk)[6]=y;((s16 *)b.unk)[8]=w2;func_021098ac(&b);
-((s16 *)b.unk)[1]=2;((s16 *)b.unk)[2]=0;((s16 *)b.unk)[8]=2;((s16 *)b.unk)[3]=2;((s16 *)b.unk)[5]=w2+end;((s16 *)b.unk)[6]=y;func_021098ac(&b);
+s32 rightX=separatorWidth+(bodyX+leftWidth);
+((s16 *)quad.unk)[QUAD_SOURCE_X]=1;
+((s16 *)quad.unk)[QUAD_SOURCE_Y]=0;
+((s16 *)quad.unk)[QUAD_SOURCE_WIDTH]=2;
+((s16 *)quad.unk)[QUAD_X]=rightX;
+((s16 *)quad.unk)[QUAD_Y]=y;
+((s16 *)quad.unk)[QUAD_WIDTH]=rightWidth;
+func_021098ac(&quad);
+((s16 *)quad.unk)[QUAD_SOURCE_X]=2;
+((s16 *)quad.unk)[QUAD_SOURCE_Y]=0;
+((s16 *)quad.unk)[QUAD_WIDTH]=2;
+((s16 *)quad.unk)[QUAD_SOURCE_WIDTH]=2;
+((s16 *)quad.unk)[QUAD_X]=rightWidth+rightX;
+((s16 *)quad.unk)[QUAD_Y]=y;
+func_021098ac(&quad);
 }
 
 void func_020a3bbc(s32);
