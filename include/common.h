@@ -1576,6 +1576,7 @@ enum BattleHitResolutionLayout {
 /* Presence of surviving party/enemy actors selects the post-action flow. */
 /* Cell animation controller: 20.12 elapsed time and playback rate, plus sequence and cell bank. */
 enum CellAnimationLayout {
+    CELL_ANIM_CURRENT_FRAME = 4,
     CELL_ANIM_REVERSE = 8, CELL_ANIM_PLAYING = 12,
     CELL_ANIM_ELAPSED = 16, CELL_ANIM_RATE = 20, CELL_ANIM_PLAY_MODE = 24,
     CELL_ANIM_SEQUENCE = 28, CELL_ANIM_CURRENT_CELL = 48,
