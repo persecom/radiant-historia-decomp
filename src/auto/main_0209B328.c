@@ -184,49 +184,50 @@ extern void func_0209ca18(void *, void *, s32, s32, s16, s32);
 extern void *func_0209c14c(u16);
 extern void func_0210d27c(s32);
 extern void func_0209c94c(void *, void *);
+/* Display learned skills one at a time for each party member, then advance the results phase. */
 void func_0209b7e4(void) {
-    u8 *base = data_02160120;
-    u8 *node;
-    u8 *sub;
-    u16 count = 0;
+    u8 *results = data_02160120;
+    u8 *member;
+    u8 *skill;
+    u16 finishedMembers = 0;
 
-    node = func_0209ac14();
-    while (node != NULL) {
-        sub = *(u8 **)(node + 0x3c);
-        if (sub != NULL) {
-            if (*(s16 *)(sub + 2) == 0) {
-                s32 val1 = func_02065884(func_020bd490(1, node[0]), *(u16 *)sub);
-                s32 val2 = func_02065958(func_020bd490(1, node[0]), *(u16 *)sub);
-                u8 *obj;
-                func_0209ca18(*(void **)(node + 0x30), *(void **)(base + 0x6a0), val1, 0x94, (s16)(node[0] * 0x38 + 0x34), 100);
-                obj = (u8 *)func_0209c14c((u16)(node[0] + 0x43));
-                *(u16 *)(obj + 2) |= 1;
-                if (val2 == 0) {
-                    *(u16 *)(obj + 4) = 10;
-                } else if (val2 == 1) {
-                    *(u16 *)(obj + 4) = 11;
-                } else if (val2 == 2) {
-                    *(u16 *)(obj + 4) = 12;
-                } else if (val2 == 3) {
-                    *(u16 *)(obj + 4) = 13;
+    member = func_0209ac14();
+    while (member != NULL) {
+        skill = *(u8 **)(member + RESULT_LEARNED_SKILLS);
+        if (skill != NULL) {
+            if (*(s16 *)(skill + 2) == 0) {
+                s32 skillGraphic = func_02065884(func_020bd490(1, member[0]), *(u16 *)skill);
+                s32 skillCategory = func_02065958(func_020bd490(1, member[0]), *(u16 *)skill);
+                u8 *categoryWidget;
+                func_0209ca18(*(void **)(member + BATTLE_RESULTS_PARTY_WIDGET), *(void **)(results + BATTLE_RESULTS_MAIN_PANEL), skillGraphic, 0x94, (s16)(member[0] * BATTLE_RESULTS_ROW_HEIGHT + 0x34), 100);
+                categoryWidget = (u8 *)func_0209c14c((u16)(member[0] + 0x43));
+                *(u16 *)(categoryWidget + 2) |= 1;
+                if (skillCategory == 0) {
+                    *(u16 *)(categoryWidget + 4) = 10;
+                } else if (skillCategory == 1) {
+                    *(u16 *)(categoryWidget + 4) = 11;
+                } else if (skillCategory == 2) {
+                    *(u16 *)(categoryWidget + 4) = 12;
+                } else if (skillCategory == 3) {
+                    *(u16 *)(categoryWidget + 4) = 13;
                 }
                 func_0210d27c(0x9a);
             }
-            *(s16 *)(sub + 2) += 6;
-            if (*(s16 *)(sub + 2) > 50) {
-                *(s16 *)(sub + 2) = 50;
-                func_0209c94c(node, sub);
+            *(s16 *)(skill + 2) += 6;
+            if (*(s16 *)(skill + 2) > 50) {
+                *(s16 *)(skill + 2) = 50;
+                func_0209c94c(member, skill);
             }
         } else {
-            count++;
+            finishedMembers++;
         }
-        node = *(u8 **)(node + 0x38);
+        member = *(u8 **)(member + RESULT_NEXT);
     }
-    if (count != base[0x694]) {
+    if (finishedMembers != results[BATTLE_RESULTS_PARTY_COUNT]) {
         return;
     }
-    *(s16 *)(base + 0x698) += 10;
-    if (*(s16 *)(base + 0x698) <= 50) {
+    *(s16 *)(results + BATTLE_RESULTS_PHASE_COUNTER) += 10;
+    if (*(s16 *)(results + BATTLE_RESULTS_PHASE_COUNTER) <= 50) {
         return;
     }
     func_0209b194(7);
