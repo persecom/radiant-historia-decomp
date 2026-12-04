@@ -203,26 +203,27 @@ extern u8 *data_02160244;
 extern void func_021167f0(void *, void *);
 extern void func_02116844(void *, void *);
 extern void func_02116894(void *, void *, void *);
-void func_0202d3ac(u8 *arg0) {
-    u8 *cur = *(u8 **)(data_02160244 + 0x44);
-    u8 *base;
-    while (cur != NULL) {
-        if ((s8)cur[3] > (s8)arg0[3]) {
+void func_0202d3ac(u8 *reservation) {
+    /* Insert a movement reservation in ascending priority order and mark it queued. */
+    u8 *nextReservation = *(u8 **)(data_02160244 + BATTLE_GRID_MOVE_LIST);
+    u8 *gridState;
+    while (nextReservation != NULL) {
+        if ((s8)nextReservation[BATTLE_GRID_MOVE_PRIORITY] > (s8)reservation[BATTLE_GRID_MOVE_PRIORITY]) {
             break;
         }
-        cur = *(u8 **)(cur + 0xc);
+        nextReservation = *(u8 **)(nextReservation + BATTLE_GRID_MOVE_NEXT);
     }
-    if (cur == arg0) {
+    if (nextReservation == reservation) {
         return;
     }
-    arg0[4] |= 2;
-    base = data_02160244;
-    if (cur == NULL) {
-        func_021167f0(base + 0x44, arg0);
-    } else if (cur == *(u8 **)(base + 0x44)) {
-        func_02116844(base + 0x44, arg0);
+    reservation[BATTLE_GRID_MOVE_FLAGS] |= BATTLE_GRID_MOVE_QUEUED;
+    gridState = data_02160244;
+    if (nextReservation == NULL) {
+        func_021167f0(gridState + BATTLE_GRID_MOVE_LIST, reservation);
+    } else if (nextReservation == *(u8 **)(gridState + BATTLE_GRID_MOVE_LIST)) {
+        func_02116844(gridState + BATTLE_GRID_MOVE_LIST, reservation);
     } else {
-        func_02116894(base + 0x44, cur, arg0);
+        func_02116894(gridState + BATTLE_GRID_MOVE_LIST, nextReservation, reservation);
     }
 }
 
