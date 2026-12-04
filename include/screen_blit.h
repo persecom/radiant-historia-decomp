@@ -17,4 +17,11 @@ enum BgCharacterUploadLayout {
     BG_MAIN_VRAM = 0x06000000, BG_SUB_VRAM = 0x06200000,
     BG_MAIN_DISPLAY_CONTROL = 0x04000000, BG_MAIN_CHAR_OFFSET_MASK = 0x07000000
 };
+/* Screen maps occupy 2 KiB blocks with a separate main-engine base selector. */
+enum BgScreenUploadLayout {
+    BG_SCREEN_BASE_MASK = 0x1f00, BG_SCREEN_BASE_SHIFT = 8,
+    BG_SCREEN_BLOCK_SHIFT = 11, BG_MAIN_SCREEN_OFFSET_MASK = 0x38000000,
+    BG_MAIN_SCREEN_OFFSET_SHIFT = 27, BG_SCREEN_DATA_BYTES = 8,
+    BG_SCREEN_DATA = 12
+};
 #endif
