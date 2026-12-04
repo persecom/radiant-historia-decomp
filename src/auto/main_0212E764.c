@@ -71,14 +71,19 @@ void func_0212e7e4(void) {
     func_021383cc();
 }
 
-s32 func_0212e7f0(u32 arg0, void *arg1) {
- s32 ret=1;
- data_02174524[8]=arg0;
- __clear(data_021744ec,20);
- if(arg0<=1){func_0212c4b8(ret);return ret;}
- if(arg0==2)func_0212c4b8(2);
- func_0212e860(arg1);
- return ret;
+s32 func_0212e7f0(u32 threadMode, void *threadConfig) {
+    /* Select the SVM execution mode and initialize service threads when requested. */
+    s32 success = 1;
+    data_02174524[SVM_THREAD_MODE] = threadMode;
+    __clear(data_021744ec, SVM_INITIALIZATION_RESET_BYTES);
+    if (threadMode <= SVM_NONTHREADED_MODE_MAX) {
+        func_0212c4b8(success);
+        return success;
+    }
+    if (threadMode == SVM_THREADED_MODE)
+        func_0212c4b8(SVM_THREADED_MODE);
+    func_0212e860(threadConfig);
+    return success;
 }
 
 void func_0212ea64(void);
