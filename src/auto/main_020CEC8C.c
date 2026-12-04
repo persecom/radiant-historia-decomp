@@ -33,13 +33,14 @@ extern void func_020bd8c8(void);
 extern void func_02021a28(void);
 extern void func_020cf3b4(void);
 void func_020cec8c(void) {
- u8 *p = data_02160238;
- switch(p[0]) {
- case 0: p[0x771]=1; break;
- case 1: { int v=0; func_020ccc30(v); p[0]=v; } break;
- case 2: case 3: case 4: case 5: break;
- case 6: { int v=0; func_020ccc30(v); p[0]=v; } break;
- }
+    /* Begin leaving slot selection, or dismiss the active confirmation prompt. */
+    u8 *menu = data_02160238;
+    switch (menu[FILE_MENU_PHASE]) {
+    case 0: menu[FILE_MENU_TRANSITION_STATE] = 1; break;
+    case 1: { int hidden = 0; func_020ccc30(hidden); menu[FILE_MENU_PHASE] = hidden; } break;
+    case 2: case 3: case 4: case 5: break;
+    case 6: { int hidden = 0; func_020ccc30(hidden); menu[FILE_MENU_PHASE] = hidden; } break;
+    }
 }
 
 void func_020cecfc(void) {
