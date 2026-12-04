@@ -15,6 +15,13 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Party HUD replacement marker hides the underlying numeric sprites. */
+enum PartyHudReplacementLayout {
+    PARTY_HUD_REPLACEMENT_SPRITE = 0x60,
+    PARTY_HUD_REPLACEMENT_TAG = 0x7e,
+    PARTY_HUD_REPLACEMENT_ACTOR_FLAG = 0x1000
+};
+
 /* Projectile actions spawn once at an animation marker and retain a sound counter. */
 enum ProjectileActionLayout {
     PROJECTILE_ACTION_STATE = 0x128, PROJECTILE_ACTION_SPAWNED = 0x1c,
