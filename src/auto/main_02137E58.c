@@ -513,23 +513,24 @@ void func_02138a60(u8 *);
     return 0;
 }
 
-void func_02138a60(u8 *arg0) {
-    s32 i;
-    if (*(s32 *)(arg0 + 0x58) != 1 && *(s32 *)(arg0 + 0x5c) != 1) {
+/* Reset channel faders and release the sound's initialized decoders. */
+void func_02138a60(u8 *sound) {
+    s32 channel;
+    if (*(s32 *)(sound + ACSSND_INITIALIZED) != 1 && *(s32 *)(sound + ACSSND_INITIALIZING) != 1) {
         return;
     }
-    *(s32 *)(arg0 + 0x58) = 0;
-    *(s32 *)(arg0 + 0x5c) = 0;
-    if (*(s32 *)(arg0 + 0xa8) <= 0) {
+    *(s32 *)(sound + ACSSND_INITIALIZED) = 0;
+    *(s32 *)(sound + ACSSND_INITIALIZING) = 0;
+    if (*(s32 *)(sound + ACSSND_DECODER_COUNT) <= 0) {
         return;
     }
-    for (i = 0; i < *(s32 *)(arg0 + 0xa8); i++) {
-        func_02126c74(*(void **)(arg0 + 0x20 + i * 0xc));
-        if (*(void **)(arg0 + i * 4) != NULL) {
-            void *obj = *(void **)(arg0 + i * 4);
-            ((void (*)(void *))(*(u32 **)obj)[1])(obj);
-            if (*(s32 *)(arg0 + 0x9c) == 0) {
-                func_021273f0(*(void **)(arg0 + i * 4));
+    for (channel = 0; channel < *(s32 *)(sound + ACSSND_DECODER_COUNT); channel++) {
+        func_02126c74(*(void **)(sound + ACSSND_CHANNEL_FADER + channel * ACSSND_CHANNEL_BYTES));
+        if (*(void **)(sound + channel * 4) != NULL) {
+            void *decoder = *(void **)(sound + channel * 4);
+            ((void (*)(void *))(*(u32 **)decoder)[1])(decoder);
+            if (*(s32 *)(sound + ACSSND_EXTERNAL_DECODERS) == 0) {
+                func_021273f0(*(void **)(sound + channel * 4));
             }
         }
     }
