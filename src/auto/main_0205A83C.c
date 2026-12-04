@@ -400,36 +400,37 @@ void func_0205b4e0(void) {
     }
 }
 
+/* Move enabled actors along the camera direction while fading both screens to black. */
 void func_0205b524(void) {
-u8 *p=*data_02160244;
-if(*(u32 *)(p+4)==0) {
-u8 *cur=*(u8 **)(data_02160a6c+0xac);
-int one=1,zero=0;
-while(cur) {
-if(*(u32 *)(*(u8 **)(cur+0x118)+0x70)) {
-actor_set_anim_state(cur,one,zero);
-func_020ddfd0(cur,one);
-}
-cur=*(u8 **)(cur+0x16c);
-}
-} else if(*(u32 *)(p+4)<15) {
-u8 *cur=*(u8 **)(data_02160a6c+0xac);
-while(cur) {
-if(*(u32 *)(*(u8 **)(cur+0x118)+0x70)) {
-*(s32 *)cur+=((const s16 (*)[2])gSinCosTable)[func_020d9e38()>>4][1]*3;
-*(s32 *)(cur+8)+=gSinCosTable[(func_020d9e38()>>4)*2]*3;
-}
-cur=*(u8 **)(cur+0x16c);
-}
-if(*(u32 *)(p+4)%6==0)func_0210d27c(35);
-} else if(*(u32 *)(p+4)<30) func_020d0a40(12);
-if(*(u32 *)(p+4)>5) {
-data_02162814[0]-=2;
-if(data_02162814[0]<-16)data_02162814[0]=-16;
-data_02162884[0]-=2;
-if(data_02162884[0]<-16)data_02162884[0]=-16;
-}
-(*(u32 *)(p+4))++;
+    u8 *battleFlow=*data_02160244;
+    if(*(u32 *)(battleFlow+BATTLE_FLOW_TIMER)==0) {
+        u8 *actor=*(u8 **)(data_02160a6c+BATTLE_SCENE_ACTORS_AC);
+        int runningState=1,updateMode=0;
+        while(actor) {
+            if(*(u32 *)(*(u8 **)(actor+BATTLE_ACTOR_UNIT)+ACTOR_ANIMATION_UNIT_ENABLED)) {
+                actor_set_anim_state(actor,runningState,updateMode);
+                func_020ddfd0(actor,runningState);
+            }
+            actor=*(u8 **)(actor+BATTLE_ACTOR_NEXT_AC);
+        }
+    } else if(*(u32 *)(battleFlow+BATTLE_FLOW_TIMER)<15) {
+        u8 *actor=*(u8 **)(data_02160a6c+BATTLE_SCENE_ACTORS_AC);
+        while(actor) {
+            if(*(u32 *)(*(u8 **)(actor+BATTLE_ACTOR_UNIT)+ACTOR_ANIMATION_UNIT_ENABLED)) {
+                *(s32 *)actor+=((const s16 (*)[2])gSinCosTable)[func_020d9e38()>>4][1]*3;
+                *(s32 *)(actor+8)+=gSinCosTable[(func_020d9e38()>>4)*2]*3;
+            }
+            actor=*(u8 **)(actor+BATTLE_ACTOR_NEXT_AC);
+        }
+        if(*(u32 *)(battleFlow+BATTLE_FLOW_TIMER)%6==0)func_0210d27c(35);
+    } else if(*(u32 *)(battleFlow+BATTLE_FLOW_TIMER)<30) func_020d0a40(12);
+    if(*(u32 *)(battleFlow+BATTLE_FLOW_TIMER)>5) {
+        data_02162814[0]-=2;
+        if(data_02162814[0]<-16)data_02162814[0]=-16;
+        data_02162884[0]-=2;
+        if(data_02162884[0]<-16)data_02162884[0]=-16;
+    }
+    (*(u32 *)(battleFlow+BATTLE_FLOW_TIMER))++;
 }
 
 void func_0205b6bc(void) {
