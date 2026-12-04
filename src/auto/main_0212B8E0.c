@@ -486,19 +486,20 @@ void func_0212c3d4(void *arg0, void *arg1) {
     func_0212c3ec((u8 *)arg0, arg1, 0, 0xfffff);
 }
 
-void func_0212c3ec(u8 *arg0, void *arg1, s32 arg2, s32 arg3) {
-    u32 lock;
-    if (arg0 == NULL || arg1 == NULL) {
+/* Copy the filename, configure its playback range, and start the ADXT player. */
+void func_0212c3ec(u8 *player, void *filename, s32 rangeStart, s32 rangeLength) {
+    u32 reader;
+    if (player == NULL || filename == NULL) {
         func_0212bda8(data_02156ca4);
         return;
     }
-    func_02132bf8(*(void **)(arg0 + 0xac), 0x100, arg1);
-    *(void **)(arg0 + 0xb0) = *(void **)(arg0 + 0xac);
-    lock = *(u32 *)(arg0 + 0x94);
-    func_0212e5fc(lock);
-    func_0212c2d8(arg0, *(void **)(arg0 + 0xb0), arg2, arg3);
-    func_0212e60c(lock, 1);
-    func_0212c338(arg0);
+    func_02132bf8(*(void **)(player + ADXT_FILENAME_BUFFER), ADXT_FILENAME_BUFFER_BYTES, filename);
+    *(void **)(player + ADXT_ACTIVE_FILENAME) = *(void **)(player + ADXT_FILENAME_BUFFER);
+    reader = *(u32 *)(player + ADXT_FILENAME_READER);
+    func_0212e5fc(reader);
+    func_0212c2d8(player, *(void **)(player + ADXT_ACTIVE_FILENAME), rangeStart, rangeLength);
+    func_0212e60c(reader, 1);
+    func_0212c338(player);
 }
 
 extern void func_0212c478(void);
