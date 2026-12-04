@@ -350,25 +350,26 @@ void func_0207afc8(void) {
     func_0207b148();
 }
 
+/* Initialize the field object selection to the first eligible entry. */
 void func_0207b148(void) {
     if (data_021600f0 == NULL) {
         return;
     }
     *(u8 *)data_021600f0 = 0;
     if (*(u8 *)data_021600f0 == 0) {
-        if ((*(u32 *)((u8 *)data_02160200 + 0x34) & 0x20) != 0) {
+        if ((*(u32 *)((u8 *)data_02160200 + FIELD_OBJECT_SELECTION_FLAGS) & FIELD_OBJECT_SELECTION_0_MASK) != 0) {
             return;
         }
     }
     (*(u8 *)data_021600f0)++;
     if (*(u8 *)data_021600f0 == 1) {
-        if ((*(u32 *)((u8 *)data_02160200 + 0x34) & 0x10) != 0) {
+        if ((*(u32 *)((u8 *)data_02160200 + FIELD_OBJECT_SELECTION_FLAGS) & FIELD_OBJECT_SELECTION_1_MASK) != 0) {
             return;
         }
     }
     (*(u8 *)data_021600f0)++;
     if (*(u8 *)data_021600f0 == 2) {
-        if ((*(u32 *)((u8 *)data_02160200 + 0x34) & 0x40) != 0) {
+        if ((*(u32 *)((u8 *)data_02160200 + FIELD_OBJECT_SELECTION_FLAGS) & FIELD_OBJECT_SELECTION_2_MASK) != 0) {
             return;
         }
     }
