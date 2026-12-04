@@ -1,5 +1,6 @@
 /* 13 functions from 0x020D28E4 to 0x020D3160 (main), found by ds-decomp. */
 #include "common.h"
+#include "battle_search_ui.h"
 typedef struct { u16 unk[10]; } Unk20;
 extern const Unk20 data_02144920;
 extern u8 *data_02160260;
@@ -178,30 +179,31 @@ void func_020d2c54(UnkA *a, Unk_020895a0 *b) {
 s32 func_02065c44(void *);
 s32 func_02065840(s32,s32);
 void func_020e26f0(s32,s32,s32);
-void func_020d2c8c(u8 *p,s32 count) {
-u8 *a; s32 i; u32 mask=0; i=0; s32 one=1;
-for(;i<count;i++,p=*(u8 **)(p+0x1c)) {
-u8 *b, *info; a=*(u8 **)(p+8);b=*(u8 **)p;
-s32 state=func_02065c44(a);
-info=*(u8 **)(b+0x118);
-if(info[0]==0) {
-if(state==0) {
-u8 *q=*(u8 **)(p+0x28);
-while(q) {u8 *obj=*(u8 **)q;q=*(u8 **)(q+0x18);if(obj) mask|=one<<*(u16 *)(obj+0x90);}
-if(func_02065840(0,a[0])) {u8 *obj=*(u8 **)(p+4);if(obj)mask|=one<<*(u16 *)(obj+0x90);}
+void func_020d2c8c(u8 *turn,s32 count) {
+/* Collect actors affected by the pending turns and update their battle UI states. */
+u8 *action; s32 turnIndex; u32 actorMask=0; turnIndex=0; s32 one=1;
+for(;turnIndex<count;turnIndex++,turn=*(u8 **)(turn+BATTLE_FLOW_TURN_NODE_NEXT)) {
+u8 *actor, *actorStats; action=*(u8 **)(turn+8);actor=*(u8 **)turn;
+s32 actionKind=func_02065c44(action);
+actorStats=*(u8 **)(actor+0x118);
+if(actorStats[0]==0) {
+if(actionKind==0) {
+u8 *targetNode=*(u8 **)(turn+0x28);
+while(targetNode) {u8 *targetActor=*(u8 **)targetNode;targetNode=*(u8 **)(targetNode+0x18);if(targetActor) actorMask|=one<<*(u16 *)(targetActor+BATTLE_ACTOR_ID_OFFSET);}
+if(func_02065840(0,action[0])) {u8 *targetActor=*(u8 **)(turn+4);if(targetActor)actorMask|=one<<*(u16 *)(targetActor+BATTLE_ACTOR_ID_OFFSET);}
 }
-} else if(info[0]==1 && state==1 && !(*(u32 *)(info+0x78)&0x30) && !(*(u16 *)(p+0xe)&0x200)) {
-u8 *q=*(u8 **)(p+0x28);
-while(q) {u8 *obj=*(u8 **)q;q=*(u8 **)(q+0x18);if(obj)mask|=one<<*(u16 *)(obj+0x90);}
-if(func_02065840(0,a[0])) {
-if(a[6]!=7) {u8 *obj=*(u8 **)(p+4);if(obj)mask|=one<<*(u16 *)(obj+0x90);}
-else if(a[6]==7) {u8 *obj=*(u8 **)(p+4);if(obj)mask|=1;if(obj)mask|=2;if(obj)mask|=4;}
+} else if(actorStats[0]==1 && actionKind==1 && !(*(u32 *)(actorStats+0x78)&0x30) && !(*(u16 *)(turn+0xe)&0x200)) {
+u8 *targetNode=*(u8 **)(turn+0x28);
+while(targetNode) {u8 *targetActor=*(u8 **)targetNode;targetNode=*(u8 **)(targetNode+0x18);if(targetActor)actorMask|=one<<*(u16 *)(targetActor+BATTLE_ACTOR_ID_OFFSET);}
+if(func_02065840(0,action[0])) {
+if(action[6]!=7) {u8 *targetActor=*(u8 **)(turn+4);if(targetActor)actorMask|=one<<*(u16 *)(targetActor+BATTLE_ACTOR_ID_OFFSET);}
+else if(action[6]==7) {u8 *targetActor=*(u8 **)(turn+4);if(targetActor)actorMask|=1;if(targetActor)actorMask|=2;if(targetActor)actorMask|=4;}
 }
 }
 }
 func_020e26f0(7,1,999);
-{u16 extra=*(u16 *)(data_02160a74+0x1e0);if(extra)mask|=extra;}
-if(mask)func_020e26f0(mask,0,999);
+{u16 extraActorMask=*(u16 *)(data_02160a74+BATTLE_SEARCH_UI_EXTRA_ACTOR_MASK);if(extraActorMask)actorMask|=extraActorMask;}
+if(actorMask)func_020e26f0(actorMask,0,999);
 }
 
 s32 func_020d2e14(s32 arg0, s32 arg1) {
