@@ -217,6 +217,12 @@ enum DmaFillSetupFlag {
     DMA_SETUP_FILL32_KEEP_CHANNEL0 = 0x14
 };
 /* NitroSDK arena heaps use doubly linked free/allocated cells and 32-byte allocation alignment. */
+/* NitroSDK arena identifiers shared by the ARM9 arena boundary queries. */
+enum OSArenaId {
+    OS_ARENA_MAIN = 0, OS_ARENA_MAINEX = 2, OS_ARENA_ITCM = 3,
+    OS_ARENA_DTCM = 4, OS_ARENA_SHARED = 5, OS_ARENA_WRAM_MAIN = 6
+};
+
 enum ArenaHeapLayout {
     ARENA_HEAP_CURRENT = 0, ARENA_HEAP_DESCRIPTORS = 0x10,
     ARENA_HEAP_DESCRIPTOR_SIZE = 0xc,
