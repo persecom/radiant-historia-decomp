@@ -18,5 +18,20 @@ typedef struct HeapHeader {
     } attributes;
 } HeapHeader;
 
-enum { HEAP_HIERARCHY_LINK_OFFSET = 4 };
+/* Expandable heaps keep separate free and used block lists after the common header. */
+typedef struct ExpHeapHeader {
+    HeapHeader common;
+    void *freeHead;
+    void *freeTail;
+    void *usedHead;
+    void *usedTail;
+    u16 groupId;
+    u16 allocationMode;
+} ExpHeapHeader;
+
+enum {
+    HEAP_HIERARCHY_LINK_OFFSET = 4,
+    EXP_HEAP_SIGNATURE = 0x45585048,
+    EXP_HEAP_HEADER_SIZE = 0x38
+};
 #endif
