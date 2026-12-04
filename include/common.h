@@ -15,6 +15,13 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Fading linked markers use signed offsets, depth and five-bit opacity. */
+enum UiMarkerLayout {
+    UI_MARKER_X = 0, UI_MARKER_Y = 2, UI_MARKER_VARIANT = 4,
+    UI_MARKER_DEPTH = 6, UI_MARKER_ALPHA = 8,
+    UI_MARKER_WIDTH = 30, UI_MARKER_HEIGHT = 15, UI_MARKER_TEXTURE = 11
+};
+
 /* Battle number glyphs use five texture bands, selected in six-value steps. */
 enum BattleNumberGlyphConstants {
     BATTLE_NUMBER_GLYPH_WIDTH = 15, BATTLE_NUMBER_GLYPH_HEIGHT = 16,
