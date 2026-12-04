@@ -299,24 +299,25 @@ void func_0207628c(void) {
 
 extern u32 func_020764e4(void);
 void func_0207630c(void) {
-    u8 *r4 = (u8 *)func_020764e4();
+    /* Free the credits textures and clear their saved handles. */
+    u8 *creditsState = (u8 *)func_020764e4();
 
-    func_0203be4c(*(void **)(r4 + 0x58));
-    func_0203be4c(*(void **)(r4 + 0x5c));
-    func_0203be4c(*(void **)(r4 + 0x60));
-    func_0203be4c(*(void **)(r4 + 0x64));
-    func_0203be4c(*(void **)(r4 + 0x68));
-    func_0203be4c(*(void **)(r4 + 0xac));
-    func_0203be4c(*(void **)(r4 + 0xb0));
-    func_0203be4c(*(void **)(r4 + 0xb4));
-    *(u32 *)(r4 + 0x58) = 0;
-    *(u32 *)(r4 + 0x5c) = 0;
-    *(u32 *)(r4 + 0x60) = 0;
-    *(u32 *)(r4 + 0x64) = 0;
-    *(u32 *)(r4 + 0x68) = 0;
-    *(u32 *)(r4 + 0xac) = 0;
-    *(u32 *)(r4 + 0xb0) = 0;
-    *(u32 *)(r4 + 0xb4) = 0;
+    func_0203be4c(*(void **)(creditsState + CREDITS_TEXTURE_FONT));
+    func_0203be4c(*(void **)(creditsState + CREDITS_TEXTURE_UPPER_0));
+    func_0203be4c(*(void **)(creditsState + CREDITS_TEXTURE_UPPER_1));
+    func_0203be4c(*(void **)(creditsState + CREDITS_TEXTURE_LOWER_0));
+    func_0203be4c(*(void **)(creditsState + CREDITS_TEXTURE_LOWER_1));
+    func_0203be4c(*(void **)(creditsState + CREDITS_TEXTURE_SELECTION_1));
+    func_0203be4c(*(void **)(creditsState + CREDITS_TEXTURE_SELECTION_2));
+    func_0203be4c(*(void **)(creditsState + CREDITS_TEXTURE_CAMP_INFO));
+    *(u32 *)(creditsState + CREDITS_TEXTURE_FONT) = 0;
+    *(u32 *)(creditsState + CREDITS_TEXTURE_UPPER_0) = 0;
+    *(u32 *)(creditsState + CREDITS_TEXTURE_UPPER_1) = 0;
+    *(u32 *)(creditsState + CREDITS_TEXTURE_LOWER_0) = 0;
+    *(u32 *)(creditsState + CREDITS_TEXTURE_LOWER_1) = 0;
+    *(u32 *)(creditsState + CREDITS_TEXTURE_SELECTION_1) = 0;
+    *(u32 *)(creditsState + CREDITS_TEXTURE_SELECTION_2) = 0;
+    *(u32 *)(creditsState + CREDITS_TEXTURE_CAMP_INFO) = 0;
 }
 
 extern void func_020772b8(void);
