@@ -1,6 +1,7 @@
 /* 10 functions from 0x02102E60 to 0x02103DC8 (main), found by ds-decomp. */
 #include "common.h"
 #include "scene_prop_spawn.h"
+#include "csv_lookup.h"
 
 extern u8 *data_02160c74;
 
@@ -497,43 +498,44 @@ s32 func_02103848(void) {
     return 1;
 }
 
-s32 func_02103b04(s32 arg0, void *arg1)
+/* Open a CSV, find the matching first-column key, and return its following 16-bit value. */
+s32 func_02103b04(s32 query, void *csvPath)
 {
-    s32 result;
-    void *p;
+    s32 value;
+    CsvReader *csv;
     const char *key;
 
-    if (arg0 == 0)
-        return -4;
+    if (query == 0)
+        return CSV_LOOKUP_NULL_QUERY;
 
-    p = (void *)func_021092d8(arg1);
+    csv = (void *)func_021092d8(csvPath);
 
-    if (p == NULL)
-        return -1;
+    if (csv == NULL)
+        return CSV_LOOKUP_OPEN_FAILED;
 
-    result = 0;
+    value = 0;
 
 retry:
-    key = (const char *)func_02092a40(p, (void *)result);
+    key = (const char *)func_02092a40(csv, (void *)value);
 
     if (key == NULL)
-        return -3;
+        return CSV_LOOKUP_MISSING_KEY;
 
-    if (func_020123f0((void *)arg0, (const void *)key) != 0)
+    if (func_020123f0((void *)query, (const void *)key) != 0)
         goto advance;
 
-    result = (u16)func_02092994(p, result);
+    value = (u16)func_02092994(csv, value);
     goto done;
 
 advance:
-    if (func_02109444(p) != 0)
+    if (func_02109444(csv) != 0)
         goto retry;
 
-    result = -2;
+    value = CSV_LOOKUP_NOT_FOUND;
 
 done:
-    func_021093b0(p);
-    return result;
+    func_021093b0(csv);
+    return value;
 }
 
 /* Find a key in either leading CSV column and return the following 16-bit value. */
