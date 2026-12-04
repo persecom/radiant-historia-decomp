@@ -259,20 +259,22 @@ s32 func_02059460(u8 *path) {
 }
 
 s32 func_0205951c(void) {
- u8 *p=func_020bed94();
- if(*(s32 *)(p+0x18)>0) {
- if(func_020bedf8(p)==1) {
- s32 x,y;
- if(*(u16 *)(func_020becfc()+0xd8)&4) {
- x=func_020bed24()[0]+(*(s16 *)(p+12)<<12);
- y=func_020bed24()[1]+(*(s16 *)(p+14)<<12);
- } else {
- x=*(s32 *)p+(*(s16 *)(p+12)<<12);
- y=*(s32 *)(p+4)+(*(s16 *)(p+14)<<12);
- }
- func_020bed24()[0]=x; func_020bed24()[1]=y;
- } else {func_020bed54(2,0); return 0;}
- } return 1;
+    /* Apply timed shake to the path result or saved camera position until it expires. */
+    u8 *shake = func_020bed94();
+    if (*(s32 *)(shake + TIMED_SHAKE_DURATION) > 0) {
+        if (func_020bedf8(shake) == 1) {
+            s32 cameraX, cameraY;
+            if (*(u16 *)(func_020becfc() + FIELD_CAMERA_EFFECT_FLAGS) & FIELD_CAMERA_EFFECT_PATH) {
+                cameraX = func_020bed24()[0] + (*(s16 *)(shake + TIMED_SHAKE_OFFSET_X) << 12);
+                cameraY = func_020bed24()[1] + (*(s16 *)(shake + TIMED_SHAKE_OFFSET_Y) << 12);
+            } else {
+                cameraX = *(s32 *)shake + (*(s16 *)(shake + TIMED_SHAKE_OFFSET_X) << 12);
+                cameraY = *(s32 *)(shake + 4) + (*(s16 *)(shake + TIMED_SHAKE_OFFSET_Y) << 12);
+            }
+            func_020bed24()[0] = cameraX; func_020bed24()[1] = cameraY;
+        } else { func_020bed54(FIELD_CAMERA_EFFECT_SHAKE, 0); return 0; }
+    }
+    return 1;
 }
 
 s32 func_020595c0(u8 *arg0, s32 *arg1) {
