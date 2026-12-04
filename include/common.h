@@ -875,6 +875,7 @@ enum Character2DInstanceLayout {
 };
 enum ItemMenuLayout {
     ITEM_MENU_STATE = 0x40,
+    ITEM_MENU_MODE_READY = 0x44, ITEM_MENU_PANEL_CHILDREN = 0x48,
     ITEM_MENU_CHILDREN = 0x4c,
     ITEM_MENU_SLIDE_OFFSET = 0x5c,
     ITEM_MENU_VISIBLE_ROW = 0x99,
