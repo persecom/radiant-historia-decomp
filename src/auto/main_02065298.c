@@ -210,7 +210,7 @@ u16 func_02065958(u8 *trickId, s32 variant) {
                 rowVariant = func_02092994(csv, 0);
             } while (rowVariant != variant);
         }
-        for (fieldIndex = 0; fieldIndex < 0x16; fieldIndex++) {
+        for (fieldIndex = 0; fieldIndex < USER_TRICK_CATEGORY_FIELD_COUNT; fieldIndex++) {
             category = (u16)func_02092994(csv, 0);
         }
     }
