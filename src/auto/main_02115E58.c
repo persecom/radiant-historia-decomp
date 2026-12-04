@@ -205,14 +205,15 @@ s32 func_02116078(u32 arg0, u32 arg1) {
     return func_02116140(arg0, p[9], *(u16 *)(p + 4), p[8], p, arg1);
 }
 
-s32 func_021160c0(u32 arg0, u32 arg1, u32 arg2) {
-    u8 *p = func_02114fe4((void *)arg1);
-    if (p == NULL) return 0;
-    void *q = func_02115264(*(void **)p);
-    if (q == NULL) return 0;
-    u8 *r = func_021166c8(q, arg2);
-    if (r == NULL) return 0;
-    return func_02116244(arg0, r[9], *(u16 *)(r + 4), r[8], r, q, arg1, arg2);
+s32 func_021160c0(u32 handleAddress, u32 archiveId, u32 entryId) {
+    /* Resolve an archived sound sequence and start playback using its entry metadata. */
+    u8 *archiveMetadata = func_02114fe4((void *)archiveId);
+    if (archiveMetadata == NULL) return 0;
+    void *archive = func_02115264(*(void **)archiveMetadata);
+    if (archive == NULL) return 0;
+    u8 *entry = func_021166c8(archive, entryId);
+    if (entry == NULL) return 0;
+    return func_02116244(handleAddress, entry[9], *(u16 *)(entry + 4), entry[8], entry, archive, archiveId, entryId);
 }
 
 extern void *func_02113fc0(u32,u8,u8);
