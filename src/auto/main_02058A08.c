@@ -238,20 +238,21 @@ break;
 case CAMERA_INTRO_EXIT:data_02160204[0x11f]=data_0216020c[0xc1];*(s32 *)(data_021600ac+0xc)=enabled;data_02160204[0xd8]=18;break;
 }}
 
-s32 func_02059460(u8 *arg0) {
-    if (*(f32 *)(arg0 + 4) < 1.0f) {
-        *(f32 *)(arg0 + 4) += 1.0f / *(f32 *)(arg0 + 0);
-        if (*(f32 *)(arg0 + 4) > 1.0f) {
-            *(f32 *)(arg0 + 4) = 1.0f;
+/* Advance the camera Bezier path and clear its active flag after completion. */
+s32 func_02059460(u8 *path) {
+    if (((FieldCameraPath *)path)->fraction < 1.0f) {
+        ((FieldCameraPath *)path)->fraction += 1.0f / ((FieldCameraPath *)path)->durationFrames;
+        if (((FieldCameraPath *)path)->fraction > 1.0f) {
+            ((FieldCameraPath *)path)->fraction = 1.0f;
         }
-        if (func_020bf118(func_020bed24(), arg0 + 8, 4, *(f32 *)(arg0 + 4)) != 0) {
-            func_020bed24()[0] <<= 0xc;
-            func_020bed24()[1] <<= 0xc;
-            func_020bed24()[2] <<= 0xc;
+        if (func_020bf118(func_020bed24(), (u8 *)((FieldCameraPath *)path)->controlPoints, FIELD_CAMERA_PATH_POINT_COUNT, ((FieldCameraPath *)path)->fraction) != 0) {
+            func_020bed24()[0] <<= FIELD_CAMERA_FX_SHIFT;
+            func_020bed24()[1] <<= FIELD_CAMERA_FX_SHIFT;
+            func_020bed24()[2] <<= FIELD_CAMERA_FX_SHIFT;
         }
     } else {
-        func_020befc4(arg0);
-        func_020bed54(4, 0);
+        func_020befc4(path);
+        func_020bed54(FIELD_CAMERA_EFFECT_PATH, 0);
         return 0;
     }
     return 1;
