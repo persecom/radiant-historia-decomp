@@ -1,5 +1,6 @@
 /* 34 functions from 0x020B34D0 to 0x020B44CC (main), found by ds-decomp. */
 #include "common.h"
+#include "shop_ui.h"
 extern u8 *func_020b3880(void);
 
 extern u8 *func_020b3890(void);
@@ -32,40 +33,41 @@ extern void func_020b0e08(u8 *,u8 *);
 extern void func_020b1254(u8 *);
 extern void func_020b1790(u8 *,u32,u32);
 extern void func_020b10f0(u8 *,u8 *);
+/* Draw the active shop screen and expire its temporary button highlight. */
 void func_020b35e8(void) {
- u8 *p=func_020b3880();
- u8 *q=func_020adda8();
+ u8 *menuState=func_020b3880();
+ u8 *menuResources=func_020adda8();
  func_020b3890();
- switch(*(u32 *)(p+0x3434)){
- case 0:case 1:case 2:func_020b0e08(p,q);func_020b10f0(p,q);break;
- case 3:case 4:
- if(*(u32 *)(p+0x3438)==0){
- switch(p[0x3442]){
+ switch(*(u32 *)(menuState+SHOP_PHASE)){
+ case SHOP_OPEN_MAIN:case SHOP_WAIT_MAIN:case SHOP_MAIN_INPUT:func_020b0e08(menuState,menuResources);func_020b10f0(menuState,menuResources);break;
+ case SHOP_WAIT_SUBMENU:case SHOP_SUBMENU_INPUT:
+ if(*(u32 *)(menuState+SHOP_MAIN_SELECTED_OPTION)==0){
+ switch(menuState[SHOP_SUBMENU_STATE]){
  case 0:break;
- case 1:func_020b0ca0();draw_shop_item_panel(q,*(u32 *)(p+0x3438),p[0x3442]);break;
- case 2:func_020b0ca0();func_020b2aac(q);draw_shop_item_panel(q,*(u32 *)(p+0x3438),p[0x3442]);break;
- case 3:func_020b0ca0();func_020b33b8(q);break;
- case 4:func_020b0ca0();func_020b34d0(q);break;
+ case 1:func_020b0ca0();draw_shop_item_panel(menuResources,*(u32 *)(menuState+SHOP_MAIN_SELECTED_OPTION),menuState[SHOP_SUBMENU_STATE]);break;
+ case 2:func_020b0ca0();func_020b2aac(menuResources);draw_shop_item_panel(menuResources,*(u32 *)(menuState+SHOP_MAIN_SELECTED_OPTION),menuState[SHOP_SUBMENU_STATE]);break;
+ case 3:func_020b0ca0();func_020b33b8(menuResources);break;
+ case 4:func_020b0ca0();func_020b34d0(menuResources);break;
  }
  }else {
- switch(p[0x3442]){
+ switch(menuState[SHOP_SUBMENU_STATE]){
  case 0:break;
  case 1:
  func_020b0ca0();
- draw_shop_item_panel(q,*(u32 *)(p+0x3438),p[0x3442]);break;
+ draw_shop_item_panel(menuResources,*(u32 *)(menuState+SHOP_MAIN_SELECTED_OPTION),menuState[SHOP_SUBMENU_STATE]);break;
  }
  }
- func_020b0e08(p,q);func_020b1254(q);
- func_020b1790(q,*(u32 *)(p+0x3438),p[0x3440]);break;
- case 5:
- simple:func_020b0e08(p,q);func_020b10f0(p,q);break;
- case 6:break;
+ func_020b0e08(menuState,menuResources);func_020b1254(menuResources);
+ func_020b1790(menuResources,*(u32 *)(menuState+SHOP_MAIN_SELECTED_OPTION),menuState[SHOP_LIST_DISPLAY_MODE]);break;
+ case SHOP_FADE_OUT:
+ drawMainMenu:func_020b0e08(menuState,menuResources);func_020b10f0(menuState,menuResources);break;
+ case SHOP_COMPLETE:break;
  }
- if(*(s32 *)(q+0x6bc)!=*(s32 *)(q+0x6c0)){
- *(s32 *)(q+0x6c0)=*(s32 *)(q+0x6bc);*(s32 *)(q+0x6c4)=4;
+ if(*(s32 *)(menuResources+SHOP_HIGHLIGHT_CURRENT)!=*(s32 *)(menuResources+SHOP_HIGHLIGHT_PREVIOUS)){
+ *(s32 *)(menuResources+SHOP_HIGHLIGHT_PREVIOUS)=*(s32 *)(menuResources+SHOP_HIGHLIGHT_CURRENT);*(s32 *)(menuResources+SHOP_HIGHLIGHT_TIMER)=SHOP_HIGHLIGHT_TICKS;
  }
- if(*(s32 *)(q+0x6c4)!=0)--*(s32 *)(q+0x6c4);
- else {*(s32 *)(q+0x6c4)=0;*(s32 *)(q+0x6c0)=-1;*(s32 *)(q+0x6bc)=-1;}
+ if(*(s32 *)(menuResources+SHOP_HIGHLIGHT_TIMER)!=0)--*(s32 *)(menuResources+SHOP_HIGHLIGHT_TIMER);
+ else {*(s32 *)(menuResources+SHOP_HIGHLIGHT_TIMER)=0;*(s32 *)(menuResources+SHOP_HIGHLIGHT_PREVIOUS)=-1;*(s32 *)(menuResources+SHOP_HIGHLIGHT_CURRENT)=-1;}
 }
 
 void func_020b3744(u8 arg0) {
