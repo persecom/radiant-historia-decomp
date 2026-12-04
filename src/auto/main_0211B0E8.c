@@ -181,30 +181,31 @@ s32 func_0211b36c(s32 arg0, s32 *arg1, u16 *arg2, s32 arg3) {
     }
 }
 
-void func_0211b3dc(s32 arg0, s32 arg1, u32 arg2) {
-u8 *p=(u8 *)arg1;
-u16 *q=(u16 *)arg2;
-s32 offset=0;
-s32 screen;
-u32 size,channel;
-void *src;
-u8 *base,*dst;
-if(q) {
-s32 count=q[1]*q[2];
-s32 unit=(*(u32 *)(p+4)==4)?64:32;
-offset=count*unit;
-}
-func_02006dc4(*(void **)(p+20),*(u32 *)(p+16));
-screen=(*data_02144ee8[arg0]&0x3c)>>2;
-size=*(u32 *)(p+16);
-src=*(void **)(p+20);
-if(arg0>3) base=(u8 *)0x6200000;
-else base=(u8 *)(0x6000000+(((*(volatile u32 *)0x4000000&0x7000000)>>24)<<16));
-dst=base+(screen<<14);
-channel=data_02145ba4;
-if(channel>3) channel=-1;
-if(channel!=-1) func_02008690(channel,src,dst+offset,size,1);
-else func_02008e08(src,dst+offset,size);
+/* Upload character tiles to the selected background, after an optional reserved tile rectangle. */
+void func_0211b3dc(s32 backgroundId, s32 characterDataAddress, u32 reservedImageAddress) {
+    u8 *characterData = (u8 *)characterDataAddress;
+    u16 *reservedImage = (u16 *)reservedImageAddress;
+    s32 byteOffset = 0;
+    s32 characterBase;
+    u32 dataSize, dmaChannel;
+    void *source;
+    u8 *vramBase, *destination;
+    if (reservedImage) {
+        s32 tileCount = reservedImage[1] * reservedImage[2];
+        s32 tileBytes = (*(u32 *)(characterData + BG_CHAR_PIXEL_FORMAT) == BG_CHAR_COLOR_256) ? BG_CHAR_TILE_BYTES_256 : BG_CHAR_TILE_BYTES_16;
+        byteOffset = tileCount * tileBytes;
+    }
+    func_02006dc4(*(void **)(characterData + BG_CHAR_DATA), *(u32 *)(characterData + BG_CHAR_DATA_SIZE));
+    characterBase = (*data_02144ee8[backgroundId] & BG_CHAR_BASE_MASK) >> 2;
+    dataSize = *(u32 *)(characterData + BG_CHAR_DATA_SIZE);
+    source = *(void **)(characterData + BG_CHAR_DATA);
+    if (backgroundId > 3) vramBase = (u8 *)BG_SUB_VRAM;
+    else vramBase = (u8 *)(BG_MAIN_VRAM + (((*(volatile u32 *)BG_MAIN_DISPLAY_CONTROL & BG_MAIN_CHAR_OFFSET_MASK) >> 24) << 16));
+    destination = vramBase + (characterBase << 14);
+    dmaChannel = data_02145ba4;
+    if (dmaChannel > 3) dmaChannel = -1;
+    if (dmaChannel != -1) func_02008690(dmaChannel, source, destination + byteOffset, dataSize, 1);
+    else func_02008e08(source, destination + byteOffset, dataSize);
 }
 
 void func_0211c934(s32 *, s32 *, s32);
