@@ -55,31 +55,32 @@ extern void func_0210d6f4(void *);
 extern void func_0210d828(void);
 extern void func_0210d648(s32, s32);
 s32 func_020f68ec(void) {
-    void **tbl = data_02160c74;
-    u8 *base = (u8 *)tbl[0];
-    char *s;
-    s32 ret = 0;
-    s8 c;
-    s = func_0210cd50(tbl);
-    c = *s;
-    if (c >= '0' && c <= '9') {
-        return func_02018830(s);
+    /* Resolve a decimal operand, an indexed 'a' argument, or the current 'p'/'t' value. */
+    void **scriptContext = data_02160c74;
+    u8 *arguments = (u8 *)scriptContext[0];
+    char *operand;
+    s32 value = 0;
+    s8 prefix;
+    operand = func_0210cd50(scriptContext);
+    prefix = *operand;
+    if (prefix >= '0' && prefix <= '9') {
+        return func_02018830(operand);
     }
-    switch (c) {
+    switch (prefix) {
     case 'a':
-        ret = *(s32 *)(base + func_02018830(s + 1) * 4 + 4);
+        value = *(s32 *)(arguments + func_02018830(operand + 1) * 4 + 4);
         break;
     case 'p':
-        ret = *(u8 *)(data_02160200 + 0x16c);
+        value = *(u8 *)(data_02160200 + 0x16c);
         break;
     case 't':
         if (data_021600ac != NULL) {
-            ret = *(u16 *)(data_021600ac + 0x396);
+            value = *(u16 *)(data_021600ac + 0x396);
         }
         break;
     default:
         return 0;
     }
-    return ret;
+    return value;
 }
 
