@@ -2,6 +2,23 @@
  * in new headers next to it. */
 #ifndef COMMON_H
 #define COMMON_H
+/* Geometry-engine command ports used for a translated/scaled textured quad. */
+#define GX_REG_MTX_PUSH 0x04000444
+#define GX_REG_MTX_POP 0x04000448
+#define GX_REG_MTX_SCALE 0x0400046c
+#define GX_REG_MTX_TRANSLATE 0x04000470
+#define GX_REG_COLOR 0x04000480
+#define GX_REG_TEXCOORD 0x04000488
+#define GX_REG_VERTEX_XY 0x04000490
+#define GX_REG_BEGIN 0x04000500
+#define GX_REG_END 0x04000504
+enum TexturedQuadConstant {
+    GX_PRIMITIVE_QUADS = 1, GX_FIXED_ONE = 0x1000,
+    QUAD_VERTEX_RIGHT_BOTTOM = 0x3c0003c0,
+    QUAD_VERTEX_RIGHT_TOP = 0x040003c0,
+    QUAD_VERTEX_LEFT_TOP = 0x04000040,
+    QUAD_VERTEX_LEFT_BOTTOM = 0x3c000040
+};
 /* A rendered list row references an entry and selects normal/disabled frame pairs. */
 enum UiListRowLayout {
     UI_LIST_ROW_CHILDREN = 0x30, UI_LIST_ROW_ENTRY_ID = 0x3a,
