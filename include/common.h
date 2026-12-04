@@ -2,6 +2,12 @@
  * in new headers next to it. */
 #ifndef COMMON_H
 #define COMMON_H
+/* Palette uploads select texture, main OBJ, or sub OBJ memory; word 1 marks extended palettes. */
+enum PaletteUploadLayout {
+    PALETTE_UPLOAD_TEXTURE = 0, PALETTE_UPLOAD_MAIN_OBJ = 1, PALETTE_UPLOAD_SUB_OBJ = 2,
+    PALETTE_RESOURCE_FORMAT_WORD = 0, PALETTE_RESOURCE_EXTENDED_WORD = 1,
+    PALETTE_RESOURCE_SIZE_WORD = 2, PALETTE_RESOURCE_DATA_WORD = 3
+};
 /* Query dispatch for a hexadecimal memory-file handle; unsupported queries return -1. */
 enum HexFileQueryLayout {
     HEX_FILE_BYTE_SIZE = 8,
