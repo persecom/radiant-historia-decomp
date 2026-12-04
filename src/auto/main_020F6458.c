@@ -22,41 +22,42 @@ extern void func_02012590(const char *, const char *, ...);
 extern char data_02152048[];
 extern void *func_0210cce4(s32);
 extern void func_02005e80(char *, char *, void *);
+/* Decode the current script token as an expression operator. */
 s32 func_020f6458(void) {
-    char buf[0x40] = { 0 };
-    func_02005e80(buf, data_02152048, func_0210cce4(0));
-    switch (buf[0]) {
+    char operatorText[0x40] = { 0 };
+    func_02005e80(operatorText, data_02152048, func_0210cce4(0));
+    switch (operatorText[0]) {
         case '!':
-            if (buf[1] == '=') {
-                return 0xc;
+            if (operatorText[1] == '=') {
+                return SCRIPT_OPERATOR_NOT_EQUAL;
             }
             break;
         case '%':
-            return 5;
+            return SCRIPT_OPERATOR_REMAINDER;
         case '&':
-            return 7;
+            return SCRIPT_OPERATOR_AND;
         case '*':
-            return 3;
+            return SCRIPT_OPERATOR_MULTIPLY;
         case '+':
-            return 1;
+            return SCRIPT_OPERATOR_ADD;
         case '-':
-            return 2;
+            return SCRIPT_OPERATOR_SUBTRACT;
         case '/':
-            return 4;
+            return SCRIPT_OPERATOR_DIVIDE;
         case '<':
-            return (buf[1] == '=') ? 0x10 : 0xf;
+            return (operatorText[1] == '=') ? SCRIPT_OPERATOR_LESS_EQUAL : SCRIPT_OPERATOR_LESS;
         case '=':
-            return (buf[1] == '=') ? 0xb : 6;
+            return (operatorText[1] == '=') ? SCRIPT_OPERATOR_EQUAL : SCRIPT_OPERATOR_ASSIGN;
         case '>':
-            return (buf[1] == '=') ? 0xe : 0xd;
+            return (operatorText[1] == '=') ? SCRIPT_OPERATOR_GREATER_EQUAL : SCRIPT_OPERATOR_GREATER;
         case '^':
-            return 9;
+            return SCRIPT_OPERATOR_XOR;
         case '|':
-            return 8;
+            return SCRIPT_OPERATOR_OR;
         case '~':
-            return 0xa;
+            return SCRIPT_OPERATOR_COMPLEMENT;
     }
-    return 0;
+    return SCRIPT_OPERATOR_NONE;
 }
 
 void func_020f6614(s32 *p, u32 op, s32 v) {
