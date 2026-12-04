@@ -2,6 +2,11 @@
  * in new headers next to it. */
 #ifndef COMMON_H
 #define COMMON_H
+/* RTC dates count years from 2000; weekday arithmetic uses a March-based month. */
+enum RtcCalendarConstants {
+    RTC_YEAR_EPOCH = 2000, RTC_YEAR_WORD = 0, RTC_MONTH_WORD = 1,
+    RTC_DAY_WORD = 2, RTC_MONTHS_PER_YEAR = 12, RTC_DAYS_PER_WEEK = 7
+};
 /* Six selection-dependent widths copied from the menu's read-only table. */
 typedef struct MenuSelectionWidths { short values[6]; } MenuSelectionWidths;
 enum MenuSelectionFrameLayout {
