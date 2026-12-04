@@ -126,23 +126,24 @@ extern void func_0210da14(void *);
 extern void func_0210dba0(void *);
 extern void func_0210db10(void *);
 void func_020df824(void) {
-    u16 i;
+    /* Free battle UI objects and buffers, unregister its tasks, and release its state. */
+    u16 bufferIndex;
 
     if (data_02160a74 == NULL) {
         return;
     }
-    while (*(void **)(data_02160a74 + 0x40) != NULL) {
-        u8 *node = *(u8 **)(data_02160a74 + 0x40);
-        linked_list_remove(data_02160a74 + 0x40, node);
-        if (*(void **)(node + 0x1c) != NULL) {
-            func_0210c5dc(*(void **)(node + 0x1c));
-            *(void **)(node + 0x1c) = NULL;
+    while (*(void **)(data_02160a74 + BATTLE_UI_OBJECT_LIST) != NULL) {
+        u8 *object = *(u8 **)(data_02160a74 + BATTLE_UI_OBJECT_LIST);
+        linked_list_remove(data_02160a74 + BATTLE_UI_OBJECT_LIST, object);
+        if (*(void **)(object + 0x1c) != NULL) {
+            func_0210c5dc(*(void **)(object + 0x1c));
+            *(void **)(object + 0x1c) = NULL;
         }
-        if (node != NULL) {
-            func_0210c5dc(node);
+        if (object != NULL) {
+            func_0210c5dc(object);
         }
     }
-    func_020df99c((void **)(data_02160a74 + 0x4c));
+    func_020df99c((void **)(data_02160a74 + BATTLE_UI_ENTRY_LIST));
     func_020e1c3c();
     func_020e1e80();
     if (*(void **)(data_02160a74 + 0xb8) != NULL) {
@@ -152,16 +153,16 @@ void func_020df824(void) {
         }
         *(void **)(data_02160a74 + 0xb8) = NULL;
     }
-    for (i = 0; i < 10; i++) {
-        if (*(void **)(data_02160a74 + i * 4 + 0x110) != NULL) {
-            func_0210c5dc(*(void **)(data_02160a74 + i * 4 + 0x110));
-            *(void **)(data_02160a74 + i * 4 + 0x110) = NULL;
+    for (bufferIndex = 0; bufferIndex < BATTLE_UI_AUX_RECORD_COUNT; bufferIndex++) {
+        if (*(void **)(data_02160a74 + bufferIndex * 4 + BATTLE_UI_AUX_RECORDS) != NULL) {
+            func_0210c5dc(*(void **)(data_02160a74 + bufferIndex * 4 + BATTLE_UI_AUX_RECORDS));
+            *(void **)(data_02160a74 + bufferIndex * 4 + BATTLE_UI_AUX_RECORDS) = NULL;
         }
-        *(void **)(data_02160a74 + i * 4 + 0x110) = NULL;
+        *(void **)(data_02160a74 + bufferIndex * 4 + BATTLE_UI_AUX_RECORDS) = NULL;
     }
     func_0210da14(data_02160a74);
-    func_0210dba0(data_02160a74 + 0x14);
-    func_0210db10(data_02160a74 + 0x28);
+    func_0210dba0(data_02160a74 + BATTLE_UI_DRAW_TASK);
+    func_0210db10(data_02160a74 + BATTLE_UI_GRID_DRAW_TASK);
     if (data_02160a74 != NULL) {
         func_0210c5dc(data_02160a74);
         data_02160a74 = NULL;
