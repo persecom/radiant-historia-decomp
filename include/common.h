@@ -1234,7 +1234,7 @@ enum MenuSelectedEntryLayout {
     MENU_ENTRY_SHOW_BANNER = 0x40, MENU_ENTRY_SHOW_EXTRA = 0x80,
     UI_QUAD_BODY_WORDS = 9
 };
-/* Camera-follow state stores an anchor position and an optional locked yaw. */
+/* Button prompt icons and labels occupy fixed-size texture atlas cells. */
 enum UiPromptTextureLayout {
     UI_PROMPT_ICON_TEXTURE = 0x3b, UI_PROMPT_LABEL_TEXTURE = 0x39,
     UI_PROMPT_FRAME_TEXTURE = 0x33, UI_PROMPT_LABELS_PER_COLUMN = 5,
