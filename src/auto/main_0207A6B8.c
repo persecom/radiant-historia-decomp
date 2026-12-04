@@ -161,44 +161,45 @@ void func_0207a8cc(void) {
     }
 }
 
-s32 func_0207ab34(s32 arg0) {
-u8 *node;
-u8 *obj;
-u8 *base=data_021600ac;
-obj=*(u8 **)(base+0x68);
+/* Queue a field interaction from button or touch input and select its directional indicator animation. */
+s32 func_0207ab34(s32 interaction) {
+u8 *indicator;
+u8 *actorOrIndicator;
+u8 *field=data_021600ac;
+actorOrIndicator=*(u8 **)(field+0x68);
 if(data_021626a8&1) {
-*(s32 *)(base+0x10)=8;
-*(s32 *)(base+0x370)=arg0;
-func_021167f0((u8 *)gFieldMgr+0x40,arg0);
-*(u32 *)(obj+0xac)|=0x2000000;
-node=*(u8 **)((u8 *)data_02160a80[0]+0x3c);
-while(node) {if(*(u32 *)(node+8)==0x32c9) goto found1;node=*(u8 **)(node+0x38);}
-node=0;
-found1:
-if(node) {
-s32 res=func_02079720(arg0);
-if(res==4) return 0;
-if(res==0 || res==2) func_020ea5d4(node,5); else func_020ea5d4(node,4);
+*(s32 *)(field+0x10)=8;
+*(s32 *)(field+0x370)=interaction;
+func_021167f0((u8 *)gFieldMgr+0x40,interaction);
+*(u32 *)(actorOrIndicator+0xac)|=0x2000000;
+indicator=*(u8 **)((u8 *)data_02160a80[0]+0x3c);
+while(indicator) {if(*(u32 *)(indicator+8)==0x32c9) goto buttonIndicatorFound;indicator=*(u8 **)(indicator+0x38);}
+indicator=0;
+buttonIndicatorFound:
+if(indicator) {
+s32 direction=func_02079720(interaction);
+if(direction==4) return 0;
+if(direction==0 || direction==2) func_020ea5d4(indicator,5); else func_020ea5d4(indicator,4);
 }
 return 1;
 }
 if(func_02052520()) {
-base[0x374]=0;
-*(s32 *)(base+0x10)=8;
-*(s32 *)(base+0x370)=arg0;
-func_021167f0((u8 *)gFieldMgr+0x40,arg0);
-*(u32 *)(obj+0xac)|=0x2000000;
-obj=*(u8 **)((u8 *)data_02160a80[0]+0x3c);
-while(obj) {if(*(u32 *)(obj+8)==0x32c9) goto found2;obj=*(u8 **)(obj+0x38);}
-obj=0;
-found2:
+field[0x374]=0;
+*(s32 *)(field+0x10)=8;
+*(s32 *)(field+0x370)=interaction;
+func_021167f0((u8 *)gFieldMgr+0x40,interaction);
+*(u32 *)(actorOrIndicator+0xac)|=0x2000000;
+actorOrIndicator=*(u8 **)((u8 *)data_02160a80[0]+0x3c);
+while(actorOrIndicator) {if(*(u32 *)(actorOrIndicator+8)==0x32c9) goto touchIndicatorFound;actorOrIndicator=*(u8 **)(actorOrIndicator+0x38);}
+actorOrIndicator=0;
+touchIndicatorFound:
 {
-s32 res=func_02079720(arg0);
-if(res==4) return 0;
-if(res==0 || res==2) func_020ea5d4(obj,5); else func_020ea5d4(obj,4);
+s32 direction=func_02079720(interaction);
+if(direction==4) return 0;
+if(direction==0 || direction==2) func_020ea5d4(actorOrIndicator,5); else func_020ea5d4(actorOrIndicator,4);
 }
-base[0x374]++;
-if(*(u16 *)(data_02162908+4)==0) base[0x374]=0;
+field[0x374]++;
+if(*(u16 *)(data_02162908+4)==0) field[0x374]=0;
 return 1;
 }
 return 0;
