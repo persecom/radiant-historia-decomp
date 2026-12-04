@@ -266,22 +266,23 @@ void func_02123074(u8 *arg0, void *arg1, u32 *arg2) {
     arg2[5] = v + w;
 }
 
-void func_021230d8(u8 *arg0, u8 *arg1, s32 arg2) {
-    u8 *ptr = *(u8 **)(arg1 + 8);
-    s32 frame = *(s32 *)(arg1 + 0);
-    s32 limit = *(u16 *)(ptr + 4) << 12;
-    u8 *r;
-    u8 idx;
+/* Sample a clamped texture-pattern frame and apply its texture and optional palette. */
+void func_021230d8(u8 *result, u8 *animation, s32 trackIndex) {
+    u8 *resource = *(u8 **)(animation + TEXTURE_PATTERN_ANIMATION_RESOURCE);
+    s32 frame = *(s32 *)(animation + TEXTURE_PATTERN_ANIMATION_FRAME);
+    s32 limit = *(u16 *)(resource + TEXTURE_PATTERN_FRAME_COUNT) << 12;
+    u8 *key;
+    u8 paletteIndex;
     if (frame >= limit) {
         frame = limit - 1;
     } else if (frame < 0) {
         frame = 0;
     }
-    r = func_02121090(ptr, (u16)arg2, (u16)(frame >> 12));
-    func_02122fa0(*(void **)(arg1 + 0x14), func_02121040(ptr, *(u8 *)(r + 2)), arg0);
-    idx = *(u8 *)(r + 3);
-    if (idx != 0xff) {
-        func_02123074(*(void **)(arg1 + 0x14), func_02121068(ptr, idx), arg0);
+    key = func_02121090(resource, (u16)trackIndex, (u16)(frame >> 12));
+    func_02122fa0(*(void **)(animation + TEXTURE_PATTERN_ANIMATION_TEXTURE_RESOURCE), func_02121040(resource, *(u8 *)(key + TEXTURE_PATTERN_KEY_TEXTURE)), result);
+    paletteIndex = *(u8 *)(key + TEXTURE_PATTERN_KEY_PALETTE);
+    if (paletteIndex != TEXTURE_PATTERN_NO_PALETTE) {
+        func_02123074(*(void **)(animation + TEXTURE_PATTERN_ANIMATION_TEXTURE_RESOURCE), func_02121068(resource, paletteIndex), result);
     }
 }
 
