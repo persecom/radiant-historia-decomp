@@ -422,35 +422,36 @@ void func_020f07b0(Unk_Vec3_020f07b0 arg0, u32 arg1, u16 arg2) {
     func_021167f0(data_02160af0 + 0x70, r3);
 }
 
-void func_020f0898(Unk_Vec3_020f07b0 arg0, u32 arg1, u16 arg2) {
-    u8 *r12 = NULL;
-    u8 *node = *(u8 **)(data_02160af0 + 0x64);
-    u8 *r4;
+/* Find a loaded scene model by resource ID and append an instance at the requested position. */
+void func_020f0898(Unk_Vec3_020f07b0 position, u32 resourceId, u16 instanceId) {
+    u8 *instance = NULL;
+    u8 *resourceNode = *(u8 **)(data_02160af0 + SCENE_MODEL_RESOURCE_LIST);
+    u8 *resource;
 
-    while (node != NULL) {
-        if (*(u16 *)(*(u8 **)node + 0x1b8) == arg1) {
+    while (resourceNode != NULL) {
+        if (*(u16 *)(*(u8 **)resourceNode + SCENE_MODEL_RESOURCE_ID) == resourceId) {
             break;
         }
-        node = *(u8 **)(node + 0x4c);
+        resourceNode = *(u8 **)(resourceNode + SCENE_MODEL_RESOURCE_NEXT);
     }
 
-    if (node == NULL) {
+    if (resourceNode == NULL) {
         return;
     }
 
-    r4 = *(u8 **)node;
-    if (arg1 > 0x2710 && arg1 < 0x2af7) {
-        r12 = func_0210c594(0x58, data_02155c3c);
-        *(Unk_Vec3_020f07b0 *)(r12 + 4) = arg0;
-        *(u32 *)(r12 + 0x2c) = arg2;
-        if (*(u32 *)(r4 + 0xfc) != 0) {
-            *(u32 *)(r12 + 0x18) = 1;
+    resource = *(u8 **)resourceNode;
+    if (resourceId > SCENE_MODEL_INSTANCE_RESOURCE_MIN_EXCLUSIVE && resourceId < SCENE_MODEL_INSTANCE_RESOURCE_MAX_EXCLUSIVE) {
+        instance = func_0210c594(SCENE_MODEL_INSTANCE_BYTES, data_02155c3c);
+        *(Unk_Vec3_020f07b0 *)(instance + SCENE_MODEL_INSTANCE_POSITION) = position;
+        *(u32 *)(instance + SCENE_MODEL_INSTANCE_ID) = instanceId;
+        if (*(u32 *)(resource + SCENE_MODEL_RESOURCE_FIELD_FC) != 0) {
+            *(u32 *)(instance + SCENE_MODEL_INSTANCE_FIELD_18) = 1;
         }
-        if (*(u32 *)(r4 + 0x100) != 0) {
-            *(u32 *)(r12 + 0x1c) = 1;
+        if (*(u32 *)(resource + SCENE_MODEL_RESOURCE_FIELD_100) != 0) {
+            *(u32 *)(instance + SCENE_MODEL_INSTANCE_FIELD_1C) = 1;
         }
-        *(u8 **)r12 = r4;
+        *(u8 **)instance = resource;
     }
-    func_021167f0(data_02160af0 + 0x70, r12);
+    func_021167f0(data_02160af0 + SCENE_MODEL_INSTANCE_LIST, instance);
 }
 
