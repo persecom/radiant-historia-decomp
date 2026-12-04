@@ -1,6 +1,7 @@
 /* 17 functions from 0x02045E60 to 0x02046E30 (main), found by ds-decomp. */
 #include "common.h"
 #include "field_save_snapshot.h"
+#include "quad_renderer.h"
 extern u8 *data_0216020c, *data_02160aec;
 extern u16 data_02162908[];
 extern u32 data_0216281c;
@@ -53,30 +54,31 @@ extern void func_0204690c(u32, s32);
 extern void func_020a2534(void);
 #pragma optimization_level 3
 
+/* Animate the field letterbox bars, then update and draw the screen fade. */
 void func_02046238(void) {
-    if (data_021600ac[0x334] == 1 || data_021600ac[0x335] != 0) {
-        Unk14 buf = data_0213f2e4;
-        if (data_021600ac[0x334] != 0) {
-            data_021600ac[0x335]++;
-            if (data_021600ac[0x335] > 8) {
-                data_021600ac[0x335] = 8;
+    if (data_021600ac[FIELD_LETTERBOX_ENABLED] == 1 || data_021600ac[FIELD_LETTERBOX_STEP] != 0) {
+        Unk14 bar = data_0213f2e4;
+        if (data_021600ac[FIELD_LETTERBOX_ENABLED] != 0) {
+            data_021600ac[FIELD_LETTERBOX_STEP]++;
+            if (data_021600ac[FIELD_LETTERBOX_STEP] > 8) {
+                data_021600ac[FIELD_LETTERBOX_STEP] = 8;
             }
         } else {
-            data_021600ac[0x335]--;
+            data_021600ac[FIELD_LETTERBOX_STEP]--;
         }
-        *(volatile u32 *)0x040004a4 = 0x1f0080;
-        buf.unk[4] = 0x100;
-        buf.unk[6] = 0;
-        buf.unk[1] = 0;
-        buf.unk[5] = 0x10;
-        buf.unk[2] = data_021600ac[0x335] * 2 - 0x10;
-        func_021099f8(&buf);
-        buf.unk[1] = 0;
-        buf.unk[2] = 0xc0 - data_021600ac[0x335] * 2;
-        func_021099f8(&buf);
+        *(volatile u32 *)QUAD_GX_POLYGON_ATTR = FIELD_LETTERBOX_POLYGON_ATTR;
+        bar.unk[SOLID_QUAD_WIDTH] = 0x100;
+        bar.unk[SOLID_QUAD_COLOR] = 0;
+        bar.unk[SOLID_QUAD_X] = 0;
+        bar.unk[SOLID_QUAD_HEIGHT] = 0x10;
+        bar.unk[SOLID_QUAD_Y] = data_021600ac[FIELD_LETTERBOX_STEP] * 2 - 0x10;
+        func_021099f8(&bar);
+        bar.unk[SOLID_QUAD_X] = 0;
+        bar.unk[SOLID_QUAD_Y] = 0xc0 - data_021600ac[FIELD_LETTERBOX_STEP] * 2;
+        func_021099f8(&bar);
     }
     func_020469ac();
-    func_0204690c(*(u16 *)(data_021600b8 + 0x1a), data_021600b8[0x18]);
+    func_0204690c(*(u16 *)(data_021600b8 + FIELD_OVERLAY_FADE_ALPHA), data_021600b8[FIELD_OVERLAY_FADE_ENABLED]);
     func_020a2534();
 }
 
