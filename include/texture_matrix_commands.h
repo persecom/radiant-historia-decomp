@@ -12,4 +12,15 @@ enum TextureMatrixCommand {
 };
 enum TextureMatrixMode { TEXMTX_MODE_POSITION_VECTOR = 2, TEXMTX_MODE_TEXTURE = 3 };
 
+/* Material texture SRT flags and the extra output coordinate scales. */
+enum MaterialTextureMatrixLayout {
+    MATERIAL_TEXMTX_VARIANT_MASK = 7,
+    MATERIAL_TEXMTX_LOAD = 8,
+    MATERIAL_TEXMTX_OUTPUT_SCALE_S = 0x30,
+    MATERIAL_TEXMTX_OUTPUT_SCALE_T = 0x34,
+    MATERIAL_TEXMTX_ONE = 0x1000,
+    MATERIAL_TEXMTX_PACKET_WORDS = 19,
+    MATERIAL_TEXMTX_PARAMETER_WORDS = 18
+};
+
 #endif
