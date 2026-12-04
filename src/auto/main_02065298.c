@@ -158,34 +158,35 @@ extern s32 func_02092ab0(void *, s32);
 extern s32 func_02092994(void *, s32);
 extern void func_02109444(void *);
 extern void func_021093b0(void *);
-u16 func_02065884(u8 *arg0, s32 arg1) {
-    char buf[0x40];
-    void *r6;
-    s32 i;
-    s32 ret;
-    s32 v;
+/* Read the graphic field for the requested user trick ID and variant. */
+u16 func_02065884(u8 *trickId, s32 variant) {
+    char csvPath[BATTLE_TRICK_CSV_PATH_BYTES];
+    void *csv;
+    s32 fieldIndex;
+    s32 graphic;
+    s32 rowVariant;
 
-    func_02005e80(buf, data_02146690);
-    r6 = func_021092d8(buf);
-    if (func_02092ab0(r6, (s32)arg0) != -1) {
-        v = func_02092994(r6, 0);
-        if (v != arg1) {
+    func_02005e80(csvPath, data_02146690);
+    csv = func_021092d8(csvPath);
+    if (func_02092ab0(csv, (s32)trickId) != -1) {
+        rowVariant = func_02092994(csv, 0);
+        if (rowVariant != variant) {
             do {
-                func_02109444(r6);
-                if (func_02092ab0(r6, (s32)arg0) == -1) {
+                func_02109444(csv);
+                if (func_02092ab0(csv, (s32)trickId) == -1) {
                     return 0;
                 }
-                v = func_02092994(r6, 0);
-            } while (v != arg1);
+                rowVariant = func_02092994(csv, 0);
+            } while (rowVariant != variant);
         }
-        for (i = 0; i < 0x13; i++) {
-            ret = func_02092994(r6, 0);
+        for (fieldIndex = 0; fieldIndex < USER_TRICK_GRAPHIC_FIELD_COUNT; fieldIndex++) {
+            graphic = func_02092994(csv, 0);
         }
     }
-    if (r6 != NULL) {
-        func_021093b0(r6);
+    if (csv != NULL) {
+        func_021093b0(csv);
     }
-    return (u16)ret;
+    return (u16)graphic;
 }
 
 extern char data_021466ac[];
