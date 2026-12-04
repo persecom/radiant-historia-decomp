@@ -401,20 +401,21 @@ void func_020b92b0(void) {
     func_020c8488(ui_child_list_get(*(void **)(data_021601ec + 0x48), 11));
 }
 
+/* Clear bit 0 on the two item-menu children and start their slide at 250 pixels in Q12. */
 void func_020b92d4(void) {
-    u16 vals[2];
-    u16 *dst = vals;
-    u16 i;
-    u8 *obj;
-    u8 *root = data_021601ec;
-    s32 flag = 0;
-    vals[0] = data_02143904[0];
-    vals[1] = data_02143904[1];
-    for (i = 0; i < 2; i++) {
-        obj = ui_child_list_get(*(void **)(root + 0x4c), dst[i]);
-        func_020c738c(obj, flag, 1);
+    u16 childIds[2];
+    u16 *childIdList = childIds;
+    u16 childIndex;
+    u8 *widget;
+    u8 *menu = data_021601ec;
+    s32 clearedFlags = 0;
+    childIds[0] = data_02143904[0];
+    childIds[1] = data_02143904[1];
+    for (childIndex = 0; childIndex < 2; childIndex++) {
+        widget = ui_child_list_get(*(void **)(menu + ITEM_MENU_CHILDREN), childIdList[childIndex]);
+        func_020c738c(widget, clearedFlags, 1);
     }
-    *(u32 *)(root + 0x5c) = 0xfa000;
+    *(u32 *)(menu + ITEM_MENU_SLIDE_OFFSET) = 0xfa000;
 }
 
 void func_020b9350(void) {
