@@ -13,47 +13,48 @@ typedef struct Mtx9 {
 } Mtx9;
 
 extern void func_02000cd8(void *, void *, u32, u32, u32);
-void func_02000f44(const Mtx33 *a, const Mtx33 *b, Mtx33 *out)
+/* Concatenate Q20.12 3 by 3 matrices, allowing either input to be the destination. */
+void func_02000f44(const Mtx33 *left, const Mtx33 *right, Mtx33 *destination)
 {
-  Mtx33 tmp;
-  Mtx33 *dst = out;
-  s32 *new_var;
-  s32 x;
-  s32 y;
-  s32 z;
-  s32 t;
-  s32 t2;
-  if (out == b)
+  Mtx33 in_place_result;
+  Mtx33 *result = destination;
+  s32 *left_elements;
+  s32 row_x;
+  s32 row_y;
+  s32 row_z;
+  s32 pending_element;
+  s32 next_element;
+  if (destination == right)
   {
-    dst = &tmp;
+    result = &in_place_result;
   }
-  x = a->v[0];
-  y = a->v[1];
-  z = a->v[2];
-  dst->v[0] = (((((s64) x) * b->v[0]) + (((s64) y) * b->v[3])) + (((s64) z) * b->v[6])) >> 12;
-  dst->v[1] = (((((s64) x) * b->v[1]) + (((s64) y) * b->v[4])) + (((s64) z) * b->v[7])) >> 12;
-  t = (((((s64) x) * b->v[2]) + (((s64) y) * b->v[5])) + (((s64) z) * b->v[8])) >> 12;
-  x = a->v[3];
-  y = a->v[4];
-  z = a->v[5];
-  t2 = (((((s64) x) * b->v[2]) + (((s64) y) * b->v[5])) + (((s64) z) * b->v[8])) >> 12;
-  dst->v[2] = t;
-  dst->v[5] = t2;
-  dst->v[4] = (((((s64) x) * b->v[1]) + (((s64) y) * b->v[4])) + (((s64) z) * b->v[7])) >> 12;
-  z = (((((s64) x) * b->v[0]) + (((s64) y) * b->v[3])) + (((s64) z) * b->v[6])) >> 12;
-  t = z;
-  x = a->v[6];
-  y = a->v[7];
-  new_var = a->v;
-  z = new_var[8];
-  t2 = (((((s64) x) * b->v[0]) + (((s64) y) * b->v[3])) + (((s64) z) * b->v[6])) >> 12;
-  dst->v[3] = t;
-  dst->v[6] = t2;
-  dst->v[7] = (((((s64) x) * b->v[1]) + (((s64) y) * b->v[4])) + (((s64) z) * b->v[7])) >> 12;
-  dst->v[8] = (((((s64) x) * b->v[2]) + (((s64) y) * b->v[5])) + (((s64) z) * b->v[8])) >> 12;
-  if (dst == (&tmp))
+  row_x = left->v[0];
+  row_y = left->v[1];
+  row_z = left->v[2];
+  result->v[0] = (((((s64) row_x) * right->v[0]) + (((s64) row_y) * right->v[3])) + (((s64) row_z) * right->v[6])) >> FX_MATRIX_FRACTION_BITS;
+  result->v[1] = (((((s64) row_x) * right->v[1]) + (((s64) row_y) * right->v[4])) + (((s64) row_z) * right->v[7])) >> FX_MATRIX_FRACTION_BITS;
+  pending_element = (((((s64) row_x) * right->v[2]) + (((s64) row_y) * right->v[5])) + (((s64) row_z) * right->v[8])) >> FX_MATRIX_FRACTION_BITS;
+  row_x = left->v[3];
+  row_y = left->v[4];
+  row_z = left->v[5];
+  next_element = (((((s64) row_x) * right->v[2]) + (((s64) row_y) * right->v[5])) + (((s64) row_z) * right->v[8])) >> FX_MATRIX_FRACTION_BITS;
+  result->v[2] = pending_element;
+  result->v[5] = next_element;
+  result->v[4] = (((((s64) row_x) * right->v[1]) + (((s64) row_y) * right->v[4])) + (((s64) row_z) * right->v[7])) >> FX_MATRIX_FRACTION_BITS;
+  row_z = (((((s64) row_x) * right->v[0]) + (((s64) row_y) * right->v[3])) + (((s64) row_z) * right->v[6])) >> FX_MATRIX_FRACTION_BITS;
+  pending_element = row_z;
+  row_x = left->v[6];
+  row_y = left->v[7];
+  left_elements = left->v;
+  row_z = left_elements[8];
+  next_element = (((((s64) row_x) * right->v[0]) + (((s64) row_y) * right->v[3])) + (((s64) row_z) * right->v[6])) >> FX_MATRIX_FRACTION_BITS;
+  result->v[3] = pending_element;
+  result->v[6] = next_element;
+  result->v[7] = (((((s64) row_x) * right->v[1]) + (((s64) row_y) * right->v[4])) + (((s64) row_z) * right->v[7])) >> FX_MATRIX_FRACTION_BITS;
+  result->v[8] = (((((s64) row_x) * right->v[2]) + (((s64) row_y) * right->v[5])) + (((s64) row_z) * right->v[8])) >> FX_MATRIX_FRACTION_BITS;
+  if (result == (&in_place_result))
   {
-    *out = tmp;
+    *destination = in_place_result;
   }
 }
 
