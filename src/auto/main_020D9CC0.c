@@ -1,5 +1,6 @@
 /* 22 functions from 0x020D8E5C to 0x020D9E48 (main), found by ds-decomp. */
 #include "common.h"
+#include "camera_motion.h"
 
 extern u16 gCameraYaw;
 extern u16 data_02151fca;
@@ -59,29 +60,30 @@ void func_020d9cc0(void *arg0) {
     }
 }
 
-void func_020d9d10(u32 arg0, s16 arg1, s16 arg2) {
-    u8 *p = data_02160258;
-    *(s16 *)(p + 0x78) = 0;
-    switch (arg0) {
-        case 0:
-            *(s16 *)(p + 0x76) = arg1;
+/* Set, extend, stop, or continuously run camera shake with optional fixed amplitude. */
+void func_020d9d10(u32 operation, s16 frames, s16 amplitude) {
+    u8 *camera = data_02160258;
+    *(s16 *)(camera + CAMERA_SHAKE_AMPLITUDE) = 0;
+    switch (operation) {
+        case CAMERA_SHAKE_SET:
+            *(s16 *)(camera + CAMERA_SHAKE_TIMER) = frames;
             break;
-        case 1:
-            *(s16 *)(p + 0x76) += arg1;
-            if (*(s16 *)(p + 0x76) > 0x1e) {
-                *(s16 *)(p + 0x76) = 0x1e;
+        case CAMERA_SHAKE_EXTEND:
+            *(s16 *)(camera + CAMERA_SHAKE_TIMER) += frames;
+            if (*(s16 *)(camera + CAMERA_SHAKE_TIMER) > CAMERA_SHAKE_MAX_FRAMES) {
+                *(s16 *)(camera + CAMERA_SHAKE_TIMER) = CAMERA_SHAKE_MAX_FRAMES;
             }
             break;
-        case 2:
-            *(s16 *)(p + 0x76) = 0;
+        case CAMERA_SHAKE_STOP:
+            *(s16 *)(camera + CAMERA_SHAKE_TIMER) = 0;
             break;
-        case 3:
-            *(s16 *)(p + 0x76) = -1;
-            *(s16 *)(p + 0x78) = arg2;
+        case CAMERA_SHAKE_START_CONTINUOUS:
+            *(s16 *)(camera + CAMERA_SHAKE_TIMER) = CAMERA_SHAKE_CONTINUOUS;
+            *(s16 *)(camera + CAMERA_SHAKE_AMPLITUDE) = amplitude;
             break;
     }
-    if (arg2 == 0) {
-        *(s16 *)(p + 0x78) = *(s16 *)(p + 0x76);
+    if (amplitude == 0) {
+        *(s16 *)(camera + CAMERA_SHAKE_AMPLITUDE) = *(s16 *)(camera + CAMERA_SHAKE_TIMER);
     }
 }
 
