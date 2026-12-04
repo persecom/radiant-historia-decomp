@@ -176,34 +176,35 @@ u32 func_02005ecc(void) {
     return ++data_0215cde4[6];
 }
 
-void func_02005ee4(void **arg0, u8 *arg1) {
-    u8 *node = (u8 *)arg0[0];
-    while (node != NULL && *(u32 *)(node + 0x70) <= *(u32 *)(arg1 + 0x70)) {
-        if (node == arg1) {
+/* Insert a thread into a wait queue in ascending priority order, preserving equal-priority order. */
+void func_02005ee4(void **queue, u8 *thread) {
+    u8 *node = (u8 *)queue[THREAD_QUEUE_HEAD];
+    while (node != NULL && *(u32 *)(node + THREAD_WAIT_PRIORITY) <= *(u32 *)(thread + THREAD_WAIT_PRIORITY)) {
+        if (node == thread) {
             return;
         }
-        node = *(u8 **)(node + 0x80);
+        node = *(u8 **)(node + THREAD_WAIT_NEXT);
     }
     if (node == NULL) {
-        u8 *tail = (u8 *)arg0[1];
+        u8 *tail = (u8 *)queue[THREAD_QUEUE_TAIL];
         if (tail == NULL) {
-            arg0[0] = arg1;
+            queue[THREAD_QUEUE_HEAD] = thread;
         } else {
-            *(u8 **)(tail + 0x80) = arg1;
+            *(u8 **)(tail + THREAD_WAIT_NEXT) = thread;
         }
-        *(u8 **)(arg1 + 0x7c) = tail;
-        *(u8 **)(arg1 + 0x80) = NULL;
-        arg0[1] = arg1;
+        *(u8 **)(thread + THREAD_WAIT_PREVIOUS) = tail;
+        *(u8 **)(thread + THREAD_WAIT_NEXT) = NULL;
+        queue[THREAD_QUEUE_TAIL] = thread;
     } else {
-        u8 *prev = *(u8 **)(node + 0x7c);
-        if (prev == NULL) {
-            arg0[0] = arg1;
+        u8 *previous = *(u8 **)(node + THREAD_WAIT_PREVIOUS);
+        if (previous == NULL) {
+            queue[THREAD_QUEUE_HEAD] = thread;
         } else {
-            *(u8 **)(prev + 0x80) = arg1;
+            *(u8 **)(previous + THREAD_WAIT_NEXT) = thread;
         }
-        *(u8 **)(arg1 + 0x7c) = prev;
-        *(u8 **)(arg1 + 0x80) = node;
-        *(u8 **)(node + 0x7c) = arg1;
+        *(u8 **)(thread + THREAD_WAIT_PREVIOUS) = previous;
+        *(u8 **)(thread + THREAD_WAIT_NEXT) = node;
+        *(u8 **)(node + THREAD_WAIT_PREVIOUS) = thread;
     }
 }
 
