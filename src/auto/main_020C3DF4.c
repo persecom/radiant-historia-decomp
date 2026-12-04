@@ -220,26 +220,27 @@ void func_020c3fa0(u8 *menu) {
 }
 
 void func_020c4454(void) {
-data_02155984=data_0216242c;
-func_02107c70(data_0216242c);
-func_02107cb8(0x165,0xff0,0x1555,0x64000,0x800000);
-*(s32 *)(data_02155984+0x20)=0;
-*(s32 *)(data_02155984+0x24)=0x15a000;
-*(s32 *)(data_02155984+0x28)=0;
-*(s32 *)(data_02155984+0x14)=0;
-*(s32 *)(data_02155984+0x18)=0x15a000;
-*(s32 *)(data_02155984+0x1c)=-0x3e8000;
-func_02009008(data_02162360,data_0216013c+0x94,0xcc);
-data_02155984=data_02162360;
-func_02107c70(data_02162360);
-func_02107cb8(0x165,0xff0,0x1555,0x64000,0x800000);
-*(s32 *)(data_02155984+0x20)=0;
-*(s32 *)(data_02155984+0x24)=0;
-*(s32 *)(data_02155984+0x28)=0;
-*(s32 *)(data_02155984+0x14)=0;
-*(s32 *)(data_02155984+0x18)=0x190000;
-*(s32 *)(data_02155984+0x1c)=0x3e8000;
-func_02009008(data_02162360,data_0216013c+0x160,0xcc);
+    /* Initialize the two default menu camera views and save their state. */
+    data_02155984 = data_0216242c;
+    func_02107c70(data_0216242c);
+    Camera_SetProjection(0x165, 0xff0, 0x1555, 0x64000, 0x800000);
+    *(s32 *)(data_02155984 + CAMERA_VIEW_TARGET) = 0;
+    *(s32 *)(data_02155984 + CAMERA_VIEW_TARGET + 4) = 0x15a000;
+    *(s32 *)(data_02155984 + CAMERA_VIEW_TARGET + 8) = 0;
+    *(s32 *)(data_02155984 + CAMERA_VIEW_POSITION) = 0;
+    *(s32 *)(data_02155984 + CAMERA_VIEW_POSITION + 4) = 0x15a000;
+    *(s32 *)(data_02155984 + CAMERA_VIEW_POSITION + 8) = -0x3e8000;
+    func_02009008(data_02162360, data_0216013c + MENU_CAMERA_FIRST_BACKUP, MENU_CAMERA_VIEW_SIZE);
+    data_02155984 = data_02162360;
+    func_02107c70(data_02162360);
+    Camera_SetProjection(0x165, 0xff0, 0x1555, 0x64000, 0x800000);
+    *(s32 *)(data_02155984 + CAMERA_VIEW_TARGET) = 0;
+    *(s32 *)(data_02155984 + CAMERA_VIEW_TARGET + 4) = 0;
+    *(s32 *)(data_02155984 + CAMERA_VIEW_TARGET + 8) = 0;
+    *(s32 *)(data_02155984 + CAMERA_VIEW_POSITION) = 0;
+    *(s32 *)(data_02155984 + CAMERA_VIEW_POSITION + 4) = 0x190000;
+    *(s32 *)(data_02155984 + CAMERA_VIEW_POSITION + 8) = 0x3e8000;
+    func_02009008(data_02162360, data_0216013c + MENU_CAMERA_SECOND_BACKUP, MENU_CAMERA_VIEW_SIZE);
 }
 
 void func_020c4574(void) {
