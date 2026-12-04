@@ -833,6 +833,16 @@ enum DoubleScaleConstants {
 /* Magnitude high-word cutoff for trigonometric arguments within pi/4. */
 #define DBL_TRIG_PI_OVER_4_HIGH_WORD 0x3fe921fb
 
+/* Memory-backed stream tracks logical blocks separately from byte transfer counts. */
+enum MemoryBlockStreamLayout {
+    MEMORY_STREAM_STATUS = 1, MEMORY_STREAM_BLOCK_SIZE = 4,
+    MEMORY_STREAM_BLOCK_COUNT = 0xc, MEMORY_STREAM_POSITION = 0x10,
+    MEMORY_STREAM_BYTES_READ = 0x14, MEMORY_STREAM_REQUEST_BLOCKS = 0x18,
+    MEMORY_STREAM_DESCRIPTOR = 0x1c, MEMORY_STREAM_BYTE_OFFSET = 0x30,
+    MEMORY_STREAM_BYTE_COUNT = 0x34,
+    MEMORY_STREAM_READY = 1, MEMORY_STREAM_BUSY = 2
+};
+
 /* Callback nodes and owned buffers in the two-screen menu controller. */
 enum MenuScreenControllerLayout {
     MENU_SCREEN_CONTROLLER_SIZE = 0x50,
