@@ -244,31 +244,32 @@ void func_02085f50(void) {
 extern void func_02080d30(void);
 extern void func_0210c5dc(void *);
 extern void func_02089a98(void);
+/* Release party-menu resources and state, then reset its drawing entries. */
 void func_02086030(void) {
-    u16 i;
-    void *z = NULL;
-    G_02085f50 **p;
+    u16 resourceIndex;
+    void *nullResource = NULL;
+    PartyTrickMenuResourcePrefix **menuState;
     func_02080d30();
-    p = &data_0216010c;
-    if ((*p)->field_58 != NULL && *(void **)(*p)->field_58 != NULL) {
-        func_020a9544((*p)->field_58);
-        (*p)->field_58 = z;
+    menuState = &data_0216010c;
+    if ((*menuState)->field_58 != NULL && *(void **)(*menuState)->field_58 != NULL) {
+        func_020a9544((*menuState)->field_58);
+        (*menuState)->field_58 = nullResource;
     }
-    for (i = 0; i < 2; i++) {
-        void **v = *(void ***)((u8 *)(*p) + 0x48 + i * 4);
-        if (v != NULL && *v != NULL) {
-            func_020a9544(v);
-            *(void **)((u8 *)(*p) + 0x48 + i * 4) = z;
+    for (resourceIndex = 0; resourceIndex < 2; resourceIndex++) {
+        void **resource = *(void ***)((u8 *)(*menuState) + 0x48 + resourceIndex * 4);
+        if (resource != NULL && *resource != NULL) {
+            func_020a9544(resource);
+            *(void **)((u8 *)(*menuState) + 0x48 + resourceIndex * 4) = nullResource;
         }
     }
-    if ((*p)->field_44 != NULL) {
-        if ((*p)->field_44 != NULL) {
-            func_0210c5dc((*p)->field_44);
-            (*p)->field_44 = z;
+    if ((*menuState)->field_44 != NULL) {
+        if ((*menuState)->field_44 != NULL) {
+            func_0210c5dc((*menuState)->field_44);
+            (*menuState)->field_44 = nullResource;
         }
-        (*p)->field_44 = z;
+        (*menuState)->field_44 = nullResource;
     }
-    (*p)->pad[0x3f] = (u8)(u32)z;
+    (*menuState)->pad[0x3f] = (u8)(u32)nullResource;
     func_02089a98();
 }
 
