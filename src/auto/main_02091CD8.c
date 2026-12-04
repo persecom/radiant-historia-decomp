@@ -147,41 +147,42 @@ void func_02092190(void) {
 }
 
 #pragma opt_propagation off
-void func_02092194(s32 id, s32 x, s32 y, s32 w, s16 h, s16 tw, s16 th, s16 z, s32 edge, s16 mid) {
-    Unk_02092194 buf = data_02140f2c;
-    s32 t;
-    func_020a3bbc(id);
-    buf.data[8] = edge;
-    buf.data[2] = 0;
-    buf.data[1] = 0;
-    buf.data[3] = buf.data[8];
-    buf.data[4] = th;
-    buf.data[9] = h;
-    buf.data[5] = x;
-    buf.data[6] = y;
-    buf.data[7] = z;
-    func_021098ac(&buf);
-    buf.data[1] = mid;
-    t = -2 * edge;
-    buf.data[8] = t + w;
-    buf.data[2] = 0;
-    buf.data[3] = edge;
-    buf.data[4] = th;
-    buf.data[9] = h;
-    buf.data[5] = x + edge;
-    buf.data[6] = y;
-    buf.data[7] = z;
-    func_021098ac(&buf);
-    buf.data[8] = edge;
-    buf.data[2] = 0;
-    buf.data[1] = (s16)tw - edge;
-    buf.data[3] = buf.data[8];
-    buf.data[4] = th;
-    buf.data[9] = h;
-    buf.data[5] = x + w - edge;
-    buf.data[6] = y;
-    buf.data[7] = z;
-    func_021098ac(&buf);
+void func_02092194(s32 textureId, s32 x, s32 y, s32 width, s16 height, s16 textureWidth, s16 textureHeight, s16 z, s32 borderWidth, s16 centerSourceX) {
+    /* Draw a horizontally stretched panel from left, center, and right atlas slices. */
+    TexturedQuadCommand quad = data_02140f2c;
+    s32 borderAdjustment;
+    func_020a3bbc(textureId);
+    quad.data[QUAD_WIDTH] = borderWidth;
+    quad.data[QUAD_SOURCE_Y] = 0;
+    quad.data[QUAD_SOURCE_X] = 0;
+    quad.data[QUAD_SOURCE_WIDTH] = quad.data[QUAD_WIDTH];
+    quad.data[QUAD_SOURCE_HEIGHT] = textureHeight;
+    quad.data[QUAD_HEIGHT] = height;
+    quad.data[QUAD_X] = x;
+    quad.data[QUAD_Y] = y;
+    quad.data[QUAD_Z] = z;
+    func_021098ac(&quad);
+    quad.data[QUAD_SOURCE_X] = centerSourceX;
+    borderAdjustment = -2 * borderWidth;
+    quad.data[QUAD_WIDTH] = borderAdjustment + width;
+    quad.data[QUAD_SOURCE_Y] = 0;
+    quad.data[QUAD_SOURCE_WIDTH] = borderWidth;
+    quad.data[QUAD_SOURCE_HEIGHT] = textureHeight;
+    quad.data[QUAD_HEIGHT] = height;
+    quad.data[QUAD_X] = x + borderWidth;
+    quad.data[QUAD_Y] = y;
+    quad.data[QUAD_Z] = z;
+    func_021098ac(&quad);
+    quad.data[QUAD_WIDTH] = borderWidth;
+    quad.data[QUAD_SOURCE_Y] = 0;
+    quad.data[QUAD_SOURCE_X] = (s16)textureWidth - borderWidth;
+    quad.data[QUAD_SOURCE_WIDTH] = quad.data[QUAD_WIDTH];
+    quad.data[QUAD_SOURCE_HEIGHT] = textureHeight;
+    quad.data[QUAD_HEIGHT] = height;
+    quad.data[QUAD_X] = x + width - borderWidth;
+    quad.data[QUAD_Y] = y;
+    quad.data[QUAD_Z] = z;
+    func_021098ac(&quad);
 }
 #pragma opt_propagation reset
 void func_020922bc(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s16 arg4, s16 arg5, s16 arg6, s16 arg7) {
