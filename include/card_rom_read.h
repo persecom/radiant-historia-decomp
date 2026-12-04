@@ -15,6 +15,11 @@ enum CardRomReadOffset {
     CARD_ROM_TRANSFERRED = 0x28
 };
 /* CARD_Init creates one worker with its stack embedded before the callback fields. */
+/* These two configuration words have not yet been identified. */
+#define CARD_COMMON_UNK_0C 0xc
+#define CARD_COMMON_UNK_10 0x10
+#define CARD_INITIAL_UNK_0C 0x400
+#define CARD_INITIAL_UNK_10 0x2400
 enum CardInitLayout {
     CARD_COMMON_FLAGS = 4, CARD_COMMON_PRIORITY = 8,
     CARD_COMMON_THREAD = 0x28, CARD_COMMON_STACK_TOP = 0x4e8,
