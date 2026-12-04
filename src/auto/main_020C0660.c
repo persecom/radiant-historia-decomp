@@ -254,19 +254,20 @@ void func_020c0d68(void) {
     }
 }
 
+/* Instantiate the queued actors at the origin and initialize their distance factor and animation. */
 void func_020c0d98(void) {
-    u8 *p = *(u8 **)((u8 *)&data_02160218 + 4);
-    u8 *q = *(u8 **)(p + 4);
-    while (q != NULL) {
-        u8 *obj = func_020dce1c(*(u16 *)q, 0, 0);
-        *(u16 *)(obj + 0x90) = 0x100;
-        *(u16 *)(obj + 0x92) = 0;
-        *(u32 *)(obj + 0x0) = 0;
-        *(u32 *)(obj + 0x8) = 0;
-        *(u32 *)(obj + 0x4) = 0;
-        func_020dde88(obj);
-        actor_set_anim_state(obj, 0, 0);
-        q = *(u8 **)(q + 8);
+    u8 *actorQueue = *(u8 **)((u8 *)&data_02160218 + 4);
+    u8 *entry = *(u8 **)(actorQueue + 4);
+    while (entry != NULL) {
+        u8 *actor = func_020dce1c(*(u16 *)entry, 0, 0);
+        *(u16 *)(actor + 0x90) = 0x100;
+        *(u16 *)(actor + 0x92) = 0;
+        *(u32 *)(actor + ACTOR_POSITION_X) = 0;
+        *(u32 *)(actor + ACTOR_POSITION_Z) = 0;
+        *(u32 *)(actor + ACTOR_POSITION_Y) = 0;
+        func_020dde88(actor);
+        actor_set_anim_state(actor, 0, 0);
+        entry = *(u8 **)(entry + 8);
     }
 }
 
