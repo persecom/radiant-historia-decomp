@@ -24,6 +24,14 @@ typedef struct SbcRenderState {
     u8 unk_0xf4[0x94];
 } SbcRenderState;
 
+/* Joint translation is stored as three fixed-point words after its result matrices. */
+enum SbcJointTranslationLayout {
+    SBC_JOINT_TRANSLATION_ZERO = 4,
+    SBC_JOINT_TRANSLATION_X = 0x4c, SBC_JOINT_TRANSLATION_Y = 0x50,
+    SBC_JOINT_TRANSLATION_Z = 0x54,
+    SBC_NODE_TRANSLATION_X = 4, SBC_NODE_TRANSLATION_Y = 8,
+    SBC_NODE_TRANSLATION_Z = 0xc
+};
 enum SbcRenderConstants {
     SBC_SHAPE_TABLE = 0xdc,
     SBC_STATE_SKIP_SHAPE = 2,
