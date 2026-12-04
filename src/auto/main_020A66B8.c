@@ -4,6 +4,7 @@ typedef UiGridOverlayLayout Table_020a6ed0;
 extern const Table_020a6ed0 data_021435cc;
 extern u8 *data_02160200;
 #include "textured_quad.h"
+#include "field_actor_ai.h"
 typedef TexturedQuadCommand Unk_020a7194;
 extern const Unk_020a7194 data_021435a4;
 extern const Unk_020a7194 data_02143590;
@@ -250,22 +251,23 @@ void func_020a6cdc(void *arg0) {
     }
 }
 
-s32 func_020a6d54(u8 *arg0) {
-    s32 left, right, bottom, top;
-    s16 x, y;
-    if (arg0 == NULL) {
+s32 func_020a6d54(u8 *sprite) {
+    /* Test whether the active screen touch lies inside the sprite bounds. */
+    s32 left, right, top, bottom;
+    s16 touchX, touchY;
+    if (sprite == NULL) {
         return 0;
     }
-    if (data_02162908[2] == 0) {
+    if (data_02162908[FIELD_TOUCH_VALID] == 0) {
         return 0;
     }
-    left = *(u32 *)(arg0 + 0xc) + *(u32 *)(arg0 + 0);
-    right = left + *(s16 *)(arg0 + 0x2c);
-    bottom = *(u32 *)(arg0 + 0x10) + *(u32 *)(arg0 + 4);
-    top = bottom + *(s16 *)(arg0 + 0x2e);
-    x = data_02162908[0];
-    y = data_02162908[1];
-    if (x >= left && x <= right && y >= bottom && y <= top) {
+    left = *(u32 *)(sprite + UI_SPRITE_OFFSET_X) + *(u32 *)(sprite + UI_SPRITE_X);
+    right = left + *(s16 *)(sprite + UI_SPRITE_WIDTH);
+    top = *(u32 *)(sprite + UI_SPRITE_OFFSET_Y) + *(u32 *)(sprite + UI_SPRITE_Y);
+    bottom = top + *(s16 *)(sprite + UI_SPRITE_HEIGHT);
+    touchX = data_02162908[FIELD_TOUCH_X];
+    touchY = data_02162908[FIELD_TOUCH_Y];
+    if (touchX >= left && touchX <= right && touchY >= top && touchY <= bottom) {
         return 1;
     }
     return 0;
