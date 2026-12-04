@@ -63,31 +63,32 @@ extern s32 data_021740d8[];
 extern s32 data_021740e4[];
 extern u8 data_021740f0[10][0x64];
 typedef s32 (*UnkFn_0212d7bc)(void *, s32);
-void func_0212d7bc(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-void *obj = (void *)arg4;
-u8 *p = arg0;
-s32 total;
-func_0212e57c();
-p[1] = 1;
-p[2] = 0;
-*(void **)(p+4) = obj;
-*(u32 *)(p+8) = arg1;
-*(u32 *)(p+12) = arg2;
-*(s64 *)(p+16) = arg3;
-*(u32 *)(p+24) = (arg3 / 0x800) + ((arg3 % 0x800) > 0);
-*(u32 *)(p+48) = 0x40;
-*(u32 *)(p+92) = 0;
-*(u32 *)(p+96) = 0xfffff;
-*(u32 *)(p+52) = (arg3 / 0x800) + ((arg3 % 0x800) > 0);
-if (*(void **)(p+4) != NULL) {
-total = ((UnkFn_0212d7bc)((u32 **)obj)[0][9])(obj,0) + ((UnkFn_0212d7bc)((u32 **)obj)[0][9])(obj,1);
-*(u32 *)(p+68) = total;
-*(u32 *)(p+28) = total;
-*(u32 *)(p+32) = total;
-}
-p[72] = 0;
-p[0] = 1;
-func_0212e588();
+void func_0212d7bc(void *readerPtr, s32 file, s32 startSector, s32 byteCount, s32 destinationPtr) {
+    /* Initialize a buffered reader and derive its sector count and destination capacity. */
+    void *destination = (void *)destinationPtr;
+    u8 *reader = readerPtr;
+    s32 capacity;
+    func_0212e57c();
+    reader[BUFFERED_READ_STATE] = 1;
+    reader[BUFFERED_READ_IO_PENDING] = 0;
+    *(void **)(reader + BUFFERED_READ_DESTINATION) = destination;
+    *(u32 *)(reader + BUFFERED_READ_FILE) = file;
+    *(u32 *)(reader + BUFFERED_READ_START_SECTOR) = startSector;
+    *(s64 *)(reader + BUFFERED_READ_TOTAL_BYTES) = byteCount;
+    *(u32 *)(reader + BUFFERED_READ_TOTAL_SECTORS) = (byteCount / BUFFERED_READ_SECTOR_SIZE) + ((byteCount % BUFFERED_READ_SECTOR_SIZE) > 0);
+    *(u32 *)(reader + BUFFERED_READ_MAX_BATCH) = 0x40;
+    *(u32 *)(reader + BUFFERED_READ_COMPLETED_SECTORS) = 0;
+    *(u32 *)(reader + BUFFERED_READ_LIMIT) = BUFFERED_READ_NO_LIMIT;
+    *(u32 *)(reader + BUFFERED_READ_NOTIFY_SECTOR) = (byteCount / BUFFERED_READ_SECTOR_SIZE) + ((byteCount % BUFFERED_READ_SECTOR_SIZE) > 0);
+    if (*(void **)(reader + BUFFERED_READ_DESTINATION) != NULL) {
+        capacity = ((UnkFn_0212d7bc)((u32 **)destination)[0][9])(destination, 0) + ((UnkFn_0212d7bc)((u32 **)destination)[0][9])(destination, 1);
+        *(u32 *)(reader + BUFFERED_READ_CAPACITY) = capacity;
+        *(u32 *)(reader + BUFFERED_READ_BUFFER_REQUEST) = capacity;
+        *(u32 *)(reader + BUFFERED_READ_MIN_FREE) = capacity;
+    }
+    reader[BUFFERED_READ_PAUSED] = 0;
+    reader[BUFFERED_READ_ALLOCATED] = 1;
+    func_0212e588();
 }
 
 void *func_0212d89c(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
