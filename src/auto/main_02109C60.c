@@ -54,52 +54,53 @@ extern void func_02012210(char *, const char *);
 extern void func_021167f0(void *, void *, s32);
 #pragma schedule off
 void *func_02109d04(const char *name) {
-    u32 hash;
-    u32 len;
-    u64 tick = 0;
-    u8 *node;
-    u8 *entry;
-    void *data;
-    u32 size;
+    /* Acquire a cached file by name, loading and registering it on a cache miss. */
+    u32 nameHash;
+    u32 nameLength;
+    u64 lastYieldTick = 0;
+    u8 *cachedEntry;
+    u8 *newEntry;
+    void *fileData;
+    u32 fileSize;
 
-    len = func_02012348(name);
-    hash = func_0210c060(name, len);
-    node = NULL;
+    nameLength = func_02012348(name);
+    nameHash = func_0210c060(name, nameLength);
+    cachedEntry = NULL;
 
-    while ((node = (node != NULL ? *(u8 **)(node + *(u16 *)((u8 *)data_02162564 + 0x12) + 4) : *(u8 **)((u8 *)data_02162564 + 8))) != NULL) {
-        if (((u32)((u64)func_02007904() - tick) * 64) / 33514 > 40) {
+    while ((cachedEntry = (cachedEntry != NULL ? *(u8 **)(cachedEntry + *(u16 *)((u8 *)data_02162564 + 0x12) + 4) : *(u8 **)((u8 *)data_02162564 + 8))) != NULL) {
+        if (((u32)((u64)func_02007904() - lastYieldTick) * 64) / 33514 > 40) {
             func_02108ffc();
-            tick = func_02007904();
+            lastYieldTick = func_02007904();
         }
-        if (*(u16 *)(node + 0x16) == hash && func_020123f0((char *)(node + 0x18), name) == 0) {
+        if (*(u16 *)(cachedEntry + FILE_CACHE_NAME_HASH) == nameHash && func_020123f0((char *)(cachedEntry + FILE_CACHE_NAME), name) == 0) {
             if (data_02162564[1] != 0) {
-                if (*(u16 *)(node + 0x14) == 0) {
-                    *(u16 *)(node + 0x14) = 0x2710;
+                if (*(u16 *)(cachedEntry + FILE_CACHE_REFERENCES) == 0) {
+                    *(u16 *)(cachedEntry + FILE_CACHE_REFERENCES) = FILE_CACHE_RETAINED_REFERENCE_BASE;
                 }
             }
-            *(u16 *)(node + 0x14) += 1;
-            return node;
+            *(u16 *)(cachedEntry + FILE_CACHE_REFERENCES) += 1;
+            return cachedEntry;
         }
     }
 
-    entry = func_0210c594(len + 0x1c, data_02155c3c);
-    if (entry == NULL) {
+    newEntry = func_0210c594(nameLength + FILE_CACHE_ALLOCATION_BASE, data_02155c3c);
+    if (newEntry == NULL) {
         return NULL;
     }
-    *(u32 *)(entry + 0xc) = (*(u32 *)(entry + 0xc) & ~0x01000000) | ((data_02162564[0] & 1) << 24);
-    data = func_02109c60((u8 *)name, &size);
-    *(void **)(entry + 8) = data;
-    *(u32 *)(entry + 0xc) = (*(u32 *)(entry + 0xc) & 0xff000000) | (size & 0x00ffffff);
-    if (data == NULL) {
-        func_0210c674(entry);
+    *(u32 *)(newEntry + FILE_CACHE_SIZE_FLAGS) = (*(u32 *)(newEntry + FILE_CACHE_SIZE_FLAGS) & ~FILE_CACHE_OWNERSHIP_FLAG) | ((data_02162564[0] & 1) << 24);
+    fileData = func_02109c60((u8 *)name, &fileSize);
+    *(void **)(newEntry + FILE_CACHE_DATA) = fileData;
+    *(u32 *)(newEntry + FILE_CACHE_SIZE_FLAGS) = (*(u32 *)(newEntry + FILE_CACHE_SIZE_FLAGS) & FILE_CACHE_FLAG_MASK) | (fileSize & FILE_CACHE_SIZE_MASK);
+    if (fileData == NULL) {
+        func_0210c674(newEntry);
         return NULL;
     }
-    func_02012210((char *)(entry + 0x18), name);
-    *(u16 *)(entry + 0x16) = hash;
-    *(u16 *)(entry + 0x14) = 1;
-    *(u32 *)(entry + 0x10) = 0;
-    func_021167f0(data_0216256c, entry, 0);
+    func_02012210((char *)(newEntry + FILE_CACHE_NAME), name);
+    *(u16 *)(newEntry + FILE_CACHE_NAME_HASH) = nameHash;
+    *(u16 *)(newEntry + FILE_CACHE_REFERENCES) = 1;
+    *(u32 *)(newEntry + FILE_CACHE_AGE) = 0;
+    func_021167f0(data_0216256c, newEntry, 0);
     func_02108ffc();
-    return entry;
+    return newEntry;
 }
 #pragma schedule on
