@@ -8,6 +8,6 @@ typedef struct BattlePendingLists {
 } BattlePendingLists;
 typedef struct BattlePendingListOwner {
     u8 unk00[8];
-    BattlePendingLists *lists;
+    BattlePendingLists *unk08;
 } BattlePendingListOwner;
 #endif
