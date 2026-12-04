@@ -120,35 +120,36 @@ void func_020eed30(s32 arg0) {
 void func_020eedc8(void) {
 }
 
+/* Find the inclusive grid bounds of nonzero terrain cells. */
 void func_020eedcc(void) {
-    u8 *base = data_02160aec;
-    s32 minI = *(s16 *)(base + 0x58d36);
-    s32 maxI = 0;
-    s32 minJ = *(s16 *)(base + 0x58d38);
-    s32 maxJ = 0;
-    s32 i;
-    s32 j;
-    u8 *cell = base + 0xbc8;
-    s32 ny;
-    j = 0;
-    if (minJ > 0) {
-    ny = minI;
-    do {
-        for (i = 0; i < ny; i++) {
-            if (*cell != 0) {
-                if (minI > i) minI = i;
-                if (maxI < i) maxI = i;
-                if (minJ > j) minJ = j;
-                if (maxJ < j) maxJ = j;
+    u8 *terrain = data_02160aec;
+    s32 minX = *(s16 *)(terrain + FIELD_TERRAIN_ROW_STRIDE);
+    s32 maxX = 0;
+    s32 minZ = *(s16 *)(terrain + FIELD_TERRAIN_ROW_COUNT);
+    s32 maxZ = 0;
+    s32 column;
+    s32 row;
+    u8 *cell = terrain + FIELD_TERRAIN_CELLS;
+    s32 columnCount;
+    row = 0;
+    if (minZ > 0) {
+        columnCount = minX;
+        do {
+            for (column = 0; column < columnCount; column++) {
+                if (*cell != 0) {
+                    if (minX > column) minX = column;
+                    if (maxX < column) maxX = column;
+                    if (minZ > row) minZ = row;
+                    if (maxZ < row) maxZ = row;
+                }
+                cell += FIELD_TERRAIN_CELL_SIZE;
             }
-            cell += 0xc;
-        }
-        j++;
-    } while (j < *(volatile s16 *)(base + 0x58d38));
+            row++;
+        } while (row < *(volatile s16 *)(terrain + FIELD_TERRAIN_ROW_COUNT));
     }
-    *(s32 *)(data_02160aec + 0x58bc8) = minI;
-    *(s32 *)(data_02160aec + 0x58bcc) = maxI;
-    *(s32 *)(data_02160aec + 0x58bd0) = minJ;
-    *(s32 *)(data_02160aec + 0x58bd4) = maxJ;
+    *(s32 *)(data_02160aec + FIELD_TERRAIN_MIN_X) = minX;
+    *(s32 *)(data_02160aec + FIELD_TERRAIN_MAX_X) = maxX;
+    *(s32 *)(data_02160aec + FIELD_TERRAIN_MIN_Z) = minZ;
+    *(s32 *)(data_02160aec + FIELD_TERRAIN_MAX_Z) = maxZ;
 }
 
