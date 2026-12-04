@@ -425,15 +425,16 @@ void func_020cea74(u8 *preview) {
     *(u32 *)(preview + SAVE_PREVIEW_WORD_C) = *(u16 *)(save + 0x20);
 }
 
-void func_020ceb74(s32 *arg0, s32 *arg1, s32 *arg2, s32 arg3) {
-    s32 q = arg3 / 60;
-    *arg0 = q / 3600;
-    *arg1 = (q % 3600) / 60;
-    *arg2 = q % 60;
-    if (*arg0 > 999) {
-        *arg0 = 999;
-        *arg1 = 59;
-        *arg2 = 59;
+void func_020ceb74(s32 *hours, s32 *minutes, s32 *seconds, s32 frames) {
+    /* Convert saved frame time to hours, minutes and seconds, capped at 999:59:59. */
+    s32 totalSeconds = frames / FILE_MENU_FRAMES_PER_SECOND;
+    *hours = totalSeconds / FILE_MENU_SECONDS_PER_HOUR;
+    *minutes = (totalSeconds % FILE_MENU_SECONDS_PER_HOUR) / FILE_MENU_SECONDS_PER_MINUTE;
+    *seconds = totalSeconds % FILE_MENU_SECONDS_PER_MINUTE;
+    if (*hours > FILE_MENU_MAX_HOURS) {
+        *hours = FILE_MENU_MAX_HOURS;
+        *minutes = FILE_MENU_MAX_MINUTES;
+        *seconds = FILE_MENU_MAX_SECONDS;
     }
 }
 
