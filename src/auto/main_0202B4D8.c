@@ -182,20 +182,21 @@ void func_0202b928(void) {
     func_0202b694();
 }
 
-void func_0202b950(u32 arg0) {
-    u16 mask = 0xfffe;
+/* Evaluate an actor's formation script in preview mode with fresh selection scratch state. */
+void func_0202b950(u32 actor) {
+    u16 clearActionMask = BATTLE_AI_CLEAR_ACTION;
     s32 zero = 0;
-    *(u16 *)data_02160080 &= mask;
-    *(u16 *)data_02160080 |= 2;
-    *(u16 *)data_02160080 |= 8;
-    *(u16 *)(data_02160244 + 0xf8) = zero;
-    *(u16 *)(data_02160244 + 0xf6) = zero;
-    func_02027004(arg0, zero);
-    *(u16 *)(data_02160244 + 0xf8) = zero;
-    *(u16 *)(data_02160244 + 0xf6) = zero;
-    *(u16 *)data_02160080 &= mask - 1;
-    *(u16 *)data_02160080 &= mask - 7;
-    *(u16 *)data_02160080 |= 1;
+    *(u16 *)data_02160080 &= clearActionMask;
+    *(u16 *)data_02160080 |= BATTLE_AI_FORMATION;
+    *(u16 *)data_02160080 |= BATTLE_AI_FORMATION_PREVIEW;
+    *(u16 *)(data_02160244 + BATTLE_FORMATION_REMAINING_MATCHES) = zero;
+    *(u16 *)(data_02160244 + BATTLE_FORMATION_SELECTED_ID) = zero;
+    func_02027004(actor, zero);
+    *(u16 *)(data_02160244 + BATTLE_FORMATION_REMAINING_MATCHES) = zero;
+    *(u16 *)(data_02160244 + BATTLE_FORMATION_SELECTED_ID) = zero;
+    *(u16 *)data_02160080 &= clearActionMask - 1;
+    *(u16 *)data_02160080 &= clearActionMask - 7;
+    *(u16 *)data_02160080 |= BATTLE_AI_ACTION;
 }
 
 void func_0202ba04(u32 actor) {
