@@ -1029,6 +1029,13 @@ enum LcdPowerConstants {
 };
 
 /* VRAM bank masks use bits A-I; allocation slots retain masks by graphics role. */
+/* Sound command lists awaiting ARM7 completion are recycled through a nine-slot ring. */
+enum SoundCommandQueueSlot {
+    SOUND_COMMAND_FREE_HEAD = 0, SOUND_COMMAND_COMPLETED_COUNT = 1,
+    SOUND_COMMAND_FREE_TAIL = 4, SOUND_COMMAND_RECLAIM_INDEX = 5,
+    SOUND_COMMAND_PENDING_COUNT = 7,
+    SOUND_COMMAND_RING_LAST = 8, SOUND_COMMAND_WAIT = 1
+};
 enum VramAllocationSlot {
     VRAM_ALLOCATION_LCDC = 0,
     VRAM_ALLOCATION_MAIN_BG = 1,
