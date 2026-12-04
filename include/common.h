@@ -4319,6 +4319,8 @@ enum BattleIntroLayout {
     BATTLE_INTRO_PHASE_OFFSET = 0x12, BATTLE_INTRO_CAMERA_OFFSET = 0x14
 };
 
+/* Nitro joint animation weights and scale components use 12 fractional bits. */
+enum { JOINT_ANIMATION_FX_SHIFT = 12 };
 /* Nitro joint animation result: fx32 scales, row-major rotation and translation. */
 typedef struct JointAnimationResult {
     u32 flags;
