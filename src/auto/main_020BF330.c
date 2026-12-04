@@ -92,18 +92,19 @@ void func_020bf414(s32 arg0) {
     }
 }
 
-u8 *func_020bf458(s32 arg0, s32 arg1) {
-    u8 *p;
+/* Create a battle display model in its slot's resource region at the default position. */
+u8 *func_020bf458(s32 resourceId, s32 slotIndex) {
+    u8 *model;
     data_02155bac = 0;
-    p = func_020ec294((u16)arg0, (u16)(arg1 + 2), 0x1800, arg1 * 0x1800);
+    model = func_020ec294((u16)resourceId, (u16)(slotIndex + 2), 0x1800, slotIndex * 0x1800);
     data_02155bac = 1;
-    *(u16 *)(p + 0x10) = 0;
-    *(u32 *)(p + 0x14) = 0x80000;
-    *(u32 *)(p + 0x18) = 0x60000;
-    *(u32 *)(p + 0x1c) = 0x28a000;
-    func_020ec88c(p, 0, 0);
-    func_020ec8cc(p, 0, 1);
-    return p;
+    *(u16 *)(model + 0x10) = 0;
+    *(u32 *)(model + EVENT_MODEL_X) = 0x80000;
+    *(u32 *)(model + EVENT_MODEL_Y) = 0x60000;
+    *(u32 *)(model + EVENT_MODEL_Z) = 0x28a000;
+    func_020ec88c(model, 0, 0);
+    func_020ec8cc(model, 0, 1);
+    return model;
 }
 
 void *func_020bf4dc(s32 arg0) {
