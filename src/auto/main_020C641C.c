@@ -537,14 +537,15 @@ extern s32 func_020c73d8();
 extern s32 func_020c6fe4(u8 *);
 extern s32 func_020c7048(u8 *);
 extern void func_020c7090(u8 *);
-s32 func_020c6f14(u8 *arg0) {
-    u8 val = func_020c73d8(arg0);
-    if (func_020c73d8(arg0) != 0) {
-        if (func_020c7048(arg0) == 0) {
+/* Update a widget's touch latch and delay, returning whether input is unavailable or outside. */
+s32 func_020c6f14(u8 *widget) {
+    u8 wasLatched = func_020c73d8(widget);
+    if (func_020c73d8(widget) != 0) {
+        if (func_020c7048(widget) == 0) {
             return 1;
         }
-        func_020c738c(arg0, 0, 2);
-        func_020c738c(arg0, 0, 0x10);
+        func_020c738c(widget, 0, 2);
+        func_020c738c(widget, 0, 0x10);
         return 0;
     }
     if (data_021628f8 == 0) {
@@ -553,15 +554,15 @@ s32 func_020c6f14(u8 *arg0) {
     if (((u16 *)data_02162908)[2] == 0) {
         return 1;
     }
-    if (func_020c6fe4(arg0) != 0) {
-        goto two;
+    if (func_020c6fe4(widget) != 0) {
+        goto outside;
     }
-    if (val == 0) {
-        func_020c7090(arg0);
-        func_020c738c(arg0, 0x10, 0x10);
+    if (wasLatched == 0) {
+        func_020c7090(widget);
+        func_020c738c(widget, 0x10, 0x10);
     }
     return 0;
-two:
+outside:
     return 2;
 }
 
