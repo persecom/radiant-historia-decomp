@@ -6,6 +6,14 @@ typedef struct UnkStruct_020ddfd0 {
     u8 unk70_0 : 1;
     u8 unk70_1 : 1;
 } UnkStruct_020ddfd0;
+/* Actor model families select one of two animation resource layouts. */
+enum ActorAnimationResourceLayout {
+    ACTOR_ANIM_RESOURCE_MODEL = 0, ACTOR_ANIM_RESOURCE_SPECIAL_MODEL = 8,
+    ACTOR_ANIM_RESOURCE_PENDING = 0x14, ACTOR_ANIM_RESOURCE_SPECIAL_PENDING = 0x20,
+    ACTOR_ANIM_SPECIAL_KIND_LAST = 99,
+    ACTOR_ANIM_SPECIAL_KIND_BASE = 5000,
+    ACTOR_ANIM_NO_MODEL_FIRST = 900, ACTOR_ANIM_NO_MODEL_LAST = 999
+};
 /* Distance attenuation uses Q12 actor coordinates and the DS square-root unit. */
 enum {
     ACTOR_POSITION_Y = 0x04,
