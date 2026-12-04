@@ -639,17 +639,18 @@ void func_02112278(u8 *panel) {
     func_0211192c(panel, 0xb, 0x1d);
 }
 
-void func_02112388(u8 *arg0, u16 *arg1) {
-    Unk_02144c84 tbl[2] = {
+void func_02112388(u8 *panel, u16 *styleValues) {
+    /* Apply the two child styles and refresh their sliced geometry. */
+    UiListChildStyleBinding bindings[2] = {
         { 0, 0, 1 },
         { 1, 1, 1 },
     };
-    u16 i;
-    for (i = 0; i < 2; i++) {
-        u8 *obj = ui_child_list_get(*(void **)(arg0 + 0x8c), tbl[i].f0);
-        *(u16 *)(obj + 0x30) = arg1[tbl[i].f2];
-        if (tbl[i].f4 == 1) {
-            ui_widget_layout_slices(obj);
+    u16 bindingIndex;
+    for (bindingIndex = 0; bindingIndex < 2; bindingIndex++) {
+        u8 *child = ui_child_list_get(*(void **)(panel + UI_PANEL_CHILDREN), bindings[bindingIndex].childIndex);
+        *(u16 *)(child + UI_LIST_VALUE_WIDGET_STYLE) = styleValues[bindings[bindingIndex].valueIndex];
+        if (bindings[bindingIndex].relayoutSlices == 1) {
+            ui_widget_layout_slices(child);
         }
     }
 }
