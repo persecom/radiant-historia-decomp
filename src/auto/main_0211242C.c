@@ -410,21 +410,22 @@ void func_02112ed8(void) {
     data_0216bf88 = 0;
 }
 
+/* Remove and free every record in all five catalog categories. */
 void func_02112f14(void) {
-    u8 *node;
-    s32 i;
+    u8 *record;
+    s32 category;
     if (data_0216bf88 == 0) {
         return;
     }
-    for (i = 0; i < 5; i++) {
-        node = *(u8 **)((u8 *)data_0216bf88 + i * 0xc);
-        while (node != NULL) {
-            u8 *next = *(u8 **)(node + 0x28);
-            linked_list_remove((u8 *)data_0216bf88 + i * 0xc, node);
-            if (node != NULL) {
-                func_0210c5dc(node);
+    for (category = 0; category < UI_CATALOG_CATEGORY_COUNT; category++) {
+        record = *(u8 **)((u8 *)data_0216bf88 + category * UI_CATALOG_LIST_SIZE);
+        while (record != NULL) {
+            u8 *nextRecord = *(u8 **)(record + UI_CATALOG_RECORD_NEXT);
+            linked_list_remove((u8 *)data_0216bf88 + category * UI_CATALOG_LIST_SIZE, record);
+            if (record != NULL) {
+                func_0210c5dc(record);
             }
-            node = next;
+            record = nextRecord;
         }
     }
 }
