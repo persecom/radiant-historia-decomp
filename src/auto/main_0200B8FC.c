@@ -284,21 +284,22 @@ s32 func_0200bd18(u8 *overlayInfo,void *processorArg,void *overlayIdArg) {
     done:return success;
 }
 
-s32 func_0200be78(u8 *arg0) {
+s32 func_0200be78(u8 *loadRequest) {
+    /* Read the request's archive file into its prepared buffer, succeeding only on a full read. */
     u8 file[0x48];
-    FSFileID id;
-    s32 ret = 0;
+    FSFileID fileId;
+    s32 success = 0;
     func_0200b888(file);
-    func_0200bcec(&id, arg0);
-    if (func_0200b9c8(file, id) != 0) {
-        u32 val = func_0200bc94(arg0);
-        func_0200bcb0((u32 *)arg0);
-        if (func_0200bb3c(file, *(void **)(arg0 + 4), val) == val) {
-            ret = 1;
+    func_0200bcec(&fileId, loadRequest);
+    if (func_0200b9c8(file, fileId) != 0) {
+        u32 readSize = func_0200bc94(loadRequest);
+        func_0200bcb0((u32 *)loadRequest);
+        if (func_0200bb3c(file, *(void **)(loadRequest + 4), readSize) == readSize) {
+            success = 1;
         }
         func_0200baa4(file);
     }
-    return ret;
+    return success;
 }
 
 s32 func_0200bef8(u8 *expectedDigest, void *data, u32 dataBytes, s32 useAlternateHash) {
