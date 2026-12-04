@@ -315,33 +315,34 @@ void func_020772b8(void) {
     func_021099f8(&buf);
 }
 
+/* Load credit rows from CSV, counting them first and converting large numeric values to 78 percent. */
 void func_02077314(void) {
  s32 zero=0;
- u8 *ptr=func_020764e4();
- void *file=func_021092d8(data_02148444);
- s32 count=zero;
- s32 i;
- func_02109444(file);
+ u8 *credits=func_020764e4();
+ void *csv=func_021092d8(data_02148444);
+ s32 entryCount=zero;
+ s32 entryIndex;
+ func_02109444(csv);
  do {
- if(func_0210cdfc(file,zero)==-1) break;
- if(!func_02109444(file)) break;
- count++;
+ if(func_0210cdfc(csv,zero)==-1) break;
+ if(!func_02109444(csv)) break;
+ entryCount++;
  } while(1);
- func_0210950c(file);
- func_02109444(file);
- *(s32 *)(ptr+0x74)=count;
- *(void **)(ptr+0x78)=func_0210c594(count*40,data_02155c3c);
- for(i=0;i<count;i++) {
- u8 *entry=*(u8 **)(ptr+0x78)+i*40;
- s32 value=func_0210cdfc(file,zero);
+ func_0210950c(csv);
+ func_02109444(csv);
+ *(s32 *)(credits+CREDITS_ENTRY_COUNT)=entryCount;
+ *(void **)(credits+CREDITS_ENTRY_TABLE)=func_0210c594(entryCount*CREDITS_ENTRY_BYTES,data_02155c3c);
+ for(entryIndex=0;entryIndex<entryCount;entryIndex++) {
+ u8 *entry=*(u8 **)(credits+CREDITS_ENTRY_TABLE)+entryIndex*CREDITS_ENTRY_BYTES;
+ s32 value=func_0210cdfc(csv,zero);
  if(value==-1) break;
  if(value>10) value=value*78/100;
  *(s32 *)entry=value;
- func_02015a10(entry+4,func_0210cd20(file,zero));
- *(s32 *)(entry+0x24)=func_0210cdfc(file,zero);
- if(!func_02109444(file)) break;
+ func_02015a10(entry+CREDITS_ENTRY_TEXT,func_0210cd20(csv,zero));
+ *(s32 *)(entry+CREDITS_ENTRY_TRAILING_VALUE)=func_0210cdfc(csv,zero);
+ if(!func_02109444(csv)) break;
  }
- func_021093b0(file);
+ func_021093b0(csv);
 }
 
 void func_02077440(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, u32 arg4, u16 arg5) {
