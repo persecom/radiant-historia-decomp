@@ -1,6 +1,6 @@
 /* 50 functions from 0x02133134 to 0x02134134 (main), found by ds-decomp. */
 #include "common.h"
-#include "adx_player.h"
+#include "cri_filesystem.h"
 
 extern void func_021336c0(s32, void *);
 extern char data_02145a20[];
