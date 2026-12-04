@@ -51,4 +51,10 @@ enum BattleActionTargetLayout {
 enum BattleActorSkillLookup {
     BATTLE_ACTOR_SKILL_FALLBACK = 11
 };
+/* Battle UI background state stores the sub-engine BG2 scroll coordinates. */
+enum BattleUiBackgroundLayout {
+    BATTLE_UI_BG_SCROLL = 0x14, BATTLE_UI_BG_SCROLL_BYTES = 8,
+    BATTLE_UI_BG_ID = 4, BATTLE_UI_BG_CHARACTER_BASE = 13,
+    BATTLE_UI_BG_RESOURCE_ID = 101
+};
 #endif
