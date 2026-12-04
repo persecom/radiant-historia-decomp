@@ -32,30 +32,27 @@ extern void func_02022fb0(void *);
 extern s32 func_02031384(u8 *, u32, s32);
 extern u8 *func_020314dc(void *, s32);
 
-s32 func_02031384(u8 *arg0, u32 arg1, s32 arg2) {
-    typedef struct {
-        s16 values[36];
-    } Table;
-
+s32 func_02031384(u8 *cell, u32 corner, s32 markerValue) {
+    /* Create or hide one of a battle cell's four corner markers. */
     extern const u32 data_0213ee94[18];
-    Table table = *(const Table *)(const void *)data_0213ee94;
-    u16 idx;
+    BattleCellCornerTable cornerIds = *(const BattleCellCornerTable *)(const void *)data_0213ee94;
+    u16 cornerIndex;
     s32 x, y, z;
-    u8 *res;
-    u16 val;
+    u8 *marker;
+    u16 value;
 
-    idx = (u16)(*arg0 * 4 + arg1);
-    if (arg2 == -1) {
-        res = func_02031c24((u8)table.values[idx]);
-        if (res != NULL) {
-            res[0x18] |= 2;
+    cornerIndex = (u16)(*cell * 4 + corner);
+    if (markerValue == BATTLE_CORNER_MARKER_HIDE) {
+        marker = func_02031c24((u8)cornerIds.values[cornerIndex]);
+        if (marker != NULL) {
+            marker[BATTLE_CORNER_MARKER_FLAGS] |= BATTLE_CORNER_MARKER_HIDDEN;
         }
         return 0;
     }
-    x = *(s32 *)(arg0 + 4);
-    y = *(s32 *)(arg0 + 8);
-    z = *(s32 *)(arg0 + 0xc);
-    switch (arg1) {
+    x = *(s32 *)(cell + 4);
+    y = *(s32 *)(cell + 8);
+    z = *(s32 *)(cell + 0xc);
+    switch (corner) {
         case 0:
             x -= 0x11000;
             z -= 0x18000;
@@ -77,13 +74,13 @@ s32 func_02031384(u8 *arg0, u32 arg1, s32 arg2) {
             y += 0x10000;
             break;
     }
-    val = (u16)arg2;
-    res = func_0203165c((u8)table.values[idx], 0, 0, 0, val);
-    res[0x18] = 0;
-    *(u16 *)(res + 0x20) = val;
-    *(s32 *)(res + 0xc) = x;
-    *(s32 *)(res + 0x10) = y;
-    *(s32 *)(res + 0x14) = z;
+    value = (u16)markerValue;
+    marker = func_0203165c((u8)cornerIds.values[cornerIndex], 0, 0, 0, value);
+    marker[BATTLE_CORNER_MARKER_FLAGS] = 0;
+    *(u16 *)(marker + BATTLE_CORNER_MARKER_VALUE) = value;
+    *(s32 *)(marker + 0xc) = x;
+    *(s32 *)(marker + 0x10) = y;
+    *(s32 *)(marker + 0x14) = z;
     return 0;
 }
 
