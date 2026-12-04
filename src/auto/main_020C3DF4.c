@@ -243,26 +243,27 @@ func_02009008(data_02162360,data_0216013c+0x160,0xcc);
 }
 
 void func_020c4574(void) {
-data_02155984=data_0216242c;
-func_02107c70(data_0216242c);
-func_02107cb8(0x165,0xff0,0x1555,0x64000,0x800000);
-*(s32 *)(data_02155984+0x20)=0xc26a0;
-*(s32 *)(data_02155984+0x24)=0x156000;
-*(s32 *)(data_02155984+0x28)=0x184f8e;
-*(s32 *)(data_02155984+0x14)=0xfff01e60;
-*(s32 *)(data_02155984+0x18)=0x2cf0bb;
-*(s32 *)(data_02155984+0x1c)=0xffcb7b51;
-func_02009008(data_0216242c,data_0216013c+0x94,0xcc);
-data_02155984=data_02162360;
-func_02107c70(data_02162360);
-func_02107cb8(0x165,0xff0,0x1555,0x64000,0x800000);
-*(s32 *)(data_02155984+0x20)=0xc26a0;
-*(s32 *)(data_02155984+0x24)=-0x4000;
-*(s32 *)(data_02155984+0x28)=0x184f8e;
-*(s32 *)(data_02155984+0x14)=0xfff01e60;
-*(s32 *)(data_02155984+0x18)=0x2cf0bb;
-*(s32 *)(data_02155984+0x1c)=0xffcb7b51;
-func_02009008(data_02162360,data_0216013c+0x160,0xcc);
+    /* Configure the two menu camera views and save copies in the menu state. */
+    data_02155984 = data_0216242c;
+    func_02107c70(data_0216242c);
+    func_02107cb8(0x165, 0xff0, 0x1555, 0x64000, 0x800000);
+    *(s32 *)(data_02155984 + CAMERA_VIEW_TARGET) = 0xc26a0;
+    *(s32 *)(data_02155984 + CAMERA_VIEW_TARGET + 4) = 0x156000;
+    *(s32 *)(data_02155984 + CAMERA_VIEW_TARGET + 8) = 0x184f8e;
+    *(s32 *)(data_02155984 + CAMERA_VIEW_POSITION) = 0xfff01e60;
+    *(s32 *)(data_02155984 + CAMERA_VIEW_POSITION + 4) = 0x2cf0bb;
+    *(s32 *)(data_02155984 + CAMERA_VIEW_POSITION + 8) = 0xffcb7b51;
+    func_02009008(data_0216242c, data_0216013c + MENU_CAMERA_FIRST_BACKUP, MENU_CAMERA_VIEW_SIZE);
+    data_02155984 = data_02162360;
+    func_02107c70(data_02162360);
+    func_02107cb8(0x165, 0xff0, 0x1555, 0x64000, 0x800000);
+    *(s32 *)(data_02155984 + CAMERA_VIEW_TARGET) = 0xc26a0;
+    *(s32 *)(data_02155984 + CAMERA_VIEW_TARGET + 4) = -0x4000;
+    *(s32 *)(data_02155984 + CAMERA_VIEW_TARGET + 8) = 0x184f8e;
+    *(s32 *)(data_02155984 + CAMERA_VIEW_POSITION) = 0xfff01e60;
+    *(s32 *)(data_02155984 + CAMERA_VIEW_POSITION + 4) = 0x2cf0bb;
+    *(s32 *)(data_02155984 + CAMERA_VIEW_POSITION + 8) = 0xffcb7b51;
+    func_02009008(data_02162360, data_0216013c + MENU_CAMERA_SECOND_BACKUP, MENU_CAMERA_VIEW_SIZE);
 }
 
 u8 *func_020c46ac(void) {
