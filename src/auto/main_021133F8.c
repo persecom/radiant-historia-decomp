@@ -208,11 +208,12 @@ s32 func_021136e4(s32 category) {
 }
 
 #pragma optimization_level 0
-void func_0211379c(s32 arg0, u16 *arg1, u16 *arg2) {
-    UnkStruct20_u16 tbl = data_02144d20;
-    if ((u32)arg0 < 5) {
-        *arg1 = tbl.a[arg0][0];
-        *arg2 = tbl.a[arg0][1];
+/* Return the inclusive first and exclusive end item IDs for an inventory category. */
+void func_0211379c(s32 category, u16 *firstItemId, u16 *endItemId) {
+    ItemCategoryIdRanges categoryRanges = data_02144d20;
+    if ((u32)category < INVENTORY_CATEGORY_COUNT) {
+        *firstItemId = categoryRanges.a[category][ITEM_RANGE_FIRST];
+        *endItemId = categoryRanges.a[category][ITEM_RANGE_END];
     }
 }
 #pragma optimization_level 4
