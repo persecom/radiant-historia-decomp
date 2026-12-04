@@ -2,7 +2,7 @@
 #define BATTLE_PENDING_LISTS_H
 /* Two intrusive lists hold records with six and four halfwords of payload. */
 typedef struct BattlePendingLists {
-    void *sixValueHead;
+    void *unk00;
     u8 sixValueListTail[8];
     void *fourValueHead;
 } BattlePendingLists;
