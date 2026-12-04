@@ -11,4 +11,12 @@ enum BattleActionWaitLayout {
     BATTLE_WAIT_DELAY_FRAMES = 20, BATTLE_WAIT_CLEAR_ACTORS = 0xfff7,
     BATTLE_WAIT_CLEAR_TARGETS = 0xffef
 };
+/* Word indices preserve the actor's fixed-point position and velocity arrays. */
+enum BattleReturnActorWords {
+    BATTLE_RETURN_X = 0, BATTLE_RETURN_Y = 1, BATTLE_RETURN_Z = 2,
+    BATTLE_RETURN_HOME_X = 6, BATTLE_RETURN_HOME_Y = 7, BATTLE_RETURN_HOME_Z = 8,
+    BATTLE_RETURN_TARGET_Y = 10,
+    BATTLE_RETURN_STEP_X = 12, BATTLE_RETURN_STEP_Y = 13, BATTLE_RETURN_STEP_Z = 14,
+    BATTLE_RETURN_HORIZONTAL_TOLERANCE = 20, BATTLE_RETURN_HEIGHT_TOLERANCE = 10
+};
 #endif
