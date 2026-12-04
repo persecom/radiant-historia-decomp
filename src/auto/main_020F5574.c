@@ -63,17 +63,18 @@ void func_020f56a4(void);
 extern void func_020f53e4(void);
 #pragma opt_propagation off
 #pragma opt_strength_reduction off
+/* Run the overlay protection checks and select the next startup state from their results. */
 s32 func_020f5574(void) {
-s32 ret;
-const char *name="";
-func_0200c1a8(0,name);
-{ s32 expected=0; expected=~expected;
-if(check_f53_result(expected,(void *)func_020f53e4,func_ov000_02176da0)) func_020f56a4();
-if(check_f53_result(expected,(void *)func_020f53e4,func_ov000_02176e18)) func_020f56a4();
-if(check_f53_result(expected,(void *)func_020f53e4,func_ov000_02176e90)) func_020f56a4();
-if(check_f53_result(expected,(void *)func_020f53e4,func_ov000_02176ddc)&&check_f53_result(expected,(void *)func_020f53e4,func_ov000_02176e54)&&check_f53_result(expected,(void *)func_020f53e4,func_ov000_02176ecc)) {func_020cea64(1);ret=29;} else {func_020f56a4();ret=2;}
+s32 nextState;
+const char *scopeName="";
+func_0200c1a8(0,scopeName);
+{ s32 expectedResult=0; expectedResult=~expectedResult;
+if(check_f53_result(expectedResult,(void *)func_020f53e4,func_ov000_02176da0)) func_020f56a4();
+if(check_f53_result(expectedResult,(void *)func_020f53e4,func_ov000_02176e18)) func_020f56a4();
+if(check_f53_result(expectedResult,(void *)func_020f53e4,func_ov000_02176e90)) func_020f56a4();
+if(check_f53_result(expectedResult,(void *)func_020f53e4,func_ov000_02176ddc)&&check_f53_result(expectedResult,(void *)func_020f53e4,func_ov000_02176e54)&&check_f53_result(expectedResult,(void *)func_020f53e4,func_ov000_02176ecc)) {func_020cea64(1);nextState=29;} else {func_020f56a4();nextState=2;}
 }
-func_0200c1fc(0,name);return ret;
+func_0200c1fc(0,scopeName);return nextState;
 }
 #pragma opt_strength_reduction on
 #pragma opt_propagation on
