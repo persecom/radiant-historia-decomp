@@ -445,26 +445,27 @@ u16 func_020f52dc(void *runnerList, s16 areaOverride, s16 mapOverride) {
     }
 }
 
-BOOL func_020f5364(void *arg0, void *arg1) {
+/* Remove a script runner from its owning list, stop its callback, and release it. */
+BOOL func_020f5364(void *runnerList, void *runner) {
     u8 *node;
-    if (arg0 == NULL || arg1 == NULL) {
+    if (runnerList == NULL || runner == NULL) {
         goto fail;
     }
-    node = *(u8 **)arg0;
+    node = *(u8 **)runnerList;
     while (node != NULL) {
-        if (node == arg1) {
+        if (node == runner) {
             break;
         }
-        node = *(u8 **)(node + 0x1dc);
+        node = *(u8 **)(node + SCRIPT_RUNNER_NEXT);
     }
     if (node == NULL) {
         goto fail;
     }
-    linked_list_remove(arg0, node);
-    if (*(void **)(node + 0x128) != NULL) {
-        *(u32 *)(node + 0x178) += 1;
-        func_020a994c(node + 0x144);
-        func_020a98a0(node + 0x144);
+    linked_list_remove(runnerList, node);
+    if (*(void **)(node + SCRIPT_RUNNER_RESOURCE) != NULL) {
+        *(u32 *)(node + SCRIPT_RUNNER_STOP_COUNT) += 1;
+        func_020a994c(node + SCRIPT_RUNNER_CALLBACK);
+        func_020a98a0(node + SCRIPT_RUNNER_CALLBACK);
     }
     func_020f58c0(node);
     return TRUE;
