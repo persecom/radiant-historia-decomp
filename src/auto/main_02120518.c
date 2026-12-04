@@ -115,22 +115,23 @@ void func_021205ec(u32 command, void *parameters, u32 parameterWords) {
     func_02008e50(parameters, (volatile void *)GX_COMMAND_FIFO, parameterWords * 4);
 }
 
-void func_021206c8(void *arg0, void *arg1) {
-    u8 mtx[0x40];
+/* Read the current position and normal matrices with projection temporarily set to identity. */
+void func_021206c8(void *positionMatrix, void *normalMatrix) {
+    u8 clipMatrix[0x40];
     func_021204a8();
-    *(volatile u32 *)0x4000440 = 0;
+    *(volatile u32 *)G3_MATRIX_MODE_REGISTER = G3_MATRIX_PROJECTION;
     *(volatile u32 *)0x4000444 = 0;
-    *(volatile u32 *)0x4000454 = 0;
-    if (arg0 != NULL) {
-        u8 *p = mtx;
-        while (func_02002f3c(p) != 0) {}
-        func_02001860(p, arg0);
+    *(volatile u32 *)G3_MATRIX_IDENTITY_REGISTER = 0;
+    if (positionMatrix != NULL) {
+        u8 *matrixBuffer = clipMatrix;
+        while (func_02002f3c(matrixBuffer) != 0) {}
+        func_02001860(matrixBuffer, positionMatrix);
     }
-    if (arg1 != NULL) {
-        while (func_02002f6c(arg1) != 0) {}
+    if (normalMatrix != NULL) {
+        while (func_02002f6c(normalMatrix) != 0) {}
     }
-    *(volatile u32 *)0x4000448 = 1;
-    *(volatile u32 *)0x4000440 = 2;
+    *(volatile u32 *)G3_MATRIX_POP_REGISTER = 1;
+    *(volatile u32 *)G3_MATRIX_MODE_REGISTER = G3_MATRIX_POSITION_VECTOR;
 }
 
 /* Restore a model node's cached matrix and optionally read its position and normal matrices. */
