@@ -244,30 +244,34 @@ found:
 void *func_02109b14(u32, u32 *);
 u8 *func_02120f94(void *);
 void *func_02120fa4(void *);
-void func_0210bbc8(u8 *p,u32 a,u32 b,u32 index){
-u32 x,y; void *first,*second,*res; u8 *base,*dict,*entry,*value;
-first=func_02109b14(a,&x);
-second=func_02109b14(b,&y);
-func_02120828(first);func_0210e3dc();
-if(!func_02109f84(second)) func_0210f2a8(b,second);
-base=func_02120f94(first);
-if(base){
-dict=base+8;
-if(dict && index<base[9]){
-entry=dict+*(u16 *)(base+14);
-entry=entry+4+*(u16 *)entry*index;
-}else entry=0;
-if(entry) {value=base+*(u32 *)entry; goto found;}
-}
-value=0;
+void func_0210bbc8(u8 *instance, u32 modelPath, u32 texturePath, u32 modelIndex) {
+    /* Load a model and texture resource, bind textures, and retain the model resource. */
+    u32 modelSize, textureSize;
+    void *modelResource, *textureResource, *texture;
+    u8 *modelSet, *dictionary, *entry, *model;
+    modelResource = func_02109b14(modelPath, &modelSize);
+    textureResource = func_02109b14(texturePath, &textureSize);
+    func_02120828(modelResource);
+    func_0210e3dc();
+    if (!func_02109f84(textureResource)) func_0210f2a8(texturePath, textureResource);
+    modelSet = func_02120f94(modelResource);
+    if (modelSet) {
+        dictionary = modelSet + MODEL_SET_DICTIONARY;
+        if (dictionary && modelIndex < modelSet[MODEL_SET_COUNT]) {
+            entry = dictionary + *(u16 *)(modelSet + MODEL_SET_ENTRY_TABLE_OFFSET);
+            entry = entry + RESOURCE_DICTIONARY_ENTRY_HEADER_SIZE + *(u16 *)entry * modelIndex;
+        } else entry = 0;
+        if (entry) { model = modelSet + *(u32 *)entry; goto found; }
+    }
+    model = 0;
 found:
-*(void **)(p+0x54)=value;
-res=func_02120fa4(second);
-*(void **)(p+0x58)=res;
-if(res) func_0211d520(func_02120f94(first),res);
-*(void **)(p+0x118)=first;
-*(u32 *)(p+0x11c)=0;
-if(second) func_0210c5dc(second);
+    *(void **)(instance + MODEL_INSTANCE_MODEL) = model;
+    texture = func_02120fa4(textureResource);
+    *(void **)(instance + MODEL_INSTANCE_TEXTURE) = texture;
+    if (texture) func_0211d520(func_02120f94(modelResource), texture);
+    *(void **)(instance + MODEL_INSTANCE_MODEL_RESOURCE) = modelResource;
+    *(u32 *)(instance + MODEL_INSTANCE_RESOURCE_11C) = 0;
+    if (textureResource) func_0210c5dc(textureResource);
 }
 
 void func_0210bcc8(u8 *object) {
