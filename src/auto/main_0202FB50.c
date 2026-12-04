@@ -1,5 +1,6 @@
 /* 17 functions from 0x0202FB50 to 0x02030878 (main), found by ds-decomp. */
 #include "common.h"
+#include "battle_cell_trap.h"
 
 extern u8 *data_02160204;
 extern u32 data_02155c3c;
@@ -387,26 +388,27 @@ void func_020306f8(u8 *arg0, u16 arg1, s16 arg2, s16 arg3, s16 arg4) {
     *(s16 *)(node + 6) = arg4;
 }
 
-void func_02030748(s32 arg0) {
-    u16 i;
-    if (arg0 == 0) {
-        for (i = 0; i < 9; i++) {
-            u8 *p = *(u8 **)(data_02160244 + i * 4 + 8);
-            if ((p[0x1c] & 1) && !(p[0x1c] & 2)) {
-                *(s16 *)(p + 0x1e) -= 1;
-                if (*(s16 *)(p + 0x1e) < 0) {
-                    func_0202e874(p);
+/* Clear expired grid traps, or traps whose owner state field 0x70 is zero. */
+void func_02030748(s32 cleanupMode) {
+    u16 cellIndex;
+    if (cleanupMode == CELL_TRAP_TICK_DURATION) {
+        for (cellIndex = 0; cellIndex < CELL_TRAP_PLAYER_GRID_CELLS; cellIndex++) {
+            u8 *cell = *(u8 **)(data_02160244 + cellIndex * 4 + CELL_TRAP_GRID_CELLS);
+            if ((cell[CELL_TRAP_FLAGS] & CELL_TRAP_ACTIVE) && !(cell[CELL_TRAP_FLAGS] & CELL_TRAP_PERSISTENT)) {
+                *(s16 *)(cell + CELL_TRAP_DURATION) -= 1;
+                if (*(s16 *)(cell + CELL_TRAP_DURATION) < 0) {
+                    func_0202e874(cell);
                 }
             }
         }
-    } else if (arg0 == 1) {
-        for (i = 0; i < 9; i++) {
-            u8 *p = *(u8 **)(data_02160244 + i * 4 + 8);
-            u8 *q = *(u8 **)(p + 0x20);
-            if (q != NULL) {
-                u8 *r = *(u8 **)(q + 0x118);
-                if (*(u32 *)(r + 0x70) == 0) {
-                    func_0202e874(p);
+    } else if (cleanupMode == CELL_TRAP_CHECK_OWNER) {
+        for (cellIndex = 0; cellIndex < CELL_TRAP_PLAYER_GRID_CELLS; cellIndex++) {
+            u8 *cell = *(u8 **)(data_02160244 + cellIndex * 4 + CELL_TRAP_GRID_CELLS);
+            u8 *owner = *(u8 **)(cell + CELL_TRAP_OWNER);
+            if (owner != NULL) {
+                u8 *ownerState = *(u8 **)(owner + CELL_TRAP_OWNER_STATE);
+                if (*(u32 *)(ownerState + CELL_TRAP_OWNER_STATE_FIELD_70) == 0) {
+                    func_0202e874(cell);
                 }
             }
         }
