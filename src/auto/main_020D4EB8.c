@@ -150,26 +150,27 @@ void func_020d4eb8(u8 *self) {
     }
 }
 #pragma pop
-void func_020d5648(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x128);
-    s32 v;
-    if (*(u32 *)(arg1 + 0x14) != 0) {
-        if (*(u32 *)(arg1 + 0x14) & 1) {
+/* Apply a script command's flags and optional animation, then reset its progress. */
+void func_020d5648(u8 *actor, u8 *command) {
+    u8 *scriptState = *(u8 **)(actor + ACTOR_SCRIPT_STATE);
+    s32 animationState;
+    if (*(u32 *)(command + ACTOR_COMMAND_FLAGS) != 0) {
+        if (*(u32 *)(command + ACTOR_COMMAND_FLAGS) & 1) {
             func_020d9e7c();
         }
-        if (*(u32 *)(arg1 + 0x14) & 2) {
-            func_020ddfd0(arg0, 1);
+        if (*(u32 *)(command + ACTOR_COMMAND_FLAGS) & 2) {
+            func_020ddfd0(actor, 1);
         }
-        if (*(u32 *)(arg1 + 0x14) & 4) {
-            *(u16 *)(p + 0x40) |= 1;
-        }
-    }
-    v = *(s16 *)(arg1 + 0x18);
-    if (v > -1) {
-        if ((*(u32 *)(*(u8 **)(arg0 + 0x118) + 0x78) & 0x30) == 0) {
-            actor_set_anim_state(arg0, v & 0xff, 0);
+        if (*(u32 *)(command + ACTOR_COMMAND_FLAGS) & 4) {
+            *(u16 *)(scriptState + ACTOR_SCRIPT_FLAGS) |= 1;
         }
     }
-    *(u16 *)(p + 0x1c) = 0;
-    *(u32 *)(p + 0x14) = 0;
+    animationState = *(s16 *)(command + ACTOR_COMMAND_ANIMATION);
+    if (animationState > -1) {
+        if ((*(u32 *)(*(u8 **)(actor + BATTLE_ACTOR_UNIT) + 0x78) & 0x30) == 0) {
+            actor_set_anim_state(actor, animationState & 0xff, 0);
+        }
+    }
+    *(u16 *)(scriptState + ACTOR_SCRIPT_TIMER) = 0;
+    *(u32 *)(scriptState + ACTOR_SCRIPT_PROGRESS) = 0;
 }
