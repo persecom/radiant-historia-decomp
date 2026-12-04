@@ -1,5 +1,6 @@
 /* 36 functions from 0x0210F550 to 0x02110518 (main), found by ds-decomp. */
 #include "common.h"
+#include "gx_registers.h"
 typedef struct { s16 v[10]; } Config_021100e4;
 extern const Config_021100e4 data_02144bb8;
 extern u8 *func_020c9b24(void *, u16, u8);
@@ -72,17 +73,18 @@ void func_0210f550(void) {
     *(volatile u16 *)0x400100e = (*(volatile u16 *)0x400100e & ~3)|3;
 }
 
+/* Reset VRAM and configure captured 3D display with BG0 ahead of the other backgrounds. */
 void func_0210f6d4(void) {
- s32 one=1, zero=0;
- func_0210f448(); func_0210e290(one); func_02005168(0x200-one);
- func_02008e68(zero,0x6800000,0xa4000); func_0200558c();
- func_02004d70(3); func_02004ee8(0x40); func_020048a8(0x10); func_02004aac(0x20);
- func_020027d4(one,zero,one);
- *(volatile u32 *)0x4000000=(*(volatile u32 *)0x4000000&~0x1f00)|0x100;
- *(volatile u16 *)0x4000008=*(volatile u16 *)0x4000008&~3;
- *(volatile u16 *)0x400000a=(*(volatile u16 *)0x400000a&~3)|1;
- *(volatile u16 *)0x400000c=(*(volatile u16 *)0x400000c&~3)|2;
- *(volatile u16 *)0x400000e=(*(volatile u16 *)0x400000e&~3)|3;
- func_02002fb0(zero,zero,0x8000-one,zero,zero);
- func_0210f410(2,0x4000);
+ s32 enabled=1, zero=0;
+ func_0210f448(); func_0210e290(enabled); func_02005168(GX_ALL_VRAM_BANKS_PLUS_ONE-enabled);
+ func_02008e68(zero,GX_LCDC_VRAM_BASE,GX_LCDC_VRAM_BYTES); func_0200558c();
+ func_02004d70(GX_TEXTURE_BANKS_AB); func_02004ee8(GX_TEXTURE_PALETTE_BANK_G); func_020048a8(GX_MAIN_BG_BANK_E); func_02004aac(GX_MAIN_OBJ_BANK_F);
+ func_020027d4(enabled,zero,enabled);
+ *(volatile u32 *)GX_REG_DISPCNT=(*(volatile u32 *)GX_REG_DISPCNT&~GX_DISPLAY_PLANES_MASK)|GX_DISPLAY_BG0;
+ *(volatile u16 *)GX_REG_BG_CONTROL=*(volatile u16 *)GX_REG_BG_CONTROL&~GX_BG_PRIORITY_MASK;
+ *(volatile u16 *)(GX_REG_BG_CONTROL+2)=(*(volatile u16 *)(GX_REG_BG_CONTROL+2)&~GX_BG_PRIORITY_MASK)|1;
+ *(volatile u16 *)(GX_REG_BG_CONTROL+4)=(*(volatile u16 *)(GX_REG_BG_CONTROL+4)&~GX_BG_PRIORITY_MASK)|2;
+ *(volatile u16 *)(GX_REG_BG_CONTROL+6)=(*(volatile u16 *)(GX_REG_BG_CONTROL+6)&~GX_BG_PRIORITY_MASK)|3;
+ func_02002fb0(zero,zero,GX_CLEAR_COLOR_LIMIT-enabled,zero,zero);
+ func_0210f410(GX_CAPTURE_DMA_CHANNEL,GX_CAPTURE_WORK_BYTES);
 }
