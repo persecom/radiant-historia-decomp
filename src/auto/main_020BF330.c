@@ -1,6 +1,7 @@
 /* 19 functions from 0x020BF330 to 0x020C0284 (main), found by ds-decomp. */
 #include "common.h"
 #include "number_sprite.h"
+#include "battle_popup.h"
 extern const Unk_020bfb44 data_02143de0;
 extern void func_020c0018(s16, s16, s32, s32, u8, s16);
 extern const Unk_020bfb44 data_02143e08;
@@ -313,31 +314,33 @@ popup=*(u8 **)(popup+BATTLE_POPUP_NEXT);
 }
 
 extern void func_021167f0(void *,void *);
-void func_020bfd78(s32 a,s32 b,u16 c,s32 d,s32 e,u8 *owner,u16 g,u16 h) {
-Unk_020bfd78 *p=(Unk_020bfd78 *)func_0210c594(0x4c,data_02155c3c);
-s32 zero=0;
-p->a=a;p->b=b;
-p->c=zero;
-p->d=d;p->e=zero;
-p->f=e;p->g=zero;
-p->x=RH_RANDOM(0x1800)-0xc00;
-p->y=RH_RANDOM(0x2000)-0x1000;
-p->z=RH_RANDOM(0xc00)+0x2800;
-p->w=RH_RANDOM(0x1000)+0x2800;
-p->speed=RH_RANDOM(200)+700;
-p->timer=zero;p->h=g;p->j=zero;p->i=h;
-p->owner=owner;
-p->kind=c;p->state=1;
-{u8 *o=p->owner;
-if(o) {
-u8 *q=*(u8 **)(o+0x128);
-(*(s16 *)(q+0xaa))++;
-if(**(u8 **)(o+0x118)==0) p->b+=10;
-p->state=3;
-}
-}
-func_021167f0(data_02160214+0x28,p);
-(*(s32 *)(data_02160214+0x34))++;
+/* Enqueue a popup with randomized motion and a short delay when attached to a combatant. */
+void func_020bfd78(s32 screenX, s32 screenY, u16 reverse, s32 kind, s32 value, u8 *owner, u16 key, u16 paused) {
+    BattlePopup *popup = (BattlePopup *)func_0210c594(0x4c, data_02155c3c);
+    s32 zero = 0;
+    popup->screenX = screenX; popup->screenY = screenY;
+    popup->depth = zero;
+    popup->kind = kind; popup->age = zero;
+    popup->value = value; popup->hold = zero;
+    popup->offsetX = RH_RANDOM(0x1800) - 0xc00;
+    popup->offsetY = RH_RANDOM(0x2000) - 0x1000;
+    popup->velocityX = RH_RANDOM(0xc00) + 0x2800;
+    popup->velocityY = RH_RANDOM(0x1000) + 0x2800;
+    popup->gravity = RH_RANDOM(200) + 700;
+    popup->finished = zero; popup->key = key; popup->phase = zero; popup->paused = paused;
+    popup->owner = owner;
+    popup->reverse = reverse; popup->delay = 1;
+    {
+        u8 *combatant = popup->owner;
+        if (combatant) {
+            u8 *display = *(u8 **)(combatant + 0x128);
+            (*(s16 *)(display + 0xaa))++;
+            if (**(u8 **)(combatant + BATTLE_ACTOR_UNIT) == 0) popup->screenY += 10;
+            popup->delay = 3;
+        }
+    }
+    func_021167f0(data_02160214 + 0x28, popup);
+    (*(s32 *)(data_02160214 + 0x34))++;
 }
 
 void func_020bff30(void *arg0) {
