@@ -151,33 +151,34 @@ void func_020ba3c0(void) {
     *(u16 *)(obj + 0x30) = func_020c73d8(obj) != 0 ? 0x1a : 0x19;
 }
 
+/* Refresh the list controls' styles from widget 3's state flag and relayout changed slices. */
 void func_020ba3f8(void) {
-    u8 *p = data_021601ec;
-    u8 *obj = ui_child_list_get(*(void **)(p + 0x4c), 3);
-    s32 flag = func_020c73d8(obj);
-    u16 prev = *(u16 *)(obj + 0x30);
-    u8 i;
-    u16 val;
-    *(u16 *)(obj + 0x30) = flag != 0 ? 0xd : 0xc;
-    if (*(volatile u16 *)(obj + 0x30) != prev) {
-        ui_widget_layout_slices(obj);
+    u8 *menu = data_021601ec;
+    u8 *widget = ui_child_list_get(*(void **)(menu + UI_SLIDE_LIST_WIDGETS), 3);
+    s32 stateFlag = func_020c73d8(widget);
+    u16 previousStyle = *(u16 *)(widget + UI_LIST_OWNER_STYLE);
+    u8 controlIndex;
+    u16 style;
+    *(u16 *)(widget + UI_LIST_OWNER_STYLE) = stateFlag != 0 ? 0xd : 0xc;
+    if (*(volatile u16 *)(widget + UI_LIST_OWNER_STYLE) != previousStyle) {
+        ui_widget_layout_slices(widget);
     }
-    for (i = 0; i < 2; i++) {
-        u8 *sub = ui_child_list_get(*(void **)(p + 0x4c), i == 0 ? 5 : 6);
-        u16 subPrev = *(u16 *)(sub + 0x30);
-        if (flag == 0) {
-            *(u16 *)(sub + 0x30) = 0x12;
+    for (controlIndex = 0; controlIndex < 2; controlIndex++) {
+        u8 *control = ui_child_list_get(*(void **)(menu + UI_SLIDE_LIST_WIDGETS), controlIndex == 0 ? 5 : 6);
+        u16 previousControlStyle = *(u16 *)(control + UI_LIST_OWNER_STYLE);
+        if (stateFlag == 0) {
+            *(u16 *)(control + UI_LIST_OWNER_STYLE) = 0x12;
         }
-        if (*(u16 *)(sub + 0x30) != subPrev) {
-            ui_widget_layout_slices(sub);
+        if (*(u16 *)(control + UI_LIST_OWNER_STYLE) != previousControlStyle) {
+            ui_widget_layout_slices(control);
         }
     }
-    obj = ui_child_list_get(*(void **)(p + 0x4c), 4);
-    val = 0xf;
-    if (flag == 0) {
-        val = 0xe;
+    widget = ui_child_list_get(*(void **)(menu + UI_SLIDE_LIST_WIDGETS), 4);
+    style = 0xf;
+    if (stateFlag == 0) {
+        style = 0xe;
     }
-    *(u16 *)(obj + 0x30) = val;
+    *(u16 *)(widget + UI_LIST_OWNER_STYLE) = style;
 }
 
 void func_020ba4b4(void) {
