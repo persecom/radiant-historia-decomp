@@ -127,28 +127,29 @@ func_020a9610(shop+SHOP_TEXT_REQUESTS+row*SHOP_TEXT_ROW_STRIDE,*(u32 *)(shop+SHO
 }
 }
 
-void func_020ae35c(u8 *arg0) {
-    s32 i;
-    for (i = 0; i < 8; i++) {
-        u8 *node = *(u8 **)(arg0 + i * 4 + 0x13c);
-        if (node) {
-            func_020a9544(node);
-            ((u32 *)(arg0 + 0x13c))[i] = 0;
+void func_020ae35c(u8 *shop) {
+    /* Release shop message resources, unregister text printers, and destroy their widgets. */
+    s32 row;
+    for (row = 0; row < 8; row++) {
+        u8 *resource = *(u8 **)(shop + row * 4 + SHOP_TEXT_RESOURCES);
+        if (resource) {
+            func_020a9544(resource);
+            ((u32 *)(shop + SHOP_TEXT_RESOURCES))[row] = 0;
         }
     }
-    for (i = 0; i < 8; i++) {
-        s32 off = i * 0x50;
-        u8 *obj;
-        func_020a994c(arg0 + 0x170 + off);
-        func_020a98a0(arg0 + 0x170 + off);
-        obj = *(u8 **)(arg0 + off + 0x16c);
-        if (obj) {
-            if (i != 0 && i != 3 && i != 5) {
-                ((void (*)(u8 *))(*(void **)(obj + 12)))(obj);
+    for (row = 0; row < SHOP_TEXT_ROW_COUNT; row++) {
+        s32 rowOffset = row * SHOP_TEXT_ROW_STRIDE;
+        u8 *widget;
+        func_020a994c(shop + SHOP_TEXT_PRINTERS + rowOffset);
+        func_020a98a0(shop + SHOP_TEXT_PRINTERS + rowOffset);
+        widget = *(u8 **)(shop + rowOffset + SHOP_TEXT_WIDGETS);
+        if (widget) {
+            if (row != 0 && row != 3 && row != 5) {
+                ((void (*)(u8 *))(*(void **)(widget + 12)))(widget);
             } else {
-                ((s32 (*)(u8 *))(*(void **)(obj + 12)))(obj);
+                ((s32 (*)(u8 *))(*(void **)(widget + 12)))(widget);
             }
-            *(u32 *)(arg0 + off + 0x16c) = 0;
+            *(u32 *)(shop + rowOffset + SHOP_TEXT_WIDGETS) = 0;
         }
     }
 }
