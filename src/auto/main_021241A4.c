@@ -1,5 +1,6 @@
 /* 45 functions from 0x021241A4 to 0x021251A0 (main), found by ds-decomp. */
 #include "common.h"
+#include "texture_matrix_commands.h"
 
 typedef struct { u32 f[6]; } Row24;
 extern Row24 data_0215617c[];
@@ -54,7 +55,6 @@ void func_021241f0(s32 *out, u8 *p) {
     out[4] = (-ss * func_02001ff4()) >> 12;
 }
 
-#pragma push
 #pragma opt_peephole off
 void func_021242e4(s32 *arg0, u8 *arg1) {
 s32 w=*(u16 *)(arg1+0x2c)<<12; s32 h=*(u16 *)(arg1+0x2e)<<12; s32 val;
@@ -76,7 +76,6 @@ arg0[13]=(s32)(b>>8)+(h2<<15);
 }
 arg0[4]=(-*(s16 *)(arg1+0x20)*func_02001ff4())>>12;
 }
-#pragma pop
 void func_021243ac(s32 *__restrict arg0, u8 *__restrict arg1) {
  s32 x=*(s32*)(arg1+0x18);
  s32 y=*(s32*)(arg1+0x1c);
