@@ -420,30 +420,31 @@ void func_0211129c(u8 *arg0, s32 arg1) {
 
 extern const u16 data_02144c28[];
 extern u32 func_020c85cc(u8 *);
-void func_021112b0(u8 *arg0, u8 arg1) {
-    u16 vals[6];
-    u16 *dst = vals;
-    u8 *obj;
-    u16 i;
-    vals[0] = data_02144c28[0];
-    vals[1] = data_02144c28[1];
-    vals[2] = data_02144c28[2];
-    vals[3] = data_02144c28[3];
-    vals[4] = data_02144c28[4];
-    vals[5] = data_02144c28[5];
-    for (i = 0; i < 6; i++) {
-        obj = ui_child_list_get(*(void **)(arg0 + 0x30), dst[i]);
-        if (obj != NULL) {
-            u32 val;
-            if (((u32 (*)(u8 *))(*(void **)(obj + 0x28)))(obj) == 4) {
-                val = func_020c85cc(obj);
+void func_021112b0(u8 *screen, u8 depth) {
+    /* Shift six children to a new screen depth while preserving their relative depths. */
+    u16 childIds[6];
+    u16 *childOrder = childIds;
+    u8 *child;
+    u16 childIndex;
+    childIds[0] = data_02144c28[0];
+    childIds[1] = data_02144c28[1];
+    childIds[2] = data_02144c28[2];
+    childIds[3] = data_02144c28[3];
+    childIds[4] = data_02144c28[4];
+    childIds[5] = data_02144c28[5];
+    for (childIndex = 0; childIndex < UI_SCREEN_DEPTH_CHILD_COUNT; childIndex++) {
+        child = ui_child_list_get(*(void **)(screen + UI_SCREEN_CHILDREN), childOrder[childIndex]);
+        if (child != NULL) {
+            u32 childDepth;
+            if (((u32 (*)(u8 *))(*(void **)(child + UI_DEPTH_CHILD_GET_KIND)))(child) == UI_DEPTH_CHILD_TEXT_KIND) {
+                childDepth = func_020c85cc(child);
             } else {
-                val = *(u8 *)(obj + 0x43);
+                childDepth = *(u8 *)(child + UI_DEPTH_CHILD_DEPTH);
             }
-            ((void (*)(u8 *, u8))(*(void **)(obj + 0x1c)))(obj, arg1 + (val - *(u8 *)(arg0 + 0x38)));
+            ((void (*)(u8 *, u8))(*(void **)(child + UI_DEPTH_CHILD_SET_DEPTH)))(child, depth + (childDepth - *(u8 *)(screen + UI_SCREEN_DEPTH)));
         }
     }
-    *(u8 *)(arg0 + 0x38) = arg1;
+    *(u8 *)(screen + UI_SCREEN_DEPTH) = depth;
 }
 
 void func_02111374(u8 *arg0, u32 arg1) {
