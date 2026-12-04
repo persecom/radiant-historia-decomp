@@ -2606,6 +2606,7 @@ typedef struct UiGridOverlayLayout { s16 v[63]; } UiGridOverlayLayout;
 /* Nitro character graphics block signature and common block header size. */
 enum NitroCharacterBlockLayout {
     NITRO_CHARACTER_BLOCK_SIGNATURE = 0x43484152,
+    NITRO_PALETTE_BLOCK_SIGNATURE = 0x504c5454,
     NITRO_RESOURCE_BLOCK_HEADER_BYTES = 8
 };
 
