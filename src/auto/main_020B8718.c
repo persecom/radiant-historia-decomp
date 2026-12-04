@@ -76,39 +76,40 @@ extern void func_020c93f4(void *, u16);
 extern u16 func_020c94a8(void *);
 extern s16 func_020c94b0(void *);
 
+/* Release the menu resources, unregister its tasks, and restore display state. */
 void func_020b8718(void) {
-s32 zero=0;
-u8 *p;
-s32 i;
-func_020a3b84();func_02107104();func_02112ed8();func_020a2e24();
-p=data_021601ec;
-if(p) {
-for(i=0;i<5;i++) {
-func_020a9544(*(void **)(p+0x60+i*4));
-func_020a9544(*(void **)(p+0x74+i*4));
-}
-func_020a9544(*(void **)(p+0x88));
-if(*(void **)(p+0x48)) {
-func_020c9940(*(void **)(p+0x48));
-if(*(void **)(p+0x48)) {func_0210c5dc(*(void **)(p+0x48));*(void **)(p+0x48)=0;}
-*(void **)(p+0x48)=0;
-}
-if(*(void **)(p+0x4c)) {
-func_020c9940(*(void **)(p+0x4c));
-if(*(void **)(p+0x4c)) {func_0210c5dc(*(void **)(p+0x4c));*(void **)(p+0x4c)=0;}
-*(void **)(p+0x4c)=0;
-}
-func_0210dba0(p+0x14);func_0210dbe8(p+0x28);func_0210da14(p);
-if(data_021601ec) func_0210c5dc(data_021601ec);
-data_021601ec=0;
-}
-if(*(void **)(data_02160204+0x10c)) {
-func_020de29c(*(void **)(data_02160204+0x10c));
-*(void **)(data_02160204+0x10c)=0;
-}
-func_0210e290(zero);
-data_02162858[0]=0;data_02162854=0;
-func_0210f138();
+    s32 disabled=0;
+    u8 *screen;
+    s32 resourceIndex;
+    func_020a3b84();func_02107104();func_02112ed8();func_020a2e24();
+    screen=data_021601ec;
+    if(screen) {
+        for(resourceIndex=0;resourceIndex<UI_SLIDE_RESOURCE_COUNT;resourceIndex++) {
+            func_020a9544(*(void **)(screen+UI_SLIDE_FIRST_RESOURCES+resourceIndex*4));
+            func_020a9544(*(void **)(screen+UI_SLIDE_SECOND_RESOURCES+resourceIndex*4));
+        }
+        func_020a9544(*(void **)(screen+UI_SLIDE_EXTRA_RESOURCE));
+        if(*(void **)(screen+UI_SLIDE_WIDGETS)) {
+            func_020c9940(*(void **)(screen+UI_SLIDE_WIDGETS));
+            if(*(void **)(screen+UI_SLIDE_WIDGETS)) {func_0210c5dc(*(void **)(screen+UI_SLIDE_WIDGETS));*(void **)(screen+UI_SLIDE_WIDGETS)=0;}
+            *(void **)(screen+UI_SLIDE_WIDGETS)=0;
+        }
+        if(*(void **)(screen+UI_SLIDE_SECOND_WIDGET_LIST)) {
+            func_020c9940(*(void **)(screen+UI_SLIDE_SECOND_WIDGET_LIST));
+            if(*(void **)(screen+UI_SLIDE_SECOND_WIDGET_LIST)) {func_0210c5dc(*(void **)(screen+UI_SLIDE_SECOND_WIDGET_LIST));*(void **)(screen+UI_SLIDE_SECOND_WIDGET_LIST)=0;}
+            *(void **)(screen+UI_SLIDE_SECOND_WIDGET_LIST)=0;
+        }
+        func_0210dba0(screen+0x14);func_0210dbe8(screen+0x28);func_0210da14(screen);
+        if(data_021601ec) func_0210c5dc(data_021601ec);
+        data_021601ec=0;
+    }
+    if(*(void **)(data_02160204+0x10c)) {
+        func_020de29c(*(void **)(data_02160204+0x10c));
+        *(void **)(data_02160204+0x10c)=0;
+    }
+    func_0210e290(disabled);
+    data_02162858[0]=0;data_02162854=0;
+    func_0210f138();
 }
 
 void func_020b8844(void) {
