@@ -188,30 +188,31 @@ void func_020b485c(void) {
     func_021167ac(data_021601e8, 0x60);
 }
 
+/* Destroy every shop object, both sliding models, and their owning manager. */
 void func_020b48bc(void) {
-if(data_021601e8 == NULL) return;
-while(*(void **)data_021601e8 != NULL)
-func_020b4c00(*(u8 **)data_021601e8);
-if(*(void **)(data_021601e8+12) != NULL) {
-if(**(void ***)(data_021601e8+12) != NULL)
-func_020ec548(**(void ***)(data_021601e8+12));
-if(*(void **)(data_021601e8+12) != NULL) {
-func_0210c5dc(*(void **)(data_021601e8+12));
-*(void **)(data_021601e8+12) = NULL;
-}
-}
-if(*(void **)(data_021601e8+16) != NULL) {
-if(**(void ***)(data_021601e8+16) != NULL)
-func_020ec548(**(void ***)(data_021601e8+16));
-if(*(void **)(data_021601e8+16) != NULL) {
-func_0210c5dc(*(void **)(data_021601e8+16));
-*(void **)(data_021601e8+16) = NULL;
-}
-}
-if(data_021601e8 != NULL) {
-func_0210c5dc(data_021601e8);
-data_021601e8 = NULL;
-}
+    if (data_021601e8 == NULL) return;
+    while (*(void **)data_021601e8 != NULL)
+        func_020b4c00(*(u8 **)data_021601e8);
+    if (*(void **)(data_021601e8 + SHOP_OBJECT_MANAGER_SLIDE_0) != NULL) {
+        if (**(void ***)(data_021601e8 + SHOP_OBJECT_MANAGER_SLIDE_0) != NULL)
+            func_020ec548(**(void ***)(data_021601e8 + SHOP_OBJECT_MANAGER_SLIDE_0));
+        if (*(void **)(data_021601e8 + SHOP_OBJECT_MANAGER_SLIDE_0) != NULL) {
+            func_0210c5dc(*(void **)(data_021601e8 + SHOP_OBJECT_MANAGER_SLIDE_0));
+            *(void **)(data_021601e8 + SHOP_OBJECT_MANAGER_SLIDE_0) = NULL;
+        }
+    }
+    if (*(void **)(data_021601e8 + SHOP_OBJECT_MANAGER_SLIDE_1) != NULL) {
+        if (**(void ***)(data_021601e8 + SHOP_OBJECT_MANAGER_SLIDE_1) != NULL)
+            func_020ec548(**(void ***)(data_021601e8 + SHOP_OBJECT_MANAGER_SLIDE_1));
+        if (*(void **)(data_021601e8 + SHOP_OBJECT_MANAGER_SLIDE_1) != NULL) {
+            func_0210c5dc(*(void **)(data_021601e8 + SHOP_OBJECT_MANAGER_SLIDE_1));
+            *(void **)(data_021601e8 + SHOP_OBJECT_MANAGER_SLIDE_1) = NULL;
+        }
+    }
+    if (data_021601e8 != NULL) {
+        func_0210c5dc(data_021601e8);
+        data_021601e8 = NULL;
+    }
 }
 
 void *func_020b498c(void *arg0, s32 arg1, s32 arg2) {
