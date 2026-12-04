@@ -463,47 +463,48 @@ extern s32 func_020dddf0(void *, void *);
 extern void func_020ddd5c(void *);
 extern void func_020d2bf0(void *, void *, s32, s32);
 extern void func_02060604(void);
-void func_0205c520(u8 *arg0) {
-    u8 *sub = *(u8 **)(arg0 + 0x128);
-    u8 flag = 0;
-    s32 vec[3];
-    s32 dy;
+void func_0205c520(u8 *actor) {
+    /* Approach a battle grid slot and advance the command when horizontal and vertical movement finish. */
+    u8 *command = *(u8 **)(actor + ACTOR_RESOURCE_128);
+    u8 finishedAxes = 0;
+    s32 targetPosition[3];
+    s32 heightDifference;
 
-    if (*(s16 *)(sub + 0x1c) == 0) {
-        s32 dist;
-        *(s32 *)(arg0 + 0x30) = 0;
-        *(s32 *)(arg0 + 0x34) = 0;
-        *(s32 *)(arg0 + 0x38) = 0;
-        func_0202bcd4(vec, *(u32 *)(sub + 0x30) & 0xff);
-        vec[1] = *(s32 *)(arg0 + 4);
-        *(s32 *)(sub + 0x44) = vec[0];
-        *(s32 *)(sub + 0x48) = vec[1];
-        *(s32 *)(sub + 0x4c) = vec[2];
-        dist = func_020dddf0(sub + 0x44, arg0);
-        if (**(u8 **)(arg0 + 0x118) != 0) {
-            *(s32 *)(arg0 + 0x78) = *(s32 *)(sub + 0x34);
+    if (*(s16 *)(command + ACTOR_APPROACH_PHASE) == 0) {
+        s32 distance;
+        *(s32 *)(actor + FIELD_ACTOR_MOVE_X) = 0;
+        *(s32 *)(actor + FIELD_ACTOR_MOVE_Y) = 0;
+        *(s32 *)(actor + FIELD_ACTOR_MOVE_Z) = 0;
+        func_0202bcd4(targetPosition, *(u32 *)(command + ACTOR_APPROACH_GRID_SLOT) & 0xff);
+        targetPosition[1] = *(s32 *)(actor + ACTOR_POSITION_Y);
+        *(s32 *)(command + ACTOR_APPROACH_TARGET) = targetPosition[0];
+        *(s32 *)(command + ACTOR_APPROACH_TARGET + 4) = targetPosition[1];
+        *(s32 *)(command + ACTOR_APPROACH_TARGET + 8) = targetPosition[2];
+        distance = func_020dddf0(command + ACTOR_APPROACH_TARGET, actor);
+        if (**(u8 **)(actor + ACTOR_RESOURCE_118) != 0) {
+            *(s32 *)(actor + FIELD_ACTOR_MOVE_SCALE) = *(s32 *)(command + ACTOR_APPROACH_SPEED);
         } else {
-            *(s32 *)(arg0 + 0x78) = dist / 140;
+            *(s32 *)(actor + FIELD_ACTOR_MOVE_SCALE) = distance / ACTOR_APPROACH_DEFAULT_DURATION;
         }
-        func_020ddd5c(arg0);
-        func_020d2bf0(arg0, sub + 0x44, 0x8000, 0x14);
-        *(s16 *)(sub + 0x1c) = 1;
+        func_020ddd5c(actor);
+        func_020d2bf0(actor, command + ACTOR_APPROACH_TARGET, 0x8000, ACTOR_APPROACH_STOP_DISTANCE);
+        *(s16 *)(command + ACTOR_APPROACH_PHASE) = 1;
     }
     func_02060604();
-    func_0205bc60((s32 *)arg0, &flag, 0x14);
-    dy = (*(s32 *)(arg0 + 0x28) - *(s32 *)(arg0 + 4)) >> 12;
-    if (dy < 0) {
-        dy = -dy;
+    func_0205bc60((s32 *)actor, &finishedAxes, ACTOR_APPROACH_STOP_DISTANCE);
+    heightDifference = (*(s32 *)(actor + 0x28) - *(s32 *)(actor + ACTOR_POSITION_Y)) >> 12;
+    if (heightDifference < 0) {
+        heightDifference = -heightDifference;
     }
-    if (dy < 10) {
-        *(s32 *)(arg0 + 4) = *(s32 *)(arg0 + 0x28);
-        *(s32 *)(arg0 + 0x34) = 0;
-        flag++;
+    if (heightDifference < ACTOR_APPROACH_HEIGHT_TOLERANCE) {
+        *(s32 *)(actor + ACTOR_POSITION_Y) = *(s32 *)(actor + 0x28);
+        *(s32 *)(actor + FIELD_ACTOR_MOVE_Y) = 0;
+        finishedAxes++;
     }
-    if (flag >= 2) {
-        func_020d4eb8(arg0);
+    if (finishedAxes >= 2) {
+        func_020d4eb8(actor);
     } else {
-        func_020020f8(arg0, arg0 + 0x30, arg0);
+        func_020020f8(actor, actor + FIELD_ACTOR_MOVE_X, actor);
     }
 }
 
