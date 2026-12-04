@@ -3,6 +3,13 @@
 #ifndef COMMON_H
 #define COMMON_H
 
+/* Command-panel entrance animation uses one shared 20.12 offset, decayed per widget. */
+enum BattleCommandSlideConstants {
+    BATTLE_COMMAND_SLIDE_OFFSET = 0x5c,
+    BATTLE_COMMAND_SLIDE_RETAIN_PERCENT = 60,
+    BATTLE_COMMAND_SLIDE_ACTIVE_THRESHOLD = 0x800
+};
+
 /* Saved camera views used while the menu is displayed. */
 enum MenuCameraLayout {
     MENU_CAMERA_VIEW_SIZE = 0xcc,
