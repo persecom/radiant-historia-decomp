@@ -42,4 +42,14 @@ enum CaptureSpriteLayout {
     CAPTURE_SPRITE_PALETTE = 0xf000
 };
 
+/* Scheduler initialization: list links follow the callback/priority/context words. */
+enum FrameSchedulerInit {
+    FRAME_TASK_LINK_OFFSET = 0xc,
+    FRAME_UPDATE_STEP = 0x10,
+    FRAME_UPDATE_STEP_SECONDARY = 0x14,
+    FRAME_MAIN_CALLBACK = 0x1c,
+    FRAME_TARGET_RATE = 0x24,
+    FRAME_HALF_RATE = 0x28,
+    FRAME_FULL_RATE_HZ = 60
+};
 #endif
