@@ -261,14 +261,15 @@ void func_0208ccc4(u32 buttonId, s16 x, s16 y) {
 }
 
 void func_0208ce74(void) {
-    Unk14 buf = data_02141300;
-    if (*(s16 *)(data_0216010c + 0x51ae) & 4) {
+    /* Draw the top-right cancel button and consume its one-frame activation highlight. */
+    UiTexturedQuadWords cancelButton = data_02141300;
+    if (*(s16 *)(data_0216010c + 0x51ae) & MENU_WIDGET_ACTIVATED) {
         func_020a3bbc(0x1a);
-        *(s16 *)(data_0216010c + 0x51ae) &= ~4;
+        *(s16 *)(data_0216010c + 0x51ae) &= ~MENU_WIDGET_ACTIVATED;
     } else {
         func_020a3bbc(0x19);
     }
-    func_021098ac(&buf);
+    func_021098ac(&cancelButton);
 }
 
 void func_0208cef8(s32 value) {
