@@ -1,5 +1,6 @@
 /* 20 functions from 0x021231B0 to 0x021241A4 (main), found by ds-decomp. */
 #include "common.h"
+#include "texture_matrix_commands.h"
 extern s32 data_02171264[], data_02171268[], data_0217126c[];
 extern void func_02008e38(const void *, void *, u32);
 static inline void ScalePair_02123da4(s32 scale, u32 *a, u32 *b) {
@@ -51,34 +52,36 @@ arg0[13]=(*(s32 *)(arg1+0x28) * *(u16 *)(arg1+0x2e))<<4;
 arg0[4]=0;
 }
 
-void func_02123744(s32 *__restrict out, u8 *p) {
-    s32 w = *(u16 *)(p + 0x2c) << 12;
-    s32 h = *(u16 *)(p + 0x2e) << 12;
-    s32 s, c, sx, sy, xs, xc, ys, cy;
+/* Build a texture matrix with scale and rotation about the texture center. */
+void func_02123744(s32 *__restrict matrix, u8 *material) {
+    s32 widthFx = *(u16 *)(material + TEX_SRT_WIDTH) << 12;
+    s32 heightFx = *(u16 *)(material + TEX_SRT_HEIGHT) << 12;
+    s32 sinAngle, cosAngle, scaleS, scaleT, scaledSinS, scaledCosS, scaledSinT, scaledCosT;
 
-    func_02002058(h, w);
-    s = *(s16 *)(p + 0x20);
-    sx = *(s32 *)(p + 0x18);
-    c = *(s16 *)(p + 0x22);
-    sy = *(s32 *)(p + 0x1c);
-    xs = ((s64)sx * s) >> 12;
-    xc = ((s64)sx * c) >> 12;
-    ys = ((s64)sy * s) >> 12;
-    cy = ((s64)sy * c) >> 12;
-    out[0] = xc;
-    out[5] = cy;
-    out[1] = (-ys * func_02001ff4()) >> 12;
-    func_02002058(w, h);
+    func_02002058(heightFx, widthFx);
+    sinAngle = *(s16 *)(material + TEX_SRT_SIN);
+    scaleS = *(s32 *)(material + TEX_SRT_SCALE_S);
+    cosAngle = *(s16 *)(material + TEX_SRT_COS);
+    scaleT = *(s32 *)(material + TEX_SRT_SCALE_T);
+    scaledSinS = ((s64)scaleS * sinAngle) >> 12;
+    scaledCosS = ((s64)scaleS * cosAngle) >> 12;
+    scaledSinT = ((s64)scaleT * sinAngle) >> 12;
+    scaledCosT = ((s64)scaleT * cosAngle) >> 12;
+    matrix[0] = scaledCosS;
+    matrix[5] = scaledCosT;
+    matrix[1] = (-scaledSinT * func_02001ff4()) >> 12;
+    func_02002058(widthFx, heightFx);
     {
-        s32 a = ys - cy;
-        s32 b = xs + xc;
-        out[12] = (*(u16 *)(p + 0x2c) * (*(s32 *)(p + 0x18) - b)) << 3;
-        out[13] = (*(u16 *)(p + 0x2e) * ((a - *(s32 *)(p + 0x1c)) + 0x2000)) << 3;
+        s32 rotationOffsetT = scaledSinT - scaledCosT;
+        s32 rotationOffsetS = scaledSinS + scaledCosS;
+        matrix[12] = (*(u16 *)(material + TEX_SRT_WIDTH) * (*(s32 *)(material + TEX_SRT_SCALE_S) - rotationOffsetS)) << 3;
+        matrix[13] = (*(u16 *)(material + TEX_SRT_HEIGHT) * ((rotationOffsetT - *(s32 *)(material + TEX_SRT_SCALE_T)) + MATERIAL_TEXMTX_TWO)) << 3;
     }
-    out[4] = (xs * func_02001ff4()) >> 12;
+    matrix[4] = (scaledSinS * func_02001ff4()) >> 12;
 }
 
-#pragma opt_common_subs off
+#pragma push
+#pragma opt_lifetimes off
 void func_02123824(s32 *arg0, u8 *arg1)
 {
   s32 w = (*((u16 *) (arg1 + 0x2c))) << 12;
@@ -105,6 +108,7 @@ void func_02123824(s32 *arg0, u8 *arg1)
   }
   arg0[4] = ((*((s16 *) (arg1 + 0x20))) * func_02001ff4()) >> 12;
 }
+#pragma pop
 void func_021238d0(s32 *__restrict arg0, u8 *__restrict arg1) {
     s32 x = *(s32 *)(arg1 + 0x18);
     s32 y = *(s32 *)(arg1 + 0x1c);
