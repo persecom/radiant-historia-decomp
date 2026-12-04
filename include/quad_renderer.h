@@ -19,7 +19,7 @@
 #define QUAD_GX_BUSY 0x08000000
 #define QUAD_FX_ONE 0x1000
 
-/* Untextured line strips use fixed-point XY scale and opaque, uncullled polygons. */
+/* Untextured line strips use fixed-point XY scale and opaque, unculled polygons. */
 enum LineStripRenderConstant {
     LINE_STRIP_XY_SCALE = 0x1000000,
     LINE_STRIP_POLYGON_ATTR = 0x1f20c0,
