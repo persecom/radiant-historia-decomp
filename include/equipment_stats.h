@@ -27,4 +27,17 @@ enum EquipmentPortraitSlideLayout {
     EQUIP_SLIDE_FINAL_X = 0x82,
     EQUIP_SLIDE_FRACTION_BITS = 12
 };
+/* Shop classification uses half-open ID ranges; gaps are invalid. */
+enum ShopItemKind {
+    SHOP_ITEM_KIND_INVALID = -1, SHOP_ITEM_KIND_CONSUMABLE = 0,
+    SHOP_ITEM_KIND_OTHER = 4
+};
+enum ShopItemIdRange {
+    SHOP_ITEM_ID_LIMIT = 0x385,
+    SHOP_CONSUMABLE_FIRST = 1, SHOP_CONSUMABLE_END = 0x33,
+    SHOP_OTHER_FIRST = 0xc9, SHOP_OTHER_END = 0x10f,
+    SHOP_WEAPON_FIRST = 0x12d, SHOP_WEAPON_END = 0x1a9,
+    SHOP_ARMOR_FIRST = 0x208, SHOP_ARMOR_END = 0x26c,
+    SHOP_ACCESSORY_FIRST = 0x2bd, SHOP_ACCESSORY_END = 0x31e
+};
 #endif
