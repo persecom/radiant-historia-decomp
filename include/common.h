@@ -1575,6 +1575,19 @@ enum BattleHitResolutionLayout {
 /* Restore displaced combatants, wait for movement, then resolve landing traps. */
 /* Presence of surviving party/enemy actors selects the post-action flow. */
 /* Cell animation controller: 20.12 elapsed time and playback rate, plus sequence and cell bank. */
+/* OAM manager cursor offsets and the software bank's attribute buffer. */
+enum OamManagerLayout {
+    OAM_MANAGER_FIRST = 4, OAM_MANAGER_LAST = 6, OAM_MANAGER_CURRENT = 8,
+    OAM_MANAGER_BANK_BYTES = 0x540, OAM_MANAGER_ATTRIBUTES = 0x100,
+    OAM_MANAGER_ENTRY_BYTES = 8, OAM_AFFINE_INDEX_UNCHANGED = 0xfffe
+};
+typedef struct OamAttributeBits {
+    u32 y : 8;
+    u32 rsMode : 2;
+    u32 pad : 15;
+    u32 rsParam : 5;
+    u32 pad2 : 2;
+} OamAttributeBits;
 enum CellAnimationLayout {
     CELL_ANIM_CURRENT_FRAME = 4,
     CELL_ANIM_REVERSE = 8, CELL_ANIM_PLAYING = 12,
