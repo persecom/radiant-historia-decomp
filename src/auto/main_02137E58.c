@@ -621,27 +621,28 @@ s8 func_02138d60(u8 *arg0) {
 
 extern u8 data_0215ca80[48];
 extern void func_02139664(void *, void *, s32, s32, s32);
-void func_02138d68(u8 *arg0, s32 arg1)
+void func_02138d68(u8 *sound, s32 targetVolume)
 {
-  int new_var;
-  u8 *new_var2;
-  if ((*((u32 *) (arg0 + 0x58))) == 0)
-  {
-    func_02126c20(data_0215ca80);
-    return;
-  }
-  func_02126c00();
-  *((s32 *) (arg0 + 0xc4)) = arg1;
-  new_var = 0x18;
-  {
-    u8 *arr = arg0 + new_var;
-    new_var2 = arr + ((*((volatile s32 *) (arg0 + 0x10))) * 0xc);
-    if ((*((s8 *) (new_var2 + 4))) != 1)
+    /* Store the output volume and fade the current slot unless its state is 1. */
+    int slotsOffset;
+    u8 *currentSlot;
+    if ((*((u32 *)(sound + ACS_SOUND_INITIALIZED))) == 0)
     {
-      func_02139664(arg0, arr + ((*((volatile s32 *) (arg0 + 0x10))) * 0xc), 0, 0, arg1);
+        func_02126c20(data_0215ca80);
+        return;
     }
-  }
-  func_02126c0c();
+    func_02126c00();
+    *((s32 *)(sound + ACS_SOUND_TARGET_VOLUME)) = targetVolume;
+    slotsOffset = ACS_SOUND_SLOTS;
+    {
+        u8 *slots = sound + slotsOffset;
+        currentSlot = slots + ((*((volatile s32 *)(sound + ACS_SOUND_CURRENT_SLOT))) * ACS_SOUND_SLOT_BYTES);
+        if ((*((s8 *)(currentSlot + ACS_SOUND_SLOT_STATE))) != 1)
+        {
+            func_02139664(sound, slots + ((*((volatile s32 *)(sound + ACS_SOUND_CURRENT_SLOT))) * ACS_SOUND_SLOT_BYTES), 0, 0, targetVolume);
+        }
+    }
+    func_02126c0c();
 }
 
 void func_02138dd8(u8 *arg0, u32 arg1) {
