@@ -13,4 +13,12 @@ enum SceneSetupLayout {
     SCENE_SETUP_SELECTION = 0x23c,
     SCENE_SETUP_NEW_GAME = 0, SCENE_SETUP_CONTINUE = 1
 };
+/* Tile animation for the title selection marker, in eight-update steps. */
+enum TitleMarkerAnimation {
+    TITLE_MARKER_SPRITE = 0x154,
+    TITLE_MARKER_FRAME = 0x158,
+    TITLE_MARKER_REVERSE = 0x159,
+    TITLE_MARKER_STEP = 8,
+    TITLE_MARKER_CYCLE = 32
+};
 #endif
