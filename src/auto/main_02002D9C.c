@@ -223,12 +223,13 @@ void func_02003c78(void *source, u32 destinationOffset, u32 byteCount) {
 }
 
 extern u32 func_02003454(void);
-void func_02003ce8(void *arg0, u32 arg1, u32 arg2) {
-    u32 base = func_02003454();
-    if (data_02145ba4 != -1 && arg2 > 0x30) {
-        func_020085ec(data_02145ba4, arg0, base + arg1, arg2, 1);
+void func_02003ce8(void *source, u32 destinationOffset, u32 byteCount) {
+    /* Upload sub-engine BG0 character data, using 32-bit DMA for larger transfers. */
+    u32 characterBase = func_02003454();
+    if (data_02145ba4 != GX_UPLOAD_DMA_DISABLED && byteCount > GX_UPLOAD_CPU_COPY32_MAX_BYTES) {
+        func_020085ec(data_02145ba4, source, characterBase + destinationOffset, byteCount, 1);
     } else {
-        func_02008e38(arg0, base + arg1, arg2);
+        func_02008e38(source, characterBase + destinationOffset, byteCount);
     }
 }
 
