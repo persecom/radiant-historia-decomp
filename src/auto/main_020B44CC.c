@@ -321,14 +321,15 @@ void func_020b4c00(u8 *arg0) {
     }
 }
 
-s32 func_020b4c60(u32 arg0, u32 arg1, u32 arg2, void *arg3, u8 arg4, u8 arg5) {
-    char buf[0x20];
-    if (arg4 == 0) {
-        func_02005e80(buf, data_02150ccc, arg0, arg1, arg2);
-    } else if (arg4 == 1) {
-        func_02005e80(buf, data_02150cf0, arg2, arg3);
+/* Build a battle-event or time-move script path and report whether its task loaded. */
+s32 func_020b4c60(u32 eventId, u32 eventVariant, u32 scriptId, void *taskParameter, u8 pathKind, u8 scheduleMode) {
+    char scriptPath[EVENT_SCRIPT_PATH_BYTES];
+    if (pathKind == EVENT_SCRIPT_PATH_BATTLE) {
+        func_02005e80(scriptPath, data_02150ccc, eventId, eventVariant, scriptId);
+    } else if (pathKind == EVENT_SCRIPT_PATH_TIME_MOVE) {
+        func_02005e80(scriptPath, data_02150cf0, scriptId, taskParameter);
     }
-    return func_020b4b40(buf, arg3, arg5) != 0 ? 1 : 0;
+    return func_020b4b40(scriptPath, taskParameter, scheduleMode) != 0 ? 1 : 0;
 }
 
 void func_020b4cd8(u32 arg0, s32 arg1) {
