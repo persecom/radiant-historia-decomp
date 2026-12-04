@@ -432,30 +432,31 @@ void func_0212f0d4(void *arg0) {
     func_02013878(arg0, 0, 0x2c);
 }
 
-void func_0212f0f0(u32 *arg0, void *arg1) {
+/* Reset an audio bit reader for a stream and derive its refill size from total capacity. */
+void func_0212f0f0(u32 *reader, void *stream) {
     s32 zero;
     s32 one;
-    s32 a;
-    s32 b;
-    s32 sum;
-    if (arg0 == NULL) {
+    s32 bufferedBytes;
+    s32 freeBytes;
+    s32 capacity;
+    if (reader == NULL) {
         return;
     }
     zero = 0;
     one = 1;
-    func_02013878(arg0, zero, 0x2c);
-    arg0[1] = (u32)arg1;
-    arg0[4] = zero;
-    a = ((Vtable_0212f038 *)*(void **)arg1)->method(arg1, one);
-    b = ((Vtable_0212f038 *)*(void **)arg1)->method(arg1, zero);
-    sum = a + b;
-    arg0[5] = sum;
-    arg0[6] = sum / 4;
-    arg0[9] = zero;
-    arg0[7] = zero;
-    arg0[8] = zero;
-    arg0[10] = zero;
-    arg0[0] = one;
+    func_02013878(reader, zero, AUDIO_BIT_READER_BYTES);
+    reader[AUDIO_BIT_READER_STREAM] = (u32)stream;
+    reader[AUDIO_BIT_READER_POSITION] = zero;
+    bufferedBytes = ((Vtable_0212f038 *)*(void **)stream)->method(stream, one);
+    freeBytes = ((Vtable_0212f038 *)*(void **)stream)->method(stream, zero);
+    capacity = bufferedBytes + freeBytes;
+    reader[AUDIO_BIT_READER_CAPACITY] = capacity;
+    reader[AUDIO_BIT_READER_REFILL_BYTES] = capacity / 4;
+    reader[AUDIO_BIT_READER_BYTES_LEFT] = zero;
+    reader[AUDIO_BIT_READER_SPAN] = zero;
+    reader[AUDIO_BIT_READER_SPAN_LENGTH] = zero;
+    reader[AUDIO_BIT_READER_CURSOR] = zero;
+    reader[AUDIO_BIT_READER_ACTIVE] = one;
 }
 
 void func_0212f384(s32 *, s32, s32 *, s32 *);
