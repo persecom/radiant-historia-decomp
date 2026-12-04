@@ -19,6 +19,14 @@ enum TimeMoveCleanupLayout {
     TIMEMOVE_MESSAGE_FILE_COUNT = 3
 };
 /* Text display state embeds a text cursor and keeps its initial position and motion. */
+/* Word indices of the six fixed memory-backed stream records. */
+enum MemoryStreamRecordWord {
+    MEMORY_STREAM_SLOT_COUNT = 6,
+    MEMORY_STREAM_VTABLE = 0, MEMORY_STREAM_ALLOCATED = 1,
+    MEMORY_STREAM_INTERFACE_ID = 2, MEMORY_STREAM_BASE = 5,
+    MEMORY_STREAM_SIZE = 6, MEMORY_STREAM_ERROR_CALLBACK = 7,
+    MEMORY_STREAM_ERROR_CONTEXT = 8
+};
 enum TextDisplaySetupLayout {
     TEXT_DISPLAY_RESOURCES = 0,
     TEXT_DISPLAY_RENDERER = 4,
