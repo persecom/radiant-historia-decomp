@@ -49,44 +49,45 @@ void func_02030468(void *,s32);
 s32 func_02030528(void *,s32);
 void func_020e26f0(s32,s32,s32);
 
-void func_020da8c0(u8 *p,s32 arg1) {
- u8 *q=*(u8 **)(p+0x128);
+/* Refresh the battle actor's animation from its unit status and queued action. */
+void func_020da8c0(u8 *actor,s32 defaultAnimState) {
+ u8 *actionContext=*(u8 **)(actor+BATTLE_ACTOR_ACTION_CONTEXT);
  s32 zero=0;
- func_02030468(*(void **)(p+0x118),zero);
- if (**(u8 **)(p+0x118)==0) {
-  s32 id=*(s32 *)(q+0x24);
-  if(id!=0x38b && id!=0x38e) {
-   if(func_02030528(*(void **)(p+0x118),32)) {
-    *(u32 *)(q+0x18)=(*(u32 *)(q+0x18)|8)&~2;
-    *(u16 *)(p+0x8a)=0x109e;
-    func_020da870(p,19,14);
-   } else if(func_02030528(*(void **)(p+0x118),16)) {
-    *(u32 *)(q+0x18)=(*(u32 *)(q+0x18)|8)&~2;
-    func_020da870(p,7,14);
-   } else if(*(u32 *)(q+0x18)&2) {
-    p[0x9c]=zero;
-    *(u16 *)(p+0x8a)=0x109e;
+ func_02030468(*(void **)(actor+BATTLE_ACTOR_UNIT),zero);
+ if (**(u8 **)(actor+BATTLE_ACTOR_UNIT)==0) {
+  s32 nextActionState=*(s32 *)(actionContext+BATTLE_ACTION_NEXT_STATE);
+  if(nextActionState!=0x38b && nextActionState!=0x38e) {
+   if(func_02030528(*(void **)(actor+BATTLE_ACTOR_UNIT),32)) {
+    *(u32 *)(actionContext+0x18)=(*(u32 *)(actionContext+0x18)|8)&~2;
+    *(u16 *)(actor+0x8a)=0x109e;
+    func_020da870(actor,19,14);
+   } else if(func_02030528(*(void **)(actor+BATTLE_ACTOR_UNIT),16)) {
+    *(u32 *)(actionContext+0x18)=(*(u32 *)(actionContext+0x18)|8)&~2;
+    func_020da870(actor,7,14);
+   } else if(*(u32 *)(actionContext+0x18)&2) {
+    actor[0x9c]=zero;
+    *(u16 *)(actor+0x8a)=0x109e;
    } else {
-    *(u16 *)(p+0x8a)=0x109e;
-    func_020da870(p,3,14);
+    *(u16 *)(actor+0x8a)=0x109e;
+    func_020da870(actor,3,14);
    }
   }
-  func_020e26f0(1<<*(u16 *)(p+0x90),999,10);
- } else if(**(u8 **)(p+0x118)==1) {
-  if(func_02030528(*(void **)(p+0x118),32)) {
-   *(u32 *)(q+0x18)|=8;
-   *(u16 *)(p+0x8a)=0x109e;
-   func_020da870(p,19,14);
-   *(u16 *)(p+0x98)=zero;
-   p[0xa2]&=~4;
-  } else if(func_02030528(*(void **)(p+0x118),16)) {
-   *(u32 *)(q+0x18)|=8;
-   func_020da870(p,zero,14);
-   *(u16 *)(p+0x98)=zero;
-   p[0xa2]&=~4;
+  func_020e26f0(1<<*(u16 *)(actor+BATTLE_ACTOR_ID_OFFSET),999,10);
+ } else if(**(u8 **)(actor+BATTLE_ACTOR_UNIT)==1) {
+  if(func_02030528(*(void **)(actor+BATTLE_ACTOR_UNIT),32)) {
+   *(u32 *)(actionContext+0x18)|=8;
+   *(u16 *)(actor+0x8a)=0x109e;
+   func_020da870(actor,19,14);
+   *(u16 *)(actor+0x98)=zero;
+   actor[0xa2]&=~4;
+  } else if(func_02030528(*(void **)(actor+BATTLE_ACTOR_UNIT),16)) {
+   *(u32 *)(actionContext+0x18)|=8;
+   func_020da870(actor,zero,14);
+   *(u16 *)(actor+0x98)=zero;
+   actor[0xa2]&=~4;
   } else {
-   *(u16 *)(p+0x8a)=0x109e;
-   func_020da870(p,arg1,15);
+   *(u16 *)(actor+0x8a)=0x109e;
+   func_020da870(actor,defaultAnimState,15);
   }
  }
 }
