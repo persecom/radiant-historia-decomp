@@ -442,24 +442,25 @@ void func_0209ed34(u32 arg0, u32 arg1) {
     func_020a8810(*(void **)(*(void **)(p + 0xe4) + 4), arg1);
 }
 
-void func_0209ed58(s32 arg0, s32 arg1)
+void func_0209ed58(s32 x, s32 y)
 {
-  Unk_02142c40 arr[5];
-  u32 count = 5;
-  u16 new_var;
-  Unk_02142c40 *dst = arr;
-  Unk_02142c40 *src = data_02142c40;
-  do
-  {
-    new_var = src->f0;
-    dst->f2 = src->f2;
-    dst->f0 = new_var;
-    src++;
-    dst++;
-  }
-  while ((--count) != 0);
-  func_0209f1c4(0, 0xa, arg0, arg1, arr, 0x1f);
-  func_020a0fd4(arg0, arg1);
+    /* Draw the flipped menu panel and the selected entry's banner. */
+    TexturedQuadHalfwordPair panelRect[QUAD_TEMPLATE_PAIR_COUNT];
+    u32 pairsRemaining = QUAD_TEMPLATE_PAIR_COUNT;
+    u16 firstHalfword;
+    TexturedQuadHalfwordPair *destination = panelRect;
+    TexturedQuadHalfwordPair *source = (TexturedQuadHalfwordPair *)data_02142c40;
+    do
+    {
+        firstHalfword = source->first;
+        destination->second = source->second;
+        destination->first = firstHalfword;
+        source++;
+        destination++;
+    }
+    while ((--pairsRemaining) != 0);
+    func_0209f1c4(MENU_PANEL_FLIPPED, MENU_BANNER_PANEL_DEPTH, x, y, panelRect, MENU_PANEL_FULL_BRIGHTNESS);
+    func_020a0fd4(x, y);
 }
 
 void func_0209edc8(s32 x, s32 y)
