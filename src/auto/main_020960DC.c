@@ -73,47 +73,48 @@ i++;node=*(u8 **)(node+0x1c);
 }
 
 extern u8 *func_020935ec(void *, s32);
-void func_02096360(s32 arg0) {
-    u8 *node = *(u8 **)(data_02160090 + 8);
+void func_02096360(s32 showReplacement) {
+    /* Replace flagged party HUD values with a marker, or restore their sprites. */
+    u8 *partyNode = *(u8 **)(data_02160090 + 8);
 
-    while (node != NULL) {
-        u8 *sub = *(u8 **)(node + 0x14);
-        if (sub != NULL) {
-            u8 *obj = *(u8 **)(sub + 8);
-            s16 x = *(s16 *)(obj + 0xc);
-            s16 y = *(s16 *)(obj + 0xe);
-            u16 id = *(u16 *)(obj + 0);
+    while (partyNode != NULL) {
+        u8 *hud = *(u8 **)(partyNode + 0x14);
+        if (hud != NULL) {
+            u8 *spriteGroup = *(u8 **)(hud + 8);
+            s16 x = *(s16 *)(spriteGroup + 0xc);
+            s16 y = *(s16 *)(spriteGroup + 0xe);
+            u16 groupKey = *(u16 *)(spriteGroup + 0);
 
-            if (arg0 != 0) {
-                if (*(u32 *)(*(u8 **)node + 0x80) & 0x1000) {
-                    u8 *res = (u8 *)func_020936f8(0x60, id, x, y, 0, 4, 0x7e);
-                    func_020938b0(res, 1, 0x7e);
-                    if (func_020935ec(res, 0x77) != NULL) {
-                        *(u32 *)(func_020935ec(res, 0x77) + 0x20) = 0;
-                        *(u32 *)(func_020935ec(res, 0x78) + 0x20) = 0;
-                        *(u32 *)(func_020935ec(res, 0x79) + 0x20) = 0;
-                        *(u32 *)(func_020935ec(res, 0x7a) + 0x20) = 0;
-                        *(u32 *)(func_020935ec(res, 0x10) + 0x20) = 0;
-                        *(u32 *)(func_020935ec(res, 0x12) + 0x20) = 0;
+            if (showReplacement != 0) {
+                if (*(u32 *)(*(u8 **)partyNode + 0x80) & PARTY_HUD_REPLACEMENT_ACTOR_FLAG) {
+                    u8 *replacementGroup = (u8 *)func_020936f8(PARTY_HUD_REPLACEMENT_SPRITE, groupKey, x, y, 0, 4, PARTY_HUD_REPLACEMENT_TAG);
+                    func_020938b0(replacementGroup, 1, PARTY_HUD_REPLACEMENT_TAG);
+                    if (func_020935ec(replacementGroup, 0x77) != NULL) {
+                        *(u32 *)(func_020935ec(replacementGroup, 0x77) + PARTY_HUD_WIDGET_VISIBLE) = 0;
+                        *(u32 *)(func_020935ec(replacementGroup, 0x78) + PARTY_HUD_WIDGET_VISIBLE) = 0;
+                        *(u32 *)(func_020935ec(replacementGroup, 0x79) + PARTY_HUD_WIDGET_VISIBLE) = 0;
+                        *(u32 *)(func_020935ec(replacementGroup, 0x7a) + PARTY_HUD_WIDGET_VISIBLE) = 0;
+                        *(u32 *)(func_020935ec(replacementGroup, 0x10) + PARTY_HUD_WIDGET_VISIBLE) = 0;
+                        *(u32 *)(func_020935ec(replacementGroup, 0x12) + PARTY_HUD_WIDGET_VISIBLE) = 0;
                     }
                 }
             } else {
-                func_02093510(obj, 0x7e);
-                if (func_020935ec(obj, 0x77) != NULL) {
-                    u8 *p;
-                    *(u32 *)(func_020935ec(obj, 0x77) + 0x20) = 1;
-                    *(u32 *)(func_020935ec(obj, 0x78) + 0x20) = 1;
-                    *(u32 *)(func_020935ec(obj, 0x79) + 0x20) = 1;
-                    *(u32 *)(func_020935ec(obj, 0x7a) + 0x20) = 1;
-                    *(u32 *)(func_020935ec(obj, 0x10) + 0x20) = 1;
-                    p = func_020935ec(obj, 0x12);
-                    if (p != NULL) {
-                        *(u32 *)(p + 0x20) = 1;
+                func_02093510(spriteGroup, PARTY_HUD_REPLACEMENT_TAG);
+                if (func_020935ec(spriteGroup, 0x77) != NULL) {
+                    u8 *lastSprite;
+                    *(u32 *)(func_020935ec(spriteGroup, 0x77) + PARTY_HUD_WIDGET_VISIBLE) = 1;
+                    *(u32 *)(func_020935ec(spriteGroup, 0x78) + PARTY_HUD_WIDGET_VISIBLE) = 1;
+                    *(u32 *)(func_020935ec(spriteGroup, 0x79) + PARTY_HUD_WIDGET_VISIBLE) = 1;
+                    *(u32 *)(func_020935ec(spriteGroup, 0x7a) + PARTY_HUD_WIDGET_VISIBLE) = 1;
+                    *(u32 *)(func_020935ec(spriteGroup, 0x10) + PARTY_HUD_WIDGET_VISIBLE) = 1;
+                    lastSprite = func_020935ec(spriteGroup, 0x12);
+                    if (lastSprite != NULL) {
+                        *(u32 *)(lastSprite + PARTY_HUD_WIDGET_VISIBLE) = 1;
                     }
                 }
             }
         }
-        node = *(u8 **)(node + 0x1c);
+        partyNode = *(u8 **)(partyNode + 0x1c);
     }
 }
 
