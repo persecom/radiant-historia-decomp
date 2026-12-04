@@ -259,26 +259,33 @@ void func_02060ec8(u8 *p) {
     func_020d4eb8(p);
 }
 
-void func_02060f0c(u8 *p){
-u8 *r=*(u8 **)(p+0x128);
-s32 flags;
-if(*(s16 *)(r+0x1c)==0){
-*(s16 *)(r+0x1c)=1;
-func_020d56d8(p,0,0,1);
-func_020d5fd0(p);
-}
-if(*(s32 *)(r+0x30)>-1){
-++*(s32 *)(r+0x14);
-if(*(s32 *)(r+0x14)>*(s32 *)(r+0x30))func_020d4eb8(p);
-}else if(*(s32 *)(r+0x34)>-1){
-flags=func_0205bcb0(p,(u16)*(s32 *)(r+0x34));
-if((flags&1) && *(s32 *)(r+0x14)==0){
-*(s32 *)(r+0x14)=1;
-if(*(s16 *)(r+0x90)!=0){func_0210d27c(*(s16 *)(r+0x90));*(s16 *)(r+0x90)=0;}
-func_020d56d8(p,0,0,1);func_020d5fd0(p);
-}
-if(flags&2)func_020d4eb8(p);
-}
+/* Run command effects once, then advance after the frame delay or animation trigger completes. */
+void func_02060f0c(u8 *actor) {
+    u8 *action = *(u8 **)(actor + BATTLE_ACTOR_ACTION_CONTEXT);
+    s32 triggerFlags;
+    if (*(s16 *)(action + BATTLE_ACTION_PHASE) == 0) {
+        *(s16 *)(action + BATTLE_ACTION_PHASE) = 1;
+        func_020d56d8(actor, 0, 0, 1);
+        func_020d5fd0(actor);
+    }
+    if (*(s32 *)(action + BATTLE_ACTION_ARGUMENT_0) > -1) {
+        ++*(s32 *)(action + BATTLE_ACTION_RECOVERY_TIMER);
+        if (*(s32 *)(action + BATTLE_ACTION_RECOVERY_TIMER) > *(s32 *)(action + BATTLE_ACTION_ARGUMENT_0))
+            func_020d4eb8(actor);
+    } else if (*(s32 *)(action + BATTLE_ACTION_TRIGGER_ID) > -1) {
+        triggerFlags = func_0205bcb0(actor, (u16)*(s32 *)(action + BATTLE_ACTION_TRIGGER_ID));
+        if ((triggerFlags & 1) && *(s32 *)(action + BATTLE_ACTION_RECOVERY_TIMER) == 0) {
+            *(s32 *)(action + BATTLE_ACTION_RECOVERY_TIMER) = 1;
+            if (*(s16 *)(action + BATTLE_ACTION_SOUND_ID) != 0) {
+                func_0210d27c(*(s16 *)(action + BATTLE_ACTION_SOUND_ID));
+                *(s16 *)(action + BATTLE_ACTION_SOUND_ID) = 0;
+            }
+            func_020d56d8(actor, 0, 0, 1);
+            func_020d5fd0(actor);
+        }
+        if (triggerFlags & 2)
+            func_020d4eb8(actor);
+    }
 }
 
 void func_0202f41c(u8 *,u8 *,s32,u8 *,u8 *,s32,s32);
