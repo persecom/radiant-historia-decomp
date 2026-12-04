@@ -99,4 +99,15 @@ enum AudioBitReaderLayout {
     AUDIO_BIT_READER_SPAN_LENGTH = 8, AUDIO_BIT_READER_BYTES_LEFT = 9,
     AUDIO_BIT_READER_CURSOR = 10
 };
+/* Output pan is stored per channel; mono samples can be routed to a stereo pair. */
+enum AdxOutputPanLayout {
+    ADX_OUTPUT_CHANNEL_COUNT = 2,
+    ADX_OUTPUT_SOURCE_CHANNEL_COUNT = 3,
+    ADX_OUTPUT_STEREO_ROUTING = 4,
+    ADX_OUTPUT_CHANNEL_PAN = 0x1a,
+    ADX_OUTPUT_PAN_LEFT = -15,
+    ADX_OUTPUT_PAN_RIGHT = 15,
+    ADX_OUTPUT_MONO_CHANNELS = 1,
+    ADX_OUTPUT_STEREO_CHANNELS = 2
+};
 #endif
