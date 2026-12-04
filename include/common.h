@@ -1437,6 +1437,15 @@ enum CharacterGraphicsTarget {
     CHARACTER_GRAPHICS_SUB_OBJ = 2
 };
 
+/* Field HUD numbers preserve placement and digit style when their value changes. */
+enum FieldHudNumberLayout {
+    FIELD_HUD_NUMBER_ID = 0, FIELD_HUD_NUMBER_X = 8, FIELD_HUD_NUMBER_Y = 0xa,
+    FIELD_HUD_NUMBER_DEPTH = 0xc, FIELD_HUD_NUMBER_SPACING = 0xe,
+    FIELD_HUD_NUMBER_BASE_GLYPH = 0x10, FIELD_HUD_NUMBER_RIGHT_ALIGNED = 0x12,
+    FIELD_HUD_NUMBER_DIGITS = 0x14,
+    FIELD_HUD_DIGIT_SPRITE = 4, FIELD_HUD_DIGIT_NEXT = 0xc
+};
+
 /* Sprite groups own a list of screen-space quads, each with pixel bounds. */
 enum UiSpriteGroupQuadLayout {
     UI_SPRITE_GROUP_QUADS = 0x20,
