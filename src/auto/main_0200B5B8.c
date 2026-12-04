@@ -1,5 +1,6 @@
 /* 20 functions from 0x0200A980 to 0x0200B8FC (main), found by ds-decomp. */
 #include "common.h"
+#include "fs_path.h"
 typedef struct CmdPair_0200a980 { u32 a,b; } CmdPair_0200a980;
 typedef struct CmdTriple_0200a980 { u32 a,b,c; } CmdTriple_0200a980;
 extern s32 func_0200a85c(s32);
@@ -39,39 +40,40 @@ u8 *func_0200b0ec(u8 *arg0, s8 *arg1);
 #pragma optimization_level 4
 
 extern u32 data_0215ed68_alias[4];
-s32 func_0200b5b8(u8 *arg0, s8 *arg1, u32 arg2) {
-    s32 ret = 0;
-    u32 lock = func_02008128();
-    if (func_0200b0ec(arg1, arg2) == NULL) {
-        u8 *cur = data_0215ed68;
-        u8 **slot = (u8 **)&data_0215ed68_alias;
-        while (cur != NULL) {
-            slot = (u8 **)(cur + 4);
-            cur = *(u8 **)(cur + 4);
+/* Register a unique archive name in inline storage or a shared long-name slot. */
+s32 func_0200b5b8(u8 *archive, s8 *name, u32 nameLength) {
+    s32 registered = 0;
+    u32 interruptState = func_02008128();
+    if (func_0200b0ec(name, nameLength) == NULL) {
+        u8 *currentArchive = data_0215ed68;
+        u8 **tailLink = (u8 **)&data_0215ed68_alias;
+        while (currentArchive != NULL) {
+            tailLink = (u8 **)(currentArchive + FS_ARCHIVE_NEXT_OFFSET);
+            currentArchive = *(u8 **)(currentArchive + FS_ARCHIVE_NEXT_OFFSET);
         }
-        *slot = arg0;
-        if (arg2 <= 3) {
-            *(u32 *)arg0 = 0;
-            func_02012244(arg0, arg1, arg2 + 1);
-        } else if (arg2 <= 0xf) {
-            s32 i;
-            for (i = 0; ; i++) {
-                if (i >= 0x10) {
+        *tailLink = archive;
+        if (nameLength <= FS_ARCHIVE_INLINE_NAME_MAX) {
+            *(u32 *)archive = 0;
+            func_02012244(archive, name, nameLength + 1);
+        } else if (nameLength <= FS_ARCHIVE_NAME_MAX) {
+            s32 slotIndex;
+            for (slotIndex = 0; ; slotIndex++) {
+                if (slotIndex >= FS_ARCHIVE_NAME_SLOT_COUNT) {
                     func_02008414();
-                } else if (((s8 (*)[16])data_0215ed78)[i][0] == 0) {
-                    func_02012244(((s8 (*)[16])data_0215ed78)[i], arg1, arg2 + 1);
-                    *(void **)arg0 = ((s8 (*)[16])data_0215ed78)[i];
+                } else if (((s8 (*)[FS_ARCHIVE_NAME_SLOT_SIZE])data_0215ed78)[slotIndex][0] == 0) {
+                    func_02012244(((s8 (*)[FS_ARCHIVE_NAME_SLOT_SIZE])data_0215ed78)[slotIndex], name, nameLength + 1);
+                    *(void **)archive = ((s8 (*)[FS_ARCHIVE_NAME_SLOT_SIZE])data_0215ed78)[slotIndex];
                     break;
                 }
             }
         } else {
             func_02008414();
         }
-        *(u32 *)(arg0 + 0x14) |= 1;
-        ret = 1;
+        *(u32 *)(archive + FS_ARCHIVE_FLAGS_OFFSET) |= FS_ARCHIVE_NAME_REGISTERED;
+        registered = 1;
     }
-    func_0200813c(lock);
-    return ret;
+    func_0200813c(interruptState);
+    return registered;
 }
 u8 *func_0200b6b8(u8 *arg0) {
     if (*(s8 *)(arg0 + 3) != 0) {
