@@ -457,22 +457,23 @@ void func_02125e68(u32 arg0, u32 arg1) {
     (*(void (**)(void *))((u8 *)data_02173198 + 0x1fc))(data_02173354);
 }
 
-s32 func_02125ea4(u8 *p) {
- if(func_0212646c(p)==0 && *(s32 *)(p+0x78)==0) {
-  func_02126434(p);
-  *(s32 *)(p+0x78)=1;
+/* Initialize the ACSSVR service and embedded VHL on first use, then retain it. */
+s32 func_02125ea4(u8 *server) {
+ if(func_0212646c(server)==0 && *(s32 *)(server+ACS_SERVER_INITIALIZING)==0) {
+  func_02126434(server);
+  *(s32 *)(server+ACS_SERVER_INITIALIZING)=1;
   func_0212c0b8();
-  func_021382fc(2,4,func_02126480,p,data_02156390);
-  *(void **)(p+0x10)=func_021264a8(p+0x14,0x60);
-  if(func_02126504(*(void **)(p+0x10))==0) {
+  func_021382fc(ACS_SERVER_EXEC_TASK_GROUP,ACS_SERVER_EXEC_TASK_SLOT,func_02126480,server,data_02156390);
+  *(void **)(server+ACS_SERVER_VHL)=func_021264a8(server+ACS_SERVER_VHL_WORK,ACS_SERVER_VHL_WORK_BYTES);
+  if(func_02126504(*(void **)(server+ACS_SERVER_VHL))==0) {
    func_02126c20(data_021563a0);
-   func_02125f64(p);
+   func_02125f64(server);
    return 0;
   }
-  func_021265d4(*(void **)(p+0x10),p);
-  *(s32 *)(p+0x78)=0;
+  func_021265d4(*(void **)(server+ACS_SERVER_VHL),server);
+  *(s32 *)(server+ACS_SERVER_INITIALIZING)=0;
  }
- ++*(s32 *)(p+0x74);
+ ++*(s32 *)(server+ACS_SERVER_REFERENCES);
  return 1;
 }
 
