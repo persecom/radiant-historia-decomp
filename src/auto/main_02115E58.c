@@ -219,15 +219,19 @@ extern void func_02114068(void *,void *,u32,u32);
 extern void func_02113cfc(u32,u8);
 extern void func_02113d3c(u32,u8);
 extern void func_02113d5c(u32,u32);
-s32 func_02116140(u32 arg0,u8 arg1,u16 arg2,u8 arg3,void *arg4,u32 arg5) {
-u8 *data; u32 value; u8 *info=arg4;
-void *p=func_02113fc0(arg0,arg1,arg3); void *ctx;
-if(!p)return 0;
-ctx=func_02114108(arg1,p);
-if(func_021157d0(arg2,6,ctx,0,&value)) {func_0211405c(p);return 0;}
-if(func_021156ec(arg5,1,ctx,0,(void **)&data)) {func_0211405c(p);return 0;}
-func_02114068(p,data+*(u32 *)(data+0x18),0,value);
-func_02113cfc(arg0,info[6]);func_02113d3c(arg0,info[7]);func_02113d5c(arg0,arg5);
-return 1;
+/* Allocate playback state, load its resource group and sequence, and apply metadata. */
+s32 func_02116140(u32 handleAddress, u8 playerIndex, u16 groupId, u8 priority, void *metadataPointer, u32 sequenceId) {
+    u8 *sequenceData;
+    u32 groupResource;
+    u8 *metadata = metadataPointer;
+    void *playback = func_02113fc0(handleAddress, playerIndex, priority);
+    void *loadContext;
+    if (!playback) return 0;
+    loadContext = func_02114108(playerIndex, playback);
+    if (func_021157d0(groupId, RESOURCE_GROUP_LOAD_BASE | RESOURCE_GROUP_LOAD_CHILDREN, loadContext, 0, &groupResource)) { func_0211405c(playback); return 0; }
+    if (func_021156ec(sequenceId, 1, loadContext, 0, (void **)&sequenceData)) { func_0211405c(playback); return 0; }
+    func_02114068(playback, sequenceData + *(u32 *)(sequenceData + 0x18), 0, groupResource);
+    func_02113cfc(handleAddress, metadata[6]); func_02113d3c(handleAddress, metadata[7]); func_02113d5c(handleAddress, sequenceId);
+    return 1;
 }
 
