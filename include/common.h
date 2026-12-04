@@ -2,6 +2,15 @@
  * in new headers next to it. */
 #ifndef COMMON_H
 #define COMMON_H
+/* Field message setup: resource, drawing context, and embedded message reader. */
+enum FieldMessageLayout {
+    FIELD_MESSAGE_STATE = 4, FIELD_MESSAGE_RESOURCE = 0xa4,
+    FIELD_MESSAGE_DRAW_CONTEXT = 0xb4, FIELD_MESSAGE_PRINTER = 0xb8,
+    FIELD_MESSAGE_READER = 0xec, FIELD_MESSAGE_TEXT = 0xfc,
+    FIELD_MESSAGE_DRAW_MODE = 0x40, FIELD_MESSAGE_DRAW_X = 0x44,
+    FIELD_MESSAGE_DRAW_Y = 0x48, FIELD_MESSAGE_DRAW_WIDTH = 0x4c,
+    FIELD_MESSAGE_STYLE = 0x11
+};
 /* Battle queue storage and offsets of embedded intrusive-list links. */
 enum BattleQueueInitLayout {
     BATTLE_QUEUE_STATE_SIZE = 0x84,
