@@ -131,20 +131,19 @@ void func_020f4144(void) {
     }
 }
 
+/* Apply pending camera target and yaw changes, then refresh the camera orbit. */
 void func_020f4174(void) {
-    u8 *p = ((u8 *)data_02160c34.field_4);
-    u32 v = *(u32 *)(p + 0x2c) | *(u32 *)(p + 0x30) | *(u32 *)(p + 0x34);
-
-    if (v != 0) {
-        *(Trip *)(data_02155984 + 0x20) = *(Trip *)(p + 0x20);
-        *(u32 *)(p + 0x2c) = 0;
-        *(u32 *)(p + 0x30) = 0;
-        *(u32 *)(p + 0x34) = 0;
+    u8 *cameraTask = ((u8 *)data_02160c34.field_4);
+    u32 targetChanged = *(u32 *)(cameraTask + 0x2c) | *(u32 *)(cameraTask + 0x30) | *(u32 *)(cameraTask + 0x34);
+    if (targetChanged != 0) {
+        *(Trip *)(data_02155984 + CAMERA_VIEW_TARGET) = *(Trip *)(cameraTask + 0x20);
+        *(u32 *)(cameraTask + 0x2c) = 0;
+        *(u32 *)(cameraTask + 0x30) = 0;
+        *(u32 *)(cameraTask + 0x34) = 0;
     }
-
-    p = ((u8 *)data_02160c34.field_4);
-    if (*(u16 *)(p + 0x1a) != 0) {
-        *(u16 *)(p + 0x1a) = 0;
+    cameraTask = ((u8 *)data_02160c34.field_4);
+    if (*(u16 *)(cameraTask + 0x1a) != 0) {
+        *(u16 *)(cameraTask + 0x1a) = 0;
         *(u16 *)gCameraYaw = *(u16 *)(((u8 *)data_02160c34.field_4) + 0x18);
     }
     func_02107d58(*(u32 *)(gCameraYaw + 4), *(u16 *)(gCameraYaw + 2), *(u16 *)gCameraYaw);
