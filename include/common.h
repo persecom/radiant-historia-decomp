@@ -3,6 +3,17 @@
 #ifndef COMMON_H
 #define COMMON_H
 
+/* Weapon CSV records are zero-initialized list nodes; unknown columns retain offset names. */
+enum WeaponCsvRecordLayout {
+    WEAPON_CSV_RECORD_SIZE = 0x2c,
+    WEAPON_CSV_ID = 0, WEAPON_CSV_FIELD_04 = 4,
+    WEAPON_CSV_FLAGS = 8, WEAPON_CSV_FIELD_0C = 12,
+    WEAPON_CSV_FIELD_12 = 0x12, WEAPON_CSV_FIELD_14 = 0x14,
+    WEAPON_CSV_FIELD_16 = 0x16, WEAPON_CSV_FIELD_18 = 0x18,
+    WEAPON_CSV_FIELD_1A = 0x1a, WEAPON_CSV_FIELD_1C = 0x1c,
+    WEAPON_CSV_FIELD_1E = 0x1e, WEAPON_CSV_FIELD_20 = 0x20
+};
+
 /* A pivot key supplies one unit matrix element and two signed components. */
 enum AnimationRotationKeyEncoding {
     ANIMATION_ROTATION_PIVOT_KEY = 0x8000,
