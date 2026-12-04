@@ -468,24 +468,25 @@ s32 func_02107438(u8 *arg0, char *arg1) {
     return 1;
 }
 
-BOOL func_02107494(u8 *arg0, char *arg1) {
-    char buf[0x100];
-    u32 sp8;
-    void *sp4 = NULL;
-    void *sp0 = NULL;
-    void *p;
+/* Load an NCGR file and retain its character data and optional position metadata. */
+BOOL func_02107494(u8 *resource, char *basePath) {
+    char path[SCREEN_CHARACTER_PATH_CAPACITY];
+    u32 fileBytes;
+    void *characterData = NULL;
+    void *positionData = NULL;
+    void *file;
 
-    func_02005e80(buf, data_02155974, arg1);
-    p = func_0210ad14(&sp4, buf, &sp8);
-    if (p == NULL) {
+    func_02005e80(path, data_02155974, basePath);
+    file = func_0210ad14(&characterData, path, &fileBytes);
+    if (file == NULL) {
         return 0;
     }
-    if (func_021177fc(p, &sp0) == 0) {
-        sp0 = NULL;
+    if (func_021177fc(file, &positionData) == 0) {
+        positionData = NULL;
     }
-    *(void **)(arg0 + 4) = p;
-    *(void **)(arg0 + 0x10) = sp4;
-    *(void **)(arg0 + 0x18) = sp0;
+    *(void **)(resource + SCREEN_CHARACTER_FILE) = file;
+    *(void **)(resource + SCREEN_CHARACTER_DATA) = characterData;
+    *(void **)(resource + SCREEN_CHARACTER_POSITION) = positionData;
     return 1;
 }
 
