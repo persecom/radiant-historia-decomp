@@ -89,21 +89,22 @@ extern u32 data_02145c18;
 extern s32 func_0200818c(void);
 extern s32 func_02008180(void);
 extern void func_0200a75c(void);
+/* Wait for the touch-panel request to finish, polling PXI when interrupts cannot deliver it. */
 void func_0200e290(void) {
-    register u32 *flag = &data_0215f068;
-    register volatile u16 *reg = (volatile u16 *)0x4000208;
-    while (*flag != 0) {
-        if ((data_02145c18 & 0x2) != 0 && func_0200818c() == 0x12) {
-            goto call;
+    register u32 *requestPending = &data_0215f068;
+    register volatile u16 *interruptMasterEnable = (volatile u16 *)TP_WAIT_IME_ADDRESS;
+    while (*requestPending != 0) {
+        if ((data_02145c18 & TP_WAIT_POLL_IN_IRQ) != 0 && func_0200818c() == TP_WAIT_CPU_IRQ_MODE) {
+            goto pollFifo;
         }
-        if ((data_02145c18 & 0x4) != 0 && func_02008180() == 0x80) {
-            goto call;
+        if ((data_02145c18 & TP_WAIT_POLL_IRQ_DISABLED) != 0 && func_02008180() == TP_WAIT_CPU_IRQ_DISABLED) {
+            goto pollFifo;
         }
-        if ((data_02145c18 & 0x8) != 0 && *reg == 0) {
-            goto call;
+        if ((data_02145c18 & TP_WAIT_POLL_IME_DISABLED) != 0 && *interruptMasterEnable == 0) {
+            goto pollFifo;
         }
         continue;
-    call:
+    pollFifo:
         func_0200a75c();
     }
 }
