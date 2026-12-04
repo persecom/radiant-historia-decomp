@@ -21,6 +21,12 @@ enum FieldSaveSnapshotConstants {
     FIELD_RUNTIME_TRANSITION_FLAGS = 0x102,
     FIELD_RUNTIME_PREVIOUS_TRANSITION_FLAGS = 0x104
 };
+/* Three return slots retain area, coordinates, mode byte and field flag word. */
+enum FieldReturnSlotLayout {
+    FIELD_RETURN_MODES = 0x16c, FIELD_RETURN_POSITION_X = 0x170,
+    FIELD_RETURN_POSITION_Z = 0x172, FIELD_RETURN_AREA = 0x17c,
+    FIELD_RETURN_FLAGS = 0x184
+};
 /* Party-slot queries distinguish character storage indices from displayed character IDs. */
 enum PartySlotQuery {
     PARTY_SLOT_QUERY_ACTIVE = 0, PARTY_SLOT_QUERY_CHARACTER_ID = 1,
