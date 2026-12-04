@@ -297,18 +297,19 @@ s32 func_0200f6fc(s32 arg0) {
     return ret;
 }
 
-s32 func_0200f728(s32 *arg0) {
-    s32 year = arg0[0] + 2000;
-    s32 month = arg0[1] - 2;
-    s32 day = arg0[2];
-    s32 c, y;
-    if (month < 1) {
+/* Compute the Gregorian weekday from an RTC year, month and day. */
+s32 func_0200f728(s32 *date) {
+    s32 year = date[RTC_YEAR_WORD] + RTC_YEAR_EPOCH;
+    s32 marchMonth = date[RTC_MONTH_WORD] - 2;
+    s32 day = date[RTC_DAY_WORD];
+    s32 century, yearInCentury;
+    if (marchMonth < 1) {
         year--;
-        month += 12;
+        marchMonth += RTC_MONTHS_PER_YEAR;
     }
-    c = year / 100;
-    y = year % 100;
-    return (day + (month * 26 - 2) / 10 + y + y / 4 + c / 4 + c * 5) % 7;
+    century = year / 100;
+    yearInCentury = year % 100;
+    return (day + (marchMonth * 26 - 2) / 10 + yearInCentury + yearInCentury / 4 + century / 4 + century * 5) % RTC_DAYS_PER_WEEK;
 }
 
 void func_0200f7e4(u8 *arg0) {
