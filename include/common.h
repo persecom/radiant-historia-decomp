@@ -3819,6 +3819,11 @@ enum ItemTrickCatalogLayout {
 typedef struct { u32 x, y, z; } EffectPositionWords;
 /* Six fixed-point words: 2x2 linear transform followed by x/y translation. */
 typedef struct Affine2DWords { u32 w[6]; } Affine2DWords;
+/* ARM9 hardware square-root unit, with a 64-bit operand. */
+enum HardwareSqrtConstants {
+    HW_SQRT_CONTROL = 0x040002b0, HW_SQRT_RESULT = 0x040002b4,
+    HW_SQRT_OPERAND = 0x040002b8, HW_SQRT_MODE_64 = 1, HW_SQRT_BUSY = 0x8000
+};
 /* Packed 24-byte effect spawn parameters; fields are addressed by EFFECT_SPAWN_* offsets. */
 typedef struct EffectSpawnParamWords { u32 words[6]; } EffectSpawnParamWords;
 /* Filesystem identity passed by value: archive pointer word followed by file index. */
