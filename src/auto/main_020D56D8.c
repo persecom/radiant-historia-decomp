@@ -219,18 +219,19 @@ void func_020d6048(s32 arg0) {
     }
 }
 
-void func_020d60b8(s32 arg0) {
-    s32 one = 1;
-    void *p = *(void **)(data_02160a74 + 0x94);
+/* Rebuild the battle message panel and display a centered message at y=7. */
+void func_020d60b8(s32 messageId) {
+    s32 enabled = 1;
+    void *panel = *(void **)(data_02160a74 + BATTLE_TEXT_SEARCH_HELP_PANEL);
 
-    func_020b532c(one);
-    func_020a5ce4(p);
-    func_020a9544(*(void **)p);
+    func_020b532c(enabled);
+    func_020a5ce4(panel);
+    func_020a9544(*(void **)panel);
     {
         s32 zero = 0;
-        battle_ui_setup_panel(p, zero);
-        func_020a8810(*(void **)((u8 *)p + 4), 0x10);
-        func_020e24bc(p, zero, 7, arg0, one);
+        battle_ui_setup_panel(panel, zero);
+        func_020a8810(*(void **)((u8 *)panel + BATTLE_TEXT_PANEL_WINDOW), 0x10);
+        func_020e24bc(panel, zero, 7, messageId, enabled);
         func_020b52f4(zero);
     }
 }
