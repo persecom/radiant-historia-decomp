@@ -140,4 +140,10 @@ enum ShopObjectManagerLayout {
     SHOP_OBJECT_MANAGER_SLIDE_0 = 12,
     SHOP_OBJECT_MANAGER_SLIDE_1 = 16
 };
+/* Item-list cursor and category used when opening buy/sell selection. */
+enum ShopListCursorLayout {
+    SHOP_LIST_CURSOR_BASE = 0x2000,
+    SHOP_LIST_SELECTED_ITEM = 0x2aa0,
+    SHOP_LIST_CATEGORY_FILTER = 0x2aa4
+};
 #endif
