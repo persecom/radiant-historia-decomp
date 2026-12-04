@@ -67,33 +67,34 @@ void func_0206713c(s32 groupOrTextureId, s32 loadSingleTexture) {
     } else func_02067294(data_021477a0 + groupOrTextureId * PARTICLE_TEXTURE_SPEC_SIZE, groupOrTextureId);
 }
 #pragma opt_common_subs reset
-void *func_02067294(void *arg0, u32 arg1) {
+void *func_02067294(void *textureSpec, u32 textureId) {
+    /* Load a particle texture and its palette, then register the texture by ID. */
     void *result;
-    u8 *p1;
-    u8 *p2;
-    void *second;
+    u8 *textureRecord;
+    u8 *listNode;
+    void *paletteName;
 
-    p1 = func_0210c594(0x1c, data_02155c3c);
-    p2 = func_0210c594(0x10, data_02155c3c);
-    second = *(void **)((u8 *)arg0 + 4);
-    if (second == NULL) {
-        result = func_0203be60(p1, *(void **)arg0, *(void **)arg0);
+    textureRecord = func_0210c594(PARTICLE_TEXTURE_RECORD_SIZE, data_02155c3c);
+    listNode = func_0210c594(PARTICLE_TEXTURE_NODE_SIZE, data_02155c3c);
+    paletteName = *(void **)((u8 *)textureSpec + 4);
+    if (paletteName == NULL) {
+        result = func_0203be60(textureRecord, *(void **)textureSpec, *(void **)textureSpec);
     } else {
-        result = func_0203be60(p1, *(void **)arg0, second);
+        result = func_0203be60(textureRecord, *(void **)textureSpec, paletteName);
     }
     if (result != NULL) {
-        *(s32 *)(p1 + 0x10) = *(s32 *)((u8 *)arg0 + 0x8);
-        *(s32 *)(p1 + 0x14) = *(s32 *)((u8 *)arg0 + 0xc);
-        *(s32 *)(p1 + 0x18) = *(s32 *)((u8 *)arg0 + 0x10);
-        *(void **)p2 = p1;
-        *(u16 *)(p2 + 0x4) = arg1;
-        func_021167f0(data_021600e8 + 0x3c, p2);
+        *(s32 *)(textureRecord + 0x10) = *(s32 *)((u8 *)textureSpec + 0x8);
+        *(s32 *)(textureRecord + 0x14) = *(s32 *)((u8 *)textureSpec + 0xc);
+        *(s32 *)(textureRecord + 0x18) = *(s32 *)((u8 *)textureSpec + 0x10);
+        *(void **)listNode = textureRecord;
+        *(u16 *)(listNode + 0x4) = textureId;
+        func_021167f0(data_021600e8 + 0x3c, listNode);
     } else {
-        if (p1 != NULL) {
-            func_0210c5dc(p1);
+        if (textureRecord != NULL) {
+            func_0210c5dc(textureRecord);
         }
-        if (p2 != NULL) {
-            func_0210c5dc(p2);
+        if (listNode != NULL) {
+            func_0210c5dc(listNode);
         }
     }
     return result;
