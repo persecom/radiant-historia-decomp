@@ -188,35 +188,36 @@ void func_020a779c(void) {
  func_020c7760(*(void **)(p+0x154),(s16)(x-8),(s16)(y-24));
 }
 #pragma pop
+/* Cycle the title selection marker through four tiles, honoring reverse playback. */
 void func_020a7834(void) {
-    u8 *p = data_021600e4;
-    if (*(u8 *)(p + 0x159) == 0) {
-        (*(s8 *)(p + 0x158))++;
+    u8 *titleState = data_021600e4;
+    if (*(u8 *)(titleState + TITLE_MARKER_REVERSE) == 0) {
+        (*(s8 *)(titleState + TITLE_MARKER_FRAME))++;
     } else {
-        (*(s8 *)(p + 0x158))--;
+        (*(s8 *)(titleState + TITLE_MARKER_FRAME))--;
     }
-    if (*(s8 *)(p + 0x158) < 0) {
-        *(u8 *)(p + 0x159) = 0;
+    if (*(s8 *)(titleState + TITLE_MARKER_FRAME) < 0) {
+        *(u8 *)(titleState + TITLE_MARKER_REVERSE) = 0;
         func_020a7834();
         return;
     }
-    if (*(s8 *)(p + 0x158) < 8) {
-        func_020c7734(*(void **)(p + 0x154), 0);
+    if (*(s8 *)(titleState + TITLE_MARKER_FRAME) < TITLE_MARKER_STEP) {
+        func_020c7734(*(void **)(titleState + TITLE_MARKER_SPRITE), 0);
         return;
     }
-    if (*(s8 *)(p + 0x158) < 0x10) {
-        func_020c7734(*(void **)(p + 0x154), 6);
+    if (*(s8 *)(titleState + TITLE_MARKER_FRAME) < 0x10) {
+        func_020c7734(*(void **)(titleState + TITLE_MARKER_SPRITE), 6);
         return;
     }
-    if (*(s8 *)(p + 0x158) < 0x18) {
-        func_020c7734(*(void **)(p + 0x154), 2);
+    if (*(s8 *)(titleState + TITLE_MARKER_FRAME) < 0x18) {
+        func_020c7734(*(void **)(titleState + TITLE_MARKER_SPRITE), 2);
         return;
     }
-    if (*(s8 *)(p + 0x158) < 0x20) {
-        func_020c7734(*(void **)(p + 0x154), 4);
+    if (*(s8 *)(titleState + TITLE_MARKER_FRAME) < TITLE_MARKER_CYCLE) {
+        func_020c7734(*(void **)(titleState + TITLE_MARKER_SPRITE), 4);
         return;
     }
-    *(s8 *)(p + 0x158) = 0;
+    *(s8 *)(titleState + TITLE_MARKER_FRAME) = 0;
     func_020a7834();
 }
 
