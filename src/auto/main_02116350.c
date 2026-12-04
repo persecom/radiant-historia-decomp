@@ -42,25 +42,26 @@ extern s32 func_02008128(void);
 extern void func_0200813c(s32);
 #pragma optimization_level 3
 void func_02116350(void) {
- SndStrmPlayer *p;
- s32 i;
- for(i=0;i<4;i++) {
- p=&data_0216cb40[i];
- s32 volume;
- if(!p->b0) continue;
- if(!p->unk11c) {func_021164e0((u8 *)p); continue;}
- if(p->b2 && p->unk120) {
- func_021146b8(p); p->b1=1; p->b2=0;
- }
- if(!p->b1) continue;
- func_0211677c((u8 *)p+0xf0);
- volume=data_0213e51c[p->unk15c];
- volume=data_0213e51c[func_02116748((s32 *)((u8 *)p+0xf0)) >> 8]-(-volume)+data_0213e51c[p->unk160];
- if(volume!=p->unk164) {func_02114728(p,volume);p->unk164=volume;}
- if(!p->b3) continue;
- if(!func_02116794((u8 *)p+0xf0)) continue;
- func_021164e0((u8 *)p);
- }
+    /* Start ready streams, advance volume fades, and stop finished or faded-out players. */
+    SoundStreamPlayerState *player;
+    s32 playerIndex;
+    for (playerIndex = 0; playerIndex < SOUND_STREAM_PLAYER_COUNT; playerIndex++) {
+        player = &((SoundStreamPlayerState *)data_0216cb40)[playerIndex];
+        s32 decibels;
+        if (!player->active) continue;
+        if (!player->unk_11c) { func_021164e0((u8 *)player); continue; }
+        if (player->startPending && player->unk_120) {
+            func_021146b8(player); player->playing = 1; player->startPending = 0;
+        }
+        if (!player->playing) continue;
+        func_0211677c((u8 *)player + SOUND_STREAM_VOLUME_FADE_OFFSET);
+        decibels = data_0213e51c[player->volume];
+        decibels = data_0213e51c[func_02116748((s32 *)((u8 *)player + SOUND_STREAM_VOLUME_FADE_OFFSET)) >> 8] - (-decibels) + data_0213e51c[player->initialVolume];
+        if (decibels != player->appliedDecibels) { func_02114728(player, decibels); player->appliedDecibels = decibels; }
+        if (!player->stopAfterFade) continue;
+        if (!func_02116794((u8 *)player + SOUND_STREAM_VOLUME_FADE_OFFSET)) continue;
+        func_021164e0((u8 *)player);
+    }
 }
 #pragma optimization_level 4
 void func_0211645c(u8 *arg0) {
