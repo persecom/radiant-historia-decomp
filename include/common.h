@@ -15,6 +15,13 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Projectile actions spawn once at an animation marker and retain a sound counter. */
+enum ProjectileActionLayout {
+    PROJECTILE_ACTION_STATE = 0x128, PROJECTILE_ACTION_SPAWNED = 0x1c,
+    PROJECTILE_ACTION_MARKER = 0x30, PROJECTILE_ACTION_EFFECT_ID = 0x34,
+    PROJECTILE_ACTION_SOUND_COUNTER = 0xa6
+};
+
 /* Save-slot confirmation state and per-slot availability records. */
 enum SaveConfirmLayout {
     SAVE_CONFIRM_STATE = 0,
