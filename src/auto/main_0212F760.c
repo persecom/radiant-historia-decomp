@@ -167,30 +167,31 @@ extern s32 func_0212fd54(void *, void *);
 extern void func_0212fe64(void *, void *);
 extern void func_0212ff10(void *, void *, void *);
 extern void func_02130018(void *, void *, void *, void *, void *);
-s32 func_0212fb8c(u8 *a0) {
-    void *p = *(void **)(a0 + 0x1b0);
-    s32 res;
-    if (p == NULL) {
+s32 func_0212fb8c(u8 *decoder) {
+    /* Find an MPEG frame and read its header, bit allocations and scale factors. */
+    void *reader = *(void **)(decoder + AUDIO_DECODER_READER);
+    s32 syncResult;
+    if (reader == NULL) {
         return -1;
     }
-    res = func_0212f4b0(p);
-    if (res == -1) {
+    syncResult = func_0212f4b0(reader);
+    if (syncResult == -1) {
         return -1;
     }
-    if (res != 1) {
+    if (syncResult != 1) {
         return 1;
     }
-    if (func_0212f3cc(*(void **)(a0 + 0x1b0), 0x14) == 0) {
+    if (func_0212f3cc(*(void **)(decoder + AUDIO_DECODER_READER), AUDIO_MPEG_HEADER_BITS) == 0) {
         return -1;
     }
-    if (func_0212fd54(*(void **)(a0 + 0x1b0), a0 + 0x1b8) < 0) {
+    if (func_0212fd54(*(void **)(decoder + AUDIO_DECODER_READER), decoder + AUDIO_DECODER_HEADER) < 0) {
         return -1;
     }
-    func_0212fe64(a0 + 0x1b8, a0 + 0x1e8);
-    func_0212ff10(*(void **)(a0 + 0x1b0), a0 + 0x1e8, a0 + 0x224);
-    func_02130018(*(void **)(a0 + 0x1b0), a0 + 0x1e8, a0 + 0x224, a0 + 0x324, a0 + 0x424);
-    *(u8 *)(a0 + 0x1a9) = 1;
-    *(u32 *)(a0 + 0x1ac) = 0;
+    func_0212fe64(decoder + AUDIO_DECODER_HEADER, decoder + AUDIO_DECODER_FRAME_INFO);
+    func_0212ff10(*(void **)(decoder + AUDIO_DECODER_READER), decoder + AUDIO_DECODER_FRAME_INFO, decoder + AUDIO_DECODER_TABLE_0);
+    func_02130018(*(void **)(decoder + AUDIO_DECODER_READER), decoder + AUDIO_DECODER_FRAME_INFO, decoder + AUDIO_DECODER_TABLE_0, decoder + AUDIO_DECODER_TABLE_1, decoder + AUDIO_DECODER_HISTORY_0);
+    *(u8 *)(decoder + AUDIO_DECODER_HEADER_READY) = 1;
+    *(u32 *)(decoder + AUDIO_DECODER_BUFFERED_COUNT) = 0;
     return 0;
 }
 
