@@ -45,6 +45,13 @@ typedef struct AdxOutputBufferState {
 } AdxOutputBufferState;
 
 /* Four ADXSJD instances share this fixed pool; the buffer list starts with input. */
+/* Byte offsets of callbacks bracketing the stream pool service pass. */
+enum AdxStreamServiceLayout {
+    ADX_STREAM_SERVICE_AFTER_CONTEXT = 0, ADX_STREAM_SERVICE_AFTER_CALLBACK = 4,
+    ADX_STREAM_SERVICE_BEFORE_CONTEXT = 8, ADX_STREAM_SERVICE_BEFORE_CALLBACK = 12,
+    ADX_STREAM_SLOT_ACTIVE = 1
+};
+
 enum AdxStreamInstanceLayout {
     ADX_STREAM_SLOT_COUNT = 4, ADX_STREAM_SLOT_BYTES = 0xb4,
     ADX_STREAM_DECODER = 4, ADX_STREAM_WORK = 8,
