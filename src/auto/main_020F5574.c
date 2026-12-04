@@ -133,31 +133,32 @@ extern void func_020f6990(void);
 extern void func_020fdc0c(void);
 extern void func_0210d9e4(void *);
 extern void func_02044c48(s32);
-void *func_020f57e8(void *arg0) {
-    u8 *p = (u8 *)func_0210c518(0x1f8, data_02155c3c);
-    u8 *q;
-    func_02008e68(0, p, 0x1f8);
-    q = (u8 *)func_0210c924(arg0, (void *)func_020f6990);
-    *(u8 **)(p + 0x14) = q;
-    if (q == NULL) {
-        if (p != NULL) {
-            func_0210c5dc(p);
+/* Create a script runner, open its interpreter, and register its update task. */
+void *func_020f57e8(void *scriptPath) {
+    u8 *runner = (u8 *)func_0210c518(SCRIPT_RUNNER_SIZE, data_02155c3c);
+    u8 *interpreter;
+    func_02008e68(0, runner, SCRIPT_RUNNER_SIZE);
+    interpreter = (u8 *)func_0210c924(scriptPath, (void *)func_020f6990);
+    *(u8 **)(runner + SCRIPT_RUNNER_INTERPRETER) = interpreter;
+    if (interpreter == NULL) {
+        if (runner != NULL) {
+            func_0210c5dc(runner);
         }
         return NULL;
     }
-    *(void **)(q + 0x10) = p;
-    *(void **)(p + 0) = (void *)func_020fdc0c;
-    *(u32 *)(p + 4) = 0x3e9;
-    *(void **)(p + 8) = p;
-    func_0210d9e4(p);
-    *(s32 *)(p + 0x1b4) = -1;
+    *(void **)(interpreter + SCRIPT_INTERPRETER_CONTEXT) = runner;
+    *(void **)(runner + 0) = (void *)func_020fdc0c;
+    *(u32 *)(runner + 4) = SCRIPT_RUNNER_TASK_ID;
+    *(void **)(runner + 8) = runner;
+    func_0210d9e4(runner);
+    *(s32 *)(runner + SCRIPT_RUNNER_SELECTION) = -1;
     if (data_021600ac != NULL) {
         data_021600ac[0x3ac] &= 0xdf;
     }
     if (((u8 *)data_02160204)[0x7a] == 0) {
         func_02044c48(2);
     }
-    return p;
+    return runner;
 }
 
 void func_020f58c0(u8 *p) {
