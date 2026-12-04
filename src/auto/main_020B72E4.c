@@ -56,37 +56,38 @@ for(i=0;i<5;i++) func_020c738c(ui_child_list_get(*(void **)((u8 *)data_021601ec+
 func_020b748c();
 }
 
+/* Slide the first six menu widgets into place, then start the second animation phase. */
 void func_020b748c(void) {
- s32 active = 0;
- AnimTable_020b748c table;
- u16 i;
- AnimObj_020b748c *obj;
+ s32 anyWidgetMoving = 0;
+ UiSlideTable6 table;
+ u16 widgetIndex;
+ UiSlideWidget *widget;
  s32 frame;
- s32 next;
- AnimEntry_020b748c *entry;
- if (((u8 *)data_021601ec)[0x50] != 1) return;
- frame = *(u16 *)((u8 *)data_021601ec+0x52);
+ s32 nextFrame;
+ UiSlideEntry *entry;
+ if (((u8 *)data_021601ec)[UI_SLIDE_PHASE] != 1) return;
+ frame = *(u16 *)((u8 *)data_021601ec+UI_SLIDE_FRAME);
  table = data_02143a1c;
- *(s32 *)((u8 *)data_021601ec+0x54) = (*(s32 *)((u8 *)data_021601ec+0x54)*30)/100;
- next = frame+1;
- for (i=0;i<6;i++) {
-  entry = &table.entries[i];
-  obj = ui_child_list_get(*(void **)((u8 *)data_021601ec+0x48),entry->id);
+ *(s32 *)((u8 *)data_021601ec+UI_SLIDE_OFFSET_X) = (*(s32 *)((u8 *)data_021601ec+UI_SLIDE_OFFSET_X)*30)/100;
+ nextFrame = frame+1;
+ for (widgetIndex=0;widgetIndex<6;widgetIndex++) {
+  entry = &table.entries[widgetIndex];
+  widget = ui_child_list_get(*(void **)((u8 *)data_021601ec+UI_SLIDE_WIDGETS),entry->id);
   if (frame < entry->end) {
    s16 x = entry->x + frame*entry->dx;
-   if (entry->flag == 1 && entry->end > next)
-    x += (*(s32 *)((u8 *)data_021601ec+0x54)<<4)>>16;
-   obj->setX(obj,x);
-   obj->setY(obj,(s16)(entry->y + frame*entry->dy));
-   active = 1;
+   if (entry->flag == UI_SLIDE_AXIS_X && entry->end > nextFrame)
+    x += (*(s32 *)((u8 *)data_021601ec+UI_SLIDE_OFFSET_X)<<4)>>16;
+   widget->setX(widget,x);
+   widget->setY(widget,(s16)(entry->y + frame*entry->dy));
+   anyWidgetMoving = 1;
   }
  }
- if (active) { ++*(u16 *)((u8 *)data_021601ec+0x52); }
+ if (anyWidgetMoving) { ++*(u16 *)((u8 *)data_021601ec+UI_SLIDE_FRAME); }
  else {
- *(s32 *)((u8 *)data_021601ec+0x54)=0xb5000;
- *(s32 *)((u8 *)data_021601ec+0x58)=0x3c000;
- *(u16 *)((u8 *)data_021601ec+0x52)=0;
- ((u8 *)data_021601ec)[0x50]=2;
+ *(s32 *)((u8 *)data_021601ec+UI_SLIDE_OFFSET_X)=0xb5000;
+ *(s32 *)((u8 *)data_021601ec+UI_SLIDE_OFFSET_Y)=0x3c000;
+ *(u16 *)((u8 *)data_021601ec+UI_SLIDE_FRAME)=0;
+ ((u8 *)data_021601ec)[UI_SLIDE_PHASE]=2;
  }
 }
 
