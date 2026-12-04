@@ -12,6 +12,12 @@ typedef struct ScanSpec_02015 {
     u8 set[32];    /* scanset bitmap for %[ / %s */
 } ScanSpec_02015;
 
+/* Reader callbacks share get, unget, and end-of-input actions. */
+enum RuntimeScanInputAction {
+    RUNTIME_SCAN_GET = 0, RUNTIME_SCAN_UNGET = 1, RUNTIME_SCAN_AT_END = 2,
+    RUNTIME_SCAN_EOF = -1
+};
+
 /* data_0213eb14 ctype bit: decimal digit */
 #define CTYPE_DIGIT 8
 
