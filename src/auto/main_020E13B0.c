@@ -182,16 +182,17 @@ void func_020e18b4(void) {
 }
 
 void func_020e1998(void) {
-u8 *node;
-u16 i;
-if (data_02160244 == NULL || *((u8 *)data_02160244 + 0x15c) == 1) return;
+/* Draw each visible battle-grid cell icon at its world position. */
+u8 *cellNode;
+u16 cellIndex;
+if (data_02160244 == NULL || *((u8 *)data_02160244 + BATTLE_GRID_ICONS_HIDDEN) == 1) return;
 *(volatile u32 *)0x040004a4 = 0x1f00c0;
 func_020a3bbc(0x7a);
-for (i=0;i<9;i++) {
-node = data_02160244[i+2];
-if (node != NULL && node[0x38] != 0) {
-u32 args[3];
-switch(node[0x38]) {
+for (cellIndex=0;cellIndex<BATTLE_GRID_ICON_CELL_COUNT;cellIndex++) {
+cellNode = data_02160244[cellIndex+2];
+if (cellNode != NULL && cellNode[BATTLE_GRID_ICON_KIND] != 0) {
+u32 position[3];
+switch(cellNode[BATTLE_GRID_ICON_KIND]) {
 case 1: func_020a3bbc(122); break;
 case 2: func_020a3bbc(125); break;
 case 3: func_020a3bbc(127); break;
@@ -205,8 +206,8 @@ case 10: func_020a3bbc(132); break;
 case 11: func_020a3bbc(123); break;
 case 12: func_020a3bbc(133); break;
 }
-args[0]=*(u32 *)(node+4); args[1]=0x24000; args[2]=*(u32 *)(node+12);
-func_020c33d8(args,0,0,0x1f,0x1f,0x11,0x18);
+position[0]=*(u32 *)(cellNode+BATTLE_GRID_ICON_X); position[1]=BATTLE_GRID_ICON_HEIGHT; position[2]=*(u32 *)(cellNode+BATTLE_GRID_ICON_Z);
+func_020c33d8(position,0,0,0x1f,0x1f,0x11,0x18);
 }
 }
 }
