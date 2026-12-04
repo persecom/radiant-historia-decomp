@@ -312,25 +312,26 @@ void *func_02106f6c(void *config, u16 textureId) {
     return loaded;
 }
 
-void func_0210701c(u16 arg0) {
-    UnkStruct_02106928 *p;
+void func_0210701c(u16 textureId) {
+    UnkStruct_02106928 *renderer;
     u8 *node;
 
-    p = data_02161064;
-    if (p == NULL) return;
-    node = *(u8 **)p->resourceList;
+    /* Bind the renderer texture with this ID and reset vertex color to white. */
+    renderer = data_02161064;
+    if (renderer == NULL) return;
+    node = *(u8 **)renderer->resourceList;
     if (node == NULL) return;
     for (;;) {
-        if (*(u16 *)(node + 4) == arg0) {
-            u8 *d = *(u8 **)node;
-            *(volatile u32 *)0x040004a8 = (*(u32 *)(d + 4) >> 3) | (*(u32 *)(d + 0x18) << 26) |
-                                          0x40000000 | (*(u32 *)(d + 0x10) << 20) |
-                                          (*(u32 *)(d + 0x14) << 23) | 0x20000000;
-            *(volatile u32 *)0x040004ac = *(u32 *)(d + 0xc) >> (4 - (*(u32 *)(d + 0x18) == 2));
-            *(volatile u32 *)0x04000480 = 0x7fff;
+        if (*(u16 *)(node + TEXTURE_RESOURCE_NODE_ID) == textureId) {
+            u8 *texture = *(u8 **)node;
+            *(volatile u32 *)FIELD_TEXTURE_IMAGE_PORT = (*(u32 *)(texture + TEXTURE_RESOURCE_VRAM_OFFSET) >> 3) | (*(u32 *)(texture + TEXTURE_RESOURCE_FORMAT) << 26) |
+                                          FIELD_TEXTURE_TRANSFORM_TEXCOORD | (*(u32 *)(texture + TEXTURE_RESOURCE_WIDTH_SHIFT) << 20) |
+                                          (*(u32 *)(texture + TEXTURE_RESOURCE_HEIGHT_SHIFT) << 23) | FIELD_TEXTURE_COLOR_ZERO_TRANSPARENT;
+            *(volatile u32 *)FIELD_TEXTURE_PALETTE_PORT = *(u32 *)(texture + TEXTURE_PALETTE_VRAM_OFFSET) >> (4 - (*(u32 *)(texture + TEXTURE_RESOURCE_FORMAT) == FIELD_TEXTURE_FORMAT_FOUR_COLOR));
+            *(volatile u32 *)FIELD_TEXTURE_COLOR_PORT = FIELD_TEXTURE_COLOR_WHITE;
             return;
         }
-        node = *(u8 **)(node + 0xc);
+        node = *(u8 **)(node + TEXTURE_RESOURCE_NODE_NEXT);
         if (node == NULL) return;
     }
 }
