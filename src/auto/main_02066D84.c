@@ -81,39 +81,49 @@ void func_0210dba0(void *);
 void func_0210dbe8(void *);
 /* Free all effects, particles, resources, and scheduled spawns, then unregister the manager tasks. */
 void func_02066f9c(void) {
-u8 *effect,*childOrScheduled;
-while((effect=*(u8 **)(data_021600e8+FX_MANAGER_EFFECTS))!=0) {
-while((childOrScheduled=*(u8 **)(effect+FX_EFFECT_PARTICLES))!=0) {
-linked_list_remove(effect+FX_EFFECT_PARTICLES,childOrScheduled);
-if(childOrScheduled)func_0210c5dc(childOrScheduled);
-}
-linked_list_remove(data_021600e8+FX_MANAGER_EFFECTS,effect);
-if((u8)(effect[FX_EFFECT_ATTACHMENT_KIND]+254)<=1) {
-if(*(void **)(effect+FX_EFFECT_ATTACHMENT)) {func_0210c5dc(*(void **)(effect+FX_EFFECT_ATTACHMENT));*(void **)(effect+FX_EFFECT_ATTACHMENT)=0;}
-}
-if(effect)func_0210c5dc(effect);
-}
-{u8 *resourceEntry, *nextResource;
-resourceEntry=*(u8 **)(data_021600e8+FX_MANAGER_RESOURCES);
-while(resourceEntry) {
-nextResource=*(u8 **)(resourceEntry+0xc);
-linked_list_remove(data_021600e8+FX_MANAGER_RESOURCES,resourceEntry);
-if(*(void **)resourceEntry) {func_0210c5dc(*(void **)resourceEntry);*(void **)resourceEntry=0;}
-if(resourceEntry)func_0210c5dc(resourceEntry);
-resourceEntry=nextResource;
-}
-}
-while((childOrScheduled=*(u8 **)(data_021600e8+FX_MANAGER_SCHEDULED))!=0) {
-linked_list_remove(data_021600e8+FX_MANAGER_SCHEDULED,childOrScheduled);
-if((u8)(childOrScheduled[FX_SCHEDULED_ATTACHMENT_KIND]+254)<=1) {
-if(*(void **)(childOrScheduled+FX_SCHEDULED_ATTACHMENT)) {func_0210c5dc(*(void **)(childOrScheduled+FX_SCHEDULED_ATTACHMENT));*(void **)(childOrScheduled+FX_SCHEDULED_ATTACHMENT)=0;}
-}
-if(childOrScheduled)func_0210c5dc(childOrScheduled);
-}
-func_0210da14(data_021600e8);
-func_0210dba0(data_021600e8+FX_MANAGER_DRAW_TASK);
-if(*(void **)(data_021600e8+FX_MANAGER_EXTRA_DRAW_TASK))func_0210dbe8(data_021600e8+FX_MANAGER_EXTRA_DRAW_TASK);
-if(data_021600e8)func_0210c5dc(data_021600e8);
-data_021600e8=0;
+    u8 *effect,*childOrScheduled;
+    while((effect=*(u8 **)(data_021600e8+FX_MANAGER_EFFECTS))!=0) {
+        while((childOrScheduled=*(u8 **)(effect+FX_EFFECT_PARTICLES))!=0) {
+            linked_list_remove(effect+FX_EFFECT_PARTICLES,childOrScheduled);
+            if(childOrScheduled)func_0210c5dc(childOrScheduled);
+        }
+        linked_list_remove(data_021600e8+FX_MANAGER_EFFECTS,effect);
+        if((u8)(effect[FX_EFFECT_ATTACHMENT_KIND]+254)<=1) {
+            if(*(void **)(effect+FX_EFFECT_ATTACHMENT)) {
+                func_0210c5dc(*(void **)(effect+FX_EFFECT_ATTACHMENT));
+                *(void **)(effect+FX_EFFECT_ATTACHMENT)=0;
+            }
+        }
+        if(effect)func_0210c5dc(effect);
+    }
+    {
+        u8 *resourceEntry, *nextResource;
+        resourceEntry=*(u8 **)(data_021600e8+FX_MANAGER_RESOURCES);
+        while(resourceEntry) {
+            nextResource=*(u8 **)(resourceEntry+0xc);
+            linked_list_remove(data_021600e8+FX_MANAGER_RESOURCES,resourceEntry);
+            if(*(void **)resourceEntry) {
+                func_0210c5dc(*(void **)resourceEntry);
+                *(void **)resourceEntry=0;
+            }
+            if(resourceEntry)func_0210c5dc(resourceEntry);
+            resourceEntry=nextResource;
+        }
+    }
+    while((childOrScheduled=*(u8 **)(data_021600e8+FX_MANAGER_SCHEDULED))!=0) {
+        linked_list_remove(data_021600e8+FX_MANAGER_SCHEDULED,childOrScheduled);
+        if((u8)(childOrScheduled[FX_SCHEDULED_ATTACHMENT_KIND]+254)<=1) {
+            if(*(void **)(childOrScheduled+FX_SCHEDULED_ATTACHMENT)) {
+                func_0210c5dc(*(void **)(childOrScheduled+FX_SCHEDULED_ATTACHMENT));
+                *(void **)(childOrScheduled+FX_SCHEDULED_ATTACHMENT)=0;
+            }
+        }
+        if(childOrScheduled)func_0210c5dc(childOrScheduled);
+    }
+    func_0210da14(data_021600e8);
+    func_0210dba0(data_021600e8+FX_MANAGER_DRAW_TASK);
+    if(*(void **)(data_021600e8+FX_MANAGER_EXTRA_DRAW_TASK))func_0210dbe8(data_021600e8+FX_MANAGER_EXTRA_DRAW_TASK);
+    if(data_021600e8)func_0210c5dc(data_021600e8);
+    data_021600e8=0;
 }
 
