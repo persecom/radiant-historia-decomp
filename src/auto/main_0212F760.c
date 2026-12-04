@@ -199,18 +199,19 @@ s32 func_0212fc44(u8 *arg0) {
     return *(u32 *)(arg0 + 0x1ac) == 0xc;
 }
 
-s32 func_0212fc58(u8 *a0, u8 *a1) {
-    s32 count = *(s32 *)(a0 + 0x1ac);
-    s32 i;
+s32 func_0212fc58(u8 *decoder, u8 *output) {
+    /* Decode one MPEG sample triplet and synthesize its three 32-sample blocks. */
+    s32 blockIndex = *(s32 *)(decoder + AUDIO_DECODER_BUFFERED_COUNT);
+    s32 sampleBlock;
 
-    if (count == 0xc) {
+    if (blockIndex == 0xc) {
         return 0;
     }
-    func_02130300(*(void **)(a0 + 0x1b0), a0 + 0x1e8, a0 + 0x224, a0 + 0x424, count >> 2, *(s32 *)(a0 + 0x0), *(s32 *)(a0 + 0x1a4));
-    for (i = 0; i < 3; i++) {
-        func_02139b34(*(s32 *)(a0 + 0x1b4), *(s32 *)(a0 + 0x0) + i * 0x40, 0, a1 + i * 0x40);
+    func_02130300(*(void **)(decoder + AUDIO_DECODER_READER), decoder + AUDIO_DECODER_FRAME_INFO, decoder + AUDIO_DECODER_TABLE_0, decoder + AUDIO_DECODER_HISTORY_0, blockIndex >> 2, *(s32 *)(decoder + 0x0), *(s32 *)(decoder + AUDIO_DECODER_CONFIG_1A4));
+    for (sampleBlock = 0; sampleBlock < 3; sampleBlock++) {
+        func_02139b34(*(s32 *)(decoder + AUDIO_DECODER_WORKSPACE), *(s32 *)(decoder + 0x0) + sampleBlock * 0x40, 0, output + sampleBlock * 0x40);
     }
-    *(s32 *)(a0 + 0x1ac) = *(s32 *)(a0 + 0x1ac) + 1;
+    *(s32 *)(decoder + AUDIO_DECODER_BUFFERED_COUNT) = *(s32 *)(decoder + AUDIO_DECODER_BUFFERED_COUNT) + 1;
     return 0x60;
 }
 
