@@ -152,38 +152,39 @@ s32 func_0212a1dc(void *);
 s32 func_0212a228(void *);
 u32 func_0212d70c(void *);
 void func_02137f80(void *, s32, void *, void *);
-void func_0212cfc4(void *arg) {
-u8 *p=arg;
-Unk0212CFC4 *self=arg;
-void *ctx=*(void **)(p+4);
-void *obj=*(void **)(p+8);
-s32 limit=func_0212a228(ctx);
-s32 a=func_0212a584(ctx);
-s32 b=func_0212a58c(ctx);
-s32 x[2], y[2];
-s32 i;
-if(func_0212a1dc(ctx)!=1 || func_0212d70c(p)!=1) {
-s32 rem=limit-*(s32 *)(p+0x34);
-b=b<rem?b:rem;
-}
-func_02137f80(p+0x14,a,x,y);
-(*(void (**)(void *,s32,void *))(*(u8 **)obj+0x20))(obj,0,x);
-(*(void (**)(void *,s32,void *))(*(u8 **)obj+0x1c))(obj,1,y);
-for(i=0;i<func_0212a1ec(*(void **)(p+4));i++){
-s32 one=1;
-func_02137f80(p+0x1c+i*8,b*2,x,y);
-if(self->callback) self->callback(*(void **)(p+0x5c),i,x[0],x[1]);
-obj=self->objs[i];
-(*(void (**)(void *,s32,void *))(*(u8 **)obj+0x20))(obj,one,x);
-obj=self->objs[i];
-(*(void (**)(void *,s32,void *))(*(u8 **)obj+0x1c))(obj,0,y);
-}
-*(s32 *)(p+0x2c)+=b;
-*(s32 *)(p+0x30)+=a;
-*(s32 *)(p+0x34)+=b;
-*(s32 *)(p+0x40)+=b;
-*(s32 *)(p+0x44)+=a;
-func_0212a558(ctx);
+void func_0212cfc4(void *streamArg) {
+    /* Consume decoded input and publish each channel's PCM samples to its buffer. */
+    u8 *stream = streamArg;
+    AdxStreamBuffers *buffers = streamArg;
+    void *decoder = *(void **)(stream + 4);
+    void *buffer = *(void **)(stream + 8);
+    s32 sampleLimit = func_0212a228(decoder);
+    s32 inputBytes = func_0212a584(decoder);
+    s32 sampleCount = func_0212a58c(decoder);
+    s32 consumedChunk[2], remainingChunk[2];
+    s32 channel;
+    if (func_0212a1dc(decoder) != 1 || func_0212d70c(stream) != 1) {
+        s32 remainingSamples = sampleLimit - *(s32 *)(stream + ADX_STREAM_DECODED_SAMPLES);
+        sampleCount = sampleCount < remainingSamples ? sampleCount : remainingSamples;
+    }
+    func_02137f80(stream + ADX_STREAM_INPUT_CHUNK, inputBytes, consumedChunk, remainingChunk);
+    (*(void (**)(void *, s32, void *))(*(u8 **)buffer + 0x20))(buffer, 0, consumedChunk);
+    (*(void (**)(void *, s32, void *))(*(u8 **)buffer + 0x1c))(buffer, 1, remainingChunk);
+    for (channel = 0; channel < func_0212a1ec(*(void **)(stream + 4)); channel++) {
+        s32 one = 1;
+        func_02137f80(stream + ADX_STREAM_OUTPUT_CHUNKS + channel * 8, sampleCount * 2, consumedChunk, remainingChunk);
+        if (buffers->callback) buffers->callback(*(void **)(stream + 0x5c), channel, consumedChunk[0], consumedChunk[1]);
+        buffer = buffers->outputBuffers[channel];
+        (*(void (**)(void *, s32, void *))(*(u8 **)buffer + 0x20))(buffer, one, consumedChunk);
+        buffer = buffers->outputBuffers[channel];
+        (*(void (**)(void *, s32, void *))(*(u8 **)buffer + 0x1c))(buffer, 0, remainingChunk);
+    }
+    *(s32 *)(stream + ADX_STREAM_BUFFERED_SAMPLES) += sampleCount;
+    *(s32 *)(stream + ADX_STREAM_INPUT_BYTES) += inputBytes;
+    *(s32 *)(stream + ADX_STREAM_DECODED_SAMPLES) += sampleCount;
+    *(s32 *)(stream + ADX_STREAM_TOTAL_SAMPLES) += sampleCount;
+    *(s32 *)(stream + ADX_STREAM_TOTAL_INPUT_BYTES) += inputBytes;
+    func_0212a558(decoder);
 }
 
 void func_0212d168(u8 *arg0) {
