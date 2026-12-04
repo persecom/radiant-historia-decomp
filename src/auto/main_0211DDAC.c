@@ -110,24 +110,28 @@ void func_0211e014(u32 *arg0, u8 *arg1) {
     }
 }
 
-void func_0211e078(u8 *arg0) {
- u8 temp[0x188];
- if((*(u32 *)arg0&0x10)==0x10) {
- s32 zero=0, size=8;
- func_02008e24(zero,arg0+0x3c,size);
- func_02008e24(zero,arg0+0x44,size);
- func_02008e24(zero,arg0+0x4c,size);
- if(*(void **)(arg0+8)) func_0211e014((u32 *)(arg0+0x3c),*(u8 **)(arg0+8));
- if(*(void **)(arg0+0x10)) func_0211e014((u32 *)(arg0+0x44),*(u8 **)(arg0+0x10));
- if(*(void **)(arg0+0x18)) func_0211e014((u32 *)(arg0+0x4c),*(u8 **)(arg0+0x18));
- *(u32 *)arg0&=~0x10;
- }
- if(data_02170460) func_0211de7c(data_02170460,arg0);
- else {
- data_02170460=temp;
- func_0211de7c(temp,arg0);
- data_02170460=NULL;
- }
+/* Refresh dirty animation masks, then render using the shared state or a temporary state. */
+void func_0211e078(u8 *renderObject) {
+    u8 temporaryState[SBC_RENDER_STATE_SIZE];
+    if ((*(u32 *)renderObject & SBC_OBJECT_ANIMATION_MASKS_DIRTY) == SBC_OBJECT_ANIMATION_MASKS_DIRTY) {
+        s32 zero = 0, maskSize = SBC_OBJECT_ANIMATION_MASK_SIZE;
+        func_02008e24(zero, renderObject + SBC_OBJECT_MATERIAL_MASK, maskSize);
+        func_02008e24(zero, renderObject + SBC_OBJECT_JOINT_MASK, maskSize);
+        func_02008e24(zero, renderObject + SBC_OBJECT_VISIBILITY_MASK, maskSize);
+        if (*(void **)(renderObject + SBC_OBJECT_MATERIAL_ANIMATION))
+            func_0211e014((u32 *)(renderObject + SBC_OBJECT_MATERIAL_MASK), *(u8 **)(renderObject + SBC_OBJECT_MATERIAL_ANIMATION));
+        if (*(void **)(renderObject + SBC_OBJECT_JOINT_ANIMATION))
+            func_0211e014((u32 *)(renderObject + SBC_OBJECT_JOINT_MASK), *(u8 **)(renderObject + SBC_OBJECT_JOINT_ANIMATION));
+        if (*(void **)(renderObject + SBC_OBJECT_VISIBILITY_ANIMATION))
+            func_0211e014((u32 *)(renderObject + SBC_OBJECT_VISIBILITY_MASK), *(u8 **)(renderObject + SBC_OBJECT_VISIBILITY_ANIMATION));
+        *(u32 *)renderObject &= ~SBC_OBJECT_ANIMATION_MASKS_DIRTY;
+    }
+    if (data_02170460) func_0211de7c(data_02170460, renderObject);
+    else {
+        data_02170460 = temporaryState;
+        func_0211de7c(temporaryState, renderObject);
+        data_02170460 = NULL;
+    }
 }
 
 void func_0211e158(u8 *arg0) {
