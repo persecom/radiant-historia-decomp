@@ -116,24 +116,25 @@ void func_0209f1c4(s32 mode, s16 depth, s16 x, s16 y, s16 *rect, s16 brightness)
     }
 }
 
-void func_0209f3a0(s32 mode) {
-    u8 *p = data_021600b0;
-    if (mode == 0) {
-        *(u16 *)(p + 0x118) = 1;
-        *(u16 *)(p + 0x11a) = 0;
-        *(u16 *)(p + 0x11c) = 0;
-        *(u16 *)(p + 0x11e) = 0;
-        *(u16 *)(p + 0x120) = 0;
-        *(u16 *)(p + 0x122) = 0;
-        *(u16 *)(p + 0x124) = 0;
-    } else if (mode == 1) {
-        *(u16 *)(p + 0x118) = 100;
-        *(u16 *)(p + 0x11a) = 0x100;
-        *(u16 *)(p + 0x11c) = 8;
-        *(u16 *)(p + 0x11e) = 0x1f;
-        *(u16 *)(p + 0x120) = 0xc0;
-        *(u16 *)(p + 0x122) = 0;
-        *(u16 *)(p + 0x124) = 0;
+void func_0209f3a0(s32 endpoint) {
+    /* Set the menu panel animation to its hidden or fully visible endpoint. */
+    u8 *menu = data_021600b0;
+    if (endpoint == 0) {
+        *(u16 *)(menu + MENU_PANEL_SCALE_PERCENT) = 1;
+        *(u16 *)(menu + MENU_PANEL_SLIDE) = 0;
+        *(u16 *)(menu + MENU_PANEL_FRAME) = 0;
+        *(u16 *)(menu + MENU_PANEL_BRIGHTNESS) = 0;
+        *(u16 *)(menu + MENU_PANEL_RIGHT_X) = 0;
+        *(u16 *)(menu + MENU_PANEL_LEFT_X) = 0;
+        *(u16 *)(menu + MENU_PANEL_EXTRA_X) = 0;
+    } else if (endpoint == 1) {
+        *(u16 *)(menu + MENU_PANEL_SCALE_PERCENT) = 100;
+        *(u16 *)(menu + MENU_PANEL_SLIDE) = 0x100;
+        *(u16 *)(menu + MENU_PANEL_FRAME) = MENU_PANEL_ANIMATION_FRAMES;
+        *(u16 *)(menu + MENU_PANEL_BRIGHTNESS) = 0x1f;
+        *(u16 *)(menu + MENU_PANEL_RIGHT_X) = 0xc0;
+        *(u16 *)(menu + MENU_PANEL_LEFT_X) = 0;
+        *(u16 *)(menu + MENU_PANEL_EXTRA_X) = 0;
     }
 }
 
