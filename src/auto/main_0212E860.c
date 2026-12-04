@@ -396,31 +396,32 @@ void func_0212f010(u32 *arg0, u32 *arg1) {
     }
 }
 
-u32 *func_0212f038(void *arg0, u8 *arg1, s32 arg2) {
-    u32 *p;
+/* Create an aligned bit reader over both buffers of an audio stream. */
+u32 *func_0212f038(void *stream, u8 *work, s32 workBytes) {
+    u32 *reader;
     s32 zero;
-    s32 a;
-    s32 b;
-    s32 sum;
-    if (arg2 < 0x34) {
+    s32 bufferedBytes;
+    s32 freeBytes;
+    s32 capacity;
+    if (workBytes < AUDIO_BIT_READER_WORK_BYTES) {
         return NULL;
     }
-    p = (u32 *)(((u32)arg1 + 7) & ~7);
+    reader = (u32 *)(((u32)work + 7) & ~7);
     zero = 0;
-    func_02013878(p, zero, 0x2c);
-    p[1] = (u32)arg0;
-    p[4] = zero;
-    a = ((Vtable_0212f038 *)*(void **)arg0)->method(arg0, 1);
-    b = ((Vtable_0212f038 *)*(void **)arg0)->method(arg0, 0);
-    sum = a + b;
-    p[5] = sum;
-    p[6] = sum / 4;
-    p[9] = zero;
-    p[7] = zero;
-    p[8] = zero;
-    p[10] = zero;
-    p[0] = 1;
-    return p;
+    func_02013878(reader, zero, AUDIO_BIT_READER_BYTES);
+    reader[AUDIO_BIT_READER_STREAM] = (u32)stream;
+    reader[AUDIO_BIT_READER_POSITION] = zero;
+    bufferedBytes = ((Vtable_0212f038 *)*(void **)stream)->method(stream, 1);
+    freeBytes = ((Vtable_0212f038 *)*(void **)stream)->method(stream, 0);
+    capacity = bufferedBytes + freeBytes;
+    reader[AUDIO_BIT_READER_CAPACITY] = capacity;
+    reader[AUDIO_BIT_READER_REFILL_BYTES] = capacity / 4;
+    reader[AUDIO_BIT_READER_BYTES_LEFT] = zero;
+    reader[AUDIO_BIT_READER_SPAN] = zero;
+    reader[AUDIO_BIT_READER_SPAN_LENGTH] = zero;
+    reader[AUDIO_BIT_READER_CURSOR] = zero;
+    reader[AUDIO_BIT_READER_ACTIVE] = 1;
+    return reader;
 }
 
 void func_0212f0d4(void *arg0) {
