@@ -6,6 +6,9 @@
 /* Fixed scratch size used when extracting decimal digits from an AI script token. */
 enum { BATTLE_BRAIN_TOKEN_BUFFER_SIZE = 32 };
 
+/* Nine hardware VRAM banks participate in the OS bank ownership bitmap. */
+enum { OS_VRAM_BANK_MASK = 0x1ff, OS_BITMAP_HIGHEST_BIT = 31 };
+
 /* Conditions allowing touch-panel waits to service PXI without normal IRQ delivery. */
 enum TouchPanelWaitConstants {
     TP_WAIT_POLL_IN_IRQ = 2, TP_WAIT_POLL_IRQ_DISABLED = 4,
