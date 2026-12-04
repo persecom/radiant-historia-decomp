@@ -186,22 +186,23 @@ extern void func_020f0984(u32 *);
 extern void func_0210da14(void *);
 extern void func_0210db10(void *);
 extern void func_0210db58(void *);
-void func_020f0090(s32 arg0) {
+/* Release both model lists and unregister the manager's update and draw callbacks. */
+void func_020f0090(s32 unregisterAlternateDrawPass) {
     if (data_02160af0 == NULL) {
         return;
     }
-    while (*(void **)(data_02160af0 + 0x70) != NULL) {
-        func_020f09d4(*(void **)(data_02160af0 + 0x70));
+    while (*(void **)(data_02160af0 + FIELD_MODEL_SECOND_LIST) != NULL) {
+        func_020f09d4(*(void **)(data_02160af0 + FIELD_MODEL_SECOND_LIST));
     }
-    while (*(u32 **)(data_02160af0 + 0x64) != NULL) {
-        func_020f0984(*(u32 **)(data_02160af0 + 0x64));
+    while (*(u32 **)(data_02160af0 + FIELD_MODEL_LIST) != NULL) {
+        func_020f0984(*(u32 **)(data_02160af0 + FIELD_MODEL_LIST));
     }
     func_0210da14(data_02160af0);
-    func_0210db10(data_02160af0 + 0x14);
-    func_0210db10(data_02160af0 + 0x3c);
-    if (arg0 == 1) {
-        func_0210db58(data_02160af0 + 0x28);
-        func_0210db58(data_02160af0 + 0x50);
+    func_0210db10(data_02160af0 + FIELD_MODEL_DRAW_CALLBACK);
+    func_0210db10(data_02160af0 + FIELD_MODEL_SECOND_DRAW_CALLBACK);
+    if (unregisterAlternateDrawPass == 1) {
+        func_0210db58(data_02160af0 + FIELD_MODEL_ALTERNATE_DRAW_CALLBACK);
+        func_0210db58(data_02160af0 + FIELD_MODEL_ALTERNATE_SECOND_DRAW_CALLBACK);
     }
     if (data_02160af0 != NULL) {
         func_0210c5dc(data_02160af0);
