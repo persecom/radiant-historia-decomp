@@ -267,56 +267,57 @@ void func_02120c34(u8 *arg0, u32 arg1) {
     }
 }
 
+/* Find a named resource, scanning small dictionaries or traversing their Patricia tree. */
 void *func_02120c74(u8 *dict, u32 *name) {
-    u32 i;
-    u32 *entry;
+    u32 entryIndex;
+    u32 *entryName;
     if (name == NULL) return NULL;
-    if (dict[1] < 16) {
-        u32 a = name[0], b = name[1], c = name[2], d = name[3];
-        i = 0;
-        if (i < (u32)dict[1]) do {
-            if (dict != NULL && i < *(volatile u8 *)(dict + 1)) {
-                u8 *p = dict + *(u16 *)(dict + 6);
-                entry = (u32 *)(p + *(u16 *)(p + 2) + i * 16);
+    if (dict[RESOURCE_DICT_COUNT] < RESOURCE_DICT_LINEAR_LIMIT) {
+        u32 nameWord0 = name[0], nameWord1 = name[1], nameWord2 = name[2], nameWord3 = name[3];
+        entryIndex = 0;
+        if (entryIndex < (u32)dict[RESOURCE_DICT_COUNT]) do {
+            if (dict != NULL && entryIndex < *(volatile u8 *)(dict + RESOURCE_DICT_COUNT)) {
+                u8 *entryBlock = dict + *(u16 *)(dict + RESOURCE_DICT_ENTRY_OFFSET);
+                entryName = (u32 *)(entryBlock + *(u16 *)(entryBlock + 2) + entryIndex * RESOURCE_DICT_NAME_BYTES);
             } else {
-                entry = NULL;
+                entryName = NULL;
             }
-            if (entry[0] == a && entry[1] == b && entry[2] == c && entry[3] == d) {
-                if (dict != NULL && i < dict[1]) {
-                    u8 *p = dict + *(u16 *)(dict + 6);
-                    return p + 4 + *(u16 *)p * i;
+            if (entryName[0] == nameWord0 && entryName[1] == nameWord1 && entryName[2] == nameWord2 && entryName[3] == nameWord3) {
+                if (dict != NULL && entryIndex < dict[RESOURCE_DICT_COUNT]) {
+                    u8 *entryBlock = dict + *(u16 *)(dict + RESOURCE_DICT_ENTRY_OFFSET);
+                    return entryBlock + 4 + *(u16 *)entryBlock * entryIndex;
                 }
                 return NULL;
             }
-            i++;
-        } while (i < *(volatile u8 *)(dict + 1));
+            entryIndex++;
+        } while (entryIndex < *(volatile u8 *)(dict + RESOURCE_DICT_COUNT));
     } else {
-        u8 *nodes = dict + 8;
-        u8 *prev;
-        u32 idx = nodes[1];
+        u8 *nodes = dict + RESOURCE_DICT_NODES;
+        u8 *previousNode;
+        u32 nodeIndex = nodes[1];
         u8 *node;
-        s32 bit;
-        if (idx != 0) {
-            node = nodes + idx * 4;
-            bit = node[0];
-            prev = nodes;
-            while (prev[0] > (u32)bit) {
-                idx = node[1 + ((name[bit >> 5] >> (bit & 31)) & 1)];
-                prev = node;
-                node = nodes + idx * 4;
-                bit = node[0];
+        s32 bitIndex;
+        if (nodeIndex != 0) {
+            node = nodes + nodeIndex * RESOURCE_DICT_NODE_BYTES;
+            bitIndex = node[0];
+            previousNode = nodes;
+            while (previousNode[0] > (u32)bitIndex) {
+                nodeIndex = node[1 + ((name[bitIndex >> 5] >> (bitIndex & 31)) & 1)];
+                previousNode = node;
+                node = nodes + nodeIndex * RESOURCE_DICT_NODE_BYTES;
+                bitIndex = node[0];
             }
-            i = node[3];
-            if (dict != NULL && i < dict[1]) {
-                u8 *p = dict + *(u16 *)(dict + 6);
-                entry = (u32 *)(p + *(u16 *)(p + 2) + i * 16);
+            entryIndex = node[3];
+            if (dict != NULL && entryIndex < dict[RESOURCE_DICT_COUNT]) {
+                u8 *entryBlock = dict + *(u16 *)(dict + RESOURCE_DICT_ENTRY_OFFSET);
+                entryName = (u32 *)(entryBlock + *(u16 *)(entryBlock + 2) + entryIndex * RESOURCE_DICT_NAME_BYTES);
             } else {
-                entry = NULL;
+                entryName = NULL;
             }
-            if (entry[0] == name[0] && entry[1] == name[1] && entry[2] == name[2] && entry[3] == name[3]) {
-                if (dict != NULL && i < dict[1]) {
-                    u8 *p = dict + *(u16 *)(dict + 6);
-                    return p + 4 + *(u16 *)p * i;
+            if (entryName[0] == name[0] && entryName[1] == name[1] && entryName[2] == name[2] && entryName[3] == name[3]) {
+                if (dict != NULL && entryIndex < dict[RESOURCE_DICT_COUNT]) {
+                    u8 *entryBlock = dict + *(u16 *)(dict + RESOURCE_DICT_ENTRY_OFFSET);
+                    return entryBlock + 4 + *(u16 *)entryBlock * entryIndex;
                 }
                 return NULL;
             }
