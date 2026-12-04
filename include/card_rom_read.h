@@ -47,4 +47,15 @@ enum CardDmaInterruptConstant {
     CARD_DMA_ACTIVE_REQUEST = 8, CARD_DMA_PAGE_BYTES = 512,
     CARD_DMA_OPERATION_STOP = 1, CARD_TRANSFER_IRQ_MASK = 0x80000
 };
+/* ARM7 card-removal notifications and the ARM9 removal latch. */
+enum CardRemovalMessage {
+    CARD_REMOVAL_MESSAGE_MASK = 0x3f,
+    CARD_REMOVAL_MESSAGE_RESET = 2,
+    CARD_REMOVAL_MESSAGE_PULLED_OUT = 0x11
+};
+enum CardRemovalStateWord {
+    CARD_REMOVAL_RESET_COUNT = 0,
+    CARD_REMOVAL_DETECTED = 1,
+    CARD_REMOVAL_CALLBACK = 2
+};
 #endif
