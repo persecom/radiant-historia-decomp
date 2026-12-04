@@ -567,18 +567,19 @@ void func_02138b40(u8 *arg0) {
     }
 }
 
-void func_02138ba8(u8 *arg0, s32 arg1) {
-    s32 i;
-    if (*(u32 *)(arg0 + 0x58) == 0) {
+/* Pause or resume every decoder and record the sound's pause state. */
+void func_02138ba8(u8 *sound, s32 paused) {
+    s32 channel;
+    if (*(u32 *)(sound + ACSSND_INITIALIZED) == 0) {
         func_02126c20(data_0215c9c0);
         return;
     }
     func_02126c00();
-    for (i = 0; i < *(s32 *)(arg0 + 0xa8); i++) {
-        void *obj = *(void **)(arg0 + i * 0xc + 0x18);
-        ((void (*)(void *, s32))(*(u32 **)obj)[9])(obj, arg1);
+    for (channel = 0; channel < *(s32 *)(sound + ACSSND_DECODER_COUNT); channel++) {
+        void *decoder = *(void **)(sound + channel * ACSSND_CHANNEL_BYTES + ACSSND_CHANNEL_DECODER);
+        ((void (*)(void *, s32))(*(u32 **)decoder)[ACSSND_DECODER_PAUSE_METHOD])(decoder, paused);
     }
-    *(s32 *)(arg0 + 0x68) = arg1;
+    *(s32 *)(sound + ACSSND_PAUSED) = paused;
     func_02126c0c();
 }
 
