@@ -115,19 +115,20 @@ void func_0209b328(void) {
 }
 #pragma opt_propagation on
 void func_0209b570(void) {
-    u8 *base = data_02160120;
-    *(s8 *)(base + 0x69a) += 1;
-    *(s8 *)(base + 0x69a) %= 4;
-    *(s16 *)(base + 0x69c) += 0x20;
-    if (*(s16 *)(base + 0x69c) > 0x64) {
-        *(s16 *)(base + 0x69c) = 0x64;
-        if (*(s16 *)(base + 0x5a) == 0) {
-            *(s16 *)(base + 0x5a) = 1;
+    /* Animate the level-up transition and advance to applying levels after its delay. */
+    u8 *results = data_02160120;
+    *(s8 *)(results + BATTLE_RESULTS_LEVEL_FRAME) += 1;
+    *(s8 *)(results + BATTLE_RESULTS_LEVEL_FRAME) %= BATTLE_RESULTS_LEVEL_FRAME_COUNT;
+    *(s16 *)(results + BATTLE_RESULTS_LEVEL_PROGRESS) += BATTLE_RESULTS_LEVEL_PROGRESS_STEP;
+    if (*(s16 *)(results + BATTLE_RESULTS_LEVEL_PROGRESS) > BATTLE_RESULTS_LEVEL_PROGRESS_MAX) {
+        *(s16 *)(results + BATTLE_RESULTS_LEVEL_PROGRESS) = BATTLE_RESULTS_LEVEL_PROGRESS_MAX;
+        if (*(s16 *)(results + BATTLE_RESULTS_UNK_5A) == 0) {
+            *(s16 *)(results + BATTLE_RESULTS_UNK_5A) = 1;
         }
     }
-    *(s16 *)(base + 0x698) += 2;
-    if (*(s16 *)(base + 0x698) > 0x3c) {
-        func_0209b194(5);
+    *(s16 *)(results + BATTLE_RESULTS_PHASE_COUNTER) += 2;
+    if (*(s16 *)(results + BATTLE_RESULTS_PHASE_COUNTER) > BATTLE_RESULTS_LEVEL_DELAY) {
+        func_0209b194(BATTLE_RESULTS_PHASE_APPLY_LEVELS);
     }
 }
 
