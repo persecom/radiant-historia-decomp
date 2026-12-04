@@ -311,26 +311,27 @@ void func_0208dcc8(s16 x, s16 y, s16 height, s32 unused, u8 scrollIndex) {
     func_021098ac(&arrow);
 }
 
-void func_0208dea4(u32 id,s32 mode,s16 x,s16 y,s16 z,u8 bank) {
- Unk10 a=data_02141170;
- Unk10 b=data_0214115c;
- func_020a3bbc(bank+0x3b);
- switch(mode) {
- case 1:a.textureX=12;break;
- case 2:a.textureY=11;break;
- case 3:a.textureX=12;a.textureY=11;break;
+/* Draw a button prompt's icon, label, and background using the selected texture bank. */
+void func_0208dea4(u32 labelId,s32 iconMode,s16 x,s16 y,s16 z,u8 textureBank) {
+ BattleUiSpriteQuad icon=data_02141170;
+ BattleUiSpriteQuad label=data_0214115c;
+ func_020a3bbc(textureBank+UI_PROMPT_ICON_TEXTURE);
+ switch(iconMode) {
+ case 1:icon.textureX=UI_PROMPT_ICON_COLUMN_WIDTH;break;
+ case 2:icon.textureY=UI_PROMPT_LABEL_HEIGHT;break;
+ case 3:icon.textureX=UI_PROMPT_ICON_COLUMN_WIDTH;icon.textureY=UI_PROMPT_LABEL_HEIGHT;break;
  }
- a.x=x+3; a.y=y+2; a.z=z+1;
- func_021098ac(&a);
- func_020a3bbc(bank+0x39);
- if(id>=5) {
-  b.textureX=32;
-  b.textureY=(id-5)*11;
+ icon.x=x+3; icon.y=y+2; icon.z=z+1;
+ func_021098ac(&icon);
+ func_020a3bbc(textureBank+UI_PROMPT_LABEL_TEXTURE);
+ if(labelId>=UI_PROMPT_LABELS_PER_COLUMN) {
+  label.textureX=UI_PROMPT_LABEL_COLUMN_WIDTH;
+  label.textureY=(labelId-UI_PROMPT_LABELS_PER_COLUMN)*UI_PROMPT_LABEL_HEIGHT;
  } else {
-  b.textureY=id*11;
+  label.textureY=labelId*UI_PROMPT_LABEL_HEIGHT;
  }
- b.x=x+16;b.y=y+2;b.z=z+1;
- func_021098ac(&b);
- func_020922bc(bank+0x33,x,y,0x34,0x10,0x20,0x10,0x8e);
+ label.x=x+16;label.y=y+2;label.z=z+1;
+ func_021098ac(&label);
+ func_020922bc(textureBank+UI_PROMPT_FRAME_TEXTURE,x,y,0x34,0x10,0x20,0x10,0x8e);
 }
 
