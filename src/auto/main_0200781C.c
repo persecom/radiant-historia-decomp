@@ -55,6 +55,7 @@ extern u32 data_0215d084[3];
 extern void func_020076fc(s32);
 extern void func_0200777c(void);
 
+/* Initialize the system tick counter and timer-0 overflow interrupt once. */
 void func_0200781c(void) {
     if (((UnkStruct_0215d128 *)&data_0215d128)->unk00 == 0) {
         ((UnkStruct_0215d128 *)&data_0215d128)->unk00 = 1;
