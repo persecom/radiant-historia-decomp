@@ -1108,6 +1108,16 @@ enum TextureBundleLayout {
 };
 
 /* Shared menu owns three node lists, twelve text rows, and ten message resources. */
+/* Shared menu prefix used while displaying party tricks. */
+typedef struct PartyTrickMenuResourcePrefix {
+    u8 pad[0x44];
+    void *field_44; /* 0x2c-byte transient screen state. */
+    void *field_48; /* trickname text resource handle. */
+    void *field_4c; /* trickexplain text resource handle. */
+    u8 pad2[8];
+    void *field_58; /* name_id text resource handle. */
+} PartyTrickMenuResourcePrefix;
+
 enum MenuOwnedResources {
     MENU_OWNED_LIST_5F0 = 0x5f0, MENU_OWNED_LIST_5FC = 0x5fc,
     MENU_OWNED_LIST_608 = 0x608,
