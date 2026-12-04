@@ -214,22 +214,23 @@ void *func_0210ab44(void *paletteOut, s32 fileName, s32 sizeOut) {
     return fileData;
 }
 
-void *func_0210abb8(void *arg0, s32 arg1, s32 arg2) {
-    void *p;
-    p = func_02109b14(arg1, arg2);
-    if (p != NULL) {
-        if (func_02109f84(p) == 0) {
-            if (func_02117674(p, arg0) == 0) {
-                if (p != NULL) {
-                    func_0210c5dc(p);
-                    p = NULL;
+/* Load an NCER cell bank, fixing its offsets only when the resource is unshared. */
+void *func_0210abb8(void *cellBankOut, s32 fileName, s32 sizeOut) {
+    void *fileData;
+    fileData = func_02109b14(fileName, sizeOut);
+    if (fileData != NULL) {
+        if (func_02109f84(fileData) == 0) {
+            if (func_02117674(fileData, cellBankOut) == 0) {
+                if (fileData != NULL) {
+                    func_0210c5dc(fileData);
+                    fileData = NULL;
                 }
             }
         } else {
-            *(void **)arg0 = (u8 *)func_02117904(p, 0x4345424b) + 8;
+            *(void **)cellBankOut = (u8 *)func_02117904(fileData, NITRO_CELL_BANK_BLOCK_SIGNATURE) + NITRO_RESOURCE_BLOCK_HEADER_BYTES;
         }
     }
-    return p;
+    return fileData;
 }
 
 void *func_0210ac2c(void *arg0, s32 arg1, s32 arg2) {
