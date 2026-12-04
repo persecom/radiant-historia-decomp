@@ -289,22 +289,23 @@ u32 func_02003230(void) {
 }
 
 u32 func_020032b4(void) {
-    volatile u8 *reg = (volatile u8 *)0x04001000;
-    u32 mode = *(volatile u32 *)reg & 7;
-    u16 cnt = *(volatile u16 *)(reg + 0xc);
-    u32 offset = (u32)(cnt & 0x1f00) >> 8;
-    switch (mode) {
+    /* Return sub-engine BG2's tilemap or bitmap base address for its current mode. */
+    volatile u8 *displayRegisters = (volatile u8 *)GXS_REG_DISPCNT;
+    u32 backgroundMode = *(volatile u32 *)displayRegisters & GX_BG_MODE_MASK;
+    u16 backgroundControl = *(volatile u16 *)(displayRegisters + GX_BG2_CONTROL_OFFSET);
+    u32 screenBlock = (u32)(backgroundControl & GX_BG_SCREEN_BLOCK_MASK) >> GX_BG_SCREEN_BLOCK_SHIFT;
+    switch (backgroundMode) {
     case 0:
     case 1:
     case 2:
     case 3:
     case 4:
-        return 0x06200000 + (offset << 11);
+        return GX_BG_SUB_VRAM_BASE + (screenBlock << GX_BG_TEXT_BLOCK_BYTE_SHIFT);
     case 5:
-        if (cnt & 0x80) {
-            return 0x06200000 + (offset << 14);
+        if (backgroundControl & GX_BG_BITMAP_ENABLE) {
+            return GX_BG_SUB_VRAM_BASE + (screenBlock << GX_BG_BITMAP_BLOCK_BYTE_SHIFT);
         } else {
-            return 0x06200000 + (offset << 11);
+            return GX_BG_SUB_VRAM_BASE + (screenBlock << GX_BG_TEXT_BLOCK_BYTE_SHIFT);
         }
     case 6:
         return 0;
