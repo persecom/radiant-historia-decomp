@@ -642,26 +642,27 @@ void func_021152e8(s32 a0, s32 a1, u8 *a2) {
     *(s32 *)(a2 + 0x94) = 0;
 }
 
-void *func_021152f4(u8 *arg0, u32 arg1) {
-    u8 *end = arg0 + arg1;
-    u8 *aligned = (u8 *)((u32)(arg0 + 3) & ~3);
-    u32 len;
-    void *p;
-    if (aligned > end) {
+/* Build a manager and its frame heap in the supplied buffer, cleaning up on initialization failure. */
+void *func_021152f4(u8 *buffer, u32 bufferSize) {
+    u8 *bufferEnd = buffer + bufferSize;
+    u8 *manager = (u8 *)((u32)(buffer + 3) & ~3);
+    u32 availableSize;
+    void *frameHeap;
+    if (manager > bufferEnd) {
         return NULL;
     }
-    len = end - aligned;
-    if (len < 0x10) {
+    availableSize = bufferEnd - manager;
+    if (availableSize < 0x10) {
         return NULL;
     }
-    p = func_021171d8(aligned + 0x10, len - 0x10, 0);
-    if (p == NULL) {
+    frameHeap = func_021171d8(manager + 0x10, availableSize - 0x10, 0);
+    if (frameHeap == NULL) {
         return NULL;
     }
-    if (func_021155fc(aligned, p) != 0) {
-        return aligned;
+    if (func_021155fc(manager, frameHeap) != 0) {
+        return manager;
     }
-    func_02117210(p);
+    func_02117210(frameHeap);
     return NULL;
 }
 
