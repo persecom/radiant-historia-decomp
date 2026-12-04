@@ -57,63 +57,64 @@ void func_02004cd4(s32 arg0) {
     func_02004810(data_0215cd60[0]);
 }
 
-void func_02004d70(s32 arg0) {
-    data_0215cd60[0] = (data_0215cd60[0] | data_0215cd60[4]) & ~arg0;
-    data_0215cd60[4] = arg0;
-    if (arg0 == 0) {
-        *(volatile u16 *)0x04000060 &= 0xcffe;
+void func_02004d70(s32 bankMask) {
+    /* Assign the selected VRAM banks to texture slots and return released banks to LCDC. */
+    data_0215cd60[VRAM_ALLOCATION_LCDC] = (data_0215cd60[VRAM_ALLOCATION_LCDC] | data_0215cd60[VRAM_ALLOCATION_TEXTURE]) & ~bankMask;
+    data_0215cd60[VRAM_ALLOCATION_TEXTURE] = bankMask;
+    if (bankMask == 0) {
+        *(volatile u16 *)GX_DISPLAY_3D_CONTROL &= GX_TEXTURE_DISABLE_MASK;
     } else {
-        *(volatile u16 *)0x04000060 = (*(volatile u16 *)0x04000060 & ~0x3000) | 1;
-        switch (arg0) {
+        *(volatile u16 *)GX_DISPLAY_3D_CONTROL = (*(volatile u16 *)GX_DISPLAY_3D_CONTROL & ~GX_TEXTURE_OFFSET_MASK) | 1;
+        switch (bankMask) {
         case 5:
-            *(volatile u8 *)0x04000240 = 0x83;
-            *(volatile u8 *)0x04000242 = 0x8b;
+            *(volatile u8 *)VRAM_CONTROL_A = VRAM_TEXTURE_SLOT_0;
+            *(volatile u8 *)VRAM_CONTROL_C = VRAM_TEXTURE_SLOT_1;
             break;
         case 9:
-            *(volatile u8 *)0x04000240 = 0x83;
-            *(volatile u8 *)0x04000243 = 0x8b;
+            *(volatile u8 *)VRAM_CONTROL_A = VRAM_TEXTURE_SLOT_0;
+            *(volatile u8 *)VRAM_CONTROL_D = VRAM_TEXTURE_SLOT_1;
             break;
         case 10:
-            *(volatile u8 *)0x04000241 = 0x83;
-            *(volatile u8 *)0x04000243 = 0x8b;
+            *(volatile u8 *)VRAM_CONTROL_B = VRAM_TEXTURE_SLOT_0;
+            *(volatile u8 *)VRAM_CONTROL_D = VRAM_TEXTURE_SLOT_1;
             break;
         case 11:
-            *(volatile u8 *)0x04000240 = 0x83;
-            *(volatile u8 *)0x04000241 = 0x8b;
-            *(volatile u8 *)0x04000243 = 0x93;
+            *(volatile u8 *)VRAM_CONTROL_A = VRAM_TEXTURE_SLOT_0;
+            *(volatile u8 *)VRAM_CONTROL_B = VRAM_TEXTURE_SLOT_1;
+            *(volatile u8 *)VRAM_CONTROL_D = VRAM_TEXTURE_SLOT_2;
             break;
         case 13:
-            *(volatile u8 *)0x04000240 = 0x83;
-            *(volatile u8 *)0x04000242 = 0x8b;
-            *(volatile u8 *)0x04000243 = 0x93;
+            *(volatile u8 *)VRAM_CONTROL_A = VRAM_TEXTURE_SLOT_0;
+            *(volatile u8 *)VRAM_CONTROL_C = VRAM_TEXTURE_SLOT_1;
+            *(volatile u8 *)VRAM_CONTROL_D = VRAM_TEXTURE_SLOT_2;
             break;
         case 8:
-            *(volatile u8 *)0x04000243 = 0x83;
+            *(volatile u8 *)VRAM_CONTROL_D = VRAM_TEXTURE_SLOT_0;
             break;
         case 12:
-            *(volatile u8 *)0x04000243 = 0x8b;
+            *(volatile u8 *)VRAM_CONTROL_D = VRAM_TEXTURE_SLOT_1;
         case 4:
-            *(volatile u8 *)0x04000242 = 0x83;
+            *(volatile u8 *)VRAM_CONTROL_C = VRAM_TEXTURE_SLOT_0;
             break;
         case 14:
-            *(volatile u8 *)0x04000243 = 0x93;
+            *(volatile u8 *)VRAM_CONTROL_D = VRAM_TEXTURE_SLOT_2;
         case 6:
-            *(volatile u8 *)0x04000242 = 0x8b;
+            *(volatile u8 *)VRAM_CONTROL_C = VRAM_TEXTURE_SLOT_1;
         case 2:
-            *(volatile u8 *)0x04000241 = 0x83;
+            *(volatile u8 *)VRAM_CONTROL_B = VRAM_TEXTURE_SLOT_0;
             break;
         case 15:
-            *(volatile u8 *)0x04000243 = 0x9b;
+            *(volatile u8 *)VRAM_CONTROL_D = VRAM_TEXTURE_SLOT_3;
         case 7:
-            *(volatile u8 *)0x04000242 = 0x93;
+            *(volatile u8 *)VRAM_CONTROL_C = VRAM_TEXTURE_SLOT_2;
         case 3:
-            *(volatile u8 *)0x04000241 = 0x8b;
+            *(volatile u8 *)VRAM_CONTROL_B = VRAM_TEXTURE_SLOT_1;
         case 1:
-            *(volatile u8 *)0x04000240 = 0x83;
+            *(volatile u8 *)VRAM_CONTROL_A = VRAM_TEXTURE_SLOT_0;
             break;
         }
     }
-    func_02004810(data_0215cd60[0]);
+    func_02004810(data_0215cd60[VRAM_ALLOCATION_LCDC]);
 }
 
 #pragma optimization_level 2
