@@ -14,45 +14,49 @@ extern void func_020c0d98(void);
 extern void func_020c0e08(void);
 extern void func_0210c5dc(void *);
 
+/* Create and release each distinct auxiliary actor required by the battle's actor types. */
 void func_020c11f4(void) {
-Unk_020c11f4 buf=data_02143e44;
-u8 *node;
-data_02160218[1]=func_0210c594(16,data_02155c3c);
-func_021167ac(&data_02160218[1]->head,4);
-data_02160a6c[0x121]=0;
-data_02160218[1]->count=0;
-node=*(u8 **)(data_02160a6c+0x70);
-if(node) { u32 kind=buf.a; do {
-if(*(u16 *)(node+0x8e)==kind) {
-Entry_020c11f4 *entry;
-if(data_02160218[1]->count==0) {
-entry=func_0210c594(12,data_02155c3c);
-entry->id=*(volatile u32 *)&buf.b;
-func_021167f0(&data_02160218[1]->head,entry);
-++data_02160218[1]->count;
-} else {
-Entry_020c11f4 *cur=data_02160218[1]->head;
-int absent=1;
-for(;cur;cur=cur->next) {
-if(cur->id==buf.b) absent=0;
-}
-if(absent) {
-entry=func_0210c594(12,data_02155c3c);
-entry->id=*(volatile u32 *)&buf.b;
-func_021167f0(&data_02160218[1]->head,entry);
-++data_02160218[1]->count;
-}
-}
-}
-node=*(u8 **)(node+0x13c);
-} while(node); }
-data_02160a6c[0x121]=data_02160218[1]->count;
-func_020c0d98();
-func_020c0e08();
-if(data_02160218[1]) {
-func_0210c5dc(data_02160218[1]);
-data_02160218[1]=0;
-}
+    Unk_020c11f4 actorMapping = data_02143e44;
+    u8 *actor;
+    data_02160218[1] = func_0210c594(16, data_02155c3c);
+    func_021167ac(&data_02160218[1]->head, 4);
+    data_02160a6c[0x121] = 0;
+    data_02160218[1]->count = 0;
+    actor = *(u8 **)(data_02160a6c + 0x70);
+    if (actor) {
+        u32 actorKind = actorMapping.a;
+        do {
+            if (*(u16 *)(actor + 0x8e) == actorKind) {
+                Entry_020c11f4 *entry;
+                if (data_02160218[1]->count == 0) {
+                    entry = func_0210c594(12, data_02155c3c);
+                    entry->id = *(volatile u32 *)&actorMapping.b;
+                    func_021167f0(&data_02160218[1]->head, entry);
+                    ++data_02160218[1]->count;
+                } else {
+                    Entry_020c11f4 *existing = data_02160218[1]->head;
+                    int absent = 1;
+                    for (; existing; existing = existing->next) {
+                        if (existing->id == actorMapping.b) absent = 0;
+                    }
+                    if (absent) {
+                        entry = func_0210c594(12, data_02155c3c);
+                        entry->id = *(volatile u32 *)&actorMapping.b;
+                        func_021167f0(&data_02160218[1]->head, entry);
+                        ++data_02160218[1]->count;
+                    }
+                }
+            }
+            actor = *(u8 **)(actor + 0x13c);
+        } while (actor);
+    }
+    data_02160a6c[0x121] = data_02160218[1]->count;
+    func_020c0d98();
+    func_020c0e08();
+    if (data_02160218[1]) {
+        func_0210c5dc(data_02160218[1]);
+        data_02160218[1] = 0;
+    }
 }
 
 extern u32 *func_020ec294(int, int, int, int);
