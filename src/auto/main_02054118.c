@@ -45,46 +45,47 @@ extern s32 func_02002388(void *, void *);
 extern void func_02002274(void *, void *);
 extern void func_020020f8(void *, void *, void *);
 extern s16 func_020ddc8c(void *, void *);
-void func_02054118(void *arg0) {
-    u8 *s = *(u8 **)((u8 *)arg0 + 0xd0);
-    u8 i;
-    s32 min;
-    u8 *node;
-    s32 r;
-    if (*(u16 *)(s + 4) != 1) {
+void func_02054118(void *actor) {
+    /* Reset the roaming phase outside the home radius or when no route is available. */
+    u8 *behavior = *(u8 **)((u8 *)actor + FIELD_ACTOR_AI);
+    u8 waypointIndex;
+    s32 nearestDistance;
+    u8 *waypoint;
+    s32 distance;
+    if (*(u16 *)(behavior + FIELD_AI_PHASE) != 1) {
         return;
     }
-    if (*(u16 *)(s + 0x1c) != 0) {
-        r = func_0210c2f4(arg0, (u8 *)arg0 + 0x18);
-        if (r > (*(u16 *)(s + 0x1c) << 12)) {
-            *(u16 *)(s + 4) = 0;
-            *(u8 *)(s + 1) = 4;
+    if (*(u16 *)(behavior + ACTOR_ROAM_RADIUS) != 0) {
+        distance = func_0210c2f4(actor, (u8 *)actor + ACTOR_HOME_POSITION);
+        if (distance > (*(u16 *)(behavior + ACTOR_ROAM_RADIUS) << 12)) {
+            *(u16 *)(behavior + FIELD_AI_PHASE) = 0;
+            *(u8 *)(behavior + FIELD_AI_MODE) = 4;
         }
         return;
     }
-    i = 0;
-    min = 0;
-    node = *(u8 **)(s + 0x30);
-    if (node == NULL) {
-        *(u16 *)(s + 4) = 0;
+    waypointIndex = 0;
+    nearestDistance = 0;
+    waypoint = *(u8 **)(behavior + ACTOR_ROUTE_LIST);
+    if (waypoint == NULL) {
+        *(u16 *)(behavior + FIELD_AI_PHASE) = 0;
         return;
     }
-    while (node != NULL) {
-        if (*(u32 *)(node + 4) == *(u32 *)((u8 *)arg0 + 0)) {
-            if (*(u32 *)(node + 0xc) == *(u32 *)((u8 *)arg0 + 8)) {
+    while (waypoint != NULL) {
+        if (*(u32 *)(waypoint + ACTOR_ROUTE_NODE_X) == *(u32 *)((u8 *)actor + ACTOR_POSITION_X)) {
+            if (*(u32 *)(waypoint + ACTOR_ROUTE_NODE_Z) == *(u32 *)((u8 *)actor + ACTOR_POSITION_Z)) {
                 return;
             }
         }
-        r = func_0210c2f4(arg0, node + 4);
-        if (i != 0) {
-            if (min > r) {
-                min = r;
+        distance = func_0210c2f4(actor, waypoint + ACTOR_ROUTE_NODE_X);
+        if (waypointIndex != 0) {
+            if (nearestDistance > distance) {
+                nearestDistance = distance;
             }
         } else {
-            min = r;
+            nearestDistance = distance;
         }
-        node = *(u8 **)(node + 0x14);
-        i++;
+        waypoint = *(u8 **)(waypoint + ACTOR_ROUTE_NODE_NEXT);
+        waypointIndex++;
     }
 }
 
