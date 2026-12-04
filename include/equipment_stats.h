@@ -40,4 +40,11 @@ enum ShopItemIdRange {
     SHOP_ARMOR_FIRST = 0x208, SHOP_ARMOR_END = 0x26c,
     SHOP_ACCESSORY_FIRST = 0x2bd, SHOP_ACCESSORY_END = 0x31e
 };
+/* Inventory sort view: signed CSV display order at offset 0x2a. */
+typedef struct {
+    u32 unk_00[10];
+    u16 unk_28;
+    s16 sortOrder;
+    u32 unk_2c[14];
+} InventorySortEntry;
 #endif
