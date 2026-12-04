@@ -167,26 +167,27 @@ void func_02106b18(void) {
     } while (quad != NULL);
 }
 
-void func_02106bec(s16 *arg0) {
-    UnkNode_02106aa0 *node;
+void func_02106bec(s16 *descriptor) {
+    /* Create a visible animated overlay quad from its texture, bounds, depth, alpha and ID. */
+    UnkNode_02106aa0 *quad;
     if (data_02161064 == NULL) {
         return;
     }
-    node = func_0210c594(0x34, data_02155c3c);
-    node->unk03 = arg0[0];
-    node->unk04 = arg0[1];
-    node->unk06 = arg0[2];
-    node->unk08 = arg0[3];
-    node->unk0a = arg0[4];
-    node->unk0c = arg0[5];
-    node->unk0e = arg0[6];
-    node->unk10 = arg0[7];
-    node->unk12 = arg0[8];
-    node->unk24 = arg0[9] + 0x65;
-    node->unk26 = arg0[10];
-    node->unk00 = arg0[11];
-    node->unk02 = 1;
-    func_021167f0(&data_02161064->quadListHead, node);
+    quad = func_0210c594(0x34, data_02155c3c);
+    quad->unk03 = descriptor[OVERLAY_QUAD_TEXTURE];
+    quad->unk04 = descriptor[OVERLAY_QUAD_TEXTURE_X];
+    quad->unk06 = descriptor[OVERLAY_QUAD_TEXTURE_Y];
+    quad->unk08 = descriptor[OVERLAY_QUAD_TEXTURE_WIDTH];
+    quad->unk0a = descriptor[OVERLAY_QUAD_TEXTURE_HEIGHT];
+    quad->unk0c = descriptor[OVERLAY_QUAD_X];
+    quad->unk0e = descriptor[OVERLAY_QUAD_Y];
+    quad->unk10 = descriptor[OVERLAY_QUAD_WIDTH];
+    quad->unk12 = descriptor[OVERLAY_QUAD_HEIGHT];
+    quad->unk24 = descriptor[OVERLAY_QUAD_Z] + OVERLAY_QUAD_DEPTH_BIAS;
+    quad->unk26 = descriptor[OVERLAY_QUAD_ALPHA];
+    quad->unk00 = descriptor[OVERLAY_QUAD_ID];
+    quad->unk02 = 1;
+    func_021167f0(&data_02161064->quadListHead, quad);
 }
 
 UnkNode_02106aa0 *func_02106c9c(u16 arg0) {
