@@ -213,23 +213,24 @@ void func_0212d1b0(u8 *arg0) {
     }
 }
 
-void func_0212d21c(u8 *arg0) {
-    s8 type;
-    if (*(s32 *)(arg0 + 0xa8) > 0) {
+/* Service pending silence, header parsing or decoding, then discard queued output. */
+void func_0212d21c(u8 *stream) {
+    s8 phase;
+    if (*(s32 *)(stream + 0xa8) > 0) {
         func_0212a9dc();
-        func_0212d288(arg0);
-        func_0212a9e8();
+        func_0212d288(stream);
+        adx_stream_unlock();
     }
-    type = *(s8 *)(arg0 + 1);
-    if (type == 2) {
-        func_0212d1b0(arg0);
-    } else if (type == 1) {
-        func_0212c824(arg0);
+    phase = *(s8 *)(stream + 1);
+    if (phase == 2) {
+        func_0212d1b0(stream);
+    } else if (phase == 1) {
+        func_0212c824(stream);
     }
-    if (*(s32 *)(arg0 + 0xac) > 0) {
+    if (*(s32 *)(stream + 0xac) > 0) {
         func_0212a9dc();
-        func_0212d3b4(arg0);
-        func_0212a9e8();
+        func_0212d3b4(stream);
+        adx_stream_unlock();
     }
 }
 
