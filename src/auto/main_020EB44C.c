@@ -254,21 +254,22 @@ s32 func_020eb44c(u8 *arg0, u16 arg1, s32 arg2, void *arg3, s32 arg4) {
 }
 #pragma scheduling reset
 #pragma optimization_level 4
-void func_020ebc24(u8 *arg0) {
-    if (*(void **)arg0 != NULL) {
-        func_0210c5dc(*(void **)arg0);
-        *(void **)arg0 = NULL;
+/* Release the loaded sprite resources, owned auxiliary data, animation slot, and resource wrapper. */
+void func_020ebc24(u8 *resource) {
+    if (*(void **)resource != NULL) {
+        func_0210c5dc(*(void **)resource);
+        *(void **)resource = NULL;
     }
-    *(u32 *)(arg0 + 4) = 0;
-    if ((*(u16 *)(arg0 + 0x14) & 1) && *(void **)(arg0 + 0xc) != NULL) {
-        func_0210c5dc(*(void **)(arg0 + 0xc));
-        *(void **)(arg0 + 0xc) = NULL;
+    *(u32 *)(resource + 4) = 0;
+    if ((*(u16 *)(resource + 0x14) & 1) && *(void **)(resource + 0xc) != NULL) {
+        func_0210c5dc(*(void **)(resource + 0xc));
+        *(void **)(resource + 0xc) = NULL;
     }
-    *(void **)(arg0 + 0xc) = NULL;
-    func_0211a860(*(void **)(arg0 + 0x10));
-    func_02108594(*(void **)(arg0 + 8));
-    if (arg0 != NULL) {
-        func_0210c5dc(arg0);
+    *(void **)(resource + 0xc) = NULL;
+    func_0211a860(*(void **)(resource + 0x10));
+    func_02108594(*(void **)(resource + 8));
+    if (resource != NULL) {
+        func_0210c5dc(resource);
     }
 }
 
