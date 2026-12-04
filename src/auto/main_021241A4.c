@@ -96,49 +96,50 @@ void func_021243f4(s32 *arg0) {
     arg0[13] = 0;
 }
 
-void func_02124418(const u8 *arg0)
+/* Build the material's scaled texture matrix and submit it between matrix-mode commands. */
+void func_02124418(const u8 *material)
 {
-  s32 data[19];
-  u32 flags = *((const u32 *) arg0);
-  unsigned int new_var;
+  s32 packet[MATERIAL_TEXMTX_PACKET_WORDS];
+  u32 flags = *((const u32 *) material);
+  unsigned int zeroCopy;
   u32 zero = 0;
   s32 scale;
-  if (flags & 8)
+  if (flags & MATERIAL_TEXMTX_LOAD)
   {
-    data[0] = 0x101610;
+    packet[0] = TEXMTX_CMD_MODE | (TEXMTX_CMD_LOAD_4X4 << 8) | (TEXMTX_CMD_MODE << 16);
   }
   else
   {
-    data[0] = 0x101810;
+    packet[0] = TEXMTX_CMD_MODE | (TEXMTX_CMD_MULT_4X4 << 8) | (TEXMTX_CMD_MODE << 16);
   }
-  data[1] = 3;
-  data[18] = 2;
-  data[16] = zero;
-  data[13] = zero;
-  data[12] = (new_var = zero);
-  data[11] = new_var;
-  data[10] = zero;
-  data[9] = zero;
-  data[8] = zero;
-  data[5] = zero;
-  data[4] = new_var;
-  data[17] = 0x1000;
-  ((void (*)(s32 *, u8 *)) data_02156110[(*((const u32 *) arg0)) & 7])(&data[2], (u8 *) arg0);
-  scale = *((const s32 *) (arg0 + 0x30));
-  if (scale != 0x1000)
+  packet[1] = TEXMTX_MODE_TEXTURE;
+  packet[18] = TEXMTX_MODE_POSITION_VECTOR;
+  packet[16] = zero;
+  packet[13] = zero;
+  packet[12] = (zeroCopy = zero);
+  packet[11] = zeroCopy;
+  packet[10] = zero;
+  packet[9] = zero;
+  packet[8] = zero;
+  packet[5] = zero;
+  packet[4] = zeroCopy;
+  packet[17] = MATERIAL_TEXMTX_ONE;
+  ((void (*)(s32 *, u8 *)) data_02156110[(*((const u32 *) material)) & MATERIAL_TEXMTX_VARIANT_MASK])(&packet[2], (u8 *) material);
+  scale = *((const s32 *) (material + MATERIAL_TEXMTX_OUTPUT_SCALE_S));
+  if (scale != MATERIAL_TEXMTX_ONE)
   {
-    data[2] = (s32) ((((s64) scale) * data[2]) >> 12);
-    data[3] = (s32) ((((s64) scale) * data[3]) >> 12);
-    data[14] = (s32) ((((s64) scale) * data[14]) >> 12);
+    packet[2] = (s32) ((((s64) scale) * packet[2]) >> 12);
+    packet[3] = (s32) ((((s64) scale) * packet[3]) >> 12);
+    packet[14] = (s32) ((((s64) scale) * packet[14]) >> 12);
   }
-  scale = *((const s32 *) (arg0 + 0x34));
-  if (scale != 0x1000)
+  scale = *((const s32 *) (material + MATERIAL_TEXMTX_OUTPUT_SCALE_T));
+  if (scale != MATERIAL_TEXMTX_ONE)
   {
-    data[6] = (s32) ((((s64) scale) * data[6]) >> 12);
-    data[7] = (s32) ((((s64) scale) * data[7]) >> 12);
-    data[15] = (s32) ((((s64) scale) * data[15]) >> 12);
+    packet[6] = (s32) ((((s64) scale) * packet[6]) >> 12);
+    packet[7] = (s32) ((((s64) scale) * packet[7]) >> 12);
+    packet[15] = (s32) ((((s64) scale) * packet[15]) >> 12);
   }
-  func_021205ec(data[0], (s32 *) (((u8 *) data) + 4), 0x12);
+  func_021205ec(packet[0], (s32 *) (((u8 *) packet) + 4), MATERIAL_TEXMTX_PARAMETER_WORDS);
 }
 #pragma push
 #pragma opt_schedule off
