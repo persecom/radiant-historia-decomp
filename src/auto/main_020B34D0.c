@@ -405,22 +405,23 @@ s32 func_020b3ef4(s32 arg0) {
     return r;
 }
 
-s32 func_020b3f14(u32 arg0) {
-    s32 res = -1;
-    if (arg0 != 0 && arg0 < 0x385) {
-        if (arg0 >= 1 && arg0 < 0x33) {
-            res = 0;
-        } else if (arg0 >= 0xc9 && arg0 < 0x10f) {
-            res = 4;
-        } else if (arg0 >= 0x12d && arg0 < 0x1a9) {
-            res = 1;
-        } else if (arg0 >= 0x208 && arg0 < 0x26c) {
-            res = 2;
-        } else if (arg0 >= 0x2bd && arg0 < 0x31e) {
-            res = 3;
+s32 func_020b3f14(u32 itemId) {
+    /* Classify a shop item by its ID range, rejecting unused gaps. */
+    s32 itemKind = SHOP_ITEM_KIND_INVALID;
+    if (itemId != 0 && itemId < SHOP_ITEM_ID_LIMIT) {
+        if (itemId >= SHOP_CONSUMABLE_FIRST && itemId < SHOP_CONSUMABLE_END) {
+            itemKind = SHOP_ITEM_KIND_CONSUMABLE;
+        } else if (itemId >= SHOP_OTHER_FIRST && itemId < SHOP_OTHER_END) {
+            itemKind = SHOP_ITEM_KIND_OTHER;
+        } else if (itemId >= SHOP_WEAPON_FIRST && itemId < SHOP_WEAPON_END) {
+            itemKind = EQUIPMENT_KIND_WEAPON;
+        } else if (itemId >= SHOP_ARMOR_FIRST && itemId < SHOP_ARMOR_END) {
+            itemKind = EQUIPMENT_KIND_ARMOR;
+        } else if (itemId >= SHOP_ACCESSORY_FIRST && itemId < SHOP_ACCESSORY_END) {
+            itemKind = EQUIPMENT_KIND_ACCESSORY;
         }
     }
-    return res;
+    return itemKind;
 }
 
 void func_020b3fb4(u32 arg0, s32 *arg1, s32 *arg2) {
