@@ -272,20 +272,21 @@ case FIELD_MESSAGE_TEXT_VALUABLES: *(void **)(data_02160c74[1]+resourceSlot*4+FI
 }
 }
 
+/* Restore kind-5251 field actors to their home position, clear motion, and refresh ground height. */
 void func_020fdb64(void) {
-    u8 *node;
-    if (*(u32 *)(data_02160200 + 0x15c) & 0x2000000) {
+    u8 *actor;
+    if (*(u32 *)(data_02160200 + FIELD_RESET_CONTROL_FLAGS) & FIELD_RESET_INHIBIT_BIT25) {
         return;
     }
-    node = *(u8 **)(gFieldMgr + 0x70);
-    while (node != NULL) {
-        if (*(u16 *)(node + 0x8e) == 0x1483) {
-            func_02009008(node + 0x18, node, 0xc);
-            func_02009008(node + 0x18, node + 0xc, 0xc);
-            func_02009008(node + 0x18, node + 0x24, 0xc);
-            func_02008f74(node + 0x30, 0, 0xc);
-            func_02052240(node);
+    actor = *(u8 **)(gFieldMgr + FIELD_RESET_ACTOR_LIST);
+    while (actor != NULL) {
+        if (*(u16 *)(actor + FIELD_RESET_ACTOR_KIND) == FIELD_RESET_KIND_5251) {
+            func_02009008(actor + FIELD_RESET_HOME_POSITION, actor, FIELD_RESET_VECTOR_BYTES);
+            func_02009008(actor + FIELD_RESET_HOME_POSITION, actor + FIELD_RESET_PREVIOUS_POSITION, FIELD_RESET_VECTOR_BYTES);
+            func_02009008(actor + FIELD_RESET_HOME_POSITION, actor + FIELD_RESET_TARGET_POSITION, FIELD_RESET_VECTOR_BYTES);
+            func_02008f74(actor + FIELD_RESET_MOTION, 0, FIELD_RESET_VECTOR_BYTES);
+            func_02052240(actor);
         }
-        node = *(u8 **)(node + 0x17c);
+        actor = *(u8 **)(actor + FIELD_RESET_NEXT_ACTOR);
     }
 }
