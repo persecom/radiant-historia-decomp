@@ -7,17 +7,8 @@ while(entry) { if (*(void **)entry == obj) return 1; entry=*(u8 **)(entry+8); }
 return 0;
 }
 
-typedef struct Node120_020d3160 {
-    u8 unk_0;
-    u8 pad_1[0xf];
-    struct Node120_020d3160 *next;
-} Node120_020d3160;
-
-typedef struct Node12c_020d3160 {
-    s16 unk_0;
-    u8 pad_2[0x12];
-    struct Node12c_020d3160 *next;
-} Node12c_020d3160;
+typedef BattleTrickComboEntry Node120_020d3160;
+typedef BattleTrickEffectEntry Node12c_020d3160;
 
 typedef struct Node_020d3fac {
     u8 pad_0[6];
