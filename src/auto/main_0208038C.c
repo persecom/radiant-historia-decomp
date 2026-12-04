@@ -131,25 +131,26 @@ u8 *character=NULL;
     if(*(u16 *)(character+PARTY_CURRENT_MP) > *(u16 *)(character+PARTY_MAX_MP) + *(s16 *)(character+PARTY_BONUS_MP)) *(u16 *)(character+PARTY_CURRENT_MP)=(u16)(*(u16 *)(character+PARTY_MAX_MP) + *(s16 *)(character+PARTY_BONUS_MP));
     }
 
-void func_02080b58(u32 arg0) {
-    u8 *p = NULL;
+/* Create the selected character's paired equipment-menu sprites and start their slide-in. */
+void func_02080b58(u32 characterId) {
+    u8 *portrait = NULL;
     func_02080d30();
-    p = func_020ec294(func_0208a318(arg0), 1, 0x4000, 0);
-    func_020ec8cc(p, 1, 0);
-    func_020ec88c(p, 0, 0);
-    *(u32 *)(p + 0x1c) = 0xaf000;
-    *(u32 *)(p + 0x18) = 0;
-    *(void **)(data_0216010c + 0x5564) = p;
-    *(u8 *)(data_0216010c + 0x556c) = 0xa;
-    p = func_020ec294(func_0208a318(arg0) + 1, 1, 0x2000, 0x4000);
-    func_020ec8cc(p, 1, 0);
-    func_020ec88c(p, 0, 0);
-    *(u32 *)(p + 0x1c) = 0xaf000;
-    *(u32 *)(p + 0x18) = 0x60000;
-    *(void **)(data_0216010c + 0x5568) = p;
+    portrait = func_020ec294(func_0208a318(characterId), 1, 0x4000, 0);
+    func_020ec8cc(portrait, 1, 0);
+    func_020ec88c(portrait, 0, 0);
+    *(u32 *)(portrait + 0x1c) = 0xaf000;
+    *(u32 *)(portrait + 0x18) = 0;
+    *(void **)(data_0216010c + EQUIPMENT_PORTRAIT_LEFT) = portrait;
+    *(u8 *)(data_0216010c + EQUIPMENT_PORTRAIT_SLIDE_TICKS) = 0xa;
+    portrait = func_020ec294(func_0208a318(characterId) + 1, 1, 0x2000, 0x4000);
+    func_020ec8cc(portrait, 1, 0);
+    func_020ec88c(portrait, 0, 0);
+    *(u32 *)(portrait + 0x1c) = 0xaf000;
+    *(u32 *)(portrait + 0x18) = 0x60000;
+    *(void **)(data_0216010c + EQUIPMENT_PORTRAIT_RIGHT) = portrait;
     func_02080c68();
     func_0208a4ac();
-    *(s8 *)(data_0216010c + 0x556d) = (s8)arg0;
+    *(s8 *)(data_0216010c + EQUIPMENT_PORTRAIT_CHARACTER) = (s8)characterId;
 }
 
 void func_02080c68(void) {
