@@ -53,19 +53,20 @@ u32 func_020211d0(void) {
     return func_021155c8(*data_02162730) >> 10;
 }
 
-void func_020211f0(void *arg0, s32 arg1) {
-    if (data_02162730[4] == 0) {
-        if (func_020211d0() <= 0x80) {
-            data_02162730[4] = func_021154a4(data_02162730[0]);
+void func_020211f0(void *destination, s32 resourceId) {
+    /* Reclaim checkpointed heap groups under pressure, then load the requested resource. */
+    if (data_02162730[RESOURCE_HEAP_CHECKPOINT_WORD] == 0) {
+        if (func_020211d0() <= RESOURCE_HEAP_CHECKPOINT_KIB) {
+            data_02162730[RESOURCE_HEAP_CHECKPOINT_WORD] = func_021154a4(data_02162730[RESOURCE_HEAP_HANDLE_WORD]);
         }
     } else {
-        if (func_020211d0() < 0x1e) {
+        if (func_020211d0() < RESOURCE_HEAP_ROLLBACK_KIB) {
             func_0210d85c(0);
-            func_021154f4(data_02162730[0], data_02162730[4]);
+            func_021154f4(data_02162730[RESOURCE_HEAP_HANDLE_WORD], data_02162730[RESOURCE_HEAP_CHECKPOINT_WORD]);
         }
     }
-    func_021156bc(arg1, data_02162730[0]);
-    func_021160c0(arg0, 0, arg1);
+    func_021156bc(resourceId, data_02162730[RESOURCE_HEAP_HANDLE_WORD]);
+    func_021160c0(destination, 0, resourceId);
 }
 
 s32 func_02021284(void) {
