@@ -251,23 +251,24 @@ void func_02008558(u8 arg0) {
     data_04000247 = arg0;
 }
 
-void func_02008568(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
-    if (arg3 == 0) {
+/* Fill words through DMA, optionally starting the transfer immediately, and wait for the channel. */
+void func_02008568(u32 dmaChannel, u32 destination, u32 fillValue, u32 byteCount, u32 startImmediately) {
+    if (byteCount == 0) {
         return;
     }
     {
-        volatile u32 *reg = (volatile u32 *)(0x04000000 + 0xb0 + ((arg0 * 3) + 2) * 4);
-        while (*reg & 0x80000000) {
+        volatile u32 *controlRegister = (volatile u32 *)(DMA_IO_REGISTER_BASE + 0xb0 + ((dmaChannel * 3) + 2) * 4);
+        while (*controlRegister & DMA_CONTROL_ENABLE_BUSY) {
         }
         {
-            u32 cnt = arg3 >> 2;
-            if (arg4 != 0) {
-                func_01ff845c(arg0, (const void *)arg2, (void *)arg1, 0x85000000 | cnt, 0x12);
+            u32 wordCount = byteCount >> 2;
+            if (startImmediately != 0) {
+                func_01ff845c(dmaChannel, (const void *)fillValue, (void *)destination, DMA_FILL32_ENABLED_CONTROL | wordCount, DMA_SETUP_FILL_WORD | DMA_SETUP_READBACK);
             } else {
-                func_01ff845c(arg0, (const void *)arg2, (void *)arg1, 0x05000000 | cnt, 0x16);
+                func_01ff845c(dmaChannel, (const void *)fillValue, (void *)destination, DMA_FILL32_CONTROL | wordCount, DMA_SETUP_FILL_WORD | DMA_SETUP_READBACK | DMA_SETUP_KEEP_CHANNEL_0);
             }
         }
-        while (*reg & 0x80000000) {
+        while (*controlRegister & DMA_CONTROL_ENABLE_BUSY) {
         }
     }
 }
