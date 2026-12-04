@@ -66,24 +66,25 @@ void func_020ae004(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s
     func_021098ac(buf);
 }
 
-u8 func_020ae05c(u32 arg0, u32 arg1) {
+/* Return the requested decimal place (one is units), or a blank for a leading zero. */
+u8 func_020ae05c(u32 value, u32 decimalPlace) {
     u32 i;
-    u32 pow10 = 1;
-    u32 count;
-    if (arg0 == 0 && arg1 == 1) {
+    u32 placeValue = 1;
+    u32 lowerPlaces;
+    if (value == 0 && decimalPlace == 1) {
         return 0;
     }
-    count = arg1 - 1;
-    for (i = 0; i < count; i++) {
-        pow10 *= 10;
+    lowerPlaces = decimalPlace - 1;
+    for (i = 0; i < lowerPlaces; i++) {
+        placeValue *= 10;
     }
-    if (arg0 < pow10) {
-        return 10;
+    if (value < placeValue) {
+        return SHOP_NUMBER_BLANK_DIGIT;
     }
-    for (i = 0; i < count; i++) {
-        arg0 /= 10;
+    for (i = 0; i < lowerPlaces; i++) {
+        value /= 10;
     }
-    return arg0 % 10;
+    return value % 10;
 }
 
 void func_020ae0f0(u32 arg0, s16 arg1, s32 arg2, s16 arg3, s16 arg4, s16 arg5)
