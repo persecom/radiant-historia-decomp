@@ -206,19 +206,20 @@ void func_02046600(void) {
     }
 }
 
+/* Stop active text printers and destroy every widget in the pending overlay list. */
 void func_020466f4(void) {
     if (data_021600b8 == NULL) {
         return;
     }
     while (*(u8 **)(data_021600b8 + 0x20) != NULL) {
-        u8 *node = *(u8 **)(data_021600b8 + 0x20);
-        if (*(void **)(node + 0x128) != NULL) {
-            *(u32 *)(node + 0x178) += 1;
-            func_020a994c(node + 0x144);
-            func_020a98a0(node + 0x144);
+        u8 *widget = *(u8 **)(data_021600b8 + 0x20);
+        if (*(void **)(widget + FIELD_OVERLAY_WIDGET_TEXT_RESOURCE) != NULL) {
+            *(u32 *)(widget + FIELD_OVERLAY_WIDGET_TEXT_REQUEST) += 1;
+            func_020a994c(widget + FIELD_OVERLAY_WIDGET_PRINTER);
+            func_020a98a0(widget + FIELD_OVERLAY_WIDGET_PRINTER);
         }
-        func_02046760(node);
-        func_020f58c0(node);
+        func_02046760(widget);
+        func_020f58c0(widget);
     }
 }
 
