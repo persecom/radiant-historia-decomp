@@ -76,12 +76,13 @@ void func_020f46cc(Vec3 *arg0, u32 arg1) {
     *(Vec3 *)((u8 *)((u32 *)data_02160c34)[1] + 0x20) = *arg0;
 }
 
-void func_020f4774(Vec3 *arg0, s32 arg1) {
-    *(u32 *)((u8 *)((u32 *)data_02160c34)[1] + 0x14) = 0;
-    *(s32 *)((u8 *)((u32 *)data_02160c34)[1] + 0x2c) = (arg0->x - *(s32 *)(data_02155984 + 0x20)) * arg1 / 100;
-    *(s32 *)((u8 *)((u32 *)data_02160c34)[1] + 0x30) = (arg0->y - *(s32 *)(data_02155984 + 0x24)) * arg1 / 100;
-    *(s32 *)((u8 *)((u32 *)data_02160c34)[1] + 0x34) = (arg0->z - *(s32 *)(data_02155984 + 0x28)) * arg1 / 100;
-    *(Vec3 *)((u8 *)((u32 *)data_02160c34)[1] + 0x20) = *arg0;
+void func_020f4774(Vec3 *target, s32 stepPercent) {
+    /* Set each camera tracking step to a percentage of the remaining target displacement. */
+    *(u32 *)((u8 *)((u32 *)data_02160c34)[1] + CAMERA_MOTION_FIELD_14) = 0;
+    *(s32 *)((u8 *)((u32 *)data_02160c34)[1] + CAMERA_MOTION_STEP_X) = (target->x - *(s32 *)(data_02155984 + CAMERA_VIEW_TARGET)) * stepPercent / CAMERA_PERCENT_SCALE;
+    *(s32 *)((u8 *)((u32 *)data_02160c34)[1] + CAMERA_MOTION_STEP_Y) = (target->y - *(s32 *)(data_02155984 + CAMERA_VIEW_TARGET + 4)) * stepPercent / CAMERA_PERCENT_SCALE;
+    *(s32 *)((u8 *)((u32 *)data_02160c34)[1] + CAMERA_MOTION_STEP_Z) = (target->z - *(s32 *)(data_02155984 + CAMERA_VIEW_TARGET + 8)) * stepPercent / CAMERA_PERCENT_SCALE;
+    *(Vec3 *)((u8 *)((u32 *)data_02160c34)[1] + CAMERA_MOTION_TARGET) = *target;
 }
 
 void func_020f4828(u16 arg0, u16 arg1) {
