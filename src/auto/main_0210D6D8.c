@@ -2,6 +2,7 @@
 #include "common.h"
 #include "vblank_dispatch.h"
 #include "audio_sequence_update.h"
+#include "gx_registers.h"
 typedef struct { u64 state, multiplier, increment; } Rng64_0210ddfc;
 typedef struct { u32 attr; u32 tile; } Sprite_0210e290;
 extern s32 data_02155c3c;
@@ -274,25 +275,26 @@ void func_0210dc88(void) {
 }
 
 void func_0210dd1c(void) {
-    Vec3_0210dd1c vec = data_02144bac;
-    u32 mtx[16];
+    /* Prepare frame matrices, alpha rendering and white vertex/material colors. */
+    Vec3_0210dd1c cameraPosition = data_02144bac;
+    u32 identityMatrix[16];
 
-    func_020029a0(&vec, &data_02155c30, &data_02162670, 1, 0);
+    func_020029a0(&cameraPosition, &data_02155c30, &data_02162670, 1, 0);
     func_02117994();
-    *(volatile u32 *)0x4000440 = 3;
-    func_02001834(mtx);
-    func_02002ae0(mtx);
-    func_02002a28(mtx);
-    *(volatile u32 *)0x4000440 = 1;
-    *(volatile u32 *)0x4000454 = 0;
-    *(volatile u32 *)0x4000480 = 0x7fff;
-    *(volatile u16 *)0x4000060 = (*(volatile u16 *)0x4000060 & ~0x3000) | 4;
-    *(volatile u16 *)0x4000340 = 1;
-    *(volatile u16 *)0x4000060 = (*(volatile u16 *)0x4000060 & ~0x3000) | 8;
-    *(volatile u16 *)0x4000060 &= 0xffffcffd;
-    *(volatile u32 *)0x40004c0 = 0x7fff7fff;
-    *(volatile u32 *)0x40004c4 = 0x7fff7fff;
-    *(volatile u32 *)0x4000484 = 0;
+    *(volatile u32 *)GX_FRAME_MATRIX_MODE = GX_FRAME_TEXTURE_MATRIX;
+    func_02001834(identityMatrix);
+    func_02002ae0(identityMatrix);
+    func_02002a28(identityMatrix);
+    *(volatile u32 *)GX_FRAME_MATRIX_MODE = GX_FRAME_POSITION_MATRIX;
+    *(volatile u32 *)GX_FRAME_MATRIX_IDENTITY = 0;
+    *(volatile u32 *)GX_FRAME_VERTEX_COLOR = GX_FRAME_WHITE;
+    *(volatile u16 *)GX_FRAME_DISP3DCNT = (*(volatile u16 *)GX_FRAME_DISP3DCNT & ~0x3000) | 4;
+    *(volatile u16 *)GX_FRAME_ALPHA_TEST = 1;
+    *(volatile u16 *)GX_FRAME_DISP3DCNT = (*(volatile u16 *)GX_FRAME_DISP3DCNT & ~0x3000) | 8;
+    *(volatile u16 *)GX_FRAME_DISP3DCNT &= 0xffffcffd;
+    *(volatile u32 *)GX_FRAME_DIFFUSE_AMBIENT = GX_FRAME_WHITE_MATERIAL;
+    *(volatile u32 *)GX_FRAME_SPECULAR_EMISSION = GX_FRAME_WHITE_MATERIAL;
+    *(volatile u32 *)GX_FRAME_TEXCOORD = 0;
 }
 
 extern void func_02002d30(void);
