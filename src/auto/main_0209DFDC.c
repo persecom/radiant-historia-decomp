@@ -390,27 +390,28 @@ break;
 extern void func_0203bc34(void *, void *, void *, s32, s32, s32);
 extern void func_0203bcf8(void *, void *, void *, s32, s32, s32, s32, s32);
 extern void func_020a899c(void *);
-void func_0209eae0(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 mode) {
-    u8 *self = (u8 *)arg0;
-    u8 *obj = *(u8 **)(self + 4);
-    u8 *f0 = *(u8 **)(self + 0);
+/* Render menu text with the requested alignment, upload it, and position its surface. */
+void func_0209eae0(u32 textSurface, u32 x, u32 y, u32 z, u32 text, u32 alignment) {
+    u8 *surface = (u8 *)textSurface;
+    u8 *texture = *(u8 **)(surface + 4);
+    u8 *font = *(u8 **)(surface + 0);
 
-    ((void (*)(void *))*(void **)(obj + 4))(obj);
+    ((void (*)(void *))*(void **)(texture + 4))(texture);
 
-    if (mode == 0) {
-        func_0203bc34(f0, obj, (void *)arg4, 0, 0, 0);
-    } else if (mode == 1) {
-        func_0203bc34(f0, obj, (void *)arg4, 0x40, 0, 1);
-    } else if (mode == 2) {
-        func_0203bc34(f0, obj, (void *)arg4, 0x71, 0, 2);
-    } else if (mode == 3) {
-        func_0203bcf8(f0, obj, (void *)arg4, 0, 0, 0x100, 0x40, 0xe);
+    if (alignment == 0) {
+        func_0203bc34(font, texture, (void *)text, 0, 0, 0);
+    } else if (alignment == 1) {
+        func_0203bc34(font, texture, (void *)text, 0x40, 0, 1);
+    } else if (alignment == 2) {
+        func_0203bc34(font, texture, (void *)text, 0x71, 0, 2);
+    } else if (alignment == 3) {
+        func_0203bcf8(font, texture, (void *)text, 0, 0, 0x100, 0x40, 0xe);
     }
 
-    func_020a899c(obj);
-    *(u32 *)(obj + 0x44) = arg1 << 12;
-    *(u32 *)(obj + 0x48) = arg2 << 12;
-    *(u32 *)(obj + 0x4c) = arg3 << 12;
+    func_020a899c(texture);
+    *(u32 *)(texture + 0x44) = x << 12;
+    *(u32 *)(texture + 0x48) = y << 12;
+    *(u32 *)(texture + 0x4c) = z << 12;
 }
 
 void func_0209ed34(u32 arg0, u32 arg1);
