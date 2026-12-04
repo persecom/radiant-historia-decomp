@@ -61,7 +61,9 @@ enum GxFrameConstants {
 };
 /* Named VRAM allocations are keyed by name checksum, ordinal and kind. */
 enum NamedVramAllocationLayout {
-    NAMED_VRAM_KIND = 0xc, NAMED_VRAM_ORDINAL = 0x16,
+    NAMED_VRAM_ALLOCATION_KEY = 8, NAMED_VRAM_REFERENCES = 0x14,
+NAMED_VRAM_ALLOCATE_CALLBACK = 4, NAMED_VRAM_KIND_ONE = 1,
+NAMED_VRAM_KIND = 0xc, NAMED_VRAM_ORDINAL = 0x16,
     NAMED_VRAM_NAME_CHECKSUM = 0x18, NAMED_VRAM_NAME = 0x1a,
     NAMED_VRAM_LIST_HEAD = 0x20, NAMED_VRAM_LIST_LINK_OFFSET = 0x2a,
     NAMED_VRAM_ANY_KIND = 2
