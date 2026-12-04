@@ -297,13 +297,14 @@ void func_0212ed3c(u8 *arg0, u8 *arg1) {
     *(u16 *)(arg1 + 0xe) = (arg0[2] << 8) | arg0[3];
 }
 
-void func_0212ed50(u8 *arg0, u8 *arg1) {
-    *(u16 *)(arg1 + 0) = (arg0[0] << 8) | arg0[1];
-    *(u16 *)(arg1 + 2) = (arg0[2] << 8) | arg0[3];
-    *(u32 *)(arg1 + 4) = (arg0[4] << 24) | (arg0[5] << 16) | (arg0[6] << 8) | arg0[7];
-    *(u32 *)(arg1 + 8) = (arg0[8] << 24) | (arg0[9] << 16) | (arg0[10] << 8) | arg0[11];
-    *(u32 *)(arg1 + 0xc) = (arg0[0xc] << 24) | (arg0[0xd] << 16) | (arg0[0xe] << 8) | arg0[0xf];
-    *(u32 *)(arg1 + 0x10) = (arg0[0x10] << 24) | (arg0[0x11] << 16) | (arg0[0x12] << 8) | arg0[0x13];
+void func_0212ed50(u8 *encodedLoop, u8 *decodedLoop) {
+    /* Convert one ADX loop record's two halfwords and four words from big endian. */
+    *(u16 *)(decodedLoop + 0) = (encodedLoop[0] << 8) | encodedLoop[1];
+    *(u16 *)(decodedLoop + 2) = (encodedLoop[2] << 8) | encodedLoop[3];
+    *(u32 *)(decodedLoop + 4) = (encodedLoop[4] << 24) | (encodedLoop[5] << 16) | (encodedLoop[6] << 8) | encodedLoop[7];
+    *(u32 *)(decodedLoop + 8) = (encodedLoop[8] << 24) | (encodedLoop[9] << 16) | (encodedLoop[10] << 8) | encodedLoop[11];
+    *(u32 *)(decodedLoop + 0xc) = (encodedLoop[0xc] << 24) | (encodedLoop[0xd] << 16) | (encodedLoop[0xe] << 8) | encodedLoop[0xf];
+    *(u32 *)(decodedLoop + 0x10) = (encodedLoop[0x10] << 24) | (encodedLoop[0x11] << 16) | (encodedLoop[0x12] << 8) | encodedLoop[0x13];
 }
 
 void func_0212ee04(u8 *arg0, u8 *arg1) {
