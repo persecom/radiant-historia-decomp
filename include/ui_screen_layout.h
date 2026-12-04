@@ -18,4 +18,19 @@ enum UiWidgetLayoutField {
 enum UiAnimatedWidgetField {
     UI_ANIMATED_SLOT, UI_ANIMATED_X, UI_ANIMATED_Y, UI_ANIMATED_ANIMATION
 };
+/* Tab builders preserve this five-entry ordering when filtering a visibility mask. */
+typedef struct UiTabBitOrder {
+    u16 v[5];
+} UiTabBitOrder;
+
+enum UiTabBuildConstants {
+    UI_TAB_ORDER_COUNT = 5,
+    UI_TAB_WIDGET_KIND = 14,
+    UI_TAB_ID_OFFSET = 0x3e,
+    UI_TAB_X_OFFSET = 0x34,
+    UI_TAB_Y_OFFSET = 0x36,
+    UI_TAB_SPACING = 20,
+    UI_TAB_STANDARD_MASK = 31,
+    UI_TAB_DISABLED_FLAG = 4
+};
 #endif
