@@ -119,34 +119,35 @@ void func_02007a78(u32 *arg0) {
     arg0[2] = 0;
 }
 
-void func_02007a88(void *arg0, u64 time) {
- u8 *p=arg0;
- u8 *q;
- if(*(u64 *)(p+0x1c)!=0) {
- u64 now=func_02007904();
- u64 start=*(u64 *)(p+0x24);
- time=start;
- if(start<now) time=start+*(u64 *)(p+0x1c)*((now-start)/ *(u64 *)(p+0x1c)+1);
+/* Insert an alarm by deadline, advancing periodic alarms to their next future tick. */
+void func_02007a88(void *alarmArg, u64 deadline) {
+ u8 *alarm=alarmArg;
+ u8 *queuedAlarm;
+ if(*(u64 *)(alarm+TICK_ALARM_PERIOD)!=0) {
+ u64 currentTick=func_02007904();
+ u64 startTick=*(u64 *)(alarm+TICK_ALARM_START);
+ deadline=startTick;
+ if(startTick<currentTick) deadline=startTick+*(u64 *)(alarm+TICK_ALARM_PERIOD)*((currentTick-startTick)/ *(u64 *)(alarm+TICK_ALARM_PERIOD)+1);
  }
- *(u64 *)(p+0xc)=time;
- for(q=*(u8 **)((u8 *)&data_0215d138+4);q;q=*(u8 **)(q+0x18)) {
- if((s64)(time-*(u64 *)(q+0xc))<0) {
- *(u8 **)(p+0x14)=*(u8 **)(q+0x14);
- *(u8 **)(q+0x14)=p;
- *(u8 **)(p+0x18)=q;
- if(*(u8 **)(p+0x14)) {*(u8 **)(*(u8 **)(p+0x14)+0x18)=p;return;}
- *(u8 **)((u8 *)&data_0215d138+4)=p;
- func_020079a4(p);return;
+ *(u64 *)(alarm+TICK_ALARM_DEADLINE)=deadline;
+ for(queuedAlarm=*(u8 **)((u8 *)&data_0215d138+TICK_ALARM_QUEUE_HEAD);queuedAlarm;queuedAlarm=*(u8 **)(queuedAlarm+TICK_ALARM_NEXT)) {
+ if((s64)(deadline-*(u64 *)(queuedAlarm+TICK_ALARM_DEADLINE))<0) {
+ *(u8 **)(alarm+TICK_ALARM_PREVIOUS)=*(u8 **)(queuedAlarm+TICK_ALARM_PREVIOUS);
+ *(u8 **)(queuedAlarm+TICK_ALARM_PREVIOUS)=alarm;
+ *(u8 **)(alarm+TICK_ALARM_NEXT)=queuedAlarm;
+ if(*(u8 **)(alarm+TICK_ALARM_PREVIOUS)) {*(u8 **)(*(u8 **)(alarm+TICK_ALARM_PREVIOUS)+TICK_ALARM_NEXT)=alarm;return;}
+ *(u8 **)((u8 *)&data_0215d138+TICK_ALARM_QUEUE_HEAD)=alarm;
+ func_020079a4(alarm);return;
  }
  }
- *(u8 **)(p+0x18)=0;
- q=*(u8 **)((u8 *)&data_0215d138+8);
- *(u8 **)((u8 *)&data_0215d138+8)=p;
- *(u8 **)(p+0x14)=q;
- if(q) {*(u8 **)(q+0x18)=p;return;}
- *(u8 **)((u8 *)&data_0215d138+8)=p;
- *(u8 **)((u8 *)&data_0215d138+4)=p;
- func_020079a4(p);
+ *(u8 **)(alarm+TICK_ALARM_NEXT)=0;
+ queuedAlarm=*(u8 **)((u8 *)&data_0215d138+TICK_ALARM_QUEUE_TAIL);
+ *(u8 **)((u8 *)&data_0215d138+TICK_ALARM_QUEUE_TAIL)=alarm;
+ *(u8 **)(alarm+TICK_ALARM_PREVIOUS)=queuedAlarm;
+ if(queuedAlarm) {*(u8 **)(queuedAlarm+TICK_ALARM_NEXT)=alarm;return;}
+ *(u8 **)((u8 *)&data_0215d138+TICK_ALARM_QUEUE_TAIL)=alarm;
+ *(u8 **)((u8 *)&data_0215d138+TICK_ALARM_QUEUE_HEAD)=alarm;
+ func_020079a4(alarm);
 }
 
 void func_02007bb0(u8 *arg0, u64 arg1, void *arg2, void *arg3) {
