@@ -244,39 +244,40 @@ void func_0203017c(s32 alternateLayout, void *stats, u16 equipmentId, s32 unused
     }
 }
 
-void func_02030468(u8 *arg0, u32 arg1) {
-    if (arg0 == NULL) {
+void func_02030468(u8 *unit, u32 eventCode) {
+    /* Apply event-dependent gauge gains, cap at full charge, or spend one full charge. */
+    if (unit == NULL) {
         return;
     }
-    switch (arg1) {
+    switch (eventCode) {
         case 1:
-            if (data_02160204[0x11c] != 0) {
-                *(s16 *)(arg0 + 0x5a) += 3;
+            if (data_02160204[BATTLE_GAUGE_ENABLED] != 0) {
+                *(s16 *)(unit + BATTLE_UNIT_GAUGE) += 3;
             }
             break;
         case 0:
-            if (data_02160204[0x11c] != 0) {
-                *(s16 *)(arg0 + 0x5a) += 2;
+            if (data_02160204[BATTLE_GAUGE_ENABLED] != 0) {
+                *(s16 *)(unit + BATTLE_UNIT_GAUGE) += 2;
             }
             break;
         case 2:
-            if (data_02160204[0x11c] != 0) {
-                *(s16 *)(arg0 + 0x5a) += 1;
+            if (data_02160204[BATTLE_GAUGE_ENABLED] != 0) {
+                *(s16 *)(unit + BATTLE_UNIT_GAUGE) += 1;
             }
             break;
         case 5:
-            if (data_02160204[0x11c] != 0) {
-                *(s16 *)(arg0 + 0x5a) += 1;
+            if (data_02160204[BATTLE_GAUGE_ENABLED] != 0) {
+                *(s16 *)(unit + BATTLE_UNIT_GAUGE) += 1;
             }
             break;
     }
-    if (*(s16 *)(arg0 + 0x5a) > 100) {
-        *(s16 *)(arg0 + 0x5a) = 100;
+    if (*(s16 *)(unit + BATTLE_UNIT_GAUGE) > BATTLE_GAUGE_FULL) {
+        *(s16 *)(unit + BATTLE_UNIT_GAUGE) = BATTLE_GAUGE_FULL;
     }
-    if (arg1 == 6) {
-        *(s16 *)(arg0 + 0x5a) -= 100;
-        if (*(s16 *)(arg0 + 0x5a) < 0) {
-            *(s16 *)(arg0 + 0x5a) = 0;
+    if (eventCode == BATTLE_GAUGE_SPEND_EVENT) {
+        *(s16 *)(unit + BATTLE_UNIT_GAUGE) -= BATTLE_GAUGE_FULL;
+        if (*(s16 *)(unit + BATTLE_UNIT_GAUGE) < 0) {
+            *(s16 *)(unit + BATTLE_UNIT_GAUGE) = 0;
         }
     }
 }
