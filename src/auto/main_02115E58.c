@@ -161,21 +161,22 @@ s32 func_02115e58(s32 waveArchive, u16 waveIndex, s32 fileId, s32 loadContext) {
     return 1;
 }
 
-s32 func_02115f20(s32 arg0,void *arg1,u16 arg2,s32 arg3,s32 arg4) {
- u8 c[12];
- u32 b[2];
- u32 a[2];
- u32 *p;
- func_0200a328(a);
- b[0]=a[0];b[1]=a[1];
- p=b;
- if(!arg1)return 0;
- while(func_0200a348(arg1,c,p)){
- if(c[0]==1 && arg2==*(u16 *)(c+4)){
- if(!func_02115e58(arg0,*(u16 *)(c+2),arg3,arg4))return 0;
- }
- }
- return 1;
+s32 func_02115f20(s32 waveArchive, void *instrumentBank, u16 archiveSlot, s32 fileId, s32 loadContext) {
+    /* Load the PCM waves referenced by instruments using the requested archive slot. */
+    u8 instrument[SOUND_INSTRUMENT_RECORD_BYTES];
+    u32 iterator[2];
+    u32 initialIterator[2];
+    u32 *iteratorState;
+    func_0200a328(initialIterator);
+    iterator[0] = initialIterator[0]; iterator[1] = initialIterator[1];
+    iteratorState = iterator;
+    if (!instrumentBank) return 0;
+    while (func_0200a348(instrumentBank, instrument, iteratorState)) {
+        if (instrument[0] == SOUND_INSTRUMENT_PCM && archiveSlot == *(u16 *)(instrument + SOUND_INSTRUMENT_ARCHIVE_SLOT)) {
+            if (!func_02115e58(waveArchive, *(u16 *)(instrument + SOUND_INSTRUMENT_WAVE_INDEX), fileId, loadContext)) return 0;
+        }
+    }
+    return 1;
 }
 
 s32 func_02115fe0(void *arg0) {
