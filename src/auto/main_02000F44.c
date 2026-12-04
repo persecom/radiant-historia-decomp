@@ -1,7 +1,7 @@
 /* 12 functions from 0x02000F44 to 0x02001D9C (main), found by ds-decomp. */
 #include "common.h"
 ;
-typedef struct { s32 v[9]; } Mtx33;
+typedef FxMatrix33 Mtx33;
 typedef FxAffineMatrix43 Mtx43;
 #include "fx_matrix44.h"
 
