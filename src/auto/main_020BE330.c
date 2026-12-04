@@ -161,9 +161,10 @@ void func_020be774(void) {
     func_020c33d4(1);
 }
 
+/* Allocate field camera state, clear its motion fields and vectors, and reset embedded effects. */
 void func_020be784(void) {
-    u8 *p;
-    data_0216020c = func_0210c594(0x1e0, data_02155c3c);
+    u8 *cameraState;
+    data_0216020c = func_0210c594(FIELD_CAMERA_BYTES, data_02155c3c);
     *(u32 *)(data_0216020c + 0x4c) = 0;
     *(u32 *)(data_0216020c + 0x50) = 0;
     *(u32 *)(data_0216020c + 0x54) = 0;
@@ -174,22 +175,22 @@ void func_020be784(void) {
     *(u16 *)(data_0216020c + 0x66) = 0;
     *(u16 *)(data_0216020c + 0x68) = 0;
     *(u32 *)(data_0216020c + 0x44) = 0;
-    p = data_0216020c;
-    *(u32 *)(p + 0x18) = 0;
-    *(u32 *)(p + 0x1c) = 0;
-    *(u32 *)(p + 0x20) = 0;
-    p = data_0216020c;
-    *(u32 *)(p + 0x00) = 0;
-    *(u32 *)(p + 0x04) = 0;
-    *(u32 *)(p + 0x08) = 0;
-    p = data_0216020c;
-    *(u32 *)(p + 0x0c) = 0;
-    *(u32 *)(p + 0x10) = 0;
-    *(u32 *)(p + 0x14) = 0;
-    p = data_0216020c;
-    *(u32 *)(p + 0x24) = 0;
-    *(u32 *)(p + 0x28) = 0;
-    *(u32 *)(p + 0x2c) = 0;
+    cameraState = data_0216020c;
+    *(u32 *)(cameraState + FIELD_CAMERA_VECTOR18_X) = 0;
+    *(u32 *)(cameraState + FIELD_CAMERA_VECTOR18_Y) = 0;
+    *(u32 *)(cameraState + FIELD_CAMERA_VECTOR18_Z) = 0;
+    cameraState = data_0216020c;
+    *(u32 *)(cameraState + FIELD_CAMERA_POSITION_X) = 0;
+    *(u32 *)(cameraState + FIELD_CAMERA_POSITION_Y) = 0;
+    *(u32 *)(cameraState + FIELD_CAMERA_POSITION_Z) = 0;
+    cameraState = data_0216020c;
+    *(u32 *)(cameraState + FIELD_CAMERA_DIRECTION_X) = 0;
+    *(u32 *)(cameraState + FIELD_CAMERA_DIRECTION_Y) = 0;
+    *(u32 *)(cameraState + FIELD_CAMERA_DIRECTION_Z) = 0;
+    cameraState = data_0216020c;
+    *(u32 *)(cameraState + FIELD_CAMERA_VECTOR24_X) = 0;
+    *(u32 *)(cameraState + FIELD_CAMERA_VECTOR24_Y) = 0;
+    *(u32 *)(cameraState + FIELD_CAMERA_VECTOR24_Z) = 0;
     func_020becfc();
     func_020bed10();
 }
