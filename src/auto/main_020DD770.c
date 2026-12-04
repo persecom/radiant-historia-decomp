@@ -8,14 +8,6 @@ typedef struct UnkStruct_02160a68 {
     u8 *unk04;
 } UnkStruct_02160a68;
 
-typedef struct UnkStruct_020dd770 {
-    void *unk00;
-    u8 unk04[0x1c];
-    u16 unk20;
-    u8 unk22[2];
-    void *unk24;
-} UnkStruct_020dd770;
-
 #include "actor_animation_flags.h"
 #include "actor_owned_resources.h"
 
