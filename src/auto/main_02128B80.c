@@ -409,26 +409,27 @@ void func_02129588(void *arg0) {
     func_0212a9f8();
 }
 
-void func_021295a4(void *arg0) {
-    u8 *p = arg0;
-    if (p == NULL) {
+/* Execute the ADXT player's current state, then service input and detect stream errors. */
+void func_021295a4(void *playerHandle) {
+    u8 *player = playerHandle;
+    if (player == NULL) {
         func_0212bda8(data_02156a54);
         return;
     } else {
-        s8 code = *(s8 *)(p + 1);
-        if (code == 3) {
+        s8 state = *(s8 *)(player + AUDIO_PLAYER_STATE);
+        if (state == AUDIO_PLAYER_PLAYING) {
             func_021293c0();
-        } else if (code == 1) {
-            func_02128eb4(p);
-        } else if (code == 2) {
+        } else if (state == AUDIO_PLAYER_PREPARING) {
+            func_02128eb4(player);
+        } else if (state == AUDIO_PLAYER_BUFFERING) {
             func_0212926c();
-        } else if (code == 4) {
+        } else if (state == AUDIO_PLAYER_DRAINING) {
             func_02129490();
-        } else if (code == 5) {
+        } else if (state == AUDIO_PLAYER_FINISHED) {
             func_021294c4();
         }
-        func_0212951c(p);
-        func_021294c8(p);
+        func_0212951c(player);
+        func_021294c8(player);
     }
 }
 
