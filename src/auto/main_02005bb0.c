@@ -95,25 +95,26 @@ void func_02005bfc(s32 arg0, s32 arg1, s32 arg2) {
 
 extern u32 func_02008154(void);
 extern void func_02008168(u32);
-s32 func_02005c0c(u32 arg0, void *arg1, void (*arg2)(void), BOOL arg3) {
-    u32 r4;
-    if (arg0 != *(u16 *)((u8 *)arg1 + 4)) {
+s32 func_02005c0c(u32 lockId, void *lockWord, void (*releaseCallback)(void), BOOL disableFiq) {
+    /* Release an owned shared lock, invoking its callback while interrupts are masked. */
+    u32 interruptState;
+    if (lockId != *(u16 *)((u8 *)lockWord + 4)) {
         return -2;
     }
-    if (arg3) {
-        r4 = func_02008154();
+    if (disableFiq) {
+        interruptState = func_02008154();
     } else {
-        r4 = func_02008128();
+        interruptState = func_02008128();
     }
-    *(u16 *)((u8 *)arg1 + 4) = 0;
-    if (arg2 != NULL) {
-        arg2();
+    *(u16 *)((u8 *)lockWord + 4) = 0;
+    if (releaseCallback != NULL) {
+        releaseCallback();
     }
-    *(u32 *)arg1 = 0;
-    if (arg3) {
-        func_02008168(r4);
+    *(u32 *)lockWord = 0;
+    if (disableFiq) {
+        func_02008168(interruptState);
     } else {
-        func_0200813c(r4);
+        func_0200813c(interruptState);
     }
     return 0;
 }
