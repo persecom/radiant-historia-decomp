@@ -393,17 +393,18 @@ void func_02114c28(void) {
     func_02009cc0(tag);
 }
 
+/* Clear and flush both capture buffers, then restart the reserved sound timers. */
 void func_02114c80(void) {
-    UnkStruct_0216c9bc *p = (UnkStruct_0216c9bc *)data_0216c9bc;
-    if (p->unk_00 == 0) {
+    SoundCaptureState *capture = (SoundCaptureState *)data_0216c9bc;
+    if (capture->active == 0) {
         return;
     }
-    p->unk_1c = 0;
-    func_02008e24(0, p->unk_0c, p->unk_14);
-    func_02008e24(0, p->unk_10, p->unk_14);
-    func_02006dc4(p->unk_0c, p->unk_14);
-    func_02006dc4(p->unk_10, p->unk_14);
-    func_02009580(p->unk_24, p->unk_28, p->unk_2c >= 0 ? (1u << p->unk_2c) : 0, 0);
+    capture->unk_1c = 0;
+    func_02008e24(0, capture->leftBuffer, capture->bufferBytes);
+    func_02008e24(0, capture->rightBuffer, capture->bufferBytes);
+    func_02006dc4(capture->leftBuffer, capture->bufferBytes);
+    func_02006dc4(capture->rightBuffer, capture->bufferBytes);
+    func_02009580(capture->timerChannelMask, capture->captureUnitMask, capture->alarmIndex >= 0 ? (1u << capture->alarmIndex) : 0, 0);
 }
 
 /* Open a sound archive and select it after loading metadata. */
