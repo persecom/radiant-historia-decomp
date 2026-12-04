@@ -26,34 +26,35 @@ s32 func_0200ef5c(void) {
     return (*(volatile u16 *)0x4000304 & 1) ? 1 : 0;
 }
 
-void func_0200ef78(void *arg0, u32 arg1, u32 arg2, u32 arg3) {
-    s32 intr;
-    u8 *cur;
-    u8 *prev;
-    if (arg0 == NULL) return;
-    *(s32 *)((u8 *)arg1 + 8) = (s32)arg2;
-    intr = ((s32 (*)(void))func_02008128)();
-    cur = *(u8 **)arg0;
-    prev = NULL;
-    if (cur != NULL) {
+/* Insert a power-management callback in priority order, before or after equal priorities. */
+void func_0200ef78(void *callbackList, u32 callback, u32 priority, u32 insertBeforeEqual) {
+    s32 interruptState;
+    u8 *current;
+    u8 *previous;
+    if (callbackList == NULL) return;
+    *(s32 *)((u8 *)callback + 8) = (s32)priority;
+    interruptState = ((s32 (*)(void))func_02008128)();
+    current = *(u8 **)callbackList;
+    previous = NULL;
+    if (current != NULL) {
         do {
-            if (arg3 == 0 && *(s32 *)(cur + 8) > (s32)arg2) break;
-            if (arg3 == 1 && *(s32 *)(cur + 8) >= (s32)arg2) break;
-            prev = cur;
-            cur = *(u8 **)(cur + 0xc);
-        } while (cur != NULL);
+            if (insertBeforeEqual == 0 && *(s32 *)(current + 8) > (s32)priority) break;
+            if (insertBeforeEqual == 1 && *(s32 *)(current + 8) >= (s32)priority) break;
+            previous = current;
+            current = *(u8 **)(current + 0xc);
+        } while (current != NULL);
     }
-    if (cur != NULL) {
-        *(u8 **)((u8 *)arg1 + 0xc) = cur;
+    if (current != NULL) {
+        *(u8 **)((u8 *)callback + 0xc) = current;
     } else {
-        *(u8 **)((u8 *)arg1 + 0xc) = NULL;
+        *(u8 **)((u8 *)callback + 0xc) = NULL;
     }
-    if (prev != NULL) {
-        *(u8 **)(prev + 0xc) = (u8 *)arg1;
+    if (previous != NULL) {
+        *(u8 **)(previous + 0xc) = (u8 *)callback;
     } else {
-        *(u8 **)arg0 = (u8 *)arg1;
+        *(u8 **)callbackList = (u8 *)callback;
     }
-    ((void (*)(s32))func_0200813c)(intr);
+    ((void (*)(s32))func_0200813c)(interruptState);
 }
 
 void func_0200f004(void *arg0, s32 arg1) {
