@@ -107,5 +107,16 @@ typedef struct BattleApproachActor {
     u8 unk_3c[0xec];
     BattleApproachCommand *command;
 } BattleApproachActor;
+/* Partial field actor layouts used by horizontal contact checks. */
+typedef struct FieldContactActor {
+    ActorMotionVec3 pos;
+    u8 unk_0c[0x91];
+    u8 collisionRadius;
+} FieldContactActor;
+typedef struct FieldContactManager {
+    u8 unk_00[0x68];
+    FieldContactActor *player;
+} FieldContactManager;
+enum { FIELD_CONTACT_HEIGHT_TOLERANCE = 0x10000 };
 #endif
 
