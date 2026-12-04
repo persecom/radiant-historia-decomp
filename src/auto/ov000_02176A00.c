@@ -254,44 +254,45 @@ extern void func_020082b8(void *buf);
 extern void func_020082d4(void *buf);
 extern u8 data_ov000_021785b0[];
 u32 func_ov000_02177864(void) {
-    u8 buf[0x5c];
+    /* Encode the MAC/owner-profile check, accepting an all-zero MAC as well. */
+    u8 profile[DSPROT_PROFILE_BUFFER_BYTES];
     u32 result;
-    u8 *b;
-    u8 *p2;
-    const u8 *d;
-    int i;
-    int matched;
+    u8 *macByte;
+    u8 *zeroCheckByte;
+    const u8 *signatureByte;
+    int byteIndex;
+    int matchedBytes;
 
-    func_020082b8(buf);
-    d = data_ov000_021785b0;
-    b = buf;
-    matched = 0;
+    func_020082b8(profile);
+    signatureByte = data_ov000_021785b0;
+    macByte = profile;
+    matchedBytes = 0;
     do {
-        if (*d != (*b ^ 0xff)) break;
-        matched++;
-        b++;
-        d++;
-    } while (matched < 6);
+        if (*signatureByte != (*macByte ^ 0xff)) break;
+        matchedBytes++;
+        macByte++;
+        signatureByte++;
+    } while (matchedBytes < DSPROT_MAC_BYTES);
 
-    func_020082d4(&buf[6]);
+    func_020082d4(&profile[DSPROT_MAC_BYTES]);
 
-    if (matched == 6 && buf[8] == 1 && buf[9] == 1 && *(u16 *)&buf[0x20] == 0) {
-        result = 0xfb;
+    if (matchedBytes == DSPROT_MAC_BYTES && profile[DSPROT_PROFILE_BIRTH_MONTH] == 1 && profile[DSPROT_PROFILE_BIRTH_DAY] == 1 && *(u16 *)&profile[DSPROT_PROFILE_NICKNAME_LENGTH] == 0) {
+        result = DSPROT_PROFILE_TOKEN_A;
     } else {
-        i = 0;
-        p2 = buf;
+        byteIndex = 0;
+        zeroCheckByte = profile;
         do {
-            if (*p2 != 0) {
-                result = 0xf1;
+            if (*zeroCheckByte != 0) {
+                result = DSPROT_PROFILE_TOKEN_B;
                 goto done;
             }
-            i++;
-            p2++;
-        } while (i < 6);
-        result = 0xfb;
+            byteIndex++;
+            zeroCheckByte++;
+        } while (byteIndex < DSPROT_MAC_BYTES);
+        result = DSPROT_PROFILE_TOKEN_A;
     }
 done:
-    return 0xc5 * result;
+    return DSPROT_PROFILE_TOKEN_SCALE * result;
 }
 
 u32 func_ov000_02177914(void) {
