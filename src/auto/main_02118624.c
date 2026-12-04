@@ -204,52 +204,53 @@ case 0: func_02004588();func_020045bc(data,addr,size);func_0200462c();break;
 }
 
 #pragma scheduling off
-void func_02118d0c(u32 *__restrict p, void *arg1, u32 addr, s32 type, u32 *out) {
-    u32 unit = (p[0] == 3) ? 0x20 : 0x200;
-    u32 count = *(u16 *)arg1;
-    u32 dstOff;
-    u32 data;
-    u32 srcOff;
-    u16 i;
+/* Upload packed palette blocks to their indexed VRAM slots and initialize the palette proxy. */
+void func_02118d0c(u32 *__restrict palette, void *indexMap, u32 vramOffset, s32 target, u32 *paletteProxy) {
+    u32 blockBytes = (palette[PALETTE_DATA_FORMAT] == PALETTE_FORMAT_16_COLORS) ? PALETTE_16_COLOR_BYTES : PALETTE_256_COLOR_BYTES;
+    u32 blockCount = *(u16 *)indexMap;
+    u32 sourceOffset;
+    u32 sourceData;
+    u32 destinationOffset;
+    u16 block;
 
-    for (i = 0; i < count; i++) {
-        u16 idx = (*(u16 **)((u8 *)arg1 + 4))[i];
-        data = p[3];
-        dstOff = unit * i;
-        srcOff = unit * idx;
-        func_02006dc4((void *)data, p[2]);
-        switch (type) {
-        case 1:
-            if (p[1]) {
+    for (block = 0; block < blockCount; block++) {
+        u16 paletteIndex = (*(u16 **)((u8 *)indexMap + 4))[block];
+        sourceData = palette[PALETTE_DATA_PIXELS];
+        sourceOffset = blockBytes * block;
+        destinationOffset = blockBytes * paletteIndex;
+        func_02006dc4((void *)sourceData, palette[PALETTE_DATA_SIZE]);
+        switch (target) {
+        case PALETTE_TARGET_MAIN_OBJ:
+            if (palette[PALETTE_DATA_EXTENDED]) {
                 func_02004138();
-                func_02004180((void *)(data + dstOff), addr + srcOff, unit);
+                func_02004180((void *)(sourceData + sourceOffset), vramOffset + destinationOffset, blockBytes);
                 func_020041f0();
             } else {
-                func_020036b8((void *)(data + dstOff), addr + srcOff, unit);
+                func_020036b8((void *)(sourceData + sourceOffset), vramOffset + destinationOffset, blockBytes);
             }
             break;
-        case 2:
-            if (p[1]) {
+        case PALETTE_TARGET_SUB_OBJ:
+            if (palette[PALETTE_DATA_EXTENDED]) {
                 func_020042e4();
-                func_020042fc((void *)(data + dstOff), addr + srcOff, unit);
+                func_020042fc((void *)(sourceData + sourceOffset), vramOffset + destinationOffset, blockBytes);
                 func_02004364();
             } else {
-                func_02003714((void *)(data + dstOff), addr + srcOff, unit);
+                func_02003714((void *)(sourceData + sourceOffset), vramOffset + destinationOffset, blockBytes);
             }
             break;
-        case 0:
+        case PALETTE_TARGET_TEXTURE:
             func_02004588();
-            func_020045bc((void *)(data + dstOff), addr + srcOff, unit);
+            func_020045bc((void *)(sourceData + sourceOffset), vramOffset + destinationOffset, blockBytes);
             func_0200462c();
             break;
         }
     }
     {
-        u32 a = p[0], b = p[1];
-        out[0] = a;
-        out[1] = b;
+        u32 format = palette[PALETTE_DATA_FORMAT], extended = palette[PALETTE_DATA_EXTENDED];
+        paletteProxy[0] = format;
+        paletteProxy[1] = extended;
     }
-    func_021185f4(out, type, addr);
+    func_021185f4(paletteProxy, target, vramOffset);
 }
 #pragma scheduling on
 void func_02118e68(s32 *arg0) {
