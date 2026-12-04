@@ -52,18 +52,19 @@ extern void func_02109790(s32);
 extern void func_02008250(u32);
 extern void func_020766ec(void);
 
+/* Release credits resources and tasks, disable frame capture, and reset scene callbacks. */
 void func_020766ec(void) {
     func_02107104();
     func_02075c98();
     if (data_021600ec != NULL) {
-        if (*(void **)(data_021600ec + 0x78) != NULL) {
-            func_0210c5dc(*(void **)(data_021600ec + 0x78));
-            *(void **)(data_021600ec + 0x78) = NULL;
+        if (*(void **)(data_021600ec + CREDITS_ENTRY_TABLE) != NULL) {
+            func_0210c5dc(*(void **)(data_021600ec + CREDITS_ENTRY_TABLE));
+            *(void **)(data_021600ec + CREDITS_ENTRY_TABLE) = NULL;
         }
-        func_0210dba0(data_021600ec + 0x14);
-        func_0210dbe8(data_021600ec + 0x28);
+        func_0210dba0(data_021600ec + CREDITS_MAIN_DRAW_TASK);
+        func_0210dbe8(data_021600ec + CREDITS_SUB_DRAW_TASK);
         func_0210da14(data_021600ec);
-        func_0210dc2c(data_021600ec + 0x3c);
+        func_0210dc2c(data_021600ec + CREDITS_TRANSFER_TASK);
         if (data_021600ec != NULL) {
             func_0210c5dc(data_021600ec);
         }
