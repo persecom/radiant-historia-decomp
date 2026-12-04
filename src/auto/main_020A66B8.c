@@ -505,14 +505,21 @@ void func_020a7494(void **arg0) {
     }
 }
 
+/* Load the world-map sea character and palette resources, then free their temporary list nodes. */
 void func_020a74d4(void) {
- void *a[3], *b[3];
- void *p;
- s32 size = 0x114;
- func_021167ac(a, size);
- func_021167ac(b, size);
- func_020f2524(data_0214ffc4, data_0214ffe4, 2, a, b);
- while ((p=a[0]) != NULL) { linked_list_remove(a,p); if(p != NULL) func_0210c5dc(p); }
- while ((p=b[0]) != NULL) { linked_list_remove(b,p); if(p != NULL) func_0210c5dc(p); }
+    void *characterResources[3], *paletteResources[3];
+    void *resource;
+    s32 linkOffset = FIELD_SUBSCREEN_RESOURCE_LINK;
+    func_021167ac(characterResources, linkOffset);
+    func_021167ac(paletteResources, linkOffset);
+    func_020f2524(data_0214ffc4, data_0214ffe4, 2, characterResources, paletteResources);
+    while ((resource = characterResources[0]) != NULL) {
+        linked_list_remove(characterResources, resource);
+        if (resource != NULL) func_0210c5dc(resource);
+    }
+    while ((resource = paletteResources[0]) != NULL) {
+        linked_list_remove(paletteResources, resource);
+        if (resource != NULL) func_0210c5dc(resource);
+    }
 }
 
