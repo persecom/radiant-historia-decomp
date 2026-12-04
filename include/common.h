@@ -1129,6 +1129,8 @@ enum WeaponCsvRecordLayout {
 /* Active sound instances retain a volume ramp, command completion and channel state. */
 enum ActiveSoundInstanceLayout {
     ACTIVE_SOUND_VOLUME_RAMP = 0x1c, ACTIVE_SOUND_STATE = 0x2c,
+    ACTIVE_SOUND_OWNER_LIST = 4, ACTIVE_SOUND_RESOURCE = 8,
+    ACTIVE_SOUND_RESOURCE_OWNER = 0xc, ACTIVE_SOUND_RESOURCE_FREE_LIST = 0xc,
     ACTIVE_SOUND_COMMAND_DONE = 0x2d, ACTIVE_SOUND_PENDING_COMMAND = 0x2f,
     ACTIVE_SOUND_COMMAND_TAG = 0x30, ACTIVE_SOUND_CHANNEL = 0x3c,
     ACTIVE_SOUND_LAST_VOLUME = 0x3e, ACTIVE_SOUND_VOLUME_40 = 0x40,
