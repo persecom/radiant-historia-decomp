@@ -273,25 +273,26 @@ void func_02097114(void) {
     *(u32 *)(data_02160a74 + 0x58) |= BATTLE_TUTORIAL_PROMPT_VISIBLE;
 }
 
+/* Unregister the tutorial tasks and release the overlay's choices and message buffers. */
 void func_020972cc(void) {
-    Unk_0206011c **g = &data_0216011c;
-    if (*g == NULL) {
+    BattleTutorialOverlay **overlay = (BattleTutorialOverlay **)&data_0216011c;
+    if (*overlay == NULL) {
         return;
     }
-    func_0210da14(*g);
-    func_0210dba0((u8 *)*g + 0x14);
-    if ((*g)->unk30 != NULL) {
-        func_0210c5dc((*g)->unk30);
-        (*g)->unk30 = NULL;
+    func_0210da14(*overlay);
+    func_0210dba0((u8 *)*overlay + BATTLE_TUTORIAL_DRAW_TASK);
+    if ((*overlay)->choices != NULL) {
+        func_0210c5dc((*overlay)->choices);
+        (*overlay)->choices = NULL;
     }
-    g = &data_0216011c;
-    if ((*g)->unk34 != NULL) {
-        func_0210c5dc((*g)->unk34);
-        (*g)->unk34 = NULL;
+    overlay = (BattleTutorialOverlay **)&data_0216011c;
+    if ((*overlay)->messagePanel != NULL) {
+        func_0210c5dc((*overlay)->messagePanel);
+        (*overlay)->messagePanel = NULL;
     }
-    g = &data_0216011c;
-    if (*g != NULL) {
-        func_0210c5dc(*g);
-        *g = NULL;
+    overlay = (BattleTutorialOverlay **)&data_0216011c;
+    if (*overlay != NULL) {
+        func_0210c5dc(*overlay);
+        *overlay = NULL;
     }
 }
