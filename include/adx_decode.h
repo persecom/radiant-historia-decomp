@@ -41,7 +41,7 @@ typedef struct AdxOutputBufferState {
     s8 unk00[2]; s8 count; u8 unk03[9];
     void *objs[4]; u8 unk1c[0x8c];
     s32 unkA8; /* Samples of silence still to append. */
-    s32 remaining;
+    s32 remaining; /* Samples still to discard from every output channel. */
 } AdxOutputBufferState;
 
 enum AdxStreamBufferOffset {
