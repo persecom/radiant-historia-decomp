@@ -521,15 +521,19 @@ void func_02061540(u8 *p) {
     }
 }
 
-void func_0206158c(u8 *p){
-u8 *r=*(u8 **)(p+0x128);
-u8 *q=*(u8 **)(p+0x118);
-u8 *s=**(u8 ***)(r+0x58);
-if(*(u32 *)(q+0x6c)!=0 || *(u32 *)(*(u8 **)(s+0x128)+0x24)!=0x38d)return;
-*(u16 *)(r+0x1c)=0;
-if(*(u32 *)(p+0x120)){func_02026c00(*(u32 *)(p+0x120));*(u32 *)(p+0x120)=0;}
-*(u32 *)(p+0x120)=load_battle_motion((u16)((*(u16 *)(*(u8 **)(p+0x118)+0x4c)/10)*10+1),0x5a);
-func_020d4eb8(p);
+void func_0206158c(u8 *actor) {
+    /* Restart motion 90 when the linked actor reaches action state 909 and field 0x6c is clear. */
+    u8 *action = *(u8 **)(actor + BATTLE_ACTOR_ACTION_CONTEXT);
+    u8 *unit = *(u8 **)(actor + BATTLE_ACTOR_UNIT);
+    u8 *linkedActor = **(u8 ***)(action + 0x58);
+    if (*(u32 *)(unit + 0x6c) != 0 || *(u32 *)(*(u8 **)(linkedActor + BATTLE_ACTOR_ACTION_CONTEXT) + BATTLE_ACTION_NEXT_STATE) != 0x38d) return;
+    *(u16 *)(action + BATTLE_ACTION_PHASE) = 0;
+    if (*(u32 *)(actor + BATTLE_SETUP_MOTION)) {
+        func_02026c00(*(u32 *)(actor + BATTLE_SETUP_MOTION));
+        *(u32 *)(actor + BATTLE_SETUP_MOTION) = 0;
+    }
+    *(u32 *)(actor + BATTLE_SETUP_MOTION) = load_battle_motion((u16)((*(u16 *)(*(u8 **)(actor + BATTLE_ACTOR_UNIT) + 0x4c) / 10) * 10 + 1), 0x5a);
+    func_020d4eb8(actor);
 }
 
 /* Apply the queued hit at its animation event, preserve the target's last HP, and finish recovery. */
