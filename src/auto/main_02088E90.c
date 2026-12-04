@@ -271,14 +271,15 @@ void func_0208994c(s32 arg0) {
 }
 
 #pragma opt_common_subs off
-void func_020899e8(s32 arg0) {
- u8 **pp = &data_0216010c;
- s32 zero=0, n=50, v;
- func_020a8810(*(void **)(*pp+0x340),0x18);
- v=arg0+1;
- func_020895a0(9,0x12000,0x86000,n,8,(u16)v,zero,zero,zero);
- func_020a8810(*(void **)(*pp+0x2f0),0x16);
- func_020895a0(8,0x14000,0x98000,n,9,(u16)v,zero,zero,zero);
+void func_020899e8(s32 entryIndex) {
+ /* Display an entry's name and description from message banks eight and nine. */
+ u8 **menuState = &data_0216010c;
+ s32 zero=0, depth=BATTLE_TEXT_DETAIL_DEPTH, messageId;
+ func_020a8810(*(void **)(*menuState+BATTLE_TEXT_NAME_WINDOW),BATTLE_TEXT_ITEM_NAME_COLOR);
+ messageId=entryIndex+1;
+ func_020895a0(BATTLE_TEXT_ITEM_NAME_SLOT,BATTLE_TEXT_NAME_X,BATTLE_TEXT_NAME_Y,depth,BATTLE_TEXT_DETAIL_NAME_BANK,(u16)messageId,zero,zero,zero);
+ func_020a8810(*(void **)(*menuState+BATTLE_TEXT_DESCRIPTION_WINDOW),BATTLE_TEXT_ITEM_DESCRIPTION_COLOR);
+ func_020895a0(BATTLE_TEXT_ITEM_DESCRIPTION_SLOT,BATTLE_TEXT_DESCRIPTION_X,BATTLE_TEXT_DESCRIPTION_Y,depth,BATTLE_TEXT_DETAIL_DESCRIPTION_BANK,(u16)messageId,zero,zero,zero);
 }
 #pragma opt_common_subs reset
 void func_02089a98(void) {
