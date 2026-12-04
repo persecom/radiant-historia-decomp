@@ -206,22 +206,23 @@ void func_02032cac(void) {
     func_02031c60(2, 0x64);
 }
 
-void func_02032cf4(void *arg0) {
-    u8 *node;
-    if (arg0 != NULL) {
-        node = *(u8 **)(data_02160090 + 8);
-        while (node != NULL) {
-            node[0x41] &= 0xfd;
-            if (*(void **)node == arg0) {
-                node[0x41] |= 2;
+/* Mark only the queued actions owned by actor; NULL clears every actor mark. */
+void func_02032cf4(void *actor) {
+    u8 *actionEntry;
+    if (actor != NULL) {
+        actionEntry = *(u8 **)(data_02160090 + BATTLE_ACTION_QUEUE_LIST);
+        while (actionEntry != NULL) {
+            actionEntry[BATTLE_ACTION_MARK_FLAGS] &= BATTLE_ACTION_ACTOR_MARK_CLEAR;
+            if (*(void **)actionEntry == actor) {
+                actionEntry[BATTLE_ACTION_MARK_FLAGS] |= BATTLE_ACTION_ACTOR_MARK;
             }
-            node = *(u8 **)(node + 0x1c);
+            actionEntry = *(u8 **)(actionEntry + BATTLE_ACTION_QUEUE_NEXT);
         }
     } else {
-        node = *(u8 **)(data_02160090 + 8);
-        while (node != NULL) {
-            node[0x41] &= 0xfd;
-            node = *(u8 **)(node + 0x1c);
+        actionEntry = *(u8 **)(data_02160090 + BATTLE_ACTION_QUEUE_LIST);
+        while (actionEntry != NULL) {
+            actionEntry[BATTLE_ACTION_MARK_FLAGS] &= BATTLE_ACTION_ACTOR_MARK_CLEAR;
+            actionEntry = *(u8 **)(actionEntry + BATTLE_ACTION_QUEUE_NEXT);
         }
     }
 }
