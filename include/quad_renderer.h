@@ -216,6 +216,13 @@ enum BattleCellHighlightRenderConstant {
     BATTLE_CELL_BASE_COLOR = 0x7fea
 };
 
+/* An owned group stores a contiguous array of child records linked to its parent. */
+enum QuadChildGroupLayout {
+    QUAD_CHILD_GROUP_COUNT = 0x5c,
+    QUAD_CHILD_GROUP_RECORDS = 0x60,
+    QUAD_CHILD_RECORD_SIZE = 0x54
+};
+
 /* Owned polygon group and material array released with a quad-renderer task. */
 enum QuadRendererResourceLayout {
     QUAD_RENDERER_POLYGON_GROUP = 0x20,
