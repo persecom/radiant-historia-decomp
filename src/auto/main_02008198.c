@@ -271,24 +271,25 @@ void func_02008568(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
     }
 }
 
-void func_020085ec(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
-    if (arg3 == 0) {
+/* Set up a 32-bit DMA copy and wait for the channel before and after programming it. */
+void func_020085ec(u32 dmaChannel, u32 sourceAddress, u32 destinationAddress, u32 byteCount, u32 startImmediately) {
+    if (byteCount == 0) {
         return;
     }
-    func_02008ab4(arg0, arg1, arg3, 0);
+    func_02008ab4(dmaChannel, sourceAddress, byteCount, 0);
     {
-        volatile u32 *reg = (volatile u32 *)(0x04000000 + 0xb0 + ((arg0 * 3) + 2) * 4);
-        while (*reg & 0x80000000) {
+        volatile u32 *controlRegister = (volatile u32 *)(0x04000000 + 0xb0 + ((dmaChannel * 3) + 2) * 4);
+        while (*controlRegister & DMA_CONTROL_ENABLE_BUSY) {
         }
         {
-            u32 cnt = arg3 >> 2;
-            if (arg4 != 0) {
-                func_01ff845c(arg0, (const void *)arg1, (void *)arg2, 0x84000000 | cnt, 2);
+            u32 wordCount = byteCount >> 2;
+            if (startImmediately != 0) {
+                func_01ff845c(dmaChannel, (const void *)sourceAddress, (void *)destinationAddress, DMA_COPY32_ENABLED_CONTROL | wordCount, DMA_SETUP_READBACK);
             } else {
-                func_01ff845c(arg0, (const void *)arg1, (void *)arg2, 0x04000000 | cnt, 6);
+                func_01ff845c(dmaChannel, (const void *)sourceAddress, (void *)destinationAddress, DMA_COPY32_CONTROL | wordCount, DMA_SETUP_READBACK | DMA_SETUP_KEEP_CHANNEL_0);
             }
         }
-        while (*reg & 0x80000000) {
+        while (*controlRegister & DMA_CONTROL_ENABLE_BUSY) {
         }
     }
 }
