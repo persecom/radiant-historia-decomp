@@ -202,29 +202,30 @@ BOOL func_021156bc(u16 arg0, void *arg1) {
     return func_021157d0(arg0, 0xff, arg1, 1, NULL) == 0;
 }
 
-s32 func_021156ec(void *arg0, u32 arg1, void *arg2, s32 arg3, void **arg4) {
-    u8 *p = func_02114f80(arg0);
-    s32 ret;
-    void *val;
-    if (p == NULL) {
-        return 2;
+/* Resolve a resource's group dependencies, then load or retrieve the resource itself. */
+s32 func_021156ec(void *resourceId, u32 loadFlags, void *loadContext, s32 cacheResource, void **outResource) {
+    u8 *entry = func_02114f80(resourceId);
+    s32 result;
+    void *resource;
+    if (entry == NULL) {
+        return RESOURCE_LOAD_ENTRY_MISSING;
     }
-    ret = func_021157d0(*(u16 *)(p + 4), arg1, arg2, arg3, NULL);
-    if (ret != 0) {
-        return ret;
+    result = func_021157d0(*(u16 *)(entry + RESOURCE_ENTRY_GROUP_ID), loadFlags, loadContext, cacheResource, NULL);
+    if (result != 0) {
+        return result;
     }
-    if ((arg1 & 1) != 0) {
-        val = func_02115a38(*(void **)p, arg2, arg3);
-        if (val == NULL) {
-            return 6;
+    if ((loadFlags & RESOURCE_LOAD_SELF) != 0) {
+        resource = func_02115a38(*(void **)entry, loadContext, cacheResource);
+        if (resource == NULL) {
+            return RESOURCE_LOAD_SELF_FAILED;
         }
     } else {
-        val = func_02115264(*(void **)p);
+        resource = func_02115264(*(void **)entry);
     }
-    if (arg4 != NULL) {
-        *arg4 = val;
+    if (outResource != NULL) {
+        *outResource = resource;
     }
-    return 0;
+    return RESOURCE_LOAD_OK;
 }
 
 s32 func_02115770(void *arg0, u32 arg1, void *arg2, s32 arg3, void **arg4) {
