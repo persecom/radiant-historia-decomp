@@ -147,6 +147,12 @@ enum UiListRowLayout {
     UI_LIST_ENTRY_FLAGS = 6, UI_LIST_ENTRY_DISABLED = 1,
     UI_LIST_ROW_LABEL_ID = 0x4c
 };
+/* Geometry command buffering state; word zero of each buffer is its used count. */
+enum GeometryCommandBufferLayout {
+    GX_COMMAND_BUFFER = 0, GX_COMMAND_DMA_BUSY = 4,
+    GX_COMMAND_DMA_ASYNC = 8, GX_COMMAND_BUFFER_WORDS = 0xc0,
+    GX_COMMAND_FIFO = 0x04000400
+};
 /* Texture SRT animation dictionaries contain five flag/value track pairs. */
 enum TextureSrtAnimationLayout {
     TEXTURE_SRT_DICT = 8,
