@@ -135,4 +135,9 @@ enum ShopSlidingModelLayout {
     SHOP_SLIDE_STEP = 4, SHOP_SLIDE_LIMIT = 128, SHOP_SCREEN_WIDTH = 256,
     SHOP_SLIDE_MODEL_FLAGS = 4, SHOP_SLIDE_MODEL_X = 0x14
 };
+/* Owned sliding-model records in the shop object manager. */
+enum ShopObjectManagerLayout {
+    SHOP_OBJECT_MANAGER_SLIDE_0 = 12,
+    SHOP_OBJECT_MANAGER_SLIDE_1 = 16
+};
 #endif
