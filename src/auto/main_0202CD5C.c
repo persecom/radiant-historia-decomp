@@ -1,5 +1,6 @@
 /* 7 functions from 0x0202CD5C to 0x0202DD04 (main), found by ds-decomp. */
 #include "common.h"
+#include "battle_grid_placement.h"
 
 extern s8 func_0202c658(void *);
 extern s32 func_0202c820(u8);
@@ -352,62 +353,60 @@ s32 battle_grid_cell_conflict(s8 arg0, s16 arg1) {
     return 0;
 }
 
-void func_0202d998(void *arg0, void *arg1, u16 arg2) {
-    struct {
-        u8 pad[0x38];
-        s8 grid[9];
-    } *s0 = arg0;
-    u8 *p1 = (u8 *)arg1;
+/* Reserve an empty footprint and record its anchor cell on the unit. */
+void func_0202d998(void *gridState, void *unitPlacement, u16 cell) {
+    BattlePlacementGrid *placement = gridState;
+    u8 *unit = (u8 *)unitPlacement;
 
-    if (s0->grid[arg2] != -1) {
+    if (placement->grid[cell] != BATTLE_PLACEMENT_EMPTY) {
         return;
     }
-    switch (*(s8 *)(p1 + 1)) {
-        case 0:
-            s0->grid[arg2] = 1;
-            *(s8 *)(p1 + 2) = arg2;
-            *(s8 *)(p1 + 3) = -1;
+    switch (*(s8 *)(unit + 1)) {
+        case BATTLE_PLACEMENT_SINGLE:
+            placement->grid[cell] = 1;
+            *(s8 *)(unit + 2) = cell;
+            *(s8 *)(unit + 3) = -1;
             break;
-        case 1:
-            if (arg2 == 2 || arg2 == 5 || arg2 == 8) {
+        case BATTLE_PLACEMENT_HORIZONTAL:
+            if (cell == 2 || cell == 5 || cell == 8) {
                 return;
             }
-            if (s0->grid[arg2 + 1] != -1) {
+            if (placement->grid[cell + 1] != BATTLE_PLACEMENT_EMPTY) {
                 return;
             }
-            s0->grid[arg2 + 1] = 1;
-            s0->grid[arg2] = 1;
-            *(s8 *)(p1 + 2) = arg2;
-            *(s8 *)(p1 + 3) = -1;
+            placement->grid[cell + 1] = 1;
+            placement->grid[cell] = 1;
+            *(s8 *)(unit + 2) = cell;
+            *(s8 *)(unit + 3) = -1;
             break;
-        case 2:
-            if (arg2 < 3 || arg2 > 8) {
+        case BATTLE_PLACEMENT_VERTICAL:
+            if (cell < 3 || cell > 8) {
                 return;
             }
-            if (s0->grid[arg2 - 3] != -1) {
+            if (placement->grid[cell - 3] != BATTLE_PLACEMENT_EMPTY) {
                 return;
             }
-            s0->grid[arg2 - 3] = 1;
-            s0->grid[arg2] = 1;
-            *(s8 *)(p1 + 2) = arg2;
-            *(s8 *)(p1 + 3) = -1;
+            placement->grid[cell - 3] = 1;
+            placement->grid[cell] = 1;
+            *(s8 *)(unit + 2) = cell;
+            *(s8 *)(unit + 3) = -1;
             break;
-        case 3:
-            if (arg2 == 3 || arg2 == 4 || arg2 == 6 || arg2 == 7) {
-                if (s0->grid[arg2 + 1] != -1 ||
-                    s0->grid[arg2 - 3] != -1 ||
-                    s0->grid[arg2 - 2] != -1) {
+        case BATTLE_PLACEMENT_SQUARE:
+            if (cell == 3 || cell == 4 || cell == 6 || cell == 7) {
+                if (placement->grid[cell + 1] != BATTLE_PLACEMENT_EMPTY ||
+                    placement->grid[cell - 3] != BATTLE_PLACEMENT_EMPTY ||
+                    placement->grid[cell - 2] != BATTLE_PLACEMENT_EMPTY) {
                     return;
                 }
-                s0->grid[arg2 - 3] = 1;
-                s0->grid[arg2 - 2] = 1;
-                s0->grid[arg2 + 1] = 1;
-                s0->grid[arg2] = 1;
-                *(s8 *)(p1 + 2) = arg2;
-                *(s8 *)(p1 + 3) = -1;
+                placement->grid[cell - 3] = 1;
+                placement->grid[cell - 2] = 1;
+                placement->grid[cell + 1] = 1;
+                placement->grid[cell] = 1;
+                *(s8 *)(unit + 2) = cell;
+                *(s8 *)(unit + 3) = -1;
             }
             break;
-        case 4:
+        case BATTLE_PLACEMENT_NONE:
             break;
     }
 }
