@@ -175,30 +175,31 @@ return (s32)obj;
 return 0;
 }
 
-void func_020d5fd0(Struct020d5fd0 *arg0) {
+/* Discard queued motion commands while the next command creates an effect. */
+void func_020d5fd0(BattleMotionQueueOwner *actor) {
     s32 one = 1;
     s32 zero = 0;
-    s32 flag;
-    void *node;
+    s32 skippedCommand;
+    void *command;
 
     do {
-        flag = zero;
-        node = func_02026c60(arg0->unk_120, one);
-        if (node != NULL) {
-            switch (*(u16 *)node) {
-            case 6:
-            case 7:
-            case 8:
-            case 0x18:
-                func_02026cac(arg0->unk_120);
-                func_02026c94(arg0->unk_120);
-                flag = one;
+        skippedCommand = zero;
+        command = func_02026c60(actor->motionCommands, one);
+        if (command != NULL) {
+            switch (*(u16 *)command) {
+            case BATTLE_MOTION_SPAWN_OBJECT:
+            case BATTLE_MOTION_SPAWN_EFFECT:
+            case BATTLE_MOTION_COMMAND_08:
+            case BATTLE_MOTION_SPAWN_OBJECT_EXTENDED:
+                func_02026cac(actor->motionCommands);
+                func_02026c94(actor->motionCommands);
+                skippedCommand = one;
                 break;
             default:
                 break;
             }
         }
-    } while (flag != zero);
+    } while (skippedCommand != zero);
 }
 
 void func_020d6048(s32 arg0) {
