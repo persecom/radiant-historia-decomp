@@ -23,4 +23,10 @@ enum ItemDatabaseLoadFlag {
     ITEM_LOAD_WEAPONS = 8, ITEM_LOAD_ARMOR = 0x10,
     ITEM_LOAD_ACCESSORIES = 0x20
 };
+/* Eight intrusive lists share one item database allocation. */
+enum ItemDatabaseLayout {
+    ITEM_DATABASE_ALLOCATION_SIZE = 0x64,
+    ITEM_DATABASE_ALL_LINK = 0xc, ITEM_DATABASE_FIRST_CATEGORY_LINK = 0x18,
+    ITEM_DATABASE_EQUIPMENT_LINK = 0x38, ITEM_DATABASE_COMPACT_LINK = 0x14
+};
 #endif
