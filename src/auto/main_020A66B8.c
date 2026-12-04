@@ -415,23 +415,35 @@ void *func_020a7154(u16 arg0) {
     return NULL;
 }
 
-void func_020a7194(u8 **arg) {
-Unk_020a7194 buf=data_021435a4;
-u8 *p;
-*(volatile u32 *)0x040004a4=0x1f0080;
-*(volatile u32 *)0x04000480=0x7fff;
-p=*arg;
-while(p){
-s16 x,y,size;
-if(*(u16 *)(p+0x30)&1)func_020a3c54(*(u16 *)(p+0x20));else func_020a3bbc(*(u16 *)(p+0x20));
-buf.data[1]=*(s16 *)(p+0x28);buf.data[2]=*(s16 *)(p+0x2a);buf.data[3]=*(s16 *)(p+0x2c);buf.data[4]=*(s16 *)(p+0x2e);
-x=*(s32 *)p; y=*(s32 *)(p+4);
-buf.data[5]=x;buf.data[6]=y;buf.data[7]=*(s32 *)(p+8);
-size=(*(s32 *)(p+0x18)*68)>>12;
-buf.data[8]=size;buf.data[9]=size;
-if(x>-100 && x+size<356 && y>-100 && y+size<292)func_021098ac(&buf);
-p=*(u8 **)(p+0x38);
-}
+void func_020a7194(u8 **spriteList) {
+    /* Draw scaled square sprites whose bounds lie within the expanded viewport. */
+    TexturedQuadCommand quad = data_021435a4;
+    u8 *sprite;
+    *(volatile u32 *)0x040004a4 = 0x1f0080;
+    *(volatile u32 *)0x04000480 = 0x7fff;
+    sprite = *spriteList;
+    while (sprite) {
+        s16 x, y, size;
+        if (*(u16 *)(sprite + UI_SPRITE_FLAGS) & 1)
+            func_020a3c54(*(u16 *)(sprite + UI_SPRITE_TEXTURE));
+        else
+            func_020a3bbc(*(u16 *)(sprite + UI_SPRITE_TEXTURE));
+        quad.data[QUAD_SOURCE_X] = *(s16 *)(sprite + UI_SPRITE_SOURCE_X);
+        quad.data[QUAD_SOURCE_Y] = *(s16 *)(sprite + UI_SPRITE_SOURCE_Y);
+        quad.data[QUAD_SOURCE_WIDTH] = *(s16 *)(sprite + UI_SPRITE_WIDTH);
+        quad.data[QUAD_SOURCE_HEIGHT] = *(s16 *)(sprite + UI_SPRITE_HEIGHT);
+        x = *(s32 *)sprite;
+        y = *(s32 *)(sprite + UI_SPRITE_Y);
+        quad.data[QUAD_X] = x;
+        quad.data[QUAD_Y] = y;
+        quad.data[QUAD_Z] = *(s32 *)(sprite + UI_SPRITE_Z);
+        size = (*(s32 *)(sprite + UI_SPRITE_SCALE_X) * UI_SQUARE_SPRITE_SIZE) >> 12;
+        quad.data[QUAD_WIDTH] = size;
+        quad.data[QUAD_HEIGHT] = size;
+        if (x > -UI_SQUARE_SPRITE_CULL_MARGIN && x + size < UI_SQUARE_SPRITE_CULL_RIGHT && y > -UI_SQUARE_SPRITE_CULL_MARGIN && y + size < UI_SQUARE_SPRITE_CULL_BOTTOM)
+            func_021098ac(&quad);
+        sprite = *(u8 **)(sprite + UI_SPRITE_NEXT);
+    }
 }
 
 /* Draw each textured quad with its position offsets and fixed-point scale. */
