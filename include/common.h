@@ -2,6 +2,15 @@
  * in new headers next to it. */
 #ifndef COMMON_H
 #define COMMON_H
+/* DMA fill32: fixed source, 32-bit units, optional IRQ and immediate enable. */
+#define DMA_FILL32_CONTROL 0x05000000
+#define DMA_FILL32_IRQ_CONTROL 0x45000000
+#define DMA_FILL32_ENABLED_CONTROL 0x85000000
+#define DMA_FILL32_ENABLED_IRQ_CONTROL 0xc5000000
+enum DmaFillSetupFlag {
+    DMA_SETUP_FILL32 = 0x10,
+    DMA_SETUP_FILL32_KEEP_CHANNEL0 = 0x14
+};
 /* NitroSDK arena heaps use doubly linked free/allocated cells and 32-byte allocation alignment. */
 enum ArenaHeapLayout {
     ARENA_HEAP_CURRENT = 0, ARENA_HEAP_DESCRIPTORS = 0x10,
