@@ -579,7 +579,8 @@ done:
     *(u32 *)((u8 *)&data_0216267c + 4) = (clippedCount > 0x18);
 }
 
-void* func_0210c518(u32 size, s32 arg1)
+/* Allocate aligned memory from the game heap, taking its lock when enabled. */
+void* func_0210c518(u32 size, s32 alignment)
 {
     extern u8 data_02162684;
     extern u16 data_02162688;
@@ -592,24 +593,24 @@ void* func_0210c518(u32 size, s32 arg1)
     extern void* func_02117008(void*, u32, s32);
     extern void func_021091b4(void);
 
-    void* ptr;
-    u32 irq;
+    void* memory;
+    u32 interruptState;
 
     if (data_02162684 != 0) {
-        irq = func_02008128();
+        interruptState = func_02008128();
         func_02006afc(&data_02162688);
     }
 
-    ptr = func_02117008(data_02162638, size, arg1);
+    memory = func_02117008(data_02162638, size, alignment);
 
     if (data_02162684 != 0) {
         func_02006b4c(&data_02162688);
-        func_0200813c(irq);
+        func_0200813c(interruptState);
     }
 
     func_021091b4();
 
-    return ptr;
+    return memory;
 }
 
 void* func_0210c594(u32 size, s32 arg1)
