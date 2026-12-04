@@ -203,39 +203,38 @@ end:
 }
 #pragma pop
 extern u8 *data_0216009c;
+/* Select the camera mode from the last field rectangle containing the player. */
 void func_02043b28(void) {
-    u32 val = 9;
-    u8 *pos = *(u8 **)(*(u8 **)(data_021600a8 + 4) + 0x68);
-    u8 *node = *(u8 **)(gFieldMgr + 0x94);
-
-    if (node != NULL) {
-        s32 x, z;
-        z = *(s32 *)(pos + 8);
-        x = *(s32 *)(pos + 0);
-        while (node != NULL) {
-            s32 hit;
-            if (x >= *(s32 *)(node + 0) && x <= *(s32 *)(node + 8) &&
-                z >= *(s32 *)(node + 4) && z <= *(s32 *)(node + 0xc)) {
-                hit = 1;
+    u32 regionType = 9;
+    u8 *playerPosition = *(u8 **)(*(u8 **)(data_021600a8 + 4) + 0x68);
+    u8 *region = *(u8 **)(gFieldMgr + 0x94);
+    if (region != NULL) {
+        s32 playerX, playerZ;
+        playerZ = *(s32 *)(playerPosition + 8);
+        playerX = *(s32 *)(playerPosition + 0);
+        while (region != NULL) {
+            s32 containsPlayer;
+            if (playerX >= *(s32 *)(region + 0) && playerX <= *(s32 *)(region + 8) &&
+                playerZ >= *(s32 *)(region + 4) && playerZ <= *(s32 *)(region + 0xc)) {
+                containsPlayer = 1;
             } else {
-                hit = 0;
+                containsPlayer = 0;
             }
-            if (hit != 0) {
-                val = *(u8 *)(node + 0x10);
+            if (containsPlayer != 0) {
+                regionType = *(u8 *)(region + 0x10);
             }
-            node = *(u8 **)(node + 0x18);
+            region = *(u8 **)(region + 0x18);
         }
     }
-
-    if (val == 9) {
+    if (regionType == 9) {
         *(u16 *)(data_0216009c + 0x60) = 0;
         return;
     }
-    if (val == 1 || val == 3) {
+    if (regionType == 1 || regionType == 3) {
         *(u16 *)(data_0216009c + 0x60) = 5;
         return;
     }
-    if (val == 2 || val == 4) {
+    if (regionType == 2 || regionType == 4) {
         *(u16 *)(data_0216009c + 0x60) = 6;
     }
 }
