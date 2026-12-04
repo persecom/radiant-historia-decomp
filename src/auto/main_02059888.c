@@ -1,6 +1,7 @@
 /* 6 functions from 0x02059888 to 0x0205A83C (main), found by ds-decomp. */
 #include "common.h"
 #include "scene_skip_fade.h"
+#include "actor_motion.h"
 extern u16 data_021626aa[];
 extern u8 *data_021600b0;
 extern s32 func_020595c0(void *,void *);
@@ -219,21 +220,22 @@ return 1;
 }
 
 void func_0205a3cc(void) {
-    u8 *p = *(u8 **)(data_021600ac + 0x68);
-    s32 vec2[3];
-    s32 vec1[3];
+    /* Start the player's sixty-frame exit motion, reset its timer and face the player backward. */
+    u8 *player = *(u8 **)(data_021600ac + ACTOR_WORLD_PLAYER);
+    s32 trackEnd[3];
+    s32 trackStart[3];
 
-    vec1[0] = 0xd3;
-    vec1[1] = 0xa;
-    vec1[2] = 0xc1;
-    vec2[0] = 0xdd;
-    vec2[1] = -0xa;
-    vec2[2] = 0x33;
-    func_020bf344(func_020bf308(0), vec1, vec2, 0x3c);
-    func_020bed54(8, 1);
-    *(s32 *)(func_020becfc() + 0x100) = 0;
-    *(u16 *)(p + 0x92) = 0x8000;
-    func_020477dc(p, 0, 0);
+    trackStart[0] = 0xd3;
+    trackStart[1] = 0xa;
+    trackStart[2] = 0xc1;
+    trackEnd[0] = 0xdd;
+    trackEnd[1] = -0xa;
+    trackEnd[2] = 0x33;
+    func_020bf344(func_020bf308(0), trackStart, trackEnd, SCENE_EXIT_MOTION_FRAMES);
+    func_020bed54(SCENE_MOTION_ACTIVE, 1);
+    *(s32 *)(func_020becfc() + SCENE_FRAME_OFFSET) = 0;
+    *(u16 *)(player + ACTOR_HEADING) = SCENE_EXIT_ACTOR_HEADING;
+    func_020477dc(player, 0, 0);
 }
 
 /* Advance scene motion and fade, accepting button or touch input to skip. */
