@@ -263,6 +263,7 @@ void func_020bac70(u8 arg0) {
     data_021601f0 = arg0;
 }
 
+/* Run the menu screen between brightness fades, waiting for its completion flag. */
 s32 func_020bac80(void) {
     data_02162868 = 1;
     data_0216bf84 = 0;
@@ -273,8 +274,8 @@ s32 func_020bac80(void) {
     func_0210968c(3, 0, 30);
     func_02109790(3);
     for (;;) {
-        u8 *obj = *(u8 **)((u8 *)&data_021601f0 + 4);
-        if (*(u32 *)(obj + 0x48) != 0) {
+        u8 *controller = *(u8 **)((u8 *)&data_021601f0 + 4);
+        if (*(u32 *)(controller + MENU_SCREEN_FLAGS) != 0) {
             break;
         }
         func_0210dc88();
