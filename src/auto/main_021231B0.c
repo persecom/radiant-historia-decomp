@@ -1,5 +1,6 @@
 /* 20 functions from 0x021231B0 to 0x021241A4 (main), found by ds-decomp. */
 #include "common.h"
+#include "joint_matrix_commands.h"
 extern s32 data_02171264[], data_02171268[], data_0217126c[];
 extern void func_02008e38(const void *, void *, u32);
 static inline void ScalePair_02123da4(s32 scale, u32 *a, u32 *b) {
@@ -74,29 +75,30 @@ void func_02123278(u32 *arg0, u32 *arg1, s32 arg2, u32 arg3) {
     arg0[0] |= 0x18;
 }
 
-void func_021232b4(u8 *arg0) {
-    u32 flags = *(u32 *)arg0;
-    s32 sendTrans = 0;
-    if (!(flags & 4)) {
-        sendTrans = 1;
+/* Emit the joint transform, applying scale compensation before rotation when requested. */
+void func_021232b4(u8 *result) {
+    u32 flags = *(u32 *)result;
+    s32 translationPending = 0;
+    if (!(flags & JOINT_TRANSLATION_ZERO)) {
+        translationPending = 1;
     }
-    if ((flags & 0x20) && !(flags & 8)) {
-        if (sendTrans) {
-            func_021205ec(0x1c, arg0 + 0x4c, 3);
-            sendTrans = 0;
+    if ((flags & JOINT_SCALE_COMPENSATION) && !(flags & JOINT_SCALE_EX0_ONE)) {
+        if (translationPending) {
+            func_021205ec(JOINT_MTX_TRANSLATE, result + JOINT_RESULT_TRANSLATION, 3);
+            translationPending = 0;
         }
-        func_021205ec(0x1b, arg0 + 0x10, 3);
+        func_021205ec(JOINT_MTX_SCALE, result + JOINT_RESULT_SCALE_EX0, 3);
     }
-    if (!(*(u32 *)arg0 & 2)) {
-        if (sendTrans) {
-            func_021205ec(0x19, arg0 + 0x28, 0xc);
+    if (!(*(u32 *)result & JOINT_ROTATION_IDENTITY)) {
+        if (translationPending) {
+            func_021205ec(JOINT_MTX_MULT_4X3, result + JOINT_RESULT_ROTATION, 0xc);
         } else {
-            func_021205ec(0x1a, arg0 + 0x28, 9);
+            func_021205ec(JOINT_MTX_MULT_3X3, result + JOINT_RESULT_ROTATION, 9);
         }
-    } else if (sendTrans) {
-        func_021205ec(0x1c, arg0 + 0x4c, 3);
+    } else if (translationPending) {
+        func_021205ec(JOINT_MTX_TRANSLATE, result + JOINT_RESULT_TRANSLATION, 3);
     }
-    if (!(*(u32 *)arg0 & 1)) {
-        func_021205ec(0x1b, arg0 + 4, 3);
+    if (!(*(u32 *)result & JOINT_SCALE_ONE)) {
+        func_021205ec(JOINT_MTX_SCALE, result + JOINT_RESULT_SCALE, 3);
     }
 }
