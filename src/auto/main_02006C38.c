@@ -292,43 +292,44 @@ void *func_02007250(void *arg0, void *arg1) {
     return arg0;
 }
 
-void *func_02007278(void *arg0, void *arg1) {
-    u8 *p = NULL;
-    u8 *cur = (u8 *)arg0;
-    u32 x;
-    u32 *psz;
+void *func_02007278(void *head, void *releasedCell) {
+    u8 *previous = NULL;
+    u8 *next = (u8 *)head;
+    u32 cellSize;
+    u32 *previousSize;
 
-    if (arg0 != NULL) {
+    /* Insert a released heap cell by address and coalesce adjacent free cells. */
+    if (head != NULL) {
         while (1) {
-            if ((u32)arg1 <= (u32)cur) break;
-            p = cur;
-            cur = *(u8 **)(cur + 4);
-            if (cur == NULL) break;
+            if ((u32)releasedCell <= (u32)next) break;
+            previous = next;
+            next = *(u8 **)(next + ARENA_HEAP_CELL_NEXT);
+            if (next == NULL) break;
         }
     }
-    *(u8 **)arg1 = p;
-    *(u8 **)((u8 *)arg1 + 4) = cur;
-    if (cur != NULL) {
-        *(u8 **)cur = arg1;
-        x = *(u32 *)((u8 *)arg1 + 8);
-        if ((u8 *)arg1 + x == cur) {
-            x += *(u32 *)(cur + 8);
-            *(u32 *)((u8 *)arg1 + 8) = x;
-            cur = *(u8 **)(cur + 4);
-            *(u8 **)((u8 *)arg1 + 4) = cur;
-            if (cur != NULL) *(u8 **)cur = arg1;
+    *(u8 **)releasedCell = previous;
+    *(u8 **)((u8 *)releasedCell + ARENA_HEAP_CELL_NEXT) = next;
+    if (next != NULL) {
+        *(u8 **)next = releasedCell;
+        cellSize = *(u32 *)((u8 *)releasedCell + ARENA_HEAP_CELL_SIZE);
+        if ((u8 *)releasedCell + cellSize == next) {
+            cellSize += *(u32 *)(next + ARENA_HEAP_CELL_SIZE);
+            *(u32 *)((u8 *)releasedCell + ARENA_HEAP_CELL_SIZE) = cellSize;
+            next = *(u8 **)(next + ARENA_HEAP_CELL_NEXT);
+            *(u8 **)((u8 *)releasedCell + ARENA_HEAP_CELL_NEXT) = next;
+            if (next != NULL) *(u8 **)next = releasedCell;
         }
     }
-    if (p == NULL) goto ret_new;
-    *(u8 **)(p + 4) = arg1;
-    psz = (u32 *)(p + 8);
-    if ((u8 *)p + *psz != arg1) return arg0;
-    *psz = *psz + *(u32 *)((u8 *)arg1 + 8);
-    *(u8 **)(p + 4) = cur;
-    if (cur != NULL) *(u8 **)cur = p;
-    return arg0;
+    if (previous == NULL) goto ret_new;
+    *(u8 **)(previous + ARENA_HEAP_CELL_NEXT) = releasedCell;
+    previousSize = (u32 *)(previous + ARENA_HEAP_CELL_SIZE);
+    if ((u8 *)previous + *previousSize != releasedCell) return head;
+    *previousSize = *previousSize + *(u32 *)((u8 *)releasedCell + ARENA_HEAP_CELL_SIZE);
+    *(u8 **)(previous + ARENA_HEAP_CELL_NEXT) = next;
+    if (next != NULL) *(u8 **)next = previous;
+    return head;
 ret_new:
-    return arg1;
+    return releasedCell;
 }
 
 /* Allocate the first fitting heap cell, splitting usable free space while interrupts are disabled. */
