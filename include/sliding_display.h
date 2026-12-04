@@ -9,6 +9,10 @@ typedef DisplayPieceTemplateSet Buf220_020a4c98;
 enum { DISPLAY_PIECE_COUNT = 10, DISPLAY_PIECE_TEMPLATE_WORDS = 11,
        DISPLAY_PIECE_BYTES = 0x20, DISPLAY_PIECE_LINK_OFFSET = 0x18,
        DISPLAY_STATE_BYTES = 0x58, DISPLAY_SLIDE_OFFSET = 0x3c };
+/* The companion screen transition starts idle and owns a 20-byte state block. */
+enum DisplayTransitionConstant {
+    DISPLAY_TRANSITION_STATE_BYTES = 0x14, DISPLAY_TRANSITION_IDLE = 8
+};
 /* Linked draw records share texture selection and quad geometry. */
 enum DisplayDrawRecordOffset {
     DISPLAY_DRAW_TEXTURE = 2, DISPLAY_DRAW_SOURCE_X = 4,
