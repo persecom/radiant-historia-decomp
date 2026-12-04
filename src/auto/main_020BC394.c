@@ -111,44 +111,45 @@ void func_020bc794(void) {
 }
 
 extern void linked_list_remove(void *, void *);
+/* Unlink and free every loaded item record, then release the item list manager. */
 void func_020bc844(void) {
-    u8 *node;
-    u8 *next;
+    u8 *item;
+    u8 *nextItem;
 
     if (data_021601f8.unk00 == NULL) {
         return;
     }
-    node = *(u8 **)((u8 *)data_021601f8.unk00 + 4);
-    while (node != NULL) {
-        next = *(u8 **)(node + 0x10);
-        switch (node[6]) {
-        case 0:
-            linked_list_remove((u8 *)data_021601f8.unk00 + 0x10, node);
+    item = *(u8 **)((u8 *)data_021601f8.unk00 + 4);
+    while (item != NULL) {
+        nextItem = *(u8 **)(item + 0x10);
+        switch (item[ITEM_RECORD_CATEGORY]) {
+        case ITEM_CATEGORY_IDS_001_051:
+            linked_list_remove((u8 *)data_021601f8.unk00 + ITEM_LIST_IDS_001_051, item);
             break;
-        case 1:
-            linked_list_remove((u8 *)data_021601f8.unk00 + 0x1c, node);
+        case ITEM_CATEGORY_IDS_101_200:
+            linked_list_remove((u8 *)data_021601f8.unk00 + ITEM_LIST_IDS_101_200, item);
             break;
-        case 2:
-            linked_list_remove((u8 *)data_021601f8.unk00 + 0x28, node);
+        case ITEM_CATEGORY_IDS_201_271:
+            linked_list_remove((u8 *)data_021601f8.unk00 + ITEM_LIST_IDS_201_271, item);
             break;
-        case 3:
-            linked_list_remove((u8 *)data_021601f8.unk00 + 0x34, node);
+        case ITEM_CATEGORY_IDS_301_425:
+            linked_list_remove((u8 *)data_021601f8.unk00 + ITEM_LIST_IDS_301_425, item);
             break;
-        case 4:
-            linked_list_remove((u8 *)data_021601f8.unk00 + 0x40, node);
+        case ITEM_CATEGORY_IDS_520_620:
+            linked_list_remove((u8 *)data_021601f8.unk00 + ITEM_LIST_IDS_520_620, item);
             break;
-        case 5:
-            linked_list_remove((u8 *)data_021601f8.unk00 + 0x4c, node);
+        case ITEM_CATEGORY_IDS_701_798:
+            linked_list_remove((u8 *)data_021601f8.unk00 + ITEM_LIST_IDS_701_798, item);
             break;
-        case 6:
-            linked_list_remove((u8 *)data_021601f8.unk00 + 0x58, node);
+        case ITEM_CATEGORY_IDS_801_900:
+            linked_list_remove((u8 *)data_021601f8.unk00 + ITEM_LIST_IDS_801_900, item);
             break;
         }
-        linked_list_remove((u8 *)data_021601f8.unk00 + 4, node);
-        if (node != NULL) {
-            func_0210c5dc(node);
+        linked_list_remove((u8 *)data_021601f8.unk00 + 4, item);
+        if (item != NULL) {
+            func_0210c5dc(item);
         }
-        node = next;
+        item = nextItem;
     }
     if (data_021601f8.unk00 != NULL) {
         func_0210c5dc(data_021601f8.unk00);
