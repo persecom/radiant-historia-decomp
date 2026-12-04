@@ -94,29 +94,30 @@ s32 func_0200b9c8(u8 *arg0, FSFileID arg1) {
     return ret;
 }
 
-s32 func_0200ba20(void *arg0, void *arg1, s32 arg2) {
-    u8 *file = (u8 *)arg0;
-    s32 ret = 0;
-    u8 path[0x118];
-    u32 sp4[3];
-    u32 sp0 = 0;
-    void *arc;
+/* Resolve a path and synchronously open it through the archive's path-open command. */
+s32 func_0200ba20(void *fileHandle, void *pathName, s32 openMode) {
+    u8 *file = (u8 *)fileHandle;
+    s32 success = 0;
+    u8 normalizedPath[FS_OPEN_PATH_BUFFER_BYTES];
+    u32 openArguments[3];
+    u32 directoryId = 0;
+    void *archive;
 
-    arc = func_0200b2ac((const char *)arg1, &sp0, path);
-    if (arc != NULL) {
+    archive = func_0200b2ac((const char *)pathName, &directoryId, normalizedPath);
+    if (archive != NULL) {
         func_0200b888(file);
-        *(void **)(file + 0x10) = sp4;
-        *(void **)(file + 8) = arc;
-        sp4[0] = sp0;
-        sp4[1] = (u32)path;
-        sp4[2] = arg2;
-        if (func_0200afb4(file, 0xd, 1) != 0) {
-            ret = 1;
+        *(void **)(file + FS_FILE_ARGUMENTS_OFFSET) = openArguments;
+        *(void **)(file + FS_FILE_ARCHIVE_OFFSET) = archive;
+        openArguments[0] = directoryId;
+        openArguments[1] = (u32)normalizedPath;
+        openArguments[2] = openMode;
+        if (func_0200afb4(file, FS_COMMAND_OPEN_PATH, 1) != 0) {
+            success = 1;
         } else {
-            *(void **)(file + 8) = NULL;
+            *(void **)(file + FS_FILE_ARCHIVE_OFFSET) = NULL;
         }
     }
-    return ret;
+    return success;
 }
 
 s32 func_0200baa4(u8 *arg0) {
