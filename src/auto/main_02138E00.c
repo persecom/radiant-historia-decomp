@@ -398,28 +398,29 @@ void func_02139784(u8 *arg0) {
 }
 
 extern void func_02126d40(void *);
-void func_02139804(void *arg0) {
-    u8 *self = (u8 *)arg0;
-    s32 i;
-    if (*(s32 *)(self + 0x68) == 1 || *(s32 *)(self + 0xdc) == 1) {
+/* Advance active sound-slot fades once the current player is ready. */
+void func_02139804(void *soundObject) {
+    u8 *sound = (u8 *)soundObject;
+    s32 slotIndex;
+    if (*(s32 *)(sound + ACS_SOUND_STOP_MODE) == 1 || *(s32 *)(sound + ACS_SOUND_UNK_DC) == 1) {
         return;
     }
-    if (*(s32 *)(self + 0x6c) == 1) {
-        if (func_02126c88(*(void **)(self + *(s32 *)(self + 0x10) * 0xc + 0x20)) != 1) {
-            void *p = *(void **)(self + 8);
-            if (((s32 (*)(void *))(*(void **)(*(u8 **)p + 0x2c)))(p) != 2) {
+    if (*(s32 *)(sound + ACS_SOUND_PLAYING) == 1) {
+        if (func_02126c88(*(void **)(sound + *(s32 *)(sound + ACS_SOUND_CURRENT_SLOT) * ACS_SOUND_SLOT_BYTES + ACS_SOUND_SLOTS + ACS_SOUND_SLOT_FADER)) != AUDIO_GAIN_WAITING) {
+            void *player = *(void **)(sound + ACS_SOUND_CURRENT_PLAYER);
+            if (((s32 (*)(void *))(*(void **)(*(u8 **)player + ACS_SOUND_PLAYER_STATE_METHOD)))(player) != ACS_SOUND_PLAYER_READY) {
                 return;
             }
-            func_0213999c(self, self + 0x18 + *(s32 *)(self + 0x10) * 0xc);
-            p = *(void **)(self + 8);
-            ((void (*)(void *, s32))(*(void **)(*(u8 **)p + 0x24)))(p, 0);
-            *(s32 *)(self + 0x6c) = 0;
+            func_0213999c(sound, sound + ACS_SOUND_SLOTS + *(s32 *)(sound + ACS_SOUND_CURRENT_SLOT) * ACS_SOUND_SLOT_BYTES);
+            player = *(void **)(sound + ACS_SOUND_CURRENT_PLAYER);
+            ((void (*)(void *, s32))(*(void **)(*(u8 **)player + ACS_SOUND_PLAYER_PLAY_METHOD)))(player, 0);
+            *(s32 *)(sound + ACS_SOUND_PLAYING) = 0;
         }
     }
-    for (i = 0; i < *(s32 *)(self + 0xa8); i++) {
-        u8 *entry = self + i * 0xc;
-        if (*(s8 *)(entry + 0x1c) != 0) {
-            func_02126d40(*(void **)(entry + 0x20));
+    for (slotIndex = 0; slotIndex < *(s32 *)(sound + ACS_SOUND_SLOT_COUNT); slotIndex++) {
+        u8 *slotBase = sound + slotIndex * ACS_SOUND_SLOT_BYTES;
+        if (*(s8 *)(slotBase + ACS_SOUND_SLOTS + ACS_SOUND_SLOT_STATE) != 0) {
+            func_02126d40(*(void **)(slotBase + ACS_SOUND_SLOTS + ACS_SOUND_SLOT_FADER));
         }
     }
 }
