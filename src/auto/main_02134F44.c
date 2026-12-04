@@ -337,18 +337,19 @@ func_021147e8(arg0+0x34, arg1, arg2);
 }
 
 #pragma opt_common_subs off
-void func_021359e4(u8 *arg0) {
-    s32 i;
-    u16 a;
-    u16 b;
-    func_0211470c(arg0 + 0x34);
-    for (i = 0; i < *(s8 *)(arg0 + 2); i++) {
-        u16 v = *(u16 *)(*(void **)(arg0 + i * 4 + 0x20));
-        if ((v & 8) == 0) return;
-        *(u16 *)(*(void **)(arg0 + i * 4 + 0x20)) = v & 0xfff7;
-        func_02135f0c(*(void **)(arg0 + i * 4 + 0x20), &a, &b);
-        if (b != 0) {
-            *(u32 *)(*(void **)(arg0 + i * 4 + 0x20) + 0x14) += (u32)b >> 1;
+/* Acknowledge ready channel buffers and advance each cursor by its available halfword count. */
+void func_021359e4(u8 *stream) {
+    s32 channel;
+    u16 freeCount;
+    u16 availableCount;
+    func_0211470c(stream + 0x34);
+    for (channel = 0; channel < *(s8 *)(stream + 2); channel++) {
+        u16 flags = *(u16 *)(*(void **)(stream + channel * 4 + 0x20));
+        if ((flags & 8) == 0) return;
+        *(u16 *)(*(void **)(stream + channel * 4 + 0x20)) = flags & 0xfff7;
+        func_02135f0c(*(void **)(stream + channel * 4 + 0x20), &freeCount, &availableCount);
+        if (availableCount != 0) {
+            *(u32 *)(*(void **)(stream + channel * 4 + 0x20) + 0x14) += (u32)availableCount >> 1;
         }
     }
 }
