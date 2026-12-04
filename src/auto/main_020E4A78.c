@@ -58,27 +58,28 @@ void func_020e4a78(Node_020e4a78 *p) {
 }
 
 s16 func_020e4ad4(void) {
-    s16 ret = -1;
-    u8 *p = *(u8 **)((u8 *)data_02160a74[0] + 0xb8);
-    if (*p & 1) {
-        return ret;
+    /* Convert the active target cursor position to an enemy-grid or party cell index. */
+    s16 cellIndex = -1;
+    u8 *cursor = *(u8 **)((u8 *)data_02160a74[0] + BATTLE_TARGET_CURSOR);
+    if (*cursor & BATTLE_TARGET_CURSOR_DISABLED) {
+        return cellIndex;
     }
-    if (*(p + 9) == 0) {
-        return (s16)(3 * (2 - *(s8 *)(p + 2)) + (2 - *(s8 *)(p + 3)));
+    if (*(cursor + BATTLE_TARGET_CURSOR_MODE) == 0) {
+        return (s16)(3 * (2 - *(s8 *)(cursor + BATTLE_TARGET_CURSOR_X)) + (2 - *(s8 *)(cursor + BATTLE_TARGET_CURSOR_Y)));
     }
-    if (*(p + 9) == 1) {
-        return (s16)(*(s8 *)(p + 3) + 9);
+    if (*(cursor + BATTLE_TARGET_CURSOR_MODE) == 1) {
+        return (s16)(*(s8 *)(cursor + BATTLE_TARGET_CURSOR_Y) + 9);
     }
-    if (*(p + 9) == 2) {
-        s8 x = *(s8 *)(p + 2);
-        if (x <= 2) {
-            return (s16)(3 * (2 - x) + (2 - *(s8 *)(p + 3)));
+    if (*(cursor + BATTLE_TARGET_CURSOR_MODE) == 2) {
+        s8 column = *(s8 *)(cursor + BATTLE_TARGET_CURSOR_X);
+        if (column <= 2) {
+            return (s16)(3 * (2 - column) + (2 - *(s8 *)(cursor + BATTLE_TARGET_CURSOR_Y)));
         }
-        if (x == 3) {
-            ret = (s16)(*(s8 *)(p + 3) + 8);
+        if (column == 3) {
+            cellIndex = (s16)(*(s8 *)(cursor + BATTLE_TARGET_CURSOR_Y) + 8);
         }
     }
-    return ret;
+    return cellIndex;
 }
 
 u8 func_020e4b88(void) {
