@@ -256,7 +256,6 @@ enum PaletteResourceWord {
     PALETTE_DATA_SIZE = 2, PALETTE_DATA_PIXELS = 3
 };
 
-/* Cached files pack a 24-bit byte count with an ownership flag. */
 /* Indexed palette uploads map packed source blocks to destination palette indices. */
 enum PaletteUploadConstant {
     PALETTE_FORMAT_16_COLORS = 3, PALETTE_16_COLOR_BYTES = 0x20,
