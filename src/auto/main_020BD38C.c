@@ -117,21 +117,22 @@ void func_020bd574(void) {
     }
 }
 
+/* Apply pending frontline activation changes and clear temporary character overrides. */
 void func_020bd608(void) {
-    u8 i;
-    for (i = 0; i < 3; i++) {
-        u8 *p = func_020bd438(i);
-        if (*(u16 *)p & 8) {
-            *(u16 *)p |= 1;
-            *(u16 *)p &= 0xfff7;
+    u8 slotIndex;
+    for (slotIndex = 0; slotIndex < PARTY_SLOT_FRONTLINE_COUNT; slotIndex++) {
+        u8 *slot = func_020bd438(slotIndex);
+        if (*(u16 *)slot & PARTY_SLOT_ACTIVATE_PENDING) {
+            *(u16 *)slot |= PARTY_SLOT_ACTIVE;
+            *(u16 *)slot &= (u16)~PARTY_SLOT_ACTIVATE_PENDING;
         }
-        if (*(u16 *)p & 2) {
-            *(u16 *)p &= 0xfffd;
-            p[3] = 0;
+        if (*(u16 *)slot & PARTY_SLOT_OVERRIDE_ID) {
+            *(u16 *)slot &= (u16)~PARTY_SLOT_OVERRIDE_ID;
+            slot[PARTY_SLOT_OVERRIDE_CHARACTER_ID] = 0;
         }
-        if (*(u16 *)p & 0x10) {
-            *(u16 *)p &= 0xfffe;
-            *(u16 *)p &= 0xffef;
+        if (*(u16 *)slot & PARTY_SLOT_DEACTIVATE_PENDING) {
+            *(u16 *)slot &= (u16)~PARTY_SLOT_ACTIVE;
+            *(u16 *)slot &= (u16)~PARTY_SLOT_DEACTIVATE_PENDING;
         }
     }
 }
