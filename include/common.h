@@ -2722,6 +2722,8 @@ enum BattleTransitionLayout {
 
 /* Enemy battle tricks are 64-byte objects with an effect list at 0x2c. */
 enum BattleTrickLayout {
+    BATTLE_TRICK_CSV_PATH_BYTES = 64,
+    USER_TRICK_CATEGORY_FIELD_COUNT = 22,
     BATTLE_TRICK_SIZE = 64,
     BATTLE_TRICK_EFFECT_LIST = 44,
     BATTLE_TRICK_INDEX = 1,
