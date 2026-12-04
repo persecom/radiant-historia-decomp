@@ -308,32 +308,33 @@ void func_0212ed50(u8 *encodedLoop, u8 *decodedLoop) {
     *(u32 *)(decodedLoop + 0x10) = (encodedLoop[0x10] << 24) | (encodedLoop[0x11] << 16) | (encodedLoop[0x12] << 8) | encodedLoop[0x13];
 }
 
-void func_0212ee04(u8 *arg0, u8 *arg1) {
-    s8 *src = (s8 *)arg0;
-    s8 c;
-    *(u16 *)(arg1 + 0) = (arg0[0] << 8) | arg0[1];
-    if (*(s16 *)(arg1 + 0) > 0) {
-        *(u16 *)(arg1 + 2) = (arg0[2] << 8) | arg0[3];
+void func_0212ee04(u8 *encodedRecord, u8 *decodedRecord) {
+    /* Decode channel fields, preserving values whose signed presence field is absent. */
+    s8 *signedRecord = (s8 *)encodedRecord;
+    s8 present;
+    *(u16 *)(decodedRecord + ADX_CHANNEL_HALFWORD_PRESENT) = (encodedRecord[0] << 8) | encodedRecord[1];
+    if (*(s16 *)(decodedRecord + ADX_CHANNEL_HALFWORD_PRESENT) > 0) {
+        *(u16 *)(decodedRecord + ADX_CHANNEL_HALFWORD_VALUE) = (encodedRecord[2] << 8) | encodedRecord[3];
     }
-    c = src[4];
-    arg1[4] = c;
-    if (c > 0) {
-        arg1[5] = src[5];
+    present = signedRecord[ADX_CHANNEL_BYTE_PAIR_0];
+    decodedRecord[ADX_CHANNEL_BYTE_PAIR_0] = present;
+    if (present > 0) {
+        decodedRecord[5] = signedRecord[5];
     }
-    c = src[6];
-    arg1[6] = c;
-    if (c > 0) {
-        arg1[7] = src[7];
+    present = signedRecord[ADX_CHANNEL_BYTE_PAIR_1];
+    decodedRecord[ADX_CHANNEL_BYTE_PAIR_1] = present;
+    if (present > 0) {
+        decodedRecord[7] = signedRecord[7];
     }
-    c = src[8];
-    arg1[8] = c;
-    if (c > 0) {
-        arg1[9] = src[9];
+    present = signedRecord[ADX_CHANNEL_BYTE_PAIR_2];
+    decodedRecord[ADX_CHANNEL_BYTE_PAIR_2] = present;
+    if (present > 0) {
+        decodedRecord[9] = signedRecord[9];
     }
-    c = src[10];
-    arg1[10] = c;
-    if (c > 0) {
-        arg1[11] = src[11];
+    present = signedRecord[ADX_CHANNEL_BYTE_PAIR_3];
+    decodedRecord[ADX_CHANNEL_BYTE_PAIR_3] = present;
+    if (present > 0) {
+        decodedRecord[11] = signedRecord[11];
     }
 }
 
