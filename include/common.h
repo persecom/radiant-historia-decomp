@@ -2439,6 +2439,10 @@ enum FieldManagerCleanupLayout {
 };
 /* Completion also waits for the AI state words and flow byte whose meanings remain unknown. */
 /* Fixed pool used to rank battle actors and effects for drawing. */
+enum ArchiveNameLookupLayout {
+    ARCHIVE_NAME_LOOKUP_NEXT = 4,
+    ARCHIVE_NAME_LOOKUP_REGISTERED = 2
+};
 enum BattleDepthPoolLayout {
     BATTLE_DEPTH_POOL_SIZE = 0x10, BATTLE_DEPTH_POOL_CAPACITY = 64,
     BATTLE_DEPTH_POOL_ACTIVE_COUNT = 0xc,
