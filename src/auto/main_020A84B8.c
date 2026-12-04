@@ -190,27 +190,28 @@ void func_020a8958(void *arg0) {
 }
 
 #pragma opt_propagation off
-void func_020a899c(void *arg0) {
-    u8 *p = arg0;
-    u32 ctx[4];
-    u32 i = 0;
-    u32 tex = *(u32 *)(p + 0x34) << 16;
-    s32 w = *(s32 *)(p + 0x18);
-    u32 h = *(u32 *)(p + 0x1c);
-    u32 off = tex >> 13;
-    u32 src = *(u32 *)(p + 0x10);
-    s32 len = w >> 2;
-    func_0210fd24(ctx, i);
-    while (i < h) {
-        if (((u32 *)((u8 *)*(void **)(p + 0x50) + 8))[i >> 5] & (1 << (i & 31))) {
-            func_0210fd38(ctx, off, src, len);
-            *(u32 *)((u8 *)*(void **)(p + 0x50) + ((i >> 5) << 2) + 8) &= ~(1 << (i & 31));
+/* Queue transfers for dirty rows of a 2-bit font texture, then clear their dirty bits. */
+void func_020a899c(void *surfaceArg) {
+    u8 *surface = surfaceArg;
+    u32 transferContext[FONT_TRANSFER_CONTEXT_WORDS];
+    u32 row = 0;
+    u32 textureAddressBits = *(u32 *)(surface + FONT_TEXTURE_KEY) << 16;
+    s32 width = *(s32 *)(surface + FONT_SURFACE_WIDTH);
+    u32 height = *(u32 *)(surface + FONT_SURFACE_HEIGHT);
+    u32 textureOffset = textureAddressBits >> 13;
+    u32 sourceAddress = *(u32 *)(surface + FONT_SURFACE_PIXELS);
+    s32 rowBytes = width >> 2;
+    func_0210fd24(transferContext, row);
+    while (row < height) {
+        if (((u32 *)((u8 *)*(void **)(surface + FONT_TEXTURE_DIRTY_ROWS) + 8))[row >> 5] & (1 << (row & 31))) {
+            func_0210fd38(transferContext, textureOffset, sourceAddress, rowBytes);
+            *(u32 *)((u8 *)*(void **)(surface + FONT_TEXTURE_DIRTY_ROWS) + ((row >> 5) << 2) + 8) &= ~(1 << (row & 31));
         }
-        i++;
-        off += len;
-        src += len;
+        row++;
+        textureOffset += rowBytes;
+        sourceAddress += rowBytes;
     }
-    func_0210fd94(ctx);
+    func_0210fd94(transferContext);
 }
 #pragma opt_propagation on
 void func_020a8a50(void *arg0) {
