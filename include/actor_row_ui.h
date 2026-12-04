@@ -1,6 +1,10 @@
 #ifndef ACTOR_ROW_UI_H
 #define ACTOR_ROW_UI_H
 /* Sprite group keys for actor rows cycle through 500..600. */
+/* HUD template nodes retain the source table's unidentified words. */
+enum BattleHudTemplateLayout {
+    HUD_TEMPLATE_BYTES = 0x44, HUD_TEMPLATE_LIST = 0x84
+};
 enum ActorRowLayout {
     ACTOR_ROW_HEIGHT = 19,
     ACTOR_ROW_KEY_BASE = 500,
