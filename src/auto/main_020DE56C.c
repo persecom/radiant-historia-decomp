@@ -371,28 +371,29 @@ void *func_020defcc(u16 arg0) {
     return NULL;
 }
 
-BOOL func_020df03c(s32 arg0) {
-    u8 *ptr = data_02160a74;
-    volatile s16 *v = (volatile s16 *)(ptr + 0xae);
-    if (arg0 == 0) {
-        *v = *v + 0x10;
-        if (*v <= 0x1e) {
-            goto fail;
+/* Advance the battle menu transition and clear its flags when closing completes. */
+BOOL func_020df03c(s32 direction) {
+    u8 *battleUi = data_02160a74;
+    volatile s16 *progress = (volatile s16 *)(battleUi + BATTLE_UI_TRANSITION_PROGRESS);
+    if (direction == BATTLE_UI_TRANSITION_OPEN) {
+        *progress = *progress + BATTLE_UI_TRANSITION_STEP;
+        if (*progress <= BATTLE_UI_TRANSITION_DURATION) {
+            goto incomplete;
         }
-        *v = 0x1e;
+        *progress = BATTLE_UI_TRANSITION_DURATION;
         return TRUE;
     }
-    if (arg0 == 1) {
-        *v = *v - 0x10;
-        if (*v >= 0) {
-            goto fail;
+    if (direction == BATTLE_UI_TRANSITION_CLOSE) {
+        *progress = *progress - BATTLE_UI_TRANSITION_STEP;
+        if (*progress >= 0) {
+            goto incomplete;
         }
-        *v = 0;
-        *(u32 *)(ptr + 0x58) &= ~0x2;
-        *(u32 *)(ptr + 0x58) &= ~0x800;
+        *progress = 0;
+        *(u32 *)(battleUi + BATTLE_SEARCH_UI_FLAGS) &= ~BATTLE_UI_TRANSITION_FLAG_2;
+        *(u32 *)(battleUi + BATTLE_SEARCH_UI_FLAGS) &= ~BATTLE_UI_TRANSITION_FLAG_800;
         return TRUE;
     }
-fail:
+incomplete:
     return FALSE;
 }
 
