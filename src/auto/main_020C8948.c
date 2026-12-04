@@ -242,21 +242,22 @@ s32 func_020c8d98(u8 *arg0) {
     return 0;
 }
 
-void func_020c8dc0(void *arg0, s32 arg1, s32 arg2) {
-    u8 *p = arg0;
-    u16 i;
-    s16 x;
-    s16 y;
-    u32 count = func_020c9c34(*(void **)(p + 0x30));
-    for (i = 0; i < count; i++) {
-        u8 *obj = ui_child_list_get(*(void **)(p + 0x30), i);
-        x = arg1 + (*(s16 *)(obj + 0x3a) - *(s16 *)(p + 0x34));
-        y = arg2 + (*(s16 *)(obj + 0x3c) - *(s16 *)(p + 0x36));
-        ((void (*)(u8 *, s32))(*(void **)(obj + 0x10)))(obj, x);
-        ((void (*)(u8 *, s32))(*(void **)(obj + 0x14)))(obj, y);
+/* Move every child by the group's displacement, then save its new origin. */
+void func_020c8dc0(void *groupAddress, s32 newX, s32 newY) {
+    u8 *group = groupAddress;
+    u16 childIndex;
+    s16 childX;
+    s16 childY;
+    u32 childCount = func_020c9c34(*(void **)(group + UI_CHILD_GROUP_LIST));
+    for (childIndex = 0; childIndex < childCount; childIndex++) {
+        u8 *child = ui_child_list_get(*(void **)(group + UI_CHILD_GROUP_LIST), childIndex);
+        childX = newX + (*(s16 *)(child + TEXT_WIDGET_HIT_X) - *(s16 *)(group + UI_CHILD_GROUP_X));
+        childY = newY + (*(s16 *)(child + TEXT_WIDGET_HIT_Y) - *(s16 *)(group + UI_CHILD_GROUP_Y));
+        ((void (*)(u8 *, s32))(*(void **)(child + UI_CHILD_SET_X)))(child, childX);
+        ((void (*)(u8 *, s32))(*(void **)(child + UI_CHILD_SET_Y)))(child, childY);
     }
-    *(s16 *)(p + 0x34) = arg1;
-    *(s16 *)(p + 0x36) = arg2;
+    *(s16 *)(group + UI_CHILD_GROUP_X) = newX;
+    *(s16 *)(group + UI_CHILD_GROUP_Y) = newY;
 }
 
 void func_020c8e5c(u8 *arg0, u8 arg1) {
