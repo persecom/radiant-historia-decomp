@@ -2364,6 +2364,13 @@ typedef struct OamAttributeBits {
     u32 rsParam : 5;
     u32 pad2 : 2;
 } OamAttributeBits;
+/* Sprite state-map entries use a kind byte and a 16-bit sequence index. */
+enum SpriteAnimationStateMapLayout {
+    SPRITE_STATE_CONTROLLER = 8, SPRITE_STATE_MAP = 12,
+    SPRITE_STATE_ENTRY_BYTES = 4, SPRITE_STATE_SEQUENCE_OFFSET = 2,
+    SPRITE_STATE_UNAVAILABLE = 0, SPRITE_STATE_KIND_1 = 1,
+    SPRITE_STATE_KIND_3 = 3
+};
 enum CellAnimationLayout {
     CELL_ANIM_CURRENT_FRAME = 4,
     CELL_ANIM_REVERSE = 8, CELL_ANIM_PLAYING = 12,
