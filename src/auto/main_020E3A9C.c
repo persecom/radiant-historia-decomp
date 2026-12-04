@@ -187,38 +187,39 @@ void func_020e3f30(s32 xOffset, s32 yOffset, s32 depth) {
     }
 }
 
-void func_020e4028(u16 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 offset = 0;
-    if (arg1 == 1) {
+/* Draw a battle input indicator at its fixed slot, offsetting the pressed image by one pixel. */
+void func_020e4028(u16 *quad, s32 pressed, s32 depth, s32 slot) {
+    s32 pressedOffset = 0;
+    if (pressed == 1) {
         func_020a3bbc(0x15);
-        offset = 1;
-    } else if (arg1 == 0) {
+        pressedOffset = 1;
+    } else if (pressed == 0) {
         func_020a3bbc(0x14);
     }
-    arg0[1] = 0;
-    arg0[2] = 0;
-    arg0[3] = 0x14;
-    arg0[4] = 0x14;
-    if (arg3 == 0) {
-        arg0[5] = offset + 0x47;
-        arg0[6] = offset + 1;
-    } else if (arg3 == 1) {
-        arg0[5] = offset + 4;
-        arg0[6] = offset + 0x82;
-    } else if (arg3 == 2) {
-        arg0[5] = offset + 4;
-        arg0[6] = offset + 0x83;
-    } else if (arg3 == 3) {
-        arg0[5] = offset + 4;
-        arg0[6] = offset + 0x17;
-    } else if (arg3 == 4) {
-        arg0[5] = offset + 4;
-        arg0[6] = offset + 0x80;
+    quad[QUAD_SOURCE_X] = 0;
+    quad[QUAD_SOURCE_Y] = 0;
+    quad[QUAD_SOURCE_WIDTH] = 0x14;
+    quad[QUAD_SOURCE_HEIGHT] = 0x14;
+    if (slot == 0) {
+        quad[QUAD_X] = pressedOffset + 0x47;
+        quad[QUAD_Y] = pressedOffset + 1;
+    } else if (slot == 1) {
+        quad[QUAD_X] = pressedOffset + 4;
+        quad[QUAD_Y] = pressedOffset + 0x82;
+    } else if (slot == 2) {
+        quad[QUAD_X] = pressedOffset + 4;
+        quad[QUAD_Y] = pressedOffset + 0x83;
+    } else if (slot == 3) {
+        quad[QUAD_X] = pressedOffset + 4;
+        quad[QUAD_Y] = pressedOffset + 0x17;
+    } else if (slot == 4) {
+        quad[QUAD_X] = pressedOffset + 4;
+        quad[QUAD_Y] = pressedOffset + 0x80;
     }
-    arg0[7] = arg2;
-    arg0[8] = 0x14;
-    arg0[9] = 0x14;
-    func_021098ac(arg0);
+    quad[QUAD_Z] = depth;
+    quad[QUAD_WIDTH] = 0x14;
+    quad[QUAD_HEIGHT] = 0x14;
+    func_021098ac(quad);
 }
 
 void func_020e410c(u16 *arg0, s32 arg1, s32 arg2) {
