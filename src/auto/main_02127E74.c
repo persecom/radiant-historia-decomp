@@ -269,53 +269,54 @@ extern u8 data_02156908[];
 extern s32 data_02173ac8;
 extern s32 func_0212d694(void *, s32);
 extern void func_0212eb80(void *, s32, s32);
-void func_021283a0(u32 arg0_u, u32 arg1_u, u32 arg2_u) {
-    u8 *arg0 = (u8 *)arg0_u;
-    s32 arg1 = (s32)arg1_u;
-    s32 arg2 = (s32)arg2_u;
-    s32 r8;
-    s32 r2;
+void func_021283a0(u32 handleValue, u32 channelValue, u32 panValue) {
+    /* Set ADXT output pan, combining the requested pan with the stream's channel offset. */
+    u8 *handle = (u8 *)handleValue;
+    s32 channel = (s32)channelValue;
+    s32 requestedPan = (s32)panValue;
+    s32 streamPan;
+    s32 outputPan;
 
-    if (arg0 == NULL) {
+    if (handle == NULL) {
         func_0212bda8(data_021568a8);
         return;
     }
-    if (arg1 != 0 && arg1 != 1) {
+    if (channel != 0 && channel != 1) {
         func_0212bda8(data_021568dc);
         return;
     }
-    if (arg2 != -0x80) {
-        if (arg2 < -0xf) {
-            arg2 = -0xf;
-        } else if (arg2 > 0xf) {
-            arg2 = 0xf;
+    if (requestedPan != -0x80) {
+        if (requestedPan < -0xf) {
+            requestedPan = -0xf;
+        } else if (requestedPan > 0xf) {
+            requestedPan = 0xf;
         }
     }
-    if (*(s8 *)(arg0 + 0xa9) == 1) {
-        r8 = func_0212d694(*(void **)(arg0 + 4), arg1);
-        if (r8 == -0x80) {
-            r8 = 0;
+    if (*(s8 *)(handle + 0xa9) == 1) {
+        streamPan = func_0212d694(*(void **)(handle + 4), channel);
+        if (streamPan == -0x80) {
+            streamPan = 0;
         }
     } else {
-        r8 = 0;
+        streamPan = 0;
     }
     if (data_02173ac8 == 0) {
-        if (arg2 == -0x80) {
-            if (func_0212d5b0(*(void **)(arg0 + 4)) == 2) {
-                r2 = (arg1 == 0) ? -0xf : 0xf;
+        if (requestedPan == -0x80) {
+            if (func_0212d5b0(*(void **)(handle + 4)) == 2) {
+                outputPan = (channel == 0) ? -0xf : 0xf;
             } else {
-                r2 = 0;
+                outputPan = 0;
             }
-            r2 += r8;
+            outputPan += streamPan;
         } else {
-            r2 = arg2 + r8;
+            outputPan = requestedPan + streamPan;
         }
     } else {
-        r2 = 0;
+        outputPan = 0;
     }
-    *(s16 *)(arg0 + arg1 * 2 + 0x42) = arg2;
-    if (arg1 < *(s8 *)(arg0 + 3)) {
-        func_0212eb80(*(void **)(arg0 + 0xc), arg1, r2);
+    *(s16 *)(handle + channel * 2 + 0x42) = requestedPan;
+    if (channel < *(s8 *)(handle + 3)) {
+        func_0212eb80(*(void **)(handle + 0xc), channel, outputPan);
     } else {
         func_0212bda8(data_02156908);
     }
