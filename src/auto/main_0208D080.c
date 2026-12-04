@@ -246,29 +246,30 @@ void func_0208da7c(s16 arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s
     func_021098ac(&sp);
 }
 
-void func_0208db04(s16 arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, u8 arg6, s16 arg7) {
-    s32 pow10 = 1;
-    u8 digit = 0;
-    s32 done = 0;
+/* Draw a nonnegative decimal number right-aligned at x using fixed-width digit sprites. */
+void func_0208db04(s16 textureId, s32 value, s16 x, s16 y, s16 digitWidth, s16 digitHeight, u8 spacing, s16 depth) {
+    s32 powerOfTen = 1;
+    u8 digitIndex = 0;
+    s32 finished = 0;
 
-    if (arg1 < 0) {
-        arg1 = 0;
+    if (value < 0) {
+        value = 0;
     }
 
-    func_0208da7c(arg0, (u8)(arg1 % 10), arg2, arg3, arg4, arg5, arg7);
+    func_0208da7c(textureId, (u8)(value % 10), x, y, digitWidth, digitHeight, depth);
 
     do {
-        s32 v;
-        pow10 *= 10;
-        v = arg1 - (arg1 % pow10);
-        digit++;
-        if (pow10 > arg1) {
-            done = 1;
+        s32 roundedValue;
+        powerOfTen *= 10;
+        roundedValue = value - (value % powerOfTen);
+        digitIndex++;
+        if (powerOfTen > value) {
+            finished = 1;
         } else {
-            s32 d = v / pow10;
-            func_0208da7c(arg0, (u8)(d % 10), arg2 - arg6 * digit, arg3, arg4, arg5, arg7);
+            s32 remainingDigits = roundedValue / powerOfTen;
+            func_0208da7c(textureId, (u8)(remainingDigits % 10), x - spacing * digitIndex, y, digitWidth, digitHeight, depth);
         }
-    } while (done != 1);
+    } while (finished != 1);
 }
 
 void func_0208dc14(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4) {
