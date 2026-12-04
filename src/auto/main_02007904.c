@@ -76,28 +76,29 @@ extern void func_020059e4(u32);
 extern void func_02007c1c(void);
 extern void func_02008414(void);
 extern void func_02007a88(void *, u64);
-void func_020079a4(u8 *arg0) {
-    s64 delta;
-    u16 count;
-    volatile u16 *tmr;
+/* Arm timer 1 for the alarm deadline, using the shortest delay for overdue alarms. */
+void func_020079a4(u8 *alarm) {
+    s64 remainingTicks;
+    u16 reloadCount;
+    volatile u16 *timerRegisters;
     u64 now = func_02007904();
 
-    *(volatile u16 *)0x04000106 = 0;
-    delta = *(s64 *)(arg0 + 0xc) - (s64)now;
+    *(volatile u16 *)TICK_ALARM_TIMER_CONTROL = 0;
+    remainingTicks = *(s64 *)(alarm + TICK_ALARM_DEADLINE) - (s64)now;
     func_02005944(1, func_02007c1c, 0);
 
-    if (delta < 0) {
-        count = 0xfffe;
-    } else if (delta < 0x10000) {
-        count = (u16)(~delta);
+    if (remainingTicks < 0) {
+        reloadCount = 0xfffe;
+    } else if (remainingTicks < 0x10000) {
+        reloadCount = (u16)(~remainingTicks);
     } else {
-        count = 0;
+        reloadCount = 0;
     }
 
-    tmr = (volatile u16 *)0x04000104;
-    tmr[0] = count;
-    tmr[1] = 0xc1;
-    func_020059b4(0x10);
+    timerRegisters = (volatile u16 *)0x04000104;
+    timerRegisters[0] = reloadCount;
+    timerRegisters[1] = 0xc1;
+    func_020059b4(TICK_ALARM_IRQ_MASK);
 }
 
 void func_02007a2c(void) {
