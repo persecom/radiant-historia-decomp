@@ -1,5 +1,6 @@
 /* 8 functions from 0x01FF8000 to 0x01FF852C (itcm), found by ds-decomp. */
 #include "common.h"
+#include "dma_setup.h"
 
 typedef struct {
     u32 x;
@@ -74,35 +75,37 @@ typedef struct {
     volatile u32 dest;
     volatile u32 ctrl;
 } Dma_01ff845c;
-unsigned long func_01ff845c(u32 dmaNo,u32 src,u32 dest,u32 ctrl,u32 flags) {
- volatile u32 *p;
- u32 noWait=flags&1;
- u32 fix;
- if(!noWait) func_02008128();
- p=(volatile u32 *)(0x040000b0+dmaNo*12);
- if(flags&0x10) {
- *(volatile u32 *)(0x040000e0+dmaNo*4)=src;
- src=0x040000e0+((dmaNo*2)*2);
- } else if(flags&0x20) {
- *(volatile u16 *)(0x040000e0+dmaNo*4)=(u16)src;
- src=0x040000e0+dmaNo*4;
- }
- ((volatile u32 *)(0x040000b0+dmaNo*12))[0]=src;
- p[1]=dest; p[2]=ctrl;
- fix=flags&2;
- if(fix) {
- (void)*(volatile u32 *)0x040000b0;
- (void)*(volatile u32 *)0x040000b0;
- if(!(flags&4)&&dmaNo==0) {
- ((volatile u32 *)(0x040000b0+dmaNo*12))[0]=0;
- ((volatile u32 *)(0x040000b0+dmaNo*12))[1]=0;
- ((volatile u32 *)(0x040000b0+dmaNo*12))[2]=0x81400001;
- }
- }
- if(!noWait) func_0200813c();
- if(fix) {
- (void)*(volatile u32 *)0x040000b0;
- return *(volatile u32 *)0x040000b0;
- }
+/* Program a DMA channel, optionally staging a fill value and applying channel-zero readback setup. */
+unsigned long func_01ff845c(u32 dmaNo, u32 source, u32 destination, u32 control, u32 flags) {
+    volatile u32 *registers;
+    u32 skipIrqGuard = flags & DMA_SETUP_SKIP_IRQ_GUARD;
+    u32 readback;
+    if (!skipIrqGuard) func_02008128();
+    registers = (volatile u32 *)(DMA_REGISTER_BASE + dmaNo * DMA_CHANNEL_REGISTER_BYTES);
+    if (flags & DMA_SETUP_FILL_WORD) {
+        *(volatile u32 *)(DMA_FILL_REGISTER_BASE + dmaNo * 4) = source;
+        source = DMA_FILL_REGISTER_BASE + ((dmaNo * 2) * 2);
+    } else if (flags & DMA_SETUP_FILL_HALFWORD) {
+        *(volatile u16 *)(DMA_FILL_REGISTER_BASE + dmaNo * 4) = (u16)source;
+        source = DMA_FILL_REGISTER_BASE + dmaNo * 4;
+    }
+    ((volatile u32 *)(DMA_REGISTER_BASE + dmaNo * DMA_CHANNEL_REGISTER_BYTES))[0] = source;
+    registers[1] = destination;
+    registers[2] = control;
+    readback = flags & DMA_SETUP_READBACK;
+    if (readback) {
+        (void)*(volatile u32 *)DMA_REGISTER_BASE;
+        (void)*(volatile u32 *)DMA_REGISTER_BASE;
+        if (!(flags & DMA_SETUP_KEEP_CHANNEL_0) && dmaNo == 0) {
+            ((volatile u32 *)(DMA_REGISTER_BASE + dmaNo * DMA_CHANNEL_REGISTER_BYTES))[0] = 0;
+            ((volatile u32 *)(DMA_REGISTER_BASE + dmaNo * DMA_CHANNEL_REGISTER_BYTES))[1] = 0;
+            ((volatile u32 *)(DMA_REGISTER_BASE + dmaNo * DMA_CHANNEL_REGISTER_BYTES))[2] = DMA_CHANNEL_0_DUMMY_CONTROL;
+        }
+    }
+    if (!skipIrqGuard) func_0200813c();
+    if (readback) {
+        (void)*(volatile u32 *)DMA_REGISTER_BASE;
+        return *(volatile u32 *)DMA_REGISTER_BASE;
+    }
 }
 
