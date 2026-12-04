@@ -44,6 +44,15 @@ typedef struct AdxOutputBufferState {
     s32 remaining; /* Samples still to discard from every output channel. */
 } AdxOutputBufferState;
 
+/* Four ADXSJD instances share this fixed pool; the buffer list starts with input. */
+enum AdxStreamInstanceLayout {
+    ADX_STREAM_SLOT_COUNT = 4, ADX_STREAM_SLOT_BYTES = 0xb4,
+    ADX_STREAM_DECODER = 4, ADX_STREAM_WORK = 8,
+    ADX_STREAM_BUFFER_COUNT = 2, ADX_STREAM_BUFFERS = 12,
+    ADX_STREAM_END_CALLBACK = 0x48, ADX_STREAM_END_CONTEXT = 0x4c,
+    ADX_STREAM_EVENT_CALLBACK = 0x58, ADX_STREAM_EVENT_CONTEXT = 0x5c
+};
+
 enum AdxStreamBufferOffset {
     ADX_STREAM_INPUT_CHUNK = 0x14, ADX_STREAM_OUTPUT_CHUNKS = 0x1c,
     ADX_STREAM_BUFFERED_SAMPLES = 0x2c, ADX_STREAM_INPUT_BYTES = 0x30,
