@@ -101,6 +101,7 @@ void func_02139ee4(void) {
 }
 
 s32 func_02139fc4(void) {
+    /* Fade in the backup-message scene, wait for completion, then fade out and destroy it. */
     data_02162868 = 1;
     data_0216bf84 = 0;
     func_0210968c(3, 16, 1);
