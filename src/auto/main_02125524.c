@@ -313,27 +313,28 @@ void func_02125994(void *handle) {
     data_02173198[1]--;
 }
 
-s32 func_02125a5c(void *arg0) {
-    s32 ret;
+/* Return a CRISS player's recognized status, or zero for invalid input or status. */
+s32 func_02125a5c(void *handle) {
+    s32 status;
     if (!data_02173194) {
-        func_02125e68(data_021561f4[11], data_021561f4[1]);
+        func_02125e68(data_021561f4[CRISS_GET_STATUS_FUNCTION_NAME], data_021561f4[CRISS_FADE_NOT_INITIALIZED]);
         return 0;
     }
-    if (arg0 == NULL) {
-        func_02125e68(data_021561f4[11], data_021561f4[5]);
+    if (handle == NULL) {
+        func_02125e68(data_021561f4[CRISS_GET_STATUS_FUNCTION_NAME], data_021561f4[CRISS_FADE_NULL_HANDLE]);
         return 0;
     }
-    ret = func_021269c8(*func_02125dc4(arg0));
-    if (ret == 0) {
+    status = func_021269c8(*func_02125dc4(handle));
+    if (status == 0) {
         return 0;
     }
-    if (ret == 1) {
+    if (status == 1) {
         return 1;
     }
-    if (ret == 2) {
+    if (status == 2) {
         return 2;
     }
-    if (ret == 3) {
+    if (status == 3) {
         return 3;
     }
     return 0;
