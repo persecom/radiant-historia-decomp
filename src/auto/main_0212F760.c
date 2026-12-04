@@ -266,30 +266,31 @@ s32 func_0212fe50(s32 a0, s32 a1, s32 a2) {
     return func_0212f558(0, a2);
 }
 
-void func_0212fe64(void *arg0, void *arg1) {
-    u8 *a0 = (u8 *)arg0;
-    u8 *a1 = (u8 *)arg1;
-    if (*(s32 *)(a1 + 0x0) == 0) {
-        if (*(s32 *)(a0 + 0x1c) == 3) {
-            *(s32 *)(a1 + 0x4) = 1;
+/* Derive channel count, sample rate and subband bounds from the parsed MPEG header. */
+void func_0212fe64(void *parsedHeader, void *frameInfo) {
+    u8 *header = (u8 *)parsedHeader;
+    u8 *info = (u8 *)frameInfo;
+    if (*(s32 *)(info + AUDIO_FRAME_PRECONFIGURED) == 0) {
+        if (*(s32 *)(header + MPEG_HEADER_CHANNEL_MODE) == MPEG_CHANNEL_MONO) {
+            *(s32 *)(info + AUDIO_FRAME_CHANNELS) = 1;
         } else {
-            *(s32 *)(a1 + 0x4) = 2;
+            *(s32 *)(info + AUDIO_FRAME_CHANNELS) = 2;
         }
     }
-    if (*(s32 *)(a0 + 0x4) == 2) {
-        *(s32 *)(a1 + 0x10) = func_0212fe50((s32)a0, *(s32 *)(a1 + 0x4), (s32)(a1 + 0x18));
+    if (*(s32 *)(header + MPEG_HEADER_LAYER) == 2) {
+        *(s32 *)(info + AUDIO_ALLOCATION_SUBBAND_LIMIT) = func_0212fe50((s32)header, *(s32 *)(info + AUDIO_FRAME_CHANNELS), (s32)(info + AUDIO_ALLOCATION_TABLE));
     } else {
-        *(s32 *)(a1 + 0x10) = 0x20;
+        *(s32 *)(info + AUDIO_ALLOCATION_SUBBAND_LIMIT) = 0x20;
     }
-    if (*(s32 *)(a0 + 0x1c) == 1) {
-        *(s32 *)(a1 + 0x14) = data_0215a0a0[*(s32 *)(a0 + 0x4)][*(s32 *)(a0 + 0x20)];
+    if (*(s32 *)(header + MPEG_HEADER_CHANNEL_MODE) == 1) {
+        *(s32 *)(info + AUDIO_ALLOCATION_JOINT_STEREO_BOUND) = data_0215a0a0[*(s32 *)(header + MPEG_HEADER_LAYER)][*(s32 *)(header + MPEG_HEADER_MODE_EXTENSION)];
     } else {
-        *(s32 *)(a1 + 0x14) = *(s32 *)(a1 + 0x10);
+        *(s32 *)(info + AUDIO_ALLOCATION_JOINT_STEREO_BOUND) = *(s32 *)(info + AUDIO_ALLOCATION_SUBBAND_LIMIT);
     }
-    if (*(s32 *)(a1 + 0x0) != 0) {
+    if (*(s32 *)(info + AUDIO_FRAME_PRECONFIGURED) != 0) {
         return;
     }
-    *(s32 *)(a1 + 0x8) = data_0215a05c[*(s32 *)(a0 + 0x0)][*(s32 *)(a0 + 0x10)];
+    *(s32 *)(info + AUDIO_FRAME_SAMPLE_RATE) = data_0215a05c[*(s32 *)(header + MPEG_HEADER_VERSION_ID)][*(s32 *)(header + MPEG_HEADER_SAMPLE_RATE_INDEX)];
 }
 
 /* Read per-subband bit allocations, sharing joint-stereo bands and clearing unused bands. */
