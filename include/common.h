@@ -1445,15 +1445,6 @@ enum AcsSoundPollLayout {
     ACS_SOUND_PLAYER_FINISHED = 3
 };
 
-/* Stream playback polls per-channel decoder state and dispatches completion actions. */
-enum StreamPlaybackPollLayout {
-    STREAM_PLAYBACK_CHANNELS = 0x18, STREAM_PLAYBACK_CHANNEL_BYTES = 12,
-    STREAM_PLAYBACK_CHANNEL_COUNT = 0xa8, STREAM_PLAYBACK_POLL_ACTIVE = 0xac,
-    STREAM_PLAYBACK_CALLBACK = 0xe0, STREAM_PLAYBACK_FINISHED_EVENT = 6,
-    STREAM_CHANNEL_PENDING = 4, STREAM_CHANNEL_DECODER = 8,
-    STREAM_SOURCE_STATUS_METHOD = 0x2c, STREAM_SOURCE_FINISHED = 3
-};
-
 /* Field HUD numbers preserve placement and digit style when their value changes. */
 enum FieldHudNumberLayout {
     FIELD_HUD_NUMBER_ID = 0, FIELD_HUD_NUMBER_X = 8, FIELD_HUD_NUMBER_Y = 0xa,
