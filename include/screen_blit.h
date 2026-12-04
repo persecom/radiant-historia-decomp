@@ -24,6 +24,13 @@ enum BgScreenUploadLayout {
     BG_MAIN_SCREEN_OFFSET_SHIFT = 27, BG_SCREEN_DATA_BYTES = 8,
     BG_SCREEN_DATA = 12
 };
+/* Text screens with 256 colors follow DISPCNT's extended-palette enable bit. */
+enum BgPaletteSelection {
+    BG_PALETTE_SCREEN_FORMAT = 3, BG_PALETTE_SCREEN_COLOR_MODE = 2,
+    BG_PALETTE_TEXT_SCREEN = 0, BG_PALETTE_AFFINE_SCREEN = 1,
+    BG_PALETTE_256_COLOR_MODE = 1, BG_MAIN_LAST_LAYER = 3,
+    BG_SUB_DISPLAY_CONTROL = 0x04001000
+};
 /* Extended affine BG control: size, wraparound, screen base and character base. */
 enum ExtendedAffineBgControl {
     EXT_BG_SIZE_SHIFT = 14, EXT_BG_WRAP_SHIFT = 13,
