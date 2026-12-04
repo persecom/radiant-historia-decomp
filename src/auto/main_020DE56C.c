@@ -1,5 +1,6 @@
 /* 14 functions from 0x020DE56C to 0x020DF56C (main), found by ds-decomp. */
 #include "common.h"
+#include "battle_search_ui.h"
 typedef BattleTargetOrder TargetOrder;
 extern const TargetOrder data_02144948,data_02144934,data_0214495c;
 extern s32 func_0202c658(void *);
