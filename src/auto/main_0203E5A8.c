@@ -30,24 +30,7 @@ typedef struct {
     s32 field_4;
 } Vec_0203e5a8;
 
-typedef struct {
-    void *field_0;
-    u32 field_4;
-    u8 pad[0x20];
-    void *field_28;
-    u8 pad2[0x8];
-    u16 field_34;
-    u16 field_36;
-    u16 field_38;
-    u16 field_3a;
-    u16 field_3c;
-    u16 field_3e;
-} Unk_0203e61c;
-
-typedef struct {
-    u32 field_0;
-    Unk_0203e61c *field_4;
-} Global_020600a0;
+#include "dialogue_portraits.h"
 
 typedef struct {
     u8 pad[0x30];
@@ -65,7 +48,7 @@ typedef struct {
     s32 field_5c;
 } State_0203df40;
 
-extern Global_020600a0 data_021600a0;
+extern DialoguePortraitGlobals data_021600a0;
 extern u32 data_02155c3c;
 extern void *func_0210c594(u32, u32);
 extern void func_021167ac(void *, u32);
@@ -97,40 +80,40 @@ body: {s32 t=y*ret-ax; _dflt(t*t); func_02020058(); func_0201ff80();}
 }
 
 void func_0203e61c(void) {
-    Global_020600a0 *g = &data_021600a0;
-    if (g->field_4 != NULL) return;
-    g->field_4 = (Unk_0203e61c *)func_0210c594(0x58, data_02155c3c);
-    func_021167ac(&g->field_4->field_28, 0x20);
-    g->field_4->field_0 = func_0203e8c0;
-    g->field_4->field_4 = 0x3f3;
-    func_0210d9e4(g->field_4);
-    g->field_4->field_34 = 0xff;
-    g->field_4->field_3a = 0xff;
-    g->field_4->field_36 = 0xff;
-    g->field_4->field_3c = 0xff;
-    g->field_4->field_38 = 0;
-    g->field_4->field_3e = 0;
+    DialoguePortraitGlobals *g = &data_021600a0;
+    if (g->manager != NULL) return;
+    g->manager = (DialoguePortraitManager *)func_0210c594(0x58, data_02155c3c);
+    func_021167ac(&g->manager->portraits, 0x20);
+    g->manager->updateCallback = func_0203e8c0;
+    g->manager->updatePriority = 0x3f3;
+    func_0210d9e4(g->manager);
+    g->manager->leftSlot = 0xff;
+    g->manager->rightSlot = 0xff;
+    g->manager->previousLeftSlot = 0xff;
+    g->manager->previousRightSlot = 0xff;
+    g->manager->removeLeftSlot = 0;
+    g->manager->removeRightSlot = 0;
 }
 
 void func_0203e6bc(void) {
-    Global_020600a0 *g;
-    Unk_0203e61c *ptr;
-    if (data_021600a0.field_4 != NULL) {
-        void *node = data_021600a0.field_4->field_28;
+    DialoguePortraitGlobals *g;
+    DialoguePortraitManager *ptr;
+    if (data_021600a0.manager != NULL) {
+        void *node = data_021600a0.manager->portraits;
         if (node != NULL) {
             do {
-                linked_list_remove(&data_021600a0.field_4->field_28, node);
+                linked_list_remove(&data_021600a0.manager->portraits, node);
                 if (node != NULL) func_0210c5dc(node);
-                node = data_021600a0.field_4->field_28;
+                node = data_021600a0.manager->portraits;
             } while (node != NULL);
         }
         func_0210da14();
     }
     g = &data_021600a0;
-    ptr = g->field_4;
+    ptr = g->manager;
     if (ptr == NULL) return;
     func_0210c5dc(ptr);
-    g->field_4 = NULL;
+    g->manager = NULL;
 }
 
 /* Create a dialogue portrait, replacing the portrait with the same slot ID. */
@@ -145,14 +128,14 @@ void *func_0203e730(u32 resourceId, u32 slotId, int side, u32 skipSlide) {
     else if (side == 1) { resourceValue = 0x4000; resourceOffset = resourceValue; }
     portrait[0x18] = 0x28;
     *(u32 *)(portrait + 0x1c) = skipSlide;
-    existing = data_021600a0.field_4->field_28;
+    existing = data_021600a0.manager->portraits;
     while (existing) {
         if (*(u16 *)(existing + 6) == slotId) {
-            linked_list_remove(&data_021600a0.field_4->field_28, existing);
+            linked_list_remove(&data_021600a0.manager->portraits, existing);
             character2d_destroy(*(void **)existing);
             if (existing) func_0210c5dc(existing);
-            if (side == 0) data_021600a0.field_4->field_36 = zero;
-            else if (side == 1) data_021600a0.field_4->field_3c = zero;
+            if (side == 0) data_021600a0.manager->previousLeftSlot = zero;
+            else if (side == 1) data_021600a0.manager->previousRightSlot = zero;
             break;
         }
         existing = *(u8 **)(existing + 0x24);
@@ -166,7 +149,7 @@ void *func_0203e730(u32 resourceId, u32 slotId, int side, u32 skipSlide) {
     *(u32 *)(character + 0x18) = 0x40000; *(u32 *)(character + 0x1c) = 0x244000;
     func_020ec88c(character, zero, zero); func_020ec8cc(character, zero, 1);
     *(u32 *)(portrait + 8) = zero; *(u16 *)(portrait + 4) = resourceId; *(u16 *)(portrait + 6) = slotId; *(void **)portrait = character;
-    func_021167f0(&data_021600a0.field_4->field_28, portrait);
+    func_021167f0(&data_021600a0.manager->portraits, portrait);
     return portrait;
 }
 
