@@ -8,6 +8,26 @@ enum FsPathConstants {
     FS_DIRECTORY_NAME_LENGTH = 0x10, FS_DIRECTORY_IS_DIRECTORY = 0x0c,
     FS_DIRECTORY_NAME = 0x14, FS_DIRECTORY_ID_MASK = 0x0fff
 };
+/* Directory command output: position, identifier, kind and a bounded filename. */
+typedef struct FsDirectoryEntry {
+    unsigned int unk00;
+    union {
+        unsigned int fileId;
+        struct { unsigned short directoryId; unsigned short unk06; } directory;
+    } id;
+    unsigned int unk08;
+    unsigned int isDirectory;
+    unsigned int nameLength;
+    unsigned char name[128];
+} FsDirectoryEntry;
+enum FsDirectoryStatLayout {
+    FS_DIR_COMMAND_OUTPUT = 0x30, FS_DIR_COMMAND_SKIP = 0x34,
+    FS_DIR_STAT_UNK10 = 0x10, FS_DIR_STAT_NAME = 0x14,
+    FS_DIR_STAT_NAME_LENGTH = 0x118, FS_DIR_STAT_FLAGS = 0x11c,
+    FS_DIR_STAT_LENGTH = 0x168, FS_DIR_STAT_ID = 0x16c,
+    FS_DIR_ARCHIVE_TABLE = 0x20, FS_DIR_ALLOCATION_BASE = 4,
+    FS_DIR_ALLOCATION_SIZE = 8
+};
 /* Archive file-allocation records and cursors used by metadata reads. */
 typedef struct { unsigned int start; unsigned int end; } FsAllocationRange;
 typedef struct { void *archive; unsigned int offset; } FsArchiveReadPosition;
