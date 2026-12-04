@@ -141,46 +141,43 @@ void func_0211883c(void *resource, u32 vramOffset, u32 target, void *imageProxy)
 }
 #pragma opt_propagation on
 #pragma opt_propagation off
-void func_02118a54(void *arg0, u32 arg1, s32 arg2, void *arg3) {
-    const Unk02118A54 *p=arg0;
-    Unk02118A54Out *out=arg3;
+/* Flush character graphics and initialize proxy metadata without uploading VRAM. */
+void func_02118a54(void *resource, u32 vramOffset, s32 target, void *imageProxy) {
+    const CharacterGraphicsResource *image=resource;
+    CharacterImageProxy *proxy=imageProxy;
     u32 mapType;
     u32 zero = 0;
-    s32 widthResult;
+    s32 unusedWidthResult;
 
-    func_02006dc4(p->data, p->size);
-    mapType = p->type;
-    switch (arg2) {
-        case 0:
+    func_02006dc4(image->data, image->size);
+    mapType = image->type;
+    switch (target) {
+        case CHARACTER_GRAPHICS_TEXTURE:
             break;
-        case 1:
+        case CHARACTER_GRAPHICS_MAIN_OBJ:
             *(volatile u32 *)0x04000000 = (*(volatile u32 *)0x04000000 & 0xffcfffef) | mapType;
             break;
-        case 2:
+        case CHARACTER_GRAPHICS_SUB_OBJ:
             *(volatile u32 *)0x04001000 = (*(volatile u32 *)0x04001000 & 0xffcfffef) | mapType;
             break;
     }
-
-
-    if (p->type == 0) {
-        s32 height = size_02118a54(p->height);
-        s32 width=p->width;
-        out->height=height;
-        out->width=size_02118a54(width);
+    if (image->type == 0) {
+        s32 height = size_02118a54(image->height);
+        s32 width=image->width;
+        proxy->height=height;
+        proxy->width=size_02118a54(width);
     } else {
-        u32 height=((volatile Unk02118A54 *)p)->height, width=p->width;
-        out->height = height;
-        out->width = width;
+        u32 height=((volatile CharacterGraphicsResource *)image)->height, width=image->width;
+        proxy->height = height;
+        proxy->width = width;
     }
-
-
-    { u32 format=((volatile Unk02118A54 *)p)->format, one=1, type=p->type;
-    out->format = format;
-    out->zero = zero;
-    out->one = one;
-    out->type = type;
+    { u32 format=((volatile CharacterGraphicsResource *)image)->format, one=1, type=image->type;
+    proxy->format = format;
+    proxy->zero = zero;
+    proxy->one = one;
+    proxy->type = type;
     }
-    func_021185b0((s32 *)arg3, arg2, (s32)arg1);
+    func_021185b0((s32 *)imageProxy, target, (s32)vramOffset);
 }
 #pragma opt_propagation on
 extern void func_02004138(void);
