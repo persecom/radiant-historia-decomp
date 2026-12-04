@@ -144,35 +144,36 @@ void func_021221e4(s32 *rotation, s32 frameTime, AnimationRotationTrack *track, 
   }
 }
 #pragma opt_propagation on
-s32 func_0212251c(s32 *out, const s16 *a, const s16 *b, u32 flags) {
-    if (flags & 0x8000) {
-        const s16 *p = a + (flags & 0x7fff) * 3;
-        s32 v = p[0];
-        s32 idx = v & 15;
-        s32 x, y;
-        out[0] = out[1] = out[2] = out[3] = out[4] = out[5] = out[6] = out[7] = out[8] = 0;
-        x = p[1];
-        y = p[2];
-        out[idx] = (v & 16) ? -4096 : 4096;
-        out[data_02144f4c[idx * 4]] = x;
-        out[data_02144f4d[idx * 4]] = y;
-        out[data_02144f4e[idx * 4]] = (p[0] & 32) ? -y : y;
-        out[data_02144f4f[idx * 4]] = (p[0] & 64) ? -x : x;
+s32 func_0212251c(s32 *rotation, const s16 *pivotKeys, const s16 *packedKeys, u32 key) {
+    /* Decode a pivot matrix or two packed rows; return whether a cross product is needed. */
+    if (key & ANIMATION_ROTATION_PIVOT_KEY) {
+        const s16 *entry = pivotKeys + (key & ANIMATION_ROTATION_KEY_INDEX_MASK) * 3;
+        s32 pivotFlags = entry[0];
+        s32 pivotElement = pivotFlags & ANIMATION_ROTATION_PIVOT_ELEMENT_MASK;
+        s32 firstComponent, secondComponent;
+        rotation[0] = rotation[1] = rotation[2] = rotation[3] = rotation[4] = rotation[5] = rotation[6] = rotation[7] = rotation[8] = 0;
+        firstComponent = entry[1];
+        secondComponent = entry[2];
+        rotation[pivotElement] = (pivotFlags & ANIMATION_ROTATION_PIVOT_NEGATIVE) ? -4096 : 4096;
+        rotation[data_02144f4c[pivotElement * 4]] = firstComponent;
+        rotation[data_02144f4d[pivotElement * 4]] = secondComponent;
+        rotation[data_02144f4e[pivotElement * 4]] = (entry[0] & ANIMATION_ROTATION_NEGATE_SECOND) ? -secondComponent : secondComponent;
+        rotation[data_02144f4f[pivotElement * 4]] = (entry[0] & ANIMATION_ROTATION_NEGATE_FIRST) ? -firstComponent : firstComponent;
         return 0;
     } else {
-        const s16 *p = b + (flags & 0x7fff) * 5;
-        s16 bits;
-        bits = p[4] & 7;
-        out[4] = p[4] >> 3;
-        bits = (bits << 3) | (p[0] & 7);
-        out[0] = p[0] >> 3;
-        bits = (bits << 3) | (p[1] & 7);
-        out[1] = p[1] >> 3;
-        bits = (bits << 3) | (p[2] & 7);
-        out[2] = p[2] >> 3;
-        bits = (bits << 3) | (p[3] & 7);
-        out[3] = p[3] >> 3;
-        out[5] = (bits << 19) >> 19;
+        const s16 *entry = packedKeys + (key & ANIMATION_ROTATION_KEY_INDEX_MASK) * 5;
+        s16 packedLowBits;
+        packedLowBits = entry[4] & 7;
+        rotation[4] = entry[4] >> 3;
+        packedLowBits = (packedLowBits << 3) | (entry[0] & 7);
+        rotation[0] = entry[0] >> 3;
+        packedLowBits = (packedLowBits << 3) | (entry[1] & 7);
+        rotation[1] = entry[1] >> 3;
+        packedLowBits = (packedLowBits << 3) | (entry[2] & 7);
+        rotation[2] = entry[2] >> 3;
+        packedLowBits = (packedLowBits << 3) | (entry[3] & 7);
+        rotation[3] = entry[3] >> 3;
+        rotation[5] = (packedLowBits << 19) >> 19;
         return 1;
     }
 }
