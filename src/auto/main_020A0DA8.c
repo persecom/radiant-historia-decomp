@@ -67,47 +67,48 @@ extern char data_02148a78[];
 extern char data_02148a84[];
 extern char data_02148a90[];
 extern char data_02148a9c[];
-s32 func_020a0e5c(const char *arg0) {
-    if (func_020123f0(data_02148a18, arg0) == 0) {
-        return 1;
+s32 func_020a0e5c(const char *tagName) {
+    /* Decode a timeline menu entry tag, returning zero for an unrecognized name. */
+    if (func_020123f0(data_02148a18, tagName) == 0) {
+        return TIMELINE_TAG_TIME_MOVE;
     }
-    if (func_020123f0(data_02148a24, arg0) == 0) {
-        return 2;
+    if (func_020123f0(data_02148a24, tagName) == 0) {
+        return TIMELINE_TAG_CHAPTER;
     }
-    if (func_020123f0(data_02148a2c, arg0) == 0) {
-        return 3;
+    if (func_020123f0(data_02148a2c, tagName) == 0) {
+        return TIMELINE_TAG_EVENT;
     }
-    if (func_020123f0(data_02148a34, arg0) == 0) {
-        return 4;
+    if (func_020123f0(data_02148a34, tagName) == 0) {
+        return TIMELINE_TAG_PARALLEL;
     }
-    if (func_020123f0(data_02148a40, arg0) == 0) {
-        return 5;
+    if (func_020123f0(data_02148a40, tagName) == 0) {
+        return TIMELINE_TAG_QUEST;
     }
-    if (func_020123f0(data_02148a48, arg0) == 0) {
-        return 6;
+    if (func_020123f0(data_02148a48, tagName) == 0) {
+        return TIMELINE_TAG_NO_TIME_MOVE;
     }
-    if (func_020123f0(data_02148a54, arg0) == 0) {
-        return 7;
+    if (func_020123f0(data_02148a54, tagName) == 0) {
+        return TIMELINE_TAG_NO_CHAPTER;
     }
-    if (func_020123f0(data_02148a60, arg0) == 0) {
-        return 8;
+    if (func_020123f0(data_02148a60, tagName) == 0) {
+        return TIMELINE_TAG_CLEAR_QUEST;
     }
-    if (func_020123f0(data_02148a6c, arg0) == 0) {
-        return 9;
+    if (func_020123f0(data_02148a6c, tagName) == 0) {
+        return TIMELINE_TAG_CORNER_DR;
     }
-    if (func_020123f0(data_02148a78, arg0) == 0) {
-        return 10;
+    if (func_020123f0(data_02148a78, tagName) == 0) {
+        return TIMELINE_TAG_CORNER_LU;
     }
-    if (func_020123f0(data_02148a84, arg0) == 0) {
-        return 11;
+    if (func_020123f0(data_02148a84, tagName) == 0) {
+        return TIMELINE_TAG_CORNER_LD;
     }
-    if (func_020123f0(data_02148a90, arg0) == 0) {
-        return 12;
+    if (func_020123f0(data_02148a90, tagName) == 0) {
+        return TIMELINE_TAG_CORNER_UR;
     }
-    if (func_020123f0(data_02148a9c, arg0) != 0) {
-        return 0;
+    if (func_020123f0(data_02148a9c, tagName) != 0) {
+        return TIMELINE_TAG_UNKNOWN;
     }
-    return 13;
+    return TIMELINE_TAG_CORNER_LR;
 }
 
 void func_020a0fd4(s32 x,s32 y) {
