@@ -431,22 +431,23 @@ extern void func_02001194(u8 *, u8 *);
 extern u8 data_021702b8[];
 extern void func_02001508(u8 *, u8 *, u8 *);
 extern void func_02001160(u8 *, u8 *, u32, u32, u32);
-s32 func_0211d8e0(u32 *arg0, u8 *arg1, u32 arg2) {
-    s32 ret = 0;
-    while (arg1 != NULL) {
-        if (arg2 < *(u8 *)(arg1 + 0x19)) {
-            u16 val = *(u16 *)(arg1 + 0x1A + arg2 * 2);
-            if ((val & 0x300) == 0x100) {
-                void (*fn)(u32 *, u8 *, u32) = *(void (**)(u32 *, u8 *, u32))(arg1 + 0xC);
-                if (fn != NULL) {
-                    fn(arg0, arg1, val & 0xFF);
-                    ret = 1;
+/* Evaluate each enabled mapping in the animation list into the shared result. */
+s32 func_0211d8e0(u32 *result, u8 *animation, u32 targetIndex) {
+    s32 evaluated = 0;
+    while (animation != NULL) {
+        if (targetIndex < *(u8 *)(animation + NITRO_ANIM_MAP_COUNT)) {
+            u16 mapping = *(u16 *)(animation + NITRO_ANIM_MAP + targetIndex * 2);
+            if ((mapping & NITRO_ANIM_MAP_FLAGS) == NITRO_ANIM_MAP_ENABLED) {
+                void (*evaluate)(u32 *, u8 *, u32) = *(void (**)(u32 *, u8 *, u32))(animation + NITRO_ANIM_EVALUATE);
+                if (evaluate != NULL) {
+                    evaluate(result, animation, mapping & NITRO_ANIM_MAP_INDEX);
+                    evaluated = 1;
                 }
             }
         }
-        arg1 = *(u8 **)(arg1 + 0x10);
+        animation = *(u8 **)(animation + NITRO_ANIM_NEXT);
     }
-    return ret;
+    return evaluated;
 }
 
 #pragma push
