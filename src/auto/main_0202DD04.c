@@ -295,17 +295,18 @@ u8 *func_0202e548(u32 arg0) {
     return (arg0 <= 11) ? *(u8 **)((u8 *)data_02160244 + arg0 * 4 + 8) : NULL;
 }
 
-void func_0202e568(u32 arg0) {
-    u8 *node;
-    u32 i;
-    for (i = 0; i < 9; i++) {
-        if (arg0 & (1 << i)) {
-            node = *(u8 **)(data_02160244[2 + i] + 0x10);
-            while (node != NULL) {
-                u8 *obj = *(u8 **)(node + 0);
-                *(u32 *)(obj + 0x80) |= 0x1000;
-                func_0202eac4(0, *(u16 *)(obj + 0x8e));
-                node = *(u8 **)(node + 0xc);
+void func_0202e568(u32 cellMask) {
+    /* Set bit 12 on actors in selected enemy-grid cells and their companion parts. */
+    u8 *occupant;
+    u32 cellIndex;
+    for (cellIndex = 0; cellIndex < 9; cellIndex++) {
+        if (cellMask & (1 << cellIndex)) {
+            occupant = *(u8 **)(data_02160244[2 + cellIndex] + BATTLE_CELL_OCCUPANT_LIST);
+            while (occupant != NULL) {
+                u8 *actor = *(u8 **)(occupant + 0);
+                *(u32 *)(actor + ACTOR_FLAGS_OFFSET) |= ACTOR_FLAG_1000;
+                func_0202eac4(0, *(u16 *)(actor + ACTOR_LINKED_PART_KIND));
+                occupant = *(u8 **)(occupant + BATTLE_OCCUPANT_NEXT);
             }
         }
     }
