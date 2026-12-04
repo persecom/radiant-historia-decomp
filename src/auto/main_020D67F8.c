@@ -149,28 +149,29 @@ void func_020d67f8(void) {
 #pragma optimization_level 4
 
 void func_020d6c9c(void) {
-    s32 i;
-    for (i = 0; i < 3; i++) {
-        if (func_020bd490(0, (u8)i) != 0) {
-            u8 *node;
-            u8 *p;
-            *(u16 *)((u8 *)&data_02160248 + 0) = i;
+    /* Create and position preview actors for the three occupied party slots. */
+    s32 slot;
+    for (slot = 0; slot < 3; slot++) {
+        if (func_020bd490(0, (u8)slot) != 0) {
+            u8 *actor;
+            u8 *unit;
+            *(u16 *)((u8 *)&data_02160248 + 0) = slot;
             *(u32 *)((u8 *)&data_02160248 + 0xc) = 0;
-            func_020d6f58(func_020bd490(1, (u8)i));
-            node = *(u8 **)((u8 *)&data_02160248 + 4);
-            *(u16 *)(node + 0x92) = 0;
-            *(u32 *)(node + 0) = i * 20 + 0x80;
-            *(u32 *)(node + 4) = i * 0x39 + 0x3e;
-            *(u32 *)(node + 8) = 0;
-            *(u16 *)(node + 0x8c) = func_020bd490(1, (u8)i);
-            *(u32 *)(node + 0x64) = 0x2bc;
-            *(u8 *)(node + 0xa1) |= 1;
-            *(u16 *)(node + 0x9a) = 0x1f;
-            actor_set_anim_state(node, 1, 0);
-            p = func_0202fb50(func_020bd490(1, (u8)i), 0);
-            *(u8 **)(node + 0x118) = p;
-            *p = 0;
-            func_021167f0(*(u8 **)&data_02160a6c + 0xac, node);
+            func_020d6f58(func_020bd490(1, (u8)slot));
+            actor = *(u8 **)((u8 *)&data_02160248 + 4);
+            *(u16 *)(actor + 0x92) = 0;
+            *(u32 *)(actor + 0) = slot * 20 + 0x80;
+            *(u32 *)(actor + 4) = slot * 0x39 + 0x3e;
+            *(u32 *)(actor + 8) = 0;
+            *(u16 *)(actor + 0x8c) = func_020bd490(1, (u8)slot);
+            *(u32 *)(actor + PARTY_PREVIEW_ACTOR_SCALE) = 0x2bc;
+            *(u8 *)(actor + PARTY_PREVIEW_ACTOR_FLAGS) |= 1;
+            *(u16 *)(actor + PARTY_PREVIEW_ACTOR_ALPHA) = 0x1f;
+            actor_set_anim_state(actor, 1, 0);
+            unit = func_0202fb50(func_020bd490(1, (u8)slot), 0);
+            *(u8 **)(actor + 0x118) = unit;
+            *unit = 0;
+            func_021167f0(*(u8 **)&data_02160a6c + PARTY_PREVIEW_LIST, actor);
         }
     }
 }
