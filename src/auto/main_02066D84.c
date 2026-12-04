@@ -54,8 +54,9 @@ void func_02066d84(void) {
     *(s32 *)(screen + SCREEN_VIEW_SCREEN_Y) = (*(s32 *)(screen + SCREEN_VIEW_POSITION + 4) * *(s32 *)(screen + SCREEN_VIEW_SCALE)) / 4096 + SCREEN_VIEW_CENTER_Y;
 }
 
-void func_02066eac(s32 arg0) {
-    s32 val = 0x3f6;
+/* Create particle lists, register update and draw tasks, and load the texture group. */
+void func_02066eac(s32 textureGroup) {
+    s32 updatePriority = 0x3f6;
     if (data_021600e8 != NULL) {
         return;
     }
@@ -64,19 +65,19 @@ void func_02066eac(s32 arg0) {
     func_021167ac(data_021600e8 + 0x48, 0x60);
     func_021167ac(data_021600e8 + 0x54, 0x24);
     *(void (**)(void))data_021600e8 = func_0206ed38;
-    *(s32 *)(data_021600e8 + 4) = val;
+    *(s32 *)(data_021600e8 + 4) = updatePriority;
     func_0210d9e4(data_021600e8);
     *(void (**)(void))(data_021600e8 + 0x14) = func_02067744;
-    *(s32 *)(data_021600e8 + 0x18) = val - 0xc;
+    *(s32 *)(data_021600e8 + 0x18) = updatePriority - 0xc;
     func_0210db70(data_021600e8 + 0x14);
-    if (arg0 == 0x12) {
+    if (textureGroup == 0x12) {
         *(void (**)(void))(data_021600e8 + 0x28) = func_02067744;
-        *(s32 *)(data_021600e8 + 0x2c) = val - 0xc;
+        *(s32 *)(data_021600e8 + 0x2c) = updatePriority - 0xc;
         func_0210dbd0(data_021600e8 + 0x28);
     } else {
         *(void (**)(void))(data_021600e8 + 0x28) = NULL;
     }
-    func_0206713c(arg0, 0);
+    func_0206713c(textureGroup, 0);
 }
 
 void linked_list_remove(void *,void *);
