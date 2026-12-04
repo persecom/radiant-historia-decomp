@@ -484,15 +484,16 @@ void func_02026d20(void) {
     }
 }
 
-void *func_02026d70(u32 arg0, u32 arg1, u32 arg2) {
-    u32 *node = func_0210c594(0x1c, data_02155c3c);
-    node[0] = arg0;
-    node[1] = arg1;
-    node[2] = arg2;
-    node[3] = (u32)func_02032c44();
-    func_021167f0((u8 *)data_0216007c[1] + 0x18, node);
+/* Allocate and enqueue a battle action with its own motion work object. */
+void *func_02026d70(u32 actor, u32 actionEntry, u32 actionContextValue) {
+    u32 *queuedAction = func_0210c594(0x1c, data_02155c3c);
+    queuedAction[0] = actor;
+    queuedAction[1] = actionEntry;
+    queuedAction[2] = actionContextValue;
+    queuedAction[3] = (u32)func_02032c44();
+    func_021167f0((u8 *)data_0216007c[1] + 0x18, queuedAction);
     *(u16 *)((u8 *)data_0216007c[1] + 0x16) += 1;
-    return node;
+    return queuedAction;
 }
 
 void func_02026ddc(void *arg0) {
