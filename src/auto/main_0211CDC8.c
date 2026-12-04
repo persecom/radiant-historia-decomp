@@ -291,24 +291,25 @@ void func_0211d49c(u8 *arg0) {
     }
 }
 
-s32 func_0211d520(u8 *arg0, void *arg1) {
-    u32 i;
-    s32 ret = 1;
-    for (i = 0; i < *(u8 *)(arg0 + 9); i++) {
-        u8 *mdl = NULL;
-        if (arg0 != NULL) {
-            u32 *entry = (u32 *)get_res_data_by_idx(arg0 + 8, i);
+/* Bind textures and palettes for every model in the resource, reporting missing names. */
+s32 func_0211d520(u8 *modelSet, void *textureResource) {
+    u32 modelIndex;
+    s32 allFound = 1;
+    for (modelIndex = 0; modelIndex < *(u8 *)(modelSet + 9); modelIndex++) {
+        u8 *model = NULL;
+        if (modelSet != NULL) {
+            u32 *entry = (u32 *)get_res_data_by_idx(modelSet + 8, modelIndex);
             if (entry != NULL) {
-                mdl = arg0 + *entry;
-                goto got_mdl;
+                model = modelSet + *entry;
+                goto got_model;
             }
         }
-        mdl = NULL;
-    got_mdl:
-        ret &= func_0211d144(mdl, arg1);
-        ret &= func_0211d3a0(mdl, arg1);
+        model = NULL;
+    got_model:
+        allFound &= func_0211d144(model, textureResource);
+        allFound &= func_0211d3a0(model, textureResource);
     }
-    return ret;
+    return allFound;
 }
 
 void func_0211d5d0(u8 *arg0) {
