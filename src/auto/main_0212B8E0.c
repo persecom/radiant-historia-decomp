@@ -457,23 +457,24 @@ void func_0212c2d8(u8 *arg0, void *arg1, u32 arg2, u32 arg3) {
     }
 }
 
-void func_0212c338(u8 *arg0) {
-    u32 x = *(u32 *)(arg0 + 0x94);
-    void *obj;
-    if (arg0 == NULL) {
+void func_0212c338(u8 *playback) {
+    /* Restart the owned input stream for seamless ADXT playback. */
+    u32 reader = *(u32 *)(playback + ADXT_FILENAME_READER);
+    void *inputStream;
+    if (playback == NULL) {
         func_0212bda8(data_02156c74);
         return;
     }
     func_021281b0();
     func_0212a9dc();
-    *(u8 *)(arg0 + 2) = 4;
-    func_02128030(arg0, *(u32 *)(arg0 + 0x10));
-    obj = *(void **)(arg0 + 0x14);
-    ((void (*)(void *))(*(u32 **)obj)[5])(obj);
-    func_0212e608(x, *(s16 *)(arg0 + 0x3e) << 11);
+    *(u8 *)(playback + ADXT_SOURCE_MODE) = ADXT_SOURCE_SEAMLESS;
+    func_02128030(playback, *(u32 *)(playback + ADXT_OWNED_STREAM));
+    inputStream = *(void **)(playback + ADXT_STREAM);
+    ((void (*)(void *))(*(u32 **)inputStream)[ADXT_STREAM_RESET_SLOT])(inputStream);
+    func_0212e608(reader, *(s16 *)(playback + ADXT_READER_SECTORS) << ADXT_SECTOR_BYTE_SHIFT);
     func_0212a9e8();
-    func_0212e5f8(x);
-    func_02128880(arg0, 1);
+    func_0212e5f8(reader);
+    func_02128880(playback, 1);
 }
 
 void func_0212c3b0(void *arg0, void *arg1) {
