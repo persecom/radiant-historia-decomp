@@ -11,4 +11,13 @@
 /* Byte offset of the ADXB key-state acquisition count. */
 #define ADXB_KEY_STATE_ACQUIRE_COUNT 12
 
+/* ADXB decoder pool and caller-supplied output buffer configuration. */
+enum AdxbDecoderLayout {
+    ADXB_DECODER_COUNT = 4, ADXB_DECODER_SIZE = 0xf4,
+    ADXB_CORE_DECODER = 8, ADXB_OUTPUT_CONFIG_38 = 0x38,
+    ADXB_OUTPUT_BUFFER = 0x3c, ADXB_OUTPUT_CAPACITY = 0x40,
+    ADXB_OUTPUT_CONFIG_44 = 0x44,
+    ADXB_QUERY_OUTPUT_CALLBACK = 0x78, ADXB_QUERY_OUTPUT_CONTEXT = 0x7c,
+    ADXB_COMMIT_OUTPUT_CALLBACK = 0x80, ADXB_COMMIT_OUTPUT_CONTEXT = 0x84
+};
 #endif
