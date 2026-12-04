@@ -79,27 +79,28 @@ extern void func_02026578(void *);
 
 void func_020d2ac4(Unk3 *);
 void func_020d28e4(void) {
-UnkC *p=data_02160244;
-Unk20 buf;
-func_020a5138();
-func_020bb508(*(void **)(data_02160260+0x4c));
-func_020bb528(*(void **)(data_02160260+0x4c));
-func_020d2ac4((Unk3 *)p->ptrFc);
-func_020d2ac4((Unk3 *)p->ptr100);
-func_020d3160(3,0,0,0);
-if(p && !(*(u32 *)(data_02160a74+0x58)&0x4000) && !*(u16 *)(data_02160a74+0x1e0) && !data_02160a74[0x1e2]) {
-void *q=*(void **)((u8 *)p+0xec);
-if(q) func_020c0454(q,1);
-}
-func_020c0588();
-if(data_02160204[0x121]&1) {
-buf=data_02144920;
-if(!(data_02160204[0x121]&2)) func_020a3bbc(0x67); else func_020a3bbc(0x68);
-buf.unk[1]=0; buf.unk[2]=0; buf.unk[3]=40; buf.unk[4]=14;
-buf.unk[7]=700; buf.unk[8]=40; buf.unk[9]=14; buf.unk[5]=216; buf.unk[6]=4;
-func_021098ac(&buf);
-data_02160204[0x121]=0;
-}
+    /* Draw battle HUD elements, actor HP, and the pending status indicator. */
+    UnkC *battleUi = data_02160244;
+    Unk20 statusQuad;
+    func_020a5138();
+    func_020bb508(*(void **)(data_02160260 + 0x4c));
+    func_020bb528(*(void **)(data_02160260 + 0x4c));
+    func_020d2ac4((Unk3 *)battleUi->ptrFc);
+    func_020d2ac4((Unk3 *)battleUi->ptr100);
+    func_020d3160(3, 0, 0, 0);
+    if (battleUi && !(*(u32 *)(data_02160a74 + 0x58) & 0x4000) && !*(u16 *)(data_02160a74 + 0x1e0) && !data_02160a74[0x1e2]) {
+        void *actor = *(void **)((u8 *)battleUi + 0xec);
+        if (actor) func_020c0454(actor, 1);
+    }
+    func_020c0588();
+    if (data_02160204[0x121] & 1) {
+        statusQuad = data_02144920;
+        if (!(data_02160204[0x121] & 2)) func_020a3bbc(0x67); else func_020a3bbc(0x68);
+        statusQuad.unk[1] = 0; statusQuad.unk[2] = 0; statusQuad.unk[3] = 40; statusQuad.unk[4] = 14;
+        statusQuad.unk[7] = 700; statusQuad.unk[8] = 40; statusQuad.unk[9] = 14; statusQuad.unk[5] = 216; statusQuad.unk[6] = 4;
+        func_021098ac(&statusQuad);
+        data_02160204[0x121] = 0;
+    }
 }
 
 void func_020d2a44(s8 arg0, u8 arg1, s16 arg2) {
