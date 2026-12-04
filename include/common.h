@@ -1642,6 +1642,16 @@ enum BattleStatusDisplayLayout {
 };
 
 /* Timed status list nodes retain their successor while expiration removes them. */
+/* World map point CSV rows share the same layout with time-move map points. */
+enum WorldPointLayout {
+    WORLD_POINT_ID = 0, WORLD_POINT_ROW = 2,
+    WORLD_POINT_X = 6, WORLD_POINT_Y = 8,
+    WORLD_POINT_NAME = 0x1c, WORLD_POINT_DESCRIPTION = 0x5c
+};
+enum WorldPointTableKind {
+    WORLD_POINT_TABLE_WORLD = 0, WORLD_POINT_TABLE_TIME_MOVE = 1
+};
+
 typedef struct AdxTrackPathTable { u32 paths[24]; } AdxTrackPathTable;
 typedef struct AdxMusicPlayers {
     u8 unk_00[8];
