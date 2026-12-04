@@ -235,40 +235,41 @@ void func_0211d2c4(u8 *arg0, u8 *arg1, u8 *arg2, u16 *arg3) {
     arg1[3] |= 1;
 }
 
-s32 func_0211d3a0(void *arg0_v, void *arg1_v) {
-    u8 *arg0 = (u8 *)arg0_v;
-    u8 *arg1 = (u8 *)arg1_v;
-    u8 *r8 = (arg0 != NULL && *(u32 *)(arg0 + 8) != 0) ? (arg0 + *(u32 *)(arg0 + 8)) : NULL;
-    u8 *r5 = r8 + *(u16 *)(r8 + 2);
-    u32 i;
-    s32 ret = 1;
+s32 func_0211d3a0(void *modelResource, void *textureResource) {
+    /* Bind each model palette name to the texture resource, reporting any missing palettes. */
+    u8 *model = (u8 *)modelResource;
+    u8 *texture = (u8 *)textureResource;
+    u8 *materials = (model != NULL && *(u32 *)(model + MODEL_MATERIAL_BLOCK_OFFSET) != 0) ? (model + *(u32 *)(model + MODEL_MATERIAL_BLOCK_OFFSET)) : NULL;
+    u8 *paletteBindings = materials + *(u16 *)(materials + MATERIAL_PALETTE_DICT_OFFSET);
+    u32 bindingIndex;
+    s32 allFound = 1;
 
-    for (i = 0; i < r5[1]; i++) {
-        u8 *name;
-        u16 *res;
-        if (r5 != NULL && i < *(volatile u8 *)(r5 + 1)) {
-            u8 *p = r5 + *(u16 *)(r5 + 6);
-            name = (p + *(u16 *)(p + 2)) + (i << 4);
+    for (bindingIndex = 0; bindingIndex < paletteBindings[RESOURCE_DICT_COUNT]; bindingIndex++) {
+        u8 *paletteName;
+        u16 *palette;
+        if (paletteBindings != NULL && bindingIndex < *(volatile u8 *)(paletteBindings + RESOURCE_DICT_COUNT)) {
+            u8 *entryBlock = paletteBindings + *(u16 *)(paletteBindings + RESOURCE_DICT_ENTRY_OFFSET);
+            paletteName = (entryBlock + *(u16 *)(entryBlock + 2)) + (bindingIndex << 4);
         } else {
-            name = NULL;
+            paletteName = NULL;
         }
-        res = (arg1 != NULL && *(u16 *)(arg1 + 0x34) != 0) ? (u16 *)func_02120c74(arg1 + *(u16 *)(arg1 + 0x34), name) : NULL;
-        if (res != NULL) {
-            u8 *entry;
-            if (r5 != NULL && i < r5[1]) {
-                u16 stride = *(u16 *)(r5 + *(u16 *)(r5 + 6));
-                entry = (r5 + *(u16 *)(r5 + 6) + 4) + stride * i;
+        palette = (texture != NULL && *(u16 *)(texture + TEXTURE_PALETTE_DICT_OFFSET) != 0) ? (u16 *)func_02120c74(texture + *(u16 *)(texture + TEXTURE_PALETTE_DICT_OFFSET), paletteName) : NULL;
+        if (palette != NULL) {
+            u8 *binding;
+            if (paletteBindings != NULL && bindingIndex < paletteBindings[RESOURCE_DICT_COUNT]) {
+                u16 entryStride = *(u16 *)(paletteBindings + *(u16 *)(paletteBindings + RESOURCE_DICT_ENTRY_OFFSET));
+                binding = (paletteBindings + *(u16 *)(paletteBindings + RESOURCE_DICT_ENTRY_OFFSET) + 4) + entryStride * bindingIndex;
             } else {
-                entry = NULL;
+                binding = NULL;
             }
-            if (!(entry[3] & 1)) {
-                func_0211d2c4(r8, entry, arg1, res);
+            if (!(binding[MATERIAL_PALETTE_BINDING_FLAGS] & MATERIAL_PALETTE_BOUND)) {
+                func_0211d2c4(materials, binding, texture, palette);
             }
         } else {
-            ret = 0;
+            allFound = 0;
         }
     }
-    return ret;
+    return allFound;
 }
 
 #pragma scheduling reset
