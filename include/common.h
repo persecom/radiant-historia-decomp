@@ -2573,6 +2573,12 @@ enum UiGridViewLayout {
     UI_GRID_FIXED_ONE = 4096, UI_GRID_FOLLOW_THRESHOLD = 0x3000
 };
 /* Seven records of source x/y/width/height, offset x/y/z, texture and ID. */
+/* UI action flags prevent conflicting button and confirmation actions. */
+enum UiActionFlagOperation {
+    UI_ACTION_FLAGS_RESET = 0, UI_ACTION_FLAGS_SET = 1,
+    UI_ACTION_FLAGS_CLEAR = 2, UI_ACTION_FLAGS_TEST = 3,
+    UI_ACTION_FLAGS_OFFSET = 0x13ec
+};
 typedef struct UiGridOverlayLayout { s16 v[63]; } UiGridOverlayLayout;
 
 /* Battle scene view state and the actor links traversed when changing views. */
