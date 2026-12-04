@@ -1,6 +1,7 @@
 /* 26 functions from 0x02138E00 to 0x02139CDC (main), found by ds-decomp. */
 #include "common.h"
 #include "audio_synthesis.h"
+#include "audio_container.h"
 typedef struct {
  u8 pad0; u8 state; u8 flag2; u8 pad3[5];
  u32 field8; u8 padc[0x54]; s16 field60; u8 pad62[0x46];
@@ -98,21 +99,22 @@ void func_02139a9c(void *arg0, void *arg1) {
     }
 }
 
-s32 func_02139ab8(u8 *arg0, s32 arg1, u16 *arg2) {
-    s32 i;
-    s32 found = 0x7fffffff;
+/* Find the first RIFF signature and return its byte offset truncated to 16 bits. */
+s32 func_02139ab8(u8 *buffer, s32 byteCount, u16 *markerOffset) {
+    s32 offset;
+    s32 foundOffset = AUDIO_RIFF_SEARCH_NOT_FOUND;
 
-    for (i = 0; i < arg1 - 3; i++) {
-        if (func_020138b8(arg0 + i, data_0215cc64, 4) == 0) {
-            found = (i < 0x7fffffff) ? i : 0x7fffffff;
+    for (offset = 0; offset < byteCount - 3; offset++) {
+        if (func_020138b8(buffer + offset, data_0215cc64, AUDIO_RIFF_SIGNATURE_BYTES) == 0) {
+            foundOffset = (offset < AUDIO_RIFF_SEARCH_NOT_FOUND) ? offset : AUDIO_RIFF_SEARCH_NOT_FOUND;
             break;
         }
     }
-    if (found != 0x7fffffff) {
-        *arg2 = found;
+    if (foundOffset != AUDIO_RIFF_SEARCH_NOT_FOUND) {
+        *markerOffset = foundOffset;
         return 0;
     }
-    *arg2 = 0;
+    *markerOffset = 0;
     return -1;
 }
 
