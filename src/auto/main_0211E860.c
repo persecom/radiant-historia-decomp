@@ -1,5 +1,6 @@
 /* 13 functions from 0x0211DDAC to 0x0211EA84 (main), found by ds-decomp. */
 #include "common.h"
+#include "sbc_render.h"
 typedef struct {u32 x,y;} Pair_0211e3ec;
 extern u8 data_02170464[];
 extern const u32 data_02144f08[];
@@ -53,32 +54,32 @@ advance:
 }
 
 extern void func_02120534(void *, u32);
-void func_0211e910(u8 *arg0, u32 arg1, u8 *arg2) {
-    u32 mode = *(void **)(arg0 + 0x20) != NULL ? arg0[0x91] : 0;
+/* Submit a shape's display list with the configured SBC callback stages. */
+void func_0211e910(u8 *state, u32 unused, u8 *shape) {
+    u32 timing = *(void **)(state + SBC_SHAPE_CALLBACK) != NULL ? state[SBC_SHAPE_CALLBACK_TIMING] : 0;
     u32 handled;
-
-    (void)arg1;
-    if (mode == 1) {
-        *(u32 *)(arg0 + 8) &= ~0x40;
-        (*(void (**)(void *))(arg0 + 0x20))(arg0);
-        mode = *(void **)(arg0 + 0x20) != NULL ? arg0[0x91] : 0;
-        handled = *(u32 *)(arg0 + 8) & 0x40;
+    (void)unused;
+    if (timing == SBC_CALLBACK_BEFORE) {
+        *(u32 *)(state + 8) &= ~SBC_STATE_CALLBACK_HANDLED;
+        (*(void (**)(void *))(state + SBC_SHAPE_CALLBACK))(state);
+        timing = *(void **)(state + SBC_SHAPE_CALLBACK) != NULL ? state[SBC_SHAPE_CALLBACK_TIMING] : 0;
+        handled = *(u32 *)(state + 8) & SBC_STATE_CALLBACK_HANDLED;
     } else {
         handled = 0;
     }
     if (!handled) {
-        if (!(*(u32 *)(arg0 + 8) & 0x100)) {
-            func_02120534(arg2 + *(u32 *)(arg2 + 8), *(u32 *)(arg2 + 0xc));
+        if (!(*(u32 *)(state + 8) & SBC_SUPPRESS_GEOMETRY)) {
+            func_02120534(shape + *(u32 *)(shape + SBC_SHAPE_DISPLAY_LIST_OFFSET), *(u32 *)(shape + SBC_SHAPE_DISPLAY_LIST_SIZE));
         }
     }
-    if (mode == 2) {
-        *(u32 *)(arg0 + 8) &= ~0x40;
-        (*(void (**)(void *))(arg0 + 0x20))(arg0);
-        mode = *(void **)(arg0 + 0x20) != NULL ? arg0[0x91] : 0;
+    if (timing == SBC_CALLBACK_MIDDLE) {
+        *(u32 *)(state + 8) &= ~SBC_STATE_CALLBACK_HANDLED;
+        (*(void (**)(void *))(state + SBC_SHAPE_CALLBACK))(state);
+        timing = *(void **)(state + SBC_SHAPE_CALLBACK) != NULL ? state[SBC_SHAPE_CALLBACK_TIMING] : 0;
     }
-    if (mode == 3) {
-        *(u32 *)(arg0 + 8) &= ~0x40;
-        (*(void (**)(void *))(arg0 + 0x20))(arg0);
+    if (timing == SBC_CALLBACK_AFTER) {
+        *(u32 *)(state + 8) &= ~SBC_STATE_CALLBACK_HANDLED;
+        (*(void (**)(void *))(state + SBC_SHAPE_CALLBACK))(state);
     }
 }
 
