@@ -634,19 +634,20 @@ s32 func_021090f4(u32 playerIndex, s32 includeStatus3) {
             return -1;
     }
 }
-void func_0210950c(u32 arg0) {
-    Unk02109444 *s = (Unk02109444 *)arg0;
-    u8 *p = s->buf;
-    s->cur = p;
-    if (func_02109f84(p) != 0) {
+void func_0210950c(u32 readerAddress) {
+    /* Split CSV fields in place, skipping Shift-JIS trail bytes when scanning delimiters. */
+    CsvReader *reader = (CsvReader *)readerAddress;
+    u8 *cursor = reader->buf;
+    reader->cur = cursor;
+    if (func_02109f84(cursor) != 0) {
         return;
     }
-    while (*p != 0) {
-        if (*p == ',' || *p == '\r') {
-            *p = 0;
-        } else if ((*p >= 0x81 && *p <= 0x9f) || (*p >= 0xe0 && *p <= 0xfc)) {
-            p++;
+    while (*cursor != 0) {
+        if (*cursor == ',' || *cursor == '\r') {
+            *cursor = 0;
+        } else if ((*cursor >= 0x81 && *cursor <= 0x9f) || (*cursor >= 0xe0 && *cursor <= 0xfc)) {
+            cursor++;
         }
-        p++;
+        cursor++;
     }
 }
