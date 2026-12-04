@@ -426,16 +426,17 @@ void func_02005650(s32 clear, u32 irqFlags) {
 void func_020056c4(void) {
 }
 
-void func_020056c8(s32 index) {
-    u32 bit = 1 << data_02145ba8[index];
-    void (*fp)(void *) = *(void (**)(void *))(data_0215cd7c + index * 12);
-    *(void (**)(void *))(data_0215cd7c + index * 12) = NULL;
-    if (fp != NULL) {
-        fp(*(void **)(data_0215cd84 + index * 12));
+/* Dispatch a one-shot DMA/timer callback and disable its IRQ unless retained. */
+void func_020056c8(s32 callbackIndex) {
+    u32 irqMask = 1 << data_02145ba8[callbackIndex];
+    void (*callback)(void *) = *(void (**)(void *))(data_0215cd7c + callbackIndex * IRQ_CALLBACK_RECORD_BYTES);
+    *(void (**)(void *))(data_0215cd7c + callbackIndex * IRQ_CALLBACK_RECORD_BYTES) = NULL;
+    if (callback != NULL) {
+        callback(*(void **)(data_0215cd84 + callbackIndex * IRQ_CALLBACK_RECORD_BYTES));
     }
-    *(volatile u32 *)((u32)data_027e0000 + 0x3ff8) |= bit;
-    if (*(u32 *)(data_0215cd80 + index * 12) == 0) {
-        func_020059e4(bit);
+    *(volatile u32 *)((u32)data_027e0000 + TICK_ALARM_IRQ_CHECK_OFFSET) |= irqMask;
+    if (*(u32 *)(data_0215cd80 + callbackIndex * IRQ_CALLBACK_RECORD_BYTES) == 0) {
+        func_020059e4(irqMask);
     }
 }
 
