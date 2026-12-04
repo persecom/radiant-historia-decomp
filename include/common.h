@@ -2359,6 +2359,22 @@ typedef struct {
 } RotationMatrixFx12;
 #define ROTATION_FX12_ONE 4096
 
+/* Battle UI owns three scheduled callbacks and ten auxiliary records. */
+enum BattleUiInitialization {
+    BATTLE_UI_STATE_SIZE = 0x1fc,
+    BATTLE_UI_UPDATE_PRIORITY = 0x3eb,
+    BATTLE_UI_DRAW_PRIORITY = 0x3e8,
+    BATTLE_UI_UPDATE_TASK = 0,
+    BATTLE_UI_DRAW_TASK = 0x14,
+    BATTLE_UI_GRID_DRAW_TASK = 0x28,
+    BATTLE_UI_OBJECT_LIST = 0x40,
+    BATTLE_UI_ENTRY_LIST = 0x4c,
+    BATTLE_UI_AUX_RECORDS = 0x110,
+    BATTLE_UI_AUX_RECORD_COUNT = 10,
+    BATTLE_UI_AUX_RECORD_SIZE = 0x10,
+    BATTLE_UI_LIST_1A4 = 0x1a4
+};
+
 
 typedef struct Unk_020895a0 {
     s32 unk0;
