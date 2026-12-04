@@ -2,6 +2,12 @@
  * in new headers next to it. */
 #ifndef COMMON_H
 #define COMMON_H
+/* Geometry FIFO DMA uses 32-bit words, a fixed destination and a completion IRQ. */
+enum GeometryFifoDmaConstants {
+    GEOMETRY_FIFO_REGISTER = 0x04000400,
+    GEOMETRY_FIFO_DMA_TIMING = 0x38000000,
+    GEOMETRY_FIFO_DMA_CONTROL = -0x3c00000
+};
 /* Power-management commands wait between retries and callback polls. */
 enum PmCommandWait {
     PM_COMMAND_POLL_DELAY = 0x51d23,
