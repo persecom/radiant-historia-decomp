@@ -349,47 +349,41 @@ s32 func_020f2198(void *destinationData, void *patchList) {
 }
 
 extern char data_02151df0[];
-s32 func_020f242c(void *arg0, void *arg1)
+/* Copy each listed NCLR palette bank into the destination palette, failing on invalid banks or missing files. */
+s32 func_020f242c(void *destinationPalette, void *patchList)
 {
-  u8 *node = *((u8 **) arg1);
-  while (node != NULL)
-  {
-    u8 *dst = *((u8 **) (((u8 *) arg0) + 0xc));
-    u16 idx1 = *((u16 *) (node + 0x102));
-    u16 idx2 = *((u16 *) (node + 0x106));
-    char buf[0x100];
-    void *pal;
-    s32 size;
-    s32 ptr;
-    u8 *d;
-    u8 *s;
-    u32 i;
-    i = idx2;
-    if ((idx1 > 0xf) || (idx2 > 0xf))
-    {
-      return 0;
+    u8 *patch = *((u8 **)patchList);
+    while (patch != NULL) {
+        u8 *destinationData = *((u8 **)(((u8 *)destinationPalette) + PALETTE_PATCH_DATA));
+        u16 destinationBank = *((u16 *)(patch + PALETTE_PATCH_DEST_BANK));
+        u16 sourceBank = *((u16 *)(patch + PALETTE_PATCH_SOURCE_BANK));
+        char path[PALETTE_PATCH_PATH_BYTES];
+        void *sourcePalette;
+        s32 fileSize;
+        s32 fileBuffer;
+        u8 *destination;
+        u8 *source;
+        u32 byteIndex;
+        byteIndex = sourceBank;
+        if ((destinationBank > PALETTE_PATCH_MAX_BANK) || (sourceBank > PALETTE_PATCH_MAX_BANK)) {
+            return 0;
+        }
+        func_02005e80(path, data_02151df0, patch);
+        fileBuffer = func_0210ab44(&sourcePalette, path, &fileSize);
+        if (fileBuffer == 0) {
+            return 0;
+        }
+        destination = destinationData + (destinationBank * PALETTE_PATCH_BANK_BYTES);
+        source = (*((u8 **)(((u8 *)sourcePalette) + PALETTE_PATCH_DATA))) + (byteIndex * PALETTE_PATCH_BANK_BYTES);
+        for (byteIndex = 0; byteIndex < PALETTE_PATCH_BANK_BYTES; byteIndex++) {
+            *(destination++) = *(source++);
+        }
+        if (fileBuffer != 0) {
+            func_0210c5dc((void *)fileBuffer);
+        }
+        patch = *((u8 **)(patch + PALETTE_PATCH_NEXT));
     }
-    func_02005e80(buf, data_02151df0, node);
-    ptr = func_0210ab44(&pal, buf, &size);
-    if (ptr == 0)
-    {
-      return 0;
-    }
-    d = dst + (idx1 * 0x20);
-    s = (*((u8 **) (((u8 *) pal) + 0xc))) + (i * 0x20);
-    for (i = 0; i < 0x20; i++)
-    {
-      *(d++) = *(s++);
-    }
-
-    if (ptr != 0)
-    {
-      func_0210c5dc((void *) ptr);
-    }
-    node = *((u8 **) (node + 0x118));
-  }
-
-  return 1;
+    return 1;
 }
 
 BOOL func_020f24f4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
