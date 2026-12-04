@@ -176,55 +176,56 @@ s32 func_02081f4c(s32 itemIndex) {
 
 extern s32 func_02085110(u8);
 extern u8 *func_02021f10(s32);
-s32 func_02082328(s32 arg0) {
-    u8 buf[0x64];
+/* Allow a healing item when at least one selected character is below the affected stat's maximum. */
+s32 func_02082328(s32 itemIndex) {
+    u8 item[0x64];
     s32 zero = 0;
-    s16 who;
-    s32 all = 1;
-    u8 *p;
-    s16 kind;
+    s16 partySlot;
+    s32 allFull = 1;
+    u8 *character;
+    s16 effectKind;
 
-    func_02081f08((u32 *)buf, (u8)arg0);
-    kind = *(s16 *)(buf + 8);
-    if (kind == 501) {
-        if (buf[0xa] == 0xc) {
-            for (who = 0; who < data_0216010c[0x614]; who++) {
-                p = func_02021f10(func_02085110((u8)who));
-                if (*(u16 *)(p + 0x10) != *(u16 *)(p + 0x12) + *(s16 *)(p + 0x24)) {
-                    all = zero;
+    func_02081f08((u32 *)item, (u8)itemIndex);
+    effectKind = *(s16 *)(item + 8);
+    if (effectKind == INVENTORY_HEAL_HP) {
+        if (item[0xa] == INVENTORY_HEAL_PARTY) {
+            for (partySlot = 0; partySlot < data_0216010c[0x614]; partySlot++) {
+                character = func_02021f10(func_02085110((u8)partySlot));
+                if (*(u16 *)(character + PARTY_CURRENT_HP) != *(u16 *)(character + PARTY_MAX_HP) + *(s16 *)(character + PARTY_BONUS_HP)) {
+                    allFull = zero;
                 }
             }
-            if (all == 1) {
+            if (allFull == 1) {
                 return 0;
             } else {
                 return 1;
             }
         }
-        p = func_02021f10(func_02085110(data_0216010c[0x50de]));
-        if (*(u16 *)(p + 0x10) == *(u16 *)(p + 0x12) + *(s16 *)(p + 0x24)) {
-            all = zero;
+        character = func_02021f10(func_02085110(data_0216010c[0x50de]));
+        if (*(u16 *)(character + PARTY_CURRENT_HP) == *(u16 *)(character + PARTY_MAX_HP) + *(s16 *)(character + PARTY_BONUS_HP)) {
+            allFull = zero;
         }
-        return all;
+        return allFull;
     }
-    if (kind == 502) {
-        if (buf[0xa] == 0xc) {
-            for (who = 0; who < data_0216010c[0x614]; who++) {
-                p = func_02021f10(func_02085110((u8)who));
-                if (*(u16 *)(p + 0x14) != *(u16 *)(p + 0x16) + *(s16 *)(p + 0x26)) {
-                    all = zero;
+    if (effectKind == INVENTORY_HEAL_MP) {
+        if (item[0xa] == INVENTORY_HEAL_PARTY) {
+            for (partySlot = 0; partySlot < data_0216010c[0x614]; partySlot++) {
+                character = func_02021f10(func_02085110((u8)partySlot));
+                if (*(u16 *)(character + PARTY_CURRENT_MP) != *(u16 *)(character + PARTY_MAX_MP) + *(s16 *)(character + PARTY_BONUS_MP)) {
+                    allFull = zero;
                 }
             }
-            if (all == 1) {
+            if (allFull == 1) {
                 return 0;
             } else {
                 return 1;
             }
         }
-        p = func_02021f10(func_02085110(data_0216010c[0x50de]));
-        if (*(u16 *)(p + 0x14) == *(u16 *)(p + 0x16) + *(s16 *)(p + 0x26)) {
-            all = zero;
+        character = func_02021f10(func_02085110(data_0216010c[0x50de]));
+        if (*(u16 *)(character + PARTY_CURRENT_MP) == *(u16 *)(character + PARTY_MAX_MP) + *(s16 *)(character + PARTY_BONUS_MP)) {
+            allFull = zero;
         }
-        return all;
+        return allFull;
     }
     return zero;
 }
