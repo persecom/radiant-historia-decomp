@@ -156,19 +156,20 @@ void func_0203160c(void) {
 void func_02031658(void) {
 }
 
-void *func_0203165c(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u16 arg4) {
-    u8 *node = func_02031c24(arg0);
-    if (node != NULL) {
-        return node;
+/* Return an existing battle marker or create one at the supplied whole-unit position. */
+void *func_0203165c(u32 markerId, u32 x, u32 y, u32 z, u16 value) {
+    u8 *marker = func_02031c24(markerId);
+    if (marker != NULL) {
+        return marker;
     }
-    node = func_0210c594(0x2c, data_02155c3c);
-    node[8] = arg0;
-    *(u16 *)(node + 0x20) = arg4;
-    *(u32 *)(node + 0xc) = arg1 << 12;
-    *(u32 *)(node + 0x10) = arg2 << 12;
-    *(u32 *)(node + 0x14) = arg3 << 12;
-    func_021167f0(&data_0216008c->unk2c, node);
-    return node;
+    marker = func_0210c594(BATTLE_MARKER_BYTES, data_02155c3c);
+    marker[BATTLE_MARKER_ID] = markerId;
+    *(u16 *)(marker + BATTLE_MARKER_VALUE) = value;
+    *(u32 *)(marker + BATTLE_MARKER_X) = x << BATTLE_MARKER_POSITION_SHIFT;
+    *(u32 *)(marker + BATTLE_MARKER_Y) = y << BATTLE_MARKER_POSITION_SHIFT;
+    *(u32 *)(marker + BATTLE_MARKER_Z) = z << BATTLE_MARKER_POSITION_SHIFT;
+    func_021167f0(&data_0216008c->unk2c, marker);
+    return marker;
 }
 
 void func_020316d8(void) {
