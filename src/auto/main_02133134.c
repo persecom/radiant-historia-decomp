@@ -723,25 +723,26 @@ void func_02133e54(s8 *arg0, s8 *arg1) {
     }
 }
 
-u32 func_02133ee0(u8 *arg0) {
-    s32 readSize = 0;
-    if (data_02174f9c[0x1cd] == 0) {
-        if (data_02174f9c[0x1cc] != 0) {
-            readSize = func_0200bb3c(*(void **)(arg0 + 0x4c), *(void **)(arg0 + 0x54), *(s32 *)(arg0 + 0x74));
+/* Submit a native file read, zero-pad a short read, and return its rounded-up block count. */
+u32 func_02133ee0(u8 *request) {
+    s32 bytesRead = 0;
+    if (data_02174f9c[NATIVE_FILE_READ_DISABLED_WORD] == 0) {
+        if (data_02174f9c[NATIVE_FILE_SYNC_READ_WORD] != 0) {
+            bytesRead = func_0200bb3c(*(void **)(request + NATIVE_FILE_HANDLE), *(void **)(request + NATIVE_FILE_READ_BUFFER), *(s32 *)(request + NATIVE_FILE_READ_BYTES));
         } else {
-            readSize = func_0200bb90(*(void **)(arg0 + 0x4c), *(void **)(arg0 + 0x54), *(s32 *)(arg0 + 0x74));
+            bytesRead = func_0200bb90(*(void **)(request + NATIVE_FILE_HANDLE), *(void **)(request + NATIVE_FILE_READ_BUFFER), *(s32 *)(request + NATIVE_FILE_READ_BYTES));
         }
-        if (*(s32 *)(arg0 + 0x74) < 0 || readSize < 0) {
-            readSize = 0;
+        if (*(s32 *)(request + NATIVE_FILE_READ_BYTES) < 0 || bytesRead < 0) {
+            bytesRead = 0;
         } else {
-            if (readSize < *(s32 *)(arg0 + 0x74)) {
-                func_02008f74((u8 *)*(void **)(arg0 + 0x54) + readSize, 0, *(s32 *)(arg0 + 0x74) - readSize);
+            if (bytesRead < *(s32 *)(request + NATIVE_FILE_READ_BYTES)) {
+                func_02008f74((u8 *)*(void **)(request + NATIVE_FILE_READ_BUFFER) + bytesRead, 0, *(s32 *)(request + NATIVE_FILE_READ_BYTES) - bytesRead);
             }
-            *(s32 *)(arg0 + 0x74) = readSize;
-            *(s32 *)(arg0 + 0x50) = 2;
+            *(s32 *)(request + NATIVE_FILE_READ_BYTES) = bytesRead;
+            *(s32 *)(request + NATIVE_FILE_READ_STATE) = NATIVE_FILE_READ_STARTED;
         }
     }
-    return ((u32)readSize + *(u32 *)(arg0 + 0x58) - 1) / *(u32 *)(arg0 + 0x58);
+    return ((u32)bytesRead + *(u32 *)(request + NATIVE_FILE_BLOCK_BYTES) - 1) / *(u32 *)(request + NATIVE_FILE_BLOCK_BYTES);
 }
 
 void func_02133f78(u8 *arg0) {
