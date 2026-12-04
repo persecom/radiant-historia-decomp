@@ -285,30 +285,31 @@ s32 func_02125708(u32 *__restrict arg0) {
 extern u8 data_02156378[];
 extern void func_02126b40(void *);
 extern void func_021268c8(void *);
-void func_02125994(void *arg0) {
-    void **p;
+/* Destroy an ADX player decoder, release its work memory, and unlock its slot. */
+void func_02125994(void *handle) {
+    AdxPlayerSlot *slot;
     if (!data_02173194) {
         func_02125e68(data_021561f4[9], data_021561f4[1]);
         return;
     }
-    if (arg0 == NULL) {
+    if (handle == NULL) {
         func_02125e68(data_021561f4[9], data_021561f4[5]);
         return;
     }
-    p = func_02125dc4(arg0);
-    if (p == NULL) {
+    slot = (AdxPlayerSlot *)func_02125dc4(handle);
+    if (slot == NULL) {
         func_02125e68(data_021561f4[9], (u32)data_02156378);
         return;
     }
-    if (p[6] != NULL) {
-        func_02126b40(p[0]);
+    if (slot->unk_18 != 0) {
+        func_02126b40(slot->decoder);
     }
-    func_021268c8(p[0]);
-    p[0] = NULL;
-    if (p[5] != NULL) {
-        ((void (*)(void *))p[5])(p[1]);
+    func_021268c8(slot->decoder);
+    slot->decoder = NULL;
+    if (slot->allocator.free != NULL) {
+        slot->allocator.free(slot->workMemory);
     }
-    func_02125e20(p);
+    func_02125e20(slot);
     data_02173198[1]--;
 }
 
