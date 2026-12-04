@@ -178,29 +178,30 @@ s32 func_0212251c(s32 *rotation, const s16 *pivotKeys, const s16 *packedKeys, u3
     }
 }
 #pragma opt_propagation on
-u16 func_02122684(u8 *base, u32 flags, u32 frame) {
-u16 *p; u32 limit,a,b,x,y;
-if(flags&0x20000000) return (u16)flags;
-p=(u16 *)(base+(u16)flags);
-if(!(flags&0xc0000000)) return p[frame];
-limit=(flags&0x1fff0000)>>16;
-if(flags&0x40000000) {
-if(frame&1) {if(frame>limit) return (p+(limit>>1))[1]; a=frame>>1; goto average;}
-return p[frame>>1];
+u16 func_02122684(u8 *animation, u32 trackFlags, u32 frame) {
+    /* Sample an RGB555 color track, interpolating between half- or quarter-rate keys. */
+u16 *colors; u32 lastSampleFrame,firstIndex,secondIndex,firstColor,secondColor;
+if(trackFlags&MATERIAL_COLOR_CONSTANT) return (u16)trackFlags;
+colors=(u16 *)(animation+(u16)trackFlags);
+if(!(trackFlags&MATERIAL_COLOR_RATE_MASK)) return colors[frame];
+lastSampleFrame=(trackFlags&MATERIAL_COLOR_LAST_FRAME_MASK)>>16;
+if(trackFlags&MATERIAL_COLOR_HALF_RATE) {
+if(frame&1) {if(frame>lastSampleFrame) return (colors+(lastSampleFrame>>1))[1]; firstIndex=frame>>1; goto averageAdjacentColors;}
+return colors[frame>>1];
 }
 if(frame&3) {
-if(frame>limit) return (p+(limit>>2))[frame&3];
+if(frame>lastSampleFrame) return (colors+(lastSampleFrame>>2))[frame&3];
 if(frame&1) {
-if(frame&2) {b=frame>>2;a=b+1;} else {a=frame>>2;b=a+1;}
-x=p[a]; y=p[b];
-{u32 rb=x&0x7c1f; u32 g=x&0x3e0; g*=3; g+=y&0x3e0; rb*=3; rb+=y&0x7c1f; return (u16)(((rb>>2)&0x7c1f)|((g>>2)&0x3e0));}
+if(frame&2) {secondIndex=frame>>2;firstIndex=secondIndex+1;} else {firstIndex=frame>>2;secondIndex=firstIndex+1;}
+firstColor=colors[firstIndex]; secondColor=colors[secondIndex];
+{u32 redBlue=firstColor&RGB555_RED_BLUE_MASK; u32 green=firstColor&RGB555_GREEN_MASK; green*=3; green+=secondColor&RGB555_GREEN_MASK; redBlue*=3; redBlue+=secondColor&RGB555_RED_BLUE_MASK; return (u16)(((redBlue>>2)&RGB555_RED_BLUE_MASK)|((green>>2)&RGB555_GREEN_MASK));}
 }
-a=frame>>2;goto average;
+firstIndex=frame>>2;goto averageAdjacentColors;
 }
-return p[frame>>2];
-average:
-x=p[a]; y=(p+a)[1];
-return (u16)(((((x&0x7c1f)+(y&0x7c1f))>>1)&0x7c1f)|((((x&0x3e0)+(y&0x3e0))>>1)&0x3e0));
+return colors[frame>>2];
+averageAdjacentColors:
+firstColor=colors[firstIndex]; secondColor=(colors+firstIndex)[1];
+return (u16)(((((firstColor&RGB555_RED_BLUE_MASK)+(secondColor&RGB555_RED_BLUE_MASK))>>1)&RGB555_RED_BLUE_MASK)|((((firstColor&RGB555_GREEN_MASK)+(secondColor&RGB555_GREEN_MASK))>>1)&RGB555_GREEN_MASK));
 }
 
 u16 func_021227e4(u8 *base, u32 flags, u32 frame)
