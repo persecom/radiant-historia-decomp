@@ -2,6 +2,7 @@
 #include "common.h"
 #include "event_flags.h"
 #include "dma_setup.h"
+#include "os_owner_info.h"
 extern volatile u32 data_0215d17c[8];
 extern u32 func_02005870(u32);
 extern void func_02008bf4(void);
@@ -133,18 +134,19 @@ void func_020082b8(u32 arg0) {
     ((void (*)(void *, u32, s32))func_02009008)(p, arg0, 6);
 }
 
-void func_020082d4(u8 *arg0) {
-    u8 *p = (u8 *)0x2fffc80;
-    *(u8 *)arg0 = (u32)(*(u16 *)(p + 0x64) << 29) >> 29;
-    *(u8 *)(arg0 + 1) = (u32)(*(u8 *)(p + 2) << 28) >> 28;
-    *(u8 *)(arg0 + 2) = *(u8 *)(p + 3);
-    *(u8 *)(arg0 + 3) = *(u8 *)(p + 4);
-    *(u16 *)(arg0 + 0x1a) = *(u8 *)(p + 0x1a);
-    *(u16 *)(arg0 + 0x52) = *(u8 *)(p + 0x50);
-    func_02008e08(p + 6, arg0 + 4, 0x14);
-    func_02008e08(p + 0x1c, arg0 + 0x1c, 0x34);
-    *(u16 *)(arg0 + 0x18) = 0;
-    *(u16 *)(arg0 + 0x50) = 0;
+/* Read the console owner's firmware profile and terminate its UTF-16 strings. */
+void func_020082d4(u8 *ownerInfo) {
+    u8 *firmware = (u8 *)OS_FIRMWARE_USER_INFO_ADDRESS;
+    *(u8 *)ownerInfo = (u32)(*(u16 *)(firmware + 0x64) << 29) >> 29;
+    *(u8 *)(ownerInfo + 1) = (u32)(*(u8 *)(firmware + 2) << 28) >> 28;
+    *(u8 *)(ownerInfo + 2) = *(u8 *)(firmware + 3);
+    *(u8 *)(ownerInfo + 3) = *(u8 *)(firmware + 4);
+    *(u16 *)(ownerInfo + 0x1a) = *(u8 *)(firmware + 0x1a);
+    *(u16 *)(ownerInfo + 0x52) = *(u8 *)(firmware + 0x50);
+    func_02008e08(firmware + 6, ownerInfo + 4, OS_OWNER_NICKNAME_BYTES);
+    func_02008e08(firmware + 0x1c, ownerInfo + 0x1c, OS_OWNER_COMMENT_BYTES);
+    *(u16 *)(ownerInfo + 0x18) = 0;
+    *(u16 *)(ownerInfo + 0x50) = 0;
 }
 
 u32 func_02008354(u32 x) {
