@@ -106,16 +106,17 @@ void func_020b0e08(u8 *menuState, u8 *menuResources) {
     func_020adfe8(0x1f, 0);
 }
 
-void func_020b10f0(u8 *a,u8 *b) {
- s32 i;
- for(i=0;i<3;i++) {
- if(i!=*(s32 *)(a+0x3438)) func_02076380(*(u32 *)(b+0x30));
- else func_02076380(*(u32 *)(b+0x34));
- s32 y=111+i*20;
- func_020ae004(101,0,0,8,18,148,y,8,18);
- func_020ae004(101,8,0,1,18,156,y,100,18);
+void func_020b10f0(u8 *menuState,u8 *menuResources) {
+ /* Draw three selection rows, highlighting the current row, then draw their labels. */
+ s32 row;
+ for(row=0;row<3;row++) {
+ if(row!=*(s32 *)(menuState+0x3438)) func_02076380(*(u32 *)(menuResources+0x30));
+ else func_02076380(*(u32 *)(menuResources+0x34));
+ s32 rowY=111+row*20;
+ func_020ae004(101,0,0,8,18,148,rowY,8,18);
+ func_020ae004(101,8,0,1,18,156,rowY,100,18);
  }
- func_02076380(*(u32 *)(b+0x90));
+ func_02076380(*(u32 *)(menuResources+0x90));
  func_020ae004(102,34,44,27,11,168,114,27,11);
  func_020ae004(102,35,11,26,11,168,134,26,11);
  func_020ae004(102,34,33,29,11,168,154,29,11);
