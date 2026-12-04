@@ -8,6 +8,16 @@ typedef struct ActorMotionVec3 {
 } ActorMotionVec3;
 
 /* Byte offsets shared by field actor movement routines. */
+/* Word indices for routines that access the actor motion block as s32[]. */
+enum ActorMotionWord {
+    ACTOR_MOTION_X_WORD = 0, ACTOR_MOTION_Y_WORD = 1, ACTOR_MOTION_Z_WORD = 2,
+    ACTOR_MOTION_DEST_X_WORD = 9, ACTOR_MOTION_DEST_Y_WORD = 10,
+    ACTOR_MOTION_DEST_Z_WORD = 11, ACTOR_MOTION_VX_WORD = 12,
+    ACTOR_MOTION_VY_WORD = 13, ACTOR_MOTION_VZ_WORD = 14,
+    ACTOR_MOTION_SPEED_WORD = 19,
+    ACTOR_HEIGHT_NEAR_DISTANCE = 0xa000, ACTOR_HEIGHT_MIN_TICKS = 8
+};
+
 enum ActorMotionOffset {
     ACTOR_POSITION_X = 0, ACTOR_POSITION_Y = 4, ACTOR_POSITION_Z = 8,
     ACTOR_PREVIOUS_POSITION = 0xc,
