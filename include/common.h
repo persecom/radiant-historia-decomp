@@ -3817,6 +3817,8 @@ enum ItemTrickCatalogLayout {
 
 /* Effect spawn positions are copied as three words to preserve their fixed-point bits. */
 typedef struct { u32 x, y, z; } EffectPositionWords;
+/* Six fixed-point words: 2x2 linear transform followed by x/y translation. */
+typedef struct Affine2DWords { u32 w[6]; } Affine2DWords;
 /* Packed 24-byte effect spawn parameters; fields are addressed by EFFECT_SPAWN_* offsets. */
 typedef struct EffectSpawnParamWords { u32 words[6]; } EffectSpawnParamWords;
 /* Filesystem identity passed by value: archive pointer word followed by file index. */
