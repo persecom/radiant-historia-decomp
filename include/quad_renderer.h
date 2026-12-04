@@ -30,6 +30,15 @@ enum LineStripRenderConstant {
 #define QUAD_VISIBLE 1
 #define QUAD_EMITTED_POLYGONS 2
 
+/* Credits page images fade in for 62 frames and disappear at frame 270. */
+enum CreditsImageRenderConstant {
+    CREDITS_IMAGE_FADE_IN_END = 62,
+    CREDITS_IMAGE_FADE_OUT_START = 239,
+    CREDITS_IMAGE_END = 270,
+    CREDITS_IMAGE_MAX_ALPHA = 31,
+    CREDITS_IMAGE_POLYGON_BASE = 0x10000c0
+};
+
 /* Halfword indices in the 20-byte textured-quad descriptor. */
 enum QuadDescriptorIndex {
     QUAD_DESC_FLAGS = 0, QUAD_DESC_TEXTURE_X = 1, QUAD_DESC_TEXTURE_Y = 2,
