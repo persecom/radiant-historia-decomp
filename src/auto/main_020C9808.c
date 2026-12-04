@@ -327,34 +327,35 @@ void func_0210db58(void *);
 void func_0210c5dc(void *);
 void func_0210f138(void);
 void func_020ca010(void) {
-    s32 zero;
-    s32 one;
+    /* Release battle entrance resources and unregister its frame callbacks. */
+    s32 disabled;
+    s32 enabled;
     if (data_02160234 == NULL) {
         return;
     }
     func_020be844();
     func_020f4144();
-    zero = 0;
-    func_020bf414(zero);
+    disabled = 0;
+    func_020bf414(disabled);
     func_02107104();
-    one = 1;
-    func_020f0090(one);
+    enabled = 1;
+    func_020f0090(enabled);
     func_020e9f44();
-    func_0210e290(zero);
-    data_02162858[0] = zero;
-    data_02162854 = zero;
+    func_0210e290(disabled);
+    data_02162858[0] = disabled;
+    data_02162854 = disabled;
     data_02155984 = data_0216242c;
-    data_02162850 = one;
+    data_02162850 = enabled;
     func_0210b894();
-    data_02162850 = zero;
+    data_02162850 = disabled;
     if (data_02160234 != NULL) {
         func_0210da14(data_02160234);
-        func_0210da14(data_02160234 + 0x14);
-        func_0210dac8(data_02160234 + 0x28);
-        func_0210dba0(data_02160234 + 0x3c);
-        func_0210dbe8(data_02160234 + 0x50);
-        func_0210db10(data_02160234 + 0x64);
-        func_0210db58(data_02160234 + 0x78);
+        func_0210da14(data_02160234 + BATTLE_ENTRANCE_CAMERA_CALLBACK);
+        func_0210dac8(data_02160234 + BATTLE_ENTRANCE_SUB_CAMERA_CALLBACK);
+        func_0210dba0(data_02160234 + BATTLE_ENTRANCE_RENDER_CALLBACK);
+        func_0210dbe8(data_02160234 + BATTLE_ENTRANCE_SUB_RENDER_CALLBACK);
+        func_0210db10(data_02160234 + BATTLE_ENTRANCE_EFFECT_CALLBACK);
+        func_0210db58(data_02160234 + BATTLE_ENTRANCE_SUB_EFFECT_CALLBACK);
         if (data_02160234 != NULL) {
             func_0210c5dc(data_02160234);
             data_02160234 = NULL;
