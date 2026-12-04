@@ -331,29 +331,30 @@ void func_02011804(u8 *a0) {
     *(s32 *)(a0 + 0x4c) = b;
 }
 
-void func_02011830(u8 *ctx, u8 *src, u32 len) {
+/* Fill the SHA-1 buffer with a repeated byte, compressing full blocks and counting them. */
+void func_02011830(u8 *context, u8 *fillValue, u32 remainingBytes) {
     u32 zero = 0;
 
-    if (len == 0) {
+    if (remainingBytes == 0) {
         return;
     }
     do {
-        u32 off = *(u32 *)(ctx + 0x54);
-        u32 chunk = 0x40 - off;
-        if (chunk > len) {
-            chunk = len;
+        u32 bufferedBytes = *(u32 *)(context + SHA1_BUFFERED_BYTES_WORD * 4);
+        u32 chunkBytes = SHA1_BLOCK_BYTES - bufferedBytes;
+        if (chunkBytes > remainingBytes) {
+            chunkBytes = remainingBytes;
         }
-        func_02008f74(ctx + 0x14 + off, src, chunk);
-        len -= chunk;
-        *(u32 *)(ctx + 0x54) = *(u32 *)(ctx + 0x54) + chunk;
-        if (*(u32 *)(ctx + 0x54) >= 0x40) {
-            ((void (*)(u8 *))data_02145c24)(ctx);
-            *(u32 *)(ctx + 0x54) = zero;
-            if (++*(u32 *)(ctx + 0x58) == 0) {
-                ++*(u32 *)(ctx + 0x5c);
+        func_02008f74(context + SHA1_DIGEST_BYTES + bufferedBytes, fillValue, chunkBytes);
+        remainingBytes -= chunkBytes;
+        *(u32 *)(context + SHA1_BUFFERED_BYTES_WORD * 4) = *(u32 *)(context + SHA1_BUFFERED_BYTES_WORD * 4) + chunkBytes;
+        if (*(u32 *)(context + SHA1_BUFFERED_BYTES_WORD * 4) >= SHA1_BLOCK_BYTES) {
+            ((void (*)(u8 *))data_02145c24)(context);
+            *(u32 *)(context + SHA1_BUFFERED_BYTES_WORD * 4) = zero;
+            if (++*(u32 *)(context + SHA1_BLOCK_COUNT_LOW_WORD * 4) == 0) {
+                ++*(u32 *)(context + SHA1_BLOCK_COUNT_HIGH_WORD * 4);
             }
         }
-    } while (len != 0);
+    } while (remainingBytes != 0);
 }
 
 u32 func_020118c0(u32 arg0) {
