@@ -147,34 +147,35 @@ void func_021191f0(void) {
     }
 }
 
-void func_02119334(u8 *arg0, s32 arg1) {
-    u8 *sub = *(u8 **)((u8 *)data_0216f234.f8 + 0x74);
-    void *ctx;
-    if (*(s32 (**)(s32, void *, void *))(sub + 0x34) != NULL) {
+void func_02119334(u8 *renderer, s32 cellAddress) {
+    /* Cull the cell with the active transform, then invoke the surface's pre-draw hook. */
+    u8 *surface = *(u8 **)((u8 *)data_0216f234.f8 + CELL_RENDERER_CURRENT_SURFACE);
+    void *transform;
+    if (*(CellVisibilityCallback *)(surface + CELL_SURFACE_VISIBILITY_CALLBACK) != NULL) {
         if (data_0216f234.f4 != 0) {
-            s32 idx = data_0216f234.fc;
-            *(volatile u32 *)(data_02155eb0 + 0x18) = *(volatile u32 *)(data_0216f3d4 + idx * 0x18);
-            *(volatile u32 *)(data_02155eb0 + 0x1c) = *(volatile u32 *)(data_0216f3d8 + idx * 0x18);
-            ctx = data_02155eb8;
+            s32 stackDepth = data_0216f234.fc;
+            *(volatile u32 *)(data_02155eb0 + 0x18) = *(volatile u32 *)(data_0216f3d4 + stackDepth * CELL_AFFINE_TRANSFORM_BYTES);
+            *(volatile u32 *)(data_02155eb0 + 0x1c) = *(volatile u32 *)(data_0216f3d8 + stackDepth * CELL_AFFINE_TRANSFORM_BYTES);
+            transform = data_02155eb8;
         } else {
-            ctx = data_0216f3c4 + data_0216f234.fc * 0x18;
+            transform = data_0216f3c4 + data_0216f234.fc * CELL_AFFINE_TRANSFORM_BYTES;
         }
-        if ((*(s32 (**)(s32, void *, void *))(sub + 0x34))(arg1, ctx, sub) == 0) {
-            *(u32 *)(arg0 + 0x30) = 0;
+        if ((*(CellVisibilityCallback *)(surface + CELL_SURFACE_VISIBILITY_CALLBACK))(cellAddress, transform, surface) == 0) {
+            *(u32 *)(renderer + CELL_RENDERER_DRAW_ENABLED) = 0;
             return;
         }
-        *(u32 *)(arg0 + 0x30) = 1;
+        *(u32 *)(renderer + CELL_RENDERER_DRAW_ENABLED) = 1;
     }
-    if (*(Cb4_02119448 *)(sub + 0x38) == NULL) return;
+    if (*(Cb4_02119448 *)(surface + CELL_SURFACE_BEFORE_CELL_CALLBACK) == NULL) return;
     if (data_0216f234.f4 != 0) {
-        s32 idx = data_0216f234.fc;
-        *(volatile u32 *)(data_02155eb0 + 0x18) = *(volatile u32 *)(data_0216f3d4 + idx * 0x18);
-        *(volatile u32 *)(data_02155eb0 + 0x1c) = *(volatile u32 *)(data_0216f3d8 + idx * 0x18);
-        ctx = data_02155eb8;
+        s32 stackDepth = data_0216f234.fc;
+        *(volatile u32 *)(data_02155eb0 + 0x18) = *(volatile u32 *)(data_0216f3d4 + stackDepth * CELL_AFFINE_TRANSFORM_BYTES);
+        *(volatile u32 *)(data_02155eb0 + 0x1c) = *(volatile u32 *)(data_0216f3d8 + stackDepth * CELL_AFFINE_TRANSFORM_BYTES);
+        transform = data_02155eb8;
     } else {
-        ctx = data_0216f3c4 + data_0216f234.fc * 0x18;
+        transform = data_0216f3c4 + data_0216f234.fc * CELL_AFFINE_TRANSFORM_BYTES;
     }
-    (*(Cb4_02119448 *)(sub + 0x38))((void *)data_0216f234.f8, sub, arg1, ctx);
+    (*(Cb4_02119448 *)(surface + CELL_SURFACE_BEFORE_CELL_CALLBACK))((void *)data_0216f234.f8, surface, cellAddress, transform);
 }
 
 void func_02119448(void *arg0, s32 arg1) {
