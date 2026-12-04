@@ -259,27 +259,38 @@ void func_020b3a9c(u8 *characterData) {
 extern s32 func_020b3f14(u32);
 extern s32 func_020b3ef4(s32);
 extern u8 *func_020bd058(u32);
-s32 func_020b3be8(u32 id,u32 slot) {
- u8 *dst;
- s32 result=0;
- dst=func_020b3914();
- s32 type=func_020b3f14(id);
- func_02009008(func_020b3908(),dst,0x128);
- if(type!=-1 && func_020b3ef4(id)) {
- u8 *item;
- result=1;
- item=func_020bd058(id);
- u8 *base=func_020b3890();
- u8 *other=func_020b3890();
- if(item[8] & (1 << ((u8 *)(*(u32 *)(base+0x250)+(u32)other))[0x25c])) {
- if(type==1){u8 *src=func_020bd058(id);*(u16 *)(dst+0x38)=id;func_02009008(src+0x14,dst+0x7c,0x22);}
- else if(type==2){u8 *src=func_020bd058(id);*(u16 *)(dst+0x3a)=id;func_02009008(src+0x14,dst+0x9e,0x22);}
- else if(type==3 && slot<=2){u8 *src=func_020bd058(id);*(u16 *)(dst+0x3c+slot*2)=id;func_02009008(src+0x14,dst+0xc0+slot*0x22,0x22);}
- func_020b3a9c(dst);
- result=2;
- }
- }
- return result;
+s32 func_020b3be8(u32 itemId, u32 accessorySlot) {
+    /* Copy the selected character and preview compatible equipment with recalculated bonuses. */
+    u8 *preview;
+    s32 result = SHOP_PREVIEW_NOT_EQUIPMENT;
+    preview = func_020b3914();
+    s32 equipmentKind = func_020b3f14(itemId);
+    func_02009008(func_020b3908(), preview, SHOP_PREVIEW_CHARACTER_BYTES);
+    if (equipmentKind != -1 && func_020b3ef4(itemId)) {
+        u8 *item;
+        result = SHOP_PREVIEW_INCOMPATIBLE;
+        item = func_020bd058(itemId);
+        u8 *selection = func_020b3890();
+        u8 *characterIds = func_020b3890();
+        if (item[SHOP_EQUIPMENT_CHARACTER_MASK] & (1 << ((u8 *)(*(u32 *)(selection + SHOP_PREVIEW_CHARACTER_INDEX) + (u32)characterIds))[SHOP_PREVIEW_CHARACTER_IDS])) {
+            if (equipmentKind == EQUIPMENT_KIND_WEAPON) {
+                u8 *equipment = func_020bd058(itemId);
+                *(u16 *)(preview + SHOP_PREVIEW_WEAPON_ID) = itemId;
+                func_02009008(equipment + SHOP_EQUIPMENT_BONUSES, preview + SHOP_PREVIEW_WEAPON_BONUSES, SHOP_EQUIPMENT_BONUS_BYTES);
+            } else if (equipmentKind == EQUIPMENT_KIND_ARMOR) {
+                u8 *equipment = func_020bd058(itemId);
+                *(u16 *)(preview + SHOP_PREVIEW_ARMOR_ID) = itemId;
+                func_02009008(equipment + SHOP_EQUIPMENT_BONUSES, preview + SHOP_PREVIEW_ARMOR_BONUSES, SHOP_EQUIPMENT_BONUS_BYTES);
+            } else if (equipmentKind == EQUIPMENT_KIND_ACCESSORY && accessorySlot <= 2) {
+                u8 *equipment = func_020bd058(itemId);
+                *(u16 *)(preview + SHOP_PREVIEW_ACCESSORY_IDS + accessorySlot * 2) = itemId;
+                func_02009008(equipment + SHOP_EQUIPMENT_BONUSES, preview + SHOP_PREVIEW_ACCESSORY_BONUSES + accessorySlot * SHOP_EQUIPMENT_BONUS_BYTES, SHOP_EQUIPMENT_BONUS_BYTES);
+            }
+            func_020b3a9c(preview);
+            result = SHOP_PREVIEW_COMPATIBLE;
+        }
+    }
+    return result;
 }
 
 void func_020b3cfc(void) {
