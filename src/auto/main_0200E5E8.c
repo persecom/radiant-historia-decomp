@@ -488,18 +488,19 @@ extern void func_0200a56c(void);
 extern s32 func_0200a6c0(s32, s32);
 extern void func_0200a674(s32, void *);
 extern void func_0200f244(void);
+/* Initialize RTC request state once and install its FIFO handler after ARM7 is ready. */
 void func_0200f1d8(void) {
-    if (*(u16 *)(data_0215f078 + 0) != 0) {
+    if (*(u16 *)(data_0215f078 + RTC_INITIALIZED) != 0) {
         return;
     }
-    *(u16 *)(data_0215f078 + 0) = 1;
-    *(u32 *)(data_0215f078 + 4) = 0;
-    *(u32 *)(data_0215f078 + 8) = 0;
-    *(u32 *)(data_0215f078 + 0x20) = 0;
-    *(u32 *)(data_0215f078 + 0xc) = 0;
-    *(u32 *)(data_0215f078 + 0x10) = 0;
+    *(u16 *)(data_0215f078 + RTC_INITIALIZED) = 1;
+    *(u32 *)(data_0215f078 + RTC_REQUEST_BUSY) = 0;
+    *(u32 *)(data_0215f078 + RTC_REQUEST_CALLBACK) = 0;
+    *(u32 *)(data_0215f078 + RTC_ALARM_CALLBACK) = 0;
+    *(u32 *)(data_0215f078 + RTC_DATE_OUTPUT) = 0;
+    *(u32 *)(data_0215f078 + RTC_TIME_OUTPUT) = 0;
     func_0200a56c();
-    while (func_0200a6c0(5, 1) == 0) {}
-    func_0200a674(5, func_0200f244);
+    while (func_0200a6c0(RTC_PXI_TAG, RTC_ARM7_PROCESSOR) == 0) {}
+    func_0200a674(RTC_PXI_TAG, func_0200f244);
 }
 
