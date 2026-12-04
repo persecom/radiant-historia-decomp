@@ -281,14 +281,15 @@ s32 func_0211d3a0(void *modelResource, void *textureResource) {
 }
 
 #pragma scheduling reset
-void func_0211d49c(u8 *arg0) {
-    u8 *mat = (arg0 != NULL && *(u32 *)(arg0 + 8) != 0) ? (arg0 + *(u32 *)(arg0 + 8)) : NULL;
-    u8 *dict = mat + *(u16 *)(mat + 2);
-    u32 i;
-    for (i = 0; i < *(u8 *)(dict + 1); i++) {
-        u8 *entry = (u8 *)get_res_data_by_idx(dict, i);
-        if (entry[3] & 1) {
-            entry[3] &= ~1;
+/* Clear the bound flag on every palette binding in the model. */
+void func_0211d49c(u8 *model) {
+    u8 *materials = (model != NULL && *(u32 *)(model + MODEL_MATERIAL_BLOCK_OFFSET) != 0) ? (model + *(u32 *)(model + MODEL_MATERIAL_BLOCK_OFFSET)) : NULL;
+    u8 *paletteBindings = materials + *(u16 *)(materials + MATERIAL_PALETTE_DICT_OFFSET);
+    u32 bindingIndex;
+    for (bindingIndex = 0; bindingIndex < *(u8 *)(paletteBindings + RESOURCE_DICT_COUNT); bindingIndex++) {
+        u8 *binding = (u8 *)get_res_data_by_idx(paletteBindings, bindingIndex);
+        if (binding[MATERIAL_PALETTE_BINDING_FLAGS] & MATERIAL_PALETTE_BOUND) {
+            binding[MATERIAL_PALETTE_BINDING_FLAGS] &= ~MATERIAL_PALETTE_BOUND;
         }
     }
 }
