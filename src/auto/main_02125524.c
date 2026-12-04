@@ -482,21 +482,22 @@ void func_02126584(void *);
 void func_021264f0(void *);
 void func_0213825c(s32,s32);
 void func_0212c200(void);
-void func_02125f64(u8 *p) {
- s32 i;
- if (*(s32 *)(p+0x78)==0) --*(s32 *)(p+0x74);
- if (*(s32 *)(p+0x74)<0) {func_02126c20(data_021563d4); return;}
- if (*(s32 *)(p+0x74)==0 || *(s32 *)(p+0x78)==1) {
-  for(i=0;i<4;i++) func_021260ec(p,((void **)p)[i]);
-  if(*(void **)(p+0x10)) {
-   func_02126584(*(void **)(p+0x10));
-   func_021264f0(*(void **)(p+0x10));
-   *(void **)(p+0x10)=NULL;
+/* Release an ACSSVR reference and destroy sound objects, VHL and tasks on final shutdown. */
+void func_02125f64(u8 *server) {
+ s32 slot;
+ if (*(s32 *)(server+ACS_SERVER_INITIALIZING)==0) --*(s32 *)(server+ACS_SERVER_REFERENCES);
+ if (*(s32 *)(server+ACS_SERVER_REFERENCES)<0) {func_02126c20(data_021563d4); return;}
+ if (*(s32 *)(server+ACS_SERVER_REFERENCES)==0 || *(s32 *)(server+ACS_SERVER_INITIALIZING)==1) {
+  for(slot=0;slot<ACS_SOUND_SERVER_SLOTS;slot++) func_021260ec(server,((void **)server)[slot]);
+  if(*(void **)(server+ACS_SERVER_VHL)) {
+   func_02126584(*(void **)(server+ACS_SERVER_VHL));
+   func_021264f0(*(void **)(server+ACS_SERVER_VHL));
+   *(void **)(server+ACS_SERVER_VHL)=NULL;
   }
-  func_0213825c(2,4);
-  func_0213825c(5,*(s32 *)(p+0x7c));
+  func_0213825c(ACS_SERVER_EXEC_TASK_GROUP,ACS_SERVER_EXEC_TASK_SLOT);
+  func_0213825c(5,*(s32 *)(server+ACS_SERVER_MAIN_TASK_SLOT));
   func_0212c200();
-  *(s32 *)(p+0x78)=0;
+  *(s32 *)(server+ACS_SERVER_INITIALIZING)=0;
  }
 }
 
