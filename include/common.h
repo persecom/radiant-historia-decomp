@@ -2,6 +2,11 @@
  * in new headers next to it. */
 #ifndef COMMON_H
 #define COMMON_H
+/* Common list records loaded from prm/list CSV tables; unknown column meanings retain offsets. */
+enum ListItemRecordLayout {
+    LIST_ITEM_RECORD_SIZE = 0x2c, LIST_ITEM_ID = 0,
+    LIST_ITEM_FIELD_04 = 4, LIST_ITEM_FLAGS = 8, LIST_ITEM_FIELD_10 = 0x10
+};
 /* AFS archive directory words are big-endian; StartMemIdx uses a memory-backed SJ. */
 enum AdxMemoryArchiveLayout {
     ADX_AFS_FILE_COUNT = 4, ADX_AFS_DIRECTORY = 8, ADX_AFS_ENTRY_SIZE = 8,
