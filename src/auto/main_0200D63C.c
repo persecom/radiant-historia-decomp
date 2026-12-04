@@ -313,46 +313,47 @@ void func_0200dcd4(u32 arg0,u32 arg1,void *arg2,u32 arg3) {
  }
 }
 
-void func_0200dddc(TPData0200dddc *result) {
-    s32 i;
-    s32 curr;
-    TPData0200dddc *tp;
+/* Combine recent automatic touch samples until both coordinates are valid or touch is released. */
+void func_0200dddc(TPTouchSample *result) {
+    s32 samplesBack;
+    s32 latestIndex;
+    TPTouchSample *sample;
 
-    result->validity = 3;
-    curr = ((State0200dcd4 *)data_0215f000)->f10;
-    if (((State0200dcd4 *)data_0215f000)->f12 == 1 || ((State0200dcd4 *)data_0215f000)->count == 1) {
-        *result = ((TPData0200dddc *)((State0200dcd4 *)data_0215f000)->entries)[curr];
+    result->validity = TP_INVALID_XY;
+    latestIndex = ((TPTouchState *)data_0215f000)->sampleIndex;
+    if (((TPTouchState *)data_0215f000)->samplingFrequency == 1 || ((TPTouchState *)data_0215f000)->sampleCount == 1) {
+        *result = ((TPTouchSample *)((TPTouchState *)data_0215f000)->samples)[latestIndex];
         return;
     }
 
-    for (i = 0; i < ((State0200dcd4 *)data_0215f000)->f12 && i < ((State0200dcd4 *)data_0215f000)->count - 1; i++) {
-        s32 idx = curr - i;
-        if (idx < 0) {
-            idx += ((State0200dcd4 *)data_0215f000)->count;
+    for (samplesBack = 0; samplesBack < ((TPTouchState *)data_0215f000)->samplingFrequency && samplesBack < ((TPTouchState *)data_0215f000)->sampleCount - 1; samplesBack++) {
+        s32 sampleIndex = latestIndex - samplesBack;
+        if (sampleIndex < 0) {
+            sampleIndex += ((TPTouchState *)data_0215f000)->sampleCount;
         }
-        tp = &((TPData0200dddc *)((State0200dcd4 *)data_0215f000)->entries)[idx];
-        if (tp->touch == 0) {
-            *result = *tp;
+        sample = &((TPTouchSample *)((TPTouchState *)data_0215f000)->samples)[sampleIndex];
+        if (sample->touch == 0) {
+            *result = *sample;
             return;
         }
-        if ((result->validity & 1) && !(tp->validity & 1)) {
-            result->x = tp->x;
-            if (i != 0) {
+        if ((result->validity & TP_INVALID_X) && !(sample->validity & TP_INVALID_X)) {
+            result->x = sample->x;
+            if (samplesBack != 0) {
                 result->validity &= 0xfffe;
             }
         }
-        if ((result->validity & 2) && !(tp->validity & 2)) {
-            result->y = tp->y;
-            if (i != 0) {
+        if ((result->validity & TP_INVALID_Y) && !(sample->validity & TP_INVALID_Y)) {
+            result->y = sample->y;
+            if (samplesBack != 0) {
                 result->validity &= 0xfffd;
             }
         }
         if (result->validity == 0) {
-            result->touch = 1;
+            result->touch = TP_TOUCH_ON;
             return;
         }
     }
-    result->touch = 1;
+    result->touch = TP_TOUCH_ON;
 }
 
 #pragma opt_propagation on
