@@ -3589,6 +3589,10 @@ enum ItemTrickCatalogLayout {
 
 /* Effect spawn positions are copied as three words to preserve their fixed-point bits. */
 typedef struct { u32 x, y, z; } EffectPositionWords;
+/* Packed 24-byte effect spawn parameters; fields are addressed by EFFECT_SPAWN_* offsets. */
+typedef struct EffectSpawnParamWords { u32 words[6]; } EffectSpawnParamWords;
+/* Filesystem identity passed by value: archive pointer word followed by file index. */
+typedef struct SoundArchiveFileId { u32 archive; u32 fileIndex; } SoundArchiveFileId;
 /* Parameters copied by the effect spawner; padding follows the DS ABI. */
 typedef struct EffectSpawnParams {
     u32 x, y, z;
