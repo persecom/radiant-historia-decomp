@@ -169,31 +169,32 @@ void func_02007e44(u32 *arg0) {
 
 extern void func_02008ab4(int, u32, u32, u32);
 extern void func_01ff845c(u32, const void *, void *, u32, u32);
-void func_02007e58(u8 *alarm, s16 count, s16 delay, void *handler, void *arg) {
-    u32 enabled = func_02008128();
-    u32 vcount;
+/* Schedule a one-shot scanline alarm, deferring to the next frame if its scanline has passed. */
+void func_02007e58(u8 *alarm, s16 scanline, s16 allowedDelay, void *handler, void *argument) {
+    u32 interruptState = func_02008128();
+    u32 currentScanline;
     u32 frame;
 
     if (alarm == NULL || *(void **)alarm != NULL) {
         func_02008414();
     }
 
-    vcount = *(volatile u16 *)0x04000006;
-    frame = func_020080d8(vcount);
-    *(u32 *)(alarm + 0x1c) = 0;
-    if (count <= (s32)vcount) {
+    currentScanline = *(volatile u16 *)VALARM_VCOUNT_REGISTER;
+    frame = func_020080d8(currentScanline);
+    *(u32 *)(alarm + VALARM_PERIODIC) = 0;
+    if (scanline <= (s32)currentScanline) {
         frame++;
     }
 
-    *(u32 *)(alarm + 0x0c) = frame;
-    *(s16 *)(alarm + 0x10) = count;
-    *(s16 *)(alarm + 0x12) = delay;
-    *(void **)(alarm + 0x00) = handler;
-    *(void **)(alarm + 0x04) = arg;
-    *(u32 *)(alarm + 0x24) = 0;
+    *(u32 *)(alarm + VALARM_FRAME) = frame;
+    *(s16 *)(alarm + VALARM_SCANLINE) = scanline;
+    *(s16 *)(alarm + VALARM_DELAY) = allowedDelay;
+    *(void **)(alarm + VALARM_HANDLER) = handler;
+    *(void **)(alarm + VALARM_ARGUMENT) = argument;
+    *(u32 *)(alarm + VALARM_CANCELLED) = 0;
 
     func_02007d58(alarm);
-    func_0200813c(enabled);
+    func_0200813c(interruptState);
 }
 
 void func_02007ee4(u8 *alarm) {
