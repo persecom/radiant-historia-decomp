@@ -34,4 +34,14 @@ enum BattleCommandMask {
     BATTLE_COMMAND_ITEMS = 8
 };
 
+/* Battle fog animation selects an offset into the fog-density table. */
+enum BattleFogPulseLayout {
+    BATTLE_FOG_FLAGS = 0x14,
+    BATTLE_FOG_RESET_VALUE = 0x18,
+    BATTLE_FOG_TABLE_INDEX = 0x1a,
+    BATTLE_FOG_ENABLED = 1,
+    BATTLE_FOG_DESCENDING = 2,
+    BATTLE_FOG_MAX_INDEX = 15
+};
+
 #endif
