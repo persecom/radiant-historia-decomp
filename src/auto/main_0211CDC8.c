@@ -36,30 +36,31 @@ static inline u8 *get_material_0211cf5c(u8 *base, u32 idx) {
  if (base) { u32 *entry=get_res_data_by_idx(base+4,idx); if(entry) return base+*entry; }
  return NULL;
 }
-void func_0211cdc8(u8 *arg0, BOOL arg1) {
-    u32 sz;
+/* Upload normal and compressed texture data, optionally managing the VRAM transfer session. */
+void func_0211cdc8(u8 *textureResource, BOOL manageTransfer) {
+    u32 textureSize;
 
-    if (arg1) {
+    if (manageTransfer) {
         func_0200439c();
     }
-    sz = (u32)*(u16 *)(arg0 + 0xc) << 3;
-    if (sz != 0) {
-        func_020043f8(arg0 + *(u32 *)(arg0 + 0x14), (*(u32 *)(arg0 + 8) & 0xffff) << 3, sz);
-        *(u16 *)(arg0 + 0x10) |= 1;
+    textureSize = (u32)*(u16 *)(textureResource + TEXTURE_RESOURCE_NORMAL_SIZE) << 3;
+    if (textureSize != 0) {
+        func_020043f8(textureResource + *(u32 *)(textureResource + TEXTURE_RESOURCE_NORMAL_DATA), (*(u32 *)(textureResource + TEXTURE_RESOURCE_NORMAL_KEY) & 0xffff) << 3, textureSize);
+        *(u16 *)(textureResource + TEXTURE_RESOURCE_NORMAL_FLAGS) |= TEXTURE_RESOURCE_LOADED;
     }
     {
-        u32 ofs;
-        u32 sz2 = (u32)*(u16 *)(arg0 + 0x1c) << 3;
-        u32 addr;
-        if (sz2 != 0) {
-            addr = (*(u32 *)(arg0 + 0x18) & 0xffff) << 3;
-            ofs = *(u32 *)(arg0 + 0x28);
-            func_020043f8(arg0 + *(u32 *)(arg0 + 0x24), addr, sz2);
-            func_020043f8(arg0 + ofs, 0x20000 + ((addr & 0x1ffff) >> 1) + ((addr & 0x40000) >> 2), sz2 >> 1);
-            *(u16 *)(arg0 + 0x20) |= 1;
+        u32 indexDataOffset;
+        u32 compressedSize = (u32)*(u16 *)(textureResource + TEXTURE_RESOURCE_COMPRESSED_SIZE) << 3;
+        u32 textureAddress;
+        if (compressedSize != 0) {
+            textureAddress = (*(u32 *)(textureResource + TEXTURE_RESOURCE_COMPRESSED_KEY) & 0xffff) << 3;
+            indexDataOffset = *(u32 *)(textureResource + TEXTURE_RESOURCE_COMPRESSED_INDEX_DATA);
+            func_020043f8(textureResource + *(u32 *)(textureResource + TEXTURE_RESOURCE_COMPRESSED_DATA), textureAddress, compressedSize);
+            func_020043f8(textureResource + indexDataOffset, 0x20000 + ((textureAddress & 0x1ffff) >> 1) + ((textureAddress & 0x40000) >> 2), compressedSize >> 1);
+            *(u16 *)(textureResource + TEXTURE_RESOURCE_COMPRESSED_FLAGS) |= TEXTURE_RESOURCE_LOADED;
         }
     }
-    if (arg1) {
+    if (manageTransfer) {
         func_02004544();
     }
 }
