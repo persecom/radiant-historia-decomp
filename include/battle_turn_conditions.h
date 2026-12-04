@@ -31,4 +31,10 @@ enum BattleActionCondition {
     BATTLE_AC_FIELD7_IS8_SLOT_FIELD1C_CLEAR = 5
 };
 
+/* Enemy footprints use a nine-cell grid and the actor's battle-stat shape byte. */
+enum BattleGridLayout {
+    BATTLE_GRID_CELL_COUNT = 9,
+    BATTLE_GRID_ACTOR_STATS = 0x118,
+    BATTLE_GRID_STATS_FOOTPRINT = 0x54
+};
 #endif
