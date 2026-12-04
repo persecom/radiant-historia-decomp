@@ -378,14 +378,15 @@ void func_02010c40(u32 dmaId, u32 sourceOffset, u32 destination, u32 byteCount, 
 }
 
 void func_02010dc8(void) {
+    /* Install the CPU ROM reader and load the block following the used ROM image. */
     ((u32 *)data_0215f760)[3] = (u32)func_020108d8;
     if (func_020081e0() == 1) {
         if (*(u32 *)(func_0200f9a4() + 0x80) != 0) {
-            u16 id = (u16)func_02005df8();
-            func_0200f9b0(id);
+            u16 lockId = (u16)func_02005df8();
+            func_0200f9b0(lockId);
             func_020108d8(0, data_0215f78c, *(u32 *)(func_0200f9a4() + 0x80), 0x88);
-            func_0200fa20(id);
-            func_02005e50(id);
+            func_0200fa20(lockId);
+            func_02005e50(lockId);
         }
     }
 }
