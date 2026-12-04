@@ -156,7 +156,7 @@ void func_0211164c(u8 *arg0) {
     }
 }
 
-/* Initialize the list's child containers, scroll widget, entry list and input flags. */
+/* Initialize the list's child containers, scroll widget, entry list and row type. */
 s32 func_02111674(u8 *list) {
     func_020c6d78(list);
     if (*(void **)(list + UI_LIST_CHILDREN) == NULL) {
