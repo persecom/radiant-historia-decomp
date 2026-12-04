@@ -174,19 +174,20 @@ void func_021264f0(void *arg0) {
     }
 }
 
-BOOL func_02126504(void *arg0) {
-    void *ptr;
-    if (*(void **)((u8 *)arg0 + 4) != NULL) {
+/* Initialize the ACSV player's embedded ACSFDR fader and reset its fade state. */
+BOOL func_02126504(void *player) {
+    void *fader;
+    if (*(void **)((u8 *)player + 4) != NULL) {
         ((void (*)(void *))func_02126c20)(data_02156518);
         return FALSE;
     }
-    ptr = func_02126c2c((u8 *)arg0 + 8, 0x44);
-    *(void **)((u8 *)arg0 + 4) = ptr;
-    if (ptr == NULL) {
+    fader = func_02126c2c((u8 *)player + 8, 0x44);
+    *(void **)((u8 *)player + 4) = fader;
+    if (fader == NULL) {
         ((void (*)(void *))func_02126c20)(data_02156548);
         return FALSE;
     }
-    func_02126cb0(ptr, 0, 0, 0, 0);
+    func_02126cb0(fader, 0, 0, 0, 0);
     return TRUE;
 }
 
