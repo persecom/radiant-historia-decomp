@@ -33,64 +33,65 @@ extern void func_0202e874(void *);
 typedef struct { u8 f0, f1, f2, f3; } Node0202bd60;
 
 #pragma optimization_level 4
-u8 *func_0202b4d8(s32 type) {
-    u8 *result = 0;
-    u16 count = 0;
-    switch (type) {
-    case 1: {
-        u8 *p = *(u8 **)(data_02160a6c + 0xb8);
-        u16 index;
-        while (p) {
-            count++;
-            p = *(u8 **)(p + 0x174);
+/* Choose and cache a random target from the selected actor list, filtering AC actors for eligibility. */
+u8 *func_0202b4d8(s32 targetList) {
+    u8 *selectedActor = 0;
+    u16 eligibleCount = 0;
+    switch (targetList) {
+    case BATTLE_RANDOM_TARGET_LIST_B8: {
+        u8 *actor = *(u8 **)(data_02160a6c + BATTLE_SCENE_ACTORS_B8);
+        u16 randomIndex;
+        while (actor) {
+            eligibleCount++;
+            actor = *(u8 **)(actor + BATTLE_ACTOR_NEXT_B8);
         }
-        if (count) {
-            index = 0;
-            if (count >= 2) {
-                index = RandomRange_0202b4d8(count);
+        if (eligibleCount) {
+            randomIndex = 0;
+            if (eligibleCount >= 2) {
+                randomIndex = RandomRange_0202b4d8(eligibleCount);
             }
-            p = *(u8 **)(data_02160a6c + 0xb8);
-            count = 0;
-            while (p) {
-                if (count == index) break;
-                count++;
-                p = *(u8 **)(p + 0x174);
+            actor = *(u8 **)(data_02160a6c + BATTLE_SCENE_ACTORS_B8);
+            eligibleCount = 0;
+            while (actor) {
+                if (eligibleCount == randomIndex) break;
+                eligibleCount++;
+                actor = *(u8 **)(actor + BATTLE_ACTOR_NEXT_B8);
             }
-            *(u8 **)(data_02160080 + 0x38) = p;
-            return p;
+            *(u8 **)(data_02160080 + BATTLE_RANDOM_TARGET_CACHE_B8) = actor;
+            return actor;
         }
-        result = 0;
+        selectedActor = 0;
         break;
     }
-    case 2: {
-        u8 *p = *(u8 **)(data_02160a6c + 0xac);
-        u16 index;
-        while (p) {
-            if (*(u32 *)(*(u8 **)(p + 0x118) + 0x70)) count++;
-            p = *(u8 **)(p + 0x16c);
+    case BATTLE_RANDOM_TARGET_LIST_AC: {
+        u8 *actor = *(u8 **)(data_02160a6c + BATTLE_SCENE_ACTORS_AC);
+        u16 randomIndex;
+        while (actor) {
+            if (*(u32 *)(*(u8 **)(actor + BATTLE_RANDOM_TARGET_ACTOR_DATA) + BATTLE_UNIT_TARGET_ELIGIBILITY)) eligibleCount++;
+            actor = *(u8 **)(actor + BATTLE_ACTOR_NEXT_AC);
         }
-        if (count) {
-            index = 0;
-            if (count >= 2) {
-                index = RandomRange_0202b4d8(count);
+        if (eligibleCount) {
+            randomIndex = 0;
+            if (eligibleCount >= 2) {
+                randomIndex = RandomRange_0202b4d8(eligibleCount);
             }
-            p = *(u8 **)(data_02160a6c + 0xac);
-            count = 0;
-            while (p) {
-                if (*(u32 *)(*(u8 **)(p + 0x118) + 0x70)) {
-                    if (count == index) break;
-                    count++;
+            actor = *(u8 **)(data_02160a6c + BATTLE_SCENE_ACTORS_AC);
+            eligibleCount = 0;
+            while (actor) {
+                if (*(u32 *)(*(u8 **)(actor + BATTLE_RANDOM_TARGET_ACTOR_DATA) + BATTLE_UNIT_TARGET_ELIGIBILITY)) {
+                    if (eligibleCount == randomIndex) break;
+                    eligibleCount++;
                 }
-                p = *(u8 **)(p + 0x16c);
+                actor = *(u8 **)(actor + BATTLE_ACTOR_NEXT_AC);
             }
-            *(u8 **)(data_02160080 + 0x3c) = p;
-            return p;
+            *(u8 **)(data_02160080 + BATTLE_RANDOM_TARGET_CACHE_AC) = actor;
+            return actor;
         }
-        result = 0;
+        selectedActor = 0;
         break;
     }
     }
-    return result;
+    return selectedActor;
 }
 void func_0202b694(void) {
     u8 *node;
