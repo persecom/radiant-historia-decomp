@@ -265,43 +265,44 @@ s32 func_02112ae0(void) {
 }
 
 #pragma opt_propagation off
-s32 func_02112ae8(u8 *p) {
-    InitNine a;
-    InitSix b;
-    InitPair c;
-    s16 *t;
-    u8 *obj;
-    s32 mode;
-    func_020c6d78(p);
-    if (!*(void **)(p + 0x30)) {
-        *(u32 *)(p + 0x30) = func_0210c594(8, data_02155c3c);
-        func_020c992c(*(void **)(p + 0x30));
+s32 func_02112ae8(u8 *widget) {
+    /* Create and configure the widget's panel and animated graphic children. */
+    InitNine panelTemplate;
+    InitSix graphicTemplate;
+    InitPair graphicResource;
+    s16 *fields;
+    u8 *child;
+    s32 widgetType;
+    func_020c6d78(widget);
+    if (!*(void **)(widget + 0x30)) {
+        *(u32 *)(widget + 0x30) = func_0210c594(8, data_02155c3c);
+        func_020c992c(*(void **)(widget + 0x30));
     }
-    func_020c9a04(*(void **)(p + 0x30), 2);
-    a = data_02144d0c;
-    t = a.v;
-    mode = t[1];
-    obj = func_020c9b24(*(void **)(p + 0x30), (u16)t[0], (u8)mode);
-    *(s16 *)(obj + 0x32) = t[2];
-    *(s16 *)(obj + 0x34) = t[3];
-    *(s16 *)(obj + 0x36) = t[4];
-    *(s16 *)(obj + 0x38) = t[5];
-    *(s16 *)(obj + 0x3e) = t[6];
-    *(s16 *)(obj + 0x40) = t[7];
-    if (mode == 5) {
-        func_020c7894(obj, (u8)t[8]);
+    func_020c9a04(*(void **)(widget + 0x30), 2);
+    panelTemplate = data_02144d0c;
+    fields = panelTemplate.v;
+    widgetType = fields[1];
+    child = func_020c9b24(*(void **)(widget + 0x30), (u16)fields[0], (u8)widgetType);
+    *(s16 *)(child + 0x32) = fields[2];
+    *(s16 *)(child + 0x34) = fields[3];
+    *(s16 *)(child + 0x36) = fields[4];
+    *(s16 *)(child + 0x38) = fields[5];
+    *(s16 *)(child + 0x3e) = fields[6];
+    *(s16 *)(child + 0x40) = fields[7];
+    if (widgetType == 5) {
+        func_020c7894(child, (u8)fields[8]);
     }
-    b = data_02144d00;
-    c = data_02155ca0;
-    t = b.v;
-    obj = func_020c9b24(*(void **)(p + 0x30), (u16)t[0], 4);
-    (*(void (**)(void *, s32))(obj + 0x10))(obj, t[1]);
-    (*(void (**)(void *, s32))(obj + 0x14))(obj, t[2]);
-    func_020c8344(obj, 4, 1);
-    func_020c83b0(obj, c.v[0]);
-    func_020c83d0(obj, t[4], 0);
-    func_020c8640(obj, t[5]);
-    func_020c738c(obj, t[3], t[3]);
+    graphicTemplate = data_02144d00;
+    graphicResource = data_02155ca0;
+    fields = graphicTemplate.v;
+    child = func_020c9b24(*(void **)(widget + 0x30), (u16)fields[0], 4);
+    (*(void (**)(void *, s32))(child + 0x10))(child, fields[1]);
+    (*(void (**)(void *, s32))(child + 0x14))(child, fields[2]);
+    func_020c8344(child, 4, 1);
+    func_020c83b0(child, graphicResource.v[0]);
+    func_020c83d0(child, fields[4], 0);
+    func_020c8640(child, fields[5]);
+    func_020c738c(child, fields[3], fields[3]);
     return 0;
 }
 #pragma opt_propagation on
