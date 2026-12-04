@@ -207,41 +207,42 @@ void func_02122ed0(u8 *arg0, u8 *arg1, u8 *arg2) {
 }
 
 extern s32 func_02001fb0(s32, s32);
-void func_02122fa0(void *arg0_, u8 arg1, u8 *arg2) {
-    u8 *arg0 = (u8 *)arg0_;
-    u32 *res;
-    u32 addr;
-    u32 w;
-    u32 h;
+/* Bind texture parameters and dimensions into a texture animation result. */
+void func_02122fa0(void *textureResource_, u8 textureIndex, u8 *result) {
+    u8 *textureResource = (u8 *)textureResource_;
+    u32 *textureInfo;
+    u32 vramAddress;
+    u32 width;
+    u32 height;
 
-    if (arg0 != NULL) {
-        res = (u32 *)func_02120c74(arg0 + 0x3c);
+    if (textureResource != NULL) {
+        textureInfo = (u32 *)func_02120c74(textureResource + TEXTURE_PATTERN_DICTIONARY);
     } else {
-        res = NULL;
+        textureInfo = NULL;
     }
 
-    if ((res[0] & 0x1c000000) != 0x14000000) {
-        addr = ((u16)*(u32 *)(arg0 + 0x8)) & ~0xe0000000;
+    if ((textureInfo[0] & TEXTURE_FORMAT_MASK) != TEXTURE_FORMAT_COMPRESSED_4X4) {
+        vramAddress = ((u16)*(u32 *)(textureResource + TEXTURE_PATTERN_NORMAL_KEY)) & ~0xe0000000;
     } else {
-        addr = ((u16)*(u32 *)(arg0 + 0x18)) & ~0xe0000000;
+        vramAddress = ((u16)*(u32 *)(textureResource + TEXTURE_PATTERN_COMPRESSED_KEY)) & ~0xe0000000;
     }
 
-    *(u32 *)(arg2 + 0x10) &= 0xc00f0000;
-    *(u32 *)(arg2 + 0x10) |= res[0] + addr;
+    *(u32 *)(result + TEXTURE_PATTERN_RESULT_PARAM) &= 0xc00f0000;
+    *(u32 *)(result + TEXTURE_PATTERN_RESULT_PARAM) |= textureInfo[0] + vramAddress;
 
-    *(u16 *)(arg2 + 0x2c) = (u16)(res[1] & 0x7ff);
-    *(u16 *)(arg2 + 0x2e) = (u16)((res[1] & (0x7ff << 11)) >> 11);
+    *(u16 *)(result + TEX_SRT_WIDTH) = (u16)(textureInfo[1] & TEXTURE_PATTERN_SIZE_MASK);
+    *(u16 *)(result + TEX_SRT_HEIGHT) = (u16)((textureInfo[1] & (TEXTURE_PATTERN_SIZE_MASK << TEXTURE_PATTERN_HEIGHT_SHIFT)) >> TEXTURE_PATTERN_HEIGHT_SHIFT);
 
-    w = res[1] & 0x7ff;
-    h = (res[1] & (0x7ff << 11)) >> 11;
+    width = textureInfo[1] & TEXTURE_PATTERN_SIZE_MASK;
+    height = (textureInfo[1] & (TEXTURE_PATTERN_SIZE_MASK << TEXTURE_PATTERN_HEIGHT_SHIFT)) >> TEXTURE_PATTERN_HEIGHT_SHIFT;
 
-    *(s32 *)(arg2 + 0x30) = (w == *(u16 *)(arg2 + 0x2c))
-        ? 0x1000
-        : func_02001fb0(w << 12, *(u16 *)(arg2 + 0x2c) << 12);
+    *(s32 *)(result + TEXTURE_PATTERN_RESULT_RATIO_S) = (width == *(u16 *)(result + TEX_SRT_WIDTH))
+        ? TEXTURE_FIXED_ONE
+        : func_02001fb0(width << 12, *(u16 *)(result + TEX_SRT_WIDTH) << 12);
 
-    *(s32 *)(arg2 + 0x34) = (h == *(u16 *)(arg2 + 0x2e))
-        ? 0x1000
-        : func_02001fb0(h << 12, *(u16 *)(arg2 + 0x2e) << 12);
+    *(s32 *)(result + TEXTURE_PATTERN_RESULT_RATIO_T) = (height == *(u16 *)(result + TEX_SRT_HEIGHT))
+        ? TEXTURE_FIXED_ONE
+        : func_02001fb0(height << 12, *(u16 *)(result + TEX_SRT_HEIGHT) << 12);
 }
 
 void func_02123074(u8 *arg0, void *arg1, u32 *arg2) {
