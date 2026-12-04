@@ -112,6 +112,12 @@ enum GxSubObjExtendedPaletteConstants {
     VRAM_ALLOCATION_SUB_OBJ_EXT_PALETTE = 12,
     VRAM_SUB_OBJ_EXT_PALETTE = 0x83
 };
+/* Sub-engine OBJ graphics occupy bank D in mode 4 or bank I in mode 2. */
+enum GxSubObjBankConstants {
+    VRAM_ALLOCATION_SUB_OBJ = 10,
+    VRAM_SUB_OBJ_BANK_D = 0x84,
+    VRAM_SUB_OBJ_BANK_I = 0x82
+};
 /* Main-engine background screen and bitmap address fields. */
 enum GxBackgroundScreenAddress {
     GX_BG_MAIN_VRAM_BASE = 0x06000000,
