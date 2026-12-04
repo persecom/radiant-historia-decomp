@@ -21,6 +21,13 @@ enum ActorMotionOffset {
     ACTOR_LAST_POSITION = 0xec, ACTOR_LAST_POSITION_Z = 0xf4,
     ACTOR_HIT_PARTNER_ID = 4, ACTOR_BEHAVIOR_MOVING = 8
 };
+/* Owned actor resources are released before removing the actor itself. */
+enum ActorOwnedResourceOffset {
+    ACTOR_RESOURCE_118 = 0x118, ACTOR_RESOURCE_11C = 0x11c,
+    ACTOR_RESOURCE_120 = 0x120, ACTOR_RESOURCE_124 = 0x124,
+    ACTOR_RESOURCE_128 = 0x128, ACTOR_RESOURCE_12C = 0x12c,
+    ACTOR_RESOURCE_19C = 0x19c, ACTOR_RESOURCE_1A4 = 0x1a4
+};
 enum ActorContactFlags {
     ACTOR_CONTACT_PLAYER = 1, ACTOR_CONTACT_ACTOR = 2,
     ACTOR_CONTACT_PROP = 4, ACTOR_CONTACT_NO_MOVEMENT = 8
