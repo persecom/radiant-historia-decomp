@@ -158,22 +158,23 @@ void func_020e972c(u8 *rendererTask) {
     }
 }
 
-void func_020e97ec(u8 *arg0) {
-    u8 *p = arg0;
-    s32 i;
-    s32 count = *(s32 *)(p + 0x5c);
-    if (*(void **)(p + 0x60) != NULL) {
-        for (i = 0; i < count; i++) {
-            func_020e9714(*(u8 **)(p + 0x60) + i * 0x54);
+void func_020e97ec(u8 *childGroup) {
+    /* Unlink every child record, then release the array and its owning group. */
+    u8 *group = childGroup;
+    s32 childIndex;
+    s32 childCount = *(s32 *)(group + QUAD_CHILD_GROUP_COUNT);
+    if (*(void **)(group + QUAD_CHILD_GROUP_RECORDS) != NULL) {
+        for (childIndex = 0; childIndex < childCount; childIndex++) {
+            func_020e9714(*(u8 **)(group + QUAD_CHILD_GROUP_RECORDS) + childIndex * QUAD_CHILD_RECORD_SIZE);
         }
-        if (*(void **)(p + 0x60) != NULL) {
-            func_0210c5dc(*(void **)(p + 0x60));
-            *(void **)(p + 0x60) = NULL;
+        if (*(void **)(group + QUAD_CHILD_GROUP_RECORDS) != NULL) {
+            func_0210c5dc(*(void **)(group + QUAD_CHILD_GROUP_RECORDS));
+            *(void **)(group + QUAD_CHILD_GROUP_RECORDS) = NULL;
         }
     }
-    func_020e96e0(p);
-    if (p != NULL) {
-        func_0210c5dc(p);
+    func_020e96e0(group);
+    if (group != NULL) {
+        func_0210c5dc(group);
     }
 }
 
