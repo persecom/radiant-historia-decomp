@@ -21,4 +21,12 @@ enum BattleCellTrapLimit {
     CELL_TRAP_DEFAULT_DURATION = 15,
     CELL_TRAP_SKILL_CATEGORY = 8, CELL_TRAP_PLAYER_GRID_CELLS = 9
 };
+/* Cleanup mode selects duration ticking or checking the owner's state field. */
+enum BattleCellTrapCleanup {
+    CELL_TRAP_TICK_DURATION = 0,
+    CELL_TRAP_CHECK_OWNER = 1,
+    CELL_TRAP_GRID_CELLS = 8,
+    CELL_TRAP_OWNER_STATE = 0x118,
+    CELL_TRAP_OWNER_STATE_FIELD_70 = 0x70
+};
 #endif
