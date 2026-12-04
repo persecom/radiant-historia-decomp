@@ -15,6 +15,13 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Palette resources retain their VRAM allocation key and byte address. */
+enum PaletteResourceWord {
+    PALETTE_RESOURCE_VRAM_KEY = 5, PALETTE_RESOURCE_VRAM_ADDRESS = 6,
+    PALETTE_RESOURCE_LOADED_ADDRESS = 7,
+    PALETTE_DATA_SIZE = 2, PALETTE_DATA_PIXELS = 3
+};
+
 /* Cached files pack a 24-bit byte count with an ownership flag. */
 enum FileCacheEntryLayout {
     FILE_CACHE_DATA = 8, FILE_CACHE_SIZE_FLAGS = 0xc,
