@@ -28,29 +28,39 @@ extern void func_021205ec(u32, void *, u32);
 
 #pragma pop
 
-void func_0211e860(u8 *arg0, u32 arg1) {
-u32 flags=*(u32 *)(arg0+8);u8 *p;u8 idx;u8 *tbl;u8 *node;
-if(flags&0x200)goto advance;
-p=*(u8 **)arg0;idx=p[1];
-if(flags&1)goto parse;
-if(!(flags&8))goto parse;
-if(idx==arg0[0xad])goto advance;
+/* Dispatch the SBC material command unless the current material can be reused. */
+void func_0211e860(u8 *state, u32 command) {
+    u32 flags = *(u32 *)(state + 8);
+    u8 *commandBytes;
+    u8 materialIndex;
+    u8 *materialTable;
+    u8 *material;
+    if (flags & SBC_SKIP_NODE) goto advance;
+    commandBytes = *(u8 **)state;
+    materialIndex = commandBytes[1];
+    if (flags & SBC_STATE_VISIBLE) goto parse;
+    if (!(flags & SBC_STATE_MATERIAL_VALID)) goto parse;
+    if (materialIndex == state[SBC_CURRENT_MATERIAL_ID]) goto advance;
 parse:
-tbl=*(u8 **)(arg0+0xd8);
-if(tbl!=NULL){
-u8 *dict=tbl+4;u32 *entry;
-if(dict!=NULL && idx<tbl[5]){
-u16 off=*(u16 *)(tbl+10);
-u16 size=*(u16 *)(dict+off);
-entry=(u32 *)(dict+off+4+size*idx);
-}else entry=NULL;
-if(entry!=NULL){node=tbl+*entry;goto got_node;}
-}
-node=NULL;
-got_node:
-((void (*)(void *,u32,void *,u32))data_02155f80[*(u16 *)node])(arg0,arg1,node,idx);
+    materialTable = *(u8 **)(state + SBC_MATERIAL_TABLE);
+    if (materialTable != NULL) {
+        u8 *dictionary = materialTable + 4;
+        u32 *entry;
+        if (dictionary != NULL && materialIndex < materialTable[5]) {
+            u16 entryOffset = *(u16 *)(materialTable + 10);
+            u16 entrySize = *(u16 *)(dictionary + entryOffset);
+            entry = (u32 *)(dictionary + entryOffset + 4 + entrySize * materialIndex);
+        } else entry = NULL;
+        if (entry != NULL) {
+            material = materialTable + *entry;
+            goto got_material;
+        }
+    }
+    material = NULL;
+got_material:
+    ((void (*)(void *, u32, void *, u32))data_02155f80[*(u16 *)material])(state, command, material, materialIndex);
 advance:
-*(u8 **)arg0+=2;
+    *(u8 **)state += 2;
 }
 
 extern void func_02120534(void *, u32);
