@@ -3,6 +3,15 @@
 #ifndef COMMON_H
 #define COMMON_H
 
+/* Battle object transitions compare the incoming objects with the previously tracked list. */
+enum BattleObjectTransitionConstants {
+    BATTLE_TRACKED_OBJECTS = 0x160, BATTLE_OBJECT_ID = 0x90,
+    BATTLE_OBJECT_PAUSE_SOURCE = 0x118, BATTLE_TRANSITION_KIND = 7,
+    BATTLE_TRANSITION_STATE = 0x16, BATTLE_TRANSITION_KEEP_OBJECTS = 8,
+    BATTLE_TRANSITION_EMPTY_STATE = 4, BATTLE_COMBO_SET_PAUSED = 6,
+    BATTLE_COMBO_FINISH = 7, BATTLE_COMBO_RESET = 0
+};
+
 /* World-map route records own waypoint lists; endpoint waypoints carry one extra CSV value. */
 enum WorldRouteLayout {
     WORLD_ROUTE_ID = 0, WORLD_ROUTE_POINTS = 4, WORLD_ROUTE_FIELD_18 = 0x18,
