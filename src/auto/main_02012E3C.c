@@ -329,33 +329,34 @@ u32 func_020137c4(u32 *out, u16 code) {
     return ((u32 (*)(u32 *, u16))*fn)(out, code);
 }
 
-u32 func_020137e0(u8 *dst, u16 *src, u32 maxLen) {
-    u32 pos;
-    u32 tmp;
-    u16 code;
-    u32 len;
+/* Encode a wide string with the current character converter up to the byte limit. */
+u32 func_020137e0(u8 *destination, u16 *wideString, u32 maxBytes) {
+    u32 bytesWritten;
+    u32 encodedCharacter;
+    u16 character;
+    u32 encodedLength;
 
-    pos = 0;
-    if (dst == 0 || src == 0) {
+    bytesWritten = 0;
+    if (destination == 0 || wideString == 0) {
         return 0;
     }
     for (;;) {
-        if (*src == 0) {
-            dst[pos] = 0;
+        if (*wideString == 0) {
+            destination[bytesWritten] = 0;
             break;
         }
-        code = *src++;
-        len = func_020137c4(&tmp, code);
-        if (pos + len > maxLen) {
+        character = *wideString++;
+        encodedLength = func_020137c4(&encodedCharacter, character);
+        if (bytesWritten + encodedLength > maxBytes) {
             break;
         }
-        func_02016e88((char *)dst + pos, (const char *)&tmp, len);
-        pos += len;
-        if (pos > maxLen) {
+        func_02016e88((char *)destination + bytesWritten, (const char *)&encodedCharacter, encodedLength);
+        bytesWritten += encodedLength;
+        if (bytesWritten > maxBytes) {
             break;
         }
     }
-    return pos;
+    return bytesWritten;
 }
 
 u8 *func_02013858(u8 *dst, const u8 *src, u32 n) {
