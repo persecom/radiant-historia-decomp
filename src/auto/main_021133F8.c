@@ -471,23 +471,24 @@ extern void func_021167ac(void *, s32);
 extern u8 data_0216bfcc[];
 extern void func_020094e0(u8);
 extern void func_02009558(u8, s32);
+/* Initialize the active/free entry lists and all per-channel list state. */
 void func_02113da8(void) {
-    s32 i;
+    s32 slotIndex;
     func_021167ac(data_0216bfd8, 0x14);
     func_021167ac(data_0216bfcc, 0x14);
-    for (i = 0; i < 0x10; i++) {
-        u8 *entry = data_0216bfe4 + i * 0x44;
-        entry[0x2c] = 0;
-        entry[0x3c] = i;
-        func_021167f0(data_0216bfcc, entry);
+    for (slotIndex = 0; slotIndex < 0x10; slotIndex++) {
+        u8 *poolEntry = data_0216bfe4 + slotIndex * 0x44;
+        poolEntry[0x2c] = 0;
+        poolEntry[0x3c] = slotIndex;
+        func_021167f0(data_0216bfcc, poolEntry);
     }
-    for (i = 0; i < 0x20; i++) {
-        u8 *entry = data_0216c424 + i * 0x24;
-        func_021167ac(entry, 0xc);
-        func_021167ac(entry + 0xc, 0);
-        entry[0x20] = 0x7f;
-        *(s32 *)(entry + 0x18) = 1;
-        *(s32 *)(entry + 0x1c) = 0;
+    for (slotIndex = 0; slotIndex < 0x20; slotIndex++) {
+        u8 *channelState = data_0216c424 + slotIndex * 0x24;
+        func_021167ac(channelState, 0xc);
+        func_021167ac(channelState + 0xc, 0);
+        channelState[0x20] = 0x7f;
+        *(s32 *)(channelState + 0x18) = 1;
+        *(s32 *)(channelState + 0x1c) = 0;
     }
 }
 
