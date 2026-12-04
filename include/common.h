@@ -2,6 +2,14 @@
  * in new headers next to it. */
 #ifndef COMMON_H
 #define COMMON_H
+/* DSProt combines the six-byte MAC with the SDK owner-info record. */
+enum DsProtOwnerCheck {
+    DSPROT_MAC_BYTES = 6, DSPROT_PROFILE_BUFFER_BYTES = 0x5c,
+    DSPROT_PROFILE_BIRTH_MONTH = 8, DSPROT_PROFILE_BIRTH_DAY = 9,
+    DSPROT_PROFILE_NICKNAME_LENGTH = 0x20,
+    DSPROT_PROFILE_TOKEN_A = 0xfb, DSPROT_PROFILE_TOKEN_B = 0xf1,
+    DSPROT_PROFILE_TOKEN_SCALE = 0xc5
+};
 /* Value widgets share selected/normal style pairs and optional inline entry values. */
 enum UiListValueLayout {
     UI_LIST_STYLE_NORMAL_VALUES = 0x22,
