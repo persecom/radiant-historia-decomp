@@ -123,23 +123,24 @@ void func_020b45b0(void) {
     func_020b44cc();
 }
 
+/* Rebuild the shop item list, select its first category item, and refresh equipment preview. */
 void func_020b45cc(void) {
-    s32 sp4;
-    s32 sp0;
-    u8 *p6 = func_020b3880();
-    u8 *p4 = func_020b3fd8();
-    u8 *p5 = func_020b3890();
+    s32 categoryEnd;
+    s32 categoryStart;
+    u8 *shop = func_020b3880();
+    u8 *itemList = func_020b3fd8();
+    u8 *selection = func_020b3890();
     func_020b4150();
-    func_020b41b8((u8)*(u32 *)(p6 + 0x3438));
-    func_020b40a4(*(u32 *)(p4 + 0x2aa4), &sp4, &sp0);
+    func_020b41b8((u8)*(u32 *)(shop + SHOP_MAIN_SELECTED_OPTION));
+    func_020b40a4(*(u32 *)(itemList + SHOP_LIST_CATEGORY_FILTER), &categoryEnd, &categoryStart);
     {
-        s32 *q = (s32 *)(p4 + 0x2000);
-        s32 val = sp0;
-        q[0xa98 / 4] = val;
-        q[0xaa0 / 4] = val;
+        s32 *cursorFields = (s32 *)(itemList + SHOP_LIST_CURSOR_BASE);
+        s32 firstItem = categoryStart;
+        cursorFields[(SHOP_LIST_FIRST_ITEM - SHOP_LIST_CURSOR_BASE) / 4] = firstItem;
+        cursorFields[(SHOP_LIST_SELECTED_ITEM - SHOP_LIST_CURSOR_BASE) / 4] = firstItem;
     }
     func_020b4058();
-    *(u8 *)(p5 + 0x263) = func_020b3be8(*(u16 *)(func_020b4044() + 4), 0);
+    *(u8 *)(selection + SHOP_MODE) = func_020b3be8(*(u16 *)(func_020b4044() + SHOP_ITEM_ID), 0);
     func_020aadd8();
     if (func_020b3a28() == 1) {
         func_020af2c8(1);
