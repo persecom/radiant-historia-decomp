@@ -202,66 +202,39 @@ void func_02025f84(u8 *actor, u16 status_id) {
     }
 }
 
-void func_020263b4(void *arg0, u32 arg1)
+/* Remove an active secondary status entry and clear its corresponding status bit. */
+void func_020263b4(void *actor, u32 statusId)
 {
-  void *obj;
-  u32 mask = 0;
-  switch (arg1)
-  {
-    case 0xa2:
-      mask = 0x1;
-      break;
-
-    case 0xa3:
-      mask = 0x2;
-      break;
-
-    case 0xa4:
-      mask = 0x10;
-      break;
-
-    case 0xa6:
-      mask = 0x20;
-      break;
-
-    case 0xa7:
-      mask = 0x40;
-      break;
-
-    case 0xa8:
-      mask = 0x80;
-      if (((!arg1) && (!arg1)) && (!arg1))
-    {
+    void *statusList;
+    u32 statusMask = 0;
+    switch (statusId) {
+        case 0xa2: statusMask = 0x1; break;
+        case 0xa3: statusMask = 0x2; break;
+        case 0xa4: statusMask = 0x10; break;
+        case 0xa6: statusMask = 0x20; break;
+        case 0xa7: statusMask = 0x40; break;
+        case 0xa8:
+            statusMask = 0x80;
+            if (((!statusId) && (!statusId)) && (!statusId)) {
+            }
+            break;
+        case 0xa9: statusMask = 0x100; break;
+        case 0xaa: statusMask = 0x200; break;
     }
-      break;
-
-    case 0xa9:
-      mask = 0x100;
-      break;
-
-    case 0xaa:
-      mask = 0x200;
-      break;
-
-  }
-
-  obj = *((void **) ((*((u8 **) (((u8 *) arg0) + 0x118))) + 0x60));
-  if (obj == NULL)
-  {
-    return;
-  }
-  if (((*((u32 *) ((*((u8 **) (((u8 *) arg0) + 0x118))) + 0x8c))) & mask) == 0)
-  {
-    return;
-  }
-  {
-    s32 ret = func_02022558(obj);
-    if (ret)
-    {
-      func_020226c0(obj, ret);
+    statusList = *((void **)((*((u8 **)(((u8 *)actor) + BATTLE_SECONDARY_ACTOR_DATA))) + BATTLE_SECONDARY_STATUS_LIST));
+    if (statusList == NULL) {
+        return;
     }
-  }
-  *((u32 *) ((*((u8 **) (((u8 *) arg0) + 0x118))) + 0x8c)) &= ~mask;
+    if (((*((u32 *)((*((u8 **)(((u8 *)actor) + BATTLE_SECONDARY_ACTOR_DATA))) + BATTLE_SECONDARY_STATUS_FLAGS))) & statusMask) == 0) {
+        return;
+    }
+    {
+        s32 statusEntry = func_02022558(statusList);
+        if (statusEntry) {
+            func_020226c0(statusList, statusEntry);
+        }
+    }
+    *((u32 *)((*((u8 **)(((u8 *)actor) + BATTLE_SECONDARY_ACTOR_DATA))) + BATTLE_SECONDARY_STATUS_FLAGS)) &= ~statusMask;
 }
 
 void func_0202647c(u8 *actor, s32 statusId) {
