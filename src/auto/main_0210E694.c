@@ -1,5 +1,6 @@
 /* 36 functions from 0x0210E694 to 0x0210F550 (main), found by ds-decomp. */
 #include "common.h"
+#include "gx_registers.h"
 
 extern s32 data_02155c94[];
 extern void func_02124bf8(u32, s32);
@@ -604,28 +605,29 @@ extern void func_02005168(s32);
 extern void func_02002920(void *,s32,s32,s32,s32);
 extern void func_0210e290(s32);
 void func_0210f448(void) {
-s32 zero=0, value=0xc0, size=0x400;
-func_020048a8(zero);
-func_02004aac(zero);
-func_02004bdc(zero);
-func_02004cd4(zero);
-func_02004d70(zero);
-func_02004ee8(zero);
-func_02004fc4(zero);
-func_0200518c(zero);
-func_02005228(zero);
-func_02005298(zero);
-func_02005318(zero);
-func_020050c4(zero);
-func_02005168(zero);
-*(volatile u32 *)0x4000014=zero;
-*(volatile u32 *)0x4001010=zero;
-*(volatile u32 *)0x4001014=zero;
-*(volatile u16 *)0x4000060 &= 0xcfdf;
-*(volatile u16 *)0x4000060 &= 0xcfef;
-func_02002920((void *)0x4000050,23,23,31,zero);
-func_02008e68(value,(void *)0x7000000,size);
-func_02008e68(value,(void *)0x7000400,size);
-func_0210e290(zero);
+    /* Release VRAM mappings, reset scroll and effects, hide sprites, and disable frame capture. */
+    s32 disabled = 0, hiddenSprite = GX_HIDDEN_SPRITE_WORD, oamBytes = GX_OAM_BYTES;
+    func_020048a8(disabled);
+    func_02004aac(disabled);
+    func_02004bdc(disabled);
+    func_02004cd4(disabled);
+    func_02004d70(disabled);
+    func_02004ee8(disabled);
+    func_02004fc4(disabled);
+    func_0200518c(disabled);
+    func_02005228(disabled);
+    func_02005298(disabled);
+    func_02005318(disabled);
+    func_020050c4(disabled);
+    func_02005168(disabled);
+    *(volatile u32 *)GX_REG_BG3_OFFSET = disabled;
+    *(volatile u32 *)GXS_REG_BG2_OFFSET = disabled;
+    *(volatile u32 *)GXS_REG_BG3_OFFSET = disabled;
+    *(volatile u16 *)GX_DISPLAY_3D_CONTROL &= GX_RESET_FOG_MASK;
+    *(volatile u16 *)GX_DISPLAY_3D_CONTROL &= GX_RESET_EDGE_MASK;
+    func_02002920((void *)GX_REG_BLEND_CONTROL, GX_RESET_BLEND_PLANES, GX_RESET_BLEND_PLANES, GX_RESET_BLEND_COEFFICIENT, disabled);
+    func_02008e68(hiddenSprite, (void *)GX_OAM_MAIN, oamBytes);
+    func_02008e68(hiddenSprite, (void *)GX_OAM_SUB, oamBytes);
+    func_0210e290(disabled);
 }
 
