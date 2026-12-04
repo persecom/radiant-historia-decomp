@@ -330,30 +330,31 @@ void func_020fcbec(u8 screen) {
     }
 }
 
+/* Release numeric-overlay slots, unregister update and draw nodes, and free the overlay. */
 void func_020fcd54(void) {
-    s32 i;
+    s32 slot;
     if (data_02160c74.unk_04 == NULL) {
         return;
     }
-    for (i = 0; i < 8; i++) {
-        if (*(void **)((u8 *)data_02160c74.unk_04 + i * 4 + 0x28) != NULL) {
-            func_020a9544(*(void **)((u8 *)data_02160c74.unk_04 + i * 4 + 0x28));
-            *(void **)((u8 *)data_02160c74.unk_04 + i * 4 + 0x28) = NULL;
+    for (slot = 0; slot < NUMERIC_OVERLAY_SLOT_COUNT; slot++) {
+        if (*(void **)((u8 *)data_02160c74.unk_04 + slot * 4 + NUMERIC_OVERLAY_RESOURCES) != NULL) {
+            func_020a9544(*(void **)((u8 *)data_02160c74.unk_04 + slot * 4 + NUMERIC_OVERLAY_RESOURCES));
+            *(void **)((u8 *)data_02160c74.unk_04 + slot * 4 + NUMERIC_OVERLAY_RESOURCES) = NULL;
         }
     }
-    for (i = 0; i < 8; i++) {
-        void *obj = *(void **)((u8 *)data_02160c74.unk_04 + i * 0x50 + 0x48);
-        ((void (*)(void *))(*(void **)((u8 *)obj + 0xc)))(obj);
-        if (*(void **)((u8 *)data_02160c74.unk_04 + i * 4 + 0x2c8) != NULL) {
-            func_020c6d4c(*(void **)((u8 *)data_02160c74.unk_04 + i * 4 + 0x2c8));
-            *(void **)((u8 *)data_02160c74.unk_04 + i * 4 + 0x2c8) = NULL;
+    for (slot = 0; slot < NUMERIC_OVERLAY_SLOT_COUNT; slot++) {
+        void *textBuffer = *(void **)((u8 *)data_02160c74.unk_04 + slot * NUMERIC_OVERLAY_SLOT_STRIDE + NUMERIC_OVERLAY_TEXT_BUFFER);
+        ((void (*)(void *))(*(void **)((u8 *)textBuffer + NUMERIC_OVERLAY_TEXT_RELEASE)))(textBuffer);
+        if (*(void **)((u8 *)data_02160c74.unk_04 + slot * 4 + NUMERIC_OVERLAY_WIDGETS) != NULL) {
+            func_020c6d4c(*(void **)((u8 *)data_02160c74.unk_04 + slot * 4 + NUMERIC_OVERLAY_WIDGETS));
+            *(void **)((u8 *)data_02160c74.unk_04 + slot * 4 + NUMERIC_OVERLAY_WIDGETS) = NULL;
         }
     }
     func_0210da14(data_02160c74.unk_04);
-    if (*((u8 *)data_02160c74.unk_04 + 0x302) == 0) {
-        func_0210dba0((u8 *)data_02160c74.unk_04 + 0x14);
+    if (*((u8 *)data_02160c74.unk_04 + NUMERIC_OVERLAY_SCREEN) == 0) {
+        func_0210dba0((u8 *)data_02160c74.unk_04 + NUMERIC_OVERLAY_DRAW_NODE);
     } else {
-        func_0210dbe8((u8 *)data_02160c74.unk_04 + 0x14);
+        func_0210dbe8((u8 *)data_02160c74.unk_04 + NUMERIC_OVERLAY_DRAW_NODE);
     }
     if (data_02160c74.unk_04 != NULL) {
         func_0210c5dc(data_02160c74.unk_04);
