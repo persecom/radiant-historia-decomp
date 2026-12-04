@@ -30,4 +30,17 @@ enum ModelSetLayout {
     MODEL_SET_ENTRY_TABLE_OFFSET = 14,
     RESOURCE_DICTIONARY_ENTRY_HEADER_SIZE = 4
 };
+/* Model update flags occupy a halfword; removal is deferred until list update. */
+typedef struct {
+    u16 active : 1;
+    u16 reserved : 7;
+    u16 removed : 1;
+    u16 rest : 7;
+} ModelInstanceFlags;
+enum ModelInstanceUpdateLayout {
+    MODEL_INSTANCE_FLAGS = 0x1a4,
+    MODEL_INSTANCE_UPDATE_CALLBACK = 0x1a8,
+    MODEL_INSTANCE_LIST_LINK_OFFSET = 10,
+    MODEL_INSTANCE_LIST_NEXT = 4
+};
 #endif
