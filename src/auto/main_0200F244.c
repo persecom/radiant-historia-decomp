@@ -429,22 +429,23 @@ void func_0200fa4c(u32 arg0) {
 }
 
 #pragma optimization_level 2
-void func_0200fa74(void *arg0, s32 arg1) {
-void *p = data_0215f120;
-u32 state = func_02008128();
-if (*(u32 *)((u8*)p+20)==(u32)arg0) {
-if (*(u32 *)((u8*)p+36)!=(u32)arg1) func_02008414();
-} else {
-goto check;
-again:
-func_02006510((u8*)p+28);
-check:
-if (*(u32 *)((u8*)p+20)!=(u32)-3) goto again;
-*(u32 *)((u8*)p+20)=(u32)arg0;
-*(u32 *)((u8*)p+36)=(u32)arg1;
-}
-*(u32 *)((u8*)p+24)+=1;
-func_0200813c(state);
+void func_0200fa74(void *lockOwner, s32 lockTarget) {
+    void *card = data_0215f120;
+    u32 interruptState = func_02008128();
+    /* Acquire recursive card ownership, sleeping until another owner releases it. */
+    if (*(u32 *)((u8 *)card + CARD_LOCK_OWNER) == (u32)lockOwner) {
+        if (*(u32 *)((u8 *)card + CARD_LOCK_TARGET) != (u32)lockTarget) func_02008414();
+    } else {
+        goto checkOwner;
+waitForOwner:
+        func_02006510((u8 *)card + CARD_LOCK_WAIT_QUEUE);
+checkOwner:
+        if (*(u32 *)((u8 *)card + CARD_LOCK_OWNER) != (u32)CARD_LOCK_NO_OWNER) goto waitForOwner;
+        *(u32 *)((u8 *)card + CARD_LOCK_OWNER) = (u32)lockOwner;
+        *(u32 *)((u8 *)card + CARD_LOCK_TARGET) = (u32)lockTarget;
+    }
+    *(u32 *)((u8 *)card + CARD_LOCK_DEPTH) += 1;
+    func_0200813c(interruptState);
 }
 #pragma optimization_level 4
 void func_0200faec(u32 lockOwner, s32 lockTarget) {
