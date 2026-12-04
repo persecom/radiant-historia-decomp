@@ -3,6 +3,13 @@
 #ifndef COMMON_H
 #define COMMON_H
 
+/* Saved camera views used while the menu is displayed. */
+enum MenuCameraLayout {
+    MENU_CAMERA_VIEW_SIZE = 0xcc,
+    MENU_CAMERA_FIRST_BACKUP = 0x94,
+    MENU_CAMERA_SECOND_BACKUP = 0x160
+};
+
 /* Word indices in the cached background affine transform and its four hardware slots. */
 enum BackgroundAffineCacheLayout {
     BG_AFFINE_CENTER_X_WORD = 0xe,
