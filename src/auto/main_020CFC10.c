@@ -404,22 +404,23 @@ void func_020d0884(void) {
 }
 
 void func_020d09d8(u8 *);
+/* Place both battle formations, raising the first formation behind its grid positions. */
 void func_020d08d0(void) {
- u8 *p;
- *(s32 *)(data_02160a6c+0x100)=0;
- data_02160a6c[0x104]=16;
- for(p=*(u8 **)(data_02160a6c+0xac);p;p=*(u8 **)(p+0x16c)) {
- u8 *q;
- u16 id=*(u16 *)(p+0x90);
- q=*(u8 **)(p+0x128);
- *(s32 *)(q+0x54)=func_0202bd60(id+9U,0);
- func_0202bfa8(p,id+9);
- actor_set_anim_state(p,1,0);
- *(s32 *)(p)=*(s32 *)(p)-((const s16 (*)[2])gSinCosTable)[func_020d9e38()>>4][1]*-90;
- *(s32 *)(p+4)+=0x1a000;
- *(s32 *)(p+8)=*(s32 *)(p+8)-gSinCosTable[(func_020d9e38()>>4)*2]*-90;
- }
- for(p=*(u8 **)(data_02160a6c+0xb8);p;p=*(u8 **)(p+0x174))func_020d09d8(p);
+    u8 *actor;
+    *(s32 *)(data_02160a6c + 0x100) = 0;
+    data_02160a6c[0x104] = 16;
+    for (actor = *(u8 **)(data_02160a6c + BATTLE_SCENE_ACTORS_AC); actor; actor = *(u8 **)(actor + BATTLE_ACTOR_NEXT_AC)) {
+        u8 *battleAction;
+        u16 formationIndex = *(u16 *)(actor + 0x90);
+        battleAction = *(u8 **)(actor + BATTLE_ACTOR_ACTION_CONTEXT);
+        *(s32 *)(battleAction + 0x54) = func_0202bd60(formationIndex + 9U, 0);
+        func_0202bfa8(actor, formationIndex + 9);
+        actor_set_anim_state(actor, 1, 0);
+        *(s32 *)(actor) = *(s32 *)(actor) - ((const s16 (*)[2])gSinCosTable)[func_020d9e38() >> 4][1] * -90;
+        *(s32 *)(actor + 4) += 0x1a000;
+        *(s32 *)(actor + 8) = *(s32 *)(actor + 8) - gSinCosTable[(func_020d9e38() >> 4) * 2] * -90;
+    }
+    for (actor = *(u8 **)(data_02160a6c + BATTLE_SCENE_ACTORS_B8); actor; actor = *(u8 **)(actor + BATTLE_ACTOR_NEXT_B8)) func_020d09d8(actor);
 }
 
 void func_020d09d8(u8 *arg0) {
