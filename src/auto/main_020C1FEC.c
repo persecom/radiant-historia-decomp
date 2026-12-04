@@ -165,26 +165,27 @@ void update_field_objects(void) {
     } while (obj);
 }
 #pragma pop
-u8 *func_020c2584(u8 *arg0,u32 arg1) {
- u8 *p; s32 val=0; s16 sum;
- p=func_0210c594(0x2c,data_02155c3c);
- *(u8 **)(p+4)=arg0;
- p[1]=255;p[0]=0;p[0x14]=0;p[0x1a]=1;
- if(arg1==0) {
- u32 seed=gLcgState[1]*gLcgState[0]+gLcgState[2];
- u16 random=((seed>>16)*3)>>16;
- gLcgState[0]=seed;
- *(s16 *)(p+0x12)=random+1;
- }
- p[2]=1;
- if(*(s32 *)(*(u8 **)(arg0+0x118)+0x70)!=0) p[2]=0;
- if((*(u8 **)(arg0+0x118))[0]==0) val=func_020330b8(arg0);
- else if((*(u8 **)(arg0+0x118))[0]==1) val=func_02064cb8(*(void **)(arg0+0x11c),11);
- *(s32 *)(p+8)=val;
- sum=*(s16 *)(p+0x12)+(*(s16 *)(*(u8 **)(arg0+0x118)+0x18)+*(s16 *)(*(u8 **)(arg0+0x118)+0xa6)+1);
- *(s16 *)(p+0x10)=func_02032294(arg0)+sum;
- *(s16 *)(p+0x28)=*(volatile s16 *)(p+0x10);
- return p;
+/* Allocate a battle order entry and initialize its actor, speed and random speed bonus. */
+u8 *func_020c2584(u8 *actor, u32 suppressSpeedJitter) {
+    u8 *entry; s32 actionNode = 0; s16 speedSum;
+    entry = func_0210c594(BATTLE_ORDER_ENTRY_SIZE, data_02155c3c);
+    *(u8 **)(entry + BATTLE_ORDER_OBJECT) = actor;
+    entry[BATTLE_ORDER_RANK] = 255; entry[BATTLE_ORDER_GROUP] = 0; entry[BATTLE_ORDER_TIE_BREAK] = 0; entry[BATTLE_ORDER_NEEDS_NORMALIZATION] = 1;
+    if (suppressSpeedJitter == 0) {
+        u32 seed = gLcgState[1] * gLcgState[0] + gLcgState[2];
+        u16 randomBonus = ((seed >> 16) * 3) >> 16;
+        gLcgState[0] = seed;
+        *(s16 *)(entry + BATTLE_ORDER_SPEED_JITTER) = randomBonus + 1;
+    }
+    entry[2] = 1;
+    if (*(s32 *)(*(u8 **)(actor + 0x118) + 0x70) != 0) entry[2] = 0;
+    if ((*(u8 **)(actor + 0x118))[0] == 0) actionNode = func_020330b8(actor);
+    else if ((*(u8 **)(actor + 0x118))[0] == 1) actionNode = func_02064cb8(*(void **)(actor + 0x11c), 11);
+    *(s32 *)(entry + 8) = actionNode;
+    speedSum = *(s16 *)(entry + BATTLE_ORDER_SPEED_JITTER) + (*(s16 *)(*(u8 **)(actor + 0x118) + 0x18) + *(s16 *)(*(u8 **)(actor + 0x118) + 0xa6) + 1);
+    *(s16 *)(entry + BATTLE_ORDER_SPEED) = func_02032294(actor) + speedSum;
+    *(s16 *)(entry + BATTLE_ORDER_BASE_SPEED) = *(volatile s16 *)(entry + BATTLE_ORDER_SPEED);
+    return entry;
 }
 
 void func_020c2694(void) {
