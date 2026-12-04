@@ -44,29 +44,30 @@ extern u32 func_0200b0ec(void *, s32, s32);
 extern u32 data_0215ef7c[];
 extern u8 data_0213e8f0[];
 extern u8 data_02145c04[];
-s32 func_0200b8fc(u32 *arg0, const char *arg1) {
-    s32 ret = 0;
-    u8 path[0x118];
+/* Resolve a pathname to its archive and file ID using a synchronous filesystem lookup. */
+s32 func_0200b8fc(u32 *fileIdOut, const char *pathName) {
+    s32 success = 0;
+    u8 normalizedPath[0x118];
     u8 file[0x48];
-    u32 sp4[4];
-    u32 sp0 = 0;
-    void *arc;
+    u32 lookupArgs[4];
+    u32 directoryId = 0;
+    void *archive;
 
-    arc = func_0200b2ac(arg1, &sp0, path);
-    if (arc != NULL) {
+    archive = func_0200b2ac(pathName, &directoryId, normalizedPath);
+    if (archive != NULL) {
         func_0200b888(file);
-        *(void **)(file + 8) = arc;
-        *(void **)(file + 0x10) = sp4;
-        sp4[0] = sp0;
-        sp4[1] = (u32)path;
-        sp4[3] = 0;
+        *(void **)(file + 8) = archive;
+        *(void **)(file + 0x10) = lookupArgs;
+        lookupArgs[0] = directoryId;
+        lookupArgs[1] = (u32)normalizedPath;
+        lookupArgs[3] = 0;
         if (func_0200afb4(file, 4, 1) != 0) {
-            arg0[0] = (u32)arc;
-            arg0[1] = sp4[2];
-            ret = 1;
+            fileIdOut[0] = (u32)archive;
+            fileIdOut[1] = lookupArgs[2];
+            success = 1;
         }
     }
-    return ret;
+    return success;
 }
 
 s32 func_0200b988(u8 *arg0, void *arg1, u32 arg2, u32 arg3, u32 arg4) {
