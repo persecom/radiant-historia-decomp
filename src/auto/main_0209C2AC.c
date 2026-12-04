@@ -304,13 +304,14 @@ void func_0209ca84(u32 textureId, u16 x, u16 y, u16 z) {
     func_021098ac(&quad);
 }
 
-u32 func_0209cb14(s32 cmd, u32 mask) {
- u8 *base = data_02160120;
- if (cmd == 0) { *(u16 *)(base+0x738)=0; }
- else if(cmd == 1) { *(u16 *)(base+0x738) |= (u16)mask; }
- else if(cmd == 2) { *(u16 *)(base+0x738) &= (u16)~mask; }
- else if(cmd == 3) { if (*(u16 *)(base+0x738)&mask) return 1; }
- return 0;
+u32 func_0209cb14(s32 operation, u32 mask) {
+    /* Reset, update, or test the battle results selection flags. */
+    u8 *results = data_02160120;
+    if (operation == BATTLE_RESULTS_FLAGS_RESET) { *(u16 *)(results + BATTLE_RESULTS_SELECTION_FLAGS) = 0; }
+    else if (operation == BATTLE_RESULTS_FLAGS_SET) { *(u16 *)(results + BATTLE_RESULTS_SELECTION_FLAGS) |= (u16)mask; }
+    else if (operation == BATTLE_RESULTS_FLAGS_CLEAR) { *(u16 *)(results + BATTLE_RESULTS_SELECTION_FLAGS) &= (u16)~mask; }
+    else if (operation == BATTLE_RESULTS_FLAGS_TEST) { if (*(u16 *)(results + BATTLE_RESULTS_SELECTION_FLAGS) & mask) return 1; }
+    return 0;
 }
 
 u32 func_0209cb98(void) {
