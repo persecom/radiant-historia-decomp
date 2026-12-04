@@ -61,9 +61,10 @@ extern void func_0210dbe8(void *);
 extern void func_0210f138(void);
 
 
+/* Release the active scene's resources and frame callbacks, then reset rendering. */
 void func_020baeb0(void) {
-    u8 **pp = (u8 **)&data_021601f0;
-    if (pp[1] == NULL) {
+    u8 **sceneSlots = (u8 **)&data_021601f0;
+    if (sceneSlots[1] == NULL) {
         return;
     }
     data_0216bf84 = 0;
@@ -74,21 +75,21 @@ void func_020baeb0(void) {
     data_02162858[0] = 0;
     data_02162854 = 0;
     data_02155984 = data_0216242c;
-    if (pp[1] != NULL) {
-        func_020c4bec(*(void **)(pp[1] + 0x40));
-        *(void **)(pp[1] + 0x40) = NULL;
-        func_020c4c1c(*(void **)(pp[1] + 0x3c));
-        *(void **)(pp[1] + 0x3c) = NULL;
-        func_020c4c4c(*(void **)(pp[1] + 0x44));
-        *(void **)(pp[1] + 0x44) = NULL;
-        func_020c4c4c(*(void **)(pp[1] + 0x4c));
-        *(void **)(pp[1] + 0x4c) = NULL;
-        func_0210da14(pp[1]);
-        func_0210dba0(pp[1] + 0x14);
-        func_0210dbe8(pp[1] + 0x28);
-        if (pp[1] != NULL) {
-            func_0210c5dc(pp[1]);
-            pp[1] = NULL;
+    if (sceneSlots[1] != NULL) {
+        func_020c4bec(*(void **)(sceneSlots[1] + 0x40));
+        *(void **)(sceneSlots[1] + 0x40) = NULL;
+        func_020c4c1c(*(void **)(sceneSlots[1] + 0x3c));
+        *(void **)(sceneSlots[1] + 0x3c) = NULL;
+        func_020c4c4c(*(void **)(sceneSlots[1] + 0x44));
+        *(void **)(sceneSlots[1] + 0x44) = NULL;
+        func_020c4c4c(*(void **)(sceneSlots[1] + 0x4c));
+        *(void **)(sceneSlots[1] + 0x4c) = NULL;
+        func_0210da14(sceneSlots[1]);
+        func_0210dba0(sceneSlots[1] + 0x14);
+        func_0210dbe8(sceneSlots[1] + 0x28);
+        if (sceneSlots[1] != NULL) {
+            func_0210c5dc(sceneSlots[1]);
+            sceneSlots[1] = NULL;
         }
     }
     func_0210f138();
