@@ -170,26 +170,27 @@ void func_02044a98(s32 arg0)
   func_02044aec(new_var2 = &local[arg0], *new_var);
 }
 #pragma pop
-void *func_02044aec(void *arg0, u16 arg1) {
-    u8 *p1;
+void *func_02044aec(void *textureDefinition, u16 textureId) {
+    /* Load texture and palette resources and register their texture parameters by ID. */
+    u8 *texture;
     void *result;
-    u8 *p2;
-    p1 = func_0210c594(0x1c, data_02155c3c);
-    p2 = func_0210c594(0x10, data_02155c3c);
-    result = func_0203be60(p1, *(void **)arg0, *(void **)arg0);
+    u8 *entry;
+    texture = func_0210c594(0x1c, data_02155c3c);
+    entry = func_0210c594(0x10, data_02155c3c);
+    result = func_0203be60(texture, *(void **)textureDefinition, *(void **)textureDefinition);
     if (result != NULL) {
-        *(s32 *)(p1 + 0x10) = *(s32 *)((u8 *)arg0 + 0x8);
-        *(s32 *)(p1 + 0x14) = *(s32 *)((u8 *)arg0 + 0xc);
-        *(s32 *)(p1 + 0x18) = *(s32 *)((u8 *)arg0 + 0x10);
-        *(void **)p2 = p1;
-        *(u16 *)(p2 + 0x4) = arg1;
-        func_021167f0(data_021600a8[1] + 0x8ac, p2);
+        *(s32 *)(texture + 0x10) = *(s32 *)((u8 *)textureDefinition + 0x8);
+        *(s32 *)(texture + 0x14) = *(s32 *)((u8 *)textureDefinition + 0xc);
+        *(s32 *)(texture + 0x18) = *(s32 *)((u8 *)textureDefinition + 0x10);
+        *(void **)entry = texture;
+        *(u16 *)(entry + 0x4) = textureId;
+        func_021167f0(data_021600a8[1] + FIELD_SCENE_OWNED_LIST, entry);
     } else {
-        if (p1 != NULL) {
-            func_0210c5dc(p1);
+        if (texture != NULL) {
+            func_0210c5dc(texture);
         }
-        if (p2 != NULL) {
-            func_0210c5dc(p2);
+        if (entry != NULL) {
+            func_0210c5dc(entry);
         }
     }
     return result;
