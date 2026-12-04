@@ -164,26 +164,26 @@ void func_020e3e2c(s16 rightX, s16 y, s32 value) {
     }
 }
 
-void func_020e3f30(s32 arg0, s32 arg1, s32 arg2) {
-    UnkBuf10_020e3f30 other;
-    UnkBuf30_020e3f30 buf;
-    s16 i;
-
-    other = data_021449e8;
-    buf = data_02144a24;
+void func_020e3f30(s32 xOffset, s32 yOffset, s32 depth) {
+    /* Draw a three-piece textured strip translated to the requested position and depth. */
+    TexturedQuadCommand quad;
+    UnkBuf30_020e3f30 templates;
+    s16 pieceIndex;
+    quad = data_021449e8;
+    templates = data_02144a24;
     func_020a3bbc(0x21);
-    other.data[7] = arg2;
-    for (i = 0; i < 3; i++) {
-        s16 idx = i * 10;
-        other.data[1] = buf.data[idx + 1];
-        other.data[2] = buf.data[idx + 2];
-        other.data[3] = buf.data[idx + 3];
-        other.data[4] = buf.data[idx + 4];
-        other.data[5] = arg0 + buf.data[idx + 5];
-        other.data[6] = arg1 + buf.data[idx + 6];
-        other.data[8] = buf.data[idx + 8];
-        other.data[9] = buf.data[idx + 9];
-        func_021098ac(other.data);
+    quad.data[QUAD_Z] = depth;
+    for (pieceIndex = 0; pieceIndex < 3; pieceIndex++) {
+        s16 templateOffset = pieceIndex * 10;
+        quad.data[QUAD_SOURCE_X] = templates.data[templateOffset + QUAD_SOURCE_X];
+        quad.data[QUAD_SOURCE_Y] = templates.data[templateOffset + QUAD_SOURCE_Y];
+        quad.data[QUAD_SOURCE_WIDTH] = templates.data[templateOffset + QUAD_SOURCE_WIDTH];
+        quad.data[QUAD_SOURCE_HEIGHT] = templates.data[templateOffset + QUAD_SOURCE_HEIGHT];
+        quad.data[QUAD_X] = xOffset + templates.data[templateOffset + QUAD_X];
+        quad.data[QUAD_Y] = yOffset + templates.data[templateOffset + QUAD_Y];
+        quad.data[QUAD_WIDTH] = templates.data[templateOffset + QUAD_WIDTH];
+        quad.data[QUAD_HEIGHT] = templates.data[templateOffset + QUAD_HEIGHT];
+        func_021098ac(quad.data);
     }
 }
 
