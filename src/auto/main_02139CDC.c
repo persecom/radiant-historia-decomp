@@ -133,21 +133,22 @@ void func_0213a0b0(void) {
 extern void func_0213a248(int,int,int,int,void *,u8,int,int);
 extern void func_0209250c(int,int,int,int,int,int,int,int,int,int,int,int,int);
 extern void func_020a8810(void *, int);
+/* Draw the backup message panel and position its four text lines while the message is visible. */
 void func_0213a0b4(void) {
-if(data_021769fc->field_184 != 1) return;
+if(data_021769fc->field_184 != BACKUP_MESSAGE_SHOW) return;
 func_0209250c(1,1,0x20,0x30,0xc2,0x38,8,16,2,2,2,2,0x66);
-func_0213a248(0,163840,229376,0x67,(void *)14,0,0,0);
-*(s32 *)(*(u8 **)((u8 *)data_021769fc+68)+0x40)=1;
-func_020a8810(*(void **)((u8 *)data_021769fc+68),22);
-func_0213a248(1,405504,229376,0x67,(void *)15,0,0,0);
-*(s32 *)(*(u8 **)((u8 *)data_021769fc+148)+0x40)=1;
-func_020a8810(*(void **)((u8 *)data_021769fc+148),22);
-func_0213a248(2,163840,286720,0x67,(void *)17,0,0,0);
-*(s32 *)(*(u8 **)((u8 *)data_021769fc+228)+0x40)=1;
-func_020a8810(*(void **)((u8 *)data_021769fc+228),22);
-func_0213a248(3,163840,344064,0x67,(void *)18,0,0,0);
-*(s32 *)(*(u8 **)((u8 *)data_021769fc+308)+0x40)=1;
-func_020a8810(*(void **)((u8 *)data_021769fc+308),22);
+func_0213a248(0,(40 << 12),(56 << 12),BACKUP_MESSAGE_TEXT_Z,(void *)14,0,0,0);
+*(s32 *)(*(u8 **)((u8 *)data_021769fc+BACKUP_MESSAGE_LINE_TEXTURE+0*BACKUP_MESSAGE_LINE_STRIDE)+0x40)=1;
+func_020a8810(*(void **)((u8 *)data_021769fc+BACKUP_MESSAGE_LINE_TEXTURE+0*BACKUP_MESSAGE_LINE_STRIDE),22);
+func_0213a248(1,(99 << 12),(56 << 12),BACKUP_MESSAGE_TEXT_Z,(void *)15,0,0,0);
+*(s32 *)(*(u8 **)((u8 *)data_021769fc+BACKUP_MESSAGE_LINE_TEXTURE+1*BACKUP_MESSAGE_LINE_STRIDE)+0x40)=1;
+func_020a8810(*(void **)((u8 *)data_021769fc+BACKUP_MESSAGE_LINE_TEXTURE+1*BACKUP_MESSAGE_LINE_STRIDE),22);
+func_0213a248(2,(40 << 12),(70 << 12),BACKUP_MESSAGE_TEXT_Z,(void *)17,0,0,0);
+*(s32 *)(*(u8 **)((u8 *)data_021769fc+BACKUP_MESSAGE_LINE_TEXTURE+2*BACKUP_MESSAGE_LINE_STRIDE)+0x40)=1;
+func_020a8810(*(void **)((u8 *)data_021769fc+BACKUP_MESSAGE_LINE_TEXTURE+2*BACKUP_MESSAGE_LINE_STRIDE),22);
+func_0213a248(3,(40 << 12),(84 << 12),BACKUP_MESSAGE_TEXT_Z,(void *)18,0,0,0);
+*(s32 *)(*(u8 **)((u8 *)data_021769fc+BACKUP_MESSAGE_LINE_TEXTURE+3*BACKUP_MESSAGE_LINE_STRIDE)+0x40)=1;
+func_020a8810(*(void **)((u8 *)data_021769fc+BACKUP_MESSAGE_LINE_TEXTURE+3*BACKUP_MESSAGE_LINE_STRIDE),22);
 }
 
 extern void func_0203bc34(void *, void *, void *, int, int, int);
