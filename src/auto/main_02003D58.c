@@ -12,12 +12,13 @@ extern s32 data_02145ba4;
 extern u32 func_02003474(void);
 extern void func_020085ec(s32, void *, u32, u32, s32);
 extern void func_02008e38(void *, u32, u32);
-void func_02003d58(void *arg0, u32 arg1, u32 arg2) {
-    u32 base = func_02003474();
-    if (data_02145ba4 != -1 && arg2 > 0x30) {
-        func_020085ec(data_02145ba4, arg0, base + arg1, arg2, 1);
+/* Upload main BG1 screen data, using DMA for copies larger than 48 bytes when enabled. */
+void func_02003d58(void *source, u32 screenOffset, u32 byteCount) {
+    u32 screenBase = func_02003474();
+    if (data_02145ba4 != VRAM_UPLOAD_DMA_DISABLED && byteCount > 0x30) {
+        func_020085ec(data_02145ba4, source, screenBase + screenOffset, byteCount, 1);
     } else {
-        func_02008e38(arg0, base + arg1, arg2);
+        func_02008e38(source, screenBase + screenOffset, byteCount);
     }
 }
 
