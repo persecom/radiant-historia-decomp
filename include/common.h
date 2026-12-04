@@ -1970,6 +1970,13 @@ enum SceneOpeningSetup {
 /* Main menu page is selected from a two-column grid. */
 /* Audio fader curves convert full-scale gain to tenths of a decibel. */
 enum AudioGainCurve {
+    /* Fader states: delay, gain ramp, then completion hold. */
+    AUDIO_GAIN_IDLE = 0, AUDIO_GAIN_WAITING = 1,
+    AUDIO_GAIN_RAMPING = 2, AUDIO_GAIN_HOLDING = 3,
+    AUDIO_GAIN_STEP = 4, AUDIO_GAIN_TICK = 8,
+    AUDIO_GAIN_HOLD_START = 12, AUDIO_GAIN_START_DELAY = 16,
+    AUDIO_GAIN_END_DELAY = 20, AUDIO_GAIN_DB10 = 28,
+    AUDIO_GAIN_CURRENT = 32, AUDIO_GAIN_TARGET_DB10 = 36,
     AUDIO_GAIN_CURVE_FIELD = 0x18,
     AUDIO_GAIN_FULL_SCALE = 3238200,
     AUDIO_GAIN_SILENCE_DB10 = -960,
