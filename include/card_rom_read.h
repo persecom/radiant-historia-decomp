@@ -72,4 +72,14 @@ enum CardCommandRegisters {
     CARD_AUXSPICNT_SPI_MODE = 0x2000,
     CARD_AUXSPICNT_ROM_ENABLE_IRQ = 0xc000
 };
+/* ROM bus locking waits on an event while a periodic alarm retries the hardware lock. */
+typedef struct CardRomLockRequest {
+    u16 lockId;
+    u16 unk_02;
+    u32 unk_04[3];
+} CardRomLockRequest;
+enum CardRomLockWaitLayout {
+    CARD_LOCK_WAIT_BYTES = 0x40, CARD_LOCK_WAIT_ALARM = 0xc,
+    CARD_LOCK_WAIT_PREDICATE = 0x34, CARD_LOCK_WAIT_ARGUMENT = 0x38
+};
 #endif
