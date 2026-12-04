@@ -3,6 +3,13 @@
 #ifndef COMMON_H
 #define COMMON_H
 /* Word-at-a-time string copying: subtract one per byte and test high bits. */
+/* Battle text resources pair ten font surfaces with loaded text assets. */
+enum BattleTextResourceLayout {
+    BATTLE_TEXT_ASSETS = 0x18, BATTLE_TEXT_SURFACES = 0x40,
+    BATTLE_TEXT_LAST_ASSET = 0x3c, BATTLE_TEXT_LAST_SURFACE = 0x64,
+    BATTLE_TEXT_ROW_WIDTH = 0x20, BATTLE_TEXT_COLUMNS = 0x10,
+    BATTLE_TEXT_ROWS = 2, BATTLE_TEXT_LIST_END = 9
+};
 #define STRING_ZERO_BYTE_BIAS 0xfefefeffu
 #define STRING_BYTE_HIGH_BITS 0x80808080u
 /* Wave archive header: loaded-wave pointers precede the original file-offset table. */
