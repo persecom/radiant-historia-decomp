@@ -401,16 +401,23 @@ s32 func_0201f8cc(u32);
 s32 func_020203d4(s32,s32);
 s32 func_02020888(s32,s32);
 s32 func_0201ff0c(s32);
-void func_02125d00(void *arg0, u32 arg1, u32 arg2) {
-void **p;
-s32 value;
-if(data_02173194==0) {func_02125e68(data_021561f4[0],data_021561f4[1]); return;}
-if(arg0==NULL) {func_02125e68(data_021561f4[0],data_021561f4[5]); return;}
-p=func_02125dc4(arg0);
-value=func_0201ff0c(func_02020888(func_020203d4(0x4184cccd,func_0201f8cc(arg2)),0x4185999a));
-func_02126a28(*p,value);
-value=func_0201ff0c(func_02020888(func_020203d4(0x4184cccd,func_0201f8cc(arg1)),0x4185999a));
-func_02126a58(*p,value);
+/* Convert both CRISS fade durations from milliseconds to rounded player ticks. */
+void func_02125d00(void *handle, u32 fadeTime1, u32 fadeTime2) {
+    void **playerSlot;
+    s32 ticks;
+    if (data_02173194 == 0) {
+        func_02125e68(data_021561f4[CRISS_FADE_FUNCTION_NAME], data_021561f4[CRISS_FADE_NOT_INITIALIZED]);
+        return;
+    }
+    if (handle == NULL) {
+        func_02125e68(data_021561f4[CRISS_FADE_FUNCTION_NAME], data_021561f4[CRISS_FADE_NULL_HANDLE]);
+        return;
+    }
+    playerSlot = func_02125dc4(handle);
+    ticks = func_0201ff0c(func_02020888(func_020203d4(CRISS_FADE_ROUND_BIAS_BITS, func_0201f8cc(fadeTime2)), CRISS_FADE_TICK_MILLISECONDS_BITS));
+    func_02126a28(*playerSlot, ticks);
+    ticks = func_0201ff0c(func_02020888(func_020203d4(CRISS_FADE_ROUND_BIAS_BITS, func_0201f8cc(fadeTime1)), CRISS_FADE_TICK_MILLISECONDS_BITS));
+    func_02126a58(*playerSlot, ticks);
 }
 
 void **func_02125dc4(void *arg0) {
