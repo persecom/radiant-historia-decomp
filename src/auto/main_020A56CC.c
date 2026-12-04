@@ -1,5 +1,6 @@
 /* 24 functions from 0x020A56CC to 0x020A66B8 (main), found by ds-decomp. */
 #include "common.h"
+#include "quad_renderer.h"
 extern char data_0214fe5c[], data_0214fe6c[], data_0214fe78[], data_0214fe84[], data_0214fe90[], data_0214fea0[];
 extern void *func_020a94b8(void *);
 extern void *func_020a8844(int,int,int,int);
@@ -470,36 +471,37 @@ void func_020a638c(u8 **paths,s32 scale,s32 *offset,s32 extraHalfword) {
 }
 #pragma optimization_level 4
 extern const s16 gSinCosTable[];
-void func_020a655c(s32 *a,s32 *b,s32 angle,s32 color,s32 z) {
-s32 y,x;
-x=gSinCosTable[(angle>>4)*2];
-y=gSinCosTable[(angle>>4)*2+1];
-*(volatile u32 *)0x04000444=0;
-*(volatile u32 *)0x040004a8=0;
-*(volatile u32 *)0x040004a4=0x1f20c0;
-*(volatile u32 *)0x0400046c=0x1000000;
-*(volatile u32 *)0x0400046c=0x1000000;
-*(volatile u32 *)0x0400046c=0x1000;
-if(color==0) *(volatile u32 *)0x04000480=0x4694;
-else *(volatile u32 *)0x04000480=0x1f;
-*(volatile u32 *)0x04000500=3;
-*(volatile s32 *)0x04000470=a[0]+(x>>12);
-*(volatile s32 *)0x04000470=a[1]+(y>>12);
-*(volatile s32 *)0x04000470=z;
-*(volatile u32 *)0x04000490=0;
-*(volatile s32 *)0x04000470=(a[0]-(x>>12))-(a[0]+(x>>12));
-*(volatile s32 *)0x04000470=(a[1]-(y>>12))-(a[1]+(y>>12));
-*(volatile s32 *)0x04000470=z;
-*(volatile u32 *)0x04000490=0;
-*(volatile s32 *)0x04000470=(b[0]+(x>>12))-(a[0]-(x>>12));
-*(volatile s32 *)0x04000470=(b[1]+(y>>12))-(a[1]-(y>>12));
-*(volatile s32 *)0x04000470=z;
-*(volatile u32 *)0x04000490=0;
-*(volatile s32 *)0x04000470=(b[0]-(x>>12))-(b[0]+(x>>12));
-*(volatile s32 *)0x04000470=(b[1]-(y>>12))-(b[1]+(y>>12));
-*(volatile s32 *)0x04000470=z;
-*(volatile u32 *)0x04000490=0;
-*(volatile u32 *)0x04000504=0;
-*(volatile u32 *)0x04000448=1;
+/* Draw an untextured quad strip between two endpoints with an angle-based width. */
+void func_020a655c(s32 *start,s32 *end,s32 angle,s32 useRed,s32 z) {
+s32 cosOffset,sinOffset;
+sinOffset=gSinCosTable[(angle>>4)*2];
+cosOffset=gSinCosTable[(angle>>4)*2+1];
+*(volatile u32 *)QUAD_GX_MTX_PUSH=0;
+*(volatile u32 *)QUAD_GX_TEXIMAGE_PARAM=0;
+*(volatile u32 *)QUAD_GX_POLYGON_ATTR=LINE_STRIP_POLYGON_ATTR;
+*(volatile u32 *)QUAD_GX_MTX_SCALE=LINE_STRIP_XY_SCALE;
+*(volatile u32 *)QUAD_GX_MTX_SCALE=LINE_STRIP_XY_SCALE;
+*(volatile u32 *)QUAD_GX_MTX_SCALE=QUAD_FX_ONE;
+if(useRed==0) *(volatile u32 *)QUAD_GX_COLOR=LINE_STRIP_COLOR_MUTED;
+else *(volatile u32 *)QUAD_GX_COLOR=LINE_STRIP_COLOR_RED;
+*(volatile u32 *)QUAD_GX_BEGIN=GX_PRIMITIVE_QUAD_STRIP;
+*(volatile s32 *)QUAD_GX_MTX_TRANSLATE=start[0]+(sinOffset>>12);
+*(volatile s32 *)QUAD_GX_MTX_TRANSLATE=start[1]+(cosOffset>>12);
+*(volatile s32 *)QUAD_GX_MTX_TRANSLATE=z;
+*(volatile u32 *)QUAD_GX_VTX_16=0;
+*(volatile s32 *)QUAD_GX_MTX_TRANSLATE=(start[0]-(sinOffset>>12))-(start[0]+(sinOffset>>12));
+*(volatile s32 *)QUAD_GX_MTX_TRANSLATE=(start[1]-(cosOffset>>12))-(start[1]+(cosOffset>>12));
+*(volatile s32 *)QUAD_GX_MTX_TRANSLATE=z;
+*(volatile u32 *)QUAD_GX_VTX_16=0;
+*(volatile s32 *)QUAD_GX_MTX_TRANSLATE=(end[0]+(sinOffset>>12))-(start[0]-(sinOffset>>12));
+*(volatile s32 *)QUAD_GX_MTX_TRANSLATE=(end[1]+(cosOffset>>12))-(start[1]-(cosOffset>>12));
+*(volatile s32 *)QUAD_GX_MTX_TRANSLATE=z;
+*(volatile u32 *)QUAD_GX_VTX_16=0;
+*(volatile s32 *)QUAD_GX_MTX_TRANSLATE=(end[0]-(sinOffset>>12))-(end[0]+(sinOffset>>12));
+*(volatile s32 *)QUAD_GX_MTX_TRANSLATE=(end[1]-(cosOffset>>12))-(end[1]+(cosOffset>>12));
+*(volatile s32 *)QUAD_GX_MTX_TRANSLATE=z;
+*(volatile u32 *)QUAD_GX_VTX_16=0;
+*(volatile u32 *)QUAD_GX_END=0;
+*(volatile u32 *)QUAD_GX_MTX_POP=1;
 }
 
