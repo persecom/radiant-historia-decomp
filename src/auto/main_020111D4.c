@@ -85,42 +85,42 @@ void func_02011254(s32 arg0) {
     }
 }
 
-void func_020112a4(s32 arg0)
+/* Set cartridge access permissions and disable caching while access is enabled. */
+void func_020112a4(s32 enable)
 {
-  int new_var;
-  s32 x = arg0;
-  u32 val = func_02008128();
-  s32 size;
-  s32 n = 8;
-  data_0215fa2c = (u32) x;
-  if (func_02010ff8() == 0)
-  {
-    goto end;
-  }
-  size = 0x1000;
-  new_var = 0xf000;
-  if (x == 0)
-  {
-    size = 0x5000;
-  }
-  func_02007504(new_var, size);
-  if (x != 0)
-  {
-    func_02006d58();
-    func_02006de8();
-    func_020074d4(n);
-    func_020074f4(n);
-    func_02007528(n);
-  }
-  else
-  {
-    func_020074c4(n);
-    func_020074e4(n);
-    func_02007518(n);
-  }
-  end:
-  func_0200813c(val);
-
+    int permissionMask;
+    s32 accessEnabled = enable;
+    u32 interruptState = func_02008128();
+    s32 permissions;
+    s32 cartridgeRegion = 8;
+    data_0215fa2c = (u32)accessEnabled;
+    if (func_02010ff8() == 0)
+    {
+        goto restoreInterrupts;
+    }
+    permissions = 0x1000;
+    permissionMask = 0xf000;
+    if (accessEnabled == 0)
+    {
+        permissions = 0x5000;
+    }
+    func_02007504(permissionMask, permissions);
+    if (accessEnabled != 0)
+    {
+        func_02006d58();
+        func_02006de8();
+        func_020074d4(cartridgeRegion);
+        func_020074f4(cartridgeRegion);
+        func_02007528(cartridgeRegion);
+    }
+    else
+    {
+        func_020074c4(cartridgeRegion);
+        func_020074e4(cartridgeRegion);
+        func_02007518(cartridgeRegion);
+    }
+restoreInterrupts:
+    func_0200813c(interruptState);
 }
 
 /* Initialize cartridge metadata, FIFO callbacks, and the worker thread once. */
