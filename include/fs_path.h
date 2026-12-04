@@ -1,6 +1,15 @@
 #ifndef FS_PATH_H
 #define FS_PATH_H
 /* Nitro filesystem path lookup commands and directory entry limits. */
+/* Archive names use four inline bytes or one of sixteen shared long-name slots. */
+enum FsArchiveNameConstants {
+    FS_ARCHIVE_INLINE_NAME_MAX = 3,
+    FS_ARCHIVE_NAME_MAX = 15,
+    FS_ARCHIVE_NAME_SLOT_SIZE = 16,
+    FS_ARCHIVE_NAME_SLOT_COUNT = 16,
+    FS_ARCHIVE_NEXT_OFFSET = 4,
+    FS_ARCHIVE_NAME_REGISTERED = 1
+};
 enum FsPathConstants {
     FS_PATH_SEEK_DIRECTORY = 2, FS_PATH_READ_DIRECTORY = 3,
     FS_PATH_INVALID = 6, FS_PATH_NOT_FOUND = 11,
