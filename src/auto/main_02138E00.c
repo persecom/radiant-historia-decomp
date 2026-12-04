@@ -215,37 +215,38 @@ void func_021390fc(u8 *arg0) {
     *(u32 *)(arg0 + 0xdc) = 0;
 }
 
-void func_02139200(u8 *p,void *arg1) {
-s32 zero=0, done=zero;
-s32 positive,negative;
-void *obj;
-if(!*(u32 *)(p+0x58)) {func_02126c20(data_0215cc38);return;}
-func_02126c00();
-if(*(s32 *)(p+0xbc)<0) {positive=0;negative=-*(s32 *)(p+0xbc);}
-else {positive=*(s32 *)(p+0xbc);negative=0;}
-if(*(s32 *)(p+0xd8)==1) {
-*(s32 *)(p+0xc4)=*(s32 *)(p+0xd4);
-*(s32 *)(p+0xd8)=zero;
-*(s32 *)(p+0xd4)=zero;
-}
-if(*(s32 *)(p+0x64)) {
-if(!*(s32 *)(p+0x6c)) func_02139784(p);
-obj=*(void **)(p+*(s32 *)(p+0x14)*12+0x18);
-if((*(s32 (**)(void *))(*(u8 **)obj+0x2c))(obj)!=0)
-func_021394f8(p,p+0x18+*(s32 *)(p+0x14)*12,negative,2);
-obj=*(void **)(p+*(s32 *)(p+0x14)*12+0x18);
-if((*(s32 (**)(void *))(*(u8 **)obj+0x2c))(obj)==2)
-func_02139450(p,p+0x18+*(s32 *)(p+0x10)*12,positive,0);
-else func_02139450(p,p+0x18+*(s32 *)(p+0x10)*12,0,0);
-done=1;
-} else {
-obj=*(void **)(p+8);
-if((*(s32 (**)(void *))(*(u8 **)obj+0x2c))(obj)!=0)
-func_021394f8(p,p+0x18+*(s32 *)(p+0x10)*12,0,1);
-else {func_02139450(p,p+0x18+*(s32 *)(p+0x10)*12,0,0);done=1;}
-}
-func_02126c0c();
-if(done==1) func_0213937c(p,arg1);
+/* Start an ACSSND sound command, coordinating the current and previous sound slots. */
+void func_02139200(u8 *sound, void *command) {
+    s32 zero = 0, ready = zero;
+    s32 positiveDelay, negativeDelay;
+    void *player;
+    if (!*(u32 *)(sound + 0x58)) { func_02126c20(data_0215cc38); return; }
+    func_02126c00();
+    if (*(s32 *)(sound + 0xbc) < 0) { positiveDelay = 0; negativeDelay = -*(s32 *)(sound + 0xbc); }
+    else { positiveDelay = *(s32 *)(sound + 0xbc); negativeDelay = 0; }
+    if (*(s32 *)(sound + 0xd8) == 1) {
+        *(s32 *)(sound + 0xc4) = *(s32 *)(sound + 0xd4);
+        *(s32 *)(sound + 0xd8) = zero;
+        *(s32 *)(sound + 0xd4) = zero;
+    }
+    if (*(s32 *)(sound + 0x64)) {
+        if (!*(s32 *)(sound + 0x6c)) func_02139784(sound);
+        player = *(void **)(sound + *(s32 *)(sound + 0x14) * 12 + 0x18);
+        if ((*(s32 (**)(void *))(*(u8 **)player + 0x2c))(player) != 0)
+            func_021394f8(sound, sound + 0x18 + *(s32 *)(sound + 0x14) * 12, negativeDelay, 2);
+        player = *(void **)(sound + *(s32 *)(sound + 0x14) * 12 + 0x18);
+        if ((*(s32 (**)(void *))(*(u8 **)player + 0x2c))(player) == 2)
+            func_02139450(sound, sound + 0x18 + *(s32 *)(sound + 0x10) * 12, positiveDelay, 0);
+        else func_02139450(sound, sound + 0x18 + *(s32 *)(sound + 0x10) * 12, 0, 0);
+        ready = 1;
+    } else {
+        player = *(void **)(sound + 8);
+        if ((*(s32 (**)(void *))(*(u8 **)player + 0x2c))(player) != 0)
+            func_021394f8(sound, sound + 0x18 + *(s32 *)(sound + 0x10) * 12, 0, 1);
+        else { func_02139450(sound, sound + 0x18 + *(s32 *)(sound + 0x10) * 12, 0, 0); ready = 1; }
+    }
+    func_02126c0c();
+    if (ready == 1) func_0213937c(sound, command);
 }
 
 void func_0213937c(void *arg0, void *arg1) {
