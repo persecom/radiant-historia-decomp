@@ -3,6 +3,17 @@
 #ifndef COMMON_H
 #define COMMON_H
 
+/* ARM7 power-manager backlight command selection. */
+enum PMBacklightCommand {
+    PM_BACKLIGHT_TARGET_0 = 0, PM_BACKLIGHT_TARGET_1 = 1, PM_BACKLIGHT_BOTH = 2,
+    PM_BACKLIGHT_OFF = 0, PM_BACKLIGHT_ON = 1,
+    PM_COMMAND_NONE = 0,
+    PM_COMMAND_BACKLIGHT_1_ON = 4, PM_COMMAND_BACKLIGHT_1_OFF = 5,
+    PM_COMMAND_BACKLIGHT_0_ON = 6, PM_COMMAND_BACKLIGHT_0_OFF = 7,
+    PM_COMMAND_BACKLIGHT_BOTH_ON = 8, PM_COMMAND_BACKLIGHT_BOTH_OFF = 9,
+    PM_INVALID_ARGUMENT = 0xffff
+};
+
 /* Inclusive first and exclusive end item IDs for the five inventory categories. */
 enum { INVENTORY_CATEGORY_COUNT = 5, ITEM_RANGE_FIRST = 0, ITEM_RANGE_END = 1 };
 typedef struct ItemCategoryIdRanges {
