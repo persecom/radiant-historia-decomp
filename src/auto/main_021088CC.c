@@ -67,26 +67,27 @@ extern s32 func_0201f884(s32);
 extern s32 func_020201f4(s32, s32);
 extern s32 func_02020604(s32, s32);
 
+/* Initialize ADX streaming with four hardware channels and two music players. */
 void func_021088cc(void) {
-func_02113844();
-data_021624f8 = func_0210c594(0x2c, data_02155c3c);
-*(void (**)(void))data_021624f8 = func_0210889c;
-*(void (**)(void))((u8 *)data_021624f8 + 4) = func_021088b4;
-((u8 *)data_021624f8)[0x14] = 4;
-((u8 *)data_021624f8)[0x15] = 5;
-((u8 *)data_021624f8)[0x16] = 6;
-((u8 *)data_021624f8)[0x17] = 7;
-func_02125510(data_021624f8,4,(u8 *)data_021624f8+0x14,func_021088c8);
-data_021624f8->primary_player = func_021256d4(data_021624f8,2,0);
-func_02125c38(data_021624f8->primary_player,0x3f800000);
-data_021624f8->flags[0]=0;
-data_021624f8->secondary_player = func_021256d4(data_021624f8,2,0);
-func_02125c38(data_021624f8->secondary_player,0x3f800000);
-data_021624f8->flags[1]=0;
-data_021624f8->track_ids[0]=-1;
-data_021624f8->track_ids[1]=-1;
-data_021624f8->volume_bits[0]=0;
-data_021624f8->volume_bits[1]=0;
+    func_02113844();
+    data_021624f8 = func_0210c594(sizeof(AdxMusicPlayers), data_02155c3c);
+    *(void (**)(void))data_021624f8 = func_0210889c;
+    *(void (**)(void))((u8 *)data_021624f8 + 4) = func_021088b4;
+    ((u8 *)data_021624f8)[0x14] = 4;
+    ((u8 *)data_021624f8)[0x15] = 5;
+    ((u8 *)data_021624f8)[0x16] = 6;
+    ((u8 *)data_021624f8)[0x17] = 7;
+    func_02125510(data_021624f8, 4, (u8 *)data_021624f8 + 0x14, func_021088c8);
+    data_021624f8->primary_player = func_021256d4(data_021624f8, 2, 0);
+    func_02125c38(data_021624f8->primary_player, ADX_MUSIC_VOLUME_ONE_BITS);
+    data_021624f8->flags[0] = 0;
+    data_021624f8->secondary_player = func_021256d4(data_021624f8, 2, 0);
+    func_02125c38(data_021624f8->secondary_player, ADX_MUSIC_VOLUME_ONE_BITS);
+    data_021624f8->flags[1] = 0;
+    data_021624f8->track_ids[0] = -1;
+    data_021624f8->track_ids[1] = -1;
+    data_021624f8->volume_bits[0] = 0;
+    data_021624f8->volume_bits[1] = 0;
 }
 
 void func_02108d34(u32,u32);
