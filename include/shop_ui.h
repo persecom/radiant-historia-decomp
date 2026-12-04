@@ -116,4 +116,12 @@ enum ShopInputResult {
  SHOP_INPUT_IDLE = 0, SHOP_INPUT_CONFIRM = 2, SHOP_INPUT_CANCEL = 3,
  SHOP_INPUT_COMPLETE = 4, SHOP_INPUT_DELAY_TICKS = 6
 };
+/* Paired shop models slide inward from opposite screen edges. */
+enum ShopSlidingModelLayout {
+    SHOP_SLIDE_OBJECT = 0, SHOP_SLIDE_SIDE = 6,
+    SHOP_SLIDE_DISTANCE = 8, SHOP_SLIDE_FLAGS = 10,
+    SHOP_SLIDE_IN = 1, SHOP_SLIDE_OUT = 2,
+    SHOP_SLIDE_STEP = 4, SHOP_SLIDE_LIMIT = 128, SHOP_SCREEN_WIDTH = 256,
+    SHOP_SLIDE_MODEL_FLAGS = 4, SHOP_SLIDE_MODEL_X = 0x14
+};
 #endif
