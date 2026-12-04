@@ -397,30 +397,31 @@ void func_020de078(void) {
     }
 }
 
-void func_020de0a8(u8 *arg0) {
-    u8 *r4 = *(u8 **)(arg0 + 0x128);
-    u8 *r5;
-    s16 pct;
-    if (arg0 == NULL || (r5 = *(u8 **)(arg0 + 0x118)) == NULL) {
+void func_020de0a8(u8 *actor) {
+    /* Select the ally's low-HP or alternate idle stance before falling back to normal idle. */
+    u8 *auxState = *(u8 **)(actor + BATTLE_IDLE_AUX_STATE);
+    u8 *unit;
+    s16 hpPercent;
+    if (actor == NULL || (unit = *(u8 **)(actor + BATTLE_ACTOR_UNIT)) == NULL) {
         return;
     }
-    pct = (s16)_s32_div_f(*(s32 *)(r5 + 0x4) * 100, *(s32 *)(r5 + 0x8));
-    if (*(s32 *)(r5 + 0x70) == 0) {
+    hpPercent = (s16)_s32_div_f(*(s32 *)(unit + BATTLE_UNIT_HP) * 100, *(s32 *)(unit + BATTLE_UNIT_MAX_HP));
+    if (*(s32 *)(unit + ACTOR_ANIMATION_UNIT_ENABLED) == 0) {
         return;
     }
-    if ((*(u32 *)(r5 + 0x78) & 0x30) != 0) {
+    if ((*(u32 *)(unit + BATTLE_IDLE_UNIT_FLAGS) & BATTLE_IDLE_SUPPRESS_MASK) != 0) {
         return;
     }
-    if (pct <= 30 && *(u8 *)(r5 + 0x0) == 0) {
-        actor_set_anim_state(arg0, 7, 0);
+    if (hpPercent <= BATTLE_IDLE_LOW_HP_PERCENT && *(u8 *)(unit + BATTLE_IDLE_UNIT_SIDE) == 0) {
+        actor_set_anim_state(actor, BATTLE_IDLE_LOW_HP_ANIMATION, 0);
         return;
     }
-    if ((*(u32 *)(r4 + 0x18) & 2) != 0 && *(u8 *)(r5 + 0x0) == 0) {
-        actor_set_anim_state(arg0, 0xd, 0);
+    if ((*(u32 *)(auxState + BATTLE_IDLE_AUX_FLAGS) & BATTLE_IDLE_ALTERNATE_STANCE) != 0 && *(u8 *)(unit + BATTLE_IDLE_UNIT_SIDE) == 0) {
+        actor_set_anim_state(actor, BATTLE_IDLE_ALTERNATE_ANIMATION, 0);
         return;
     }
-    actor_set_anim_state(arg0, 0, 0);
-    *(s32 *)(arg0 + 0xf8) = 0;
+    actor_set_anim_state(actor, BATTLE_IDLE_ANIMATION, 0);
+    *(s32 *)(actor + BATTLE_IDLE_RESET_FIELD_F8) = 0;
 }
 
 extern u32 data_02155c3c;
