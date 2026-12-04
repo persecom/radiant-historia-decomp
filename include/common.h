@@ -937,6 +937,14 @@ enum BattleCellOccupantLayout {
 /* Consecutive action batch and action-list node offsets. */
 /* Field manager owns several intrusive lists; the A0 list owns nested lists. */
 /* Each field manager list stores its nodes' embedded-link offset at initialization. */
+/* Protection checks select one of two section names read from the active script. */
+enum ProtectionScriptLayout {
+    PROTECTION_SCRIPT_CONTEXT = 0x10,
+    PROTECTION_SCRIPT_FILE = 0x14,
+    PROTECTION_SCRIPT_SECTIONS = 0x18c,
+    PROTECTION_SCRIPT_ALTERNATE_SECTION = 0x190,
+    PROTECTION_SCRIPT_SECTION_COUNT = 2
+};
 enum FieldManagerInitLayout {
     FIELD_MANAGER_SIZE = 0xe8,
     FIELD_MANAGER_LIST_40 = 0x40, FIELD_MANAGER_LIST_4C = 0x4c,
