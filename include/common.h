@@ -3312,6 +3312,13 @@ enum AdxtMainServiceLayout {
 enum AdxtFileRangeConstants { ADXT_SECTOR_BYTE_SHIFT = 11 };
 /* ADXT channel streams expose reset as virtual method five. */
 enum AdxtStreamMethods { ADXT_STREAM_RESET_SLOT = 5 };
+/* Limit archive reads to one sector and service audio after forty milliseconds. */
+enum ArchiveReadConstants {
+    ARCHIVE_READ_CHUNK_BYTES = 0x800,
+    ARCHIVE_READ_AUDIO_INTERVAL_MS = 40,
+    ARCHIVE_TICK_MS_NUMERATOR = 64,
+    ARCHIVE_TICK_MS_DENOMINATOR = 33514
+};
 /* Texture/palette records use DS texture size exponents and texture format codes. */
 enum TextureResourceLayout {
     TEXTURE_RESOURCE_BYTES = 0x1c, TEXTURE_RESOURCE_NODE_BYTES = 0x10,
