@@ -6,6 +6,10 @@ enum AdxtFilenamePlaybackLayout {
     ADXT_FILENAME_READER = 0x94, ADXT_FILENAME_BUFFER = 0xac,
     ADXT_ACTIVE_FILENAME = 0xb0, ADXT_FILENAME_BUFFER_BYTES = 0x100
 };
+/* Seamless playback reuses the owned stream and expresses reader length in sectors. */
+enum AdxtSeamlessPlaybackConstants {
+    ADXT_SOURCE_SEAMLESS = 4, ADXT_READER_SECTORS = 0x3e
+};
 /* ADX loop metadata is big endian; version 4 inserts twelve bytes before it. */
 /* Four-byte copies preserve the two halfwords in each decoded loop field. */
 typedef struct AdxLoopFieldPair { u16 low, high; } AdxLoopFieldPair;
