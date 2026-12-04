@@ -240,29 +240,30 @@ s32 func_020dddf0(void *, void *);
 s32 func_020ddc8c(void *, void *);
 void func_020020f8(void *, void *, void *);
 void func_020f46a0(s32);
+/* Keep the camera target within ten units of the anchor and restore locked yaw. */
 void func_020be9b8(s32 unused) {
-VecBf118 b,a;
-s32 dist,angle,idx;
-s16 sn,cs;
-u8 *p=data_0216020c;
-if(!p) return;
-SetVecBf118(&a,*(s32 *)(p+0xa0),*(s32 *)(p+0xa4),*(s32 *)(p+0xa8));
-SetVecBf118(&b,data_02155984[8],a.y-0x4000,data_02155984[10]);
-dist=func_020dddf0(&b,&a);
-angle=func_020ddc8c(&a,&b);
-if(dist>0xa000) {
-idx=(angle%65536)>>4;
-sn=gSinCosTable[idx*2];cs=gSinCosTable[idx*2+1];
-b.x=b.x-((b.x-a.x)-sn*10);
-b.z=b.z-((b.z-a.z)-cs*10);
+VecBf118 target,anchor;
+s32 distance,angle,tableIndex;
+s16 sine,cosine;
+u8 *followState=data_0216020c;
+if(!followState) return;
+SetVecBf118(&anchor,*(s32 *)(followState+CAMERA_FOLLOW_ANCHOR_X),*(s32 *)(followState+CAMERA_FOLLOW_ANCHOR_Y),*(s32 *)(followState+CAMERA_FOLLOW_ANCHOR_Z));
+SetVecBf118(&target,data_02155984[8],anchor.y-0x4000,data_02155984[10]);
+distance=func_020dddf0(&target,&anchor);
+angle=func_020ddc8c(&anchor,&target);
+if(distance>0xa000) {
+tableIndex=(angle%65536)>>4;
+sine=gSinCosTable[tableIndex*2];cosine=gSinCosTable[tableIndex*2+1];
+target.x=target.x-((target.x-anchor.x)-sine*10);
+target.z=target.z-((target.z-anchor.z)-cosine*10);
 }
-func_020020f8(&b,data_0216020c,&b);
-if(data_0216020c[0xd8]==0) {
-if(*(s32 *)(data_0216020c+0xd4)==0) *(s32 *)(data_0216020c+0xd4)=gCameraYaw;
-gCameraYaw=*(s32 *)(data_0216020c+0xd4);
+func_020020f8(&target,data_0216020c,&target);
+if(data_0216020c[CAMERA_FOLLOW_FREE_YAW]==0) {
+if(*(s32 *)(data_0216020c+CAMERA_FOLLOW_LOCKED_YAW)==0) *(s32 *)(data_0216020c+CAMERA_FOLLOW_LOCKED_YAW)=gCameraYaw;
+gCameraYaw=*(s32 *)(data_0216020c+CAMERA_FOLLOW_LOCKED_YAW);
 func_020f46a0(0);
 }
-func_020f4668(&b);
+func_020f4668(&target);
 }
 
 void func_020beb14(void) {
