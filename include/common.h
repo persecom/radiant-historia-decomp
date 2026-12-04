@@ -2661,6 +2661,14 @@ typedef struct BattleUiSpriteQuad {
     s16 flags, textureX, textureY, textureWidth, textureHeight;
     s16 x, y, z, width, height;
 } BattleUiSpriteQuad;
+/* Category icons occupy a three-column atlas with a selected texture variant. */
+enum MenuCategoryIconLayout {
+    MENU_CATEGORY_ICON_COLUMNS = 3,
+    MENU_CATEGORY_ICON_WIDTH = 18,
+    MENU_CATEGORY_ICON_HEIGHT = 19,
+    MENU_CATEGORY_ICON_TEXTURE = 0x2d,
+    MENU_CATEGORY_ICON_SELECTED_TEXTURE = 0x2e
+};
 /* Field subscreen resources are grouped by twenty map IDs. */
 enum FieldSubscreenResourceLayout {
     FIELD_SUBSCREEN_MAP_ID = 0x72, FIELD_SUBSCREEN_MAPS_PER_AREA = 20,
