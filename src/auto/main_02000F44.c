@@ -360,25 +360,26 @@ void func_02001894(const Mtx44 *left, const Mtx44 *right, Mtx44 *result)
 s32 func_02001fb0(s32, s32);
 s64 func_02001fd0(void);
 s32 func_02001ff4(void);
-void func_02001c50(s32 a, s32 b, s32 c, s32 d, s32 e, s32 scale, s32 *m) {
-s32 cot = func_02001fb0(b,a);
-s64 inv;
-s32 twice;
-*(u64 *)0x4000290 = (u64)0x1000 << 32;
-*(s64 *)0x4000298 = (u32)(d-e);
-if(scale != 4096) cot = cot * scale / 4096;
-m[1]=0;m[2]=0;m[3]=0;m[4]=0;
-m[5]=cot;
-m[6]=0;m[7]=0;m[8]=0;m[9]=0;
-m[11]=-scale;
-m[12]=0;m[13]=0;m[15]=0;
-inv=func_02001fd0();
-*(s64 *)0x4000290 = (s64)cot << 32;
-*(s64 *)0x4000298 = (u32)c;
-if(scale != 4096) inv=inv*scale/4096;
-twice=d+d;
-m[10]=(inv*(e+d)+0x80000000LL)>>32;
-m[14]=(inv*(s32)(((s64)twice*e+0x800)>>12)+0x80000000LL)>>32;
-m[0]=func_02001ff4();
+/* Build a fixed-point perspective matrix with a configurable homogeneous W scale. */
+void func_02001c50(s32 sinHalfFov, s32 cosHalfFov, s32 aspectRatio, s32 nearPlane, s32 farPlane, s32 wScale, s32 *matrix) {
+    s32 cotHalfFov = func_02001fb0(cosHalfFov,sinHalfFov);
+    s64 inverseDepthRange;
+    s32 twiceNear;
+    *(u64 *)FX_DIV_NUMERATOR_ADDRESS = (u64)FX_PROJECTION_ONE << 32;
+    *(s64 *)FX_DIV_DENOMINATOR_ADDRESS = (u32)(nearPlane-farPlane);
+    if(wScale != FX_PROJECTION_ONE) cotHalfFov = cotHalfFov * wScale / FX_PROJECTION_ONE;
+    matrix[1]=0;matrix[2]=0;matrix[3]=0;matrix[4]=0;
+    matrix[5]=cotHalfFov;
+    matrix[6]=0;matrix[7]=0;matrix[8]=0;matrix[9]=0;
+    matrix[11]=-wScale;
+    matrix[12]=0;matrix[13]=0;matrix[15]=0;
+    inverseDepthRange=func_02001fd0();
+    *(s64 *)FX_DIV_NUMERATOR_ADDRESS = (s64)cotHalfFov << 32;
+    *(s64 *)FX_DIV_DENOMINATOR_ADDRESS = (u32)aspectRatio;
+    if(wScale != FX_PROJECTION_ONE) inverseDepthRange=inverseDepthRange*wScale/FX_PROJECTION_ONE;
+    twiceNear=nearPlane+nearPlane;
+    matrix[10]=(inverseDepthRange*(farPlane+nearPlane)+FX_PROJECTION_ROUND_32)>>32;
+    matrix[14]=(inverseDepthRange*(s32)(((s64)twiceNear*farPlane+FX_PROJECTION_ROUND_12)>>12)+FX_PROJECTION_ROUND_32)>>32;
+    matrix[0]=func_02001ff4();
 }
 
