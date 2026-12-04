@@ -2,7 +2,7 @@
 #include "common.h"
 #include "adx_header.h"
 #include "adx_decode.h"
-#include "audio_synthesis.h"
+#include "cri_error.h"
 extern void *memset(void *, int, unsigned long);
 extern u32 data_02173df4[5];
 typedef struct { s8 active; u8 rest[0xb3]; } UnkSlot_0212c660;
