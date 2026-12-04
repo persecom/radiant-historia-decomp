@@ -242,15 +242,16 @@ s32 func_0207708c(void *line, s32 scrollY, s32 originY) {
     return *(s32 *)line;
 }
 
-void func_02077110(s32 arg0) {
-    s32 y;
-    s32 i;
-    u8 *ptr = func_020764e4();
-    func_02076380(*(void **)(ptr + 0x58));
-    y = 0;
-    *(volatile u32 *)0x040004a4 = 0x1f00c0;
-    for (i = 0; i < *(s32 *)(ptr + 0x74); i++) {
-        y += func_0207708c(*(u8 **)(ptr + 0x78) + i * 0x28, arg0, y);
+void func_02077110(s32 scrollY) {
+    /* Bind the prompt texture and draw each line at its accumulated vertical position. */
+    s32 originY;
+    s32 lineIndex;
+    u8 *prompt = func_020764e4();
+    func_02076380(*(void **)(prompt + PROMPT_CONTEXT_TEXTURE));
+    originY = 0;
+    *(volatile u32 *)QUAD_GX_POLYGON_ATTR = PROMPT_POLYGON_ATTRIBUTES;
+    for (lineIndex = 0; lineIndex < *(s32 *)(prompt + PROMPT_CONTEXT_LINE_COUNT); lineIndex++) {
+        originY += func_0207708c(*(u8 **)(prompt + PROMPT_CONTEXT_LINES) + lineIndex * PROMPT_LINE_BYTES, scrollY, originY);
     }
 }
 
