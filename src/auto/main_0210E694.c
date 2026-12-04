@@ -465,19 +465,20 @@ void func_0210f024(u32 allocationKey) {
     (*(void (**)(u32))((u8 *)data_02162a54 + VRAM_HOOK_SAVED_PALETTE_FREE))(allocationKey);
 }
 
+/* Discard cached VRAM records and their backup buffers, then reset the VRAM allocators. */
 void func_0210f0b0(void) {
     if (data_02162b80 != NULL) {
         func_02125448(data_02162b80);
     }
     while (*(u16 *)((u8 *)data_02162a54 + 0x28) != 0) {
-        u8 *p = *(u8 **)((u8 *)data_02162a54 + 0x20);
-        linked_list_remove(data_02162a74, p);
-        if (*(void **)(p + 0x10) != NULL) {
-            func_0210c5dc(*(void **)(p + 0x10));
-            *(void **)(p + 0x10) = NULL;
+        u8 *allocation = *(u8 **)((u8 *)data_02162a54 + NAMED_VRAM_LIST_HEAD);
+        linked_list_remove(data_02162a74, allocation);
+        if (*(void **)(allocation + 0x10) != NULL) {
+            func_0210c5dc(*(void **)(allocation + 0x10));
+            *(void **)(allocation + 0x10) = NULL;
         }
-        if (p != NULL) {
-            func_0210c5dc(p);
+        if (allocation != NULL) {
+            func_0210c5dc(allocation);
         }
     }
     func_02124c78();
