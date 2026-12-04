@@ -133,26 +133,27 @@ void func_0211cf5c(void *materials,void *binding,void *textureResource,void *tex
  descriptor[3]|=1;
 }
 #pragma peephole on
-void func_0211d08c(u8 *arg0, u8 *arg1) {
-    u8 *base = arg0 + *(u16 *)arg1;
-    u32 i;
-    for (i = 0; i < *(u8 *)(arg1 + 2); i++) {
-        u8 idx = base[i];
-        u8 *q;
-        if (arg0 != NULL) {
-            u32 *entry = (u32 *)get_res_data_by_idx(arg0 + 4, idx);
+/* Clear bound texture parameters and restore unit scales for the listed materials. */
+void func_0211d08c(u8 *materials, u8 *binding) {
+    u8 *materialIndices = materials + *(u16 *)binding;
+    u32 materialIndex;
+    for (materialIndex = 0; materialIndex < *(u8 *)(binding + MATERIAL_BINDING_INDEX_COUNT); materialIndex++) {
+        u8 index = materialIndices[materialIndex];
+        u8 *material;
+        if (materials != NULL) {
+            u32 *entry = (u32 *)get_res_data_by_idx(materials + MATERIAL_DICTIONARY_OFFSET, index);
             if (entry != NULL) {
-                q = arg0 + *entry;
-                goto got_q;
+                material = materials + *entry;
+                goto got_material;
             }
         }
-        q = NULL;
-    got_q:
-        *(u32 *)(q + 0x14) &= 0xc00f0000;
-        *(u32 *)(q + 0x24) = 0x1000;
-        *(u32 *)(q + 0x28) = 0x1000;
+        material = NULL;
+    got_material:
+        *(u32 *)(material + MATERIAL_TEXTURE_PARAM) &= MATERIAL_UNBOUND_TEXTURE_PARAM_MASK;
+        *(u32 *)(material + MATERIAL_TEXTURE_SCALE_S) = TEXTURE_FIXED_ONE;
+        *(u32 *)(material + MATERIAL_TEXTURE_SCALE_T) = TEXTURE_FIXED_ONE;
     }
-    *(u8 *)(arg1 + 3) &= ~1;
+    *(u8 *)(binding + MATERIAL_TEXTURE_BINDING_FLAGS) &= ~MATERIAL_TEXTURE_BOUND;
 }
 
 void *func_02120c74(void *, void *);
