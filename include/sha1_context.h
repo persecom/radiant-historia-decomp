@@ -7,6 +7,7 @@ enum Sha1ContextConstants {
     SHA1_BLOCK_COUNT_HIGH_WORD = 23,
     SHA1_BLOCK_BYTES = 0x40,
     SHA1_LENGTH_OFFSET = 0x38,
-    SHA1_DIGEST_BYTES = 0x14
+    SHA1_DIGEST_BYTES = 0x14,
+    SHA1_CONTEXT_BYTES = 0x60
 };
 #endif
