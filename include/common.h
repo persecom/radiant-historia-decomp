@@ -1919,6 +1919,14 @@ enum {
     MAP_NODE_FLAGS = 0x20, MAP_NODE_NEW = 1, MAP_NODE_KNOWN = 2,
     MAP_NODE_WORLD_FLAG_BASE = 0x7f, MAP_NODE_TIME_FLAG_BASE = 0xbf
 };
+/* Timed texture strips reveal one segment every thirty frames. */
+enum {
+    TIMED_STRIP_X = 0, TIMED_STRIP_Y = 1,
+    TIMED_STRIP_SOURCE_X = 2, TIMED_STRIP_SOURCE_Y = 3,
+    TIMED_STRIP_SEGMENTS = 4, TIMED_STRIP_START = 5, TIMED_STRIP_END = 6,
+    TIMED_STRIP_SEGMENT_FRAMES = 30, TIMED_STRIP_SEGMENT_WIDTH = 212,
+    TIMED_STRIP_HEIGHT = 16
+};
 #define TRUE 1
 extern void func_0200e314();
 #define FALSE 0
