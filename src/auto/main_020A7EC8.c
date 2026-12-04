@@ -1,6 +1,7 @@
 /* 26 functions from 0x020A7598 to 0x020A84B8 (main), found by ds-decomp. */
 #include "common.h"
 #include "scene_callbacks.h"
+#include "scene_setup.h"
 extern s32 data_02162868;
 extern u8 *data_02160204;
 extern void func_02108e54(s32);
