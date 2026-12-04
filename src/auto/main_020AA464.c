@@ -373,25 +373,26 @@ extern f64 func_0201f800(f32);
 extern f64 func_0201dea0(f64), func_0201e518(f64);
 extern f32 func_0201f114(f64);
 extern s32 func_0201ff0c(f32);
-s32 func_020aab60(void *out,s32 start,s32 end,s32 duration,s32 time,s32 mode){
-s32 delta=end-start;
-f32 factor;
-if(delta<0)delta=-delta;
-if(time<duration){
-f32 t=func_0201f884(time);
-t=func_02020888(t,func_0201f884(duration));
-if(mode)factor=func_0201f114(func_0201e518(func_0201f800(func_020201f4(1.57079637f,t))));
-else factor=func_02020604(1.0f,func_0201f114(func_0201dea0(func_0201f800(func_020201f4(1.57079637f,t)))));
-if(start<end){
-f32 a=func_0201f884(start);
-*(s32 *)out=func_0201ff0c(func_020203d4(a,func_020201f4(func_0201f884(delta),factor)));
-if(*(s32 *)out>=end){*(s32 *)out=end;return 1;}
+/* Interpolate an integer with sine easing, clamp at the endpoint, and report completion. */
+s32 func_020aab60(void *valueOut,s32 startValue,s32 endValue,s32 duration,s32 elapsed,s32 easeOut){
+s32 distance=endValue-startValue;
+f32 easedFraction;
+if(distance<0)distance=-distance;
+if(elapsed<duration){
+f32 fraction=func_0201f884(elapsed);
+fraction=func_02020888(fraction,func_0201f884(duration));
+if(easeOut)easedFraction=func_0201f114(func_0201e518(func_0201f800(func_020201f4(1.57079637f,fraction))));
+else easedFraction=func_02020604(1.0f,func_0201f114(func_0201dea0(func_0201f800(func_020201f4(1.57079637f,fraction)))));
+if(startValue<endValue){
+f32 startFloat=func_0201f884(startValue);
+*(s32 *)valueOut=func_0201ff0c(func_020203d4(startFloat,func_020201f4(func_0201f884(distance),easedFraction)));
+if(*(s32 *)valueOut>=endValue){*(s32 *)valueOut=endValue;return 1;}
 }else{
-f32 a=func_0201f884(start);
-*(s32 *)out=func_0201ff0c(func_02020604(a,func_020201f4(func_0201f884(delta),factor)));
-if(*(s32 *)out<=end){*(s32 *)out=end;return 1;}
+f32 startFloat=func_0201f884(startValue);
+*(s32 *)valueOut=func_0201ff0c(func_02020604(startFloat,func_020201f4(func_0201f884(distance),easedFraction)));
+if(*(s32 *)valueOut<=endValue){*(s32 *)valueOut=endValue;return 1;}
 }
-}else {*(s32 *)out=end;return 1;}
+}else {*(s32 *)valueOut=endValue;return 1;}
 return 0;
 }
 
