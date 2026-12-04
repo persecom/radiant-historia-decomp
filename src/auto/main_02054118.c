@@ -231,61 +231,62 @@ void func_020544d8(void *arg0, s32 arg1) {
 }
 
 #pragma opt_peephole off
-s32 func_0205453c(u8 *arg0) {
-    u16 count = 0;
-    u8 *s = *(u8 **)(arg0 + 0xd0);
+s32 func_0205453c(u8 *actor) {
+    /* Try up to five random roam destinations inside the home radius on open terrain. */
+    u16 attempt = 0;
+    u8 *behavior = *(u8 **)(actor + ACTOR_BEHAVIOR);
     if (data_02160aec == NULL) {
         return 0;
     }
     while (1) {
         u32 seed = gLcgState[1] * gLcgState[0] + gLcgState[2];
         s32 angle = (u16)(((seed >> 16) * 0xfffe) >> 16) - 65535;
-        s32 dist;
-        s32 idx;
-        s32 d;
-        u32 half;
-        u16 r;
+        s32 radialOffset;
+        s32 sinCosIndex;
+        s32 radius;
+        u32 halfRoamRadius;
+        u16 randomRadius;
 
         gLcgState[0] = seed;
         if (angle < 0) {
             angle = -angle;
         }
 
-        half = (u32)*(u16 *)(s + 0x1c) >> 1;
-        if (half != 0) {
-            u16 max = half * 2;
+        halfRoamRadius = (u32)*(u16 *)(behavior + ACTOR_ROAM_RADIUS) >> 1;
+        if (halfRoamRadius != 0) {
+            u16 randomRange = halfRoamRadius * 2;
             seed = gLcgState[1] * seed + gLcgState[2];
             gLcgState[0] = seed;
-            if (max == 0) {
-                r = seed >> 16;
+            if (randomRange == 0) {
+                randomRadius = seed >> 16;
             } else {
-                r = ((seed >> 16) * max) >> 16;
+                randomRadius = ((seed >> 16) * randomRange) >> 16;
             }
-            dist = (s32)r - (s32)((u32)*(u16 *)(s + 0x1c) >> 1);
+            radialOffset = (s32)randomRadius - (s32)((u32)*(u16 *)(behavior + ACTOR_ROAM_RADIUS) >> 1);
         } else {
-            dist = 0;
+            radialOffset = 0;
         }
-        if (dist < 0) {
-            dist = -dist;
+        if (radialOffset < 0) {
+            radialOffset = -radialOffset;
         }
-        idx = (angle >> 4) * 2;
-        d = dist + 0x20;
-        *(s32 *)(arg0 + 0x24) = d * gSinCosTable[idx] + *(s32 *)(arg0 + 0);
-        *(s32 *)(arg0 + 0x2c) = d * gSinCosTable[idx + 1] + *(s32 *)(arg0 + 8);
-        if (func_0210c2f4(arg0 + 0x18, arg0 + 0x24) < (*(u16 *)(s + 0x1c) << 12)) {
-            s32 tileZ = *(s32 *)(arg0 + 0x2c) / 0x10000;
-            s32 tileX = *(s32 *)(arg0 + 0x24) / 0x10000;
+        sinCosIndex = (angle >> 4) * 2;
+        radius = radialOffset + 0x20;
+        *(s32 *)(actor + ACTOR_DESTINATION) = radius * gSinCosTable[sinCosIndex] + *(s32 *)(actor + 0);
+        *(s32 *)(actor + ACTOR_DESTINATION_Z) = radius * gSinCosTable[sinCosIndex + 1] + *(s32 *)(actor + 8);
+        if (func_0210c2f4(actor + ACTOR_HOME_POSITION, actor + ACTOR_DESTINATION) < (*(u16 *)(behavior + ACTOR_ROAM_RADIUS) << 12)) {
+            s32 tileZ = *(s32 *)(actor + ACTOR_DESTINATION_Z) / 0x10000;
+            s32 tileX = *(s32 *)(actor + ACTOR_DESTINATION) / 0x10000;
             u8 *map = data_02160aec;
-            s16 width = *(s16 *)(map + 0x58d36);
-            if (map[(tileZ * width + tileX) * 0xc + 0xbc8] == 0xff) {
+            s16 rowStride = *(s16 *)(map + FIELD_TERRAIN_ROW_STRIDE);
+            if (map[(tileZ * rowStride + tileX) * FIELD_TERRAIN_CELL_SIZE + FIELD_TERRAIN_CELLS] == FIELD_CELL_NONE) {
                 break;
             }
         }
-        if (count > 3) {
-            *(Vec_546c0 *)(arg0 + 0x24) = *(Vec_546c0 *)arg0;
+        if (attempt > 3) {
+            *(ActorMotionVec3 *)(actor + ACTOR_DESTINATION) = *(ActorMotionVec3 *)actor;
             return 0;
         }
-        count++;
+        attempt++;
     }
     return 1;
 }
