@@ -15,6 +15,13 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Random battle targets are cached separately for the two actor lists. */
+enum BattleRandomTargetLayout {
+    BATTLE_RANDOM_TARGET_LIST_B8 = 1, BATTLE_RANDOM_TARGET_LIST_AC = 2,
+    BATTLE_RANDOM_TARGET_CACHE_B8 = 0x38, BATTLE_RANDOM_TARGET_CACHE_AC = 0x3c,
+    BATTLE_RANDOM_TARGET_ACTOR_DATA = 0x118
+};
+
 /* PCM resampling expands input bytes by eight divided by this rate numerator. */
 enum PcmResampleLayout {
     PCM_RESAMPLE_RATE = 0x28, PCM_RESAMPLE_RATE_DENOMINATOR = 8,
