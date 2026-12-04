@@ -61,14 +61,15 @@ void func_020a9d9c(s32 startX, s32 startY, s32 endX, s32 endY) {
     func_020a655c(start, end, perpendicularAngle, 1, UI_CONNECTION_LINE_DEPTH);
 }
 
-void func_020a9e38(volatile s16 *arg0, volatile s16 *arg1) {
-    u8 *p = data_021600e4;
-    *arg0 = (*arg0 * *(s32 *)(p + 0x6c)) / 4096;
-    *arg0 -= 0x20;
-    *arg1 = (*arg1 * *(s32 *)(p + 0x6c)) / 4096;
-    *arg1 += 0x14;
-    *arg0 = *(s32 *)(p + 0x44) + *arg0;
-    *arg1 = *(s32 *)(p + 0x48) + *arg1;
+/* Scale a grid point, apply its fixed bias, and translate it into display coordinates. */
+void func_020a9e38(volatile s16 *x, volatile s16 *y) {
+    u8 *grid = data_021600e4;
+    *x = (*x * *(s32 *)(grid + OBJECT_GRID_POINT_SCALE)) / OBJECT_GRID_POINT_SCALE_ONE;
+    *x -= OBJECT_GRID_POINT_BIAS_X;
+    *y = (*y * *(s32 *)(grid + OBJECT_GRID_POINT_SCALE)) / OBJECT_GRID_POINT_SCALE_ONE;
+    *y += OBJECT_GRID_POINT_BIAS_Y;
+    *x = *(s32 *)(grid + OBJECT_GRID_POINT_TRANSLATE_X) + *x;
+    *y = *(s32 *)(grid + OBJECT_GRID_POINT_TRANSLATE_Y) + *y;
 }
 
 void func_020a9ebc(s16 *arg0, s16 *arg1) {
