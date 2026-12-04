@@ -68,7 +68,8 @@ enum AdxStreamDecodeState {
 #define CRISS_FADE_TICK_MILLISECONDS_BITS 0x4185999au
 enum CriSsFadeErrorIndex {
     CRISS_FADE_FUNCTION_NAME = 0, CRISS_FADE_NOT_INITIALIZED = 1,
-    CRISS_FADE_NULL_HANDLE = 5, CRISS_GET_STATUS_FUNCTION_NAME = 11
+    CRISS_FADE_NULL_HANDLE = 5, CRISS_GET_STATUS_FUNCTION_NAME = 11,
+    CRISS_PLAY_NULL_ARGUMENT = 4, CRISS_PLAY_FUNCTION_NAME = 10
 };
 /* ACSSVR owns four ACSSND objects, each constructed in 0xe4 caller-owned bytes. */
 enum AcsSoundServerConstant {
