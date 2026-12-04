@@ -1,5 +1,6 @@
 /* 58 functions from 0x0212E764 to 0x0212F760 (main), found by ds-decomp. */
 #include "common.h"
+#include "cri_key_hash.h"
 typedef struct { u32 words[9]; } Config_0212e860;
 typedef struct { s32 ptr, len; } Buffer_0212f178;
 typedef struct { s32 f0, f4, f8, fc, f10; } S_0212f3fc;
@@ -195,18 +196,24 @@ s32 func_0212f570(void) {
     return 0;
 }
 
-s32 func_0212f58c(s8 *buf, s32 len, s16 *out1, s16 *out2, s16 *out3) {
-int i; s16 a,b,c;
-if(data_021747a0[1]==0)func_0212f570();
-*out1=0;*out2=0;*out3=0;
-if(!buf && len<=0)return 0;
-a=data_02145288[0];
-for(i=0;i<len;i++)a=data_02145088[(a*data_02145088[buf[i]+128])%1024];
-b=data_02145488[0];
-for(i=0;i<len;i++)b=data_02145088[(b*data_02145088[buf[i]+128])%1024];
-c=data_02145688[0];
-for(i=0;i<len;i++)c=data_02145088[(c*data_02145088[buf[i]+128])%1024];
-*out1=a;*out2=b;*out3=c;return 0;
+/* Derive three encryption key values by hashing the supplied signed-byte string. */
+s32 func_0212f58c(s8 *keyBytes, s32 keyLength, s16 *key1, s16 *key2, s16 *key3) {
+    int byteIndex;
+    s16 hash1, hash2, hash3;
+    if (data_021747a0[1] == 0) func_0212f570();
+    *key1 = 0; *key2 = 0; *key3 = 0;
+    if (!keyBytes && keyLength <= 0) return 0;
+    hash1 = data_02145288[0];
+    for (byteIndex = 0; byteIndex < keyLength; byteIndex++)
+        hash1 = data_02145088[(hash1 * data_02145088[keyBytes[byteIndex] + CRI_KEY_HASH_SIGNED_BYTE_BIAS]) % CRI_KEY_HASH_TABLE_SIZE];
+    hash2 = data_02145488[0];
+    for (byteIndex = 0; byteIndex < keyLength; byteIndex++)
+        hash2 = data_02145088[(hash2 * data_02145088[keyBytes[byteIndex] + CRI_KEY_HASH_SIGNED_BYTE_BIAS]) % CRI_KEY_HASH_TABLE_SIZE];
+    hash3 = data_02145688[0];
+    for (byteIndex = 0; byteIndex < keyLength; byteIndex++)
+        hash3 = data_02145088[(hash3 * data_02145088[keyBytes[byteIndex] + CRI_KEY_HASH_SIGNED_BYTE_BIAS]) % CRI_KEY_HASH_TABLE_SIZE];
+    *key1 = hash1; *key2 = hash2; *key3 = hash3;
+    return 0;
 }
 
 s32 func_0212f6e4(void *arg0, void *arg1, void *arg2) {
