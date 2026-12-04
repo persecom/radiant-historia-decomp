@@ -93,24 +93,25 @@ end:
     return 0;
 }
 
-s32 func_020a2664(s32 arg0, s32 arg1, s32 arg2) {
-    u8 *r3 = data_021600b0;
-    if (arg2 == 0) {
+/* Scroll the menu strip when an active touch falls in either edge region. */
+s32 func_020a2664(s32 touchX, s32 touchY, s32 touchActive) {
+    u8 *menu = data_021600b0;
+    if (touchActive == 0) {
         return 1;
     }
-    *(s16 *)(r3 + 0x1ce) = arg1;
-    if (in_rect_020a2664(arg0, arg1, 0, -0x14, 0x20, 0xd4)) {
-        if (*(s32 *)(r3 + 0x224) == 1) {
-            *(s16 *)(r3 + 0x1e0) += r3[0x238];
-            if (*(s16 *)(r3 + 0x1e0) > 0) {
-                *(s16 *)(r3 + 0x1e0) = 0;
+    *(s16 *)(menu + MENU_EDGE_SCROLL_TOUCH_Y) = touchY;
+    if (in_rect_020a2664(touchX, touchY, MENU_EDGE_SCROLL_LEFT_MIN, MENU_EDGE_SCROLL_TOP, MENU_EDGE_SCROLL_LEFT_MAX, MENU_EDGE_SCROLL_BOTTOM)) {
+        if (*(s32 *)(menu + MENU_EDGE_SCROLL_LEFT_ENABLED) == 1) {
+            *(s16 *)(menu + MENU_EDGE_SCROLL_OFFSET) += menu[MENU_EDGE_SCROLL_STEP];
+            if (*(s16 *)(menu + MENU_EDGE_SCROLL_OFFSET) > 0) {
+                *(s16 *)(menu + MENU_EDGE_SCROLL_OFFSET) = 0;
             }
         }
         return 1;
     }
-    if (in_rect_020a2664(arg0, arg1, 0xe6, -0x14, 0x106, 0xd4)) {
-        if (*(s32 *)(r3 + 0x230) == 1) {
-            *(s16 *)(r3 + 0x1e0) -= r3[0x238];
+    if (in_rect_020a2664(touchX, touchY, MENU_EDGE_SCROLL_RIGHT_MIN, MENU_EDGE_SCROLL_TOP, MENU_EDGE_SCROLL_RIGHT_MAX, MENU_EDGE_SCROLL_BOTTOM)) {
+        if (*(s32 *)(menu + MENU_EDGE_SCROLL_RIGHT_ENABLED) == 1) {
+            *(s16 *)(menu + MENU_EDGE_SCROLL_OFFSET) -= menu[MENU_EDGE_SCROLL_STEP];
         }
         return 1;
     }
