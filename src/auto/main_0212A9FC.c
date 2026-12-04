@@ -1,6 +1,7 @@
 /* 10 functions from 0x0212A9FC to 0x0212B8E0 (main), found by ds-decomp. */
 #include "common.h"
 #include "adx_decode.h"
+#include "adx_header.h"
 extern f64 func_02020058(f64);
 extern f64 func_0201dea0(f64);
 extern f32 func_0201f884(s32);
@@ -406,21 +407,31 @@ s32 func_0212b72c(u8 *arg0, s32 arg1, u8 *arg2, u8 *arg3) {
     return ret;
 }
 
-s32 func_0212b7ac(u8 *p,s32 len,u16 *a,u16 *b){
-u8 type,other;
-u16 v; s16 swapped,sv;
-if(func_0212b72c(p,len,&type,&other)!=0)return -1;
-if(type>=4){
-if(len<32)return -1;
-v=*(u16 *)p; swapped=((v>>8)&255)|((v<<8)&0xff00);
-if((u16)swapped!=0x8000)return -2;
-sv=*(s16 *)(p+2);swapped=((sv>>8)&255)|((sv<<8)&0xff00);
-if(swapped<28)return -1;
-v=*(u16 *)(p+24);a[0]=((v>>8)&255)|((v<<8)&0xff00);
-v=*(u16 *)(p+26);b[0]=((v>>8)&255)|((v<<8)&0xff00);
-v=*(u16 *)(p+28);a[1]=((v>>8)&255)|((v<<8)&0xff00);
-v=*(u16 *)(p+30);b[1]=((v>>8)&255)|((v<<8)&0xff00);
-}else{a[0]=b[0]=a[1]=b[1]=0;}
-return 0;
+/* Read each channel's initial predictor history, or zero it for older ADX versions. */
+s32 func_0212b7ac(u8 *header, s32 headerBytes, u16 *recentSamples, u16 *olderSamples) {
+    u8 version, revision;
+    u16 rawValue;
+    s16 swapped, rawDataOffset;
+    if (func_0212b72c(header, headerBytes, &version, &revision) != 0) return ADX_ERROR_TRUNCATED;
+    if (version >= ADX_HEADER_VERSION_4) {
+        if (headerBytes < ADX_HISTORY_HEADER_BYTES) return ADX_ERROR_TRUNCATED;
+        rawValue = *(u16 *)header;
+        swapped = ((rawValue >> 8) & 255) | ((rawValue << 8) & 0xff00);
+        if ((u16)swapped != ADX_HEADER_MAGIC) return ADX_ERROR_FORMAT;
+        rawDataOffset = *(s16 *)(header + 2);
+        swapped = ((rawDataOffset >> 8) & 255) | ((rawDataOffset << 8) & 0xff00);
+        if (swapped < ADX_HISTORY_MIN_DATA_OFFSET) return ADX_ERROR_TRUNCATED;
+        rawValue = *(u16 *)(header + ADX_HISTORY_RECENT_LEFT);
+        recentSamples[0] = ((rawValue >> 8) & 255) | ((rawValue << 8) & 0xff00);
+        rawValue = *(u16 *)(header + ADX_HISTORY_OLDER_LEFT);
+        olderSamples[0] = ((rawValue >> 8) & 255) | ((rawValue << 8) & 0xff00);
+        rawValue = *(u16 *)(header + ADX_HISTORY_RECENT_RIGHT);
+        recentSamples[1] = ((rawValue >> 8) & 255) | ((rawValue << 8) & 0xff00);
+        rawValue = *(u16 *)(header + ADX_HISTORY_OLDER_RIGHT);
+        olderSamples[1] = ((rawValue >> 8) & 255) | ((rawValue << 8) & 0xff00);
+    } else {
+        recentSamples[0] = olderSamples[0] = recentSamples[1] = olderSamples[1] = 0;
+    }
+    return 0;
 }
 
