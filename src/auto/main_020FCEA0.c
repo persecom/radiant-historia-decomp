@@ -253,19 +253,20 @@ return x;
 }
 
 extern void *func_020a94b8(void *);
-void func_020fd9f4(s32 index,u32 type) {
-if(*(void **)(data_02160c74[1]+index*4+0x28)) return;
-switch(type) {
-case 0: *(void **)(data_02160c74[1]+index*4+0x28)=func_020a94b8(data_02152ae0); break;
-case 1: *(void **)(data_02160c74[1]+index*4+0x28)=func_020a94b8(data_02152ae8); break;
-case 2: *(void **)(data_02160c74[1]+index*4+0x28)=func_020a94b8(data_02152af0); break;
-case 3: *(void **)(data_02160c74[1]+index*4+0x28)=func_020a94b8(data_02152af8); break;
-case 4: *(void **)(data_02160c74[1]+index*4+0x28)=func_020a94b8(data_02152b00); break;
-case 5: *(void **)(data_02160c74[1]+index*4+0x28)=func_020a94b8(data_02152b08); break;
-case 6: *(void **)(data_02160c74[1]+index*4+0x28)=func_020a94b8(data_02152b10); break;
-case 7: *(void **)(data_02160c74[1]+index*4+0x28)=func_020a94b8(data_02152b18); break;
-case 8: *(void **)(data_02160c74[1]+index*4+0x28)=func_020a94b8(data_02152b28); break;
-case 9: *(void **)(data_02160c74[1]+index*4+0x28)=func_020a94b8(data_02152b44); break;
+void func_020fd9f4(s32 resourceSlot,u32 resourceType) {
+    /* Lazily load the requested text resource into an empty message resource slot. */
+if(*(void **)(data_02160c74[1]+resourceSlot*4+FIELD_MESSAGE_TEXT_RESOURCE_SLOTS)) return;
+switch(resourceType) {
+case FIELD_MESSAGE_TEXT_ITEM: *(void **)(data_02160c74[1]+resourceSlot*4+FIELD_MESSAGE_TEXT_RESOURCE_SLOTS)=func_020a94b8(data_02152ae0); break;
+case FIELD_MESSAGE_TEXT_WEAPON: *(void **)(data_02160c74[1]+resourceSlot*4+FIELD_MESSAGE_TEXT_RESOURCE_SLOTS)=func_020a94b8(data_02152ae8); break;
+case FIELD_MESSAGE_TEXT_ARMOR: *(void **)(data_02160c74[1]+resourceSlot*4+FIELD_MESSAGE_TEXT_RESOURCE_SLOTS)=func_020a94b8(data_02152af0); break;
+case FIELD_MESSAGE_TEXT_ACCESSORY: *(void **)(data_02160c74[1]+resourceSlot*4+FIELD_MESSAGE_TEXT_RESOURCE_SLOTS)=func_020a94b8(data_02152af8); break;
+case FIELD_MESSAGE_TEXT_COMMON: *(void **)(data_02160c74[1]+resourceSlot*4+FIELD_MESSAGE_TEXT_RESOURCE_SLOTS)=func_020a94b8(data_02152b00); break;
+case FIELD_MESSAGE_TEXT_ITEM_ALT: *(void **)(data_02160c74[1]+resourceSlot*4+FIELD_MESSAGE_TEXT_RESOURCE_SLOTS)=func_020a94b8(data_02152b08); break;
+case FIELD_MESSAGE_TEXT_NAME_ID: *(void **)(data_02160c74[1]+resourceSlot*4+FIELD_MESSAGE_TEXT_RESOURCE_SLOTS)=func_020a94b8(data_02152b10); break;
+case FIELD_MESSAGE_TEXT_SELECT_TITLE: *(void **)(data_02160c74[1]+resourceSlot*4+FIELD_MESSAGE_TEXT_RESOURCE_SLOTS)=func_020a94b8(data_02152b18); break;
+case FIELD_MESSAGE_TEXT_EVENT_TITLE: *(void **)(data_02160c74[1]+resourceSlot*4+FIELD_MESSAGE_TEXT_RESOURCE_SLOTS)=func_020a94b8(data_02152b28); break;
+case FIELD_MESSAGE_TEXT_VALUABLES: *(void **)(data_02160c74[1]+resourceSlot*4+FIELD_MESSAGE_TEXT_RESOURCE_SLOTS)=func_020a94b8(data_02152b44); break;
 }
 }
 
