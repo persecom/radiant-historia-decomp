@@ -288,6 +288,14 @@ enum FieldNodeListLayout {
     FIELD_NODE_LIST_HEAD = 0x48, FIELD_NODE_NEXT = 0x24,
     FIELD_NODE_DISTINCT_CAPACITY = 10
 };
+/* Texture pattern bindings update the texture parameters and source-size ratios. */
+enum TexturePatternBindingLayout {
+    TEXTURE_PATTERN_DICTIONARY = 0x3c,
+    TEXTURE_PATTERN_NORMAL_KEY = 8, TEXTURE_PATTERN_COMPRESSED_KEY = 0x18,
+    TEXTURE_PATTERN_RESULT_PARAM = 0x10,
+    TEXTURE_PATTERN_RESULT_RATIO_S = 0x30, TEXTURE_PATTERN_RESULT_RATIO_T = 0x34,
+    TEXTURE_PATTERN_SIZE_MASK = 0x7ff, TEXTURE_PATTERN_HEIGHT_SHIFT = 11
+};
 /* Texture SRT result: fixed-point scales, rotation, translation and texel dimensions. */
 enum TextureSrtLayout {
     TEX_SRT_SCALE_S = 0x18, TEX_SRT_SCALE_T = 0x1c,
