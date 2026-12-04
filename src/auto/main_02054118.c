@@ -469,20 +469,21 @@ s32 func_02054a94(u8 *actor) {
 }
 
 #pragma scheduling reset
-void func_02054d5c(u8 *arg0) {
-    u8 *p = *(u8 **)(data_021600ac + 0x68);
-    struct { s32 x, y, z; } vec1 = { 0, 0, 0 };
-    struct { s32 x, y, z; } vec2 = { 0, 0, 0 };
-    s32 dist;
+void func_02054d5c(u8 *actor) {
+    /* Aim beyond the player along the approach direction and reset blocked movement. */
+    u8 *player = *(u8 **)(data_021600ac + ACTOR_WORLD_PLAYER);
+    ActorMotionVec3 direction = { 0, 0, 0 };
+    ActorMotionVec3 offset = { 0, 0, 0 };
+    s32 distance;
 
-    *(s32 *)(arg0 + 0x1b8) = 0;
-    func_02002128(p, arg0, &vec1);
-    dist = (func_02002388(arg0, p) >> 12) + 0x80;
-    func_02002274(&vec1, &vec1);
-    vec2.x = vec1.x * dist;
-    vec2.z = vec1.z * dist;
-    func_020020f8(arg0, &vec2, arg0 + 0x1b4);
-    *(u16 *)(arg0 + 0x92) = func_020ddc8c(arg0, arg0 + 0x1b4);
-    *(s16 *)(arg0 + 0x98) = 0;
+    *(s32 *)(actor + FIELD_ACTOR_AI_TARGET_Y) = 0;
+    func_02002128(player, actor, &direction);
+    distance = (func_02002388(actor, player) >> 12) + FIELD_AI_PURSUIT_OVERSHOOT;
+    func_02002274(&direction, &direction);
+    offset.x = direction.x * distance;
+    offset.z = direction.z * distance;
+    VEC_Add(actor, &offset, actor + FIELD_ACTOR_AI_TARGET);
+    *(u16 *)(actor + FIELD_ACTOR_HEADING) = func_020ddc8c(actor, actor + FIELD_ACTOR_AI_TARGET);
+    *(s16 *)(actor + FIELD_ACTOR_MOVE_BLOCKED_TICKS) = 0;
 }
 
