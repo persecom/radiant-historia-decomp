@@ -75,32 +75,33 @@ extern s32 func_02064cb8(void *,s32);
 extern void func_02094c74(void *,s32);
 extern void func_0203305c(void *);
 extern void func_0210d27c(s32);
+/* Save the selected battle command and action, then advance past command selection. */
 void func_0203bae4(void) {
- u8 *p=data_02160a74;
- s32 result=0;
- u8 *obj=**(u8 ***)(p+0xa0);
- u8 *inner=*(u8 **)obj;
- if(*(s16 *)(p+0xbc)==4) {
- result=func_02064cb8(*(void **)(inner+0x11c),3);
- if(result) func_02094c74(obj,3);
- } else if(*(s16 *)(p+0xbc)==5) {
- result=func_02064cb8(*(void **)(inner+0x11c),4);
- if(result) func_02094c74(obj,4);
- }
- *(u16 *)(*(u8 **)(p+0x110+*(s16 *)(p+0xc8)*4))|=2;
- *(u16 *)(*(u8 **)(p+0x110+*(s16 *)(p+0xc8)*4)+2)=*(s16 *)(p+0xbc);
- *(u16 *)(*(u8 **)(p+0x110+*(s16 *)(p+0xc8)*4)+4)=*(s16 *)(p+0xce);
- *(u16 *)(*(u8 **)(p+0x110+*(s16 *)(p+0xc8)*4)+6)=*(s16 *)(p+0xb2);
- *(s32 *)(*(u8 **)(p+0x110+*(s16 *)(p+0xc8)*4)+8)=result;
- *(s32 *)(p+0xc0)=result;
- data_02160a74[0x1c2]&=0xf7;
- *(u32 *)(data_02160a74+0x58)|=0x800;
- func_020e25fc(8,0,0);
- *(u32 *)(p+0x58)&=~0x2000;
- *(u32 *)(p+0x58)&=~0x4000;
- func_0203305c(**(void ***)(p+0xa0));
- if(*(s16 *)(p+0xbc)!=4 && *(s16 *)(p+0xbc)!=5) func_0210d27c(11);
- func_020e86c0(7);
+    u8 *ui = data_02160a74;
+    s32 selectedAction = 0;
+    u8 *turnEntry = **(u8 ***)(ui + BATTLE_UI_CURRENT_TURN);
+    u8 *actor = *(u8 **)turnEntry;
+    if (*(s16 *)(ui + BATTLE_UI_SELECTED_COMMAND) == 4) {
+        selectedAction = func_02064cb8(*(void **)(actor + 0x11c), 3);
+        if (selectedAction) func_02094c74(turnEntry, 3);
+    } else if (*(s16 *)(ui + BATTLE_UI_SELECTED_COMMAND) == 5) {
+        selectedAction = func_02064cb8(*(void **)(actor + 0x11c), 4);
+        if (selectedAction) func_02094c74(turnEntry, 4);
+    }
+    *(u16 *)(*(u8 **)(ui + BATTLE_UI_AUX_RECORDS + *(s16 *)(ui + BATTLE_UI_SELECTED_RECORD) * 4)) |= BATTLE_UI_RECORD_CONFIRMED;
+    *(u16 *)(*(u8 **)(ui + BATTLE_UI_AUX_RECORDS + *(s16 *)(ui + BATTLE_UI_SELECTED_RECORD) * 4) + 2) = *(s16 *)(ui + BATTLE_UI_SELECTED_COMMAND);
+    *(u16 *)(*(u8 **)(ui + BATTLE_UI_AUX_RECORDS + *(s16 *)(ui + BATTLE_UI_SELECTED_RECORD) * 4) + 4) = *(s16 *)(ui + BATTLE_UI_SELECTION_ROW);
+    *(u16 *)(*(u8 **)(ui + BATTLE_UI_AUX_RECORDS + *(s16 *)(ui + BATTLE_UI_SELECTED_RECORD) * 4) + 6) = *(s16 *)(ui + BATTLE_UI_SELECTION_COLUMN);
+    *(s32 *)(*(u8 **)(ui + BATTLE_UI_AUX_RECORDS + *(s16 *)(ui + BATTLE_UI_SELECTED_RECORD) * 4) + 8) = selectedAction;
+    *(s32 *)(ui + BATTLE_UI_SELECTED_ACTION) = selectedAction;
+    data_02160a74[0x1c2] &= 0xf7;
+    *(u32 *)(data_02160a74 + BATTLE_UI_FLAGS) |= 0x800;
+    func_020e25fc(8, 0, 0);
+    *(u32 *)(ui + BATTLE_UI_FLAGS) &= ~0x2000;
+    *(u32 *)(ui + BATTLE_UI_FLAGS) &= ~0x4000;
+    func_0203305c(**(void ***)(ui + BATTLE_UI_CURRENT_TURN));
+    if (*(s16 *)(ui + BATTLE_UI_SELECTED_COMMAND) != 4 && *(s16 *)(ui + BATTLE_UI_SELECTED_COMMAND) != 5) func_0210d27c(11);
+    func_020e86c0(7);
 }
 
 void func_0203bc34(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 arg5) {
