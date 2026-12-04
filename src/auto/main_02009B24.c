@@ -37,53 +37,54 @@ extern u8 data_0215d480[0x1000];
 extern u32 data_0215d1dc[9];
 extern void func_02006dc4(void *, int);
 extern s32 func_0200a6e4(s32, u32, s32);
-s32 func_02009b24(u32 arg0) {
-    s32 irq = func_02008128();
-    if (data_0215d1b8[2] == 0) {
-        func_0200813c(irq);
+/* Flush the pending sound command batch, optionally waiting for queue space. */
+s32 func_02009b24(u32 flags) {
+    s32 interrupts = func_02008128();
+    if (data_0215d1b8[SOUND_COMMAND_PENDING_HEAD] == 0) {
+        func_0200813c(interrupts);
         return 1;
     }
-    if ((s32)data_0215d1b8[7] >= 8) {
-        if ((arg0 & 1) == 0) {
-            func_0200813c(irq);
+    if ((s32)data_0215d1b8[SOUND_COMMAND_IN_FLIGHT] >= SOUND_COMMAND_QUEUE_LIMIT) {
+        if ((flags & SOUND_COMMAND_BLOCK) == 0) {
+            func_0200813c(interrupts);
             return 0;
         }
         do {
             func_02009964(1);
-        } while ((s32)data_0215d1b8[7] >= 8);
-        if (data_0215d1b8[2] == 0) {
-            func_0200813c(irq);
+        } while ((s32)data_0215d1b8[SOUND_COMMAND_IN_FLIGHT] >= SOUND_COMMAND_QUEUE_LIMIT);
+        if (data_0215d1b8[SOUND_COMMAND_PENDING_HEAD] == 0) {
+            func_0200813c(interrupts);
             return 1;
         }
     }
-    func_02006dc4(data_0215d480, 0x1800);
-    if (func_0200a6e4(7, data_0215d1b8[2], 0) < 0) {
-        if ((arg0 & 1) == 0) {
-            func_0200813c(irq);
+    func_02006dc4(data_0215d480, SOUND_COMMAND_POOL_BYTES);
+    if (func_0200a6e4(SOUND_COMMAND_FIFO_TAG, data_0215d1b8[SOUND_COMMAND_PENDING_HEAD], 0) < 0) {
+        if ((flags & SOUND_COMMAND_BLOCK) == 0) {
+            func_0200813c(interrupts);
             return 0;
         }
-        while ((s32)data_0215d1b8[7] >= 8 || func_0200a6e4(7, data_0215d1b8[2], 0) < 0) {
-            func_0200813c(irq);
+        while ((s32)data_0215d1b8[SOUND_COMMAND_IN_FLIGHT] >= SOUND_COMMAND_QUEUE_LIMIT || func_0200a6e4(SOUND_COMMAND_FIFO_TAG, data_0215d1b8[SOUND_COMMAND_PENDING_HEAD], 0) < 0) {
+            func_0200813c(interrupts);
             func_02009964(0);
-            irq = func_02008128();
-            func_02006dc4(data_0215d480, 0x1800);
-            if (data_0215d1b8[2] == 0) {
-                func_0200813c(irq);
+            interrupts = func_02008128();
+            func_02006dc4(data_0215d480, SOUND_COMMAND_POOL_BYTES);
+            if (data_0215d1b8[SOUND_COMMAND_PENDING_HEAD] == 0) {
+                func_0200813c(interrupts);
                 return 1;
             }
         }
     }
-    data_0215d1dc[data_0215d1b8[6]] = data_0215d1b8[2];
-    data_0215d1b8[6]++;
-    if ((s32)data_0215d1b8[6] > 8) {
-        data_0215d1b8[6] = 0;
+    data_0215d1dc[data_0215d1b8[SOUND_COMMAND_SEND_INDEX]] = data_0215d1b8[SOUND_COMMAND_PENDING_HEAD];
+    data_0215d1b8[SOUND_COMMAND_SEND_INDEX]++;
+    if ((s32)data_0215d1b8[SOUND_COMMAND_SEND_INDEX] > SOUND_COMMAND_QUEUE_LIMIT) {
+        data_0215d1b8[SOUND_COMMAND_SEND_INDEX] = 0;
     }
-    data_0215d1b8[2] = 0;
-    data_0215d1b8[3] = 0;
-    data_0215d1b8[7]++;
-    data_0215d1b8[8]++;
-    func_0200813c(irq);
-    if (arg0 & 2) {
+    data_0215d1b8[SOUND_COMMAND_PENDING_HEAD] = 0;
+    data_0215d1b8[SOUND_COMMAND_PENDING_TAIL] = 0;
+    data_0215d1b8[SOUND_COMMAND_IN_FLIGHT]++;
+    data_0215d1b8[SOUND_COMMAND_NEXT_TAG]++;
+    func_0200813c(interrupts);
+    if (flags & SOUND_COMMAND_IMMEDIATE) {
         func_02009ec4();
     }
     return 1;
