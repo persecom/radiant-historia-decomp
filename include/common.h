@@ -1137,7 +1137,7 @@ enum SaveSlotLoadConstants {
     SAVE_RESULT_WRITE_ERROR = 4, SAVE_RESULT_IO_ERROR = 5, SAVE_RESULT_INVALID = 6,
     SAVE_WRITE_FAILED = 0x10, SAVE_RECORD_PAYLOAD_SIZE = 0x1688,
     SAVE_RECORD_CHECKSUM_WORD = 2, SAVE_RECORD_TIMESTAMP_WORD = 9,
-    SAVE_RECORD_PAYLOAD_WORD = 4
+    SAVE_RECORD_PAYLOAD_WORD = 4, SAVE_ANY_SLOT_AVAILABLE_OFFSET = 0x68
 };
 
 /* Credits texture handles: font, four image strips, and three selection/info resources. */
