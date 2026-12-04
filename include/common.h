@@ -30,6 +30,13 @@ enum BattleTextPanelLayout {
 };
 /* GBA cartridge header marker used to select the module-ID location. */
 enum CartridgeHeaderConstant { CTRDG_GBA_FIXED_VALUE = 0x96 };
+/* Seven-entry menu: enabled rows, animated horizontal positions and selection state. */
+enum SevenEntryMenuLayout {
+    SEVEN_MENU_STATE_POINTER = 0x1c0, SEVEN_MENU_STATE = 0x20,
+    SEVEN_MENU_ENABLED = 0x21, SEVEN_MENU_X_POSITIONS = 0x28,
+    SEVEN_MENU_SELECTION = 0x8f, SEVEN_MENU_VISIBLE_COUNT = 0x90,
+    SEVEN_MENU_ENTRY_COUNT = 7, SEVEN_MENU_ROW_STEP = 25
+};
 /* ID-keyed field-node list and its ten-entry distinct-ID scratch table. */
 enum FieldNodeListLayout {
     FIELD_NODE_LIST_HEAD = 0x48, FIELD_NODE_NEXT = 0x24,
