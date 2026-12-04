@@ -15,6 +15,18 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Cached files pack a 24-bit byte count with an ownership flag. */
+enum FileCacheEntryLayout {
+    FILE_CACHE_DATA = 8, FILE_CACHE_SIZE_FLAGS = 0xc,
+    FILE_CACHE_AGE = 0x10, FILE_CACHE_REFERENCES = 0x14,
+    FILE_CACHE_NAME_HASH = 0x16, FILE_CACHE_NAME = 0x18,
+    FILE_CACHE_ALLOCATION_BASE = 0x1c,
+    FILE_CACHE_RETAINED_REFERENCE_BASE = 10000
+};
+#define FILE_CACHE_OWNERSHIP_FLAG 0x01000000
+#define FILE_CACHE_FLAG_MASK 0xff000000
+#define FILE_CACHE_SIZE_MASK 0x00ffffff
+
 /* Party list entries blink their three HUD sprites on a twenty-frame cycle. */
 enum PartyHudBlinkLayout {
     PARTY_HUD_BLINK_FLAGS = 0x41, PARTY_HUD_BLINK_TIMER = 0x42,
