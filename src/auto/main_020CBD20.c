@@ -192,27 +192,32 @@ extern void func_02109790(s32);
 extern void func_020cbd20(void);
 extern void func_0210dc88(void);
 extern void func_02008250(u32);
+/* Run the save-file menu through its fade and cleanup, then return the next mode or reset. */
 s32 func_020cbfa8(void) {
- s32 zero=0, one=1;
- data_02162868=one;
- func_02108e54(zero);func_02108e54(one);
- func_020cb320();
- func_020bdf24(data_0215137c);
- func_0210968c(3,zero,10);
- again:
- if(*(u8 *)(data_02160238+0x771)==0){func_0210dc88();goto again;}
- {
- s32 mode=3;
- func_0210968c(mode,-16,20);
- func_02109790(mode);
- }
- func_020cbd20();
- func_0210dc88();
- data_02162868=0;
- if(*(u8 *)(data_02160204+0xd6)==0x1f){
- if(data_021512f0==0)func_02008250(*(u32 *)0x02fffc20+1);
- else return 2;
- }
- return *(u8 *)(data_02160204+0xd6);
+    s32 zero = 0, one = 1;
+    data_02162868 = one;
+    func_02108e54(zero);
+    func_02108e54(one);
+    func_020cb320();
+    func_020bdf24(data_0215137c);
+    func_0210968c(FILE_MENU_DISPLAY_MASK, zero, FILE_MENU_FADE_IN_FRAMES);
+waitForExit:
+    if (*(u8 *)(data_02160238 + FILE_MENU_TRANSITION_STATE) == 0) {
+        func_0210dc88();
+        goto waitForExit;
+    }
+    {
+        s32 displayMask = FILE_MENU_DISPLAY_MASK;
+        func_0210968c(displayMask, FILE_MENU_BLACK_BRIGHTNESS, FILE_MENU_FADE_OUT_FRAMES);
+        func_02109790(displayMask);
+    }
+    func_020cbd20();
+    func_0210dc88();
+    data_02162868 = 0;
+    if (*(u8 *)(data_02160204 + FIELD_RUNTIME_PREVIOUS_MODE) == FILE_MENU_RESET_MODE) {
+        if (data_021512f0 == 0) func_02008250(*(u32 *)FILE_MENU_RESET_PARAMETER + 1);
+        else return FILE_MENU_RETURN_MODE;
+    }
+    return *(u8 *)(data_02160204 + FIELD_RUNTIME_PREVIOUS_MODE);
 }
 
