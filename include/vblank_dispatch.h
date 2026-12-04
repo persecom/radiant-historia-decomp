@@ -26,4 +26,20 @@ enum FrameDisplayRegisters {
     FRAME_REG_SUB_BG2 = 0x0400100c
 };
 
+/* One hardware OAM entry; attr contains attr0/attr1, tile contains attr2/padding. */
+typedef struct CaptureOamEntry {
+    u32 attr;
+    u32 tile;
+} CaptureOamEntry;
+
+enum CaptureSpriteLayout {
+    CAPTURE_OAM_BYTES = 0x400,
+    CAPTURE_OAM_ENTRIES = 128,
+    CAPTURE_SPRITE_SIZE = 64,
+    CAPTURE_SCREEN_WIDTH = 256,
+    CAPTURE_SCREEN_HEIGHT = 192,
+    CAPTURE_SPRITE_ATTR = 0xc0000c00,
+    CAPTURE_SPRITE_PALETTE = 0xf000
+};
+
 #endif
