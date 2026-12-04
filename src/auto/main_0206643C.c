@@ -8,7 +8,7 @@ extern s32 func_02002404(s32,s32);
 extern void func_020a6ed0(s32),func_020669e0(s32);
 extern void func_020a779c(void),func_020a7834(void),func_02066ce8(void),func_020aa8e8(void);
 
-typedef struct { s16 v[10]; } Params_02066868;
+typedef TexturedQuadParameters Params_02066868;
 extern const Params_02066868 data_0213fc60;
 
 extern u32 data_02155c3c;
