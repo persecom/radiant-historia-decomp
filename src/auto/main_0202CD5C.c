@@ -320,35 +320,36 @@ void func_0202d444(u8 *cell) {
     } while (node);
 }
 
-s32 battle_grid_cell_conflict(s8 arg0, s16 arg1) {
-    u8 *node = *(u8 **)(data_02160244 + 0x44);
+/* Test whether another actor's active destination footprint covers the requested cell. */
+s32 battle_grid_cell_conflict(s8 cell, s16 ignoredActorId) {
+    u8 *reservation = *(u8 **)(data_02160244 + BATTLE_GRID_MOVE_LIST);
 
-    while (node != NULL) {
-        if (*(s16 *)(node + 0x24) != arg1) {
-            switch (*(s8 *)(node + 1)) {
-                case 0:
-                    if (*(s8 *)(node + 2) == arg0 && *(s8 *)(node + 3) != -1) {
+    while (reservation != NULL) {
+        if (*(s16 *)(reservation + BATTLE_GRID_MOVE_ACTOR_ID) != ignoredActorId) {
+            switch (*(s8 *)(reservation + BATTLE_GRID_UNIT_SHAPE)) {
+                case BATTLE_GRID_SHAPE_1x1:
+                    if (*(s8 *)(reservation + BATTLE_GRID_DESTINATION_CELL) == cell && *(s8 *)(reservation + BATTLE_GRID_PLACEMENT_STATUS) != BATTLE_PLACEMENT_EMPTY) {
                         return 1;
                     }
                     break;
-                case 1:
-                    if ((*(s8 *)(node + 2) == arg0 || *(s8 *)(node + 2) == arg0 - 1) && *(s8 *)(node + 3) != -1) {
+                case BATTLE_GRID_SHAPE_2H:
+                    if ((*(s8 *)(reservation + BATTLE_GRID_DESTINATION_CELL) == cell || *(s8 *)(reservation + BATTLE_GRID_DESTINATION_CELL) == cell - 1) && *(s8 *)(reservation + BATTLE_GRID_PLACEMENT_STATUS) != BATTLE_PLACEMENT_EMPTY) {
                         return 1;
                     }
                     break;
-                case 2:
-                    if ((*(s8 *)(node + 2) == arg0 || *(s8 *)(node + 2) == arg0 + 3) && *(s8 *)(node + 3) != -1) {
+                case BATTLE_GRID_SHAPE_2V:
+                    if ((*(s8 *)(reservation + BATTLE_GRID_DESTINATION_CELL) == cell || *(s8 *)(reservation + BATTLE_GRID_DESTINATION_CELL) == cell + BATTLE_GRID_WIDTH) && *(s8 *)(reservation + BATTLE_GRID_PLACEMENT_STATUS) != BATTLE_PLACEMENT_EMPTY) {
                         return 1;
                     }
                     break;
-                case 3:
-                    if ((*(s8 *)(node + 2) == arg0 || *(s8 *)(node + 2) == arg0 - 1 || *(s8 *)(node + 2) == arg0 + 3 || *(s8 *)(node + 2) == arg0 + 2) && *(s8 *)(node + 3) != -1) {
+                case BATTLE_GRID_SHAPE_2x2:
+                    if ((*(s8 *)(reservation + BATTLE_GRID_DESTINATION_CELL) == cell || *(s8 *)(reservation + BATTLE_GRID_DESTINATION_CELL) == cell - 1 || *(s8 *)(reservation + BATTLE_GRID_DESTINATION_CELL) == cell + BATTLE_GRID_WIDTH || *(s8 *)(reservation + BATTLE_GRID_DESTINATION_CELL) == cell + 2) && *(s8 *)(reservation + BATTLE_GRID_PLACEMENT_STATUS) != BATTLE_PLACEMENT_EMPTY) {
                         return 1;
                     }
                     break;
             }
         }
-        node = *(u8 **)(node + 0xc);
+        reservation = *(u8 **)(reservation + BATTLE_GRID_MOVE_NEXT);
     }
     return 0;
 }
