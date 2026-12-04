@@ -22,4 +22,11 @@ enum SceneSetupCallbackOffset {
     SCENE_SETUP_UPDATE_CALLBACK_A = 0x64,
     SCENE_SETUP_UPDATE_CALLBACK_B = 0x78
 };
+/* Blocking scene runner fades both screens and waits for its completion flag. */
+enum SceneRunConstant {
+    SCENE_RUN_DONE = 0x4c, SCENE_RUN_FAST_EXIT = 0x25,
+    SCENE_RUN_BOTH_SCREENS = 3, SCENE_RUN_WHITE = 16,
+    SCENE_RUN_FADE_FRAMES = 30, SCENE_RUN_FAST_FADE_FRAMES = 15,
+    SCENE_RUN_NEXT_STATE = 0x27
+};
 #endif
