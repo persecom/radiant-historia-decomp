@@ -679,6 +679,10 @@ enum ModelNodeRotationEncoding {
 /* Five field object groups each own a list and a removal callback. */
 enum FieldObjectGroupLayout {
     FIELD_OBJECT_GROUPS_SIZE = 24,
+    FIELD_OBJECT_SELECTION_FLAGS = 0x34,
+    FIELD_OBJECT_SELECTION_0_MASK = 0x20,
+    FIELD_OBJECT_SELECTION_1_MASK = 0x10,
+    FIELD_OBJECT_SELECTION_2_MASK = 0x40,
     FIELD_OBJECT_GROUP_0 = 4, FIELD_OBJECT_GROUP_1 = 8,
     FIELD_OBJECT_GROUP_2 = 12, FIELD_OBJECT_GROUP_3 = 16,
     FIELD_OBJECT_GROUP_4 = 20,
