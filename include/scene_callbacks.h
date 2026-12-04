@@ -42,9 +42,9 @@ enum FieldFrameTaskLayout {
     FIELD_INTERACTION_PRIORITY = 1004,
     FIELD_HUD_PRIORITY_DELTA = 3
 };
-#endif
 /* Script entry stops player movement and suspends field actor AI. */
 enum FieldScriptEntryConstants {
     FIELD_SCRIPT_PLAYER_CONTEXT = 4, FIELD_SCRIPT_PLAYER_STATE = 3,
     FIELD_SCRIPT_PLAYER_CLEAR_FLAGS = 0x44a
 };
+#endif
