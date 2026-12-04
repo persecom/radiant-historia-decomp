@@ -60,20 +60,24 @@ void func_020961f8(u8 *arg0) {
     func_02093510(p, 2);
 }
 
+/* Rebuild each actor row's turn-number badge from its current list position. */
 void func_0209625c(void) {
-u8 *node; u16 i=0; node=*(u8 **)(data_02160090+8);
-while(node) {
-u8 *q=*(u8 **)(node+0x14);
-if(q) {
-u8 *p=*(u8 **)(q+8);
-s32 x,y; u16 id;
-func_02093510(p,0x7c);func_02093510(p,0x7d);
-x=*(s16 *)(p+0xc);y=*(s16 *)(p+0xe);id=*(u16 *)p;
-if(i+1<=9) func_020938b0(func_020936f8((u16)((i+1)%10+0x55),id,x,y,0,4,0x7c),1,0x7c);
-else func_020938b0(func_020936f8(0x5f,id,x,y,0,4,0x7d),1,0x7d);
-}
-i++;node=*(u8 **)(node+0x1c);
-}
+    u8 *turnEntry;
+    u16 rowIndex = 0;
+    turnEntry = *(u8 **)(data_02160090 + 8);
+    while (turnEntry) {
+        u8 *row = *(u8 **)(turnEntry + 0x14);
+        if (row) {
+            u8 *spriteGroup = *(u8 **)(row + 8);
+            s32 x, y;
+            u16 groupKey;
+            func_02093510(spriteGroup, ACTOR_ROW_TURN_DIGIT_TAG); func_02093510(spriteGroup, ACTOR_ROW_TURN_OVERFLOW_TAG);
+            x = *(s16 *)(spriteGroup + 0xc); y = *(s16 *)(spriteGroup + 0xe); groupKey = *(u16 *)spriteGroup;
+            if (rowIndex + 1 <= 9) func_020938b0(func_020936f8((u16)((rowIndex + 1) % 10 + ACTOR_ROW_TURN_DIGIT_BASE), groupKey, x, y, 0, 4, ACTOR_ROW_TURN_DIGIT_TAG), 1, ACTOR_ROW_TURN_DIGIT_TAG);
+            else func_020938b0(func_020936f8(ACTOR_ROW_TURN_OVERFLOW_SPRITE, groupKey, x, y, 0, 4, ACTOR_ROW_TURN_OVERFLOW_TAG), 1, ACTOR_ROW_TURN_OVERFLOW_TAG);
+        }
+        rowIndex++; turnEntry = *(u8 **)(turnEntry + 0x1c);
+    }
 }
 
 extern u8 *func_020935ec(void *, s32);
