@@ -2,6 +2,7 @@
 #include "common.h"
 #include "battle_command.h"
 #include "battle_search_ui.h"
+#include "battle_tutorial.h"
 extern u8 *data_02160244;
 extern u32 data_02162868;
 extern u32 data_0216bf84;
@@ -33,22 +34,23 @@ extern Pair16 data_02141fdc[6];
 extern Pair16 data_0214200c[8];
 extern Pair16 data_0214202c[10];
 
+/* Apply command restrictions for the current tutorial step and restore them on completion. */
 void func_02098268(void) {
-u8 *p=(u8 *)data_0216011c;
-switch(*(u16 *)(p+0x2c)) {
+u8 *tutorial=(u8 *)data_0216011c;
+switch(*(u16 *)(tutorial+BATTLE_TUTORIAL_STEP)) {
 case 0: break;
-case 1: p[0x44]=1; *(u16 *)(p+0x38)=5; *(u16 *)(p+0x42)=0; break;
-case 2: *(u16 *)(p+0x38)=1; *(u16 *)(data_02160a74+0x1b6)=2; break;
-case 3: *(u16 *)(p+0x38)=2; *(u16 *)(data_02160a74+0x1b8)=1; break;
-case 4: *(u16 *)(p+0x38)=3; *(u16 *)(data_02160a74+0x1ba)=2; break;
-case 5: *(u16 *)(p+0x38)=5; p[0x45]=2; break;
+case 1: tutorial[0x44]=1; *(u16 *)(tutorial+BATTLE_TUTORIAL_SELECTION_GATE)=5; *(u16 *)(tutorial+BATTLE_TUTORIAL_GATE_TIMER)=0; break;
+case 2: *(u16 *)(tutorial+BATTLE_TUTORIAL_SELECTION_GATE)=1; *(u16 *)(data_02160a74+BATTLE_COMMAND_CONFIGURED_MASK)=2; break;
+case 3: *(u16 *)(tutorial+BATTLE_TUTORIAL_SELECTION_GATE)=2; *(u16 *)(data_02160a74+0x1b8)=1; break;
+case 4: *(u16 *)(tutorial+BATTLE_TUTORIAL_SELECTION_GATE)=3; *(u16 *)(data_02160a74+0x1ba)=2; break;
+case 5: *(u16 *)(tutorial+BATTLE_TUTORIAL_SELECTION_GATE)=5; tutorial[0x45]=2; break;
 case 6:
-*(u16 *)(data_02160a74+0x1b6)=0xffff;
-*(u16 *)(data_02160a74+0x1b0)=*(u16 *)(data_02160a74+0x1b6);
+*(u16 *)(data_02160a74+BATTLE_COMMAND_CONFIGURED_MASK)=0xffff;
+*(u16 *)(data_02160a74+BATTLE_COMMAND_ENABLED_MASK)=*(u16 *)(data_02160a74+BATTLE_COMMAND_CONFIGURED_MASK);
 *(u16 *)(data_02160a74+0x1b8)=255;
 *(u16 *)(data_02160a74+0x1ba)=7;
 *(u32 *)(data_02160a74+0x58)&=~0x40000;
-*(u16 *)(p+0x38)=0;
+*(u16 *)(tutorial+BATTLE_TUTORIAL_SELECTION_GATE)=0;
 *(u16 *)(data_02160244+0xf4)=0;
 break;
 }
