@@ -518,30 +518,31 @@ void func_02113e5c(void) {
  }
 }
 
-void *func_02113fc0(void **arg0, s32 arg1, s32 arg2) {
-    u8 *slot = data_0216c424 + arg1 * 0x24;
-    void *res;
-    if (*arg0 != NULL) {
-        func_02113c18(arg0);
+/* Allocate playback for a player, evicting its lowest-priority entry when full. */
+void *func_02113fc0(void **handle, s32 playerIndex, s32 priority) {
+    u8 *player = data_0216c424 + playerIndex * SOUND_PLAYER_STATE_BYTES;
+    void *playback;
+    if (*handle != NULL) {
+        func_02113c18(handle);
     }
-    if (*(u16 *)(slot + 8) >= *(u32 *)(slot + 0x18)) {
-        u8 *node = func_02116958(slot, NULL);
-        if (node == NULL) {
+    if (*(u16 *)(player + SOUND_PLAYER_PLAYBACK_COUNT) >= *(u32 *)(player + SOUND_PLAYER_PLAYBACK_LIMIT)) {
+        u8 *lowestPriority = func_02116958(player, NULL);
+        if (lowestPriority == NULL) {
             return NULL;
         }
-        if (arg2 < node[0x3d]) {
+        if (priority < lowestPriority[SOUND_PLAYBACK_PRIORITY]) {
             return NULL;
         }
-        func_0211424c(node);
+        func_0211424c(lowestPriority);
     }
-    res = func_02114284(arg2);
-    if (res == NULL) {
+    playback = func_02114284(priority);
+    if (playback == NULL) {
         return NULL;
     }
-    func_021141a8(slot, res);
-    *(void ***)res = arg0;
-    *arg0 = res;
-    return res;
+    func_021141a8(player, playback);
+    *(void ***)playback = handle;
+    *handle = playback;
+    return playback;
 }
 
 extern void func_021142f0();
