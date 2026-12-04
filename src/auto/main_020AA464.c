@@ -559,27 +559,28 @@ s32 func_020ab024(u8 *shop) {
     return 0;
 }
 
-s32 func_020ab140(u8 *p, u8 *state) {
- u8 next = *state;
- s32 result;
- if (*(s32 *)(p+0x343c) == 0) {
-  if (*(s32 *)(p+0x3438) == 0) {
-   result = data_02143898[next](&next);
-   if (result == 0) result = data_021438b0[next](&next);
-  } else {
-   result = data_0214388c[next](&next);
-   if (result == 0) result = data_02143880[next](&next);
-  }
-  if (next != *state) {
-   func_020abf3c();
-   *state = next;
-  }
- }
- if (result == 4) return 4;
- if (result == 3) {func_020ade8c(0); return 3;}
- if (result == 2) *(s32 *)(p+0x343c) = 6;
- if (*(s32 *)(p+0x343c) > 0) --*(s32 *)(p+0x343c);
- else *(s32 *)(p+0x343c)=0;
- return 0;
+/* Dispatch shop submenu button and touch input, reset touch state on transitions, and tick the input delay. */
+s32 func_020ab140(u8 *shop, u8 *state) {
+    u8 nextState = *state;
+    s32 result;
+    if (*(s32 *)(shop + SHOP_DELAY) == 0) {
+        if (*(s32 *)(shop + SHOP_MAIN_SELECTED_OPTION) == 0) {
+            result = data_02143898[nextState](&nextState);
+            if (result == SHOP_INPUT_IDLE) result = data_021438b0[nextState](&nextState);
+        } else {
+            result = data_0214388c[nextState](&nextState);
+            if (result == SHOP_INPUT_IDLE) result = data_02143880[nextState](&nextState);
+        }
+        if (nextState != *state) {
+            func_020abf3c();
+            *state = nextState;
+        }
+    }
+    if (result == SHOP_INPUT_COMPLETE) return SHOP_INPUT_COMPLETE;
+    if (result == SHOP_INPUT_CANCEL) { func_020ade8c(0); return SHOP_INPUT_CANCEL; }
+    if (result == SHOP_INPUT_CONFIRM) *(s32 *)(shop + SHOP_DELAY) = SHOP_INPUT_DELAY_TICKS;
+    if (*(s32 *)(shop + SHOP_DELAY) > 0) --*(s32 *)(shop + SHOP_DELAY);
+    else *(s32 *)(shop + SHOP_DELAY) = 0;
+    return 0;
 }
 
