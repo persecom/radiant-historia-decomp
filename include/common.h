@@ -3,6 +3,12 @@
 #ifndef COMMON_H
 #define COMMON_H
 
+/* Script-runner links and embedded callback state used during destruction. */
+enum ScriptRunnerRemovalLayout {
+    SCRIPT_RUNNER_RESOURCE = 0x128, SCRIPT_RUNNER_CALLBACK = 0x144,
+    SCRIPT_RUNNER_STOP_COUNT = 0x178, SCRIPT_RUNNER_NEXT = 0x1dc
+};
+
 /* Nitro render-object animation categories and their chain/target-mask slots. */
 enum NitroRenderAnimationLayout {
     NITRO_ANIMATION_RESOURCE = 8,
