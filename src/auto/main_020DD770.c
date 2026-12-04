@@ -371,17 +371,18 @@ void func_020ddf2c(u8 *arg0) {
     *(s32 *)(arg0 + 0x54) = v - 0x600;
 }
 
-void func_020ddfd0(u8 *arg0, s32 arg1) {
-    u16 v = *(u16 *)(arg0 + 0x8e);
-    if (v <= 0x63) {
-        UnkStruct_020ddfd0 *p = *(UnkStruct_020ddfd0 **)(*(u8 **)(arg0 + 0x108) + 0x8);
-        p->unk70_1 = (u8)arg1;
-    } else if (v >= 0x64 && v <= 0x31f) {
-        UnkStruct_020ddfd0 *p = *(UnkStruct_020ddfd0 **)(*(u8 **)(arg0 + 0x108) + 0x0);
-        p->unk70_1 = (u8)arg1;
-    } else if (v >= 0x3e8 && v <= 0x1003) {
-        UnkStruct_020ddfd0 *p = *(UnkStruct_020ddfd0 **)(*(u8 **)(arg0 + 0x108) + 0x0);
-        p->unk70_1 = (u8)arg1;
+/* Set animation-backend flag 1 for the actor kinds supported by this wrapper. */
+void func_020ddfd0(u8 *actor, s32 flagValue) {
+    u16 actorKind = *(u16 *)(actor + ACTOR_ANIMATION_KIND);
+    if (actorKind <= 0x63) {
+        UnkStruct_020ddfd0 *animation = *(UnkStruct_020ddfd0 **)(*(u8 **)(actor + ACTOR_ANIMATION_CONTROLLER) + 0x8);
+        animation->unk70_1 = (u8)flagValue;
+    } else if (actorKind >= 0x64 && actorKind <= 0x31f) {
+        UnkStruct_020ddfd0 *animation = *(UnkStruct_020ddfd0 **)(*(u8 **)(actor + ACTOR_ANIMATION_CONTROLLER) + 0x0);
+        animation->unk70_1 = (u8)flagValue;
+    } else if (actorKind >= 0x3e8 && actorKind <= 0x1003) {
+        UnkStruct_020ddfd0 *animation = *(UnkStruct_020ddfd0 **)(*(u8 **)(actor + ACTOR_ANIMATION_CONTROLLER) + 0x0);
+        animation->unk70_1 = (u8)flagValue;
     }
 }
 
