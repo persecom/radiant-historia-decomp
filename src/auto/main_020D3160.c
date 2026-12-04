@@ -614,16 +614,17 @@ void func_020d3e9c(s32 closePrompt, u32 messageId) {
     }
 }
 
-void func_020d3f38(u8 arg0) {
-    Mgr_020d3160 *mgr = data_02160244;
-    if (mgr->unk_144 != 4 && arg0 == 4 && *(u8 *)(mgr->unk_4 + 0x12) == 0) {
+void func_020d3f38(u8 mode) {
+    /* On entry to mode 4 with no active combo, clear queued entries and reset combo effects. */
+    Mgr_020d3160 *manager = data_02160244;
+    if (manager->unk_144 != 4 && mode == 4 && *(u8 *)(manager->unk_4 + 0x12) == 0) {
         u32 zero;
         func_020d0884();
         zero = 0;
         func_020d3160(7, zero, zero, zero);
         func_020d3160(zero, zero, zero, zero);
     }
-    data_02160244->unk_144 = arg0;
+    data_02160244->unk_144 = mode;
 }
 
 void *func_020d3fac(u8 arg0) {
