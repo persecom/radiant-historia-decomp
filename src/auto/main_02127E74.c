@@ -87,37 +87,38 @@ extern void func_021281cc(void *);
 extern void func_0212a9f8(void);
 extern void func_02127ff4(void);
 void func_02128268(void *);
-void func_02127e74(u8 *arg0) {
- s32 zero=0;
- void *p;
- s32 i;
- if(arg0==NULL) { func_0212bda8(data_02156804); return; }
- func_02127e38();
- if(*(s8 *)arg0==1) func_02128268(arg0);
- p=*(void **)(arg0+0xc);
- if(p) { *(void **)(arg0+0xc)=NULL; func_0212eaf8(p); }
- p=*(void **)(arg0+4);
- if(p) { *(void **)(arg0+4)=NULL; func_0212c770(p); }
- p=*(void **)(arg0+8);
- if(p) { *(void **)(arg0+8)=NULL; func_0212ddb8(p,0,0); func_0212da24(p); }
- p=*(void **)(arg0+0x94);
- if(p) { *(void **)(arg0+0x94)=NULL; func_0212e5e8(p); }
- func_0212a9dc();
- p=*(void **)(arg0+0x10);
- if(p) { *(void **)(arg0+0x10)=NULL; (*(void (**)(void *))(*(u8 **)p+0xc))(p); }
- for(i=0;i<*(s8 *)(arg0+3);i++) {
- p=((Unk_02128030 *)arg0)->arr[i];
- if(p) { ((Unk_02128030 *)arg0)->arr[i]=NULL; (*(void (**)(void *))(*(u8 **)p+0xc))(p); }
- p=((Unk_02128030 *)arg0)->arr78[i];
- if(p) { ((Unk_02128030 *)arg0)->arr78[i]=NULL; (*(void (**)(void *))(*(u8 **)p+0xc))(p); }
- p=((Unk_02128030 *)arg0)->arr80[i];
- if(p) { ((Unk_02128030 *)arg0)->arr80[i]=NULL; (*(void (**)(void *))(*(u8 **)p+0xc))(p); }
- }
- p=*(void **)(arg0+0x74);
- if(p) { *(void **)(arg0+0x74)=NULL; func_0212e5c4(p); }
- func_02013878(arg0,zero,0xc4);
- *arg0=zero;
- func_0212a9e8();
+void func_02127e74(u8 *playback) {
+    s32 zero = 0;
+    void *resource;
+    s32 channel;
+    /* Stop ADXT playback, release owned decoder and stream resources, and clear its work area. */
+    if (playback == NULL) { func_0212bda8(data_02156804); return; }
+    func_02127e38();
+    if (*(s8 *)playback == 1) func_02128268(playback);
+    resource = *(void **)(playback + ADXT_FILE);
+    if (resource) { *(void **)(playback + ADXT_FILE) = NULL; func_0212eaf8(resource); }
+    resource = *(void **)(playback + ADXT_DECODER);
+    if (resource) { *(void **)(playback + ADXT_DECODER) = NULL; func_0212c770(resource); }
+    resource = *(void **)(playback + ADXT_OUTPUT);
+    if (resource) { *(void **)(playback + ADXT_OUTPUT) = NULL; func_0212ddb8(resource, 0, 0); func_0212da24(resource); }
+    resource = *(void **)(playback + ADXT_EXTRA_WORK);
+    if (resource) { *(void **)(playback + ADXT_EXTRA_WORK) = NULL; func_0212e5e8(resource); }
+    func_0212a9dc();
+    resource = *(void **)(playback + ADXT_OWNED_STREAM);
+    if (resource) { *(void **)(playback + ADXT_OWNED_STREAM) = NULL; (*(void (**)(void *))(*(u8 **)resource + ADXT_STREAM_DESTROY_METHOD))(resource); }
+    for (channel = 0; channel < *(s8 *)(playback + ADXT_CHANNEL_COUNT); channel++) {
+        resource = ((Unk_02128030 *)playback)->arr[channel];
+        if (resource) { ((Unk_02128030 *)playback)->arr[channel] = NULL; (*(void (**)(void *))(*(u8 **)resource + ADXT_STREAM_DESTROY_METHOD))(resource); }
+        resource = ((Unk_02128030 *)playback)->arr78[channel];
+        if (resource) { ((Unk_02128030 *)playback)->arr78[channel] = NULL; (*(void (**)(void *))(*(u8 **)resource + ADXT_STREAM_DESTROY_METHOD))(resource); }
+        resource = ((Unk_02128030 *)playback)->arr80[channel];
+        if (resource) { ((Unk_02128030 *)playback)->arr80[channel] = NULL; (*(void (**)(void *))(*(u8 **)resource + ADXT_STREAM_DESTROY_METHOD))(resource); }
+    }
+    resource = *(void **)(playback + ADXT_WORK_BUFFER);
+    if (resource) { *(void **)(playback + ADXT_WORK_BUFFER) = NULL; func_0212e5c4(resource); }
+    func_02013878(playback, zero, ADXT_WORK_SIZE);
+    *playback = zero;
+    func_0212a9e8();
 }
 
 void func_02127fe0(void) {
