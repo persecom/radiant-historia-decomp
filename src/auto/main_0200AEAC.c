@@ -118,23 +118,24 @@ success=1;
 return success;
 }
 
-u8 *func_0200b0ec(u8 *arg0, s8 *arg1) {
-    u32 r6 = func_02008128();
-    u8 *r7 = data_0215ed68;
-    u32 r4 = 0;
-    u32 r5 = 1;
-    while (r7 != NULL) {
-        u32 hit = (*(u32 *)(r7 + 0x14) & 2) ? r5 : r4;
-        if (hit != 0) {
-            s32 r10 = (s32)func_0200b6b8(r7);
-            if (func_020124a8(r10, arg0, arg1) == 0 && arg1[r10] == 0) {
+u8 *func_0200b0ec(u8 *name, s8 *nameLength) {
+    /* Find a registered archive by name; nameLength carries the byte count in the existing ABI. */
+    u32 interruptState = func_02008128();
+    u8 *archive = data_0215ed68;
+    u32 notRegistered = 0;
+    u32 registered = 1;
+    while (archive != NULL) {
+        u32 isRegistered = (*(u32 *)(archive + FS_ARCHIVE_FLAGS_OFFSET) & ARCHIVE_NAME_LOOKUP_REGISTERED) ? registered : notRegistered;
+        if (isRegistered != 0) {
+            s32 archiveName = (s32)func_0200b6b8(archive);
+            if (func_020124a8(archiveName, name, nameLength) == 0 && nameLength[archiveName] == 0) {
                 break;
             }
         }
-        r7 = *(u8 **)(r7 + 4);
+        archive = *(u8 **)(archive + ARCHIVE_NAME_LOOKUP_NEXT);
     }
-    func_0200813c(r6);
-    return r7;
+    func_0200813c(interruptState);
+    return archive;
 }
 
 extern s8 data_0215ee78[0x104];
