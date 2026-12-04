@@ -3,6 +3,12 @@
 #ifndef COMMON_H
 #define COMMON_H
 
+/* Four triangular faces use three fixed-point vertices and a preceding cross-product normal. */
+enum EffectFaceGeometryConstants {
+    EFFECT_FACE_FIRST_VERTEX = 0x58c74,
+    EFFECT_FACE_HALF_EXTENT = 2048, EFFECT_FACE_HEIGHT = 1024
+};
+
 /* Weapon and armor CSV records share this layout; unknown columns retain offset names. */
 enum WeaponCsvRecordLayout {
     WEAPON_CSV_RECORD_SIZE = 0x2c,
