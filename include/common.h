@@ -2,6 +2,13 @@
  * in new headers next to it. */
 #ifndef COMMON_H
 #define COMMON_H
+/* Battle text panels retain a message resource and a texture-backed text object. */
+enum BattleTextPanelLayout {
+    BATTLE_TEXT_RESOURCE = 0, BATTLE_TEXT_OBJECT = 4,
+    BATTLE_TEXT_CLEAR_CALLBACK = 4,
+    BATTLE_TEXT_X = 0x44, BATTLE_TEXT_Y = 0x48, BATTLE_TEXT_Z = 0x4c,
+    BATTLE_TEXT_DEPTH_FX = 0x2d0000
+};
 /* Texture SRT result: fixed-point scales, rotation, translation and texel dimensions. */
 enum TextureSrtLayout {
     TEX_SRT_SCALE_S = 0x18, TEX_SRT_SCALE_T = 0x1c,
