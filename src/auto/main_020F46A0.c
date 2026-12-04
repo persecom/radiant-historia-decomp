@@ -273,39 +273,40 @@ void *func_020f4d40(u32 arg0) {
     return NULL;
 }
 
+/* Rebuild dirty sprite scale/rotation matrices and register them in the OAM buffer. */
 void func_020f4d88(void) {
- u8 *p=*(u8 **)data_02160c3c[0];
- s32 zero=0;
- s32 clear=0;
- while(p) {
- s32 scale=*(s32 *)(p+0x28);
- s32 rotate;
- u8 *next=*(u8 **)(p+0x50);
- rotate=*(s32 *)(p+0x40);
- if(scale) {
- s32 x=*(s32 *)(p+0x20);
- s32 y;
- s32 a,b;
- if(x>0x3000)x=0x3000;else if(x<0x100)x=0x100;
- *(s32 *)(p+0x20)=x;
- y=*(s32 *)(p+0x24);
- if(y>0x3000)y=0x3000;else if(y<0x100)y=0x100;
- *(s32 *)(p+0x24)=y;
- a=func_02001fc0(*(s32 *)(p+0x20));
- b=func_02001fc0(*(s32 *)(p+0x24));
- *(s32 *)(p+0x10)=a;*(s32 *)(p+0x14)=zero;*(s32 *)(p+0x18)=zero;*(s32 *)(p+0x1c)=b;
- }
- if(rotate) {
- s32 index=(*(u16 *)(p+0x3c)>>4)*2;
- s32 c=*(const s16 *)((const u8 *)gSinCosTable+index*2+2);
- s32 s=gSinCosTable[index];
- *(s32 *)(p+0x2c)=c;*(s32 *)(p+0x30)=s;*(s32 *)(p+0x34)=-s;*(s32 *)(p+0x38)=c;
- }
- if(scale||rotate)func_02000c04(p+0x10,p+0x2c,p);
- *(s32 *)(p+0x28)=clear;*(s32 *)(p+0x40)=clear;
- *(u16 *)(p+0x48)=func_02118178(data_021610a4,p);
- p=next;
- }
+    u8 *entry = *(u8 **)data_02160c3c[0];
+    s32 zero = 0;
+    s32 clear = 0;
+    while (entry) {
+        s32 scaleDirty = *(s32 *)(entry + SPRITE_AFFINE_SCALE_DIRTY);
+        s32 rotationDirty;
+        u8 *next = *(u8 **)(entry + SPRITE_AFFINE_NEXT);
+        rotationDirty = *(s32 *)(entry + SPRITE_AFFINE_ROTATION_DIRTY);
+        if (scaleDirty) {
+            s32 scaleX = *(s32 *)(entry + SPRITE_AFFINE_SCALE_X);
+            s32 scaleY;
+            s32 inverseX, inverseY;
+            if (scaleX > SPRITE_AFFINE_MAX_SCALE) scaleX = SPRITE_AFFINE_MAX_SCALE; else if (scaleX < SPRITE_AFFINE_MIN_SCALE) scaleX = SPRITE_AFFINE_MIN_SCALE;
+            *(s32 *)(entry + SPRITE_AFFINE_SCALE_X) = scaleX;
+            scaleY = *(s32 *)(entry + SPRITE_AFFINE_SCALE_Y);
+            if (scaleY > SPRITE_AFFINE_MAX_SCALE) scaleY = SPRITE_AFFINE_MAX_SCALE; else if (scaleY < SPRITE_AFFINE_MIN_SCALE) scaleY = SPRITE_AFFINE_MIN_SCALE;
+            *(s32 *)(entry + SPRITE_AFFINE_SCALE_Y) = scaleY;
+            inverseX = func_02001fc0(*(s32 *)(entry + SPRITE_AFFINE_SCALE_X));
+            inverseY = func_02001fc0(*(s32 *)(entry + SPRITE_AFFINE_SCALE_Y));
+            *(s32 *)(entry + SPRITE_AFFINE_SCALE_MATRIX) = inverseX; *(s32 *)(entry + 0x14) = zero; *(s32 *)(entry + 0x18) = zero; *(s32 *)(entry + 0x1c) = inverseY;
+        }
+        if (rotationDirty) {
+            s32 tableIndex = (*(u16 *)(entry + SPRITE_AFFINE_ANGLE) >> 4) * 2;
+            s32 cosine = *(const s16 *)((const u8 *)gSinCosTable + tableIndex * 2 + 2);
+            s32 sine = gSinCosTable[tableIndex];
+            *(s32 *)(entry + SPRITE_AFFINE_ROTATION_MATRIX) = cosine; *(s32 *)(entry + 0x30) = sine; *(s32 *)(entry + 0x34) = -sine; *(s32 *)(entry + 0x38) = cosine;
+        }
+        if (scaleDirty || rotationDirty) func_02000c04(entry + SPRITE_AFFINE_SCALE_MATRIX, entry + SPRITE_AFFINE_ROTATION_MATRIX, entry);
+        *(s32 *)(entry + SPRITE_AFFINE_SCALE_DIRTY) = clear; *(s32 *)(entry + SPRITE_AFFINE_ROTATION_DIRTY) = clear;
+        *(u16 *)(entry + SPRITE_AFFINE_INDEX) = func_02118178(data_021610a4, entry);
+        entry = next;
+    }
 }
 
 extern void linked_list_remove(void *, void *);
