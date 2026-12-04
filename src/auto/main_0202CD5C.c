@@ -413,33 +413,34 @@ void func_0202d998(void *gridState, void *unitPlacement, u16 cell) {
 }
 
 extern void func_0202d998(void *, void *, u16);
-void func_0202dacc(void *arg0, u8 *arg1, u16 arg2, s32 *arg3) {
-    s32 col;
+/* Search adjacent grid cells until the unit is placed, visiting each cell once. */
+void func_0202dacc(void *gridState, u8 *unitPlacement, u16 cell, s32 *visited) {
+    s32 column;
     s32 row;
-    if ((s8)arg1[3] == -1) {
+    if ((s8)unitPlacement[BATTLE_GRID_PLACEMENT_STATUS] == -1) {
         return;
     }
-    if (arg2 > 8) {
+    if (cell > 8) {
         return;
     }
-    if (arg3[arg2] != 0) {
+    if (visited[cell] != 0) {
         return;
     }
-    func_0202d998(arg0, arg1, arg2);
-    col = arg2 % 3;
-    arg3[arg2] = 1;
-    if (col < 2) {
-        func_0202dacc(arg0, arg1, arg2 + 1, arg3);
+    func_0202d998(gridState, unitPlacement, cell);
+    column = cell % BATTLE_GRID_WIDTH;
+    visited[cell] = 1;
+    if (column < 2) {
+        func_0202dacc(gridState, unitPlacement, cell + 1, visited);
     }
-    if (col > 0) {
-        func_0202dacc(arg0, arg1, arg2 - 1, arg3);
+    if (column > 0) {
+        func_0202dacc(gridState, unitPlacement, cell - 1, visited);
     }
-    row = arg2 / 3;
+    row = cell / BATTLE_GRID_WIDTH;
     if (row > 0) {
-        func_0202dacc(arg0, arg1, arg2 - 3, arg3);
+        func_0202dacc(gridState, unitPlacement, cell - 3, visited);
     }
     if (row < 2) {
-        func_0202dacc(arg0, arg1, arg2 + 3, arg3);
+        func_0202dacc(gridState, unitPlacement, cell + 3, visited);
     }
 }
 
