@@ -163,56 +163,57 @@ void func_0213905c(u8 *arg0) {
 }
 
 extern void func_02013878(void *, s32, u32);
-void func_021390fc(u8 *arg0) {
-    s32 i;
-    *(u32 *)(arg0 + 0x8) = 0;
-    *(u32 *)(arg0 + 0xc) = 0;
-    *(u32 *)(arg0 + 0x10) = 0;
-    *(u32 *)(arg0 + 0x14) = 0;
-    for (i = 0; i < 2; i++) {
-        u8 *p;
-        *(u32 *)(arg0 + i * 4) = 0;
-        p = arg0 + 0x18 + i * 0xc;
-        p[0] = 0;
-        p[1] = 0;
-        p[2] = 0;
-        p[3] = 0;
-        p[4] = 0;
-        p[5] = 0;
-        p[6] = 0;
-        p[7] = 0;
-        p[8] = 0;
-        p[9] = 0;
-        p[10] = 0;
-        p[11] = 0;
+/* Reset the ACSSND playback state, two playback records, and default timing values. */
+void func_021390fc(u8 *soundState) {
+    s32 slot;
+    *(u32 *)(soundState + 0x8) = 0;
+    *(u32 *)(soundState + 0xc) = 0;
+    *(u32 *)(soundState + 0x10) = 0;
+    *(u32 *)(soundState + 0x14) = 0;
+    for (slot = 0; slot < 2; slot++) {
+        u8 *playbackRecord;
+        *(u32 *)(soundState + slot * 4) = 0;
+        playbackRecord = soundState + 0x18 + slot * 0xc;
+        playbackRecord[0] = 0;
+        playbackRecord[1] = 0;
+        playbackRecord[2] = 0;
+        playbackRecord[3] = 0;
+        playbackRecord[4] = 0;
+        playbackRecord[5] = 0;
+        playbackRecord[6] = 0;
+        playbackRecord[7] = 0;
+        playbackRecord[8] = 0;
+        playbackRecord[9] = 0;
+        playbackRecord[10] = 0;
+        playbackRecord[11] = 0;
     }
-    func_02013878(arg0 + 0x30, 0, 0x28);
-    *(u32 *)(arg0 + 0x58) = 0;
-    *(u32 *)(arg0 + 0x5c) = 0;
-    *(u32 *)(arg0 + 0x60) = 0;
-    *(u32 *)(arg0 + 0x64) = 0;
-    *(u32 *)(arg0 + 0x68) = 0;
-    *(u32 *)(arg0 + 0x6c) = 0;
-    *(u32 *)(arg0 + 0x70) = 0;
-    *(u32 *)(arg0 + 0x74) = 0;
-    *(u32 *)(arg0 + 0x78) = 0;
-    *(u32 *)(arg0 + 0x7c) = 0;
-    func_02013878(arg0 + 0x80, 0, 0x28);
-    *(u32 *)(arg0 + 0xa8) = 0;
-    *(u8 *)(arg0 + 0xac) = 0;
-    *(u32 *)(arg0 + 0xb0) = 0x1e;
-    *(u32 *)(arg0 + 0xb4) = 0;
-    *(u32 *)(arg0 + 0xb8) = 0;
-    *(u32 *)(arg0 + 0xbc) = 0;
-    *(u32 *)(arg0 + 0xc0) = 0x3c;
-    *(u32 *)(arg0 + 0xc4) = 0;
-    *(u32 *)(arg0 + 0xc8) = 0;
-    *(u32 *)(arg0 + 0xcc) = 0;
-    *(u32 *)(arg0 + 0xd0) = 0;
-    *(u32 *)(arg0 + 0xe0) = 0;
-    *(u32 *)(arg0 + 0xd4) = 0;
-    *(u32 *)(arg0 + 0xd8) = 0;
-    *(u32 *)(arg0 + 0xdc) = 0;
+    func_02013878(soundState + 0x30, 0, 0x28);
+    *(u32 *)(soundState + 0x58) = 0;
+    *(u32 *)(soundState + 0x5c) = 0;
+    *(u32 *)(soundState + 0x60) = 0;
+    *(u32 *)(soundState + 0x64) = 0;
+    *(u32 *)(soundState + 0x68) = 0;
+    *(u32 *)(soundState + 0x6c) = 0;
+    *(u32 *)(soundState + 0x70) = 0;
+    *(u32 *)(soundState + 0x74) = 0;
+    *(u32 *)(soundState + 0x78) = 0;
+    *(u32 *)(soundState + 0x7c) = 0;
+    func_02013878(soundState + 0x80, 0, 0x28);
+    *(u32 *)(soundState + 0xa8) = 0;
+    *(u8 *)(soundState + 0xac) = 0;
+    *(u32 *)(soundState + 0xb0) = 0x1e;
+    *(u32 *)(soundState + 0xb4) = 0;
+    *(u32 *)(soundState + 0xb8) = 0;
+    *(u32 *)(soundState + 0xbc) = 0;
+    *(u32 *)(soundState + 0xc0) = 0x3c;
+    *(u32 *)(soundState + 0xc4) = 0;
+    *(u32 *)(soundState + 0xc8) = 0;
+    *(u32 *)(soundState + 0xcc) = 0;
+    *(u32 *)(soundState + 0xd0) = 0;
+    *(u32 *)(soundState + 0xe0) = 0;
+    *(u32 *)(soundState + 0xd4) = 0;
+    *(u32 *)(soundState + 0xd8) = 0;
+    *(u32 *)(soundState + 0xdc) = 0;
 }
 
 /* Start an ACSSND sound command, coordinating the current and previous sound slots. */
