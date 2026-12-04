@@ -250,32 +250,33 @@ void *func_02115b10(void *, void *, s32);
 s32 func_02115910(void *,u32,void *,s32,void **);
 s32 func_02115f20(s32,void *,u16,s32,s32);
 void func_0200a178(void *,s32,void *);
-s32 func_021157d0(u16 id, u32 flags, void *arg2, s32 arg3, void *out) {
- u8 *entry;
- Entry021157d0 *p;
- void *val;
- s32 i;
- p=(Entry021157d0 *)func_02115048(id);
- if(!p) return 4;
- if(flags&2) {
- val=func_02115b10(p->base,arg2,arg3);
- if(!val) return 8;
- } else val=func_02115264(p->base);
- for(i=0;i<4;i++) {
- void *child;
- s32 result;
- if(p->ids[i]==0xffff) continue;
- entry=func_021150ac((void *)(u32)p->ids[i]);
- if(!entry) return 5;
- result=func_02115910((void *)(u32)p->ids[i],flags,arg2,arg3,&child);
- if(result) return result;
- if(((*(u32 *)entry>>24)&1) && (flags&4)) {
- if(!((s32 (*)(s32,void *,s32,s32,s32))func_02115f20)((s32)child,val,i,(*(volatile u32 *)entry<<8)>>8,(s32)arg2)) return 9;
- }
- if(val && child) func_0200a178(val,i,child);
- }
- if(out) *(void **)out=val;
- return 0;
+/* Resolve a resource group, load its four optional children, and attach them to the base resource. */
+s32 func_021157d0(u16 groupId, u32 loadFlags, void *loadContext, s32 cacheResource, void *outResource) {
+    u8 *childEntry;
+    Entry021157d0 *group;
+    void *resource;
+    s32 childSlot;
+    group=(Entry021157d0 *)func_02115048(groupId);
+    if(!group) return 4;
+    if(loadFlags&RESOURCE_GROUP_LOAD_BASE) {
+        resource=func_02115b10(group->base,loadContext,cacheResource);
+        if(!resource) return 8;
+    } else resource=func_02115264(group->base);
+    for(childSlot=0;childSlot<RESOURCE_GROUP_CHILD_COUNT;childSlot++) {
+        void *childResource;
+        s32 result;
+        if(group->ids[childSlot]==RESOURCE_GROUP_NO_CHILD) continue;
+        childEntry=func_021150ac((void *)(u32)group->ids[childSlot]);
+        if(!childEntry) return 5;
+        result=func_02115910((void *)(u32)group->ids[childSlot],loadFlags,loadContext,cacheResource,&childResource);
+        if(result) return result;
+        if(((*(u32 *)childEntry>>24)&1) && (loadFlags&RESOURCE_GROUP_LOAD_CHILDREN)) {
+            if(!((s32 (*)(s32,void *,s32,s32,s32))func_02115f20)((s32)childResource,resource,childSlot,(*(volatile u32 *)childEntry<<8)>>8,(s32)loadContext)) return 9;
+        }
+        if(resource && childResource) func_0200a178(resource,childSlot,childResource);
+    }
+    if(outResource) *(void **)outResource=resource;
+    return 0;
 }
 
 #pragma opt_peephole off
