@@ -192,30 +192,31 @@ s32 func_02076df4(s8 character, s32 x, s32 y, s32 useAccentColor) {
     return advance;
 }
 
-void func_02076fdc(s32 arg0, s32 arg1) {
-    u16 buf[10];
-    *(volatile u32 *)0x04000480 = 0x4b7f;
-    buf[0] = 1;
-    buf[1] = 0;
-    buf[2] = 0x68;
-    buf[3] = 0x5d;
-    buf[4] = 0xb;
-    buf[5] = arg0;
-    buf[6] = arg1;
-    buf[7] = 0x66;
-    buf[8] = 0x5d;
-    buf[9] = 0xb;
-    func_021098ac(buf);
-    buf[1] = 0;
-    buf[2] = 0x75;
-    buf[3] = 0x7c;
-    buf[4] = 0xb;
-    buf[5] = arg0 + 0x5d;
-    buf[6] = arg1;
-    buf[7] = 0x66;
-    buf[8] = 0x7c;
-    buf[9] = 0xb;
-    func_021098ac(buf);
+/* Draw the two atlas pieces of a special prompt text row at the supplied position. */
+void func_02076fdc(s32 x, s32 y) {
+    u16 quad[10];
+    *(volatile u32 *)QUAD_GX_COLOR = PROMPT_SPECIAL_COLOR;
+    quad[QUAD_DESC_FLAGS] = QUAD_DESC_EXPLICIT_DISPLAY_SIZE;
+    quad[QUAD_DESC_TEXTURE_X] = 0;
+    quad[QUAD_DESC_TEXTURE_Y] = PROMPT_SPECIAL_FIRST_Y;
+    quad[QUAD_DESC_TEXTURE_WIDTH] = PROMPT_SPECIAL_FIRST_WIDTH;
+    quad[QUAD_DESC_TEXTURE_HEIGHT] = PROMPT_SPECIAL_HEIGHT;
+    quad[QUAD_DESC_POSITION_X] = x;
+    quad[QUAD_DESC_POSITION_Y] = y;
+    quad[QUAD_DESC_POSITION_Z] = PROMPT_SPECIAL_Z;
+    quad[QUAD_DESC_DISPLAY_WIDTH] = PROMPT_SPECIAL_FIRST_WIDTH;
+    quad[QUAD_DESC_DISPLAY_HEIGHT] = PROMPT_SPECIAL_HEIGHT;
+    func_021098ac(quad);
+    quad[QUAD_DESC_TEXTURE_X] = 0;
+    quad[QUAD_DESC_TEXTURE_Y] = PROMPT_SPECIAL_SECOND_Y;
+    quad[QUAD_DESC_TEXTURE_WIDTH] = PROMPT_SPECIAL_SECOND_WIDTH;
+    quad[QUAD_DESC_TEXTURE_HEIGHT] = PROMPT_SPECIAL_HEIGHT;
+    quad[QUAD_DESC_POSITION_X] = x + PROMPT_SPECIAL_FIRST_WIDTH;
+    quad[QUAD_DESC_POSITION_Y] = y;
+    quad[QUAD_DESC_POSITION_Z] = PROMPT_SPECIAL_Z;
+    quad[QUAD_DESC_DISPLAY_WIDTH] = PROMPT_SPECIAL_SECOND_WIDTH;
+    quad[QUAD_DESC_DISPLAY_HEIGHT] = PROMPT_SPECIAL_HEIGHT;
+    func_021098ac(quad);
 }
 
 s32 func_0207708c(void *arg0, s32 arg1, s32 arg2) {
