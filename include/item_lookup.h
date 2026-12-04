@@ -9,4 +9,9 @@ enum ItemCategoryListOffset {
     ITEM_SMALL_RECORD_NEXT = 0x1c, ITEM_EQUIPMENT_RECORD_NEXT = 0x3c,
     ITEM_COMPACT_RECORD_NEXT = 0x18
 };
+/* CSV payloads store eight halfwords, then eight bytes beginning at +0x19. */
+enum ItemCsvPayloadOffset {
+    ITEM_CSV_PAYLOAD_HALFWORDS = 0,
+    ITEM_CSV_PAYLOAD_BYTES = 0x19
+};
 #endif
