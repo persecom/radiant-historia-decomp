@@ -365,25 +365,25 @@ void func_02114ac4(void) {
 
 /* Stop sound capture, drain alarm messages, and release its hardware reservations. */
 void func_02114b44(void) {
-    UnkStruct_0216c9bc *capture = (UnkStruct_0216c9bc *)data_0216c9bc;
+    SoundCaptureState *capture = (SoundCaptureState *)data_0216c9bc;
     s32 zero = 0;
     s32 hasAlarm;
     s32 commandTag;
-    if (capture->unk_00 == 0) return;
+    if (capture->active == 0) return;
     hasAlarm = 1;
-    if (capture->unk_2c < 0) hasAlarm = zero;
-    func_020095a8(capture->unk_24, capture->unk_28, hasAlarm ? (1u << capture->unk_2c) : 0, 0);
+    if (capture->alarmIndex < 0) hasAlarm = zero;
+    func_020095a8(capture->timerChannelMask, capture->captureUnitMask, hasAlarm ? (1u << capture->alarmIndex) : 0, 0);
     if (hasAlarm) {
         commandTag = func_02009d2c();
         func_02009b24(1);
         func_02009cc0(commandTag);
         while (func_02006a38(data_0216c97c, zero, zero) != 0) {}
     }
-    if (capture->unk_28 != 0) func_02113a00(capture->unk_28);
-    if (capture->unk_20 != 0) func_021139d0((void *)capture->unk_20);
-    if (hasAlarm) func_02113a60(capture->unk_2c);
-    if (capture->unk_04 == 1) func_02009780(0, 0, 0, 0);
-    capture->unk_00 = zero;
+    if (capture->captureUnitMask != 0) func_02113a00(capture->captureUnitMask);
+    if (capture->lockedChannelMask != 0) func_021139d0((void *)capture->lockedChannelMask);
+    if (hasAlarm) func_02113a60(capture->alarmIndex);
+    if (capture->resetOnStop == 1) func_02009780(0, 0, 0, 0);
+    capture->active = zero;
 }
 
 void func_02114c28(void) {
