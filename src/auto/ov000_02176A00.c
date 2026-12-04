@@ -56,26 +56,24 @@ u32 func_ov000_02176aa0(u32 (*arg0)(void *), void *arg1) {
 
 extern u8 func_ov000_021779c4[];
 extern u8 func_ov000_021773c0[];
-u32 func_ov000_02176b40(u32 (*arg0)(void *), void *arg1) {
-    u32 funcs[32];
-    u32 *p;
-    u32 sum;
-
-    funcs[2] = 0;
-    funcs[0] = (u32)(func_ov000_021779c4 + 0x1000) + 0x320;
-    funcs[1] = (u32)(func_ov000_021773c0 + 0x1000) + 0x320;
-
-    sum = 0x30eb87;
-    p = funcs;
+u32 func_ov000_02176b40(u32 (*callback)(void *), void *callbackArg) {
+    /* Run the callback unless the encoded DSProt check sum is divisible by 241. */
+    u32 encodedChecks[DSPROT_CHECK_CAPACITY];
+    u32 *check;
+    u32 checksum;
+    encodedChecks[2] = 0;
+    encodedChecks[0] = (u32)(func_ov000_021779c4 + DSPROT_CHECK_ADDRESS_PAGE) + DSPROT_CHECK_ADDRESS_TAIL;
+    encodedChecks[1] = (u32)(func_ov000_021773c0 + DSPROT_CHECK_ADDRESS_PAGE) + DSPROT_CHECK_ADDRESS_TAIL;
+    checksum = DSPROT_CHECKSUM_SEED;
+    check = encodedChecks;
     do {
-        sum += ((u32 (*)(void))(*p - 0x1320))();
-        p++;
-    } while (*p != 0);
-
-    if (sum % 241 != 0) {
-        sum = arg0(arg1);
+        checksum += ((u32 (*)(void))(*check - DSPROT_CHECK_ADDRESS_BIAS))();
+        check++;
+    } while (*check != 0);
+    if (checksum % DSPROT_CHECK_DIVISOR_A != 0) {
+        checksum = callback(callbackArg);
     }
-    return sum;
+    return checksum;
 }
 
 extern u8 func_ov000_02177a00[];
