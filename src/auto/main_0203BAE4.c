@@ -184,34 +184,34 @@ if (func_0210e848(p, arg0 + 8) == 0) return 0;
 return 1;
 }
 
-s32 func_0203bfdc(u8 *arg0, s32 arg1, s32 arg2) {
-    char buf[0x64];
-    ResourceHeader size;
-    u32 info;
-    void *src;
-    void *dst;
-    char *p;
-
+s32 func_0203bfdc(u8 *resourceHandles, s32 imageName, s32 paletteName) {
+    /* Decompress and upload a Huffman image, then load its matching palette. */
+    char resourcePath[0x64];
+    ResourceHeader imageHeader;
+    u32 compressedSize;
+    void *compressedImage;
+    void *imagePixels;
+    char *path;
     func_02108ffc();
-    p = buf;
-    func_02005e80(p, data_021462b0, arg1);
-    src = func_02109b14(p, &info);
-    size.size = ((ResourceHeader *)src)->size;
-    dst = func_0210c594(size.size, data_02155c3c);
-    func_02009354(src, dst);
+    path = resourcePath;
+    func_02005e80(path, data_021462b0, imageName);
+    compressedImage = func_02109b14(path, &compressedSize);
+    imageHeader.size = ((ResourceHeader *)compressedImage)->size;
+    imagePixels = func_0210c594(imageHeader.size, data_02155c3c);
+    func_02009354(compressedImage, imagePixels);
     func_021091b4();
-    if (src != NULL) {
-        func_0210c5dc(src);
+    if (compressedImage != NULL) {
+        func_0210c5dc(compressedImage);
     }
-    func_0210e8b4(dst, size.size, buf, arg0);
+    func_0210e8b4(imagePixels, imageHeader.size, resourcePath, resourceHandles);
     func_0210e3dc();
-    if (dst != NULL) {
-        func_0210c5dc(dst);
+    if (imagePixels != NULL) {
+        func_0210c5dc(imagePixels);
     }
     func_021091b4();
-    p = buf;
-    func_02005e80(p, data_021462bc, arg2);
-    if (func_0210e848(p, arg0 + 8) == 0) {
+    path = resourcePath;
+    func_02005e80(path, data_021462bc, paletteName);
+    if (func_0210e848(path, resourceHandles + 8) == 0) {
         return 0;
     }
     func_021091b4();
