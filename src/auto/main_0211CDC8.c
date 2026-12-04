@@ -207,35 +207,36 @@ void func_0211d238(u8 *arg0) {
 }
 
 #pragma scheduling off
-void func_0211d2c4(u8 *arg0, u8 *arg1, u8 *arg2, u16 *arg3) {
-    u16 ofs, key;
-    BOOL flag;
-    u8 *indices;
-    u32 i;
-    key = (u16)*(u32 *)(arg2 + 0x2c);
-    flag = arg3[1] & 1;
-    indices = arg0 + *(u16 *)arg1;
-    key &= ~0xe0000000;
-    ofs = arg3[0];
-    if (!flag) {
-        ofs >>= 1;
-        key >>= 1;
+/* Bind a palette VRAM address to every material listed by the palette descriptor. */
+void func_0211d2c4(u8 *materials, u8 *binding, u8 *textureResource, u16 *paletteInfo) {
+    u16 paletteOffset, paletteKey;
+    BOOL fourColor;
+    u8 *materialIndices;
+    u32 materialIndex;
+    paletteKey = (u16)*(u32 *)(textureResource + TEXTURE_RESOURCE_PALETTE_KEY);
+    fourColor = paletteInfo[PALETTE_INFO_FLAGS_HALFWORD] & PALETTE_INFO_FOUR_COLOR;
+    materialIndices = materials + *(u16 *)binding;
+    paletteKey &= ~0xe0000000;
+    paletteOffset = paletteInfo[PALETTE_INFO_OFFSET_HALFWORD];
+    if (!fourColor) {
+        paletteOffset >>= 1;
+        paletteKey >>= 1;
     }
-    for (i = 0; i < arg1[2]; i++) {
-        u8 *mat;
-        u32 idx = indices[i];
-        if (arg0 != NULL) {
-            u32 *entry = (u32 *)get_res_data_by_idx(arg0 + 4, idx);
+    for (materialIndex = 0; materialIndex < binding[MATERIAL_BINDING_INDEX_COUNT]; materialIndex++) {
+        u8 *material;
+        u32 index = materialIndices[materialIndex];
+        if (materials != NULL) {
+            u32 *entry = (u32 *)get_res_data_by_idx(materials + 4, index);
             if (entry != NULL) {
-                mat = arg0 + *entry;
-                goto got_mat;
+                material = materials + *entry;
+                goto got_material;
             }
         }
-        mat = NULL;
-    got_mat:
-        *(u16 *)(mat + 0x1c) = ofs + key;
+        material = NULL;
+    got_material:
+        *(u16 *)(material + MATERIAL_PALETTE_BASE) = paletteOffset + paletteKey;
     }
-    arg1[3] |= 1;
+    binding[MATERIAL_PALETTE_BINDING_FLAGS] |= MATERIAL_PALETTE_BOUND;
 }
 
 s32 func_0211d3a0(void *modelResource, void *textureResource) {
