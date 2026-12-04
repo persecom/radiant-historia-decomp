@@ -50,20 +50,21 @@ typedef struct {
 } Vtable_0212f038;
 
 extern void func_021383cc(void);
+/* Run SVM server callbacks until shutdown, invoking the startup callback once. */
 void func_0212e764(void) {
-    while (data_02174524[0] == 1) {
+    while (data_02174524[SVM_WORKER_RUNNING] == 1) {
         if (func_02138500() == 0) {
             func_0213807c();
-            if (data_021744d8[9] == 0) {
-                data_021744d8[9] = 1;
+            if (data_021744d8[SVM_STARTUP_CALLBACK_CALLED] == 0) {
+                data_021744d8[SVM_STARTUP_CALLBACK_CALLED] = 1;
                 func_0212eaa4();
             }
             func_0213808c();
             func_02006510(0);
         }
-        data_02174524[0x270 / 4]++;
+        data_02174524[SVM_WORKER_LOOP_COUNT]++;
     }
-    data_02174524[1] = 1;
+    data_02174524[SVM_WORKER_STOPPED] = 1;
 }
 
 void func_0212e7e4(void) {
