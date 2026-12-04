@@ -66,14 +66,15 @@ s32 func_020f46a0(u16 arg0) {
     return func_02107d58(*(u32 *)(gCameraYaw + 4), *(u16 *)(gCameraYaw + 2), *(u16 *)gCameraYaw);
 }
 
-void func_020f46cc(Vec3 *arg0, u32 arg1) {
-    *(u32 *)((u8 *)((u32 *)data_02160c34)[1] + 0x14) = 0;
-    arg1 >>= data_02162834[0];
-    func_02002128(arg0, data_02155984 + 0x20, (u8 *)((u32 *)data_02160c34)[1] + 0x2c);
-    *(s32 *)((u8 *)((u32 *)data_02160c34)[1] + 0x2c) = func_02002080(*(s32 *)((u8 *)((u32 *)data_02160c34)[1] + 0x2c), arg1);
-    *(s32 *)((u8 *)((u32 *)data_02160c34)[1] + 0x30) = func_02002080(*(s32 *)((u8 *)((u32 *)data_02160c34)[1] + 0x30), arg1);
-    *(s32 *)((u8 *)((u32 *)data_02160c34)[1] + 0x34) = func_02002080(*(s32 *)((u8 *)((u32 *)data_02160c34)[1] + 0x34), arg1);
-    *(Vec3 *)((u8 *)((u32 *)data_02160c34)[1] + 0x20) = *arg0;
+void func_020f46cc(Vec3 *target, u32 frames) {
+    /* Set a camera target and divide its displacement into per-frame tracking steps. */
+    *(u32 *)((u8 *)((u32 *)data_02160c34)[1] + CAMERA_MOTION_FIELD_14) = 0;
+    frames >>= data_02162834[0];
+    func_02002128(target, data_02155984 + CAMERA_VIEW_TARGET, (u8 *)((u32 *)data_02160c34)[1] + CAMERA_MOTION_STEP_X);
+    *(s32 *)((u8 *)((u32 *)data_02160c34)[1] + CAMERA_MOTION_STEP_X) = func_02002080(*(s32 *)((u8 *)((u32 *)data_02160c34)[1] + CAMERA_MOTION_STEP_X), frames);
+    *(s32 *)((u8 *)((u32 *)data_02160c34)[1] + CAMERA_MOTION_STEP_Y) = func_02002080(*(s32 *)((u8 *)((u32 *)data_02160c34)[1] + CAMERA_MOTION_STEP_Y), frames);
+    *(s32 *)((u8 *)((u32 *)data_02160c34)[1] + CAMERA_MOTION_STEP_Z) = func_02002080(*(s32 *)((u8 *)((u32 *)data_02160c34)[1] + CAMERA_MOTION_STEP_Z), frames);
+    *(Vec3 *)((u8 *)((u32 *)data_02160c34)[1] + CAMERA_MOTION_TARGET) = *target;
 }
 
 void func_020f4774(Vec3 *target, s32 stepPercent) {
