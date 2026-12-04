@@ -3,6 +3,18 @@
 #ifndef COMMON_H
 #define COMMON_H
 
+/* Transform component offsets in the scene object; angles are unsigned turns. */
+enum SceneTransformOffsets {
+    SCENE_TRANSLATION_X = 0x6c, SCENE_TRANSLATION_Y = 0x70,
+    SCENE_TRANSLATION_Z = 0x74, SCENE_SCALE_X = 0x78,
+    SCENE_SCALE_Y = 0x7c, SCENE_SCALE_Z = 0x80,
+    SCENE_ROTATION_AXIS = 0x84, SCENE_AXIS_ANGLE = 0x90,
+    SCENE_ROTATION_Y = 0x94, SCENE_ROTATION_X = 0x98,
+    SCENE_ROTATION_Z = 0x9c, SCENE_LOCAL_MATRIX = 0xa0,
+    SCENE_ROTATION_MATRIX = 0xd0, SCENE_TRANSFORM_DIRTY = 0xf4,
+    SCENE_ROTATION_DIRTY = 0xf8
+};
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef signed short s16;
