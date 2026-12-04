@@ -536,20 +536,21 @@ done:
     return result;
 }
 
-s32 func_02103b90(void *p, s32 arg1, s32 arg2) {
-s32 r;
-func_0210950c();
-if (arg2 == 0) return -4;
-do {
-if (arg1 == 1) func_021093f0(p);
-r = func_02092a40(p, 0);
-if (r != 0) {
-if (arg1 == 0) func_021093f0(p);
-if (func_020123f0(arg2, r) == 0)
-return (u16)func_02092994(p, 0);
-}
-} while (func_02109444(p) != 0);
-return -2;
+/* Find a key in either leading CSV column and return the following 16-bit value. */
+s32 func_02103b90(void *csv, s32 keyColumn, s32 key) {
+    s32 field;
+    func_0210950c();
+    if (key == 0) return -4;
+    do {
+        if (keyColumn == 1) func_021093f0(csv);
+        field = func_02092a40(csv, 0);
+        if (field != 0) {
+            if (keyColumn == 0) func_021093f0(csv);
+            if (func_020123f0(key, field) == 0)
+                return (u16)func_02092994(csv, 0);
+        }
+    } while (func_02109444(csv) != 0);
+    return -2;
 }
 
 s32 func_02103c2c(s32 arg0, s32 arg1, void *arg2) {
