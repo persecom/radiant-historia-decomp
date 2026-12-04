@@ -407,20 +407,21 @@ void func_020e9eb0(void) {
     func_0210dbd0(data_02160a80 + 0x28);
 }
 
+/* Destroy all managed field sprites, unregister both callbacks, and free the sprite manager. */
 void func_020e9f44(void) {
     if (data_02160a80 == NULL) {
         return;
     }
-    while (*(void **)(data_02160a80 + 0x48) != NULL) {
-        linked_list_remove(data_02160a80 + 0x48, *(void **)(data_02160a80 + 0x48));
+    while (*(void **)(data_02160a80 + FIELD_SPRITE_MANAGER_INSTANCE_LOOKUP) != NULL) {
+        linked_list_remove(data_02160a80 + FIELD_SPRITE_MANAGER_INSTANCE_LOOKUP, *(void **)(data_02160a80 + FIELD_SPRITE_MANAGER_INSTANCE_LOOKUP));
     }
-    while (*(void **)(data_02160a80 + 0x3c) != NULL) {
-        void **node = *(void ***)(data_02160a80 + 0x3c);
-        linked_list_remove(data_02160a80 + 0x3c, node);
-        func_020ea164(node);
+    while (*(void **)(data_02160a80 + FIELD_SPRITE_MANAGER_SPRITES) != NULL) {
+        void **sprite = *(void ***)(data_02160a80 + FIELD_SPRITE_MANAGER_SPRITES);
+        linked_list_remove(data_02160a80 + FIELD_SPRITE_MANAGER_SPRITES, sprite);
+        func_020ea164(sprite);
     }
-    func_0210dba0(data_02160a80 + 0x14);
-    func_0210dbe8(data_02160a80 + 0x28);
+    func_0210dba0(data_02160a80 + FIELD_SPRITE_MANAGER_UPDATE_TASK);
+    func_0210dbe8(data_02160a80 + FIELD_SPRITE_MANAGER_SECONDARY_TASK);
     if (data_02160a80 != NULL) {
         func_0210c5dc(data_02160a80);
         data_02160a80 = NULL;
