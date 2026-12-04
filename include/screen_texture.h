@@ -37,4 +37,11 @@ enum ScreenTextureResourceLayout {
 typedef struct FieldHudTextureConfigs {
     ScreenTextureConfig entries[2];
 } FieldHudTextureConfigs;
+/* NCLR loading keeps the allocation, palette data and optional compression table. */
+enum ScreenPaletteResourceLayout {
+    SCREEN_PALETTE_FILE = 0,
+    SCREEN_PALETTE_DATA = 0x14,
+    SCREEN_PALETTE_COMPRESSION = 0x1c,
+    SCREEN_PALETTE_PATH_CAPACITY = 0x100
+};
 #endif
