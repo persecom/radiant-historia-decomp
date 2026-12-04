@@ -1,5 +1,6 @@
 /* 26 functions from 0x020A7598 to 0x020A84B8 (main), found by ds-decomp. */
 #include "common.h"
+#include "scene_callbacks.h"
 extern s32 data_02162868;
 extern u8 *data_02160204;
 extern void func_02108e54(s32);
@@ -205,33 +206,34 @@ s32 func_020a80dc(void) {
     return 0x27;
 }
 
-void func_020a81a8(void){
-s32 one;
-if(data_02160140)return;
-func_020a2c20();
-func_0210f6d4();
-one=1;
-data_02162858[0]=(u32)func_020a7fe8;
-data_02162854=(u32)func_020a7fe8;
-func_02120524(one);
-func_020a31c8(18);
-data_02160140=func_0210c594(0x54,data_02155c3c);
-*(u32 *)data_02160140=(u32)func_020a83a8;
-*(u32 *)(data_02160140+4)=1011;
-func_0210d9e4(data_02160140);
-*(u32 *)(data_02160140+0x14)=(u32)func_020a83c4;
-*(u32 *)(data_02160140+0x18)=1000;
-func_0210db70(data_02160140+0x14);
-*(u32 *)(data_02160140+0x28)=(u32)func_020a83e4;
-*(u32 *)(data_02160140+0x2c)=1000;
-func_0210dbd0(data_02160140+0x28);
-*(void **)(data_02160140+0x3c)=func_020c3ca8();
-*(void **)(data_02160140+0x40)=func_020c3c78();
-func_020c3738(*(void **)(data_02160140+0x3c));
-data_02162830=30;
-data_02162834[0]=one;
-data_0216281c=2;
-data_02162820[0]=2;
-data_0216bf84=0;
+/* Allocate the scene's rendering state and register its update and draw callbacks. */
+void func_020a81a8(void) {
+    s32 enabled;
+    if (data_02160140) return;
+    func_020a2c20();
+    func_0210f6d4();
+    enabled = 1;
+    data_02162858[0] = (u32)func_020a7fe8;
+    data_02162854 = (u32)func_020a7fe8;
+    func_02120524(enabled);
+    func_020a31c8(18);
+    data_02160140 = func_0210c594(0x54, data_02155c3c);
+    *(u32 *)data_02160140 = (u32)func_020a83a8;
+    *(u32 *)(data_02160140 + SCENE_CALLBACK_PRIORITY) = SCENE_UPDATE_PRIORITY_1011;
+    func_0210d9e4(data_02160140);
+    *(u32 *)(data_02160140 + SCENE_DRAW_CALLBACK_A) = (u32)func_020a83c4;
+    *(u32 *)(data_02160140 + SCENE_DRAW_CALLBACK_A + SCENE_CALLBACK_PRIORITY) = SCENE_DRAW_PRIORITY;
+    func_0210db70(data_02160140 + SCENE_DRAW_CALLBACK_A);
+    *(u32 *)(data_02160140 + SCENE_DRAW_CALLBACK_B) = (u32)func_020a83e4;
+    *(u32 *)(data_02160140 + SCENE_DRAW_CALLBACK_B + SCENE_CALLBACK_PRIORITY) = SCENE_DRAW_PRIORITY;
+    func_0210dbd0(data_02160140 + SCENE_DRAW_CALLBACK_B);
+    *(void **)(data_02160140 + SCENE_RENDER_LIST) = func_020c3ca8();
+    *(void **)(data_02160140 + SCENE_RENDER_STATE) = func_020c3c78();
+    func_020c3738(*(void **)(data_02160140 + SCENE_RENDER_LIST));
+    data_02162830 = 30;
+    data_02162834[0] = enabled;
+    data_0216281c = 2;
+    data_02162820[0] = 2;
+    data_0216bf84 = 0;
 }
 
