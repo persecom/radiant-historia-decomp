@@ -133,17 +133,18 @@ void *func_02112688(u8 *arg0) {
     return *(void **)(arg0 + 0x90);
 }
 
-s32 func_02112690(u8 *arg0) {
-    u8 *obj;
-    func_02110b94(arg0);
-    *(void **)(arg0 + 0x4c) = (void *)func_02112724;
-    *(void **)(arg0 + 0x50) = (void *)func_021127fc;
-    obj = ui_child_list_get(*(void **)(arg0 + 0x30), 0);
-    *(u16 *)(obj + 0x3e) = 0xc8;
-    obj = ui_child_list_get(*(void **)(arg0 + 0x30), 3);
-    *(u16 *)(obj + 0x3e) = 0xc8;
-    obj = ui_child_list_get(*(void **)(arg0 + 0x30), 2);
-    ((void (*)(u8 *, s32))(*(void **)(obj + 0x10)))(obj, 0x14);
+/* Initialize a value row, install its callbacks, widen its frames, and position its label. */
+s32 func_02112690(u8 *row) {
+    u8 *widget;
+    func_02110b94(row);
+    *(void **)(row + UI_SCREEN_REFRESH_CALLBACK) = (void *)func_02112724;
+    *(void **)(row + UI_SCREEN_SECONDARY_CALLBACK) = (void *)func_021127fc;
+    widget = ui_child_list_get(*(void **)(row + UI_SCREEN_CHILDREN), UI_VALUE_ROW_FRAME_FIRST);
+    *(u16 *)(widget + UI_VALUE_ROW_WIDGET_WIDTH) = UI_VALUE_ROW_FRAME_WIDTH;
+    widget = ui_child_list_get(*(void **)(row + UI_SCREEN_CHILDREN), UI_VALUE_ROW_FRAME_SECOND);
+    *(u16 *)(widget + UI_VALUE_ROW_WIDGET_WIDTH) = UI_VALUE_ROW_FRAME_WIDTH;
+    widget = ui_child_list_get(*(void **)(row + UI_SCREEN_CHILDREN), UI_VALUE_ROW_LABEL);
+    ((void (*)(u8 *, s32))(*(void **)(widget + UI_CHILD_SET_X)))(widget, UI_VALUE_ROW_LABEL_X);
     return 0;
 }
 
