@@ -1641,6 +1641,18 @@ enum BattleStatusDisplayLayout {
     BATTLE_STATUS_OVERLAY_ENEMY_BASE = 0x135
 };
 
+/* Timed status list nodes retain their successor while expiration removes them. */
+enum BattleStatusTimerLayout {
+    BATTLE_SCENE_ACTORS_70 = 0x70,
+    BATTLE_ACTOR_NEXT_70 = 0x13c,
+    BATTLE_UNIT_STATUS_ENABLED = 0x70,
+    BATTLE_STATUS_LIST_HEAD = 4,
+    BATTLE_STATUS_TURNS = 0xa,
+    BATTLE_STATUS_TIMER_FLAGS = 0xe,
+    BATTLE_STATUS_NEXT = 0x14,
+    BATTLE_STATUS_TIMER_PAUSED = 1
+};
+
 enum BattleStatusId {
     BATTLE_STATUS_REGENERATE_HP = 0x98,
     BATTLE_STATUS_REGENERATE_MP = 0x99
