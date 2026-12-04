@@ -1467,6 +1467,10 @@ typedef struct SoundStreamBufferState {
     u8 channels[16];
 } SoundStreamBufferState;
 enum SoundStreamLayout {
+    /* Stop and restart callbacks embedded in the PCM stream's two task nodes. */
+    SOUND_PCM_STREAM_STOP_CALLBACK = 8, SOUND_PCM_STREAM_STOP_CONTEXT = 0xc,
+    SOUND_PCM_STREAM_RESTART_CALLBACK = 0x18, SOUND_PCM_STREAM_RESTART_CONTEXT = 0x1c,
+    SOUND_PCM_STREAM_SETUP = 1, SOUND_PCM_STREAM_PLAYING = 2,
     SOUND_STREAM_FORMAT = 0x28, SOUND_STREAM_FLAGS = 0x2c,
     SOUND_STREAM_CHANNEL_BYTES = 0x30, SOUND_STREAM_BLOCK_COUNT = 0x34,
     SOUND_STREAM_CALLBACK = 0x38, SOUND_STREAM_CALLBACK_ARG = 0x3c,
