@@ -225,48 +225,49 @@ extern s32 func_02126804(s32 *);
 extern s32 func_02126c88(s8 *);
 extern void func_021267c0(void *, u8);
 extern void func_02126d40(u8 *);
-void func_021265dc(void *arg0) {
- s32 i;
- s32 found=0;
- for (i=0;i<4;i++) {
-  void *obj = (*(void ***)arg0)[i];
-  if (obj && func_02138ae8(obj) && func_02138d60(obj)==2) {
-   switch(((s32 (*)(void *))func_02138c54)(obj)) {
+/* Fade attenuation in for active qualifying players, and restore it when they stop. */
+void func_021265dc(void *controller) {
+ s32 playerIndex;
+ s32 needsAttenuation=0;
+ for (playerIndex=0;playerIndex<ACSV_AUTO_FADE_PLAYER_COUNT;playerIndex++) {
+  void *player = (*(void ***)controller)[playerIndex];
+  if (player && func_02138ae8(player) && func_02138d60(player)==2) {
+   switch(((s32 (*)(void *))func_02138c54)(player)) {
    case 0: break;
-   case 1: case 2: if (func_02138c1c(obj)==0) found=1; break;
+   case 1: case 2: if (func_02138c1c(player)==0) needsAttenuation=1; break;
    case 3: case 4: break;
    }
   }
  }
- switch(*(s8 *)((u8 *)arg0+0x50)) {
+ switch(*(s8 *)((u8 *)controller+ACSV_AUTO_FADE_STATE_OFFSET)) {
  case 0:
-  if (found==1) {
-   func_02126cb0(((void **)arg0)[1],-((s32 *)arg0)[0x17],((s32 *)arg0)[0x15],0,0);
-   func_021267c0(arg0,1);
+  if (needsAttenuation==1) {
+   func_02126cb0(((void **)controller)[ACSV_AUTO_FADE_TWEEN_WORD],-((s32 *)controller)[ACSV_AUTO_FADE_DEPTH_WORD],((s32 *)controller)[ACSV_AUTO_FADE_DOWN_TIME_WORD],0,0);
+   func_021267c0(controller,1);
   }
   break;
  case 1:
-  if (found==0) {
-   s32 n=func_021267c8(arg0);
-   func_02126cb0(((void **)arg0)[1],0,n,0,0);
-   func_021267c0(arg0,3);
-  } else if (func_02126c88(((void **)arg0)[1])==0) func_021267c0(arg0,2);
+  if (needsAttenuation==0) {
+   s32 remainingFrames=func_021267c8(controller);
+   func_02126cb0(((void **)controller)[ACSV_AUTO_FADE_TWEEN_WORD],0,remainingFrames,0,0);
+   func_021267c0(controller,3);
+  } else if (func_02126c88(((void **)controller)[ACSV_AUTO_FADE_TWEEN_WORD])==0) func_021267c0(controller,2);
   break;
  case 2:
-  if (found==0) {
-   func_02126cb0(((void **)arg0)[1],0,((s32 *)arg0)[0x16],0,0);
-   func_021267c0(arg0,3);
+  if (needsAttenuation==0) {
+   func_02126cb0(((void **)controller)[ACSV_AUTO_FADE_TWEEN_WORD],0,((s32 *)controller)[ACSV_AUTO_FADE_UP_TIME_WORD],0,0);
+   func_021267c0(controller,3);
   }
   break;
  case 3:
-  if (found==1) {
-   s32 n=func_02126804(arg0);
-   func_02126cb0(((void **)arg0)[1],-((s32 *)arg0)[0x17],n,0,0);
-   func_021267c0(arg0,1);
-  } else if (func_02126c88(((void **)arg0)[1])==0) func_021267c0(arg0,0);
+  if (needsAttenuation==1) {
+   s32 remainingFrames=func_02126804(controller);
+   func_02126cb0(((void **)controller)[ACSV_AUTO_FADE_TWEEN_WORD],-((s32 *)controller)[ACSV_AUTO_FADE_DEPTH_WORD],remainingFrames,0,0);
+   func_021267c0(controller,1);
+  } else if (func_02126c88(((void **)controller)[ACSV_AUTO_FADE_TWEEN_WORD])==0) func_021267c0(controller,0);
   break;
  }
- func_02126d40(((void **)arg0)[1]);
+ func_02126d40(((void **)controller)[ACSV_AUTO_FADE_TWEEN_WORD]);
 }
 
 void func_02126778(void *arg0) {
