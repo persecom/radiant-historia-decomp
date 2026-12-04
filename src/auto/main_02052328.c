@@ -191,16 +191,20 @@ void func_02052984(u8 val) {
     }
 }
 
-s32 func_020529ac(void *arg0, s32 arg1, s32 arg2) {
-s32 base=func_020ddc8c(arg0,arg2);
-s32 lo=base+0x3ffc;
-if((u32)base<0x3ffc) {if(arg1<lo || arg1>base+0xc004) return 1;}
-else {
-lo%=0x10000;
-if(arg1<lo && arg1>base-0x3ffc) return 1;
-if((u32)base>0xc004) {if(arg1<lo || arg1>base-0x3ffc) return 1;}
-}
-return 0;
+/* Test whether the facing angle points within a quarter turn of the target position. */
+s32 func_020529ac(void *position, s32 facingAngle, s32 targetPosition) {
+    s32 targetAngle = func_020ddc8c(position, targetPosition);
+    s32 rearArcStart = targetAngle + 0x3ffc;
+    if ((u32)targetAngle < 0x3ffc) {
+        if (facingAngle < rearArcStart || facingAngle > targetAngle + 0xc004) return 1;
+    } else {
+        rearArcStart %= 0x10000;
+        if (facingAngle < rearArcStart && facingAngle > targetAngle - 0x3ffc) return 1;
+        if ((u32)targetAngle > 0xc004) {
+            if (facingAngle < rearArcStart || facingAngle > targetAngle - 0x3ffc) return 1;
+        }
+    }
+    return 0;
 }
 
 u32 func_02052a54(void *arg0, s32 arg1) {
