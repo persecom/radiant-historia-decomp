@@ -47,6 +47,8 @@ typedef struct PartySlotRecord {
 } PartySlotRecord;
 enum PartySlotLayout {
     PARTY_SLOT_ACTIVE = 1, PARTY_SLOT_OVERRIDE_ID = 2, PARTY_SLOT_FLAG_04 = 4,
+    PARTY_SLOT_ACTIVATE_PENDING = 8, PARTY_SLOT_DEACTIVATE_PENDING = 0x10,
+    PARTY_SLOT_FRONTLINE_COUNT = 3,
     PARTY_SLOT_CHARACTER_INDEX = 2, PARTY_SLOT_OVERRIDE_CHARACTER_ID = 3
 };
 /* Most recently requested event, retained even when its script cannot be loaded. */
