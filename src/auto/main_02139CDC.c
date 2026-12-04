@@ -155,20 +155,25 @@ extern void func_0203bc34(void *, void *, void *, int, int, int);
 extern void func_020a9610(void *, void *, void *, void *, int, int);
 extern void func_020a98ac(void *);
 extern void func_020a98f4(void *);
-void func_0213a248(int index, int x, int y, int z, void *arg, u8 mode, int a, int b) {
-u32 off = index * 0x50;
-func_020a994c((u8 *)data_021769fc + 0x48 + off);
-if (!arg) return;
-*(int *)(*(u8 **)((u8 *)data_021769fc + off + 0x44) + 0x4c) = (z + 101) << 12;
-*(int *)(*(u8 **)((u8 *)data_021769fc + off + 0x44) + 0x44) = x;
-*(int *)(*(u8 **)((u8 *)data_021769fc + off + 0x44) + 0x48) = y;
-switch(mode) {
-case 2: func_0203bc34(*(void **)((u8 *)data_021769fc+0x40), *(void **)((u8 *)data_021769fc+off+0x44),arg,a,b,2); break;
-case 1: func_0203bc34(*(void **)((u8 *)data_021769fc+0x40), *(void **)((u8 *)data_021769fc+off+0x44),arg,a,b,1); break;
-default:
-func_020a9610((u8 *)data_021769fc+0x7c+off,*(void **)((u8 *)data_021769fc+0x40),arg,*(void **)((u8 *)data_021769fc+off+0x44),0,0);
-func_020a98ac((u8 *)data_021769fc+0x48+off);
-func_020a98f4((u8 *)data_021769fc+0x48+off);
-}
+/* Position a backup-message text line and render it with the requested alignment. */
+void func_0213a248(int lineIndex, int xFx, int yFx, int depth, void *textId, u8 alignment, int textX, int textY) {
+    u32 lineOffset = lineIndex * BACKUP_MESSAGE_LINE_STRIDE;
+    func_020a994c((u8 *)data_021769fc + BACKUP_MESSAGE_LINE_TASK + lineOffset);
+    if (!textId) return;
+    *(int *)(*(u8 **)((u8 *)data_021769fc + lineOffset + BACKUP_MESSAGE_LINE_TEXTURE) + TEXT_RENDERER_Z) = (depth + BACKUP_MESSAGE_DEPTH_BIAS) << 12;
+    *(int *)(*(u8 **)((u8 *)data_021769fc + lineOffset + BACKUP_MESSAGE_LINE_TEXTURE) + TEXT_RENDERER_X) = xFx;
+    *(int *)(*(u8 **)((u8 *)data_021769fc + lineOffset + BACKUP_MESSAGE_LINE_TEXTURE) + TEXT_RENDERER_Y) = yFx;
+    switch (alignment) {
+    case TEXT_ALIGN_RIGHT:
+        func_0203bc34(*(void **)((u8 *)data_021769fc + BACKUP_MESSAGE_TEXT_BANK), *(void **)((u8 *)data_021769fc + lineOffset + BACKUP_MESSAGE_LINE_TEXTURE), textId, textX, textY, TEXT_ALIGN_RIGHT);
+        break;
+    case TEXT_ALIGN_CENTER:
+        func_0203bc34(*(void **)((u8 *)data_021769fc + BACKUP_MESSAGE_TEXT_BANK), *(void **)((u8 *)data_021769fc + lineOffset + BACKUP_MESSAGE_LINE_TEXTURE), textId, textX, textY, TEXT_ALIGN_CENTER);
+        break;
+    default:
+        func_020a9610((u8 *)data_021769fc + BACKUP_MESSAGE_LINE_READER + lineOffset, *(void **)((u8 *)data_021769fc + BACKUP_MESSAGE_TEXT_BANK), textId, *(void **)((u8 *)data_021769fc + lineOffset + BACKUP_MESSAGE_LINE_TEXTURE), 0, 0);
+        func_020a98ac((u8 *)data_021769fc + BACKUP_MESSAGE_LINE_TASK + lineOffset);
+        func_020a98f4((u8 *)data_021769fc + BACKUP_MESSAGE_LINE_TASK + lineOffset);
+    }
 }
 
