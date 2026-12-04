@@ -1,5 +1,6 @@
 /* 23 functions from 0x02075C08 to 0x0207698C (main), found by ds-decomp. */
 #include "common.h"
+#include "touch_row.h"
 extern u8 gSinCosTable[];
 extern u32 func_020764e4(void);
 typedef struct { u32 a, b, c; } Unk_02075c08;
@@ -138,14 +139,15 @@ void func_02076868(void) {
     func_02075fb8(*(s32 *)(credits + CREDITS_FRAME));
 }
 
-u8 func_02076914(unsigned long arg0)
+u8 func_02076914(unsigned long rowIndex)
 {
-  s32 y0;
-  s32 y1;
-  s16 x;
-  s16 new_var;
-  s16 y;
-  if ((*((u16 *) (((u8 *) data_02162908) + 4))) == 0)
+  /* Test whether an enabled, valid touch lies inside the selected row. */
+  s32 rowTop;
+  s32 rowBottom;
+  s16 touchX;
+  s16 sampledY;
+  s16 touchY;
+  if ((*((u16 *) (((u8 *) data_02162908) + TOUCH_SAMPLE_VALID_OFFSET))) == 0)
   {
     return 0;
   }
@@ -153,12 +155,12 @@ u8 func_02076914(unsigned long arg0)
   {
     return 0;
   }
-  y0 = (arg0 * 20) + 0x84;
-  y1 = y1;
-  y1 = (arg0 * 20) + 0x96;
-  new_var = data_02162908[1];
-  x = data_02162908[0];
-  y = new_var;
-  return (u8) ((((x >= 0x8a) && (x <= 0xff)) && (y >= y0)) && (y <= y1));
+  rowTop = (rowIndex * TOUCH_ROW_STRIDE) + TOUCH_ROW_TOP;
+  rowBottom = rowBottom;
+  rowBottom = (rowIndex * TOUCH_ROW_STRIDE) + TOUCH_ROW_BOTTOM;
+  sampledY = data_02162908[1];
+  touchX = data_02162908[0];
+  touchY = sampledY;
+  return (u8) ((((touchX >= TOUCH_ROW_LEFT) && (touchX <= TOUCH_ROW_RIGHT)) && (touchY >= rowTop)) && (touchY <= rowBottom));
 }
 
