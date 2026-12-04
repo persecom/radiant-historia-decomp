@@ -126,14 +126,15 @@ void func_0203bcf8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
     func_0203bd68(local, arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7);
 }
 
-void func_0203bd68(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8) {
-    u32 local[13] = { 0 };
-    func_020a9610(arg0, arg1, arg3, arg2, 0, 0);
-    func_020a9830(local, arg0, arg6, arg7, arg4, arg5);
-    local[7] = arg8;
-    func_020a98ac(local);
-    func_020a98f4(local);
-    func_020a98a0(local);
+/* Print a message to completion using a temporary registered text printer. */
+void func_0203bd68(u8 *textState, s32 messageArchive, s32 renderer, s32 messageId, s32 x, s32 y, s32 option0, s32 option1, s32 lineHeight) {
+    u32 printer[13] = { 0 };
+    func_020a9610(textState, messageArchive, messageId, renderer, 0, 0);
+    func_020a9830(printer, textState, option0, option1, x, y);
+    printer[7] = lineHeight;
+    func_020a98ac(printer);
+    func_020a98f4(printer);
+    func_020a98a0(printer);
 }
 
 void *func_0203be10(s32 arg0) {
