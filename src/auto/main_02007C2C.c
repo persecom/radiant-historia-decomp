@@ -87,37 +87,38 @@ void func_02007d18(void) {
     *(u32 *)(data_0215d144 + 4) = 0;
 }
 
-void func_02007d58(u8 *arg0) {
-    u8 *cur = *(u8 **)(data_0215d144 + 0xc);
-    u8 *prev;
-    u32 key;
-    u32 curkey;
-    if (cur != NULL) {
-        key = *(u32 *)(arg0 + 0xc);
+void func_02007d58(u8 *alarm) {
+    /* Insert stably by frame then scanline, rearming the interrupt for a new head. */
+    u8 *current = *(u8 **)(data_0215d144 + VALARM_QUEUE_HEAD);
+    u8 *previous;
+    u32 frame;
+    u32 currentFrame;
+    if (current != NULL) {
+        frame = *(u32 *)(alarm + VALARM_FRAME);
         while (1) {
-            curkey = *(u32 *)(cur + 0xc);
-            if (curkey < key) goto next;
-            if (curkey != key) goto insert;
-            if (*(s16 *)(cur + 0x10) <= *(s16 *)(arg0 + 0x10)) goto next;
+            currentFrame = *(u32 *)(current + VALARM_FRAME);
+            if (currentFrame < frame) goto next;
+            if (currentFrame != frame) goto insert;
+            if (*(s16 *)(current + VALARM_SCANLINE) <= *(s16 *)(alarm + VALARM_SCANLINE)) goto next;
 insert:
-            prev = *(u8 **)(cur + 0x14);
-            *(u8 **)(arg0 + 0x14) = prev;
-            *(u8 **)(arg0 + 0x18) = cur;
-            *(u8 **)(cur + 0x14) = arg0;
-            if (prev != NULL) {
-                *(u8 **)(prev + 0x18) = arg0;
+            previous = *(u8 **)(current + VALARM_PREVIOUS);
+            *(u8 **)(alarm + VALARM_PREVIOUS) = previous;
+            *(u8 **)(alarm + VALARM_NEXT) = current;
+            *(u8 **)(current + VALARM_PREVIOUS) = alarm;
+            if (previous != NULL) {
+                *(u8 **)(previous + VALARM_NEXT) = alarm;
                 return;
             }
-            *(u8 **)(data_0215d144 + 0xc) = arg0;
+            *(u8 **)(data_0215d144 + VALARM_QUEUE_HEAD) = alarm;
             func_02007ee4();
             return;
 next:
-            cur = *(u8 **)(cur + 0x18);
-            if (cur == NULL) goto append;
+            current = *(u8 **)(current + VALARM_NEXT);
+            if (current == NULL) goto append;
         }
     } else {
 append:
-        func_02007dd4(arg0);
+        func_02007dd4(alarm);
     }
 }
 
