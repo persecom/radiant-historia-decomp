@@ -36,4 +36,9 @@ typedef struct AdxDecoderCreateConfig {
     u32 unk_20;
     u32 unk_24;
 } AdxDecoderCreateConfig;
+/* ACSSVR owns four ACSSND objects, each constructed in 0xe4 caller-owned bytes. */
+enum AcsSoundServerConstant {
+    ACS_SOUND_SERVER_SLOTS = 4,
+    ACS_SOUND_OBJECT_BYTES = 0xe4
+};
 #endif
