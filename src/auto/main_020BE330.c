@@ -373,43 +373,44 @@ void func_020bedb4(u8 *arg0, s32 arg1, u16 arg2, u16 arg3, s32 arg4, s32 arg5) {
 }
 
 #pragma optimization_level 3
-s32 func_020bedf8(u8 *p) {
-    s32 x = *(s16 *)(p + 0x10) << 12;
-    s32 y = *(s16 *)(p + 0x12) << 12;
-    s32 dx = 0, dy = 0;
-    s32 count = (*(s32 *)(p + 0x14))++;
-    s32 rx, ry, sx, sy;
-    if (count < 0) return 1;
-    if (count == *(s32 *)(p + 0x18)) { func_020beda0(p); return 0; }
-    x >>= 12; y >>= 12;
-    if (x > 0) {
-        u16 value;
+/* Advance timed camera shake, randomizing its offsets until the duration expires. */
+s32 func_020bedf8(u8 *shake) {
+    s32 amplitudeX = *(s16 *)(shake + TIMED_SHAKE_AMPLITUDE_X) << 12;
+    s32 amplitudeY = *(s16 *)(shake + TIMED_SHAKE_AMPLITUDE_Y) << 12;
+    s32 magnitudeX = 0, magnitudeY = 0;
+    s32 frame = (*(s32 *)(shake + TIMED_SHAKE_FRAME))++;
+    s32 randomSignX, randomSignY, previousSignX, previousSignY;
+    if (frame < 0) return 1;
+    if (frame == *(s32 *)(shake + TIMED_SHAKE_DURATION)) { func_020beda0(shake); return 0; }
+    amplitudeX >>= 12; amplitudeY >>= 12;
+    if (amplitudeX > 0) {
+        u16 randomValue;
         gLcgState[0] = gLcgState[1] * gLcgState[0] + gLcgState[2];
-        if ((u16)x == 0) value = gLcgState[0] >> 16;
-        else value = ((gLcgState[0] >> 16) * (u16)x) >> 16;
-        dx = value + (x >> 1);
+        if ((u16)amplitudeX == 0) randomValue = gLcgState[0] >> 16;
+        else randomValue = ((gLcgState[0] >> 16) * (u16)amplitudeX) >> 16;
+        magnitudeX = randomValue + (amplitudeX >> 1);
     }
-    if (y > 0) {
-        u16 value;
+    if (amplitudeY > 0) {
+        u16 randomValue;
         gLcgState[0] = gLcgState[1] * gLcgState[0] + gLcgState[2];
-        if ((u16)y == 0) value = gLcgState[0] >> 16;
-        else value = ((gLcgState[0] >> 16) * (u16)y) >> 16;
-        dy = value + (y >> 1);
+        if ((u16)amplitudeY == 0) randomValue = gLcgState[0] >> 16;
+        else randomValue = ((gLcgState[0] >> 16) * (u16)amplitudeY) >> 16;
+        magnitudeY = randomValue + (amplitudeY >> 1);
     }
-    rx = RandomRange_bedf8(1) * 2 - 1;
-    ry = RandomRange_bedf8(1) * 2 - 1;
-    sx = *(s16 *)(p + 0xc) > 0 ? 1 : -1;
-    sy = *(s16 *)(p + 0xe) > 0 ? 1 : -1;
-    if (*(s16 *)(p + 0xc) == 0 && *(s16 *)(p + 0xe) == 0) {
-        *(s16 *)(p + 0xc) = dx * rx; *(s16 *)(p + 0xe) = dy * ry;
-    } else if (*(s16 *)(p + 0xc) == 0) {
-        *(s16 *)(p + 0xc) = dx * rx; *(s16 *)(p + 0xe) = dy * sy;
-    } else if (*(s16 *)(p + 0xe) == 0) {
-        *(s16 *)(p + 0xc) = dx * sx; *(s16 *)(p + 0xe) = dy * ry;
+    randomSignX = RandomRange_bedf8(1) * 2 - 1;
+    randomSignY = RandomRange_bedf8(1) * 2 - 1;
+    previousSignX = *(s16 *)(shake + TIMED_SHAKE_OFFSET_X) > 0 ? 1 : -1;
+    previousSignY = *(s16 *)(shake + TIMED_SHAKE_OFFSET_Y) > 0 ? 1 : -1;
+    if (*(s16 *)(shake + TIMED_SHAKE_OFFSET_X) == 0 && *(s16 *)(shake + TIMED_SHAKE_OFFSET_Y) == 0) {
+        *(s16 *)(shake + TIMED_SHAKE_OFFSET_X) = magnitudeX * randomSignX; *(s16 *)(shake + TIMED_SHAKE_OFFSET_Y) = magnitudeY * randomSignY;
+    } else if (*(s16 *)(shake + TIMED_SHAKE_OFFSET_X) == 0) {
+        *(s16 *)(shake + TIMED_SHAKE_OFFSET_X) = magnitudeX * randomSignX; *(s16 *)(shake + TIMED_SHAKE_OFFSET_Y) = magnitudeY * previousSignY;
+    } else if (*(s16 *)(shake + TIMED_SHAKE_OFFSET_Y) == 0) {
+        *(s16 *)(shake + TIMED_SHAKE_OFFSET_X) = magnitudeX * previousSignX; *(s16 *)(shake + TIMED_SHAKE_OFFSET_Y) = magnitudeY * randomSignY;
     } else if (RandomRange_bedf8(1) == 0) {
-        *(s16 *)(p + 0xc) = dx * rx; *(s16 *)(p + 0xe) = dy * sy;
+        *(s16 *)(shake + TIMED_SHAKE_OFFSET_X) = magnitudeX * randomSignX; *(s16 *)(shake + TIMED_SHAKE_OFFSET_Y) = magnitudeY * previousSignY;
     } else {
-        *(s16 *)(p + 0xc) = dx * sx; *(s16 *)(p + 0xe) = dy * ry;
+        *(s16 *)(shake + TIMED_SHAKE_OFFSET_X) = magnitudeX * previousSignX; *(s16 *)(shake + TIMED_SHAKE_OFFSET_Y) = magnitudeY * randomSignY;
     }
     return 1;
 }
