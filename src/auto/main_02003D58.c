@@ -341,33 +341,34 @@ void func_020047d4(void) {
     data_0215cd40[4] = 0;
 }
 
-void func_02004810(u32 arg0) {
-    if (arg0 & 0x1) {
-        *(volatile u8 *)0x04000240 = 0x80;
+/* Map each selected VRAM bank into the LCDC address space. */
+void func_02004810(u32 bankMask) {
+    if (bankMask & VRAM_BANK_A) {
+        *(volatile u8 *)VRAM_CONTROL_A = VRAM_ENABLED_LCDC;
     }
-    if (arg0 & 0x2) {
-        *(volatile u8 *)0x04000241 = 0x80;
+    if (bankMask & VRAM_BANK_B) {
+        *(volatile u8 *)VRAM_CONTROL_B = VRAM_ENABLED_LCDC;
     }
-    if (arg0 & 0x4) {
-        *(volatile u8 *)0x04000242 = 0x80;
+    if (bankMask & VRAM_BANK_C) {
+        *(volatile u8 *)VRAM_CONTROL_C = VRAM_ENABLED_LCDC;
     }
-    if (arg0 & 0x8) {
-        *(volatile u8 *)0x04000243 = 0x80;
+    if (bankMask & VRAM_BANK_D) {
+        *(volatile u8 *)VRAM_CONTROL_D = VRAM_ENABLED_LCDC;
     }
-    if (arg0 & 0x10) {
-        *(volatile u8 *)0x04000244 = 0x80;
+    if (bankMask & VRAM_BANK_E) {
+        *(volatile u8 *)VRAM_CONTROL_E = VRAM_ENABLED_LCDC;
     }
-    if (arg0 & 0x20) {
-        *(volatile u8 *)0x04000245 = 0x80;
+    if (bankMask & VRAM_BANK_F) {
+        *(volatile u8 *)VRAM_CONTROL_F = VRAM_ENABLED_LCDC;
     }
-    if (arg0 & 0x40) {
-        *(volatile u8 *)0x04000246 = 0x80;
+    if (bankMask & VRAM_BANK_G) {
+        *(volatile u8 *)VRAM_CONTROL_G = VRAM_ENABLED_LCDC;
     }
-    if (arg0 & 0x80) {
-        *(volatile u8 *)0x04000248 = 0x80;
+    if (bankMask & VRAM_BANK_H) {
+        *(volatile u8 *)VRAM_CONTROL_H = VRAM_ENABLED_LCDC;
     }
-    if (arg0 & 0x100) {
-        *(volatile u8 *)0x04000249 = 0x80;
+    if (bankMask & VRAM_BANK_I) {
+        *(volatile u8 *)VRAM_CONTROL_I = VRAM_ENABLED_LCDC;
     }
 }
 
