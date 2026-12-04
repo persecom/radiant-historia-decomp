@@ -328,31 +328,32 @@ s32 func_0212b550(u8 *arg0, s32 arg1, u16 *arg2) {
 }
 
 extern s32 _s32_div_f(s32);
-s32 func_0212b5ac(u8 *arg0, s32 arg1, u16 *arg2, s8 *arg3, s8 *arg4, s8 *arg5, s8 *arg6, s32 *arg7, s32 *arg8, s32 *arg9) {
-    u16 v0;
-    u32 v2;
-    u32 v3;
+/* Parse the big-endian ADX base header and calculate samples per encoded block. */
+s32 func_0212b5ac(u8 *header, s32 headerSize, u16 *headerBytes, s8 *encoding, s8 *sampleBits, s8 *blockBytes, s8 *channels, s32 *sampleRate, s32 *sampleCount, s32 *samplesPerBlock) {
+    u16 magic;
+    u32 decodedSampleRate;
+    u32 decodedSampleCount;
 
-    if (arg1 < 0x10) {
-        return -1;
+    if (headerSize < ADX_BASE_HEADER_BYTES) {
+        return ADX_ERROR_TRUNCATED;
     }
-    v0 = (arg0[0] << 8) | arg0[1];
-    if (v0 != 0x8000) {
-        return -2;
+    magic = (header[0] << 8) | header[1];
+    if (magic != ADX_HEADER_MAGIC) {
+        return ADX_ERROR_FORMAT;
     }
-    *arg2 = (u16)(((arg0[2] << 8) | arg0[3]) + 4);
-    *arg3 = *(s8 *)(arg0 + 4);
-    *arg5 = *(s8 *)(arg0 + 5);
-    *arg4 = *(s8 *)(arg0 + 6);
-    *arg6 = *(s8 *)(arg0 + 7);
-    v2 = ((u32)arg0[8] << 24) | ((u32)arg0[9] << 16) | ((u32)arg0[10] << 8) | arg0[11];
-    *arg7 = v2;
-    v3 = ((u32)arg0[0xc] << 24) | ((u32)arg0[0xd] << 16) | ((u32)arg0[0xe] << 8) | arg0[0xf];
-    *arg8 = v3;
-    if (*arg4 != 0) {
-        *arg9 = ((*arg5 - 2) << 3) / *arg4;
+    *headerBytes = (u16)(((header[2] << 8) | header[3]) + ADX_HEADER_PREFIX_BYTES);
+    *encoding = *(s8 *)(header + 4);
+    *blockBytes = *(s8 *)(header + 5);
+    *sampleBits = *(s8 *)(header + 6);
+    *channels = *(s8 *)(header + 7);
+    decodedSampleRate = ((u32)header[8] << 24) | ((u32)header[9] << 16) | ((u32)header[10] << 8) | header[11];
+    *sampleRate = decodedSampleRate;
+    decodedSampleCount = ((u32)header[0xc] << 24) | ((u32)header[0xd] << 16) | ((u32)header[0xe] << 8) | header[0xf];
+    *sampleCount = decodedSampleCount;
+    if (*sampleBits != 0) {
+        *samplesPerBlock = ((*blockBytes - ADX_BLOCK_SCALE_BYTES) << 3) / *sampleBits;
     } else {
-        *arg9 = 0;
+        *samplesPerBlock = 0;
     }
     return 0;
 }
