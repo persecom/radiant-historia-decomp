@@ -43,15 +43,16 @@ extern void func_0210d9e4(u8 *);
 
 #pragma optimization_level reset
 
-void func_0202147c(s32 arg0) {
+void func_0202147c(s32 result) {
+    /* Finish the save operation, unregister its task and restore the saved context word. */
     func_0210da14(data_02160064);
-    data_02160054[4] = 0;
-    data_02160054[3] = arg0;
-    switch (arg0) {
-    case 4:
+    data_02160054[SAVE_LOAD_TASK_CALLBACK_INDEX] = 0;
+    data_02160054[SAVE_LOAD_RESULT_INDEX] = result;
+    switch (result) {
+    case SAVE_RESULT_WRITE_ERROR:
         func_02021340(0);
         break;
-    case 5:
+    case SAVE_RESULT_IO_ERROR:
         func_02021340(1);
         break;
     case 0:
@@ -62,12 +63,12 @@ void func_0202147c(s32 arg0) {
     default:
         break;
     }
-    if (data_02160054[2] != 0) {
-        data_02160054[2] = 0;
+    if (data_02160054[SAVE_LOAD_REPAIR_INDEX] != 0) {
+        data_02160054[SAVE_LOAD_REPAIR_INDEX] = 0;
     }
     if (data_021626f0 != NULL) {
-        *data_021626f0 = data_02160054[0];
-        data_02160054[0] = 0;
+        *data_021626f0 = data_02160054[SAVE_LOAD_SAVED_CONTEXT_INDEX];
+        data_02160054[SAVE_LOAD_SAVED_CONTEXT_INDEX] = 0;
     }
 }
 
