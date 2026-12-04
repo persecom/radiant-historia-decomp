@@ -110,23 +110,24 @@ u32 arg1, arg2;
     func_0212a9f8();
 }
 
-void func_02127904(void *arg0, u32 arg1, s32 arg2) {
-    s32 ret;
-    if (arg0 == NULL || arg1 == 0 || arg2 < 0) {
+/* Start ADX playback from a memory buffer by attaching a new stream junction. */
+void func_02127904(void *player, u32 bufferAddress, s32 bufferSize) {
+    s32 stream;
+    if (player == NULL || bufferAddress == 0 || bufferSize < 0) {
         func_0212bda8(data_021566c8);
         return;
     }
-    func_0212824c(arg0);
+    func_0212824c(player);
     func_0212a9dc();
-    ret = func_02136b08(arg1, arg2);
-    if (ret == 0) {
+    stream = func_02136b08(bufferAddress, bufferSize);
+    if (stream == 0) {
         func_0212a9e8();
         func_0212bda8(data_021566f4);
         return;
     }
-    *(u8 *)((u8 *)arg0 + 2) = 2;
-    func_02128030(arg0, ret);
-    func_02128880(arg0, 0);
+    *(u8 *)((u8 *)player + ADX_PLAYER_SOURCE_KIND) = ADX_SOURCE_MEMORY;
+    func_02128030(player, stream);
+    func_02128880(player, 0);
     func_0212a9e8();
 }
 
