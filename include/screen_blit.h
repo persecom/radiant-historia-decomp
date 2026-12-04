@@ -24,4 +24,10 @@ enum BgScreenUploadLayout {
     BG_MAIN_SCREEN_OFFSET_SHIFT = 27, BG_SCREEN_DATA_BYTES = 8,
     BG_SCREEN_DATA = 12
 };
+/* Extended affine BG control: size, wraparound, screen base and character base. */
+enum ExtendedAffineBgControl {
+    EXT_BG_SIZE_SHIFT = 14, EXT_BG_WRAP_SHIFT = 13,
+    EXT_BG_SCREEN_BASE_SHIFT = 8, EXT_BG_CHARACTER_BASE_SHIFT = 2,
+    EXT_BG_PRESERVE_MASK = 0x43
+};
 #endif
