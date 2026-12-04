@@ -263,21 +263,22 @@ extern void func_020a98ac(void *);
 extern void func_020a98f4(void *);
 extern void func_0203bc34(void *, void *, void *, int, int, int);
 extern void func_020a9610(void *, void *, void *, void *, int, int);
-void func_020cda64(int index, int x, int y, int z, u8 slot, void *arg, u8 mode, int a, int b) {
-u32 off = index * 0x50;
-func_020a994c(data_02160238 + 0x64 + off);
-if (!arg) return;
-*(int *)(*(u8 **)(data_02160238 + off + 0x60) + 0x4c) = (z + 101) << 12;
-*(int *)(*(u8 **)(data_02160238 + off + 0x60) + 0x44) = x;
-*(int *)(*(u8 **)(data_02160238 + off + 0x60) + 0x48) = y;
-switch(mode) {
-case 2: func_0203bc34(*(void **)(data_02160238+0x40+slot*4), *(void **)(data_02160238+off+0x60),arg,a,b,2); break;
-case 1: func_0203bc34(*(void **)(data_02160238+0x40+slot*4), *(void **)(data_02160238+off+0x60),arg,a,b,1); break;
-default:
-func_020a9610(data_02160238+0x98+off,*(void **)(data_02160238+0x40+slot*4),arg,*(void **)(data_02160238+off+0x60),0,0);
-func_020a98ac(data_02160238+0x64+off);
-func_020a98f4(data_02160238+0x64+off);
-}
+void func_020cda64(int panelIndex, int x, int y, int depth, u8 fontSlot, void *text, u8 alignment, int textX, int textY) {
+    /* Replace a save-panel label, drawing aligned text immediately or running its text task. */
+    u32 panelOffset = panelIndex * 0x50;
+    func_020a994c(data_02160238 + 0x64 + panelOffset);
+    if (!text) return;
+    *(int *)(*(u8 **)(data_02160238 + panelOffset + 0x60) + 0x4c) = (depth + 101) << 12;
+    *(int *)(*(u8 **)(data_02160238 + panelOffset + 0x60) + 0x44) = x;
+    *(int *)(*(u8 **)(data_02160238 + panelOffset + 0x60) + 0x48) = y;
+    switch (alignment) {
+    case 2: func_0203bc34(*(void **)(data_02160238+0x40+fontSlot*4), *(void **)(data_02160238+panelOffset+0x60),text,textX,textY,2); break;
+    case 1: func_0203bc34(*(void **)(data_02160238+0x40+fontSlot*4), *(void **)(data_02160238+panelOffset+0x60),text,textX,textY,1); break;
+    default:
+        func_020a9610(data_02160238+0x98+panelOffset,*(void **)(data_02160238+0x40+fontSlot*4),text,*(void **)(data_02160238+panelOffset+0x60),0,0);
+        func_020a98ac(data_02160238+0x64+panelOffset);
+        func_020a98f4(data_02160238+0x64+panelOffset);
+    }
 }
 
 extern void *data_02155c3c;
