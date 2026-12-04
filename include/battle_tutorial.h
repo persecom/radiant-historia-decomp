@@ -16,6 +16,8 @@ enum BattleTutorialLayout {
     BATTLE_TUTORIAL_GATE_TIMER = 0x42,
     BATTLE_TUTORIAL_STEP_VALUE_3A = 0x3a, BATTLE_TUTORIAL_STEP_VALUE_3C = 0x3c
 };
+/* Eight tutorial steps each supply two signed configuration values. */
+typedef struct BattleTutorialStepValues { s16 values[16]; } BattleTutorialStepValues;
 /* Partial overlay layout: two scheduler nodes followed by owned UI buffers. */
 typedef struct BattleTutorialOverlay {
     u8 updateTask[0x14];
