@@ -113,21 +113,22 @@ void func_0210d85c(s32 arg0) {
     *(s32 *)(data_02162730 + 8) = arg0;
 }
 
+/* Initialize scheduler task lists, install VBlank handling, and select 60 Hz updates. */
 void func_0210d86c(void) {
-    func_021167ac(data_021628e0, 0xc);
-    func_021167ac(data_021628d4, 0xc);
-    func_021167ac(data_021628a4, 0xc);
-    func_021167ac(data_021628c8, 0xc);
-    func_021167ac(data_021628bc, 0xc);
-    func_021167ac(data_021628b0, 0xc);
-    func_021167ac(data_02162898, 0xc);
-    func_021167ac(data_0216288c, 0xc);
+    func_021167ac(data_021628e0, FRAME_TASK_LINK_OFFSET);
+    func_021167ac(data_021628d4, FRAME_TASK_LINK_OFFSET);
+    func_021167ac(data_021628a4, FRAME_TASK_LINK_OFFSET);
+    func_021167ac(data_021628c8, FRAME_TASK_LINK_OFFSET);
+    func_021167ac(data_021628bc, FRAME_TASK_LINK_OFFSET);
+    func_021167ac(data_021628b0, FRAME_TASK_LINK_OFFSET);
+    func_021167ac(data_02162898, FRAME_TASK_LINK_OFFSET);
+    func_021167ac(data_0216288c, FRAME_TASK_LINK_OFFSET);
     func_0210e640();
-    *(s32 *)(data_0216280c + 0x24) = 0x3c;
-    *(s32 *)(data_0216280c + 0x28) = 0;
-    *(s32 *)(data_0216280c + 0x10) = 1;
-    *(s32 *)(data_0216280c + 0x14) = 1;
-    *(void (**)(void))(data_0216280c + 0x1c) = func_0210ddfc;
+    *(s32 *)(data_0216280c + FRAME_TARGET_RATE) = FRAME_FULL_RATE_HZ;
+    *(s32 *)(data_0216280c + FRAME_HALF_RATE) = 0;
+    *(s32 *)(data_0216280c + FRAME_UPDATE_STEP) = 1;
+    *(s32 *)(data_0216280c + FRAME_UPDATE_STEP_SECONDARY) = 1;
+    *(void (**)(void))(data_0216280c + FRAME_MAIN_CALLBACK) = func_0210ddfc;
 }
 
 void func_0210d92c(u8 *arg0, u8 *arg1) {
