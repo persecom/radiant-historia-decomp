@@ -68,23 +68,24 @@ data_02162830=30;data_02162834=1;data_0216281c=2;data_02162820=2;
 }
 
 void func_02139ee4(void) {
-    u8 i;
+    /* Destroy the backup-message scene, its four text lines and registered tasks. */
+    u8 lineIndex;
 
     if (data_021769fc == NULL) {
         return;
     }
 
-    for (i = 0; i < 4; i++) {
-        u32 off = i * 0x50;
-        void *obj;
+    for (lineIndex = 0; lineIndex < BACKUP_MESSAGE_LINE_COUNT; lineIndex++) {
+        u32 lineOffset = lineIndex * BACKUP_MESSAGE_LINE_STRIDE;
+        void *textRenderer;
 
-        func_020a994c((u8 *)data_021769fc + 0x48 + off);
-        func_020a98a0((u8 *)data_021769fc + 0x48 + off);
-        obj = *(void **)((u8 *)data_021769fc + off + 0x44);
-        (*(void (**)(void *))((u8 *)obj + 0xc))(obj);
+        func_020a994c((u8 *)data_021769fc + BACKUP_MESSAGE_LINE_TASK + lineOffset);
+        func_020a98a0((u8 *)data_021769fc + BACKUP_MESSAGE_LINE_TASK + lineOffset);
+        textRenderer = *(void **)((u8 *)data_021769fc + lineOffset + BACKUP_MESSAGE_LINE_TEXTURE);
+        (*(void (**)(void *))((u8 *)textRenderer + 0xc))(textRenderer);
     }
 
-    func_020a9544(*(void **)((u8 *)data_021769fc + 0x40));
+    func_020a9544(*(void **)((u8 *)data_021769fc + BACKUP_MESSAGE_TEXT_BANK));
     func_020a3b84();
     func_0210da14(data_021769fc);
     func_0210dba0((u8 *)data_021769fc + 0x14);
