@@ -2,6 +2,15 @@
  * in new headers next to it. */
 #ifndef COMMON_H
 #define COMMON_H
+/* Widget image descriptors bind their texture before emitting a positioned quad. */
+enum UiImageDescriptorLayout {
+    UI_IMAGE_SOURCE_X = 2, UI_IMAGE_SOURCE_Y = 4,
+    UI_IMAGE_WIDTH = 6, UI_IMAGE_HEIGHT = 8,
+    UI_IMAGE_X = 0xa, UI_IMAGE_Y = 0xc,
+    UI_IMAGE_TEXTURE_WIDTH = 0xe, UI_IMAGE_TEXTURE_HEIGHT = 0x10,
+    UI_IMAGE_Z = 0x13, UI_IMAGE_INSET_X = 0x14, UI_IMAGE_INSET_Y = 0x15,
+    UI_IMAGE_BIND_CALLBACK = 0x18
+};
 /* SVM dispatches six callback slots for each of eight server types. */
 enum SvmServerLayout {
     SVM_SERVER_TYPE_COUNT = 8, SVM_CALLBACKS_PER_TYPE = 6,
