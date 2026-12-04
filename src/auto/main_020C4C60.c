@@ -13,35 +13,36 @@ extern const Unk_020c4fa4_36 data_021445b0;
 
 extern void func_020a3bbc(s32);
 extern void func_021098ac(void *);
-void func_020c4c60(s16 *arg0, s16 arg1) {
-    Unk_020c4fa4_10 other = data_02144504;
-    Unk_020c4c60_27 buf = data_02144578;
-    u16 i;
-    s16 xOff = 0;
+/* Draw three scaled panel strips at the animated screen position and depth. */
+void func_020c4c60(s16 *animation, s16 depth) {
+    Unk_020c4fa4_10 quad = data_02144504;
+    Unk_020c4c60_27 stripTemplates = data_02144578;
+    u16 stripIndex;
+    s16 accumulatedWidth = 0;
 
     *(volatile u32 *)0x040004a4 = 0x1f00c0;
     func_020a3bbc(0);
-    *(volatile u32 *)0x04000480 = (u16)(arg0[3] | (arg0[3] << 5) | (arg0[3] << 10));
+    *(volatile u32 *)0x04000480 = (u16)(animation[STRIP_PANEL_BRIGHTNESS] | (animation[STRIP_PANEL_BRIGHTNESS] << 5) | (animation[STRIP_PANEL_BRIGHTNESS] << 10));
 
-    for (i = 0; i < 3; i++) {
-        u16 idx = i * 9;
-        s16 w;
-        other.data[1] = buf.data[idx + 0];
-        other.data[2] = buf.data[idx + 1];
-        other.data[3] = buf.data[idx + 2];
-        other.data[4] = buf.data[idx + 3];
-        if (i == 0) {
-            other.data[5] = arg0[6] + (256 - arg0[1]) + buf.data[idx + 4];
-        } else if (i == 1 || i == 2) {
-            other.data[5] = xOff + (arg0[6] + (256 - arg0[1]));
+    for (stripIndex = 0; stripIndex < STRIP_PANEL_PIECE_COUNT; stripIndex++) {
+        u16 templateOffset = stripIndex * STRIP_PANEL_TEMPLATE_STRIDE;
+        s16 width;
+        quad.data[1] = stripTemplates.data[templateOffset + 0];
+        quad.data[2] = stripTemplates.data[templateOffset + 1];
+        quad.data[3] = stripTemplates.data[templateOffset + 2];
+        quad.data[4] = stripTemplates.data[templateOffset + 3];
+        if (stripIndex == 0) {
+            quad.data[5] = animation[STRIP_PANEL_TRANSLATE_X] + (256 - animation[STRIP_PANEL_REVEAL_X]) + stripTemplates.data[templateOffset + 4];
+        } else if (stripIndex == 1 || stripIndex == 2) {
+            quad.data[5] = accumulatedWidth + (animation[STRIP_PANEL_TRANSLATE_X] + (256 - animation[STRIP_PANEL_REVEAL_X]));
         }
-        other.data[6] = arg0[5];
-        other.data[7] = arg1;
-        w = (arg0[0] * buf.data[idx + 2]) / 100;
-        other.data[8] = w;
-        other.data[9] = arg0[4];
-        xOff += w;
-        func_021098ac(other.data);
+        quad.data[6] = animation[5];
+        quad.data[7] = depth;
+        width = (animation[STRIP_PANEL_SCALE_PERCENT] * stripTemplates.data[templateOffset + 2]) / 100;
+        quad.data[8] = width;
+        quad.data[9] = animation[STRIP_PANEL_HEIGHT];
+        accumulatedWidth += width;
+        func_021098ac(quad.data);
     }
 }
 
