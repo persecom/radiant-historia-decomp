@@ -51,25 +51,26 @@ extern u32 data_02155ed0[4];
 extern void func_0211c5fc(void);
 #pragma push
 #pragma optimization_level 2
+/* Translate the current 2D transform and depth, composing both matrices outside direct mode. */
 void func_0211a178(s32 x, s32 y, s32 z) {
-    volatile s32 m[6];
-    void *mp;
+    volatile s32 translation[6];
+    void *translationMatrix;
     if (data_0216f234[1]) {
-        s32 i = data_0216f234[3];
-        data_0216f3c4[i][4] += x;
-        data_0216f3c4[i][5] += y;
-        data_0216f244[i] += z;
+        s32 stackIndex = data_0216f234[3];
+        data_0216f3c4[stackIndex][4] += x;
+        data_0216f3c4[stackIndex][5] += y;
+        data_0216f244[stackIndex] += z;
         return;
     }
-    m[0] = 0x1000;
-    m[1] = 0;
-    m[2] = 0;
-    m[3] = 0x1000;
-    m[5] = y;
-    m[4] = x;
-    mp = (void *)m;
-    func_0211a4e0(mp, data_0216f3c4[data_0216f234[3]], data_0216f3c4[data_0216f234[3]]);
-    func_0211a4e0(mp, data_0216f6c4[data_0216f234[3]], data_0216f6c4[data_0216f234[3]]);
+    translation[0] = 0x1000;
+    translation[1] = 0;
+    translation[2] = 0;
+    translation[3] = 0x1000;
+    translation[5] = y;
+    translation[4] = x;
+    translationMatrix = (void *)translation;
+    func_0211a4e0(translationMatrix, data_0216f3c4[data_0216f234[3]], data_0216f3c4[data_0216f234[3]]);
+    func_0211a4e0(translationMatrix, data_0216f6c4[data_0216f234[3]], data_0216f6c4[data_0216f234[3]]);
     data_0216f244[data_0216f234[3]] += z;
 }
 #pragma pop
