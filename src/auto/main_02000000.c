@@ -5,8 +5,9 @@ extern u32 data_02160204;
 
 typedef struct { u32 v; } OneWord;
 typedef struct { u32 a, b, c, d; } FourWords;
-typedef struct { s32 v[4]; } Mat4;
-typedef struct { s32 v[4]; } MatA;
+#include "fx_matrix22.h"
+typedef FxMatrix22 Mat4;
+typedef FxMatrix22Left MatA;
 typedef struct { s32 v[9]; } Mtx9;
 typedef struct { s32 a0; s32 a1, a2; s32 a3, a4; s32 a5, a6, a7, a8; } MtxFields;
 typedef struct { u32 x, y; } Pair;
