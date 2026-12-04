@@ -207,12 +207,13 @@ void func_020bd8c8(void) {
     func_020bdf24((s32)data_0215117c, *(u16 *)(data_02160204 + FIELD_RUNTIME_AREA_TYPE));
 }
 
-BOOL func_020bdb30(s32 arg0, s32 arg1) {
+BOOL func_020bdb30(s32 flagIndex, s32 enabled) {
+    /* Set or clear a field-state flag; report whether field state is available. */
     if (data_02160200 != NULL) {
-        if (arg1 != 0) {
-            ((u32 *)data_02160200)[(u32)arg0 >> 5] |= 1 << (arg0 % 32);
+        if (enabled != 0) {
+            ((u32 *)data_02160200)[(u32)flagIndex >> FIELD_STATE_WORD_SHIFT] |= 1 << (flagIndex % FIELD_STATE_BITS_PER_WORD);
         } else {
-            ((u32 *)data_02160200)[(u32)arg0 >> 5] &= ~(1 << (arg0 % 32));
+            ((u32 *)data_02160200)[(u32)flagIndex >> FIELD_STATE_WORD_SHIFT] &= ~(1 << (flagIndex % FIELD_STATE_BITS_PER_WORD));
         }
         return 1;
     }
