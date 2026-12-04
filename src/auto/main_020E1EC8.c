@@ -260,25 +260,26 @@ void func_020e269c(u32 arg0, u8 *arg1, u32 arg2) {
     }
 }
 
-void func_020e26f0(u32 arg0, s32 arg1, s32 arg2) {
-    u8 *node = *(u8 **)((u8 *)data_02160a74[0] + 0x40);
-    while (node != NULL) {
-        if (*(u8 *)(node + 0x28) & arg0) {
-            if (arg1 != 999) {
-                *(s32 *)node = arg1;
-                if (arg1 != 2 && arg1 != 3) {
-                    *(s32 *)(*(u8 **)(node + 0x1c) + 0x20) = 0;
-                } else if (arg1 == 2) {
-                    *(s32 *)(*(u8 **)(node + 0x1c) + 0x20) = 1;
-                } else if (arg1 == 3) {
-                    *(s32 *)(*(u8 **)(node + 0x1c) + 0x20) = 1;
+/* Set matching party portraits' display mode and shake timer, preserving fields passed as 999. */
+void func_020e26f0(u32 partyMask, s32 mode, s32 shakeFrames) {
+    u8 *partyNode = *(u8 **)((u8 *)data_02160a74[0] + BATTLE_PARTY_STRIP_NODES);
+    while (partyNode != NULL) {
+        if (*(u8 *)(partyNode + BATTLE_PARTY_NODE_MASK) & partyMask) {
+            if (mode != BATTLE_PARTY_KEEP_VALUE) {
+                *(s32 *)partyNode = mode;
+                if (mode != BATTLE_PARTY_MODE_RAISED && mode != BATTLE_PARTY_MODE_SELECTED) {
+                    *(s32 *)(*(u8 **)(partyNode + BATTLE_PARTY_NODE_SPRITE) + BATTLE_PARTY_SPRITE_SELECTED) = 0;
+                } else if (mode == BATTLE_PARTY_MODE_RAISED) {
+                    *(s32 *)(*(u8 **)(partyNode + BATTLE_PARTY_NODE_SPRITE) + BATTLE_PARTY_SPRITE_SELECTED) = 1;
+                } else if (mode == BATTLE_PARTY_MODE_SELECTED) {
+                    *(s32 *)(*(u8 **)(partyNode + BATTLE_PARTY_NODE_SPRITE) + BATTLE_PARTY_SPRITE_SELECTED) = 1;
                 }
             }
-            if (arg2 != 999) {
-                *(s16 *)(node + 8) = (s16)arg2;
+            if (shakeFrames != BATTLE_PARTY_KEEP_VALUE) {
+                *(s16 *)(partyNode + BATTLE_PARTY_NODE_SHAKE_TIMER) = (s16)shakeFrames;
             }
         }
-        node = *(u8 **)(node + 0x24);
+        partyNode = *(u8 **)(partyNode + BATTLE_PARTY_NODE_NEXT);
     }
 }
 
