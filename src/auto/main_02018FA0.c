@@ -82,38 +82,39 @@ s32 func_02018fa0(u8 *arg0, u8 *arg1)
     return 0;
 }
 
-s32 func_02019080(const u8 *a, const u8 *b) {
-    s32 i;
-    s32 min_len;
-    if (a[5] == 0) {
-        return b[5] != 0;
+s32 func_02019080(const u8 *left, const u8 *right) {
+    /* Compare unsigned decimal magnitudes, treating missing trailing digits as zero. */
+    s32 digitIndex;
+    s32 commonLength;
+    if (((const RuntimeDecimal *)left)->digits[0] == 0) {
+        return ((const RuntimeDecimal *)right)->digits[0] != 0;
     }
-    if (b[5] == 0) {
+    if (((const RuntimeDecimal *)right)->digits[0] == 0) {
         return 0;
     }
-    if (*(const s16 *)(a + 2) == *(const s16 *)(b + 2)) {
-        min_len = a[4];
-        if (min_len > b[4]) {
-            min_len = b[4];
+    if (((const RuntimeDecimal *)left)->exponent == ((const RuntimeDecimal *)right)->exponent) {
+        commonLength = ((const RuntimeDecimal *)left)->length;
+        if (commonLength > ((const RuntimeDecimal *)right)->length) {
+            commonLength = ((const RuntimeDecimal *)right)->length;
         }
-        for (i = 0; i < min_len; i++) {
-            if (a[5 + i] < b[5 + i]) {
+        for (digitIndex = 0; digitIndex < commonLength; digitIndex++) {
+            if (((const RuntimeDecimal *)left)->digits[digitIndex] < ((const RuntimeDecimal *)right)->digits[digitIndex]) {
                 return 1;
             }
-            if (b[5 + i] < a[5 + i]) {
+            if (((const RuntimeDecimal *)right)->digits[digitIndex] < ((const RuntimeDecimal *)left)->digits[digitIndex]) {
                 return 0;
             }
         }
-        if (min_len == a[4]) {
-            for (; i < b[4]; i++) {
-                if (b[5 + i] != 0) {
+        if (commonLength == ((const RuntimeDecimal *)left)->length) {
+            for (; digitIndex < ((const RuntimeDecimal *)right)->length; digitIndex++) {
+                if (((const RuntimeDecimal *)right)->digits[digitIndex] != 0) {
                     return 1;
                 }
             }
         }
         return 0;
     }
-    return *(const s16 *)(a + 2) < *(const s16 *)(b + 2);
+    return ((const RuntimeDecimal *)left)->exponent < ((const RuntimeDecimal *)right)->exponent;
 }
 
 #pragma push
