@@ -21,4 +21,14 @@ enum FieldSaveSnapshotConstants {
     FIELD_RUNTIME_TRANSITION_FLAGS = 0x102,
     FIELD_RUNTIME_PREVIOUS_TRANSITION_FLAGS = 0x104
 };
+/* Party-slot queries distinguish character storage indices from displayed character IDs. */
+enum PartySlotQuery {
+    PARTY_SLOT_QUERY_ACTIVE = 0, PARTY_SLOT_QUERY_CHARACTER_ID = 1,
+    PARTY_SLOT_QUERY_OVERRIDE = 2, PARTY_SLOT_QUERY_CHARACTER_INDEX = 3,
+    PARTY_SLOT_QUERY_FLAG_04 = 4, PARTY_SLOT_SET_FLAG_04 = 5
+};
+enum PartySlotLayout {
+    PARTY_SLOT_ACTIVE = 1, PARTY_SLOT_OVERRIDE_ID = 2, PARTY_SLOT_FLAG_04 = 4,
+    PARTY_SLOT_CHARACTER_INDEX = 2, PARTY_SLOT_OVERRIDE_CHARACTER_ID = 3
+};
 #endif
