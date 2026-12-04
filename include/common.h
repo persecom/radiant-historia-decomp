@@ -632,6 +632,25 @@ enum PartyDisplayLayout {
 typedef struct NitroCompressionHeader { u32 type : 8; u32 size : 24; } NitroCompressionHeader;
 enum ResourcePathConstants { RESOURCE_PATH_CAPACITY = 32 };
 
+/* Partial RNA playback state used while preparing planar PCM output. */
+typedef struct RnaPlaybackState {
+    u8 unk_00[2];
+    s8 channelCount;
+    s8 sourceCount;
+    s8 unk_04;
+    u8 unk_05[0x13];
+    s16 volume;
+    u8 unk_1a[6];
+    u8 *channels[4];
+    u8 unk_30[4];
+    u8 soundStream[1];
+} RnaPlaybackState;
+enum RnaPlaybackConstants {
+    RNA_CHANNEL_ACTIVE = 8,
+    RNA_CHANNEL_RESET_MASK = 0xfffd,
+    RNA_RING_BUFFER_BYTES = 0x1800
+};
+
 /* RNA streams use up to two source queues and four pooled playback handles. */
 enum RnaStreamLayout {
     RNA_HANDLE_COUNT = 4, RNA_HANDLE_SIZE = 0xac,
