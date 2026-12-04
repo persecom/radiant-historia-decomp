@@ -1,5 +1,6 @@
 /* 5 functions from 0x020938B0 to 0x020948AC (main), found by ds-decomp. */
 #include "common.h"
+#include "battle_bounds.h"
 
 extern u8 *data_02160110;
 extern u32 data_02155c3c;
@@ -451,15 +452,16 @@ void func_020938b0(u8 *arg0, s32 arg1, s32 arg2) {
 }
 
 s32 func_02094700(void) {
-    u8 *p = data_02160110;
-    if (func_020a2c5c(4, 13, 0, 101, 7) == 0) {
+    /* Load the battle UI background and allocate its zeroed scroll coordinates if needed. */
+    u8 *battleUi = data_02160110;
+    if (func_020a2c5c(BATTLE_UI_BG_ID, BATTLE_UI_BG_CHARACTER_BASE, 0, BATTLE_UI_BG_RESOURCE_ID, BACKGROUND_LOAD_CHARACTER | BACKGROUND_LOAD_PALETTE | BACKGROUND_LOAD_SCREEN) == 0) {
         return 0;
     }
-    if (*(u8 **)(p + 0x14) == NULL) {
-        u32 *buf = (u32 *)func_0210c594(8, data_02155c3c);
-        *(u32 **)(p + 0x14) = buf;
-        buf[0] = 0;
-        (*(u32 **)(p + 0x14))[1] = 0;
+    if (*(u8 **)(battleUi + BATTLE_UI_BG_SCROLL) == NULL) {
+        u32 *scroll = (u32 *)func_0210c594(BATTLE_UI_BG_SCROLL_BYTES, data_02155c3c);
+        *(u32 **)(battleUi + BATTLE_UI_BG_SCROLL) = scroll;
+        scroll[0] = 0;
+        (*(u32 **)(battleUi + BATTLE_UI_BG_SCROLL))[1] = 0;
     }
     return 1;
 }
