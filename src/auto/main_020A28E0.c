@@ -1,6 +1,7 @@
 /* 25 functions from 0x020A28E0 to 0x020A3814 (main), found by ds-decomp. */
 #include "common.h"
 #include "time_move_event.h"
+#include "item_icon.h"
 typedef struct {u32 words[156];} Table_020a3244;
 extern const Table_020a3244 data_021430e0;
 extern u8 data_0214e304[],data_0214f1f0[],data_0214fd14[],data_0214fcf8[],data_0214fcdc[],data_0214fcc0[],data_0214fca4[],data_0214fd30[],data_0214fd4c[],data_0214fd68[],data_0214fd84[],data_02149d64[],data_02149e18[],data_0214d508[],data_02149da0[],data_02149dc8[],data_0214eb24[],data_0214d738[],data_0214dff8[],data_0214da1c[],data_0214e624[],data_0214dd00[],data_0214d3e0[],data_0214d430[],data_0214d490[],data_02149df0[],data_02149d78[],data_0214fda0[],data_0214fdb8[],data_0214fdd0[],data_0214fde8[],data_0214fe00[];
@@ -285,11 +286,11 @@ s32 func_020a2fe4(void) {
             u16 lastItemId = func_020f685c(csv, 0);
             u16 iconId = func_020f685c(csv, 0);
             if (firstItemId != 0 && lastItemId != 0) {
-                u16 *range = func_0210c594(16, data_02155c3c);
-                range[0] = firstItemId;
-                range[1] = lastItemId;
-                range[2] = iconId;
-                func_021167f0((u8 *)data_02160128 + 4, range);
+                ItemIconRange *range = func_0210c594(sizeof(ItemIconRange), data_02155c3c);
+                range->firstItemId = firstItemId;
+                range->lastItemId = lastItemId;
+                range->iconId = iconId;
+                func_021167f0((u8 *)data_02160128 + ITEM_ICON_RANGE_LIST, range);
             }
         } while (func_02109444(csv));
         if (csv) func_021093b0(csv);
