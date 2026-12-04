@@ -513,21 +513,23 @@ s32 func_021095d0(u32 arg0) {
 
 #pragma push
 #pragma opt_common_subs off
+/* Advance both music fades and unregister the update task once neither fade is active. */
 void func_02109600(void) {
- s32 active=0;
- s32 i;
- for(i=0;i<2;i++){
- u8 *p=data_02162544+i*0x10;
- if(func_0210c398(p)!=0){
- s32 val=*(s32 *)p>>12;
- if(i==0) data_02162814=val; else data_02162884=val;
- func_02108ffc(); active=1;
- }
- }
- if(active==0){
- func_0210da14(&data_02162504[3]);
- data_02162510.unk_00 = 0;
- }
+    s32 anyFadeActive = 0;
+    s32 playerIndex;
+    for (playerIndex = 0; playerIndex < 2; playerIndex++) {
+        u8 *fade = data_02162544 + playerIndex * 0x10;
+        if (func_0210c398(fade) != 0) {
+            s32 value = *(s32 *)fade >> 12;
+            if (playerIndex == 0) data_02162814 = value; else data_02162884 = value;
+            func_02108ffc();
+            anyFadeActive = 1;
+        }
+    }
+    if (anyFadeActive == 0) {
+        func_0210da14(&data_02162504[3]);
+        data_02162510.unk_00 = 0;
+    }
 }
 #pragma push
 #pragma scheduling off
