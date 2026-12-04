@@ -20,11 +20,7 @@ typedef struct {
 extern AdxMusicPlayers *data_021624f8;
 extern u32 data_02162504[];
 extern u32 data_02162870;
-typedef struct {
-    u8 *buf;
-    s32 size;
-    u8 *cur;
-} Unk02109444;
+typedef CsvReader Unk02109444;
 
 extern u8 data_02162544[];
 typedef struct { s32 unk_00; u8 rest[0x48]; } Unk02162510;
