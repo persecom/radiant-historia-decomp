@@ -256,30 +256,31 @@ outputBuffer=stream->objs[channelIndex];
 stream->unkA8-=sampleCount;
 }
 
-static void func_0212d3b4(void *arg) {
-Unk0212D3B4 *arg0=arg;
-s32 buf[2];
-s32 n=arg0->remaining*2;
-s32 i;
-s32 half;
-s32 count;
-for(i=0;i<arg0->count;i++) {
-void *obj=arg0->objs[i];
-(*(void (**)(void *,s32,s32,void *))(*(u8 **)obj+0x18))(obj,1,0x7fffffff,buf);
-n = n < buf[1] ? n : buf[1];
-obj=arg0->objs[i];
-(*(void (**)(void *,s32,void *))(*(u8 **)obj+0x1c))(obj,1,buf);
-}
-half=n/2;
-count=half*2;
-if(count<=0) return;
-for(i=0;i<arg0->count;i++) {
-void *obj=arg0->objs[i];
-(*(void (**)(void *,s32,s32,void *))(*(u8 **)obj+0x18))(obj,1,count,buf);
-obj=arg0->objs[i];
-(*(void (**)(void *,s32,void *))(*(u8 **)obj+0x20))(obj,0,buf);
-}
-arg0->remaining-=half;
+/* Discard the same number of complete PCM samples from every output channel. */
+static void func_0212d3b4(void *streamArg) {
+    AdxOutputBufferState *stream = streamArg;
+    s32 chunk[2];
+    s32 availableBytes = stream->remaining * 2;
+    s32 channel;
+    s32 sampleCount;
+    s32 byteCount;
+    for (channel = 0; channel < stream->count; channel++) {
+        void *outputBuffer = stream->objs[channel];
+        (*(void (**)(void *, s32, s32, void *))(*(u8 **)outputBuffer + 0x18))(outputBuffer, SJRBF_READ, 0x7fffffff, chunk);
+        availableBytes = availableBytes < chunk[1] ? availableBytes : chunk[1];
+        outputBuffer = stream->objs[channel];
+        (*(void (**)(void *, s32, void *))(*(u8 **)outputBuffer + 0x1c))(outputBuffer, SJRBF_READ, chunk);
+    }
+    sampleCount = availableBytes / 2;
+    byteCount = sampleCount * 2;
+    if (byteCount <= 0) return;
+    for (channel = 0; channel < stream->count; channel++) {
+        void *outputBuffer = stream->objs[channel];
+        (*(void (**)(void *, s32, s32, void *))(*(u8 **)outputBuffer + 0x18))(outputBuffer, SJRBF_READ, byteCount, chunk);
+        outputBuffer = stream->objs[channel];
+        (*(void (**)(void *, s32, void *))(*(u8 **)outputBuffer + 0x20))(outputBuffer, SJRBF_WRITE, chunk);
+    }
+    stream->remaining -= sampleCount;
 }
 
 void func_0212d4d0(void) {
