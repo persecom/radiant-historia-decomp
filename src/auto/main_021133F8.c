@@ -340,21 +340,22 @@ void func_02113abc(s32 arg0, u32 arg1) {
     *(u32 *)(data_0216c440 + arg0 * 0x24) = arg1;
 }
 
-s32 func_02113ad4(s32 arg0, u32 arg1, s32 arg2) {
-    u8 *node = func_0211543c(arg1, arg2 + 0x14, func_02114370, 0, 0);
-    u32 res;
+/* Allocate a child heap and append its tracking node to the category's heap list. */
+s32 func_02113ad4(s32 category, u32 parentHeap, s32 heapSize) {
+    u8 *node = func_0211543c(parentHeap, heapSize + SCOPED_CHILD_HEAP_STORAGE, func_02114370, 0, 0);
+    u32 childHeap;
     if (node == NULL) {
         return 0;
     }
-    *(u32 *)(node + 0xc) = 0;
-    *(s32 *)(node + 0x10) = arg0;
-    *(u32 *)(node + 8) = 0;
-    res = func_021152f4(node + 0x14, arg2);
-    if (res == 0) {
+    *(u32 *)(node + SCOPED_CHILD_HEAP_OWNER) = 0;
+    *(s32 *)(node + SCOPED_CHILD_HEAP_CATEGORY) = category;
+    *(u32 *)(node + SCOPED_CHILD_HEAP_HANDLE) = 0;
+    childHeap = func_021152f4(node + SCOPED_CHILD_HEAP_STORAGE, heapSize);
+    if (childHeap == 0) {
         return 0;
     }
-    *(u32 *)(node + 8) = res;
-    func_021167f0(data_0216c424 + arg0 * 0x24 + 0xc, node);
+    *(u32 *)(node + SCOPED_CHILD_HEAP_HANDLE) = childHeap;
+    func_021167f0(data_0216c424 + category * SCOPED_HEAP_CATEGORY_BYTES + SCOPED_HEAP_CHILD_LIST, node);
     return 1;
 }
 
