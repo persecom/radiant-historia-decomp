@@ -162,26 +162,27 @@ void func_020c9680(u8 *arg0, s16 *arg1, s16 *arg2) {
     *arg1 = *(s16 *)(obj + 0x3a);
 }
 
-void func_020c96b4(u8 *arg0, u8 *arg1) {
-    s16 b = 0;
-    s16 a = 0;
-    s32 sum;
-    func_020c9680(arg0, &b, &a);
-    sum = a + func_020c9808(arg0);
+/* Drag the scroll widget vertically, clamp it to the track, and refresh its slices. */
+void func_020c96b4(u8 *scrollControl, u8 *widget) {
+    s16 trackX = 0;
+    s16 trackTop = 0;
+    s32 trackBottom;
+    func_020c9680(scrollControl, &trackX, &trackTop);
+    trackBottom = trackTop + func_020c9808(scrollControl);
     {
-        s16 lim = (s16)sum;
-        *(volatile s16 *)(arg1 + 0x3c) = *(s16 *)(arg0 + 0x5a) + (s16)(data_02162908[1] - *(s16 *)(arg0 + 0x5e));
-        if (*(volatile s16 *)(arg1 + 0x3c) < a) {
-            *(volatile s16 *)(arg1 + 0x3c) = a;
+        s16 limit = (s16)trackBottom;
+        *(volatile s16 *)(widget + 0x3c) = *(s16 *)(scrollControl + UI_SCROLL_DRAG_START_Y) + (s16)(data_02162908[1] - *(s16 *)(scrollControl + UI_SCROLL_TOUCH_START_Y));
+        if (*(volatile s16 *)(widget + 0x3c) < trackTop) {
+            *(volatile s16 *)(widget + 0x3c) = trackTop;
         }
         {
-            s16 f40 = *(volatile s16 *)(arg1 + 0x40);
-            if (*(volatile s16 *)(arg1 + 0x3c) + f40 > lim) {
-                *(volatile s16 *)(arg1 + 0x3c) = lim - f40;
+            s16 height = *(volatile s16 *)(widget + 0x40);
+            if (*(volatile s16 *)(widget + 0x3c) + height > limit) {
+                *(volatile s16 *)(widget + 0x3c) = limit - height;
             }
         }
     }
-    ui_widget_layout_slices(arg1);
+    ui_widget_layout_slices(widget);
 }
 
 #pragma push
