@@ -277,19 +277,20 @@ s32 func_0205951c(void) {
     return 1;
 }
 
-s32 func_020595c0(u8 *arg0, s32 *arg1) {
-    if (*(f32 *)(arg0 + 4) < 1.0f) {
-        *(f32 *)(arg0 + 4) += 1.0f / *(f32 *)(arg0 + 0);
-        if (*(f32 *)(arg0 + 4) > 1.0f) {
-            *(f32 *)(arg0 + 4) = 1.0f;
+/* Advance linear camera motion and return its interpolated position in fixed point. */
+s32 func_020595c0(u8 *motion, s32 *position) {
+    if (*(f32 *)(motion + FIELD_CAMERA_LINEAR_FRACTION) < 1.0f) {
+        *(f32 *)(motion + FIELD_CAMERA_LINEAR_FRACTION) += 1.0f / *(f32 *)(motion + FIELD_CAMERA_LINEAR_DURATION);
+        if (*(f32 *)(motion + FIELD_CAMERA_LINEAR_FRACTION) > 1.0f) {
+            *(f32 *)(motion + FIELD_CAMERA_LINEAR_FRACTION) = 1.0f;
         }
-        if (func_020bf3a0(arg0, *(f32 *)(arg0 + 4)) != 0) {
-            arg1[0] = *(s32 *)(arg0 + 0x20) << 0xc;
-            arg1[1] = *(s32 *)(arg0 + 0x24) << 0xc;
-            arg1[2] = *(s32 *)(arg0 + 0x28) << 0xc;
+        if (func_020bf3a0(motion, *(f32 *)(motion + FIELD_CAMERA_LINEAR_FRACTION)) != 0) {
+            position[0] = *(s32 *)(motion + FIELD_CAMERA_LINEAR_RESULT_X) << FIELD_CAMERA_FX_SHIFT;
+            position[1] = *(s32 *)(motion + FIELD_CAMERA_LINEAR_RESULT_Y) << FIELD_CAMERA_FX_SHIFT;
+            position[2] = *(s32 *)(motion + FIELD_CAMERA_LINEAR_RESULT_Z) << FIELD_CAMERA_FX_SHIFT;
         }
     } else {
-        func_020bf330(arg0);
+        func_020bf330(motion);
         return 0;
     }
     return 1;
