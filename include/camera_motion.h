@@ -37,4 +37,7 @@ enum FieldCameraInitLayout {
     FIELD_CAMERA_VECTOR18_X = 0x18, FIELD_CAMERA_VECTOR18_Y = 0x1c, FIELD_CAMERA_VECTOR18_Z = 0x20,
     FIELD_CAMERA_VECTOR24_X = 0x24, FIELD_CAMERA_VECTOR24_Y = 0x28, FIELD_CAMERA_VECTOR24_Z = 0x2c
 };
+/* Axis offsets shared by the camera's signed 20.12 vectors. */
+enum CameraVectorLayout { CAMERA_VECTOR_X = 0, CAMERA_VECTOR_Y = 4, CAMERA_VECTOR_Z = 8 };
+enum BattleCameraApplyFlags { BATTLE_CAMERA_APPLY_TARGET = 0x80 };
 #endif
