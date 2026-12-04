@@ -248,23 +248,24 @@ void *func_02114284(s32 arg0) {
     return obj;
 }
 
-void func_021142f0(u8 *arg0) {
-    u8 *base;
-    if (*(void **)arg0 != NULL) {
-        **(void ***)arg0 = NULL;
-        *(u32 *)arg0 = 0;
+/* Detach a sound instance, return its resource, and recycle it into the free pool. */
+void func_021142f0(u8 *instance) {
+    u8 *ownerList;
+    if (*(void **)instance != NULL) {
+        **(void ***)instance = NULL;
+        *(u32 *)instance = 0;
     }
-    base = *(u8 **)(arg0 + 4);
-    linked_list_remove(base, arg0);
-    *(u32 *)(arg0 + 4) = 0;
-    if (*(void **)(arg0 + 8) != NULL) {
-        func_021167f0(base + 0xc, *(void **)(arg0 + 8));
-        *(u32 *)((u8 *)*(void **)(arg0 + 8) + 0xc) = 0;
-        *(u32 *)(arg0 + 8) = 0;
+    ownerList = *(u8 **)(instance + ACTIVE_SOUND_OWNER_LIST);
+    linked_list_remove(ownerList, instance);
+    *(u32 *)(instance + ACTIVE_SOUND_OWNER_LIST) = 0;
+    if (*(void **)(instance + ACTIVE_SOUND_RESOURCE) != NULL) {
+        func_021167f0(ownerList + ACTIVE_SOUND_RESOURCE_FREE_LIST, *(void **)(instance + ACTIVE_SOUND_RESOURCE));
+        *(u32 *)((u8 *)*(void **)(instance + ACTIVE_SOUND_RESOURCE) + ACTIVE_SOUND_RESOURCE_OWNER) = 0;
+        *(u32 *)(instance + ACTIVE_SOUND_RESOURCE) = 0;
     }
-    linked_list_remove(data_0216bfd8, arg0);
-    func_021167f0(data_0216bfcc, arg0);
-    arg0[0x2c] = 0;
+    linked_list_remove(data_0216bfd8, instance);
+    func_021167f0(data_0216bfcc, instance);
+    instance[ACTIVE_SOUND_STATE] = 0;
 }
 
 void func_02114370(u8 *arg0) {
