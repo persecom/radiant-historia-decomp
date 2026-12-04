@@ -7,9 +7,7 @@ void func_0207ae48(s32,s32);
 void *func_020f0aa4(u32);
 void func_020f09d4(void *);
 
-typedef struct {
-    u32 w[3];
-} S_0207c328;
+typedef EffectPositionWords S_0207c328;
 
 extern void *data_021600f0;
 extern void *data_021600ac;
