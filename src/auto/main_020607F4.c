@@ -1,5 +1,6 @@
 /* 13 functions from 0x020607F4 to 0x020617C8 (main), found by ds-decomp. */
 #include "common.h"
+#include "actor_motion.h"
 extern void *data_02155c3c;
 extern u8 *data_02160a74;
 extern u8 *data_02160a6c;
@@ -177,31 +178,41 @@ void func_02060b4c(u8 *actor) {
     if (triggerFlags & 2) func_020d4eb8(actor);
 }
 
-void func_02060cc4(u8 *p){
-u8 *r=*(u8 **)(p+0x128);
-s32 state=*(s16 *)(r+0x1c);
-if(state==0){
-u32 *v=func_0202c5a0(p);
-u32 x,y,z;
-s32 zero=0,one=1;
-x=v[0];*(u32 *)(p+0x18)=x;
-y=v[1];*(u32 *)(p+0x1c)=y;
-z=v[2];*(u32 *)(p+0x20)=z;
-*(u32 *)(p+0x24)=x;*(u32 *)(p+0x28)=y;*(u32 *)(p+0x2c)=z;
-*(u16 *)(p+0x92)=func_020ddc8c(p,p+0x24);
-*(u32 *)(p+0x30)=zero;*(u32 *)(p+0x34)=zero;*(u32 *)(p+0x38)=zero;
-func_020ddcd4(p);
-func_020d56d8(p,zero,zero,one);func_020d5fd0(p);
-*(u16 *)(r+0x1c)=one;
-}else if(state==1){
-u32 x,y,z;
-if(!func_0205ba98(p,5))return;
-if(*(u32 *)(p+0x80)&0x20)func_020ddfd0(p,1);
-else func_020ddfd0(p,0);
-x=*(volatile u32 *)(p+0x18);y=*(volatile u32 *)(p+0x1c);z=*(volatile u32 *)(p+0x20);
-*(u32 *)(p)=x;*(u32 *)(p+4)=y;*(u32 *)(p+8)=z;
-*(u32 *)(r+0x24)=0x270f;
-}
+/* Move the actor back to its home position, then finish the return command. */
+void func_02060cc4(u8 *actor) {
+    u8 *action = *(u8 **)(actor + BATTLE_ACTOR_ACTION_CONTEXT);
+    s32 phase = *(s16 *)(action + ACTOR_APPROACH_PHASE);
+    if (phase == 0) {
+        u32 *homePosition = func_0202c5a0(actor);
+        u32 x, y, z;
+        s32 zero = 0, one = 1;
+        x = homePosition[0]; *(u32 *)(actor + ACTOR_HOME_POSITION) = x;
+        y = homePosition[1]; *(u32 *)(actor + ACTOR_HOME_POSITION + 4) = y;
+        z = homePosition[2]; *(u32 *)(actor + ACTOR_HOME_POSITION + 8) = z;
+        *(u32 *)(actor + ACTOR_DESTINATION) = x;
+        *(u32 *)(actor + ACTOR_DESTINATION + 4) = y;
+        *(u32 *)(actor + ACTOR_DESTINATION_Z) = z;
+        *(u16 *)(actor + ACTOR_HEADING) = func_020ddc8c(actor, actor + ACTOR_DESTINATION);
+        *(u32 *)(actor + ACTOR_VELOCITY_X) = zero;
+        *(u32 *)(actor + ACTOR_VELOCITY_Y) = zero;
+        *(u32 *)(actor + ACTOR_VELOCITY_Z) = zero;
+        func_020ddcd4(actor);
+        func_020d56d8(actor, zero, zero, one);
+        func_020d5fd0(actor);
+        *(u16 *)(action + ACTOR_APPROACH_PHASE) = one;
+    } else if (phase == 1) {
+        u32 x, y, z;
+        if (!func_0205ba98(actor, 5)) return;
+        if (*(u32 *)(actor + BATTLE_ACTOR_FLAGS) & 0x20) func_020ddfd0(actor, 1);
+        else func_020ddfd0(actor, 0);
+        x = *(volatile u32 *)(actor + ACTOR_HOME_POSITION);
+        y = *(volatile u32 *)(actor + ACTOR_HOME_POSITION + 4);
+        z = *(volatile u32 *)(actor + ACTOR_HOME_POSITION + 8);
+        *(u32 *)(actor) = x;
+        *(u32 *)(actor + 4) = y;
+        *(u32 *)(actor + 8) = z;
+        *(u32 *)(action + ACTOR_COMMAND_STATE) = 0x270f;
+    }
 }
 
 void func_02060db4(u8 *actor) {
