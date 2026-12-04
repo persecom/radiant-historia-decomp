@@ -38,7 +38,13 @@ typedef struct AdxDecoderCreateConfig {
 } AdxDecoderCreateConfig;
 /* ADX streaming decoder offsets; buffer positions and lengths count PCM samples. */
 enum AdxStreamLayout {
+    ADX_STREAM_STATE = 4,
     ADX_STREAM_JOB = 8,
+    ADX_STREAM_AVAILABLE_SAMPLES = 0x6c,
+    ADX_STREAM_ACQUIRE_CALLBACK = 0x78,
+    ADX_STREAM_ACQUIRE_CONTEXT = 0x7c,
+    ADX_STREAM_PUBLISH_CALLBACK = 0x80,
+    ADX_STREAM_PUBLISH_CONTEXT = 0x84,
     ADX_STREAM_BUFFER_SAMPLES = 0x40,
     ADX_STREAM_CHANNEL_STRIDE = 0x44,
     ADX_STREAM_CHANNELS = 0x50,
