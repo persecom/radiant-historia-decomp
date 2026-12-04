@@ -422,30 +422,31 @@ void *func_020c2d94(u8 arg0, u8 arg1) {
     return NULL;
 }
 
-void func_020c2dd8(u16 arg0) {
-    u16 x;
-    u16 y;
-    u16 count;
-    s16 i;
-    i = 0;
-    x = 0;
-    count = 0;
-    y = 1;
+/* Scan field-entry keys until the requested ordinal is reached, periodically servicing audio. */
+void func_020c2dd8(u16 entryOrdinal) {
+    u16 groupId;
+    u16 entryId;
+    u16 entriesFound;
+    s16 audioPollCounter;
+    audioPollCounter = 0;
+    groupId = 0;
+    entriesFound = 0;
+    entryId = 1;
     while (1) {
-        if (++i > 50) {
-            i = 0;
+        if (++audioPollCounter > 50) {
+            audioPollCounter = 0;
             func_02108ffc();
         }
-        if (func_020c2d94((u8)x, (u8)y) != NULL) {
-            if (count == arg0) return;
-            count = (u16)(count + 1);
-            y = (u16)(y + 1);
+        if (func_020c2d94((u8)groupId, (u8)entryId) != NULL) {
+            if (entriesFound == entryOrdinal) return;
+            entriesFound = (u16)(entriesFound + 1);
+            entryId = (u16)(entryId + 1);
         } else {
-            y = (u16)(y + 1);
-            if (y > 30) {
-                x = (u16)(x + 1);
-                y = 1;
-                if (x > 30) x = 0;
+            entryId = (u16)(entryId + 1);
+            if (entryId > 30) {
+                groupId = (u16)(groupId + 1);
+                entryId = 1;
+                if (groupId > 30) groupId = 0;
             }
         }
     }
