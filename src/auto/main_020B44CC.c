@@ -281,29 +281,30 @@ void *func_020b4b04(u16 arg0) {
     return NULL;
 }
 
-s32 func_020b4b40(char *arg0, void *arg1, u8 arg2) {
-    u8 *p = func_0210c594(0x6c, data_02155c3c);
-    u8 *q = func_0210c924(arg0, (void *)func_020b5364);
-    *(u8 **)(p + 0x14) = q;
-    if (q == NULL) {
-        if (p != NULL) {
-            func_0210c5dc(p);
+s32 func_020b4b40(char *scriptPath, void *taskParameter, u8 scheduleMode) {
+    /* Load an event script, attach its task context, and register it for updates. */
+    u8 *task = func_0210c594(EVENT_TASK_BYTES, data_02155c3c);
+    u8 *script = func_0210c924(scriptPath, (void *)func_020b5364);
+    *(u8 **)(task + EVENT_TASK_SCRIPT) = script;
+    if (script == NULL) {
+        if (task != NULL) {
+            func_0210c5dc(task);
         }
         return 0;
     }
-    *(void **)(q + 0x10) = p;
-    *(void **)(p + 0) = (void *)func_020b4f18;
-    *(u32 *)(p + 4) = 0x3e9;
-    *(void **)(p + 8) = p;
-    if (arg2 == 0) {
-        func_0210d9e4(p);
-    } else if (arg2 == 1) {
-        func_0210dab0(p);
+    *(void **)(script + SCRIPT_INTERPRETER_CONTEXT) = task;
+    *(void **)(task + EVENT_TASK_CALLBACK) = (void *)func_020b4f18;
+    *(u32 *)(task + EVENT_TASK_KIND) = EVENT_TASK_KIND_SCRIPT;
+    *(void **)(task + EVENT_TASK_CONTEXT) = task;
+    if (scheduleMode == 0) {
+        func_0210d9e4(task);
+    } else if (scheduleMode == 1) {
+        func_0210dab0(task);
     }
-    *(u8 *)(p + 0x68) = arg2;
-    *(u16 *)(p + 0x4c) = (u16)(u32)arg1;
-    func_021167f0(data_021601e8, p);
-    return (s32)p;
+    *(u8 *)(task + EVENT_TASK_SCHEDULE_MODE) = scheduleMode;
+    *(u16 *)(task + EVENT_TASK_PARAMETER) = (u16)(u32)taskParameter;
+    func_021167f0(data_021601e8, task);
+    return (s32)task;
 }
 
 void func_020b4c00(u8 *arg0) {
