@@ -4,7 +4,7 @@
 typedef struct BattlePendingLists {
     void *unk00;
     u8 sixValueListTail[8];
-    void *fourValueHead;
+    void *unk0c;
 } BattlePendingLists;
 typedef struct BattlePendingListOwner {
     u8 unk00[8];
