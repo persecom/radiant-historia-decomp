@@ -511,31 +511,32 @@ void func_0210d27c(s32 arg0) {
     slot[1] = 6;
 }
 
-void func_0210d314(s32 arg0, u8 arg1) {
-    s16 *slot;
-    s32 i;
-    if (arg0 < 0) {
+void func_0210d314(s32 sequenceId, u8 volume) {
+    /* Start a sequence at the requested volume, suppressing retriggers for six frames. */
+    s16 *freeSlot;
+    s32 slotIndex;
+    if (sequenceId < 0) {
         return;
     }
-    slot = NULL;
-    for (i = 0; i < 8; i++) {
-        if (arg0 == data_0216274c[i * 2]) {
-            slot = NULL;
+    freeSlot = NULL;
+    for (slotIndex = 0; slotIndex < AUDIO_SEQUENCE_TIMER_COUNT; slotIndex++) {
+        if (sequenceId == data_0216274c[slotIndex * 2]) {
+            freeSlot = NULL;
             break;
         }
-        if (slot == NULL && data_0216274c[i * 2] == -1) {
-            slot = &data_0216274c[i * 2];
+        if (freeSlot == NULL && data_0216274c[slotIndex * 2] == AUDIO_SEQUENCE_NONE) {
+            freeSlot = &data_0216274c[slotIndex * 2];
         }
     }
-    if (slot == NULL) {
+    if (freeSlot == NULL) {
         return;
     }
-    if (!(*(s32 (**)(void *, s32))(data_02155c7c + 4))(data_0216273c, arg0)) {
+    if (!(*(s32 (**)(void *, s32))(data_02155c7c + AUDIO_SEQUENCE_START_CALLBACK))(data_0216273c, sequenceId)) {
         return;
     }
-    func_02113ce8(data_0216273c, arg1);
-    slot[0] = (s16)arg0;
-    slot[1] = 6;
+    func_02113ce8(data_0216273c, volume);
+    freeSlot[AUDIO_SEQUENCE_TIMER_ID] = (s16)sequenceId;
+    freeSlot[AUDIO_SEQUENCE_TIMER_REMAINING] = AUDIO_SEQUENCE_RETRIGGER_DELAY;
 }
 
 void func_0210d3b0(s32 arg0) {
