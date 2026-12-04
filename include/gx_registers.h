@@ -59,4 +59,11 @@ enum GxFrameConstants {
     GX_MATRIX_LOAD_4X4_WORD_OFFSET = 6, GX_TEXTURE_MATRIX_TEXEL_SHIFT = 4,
     GX_FRAME_WHITE = 0x7fff, GX_FRAME_WHITE_MATERIAL = 0x7fff7fff
 };
+/* Named VRAM allocations are keyed by name checksum, ordinal and kind. */
+enum NamedVramAllocationLayout {
+    NAMED_VRAM_KIND = 0xc, NAMED_VRAM_ORDINAL = 0x16,
+    NAMED_VRAM_NAME_CHECKSUM = 0x18, NAMED_VRAM_NAME = 0x1a,
+    NAMED_VRAM_LIST_HEAD = 0x20, NAMED_VRAM_LIST_LINK_OFFSET = 0x2a,
+    NAMED_VRAM_ANY_KIND = 2
+};
 #endif
