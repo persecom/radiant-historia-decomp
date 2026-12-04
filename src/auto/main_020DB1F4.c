@@ -1,5 +1,6 @@
 /* 13 functions from 0x020DAA60 to 0x020DB864 (main), found by ds-decomp. */
 #include "common.h"
+#include "battle_cell_trap.h"
 extern u8 *data_02160260;
 extern void func_020da8c0(void *,s32);
 extern void actor_set_anim_state(void *,s32,s32);
@@ -38,26 +39,27 @@ s32 func_020db1f4(void *arg0, u8 *arg1, s32 arg2, s32 arg3) {
     return 0;
 }
 
-s32 func_020db298(void *arg0, u8 *arg1, s32 arg2, s32 arg3) {
-    if (arg1[7] == 8) {
-        s32 mask;
-        s32 bit;
-        u16 i;
-        u16 count;
-        bit = 1 << arg2;
-        mask = func_020deaf0(arg1, arg2, 1);
-        count = 0;
-        for (i = 0; i < 9; i++) {
-            if ((mask & (1 << i)) != 0 && (arg3 & (1 << i)) != 0) {
-                u8 *unit = (u8 *)func_0202e548((u8)i);
-                if (*(u16 *)(unit + 0x28) == 0) {
-                    func_02030878(arg0, arg1, unit, mask, bit, 1);
-                    count++;
+/* Install a trap skill on eligible cells with no trap effect and return its area mask. */
+s32 func_020db298(void *owner, u8 *skill, s32 targetCell, s32 eligibleCells) {
+    if (skill[BATTLE_SKILL_CATEGORY] == CELL_TRAP_SKILL_CATEGORY) {
+        s32 areaMask;
+        s32 targetBit;
+        u16 cellIndex;
+        u16 installedCount;
+        targetBit = 1 << targetCell;
+        areaMask = func_020deaf0(skill, targetCell, 1);
+        installedCount = 0;
+        for (cellIndex = 0; cellIndex < CELL_TRAP_PLAYER_GRID_CELLS; cellIndex++) {
+            if ((areaMask & (1 << cellIndex)) != 0 && (eligibleCells & (1 << cellIndex)) != 0) {
+                u8 *cell = (u8 *)func_0202e548((u8)cellIndex);
+                if (*(u16 *)(cell + CELL_TRAP_EFFECT_ID) == 0) {
+                    func_02030878(owner, skill, cell, areaMask, targetBit, 1);
+                    installedCount++;
                 }
             }
         }
-        if (count != 0) {
-            return mask;
+        if (installedCount != 0) {
+            return areaMask;
         }
     }
     return -1;
