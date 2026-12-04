@@ -30,40 +30,41 @@ void func_020d9e7c(void) {
 }
 
 BOOL func_020da008(s32);
-BOOL func_020d9ea8(u32 flags,s32 arg1) {
-u8 *p=data_02160258;
-if(flags) *(u32 *)(p+0x88)|=flags;
-if(*(u32 *)(p+0x88)&0x80000000) *(u32 *)(p+0x88)=0;
-if(*(u32 *)(p+0x88)&2) *(u32 *)(p+0x88)&=~1;
-if(*(u32 *)(p+0x88)&0x10) *(u32 *)(p+0x88)&=~8;
-if(arg1!=0) {
-s32 value=0;
-if(arg1>=0x30) {
-if(arg1>0x30 && arg1<=0x88) value=*(u16 *)(data_02160258+0x90)+*(u16 *)(data_02160258+0x94);
-else if(arg1>0x88) value=*(u16 *)(data_02160258+0x90)+*(u16 *)(data_02160258+0x92);
+BOOL func_020d9ea8(u32 requestedFlags,s32 distanceSelector) {
+/* Update field-camera distance transitions and report which requested flags remain active. */
+u8 *camera=data_02160258;
+if(requestedFlags) *(u32 *)(camera+FIELD_CAMERA_DISTANCE_FLAGS)|=requestedFlags;
+if(*(u32 *)(camera+FIELD_CAMERA_DISTANCE_FLAGS)&0x80000000) *(u32 *)(camera+FIELD_CAMERA_DISTANCE_FLAGS)=0;
+if(*(u32 *)(camera+FIELD_CAMERA_DISTANCE_FLAGS)&2) *(u32 *)(camera+FIELD_CAMERA_DISTANCE_FLAGS)&=~1;
+if(*(u32 *)(camera+FIELD_CAMERA_DISTANCE_FLAGS)&0x10) *(u32 *)(camera+FIELD_CAMERA_DISTANCE_FLAGS)&=~8;
+if(distanceSelector!=0) {
+s32 targetDistance=0;
+if(distanceSelector>=0x30) {
+if(distanceSelector>0x30 && distanceSelector<=0x88) targetDistance=*(u16 *)(data_02160258+FIELD_CAMERA_BASE_DISTANCE)+*(u16 *)(data_02160258+FIELD_CAMERA_NEAR_INCREMENT);
+else if(distanceSelector>0x88) targetDistance=*(u16 *)(data_02160258+FIELD_CAMERA_BASE_DISTANCE)+*(u16 *)(data_02160258+FIELD_CAMERA_FAR_INCREMENT);
 }
-if(*(u32 *)(p+0x88)&0x10) {
-if(arg1==0x30) value=*(u16 *)(data_02160258+0x90);
+if(*(u32 *)(camera+FIELD_CAMERA_DISTANCE_FLAGS)&0x10) {
+if(distanceSelector==0x30) targetDistance=*(u16 *)(data_02160258+FIELD_CAMERA_BASE_DISTANCE);
 }
-if(value!=0 && !(*(u32 *)(p+0x88)&0x20)) {
-func_020da008(value);
-*(u32 *)(p+0x88)|=0x10;
+if(targetDistance!=0 && !(*(u32 *)(camera+FIELD_CAMERA_DISTANCE_FLAGS)&0x20)) {
+func_020da008(targetDistance);
+*(u32 *)(camera+FIELD_CAMERA_DISTANCE_FLAGS)|=0x10;
 }
 }
-if(*(u32 *)(p+0x88)&1) {
+if(*(u32 *)(camera+FIELD_CAMERA_DISTANCE_FLAGS)&1) {
 data_02151fcc-=0x20000;
 if((data_02151fcc>>12)<0x200) {
 data_02151fcc=0x200000;
-*(u32 *)(p+0x88)&=~1;
+*(u32 *)(camera+FIELD_CAMERA_DISTANCE_FLAGS)&=~1;
 }
-} else if(*(u32 *)(p+0x88)&8) {
+} else if(*(u32 *)(camera+FIELD_CAMERA_DISTANCE_FLAGS)&8) {
 data_02151fcc+=0x20000;
-if((data_02151fcc>>12)>*(u16 *)(data_02160258+0x90)) {
-data_02151fcc=*(u16 *)(data_02160258+0x90)<<12;
-*(u32 *)(p+0x88)&=~8;
+if((data_02151fcc>>12)>*(u16 *)(data_02160258+FIELD_CAMERA_BASE_DISTANCE)) {
+data_02151fcc=*(u16 *)(data_02160258+FIELD_CAMERA_BASE_DISTANCE)<<12;
+*(u32 *)(camera+FIELD_CAMERA_DISTANCE_FLAGS)&=~8;
 }
 }
-return (*(u32 *)(p+0x88)&flags)!=0;
+return (*(u32 *)(camera+FIELD_CAMERA_DISTANCE_FLAGS)&requestedFlags)!=0;
 }
 
 BOOL func_020da008(s32 arg0) {
