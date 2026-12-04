@@ -14,6 +14,15 @@ enum AdxMemoryArchiveLayout {
     ADX_SOURCE_MEMORY = 2
 };
 /* Fixed-point view rectangles and OAM callbacks for the two 2D render surfaces. */
+/* Cell rendering callbacks may suppress drawing; matrix caches track surfaces used. */
+enum CellRenderDispatchLayout {
+    CELL_SURFACE_ENABLED = 0x10, CELL_SURFACE_BEFORE = 0x18,
+    CELL_SURFACE_AFTER = 0x1c, CELL_RENDER_DRAW_ENABLED = 0x30,
+    CELL_MATRIX_SURFACES_USED = 0x20, CELL_MATRIX_CACHE_NONE = -1,
+    CELL_SURFACE_TEXTURE = 0, CELL_SURFACE_MAIN_OBJ = 1,
+    CELL_SURFACE_SUB_OBJ = 2, CELL_SURFACE_INVALID = 3
+};
+
 enum ScreenRenderSurfaceLayout {
     SCREEN_SURFACE_X = 0, SCREEN_SURFACE_Y = 4,
     SCREEN_SURFACE_WIDTH = 8, SCREEN_SURFACE_HEIGHT = 12,
