@@ -6,8 +6,7 @@ enum FieldCameraEffectLayout {
     FIELD_CAMERA_EFFECT_FLAGS = 0xd8,
     FIELD_CAMERA_TRACKED_X = 0xac,
     FIELD_CAMERA_TRACKED_Z = 0xb0,
-    FIELD_CAMERA_TRACKED_Y = 0xb4,
-    FIELD_CAMERA_EFFECT_PHASE = 0xba
+    FIELD_CAMERA_TRACKED_Y = 0xb4
 };
 enum FieldCameraEffectFlag {
     FIELD_CAMERA_EFFECT_IDLE = 1,
