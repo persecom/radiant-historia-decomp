@@ -299,15 +299,19 @@ s32 func_0200be78(u8 *arg0) {
     return ret;
 }
 
-s32 func_0200bef8(u8 *arg0, void *arg1, u32 arg2, s32 arg3) {
- u8 buf[0x14]; u8 work[0x40]; u32 ret=0,i;
- func_02008f74(buf,0,0x14);
- func_02009008((void *)data_0215ef7c[5],work,data_0215ef7c[6]);
- if(arg3)ret=func_020118c0(1);
- func_02011bdc(buf,arg1,arg2,work,data_0215ef7c[6]);
- if(arg3)func_020118c0(ret);
- for(i=0;i<0x14;i+=4)if(*(u32 *)(buf+i)!=*(u32 *)(arg0+i))break;
- return i==0x14 ? 1:0;
+s32 func_0200bef8(u8 *expectedDigest, void *data, u32 dataBytes, s32 useAlternateHash) {
+    u8 digest[FS_OVERLAY_DIGEST_BYTES];
+    u8 key[0x40];
+    u32 previousHashMode = 0, digestOffset;
+    /* Compute the keyed SHA-1 digest and compare it with the expected overlay digest. */
+    func_02008f74(digest, 0, FS_OVERLAY_DIGEST_BYTES);
+    func_02009008((void *)data_0215ef7c[5], key, data_0215ef7c[6]);
+    if (useAlternateHash) previousHashMode = func_020118c0(1);
+    func_02011bdc(digest, data, dataBytes, key, data_0215ef7c[6]);
+    if (useAlternateHash) func_020118c0(previousHashMode);
+    for (digestOffset = 0; digestOffset < FS_OVERLAY_DIGEST_BYTES; digestOffset += 4)
+        if (*(u32 *)(digest + digestOffset) != *(u32 *)(expectedDigest + digestOffset)) break;
+    return digestOffset == FS_OVERLAY_DIGEST_BYTES ? 1 : 0;
 }
 
 extern void func_02008414(void);
