@@ -412,26 +412,27 @@ void func_02010e4c(void) {
     data_0215fa20[2] = 0;
 }
 
-void func_02010e80(u32 arg0, u32 arg1, u32 arg2) {
-    s32 ret;
-    u32 code = arg1 & 0x3f;
-    if (code == 0x11) {
-        if (data_0215fa20[1] != 0) {
+void func_02010e80(u32 fifoTag, u32 message, u32 fifoError) {
+    /* Latch card removal and terminate unless the registered callback vetoes it. */
+    s32 shouldTerminate;
+    u32 code = message & CARD_REMOVAL_MESSAGE_MASK;
+    if (code == CARD_REMOVAL_MESSAGE_PULLED_OUT) {
+        if (data_0215fa20[CARD_REMOVAL_DETECTED] != 0) {
             return;
         }
-        ret = 1;
-        data_0215fa20[1] = 1;
+        shouldTerminate = 1;
+        data_0215fa20[CARD_REMOVAL_DETECTED] = 1;
         func_0200fc34(1, 0);
-        if (data_0215fa20[2] != 0) {
-            ret = ((s32 (*)(void))data_0215fa20[2])();
+        if (data_0215fa20[CARD_REMOVAL_CALLBACK] != 0) {
+            shouldTerminate = ((s32 (*)(void))data_0215fa20[CARD_REMOVAL_CALLBACK])();
         }
-        if (ret == 0) {
+        if (shouldTerminate == 0) {
             return;
         }
         func_02010f20();
-    } else if (code == 0x2) {
-        data_0215fa20[0] += 1;
-        data_0215fa20[1] = 0;
+    } else if (code == CARD_REMOVAL_MESSAGE_RESET) {
+        data_0215fa20[CARD_REMOVAL_RESET_COUNT] += 1;
+        data_0215fa20[CARD_REMOVAL_DETECTED] = 0;
         func_0200fc34(2, 0);
     } else {
         func_02008414();
