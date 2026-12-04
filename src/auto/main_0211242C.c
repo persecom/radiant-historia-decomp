@@ -95,23 +95,24 @@ void func_02112564(u8 *arg0, s32 arg1) {
     func_0211242c(arg0, *(s16 *)(arg0 + 0x94), arg1);
 }
 
-void func_02112578(u8 *arg0, u8 arg1) {
-    u32 count = func_020c9c34(*(void **)(arg0 + 0x8c));
-    u16 i;
-    u8 *obj;
-    u8 val;
+/* Change the panel depth while preserving its children's relative draw order. */
+void func_02112578(u8 *panel, u8 depth) {
+    u32 childCount = func_020c9c34(*(void **)(panel + UI_PANEL_CHILDREN));
+    u16 childIndex;
+    u8 *child;
+    u8 baseDepth;
 
-    for (i = 0; i < count; i++) {
-        obj = ui_child_list_get(*(void **)(arg0 + 0x8c), i);
-        if (obj != NULL) {
-            ((void (*)(u8 *, u8))(*(void **)(obj + 0x1c)))(obj, arg1 + (obj[0x43] - arg0[0x98]));
+    for (childIndex = 0; childIndex < childCount; childIndex++) {
+        child = ui_child_list_get(*(void **)(panel + UI_PANEL_CHILDREN), childIndex);
+        if (child != NULL) {
+            ((void (*)(u8 *, u8))(*(void **)(child + UI_DEPTH_CHILD_SET_DEPTH)))(child, depth + (child[UI_PANEL_CHILD_DEPTH] - panel[UI_PANEL_ORIGIN_DEPTH]));
         }
     }
-    obj = *(u8 **)(arg0 + 0x90);
-    ((void (*)(u8 *, u8))(*(void **)(obj + 0x1c)))(obj, arg1 + (obj[0x38] - arg0[0x98]));
-    val = arg1 + (arg0[0x48] - arg0[0x98]);
-    arg0[0x98] = arg1;
-    func_02111a3c(arg0, val);
+    child = *(u8 **)(panel + UI_PANEL_DECORATION);
+    ((void (*)(u8 *, u8))(*(void **)(child + UI_DEPTH_CHILD_SET_DEPTH)))(child, depth + (child[UI_PANEL_DECORATION_DEPTH] - panel[UI_PANEL_ORIGIN_DEPTH]));
+    baseDepth = depth + (panel[UI_PANEL_BASE_DEPTH] - panel[UI_PANEL_ORIGIN_DEPTH]);
+    panel[UI_PANEL_ORIGIN_DEPTH] = depth;
+    func_02111a3c(panel, baseDepth);
 }
 
 u16 func_02112620(u8 *arg0) {
