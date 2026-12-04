@@ -19,4 +19,11 @@ enum FileMenuInputConstants {
     FILE_MENU_KEY_UP = 0x40, FILE_MENU_KEY_DOWN = 0x80,
     FILE_MENU_KEY_B = 2, FILE_MENU_KEY_X = 0x400, FILE_MENU_KEY_A = 1
 };
+/* Both display engines fade while the file menu starts and finishes. */
+enum FileMenuRunConstants {
+    FILE_MENU_DISPLAY_MASK = 3, FILE_MENU_FADE_IN_FRAMES = 10,
+    FILE_MENU_FADE_OUT_FRAMES = 20, FILE_MENU_BLACK_BRIGHTNESS = -16,
+    FILE_MENU_RESET_MODE = 0x1f, FILE_MENU_RETURN_MODE = 2,
+    FILE_MENU_RESET_PARAMETER = 0x02fffc20
+};
 #endif
