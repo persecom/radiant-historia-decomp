@@ -473,27 +473,28 @@ extern void func_020a9610(void *, void *, u32, void *, s32, s32);
 extern u32 func_020a96f0(void *);
 extern void func_020a98ac(void *);
 extern void func_020a98f4(void *);
-u32 func_020444a0(u32 arg0) {
-    u32 ret;
+/* Render a field message immediately and return its total glyph width. */
+u32 func_020444a0(u32 messageId) {
+    u32 textWidth;
 
-    func_020a8810(*(void **)(*(u8 **)(data_021600a8 + 4) + 0xb4), 0x11);
-    *(s32 *)(*(u8 **)(*(u8 **)(data_021600a8 + 4) + 0xb4) + 0x40) = 1;
-    func_020a994c(*(u8 **)(data_021600a8 + 4) + 0xb8);
+    func_020a8810(*(void **)(*(u8 **)(data_021600a8 + FIELD_MESSAGE_STATE) + FIELD_MESSAGE_DRAW_CONTEXT), FIELD_MESSAGE_STYLE);
+    *(s32 *)(*(u8 **)(*(u8 **)(data_021600a8 + FIELD_MESSAGE_STATE) + FIELD_MESSAGE_DRAW_CONTEXT) + FIELD_MESSAGE_DRAW_MODE) = 1;
+    func_020a994c(*(u8 **)(data_021600a8 + FIELD_MESSAGE_STATE) + FIELD_MESSAGE_PRINTER);
     func_020a9610(
-        *(u8 **)(data_021600a8 + 4) + 0xec,
-        *(void **)(*(u8 **)(data_021600a8 + 4) + 0xa4),
-        arg0,
-        *(void **)(*(u8 **)(data_021600a8 + 4) + 0xb4),
+        *(u8 **)(data_021600a8 + FIELD_MESSAGE_STATE) + FIELD_MESSAGE_READER,
+        *(void **)(*(u8 **)(data_021600a8 + FIELD_MESSAGE_STATE) + FIELD_MESSAGE_RESOURCE),
+        messageId,
+        *(void **)(*(u8 **)(data_021600a8 + FIELD_MESSAGE_STATE) + FIELD_MESSAGE_DRAW_CONTEXT),
         0,
         0
     );
-    ret = func_020a96f0(*(void **)(*(u8 **)(data_021600a8 + 4) + 0xfc));
-    func_020a98ac(*(u8 **)(data_021600a8 + 4) + 0xb8);
-    func_020a98f4(*(u8 **)(data_021600a8 + 4) + 0xb8);
-    *(s32 *)(*(u8 **)(*(u8 **)(data_021600a8 + 4) + 0xb4) + 0x4c) = 0x2bc000;
-    *(s32 *)(*(u8 **)(*(u8 **)(data_021600a8 + 4) + 0xb4) + 0x44) = 0x18000;
-    *(s32 *)(*(u8 **)(*(u8 **)(data_021600a8 + 4) + 0xb4) + 0x48) = 0x2000;
-    return ret;
+    textWidth = func_020a96f0(*(void **)(*(u8 **)(data_021600a8 + FIELD_MESSAGE_STATE) + FIELD_MESSAGE_TEXT));
+    func_020a98ac(*(u8 **)(data_021600a8 + FIELD_MESSAGE_STATE) + FIELD_MESSAGE_PRINTER);
+    func_020a98f4(*(u8 **)(data_021600a8 + FIELD_MESSAGE_STATE) + FIELD_MESSAGE_PRINTER);
+    *(s32 *)(*(u8 **)(*(u8 **)(data_021600a8 + FIELD_MESSAGE_STATE) + FIELD_MESSAGE_DRAW_CONTEXT) + FIELD_MESSAGE_DRAW_WIDTH) = 0x2bc000;
+    *(s32 *)(*(u8 **)(*(u8 **)(data_021600a8 + FIELD_MESSAGE_STATE) + FIELD_MESSAGE_DRAW_CONTEXT) + FIELD_MESSAGE_DRAW_X) = 0x18000;
+    *(s32 *)(*(u8 **)(*(u8 **)(data_021600a8 + FIELD_MESSAGE_STATE) + FIELD_MESSAGE_DRAW_CONTEXT) + FIELD_MESSAGE_DRAW_Y) = 0x2000;
+    return textWidth;
 }
 
 void func_02044568(void) {
