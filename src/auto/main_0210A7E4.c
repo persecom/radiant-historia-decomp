@@ -86,31 +86,40 @@ extern void func_021205ec(u32,const void *,u32);
 extern void func_0211e078(void *);
 /* Load an NCLR palette, allocate texture-palette VRAM when needed, and upload its colors. */
 s32 func_0210a7e4(void *resource,s32 baseName,s32 vramType) {
-void *allocation; u32 *palette=resource; u32 zero; u32 *paletteData; u32 compressionInfo; u32 paletteSize; u8 fileName[256];
-func_02005e80(fileName,data_02155c00,baseName);
-zero=0;paletteData=0;compressionInfo=0;
-allocation=func_0210ab44(&paletteData,(s32)fileName,(s32)&paletteSize);
-if(!allocation)return zero;
-if(!func_02117878(allocation,&compressionInfo))compressionInfo=zero;
-func_02006dc4(paletteData[PALETTE_DATA_PIXELS],paletteData[PALETTE_DATA_SIZE]);
-if(vramType==0) {
-palette[PALETTE_RESOURCE_VRAM_KEY]=func_0210f20c(fileName,(paletteSize+3)&~3,paletteSize<=8,zero);
-if(palette[PALETTE_RESOURCE_VRAM_KEY]==0) {
-data_02156154(palette[PALETTE_RESOURCE_VRAM_KEY]);
-if(allocation)func_0210c5dc(allocation);
-return 0;
-}
-palette[PALETTE_RESOURCE_VRAM_ADDRESS]=(u16)palette[PALETTE_RESOURCE_VRAM_KEY]*8;
-func_0210e3dc();
-if(compressionInfo)func_02118d0c(paletteData,compressionInfo,palette[PALETTE_RESOURCE_VRAM_ADDRESS],zero,(u32)palette);
-else func_02118c14(paletteData,palette[PALETTE_RESOURCE_VRAM_ADDRESS],zero,(u32)palette);
-if(func_0211860c(palette,zero))palette[PALETTE_RESOURCE_LOADED_ADDRESS]=func_02118600(palette,zero);
-} else {
-if(compressionInfo)func_02118d0c(paletteData,compressionInfo,0,vramType,(u32)palette);
-else func_02118c14(paletteData,0,vramType,(u32)palette);
-}
-if(allocation)func_0210c5dc(allocation);
-return 1;
+    void *allocation;
+    u32 *palette=resource;
+    u32 zero;
+    u32 *paletteData;
+    u32 compressionInfo;
+    u32 paletteSize;
+    u8 fileName[256];
+    func_02005e80(fileName,data_02155c00,baseName);
+    zero=0;
+    paletteData=0;
+    compressionInfo=0;
+    allocation=func_0210ab44(&paletteData,(s32)fileName,(s32)&paletteSize);
+    if(!allocation)return zero;
+    if(!func_02117878(allocation,&compressionInfo))compressionInfo=zero;
+    func_02006dc4(paletteData[PALETTE_DATA_PIXELS],paletteData[PALETTE_DATA_SIZE]);
+    if(vramType==0) {
+        palette[PALETTE_RESOURCE_VRAM_KEY]=func_0210f20c(fileName,(paletteSize+3)&~3,paletteSize<=8,zero);
+        if(palette[PALETTE_RESOURCE_VRAM_KEY]==0) {
+            data_02156154(palette[PALETTE_RESOURCE_VRAM_KEY]);
+            if(allocation)func_0210c5dc(allocation);
+            return 0;
+        }
+        palette[PALETTE_RESOURCE_VRAM_ADDRESS]=(u16)palette[PALETTE_RESOURCE_VRAM_KEY]*8;
+        func_0210e3dc();
+        if(compressionInfo)func_02118d0c(paletteData,compressionInfo,palette[PALETTE_RESOURCE_VRAM_ADDRESS],zero,(u32)palette);
+        else func_02118c14(paletteData,palette[PALETTE_RESOURCE_VRAM_ADDRESS],zero,(u32)palette);
+        if(func_0211860c(palette,zero))palette[PALETTE_RESOURCE_LOADED_ADDRESS]=func_02118600(palette,zero);
+    }
+    else {
+        if(compressionInfo)func_02118d0c(paletteData,compressionInfo,0,vramType,(u32)palette);
+        else func_02118c14(paletteData,0,vramType,(u32)palette);
+    }
+    if(allocation)func_0210c5dc(allocation);
+    return 1;
 }
 
 void *func_0210a984(s32 arg0) {
