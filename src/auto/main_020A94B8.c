@@ -156,38 +156,39 @@ u32 func_020a96f0(u32 arg0) {
     }
 }
 
-u32 func_020a9738(u32 arg0, u16 arg1) {
-    u32 total = 0;
-    u16 counter = arg1;
-    u32 i = 0;
-    u32 state[2];
-    s32 val;
-    state[0] = arg0;
-    state[1] = 0;
+/* Measure the requested line after skipping the encoded text header, recording marker controls. */
+u32 func_020a9738(u32 encodedText, u16 lineNumber) {
+    u32 lineWidth = 0;
+    u16 linesRemaining = lineNumber;
+    u32 headerSkipped = 0;
+    u32 cursor[2];
+    s32 code;
+    cursor[0] = encodedText;
+    cursor[1] = 0;
     while (1) {
-        val = func_020a932c(state);
-        if (i == 0) {
-            state[0] += val + 3;
-            i++;
+        code = func_020a932c(cursor);
+        if (headerSkipped == 0) {
+            cursor[0] += code + 3;
+            headerSkipped++;
             continue;
         }
-        if (val < 0x500) {
-            total += func_020a916c(val);
+        if (code < TEXT_MEASURE_GLYPH_LIMIT) {
+            lineWidth += func_020a916c(code);
             continue;
         }
-        if (val == 0xfd00) {
-            counter--;
-            if (counter == 0) {
+        if (code == TEXT_MEASURE_NEWLINE) {
+            linesRemaining--;
+            if (linesRemaining == 0) {
                 break;
             }
-            total = 0;
+            lineWidth = 0;
             continue;
         }
-        if (val == 0xfd14) {
+        if (code == TEXT_MEASURE_MARKER) {
             data_021601d4 = 1;
         }
     }
-    return total;
+    return lineWidth;
 }
 
 u32 func_020a97e4(void **arg0, u32 arg1) {
