@@ -412,28 +412,29 @@ void func_020b92d4(void) {
 }
 
 void func_020b9350(void) {
-u8 *p=data_021601ec;
-u8 *obj=ui_child_list_get(*(void **)(p+0x4c),2);
-s32 val=(*(s32 *)(p+0x5c)*60)/100;
-*(s32 *)(p+0x5c)=val;
-((void (*)(u8 *,s32))(*(void **)(obj+0x10)))(obj,(s16)((val>>12)-0xe6));
-((void (*)(u8 *,s32))(*(void **)(obj+0x14)))(obj,0x19);
-obj=ui_child_list_get(*(void **)(p+0x4c),0xd);
-val=(*(s32 *)(p+0x5c)*60)/100;
-*(s32 *)(p+0x5c)=val;
-((void (*)(u8 *,s32))(*(void **)(obj+0x10)))(obj,(s16)((val>>12)-0xe6));
-obj=ui_child_list_get(*(void **)(p+0x4c),0xf);
-val=(*(s32 *)(p+0x5c)*60)/100;
-*(s32 *)(p+0x5c)=val;
-((void (*)(u8 *,s32))(*(void **)(obj+0x10)))(obj,(s16)((val>>12)-0xca));
-obj=ui_child_list_get(*(void **)(p+0x4c),0xc);
-val=(*(s32 *)(p+0x5c)*60)/100;
-*(s32 *)(p+0x5c)=val;
-((void (*)(u8 *,s32))(*(void **)(obj+0x10)))(obj,(s16)((val>>12)-0xe1));
-if(*(s32 *)(p+0x5c)<0x800) {
-*(s32 *)(p+0x40)=2;
-func_020b8aac();
-}
+    /* Ease the item menu's four child widgets into place, then enter state 2. */
+    u8 *menu=data_021601ec;
+    u8 *widget=ui_child_list_get(*(void **)(menu+ITEM_MENU_CHILDREN),2);
+    s32 slideOffset=(*(s32 *)(menu+ITEM_MENU_SLIDE_OFFSET)*60)/100;
+    *(s32 *)(menu+ITEM_MENU_SLIDE_OFFSET)=slideOffset;
+    ((void (*)(u8 *,s32))(*(void **)(widget+0x10)))(widget,(s16)((slideOffset>>12)-0xe6));
+    ((void (*)(u8 *,s32))(*(void **)(widget+0x14)))(widget,0x19);
+    widget=ui_child_list_get(*(void **)(menu+ITEM_MENU_CHILDREN),0xd);
+    slideOffset=(*(s32 *)(menu+ITEM_MENU_SLIDE_OFFSET)*60)/100;
+    *(s32 *)(menu+ITEM_MENU_SLIDE_OFFSET)=slideOffset;
+    ((void (*)(u8 *,s32))(*(void **)(widget+0x10)))(widget,(s16)((slideOffset>>12)-0xe6));
+    widget=ui_child_list_get(*(void **)(menu+ITEM_MENU_CHILDREN),0xf);
+    slideOffset=(*(s32 *)(menu+ITEM_MENU_SLIDE_OFFSET)*60)/100;
+    *(s32 *)(menu+ITEM_MENU_SLIDE_OFFSET)=slideOffset;
+    ((void (*)(u8 *,s32))(*(void **)(widget+0x10)))(widget,(s16)((slideOffset>>12)-0xca));
+    widget=ui_child_list_get(*(void **)(menu+ITEM_MENU_CHILDREN),0xc);
+    slideOffset=(*(s32 *)(menu+ITEM_MENU_SLIDE_OFFSET)*60)/100;
+    *(s32 *)(menu+ITEM_MENU_SLIDE_OFFSET)=slideOffset;
+    ((void (*)(u8 *,s32))(*(void **)(widget+0x10)))(widget,(s16)((slideOffset>>12)-0xe1));
+    if(*(s32 *)(menu+ITEM_MENU_SLIDE_OFFSET)<0x800) {
+        *(s32 *)(menu+ITEM_MENU_STATE)=2;
+        func_020b8aac();
+    }
 }
 
 /* Open the selected item's category and restore the item-list cursor and detail panels. */
