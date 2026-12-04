@@ -94,18 +94,19 @@ void func_021165e0(u8 *arg0) {
     }
 }
 
-void func_02116604(void *arg0, void *arg1) {
-    s32 irq = func_02008128();
-    u8 *node = func_02116958(arg0, NULL);
-    while (node != NULL) {
-        u8 *next = func_02116958(arg0, node);
-        if (*(void **)(node + 8) == arg1) {
-            linked_list_remove(arg0, node);
-            func_02116674(node);
+void func_02116604(void *workList, void *player) {
+    /* Remove this player's queued stream work and return it to the pool with IRQs disabled. */
+    s32 savedIrqState = func_02008128();
+    u8 *work = func_02116958(workList, NULL);
+    while (work != NULL) {
+        u8 *nextWork = func_02116958(workList, work);
+        if (*(void **)(work + SOUND_STREAM_WORK_PLAYER) == player) {
+            linked_list_remove(workList, work);
+            func_02116674(work);
         }
-        node = next;
+        work = nextWork;
     }
-    func_0200813c(irq);
+    func_0200813c(savedIrqState);
 }
 
 void func_02116674(void *arg0) {
