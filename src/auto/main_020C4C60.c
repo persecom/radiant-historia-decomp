@@ -2,7 +2,8 @@
 #include "common.h"
 typedef struct { s16 data[27]; } Unk_020c4e00_27;
 extern const Unk_020c4e00_27 data_02144540;
-typedef struct { s16 data[10]; } Unk_020c4fa4_10;
+#include "panel_quad.h"
+typedef PanelQuadPacket Unk_020c4fa4_10;
 typedef struct { s16 data[27]; } Unk_020c4c60_27;
 typedef struct { s16 data[36]; } Unk_020c4fa4_36;
 extern const Unk_020c4fa4_10 data_02144504;
