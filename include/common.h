@@ -3,6 +3,18 @@
 #ifndef COMMON_H
 #define COMMON_H
 
+/* Byte offsets in the NitroSystem global 3D command and transform state. */
+enum NNSG3dGlobalLayout {
+    G3D_GLB_BASE_TRANSLATION_X = 0xe0,
+    G3D_GLB_BASE_TRANSLATION_Y = 0xe4,
+    G3D_GLB_BASE_TRANSLATION_Z = 0xe8,
+    G3D_GLB_BASE_SCALE_X = 0xec,
+    G3D_GLB_BASE_SCALE_Y = 0xf0,
+    G3D_GLB_BASE_SCALE_Z = 0xf4,
+    G3D_GLB_FLAGS = 0xfc,
+    G3D_FX_ONE = 0x1000
+};
+
 /* Split VRAM upload state, indexed in words. */
 enum VramUploadLayout {
     VRAM_UPLOAD_FIRST_BASE = 1,
