@@ -1,5 +1,6 @@
 /* 19 functions from 0x020A84B8 to 0x020A94B8 (main), found by ds-decomp. */
 #include "common.h"
+#include "font_surface.h"
 extern u8 *data_02160078, *data_02160204;
 extern u8 *data_02162880;
 void func_020a87b0(void *arg0);
@@ -60,39 +61,40 @@ void *func_020a84b8(s32 arg0, s32 arg1) {
 }
 
 void func_0210dbd0(void *);
-void *func_020a8604(s32 arg0, s32 arg1) {
-    s32 w = 8 << arg0;
-    s32 h = 8 << arg1;
-    u8 *p = (u8 *)func_0210c594(0x54, data_02155c3c);
-    u32 texKey;
-    u32 rowBytes;
-    u32 *buf;
+/* Create a 2-bit font texture surface and register its update task. */
+void *func_020a8604(s32 widthShift, s32 heightShift) {
+    s32 width = 8 << widthShift;
+    s32 height = 8 << heightShift;
+    u8 *surface = (u8 *)func_0210c594(FONT_TEXTURE_SURFACE_SIZE, data_02155c3c);
+    u32 textureKey;
+    u32 dirtyRowBytes;
+    u32 *dirtyRows;
 
-    *(s32 *)(p + 0x14) = (w * h) >> 2;
-    *(void **)(p + 0x10) = func_0210c594(*(s32 *)(p + 0x14), 0x10);
-    texKey = data_02156150(*(s32 *)(p + 0x14), 0, 0);
-    *(u32 *)(p + 0x34) = texKey;
-    *(u32 *)(p + 0x38) = ((u16)texKey & ~0xE0000000) | 0x48000000 | (arg0 << 20) | (arg1 << 23) | 0x20000000;
-    *(u32 *)(p + 0x3c) = (u16)data_02160148[0] & ~0xE0000000;
-    *(s32 *)(p + 0x40) = 1;
-    *(s32 *)(p + 0x18) = w;
-    *(s32 *)(p + 0x1c) = h;
-    *(void (**)(void))(p + 0x0) = (void (*)(void))func_020a8ba4;
-    *(void (**)(void))(p + 0x4) = func_020a8a50;
-    *(void (**)(void *))(p + 0x8) = func_020a899c;
-    *(void (**)(void *))(p + 0xc) = func_020a87b0;
-    rowBytes = (((u32)(h + 0x1f)) >> 5) << 2;
-    buf = (u32 *)func_0210c594((s32)(rowBytes + 8), data_02155c3c);
-    buf[0] = (u32)h;
-    buf[1] = rowBytes;
-    *(u32 **)(p + 0x50) = buf;
-    func_02008e68(-1, (u8 *)*(void **)(p + 0x50) + 8, *(u32 *)((u8 *)*(void **)(p + 0x50) + 4));
-    func_020a899c(p);
-    *(void (**)(void))(p + 0x20) = func_020a9058;
-    *(s32 *)(p + 0x24) = 0x3ec;
-    *(void **)(p + 0x28) = p;
-    func_0210dbd0(p + 0x20);
-    return p;
+    *(s32 *)(surface + FONT_TEXTURE_PIXEL_BYTES) = (width * height) >> 2;
+    *(void **)(surface + FONT_SURFACE_PIXELS) = func_0210c594(*(s32 *)(surface + FONT_TEXTURE_PIXEL_BYTES), 0x10);
+    textureKey = data_02156150(*(s32 *)(surface + FONT_TEXTURE_PIXEL_BYTES), 0, 0);
+    *(u32 *)(surface + FONT_TEXTURE_KEY) = textureKey;
+    *(u32 *)(surface + FONT_TEXTURE_IMAGE_PARAMS) = ((u16)textureKey & ~0xE0000000) | 0x48000000 | (widthShift << 20) | (heightShift << 23) | 0x20000000;
+    *(u32 *)(surface + FONT_TEXTURE_PALETTE_BASE) = (u16)data_02160148[0] & ~0xE0000000;
+    *(s32 *)(surface + FONT_TEXTURE_FIELD_40) = 1;
+    *(s32 *)(surface + FONT_SURFACE_WIDTH) = width;
+    *(s32 *)(surface + FONT_SURFACE_HEIGHT) = height;
+    *(void (**)(void))(surface + 0x0) = (void (*)(void))func_020a8ba4;
+    *(void (**)(void))(surface + 0x4) = func_020a8a50;
+    *(void (**)(void *))(surface + 0x8) = func_020a899c;
+    *(void (**)(void *))(surface + 0xc) = func_020a87b0;
+    dirtyRowBytes = (((u32)(height + 0x1f)) >> 5) << 2;
+    dirtyRows = (u32 *)func_0210c594((s32)(dirtyRowBytes + 8), data_02155c3c);
+    dirtyRows[0] = (u32)height;
+    dirtyRows[1] = dirtyRowBytes;
+    *(u32 **)(surface + FONT_TEXTURE_DIRTY_ROWS) = dirtyRows;
+    func_02008e68(-1, (u8 *)*(void **)(surface + FONT_TEXTURE_DIRTY_ROWS) + 8, *(u32 *)((u8 *)*(void **)(surface + FONT_TEXTURE_DIRTY_ROWS) + 4));
+    func_020a899c(surface);
+    *(void (**)(void))(surface + FONT_TEXTURE_UPDATE_TASK) = func_020a9058;
+    *(s32 *)(surface + FONT_TEXTURE_UPDATE_PRIORITY) = 0x3ec;
+    *(void **)(surface + FONT_TEXTURE_UPDATE_OWNER) = surface;
+    func_0210dbd0(surface + FONT_TEXTURE_UPDATE_TASK);
+    return surface;
 }
 
 void func_020a8750(void *arg0) {
