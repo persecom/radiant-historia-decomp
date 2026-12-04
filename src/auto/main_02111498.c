@@ -542,21 +542,22 @@ void func_021120ac(u8 *arg0) {
     }
 }
 
-s32 func_02112110(u8 *arg0) {
-    func_02111674(arg0);
-    if (*(void **)(arg0 + 0x8c) == NULL) {
-        void *p = func_0210c594(8, data_02155c3c);
-        *(void **)(arg0 + 0x8c) = p;
-        func_020c992c(p);
+/* Initialize the extended list's child container and default styled panel. */
+s32 func_02112110(u8 *list) {
+    func_02111674(list);
+    if (*(void **)(list + UI_LIST_PANEL_CHILDREN) == NULL) {
+        void *children = func_0210c594(UI_LIST_CHILD_CONTAINER_BYTES, data_02155c3c);
+        *(void **)(list + UI_LIST_PANEL_CHILDREN) = children;
+        func_020c992c(children);
     }
-    if (*(void **)(arg0 + 0x90) == NULL) {
-        void *p = func_020c641c(0xf);
-        *(void **)(arg0 + 0x90) = p;
-        ((void (*)(void *))*(void **)p)(p);
-        ((void (*)(void *, s32))*(void **)(p + 0x10))(p, 5);
-        ((void (*)(void *, s32))*(void **)(p + 0x14))(p, 3);
+    if (*(void **)(list + UI_LIST_PANEL_WIDGET) == NULL) {
+        void *panel = func_020c641c(UI_LIST_PANEL_WIDGET_TYPE);
+        *(void **)(list + UI_LIST_PANEL_WIDGET) = panel;
+        ((void (*)(void *))*(void **)panel)(panel);
+        ((void (*)(void *, s32))*(void **)(panel + 0x10))(panel, UI_LIST_PANEL_STYLE_X);
+        ((void (*)(void *, s32))*(void **)(panel + 0x14))(panel, UI_LIST_PANEL_STYLE_Y);
     }
-    func_0211078c(*(void **)(arg0 + 0x90));
+    func_0211078c(*(void **)(list + UI_LIST_PANEL_WIDGET));
     return 0;
 }
 
