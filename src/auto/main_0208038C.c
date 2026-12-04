@@ -153,15 +153,16 @@ void func_02080b58(u32 characterId) {
     *(s8 *)(data_0216010c + EQUIPMENT_PORTRAIT_CHARACTER) = (s8)characterId;
 }
 
+/* Move both equipment portraits toward their final X coordinate and advance the slide timer. */
 void func_02080c68(void) {
-    void *p = NULL;
-    if (*(void **)(data_0216010c + 0x5000 + 0x564)) {
-        p = *(void **)(data_0216010c + 0x5000 + 0x564);
-        *(u32 *)((u8 *)p + 0x14) = (6 * *(u8 *)(data_0216010c + 0x5000 + 0x56c) + 0x82) << 12;
-        p = *(void **)(data_0216010c + 0x5000 + 0x568);
-        *(u32 *)((u8 *)p + 0x14) = (6 * *(u8 *)(data_0216010c + 0x5000 + 0x56c) + 0x82) << 12;
-        if (*(u8 *)(data_0216010c + 0x5000 + 0x56c) != 0) {
-            (*(u8 *)(data_0216010c + 0x556c))--;
+    void *portrait = NULL;
+    if (*(void **)(data_0216010c + EQUIP_SLIDE_LEFT_PORTRAIT)) {
+        portrait = *(void **)(data_0216010c + EQUIP_SLIDE_LEFT_PORTRAIT);
+        *(u32 *)((u8 *)portrait + EQUIP_SLIDE_SPRITE_X) = (EQUIP_SLIDE_PIXELS_PER_TICK * *(u8 *)(data_0216010c + EQUIP_SLIDE_TICKS) + EQUIP_SLIDE_FINAL_X) << EQUIP_SLIDE_FRACTION_BITS;
+        portrait = *(void **)(data_0216010c + EQUIP_SLIDE_RIGHT_PORTRAIT);
+        *(u32 *)((u8 *)portrait + EQUIP_SLIDE_SPRITE_X) = (EQUIP_SLIDE_PIXELS_PER_TICK * *(u8 *)(data_0216010c + EQUIP_SLIDE_TICKS) + EQUIP_SLIDE_FINAL_X) << EQUIP_SLIDE_FRACTION_BITS;
+        if (*(u8 *)(data_0216010c + EQUIP_SLIDE_TICKS) != 0) {
+            (*(u8 *)(data_0216010c + EQUIP_SLIDE_TICKS))--;
         }
     }
 }
