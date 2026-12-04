@@ -489,24 +489,25 @@ BOOL func_02107494(u8 *arg0, char *arg1) {
     return 1;
 }
 
-BOOL func_02107514(u8 *arg0, char *arg1) {
-    char buf[0x100];
-    u32 sp8;
-    void *sp4 = NULL;
-    void *sp0 = NULL;
-    void *p;
+/* Load an NCLR palette and retain its optional palette-compression metadata. */
+BOOL func_02107514(u8 *resource, char *basePath) {
+    char path[SCREEN_PALETTE_PATH_CAPACITY];
+    u32 fileSize;
+    void *paletteData = NULL;
+    void *compressionInfo = NULL;
+    void *file;
 
-    func_02005e80(buf, data_0215597c, arg1);
-    p = (void *)func_0210ab44(&sp4, buf, &sp8);
-    if (p == NULL) {
+    func_02005e80(path, data_0215597c, basePath);
+    file = (void *)func_0210ab44(&paletteData, path, &fileSize);
+    if (file == NULL) {
         return 0;
     }
-    if (func_02117878(p, &sp0) == 0) {
-        sp0 = NULL;
+    if (func_02117878(file, &compressionInfo) == 0) {
+        compressionInfo = NULL;
     }
-    *(void **)(arg0 + 0) = p;
-    *(void **)(arg0 + 0x14) = sp4;
-    *(void **)(arg0 + 0x1c) = sp0;
+    *(void **)(resource + SCREEN_PALETTE_FILE) = file;
+    *(void **)(resource + SCREEN_PALETTE_DATA) = paletteData;
+    *(void **)(resource + SCREEN_PALETTE_COMPRESSION) = compressionInfo;
     return 1;
 }
 
