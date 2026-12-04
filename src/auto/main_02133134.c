@@ -535,70 +535,71 @@ extern u8 data_0215baf8[32];
 extern u8 data_0215bb18[36];
 extern void func_02133688(void);
 extern void func_02133694(void);
-s32 func_02133a48(u8 *arg0, s32 arg1, u8 *arg2) {
-    s32 off;
-    s32 sz;
-    s32 buf_size;
-    u8 *buf;
-    s32 copy_len;
-    s32 pad;
+s32 func_02133a48(u8 *stream, s32 requestedBlocks, u8 *destination) {
+    /* Read logical blocks from the memory descriptor, zero-fill missing bytes, and advance the position. */
+    s32 byteOffset;
+    s32 byteCount;
+    s32 bufferSize;
+    u8 *buffer;
+    s32 copyLength;
+    s32 paddingBytes;
 
-    if (arg0 == NULL) {
+    if (stream == NULL) {
         func_021336c0(0, data_0215badc);
         return 0;
     }
-    if (arg1 < 0) {
-        func_021336c0((s32)arg0, data_0215baf8);
+    if (requestedBlocks < 0) {
+        func_021336c0((s32)stream, data_0215baf8);
         return 0;
     }
-    if (arg2 == NULL) {
-        func_021336c0((s32)arg0, data_0215bb18);
+    if (destination == NULL) {
+        func_021336c0((s32)stream, data_0215bb18);
         return 0;
     }
-    if (arg1 == 0) {
-        *(s8 *)(arg0 + 1) = 1;
+    if (requestedBlocks == 0) {
+        *(s8 *)(stream + MEMORY_STREAM_STATUS) = MEMORY_STREAM_READY;
         return 0;
     }
-    if (*(s8 *)(arg0 + 1) == 2) {
+    if (*(s8 *)(stream + MEMORY_STREAM_STATUS) == MEMORY_STREAM_BUSY) {
         return 0;
     }
 
     func_02133688();
-    *(s32 *)(arg0 + 0x14) = 0;
-    if (arg1 >= *(s32 *)(arg0 + 0xc) - *(s32 *)(arg0 + 0x10)) {
-        arg1 = *(s32 *)(arg0 + 0xc) - *(s32 *)(arg0 + 0x10);
+    *(s32 *)(stream + MEMORY_STREAM_BYTES_READ) = 0;
+    if (requestedBlocks >= *(s32 *)(stream + MEMORY_STREAM_BLOCK_COUNT) - *(s32 *)(stream + MEMORY_STREAM_POSITION)) {
+        requestedBlocks = *(s32 *)(stream + MEMORY_STREAM_BLOCK_COUNT) - *(s32 *)(stream + MEMORY_STREAM_POSITION);
     }
-    *(s32 *)(arg0 + 0x18) = arg1;
-    off = *(s32 *)(arg0 + 0x10) * *(s32 *)(arg0 + 4);
-    sz = arg1 * *(s32 *)(arg0 + 4);
-    if (sz == 0) {
-        *(s8 *)(arg0 + 1) = 1;
+    *(s32 *)(stream + MEMORY_STREAM_REQUEST_BLOCKS) = requestedBlocks;
+    byteOffset = *(s32 *)(stream + MEMORY_STREAM_POSITION) * *(s32 *)(stream + MEMORY_STREAM_BLOCK_SIZE);
+    byteCount = requestedBlocks * *(s32 *)(stream + MEMORY_STREAM_BLOCK_SIZE);
+    if (byteCount == 0) {
+        *(s8 *)(stream + MEMORY_STREAM_STATUS) = MEMORY_STREAM_READY;
         func_02133694();
         return 0;
     }
 
-    *(s8 *)(arg0 + 1) = 2;
-    *(s32 *)(arg0 + 0x30) = off;
-    *(s32 *)(arg0 + 0x34) = sz;
-    buf = (u8 *)func_02133750(arg0 + 0x1c, &buf_size);
-    copy_len = buf_size - *(s32 *)(arg0 + 0x30);
-    if (*(s32 *)(arg0 + 0x34) <= copy_len) {
-        copy_len = *(s32 *)(arg0 + 0x34);
+    *(s8 *)(stream + MEMORY_STREAM_STATUS) = MEMORY_STREAM_BUSY;
+    *(s32 *)(stream + MEMORY_STREAM_BYTE_OFFSET) = byteOffset;
+    *(s32 *)(stream + MEMORY_STREAM_BYTE_COUNT) = byteCount;
+    buffer = (u8 *)func_02133750(stream + MEMORY_STREAM_DESCRIPTOR, &bufferSize);
+    copyLength = bufferSize - *(s32 *)(stream + MEMORY_STREAM_BYTE_OFFSET);
+    if (*(s32 *)(stream + MEMORY_STREAM_BYTE_COUNT) <= copyLength) {
+        copyLength = *(s32 *)(stream + MEMORY_STREAM_BYTE_COUNT);
     }
     func_02133694();
 
-    func_02013858(arg2, buf + *(s32 *)(arg0 + 0x30), copy_len);
-    pad = *(s32 *)(arg0 + 0x34) - copy_len;
-    if (pad > 0) {
-        func_02013878(arg2 + copy_len, 0, pad);
+    func_02013858(destination, buffer + *(s32 *)(stream + MEMORY_STREAM_BYTE_OFFSET), copyLength);
+    paddingBytes = *(s32 *)(stream + MEMORY_STREAM_BYTE_COUNT) - copyLength;
+    if (paddingBytes > 0) {
+        func_02013878(destination + copyLength, 0, paddingBytes);
     }
 
     func_02133688();
-    *(s32 *)(arg0 + 0x14) = *(s32 *)(arg0 + 0x18) * *(s32 *)(arg0 + 4);
-    *(s32 *)(arg0 + 0x10) += *(s32 *)(arg0 + 0x18);
-    *(s8 *)(arg0 + 1) = 1;
+    *(s32 *)(stream + MEMORY_STREAM_BYTES_READ) = *(s32 *)(stream + MEMORY_STREAM_REQUEST_BLOCKS) * *(s32 *)(stream + MEMORY_STREAM_BLOCK_SIZE);
+    *(s32 *)(stream + MEMORY_STREAM_POSITION) += *(s32 *)(stream + MEMORY_STREAM_REQUEST_BLOCKS);
+    *(s8 *)(stream + MEMORY_STREAM_STATUS) = MEMORY_STREAM_READY;
     func_02133694();
-    return *(s32 *)(arg0 + 0x18);
+    return *(s32 *)(stream + MEMORY_STREAM_REQUEST_BLOCKS);
 }
 
 void func_02133bbc(void *arg0) {
