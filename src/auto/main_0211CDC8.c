@@ -1,5 +1,6 @@
 /* 24 functions from 0x0211CDC8 to 0x0211DDAC (main), found by ds-decomp. */
 #include "common.h"
+#include "model_instance.h"
 
 extern u8 data_021701fc[];
 extern u8 data_0217032c[];
@@ -295,10 +296,10 @@ void func_0211d49c(u8 *arg0) {
 s32 func_0211d520(u8 *modelSet, void *textureResource) {
     u32 modelIndex;
     s32 allFound = 1;
-    for (modelIndex = 0; modelIndex < *(u8 *)(modelSet + 9); modelIndex++) {
+    for (modelIndex = 0; modelIndex < *(u8 *)(modelSet + MODEL_SET_COUNT); modelIndex++) {
         u8 *model = NULL;
         if (modelSet != NULL) {
-            u32 *entry = (u32 *)get_res_data_by_idx(modelSet + 8, modelIndex);
+            u32 *entry = (u32 *)get_res_data_by_idx(modelSet + MODEL_SET_DICTIONARY, modelIndex);
             if (entry != NULL) {
                 model = modelSet + *entry;
                 goto got_model;
