@@ -15,6 +15,18 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Save-slot confirmation state and per-slot availability records. */
+enum SaveConfirmLayout {
+    SAVE_CONFIRM_STATE = 0,
+    SAVE_CONFIRM_SLOT_AVAILABLE = 0x710,
+    SAVE_CONFIRM_RECORD_STRIDE = 16,
+    SAVE_CONFIRM_GAME_SLOT = 0x7f,
+    SAVE_CONFIRM_OBJECT_ACTIVE = 0x40,
+    SAVE_CONFIRM_WIDGET_VISIBLE = 2,
+    SAVE_CONFIRM_STATE_PROMPT = 1,
+    SAVE_CONFIRM_STATE_LOADING = 5
+};
+
 /* Timed camera shake stores signed offsets, amplitudes, delay and duration. */
 enum TimedCameraShakeLayout {
     TIMED_SHAKE_OFFSET_X = 0xc, TIMED_SHAKE_OFFSET_Y = 0xe,
