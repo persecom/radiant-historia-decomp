@@ -23,4 +23,11 @@ enum TitleMarkerAnimation {
     TITLE_MARKER_STEP = 8,
     TITLE_MARKER_CYCLE = 32
 };
+/* Scene-owned sprite references use 16-byte intrusive-list nodes. */
+enum SceneSpriteReferenceLayout {
+    SCENE_SPRITE_REFERENCE_LIST = 0x1a0,
+    SCENE_SPRITE_REFERENCE_BYTES = 0x10,
+    SCENE_SPRITE_REFERENCE_OBJECT = 4,
+    SCENE_REFERENCED_SPRITE_FLAGS = 0x18, SCENE_REFERENCED_SPRITE_ACTIVE = 1
+};
 #endif
