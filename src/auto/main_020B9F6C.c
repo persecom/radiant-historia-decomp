@@ -201,29 +201,30 @@ s32 func_020ba504(u8 *arg0) {
     return 0;
 }
 
+/* Remove the selected inventory entry and advance the item menu after checking the pending item. */
 void func_020ba520(void) {
-    void *p = data_021601ec;
-    u8 *node = func_02112048(ui_child_list_get(*(void **)((u8 *)p + 0x4c), 2));
-    u32 v = func_02022068(*(u16 *)(node + 2));
-    u16 kind;
-    s32 flag;
-    if (node[6] & 1) {
+    void *menu = data_021601ec;
+    u8 *entry = func_02112048(ui_child_list_get(*(void **)((u8 *)menu + ITEM_MENU_CHILDREN), 2));
+    u32 quantity = func_02022068(*(u16 *)(entry + ITEM_MENU_ENTRY_ITEM));
+    u16 category;
+    s32 removeOne;
+    if (entry[ITEM_MENU_ENTRY_FLAGS] & ITEM_MENU_ENTRY_DISABLED) {
         return;
     }
-    kind = *(u16 *)(node + 4);
-    flag = kind == 1 ? 1 : (kind == 2 ? 1 : (kind == 3 ? 1 : 0));
-    if (flag != 0) {
-        func_020220b0(*(u16 *)(node + 2), ~0);
+    category = *(u16 *)(entry + ITEM_MENU_ENTRY_CATEGORY);
+    removeOne = category == INVENTORY_MENU_IDS_301_424 ? 1 : (category == INVENTORY_MENU_IDS_520_619 ? 1 : (category == INVENTORY_MENU_IDS_701_797 ? 1 : 0));
+    if (removeOne != 0) {
+        func_020220b0(*(u16 *)(entry + ITEM_MENU_ENTRY_ITEM), ~0);
     } else {
-        func_020220b0(*(u16 *)(node + 2), -v);
+        func_020220b0(*(u16 *)(entry + ITEM_MENU_ENTRY_ITEM), -quantity);
     }
-    if ((func_021136b0(*(u16 *)((u8 *)p + 0xa2)) & 2) != 0) {
-        *(u32 *)((u8 *)p + 0x40) = 2;
+    if ((func_021136b0(*(u16 *)((u8 *)menu + ITEM_MENU_PENDING_ITEM)) & 2) != 0) {
+        *(u32 *)((u8 *)menu + ITEM_MENU_STATE) = 2;
         func_020b8aac();
         return;
     }
     func_020ba604();
-    *(u32 *)((u8 *)p + 0x40) = 3;
+    *(u32 *)((u8 *)menu + ITEM_MENU_STATE) = 3;
     func_020b8aac();
 }
 
