@@ -408,7 +408,7 @@ void func_02114c80(void) {
     func_02009580(p->unk_24, p->unk_28, p->unk_2c >= 0 ? (1u << p->unk_2c) : 0, 0);
 }
 
-/* Open a sound archive by file ID or path and select it after loading its metadata. */
+/* Open a sound archive and select it after loading metadata. */
 void func_02114d00(u8 *archive, void *path, s32 soundHeap, s32 loadSymbols) {
     *(s32 *)(archive + SOUND_ARCHIVE_INFO) = 0;
     *(s32 *)(archive + SOUND_ARCHIVE_FAT) = 0;
@@ -419,7 +419,7 @@ void func_02114d00(u8 *archive, void *path, s32 soundHeap, s32 loadSymbols) {
     *(s32 *)(archive + SOUND_ARCHIVE_UNK_8C) = 0;
     if (func_0200b8fc(archive + SOUND_ARCHIVE_FILE_ID, path) != 0) {
         func_0200b888(archive + SOUND_ARCHIVE_FILE);
-        if (func_0200b9c8(archive + SOUND_ARCHIVE_FILE, *(UnkPair8 *)(archive + SOUND_ARCHIVE_FILE_ID)) == 0) {
+        if (func_0200b9c8(archive + SOUND_ARCHIVE_FILE, *(SoundArchiveFileId *)(archive + SOUND_ARCHIVE_FILE_ID)) == 0) {
             return;
         }
     } else {
