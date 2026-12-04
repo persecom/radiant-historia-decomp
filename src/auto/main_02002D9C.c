@@ -126,12 +126,13 @@ void func_02002fd8(void) {
     }
 }
 
-void func_020038f8(void *arg0, u32 arg1, u32 arg2) {
-    u32 base = func_02003188();
-    if (data_02145ba4 != -1 && arg2 > 0x1c) {
-        func_02008690(data_02145ba4, arg0, base + arg1, arg2, 1);
+void func_020038f8(void *source, u32 screenOffset, u32 byteCount) {
+    /* Upload the main BG0 screen map, using halfword DMA for larger transfers. */
+    u32 screenBase = func_02003188();
+    if (data_02145ba4 != VRAM_UPLOAD_DMA_DISABLED && byteCount > VRAM_UPLOAD_DMA16_THRESHOLD) {
+        func_02008690(data_02145ba4, source, screenBase + screenOffset, byteCount, 1);
     } else {
-        func_02008e08(arg0, base + arg1, arg2);
+        func_02008e08(source, screenBase + screenOffset, byteCount);
     }
 }
 
