@@ -1,5 +1,6 @@
 /* 47 functions from 0x0200C6B0 to 0x0200D63C (main), found by ds-decomp. */
 #include "common.h"
+#include "fs_path.h"
 
 extern s32 func_0200d510(u8 *);
 extern s32 func_02010f10(void);
