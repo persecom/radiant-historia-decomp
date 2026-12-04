@@ -3294,6 +3294,15 @@ enum BattleGridMoveAxis {
     BATTLE_GRID_MOVE_DIAGONAL = 2
 };
 
+/* Cached battle-object turn positions are rebuilt after grid occupancy changes. */
+enum BattleTurnRefreshLayout {
+    BATTLE_CACHED_TURN_LIST = 0x30, BATTLE_CACHED_TURN_INDEX = 4,
+    BATTLE_CACHED_TURN_NEXT = 0xc, BATTLE_CACHED_TURN_FALLBACK = 99,
+    BATTLE_TURN_OBJECT_UNIT = 0xc, BATTLE_TURN_OBJECT_KIND = 0x17,
+    BATTLE_UI_PHASE = 0x2c, BATTLE_UI_MODE = 0x38,
+    BATTLE_UI_SAVED_PHASE = 0x3e, BATTLE_UI_SAVED_MODE = 0x40,
+    BATTLE_GRID_FIELD_108 = 0x108
+};
 #define BATTLE_GRID_WIDTH 3
 #define BATTLE_GRID_LAST_CELL 8
 
