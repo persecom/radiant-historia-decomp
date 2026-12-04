@@ -2,6 +2,13 @@
  * in new headers next to it. */
 #ifndef COMMON_H
 #define COMMON_H
+/* Texture SRT result: fixed-point scales, rotation, translation and texel dimensions. */
+enum TextureSrtLayout {
+    TEX_SRT_SCALE_S = 0x18, TEX_SRT_SCALE_T = 0x1c,
+    TEX_SRT_SIN = 0x20, TEX_SRT_COS = 0x22,
+    TEX_SRT_TRANSLATE_S = 0x24, TEX_SRT_TRANSLATE_T = 0x28,
+    TEX_SRT_WIDTH = 0x2c, TEX_SRT_HEIGHT = 0x2e
+};
 /* Battle reward item records copied into the results screen before granting inventory items. */
 enum BattleRewardItemLayout {
  BATTLE_REWARD_PENDING_ITEMS = 0x10c, BATTLE_REWARD_RESULT_COUNT = 0x714,
