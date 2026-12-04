@@ -508,21 +508,22 @@ void func_020057e8(u32 arg0, u32 arg1) {
     }
 }
 
-u32 func_02005870(u32 arg0) {
-    s32 i;
-    u32 *p = (u32 *)data_027e0000;
-    for (i = 0; i < 0x16; i++) {
-        if (arg0 & 1) {
-            if (i >= 8 && i <= 0xb) {
-                return *(u32 *)(data_0215cd7c + (i - 8) * 12);
+u32 func_02005870(u32 irqMask) {
+    /* Return the installed handler for the first IRQ selected by the mask. */
+    s32 irqIndex;
+    u32 *handler = (u32 *)data_027e0000;
+    for (irqIndex = 0; irqIndex < IRQ_HANDLER_COUNT; irqIndex++) {
+        if (irqMask & 1) {
+            if (irqIndex >= IRQ_DMA_FIRST_INDEX && irqIndex <= IRQ_DMA_LAST_INDEX) {
+                return *(u32 *)(data_0215cd7c + (irqIndex - IRQ_DMA_FIRST_INDEX) * IRQ_CALLBACK_RECORD_BYTES);
             }
-            if (i >= 3 && i <= 6) {
-                return *(u32 *)(data_0215cd7c + (i + 1) * 12);
+            if (irqIndex >= IRQ_TIMER_FIRST_INDEX && irqIndex <= IRQ_TIMER_LAST_INDEX) {
+                return *(u32 *)(data_0215cd7c + (irqIndex + IRQ_TIMER_CALLBACK_INDEX_BIAS) * IRQ_CALLBACK_RECORD_BYTES);
             }
-            return *p;
+            return *handler;
         }
-        arg0 >>= 1;
-        p++;
+        irqMask >>= 1;
+        handler++;
     }
     return 0;
 }
