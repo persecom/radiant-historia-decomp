@@ -91,26 +91,27 @@ void func_020c2e80(u8 *firstEntry, u8 *secondEntry) {
     }
 }
 
-void func_020c3020(void *arg0) {
-    u8 *node = *(u8 **)(data_02160090 + 0x48);
-    u8 *next;
-    u8 *p;
-    while (node != NULL) {
-        next = *(u8 **)(node + 0x24);
-        if (*(void **)(node + 4) == arg0 || *(void **)(node + 4) == NULL) {
-            p = *(u8 **)(data_02160090 + 8);
-            while (p != NULL) {
-                if (*(void **)(p + 0x48) == node) {
-                    *(void **)(p + 0x48) = NULL;
+void func_020c3020(void *actor) {
+    /* Remove this actor's turns and ownerless turns, clearing display references before freeing them. */
+    u8 *turn = *(u8 **)(data_02160090 + BATTLE_ORDER_ACTIVE_LIST);
+    u8 *nextTurn;
+    u8 *display;
+    while (turn != NULL) {
+        nextTurn = *(u8 **)(turn + BATTLE_ORDER_NEXT);
+        if (*(void **)(turn + BATTLE_ORDER_OBJECT) == actor || *(void **)(turn + BATTLE_ORDER_OBJECT) == NULL) {
+            display = *(u8 **)(data_02160090 + BATTLE_ORDER_DISPLAY_LIST);
+            while (display != NULL) {
+                if (*(void **)(display + BATTLE_ORDER_DISPLAY_TURN) == turn) {
+                    *(void **)(display + BATTLE_ORDER_DISPLAY_TURN) = NULL;
                 }
-                p = *(u8 **)(p + 0x1c);
+                display = *(u8 **)(display + BATTLE_ORDER_DISPLAY_NEXT);
             }
-            linked_list_remove((void **)(data_02160090 + 0x48), node);
-            if (node != NULL) {
-                func_0210c5dc(node);
+            linked_list_remove((void **)(data_02160090 + BATTLE_ORDER_ACTIVE_LIST), turn);
+            if (turn != NULL) {
+                func_0210c5dc(turn);
             }
         }
-        node = next;
+        turn = nextTurn;
     }
 }
 
