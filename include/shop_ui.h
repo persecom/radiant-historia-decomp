@@ -17,6 +17,12 @@ enum ShopRecordOffset {
     SHOP_EQUIPMENT_SLOT = 0x2aa8,
     SHOP_PURCHASE_QUANTITY = 0x2aac
 };
+/* A changed button highlight remains active for four render ticks. */
+enum ShopHighlightLayout {
+    SHOP_HIGHLIGHT_CURRENT = 0x6bc, SHOP_HIGHLIGHT_PREVIOUS = 0x6c0,
+    SHOP_HIGHLIGHT_TIMER = 0x6c4, SHOP_HIGHLIGHT_TICKS = 4,
+    SHOP_LIST_DISPLAY_MODE = 0x3440
+};
 enum ShopTouchRepeatField {
     SHOP_TOUCH_SELECTION,
     SHOP_TOUCH_HELD_FRAMES,
