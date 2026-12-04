@@ -74,4 +74,10 @@ enum TexturePaletteUploadConstants {
     TEXTURE_PALETTE_MIN_BYTES = 0x20,
     VRAM_ALLOCATION_KEY = 0, VRAM_ALLOCATION_BYTE_OFFSET = 1
 };
+/* Main-engine OBJ extended palettes use bank F or G in VRAM mode 5. */
+#define GX_OBJ_EXT_PALETTE_ENABLE 0x80000000
+enum GxObjExtendedPaletteConstants {
+    VRAM_ALLOCATION_MAIN_OBJ_EXT_PALETTE = 8,
+    VRAM_MAIN_OBJ_EXT_PALETTE = 0x85
+};
 #endif
