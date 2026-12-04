@@ -400,29 +400,30 @@ round_up:
     func_020188b0(out, out->unk04);
 }
 #pragma pop
-void func_02018b84(u8 *arg0, u8 *arg1, u16 arg2) {
-    s32 i = 0;
-    u8 c;
-    *(u16 *)(arg0 + 2) = arg2;
-    arg0[0] = 0;
-    while (i < 0x20 && *arg1 != 0) {
-        (arg0 + 5)[i] = *arg1++ - '0';
-        i++;
+/* Copy up to 32 ASCII digits into an unpacked decimal and round using the remaining input. */
+void func_02018b84(u8 *decimal, u8 *source, u16 exponent) {
+    s32 digitCount = 0;
+    u8 nextDigit;
+    *(u16 *)(decimal + 2) = exponent;
+    decimal[0] = 0;
+    while (digitCount < 0x20 && *source != 0) {
+        (decimal + 5)[digitCount] = *source++ - '0';
+        digitCount++;
     }
-    c = *arg1;
-    arg0[4] = i;
-    if (c == 0) return;
-    if (c < 5) return;
-    if (c <= 5) {
-        c = arg1[1];
-        arg1++;
-        while (c != 0) {
-            if (c != '0') goto round_up;
-            c = *++arg1;
+    nextDigit = *source;
+    decimal[4] = digitCount;
+    if (nextDigit == 0) return;
+    if (nextDigit < 5) return;
+    if (nextDigit <= 5) {
+        nextDigit = source[1];
+        source++;
+        while (nextDigit != 0) {
+            if (nextDigit != '0') goto round_up;
+            nextDigit = *++source;
         }
-        if (((arg0 + 5)[i - 1] & 1) == 0) return;
+        if (((decimal + 5)[digitCount - 1] & 1) == 0) return;
     }
 round_up:
-    func_020188b0((void *)arg0, arg0[4]);
+    func_020188b0((void *)decimal, decimal[4]);
 }
 
