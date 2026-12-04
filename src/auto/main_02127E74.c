@@ -385,37 +385,38 @@ void func_021285b0(void) {
 }
 
 void func_021285c4(void) {
+    /* Service active ADXT players once, guarding reentry and invoking phase callbacks. */
     func_0212a9dc();
-    if (*(u32 *)(data_02173428 + 0x18) != 0) {
+    if (*(u32 *)(data_02173428 + ADXT_MAIN_PHASE) != ADXT_MAIN_IDLE) {
         func_0212a9e8();
         return;
     }
-    *(u32 *)(data_02173428 + 0x18) = 1;
+    *(u32 *)(data_02173428 + ADXT_MAIN_PHASE) = ADXT_MAIN_PREPARE;
     func_0212a9e8();
-    if (*(void **)(data_02173428 + 0x3c) != NULL) {
-        ((void (*)(u32))*(void **)(data_02173428 + 0x3c))(*(u32 *)(data_02173428 + 0x38));
+    if (*(void **)(data_02173428 + ADXT_MAIN_BEGIN_CALLBACK) != NULL) {
+        ((void (*)(u32))*(void **)(data_02173428 + ADXT_MAIN_BEGIN_CALLBACK))(*(u32 *)(data_02173428 + ADXT_MAIN_BEGIN_ARGUMENT));
     }
     func_0212d4d0();
-    *(u32 *)(data_02173428 + 0x18) = 2;
+    *(u32 *)(data_02173428 + ADXT_MAIN_PHASE) = ADXT_MAIN_PLAYERS;
     {
-        s32 i;
-        for (i = 0; i < 4; i++) {
-            if (data_02173ad4[i].field_0 == 1) {
-                func_02129588(&data_02173ad4[i]);
+        s32 playerIndex;
+        for (playerIndex = 0; playerIndex < ADXT_MAIN_PLAYER_COUNT; playerIndex++) {
+            if (data_02173ad4[playerIndex].field_0 == 1) {
+                func_02129588(&data_02173ad4[playerIndex]);
             }
         }
     }
-    *(u32 *)(data_02173428 + 0x18) = 3;
-    if (*(void **)(data_02173428 + 0x2c) != NULL) {
-        ((void (*)(u32))*(void **)(data_02173428 + 0x2c))(*(u32 *)(data_02173428 + 0x28));
+    *(u32 *)(data_02173428 + ADXT_MAIN_PHASE) = ADXT_MAIN_FINISH;
+    if (*(void **)(data_02173428 + ADXT_MAIN_POST_PLAYERS_CALLBACK) != NULL) {
+        ((void (*)(u32))*(void **)(data_02173428 + ADXT_MAIN_POST_PLAYERS_CALLBACK))(*(u32 *)(data_02173428 + ADXT_MAIN_POST_PLAYERS_ARGUMENT));
     }
     func_0212eb50();
-    if (*(void **)(data_02173428 + 0x24) != NULL) {
-        ((void (*)(u32))*(void **)(data_02173428 + 0x24))(*(u32 *)(data_02173428 + 0x20));
+    if (*(void **)(data_02173428 + ADXT_MAIN_OUTPUT_CALLBACK) != NULL) {
+        ((void (*)(u32))*(void **)(data_02173428 + ADXT_MAIN_OUTPUT_CALLBACK))(*(u32 *)(data_02173428 + ADXT_MAIN_OUTPUT_ARGUMENT));
     }
-    *(u32 *)(data_02173428 + 0x18) = 0;
-    if (*(void **)(data_02173428 + 0x34) != NULL) {
-        ((void (*)(u32))*(void **)(data_02173428 + 0x34))(*(u32 *)(data_02173428 + 0x30));
+    *(u32 *)(data_02173428 + ADXT_MAIN_PHASE) = ADXT_MAIN_IDLE;
+    if (*(void **)(data_02173428 + ADXT_MAIN_COMPLETE_CALLBACK) != NULL) {
+        ((void (*)(u32))*(void **)(data_02173428 + ADXT_MAIN_COMPLETE_CALLBACK))(*(u32 *)(data_02173428 + ADXT_MAIN_COMPLETE_ARGUMENT));
     }
 }
 
