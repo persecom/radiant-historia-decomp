@@ -29,30 +29,30 @@ s32 func_0200ef5c(void) {
 /* Insert a power-management callback in priority order, before or after equal priorities. */
 void func_0200ef78(void *callbackList, u32 callback, u32 priority, u32 insertBeforeEqual) {
     s32 interruptState;
-    u8 *current;
-    u8 *previous;
+    PMCallbackRecord *current;
+    PMCallbackRecord *previous;
     if (callbackList == NULL) return;
-    *(s32 *)((u8 *)callback + 8) = (s32)priority;
+    ((PMCallbackRecord *)callback)->priority = (s32)priority;
     interruptState = ((s32 (*)(void))func_02008128)();
-    current = *(u8 **)callbackList;
+    current = *(PMCallbackRecord **)callbackList;
     previous = NULL;
     if (current != NULL) {
         do {
-            if (insertBeforeEqual == 0 && *(s32 *)(current + 8) > (s32)priority) break;
-            if (insertBeforeEqual == 1 && *(s32 *)(current + 8) >= (s32)priority) break;
+            if (insertBeforeEqual == PM_CALLBACK_AFTER_EQUAL && current->priority > (s32)priority) break;
+            if (insertBeforeEqual == PM_CALLBACK_BEFORE_EQUAL && current->priority >= (s32)priority) break;
             previous = current;
-            current = *(u8 **)(current + 0xc);
+            current = current->next;
         } while (current != NULL);
     }
     if (current != NULL) {
-        *(u8 **)((u8 *)callback + 0xc) = current;
+        ((PMCallbackRecord *)callback)->next = current;
     } else {
-        *(u8 **)((u8 *)callback + 0xc) = NULL;
+        ((PMCallbackRecord *)callback)->next = NULL;
     }
     if (previous != NULL) {
-        *(u8 **)(previous + 0xc) = (u8 *)callback;
+        previous->next = (PMCallbackRecord *)callback;
     } else {
-        *(u8 **)callbackList = (u8 *)callback;
+        *(PMCallbackRecord **)callbackList = (PMCallbackRecord *)callback;
     }
     ((void (*)(s32))func_0200813c)(interruptState);
 }
