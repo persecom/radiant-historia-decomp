@@ -486,39 +486,44 @@ void func_0210ddfc(void) {
     }
 }
 #pragma pop
-void func_0210e290(s32 arg0) {
- s32 i,x,y,z; Sprite_0210e290 *p;
- *(volatile s32 *)(data_0216280c+0x54)=0;
- *(volatile s32 *)(data_0216280c+0x50)=0;
- if(*(void **)(data_0216280c+0x20)) {
- func_0210c5dc(*(void **)(data_0216280c+0x20));
- *(void **)(data_0216280c+0x20)=0;
- }
- if(!arg0) {
- *(volatile s32 *)(data_0216280c+0x58)=0;
- *(volatile s32 *)(data_0216280c+0x40)=0;
- *(volatile s32 *)(data_0216280c+0x3c)=0;
- return;
- }
- *(volatile s32 *)(data_0216280c+0x58)=1;
- *(volatile s32 *)(data_0216280c+0x24)=30;
- *(volatile s32 *)(data_0216280c+0x28)=1;
- *(volatile s32 *)(data_0216280c+0x10)=2;
- *(volatile s32 *)(data_0216280c+0x14)=2;
- i=0;
- p=func_0210c518(0x400,*(volatile s32 *)&data_02155c3c);
- *(void **)(data_0216280c+0x20)=p;
- *(volatile u32 *)0x4001000=(*(volatile u32 *)0x4001000 & ~0x60)|0x20;
- for(z=0;z<128;z++) {p[z].attr=0;p[z].tile=0;}
- for(y=0;y<192;y+=64) {
- for(x=0;x<256;x+=64) {
- *(volatile u32 *)&p[i].attr=0xc0000c00 | (y&255) | ((x&511)<<16);
- *(volatile u16 *)&p[i].tile=0xf000 | (x/8+(y/8)*32);
- i++;
- }
- }
- func_02006dc4(p,0x400);
- func_020037d4(*(void **)(data_0216280c+0x20),0,0x400);
+/* Enable display swapping and build the sub-screen capture sprite grid, or release it. */
+void func_0210e290(s32 enabled) {
+    s32 spriteIndex, x, y, clearIndex;
+    CaptureOamEntry *sprites;
+    *(volatile s32 *)(data_0216280c + FRAME_SWAP_PHASE) = 0;
+    *(volatile s32 *)(data_0216280c + FRAME_SWAP_REQUESTED) = 0;
+    if (*(void **)(data_0216280c + FRAME_CAPTURE_OAM_BUFFER)) {
+        func_0210c5dc(*(void **)(data_0216280c + FRAME_CAPTURE_OAM_BUFFER));
+        *(void **)(data_0216280c + FRAME_CAPTURE_OAM_BUFFER) = 0;
+    }
+    if (!enabled) {
+        *(volatile s32 *)(data_0216280c + FRAME_SWAP_ENABLED) = 0;
+        *(volatile s32 *)(data_0216280c + 0x40) = 0;
+        *(volatile s32 *)(data_0216280c + 0x3c) = 0;
+        return;
+    }
+    *(volatile s32 *)(data_0216280c + FRAME_SWAP_ENABLED) = 1;
+    *(volatile s32 *)(data_0216280c + 0x24) = 30;
+    *(volatile s32 *)(data_0216280c + 0x28) = 1;
+    *(volatile s32 *)(data_0216280c + 0x10) = 2;
+    *(volatile s32 *)(data_0216280c + 0x14) = 2;
+    spriteIndex = 0;
+    sprites = func_0210c518(CAPTURE_OAM_BYTES, *(volatile s32 *)&data_02155c3c);
+    *(void **)(data_0216280c + FRAME_CAPTURE_OAM_BUFFER) = sprites;
+    *(volatile u32 *)FRAME_REG_SUB_DISPLAY = (*(volatile u32 *)FRAME_REG_SUB_DISPLAY & ~0x60) | 0x20;
+    for (clearIndex = 0; clearIndex < CAPTURE_OAM_ENTRIES; clearIndex++) {
+        sprites[clearIndex].attr = 0;
+        sprites[clearIndex].tile = 0;
+    }
+    for (y = 0; y < CAPTURE_SCREEN_HEIGHT; y += CAPTURE_SPRITE_SIZE) {
+        for (x = 0; x < CAPTURE_SCREEN_WIDTH; x += CAPTURE_SPRITE_SIZE) {
+            *(volatile u32 *)&sprites[spriteIndex].attr = CAPTURE_SPRITE_ATTR | (y & 255) | ((x & 511) << 16);
+            *(volatile u16 *)&sprites[spriteIndex].tile = CAPTURE_SPRITE_PALETTE | (x / 8 + (y / 8) * 32);
+            spriteIndex++;
+        }
+    }
+    func_02006dc4(sprites, CAPTURE_OAM_BYTES);
+    func_020037d4(*(void **)(data_0216280c + FRAME_CAPTURE_OAM_BUFFER), 0, CAPTURE_OAM_BYTES);
 }
 
 void func_0210e3dc(void) {
