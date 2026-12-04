@@ -27,4 +27,13 @@ enum SpriteManagerLayout {
 enum SpriteDimensionWords {
     SPRITE_WIDTH_WORD = 5, SPRITE_HEIGHT_WORD = 6
 };
+/* Cached Q20.12 matrices and transform inputs in a sprite affine entry. */
+enum SpriteAffineLayout {
+    SPRITE_AFFINE_MATRIX = 0, SPRITE_AFFINE_SCALE_MATRIX = 0x10,
+    SPRITE_AFFINE_SCALE_X = 0x20, SPRITE_AFFINE_SCALE_Y = 0x24,
+    SPRITE_AFFINE_SCALE_DIRTY = 0x28, SPRITE_AFFINE_ROTATION_MATRIX = 0x2c,
+    SPRITE_AFFINE_ANGLE = 0x3c, SPRITE_AFFINE_ROTATION_DIRTY = 0x40,
+    SPRITE_AFFINE_NEXT = 0x50,
+    SPRITE_AFFINE_MIN_SCALE = 0x100, SPRITE_AFFINE_MAX_SCALE = 0x3000
+};
 #endif
