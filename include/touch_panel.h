@@ -52,4 +52,12 @@ enum TouchUserCalibrationOffset {
     TP_USER_SCREEN_X2 = 0x62, TP_USER_SCREEN_Y2 = 0x63
 };
 enum TouchSampleIndex { TOUCH_SAMPLE_X, TOUCH_SAMPLE_Y, TOUCH_SAMPLE_CONTACT };
+/* The game's screen-space sample uses signed coordinates for hit testing. */
+typedef struct {
+    s16 x, y;
+    u16 touch, validity;
+} ScreenTouchSample;
+enum TouchRectangleEdge {
+    TOUCH_RECT_LEFT, TOUCH_RECT_TOP, TOUCH_RECT_RIGHT, TOUCH_RECT_BOTTOM
+};
 #endif
