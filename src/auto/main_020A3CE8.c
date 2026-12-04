@@ -267,13 +267,14 @@ void func_020a46cc(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s
 }
 
 void func_020a473c(void) {
-    u32 sp0;
-    char buf[0x1c];
-    UnkStruct_020a473c *p = func_0210c594(0x24, data_02155c3c);
-    data_02160130 = p;
-    data_02160130->unk0 = func_02109c60(data_0214fe18, &p->unk4);
-    func_02005e80(buf, data_0214fe38, data_0214fe40, 1);
-    data_02160130->unk8 = func_02109c60(buf, &sp0);
-    data_02160130->unkc = sp0;
+    /* Load the camp menu's digit texture and palette into a zeroed resource block. */
+    u32 paletteSize;
+    char palettePath[0x1c];
+    CampNumberResources *resources = func_0210c594(CAMP_NUMBER_RESOURCE_ALLOCATION_SIZE, data_02155c3c);
+    data_02160130 = resources;
+    data_02160130->textureData = func_02109c60(data_0214fe18, &resources->textureSize);
+    func_02005e80(palettePath, data_0214fe38, data_0214fe40, 1);
+    data_02160130->paletteData = func_02109c60(palettePath, &paletteSize);
+    data_02160130->paletteSize = paletteSize;
 }
 
