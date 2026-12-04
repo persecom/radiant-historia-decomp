@@ -74,18 +74,19 @@ void func_0205ec78(u8 *actor) {
     }
 }
 
+/* Select the first enemy in the actor list and display its battle message. */
 void func_0205ed94(void) {
-    u8 *node = func_0205bad4();
-    while (node != NULL) {
-        u8 *obj = *(u8 **)node;
-        if (**(u8 **)(obj + 0x118) == 1) {
-            func_020d3c98(obj);
+    u8 *actorNode = func_0205bad4();
+    while (actorNode != NULL) {
+        u8 *actor = *(u8 **)actorNode;
+        if (**(u8 **)(actor + BATTLE_ACTOR_UNIT) == 1) {
+            func_020d3c98(actor);
             *(u16 *)(data_02160a74 + 0x1e0) = 0;
-            func_020e24bc(*(void **)(data_02160a74 + 0x78), 5, 0xaa, *(u16 *)(*(u8 **)(obj + 0x118) + 0x74), 0);
-            *(u32 *)(*(u8 **)(*(u8 **)(data_02160a74 + 0x78) + 4) + 0x4c) = 0x28a000;
-            func_020d9dc8(obj + 0x1a8, *(u16 *)(obj + 0x90), -4, 0);
+            func_020e24bc(*(void **)(data_02160a74 + 0x78), 5, 0xaa, *(u16 *)(*(u8 **)(actor + BATTLE_ACTOR_UNIT) + 0x74), 0);
+            *(u32 *)(*(u8 **)(*(u8 **)(data_02160a74 + 0x78) + BATTLE_TEXT_OBJECT) + BATTLE_TEXT_Z) = 0x28a000;
+            func_020d9dc8(actor + 0x1a8, *(u16 *)(actor + BATTLE_ACTOR_ID_OFFSET), -4, 0);
             return;
         }
-        node = *(u8 **)(node + 0x18);
+        actorNode = *(u8 **)(actorNode + 0x18);
     }
 }
