@@ -117,26 +117,27 @@ void func_020e3a9c(void) {
     }
 }
 
-void func_020e3db4(u16 *arg0, s32 arg1, s32 arg2) {
-    arg0[1] = 0;
-    arg0[2] = 0;
-    arg0[3] = 0x7d;
-    arg0[4] = 0xf;
-    arg0[8] = 0x7d;
-    arg0[9] = 0xf;
-    arg0[5] = arg1;
-    arg0[6] = arg2;
-    func_021098ac(arg0);
+void func_020e3db4(u16 *quad, s32 x, s32 y) {
+    /* Draw adjoining 125-pixel and 24-pixel battle UI strips. */
+    quad[QUAD_SOURCE_X] = 0;
+    quad[QUAD_SOURCE_Y] = 0;
+    quad[QUAD_SOURCE_WIDTH] = 0x7d;
+    quad[QUAD_SOURCE_HEIGHT] = 0xf;
+    quad[QUAD_WIDTH] = 0x7d;
+    quad[QUAD_HEIGHT] = 0xf;
+    quad[QUAD_X] = x;
+    quad[QUAD_Y] = y;
+    func_021098ac(quad);
 
-    arg0[1] = 0x68;
-    arg0[2] = 0;
-    arg0[3] = 0x18;
-    arg0[4] = 0xf;
-    arg0[8] = 0x18;
-    arg0[9] = 0xf;
-    arg0[5] = arg1 + 0x7d;
-    arg0[6] = arg2;
-    func_021098ac(arg0);
+    quad[QUAD_SOURCE_X] = 0x68;
+    quad[QUAD_SOURCE_Y] = 0;
+    quad[QUAD_SOURCE_WIDTH] = 0x18;
+    quad[QUAD_SOURCE_HEIGHT] = 0xf;
+    quad[QUAD_WIDTH] = 0x18;
+    quad[QUAD_HEIGHT] = 0xf;
+    quad[QUAD_X] = x + 0x7d;
+    quad[QUAD_Y] = y;
+    func_021098ac(quad);
 }
 
 void func_020e3e2c(s16 rightX, s16 y, s32 value) {
