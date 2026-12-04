@@ -2,6 +2,13 @@
  * in new headers next to it. */
 #ifndef COMMON_H
 #define COMMON_H
+/* Row-major 3x3 matrix with signed 20.12 fixed-point elements. */
+typedef struct Matrix33Fx {
+    int m00, m01, m02;
+    int m10, m11, m12;
+    int m20, m21, m22;
+} Matrix33Fx;
+enum Matrix33FxConstants { MATRIX33_FRACTION_BITS = 12 };
 /* Rules position widgets relative to the top or bottom of a sliding list panel. */
 typedef struct UiListEdgeRule {
     unsigned short widgetId;
