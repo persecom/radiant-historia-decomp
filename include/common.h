@@ -438,6 +438,14 @@ enum EffectManagerLayout {
 };
 
 /* SDAT headers identify the optional symbols, sound metadata, and file allocation table. */
+/* Partially loaded wave archives keep zeroed live offsets followed by saved file offsets. */
+enum SoundWaveArchiveLoadLayout {
+    SOUND_WAVE_ARCHIVE_HEADER_SIZE = 0x3c,
+    SOUND_WAVE_ARCHIVE_COUNT = 0x38,
+    SOUND_WAVE_ARCHIVE_COUNT_WORD = 14,
+    SOUND_WAVE_ARCHIVE_OFFSET_SIZE = 4,
+    SOUND_WAVE_ARCHIVE_ALLOCATION_OVERHEAD = 0x5c
+};
 enum SoundArchiveLayout {
     SOUND_ARCHIVE_HEADER_SIZE = 0x30, SOUND_ARCHIVE_FILE = 0x34,
     SOUND_ARCHIVE_SYMBOL_OFFSET = 0x10, SOUND_ARCHIVE_SYMBOL_SIZE = 0x14,
