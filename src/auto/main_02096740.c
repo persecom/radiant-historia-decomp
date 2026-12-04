@@ -1,6 +1,7 @@
 /* 7 functions from 0x02096740 to 0x02097358 (main), found by ds-decomp. */
 #include "common.h"
 #include "battle_ui_palette.h"
+#include "battle_tutorial.h"
 extern u32 data_02155c3c;
 extern u8 *data_02160a74,*data_02160244;
 extern void func_02097358(void);
@@ -230,31 +231,44 @@ void func_02096e94(void) {
     func_02093424(group, 0);
 }
 
-void func_02097114(void){
-u8 *p;
-u16 i;
-if(data_0216011c)return;
-data_0216011c=func_0210c594(0x48,data_02155c3c);
-*(void (**)(void))data_0216011c=func_02097358;
-*(u32 *)((u8 *)data_0216011c+4)=0x3f3;
-func_0210d9e4(data_0216011c);
-*(void (**)(void))((u8 *)data_0216011c+0x14)=func_02097fb4;
-*(u32 *)((u8 *)data_0216011c+0x18)=0x3e9;
-func_0210db70((u8 *)data_0216011c+0x14);
-*(u16 *)((u8 *)data_0216011c+0x2a)=1;
-*(u16 *)((u8 *)data_0216011c+0x2c)=0;
-p=func_0210c594(0x9c,data_02155c3c);
-for(i=0;i<2;i++){p[3+i]=1;p[0]++;}
-data_0216011c->unk30=p;
-data_0216011c->unk34=func_0210c594(0xa4,data_02155c3c);
-battle_ui_setup_panel(*(void **)(data_02160a74+0x88),3);
-battle_ui_setup_panel(*(void **)(data_02160a74+0x8c),3);
-switch(*(u16 *)(data_02160244+0xf4)){
-case 3:battle_ui_setup_panel(*(void **)(data_02160a74+0x90),15);battle_ui_setup_panel(*(void **)(data_02160a74+0x84),7);break;
-case 4:battle_ui_setup_panel(*(void **)(data_02160a74+0x90),16);battle_ui_setup_panel(*(void **)(data_02160a74+0x84),8);break;
-case 5:battle_ui_setup_panel(*(void **)(data_02160a74+0x90),17);battle_ui_setup_panel(*(void **)(data_02160a74+0x84),9);break;
-}
-*(u32 *)(data_02160a74+0x58)|=0x8000;
+/* Create the battle tutorial overlay, its two-choice prompt, and message panels. */
+void func_02097114(void) {
+    u8 *choices;
+    u16 choiceIndex;
+    if (data_0216011c) return;
+    data_0216011c = func_0210c594(0x48, data_02155c3c);
+    *(void (**)(void))data_0216011c = func_02097358;
+    *(u32 *)((u8 *)data_0216011c + 4) = 0x3f3;
+    func_0210d9e4(data_0216011c);
+    *(void (**)(void))((u8 *)data_0216011c + 0x14) = func_02097fb4;
+    *(u32 *)((u8 *)data_0216011c + 0x18) = 0x3e9;
+    func_0210db70((u8 *)data_0216011c + 0x14);
+    *(u16 *)((u8 *)data_0216011c + 0x2a) = BATTLE_TUTORIAL_PROMPT;
+    *(u16 *)((u8 *)data_0216011c + 0x2c) = 0;
+    choices = func_0210c594(0x9c, data_02155c3c);
+    for (choiceIndex = 0; choiceIndex < 2; choiceIndex++) {
+        choices[3 + choiceIndex] = 1;
+        choices[0]++;
+    }
+    data_0216011c->unk30 = choices;
+    data_0216011c->unk34 = func_0210c594(0xa4, data_02155c3c);
+    battle_ui_setup_panel(*(void **)(data_02160a74 + 0x88), 3);
+    battle_ui_setup_panel(*(void **)(data_02160a74 + 0x8c), 3);
+    switch (*(u16 *)(data_02160244 + 0xf4)) {
+    case 3:
+        battle_ui_setup_panel(*(void **)(data_02160a74 + 0x90), 15);
+        battle_ui_setup_panel(*(void **)(data_02160a74 + 0x84), 7);
+        break;
+    case 4:
+        battle_ui_setup_panel(*(void **)(data_02160a74 + 0x90), 16);
+        battle_ui_setup_panel(*(void **)(data_02160a74 + 0x84), 8);
+        break;
+    case 5:
+        battle_ui_setup_panel(*(void **)(data_02160a74 + 0x90), 17);
+        battle_ui_setup_panel(*(void **)(data_02160a74 + 0x84), 9);
+        break;
+    }
+    *(u32 *)(data_02160a74 + 0x58) |= BATTLE_TUTORIAL_PROMPT_VISIBLE;
 }
 
 void func_020972cc(void) {
