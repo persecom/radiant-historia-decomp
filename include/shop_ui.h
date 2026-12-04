@@ -17,7 +17,6 @@ enum ShopRecordOffset {
     SHOP_EQUIPMENT_SLOT = 0x2aa8,
     SHOP_PURCHASE_QUANTITY = 0x2aac
 };
-/* A changed button highlight remains active for four render ticks. */
 /* The lower menu panel follows animation record 1's vertical offset. */
 enum ShopLowerPanelLayout {
     SHOP_LOWER_PANEL_ANIMATION = 1, SHOP_PANEL_ANIMATION_Y = 4,
