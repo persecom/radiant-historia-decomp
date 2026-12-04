@@ -308,25 +308,26 @@ extern u32 func_0210f170(void *, u32, s32, s32);
 extern void func_0210e3dc(void);
 extern s32 func_021185c0(void *, s32);
 extern u32 func_021185b8(void *, s32);
-s32 func_0210ae0c(u32 *arg0, u32 *arg1, void *arg2) {
-    u32 val;
-    func_02006dc4(arg1[5], arg1[4]);
-    val = func_0210f170(arg2, arg1[4], 0, 0);
-    arg0[9] = val;
-    if (val == 0) {
+/* Allocate texture VRAM, upload character graphics, and cache the texture parameters. */
+s32 func_0210ae0c(u32 *proxy, u32 *resource, void *allocationName) {
+    u32 textureKey;
+    func_02006dc4(resource[CHARACTER_RESOURCE_DATA], resource[CHARACTER_RESOURCE_BYTES]);
+    textureKey = func_0210f170(allocationName, resource[CHARACTER_RESOURCE_BYTES], 0, 0);
+    proxy[CHARACTER_PROXY_TEXTURE_KEY] = textureKey;
+    if (textureKey == 0) {
         return 0;
     }
-    arg0[10] = (u16)val << 3;
+    proxy[CHARACTER_PROXY_TEXTURE_ADDRESS] = (u16)textureKey << 3;
     func_0210e3dc();
-    if (arg1[2] == 0) {
-        u32 addr = 0;
-        func_0211883c(arg1, arg0[10], 0, (u32)arg0);
-        if (func_021185c0(arg0, 0) != 0) {
-            addr = func_021185b8(arg0, 0);
+    if (resource[CHARACTER_RESOURCE_MAPPING] == 0) {
+        u32 vramAddress = 0;
+        func_0211883c(resource, proxy[CHARACTER_PROXY_TEXTURE_ADDRESS], 0, (u32)proxy);
+        if (func_021185c0(proxy, 0) != 0) {
+            vramAddress = func_021185b8(proxy, 0);
         }
-        arg0[11] = (addr >> 3) | (arg0[5] << 26) | 0x40000000 | (arg0[3] << 20) | (arg0[4] << 23) | (arg0[7] << 29);
+        proxy[CHARACTER_PROXY_TEXTURE_PARAMS] = (vramAddress >> 3) | (proxy[CHARACTER_PROXY_FORMAT] << 26) | 0x40000000 | (proxy[CHARACTER_PROXY_WIDTH] << 20) | (proxy[CHARACTER_PROXY_HEIGHT] << 23) | (proxy[CHARACTER_PROXY_MAPPING] << 29);
     } else {
-        func_02118624(arg1, arg0[10], 0, (u32)arg0);
+        func_02118624(resource, proxy[CHARACTER_PROXY_TEXTURE_ADDRESS], 0, (u32)proxy);
     }
     return 1;
 }
