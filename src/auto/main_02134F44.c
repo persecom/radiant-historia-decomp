@@ -246,25 +246,26 @@ s32 func_02135744(u8 *arg0) {
 extern void func_0212a9dc(void);
 extern void func_0212a9e8(void);
 extern void func_02114728(u8 *, s16);
-void func_0213575c(u8 *arg0, s32 arg1) {
-    u8 val;
-    if (arg0 == NULL) {
+/* Change the pause-blocking flag and resume or pause an active RNA playback. */
+void func_0213575c(u8 *playback, s32 pauseBlocked) {
+    u8 playbackState;
+    if (playback == NULL) {
         return;
     }
-    val = arg0[6];
-    if (arg1 == ((arg0[1] & 8) == 8)) {
+    playbackState = playback[RNA_PLAYBACK_STATE];
+    if (pauseBlocked == ((playback[RNA_PLAYBACK_FLAGS] & RNA_PLAYBACK_PAUSE_BLOCKED) == RNA_PLAYBACK_PAUSE_BLOCKED)) {
         return;
     }
     func_0212a9dc();
-    arg0[1] = (arg0[1] & ~8) | (arg1 << 3);
+    playback[RNA_PLAYBACK_FLAGS] = (playback[RNA_PLAYBACK_FLAGS] & ~RNA_PLAYBACK_PAUSE_BLOCKED) | (pauseBlocked << 3);
     func_0212a9e8();
-    if (val != 2) {
+    if (playbackState != RNA_PLAYBACK_STARTED_STATE) {
         return;
     }
-    if (arg1 == 1) {
-        func_02134cb4(arg0, 0, 0);
+    if (pauseBlocked == 1) {
+        func_02134cb4(playback, 0, 0);
     } else {
-        func_02134cb4(arg0, 1, 0);
+        func_02134cb4(playback, 1, 0);
     }
 }
 
