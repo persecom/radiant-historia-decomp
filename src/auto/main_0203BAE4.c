@@ -167,21 +167,22 @@ s32 func_0203be60(u8 *arg0, s32 arg1, s32 arg2) {
     return 1;
 }
 
-s32 func_0203bef0(u8 *arg0, s32 arg1, s32 arg2) {
-char buf[0x64]; ResourceHeader size; u32 info; void *src; void *dst; char *p;
-func_02108ffc(); p = buf;
-func_02005e80(p, data_0214629c, arg1);
-src = func_02109b14(p, &info);
-size.size = ((ResourceHeader *)src)->size;
-dst = func_0210c594(size.size, data_02155c3c);
-func_021091b4(); func_02009230(src, dst);
-if (src != NULL) func_0210c5dc(src);
-func_0210e8b4(dst, size.size, buf, arg0);
-if (dst != NULL) func_0210c5dc(dst);
-func_021091b4(); p = buf;
-func_02005e80(p, data_021462a8, arg2);
-if (func_0210e848(p, arg0 + 8) == 0) return 0;
-return 1;
+s32 func_0203bef0(u8 *resourceHandles, s32 imageName, s32 paletteName) {
+    /* Decompress and upload an LZ image, then load its texture palette. */
+    char resourcePath[0x64]; ResourceHeader imageHeader; u32 compressedSize; void *compressedImage; void *imagePixels; char *path;
+    func_02108ffc(); path = resourcePath;
+    func_02005e80(path, data_0214629c, imageName);
+    compressedImage = func_02109b14(path, &compressedSize);
+    imageHeader.size = ((ResourceHeader *)compressedImage)->size;
+    imagePixels = func_0210c594(imageHeader.size, data_02155c3c);
+    func_021091b4(); func_02009230(compressedImage, imagePixels);
+    if (compressedImage != NULL) func_0210c5dc(compressedImage);
+    func_0210e8b4(imagePixels, imageHeader.size, resourcePath, resourceHandles);
+    if (imagePixels != NULL) func_0210c5dc(imagePixels);
+    func_021091b4(); path = resourcePath;
+    func_02005e80(path, data_021462a8, paletteName);
+    if (func_0210e848(path, resourceHandles + 8) == 0) return 0;
+    return 1;
 }
 
 s32 func_0203bfdc(u8 *resourceHandles, s32 imageName, s32 paletteName) {
