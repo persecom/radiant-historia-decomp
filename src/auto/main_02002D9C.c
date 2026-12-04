@@ -30,24 +30,25 @@ void func_02002d9c(void) {
 }
 
 void func_02002dc0(void) {
-    s32 sp4;
-    s32 sp0;
+    /* Reset the matrix stacks and initialize texture, projection and position matrices. */
+    s32 positionVectorLevel;
+    s32 projectionLevel;
 
-    *(volatile u32 *)0x04000600 |= 0x8000;
-    while (func_0200308c(&sp4)) {
+    *(volatile u32 *)G3_STATUS_REGISTER |= G3_STACK_ERROR_RESET;
+    while (func_0200308c(&positionVectorLevel)) {
     }
-    while (func_020030b8(&sp0)) {
+    while (func_020030b8(&projectionLevel)) {
     }
-    *(volatile u32 *)0x04000440 = 3;
-    *(volatile u32 *)0x04000454 = 0;
-    *(volatile u32 *)0x04000440 = 0;
-    if (sp0 != 0) {
-        *(volatile u32 *)0x04000448 = sp0;
+    *(volatile u32 *)G3_MATRIX_MODE_REGISTER = G3_MATRIX_TEXTURE;
+    *(volatile u32 *)G3_MATRIX_IDENTITY_REGISTER = 0;
+    *(volatile u32 *)G3_MATRIX_MODE_REGISTER = G3_MATRIX_PROJECTION;
+    if (projectionLevel != 0) {
+        *(volatile u32 *)G3_MATRIX_POP_REGISTER = projectionLevel;
     }
-    *(volatile u32 *)0x04000454 = 0;
-    *(volatile u32 *)0x04000440 = 2;
-    *(volatile u32 *)0x04000448 = sp4;
-    *(volatile u32 *)0x04000454 = 0;
+    *(volatile u32 *)G3_MATRIX_IDENTITY_REGISTER = 0;
+    *(volatile u32 *)G3_MATRIX_MODE_REGISTER = G3_MATRIX_POSITION_VECTOR;
+    *(volatile u32 *)G3_MATRIX_POP_REGISTER = positionVectorLevel;
+    *(volatile u32 *)G3_MATRIX_IDENTITY_REGISTER = 0;
 }
 
 void func_02002e58(void) {
