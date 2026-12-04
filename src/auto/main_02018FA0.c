@@ -197,42 +197,43 @@ extern void func_02018c20(void *, s32);
 extern double func_0201e2b8(double, s32);
 extern void func_02018940(void *, u64);
 extern void func_02018a04(void *, void *, void *);
-void func_02019400(void *arg0, double x) {
-    u8 *dec = (u8 *)arg0;
-    u8 sign;
-    s32 exp;
-    s32 shift;
-    u64 m;
-    double tmp;
-    u8 buf1[0x26];
-    u8 buf2[0x26];
+/* Convert a double to unpacked decimal digits, preserving signed zero and special values. */
+void func_02019400(void *result, double value) {
+    u8 *decimal = (u8 *)result;
+    u8 negative;
+    s32 binaryExponent;
+    s32 significantBits;
+    u64 significand;
+    double fractionBits;
+    u8 integerDecimal[sizeof(RuntimeDecimal)];
+    u8 powerDecimal[sizeof(RuntimeDecimal)];
 
-    sign = func_020136d0(x) ? 1 : 0;
-    if (0.0 == x) {
-        dec[0] = sign;
-        *(s16 *)(dec + 2) = 0;
-        dec[4] = 1;
-        dec[5] = 0;
+    negative = func_020136d0(value) ? 1 : 0;
+    if (0.0 == value) {
+        decimal[0] = negative;
+        *(s16 *)(decimal + 2) = 0;
+        decimal[4] = 1;
+        decimal[5] = 0;
         return;
     }
-    if (func_020136ec(x) <= 2) {
-        dec[0] = sign;
-        *(s16 *)(dec + 2) = 0;
-        dec[4] = 1;
-        dec[5] = (func_020136ec(x) == 1) ? 'N' : 'I';
+    if (func_020136ec(value) <= DBL_CLASS_INFINITY) {
+        decimal[0] = negative;
+        *(s16 *)(decimal + 2) = 0;
+        decimal[4] = 1;
+        decimal[5] = (func_020136ec(value) == 1) ? 'N' : 'I';
         return;
     }
-    if (sign != 0) {
-        x = 0.0 - x;
+    if (negative != 0) {
+        value = 0.0 - value;
     }
-    x = func_0201e1f8(x, &exp);
-    tmp = x;
-    m = (*(u64 *)&tmp) | 0x0010000000000000ULL;
-    shift = 53 - func_0201363c((m & -m) - 1);
-    func_02018c20(buf2, exp - shift);
-    func_02018940(buf1, (u64)func_0201e2b8(x, shift));
-    func_02018a04(dec, buf1, buf2);
-    dec[0] = sign;
+    value = func_0201e1f8(value, &binaryExponent);
+    fractionBits = value;
+    significand = (*(u64 *)&fractionBits) | 0x0010000000000000ULL;
+    significantBits = 53 - func_0201363c((significand & -significand) - 1);
+    func_02018c20(powerDecimal, binaryExponent - significantBits);
+    func_02018940(integerDecimal, (u64)func_0201e2b8(value, significantBits));
+    func_02018a04(decimal, integerDecimal, powerDecimal);
+    decimal[0] = negative;
 }
 
 void func_02019580(u8 *arg0, double arg1, u8 *arg3)
