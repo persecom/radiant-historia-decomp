@@ -69,24 +69,25 @@ extern void func_020045bc(void *, u32, u32);
 extern void func_0200462c(void);
 extern void func_020a4898(u32);
 void func_020a47c8(void) {
-    u8 *r5 = data_02160130;
-    u32 r6 = *(u32 *)(r5 + 4);
-    u32 r7;
+    /* Allocate and upload the shared UI texture and palette, then select its base palette. */
+    u8 *texture = data_02160130;
+    u32 texelBytes = *(u32 *)(texture + UI_UPLOAD_TEXEL_BYTES);
+    u32 paletteBytes;
 
-    *(u32 *)(r5 + 0x10) = data_02156150(r6, 0, 0);
+    *(u32 *)(texture + UI_UPLOAD_TEXTURE_KEY) = data_02156150(texelBytes, 0, 0);
     func_0200439c();
-    func_020043f8(*(void **)r5, ((u32)(u16)*(u32 *)(r5 + 0x10)) << 3, r6);
+    func_020043f8(*(void **)texture, ((u32)(u16)*(u32 *)(texture + UI_UPLOAD_TEXTURE_KEY)) << 3, texelBytes);
     func_02004544();
 
-    *(u32 *)(r5 + 0x18) = (((u32)(u16)*(u32 *)(r5 + 0x10)) & 0x1fffffff) | 0x68400000;
+    *(u32 *)(texture + UI_UPLOAD_TEXTURE_PARAM) = (((u32)(u16)*(u32 *)(texture + UI_UPLOAD_TEXTURE_KEY)) & UI_UPLOAD_KEY_ADDRESS_MASK) | UI_UPLOAD_TEXTURE_FORMAT;
 
-    r7 = (*(u32 *)(r5 + 0xc) + 3) & ~3;
+    paletteBytes = (*(u32 *)(texture + UI_UPLOAD_PALETTE_BYTES) + 3) & ~3;
     func_02004588();
-    *(u32 *)(r5 + 0x14) = data_02156158(r7, 1, 0);
-    func_020045bc(*(void **)(r5 + 8), ((u32)(u16)*(u32 *)(r5 + 0x14)) << 3, r7);
+    *(u32 *)(texture + UI_UPLOAD_PALETTE_KEY) = data_02156158(paletteBytes, 1, 0);
+    func_020045bc(*(void **)(texture + UI_UPLOAD_PALETTE), ((u32)(u16)*(u32 *)(texture + UI_UPLOAD_PALETTE_KEY)) << 3, paletteBytes);
     func_0200462c();
 
-    r5[0x20] = 1;
+    texture[UI_UPLOAD_PALETTE_SELECTION] = 1;
     func_020a4898(0);
 }
 
