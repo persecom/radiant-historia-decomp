@@ -15,6 +15,14 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Actor animation dispatch selects a backend by actor kind. */
+enum ActorAnimationLayout {
+    ACTOR_ANIMATION_KIND = 0x8e,
+    ACTOR_ANIMATION_STATE = 0x104,
+    ACTOR_ANIMATION_CONTROLLER = 0x108,
+    ACTOR_ANIMATION_UNIT_ENABLED = 0x70
+};
+
 /* Party HUD replacement marker hides the underlying numeric sprites. */
 enum PartyHudReplacementLayout {
     PARTY_HUD_REPLACEMENT_SPRITE = 0x60,
