@@ -162,16 +162,17 @@ void func_02128030(Unk_02128030 *arg0, void *arg1) {
     }
 }
 
-void func_021280f0(Unk_02128030 *arg0, u32 arg1, u32 arg2, u32 arg3, s32 arg4) {
-    func_0212e538(arg0->f8, (s16)arg0->f3e << 11, (s16)arg0->f3c << 11);
-    func_0212ddf0(arg0->f8, data_0215677c);
-    func_0212ddb8(arg0->f8, 0, 0);
-    func_0212dc14(arg0->f8, 0);
-    func_0212dce4(arg0->f8);
-    func_0212db28(arg0->f8);
-    func_0212da70(arg0->f8, arg1, arg2, arg3, (u64)((s64)arg4 << 11));
-    func_0212dc94(arg0->f8);
-    func_02128030(arg0, arg0->f10);
+void func_021280f0(Unk_02128030 *playback, u32 filename, u32 openMode, u32 startSector, s32 sectorCount) {
+    /* Configure the buffered file reader, start its sector range, and attach the decoder stream. */
+    func_0212e538(playback->f8, (s16)playback->f3e << 11, (s16)playback->f3c << 11);
+    func_0212ddf0(playback->f8, data_0215677c);
+    func_0212ddb8(playback->f8, 0, 0);
+    func_0212dc14(playback->f8, 0);
+    func_0212dce4(playback->f8);
+    func_0212db28(playback->f8);
+    func_0212da70(playback->f8, filename, openMode, startSector, (u64)((s64)sectorCount << 11));
+    func_0212dc94(playback->f8);
+    func_02128030(playback, playback->f10);
 }
 
 void func_021281b0(void *arg0) {
