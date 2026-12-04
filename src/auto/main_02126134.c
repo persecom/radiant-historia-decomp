@@ -623,49 +623,50 @@ void func_02126d1c(void *arg0) {
 
 extern s32 func_02126f50(void *, s32);
 extern void func_02126c98(void *, s32);
-void func_02126d40(u8 *arg0) {
-    s32 state = func_02126c88((s8 *)arg0);
-    if (state == 0) {
+/* Advance a delayed gain fade, clamp its ramp, and invoke start/end callbacks. */
+void func_02126d40(u8 *fader) {
+    s32 state = func_02126c88((s8 *)fader);
+    if (state == AUDIO_GAIN_IDLE) {
         return;
     }
-    *(s32 *)(arg0 + 8) += 1;
-    if (*(s32 *)(arg0 + 8) < *(s32 *)(arg0 + 0x10)) {
+    *(s32 *)(fader + AUDIO_GAIN_TICK) += 1;
+    if (*(s32 *)(fader + AUDIO_GAIN_TICK) < *(s32 *)(fader + AUDIO_GAIN_START_DELAY)) {
         return;
     }
-    if (state == 1) {
-        state = 2;
-        arg0[0] = 2;
-        func_02127350(arg0);
+    if (state == AUDIO_GAIN_WAITING) {
+        state = AUDIO_GAIN_RAMPING;
+        fader[0] = AUDIO_GAIN_RAMPING;
+        func_02127350(fader);
     }
-    if (state == 2) {
-        s32 v = *(s32 *)(arg0 + 0x20) + *(s32 *)(arg0 + 4);
-        *(s32 *)(arg0 + 0x20) = v;
-        if (v <= 0) {
-            v = 0;
+    if (state == AUDIO_GAIN_RAMPING) {
+        s32 gain = *(s32 *)(fader + AUDIO_GAIN_CURRENT) + *(s32 *)(fader + AUDIO_GAIN_STEP);
+        *(s32 *)(fader + AUDIO_GAIN_CURRENT) = gain;
+        if (gain <= 0) {
+            gain = 0;
         }
-        *(s32 *)(arg0 + 0x20) = v;
-        if (v >= 0x316938) {
-            v = 0x316938;
+        *(s32 *)(fader + AUDIO_GAIN_CURRENT) = gain;
+        if (gain >= AUDIO_GAIN_FULL_SCALE) {
+            gain = AUDIO_GAIN_FULL_SCALE;
         }
-        *(s32 *)(arg0 + 0x20) = v;
-        *(s32 *)(arg0 + 0x1c) = func_02126f50(arg0, v);
-        if ((*(s32 *)(arg0 + 4) > 0 && *(s32 *)(arg0 + 0x1c) >= *(s32 *)(arg0 + 0x24)) ||
-            (*(s32 *)(arg0 + 4) < 0 && *(s32 *)(arg0 + 0x1c) <= *(s32 *)(arg0 + 0x24)) ||
-            *(s32 *)(arg0 + 4) == 0) {
-            func_02126c98(arg0, *(s32 *)(arg0 + 0x24));
-            *(s32 *)(arg0 + 0xc) = *(s32 *)(arg0 + 8);
-            state = 3;
-            arg0[0] = 3;
+        *(s32 *)(fader + AUDIO_GAIN_CURRENT) = gain;
+        *(s32 *)(fader + AUDIO_GAIN_DB10) = func_02126f50(fader, gain);
+        if ((*(s32 *)(fader + AUDIO_GAIN_STEP) > 0 && *(s32 *)(fader + AUDIO_GAIN_DB10) >= *(s32 *)(fader + AUDIO_GAIN_TARGET_DB10)) ||
+            (*(s32 *)(fader + AUDIO_GAIN_STEP) < 0 && *(s32 *)(fader + AUDIO_GAIN_DB10) <= *(s32 *)(fader + AUDIO_GAIN_TARGET_DB10)) ||
+            *(s32 *)(fader + AUDIO_GAIN_STEP) == 0) {
+            func_02126c98(fader, *(s32 *)(fader + AUDIO_GAIN_TARGET_DB10));
+            *(s32 *)(fader + AUDIO_GAIN_HOLD_START) = *(s32 *)(fader + AUDIO_GAIN_TICK);
+            state = AUDIO_GAIN_HOLDING;
+            fader[0] = AUDIO_GAIN_HOLDING;
         }
     }
-    if (state != 3) {
+    if (state != AUDIO_GAIN_HOLDING) {
         return;
     }
-    if (*(s32 *)(arg0 + 8) - *(s32 *)(arg0 + 0xc) < *(s32 *)(arg0 + 0x14)) {
+    if (*(s32 *)(fader + AUDIO_GAIN_TICK) - *(s32 *)(fader + AUDIO_GAIN_HOLD_START) < *(s32 *)(fader + AUDIO_GAIN_END_DELAY)) {
         return;
     }
-    arg0[0] = 0;
-    func_0212737c(arg0);
+    fader[0] = AUDIO_GAIN_IDLE;
+    func_0212737c(fader);
 }
 
 void func_02126e50(void *arg0, u32 arg1, u32 arg2, u32 arg3) {
