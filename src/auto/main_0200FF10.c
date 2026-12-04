@@ -1,5 +1,6 @@
 /* 36 functions from 0x0200F244 to 0x020101F8 (main), found by ds-decomp. */
 #include "common.h"
+#include "card_transfer.h"
 extern u8 data_0215f660[256];
 extern void func_02000b64(void *);
 extern u32 func_0201068c(void);
@@ -100,84 +101,85 @@ s32 func_0200ff10(u8 *arg0, s32 arg1, s32 arg2) {
 }
 
 #pragma peephole on
-void func_02010060(u8 *p)
+/* Transfer card data in bounded chunks, honoring cancellation and optional verification. */
+void func_02010060(u8 *worker)
 {
-  u8 *new_var;
-  s32 op = *((u32 *) (p + 0x510));
-  s32 mode = *((u32 *) (p + 0x518));
-  s32 retries = *((u32 *) (p + 0x514));
-  u32 limit = 256;
-  s32 size;
+  u8 *transfer_buffer;
+  s32 command = ((CardTransferContext *)worker)->command;
+  s32 mode = ((CardTransferContext *)worker)->mode;
+  s32 retries = ((CardTransferContext *)worker)->retries;
+  u32 chunk_limit = CARD_TRANSFER_BUFFER_SIZE;
+  s32 chunk_size;
   func_02000b64((void *) 0x02000bac);
-  if (op == 11)
+  if (command == CARD_COMMAND_PROGRAM)
   {
-    limit = func_0201068c();
+    chunk_limit = func_0201068c();
   }
   else
-    if (op == 15)
+    if (command == CARD_COMMAND_SECTOR_ERASE)
   {
-    limit = (*((u32 **) data_0215f120))[8];
+    chunk_limit = (*((u32 **) data_0215f120))[8];
   }
   do
   {
-    size = *((u32 *) (p + 0x504));
-    if (limit < ((u32) size))
+    chunk_size = ((CardTransferContext *)worker)->remaining;
+    if (chunk_limit < ((u32) chunk_size))
     {
-      size = limit;
+      chunk_size = chunk_limit;
     }
-    (*((u32 **) p))[5] = size;
-    if ((*((volatile u32 *) (p + 4))) & 0x40)
+    (((CardTransferContext *)worker)->request)[5] = chunk_size;
+    if ((((CardTransferContext *)worker)->flags) & CARD_TRANSFER_CANCEL)
     {
-      *((volatile u32 *) (p + 4)) &= ~0x40;
-      (*((u32 **) p))[0] = 7;
+      ((CardTransferContext *)worker)->flags &= ~CARD_TRANSFER_CANCEL;
+      (((CardTransferContext *)worker)->request)[0] = CARD_RESULT_CANCELLED;
       return;
     }
-    new_var = data_0215f660;
+    transfer_buffer = data_0215f660;
     switch (mode)
     {
-      case 0:
-        func_02006d8c((u32) new_var, size);
-        (*((u32 **) p))[3] = *((u32 *) (p + 0x4fc));
-        (*((u32 **) p))[4] = (u32) new_var;
+      case CARD_TRANSFER_READ:
+        func_02006d8c((u32) transfer_buffer, chunk_size);
+        (((CardTransferContext *)worker)->request)[3] = ((CardTransferContext *)worker)->source;
+        (((CardTransferContext *)worker)->request)[4] = (u32) transfer_buffer;
         break;
 
-      case 1:
+      case CARD_TRANSFER_WRITE:
 
-      case 2:
-        func_02009008(*((void **) (p + 0x4fc)), new_var, size);
-        func_02006dc4(new_var, size);
+      case CARD_TRANSFER_WRITE_VERIFY:
+        func_02009008(*((void **) (worker + 0x4fc)), transfer_buffer, chunk_size);
+        func_02006dc4(transfer_buffer, chunk_size);
         func_02006de8();
-        (*((u32 **) p))[3] = (u32) new_var;
-        (*((u32 **) p))[4] = *((u32 *) (p + 0x500));
+        (((CardTransferContext *)worker)->request)[3] = (u32) transfer_buffer;
+        (((CardTransferContext *)worker)->request)[4] = ((CardTransferContext *)worker)->destination;
         break;
 
-      case 3:
-        (*((u32 **) p))[3] = *((u32 *) (p + 0x4fc));
-        (*((u32 **) p))[4] = *((u32 *) (p + 0x500));
+      case CARD_TRANSFER_DIRECT:
+        (((CardTransferContext *)worker)->request)[3] = ((CardTransferContext *)worker)->source;
+        (((CardTransferContext *)worker)->request)[4] = ((CardTransferContext *)worker)->destination;
         break;
 
     }
 
-    if (!func_0200ff10(p, op, retries))
+    if (!func_0200ff10(worker, command, retries))
     {
       return;
     }
-    if (mode == 2)
+    if (mode == CARD_TRANSFER_WRITE_VERIFY)
     {
-      if (!func_0200ff10(p, 9, 1))
+      if (!func_0200ff10(worker, CARD_COMMAND_VERIFY, 1))
       {
         break;
       }
     }
     else
-      if (mode == 0)
+      if (mode == CARD_TRANSFER_READ)
     {
-      func_02009008(new_var, *((void **) (p + 0x500)), size);
+      func_02009008(transfer_buffer, *((void **) (worker + 0x500)), chunk_size);
     }
-    *((u32 *) (p + 0x4fc)) += size;
-    *((u32 *) (p + 0x500)) += size;
-    *((u32 *) (p + 0x504)) -= size;
+    ((CardTransferContext *)worker)->source += chunk_size;
+    ((CardTransferContext *)worker)->destination += chunk_size;
+    ((CardTransferContext *)worker)->remaining -= chunk_size;
   }
-  while (*((u32 *) (p + 0x504)));
+  while (((CardTransferContext *)worker)->remaining);
 }
 #pragma peephole off
