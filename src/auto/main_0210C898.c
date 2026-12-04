@@ -3,6 +3,7 @@
 extern const u8 data_02144b9c[];
 extern u32 func_0210c8e8(u32);
 #include "section_file.h"
+#include "audio_sequence_update.h"
 extern char data_02155c40[4], data_02155c44[8];
 extern s32 func_02012348(const char *);
 extern s32 func_0210c060(const char *, s32);
