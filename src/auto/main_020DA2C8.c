@@ -73,32 +73,33 @@ u8 *func_02064cb8(u32, s32);
 u8 *func_02065298(u32,u32,s32,s32,s32);
 u8 *func_02026d70(u8 *,u8 *,s32);
 void func_020de4b4(u8 *);
-void func_020da3e4(u8 *arg0) {
-u8 *sub=*(u8 **)(arg0+0x128);
-u8 *obj;
-u8 i;
-func_0202ba04(arg0);
-*(u16 *)(data_02160080+0x42)=*(u16 *)(*(u8 **)(sub+8)+0x20);
-*(u16 *)(data_02160080+0x14)=1;
-func_020de4ec();
-for(i=0;i<9;i++) {
-u32 id=*(u16 *)(data_02160080+0x24+i*2);
-if(id!=0) {
-obj=func_020defcc(id);
-if(obj!=NULL) {
-u8 *entry=func_02064cb8(*(u32 *)(obj+0x11c),1);
-u8 *ret;
-if(entry==NULL) entry=func_02065298(*(u32 *)(obj+0x11c),*(u16 *)(*(u8 **)(obj+0x118)+0x4c),1,1,0);
-(*(u8 **)(obj+0x128))[0x74]=i;
-ret=func_02026d70(obj,entry,0);
-if(obj==arg0) ret[0x12]|=1;
-func_020de4b4(obj);
-*(u32 *)(*(u8 **)(obj+0x128)+0x24)=0;
-}
-}
-}
-func_020de4ec();
-*(u32 *)(sub+0x24)=0x1773;
+/* Queue the selected enemies' default actions and mark the initiating actor. */
+void func_020da3e4(u8 *actor) {
+    u8 *actionContext = *(u8 **)(actor + BATTLE_ACTOR_ACTION_CONTEXT);
+    u8 *enemy;
+    u8 slot;
+    func_0202ba04(actor);
+    *(u16 *)(data_02160080 + 0x42) = *(u16 *)(*(u8 **)(actionContext + 8) + 0x20);
+    *(u16 *)(data_02160080 + 0x14) = 1;
+    func_020de4ec();
+    for (slot = 0; slot < 9; slot++) {
+        u32 enemyId = *(u16 *)(data_02160080 + 0x24 + slot * 2);
+        if (enemyId != 0) {
+            enemy = func_020defcc(enemyId);
+            if (enemy != NULL) {
+                u8 *trick = func_02064cb8(*(u32 *)(enemy + 0x11c), 1);
+                u8 *queuedAction;
+                if (trick == NULL) trick = func_02065298(*(u32 *)(enemy + 0x11c), *(u16 *)(*(u8 **)(enemy + 0x118) + 0x4c), 1, 1, 0);
+                (*(u8 **)(enemy + BATTLE_ACTOR_ACTION_CONTEXT))[0x74] = slot;
+                queuedAction = func_02026d70(enemy, trick, 0);
+                if (enemy == actor) queuedAction[0x12] |= 1;
+                func_020de4b4(enemy);
+                *(u32 *)(*(u8 **)(enemy + BATTLE_ACTOR_ACTION_CONTEXT) + 0x24) = 0;
+            }
+        }
+    }
+    func_020de4ec();
+    *(u32 *)(actionContext + 0x24) = 0x1773;
 }
 
 BOOL func_020da4f0(u8 *arg0, s32 arg1) {
