@@ -1,0 +1,11 @@
+#ifndef CAMERA_RESTORE_FADE_H
+#define CAMERA_RESTORE_FADE_H
+/* Camera restore transition uses six-frame fades around the central hold. */
+enum CameraRestoreFadeLayout {
+    CAMERA_RESTORE_FADE_TIMER = 0x8e,
+    CAMERA_RESTORE_SAVED_YAW = 0x80, CAMERA_RESTORE_SAVED_PITCH = 0x84,
+    CAMERA_RESTORE_FADE_FRAMES = 6, CAMERA_RESTORE_HOLD_GATE = 8,
+    CAMERA_RESTORE_FADE_OUT_START = 12, CAMERA_RESTORE_DURATION = 18,
+    CAMERA_RESTORE_BRIGHTNESS_RANGE = 16
+};
+#endif
