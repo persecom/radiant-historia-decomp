@@ -10,6 +10,14 @@ enum FsArchiveNameConstants {
     FS_ARCHIVE_NEXT_OFFSET = 4,
     FS_ARCHIVE_NAME_REGISTERED = 1
 };
+/* Temporary find-path request overlays a file's command argument area. */
+enum FsFindPathLayout {
+    FS_FIND_PATH_FILE_BYTES = 0x48, FS_FIND_PATH_COMMAND = 4,
+    FS_FIND_PATH_ARCHIVE = 0x30, FS_FIND_PATH_DIRECTORY = 0x34,
+    FS_FIND_PATH_FILE_ID = 0x36, FS_FIND_PATH_NAME_OFFSET = 0x38,
+    FS_FIND_PATH_STRING = 0x3c, FS_FIND_PATH_IS_DIRECTORY = 0x40,
+    FS_FIND_PATH_RESULT = 0x44
+};
 enum FsPathConstants {
     FS_PATH_SEEK_DIRECTORY = 2, FS_PATH_READ_DIRECTORY = 3,
     FS_PATH_INVALID = 6, FS_PATH_NOT_FOUND = 11,
