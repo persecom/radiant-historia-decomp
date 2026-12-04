@@ -4,6 +4,8 @@
 
 /* A model instance owns five animation-object arrays and five resource arrays. */
 enum ModelInstanceLayout {
+    MODEL_INSTANCE_MODEL = 0x54,
+    MODEL_INSTANCE_TEXTURE = 0x58,
     MODEL_INSTANCE_ANIMATION_A = 0xfc,
     MODEL_INSTANCE_ANIMATION_B = 0x100,
     MODEL_INSTANCE_MODEL_RESOURCE = 0x118,
