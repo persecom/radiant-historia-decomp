@@ -12,6 +12,9 @@ enum AdxStreamHeaderConstants {
 };
 enum AdxHeaderConstants {
     ADX_HEADER_MAGIC = 0x8000,
+    /* Version/revision bytes require at least 16 bytes after the header prefix. */
+    ADX_VERSION_HEADER_BYTES = 0x14, ADX_VERSION_MIN_DATA_OFFSET = 0x10,
+    ADX_HEADER_VERSION_OFFSET = 0x12, ADX_HEADER_REVISION_OFFSET = 0x13,
     ADX_CUTOFF_HEADER_BYTES = 0x12,
     ADX_CUTOFF_MIN_DATA_OFFSET = 0xe,
     ADX_CUTOFF_HALFWORD_INDEX = 8,
