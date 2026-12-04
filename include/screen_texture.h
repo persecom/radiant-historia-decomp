@@ -37,6 +37,11 @@ enum ScreenTextureResourceLayout {
 typedef struct FieldHudTextureConfigs {
     ScreenTextureConfig entries[2];
 } FieldHudTextureConfigs;
+/* NCGR loading retains its allocation, character data and optional CPOS block. */
+enum ScreenCharacterResourceLayout {
+    SCREEN_CHARACTER_FILE = 4, SCREEN_CHARACTER_DATA = 0x10,
+    SCREEN_CHARACTER_POSITION = 0x18, SCREEN_CHARACTER_PATH_CAPACITY = 0x100
+};
 /* NCLR loading keeps the allocation, palette data and optional compression table. */
 enum ScreenPaletteResourceLayout {
     SCREEN_PALETTE_FILE = 0,
