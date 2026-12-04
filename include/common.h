@@ -1639,6 +1639,11 @@ enum ScriptOperator {
     SCRIPT_OPERATOR_LESS_EQUAL = 16
 };
 
+/* Material polygon attributes carry the six-bit geometry polygon ID. */
+enum MaterialPolygonIdLayout {
+    MATERIAL_POLYGON_ATTRIBUTES = 0xc,
+    MATERIAL_POLYGON_ID_MASK = 0x3f000000, MATERIAL_POLYGON_ID_SHIFT = 24
+};
 /* Animation objects map model materials to resource tracks with a validity bit. */
 enum MaterialAnimationBindingLayout {
     MATERIAL_ANIM_RESOURCE = 8, MATERIAL_ANIM_EVALUATOR = 0xc,
