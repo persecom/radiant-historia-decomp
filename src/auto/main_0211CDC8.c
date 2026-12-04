@@ -160,33 +160,36 @@ void func_0211cf5c(void *, void *, void *, void *);
 #pragma opt_propagation off
 #pragma opt_common_subs off
 #pragma opt_strength_reduction off
-s32 func_0211d144(void *arg0, void *arg1) {
-s32 zero=0;
-u8 *dict;
-u32 i;
-s32 result;
-u8 *p;
-if(arg0 && *(u32 *)((u8 *)arg0+8)) p=(u8 *)arg0+*(u32 *)((u8 *)arg0+8);
-else p=NULL;
-dict=p+*(u16 *)p;
-result=1;
-for(i=0;i<dict[1];i++){
-u8 *name;
-void *found;
-if(dict && i<dict[1]) {
-u8 *base=dict+*(u16 *)(dict+6);
-name=base+*(u16 *)(base+2)+i*16;
-} else name=(u8 *)zero;
-if(arg1) found=func_02120c74((u8 *)arg1+0x3c,name);
-else found=(void *)zero;
-if(found){
-u8 *entry;
-if(dict && i<dict[1]) { entry=dict+*(u16 *)(dict+6); entry = *(u16 *)entry * i + (entry + 4); }
-else entry=(u8 *)zero;
-if(!(entry[3]&1)) func_0211cf5c(p,entry,arg1,found);
-} else result=zero;
-}
-return result;
+/* Bind each model texture name to its resource and report whether all names were found. */
+s32 func_0211d144(void *model, void *textureResource) {
+    s32 zero = 0;
+    u8 *dictionary;
+    u32 textureIndex;
+    s32 allFound;
+    u8 *materials;
+    if (model && *(u32 *)((u8 *)model + 8)) materials = (u8 *)model + *(u32 *)((u8 *)model + 8);
+    else materials = NULL;
+    dictionary = materials + *(u16 *)materials;
+    allFound = 1;
+    for (textureIndex = 0; textureIndex < dictionary[RESOURCE_DICT_COUNT]; textureIndex++) {
+        u8 *textureName;
+        void *textureInfo;
+        if (dictionary && textureIndex < dictionary[RESOURCE_DICT_COUNT]) {
+            u8 *entryBlock = dictionary + *(u16 *)(dictionary + RESOURCE_DICT_ENTRY_OFFSET);
+            textureName = entryBlock + *(u16 *)(entryBlock + 2) + textureIndex * RESOURCE_DICT_NAME_BYTES;
+        } else textureName = (u8 *)zero;
+        if (textureResource) textureInfo = func_02120c74((u8 *)textureResource + 0x3c, textureName);
+        else textureInfo = (void *)zero;
+        if (textureInfo) {
+            u8 *binding;
+            if (dictionary && textureIndex < dictionary[RESOURCE_DICT_COUNT]) {
+                binding = dictionary + *(u16 *)(dictionary + RESOURCE_DICT_ENTRY_OFFSET);
+                binding = *(u16 *)binding * textureIndex + (binding + 4);
+            } else binding = (u8 *)zero;
+            if (!(binding[3] & 1)) func_0211cf5c(materials, binding, textureResource, textureInfo);
+        } else allFound = zero;
+    }
+    return allFound;
 }
 #pragma opt_strength_reduction on
 #pragma opt_common_subs on
