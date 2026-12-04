@@ -179,29 +179,30 @@ void func_02112724(u8 *screen) {
     }
 }
 
-void func_021127fc(u8 *arg0) {
- u8 *p;
- s32 two=2, zero=0, eight=8, ten=10;
- p=func_020c9b24(*(void **)(arg0+0x30),4,two);
- *(u16 *)(p+0x32)=zero;
- *(u16 *)(p+0x34)=zero;
- *(u16 *)(p+0x36)=eight;
- *(u16 *)(p+0x38)=ten;
- *(u16 *)(p+0x3e)=eight;
- *(u16 *)(p+0x40)=ten;
- p[0x43]++;
- (*(void (**)(u8 *,s32))(p+0x10))(p,0xb6);
- (*(void (**)(u8 *,s32))(p+0x14))(p,two);
- p=func_020c9b24(*(void **)(arg0+0x30),5,1);
- *(u16 *)(p+0x32)=0x50;
- *(u16 *)(p+0x34)=zero;
- *(u16 *)(p+0x36)=eight;
- *(u16 *)(p+0x38)=ten;
- *(u16 *)(p+0x3e)=eight;
- *(u16 *)(p+0x40)=ten;
- p[0x43]++;
- (*(void (**)(u8 *,s32))(p+0x10))(p,0xbe);
- (*(void (**)(u8 *,s32))(p+0x14))(p,two);
+/* Configure the two 8-by-10 UI glyph quads in child slots four and five. */
+void func_021127fc(u8 *parent) {
+ u8 *widget;
+ s32 widgetType=2, zero=0, glyphWidth=8, glyphHeight=10;
+ widget=func_020c9b24(*(void **)(parent+0x30),4,widgetType);
+ *(u16 *)(widget+UI_NUMBER_SOURCE_RECT)=zero;
+ *(u16 *)(widget+UI_NUMBER_SOURCE_RECT+2)=zero;
+ *(u16 *)(widget+UI_NUMBER_SOURCE_RECT+4)=glyphWidth;
+ *(u16 *)(widget+UI_NUMBER_SOURCE_RECT+6)=glyphHeight;
+ *(u16 *)(widget+UI_NUMBER_DEST_RECT+4)=glyphWidth;
+ *(u16 *)(widget+UI_NUMBER_DEST_RECT+6)=glyphHeight;
+ widget[0x43]++;
+ (*(void (**)(u8 *,s32))(widget+0x10))(widget,0xb6);
+ (*(void (**)(u8 *,s32))(widget+0x14))(widget,widgetType);
+ widget=func_020c9b24(*(void **)(parent+0x30),5,1);
+ *(u16 *)(widget+UI_NUMBER_SOURCE_RECT)=0x50;
+ *(u16 *)(widget+UI_NUMBER_SOURCE_RECT+2)=zero;
+ *(u16 *)(widget+UI_NUMBER_SOURCE_RECT+4)=glyphWidth;
+ *(u16 *)(widget+UI_NUMBER_SOURCE_RECT+6)=glyphHeight;
+ *(u16 *)(widget+UI_NUMBER_DEST_RECT+4)=glyphWidth;
+ *(u16 *)(widget+UI_NUMBER_DEST_RECT+6)=glyphHeight;
+ widget[0x43]++;
+ (*(void (**)(u8 *,s32))(widget+0x10))(widget,0xbe);
+ (*(void (**)(u8 *,s32))(widget+0x14))(widget,widgetType);
 }
 
 s32 func_021128c4(void) {
