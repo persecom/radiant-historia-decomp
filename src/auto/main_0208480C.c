@@ -213,30 +213,31 @@ u8 func_02084fa8(u16 arg0) {
     return ((u8 *)func_02116984(data_0216010c + 0x608, arg0))[1];
 }
 
+/* Sort character summaries by the menu order and compact nonempty records. */
 void func_02084fd0(void) {
- s16 i,j,n=0;
- Order_02084fd0 order=*(const Order_02084fd0 *)data_02140c70; Entry_02084fd0 entries[7];
- u8 *base;
- s16 k;
+    s16 orderIndex,sourceIndex,sortedCount=0;
+    MenuCharacterOrder order=*(const MenuCharacterOrder *)data_02140c70; MenuCharacterSummary sorted[7];
+    u8 *menu;
+    s16 writeIndex;
 
- base=data_0216010c;
- for(i=0;i<7;i++) {
-  for(j=0;j<7;j++) {
-   u8 *p=data_0216010c+(u32)j*8;
-   if(order.bytes[(u32)i]==p[0x618]+1) {
-    entries[(u32)n].a=p[0x618]; entries[(u32)n].b=p[0x619]; entries[(u32)n].value=*(u32 *)(p+0x61c); n++;
-   }
-  }
- }
- k=0;
- for(i=0;i<7;i++) {
-  if(entries[(u32)i].a || entries[(u32)i].b) {
-   data_0216010c[(u32)k*8+0x618]=entries[(u32)i].a;
-   data_0216010c[(u32)k*8+0x619]=entries[(u32)i].b;
-   *(u32 *)(data_0216010c+(u32)k*8+0x61c)=entries[(u32)i].value;
-   k++;
-  }
- }
+    menu=data_0216010c;
+    for(orderIndex=0;orderIndex<7;orderIndex++) {
+        for(sourceIndex=0;sourceIndex<7;sourceIndex++) {
+            u8 *summary=data_0216010c+(u32)sourceIndex*8;
+            if(order.bytes[(u32)orderIndex]==summary[MENU_CHARACTER_ID]+1) {
+                sorted[(u32)sortedCount].characterId=summary[MENU_CHARACTER_ID]; sorted[(u32)sortedCount].summaryByte=summary[MENU_CHARACTER_SUMMARY_BYTE]; sorted[(u32)sortedCount].nextExperience=*(u32 *)(summary+MENU_CHARACTER_NEXT_EXPERIENCE); sortedCount++;
+            }
+        }
+    }
+    writeIndex=0;
+    for(orderIndex=0;orderIndex<7;orderIndex++) {
+        if(sorted[(u32)orderIndex].characterId || sorted[(u32)orderIndex].summaryByte) {
+            data_0216010c[(u32)writeIndex*8+MENU_CHARACTER_ID]=sorted[(u32)orderIndex].characterId;
+            data_0216010c[(u32)writeIndex*8+MENU_CHARACTER_SUMMARY_BYTE]=sorted[(u32)orderIndex].summaryByte;
+            *(u32 *)(data_0216010c+(u32)writeIndex*8+MENU_CHARACTER_NEXT_EXPERIENCE)=sorted[(u32)orderIndex].nextExperience;
+            writeIndex++;
+        }
+    }
 }
 
 u8 func_02085110(u32 arg0) {
