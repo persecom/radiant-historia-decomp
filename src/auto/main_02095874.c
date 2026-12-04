@@ -38,42 +38,49 @@ void func_02095874(void) {
 
 void func_0209368c(u16,s32,s32);
 void func_020958f8(void) {
- u8 *node;
- u16 id=0;
- node=*(u8 **)(data_02160090+8);
- s32 lowY=-32,lowX=-64,zero=0,two=2,normal=0,one=1;
- while(node){
- u8 *entry=*(u8 **)(node+20);
- u8 *actor;
- s32 visible=0;
- actor=*(u8 **)node;
- if(entry){
- u8 *p=*(u8 **)(entry+8);
- if(p){
- s32 x=*(s16 *)(p+12),y=*(s16 *)(p+14);
- id=*(u16 *)p;
- if(x>lowX && x<256 && y>lowY && y<192)visible=1;
- }
- }
- if((node[0x41]&4)||(node[0x41]&2)){
- ++*(volatile s8 *)(node+0x42);
- *(volatile s8 *)(node+0x42)=*(volatile s8 *)(node+0x42)%20;
- }else node[0x42]=zero;
- if((node[0x41]&4)&&*(volatile s8 *)(node+0x42)>10){
- if(visible){
- func_0209368c(id,one,one);func_0209368c(id,one,2);func_0209368c(id,one,3);
- }
- }else if(!(node[0x41]&2)||*(volatile s8 *)(node+0x42)<=10){
- if(visible){
- if(**(u8 **)(actor+0x118)==0){
- func_0209368c(id,normal,1);func_0209368c(id,normal,2);func_0209368c(id,normal,3);
- }else{
- func_0209368c(id,two,1);func_0209368c(id,two,two);func_0209368c(id,two,3);
- }
- }
- }
- node=*(u8 **)(node+0x1c);
- }
+    /* Update visible party HUD sprite palettes using each entry's blink phase. */
+    u8 *partyNode;
+    u16 groupKey = 0;
+    partyNode = *(u8 **)(data_02160090 + 8);
+    s32 minY = -32, minX = -64, zero = 0, enemyPalette = 2, normalPalette = 0, blinkPalette = 1;
+    while (partyNode) {
+        u8 *hud = *(u8 **)(partyNode + 20);
+        u8 *actor;
+        s32 visible = 0;
+        actor = *(u8 **)partyNode;
+        if (hud) {
+            u8 *spriteGroup = *(u8 **)(hud + 8);
+            if (spriteGroup) {
+                s32 x = *(s16 *)(spriteGroup + 12), y = *(s16 *)(spriteGroup + 14);
+                groupKey = *(u16 *)spriteGroup;
+                if (x > minX && x < 256 && y > minY && y < 192) visible = 1;
+            }
+        }
+        if ((partyNode[PARTY_HUD_BLINK_FLAGS] & PARTY_HUD_BLINK_ALTERNATE) || (partyNode[PARTY_HUD_BLINK_FLAGS] & PARTY_HUD_BLINK_NORMAL)) {
+            ++*(volatile s8 *)(partyNode + PARTY_HUD_BLINK_TIMER);
+            *(volatile s8 *)(partyNode + PARTY_HUD_BLINK_TIMER) = *(volatile s8 *)(partyNode + PARTY_HUD_BLINK_TIMER) % PARTY_HUD_BLINK_PERIOD;
+        } else partyNode[PARTY_HUD_BLINK_TIMER] = zero;
+        if ((partyNode[PARTY_HUD_BLINK_FLAGS] & PARTY_HUD_BLINK_ALTERNATE) && *(volatile s8 *)(partyNode + PARTY_HUD_BLINK_TIMER) > PARTY_HUD_BLINK_HALF_PERIOD) {
+            if (visible) {
+                func_0209368c(groupKey, blinkPalette, blinkPalette);
+                func_0209368c(groupKey, blinkPalette, 2);
+                func_0209368c(groupKey, blinkPalette, 3);
+            }
+        } else if (!(partyNode[PARTY_HUD_BLINK_FLAGS] & PARTY_HUD_BLINK_NORMAL) || *(volatile s8 *)(partyNode + PARTY_HUD_BLINK_TIMER) <= PARTY_HUD_BLINK_HALF_PERIOD) {
+            if (visible) {
+                if (**(u8 **)(actor + BATTLE_ACTOR_UNIT) == 0) {
+                    func_0209368c(groupKey, normalPalette, 1);
+                    func_0209368c(groupKey, normalPalette, 2);
+                    func_0209368c(groupKey, normalPalette, 3);
+                } else {
+                    func_0209368c(groupKey, enemyPalette, 1);
+                    func_0209368c(groupKey, enemyPalette, enemyPalette);
+                    func_0209368c(groupKey, enemyPalette, 3);
+                }
+            }
+        }
+        partyNode = *(u8 **)(partyNode + 0x1c);
+    }
 }
 
 /* Create the action icon, value display, and four digit sprites for an entry. */
