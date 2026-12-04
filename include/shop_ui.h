@@ -25,6 +25,13 @@ enum ShopRecordOffset {
     SHOP_PURCHASE_QUANTITY = 0x2aac
 };
 /* The lower menu panel follows animation record 1's vertical offset. */
+/* Animation record 0 repeatedly slides horizontally, pauses, then exits. */
+enum ShopPanelCycle {
+    SHOP_PANEL_CYCLE_TIMER = 8, SHOP_PANEL_CYCLE_STATE = 13,
+    SHOP_PANEL_ENTER = 0, SHOP_PANEL_HOLD = 1, SHOP_PANEL_EXIT = 2,
+    SHOP_PANEL_START_X = 256, SHOP_PANEL_EXIT_DISTANCE = 100,
+    SHOP_PANEL_SLIDE_FRAMES = 30, SHOP_PANEL_HOLD_FRAMES = 60
+};
 enum ShopLowerPanelLayout {
     SHOP_LOWER_PANEL_ANIMATION = 1, SHOP_PANEL_ANIMATION_Y = 4,
     SHOP_LOWER_PANEL_BASE_Y = 0x87, SHOP_LOWER_PANEL_TEXTURE = 0x14
