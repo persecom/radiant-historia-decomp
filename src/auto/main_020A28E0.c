@@ -253,15 +253,16 @@ void func_020a2ee4(void) {
     }
 }
 
+/* Replace the item icon textures with the built-in set of 33 texture descriptors. */
 s32 func_020a2f34(void) {
-    UnkStruct_02142e34 buf;
-    void **p = (void **)data_02160128;
-    if (p == NULL) {
+    UnkStruct_02142e34 textureDescriptors;
+    void **iconTextures = (void **)data_02160128;
+    if (iconTextures == NULL) {
         return 1;
     }
     func_020a2eb4();
-    buf = data_02142e34;
-    *p = func_020a36ac(&buf, 0x21);
+    textureDescriptors = data_02142e34;
+    *iconTextures = func_020a36ac(&textureDescriptors, 0x21);
     return 0;
 }
 
