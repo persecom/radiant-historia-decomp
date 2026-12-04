@@ -160,13 +160,14 @@ u32 func_02113624(u32 *arg0) {
     return arg0[1] >> 1;
 }
 
-void func_02113630(s32 *arg0, s32 *arg1) {
-    UnkStruct20 a = data_02155d30;
-    UnkStruct20 b = data_02155d44;
-    s32 i;
-    for (i = 0; i < 5; i++) {
-        arg0[i] = func_020a94b8(a.a[i]);
-        arg1[i] = func_020a94b8(b.a[i]);
+void func_02113630(s32 *messageArchives, s32 *detailMessageArchives) {
+    /* Load both sets of five inventory message archives. */
+    UnkStruct20 archiveNames = data_02155d30;
+    UnkStruct20 detailArchiveNames = data_02155d44;
+    s32 category;
+    for (category = 0; category < 5; category++) {
+        messageArchives[category] = func_020a94b8(archiveNames.a[category]);
+        detailMessageArchives[category] = func_020a94b8(detailArchiveNames.a[category]);
     }
 }
 
