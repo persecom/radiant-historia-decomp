@@ -1,5 +1,7 @@
 /* 3 functions from 0x02079374 to 0x02079874 (main), found by ds-decomp. */
 #include "common.h"
+#include "actor_motion.h"
+#include "fx_matrix44.h"
 typedef struct {s32 x,y,z;} Vec3_B793;
 
 extern s32 data_02170248[], data_02170204[];
@@ -37,17 +39,18 @@ void func_0207963c(void) {
     func_0206e8f0(0x7f, &v, 2);
 }
 
-int func_02079720(void *arg) {
-u8 *obj = *(u8 **)(data_021600ac + 0x68);
-u32 angle = func_020ddc8c(obj,arg);
-if ((angle < 0x2aaa || angle > 0xd556) && (*(u16 *)(obj+0x92) < 0x2000 || *(u16 *)(obj+0x92) > 0xe000)) return 0;
-if (angle > 0x1556 && angle < 0x6aaa && *(u16 *)(obj+0x92) >= 0x2000 && *(u16 *)(obj+0x92) <= 0x6000) return 1;
-if (angle > 0x5556 && angle < 0xaaaa && *(u16 *)(obj+0x92) >= 0x6000 && *(u16 *)(obj+0x92) <= 0xa000) return 2;
-if (angle > 0x9556 && angle < 0xeaaa && *(u16 *)(obj+0x92) >= 0xa000 && *(u16 *)(obj+0x92) <= 0xe000) return 3;
-if (*(u16 *)(obj+0x92) < 0x2000 || *(u16 *)(obj+0x92) > 0xe000) return 0;
-if (*(u16 *)(obj+0x92) >= 0x2000 && *(u16 *)(obj+0x92) <= 0x6000) return 1;
-if (*(u16 *)(obj+0x92) >= 0x6000 && *(u16 *)(obj+0x92) <= 0xa000) return 2;
-if (*(u16 *)(obj+0x92) >= 0xa000 && *(u16 *)(obj+0x92) <= 0xe000) return 3;
-return 4;
+/* Choose the actor's cardinal facing sector, preferring a sector consistent with the target bearing. */
+int func_02079720(void *targetPosition) {
+    u8 *actor = *(u8 **)(data_021600ac + 0x68);
+    u32 targetBearing = func_020ddc8c(actor, targetPosition);
+    if ((targetBearing < 0x2aaa || targetBearing > 0xd556) && (*(u16 *)(actor + ACTOR_HEADING) < FX_ANGLE_45 || *(u16 *)(actor + ACTOR_HEADING) > FX_ANGLE_315)) return 0;
+    if (targetBearing > 0x1556 && targetBearing < 0x6aaa && *(u16 *)(actor + ACTOR_HEADING) >= FX_ANGLE_45 && *(u16 *)(actor + ACTOR_HEADING) <= FX_ANGLE_135) return 1;
+    if (targetBearing > 0x5556 && targetBearing < 0xaaaa && *(u16 *)(actor + ACTOR_HEADING) >= FX_ANGLE_135 && *(u16 *)(actor + ACTOR_HEADING) <= FX_ANGLE_225) return 2;
+    if (targetBearing > 0x9556 && targetBearing < 0xeaaa && *(u16 *)(actor + ACTOR_HEADING) >= FX_ANGLE_225 && *(u16 *)(actor + ACTOR_HEADING) <= FX_ANGLE_315) return 3;
+    if (*(u16 *)(actor + ACTOR_HEADING) < FX_ANGLE_45 || *(u16 *)(actor + ACTOR_HEADING) > FX_ANGLE_315) return 0;
+    if (*(u16 *)(actor + ACTOR_HEADING) >= FX_ANGLE_45 && *(u16 *)(actor + ACTOR_HEADING) <= FX_ANGLE_135) return 1;
+    if (*(u16 *)(actor + ACTOR_HEADING) >= FX_ANGLE_135 && *(u16 *)(actor + ACTOR_HEADING) <= FX_ANGLE_225) return 2;
+    if (*(u16 *)(actor + ACTOR_HEADING) >= FX_ANGLE_225 && *(u16 *)(actor + ACTOR_HEADING) <= FX_ANGLE_315) return 3;
+    return 4;
 }
 
