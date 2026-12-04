@@ -537,42 +537,43 @@ u32 func_0210c424(void) {
 
 extern u32 func_0210c424(void);
 void func_0210c470(void) {
-    u32 *obj;
-    u8 *str;
-    u32 offset;
-    u32 idx;
-    s32 count;
+    u32 *microphone;
+    u8 *samples;
+    u32 writeOffset;
+    u32 sampleIndex;
+    s32 clippedCount;
 
+    /* Flag loud microphone input when over 24 of the latest 64 samples approach full scale. */
     if (func_0200698c() != 0) {
         return;
     }
-    obj = data_0216267c;
-    if (obj == NULL || obj[8] == 0 || obj[9] == 0) {
+    microphone = data_0216267c;
+    if (microphone == NULL || microphone[8] == 0 || microphone[9] == 0) {
         *(u32 *)((u8 *)&data_0216267c + 4) = 0;
         return;
     }
-    str = (u8 *)obj[0];
-    offset = func_0210c424();
-    idx = (offset - 0x40) & 0x3ff;
-    count = 0;
-    if (idx == offset) {
+    samples = (u8 *)microphone[0];
+    writeOffset = func_0210c424();
+    sampleIndex = (writeOffset - 0x40) & 0x3ff;
+    clippedCount = 0;
+    if (sampleIndex == writeOffset) {
         goto done;
     }
     do {
-        s8 c = (s8)str[idx];
-        if (c >= 123) {
+        s8 sample = (s8)samples[sampleIndex];
+        if (sample >= 123) {
             goto inc;
         }
-        if (c >= -123) {
+        if (sample >= -123) {
             goto advance;
         }
     inc:
-        count++;
+        clippedCount++;
     advance:
-        idx = (idx + 1) & 0x3ff;
-    } while (idx != offset);
+        sampleIndex = (sampleIndex + 1) & 0x3ff;
+    } while (sampleIndex != writeOffset);
 done:
-    *(u32 *)((u8 *)&data_0216267c + 4) = (count > 0x18);
+    *(u32 *)((u8 *)&data_0216267c + 4) = (clippedCount > 0x18);
 }
 
 void* func_0210c518(u32 size, s32 arg1)
