@@ -1,6 +1,7 @@
 /* 13 functions from 0x020607F4 to 0x020617C8 (main), found by ds-decomp. */
 #include "common.h"
 #include "actor_motion.h"
+#include "battle_action_children.h"
 extern void *data_02155c3c;
 extern u8 *data_02160a74;
 extern u8 *data_02160a6c;
@@ -379,32 +380,33 @@ void func_02060ff8(u8 *p)
   }
 }
 #pragma pop
-void func_02061214(u8 *p) {
-    u8 *r = *(u8 **)(p + 0x128);
-    u16 value;
-    u8 *node;
-    u16 count, i;
-    if ((r[0x76] & 1) == 0) {
-        node = func_0205bad4(r);
-        value = (*(u16 *)(p + 0x90) - 0x65) * 10;
+/* Finish the action's child-actor wait when none of its reserved actor IDs remain active. */
+void func_02061214(u8 *actor) {
+    u8 *action = *(u8 **)(actor + BATTLE_ACTOR_ACTION_CONTEXT);
+    u16 childIdOffset;
+    u8 *childNode;
+    u16 activeCount, childIndex;
+    if ((action[ACTION_CHILD_OVERRIDE_FLAGS] & 1) == 0) {
+        childNode = func_0205bad4(action);
+        childIdOffset = (*(u16 *)(actor + ACTION_CHILD_ACTOR_ID) - ACTION_CHILD_OWNER_FIRST_ID) * ACTION_CHILD_IDS_PER_OWNER;
     } else {
-        u8 *t = *(u8 **)(r + 0x78);
-        node = *(u8 **)(*(u8 **)(t + 0xc) + 0x28);
-        value = (*(u16 *)(p + 0x90) - 0x65) * 10;
+        u8 *override = *(u8 **)(action + ACTION_CHILD_OVERRIDE);
+        childNode = *(u8 **)(*(u8 **)(override + ACTION_CHILD_TARGET_DATA) + ACTION_CHILD_LIST);
+        childIdOffset = (*(u16 *)(actor + ACTION_CHILD_ACTOR_ID) - ACTION_CHILD_OWNER_FIRST_ID) * ACTION_CHILD_IDS_PER_OWNER;
     }
-    i = 0;
-    count = 0;
-    if (node != NULL) {
+    childIndex = 0;
+    activeCount = 0;
+    if (childNode != NULL) {
         do {
-            if (func_020dde4c(value + 0x76 + 0x200 + i) != 0) {
-                count++;
+            if (func_020dde4c(childIdOffset + ACTION_CHILD_ID_LOW + ACTION_CHILD_ID_HIGH + childIndex) != 0) {
+                activeCount++;
             }
-            i++;
-            node = *(u8 **)(node + 0x18);
-        } while (node != NULL);
+            childIndex++;
+            childNode = *(u8 **)(childNode + ACTION_CHILD_NEXT);
+        } while (childNode != NULL);
     }
-    if (count == 0) {
-        *(u32 *)(r + 0x24) = 0x270f;
+    if (activeCount == 0) {
+        *(u32 *)(action + ACTION_CHILD_WAIT_COUNTER) = ACTION_CHILD_WAIT_FINISHED;
     }
 }
 
