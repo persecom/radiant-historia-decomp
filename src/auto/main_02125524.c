@@ -495,32 +495,33 @@ s32 func_0212646c(void *);
 s32 func_02138704(void *, void *, void *, u32);
 void func_02126c20(void *);
 void func_021260ec(void *, void *);
-void *func_02126010(void **arg0, void *arg1, u8 *arg2, u32 arg3) {
-s32 i;
-void *p=NULL;
-if(func_0212646c(arg0)==0){
-func_02126c20(data_0215640c);
-return p;
-}
-for(i=0;i<4;i++){
-if(arg0[i]==NULL){
-p=arg0[i]=func_021386a8(arg2,arg3);
-arg2+=0xe4;
-arg3-=0xe4;
-break;
-}
-}
-if(i==4){
-func_02126c20(data_0215643c);
-func_021260ec(arg0,p);
-return NULL;
-}
-if(func_02138704(p,arg1,arg2,arg3)==0){
-func_02126c20(data_02156478);
-func_021260ec(arg0,p);
-return NULL;
-}
-return p;
+/* Create and initialize a sound in a free server slot using caller-owned work memory. */
+void *func_02126010(void **server, void *soundConfig, u8 *workMemory, u32 workSize) {
+    s32 slotIndex;
+    void *sound = NULL;
+    if (func_0212646c(server) == 0) {
+        func_02126c20(data_0215640c);
+        return sound;
+    }
+    for (slotIndex = 0; slotIndex < ACS_SOUND_SERVER_SLOTS; slotIndex++) {
+        if (server[slotIndex] == NULL) {
+            sound = server[slotIndex] = func_021386a8(workMemory, workSize);
+            workMemory += ACS_SOUND_OBJECT_BYTES;
+            workSize -= ACS_SOUND_OBJECT_BYTES;
+            break;
+        }
+    }
+    if (slotIndex == ACS_SOUND_SERVER_SLOTS) {
+        func_02126c20(data_0215643c);
+        func_021260ec(server, sound);
+        return NULL;
+    }
+    if (func_02138704(sound, soundConfig, workMemory, workSize) == 0) {
+        func_02126c20(data_02156478);
+        func_021260ec(server, sound);
+        return NULL;
+    }
+    return sound;
 }
 
 extern void func_02138a60(void *);
