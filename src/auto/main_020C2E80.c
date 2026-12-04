@@ -244,32 +244,33 @@ void func_020c32e8(void *arg0, s16 arg1, u8 arg2) {
 void func_020c33d4(void) {
 }
 
-void func_020c33d8(u32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u32 arg5, u32 arg6) {
-    u32 a = (s16)(arg1 >> 8);
-    u32 b = (s16)(arg2 >> 8);
-    u32 c = ((arg1 + arg3) << 20) >> 16;
-    u32 d = ((arg2 + arg4) << 20) >> 16;
-    u32 v0 = arg0[0];
-    u32 v1 = arg0[1];
-    u32 v2 = arg0[2];
-    *(volatile u32 *)0x4000444 = 0;
-    *(volatile u32 *)0x4000470 = v0;
-    *(volatile u32 *)0x4000470 = v1;
-    *(volatile u32 *)0x4000470 = v2;
-    *(volatile u32 *)0x400046c = arg5 << 12;
-    *(volatile u32 *)0x400046c = 0x1000;
-    *(volatile u32 *)0x400046c = arg6 << 12;
-    *(volatile u32 *)0x4000500 = 1;
-    *(volatile u32 *)0x4000488 = (u16)a | ((u32)(u16)b << 16);
-    *(volatile u32 *)0x4000490 = 0x3c0003c0;
-    *(volatile u32 *)0x4000488 = (u16)a | ((u32)(u16)d << 16);
-    *(volatile u32 *)0x4000490 = 0x040003c0;
-    *(volatile u32 *)0x4000488 = (u16)c | ((u32)(u16)d << 16);
-    *(volatile u32 *)0x4000490 = 0x04000040;
-    *(volatile u32 *)0x4000488 = (u16)c | ((u32)(u16)b << 16);
-    *(volatile u32 *)0x4000490 = 0x3c000040;
-    *(volatile u32 *)0x4000504 = 0;
-    *(volatile u32 *)0x4000448 = 1;
+/* Draw a textured quad with translation and X/Z scaling, restoring the matrix afterward. */
+void func_020c33d8(u32 *translation, s32 textureX, s32 textureY, s32 textureWidth, s32 textureHeight, u32 scaleX, u32 scaleZ) {
+    u32 textureLeft = (s16)(textureX >> 8);
+    u32 textureTop = (s16)(textureY >> 8);
+    u32 textureRight = ((textureX + textureWidth) << 20) >> 16;
+    u32 textureBottom = ((textureY + textureHeight) << 20) >> 16;
+    u32 translateX = translation[0];
+    u32 translateY = translation[1];
+    u32 translateZ = translation[2];
+    *(volatile u32 *)GX_REG_MTX_PUSH = 0;
+    *(volatile u32 *)GX_REG_MTX_TRANSLATE = translateX;
+    *(volatile u32 *)GX_REG_MTX_TRANSLATE = translateY;
+    *(volatile u32 *)GX_REG_MTX_TRANSLATE = translateZ;
+    *(volatile u32 *)GX_REG_MTX_SCALE = scaleX << 12;
+    *(volatile u32 *)GX_REG_MTX_SCALE = GX_FIXED_ONE;
+    *(volatile u32 *)GX_REG_MTX_SCALE = scaleZ << 12;
+    *(volatile u32 *)GX_REG_BEGIN = GX_PRIMITIVE_QUADS;
+    *(volatile u32 *)GX_REG_TEXCOORD = (u16)textureLeft | ((u32)(u16)textureTop << 16);
+    *(volatile u32 *)GX_REG_VERTEX_XY = QUAD_VERTEX_RIGHT_BOTTOM;
+    *(volatile u32 *)GX_REG_TEXCOORD = (u16)textureLeft | ((u32)(u16)textureBottom << 16);
+    *(volatile u32 *)GX_REG_VERTEX_XY = QUAD_VERTEX_RIGHT_TOP;
+    *(volatile u32 *)GX_REG_TEXCOORD = (u16)textureRight | ((u32)(u16)textureBottom << 16);
+    *(volatile u32 *)GX_REG_VERTEX_XY = QUAD_VERTEX_LEFT_TOP;
+    *(volatile u32 *)GX_REG_TEXCOORD = (u16)textureRight | ((u32)(u16)textureTop << 16);
+    *(volatile u32 *)GX_REG_VERTEX_XY = QUAD_VERTEX_LEFT_BOTTOM;
+    *(volatile u32 *)GX_REG_END = 0;
+    *(volatile u32 *)GX_REG_MTX_POP = 1;
 }
 
 void func_020c34c8(u32 *translation, s32 textureX, s32 textureY, s32 textureWidth, s32 textureHeight, u32 scaleX, u32 scaleZ, u16 color) {
