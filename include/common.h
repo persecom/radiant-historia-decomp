@@ -1410,7 +1410,8 @@ enum PxiFifoConstant {
     PXI_FIFO_SEND_FULL = 2, PXI_FIFO_RECV_EMPTY = 0x100,
     PXI_FIFO_ERROR = 0x4000, PXI_FIFO_ERROR_ACK = 0xc000,
     PXI_FIFO_RECV_ERROR = -3, PXI_FIFO_NO_DATA = -4,
-    PXI_FIFO_ERROR_RESPONSE = 0x20
+    PXI_FIFO_ERROR_RESPONSE = 0x20,
+    PXI_FIFO_SEND_ERROR = -1, PXI_FIFO_SEND_BUSY = -2
 };
 /* ARM9 sound command batches are sent to ARM7 through FIFO tag 7. */
 enum SoundCommandQueueConstants {
