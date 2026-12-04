@@ -3264,6 +3264,9 @@ enum BufferedReadConstants {
 /* Camera offsets for applying bob, shake and horizontal tracking to the view. */
 enum CameraViewLayout {
     CAMERA_VIEW_POSITION = 0x14, CAMERA_VIEW_TARGET = 0x20,
+    CAMERA_MOTION_TARGET = 0x20, CAMERA_MOTION_STEP_X = 0x2c,
+    CAMERA_MOTION_STEP_Y = 0x30, CAMERA_MOTION_STEP_Z = 0x34,
+    CAMERA_MOTION_FIELD_14 = 0x14, CAMERA_PERCENT_SCALE = 100,
     CAMERA_VIEW_UP = 0x2c, CAMERA_VIEW_PAN = 0x38,
     CAMERA_VIEW_FORWARD_X = 0x54, CAMERA_VIEW_FORWARD_Z = 0x5c,
     CAMERA_VIEW_INVERSE_ROTATION = 0x60,
