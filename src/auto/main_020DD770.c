@@ -16,11 +16,7 @@ typedef struct UnkStruct_020dd770 {
     void *unk24;
 } UnkStruct_020dd770;
 
-typedef struct UnkStruct_020ddfd0 {
-    u8 unk00[0x70];
-    u8 unk70_0 : 1;
-    u8 unk70_1 : 1;
-} UnkStruct_020ddfd0;
+#include "actor_animation_flags.h"
 
 extern UnkStruct_02160a68 data_02160a68;
 extern void *data_02160a70;
