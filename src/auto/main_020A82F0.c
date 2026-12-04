@@ -97,17 +97,18 @@ void func_020a8404(void) {
 }
 
 void func_020a8440(void) {
-    s32 i;
-    u32 *dst = data_02160148;
-    u8 *src = data_021436cc;
-    u32 (**fp)(s32, s32, s32);
+    /* Allocate and upload 33 four-color texture palettes, retaining their allocation keys. */
+    s32 paletteIndex;
+    u32 *paletteKeys = data_02160148;
+    u8 *paletteColors = data_021436cc;
+    u32 (**allocatePalette)(s32, s32, s32);
     func_02004588();
-    fp = &data_02156158;
-    for (i = 0; i < 0x21; i++) {
-        u32 key = (*fp)(8, 1, 0);
-        dst[i] = key;
-        func_020045bc(src, (u32)(u16)key << 3, 8);
-        src += 8;
+    allocatePalette = &data_02156158;
+    for (paletteIndex = 0; paletteIndex < 0x21; paletteIndex++) {
+        u32 paletteKey = (*allocatePalette)(8, 1, 0);
+        paletteKeys[paletteIndex] = paletteKey;
+        func_020045bc(paletteColors, (u32)(u16)paletteKey << 3, 8);
+        paletteColors += 8;
     }
     func_0200462c();
 }
