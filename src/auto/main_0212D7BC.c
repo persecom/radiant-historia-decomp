@@ -109,21 +109,22 @@ void *func_0212d89c(s32 file, s32 startSector, s32 byteCount, s32 destinationPtr
     return reader;
 }
 
-void *func_0212d938(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    u8 *e = NULL;
-    s32 i;
-    for (i = 0; i < data_02156d74[0]; i++) {
-        e = data_021740f0[data_02156d74[1] + i];
-        if ((s8)e[0] == 0) {
+void *func_0212d938(s32 file, s32 startSector, s32 byteCount, s32 destinationPtr) {
+    /* Initialize the first free buffered reader in pool kind 0, or return NULL if full. */
+    u8 *reader = NULL;
+    s32 readerIndex;
+    for (readerIndex = 0; readerIndex < data_02156d74[0]; readerIndex++) {
+        reader = data_021740f0[data_02156d74[1] + readerIndex];
+        if ((s8)reader[BUFFERED_READ_ALLOCATED] == 0) {
             break;
         }
     }
-    if (i == data_02156d74[0]) {
+    if (readerIndex == data_02156d74[0]) {
         return NULL;
     }
-    func_0212d7bc(e, arg0, arg1, arg2, arg3);
-    e[3] = 0;
-    return e;
+    func_0212d7bc(reader, file, startSector, byteCount, destinationPtr);
+    reader[BUFFERED_READ_POOL_KIND] = 0;
+    return reader;
 }
 
 s32 func_0212d9cc(void *arg0, void *arg1) {
