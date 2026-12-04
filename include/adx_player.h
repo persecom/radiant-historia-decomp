@@ -63,4 +63,14 @@ enum AcsSoundServerConstant {
     ACS_SOUND_SERVER_SLOTS = 4,
     ACS_SOUND_OBJECT_BYTES = 0xe4
 };
+/* ACSSVR initialization is reference counted and constructs VHL in embedded work memory. */
+enum AcsSoundServerLayout {
+    ACS_SERVER_VHL = 0x10,
+    ACS_SERVER_VHL_WORK = 0x14,
+    ACS_SERVER_VHL_WORK_BYTES = 0x60,
+    ACS_SERVER_REFERENCES = 0x74,
+    ACS_SERVER_INITIALIZING = 0x78,
+    ACS_SERVER_EXEC_TASK_GROUP = 2,
+    ACS_SERVER_EXEC_TASK_SLOT = 4
+};
 #endif
