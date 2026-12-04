@@ -53,7 +53,7 @@ extern u32 data_021749d8;
 extern void func_020159f8(s32, s32, s32);
 
 extern void func_0212f738(void);
-extern u32 data_021749ac[4];
+extern u32 data_021749ac[6];
 /* Window the final wrapped synthesis phase into 32 saturated PCM16 samples. */
 void func_02132204(s16 *samples, s16 *windowCoefficients, s16 *pcmOutput) {
     s32 maximumSample = AUDIO_PCM16_MAX;
