@@ -323,17 +323,18 @@ void *func_020c61cc(u16 arg0) {
 }
 
 void func_020c6208(void) {
-    void *base = (void *)0x1b5b;
-    u16 idx = 0;
-    u8 *obj;
-    func_020c6160(base, idx);
-    obj = func_020c61cc(idx);
-    *(u32 *)(obj + 0x1c) = 0xc8000;
-    *(u32 *)(obj + 0x20) = 0x79000;
-    *(u32 *)(obj + 0x24) = 0x14000;
-    base = (void *)((u32)base - 0x3e0);
-    func_020c6160(base, 1);
-    func_020c6160(base, 2);
-    func_020c6160(base, 3);
-    func_020c6160(base, 4);
+    void *resourceId = (void *)0x1b5b;
+    u16 instanceId = 0;
+    u8 *sprite;
+    /* Create the map's five sprites and initialize the first sprite's transform words. */
+    func_020c6160(resourceId, instanceId);
+    sprite = func_020c61cc(instanceId);
+    *(u32 *)(sprite + 0x1c) = 0xc8000;
+    *(u32 *)(sprite + 0x20) = 0x79000;
+    *(u32 *)(sprite + 0x24) = 0x14000;
+    resourceId = (void *)((u32)resourceId - 0x3e0);
+    func_020c6160(resourceId, 1);
+    func_020c6160(resourceId, 2);
+    func_020c6160(resourceId, 3);
+    func_020c6160(resourceId, 4);
 }
