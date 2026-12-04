@@ -432,10 +432,11 @@ void func_020befd8(u8 *arg0, s32 arg1, s32 arg2) {
     *(s32 *)(arg0 + 0x4) = 0;
 }
 
-void func_020bf00c(s32 *out, s32 *a, s32 *b, s32 t) {
-out[0] = func_0201ff0c(func_020203d4(func_020201f4(func_02020604(0x3f800000,t),func_0201f884(a[0])),func_020201f4(t,func_0201f884(b[0]))));
-out[1] = func_0201ff0c(func_020203d4(func_020201f4(func_02020604(0x3f800000,t),func_0201f884(a[1])),func_020201f4(t,func_0201f884(b[1]))));
-out[2] = func_0201ff0c(func_020203d4(func_020201f4(func_02020604(0x3f800000,t),func_0201f884(a[2])),func_020201f4(t,func_0201f884(b[2]))));
+/* Interpolate three integer components as (1 - weight) * start + weight * end. */
+void func_020bf00c(s32 *result, s32 *start, s32 *end, s32 weightBits) {
+    result[0] = func_0201ff0c(func_020203d4(func_020201f4(func_02020604(CAMERA_LERP_ONE_BITS, weightBits), func_0201f884(start[0])), func_020201f4(weightBits, func_0201f884(end[0]))));
+    result[1] = func_0201ff0c(func_020203d4(func_020201f4(func_02020604(CAMERA_LERP_ONE_BITS, weightBits), func_0201f884(start[1])), func_020201f4(weightBits, func_0201f884(end[1]))));
+    result[2] = func_0201ff0c(func_020203d4(func_020201f4(func_02020604(CAMERA_LERP_ONE_BITS, weightBits), func_0201f884(start[2])), func_020201f4(weightBits, func_0201f884(end[2]))));
 }
 
 /* Evaluate a 3D Bezier curve by repeatedly interpolating adjacent control points. */
