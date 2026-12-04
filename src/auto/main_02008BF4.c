@@ -16,14 +16,6 @@ extern u32 *data_0215d1b8[9];
 extern s32 func_02006afc(u16 *);
 extern s32 func_02006b4c(u16 *);
 typedef GxFifoDmaState Data_215d17c;
-#define field_0 busy
-#define field_4 channel
-#define field_8 source
-#define field_c remainingBytes
-#define field_10 callback
-#define field_14 callbackArg
-#define field_18 savedFifoIrqMode
-#define field_1c savedIrqHandler
 extern Data_215d17c data_0215d17c;
 extern void func_020058fc(u32, u32, u32);
 extern void func_01ff845c(u32, u32, u32, u32, u32);
@@ -51,24 +43,24 @@ void func_02008bf4(void) {
     u32 base;
     u32 size;
     u32 remaining;
-    size = *(volatile u32 *)&data_0215d17c.field_c;
+    size = *(volatile u32 *)&data_0215d17c.remainingBytes;
     if (size == 0) {
         return;
     }
     if (size >= 0x1d8) {
         size = 0x1d8;
     }
-    base = data_0215d17c.field_8;
-    remaining = data_0215d17c.field_c - size;
-    data_0215d17c.field_c = remaining;
-    data_0215d17c.field_8 = base + size;
+    base = data_0215d17c.source;
+    remaining = data_0215d17c.remainingBytes - size;
+    data_0215d17c.remainingBytes = remaining;
+    data_0215d17c.source = base + size;
     if (remaining == 0) {
-        func_020058fc(data_0215d17c.field_4, (u32)func_02008ca8, 0);
-        func_01ff845c(data_0215d17c.field_4, base, 0x4000400, 0xc4400000 | (size >> 2), 0);
+        func_020058fc(data_0215d17c.channel, (u32)func_02008ca8, 0);
+        func_01ff845c(data_0215d17c.channel, base, 0x4000400, 0xc4400000 | (size >> 2), 0);
         func_02005a14(0x200000);
         return;
     }
-    func_01ff845c(data_0215d17c.field_4, base, 0x4000400, 0x84400000 | (size >> 2), 0);
+    func_01ff845c(data_0215d17c.channel, base, 0x4000400, 0x84400000 | (size >> 2), 0);
     func_02005a14(0x200000);
 }
 
@@ -76,11 +68,11 @@ void func_02008ca8(void) {
     Fn_U32 fn;
     u32 arg;
     func_020059e4(0x200000);
-    *(volatile u32 *)0x04000600 = (data_0215d17c.field_18 << 30) | (*(volatile u32 *)0x04000600 & ~0xc0000000);
-    func_020057e8(0x200000, data_0215d17c.field_1c);
-    data_0215d17c.field_0 = 0;
-    fn = (Fn_U32)data_0215d17c.field_10;
-    arg = data_0215d17c.field_14;
+    *(volatile u32 *)0x04000600 = (data_0215d17c.savedFifoIrqMode << 30) | (*(volatile u32 *)0x04000600 & ~0xc0000000);
+    func_020057e8(0x200000, data_0215d17c.savedIrqHandler);
+    data_0215d17c.busy = 0;
+    fn = (Fn_U32)data_0215d17c.callback;
+    arg = data_0215d17c.callbackArg;
     if (fn != NULL) {
         fn(arg);
     }
@@ -92,11 +84,11 @@ void func_02008d08(u32 dmaChannel, u32 source, u32 byteCount, u32 callback, u32 
         if (callback) ((Fn_U32)callback)(callbackArg);
         return;
     }
-    while (*(volatile u32 *)&data_0215d17c.field_0) {}
-    *(volatile u32 *)&data_0215d17c.field_0 = 1;
-    *(volatile u32 *)&data_0215d17c.field_4 = dmaChannel;
-    data_0215d17c.field_10 = callback;
-    data_0215d17c.field_14 = callbackArg;
+    while (*(volatile u32 *)&data_0215d17c.busy) {}
+    *(volatile u32 *)&data_0215d17c.busy = 1;
+    *(volatile u32 *)&data_0215d17c.channel = dmaChannel;
+    data_0215d17c.callback = callback;
+    data_0215d17c.callbackArg = callbackArg;
     func_02008a28(dmaChannel, GEOMETRY_FIFO_DMA_TIMING);
     func_02008ab4(dmaChannel, source, byteCount, 0);
     func_0200893c(dmaChannel);
@@ -107,9 +99,9 @@ void func_02008d08(u32 dmaChannel, u32 source, u32 byteCount, u32 callback, u32 
 void func_02008dc4(void) {
     void (*cb)(u32);
     u32 arg;
-    data_0215d17c.field_0 = 0;
-    cb = (void (*)(u32))data_0215d17c.field_10;
-    arg = data_0215d17c.field_14;
+    data_0215d17c.busy = 0;
+    cb = (void (*)(u32))data_0215d17c.callback;
+    arg = data_0215d17c.callbackArg;
     if (cb != NULL) {
         cb(arg);
     }
