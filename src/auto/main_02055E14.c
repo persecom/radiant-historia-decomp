@@ -1,5 +1,6 @@
 /* 8 functions from 0x02055E14 to 0x02056D10 (main), found by ds-decomp. */
 #include "common.h"
+#include "quad_renderer.h"
 extern u16 data_021626a8, data_021628f8;
 extern u16 data_02162908[4];
 extern u8 *data_02160204;
