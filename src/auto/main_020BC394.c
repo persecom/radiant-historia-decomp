@@ -97,16 +97,17 @@ void func_020bc394(void) {
     }
 }
 
+/* Allocate the item database and initialize its master list and seven category lists. */
 void func_020bc794(void) {
-    data_021601f8.unk00 = func_0210c594(0x64, data_02155c3c);
-    func_021167ac((u8 *)data_021601f8.unk00 + 4, 0xc);
-    func_021167ac((u8 *)data_021601f8.unk00 + 0x10, 0x18);
-    func_021167ac((u8 *)data_021601f8.unk00 + 0x1c, 0x38);
-    func_021167ac((u8 *)data_021601f8.unk00 + 0x28, 0x14);
-    func_021167ac((u8 *)data_021601f8.unk00 + 0x34, 0x38);
-    func_021167ac((u8 *)data_021601f8.unk00 + 0x40, 0x38);
-    func_021167ac((u8 *)data_021601f8.unk00 + 0x4c, 0x38);
-    func_021167ac((u8 *)data_021601f8.unk00 + 0x58, 0x14);
+    data_021601f8.unk00 = func_0210c594(ITEM_DATABASE_ALLOCATION_SIZE, data_02155c3c);
+    func_021167ac((u8 *)data_021601f8.unk00 + ITEM_DATABASE_ALL_ITEMS, ITEM_DATABASE_ALL_LINK);
+    func_021167ac((u8 *)data_021601f8.unk00 + ITEM_LIST_IDS_001_051, ITEM_DATABASE_FIRST_CATEGORY_LINK);
+    func_021167ac((u8 *)data_021601f8.unk00 + ITEM_LIST_IDS_101_200, ITEM_DATABASE_EQUIPMENT_LINK);
+    func_021167ac((u8 *)data_021601f8.unk00 + ITEM_LIST_IDS_201_271, ITEM_DATABASE_COMPACT_LINK);
+    func_021167ac((u8 *)data_021601f8.unk00 + ITEM_LIST_IDS_301_425, ITEM_DATABASE_EQUIPMENT_LINK);
+    func_021167ac((u8 *)data_021601f8.unk00 + ITEM_LIST_IDS_520_620, ITEM_DATABASE_EQUIPMENT_LINK);
+    func_021167ac((u8 *)data_021601f8.unk00 + ITEM_LIST_IDS_701_798, ITEM_DATABASE_EQUIPMENT_LINK);
+    func_021167ac((u8 *)data_021601f8.unk00 + ITEM_LIST_IDS_801_900, ITEM_DATABASE_COMPACT_LINK);
     func_021091b4();
 }
 
