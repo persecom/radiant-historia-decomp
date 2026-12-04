@@ -291,36 +291,37 @@ s32 func_0205453c(u8 *actor) {
     return 1;
 }
 #pragma opt_peephole on
-s32 func_020546c0(u8 *arg0, s32 arg1) {
+/* Try random roaming destinations on empty terrain, restoring the actor position if all attempts fail. */
+s32 func_020546c0(u8 *actor, s32 radiusVariation) {
     u16 tries = 0;
-    u32 range = (u16)(arg1 * 2);
+    u32 range = (u16)(radiusVariation * 2);
     for (;;) {
         u32 seed = gLcgState[1] * gLcgState[0] + gLcgState[2];
         s32 angle = (u16)(((seed >> 16) * 0xfffe) >> 16) - 65535;
         s32 radius;
         gLcgState[0] = seed;
         if (angle < 0) angle = -angle;
-        if (arg1 != 0) {
-            u16 val;
+        if (radiusVariation != 0) {
+            u16 randomRadius;
             seed = gLcgState[1] * seed + gLcgState[2];
             gLcgState[0] = seed;
             if (range == 0) {
-                val = seed >> 16;
+                randomRadius = seed >> 16;
             } else {
-                val = ((seed >> 16) * range) >> 16;
+                randomRadius = ((seed >> 16) * range) >> 16;
             }
-            radius = (s32)val - arg1;
+            radius = (s32)randomRadius - radiusVariation;
         } else {
             radius = 0;
         }
         angle >>= 4;
         if (radius < 0) radius = -radius;
         radius += 32;
-        *(s32 *)(arg0 + 0x24) = *(s32 *)arg0 + radius * gSinCosTable[angle * 2];
-        *(s32 *)(arg0 + 0x2c) = *(s32 *)(arg0 + 8) + radius * gSinCosTable[angle * 2 + 1];
-        if (data_02160aec[0xbc8 + 12 * ((*(s32 *)(arg0 + 0x24) / 65536) + (*(s32 *)(arg0 + 0x2c) / 65536) * *(s16 *)(data_02160aec + 0x58d36))] == 255) break;
+        *(s32 *)(actor + ACTOR_DESTINATION) = *(s32 *)actor + radius * gSinCosTable[angle * 2];
+        *(s32 *)(actor + ACTOR_DESTINATION_Z) = *(s32 *)(actor + ACTOR_POSITION_Z) + radius * gSinCosTable[angle * 2 + 1];
+        if (data_02160aec[FIELD_TERRAIN_CELLS + FIELD_TERRAIN_CELL_SIZE * ((*(s32 *)(actor + ACTOR_DESTINATION) / 65536) + (*(s32 *)(actor + ACTOR_DESTINATION_Z) / 65536) * *(s16 *)(data_02160aec + FIELD_TERRAIN_ROW_STRIDE))] == FIELD_CELL_NONE) break;
         if (tries > 3) {
-            *(Vec_546c0 *)(arg0 + 0x24) = *(Vec_546c0 *)arg0;
+            *(ActorMotionVec3 *)(actor + ACTOR_DESTINATION) = *(ActorMotionVec3 *)actor;
             return 0;
         }
         tries++;
