@@ -226,15 +226,16 @@ void func_0208a1a0(s32 equipmentCategory) {
     func_02015a3c(data_0216010c + INVENTORY_LIST_ENTRIES, *(s16 *)(data_0216010c + INVENTORY_LIST_COUNT), INVENTORY_LIST_ENTRY_SIZE, func_02089b38);
 }
 
-s32 func_0208a318(s32 arg0) {
-    switch (arg0) {
-    case 1: return 0x1f41;
-    case 2: return 0x1f55;
-    case 3: return 0x1f91;
-    case 4: return 0x1f5f;
-    case 5: return 0x1f69;
-    case 7: return 0x1f4b;
-    case 8: return 0x1f9b;
+/* Return the first resource of the character's paired equipment-menu portrait. */
+s32 func_0208a318(s32 characterId) {
+    switch (characterId) {
+    case 1: return EQUIPMENT_PORTRAIT_CHARACTER_1;
+    case 2: return EQUIPMENT_PORTRAIT_CHARACTER_2;
+    case 3: return EQUIPMENT_PORTRAIT_CHARACTER_3;
+    case 4: return EQUIPMENT_PORTRAIT_CHARACTER_4;
+    case 5: return EQUIPMENT_PORTRAIT_CHARACTER_5;
+    case 7: return EQUIPMENT_PORTRAIT_CHARACTER_7;
+    case 8: return EQUIPMENT_PORTRAIT_CHARACTER_8;
     default: return 0;
     }
 }
