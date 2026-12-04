@@ -376,20 +376,34 @@ if(list[UI_SCROLL_SELECTION_CHANGED]) func_020c9348(list,*(u16 *)(list+UI_SCROLL
 *(u16 *)(list+UI_SCROLL_PREVIOUS_SELECTION)=*(u16 *)(list+UI_SCROLL_SELECTION);
 }
 
-void func_020c9348(u8 *arg0, s32 arg1) {
-u32 limit;
-u32 step;
-s16 val;
-u16 cur=*(u16 *)(arg0+0x3e);
-u16 end=*(u16 *)(arg0+0x3a);
-step=*(u16 *)(arg0+0x40);
-val=(s16)cur;
-limit=*(u16 *)(arg0+0x42);
-if(end<cur){switch(arg1){case 0:val=end-step+1;break;case 1:val=end;break;}}
-if(end>=(s32)(cur+step)){switch(arg1){case 0:val=end-step+1;break;case 1:val=end;break;}}
-if(val<0)val=0;
-if(limit>=step){s32 max=limit-step;if(val>max)val=max;}
-*(u16 *)(arg0+0x3e)=val;
-func_020c9610(arg0);
+/* Keep the selected item visible, clamp the scroll range, and update the scrollbar. */
+void func_020c9348(u8 *list, s32 alignment) {
+    u32 itemCount;
+    u32 visibleCount;
+    s16 firstVisible;
+    u16 currentFirst = *(u16 *)(list + UI_SCROLL_FIRST_VISIBLE);
+    u16 selectedItem = *(u16 *)(list + UI_SCROLL_SELECTION);
+    visibleCount = *(u16 *)(list + UI_SCROLL_VISIBLE_COUNT);
+    firstVisible = (s16)currentFirst;
+    itemCount = *(u16 *)(list + UI_SCROLL_ITEM_COUNT);
+    if (selectedItem < currentFirst) {
+        switch (alignment) {
+        case 0: firstVisible = selectedItem - visibleCount + 1; break;
+        case 1: firstVisible = selectedItem; break;
+        }
+    }
+    if (selectedItem >= (s32)(currentFirst + visibleCount)) {
+        switch (alignment) {
+        case 0: firstVisible = selectedItem - visibleCount + 1; break;
+        case 1: firstVisible = selectedItem; break;
+        }
+    }
+    if (firstVisible < 0) firstVisible = 0;
+    if (itemCount >= visibleCount) {
+        s32 lastFirst = itemCount - visibleCount;
+        if (firstVisible > lastFirst) firstVisible = lastFirst;
+    }
+    *(u16 *)(list + UI_SCROLL_FIRST_VISIBLE) = firstVisible;
+    func_020c9610(list);
 }
 
