@@ -3711,6 +3711,14 @@ enum AudioScaleFactorLayout {
     AUDIO_SCALE_FACTOR_SILENCE = 63
 };
 
+/* A 0x40-byte menu trick record; field 0x26 determines ascending list order. */
+typedef struct UserTrickMenuEntry {
+    unsigned int unk_00[9];
+    unsigned short unk_24;
+    signed short sortKey;
+    unsigned int unk_28[6];
+} UserTrickMenuEntry;
+
 /* UserTrick.csv groups battle tricks into eight fixed-size character records. */
 enum UserTrickTableLayout {
     USER_TRICK_GROUP_COUNT = 8,
