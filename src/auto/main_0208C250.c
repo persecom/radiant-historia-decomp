@@ -221,13 +221,14 @@ extern const Unk14 data_02141350;
 extern const Unk14 data_0214133c;
 extern void func_0209250c(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_0208cbcc(void) {
-    Unk14 buf0 = data_02141364;
-    Unk14 buf1 = data_02141350;
-    Unk14 buf2 = data_0214133c;
+    /* Draw the menu's three-piece horizontal strip and the framed panel below it. */
+    UiTexturedQuadWords leftCap = data_02141364;
+    UiTexturedQuadWords centerStrip = data_02141350;
+    UiTexturedQuadWords rightCap = data_0214133c;
     func_020a3bbc(7);
-    func_021098ac(&buf0);
-    func_021098ac(&buf1);
-    func_021098ac(&buf2);
+    func_021098ac(&leftCap);
+    func_021098ac(&centerStrip);
+    func_021098ac(&rightCap);
     func_0209250c(0x10, 0, 9, 0x94, 0xee, 0x23, 8, 8, 4, 2, 4, 2, 0xb1);
 }
 
