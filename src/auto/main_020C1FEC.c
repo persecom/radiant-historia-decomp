@@ -222,15 +222,16 @@ void func_020c2734(u8 groupId, s8 tieBreak, u32 suppressSpeedJitter) {
     }
 }
 
-void func_020c27b4(u8 arg0, s8 arg1, u32 arg2) {
-    u8 *node = *(u8 **)(data_02160a6c + 0xb8);
-    while (node != NULL) {
-        u8 *res = func_020c2584(node, arg2);
-        res[0] = arg0;
-        res[0x14] = arg1;
-        func_021167f0(data_02160090 + 0x48, res);
-        arg1++;
-        node = *(u8 **)(node + 0x174);
+/* Append turn-order entries for every actor in the scene's B8 list. */
+void func_020c27b4(u8 groupId, s8 tieBreak, u32 suppressSpeedJitter) {
+    u8 *actor = *(u8 **)(data_02160a6c + BATTLE_SCENE_ACTORS_B8);
+    while (actor != NULL) {
+        u8 *entry = func_020c2584(actor, suppressSpeedJitter);
+        entry[BATTLE_ORDER_GROUP] = groupId;
+        entry[BATTLE_ORDER_TIE_BREAK] = tieBreak;
+        func_021167f0(data_02160090 + BATTLE_ORDER_ACTIVE_LIST, entry);
+        tieBreak++;
+        actor = *(u8 **)(actor + BATTLE_ACTOR_NEXT_B8);
     }
 }
 
