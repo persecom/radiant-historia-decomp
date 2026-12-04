@@ -138,24 +138,25 @@ void func_0213545c(u8 *arg0) {
     }
 }
 
-void func_021354ac(u8 *arg0) {
-    if (func_02134c94(arg0) == 1) {
-        func_02134f44(arg0);
+void func_021354ac(u8 *playback) {
+    /* Feed enabled playback, or drain paused playback before clearing its pause state. */
+    if (func_02134c94(playback) == 1) {
+        func_02134f44(playback);
         return;
     }
-    if (func_02134edc(arg0) != 1) {
+    if (func_02134edc(playback) != 1) {
         return;
     }
-    if (*(u16 *)(arg0 + 0x2c) != 0) {
-        func_02134f44(arg0);
+    if (*(u16 *)(playback + RNA_PLAYBACK_BUFFER_BYTES) != 0) {
+        func_02134f44(playback);
     } else {
-        func_0213545c(arg0);
+        func_0213545c(playback);
     }
-    if (func_02136930(*(void **)(arg0 + 0x20)) != 0) {
+    if (func_02136930(*(void **)(playback + RNA_CHANNELS)) != 0) {
         return;
     }
-    arg0[6] = 0;
-    func_02134cb4(arg0, 0, 0);
+    playback[RNA_PLAYBACK_STATE] = 0;
+    func_02134cb4(playback, 0, 0);
 }
 
 void func_0213551c(void) {
