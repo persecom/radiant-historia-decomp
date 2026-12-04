@@ -424,16 +424,25 @@ void func_02004aac(s32 bankMask) {
 }
 
 extern u16 data_0215cd60[];
-void func_02004bdc(u32 arg0) {
- data_0215cd60[0]=(data_0215cd60[0]|data_0215cd60[7])&~arg0;
- data_0215cd60[7]=arg0;
- switch((s32)arg0){
- case 0: *(volatile u32 *)0x04000000 &=~0x40000000;break;
- case 0x10: *(volatile u32 *)0x04000000 |=0x40000000;*(volatile u8 *)0x04000244=0x84;break;
- case 0x40: *(volatile u32 *)0x04000000 |=0x40000000;*(volatile u8 *)0x04000246=0x8c;break;
- case 0x60: *(volatile u8 *)0x04000246=0x8c;
- case 0x20: *(volatile u8 *)0x04000245=0x84;*(volatile u32 *)0x04000000 |=0x40000000;break;
- }
- func_02004810(data_0215cd60[0]);
+/* Map the selected VRAM banks as main BG extended palettes and return displaced banks to LCDC. */
+void func_02004bdc(u32 banks) {
+    data_0215cd60[VRAM_STATE_LCDC] = (data_0215cd60[VRAM_STATE_LCDC] | data_0215cd60[VRAM_STATE_MAIN_BG_EXT_PALETTE]) & ~banks;
+    data_0215cd60[VRAM_STATE_MAIN_BG_EXT_PALETTE] = banks;
+    switch ((s32)banks) {
+    case 0:
+        *(volatile u32 *)GX_MAIN_DISPLAY_CONTROL &= ~GX_BG_EXT_PALETTE_ENABLE; break;
+    case VRAM_BANK_E:
+        *(volatile u32 *)GX_MAIN_DISPLAY_CONTROL |= GX_BG_EXT_PALETTE_ENABLE;
+        *(volatile u8 *)GX_VRAM_CONTROL_E = VRAM_BG_EXT_PALETTE_SLOT_0; break;
+    case VRAM_BANK_G:
+        *(volatile u32 *)GX_MAIN_DISPLAY_CONTROL |= GX_BG_EXT_PALETTE_ENABLE;
+        *(volatile u8 *)GX_VRAM_CONTROL_G = VRAM_BG_EXT_PALETTE_SLOT_1; break;
+    case VRAM_BANK_FG:
+        *(volatile u8 *)GX_VRAM_CONTROL_G = VRAM_BG_EXT_PALETTE_SLOT_1;
+    case VRAM_BANK_F:
+        *(volatile u8 *)GX_VRAM_CONTROL_F = VRAM_BG_EXT_PALETTE_SLOT_0;
+        *(volatile u32 *)GX_MAIN_DISPLAY_CONTROL |= GX_BG_EXT_PALETTE_ENABLE; break;
+    }
+    func_02004810(data_0215cd60[VRAM_STATE_LCDC]);
 }
 
