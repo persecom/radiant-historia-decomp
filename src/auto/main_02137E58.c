@@ -304,22 +304,23 @@ void func_02138408(u32 arg0, u32 arg1) {
     data_02176644[7] = arg1;
 }
 
-s32 func_0213841c(s32 arg0) {
-    s32 i;
-    s32 ret = 0;
-    u8 *base = (u8 *)data_021767bc + arg0 * 0x48;
-    for (i = 0; i < 6; i++) {
-        u32 *entry = (u32 *)(base + i * 0xc);
-        u32 cb = entry[0];
-        u32 arg = entry[1];
-        if (cb != 0) {
-            data_0217667c[arg0] = 1;
-            ret |= ((s32 (*)(u32))cb)(arg);
-            data_0217667c[arg0] = 0;
+/* Invoke each registered server callback, combine its result flags, and count the dispatch. */
+s32 func_0213841c(s32 serverType) {
+    s32 slot;
+    s32 resultFlags = 0;
+    u8 *callbackTable = (u8 *)data_021767bc + serverType * SVM_CALLBACK_TYPE_BYTES;
+    for (slot = 0; slot < SVM_CALLBACKS_PER_TYPE; slot++) {
+        u32 *entry = (u32 *)(callbackTable + slot * SVM_CALLBACK_BYTES);
+        u32 callback = entry[SVM_CALLBACK_FUNCTION];
+        u32 callbackArgument = entry[SVM_CALLBACK_ARGUMENT];
+        if (callback != 0) {
+            data_0217667c[serverType] = 1;
+            resultFlags |= ((s32 (*)(u32))callback)(callbackArgument);
+            data_0217667c[serverType] = 0;
         }
     }
-    data_0217669c[arg0]++;
-    return ret;
+    data_0217669c[serverType]++;
+    return resultFlags;
 }
 
 void func_021384a0(void) {
