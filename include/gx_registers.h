@@ -121,7 +121,8 @@ enum GxSubObjBankConstants {
 /* Small graphics uploads use CPU copies; larger uploads may use the configured DMA channel. */
 enum GxUploadConstants {
     GX_UPLOAD_DMA_DISABLED = -1,
-    GX_UPLOAD_CPU_COPY_MAX_BYTES = 0x1c
+    GX_UPLOAD_CPU_COPY_MAX_BYTES = 0x1c,
+    GX_UPLOAD_CPU_COPY32_MAX_BYTES = 0x30
 };
 /* Main-engine background screen and bitmap address fields. */
 enum GxBackgroundScreenAddress {
