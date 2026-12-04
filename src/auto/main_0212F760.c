@@ -237,22 +237,23 @@ void func_0212fd28(u8 *a0, u8 *a1) {
 }
 
 extern s32 func_0212f3fc(u8 *, s32);
-s32 func_0212fd54(void *arg0, void *arg1) {
-    u8 *a0 = arg0;
-    u8 *a1 = arg1;
-    *(s32 *)(a1 + 0x00) = func_0212f3fc(a0, 1);
-    *(s32 *)(a1 + 0x04) = 4 - func_0212f3fc(a0, 2);
-    *(s32 *)(a1 + 0x08) = func_0212f3fc(a0, 1) == 0;
-    *(s32 *)(a1 + 0x0c) = func_0212f3fc(a0, 4);
-    *(s32 *)(a1 + 0x10) = func_0212f3fc(a0, 2);
-    *(s32 *)(a1 + 0x14) = func_0212f3fc(a0, 1);
-    *(s32 *)(a1 + 0x18) = func_0212f3fc(a0, 1);
-    *(s32 *)(a1 + 0x1c) = func_0212f3fc(a0, 2);
-    *(s32 *)(a1 + 0x20) = func_0212f3fc(a0, 2);
-    *(s32 *)(a1 + 0x24) = func_0212f3fc(a0, 1);
-    *(s32 *)(a1 + 0x28) = func_0212f3fc(a0, 1);
-    *(s32 *)(a1 + 0x2c) = func_0212f3fc(a0, 2);
-    if (*(s32 *)(a1 + 0x1c) != 3 || *(s32 *)(a1 + 0x20) != 0) {
+s32 func_0212fd54(void *bitReader, void *parsedHeader) {
+    /* Read the MPEG audio header and accept only mono frames with no mode extension. */
+    u8 *reader = bitReader;
+    u8 *header = parsedHeader;
+    *(s32 *)(header + MPEG_HEADER_VERSION_ID) = func_0212f3fc(reader, 1);
+    *(s32 *)(header + MPEG_HEADER_LAYER) = 4 - func_0212f3fc(reader, 2);
+    *(s32 *)(header + MPEG_HEADER_CRC_PRESENT) = func_0212f3fc(reader, 1) == 0;
+    *(s32 *)(header + MPEG_HEADER_BITRATE_INDEX) = func_0212f3fc(reader, 4);
+    *(s32 *)(header + MPEG_HEADER_SAMPLE_RATE_INDEX) = func_0212f3fc(reader, 2);
+    *(s32 *)(header + MPEG_HEADER_PADDING) = func_0212f3fc(reader, 1);
+    *(s32 *)(header + MPEG_HEADER_PRIVATE) = func_0212f3fc(reader, 1);
+    *(s32 *)(header + MPEG_HEADER_CHANNEL_MODE) = func_0212f3fc(reader, 2);
+    *(s32 *)(header + MPEG_HEADER_MODE_EXTENSION) = func_0212f3fc(reader, 2);
+    *(s32 *)(header + MPEG_HEADER_COPYRIGHT) = func_0212f3fc(reader, 1);
+    *(s32 *)(header + MPEG_HEADER_ORIGINAL) = func_0212f3fc(reader, 1);
+    *(s32 *)(header + MPEG_HEADER_EMPHASIS) = func_0212f3fc(reader, 2);
+    if (*(s32 *)(header + MPEG_HEADER_CHANNEL_MODE) != MPEG_CHANNEL_MONO || *(s32 *)(header + MPEG_HEADER_MODE_EXTENSION) != 0) {
         return -1;
     }
     return 0;
