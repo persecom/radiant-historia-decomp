@@ -168,20 +168,21 @@ s32 func_020d90bc(s32 precision) {
     return 0;
 }
 
-void func_020d914c(s32 arg0) {
-    Unk3Words v;
-    switch (arg0) {
-        case 0:
-            v.unk0 = 0x260000;
-            v.unk4 = 0x30000;
-            v.unk8 = 0x1e0000;
-            func_020d9058(&v);
+void func_020d914c(s32 preset) {
+    /* Select one of the two battle camera target positions. */
+    CameraPosition target;
+    switch (preset) {
+        case BATTLE_CAMERA_TARGET_RIGHT:
+            target.x = 0x260000;
+            target.y = 0x30000;
+            target.z = 0x1e0000;
+            func_020d9058((Unk3Words *)&target);
             break;
-        case 1:
-            v.unk0 = 0x1f0000;
-            v.unk4 = 0x30000;
-            v.unk8 = 0x1e0000;
-            func_020d9058(&v);
+        case BATTLE_CAMERA_TARGET_LEFT:
+            target.x = 0x1f0000;
+            target.y = 0x30000;
+            target.z = 0x1e0000;
+            func_020d9058((Unk3Words *)&target);
             break;
     }
 }
