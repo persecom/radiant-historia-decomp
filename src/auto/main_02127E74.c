@@ -429,37 +429,38 @@ void func_0212869c(void *arg0, void *arg1) {
     func_0212a9f8();
 }
 
-void func_021286c0(Unk_02128030 *arg0, s32 arg1) {
-    s32 ra, sum, rb, span;
-    if (arg0 == NULL) {
+/* Set ADXT looping and retain the completed loop-byte offset when looping is disabled. */
+void func_021286c0(Unk_02128030 *playback, s32 loopEnabled) {
+    s32 startBlock, streamPosition, endByte, loopBytes;
+    if (playback == NULL) {
         func_0212bda8(data_0215698c);
         return;
     }
-    s32 r4;
-    void *obj = arg0->f14;
-    if (obj == NULL) {
-        r4 = 0;
+    s32 bufferedBytes;
+    void *stream = playback->f14;
+    if (stream == NULL) {
+        bufferedBytes = 0;
     } else {
-        void **vt = *(void ***)obj;
-        r4 = ((s32 (*)(void *, s32))vt[9])(obj, 1);
+        void **vtable = *(void ***)stream;
+        bufferedBytes = ((s32 (*)(void *, s32))vtable[9])(stream, 1);
     }
-    if (arg0->f2 != 4 && *(s8 *)((u8 *)arg0 + 0x6c) == 1 && arg1 == 0) {
-        s32 base = func_0212d540(arg0->f4);
-        s32 a, b;
-        sum = r4 + base;
-        a = func_0212d610(arg0->f4);
-        ra = (a + 2047) / 2048;
-        b = func_0212d63c(arg0->f4);
-        rb = ((b + 2047) / 2048) * 2048;
-        span = rb - ra * 2048;
-        if (span <= 0) {
-            *(s32 *)((u8 *)arg0 + 0xc0) = 0;
+    if (playback->f2 != 4 && *(s8 *)((u8 *)playback + ADXT_LOOP_ENABLED) == 1 && loopEnabled == 0) {
+        s32 decoderPosition = func_0212d540(playback->f4);
+        s32 loopStart, loopEnd;
+        streamPosition = bufferedBytes + decoderPosition;
+        loopStart = func_0212d610(playback->f4);
+        startBlock = (loopStart + 2047) / ADXT_STREAM_BLOCK_BYTES;
+        loopEnd = func_0212d63c(playback->f4);
+        endByte = ((loopEnd + 2047) / ADXT_STREAM_BLOCK_BYTES) * ADXT_STREAM_BLOCK_BYTES;
+        loopBytes = endByte - startBlock * ADXT_STREAM_BLOCK_BYTES;
+        if (loopBytes <= 0) {
+            *(s32 *)((u8 *)playback + ADXT_LOOP_BYTE_OFFSET) = 0;
         } else {
-            s32 q = _s32_div_f(sum - ra * 2048, span);
-            *(s32 *)((u8 *)arg0 + 0xc0) = span * q + ra * 2048;
+            s32 completedLoops = _s32_div_f(streamPosition - startBlock * ADXT_STREAM_BLOCK_BYTES, loopBytes);
+            *(s32 *)((u8 *)playback + ADXT_LOOP_BYTE_OFFSET) = loopBytes * completedLoops + startBlock * ADXT_STREAM_BLOCK_BYTES;
         }
     }
-    *(s8 *)((u8 *)arg0 + 0x6c) = arg1;
+    *(s8 *)((u8 *)playback + ADXT_LOOP_ENABLED) = loopEnabled;
 }
 
 extern void func_021287c0(void *);
