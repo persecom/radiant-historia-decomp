@@ -244,58 +244,59 @@ s32 func_0200a6e4(s32 arg0, u32 arg1, s32 arg2) {
     return 0;
 }
 
+/* Drain received PXI words, invoking tag callbacks or returning an error for unhandled requests. */
 void func_0200a75c(void) {
-    volatile u16 *reg = (volatile u16 *)0x04000184;
-    ChanCmd cmd;
-    s32 ret;
-    s32 irq;
-    u32 val = cmd.raw;
-    u32 ch;
+    volatile u16 *fifoControl = (volatile u16 *)0x04000184;
+    ChanCmd command;
+    s32 receiveStatus;
+    s32 savedInterrupts;
+    u32 word = command.raw;
+    u32 tag;
 
     while (1) {
-        if ((*reg & 0x4000) != 0) {
-            *reg |= 0xc000;
-            ret = -3;
+        if ((*fifoControl & PXI_FIFO_ERROR) != 0) {
+            *fifoControl |= PXI_FIFO_ERROR_ACK;
+            receiveStatus = PXI_FIFO_RECV_ERROR;
         } else {
-            irq = func_02008128();
-            if ((*reg & 0x100) != 0) {
-                func_0200813c(irq);
-                ret = -4;
+            savedInterrupts = func_02008128();
+            if ((*fifoControl & PXI_FIFO_RECV_EMPTY) != 0) {
+                func_0200813c(savedInterrupts);
+                receiveStatus = PXI_FIFO_NO_DATA;
             } else {
-                val = *(volatile u32 *)0x04100000;
-                func_0200813c(irq);
-                ret = 0;
+                word = *(volatile u32 *)0x04100000;
+                func_0200813c(savedInterrupts);
+                receiveStatus = 0;
             }
         }
-        if (ret == -4) {
+        if (receiveStatus == PXI_FIFO_NO_DATA) {
             return;
         }
-        if (ret == -3) {
+        if (receiveStatus == PXI_FIFO_RECV_ERROR) {
             continue;
         }
-        cmd.raw = val;
-        ch = cmd.bits.ch;
-        if (ch == 0) {
+        command.raw = word;
+        tag = command.bits.ch;
+        if (tag == 0) {
             continue;
         }
-        if (((void (**)(u32, u32, u32))data_0215ece8)[ch] != NULL) {
-            ((void (**)(u32, u32, u32))data_0215ece8)[ch](ch, val >> 6, (val << 26) >> 31);
+        if (((void (**)(u32, u32, u32))data_0215ece8)[tag] != NULL) {
+            ((void (**)(u32, u32, u32))data_0215ece8)[tag](tag, word >> 6, (word << 26) >> 31);
             continue;
         }
-        if (((val << 26) >> 31) != 0) {
+        if (((word << 26) >> 31) != 0) {
             continue;
         }
-        val |= 0x20;
-        if ((*reg & 0x4000) != 0) {
-            *reg |= 0xc000;
+        word |= PXI_FIFO_ERROR_RESPONSE;
+        if ((*fifoControl & PXI_FIFO_ERROR) != 0) {
+            *fifoControl |= PXI_FIFO_ERROR_ACK;
             continue;
         }
-        irq = func_02008128();
-        if ((*reg & 2) != 0) {
-            func_0200813c(irq);
+        savedInterrupts = func_02008128();
+        if ((*fifoControl & PXI_FIFO_SEND_FULL) != 0) {
+            func_0200813c(savedInterrupts);
         } else {
-            *(volatile u32 *)((u8 *)reg + 4) = val;
-            func_0200813c(irq);
+            *(volatile u32 *)((u8 *)fifoControl + 4) = word;
+            func_0200813c(savedInterrupts);
         }
     }
 }
