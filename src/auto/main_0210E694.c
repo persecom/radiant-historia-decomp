@@ -236,26 +236,27 @@ s32 func_0210e9e8(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return 1;
 }
 
-s32 func_0210ea6c(void *arg0, u32 arg1, const char *arg2, u32 *arg3) {
-    u32 size;
-    s32 flag;
+s32 func_0210ea6c(void *paletteData, u32 byteCount, const char *name, u32 *allocation) {
+    /* Allocate a named texture palette and upload it unless an existing allocation is shared. */
+    u32 alignedSize;
+    s32 fourColor;
 
-    if (arg1 < 8) {
-        arg1 = 8;
-    } else if (arg1 < 0x20) {
-        arg1 = 0x20;
+    if (byteCount < TEXTURE_PALETTE_FOUR_COLOR_BYTES) {
+        byteCount = TEXTURE_PALETTE_FOUR_COLOR_BYTES;
+    } else if (byteCount < TEXTURE_PALETTE_MIN_BYTES) {
+        byteCount = TEXTURE_PALETTE_MIN_BYTES;
     }
-    size = (arg1 + 3) & ~3;
-    flag = (arg1 <= 8) ? 1 : 0;
-    arg3[0] = func_0210f20c(arg2, size, flag, 0);
-    if (arg3[0] == 0) {
-        data_02156154(arg3[0]);
+    alignedSize = (byteCount + 3) & ~3;
+    fourColor = (byteCount <= TEXTURE_PALETTE_FOUR_COLOR_BYTES) ? 1 : 0;
+    allocation[VRAM_ALLOCATION_KEY] = func_0210f20c(name, alignedSize, fourColor, 0);
+    if (allocation[VRAM_ALLOCATION_KEY] == 0) {
+        data_02156154(allocation[VRAM_ALLOCATION_KEY]);
         return 0;
     }
-    arg3[1] = (u16)arg3[0] << 3;
-    if (!func_0210f314(arg3[0])) {
+    allocation[VRAM_ALLOCATION_BYTE_OFFSET] = (u16)allocation[VRAM_ALLOCATION_KEY] << 3;
+    if (!func_0210f314(allocation[VRAM_ALLOCATION_KEY])) {
         func_02004588();
-        func_020045bc(arg0, arg3[1], size);
+        func_020045bc(paletteData, allocation[VRAM_ALLOCATION_BYTE_OFFSET], alignedSize);
         func_0200462c();
     }
     return 1;
