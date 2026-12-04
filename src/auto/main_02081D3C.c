@@ -462,28 +462,29 @@ void func_02082958(void) {
 }
 
 void func_02082b34(void) {
-u8 **p=&data_0216010c;
-s32 n;
-switch((*p)[0x3f]) {
-case 0: if((*p)[0x50b4] != 1) func_02082c70(); break;
-case 1: func_02080db8(); break;
-case 3: func_02085f44(); break;
-case 2: func_0207d3cc(); break;
-case 4: func_02085234(); break;
-case 5: func_02087e84(); break;
-case 6: func_0208a678(); break;
-case 7: case 8: case 9: (*p)[0x3f]++; break;
-case 10:
-*(void **)(*p+0x68)=func_020a94b8(data_02148570);
-*(void **)(*p+0x6c)=func_020a94b8(data_0214857c);
-(*p)[0x3f]++; break;
-case 11:
-func_020a31c8(4);
-n=44;
-func_021167ac(*p+0x5f0,n);
-func_021167ac(*p+0x5fc,n);
-(*p)[0x3f]++; break;
-case 12: func_02084828(); (*p)[0x3f]=0; break;
-}
+    /* Dispatch camp-menu pages and rebuild the shared help panels and sprite lists on return. */
+    u8 **menu=&data_0216010c;
+    s32 spriteLinkOffset;
+    switch((*menu)[MAIN_MENU_PAGE]) {
+    case 0: if((*menu)[MAIN_MENU_CATEGORY_INPUT_DISABLED] != 1) func_02082c70(); break;
+    case 1: func_02080db8(); break;
+    case 3: func_02085f44(); break;
+    case 2: func_0207d3cc(); break;
+    case 4: func_02085234(); break;
+    case 5: func_02087e84(); break;
+    case 6: func_0208a678(); break;
+    case 7: case 8: case 9: (*menu)[MAIN_MENU_PAGE]++; break;
+    case 10:
+        *(void **)(*menu+MAIN_MENU_HELP_PANEL)=func_020a94b8(data_02148570);
+        *(void **)(*menu+MAIN_MENU_EXTENDED_HELP_PANEL)=func_020a94b8(data_0214857c);
+        (*menu)[MAIN_MENU_PAGE]++; break;
+    case 11:
+        func_020a31c8(4);
+        spriteLinkOffset=MAIN_MENU_SPRITE_LINK_OFFSET;
+        func_021167ac(*menu+MENU_OWNED_LIST_5F0,spriteLinkOffset);
+        func_021167ac(*menu+MENU_OWNED_LIST_5FC,spriteLinkOffset);
+        (*menu)[MAIN_MENU_PAGE]++; break;
+    case 12: func_02084828(); (*menu)[MAIN_MENU_PAGE]=0; break;
+    }
 }
 
