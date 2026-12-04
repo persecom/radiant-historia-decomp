@@ -126,21 +126,22 @@ extern s32 func_020c73c0(void *);
 extern s32 func_020c7408(void *);
 extern void func_020c6df4(void *);
 extern void func_020c6e40(void *, void *, s16, s32);
-s32 func_020c636c(u8 *arg0) {
-    if (func_020c73c0(arg0) == 0) {
+/* Draw a visible image widget with its horizontal slide offset and polygon alpha. */
+s32 func_020c636c(u8 *widget) {
+    if (func_020c73c0(widget) == 0) {
         return 0;
     }
-    *(volatile u32 *)0x40004a4 = (*(u8 *)(arg0 + 0x42) << 16) | 0xc0;
-    if (func_020c7408(arg0) != 0) {
-        func_020c6df4(arg0);
+    REG_G3_POLYGON_ATTR = (*(u8 *)(widget + UI_SLIDE_ALPHA) << 16) | 0xc0;
+    if (func_020c7408(widget) != 0) {
+        func_020c6df4(widget);
         return 0;
     }
-    switch (arg0[0x4c]) {
-        case 0:
-            func_020c6e40(arg0, arg0 + 0x30, arg0[0x4d] / 4, 0);
+    switch (widget[UI_SLIDE_DIRECTION]) {
+        case UI_SLIDE_RIGHT:
+            func_020c6e40(widget, widget + UI_SLIDE_IMAGE, widget[UI_SLIDE_DISTANCE] / 4, 0);
             break;
-        case 1:
-            func_020c6e40(arg0, arg0 + 0x30, -(s32)arg0[0x4d] / 4, 0);
+        case UI_SLIDE_LEFT:
+            func_020c6e40(widget, widget + UI_SLIDE_IMAGE, -(s32)widget[UI_SLIDE_DISTANCE] / 4, 0);
             break;
     }
     return 0;
