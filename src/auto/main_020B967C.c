@@ -126,15 +126,16 @@ void func_020b9ad8(void) {
     *(s32 *)(data_021601ec + 0x5c) = 0xe6000;
 }
 
+/* Slide the item list back to x=20, then restore the default menu state. */
 void func_020b9af0(void) {
-    u8 *p = data_021601ec;
-    u8 *obj = ui_child_list_get(*(void **)(p + 0x4c), 2);
-    s32 val = (*(s32 *)(p + 0x5c) * 60) / 100;
-    *(s32 *)(p + 0x5c) = val;
-    ((void (*)(u8 *, s32))(*(void **)(obj + 0x10)))(obj, (s16)((val >> 12) + 0x14));
-    ((void (*)(u8 *, s32))(*(void **)(obj + 0x14)))(obj, 0x19);
-    if (*(s32 *)(p + 0x5c) < 0x800) {
-        *(s32 *)(p + 0x40) = 0;
+    u8 *menu = data_021601ec;
+    u8 *listWidget = ui_child_list_get(*(void **)(menu + ITEM_MENU_CHILDREN), 2);
+    s32 slideOffset = (*(s32 *)(menu + ITEM_MENU_SLIDE_OFFSET) * 60) / 100;
+    *(s32 *)(menu + ITEM_MENU_SLIDE_OFFSET) = slideOffset;
+    ((void (*)(u8 *, s32))(*(void **)(listWidget + UI_CHILD_SET_X)))(listWidget, (s16)((slideOffset >> 12) + 0x14));
+    ((void (*)(u8 *, s32))(*(void **)(listWidget + UI_CHILD_SET_Y)))(listWidget, 0x19);
+    if (*(s32 *)(menu + ITEM_MENU_SLIDE_OFFSET) < 0x800) {
+        *(s32 *)(menu + ITEM_MENU_STATE) = 0;
         func_020b8aac();
     }
 }
