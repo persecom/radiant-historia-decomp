@@ -38,4 +38,10 @@ enum SpriteAffineLayout {
     SPRITE_AFFINE_HALF_TURN = 0x8000, SPRITE_AFFINE_THREE_QUARTER_TURN = 0xc000,
     SPRITE_AFFINE_MIN_SCALE = 0x100, SPRITE_AFFINE_MAX_SCALE = 0x3000
 };
+/* UI cursor widgets own one sprite; resource words encode its OAM attributes. */
+enum UiCursorSpriteLayout {
+    UI_CURSOR_SPRITE = 0x30,
+    UI_CURSOR_UNIT_SCALE = 0x1000,
+    UI_CURSOR_OAM_FLAGS = 0x300
+};
 #endif
