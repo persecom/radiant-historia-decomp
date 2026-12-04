@@ -54,32 +54,33 @@ typedef struct {
     s32 z;
 } Vec3s32_020A56CC;
 void func_020a56cc(void) {
-Unk20 box=data_021433b0;
-u8 *p;
+    /* Animate the prompt texture and slide its quad into position when requested. */
+Unk20 promptQuad=data_021433b0;
+u8 *promptState;
 func_020a3bbc(0x27);
-p=data_02160134[1];
-if(!(*(s16 *)(p+10)&8)) {
-if(p[5]>=20) {
-p[5]=0;
-data_02160134[1][4]=func_020851bc(data_02160134[1][4],1,2,0,2);
-} else data_02160134[1][5]=func_020851bc(p[5],1,20,0,1);
-} else if(*(s16 *)(p+10)&16) {
-*(s16 *)(p+6)=260+(*(s16 *)(p+12)*-80)/4;
-p=data_02160134[1];
-if(*(s16 *)(p+12)>=4){
-*(s16 *)(p+10)&=~8;
-*(s16 *)(data_02160134[1]+12)=0;
-p=data_02160134[1];
-*(s16 *)(p+8)=*(s16 *)(p+6);
-} else *(s16 *)(data_02160134[1]+12)=func_020851bc(*(s16 *)(p+12),1,4,0,1);
+promptState=data_02160134[1];
+if(!(*(s16 *)(promptState+SLIDING_PROMPT_FLAGS)&SLIDING_PROMPT_MOVING)) {
+if(promptState[SLIDING_PROMPT_FRAME_TIMER]>=20) {
+promptState[SLIDING_PROMPT_FRAME_TIMER]=0;
+data_02160134[1][SLIDING_PROMPT_FRAME]=func_020851bc(data_02160134[1][SLIDING_PROMPT_FRAME],1,2,0,2);
+} else data_02160134[1][SLIDING_PROMPT_FRAME_TIMER]=func_020851bc(promptState[SLIDING_PROMPT_FRAME_TIMER],1,20,0,1);
+} else if(*(s16 *)(promptState+SLIDING_PROMPT_FLAGS)&SLIDING_PROMPT_SLIDE_LEFT) {
+*(s16 *)(promptState+SLIDING_PROMPT_X)=260+(*(s16 *)(promptState+SLIDING_PROMPT_SLIDE_TICK)*-80)/4;
+promptState=data_02160134[1];
+if(*(s16 *)(promptState+SLIDING_PROMPT_SLIDE_TICK)>=4){
+*(s16 *)(promptState+SLIDING_PROMPT_FLAGS)&=~SLIDING_PROMPT_MOVING;
+*(s16 *)(data_02160134[1]+SLIDING_PROMPT_SLIDE_TICK)=0;
+promptState=data_02160134[1];
+*(s16 *)(promptState+SLIDING_PROMPT_SETTLED_X)=*(s16 *)(promptState+SLIDING_PROMPT_X);
+} else *(s16 *)(data_02160134[1]+SLIDING_PROMPT_SLIDE_TICK)=func_020851bc(*(s16 *)(promptState+SLIDING_PROMPT_SLIDE_TICK),1,4,0,1);
 }
-box.unk[1]=0;
-box.unk[2]=(s16)data_02160134[1][4]*18;
-box.unk[3]=box.unk[8]=64;
-box.unk[4]=box.unk[9]=18;
-box.unk[5]=*(s16 *)(data_02160134[1]+6);
-box.unk[6]=164;
-func_021098ac(&box);
+promptQuad.unk[1]=0;
+promptQuad.unk[2]=(s16)data_02160134[1][SLIDING_PROMPT_FRAME]*18;
+promptQuad.unk[3]=promptQuad.unk[8]=64;
+promptQuad.unk[4]=promptQuad.unk[9]=18;
+promptQuad.unk[5]=*(s16 *)(data_02160134[1]+SLIDING_PROMPT_X);
+promptQuad.unk[6]=164;
+func_021098ac(&promptQuad);
 }
 
 void *func_020a583c(void) {
