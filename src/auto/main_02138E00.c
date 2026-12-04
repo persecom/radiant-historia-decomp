@@ -384,22 +384,23 @@ void func_021396f0(u8 *sound, u8 *slot) {
     }
 }
 
-void func_02139784(u8 *arg0) {
-    s32 idx;
+void func_02139784(u8 *sound) {
+    /* Advance the circular playback slot, retaining the previous player for transitions. */
+    s32 slotIndex;
     func_02126c00();
-    if (*(s32 *)(arg0 + 0x68) == 0 && *(s32 *)(arg0 + 0x6c) == 1) {
-        void **p = *(void ***)(arg0 + 8);
-        (*(void (**)(void *, s32))(*(u8 **)p + 0x24))(p, 0);
+    if (*(s32 *)(sound + ACS_SOUND_STOP_MODE) == 0 && *(s32 *)(sound + ACS_SOUND_PLAYING) == 1) {
+        void **player = *(void ***)(sound + ACS_SOUND_CURRENT_PLAYER);
+        (*(void (**)(void *, s32))(*(u8 **)player + ACS_SOUND_PLAYER_PLAY_METHOD))(player, 0);
     }
-    idx = *(s32 *)(arg0 + 0x10);
-    *(s32 *)(arg0 + 0x14) = idx;
-    idx++;
-    *(s32 *)(arg0 + 0x10) = idx;
-    if (idx >= *(s32 *)(arg0 + 0xa8)) {
-        *(s32 *)(arg0 + 0x10) = 0;
+    slotIndex = *(s32 *)(sound + ACS_SOUND_CURRENT_SLOT);
+    *(s32 *)(sound + 0x14) = slotIndex;
+    slotIndex++;
+    *(s32 *)(sound + ACS_SOUND_CURRENT_SLOT) = slotIndex;
+    if (slotIndex >= *(s32 *)(sound + ACS_SOUND_SLOT_COUNT)) {
+        *(s32 *)(sound + ACS_SOUND_CURRENT_SLOT) = 0;
     }
-    *(void **)(arg0 + 0xc) = *(void **)(arg0 + *(s32 *)(arg0 + 0x14) * 0xc + 0x18);
-    *(void **)(arg0 + 8) = *(void **)(arg0 + *(s32 *)(arg0 + 0x10) * 0xc + 0x18);
+    *(void **)(sound + 0xc) = *(void **)(sound + *(s32 *)(sound + 0x14) * ACS_SOUND_SLOT_BYTES + ACS_SOUND_SLOTS);
+    *(void **)(sound + ACS_SOUND_CURRENT_PLAYER) = *(void **)(sound + *(s32 *)(sound + ACS_SOUND_CURRENT_SLOT) * ACS_SOUND_SLOT_BYTES + ACS_SOUND_SLOTS);
     func_02126c0c();
 }
 
