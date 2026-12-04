@@ -229,31 +229,32 @@ s32 func_021333e8(void *arg0) {
     return ret;
 }
 
-s32 func_02133440(void *arg0) {
-    s8 buf1[0x129];
-    s8 buf0[0x129];
-    void *p;
-    s32 (*cb)(s8 *);
+s32 func_02133440(void *fileName) {
+    /* Resolve a device-qualified path and ask its driver for the file size. */
+    s8 deviceName[DEVICE_PATH_SCAN_LIMIT];
+    s8 path[DEVICE_PATH_SCAN_LIMIT];
+    void *device;
+    s32 (*getFileSize)(s8 *);
 
-    if (arg0 == NULL) {
+    if (fileName == NULL) {
         func_02132ca0(data_0215b89c);
         return 0;
     }
 
-    func_02133134(buf1, buf0, arg0);
-    if (buf0[0] == 0) {
+    func_02133134(deviceName, path, fileName);
+    if (path[0] == 0) {
         func_02132ca0(data_0215b8c4);
         return 0;
     }
 
-    p = func_02132f20(buf1, buf0, arg0);
-    if (p == NULL) {
+    device = func_02132f20(deviceName, path, fileName);
+    if (device == NULL) {
         func_02132ca0(data_0215b8ec);
     }
 
-    cb = *(s32 (**)(s8 *))((u8 *)p + 8);
-    if (cb != NULL) {
-        return cb(buf0);
+    getFileSize = ((CvFsDeviceOps *)device)->getFileSize;
+    if (getFileSize != NULL) {
+        return getFileSize(path);
     }
 
     func_02132ca0(data_0215b910);
