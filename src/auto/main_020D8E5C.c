@@ -142,24 +142,25 @@ void func_020d9090(void) {
     }
 }
 #pragma optimize_for_size off
-s32 func_020d90bc(s32 arg0) {
-    u8 *p = data_02160258;
-    u8 *q = *(u8 **)(p + 0x54);
-    s32 dx = *(s32 *)q - *(s32 *)p;
-    s32 dz = *(s32 *)(q + 8) - *(s32 *)(p + 8);
-    if (arg0 == 0) {
-        if (dx < 0) dx = -dx;
-        if (dx < 0xa000) {
-            if (dz < 0) dz = -dz;
-            if (dz < 0xa000) {
+s32 func_020d90bc(s32 precision) {
+    /* Test whether the camera is within 10 units, or 1 unit, of its tracked position in X/Z. */
+    u8 *camera = data_02160258;
+    u8 *trackedPosition = *(u8 **)(camera + BATTLE_CAMERA_TRACKED_POSITION);
+    s32 deltaX = *(s32 *)trackedPosition - *(s32 *)camera;
+    s32 deltaZ = *(s32 *)(trackedPosition + 8) - *(s32 *)(camera + 8);
+    if (precision == 0) {
+        if (deltaX < 0) deltaX = -deltaX;
+        if (deltaX < 0xa000) {
+            if (deltaZ < 0) deltaZ = -deltaZ;
+            if (deltaZ < 0xa000) {
                 return 1;
             }
         }
-    } else if (arg0 == 1) {
-        if (dx < 0) dx = -dx;
-        if (dx < 0x1000) {
-            if (dz < 0) dz = -dz;
-            if (dz < 0x1000) {
+    } else if (precision == 1) {
+        if (deltaX < 0) deltaX = -deltaX;
+        if (deltaX < 0x1000) {
+            if (deltaZ < 0) deltaZ = -deltaZ;
+            if (deltaZ < 0x1000) {
                 return 1;
             }
         }
