@@ -204,28 +204,29 @@ void func_0200dadc(void) {
     func_0200a674(6, (void *)func_0200d868);
 }
 
-s32 func_0200db50(u16 *arg0) {
-    u16 *h = (u16 *)0x02fffc80;
-    u8 *g = (u8 *)0x02fffc80;
-    u16 v58 = h[0x2c];
-    u16 v5a = h[0x2d];
-    u16 v5e = h[0x2f];
-    u16 v60 = h[0x30];
-    u8 b5c = g[0x5c];
-    u8 b5d = g[0x5d];
-    u8 b62 = g[0x62];
-    u8 b63 = g[0x63];
-    if (!v58 && !v5e && !v5a && !v60) {
+/* Derive touch calibration from firmware settings, clearing it if absent or invalid. */
+s32 func_0200db50(u16 *calibration) {
+    u16 *settingsHalfwords = (u16 *)TP_USER_SETTINGS_ADDRESS;
+    u8 *settingsBytes = (u8 *)TP_USER_SETTINGS_ADDRESS;
+    u16 rawX1 = settingsHalfwords[TP_USER_RAW_X1_HALF];
+    u16 rawY1 = settingsHalfwords[TP_USER_RAW_Y1_HALF];
+    u16 rawX2 = settingsHalfwords[TP_USER_RAW_X2_HALF];
+    u16 rawY2 = settingsHalfwords[TP_USER_RAW_Y2_HALF];
+    u8 screenX1 = settingsBytes[TP_USER_SCREEN_X1];
+    u8 screenY1 = settingsBytes[TP_USER_SCREEN_Y1];
+    u8 screenX2 = settingsBytes[TP_USER_SCREEN_X2];
+    u8 screenY2 = settingsBytes[TP_USER_SCREEN_Y2];
+    if (!rawX1 && !rawX2 && !rawY1 && !rawY2) {
         goto clear;
     }
-    if (func_0200df4c(arg0, v58, v5a, b5c, b5d, v5e, v60, b62, b63) == 0) {
+    if (func_0200df4c(calibration, rawX1, rawY1, screenX1, screenY1, rawX2, rawY2, screenX2, screenY2) == 0) {
         goto done;
     }
 clear:
-    arg0[0] = 0;
-    arg0[1] = 0;
-    arg0[2] = 0;
-    arg0[3] = 0;
+    calibration[TP_CALIBRATE_X_ORIGIN] = 0;
+    calibration[TP_CALIBRATE_Y_ORIGIN] = 0;
+    calibration[TP_CALIBRATE_X_DOT_SIZE] = 0;
+    calibration[TP_CALIBRATE_Y_DOT_SIZE] = 0;
     return 1;
 done:
     return 1;
