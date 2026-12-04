@@ -28,6 +28,12 @@ enum CardRomReadOffset {
 #define CARD_COMMON_UNK_10 0x10
 #define CARD_INITIAL_UNK_0C 0x400
 #define CARD_INITIAL_UNK_10 0x2400
+/* Recursive card-bus ownership; release wakes the waiting thread queue. */
+enum CardOwnershipLayout {
+    CARD_LOCK_OWNER = 0x14, CARD_LOCK_DEPTH = 0x18,
+    CARD_LOCK_WAIT_QUEUE = 0x1c, CARD_LOCK_TARGET = 0x24,
+    CARD_LOCK_NO_OWNER = -3
+};
 enum CardInitLayout {
     CARD_COMMON_FLAGS = 4, CARD_COMMON_PRIORITY = 8,
     CARD_COMMON_THREAD = 0x28, CARD_COMMON_STACK_TOP = 0x4e8,
