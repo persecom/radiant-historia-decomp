@@ -150,25 +150,28 @@ void func_0211c79c(void *arg0) {
 }
 
 u8 *func_0211a5e4(s32);
-void func_0211c850(void *arg0, s32 arg1) {
- u32 bit;
- u8 *p=*(u8 **)data_021701f8;
- if(*(s32 *)(p+0x10)==0) return;
- *(s32 *)(data_021701f8+0x30)=1;
- if(*(void (**)(void *,void *))(p+0x18)) (*(void (**)(void *,void *))(p+0x18))(data_021701f8,arg0);
- if(*(s32 *)(data_021701f8+0x30)) {
- if(arg1!=-1) {
- bit=*(u32 *)(p+0x14);
- u8 *q=func_0211a5e4(arg1);
- *(u32 *)(q+0x20)=(*(u32 *)(q+0x20)&~(1<<bit))|(1<<bit);
- }
- switch(*(u32 *)(p+0x14)) {
- case 0:func_0211c424(p,arg0);break;
- case 1:case 2:func_0211bde8(p,arg0);break;
- case 3:break;
- }
- }
- if(*(void (**)(void *,void *))(p+0x1c)) (*(void (**)(void *,void *))(p+0x1c))(data_021701f8,arg0);
+/* Draw a cell through surface callbacks and record which surface used its matrix cache. */
+void func_0211c850(void *cell, s32 matrixCacheIndex) {
+    u32 surfaceBit;
+    u8 *surface = *(u8 **)data_021701f8;
+    if (*(s32 *)(surface + CELL_SURFACE_ENABLED) == 0) return;
+    *(s32 *)(data_021701f8 + CELL_RENDER_DRAW_ENABLED) = 1;
+    if (*(void (**)(void *, void *))(surface + CELL_SURFACE_BEFORE))
+        (*(void (**)(void *, void *))(surface + CELL_SURFACE_BEFORE))(data_021701f8, cell);
+    if (*(s32 *)(data_021701f8 + CELL_RENDER_DRAW_ENABLED)) {
+        if (matrixCacheIndex != CELL_MATRIX_CACHE_NONE) {
+            surfaceBit = *(u32 *)(surface + RENDERER_SURFACE_TARGET);
+            u8 *matrixCache = func_0211a5e4(matrixCacheIndex);
+            *(u32 *)(matrixCache + CELL_MATRIX_SURFACES_USED) = (*(u32 *)(matrixCache + CELL_MATRIX_SURFACES_USED) & ~(1 << surfaceBit)) | (1 << surfaceBit);
+        }
+        switch (*(u32 *)(surface + RENDERER_SURFACE_TARGET)) {
+        case CELL_SURFACE_TEXTURE: func_0211c424(surface, cell); break;
+        case CELL_SURFACE_MAIN_OBJ: case CELL_SURFACE_SUB_OBJ: func_0211bde8(surface, cell); break;
+        case CELL_SURFACE_INVALID: break;
+        }
+    }
+    if (*(void (**)(void *, void *))(surface + CELL_SURFACE_AFTER))
+        (*(void (**)(void *, void *))(surface + CELL_SURFACE_AFTER))(data_021701f8, cell);
 }
 
 void func_0211c934(s32 *arg0, s32 *arg1, s32 arg2) {
