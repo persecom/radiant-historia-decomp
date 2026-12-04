@@ -122,23 +122,24 @@ s32 func_0210a7e4(void *resource,s32 baseName,s32 vramType) {
     return 1;
 }
 
-void *func_0210a984(s32 arg0) {
-    void *r5 = func_0210f3ec(func_0210eb98(data_02155c08, arg0), 1);
-    if (r5 == NULL) {
-        r5 = func_0210a7b4();
-        if (r5 == NULL) {
+/* Return the cached NCLR palette, loading and caching it on first use. */
+void *func_0210a984(s32 baseName) {
+    void *palette = func_0210f3ec(func_0210eb98(data_02155c08, baseName), 1);
+    if (palette == NULL) {
+        palette = func_0210a7b4();
+        if (palette == NULL) {
             return NULL;
         }
-        if (!func_0210a7e4(r5, arg0, 0)) {
-            if (r5 != NULL) {
-                func_0210c5dc(r5);
+        if (!func_0210a7e4(palette, baseName, 0)) {
+            if (palette != NULL) {
+                func_0210c5dc(palette);
             }
             return NULL;
         }
-        func_0210f3ac(func_0210eb98(data_02155c10, arg0), r5, 1);
-        *(s32 *)((u8 *)r5 + 0x20) = 1;
+        func_0210f3ac(func_0210eb98(data_02155c10, baseName), palette, 1);
+        *(s32 *)((u8 *)palette + 0x20) = 1;
     }
-    return r5;
+    return palette;
 }
 
 void func_0210aa14(void *arg0) {
