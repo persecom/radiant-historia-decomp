@@ -31,11 +31,7 @@ struct S_021749e8 {
     u32 unk4;
 };
 extern struct S_021749e8 data_021749e8[10];
-struct S_02174b64 {
-    void *ptr;
-    char name[12];
-};
-extern struct S_02174b64 data_02174b64[32];
+extern CvFsDeviceEntry data_02174b64[CVFS_DEVICE_CAPACITY];
 extern char data_0215b61c[];
 extern char data_0215b640[];
 extern char data_0215b664[];
