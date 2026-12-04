@@ -1063,6 +1063,21 @@ typedef struct SoundCaptureState {
     s32 alarmIndex;
 } SoundCaptureState;
 
+/* Stream state used when requesting the next planar PCM buffer block. */
+typedef struct SoundStreamBufferState {
+    u8 unk_00[0x28];
+    u32 format;
+    u32 flags;
+    u32 channelBytes;
+    s32 blockCount;
+    void (*fillBuffer)(s32, s32, u32 *, u32, u32, u32);
+    u32 callbackArgument;
+    s32 blockIndex;
+    s32 volume;
+    u8 unk_48[8];
+    s32 channelCount;
+    u8 channels[16];
+} SoundStreamBufferState;
 enum SoundStreamLayout {
     SOUND_STREAM_FORMAT = 0x28, SOUND_STREAM_FLAGS = 0x2c,
     SOUND_STREAM_CHANNEL_BYTES = 0x30, SOUND_STREAM_BLOCK_COUNT = 0x34,
