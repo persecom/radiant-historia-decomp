@@ -235,17 +235,18 @@ void func_0209b7e4(void) {
 
 s32 func_0201fd28(s32,s32);
 void func_021099f8(void *);
-void func_0209b974(s32 x,s32 y,s32 a,s32 b,u16 *p,u8 flag) {
-u16 value;
-*(volatile u32 *)0x40004a4=0x1f0080;
-value=func_0201fd28(a*83,b);
-if(flag==0){
-p[4]=value; p[5]=4; p[6]=0x33f7; p[1]=x+1; p[2]=y+1; p[3]=24;
-func_021099f8(p);
-} else if(*(s8 *)(data_02160120+0x69a)<2){
-p[4]=value; p[5]=4; p[6]=0x33f7; p[1]=x+1; p[2]=y+1; p[3]=24;
-func_021099f8(p);
-}
+/* Draw the experience fill, blinking it during a level gain. */
+void func_0209b974(s32 x, s32 y, s32 earnedExperience, s32 requiredExperience, u16 *quad, u8 blink) {
+    u16 fillWidth;
+    *(volatile u32 *)QUAD_GX_POLYGON_ATTR = RESULTS_EXP_BAR_POLYGON_ATTR;
+    fillWidth = func_0201fd28(earnedExperience * RESULTS_EXP_BAR_WIDTH, requiredExperience);
+    if (blink == 0) {
+        quad[SOLID_QUAD_WIDTH] = fillWidth; quad[SOLID_QUAD_HEIGHT] = RESULTS_EXP_BAR_HEIGHT; quad[SOLID_QUAD_COLOR] = RESULTS_EXP_BAR_COLOR; quad[SOLID_QUAD_X] = x + 1; quad[SOLID_QUAD_Y] = y + 1; quad[SOLID_QUAD_Z] = RESULTS_EXP_BAR_Z;
+        func_021099f8(quad);
+    } else if (*(s8 *)(data_02160120 + RESULTS_EXP_BAR_BLINK_PHASE) < 2) {
+        quad[SOLID_QUAD_WIDTH] = fillWidth; quad[SOLID_QUAD_HEIGHT] = RESULTS_EXP_BAR_HEIGHT; quad[SOLID_QUAD_COLOR] = RESULTS_EXP_BAR_COLOR; quad[SOLID_QUAD_X] = x + 1; quad[SOLID_QUAD_Y] = y + 1; quad[SOLID_QUAD_Z] = RESULTS_EXP_BAR_Z;
+        func_021099f8(quad);
+    }
 }
 
 /* Draw a right-aligned decimal number using large, small, or small suffixed digits. */
