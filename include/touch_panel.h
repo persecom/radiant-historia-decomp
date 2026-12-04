@@ -10,7 +10,8 @@ typedef union {
     u16 half[2];
 } TPPackedSample;
 typedef struct {
-    u8 unk_0x00[4];
+    u16 initialized;
+    u16 unk_0x02;
     void (*callback)(s32, s32, s32);
     TPTouchSample latest;
     u16 sampleIndex, samplingFrequency;
