@@ -394,32 +394,33 @@ i++;
 }
 
 void func_020be2d8(s16 *, s16 *);
+/* Collect grid cells within the view's expanded screen bounds for drawing. */
 s32 func_020be1b0(void) {
-u8 *p=data_021600e4;
-s16 x,y,a,b;
-u8 *row;
-s16 j,n,i;
-s16 startx=-( *(s32 *)(p+0xfc)+0x80);
-s16 starty=-( *(s32 *)(p+0x100)+0x60);
-x=startx-32; y=starty-32;
-func_020be2d8(&x,&y);
-n=0;
-for(i=x;i<12;i++) {
-j=y;
-if(j>=11) continue;
-row=p+0x1b4+i*0x160;
-do {
-if(i<0) break;
-a=i; b=j;
-func_020be30c(&a,&b);
-func_020a9e38(&a,&b);
-if(a < -50 || a>306 || b>192) break;
-*(u8 **)(p+0x1234+4*n)=row+j*32;
-n++;
-j++;
-} while(j<11);
-}
-return n;
+    u8 *screen = data_021600e4;
+    s16 firstRow, firstColumn, screenX, screenY;
+    u8 *rowCells;
+    s16 column, visibleCount, row;
+    s16 viewLeft = -(*(s32 *)(screen + OBJECT_GRID_VIEW_X) + OBJECT_GRID_VIEW_HALF_WIDTH);
+    s16 viewTop = -(*(s32 *)(screen + OBJECT_GRID_VIEW_Y) + OBJECT_GRID_VIEW_HALF_HEIGHT);
+    firstRow = viewLeft - OBJECT_GRID_TILE_PIXELS; firstColumn = viewTop - OBJECT_GRID_TILE_PIXELS;
+    func_020be2d8(&firstRow, &firstColumn);
+    visibleCount = 0;
+    for (row = firstRow; row < OBJECT_GRID_ROWS; row++) {
+        column = firstColumn;
+        if (column >= OBJECT_GRID_COLUMNS) continue;
+        rowCells = screen + OBJECT_GRID_CELLS + row * OBJECT_GRID_ROW_STRIDE;
+        do {
+            if (row < 0) break;
+            screenX = row; screenY = column;
+            func_020be30c(&screenX, &screenY);
+            func_020a9e38(&screenX, &screenY);
+            if (screenX < OBJECT_GRID_CLIP_LEFT || screenX > OBJECT_GRID_CLIP_RIGHT || screenY > OBJECT_GRID_CLIP_BOTTOM) break;
+            *(u8 **)(screen + OBJECT_GRID_VISIBLE_CELLS + 4 * visibleCount) = rowCells + column * OBJECT_GRID_CELL_SIZE;
+            visibleCount++;
+            column++;
+        } while (column < OBJECT_GRID_COLUMNS);
+    }
+    return visibleCount;
 }
 
 void func_020be2d8(s16 *arg0, s16 *arg1) {
