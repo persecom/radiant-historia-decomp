@@ -112,10 +112,11 @@ extern void func_020d0a40(s32);
 extern u8 *data_0216011c;
 extern u8 *data_02160244;
 extern u8 *data_02160090;
+/* Rebuild battle occupancy and cached turn indices before entering battle flow state 4. */
 void func_020da0dc(void) {
-    u8 *node;
-    u8 *obj;
-    u8 flag;
+    u8 *turnEntry;
+    u8 *battleObject;
+    u8 objectKind;
 
     func_020d2e14(3, 1);
     func_0202b6ec();
@@ -123,26 +124,26 @@ void func_020da0dc(void) {
     func_0202b41c();
     func_0202e4cc();
     if (func_020981fc(6) != 0) {
-        *(u16 *)(data_0216011c + 0x2c) = *(u16 *)(data_0216011c + 0x3e);
-        *(u16 *)(data_0216011c + 0x38) = *(u16 *)(data_0216011c + 0x40);
+        *(u16 *)(data_0216011c + BATTLE_UI_PHASE) = *(u16 *)(data_0216011c + BATTLE_UI_SAVED_PHASE);
+        *(u16 *)(data_0216011c + BATTLE_UI_MODE) = *(u16 *)(data_0216011c + BATTLE_UI_SAVED_MODE);
     }
-    *(u16 *)(data_02160244 + 0x108) = 0;
-    *(u16 *)(data_02160244 + 0x108) = 1;
+    *(u16 *)(data_02160244 + BATTLE_GRID_FIELD_108) = 0;
+    *(u16 *)(data_02160244 + BATTLE_GRID_FIELD_108) = 1;
     func_02108ffc();
-    node = *(u8 **)(data_02160090 + 0x30);
-    while (node != NULL) {
-        obj = *(u8 **)(node + 0);
-        if (obj != NULL) {
-            flag = *(u8 *)(obj + 0x17);
-            if (flag == 0) {
-                *(u16 *)(node + 4) = func_020329d8(*(void **)(obj + 0xc));
-            } else if (flag == 3) {
-                *(u16 *)(node + 4) = func_020329d8(*(void **)(obj + 0xc));
+    turnEntry = *(u8 **)(data_02160090 + BATTLE_CACHED_TURN_LIST);
+    while (turnEntry != NULL) {
+        battleObject = *(u8 **)(turnEntry + 0);
+        if (battleObject != NULL) {
+            objectKind = *(u8 *)(battleObject + BATTLE_TURN_OBJECT_KIND);
+            if (objectKind == 0) {
+                *(u16 *)(turnEntry + BATTLE_CACHED_TURN_INDEX) = func_020329d8(*(void **)(battleObject + BATTLE_TURN_OBJECT_UNIT));
+            } else if (objectKind == 3) {
+                *(u16 *)(turnEntry + BATTLE_CACHED_TURN_INDEX) = func_020329d8(*(void **)(battleObject + BATTLE_TURN_OBJECT_UNIT));
             } else {
-                *(u16 *)(node + 4) = 99;
+                *(u16 *)(turnEntry + BATTLE_CACHED_TURN_INDEX) = BATTLE_CACHED_TURN_FALLBACK;
             }
         }
-        node = *(u8 **)(node + 0xc);
+        turnEntry = *(u8 **)(turnEntry + BATTLE_CACHED_TURN_NEXT);
     }
     func_020d0a40(4);
 }
