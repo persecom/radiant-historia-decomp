@@ -517,6 +517,13 @@ enum AcsvAutoFadeConstants {
     ACSV_AUTO_FADE_HELD = 2, ACSV_AUTO_FADE_UP = 3
 };
 
+/* IPC FIFO control bits and receive status codes used by PXI dispatch. */
+enum PxiFifoConstant {
+    PXI_FIFO_SEND_FULL = 2, PXI_FIFO_RECV_EMPTY = 0x100,
+    PXI_FIFO_ERROR = 0x4000, PXI_FIFO_ERROR_ACK = 0xc000,
+    PXI_FIFO_RECV_ERROR = -3, PXI_FIFO_NO_DATA = -4,
+    PXI_FIFO_ERROR_RESPONSE = 0x20
+};
 /* ARM9 sound command batches are sent to ARM7 through FIFO tag 7. */
 enum SoundCommandQueueConstants {
     SOUND_COMMAND_PENDING_HEAD = 2, SOUND_COMMAND_PENDING_TAIL = 3,
