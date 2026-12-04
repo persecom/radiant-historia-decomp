@@ -233,22 +233,23 @@ void *func_020a6ca0(u16 arg0) {
     return NULL;
 }
 
-void func_020a6cdc(void *arg0) {
-    u8 *node = *(u8 **)arg0;
+/* Apply saved time-map flags and mark destination nodes as known or new. */
+void func_020a6cdc(void *nodeList) {
+    u8 *node = *(u8 **)nodeList;
     while (node != NULL) {
-        u16 v = *(u16 *)node;
-        if (v >= 1 && v <= 0x14) {
-            if (func_020bdba0((u16)(v + 0xbf)) == 1) {
-                *(u32 *)(node + 0xa8) = 1;
+        u16 nodeId = *(u16 *)node;
+        if (nodeId >= TIME_MAP_NODE_FIRST_ID && nodeId <= TIME_MAP_NODE_LAST_ID) {
+            if (func_020bdba0((u16)(nodeId + MAP_NODE_TIME_FLAG_BASE)) == 1) {
+                *(u32 *)(node + TIME_MAP_NODE_ENABLED) = 1;
             }
-            if (*(u32 *)(node + 0xa8) != 0) {
-                *(u8 *)(node + 0xb0) |= 2;
+            if (*(u32 *)(node + TIME_MAP_NODE_ENABLED) != 0) {
+                *(u8 *)(node + TIME_MAP_NODE_FLAGS) |= MAP_NODE_KNOWN;
             } else {
-                *(u32 *)(node + 0xa8) = 1;
-                *(u8 *)(node + 0xb0) |= 1;
+                *(u32 *)(node + TIME_MAP_NODE_ENABLED) = 1;
+                *(u8 *)(node + TIME_MAP_NODE_FLAGS) |= MAP_NODE_NEW;
             }
         }
-        node = *(u8 **)(node + 0xa4);
+        node = *(u8 **)(node + TIME_MAP_NODE_NEXT);
     }
 }
 
