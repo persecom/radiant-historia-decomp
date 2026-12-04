@@ -170,7 +170,7 @@ void func_020ae3f8(s32 row, s32 palette, s32 messageId, s16 x, s16 y, s8 z) {
     else if (row == 5) resource = *(u32 *)(shop + SHOP_TEXT_WARNING_RESOURCE);
     else if (row == 6) resource = *(u32 *)(shop + SHOP_TEXT_RESOURCES);
     else if (row == 7) {
-        if ((u32)(Item_GetCategory((u16)messageId) - 1) <= 2) resource = *(u32 *)(shop + SHOP_EQUIPMENT_NAME_RESOURCE);
+        if ((u32)(func_020b3f14((u16)messageId) - 1) <= 2) resource = *(u32 *)(shop + SHOP_EQUIPMENT_NAME_RESOURCE);
         else resource = *(u32 *)(shop + SHOP_ITEM_NAME_RESOURCE);
     }
     func_020a9610(shop + SHOP_TEXT_REQUESTS + row * (u32)SHOP_TEXT_ROW_STRIDE, resource, messageId, *(u8 **)(shop + SHOP_TEXT_WIDGETS + rowOffset), 0, 0);
