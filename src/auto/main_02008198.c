@@ -392,18 +392,19 @@ void func_02008a00(void) {
     func_02008998(3);
 }
 
-void func_02008a28(s32 arg0, u32 arg1) {
-    s32 i;
-    for (i = 0; i < 3; i++) {
-        u32 v, mode;
-        if(i == arg0) continue;
-        v = *(u32 *)(0x4000000 + i * 0xc + 0xb8);
-        if ((v & 0x80000000) == 0) continue;
-        mode = v & 0x38000000;
-        if (mode == arg1) continue;
-        if (mode == 0x8000000 && arg1 == 0x10000000) continue;
-        if (mode == 0x10000000 && arg1 == 0x8000000) continue;
-        if (mode != 0x18000000 && mode != 0x20000000 && mode != 0x28000000 && mode != 0x30000000 && mode != 0x38000000 && mode != 0x8000000 && mode != 0x10000000) continue;
+void func_02008a28(s32 requestedChannel, u32 requestedTiming) {
+    /* Terminate on a conflicting active DMA timing, allowing VBlank and HBlank together. */
+    s32 channel;
+    for (channel = 0; channel < DMA_LAST_CHANNEL; channel++) {
+        u32 control, timing;
+        if(channel == requestedChannel) continue;
+        control = *(u32 *)(DMA_IO_REGISTER_BASE + channel * DMA_CHANNEL_REGISTER_BYTES + DMA_CONTROL_REGISTER_OFFSET);
+        if ((control & DMA_CONTROL_ENABLE_BUSY) == 0) continue;
+        timing = control & DMA_START_TIMING_MASK;
+        if (timing == requestedTiming) continue;
+        if (timing == DMA_START_VBLANK && requestedTiming == DMA_START_HBLANK) continue;
+        if (timing == DMA_START_HBLANK && requestedTiming == DMA_START_VBLANK) continue;
+        if (timing != DMA_START_MAIN_MEMORY_DISPLAY && timing != DMA_START_DISPLAY_FIFO && timing != DMA_START_CARD && timing != DMA_START_CARTRIDGE && timing != DMA_START_GEOMETRY_FIFO && timing != DMA_START_VBLANK && timing != DMA_START_HBLANK) continue;
         func_02008414();
     }
 }
