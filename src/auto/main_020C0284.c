@@ -111,23 +111,29 @@ void func_020c0454(u8 *owner, s32 visible) {
     func_021098ac(&quad);
 }
 
-void func_020c0588(void){
-Unk20 buf=data_02143dcc;
-*(volatile u32 *)0x040004a4=0x001f00c0;
-func_020a3bbc(0x64);
-buf.unk[1]=0;buf.unk[2]=0;buf.unk[3]=0x20;buf.unk[4]=0x20;buf.unk[8]=0x20;buf.unk[9]=0x20;
-{
-u8 *obj=*(u8 **)((u8 *)data_02160a6c+0x70);
-while(obj!=NULL){
-if(*(u32 *)(obj+0x80)&0x4000){
-u8 *p=*(u8 **)(obj+0x1a4);
-buf.unk[5]=*(u32 *)(obj+0xfc)-0x10;
-buf.unk[6]=*(u32 *)(obj+0x100)-*(u32 *)(p+4)-0x20;
-func_021098ac(&buf);
-}
-obj=*(u8 **)(obj+0x13c);
-}
-}
+/* Draw a marker above each battle actor whose marker flag is set. */
+void func_020c0588(void) {
+    Unk20 markerQuad = data_02143dcc;
+    *(volatile u32 *)0x040004a4 = 0x001f00c0;
+    func_020a3bbc(BATTLE_MARKER_TEXTURE);
+    markerQuad.unk[UI_QUAD_SOURCE_X] = 0;
+    markerQuad.unk[UI_QUAD_SOURCE_Y] = 0;
+    markerQuad.unk[UI_QUAD_WIDTH] = BATTLE_MARKER_SIZE;
+    markerQuad.unk[UI_QUAD_HEIGHT] = BATTLE_MARKER_SIZE;
+    markerQuad.unk[UI_QUAD_TEXTURE_WIDTH] = BATTLE_MARKER_SIZE;
+    markerQuad.unk[UI_QUAD_TEXTURE_HEIGHT] = BATTLE_MARKER_SIZE;
+    {
+        u8 *actor = *(u8 **)((u8 *)data_02160a6c + BATTLE_SCENE_ACTORS_70);
+        while (actor != NULL) {
+            if (*(u32 *)(actor + BATTLE_ACTOR_FLAGS) & BATTLE_ACTOR_SHOW_MARKER) {
+                u8 *markerOffset = *(u8 **)(actor + BATTLE_ACTOR_MARKER_OFFSET);
+                markerQuad.unk[UI_QUAD_X] = *(u32 *)(actor + BATTLE_ACTOR_SCREEN_X) - BATTLE_MARKER_HALF_WIDTH;
+                markerQuad.unk[UI_QUAD_Y] = *(u32 *)(actor + BATTLE_ACTOR_SCREEN_Y) - *(u32 *)(markerOffset + BATTLE_MARKER_OFFSET_Y) - BATTLE_MARKER_SIZE;
+                func_021098ac(&markerQuad);
+            }
+            actor = *(u8 **)(actor + BATTLE_ACTOR_NEXT_70);
+        }
+    }
 }
 
 #pragma push
