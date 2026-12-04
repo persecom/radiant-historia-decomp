@@ -26,6 +26,11 @@ enum CellDrawLayout {
 };
 /* Renderer surface hooks receive the current 2D affine transform. */
 typedef s32 (*CellVisibilityCallback)(s32 cellAddress, void *transform, void *surface);
+typedef void (*CellOamCallback)(void *renderer, void *surface, s32 callbackArg1, s32 callbackArg2, void *transform);
+enum CellOamHookLayout {
+    CELL_SURFACE_AFTER_OAM_CALLBACK = 0x44,
+    CELL_TRANSFORM_SCRATCH_X = 0x18, CELL_TRANSFORM_SCRATCH_Y = 0x1c
+};
 enum CellRendererHookLayout {
     CELL_RENDERER_CURRENT_SURFACE = 0x74,
     CELL_SURFACE_VISIBILITY_CALLBACK = 0x34,
