@@ -8,6 +8,10 @@ enum UiScreenOffset {
     UI_SCREEN_REFRESH_CALLBACK = 0x4c,
     UI_SCREEN_SECONDARY_CALLBACK = 0x50
 };
+/* Widget state callbacks take the same boolean for both state channels here. */
+enum UiWidgetStateLayout {
+    UI_WIDGET_STATE_CALLBACK = 0x24
+};
 /* Halfword positions in a ten-field widget layout row. */
 enum UiWidgetLayoutField {
     UI_LAYOUT_SLOT, UI_LAYOUT_KIND, UI_LAYOUT_SOURCE_X, UI_LAYOUT_SOURCE_Y,
