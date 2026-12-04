@@ -1642,6 +1642,22 @@ enum BattleStatusDisplayLayout {
 };
 
 /* Timed status list nodes retain their successor while expiration removes them. */
+enum AcsSoundFadeLayout {
+    ACS_SOUND_CURRENT_PLAYER = 8,
+    ACS_SOUND_STOP_MODE = 0x68,
+    ACS_SOUND_PLAYING = 0x6c,
+    ACS_SOUND_FADE_OUT_DURATION = 0xb0,
+    ACS_SOUND_FADE_INTERVAL = 0xc0,
+    ACS_SOUND_SLOT_PLAYER = 0,
+    ACS_SOUND_SLOT_STATE = 4,
+    ACS_SOUND_SLOT_ACTION = 5,
+    ACS_SOUND_SLOT_FADER = 8,
+    ACS_SOUND_PLAYER_STOP_METHOD = 0x20,
+    ACS_SOUND_PLAYER_PLAY_METHOD = 0x24,
+    ACS_SOUND_PLAYER_STATE_METHOD = 0x2c,
+    ACS_SOUND_VOLUME_SILENT = -0x3c0
+};
+
 enum BattleStatusTimerLayout {
     BATTLE_SCENE_ACTORS_70 = 0x70,
     BATTLE_ACTOR_NEXT_70 = 0x13c,
