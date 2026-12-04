@@ -172,15 +172,16 @@ s32 func_020295f0(u8 *actor, u8 *parser) {
 
 #pragma push
 #pragma opt_scheduling off
-s32 func_02029704(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x12c);
-    const char *s = func_020929f4(arg1, 0);
-    if (func_02026e9c(3, s, data_0214616c) != 0) {
-        s16 idx;
-        func_02092994(arg1, 0);
-        idx = (s16)func_02092994(arg1, 0);
-        func_02092994(arg1, 0);
-        p[0x22] |= (u8)(1 << (idx - 1));
+/* Parse a battle-script "fel" command and set its one-based flag in the actor state. */
+s32 func_02029704(u8 *actor, u8 *parser) {
+    u8 *actorState = *(u8 **)(actor + 0x12c);
+    const char *command = func_020929f4(parser, 0);
+    if (func_02026e9c(3, command, data_0214616c) != 0) {
+        s16 flagIndex;
+        func_02092994(parser, 0);
+        flagIndex = (s16)func_02092994(parser, 0);
+        func_02092994(parser, 0);
+        actorState[0x22] |= (u8)(1 << (flagIndex - 1));
         return 0;
     }
     return 1;
