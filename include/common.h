@@ -833,6 +833,16 @@ enum DoubleScaleConstants {
 /* Magnitude high-word cutoff for trigonometric arguments within pi/4. */
 #define DBL_TRIG_PI_OVER_4_HIGH_WORD 0x3fe921fb
 
+/* Battle grid row modifiers are stored as four triples loaded from _Grid.csv. */
+enum BattleGridScalingLayout {
+    BATTLE_GRID_SCALE_ACTOR_PLACEMENT = 0x128,
+    BATTLE_GRID_SCALE_CELL_INDEX_PTR = 0x54,
+    BATTLE_GRID_SCALE_CELL_TABLE = 8,
+    BATTLE_GRID_SCALE_PARAMETERS = 0x13c,
+    BATTLE_GRID_SCALE_CELL_ROW = 1,
+    BATTLE_GRID_SCALE_DECIMAL_UNIT = 10
+};
+
 /* Animated 64x18 prompt: cycle frames while idle, then slide left over four ticks. */
 enum SlidingPromptLayout {
     SLIDING_PROMPT_FRAME = 4, SLIDING_PROMPT_FRAME_TIMER = 5,
