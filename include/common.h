@@ -2666,7 +2666,18 @@ typedef struct SoundStreamPlayerState {
     s32 unk_158, volume, initialVolume, appliedDecibels;
     u8 unk_168[0x14];
 } SoundStreamPlayerState;
-enum SoundStreamUpdateConstants { SOUND_STREAM_PLAYER_COUNT = 4, SOUND_STREAM_VOLUME_FADE_OFFSET = 0xf0 };
+enum SoundStreamUpdateConstants {
+    SOUND_STREAM_PLAYER_COUNT = 4, SOUND_STREAM_VOLUME_FADE_OFFSET = 0xf0,
+    SOUND_STREAM_STOP_CALLBACK = 0x178, SOUND_STREAM_WORKER_MUTEX = 0x10c8
+};
+/* Stream player status uses signed one-bit fields in the original library ABI. */
+typedef struct SoundStreamPlayerStatus {
+    u8 unk_00[0x118];
+    s32 allocated : 1;
+    s32 playing : 1;
+    s32 unk_bit2 : 1;
+    s32 fadingOut : 1;
+} SoundStreamPlayerStatus;
 /* Expandable heap block sizes exclude the header; regions have an exclusive end. */
 typedef struct ExpHeapFreeBlock {
     u16 signature;
