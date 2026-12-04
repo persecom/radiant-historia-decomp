@@ -6,4 +6,14 @@ enum FxProjectionConstants { FX_PROJECTION_ONE = 0x1000 };
 #define FX_DIV_NUMERATOR (*(volatile u64 *)0x04000290)
 #define FX_DIV_DENOMINATOR (*(volatile u64 *)0x04000298)
 typedef struct { s32 v[16]; } Mtx44;
+/* Binary angles: one full turn is 0x10000. */
+enum FxAngleConstants {
+    FX_ANGLE_45 = 0x2000,
+    FX_ANGLE_90 = 0x4000,
+    FX_ANGLE_135 = 0x6000,
+    FX_ANGLE_180 = 0x8000,
+    FX_ANGLE_225 = 0xA000,
+    FX_ANGLE_270 = 0xC000,
+    FX_ANGLE_315 = 0xE000
+};
 #endif
