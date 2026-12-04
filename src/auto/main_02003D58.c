@@ -403,23 +403,24 @@ case 0x40: *(volatile u8 *)VRAM_CONTROL_G=VRAM_MAIN_BG_OFFSET_0; break;
 func_02004810(data_0215cd60[VRAM_ALLOCATION_LCDC]);
 }
 
-void func_02004aac(s32 arg0) {
- data_0215cd60[0]=(data_0215cd60[0]|data_0215cd60[2])&~arg0;
- data_0215cd60[2]=arg0;
- switch(arg0) {
+/* Map selected VRAM banks to main-engine OBJ memory and return released banks to LCDC. */
+void func_02004aac(s32 bankMask) {
+ data_0215cd60[VRAM_STATE_LCDC]=(data_0215cd60[VRAM_STATE_LCDC]|data_0215cd60[VRAM_STATE_MAIN_OBJ])&~bankMask;
+ data_0215cd60[VRAM_STATE_MAIN_OBJ]=bankMask;
+ switch(bankMask) {
  case 0: break;
- case 3: *(volatile u8 *)0x04000241=0x8a;
- case 1: *(volatile u8 *)0x04000240=0x82; break;
- case 2: *(volatile u8 *)0x04000241=0x82; break;
- case 0x70: *(volatile u8 *)0x04000246=0x9a;
- case 0x30: *(volatile u8 *)0x04000245=0x92;
- case 0x10: *(volatile u8 *)0x04000244=0x82; break;
- case 0x50: *(volatile u8 *)0x04000246=0x92; *(volatile u8 *)0x04000244=0x82; break;
- case 0x60: *(volatile u8 *)0x04000246=0x8a;
- case 0x20: *(volatile u8 *)0x04000245=0x82; break;
- case 0x40: *(volatile u8 *)0x04000246=0x82; break;
+ case VRAM_BANK_A|VRAM_BANK_B: *(volatile u8 *)0x04000241=0x8a;
+ case VRAM_BANK_A: *(volatile u8 *)0x04000240=0x82; break;
+ case VRAM_BANK_B: *(volatile u8 *)0x04000241=0x82; break;
+ case VRAM_BANK_E|VRAM_BANK_F|VRAM_BANK_G: *(volatile u8 *)0x04000246=0x9a;
+ case VRAM_BANK_E|VRAM_BANK_F: *(volatile u8 *)0x04000245=0x92;
+ case VRAM_BANK_E: *(volatile u8 *)0x04000244=0x82; break;
+ case VRAM_BANK_E|VRAM_BANK_G: *(volatile u8 *)0x04000246=0x92; *(volatile u8 *)0x04000244=0x82; break;
+ case VRAM_BANK_F|VRAM_BANK_G: *(volatile u8 *)0x04000246=0x8a;
+ case VRAM_BANK_F: *(volatile u8 *)0x04000245=0x82; break;
+ case VRAM_BANK_G: *(volatile u8 *)0x04000246=0x82; break;
  }
- func_02004810(data_0215cd60[0]);
+ func_02004810(data_0215cd60[VRAM_STATE_LCDC]);
 }
 
 extern u16 data_0215cd60[];
