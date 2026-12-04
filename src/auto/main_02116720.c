@@ -408,18 +408,11 @@ void *func_02116d7c(void *heap, u32 size, s32 alignment) {
 
 void *func_02116e30(void *heap, u32 size, s32 alignment)
 {
-  typedef struct Block
-  {
-    u16 signature;
-    u16 attribute;
-    u32 blockSize;
-    struct Block *prev;
-    struct Block *next;
-  } Block;
-  u8 *expHeap = ((u8 *) heap) + 0x24;
-  const BOOL allocFirst = ((u16) ((*((u16 *) (expHeap + 0x12))) & 1)) == 0;
-  Block *block = *((Block **) (expHeap + 4));
-  Block *found = NULL;
+  /* Find a fitting free block from the tail, then split it around the allocation. */
+  u8 *expHeap = ((u8 *) heap) + EXP_HEAP_COMMON_HEADER_SIZE;
+  const BOOL allocFirst = ((u16) ((*((u16 *) (expHeap + EXP_HEAP_ALLOCATION_MODE))) & EXP_HEAP_BEST_FIT)) == 0;
+  ExpHeapFreeBlock *block = *((ExpHeapFreeBlock **) (expHeap + EXP_HEAP_FREE_LIST_TAIL));
+  ExpHeapFreeBlock *found = NULL;
   u32 foundSize = 0xFFFFFFFF;
   void *foundMem = NULL;
   if (block != NULL)
@@ -429,14 +422,14 @@ void *func_02116e30(void *heap, u32 size, s32 alignment)
     do
     {
       int blockSize = block->blockSize;
-      void * const mem = (void *) (block + 1);
-      void * const aligned = (void *) (((blockSize + ((u32) mem)) - size) & alignment);
-      const s32 offset = (s32) (((u32) aligned) - ((u32) mem));
-      if ((offset >= 0) && (foundSize > blockSize))
+      void * const blockMem = (void *) (block + 1);
+      void * const alignedMem = (void *) (((blockSize + ((u32) blockMem)) - size) & alignment);
+      const s32 alignmentOffset = (s32) (((u32) alignedMem) - ((u32) blockMem));
+      if ((alignmentOffset >= 0) && (foundSize > blockSize))
       {
         found = block;
         foundSize = blockSize;
-        foundMem = aligned;
+        foundMem = alignedMem;
         if (allocFirst || (foundSize == size))
         {
           break;
