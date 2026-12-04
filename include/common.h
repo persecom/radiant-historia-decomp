@@ -6,6 +6,14 @@
 /* Fixed scratch size used when extracting decimal digits from an AI script token. */
 enum { BATTLE_BRAIN_TOKEN_BUFFER_SIZE = 32 };
 
+/* Conditions allowing touch-panel waits to service PXI without normal IRQ delivery. */
+enum TouchPanelWaitConstants {
+    TP_WAIT_POLL_IN_IRQ = 2, TP_WAIT_POLL_IRQ_DISABLED = 4,
+    TP_WAIT_POLL_IME_DISABLED = 8,
+    TP_WAIT_CPU_IRQ_MODE = 0x12, TP_WAIT_CPU_IRQ_DISABLED = 0x80,
+    TP_WAIT_IME_ADDRESS = 0x04000208
+};
+
 /* Operations on the battle controller's flag words at offsets 0x68 and 0x70. */
 enum BattleControllerFlagOperation {
     BATTLE_CONTROLLER_TEST_FLAGS_68 = 2,
