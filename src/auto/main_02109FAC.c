@@ -337,23 +337,24 @@ extern void *func_0210eb98(void *, s32);
 extern void *func_0210f3ec(void *, s32);
 extern s32 func_0210a4fc(void *, s32, s32);
 extern void func_0210f3ac(void *, void *, s32);
-void *func_0210a6d8(s32 arg0) {
-    void *r5 = func_0210f3ec(func_0210eb98(&data_02155bf0, arg0), 0);
-    if (r5 == NULL) {
-        r5 = ((void *(*)(void))func_0210a4cc)();
-        if (r5 == NULL) {
+/* Reuse a cached character texture proxy, loading and caching it on a miss. */
+void *func_0210a6d8(s32 resourceName) {
+    void *imageProxy = func_0210f3ec(func_0210eb98(&data_02155bf0, resourceName), 0);
+    if (imageProxy == NULL) {
+        imageProxy = ((void *(*)(void))func_0210a4cc)();
+        if (imageProxy == NULL) {
             return NULL;
         }
-        if (!func_0210a4fc(r5, arg0, 0)) {
-            if (r5 != NULL) {
-                func_0210c5dc(r5);
+        if (!func_0210a4fc(imageProxy, resourceName, 0)) {
+            if (imageProxy != NULL) {
+                func_0210c5dc(imageProxy);
             }
             return NULL;
         }
-        func_0210f3ac(func_0210eb98(&data_02155bf8, arg0), r5, 0);
-        *(s32 *)((u8 *)r5 + 0x30) = 1;
+        func_0210f3ac(func_0210eb98(&data_02155bf8, resourceName), imageProxy, 0);
+        *(s32 *)((u8 *)imageProxy + 0x30) = 1;
     }
-    return r5;
+    return imageProxy;
 }
 
 extern void *data_02156154;
