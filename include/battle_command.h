@@ -3,7 +3,8 @@
 
 /* Touch rectangles are stored as four words: x, y, width and height. */
 enum BattleTouchRectLayout {
-    BATTLE_GRID_TOUCH_COUNT = 9, BATTLE_TOUCH_RECT_WORDS = 4,
+    BATTLE_GRID_TOUCH_COUNT = 9, BATTLE_TOUCH_RECT_COUNT = 12,
+    BATTLE_TOUCH_RECT_WORDS = 4,
     BATTLE_TOUCH_RECT_X = 0, BATTLE_TOUCH_RECT_Y = 1,
     BATTLE_TOUCH_RECT_WIDTH = 2, BATTLE_TOUCH_RECT_HEIGHT = 3
 };
