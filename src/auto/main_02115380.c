@@ -76,28 +76,29 @@ extern void func_02113a9c(s32, u8);
 extern void func_02113abc(s32, u16);
 extern s32 func_02113ad4(s32, void *, void *);
 
-void func_02115380(void *arg0) {
-    void *node;
-    BOOL flag = FALSE;
-    node = func_02116970((u8 *)arg0 + 4, NULL);
-    while (node != NULL) {
-        void *sub = func_02116970(node, NULL);
-        while (sub != NULL) {
-            void (*cb)(void *, u32, u32, u32) = *(void (**)(void *, u32, u32, u32))((u8 *)sub + 0xc);
-            if (cb != NULL) {
-                cb((u8 *)sub + 0x20, *(u32 *)((u8 *)sub + 8), *(u32 *)((u8 *)sub + 0x10), *(u32 *)((u8 *)sub + 0x14));
-                flag = TRUE;
+/* Run all scoped allocation cleanup callbacks, reset the heap, and create a fresh group. */
+void func_02115380(void *heap) {
+    void *group;
+    BOOL ranCleanup = FALSE;
+    group = func_02116970((u8 *)heap + SCOPED_HEAP_GROUPS, NULL);
+    while (group != NULL) {
+        void *allocation = func_02116970(group, NULL);
+        while (allocation != NULL) {
+            void (*cleanup)(void *, u32, u32, u32) = *(void (**)(void *, u32, u32, u32))((u8 *)allocation + SCOPED_ALLOCATION_CLEANUP);
+            if (cleanup != NULL) {
+                cleanup((u8 *)allocation + SCOPED_ALLOCATION_PAYLOAD, *(u32 *)((u8 *)allocation + SCOPED_ALLOCATION_SIZE), *(u32 *)((u8 *)allocation + SCOPED_ALLOCATION_CLEANUP_ARG1), *(u32 *)((u8 *)allocation + SCOPED_ALLOCATION_CLEANUP_ARG2));
+                ranCleanup = TRUE;
             }
-            sub = func_02116970(node, sub);
+            allocation = func_02116970(group, allocation);
         }
-        linked_list_remove((u8 *)arg0 + 4, node);
-        node = func_02116970((u8 *)arg0 + 4, NULL);
+        linked_list_remove((u8 *)heap + SCOPED_HEAP_GROUPS, group);
+        group = func_02116970((u8 *)heap + SCOPED_HEAP_GROUPS, NULL);
     }
-    func_02117250(*(void **)arg0, 3);
-    if (flag) {
+    func_02117250(*(void **)heap, 3);
+    if (ranCleanup) {
         func_0211566c();
     }
-    func_02115630(arg0);
+    func_02115630(heap);
 }
 
 void *func_0211543c(void *arg0, u32 arg1, void *arg2, u32 arg3, u32 arg4) {
