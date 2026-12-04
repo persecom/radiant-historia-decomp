@@ -2806,6 +2806,19 @@ enum FieldPresentationLayout {
     FIELD_PRESENTATION_EXTRA_ANIMATION = 0x300
 };
 
+/* Sound-bank slots also form each wave archive's list of referencing banks. */
+typedef struct SoundBankWaveArchiveLink {
+    u8 *waveArchive;
+    u8 *next;
+} SoundBankWaveArchiveLink;
+typedef struct SoundBankWaveArchiveSlots {
+    u8 header[0x18];
+    SoundBankWaveArchiveLink links[4];
+} SoundBankWaveArchiveSlots;
+enum SoundBankWaveArchiveLayout {
+    SOUND_WAVE_ARCHIVE_BANK_LINKS = 0x18,
+    SOUND_BANK_WAVE_LINK_NEXT = 4, SOUND_BANK_WAVE_LINK_BYTES = 8
+};
 /* CSV fields are zero-terminated in place; cur points to the next field or row. */
 typedef struct CsvReader {
     u8 *buf;
