@@ -156,25 +156,26 @@ void func_0211164c(u8 *arg0) {
     }
 }
 
-s32 func_02111674(u8 *arg0) {
-    func_020c6d78(arg0);
-    if (*(void **)(arg0 + 0x30) == NULL) {
-        void *p = func_0210c594(8, data_02155c3c);
-        *(void **)(arg0 + 0x30) = p;
-        func_020c992c(p);
+/* Initialize the list's child containers, scroll widget, entry list and input flags. */
+s32 func_02111674(u8 *list) {
+    func_020c6d78(list);
+    if (*(void **)(list + UI_LIST_CHILDREN) == NULL) {
+        void *children = func_0210c594(UI_LIST_CHILD_CONTAINER_BYTES, data_02155c3c);
+        *(void **)(list + UI_LIST_CHILDREN) = children;
+        func_020c992c(children);
     }
-    if (*(void **)(arg0 + 0x6c) == NULL) {
-        void *p = func_020c641c(0x14);
-        *(void **)(arg0 + 0x6c) = p;
-        ((void (*)(void *))*(void **)p)(p);
+    if (*(void **)(list + UI_LIST_SCROLL_WIDGET) == NULL) {
+        void *scrollWidget = func_020c641c(UI_LIST_SCROLL_WIDGET_TYPE);
+        *(void **)(list + UI_LIST_SCROLL_WIDGET) = scrollWidget;
+        ((void (*)(void *))*(void **)scrollWidget)(scrollWidget);
     }
-    if (*(void **)(arg0 + 0x34) == NULL) {
-        void *p = func_0210c594(8, data_02155c3c);
-        *(void **)(arg0 + 0x34) = p;
-        func_020c992c(p);
+    if (*(void **)(list + UI_LIST_VISIBLE_ROWS) == NULL) {
+        void *visibleRows = func_0210c594(UI_LIST_CHILD_CONTAINER_BYTES, data_02155c3c);
+        *(void **)(list + UI_LIST_VISIBLE_ROWS) = visibleRows;
+        func_020c992c(visibleRows);
     }
-    arg0[0x72] = 0xb;
-    func_021167ac(arg0 + 0x38, 0xc);
+    list[UI_LIST_INPUT_FLAGS] = UI_LIST_DEFAULT_INPUT_FLAGS;
+    func_021167ac(list + UI_LIST_ENTRIES, UI_LIST_ENTRY_LINK_OFFSET);
     return 0;
 }
 
