@@ -336,24 +336,25 @@ void *func_020c2adc(u8 arg0) {
     return NULL;
 }
 
-void *func_020c2b20(u8 arg0) {
-    u8 *node = *(u8 **)(data_02160090 + 0x48);
-    u8 *best = NULL;
-    while (node != NULL) {
-        if (node[0] == arg0 && node[1] == 0xff) {
-            if (best == NULL) {
-                best = node;
-            } else if (*(s16 *)(node + 0x10) == *(s16 *)(best + 0x10)) {
-                if (*(s8 *)(node + 0x14) < *(s8 *)(best + 0x14)) {
-                    best = node;
+/* Pick an unassigned group action with highest score, breaking ties by lowest rank. */
+void *func_020c2b20(u8 groupId) {
+    u8 *action = *(u8 **)(data_02160090 + BATTLE_QUEUE_GROUP_LIST);
+    u8 *bestAction = NULL;
+    while (action != NULL) {
+        if (action[0] == groupId && action[BATTLE_GROUP_ACTION_ASSIGNMENT] == BATTLE_GROUP_ACTION_UNASSIGNED) {
+            if (bestAction == NULL) {
+                bestAction = action;
+            } else if (*(s16 *)(action + BATTLE_GROUP_ACTION_SCORE) == *(s16 *)(bestAction + BATTLE_GROUP_ACTION_SCORE)) {
+                if (*(s8 *)(action + BATTLE_GROUP_ACTION_TIE_RANK) < *(s8 *)(bestAction + BATTLE_GROUP_ACTION_TIE_RANK)) {
+                    bestAction = action;
                 }
-            } else if (*(s16 *)(node + 0x10) > *(s16 *)(best + 0x10)) {
-                best = node;
+            } else if (*(s16 *)(action + BATTLE_GROUP_ACTION_SCORE) > *(s16 *)(bestAction + BATTLE_GROUP_ACTION_SCORE)) {
+                bestAction = action;
             }
         }
-        node = *(u8 **)(node + 0x24);
+        action = *(u8 **)(action + BATTLE_GROUP_ACTION_NEXT);
     }
-    return best;
+    return bestAction;
 }
 
 void func_020c2b98(void) {
