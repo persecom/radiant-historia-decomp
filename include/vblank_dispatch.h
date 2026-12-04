@@ -43,6 +43,14 @@ enum CaptureSpriteLayout {
 };
 
 /* Scheduler initialization: list links follow the callback/priority/context words. */
+enum BattleFrameTasks {
+    BATTLE_FRAME_TASK_BYTES = 0x14,
+    BATTLE_FRAME_TASKS_BYTES = 0x3c,
+    BATTLE_ENTITY_UPDATE_PRIORITY = 0x3ed,
+    BATTLE_PART_SYNC_PRIORITY = 0x3fc,
+    BATTLE_POSITION_UPDATE_PRIORITY = 0x3e8
+};
+
 enum FrameSchedulerInit {
     FRAME_TASK_LINK_OFFSET = 0xc,
     FRAME_UPDATE_STEP = 0x10,
