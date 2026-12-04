@@ -192,26 +192,27 @@ void func_020ae530(void) {
     }
 }
 
-void func_020ae560(u8 *p) {
-u8 i;
-*(u32 *)(p+0x15c)=func_020a94b8(data_02150c78);
-*(u32 *)(p+0x164)=func_020a94b8(data_02150c80);
-*(u32 *)(p+0x160)=func_020a94b8(data_02150c88);
-*(u32 *)(p+0x168)=func_020a94b8(data_02150c90);
-for(i=0;i<5;i++){
-*(u32 *)(p+i*0x50+0x3ec)=func_020a8604(4,1);
-func_020a8810(*(u32 *)(p+i*0x50+0x3ec),22);
-func_020a9830(p+0x3f0+i*0x50,p+0x424+i*0x50,240,16,0,0);
-func_020a9610(p+0x424+i*0x50,*(u32 *)(p+0x15c),1,*(u32 *)(p+i*0x50+0x3ec),0,0);
+void func_020ae560(u8 *shop) {
+/* Load item and equipment messages and initialize the shop's name and description text rows. */
+u8 row;
+*(u32 *)(shop+SHOP_ITEM_NAME_RESOURCE)=func_020a94b8(data_02150c78);
+*(u32 *)(shop+SHOP_ITEM_EXTRA_RESOURCE)=func_020a94b8(data_02150c80);
+*(u32 *)(shop+SHOP_EQUIPMENT_NAME_RESOURCE)=func_020a94b8(data_02150c88);
+*(u32 *)(shop+SHOP_EQUIPMENT_EXTRA_RESOURCE)=func_020a94b8(data_02150c90);
+for(row=0;row<5;row++){
+*(u32 *)(shop+row*SHOP_ITEM_NAME_STRIDE+SHOP_ITEM_NAME_WIDGETS)=func_020a8604(4,1);
+func_020a8810(*(u32 *)(shop+row*SHOP_ITEM_NAME_STRIDE+SHOP_ITEM_NAME_WIDGETS),22);
+func_020a9830(shop+SHOP_ITEM_NAME_PRINTERS+row*SHOP_ITEM_NAME_STRIDE,shop+SHOP_ITEM_NAME_REQUESTS+row*SHOP_ITEM_NAME_STRIDE,240,16,0,0);
+func_020a9610(shop+SHOP_ITEM_NAME_REQUESTS+row*SHOP_ITEM_NAME_STRIDE,*(u32 *)(shop+SHOP_ITEM_NAME_RESOURCE),1,*(u32 *)(shop+row*SHOP_ITEM_NAME_STRIDE+SHOP_ITEM_NAME_WIDGETS),0,0);
 }
-*(u32 *)(p+0x57c)=func_020a84b8(4,1);
-func_020a8810(*(u32 *)(p+0x57c),22);
-func_020a9830(p+0x580,p+0x5b4,240,16,0,0);
-func_020a9610(p+0x5b4,*(u32 *)(p+0x15c),1,*(u32 *)(p+0x57c),0,0);
-*(u32 *)(p+0x5cc)=func_020a84b8(5,3);
-func_020a8810(*(u32 *)(p+0x5cc),30);
-func_020a9830(p+0x5d0,p+0x604,240,16,0,0);
-func_020a9610(p+0x604,*(u32 *)(p+0x168),1,*(u32 *)(p+0x5cc),0,0);
+*(u32 *)(shop+SHOP_SELECTED_NAME_WIDGET)=func_020a84b8(4,1);
+func_020a8810(*(u32 *)(shop+SHOP_SELECTED_NAME_WIDGET),22);
+func_020a9830(shop+SHOP_SELECTED_NAME_PRINTER,shop+SHOP_SELECTED_NAME_REQUEST,240,16,0,0);
+func_020a9610(shop+SHOP_SELECTED_NAME_REQUEST,*(u32 *)(shop+SHOP_ITEM_NAME_RESOURCE),1,*(u32 *)(shop+SHOP_SELECTED_NAME_WIDGET),0,0);
+*(u32 *)(shop+SHOP_EQUIPMENT_DESCRIPTION_WIDGET)=func_020a84b8(5,3);
+func_020a8810(*(u32 *)(shop+SHOP_EQUIPMENT_DESCRIPTION_WIDGET),30);
+func_020a9830(shop+SHOP_EQUIPMENT_DESCRIPTION_PRINTER,shop+SHOP_EQUIPMENT_DESCRIPTION_REQUEST,240,16,0,0);
+func_020a9610(shop+SHOP_EQUIPMENT_DESCRIPTION_REQUEST,*(u32 *)(shop+SHOP_EQUIPMENT_EXTRA_RESOURCE),1,*(u32 *)(shop+SHOP_EQUIPMENT_DESCRIPTION_WIDGET),0,0);
 }
 
 void func_020ae6e8(u8 *arg0) {
