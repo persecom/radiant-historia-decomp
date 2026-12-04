@@ -1770,6 +1770,13 @@ enum FieldMenuTextLayout {
     FIELD_MENU_TEXT_RIGHT = 1,
     FIELD_MENU_TEXT_CENTER = 2
 };
+/* Texture rotation keys store signed sine then cosine in one packed word. */
+typedef struct TextureRotationKey { s16 sine, cosine; } TextureRotationKey;
+enum TextureAnimationTrackFlags {
+    TEXTURE_TRACK_CONSTANT = 0x20000000,
+    TEXTURE_TRACK_RATE_MASK = 0xc0000000,
+    TEXTURE_TRACK_HALF_RATE = 0x40000000
+};
 /* Material-color animation offsets and packed geometry-command fields. */
 enum MaterialColorAnimationLayout {
     MATERIAL_ANM_FRAME = 0, MATERIAL_ANM_RESOURCE = 8,
