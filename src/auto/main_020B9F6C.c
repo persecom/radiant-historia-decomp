@@ -122,28 +122,23 @@ void func_020ba214(void) {
 }
 
 extern u16 data_0214391c[4];
+/* Apply the list panel's slide displacement to its text widgets. */
 void func_020ba2d0(void) {
-    struct {
-        s16 id;
-        s16 type;
-    } arr[2];
-    struct S {
-        u16 a[4];
-    };
-    u8 *p = data_021601ec;
-    u16 i;
+    UiSlideWidgetRule rules[2];
+    u8 *menu = data_021601ec;
+    u16 ruleIndex;
 
-    *(struct S *)arr = *(struct S *)data_0214391c;
+    *(UiSlideRulePairStorage *)rules = *(UiSlideRulePairStorage *)data_0214391c;
 
-    for (i = 0; i < 2; i++) {
-        s16 id = arr[i].id;
-        u8 *obj = ui_child_list_get(*(void **)(p + 0x4c), (u16)id);
-        if (arr[i].type == 0) {
-            ((void (*)(u8 *, s16))(*(void **)(obj + 0x10)))(obj, (*(s32 *)(p + 0x94) >> 12) + 0xa0);
-        } else if (arr[i].type == 1) {
-            ((void (*)(u8 *, s16))(*(void **)(obj + 0x10)))(obj, -(*(s32 *)(p + 0x94) >> 12));
-            if (id == 0xd) {
-                ((void (*)(u8 *, s16))(*(void **)(obj + 0x10)))(obj, -5 - (*(s32 *)(p + 0x94) >> 12));
+    for (ruleIndex = 0; ruleIndex < UI_SLIDE_RULE_PAIR_COUNT; ruleIndex++) {
+        s16 widgetId = rules[ruleIndex].widgetId;
+        u8 *widget = ui_child_list_get(*(void **)(menu + UI_SLIDE_LIST_WIDGETS), (u16)widgetId);
+        if (rules[ruleIndex].edge == UI_SLIDE_EDGE_BOTTOM) {
+            ((void (*)(u8 *, s16))(*(void **)(widget + 0x10)))(widget, (*(s32 *)(menu + UI_SLIDE_LIST_DISPLACEMENT) >> 12) + UI_SLIDE_SCREEN_HEIGHT);
+        } else if (rules[ruleIndex].edge == UI_SLIDE_EDGE_TOP) {
+            ((void (*)(u8 *, s16))(*(void **)(widget + 0x10)))(widget, -(*(s32 *)(menu + UI_SLIDE_LIST_DISPLACEMENT) >> 12));
+            if (widgetId == UI_SLIDE_TEXT_WIDGET) {
+                ((void (*)(u8 *, s16))(*(void **)(widget + 0x10)))(widget, -UI_SLIDE_TEXT_INSET - (*(s32 *)(menu + UI_SLIDE_LIST_DISPLACEMENT) >> 12));
             }
         }
     }
