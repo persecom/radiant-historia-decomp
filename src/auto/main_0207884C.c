@@ -226,22 +226,23 @@ s32 func_02078d8c(Obj_02078d8c *obj, s32 arg1) {
 }
 
 void func_02078e1c(void) {
-u8 i;
-for(i=0;i<8;i++) {
-u32 x=gLcgState[1]*gLcgState[0]+gLcgState[2];
-u16 r;
-gLcgState[0]=x;
-r=((x>>16)*8)>>16;
-if(r-4==0) {
-Vec3_02078d8c v=*(Vec3_02078d8c *)data_0216244c;
-u32 offset=random_02078e1c(0x180000);
-v.y=0;
-v.x+=offset-0xc0000;
-v.z+=random_02078e1c(0x200000)-0x100000;
-v.z-=0x10000;
-func_0206e8f0(0x77,&v,2);
-}
-}
+    /* Randomly spawn effect 0x77 at ground level around the reference position. */
+    u8 attempt;
+    for (attempt = 0; attempt < FIELD_AMBIENT_SPAWN_ATTEMPTS; attempt++) {
+        u32 randomValue = gLcgState[1] * gLcgState[0] + gLcgState[2];
+        u16 spawnRoll;
+        gLcgState[0] = randomValue;
+        spawnRoll = ((randomValue >> 16) * FIELD_AMBIENT_EFFECT_77_ROLL_RANGE) >> 16;
+        if (spawnRoll - FIELD_AMBIENT_EFFECT_77_SPAWN_ROLL == 0) {
+            Vec3_02078d8c position = *(Vec3_02078d8c *)data_0216244c;
+            u32 xOffset = random_02078e1c(0x180000);
+            position.y = 0;
+            position.x += xOffset - 0xc0000;
+            position.z += random_02078e1c(0x200000) - 0x100000;
+            position.z -= 0x10000;
+            func_0206e8f0(FIELD_AMBIENT_EFFECT_77_ID, &position, FIELD_AMBIENT_COPY_POSITION);
+        }
+    }
 }
 
 void func_02078f58(void) {
