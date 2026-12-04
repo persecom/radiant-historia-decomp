@@ -2572,6 +2572,14 @@ enum BattleStatusDisplayLayout {
 /* Timed status list nodes retain their successor while expiration removes them. */
 /* World map point CSV rows share the same layout with time-move map points. */
 /* Field ability consumes MP as the player travels and plays its shutdown effects when depleted. */
+/* Timed field-object scan state and the nodes linking its actors. */
+enum FieldObjectScanLayout {
+    FIELD_OBJECT_SCAN_STATE = 0x10, FIELD_OBJECT_SCAN_ACTIVE = 0,
+    FIELD_OBJECT_SCAN_TIMER = 2, FIELD_OBJECT_SCAN_HEAD = 4,
+    FIELD_OBJECT_SCAN_PERIOD = 450,
+    FIELD_OBJECT_NODE_ACTOR = 0x2c, FIELD_OBJECT_NODE_NEXT = 0x54,
+    FIELD_OBJECT_SCAN_RANGE = 32 << 12
+};
 enum FieldMpAbilityLayout {
     FIELD_MP_ABILITY_STATE = 0xc, FIELD_MP_ABILITY_TIMER = 2,
     FIELD_MP_ABILITY_PLAYER = 0x68, FIELD_MP_ABILITY_PULSE_PERIOD = 24,
