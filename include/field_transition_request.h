@@ -11,4 +11,13 @@ enum FieldTransitionRequestLayout {
     FIELD_REQUEST_NORMAL_ID = 2000,
     FIELD_REQUEST_SPECIAL_ID = 2001
 };
+/* Special requests select an opening variant and may defer its setup. */
+enum FieldOpeningRequestFlags {
+    FIELD_REQUEST_OPENING_FLAGS = 5,
+    FIELD_REQUEST_OPENING_VARIANT_1 = 0x10,
+    FIELD_REQUEST_OPENING_VARIANT_2 = 0x20,
+    FIELD_REQUEST_DEFER_OPENING = 0x40,
+    FIELD_REQUEST_RUNTIME_FLAGS = 0x15c
+};
+#define FIELD_REQUEST_SPECIAL_RUNTIME_FLAG 0x80000000U
 #endif
