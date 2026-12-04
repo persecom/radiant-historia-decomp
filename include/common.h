@@ -2,6 +2,18 @@
  * in new headers next to it. */
 #ifndef COMMON_H
 #define COMMON_H
+
+/* Priority-ordered power-management callback record. */
+typedef struct PMCallbackRecord {
+    void (*callback)(void *);
+    void *argument;
+    signed int priority;
+    struct PMCallbackRecord *next;
+} PMCallbackRecord;
+enum PMCallbackInsertOrder {
+    PM_CALLBACK_AFTER_EQUAL = 0,
+    PM_CALLBACK_BEFORE_EQUAL = 1
+};
 /* Deduplicated battle-result notification; skillMessageId zero denotes a level up. */
 typedef struct LevelUpNotification {
     unsigned char characterId;
