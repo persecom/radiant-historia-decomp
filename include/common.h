@@ -2,6 +2,16 @@
  * in new headers next to it. */
 #ifndef COMMON_H
 #define COMMON_H
+/* A rendered list row references an entry and selects normal/disabled frame pairs. */
+enum UiListRowLayout {
+    UI_LIST_ROW_CHILDREN = 0x30, UI_LIST_ROW_ENTRY_ID = 0x3a,
+    UI_LIST_ROW_SELECTED = 0x3c, UI_LIST_ROW_OWNER = 0x48,
+    UI_LIST_OWNER_STYLE = 0x30, UI_LIST_STYLE_SELECTED_FRAMES = 0x1a,
+    UI_LIST_STYLE_NORMAL_FRAMES = 0x1e,
+    UI_LIST_ENTRY_TEXT_ID = 2, UI_LIST_ENTRY_RESOURCE_INDEX = 4,
+    UI_LIST_ENTRY_FLAGS = 6, UI_LIST_ENTRY_DISABLED = 1,
+    UI_LIST_ROW_LABEL_ID = 0x4c
+};
 /* Texture SRT animation dictionaries contain five flag/value track pairs. */
 enum TextureSrtAnimationLayout {
     TEXTURE_SRT_DICT = 8,
