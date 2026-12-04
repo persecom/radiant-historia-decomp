@@ -183,19 +183,20 @@ done:
 return 0;
 }
 
-s32 func_020ab840(u8 *arg0) {
-u8 *q;
-s32 dir = 0;
-u8 *p = func_020b4044();
-q = func_020b3fd8();
-s32 type = func_020b3f14(*(u16 *)(p+4));
-if (data_021626a6 & 0x80) dir = 1;
-else if (data_021626a6 & 0x40) dir--;
+s32 func_020ab840(u8 *selectionResult) {
+/* Confirm or cancel equipment selection, or cycle the three accessory slots. */
+u8 *shopList;
+s32 slotDelta = 0;
+u8 *selectedItem = func_020b4044();
+shopList = func_020b3fd8();
+s32 itemType = func_020b3f14(*(u16 *)(selectedItem+4));
+if (data_021626a6 & 0x80) slotDelta = 1;
+else if (data_021626a6 & 0x40) slotDelta--;
 else if (data_021626a8 & 1) {
-*arg0 = 0;
-func_020220b0(func_020b39f4(func_020b3908(), (u8)*(s32 *)(q+0x2aa8)),1);
-if(type == 3) dir = (u8)(*(s32 *)(q+0x2aa8)-2);
-func_020b3be8(*(u16 *)(p+4),dir);
+*selectionResult = 0;
+func_020220b0(func_020b39f4(func_020b3908(), (u8)*(s32 *)(shopList+EQUIPMENT_MENU_SLOT)),1);
+if(itemType == 3) slotDelta = (u8)(*(s32 *)(shopList+EQUIPMENT_MENU_SLOT)-2);
+func_020b3be8(*(u16 *)(selectedItem+4),slotDelta);
 func_020b3924();
 func_0210d27c(0x4c);
 func_020ae50c(6);
@@ -203,17 +204,17 @@ func_020ade30(0x12);
 func_020aea84();
 return 2;
 } else if (data_021626a8 & 2) {
-*arg0=0;
-func_020220b0(*(u16 *)(p+4),1);
+*selectionResult=0;
+func_020220b0(*(u16 *)(selectedItem+4),1);
 func_020ae50c(6);
 func_020ade30(2);
 func_020aea84();
 func_0210d27c(5);
 return 2;
 }
-if(dir != 0 && type == 3) {
-func_020aaf88((s32 *)(q+0x2aa8),dir,2,5,1);
-func_020b3be8(*(u16 *)(func_020b4044()+4),(u8)(*(s32 *)(q+0x2aa8)-2));
+if(slotDelta != 0 && itemType == 3) {
+func_020aaf88((s32 *)(shopList+EQUIPMENT_MENU_SLOT),slotDelta,2,5,1);
+func_020b3be8(*(u16 *)(func_020b4044()+4),(u8)(*(s32 *)(shopList+EQUIPMENT_MENU_SLOT)-2));
 *(s32 *)func_020b442c()=-1;
 func_0210d27c(2);
 }
