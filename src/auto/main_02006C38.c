@@ -52,41 +52,42 @@ extern u32 func_020070fc(s32);
 extern void func_020071b4(s32, u32);
 extern void func_020075d4(s32, u32, s32);
 void func_02006d34(u8 *, u8 *);
-void func_02006c38(u8 *arg0, u32 arg1) {
-    u32 cookie = func_02008128();
-    u32 flag = 0;
-    u32 list = data_0215ce00[1];
-    if (arg1 != 0 && arg1 != (*(volatile u32 *)(arg0 + 0xc) & 0xff000000)) {
-        func_0200813c(cookie);
+/* Release one lock count and wake waiters when the object becomes unlocked. */
+void func_02006c38(u8 *lock, u32 requiredKind) {
+    u32 interruptState = func_02008128();
+    u32 released = 0;
+    u32 currentThread = data_0215ce00[1];
+    if (requiredKind != 0 && requiredKind != (*(volatile u32 *)(lock + OS_COUNTED_LOCK_STATE) & OS_COUNTED_LOCK_KIND_MASK)) {
+        func_0200813c(interruptState);
         return;
     }
-    switch (*(u32 *)(arg0 + 0xc) & 0xff000000) {
-    case 0x10000000:
-    case 0x30000000:
-        if (*(u32 *)(arg0 + 8) == list) {
-            *(u32 *)(arg0 + 0xc) = (*(u32 *)(arg0 + 0xc) & 0xff000000) | ((*(volatile u32 *)(arg0 + 0xc) - 1) & ~0xff000000u);
-            if ((*(u32 *)(arg0 + 0xc) & ~0xff000000u) == 0) {
-                flag = 1;
+    switch (*(u32 *)(lock + OS_COUNTED_LOCK_STATE) & OS_COUNTED_LOCK_KIND_MASK) {
+    case OS_COUNTED_LOCK_KIND_1:
+    case OS_COUNTED_LOCK_KIND_3:
+        if (*(u32 *)(lock + OS_COUNTED_LOCK_OWNER) == currentThread) {
+            *(u32 *)(lock + OS_COUNTED_LOCK_STATE) = (*(u32 *)(lock + OS_COUNTED_LOCK_STATE) & OS_COUNTED_LOCK_KIND_MASK) | ((*(volatile u32 *)(lock + OS_COUNTED_LOCK_STATE) - 1) & ~OS_COUNTED_LOCK_KIND_MASK);
+            if ((*(u32 *)(lock + OS_COUNTED_LOCK_STATE) & ~OS_COUNTED_LOCK_KIND_MASK) == 0) {
+                released = 1;
             }
         }
         break;
-    case 0x20000000:
-        *(u32 *)(arg0 + 0xc) = (*(u32 *)(arg0 + 0xc) & 0xff000000) | ((*(u32 *)(arg0 + 0xc) - 1) & ~0xff000000u);
-        if ((*(u32 *)(arg0 + 0xc) & ~0xff000000u) == 0) {
-            flag = 1;
+    case OS_COUNTED_LOCK_KIND_2:
+        *(u32 *)(lock + OS_COUNTED_LOCK_STATE) = (*(u32 *)(lock + OS_COUNTED_LOCK_STATE) & OS_COUNTED_LOCK_KIND_MASK) | ((*(u32 *)(lock + OS_COUNTED_LOCK_STATE) - 1) & ~OS_COUNTED_LOCK_KIND_MASK);
+        if ((*(u32 *)(lock + OS_COUNTED_LOCK_STATE) & ~OS_COUNTED_LOCK_KIND_MASK) == 0) {
+            released = 1;
         }
         break;
     default:
-        func_0200813c(cookie);
+        func_0200813c(interruptState);
         return;
     }
-    if (flag != 0) {
-        func_02006d34((u8 *)list, arg0);
-        *(u32 *)(arg0 + 8) = 0;
-        *(u32 *)(arg0 + 0xc) &= ~0xff000000u;
-        func_02006560(arg0, *(u32 *)(arg0 + 0xc));
+    if (released != 0) {
+        func_02006d34((u8 *)currentThread, lock);
+        *(u32 *)(lock + OS_COUNTED_LOCK_OWNER) = 0;
+        *(u32 *)(lock + OS_COUNTED_LOCK_STATE) &= ~OS_COUNTED_LOCK_KIND_MASK;
+        func_02006560(lock, *(u32 *)(lock + OS_COUNTED_LOCK_STATE));
     }
-    func_0200813c(cookie);
+    func_0200813c(interruptState);
 }
 
 void func_02006d10(u8 *arg0, u8 *arg1) {
