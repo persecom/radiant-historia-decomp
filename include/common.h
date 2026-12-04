@@ -2639,6 +2639,13 @@ enum BattleFallState {
     BATTLE_FALL_RESET = 5, BATTLE_FALL_RESET_WAIT = 6,
     BATTLE_FALL_START = 7
 };
+/* Defeated actors retain their unit record but stop participating in battle. */
+enum BattleDefeatCleanup {
+    BATTLE_DEFEAT_ANIMATION = 6,
+    BATTLE_DEFEAT_ACTION_FLAGS = 0x18,
+    BATTLE_DEFEAT_ACTION_ACTIVE = 2
+};
+
 enum BattleActorLayout {
     BATTLE_ACTOR_FLAGS = 0x80,
     BATTLE_ACTOR_UNIT_ID = 0x8c,
