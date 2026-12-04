@@ -649,34 +649,35 @@ s32 func_02133cac(u8 *arg0) {
     return 0;
 }
 
-s32 func_02133cd8(u8 *arg0, s32 arg1) {
-    if (arg0 == NULL) {
+/* Dispatch memory-file queries, returning -1 for unsupported query codes. */
+s32 func_02133cd8(u8 *fileHandle, s32 query) {
+    if (fileHandle == NULL) {
         return 0;
     }
-    switch (arg1) {
-        case 0x12c:
-            return *(s32 *)(arg0 + 8);
-        case 0x12d:
+    switch (query) {
+        case HEX_FILE_QUERY_300:
+            return *(s32 *)(fileHandle + HEX_FILE_BYTE_SIZE);
+        case HEX_FILE_QUERY_301:
             return 0;
-        case 0x12e:
-            return *(s32 *)(arg0 + 8);
-        case 0xc8:
+        case HEX_FILE_QUERY_302:
+            return *(s32 *)(fileHandle + HEX_FILE_BYTE_SIZE);
+        case HEX_FILE_QUERY_200:
             return 0;
-        case 0xc9:
-            return func_02133cac(arg0);
-        case 0xca:
+        case HEX_FILE_QUERY_201:
+            return func_02133cac(fileHandle);
+        case HEX_FILE_QUERY_202:
             return 0;
-        case 0xcb:
-            return func_02133814(arg0);
-        case 0xcc:
+        case HEX_FILE_QUERY_203:
+            return func_02133814(fileHandle);
+        case HEX_FILE_QUERY_204:
             return 0;
-        case 0xcd:
-            return func_02133814(arg0);
-        case 0x12b:
+        case HEX_FILE_QUERY_205:
+            return func_02133814(fileHandle);
+        case HEX_FILE_QUERY_299:
             return 0;
-        case 0x258:
+        case HEX_FILE_QUERY_600:
             return 1;
-        case 0x190:
+        case HEX_FILE_QUERY_400:
             return 0;
         default:
             return -1;
