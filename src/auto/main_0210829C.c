@@ -1,5 +1,6 @@
 /* 38 functions from 0x021078D0 to 0x021088CC (main), found by ds-decomp. */
 #include "common.h"
+#include "sprite_draw.h"
 typedef struct { s32 x, y, z; } Vec_02108258;
 extern void func_02002274(void *, void *);
 static inline void setvec_02108258(Vec_02108258 *v, Vec_02108258 *w, s32 z, s32 x) { v->x=x; v->z=z; func_02002274(v,w); }
@@ -271,35 +272,36 @@ extern void func_0211a128(void);
 extern void func_02119e4c(void);
 extern void func_02119110(void *,u32);
 extern void func_0211ada0(void);
-void func_021086f8(u8 *p) {
-void *resource;
-s32 flip=0,mode=2;
-u8 alpha;
-s32 scale;
-switch(*(u32 *)(p+0x78)) {
-case 0: resource=data_021612c8; break;
-case 1: resource=data_02161230; break;
-case 2: resource=data_02161198; break;
+/* Draw a visible sprite with alpha, translation, rotation and optional horizontal flip. */
+void func_021086f8(u8 *sprite) {
+    void *renderer;
+    s32 restoreFlipCallback=0,cullMode=2;
+    u8 alpha;
+    s32 scaleX;
+    switch(*(u32 *)(sprite+SPRITE_DRAW_RENDERER_INDEX)) {
+    case 0: renderer=data_021612c8; break;
+    case 1: renderer=data_02161230; break;
+    case 2: renderer=data_02161198; break;
 }
-alpha=p[0x71];
-if(!((RenderFlags *)(p+0x70))->visible || !alpha) return;
-scale=0x1000;
-if(((RenderFlags *)(p+0x70))->flip) {
-scale*=-1; mode=3; flip=1;
-func_0211ad90(func_02107aec);
+    alpha=sprite[SPRITE_DRAW_ALPHA];
+    if(!((RenderFlags *)(sprite+SPRITE_DRAW_FLAGS))->visible || !alpha) return;
+    scaleX=SPRITE_DRAW_UNIT_SCALE;
+    if(((RenderFlags *)(sprite+SPRITE_DRAW_FLAGS))->flip) {
+    scaleX*=-1; cullMode=3; restoreFlipCallback=1;
+    func_0211ad90(func_02107aec);
 }
-*(volatile u32 *)0x40004a4=(alpha<<16)|(mode<<6);
-func_0211a4d4(resource,*(void **)(*(u8 **)(p+0x58)+0x10),*(void **)(*(u8 **)(p+0x58)+0x14));
-func_02119da4(resource);
-func_02119f1c();
-func_0211a178(*(s32 *)(p+0x64),*(s32 *)(p+0x68),*(s32 *)(p+0x6c));
-func_0211a3ac(FX_SinIdx(*(u16 *)(p+0x5e)),FX_CosIdx(*(u16 *)(p+0x5e)));
-func_0211a26c(scale,0x1000,0x1000);
-func_02119eb8(p);
-func_0211a128();
-func_02119e4c();
-func_02119110(p,*(u32 *)(p+0x60)<<data_02162834[0]);
-if(flip) func_0211ada0();
+    REG_G3_POLYGON_ATTR=(alpha<<16)|(cullMode<<6);
+    func_0211a4d4(renderer,*(void **)(*(u8 **)(sprite+SPRITE_DRAW_RESOURCE)+0x10),*(void **)(*(u8 **)(sprite+SPRITE_DRAW_RESOURCE)+0x14));
+    func_02119da4(renderer);
+    func_02119f1c();
+    func_0211a178(*(s32 *)(sprite+SPRITE_DRAW_X),*(s32 *)(sprite+SPRITE_DRAW_Y),*(s32 *)(sprite+SPRITE_DRAW_Z));
+    func_0211a3ac(FX_SinIdx(*(u16 *)(sprite+SPRITE_DRAW_ANGLE)),FX_CosIdx(*(u16 *)(sprite+SPRITE_DRAW_ANGLE)));
+    func_0211a26c(scaleX,SPRITE_DRAW_UNIT_SCALE,SPRITE_DRAW_UNIT_SCALE);
+    func_02119eb8(sprite);
+    func_0211a128();
+    func_02119e4c();
+    func_02119110(sprite,*(u32 *)(sprite+SPRITE_DRAW_FIELD_60)<<data_02162834[0]);
+    if(restoreFlipCallback) func_0211ada0();
 }
 
 void *func_02108844(void) {
