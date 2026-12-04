@@ -232,16 +232,17 @@ void func_0211b4b8(s32 backgroundId, s32 screenResource) {
     func_0211b9e8(destination, resource, 0, 0, 0, 0, backgroundWidth, backgroundHeight, copyWidth, copyHeight);
 }
 
-void func_0211b584(s32 arg0, s32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5, u32 arg6) {
-    switch (arg1) {
-        case 0:
-            func_0211b274(arg0, arg2, arg3, arg4, arg5, arg6);
+void func_0211b584(s32 background, s32 mapFormat, u32 colorMode, u32 width, u32 height, u32 screenBase, u32 characterBase) {
+    /* Configure a background for the screen-map format and dimensions. */
+    switch (mapFormat) {
+        case SCREEN_BLIT_TEXT_16:
+            func_0211b274(background, colorMode, width, height, screenBase, characterBase);
             break;
-        case 1:
-            func_0211b2b4(arg0, arg3, arg4, arg5, arg6);
+        case SCREEN_BLIT_AFFINE_8:
+            func_0211b2b4(background, width, height, screenBase, characterBase);
             break;
-        case 2:
-            func_0211b2f4(arg0, arg3, arg4, arg5, arg6);
+        case SCREEN_BLIT_AFFINE_16:
+            func_0211b2f4(background, width, height, screenBase, characterBase);
             break;
     }
 }
