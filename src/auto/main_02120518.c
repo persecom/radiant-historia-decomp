@@ -434,22 +434,23 @@ u8 *func_02121068(u8 *arg0, u32 arg1) {
     return NULL;
 }
 
-void *func_02121090(u8 *arg0, u16 arg1, u16 arg2) {
-    u8 *p = func_02121104(arg0, arg1);
-    s16 scale = *(s16 *)(p + 4);
-    u16 n = *(u16 *)(p + 6);
-    u8 *arr = arg0 + n;
-    u32 v = (u32)(scale * (s32)arg2) >> 12;
-    u16 count;
+/* Find the texture-pattern key at or before the requested frame using a scaled starting index. */
+void *func_02121090(u8 *resource, u16 trackIndex, u16 frame) {
+    u8 *track = func_02121104(resource, trackIndex);
+    s16 indexScale = *(s16 *)(track + 4);
+    u16 keysOffset = *(u16 *)(track + 6);
+    u8 *keys = resource + keysOffset;
+    u32 keyIndex = (u32)(indexScale * (s32)frame) >> 12;
+    u16 keyCount;
 
-    while (v != 0 && *(u16 *)(arr + v * 4) >= arg2) {
-        v--;
+    while (keyIndex != 0 && *(u16 *)(keys + keyIndex * 4) >= frame) {
+        keyIndex--;
     }
-    count = *(u16 *)(p + 0);
-    while (v + 1 < count && *(u16 *)(arr + v * 4 + 4) <= arg2) {
-        v++;
+    keyCount = *(u16 *)(track + 0);
+    while (keyIndex + 1 < keyCount && *(u16 *)(keys + keyIndex * 4 + 4) <= frame) {
+        keyIndex++;
     }
-    return arr + v * 4;
+    return keys + keyIndex * 4;
 }
 
 u8 *func_02121104(u8 *arg0, u32 arg1) {
