@@ -1,5 +1,6 @@
 /* 52 functions from 0x02008BF4 to 0x02009B24 (main), found by ds-decomp. */
 #include "common.h"
+#include "sound_command_pool.h"
 extern u8 data_0215d480[];
 extern u8 data_0215e480[];
 extern u32 data_0215ec68[];
@@ -625,35 +626,36 @@ s32 func_02009880(void) {
 #pragma push
 #pragma optimization_level 2
 #pragma scheduling on
+/* Initialize the sound command free list and queue its shared-work setup command. */
 void func_02009894(void) {
-    s32 i;
-    u32 *p;
-    volatile u32 *s;
+    s32 commandIndex;
+    u32 *command;
+    volatile u32 *queueState;
     func_02009e60();
-    data_0215d1b8[0] = (u32)data_0215d480;
-    for (i = 0; i < 255; i++) {
-        *(u32 *)(data_0215d480 + i * 24) = (u32)(data_0215d480 + (i + 1) * 24);
+    data_0215d1b8[SOUND_COMMAND_FREE_HEAD] = (u32)data_0215d480;
+    for (commandIndex = 0; commandIndex < SOUND_COMMAND_POOL_LAST; commandIndex++) {
+        *(u32 *)(data_0215d480 + commandIndex * SOUND_COMMAND_RECORD_BYTES) = (u32)(data_0215d480 + (commandIndex + 1) * SOUND_COMMAND_RECORD_BYTES);
     }
-    *(volatile u32 *)(data_0215e480 + 0x7e8) = 0;
-    ((volatile u32 *)data_0215d1b8)[4] = (u32)data_0215ec68;
-    s = (volatile u32 *)data_0215d1b8;
-    s[2] = 0;
-    s[3] = 0;
-    s[7] = 0;
-    s[5] = 0;
-    s[6] = 0;
-    s[8] = 1;
-    s[1] = 0;
+    *(volatile u32 *)(data_0215e480 + SOUND_COMMAND_LAST_LINK_OFFSET) = 0;
+    ((volatile u32 *)data_0215d1b8)[SOUND_COMMAND_FREE_TAIL] = (u32)data_0215ec68;
+    queueState = (volatile u32 *)data_0215d1b8;
+    queueState[SOUND_COMMAND_PENDING_HEAD] = 0;
+    queueState[SOUND_COMMAND_PENDING_TAIL] = 0;
+    queueState[SOUND_COMMAND_IN_FLIGHT] = 0;
+    queueState[SOUND_COMMAND_RECLAIM_INDEX] = 0;
+    queueState[SOUND_COMMAND_SEND_INDEX] = 0;
+    queueState[SOUND_COMMAND_NEXT_TAG] = 1;
+    queueState[SOUND_COMMAND_COMPLETED_COUNT] = 0;
     data_0215ece0 = (u32)data_0215d200;
     func_0200a08c();
-    p = (u32 *)func_02009a64(1);
-    if (!p) {
+    command = (u32 *)func_02009a64(SOUND_COMMAND_BLOCK);
+    if (!command) {
         return;
     }
-    p[1] = 0x1d;
-    p[2] = data_0215ece0;
-    func_02009aec(p);
-    func_02009b24(1);
+    command[1] = SOUND_COMMAND_SET_SHARED_WORK;
+    command[2] = data_0215ece0;
+    func_02009aec(command);
+    func_02009b24(SOUND_COMMAND_BLOCK);
 }
 #pragma pop
 extern void *data_0215d1dc[];
