@@ -3,6 +3,10 @@
 #include "common.h"
 typedef struct { u16 x, y; } FieldSaveHalfwordPair;
 typedef FieldSaveHalfwordPair BDPair;
+/* Field-state bit indices select a 32-bit word and a signed remainder bit position. */
+enum FieldStateBitLayout {
+    FIELD_STATE_WORD_SHIFT = 5, FIELD_STATE_BITS_PER_WORD = 32
+};
 /* Runtime field state is copied back into the persistent configuration. */
 enum FieldSaveSnapshotConstants {
     FIELD_SAVE_WORD_COUNT = 90, FIELD_SAVE_GROUP_COUNT = 3,
