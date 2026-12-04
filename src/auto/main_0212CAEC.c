@@ -233,26 +233,27 @@ void func_0212d21c(u8 *arg0) {
 }
 
 extern void func_02013878(void *, s32, s32);
-void func_0212d288(void *arg0) {
-Unk0212D3B4 *p=arg0;
-s32 buf[2], n=p->unkA8*2, i, half; long count;
-for(i=0;i<p->count;i++){
-void *obj=p->objs[i];
-(*(void (**)(void *,s32,s32,void *))(*(u8 **)obj+0x18))(obj,0,0x7fffffff,buf);
-n=n<buf[1]?n:buf[1];
-obj=p->objs[i];
-(*(void (**)(void *,s32,void *))(*(u8 **)obj+0x1c))(obj,0,buf);
+/* Append silence equally to each output channel, limited by the smallest free chunk. */
+void func_0212d288(void *streamArg) {
+AdxOutputBufferState *stream=streamArg;
+s32 chunk[2], availableBytes=stream->unkA8*2, channelIndex, sampleCount; long byteCount;
+for(channelIndex=0;channelIndex<stream->count;channelIndex++){
+void *outputBuffer=stream->objs[channelIndex];
+(*(void (**)(void *,s32,s32,void *))(*(u8 **)outputBuffer+0x18))(outputBuffer,0,0x7fffffff,chunk);
+availableBytes=availableBytes<chunk[1]?availableBytes:chunk[1];
+outputBuffer=stream->objs[channelIndex];
+(*(void (**)(void *,s32,void *))(*(u8 **)outputBuffer+0x1c))(outputBuffer,0,chunk);
 }
-half=n/2; count=half*2;
-if(count<=0)return;
-for(i=0;i<p->count;i++){
-void *obj=p->objs[i];
-(*(void (**)(void *,s32,s32,void *))(*(u8 **)obj+0x18))(obj,0,count,buf);
-func_02013878((void *)buf[0],0,count);
-obj=p->objs[i];
-(*(void (**)(void *,s32,void *))(*(u8 **)obj+0x20))(obj,1,buf);
+sampleCount=availableBytes/2; byteCount=sampleCount*2;
+if(byteCount<=0)return;
+for(channelIndex=0;channelIndex<stream->count;channelIndex++){
+void *outputBuffer=stream->objs[channelIndex];
+(*(void (**)(void *,s32,s32,void *))(*(u8 **)outputBuffer+0x18))(outputBuffer,0,byteCount,chunk);
+func_02013878((void *)chunk[0],0,byteCount);
+outputBuffer=stream->objs[channelIndex];
+(*(void (**)(void *,s32,void *))(*(u8 **)outputBuffer+0x20))(outputBuffer,1,chunk);
 }
-p->unkA8-=half;
+stream->unkA8-=sampleCount;
 }
 
 static void func_0212d3b4(void *arg) {
