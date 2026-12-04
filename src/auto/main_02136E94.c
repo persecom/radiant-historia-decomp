@@ -92,25 +92,26 @@ void func_02136f60(u32 arg0, u32 arg1, u32 arg2) {
     func_021369b4();
 }
 
-void func_02136f8c(u32 arg0, u32 arg1, u32 arg2) {
-    u8 *p0 = (u8 *)arg0;
-    s32 *p2 = (s32 *)arg2;
-    if (p0 == NULL) {
+/* Validate a completed stream chunk and clear it with an error callback for unsupported modes. */
+void func_02136f8c(u32 bufferAddress, u32 mode, u32 chunkAddress) {
+    u8 *buffer = (u8 *)bufferAddress;
+    s32 *chunk = (s32 *)chunkAddress;
+    if (buffer == NULL) {
         func_021369e0(data_0215c0e4, data_0215c0f0);
         return;
     }
-    if (*(u32 *)(p0 + 4) == 0) {
+    if (*(u32 *)(buffer + STREAM_CHUNK_VALID) == 0) {
         func_021369e0(data_0215c10c, data_0215c118);
         return;
     }
-    if (p2[1] <= 0) {
+    if (chunk[1] <= 0) {
         return;
     }
-    if (p2[0] != 0 && arg1 != 0 && arg1 != 1) {
-        p2[1] = 0;
-        p2[0] = 0;
-        if (*(u32 *)(p0 + 0x1c) != 0) {
-            ((void (*)(u32, s32))(*(u32 *)(p0 + 0x1c)))(*(u32 *)(p0 + 0x20), -3);
+    if (chunk[0] != 0 && mode != 0 && mode != 1) {
+        chunk[1] = 0;
+        chunk[0] = 0;
+        if (*(u32 *)(buffer + STREAM_CHUNK_ERROR_CALLBACK) != 0) {
+            ((void (*)(u32, s32))(*(u32 *)(buffer + STREAM_CHUNK_ERROR_CALLBACK)))(*(u32 *)(buffer + STREAM_CHUNK_ERROR_CONTEXT), STREAM_CHUNK_INVALID_MODE);
         }
     }
 }
