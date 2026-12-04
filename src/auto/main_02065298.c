@@ -191,7 +191,7 @@ u16 func_02065884(u8 *arg0, s32 arg1) {
 extern char data_021466ac[];
 /* Read the category field for the requested user trick ID and variant. */
 u16 func_02065958(u8 *trickId, s32 variant) {
-    char csvPath[0x40];
+    char csvPath[BATTLE_TRICK_CSV_PATH_BYTES];
     void *csv;
     s32 fieldIndex;
     s32 category;
