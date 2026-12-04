@@ -320,32 +320,32 @@ void func_0210ebd4(void) {
     }
 }
 
-void *func_0210ec9c(const char *arg0, s32 arg1, s32 arg2) {
-    const char *name = arg0;
-    u16 id;
-    u8 *node;
-
+/* Find a named VRAM allocation, optionally filtering by allocation ordinal and kind. */
+void *func_0210ec9c(const char *requestedName, s32 ordinal, s32 kind) {
+    const char *name = requestedName;
+    u16 nameChecksum;
+    u8 *allocation;
     if (*(s8 *)data_02162a80 != 0) {
         name = data_02162a80;
     }
-    id = func_0210c060((void *)name, func_02012348(name));
-    node = NULL;
+    nameChecksum = func_0210c060((void *)name, func_02012348(name));
+    allocation = NULL;
     goto advance;
 body:
-    if (*(u16 *)(node + 0x18) == id) {
-        if (arg2 == 2 || ((arg1 == 0 || *(u16 *)(node + 0x16) == arg1) && *(u8 *)(node + 0xc) == arg2)) {
-            if (func_020123f0(node + 0x1a, (const u8 *)name) == 0) {
-                return node;
+    if (*(u16 *)(allocation + NAMED_VRAM_NAME_CHECKSUM) == nameChecksum) {
+        if (kind == NAMED_VRAM_ANY_KIND || ((ordinal == 0 || *(u16 *)(allocation + NAMED_VRAM_ORDINAL) == ordinal) && *(u8 *)(allocation + NAMED_VRAM_KIND) == kind)) {
+            if (func_020123f0(allocation + NAMED_VRAM_NAME, (const u8 *)name) == 0) {
+                return allocation;
             }
         }
     }
 advance:
-    if (node == NULL) {
-        node = *(u8 **)((u8 *)data_02162a54 + 0x20);
+    if (allocation == NULL) {
+        allocation = *(u8 **)((u8 *)data_02162a54 + NAMED_VRAM_LIST_HEAD);
     } else {
-        node = *(u8 **)((u8 *)node + *(u16 *)((u8 *)data_02162a54 + 0x2a) + 4);
+        allocation = *(u8 **)((u8 *)allocation + *(u16 *)((u8 *)data_02162a54 + NAMED_VRAM_LIST_LINK_OFFSET) + 4);
     }
-    if (node != NULL) {
+    if (allocation != NULL) {
         goto body;
     }
     return NULL;
