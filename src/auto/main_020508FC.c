@@ -170,42 +170,37 @@ static inline void Step_020510e8(s32 *p,s32 dx,s32 dz) {
 s32 z=p[5]+dz; s32 y=p[1]; s32 x=p[3]+dx;
 p[57]=y;p[58]=z;p[56]=x;
 }
-BOOL func_0205103c(u8 *arg0)
+/* Restore the actor's previous horizontal position when it enters a blocking terrain cell. */
+BOOL func_0205103c(u8 *actor)
 {
-  u8 *p = data_02160aec;
-  u8 type;
-  if (p == NULL)
+  u8 *terrain = data_02160aec;
+  u8 cellType;
+  if (terrain == NULL)
   {
     return FALSE;
   }
-  if ((*((u32 *) (arg0 + 0xac))) & 0x1000000)
+  if ((*((u32 *) (actor + 0xac))) & 0x1000000)
   {
     return FALSE;
   }
-  type = *((p + 0xbc8) + (((((*((s32 *) (arg0 + 8))) / 0x10000) * (*((s16 *) (p + 0x58d36)))) + ((*((s32 *) arg0)) / 0x10000)) * 0xc));
-  switch (type)
+  cellType = *((terrain + FIELD_TERRAIN_CELLS) + (((((*((s32 *) (actor + 8))) / 0x10000) * (*((s16 *) (terrain + FIELD_TERRAIN_ROW_STRIDE)))) + ((*((s32 *) actor)) / 0x10000)) * FIELD_TERRAIN_CELL_SIZE));
+  switch (cellType)
   {
     case 1:
-
     case 6:
-
     case 7:
-
     case 26:
     {
-      u32 a = *((u32 *) (arg0 + 0xc));
-      u32 b = *((u32 *) (arg0 + 0x14));
-      *((u32 *) (arg0 + 0)) = a;
-      *((u32 *) (arg0 + 0)) = a;
-      *((u32 *) (arg0 + 8)) = b;
+      u32 previousX = *((u32 *) (actor + 0xc));
+      u32 previousZ = *((u32 *) (actor + 0x14));
+      *((u32 *) (actor + 0)) = previousX;
+      *((u32 *) (actor + 0)) = previousX;
+      *((u32 *) (actor + 8)) = previousZ;
       return TRUE;
     }
-
     default:
       return FALSE;
-
   }
-
 }
 
 extern s32 func_020ef4c8(void *);
