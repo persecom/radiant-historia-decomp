@@ -3,6 +3,7 @@
 /* Byte offsets in a battle text panel and its owning manager. */
 enum BattleUiTextPanelLayout {
     BATTLE_TEXT_PANEL_TABLE = 0x60,
+    BATTLE_TEXT_SEARCH_HELP_PANEL = 0x94,
     BATTLE_TEXT_PANEL_RESOURCE = 0,
     BATTLE_TEXT_PANEL_WINDOW = 4,
     BATTLE_TEXT_PANEL_PRINTER = 0xc,
