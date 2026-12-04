@@ -189,15 +189,16 @@ u8 *func_020c2584(u8 *actor, u32 suppressSpeedJitter) {
 }
 
 void func_020c2694(void) {
-    u8 *node = *(u8 **)(data_02160a6c + 0xac);
-    while (node != NULL) {
-        ((s8 *)data_02160090)[0x7d]++;
-        node = *(u8 **)(node + 0x16c);
+    u8 *actor = *(u8 **)(data_02160a6c + BATTLE_SCENE_ACTORS_AC);
+    /* Add both battle actor lists to the existing actor count. */
+    while (actor != NULL) {
+        ((s8 *)data_02160090)[BATTLE_ACTOR_COUNT]++;
+        actor = *(u8 **)(actor + BATTLE_ACTOR_NEXT_AC);
     }
-    node = *(u8 **)(data_02160a6c + 0xb8);
-    while (node != NULL) {
-        ((s8 *)data_02160090)[0x7d]++;
-        node = *(u8 **)(node + 0x174);
+    actor = *(u8 **)(data_02160a6c + BATTLE_SCENE_ACTORS_B8);
+    while (actor != NULL) {
+        ((s8 *)data_02160090)[BATTLE_ACTOR_COUNT]++;
+        actor = *(u8 **)(actor + BATTLE_ACTOR_NEXT_B8);
     }
 }
 
