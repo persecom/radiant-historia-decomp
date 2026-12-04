@@ -1,6 +1,7 @@
 /* 31 functions from 0x020AA464 to 0x020AB250 (main), found by ds-decomp. */
 #include "common.h"
 #include "shop_ui.h"
+#include "quad_renderer.h"
 extern s32 (*const data_02143898[])(u8 *);
 extern s32 (*const data_021438b0[])(u8 *);
 extern s32 (*const data_0214388c[])(u8 *);
@@ -284,25 +285,26 @@ void func_020aa8e8(void)
   }
 }
 #pragma pop
+/* Draw a textured marker at each node in the active shop list. */
 void func_020aa94c(void) {
-    u8 *p = data_021600e4;
-    Unk20 buf = data_0214386c;
+    u8 *shop = data_021600e4;
+    Unk20 marker = data_0214386c;
     u8 *node;
 
-    *(volatile u32 *)0x040004A4 = 0x001F00C0;
+    *(volatile u32 *)QUAD_GX_POLYGON_ATTR = 0x001F00C0;
     func_020a3bbc(0xa);
-    node = func_020aa7fc(*(void **)(p + 0x13f4));
+    node = func_020aa7fc(*(void **)(shop + 0x13f4));
     while (node != NULL) {
-        buf.unk[1] = 0;
-        buf.unk[2] = 0;
-        buf.unk[3] = 0x13;
-        buf.unk[4] = 0x15;
-        buf.unk[5] = *(s16 *)(node + 0x10) - 9;
-        buf.unk[6] = *(s16 *)(node + 0x12) - 26;
-        buf.unk[8] = 0x13;
-        buf.unk[9] = 0x15;
-        buf.unk[7] = 10;
-        func_021098ac(&buf);
+        marker.unk[QUAD_DESC_TEXTURE_X] = 0;
+        marker.unk[QUAD_DESC_TEXTURE_Y] = 0;
+        marker.unk[QUAD_DESC_TEXTURE_WIDTH] = 0x13;
+        marker.unk[QUAD_DESC_TEXTURE_HEIGHT] = 0x15;
+        marker.unk[QUAD_DESC_POSITION_X] = *(s16 *)(node + 0x10) - 9;
+        marker.unk[QUAD_DESC_POSITION_Y] = *(s16 *)(node + 0x12) - 26;
+        marker.unk[QUAD_DESC_DISPLAY_WIDTH] = 0x13;
+        marker.unk[QUAD_DESC_DISPLAY_HEIGHT] = 0x15;
+        marker.unk[QUAD_DESC_POSITION_Z] = 10;
+        func_021098ac(&marker);
         node = *(u8 **)(node + 0x18);
     }
 }
