@@ -45,36 +45,37 @@ extern void func_02006b4c(void *);
 extern u32 func_02117088(void *);
 extern u32 func_02117078(void *, u32);
 extern u8 *func_02109d04(void *);
-void *func_02109b14(void *arg0, u32 *arg1) {
-    struct { u8 bit : 1; } flag;
-    u32 irq;
-    u32 old;
-    u8 *r5;
+/* Load a file through the cache when enabled, restoring the heap group and lock state afterward. */
+void *func_02109b14(void *fileName, u32 *sizeOut) {
+    struct { u8 bit : 1; } allocationMode;
+    u32 savedInterrupts;
+    u32 previousHeapGroup;
+    u8 *cacheEntry;
 
     if (data_02155bac == 0) {
-        return func_02109c60(arg0, arg1);
+        return func_02109c60(fileName, sizeOut);
     }
     if (data_02162684 != 0) {
-        irq = func_02008128();
+        savedInterrupts = func_02008128();
         func_02006afc(data_02162688);
     }
-    *(u8 *)&flag = (u8)func_02117088(data_02162638);
-    flag.bit = 1;
-    old = func_02117078(data_02162638, *(u8 *)&flag);
-    r5 = func_02109d04(arg0);
-    func_02117078(data_02162638, old);
+    *(u8 *)&allocationMode = (u8)func_02117088(data_02162638);
+    allocationMode.bit = 1;
+    previousHeapGroup = func_02117078(data_02162638, *(u8 *)&allocationMode);
+    cacheEntry = func_02109d04(fileName);
+    func_02117078(data_02162638, previousHeapGroup);
     if (data_02162684 != 0) {
         func_02006b4c(data_02162688);
-        func_0200813c(irq);
+        func_0200813c(savedInterrupts);
     }
-    if (r5 == NULL) {
+    if (cacheEntry == NULL) {
         return NULL;
     }
-    if (arg1 != NULL) {
-        struct { u32 size : 24; } *s = (void *)(r5 + 0xc);
-        *arg1 = s->size;
+    if (sizeOut != NULL) {
+        struct { u32 size : 24; } *sizeField = (void *)(cacheEntry + FILE_CACHE_SIZE_FLAGS);
+        *sizeOut = sizeField->size;
     }
-    return *(void **)(r5 + 0x8);
+    return *(void **)(cacheEntry + FILE_CACHE_DATA);
 }
 
 s32 func_02109c04(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3) {
