@@ -1,5 +1,6 @@
 /* 8 functions from 0x020E8358 to 0x020E9354 (main), found by ds-decomp. */
 #include "common.h"
+#include "battle_command.h"
 extern u8 *func_020dd7f0(void);
 extern void *func_020e5630(s32,void*,s32);
 extern s32 func_020e580c(void*,void*,s32);
@@ -22,23 +23,24 @@ typedef struct {
 
 extern Entry516c4 data_021516c4[];
 
-s32 func_020e8358(u8 *arg0) {
-u8 *p=data_02160a74;
-u16 flags=*(volatile u16*)(p+0x1b8);
-s16 shift=*(volatile s16*)(p+0xb2);
-if(flags & (1<<shift)) {
-switch(*(s16*)(p+0xbc)) {
-case 0: case 2: case 4: case 5: return 1;
-case 3: return 1;
-case 6: if(*(s16*)(*(u8**)(arg0+0x118)+0x5a)>=100) return 1; break;
-case 1: {
-u8 *r=func_020e5910(arg0,(shift+*(s16*)(p+0xce))&255);
-if(r && *(s16*)(*(u8**)(arg0+0x118)+12)>=*(s16*)(r+28)) return 1;
-break;
-}
-}
-}
-return 0;
+/* Check whether the selected battle command is enabled and its resource cost can be paid. */
+s32 func_020e8358(u8 *actor) {
+    u8 *commandMenu = data_02160a74;
+    u16 selectableMask = *(volatile u16 *)(commandMenu + BATTLE_COMMAND_SELECTABLE_MASK);
+    s16 selectionIndex = *(volatile s16 *)(commandMenu + BATTLE_COMMAND_SELECTION_INDEX);
+    if (selectableMask & (1 << selectionIndex)) {
+        switch (*(s16 *)(commandMenu + BATTLE_COMMAND_SELECTION_KIND)) {
+        case 0: case 2: case 4: case 5: return 1;
+        case 3: return 1;
+        case 6: if (*(s16 *)(*(u8 **)(actor + BATTLE_COMMAND_ACTOR_DATA) + BATTLE_COMMAND_ACTOR_GAUGE) >= 100) return 1; break;
+        case 1: {
+            u8 *skill = func_020e5910(actor, (selectionIndex + *(s16 *)(commandMenu + BATTLE_COMMAND_SKILL_SCROLL_OFFSET)) & 255);
+            if (skill && *(s16 *)(*(u8 **)(actor + BATTLE_COMMAND_ACTOR_DATA) + BATTLE_COMMAND_ACTOR_MP) >= *(s16 *)(skill + BATTLE_COMMAND_SKILL_MP_COST)) return 1;
+            break;
+        }
+        }
+    }
+    return 0;
 }
 
 s32 func_020e8410(s32 arg0,u32 arg1,s32 arg2) {
