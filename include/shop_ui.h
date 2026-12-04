@@ -83,4 +83,10 @@ enum ShopSubmenuPanelLayout {
     SHOP_SUBMENU_STATE3_MESSAGE = 0xa,
     SHOP_PANEL_OPAQUE_ALPHA = 0x1f
 };
+/* Text widget visibility and 20.12 screen coordinates. */
+enum ShopTextWidgetLayout {
+    SHOP_TEXT_WIDGET_VISIBLE = 0x40,
+    SHOP_TEXT_WIDGET_X = 0x44, SHOP_TEXT_WIDGET_Y = 0x48,
+    SHOP_TEXT_WIDGET_Z = 0x4c, SHOP_TEXT_COORD_SHIFT = 12
+};
 #endif
