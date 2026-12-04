@@ -405,41 +405,42 @@ void func_020df0c0(void) {
 }
 
 void func_020df164(void) {
-    u8 **pp = &data_02160a74;
-    u8 *base = *pp;
-    u8 *a;
-    u8 *b;
-    void *c;
-    u32 *arr;
-    *(s16 *)(base + 0xca) = -1;
-    arr = **(u32 ***)(base + 0xa0);
-    a = (u8 *)arr[0];
-    b = (u8 *)arr[1];
-    if (*(u8 *)(*(u8 **)(a + 0x118)) != 0) {
+    /* Keep a party action's target consistent with its skill's target category. */
+    u8 **uiPointer = &data_02160a74;
+    u8 *battleUi = *uiPointer;
+    u8 *actor;
+    u8 *target;
+    void *skill;
+    u32 *action;
+    *(s16 *)(battleUi + 0xca) = -1;
+    action = **(u32 ***)(battleUi + BATTLE_SEARCH_UI_TURN);
+    actor = (u8 *)action[BATTLE_SELECTED_ACTOR];
+    target = (u8 *)action[BATTLE_SELECTED_TARGET];
+    if (*(u8 *)(*(u8 **)(actor + BATTLE_ACTOR_UNIT)) != BATTLE_SEARCH_UNIT_PARTY) {
         return;
     }
-    c = (void *)arr[2];
-    if (b != NULL) {
-        if (func_02065c44(c) == 0 && *(u8 *)(*(u8 **)(b + 0x118)) == 1) {
-            arr[1] = (u32)a;
+    skill = (void *)action[BATTLE_SELECTED_SKILL];
+    if (target != NULL) {
+        if (func_02065c44(skill) == 0 && *(u8 *)(*(u8 **)(target + BATTLE_ACTOR_UNIT)) == BATTLE_SEARCH_UNIT_ENEMY) {
+            action[BATTLE_SELECTED_TARGET] = (u32)actor;
             return;
         }
-        if (*(u8 *)(*(u8 **)(b + 0x118)) != 0) {
+        if (*(u8 *)(*(u8 **)(target + BATTLE_ACTOR_UNIT)) != BATTLE_SEARCH_UNIT_PARTY) {
             return;
         }
-        if (func_02065c44(c) == 0) {
+        if (func_02065c44(skill) == 0) {
             return;
         }
-        arr[1] = (u32)func_020de56c(a);
+        action[BATTLE_SELECTED_TARGET] = (u32)func_020de56c(actor);
     } else {
-        if (func_02065c44(c) == 0) {
-            arr[1] = (u32)a;
+        if (func_02065c44(skill) == 0) {
+            action[BATTLE_SELECTED_TARGET] = (u32)actor;
             return;
         }
-        if (func_02065c44(c) == 0) {
+        if (func_02065c44(skill) == 0) {
             return;
         }
-        arr[1] = (u32)func_020de56c(a);
+        action[BATTLE_SELECTED_TARGET] = (u32)func_020de56c(actor);
     }
 }
 
