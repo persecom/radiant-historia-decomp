@@ -2704,6 +2704,13 @@ enum BattleDefeatCleanup {
     BATTLE_DEFEAT_ACTION_ACTIVE = 2
 };
 
+/* Screen-space marker placement uses the actor's projected position and vertical offset. */
+enum BattleActorMarkerLayout {
+    BATTLE_ACTOR_SCREEN_X = 0xfc, BATTLE_ACTOR_SCREEN_Y = 0x100,
+    BATTLE_ACTOR_MARKER_OFFSET = 0x1a4, BATTLE_MARKER_OFFSET_Y = 4,
+    BATTLE_ACTOR_SHOW_MARKER = 0x4000, BATTLE_MARKER_TEXTURE = 100,
+    BATTLE_MARKER_SIZE = 32, BATTLE_MARKER_HALF_WIDTH = 16
+};
 enum BattleActorLayout {
     BATTLE_ACTOR_FLAGS = 0x80,
     BATTLE_ACTOR_UNIT_ID = 0x8c,
