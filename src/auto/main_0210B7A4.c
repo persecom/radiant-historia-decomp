@@ -134,39 +134,40 @@ extern u8 *func_02120f94(void *);
 extern void *func_02120fa4(void *);
 extern void func_0211d520(void *, void *);
 #pragma optimization_level 0
-void func_0210b8f8(u8 *arg0, u32 arg1, u32 arg2, u32 arg3)
+/* Load separate model and texture files, prepare VRAM, and bind the texture to the model set. */
+void func_0210b8f8(u8 *instance, u32 modelPath, u32 texturePath, u32 modelIndex)
 {
-  u32 sp4;
-  u32 sp0;
-  void *r6 = NULL;
-  void *r5 = NULL;
+  u32 modelFileSize;
+  u32 textureFileSize;
+  void *modelResource = NULL;
+  void *textureResource = NULL;
   data_02155bac = 0;
-  r5 = func_02109b14(arg2, &sp0);
+  textureResource = func_02109b14(texturePath, &textureFileSize);
   data_02155bac = 1;
-  func_02120828(r5);
+  func_02120828(textureResource);
   func_0210e3dc();
   func_02108ffc();
   data_02155bac = 0;
-  r6 = func_02109b14(arg1, &sp4);
+  modelResource = func_02109b14(modelPath, &modelFileSize);
   data_02155bac = 1;
-  func_02120828(r6);
+  func_02120828(modelResource);
   func_0210e3dc();
   func_02108ffc();
-  *((void **) (arg0 + 0x54)) = GetMdlByIdx(func_02120f94(r6), arg3);
-  *((void **) (arg0 + 0x58)) = func_02120fa4(r5);
-  if (*((void **) (arg0 + 0x58)))
+  *((void **) (instance + MODEL_INSTANCE_MODEL)) = GetMdlByIdx(func_02120f94(modelResource), modelIndex);
+  *((void **) (instance + MODEL_INSTANCE_TEXTURE)) = func_02120fa4(textureResource);
+  if (*((void **) (instance + MODEL_INSTANCE_TEXTURE)))
   {
-    func_0211d520(func_02120f94(r6), *((void **) (arg0 + 0x58)));
-    if ((!arg0) && (!arg0)) {}
-    if ((!arg0) && (!arg0)) {}
-    if ((!arg0) && (!arg0)) {}
+    func_0211d520(func_02120f94(modelResource), *((void **) (instance + MODEL_INSTANCE_TEXTURE)));
+    if ((!instance) && (!instance)) {}
+    if ((!instance) && (!instance)) {}
+    if ((!instance) && (!instance)) {}
   }
-  *((void **) (arg0 + 0x118)) = r6;
-  *((u32 *) (arg0 + 0x11c)) = 0;
-  if (r5)
+  *((void **) (instance + MODEL_INSTANCE_MODEL_RESOURCE)) = modelResource;
+  *((u32 *) (instance + MODEL_INSTANCE_RESOURCE_11C)) = 0;
+  if (textureResource)
   {
-    func_0210c5dc(r5);
-    r5 = NULL;
+    func_0210c5dc(textureResource);
+    textureResource = NULL;
   }
 }
 extern s32 data_02155c3c;
