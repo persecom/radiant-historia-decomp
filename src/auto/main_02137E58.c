@@ -237,18 +237,19 @@ void func_0213825c(void *arg0, void *arg1) {
 }
 
 #pragma opt_lifetimes off
-void func_02138280(u32 arg0, u32 arg1) {
-    if (arg1 >= 6) {
+void func_02138280(u32 serverType, u32 callbackId) {
+    /* Clear the callback, argument, and diagnostic name in a validated server slot. */
+    if (callbackId >= SVM_CALLBACKS_PER_TYPE) {
         func_02138130(data_0215c704);
         return;
     }
-    if (arg0 >= 8) {
+    if (serverType >= SVM_SERVER_TYPE_COUNT) {
         func_02138130(data_0215c724);
         return;
     }
-    data_021767bc[arg0][arg1].a = 0;
-    data_021767bc[arg0][arg1].b = 0;
-    data_021767bc[arg0][arg1].c = 0;
+    data_021767bc[serverType][callbackId].a = 0;
+    data_021767bc[serverType][callbackId].b = 0;
+    data_021767bc[serverType][callbackId].c = 0;
 }
 #pragma opt_lifetimes reset
 void func_021382fc(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
