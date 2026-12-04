@@ -842,6 +842,13 @@ enum BattleUiGroup30Setup {
 };
 
 /* Grid-backed UI sprites: pixel position, local offset, 20.12 scale and source rectangle. */
+typedef struct TexturedQuadParameters { s16 v[10]; } TexturedQuadParameters;
+enum TexturedQuadWord {
+    TEXTURED_QUAD_SOURCE_X = 1, TEXTURED_QUAD_SOURCE_Y = 2,
+    TEXTURED_QUAD_WIDTH = 3, TEXTURED_QUAD_HEIGHT = 4,
+    TEXTURED_QUAD_X = 5, TEXTURED_QUAD_Y = 6,
+    TEXTURED_QUAD_SCALED_WIDTH = 8, TEXTURED_QUAD_SCALED_HEIGHT = 9
+};
 enum UiGridSpriteLayout {
     UI_GRID_CREATE = 0, UI_GRID_UPDATE = 1, UI_GRID_CREATE_OVERLAY = 2,
     UI_GRID_ROWS = 7, UI_GRID_COLUMNS = 8,
