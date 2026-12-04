@@ -3577,6 +3577,16 @@ typedef struct CsvReader {
     u8 *cur;
 } CsvReader;
 
+/* ACSSND owns decoder pointers followed by 12-byte channel records. */
+enum AcssndDecoderLayout {
+    ACSSND_CHANNEL_FADER = 0x20,
+    ACSSND_CHANNEL_BYTES = 0x0c,
+    ACSSND_INITIALIZED = 0x58,
+    ACSSND_INITIALIZING = 0x5c,
+    ACSSND_EXTERNAL_DECODERS = 0x9c,
+    ACSSND_DECODER_COUNT = 0xa8
+};
+
 /* Script runners own a CSV interpreter and register an update task. */
 enum ScriptRunnerLayout {
     SCRIPT_RUNNER_SIZE = 0x1f8,
