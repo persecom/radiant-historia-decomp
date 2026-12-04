@@ -380,31 +380,39 @@ void func_02117a58(Struct60_02117a58 *arg0) {
     data_0216e234 = *arg0;
 }
 
-void func_02117a8c(u32 *p) {
-u32 mode=p[6];
-u32 *data;
-u32 end,cur,start;
-if(mode==0) mode=((u32 *)p[7])[2];
-switch(mode) {
-case 3: case 4:
-p[2]^=1;
-data=(u32 *)p[7];
-if(p[0] > data[3]+((u16 *)data)[1]*8-8) break;
-if(p[8]==1) ((void (*)(u32,u32))p[10])(p[9],p[4]);
-mode=p[6];if(mode==0)mode=((u32 *)p[7])[2];
-if(mode!=2 && mode!=4) p[3]=0;
-else func_02117df4(p);
-break;
-default:
-if(p[8]==1) ((void (*)(u32,u32))p[10])(p[9],p[4]);
-mode=p[6];if(mode==0)mode=((u32 *)p[7])[2];
-if(mode!=2 && mode!=4) p[3]=0;
-else func_02117df4(p);
-break;
-}
-data=(u32 *)p[7];cur=p[0];start=data[3];end=start+((u16 *)data)[0]*8-8;
-if(cur>end) {p[0]=end;return;}
-if(cur<start)p[0]=start;
+/* Handle an animation boundary, restarting loops or stopping, then clamp the frame. */
+void func_02117a8c(u32 *controller) {
+    u32 playMode = controller[CELL_ANIM_PLAY_MODE / 4];
+    u32 *sequence;
+    u32 lastFrame, currentFrame, firstFrame;
+    if (playMode == 0) playMode = ((u32 *)controller[CELL_ANIM_SEQUENCE / 4])[2];
+    switch (playMode) {
+    case 3: case CELL_SEQUENCE_LOOP_REVERSE:
+        controller[CELL_ANIM_REVERSE / 4] ^= 1;
+        sequence = (u32 *)controller[CELL_ANIM_SEQUENCE / 4];
+        if (controller[0] > sequence[3] + ((u16 *)sequence)[1] * CELL_SEQUENCE_FRAME_BYTES - CELL_SEQUENCE_FRAME_BYTES) break;
+        if (controller[CELL_ANIM_CALLBACK_TYPE / 4] == 1)
+            ((void (*)(u32, u32))controller[CELL_ANIM_CALLBACK_FUNCTION / 4])(controller[CELL_ANIM_CALLBACK_ARGUMENT / 4], controller[CELL_ANIM_ELAPSED / 4]);
+        playMode = controller[CELL_ANIM_PLAY_MODE / 4];
+        if (playMode == 0) playMode = ((u32 *)controller[CELL_ANIM_SEQUENCE / 4])[2];
+        if (playMode != CELL_SEQUENCE_LOOP && playMode != CELL_SEQUENCE_LOOP_REVERSE) controller[CELL_ANIM_PLAYING / 4] = 0;
+        else func_02117df4(controller);
+        break;
+    default:
+        if (controller[CELL_ANIM_CALLBACK_TYPE / 4] == 1)
+            ((void (*)(u32, u32))controller[CELL_ANIM_CALLBACK_FUNCTION / 4])(controller[CELL_ANIM_CALLBACK_ARGUMENT / 4], controller[CELL_ANIM_ELAPSED / 4]);
+        playMode = controller[CELL_ANIM_PLAY_MODE / 4];
+        if (playMode == 0) playMode = ((u32 *)controller[CELL_ANIM_SEQUENCE / 4])[2];
+        if (playMode != CELL_SEQUENCE_LOOP && playMode != CELL_SEQUENCE_LOOP_REVERSE) controller[CELL_ANIM_PLAYING / 4] = 0;
+        else func_02117df4(controller);
+        break;
+    }
+    sequence = (u32 *)controller[CELL_ANIM_SEQUENCE / 4];
+    currentFrame = controller[0];
+    firstFrame = sequence[3];
+    lastFrame = firstFrame + ((u16 *)sequence)[0] * CELL_SEQUENCE_FRAME_BYTES - CELL_SEQUENCE_FRAME_BYTES;
+    if (currentFrame > lastFrame) { controller[0] = lastFrame; return; }
+    if (currentFrame < firstFrame) controller[0] = firstFrame;
 }
 
 BOOL func_02117b9c(arg0, arg1)
