@@ -301,21 +301,57 @@ void func_020cc814(void) {
     if (selectionChanged) func_020ccb10();
 }
 
+/* Handle buttons and touch selection for the file-menu confirmation prompt. */
 void func_020cc988(void) {
- s32 changed=0;
- u8 *p=data_02160238;
- if(data_021626a8&2){func_020ccc30(0);p[0]=0;func_0210d27c(5);return;}
- if(data_021626a8&1){func_020cefe4();return;}
- if(data_021626a8&0x40){if(p[0x70a])p[0x70a]--;else p[0x70a]=1;changed=1;func_0210d27c(2);}
- if(data_021626a8&0x80){p[0x70a]++;p[0x70a]=(s32)p[0x70a]%2;changed=1;func_0210d27c(2);}
- if(data_021628f8){
- u8 old=p[0x70a];
- if(func_020ce9c0(7)){p[0x70a]=0;changed=1;}
- if(func_020ce9c0(8)){p[0x70a]=1;changed=1;}
- if(changed){if(p[0x70a]==old)func_020cefe4();else func_0210d27c(2);}
- if(func_020ce9c0(1) && !p[0x772]){p[0x772]=4;func_0210d27c(5);}
- }
- if(changed)func_020ccb10();
+    s32 selectionChanged = 0;
+    u8 *menu = data_02160238;
+    if (data_021626a8 & FILE_MENU_KEY_B) {
+        func_020ccc30(0);
+        menu[0] = 0;
+        func_0210d27c(FILE_MENU_SOUND_CANCEL);
+        return;
+    }
+    if (data_021626a8 & FILE_MENU_KEY_A) {
+        func_020cefe4();
+        return;
+    }
+    if (data_021626a8 & FILE_MENU_KEY_UP) {
+        if (menu[FILE_MENU_CONFIRM_SELECTION])
+            menu[FILE_MENU_CONFIRM_SELECTION]--;
+        else
+            menu[FILE_MENU_CONFIRM_SELECTION] = 1;
+        selectionChanged = 1;
+        func_0210d27c(FILE_MENU_SOUND_CURSOR);
+    }
+    if (data_021626a8 & FILE_MENU_KEY_DOWN) {
+        menu[FILE_MENU_CONFIRM_SELECTION]++;
+        menu[FILE_MENU_CONFIRM_SELECTION] = (s32)menu[FILE_MENU_CONFIRM_SELECTION] % 2;
+        selectionChanged = 1;
+        func_0210d27c(FILE_MENU_SOUND_CURSOR);
+    }
+    if (data_021628f8) {
+        u8 previousSelection = menu[FILE_MENU_CONFIRM_SELECTION];
+        if (func_020ce9c0(FILE_MENU_CONFIRM_YES_TARGET)) {
+            menu[FILE_MENU_CONFIRM_SELECTION] = 0;
+            selectionChanged = 1;
+        }
+        if (func_020ce9c0(FILE_MENU_CONFIRM_NO_TARGET)) {
+            menu[FILE_MENU_CONFIRM_SELECTION] = 1;
+            selectionChanged = 1;
+        }
+        if (selectionChanged) {
+            if (menu[FILE_MENU_CONFIRM_SELECTION] == previousSelection)
+                func_020cefe4();
+            else
+                func_0210d27c(FILE_MENU_SOUND_CURSOR);
+        }
+        if (func_020ce9c0(FILE_MENU_CANCEL_TARGET) && !menu[FILE_MENU_CANCEL_STATE]) {
+            menu[FILE_MENU_CANCEL_STATE] = FILE_MENU_CANCEL_BEGIN;
+            func_0210d27c(FILE_MENU_SOUND_CANCEL);
+        }
+    }
+    if (selectionChanged)
+        func_020ccb10();
 }
 
 void func_020ccadc(void) {
