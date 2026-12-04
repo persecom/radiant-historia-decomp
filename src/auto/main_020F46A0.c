@@ -155,47 +155,48 @@ void func_020f4928(void) {
 #pragma pop
 extern void func_020f4d0c(void *);
 extern void func_020f4f04(u8 *);
+/* Stop the manager callback, destroy all registered entries, and release its lists. */
 void func_020f4a24(void) {
  s32 zero=0;
- void **base;
- void **list;
- s32 i;
+ void **managerSlots;
+ void **entryList;
+ s32 listIndex;
  func_020f48fc();
- base=(void **)data_02160c3c;
- if(base[4]) {
- func_0210c5dc((void *)base[4]);
- base[4]=(void *)zero;
+ managerSlots=(void **)data_02160c3c;
+ if(managerSlots[4]) {
+ func_0210c5dc((void *)managerSlots[4]);
+ managerSlots[4]=(void *)zero;
  }
- while(*(void **)base[0])func_020f4d0c(*(void **)base[0]);
- list=(void **)base[2];
- while(*list)func_020f4f04(*list);
+ while(*(void **)managerSlots[0])func_020f4d0c(*(void **)managerSlots[0]);
+ entryList=(void **)managerSlots[2];
+ while(*entryList)func_020f4f04(*entryList);
  {
- void **list;
- s32 i;
- for(i=0;i<5;i++) {
- list=data_02160c60[i];
- while(*list)func_020f4f04(*list);
+ void **entryList;
+ s32 listIndex;
+ for(listIndex=0;listIndex<5;listIndex++) {
+ entryList=data_02160c60[listIndex];
+ while(*entryList)func_020f4f04(*entryList);
  }
  }
  {
- void **list;
- s32 i;
- for(i=0;i<3;i++) {
- list=data_02160c54[i];
- while(*list)func_020f4f04(*list);
+ void **entryList;
+ s32 listIndex;
+ for(listIndex=0;listIndex<3;listIndex++) {
+ entryList=data_02160c54[listIndex];
+ while(*entryList)func_020f4f04(*entryList);
  }
  }
- if(base[0]){func_0210c5dc((void *)base[0]);base[0]=(void *)zero;}
- if(base[2]){func_0210c5dc((void *)base[2]);base[2]=(void *)zero;}
- for(i=0;i<5;i++) {
- if(data_02160c60[i]){func_0210c5dc(data_02160c60[i]);data_02160c60[i]=(void *)zero;}
+ if(managerSlots[0]){func_0210c5dc((void *)managerSlots[0]);managerSlots[0]=(void *)zero;}
+ if(managerSlots[2]){func_0210c5dc((void *)managerSlots[2]);managerSlots[2]=(void *)zero;}
+ for(listIndex=0;listIndex<5;listIndex++) {
+ if(data_02160c60[listIndex]){func_0210c5dc(data_02160c60[listIndex]);data_02160c60[listIndex]=(void *)zero;}
  }
- for(i=0;i<3;i++) {
- if(data_02160c54[i]){func_0210c5dc(data_02160c54[i]);data_02160c54[i]=(void *)zero;}
+ for(listIndex=0;listIndex<3;listIndex++) {
+ if(data_02160c54[listIndex]){func_0210c5dc(data_02160c54[listIndex]);data_02160c54[listIndex]=(void *)zero;}
  }
- list=(void **)base[3];
- while(*list)func_020f4f04(*list);
- if(base[3]){func_0210c5dc((void *)base[3]);base[3]=(void *)zero;}
+ entryList=(void **)managerSlots[3];
+ while(*entryList)func_020f4f04(*entryList);
+ if(managerSlots[3]){func_0210c5dc((void *)managerSlots[3]);managerSlots[3]=(void *)zero;}
  func_020f4870();
 }
 
