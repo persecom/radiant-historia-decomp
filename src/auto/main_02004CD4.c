@@ -212,26 +212,27 @@ void func_02005168(s32 arg0) {
     func_02004810(arg0);
 }
 
-void func_0200518c(unsigned long arg0)
+/* Assign C or H/I to sub-engine backgrounds and return released banks to LCDC. */
+void func_0200518c(unsigned long bankMask)
 {
- data_0215cd60[0]=(data_0215cd60[0]|data_0215cd60[9])&~arg0;
- data_0215cd60[9]=arg0;
- if((s32)arg0<=0x80) {
- if((s32)arg0>=0x80) goto case80;
- if((s32)arg0<=4) {
- if((s32)arg0>=0 && arg0!=0) {
- if(arg0==4) *(volatile u8 *)0x04000242=0x84;
+ data_0215cd60[VRAM_ALLOCATION_LCDC]=(data_0215cd60[VRAM_ALLOCATION_LCDC]|data_0215cd60[VRAM_ALLOCATION_SUB_BG])&~bankMask;
+ data_0215cd60[VRAM_ALLOCATION_SUB_BG]=bankMask;
+ if((s32)bankMask<=VRAM_BANK_H) {
+ if((s32)bankMask>=VRAM_BANK_H) goto bank_h;
+ if((s32)bankMask<=VRAM_BANK_C) {
+ if((s32)bankMask>=0 && bankMask!=0) {
+ if(bankMask==VRAM_BANK_C) *(volatile u8 *)VRAM_CONTROL_C=VRAM_SUB_BG_BANK_C;
  }
  }
  } else {
- if(arg0==0x180) {
- *(volatile u8 *)0x04000249=0x81;
- goto case80;
+ if(bankMask==(VRAM_BANK_H|VRAM_BANK_I)) {
+ *(volatile u8 *)VRAM_CONTROL_I=VRAM_SUB_BG_BANK_HI;
+ goto bank_h;
  }
  }
  goto done;
- case80: *(volatile u8 *)0x04000248=0x81;
- done: func_02004810(data_0215cd60[0]);
+ bank_h: *(volatile u8 *)VRAM_CONTROL_H=VRAM_SUB_BG_BANK_HI;
+ done: func_02004810(data_0215cd60[VRAM_ALLOCATION_LCDC]);
 }
 
 void func_02005228(s32 arg0) {
