@@ -1,5 +1,6 @@
 /* 19 functions from 0x02091CD8 to 0x02092CA0 (main), found by ds-decomp. */
 #include "common.h"
+#include "battle_ui_palette.h"
 typedef UiNotificationState Unk_02092010;
 extern u8 *data_0216010c;
 #include "textured_quad.h"
