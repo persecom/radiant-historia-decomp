@@ -554,24 +554,25 @@ extern s32 func_02109444(void *);
 extern void func_021093b0(void *);
 extern u8 data_02151390[];
 extern void *data_02155c3c;
+/* Load battle trick combo CSV rows into the manager's combo list. */
 void func_020d3cec(void) {
-    u8 buf[0x40];
-    void *file;
+    u8 comboCsvPath[BATTLE_TRICK_COMBO_PATH_BYTES];
+    void *comboCsv;
 
-    func_02005e80(buf, data_02151390);
-    file = func_021092d8(buf);
+    func_02005e80(comboCsvPath, data_02151390);
+    comboCsv = func_021092d8(comboCsvPath);
     do {
-        u8 *entry = func_0210c594(0x14, data_02155c3c);
-        *(u8 *)(entry + 0x0) = func_02092994(file, 0);
-        *(u16 *)(entry + 0x2) = func_02092994(file, 0);
-        *(u16 *)(entry + 0x4) = func_02092994(file, 0);
-        *(u16 *)(entry + 0x6) = func_02092994(file, 0);
-        *(u16 *)(entry + 0x8) = func_02092994(file, 0);
-        *(u16 *)(entry + 0xa) = func_02092994(file, 0);
-        func_021167f0(&data_02160244->unk_120, entry);
-    } while (func_02109444(file) != 0);
-    if (file != NULL) {
-        func_021093b0(file);
+        u8 *comboEntry = func_0210c594(BATTLE_TRICK_COMBO_ENTRY_BYTES, data_02155c3c);
+        *(u8 *)(comboEntry + BATTLE_TRICK_COMBO_FIELD_00) = func_02092994(comboCsv, 0);
+        *(u16 *)(comboEntry + BATTLE_TRICK_COMBO_FIELD_02) = func_02092994(comboCsv, 0);
+        *(u16 *)(comboEntry + BATTLE_TRICK_COMBO_FIELD_04) = func_02092994(comboCsv, 0);
+        *(u16 *)(comboEntry + BATTLE_TRICK_COMBO_FIELD_06) = func_02092994(comboCsv, 0);
+        *(u16 *)(comboEntry + BATTLE_TRICK_COMBO_FIELD_08) = func_02092994(comboCsv, 0);
+        *(u16 *)(comboEntry + BATTLE_TRICK_COMBO_FIELD_0A) = func_02092994(comboCsv, 0);
+        func_021167f0(&data_02160244->unk_120, comboEntry);
+    } while (func_02109444(comboCsv) != 0);
+    if (comboCsv != NULL) {
+        func_021093b0(comboCsv);
     }
 }
 
