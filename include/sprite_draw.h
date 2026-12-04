@@ -47,6 +47,8 @@ enum CellRendererResetConstants {
     CELL_RENDERER_MATRIX_IDENTITY_REGISTER = 0x04000454,
     CELL_RENDERER_MATRIX_POP_REGISTER = 0x04000444
 };
-#endif
 /* Cell hooks receive the renderer, surface, cell, and active affine transform. */
-typedef void (*CellDrawCallback)(void *, void *, s32, void *);
+typedef void (*CellDrawCallback)(void *renderer, void *surface, s32 cellAddress, void *transform);
+enum { CELL_SURFACE_AFTER_CELL_CALLBACK = 0x3c };
+#endif
+
