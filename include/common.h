@@ -3,6 +3,19 @@
 #ifndef COMMON_H
 #define COMMON_H
 
+/* Nitro render-object animation categories and their chain/target-mask slots. */
+enum NitroRenderAnimationLayout {
+    NITRO_ANIMATION_RESOURCE = 8,
+    NITRO_ANIMATION_MATERIAL = 'M', NITRO_ANIMATION_JOINT = 'J',
+    NITRO_ANIMATION_VISIBILITY = 'V',
+    NITRO_RENDER_MATERIAL_ANIMATIONS = 8,
+    NITRO_RENDER_JOINT_ANIMATIONS = 0x10,
+    NITRO_RENDER_VISIBILITY_ANIMATIONS = 0x18,
+    NITRO_RENDER_MATERIAL_TARGETS = 0x3c,
+    NITRO_RENDER_JOINT_TARGETS = 0x44,
+    NITRO_RENDER_VISIBILITY_TARGETS = 0x4c
+};
+
 /* Word indices in the SVM worker state and startup configuration. */
 enum SvmWorkerStateIndex {
     SVM_WORKER_RUNNING = 0, SVM_WORKER_STOPPED = 1,
