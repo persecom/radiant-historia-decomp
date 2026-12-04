@@ -236,16 +236,22 @@ gridParameters[11]=func_02092994(csv,defaultValue);
 func_02109444(csv);
 *(u16 *)(data_02160244+0x140)=func_02092994(csv,defaultValue); func_02109444(csv); *(u16 *)(data_02160244+0x142)=func_02092994(csv,defaultValue); func_02109444(csv); if(csv) func_021093b0(csv); *(void **)(data_02160244+0x13c)=gridParameters; }
 
-u8 *func_0202bc44(s32 arg0) {
-u8 *p; s16 idx=arg0*2;
-p=func_0210c594(0x3c,data_02155c3c);
-p[0]=arg0;p[1]=0;
-if((u32)arg0<=8)p[1]=arg0/3+1;
-{
-s32 x=data_0214618c[idx],z=((volatile s32 *)data_0214618c)[idx+1];
-*(u32 *)(p+4)=x<<12;*(u32 *)(p+8)=0x20000;*(u32 *)(p+12)=z<<12;
-}
-func_021167ac(p+0x10,8);return p;
+/* Allocate a grid cell, initialize its world position, and create its occupant list. */
+u8 *func_0202bc44(s32 cellIndex) {
+    u8 *cell;
+    s16 coordinateIndex = cellIndex * 2;
+    cell = func_0210c594(BATTLE_GRID_CELL_BYTES, data_02155c3c);
+    cell[BATTLE_GRID_CELL_INDEX] = cellIndex;
+    cell[BATTLE_GRID_CELL_COLUMN] = 0;
+    if ((u32)cellIndex <= 8) cell[BATTLE_GRID_CELL_COLUMN] = cellIndex / 3 + 1;
+    {
+        s32 x = data_0214618c[coordinateIndex], z = ((volatile s32 *)data_0214618c)[coordinateIndex + 1];
+        *(u32 *)(cell + BATTLE_GRID_CELL_X) = x << 12;
+        *(u32 *)(cell + BATTLE_GRID_CELL_Y) = BATTLE_GRID_CELL_HEIGHT;
+        *(u32 *)(cell + BATTLE_GRID_CELL_Z) = z << 12;
+    }
+    func_021167ac(cell + BATTLE_GRID_CELL_OCCUPANTS, BATTLE_GRID_CELL_LIST_LINK);
+    return cell;
 }
 
 #pragma opt_propagation off
