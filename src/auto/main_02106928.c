@@ -78,6 +78,7 @@ extern s32 func_0210ab44(void **, char *, s32 *);
 extern s32 func_021177fc(void *, void **);
 extern s32 func_02117878(void *, void **);
 
+/* Initialize the animated overlay's update/draw tasks and resource and quad lists. */
 void func_02106928(void) {
     if (data_02161064 != NULL) {
         return;
