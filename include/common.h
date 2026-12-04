@@ -2,6 +2,15 @@
  * in new headers next to it. */
 #ifndef COMMON_H
 #define COMMON_H
+/* Cell-animation VRAM transfers: texture, main OBJ, and sub OBJ destinations. */
+enum CellTransferLayout {
+    CELL_TRANSFER_CALLBACK_WORD = 0, CELL_TRANSFER_COUNT_WORD = 1,
+    CELL_TRANSFER_STATES_WORD = 2, CELL_TRANSFER_STATE_SIZE = 0x30,
+    CELL_TRANSFER_TARGET_COUNT = 3, CELL_TRANSFER_TEXTURE_SOURCE = 0x14,
+    CELL_TRANSFER_OBJ_SOURCE = 0x10, CELL_TRANSFER_ACTIVE = 0x1c,
+    CELL_TRANSFER_DRAWN_MASK = 0x20, CELL_TRANSFER_REQUEST_MASK = 0x24,
+    CELL_TRANSFER_SOURCE_OFFSET = 0x28, CELL_TRANSFER_BYTE_SIZE = 0x2c
+};
 /* Hardware memory cleared at startup and NitroSDK linear-congruential RNG defaults. */
 #define STARTUP_VRAM_BANKS 0x1ff
 #define STARTUP_LCDC_VRAM 0x06800000
