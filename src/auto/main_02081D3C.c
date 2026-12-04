@@ -51,26 +51,27 @@ void func_02081d3c(void) {
     *(s16 *)(data_0216010c+0x5382)|=4;
 }
 
+/* Release the inventory list and text resources and clear their active printers. */
 void func_02081e78(void) {
-    u8 **p = &data_0216010c;
-    u16 i;
-    u8 **q;
-    void *z;
-    if (*(void **)(*p + 0x44) != NULL) {
-        func_0210c5dc(*(void **)(*p + 0x44));
-        *(void **)(*p + 0x44) = 0;
+    u8 **menuForList = &data_0216010c;
+    u16 resourceIndex;
+    u8 **menuForText;
+    void *nullResource;
+    if (*(void **)(*menuForList + 0x44) != NULL) {
+        func_0210c5dc(*(void **)(*menuForList + 0x44));
+        *(void **)(*menuForList + 0x44) = 0;
     }
-    q = &data_0216010c;
-    i = 0;
-    *(void **)(*q + 0x44) = i;
-    (*q)[0x3f] = i;
+    menuForText = &data_0216010c;
+    resourceIndex = 0;
+    *(void **)(*menuForText + 0x44) = resourceIndex;
+    (*menuForText)[0x3f] = resourceIndex;
     func_02089a98();
-    z = i;
-    for (; i < 2; i++) {
-        void **v = *(void ***)(*q + 0x48 + i * 4);
-        if (v != NULL && *v != NULL) {
-            func_020a9544(v);
-            *(void **)(*q + 0x48 + i * 4) = z;
+    nullResource = resourceIndex;
+    for (; resourceIndex < 2; resourceIndex++) {
+        void **resource = *(void ***)(*menuForText + 0x48 + resourceIndex * 4);
+        if (resource != NULL && *resource != NULL) {
+            func_020a9544(resource);
+            *(void **)(*menuForText + 0x48 + resourceIndex * 4) = nullResource;
         }
     }
 }
