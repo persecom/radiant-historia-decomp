@@ -310,24 +310,25 @@ void *func_0202bdf0(void *arg0, u32 arg1, u8 arg2) {
     return entry;
 }
 
-void func_0202be58(void *arg0, u32 arg1) {
-    u8 *entry;
-    u8 *node;
-    if (arg1 > 0xb) {
+/* Remove an actor's occupant node from the specified battle-grid cell. */
+void func_0202be58(void *actor, u32 cellIndex) {
+    u8 *cell;
+    u8 *occupant;
+    if (cellIndex > 0xb) {
         return;
     }
-    entry = *(u8 **)(data_02160244 + arg1 * 4 + 8);
-    *(u8 *)(entry + 2) -= 1;
-    node = *(u8 **)(entry + 0x10);
-    while (node != NULL) {
-        if (*(void **)(node + 0) == arg0) {
+    cell = *(u8 **)(data_02160244 + cellIndex * 4 + BATTLE_GRID_CELL_TABLE);
+    *(u8 *)(cell + BATTLE_GRID_CELL_OCCUPANT_COUNT) -= 1;
+    occupant = *(u8 **)(cell + BATTLE_GRID_CELL_OCCUPANTS);
+    while (occupant != NULL) {
+        if (*(void **)(occupant + BATTLE_GRID_OCCUPANT_ACTOR) == actor) {
             break;
         }
-        node = *(u8 **)(node + 0xc);
+        occupant = *(u8 **)(occupant + BATTLE_GRID_OCCUPANT_NEXT);
     }
-    linked_list_remove(entry + 0x10, node);
-    if (node != NULL) {
-        func_0210c5dc(node);
+    linked_list_remove(cell + BATTLE_GRID_CELL_OCCUPANTS, occupant);
+    if (occupant != NULL) {
+        func_0210c5dc(occupant);
     }
 }
 
