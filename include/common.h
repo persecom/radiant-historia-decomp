@@ -7,6 +7,15 @@
 /* Eight text slots share update and draw registrations in the numeric overlay. */
 /* Battle-grid icon nodes hold world X/Z and a one-based icon selector. */
 /* Scanline alarms store a callback, frame/scanline deadline and periodic/cancel flags. */
+/* Child 7 slides in, pauses for one second, then accelerates offscreen. */
+enum UiChildSlideLayout {
+    UI_CHILD_SLIDE_LIST = 0x4c, UI_CHILD_SLIDE_PHASE = 0x8c,
+    UI_CHILD_SLIDE_OFFSET = 0x90, UI_CHILD_SLIDE_CHILD = 7,
+    UI_CHILD_SLIDE_INIT = 0, UI_CHILD_SLIDE_ENTER = 1,
+    UI_CHILD_SLIDE_PAUSE = 2, UI_CHILD_SLIDE_EXIT = 3,
+    UI_CHILD_SET_X = 0x10, UI_CHILD_SET_Y = 0x14
+};
+
 enum VAlarmLayout {
     VALARM_ARGUMENT = 4, VALARM_FRAME = 0xc, VALARM_SCANLINE = 0x10,
     VALARM_PERIODIC = 0x1c, VALARM_CANCELLED = 0x24,
