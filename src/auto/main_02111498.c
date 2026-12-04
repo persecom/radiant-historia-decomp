@@ -610,29 +610,30 @@ s32 func_0211223c(u8 *arg0) {
 }
 
 extern void func_020c7894(void *, u8);
-void func_02112278(u8 *arg0) {
-    Unk_02144c90 buf = data_02144c90;
-    u16 i;
+/* Create and position the list panel's two configured decoration widgets. */
+void func_02112278(u8 *panel) {
+    Unk_02144c90 decorationLayout = data_02144c90;
+    u16 decorationIndex;
 
-    ((void (*)(void *, s32))func_020c9a04)(*(void **)(arg0 + 0x8c), 6);
-    for (i = 0; i < 2; i++) {
-        Unk_02144c90_Item *item = &buf.items[i];
-        s16 type = item->f02;
-        u8 *r5 = func_020c9b24(*(void **)(arg0 + 0x8c), item->f00, (u8)type);
-        *(s16 *)(r5 + 0x32) = item->f04;
-        *(s16 *)(r5 + 0x34) = item->f06;
-        *(s16 *)(r5 + 0x36) = item->f08;
-        *(s16 *)(r5 + 0x38) = item->f0a;
-        *(s16 *)(r5 + 0x3e) = item->f10;
-        *(s16 *)(r5 + 0x40) = item->f12;
-        r5[0x43] += (u8)item->f16;
-        ((void (*)(void *, s16))(*(void **)(r5 + 0x10)))(r5, item->f0c);
-        ((void (*)(void *, s16))(*(void **)(r5 + 0x14)))(r5, item->f0e);
-        if (type == 5) {
-            func_020c7894(r5, (u8)item->f14);
+    ((void (*)(void *, s32))func_020c9a04)(*(void **)(panel + 0x8c), 6);
+    for (decorationIndex = 0; decorationIndex < 2; decorationIndex++) {
+        Unk_02144c90_Item *layout = &decorationLayout.items[decorationIndex];
+        s16 widgetType = layout->f02;
+        u8 *widget = func_020c9b24(*(void **)(panel + 0x8c), layout->f00, (u8)widgetType);
+        *(s16 *)(widget + 0x32) = layout->f04;
+        *(s16 *)(widget + 0x34) = layout->f06;
+        *(s16 *)(widget + 0x36) = layout->f08;
+        *(s16 *)(widget + 0x38) = layout->f0a;
+        *(s16 *)(widget + 0x3e) = layout->f10;
+        *(s16 *)(widget + 0x40) = layout->f12;
+        widget[0x43] += (u8)layout->f16;
+        ((void (*)(void *, s16))(*(void **)(widget + 0x10)))(widget, layout->f0c);
+        ((void (*)(void *, s16))(*(void **)(widget + 0x14)))(widget, layout->f0e);
+        if (widgetType == 5) {
+            func_020c7894(widget, (u8)layout->f14);
         }
     }
-    func_0211192c(arg0, 0xb, 0x1d);
+    func_0211192c(panel, 0xb, 0x1d);
 }
 
 void func_02112388(u8 *arg0, u16 *arg1) {
