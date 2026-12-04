@@ -125,24 +125,26 @@ void func_02123da4(const u8 *transform)
   func_021205ec(commands[0], (void *) (((u32) commands) + 4), 14);
 }
 
-void func_02123f54(s32 *out,u8 *p) {
-s32 w=*(u16 *)(p+0x2c)<<12,h=*(u16 *)(p+0x2e)<<12;
-s32 c,s,sx,sy,cx,ss,cy,ys;
-func_02002058(h,w);
-c=*(s16 *)(p+0x22);sx=*(s32 *)(p+0x18);s=*(s16 *)(p+0x20);sy=*(s32 *)(p+0x1c);
-cx=((s64)sx*c)>>12;ss=((s64)sx*s)>>12;
-cy=((s64)sy*c)>>12;ys=((s64)sy*s)>>12;
-out[0]=cx;out[5]=cy;
-out[1]=(ys*func_02001ff4())>>12;
-func_02002058(w,h);
+void func_02123f54(s32 *matrix, u8 *transform)
 {
-s32 w2=*(u16 *)(p+0x2c),h2=*(u16 *)(p+0x2e);
-s32 y=*(s32 *)(p+0x28)*h2+((-h2)<<11);
-s32 x=((-w2)<<11)-*(s32 *)(p+0x24)*w2;
-out[12]=(s32)(((s64)cx*x-(s64)ss*y)>>8)+(w2<<15);
-out[13]=(s32)(((s64)ys*x+(s64)cy*y)>>8)+(h2<<15);
-}
-out[4]=(-ss*func_02001ff4())>>12;
+    /* Build a centered texture SRT matrix with aspect-ratio-corrected rotation. */
+    s32 widthFx = *(u16 *)(transform + TEX_SRT_WIDTH) << 12, heightFx = *(u16 *)(transform + TEX_SRT_HEIGHT) << 12;
+    s32 cosine, sine, scaleS, scaleT, scaleSCos, scaleSSin, scaleTCos, scaleTSin;
+    func_02002058(heightFx, widthFx);
+    cosine = *(s16 *)(transform + TEX_SRT_COS); scaleS = *(s32 *)(transform + TEX_SRT_SCALE_S); sine = *(s16 *)(transform + TEX_SRT_SIN); scaleT = *(s32 *)(transform + TEX_SRT_SCALE_T);
+    scaleSCos = ((s64)scaleS * cosine) >> 12; scaleSSin = ((s64)scaleS * sine) >> 12;
+    scaleTCos = ((s64)scaleT * cosine) >> 12; scaleTSin = ((s64)scaleT * sine) >> 12;
+    matrix[0] = scaleSCos; matrix[5] = scaleTCos;
+    matrix[1] = (scaleTSin * func_02001ff4()) >> 12;
+    func_02002058(widthFx, heightFx);
+    {
+        s32 width = *(u16 *)(transform + TEX_SRT_WIDTH), height = *(u16 *)(transform + TEX_SRT_HEIGHT);
+        s32 centeredT = *(s32 *)(transform + TEX_SRT_TRANSLATE_T) * height + ((-height) << 11);
+        s32 centeredS = ((-width) << 11) - *(s32 *)(transform + TEX_SRT_TRANSLATE_S) * width;
+        matrix[12] = (s32)(((s64)scaleSCos * centeredS - (s64)scaleSSin * centeredT) >> 8) + (width << 15);
+        matrix[13] = (s32)(((s64)scaleTSin * centeredS + (s64)scaleTCos * centeredT) >> 8) + (height << 15);
+    }
+    matrix[4] = (-scaleSSin * func_02001ff4()) >> 12;
 }
 
 #pragma push
