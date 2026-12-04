@@ -1,5 +1,6 @@
 /* 12 functions from 0x020CDCE8 to 0x020CEC8C (main), found by ds-decomp. */
 #include "common.h"
+#include "file_menu_input.h"
 typedef SaveMenuBaseSpriteTable SpriteTable12_020cdf18;
 typedef SaveMenuRowSpriteTable SpriteTable11_020cdf18;
 extern const SpriteTable12_020cdf18 data_021447c0;
@@ -318,24 +319,25 @@ void func_020ce738(void) {
     }
 }
 
+/* Open the confirmation prompt for an occupied save slot, initially selecting No. */
 void func_020ce7d8(void) {
-u8 *p = data_02160238;
+u8 *menu = data_02160238;
 s32 zero;
 s32 one;
-if((p + p[0x708]*16)[0x710]==0) return;
+if((menu + menu[FILE_MENU_SELECTED_SLOT]*FILE_MENU_SLOT_STRIDE)[FILE_MENU_SLOT_PRESENT]==0) return;
 one=1;
 func_020ccc30(one);
-p[0x70a]=one;
+menu[FILE_MENU_CONFIRM_SELECTION]=one;
 func_020ccb10();
 zero=0;
 func_020cda64(0,0x12000,0x2d000,0x1e,zero,4,zero,zero,zero);
 func_020cda64(one,0x92000,0x86000,0x1e,zero,0x65,zero,zero,zero);
 func_020cda64(2,0x92000,0x9a000,0x1e,zero,0x66,zero,zero,zero);
-*(s32 *)(*(u8 **)(data_02160238+0x60)+0x40)=one;
-*(s32 *)(*(u8 **)(data_02160238+0xb0)+0x40)=one;
-*(s32 *)(*(u8 **)(data_02160238+0x100)+0x40)=one;
-p[0]=6;
-p[0x70b]=zero;
+*(s32 *)(*(u8 **)(data_02160238+0x60)+SAVE_CONFIRM_OBJECT_ACTIVE)=one;
+*(s32 *)(*(u8 **)(data_02160238+FILE_MENU_CONFIRM_YES_OBJECT)+SAVE_CONFIRM_OBJECT_ACTIVE)=one;
+*(s32 *)(*(u8 **)(data_02160238+FILE_MENU_CONFIRM_NO_OBJECT)+SAVE_CONFIRM_OBJECT_ACTIVE)=one;
+menu[SAVE_CONFIRM_STATE]=6;
+menu[SAVE_CONFIRM_ACTION]=zero;
 }
 
 void func_020ce8d4(void) {
