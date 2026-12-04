@@ -66,12 +66,13 @@ extern void func_02004bdc(u32);
 extern u32 func_020054a4(void);
 extern void func_02004cd4(u32);
 extern void func_02005298(u32);
-void func_02003f18(void *arg0, u32 arg1, u32 arg2) {
-    u32 base = func_02003558();
-    if (data_02145ba4 != -1 && arg2 > 0x30) {
-        func_020085ec(data_02145ba4, arg0, base + arg1, arg2, 1);
+void func_02003f18(void *source, u32 characterOffset, u32 byteCount) {
+    /* Upload main-engine BG3 character data, using DMA for copies larger than 48 bytes. */
+    u32 characterBase = func_02003558();
+    if (data_02145ba4 != VRAM_UPLOAD_DMA_DISABLED && byteCount > VRAM_UPLOAD_DMA_THRESHOLD) {
+        func_020085ec(data_02145ba4, source, characterBase + characterOffset, byteCount, 1);
     } else {
-        func_02008e38(arg0, base + arg1, arg2);
+        func_02008e38(source, characterBase + characterOffset, byteCount);
     }
 }
 
