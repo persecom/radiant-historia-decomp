@@ -207,25 +207,26 @@ return ret;
 
 void func_0203bcf8(void *, void *, void *, s32, s32, s32, s32, s32);
 s32 func_020a899c(void *);
-s32 func_020896f4(s32 index, s32 x, s32 y, s32 z, u8 slot, void *arg, u8 mode) {
-    u32 off = index * 0x50;
-    u8 *node = *(u8 **)(data_0216010c + off + 0x70);
-    s32 ret;
-    ((void (*)(void *))*(u32 *)(node + 4))(node);
-    if (mode == 0) {
-        func_0203bc34(*(void **)(data_0216010c + slot * 4 + 0x48), *(void **)(data_0216010c + off + 0x70), arg, 0, 0, 0);
-    } else if (mode == 1) {
-        func_0203bc34(*(void **)(data_0216010c + slot * 4 + 0x48), *(void **)(data_0216010c + off + 0x70), arg, 0x40, 0, 1);
-    } else if (mode == 2) {
-        func_0203bc34(*(void **)(data_0216010c + slot * 4 + 0x48), *(void **)(data_0216010c + off + 0x70), arg, 0x71, 0, 2);
-    } else if (mode == 3) {
-        func_0203bcf8(*(void **)(data_0216010c + slot * 4 + 0x48), *(void **)(data_0216010c + off + 0x70), arg, 0, 0, 0x100, 0x40, 14);
+/* Render battle text with the selected alignment, upload it, and set its display position. */
+s32 func_020896f4(s32 textIndex, s32 x, s32 y, s32 z, u8 fontSlot, void *text, u8 alignment) {
+    u32 entryOffset = textIndex * BATTLE_TEXT_ENTRY_STRIDE;
+    u8 *textObject = *(u8 **)(data_0216010c + entryOffset + BATTLE_TEXT_OBJECT_TABLE);
+    s32 uploadResult;
+    ((void (*)(void *))*(u32 *)(textObject + BATTLE_TEXT_RESET_CALLBACK))(textObject);
+    if (alignment == 0) {
+        func_0203bc34(*(void **)(data_0216010c + fontSlot * 4 + BATTLE_TEXT_FONT_TABLE), *(void **)(data_0216010c + entryOffset + BATTLE_TEXT_OBJECT_TABLE), text, 0, 0, 0);
+    } else if (alignment == 1) {
+        func_0203bc34(*(void **)(data_0216010c + fontSlot * 4 + BATTLE_TEXT_FONT_TABLE), *(void **)(data_0216010c + entryOffset + BATTLE_TEXT_OBJECT_TABLE), text, 0x40, 0, 1);
+    } else if (alignment == 2) {
+        func_0203bc34(*(void **)(data_0216010c + fontSlot * 4 + BATTLE_TEXT_FONT_TABLE), *(void **)(data_0216010c + entryOffset + BATTLE_TEXT_OBJECT_TABLE), text, 0x71, 0, 2);
+    } else if (alignment == 3) {
+        func_0203bcf8(*(void **)(data_0216010c + fontSlot * 4 + BATTLE_TEXT_FONT_TABLE), *(void **)(data_0216010c + entryOffset + BATTLE_TEXT_OBJECT_TABLE), text, 0, 0, 0x100, 0x40, 14);
     }
-    ret = func_020a899c(*(void **)(data_0216010c + off + 0x70));
-    *(s32 *)(*(u8 **)(data_0216010c + off + 0x70) + 0x4c) = z << 12;
-    *(s32 *)(*(u8 **)(data_0216010c + off + 0x70) + 0x44) = x << 12;
-    *(s32 *)(*(u8 **)(data_0216010c + off + 0x70) + 0x48) = y << 12;
-    return ret;
+    uploadResult = func_020a899c(*(void **)(data_0216010c + entryOffset + BATTLE_TEXT_OBJECT_TABLE));
+    *(s32 *)(*(u8 **)(data_0216010c + entryOffset + BATTLE_TEXT_OBJECT_TABLE) + BATTLE_TEXT_POSITION_Z) = z << BATTLE_TEXT_POSITION_SHIFT;
+    *(s32 *)(*(u8 **)(data_0216010c + entryOffset + BATTLE_TEXT_OBJECT_TABLE) + BATTLE_TEXT_POSITION_X) = x << BATTLE_TEXT_POSITION_SHIFT;
+    *(s32 *)(*(u8 **)(data_0216010c + entryOffset + BATTLE_TEXT_OBJECT_TABLE) + BATTLE_TEXT_POSITION_Y) = y << BATTLE_TEXT_POSITION_SHIFT;
+    return uploadResult;
 }
 
 void func_02089878(void)
