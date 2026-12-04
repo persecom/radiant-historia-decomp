@@ -24,4 +24,10 @@ enum ModelInstanceLayout {
     MODEL_INSTANCE_ANIMATION_RESOURCES_3 = 0x160,
     MODEL_INSTANCE_ANIMATION_RESOURCES_4 = 0x164
 };
+/* Nitro model-set blocks contain an embedded resource dictionary. */
+enum ModelSetLayout {
+    MODEL_SET_DICTIONARY = 8, MODEL_SET_COUNT = 9,
+    MODEL_SET_ENTRY_TABLE_OFFSET = 14,
+    RESOURCE_DICTIONARY_ENTRY_HEADER_SIZE = 4
+};
 #endif
