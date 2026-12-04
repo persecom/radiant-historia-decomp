@@ -126,6 +126,8 @@ enum PartyHudBlinkLayout {
 /* Three textured strips share a horizontal panel opening animation. */
 enum StripPanelAnimationField {
     STRIP_PANEL_SCALE_PERCENT = 0, STRIP_PANEL_REVEAL_X = 1,
+    STRIP_PANEL_FRAME = 2, STRIP_PANEL_DURATION = 8,
+    STRIP_PANEL_OPEN = 0, STRIP_PANEL_CLOSE = 1,
     STRIP_PANEL_BRIGHTNESS = 3, STRIP_PANEL_HEIGHT = 4,
     STRIP_PANEL_TRANSLATE_Y = 5,
     STRIP_PANEL_TRANSLATE_X = 6, STRIP_PANEL_TEMPLATE_STRIDE = 9,
