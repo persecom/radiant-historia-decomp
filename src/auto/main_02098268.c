@@ -56,24 +56,25 @@ break;
 }
 }
 
+/* Apply this tutorial step's command restrictions and restore them when it ends. */
 void func_020983ac(void) {
-u8 *p=(u8 *)data_0216011c;
-u8 **q=&data_02160a74;
-switch(*(u16 *)(p+0x2c)) {
+u8 *tutorial=(u8 *)data_0216011c;
+u8 **battleState=&data_02160a74;
+switch(*(u16 *)(tutorial+BATTLE_TUTORIAL_STEP)) {
 case 0: break;
-case 1: *(u16 *)(p+0x38)=2; *(u16 *)(*q+0x1b8)=1; (*q)[0x1c8]=2; break;
-case 2: *(u16 *)(p+0x38)=3; *(u16 *)(*q+0x1ba)=2; break;
-case 3: *(u16 *)(p+0x38)=1; *(u16 *)(*q+0x1b6)=1; break;
-case 4: *(u16 *)(p+0x38)=3; *(u16 *)(*q+0x1ba)=2; break;
-case 5: *(u16 *)(p+0x38)=4; *(u16 *)(p+0x42)=0; break;
+case 1: *(u16 *)(tutorial+BATTLE_TUTORIAL_SELECTION_GATE)=2; *(u16 *)(*battleState+0x1b8)=1; (*battleState)[0x1c8]=2; break;
+case 2: *(u16 *)(tutorial+BATTLE_TUTORIAL_SELECTION_GATE)=3; *(u16 *)(*battleState+0x1ba)=2; break;
+case 3: *(u16 *)(tutorial+BATTLE_TUTORIAL_SELECTION_GATE)=1; *(u16 *)(*battleState+BATTLE_COMMAND_CONFIGURED_MASK)=1; break;
+case 4: *(u16 *)(tutorial+BATTLE_TUTORIAL_SELECTION_GATE)=3; *(u16 *)(*battleState+0x1ba)=2; break;
+case 5: *(u16 *)(tutorial+BATTLE_TUTORIAL_SELECTION_GATE)=4; *(u16 *)(tutorial+BATTLE_TUTORIAL_GATE_TIMER)=0; break;
 case 6:
-*(u16 *)(*q+0x1b6)=0xffff;
-*(u16 *)(*q+0x1b0)=*(u16 *)(*q+0x1b6);
-func_020e9384(***(void ****)(*q+0xa0));
-*(u16 *)(*q+0x1b8)=255;
-*(u16 *)(*q+0x1ba)=7;
-(*q)[0x1c8]=0;
-*(u16 *)(p+0x38)=0;
+*(u16 *)(*battleState+BATTLE_COMMAND_CONFIGURED_MASK)=0xffff;
+*(u16 *)(*battleState+BATTLE_COMMAND_ENABLED_MASK)=*(u16 *)(*battleState+BATTLE_COMMAND_CONFIGURED_MASK);
+func_020e9384(***(void ****)(*battleState+BATTLE_SEARCH_UI_TURN));
+*(u16 *)(*battleState+0x1b8)=255;
+*(u16 *)(*battleState+0x1ba)=7;
+(*battleState)[0x1c8]=0;
+*(u16 *)(tutorial+BATTLE_TUTORIAL_SELECTION_GATE)=0;
 break;
 }
 }
