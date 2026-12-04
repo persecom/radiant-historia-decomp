@@ -255,15 +255,16 @@ void func_020bdbe8(s32 slot, volatile s32 x, s32 unused, volatile s32 z, ...)
     *((u32 *)((data_02160200 + (slot * 4)) + FIELD_RETURN_FLAGS)) = ((u32 *)data_02160200)[flagWordIndex];
 }
 
-s32 func_020bdcc0(s32 arg0) {
-    u16 v = *(u16 *)(data_02160200 + arg0 * 2 + 0x17c);
-    if (v == 0 || *(void **)(data_02160200 + arg0 * 4 + 0x184) == NULL) {
+/* Restore a valid return slot's area, X/Z coordinates, and saved field mode. */
+s32 func_020bdcc0(s32 slotIndex) {
+    u16 area = *(u16 *)(data_02160200 + slotIndex * 2 + FIELD_RETURN_AREA);
+    if (area == 0 || *(void **)(data_02160200 + slotIndex * 4 + FIELD_RETURN_FLAGS) == NULL) {
         return 0;
     }
-    *(u16 *)(data_02160204 + 0x72) = v;
-    *(BDPair *)(data_02160204 + 0x74) = *(BDPair *)(data_02160200 + arg0 * 4 + 0x170);
-    s32 next = arg0 + 1;
-    data_02160200[0x16c] = *(u8 *)(data_02160200 + next + 0x16c);
+    *(u16 *)(data_02160204 + FIELD_RUNTIME_AREA_TYPE) = area;
+    *(FieldSaveHalfwordPair *)(data_02160204 + FIELD_RUNTIME_PLAYER_X) = *(FieldSaveHalfwordPair *)(data_02160200 + slotIndex * 4 + FIELD_RETURN_POSITION_X);
+    s32 modeIndex = slotIndex + 1;
+    data_02160200[FIELD_RETURN_MODES] = *(u8 *)(data_02160200 + modeIndex + FIELD_RETURN_MODES);
     return 1;
 }
 
