@@ -100,41 +100,42 @@ extern s32 func_020f50bc(void *, void *, void *);
 extern void func_020f5114(void *, s32);
 extern void func_021167f0(void *, void *);
 
-void func_020a7598(void *arg0) {
-    Struct20_020a7598 s0 = data_0214364c;
-    Struct108_020a7598 s1 = data_02143660;
-    u8 *p5;
-    u8 *p6;
-    u8 i;
+/* Create three preset sprites, bind their shared group, and append them to the list. */
+void func_020a7598(void *spriteList) {
+    Struct20_020a7598 spriteConfig = data_0214364c;
+    Struct108_020a7598 spritePresets = data_02143660;
+    u8 *spriteNode;
+    u8 *sprite;
+    u8 presetIndex;
 
-    for (i = 0; i < 3; i++) {
-        u32 id;
-        u8 *p2;
-        p5 = func_020a7460();
-        p6 = *(u8 **)(p5 + 4);
-        id = ((u32 *)&s1)[i * 9 + 4];
-        p2 = func_020f4d40(id);
-        if (p2 == NULL) {
-            p2 = func_020f4c2c(id);
+    for (presetIndex = 0; presetIndex < 3; presetIndex++) {
+        u32 groupId;
+        u8 *spriteGroup;
+        spriteNode = func_020a7460();
+        sprite = *(u8 **)(spriteNode + 4);
+        groupId = ((u32 *)&spritePresets)[presetIndex * 9 + 4];
+        spriteGroup = func_020f4d40(groupId);
+        if (spriteGroup == NULL) {
+            spriteGroup = func_020f4c2c(groupId);
         }
-        *(u16 *)(p5 + 8) = 0;
-        *(u16 *)(p5 + 0xa) = 0;
-        *(u8 *)(p5 + 0) = (u8)((u32 *)&s1)[i * 9 + 8];
-        *(u32 *)(p2 + 0x20) = 0x1000;
-        *(u32 *)(p2 + 0x24) = 0x1000;
-        *(u32 *)(p6 + 0x48) = ((u32 *)&s1)[i * 9 + 5];
-        *(u32 *)(p6 + 0x8) = ((u32 *)&s1)[i * 9 + 0];
-        *(u32 *)(p6 + 0xc) = ((u32 *)&s1)[i * 9 + 1];
-        *(u8 *)(p6 + 0x10) = 0;
-        *(u16 *)(p6 + 0x44) = 3;
-        s0.unk_04 = ((u32 *)&s1)[i * 9 + 2];
-        s0.unk_08 = ((u32 *)&s1)[i * 9 + 3];
-        s0.unk_0c = ((u32 *)&s1)[i * 9 + 7];
-        if (func_020f50bc(p6, &s0, p2) == 0) {
+        *(u16 *)(spriteNode + 8) = 0;
+        *(u16 *)(spriteNode + 0xa) = 0;
+        *(u8 *)(spriteNode + 0) = (u8)((u32 *)&spritePresets)[presetIndex * 9 + 8];
+        *(u32 *)(spriteGroup + 0x20) = 0x1000;
+        *(u32 *)(spriteGroup + 0x24) = 0x1000;
+        *(u32 *)(sprite + 0x48) = ((u32 *)&spritePresets)[presetIndex * 9 + 5];
+        *(u32 *)(sprite + 0x8) = ((u32 *)&spritePresets)[presetIndex * 9 + 0];
+        *(u32 *)(sprite + 0xc) = ((u32 *)&spritePresets)[presetIndex * 9 + 1];
+        *(u8 *)(sprite + 0x10) = 0;
+        *(u16 *)(sprite + 0x44) = 3;
+        spriteConfig.unk_04 = ((u32 *)&spritePresets)[presetIndex * 9 + 2];
+        spriteConfig.unk_08 = ((u32 *)&spritePresets)[presetIndex * 9 + 3];
+        spriteConfig.unk_0c = ((u32 *)&spritePresets)[presetIndex * 9 + 7];
+        if (func_020f50bc(sprite, &spriteConfig, spriteGroup) == 0) {
             return;
         }
-        func_020f5114(p6, 1);
-        func_021167f0(arg0, p5);
+        func_020f5114(sprite, 1);
+        func_021167f0(spriteList, spriteNode);
     }
 }
 
