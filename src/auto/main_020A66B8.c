@@ -274,20 +274,21 @@ s32 func_020a6d54(u8 *sprite) {
     return 0;
 }
 
-s32 func_020a6dd8(u32 arg0, u32 arg1) {
-    u8 *g = data_021600e4;
-    switch (arg0) {
-    case 0:
-        *(u32 *)(g + 0x13ec) = 0;
+s32 func_020a6dd8(u32 operation, u32 actionMask) {
+    /* Update UI action flags or test whether any requested action is active. */
+    u8 *ui = data_021600e4;
+    switch (operation) {
+    case UI_ACTION_FLAGS_RESET:
+        *(u32 *)(ui + UI_ACTION_FLAGS_OFFSET) = 0;
         break;
-    case 1:
-        *(u32 *)(g + 0x13ec) |= arg1;
+    case UI_ACTION_FLAGS_SET:
+        *(u32 *)(ui + UI_ACTION_FLAGS_OFFSET) |= actionMask;
         break;
-    case 2:
-        *(u32 *)(g + 0x13ec) &= ~arg1;
+    case UI_ACTION_FLAGS_CLEAR:
+        *(u32 *)(ui + UI_ACTION_FLAGS_OFFSET) &= ~actionMask;
         break;
-    case 3:
-        if (*(u32 *)(g + 0x13ec) & arg1) {
+    case UI_ACTION_FLAGS_TEST:
+        if (*(u32 *)(ui + UI_ACTION_FLAGS_OFFSET) & actionMask) {
             return 1;
         }
         break;
