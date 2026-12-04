@@ -1,6 +1,8 @@
 /* 43 functions from 0x020A94B8 to 0x020AA464 (main), found by ds-decomp. */
 #include "common.h"
 #include "object_grid_occupancy.h"
+#include "fx_matrix44.h"
+#include "quad_renderer.h"
 
 extern void *data_02155c3c;
 extern char data_02150098[];
@@ -44,18 +46,19 @@ void func_020a9d60(void *arg0) {
     }
 }
 
-void func_020a9d9c(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 a[2];
-    s32 b[2];
-    u16 angle;
-    a[0] = arg0;
-    a[1] = arg1;
-    b[0] = arg2;
-    b[1] = arg3;
-    func_020a655c(a, b, (u16)(func_02002404(arg2 - arg0, arg3 - arg1) - 0x4000), 1, 150);
-    angle = func_02002404(a[0] - b[0], a[1] - b[1]);
-    angle -= 0x4000;
-    func_020a655c(a, b, angle, 1, 150);
+/* Draw the red connection strip twice with opposite perpendicular offsets. */
+void func_020a9d9c(s32 startX, s32 startY, s32 endX, s32 endY) {
+    s32 start[2];
+    s32 end[2];
+    u16 perpendicularAngle;
+    start[0] = startX;
+    start[1] = startY;
+    end[0] = endX;
+    end[1] = endY;
+    func_020a655c(start, end, (u16)(func_02002404(endX - startX, endY - startY) - FX_ANGLE_90), 1, UI_CONNECTION_LINE_DEPTH);
+    perpendicularAngle = func_02002404(start[0] - end[0], start[1] - end[1]);
+    perpendicularAngle -= FX_ANGLE_90;
+    func_020a655c(start, end, perpendicularAngle, 1, UI_CONNECTION_LINE_DEPTH);
 }
 
 void func_020a9e38(volatile s16 *arg0, volatile s16 *arg1) {
