@@ -454,22 +454,23 @@ void func_020aadd8(void) {
     func_020ade8c(3);
 }
 
+/* Fade in the panel while sliding it into place, completing when the side panel arrives. */
 s32 func_020aadf8(void) {
-    u8 *p2 = func_020ade60(2);
-    u8 *p1;
-    func_020aaa60(p2 + 0xc, 1, 0x1f, 4, *(s32 *)(p2 + 8));
-    p1 = func_020ade60(1);
-    func_020aaaec((s32 *)(p1 + 4), 0x39, 0, 4, *(s32 *)(p1 + 8));
+    u8 *alphaAnimation = func_020ade60(SHOP_PANEL_ALPHA_ANIMATION);
+    u8 *positionAnimation;
+    func_020aaa60(alphaAnimation + SHOP_PANEL_ENTRANCE_ALPHA, SHOP_PANEL_ENTRANCE_MIN_ALPHA, SHOP_PANEL_OPAQUE_ALPHA, SHOP_PANEL_ENTRANCE_FRAMES, *(s32 *)(alphaAnimation + SHOP_PANEL_CYCLE_TIMER));
+    positionAnimation = func_020ade60(SHOP_LOWER_PANEL_ANIMATION);
+    func_020aaaec((s32 *)(positionAnimation + SHOP_PANEL_ANIMATION_Y), SHOP_PANEL_ENTRANCE_START_Y, 0, SHOP_PANEL_ENTRANCE_FRAMES, *(s32 *)(positionAnimation + SHOP_PANEL_CYCLE_TIMER));
     if (func_020aae98() != 0) {
-        *(s32 *)(p1 + 8) = 0;
-        *(s32 *)(p2 + 8) = 0;
-        *(u8 *)(p2 + 0xc) = 1;
-        *(u8 *)(p2 + 0xd) = 0;
+        *(s32 *)(positionAnimation + SHOP_PANEL_CYCLE_TIMER) = 0;
+        *(s32 *)(alphaAnimation + SHOP_PANEL_CYCLE_TIMER) = 0;
+        *(u8 *)(alphaAnimation + SHOP_PANEL_ENTRANCE_ALPHA) = 1;
+        *(u8 *)(alphaAnimation + SHOP_PANEL_CYCLE_STATE) = 0;
         return 1;
     }
-    *(u8 *)(p2 + 0xd) = 1;
-    *(s32 *)(p2 + 8) += 1;
-    *(s32 *)(p1 + 8) = *(s32 *)(p2 + 8);
+    *(u8 *)(alphaAnimation + SHOP_PANEL_CYCLE_STATE) = 1;
+    *(s32 *)(alphaAnimation + SHOP_PANEL_CYCLE_TIMER) += 1;
+    *(s32 *)(positionAnimation + SHOP_PANEL_CYCLE_TIMER) = *(s32 *)(alphaAnimation + SHOP_PANEL_CYCLE_TIMER);
     return 0;
 }
 
