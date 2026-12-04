@@ -97,21 +97,22 @@ u16 func_020bd490(u32 query, u8 slotIndex) {
     return 0;
 }
 
+/* Restore the seven runtime party slots from the persistent save record. */
 void func_020bd574(void) {
-    u8 i;
-    for (i = 0; i < 7; i++) {
-        u8 *p = func_020bd438(i);
-        if (p == NULL) {
+    u8 slotIndex;
+    for (slotIndex = 0; slotIndex < PARTY_SLOT_COUNT; slotIndex++) {
+        u8 *slot = func_020bd438(slotIndex);
+        if (slot == NULL) {
             func_020bd3b8(
-                i,
-                *(u16 *)(data_02160078 + 0x14d0 + i * 4),
-                *(u8 *)(data_02160078 + 0x14d2 + i * 4),
-                *(u8 *)(data_02160078 + 0x14d3 + i * 4)
+                slotIndex,
+                *(u16 *)(data_02160078 + PARTY_SLOT_SAVE_FLAGS + slotIndex * PARTY_SLOT_RECORD_SIZE),
+                *(u8 *)(data_02160078 + PARTY_SLOT_SAVE_CHARACTER_INDEX + slotIndex * PARTY_SLOT_RECORD_SIZE),
+                *(u8 *)(data_02160078 + PARTY_SLOT_SAVE_OVERRIDE_CHARACTER_ID + slotIndex * PARTY_SLOT_RECORD_SIZE)
             );
         } else {
-            *(u16 *)(p + 0) = *(u16 *)(data_02160078 + 0x14d0 + i * 4);
-            *(u8 *)(p + 2) = *(u8 *)(data_02160078 + 0x14d2 + i * 4);
-            *(u8 *)(p + 3) = *(u8 *)(data_02160078 + 0x14d3 + i * 4);
+            *(u16 *)(slot + 0) = *(u16 *)(data_02160078 + PARTY_SLOT_SAVE_FLAGS + slotIndex * PARTY_SLOT_RECORD_SIZE);
+            *(u8 *)(slot + PARTY_SLOT_CHARACTER_INDEX) = *(u8 *)(data_02160078 + PARTY_SLOT_SAVE_CHARACTER_INDEX + slotIndex * PARTY_SLOT_RECORD_SIZE);
+            *(u8 *)(slot + PARTY_SLOT_OVERRIDE_CHARACTER_ID) = *(u8 *)(data_02160078 + PARTY_SLOT_SAVE_OVERRIDE_CHARACTER_ID + slotIndex * PARTY_SLOT_RECORD_SIZE);
         }
     }
 }
