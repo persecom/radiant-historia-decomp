@@ -2,6 +2,15 @@
  * in new headers next to it. */
 #ifndef COMMON_H
 #define COMMON_H
+/* Sprite actions select animation sequences; restarting invalidates the cached direction. */
+enum SpriteActionLayout {
+    SPRITE_ACTION_DIRECTION = 0xc, SPRITE_ACTION_TABLE = 0x10,
+    SPRITE_ACTION_ENTRY_BYTES = 4, SPRITE_ACTION_SEQUENCE = 2,
+    SPRITE_ACTION_NONE = 0, SPRITE_ACTION_KIND_4 = 4,
+    SPRITE_ACTION_KIND_14 = 14, SPRITE_ACTION_KIND_15 = 15,
+    SPRITE_ACTION_DIRECTION_INVALID = 0xffff,
+    SPRITE_ANIMATION_RESOURCES = 0x58, SPRITE_ANIMATION_BANK = 0xc
+};
 /* Scoped allocation groups retain cleanup callbacks beside 32-byte-aligned payloads. */
 enum ScopedHeapLayout {
     SCOPED_HEAP_GROUPS = 4, SCOPED_HEAP_GROUP_COUNT = 0xc,
