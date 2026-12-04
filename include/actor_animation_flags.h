@@ -6,4 +6,17 @@ typedef struct UnkStruct_020ddfd0 {
     u8 unk70_0 : 1;
     u8 unk70_1 : 1;
 } UnkStruct_020ddfd0;
+/* Distance attenuation uses Q12 actor coordinates and the DS square-root unit. */
+enum {
+    ACTOR_POSITION_Y = 0x04,
+    ACTOR_DISTANCE_FACTOR = 0x54,
+    ACTOR_DISTANCE_RANGE = 0xa00,
+    ACTOR_DISTANCE_FACTOR_MIN = 0xc00,
+    ACTOR_DISTANCE_FACTOR_MAX = 0x2000,
+    ACTOR_DISTANCE_FACTOR_BIAS = 0x600,
+    DS_SQRT_CONTROL = 0x040002b0,
+    DS_SQRT_RESULT = 0x040002b4,
+    DS_SQRT_MODE_64 = 1,
+    DS_SQRT_BUSY = 0x8000
+};
 #endif
