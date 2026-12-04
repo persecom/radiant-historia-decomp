@@ -239,43 +239,47 @@ s32 func_0200d790(u8 *,u32,u32);
 u32 func_0200d524(u8 *);
 s32 func_0200bd18(u8 *overlayInfo,void *processorArg,void *overlayIdArg) {
     /* Load an overlay table entry and resolve its backing file bounds. */
-s32 processor=(s32)processorArg;
-u32 overlayId=(u32)overlayIdArg;
-u32 *overlayTable=processor==0?data_0215ef80:data_0215ef88;
-s32 success=0;
-u32 entryOffset=overlayId<<5;
-if(overlayTable[0]) {
-u8 fileStorage[0x48]; FSFileID fileId;
-if(entryOffset>=overlayTable[1])goto done;
-func_0200b888(fileStorage);
-func_02009008((void *)(overlayTable[0]+entryOffset),overlayInfo,FS_OVERLAY_TABLE_ENTRY_SIZE);
-*(s32 *)(overlayInfo+FS_OVERLAY_INFO_PROCESSOR)=processor;
-func_0200bcec(&fileId,overlayInfo);
-if(!func_0200b9c8(fileStorage,fileId))goto done;
-*(u32 *)(overlayInfo+FS_OVERLAY_INFO_FILE_START)=func_0200d524(fileStorage);
-*(u32 *)(overlayInfo+FS_OVERLAY_INFO_FILE_LENGTH)=func_0200bab8(fileStorage);
-func_0200baa4(fileStorage);
-success=1;
-} else {
-u8 fileStorage[0x48];FSFileID fileId;
-if(processor==0)overlayTable=(u32 *)(func_0200f9a4()+0x50);
-else overlayTable=(u32 *)(func_0200f9a4()+0x58);
-if(entryOffset>=overlayTable[1])goto done;
-func_0200b888(fileStorage);
-if(!func_0200d790(fileStorage,overlayTable[0]+entryOffset,overlayTable[0]+overlayTable[1]))goto done;
-if(func_0200bb3c(fileStorage,overlayInfo,FS_OVERLAY_TABLE_ENTRY_SIZE)!=FS_OVERLAY_TABLE_ENTRY_SIZE) {
-func_0200baa4(fileStorage);goto done;
-}
-func_0200baa4(fileStorage);
-*(s32 *)(overlayInfo+FS_OVERLAY_INFO_PROCESSOR)=processor;
-func_0200bcec(&fileId,overlayInfo);
-if(!func_0200b9c8(fileStorage,fileId))goto done;
-*(u32 *)(overlayInfo+FS_OVERLAY_INFO_FILE_START)=func_0200d524(fileStorage);
-*(u32 *)(overlayInfo+FS_OVERLAY_INFO_FILE_LENGTH)=func_0200bab8(fileStorage);
-func_0200baa4(fileStorage);
-success=1;
-}
-done:return success;
+    s32 processor=(s32)processorArg;
+    u32 overlayId=(u32)overlayIdArg;
+    u32 *overlayTable=processor==0?data_0215ef80:data_0215ef88;
+    s32 success=0;
+    u32 entryOffset=overlayId<<5;
+    if(overlayTable[0]) {
+        u8 fileStorage[0x48];
+        FSFileID fileId;
+        if(entryOffset>=overlayTable[1])goto done;
+        func_0200b888(fileStorage);
+        func_02009008((void *)(overlayTable[0]+entryOffset),overlayInfo,FS_OVERLAY_TABLE_ENTRY_SIZE);
+        *(s32 *)(overlayInfo+FS_OVERLAY_INFO_PROCESSOR)=processor;
+        func_0200bcec(&fileId,overlayInfo);
+        if(!func_0200b9c8(fileStorage,fileId))goto done;
+        *(u32 *)(overlayInfo+FS_OVERLAY_INFO_FILE_START)=func_0200d524(fileStorage);
+        *(u32 *)(overlayInfo+FS_OVERLAY_INFO_FILE_LENGTH)=func_0200bab8(fileStorage);
+        func_0200baa4(fileStorage);
+        success=1;
+    }
+    else {
+        u8 fileStorage[0x48];
+        FSFileID fileId;
+        if(processor==0)overlayTable=(u32 *)(func_0200f9a4()+0x50);
+        else overlayTable=(u32 *)(func_0200f9a4()+0x58);
+        if(entryOffset>=overlayTable[1])goto done;
+        func_0200b888(fileStorage);
+        if(!func_0200d790(fileStorage,overlayTable[0]+entryOffset,overlayTable[0]+overlayTable[1]))goto done;
+        if(func_0200bb3c(fileStorage,overlayInfo,FS_OVERLAY_TABLE_ENTRY_SIZE)!=FS_OVERLAY_TABLE_ENTRY_SIZE) {
+            func_0200baa4(fileStorage);
+            goto done;
+        }
+        func_0200baa4(fileStorage);
+        *(s32 *)(overlayInfo+FS_OVERLAY_INFO_PROCESSOR)=processor;
+        func_0200bcec(&fileId,overlayInfo);
+        if(!func_0200b9c8(fileStorage,fileId))goto done;
+        *(u32 *)(overlayInfo+FS_OVERLAY_INFO_FILE_START)=func_0200d524(fileStorage);
+        *(u32 *)(overlayInfo+FS_OVERLAY_INFO_FILE_LENGTH)=func_0200bab8(fileStorage);
+        func_0200baa4(fileStorage);
+        success=1;
+    }
+    done:return success;
 }
 
 s32 func_0200be78(u8 *arg0) {
