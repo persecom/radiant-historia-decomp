@@ -3,6 +3,13 @@
 #ifndef COMMON_H
 #define COMMON_H
 
+/* Word indices in the SVM worker state and startup configuration. */
+enum SvmWorkerStateIndex {
+    SVM_WORKER_RUNNING = 0, SVM_WORKER_STOPPED = 1,
+    SVM_WORKER_LOOP_COUNT = 0x270 / 4,
+    SVM_STARTUP_CALLBACK_CALLED = 9
+};
+
 /* Fixed scratch size used when extracting decimal digits from an AI script token. */
 enum { BATTLE_BRAIN_TOKEN_BUFFER_SIZE = 32 };
 
