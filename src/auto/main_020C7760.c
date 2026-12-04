@@ -283,17 +283,18 @@ break;
 }
 }
 
-void func_020c7f6c(void *arg0, s32 arg1, s16 arg2) {
-    u8 *self = (u8 *)arg0;
-    u16 i;
-    u32 count = func_020c9c34(*(void **)(self + 0x4c));
-    for (i = 0; i < count; i++) {
-        u8 *obj = ui_child_list_get(*(void **)(self + 0x4c), i);
-        *(s16 *)(obj + 0x3a) = arg1 + (*(s16 *)(obj + 0x3a) - *(s16 *)(self + 0x3a));
-        *(s16 *)(obj + 0x3c) = arg2 + (*(s16 *)(obj + 0x3c) - *(s16 *)(self + 0x3c));
+/* Move the slice widget and its children while preserving each child's relative position. */
+void func_020c7f6c(void *widget, s32 x, s16 y) {
+    u8 *self = (u8 *)widget;
+    u16 childIndex;
+    u32 childCount = func_020c9c34(*(void **)(self + UI_WIDGET_SLICE_CHILDREN));
+    for (childIndex = 0; childIndex < childCount; childIndex++) {
+        u8 *child = ui_child_list_get(*(void **)(self + UI_WIDGET_SLICE_CHILDREN), childIndex);
+        *(s16 *)(child + UI_WIDGET_SLICE_X) = x + (*(s16 *)(child + UI_WIDGET_SLICE_X) - *(s16 *)(self + UI_WIDGET_SLICE_X));
+        *(s16 *)(child + UI_WIDGET_SLICE_Y) = y + (*(s16 *)(child + UI_WIDGET_SLICE_Y) - *(s16 *)(self + UI_WIDGET_SLICE_Y));
     }
-    *(s16 *)(self + 0x3a) = arg1;
-    *(s16 *)(self + 0x3c) = arg2;
+    *(s16 *)(self + UI_WIDGET_SLICE_X) = x;
+    *(s16 *)(self + UI_WIDGET_SLICE_Y) = y;
 }
 
 extern void func_020c7f6c(void *, s32, s16);
