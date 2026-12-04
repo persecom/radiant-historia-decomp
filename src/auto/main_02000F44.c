@@ -236,34 +236,35 @@ void func_02001508(const Mtx43 *left, const Mtx43 *right, Mtx43 *destination)
 extern void func_02002274(const s32 *, s32 *);
 extern void func_02002194(const s32 *, const s32 *, s32 *);
 extern s32 func_02002158(const s32 *, const s32 *);
-void func_02001720(const s32 *camPos, const s32 *camUp, const s32 *target, s32 *mtx) {
-    s32 vLook[3];
-    s32 vRight[3];
-    s32 vUp[3];
+void func_02001720(const s32 *cameraPosition, const s32 *cameraUp, const s32 *target, FxAffineMatrix43 *viewMatrix) {
+    /* Build a Q20.12 look-at view matrix from the camera position, up vector, and target. */
+    s32 backward[3];
+    s32 right[3];
+    s32 up[3];
 
-    vLook[0] = camPos[0] - target[0];
-    vLook[1] = camPos[1] - target[1];
-    vLook[2] = camPos[2] - target[2];
-    func_02002274(vLook, vLook);
+    backward[0] = cameraPosition[0] - target[0];
+    backward[1] = cameraPosition[1] - target[1];
+    backward[2] = cameraPosition[2] - target[2];
+    func_02002274(backward, backward);
 
-    func_02002194(camUp, vLook, vRight);
-    func_02002274(vRight, vRight);
+    func_02002194(cameraUp, backward, right);
+    func_02002274(right, right);
 
-    func_02002194(vLook, vRight, vUp);
+    func_02002194(backward, right, up);
 
-    mtx[0] = vRight[0];
-    mtx[1] = vUp[0];
-    mtx[2] = vLook[0];
-    mtx[3] = vRight[1];
-    mtx[4] = vUp[1];
-    mtx[5] = vLook[1];
-    mtx[6] = vRight[2];
-    mtx[7] = vUp[2];
-    mtx[8] = vLook[2];
+    viewMatrix->v[0] = right[0];
+    viewMatrix->v[1] = up[0];
+    viewMatrix->v[2] = backward[0];
+    viewMatrix->v[3] = right[1];
+    viewMatrix->v[4] = up[1];
+    viewMatrix->v[5] = backward[1];
+    viewMatrix->v[6] = right[2];
+    viewMatrix->v[7] = up[2];
+    viewMatrix->v[8] = backward[2];
 
-    mtx[9] = -func_02002158(camPos, vRight);
-    mtx[10] = -func_02002158(camPos, vUp);
-    mtx[11] = -func_02002158(camPos, vLook);
+    viewMatrix->v[9] = -func_02002158(cameraPosition, right);
+    viewMatrix->v[10] = -func_02002158(cameraPosition, up);
+    viewMatrix->v[11] = -func_02002158(cameraPosition, backward);
 }
 
 void func_02001834(u32 *p) {
