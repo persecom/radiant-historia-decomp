@@ -15,6 +15,18 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Battle text objects and their fixed-point display positions. */
+enum BattleTextLayout {
+    BATTLE_TEXT_ENTRY_STRIDE = 0x50,
+    BATTLE_TEXT_FONT_TABLE = 0x48,
+    BATTLE_TEXT_OBJECT_TABLE = 0x70,
+    BATTLE_TEXT_RESET_CALLBACK = 4,
+    BATTLE_TEXT_POSITION_X = 0x44,
+    BATTLE_TEXT_POSITION_Y = 0x48,
+    BATTLE_TEXT_POSITION_Z = 0x4c,
+    BATTLE_TEXT_POSITION_SHIFT = 12
+};
+
 /* ARM branch encodings recognized by the overlay instruction cipher. */
 enum InstructionCipherConstants {
     CIPHER_BRANCH_NONE = 0, CIPHER_BRANCH_BLX = 1,
