@@ -49,14 +49,15 @@ extern void func_020020f8(void *, void *, void *);
 
 extern void func_020c2e80(void);
 
+/* Reset the turn setup as needed, then insert eleven actors into the turn queue. */
 void func_020327b4(void) {
-    u16 n;
-    u16 count, i;
-    u8 *p;
+    u16 queuedActionCount;
+    u16 insertedActorCount, actorIndex;
+    u8 *entry;
     func_020321cc(4);
     if (*(u16 *)(data_02160090 + 0x50) == 0) {
-        n = 0;
-        data_02160090[0x7f] = n;
+        queuedActionCount = 0;
+        data_02160090[0x7f] = queuedActionCount;
         if (*(u32 *)(data_02160244 + 0x7c) & 0x20) {
             if (*(u16 *)(data_02160244 + 0xf4) == 3) func_02032488(3);
             else if (*(u16 *)(data_02160244 + 0xf4) == 4) func_02032488(4);
@@ -66,28 +67,28 @@ void func_020327b4(void) {
             else if (data_02160204[0x8d] == 2) func_02032488(2);
             else {
                 func_02032354(1);
-                p = *(u8 **)(data_02160090 + 0x48);
-                while (p != 0) {
-                    n++;
-                    p = *(u8 **)(p + 0x24);
+                entry = *(u8 **)(data_02160090 + 0x48);
+                while (entry != 0) {
+                    queuedActionCount++;
+                    entry = *(u8 **)(entry + 0x24);
                 }
-                if (n == 0x10000) {
-                    i = 0;
+                if (queuedActionCount == 0x10000) {
+                    actorIndex = 0;
                 }
             }
         }
     } else {
         func_02032354(0);
     }
-    i = 0;
-    count = 0;
+    actorIndex = 0;
+    insertedActorCount = 0;
     for (;;) {
-        p = func_020c2dd8(i);
-        if (p != 0) {
-            func_02031da0(*(u8 **)(p + 4), *(s32 *)(p + 12), *(u8 **)(p + 8), (s32)p, i);
-            count++;
-            if (count == 11) return;
+        entry = func_020c2dd8(actorIndex);
+        if (entry != 0) {
+            func_02031da0(*(u8 **)(entry + 4), *(s32 *)(entry + 12), *(u8 **)(entry + 8), (s32)entry, actorIndex);
+            insertedActorCount++;
+            if (insertedActorCount == 11) return;
         }
-        i++;
+        actorIndex++;
     }
 }
