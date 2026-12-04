@@ -267,19 +267,20 @@ void func_02005298(s32 bankMask) {
     func_02004810(data_0215cd60[VRAM_ALLOCATION_LCDC]);
 }
 
-void func_02005318(s32 arg0) {
-    data_0215cd60[0] = (data_0215cd60[0] | data_0215cd60[12]) & ~arg0;
-    data_0215cd60[12] = arg0;
-    switch (arg0) {
-    case 0x100:
-        *(volatile u32 *)0x04001000 |= 0x80000000;
-        *(volatile u8 *)0x04000249 = 0x83;
+void func_02005318(s32 bankMask) {
+    /* Assign bank I to sub-engine OBJ extended palettes and return released banks to LCDC. */
+    data_0215cd60[VRAM_ALLOCATION_LCDC] = (data_0215cd60[VRAM_ALLOCATION_LCDC] | data_0215cd60[VRAM_ALLOCATION_SUB_OBJ_EXT_PALETTE]) & ~bankMask;
+    data_0215cd60[VRAM_ALLOCATION_SUB_OBJ_EXT_PALETTE] = bankMask;
+    switch (bankMask) {
+    case VRAM_BANK_I:
+        *(volatile u32 *)GXS_REG_DISPCNT |= GX_OBJ_EXT_PALETTE_ENABLE;
+        *(volatile u8 *)VRAM_CONTROL_I = VRAM_SUB_OBJ_EXT_PALETTE;
         break;
     case 0:
-        *(volatile u32 *)0x04001000 &= ~0x80000000;
+        *(volatile u32 *)GXS_REG_DISPCNT &= ~GX_OBJ_EXT_PALETTE_ENABLE;
         break;
     }
-    func_02004810(data_0215cd60[0]);
+    func_02004810(data_0215cd60[VRAM_ALLOCATION_LCDC]);
 }
 
 s32 func_02005398(u16 *arg0) {
