@@ -160,20 +160,21 @@ void func_021108f0(u8 *screen, u32 visibleTabs) {
     }
 }
 
-void func_02110a28(u8 *arg0) {
-    u8 *obj;
-    u32 count = func_020c9c34(*(void **)(arg0 + 0x30));
-    u16 i;
-    for (i = 0; i < count; i++) {
-        obj = ui_child_list_get(*(void **)(arg0 + 0x30), i);
+/* Refresh each child's state callback from its active and disabled flags. */
+void func_02110a28(u8 *screen) {
+    u8 *widget;
+    u32 childCount = func_020c9c34(*(void **)(screen + UI_SCREEN_CHILDREN));
+    u16 childIndex;
+    for (childIndex = 0; childIndex < childCount; childIndex++) {
+        widget = ui_child_list_get(*(void **)(screen + UI_SCREEN_CHILDREN), childIndex);
         {
-            s32 flag = func_020c73d8((u16 *)obj);
-            s32 on = func_020c7408((u16 *)obj) == 0 ? 1 : 0;
-            flag = flag & on;
-            if (flag != 0) {
-                ((void (*)(u8 *, s32, s32))(*(void **)(obj + 0x24)))(obj, 1, 1);
+            s32 active = func_020c73d8((u16 *)widget);
+            s32 enabled = func_020c7408((u16 *)widget) == 0 ? 1 : 0;
+            active = active & enabled;
+            if (active != 0) {
+                ((void (*)(u8 *, s32, s32))(*(void **)(widget + UI_WIDGET_STATE_CALLBACK)))(widget, 1, 1);
             } else {
-                ((void (*)(u8 *, s32, s32))(*(void **)(obj + 0x24)))(obj, 0, 0);
+                ((void (*)(u8 *, s32, s32))(*(void **)(widget + UI_WIDGET_STATE_CALLBACK)))(widget, 0, 0);
             }
         }
     }
