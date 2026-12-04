@@ -1,5 +1,6 @@
 /* 36 functions from 0x0210F550 to 0x02110518 (main), found by ds-decomp. */
 #include "common.h"
+#include "packed_file.h"
 typedef struct { s16 v[10]; } Config_021100e4;
 extern const Config_021100e4 data_02144bb8;
 extern u8 *func_020c9b24(void *, u16, u8);
@@ -190,28 +191,29 @@ void func_0210fe40(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
 
 #pragma optimization_level 3
 #pragma opt_loop_invariants off
-s32 func_0210feb8(u32 a, u32 b, u32 size, u32 path, u32 packed) {
-s8 prefix[256], name[256], full[256];
-s32 i, j;
-s8 *out;
-if (!packed) { func_0210fe40(a,b,size,path); return; }
+/* Queue a file request, expanding packed entries beneath the supplied path directory. */
+s32 func_0210feb8(u32 requestKind, u32 sourceAddress, u32 fileBytes, u32 pathAddress, u32 isPacked) {
+s8 directory[PACKED_FILE_HEADER_BYTES], entryName[PACKED_FILE_HEADER_BYTES], fullPath[PACKED_FILE_HEADER_BYTES];
+s32 pathIndex, sourceOffset;
+s8 *destinationPath;
+if (!isPacked) { func_0210fe40(requestKind,sourceAddress,fileBytes,pathAddress); return; }
 func_02108ffc();
-for(i=0;i<256;i++) {
- if (((s8 *)path)[i]) prefix[i]=((s8 *)path)[i];
- else { j=i-1; for(;;) { if(prefix[j-1]=='/') { prefix[j]=0; break; } j--; } }
+for(pathIndex=0;pathIndex<PACKED_FILE_HEADER_BYTES;pathIndex++) {
+ if (((s8 *)pathAddress)[pathIndex]) directory[pathIndex]=((s8 *)pathAddress)[pathIndex];
+ else { sourceOffset=pathIndex-1; for(;;) { if(directory[sourceOffset-1]=='/') { directory[sourceOffset]=0; break; } sourceOffset--; } }
 }
-j=0;
+sourceOffset=0;
 for(;;) {
 func_02108ffc();
-func_0210fdc4((u8 *)(out=full),(u32)prefix,252);
-func_0210fdc4((u8 *)name,b+j,252);
-if(name[0]==0) return name[0];
-func_0210fdc4((u8 *)&size,b+(j+252),4);
-j+=256;
-func_020123cc(out,name);
-func_0210fe40(a,b+j,size,(u32)out);
-size=((s32)size+63)/64*64;
-j+=size;
+func_0210fdc4((u8 *)(destinationPath=fullPath),(u32)directory,PACKED_FILE_PATH_BYTES);
+func_0210fdc4((u8 *)entryName,sourceAddress+sourceOffset,PACKED_FILE_PATH_BYTES);
+if(entryName[0]==0) return entryName[0];
+func_0210fdc4((u8 *)&fileBytes,sourceAddress+(sourceOffset+PACKED_FILE_PATH_BYTES),4);
+sourceOffset+=PACKED_FILE_HEADER_BYTES;
+func_020123cc(destinationPath,entryName);
+func_0210fe40(requestKind,sourceAddress+sourceOffset,fileBytes,(u32)destinationPath);
+fileBytes=((s32)fileBytes+63)/64*64;
+sourceOffset+=fileBytes;
 }
 }
 void func_021100c4(void);
