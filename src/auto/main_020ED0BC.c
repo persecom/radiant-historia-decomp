@@ -88,24 +88,35 @@ s32 func_020ed270(void *arg0, u16 arg1, s32 arg2) {
     return 1;
 }
 
-s32 func_020ed2d0(u8 *arg0,s32 arg1){
-u8 *p=*(u8 **)(arg0+0x10);s32 cmd;
-if(*(u16 *)(*(u8 **)(*(u8 **)(*(u8 **)arg0+0x58)+0xc))<=arg1*2)return 0;
-cmd=p[arg1*4];
-if(cmd>14)goto high;
-if(cmd>=14)goto fourteen;
-if(cmd>4)goto done;
-if(cmd<0)goto done;
-if(cmd==0)goto zero;
-if(cmd==4)goto four;
-goto done;
-high:if(cmd==15)goto fifteen;
-goto done;
-zero:return 0;
-four:*(u16 *)(arg0+12)=0xffff;return func_020ed270(arg0,*(u16 *)(p+arg1*4+2)+2,1);
-fourteen:*(u16 *)(arg0+12)=0xffff;return func_020ed270(arg0,*(u16 *)(p+arg1*4+2)+2,1);
-fifteen:*(u16 *)(arg0+12)=0xffff;return func_020ed270(arg0,*(u16 *)(p+arg1*4+2),1);
-done:return 0;
+/* Restart a supported sprite action at its default directional animation sequence. */
+s32 func_020ed2d0(u8 *spriteLink, s32 actionIndex) {
+    u8 *actions = *(u8 **)(spriteLink + SPRITE_ACTION_TABLE);
+    s32 actionKind;
+    if (*(u16 *)(*(u8 **)(*(u8 **)(*(u8 **)spriteLink + SPRITE_ANIMATION_RESOURCES) + SPRITE_ANIMATION_BANK)) <= actionIndex * 2) return 0;
+    actionKind = actions[actionIndex * SPRITE_ACTION_ENTRY_BYTES];
+    if (actionKind > SPRITE_ACTION_KIND_14) goto highKind;
+    if (actionKind >= SPRITE_ACTION_KIND_14) goto kind14;
+    if (actionKind > SPRITE_ACTION_KIND_4) goto done;
+    if (actionKind < 0) goto done;
+    if (actionKind == SPRITE_ACTION_NONE) goto noAction;
+    if (actionKind == SPRITE_ACTION_KIND_4) goto kind4;
+    goto done;
+highKind:
+    if (actionKind == SPRITE_ACTION_KIND_15) goto kind15;
+    goto done;
+noAction:
+    return 0;
+kind4:
+    *(u16 *)(spriteLink + SPRITE_ACTION_DIRECTION) = SPRITE_ACTION_DIRECTION_INVALID;
+    return func_020ed270(spriteLink, *(u16 *)(actions + actionIndex * SPRITE_ACTION_ENTRY_BYTES + SPRITE_ACTION_SEQUENCE) + 2, 1);
+kind14:
+    *(u16 *)(spriteLink + SPRITE_ACTION_DIRECTION) = SPRITE_ACTION_DIRECTION_INVALID;
+    return func_020ed270(spriteLink, *(u16 *)(actions + actionIndex * SPRITE_ACTION_ENTRY_BYTES + SPRITE_ACTION_SEQUENCE) + 2, 1);
+kind15:
+    *(u16 *)(spriteLink + SPRITE_ACTION_DIRECTION) = SPRITE_ACTION_DIRECTION_INVALID;
+    return func_020ed270(spriteLink, *(u16 *)(actions + actionIndex * SPRITE_ACTION_ENTRY_BYTES + SPRITE_ACTION_SEQUENCE), 1);
+done:
+    return 0;
 }
 
 void func_020ed3a4(u8 *sprite, s32 tileXOffset, s32 tileYOffset) {
