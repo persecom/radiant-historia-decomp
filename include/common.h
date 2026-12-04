@@ -2052,6 +2052,12 @@ enum WorldPointTableKind {
     WORLD_POINT_TABLE_WORLD = 0, WORLD_POINT_TABLE_TIME_MOVE = 1
 };
 
+/* Frame palette VRAM allocator keeps ascending and descending allocation edges. */
+enum PaletteVramFrameLayout {
+    PALETTE_VRAM_LOW_EDGE = 0, PALETTE_VRAM_HIGH_EDGE = 1,
+    PALETTE_VRAM_CAPACITY = 2, PALETTE_VRAM_ALLOCATE_LOW = 1,
+    PALETTE_VRAM_4COLOR_LIMIT = 0x10000
+};
 typedef struct AdxTrackPathTable { u32 paths[24]; } AdxTrackPathTable;
 typedef struct AdxMusicPlayers {
     u8 unk_00[8];
