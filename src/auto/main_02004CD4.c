@@ -1,5 +1,6 @@
 /* 55 functions from 0x02004CD4 to 0x02005C90 (main), found by ds-decomp. */
 #include "common.h"
+#include "gx_registers.h"
 
 
 extern u32 func_02008128(void);
@@ -38,23 +39,24 @@ extern u16 data_0215cddc;
 extern void func_02008414(void);
 extern s32 func_02005c90(s32, s32, s32, s32);
 extern void WaitByLoop(s32);
-void func_02004cd4(s32 arg0) {
-    data_0215cd60[0] = (data_0215cd60[0] | data_0215cd60[8]) & ~arg0;
-    data_0215cd60[8] = arg0;
-    switch (arg0) {
-    case 0x20:
-        *(volatile u32 *)0x04000000 |= 0x80000000;
-        *(volatile u8 *)0x04000245 = 0x85;
+void func_02004cd4(s32 bankMask) {
+    /* Assign bank F or G to main OBJ extended palettes and return released banks to LCDC. */
+    data_0215cd60[VRAM_ALLOCATION_LCDC] = (data_0215cd60[VRAM_ALLOCATION_LCDC] | data_0215cd60[VRAM_ALLOCATION_MAIN_OBJ_EXT_PALETTE]) & ~bankMask;
+    data_0215cd60[VRAM_ALLOCATION_MAIN_OBJ_EXT_PALETTE] = bankMask;
+    switch (bankMask) {
+    case VRAM_BANK_F:
+        *(volatile u32 *)GX_REG_DISPCNT |= GX_OBJ_EXT_PALETTE_ENABLE;
+        *(volatile u8 *)VRAM_CONTROL_F = VRAM_MAIN_OBJ_EXT_PALETTE;
         break;
-    case 0x40:
-        *(volatile u32 *)0x04000000 |= 0x80000000;
-        *(volatile u8 *)0x04000246 = 0x85;
+    case VRAM_BANK_G:
+        *(volatile u32 *)GX_REG_DISPCNT |= GX_OBJ_EXT_PALETTE_ENABLE;
+        *(volatile u8 *)VRAM_CONTROL_G = VRAM_MAIN_OBJ_EXT_PALETTE;
         break;
     case 0:
-        *(volatile u32 *)0x04000000 &= ~0x80000000;
+        *(volatile u32 *)GX_REG_DISPCNT &= ~GX_OBJ_EXT_PALETTE_ENABLE;
         break;
     }
-    func_02004810(data_0215cd60[0]);
+    func_02004810(data_0215cd60[VRAM_ALLOCATION_LCDC]);
 }
 
 void func_02004d70(s32 bankMask) {
