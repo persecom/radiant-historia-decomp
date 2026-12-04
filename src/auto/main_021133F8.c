@@ -10,9 +10,7 @@ typedef struct {
     s32 field_1c;
 } Unk_02114068;
 
-typedef struct {
-    u16 a[5][2];
-} UnkStruct20_u16;
+typedef ItemCategoryIdRanges UnkStruct20_u16;
 
 extern UnkStruct20_u16 data_02144d20;
 
