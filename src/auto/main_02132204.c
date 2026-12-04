@@ -638,27 +638,28 @@ void *func_02132f14(void) {
     return data_021749dc;
 }
 
-s32 func_02132f20(s8 *arg0, s32 arg1, s32 arg2) {
-    void *p;
-    if (*arg0 == 0) {
-        ((void (*)(char *))func_0213320c)((char *)arg0);
-        if (*arg0 == 0) {
+/* Resolve a path's device, retrying with the default device when necessary. */
+s32 func_02132f20(s8 *deviceName, s32 path, s32 fallbackPath) {
+    void *device;
+    if (*deviceName == 0) {
+        ((void (*)(char *))func_0213320c)((char *)deviceName);
+        if (*deviceName == 0) {
             return 0;
         }
     }
-    func_021335d4(arg0, arg1);
-    p = func_02132dbc((const char *)arg0);
-    if (p != NULL) {
+    func_021335d4(deviceName, path);
+    device = func_02132dbc((const char *)deviceName);
+    if (device != NULL) {
         goto done;
     }
-    ((void (*)(char *))func_0213320c)((char *)arg0);
-    p = func_02132dbc((const char *)arg0);
-    if (p == NULL) {
+    ((void (*)(char *))func_0213320c)((char *)deviceName);
+    device = func_02132dbc((const char *)deviceName);
+    if (device == NULL) {
         return 0;
     }
-    func_02132bf8(arg1, 0x129, arg2);
+    func_02132bf8(path, CVFS_PATH_COPY_LIMIT, fallbackPath);
 done:
-    return (s32)p;
+    return (s32)device;
 }
 
 /* Open a device-qualified file through its CVFS device operations, releasing the handle on failure. */
