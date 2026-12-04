@@ -521,31 +521,32 @@ void func_0202b3fc(u8 arg0) {
 
 extern u8 *func_0202c7d8(s32);
 extern u8 *data_02160a6c;
+/* Mark every grid cell covered by an enemy, including multi-cell footprints. */
 void func_0202b41c(void) {
-    s32 i;
+    s32 cell;
     if (data_02160a6c == NULL) {
         return;
     }
-    for (i = 0; i < 9; i++) {
-        u8 *res = func_0202c7d8((s8)(u8)i);
-        if (res != NULL) {
-            switch (*(u8 *)(*(u8 **)(res + 0x118) + 0x54)) {
-            case 0:
-                func_0202b3fc(i);
+    for (cell = 0; cell < BATTLE_GRID_CELL_COUNT; cell++) {
+        u8 *enemy = func_0202c7d8((s8)(u8)cell);
+        if (enemy != NULL) {
+            switch (*(u8 *)(*(u8 **)(enemy + BATTLE_GRID_ACTOR_STATS) + BATTLE_GRID_STATS_FOOTPRINT)) {
+            case BATTLE_FOOTPRINT_SINGLE:
+                func_0202b3fc(cell);
                 break;
-            case 1:
-                func_0202b3fc(i);
-                func_0202b3fc(i + 1);
+            case BATTLE_FOOTPRINT_WIDE:
+                func_0202b3fc(cell);
+                func_0202b3fc(cell + 1);
                 break;
-            case 2:
-                func_0202b3fc(i);
-                func_0202b3fc(i - 3);
+            case BATTLE_FOOTPRINT_TALL:
+                func_0202b3fc(cell);
+                func_0202b3fc(cell - 3);
                 break;
-            case 3:
-                func_0202b3fc(i);
-                func_0202b3fc(i - 3);
-                func_0202b3fc(i + 1);
-                func_0202b3fc(i - 2);
+            case BATTLE_FOOTPRINT_SQUARE:
+                func_0202b3fc(cell);
+                func_0202b3fc(cell - 3);
+                func_0202b3fc(cell + 1);
+                func_0202b3fc(cell - 2);
                 break;
             }
         }
