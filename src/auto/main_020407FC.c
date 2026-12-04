@@ -494,16 +494,17 @@ extern u32 func_020a567c(void);
 extern void func_020781b0(void *, void *, void *);
 extern void func_020783e8(void *, void *);
 extern s32 func_020443a8(void *);
+/* Update player movement input and proximity state, then cache the current area value. */
 void func_020415d0(void) {
-    u8 *r4;
-    u8 *r5;
-    u16 val;
-    r5 = (u8 *)data_021600a8[1];
-    r4 = *(u8 **)(r5 + 0x68);
+    u8 *player;
+    u8 *field;
+    u16 areaValue;
+    field = (u8 *)data_021600a8[1];
+    player = *(u8 **)(field + 0x68);
     if (data_02160204[0x7e] != 0 || data_0216bf84 != 1) {
         return;
     }
-    if ((*(u32 *)(r4 + 0xac) & 0x800) != 0) {
+    if ((*(u32 *)(player + FIELD_ACTOR_FLAGS) & 0x800) != 0) {
         return;
     }
     if (func_02109754(3) == 1) {
@@ -512,23 +513,23 @@ void func_020415d0(void) {
     if (func_020a567c() < 8) {
         return;
     }
-    if (*(s32 *)(r5 + 0x10) == 0 && *(s32 *)(r5 + 0x900) == 0) {
+    if (*(s32 *)(field + 0x10) == 0 && *(s32 *)(field + 0x900) == 0) {
         if (data_02160204[0x85] != 0) {
             return;
         }
-        if ((*(u32 *)(r4 + 0xac) & 0x400) != 0) {
+        if ((*(u32 *)(player + FIELD_ACTOR_FLAGS) & 0x400) != 0) {
             return;
         }
-        func_020781b0(r4, r5 + 0x6c, r5 + 0x74);
+        func_020781b0(player, field + 0x6c, field + 0x74);
         func_020783e8(*(void **)((u8 *)data_021600a8[1] + 0x68), gFieldMgr + 0x2c);
-        *(u32 *)(r4 + 0xac) &= ~0x80000;
-        if (func_020443a8(r4) != 0) {
-            *(u32 *)(r4 + 0xac) |= 0x80000;
+        *(u32 *)(player + FIELD_ACTOR_FLAGS) &= ~0x80000;
+        if (func_020443a8(player) != 0) {
+            *(u32 *)(player + FIELD_ACTOR_FLAGS) |= 0x80000;
         }
     }
-    val = *(u16 *)(*(u8 **)(r4 + 0xb0) + 4);
-    if (val != 0) {
-        *(u16 *)((u8 *)data_021600a8[1] + 0x396) = val;
+    areaValue = *(u16 *)(*(u8 **)(player + 0xb0) + 4);
+    if (areaValue != 0) {
+        *(u16 *)((u8 *)data_021600a8[1] + 0x396) = areaValue;
     }
 }
 
