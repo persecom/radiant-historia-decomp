@@ -434,27 +434,28 @@ void func_02114d00(u8 *arg0, void *arg1, s32 arg2, s32 arg3) {
     }
 }
 
-s32 func_02114db8(void *arg0,s32 heap,s32 load) {
-u8 *p=arg0;
-s32 zero=0, read;
-if(!func_0200bb10(p+0x34,zero,zero))return zero;
-if(func_0200bb3c(p+0x34,p,0x30)!=0x30)return zero;
-if(heap) {*(void **)(p+152)=func_0211543c(heap,*(u32 *)(p+28),func_021152d0,p,zero);
-if(!*(void **)(p+152))return zero;
-if(!func_0200bb10(p+0x34,*(u32 *)(p+24),zero))return zero;
-read=func_0200bb3c(p+0x34,*(void **)(p+152),*(s32 *)(p+28));
-if(read!=*(s32 *)(p+28))return zero;
-*(void **)(p+144)=func_0211543c(heap,*(u32 *)(p+36),func_021152dc,p,zero);
-if(!*(void **)(p+144))return zero;
-if(!func_0200bb10(p+0x34,*(u32 *)(p+32),zero))return zero;
-read=func_0200bb3c(p+0x34,*(void **)(p+144),*(s32 *)(p+36));
-if(read!=*(s32 *)(p+36))return zero;
-if(load && *(u32 *)(p+20)) {
-*(void **)(p+148)=func_0211543c(heap,*(u32 *)(p+20),func_021152e8,p,zero);
-if(!*(void **)(p+148))return zero;
-if(!func_0200bb10(p+0x34,*(u32 *)(p+16),zero))return zero;
-read=func_0200bb3c(p+0x34,*(void **)(p+148),*(s32 *)(p+20));
-if(read!=*(s32 *)(p+20))return zero;
+/* Read the SDAT header and load its INFO, FAT, and optional symbol blocks into the sound heap. */
+s32 func_02114db8(void *archive,s32 soundHeap,s32 loadSymbols) {
+u8 *archiveBytes=archive;
+s32 zero=0, bytesRead;
+if(!func_0200bb10(archiveBytes+SOUND_ARCHIVE_FILE,zero,zero))return zero;
+if(func_0200bb3c(archiveBytes+SOUND_ARCHIVE_FILE,archiveBytes,SOUND_ARCHIVE_HEADER_SIZE)!=SOUND_ARCHIVE_HEADER_SIZE)return zero;
+if(soundHeap) {*(void **)(archiveBytes+SOUND_ARCHIVE_INFO)=func_0211543c(soundHeap,*(u32 *)(archiveBytes+SOUND_ARCHIVE_INFO_SIZE),func_021152d0,archiveBytes,zero);
+if(!*(void **)(archiveBytes+SOUND_ARCHIVE_INFO))return zero;
+if(!func_0200bb10(archiveBytes+SOUND_ARCHIVE_FILE,*(u32 *)(archiveBytes+SOUND_ARCHIVE_INFO_OFFSET),zero))return zero;
+bytesRead=func_0200bb3c(archiveBytes+SOUND_ARCHIVE_FILE,*(void **)(archiveBytes+SOUND_ARCHIVE_INFO),*(s32 *)(archiveBytes+SOUND_ARCHIVE_INFO_SIZE));
+if(bytesRead!=*(s32 *)(archiveBytes+SOUND_ARCHIVE_INFO_SIZE))return zero;
+*(void **)(archiveBytes+SOUND_ARCHIVE_FAT)=func_0211543c(soundHeap,*(u32 *)(archiveBytes+SOUND_ARCHIVE_FAT_SIZE),func_021152dc,archiveBytes,zero);
+if(!*(void **)(archiveBytes+SOUND_ARCHIVE_FAT))return zero;
+if(!func_0200bb10(archiveBytes+SOUND_ARCHIVE_FILE,*(u32 *)(archiveBytes+SOUND_ARCHIVE_FAT_OFFSET),zero))return zero;
+bytesRead=func_0200bb3c(archiveBytes+SOUND_ARCHIVE_FILE,*(void **)(archiveBytes+SOUND_ARCHIVE_FAT),*(s32 *)(archiveBytes+SOUND_ARCHIVE_FAT_SIZE));
+if(bytesRead!=*(s32 *)(archiveBytes+SOUND_ARCHIVE_FAT_SIZE))return zero;
+if(loadSymbols && *(u32 *)(archiveBytes+SOUND_ARCHIVE_SYMBOL_SIZE)) {
+*(void **)(archiveBytes+SOUND_ARCHIVE_SYMBOLS)=func_0211543c(soundHeap,*(u32 *)(archiveBytes+SOUND_ARCHIVE_SYMBOL_SIZE),func_021152e8,archiveBytes,zero);
+if(!*(void **)(archiveBytes+SOUND_ARCHIVE_SYMBOLS))return zero;
+if(!func_0200bb10(archiveBytes+SOUND_ARCHIVE_FILE,*(u32 *)(archiveBytes+SOUND_ARCHIVE_SYMBOL_OFFSET),zero))return zero;
+bytesRead=func_0200bb3c(archiveBytes+SOUND_ARCHIVE_FILE,*(void **)(archiveBytes+SOUND_ARCHIVE_SYMBOLS),*(s32 *)(archiveBytes+SOUND_ARCHIVE_SYMBOL_SIZE));
+if(bytesRead!=*(s32 *)(archiveBytes+SOUND_ARCHIVE_SYMBOL_SIZE))return zero;
 }}
 return 1;
 }
