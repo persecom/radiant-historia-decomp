@@ -454,18 +454,21 @@ BOOL func_02134c94(u8 *arg0) {
     return (arg0[1] & 1) != 0;
 }
 
-void func_02134cb4(u8 *p,s32 flag,s32 sync){
-if(!p)return;
-if(sync)func_02135a80(p);
-if(flag==func_02134edc(p))return;
-if(flag==1){
-if((p[1]&8)==8)return;
-func_02134bf0(p);p[1]=(p[1]|2)&0xfb;
-}else if(flag==0){
-func_021359e4(p);func_02134d50(p);
-if(sync)func_02135a80(p);
-p[1]^=2;
-}
+/* Pause or resume RNA playback, optionally resetting channel timing counters. */
+void func_02134cb4(u8 *playback, s32 paused, s32 resetTiming) {
+    if (!playback) return;
+    if (resetTiming) func_02135a80(playback);
+    if (paused == func_02134edc(playback)) return;
+    if (paused == 1) {
+        if ((playback[1] & RNA_PLAYBACK_PAUSE_BLOCKED) == RNA_PLAYBACK_PAUSE_BLOCKED) return;
+        func_02134bf0(playback);
+        playback[1] = (playback[1] | RNA_PLAYBACK_PAUSED) & 0xfb;
+    } else if (paused == 0) {
+        func_021359e4(playback);
+        func_02134d50(playback);
+        if (resetTiming) func_02135a80(playback);
+        playback[1] ^= RNA_PLAYBACK_PAUSED;
+    }
 }
 
 extern void func_02008e68(s32, void *, u32);
