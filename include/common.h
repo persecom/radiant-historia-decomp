@@ -574,7 +574,10 @@ enum BackupMessageLayout {
     BACKUP_MESSAGE_LINE_COUNT = 4,
     BACKUP_MESSAGE_LINE_STRIDE = 0x50,
     BACKUP_MESSAGE_TEXT_WIDTH = 240,
-    BACKUP_MESSAGE_TEXT_HEIGHT = 16
+    BACKUP_MESSAGE_TEXT_HEIGHT = 16,
+    BACKUP_MESSAGE_SHOW = 1,
+    BACKUP_MESSAGE_LINE_TEXTURE = 0x44,
+    BACKUP_MESSAGE_TEXT_Z = 0x67
 };
 
 /* Renderer state stacks retain 2D affine transforms in six 32-bit words. */
