@@ -168,26 +168,27 @@ void func_02124550(s32 *__restrict arg0, u8 *__restrict arg1) {
     arg0[4] = (-ss * func_02001ff4()) >> 12;
 }
 #pragma pop
-void func_021246b0(s32 *arg0, u8 *arg1) {
-    s32 w = *(u16 *)(arg1 + 0x2c) << 12;
-    s32 h = *(u16 *)(arg1 + 0x2e) << 12;
-    s32 val;
+/* Build a texture matrix from rotation and translation, correcting for texture aspect ratio. */
+void func_021246b0(s32 *matrix, u8 *srt) {
+    s32 widthFixed = *(u16 *)(srt + TEX_SRT_WIDTH) << 12;
+    s32 heightFixed = *(u16 *)(srt + TEX_SRT_HEIGHT) << 12;
+    s32 cosine;
 
-    func_02002058(h, w);
-    val = *(s16 *)(arg1 + 0x22);
-    arg0[0] = val;
-    arg0[5] = val;
-    arg0[1] = (*(s16 *)(arg1 + 0x20) * func_02001ff4()) >> 12;
-    func_02002058(w, h);
+    func_02002058(heightFixed, widthFixed);
+    cosine = *(s16 *)(srt + TEX_SRT_COS);
+    matrix[0] = cosine;
+    matrix[5] = cosine;
+    matrix[1] = (*(s16 *)(srt + TEX_SRT_SIN) * func_02001ff4()) >> 12;
+    func_02002058(widthFixed, heightFixed);
     {
-        s32 a = *(s16 *)(arg1 + 0x20) - (s32)(((s64)*(s32 *)(arg1 + 0x24) * *(s16 *)(arg1 + 0x22) + (s64)*(s32 *)(arg1 + 0x28) * *(s16 *)(arg1 + 0x20)) >> 12);
-        s32 b = *(s16 *)(arg1 + 0x22) + (s32)(((s64)*(s32 *)(arg1 + 0x24) * *(s16 *)(arg1 + 0x20) - (s64)*(s32 *)(arg1 + 0x28) * *(s16 *)(arg1 + 0x22)) >> 12) - 0x1000;
-        u16 h2 = *(u16 *)(arg1 + 0x2e);
-        u16 w2 = *(u16 *)(arg1 + 0x2c);
-        arg0[12] = (w2 * a) << 4;
-        arg0[13] = (-h2 * b) << 4;
+        s32 translateS = *(s16 *)(srt + TEX_SRT_SIN) - (s32)(((s64)*(s32 *)(srt + TEX_SRT_TRANSLATE_S) * *(s16 *)(srt + TEX_SRT_COS) + (s64)*(s32 *)(srt + TEX_SRT_TRANSLATE_T) * *(s16 *)(srt + TEX_SRT_SIN)) >> 12);
+        s32 translateT = *(s16 *)(srt + TEX_SRT_COS) + (s32)(((s64)*(s32 *)(srt + TEX_SRT_TRANSLATE_S) * *(s16 *)(srt + TEX_SRT_SIN) - (s64)*(s32 *)(srt + TEX_SRT_TRANSLATE_T) * *(s16 *)(srt + TEX_SRT_COS)) >> 12) - 0x1000;
+        u16 height = *(u16 *)(srt + TEX_SRT_HEIGHT);
+        u16 width = *(u16 *)(srt + TEX_SRT_WIDTH);
+        matrix[12] = (width * translateS) << 4;
+        matrix[13] = (-height * translateT) << 4;
     }
-    arg0[4] = (-*(s16 *)(arg1 + 0x20) * func_02001ff4()) >> 12;
+    matrix[4] = (-*(s16 *)(srt + TEX_SRT_SIN) * func_02001ff4()) >> 12;
 }
 
 #pragma push
