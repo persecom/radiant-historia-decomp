@@ -80,25 +80,26 @@ void func_020c4e00(s16 *animation, s16 depth) {
     }
 }
 
-void func_020c4fa4(u8 *p) {
-    Unk_020c4fa4_10 other = data_02144518;
-    Unk_020c4fa4_36 buf = data_021445b0;
-    u16 i;
-    if (!(*(u16 *)(p + 4) & 1)) return;
-    *(volatile u32 *)0x040004a4 = 0x1f00c0;
+/* Draw the four textured panel pieces when the panel's visible flag is set. */
+void func_020c4fa4(u8 *panel) {
+    PanelQuadPacket quad = data_02144518;
+    PanelFourQuadTemplates templates = data_021445b0;
+    u16 pieceIndex;
+    if (!(*(u16 *)(panel + 4) & 1)) return;
+    REG_G3_POLYGON_ATTR = 0x1f00c0;
     func_020a3bbc(1);
-    for (i = 0; i < 4; i++) {
-        u16 idx = i * 9;
-        other.data[1] = buf.data[idx];
-        other.data[2] = buf.data[idx + 1];
-        other.data[3] = buf.data[idx + 2];
-        other.data[4] = buf.data[idx + 3];
-        other.data[5] = buf.data[idx + 4];
-        other.data[6] = buf.data[idx + 5];
-        other.data[7] = buf.data[idx + 6];
-        other.data[8] = buf.data[idx + 7];
-        other.data[9] = buf.data[idx + 8];
-        func_021098ac(other.data);
+    for (pieceIndex = 0; pieceIndex < PANEL_QUAD_COUNT; pieceIndex++) {
+        u16 templateOffset = pieceIndex * PANEL_QUAD_TEMPLATE_STRIDE;
+        quad.data[1] = templates.data[templateOffset];
+        quad.data[2] = templates.data[templateOffset + 1];
+        quad.data[3] = templates.data[templateOffset + 2];
+        quad.data[4] = templates.data[templateOffset + 3];
+        quad.data[5] = templates.data[templateOffset + 4];
+        quad.data[6] = templates.data[templateOffset + 5];
+        quad.data[7] = templates.data[templateOffset + 6];
+        quad.data[8] = templates.data[templateOffset + 7];
+        quad.data[9] = templates.data[templateOffset + 8];
+        func_021098ac(quad.data);
     }
 }
 
