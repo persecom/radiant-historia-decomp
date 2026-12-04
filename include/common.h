@@ -2,6 +2,14 @@
  * in new headers next to it. */
 #ifndef COMMON_H
 #define COMMON_H
+/* Alpha-fade task fields, callback slot, modes and update results. */
+enum UiAlphaFadeConstant {
+    UI_FADE_TARGET = 0x30, UI_FADE_MODE = 0x34,
+    UI_FADE_TICK = 0x36, UI_FADE_DURATION = 0x38,
+    UI_FADE_SET_ALPHA = 0x20, UI_FADE_IN = 1, UI_FADE_OUT = 2,
+    UI_FADE_RUNNING = 0, UI_FADE_NO_TARGET = 1, UI_FADE_COMPLETE = 2,
+    UI_FADE_MAX_ALPHA = 31
+};
 /* Standard palette RAM addresses and per-palette transfer sizes. */
 /* Textured menu strip and its attached label. */
 /* View motion and projection fields in the active screen state. */
