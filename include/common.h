@@ -1354,6 +1354,17 @@ typedef struct RnaPlaybackState {
     u8 unk_30[4];
     u8 soundStream[1];
 } RnaPlaybackState;
+/* Geometry FIFO DMA state is eight words shared with the interrupt handler. */
+enum GxFifoDmaLayout {
+    GX_DMA_BUSY = 0, GX_DMA_CHANNEL = 1, GX_DMA_SOURCE = 2,
+    GX_DMA_REMAINING = 3, GX_DMA_CALLBACK = 4, GX_DMA_CALLBACK_ARG = 5,
+    GX_DMA_SAVED_FIFO_IRQ_MODE = 6, GX_DMA_SAVED_IRQ_HANDLER = 7,
+    GX_DMA_STATUS_ADDR = 0x04000600, GX_DMA_FIFO_IRQ = 0x200000,
+    GX_DMA_FIFO_STATUS_MASK = 0x07000000, GX_DMA_FIFO_STATUS_SHIFT = 24,
+    GX_DMA_FIFO_LESS_THAN_HALF = 2,
+    GX_DMA_FIFO_IRQ_MODE_MASK = 0xc0000000,
+    GX_DMA_FIFO_IRQ_MODE_SHIFT = 30, GX_DMA_FIFO_IRQ_LESS_THAN_HALF = 0x40000000
+};
 /* RNA voice rate conversion optionally maps eighth-rate steps to 32728 Hz output. */
 enum RnaVoiceRateLayout {
     RNA_VOICE_TIMER = 8, RNA_VOICE_RATE_CONVERSION = 0x26,
