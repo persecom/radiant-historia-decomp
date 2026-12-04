@@ -302,11 +302,12 @@ void func_02065c08(void) {
     }
 }
 
-s32 func_02065c44(void *arg0) {
-    if (arg0 == NULL) {
+s32 func_02065c44(void *skill) {
+    /* Classify a skill's category into action groups 0, 1, or 2; reject unsupported categories. */
+    if (skill == NULL) {
         return -1;
     }
-    switch (*(u8 *)((u8 *)arg0 + 7)) {
+    switch (*(u8 *)((u8 *)skill + BATTLE_SKILL_CATEGORY)) {
     case 8:
         return -1;
     case 1:
