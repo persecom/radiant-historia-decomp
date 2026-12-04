@@ -187,21 +187,22 @@ void func_0200d868(s32 fifoTag, u32 fifoData, s32 fifoError) {
     }
 }
 
+/* Initialize touch sampling state once and register the ARM7 FIFO response callback. */
 void func_0200dadc(void) {
-    if (*(u16 *)(data_0215f000 + 0) != 0) {
+    if (((TPTouchState *)data_0215f000)->initialized != 0) {
         return;
     }
-    *(u16 *)(data_0215f000 + 0) = 1;
+    ((TPTouchState *)data_0215f000)->initialized = 1;
     func_0200a56c();
-    *(u16 *)(data_0215f000 + 0x10) = 0;
-    *(u32 *)(data_0215f000 + 4) = 0;
-    *(u32 *)(data_0215f000 + 0x14) = 0;
-    *(u16 *)(data_0215f000 + 0x36) = 0;
-    *(u16 *)(data_0215f000 + 0x34) = 0;
-    *(u16 *)(data_0215f000 + 0x3a) = 0;
-    *(u16 *)(data_0215f000 + 0x38) = 0;
-    while (func_0200a6c0(6, 1) == 0) {}
-    func_0200a674(6, (void *)func_0200d868);
+    ((TPTouchState *)data_0215f000)->sampleIndex = 0;
+    ((TPTouchState *)data_0215f000)->callback = 0;
+    ((TPTouchState *)data_0215f000)->samples = 0;
+    ((TPTouchState *)data_0215f000)->samplingState = 0;
+    ((TPTouchState *)data_0215f000)->calibrationEnabled = 0;
+    ((TPTouchState *)data_0215f000)->busyFlags = 0;
+    ((TPTouchState *)data_0215f000)->errorFlags = 0;
+    while (func_0200a6c0(TP_PXI_FIFO_TAG, TP_PXI_ARM7) == 0) {}
+    func_0200a674(TP_PXI_FIFO_TAG, (void *)func_0200d868);
 }
 
 /* Derive touch calibration from firmware settings, clearing it if absent or invalid. */
