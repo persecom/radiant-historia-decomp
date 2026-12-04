@@ -188,20 +188,21 @@ u32 func_0200bc18(u8 *arg0) {
 }
 
 void func_0200bc24(void) {
-    if (func_020081e0() == 2) {
-        data_0215ef7c[1] = -1;
-        data_0215ef7c[2] = 0;
-        data_0215ef7c[3] = -1;
-        data_0215ef7c[4] = 0;
+    /* Initialize overlay table sources, authentication key, and the ROM archive handle. */
+    if (func_020081e0() == FS_OVERLAY_BOOT_MODE_MULTIBOOT) {
+        data_0215ef7c[FS_OVERLAY_ARM9_TABLE_ADDRESS] = -1;
+        data_0215ef7c[FS_OVERLAY_ARM9_TABLE_SIZE] = 0;
+        data_0215ef7c[FS_OVERLAY_ARM7_TABLE_ADDRESS] = -1;
+        data_0215ef7c[FS_OVERLAY_ARM7_TABLE_SIZE] = 0;
     } else {
-        data_0215ef7c[1] = 0;
-        data_0215ef7c[2] = 0;
-        data_0215ef7c[3] = 0;
-        data_0215ef7c[4] = 0;
+        data_0215ef7c[FS_OVERLAY_ARM9_TABLE_ADDRESS] = 0;
+        data_0215ef7c[FS_OVERLAY_ARM9_TABLE_SIZE] = 0;
+        data_0215ef7c[FS_OVERLAY_ARM7_TABLE_ADDRESS] = 0;
+        data_0215ef7c[FS_OVERLAY_ARM7_TABLE_SIZE] = 0;
     }
-    data_0215ef7c[5] = (u32)data_0213e8f0;
-    data_0215ef7c[6] = 0x40;
-    data_0215ef7c[0] = func_0200b0ec(data_02145c04, 3, 0x40);
+    data_0215ef7c[FS_OVERLAY_AUTH_KEY] = (u32)data_0213e8f0;
+    data_0215ef7c[FS_OVERLAY_AUTH_KEY_SIZE] = FS_OVERLAY_AUTH_KEY_BYTES;
+    data_0215ef7c[FS_OVERLAY_ROM_ARCHIVE] = func_0200b0ec(data_02145c04, FS_OVERLAY_ROM_NAME_BYTES, FS_OVERLAY_AUTH_KEY_BYTES);
 }
 
 extern s32 func_0200d4a0(u8 *, u32 *);
