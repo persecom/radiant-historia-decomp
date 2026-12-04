@@ -1,0 +1,14 @@
+#ifndef BATTLE_TEXT_H
+#define BATTLE_TEXT_H
+
+/* Battle text slots share a window, animated printer, and a message request. */
+enum BattleTextSlotLayout {
+    BATTLE_TEXT_BANKS = 0x48, BATTLE_TEXT_WINDOW = 0x70,
+    BATTLE_TEXT_PRINTER = 0x74, BATTLE_TEXT_REQUEST = 0xa8,
+    BATTLE_TEXT_STRING = 0xb8, BATTLE_TEXT_SLOT_BYTES = 0x50,
+    BATTLE_TEXT_WINDOW_X = 0x44, BATTLE_TEXT_WINDOW_Y = 0x48,
+    BATTLE_TEXT_WINDOW_Z = 0x4c, BATTLE_TEXT_DEPTH_BIAS = 140,
+    BATTLE_TEXT_CENTERED = 1, BATTLE_TEXT_RIGHT_ALIGNED = 2
+};
+
+#endif
