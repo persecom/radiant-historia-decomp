@@ -437,15 +437,24 @@ void func_02134bf0(u8 *arg0) {
 }
 
 void func_02134cb4(u8 *,s32,s32);
-void func_02134c00(u8 *p,s32 flag){
-if(!p)return;
-if(flag==func_02134c94(p))return;
-if(flag==1){
-func_02135c00();func_021359e4(p);func_02134d50(p);
-p[6]=2;p[1]|=1;func_02135c0c();
-*(u16 *)(p+0x2e)=0;*(u16 *)(p+0x30)=0;*(u16 *)(p+0x2c)=0;*(u16 *)(p+0xa8)=0;
-if(*(void **)(p+0x9c))func_02013878(*(void **)(p+0x9c),0,*(u16 *)(p+0x98)*2);
-}else if(flag==0) p[1]^=1;
+/* Toggle RNA playback, resetting channel output and buffered samples when enabled. */
+void func_02134c00(u8 *playback, s32 enabled) {
+    if (!playback) return;
+    if (enabled == func_02134c94(playback)) return;
+    if (enabled == 1) {
+        func_02135c00();
+        func_021359e4(playback);
+        func_02134d50(playback);
+        playback[RNA_PLAYBACK_STATE] = RNA_PLAYBACK_STARTED_STATE;
+        playback[RNA_PLAYBACK_FLAGS] |= RNA_PLAYBACK_ENABLED;
+        func_02135c0c();
+        *(u16 *)(playback + RNA_PLAYBACK_BUFFER_READ_SAMPLE) = 0;
+        *(u16 *)(playback + RNA_PLAYBACK_BUFFER_WRITE_SAMPLE) = 0;
+        *(u16 *)(playback + RNA_PLAYBACK_BUFFER_BYTES) = 0;
+        *(u16 *)(playback + RNA_PLAYBACK_UNK_A8) = 0;
+        if (*(void **)(playback + RNA_FILTER_BUFFER))
+            func_02013878(*(void **)(playback + RNA_FILTER_BUFFER), 0, *(u16 *)(playback + RNA_FILTER_LENGTH) * 2);
+    } else if (enabled == 0) playback[RNA_PLAYBACK_FLAGS] ^= RNA_PLAYBACK_ENABLED;
 }
 
 BOOL func_02134c94(u8 *arg0) {
