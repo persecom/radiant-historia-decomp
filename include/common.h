@@ -3167,6 +3167,8 @@ enum AudioBitstreamMarker {
     AUDIO_BITS_FOUND_SYNC = 1, AUDIO_BITS_FOUND_END = 2,
     AUDIO_BITS_EXHAUSTED = -1
 };
+/* Queued stream work records identify their owning player after the list links. */
+enum SoundStreamWorkLayout { SOUND_STREAM_WORK_PLAYER = 8 };
 enum SoundStreamUpdateConstants {
     SOUND_STREAM_PLAYER_COUNT = 4, SOUND_STREAM_VOLUME_FADE_OFFSET = 0xf0,
     SOUND_STREAM_STOP_CALLBACK = 0x178, SOUND_STREAM_WORKER_MUTEX = 0x10c8
