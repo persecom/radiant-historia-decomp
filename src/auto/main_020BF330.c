@@ -2,6 +2,7 @@
 #include "common.h"
 #include "number_sprite.h"
 #include "battle_popup.h"
+#include "event_model_draw.h"
 extern const Unk_020bfb44 data_02143de0;
 extern void func_020c0018(s16, s16, s32, s32, u8, s16);
 extern const Unk_020bfb44 data_02143e08;
@@ -112,40 +113,44 @@ void *func_020bf4dc(s32 arg0) {
     return p;
 }
 
-int func_020bf508(u32 index, int state, int x, int y, s16 z) {
-u8 *p; u8 *obj; int zero=0;
-if(index>=3)return zero;
-p=*(u8 **)(data_02160244+0x60+index*4);
-if(!p)return zero;
-if(state) *(int *)(p+8)=state;
-if(*(int *)(p+8)==1) {
-if(!*(void **)(p+0x24)) {
-obj=func_020bf458(*(int *)(p+0x20),*(int *)p-1);
-*(u32 *)(obj+0x28)|=4;
-func_020ec8cc(obj,0,0);
-*(void **)(p+0x24)=obj;
-}
-*(int *)(p+8)=2;
-} else if(*(int *)(p+8)==3) {
-obj=func_020ec950(*(int *)p+1);
-func_020ec8cc(obj,zero,zero);
-func_020ec548(obj);
-*(int *)(p+0x24)=zero;*(int *)(p+8)=zero;
-} else if(*(int *)(p+8)==2) {
-obj=func_020ec950(*(int *)p+1);
-if(obj) {
-*(int *)(obj+0x14)=x<<12;
-*(int *)(obj+0x18)=y<<12;
-*(int *)(obj+0x1c)=z<<12;
-*(*(u8 **)(*(u8 **)obj+8)+0x71)=31;
-func_020ec8cc(obj,1,0);
-}
-} else if(*(int *)(p+8)==4) {
-*(int *)(p+8)=zero;
-obj=func_020ec950(*(int *)p+1);
-if(!obj)return zero;
-}
-return 1;
+/* Create, position, or remove one of the three battle display models according to its slot state. */
+int func_020bf508(u32 slotIndex, int requestedState, int screenX, int screenY, s16 depth) {
+    u8 *slot;
+    u8 *model;
+    int zero = 0;
+    if (slotIndex >= BATTLE_DISPLAY_SLOT_COUNT) return zero;
+    slot = *(u8 **)(data_02160244 + BATTLE_DISPLAY_SLOTS + slotIndex * 4);
+    if (!slot) return zero;
+    if (requestedState) *(int *)(slot + BATTLE_DISPLAY_SLOT_STATE) = requestedState;
+    if (*(int *)(slot + BATTLE_DISPLAY_SLOT_STATE) == BATTLE_DISPLAY_CREATE) {
+        if (!*(void **)(slot + BATTLE_DISPLAY_SLOT_MODEL)) {
+            model = func_020bf458(*(int *)(slot + BATTLE_DISPLAY_SLOT_RESOURCE), *(int *)slot - 1);
+            *(u32 *)(model + 0x28) |= 4;
+            func_020ec8cc(model, 0, 0);
+            *(void **)(slot + BATTLE_DISPLAY_SLOT_MODEL) = model;
+        }
+        *(int *)(slot + BATTLE_DISPLAY_SLOT_STATE) = BATTLE_DISPLAY_UPDATE;
+    } else if (*(int *)(slot + BATTLE_DISPLAY_SLOT_STATE) == BATTLE_DISPLAY_REMOVE) {
+        model = func_020ec950(*(int *)slot + 1);
+        func_020ec8cc(model, zero, zero);
+        func_020ec548(model);
+        *(int *)(slot + BATTLE_DISPLAY_SLOT_MODEL) = zero;
+        *(int *)(slot + BATTLE_DISPLAY_SLOT_STATE) = zero;
+    } else if (*(int *)(slot + BATTLE_DISPLAY_SLOT_STATE) == BATTLE_DISPLAY_UPDATE) {
+        model = func_020ec950(*(int *)slot + 1);
+        if (model) {
+            *(int *)(model + 0x14) = screenX << 12;
+            *(int *)(model + 0x18) = screenY << 12;
+            *(int *)(model + 0x1c) = depth << 12;
+            *(*(u8 **)(*(u8 **)model + 8) + EVENT_MODEL_ALPHA) = 31;
+            func_020ec8cc(model, 1, 0);
+        }
+    } else if (*(int *)(slot + BATTLE_DISPLAY_SLOT_STATE) == BATTLE_DISPLAY_RESET) {
+        *(int *)(slot + BATTLE_DISPLAY_SLOT_STATE) = zero;
+        model = func_020ec950(*(int *)slot + 1);
+        if (!model) return zero;
+    }
+    return 1;
 }
 
 void func_020bf65c(void) {
