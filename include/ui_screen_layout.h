@@ -50,4 +50,10 @@ enum UiScreenDepthLayout {
     UI_DEPTH_CHILD_DEPTH = 0x43,
     UI_DEPTH_CHILD_TEXT_KIND = 4
 };
+/* Five category lists own CSV records with embedded previous/next links. */
+enum UiCatalogLayout {
+    UI_CATALOG_CATEGORY_COUNT = 5,
+    UI_CATALOG_LIST_SIZE = 0x0c,
+    UI_CATALOG_RECORD_NEXT = 0x28
+};
 #endif
