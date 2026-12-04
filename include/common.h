@@ -1053,6 +1053,14 @@ enum ScriptLiteralConstants {
 
 /* Three nine-halfword rectangle templates form a full-height menu panel. */
 typedef struct MenuPanelRectTable { s16 data[27]; } MenuPanelRectTable;
+/* Seven animated field-menu panels store texture bounds and 20.12 screen positions. */
+enum FieldMenuPanelLayout {
+    FIELD_MENU_PANELS = 0x3b0, FIELD_MENU_PANEL_COUNT = 7,
+    FIELD_MENU_PANEL_BYTES = 0xa4, FIELD_MENU_PANEL_TEXTURE = 8,
+    FIELD_MENU_PANEL_U = 0x94, FIELD_MENU_PANEL_V = 0x96,
+    FIELD_MENU_PANEL_U_END = 0x98, FIELD_MENU_PANEL_V_END = 0x9a,
+    FIELD_MENU_PANEL_X = 0x9c, FIELD_MENU_PANEL_Y = 0xa0
+};
 enum MenuPanelDrawConstants {
     MENU_PANEL_FLIPPED = 0, MENU_PANEL_NORMAL = 1,
     MENU_PANEL_RECT_COUNT = 3, MENU_PANEL_RECT_WORDS = 9,
