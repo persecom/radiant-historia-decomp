@@ -743,14 +743,18 @@ void func_0212e670(void) {
 }
 
 void func_0212e69c(void) {
- while (data_02174524[2] == 1) {
- if(data_02174524[5] == 1) func_020065c8(data_02174524[0x264/4]);
- else func_020065c8((u32)data_02174608);
- func_021384b0(); func_021384c0();
- data_02174524[0x268/4]++;
- func_02006510(0);
- }
- func_0212ea7c();
+    /* Service SVM callback groups 1 and 2 until shutdown, then signal completion. */
+    while (data_02174524[SVM_SERVICE_RUNNING] == 1) {
+        if (data_02174524[SVM_SECONDARY_STOPPED] == 1)
+            func_020065c8(data_02174524[SVM_SERVICE_WAKE_THREAD]);
+        else
+            func_020065c8((u32)data_02174608);
+        func_021384b0();
+        func_021384c0();
+        data_02174524[SVM_SERVICE_LOOP_COUNT]++;
+        func_02006510(0);
+    }
+    func_0212ea7c();
 }
 
 extern u32 data_02174524[0x100];
