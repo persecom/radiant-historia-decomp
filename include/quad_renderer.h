@@ -1,6 +1,29 @@
 #ifndef QUAD_RENDERER_H
 #define QUAD_RENDERER_H
 
+/* Overlay quad bounds advance by signed per-frame deltas. */
+typedef struct AnimatedOverlayQuad {
+    s16 unk00;
+    u8 unk02;
+    u8 unk03;
+    s16 unk04;
+    s16 unk06;
+    s16 unk08;
+    s16 unk0a;
+    s16 x;
+    s16 y;
+    s16 width;
+    s16 height;
+    s32 deltaX;
+    s32 deltaY;
+    s32 deltaWidth;
+    s32 deltaHeight;
+    s16 unk24;
+    u8 unk26;
+    u8 unk27[9];
+    struct AnimatedOverlayQuad *next;
+} AnimatedOverlayQuad;
+
 /* Halfword input used when creating an animated overlay quad. */
 enum AnimatedOverlayQuadInput {
     OVERLAY_QUAD_TEXTURE, OVERLAY_QUAD_TEXTURE_X, OVERLAY_QUAD_TEXTURE_Y,
