@@ -1,6 +1,7 @@
 /* 40 functions from 0x02001D9C to 0x02002D9C (main), found by ds-decomp. */
 #include "common.h"
 #include "fx_matrix44.h"
+#include "gx_registers.h"
 
 typedef struct {
     s32 x, y, z;
@@ -313,35 +314,36 @@ s32 func_02005df8(void);
 void func_02008414(void);
 void func_02008568(s32,void *,s32,s32,s32);
 void func_02008e24(s32,void *,s32);
+/* Power on the graphics engines, reserve a lock ID, and reset display registers. */
 void func_02002598(void) {
-*(volatile u16 *)0x4000304 |= 0x8000;
-*(volatile u16 *)0x4000304 = (*(volatile u16 *)0x4000304 & ~0x20e) | 0x20e;
-*(volatile u16 *)0x4000304 |= 1;
-func_020055f0();
-while((&data_0215cd20)[1]==0) {
-s32 id=func_02005df8();
-if(id==-3) func_02008414();
-(&data_0215cd20)[1]=id;
-}
-*(volatile u16 *)0x4000004=0;
-*(volatile u32 *)0x4000000=0;
-if(((s32 *)&data_02145ba0)[1]!=-1) {
-func_02008568(((s32 *)&data_02145ba0)[1],(void *)0x4000008,0,0x60,1);
-*(volatile u16 *)0x400006c=0;
-func_02008568(((s32 *)&data_02145ba0)[1],(void *)0x4001000,0,0x70,1);
-} else {
-func_02008e24(0,(void *)0x4000008,0x60);
-*(volatile u16 *)0x400006c=0;
-func_02008e24(0,(void *)0x4001000,0x70);
-}
-*(volatile u16 *)0x4000020=0x100;
-*(volatile u16 *)0x4000026=0x100;
-*(volatile u16 *)0x4000030=0x100;
-*(volatile u16 *)0x4000036=0x100;
-*(volatile u16 *)0x4001020=0x100;
-*(volatile u16 *)0x4001026=0x100;
-*(volatile u16 *)0x4001030=0x100;
-*(volatile u16 *)0x4001036=0x100;
+    *(volatile u16 *)GX_REG_POWER |= GX_POWER_DISPLAY_SWAP;
+    *(volatile u16 *)GX_REG_POWER = (*(volatile u16 *)GX_REG_POWER & ~GX_POWER_ENGINES) | GX_POWER_ENGINES;
+    *(volatile u16 *)GX_REG_POWER |= GX_POWER_LCD;
+    func_020055f0();
+    while ((&data_0215cd20)[1] == 0) {
+        s32 lockId = func_02005df8();
+        if (lockId == GX_LOCK_ID_UNAVAILABLE) func_02008414();
+        (&data_0215cd20)[1] = lockId;
+    }
+    *(volatile u16 *)GX_REG_DISPSTAT = 0;
+    *(volatile u32 *)GX_REG_DISPCNT = 0;
+    if (((s32 *)&data_02145ba0)[1] != -1) {
+        func_02008568(((s32 *)&data_02145ba0)[1], (void *)GX_REG_BG_CONTROL, 0, 0x60, 1);
+        *(volatile u16 *)GX_REG_MASTER_BRIGHT = 0;
+        func_02008568(((s32 *)&data_02145ba0)[1], (void *)GXS_REG_DISPCNT, 0, 0x70, 1);
+    } else {
+        func_02008e24(0, (void *)GX_REG_BG_CONTROL, 0x60);
+        *(volatile u16 *)GX_REG_MASTER_BRIGHT = 0;
+        func_02008e24(0, (void *)GXS_REG_DISPCNT, 0x70);
+    }
+    *(volatile u16 *)GX_REG_BG2PA = GX_AFFINE_ONE;
+    *(volatile u16 *)GX_REG_BG2PD = GX_AFFINE_ONE;
+    *(volatile u16 *)GX_REG_BG3PA = GX_AFFINE_ONE;
+    *(volatile u16 *)GX_REG_BG3PD = GX_AFFINE_ONE;
+    *(volatile u16 *)GXS_REG_BG2PA = GX_AFFINE_ONE;
+    *(volatile u16 *)GXS_REG_BG2PD = GX_AFFINE_ONE;
+    *(volatile u16 *)GXS_REG_BG3PA = GX_AFFINE_ONE;
+    *(volatile u16 *)GXS_REG_BG3PD = GX_AFFINE_ONE;
 }
 
 void func_020026e0(s32 arg0) {
