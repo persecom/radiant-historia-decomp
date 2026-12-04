@@ -15,6 +15,17 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Streaming audio uses planar channel buffers split into callback blocks. */
+enum SoundStreamLayout {
+    SOUND_STREAM_FORMAT = 0x28, SOUND_STREAM_FLAGS = 0x2c,
+    SOUND_STREAM_CHANNEL_BYTES = 0x30, SOUND_STREAM_BLOCK_COUNT = 0x34,
+    SOUND_STREAM_CALLBACK = 0x38, SOUND_STREAM_CALLBACK_ARG = 0x3c,
+    SOUND_STREAM_BLOCK_INDEX = 0x40, SOUND_STREAM_VOLUME = 0x44,
+    SOUND_STREAM_ALARM = 0x48, SOUND_STREAM_CHANNEL_MASK = 0x4c,
+    SOUND_STREAM_CHANNEL_COUNT = 0x50, SOUND_STREAM_CHANNELS = 0x54,
+    SOUND_STREAM_PCM16 = 1, SOUND_STREAM_BUFFER_ALIGNMENT_SHIFT = 5
+};
+
 /* Effect manager owns texture resources, live particle effects, and scheduled spawns. */
 enum EffectManagerLayout {
     FX_MANAGER_DRAW_TASK = 0x14, FX_MANAGER_EXTRA_DRAW_TASK = 0x28,
