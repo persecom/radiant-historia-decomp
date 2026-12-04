@@ -229,22 +229,23 @@ void func_0208d900(s32 x, s32 y, s32 z, s32 experiencePercent) {
     }
 }
 
-void func_0208da7c(s16 arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6) {
-    Unk10 sp;
-    s32 v;
-    sp = data_021411ac;
-    func_020a3bbc(arg0);
-    v = arg4 * arg1;
-    sp.textureX = v;
-    sp.textureY = 0;
-    sp.width = arg4;
-    sp.textureWidth = arg4;
-    sp.height = arg5;
-    sp.textureHeight = arg5;
-    sp.x = arg2;
-    sp.y = arg3;
-    sp.z = arg6;
-    func_021098ac(&sp);
+/* Draw one frame from a horizontal sprite strip at the requested position and size. */
+void func_0208da7c(s16 textureId, s32 frameIndex, s16 x, s16 y, s16 width, s16 height, s16 depth) {
+    BattleUiSpriteQuad quad;
+    s32 textureX;
+    quad = data_021411ac;
+    func_020a3bbc(textureId);
+    textureX = width * frameIndex;
+    quad.textureX = textureX;
+    quad.textureY = 0;
+    quad.width = width;
+    quad.textureWidth = width;
+    quad.height = height;
+    quad.textureHeight = height;
+    quad.x = x;
+    quad.y = y;
+    quad.z = depth;
+    func_021098ac(&quad);
 }
 
 /* Draw a nonnegative decimal number right-aligned at x using fixed-width digit sprites. */
