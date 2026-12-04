@@ -1770,6 +1770,15 @@ typedef struct RnaPlaybackState {
     u8 soundStream[1];
 } RnaPlaybackState;
 /* Geometry FIFO DMA state is eight words shared with the interrupt handler. */
+typedef struct GxFifoDmaState {
+    u32 busy, channel, source, remainingBytes;
+    u32 callback, callbackArg, savedFifoIrqMode, savedIrqHandler;
+} GxFifoDmaState;
+enum GxFifoDmaChunk {
+    GX_DMA_CHUNK_BYTES = 0x1d8,
+    GX_DMA_CHUNK_CONTROL = 0x84400000,
+    GX_DMA_FINAL_CHUNK_CONTROL = 0xc4400000
+};
 enum GxFifoDmaLayout {
     GX_DMA_BUSY = 0, GX_DMA_CHANNEL = 1, GX_DMA_SOURCE = 2,
     GX_DMA_REMAINING = 3, GX_DMA_CALLBACK = 4, GX_DMA_CALLBACK_ARG = 5,
