@@ -994,6 +994,11 @@ enum SceneTransformOffsets {
 
 typedef signed char s8;
 typedef unsigned char u8;
+
+/* Low bit in the expanded-heap block's user tag marks a managed resource. */
+typedef struct HeapResourceTag {
+    u8 managedResource : 1;
+} HeapResourceTag;
 typedef signed short s16;
 typedef unsigned short u16;
 typedef signed int s32;
