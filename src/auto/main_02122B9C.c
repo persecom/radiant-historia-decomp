@@ -119,36 +119,37 @@ void func_02122ca8(u8 *animation, u16 materialIndex, s32 frame, u32 *result) {
 }
 
 extern void *data_02155ee0;
-void func_02122da4(u8 *arg0, u8 *arg1, u8 *arg2) {
-    u32 i;
-    u8 *r8;
+void func_02122da4(u8 *animationObject, u8 *animation, u8 *model) {
+    /* Bind texture SRT animation tracks to model materials with matching names. */
+    u32 trackIndex;
+    u8 *materials;
 
-    if (arg2 != NULL && *(u32 *)(arg2 + 8) != 0) {
-        r8 = arg2 + *(u32 *)(arg2 + 8);
+    if (model != NULL && *(u32 *)(model + MODEL_MATERIAL_OFFSET) != 0) {
+        materials = model + *(u32 *)(model + MODEL_MATERIAL_OFFSET);
     } else {
-        r8 = NULL;
+        materials = NULL;
     }
 
-    *(void **)(arg0 + 0xc) = data_02155ee0;
-    arg0[0x19] = arg2[0x18];
-    func_02008df0(0, arg0 + 0x1a, (u32)arg0[0x19] * 2);
+    *(void **)(animationObject + MATERIAL_ANIM_EVALUATOR) = data_02155ee0;
+    animationObject[MATERIAL_ANIM_MATERIAL_COUNT] = model[MODEL_MATERIAL_COUNT];
+    func_02008df0(0, animationObject + MATERIAL_ANIM_MAP, (u32)animationObject[MATERIAL_ANIM_MATERIAL_COUNT] * 2);
 
-    for (i = 0; i < arg1[9]; i++) {
-        void *name;
-        s32 idx;
-        if ((arg1 + 8) != NULL && i < *(u8 *)(arg1 + 9)) {
-            u8 *p = (arg1 + 8) + *(u16 *)((arg1 + 8) + 6);
-            name = p + *(u16 *)(p + 2) + i * 0x10;
+    for (trackIndex = 0; trackIndex < animation[TEXTURE_SRT_DICT + RESOURCE_DICT_COUNT]; trackIndex++) {
+        void *materialName;
+        s32 materialIndex;
+        if ((animation + TEXTURE_SRT_DICT) != NULL && trackIndex < *(u8 *)(animation + TEXTURE_SRT_DICT + RESOURCE_DICT_COUNT)) {
+            u8 *entryBlock = (animation + TEXTURE_SRT_DICT) + *(u16 *)((animation + TEXTURE_SRT_DICT) + RESOURCE_DICT_ENTRY_OFFSET);
+            materialName = entryBlock + *(u16 *)(entryBlock + 2) + trackIndex * RESOURCE_DICT_NAME_BYTES;
         } else {
-            name = NULL;
+            materialName = NULL;
         }
-        if (r8 == NULL) {
-            idx = -1;
+        if (materials == NULL) {
+            materialIndex = -1;
         } else {
-            idx = func_02120e30(r8 + 4, name);
+            materialIndex = func_02120e30(materials + MODEL_MATERIAL_DICT, materialName);
         }
-        if (idx >= 0) {
-            *(u16 *)(arg0 + 0x1a + idx * 2) = (u16)(i | 0x100);
+        if (materialIndex >= 0) {
+            *(u16 *)(animationObject + MATERIAL_ANIM_MAP + materialIndex * 2) = (u16)(trackIndex | MATERIAL_ANIM_MAP_VALID);
         }
     }
 }
