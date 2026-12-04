@@ -2,6 +2,14 @@
  * in new headers next to it. */
 #ifndef COMMON_H
 #define COMMON_H
+/* Expand-burst children are initialized from thirty packed six-byte sprite records. */
+enum FxExpandBurstLayout {
+    FX_BURST_CHILD_COUNT = 30, FX_BURST_RECORD_SIZE = 6,
+    FX_BURST_CHILDREN = 0x54, FX_BURST_CHILD_ID = 0x2a,
+    FX_BURST_CHILD_ACTIVE = 0x30,
+    FX_BURST_SCALE_X = 0x10, FX_BURST_SCALE_Y = 0x12,
+    FX_BURST_FIXED_SCALE_X = 0x14, FX_BURST_FIXED_SCALE_Y = 0x18
+};
 /* Embedded callback nodes owned by the battle entrance sequence. */
 enum BattleEntranceCallbackLayout {
     BATTLE_ENTRANCE_UPDATE_CALLBACK = 0,
