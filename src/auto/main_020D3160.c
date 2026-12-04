@@ -568,19 +568,20 @@ void func_020d3cec(void) {
     }
 }
 
+/* Remove and free every battle trick combo and active effect entry. */
 void func_020d3dd8(void) {
     while (data_02160244->unk_120 != NULL) {
-        Node120_020d3160 *node = data_02160244->unk_120;
-        linked_list_remove(&data_02160244->unk_120, node);
-        if (node != NULL) {
-            func_0210c5dc(node);
+        BattleTrickComboEntry *comboEntry = data_02160244->unk_120;
+        linked_list_remove(&data_02160244->unk_120, comboEntry);
+        if (comboEntry != NULL) {
+            func_0210c5dc(comboEntry);
         }
     }
     while (data_02160244->unk_12c != NULL) {
-        Node12c_020d3160 *node = data_02160244->unk_12c;
-        linked_list_remove(&data_02160244->unk_12c, node);
-        if (node != NULL) {
-            func_0210c5dc(node);
+        BattleTrickEffectEntry *effectEntry = data_02160244->unk_12c;
+        linked_list_remove(&data_02160244->unk_12c, effectEntry);
+        if (effectEntry != NULL) {
+            func_0210c5dc(effectEntry);
         }
     }
 }
