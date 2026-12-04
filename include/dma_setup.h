@@ -28,5 +28,8 @@ enum DmaSetupConstant {
 /* DMA control words use bit 31 as enable/busy; transfers count 32-bit words. */
 #define DMA_CONTROL_ENABLE_BUSY 0x80000000U
 #define DMA_CHANNEL_0_DUMMY_CONTROL 0x81400001U
+/* Fixed-source, fixed-destination halfword DMA triggered by game-card requests. */
+#define DMA_CARD_RECEIVE_CONTROL 0xaf000001U
+#define DMA_SOURCE_FIXED 0x01000000U
 
 #endif
