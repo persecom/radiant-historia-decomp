@@ -547,18 +547,19 @@ s32 func_0200d558(u32 arg0, u32 arg1, u32 arg2, void *arg3) {
     return 0x100;
 }
 
-u32 func_0200d5a0(void *arg0, s32 arg1) {
-    switch (arg1) {
-    case 9:
+u32 func_0200d5a0(void *archive, s32 command) {
+    /* Acquire or release the ROM card lock as the archive becomes active or idle. */
+    switch (command) {
+    case FS_COMMAND_ACTIVATE:
         func_0200f9b0((u16)data_0215ef98[1]);
-        return 0;
-    case 10:
+        return FS_DISPATCH_SUCCESS;
+    case FS_COMMAND_IDLE:
         func_0200fa20((u16)data_0215ef98[1]);
-        return 0;
-    case 1:
-        return 4;
+        return FS_DISPATCH_SUCCESS;
+    case FS_COMMAND_WRITE_FILE:
+        return FS_DISPATCH_UNSUPPORTED;
     default:
-        return 0x102;
+        return FS_DISPATCH_UNKNOWN;
     }
 }
 
