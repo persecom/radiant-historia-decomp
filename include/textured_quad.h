@@ -1,7 +1,10 @@
 #ifndef TEXTURED_QUAD_H
 #define TEXTURED_QUAD_H
 #include "common.h"
-/* Signed halfword command consumed by the 3D textured-quad renderer. */
+/* Signed halfword command consumed by the 3D textured-quad renderer.
+ * Source coordinates select an atlas rectangle; X/Y/Z place it on screen.
+ * With flag bit 0 set, WIDTH/HEIGHT scale it independently of the source size.
+ */
 typedef struct { s16 data[10]; } TexturedQuadCommand;
 /* Rounded panels may omit either vertical cap; the cap atlas cell is eight pixels. */
 enum UiPanelCapLayout {
