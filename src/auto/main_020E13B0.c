@@ -234,16 +234,17 @@ void func_020e1b00(void) {
     }
 }
 
-void func_020e1bc4(u16 arg0, s32 arg1) {
-    Unk18 buf = data_02144970;
-    if (arg1 == 0) {
-        *(volatile u32 *)0x040004A4 = 0x01480C0;
+void func_020e1bc4(u16 depth, s32 strongerShade) {
+    /* Draw the black screen rectangle at the requested depth and shade strength. */
+    SolidQuadDescriptor shade = data_02144970;
+    if (strongerShade == 0) {
+        *(volatile u32 *)QUAD_GX_POLYGON_ATTR = BATTLE_SCREEN_SHADE_ALPHA_20;
     } else {
-        *(volatile u32 *)0x040004A4 = 0x01880C0;
+        *(volatile u32 *)QUAD_GX_POLYGON_ATTR = BATTLE_SCREEN_SHADE_ALPHA_24;
     }
-    buf.unk[3] = arg0;
-    buf.unk[6] = 0;
-    func_021099f8(&buf);
+    shade.unk[SOLID_QUAD_Z] = depth;
+    shade.unk[SOLID_QUAD_COLOR] = BATTLE_SCREEN_SHADE_COLOR;
+    func_021099f8(&shade);
 }
 
 void func_020e1c3c(void) {
