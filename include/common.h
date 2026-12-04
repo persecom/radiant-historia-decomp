@@ -2,6 +2,16 @@
  * in new headers next to it. */
 #ifndef COMMON_H
 #define COMMON_H
+/* First resource in each character's paired equipment-menu portrait. */
+enum EquipmentPortraitResource {
+    EQUIPMENT_PORTRAIT_CHARACTER_1 = 0x1f41,
+    EQUIPMENT_PORTRAIT_CHARACTER_2 = 0x1f55,
+    EQUIPMENT_PORTRAIT_CHARACTER_3 = 0x1f91,
+    EQUIPMENT_PORTRAIT_CHARACTER_4 = 0x1f5f,
+    EQUIPMENT_PORTRAIT_CHARACTER_5 = 0x1f69,
+    EQUIPMENT_PORTRAIT_CHARACTER_7 = 0x1f4b,
+    EQUIPMENT_PORTRAIT_CHARACTER_8 = 0x1f9b
+};
 /* The info-list renderer owns seven 128-by-16 texture surfaces. */
 enum InfoListRendererLayout {
     INFO_LIST_RENDERER_SIZE = 0x94,
