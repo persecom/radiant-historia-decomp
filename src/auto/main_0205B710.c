@@ -375,26 +375,27 @@ if(*(s32 *)(actor+4)!=*(s32 *)(actor+0x28)) func_0205baf8((s32 *)actor);
 *(s32 *)(actionContext+BATTLE_ACTION_NEXT_STATE)=BATTLE_ADVANCE_MOVE_STATE;
 }}
 
-void func_0205c21c(s32 *arg0) {
-u8 *p = *(u8 **)((u8 *)arg0 + 0x128);
-u8 count = 0;
-s32 dy;
-func_0205bc60(arg0, &count, 20);
-dy = (arg0[10] - arg0[1]) >> 12;
-if (dy < 0) dy = -dy;
-if (dy < 10) { arg0[13] = 0; count++; }
-if (count >= 2) {
-s32 zero = 0;
-arg0[0] = arg0[6]; arg0[1] = arg0[7]; arg0[2] = arg0[8];
-arg0[12] = zero; arg0[13] = zero; arg0[14] = zero;
-func_020de0a8(arg0);
-*(s32 *)(p + 0x24) = 20;
-if (*(u16 *)(p + 0x1e) & 0x40) {
-*(u16 *)(p + 0x1e) &= 0xffbf;
-actor_apply_dot_effects(arg0, zero);
-}
-if (*(u16 *)(p + 0x1e) & 0x100) actor_apply_dot_effects(arg0, 30);
-} else func_020020f8(arg0, arg0 + 12, arg0);
+/* Move a battle actor home, then restore its idle animation and apply pending damage-over-time effects. */
+void func_0205c21c(s32 *actor) {
+    u8 *actionContext = *(u8 **)((u8 *)actor + 0x128);
+    u8 finishedAxes = 0;
+    s32 heightDifference;
+    func_0205bc60(actor, &finishedAxes, 20);
+    heightDifference = (actor[10] - actor[1]) >> 12;
+    if (heightDifference < 0) heightDifference = -heightDifference;
+    if (heightDifference < 10) { actor[13] = 0; finishedAxes++; }
+    if (finishedAxes >= 2) {
+        s32 zero = 0;
+        actor[0] = actor[6]; actor[1] = actor[7]; actor[2] = actor[8];
+        actor[12] = zero; actor[13] = zero; actor[14] = zero;
+        func_020de0a8(actor);
+        *(s32 *)(actionContext + 0x24) = 20;
+        if (*(u16 *)(actionContext + 0x1e) & 0x40) {
+            *(u16 *)(actionContext + 0x1e) &= 0xffbf;
+            actor_apply_dot_effects(actor, zero);
+        }
+        if (*(u16 *)(actionContext + 0x1e) & 0x100) actor_apply_dot_effects(actor, 30);
+    } else func_020020f8(actor, actor + 12, actor);
 }
 
 void func_0205c314(void) {
