@@ -1770,6 +1770,20 @@ enum FieldMenuTextLayout {
     FIELD_MENU_TEXT_RIGHT = 1,
     FIELD_MENU_TEXT_CENTER = 2
 };
+/* Entry-detail text uses two centered headings and up to two wrapped description blocks. */
+enum EntryDetailTextLayout {
+    ENTRY_DETAIL_HEADING_OBJECT = 0x340, ENTRY_DETAIL_SUBHEADING_OBJECT = 0x3e0,
+    ENTRY_DETAIL_EXTRA_TEXT = 0x394, ENTRY_DETAIL_PALETTE = 0x18,
+    ENTRY_DETAIL_HEADING_SLOT = 9, ENTRY_DETAIL_SUBHEADING_SLOT = 11,
+    ENTRY_DETAIL_BODY_SLOT = 8, ENTRY_DETAIL_EXTRA_SLOT = 10,
+    ENTRY_DETAIL_CENTER_X = 64, ENTRY_DETAIL_BODY_X = 23,
+    ENTRY_DETAIL_HEADING_Y = 11, ENTRY_DETAIL_SUBHEADING_Y = 33,
+    ENTRY_DETAIL_BODY_Y = 60, ENTRY_DETAIL_EXTRA_BOTTOM = 116,
+    ENTRY_DETAIL_LINE_HEIGHT = 14, ENTRY_DETAIL_HEADING_Z = 70,
+    ENTRY_DETAIL_BODY_Z = 20, ENTRY_DETAIL_HEADING_FONT = 7,
+    ENTRY_DETAIL_SUBHEADING_FONT = 8, ENTRY_DETAIL_BODY_FONT = 9,
+    ENTRY_DETAIL_CENTER_ALIGN = 1, ENTRY_DETAIL_WRAP_ALIGN = 3
+};
 /* Stream-player control flags and volume controls; unconfirmed fields retain offset names. */
 typedef struct SoundStreamPlayerState {
     u8 unk_000[0x118];
