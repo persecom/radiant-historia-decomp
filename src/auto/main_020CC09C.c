@@ -402,25 +402,26 @@ extern u8 *func_020cda08(u32, u32);
 extern void func_020ccb10(void);
 extern void func_020ccd34(s32);
 extern void func_020a994c(void *);
+/* Toggle confirmation widgets and switch between the selected file and all save slots. */
 void func_020ccc30(s32 enabled) {
- u8 *p=data_02160238;
- u8 i;
- if(enabled) {
- func_020cda08(2,0)[2]=1;
- func_020cda08(2,6)[2]=1;
- func_020cda08(2,7)[2]=1;
- func_020cda08(2,8)[2]=1;
- func_020cda08(2,9)[2]=1;
- p[0x70a]=0;
- func_020ccb10();
- } else {
- func_020cda08(2,0)[2]=0;
- func_020cda08(2,6)[2]=0;
- func_020cda08(2,7)[2]=0;
- func_020cda08(2,8)[2]=0;
- func_020cda08(2,9)[2]=0;
- for(i=0;i<3;i++)func_020a994c(p+0x64+i*0x50);
- }
- func_020ccd34(enabled);
+    u8 *menu = data_02160238;
+    u8 textIndex;
+    if (enabled) {
+        func_020cda08(2, 0)[FILE_MENU_WIDGET_VISIBLE] = 1;
+        func_020cda08(2, 6)[FILE_MENU_WIDGET_VISIBLE] = 1;
+        func_020cda08(2, FILE_MENU_CONFIRM_YES_TARGET)[FILE_MENU_WIDGET_VISIBLE] = 1;
+        func_020cda08(2, FILE_MENU_CONFIRM_NO_TARGET)[FILE_MENU_WIDGET_VISIBLE] = 1;
+        func_020cda08(2, 9)[FILE_MENU_WIDGET_VISIBLE] = 1;
+        menu[FILE_MENU_CONFIRM_SELECTION] = 0;
+        func_020ccb10();
+    } else {
+        func_020cda08(2, 0)[FILE_MENU_WIDGET_VISIBLE] = 0;
+        func_020cda08(2, 6)[FILE_MENU_WIDGET_VISIBLE] = 0;
+        func_020cda08(2, FILE_MENU_CONFIRM_YES_TARGET)[FILE_MENU_WIDGET_VISIBLE] = 0;
+        func_020cda08(2, FILE_MENU_CONFIRM_NO_TARGET)[FILE_MENU_WIDGET_VISIBLE] = 0;
+        func_020cda08(2, 9)[FILE_MENU_WIDGET_VISIBLE] = 0;
+        for (textIndex = 0; textIndex < FILE_MENU_SLOT_COUNT; textIndex++) func_020a994c(menu + FILE_MENU_TEXT_TASKS + textIndex * FILE_MENU_TEXT_TASK_STRIDE);
+    }
+    func_020ccd34(enabled);
 }
 
