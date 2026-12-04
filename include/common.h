@@ -2,6 +2,16 @@
  * in new headers next to it. */
 #ifndef COMMON_H
 #define COMMON_H
+/* Parsed MPEG audio frame header, stored as twelve 32-bit fields. */
+enum MpegAudioHeaderLayout {
+    MPEG_HEADER_VERSION_ID = 0, MPEG_HEADER_LAYER = 4,
+    MPEG_HEADER_CRC_PRESENT = 8, MPEG_HEADER_BITRATE_INDEX = 12,
+    MPEG_HEADER_SAMPLE_RATE_INDEX = 16, MPEG_HEADER_PADDING = 20,
+    MPEG_HEADER_PRIVATE = 24, MPEG_HEADER_CHANNEL_MODE = 28,
+    MPEG_HEADER_MODE_EXTENSION = 32, MPEG_HEADER_COPYRIGHT = 36,
+    MPEG_HEADER_ORIGINAL = 40, MPEG_HEADER_EMPHASIS = 44,
+    MPEG_CHANNEL_MONO = 3
+};
 /* Model material block and palette-name binding records in NitroSystem resources. */
 enum ModelPaletteBindingLayout {
     MODEL_MATERIAL_BLOCK_OFFSET = 8,
