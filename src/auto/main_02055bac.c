@@ -1,6 +1,7 @@
 /* 12 functions from 0x02054E14 to 0x02055E14 (main), found by ds-decomp. */
 #include "common.h"
 #include "quad_renderer.h"
+#include "screen_texture.h"
 
 typedef struct { s32 x, y, z; } Vec_0205530c;
 extern const s16 gSinCosTable[];
@@ -106,29 +107,30 @@ void func_02055c90(s32 arg0) {
     func_0212501c(unk0);
 }
 
-void *func_02055d28(void *arg0, u16 arg1) {
-    u8 *p1;
-    void *result;
-    u8 *p2;
-    p1 = func_0210c594(0x1c, data_02155c3c);
-    p2 = func_0210c594(0x10, data_02155c3c);
-    result = func_0203be60(p1, *(void **)arg0, *(void **)arg0);
-    if (result != NULL) {
-        *(s32 *)(p1 + 0x10) = *(s32 *)((u8 *)arg0 + 0x8);
-        *(s32 *)(p1 + 0x14) = *(s32 *)((u8 *)arg0 + 0xc);
-        *(s32 *)(p1 + 0x18) = *(s32 *)((u8 *)arg0 + 0x10);
-        *(void **)p2 = p1;
-        *(u16 *)(p2 + 0x4) = arg1;
-        func_021167f0(data_021600c0 + 0x40, p2);
+/* Load a texture/palette resource and register it in the HUD texture list. */
+void *func_02055d28(void *config, u16 textureId) {
+    u8 *resource;
+    void *loaded;
+    u8 *node;
+    resource = func_0210c594(SCREEN_TEXTURE_RESOURCE_SIZE, data_02155c3c);
+    node = func_0210c594(SCREEN_TEXTURE_NODE_SIZE, data_02155c3c);
+    loaded = func_0203be60(resource, *(void **)config, *(void **)config);
+    if (loaded != NULL) {
+        *(s32 *)(resource + SCREEN_TEXTURE_RESOURCE_WIDTH) = *(s32 *)((u8 *)config + 0x8);
+        *(s32 *)(resource + SCREEN_TEXTURE_RESOURCE_HEIGHT) = *(s32 *)((u8 *)config + 0xc);
+        *(s32 *)(resource + SCREEN_TEXTURE_RESOURCE_FORMAT) = *(s32 *)((u8 *)config + 0x10);
+        *(void **)node = resource;
+        *(u16 *)(node + SCREEN_TEXTURE_NODE_ID) = textureId;
+        func_021167f0(data_021600c0 + HUD_TEXTURE_RESOURCE_LIST, node);
     } else {
-        if (p1 != NULL) {
-            func_0210c5dc(p1);
+        if (resource != NULL) {
+            func_0210c5dc(resource);
         }
-        if (p2 != NULL) {
-            func_0210c5dc(p2);
+        if (node != NULL) {
+            func_0210c5dc(node);
         }
     }
-    return result;
+    return loaded;
 }
 
 extern void *func_0203be60(void *, void *, void *);
