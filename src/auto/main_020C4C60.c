@@ -45,27 +45,37 @@ void func_020c4c60(s16 *arg0, s16 arg1) {
     }
 }
 
-void func_020c4e00(s16 *p,s16 val) {
-Unk_020c4fa4_10 other=data_0214452c;
-Unk_020c4e00_27 buf=data_02144540;
-s16 *table;
-u16 i;
-s16 total=0;
-*(volatile u32*)0x40004a4=0x1f00c0;
-func_020a3bbc(0);
-*(volatile u32*)0x4000480=(u16)(p[3]|(p[3]<<5)|(p[3]<<10));
-for(i=0;i<3;i++){
-u16 idx=i*9;
-other.data[1]=buf.data[idx];other.data[2]=buf.data[idx+1];
-other.data[3]=buf.data[idx+2];other.data[4]=buf.data[idx+3];
-if(i==0){other.data[5]=p[6]+(256-p[1]+buf.data[idx+4]);} else if((u16)(i+65535)<=1){other.data[5]=p[6]+(total+(256-p[1]));}
-other.data[6]=buf.data[idx+5];other.data[7]=val;
-{ s16 width=p[0]*buf.data[idx+2]/100;
-other.data[8]=width;
-other.data[9]=p[4];
-total+=width; }
-func_021098ac(&other);
-}
+void func_020c4e00(s16 *animation, s16 depth) {
+    /* Draw three textured panel strips with the current reveal and scale. */
+    Unk_020c4fa4_10 quad = data_0214452c;
+    Unk_020c4e00_27 stripTemplates = data_02144540;
+    s16 *table;
+    u16 stripIndex;
+    s16 accumulatedWidth = 0;
+    *(volatile u32 *)0x40004a4 = 0x1f00c0;
+    func_020a3bbc(0);
+    *(volatile u32 *)0x4000480 = (u16)(animation[STRIP_PANEL_BRIGHTNESS] | (animation[STRIP_PANEL_BRIGHTNESS] << 5) | (animation[STRIP_PANEL_BRIGHTNESS] << 10));
+    for (stripIndex = 0; stripIndex < STRIP_PANEL_PIECE_COUNT; stripIndex++) {
+        u16 templateOffset = stripIndex * STRIP_PANEL_TEMPLATE_STRIDE;
+        quad.data[1] = stripTemplates.data[templateOffset];
+        quad.data[2] = stripTemplates.data[templateOffset + 1];
+        quad.data[3] = stripTemplates.data[templateOffset + 2];
+        quad.data[4] = stripTemplates.data[templateOffset + 3];
+        if (stripIndex == 0) {
+            quad.data[5] = animation[STRIP_PANEL_TRANSLATE_X] + (256 - animation[STRIP_PANEL_REVEAL_X] + stripTemplates.data[templateOffset + 4]);
+        } else if ((u16)(stripIndex + 65535) <= 1) {
+            quad.data[5] = animation[STRIP_PANEL_TRANSLATE_X] + (accumulatedWidth + (256 - animation[STRIP_PANEL_REVEAL_X]));
+        }
+        quad.data[6] = stripTemplates.data[templateOffset + 5];
+        quad.data[7] = depth;
+        {
+            s16 width = animation[STRIP_PANEL_SCALE_PERCENT] * stripTemplates.data[templateOffset + 2] / 100;
+            quad.data[8] = width;
+            quad.data[9] = animation[STRIP_PANEL_HEIGHT];
+            accumulatedWidth += width;
+        }
+        func_021098ac(&quad);
+    }
 }
 
 void func_020c4fa4(u8 *p) {
