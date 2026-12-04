@@ -235,21 +235,22 @@ void func_020fcea0(void) {
     }
 }
 #pragma pop
-s32 func_020fd8bc(s32 index,void *arg1,s32 arg2,s32 x,s8 y) {
-s32 offset=index*0x50;
-u8 *obj;
-func_020a8810(*(void **)(data_02160c74[1]+offset+0x48),7);
-func_020a9830(data_02160c74[1]+0x4c+offset,data_02160c74[1]+0x80+offset,240,16,0,0);
-func_020a9610(data_02160c74[1]+0x80+offset,arg1,arg2,*(void **)(data_02160c74[1]+offset+0x48),0,0);
-obj=*(u8 **)(data_02160c74[1]+index*4+0x2c8);
-func_020c83f4(obj,arg1,arg2,0);
-func_020c738c(obj,0,1);
-((void (*)(void *,s16))*(void **)(obj+0x10))(obj,x+24);
-((void (*)(void *,s16))*(void **)(obj+0x14))(obj,y*14+82);
-func_020c85bc(obj,0x26c);
-x+=func_020a96f0(*(void **)(data_02160c74[1]+offset+0x90));
-++*(s8 *)(data_02160c74[1]+0x300);
-return x;
+s32 func_020fd8bc(s32 runIndex, void *messageBank, s32 messageId, s32 x, s8 line) {
+    /* Configure and position a message text run, then return the next horizontal offset. */
+    s32 runOffset = runIndex * FIELD_MESSAGE_RUN_STRIDE;
+    u8 *textObject;
+    func_020a8810(*(void **)(data_02160c74[1] + runOffset + FIELD_MESSAGE_RUN_FONT), 7);
+    func_020a9830(data_02160c74[1] + FIELD_MESSAGE_RUN_TASK + runOffset, data_02160c74[1] + FIELD_MESSAGE_RUN_TEXT + runOffset, FIELD_MESSAGE_TEXT_WIDTH, FIELD_MESSAGE_TEXT_HEIGHT, 0, 0);
+    func_020a9610(data_02160c74[1] + FIELD_MESSAGE_RUN_TEXT + runOffset, messageBank, messageId, *(void **)(data_02160c74[1] + runOffset + FIELD_MESSAGE_RUN_FONT), 0, 0);
+    textObject = *(u8 **)(data_02160c74[1] + runIndex * 4 + FIELD_MESSAGE_TEXT_OBJECTS);
+    func_020c83f4(textObject, messageBank, messageId, 0);
+    func_020c738c(textObject, 0, 1);
+    ((void (*)(void *, s16))*(void **)(textObject + 0x10))(textObject, x + FIELD_MESSAGE_TEXT_LEFT);
+    ((void (*)(void *, s16))*(void **)(textObject + 0x14))(textObject, line * FIELD_MESSAGE_LINE_HEIGHT + FIELD_MESSAGE_TEXT_TOP);
+    func_020c85bc(textObject, FIELD_MESSAGE_TEXT_DEPTH);
+    x += func_020a96f0(*(void **)(data_02160c74[1] + runOffset + FIELD_MESSAGE_RUN_STRING));
+    ++*(s8 *)(data_02160c74[1] + FIELD_MESSAGE_RUN_COUNT);
+    return x;
 }
 
 extern void *func_020a94b8(void *);
