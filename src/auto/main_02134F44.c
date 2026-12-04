@@ -176,25 +176,26 @@ extern u8 data_0215be8c[];
 extern s16 func_02135d94(u8 *);
 extern void func_02135c8c(void *);
 extern s32 func_02135e18(void *, s32);
-void func_02135564(u8 *arg0, s32 arg1) {
-    s32 i;
-    if (arg0 == NULL) {
+/* Set each voice's sample rate and record the playback rate-conversion step. */
+void func_02135564(u8 *playback, s32 sampleRate) {
+    s32 channel;
+    if (playback == NULL) {
         return;
     }
-    if (func_02135d94(*(u8 **)(arg0 + 0x20)) == 0) {
-        arg0[7] = 0;
-    } else if (arg1 == 0x7fd8) {
-        arg0[7] = 0;
-    } else if (arg1 == 0xffb || arg1 == 0x1ff6 || arg1 == 0x3fec || arg1 == 0x2ff1 || arg1 == 0x5fe2 || arg1 == 0x4fe7) {
-        arg0[7] = arg1 / 4091;
-    } else if (arg1 == 0x553a) {
-        arg0[7] = 9;
+    if (func_02135d94(*(u8 **)(playback + RNA_CHANNELS)) == 0) {
+        playback[RNA_PLAYBACK_RATE_STEP] = 0;
+    } else if (sampleRate == RNA_DEFAULT_SAMPLE_RATE) {
+        playback[RNA_PLAYBACK_RATE_STEP] = 0;
+    } else if (sampleRate == RNA_VOICE_RATE_UNIT || sampleRate == RNA_VOICE_RATE_UNIT * 2 || sampleRate == RNA_VOICE_RATE_UNIT * 4 || sampleRate == RNA_VOICE_RATE_UNIT * 3 || sampleRate == RNA_VOICE_RATE_UNIT * 6 || sampleRate == RNA_VOICE_RATE_UNIT * 5) {
+        playback[RNA_PLAYBACK_RATE_STEP] = sampleRate / RNA_VOICE_RATE_UNIT;
+    } else if (sampleRate == RNA_SPECIAL_SAMPLE_RATE) {
+        playback[RNA_PLAYBACK_RATE_STEP] = RNA_SPECIAL_RATE_STEP;
     } else {
-        arg0[7] = 0;
+        playback[RNA_PLAYBACK_RATE_STEP] = 0;
         func_02135c8c(data_0215be8c);
     }
-    for (i = 0; i < *(s8 *)(arg0 + 2); i++) {
-        *(u16 *)(arg0 + 0xc) = func_02135e18(*(void **)(arg0 + 0x20 + i * 4), arg1);
+    for (channel = 0; channel < *(s8 *)(playback + RNA_CHANNEL_COUNT); channel++) {
+        *(u16 *)(playback + RNA_PLAYBACK_SAMPLE_RATE) = func_02135e18(*(void **)(playback + RNA_CHANNELS + channel * 4), sampleRate);
     }
 }
 
