@@ -6,7 +6,7 @@
 /* Inclusive first and exclusive end item IDs for the five inventory categories. */
 enum { INVENTORY_CATEGORY_COUNT = 5, ITEM_RANGE_FIRST = 0, ITEM_RANGE_END = 1 };
 typedef struct ItemCategoryIdRanges {
-    unsigned short bounds[INVENTORY_CATEGORY_COUNT][2];
+    unsigned short a[INVENTORY_CATEGORY_COUNT][2]; /* [category][first/end] */
 } ItemCategoryIdRanges;
 
 /* Input cursor passed to the C runtime string-scanning reader. */
