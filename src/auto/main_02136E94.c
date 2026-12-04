@@ -397,37 +397,38 @@ void func_02137708(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     func_021369b4();
 }
 
-void func_0213773c(void *arg0,void *arg1,s32 max,s32 arg3) {
-u8 *p=arg0; s32 mode=(s32)arg1; s32 *buf=(s32 *)arg3;
-if(!p) {func_02137250(data_0215c3c4,data_0215c3d0);return;}
-if(!*(s32 *)(p+4)) {func_02137250(data_0215c3ec,data_0215c3f8);return;}
-if(!*(s32 *)(p+0x20)) {func_02137250(data_0215c418,data_0215c424);return;}
-if(mode==0) {
-s32 n=*(s32 *)(p+0x10);
-s32 available=*(s32 *)(p+0x24)+(*(s32 *)(p+0x20)-*(s32 *)(p+0x14));
-if(n>=available)n=available;
-buf[1]=n;
-if(n>=max)n=max;
-buf[1]=n;
-buf[0]=*(s32 *)(p+0x1c)+*(s32 *)(p+0x14);
-*(s32 *)(p+0x14)=(*(s32 *)(p+0x14)+n)%*(s32 *)(p+0x20);
-*(s32 *)(p+0x10)-=buf[1];
-*(s32 *)(p+0x28)+=buf[1];
-} else if(mode==1) {
-s32 n=*(s32 *)(p+0xc);
-s32 available=*(s32 *)(p+0x24)+(*(s32 *)(p+0x20)-*(s32 *)(p+0x18));
-if(n>=available)n=available;
-buf[1]=n;
-if(n>=max)n=max;
-buf[1]=n;
-buf[0]=*(s32 *)(p+0x1c)+*(s32 *)(p+0x18);
-*(s32 *)(p+0x18)=(*(s32 *)(p+0x18)+n)%*(s32 *)(p+0x20);
-*(s32 *)(p+0xc)-=buf[1];
-*(s32 *)(p+0x30)+=buf[1];
-} else {
-buf[1]=0;buf[0]=0;
-if(*(u32 *)(p+0x38))((void (*)(u32,s32))*(u32 *)(p+0x38))(*(u32 *)(p+0x3c),-3);
-}
+/* Reserve a contiguous read or write chunk from the SJRBF ring buffer. */
+void func_0213773c(void *handle, void *requestedMode, s32 maxBytes, s32 chunkAddress) {
+    u8 *ring = handle; s32 mode = (s32)requestedMode; s32 *chunk = (s32 *)chunkAddress;
+    if (!ring) { func_02137250(data_0215c3c4, data_0215c3d0); return; }
+    if (!*(s32 *)(ring + SJRBF_VALID)) { func_02137250(data_0215c3ec, data_0215c3f8); return; }
+    if (!*(s32 *)(ring + SJRBF_CAPACITY)) { func_02137250(data_0215c418, data_0215c424); return; }
+    if (mode == SJRBF_WRITE) {
+        s32 count = *(s32 *)(ring + SJRBF_WRITE_AVAILABLE);
+        s32 contiguous = *(s32 *)(ring + SJRBF_EXTRA_BYTES) + (*(s32 *)(ring + SJRBF_CAPACITY) - *(s32 *)(ring + SJRBF_WRITE_OFFSET));
+        if (count >= contiguous) count = contiguous;
+        chunk[1] = count;
+        if (count >= maxBytes) count = maxBytes;
+        chunk[1] = count;
+        chunk[0] = *(s32 *)(ring + SJRBF_BUFFER) + *(s32 *)(ring + SJRBF_WRITE_OFFSET);
+        *(s32 *)(ring + SJRBF_WRITE_OFFSET) = (*(s32 *)(ring + SJRBF_WRITE_OFFSET) + count) % *(s32 *)(ring + SJRBF_CAPACITY);
+        *(s32 *)(ring + SJRBF_WRITE_AVAILABLE) -= chunk[1];
+        *(s32 *)(ring + SJRBF_WRITE_RESERVED) += chunk[1];
+    } else if (mode == SJRBF_READ) {
+        s32 count = *(s32 *)(ring + SJRBF_READ_AVAILABLE);
+        s32 contiguous = *(s32 *)(ring + SJRBF_EXTRA_BYTES) + (*(s32 *)(ring + SJRBF_CAPACITY) - *(s32 *)(ring + SJRBF_READ_OFFSET));
+        if (count >= contiguous) count = contiguous;
+        chunk[1] = count;
+        if (count >= maxBytes) count = maxBytes;
+        chunk[1] = count;
+        chunk[0] = *(s32 *)(ring + SJRBF_BUFFER) + *(s32 *)(ring + SJRBF_READ_OFFSET);
+        *(s32 *)(ring + SJRBF_READ_OFFSET) = (*(s32 *)(ring + SJRBF_READ_OFFSET) + count) % *(s32 *)(ring + SJRBF_CAPACITY);
+        *(s32 *)(ring + SJRBF_READ_AVAILABLE) -= chunk[1];
+        *(s32 *)(ring + SJRBF_READ_RESERVED) += chunk[1];
+    } else {
+        chunk[1] = 0; chunk[0] = 0;
+        if (*(u32 *)(ring + SJRBF_ERROR_CALLBACK)) ((void (*)(u32,s32))*(u32 *)(ring + SJRBF_ERROR_CALLBACK))(*(u32 *)(ring + SJRBF_ERROR_CONTEXT), SJRBF_INVALID_MODE);
+    }
 }
 
 void func_021378cc(void) {
