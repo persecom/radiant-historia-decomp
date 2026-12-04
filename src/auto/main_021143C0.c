@@ -336,26 +336,27 @@ void func_02114aa4(void) {
     *(u32 *)data_0216c9bc = 0;
 }
 
+/* Advance capture volume fading and stop capture when a requested fade completes. */
 void func_02114ac4(void) {
-    u8 *p = data_0216c9bc;
-    s32 v;
-    if (*(u32 *)(p + 0x0) == 0) {
+    u8 *capture = data_0216c9bc;
+    s32 volume;
+    if (*(u32 *)(capture + SOUND_CAPTURE_ACTIVE) == 0) {
         return;
     }
-    if (*(u32 *)(p + 0x4) != 0) {
+    if (*(u32 *)(capture + SOUND_CAPTURE_RESET_ON_STOP) != 0) {
         return;
     }
-    func_0211677c((s32 *)(p + 0x3c));
-    if (*(u32 *)(p + 0x4c) != 0 && func_02116794((s32 *)(p + 0x3c)) != 0) {
+    func_0211677c((s32 *)(capture + SOUND_CAPTURE_VOLUME_FADER));
+    if (*(u32 *)(capture + SOUND_CAPTURE_STOP_AFTER_FADE) != 0 && func_02116794((s32 *)(capture + SOUND_CAPTURE_VOLUME_FADER)) != 0) {
         func_02114b44();
         return;
     }
-    v = func_02116748((s32 *)(p + 0x3c)) >> 8;
-    if (v == *(s32 *)(p + 0x50)) {
+    volume = func_02116748((s32 *)(capture + SOUND_CAPTURE_VOLUME_FADER)) >> SOUND_CAPTURE_VOLUME_FRACTION_BITS;
+    if (volume == *(s32 *)(capture + SOUND_CAPTURE_LAST_VOLUME)) {
         return;
     }
-    func_0200968c(*(u32 *)(p + 0x24), v, 0);
-    *(s32 *)(p + 0x50) = v;
+    func_0200968c(*(u32 *)(capture + SOUND_CAPTURE_TIMER_CHANNEL_MASK), volume, 0);
+    *(s32 *)(capture + SOUND_CAPTURE_LAST_VOLUME) = volume;
 }
 
 /* Stop sound capture, drain alarm messages, and release its hardware reservations. */
