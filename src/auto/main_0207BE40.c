@@ -52,16 +52,17 @@ extern void func_0205443c(s32);
 
 #pragma pop
 
-s32 func_0207be40(s32 *arg0, s32 *arg1, s32 arg2, s32 arg3) {
-    s32 x = func_0201ff0c(func_020201f4(func_0201f884(arg0[0] - arg1[0]), arg2));
-    s32 y = func_0201ff0c(func_020201f4(func_0201f884(arg0[2] - arg1[2]), arg3));
-    s64 sum = (s64)x * x;
-    sum += (s64)y * y;
-    *(volatile u16 *)0x40002b0 = 1;
-    *(volatile u64 *)0x40002b8 = (u64)sum << 2;
-    while (*(volatile u16 *)0x40002b0 & 0x8000) {
+/* Return horizontal distance after scaling each axis through the soft-float helpers. */
+s32 func_0207be40(s32 *position, s32 *origin, s32 xScaleBits, s32 zScaleBits) {
+    s32 scaledX = func_0201ff0c(func_020201f4(func_0201f884(position[0] - origin[0]), xScaleBits));
+    s32 scaledZ = func_0201ff0c(func_020201f4(func_0201f884(position[2] - origin[2]), zScaleBits));
+    s64 squaredDistance = (s64)scaledX * scaledX;
+    squaredDistance += (s64)scaledZ * scaledZ;
+    *(volatile u16 *)HW_SQRT_CONTROL = HW_SQRT_MODE_64;
+    *(volatile u64 *)HW_SQRT_OPERAND = (u64)squaredDistance << 2;
+    while (*(volatile u16 *)HW_SQRT_CONTROL & HW_SQRT_BUSY) {
     }
-    return (*(volatile s32 *)0x40002b4 + 1) >> 1;
+    return (*(volatile s32 *)HW_SQRT_RESULT + 1) >> 1;
 }
 #pragma opt_propagation on
 extern const s16 gSinCosTable[];
