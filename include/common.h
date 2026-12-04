@@ -3,6 +3,12 @@
 #ifndef COMMON_H
 #define COMMON_H
 /* Standard palette RAM addresses and per-palette transfer sizes. */
+/* Textured menu strip and its attached label. */
+enum MenuStripDrawConstants {
+    MENU_STRIP_TEXTURE = 0x94, MENU_STRIP_DEPTH = 0x6a,
+    MENU_STRIP_LABEL_DEPTH = 0x6b, MENU_STRIP_LABEL_SLOT = 5,
+    MENU_STRIP_LABEL_STYLE = 0x18, MENU_POLYGON_OPAQUE = 0x1f
+};
 enum PaletteUploadConstants {
     PALETTE_RAM_MAIN = 0x05000000, PALETTE_RAM_SUB = 0x05000400,
     PALETTE_FORMAT_16 = 3, PALETTE_FORMAT_256 = 4,
