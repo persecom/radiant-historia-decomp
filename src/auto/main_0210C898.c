@@ -148,26 +148,27 @@ void func_0210c970(void *arg0) {
     }
 }
 
-void func_0210c9cc(arg0)
-u8 *arg0;
+void func_0210c9cc(sectionFile)
+u8 *sectionFile;
 {
-    u64 saved = *(u64 *)&data_021626e8;
-    data_021626e8.f0 = arg0;
-    data_021626e8.f4 = *(void **)arg0;
-    *(u32 *)(arg0 + 4) = 0;
-    while (*(u32 *)((u8 *)data_021626e8.f0 + 4) == 0) {
-        s8 c = **(s8 **)((u8 *)data_021626e8.f4 + 8);
-        if (c != 0 && c != '#' && c != '[') {
-            (*(void (**)(void))((u8 *)data_021626e8.f0 + 0xc))();
+    /* Dispatch content lines until stopped or EOF, preserving the enclosing parser context. */
+    u64 savedContext = *(u64 *)&data_021626e8;
+    data_021626e8.f0 = sectionFile;
+    data_021626e8.f4 = *(void **)sectionFile;
+    *(u32 *)(sectionFile + SECTION_FILE_STOP_REQUESTED) = 0;
+    while (*(u32 *)((u8 *)data_021626e8.f0 + SECTION_FILE_STOP_REQUESTED) == 0) {
+        s8 firstChar = **(s8 **)((u8 *)data_021626e8.f4 + SECTION_TEXT_CURSOR);
+        if (firstChar != 0 && firstChar != '#' && firstChar != '[') {
+            (*(void (**)(void))((u8 *)data_021626e8.f0 + SECTION_FILE_LINE_CALLBACK))();
         }
         if (func_02109444(data_021626e8.f4) == 0) {
-            if (*(u32 *)((u8 *)data_021626e8.f0 + 4) == 0) {
-                *(u32 *)((u8 *)data_021626e8.f0 + 8) = 1;
+            if (*(u32 *)((u8 *)data_021626e8.f0 + SECTION_FILE_STOP_REQUESTED) == 0) {
+                *(u32 *)((u8 *)data_021626e8.f0 + SECTION_FILE_REACHED_END) = 1;
             }
             break;
         }
     }
-    *(u64 *)&data_021626e8 = saved;
+    *(u64 *)&data_021626e8 = savedContext;
 }
 
 void func_0210ca6c(void) {
