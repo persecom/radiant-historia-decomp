@@ -88,25 +88,26 @@ void func_020ced5c(void) {
     } else func_0210d27c(7);
 }
 
+/* Accept the save confirmation or cancel it and return to slot selection. */
 void func_020cef00(void) {
-u8 *p=data_02160238;
-if (p[0x70a]==0) {
-func_0210d27c(11);
-if (data_021512f0 != 0) return;
-func_020cda64(0,0x12000,0x2d000,30,0,2,0,0,0);
-*(u32 *)(*(u8 **)(data_02160238+0x60)+0x40)=1;
-func_020a994c(p+0xb4);
-func_020a994c(p+0x104);
-func_020cda08(2,7)[2]=0;
-func_020cda08(2,8)[2]=0;
-p[0x70b]=4;
-p[0]=2;
-} else {
-((void (*)(s32))func_020ccc30)(0);
-p[0x70b]=0;
-p[0]=0;
-func_0210d27c(5);
-}
+    u8 *menu = data_02160238;
+    if (menu[SAVE_CONFIRM_SELECTION] == 0) {
+        func_0210d27c(11);
+        if (data_021512f0 != 0) return;
+        func_020cda64(0, 0x12000, 0x2d000, 30, 0, 2, 0, 0, 0);
+        *(u32 *)(*(u8 **)(data_02160238 + SAVE_MENU_TEXT_WINDOWS) + SAVE_CONFIRM_OBJECT_ACTIVE) = 1;
+        func_020a994c(menu + SAVE_CONFIRM_SECOND_TEXT_TASK);
+        func_020a994c(menu + SAVE_CONFIRM_THIRD_TEXT_TASK);
+        func_020cda08(2, 7)[SAVE_CONFIRM_WIDGET_VISIBLE] = 0;
+        func_020cda08(2, 8)[SAVE_CONFIRM_WIDGET_VISIBLE] = 0;
+        menu[SAVE_CONFIRM_ACTION] = 4;
+        menu[SAVE_CONFIRM_STATE] = 2;
+    } else {
+        ((void (*)(s32))func_020ccc30)(0);
+        menu[SAVE_CONFIRM_ACTION] = 0;
+        menu[SAVE_CONFIRM_STATE] = 0;
+        func_0210d27c(5);
+    }
 }
 
 extern void func_020ccb10(void);
