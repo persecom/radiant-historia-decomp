@@ -305,18 +305,19 @@ void func_020ce664(s32 slot, s16 x, s16 y, s16 z, u8 messageId) {
     func_020a98f4(data_02160238 + 0x164 + 0x400 + slotOffset);
 }
 
+/* Apply each save portrait panel's position offsets and occupied visibility flag. */
 void func_020ce738(void) {
-    u8 i;
-    for (i = 0; i < 4; i++) {
-        u8 *p = data_02160238 + i * 0x64;
-        s32 z = *(s16 *)(p + 0x5b4) + 0x65;
-        s32 x = *(s16 *)(p + 0x5b0) + *(s32 *)(p + 0x5bc);
-        s32 y = *(s16 *)(p + 0x5b2) + *(s32 *)(p + 0x5c0);
-        s32 v = *(s32 *)(p + 0x5b8);
-        *(s32 *)(*(u8 **)(data_02160238 + i * 0x64 + 0x560) + 0x4c) = z << 12;
-        *(s32 *)(*(u8 **)(data_02160238 + i * 0x64 + 0x560) + 0x44) = x << 12;
-        *(s32 *)(*(u8 **)(data_02160238 + i * 0x64 + 0x560) + 0x48) = y << 12;
-        *(s32 *)(*(u8 **)(data_02160238 + i * 0x64 + 0x560) + 0x40) = v;
+    u8 panel;
+    for (panel = 0; panel < SAVE_PORTRAIT_PANEL_COUNT; panel++) {
+        u8 *panelBase = data_02160238 + panel * SAVE_MENU_SLOT_STRIDE;
+        s32 z = *(s16 *)(panelBase + SAVE_MENU_SLOT_Z) + SAVE_PORTRAIT_DEPTH_BIAS;
+        s32 x = *(s16 *)(panelBase + SAVE_MENU_SLOT_X) + *(s32 *)(panelBase + SAVE_PORTRAIT_OFFSET_X);
+        s32 y = *(s16 *)(panelBase + SAVE_MENU_SLOT_Y) + *(s32 *)(panelBase + SAVE_PORTRAIT_OFFSET_Y);
+        s32 occupied = *(s32 *)(panelBase + SAVE_PORTRAIT_OCCUPIED);
+        *(s32 *)(*(u8 **)(data_02160238 + panel * SAVE_MENU_SLOT_STRIDE + SAVE_MENU_SLOT_WINDOWS) + SAVE_PORTRAIT_OBJECT_Z) = z << 12;
+        *(s32 *)(*(u8 **)(data_02160238 + panel * SAVE_MENU_SLOT_STRIDE + SAVE_MENU_SLOT_WINDOWS) + SAVE_PORTRAIT_OBJECT_X) = x << 12;
+        *(s32 *)(*(u8 **)(data_02160238 + panel * SAVE_MENU_SLOT_STRIDE + SAVE_MENU_SLOT_WINDOWS) + SAVE_PORTRAIT_OBJECT_Y) = y << 12;
+        *(s32 *)(*(u8 **)(data_02160238 + panel * SAVE_MENU_SLOT_STRIDE + SAVE_MENU_SLOT_WINDOWS) + SAVE_PORTRAIT_OBJECT_VISIBLE) = occupied;
     }
 }
 
