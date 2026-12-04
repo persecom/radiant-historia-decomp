@@ -176,15 +176,16 @@ void func_0210da14(u8 *arg0) {
     func_0210d9ac(list, arg0);
 }
 
-void func_0210da44(u8 *arg0) {
-    u8 *node = *(s32 *)(data_0216280c + 0x44) == 0
-        ? *(u8 **)(data_0216280c + 0xd4)
-        : *(u8 **)(data_0216280c + 0xa4);
-    while (node != NULL) {
-        if (node == arg0) {
-            func_0210d9ac(*(s32 *)(data_0216280c + 0x44) == 0 ? data_021628e0 : data_021628b0, arg0);
+/* Find a task in the selected scheduler queue and unlink it if present. */
+void func_0210da44(u8 *task) {
+    u8 *queuedTask = *(s32 *)(data_0216280c + FRAME_TASK_QUEUE_SELECTOR) == 0
+        ? *(u8 **)(data_0216280c + FRAME_TASK_PRIMARY_HEAD)
+        : *(u8 **)(data_0216280c + FRAME_TASK_SECONDARY_HEAD);
+    while (queuedTask != NULL) {
+        if (queuedTask == task) {
+            func_0210d9ac(*(s32 *)(data_0216280c + FRAME_TASK_QUEUE_SELECTOR) == 0 ? data_021628e0 : data_021628b0, task);
         }
-        node = *(u8 **)(node + 0x10);
+        queuedTask = *(u8 **)(queuedTask + FRAME_TASK_NEXT);
     }
 }
 
