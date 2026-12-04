@@ -442,25 +442,26 @@ s32 func_020e580c(void *arg0, void *arg1, s32 arg2) {
     return 0;
 }
 
-u8 func_020e586c(void *arg0, s32 arg1, u16 arg2) {
-    s32 id;
-    u16 i;
-    u16 count;
-    u8 *p;
-    if (func_020bd490(2, arg1) != 0) {
-        id = func_020bd490(1, arg1) - 1;
+u8 func_020e586c(void *actor, s32 partySlot, u16 skillIndex) {
+    /* Return the indexed party skill present in this actor's battle skill list. */
+    s32 characterIndex;
+    u16 slotIndex;
+    u16 learnedCount;
+    u8 *partyMember;
+    if (func_020bd490(2, partySlot) != 0) {
+        characterIndex = func_020bd490(1, partySlot) - 1;
     } else {
-        id = func_020bd490(3, arg1);
+        characterIndex = func_020bd490(3, partySlot);
     }
-    p = func_02021f10(id);
-    count = 0;
-    for (i = 1; i < 0x1e; i++) {
-        if ((p + i)[0x4e] != 0) {
-            if (func_02064cb8(*(void **)((u8 *)arg0 + 0x11c), (p + i)[0x4e]) != 0) {
-                if (count == arg2) {
-                    return (p + i)[0x4e];
+    partyMember = func_02021f10(characterIndex);
+    learnedCount = 0;
+    for (slotIndex = 1; slotIndex < PARTY_SKILL_COUNT; slotIndex++) {
+        if ((partyMember + slotIndex)[PARTY_BODY_SKILLS] != 0) {
+            if (func_02064cb8(*(void **)((u8 *)actor + BATTLE_ACTOR_TRICKS), (partyMember + slotIndex)[PARTY_BODY_SKILLS]) != 0) {
+                if (learnedCount == skillIndex) {
+                    return (partyMember + slotIndex)[PARTY_BODY_SKILLS];
                 }
-                count++;
+                learnedCount++;
             }
         }
     }
