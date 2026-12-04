@@ -151,26 +151,27 @@ s32 func_0210b130(u8 *arg0, s32 arg1) {
 
 #pragma push
 #pragma optimization_level 2
-void func_0210b198(Unk_0210b300 *arg0, u16 arg1, u32 arg2, s32 arg3, s32 arg4) {
-    u32 *p = *(u32 **)((u8 *)arg0 + 0xfc);
-    if (p) {
-        if (!arg0->sub.flags.bit3) {
-            arg0->sub.flags.bit3 = 1;
-            ((volatile Flags_0210afcc *)&arg0->sub.flags)->bit5 = (u16)arg3;
-            arg0->sub.unkA2 = arg1;
-            arg0->sub.flags.bit7 = (u16)arg4;
-            *p = arg2;
+/* Start each inactive animation slot at the requested frame and playback mode. */
+void func_0210b198(Unk_0210b300 *instance, u16 animationIndex, u32 startFrame, s32 loop, s32 reverse) {
+    u32 *animationFrame = *(u32 **)((u8 *)instance + MODEL_INSTANCE_ANIMATION_A);
+    if (animationFrame) {
+        if (!instance->sub.flags.bit3) {
+            instance->sub.flags.bit3 = 1;
+            ((volatile Flags_0210afcc *)&instance->sub.flags)->bit5 = (u16)loop;
+            instance->sub.unkA2 = animationIndex;
+            instance->sub.flags.bit7 = (u16)reverse;
+            *animationFrame = startFrame;
         }
     }
-    p = *(u32 **)&arg0->sub;
-    if (p) {
-        if (!arg0->sub.flags.bit4) {
-            *(volatile u16 *)&arg0->sub.flags = *(u16 *)&arg0->sub.flags | 0x10;
-            arg0->sub.flags.bit3 = 1;
-            arg0->sub.flags.bit5 = (u16)arg3;
-            arg0->sub.unkA2 = arg1;
-            arg0->sub.flags.bit7 = (u16)arg4;
-            *p = arg2;
+    animationFrame = *(u32 **)&instance->sub;
+    if (animationFrame) {
+        if (!instance->sub.flags.bit4) {
+            *(volatile u16 *)&instance->sub.flags = *(u16 *)&instance->sub.flags | 0x10;
+            instance->sub.flags.bit3 = 1;
+            instance->sub.flags.bit5 = (u16)loop;
+            instance->sub.unkA2 = animationIndex;
+            instance->sub.flags.bit7 = (u16)reverse;
+            *animationFrame = startFrame;
         }
     }
 }
