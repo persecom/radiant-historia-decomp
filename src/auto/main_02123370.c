@@ -81,26 +81,27 @@ void func_02123370(u32 *out, const u32 *in, const u8 *p, u32 flags)
   out[0] |= 0x10;
 }
 #pragma pop
-void func_021234b8(s32 *out,u8 *p) {
-s32 w=*(u16 *)(p+0x2c)<<12,h=*(u16 *)(p+0x2e)<<12;
-s32 s,c,sx,sy,ss,cx,ys,cy;
-func_02002058(h,w);
-s=*(s16 *)(p+0x20);sx=*(s32 *)(p+0x18);c=*(s16 *)(p+0x22);sy=*(s32 *)(p+0x1c);
-ss=((s64)sx*s)>>12;cx=((s64)sx*c)>>12;
-ys=((s64)sy*s)>>12;cy=((s64)sy*c)>>12;
-out[0]=cx;out[5]=cy;
-out[1]=(-ys*func_02001ff4())>>12;
-func_02002058(w,h);
-{
-s32 a=ys-cy,b=ss+cx;
-s32 sx2=*(s32 *)(p+0x18),w2=*(u16 *)(p+0x2c);
-out[12]=((w2*(sx2-b))<<3)-w2*(s32)(((s64)sx2**(s32 *)(p+0x24))>>8);
-{
-s32 sy2=*(s32 *)(p+0x1c),h2=*(u16 *)(p+0x2e);
-out[13]=h2*(s32)(((s64)sy2**(s32 *)(p+0x28))>>8)+((h2*(a-sy2+0x2000))<<3);
-}
-}
-out[4]=(ss*func_02001ff4())>>12;
+/* Build the scaled, rotated texture matrix with centered texture translation. */
+void func_021234b8(s32 *matrix, u8 *srt) {
+    s32 widthFx = *(u16 *)(srt + TEX_SRT_WIDTH) << 12, heightFx = *(u16 *)(srt + TEX_SRT_HEIGHT) << 12;
+    s32 sinAngle, cosAngle, scaleS, scaleT, scaledSinS, scaledCosS, scaledSinT, scaledCosT;
+    func_02002058(heightFx, widthFx);
+    sinAngle = *(s16 *)(srt + TEX_SRT_SIN); scaleS = *(s32 *)(srt + TEX_SRT_SCALE_S); cosAngle = *(s16 *)(srt + TEX_SRT_COS); scaleT = *(s32 *)(srt + TEX_SRT_SCALE_T);
+    scaledSinS = ((s64)scaleS * sinAngle) >> 12; scaledCosS = ((s64)scaleS * cosAngle) >> 12;
+    scaledSinT = ((s64)scaleT * sinAngle) >> 12; scaledCosT = ((s64)scaleT * cosAngle) >> 12;
+    matrix[0] = scaledCosS; matrix[5] = scaledCosT;
+    matrix[1] = (-scaledSinT * func_02001ff4()) >> 12;
+    func_02002058(widthFx, heightFx);
+    {
+        s32 rotatedT = scaledSinT - scaledCosT, rotatedS = scaledSinS + scaledCosS;
+        s32 scaleSReload = *(s32 *)(srt + TEX_SRT_SCALE_S), width = *(u16 *)(srt + TEX_SRT_WIDTH);
+        matrix[12] = ((width * (scaleSReload - rotatedS)) << 3) - width * (s32)(((s64)scaleSReload * *(s32 *)(srt + TEX_SRT_TRANSLATE_S)) >> 8);
+        {
+            s32 scaleTReload = *(s32 *)(srt + TEX_SRT_SCALE_T), height = *(u16 *)(srt + TEX_SRT_HEIGHT);
+            matrix[13] = height * (s32)(((s64)scaleTReload * *(s32 *)(srt + TEX_SRT_TRANSLATE_T)) >> 8) + ((height * (rotatedT - scaleTReload + 0x2000)) << 3);
+        }
+    }
+    matrix[4] = (scaledSinS * func_02001ff4()) >> 12;
 }
 
 #pragma push
