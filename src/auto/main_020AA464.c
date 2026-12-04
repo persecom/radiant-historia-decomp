@@ -50,18 +50,19 @@ extern void func_020ade8c(s32);
 extern void func_020ade30();
 extern s32 *func_020b442c(void);
 extern void func_020aed5c(s32);
+/* Destroy all world fog groups and their entries, then release the group list. */
 void func_020aa464(void) {
-    void **list = data_021601d8;
-    void *node;
-    if (list == NULL) {
+    void **fogGroups = data_021601d8;
+    void *group;
+    if (fogGroups == NULL) {
         return;
     }
-    node = *list;
-    while (node != NULL) {
-        void *next = *(void **)((u8 *)node + 4);
-        linked_list_remove(list, node);
-        func_020aa3e0(node);
-        node = next;
+    group = *fogGroups;
+    while (group != NULL) {
+        void *nextGroup = *(void **)((u8 *)group + 4);
+        linked_list_remove(fogGroups, group);
+        func_020aa3e0(group);
+        group = nextGroup;
     }
     if (data_021601d8 != NULL) {
         func_0210c5dc(data_021601d8);
