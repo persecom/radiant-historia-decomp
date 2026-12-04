@@ -149,6 +149,7 @@ void func_02006e48(void) {
 }
 
 void func_02006e90(void) {
+    /* Initialize the OS arena bounds once, leaving expansion memory disabled. */
     if (data_0215d058[0] != 0) {
         return;
     }
