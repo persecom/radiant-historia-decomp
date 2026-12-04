@@ -165,22 +165,23 @@ u8 *func_020b3914(void) {
 }
 
 void func_020b3924(void) {
-    u8 *r5 = func_020b3890();
-    s32 i;
-    for (i = 0; i < *(s32 *)(r5 + 0x254); i++) {
-        u8 *r4 = func_020b38a4((u8)i);
-        if (r4[0x42] == func_020b3908()[0x42]) {
-            void *r6 = func_020b3914();
-            func_02009008(r6, func_020b3908(), 0x128);
-            func_02009008(func_020b3908(), r4, 0x128);
-            func_020b3a9c(r4);
-            if (*(u16 *)(r4 + 0x10) > *(u16 *)(r4 + 0x12) + *(s16 *)(r4 + 0x24)) {
-                *(u16 *)(r4 + 0x10) = *(u16 *)(r4 + 0x12) + *(s16 *)(r4 + 0x24);
+    /* Apply the matching character's equipment preview and clamp HP/MP to its new totals. */
+    u8 *preview = func_020b3890();
+    s32 characterIndex;
+    for (characterIndex = 0; characterIndex < *(s32 *)(preview + SHOP_PREVIEW_CHARACTER_COUNT); characterIndex++) {
+        u8 *character = func_020b38a4((u8)characterIndex);
+        if (character[SHOP_PREVIEW_CHARACTER_ID] == func_020b3908()[SHOP_PREVIEW_CHARACTER_ID]) {
+            void *backup = func_020b3914();
+            func_02009008(backup, func_020b3908(), SHOP_PREVIEW_CHARACTER_BYTES);
+            func_02009008(func_020b3908(), character, SHOP_PREVIEW_CHARACTER_BYTES);
+            func_020b3a9c(character);
+            if (*(u16 *)(character + SHOP_PREVIEW_CURRENT_HP) > *(u16 *)(character + SHOP_PREVIEW_BASE_HP) + *(s16 *)(character + SHOP_PREVIEW_HP_BONUS)) {
+                *(u16 *)(character + SHOP_PREVIEW_CURRENT_HP) = *(u16 *)(character + SHOP_PREVIEW_BASE_HP) + *(s16 *)(character + SHOP_PREVIEW_HP_BONUS);
             }
-            if (*(u16 *)(r4 + 0x14) > *(u16 *)(r4 + 0x16) + *(s16 *)(r4 + 0x26)) {
-                *(u16 *)(r4 + 0x14) = *(u16 *)(r4 + 0x16) + *(s16 *)(r4 + 0x26);
+            if (*(u16 *)(character + SHOP_PREVIEW_CURRENT_MP) > *(u16 *)(character + SHOP_PREVIEW_BASE_MP) + *(s16 *)(character + SHOP_PREVIEW_MP_BONUS)) {
+                *(u16 *)(character + SHOP_PREVIEW_CURRENT_MP) = *(u16 *)(character + SHOP_PREVIEW_BASE_MP) + *(s16 *)(character + SHOP_PREVIEW_MP_BONUS);
             }
-            func_02009008(r4, func_020b3908(), 0x128);
+            func_02009008(character, func_020b3908(), SHOP_PREVIEW_CHARACTER_BYTES);
             return;
         }
     }
