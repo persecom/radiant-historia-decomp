@@ -1,5 +1,6 @@
 /* 57 functions from 0x02129A6C to 0x0212A9FC (main), found by ds-decomp. */
 #include "common.h"
+#include "adx_player.h"
 extern char data_02156a84[], data_02156aa4[], data_02156ac4[], data_02156ae4[];
 extern void func_0212be08(void *,void *);
 extern s32 func_0212b5ac(void *,s32,void *,void *,void *,void *,void *,void *,void *,void *);
@@ -96,29 +97,33 @@ void func_0212a774(u16 *arg0, u32 arg1, u32 arg2, s32 arg3) {
 extern void *func_0212988c(void *);
 extern void func_0212a73c(u16 *, s32, s32, s32);
 extern void func_0212a774(u16 *, u32, u32, s32);
-void func_0212a788(u8 *self) {
- s32 f58=*(s32 *)(self+0x58);
- s32 b=*(s32 *)(self+0x54);
- s32 c;
- s32 a=*(s32 *)(self+0x70)+f58-1;
- s32 f68=*(s32 *)(self+0x68);
- s32 f5c=*(s32 *)(self+0x5c);
- s32 f40=*(s32 *)(self+0x40);
- s32 f44=*(s32 *)(self+0x44);
- s32 n,q1,q2;
- s32 r4;
- r4=f58-1-a%f58;
- n=(s32)func_0212988c(*(void **)(self+8));
- c=*(s32 *)(self+0x50);
- q1=n*f58/c;
- q2=a/f58;
- if(q2*c<=n) q1-=r4;
- *(s32 *)(self+0x90)=q1;
- *(s32 *)(self+0x94)=n*b;
- if(f68+q1<f40)return;
- f68+=q1; f68-=f40;
- if(*(s32 *)(self+0x50)==2)func_0212a73c((u16 *)f5c,f40,f44,f68);
- else func_0212a774((u16 *)f5c,f40,f44,f68);
+void func_0212a788(u8 *stream) {
+    s32 blockSamples = *(s32 *)(stream + ADX_STREAM_BLOCK_SAMPLES);
+    s32 blockBytes = *(s32 *)(stream + ADX_STREAM_BLOCK_BYTES);
+    s32 channels;
+    s32 roundedSamples = *(s32 *)(stream + ADX_STREAM_REMAINING_SAMPLES) + blockSamples - 1;
+    s32 writePosition = *(s32 *)(stream + ADX_STREAM_WRITE_POSITION);
+    s32 pcmBuffer = *(s32 *)(stream + ADX_STREAM_PCM_BUFFER);
+    s32 bufferSamples = *(s32 *)(stream + ADX_STREAM_BUFFER_SAMPLES);
+    s32 channelStride = *(s32 *)(stream + ADX_STREAM_CHANNEL_STRIDE);
+    s32 decodedBlocks, decodedSamples, remainingBlocks;
+    s32 paddingSamples;
+    /* Publish decoded progress and move PCM overflow back to the buffer start. */
+    paddingSamples = blockSamples - 1 - roundedSamples % blockSamples;
+    decodedBlocks = (s32)func_0212988c(*(void **)(stream + ADX_STREAM_JOB));
+    channels = *(s32 *)(stream + ADX_STREAM_CHANNELS);
+    decodedSamples = decodedBlocks * blockSamples / channels;
+    remainingBlocks = roundedSamples / blockSamples;
+    if (remainingBlocks * channels <= decodedBlocks) decodedSamples -= paddingSamples;
+    *(s32 *)(stream + ADX_STREAM_DECODED_SAMPLES) = decodedSamples;
+    *(s32 *)(stream + ADX_STREAM_DECODED_BYTES) = decodedBlocks * blockBytes;
+    if (writePosition + decodedSamples < bufferSamples) return;
+    writePosition += decodedSamples;
+    writePosition -= bufferSamples;
+    if (*(s32 *)(stream + ADX_STREAM_CHANNELS) == ADX_STREAM_STEREO)
+        func_0212a73c((u16 *)pcmBuffer, bufferSamples, channelStride, writePosition);
+    else
+        func_0212a774((u16 *)pcmBuffer, bufferSamples, channelStride, writePosition);
 }
 
 void func_0212a864(u8 *arg0) {
