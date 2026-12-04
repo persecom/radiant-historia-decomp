@@ -1,5 +1,6 @@
 /* 16 functions from 0x020447A4 to 0x020451FC (main), found by ds-decomp. */
 #include "common.h"
+#include "field_transition_request.h"
 extern u32 gLcgState[3];
 extern u8 *data_0216009c;
 extern u8 *data_02155984;
@@ -81,20 +82,21 @@ extern u8 data_02146334[];
 extern void func_020544d8(void *, s32);
 extern void func_020a4c98(s32);
 
+/* Allocate the field transition request and select its ID from the saved runtime flags. */
 void func_02044e8c(void) {
-    data_021600b0[1] = (u32)func_0210c594(0x14, data_02155c3c);
-    *(u32 *)((u8 *)data_021600b0[1] + 0x4) = 0x7d0;
-    *(u32 *)((u8 *)data_021600b0[1] + 0x8) = 0;
-    *(u32 *)((u8 *)data_021600b0[1] + 0x10) = 0;
-    *(u32 *)((u8 *)data_021600b0[1] + 0x0) = 1;
-    *(u32 *)((u8 *)data_021600b0[1] + 0xc) = 0;
+    data_021600b0[1] = (u32)func_0210c594(FIELD_REQUEST_SIZE, data_02155c3c);
+    *(u32 *)((u8 *)data_021600b0[1] + FIELD_REQUEST_ID) = FIELD_REQUEST_NORMAL_ID;
+    *(u32 *)((u8 *)data_021600b0[1] + FIELD_REQUEST_FIELD_08) = 0;
+    *(u32 *)((u8 *)data_021600b0[1] + FIELD_REQUEST_FIELD_10) = 0;
+    *(u32 *)((u8 *)data_021600b0[1] + FIELD_REQUEST_ACTIVE) = 1;
+    *(u32 *)((u8 *)data_021600b0[1] + FIELD_REQUEST_FLAGS) = 0;
     if (*(u32 *)(data_02160200 + 0x15c) & 0x80000000) {
-        *(u32 *)((u8 *)data_021600b0[1] + 0xc) |= 1;
+        *(u32 *)((u8 *)data_021600b0[1] + FIELD_REQUEST_FLAGS) |= 1;
         if ((*(u32 *)(data_02160200 + 0x160) & 1) == 0) {
-            *(u32 *)((u8 *)data_021600b0[1] + 0xc) |= 2;
+            *(u32 *)((u8 *)data_021600b0[1] + FIELD_REQUEST_FLAGS) |= 2;
         }
     }
-    *(u32 *)((u8 *)data_021600b0[1] + 0x4) = (*(u32 *)((u8 *)data_021600b0[1] + 0xc) == 0) ? 0x7d0 : 0x7d1;
+    *(u32 *)((u8 *)data_021600b0[1] + FIELD_REQUEST_ID) = (*(u32 *)((u8 *)data_021600b0[1] + FIELD_REQUEST_FLAGS) == 0) ? FIELD_REQUEST_NORMAL_ID : FIELD_REQUEST_SPECIAL_ID;
 }
 
 void func_02044f48(void) {
