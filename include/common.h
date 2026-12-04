@@ -3,6 +3,14 @@
 #ifndef COMMON_H
 #define COMMON_H
 
+/* Shared Nitro animation object fields used when blending mapped results. */
+enum NitroAnimationObjectLayout {
+    NITRO_ANIM_EVALUATE = 0xc, NITRO_ANIM_NEXT = 0x10,
+    NITRO_ANIM_MAP_COUNT = 0x19, NITRO_ANIM_MAP = 0x1a,
+    NITRO_ANIM_MAP_FLAGS = 0x300, NITRO_ANIM_MAP_ENABLED = 0x100,
+    NITRO_ANIM_MAP_INDEX = 0xff
+};
+
 /* ARM7 power-manager backlight command selection. */
 enum PMBacklightCommand {
     PM_BACKLIGHT_TARGET_0 = 0, PM_BACKLIGHT_TARGET_1 = 1, PM_BACKLIGHT_BOTH = 2,
