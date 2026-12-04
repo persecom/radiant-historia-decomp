@@ -146,12 +146,13 @@ void func_02003968(void *arg0, u32 arg1, u32 arg2) {
 }
 
 extern u32 func_020031dc(void);
-void func_020039d8(void *arg0, u32 arg1, u32 arg2) {
-    u32 base = func_020031dc();
-    if (data_02145ba4 != -1 && arg2 > 0x1c) {
-        func_02008690(data_02145ba4, arg0, base + arg1, arg2, 1);
+/* Upload main BG1 screen data, using DMA for transfers larger than 28 bytes. */
+void func_020039d8(void *source, u32 destinationOffset, u32 byteCount) {
+    u32 screenBase = func_020031dc();
+    if (data_02145ba4 != -1 && byteCount > 0x1c) {
+        func_02008690(data_02145ba4, source, screenBase + destinationOffset, byteCount, 1);
     } else {
-        func_02008e08(arg0, base + arg1, arg2);
+        func_02008e08(source, screenBase + destinationOffset, byteCount);
     }
 }
 
