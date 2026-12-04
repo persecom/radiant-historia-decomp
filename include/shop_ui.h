@@ -108,6 +108,8 @@ enum ShopTextWidgetLayout {
 /* Equipment comparison uses a copy of the selected character's 0x128-byte record. */
 enum ShopEquipmentPreviewLayout {
     SHOP_PREVIEW_CHARACTER_BYTES = 0x128,
+    SHOP_PREVIEW_STATE_BYTES = 0x264, SHOP_PREVIEW_PARTY_SLOT_COUNT = 7,
+    SHOP_PREVIEW_PARTY_STATE = 0x258,
     SHOP_PREVIEW_CHARACTER_COUNT = 0x254, SHOP_PREVIEW_CHARACTER_ID = 0x42,
     SHOP_PREVIEW_CURRENT_HP = 0x10, SHOP_PREVIEW_BASE_HP = 0x12,
     SHOP_PREVIEW_CURRENT_MP = 0x14, SHOP_PREVIEW_BASE_MP = 0x16,
