@@ -1,5 +1,6 @@
 /* 14 functions from 0x02095874 to 0x02096740 (main), found by ds-decomp. */
 #include "common.h"
+#include "actor_row_ui.h"
 extern void func_02094990(s32,s32);
 extern void func_0209491c(s32,s32,s32);
 extern u8 *data_02160090;
@@ -32,17 +33,20 @@ void func_020960dc(void) {
     func_02093424(func_02093658(0x1e), 0);
 }
 
+/* Restore the cached actor row's normal icons after its temporary display ends. */
 void func_020960f4(void) {
-u8 *p; s32 y,x; s32 id=*(s16 *)(data_02160110+0xce);
-if(id==-1) return;
-p=func_02093658((u16)id);
-if(p) {
-x=*(s16 *)(p+0xc); y=*(s16 *)(p+0xe);
-func_020938b0(func_020936f8(14,*(u16 *)(data_02160110+0xce),x,y,3,2,13),1,13);
-func_020938b0(func_020936f8(16,*(u16 *)(data_02160110+0xce),x,y,4,4,2),1,2);
-func_020938b0(func_020936f8((u16)(data_02160110[0xd0]+1),*(u16 *)(data_02160110+0xce),x,y,2,4,6),1,6);
-}
-*(s16 *)(data_02160110+0xce)=-1;
+    u8 *spriteGroup;
+    s32 y, x;
+    s32 groupKey = *(s16 *)(data_02160110 + ACTOR_ROW_RESTORE_GROUP_OFFSET);
+    if (groupKey == -1) return;
+    spriteGroup = func_02093658((u16)groupKey);
+    if (spriteGroup) {
+        x = *(s16 *)(spriteGroup + 0xc); y = *(s16 *)(spriteGroup + 0xe);
+        func_020938b0(func_020936f8(14, *(u16 *)(data_02160110 + ACTOR_ROW_RESTORE_GROUP_OFFSET), x, y, 3, 2, 13), 1, 13);
+        func_020938b0(func_020936f8(16, *(u16 *)(data_02160110 + ACTOR_ROW_RESTORE_GROUP_OFFSET), x, y, 4, 4, 2), 1, 2);
+        func_020938b0(func_020936f8((u16)(data_02160110[ACTOR_ROW_RESTORE_ICON_OFFSET] + 1), *(u16 *)(data_02160110 + ACTOR_ROW_RESTORE_GROUP_OFFSET), x, y, 2, 4, 6), 1, 6);
+    }
+    *(s16 *)(data_02160110 + ACTOR_ROW_RESTORE_GROUP_OFFSET) = -1;
 }
 
 void func_020961f8(u8 *arg0) {
