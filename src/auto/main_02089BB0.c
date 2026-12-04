@@ -282,20 +282,21 @@ void func_0208a4f8(void) {
 }
 
 void func_0208a5e0(void) {
-    s16 i;
+    /* Release the TimeMove page's transient list, state and message files. */
+    s16 messageIndex;
     func_020a3b84();
     func_020a0da8();
-    func_020a0dc8(data_021600b0 + 0x1d4);
+    func_020a0dc8(data_021600b0 + TIMEMOVE_TRANSIENT_LIST);
     if (data_021600b0 != NULL) {
         func_0210c5dc(data_021600b0);
     }
     data_021600b0 = NULL;
-    data_0216010c[0x3f] = 7;
-    for (i = 0; i < 3; i++) {
-        void **p = *(void ***)(data_0216010c + 0x64 + i * 4);
-        if (p != NULL && *p != NULL) {
-            func_020a9544(p);
-            *(void **)(data_0216010c + 0x64 + i * 4) = NULL;
+    data_0216010c[TIMEMOVE_MENU_STATE] = TIMEMOVE_MENU_CLOSED;
+    for (messageIndex = 0; messageIndex < TIMEMOVE_MESSAGE_FILE_COUNT; messageIndex++) {
+        void **messageFile = *(void ***)(data_0216010c + TIMEMOVE_MESSAGE_FILES + messageIndex * 4);
+        if (messageFile != NULL && *messageFile != NULL) {
+            func_020a9544(messageFile);
+            *(void **)(data_0216010c + TIMEMOVE_MESSAGE_FILES + messageIndex * 4) = NULL;
         }
     }
 }
