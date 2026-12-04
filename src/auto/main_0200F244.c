@@ -344,8 +344,8 @@ void func_0200f858(void) {
     *(u32 *)(card + CARD_READ_SIZE) = 0;
     *(u32 *)(card + CARD_READ_DMA_CHANNEL) = -1;
     *(u32 *)(card + CARD_READ_DMA_OPERATIONS) = 0;
-    *(u32 *)(card + CARD_COMMON_ROM_PAGE_SIZE) = CARD_INITIAL_ROM_PAGE_SIZE;
-    *(u32 *)(card + CARD_COMMON_BACKUP_PAGE_SIZE) = CARD_INITIAL_BACKUP_PAGE_SIZE;
+    *(u32 *)(card + CARD_COMMON_UNK_0C) = CARD_INITIAL_UNK_0C;
+    *(u32 *)(card + CARD_COMMON_UNK_10) = CARD_INITIAL_UNK_10;
     data_0215f760[0] = 0;
     *(u32 *)(card + CARD_COMMON_PRIORITY) = CARD_WORKER_PRIORITY;
     func_0200fbc0();
