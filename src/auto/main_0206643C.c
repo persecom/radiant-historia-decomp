@@ -289,29 +289,30 @@ void func_02066c8c(void) {
 }
 
 void func_02066ce8(void) {
-    u8 *ptr = data_021600e0[1];
-    u8 *node;
-    s32 flag;
-    if (ptr[0xe0] != 4) {
+    /* Fade one current-group entry at a time, then advance or restore the grid view. */
+    u8 *gridView = data_021600e0[1];
+    u8 *entry;
+    s32 fadedEntry;
+    if (gridView[0xe0] != 4) {
         return;
     }
-    node = *(u8 **)(*(u8 **)func_020aa19c());
-    flag = 0;
-    while (node != NULL) {
-        if (*(s8 *)(node + 8) > 0) {
-            *(s8 *)(node + 8) -= 7;
-            flag = 1;
-            if (*(s8 *)(node + 8) < 0) {
-                *(s8 *)(node + 8) = 0;
+    entry = *(u8 **)(*(u8 **)func_020aa19c());
+    fadedEntry = 0;
+    while (entry != NULL) {
+        if (*(s8 *)(entry + 8) > 0) {
+            *(s8 *)(entry + 8) -= 7;
+            fadedEntry = 1;
+            if (*(s8 *)(entry + 8) < 0) {
+                *(s8 *)(entry + 8) = 0;
             }
             break;
         }
-        node = *(u8 **)(node + 0x10);
+        entry = *(u8 **)(entry + 0x10);
     }
-    if (flag == 0) {
+    if (fadedEntry == 0) {
         func_020aa1b4();
         if (func_020aa144() == 0) {
-            func_02066b7c(*(u32 *)(ptr + 0x50), *(u32 *)(ptr + 0x54), (u32)func_02066bc4);
+            func_02066b7c(*(u32 *)(gridView + 0x50), *(u32 *)(gridView + 0x54), (u32)func_02066bc4);
         }
     }
 }
