@@ -13,6 +13,20 @@ typedef struct ActorMotionVec3 {
     s32 x, y, z;
 } ActorMotionVec3;
 
+/* Battle movement saves the current position before computing a radial destination. */
+typedef struct BattleActorRadialMotion {
+    s32 x, y, z;
+    u8 unk_0c[0xc];
+    s32 startX, startY, startZ;
+    s32 destinationX, destinationY, destinationZ;
+    u8 unk_30[0x62];
+    u16 heading;
+} BattleActorRadialMotion;
+typedef struct BattleActorFormationAnchor {
+    u8 unk_00[0x1a8];
+    s32 x, y, z;
+} BattleActorFormationAnchor;
+
 /* Byte offsets shared by field actor movement routines. */
 /* Word indices for routines that access the actor motion block as s32[]. */
 enum ActorMotionWord {
