@@ -3,6 +3,12 @@
 #ifndef COMMON_H
 #define COMMON_H
 /* DMA fill32: fixed source, 32-bit units, optional IRQ and immediate enable. */
+/* Incrementing 32-bit DMA copy control words, with optional enable and IRQ bits. */
+#define DMA_COPY32_CONTROL 0x04000000
+#define DMA_COPY32_IRQ_CONTROL 0x44000000
+#define DMA_COPY32_ENABLED_CONTROL 0x84000000
+#define DMA_COPY32_ENABLED_IRQ_CONTROL 0xc4000000
+#define DMA_SETUP_KEEP_CHANNEL0 4
 #define DMA_FILL32_CONTROL 0x05000000
 #define DMA_FILL32_IRQ_CONTROL 0x45000000
 #define DMA_FILL32_ENABLED_CONTROL 0x85000000
