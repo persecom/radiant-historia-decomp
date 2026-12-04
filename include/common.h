@@ -2,6 +2,12 @@
  * in new headers next to it. */
 #ifndef COMMON_H
 #define COMMON_H
+/* Wave archive header: loaded-wave pointers precede the original file-offset table. */
+enum WaveArchiveLoadLayout {
+    WAVE_ARCHIVE_FILE_SIZE = 8, WAVE_ARCHIVE_WAVE_COUNT = 0x38,
+    WAVE_ARCHIVE_TABLE = 0x3c, WAVE_ARCHIVE_NEXT_TABLE_WORD = 0x40,
+    WAVE_ARCHIVE_LOAD_PADDING = 0x20
+};
 /* Numeric display nodes used by the save-screen rendering lists. */
 enum SaveNumberNodeLayout {
     SAVE_NUMBER_BYTES = 0x28, SAVE_NUMBER_ID = 0,
