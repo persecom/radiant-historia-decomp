@@ -59,6 +59,14 @@ enum StartupRandomLayout {
     STARTUP_RNG32_INCREMENT_WORD = 3, STARTUP_RNG64_SEED = 0x20,
     STARTUP_RNG64_MULTIPLIER = 0x28, STARTUP_RNG64_INCREMENT = 0x30
 };
+/* Counted synchronization objects retain their kind in the high byte. */
+#define OS_COUNTED_LOCK_KIND_MASK 0xff000000u
+enum OSCountedLockLayout {
+    OS_COUNTED_LOCK_OWNER = 8, OS_COUNTED_LOCK_STATE = 12,
+    OS_COUNTED_LOCK_KIND_1 = 0x10000000,
+    OS_COUNTED_LOCK_KIND_2 = 0x20000000,
+    OS_COUNTED_LOCK_KIND_3 = 0x30000000
+};
 /* NitroSDK ARM9 thread/context offsets; stacks grow down from stackBottom. */
 enum OSThreadLayout {
     OS_THREAD_ARGUMENT = 4, OS_THREAD_RETURN = 0x3c,
