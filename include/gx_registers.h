@@ -1,6 +1,12 @@
 #ifndef GX_REGISTERS_H
 #define GX_REGISTERS_H
 
+/* Text background offsets pack two nine-bit coordinates into one register word. */
+enum GxBackgroundScrollConstant {
+    GX_BG_SCROLL_MASK = 0x1ff, GX_BG_SCROLL_Y_SHIFT = 16,
+    GX_BG_SCROLL_Y_MASK = 0x01ff0000,
+    BG_SCROLL_SUB_BG2_SLOT = 0, BG_SCROLL_SUB_BG3_SLOT = 5
+};
 enum GxRegisterAddress {
     GX_REG_DISPCNT = 0x04000000,
     GX_REG_DISPSTAT = 0x04000004,
