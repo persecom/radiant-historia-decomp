@@ -156,68 +156,69 @@ s32 func_ov000_021781fc(void *arg0, void *arg1, u32 arg2, u32 size) {
 extern s32 func_ov000_021774e4(u32);
 
 #pragma scheduling on
-s32 func_ov000_02178314(void *arg0, void *arg1, u32 arg2, u32 arg3) {
-    u8 table[256];
-    register u8 * src;
-    unsigned long i;
-    Rc4State * state = (Rc4State *)arg0;
-    register u8 * out = (u8 *)arg2;
-    register u8 * in = (u8 *)arg1;
-    if (arg3 & 3) return -1;
-    func_ov000_021781c4((u32 *)table);
-    i = 0;
-    while (arg3 > i) {
-        u32 word = *(u32 *)(in + i);
+// Encode ARM words, preserving branch structure and feeding decoded bytes into the cipher.
+s32 func_ov000_02178314(void *cipherState, void *input, u32 outputAddress, u32 byteCount) {
+    u8 complementTable[CIPHER_BYTE_TABLE_SIZE];
+    register u8 * inputWord;
+    unsigned long offset;
+    Rc4State * state = (Rc4State *)cipherState;
+    register u8 * outputBytes = (u8 *)outputAddress;
+    register u8 * inputBytes = (u8 *)input;
+    if (byteCount & 3) return -1;
+    func_ov000_021781c4((u32 *)complementTable);
+    offset = 0;
+    while (byteCount > offset) {
+        u32 word = *(u32 *)(inputBytes + offset);
         s32 kind;
-        src = in + i;
+        inputWord = inputBytes + offset;
         kind = func_ov000_021774e4(word);
         switch (kind) {
-        case 1:
-        case 3:
+        case CIPHER_BRANCH_BLX:
+        case CIPHER_BRANCH_B:
             state->field_0 += word >> 24;
-            *(u32 *)(out + i) = ((word & 0xff000000) ^ 0x01000000) | (((word & 0xffffff) - 0x402) & 0xffffff);
+            *(u32 *)(outputBytes + offset) = ((word & 0xff000000) ^ CIPHER_BRANCH_LINK_BIT) | (((word & 0xffffff) - CIPHER_BRANCH_DISPLACEMENT_BIAS) & 0xffffff);
             break;
-        case 2: {
-            u8 b0 = src[0];
-            u8 b1;
-            u32 k1;
-            u32 k0;
-            u8 *q;
-            k0 = func_ov000_0217816c(state);
-            q = out + i;
-            state->field_0 = b0;
-            q[0] = b0 ^ k0;
-            b1 = src[1];
-            k1 = func_ov000_0217816c(state);
-            state->field_0 = b1;
-            q[1] = b1 ^ k1;
-            state->field_0 = state->field_0 * src[2] - src[3];
-            q[2] = table[src[2]];
-            q[3] = src[3];
-            *(u32 *)src ^= 0x01000000;
+        case CIPHER_BRANCH_BL: {
+            u8 firstByte = inputWord[0];
+            u8 secondByte;
+            u32 secondKeyByte;
+            u32 firstKeyByte;
+            u8 *outputWord;
+            firstKeyByte = func_ov000_0217816c(state);
+            outputWord = outputBytes + offset;
+            state->field_0 = firstByte;
+            outputWord[0] = firstByte ^ firstKeyByte;
+            secondByte = inputWord[1];
+            secondKeyByte = func_ov000_0217816c(state);
+            state->field_0 = secondByte;
+            outputWord[1] = secondByte ^ secondKeyByte;
+            state->field_0 = state->field_0 * inputWord[2] - inputWord[3];
+            outputWord[2] = complementTable[inputWord[2]];
+            outputWord[3] = inputWord[3];
+            *(u32 *)inputWord ^= CIPHER_BRANCH_LINK_BIT;
             break;
         }
         default: {
-            u8 b0 = src[0];
-            u8 b1;
-            u32 k1;
-            u32 k0;
-            u8 *q;
-            k0 = func_ov000_0217816c(state);
-            q = out + i;
-            state->field_0 = b0;
-            q[0] = b0 ^ k0;
-            b1 = src[1];
-            k1 = func_ov000_0217816c(state);
-            state->field_0 = b1;
-            q[1] = b1 ^ k1;
-            state->field_0 = state->field_0 * src[2] - src[3];
-            q[2] = table[src[2]];
-            q[3] = src[3];
+            u8 firstByte = inputWord[0];
+            u8 secondByte;
+            u32 secondKeyByte;
+            u32 firstKeyByte;
+            u8 *outputWord;
+            firstKeyByte = func_ov000_0217816c(state);
+            outputWord = outputBytes + offset;
+            state->field_0 = firstByte;
+            outputWord[0] = firstByte ^ firstKeyByte;
+            secondByte = inputWord[1];
+            secondKeyByte = func_ov000_0217816c(state);
+            state->field_0 = secondByte;
+            outputWord[1] = secondByte ^ secondKeyByte;
+            state->field_0 = state->field_0 * inputWord[2] - inputWord[3];
+            outputWord[2] = complementTable[inputWord[2]];
+            outputWord[3] = inputWord[3];
             break;
         }
         }
-        i += 4;
+        offset += 4;
     }
     return 0;
 }
