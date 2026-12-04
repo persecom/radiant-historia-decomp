@@ -1,5 +1,6 @@
 /* 38 functions from 0x020C7408 to 0x020C83F4 (main), found by ds-decomp. */
 #include "common.h"
+#include "ui_widget_slices.h"
 /* 28-byte geometry block at widget+0x30 (copied wholesale to slice children). */
 struct UiWidgetGeomBlk { u32 words[7]; };
 #define Copy28_020c7930 UiWidgetGeomBlk
@@ -95,23 +96,24 @@ s32 func_020c786c(u8 *arg0) {
     return 0;
 }
 
-void func_020c7894(u8 *arg0, u8 arg1) {
-    u16 i;
-    *(u8 *)(arg0 + 0x50) = arg1;
-    switch (arg1) {
-    case 1:
-        func_020c9a04(*(void **)(arg0 + 0x4c), 3);
+void func_020c7894(u8 *widget, u8 sliceMode) {
+    /* Resize and populate the slice children, then lay them out for the selected mode. */
+    u16 childIndex;
+    *(u8 *)(widget + UI_WIDGET_SLICE_MODE) = sliceMode;
+    switch (sliceMode) {
+    case UI_WIDGET_SLICE_HORIZONTAL:
+        func_020c9a04(*(void **)(widget + UI_WIDGET_SLICE_CHILDREN), UI_WIDGET_HORIZONTAL_SLICE_COUNT);
         break;
-    case 3:
-        func_020c9a04(*(void **)(arg0 + 0x4c), 9);
+    case UI_WIDGET_SLICE_NINE:
+        func_020c9a04(*(void **)(widget + UI_WIDGET_SLICE_CHILDREN), UI_WIDGET_NINE_SLICE_COUNT);
         break;
     }
-    for (i = 0; i < func_020c9c34(*(void **)(arg0 + 0x4c)); i++) {
-        if (ui_child_list_get(*(void **)(arg0 + 0x4c), i) == NULL) {
-            func_020c9b24(*(void **)(arg0 + 0x4c), i, 1);
+    for (childIndex = 0; childIndex < func_020c9c34(*(void **)(widget + UI_WIDGET_SLICE_CHILDREN)); childIndex++) {
+        if (ui_child_list_get(*(void **)(widget + UI_WIDGET_SLICE_CHILDREN), childIndex) == NULL) {
+            func_020c9b24(*(void **)(widget + UI_WIDGET_SLICE_CHILDREN), childIndex, 1);
         }
     }
-    ui_widget_layout_slices(arg0);
+    ui_widget_layout_slices(widget);
 }
 
 /* Layout slice children for mode 1 (3 horizontal) or mode 3 (3x3 / 9-slice). */
