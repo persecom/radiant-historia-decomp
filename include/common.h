@@ -1122,6 +1122,8 @@ enum RnaStreamLayout {
     RNA_FILTER_LENGTH = 0x98, RNA_FILTER_BUFFER = 0x9c
 };
 
+/* The low bit records whether any save slot has a valid record header. */
+typedef struct SaveSlotAvailabilityFlag { u8 value:1; u8 rest:7; } SaveSlotAvailabilityFlag;
 /* Save slots contain two 0x2400-byte copies; the checked record is 0x1698 bytes. */
 enum SaveSlotLoadConstants {
     SAVE_SLOT_STRIDE = 0x4800, SAVE_SLOT_BACKUP_OFFSET = 0x2400,
