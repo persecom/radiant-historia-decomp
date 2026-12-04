@@ -47,79 +47,80 @@ void func_02015a10(s32 arg0, const char *arg1, ...) {
     func_02015994((u8 *)arg0, -1, arg1, vlist);
 }
 
-void func_02015a3c(void *base, u32 count, u32 size, s32 (*compare)(const void *, const void *))
+/* Sort fixed-size elements in ascending comparator order using an in-place max heap. */
+void func_02015a3c(void *base, u32 count, u32 elementSize, s32 (*compare)(const void *, const void *))
 {
   u8 *array = base;
-  u32 root;
-  u8 *first;
-  u8 *last;
+  u32 heapRootIndex;
+  u8 *heapRoot;
+  u8 *heapEnd;
   if (count < 2)
   {
     return;
   }
-  root = (count >> 1) + 1;
-  first = array + (size * (root - 1));
-  last = array + (size * (count - 1));
-  if (!root)
+  heapRootIndex = (count >> 1) + 1;
+  heapRoot = array + (elementSize * (heapRootIndex - 1));
+  heapEnd = array + (elementSize * (count - 1));
+  if (!heapRootIndex)
   {
   }
   for (;;)
   {
-    u32 child;
-    u8 *p;
-    u8 *parent;
-    if (root > 1)
+    u32 childIndex;
+    u8 *childElement;
+    u8 *parentElement;
+    if (heapRootIndex > 1)
     {
-      --root;
-      first -= size;
+      --heapRootIndex;
+      heapRoot -= elementSize;
     }
     else
     {
-      u32 n = size;
-      u8 *a = last;
-      u8 *b = first;
-      while (n)
+      u32 bytesRemaining = elementSize;
+      u8 *swapSource = heapEnd;
+      u8 *swapDestination = heapRoot;
+      while (bytesRemaining)
       {
-        u8 x = *a;
-        u8 y = *b;
-        --n;
-        *(b++) = x;
-        *(a++) = y;
+        u8 sourceByte = *swapSource;
+        u8 destinationByte = *swapDestination;
+        --bytesRemaining;
+        *(swapDestination++) = sourceByte;
+        *(swapSource++) = destinationByte;
       }
 
       if ((--count) == 1)
       {
         return;
       }
-      last -= size;
+      heapEnd -= elementSize;
     }
-    p = array + (size * (root - 1));
-    child = root;
-    while (count >= (child * 2))
+    childElement = array + (elementSize * (heapRootIndex - 1));
+    childIndex = heapRootIndex;
+    while (count >= (childIndex * 2))
     {
-      child *= 2;
-      parent = p;
-      p = array + (size * (child - 1));
-      if ((count > child) && (compare(p, p + size) < 0))
+      childIndex *= 2;
+      parentElement = childElement;
+      childElement = array + (elementSize * (childIndex - 1));
+      if ((count > childIndex) && (compare(childElement, childElement + elementSize) < 0))
       {
-        ++child;
-        p += size;
+        ++childIndex;
+        childElement += elementSize;
       }
-      if (compare(parent, p) >= 0)
+      if (compare(parentElement, childElement) >= 0)
       {
         break;
       }
       {
-        u32 n = size;
-        u8 *a = p;
-        u8 *b = parent;
-        while (n)
+        u32 bytesRemaining = elementSize;
+        u8 *swapSource = childElement;
+        u8 *swapDestination = parentElement;
+        while (bytesRemaining)
         {
-          u8 x = *a;
-          u8 y = *b;
-          --n;
-          *(b++) = x;
-          *(a++) = y;
+          u8 sourceByte = *swapSource;
+          u8 destinationByte = *swapDestination;
+          --bytesRemaining;
+          *(swapDestination++) = sourceByte;
+          *(swapSource++) = destinationByte;
         }
 
       }
