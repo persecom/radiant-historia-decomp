@@ -843,6 +843,16 @@ enum BattleUiGroup30Setup {
 
 /* Grid-backed UI sprites: pixel position, local offset, 20.12 scale and source rectangle. */
 typedef struct TexturedQuadParameters { s16 v[10]; } TexturedQuadParameters;
+/* Background bundles retain unpacked screen, character, and palette resources. */
+enum BackgroundResourceWord {
+    BACKGROUND_RESOURCE_SCREEN = 3, BACKGROUND_RESOURCE_CHARACTER = 4,
+    BACKGROUND_RESOURCE_PALETTE = 5, BACKGROUND_RESOURCE_CHARACTER_INFO = 6,
+    BACKGROUND_RESOURCE_PALETTE_INFO = 7
+};
+enum BackgroundLoadFlags {
+    BACKGROUND_LOAD_CHARACTER = 1, BACKGROUND_LOAD_PALETTE = 2,
+    BACKGROUND_LOAD_SCREEN = 4
+};
 enum TexturedQuadWord {
     TEXTURED_QUAD_SOURCE_X = 1, TEXTURED_QUAD_SOURCE_Y = 2,
     TEXTURED_QUAD_WIDTH = 3, TEXTURED_QUAD_HEIGHT = 4,
