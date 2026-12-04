@@ -387,28 +387,31 @@ s32 func_02109264(u32 arg0) {
     return 1;
 }
 
-u32 func_021092d8(u32 arg0) {
- Unk02109444 *p=func_0210c518(12,data_02155c3c);
- u8 *s;
- p->buf=func_02109b14(arg0,&p->size);
- if(p->buf==NULL) {
- if(p->buf) {func_0210c5dc((u32)p->buf);
- p->buf=NULL;}
- if(p) func_0210c5dc((u32)p);
- return 0;
- }
- p->cur=p->buf;
- s=p->buf;
- func_02007904();
- if(!func_02109f84(s)) {
- while(*s) {
- if(*s==',' || *s=='\r') *s=0;
- else if((*s>=0x81 && *s<=0x9f)||(*s>=0xe0 && *s<=0xfc)) s++;
- s++;
- }
- }
- func_02108ffc();
- return (u32)p;
+/* Load a CSV file and split its fields in place while preserving Shift-JIS characters. */
+u32 func_021092d8(u32 filePath) {
+    CsvReader *csv = func_0210c518(12, data_02155c3c);
+    u8 *character;
+    csv->buf = func_02109b14(filePath, &csv->size);
+    if (csv->buf == NULL) {
+        if (csv->buf) {
+            func_0210c5dc((u32)csv->buf);
+            csv->buf = NULL;
+        }
+        if (csv) func_0210c5dc((u32)csv);
+        return 0;
+    }
+    csv->cur = csv->buf;
+    character = csv->buf;
+    func_02007904();
+    if (!func_02109f84(character)) {
+        while (*character) {
+            if (*character == ',' || *character == '\r') *character = 0;
+            else if ((*character >= 0x81 && *character <= 0x9f) || (*character >= 0xe0 && *character <= 0xfc)) character++;
+            character++;
+        }
+    }
+    func_02108ffc();
+    return (u32)csv;
 }
 
 void func_021093b0(u32 arg0) {
