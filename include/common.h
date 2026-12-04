@@ -42,6 +42,12 @@ enum BattleCommandSlideConstants {
 };
 
 /* Saved camera views used while the menu is displayed. */
+/* DSProt code-signature checks return these tokens to their checksum callers. */
+enum DSProtSignatureResult {
+    DSPROT_SIGNATURE_MISMATCH = 0xb177,
+    DSPROT_SIGNATURE_MATCH = 0xaa65
+};
+
 enum MenuCameraLayout {
     MENU_CAMERA_VIEW_SIZE = 0xcc,
     MENU_CAMERA_FIRST_BACKUP = 0x94,
