@@ -108,14 +108,15 @@ void func_021069c4(void) {
     }
 }
 
+/* Advance the position and dimensions of every animated overlay quad. */
 void func_02106aa0(void) {
-    UnkNode_02106aa0 *node = data_02161064->quadListHead;
-    while (node != NULL) {
-        node->x += (s16)node->deltaX;
-        node->y += (s16)node->deltaY;
-        node->width += (s16)node->deltaWidth;
-        node->height += (s16)node->deltaHeight;
-        node = node->next;
+    AnimatedOverlayQuad *quad = data_02161064->quadListHead;
+    while (quad != NULL) {
+        quad->x += (s16)quad->deltaX;
+        quad->y += (s16)quad->deltaY;
+        quad->width += (s16)quad->deltaWidth;
+        quad->height += (s16)quad->deltaHeight;
+        quad = quad->next;
     }
 }
 
