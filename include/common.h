@@ -3,6 +3,12 @@
 #ifndef COMMON_H
 #define COMMON_H
 
+/* Unassigned battle group actions sort by descending score then ascending tie rank. */
+enum BattleGroupActionSelectionLayout {
+    BATTLE_GROUP_ACTION_ASSIGNMENT = 1, BATTLE_GROUP_ACTION_UNASSIGNED = 0xff,
+    BATTLE_GROUP_ACTION_SCORE = 0x10, BATTLE_GROUP_ACTION_TIE_RANK = 0x14,
+    BATTLE_GROUP_ACTION_NEXT = 0x24
+};
 /* Battle actors keep their pending motion-command queue at offset 0x120. */
 typedef struct BattleMotionQueueOwner {
     unsigned char unk_00[0x120];
