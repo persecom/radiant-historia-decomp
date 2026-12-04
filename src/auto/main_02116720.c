@@ -319,62 +319,63 @@ extern void *func_02116b74(void *, u16);
 extern void func_02008e24(u32, void *, u32);
 #pragma push
 #pragma opt_propagation off
-void *func_02116c10(void *expHeap, void *found, void *foundMem, s32 size, u16 flag)
+void *func_02116c10(void *expHeap, void *freeBlock, void *allocation, s32 size, u16 direction)
 {
-  u8 *prev;
-  u8 *header;
-  Region region;
-  Region region2;
-  Region region3;
-  u8 *block3;
-  u8 *dst;
-  u32 len2;
-  u32 gap;
-  u32 attr;
-  u32 low;
-  func_02116af0(&region, found);
-  region2.end = region.end;
-  header = ((u8 *) foundMem) - 0x10;
-  region.end = header;
-  region2.start = (u8 *) (size + ((u32) foundMem));
-  prev = func_02116b1c(expHeap, found);
-  if (((u32) (region.end - region.start)) >= 0x14)
-  {
-    prev = func_02116b44(expHeap, func_02116b74(&region, 0x4652), prev);
-  }
-  else
-  {
-    region.end = region.start;
-  }
-  if (((u32) (region2.end - region2.start)) >= 0x14)
-  {
-    prev = func_02116b44(expHeap, func_02116b74(&region2, 0x4652), prev);
-  }
-  else
-  {
-    region2.start = region2.end;
-  }
-  dst = region.end;
-  len2 = region2.start - region.end;
-  if (((u8) (*((u32 *) (((u8 *) expHeap) - 4)))) & 1)
-  {
-    func_02008e24(0, (void *) dst, (u32) len2);
-  }
-  region3.start = header;
-  region3.end = region2.start;
-  block3 = func_02116b74(&region3, 0x5544);
-  attr = *((u16 *) (block3 + 2));
-  attr = (attr & (~0x8000)) | ((flag & 1) << 15);
-  *((u16 *) (block3 + 2)) = attr;
-  gap = (u16) (block3 - region.end);
-  *((u16 *) (block3 + 2)) = attr & (~0x7f00);
-  attr = (*((u16 *) (block3 + 2))) | ((gap << 0x19) >> 0x11);
-  *((u16 *) (block3 + 2)) = attr;
-  low = *((u16 *) (expHeap + 0x10)) & 0xff;
-  attr = (attr & (~0xff)) | low;
-  *((u16 *) (block3 + 2)) = attr;
-  func_02116b44(((u8 *) expHeap) + 8, block3, *((u32 *) (((u8 *) expHeap) + 0xc)));
-  return foundMem;
+    /* Split a free region around the allocation and link its used-block header. */
+    u8 *previousFree;
+    u8 *header;
+    Region leading;
+    Region trailing;
+    Region used;
+    u8 *usedBlock;
+    u8 *clearStart;
+    u32 clearSize;
+    u32 alignmentGap;
+    u32 attributes;
+    u32 groupId;
+    func_02116af0(&leading, freeBlock);
+    trailing.end = leading.end;
+    header = ((u8 *) allocation) - EXP_HEAP_BLOCK_HEADER_SIZE;
+    leading.end = header;
+    trailing.start = (u8 *) (size + ((u32) allocation));
+    previousFree = func_02116b1c(expHeap, freeBlock);
+    if (((u32) (leading.end - leading.start)) >= EXP_HEAP_MIN_FREE_REGION)
+    {
+        previousFree = func_02116b44(expHeap, func_02116b74(&leading, EXP_HEAP_FREE_SIGNATURE), previousFree);
+    }
+    else
+    {
+        leading.end = leading.start;
+    }
+    if (((u32) (trailing.end - trailing.start)) >= EXP_HEAP_MIN_FREE_REGION)
+    {
+        previousFree = func_02116b44(expHeap, func_02116b74(&trailing, EXP_HEAP_FREE_SIGNATURE), previousFree);
+    }
+    else
+    {
+        trailing.start = trailing.end;
+    }
+    clearStart = leading.end;
+    clearSize = trailing.start - leading.end;
+    if (((u8) (*((u32 *) (((u8 *) expHeap) - 4)))) & 1)
+    {
+        func_02008e24(0, (void *) clearStart, (u32) clearSize);
+    }
+    used.start = header;
+    used.end = trailing.start;
+    usedBlock = func_02116b74(&used, EXP_HEAP_USED_SIGNATURE);
+    attributes = *((u16 *) (usedBlock + 2));
+    attributes = (attributes & (~EXP_HEAP_ALLOC_FROM_TAIL)) | ((direction & 1) << 15);
+    *((u16 *) (usedBlock + 2)) = attributes;
+    alignmentGap = (u16) (usedBlock - leading.end);
+    *((u16 *) (usedBlock + 2)) = attributes & (~EXP_HEAP_ALIGNMENT_GAP_MASK);
+    attributes = (*((u16 *) (usedBlock + 2))) | ((alignmentGap << 0x19) >> 0x11);
+    *((u16 *) (usedBlock + 2)) = attributes;
+    groupId = *((u16 *) (expHeap + 0x10)) & EXP_HEAP_GROUP_ID_MASK;
+    attributes = (attributes & (~EXP_HEAP_GROUP_ID_MASK)) | groupId;
+    *((u16 *) (usedBlock + 2)) = attributes;
+    func_02116b44(((u8 *) expHeap) + 8, usedBlock, *((u32 *) (((u8 *) expHeap) + 0xc)));
+    return allocation;
 }
 #pragma pop
 void* func_02116d7c(void* heap, u32 size, s32 alignment)
