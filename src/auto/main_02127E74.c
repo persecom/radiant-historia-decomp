@@ -182,16 +182,24 @@ void func_021281b0(void *arg0) {
     func_0212a9f8();
 }
 
-void func_021281cc(void *arg0) {
-Unk_02128030 *a=(Unk_02128030 *)arg0; void *p;
-func_0212a9dc();
-func_0212eb10(*(void **)((u8 *)a+0xc),0);
-func_0212eb1c(*(void **)((u8 *)a+0xc),0);
-func_0212c808(a->f4);
-if(a->f2==2 && a->f14!=0) {p=(void *)a->f14;a->f14=0;((void (**)(void *))*(void **)p)[3](p);}
-if(a->f74!=NULL) func_0212e5bc(a->f74);
-a->f14=0; a->f1=0; *(u8 *)((u8 *)a+0xa8)=0;
-func_0212a9e8();
+void func_021281cc(void *handle) {
+    Unk_02128030 *playback = (Unk_02128030 *)handle;
+    void *inputStream;
+    /* Stop output and decoding, release owned input, and clear playback state. */
+    func_0212a9dc();
+    func_0212eb10(*(void **)((u8 *)playback + ADXT_FILE), 0);
+    func_0212eb1c(*(void **)((u8 *)playback + ADXT_FILE), 0);
+    func_0212c808(playback->f4);
+    if (playback->f2 == ADXT_SOURCE_OWNED_STREAM && playback->f14 != 0) {
+        inputStream = (void *)playback->f14;
+        playback->f14 = 0;
+        ((void (**)(void *))*(void **)inputStream)[ADXT_STREAM_DESTROY_SLOT](inputStream);
+    }
+    if (playback->f74 != NULL) func_0212e5bc(playback->f74);
+    playback->f14 = 0;
+    playback->f1 = ADXT_STOPPED;
+    *(u8 *)((u8 *)playback + ADXT_UNK_A8) = 0;
+    func_0212a9e8();
 }
 
 extern void func_02128268(void *);
