@@ -135,22 +135,23 @@ void func_0200e350(void) {
     }
 }
 
+/* Initialize power management once, waiting for the ARM7 FIFO service before installing its callback. */
 void func_0200e384(void) {
-    u32 reg;
-    if (*(u16 *)data_0215f03c != 0) {
+    u32 frameCounter;
+    if (*(u16 *)(data_0215f03c + PM_INITIALIZED) != 0) {
         return;
     }
-    *(u16 *)data_0215f03c = 1;
-    *(u32 *)(data_0215f03c + 0x2c) = 0;
-    *(u32 *)(data_0215f03c + 0x30) = 0;
+    *(u16 *)(data_0215f03c + PM_INITIALIZED) = 1;
+    *(u32 *)(data_0215f03c + PM_COMMAND_BUSY) = 0;
+    *(u32 *)(data_0215f03c + PM_COMPLETION_CALLBACK) = 0;
     func_0200a56c();
-    if (func_0200a6c0(8, 1) == 0) {
+    if (func_0200a6c0(PM_PXI_TAG, PM_ARM7_PROCESSOR) == 0) {
         do {
-            WaitByLoop(100);
-        } while (func_0200a6c0(8, 1) == 0);
+            WaitByLoop(PM_READY_POLL_DELAY);
+        } while (func_0200a6c0(PM_PXI_TAG, PM_ARM7_PROCESSOR) == 0);
     }
-    func_0200a674(8, (void *)func_0200e418);
-    reg = *(u32 *)0x02fffc3c;
-    *(u32 *)(data_0215f03c + 8) = reg;
-    *(u32 *)(data_0215f03c + 4) = reg;
+    func_0200a674(PM_PXI_TAG, (void *)func_0200e418);
+    frameCounter = *(u32 *)PM_SHARED_FRAME_COUNTER;
+    *(u32 *)(data_0215f03c + PM_FRAME_SNAPSHOT_2) = frameCounter;
+    *(u32 *)(data_0215f03c + PM_FRAME_SNAPSHOT_1) = frameCounter;
 }
