@@ -681,44 +681,45 @@ void func_02126e60(void *arg0, u32 arg1, u32 arg2, u32 arg3) {
     *(u32 *)((u8 *)arg0 + 0x40) = arg3;
 }
 
-void func_02126e70(void *arg0) {
-    u8 *p = arg0;
-    s32 neg = -0x3c0;
-    p[0] = 0;
-    *(s32 *)(p + 4) = 0;
-    *(s32 *)(p + 8) = 0;
-    *(s32 *)(p + 0xc) = 0;
-    *(s32 *)(p + 0x10) = 0;
-    *(s32 *)(p + 0x14) = 0;
-    p[0x18] = 0;
-    *(s32 *)(p + 0x1c) = neg;
-    *(s32 *)(p + 0x20) = 0;
-    *(s32 *)(p + 0x24) = neg;
-    *(s32 *)(p + 0x28) = neg;
-    p[0x2c] = 0;
-    p[0x2d] = 0;
-    p[0x2e] = 0;
-    p[0x2f] = 0;
-    p[0x30] = 0;
-    p[0x31] = 0;
-    p[0x32] = 0;
-    p[0x33] = 0;
-    p[0x34] = 0;
-    p[0x35] = 0;
-    p[0x36] = 0;
-    p[0x37] = 0;
-    p[0x38] = 0;
-    p[0x39] = 0;
-    p[0x3a] = 0;
-    p[0x3b] = 0;
-    p[0x3c] = 0;
-    p[0x3d] = 0;
-    p[0x3e] = 0;
-    p[0x3f] = 0;
-    p[0x40] = 0;
-    p[0x41] = 0;
-    p[0x42] = 0;
-    p[0x43] = 0;
+/* Reset a gain fader to silence and clear its timing and callbacks. */
+void func_02126e70(void *faderData) {
+    u8 *fader = faderData;
+    s32 silenceDb10 = AUDIO_GAIN_SILENCE_DB10;
+    fader[0] = AUDIO_GAIN_IDLE;
+    *(s32 *)(fader + AUDIO_GAIN_STEP) = 0;
+    *(s32 *)(fader + AUDIO_GAIN_TICK) = 0;
+    *(s32 *)(fader + AUDIO_GAIN_HOLD_START) = 0;
+    *(s32 *)(fader + AUDIO_GAIN_START_DELAY) = 0;
+    *(s32 *)(fader + AUDIO_GAIN_END_DELAY) = 0;
+    fader[AUDIO_GAIN_CURVE_FIELD] = 0;
+    *(s32 *)(fader + AUDIO_GAIN_DB10) = silenceDb10;
+    *(s32 *)(fader + AUDIO_GAIN_CURRENT) = 0;
+    *(s32 *)(fader + AUDIO_GAIN_TARGET_DB10) = silenceDb10;
+    *(s32 *)(fader + 0x28) = silenceDb10;
+    fader[0x2c] = 0;
+    fader[0x2d] = 0;
+    fader[0x2e] = 0;
+    fader[0x2f] = 0;
+    fader[0x30] = 0;
+    fader[0x31] = 0;
+    fader[0x32] = 0;
+    fader[0x33] = 0;
+    fader[0x34] = 0;
+    fader[0x35] = 0;
+    fader[0x36] = 0;
+    fader[0x37] = 0;
+    fader[0x38] = 0;
+    fader[0x39] = 0;
+    fader[0x3a] = 0;
+    fader[0x3b] = 0;
+    fader[0x3c] = 0;
+    fader[0x3d] = 0;
+    fader[0x3e] = 0;
+    fader[0x3f] = 0;
+    fader[0x40] = 0;
+    fader[0x41] = 0;
+    fader[0x42] = 0;
+    fader[0x43] = 0;
 }
 
 s32 func_0212716c(s32, s32);
