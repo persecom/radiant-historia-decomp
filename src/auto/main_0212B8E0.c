@@ -293,10 +293,11 @@ void func_0212be8c(s32 value, s8 *output, s32 outputCapacity) {
     output[digitIndex] = 0;
 }
 
-void func_0212bf38(s32 arg0, s32 arg1, s8 *arg2, s32 arg3) {
-    func_0212be8c(arg0, arg2, arg3);
-    func_02132c2c(arg2, arg3, data_02156b70, arg3 - func_02016da4(arg2) - 1);
-    func_0212be8c(arg1, arg2 + func_02016da4(arg2), 4 - func_02016da4(arg2));
+/* Format two diagnostic values separated by a space, retaining the original second-field capacity. */
+void func_0212bf38(s32 firstValue, s32 secondValue, s8 *output, s32 outputCapacity) {
+    func_0212be8c(firstValue, output, outputCapacity);
+    func_02132c2c(output, outputCapacity, data_02156b70, outputCapacity - func_02016da4(output) - 1);
+    func_0212be8c(secondValue, output + func_02016da4(output), 4 - func_02016da4(output));
 }
 
 void func_0212bfa4(void) {
