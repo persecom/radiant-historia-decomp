@@ -270,28 +270,29 @@ void func_0203e8c0(void)
   }
 }
 #pragma pop
-void func_0203ee20(s32 arg0) {
-    s32 val = 0x3f6;
+/* Allocate the textured overlay, register its tasks, and load its texture resources. */
+void func_0203ee20(s32 drawListMode) {
+    s32 updatePriority = TEXTURED_OVERLAY_TASK_PRIORITY;
     if (data_021600a0 != NULL) {
         return;
     }
-    data_021600a0 = func_0210c594(0x40, data_02155c3c);
-    func_021167ac(data_021600a0 + 0x28, 8);
-    *(void (**)(void))data_021600a0 = func_0203efc4;
-    *(s32 *)(data_021600a0 + 4) = val;
+    data_021600a0 = func_0210c594(TEXTURED_OVERLAY_SIZE, data_02155c3c);
+    func_021167ac(data_021600a0 + TEXTURED_OVERLAY_TEXTURES, TEXTURED_OVERLAY_TEXTURE_LINK_OFFSET);
+    *(void (**)(void))(data_021600a0 + TEXTURED_OVERLAY_UPDATE_CALLBACK) = func_0203efc4;
+    *(s32 *)(data_021600a0 + TEXTURED_OVERLAY_UPDATE_PRIORITY) = updatePriority;
     func_0210d9e4(data_021600a0);
-    if (arg0 == 0) {
-        *(void (**)(void))(data_021600a0 + 0x14) = func_0203f038;
-        *(s32 *)(data_021600a0 + 0x18) = val - 0xc;
-        func_0210db70(data_021600a0 + 0x14);
-    } else if (arg0 == 1) {
-        *(void (**)(void))(data_021600a0 + 0x14) = func_0203f038;
-        *(s32 *)(data_021600a0 + 0x18) = val - 0xc;
-        func_0210dbd0(data_021600a0 + 0x14);
+    if (drawListMode == TEXTURED_OVERLAY_CURRENT_DRAW_LIST) {
+        *(void (**)(void))(data_021600a0 + TEXTURED_OVERLAY_DRAW_TASK) = func_0203f038;
+        *(s32 *)(data_021600a0 + TEXTURED_OVERLAY_DRAW_PRIORITY) = updatePriority - TEXTURED_OVERLAY_DRAW_PRIORITY_DELTA;
+        func_0210db70(data_021600a0 + TEXTURED_OVERLAY_DRAW_TASK);
+    } else if (drawListMode == TEXTURED_OVERLAY_FIXED_DRAW_LIST) {
+        *(void (**)(void))(data_021600a0 + TEXTURED_OVERLAY_DRAW_TASK) = func_0203f038;
+        *(s32 *)(data_021600a0 + TEXTURED_OVERLAY_DRAW_PRIORITY) = updatePriority - TEXTURED_OVERLAY_DRAW_PRIORITY_DELTA;
+        func_0210dbd0(data_021600a0 + TEXTURED_OVERLAY_DRAW_TASK);
     }
     func_0203faf4();
-    *(u16 *)(data_021600a0 + 0x34) = 0;
-    *(u8 *)(data_021600a0 + 0x3c) = 1;
+    *(u16 *)(data_021600a0 + TEXTURED_OVERLAY_VISIBLE_PARTS) = 0;
+    *(u8 *)(data_021600a0 + TEXTURED_OVERLAY_ENABLED) = 1;
 }
 
 void func_0203ef0c(s32 arg0) {
