@@ -37,4 +37,14 @@ enum CardInitLayout {
     CARD_BOOT_HEADER = 0x02fffe00, CARD_HEADER_COPY = 0x02fffa80,
     CARD_HEADER_BYTES = 0x160, CARD_BOOT_FROM_CARD = 1
 };
+/* Active asynchronous ROM DMA request, indexed as words by the IRQ handler. */
+enum CardDmaRequestWord {
+    CARD_DMA_REQUEST_CALLBACK = 1, CARD_DMA_REQUEST_CALLBACK_ARGUMENT = 2,
+    CARD_DMA_REQUEST_SOURCE = 3, CARD_DMA_REQUEST_DESTINATION = 4,
+    CARD_DMA_REQUEST_REMAINING = 5
+};
+enum CardDmaInterruptConstant {
+    CARD_DMA_ACTIVE_REQUEST = 8, CARD_DMA_PAGE_BYTES = 512,
+    CARD_DMA_OPERATION_STOP = 1, CARD_TRANSFER_IRQ_MASK = 0x80000
+};
 #endif
