@@ -3,6 +3,10 @@
 #ifndef COMMON_H
 #define COMMON_H
 /* UI context owns a widget list, render state and three scheduler records. */
+/* Resource chains are ordered by their unsigned byte priority. */
+enum ResourceChainLayout {
+    RESOURCE_CHAIN_NEXT = 0x10, RESOURCE_CHAIN_PRIORITY = 0x18
+};
 enum UiContextCleanupLayout {
     UI_CONTEXT_DRAW_TASK = 0, UI_CONTEXT_TASK_14 = 0x14,
     UI_CONTEXT_TASK_28 = 0x28, UI_CONTEXT_WIDGET_LIST = 0x3c,
