@@ -400,20 +400,21 @@ func_02025f84(actor,0xad);
 func_02025f84(actor,0xae);
 }
 
-void func_02060560(u8 *arg0) {
-    func_02025f84(arg0, 0x85);
-    func_02025f84(arg0, 0x86);
-    func_02025f84(arg0, 0x87);
-    func_02025f84(arg0, 0x88);
-    func_02025f84(arg0, 0x89);
-    func_02025f84(arg0, 0x8d);
-    func_02025f84(arg0, 0x8f);
-    func_02025f84(arg0, 0x91);
-    func_02025f84(arg0, 0x93);
-    func_02025f84(arg0, 0x95);
-    func_02025f84(arg0, 0x97);
-    func_02025f84(arg0, 0x9b);
-    func_02025f84(arg0, 0xae);
+void func_02060560(u8 *actor) {
+    /* Clear this actor's selected ailments and stat penalties through status cleanup. */
+    func_02025f84(actor, 0x85);
+    func_02025f84(actor, 0x86);
+    func_02025f84(actor, 0x87);
+    func_02025f84(actor, 0x88);
+    func_02025f84(actor, 0x89);
+    func_02025f84(actor, 0x8d);
+    func_02025f84(actor, 0x8f);
+    func_02025f84(actor, 0x91);
+    func_02025f84(actor, 0x93);
+    func_02025f84(actor, 0x95);
+    func_02025f84(actor, 0x97);
+    func_02025f84(actor, 0x9b);
+    func_02025f84(actor, 0xae);
 }
 
 #pragma opt_propagation off
