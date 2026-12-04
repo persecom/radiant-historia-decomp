@@ -12,6 +12,8 @@ enum AdxStreamHeaderConstants {
 };
 enum AdxHeaderConstants {
     ADX_HEADER_MAGIC = 0x8000,
+    ADX_BASE_HEADER_BYTES = 16,
+    ADX_BLOCK_SCALE_BYTES = 2,
     ADX_HEADER_VERSION_4 = 4,
     /* Version 4 stores two predictor-history samples per channel, interleaved. */
     ADX_HISTORY_HEADER_BYTES = 32, ADX_HISTORY_MIN_DATA_OFFSET = 28,
