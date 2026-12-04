@@ -22,4 +22,13 @@ enum BattleTurnCondition {
     BATTLE_TURN_COUNTER24_AT_LEAST = 28
 };
 
+/* Action-context ("ac") conditions; numeric action kinds remain unidentified. */
+enum BattleActionCondition {
+    BATTLE_AC_PRESENT = 1,
+    BATTLE_AC_KIND1 = 2,
+    BATTLE_AC_KIND7 = 3,
+    BATTLE_AC_KIND8 = 4,
+    BATTLE_AC_FIELD7_IS8_SLOT_FIELD1C_CLEAR = 5
+};
+
 #endif
