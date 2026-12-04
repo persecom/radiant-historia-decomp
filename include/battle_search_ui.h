@@ -20,4 +20,15 @@ enum BattleSearchPanelMode {
     BATTLE_PANEL_COMMAND_HELP = 11,
     BATTLE_PANEL_SEARCH_HELP = 14
 };
+/* Timeline entries surround the current turn and the selected change destination. */
+enum BattleSearchSelectionLayout {
+    BATTLE_SEARCH_CURRENT_TURN_INDEX = 0xb6,
+    BATTLE_SEARCH_DESTINATION_INDEX = 0xde,
+    BATTLE_SEARCH_ACTOR_UNIT = 0x118,
+    BATTLE_SEARCH_PROMPT_SPRITE = 4,
+    BATTLE_SEARCH_MODE_ENEMY = 0, BATTLE_SEARCH_MODE_PARTY = 1,
+    BATTLE_SEARCH_UNIT_PARTY = 0, BATTLE_SEARCH_UNIT_ENEMY = 1,
+    BATTLE_SEARCH_PROMPT_ENABLED = 0x14,
+    BATTLE_SEARCH_PROMPT_DISABLED = 0x17
+};
 #endif
