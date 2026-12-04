@@ -150,18 +150,19 @@ void func_0203be4c(void *arg0) {
     }
 }
 
-s32 func_0203be60(u8 *arg0, s32 arg1, s32 arg2) {
-    char buf[0x64];
-    char *p;
+/* Load an uncompressed texture and palette from their resource base names. */
+s32 func_0203be60(u8 *resourceHandles, s32 textureName, s32 paletteName) {
+    char resourcePath[0x64];
+    char *path;
     func_02108ffc();
-    p = buf;
-    func_02005e80(p, data_0214628c, arg1);
-    if (func_0210e7f0((s32)p, (s32)arg0) == 0) {
+    path = resourcePath;
+    func_02005e80(path, data_0214628c, textureName);
+    if (func_0210e7f0((s32)path, (s32)resourceHandles) == 0) {
         return 0;
     }
     func_021091b4();
-    func_02005e80(p, data_02146294, arg2);
-    if (func_0210e848(p, arg0 + 8) == 0) {
+    func_02005e80(path, data_02146294, paletteName);
+    if (func_0210e848(path, resourceHandles + 8) == 0) {
         return 0;
     }
     func_021091b4();
