@@ -31,4 +31,10 @@ enum GraphicsAttachmentLayout {
     GRAPHICS_ATTACHMENT_BUFFER_8 = 8,
     GRAPHICS_ATTACHMENT_RESOURCE = 0x14
 };
+/* Registered character graphics pair: character resource followed by its palette. */
+enum GraphicsResourcePairLayout {
+    GRAPHICS_RESOURCE_PAIR_BYTES = 8,
+    GRAPHICS_RESOURCE_PAIR_CHARACTER = 0,
+    GRAPHICS_RESOURCE_PAIR_PALETTE = 1
+};
 #endif
