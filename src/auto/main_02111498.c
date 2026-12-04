@@ -263,27 +263,28 @@ void func_021118bc(u8 *arg0) {
     }
 }
 
-void func_0211192c(u8 *arg0, s32 arg1, s32 arg2) {
-    s16 x;
-    s16 y;
-    u32 count = func_020c9c34(*(void **)(arg0 + 0x34));
-    u16 i;
-    for (i = 0; i < count; i++) {
-        u8 *obj = ui_child_list_get(*(void **)(arg0 + 0x34), i);
-        x = arg1 + (*(s16 *)(obj + 0x34) - *(s16 *)(arg0 + 0x44));
-        y = arg2 + (*(s16 *)(obj + 0x36) - *(s16 *)(arg0 + 0x46));
-        ((void (*)(u8 *, s32))(*(void **)(obj + 0x10)))(obj, x);
-        ((void (*)(u8 *, s32))(*(void **)(obj + 0x14)))(obj, y);
+/* Move the visible rows and scroll widget while preserving their offsets from the list origin. */
+void func_0211192c(u8 *list, s32 newX, s32 newY) {
+    s16 childX;
+    s16 childY;
+    u32 childCount = func_020c9c34(*(void **)(list + UI_LIST_VISIBLE_ROWS));
+    u16 childIndex;
+    for (childIndex = 0; childIndex < childCount; childIndex++) {
+        u8 *child = ui_child_list_get(*(void **)(list + UI_LIST_VISIBLE_ROWS), childIndex);
+        childX = newX + (*(s16 *)(child + UI_PANEL_DECORATION_X) - *(s16 *)(list + UI_LIST_POSITION_X));
+        childY = newY + (*(s16 *)(child + UI_PANEL_DECORATION_Y) - *(s16 *)(list + UI_LIST_POSITION_Y));
+        ((void (*)(u8 *, s32))(*(void **)(child + UI_CHILD_SET_X)))(child, childX);
+        ((void (*)(u8 *, s32))(*(void **)(child + UI_CHILD_SET_Y)))(child, childY);
     }
     {
-        u8 *obj = *(u8 **)(arg0 + 0x6c);
-        x = arg1 + (*(s16 *)(obj + 0x34) - *(s16 *)(arg0 + 0x44));
-        y = arg2 + (*(s16 *)(obj + 0x36) - *(s16 *)(arg0 + 0x46));
-        ((void (*)(u8 *, s32))(*(void **)(obj + 0x10)))(obj, x);
-        ((void (*)(u8 *, s32))(*(void **)(obj + 0x14)))(obj, y);
+        u8 *child = *(u8 **)(list + UI_LIST_SCROLL_WIDGET);
+        childX = newX + (*(s16 *)(child + UI_PANEL_DECORATION_X) - *(s16 *)(list + UI_LIST_POSITION_X));
+        childY = newY + (*(s16 *)(child + UI_PANEL_DECORATION_Y) - *(s16 *)(list + UI_LIST_POSITION_Y));
+        ((void (*)(u8 *, s32))(*(void **)(child + UI_CHILD_SET_X)))(child, childX);
+        ((void (*)(u8 *, s32))(*(void **)(child + UI_CHILD_SET_Y)))(child, childY);
     }
-    *(s16 *)(arg0 + 0x44) = arg1;
-    *(s16 *)(arg0 + 0x46) = arg2;
+    *(s16 *)(list + UI_LIST_POSITION_X) = newX;
+    *(s16 *)(list + UI_LIST_POSITION_Y) = newY;
 }
 
 extern void func_0211192c(u8 *, s32, s32);
