@@ -239,36 +239,37 @@ s32 func_0210a39c(u32 *arg0, s32 arg1, u32 *arg2) {
     return ret;
 }
 
-s32 func_0210a3d8(u8 *arg0, u8 *arg1, s32 arg2) {
-    u32 local;
-    s32 chunk;
-    s32 written;
-    u64 start = func_02007904();
-    arg2 = func_0210a39c((u32 *)arg0, arg2, &local);
-    if (arg2 > 0) {
-        written = 0;
-        func_0200bb10(data_021625c8, local, 0);
+s32 func_0210a3d8(u8 *fileRange, u8 *destination, s32 bytesRemaining) {
+    u32 fileOffset;
+    s32 chunkBytes;
+    s32 bytesRead;
+    u64 startTicks = func_02007904();
+    /* Read the bounded archive range in sector chunks while periodically servicing audio. */
+    bytesRemaining = func_0210a39c((u32 *)fileRange, bytesRemaining, &fileOffset);
+    if (bytesRemaining > 0) {
+        bytesRead = 0;
+        func_0200bb10(data_021625c8, fileOffset, 0);
         while (1) {
-            if (((u32)((u64)func_02007904() - start) * 64) / 33514u > 40) {
+            if (((u32)((u64)func_02007904() - startTicks) * ARCHIVE_TICK_MS_NUMERATOR) / 33514u > ARCHIVE_READ_AUDIO_INTERVAL_MS) {
                 func_021091b4();
             }
-            if (arg2 == 0) {
+            if (bytesRemaining == 0) {
                 break;
             }
-            chunk = arg2;
-            if (arg2 >= 0x800) {
-                chunk = 0x800;
-                arg2 -= 0x800;
+            chunkBytes = bytesRemaining;
+            if (bytesRemaining >= ARCHIVE_READ_CHUNK_BYTES) {
+                chunkBytes = ARCHIVE_READ_CHUNK_BYTES;
+                bytesRemaining -= ARCHIVE_READ_CHUNK_BYTES;
             } else {
-                arg2 = 0;
+                bytesRemaining = 0;
             }
-            func_0200bb3c(data_021625c8, arg1, chunk);
-            arg1 += chunk;
-            written += chunk;
+            func_0200bb3c(data_021625c8, destination, chunkBytes);
+            destination += chunkBytes;
+            bytesRead += chunkBytes;
         }
-        arg2 = written;
+        bytesRemaining = bytesRead;
     }
-    return arg2;
+    return bytesRemaining;
 }
 
 u32 func_0210a498(u32 *arg) {
