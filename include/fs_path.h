@@ -59,6 +59,11 @@ enum FsOpenFileLayout {
     FS_COMMAND_OPEN_FILE_DIRECT = 7,
     FS_COMMAND_OPEN_PATH = 13, FS_OPEN_PATH_BUFFER_BYTES = 0x118
 };
+/* Asynchronous reads keep their request arguments inside the file handle. */
+enum FsReadCommandLayout {
+    FS_READ_ARGUMENTS_OFFSET = 0x30, FS_COMMAND_READ_FILE = 0,
+    FS_COMMAND_ASYNCHRONOUS = 0
+};
 /* Nintendo DS ARM9/ARM7 overlay table entries occupy 32 bytes. */
 enum FSOverlayInfoLayout {
     FS_OVERLAY_TABLE_ENTRY_SIZE = 32,
