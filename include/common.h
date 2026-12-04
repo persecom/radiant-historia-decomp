@@ -2026,6 +2026,18 @@ typedef struct SoundStreamPlayerState {
     u8 unk_168[0x14];
 } SoundStreamPlayerState;
 enum SoundStreamUpdateConstants { SOUND_STREAM_PLAYER_COUNT = 4, SOUND_STREAM_VOLUME_FADE_OFFSET = 0xf0 };
+/* Expandable heap block sizes exclude the header; regions have an exclusive end. */
+typedef struct ExpHeapFreeBlock {
+    u16 signature;
+    u16 attribute;
+    u32 blockSize;
+    struct ExpHeapFreeBlock *prev;
+    struct ExpHeapFreeBlock *next;
+} ExpHeapFreeBlock;
+typedef struct ExpHeapRegion {
+    u8 *start;
+    u8 *end;
+} ExpHeapRegion;
 /* Texture rotation keys store signed sine then cosine in one packed word. */
 typedef struct TextureRotationKey { s16 sine, cosine; } TextureRotationKey;
 enum TextureAnimationTrackFlags {
