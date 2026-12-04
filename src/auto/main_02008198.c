@@ -159,24 +159,25 @@ void func_0200835c(void) {
     }
 }
 
-void func_02008390(u16 bank, u16 lockId) {
-    u32 workMap;
-    u32 enabled = func_02008128();
-    workMap = bank & data_0215d15c & 0x1ff;
+/* Unlock selected VRAM banks only when they belong to the supplied lock ID. */
+void func_02008390(u16 bankMask, u16 lockId) {
+    u32 remainingBanks;
+    u32 interruptState = func_02008128();
+    remainingBanks = bankMask & data_0215d15c & OS_VRAM_BANK_MASK;
     while (1) {
-        s32 zeroBits = 31 - func_02008354(workMap);
-        u32 mask;
-        if (zeroBits < 0) {
+        s32 bankIndex = OS_BITMAP_HIGHEST_BIT - func_02008354(remainingBanks);
+        u32 keepMask;
+        if (bankIndex < 0) {
             break;
         }
-        mask = ~(1 << zeroBits);
-        workMap &= mask;
-        if (data_0215d160[zeroBits] == lockId) {
-            data_0215d160[zeroBits] = 0;
-            data_0215d15c &= mask;
+        keepMask = ~(1 << bankIndex);
+        remainingBanks &= keepMask;
+        if (data_0215d160[bankIndex] == lockId) {
+            data_0215d160[bankIndex] = 0;
+            data_0215d15c &= keepMask;
         }
     }
-    func_0200813c(enabled);
+    func_0200813c(interruptState);
 }
 
 void func_02008414(void) {
