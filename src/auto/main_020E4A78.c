@@ -123,28 +123,29 @@ void func_020e4c38(void) {
     }
 }
 
-void func_020e4c80(void *arg0, s32 arg1) {
+void func_020e4c80(void *skill, s32 targetCell) {
+    /* Clear prior target flags and mark this skill's affected actors and companion parts. */
     func_020e4c38();
-    if (*((u8 *)arg0 + 7) == 8) {
+    if (*((u8 *)skill + 7) == 8) {
         return;
     }
-    if (func_02065c44(arg0) != 0) {
-        u32 mask = func_020deaf0(arg0, (u8)arg1, 1);
-        u16 i;
-        for (i = 0; i < 9; i++) {
-            if (mask & (1 << i)) {
-                u8 *obj = func_0202c820((u8)i);
-                if (obj != NULL) {
-                    *(u32 *)(obj + 0x80) |= 0x1000;
-                    func_0202eac4(0, *(u16 *)(obj + 0x8e));
+    if (func_02065c44(skill) != 0) {
+        u32 targetMask = func_020deaf0(skill, (u8)targetCell, 1);
+        u16 cell;
+        for (cell = 0; cell < 9; cell++) {
+            if (targetMask & (1 << cell)) {
+                u8 *actor = func_0202c820((u8)cell);
+                if (actor != NULL) {
+                    *(u32 *)(actor + ACTOR_FLAGS_OFFSET) |= ACTOR_FLAG_1000;
+                    func_0202eac4(0, *(u16 *)(actor + 0x8e));
                 }
             }
         }
     } else {
-        u8 *obj = func_0202c920((u8)arg1);
-        if (obj != NULL) {
-            *(u32 *)(obj + 0x80) |= 0x1000;
-            func_0202eac4(0, *(u16 *)(obj + 0x8e));
+        u8 *actor = func_0202c920((u8)targetCell);
+        if (actor != NULL) {
+            *(u32 *)(actor + ACTOR_FLAGS_OFFSET) |= ACTOR_FLAG_1000;
+            func_0202eac4(0, *(u16 *)(actor + 0x8e));
         }
     }
 }
