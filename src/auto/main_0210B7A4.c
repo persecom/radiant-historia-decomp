@@ -633,7 +633,8 @@ void* func_0210c594(u32 size, s32 arg1)
     return ptr;
 }
 
-void func_0210c5dc(void *arg0) {
+/* Release a managed resource reference or return an ordinary allocation to the game heap. */
+void func_0210c5dc(void *memory) {
     extern u8 data_02162684;
     extern u16 data_02162688;
     extern void *data_02162638;
@@ -645,23 +646,23 @@ void func_0210c5dc(void *arg0) {
     extern void func_021091b4(void);
     extern void func_02109f24(void *);
 
-    struct { u8 bit : 1; } flag;
-    u32 irq;
-    u32 result = func_02117090();
+    HeapResourceTag tag;
+    u32 interruptState;
+    u32 userTag = func_02117090();
 
     if (data_02162684 != 0) {
-        irq = func_02008128();
+        interruptState = func_02008128();
         func_02006afc(&data_02162688);
     }
-    *(u8 *)&flag = (u8)result;
-    if (flag.bit) {
-        func_02109f24(arg0);
+    *(u8 *)&tag = (u8)userTag;
+    if (tag.managedResource) {
+        func_02109f24(memory);
     } else {
-        func_02117038(data_02162638, arg0);
+        func_02117038(data_02162638, memory);
     }
     if (data_02162684 != 0) {
         func_02006b4c(&data_02162688);
-        func_0200813c(irq);
+        func_0200813c(interruptState);
     }
     func_021091b4();
 }
