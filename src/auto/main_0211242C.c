@@ -481,27 +481,28 @@ void func_02113048(void) {
 }
 
 void func_02113130(void) {
- void *file=func_021092d8(data_02155d6c);
- if(file!=NULL) {
- do {
- u8 *entry=(u8 *)func_0210c594(0x2c,data_02155c3c);
- *(u16 *)(entry)=func_020f685c(file,0);
- *(s32 *)(entry+4)=func_020f685c(file,0);
- *(u16 *)(entry+8)|=(u16)(func_020f685c(file,0)!=0?1:0);
- *(s32 *)(entry+0xc)=func_020f685c(file,0);
- func_021093f0(file); func_021093f0(file);
- *(u16 *)(entry+0x12)=func_020f685c(file,0);
-*(u16 *)(entry+0x14)=func_020f685c(file,0);
-*(u16 *)(entry+0x16)=func_020f685c(file,0);
-*(u16 *)(entry+0x18)=func_020f685c(file,0);
-*(u16 *)(entry+0x1a)=func_020f685c(file,0);
-*(u16 *)(entry+0x1c)=func_020f685c(file,0);
-*(u16 *)(entry+0x1e)=func_020f685c(file,0);
-*(u16 *)(entry+0x20)=func_020f685c(file,0);
- func_021167f0(data_0216bf88+0xc,entry);
- } while(func_02109444(file)!=0);
- }
- if(file!=NULL) func_021093b0(file);
+    /* Read weapon CSV rows into zero-initialized records and append them to the weapon list. */
+    void *csv = func_021092d8(data_02155d6c);
+    if (csv != NULL) {
+        do {
+            u8 *record = (u8 *)func_0210c594(WEAPON_CSV_RECORD_SIZE, data_02155c3c);
+            *(u16 *)(record) = func_020f685c(csv, 0);
+            *(s32 *)(record + WEAPON_CSV_FIELD_04) = func_020f685c(csv, 0);
+            *(u16 *)(record + WEAPON_CSV_FLAGS) |= (u16)(func_020f685c(csv, 0) != 0 ? 1 : 0);
+            *(s32 *)(record + WEAPON_CSV_FIELD_0C) = func_020f685c(csv, 0);
+            func_021093f0(csv); func_021093f0(csv);
+            *(u16 *)(record + WEAPON_CSV_FIELD_12) = func_020f685c(csv, 0);
+            *(u16 *)(record + WEAPON_CSV_FIELD_14) = func_020f685c(csv, 0);
+            *(u16 *)(record + WEAPON_CSV_FIELD_16) = func_020f685c(csv, 0);
+            *(u16 *)(record + WEAPON_CSV_FIELD_18) = func_020f685c(csv, 0);
+            *(u16 *)(record + WEAPON_CSV_FIELD_1A) = func_020f685c(csv, 0);
+            *(u16 *)(record + WEAPON_CSV_FIELD_1C) = func_020f685c(csv, 0);
+            *(u16 *)(record + WEAPON_CSV_FIELD_1E) = func_020f685c(csv, 0);
+            *(u16 *)(record + WEAPON_CSV_FIELD_20) = func_020f685c(csv, 0);
+            func_021167f0(data_0216bf88 + 0xc, record);
+        } while (func_02109444(csv) != 0);
+    }
+    if (csv != NULL) func_021093b0(csv);
 }
 
 extern u8 data_02155d84[20];
