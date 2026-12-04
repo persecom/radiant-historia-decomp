@@ -1,6 +1,7 @@
 /* 16 functions from 0x0209C2AC to 0x0209D0F0 (main), found by ds-decomp. */
 #include "common.h"
 #include "battle_search_ui.h"
+#include "field_save_snapshot.h"
 typedef BattleResultsRowTemplates Unk258;
 extern const Unk258 data_021420ec;
 extern int data_0216011c;
@@ -250,26 +251,27 @@ void func_0209c94c(u8 *arg0, void *arg1) {
 }
 
 void func_0209c970(void) {
-    u8 *r9 = func_0209ac14();
-    while (r9 != NULL) {
-        u8 *r10;
-        if (func_020bd490(2, *r9) != 0) {
-            r10 = func_02021f10(func_020bd490(1, *r9) - 1);
+    /* Commit each character's battle result fields and add the battle's money reward. */
+    u8 *resultEntry = func_0209ac14();
+    while (resultEntry != NULL) {
+        u8 *partyBody;
+        if (func_020bd490(PARTY_SLOT_QUERY_OVERRIDE, *resultEntry) != 0) {
+            partyBody = func_02021f10(func_020bd490(PARTY_SLOT_QUERY_CHARACTER_ID, *resultEntry) - 1);
         } else {
-            r10 = func_02021f10(func_020bd490(3, *r9));
+            partyBody = func_02021f10(func_020bd490(PARTY_SLOT_QUERY_CHARACTER_INDEX, *resultEntry));
         }
-        if (r10 != NULL) {
-            *(u32 *)(r10 + 4) = *(u32 *)(r9 + 4);
-            *(u32 *)(r10 + 8) = 0;
-            if (func_020bd490(4, *r9) == 0) {
-                r10[0x44] = 1;
+        if (partyBody != NULL) {
+            *(u32 *)(partyBody + PARTY_BODY_UNK_04) = *(u32 *)(resultEntry + BATTLE_RESULT_BODY_WORD_04);
+            *(u32 *)(partyBody + PARTY_BODY_UNK_08) = 0;
+            if (func_020bd490(PARTY_SLOT_QUERY_FLAG_04, *resultEntry) == 0) {
+                partyBody[PARTY_BODY_UNK_44] = 1;
             } else {
-                r10[0x44] = 0;
+                partyBody[PARTY_BODY_UNK_44] = 0;
             }
         }
-        r9 = *(u8 **)(r9 + 0x38);
+        resultEntry = *(u8 **)(resultEntry + BATTLE_RESULT_CHARACTER_NEXT);
     }
-    func_02022100(*(void **)(data_02160204 + 0x108));
+    func_02022100(*(void **)(data_02160204 + BATTLE_RESULT_MONEY_DELTA));
 }
 
 void func_0209ca18(u8 *arg0, u32 arg1, u32 arg2, s16 arg3, s16 arg4, s16 arg5) {
