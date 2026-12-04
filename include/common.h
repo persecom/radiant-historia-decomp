@@ -2,6 +2,15 @@
  * in new headers next to it. */
 #ifndef COMMON_H
 #define COMMON_H
+/* The info-list renderer owns seven 128-by-16 texture surfaces. */
+enum InfoListRendererLayout {
+    INFO_LIST_RENDERER_SIZE = 0x94,
+    INFO_LIST_SURFACE_COUNT = 7,
+    INFO_LIST_SURFACE_HANDLE_SIZE = 4,
+    INFO_LIST_WIDTH_SHIFT = 4,
+    INFO_LIST_HEIGHT_SHIFT = 1,
+    INFO_LIST_PALETTE_INDEX = 7
+};
 /* Geometry matrix commands and GXSTAT stack control. */
 /* TimeMove page owns a list of transient nodes and three message files. */
 /* Shared graphics resource state stores three allocation keys and two task records. */
