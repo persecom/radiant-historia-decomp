@@ -398,49 +398,50 @@ s32 func_020138b8(const void *src1, const void *src2, u32 n) {
     return 0;
 }
 
-void func_020138f8(void *dst, s32 val, u32 n) {
-    u32 v = (u8)val;
-    u32 i;
-    u8 *p = (u8 *)dst;
+/* Fill bytes, aligning the destination before writing repeated words in 32-byte blocks. */
+void func_020138f8(void *destination, s32 byteValue, u32 byteCount) {
+    u32 fillWord = (u8)byteValue;
+    u32 count;
+    u8 *output = (u8 *)destination;
 
-    if (n >= 32) {
-        i = (-(u32)p) & 3;
-        if (i) {
-            n -= i;
+    if (byteCount >= 32) {
+        count = (-(u32)output) & 3;
+        if (count) {
+            byteCount -= count;
             do {
-                *p++ = v;
-            } while (--i);
+                *output++ = fillWord;
+            } while (--count);
         }
-        if (v) {
-            v |= (v << 24) | (v << 16) | (v << 8);
+        if (fillWord) {
+            fillWord |= (fillWord << 24) | (fillWord << 16) | (fillWord << 8);
         }
-        i = n >> 5;
-        if (i) {
+        count = byteCount >> 5;
+        if (count) {
             do {
-                ((u32 *)p)[0] = v;
-                ((u32 *)p)[1] = v;
-                ((u32 *)p)[2] = v;
-                ((u32 *)p)[3] = v;
-                ((u32 *)p)[4] = v;
-                ((u32 *)p)[5] = v;
-                ((u32 *)p)[6] = v;
-                ((u32 *)p)[7] = v;
-                p += 32;
-            } while (--i);
+                ((u32 *)output)[0] = fillWord;
+                ((u32 *)output)[1] = fillWord;
+                ((u32 *)output)[2] = fillWord;
+                ((u32 *)output)[3] = fillWord;
+                ((u32 *)output)[4] = fillWord;
+                ((u32 *)output)[5] = fillWord;
+                ((u32 *)output)[6] = fillWord;
+                ((u32 *)output)[7] = fillWord;
+                output += 32;
+            } while (--count);
         }
-        i = (n & 31) >> 2;
-        if (i) {
+        count = (byteCount & 31) >> 2;
+        if (count) {
             do {
-                *(u32 *)p = v;
-                p += 4;
-            } while (--i);
+                *(u32 *)output = fillWord;
+                output += 4;
+            } while (--count);
         }
-        n &= 3;
+        byteCount &= 3;
     }
-    if (n) {
+    if (byteCount) {
         do {
-            *p++ = v;
-        } while (--n);
+            *output++ = fillWord;
+        } while (--byteCount);
     }
 }
 
