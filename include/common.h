@@ -2,6 +2,12 @@
  * in new headers next to it. */
 #ifndef COMMON_H
 #define COMMON_H
+/* Battle reward item records copied into the results screen before granting inventory items. */
+enum BattleRewardItemLayout {
+ BATTLE_REWARD_PENDING_ITEMS = 0x10c, BATTLE_REWARD_RESULT_COUNT = 0x714,
+ BATTLE_REWARD_RESULT_SIZE = 16, BATTLE_REWARD_ITEM_ID = 8,
+ BATTLE_REWARD_ITEM_COUNT = 10, BATTLE_REWARD_ITEM_FLAGS = 12
+};
 /* Linear stream buffer: returning a read chunk restores availability and rewinds its offset. */
 enum StreamChunkBufferLayout {
  STREAM_CHUNK_VALID = 4, STREAM_CHUNK_AVAILABLE = 0xc,
