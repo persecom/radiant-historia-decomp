@@ -738,9 +738,9 @@ typedef struct SoundCaptureState {
     s32 active;
     u32 resetOnStop;
     u8 unk_08[0x18];
-    u32 channelMask;
-    void *captureMask;
-    s32 lockedChannels;
+    u32 channelMask; /* Locked playback-channel mask (offset 0x20). */
+    void *captureMask; /* Timer playback-channel mask (offset 0x24). */
+    s32 lockedChannels; /* Capture-unit mask (offset 0x28). */
     s32 alarmIndex;
 } SoundCaptureState;
 
