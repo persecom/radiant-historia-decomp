@@ -4,27 +4,7 @@
 #include "gx_registers.h"
 #include "quad_renderer.h"
 
-typedef struct UnkNode_02106aa0 {
-    s16 unk00;
-    u8 unk02;
-    u8 unk03;
-    s16 unk04;
-    s16 unk06;
-    s16 unk08;
-    s16 unk0a;
-    s16 unk0c;
-    s16 unk0e;
-    s16 unk10;
-    s16 unk12;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1c;
-    s32 unk20;
-    s16 unk24;
-    u8 unk26;
-    u8 unk27[9];
-    struct UnkNode_02106aa0 *next;
-} UnkNode_02106aa0;
+typedef AnimatedOverlayQuad UnkNode_02106aa0;
 
 typedef struct UnkStruct_02106928 {
     void (*unk00)(void);
@@ -131,10 +111,10 @@ void func_021069c4(void) {
 void func_02106aa0(void) {
     UnkNode_02106aa0 *node = data_02161064->quadListHead;
     while (node != NULL) {
-        node->unk0c += (s16)node->unk14;
-        node->unk0e += (s16)node->unk18;
-        node->unk10 += (s16)node->unk1c;
-        node->unk12 += (s16)node->unk20;
+        node->x += (s16)node->deltaX;
+        node->y += (s16)node->deltaY;
+        node->width += (s16)node->deltaWidth;
+        node->height += (s16)node->deltaHeight;
         node = node->next;
     }
 }
@@ -149,7 +129,7 @@ void func_02106b18(void) {
         return;
     }
     do {
-        if (quad->unk02 != 0 && quad->unk26 != 0 && quad->unk10 != 0 && quad->unk12 != 0) {
+        if (quad->unk02 != 0 && quad->unk26 != 0 && quad->width != 0 && quad->height != 0) {
             *(volatile u32 *)QUAD_GX_POLYGON_ATTR = (u32)(quad->unk26 << 16) | QUAD_POLYGON_CULL_NONE;
             func_0210701c(quad->unk03);
             descriptor[QUAD_DESC_FLAGS] = QUAD_DESC_EXPLICIT_DISPLAY_SIZE;
@@ -157,11 +137,11 @@ void func_02106b18(void) {
             descriptor[QUAD_DESC_TEXTURE_Y] = quad->unk06;
             descriptor[QUAD_DESC_TEXTURE_WIDTH] = quad->unk08;
             descriptor[QUAD_DESC_TEXTURE_HEIGHT] = quad->unk0a;
-            descriptor[QUAD_DESC_POSITION_X] = quad->unk0c;
-            descriptor[QUAD_DESC_POSITION_Y] = quad->unk0e;
+            descriptor[QUAD_DESC_POSITION_X] = quad->x;
+            descriptor[QUAD_DESC_POSITION_Y] = quad->y;
             descriptor[QUAD_DESC_POSITION_Z] = quad->unk24;
-            descriptor[QUAD_DESC_DISPLAY_WIDTH] = quad->unk10;
-            descriptor[QUAD_DESC_DISPLAY_HEIGHT] = quad->unk12;
+            descriptor[QUAD_DESC_DISPLAY_WIDTH] = quad->width;
+            descriptor[QUAD_DESC_DISPLAY_HEIGHT] = quad->height;
             func_021098ac(descriptor);
         }
         quad = quad->next;
@@ -180,10 +160,10 @@ void func_02106bec(s16 *descriptor) {
     quad->unk06 = descriptor[OVERLAY_QUAD_TEXTURE_Y];
     quad->unk08 = descriptor[OVERLAY_QUAD_TEXTURE_WIDTH];
     quad->unk0a = descriptor[OVERLAY_QUAD_TEXTURE_HEIGHT];
-    quad->unk0c = descriptor[OVERLAY_QUAD_X];
-    quad->unk0e = descriptor[OVERLAY_QUAD_Y];
-    quad->unk10 = descriptor[OVERLAY_QUAD_WIDTH];
-    quad->unk12 = descriptor[OVERLAY_QUAD_HEIGHT];
+    quad->x = descriptor[OVERLAY_QUAD_X];
+    quad->y = descriptor[OVERLAY_QUAD_Y];
+    quad->width = descriptor[OVERLAY_QUAD_WIDTH];
+    quad->height = descriptor[OVERLAY_QUAD_HEIGHT];
     quad->unk24 = descriptor[OVERLAY_QUAD_Z] + OVERLAY_QUAD_DEPTH_BIAS;
     quad->unk26 = descriptor[OVERLAY_QUAD_ALPHA];
     quad->unk00 = descriptor[OVERLAY_QUAD_ID];
