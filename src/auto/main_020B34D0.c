@@ -326,44 +326,45 @@ extern u32 func_020f685c(void *, s32);
 extern s32 func_02109444(void *);
 extern void func_021093b0(void *);
 extern void func_02005e80(char *, const char *, ...);
-void func_020b3dd0(u8 arg0) {
-    char buf[0x40];
-    u8 *b;
-    s32 count = 0;
-    u8 *a = func_020b3880();
-    void *fp;
-    u16 id;
-    u8 *info;
+void func_020b3dd0(u8 shopId) {
+    /* Load the shop's display mode and available stock IDs from its CSV tables. */
+    char csvPath[SHOP_STOCK_PATH_SIZE];
+    u8 *stock;
+    s32 itemCount = 0;
+    u8 *menuState = func_020b3880();
+    void *csv;
+    u16 itemId;
+    u8 *itemInfo;
 
-    b = func_020b3fd8();
-    fp = func_021092d8(data_02150c9c);
+    stock = func_020b3fd8();
+    csv = func_021092d8(data_02150c9c);
     do {
-        u8 v = func_020f685c(fp, 0);
-        if (v == arg0) {
-            a[0x3440] = (u8)func_020f685c(fp, 0);
-            a[0x3441] = arg0;
+        u8 rowShopId = func_020f685c(csv, 0);
+        if (rowShopId == shopId) {
+            menuState[SHOP_LIST_DISPLAY_MODE] = (u8)func_020f685c(csv, 0);
+            menuState[SHOP_STOCK_SHOP_ID] = shopId;
             break;
         }
-    } while (func_02109444(fp) != 0);
-    if (fp != NULL) {
-        func_021093b0(fp);
+    } while (func_02109444(csv) != 0);
+    if (csv != NULL) {
+        func_021093b0(csv);
     }
 
-    func_02005e80(buf, data_02150cb4, arg0);
-    fp = func_021092d8(buf);
+    func_02005e80(csvPath, data_02150cb4, shopId);
+    csv = func_021092d8(csvPath);
     do {
-        id = (u16)func_020f685c(fp, 0);
-        if (id != 0) {
-            info = func_020bd058(id);
-            if (info != NULL && info[7] == 1) {
-                *(u16 *)(b + 0x2a48 + count * 2) = id;
-                count++;
+        itemId = (u16)func_020f685c(csv, 0);
+        if (itemId != 0) {
+            itemInfo = func_020bd058(itemId);
+            if (itemInfo != NULL && itemInfo[SHOP_STOCK_ITEM_AVAILABILITY] == SHOP_STOCK_ITEM_AVAILABLE) {
+                *(u16 *)(stock + SHOP_STOCK_ITEM_IDS + itemCount * 2) = itemId;
+                itemCount++;
             }
         }
-    } while (func_02109444(fp) != 0);
-    *(s32 *)(b + 0x2a9c) = count;
-    if (fp != NULL) {
-        func_021093b0(fp);
+    } while (func_02109444(csv) != 0);
+    *(s32 *)(stock + SHOP_STOCK_COUNT) = itemCount;
+    if (csv != NULL) {
+        func_021093b0(csv);
     }
 }
 
