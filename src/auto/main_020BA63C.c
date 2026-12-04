@@ -124,21 +124,22 @@ void func_020ba878(u8 *arg0, u32 arg1) {
     func_020c738c(obj, !flag, 1);
 }
 
-void func_020ba8c4(u8 *arg0, u32 arg1) {
-    u8 *sub = *(u8 **)(arg0 + 0x48);
-    BOOL flag = 1;
-    u8 *obj = func_020c9b24(*(void **)(arg0 + 0x30), 4, 2);
-    *(u32 *)(obj + 0x4c) = arg1;
-    obj[0x50] = flag;
-    if (sub[0x74] & 1) {
-        flag = 0;
+/* Set the row's right-aligned value and apply the list's visibility flag to both value widgets. */
+void func_020ba8c4(u8 *row, u32 value) {
+    u8 *list = *(u8 **)(row + UI_LIST_ROW_OWNER);
+    BOOL valueVisible = 1;
+    u8 *valueWidget = func_020c9b24(*(void **)(row + UI_LIST_ROW_CHILDREN), UI_LIST_VALUE_FIRST_CHILD, UI_LIST_VALUE_NUMBER_TYPE);
+    *(u32 *)(valueWidget + UI_NUMBER_VALUE) = value;
+    valueWidget[UI_NUMBER_ALIGNMENT] = valueVisible;
+    if (list[UI_LIST_VALUE_VISIBILITY_FLAGS] & UI_LIST_VALUE_HIDDEN) {
+        valueVisible = 0;
     }
-    func_020c738c(obj, !flag, 1);
-    obj = func_020c9b24(*(void **)(arg0 + 0x30), 5, 1);
-    if (sub[0x74] & 1) {
-        flag = 0;
+    func_020c738c(valueWidget, !valueVisible, UI_WIDGET_FLAG_BIT0);
+    valueWidget = func_020c9b24(*(void **)(row + UI_LIST_ROW_CHILDREN), UI_LIST_VALUE_SECOND_CHILD, UI_LIST_VALUE_GLYPH_TYPE);
+    if (list[UI_LIST_VALUE_VISIBILITY_FLAGS] & UI_LIST_VALUE_HIDDEN) {
+        valueVisible = 0;
     }
-    func_020c738c(obj, !flag, 1);
+    func_020c738c(valueWidget, !valueVisible, UI_WIDGET_FLAG_BIT0);
 }
 
 void func_020ba948(u8 *arg0) {
