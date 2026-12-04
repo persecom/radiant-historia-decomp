@@ -11,7 +11,7 @@ extern void func_02111498(u8 *);
 extern void func_0211137c(u8 *);
 extern void func_02111594(u8 *);
 extern u16 data_021626a6;
-typedef struct { u16 v[5]; } Unk10;
+typedef UiTabBitOrder Unk10;
 extern const Unk10 data_02144bcc;
 extern u8 *func_020c9b24(void *, u16, int);
 
