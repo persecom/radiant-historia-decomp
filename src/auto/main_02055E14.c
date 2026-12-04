@@ -20,7 +20,7 @@ extern void func_020a3bbc(s32);
 extern void func_021098ac(void *);
 extern u8 *data_021600c0;
 extern u8 *data_021600ac;
-typedef struct Unk_02056460 { s16 field[10]; } Unk_02056460;
+typedef MenuRowQuad Unk_02056460;
 extern const Unk_02056460 data_0213f39c;
 extern void func_020a3bbc(s32);
 extern void func_021098ac(void *);
