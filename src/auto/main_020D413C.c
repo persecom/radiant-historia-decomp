@@ -1,5 +1,6 @@
 /* 5 functions from 0x020D413C to 0x020D4EB8 (main), found by ds-decomp. */
 #include "common.h"
+#include "battle_actor_work.h"
 
 extern u32 data_02155c3c;
 extern void *func_0210c594(s32 arg0, u32 arg1);
@@ -20,24 +21,25 @@ void *func_020d413c(void) {
     return p;
 }
 
-void func_020d4184(u8 *arg0) {
-    func_02022454(arg0);
-    while (*(void **)(arg0 + 0x58) != NULL) {
-        void *node = *(void **)(arg0 + 0x58);
-        linked_list_remove(arg0 + 0x58, node);
+/* Destroy the battle actor work block and its owned lists and resources. */
+void func_020d4184(u8 *work) {
+    func_02022454(work);
+    while (*(void **)(work + BATTLE_WORK_OWNED_NODES) != NULL) {
+        void *node = *(void **)(work + BATTLE_WORK_OWNED_NODES);
+        linked_list_remove(work + BATTLE_WORK_OWNED_NODES, node);
         if (node != NULL) {
             func_0210c5dc(node);
         }
     }
-    if (*(void **)(arg0 + 0x54) != NULL) {
-        func_0202bdbc(*(void **)(arg0 + 0x54));
-        *(void **)(arg0 + 0x54) = NULL;
+    if (*(void **)(work + BATTLE_WORK_REGISTERED_RESOURCE) != NULL) {
+        func_0202bdbc(*(void **)(work + BATTLE_WORK_REGISTERED_RESOURCE));
+        *(void **)(work + BATTLE_WORK_REGISTERED_RESOURCE) = NULL;
     }
-    if (*(void **)(arg0 + 0x8c) != NULL) {
-        func_0203319c(*(void **)(arg0 + 0x8c));
+    if (*(void **)(work + BATTLE_WORK_AUXILIARY_RESOURCE) != NULL) {
+        func_0203319c(*(void **)(work + BATTLE_WORK_AUXILIARY_RESOURCE));
     }
-    if (arg0 != NULL) {
-        func_0210c5dc(arg0);
+    if (work != NULL) {
+        func_0210c5dc(work);
     }
 }
 
