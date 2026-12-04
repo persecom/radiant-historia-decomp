@@ -324,23 +324,24 @@ void func_02055804(s32 arg0) {
     func_02055ebc();
 }
 
+/* Release both owned lists, unregister the manager's two entries, and free the manager. */
 void func_020558b4(void) {
-void *node;
-void **entry;
-if (data_021600c0 == NULL) return;
-while ((node = *(void **)(data_021600c0 + 0x34)) != NULL) {
-linked_list_remove(data_021600c0 + 0x34, node);
-if (node != NULL) func_0210c5dc(node);
-}
-while ((entry = *(void ***)(data_021600c0 + 0x40)) != NULL) {
-linked_list_remove(data_021600c0 + 0x40, entry);
-func_0210eb80(*entry);
-if (*entry != NULL) { func_0210c5dc(*entry); *entry = NULL; }
-if (entry != NULL) func_0210c5dc(entry);
-}
-func_0210da14(data_021600c0 + 0xc);
-func_0210da14(data_021600c0 + 0x20);
-if (data_021600c0 != NULL) {func_0210c5dc(data_021600c0); data_021600c0 = NULL;}
+    void *listNode;
+    void **resourceEntry;
+    if (data_021600c0 == NULL) return;
+    while ((listNode = *(void **)(data_021600c0 + 0x34)) != NULL) {
+        linked_list_remove(data_021600c0 + 0x34, listNode);
+        if (listNode != NULL) func_0210c5dc(listNode);
+    }
+    while ((resourceEntry = *(void ***)(data_021600c0 + 0x40)) != NULL) {
+        linked_list_remove(data_021600c0 + 0x40, resourceEntry);
+        func_0210eb80(*resourceEntry);
+        if (*resourceEntry != NULL) { func_0210c5dc(*resourceEntry); *resourceEntry = NULL; }
+        if (resourceEntry != NULL) func_0210c5dc(resourceEntry);
+    }
+    func_0210da14(data_021600c0 + 0xc);
+    func_0210da14(data_021600c0 + 0x20);
+    if (data_021600c0 != NULL) { func_0210c5dc(data_021600c0); data_021600c0 = NULL; }
 }
 
 void *func_02055dd8(u16);
