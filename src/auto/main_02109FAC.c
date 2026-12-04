@@ -90,19 +90,20 @@ void func_0210a014(void) {
     func_0200bc08(a, data_02155bd0);
 }
 
-u32 func_0210a080(const s8 *s, u32 mask) {
- u32 ch;
- u32 c=*s++;
- if(c==92) c=47;
- if(c>=65 && c<=90) c+=32;
- if(c==47) c=0;
- while(*s) {
- ch=*s++;
- if(ch==92) ch=47;
- if(ch>=65 && ch<=90) ch+=32;
- c=37*c+ch;
- }
- return c&(mask-1);
+/* Hash a case-insensitive archive path, normalizing separators and ignoring its leading slash. */
+u32 func_0210a080(const s8 *path, u32 bucketCount) {
+    u32 character;
+    u32 hash = *path++;
+    if (hash == 92) hash = 47;
+    if (hash >= 65 && hash <= 90) hash += 32;
+    if (hash == 47) hash = 0;
+    while (*path) {
+        character = *path++;
+        if (character == 92) character = 47;
+        if (character >= 65 && character <= 90) character += 32;
+        hash = 37 * hash + character;
+    }
+    return hash & (bucketCount - 1);
 }
 
 #pragma opt_propagation off
