@@ -23,12 +23,7 @@ extern s32 func_0200a6c0(s32, s32);
 extern void func_0200a674(s32, void *);
 extern void func_0200d868(s32, u32, s32);
 extern s32 func_0200df4c(s16 *, u16, u16, u16, u16, u16, u16, u16, u16);
-typedef struct {
-    u16 x;
-    u16 y;
-    u16 touch;
-    u16 validity;
-} TPData0200dddc;
+typedef TPTouchSample TPData0200dddc;
 extern void func_0200dddc();
 extern void func_0200e138(u32, u32);
 extern u32 data_0215f068;
