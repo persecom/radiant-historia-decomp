@@ -383,23 +383,24 @@ u32 func_021336f4(void *arg0, s8 **arg1, s32 arg2) {
     return ret;
 }
 
-u32 func_02133750(void *arg0, void *arg1) {
-    s8 *ptr;
-    u32 ret;
+/* Parse two hexadecimal values separated by one character, reporting oversized input. */
+u32 func_02133750(void *text, void *secondValueOut) {
+    s8 *cursor;
+    u32 firstValue;
 
-    if ((u32)func_02016da4(arg0) >= 0x12) {
+    if ((u32)func_02016da4(text) >= 0x12) {
         func_021336c0(0, NULL);
     }
 
-    ptr = (s8 *)arg0;
-    ret = func_021336f4(arg0, &ptr, 0x10);
-    if (*ptr != 0) {
-        ptr++;
+    cursor = (s8 *)text;
+    firstValue = func_021336f4(text, &cursor, 0x10);
+    if (*cursor != 0) {
+        cursor++;
     }
-    if (arg1 != NULL) {
-        *(u32 *)arg1 = ((u32 (*)(s8 *, s8 **, s32))func_021336e8)(ptr, &ptr, 0x10);
+    if (secondValueOut != NULL) {
+        *(u32 *)secondValueOut = ((u32 (*)(s8 *, s8 **, s32))func_021336e8)(cursor, &cursor, 0x10);
     }
-    return ret;
+    return firstValue;
 }
 
 void func_021337c4(void) {
