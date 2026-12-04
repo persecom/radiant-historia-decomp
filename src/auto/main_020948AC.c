@@ -49,17 +49,18 @@ void func_020948ac(void) {
     }
 }
 
-void func_0209491c(s32 arg0, u32 arg1, s32 arg2) {
-    u8 *p = data_02160110;
-    u8 *obj = *(u8 **)(p + arg0 * 4 + 0x40);
-    void *other = *(void **)(p + arg0 * 4 + 0x18);
-    if (arg2 == 0) {
-        (*(void (**)(void *))(obj + 4))(obj);
+/* Clear a battle text slot, optionally render its message, and upload changed tiles. */
+void func_0209491c(s32 slotIndex, u32 messageId, s32 showMessage) {
+    u8 *textResources = data_02160110;
+    u8 *surface = *(u8 **)(textResources + slotIndex * 4 + BATTLE_TEXT_SURFACES);
+    void *textAsset = *(void **)(textResources + slotIndex * 4 + BATTLE_TEXT_ASSETS);
+    if (showMessage == 0) {
+        (*(void (**)(void *))(surface + 4))(surface);
         return;
     }
-    (*(void (**)(void *))(obj + 4))(obj);
-    func_0203bc34(other, obj, arg1, 0, 1, 0);
-    func_020a8ab8(obj);
+    (*(void (**)(void *))(surface + 4))(surface);
+    func_0203bc34(textAsset, surface, messageId, 0, 1, 0);
+    func_020a8ab8(surface);
 }
 
 void func_02094990(s32 arg0, s32 arg1) {
