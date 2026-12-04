@@ -373,15 +373,16 @@ extern void *func_02115be8(void *, void *, s32);
 extern u8 *func_02115174(void *);
 extern void *func_0211519c(void *, void *, void *, void *);
 extern void func_02006da8(void *, void *);
-void *func_02115b10(void *arg0, void *arg1, s32 arg2) {
-    void *r4 = func_02115264(arg0);
-    if (r4 == NULL) {
-        r4 = func_02115994(arg0, func_02115d90, arg2 != 0 ? func_02114f70() : NULL, arg0, arg1);
-        if (arg2 != 0 && r4 != NULL) {
-            func_0211528c(arg0, r4);
+/* Reuse or load a sound bank file, installing bank cleanup and optionally caching the data. */
+void *func_02115b10(void *fileID, void *heap, s32 cacheFile) {
+    void *fileData = func_02115264(fileID);
+    if (fileData == NULL) {
+        fileData = func_02115994(fileID, func_02115d90, cacheFile != 0 ? func_02114f70() : NULL, fileID, heap);
+        if (cacheFile != 0 && fileData != NULL) {
+            func_0211528c(fileID, fileData);
         }
     }
-    return r4;
+    return fileData;
 }
 
 extern void func_02115dc0(void *, s32, s32, s32);
