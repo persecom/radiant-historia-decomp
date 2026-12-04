@@ -330,38 +330,39 @@ s32 func_020054a4(void) {
     return func_02005398(&data_0215cd78);
 }
 
-s32 func_020054cc(u16 *arg0) {
-    u32 val = *arg0;
-    *arg0 = 0;
-    if (val & 0x1) {
-        *(volatile u8 *)0x04000240 = 0;
+s32 func_020054cc(u16 *allocation) {
+    /* Disable and unlock each VRAM bank in this allocation, then clear its mask. */
+    u32 bankMask = *allocation;
+    *allocation = 0;
+    if (bankMask & VRAM_BANK_A) {
+        *(volatile u8 *)VRAM_CONTROL_A = 0;
     }
-    if (val & 0x2) {
-        *(volatile u8 *)0x04000241 = 0;
+    if (bankMask & VRAM_BANK_B) {
+        *(volatile u8 *)VRAM_CONTROL_B = 0;
     }
-    if (val & 0x4) {
-        *(volatile u8 *)0x04000242 = 0;
+    if (bankMask & VRAM_BANK_C) {
+        *(volatile u8 *)VRAM_CONTROL_C = 0;
     }
-    if (val & 0x8) {
-        *(volatile u8 *)0x04000243 = 0;
+    if (bankMask & VRAM_BANK_D) {
+        *(volatile u8 *)VRAM_CONTROL_D = 0;
     }
-    if (val & 0x10) {
-        *(volatile u8 *)0x04000244 = 0;
+    if (bankMask & VRAM_BANK_E) {
+        *(volatile u8 *)VRAM_CONTROL_E = 0;
     }
-    if (val & 0x20) {
-        *(volatile u8 *)0x04000245 = 0;
+    if (bankMask & VRAM_BANK_F) {
+        *(volatile u8 *)VRAM_CONTROL_F = 0;
     }
-    if (val & 0x40) {
-        *(volatile u8 *)0x04000246 = 0;
+    if (bankMask & VRAM_BANK_G) {
+        *(volatile u8 *)VRAM_CONTROL_G = 0;
     }
-    if (val & 0x80) {
-        *(volatile u8 *)0x04000248 = 0;
+    if (bankMask & VRAM_BANK_H) {
+        *(volatile u8 *)VRAM_CONTROL_H = 0;
     }
-    if (val & 0x100) {
-        *(volatile u8 *)0x04000249 = 0;
+    if (bankMask & VRAM_BANK_I) {
+        *(volatile u8 *)VRAM_CONTROL_I = 0;
     }
-    func_02008390((u16)val, data_0215cd22);
-    return val;
+    func_02008390((u16)bankMask, data_0215cd22);
+    return bankMask;
 }
 
 u32 func_0200558c(void) {
