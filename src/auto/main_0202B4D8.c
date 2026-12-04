@@ -158,18 +158,22 @@ void func_0202b754(void) {
 
 extern s32 func_020329a0(void);
 extern u8 *func_02032254(u16);
+/* Reevaluate enemy action scripts in follow-up mode, then restore normal script mode. */
 void func_0202b864(void) {
-u16 i;s32 count;
-if(data_02160a6c==0)return;
-*(u16 *)data_02160080 &= 0xfffe;
-*(u16 *)data_02160080 |= 4;
-count=func_020329a0();
-for(i=0;i<count;i++){
-u8 *node=func_02032254(i);u8 *p=*(u8 **)node;
-if(**(u8 **)(p+0x118)==1)func_02027004(p,node);
-}
-*(u16 *)data_02160080 &= 0xfffb;
-*(u16 *)data_02160080 |= 1;
+    u16 actionIndex;
+    s32 actionCount;
+    if (data_02160a6c == 0) return;
+    *(u16 *)data_02160080 &= 0xfffe;
+    *(u16 *)data_02160080 |= 4;
+    actionCount = func_020329a0();
+    for (actionIndex = 0; actionIndex < actionCount; actionIndex++) {
+        u8 *actionNode = func_02032254(actionIndex);
+        u8 *actor = *(u8 **)actionNode;
+        if (**(u8 **)(actor + BATTLE_ACTOR_UNIT) == 1)
+            func_02027004(actor, actionNode);
+    }
+    *(u16 *)data_02160080 &= 0xfffb;
+    *(u16 *)data_02160080 |= 1;
 }
 
 void func_0202b928(void) {
