@@ -143,21 +143,22 @@ void func_020ba8c4(u8 *row, u32 value) {
     func_020c738c(valueWidget, !valueVisible, UI_WIDGET_FLAG_BIT0);
 }
 
-void func_020ba948(u8 *arg0) {
-    u8 *p = *(u8 **)(arg0 + 0x48);
-    u8 *r6 = p + 0x30;
-    s32 r7 = 0;
-    u8 *r4;
-    u8 *obj;
-    func_0211137c(arg0, p);
-    r4 = func_02111d7c(*(void **)(arg0 + 0x48), *(u16 *)(arg0 + 0x3a));
-    if (r4 != NULL && (*(u8 *)(r4 + 6) & 1)) {
-        r7 = 1;
+/* Refresh a list row's value style and display the selected entry's stored value. */
+void func_020ba948(u8 *row) {
+    u8 *list = *(u8 **)(row + UI_LIST_ROW_OWNER);
+    u8 *style = list + UI_LIST_OWNER_STYLE;
+    s32 disabledIndex = 0;
+    u8 *entry;
+    u8 *valueWidget;
+    func_0211137c(row, list);
+    entry = func_02111d7c(*(void **)(row + UI_LIST_ROW_OWNER), *(u16 *)(row + UI_LIST_ROW_ENTRY_ID));
+    if (entry != NULL && (*(u8 *)(entry + UI_LIST_ENTRY_FLAGS) & UI_LIST_ENTRY_DISABLED)) {
+        disabledIndex = 1;
     }
-    obj = ui_child_list_get(*(void **)(arg0 + 0x30), 4);
-    *(u16 *)(obj + 0x30) = (*(u16 *)(arg0 + 0x3c) != 0) ? *(u16 *)(r6 + r7 * 2 + 0x26) : *(u16 *)(r6 + r7 * 2 + 0x22);
-    if (r4 != NULL) {
-        func_020ba878(arg0, func_02022068(*(u16 *)(r4 + 2)));
+    valueWidget = ui_child_list_get(*(void **)(row + UI_LIST_ROW_CHILDREN), 4);
+    *(u16 *)(valueWidget + UI_LIST_VALUE_WIDGET_STYLE) = (*(u16 *)(row + UI_LIST_ROW_SELECTED) != 0) ? *(u16 *)(style + disabledIndex * 2 + UI_LIST_STYLE_SELECTED_VALUES) : *(u16 *)(style + disabledIndex * 2 + UI_LIST_STYLE_NORMAL_VALUES);
+    if (entry != NULL) {
+        func_020ba878(row, func_02022068(*(u16 *)(entry + UI_LIST_ENTRY_TEXT_ID)));
     }
 }
 
