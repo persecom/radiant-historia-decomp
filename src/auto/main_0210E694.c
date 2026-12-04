@@ -421,24 +421,25 @@ void func_0210eef8(u32 arg0) {
     (*(void (**)(u32))((u8 *)data_02162a54 + 8))(arg0);
 }
 
-u32 func_0210ef84(s32 arg0, s32 arg1, s32 arg2) {
-    u8 *p;
-    u32 ret;
+u32 func_0210ef84(s32 allocatorArg0, s32 allocatorArg1, s32 allocatorArg2) {
+    /* Reuse a named VRAM allocation by ordinal, or allocate and register a new one. */
+    u8 *allocation;
+    u32 allocationKey;
 
     if (data_02162b00[0] == '\0') {
-        return (*(u32 (**)(s32, s32, s32))((u8 *)data_02162a54 + 4))(arg0, arg1, arg2);
+        return (*(u32 (**)(s32, s32, s32))((u8 *)data_02162a54 + NAMED_VRAM_ALLOCATE_CALLBACK))(allocatorArg0, allocatorArg1, allocatorArg2);
     }
     data_02162a54[0]++;
-    p = func_0210ec9c(data_02162b00, *(volatile u16 *)&data_02162a54[0], 1);
-    if (p != NULL) {
-        *(u16 *)(p + 0x14) += 1;
-        return *(u32 *)(p + 8);
+    allocation = func_0210ec9c(data_02162b00, *(volatile u16 *)&data_02162a54[0], NAMED_VRAM_KIND_ONE);
+    if (allocation != NULL) {
+        *(u16 *)(allocation + NAMED_VRAM_REFERENCES) += 1;
+        return *(u32 *)(allocation + NAMED_VRAM_ALLOCATION_KEY);
     }
-    ret = (*(u32 (**)(s32, s32, s32))((u8 *)data_02162a54 + 4))(arg0, arg1, arg2);
-    if (ret != 0) {
-        func_0210edac(ret, 1);
+    allocationKey = (*(u32 (**)(s32, s32, s32))((u8 *)data_02162a54 + NAMED_VRAM_ALLOCATE_CALLBACK))(allocatorArg0, allocatorArg1, allocatorArg2);
+    if (allocationKey != 0) {
+        func_0210edac(allocationKey, NAMED_VRAM_KIND_ONE);
     }
-    return ret;
+    return allocationKey;
 }
 
 void func_0210f024(u32 arg0) {
