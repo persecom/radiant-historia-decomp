@@ -2,6 +2,17 @@
  * in new headers next to it. */
 #ifndef COMMON_H
 #define COMMON_H
+/* Battle queue storage and offsets of embedded intrusive-list links. */
+enum BattleQueueInitLayout {
+    BATTLE_QUEUE_STATE_SIZE = 0x84,
+    BATTLE_QUEUE_ACTION_LIST = 8, BATTLE_QUEUE_SECONDARY_LIST = 0x14,
+    BATTLE_QUEUE_LIST_24 = 0x24, BATTLE_QUEUE_LIST_30 = 0x30,
+    BATTLE_QUEUE_LIST_3C = 0x3c, BATTLE_QUEUE_GROUP_LIST = 0x48,
+    BATTLE_QUEUE_LIST_54 = 0x54, BATTLE_QUEUE_LIST_60 = 0x60,
+    BATTLE_QUEUE_LIST_6C = 0x6c,
+    BATTLE_QUEUE_ACTION_LINK = 0x18, BATTLE_QUEUE_SECONDARY_LINK = 0x20,
+    BATTLE_QUEUE_LINK_10 = 0x10, BATTLE_QUEUE_LINK_08 = 8
+};
 /* Initial party selection uses one-based character indices; zero means an empty slot. */
 enum DebugPartySetupLayout {
     DEBUG_PARTY_PATH_BYTES = 0x30, DEBUG_PARTY_SLOT_COUNT = 3,
