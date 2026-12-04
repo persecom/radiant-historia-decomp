@@ -433,25 +433,26 @@ p=*(u8 **)(p+0x38);
 }
 }
 
-void func_020a72b8(u8 **arg) {
-Unk_020a7194 buf=data_021435b8;
-u8 *p;
+/* Draw each textured quad with its position offsets and fixed-point scale. */
+void func_020a72b8(u8 **list) {
+Unk_020a7194 quad=data_021435b8;
+u8 *entry;
 *(volatile u32 *)0x040004a4=0x1f0080;
 *(volatile u32 *)0x04000480=0x7fff;
-p=*arg;
-while(p){
-s32 dy=0, id=*(u16 *)(p+0x20);
-if(*(u16 *)(p+0x30)&2){dy=1;id++;}
-if(*(u16 *)(p+0x30)&1)func_020a3c54(id);else func_020a3bbc(id);
-buf.data[1]=*(s16 *)(p+0x28);buf.data[2]=*(s16 *)(p+0x2a);buf.data[3]=*(s16 *)(p+0x2c);buf.data[4]=*(s16 *)(p+0x2e);
-buf.data[5]=*(s32 *)p+*(s32 *)(p+0xc);
-buf.data[6]=dy+(*(s32 *)(p+4)+*(s32 *)(p+0x10));
-buf.data[7]=*(s32 *)(p+8)+*(s32 *)(p+0x14);
-{ s32 h=(*(s16 *)(p+0x2e)* *(s32 *)(p+0x1c))>>12;
-s32 w=(*(s16 *)(p+0x2c)* *(s32 *)(p+0x18))>>12;
-buf.data[8]=w;buf.data[9]=h; }
-func_021098ac(&buf);
-p=*(u8 **)(p+0x38);
+entry=*list;
+while(entry){
+s32 yAdjustment=0, textureId=*(u16 *)(entry+0x20);
+if(*(u16 *)(entry+0x30)&2){yAdjustment=1;textureId++;}
+if(*(u16 *)(entry+0x30)&1)func_020a3c54(textureId);else func_020a3bbc(textureId);
+quad.data[UI_QUAD_SOURCE_X]=*(s16 *)(entry+0x28);quad.data[UI_QUAD_SOURCE_Y]=*(s16 *)(entry+0x2a);quad.data[UI_QUAD_WIDTH]=*(s16 *)(entry+0x2c);quad.data[UI_QUAD_HEIGHT]=*(s16 *)(entry+0x2e);
+quad.data[UI_QUAD_X]=*(s32 *)entry+*(s32 *)(entry+0xc);
+quad.data[UI_QUAD_Y]=yAdjustment+(*(s32 *)(entry+4)+*(s32 *)(entry+0x10));
+quad.data[UI_QUAD_Z]=*(s32 *)(entry+8)+*(s32 *)(entry+0x14);
+{ s32 scaledHeight=(*(s16 *)(entry+0x2e)* *(s32 *)(entry+0x1c))>>12;
+s32 scaledWidth=(*(s16 *)(entry+0x2c)* *(s32 *)(entry+0x18))>>12;
+quad.data[UI_QUAD_TEXTURE_WIDTH]=scaledWidth;quad.data[UI_QUAD_TEXTURE_HEIGHT]=scaledHeight; }
+func_021098ac(&quad);
+entry=*(u8 **)(entry+0x38);
 }
 }
 
