@@ -36,20 +36,21 @@ extern void func_02005e80(char *, const char *, ...);
 extern u8 *data_02160a6c;
 extern char data_021460f0[];
 extern void func_02005e80(char *, const char *, ...);
-s16 func_02026f38(char *arg) {
-    u8 i;
-    s16 result;
-    u8 buf[32];
-    for (i = 0; i < 32; i++) buf[i] = 0;
-    result = 0;
-    func_02005e80((char *)buf, data_021460f0, arg);
-    for (i = result; i < 32; i++) {
-        s8 c = buf[i];
-        if (c >= '0' && c <= '9') {
-            result = (s16)(result * 10 + (c - '0'));
+/* Extract decimal digits from a battle AI token, ignoring all other characters. */
+s16 func_02026f38(char *token) {
+    u8 index;
+    s16 value;
+    u8 tokenCopy[BATTLE_BRAIN_TOKEN_BUFFER_SIZE];
+    for (index = 0; index < BATTLE_BRAIN_TOKEN_BUFFER_SIZE; index++) tokenCopy[index] = 0;
+    value = 0;
+    func_02005e80((char *)tokenCopy, data_021460f0, token);
+    for (index = value; index < BATTLE_BRAIN_TOKEN_BUFFER_SIZE; index++) {
+        s8 character = tokenCopy[index];
+        if (character >= '0' && character <= '9') {
+            value = (s16)(value * 10 + (character - '0'));
         }
     }
-    return result;
+    return value;
 }
 
 void func_02026fbc(void) {
