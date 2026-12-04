@@ -222,21 +222,22 @@ void func_020a7834(void) {
     func_020a7834();
 }
 
+/* Destroy all title marker sprites and list nodes, then release the cursor sprite. */
 void func_020a78f0(void) {
-    u8 *p = data_021600e4;
-    u8 *q = *(u8 **)(p + 0x148);
-    while (q != NULL) {
-        u8 *next = *(u8 **)(q + 8);
-        linked_list_remove(p + 0x148, q);
-        func_020c6d4c(*(u8 **)(q + 0));
-        if (q != NULL) {
-            func_0210c5dc(q);
+    u8 *titleState = data_021600e4;
+    u8 *marker = *(u8 **)(titleState + TITLE_MARKER_LIST);
+    while (marker != NULL) {
+        u8 *next = *(u8 **)(marker + TITLE_MARKER_NODE_NEXT);
+        linked_list_remove(titleState + TITLE_MARKER_LIST, marker);
+        func_020c6d4c(*(u8 **)(marker + TITLE_MARKER_NODE_SPRITE));
+        if (marker != NULL) {
+            func_0210c5dc(marker);
         }
-        q = next;
+        marker = next;
     }
-    if (*(void **)(p + 0x154) != NULL) {
-        func_020c6d4c(*(u8 **)(p + 0x154));
-        *(void **)(p + 0x154) = NULL;
+    if (*(void **)(titleState + TITLE_MARKER_SPRITE) != NULL) {
+        func_020c6d4c(*(u8 **)(titleState + TITLE_MARKER_SPRITE));
+        *(void **)(titleState + TITLE_MARKER_SPRITE) = NULL;
     }
 }
 
