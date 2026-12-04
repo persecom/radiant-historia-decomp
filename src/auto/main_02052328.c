@@ -249,35 +249,36 @@ u32 func_02052a88(u8 *arg0, s32 arg1) {
     return ret;
 }
 
-void func_02052abc(u8 *arg0) {
-    u8 *p;
-    if (arg0 == NULL || (p = *(u8 **)(arg0 + 0xd0)) == NULL) {
+/* Update shared field actor behavior, then dispatch the current AI mode. */
+void func_02052abc(u8 *actor) {
+    u8 *ai;
+    if (actor == NULL || (ai = *(u8 **)(actor + FIELD_ACTOR_AI)) == NULL) {
         return;
     }
-    if (*(u8 *)(p + 1) != 0) {
-        func_02053824(arg0);
+    if (*(u8 *)(ai + FIELD_AI_MODE) != 0) {
+        func_02053824(actor);
     }
-    switch (*(u8 *)(p + 1)) {
+    switch (*(u8 *)(ai + FIELD_AI_MODE)) {
         case 1:
-            func_02052d30(arg0);
+            func_02052d30(actor);
             break;
         case 2:
-            func_02053038(arg0);
+            func_02053038(actor);
             break;
         case 3:
-            func_0205317c(arg0);
+            func_0205317c(actor);
             break;
         case 4:
-            func_0205366c(arg0);
+            func_0205366c(actor);
             break;
         case 5:
-            func_02053d90(arg0);
+            func_02053d90(actor);
             break;
         case 7:
-            func_02053f6c(arg0);
+            func_02053f6c(actor);
             break;
         case 8:
-            func_02053f94(arg0);
+            func_02053f94(actor);
             break;
     }
 }
