@@ -97,26 +97,27 @@ void func_020ba118(void) {
     func_020b8d94(); func_020b90f0(); func_020b91a8(); func_020ba2d0();
 }
 
+/* Ease the list panel into place and return to the main menu once its text widget finishes. */
 void func_020ba214(void) {
-    u8 *p = data_021601ec;
-    u8 *obj;
-    s32 done;
+    u8 *menu = data_021601ec;
+    u8 *textWidget;
+    s32 finished;
     func_020b8dbc();
     func_020ba2d0();
-    *(s32 *)(p + 0x94) = (*(s32 *)(p + 0x94) * 50) / 100;
-    done = 0;
-    obj = ui_child_list_get(*(void **)(p + 0x4c), 3);
-    if (((s32 (*)(u8 *))(*(void **)(obj + 0x18)))(obj) == 0) {
-        if (func_020c73d8(obj) == 0) {
-            done = 1;
+    *(s32 *)(menu + UI_SLIDE_LIST_DISPLACEMENT) = (*(s32 *)(menu + UI_SLIDE_LIST_DISPLACEMENT) * 50) / 100;
+    finished = 0;
+    textWidget = ui_child_list_get(*(void **)(menu + UI_SLIDE_LIST_WIDGETS), 3);
+    if (((s32 (*)(u8 *))(*(void **)(textWidget + 0x18)))(textWidget) == 0) {
+        if (func_020c73d8(textWidget) == 0) {
+            finished = 1;
         }
     }
     if (data_021626a8 & 1) {
-        func_020c7090(ui_child_list_get(*(void **)(p + 0x4c), 3));
+        func_020c7090(ui_child_list_get(*(void **)(menu + UI_SLIDE_LIST_WIDGETS), 3));
     }
-    if (done != 0) {
-        *(s32 *)(p + 0x40) = 0;
-        p[0x44] = 1;
+    if (finished != 0) {
+        *(s32 *)(menu + ITEM_MENU_STATE) = 0;
+        menu[ITEM_MENU_MODE_READY] = 1;
         func_020b8aac();
         func_0210d27c(0xb);
     }
