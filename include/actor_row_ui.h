@@ -25,4 +25,19 @@ enum ActorRowLayout {
     ACTOR_ROW_TURN_DIGIT_TAG = 0x7c,
     ACTOR_ROW_TURN_OVERFLOW_TAG = 0x7d
 };
+/* Known fields in a battle turn-list entry; remaining fields are unidentified. */
+typedef struct ActorRowTurnEntry {
+    u32 actorAddress;
+    u8 unk_04[0x10];
+    void *row;
+    u32 unk_18;
+    struct ActorRowTurnEntry *next;
+} ActorRowTurnEntry;
+
+enum ActorRowMode {
+    ACTOR_ROW_MODE_DEFAULT = 0,
+    ACTOR_ROW_MODE_SIDE = 1,
+    ACTOR_ROW_MODE_SHIFTED = 3,
+    ACTOR_ROW_LIST_LIMIT = 10
+};
 #endif
