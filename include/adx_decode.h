@@ -17,4 +17,26 @@
 #define ADX_HEADER_SIGNATURE 0x8001
 #define ADX_WAVE_BITS_16 16
 
+/* Streaming decoder buffers and cumulative input-byte/output-sample counts. */
+typedef struct AdxStreamBuffers {
+    u32 head;
+    void *decoder;
+    void *inputBuffer;
+    void *outputBuffers[2];
+    s32 inputChunk[2];
+    s32 outputChunks[2][2];
+    s32 unk_2c, inputBytes, decodedSamples, unk_38, unk_3c;
+    s32 totalSamples, totalInputBytes;
+    u32 pad[4];
+    void (*callback)(void *, s32, s32, s32);
+    void *user;
+} AdxStreamBuffers;
+
+enum AdxStreamBufferOffset {
+    ADX_STREAM_INPUT_CHUNK = 0x14, ADX_STREAM_OUTPUT_CHUNKS = 0x1c,
+    ADX_STREAM_BUFFERED_SAMPLES = 0x2c, ADX_STREAM_INPUT_BYTES = 0x30,
+    ADX_STREAM_DECODED_SAMPLES = 0x34, ADX_STREAM_TOTAL_SAMPLES = 0x40,
+    ADX_STREAM_TOTAL_INPUT_BYTES = 0x44
+};
+
 #endif
