@@ -4,6 +4,11 @@
 /* Scrollable list fields and the visible row's selection identifier. */
 enum UiListSelectionOffset {
     UI_LIST_VISIBLE_ROWS = 0x34,
+    UI_LIST_CHILDREN = 0x30, UI_LIST_ENTRIES = 0x38,
+    UI_LIST_INPUT_FLAGS = 0x72,
+    UI_LIST_DEFAULT_INPUT_FLAGS = 0x0b,
+    UI_LIST_SCROLL_WIDGET_TYPE = 0x14,
+    UI_LIST_CHILD_CONTAINER_BYTES = 8, UI_LIST_ENTRY_LINK_OFFSET = 0x0c,
     UI_LIST_POSITION_X = 0x44, UI_LIST_POSITION_Y = 0x46,
     UI_LIST_SCROLL_WIDGET = 0x6c,
     UI_LIST_CONFIRMED = 0x75,
