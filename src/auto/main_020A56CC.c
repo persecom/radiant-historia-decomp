@@ -342,57 +342,58 @@ extern void *func_020a6168(void);
 extern s32 func_02109444(void *);
 extern void func_021167f0(void *, void *);
 extern void func_021093b0(void *);
-void func_020a6184(void *arg0, s32 arg1) {
-    char buf[32];
-    void *fp;
-    u8 *entry;
-    u8 *node;
-    u16 i;
-    s32 last;
-    u16 count;
-    u16 id;
+/* Load world or TM map routes and their waypoint records from CSV into the destination list. */
+void func_020a6184(void *routes, s32 routeTable) {
+    char path[32];
+    void *csv;
+    u8 *route;
+    u8 *waypoint;
+    u16 pointIndex;
+    s32 lastPointIndex;
+    u16 pointCount;
+    u16 routeId;
 
-    if (arg1 == 0) {
-        func_02005e80(buf, data_0214ff00);
-    } else if (arg1 == 1) {
-        func_02005e80(buf, data_0214ff20);
+    if (routeTable == WORLD_ROUTE_TABLE_WORLD) {
+        func_02005e80(path, data_0214ff00);
+    } else if (routeTable == WORLD_ROUTE_TABLE_TM) {
+        func_02005e80(path, data_0214ff20);
     }
 
-    fp = func_021092d8(buf);
-    if (fp == NULL) {
+    csv = func_021092d8(path);
+    if (csv == NULL) {
         return;
     }
 
     do {
-        id = func_02092994(fp, 0);
-        if (id == 0) {
+        routeId = func_02092994(csv, 0);
+        if (routeId == 0) {
             break;
         }
-        entry = (u8 *)func_020a6138();
-        *(u16 *)(entry + 0) = id;
-        *(u32 *)(entry + 0x18) = 0;
-        count = func_02092994(fp, 0);
-        if (count != 0) {
-            last = count - 1;
-            i = 0;
+        route = (u8 *)func_020a6138();
+        *(u16 *)(route + WORLD_ROUTE_ID) = routeId;
+        *(u32 *)(route + WORLD_ROUTE_FIELD_18) = 0;
+        pointCount = func_02092994(csv, 0);
+        if (pointCount != 0) {
+            lastPointIndex = pointCount - 1;
+            pointIndex = 0;
             do {
-                node = (u8 *)func_020a6168();
-                func_02109444(fp);
-                *(u16 *)(node + 0) = func_02092994(fp, 0);
-                *(u16 *)(node + 6) = func_02092994(fp, 0);
-                *(u16 *)(node + 8) = func_02092994(fp, 0);
-                if (i == 0 || i == last) {
-                    *(u16 *)(node + 4) = func_02092994(fp, 0);
+                waypoint = (u8 *)func_020a6168();
+                func_02109444(csv);
+                *(u16 *)(waypoint + WORLD_ROUTE_POINT_ID) = func_02092994(csv, 0);
+                *(u16 *)(waypoint + WORLD_ROUTE_POINT_X) = func_02092994(csv, 0);
+                *(u16 *)(waypoint + WORLD_ROUTE_POINT_Y) = func_02092994(csv, 0);
+                if (pointIndex == 0 || pointIndex == lastPointIndex) {
+                    *(u16 *)(waypoint + WORLD_ROUTE_POINT_ENDPOINT_VALUE) = func_02092994(csv, 0);
                 }
-                func_021167f0(entry + 4, node);
-                i++;
-            } while (i < count);
+                func_021167f0(route + WORLD_ROUTE_POINTS, waypoint);
+                pointIndex++;
+            } while (pointIndex < pointCount);
         }
-        func_021167f0(arg0, entry);
-    } while (func_02109444(fp));
+        func_021167f0(routes, route);
+    } while (func_02109444(csv));
 
-    if (fp != NULL) {
-        func_021093b0(fp);
+    if (csv != NULL) {
+        func_021093b0(csv);
     }
 }
 
