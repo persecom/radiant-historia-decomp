@@ -128,7 +128,8 @@ enum ScopedHeapLayout {
 /* Common list records loaded from prm/list CSV tables; unknown column meanings retain offsets. */
 enum ListItemRecordLayout {
     LIST_ITEM_RECORD_SIZE = 0x2c, LIST_ITEM_ID = 0,
-    LIST_ITEM_FIELD_04 = 4, LIST_ITEM_FLAGS = 8, LIST_ITEM_FIELD_10 = 0x10
+    LIST_ITEM_FIELD_04 = 4, LIST_ITEM_FLAGS = 8, LIST_ITEM_FIELD_10 = 0x10,
+    LIST_ITEM_VALUABLES_LIST = 0x30, LIST_ITEM_FLAG_COLUMN_BOOLEAN = 1
 };
 /* AFS archive directory words are big-endian; StartMemIdx uses a memory-backed SJ. */
 enum AdxMemoryArchiveLayout {
