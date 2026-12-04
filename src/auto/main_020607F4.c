@@ -496,42 +496,47 @@ func_020d4eb8(p);
 
 /* Apply the queued hit at its animation event, preserve the target's last HP, and finish recovery. */
 void func_02061628(u8 *actor){
-u8 *target;
+    u8 *target;
     u8 *actionContext=*(u8**)(actor+BATTLE_ACTOR_ACTION_CONTEXT);
     u8 *targetEntry=*(u8**)(actionContext+0x58);
     s32 animationEvents=func_0205bcb0(actor,(u16)*(u32*)(actionContext+0x34));
     if((animationEvents&1)&&*(s16*)(actionContext+0x1c)==0&&*(u16*)(actionContext+0x60)!=0){
-s32 one=1;
-    u8 *damageInfo;
-    void *trick;
-    *(s16*)(actionContext+0x1c)=one;
-    target=*(u8**)targetEntry;
-    trick=func_02064cb8(*(void**)(actor+BATTLE_ACTOR_TRICKS),11);
-    damageInfo=func_0210c594(0x1c,data_02155c3c);
-    *(u8**)damageInfo=target;
-    *(u16*)(damageInfo+4)|=0x10;
-    *(u16*)(data_02160a74+0x1e0)|=(u16)(one<<*(u16*)(target+BATTLE_ACTOR_ID_OFFSET));
-    func_020a5ce4(*(void**)(data_02160a74+0x78));
-    func_0210d27c(0x6b);
-    *(u32*)(damageInfo+8)=*(u32*)(targetEntry+8);
-    func_020daa60(actor,target,trick,damageInfo,6);
-    func_020da8c0(target,9);
-    if(damageInfo)func_0210c5dc(damageInfo);
-    {u8 *targetUnit=*(u8**)(target+BATTLE_ACTOR_UNIT);if(*(s32*)(targetUnit+BATTLE_UNIT_HP)<=0)*(s32*)(targetUnit+BATTLE_UNIT_HP)=1;}
-*(u32*)(*(u8**)(target+BATTLE_ACTOR_ACTION_CONTEXT)+0x24)=0x38e;
-    (*(s8*)(*(u8**)(target+BATTLE_ACTOR_ACTION_CONTEXT)+0xac))--;
-    func_020d4e90(actor,targetEntry);
+        s32 one=1;
+        u8 *damageInfo;
+        void *trick;
+        *(s16*)(actionContext+0x1c)=one;
+        target=*(u8**)targetEntry;
+        trick=func_02064cb8(*(void**)(actor+BATTLE_ACTOR_TRICKS),11);
+        damageInfo=func_0210c594(0x1c,data_02155c3c);
+        *(u8**)damageInfo=target;
+        *(u16*)(damageInfo+4)|=0x10;
+        *(u16*)(data_02160a74+0x1e0)|=(u16)(one<<*(u16*)(target+BATTLE_ACTOR_ID_OFFSET));
+        func_020a5ce4(*(void**)(data_02160a74+0x78));
+        func_0210d27c(0x6b);
+        *(u32*)(damageInfo+8)=*(u32*)(targetEntry+8);
+        func_020daa60(actor,target,trick,damageInfo,6);
+        func_020da8c0(target,9);
+        if(damageInfo)func_0210c5dc(damageInfo);
+        {
+            u8 *targetUnit=*(u8**)(target+BATTLE_ACTOR_UNIT);
+            if(*(s32*)(targetUnit+BATTLE_UNIT_HP)<=0)*(s32*)(targetUnit+BATTLE_UNIT_HP)=1;
+        }
+        *(u32*)(*(u8**)(target+BATTLE_ACTOR_ACTION_CONTEXT)+0x24)=0x38e;
+        (*(s8*)(*(u8**)(target+BATTLE_ACTOR_ACTION_CONTEXT)+0xac))--;
+        func_020d4e90(actor,targetEntry);
     }
-if(animationEvents&2){
-s32 zero=0;
-    func_020b52f4(zero);
-    func_020a5ce4(*(void**)(data_02160a74+0x94));
-    actor_set_anim_state(actor,zero,zero);
-    if(*(u32*)(actor+0x1c0)==1){
-u32 savedX=*(u32*)(actor+0xec),savedZ=*(u32*)(actor+0xf4);
-    *(u32*)(actor+0x1c0)=zero;*(u32*)(actor+8)=savedZ;*(u32*)actor=savedX;
-    }
-*(u32*)(actionContext+BATTLE_ACTION_NEXT_STATE)=0;
+    if(animationEvents&2){
+        s32 zero=0;
+        func_020b52f4(zero);
+        func_020a5ce4(*(void**)(data_02160a74+0x94));
+        actor_set_anim_state(actor,zero,zero);
+        if(*(u32*)(actor+0x1c0)==1){
+            u32 savedX=*(u32*)(actor+0xec),savedZ=*(u32*)(actor+0xf4);
+            *(u32*)(actor+0x1c0)=zero;
+            *(u32*)(actor+8)=savedZ;
+            *(u32*)actor=savedX;
+        }
+        *(u32*)(actionContext+BATTLE_ACTION_NEXT_STATE)=0;
     }
 }
 
