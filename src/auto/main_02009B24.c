@@ -90,22 +90,23 @@ s32 func_02009b24(u32 flags) {
     return 1;
 }
 
-void func_02009cc0(u32 arg0) {
-    if (func_02009d58(arg0)) {
+/* Reclaim completed sound commands and wait until the requested command tag has finished. */
+void func_02009cc0(u32 commandTag) {
+    if (func_02009d58(commandTag)) {
         return;
     }
     while (func_02009964(0) != 0) {
     }
-    if (func_02009d58(arg0)) {
+    if (func_02009d58(commandTag)) {
         return;
     }
     func_02009ec4();
-    if (func_02009d58(arg0)) {
+    if (func_02009d58(commandTag)) {
         return;
     }
     do {
-        func_02009964(1);
-    } while (!func_02009d58(arg0));
+        func_02009964(SOUND_COMMAND_WAIT);
+    } while (!func_02009d58(commandTag));
 }
 
 u32 func_02009d2c(void) {
