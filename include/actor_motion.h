@@ -2,6 +2,12 @@
 #define ACTOR_MOTION_H
 #include "common.h"
 
+/* Battle camera focus is the actor centroid raised by 8 world units. */
+enum BattleActorCentroidLayout {
+    BATTLE_CENTROID_FOCUS_X = 0x1e8, BATTLE_CENTROID_FOCUS_Y = 0x1ec,
+    BATTLE_CENTROID_FOCUS_Z = 0x1f0, BATTLE_CENTROID_HEIGHT_BIAS = 0x8000
+};
+
 /* Actor positions and movement deltas use 20.12 fixed-point coordinates. */
 typedef struct ActorMotionVec3 {
     s32 x, y, z;
