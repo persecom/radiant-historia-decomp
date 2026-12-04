@@ -297,14 +297,15 @@ s32 func_0212b354(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s16 a6, s16 a7
     return func_0212abac(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10);
 }
 
-void func_0212b3f8(s32 a,s32 b,s16 *out1,s16 *out2){
-f64 root=func_02020058(2.0);
-f64 trig=func_0201dea0(func_0201f800(func_02020888(func_020201f4(6.2831855f,func_0201f884(a)),func_0201f884(b))));
-f32 x=func_02020604(func_0201f114(root),func_0201f114(trig));
-f32 y=func_02020604(func_0201f114(func_02020058(2.0)),1.0f);
-f32 value=func_02020888(func_02020604(x,func_0201f114(func_02020058(func_0201f800(func_020201f4(func_020203d4(x,y),func_02020604(x,y)))))),y);
-*out1=func_0201ff0c(func_020201f4(4096.0f,func_020201f4(2.0f,value)));
-*out2=func_0201ff0c(func_020201f4(4096.0f,func_020201f4(func_02020604(0.0f,value),value)));
+/* Calculate the two Q12 ADX prediction coefficients from cutoff and sample rate. */
+void func_0212b3f8(s32 cutoffFrequency, s32 sampleRate, s16 *coefficient1, s16 *coefficient2) {
+    f64 sqrtTwo = func_02020058(2.0);
+    f64 cutoffCosine = func_0201dea0(func_0201f800(func_02020888(func_020201f4(ADX_TWO_PI, func_0201f884(cutoffFrequency)), func_0201f884(sampleRate))));
+    f32 numeratorBase = func_02020604(func_0201f114(sqrtTwo), func_0201f114(cutoffCosine));
+    f32 denominator = func_02020604(func_0201f114(func_02020058(2.0)), 1.0f);
+    f32 pole = func_02020888(func_02020604(numeratorBase, func_0201f114(func_02020058(func_0201f800(func_020201f4(func_020203d4(numeratorBase, denominator), func_02020604(numeratorBase, denominator)))))), denominator);
+    *coefficient1 = func_0201ff0c(func_020201f4(ADX_PREDICTOR_SCALE, func_020201f4(2.0f, pole)));
+    *coefficient2 = func_0201ff0c(func_020201f4(ADX_PREDICTOR_SCALE, func_020201f4(func_02020604(0.0f, pole), pole)));
 }
 
 s32 func_0212b550(u8 *arg0, s32 arg1, u16 *arg2) {
