@@ -139,10 +139,11 @@ s32 func_020a2754(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
   return !(!ret);
 }
 
-s32 func_020a27a8(s32 arg0) {
-    switch (arg0) {
+/* Map a menu entry type to its field-opening transition variant. */
+s32 func_020a27a8(s32 entryType) {
+    switch (entryType) {
     case 1:
-        return 0;
+        return MENU_ENTRY_OPENING_DEFAULT;
     case 2:
     case 3:
     case 4:
@@ -150,7 +151,7 @@ s32 func_020a27a8(s32 arg0) {
     case 6:
     case 7:
     case 8:
-        return 1;
+        return MENU_ENTRY_OPENING_VARIANT_1;
     case 9:
     case 10:
     case 11:
@@ -158,9 +159,9 @@ s32 func_020a27a8(s32 arg0) {
     case 13:
     case 14:
     case 15:
-        return 2;
+        return MENU_ENTRY_OPENING_VARIANT_2;
     default:
-        return 0;
+        return MENU_ENTRY_OPENING_DEFAULT;
     }
 }
 
