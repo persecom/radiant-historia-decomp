@@ -1714,7 +1714,10 @@ enum RnaStreamLayout {
     RNA_SOURCE_COUNT = 3, RNA_CHANNEL_COUNT = 2,
     RNA_SOURCES = 0x10, RNA_VOLUME = 0x18,
     RNA_CHANNELS = 0x20, RNA_SOUND_STREAM = 0x34,
-    RNA_FILTER_LENGTH = 0x98, RNA_FILTER_BUFFER = 0x9c
+    RNA_FILTER_LENGTH = 0x98, RNA_FILTER_BUFFER = 0x9c,
+    RNA_POOL_CHANNEL_COUNT = 0x2bc, RNA_POOL_CHANNEL_IDS = 0x2c0,
+    RNA_POOL_CHANNEL_USED = 0x2c8, RNA_CHANNEL_ID = 2,
+    RNA_CHANNEL_OWNER = 0x30
 };
 
 /* The low bit records whether any save slot has a valid record header. */
