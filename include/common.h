@@ -4392,6 +4392,15 @@ enum TexturePatternAnimationLayout {
     TEXTURE_PATTERN_NO_PALETTE = 0xff
 };
 
+/* Battle grid cells own a list of occupants and a fixed-point world position. */
+enum BattleGridCellLayout {
+    BATTLE_GRID_CELL_BYTES = 0x3c, BATTLE_GRID_CELL_INDEX = 0,
+    BATTLE_GRID_CELL_COLUMN = 1, BATTLE_GRID_CELL_X = 4,
+    BATTLE_GRID_CELL_Y = 8, BATTLE_GRID_CELL_Z = 12,
+    BATTLE_GRID_CELL_OCCUPANTS = 0x10, BATTLE_GRID_CELL_LIST_LINK = 8,
+    BATTLE_GRID_CELL_HEIGHT = 0x20000
+};
+
 enum FieldCameraInitialSettings {
     FIELD_CAMERA_TASK_SIZE = 0x50,
     FIELD_CAMERA_DEFAULT_DISTANCE = 0x226000,
