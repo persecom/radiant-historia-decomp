@@ -1,5 +1,6 @@
 /* 54 functions from 0x02116350 to 0x02117304 (main), found by ds-decomp. */
 #include "common.h"
+#include "heap_header.h"
 
 extern void func_02116ad8();
 typedef struct {
@@ -193,33 +194,20 @@ void *func_02116a34(void *memBlock) {
     return heap;
 }
 
-void func_02116a5c(void *heap, u32 signature, void *start, void *end, u16 opt) {
-    typedef struct {
-        u32 signature;
-        u8 pad04[0x8];
-        u8 list[0xc];
-        void *start;
-        void *end;
-        union {
-            u32 val;
-            struct {
-                u32 opt : 8;
-                u32 pad : 24;
-            } fields;
-        } attr;
-    } HeapHead;
-    HeapHead *h = (HeapHead *)heap;
-    h->signature = signature;
-    h->start = start;
-    h->end = end;
-    h->attr.val = 0;
-    h->attr.fields.opt = opt;
-    func_021167ac(&h->list, 4);
+void func_02116a5c(void *heap, u32 signature, void *start, void *end, u16 options) {
+    /* Initialize a heap header and register it under its containing heap or the root list. */
+    HeapHeader *header = (HeapHeader *)heap;
+    header->signature = signature;
+    header->start = start;
+    header->end = end;
+    header->attributes.value = 0;
+    header->attributes.fields.options = options;
+    func_021167ac(&header->childHeaps, HEAP_HIERARCHY_LINK_OFFSET);
     if (data_0216e21c == 0) {
-        func_021167ac(data_0216e220, 4);
+        func_021167ac(data_0216e220, HEAP_HIERARCHY_LINK_OFFSET);
         data_0216e21c = 1;
     }
-    func_021167f0(func_02116a34(h), h);
+    func_021167f0(func_02116a34(header), header);
 }
 
 void func_02116ad8(void *heap) {
