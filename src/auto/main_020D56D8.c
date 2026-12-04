@@ -1,5 +1,6 @@
 /* 10 functions from 0x020D56D8 to 0x020D655C (main), found by ds-decomp. */
 #include "common.h"
+#include "battle_ui_text_panel.h"
 extern u8 *data_02160244;
 extern void *func_020c17bc(void *,u16,u16,u8,s16);
 extern void func_0206e7a0(u8,void *,void *,u16);
@@ -255,19 +256,20 @@ void func_020d612c(s32 showPrompt, s32 messageId) {
     func_020e24bc(promptPanel, zero, 7, messageId, one);
 }
 
-void func_020d61b8(s32 arg0, s32 arg1) {
+/* Clear search help, then optionally display the requested centered help message. */
+void func_020d61b8(s32 showHelp, s32 messageId) {
     s32 zero = 0;
-    s32 one = 1;
-    void *p = *(void **)(data_02160a74 + 0x94);
-    func_020a5ce4(p);
-    func_020a9544(*(void **)p);
-    *(u32 *)p = zero;
-    if (arg0 != 1) {
+    s32 centered = 1;
+    void *panel = *(void **)(data_02160a74 + BATTLE_TEXT_SEARCH_HELP_PANEL);
+    func_020a5ce4(panel);
+    func_020a9544(*(void **)panel);
+    *(u32 *)panel = zero;
+    if (showHelp != 1) {
         return;
     }
-    battle_ui_setup_panel(p, 0xe);
-    func_020a8810(*(void **)((u8 *)p + 4), 0x10);
-    func_020e24bc(p, zero, 0x4a, arg1, one);
+    battle_ui_setup_panel(panel, 0xe);
+    func_020a8810(*(void **)((u8 *)panel + BATTLE_TEXT_PANEL_WINDOW), 0x10);
+    func_020e24bc(panel, zero, 0x4a, messageId, centered);
 }
 
 void func_020d622c(void) {
