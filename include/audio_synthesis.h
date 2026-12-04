@@ -25,4 +25,17 @@ enum AhxPlaybackLayout {
     AHX_PLAYBACK_IDLE = 0, AHX_PLAYBACK_START = 1, AHX_PLAYBACK_RUNNING = 2
 };
 
+/* Synthesis workspace: two channel cursors followed by 1024-sample rings. */
+enum AudioSynthesisWorkspaceLayout {
+    AUDIO_SYNTHESIS_CURSOR = 4,
+    AUDIO_SYNTHESIS_TRANSFORM_TABLE = 0xc,
+    AUDIO_SYNTHESIS_WINDOW_TABLE = 0x10,
+    AUDIO_SYNTHESIS_RING = 0x14,
+    AUDIO_SYNTHESIS_RING_BYTE_SHIFT = 11,
+    AUDIO_SYNTHESIS_BLOCK_SAMPLES = 64,
+    AUDIO_SYNTHESIS_RING_MASK = 0x3ff,
+    AUDIO_SYNTHESIS_PHASE_SHIFT = 6,
+    AUDIO_SYNTHESIS_ALIGNMENT_MASK = 0x1f
+};
+
 #endif
