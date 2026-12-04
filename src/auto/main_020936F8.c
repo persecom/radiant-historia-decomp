@@ -70,50 +70,51 @@ extern void *func_020f4ec4(void);
 extern s32 func_020f50bc(void *,void *,void *);
 extern void func_021167f0(void *,void *);
 
-void *func_020936f8(s32 id,u16 key,s32 x,s32 y,u8 mode,s32 flags,u16 tag) {
- u8 *ptr;
- u8 *node=0;
- ptr=func_02093624(id);
- void *res=func_020f4d40(*(void **)(ptr+0x30));
- if (!res) res=func_020f4c2c(*(void **)(ptr+0x30));
- if(data_02160110[0xcc]==1) {
-  *(s32 *)(ptr+0x1c)=1;
-  data_02160110[0xcc]=0;
- }
- node=func_020f4ec4();
- *(s32 *)(node+8)=x;
- *(s32 *)(node+0xc)=y;
- *(s32 *)(node+0x48)=tag;
- if(mode>4) mode=0;
- *(u16 *)(node+0x44)=mode;
- *(u16 *)(node+0x40)=*(s32 *)(ptr+8);
- *(u16 *)(node+0x42)=*(s32 *)(ptr+0xc);
- node[0x10]=ptr[0x34];
- if(!func_020f50bc(node,ptr+0x1c,res)) return 0;
- if(x>-64 && x<256 && y>-32 && y<192) func_020f5114(node,1);
- else func_020f5114(node,0);
- ptr=func_02093658(key);
- if(ptr) {
-  if(flags==2) *(u16 *)(ptr+4)=ptr[6];
-  ptr[0x14]|=flags;
-  ptr[6]++;
-  func_021167f0(ptr+0x20,node);
-  return ptr;
- }
- if(!ptr) {
-  ptr=func_02093278();
-  *(u16 *)(ptr+2)=id;
-  *(u16 *)(ptr)=key;
-  if(flags==2) {
-   *(u16 *)(ptr+0xc)=x;
-   *(u16 *)(ptr+0xe)=y;
-  }
-  ptr[0x14]|=flags;
-  ptr[6]++;
-  func_021167f0(ptr+0x20,node);
-  func_021167f0(data_02160110+0x90,ptr);
-  return ptr;
- }
- return 0;
+/* Create a display sprite and append it to the group identified by groupKey. */
+void *func_020936f8(s32 spriteId, u16 groupKey, s32 x, s32 y, u8 drawMode, s32 groupFlags, u16 tag) {
+    u8 *record;
+    u8 *sprite = 0;
+    record = func_02093624(spriteId);
+    void *resource = func_020f4d40(*(void **)(record + 0x30));
+    if (!resource) resource = func_020f4c2c(*(void **)(record + 0x30));
+    if (data_02160110[0xcc] == 1) {
+        *(s32 *)(record + 0x1c) = 1;
+        data_02160110[0xcc] = 0;
+    }
+    sprite = func_020f4ec4();
+    *(s32 *)(sprite + 8) = x;
+    *(s32 *)(sprite + 0xc) = y;
+    *(s32 *)(sprite + 0x48) = tag;
+    if (drawMode > 4) drawMode = 0;
+    *(u16 *)(sprite + 0x44) = drawMode;
+    *(u16 *)(sprite + 0x40) = *(s32 *)(record + 8);
+    *(u16 *)(sprite + 0x42) = *(s32 *)(record + 0xc);
+    sprite[0x10] = record[0x34];
+    if (!func_020f50bc(sprite, record + 0x1c, resource)) return 0;
+    if (x > -64 && x < 256 && y > -32 && y < 192) func_020f5114(sprite, 1);
+    else func_020f5114(sprite, 0);
+    record = func_02093658(groupKey);
+    if (record) {
+        if (groupFlags == 2) *(u16 *)(record + 4) = record[6];
+        record[0x14] |= groupFlags;
+        record[6]++;
+        func_021167f0(record + 0x20, sprite);
+        return record;
+    }
+    if (!record) {
+        record = func_02093278();
+        *(u16 *)(record + 2) = spriteId;
+        *(u16 *)(record) = groupKey;
+        if (groupFlags == 2) {
+            *(u16 *)(record + 0xc) = x;
+            *(u16 *)(record + 0xe) = y;
+        }
+        record[0x14] |= groupFlags;
+        record[6]++;
+        func_021167f0(record + 0x20, sprite);
+        func_021167f0(data_02160110 + 0x90, record);
+        return record;
+    }
+    return 0;
 }
 
