@@ -312,15 +312,16 @@ void func_020e9860(void) {
     }
 }
 
+/* Allocate fog state and build a 32-entry density ramp in packed words. */
 void func_020e9c90(void) {
-    u16 i;
-    data_02160a7c = (u8 *)func_0210c594(0x3c, data_02155c3c);
-    *(u32 *)(data_02160a7c + 0x14) = 0;
-    *(u16 *)(data_02160a7c + 0x18) = 0;
-    *(u8 *)(data_02160a7c + 0x1a) = 0;
-    for (i = 0; i < 8; i++) {
-        *(u32 *)(data_02160a7c + 0x1c + i * 4) =
-            (i * 16) | ((i * 16 + 4) << 8) | ((i * 16 + 8) << 16) | ((i * 16 + 12) << 24);
+    u16 densityWord;
+    data_02160a7c = (u8 *)func_0210c594(BATTLE_FOG_STATE_BYTES, data_02155c3c);
+    *(u32 *)(data_02160a7c + BATTLE_FOG_FLAGS) = 0;
+    *(u16 *)(data_02160a7c + BATTLE_FOG_RESET_VALUE) = 0;
+    *(u8 *)(data_02160a7c + BATTLE_FOG_TABLE_INDEX) = 0;
+    for (densityWord = 0; densityWord < BATTLE_FOG_DENSITY_WORDS; densityWord++) {
+        *(u32 *)(data_02160a7c + BATTLE_FOG_DENSITY_TABLE + densityWord * 4) =
+            (densityWord * 16) | ((densityWord * 16 + 4) << 8) | ((densityWord * 16 + 8) << 16) | ((densityWord * 16 + 12) << 24);
     }
 }
 
