@@ -98,19 +98,20 @@ u16 func_020e4ba8(void) {
     return 1;
 }
 
+/* Advance the target cursor pulse between zero and 31, reversing at each endpoint. */
 void func_020e4bc8(void) {
-    u8 *p = *(u8 **)((u8 *)data_02160a74[0] + 0xb8);
-    if (*(s16 *)(p + 0x12) == 0) {
-        *(s16 *)(p + 0x10) += 1;
-        if (*(s16 *)(p + 0x10) > 0x1f) {
-            *(s16 *)(p + 0x10) = 0x1f;
-            *(s16 *)(p + 0x12) = 1;
+    u8 *cursor = *(u8 **)((u8 *)data_02160a74[0] + BATTLE_TARGET_CURSOR);
+    if (*(s16 *)(cursor + BATTLE_TARGET_CURSOR_PULSE_DIRECTION) == 0) {
+        *(s16 *)(cursor + BATTLE_TARGET_CURSOR_PULSE) += 1;
+        if (*(s16 *)(cursor + BATTLE_TARGET_CURSOR_PULSE) > BATTLE_TARGET_CURSOR_PULSE_MAX) {
+            *(s16 *)(cursor + BATTLE_TARGET_CURSOR_PULSE) = BATTLE_TARGET_CURSOR_PULSE_MAX;
+            *(s16 *)(cursor + BATTLE_TARGET_CURSOR_PULSE_DIRECTION) = 1;
         }
-    } else if (*(s16 *)(p + 0x12) == 1) {
-        *(s16 *)(p + 0x10) -= 1;
-        if (*(s16 *)(p + 0x10) < 0) {
-            *(s16 *)(p + 0x10) = 0;
-            *(s16 *)(p + 0x12) = 0;
+    } else if (*(s16 *)(cursor + BATTLE_TARGET_CURSOR_PULSE_DIRECTION) == 1) {
+        *(s16 *)(cursor + BATTLE_TARGET_CURSOR_PULSE) -= 1;
+        if (*(s16 *)(cursor + BATTLE_TARGET_CURSOR_PULSE) < 0) {
+            *(s16 *)(cursor + BATTLE_TARGET_CURSOR_PULSE) = 0;
+            *(s16 *)(cursor + BATTLE_TARGET_CURSOR_PULSE_DIRECTION) = 0;
         }
     }
 }
