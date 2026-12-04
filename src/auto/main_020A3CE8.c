@@ -244,22 +244,20 @@ void func_020a3d8c(u8 *arg0, u8 *arg1) {
     *(volatile u32 *)0x04000448 = 1;
 }
 
-void func_020a46cc(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6) {
-    typedef struct {
-        s16 f0, f1, f2, f3, f4, f5, f6, f7, f8, f9;
-    } Unk;
-    Unk sp;
-    sp = *(Unk *)data_021430cc;
-    sp.f1 = arg0;
-    sp.f2 = arg1;
-    sp.f3 = arg2;
-    sp.f4 = arg3;
-    sp.f5 = arg4;
-    sp.f6 = arg5;
-    sp.f7 = arg6;
-    sp.f8 = arg2;
-    sp.f9 = arg3;
-    func_021098ac(&sp);
+/* Draw a textured rectangle at the supplied screen position with its original dimensions. */
+void func_020a46cc(s16 textureX, s16 textureY, s16 width, s16 height, s16 x, s16 y, s16 z) {
+    BattleUiSpriteQuad quad;
+    quad = *(BattleUiSpriteQuad *)data_021430cc;
+    quad.textureX = textureX;
+    quad.textureY = textureY;
+    quad.textureWidth = width;
+    quad.textureHeight = height;
+    quad.x = x;
+    quad.y = y;
+    quad.z = z;
+    quad.width = width;
+    quad.height = height;
+    func_021098ac(&quad);
 }
 
 void func_020a473c(void) {
