@@ -225,27 +225,28 @@ void func_020a8a84(void *arg0) {
     func_02008e68(-1, (u8 *)*(void **)(p + 0x38) + 8, *(u32 *)((u8 *)*(void **)(p + 0x38) + 4));
 }
 
-void func_020a8ab8(u8 *p) {
- s32 base;
- s32 height;
- height=*(s32 *)(p+0x2c);
- base=*(s32 *)(p+0x24);
- u32 ctx[4];
- u32 n=0;
- s32 x,y;
- s32 shift=*(s32 *)(p+0x34);
- s32 width=*(s32 *)(p+0x28);
- func_0210fd24(ctx,0x23);
- for(y=0;y<height;y++) {
- for(x=0;x<width;x++,n++) {
- u32 word=n>>5, bit=n&31;
- if((*(u32 **)(p+0x38))[word+2]&(1<<bit)) {
- func_0210fd38(ctx,(base+x+(y<<shift))<<5,*(u8 **)(p+0x10)+(x<<5)+(y<<(*(s32 *)(p+0x30)+5)),32);
- (*(u32 **)(p+0x38))[word+2]&=~(1<<bit);
- }
- }
- }
- func_0210fd94(ctx);
+/* Upload dirty font tiles, coalescing adjacent transfers, then clear their dirty bits. */
+void func_020a8ab8(u8 *surface) {
+    s32 baseTile;
+    s32 rows;
+    rows = *(s32 *)(surface + FONT_TILED_ROWS);
+    baseTile = *(s32 *)(surface + FONT_TILED_DEST_BASE_TILE);
+    u32 transfer[FONT_TRANSFER_CONTEXT_WORDS];
+    u32 tileIndex = 0;
+    s32 column, row;
+    s32 destinationRowShift = *(s32 *)(surface + FONT_TILED_DEST_ROW_SHIFT);
+    s32 columns = *(s32 *)(surface + FONT_TILED_COLUMNS);
+    func_0210fd24(transfer, FONT_BG_TILE_TRANSFER_KIND);
+    for (row = 0; row < rows; row++) {
+        for (column = 0; column < columns; column++, tileIndex++) {
+            u32 word = tileIndex >> 5, bit = tileIndex & 31;
+            if ((*(u32 **)(surface + FONT_SURFACE_DIRTY_BITMAP))[word + FONT_DIRTY_BITMAP_HEADER_WORDS] & (1 << bit)) {
+                func_0210fd38(transfer, (baseTile + column + (row << destinationRowShift)) << FONT_TILE_BYTE_SHIFT, *(u8 **)(surface + FONT_SURFACE_PIXELS) + (column << FONT_TILE_BYTE_SHIFT) + (row << (*(s32 *)(surface + FONT_SURFACE_TILE_ROW_SHIFT) + FONT_TILE_BYTE_SHIFT)), FONT_TILE_BYTES);
+                (*(u32 **)(surface + FONT_SURFACE_DIRTY_BITMAP))[word + FONT_DIRTY_BITMAP_HEADER_WORDS] &= ~(1 << bit);
+            }
+        }
+    }
+    func_0210fd94(transfer);
 }
 
 #pragma push
