@@ -305,22 +305,23 @@ void func_02085240(void) {
     *(void **)(data_0216010c + 0x58) = func_020a94b8(data_021485a0);
 }
 
+/* Close menu page four, releasing its archive, portraits, page state and text. */
 void func_020852a0(void) {
-    G_020852a0 **g = (G_020852a0 **)&data_0216010c;
-    if ((*g)->field_58 != NULL && *(void **)(*g)->field_58 != NULL) {
-        func_020a9544((*g)->field_58);
-        (*g)->field_58 = NULL;
+    G_020852a0 **menuState = (G_020852a0 **)&data_0216010c;
+    if ((*menuState)->field_58 != NULL && *(void **)(*menuState)->field_58 != NULL) {
+        func_020a9544((*menuState)->field_58);
+        (*menuState)->field_58 = NULL;
     }
     func_02080d30();
-    g = (G_020852a0 **)&data_0216010c;
-    if ((*g)->field_44 != NULL) {
-        if ((*g)->field_44 != NULL) {
-            func_0210c5dc((*g)->field_44);
-            (*g)->field_44 = NULL;
+    menuState = (G_020852a0 **)&data_0216010c;
+    if ((*menuState)->field_44 != NULL) {
+        if ((*menuState)->field_44 != NULL) {
+            func_0210c5dc((*menuState)->field_44);
+            (*menuState)->field_44 = NULL;
         }
         ((G_020852a0 *)data_0216010c)->field_44 = NULL;
     }
-    *(u8 *)(data_0216010c + 0x3f) = 0;
+    *(u8 *)(data_0216010c + MAIN_MENU_PAGE) = 0;
     func_02089a98();
 }
 
