@@ -67,27 +67,28 @@ void func_0206e7a0(u8 effectId, void *attachmentPtr, void *spawnParamsPtr, u16 f
     }
 }
 
-void func_0206e8f0(u32 arg0, UnkVec12 *arg1, u8 arg2) {
-    u8 *p = func_020675e4(arg0, *(u16 *)(data_021600e8 + 0x50));
-    *(u8 *)(p + 0x20) = arg2;
-    if (arg2 == 2 || arg2 == 3) {
-        UnkVec12 *v = func_0210c594(0xc, data_02155c3c);
-        u32 x = arg1->x;
-        *(UnkVec12 **)(p + 0x4c) = v;
-        v->x = x;
+/* Spawn an effect using a copied position or a borrowed attachment. */
+void func_0206e8f0(u32 effectId, EffectPositionWords *attachment, u8 attachmentMode) {
+    u8 *effect = func_020675e4(effectId, *(u16 *)(data_021600e8 + FX_MANAGER_SPAWN_GROUP));
+    *(u8 *)(effect + FX_EFFECT_ATTACHMENT_KIND) = attachmentMode;
+    if (attachmentMode == EFFECT_ATTACH_POSITION_COPY || attachmentMode == 3) {
+        EffectPositionWords *positionCopy = func_0210c594(0xc, data_02155c3c);
+        u32 x = attachment->x;
+        *(EffectPositionWords **)(effect + FX_EFFECT_ATTACHMENT) = positionCopy;
+        positionCopy->x = x;
         {
-            u32 y = *(volatile u32 *)&arg1->y;
-            u32 z = arg1->z;
-            *(volatile u32 *)&v->y = y;
-            v->z = z;
+            u32 y = *(volatile u32 *)&attachment->y;
+            u32 z = attachment->z;
+            *(volatile u32 *)&positionCopy->y = y;
+            positionCopy->z = z;
         }
-        func_0206b3c0(p);
-    } else if (arg2 == 1 || arg2 == 4) {
-        *(UnkVec12 **)(p + 0x4c) = arg1;
-        func_0206b3c0(p);
+        func_0206b3c0(effect);
+    } else if (attachmentMode == EFFECT_ATTACH_REFERENCE || attachmentMode == EFFECT_ATTACH_REFERENCE_4) {
+        *(EffectPositionWords **)(effect + FX_EFFECT_ATTACHMENT) = attachment;
+        func_0206b3c0(effect);
     } else {
-        if (p != NULL) {
-            func_0210c5dc(p);
+        if (effect != NULL) {
+            func_0210c5dc(effect);
         }
     }
 }
