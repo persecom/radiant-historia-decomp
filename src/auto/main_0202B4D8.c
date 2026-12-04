@@ -209,24 +209,25 @@ void func_0202ba04(u32 arg0) {
     *(u16 *)data_02160080 |= 1;
 }
 
-void func_0202bab8(void) { void *file; u16 *p; u32 zero; u8 name[32]; p=func_0210c594(0x40,(void *)data_02155c3c); func_02005e80(name,data_021461ec); file=func_021092d8(name); zero=0;
-p[0]=func_02092994(file,zero);
-p[1]=func_02092994(file,zero);
-p[2]=func_02092994(file,zero);
-func_02109444(file);
-p[3]=func_02092994(file,zero);
-p[4]=func_02092994(file,zero);
-p[5]=func_02092994(file,zero);
-func_02109444(file);
-p[6]=func_02092994(file,zero);
-p[7]=func_02092994(file,zero);
-p[8]=func_02092994(file,zero);
-func_02109444(file);
-p[9]=func_02092994(file,zero);
-p[10]=func_02092994(file,zero);
-p[11]=func_02092994(file,zero);
-func_02109444(file);
-*(u16 *)(data_02160244+0x140)=func_02092994(file,zero); func_02109444(file); *(u16 *)(data_02160244+0x142)=func_02092994(file,zero); func_02109444(file); if(file) func_021093b0(file); *(void **)(data_02160244+0x13c)=p; }
+/* Load four triples and two scalar battle-grid parameters from _Grid.csv. */
+void func_0202bab8(void) { void *csv; u16 *gridParameters; u32 defaultValue; u8 path[32]; gridParameters=func_0210c594(0x40,(void *)data_02155c3c); func_02005e80(path,data_021461ec); csv=func_021092d8(path); defaultValue=0;
+gridParameters[0]=func_02092994(csv,defaultValue);
+gridParameters[1]=func_02092994(csv,defaultValue);
+gridParameters[2]=func_02092994(csv,defaultValue);
+func_02109444(csv);
+gridParameters[3]=func_02092994(csv,defaultValue);
+gridParameters[4]=func_02092994(csv,defaultValue);
+gridParameters[5]=func_02092994(csv,defaultValue);
+func_02109444(csv);
+gridParameters[6]=func_02092994(csv,defaultValue);
+gridParameters[7]=func_02092994(csv,defaultValue);
+gridParameters[8]=func_02092994(csv,defaultValue);
+func_02109444(csv);
+gridParameters[9]=func_02092994(csv,defaultValue);
+gridParameters[10]=func_02092994(csv,defaultValue);
+gridParameters[11]=func_02092994(csv,defaultValue);
+func_02109444(csv);
+*(u16 *)(data_02160244+0x140)=func_02092994(csv,defaultValue); func_02109444(csv); *(u16 *)(data_02160244+0x142)=func_02092994(csv,defaultValue); func_02109444(csv); if(csv) func_021093b0(csv); *(void **)(data_02160244+0x13c)=gridParameters; }
 
 u8 *func_0202bc44(s32 arg0) {
 u8 *p; s16 idx=arg0*2;
