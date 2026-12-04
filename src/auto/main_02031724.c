@@ -215,20 +215,21 @@ void *func_02031c24(u32 arg0) {
 void func_02031c60(void) {
 }
 
+/* Allocate the battle queue state once and initialize its intrusive lists. */
 void func_02031c64(void) {
     if (data_02160090 != NULL) {
         return;
     }
-    data_02160090 = func_0210c594(0x84, data_02155c3c);
-    func_021167ac((u8 *)data_02160090 + 8, 0x18);
-    func_021167ac((u8 *)data_02160090 + 0x14, 0x20);
-    func_021167ac((u8 *)data_02160090 + 0x24, 0x10);
-    func_021167ac((u8 *)data_02160090 + 0x30, 8);
-    func_021167ac((u8 *)data_02160090 + 0x3c, 8);
-    func_021167ac((u8 *)data_02160090 + 0x48, 0x20);
-    func_021167ac((u8 *)data_02160090 + 0x54, 0x20);
-    func_021167ac((u8 *)data_02160090 + 0x60, 8);
-    func_021167ac((u8 *)data_02160090 + 0x6c, 0x20);
+    data_02160090 = func_0210c594(BATTLE_QUEUE_STATE_SIZE, data_02155c3c);
+    func_021167ac((u8 *)data_02160090 + BATTLE_QUEUE_ACTION_LIST, BATTLE_QUEUE_ACTION_LINK);
+    func_021167ac((u8 *)data_02160090 + BATTLE_QUEUE_SECONDARY_LIST, BATTLE_QUEUE_SECONDARY_LINK);
+    func_021167ac((u8 *)data_02160090 + BATTLE_QUEUE_LIST_24, BATTLE_QUEUE_LINK_10);
+    func_021167ac((u8 *)data_02160090 + BATTLE_QUEUE_LIST_30, BATTLE_QUEUE_LINK_08);
+    func_021167ac((u8 *)data_02160090 + BATTLE_QUEUE_LIST_3C, BATTLE_QUEUE_LINK_08);
+    func_021167ac((u8 *)data_02160090 + BATTLE_QUEUE_GROUP_LIST, BATTLE_QUEUE_SECONDARY_LINK);
+    func_021167ac((u8 *)data_02160090 + BATTLE_QUEUE_LIST_54, BATTLE_QUEUE_SECONDARY_LINK);
+    func_021167ac((u8 *)data_02160090 + BATTLE_QUEUE_LIST_60, BATTLE_QUEUE_LINK_08);
+    func_021167ac((u8 *)data_02160090 + BATTLE_QUEUE_LIST_6C, BATTLE_QUEUE_SECONDARY_LINK);
 }
 
 void func_02031d2c(void) {
