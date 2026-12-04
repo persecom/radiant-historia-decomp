@@ -1,5 +1,6 @@
 /* 19 functions from 0x020EC12C to 0x020ED0BC (main), found by ds-decomp. */
 #include "common.h"
+#include "event_model_draw.h"
 
 extern void func_02108594(void *);
 extern void func_0210c5dc(void *);
