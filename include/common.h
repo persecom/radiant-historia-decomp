@@ -3,6 +3,9 @@
 #ifndef COMMON_H
 #define COMMON_H
 /* Callback polling chooses the highest-priority enabled entry. */
+enum UiChildGroupPosition {
+    UI_CHILD_GROUP_LIST = 0x30, UI_CHILD_GROUP_X = 0x34, UI_CHILD_GROUP_Y = 0x36
+};
 enum CallbackSelectionLayout {
     CALLBACK_SELECTION_FOUND = 0x2c, CALLBACK_SELECTION_DISABLED = 0x2d,
     CALLBACK_SELECTION_ENTRIES = 0x34, CALLBACK_SELECTION_BEST = 0x38,
