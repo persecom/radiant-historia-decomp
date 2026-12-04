@@ -444,24 +444,25 @@ u32 func_0210ef84(s32 allocatorArg0, s32 allocatorArg1, s32 allocatorArg2) {
     return allocationKey;
 }
 
-void func_0210f024(u32 arg0) {
-    u8 *p = func_0210ed58(arg0, 1);
-    if (p != NULL) {
+/* Release expired palette tracking and forward the key to the saved VRAM free hook. */
+void func_0210f024(u32 allocationKey) {
+    u8 *allocation = func_0210ed58(allocationKey, NAMED_VRAM_KIND_ONE);
+    if (allocation != NULL) {
         if (*(s32 *)((u8 *)data_02162a54 + 0x10) != 0) {
-            *(u16 *)(p + 0x14) -= 1;
+            *(u16 *)(allocation + NAMED_VRAM_REFERENCES) -= 1;
         }
-        if (*(u16 *)(p + 0x14) == 0) {
-            linked_list_remove(data_02162a74, p);
-            if (*(void **)(p + 0x10) != NULL) {
-                func_0210c5dc(*(void **)(p + 0x10));
-                *(void **)(p + 0x10) = NULL;
+        if (*(u16 *)(allocation + NAMED_VRAM_REFERENCES) == 0) {
+            linked_list_remove(data_02162a74, allocation);
+            if (*(void **)(allocation + 0x10) != NULL) {
+                func_0210c5dc(*(void **)(allocation + 0x10));
+                *(void **)(allocation + 0x10) = NULL;
             }
-            if (p != NULL) {
-                func_0210c5dc(p);
+            if (allocation != NULL) {
+                func_0210c5dc(allocation);
             }
         }
     }
-    (*(void (**)(u32))((u8 *)data_02162a54 + 0x14))(arg0);
+    (*(void (**)(u32))((u8 *)data_02162a54 + VRAM_HOOK_SAVED_PALETTE_FREE))(allocationKey);
 }
 
 void func_0210f0b0(void) {
