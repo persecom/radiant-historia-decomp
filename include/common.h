@@ -3,6 +3,18 @@
 #ifndef COMMON_H
 #define COMMON_H
 
+/* Partial views of battle trick combo records and active effect records. */
+typedef struct BattleTrickComboEntry {
+    unsigned char unk_0; /* combo lookup ID */
+    unsigned char pad_1[0xf];
+    struct BattleTrickComboEntry *next;
+} BattleTrickComboEntry;
+typedef struct BattleTrickEffectEntry {
+    signed short unk_0; /* effect kind */
+    unsigned char pad_2[0x12];
+    struct BattleTrickEffectEntry *next;
+} BattleTrickEffectEntry;
+
 /* Shared Nitro animation object fields used when blending mapped results. */
 enum NitroAnimationObjectLayout {
     NITRO_ANIM_EVALUATE = 0xc, NITRO_ANIM_NEXT = 0x10,
