@@ -67,4 +67,10 @@ enum FrameSchedulerInit {
     FRAME_HALF_RATE = 0x28,
     FRAME_FULL_RATE_HZ = 60
 };
+/* Task priority sorting traverses the list's configurable embedded links. */
+enum FrameTaskSortLayout {
+    FRAME_TASK_PRIORITY = 4,
+    FRAME_TASK_LIST_LINK_OFFSET = 0xa,
+    FRAME_TASK_LINK_NEXT = 4
+};
 #endif
