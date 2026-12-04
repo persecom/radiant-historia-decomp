@@ -54,17 +54,24 @@ double func_0201e034(double x) {
     return x;
 }
 
-double func_0201e1f8(double x, s32 *exp) {
-s32 hi=((s32 *)&x)[1];
-s32 lo=((s32 *)&x)[0];
-s32 hx=hi&0x7fffffff;
-s32 e=0;
-*exp=e;
-if(hx>=0x7ff00000 || (hx|lo)==0)return x;
-if(hx<0x100000){x*=18014398509481984.0;e-=54;*exp=e;hi=((s32 *)&x)[1];hx=hi&0x7fffffff;}
-*exp+=(hx>>20)-1022;
-((u32 *)&x)[1]=(hi&0x800fffff)|0x3fe00000;
-return x;
+double func_0201e1f8(double value, s32 *exponent) {
+    s32 highWord = ((s32 *)&value)[1];
+    s32 lowWord = ((s32 *)&value)[0];
+    s32 magnitudeHigh = highWord & DOUBLE_HIGH_ABS_MASK;
+    s32 subnormalExponent = 0;
+    /* Split value into a signed fraction in [0.5, 1) and a power-of-two exponent. */
+    *exponent = subnormalExponent;
+    if (magnitudeHigh >= DOUBLE_HIGH_INFINITY || (magnitudeHigh | lowWord) == 0) return value;
+    if (magnitudeHigh < DOUBLE_HIGH_MIN_NORMAL) {
+        value *= 18014398509481984.0;
+        subnormalExponent -= DOUBLE_SUBNORMAL_SCALE_SHIFT;
+        *exponent = subnormalExponent;
+        highWord = ((s32 *)&value)[1];
+        magnitudeHigh = highWord & DOUBLE_HIGH_ABS_MASK;
+    }
+    *exponent += (magnitudeHigh >> DOUBLE_EXPONENT_SHIFT) - DOUBLE_FREXP_EXPONENT_BIAS;
+    ((u32 *)&value)[1] = (highWord & DOUBLE_HIGH_SIGN_FRACTION_MASK) | DOUBLE_HIGH_HALF;
+    return value;
 }
 
 extern int func_020136ec(double);
