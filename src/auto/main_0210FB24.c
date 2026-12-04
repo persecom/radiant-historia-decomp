@@ -175,15 +175,16 @@ s32 func_0210fe1c(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     return func_0210feb8(arg0, arg0, arg1, arg2, arg3);
 }
 
-void func_0210fe40(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
-    s32 i;
-    for (i = 0; i < 0x100; i++) {
-        if (data_02162b84[i].field_0 == 0) {
-            data_02162b84[i].field_0 = 1;
-            data_02162b84[i].field_4 = arg0;
-            data_02162b84[i].field_88 = arg1;
-            data_02162b84[i].field_8c = arg2;
-            func_0210fdc4(data_02162b84[i].field_8, arg3, 0x80);
+void func_0210fe40(u32 requestKind, u32 sourceAddress, u32 fileBytes, u32 pathAddress) {
+    /* Queue a file request in the first free slot, copying its path. */
+    s32 requestIndex;
+    for (requestIndex = 0; requestIndex < FILE_REQUEST_CAPACITY; requestIndex++) {
+        if (data_02162b84[requestIndex].field_0 == 0) {
+            data_02162b84[requestIndex].field_0 = 1;
+            data_02162b84[requestIndex].field_4 = requestKind;
+            data_02162b84[requestIndex].field_88 = sourceAddress;
+            data_02162b84[requestIndex].field_8c = fileBytes;
+            func_0210fdc4(data_02162b84[requestIndex].field_8, pathAddress, FILE_REQUEST_PATH_BYTES);
             return;
         }
     }
