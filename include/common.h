@@ -2,6 +2,13 @@
  * in new headers next to it. */
 #ifndef COMMON_H
 #define COMMON_H
+/* Callback polling chooses the highest-priority enabled entry. */
+enum CallbackSelectionLayout {
+    CALLBACK_SELECTION_FOUND = 0x2c, CALLBACK_SELECTION_DISABLED = 0x2d,
+    CALLBACK_SELECTION_ENTRIES = 0x34, CALLBACK_SELECTION_BEST = 0x38,
+    CALLBACK_SELECTION_COUNT = 0x3c, CALLBACK_ENTRY_PRIORITY = 4,
+    CALLBACK_ENTRY_DISABLED = 0xb, CALLBACK_ENTRY_POLL = 0x10
+};
 /* DSProt combines the six-byte MAC with the SDK owner-info record. */
 enum DsProtOwnerCheck {
     DSPROT_MAC_BYTES = 6, DSPROT_PROFILE_BUFFER_BYTES = 0x5c,
