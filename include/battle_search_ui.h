@@ -42,4 +42,13 @@ enum BattleSearchSelectionLayout {
 enum BattleUiPanelArray {
     BATTLE_UI_PANEL_COUNT = 14, BATTLE_UI_PANELS = 0x60
 };
+/* Halfword fields interpolated while the battle menu opens or closes. */
+enum BattleUiTransitionLayout {
+    BATTLE_UI_TRANSITION_VALUE_A4 = 0xa4,
+    BATTLE_UI_TRANSITION_VALUE_A6 = 0xa6,
+    BATTLE_UI_TRANSITION_VALUE_AA = 0xaa,
+    BATTLE_UI_TRANSITION_VALUE_AC = 0xac,
+    BATTLE_UI_TRANSITION_PROGRESS = 0xae,
+    BATTLE_UI_TRANSITION_DURATION = 30
+};
 #endif
