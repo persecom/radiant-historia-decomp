@@ -338,20 +338,21 @@ void *func_020dde4c(u16 arg0) {
     return NULL;
 }
 
-void func_020dde88(u8 *arg0) {
-    s32 dist = ((s32 (*)(void *, void *))func_0210c2f4)(data_02162440, arg0);
-    s32 diff = data_0216242c[6] - *(s32 *)(arg0 + 4);
-    s64 sq = (s64)diff * diff;
-    s32 q, v;
-    volatile u16 *hw = (volatile u16 *)0x40002b0;
-    *hw = 1;
-    *(volatile u64 *)(hw + 4) = sq;
-    while (*hw & 0x8000) {}
-    q = (dist + (*(volatile s32 *)0x40002b4 + 1 >> 1)) >> 12;
-    v = ((0xa00 - q) << 13) / 0xa00;
-    if (v < 0xc00) v = 0xc00;
-    if (v > 0x2000) v = 0x2000;
-    *(s32 *)(arg0 + 0x54) = v - 0x600;
+void func_020dde88(u8 *actor) {
+    /* Attenuate the actor's factor using horizontal distance plus half its vertical distance. */
+    s32 horizontalDistance = ((s32 (*)(void *, void *))func_0210c2f4)(data_02162440, actor);
+    s32 heightDifference = data_0216242c[6] - *(s32 *)(actor + ACTOR_POSITION_Y);
+    s64 heightSquared = (s64)heightDifference * heightDifference;
+    s32 distanceUnits, factor;
+    volatile u16 *sqrtControl = (volatile u16 *)DS_SQRT_CONTROL;
+    *sqrtControl = DS_SQRT_MODE_64;
+    *(volatile u64 *)(sqrtControl + 4) = heightSquared;
+    while (*sqrtControl & DS_SQRT_BUSY) {}
+    distanceUnits = (horizontalDistance + (*(volatile s32 *)DS_SQRT_RESULT + 1 >> 1)) >> 12;
+    factor = ((ACTOR_DISTANCE_RANGE - distanceUnits) << 13) / ACTOR_DISTANCE_RANGE;
+    if (factor < ACTOR_DISTANCE_FACTOR_MIN) factor = ACTOR_DISTANCE_FACTOR_MIN;
+    if (factor > ACTOR_DISTANCE_FACTOR_MAX) factor = ACTOR_DISTANCE_FACTOR_MAX;
+    *(s32 *)(actor + ACTOR_DISTANCE_FACTOR) = factor - ACTOR_DISTANCE_FACTOR_BIAS;
 }
 
 void func_020ddf2c(u8 *arg0) {
