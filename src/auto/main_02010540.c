@@ -500,10 +500,11 @@ extern void func_02011158(s32 *);
 extern s32 func_020111a0(u32 *);
 extern void func_02011230(u16, void *);
 BOOL func_02011054(void) {
-    BOOL ret = TRUE;
-    u32 buf2[2];
-    u32 buf1[2];
-    u8 val;
+    /* Check that the inserted cartridge still matches the cached identity; latch removal on mismatch. */
+    BOOL matches = TRUE;
+    u32 savedLock[2];
+    u32 savedTiming[2];
+    u8 fixedValue;
     CtrdgInfo_02011054 *info = (CtrdgInfo_02011054 *)0x02fffc30;
     CtrdgRom_02011054 *rom = (CtrdgRom_02011054 *)0x08000000;
 
@@ -514,20 +515,20 @@ BOOL func_02011054(void) {
         return FALSE;
     }
 
-    func_020111d4(*(u16 *)(data_0215fa2c + 6), buf2);
-    func_02011158((s32 *)buf1);
+    func_020111d4(*(u16 *)(data_0215fa2c + 6), savedLock);
+    func_02011158((s32 *)savedTiming);
 
-    val = rom->field_b2;
-    if ((val == 0x96 && info->field_0 != rom->field_be) ||
-        (val != 0x96 && info->field_0 != *(u16 *)0x0801fffe) ||
+    fixedValue = rom->field_b2;
+    if ((fixedValue == CTRDG_GBA_FIXED_VALUE && info->field_0 != rom->field_be) ||
+        (fixedValue != CTRDG_GBA_FIXED_VALUE && info->field_0 != *(u16 *)0x0801fffe) ||
         (info->field_8 != rom->field_ac && info->b0 != 0)) {
-        ret = FALSE;
+        matches = FALSE;
         info->b1 = 1;
     }
 
-    func_020111a0(buf1);
-    func_02011230(*(u16 *)(data_0215fa2c + 6), buf2);
-    return ret;
+    func_020111a0(savedTiming);
+    func_02011230(*(u16 *)(data_0215fa2c + 6), savedLock);
+    return matches;
 }
 
 void func_02011158(s32 *arg0) {
