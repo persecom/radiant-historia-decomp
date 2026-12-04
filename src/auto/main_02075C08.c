@@ -352,20 +352,21 @@ void func_02076380(u8 *arg0) {
 }
 
 extern void func_020a49a4(s32, s32, s32, s32, s32, s32, s32, s32, s32);
-void func_020763ec(u32 arg0) {
-    u8 *r4 = (u8 *)func_020764e4();
-    func_02076380(*(u32 *)(r4 + 0xb4));
+/* Draw the credits information panel and swap the two selection-row textures for the selected option. */
+void func_020763ec(u32 selectedOption) {
+    u8 *creditsState = (u8 *)func_020764e4();
+    func_02076380(*(u32 *)(creditsState + CREDITS_TEXTURE_CAMP_INFO));
     func_020a49a4(0x65, 0, 0, 0x20, 0x11, 0, 0x2a, 0xdc, 0x23);
-    if (arg0 == 0) {
-        func_02076380(*(u32 *)(r4 + 0xb0));
+    if (selectedOption == 0) {
+        func_02076380(*(u32 *)(creditsState + CREDITS_TEXTURE_SELECTION_2));
     } else {
-        func_02076380(*(u32 *)(r4 + 0xac));
+        func_02076380(*(u32 *)(creditsState + CREDITS_TEXTURE_SELECTION_1));
     }
     func_020a49a4(0x65, 0, 0, 0x20, 0x12, 0x8a, 0x84, 0x8c, 0x12);
-    if (arg0 == 0) {
-        func_02076380(*(u32 *)(r4 + 0xac));
+    if (selectedOption == 0) {
+        func_02076380(*(u32 *)(creditsState + CREDITS_TEXTURE_SELECTION_1));
     } else {
-        func_02076380(*(u32 *)(r4 + 0xb0));
+        func_02076380(*(u32 *)(creditsState + CREDITS_TEXTURE_SELECTION_2));
     }
     func_020a49a4(0x65, 0, 0, 0x20, 0x12, 0x8a, 0x98, 0x8c, 0x12);
 }
