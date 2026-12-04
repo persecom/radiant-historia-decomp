@@ -4179,4 +4179,13 @@ enum CartridgeWorkerLayout {
     CARTRIDGE_WORKER_BUSY_FROM_GLOBAL = 0x26
 };
 
+/* Initial orbit and update-task settings for the field camera controller. */
+enum FieldCameraInitialSettings {
+    FIELD_CAMERA_TASK_SIZE = 0x50,
+    FIELD_CAMERA_DEFAULT_DISTANCE = 0x226000,
+    FIELD_CAMERA_DEFAULT_PITCH = 0x1555,
+    FIELD_CAMERA_DEFAULT_YAW = 0x2000,
+    FIELD_CAMERA_TASK_PRIORITY = 0x3f8
+};
+
 #endif
