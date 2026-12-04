@@ -2,6 +2,14 @@
  * in new headers next to it. */
 #ifndef COMMON_H
 #define COMMON_H
+/* Query dispatch for a hexadecimal memory-file handle; unsupported queries return -1. */
+enum HexFileQueryLayout {
+    HEX_FILE_BYTE_SIZE = 8,
+    HEX_FILE_QUERY_300 = 300, HEX_FILE_QUERY_301 = 301, HEX_FILE_QUERY_302 = 302,
+    HEX_FILE_QUERY_200 = 200, HEX_FILE_QUERY_201 = 201, HEX_FILE_QUERY_202 = 202,
+    HEX_FILE_QUERY_203 = 203, HEX_FILE_QUERY_204 = 204, HEX_FILE_QUERY_205 = 205,
+    HEX_FILE_QUERY_299 = 299, HEX_FILE_QUERY_600 = 600, HEX_FILE_QUERY_400 = 400
+};
 /* Expand-burst children are initialized from thirty packed six-byte sprite records. */
 enum FxExpandBurstLayout {
     FX_BURST_CHILD_COUNT = 30, FX_BURST_RECORD_SIZE = 6,
