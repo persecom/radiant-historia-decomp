@@ -2001,7 +2001,11 @@ enum ShopListLayout {
 /* ADXB decoder fields filled from the big-endian ADX/AHX stream header. */
 /* ADXT trap callback consumes a stream chunk and restarts the configured region. */
 enum AdxtTrapLayout {
-    ADXT_SOURCE_MODE = 2, ADXT_DECODER = 4, ADXT_STREAM = 0x14,
+    ADXT_SOURCE_MODE = 2, ADXT_CHANNEL_COUNT = 3,
+    ADXT_DECODER = 4, ADXT_OUTPUT = 8, ADXT_FILE = 0xc,
+    ADXT_OWNED_STREAM = 0x10, ADXT_STREAM = 0x14,
+    ADXT_WORK_BUFFER = 0x74, ADXT_EXTRA_WORK = 0x94,
+    ADXT_WORK_SIZE = 0xc4, ADXT_STREAM_DESTROY_METHOD = 0xc,
     ADXT_TRAP_COUNT = 0x4c, ADXT_TRAP_CHUNK_SIZE = 0x50,
     ADXT_LOOP_ENABLED = 0x6c, ADXT_REGION_REMAINING = 0x90,
     ADXT_STREAM_RESET_METHOD = 0x14,
