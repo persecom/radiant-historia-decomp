@@ -49,25 +49,26 @@ extern void func_02108240(void);
 extern void func_020a9e38(volatile s16 *, volatile s16 *);
 extern void func_020a9d9c(s32, s32, s32, s32);
 extern u8 *data_021600e4;
-void func_020be330(u8 *arg0) {
-    u16 flags = *(u16 *)(arg0 + 0x18);
-    s16 sp2;
-    s16 sp0;
-    u8 *node;
+/* Draw each marker attached to an active, visible object-grid cell. */
+void func_020be330(u8 *cell) {
+    u16 flags = *(u16 *)(cell + OBJECT_GRID_CELL_FLAGS);
+    s16 screenX;
+    s16 screenY;
+    u8 *marker;
 
-    if ((flags & 3) == 0) {
+    if ((flags & OBJECT_GRID_CELL_ACTIVE_MASK) == 0) {
         return;
     }
-    if ((flags & 4) != 0) {
+    if ((flags & OBJECT_GRID_CELL_HIDE_MARKERS) != 0) {
         return;
     }
-    sp2 = *(s16 *)(arg0 + 0x1a);
-    sp0 = *(s16 *)(arg0 + 0x1c);
-    func_020be30c(&sp2, &sp0);
-    node = *(u8 **)arg0;
-    while (node != NULL) {
-        func_020be490(node, sp2, sp0);
-        node = *(u8 **)(node + 0x10);
+    screenX = *(s16 *)(cell + OBJECT_GRID_CELL_ROW);
+    screenY = *(s16 *)(cell + OBJECT_GRID_CELL_COLUMN);
+    func_020be30c(&screenX, &screenY);
+    marker = *(u8 **)cell;
+    while (marker != NULL) {
+        func_020be490(marker, screenX, screenY);
+        marker = *(u8 **)(marker + OBJECT_GRID_MARKER_NEXT);
     }
 }
 
