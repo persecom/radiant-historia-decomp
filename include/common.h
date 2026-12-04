@@ -4505,6 +4505,12 @@ enum {
     MAP_NODE_FLAGS = 0x20, MAP_NODE_NEW = 1, MAP_NODE_KNOWN = 2,
     MAP_NODE_WORLD_FLAG_BASE = 0x7f, MAP_NODE_TIME_FLAG_BASE = 0xbf
 };
+/* Expanded time-map destination nodes retain enable and discovery flags. */
+enum TimeMapDestinationLayout {
+    TIME_MAP_NODE_NEXT = 0xa4, TIME_MAP_NODE_ENABLED = 0xa8,
+    TIME_MAP_NODE_FLAGS = 0xb0, TIME_MAP_NODE_FIRST_ID = 1,
+    TIME_MAP_NODE_LAST_ID = 20
+};
 /* Timed texture strips reveal one segment every thirty frames. */
 enum {
     TIMED_STRIP_X = 0, TIMED_STRIP_Y = 1,
