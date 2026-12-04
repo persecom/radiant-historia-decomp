@@ -273,20 +273,21 @@ void func_0208db04(s16 textureId, s32 value, s16 x, s16 y, s16 digitWidth, s16 d
     } while (finished != 1);
 }
 
-void func_0208dc14(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4) {
-    Unk10 sp;
-    sp = data_02141198;
-    if (arg4 == 1) {
-        func_020a3bbc(0x2e);
+void func_0208dc14(s16 categoryId, s16 x, s16 y, s16 depth, s32 selected) {
+    /* Draw a menu category icon using its normal or selected atlas. */
+    BattleUiSpriteQuad icon;
+    icon = data_02141198;
+    if (selected == 1) {
+        func_020a3bbc(MENU_CATEGORY_ICON_SELECTED_TEXTURE);
     } else {
-        func_020a3bbc(0x2d);
+        func_020a3bbc(MENU_CATEGORY_ICON_TEXTURE);
     }
-    sp.textureX = (arg0 % 3) * 18;
-    sp.textureY = (arg0 / 3) * 19;
-    sp.x = arg1;
-    sp.y = arg2;
-    sp.z = arg3;
-    func_021098ac(&sp);
+    icon.textureX = (categoryId % MENU_CATEGORY_ICON_COLUMNS) * MENU_CATEGORY_ICON_WIDTH;
+    icon.textureY = (categoryId / MENU_CATEGORY_ICON_COLUMNS) * MENU_CATEGORY_ICON_HEIGHT;
+    icon.x = x;
+    icon.y = y;
+    icon.z = depth;
+    func_021098ac(&icon);
 }
 
 void func_0208dcc8(s16 x, s16 y, s16 height, s32 unused, u8 scrollIndex) {
