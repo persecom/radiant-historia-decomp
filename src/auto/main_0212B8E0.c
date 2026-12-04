@@ -302,31 +302,32 @@ void func_0212bfa4(void) {
 }
 
 void func_0212bfb8(void) {
+    /* Run the guarded ADX service phases between the before and after callbacks. */
     func_0212a9dc();
-    if (data_02173aac[3] != 0) {
+    if (data_02173aac[ADX_SERVICE_PHASE] != 0) {
         func_0212a9e8();
         return;
     }
-    data_02173aac[3] = 1;
+    data_02173aac[ADX_SERVICE_PHASE] = 1;
     func_0212a9e8();
-    if (data_02173aac[2] != 0) {
-        ((void (*)(u32))data_02173aac[2])(data_02173aac[1]);
+    if (data_02173aac[ADX_SERVICE_BEFORE_CALLBACK] != 0) {
+        ((void (*)(u32))data_02173aac[ADX_SERVICE_BEFORE_CALLBACK])(data_02173aac[ADX_SERVICE_BEFORE_ARGUMENT]);
     }
-    data_02173aac[3] = 3;
+    data_02173aac[ADX_SERVICE_PHASE] = 3;
     func_0212e514();
-    data_02173aac[3] = 4;
+    data_02173aac[ADX_SERVICE_PHASE] = 4;
     func_0212e4a0();
-    data_02173aac[3] = 5;
+    data_02173aac[ADX_SERVICE_PHASE] = 5;
     func_0212e5d0();
-    data_02173aac[3] = 6;
+    data_02173aac[ADX_SERVICE_PHASE] = 6;
     func_0212e4a0();
-    data_02173aac[3] = 7;
+    data_02173aac[ADX_SERVICE_PHASE] = 7;
     func_0212e514();
-    data_02173aac[3] = 9;
+    data_02173aac[ADX_SERVICE_PHASE] = 9;
     func_0212e534();
-    data_02173aac[3] = 0;
-    if (data_02173aac[0] != 0) {
-        ((void (*)(u32))data_02173aac[0])(data_02173aac[4]);
+    data_02173aac[ADX_SERVICE_PHASE] = 0;
+    if (data_02173aac[ADX_SERVICE_AFTER_CALLBACK] != 0) {
+        ((void (*)(u32))data_02173aac[ADX_SERVICE_AFTER_CALLBACK])(data_02173aac[ADX_SERVICE_AFTER_ARGUMENT]);
     }
 }
 
