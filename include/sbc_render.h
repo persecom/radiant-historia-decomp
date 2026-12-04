@@ -25,6 +25,8 @@ typedef struct SbcRenderState {
 } SbcRenderState;
 
 enum SbcRenderConstants {
+    SBC_SHAPE_TABLE = 0xdc,
+    SBC_STATE_SKIP_SHAPE = 2,
     SBC_MATERIAL_TABLE = 0xd8,
     SBC_CURRENT_MATERIAL_ID = 0xad,
     SBC_STATE_MATERIAL_VALID = 8,
