@@ -136,31 +136,32 @@ void func_02094aec(void) {
     }
 }
 
+/* Reset HUD scrolling and transient state, then rebuild the actor rows. */
 void func_02094bf4(void) {
-    u8 *p = data_02160110;
-    u16 flags;
-    *(u16 *)(p + 0x78) = 0;
-    *(u32 *)(p + 0x7c) = 0;
-    *(u16 *)(p + 0x76) = 0;
-    *(u16 *)(p + 0xb6) = 0;
-    *(u16 *)(p + 0xbc) = 0;
-    *(u16 *)(p + 0xba) = 0;
-    *(u16 *)(p + 0xb8) = 0;
-    flags = *(u16 *)(p + 0x70);
-    *(u16 *)(p + 0x70) = 0;
-    if (flags & 2) {
-        *(u16 *)(p + 0x70) |= 2;
+    u8 *hud = data_02160110;
+    u16 previousFlags;
+    *(u16 *)(hud + ACTOR_ROW_BASE_SCROLL_OFFSET) = 0;
+    *(u32 *)(hud + 0x7c) = 0;
+    *(u16 *)(hud + 0x76) = 0;
+    *(u16 *)(hud + ACTOR_ROW_SCROLL_OFFSET) = 0;
+    *(u16 *)(hud + 0xbc) = 0;
+    *(u16 *)(hud + 0xba) = 0;
+    *(u16 *)(hud + 0xb8) = 0;
+    previousFlags = *(u16 *)(hud + 0x70);
+    *(u16 *)(hud + 0x70) = 0;
+    if (previousFlags & 2) {
+        *(u16 *)(hud + 0x70) |= 2;
     } else {
-        *(u16 *)(p + 0xbc) = 0;
+        *(u16 *)(hud + 0xbc) = 0;
     }
     func_020951b4();
     func_0209532c();
-    *(u16 *)(p + 0x72) |= 0x200;
-    *(u16 *)(p + 0x74) = 0xc0;
-    *(u32 *)(p + 0xa8) = 0;
-    *(u32 *)(p + 0xac) = 0;
-    *(u32 *)(p + 0xb0) = 0;
-    *(u16 *)(p + 0xb4) = 0;
+    *(u16 *)(hud + ACTOR_ROW_LAYOUT_FLAGS_OFFSET) |= ACTOR_ROW_FORCE_LAYOUT;
+    *(u16 *)(hud + 0x74) = 0xc0;
+    *(u32 *)(hud + 0xa8) = 0;
+    *(u32 *)(hud + 0xac) = 0;
+    *(u32 *)(hud + 0xb0) = 0;
+    *(u16 *)(hud + ACTOR_ROW_POSITION_DIRTY_OFFSET) = 0;
 }
 
 void func_02094c74(u8 *arg0) {
