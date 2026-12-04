@@ -270,22 +270,29 @@ if(res) func_0211d520(func_02120f94(first),res);
 if(second) func_0210c5dc(second);
 }
 
-void func_0210bcc8(u8 *p) {
-u32 a[9], b[9], c[9], d[9];
-func_020010d8(p+0xa0);
-*(u32 *)(p+0xa0)=*(u32 *)(p+0x78); *(u32 *)(p+0xb0)=*(u32 *)(p+0x7c); *(u32 *)(p+0xc0)=*(u32 *)(p+0x80);
+void func_0210bcc8(u8 *object) {
+    /* Rebuild the scaled local transform, refreshing the cached rotation when dirty. */
+    u32 axisRotation[9], rotationX[9], rotationY[9], rotationZ[9];
+    func_020010d8(object+SCENE_LOCAL_MATRIX);
+    *(u32 *)(object+SCENE_LOCAL_MATRIX)=*(u32 *)(object+SCENE_SCALE_X);
+    *(u32 *)(object+0xb0)=*(u32 *)(object+SCENE_SCALE_Y);
+    *(u32 *)(object+0xc0)=*(u32 *)(object+SCENE_SCALE_Z);
 
-if(*(u32 *)(p+0xf8)) {
-func_02000da0(b,gSinCosTable[(*(u16 *)(p+0x98)>>4)*2],gSinCosTable[(*(u16 *)(p+0x98)>>4)*2+1]);
-func_02000dbc(c,gSinCosTable[(*(u16 *)(p+0x94)>>4)*2],gSinCosTable[(*(u16 *)(p+0x94)>>4)*2+1]);
-func_02000dd8(d,gSinCosTable[(*(u16 *)(p+0x9c)>>4)*2],gSinCosTable[(*(u16 *)(p+0x9c)>>4)*2+1]);
-func_02000df0(a,p+0x84,gSinCosTable[(*(u16 *)(p+0x90)>>4)*2],gSinCosTable[(*(u16 *)(p+0x90)>>4)*2+1]);
-func_02000f44(b,c,b); func_02000f44(b,d,b); func_02000f44(b,a,b);
-func_02000f44(data_02144b70,b,p+0xd0);
-func_02000f44(p+0xa0,p+0xd0,p+0xa0);
-} else func_02000f44(p+0xa0,p+0xd0,p+0xa0);
-*(u32 *)(p+0xc4)=*(u32 *)(p+0x6c); *(u32 *)(p+0xc8)=*(u32 *)(p+0x70); *(u32 *)(p+0xcc)=*(u32 *)(p+0x74);
-*(u32 *)(p+0xf4)=0;
+    if(*(u32 *)(object+SCENE_ROTATION_DIRTY)) {
+    func_02000da0(rotationX,gSinCosTable[(*(u16 *)(object+SCENE_ROTATION_X)>>4)*2],gSinCosTable[(*(u16 *)(object+SCENE_ROTATION_X)>>4)*2+1]);
+    func_02000dbc(rotationY,gSinCosTable[(*(u16 *)(object+SCENE_ROTATION_Y)>>4)*2],gSinCosTable[(*(u16 *)(object+SCENE_ROTATION_Y)>>4)*2+1]);
+    func_02000dd8(rotationZ,gSinCosTable[(*(u16 *)(object+SCENE_ROTATION_Z)>>4)*2],gSinCosTable[(*(u16 *)(object+SCENE_ROTATION_Z)>>4)*2+1]);
+    func_02000df0(axisRotation,object+SCENE_ROTATION_AXIS,gSinCosTable[(*(u16 *)(object+SCENE_AXIS_ANGLE)>>4)*2],gSinCosTable[(*(u16 *)(object+SCENE_AXIS_ANGLE)>>4)*2+1]);
+    func_02000f44(rotationX,rotationY,rotationX);
+    func_02000f44(rotationX,rotationZ,rotationX);
+    func_02000f44(rotationX,axisRotation,rotationX);
+    func_02000f44(data_02144b70,rotationX,object+SCENE_ROTATION_MATRIX);
+    func_02000f44(object+SCENE_LOCAL_MATRIX,object+SCENE_ROTATION_MATRIX,object+SCENE_LOCAL_MATRIX);
+    } else func_02000f44(object+SCENE_LOCAL_MATRIX,object+SCENE_ROTATION_MATRIX,object+SCENE_LOCAL_MATRIX);
+    *(u32 *)(object+0xc4)=*(u32 *)(object+SCENE_TRANSLATION_X);
+    *(u32 *)(object+0xc8)=*(u32 *)(object+SCENE_TRANSLATION_Y);
+    *(u32 *)(object+0xcc)=*(u32 *)(object+SCENE_TRANSLATION_Z);
+    *(u32 *)(object+SCENE_TRANSFORM_DIRTY)=0;
 }
 
 void func_02008e68(u32, void *, u32);
