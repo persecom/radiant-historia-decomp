@@ -233,42 +233,43 @@ void func_0211cac0(u8 *arg0, u32 arg1) {
     *(u32 *)(arg0 + 0x4) = arg1;
 }
 
-void func_0211cb14(u8 **arg0, u8 *arg1) {
-    u8 *head = *arg0;
-    u8 *prev, *cur, *tail;
+void func_0211cb14(u8 **list, u8 *chain) {
+    /* Splice a resource chain into the list according to its first node's priority. */
+    u8 *head = *list;
+    u8 *previous, *current, *tail;
     if (head == NULL) {
-        *arg0 = arg1;
+        *list = chain;
         return;
     }
-    cur = *(u8 **)(head + 0x10);
-    if (cur == NULL) {
-        if (head[0x18] > arg1[0x18]) {
-            tail = arg1;
-            while (*(u8 **)(tail + 0x10) != NULL) {
-                tail = *(u8 **)(tail + 0x10);
+    current = *(u8 **)(head + RESOURCE_CHAIN_NEXT);
+    if (current == NULL) {
+        if (head[RESOURCE_CHAIN_PRIORITY] > chain[RESOURCE_CHAIN_PRIORITY]) {
+            tail = chain;
+            while (*(u8 **)(tail + RESOURCE_CHAIN_NEXT) != NULL) {
+                tail = *(u8 **)(tail + RESOURCE_CHAIN_NEXT);
             }
-            *(u8 **)(tail + 0x10) = head;
-            *arg0 = arg1;
+            *(u8 **)(tail + RESOURCE_CHAIN_NEXT) = head;
+            *list = chain;
         } else {
-            *(u8 **)(head + 0x10) = arg1;
+            *(u8 **)(head + RESOURCE_CHAIN_NEXT) = chain;
         }
         return;
     }
-    prev = head;
-    while (cur != NULL) {
-        if (cur[0x18] >= arg1[0x18]) {
-            tail = arg1;
-            while (*(u8 **)(tail + 0x10) != NULL) {
-                tail = *(u8 **)(tail + 0x10);
+    previous = head;
+    while (current != NULL) {
+        if (current[RESOURCE_CHAIN_PRIORITY] >= chain[RESOURCE_CHAIN_PRIORITY]) {
+            tail = chain;
+            while (*(u8 **)(tail + RESOURCE_CHAIN_NEXT) != NULL) {
+                tail = *(u8 **)(tail + RESOURCE_CHAIN_NEXT);
             }
-            *(u8 **)(prev + 0x10) = arg1;
-            *(u8 **)(tail + 0x10) = cur;
+            *(u8 **)(previous + RESOURCE_CHAIN_NEXT) = chain;
+            *(u8 **)(tail + RESOURCE_CHAIN_NEXT) = current;
             return;
         }
-        prev = cur;
-        cur = *(u8 **)(cur + 0x10);
+        previous = current;
+        current = *(u8 **)(current + RESOURCE_CHAIN_NEXT);
     }
-    *(u8 **)(prev + 0x10) = arg1;
+    *(u8 **)(previous + RESOURCE_CHAIN_NEXT) = chain;
 }
 
 void func_0211cbcc(u32 *arg0, u8 *arg1) {
