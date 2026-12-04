@@ -833,6 +833,16 @@ enum DoubleScaleConstants {
 /* Magnitude high-word cutoff for trigonometric arguments within pi/4. */
 #define DBL_TRIG_PI_OVER_4_HIGH_WORD 0x3fe921fb
 
+/* Text resource categories cached by the field message display. */
+enum FieldMessageTextResource {
+    FIELD_MESSAGE_TEXT_ITEM = 0, FIELD_MESSAGE_TEXT_WEAPON = 1,
+    FIELD_MESSAGE_TEXT_ARMOR = 2, FIELD_MESSAGE_TEXT_ACCESSORY = 3,
+    FIELD_MESSAGE_TEXT_COMMON = 4, FIELD_MESSAGE_TEXT_ITEM_ALT = 5,
+    FIELD_MESSAGE_TEXT_NAME_ID = 6, FIELD_MESSAGE_TEXT_SELECT_TITLE = 7,
+    FIELD_MESSAGE_TEXT_EVENT_TITLE = 8, FIELD_MESSAGE_TEXT_VALUABLES = 9,
+    FIELD_MESSAGE_TEXT_RESOURCE_SLOTS = 0x28
+};
+
 /* Memory-backed stream tracks logical blocks separately from byte transfer counts. */
 enum MemoryBlockStreamLayout {
     MEMORY_STREAM_STATUS = 1, MEMORY_STREAM_BLOCK_SIZE = 4,
