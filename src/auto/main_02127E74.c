@@ -554,36 +554,37 @@ void func_021288c0(u8 *arg0) {
 
 extern u8 data_021569e8[];
 extern void func_0212d6fc(void *);
-void func_02128944(u8 *arg0) {
-    s32 buf[2];
-    void *r5 = *(void **)(arg0 + 4);
-    void **r6 = *(void ***)(arg0 + 0x14);
-    s32 r7 = func_0212d600(r5);
-    s32 r8 = func_0212d610(r5);
-    s32 r9 = func_0212d62c(r5);
+void func_02128944(u8 *playback) {
+    /* Consume the pending stream chunk and restart decoding at the configured loop region. */
+    s32 chunk[2];
+    void *decoder = *(void **)(playback + ADXT_DECODER);
+    void **stream = *(void ***)(playback + ADXT_STREAM);
+    s32 region_start = func_0212d600(decoder);
+    s32 loop_start = func_0212d610(decoder);
+    s32 region_end = func_0212d62c(decoder);
 
-    if ((*(s8 *)(arg0 + 2) == 2 || *(s8 *)(arg0 + 2) == 3) && *(s8 *)(arg0 + 0x6c) == 0) {
-        func_0212d578(*(void **)(arg0 + 4), -1);
+    if ((*(s8 *)(playback + ADXT_SOURCE_MODE) == 2 || *(s8 *)(playback + ADXT_SOURCE_MODE) == 3) && *(s8 *)(playback + ADXT_LOOP_ENABLED) == 0) {
+        func_0212d578(*(void **)(playback + ADXT_DECODER), -1);
         return;
     }
 
-    ((void (*)(void *, s32, s32, s32 *))(*(void **)((u8 *)*r6 + 0x18)))(r6, 1, *(s32 *)(arg0 + 0x50), buf);
-    if (buf[1] < *(s32 *)(arg0 + 0x50)) {
+    ((void (*)(void *, s32, s32, s32 *))(*(void **)((u8 *)*stream + ADXT_STREAM_GET_CHUNK_METHOD)))(stream, 1, *(s32 *)(playback + ADXT_TRAP_CHUNK_SIZE), chunk);
+    if (chunk[1] < *(s32 *)(playback + ADXT_TRAP_CHUNK_SIZE)) {
         func_0212bda8(data_021569e8);
     }
-    ((void (*)(void *, s32, s32 *))(*(void **)((u8 *)*r6 + 0x20)))(r6, 0, buf);
-    func_0212d580(r5, 0);
-    *(s32 *)(arg0 + 0x90) = r9 - r7;
-    func_0212d578(r5, r9 - r7);
-    func_0212d588(r5, r8);
-    func_0212d550(r5, r7);
-    if (*(s8 *)(arg0 + 2) == 2) {
-        ((void (*)(void *))(*(void **)((u8 *)*r6 + 0x14)))(r6);
-        ((void (*)(void *, s32, s32, s32 *))(*(void **)((u8 *)*r6 + 0x18)))(r6, 1, r8, buf);
-        ((void (*)(void *, s32, s32 *))(*(void **)((u8 *)*r6 + 0x20)))(r6, 0, buf);
+    ((void (*)(void *, s32, s32 *))(*(void **)((u8 *)*stream + ADXT_STREAM_RETURN_CHUNK_METHOD)))(stream, 0, chunk);
+    func_0212d580(decoder, 0);
+    *(s32 *)(playback + ADXT_REGION_REMAINING) = region_end - region_start;
+    func_0212d578(decoder, region_end - region_start);
+    func_0212d588(decoder, loop_start);
+    func_0212d550(decoder, region_start);
+    if (*(s8 *)(playback + ADXT_SOURCE_MODE) == 2) {
+        ((void (*)(void *))(*(void **)((u8 *)*stream + ADXT_STREAM_RESET_METHOD)))(stream);
+        ((void (*)(void *, s32, s32, s32 *))(*(void **)((u8 *)*stream + ADXT_STREAM_GET_CHUNK_METHOD)))(stream, 1, loop_start, chunk);
+        ((void (*)(void *, s32, s32 *))(*(void **)((u8 *)*stream + ADXT_STREAM_RETURN_CHUNK_METHOD)))(stream, 0, chunk);
     }
-    func_0212d6fc(r5);
-    *(s32 *)(arg0 + 0x4c) += 1;
+    func_0212d6fc(decoder);
+    *(s32 *)(playback + ADXT_TRAP_COUNT) += 1;
 }
 
 void func_02128ab0(Unk_02128030 *arg0) {
