@@ -232,43 +232,44 @@ s32 func_020a4f70(void) {
 extern void func_020a3bbc(u16);
 extern void func_021099f8(void *);
 void func_020a5138(void) {
+    /* Draw the display's linked textured and untextured quads with its slide offset. */
     u8 *node;
-    u8 *p = (u8 *)data_02160134.unk00;
-    Unk20 buf1 = data_02143388;
-    Unk18 buf2 = data_02143374;
+    u8 *displayState = (u8 *)data_02160134.unk00;
+    Unk20 texturedQuad = data_02143388;
+    Unk18 untexturedQuad = data_02143374;
 
-    if (p == NULL) {
+    if (displayState == NULL) {
         return;
     }
-    node = *(u8 **)(p + 0x48);
+    node = *(u8 **)(displayState + DISPLAY_DRAW_LIST);
     if (node == NULL) {
         return;
     }
     while (node != NULL) {
-        if (*(u16 *)(node + 2) != 0) {
-            func_020a3bbc(*(u16 *)(node + 2));
-            buf1.unk[1] = *(s16 *)(node + 4);
-            buf1.unk[2] = *(s16 *)(node + 6);
-            buf1.unk[3] = *(s16 *)(node + 8);
-            buf1.unk[4] = *(s16 *)(node + 0xa);
-            buf1.unk[5] = *(s16 *)(node + 0xc) + *(s32 *)(p + 0x3c);
-            buf1.unk[6] = *(s16 *)(node + 0x10);
-            buf1.unk[7] = *(s16 *)(node + 0xe);
-            buf1.unk[8] = *(s16 *)(node + 0x12);
-            buf1.unk[9] = *(s16 *)(node + 0x14);
-            func_021098ac(&buf1);
+        if (*(u16 *)(node + DISPLAY_DRAW_TEXTURE) != 0) {
+            func_020a3bbc(*(u16 *)(node + DISPLAY_DRAW_TEXTURE));
+            texturedQuad.unk[1] = *(s16 *)(node + DISPLAY_DRAW_SOURCE_X);
+            texturedQuad.unk[2] = *(s16 *)(node + DISPLAY_DRAW_SOURCE_Y);
+            texturedQuad.unk[3] = *(s16 *)(node + DISPLAY_DRAW_WIDTH);
+            texturedQuad.unk[4] = *(s16 *)(node + DISPLAY_DRAW_HEIGHT);
+            texturedQuad.unk[5] = *(s16 *)(node + DISPLAY_DRAW_X) + *(s32 *)(displayState + DISPLAY_SLIDE_OFFSET);
+            texturedQuad.unk[6] = *(s16 *)(node + DISPLAY_DRAW_Y);
+            texturedQuad.unk[7] = *(s16 *)(node + DISPLAY_DRAW_Z);
+            texturedQuad.unk[8] = *(s16 *)(node + DISPLAY_DRAW_SCALE_X);
+            texturedQuad.unk[9] = *(s16 *)(node + DISPLAY_DRAW_SCALE_Y);
+            func_021098ac(&texturedQuad);
         } else {
-            buf2.unk[1] = *(s16 *)(node + 0xc) + *(s32 *)(p + 0x3c);
-            buf2.unk[2] = *(s16 *)(node + 0x10);
-            buf2.unk[3] = *(s16 *)(node + 0xe);
-            buf2.unk[4] = *(s16 *)(node + 0x12);
-            buf2.unk[5] = *(s16 *)(node + 0x14);
-            buf2.unk[6] = 0;
-            buf2.unk[7] = *(s16 *)(node + 0x12);
-            buf2.unk[8] = *(s16 *)(node + 0x14);
-            func_021099f8(&buf2);
+            untexturedQuad.unk[1] = *(s16 *)(node + DISPLAY_DRAW_X) + *(s32 *)(displayState + DISPLAY_SLIDE_OFFSET);
+            untexturedQuad.unk[2] = *(s16 *)(node + DISPLAY_DRAW_Y);
+            untexturedQuad.unk[3] = *(s16 *)(node + DISPLAY_DRAW_Z);
+            untexturedQuad.unk[4] = *(s16 *)(node + DISPLAY_DRAW_SCALE_X);
+            untexturedQuad.unk[5] = *(s16 *)(node + DISPLAY_DRAW_SCALE_Y);
+            untexturedQuad.unk[6] = 0;
+            untexturedQuad.unk[7] = *(s16 *)(node + DISPLAY_DRAW_SCALE_X);
+            untexturedQuad.unk[8] = *(s16 *)(node + DISPLAY_DRAW_SCALE_Y);
+            func_021099f8(&untexturedQuad);
         }
-        node = *(u8 **)(node + 0x1c);
+        node = *(u8 **)(node + DISPLAY_DRAW_NEXT);
     }
 }
 
