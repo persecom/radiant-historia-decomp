@@ -640,26 +640,27 @@ s32 func_0211809c(u8 *manager, const u16 * __restrict attributes, u16 affineInde
 #pragma opt_propagation off
 #pragma opt_scheduling off
 #pragma opt_lifetimes off
-u16 func_02118178(u8 *arg0, const s32 *arg1) {
-    u16 count = *(u16 *)(arg0 + 12);
-    u16 idx = *(u16 *)(arg0 + 14);
-    s32 ok = 0;
-    u32 room;
-    if (idx <= count + 1 && *(u16 *)(arg0 + 10) <= count) {
-        ok = 1;
+/* Allocate an OAM affine matrix and convert its four coefficients from 20.12 to 8.8. */
+u16 func_02118178(u8 *manager, const s32 *matrix) {
+    u16 lastIndex = *(u16 *)(manager + OAM_AFFINE_LAST);
+    u16 nextIndex = *(u16 *)(manager + OAM_AFFINE_CURRENT);
+    s32 rangeValid = 0;
+    u32 remaining;
+    if (nextIndex <= lastIndex + 1 && *(u16 *)(manager + OAM_AFFINE_FIRST) <= lastIndex) {
+        rangeValid = 1;
     }
-    room = ok ? (u16)(count - idx + 1) : 0;
-    if ((s32)(room >= 1) != 0) {
-        u32 bank = *(u32 *)arg0;
-        u16 cur;
-        u16 *entry = (u16 *)(data_0216e274 + bank * 0x540 + 0x100 + (cur = *(volatile u16 *)(arg0 + 14)) * 32);
-        entry[3] = arg1[0] >> 4;
-        entry[7] = arg1[1] >> 4;
-        entry[11] = arg1[2] >> 4;
-        entry[15] = arg1[3] >> 4;
-        *(u16 *)(arg0 + 14) = cur + 1;
-        return cur;
+    remaining = rangeValid ? (u16)(lastIndex - nextIndex + 1) : 0;
+    if ((s32)(remaining >= 1) != 0) {
+        u32 bank = *(u32 *)manager;
+        u16 allocatedIndex;
+        u16 *attributes = (u16 *)(data_0216e274 + bank * OAM_MANAGER_BANK_BYTES + OAM_MANAGER_ATTRIBUTES + (allocatedIndex = *(volatile u16 *)(manager + OAM_AFFINE_CURRENT)) * OAM_AFFINE_MATRIX_BYTES);
+        attributes[3] = matrix[0] >> OAM_AFFINE_FX32_TO_FX16_SHIFT;
+        attributes[7] = matrix[1] >> OAM_AFFINE_FX32_TO_FX16_SHIFT;
+        attributes[11] = matrix[2] >> OAM_AFFINE_FX32_TO_FX16_SHIFT;
+        attributes[15] = matrix[3] >> OAM_AFFINE_FX32_TO_FX16_SHIFT;
+        *(u16 *)(manager + OAM_AFFINE_CURRENT) = allocatedIndex + 1;
+        return allocatedIndex;
     }
-    return 0xfffe;
+    return OAM_AFFINE_INDEX_UNCHANGED;
 }
 #pragma pop
