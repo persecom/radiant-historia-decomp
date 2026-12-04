@@ -1,6 +1,7 @@
 /* 19 functions from 0x020948AC to 0x02095874 (main), found by ds-decomp. */
 #include "common.h"
 #include "actor_row_ui.h"
+#include "sprite_manager.h"
 extern u8 *data_02160244;
 extern u8 *data_0216011c;
 extern void func_02096670(s32,s16,s16);
@@ -99,22 +100,39 @@ void func_02094a34(u32 *arg0, s32 arg1, s32 arg2) {
 
 void *func_020f4d40(u16);
 void *func_020f4c2c(u16);
+/* Initialize the nine shared sprite affine presets used by the UI. */
 void func_02094aec(void) {
-u16 i;
-for(i=0;i<9;i++){
-u8 *p=func_020f4d40(i);
-if(p==NULL) p=func_020f4c2c(i);
-switch(i){
-case 1: *(u32 *)(p+0x20)=0x2000; *(u32 *)(p+0x24)=0x2000; *(u32 *)(p+0x28)=1; break;
-case 2: *(u32 *)(p+0x20)=0x2000; *(u32 *)(p+0x24)=0x1000; *(u32 *)(p+0x28)=1; break;
-case 3: *(u16 *)(p+0x3c)=0x8000; *(u32 *)(p+0x40)=1; break;
-case 4: *(u16 *)(p+0x3c)=0xc000; *(u32 *)(p+0x40)=1; break;
-case 7: *(u32 *)(p+0x20)=0x1800; *(u32 *)(p+0x24)=0x1000; *(u32 *)(p+0x28)=1; break;
-case 5: *(u32 *)(p+0x20)=0x1000; *(u32 *)(p+0x24)=0x1000; *(u32 *)(p+0x28)=1; break;
-case 6: *(u32 *)(p+0x20)=0x2000; *(u32 *)(p+0x24)=0x1000; *(u32 *)(p+0x28)=1; *(u16 *)(p+0x3c)=0x8000; *(u32 *)(p+0x40)=1; break;
-case 8: *(u32 *)(p+0x20)=0x16a1; *(u32 *)(p+0x24)=0x1281; *(u32 *)(p+0x28)=1; break;
-}
-}
+    u16 presetIndex;
+    for (presetIndex = 0; presetIndex < SPRITE_AFFINE_PRESET_COUNT; presetIndex++) {
+        u8 *affine = func_020f4d40(presetIndex);
+        if (affine == NULL) affine = func_020f4c2c(presetIndex);
+        switch (presetIndex) {
+        case 1: *(u32 *)(affine+SPRITE_AFFINE_SCALE_X)=0x2000;
+            *(u32 *)(affine+SPRITE_AFFINE_SCALE_Y)=0x2000;
+            *(u32 *)(affine+SPRITE_AFFINE_SCALE_DIRTY)=1; break;
+        case 2: *(u32 *)(affine+SPRITE_AFFINE_SCALE_X)=0x2000;
+            *(u32 *)(affine+SPRITE_AFFINE_SCALE_Y)=0x1000;
+            *(u32 *)(affine+SPRITE_AFFINE_SCALE_DIRTY)=1; break;
+        case 3: *(u16 *)(affine+SPRITE_AFFINE_ANGLE)=SPRITE_AFFINE_HALF_TURN;
+            *(u32 *)(affine+SPRITE_AFFINE_ROTATION_DIRTY)=1; break;
+        case 4: *(u16 *)(affine+SPRITE_AFFINE_ANGLE)=SPRITE_AFFINE_THREE_QUARTER_TURN;
+            *(u32 *)(affine+SPRITE_AFFINE_ROTATION_DIRTY)=1; break;
+        case 7: *(u32 *)(affine+SPRITE_AFFINE_SCALE_X)=0x1800;
+            *(u32 *)(affine+SPRITE_AFFINE_SCALE_Y)=0x1000;
+            *(u32 *)(affine+SPRITE_AFFINE_SCALE_DIRTY)=1; break;
+        case 5: *(u32 *)(affine+SPRITE_AFFINE_SCALE_X)=0x1000;
+            *(u32 *)(affine+SPRITE_AFFINE_SCALE_Y)=0x1000;
+            *(u32 *)(affine+SPRITE_AFFINE_SCALE_DIRTY)=1; break;
+        case 6: *(u32 *)(affine+SPRITE_AFFINE_SCALE_X)=0x2000;
+            *(u32 *)(affine+SPRITE_AFFINE_SCALE_Y)=0x1000;
+            *(u32 *)(affine+SPRITE_AFFINE_SCALE_DIRTY)=1;
+            *(u16 *)(affine+SPRITE_AFFINE_ANGLE)=SPRITE_AFFINE_HALF_TURN;
+            *(u32 *)(affine+SPRITE_AFFINE_ROTATION_DIRTY)=1; break;
+        case 8: *(u32 *)(affine+SPRITE_AFFINE_SCALE_X)=0x16a1;
+            *(u32 *)(affine+SPRITE_AFFINE_SCALE_Y)=0x1281;
+            *(u32 *)(affine+SPRITE_AFFINE_SCALE_DIRTY)=1; break;
+        }
+    }
 }
 
 void func_02094bf4(void) {
