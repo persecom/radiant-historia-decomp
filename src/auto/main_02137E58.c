@@ -1,5 +1,6 @@
 /* 53 functions from 0x02137E58 to 0x02138E00 (main), found by ds-decomp. */
 #include "common.h"
+#include "svm_callbacks.h"
 typedef struct { s32 v[10]; } InitParams;
 typedef struct { s32 a,b,c; } InitConfig;
 static inline void InitConfigZero(InitConfig *p) {p->b=0;p->a=0;p->c=0;}
@@ -200,32 +201,33 @@ s32 func_02138190(u8 *arg0, s32 arg1, s32 arg2, s32 *arg3) {
     return ret;
 }
 
-s32 func_021381cc(u8 *arg0, s32 arg1, s32 arg2, s32 *arg3) {
-    s32 i;
-    u8 *base;
-    if ((u32)arg0 >= 8) {
+/* Register a server callback in the first free slot and return its slot index. */
+s32 func_021381cc(u8 *serverType, s32 callback, s32 callbackArgument, s32 *callbackName) {
+    s32 slot;
+    u8 *callbackTable;
+    if ((u32)serverType >= SVM_SERVER_TYPE_COUNT) {
         func_02138130(data_0215c6a4);
         return -1;
     }
-    base = (u8 *)data_021767bc + (u32)arg0 * 0x48;
-    for (i = 0; i < 6; i++) {
-        u32 *entry = (u32 *)(base + i * 0xc);
-        if (entry[0] == 0) {
-            entry[0] = (u32)arg1;
-            entry[1] = (u32)arg2;
-            if (arg3 != NULL) {
-                entry[2] = (u32)arg3;
+    callbackTable = (u8 *)data_021767bc + (u32)serverType * SVM_CALLBACK_TYPE_BYTES;
+    for (slot = 0; slot < SVM_CALLBACKS_PER_TYPE; slot++) {
+        u32 *entry = (u32 *)(callbackTable + slot * SVM_CALLBACK_BYTES);
+        if (entry[SVM_CALLBACK_FUNCTION] == 0) {
+            entry[SVM_CALLBACK_FUNCTION] = (u32)callback;
+            entry[SVM_CALLBACK_ARGUMENT] = (u32)callbackArgument;
+            if (callbackName != NULL) {
+                entry[SVM_CALLBACK_NAME] = (u32)callbackName;
             } else {
-                entry[2] = (u32)data_0215c6cc;
+                entry[SVM_CALLBACK_NAME] = (u32)data_0215c6cc;
             }
             break;
         }
     }
-    if (i == 6) {
+    if (slot == SVM_CALLBACKS_PER_TYPE) {
         func_02138130(data_0215c6d4);
         return -1;
     }
-    return i;
+    return slot;
 }
 
 void func_0213825c(void *arg0, void *arg1) {
