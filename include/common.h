@@ -2,6 +2,14 @@
  * in new headers next to it. */
 #ifndef COMMON_H
 #define COMMON_H
+/* ADX service state words: callbacks, their arguments, and the reentry phase. */
+enum AdxServiceStateWord {
+    ADX_SERVICE_AFTER_CALLBACK = 0,
+    ADX_SERVICE_BEFORE_ARGUMENT = 1,
+    ADX_SERVICE_BEFORE_CALLBACK = 2,
+    ADX_SERVICE_PHASE = 3,
+    ADX_SERVICE_AFTER_ARGUMENT = 4
+};
 /* Widget image descriptors bind their texture before emitting a positioned quad. */
 enum UiImageDescriptorLayout {
     UI_IMAGE_SOURCE_X = 2, UI_IMAGE_SOURCE_Y = 4,
