@@ -1,5 +1,6 @@
 /* 31 functions from 0x020AA464 to 0x020AB250 (main), found by ds-decomp. */
 #include "common.h"
+#include "shop_ui.h"
 extern s32 (*const data_02143898[])(u8 *);
 extern s32 (*const data_021438b0[])(u8 *);
 extern s32 (*const data_0214388c[])(u8 *);
@@ -525,14 +526,15 @@ fail:
     return FALSE;
 }
 
-s32 func_020ab024(u8 *arg0) {
-    s32 dir = 0;
+/* Handle directional selection, confirmation, and cancellation in the shop's main menu. */
+s32 func_020ab024(u8 *shop) {
+    s32 direction = 0;
     if (data_021626a6 & 0x80) {
-        dir = 1;
+        direction = 1;
     } else if (data_021626a6 & 0x40) {
-        dir = -1;
+        direction = -1;
     } else if (data_021626a8 & 1) {
-        if (*(s32 *)(arg0 + 0x3438) == 2) {
+        if (*(s32 *)(shop + SHOP_MAIN_SELECTED_OPTION) == 2) {
             func_0210d27c(5);
             return 3;
         }
@@ -541,15 +543,15 @@ s32 func_020ab024(u8 *arg0) {
         return 1;
     } else if (data_021626a8 & 2) {
         func_0210d27c(5);
-        *(s32 *)(arg0 + 0x3438) = 2;
+        *(s32 *)(shop + SHOP_MAIN_SELECTED_OPTION) = 2;
         func_020ade30(2);
         return 3;
     }
-    if (dir != 0) {
+    if (direction != 0) {
         func_0210d27c(2);
-        *func_020b442c() = -1;
-        func_020aaf88((s32 *)(arg0 + 0x3438), dir, 0, 3, 1);
-        if (*(s32 *)(arg0 + 0x3438) == 2) {
+        *func_020b442c() = SHOP_TOUCH_NONE;
+        func_020aaf88((s32 *)(shop + SHOP_MAIN_SELECTED_OPTION), direction, 0, 3, 1);
+        if (*(s32 *)(shop + SHOP_MAIN_SELECTED_OPTION) == 2) {
             func_020aed5c(0);
         }
     }
