@@ -492,20 +492,21 @@ void func_0210f138(void) {
     }
 }
 
-s32 func_0210f170(const char *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 ret;
-    if (data_02155c94[2] != 0 && arg0 != NULL) {
+/* Allocate a texture with its supplied or overridden tracking name, then clear the context. */
+s32 func_0210f170(const char *contextName, s32 byteCount, s32 is4x4Compressed, s32 options) {
+    s32 allocationKey;
+    if (data_02155c94[NAMED_VRAM_TRACKING_ENABLED_WORD] != 0 && contextName != NULL) {
         if (data_02162a80[0] == '\0') {
-            func_02012210(data_02162b00, arg0);
+            func_02012210(data_02162b00, contextName);
         } else {
             func_02012210(data_02162b00, data_02162a80);
         }
-        data_02162a54[0] = 0;
+        data_02162a54[NAMED_VRAM_CONTEXT_ORDINAL_HALFWORD] = 0;
     }
-    ret = data_02156150(arg1, arg2, arg3);
+    allocationKey = data_02156150(byteCount, is4x4Compressed, options);
     data_02162b00[0] = '\0';
-    data_02162a54[0] = 0;
-    return ret;
+    data_02162a54[NAMED_VRAM_CONTEXT_ORDINAL_HALFWORD] = 0;
+    return allocationKey;
 }
 
 /* Expose the supplied or override name during the callback, then clear its context. */
