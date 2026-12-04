@@ -316,17 +316,18 @@ void func_021228d0(u8 *arg0, u8 *arg1, u8 *arg2) {
 }
 
 extern u16 func_02122684(u8 *, u32, u32);
-void func_0212299c(u8 *pResult, u8 *anmObj, u32 dataIdx) {
-    u8 *res = *(u8 **)(anmObj + 8);
-    s32 frame = *(s32 *)(anmObj + 0);
-    s32 maxFrame = *(u16 *)(res + 4) << 12;
-    u32 iFrame;
-    u8 *dict;
-    u8 *data;
-    u32 diff;
-    u32 amb;
-    u32 emi;
-    u32 spec;
+void func_0212299c(u8 *result, u8 *animationObject, u32 materialIndex) {
+    /* Sample diffuse, ambient, specular, emission and alpha tracks into material commands. */
+    u8 *resource = *(u8 **)(animationObject + MATERIAL_ANM_RESOURCE);
+    s32 frame = *(s32 *)(animationObject + MATERIAL_ANM_FRAME);
+    s32 maxFrame = *(u16 *)(resource + MATERIAL_RES_FRAME_COUNT) << 12;
+    u32 integerFrame;
+    u8 *dictionary;
+    u8 *tracks;
+    u32 diffuse;
+    u32 ambient;
+    u32 emission;
+    u32 specular;
     u32 alpha;
 
     if (frame >= maxFrame) {
@@ -334,26 +335,26 @@ void func_0212299c(u8 *pResult, u8 *anmObj, u32 dataIdx) {
     } else if (frame < 0) {
         frame = 0;
     }
-    iFrame = frame >> 12;
+    integerFrame = frame >> 12;
 
-    dict = res + 8;
-    if (dict != NULL && (u32)(u16)dataIdx < (u32)res[9]) {
-        u8 *p = dict + *(u16 *)(res + 0xe);
-        data = (p + 4) + *(u16 *)p * (u16)dataIdx;
+    dictionary = resource + MATERIAL_RES_DICTIONARY;
+    if (dictionary != NULL && (u32)(u16)materialIndex < (u32)resource[MATERIAL_RES_ENTRY_COUNT]) {
+        u8 *entries = dictionary + *(u16 *)(resource + MATERIAL_RES_ENTRY_OFFSET);
+        tracks = (entries + 4) + *(u16 *)entries * (u16)materialIndex;
     } else {
-        data = NULL;
+        tracks = NULL;
     }
 
-    diff = func_02122684(res, *(u32 *)(data + 0), iFrame);
-    amb = func_02122684(res, *(u32 *)(data + 4), iFrame);
-    *(u32 *)(pResult + 4) = diff | (amb << 16) | (((*(u32 *)(pResult + 4) & 0x8000) != 0) << 15);
+    diffuse = func_02122684(resource, *(u32 *)(tracks + MATERIAL_TRACK_DIFFUSE), integerFrame);
+    ambient = func_02122684(resource, *(u32 *)(tracks + MATERIAL_TRACK_AMBIENT), integerFrame);
+    *(u32 *)(result + MATERIAL_RESULT_DIFFUSE_AMBIENT) = diffuse | (ambient << 16) | (((*(u32 *)(result + MATERIAL_RESULT_DIFFUSE_AMBIENT) & MATERIAL_COLOR_COMMAND_FLAG) != 0) << 15);
 
-    emi = func_02122684(res, *(u32 *)(data + 0xc), iFrame);
-    spec = func_02122684(res, *(u32 *)(data + 8), iFrame);
-    *(u32 *)(pResult + 8) = spec | (emi << 16) | (((*(u32 *)(pResult + 8) & 0x8000) != 0) << 15);
+    emission = func_02122684(resource, *(u32 *)(tracks + MATERIAL_TRACK_EMISSION), integerFrame);
+    specular = func_02122684(resource, *(u32 *)(tracks + MATERIAL_TRACK_SPECULAR), integerFrame);
+    *(u32 *)(result + MATERIAL_RESULT_SPECULAR_EMISSION) = specular | (emission << 16) | (((*(u32 *)(result + MATERIAL_RESULT_SPECULAR_EMISSION) & MATERIAL_COLOR_COMMAND_FLAG) != 0) << 15);
 
-    alpha = func_021227e4(res, *(u32 *)(data + 0x10), iFrame);
-    *(u32 *)(pResult + 0xc) = (*(u32 *)(pResult + 0xc) & ~0x1f0000) | (alpha << 16);
+    alpha = func_021227e4(resource, *(u32 *)(tracks + MATERIAL_TRACK_ALPHA), integerFrame);
+    *(u32 *)(result + MATERIAL_RESULT_POLYGON_ATTR) = (*(u32 *)(result + MATERIAL_RESULT_POLYGON_ATTR) & ~MATERIAL_POLYGON_ALPHA_MASK) | (alpha << 16);
 }
 
 #pragma optimization_level 3
