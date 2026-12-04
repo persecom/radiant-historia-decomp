@@ -27,6 +27,20 @@ enum LineStripRenderConstant {
     LINE_STRIP_COLOR_RED = 0x1f,
     GX_PRIMITIVE_QUAD_STRIP = 3
 };
+/* Untextured rectangle descriptor halfwords; optional corner colors follow. */
+enum SolidQuadDescriptorIndex {
+    SOLID_QUAD_FLAGS, SOLID_QUAD_X, SOLID_QUAD_Y, SOLID_QUAD_Z,
+    SOLID_QUAD_WIDTH, SOLID_QUAD_HEIGHT, SOLID_QUAD_COLOR
+};
+
+/* Field letterbox animation is eight steps of two pixels. */
+enum FieldOverlayConstant {
+    FIELD_LETTERBOX_ENABLED = 0x334, FIELD_LETTERBOX_STEP = 0x335,
+    FIELD_LETTERBOX_STEPS = 8, FIELD_LETTERBOX_HEIGHT = 16,
+    FIELD_OVERLAY_FADE_ENABLED = 0x18, FIELD_OVERLAY_FADE_ALPHA = 0x1a,
+    FIELD_LETTERBOX_POLYGON_ATTR = 0x1f0080
+};
+
 #define QUAD_VISIBLE 1
 #define QUAD_EMITTED_POLYGONS 2
 
