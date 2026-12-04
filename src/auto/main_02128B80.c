@@ -561,18 +561,20 @@ void func_02129894(void) {
     data_02173488 = 1;
 }
 
-void func_021298a8(u8 *p) {
-s32 result;
-if(*(s32 *)(p+0xc)==1) *(s32 *)(p+0xc)=2;
-if(*(s32 *)(p+0xc)!=2) return;
-if(*(s32 *)(p+0x14)==1){
-*(s32 *)(p+0x10)=func_0212a9fc(*(u32 *)(p+0x18),*(u32 *)(p+0x1c),*(u32 *)(p+0x20),p+0x28,*(s16 *)(p+0x30),*(s16 *)(p+0x32),p+0x34,*(s16 *)(p+0x36),*(s16 *)(p+0x38));
-} else {
-result=func_0212b354(*(u32 *)(p+0x18),*(u32 *)(p+0x1c),*(u32 *)(p+0x20),p+0x28,*(u32 *)(p+0x24),p+0x2c,*(s16 *)(p+0x30),*(s16 *)(p+0x32),p+0x34,*(s16 *)(p+0x36),*(s16 *)(p+0x38));
-*(s32 *)(p+0x10)=result;
-if(result%2==1) func_02129894();
-}
-*(s32 *)(p+0xc)=3;
+/* Run a queued encrypted ADX decode job and retain its decoded block count. */
+void func_021298a8(u8 *job) {
+    s32 decodedBlocks;
+    if (*(s32 *)(job + ADX_JOB_STATE) == ADX_JOB_QUEUED)
+        *(s32 *)(job + ADX_JOB_STATE) = ADX_JOB_RUNNING;
+    if (*(s32 *)(job + ADX_JOB_STATE) != ADX_JOB_RUNNING) return;
+    if (*(s32 *)(job + ADX_JOB_CHANNELS) == 1) {
+        *(s32 *)(job + ADX_JOB_BLOCKS_DECODED) = func_0212a9fc(*(u32 *)(job + ADX_JOB_INPUT), *(u32 *)(job + ADX_JOB_BLOCK_COUNT), *(u32 *)(job + ADX_JOB_OUTPUT_LEFT), job + ADX_JOB_HISTORY_LEFT, *(s16 *)(job + ADX_JOB_COEF1), *(s16 *)(job + ADX_JOB_COEF2), job + ADX_JOB_KEY, *(s16 *)(job + ADX_JOB_KEY_MULTIPLIER), *(s16 *)(job + ADX_JOB_KEY_INCREMENT));
+    } else {
+        decodedBlocks = func_0212b354(*(u32 *)(job + ADX_JOB_INPUT), *(u32 *)(job + ADX_JOB_BLOCK_COUNT), *(u32 *)(job + ADX_JOB_OUTPUT_LEFT), job + ADX_JOB_HISTORY_LEFT, *(u32 *)(job + ADX_JOB_OUTPUT_RIGHT), job + ADX_JOB_HISTORY_RIGHT, *(s16 *)(job + ADX_JOB_COEF1), *(s16 *)(job + ADX_JOB_COEF2), job + ADX_JOB_KEY, *(s16 *)(job + ADX_JOB_KEY_MULTIPLIER), *(s16 *)(job + ADX_JOB_KEY_INCREMENT));
+        *(s32 *)(job + ADX_JOB_BLOCKS_DECODED) = decodedBlocks;
+        if (decodedBlocks % 2 == 1) func_02129894();
+    }
+    *(s32 *)(job + ADX_JOB_STATE) = ADX_JOB_COMPLETE;
 }
 
 void func_0212999c(u8 *arg0, s32 arg1) {
