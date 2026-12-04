@@ -295,29 +295,30 @@ void func_0203ee20(s32 drawListMode) {
     *(u8 *)(data_021600a0 + TEXTURED_OVERLAY_ENABLED) = 1;
 }
 
-void func_0203ef0c(s32 arg0) {
-    u8 *node;
+/* Free overlay textures, unregister its update and draw tasks, and release the overlay. */
+void func_0203ef0c(s32 drawListMode) {
+    u8 *texture;
     if (data_021600a0 == NULL) {
         return;
     }
-    node = *(u8 **)(data_021600a0 + 0x28);
-    while (node != NULL) {
-        u8 *next = *(u8 **)(node + 0xc);
-        linked_list_remove(data_021600a0 + 0x28, node);
-        if (*(void **)(node + 0) != NULL) {
-            func_0210c5dc(*(void **)(node + 0));
-            *(u32 *)(node + 0) = 0;
+    texture = *(u8 **)(data_021600a0 + TEXTURED_OVERLAY_TEXTURES);
+    while (texture != NULL) {
+        u8 *nextTexture = *(u8 **)(texture + TEXTURED_OVERLAY_TEXTURE_NEXT);
+        linked_list_remove(data_021600a0 + TEXTURED_OVERLAY_TEXTURES, texture);
+        if (*(void **)(texture + TEXTURED_OVERLAY_TEXTURE_DATA) != NULL) {
+            func_0210c5dc(*(void **)(texture + TEXTURED_OVERLAY_TEXTURE_DATA));
+            *(u32 *)(texture + TEXTURED_OVERLAY_TEXTURE_DATA) = 0;
         }
-        if (node != NULL) {
-            func_0210c5dc(node);
+        if (texture != NULL) {
+            func_0210c5dc(texture);
         }
-        node = next;
+        texture = nextTexture;
     }
     func_0210da14(data_021600a0);
-    if (arg0 == 0) {
-        func_0210dba0(data_021600a0 + 0x14);
+    if (drawListMode == 0) {
+        func_0210dba0(data_021600a0 + TEXTURED_OVERLAY_DRAW_TASK);
     } else {
-        func_0210dbe8((s32)(data_021600a0 + 0x14));
+        func_0210dbe8((s32)(data_021600a0 + TEXTURED_OVERLAY_DRAW_TASK));
     }
     if (data_021600a0 != NULL) {
         func_0210c5dc(data_021600a0);
