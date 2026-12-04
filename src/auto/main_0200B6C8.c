@@ -49,19 +49,20 @@ s32 func_0200b6c8(u32 *arg0, u32 arg1, u32 arg2) {
     return 1;
 }
 
-void func_0200b710(u32 *arg0, u32 arg1) {
-    u32 *arc = (u32 *)arg0[2];
-    if (arc[3] & 4) {
-        u32 bak = func_02008128();
-        arc[3] |= 8;
-        arc[5] = arg1;
-        func_02006560(&arc[6]);
-        func_0200813c(bak);
+/* Finish the archive's active request, waking a synchronous waiter or starting the next request. */
+void func_0200b710(u32 *archive, u32 result) {
+    u32 *request = (u32 *)archive[FS_ARCHIVE_QUEUE_OFFSET / sizeof(u32)];
+    if (request[FS_FILE_FLAGS_OFFSET / sizeof(u32)] & FS_FILE_SYNC) {
+        u32 savedInterrupts = func_02008128();
+        request[FS_FILE_FLAGS_OFFSET / sizeof(u32)] |= 8;
+        request[FS_FILE_RESULT_OFFSET / sizeof(u32)] = result;
+        func_02006560(&request[FS_FILE_WAIT_QUEUE_OFFSET / sizeof(u32)]);
+        func_0200813c(savedInterrupts);
     } else {
-        func_0200a884(arc);
-        void *res = (void *)func_0200ad00(arg0, 1);
-        if (res != 0) {
-            func_0200aeac(res);
+        func_0200a884(request);
+        void *nextRequest = (void *)func_0200ad00(archive, 1);
+        if (nextRequest != 0) {
+            func_0200aeac(nextRequest);
         }
     }
 }
