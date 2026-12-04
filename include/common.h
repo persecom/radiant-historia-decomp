@@ -4,6 +4,13 @@
 #define COMMON_H
 /* Geometry matrix commands and GXSTAT stack control. */
 /* TimeMove page owns a list of transient nodes and three message files. */
+/* Shared graphics resource state stores three allocation keys and two task records. */
+enum GraphicsResourceCleanupLayout {
+    GRAPHICS_RESOURCE_SECOND_KEY = 8,
+    GRAPHICS_RESOURCE_THIRD_KEY = 0x10,
+    GRAPHICS_RESOURCE_PRIMARY_TASK = 0x1c,
+    GRAPHICS_RESOURCE_SECONDARY_TASK = 0x30
+};
 enum TimeMoveCleanupLayout {
     TIMEMOVE_TRANSIENT_LIST = 0x1d4,
     TIMEMOVE_MENU_STATE = 0x3f,
