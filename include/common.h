@@ -2,6 +2,13 @@
  * in new headers next to it. */
 #ifndef COMMON_H
 #define COMMON_H
+/* Linear stream buffer: returning a read chunk restores availability and rewinds its offset. */
+enum StreamChunkBufferLayout {
+ STREAM_CHUNK_VALID = 4, STREAM_CHUNK_AVAILABLE = 0xc,
+ STREAM_CHUNK_OFFSET = 0x10, STREAM_CHUNK_BASE = 0x14,
+ STREAM_CHUNK_CAPACITY = 0x18, STREAM_CHUNK_ERROR_CALLBACK = 0x1c,
+ STREAM_CHUNK_ERROR_CONTEXT = 0x20, STREAM_CHUNK_INVALID_MODE = -3
+};
 /* Paired character sprites in the equipment menu and their slide-in state. */
 enum EquipmentPortraitLayout {
  EQUIPMENT_PORTRAIT_LEFT = 0x5564, EQUIPMENT_PORTRAIT_RIGHT = 0x5568,
