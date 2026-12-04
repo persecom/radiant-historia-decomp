@@ -432,16 +432,17 @@ void func_020119e4(u32 *context, void *digest) {
 
 extern void func_020119e4(u32 *, void *);
 extern s32 func_02011c70(s32, s32, s32, s32, s32, void *);
-s32 func_02011bdc(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    u8 buf1[0x60];
-    u8 buf2[0x14];
-    u32 ctx[7] = { 0x14, 0x40 };
-    ctx[2] = (u32)buf1;
-    ctx[3] = (u32)buf2;
-    ctx[4] = (u32)func_020118fc;
-    ctx[5] = (u32)func_02011950;
-    ctx[6] = (u32)func_020119e4;
-    return func_02011c70(arg0, arg1, arg2, arg3, arg4, ctx);
+s32 func_02011bdc(s32 output, s32 message, s32 messageSize, s32 key, s32 keySize) {
+    /* Compute HMAC-SHA1 using stack storage for the hash context and inner digest. */
+    u8 hashContext[SHA1_CONTEXT_BYTES];
+    u8 innerDigest[SHA1_DIGEST_BYTES];
+    u32 descriptor[HMAC_DESCRIPTOR_WORDS] = { SHA1_DIGEST_BYTES, SHA1_BLOCK_BYTES };
+    descriptor[HMAC_DESCRIPTOR_CONTEXT] = (u32)hashContext;
+    descriptor[HMAC_DESCRIPTOR_DIGEST] = (u32)innerDigest;
+    descriptor[HMAC_DESCRIPTOR_INIT] = (u32)func_020118fc;
+    descriptor[HMAC_DESCRIPTOR_UPDATE] = (u32)func_02011950;
+    descriptor[HMAC_DESCRIPTOR_FINISH] = (u32)func_020119e4;
+    return func_02011c70(output, message, messageSize, key, keySize, descriptor);
 }
 
 /* Compute HMAC with hash callbacks, reducing an oversized key before the two hash passes. */
