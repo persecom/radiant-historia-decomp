@@ -143,13 +143,14 @@ s32 func_02002158(const s32 *a, const s32 *b) {
     return (s32)(((s64)a[0] * b[0] + (s64)a[1] * b[1] + (s64)a[2] * b[2] + 0x800) >> 12);
 }
 
-void func_02002194(const s32 *a, const s32 *b, s32 *ab) {
-    s32 x = (s32)(((s64)a[1] * b[2] - (s64)a[2] * b[1] + 0x800) >> 12);
-    s32 y = (s32)(((s64)a[2] * b[0] - (s64)a[0] * b[2] + 0x800) >> 12);
-    s32 z = (s32)(((s64)a[0] * b[1] - (s64)a[1] * b[0] + 0x800) >> 12);
-    ab[0] = x;
-    ab[1] = y;
-    ab[2] = z;
+/* Compute the rounded Q20.12 cross product, allowing output to alias either input. */
+void func_02002194(const s32 *left, const s32 *right, s32 *crossProduct) {
+    s32 x = (s32)(((s64)left[1] * right[2] - (s64)left[2] * right[1] + FX_PROJECTION_ROUND_12) >> 12);
+    s32 y = (s32)(((s64)left[2] * right[0] - (s64)left[0] * right[2] + FX_PROJECTION_ROUND_12) >> 12);
+    s32 z = (s32)(((s64)left[0] * right[1] - (s64)left[1] * right[0] + FX_PROJECTION_ROUND_12) >> 12);
+    crossProduct[0] = x;
+    crossProduct[1] = y;
+    crossProduct[2] = z;
 }
 
 s32 func_02002214(const s32 *v) {
