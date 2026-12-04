@@ -1,5 +1,6 @@
 /* 59 functions from 0x02005C90 to 0x02006C38 (main), found by ds-decomp. */
 #include "common.h"
+#include "thread_scheduler.h"
 extern u8 data_0215ce04[], data_0215d058[], data_027e0000[];
 extern u32 data_0215ced0[];
 extern u8 SDK_SYS_STACKSIZE[], SDK_IRQ_STACKSIZE[];
@@ -296,46 +297,40 @@ void func_02006070(u8 *arg0) {
 
 extern u32 func_0200818c(void);
 extern s32 func_020068b0(void *);
+/* Switch to the first runnable thread unless scheduling is disabled or deferred. */
 void func_020060b8(void) {
-    u32 *ce00;
-    u8 *r6;
-    u8 *r5;
-    void (*cb)(void *, void *);
-
+    u32 *schedulerFlags;
+    u8 *currentThread;
+    u8 *nextThread;
+    void (*switchCallback)(void *, void *);
     if (data_0215cde4[1] != 0) {
         return;
     }
-
-    ce00 = data_0215ce00;
-    if (*(u16 *)((u8 *)data_0215cde4 + 0x1e) != 0 || func_0200818c() == 0x12) {
-        *(u16 *)ce00 = 1;
+    schedulerFlags = data_0215ce00;
+    if (*(u16 *)((u8 *)data_0215cde4 + 0x1e) != 0 || func_0200818c() == ARM_PROCESSOR_MODE_IRQ) {
+        *(u16 *)schedulerFlags = 1;
         return;
     }
-
-    r6 = *(u8 **)data_0215cde4[2];
-    r5 = func_020065f0();
-    if (r6 == r5 || r5 == NULL) {
+    currentThread = *(u8 **)data_0215cde4[2];
+    nextThread = func_020065f0();
+    if (currentThread == nextThread || nextThread == NULL) {
         return;
     }
-
-    if (*(u32 *)(r6 + 0x64) != 2) {
-        if (func_020068b0(r6) != 0) {
+    if (*(u32 *)(currentThread + THREAD_CONTEXT_STATE_OFFSET) != THREAD_STATE_TERMINATED) {
+        if (func_020068b0(currentThread) != 0) {
             return;
         }
     }
-
-    cb = (void (*)(void *, void *))data_0215cde4[0];
-    if (cb != NULL) {
-        cb(r6, r5);
+    switchCallback = (void (*)(void *, void *))data_0215cde4[0];
+    if (switchCallback != NULL) {
+        switchCallback(currentThread, nextThread);
     }
-
-    cb = (void (*)(void *, void *))ce00[3];
-    if (cb != NULL) {
-        cb(r6, r5);
+    switchCallback = (void (*)(void *, void *))schedulerFlags[3];
+    if (switchCallback != NULL) {
+        switchCallback(currentThread, nextThread);
     }
-
-    data_0215cde4[8] = (u32)r5;
-    func_020068fc(r5);
+    data_0215cde4[8] = (u32)nextThread;
+    func_020068fc(nextThread);
 }
 
 #pragma push
