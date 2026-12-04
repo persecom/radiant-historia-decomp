@@ -29,10 +29,21 @@ extern void linked_list_remove(void *, void *);
 extern void func_0210c5dc(void *);
 
 void func_02021e78(void) {
- char buf[0x14]; void *p; u32 res,a,b;
- func_02005e80(buf,data_02145fdc); p=func_0210c594(0x60,data_02155c3c); res=func_021092d8(buf); *(u32 *)p=res; if(res==0)return;
- do { a=func_02092994(*(u32 *)p,0); b=func_02092994(*(u32 *)p,0); func_02022088(a,b); } while(func_02109444(*(void **)p)!=0);
- func_0210c970(p);
+    /* Load initial inventory quantities from Prm/Init/item.csv. */
+    char filePath[0x14];
+    void *readerContext;
+    u32 csvReader, itemId, quantity;
+    func_02005e80(filePath, data_02145fdc);
+    readerContext = func_0210c594(0x60, data_02155c3c);
+    csvReader = func_021092d8(filePath);
+    *(u32 *)readerContext = csvReader;
+    if (csvReader == 0) return;
+    do {
+        itemId = func_02092994(*(u32 *)readerContext, 0);
+        quantity = func_02092994(*(u32 *)readerContext, 0);
+        func_02022088(itemId, quantity);
+    } while (func_02109444(*(void **)readerContext) != 0);
+    func_0210c970(readerContext);
 }
 
 void *func_02021f10(s32 arg0) {
