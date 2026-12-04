@@ -185,22 +185,23 @@ s32 func_0213443c(u8 *arg0) {
     return 0;
 }
 
-s32 func_02134468(u8 *p,s32 count,void *buf) {
- register s32 zero=0;
- if(!p) {func_02133dd0(zero,data_0215bd44);return zero;}
- if(count<0) {func_02133dd0((s32)p,data_0215bd5c);return zero;}
- if(!buf) {func_02133dd0((s32)p,data_0215bd80);return zero;}
- if(count>=0x100000) {func_02133dd0((s32)p,data_0215bda4);return zero;}
- if(*(s32 *)(p+0x50)==2)return zero;
- if(count==0) {p[1]=1;return zero;}
- func_0213807c();
- *(s32 *)(p+0x6c)=count;
- *(s32 *)(p+0x74)=count**(s32 *)(p+0x58);
- *(s32 *)(p+0x50)=1;
- *(void **)(p+0x54)=buf;
- p[1]=2;
- func_0213808c();
- return *(s32 *)(p+0x6c);
+/* Queue a sector read into the supplied buffer after validating the request. */
+s32 func_02134468(u8 *handle, s32 sectorCount, void *buffer) {
+    register s32 zero = 0;
+    if (!handle) {func_02133dd0(zero,data_0215bd44);return zero;}
+    if (sectorCount < 0) {func_02133dd0((s32)handle,data_0215bd5c);return zero;}
+    if (!buffer) {func_02133dd0((s32)handle,data_0215bd80);return zero;}
+    if (sectorCount >= NITRO_CI_MAX_REQUEST_SECTORS) {func_02133dd0((s32)handle,data_0215bda4);return zero;}
+    if (*(s32 *)(handle + NITRO_CI_REQUEST_STATE) == NITRO_CI_REQUEST_ACTIVE) return zero;
+    if (sectorCount == 0) {handle[NITRO_CI_READ_STATE]=NITRO_CI_READ_COMPLETE;return zero;}
+    func_0213807c();
+    *(s32 *)(handle + NITRO_CI_REQUEST_SECTORS) = sectorCount;
+    *(s32 *)(handle + NITRO_CI_REQUEST_BYTES) = sectorCount * *(s32 *)(handle + NITRO_CI_SECTOR_SIZE);
+    *(s32 *)(handle + NITRO_CI_REQUEST_STATE) = NITRO_CI_REQUEST_QUEUED;
+    *(void **)(handle + NITRO_CI_READ_BUFFER) = buffer;
+    handle[NITRO_CI_READ_STATE] = NITRO_CI_READ_PENDING;
+    func_0213808c();
+    return *(s32 *)(handle + NITRO_CI_REQUEST_SECTORS);
 }
 
 void func_02134544(u8 *arg0) {
