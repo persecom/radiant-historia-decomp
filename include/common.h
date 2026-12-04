@@ -3312,6 +3312,14 @@ enum AdxtMainServiceLayout {
 enum AdxtFileRangeConstants { ADXT_SECTOR_BYTE_SHIFT = 11 };
 /* ADXT channel streams expose reset as virtual method five. */
 enum AdxtStreamMethods { ADXT_STREAM_RESET_SLOT = 5 };
+/* Texture/palette records use DS texture size exponents and texture format codes. */
+enum TextureResourceLayout {
+    TEXTURE_RESOURCE_BYTES = 0x1c, TEXTURE_RESOURCE_NODE_BYTES = 0x10,
+    TEXTURE_RESOURCE_WIDTH_SHIFT = 0x10, TEXTURE_RESOURCE_HEIGHT_SHIFT = 0x14,
+    TEXTURE_RESOURCE_FORMAT = 0x18,
+    TEXTURE_REQUEST_WIDTH_SHIFT = 8, TEXTURE_REQUEST_HEIGHT_SHIFT = 0xc,
+    TEXTURE_REQUEST_FORMAT = 0x10, TEXTURE_RESOURCE_NODE_ID = 4
+};
 /* Battle unit gauge gains depend on the event code and an unlock flag in battle state. */
 enum BattleUnitGaugeLayout {
     BATTLE_UNIT_GAUGE = 0x5a, BATTLE_GAUGE_ENABLED = 0x11c,
