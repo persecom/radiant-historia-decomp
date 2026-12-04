@@ -60,4 +60,10 @@ enum FieldActorModelId {
     FIELD_MODEL_SPECIAL_BASE = 5000,
     FIELD_MODEL_SPECIAL_END = 6000
 };
+/* Distances in the proximity configuration are integer world units. */
+enum FieldActorProximityLayout {
+    FIELD_AI_NEAR_RADIUS = 0x1e,
+    FIELD_AI_FAR_RADIUS = 0x20,
+    FIELD_AI_REACTION_RADIUS = 0x22
+};
 #endif
