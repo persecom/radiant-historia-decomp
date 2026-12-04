@@ -90,21 +90,22 @@ void func_02055bac(void) {
     } while (element != NULL);
 }
 
-void func_02055c90(s32 arg0) {
-    UnkData_02055c90 buf;
-    u8 unk8[0x28];
-    u8 unk0[0x8];
-    u8 i;
+/* Load the fixed and area-specific HUD textures, then snapshot allocation counters. */
+void func_02055c90(s32 areaId) {
+    UnkData_02055c90 textureConfigs;
+    u8 allocatorCounters[0x28];
+    u8 allocationTotals[0x8];
+    u8 textureIndex;
 
-    buf = data_0213f31c;
-    for (i = 0; i < 2; i++) {
-        if (i == 1) {
-            func_02005e80(buf.entries[i].f0, data_02146550, arg0);
+    textureConfigs = data_0213f31c;
+    for (textureIndex = 0; textureIndex < 2; textureIndex++) {
+        if (textureIndex == 1) {
+            func_02005e80(*(char **)&textureConfigs.entries[textureIndex], data_02146550, areaId);
         }
-        func_02055d28(&buf.entries[i], i);
+        func_02055d28(&textureConfigs.entries[textureIndex], textureIndex);
     }
-    func_02124e68(unk8);
-    func_0212501c(unk0);
+    func_02124e68(allocatorCounters);
+    func_0212501c(allocationTotals);
 }
 
 /* Load a texture/palette resource and register it in the HUD texture list. */
