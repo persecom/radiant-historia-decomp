@@ -103,25 +103,26 @@ void func_020c4fa4(u8 *panel) {
     }
 }
 
-void func_020c50b4(u16 *a, s32 mode) {
-    if (mode == 0) {
-        a[0] = 1;
-        a[1] = 0;
-        a[2] = 0;
-        a[3] = 0;
-        a[4] = 0;
-        a[5] = 0;
-        a[6] = 0;
+void func_020c50b4(u16 *animation, s32 mode) {
+    /* Initialize the strip panel animation at its closed or fully open endpoint. */
+    if (mode == STRIP_PANEL_OPEN) {
+        animation[STRIP_PANEL_SCALE_PERCENT] = 1;
+        animation[STRIP_PANEL_REVEAL_X] = 0;
+        animation[STRIP_PANEL_FRAME] = 0;
+        animation[STRIP_PANEL_BRIGHTNESS] = 0;
+        animation[STRIP_PANEL_HEIGHT] = 0;
+        animation[STRIP_PANEL_TRANSLATE_Y] = 0;
+        animation[STRIP_PANEL_TRANSLATE_X] = 0;
         return;
     }
-    if (mode != 1) return;
-    a[0] = 100;
-    a[1] = 0x100;
-    a[2] = 8;
-    a[3] = 0x1f;
-    a[4] = 0xc0;
-    a[5] = 0;
-    a[6] = 0;
+    if (mode != STRIP_PANEL_CLOSE) return;
+    animation[STRIP_PANEL_SCALE_PERCENT] = 100;
+    animation[STRIP_PANEL_REVEAL_X] = 0x100;
+    animation[STRIP_PANEL_FRAME] = 8;
+    animation[STRIP_PANEL_BRIGHTNESS] = 0x1f;
+    animation[STRIP_PANEL_HEIGHT] = 0xc0;
+    animation[STRIP_PANEL_TRANSLATE_Y] = 0;
+    animation[STRIP_PANEL_TRANSLATE_X] = 0;
 }
 
 /* Advance the panel opening or closing animation; return one after clamping its endpoint. */
