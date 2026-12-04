@@ -507,27 +507,28 @@ void func_02113130(void) {
 
 extern u8 data_02155d84[20];
 void func_02113294(void) {
- void *file=func_021092d8(data_02155d84);
- if(file!=NULL) {
+ /* Load armor CSV rows into the armor record list. */
+ void *csv=func_021092d8(data_02155d84);
+ if(csv!=NULL) {
   do {
-   u8 *entry=(u8 *)func_0210c594(0x2c,data_02155c3c);
-   *(u16 *)entry=func_020f685c(file,0);
-   *(s32 *)(entry+4)=func_020f685c(file,0);
-   *(u16 *)(entry+8)|=(u16)(func_020f685c(file,0)!=0?1:0);
-   *(s32 *)(entry+12)=func_020f685c(file,0);
-   func_021093f0(file);
-   func_021093f0(file);
-   *(u16 *)(entry+18)=func_020f685c(file,0);
-   *(u16 *)(entry+20)=func_020f685c(file,0);
-   *(u16 *)(entry+22)=func_020f685c(file,0);
-   *(u16 *)(entry+24)=func_020f685c(file,0);
-   *(u16 *)(entry+26)=func_020f685c(file,0);
-   *(u16 *)(entry+28)=func_020f685c(file,0);
-   *(u16 *)(entry+30)=func_020f685c(file,0);
-   *(u16 *)(entry+32)=func_020f685c(file,0);
-   func_021167f0(data_0216bf88+24,entry);
-  }while(func_02109444(file)!=0);
+   u8 *record=(u8 *)func_0210c594(0x2c,data_02155c3c);
+   *(u16 *)record=func_020f685c(csv,0);
+   *(s32 *)(record+4)=func_020f685c(csv,0);
+   *(u16 *)(record+8)|=(u16)(func_020f685c(csv,0)!=0?1:0);
+   *(s32 *)(record+12)=func_020f685c(csv,0);
+   func_021093f0(csv);
+   func_021093f0(csv);
+   *(u16 *)(record+18)=func_020f685c(csv,0);
+   *(u16 *)(record+20)=func_020f685c(csv,0);
+   *(u16 *)(record+22)=func_020f685c(csv,0);
+   *(u16 *)(record+24)=func_020f685c(csv,0);
+   *(u16 *)(record+26)=func_020f685c(csv,0);
+   *(u16 *)(record+28)=func_020f685c(csv,0);
+   *(u16 *)(record+30)=func_020f685c(csv,0);
+   *(u16 *)(record+32)=func_020f685c(csv,0);
+   func_021167f0(data_0216bf88+24,record);
+  }while(func_02109444(csv)!=0);
  }
- if(file!=NULL) func_021093b0(file);
+ if(csv!=NULL) func_021093b0(csv);
 }
 
