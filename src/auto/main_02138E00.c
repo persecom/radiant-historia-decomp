@@ -424,18 +424,21 @@ void func_02139804(void *arg0) {
     }
 }
 
-void func_021398d0(void *arg) {
- u8 *arg0=arg; s32 i; u8 *p; void *obj,*state;
- if(*(s8 *)(arg0+0xac)!=1) return;
- for(i=0;i<*(s32 *)(arg0+0xa8);i++) {
- p=arg0+0x18+i*12; obj=((void **)arg0)[i]; state=*(void **)(p+8);
- if((*(s32 (**)(void *))(*(u8 **)obj+0x2c))(obj)==3) func_02126d1c(state);
- if(func_02126c88(state)==0 && *(s8 *)(p+4)!=0) {
- p[4]=0; func_021396f0(arg0,p);
- }
- }
- if(func_02139a34(arg0)!=1) return;
- if(*(void **)(arg0+0xe0)) (*(void (**)(void *,s32))(arg0+0xe0))(arg0,6);
- func_021396e8(arg0,0);
+void func_021398d0(void *context) {
+    /* Poll channel completion, run pending actions, and notify when playback finishes. */
+    u8 *playback = context; s32 channelIndex; u8 *channel; void *source, *decoder;
+    if (*(s8 *)(playback + STREAM_PLAYBACK_POLL_ACTIVE) != 1) return;
+    for (channelIndex = 0; channelIndex < *(s32 *)(playback + STREAM_PLAYBACK_CHANNEL_COUNT); channelIndex++) {
+        channel = playback + STREAM_PLAYBACK_CHANNELS + channelIndex * STREAM_PLAYBACK_CHANNEL_BYTES;
+        source = ((void **)playback)[channelIndex];
+        decoder = *(void **)(channel + STREAM_CHANNEL_DECODER);
+        if ((*(s32 (**)(void *))(*(u8 **)source + STREAM_SOURCE_STATUS_METHOD))(source) == STREAM_SOURCE_FINISHED) func_02126d1c(decoder);
+        if (func_02126c88(decoder) == 0 && *(s8 *)(channel + STREAM_CHANNEL_PENDING) != 0) {
+            channel[STREAM_CHANNEL_PENDING] = 0; func_021396f0(playback, channel);
+        }
+    }
+    if (func_02139a34(playback) != 1) return;
+    if (*(void **)(playback + STREAM_PLAYBACK_CALLBACK)) (*(void (**)(void *, s32))(playback + STREAM_PLAYBACK_CALLBACK))(playback, STREAM_PLAYBACK_FINISHED_EVENT);
+    func_021396e8(playback, 0);
 }
 
