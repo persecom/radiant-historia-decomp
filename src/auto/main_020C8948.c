@@ -304,19 +304,22 @@ void func_020c8ee4(u8 *arg0, u16 *arg1)
   func_020c8f20(arg0);
 }
 
-void func_020c8f20(u8 *arg0) {
-u16 vals[6];
-u16 *ptrs[3];
-u16 *ids = vals;
-u16 i;
-vals[0]=data_02144600[0]; vals[1]=data_02144600[1]; vals[2]=data_02144600[2]; vals[3]=data_02144600[3]; vals[4]=data_02144600[4]; vals[5]=data_02144600[5];
-ptrs[0]=(u16 *)(arg0+0x46); ptrs[1]=(u16 *)(arg0+0x4a); ptrs[2]=(u16 *)(arg0+0x4e);
-for(i=0;i<3;i++) {
-u8 *obj=ui_child_list_get(*(void **)(arg0+0x30),ids[i*2]);
-u16 *p=ptrs[i];
-if ((func_020c73d8(obj) != 0 || func_020c7420(obj) != 0) && (i==2 || func_020c73f0(obj) != 0)) *(u16 *)(obj+0x30)=p[1];
-else *(u16 *)(obj+0x30)=p[0];
-}
+/* Select each of three child widget styles from its current state flags. */
+void func_020c8f20(u8 *screen) {
+    u16 childRules[6];
+    u16 *stylePairs[3];
+    u16 *childIds = childRules;
+    u16 childIndex;
+    childRules[0] = data_02144600[0]; childRules[1] = data_02144600[1]; childRules[2] = data_02144600[2]; childRules[3] = data_02144600[3]; childRules[4] = data_02144600[4]; childRules[5] = data_02144600[5];
+    stylePairs[0] = (u16 *)(screen + 0x46); stylePairs[1] = (u16 *)(screen + 0x4a); stylePairs[2] = (u16 *)(screen + 0x4e);
+    for (childIndex = 0; childIndex < 3; childIndex++) {
+        u8 *widget = ui_child_list_get(*(void **)(screen + 0x30), childIds[childIndex * 2]);
+        u16 *styles = stylePairs[childIndex];
+        if ((func_020c73d8(widget) != 0 || func_020c7420(widget) != 0) && (childIndex == 2 || func_020c73f0(widget) != 0))
+            *(u16 *)(widget + 0x30) = styles[1];
+        else
+            *(u16 *)(widget + 0x30) = styles[0];
+    }
 }
 
 void func_020c9000(u8 *list) {
