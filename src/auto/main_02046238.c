@@ -1,5 +1,6 @@
 /* 17 functions from 0x02045E60 to 0x02046E30 (main), found by ds-decomp. */
 #include "common.h"
+#include "field_save_snapshot.h"
 extern u8 *data_0216020c, *data_02160aec;
 extern u16 data_02162908[];
 extern u32 data_0216281c;
@@ -120,39 +121,40 @@ extern u8 data_021464e4[];
 extern u8 data_021464ec[];
 extern u16 func_0204680c(s32, u16);
 extern void func_020bdf24(void *);
+/* Start the entry event script selected by the current TMS area and previous field mode. */
 void func_02046448(void) {
-    u8 *ptr;
+    u8 *fieldState;
 
     *(u32 *)(data_021600ac + 0x10) = 3;
-    ptr = data_02160204;
-    switch (ptr[0x110]) {
+    fieldState = data_02160204;
+    switch (fieldState[FIELD_RUNTIME_TMS_AREA]) {
     case 1:
-        switch (ptr[0xd6]) {
+        switch (fieldState[FIELD_RUNTIME_PREVIOUS_MODE]) {
         case 2:
         case 7:
-            if (*(u16 *)(ptr + 0x70) != 0 && *(u16 *)(ptr + 0xd4) != 0) {
-                ((u8 *)(u32)func_0204680c((s32)data_021464ac, *(u16 *)(ptr + 0x70)))[0x1c1] = 3;
+            if (*(u16 *)(fieldState + FIELD_RUNTIME_EVENT_SCRIPT_ID) != 0 && *(u16 *)(fieldState + FIELD_RUNTIME_EVENT_GROUP) != 0) {
+                ((u8 *)(u32)func_0204680c((s32)data_021464ac, *(u16 *)(fieldState + FIELD_RUNTIME_EVENT_SCRIPT_ID)))[FIELD_ENTRY_SCRIPT_STATE] = 3;
             }
             break;
         case 0x13:
         case 0x1d:
-            *(u16 *)(ptr + 0xd4) = 0xc8;
-            ((u8 *)(u32)func_0204680c((s32)data_021464b4, 0x64))[0x1c1] = 3;
+            *(u16 *)(fieldState + FIELD_RUNTIME_EVENT_GROUP) = 0xc8;
+            ((u8 *)(u32)func_0204680c((s32)data_021464b4, 0x64))[FIELD_ENTRY_SCRIPT_STATE] = 3;
             break;
         case 0x12:
-            ((u8 *)(u32)func_0204680c((s32)data_021464bc, *(u16 *)(ptr + 0x70)))[0x1c1] = 3;
+            ((u8 *)(u32)func_0204680c((s32)data_021464bc, *(u16 *)(fieldState + FIELD_RUNTIME_EVENT_SCRIPT_ID)))[FIELD_ENTRY_SCRIPT_STATE] = 3;
             break;
         }
         func_020bdf24(data_021464c4);
         break;
     case 0:
-        *(u16 *)(ptr + 0xd4) = 0xc8;
-        ((u8 *)(u32)func_0204680c((s32)data_021464d0, 0x65))[0x1c1] = 3;
+        *(u16 *)(fieldState + FIELD_RUNTIME_EVENT_GROUP) = 0xc8;
+        ((u8 *)(u32)func_0204680c((s32)data_021464d0, 0x65))[FIELD_ENTRY_SCRIPT_STATE] = 3;
         func_020bdf24(data_021464d8);
         break;
     case 2:
-        *(u16 *)(ptr + 0xd4) = 0xc8;
-        ((u8 *)(u32)func_0204680c((s32)data_021464e4, 0x67))[0x1c1] = 3;
+        *(u16 *)(fieldState + FIELD_RUNTIME_EVENT_GROUP) = 0xc8;
+        ((u8 *)(u32)func_0204680c((s32)data_021464e4, 0x67))[FIELD_ENTRY_SCRIPT_STATE] = 3;
         func_020bdf24(data_021464ec);
         break;
     }
