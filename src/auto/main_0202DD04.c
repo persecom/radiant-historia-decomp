@@ -191,64 +191,65 @@ s32 func_0202e260(u32 arg0) {
 }
 
 u8 *func_0202e2e8(void) {
-{
-u8 *node;
-u8 *result = NULL;
-s32 best = 999999999;
-u32 i;
-for (i = 0; i < 3; i++) {
-node = *(u8 **)(data_02160244[2+i]+0x10);
-while(node != NULL) {
-u8 *obj = *(u8 **)node;
-if(obj != NULL && *(u8 **)(obj+0x118) != NULL) {
-u8 *p = *(u8 **)(obj+0x118);
-s32 value = *(s32 *)(p+4);
-if(value <= best && value >= 1 && *(u32 *)(p+0x70) != 0) { best=value; result=obj; }
-}
-node = *(u8 **)(node+0xc);
-}
-}
-if(result != NULL) return result;
-}
-{
-u8 *node;
-u8 *result = NULL;
-s32 best = 999999999;
-u32 i;
-for (i = 3; i < 6; i++) {
-node = *(u8 **)(data_02160244[2+i]+0x10);
-while(node != NULL) {
-u8 *obj = *(u8 **)node;
-if(obj != NULL && *(u8 **)(obj+0x118) != NULL) {
-u8 *p = *(u8 **)(obj+0x118);
-s32 value = *(s32 *)(p+4);
-if(value <= best && value >= 1 && *(u32 *)(p+0x70) != 0) { best=value; result=obj; }
-}
-node = *(u8 **)(node+0xc);
-}
-}
-if(result != NULL) return result;
-}
-{
-u8 *node;
-u8 *result = NULL;
-s32 best = 999999999;
-u32 i;
-for (i = 6; i < 9; i++) {
-node = *(u8 **)(data_02160244[2+i]+0x10);
-while(node != NULL) {
-u8 *obj = *(u8 **)node;
-if(obj != NULL && *(u8 **)(obj+0x118) != NULL) {
-u8 *p = *(u8 **)(obj+0x118);
-s32 value = *(s32 *)(p+4);
-if(value <= best && value >= 1 && *(u32 *)(p+0x70) != 0) { best=value; result=obj; }
-}
-node = *(u8 **)(node+0xc);
-}
-}
-if(result != NULL) return result;
-}
-return NULL;
+    /* Select the eligible living actor with least HP, preferring earlier grid rows. */
+    {
+        u8 *node;
+        u8 *target = NULL;
+        s32 lowestHp = 999999999;
+        u32 cellIndex;
+        for (cellIndex = 0; cellIndex < 3; cellIndex++) {
+            node = *(u8 **)(data_02160244[2+cellIndex]+BATTLE_CELL_OCCUPANT_LIST);
+            while(node != NULL) {
+                u8 *actor = *(u8 **)node;
+                if(actor != NULL && *(u8 **)(actor+BATTLE_ACTOR_UNIT_OFFSET) != NULL) {
+                    u8 *unit = *(u8 **)(actor+BATTLE_ACTOR_UNIT_OFFSET);
+                    s32 hp = *(s32 *)(unit+BATTLE_UNIT_HP);
+                    if(hp <= lowestHp && hp >= 1 && *(u32 *)(unit+BATTLE_UNIT_TARGET_ELIGIBILITY) != 0) { lowestHp=hp; target=actor; }
+                }
+                node = *(u8 **)(node+0xc);
+            }
+        }
+        if(target != NULL) return target;
+    }
+    {
+        u8 *node;
+        u8 *target = NULL;
+        s32 lowestHp = 999999999;
+        u32 cellIndex;
+        for (cellIndex = 3; cellIndex < 6; cellIndex++) {
+            node = *(u8 **)(data_02160244[2+cellIndex]+BATTLE_CELL_OCCUPANT_LIST);
+            while(node != NULL) {
+                u8 *actor = *(u8 **)node;
+                if(actor != NULL && *(u8 **)(actor+BATTLE_ACTOR_UNIT_OFFSET) != NULL) {
+                    u8 *unit = *(u8 **)(actor+BATTLE_ACTOR_UNIT_OFFSET);
+                    s32 hp = *(s32 *)(unit+BATTLE_UNIT_HP);
+                    if(hp <= lowestHp && hp >= 1 && *(u32 *)(unit+BATTLE_UNIT_TARGET_ELIGIBILITY) != 0) { lowestHp=hp; target=actor; }
+                }
+                node = *(u8 **)(node+0xc);
+            }
+        }
+        if(target != NULL) return target;
+    }
+    {
+        u8 *node;
+        u8 *target = NULL;
+        s32 lowestHp = 999999999;
+        u32 cellIndex;
+        for (cellIndex = 6; cellIndex < 9; cellIndex++) {
+            node = *(u8 **)(data_02160244[2+cellIndex]+BATTLE_CELL_OCCUPANT_LIST);
+            while(node != NULL) {
+                u8 *actor = *(u8 **)node;
+                if(actor != NULL && *(u8 **)(actor+BATTLE_ACTOR_UNIT_OFFSET) != NULL) {
+                    u8 *unit = *(u8 **)(actor+BATTLE_ACTOR_UNIT_OFFSET);
+                    s32 hp = *(s32 *)(unit+BATTLE_UNIT_HP);
+                    if(hp <= lowestHp && hp >= 1 && *(u32 *)(unit+BATTLE_UNIT_TARGET_ELIGIBILITY) != 0) { lowestHp=hp; target=actor; }
+                }
+                node = *(u8 **)(node+0xc);
+            }
+        }
+        if(target != NULL) return target;
+    }
+    return NULL;
 }
 
 s32 func_0202e468(void) {
