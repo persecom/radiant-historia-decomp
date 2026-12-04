@@ -105,32 +105,33 @@ void func_0211a698(u32 arg0, u32 count, u32 arg2) {
     } while (i < count);
 }
 #pragma opt_propagation off
+/* Queue requested cell-animation transfers for targets drawn during this frame. */
 void func_0211a700(void) {
-    u32 i;
-    s32 j;
-    u8 *p;
-    u32 base;
-    u32 kind;
-    s32 flag;
-    s32 value;
-    for (i = 0; i < data_021701cc[1]; i++) {
-        p = (u8 *)data_021701cc[2] + i * 0x30;
-        if (*(u32 *)(p + 0x1c) != 0) {
-            for (j = 0; j < 3; j++) {
-                flag = 0;
-                if ((*(u32 *)(p + 0x24) & (1 << j)) && (*(u32 *)(p + 0x20) & (1 << j))) {
-                    flag = 1;
+    u32 stateIndex;
+    s32 target;
+    u8 *state;
+    u32 sourceBase;
+    u32 transferKind;
+    s32 shouldTransfer;
+    s32 destination;
+    for (stateIndex = 0; stateIndex < data_021701cc[CELL_TRANSFER_COUNT_WORD]; stateIndex++) {
+        state = (u8 *)data_021701cc[CELL_TRANSFER_STATES_WORD] + stateIndex * CELL_TRANSFER_STATE_SIZE;
+        if (*(u32 *)(state + CELL_TRANSFER_ACTIVE) != 0) {
+            for (target = 0; target < CELL_TRANSFER_TARGET_COUNT; target++) {
+                shouldTransfer = 0;
+                if ((*(u32 *)(state + CELL_TRANSFER_REQUEST_MASK) & (1 << target)) && (*(u32 *)(state + CELL_TRANSFER_DRAWN_MASK) & (1 << target))) {
+                    shouldTransfer = 1;
                 }
-                if (flag) {
-                    kind = data_02144d9c[j];
-                    base = j == 0 ? *(u32 *)(p + 0x14) : *(u32 *)(p + 0x10);
-                    value = func_02118e8c(p, j);
-                    if (((s32 (*)(u32, s32, u32, u32))data_021701cc[0])(kind, value, base + *(u32 *)(p + 0x28), *(u32 *)(p + 0x2c)) != 0) {
-                        *(u32 *)(p + 0x24) &= ~(1 << j);
+                if (shouldTransfer) {
+                    transferKind = data_02144d9c[target];
+                    sourceBase = target == 0 ? *(u32 *)(state + CELL_TRANSFER_TEXTURE_SOURCE) : *(u32 *)(state + CELL_TRANSFER_OBJ_SOURCE);
+                    destination = func_02118e8c(state, target);
+                    if (((s32 (*)(u32, s32, u32, u32))data_021701cc[CELL_TRANSFER_CALLBACK_WORD])(transferKind, destination, sourceBase + *(u32 *)(state + CELL_TRANSFER_SOURCE_OFFSET), *(u32 *)(state + CELL_TRANSFER_BYTE_SIZE)) != 0) {
+                        *(u32 *)(state + CELL_TRANSFER_REQUEST_MASK) &= ~(1 << target);
                     }
                 }
             }
-            *(u32 *)(p + 0x20) = 0;
+            *(u32 *)(state + CELL_TRANSFER_DRAWN_MASK) = 0;
         }
     }
 }
