@@ -397,21 +397,22 @@ void func_020d64c8(Struct020d64c8 *arg0) {
     arg0->unk_52 = *p;
 }
 
-void func_020d64e4(void *arg0) {
- u8 *sub=*(u8 **)((u8 *)arg0+0x128);
- s32 flag;
- u8 *other;
- if (!(*(u16 *)(sub+0x22)&1)) {
-  *(u16 *)(sub+0x22)|=1;
-  func_020d626c(arg0);
+void func_020d64e4(void *actor) {
+ /* Resolve the action once, select its startup animation when allowed, and reset startup counters. */
+ u8 *actionContext=*(u8 **)((u8 *)actor+BATTLE_ACTOR_ACTION_CONTEXT);
+ s32 suppressAnimation;
+ u8 *queueEntry;
+ if (!(*(u16 *)(actionContext+0x22)&1)) {
+  *(u16 *)(actionContext+0x22)|=1;
+  func_020d626c(actor);
  }
- flag=*(u32 *)(sub+0x18)&8;
- other=*(u8 **)(sub+0xc);
- if (!(*(u32 *)(*(u8 **)((u8 *)arg0+0x118)+0x78)&0x30) &&
-     !(*(u16 *)(other+0xe)&0x200) && !flag)
-  actor_set_anim_state(arg0,0x12,0);
- *(u32 *)(sub+0x24)=0x14;
- *(u16 *)(sub+0x1c)=0;
- *(u32 *)(sub+0x14)=0;
+ suppressAnimation=*(u32 *)(actionContext+0x18)&8;
+ queueEntry=*(u8 **)(actionContext+0xc);
+ if (!(*(u32 *)(*(u8 **)((u8 *)actor+BATTLE_SETUP_UNIT)+0x78)&0x30) &&
+     !(*(u16 *)(queueEntry+BATTLE_QUEUE_FLAGS)&BATTLE_SETUP_QUEUE_SPECIAL) && !suppressAnimation)
+  actor_set_anim_state(actor,0x12,0);
+ *(u32 *)(actionContext+0x24)=0x14;
+ *(u16 *)(actionContext+0x1c)=0;
+ *(u32 *)(actionContext+0x14)=0;
 }
 
