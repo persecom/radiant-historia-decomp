@@ -507,24 +507,24 @@ s32 func_0213398c(u8 *file, s32 blockOffset, s32 origin) {
     }
     func_02133688();
     if (origin == 0) {
-        *(s32 *)(file + 0x10) = blockOffset;
+        *(s32 *)(file + MF_CI_POSITION) = blockOffset;
     } else if (origin == 2) {
-        *(s32 *)(file + 0x10) = *(s32 *)(file + 0xc) + blockOffset;
+        *(s32 *)(file + MF_CI_POSITION) = *(s32 *)(file + MF_CI_BLOCK_COUNT) + blockOffset;
     } else if (origin == 1) {
-        *(s32 *)(file + 0x10) += blockOffset;
+        *(s32 *)(file + MF_CI_POSITION) += blockOffset;
     }
-    blockCount = *(s32 *)(file + 0xc);
-    position = *(s32 *)(file + 0x10);
+    blockCount = *(s32 *)(file + MF_CI_BLOCK_COUNT);
+    position = *(s32 *)(file + MF_CI_POSITION);
     if (position >= blockCount) {
         position = blockCount;
     }
-    *(s32 *)(file + 0x10) = position;
+    *(s32 *)(file + MF_CI_POSITION) = position;
     if (position <= 0) {
         position = 0;
     }
-    *(s32 *)(file + 0x10) = position;
+    *(s32 *)(file + MF_CI_POSITION) = position;
     func_02133694();
-    return *(s32 *)(file + 0x10);
+    return *(s32 *)(file + MF_CI_POSITION);
 }
 
 s32 func_02133a1c(u8 *arg0) {
