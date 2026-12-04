@@ -277,23 +277,24 @@ void func_02075fb8(s32 frame) {
 }
 
 void func_0207628c(void) {
-u8 *r4 = (u8 *)func_020764e4();
-if (*(u32 *)(r4+0x90)) {
- if (*(void **)(r4+0x7c)) {
- func_0200439c();
- func_020043f8(*(void **)(r4+0x7c),*(u32 *)(r4+0x84),*(u32 *)(r4+0x8c));
- func_02004544();
- }
- *(u32 *)(r4+0x94)=1;
-}
-if (*(u32 *)(r4+0x98)) {
- if (*(void **)(r4+0x80)) {
- func_02004588();
- func_020045bc(*(u32 *)(r4+0x80),*(u32 *)(r4+0x88),0x200);
- func_0200462c();
- }
- *(u32 *)(r4+0x9c)=1;
-}
+    u8 *credits = (u8 *)func_020764e4();
+    /* Upload staged credits texture and palette data, then mark each pending transfer complete. */
+    if (*(u32 *)(credits + CREDITS_UPPER_PENDING)) {
+        if (*(void **)(credits + CREDITS_UPPER_BUFFER)) {
+            func_0200439c();
+            func_020043f8(*(void **)(credits + CREDITS_UPPER_BUFFER), *(u32 *)(credits + CREDITS_TEXTURE_VRAM_OFFSET), *(u32 *)(credits + CREDITS_TEXTURE_UPLOAD_BYTES));
+            func_02004544();
+        }
+        *(u32 *)(credits + CREDITS_UPPER_UPLOADED) = 1;
+    }
+    if (*(u32 *)(credits + CREDITS_LOWER_PENDING)) {
+        if (*(void **)(credits + CREDITS_LOWER_BUFFER)) {
+            func_02004588();
+            func_020045bc(*(u32 *)(credits + CREDITS_LOWER_BUFFER), *(u32 *)(credits + CREDITS_PALETTE_VRAM_OFFSET), CREDITS_PALETTE_UPLOAD_BYTES);
+            func_0200462c();
+        }
+        *(u32 *)(credits + CREDITS_LOWER_UPLOADED) = 1;
+    }
 }
 
 extern u32 func_020764e4(void);
