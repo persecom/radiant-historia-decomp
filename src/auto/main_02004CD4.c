@@ -414,13 +414,14 @@ void func_020055f0(void) {
     *(volatile u16 *)0x04000248 = 0;
 }
 
-void func_02005650(s32 clear, u32 irqFlags) {
-    u32 ime = func_02008128();
-    if (clear) {
-        *(volatile u32 *)((u32)data_027e0000 + 0x3ff8) &= ~irqFlags;
+/* Sleep on the IRQ wait queue until a requested interrupt is recorded, optionally clearing old flags. */
+void func_02005650(s32 clearPending, u32 irqMask) {
+    u32 savedInterrupts = func_02008128();
+    if (clearPending) {
+        *(volatile u32 *)((u32)data_027e0000 + TICK_ALARM_IRQ_CHECK_OFFSET) &= ~irqMask;
     }
-    func_0200813c(ime);
-    while (!(irqFlags & *(volatile u32 *)((u32)data_027e0000 + 0x3ff8))) {
+    func_0200813c(savedInterrupts);
+    while (!(irqMask & *(volatile u32 *)((u32)data_027e0000 + TICK_ALARM_IRQ_CHECK_OFFSET))) {
         func_02006510(data_027e0060);
     }
 }
