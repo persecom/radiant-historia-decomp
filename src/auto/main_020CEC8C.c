@@ -1,6 +1,7 @@
 /* 15 functions from 0x020CEC8C to 0x020CFC10 (main), found by ds-decomp. */
 #include "common.h"
 #include "field_save_snapshot.h"
+#include "file_menu_input.h"
 extern u16 data_021626a8;
 extern void func_0210968c(s32, s32, s32);
 extern void func_02109790(s32);
