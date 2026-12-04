@@ -2720,6 +2720,13 @@ enum BattleTransitionLayout {
     BATTLE_TRANSITION_CAMERA_POSITION = 0x14
 };
 
+/* CSV fields are zero-terminated in place; cur points to the next field or row. */
+typedef struct CsvReader {
+    u8 *buf;
+    s32 size;
+    u8 *cur;
+} CsvReader;
+
 /* Script runners own a CSV interpreter and register an update task. */
 enum ScriptRunnerLayout {
     SCRIPT_RUNNER_SIZE = 0x1f8,
