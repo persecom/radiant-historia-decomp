@@ -529,22 +529,23 @@ s32 func_02137c2c(u8 *arg0, s32 arg1, s32 arg2, s32 *arg3) {
     return ret;
 }
 
-s32 func_02137c68(u8 *arg0, s32 arg1, s32 arg2, s32 *arg3) {
- s32 val, limit;
- if (!arg0) {func_02137250(data_0215c508,data_0215c514);return 0;}
- if (!*(u32 *)(arg0+4)) {func_02137250(data_0215c530,data_0215c53c);return 0;}
- if (arg1==0) {
- limit=*(s32 *)(arg0+0x24)+(*(s32 *)(arg0+0x20)-*(s32 *)(arg0+0x14));
- val=*(s32 *)(arg0+0x10);
- if(val>=limit) val=limit;
- if(val>=arg2) val=arg2;
- } else if(arg1==1) {
- limit=*(s32 *)(arg0+0x24)+(*(s32 *)(arg0+0x20)-*(s32 *)(arg0+0x18));
- val=*(s32 *)(arg0+0xc);
- if(val>=limit) val=limit;
- if(val>=arg2) val=arg2;
- } else {val=0; if(*(u32 *)(arg0+0x38)) ((void (*)(u32,s32))*(u32 *)(arg0+0x38))(*(u32 *)(arg0+0x3c),-3);}
- *arg3=val;return val==arg2;
+/* Report the contiguous bytes available without reserving a ring-buffer chunk. */
+s32 func_02137c68(u8 *ring, s32 mode, s32 requestedBytes, s32 *availableBytes) {
+ s32 count, contiguousBytes;
+ if (!ring) {func_02137250(data_0215c508,data_0215c514);return 0;}
+ if (!*(u32 *)(ring+SJRBF_VALID)) {func_02137250(data_0215c530,data_0215c53c);return 0;}
+ if (mode==SJRBF_WRITE) {
+ contiguousBytes=*(s32 *)(ring+SJRBF_EXTRA_BYTES)+(*(s32 *)(ring+SJRBF_CAPACITY)-*(s32 *)(ring+SJRBF_WRITE_OFFSET));
+ count=*(s32 *)(ring+SJRBF_WRITE_AVAILABLE);
+ if(count>=contiguousBytes) count=contiguousBytes;
+ if(count>=requestedBytes) count=requestedBytes;
+ } else if(mode==SJRBF_READ) {
+ contiguousBytes=*(s32 *)(ring+SJRBF_EXTRA_BYTES)+(*(s32 *)(ring+SJRBF_CAPACITY)-*(s32 *)(ring+SJRBF_READ_OFFSET));
+ count=*(s32 *)(ring+SJRBF_READ_AVAILABLE);
+ if(count>=contiguousBytes) count=contiguousBytes;
+ if(count>=requestedBytes) count=requestedBytes;
+ } else {count=0; if(*(u32 *)(ring+SJRBF_ERROR_CALLBACK)) ((void (*)(u32,s32))*(u32 *)(ring+SJRBF_ERROR_CALLBACK))(*(u32 *)(ring+SJRBF_ERROR_CONTEXT),SJRBF_INVALID_MODE);}
+ *availableBytes=count;return count==requestedBytes;
 }
 
 extern void *func_02137d68(void *);
