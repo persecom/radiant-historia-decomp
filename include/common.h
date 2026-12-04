@@ -2,6 +2,19 @@
  * in new headers next to it. */
 #ifndef COMMON_H
 #define COMMON_H
+/* Numeric display nodes used by the save-screen rendering lists. */
+enum SaveNumberNodeLayout {
+    SAVE_NUMBER_BYTES = 0x28, SAVE_NUMBER_ID = 0,
+    SAVE_NUMBER_VISIBLE = 2, SAVE_NUMBER_ALPHA = 3,
+    SAVE_NUMBER_VALUE = 4, SAVE_NUMBER_X = 8, SAVE_NUMBER_Y = 0xa,
+    SAVE_NUMBER_Z = 0xc, SAVE_NUMBER_SPACING = 0xe,
+    SAVE_NUMBER_OFFSET_X = 0x10, SAVE_NUMBER_OFFSET_Y = 0x14,
+    SAVE_NUMBER_OFFSET_Z = 0x18, SAVE_NUMBER_FONT = 0x1c,
+    SAVE_NUMBER_ALIGNMENT = 0x1e,
+    SAVE_NUMBER_LIST_1 = 0x758, SAVE_NUMBER_LIST_2 = 0x764,
+    SAVE_NUMBER_MODE_1 = 1, SAVE_NUMBER_MODE_2 = 2,
+    SAVE_NUMBER_ALPHA_OPAQUE = 0x1f
+};
 /* Actor data stores a shared status list and a second bank of active status bits. */
 enum BattleSecondaryStatusLayout {
     BATTLE_SECONDARY_ACTOR_DATA = 0x118,
