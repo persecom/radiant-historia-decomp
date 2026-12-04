@@ -563,37 +563,38 @@ void func_02117e80(void) {
 }
 
 #pragma opt_propagation off
-s32 func_02117f54(u8 *arg0, u16 arg1, u16 arg2, s32 arg3) {
-    u16 *row = (u16 *)(data_0216e274 + arg3 * 0x540);
+/* Reserve an inclusive free OAM range and initialize its allocation manager. */
+s32 func_02117f54(u8 *manager, u16 firstEntry, u16 lastEntry, s32 bank) {
+    u16 *owners = (u16 *)(data_0216e274 + bank * OAM_MANAGER_BANK_BYTES);
     u16 *end;
-    u16 *p;
-    p = &row[arg1];
-    end = &row[arg2];
-    s32 ok;
-    while (p <= end) {
-        if (*p != 0xffff) {
-            ok = 0;
+    u16 *owner;
+    owner = &owners[firstEntry];
+    end = &owners[lastEntry];
+    s32 rangeFree;
+    while (owner <= end) {
+        if (*owner != OAM_MANAGER_UNALLOCATED) {
+            rangeFree = 0;
             goto check;
         }
-        p++;
+        owner++;
     }
-    ok = 1;
+    rangeFree = 1;
 check:
-    if (ok == 0) {
+    if (rangeFree == 0) {
         return 0;
     }
     {
-        u16 id = data_0216e270;
-        data_0216e270 = id + 1;
-        *(u16 *)(arg0 + 6) = arg2;
-        *(u16 *)(arg0 + 0x10) = id;
-        *(u16 *)(arg0 + 4) = arg1;
-        *(u16 *)(arg0 + 8) = arg1;
-        *(u16 *)(arg0 + 0xa) = 0x20;
-        *(u16 *)(arg0 + 0xc) = 0;
-        *(u32 *)(arg0 + 0) = arg3;
-        *(u32 *)(arg0 + 0x14) = 0;
-        func_02008df0(id, (u8 *)row + ((u32)arg1 << 1), (arg2 - arg1 + 1) * 2);
+        u16 ownerId = data_0216e270;
+        data_0216e270 = ownerId + 1;
+        *(u16 *)(manager + OAM_MANAGER_LAST) = lastEntry;
+        *(u16 *)(manager + OAM_MANAGER_OWNER_ID) = ownerId;
+        *(u16 *)(manager + OAM_MANAGER_FIRST) = firstEntry;
+        *(u16 *)(manager + OAM_MANAGER_CURRENT) = firstEntry;
+        *(u16 *)(manager + OAM_AFFINE_FIRST) = OAM_AFFINE_CAPACITY;
+        *(u16 *)(manager + OAM_AFFINE_LAST) = 0;
+        *(u32 *)(manager + OAM_MANAGER_BANK) = bank;
+        *(u32 *)(manager + OAM_MANAGER_FLAGS) = 0;
+        func_02008df0(ownerId, (u8 *)owners + ((u32)firstEntry << 1), (lastEntry - firstEntry + 1) * 2);
     }
     return 1;
 }
