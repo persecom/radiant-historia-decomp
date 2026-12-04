@@ -67,4 +67,18 @@ enum FsDispatchConstants {
     FS_DISPATCH_ARCHIVE_TABLE = 0x20,
     FS_DISPATCH_PROCEDURE = 0x2c, FS_DISPATCH_MASK = 0x30
 };
+/* Saved filename-table directory cursor, including the next file ID. */
+typedef struct FsDirectoryPosition {
+    void *archive;
+    unsigned short directoryId;
+    unsigned short fileId;
+    unsigned int nameOffset;
+} FsDirectoryPosition;
+enum FsDirectorySeekLayout {
+    FS_FILE_ARCHIVE = 8, FS_FILE_DIRECTORY_POSITION = 0x20,
+    FS_FILE_DIRECTORY_ARGUMENT = 0x30, FS_FILE_DIRECTORY_FILE_ID = 0x26,
+    FS_FILE_DIRECTORY_NAME_OFFSET = 0x28, FS_FILE_PARENT_DIRECTORY = 0x2c,
+    FS_ARCHIVE_NAME_TABLE_INDEX = 3, FS_NAME_DIRECTORY_RECORD_SHIFT = 3,
+    FS_NAME_DIRECTORY_RECORD_SIZE = 8
+};
 #endif
