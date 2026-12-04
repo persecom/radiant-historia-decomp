@@ -155,20 +155,21 @@ void func_0202c950(u32 requestedCells, void *targetList, s32 actorFilter) {
     }
 }
 
-void func_0202cbf8(u32 arg0, void *arg1) {
-    u8 *sub;
-    u32 i;
+void func_0202cbf8(u32 requestedCells, void *targetList) {
+    /* Append actors with a nonzero state field at 0x70 from selected cells 9 through 11. */
+    u8 *occupant;
+    u32 cellIndex;
     u32 zero = 0;
     u32 one = 1;
-    for (i = 9; i <= 0xb; i++) {
-        if (arg0 & (one << i)) {
-            sub = *(u8 **)(data_02160244[i + 2] + 0x10);
-            while (sub != NULL) {
-                u8 *obj = *(u8 **)(sub + 0);
-                if (obj != NULL && *(void **)(*(u8 **)(obj + 0x118) + 0x70) != NULL) {
-                    func_02032b98(arg1, obj, zero);
+    for (cellIndex = 9; cellIndex <= 0xb; cellIndex++) {
+        if (requestedCells & (one << cellIndex)) {
+            occupant = *(u8 **)(data_02160244[cellIndex + 2] + BATTLE_CELL_OCCUPANT_LIST);
+            while (occupant != NULL) {
+                u8 *actor = *(u8 **)(occupant + 0);
+                if (actor != NULL && *(void **)(*(u8 **)(actor + BATTLE_ACTOR_UNIT) + 0x70) != NULL) {
+                    func_02032b98(targetList, actor, zero);
                 }
-                sub = *(u8 **)(sub + 0xc);
+                occupant = *(u8 **)(occupant + BATTLE_OCCUPANT_NEXT);
             }
         }
     }
