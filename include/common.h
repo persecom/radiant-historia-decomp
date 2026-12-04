@@ -2439,6 +2439,13 @@ enum FieldManagerCleanupLayout {
 };
 /* Completion also waits for the AI state words and flow byte whose meanings remain unknown. */
 /* Fixed pool used to rank battle actors and effects for drawing. */
+/* DMA and timer IRQs dispatch through records that also retain callback state. */
+enum IrqHandlerLookupLayout {
+    IRQ_HANDLER_COUNT = 22, IRQ_CALLBACK_RECORD_BYTES = 12,
+    IRQ_DMA_FIRST_INDEX = 8, IRQ_DMA_LAST_INDEX = 11,
+    IRQ_TIMER_FIRST_INDEX = 3, IRQ_TIMER_LAST_INDEX = 6,
+    IRQ_TIMER_CALLBACK_INDEX_BIAS = 1
+};
 enum ArchiveNameLookupLayout {
     ARCHIVE_NAME_LOOKUP_NEXT = 4,
     ARCHIVE_NAME_LOOKUP_REGISTERED = 2
