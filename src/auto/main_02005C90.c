@@ -377,36 +377,37 @@ extern void func_02006014(void *);
 extern void func_020063c8(void);
 extern void func_02008e24(u8, void *, u32);
 extern void func_0200683c(u8 *, u32);
-void func_020062d8(u8 *thread, void (*func)(void *), void *arg, u8 *stack, u32 stackSize, u32 prio) {
-    u32 r5 = func_02008128();
-    u8 *r6;
-    *(u32 *)(thread + 0x6c) = func_02005ecc();
-    *(u32 *)(thread + 0x70) = prio;
-    *(u32 *)(thread + 0x64) = 0;
-    *(u32 *)(thread + 0x74) = 0;
+/* Initialize a suspended thread, its entry context, and guarded stack. */
+void func_020062d8(u8 *thread, void (*entry)(void *), void *argument, u8 *stackBottom, u32 stackSize, u32 priority) {
+    u32 interruptState = func_02008128();
+    u8 *stackTop;
+    *(u32 *)(thread + OS_THREAD_ID) = func_02005ecc();
+    *(u32 *)(thread + OS_THREAD_PRIORITY) = priority;
+    *(u32 *)(thread + OS_THREAD_STATE) = 0;
+    *(u32 *)(thread + OS_THREAD_SUSPEND_COUNT) = 0;
     func_02006014(thread);
-    *(u8 **)(thread + 0x94) = stack;
-    *(u32 *)(thread + 0x98) = 0;
-    r6 = stack - stackSize;
-    *(u8 **)(thread + 0x90) = r6;
-    *(u32 *)(stack - 8) = 0xfddb597d;
-    **(u32 **)(thread + 0x90) = 0x7bf9dd5b;
-    *(u32 *)(thread + 0xa0) = 0;
-    *(u32 *)(thread + 0x9c) = 0;
-    func_02006844(thread, func, stack - 8);
-    *(void **)(thread + 4) = arg;
-    *(void (**)(void))(thread + 0x3c) = func_020063c8;
-    func_02008e24(0, r6 + 4, stackSize - 0xc);
-    *(u32 *)(thread + 0x84) = 0;
-    *(u32 *)(thread + 0x88) = 0;
-    *(u32 *)(thread + 0x8c) = 0;
+    *(u8 **)(thread + OS_THREAD_STACK_BOTTOM) = stackBottom;
+    *(u32 *)(thread + OS_THREAD_STACK_WARNING) = 0;
+    stackTop = stackBottom - stackSize;
+    *(u8 **)(thread + OS_THREAD_STACK_TOP) = stackTop;
+    *(u32 *)(stackBottom - 8) = OS_THREAD_STACK_BOTTOM_MAGIC;
+    **(u32 **)(thread + OS_THREAD_STACK_TOP) = OS_THREAD_STACK_TOP_MAGIC;
+    *(u32 *)(thread + OS_THREAD_JOIN_TAIL) = 0;
+    *(u32 *)(thread + OS_THREAD_JOIN_HEAD) = 0;
+    func_02006844(thread, entry, stackBottom - 8);
+    *(void **)(thread + OS_THREAD_ARGUMENT) = argument;
+    *(void (**)(void))(thread + OS_THREAD_RETURN) = func_020063c8;
+    func_02008e24(0, stackTop + 4, stackSize - 0xc);
+    *(u32 *)(thread + OS_THREAD_MUTEX_HEAD) = 0;
+    *(u32 *)(thread + OS_THREAD_MUTEX_TAIL) = 0;
+    *(u32 *)(thread + OS_THREAD_MUTEX) = 0;
     func_0200683c(thread, 0);
-    *(u32 *)(thread + 0x78) = 0;
-    *(u32 *)(thread + 0x80) = 0;
-    *(u32 *)(thread + 0x7c) = 0;
-    func_02008e24(0, thread + 0xa4, 0xc);
-    *(u32 *)(thread + 0xb0) = 0;
-    func_0200813c(r5);
+    *(u32 *)(thread + OS_THREAD_QUEUE) = 0;
+    *(u32 *)(thread + OS_THREAD_QUEUE_NEXT) = 0;
+    *(u32 *)(thread + OS_THREAD_QUEUE_PREV) = 0;
+    func_02008e24(0, thread + OS_THREAD_SPECIFIC, 0xc);
+    *(u32 *)(thread + OS_THREAD_SLEEP_ALARM) = 0;
+    func_0200813c(interruptState);
 }
 
 void func_020063c8(void) {
