@@ -227,37 +227,38 @@ void *func_020b498c(void *arg0, s32 arg1, s32 arg2) {
     return p;
 }
 
-void func_020b49f0(u8 *arg0) {
-    u8 *obj = *(u8 **)(arg0 + 0x0);
-    if (obj == NULL) {
+void func_020b49f0(u8 *slide) {
+    /* Slide a shop model toward or away from the center, destroying it after exit. */
+    u8 *model = *(u8 **)(slide + SHOP_SLIDE_OBJECT);
+    if (model == NULL) {
         return;
     }
-    if (arg0[0xa] & 1) {
-        *(u32 *)(obj + 0x4) |= 1;
-        *(volatile s16 *)(arg0 + 0x8) += 4;
-        if (*(volatile s16 *)(arg0 + 0x8) > 0x80) {
-            *(volatile s16 *)(arg0 + 0x8) = 0x80;
+    if (slide[SHOP_SLIDE_FLAGS] & SHOP_SLIDE_IN) {
+        *(u32 *)(model + SHOP_SLIDE_MODEL_FLAGS) |= 1;
+        *(volatile s16 *)(slide + SHOP_SLIDE_DISTANCE) += SHOP_SLIDE_STEP;
+        if (*(volatile s16 *)(slide + SHOP_SLIDE_DISTANCE) > SHOP_SLIDE_LIMIT) {
+            *(volatile s16 *)(slide + SHOP_SLIDE_DISTANCE) = SHOP_SLIDE_LIMIT;
         }
-        if (arg0[0x6] == 0) {
-            *(s32 *)(obj + 0x14) = *(s16 *)(arg0 + 0x8) << 12;
-        } else if (arg0[0x6] == 1) {
-            *(s32 *)(obj + 0x14) = (0x100 - *(s16 *)(arg0 + 0x8)) << 12;
+        if (slide[SHOP_SLIDE_SIDE] == 0) {
+            *(s32 *)(model + SHOP_SLIDE_MODEL_X) = *(s16 *)(slide + SHOP_SLIDE_DISTANCE) << 12;
+        } else if (slide[SHOP_SLIDE_SIDE] == 1) {
+            *(s32 *)(model + SHOP_SLIDE_MODEL_X) = (SHOP_SCREEN_WIDTH - *(s16 *)(slide + SHOP_SLIDE_DISTANCE)) << 12;
         }
-    } else if (arg0[0xa] & 2) {
-        *(u32 *)(obj + 0x4) |= 1;
-        *(volatile s16 *)(arg0 + 0x8) -= 4;
-        if (*(volatile s16 *)(arg0 + 0x8) < 0) {
-            *(volatile s16 *)(arg0 + 0x8) = 0;
+    } else if (slide[SHOP_SLIDE_FLAGS] & SHOP_SLIDE_OUT) {
+        *(u32 *)(model + SHOP_SLIDE_MODEL_FLAGS) |= 1;
+        *(volatile s16 *)(slide + SHOP_SLIDE_DISTANCE) -= SHOP_SLIDE_STEP;
+        if (*(volatile s16 *)(slide + SHOP_SLIDE_DISTANCE) < 0) {
+            *(volatile s16 *)(slide + SHOP_SLIDE_DISTANCE) = 0;
         }
-        if (arg0[0x6] == 0) {
-            *(s32 *)(obj + 0x14) = *(s16 *)(arg0 + 0x8) << 12;
-        } else if (arg0[0x6] == 1) {
-            *(s32 *)(obj + 0x14) = (0x100 - *(s16 *)(arg0 + 0x8)) << 12;
+        if (slide[SHOP_SLIDE_SIDE] == 0) {
+            *(s32 *)(model + SHOP_SLIDE_MODEL_X) = *(s16 *)(slide + SHOP_SLIDE_DISTANCE) << 12;
+        } else if (slide[SHOP_SLIDE_SIDE] == 1) {
+            *(s32 *)(model + SHOP_SLIDE_MODEL_X) = (SHOP_SCREEN_WIDTH - *(s16 *)(slide + SHOP_SLIDE_DISTANCE)) << 12;
         }
-        if (*(s16 *)(arg0 + 0x8) == 0) {
-            func_020ec548(*(void **)(arg0 + 0x0));
-            *(void **)(arg0 + 0x0) = NULL;
-            arg0[0xa] &= 0xfd;
+        if (*(s16 *)(slide + SHOP_SLIDE_DISTANCE) == 0) {
+            func_020ec548(*(void **)(slide + SHOP_SLIDE_OBJECT));
+            *(void **)(slide + SHOP_SLIDE_OBJECT) = NULL;
+            slide[SHOP_SLIDE_FLAGS] &= 0xfd;
         }
     }
 }
