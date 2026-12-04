@@ -212,22 +212,23 @@ s32 func_0212bad8(u8 *header, s32 headerBytes, s32 *outInfoValue,
     return 0;
 }
 
-s32 func_0212bcd0(s16 *arg0, s32 arg1, s16 *arg2) {
-    u16 v0;
-    s16 swapped;
-    s16 v1;
+s32 func_0212bcd0(s16 *header, s32 availableBytes, s16 *dataOffset) {
+    /* Validate the 0x8001 stream signature and decode its big-endian data offset. */
+    u16 rawSignature;
+    s16 signature;
+    s16 rawOffset;
 
-    if (arg1 < 0x10) {
+    if (availableBytes < ADX_BASE_HEADER_BYTES) {
         return -1;
     }
-    v0 = (u16)arg0[0];
-    swapped = ((v0 >> 8) & 0xff) | ((v0 << 8) & 0xff00);
-    if ((u16)swapped != 0x8001) {
+    rawSignature = (u16)header[0];
+    signature = ((rawSignature >> 8) & 0xff) | ((rawSignature << 8) & 0xff00);
+    if ((u16)signature != ADX_HEADER_SIGNATURE) {
         return -2;
     }
-    v1 = arg0[1];
-    *arg2 = ((v1 >> 8) & 0xff) | ((v1 << 8) & 0xff00);
-    *arg2 += 4;
+    rawOffset = header[1];
+    *dataOffset = ((rawOffset >> 8) & 0xff) | ((rawOffset << 8) & 0xff00);
+    *dataOffset += ADX_HEADER_PREFIX_BYTES;
     return 0;
 }
 
