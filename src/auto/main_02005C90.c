@@ -746,26 +746,27 @@ void func_02006b5c(void *arg0) {
     }
 }
 
-BOOL func_02006ba4(u8 *arg0) {
-    u32 cookie = func_02008128();
-    u32 v = *(u32 *)(arg0 + 8);
-    u32 p = data_0215ce00[1];
-    BOOL ret;
-    if (v == 0) {
-        u32 c = *(u32 *)(arg0 + 0xc) & 0x00ffffff;
-        c |= 0x10000000;
-        *(u32 *)(arg0 + 8) = p;
-        *(u32 *)(arg0 + 0xc) = (c & 0xff000000) | ((c + 1) & 0x00ffffff);
-        func_02006d10((u8 *)p, arg0);
-        ret = TRUE;
-    } else if (v == p) {
-        u32 c = *(u32 *)(arg0 + 0xc);
-        *(u32 *)(arg0 + 0xc) = (c & 0xff000000) | ((c + 1) & 0x00ffffff);
-        ret = TRUE;
+/* Try to acquire the mutex for the current thread, incrementing its recursive lock count. */
+BOOL func_02006ba4(u8 *mutex) {
+    u32 interruptState = func_02008128();
+    u32 owner = *(u32 *)(mutex + OS_COUNTED_LOCK_OWNER);
+    u32 currentThread = data_0215ce00[1];
+    BOOL acquired;
+    if (owner == 0) {
+        u32 lockState = *(u32 *)(mutex + OS_COUNTED_LOCK_STATE) & ~OS_COUNTED_LOCK_KIND_MASK;
+        lockState |= OS_COUNTED_LOCK_KIND_1;
+        *(u32 *)(mutex + OS_COUNTED_LOCK_OWNER) = currentThread;
+        *(u32 *)(mutex + OS_COUNTED_LOCK_STATE) = (lockState & OS_COUNTED_LOCK_KIND_MASK) | ((lockState + 1) & ~OS_COUNTED_LOCK_KIND_MASK);
+        func_02006d10((u8 *)currentThread, mutex);
+        acquired = TRUE;
+    } else if (owner == currentThread) {
+        u32 lockState = *(u32 *)(mutex + OS_COUNTED_LOCK_STATE);
+        *(u32 *)(mutex + OS_COUNTED_LOCK_STATE) = (lockState & OS_COUNTED_LOCK_KIND_MASK) | ((lockState + 1) & ~OS_COUNTED_LOCK_KIND_MASK);
+        acquired = TRUE;
     } else {
-        ret = FALSE;
+        acquired = FALSE;
     }
-    func_0200813c(cookie);
-    return ret;
+    func_0200813c(interruptState);
+    return acquired;
 }
 
