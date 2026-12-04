@@ -149,21 +149,22 @@ void func_02124bf8(u32 arg0, s32 arg1) {
     }
 }
 
+/* Reset texture VRAM allocation edges and enable regions for the configured slot count. */
 void func_02124c78(void) {
-    s32 n = (data_02173170 > 1) ? data_02173170 + 1 : data_02173170;
-    s32 i;
-    for (i = 0; i < 5; i++) {
-        if (i < n) {
-            data_0215617c[i].f[2] = 1;
+    s32 enabledRegionCount = (data_02173170 > 1) ? data_02173170 + 1 : data_02173170;
+    s32 regionIndex;
+    for (regionIndex = 0; regionIndex < TEXTURE_VRAM_REGION_COUNT; regionIndex++) {
+        if (regionIndex < enabledRegionCount) {
+            data_0215617c[regionIndex].f[TEXTURE_VRAM_REGION_ENABLED] = 1;
         } else {
-            data_0215617c[i].f[2] = 0;
+            data_0215617c[regionIndex].f[TEXTURE_VRAM_REGION_ENABLED] = 0;
         }
-        if (data_0215617c[i].f[3] != 0) {
-            data_0215617c[i].f[0] = 0;
-            data_0215617c[i].f[1] = 0x10000;
+        if (data_0215617c[regionIndex].f[TEXTURE_VRAM_REGION_HALF_SIZE] != 0) {
+            data_0215617c[regionIndex].f[TEXTURE_VRAM_LOW_EDGE] = 0;
+            data_0215617c[regionIndex].f[TEXTURE_VRAM_HIGH_EDGE] = TEXTURE_VRAM_HALF_REGION_SIZE;
         } else {
-            data_0215617c[i].f[0] = 0;
-            data_0215617c[i].f[1] = 0x20000;
+            data_0215617c[regionIndex].f[TEXTURE_VRAM_LOW_EDGE] = 0;
+            data_0215617c[regionIndex].f[TEXTURE_VRAM_HIGH_EDGE] = TEXTURE_VRAM_FULL_REGION_SIZE;
         }
     }
 }
