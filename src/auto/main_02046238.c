@@ -309,25 +309,26 @@ void func_020469ac(void) {
 }
 
 void func_020469f4(void) {
+    /* Allocate the field manager and initialize its intrusive object lists and defaults. */
     if (gFieldMgr != NULL) {
         return;
     }
-    gFieldMgr = func_0210c594(0xe8, data_02155c3c);
+    gFieldMgr = func_0210c594(FIELD_MANAGER_SIZE, data_02155c3c);
     func_021167ac(data_02160204 + 0xe8, 0x130);
-    func_021167ac(gFieldMgr + 0x4c, 0x148);
-    func_021167ac(gFieldMgr + 0x40, 0x138);
-    func_021167ac(gFieldMgr + 0x58, 0x150);
-    func_021167ac(gFieldMgr + 0x70, 0x178);
-    func_021167ac(gFieldMgr + 0x64, 0x160);
-    func_021167ac(gFieldMgr + 0x88, 0x24);
-    func_021167ac(gFieldMgr + 0x94, 0x14);
-    func_021167ac(gFieldMgr + 0xa0, 0x4);
-    func_021167ac(gFieldMgr + 0xac, 0x14);
-    func_021167ac(gFieldMgr + 0xb8, 0x2c);
-    func_021167ac(gFieldMgr + 0xc4, 0x18);
-    func_021167ac(gFieldMgr + 0xd0, 0x188);
-    func_021167ac(gFieldMgr + 0xdc, 0xc);
-    func_021167ac(gFieldMgr + 0x7c, 0x2c);
+    func_021167ac(gFieldMgr + FIELD_MANAGER_LIST_4C, 0x148);
+    func_021167ac(gFieldMgr + FIELD_MANAGER_LIST_40, 0x138);
+    func_021167ac(gFieldMgr + FIELD_MANAGER_LIST_58, 0x150);
+    func_021167ac(gFieldMgr + FIELD_MANAGER_LIST_70, 0x178);
+    func_021167ac(gFieldMgr + FIELD_MANAGER_LIST_64, 0x160);
+    func_021167ac(gFieldMgr + FIELD_MANAGER_LIST_88, 0x24);
+    func_021167ac(gFieldMgr + FIELD_MANAGER_LIST_94, 0x14);
+    func_021167ac(gFieldMgr + FIELD_MANAGER_NESTED_LISTS, 0x4);
+    func_021167ac(gFieldMgr + FIELD_MANAGER_LIST_AC, 0x14);
+    func_021167ac(gFieldMgr + FIELD_MANAGER_LIST_B8, 0x2c);
+    func_021167ac(gFieldMgr + FIELD_MANAGER_LIST_C4, 0x18);
+    func_021167ac(gFieldMgr + FIELD_MANAGER_LIST_D0, 0x188);
+    func_021167ac(gFieldMgr + FIELD_MANAGER_LIST_DC, 0xc);
+    func_021167ac(gFieldMgr + FIELD_MANAGER_LIST_7C, 0x2c);
     if (data_02160204[0x7e] == 0) {
         gFieldMgr[0x28] = 0;
     } else {
