@@ -57,13 +57,14 @@ void func_020ec12c(void) {
 }
 
 void func_020ec218(void) {
-    while (*(u8 **)(data_02160ab4 + 0x50) != NULL) {
-        func_020ec548(*(u8 **)(data_02160ab4 + 0x50));
+    /* Destroy all event model instances, unregister scheduler nodes, and free the manager. */
+    while (*(u8 **)(data_02160ab4 + EVENT_MODEL_LIST) != NULL) {
+        func_020ec548(*(u8 **)(data_02160ab4 + EVENT_MODEL_LIST));
     }
     func_0210da14(data_02160ab4);
-    func_0210dba0(data_02160ab4 + 0x14);
-    func_0210dbe8(data_02160ab4 + 0x28);
-    func_0210dc70(data_02160ab4 + 0x3c);
+    func_0210dba0(data_02160ab4 + EVENT_MODEL_DRAW_NODE);
+    func_0210dbe8(data_02160ab4 + EVENT_MODEL_SECOND_DRAW_NODE);
+    func_0210dc70(data_02160ab4 + EVENT_MODEL_POST_UPDATE_NODE);
     if (data_02160ab4 != NULL) {
         func_0210c5dc(data_02160ab4);
         data_02160ab4 = NULL;
