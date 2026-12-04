@@ -479,14 +479,15 @@ s32 func_020aadf8(void) {
 #pragma push
 #pragma optimization_level 2
 s32 func_020aae98(void) {
-    u8 *p = func_020ade60(3);
-    if (p[13] == 0) {
-        if (func_020aaaec((s32 *)p, -0xdc, 0, 4, *(s32 *)(p + 8)) != 0) {
-            p[13] = 1;
-            *(s32 *)(p + 8) = 0;
+    /* Slide the shop side panel into place once and report the frame it arrives. */
+    u8 *animation = func_020ade60(SHOP_SIDE_PANEL_ANIMATION);
+    if (animation[SHOP_PANEL_CYCLE_STATE] == SHOP_PANEL_ENTER) {
+        if (func_020aaaec((s32 *)animation, -SHOP_SIDE_PANEL_START_DISTANCE, 0, SHOP_PANEL_ENTRANCE_FRAMES, *(s32 *)(animation + SHOP_PANEL_CYCLE_TIMER)) != 0) {
+            animation[SHOP_PANEL_CYCLE_STATE] = SHOP_PANEL_HOLD;
+            *(s32 *)(animation + SHOP_PANEL_CYCLE_TIMER) = 0;
             return 1;
         }
-        ++*(s32 *)(p + 8);
+        ++*(s32 *)(animation + SHOP_PANEL_CYCLE_TIMER);
     }
     return 0;
 }
