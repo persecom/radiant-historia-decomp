@@ -35,4 +35,13 @@ enum FileMenuCopyButtonConstants {
     FILE_MENU_COPY_STYLE_NORMAL = 0x17, FILE_MENU_COPY_STYLE_FLASH = 0x18,
     FILE_MENU_COPY_SECOND_STYLE_NORMAL = 0x1a, FILE_MENU_COPY_SECOND_STYLE_FLASH = 0x1b
 };
+/* Saved play time is counted at 60 frames per second. */
+enum FileMenuPlayTimeConstants {
+    FILE_MENU_FRAMES_PER_SECOND = 60,
+    FILE_MENU_SECONDS_PER_HOUR = 3600,
+    FILE_MENU_SECONDS_PER_MINUTE = 60,
+    FILE_MENU_MAX_HOURS = 999,
+    FILE_MENU_MAX_MINUTES = 59,
+    FILE_MENU_MAX_SECONDS = 59
+};
 #endif
