@@ -242,27 +242,28 @@ void func_02046794(void) {
     }
 }
 
-u16 func_0204680c(s32 arg0, u16 arg1) {
-    u16 ret;
-    func_0210eb98(data_021464f8, *(u16 *)(data_02160204 + 0xd4), arg1);
-    ret = func_020f57e8();
-    *(u16 *)(data_02160204 + 0x100 + 0x26) = *(u16 *)(data_02160204 + 0xd4);
-    *(u16 *)(data_02160204 + 0x100 + 0x28) = arg1;
-    if (ret == 0) {
+u16 func_0204680c(s32 unused, u16 eventScriptId) {
+    /* Load and queue a field event, record its request, and clear player action flags. */
+    u16 scriptHandle;
+    func_0210eb98(data_021464f8, *(u16 *)(data_02160204 + FIELD_RUNTIME_EVENT_GROUP), eventScriptId);
+    scriptHandle = func_020f57e8();
+    *(u16 *)(data_02160204 + FIELD_EVENT_REQUEST_BASE + FIELD_EVENT_REQUEST_GROUP) = *(u16 *)(data_02160204 + FIELD_RUNTIME_EVENT_GROUP);
+    *(u16 *)(data_02160204 + FIELD_EVENT_REQUEST_BASE + FIELD_EVENT_REQUEST_SCRIPT) = eventScriptId;
+    if (scriptHandle == 0) {
         return 0;
     }
-    func_021167f0(data_021600b8, (void *)ret);
-    *(u16 *)(data_02160204 + 0x70) = arg1;
+    func_021167f0(data_021600b8, (void *)scriptHandle);
+    *(u16 *)(data_02160204 + FIELD_RUNTIME_EVENT_SCRIPT_ID) = eventScriptId;
     {
-        u8 *node = data_021600ac;
-        if (node != NULL) {
-            u8 *child = *(u8 **)(node + 0x68);
-            if (child != NULL) {
-                *(u32 *)(child + 0xac) &= 0xfffffbb5;
+        u8 *fieldController = data_021600ac;
+        if (fieldController != NULL) {
+            u8 *player = *(u8 **)(fieldController + FIELD_CONTROLLER_PLAYER);
+            if (player != NULL) {
+                *(u32 *)(player + FIELD_ACTOR_FLAGS) &= 0xfffffbb5;
             }
         }
     }
-    return ret;
+    return scriptHandle;
 }
 
 void func_020468b0(u32 arg0) {
