@@ -289,19 +289,20 @@ void func_020ce170(s32 panel, s32 slot_index, s32 mirrored) {
     ((void (*)(void *, s32))(*(void **)(vobj + 0x1c)))(vobj, 0x79);
     func_020c738c(vobj, occupied, 1);
 }
-void func_020ce664(s32 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4) {
-    s32 idx = arg0 * 100;
+/* Replace a save-slot portrait label and restart its text printer at the supplied position. */
+void func_020ce664(s32 slot, s16 x, s16 y, s16 z, u8 messageId) {
+    s32 slotOffset = slot * SAVE_MENU_SLOT_STRIDE;
 
-    func_020a994c(data_02160238 + 0x164 + 0x400 + idx);
-    if (arg4 == 0) {
+    func_020a994c(data_02160238 + 0x164 + 0x400 + slotOffset);
+    if (messageId == 0) {
         return;
     }
-    *(u16 *)(data_02160238 + idx + 0x5b0) = arg1;
-    *(u16 *)(data_02160238 + idx + 0x5b2) = arg2;
-    *(u16 *)(data_02160238 + idx + 0x5b4) = arg3;
-    func_020a9610(data_02160238 + 0x198 + 0x400 + idx, *(u32 *)(data_02160238 + 0x704), arg4, *(u32 *)(data_02160238 + idx + 0x560), 0, 0);
-    func_020a98ac(data_02160238 + 0x164 + 0x400 + idx);
-    func_020a98f4(data_02160238 + 0x164 + 0x400 + idx);
+    *(u16 *)(data_02160238 + slotOffset + SAVE_MENU_SLOT_X) = x;
+    *(u16 *)(data_02160238 + slotOffset + SAVE_MENU_SLOT_Y) = y;
+    *(u16 *)(data_02160238 + slotOffset + SAVE_MENU_SLOT_Z) = z;
+    func_020a9610(data_02160238 + 0x198 + 0x400 + slotOffset, *(u32 *)(data_02160238 + SAVE_MENU_SLOT_RESOURCE), messageId, *(u32 *)(data_02160238 + slotOffset + SAVE_MENU_SLOT_WINDOWS), 0, 0);
+    func_020a98ac(data_02160238 + 0x164 + 0x400 + slotOffset);
+    func_020a98f4(data_02160238 + 0x164 + 0x400 + slotOffset);
 }
 
 void func_020ce738(void) {
