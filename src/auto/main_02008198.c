@@ -333,18 +333,19 @@ void func_02008738(u32 channel, void *destination, const void *fillValue, u32 by
 
 extern void func_0200893c(u32);
 extern void func_020058fc(u32, void (*)(void *), void *);
-void func_02008840(u32 channel, const void *src, void *dst, u32 size, void (*callback)(void *), void *arg, u32 start) {
-func_02008ab4(channel,(u32)src,size,0);
-if(size==0) { if(callback) callback(arg); return; }
-func_0200893c(channel);
-if(callback) {
-func_020058fc(channel,callback,arg);
-if(start) func_01ff845c(channel,src,dst,(size>>2)|0xc4000000,0);
-else func_01ff845c(channel,src,dst,(size>>2)|0x44000000,4);
-} else {
-if(start) func_01ff845c(channel,src,dst,(size>>2)|0x84000000,0);
-else func_01ff845c(channel,src,dst,(size>>2)|0x04000000,4);
-}
+/* Configure a 32-bit DMA copy, optionally starting it and invoking a completion callback. */
+void func_02008840(u32 channel, const void *source, void *destination, u32 byteCount, void (*callback)(void *), void *callbackArg, u32 startNow) {
+    func_02008ab4(channel, (u32)source, byteCount, 0);
+    if (byteCount == 0) { if (callback) callback(callbackArg); return; }
+    func_0200893c(channel);
+    if (callback) {
+        func_020058fc(channel, callback, callbackArg);
+        if (startNow) func_01ff845c(channel, source, destination, (byteCount >> 2) | DMA_COPY32_ENABLED_IRQ_CONTROL, 0);
+        else func_01ff845c(channel, source, destination, (byteCount >> 2) | DMA_COPY32_IRQ_CONTROL, DMA_SETUP_KEEP_CHANNEL0);
+    } else {
+        if (startNow) func_01ff845c(channel, source, destination, (byteCount >> 2) | DMA_COPY32_ENABLED_CONTROL, 0);
+        else func_01ff845c(channel, source, destination, (byteCount >> 2) | DMA_COPY32_CONTROL, DMA_SETUP_KEEP_CHANNEL0);
+    }
 }
 
 void func_0200893c(u32 dmaNo) {
