@@ -1257,6 +1257,14 @@ enum NumericOverlayLayout {
 };
 
 /* Expandable-heap block headers use FR/UD signatures and packed allocation attributes. */
+/* Word offsets used by the two SVM service threads. */
+enum SvmServiceThreadWords {
+    SVM_SERVICE_RUNNING = 2,
+    SVM_SECONDARY_STOPPED = 5,
+    SVM_SERVICE_WAKE_THREAD = 0x264 / 4,
+    SVM_SERVICE_LOOP_COUNT = 0x268 / 4
+};
+
 enum ExpHeapBlockConstants {
     EXP_HEAP_COMMON_HEADER_SIZE = 0x24,
     EXP_HEAP_FREE_LIST_TAIL = 4,
