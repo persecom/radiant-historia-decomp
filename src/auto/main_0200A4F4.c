@@ -216,7 +216,8 @@ void func_0200a884(u8 *file, u32 result) {
     func_0200813c(savedInterrupts);
 }
 
-s32 func_0200a6e4(s32 arg0, u32 arg1, s32 arg2) {
+/* Pack a tagged PXI message and send it to the other CPU unless the FIFO is full or errored. */
+s32 func_0200a6e4(s32 tag, u32 payload, s32 isError) {
     union {
         struct {
             u32 tag : 5;
@@ -224,22 +225,22 @@ s32 func_0200a6e4(s32 arg0, u32 arg1, s32 arg2) {
             u32 data : 26;
         } e;
         u32 raw;
-    } msg;
-    s32 irq;
-    msg.e.tag = arg0;
-    msg.e.err = arg2;
-    msg.e.data = arg1;
-    if ((*(volatile u16 *)0x4000184 & 0x4000) != 0) {
-        *(volatile u16 *)0x4000184 |= 0xc000;
-        return -1;
+    } message;
+    s32 interruptState;
+    message.e.tag = tag;
+    message.e.err = isError;
+    message.e.data = payload;
+    if ((*(volatile u16 *)0x4000184 & PXI_FIFO_ERROR) != 0) {
+        *(volatile u16 *)0x4000184 |= PXI_FIFO_ERROR_ACK;
+        return PXI_FIFO_SEND_ERROR;
     }
-    irq = func_02008128();
-    if ((*(volatile u16 *)0x4000184 & 2) != 0) {
-        func_0200813c(irq);
-        return -2;
+    interruptState = func_02008128();
+    if ((*(volatile u16 *)0x4000184 & PXI_FIFO_SEND_FULL) != 0) {
+        func_0200813c(interruptState);
+        return PXI_FIFO_SEND_BUSY;
     }
-    *(volatile u32 *)0x4000188 = msg.raw;
-    func_0200813c(irq);
+    *(volatile u32 *)0x4000188 = message.raw;
+    func_0200813c(interruptState);
     return 0;
 }
 
