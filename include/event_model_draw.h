@@ -19,4 +19,11 @@ enum EventModelDrawLayout {
     EVENT_MODEL_BACK_FACE = 1,
     EVENT_MODEL_COLOR_REGISTER = 0x04000480
 };
+/* Completed event animations can activate a successor, or finish the chain at ID -1. */
+enum EventModelChainLayout {
+    EVENT_MODEL_CHAIN_FLAGS = 0x28, EVENT_MODEL_SUCCESSOR_ID = 0x2c,
+    EVENT_MODEL_CHAIN_FINISHED = 0x60, EVENT_MODEL_ANIMATION_FINISHED = 0x20,
+    EVENT_MODEL_RESOURCE = 8, EVENT_MODEL_CHAIN_ENABLED = 1,
+    EVENT_MODEL_CHAIN_ACTIVE = 2, EVENT_MODEL_CHAIN_FORCED = 4
+};
 #endif
