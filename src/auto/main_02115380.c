@@ -124,29 +124,30 @@ s32 func_021154a4(void *arg0) {
     return ret - 1;
 }
 
-void func_021154f4(void *arg0, s32 arg1) {
-void *node;
-BOOL flag;
-void *sub = NULL;
-flag = FALSE;
-if (arg1 == 0) { func_02115380(arg0); return; }
-while (arg1 < *(u16 *)((u8 *)arg0+0xc)) {
-node = func_02116970((u8 *)arg0+4,NULL);
-sub = func_02116970(node, sub);
-while (sub != NULL) {
-void (*cb)(void *,u32,u32,u32) = *(void (**)(void *,u32,u32,u32))((u8 *)sub+0xc);
-if (cb != NULL) {
-cb((u8 *)sub+0x20,*(u32 *)((u8 *)sub+8),*(u32 *)((u8 *)sub+0x10),*(u32 *)((u8 *)sub+0x14));
-flag=TRUE;
-}
-sub=func_02116970(node,sub);
-}
-linked_list_remove((u8 *)arg0+4,node);
-}
-func_02117304(*(void **)arg0,arg1);
-if (flag) func_0211566c();
-func_021172b4(*(void **)arg0,*(u16 *)((u8 *)arg0+0xc));
-func_02115630(arg0);
+/* Run cleanup callbacks for newer allocation groups and restore the saved heap state. */
+void func_021154f4(void *heap, s32 groupId) {
+    void *group;
+    BOOL ranCleanup;
+    void *allocation = NULL;
+    ranCleanup = FALSE;
+    if (groupId == 0) { func_02115380(heap); return; }
+    while (groupId < *(u16 *)((u8 *)heap + SCOPED_HEAP_GROUP_COUNT)) {
+        group = func_02116970((u8 *)heap + SCOPED_HEAP_GROUPS, NULL);
+        allocation = func_02116970(group, allocation);
+        while (allocation != NULL) {
+            void (*cleanup)(void *, u32, u32, u32) = *(void (**)(void *, u32, u32, u32))((u8 *)allocation + SCOPED_ALLOCATION_CLEANUP);
+            if (cleanup != NULL) {
+                cleanup((u8 *)allocation + SCOPED_ALLOCATION_PAYLOAD, *(u32 *)((u8 *)allocation + SCOPED_ALLOCATION_SIZE), *(u32 *)((u8 *)allocation + SCOPED_ALLOCATION_CLEANUP_ARG1), *(u32 *)((u8 *)allocation + SCOPED_ALLOCATION_CLEANUP_ARG2));
+                ranCleanup = TRUE;
+            }
+            allocation = func_02116970(group, allocation);
+        }
+        linked_list_remove((u8 *)heap + SCOPED_HEAP_GROUPS, group);
+    }
+    func_02117304(*(void **)heap, groupId);
+    if (ranCleanup) func_0211566c();
+    func_021172b4(*(void **)heap, *(u16 *)((u8 *)heap + SCOPED_HEAP_GROUP_COUNT));
+    func_02115630(heap);
 }
 
 u32 func_021155c8(void *arg0) {
