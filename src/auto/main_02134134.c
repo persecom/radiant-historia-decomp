@@ -57,15 +57,16 @@ s32 func_02134134(u8 *arg0) {
     return *(s32 *)(arg0 + 0x5c);
 }
 
-s32 func_0213413c(u32 arg0, u32 *arg1, u32 *arg2, u32 *arg3) {
-    if (func_020138b8(data_0215bc4c, arg0, 7) != 0) goto fail;
-    if (func_02016d50(arg0, data_0215bc54, arg1, arg2, arg3) != 3) goto fail;
-    if (*arg3 == 0) *arg3 = 7 - (s32)0x80000008;
+s32 func_0213413c(u32 filenameAddress, u32 *fileHandle, u32 *baseOffset, u32 *fileSize) {
+    /* Parse a NitroFs handle/offset/size filename; zero size means the maximum signed size. */
+    if (func_020138b8(data_0215bc4c, filenameAddress, 7) != 0) goto fail;
+    if (func_02016d50(filenameAddress, data_0215bc54, fileHandle, baseOffset, fileSize) != 3) goto fail;
+    if (*fileSize == 0) *fileSize = 7 - (s32)0x80000008;
     return 1;
 fail:
-    *arg1 = 0;
-    *arg2 = 0;
-    *arg3 = 0;
+    *fileHandle = 0;
+    *baseOffset = 0;
+    *fileSize = 0;
     return 0;
 }
 
