@@ -3,7 +3,7 @@
 #ifndef COMMON_H
 #define COMMON_H
 
-/* Weapon CSV records are zero-initialized list nodes; unknown columns retain offset names. */
+/* Weapon and armor CSV records share this layout; unknown columns retain offset names. */
 enum WeaponCsvRecordLayout {
     WEAPON_CSV_RECORD_SIZE = 0x2c,
     WEAPON_CSV_ID = 0, WEAPON_CSV_FIELD_04 = 4,
