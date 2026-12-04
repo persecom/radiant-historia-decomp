@@ -3,6 +3,15 @@
 #ifndef COMMON_H
 #define COMMON_H
 
+/* Split VRAM upload state, indexed in words. */
+enum VramUploadLayout {
+    VRAM_UPLOAD_FIRST_BASE = 1,
+    VRAM_UPLOAD_SECOND_BASE = 6,
+    VRAM_UPLOAD_SPLIT_OFFSET = 7,
+    VRAM_UPLOAD_DMA_THRESHOLD = 0x30,
+    VRAM_UPLOAD_DMA_DISABLED = -1
+};
+
 /* Joint scalar track words: encoding flags, then byte offset into the animation. */
 enum JointScalarTrackLayout {
     JOINT_TRACK_FLAGS_WORD = 0,
