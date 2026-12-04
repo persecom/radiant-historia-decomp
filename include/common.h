@@ -3820,6 +3820,11 @@ typedef struct { u32 x, y, z; } EffectPositionWords;
 /* Six fixed-point words: 2x2 linear transform followed by x/y translation. */
 typedef struct Affine2DWords { u32 w[6]; } Affine2DWords;
 /* ARM9 hardware square-root unit, with a 64-bit operand. */
+/* TWLRNA manager initialization and selectable channel defaults. */
+enum TwlRnaManagerLayout {
+    TWLRNA_MANAGER_BYTES = 724, TWLRNA_MANAGER_FIELD_2B4 = 0x2b4,
+    TWLRNA_CHANNEL_COUNT = 0x2bc, TWLRNA_CHANNEL_IDS = 0x2c0
+};
 enum HardwareSqrtConstants {
     HW_SQRT_CONTROL = 0x040002b0, HW_SQRT_RESULT = 0x040002b4,
     HW_SQRT_OPERAND = 0x040002b8, HW_SQRT_MODE_64 = 1, HW_SQRT_BUSY = 0x8000
