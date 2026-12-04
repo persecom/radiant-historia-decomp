@@ -12,6 +12,9 @@ enum AdxStreamHeaderConstants {
 };
 enum AdxHeaderConstants {
     ADX_HEADER_MAGIC = 0x8000,
+    ADX_CUTOFF_HEADER_BYTES = 0x12,
+    ADX_CUTOFF_MIN_DATA_OFFSET = 0xe,
+    ADX_CUTOFF_HALFWORD_INDEX = 8,
     ADX_BASE_HEADER_BYTES = 16,
     ADX_BLOCK_SCALE_BYTES = 2,
     ADX_HEADER_VERSION_4 = 4,
