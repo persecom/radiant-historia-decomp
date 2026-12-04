@@ -23,6 +23,10 @@ enum BattleSearchPanelMode {
     BATTLE_PANEL_COMMAND_HELP = 11,
     BATTLE_PANEL_SEARCH_HELP = 14
 };
+/* First three words of the action selected through the current timeline entry. */
+enum BattleSelectedActionWord {
+    BATTLE_SELECTED_ACTOR = 0, BATTLE_SELECTED_TARGET = 1, BATTLE_SELECTED_SKILL = 2
+};
 /* Timeline entries surround the current turn and the selected change destination. */
 enum BattleSearchSelectionLayout {
     BATTLE_SEARCH_CURRENT_TURN_INDEX = 0xb6,
