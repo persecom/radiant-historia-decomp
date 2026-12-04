@@ -72,22 +72,23 @@ extern s32 data_02162814;
 extern void func_020bec04(u16);
 extern void func_020bebc8(u16);
 void func_020cb1fc(void) {
-    u8 *p = data_02160234;
-    *(s16 *)(p + 0x8e) += 1;
-    if (*(s16 *)(p + 0x8e) > 18) {
-        *(s16 *)(p + 0x8e) = 18;
+    /* Restore camera angles and fade both displays in, hold, then fade out. */
+    u8 *transition = data_02160234;
+    *(s16 *)(transition + CAMERA_RESTORE_FADE_TIMER) += 1;
+    if (*(s16 *)(transition + CAMERA_RESTORE_FADE_TIMER) > CAMERA_RESTORE_DURATION) {
+        *(s16 *)(transition + CAMERA_RESTORE_FADE_TIMER) = CAMERA_RESTORE_DURATION;
     }
-    func_020bec04(*(u32 *)(data_0216020c + 0x84));
-    func_020bebc8(*(u32 *)(data_0216020c + 0x80));
-    if (*(s16 *)(p + 0x8e) <= 6) {
-        data_02162884 = (*(s16 *)(p + 0x8e) * 16) / 6 - 16;
-        data_02162814 = (*(s16 *)(p + 0x8e) * 16) / 6 - 16;
-    } else if (*(s16 *)(p + 0x8e) > 8 && *(s16 *)(p + 0x8e) <= 12) {
+    func_020bec04(*(u32 *)(data_0216020c + CAMERA_RESTORE_SAVED_PITCH));
+    func_020bebc8(*(u32 *)(data_0216020c + CAMERA_RESTORE_SAVED_YAW));
+    if (*(s16 *)(transition + CAMERA_RESTORE_FADE_TIMER) <= CAMERA_RESTORE_FADE_FRAMES) {
+        data_02162884 = (*(s16 *)(transition + CAMERA_RESTORE_FADE_TIMER) * CAMERA_RESTORE_BRIGHTNESS_RANGE) / CAMERA_RESTORE_FADE_FRAMES - CAMERA_RESTORE_BRIGHTNESS_RANGE;
+        data_02162814 = (*(s16 *)(transition + CAMERA_RESTORE_FADE_TIMER) * CAMERA_RESTORE_BRIGHTNESS_RANGE) / CAMERA_RESTORE_FADE_FRAMES - CAMERA_RESTORE_BRIGHTNESS_RANGE;
+    } else if (*(s16 *)(transition + CAMERA_RESTORE_FADE_TIMER) > CAMERA_RESTORE_HOLD_GATE && *(s16 *)(transition + CAMERA_RESTORE_FADE_TIMER) <= CAMERA_RESTORE_FADE_OUT_START) {
         data_02162884 = 0;
         data_02162814 = 0;
-    } else if (*(s16 *)(p + 0x8e) > 12) {
-        data_02162884 = -((*(s16 *)(p + 0x8e) - 12) * 16) / 6;
-        data_02162814 = -((*(s16 *)(p + 0x8e) - 12) * 16) / 6;
+    } else if (*(s16 *)(transition + CAMERA_RESTORE_FADE_TIMER) > CAMERA_RESTORE_FADE_OUT_START) {
+        data_02162884 = -((*(s16 *)(transition + CAMERA_RESTORE_FADE_TIMER) - CAMERA_RESTORE_FADE_OUT_START) * CAMERA_RESTORE_BRIGHTNESS_RANGE) / CAMERA_RESTORE_FADE_FRAMES;
+        data_02162814 = -((*(s16 *)(transition + CAMERA_RESTORE_FADE_TIMER) - CAMERA_RESTORE_FADE_OUT_START) * CAMERA_RESTORE_BRIGHTNESS_RANGE) / CAMERA_RESTORE_FADE_FRAMES;
     }
 }
 
