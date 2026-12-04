@@ -44,19 +44,20 @@ void func_021231b0(u32 *arg0, u8 *arg1, u32 arg2) {
     *arg0 = *(u32 *)(ptr + 0xc + (bit >> 5) * 4) & (1 << (bit & 0x1f));
 }
 
-void func_02123204(u8 *arg0) {
-    u32 flags = *(u32 *)arg0;
-    if (!(flags & 4)) {
-        if (!(flags & 2)) {
-            func_021205ec(0x19, arg0 + 0x28, 0xc);
+void func_02123204(u8 *result) {
+    /* Apply a joint's rotation and translation, then its nonidentity scale. */
+    u32 flags = *(u32 *)result;
+    if (!(flags & JOINT_TRANSLATION_ZERO)) {
+        if (!(flags & JOINT_ROTATION_IDENTITY)) {
+            func_021205ec(JOINT_MTX_MULT_4X3, result + JOINT_RESULT_ROTATION, 0xc);
         } else {
-            func_021205ec(0x1c, arg0 + 0x4c, 3);
+            func_021205ec(JOINT_MTX_TRANSLATE, result + JOINT_RESULT_TRANSLATION, 3);
         }
-    } else if (!(flags & 2)) {
-        func_021205ec(0x1a, arg0 + 0x28, 9);
+    } else if (!(flags & JOINT_ROTATION_IDENTITY)) {
+        func_021205ec(JOINT_MTX_MULT_3X3, result + JOINT_RESULT_ROTATION, 9);
     }
-    if (!(*(u32 *)arg0 & 1)) {
-        func_021205ec(0x1b, arg0 + 4, 3);
+    if (!(*(u32 *)result & JOINT_SCALE_ONE)) {
+        func_021205ec(JOINT_MTX_SCALE, result + JOINT_RESULT_SCALE, 3);
     }
 }
 
