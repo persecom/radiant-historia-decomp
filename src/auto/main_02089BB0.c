@@ -262,21 +262,22 @@ void func_0208a4ac(void) {
     *(s16 *)(data_0216010c + 0x50f8) |= 8;
 }
 
+/* Reload the TimeMove page's title messages and reset its twelve text printers. */
 void func_0208a4f8(void) {
-    s16 i;
+    s16 slot;
     data_021600b0 = (u8 *)func_0210c594(0x4a1c, data_02155c3c);
-    for (i = 0; i < 3; i++) {
-        void **p = *(void ***)(data_0216010c + 0x64 + i * 4);
-        if (p != NULL && *p != NULL) {
-            func_020a9544(p);
-            *(void **)(data_0216010c + 0x64 + i * 4) = NULL;
+    for (slot = 0; slot < 3; slot++) {
+        void **messageFile = *(void ***)(data_0216010c + 0x64 + slot * 4);
+        if (messageFile != NULL && *messageFile != NULL) {
+            func_020a9544(messageFile);
+            *(void **)(data_0216010c + 0x64 + slot * 4) = NULL;
         }
     }
     *(void **)(data_0216010c + 0x64) = func_020a94b8(data_021486e4);
     *(void **)(data_0216010c + 0x68) = func_020a94b8(data_02148700);
     *(void **)(data_0216010c + 0x6c) = func_020a94b8(data_0214871c);
-    for (i = 0; i < 12; i++) {
-        func_020a994c(data_0216010c + 0x74 + i * 0x50);
+    for (slot = 0; slot < 12; slot++) {
+        func_020a994c(data_0216010c + 0x74 + slot * 0x50);
     }
 }
 
