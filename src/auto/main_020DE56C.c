@@ -395,13 +395,14 @@ fail:
     return FALSE;
 }
 
+/* Interpolate the battle menu's layout values from its opening or closing progress. */
 void func_020df0c0(void) {
-    u8 **pp = &data_02160a74;
-    u8 *base = *pp;
-    *(s16 *)(base + 0xa4) = (s16)(*(s16 *)(base + 0xae) * 0x18 / 30 + 0x32);
-    *(s16 *)(base + 0xa6) = (s16)(0x6 - *(s16 *)(base + 0xae) * 0x6 / 30);
-    *(s16 *)(base + 0xaa) = (s16)(*(s16 *)(base + 0xae) * 0xb4 / 30);
-    *(s16 *)(base + 0xac) = (s16)(*(s16 *)(base + 0xae) * 0x8e / 30);
+    u8 **uiAddress = &data_02160a74;
+    u8 *battleUi = *uiAddress;
+    *(s16 *)(battleUi + BATTLE_UI_TRANSITION_VALUE_A4) = (s16)(*(s16 *)(battleUi + BATTLE_UI_TRANSITION_PROGRESS) * 0x18 / BATTLE_UI_TRANSITION_DURATION + 0x32);
+    *(s16 *)(battleUi + BATTLE_UI_TRANSITION_VALUE_A6) = (s16)(0x6 - *(s16 *)(battleUi + BATTLE_UI_TRANSITION_PROGRESS) * 0x6 / BATTLE_UI_TRANSITION_DURATION);
+    *(s16 *)(battleUi + BATTLE_UI_TRANSITION_VALUE_AA) = (s16)(*(s16 *)(battleUi + BATTLE_UI_TRANSITION_PROGRESS) * 0xb4 / BATTLE_UI_TRANSITION_DURATION);
+    *(s16 *)(battleUi + BATTLE_UI_TRANSITION_VALUE_AC) = (s16)(*(s16 *)(battleUi + BATTLE_UI_TRANSITION_PROGRESS) * 0x8e / BATTLE_UI_TRANSITION_DURATION);
 }
 
 void func_020df164(void) {
