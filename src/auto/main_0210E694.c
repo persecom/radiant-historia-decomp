@@ -362,21 +362,22 @@ void *func_0210ed58(u32 arg0, u8 arg1) {
     return NULL;
 }
 
-void *func_0210edac(u32 arg0, u8 arg1) {
-    s32 len = func_02012348(data_02162b00);
-    u8 *p = func_0210c518(len + 0x1c, data_02155c3c);
-    func_02008e68(0, p, 0x1c);
-    if (p != NULL) {
-        func_02012210((char *)(p + 0x1a), data_02162b00);
-        *(u16 *)(p + 0x18) = func_0210c060(p + 0x1a, len);
-        *(u16 *)(p + 0x16) = data_02162a54[0];
-        *(u32 *)(p + 8) = arg0;
-        *(u16 *)(p + 0x14) = 1;
-        *(u8 *)(p + 0xc) = arg1;
-        *(u32 *)(p + 0x10) = 0;
-        func_021167f0(data_02162a74, p);
+/* Track a VRAM allocation under the current resource name and allocation ordinal. */
+void *func_0210edac(u32 allocationKey, u8 kind) {
+    s32 nameLength = func_02012348(data_02162b00);
+    u8 *allocation = func_0210c518(nameLength + 0x1c, data_02155c3c);
+    func_02008e68(0, allocation, 0x1c);
+    if (allocation != NULL) {
+        func_02012210((char *)(allocation + NAMED_VRAM_NAME), data_02162b00);
+        *(u16 *)(allocation + NAMED_VRAM_NAME_CHECKSUM) = func_0210c060(allocation + NAMED_VRAM_NAME, nameLength);
+        *(u16 *)(allocation + NAMED_VRAM_ORDINAL) = data_02162a54[0];
+        *(u32 *)(allocation + 8) = allocationKey;
+        *(u16 *)(allocation + 0x14) = 1;
+        *(u8 *)(allocation + NAMED_VRAM_KIND) = kind;
+        *(u32 *)(allocation + 0x10) = 0;
+        func_021167f0(data_02162a74, allocation);
     }
-    return p;
+    return allocation;
 }
 
 u32 func_0210ee58(s32 arg0, s32 arg1, s32 arg2) {
