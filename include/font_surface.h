@@ -8,5 +8,18 @@ enum FontSurfaceOffset {
     FONT_SURFACE_TILE_ROW_SHIFT = 0x30,
     FONT_SURFACE_DIRTY_BITMAP = 0x38
 };
+/* Texture-backed variant: rows are tracked separately from tiled surfaces. */
+enum FontTextureSurfaceLayout {
+    FONT_TEXTURE_SURFACE_SIZE = 0x54,
+    FONT_TEXTURE_PIXEL_BYTES = 0x14,
+    FONT_TEXTURE_UPDATE_TASK = 0x20,
+    FONT_TEXTURE_UPDATE_PRIORITY = 0x24,
+    FONT_TEXTURE_UPDATE_OWNER = 0x28,
+    FONT_TEXTURE_KEY = 0x34,
+    FONT_TEXTURE_IMAGE_PARAMS = 0x38,
+    FONT_TEXTURE_PALETTE_BASE = 0x3c,
+    FONT_TEXTURE_FIELD_40 = 0x40,
+    FONT_TEXTURE_DIRTY_ROWS = 0x50
+};
 enum FontGlyphLayout { FONT_GLYPH_SIZE = 12, FONT_GLYPH_BITMAP_SLOT = 33 };
 #endif
