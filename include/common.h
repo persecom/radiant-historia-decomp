@@ -1643,6 +1643,14 @@ enum BattleStatusDisplayLayout {
 
 /* Timed status list nodes retain their successor while expiration removes them. */
 /* World map point CSV rows share the same layout with time-move map points. */
+/* Field ability consumes MP as the player travels and plays its shutdown effects when depleted. */
+enum FieldMpAbilityLayout {
+    FIELD_MP_ABILITY_STATE = 0xc, FIELD_MP_ABILITY_TIMER = 2,
+    FIELD_MP_ABILITY_PLAYER = 0x68, FIELD_MP_ABILITY_PULSE_PERIOD = 24,
+    FIELD_MP_ABILITY_PULSE_FRAME = 23, FIELD_MP_ABILITY_STEP_DISTANCE = 0x80000,
+    FIELD_MP_ABILITY_END_EFFECT_FRAME = 12, FIELD_MP_ABILITY_STOP_FRAME = 20
+};
+
 enum WorldPointLayout {
     WORLD_POINT_ID = 0, WORLD_POINT_ROW = 2,
     WORLD_POINT_X = 6, WORLD_POINT_Y = 8,
