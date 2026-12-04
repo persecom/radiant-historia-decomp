@@ -2667,6 +2667,13 @@ typedef struct SoundStreamPlayerState {
     u8 unk_168[0x14];
 } SoundStreamPlayerState;
 /* Nibble-scanned audio stream markers and the scanner's result codes. */
+/* Native filesystem read request fields; configuration indexes address u32 words. */
+enum NativeFileReadLayout {
+    NATIVE_FILE_HANDLE = 0x4c, NATIVE_FILE_READ_STATE = 0x50,
+    NATIVE_FILE_READ_BUFFER = 0x54, NATIVE_FILE_BLOCK_BYTES = 0x58,
+    NATIVE_FILE_READ_BYTES = 0x74, NATIVE_FILE_READ_STARTED = 2,
+    NATIVE_FILE_SYNC_READ_WORD = 0x1cc, NATIVE_FILE_READ_DISABLED_WORD = 0x1cd
+};
 enum AudioBitstreamMarker {
     AUDIO_BITS_SYNC_MASK = 0xfff, AUDIO_BITS_SYNC_MARKER = 0xfff,
     AUDIO_BITS_END_MARKER = 0x8001000c,
