@@ -267,26 +267,27 @@ void func_0212be08(void *arg0, void *arg1) {
     func_021380bc(data_021739ac);
 }
 
-void func_0212be8c(s32 arg0, s8 *arg1, s32 arg2) {
-    s32 i;
-    s32 len;
+/* Extract decimal remainders, then overwrite the output with reversed shared scratch bytes. */
+void func_0212be8c(s32 value, s8 *output, s32 outputCapacity) {
+    s32 digitIndex;
+    s32 copyLength;
 
-    for (i = 0; i < 0x20; i++) {
-        arg1[i] = arg0 % 10;
-        arg0 /= 10;
-        if (arg0 == 0) {
-            arg1[i] = 0;
+    for (digitIndex = 0; digitIndex < 0x20; digitIndex++) {
+        output[digitIndex] = value % 10;
+        value /= 10;
+        if (value == 0) {
+            output[digitIndex] = 0;
             break;
         }
     }
-    len = func_02016da4(data_0217398c);
-    if (len >= arg2 - 1) {
-        len = arg2 - 1;
+    copyLength = func_02016da4(data_0217398c);
+    if (copyLength >= outputCapacity - 1) {
+        copyLength = outputCapacity - 1;
     }
-    for (i = 0; i < len; i++) {
-        arg1[i] = data_0217398c[len - 1 - i];
+    for (digitIndex = 0; digitIndex < copyLength; digitIndex++) {
+        output[digitIndex] = data_0217398c[copyLength - 1 - digitIndex];
     }
-    arg1[i] = 0;
+    output[digitIndex] = 0;
 }
 
 void func_0212bf38(s32 arg0, s32 arg1, s8 *arg2, s32 arg3) {
