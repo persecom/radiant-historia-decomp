@@ -184,31 +184,32 @@ extern void func_020a81a8(void);
 extern void func_02109790(s32);
 extern void func_0210dc88(void);
 extern void func_020a82f0(void);
+/* Run the scene between white fades, wait for completion, and release its resources. */
 s32 func_020a80dc(void) {
     data_02162868 = 0;
     data_0216bf84 = 0;
     func_02108e54(0);
-    func_0210968c(3, 16, 1);
+    func_0210968c(SCENE_RUN_BOTH_SCREENS, SCENE_RUN_WHITE, 1);
     func_020a81a8();
-    func_0210968c(3, 0, 30);
-    func_02109790(3);
+    func_0210968c(SCENE_RUN_BOTH_SCREENS, 0, SCENE_RUN_FADE_FRAMES);
+    func_02109790(SCENE_RUN_BOTH_SCREENS);
     for (;;) {
-        if (*(u32 *)(data_02160140 + 0x4c) != 0) {
+        if (*(u32 *)(data_02160140 + SCENE_RUN_DONE) != 0) {
             break;
         }
         func_0210dc88();
     }
-    if ((*(u8 **)(data_02160140 + 0x40))[0x25] != 0) {
-        func_0210968c(3, 16, 15);
+    if ((*(u8 **)(data_02160140 + SCENE_RENDER_STATE))[SCENE_RUN_FAST_EXIT] != 0) {
+        func_0210968c(SCENE_RUN_BOTH_SCREENS, SCENE_RUN_WHITE, SCENE_RUN_FAST_FADE_FRAMES);
     } else {
-        func_0210968c(3, 16, 30);
+        func_0210968c(SCENE_RUN_BOTH_SCREENS, SCENE_RUN_WHITE, SCENE_RUN_FADE_FRAMES);
     }
-    func_02109790(3);
+    func_02109790(SCENE_RUN_BOTH_SCREENS);
     func_020a82f0();
     func_0210dc88();
     data_02162868 = 0;
     data_0216bf84 = 0;
-    return 0x27;
+    return SCENE_RUN_NEXT_STATE;
 }
 
 /* Allocate the scene's rendering state and register its update and draw callbacks. */
