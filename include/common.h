@@ -3,6 +3,12 @@
 #ifndef COMMON_H
 #define COMMON_H
 
+/* Object-grid cell visibility bits and marker chain link. */
+enum ObjectGridMarkerLayout {
+    OBJECT_GRID_CELL_ACTIVE_MASK = 3, OBJECT_GRID_CELL_HIDE_MARKERS = 4,
+    OBJECT_GRID_MARKER_NEXT = 0x10
+};
+
 /* Word layout of a 24-byte texture VRAM allocation region. */
 enum TextureVramRegionLayout {
     TEXTURE_VRAM_LOW_EDGE = 0, TEXTURE_VRAM_HIGH_EDGE = 1,
