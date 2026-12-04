@@ -13,4 +13,12 @@ enum FieldCameraEffectFlag {
     FIELD_CAMERA_EFFECT_SHAKE = 2,
     FIELD_CAMERA_EFFECT_PATH = 4
 };
+/* Four integer control points, evaluated over durationFrames updates. */
+typedef struct FieldCameraPath {
+    f32 durationFrames;
+    f32 fraction;
+    s32 controlPoints[4][3];
+} FieldCameraPath;
+
+enum { FIELD_CAMERA_PATH_POINT_COUNT = 4, FIELD_CAMERA_FX_SHIFT = 12 };
 #endif
