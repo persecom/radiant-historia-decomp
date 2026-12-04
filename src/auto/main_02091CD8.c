@@ -486,12 +486,13 @@ void func_02092b04(void) {
 }
 
 void func_02092bac(void) {
+    /* Release battle UI resources and object lists, unregister its update task, and free its state. */
     if (data_02160110 == NULL) {
         return;
     }
     func_02094774();
     func_020951b4();
-    if (*(void **)(data_02160110 + 0x104) != NULL) {
+    if (*(void **)(data_02160110 + BATTLE_OVERLAY_ACTIVE_GROUP) != NULL) {
         func_020934ac();
     }
     func_02092c54();
