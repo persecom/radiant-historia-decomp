@@ -351,22 +351,23 @@ u32 func_020deaf0(u8 *skill, s32 cell, s32 side) {
     return mask;
 }
 
-void *func_020defcc(u16 arg0) {
-    u8 *root = data_02160a6c;
-    u8 *node;
-    if (root == NULL) {
+void *func_020defcc(u16 enemyId) {
+    /* Find an active enemy with this unit ID that has not joined the action group. */
+    u8 *battleScene = data_02160a6c;
+    u8 *enemy;
+    if (battleScene == NULL) {
         return NULL;
     }
-    node = *(u8 **)(root + 0x70);
-    while (node != NULL) {
-        if (*(void **)(*(u8 **)(node + 0x118) + 0x70) != NULL) {
-            if (*(u16 *)(node + 0x8c) == arg0) {
-                if (func_020de534(node) == NULL) {
-                    return node;
+    enemy = *(u8 **)(battleScene + BATTLE_SCENE_ACTORS_70);
+    while (enemy != NULL) {
+        if (*(void **)(*(u8 **)(enemy + BATTLE_ACTOR_UNIT) + BATTLE_UNIT_STATUS_ENABLED) != NULL) {
+            if (*(u16 *)(enemy + BATTLE_ACTOR_UNIT_ID) == enemyId) {
+                if (func_020de534(enemy) == NULL) {
+                    return enemy;
                 }
             }
         }
-        node = *(u8 **)(node + 0x13c);
+        enemy = *(u8 **)(enemy + BATTLE_ACTOR_NEXT_70);
     }
     return NULL;
 }
