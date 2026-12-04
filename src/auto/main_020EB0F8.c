@@ -97,23 +97,24 @@ void func_020ebc94(void *,u16,s32);
 
 #pragma opt_propagation on
 
+/* Advance scene sprite animations and return completed states 3 and 8 to the default state. */
 void func_020eb0f8(void) {
-    u8 *node = data_02160a6c;
-    u8 *obj = *(u8 **)(node + 0x7c);
+    u8 *scene = data_02160a6c;
+    u8 *actor = *(u8 **)(scene + 0x7c);
     s32 zero = 0;
     s32 one = 1;
-    s32 arg = zero;
-    if (obj == NULL) return;
-    while (obj != NULL) {
-        u8 *sub = *(u8 **)(obj + 0x108);
-        func_020ebddc(sub, *(u32 *)(obj + 0xf8) == 0 ? one : zero);
-        if (*(u32 *)(obj + 0xa8) == 0 && *(u32 *)(sub + 0x20) == 1) {
-            u8 v = *(u8 *)(obj + 0x104);
-            if (v == 3 || v == 8) {
-                actor_set_anim_state(obj, arg, arg);
+    s32 defaultState = zero;
+    if (actor == NULL) return;
+    while (actor != NULL) {
+        u8 *sprite = *(u8 **)(actor + ACTOR_ANIMATION_CONTROLLER);
+        func_020ebddc(sprite, *(u32 *)(actor + 0xf8) == 0 ? one : zero);
+        if (*(u32 *)(actor + 0xa8) == 0 && *(u32 *)(sprite + 0x20) == 1) {
+            u8 animationState = *(u8 *)(actor + ACTOR_ANIMATION_STATE);
+            if (animationState == 3 || animationState == 8) {
+                actor_set_anim_state(actor, defaultState, defaultState);
             }
         }
-        obj = *(u8 **)(obj + 0x15c);
+        actor = *(u8 **)(actor + 0x15c);
     }
 }
 
