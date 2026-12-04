@@ -1,5 +1,6 @@
 /* 19 functions from 0x020EC12C to 0x020ED0BC (main), found by ds-decomp. */
 #include "common.h"
+#include "event_model_draw.h"
 extern char data_02151b0c[], data_02151b28[], data_02151b48[];
 extern void *func_0210957c(s32);
 extern s32 func_02092ab0(void *, s32);
@@ -95,13 +96,14 @@ extern void func_02119eb8(void *);
 extern void func_0211a128(void);
 extern void func_02119e4c(void);
 #pragma optimization_level 0
+/* Draw visible event models with per-entry transforms, color, and mirrored face orientation. */
 void func_020ec6f8(void) {
- u8 *node=0;
- u8 *obj;
- s32 scale;
+ u8 *entry=0;
+ u8 *model;
+ s32 scale_x;
  s32 visible;
- s32 cull;
- s32 flip=0;
+ s32 face_mask;
+ s32 flipped=0;
  if(!data_02160ab4) goto done;
  if(data_02162860[0]==0) {
   if(*(s32 *)(data_02160ab4+0x64)!=0) goto draw;
@@ -110,37 +112,37 @@ void func_020ec6f8(void) {
   if(*(s32 *)(data_02160ab4+0x64)!=0) goto done;
  }
 draw:
- node=*(u8 **)(data_02160ab4+0x50);
- while(node) {
-  obj=*(u8 **)(*(u8 **)node+8);
-  if((*(u32 *)(node+4)&1)==0) {
-   *(u32 *)(node+4)&=~2;
+ entry=*(u8 **)(data_02160ab4+EVENT_MODEL_LIST);
+ while(entry) {
+  model=*(u8 **)(*(u8 **)entry+8);
+  if((*(u32 *)(entry+EVENT_MODEL_FLAGS)&EVENT_MODEL_ENABLED)==0) {
+   *(u32 *)(entry+EVENT_MODEL_FLAGS)&=~EVENT_MODEL_DRAWN;
    visible=0;
   } else {
-   *(u32 *)(node+4)|=2;
+   *(u32 *)(entry+EVENT_MODEL_FLAGS)|=EVENT_MODEL_DRAWN;
    visible=1;
   }
   if(visible) {
-   cull=2;
-   scale=*(s32 *)(node+0x20);
-   flip=0;
-   if(((ECModelFlags *)obj)->flip) {
-    scale=scale*-1;
-    cull=1;
-    flip=1;
+   face_mask=EVENT_MODEL_FRONT_FACE;
+   scale_x=*(s32 *)(entry+EVENT_MODEL_SCALE_X);
+   flipped=0;
+   if(((ECModelFlags *)model)->flip) {
+    scale_x=scale_x*-1;
+    face_mask=EVENT_MODEL_BACK_FACE;
+    flipped=1;
    }
-   ECSetPolygonAttr(0,0,cull,0,obj[0x71],0);
-   *(volatile u32 *)0x4000480=*(u16 *)(node+0x3c);
-   func_0211a4d4(data_021612c8,*(s32 *)(*(u8 **)(obj+0x58)+0x10),*(s32 *)(*(u8 **)(obj+0x58)+0x14));
+   ECSetPolygonAttr(0,0,face_mask,0,model[EVENT_MODEL_ALPHA],0);
+   *(volatile u32 *)EVENT_MODEL_COLOR_REGISTER=*(u16 *)(entry+EVENT_MODEL_COLOR);
+   func_0211a4d4(data_021612c8,*(s32 *)(*(u8 **)(model+0x58)+0x10),*(s32 *)(*(u8 **)(model+0x58)+0x14));
    func_02119da4(data_021612c8);
    func_02119f1c();
-   func_0211a178(*(s32 *)(node+0x14),*(s32 *)(node+0x18),*(s32 *)(node+0x1c));
-   func_0211a26c(scale,*(s32 *)(node+0x24),0x1000);
-   func_02119eb8(obj);
+   func_0211a178(*(s32 *)(entry+EVENT_MODEL_X),*(s32 *)(entry+EVENT_MODEL_Y),*(s32 *)(entry+EVENT_MODEL_Z));
+   func_0211a26c(scale_x,*(s32 *)(entry+EVENT_MODEL_SCALE_Y),EVENT_MODEL_FIXED_ONE);
+   func_02119eb8(model);
    func_0211a128();
    func_02119e4c();
   }
-  node=*(u8 **)(node+0x48);
+  entry=*(u8 **)(entry+EVENT_MODEL_NEXT);
  }
 done:;
 }
