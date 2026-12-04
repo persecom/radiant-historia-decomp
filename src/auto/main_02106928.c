@@ -572,13 +572,14 @@ void func_0210763c(void) {
 }
 
 void func_02107774(void) {
-    u32 *p = data_02161070[0];
-    if (p != NULL) {
-        *(volatile u32 *)0x04001010 = (p[0] & 0x1ff) | ((p[1] << 16) & 0x01ff0000);
+    /* Upload available BG2 and BG3 scroll coordinates to the sub display engine. */
+    u32 *scroll = data_02161070[BG_SCROLL_SUB_BG2_SLOT];
+    if (scroll != NULL) {
+        *(volatile u32 *)GXS_REG_BG2_OFFSET = (scroll[0] & GX_BG_SCROLL_MASK) | ((scroll[1] << GX_BG_SCROLL_Y_SHIFT) & GX_BG_SCROLL_Y_MASK);
     }
-    p = data_02161070[5];
-    if (p != NULL) {
-        *(volatile u32 *)0x04001014 = (p[0] & 0x1ff) | ((p[1] << 16) & 0x01ff0000);
+    scroll = data_02161070[BG_SCROLL_SUB_BG3_SLOT];
+    if (scroll != NULL) {
+        *(volatile u32 *)GXS_REG_BG3_OFFSET = (scroll[0] & GX_BG_SCROLL_MASK) | ((scroll[1] << GX_BG_SCROLL_Y_SHIFT) & GX_BG_SCROLL_Y_MASK);
     }
 }
 
