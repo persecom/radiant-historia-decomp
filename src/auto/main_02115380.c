@@ -386,15 +386,16 @@ void *func_02115b10(void *fileID, void *heap, s32 cacheFile) {
 }
 
 extern void func_02115dc0(void *, s32, s32, s32);
-void *func_02115b7c(void *arg0, void *arg1, s32 arg2) {
-    void *r4 = func_02115264(arg0);
-    if (r4 == NULL) {
-        r4 = func_02115994(arg0, func_02115dc0, arg2 != 0 ? func_02114f70() : NULL, arg0, arg1);
-        if (arg2 != 0 && r4 != NULL) {
-            func_0211528c(arg0, r4);
+/* Reuse or load a wave archive into the sound heap, optionally caching it in the sound archive. */
+void *func_02115b7c(void *fileId, void *soundHeap, s32 cacheArchive) {
+    void *waveArchive = func_02115264(fileId);
+    if (waveArchive == NULL) {
+        waveArchive = func_02115994(fileId, func_02115dc0, cacheArchive != 0 ? func_02114f70() : NULL, fileId, soundHeap);
+        if (cacheArchive != 0 && waveArchive != NULL) {
+            func_0211528c(fileId, waveArchive);
         }
     }
-    return r4;
+    return waveArchive;
 }
 
 #pragma optimization_level 2
