@@ -1,7 +1,8 @@
 /* 6 functions from 0x020BB558 to 0x020BC394 (main), found by ds-decomp. */
 #include "common.h"
-typedef struct { s16 data[10]; } Unk_020bbb1c_10;
-typedef struct { s16 data[18]; } Unk_020bbb1c_18;
+#include "quad_renderer.h"
+typedef UiSignedTexturedQuadWords Unk_020bbb1c_10;
+typedef UiPairedQuadTemplates Unk_020bbb1c_18;
 typedef struct { s16 data[24]; } Unk_020bb558_24;
 typedef struct { s16 data[12]; } Unk_020bb558_12;
 #define ABS(x) ((x) >= 0 ? (x) : -(x))
