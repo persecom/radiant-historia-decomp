@@ -15,6 +15,9 @@ enum BattlePlacementShape {
 /* Linked movement reservations identify the actor whose destination footprint they cover. */
 enum BattleGridConflictLayout {
     BATTLE_GRID_MOVE_LIST = 0x44,
+    BATTLE_GRID_MOVE_PRIORITY = 3,
+    BATTLE_GRID_MOVE_FLAGS = 4,
+    BATTLE_GRID_MOVE_QUEUED = 2,
     BATTLE_GRID_MOVE_NEXT = 0xc,
     BATTLE_GRID_MOVE_ACTOR_ID = 0x24
 };
