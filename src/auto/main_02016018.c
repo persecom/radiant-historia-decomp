@@ -198,31 +198,29 @@ s32 func_02016018(void *arg0, void *arg1, const char *arg2, void *arg3, s32 arg4
  return assigned;
 }
 #pragma optimization_level 4
-s32 func_02016c84(void *p, s32 ch, s32 act) {
-    struct {
-        u8 *str;
-        s32 eof;
-    } *isc = p;
-    switch (act) {
-        case 0: {
-            u8 c = *isc->str;
-            if (c == 0) {
-                isc->eof = 1;
-                return -1;
+s32 func_02016c84(void *context, s32 character, s32 action) {
+    /* Read or push back one string byte, or query the scanner's end-of-input flag. */
+    RuntimeStringInput *input = context;
+    switch (action) {
+        case RUNTIME_SCAN_GET: {
+            u8 byte = *(const u8 *)input->cursor;
+            if (byte == 0) {
+                input->endOfInput = 1;
+                return RUNTIME_SCAN_EOF;
             } else {
-                isc->str++;
-                return c;
+                input->cursor++;
+                return byte;
             }
         }
-        case 1:
-            if (isc->eof == 0) {
-                isc->str--;
+        case RUNTIME_SCAN_UNGET:
+            if (input->endOfInput == 0) {
+                input->cursor--;
             } else {
-                isc->eof = 0;
+                input->endOfInput = 0;
             }
-            return ch;
-        case 2:
-            return isc->eof;
+            return character;
+        case RUNTIME_SCAN_AT_END:
+            return input->endOfInput;
         default:
             return 0;
     }
