@@ -22,6 +22,13 @@ enum BattleCommandOffset {
     BATTLE_COMMAND_ACTOR_MP = 12, BATTLE_COMMAND_ACTOR_GAUGE = 0x5a,
     BATTLE_COMMAND_SKILL_MP_COST = 28
 };
+/* Persistent party-slot flags use one bit for each of the three party slots. */
+enum BattlePartySlotFlag {
+    BATTLE_PARTY_SLOT_FLAGS = 0x33,
+    BATTLE_PARTY_FLAG_READ = 0,
+    BATTLE_PARTY_FLAG_WRITE = 1,
+    BATTLE_PARTY_SLOT_COUNT = 3
+};
 enum BattleCommandMask {
     BATTLE_COMMAND_SKILLS = 2,
     BATTLE_COMMAND_ITEMS = 8
