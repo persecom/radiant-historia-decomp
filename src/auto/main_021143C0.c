@@ -306,17 +306,18 @@ void func_0211497c(u8 *arg0) {
     }
 }
 
-void func_021149c8(u8 *arg0) {
-    s32 v = *(s32 *)(arg0 + 0x2c);
-    if (((v << 30) >> 31) == 0) {
+void func_021149c8(u8 *stream) {
+    /* Refill remaining stream blocks, then stop the stream channels and alarm. */
+    s32 flags = *(s32 *)(stream + SOUND_STREAM_FLAGS);
+    if (((flags << 30) >> 31) == 0) {
         return;
     }
-    while (*(u32 *)(arg0 + 0x40) != 0) {
-        u32 irq = func_02008128();
-        func_021148cc(arg0, 1);
-        func_0200813c(irq);
+    while (*(u32 *)(stream + SOUND_STREAM_BLOCK_INDEX) != 0) {
+        u32 interruptState = func_02008128();
+        func_021148cc(stream, 1);
+        func_0200813c(interruptState);
     }
-    func_02009580(*(void **)(arg0 + 0x4c), 0, 1u << *(u32 *)(arg0 + 0x48), 0);
+    func_02009580(*(void **)(stream + SOUND_STREAM_CHANNEL_MASK), 0, 1u << *(u32 *)(stream + SOUND_STREAM_ALARM), 0);
 }
 
 void func_02114a38(void) {
