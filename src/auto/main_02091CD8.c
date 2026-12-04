@@ -346,54 +346,55 @@ void func_0209250c(s32 textureId, s32 fillMode, s16 x, s16 y, s16 width, s16 hei
     }
 }
 
-void func_02092814(s32 arg0, s32 arg1, s16 x, s16 y, s16 w, s16 h, s16 z) {
-    Unk_02092194 s1 = data_021412ec;
-    Unk_02092194 s0 = data_021413dc;
+void func_02092814(s32 textureIndex, s32 capMode, s16 x, s16 y, s16 width, s16 height, s16 z) {
+    /* Draw a stretched panel with optional left and right rounded caps. */
+    TexturedQuadCommand capQuad = data_021412ec;
+    TexturedQuadCommand fillQuad = data_021413dc;
 
-    func_020a3bbc(arg0);
-    s1.data[7] = z;
-    s0.data[7] = z;
-    if (arg1 != 2) {
-        s1.data[6] = y;
-        s1.data[5] = x + w;
-        func_021098ac(&s1);
+    func_020a3bbc(textureIndex);
+    capQuad.data[QUAD_Z] = z;
+    fillQuad.data[QUAD_Z] = z;
+    if (capMode != UI_PANEL_LEFT_CAP_ONLY) {
+        capQuad.data[QUAD_Y] = y;
+        capQuad.data[QUAD_X] = x + width;
+        func_021098ac(&capQuad);
 
-        s0.data[5] = x + w;
-        s0.data[6] = y + 8;
-        s0.data[8] = 8;
-        s0.data[9] = h - 0x10;
-        func_021098ac(&s0);
+        fillQuad.data[QUAD_X] = x + width;
+        fillQuad.data[QUAD_Y] = y + UI_PANEL_CAP_SIZE;
+        fillQuad.data[QUAD_WIDTH] = UI_PANEL_CAP_SIZE;
+        fillQuad.data[QUAD_HEIGHT] = height - UI_PANEL_CAPS_HEIGHT;
+        func_021098ac(&fillQuad);
 
-        s1.data[6] = (y + h) - 8;
-        s1.data[4] = -8;
-        func_021098ac(&s1);
+        capQuad.data[QUAD_Y] = (y + height) - UI_PANEL_CAP_SIZE;
+        capQuad.data[QUAD_SOURCE_HEIGHT] = -UI_PANEL_CAP_SIZE;
+        func_021098ac(&capQuad);
     }
-    if (arg1 != 0) {
-        s1.data[3] = 8;
-        s1.data[4] = 8;
-        s1.data[5] = x;
-        s1.data[6] = y;
-        func_021098ac(&s1);
+    if (capMode != UI_PANEL_RIGHT_CAP_ONLY) {
+        capQuad.data[QUAD_SOURCE_WIDTH] = UI_PANEL_CAP_SIZE;
+        capQuad.data[QUAD_SOURCE_HEIGHT] = UI_PANEL_CAP_SIZE;
+        capQuad.data[QUAD_X] = x;
+        capQuad.data[QUAD_Y] = y;
+        func_021098ac(&capQuad);
 
-        s0.data[5] = x;
-        s0.data[6] = y + 8;
-        s0.data[8] = 8;
-        s0.data[9] = h - 0x10;
-        func_021098ac(&s0);
+        fillQuad.data[QUAD_X] = x;
+        fillQuad.data[QUAD_Y] = y + UI_PANEL_CAP_SIZE;
+        fillQuad.data[QUAD_WIDTH] = UI_PANEL_CAP_SIZE;
+        fillQuad.data[QUAD_HEIGHT] = height - UI_PANEL_CAPS_HEIGHT;
+        func_021098ac(&fillQuad);
 
-        s1.data[6] = (y + h) - 8;
-        s1.data[4] = -8;
-        func_021098ac(&s1);
+        capQuad.data[QUAD_Y] = (y + height) - UI_PANEL_CAP_SIZE;
+        capQuad.data[QUAD_SOURCE_HEIGHT] = -UI_PANEL_CAP_SIZE;
+        func_021098ac(&capQuad);
     }
-    s0.data[5] = x + 8;
-    s0.data[6] = y;
-    s0.data[8] = w - 8;
-    s0.data[9] = h;
-    if (arg1 == 0) {
-        s0.data[5] = x;
-        s0.data[8] = w;
+    fillQuad.data[QUAD_X] = x + UI_PANEL_CAP_SIZE;
+    fillQuad.data[QUAD_Y] = y;
+    fillQuad.data[QUAD_WIDTH] = width - UI_PANEL_CAP_SIZE;
+    fillQuad.data[QUAD_HEIGHT] = height;
+    if (capMode == UI_PANEL_RIGHT_CAP_ONLY) {
+        fillQuad.data[QUAD_X] = x;
+        fillQuad.data[QUAD_WIDTH] = width;
     }
-    func_021098ac(&s0);
+    func_021098ac(&fillQuad);
 }
 
 s32 func_02092994(u8 *arg0, s32 arg1) {
