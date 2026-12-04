@@ -403,21 +403,25 @@ void func_02056618(void) {
     }
 }
 
+/* Draw the active field-menu panels with their animated screen positions. */
 void func_02056ac0(void) {
-Unk20 buf=data_0213f3b0;u8 i;
-*(volatile u32 *)0x040004a4=0x1f00c0;
-for(i=0;i<7;i++){
-u8 *p=data_021600ac+0x3b0+i*0xa4;
-if(!p[0])continue;
-func_020a3bbc(p[8]);
-buf.unk[1]=*(s16 *)(p+0x94);buf.unk[2]=*(s16 *)(p+0x96);
-buf.unk[3]=*(s16 *)(p+0x98)-*(s16 *)(p+0x94);
-buf.unk[8]=*(volatile s16 *)&buf.unk[3];
-buf.unk[4]=*(s16 *)(p+0x9a)-*(s16 *)(p+0x96);
-buf.unk[9]=*(volatile s16 *)&buf.unk[4];
-buf.unk[5]=*(s32 *)(p+0x9c)>>12;buf.unk[6]=*(s32 *)(p+0xa0)>>12;
-func_021098ac(&buf);
-}
+    Unk20 quad = data_0213f3b0;
+    u8 panelIndex;
+    *(volatile u32 *)MENU_PANEL_POLYGON_REGISTER = MENU_PANEL_POLYGON_ATTRIBUTES;
+    for (panelIndex = 0; panelIndex < FIELD_MENU_PANEL_COUNT; panelIndex++) {
+        u8 *panel = data_021600ac + FIELD_MENU_PANELS + panelIndex * FIELD_MENU_PANEL_BYTES;
+        if (!panel[0]) continue;
+        func_020a3bbc(panel[FIELD_MENU_PANEL_TEXTURE]);
+        quad.unk[UI_QUAD_SOURCE_X] = *(s16 *)(panel + FIELD_MENU_PANEL_U);
+        quad.unk[UI_QUAD_SOURCE_Y] = *(s16 *)(panel + FIELD_MENU_PANEL_V);
+        quad.unk[UI_QUAD_WIDTH] = *(s16 *)(panel + FIELD_MENU_PANEL_U_END) - *(s16 *)(panel + FIELD_MENU_PANEL_U);
+        quad.unk[UI_QUAD_TEXTURE_WIDTH] = *(volatile s16 *)&quad.unk[UI_QUAD_WIDTH];
+        quad.unk[UI_QUAD_HEIGHT] = *(s16 *)(panel + FIELD_MENU_PANEL_V_END) - *(s16 *)(panel + FIELD_MENU_PANEL_V);
+        quad.unk[UI_QUAD_TEXTURE_HEIGHT] = *(volatile s16 *)&quad.unk[UI_QUAD_HEIGHT];
+        quad.unk[UI_QUAD_X] = *(s32 *)(panel + FIELD_MENU_PANEL_X) >> 12;
+        quad.unk[UI_QUAD_Y] = *(s32 *)(panel + FIELD_MENU_PANEL_Y) >> 12;
+        func_021098ac(&quad);
+    }
 }
 
 extern s32 func_020a9738(void *,u16);
