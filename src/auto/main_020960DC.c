@@ -119,32 +119,33 @@ void func_02096360(s32 showReplacement) {
 }
 
 #pragma opt_propagation on
-void func_02096504(u8 *arg, s32 unused, s32 index) {
-    u8 *p;
-    s32 id;
-    u16 i;
+void func_02096504(u8 *hud, s32 unused, s32 partyIndex) {
+    /* Create the party member's HUD sprites and four value widgets once. */
+    u8 *spriteGroup;
+    s32 groupKey;
+    u16 valueIndex;
     s32 x, y;
-    s32 base;
-    if (!arg) return;
-    p = *(u8 **)(arg + 8);
-    id = *(u16 *)p;
-    if (arg[0x16] & 1) return;
-    arg[0x16] |= 1;
-    y = *(s16 *)(p + 0xe);
-    x = *(s16 *)(p + 0xc);
-    func_020938b0(func_020936f8(0x53, id, x, (s16)(y - 16), 4, 4, 16), 1, 16);
-    func_020938b0(func_020936f8(0x54, id, x, y, 4, 4, 18), 1, 18);
-    func_020938b0(func_020936f8(0x25, id, x, y, 3, 4, 7), 1, 7);
-    i = 0;
-    func_02094990(index, 0);
-    func_0209491c(index, 8, 1);
-    base = index * 4 + 0x2b;
+    s32 spriteBase;
+    if (!hud) return;
+    spriteGroup = *(u8 **)(hud + PARTY_HUD_SPRITE_GROUP);
+    groupKey = *(u16 *)spriteGroup;
+    if (hud[PARTY_HUD_WIDGET_FLAGS] & PARTY_HUD_WIDGETS_CREATED) return;
+    hud[PARTY_HUD_WIDGET_FLAGS] |= PARTY_HUD_WIDGETS_CREATED;
+    y = *(s16 *)(spriteGroup + PARTY_HUD_GROUP_Y);
+    x = *(s16 *)(spriteGroup + PARTY_HUD_GROUP_X);
+    func_020938b0(func_020936f8(0x53, groupKey, x, (s16)(y - 16), 4, 4, 16), 1, 16);
+    func_020938b0(func_020936f8(0x54, groupKey, x, y, 4, 4, 18), 1, 18);
+    func_020938b0(func_020936f8(0x25, groupKey, x, y, 3, 4, 7), 1, 7);
+    valueIndex = 0;
+    func_02094990(partyIndex, 0);
+    func_0209491c(partyIndex, 8, 1);
+    spriteBase = partyIndex * 4 + PARTY_HUD_VALUE_SPRITE_BASE;
     do {
-        u32 tag = i + 0x77;
-        void *obj = func_020936f8((u16)(i + base), id, x, y, 3, 4, (u16)(tag & 0xffff));
-        func_020938b0(obj, 1, (u16)tag);
-        i++;
-    } while (i < 4);
+        u32 tag = valueIndex + PARTY_HUD_VALUE_TAG_BASE;
+        void *group = func_020936f8((u16)(valueIndex + spriteBase), groupKey, x, y, 3, 4, (u16)(tag & 0xffff));
+        func_020938b0(group, 1, (u16)tag);
+        valueIndex++;
+    } while (valueIndex < PARTY_HUD_VALUE_COUNT);
 }
 #pragma opt_propagation on
 extern void *func_020936f8(s32, s32, s32, s32, s32, s32, s32);
