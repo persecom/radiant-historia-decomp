@@ -283,36 +283,37 @@ void func_020c470c(void) {
     func_0203be4c(*(void **)(func_020c46ac() + 0x10));
 }
 
-void func_020c4720(int idx,u32 frame) {
-s16 buf[10];
-s32 *p=data_0215118c[idx];
-s32 count,elapsed,x,y,end,width,alpha;
-elapsed=(s32)frame-p[5]; if(elapsed<0)return;
-end=p[6]; if((s32)frame>=end+32)return;
-x=p[0];y=p[1];
-count=elapsed/30; if(count>p[4])count=p[4];
-if(count!=0) {
-
-if((s32)frame>=end)alpha=end+31-frame;else alpha=31;
-if(alpha==0)return;
-if(alpha>=32)alpha=31;
-*(volatile u32 *)0x040004a4=0x10000c0|(alpha<<16);
-width=count*212;
-buf[0]=1;buf[1]=p[2];buf[2]=p[3];buf[3]=(s16)width;buf[4]=16;
-buf[5]=x;buf[6]=y;buf[7]=101;buf[8]=(s16)width;buf[9]=16;
-func_021098ac(buf);
-}
-if(count==p[4])return;
-alpha=elapsed-count*30;
-if(alpha>=32)alpha=31;
-if(alpha==0)return;
-{
-*(volatile u32 *)0x040004a4=0x10000c0|(alpha<<16);
-width=count*212;
-buf[0]=1;buf[1]=p[2]+width;buf[2]=p[3];buf[3]=212;buf[4]=16;
-buf[5]=x+width;buf[6]=y;buf[7]=101;buf[8]=212;buf[9]=16;
-func_021098ac(buf);
-}
+/* Reveal a timed texture strip segment by segment, then fade it out at its end frame. */
+void func_020c4720(int stripIndex,u32 frame) {
+    s16 quad[10];
+    s32 *strip=data_0215118c[stripIndex];
+    s32 revealedSegments,elapsed,x,y,endFrame,revealedWidth,alpha;
+    elapsed=(s32)frame-strip[TIMED_STRIP_START]; if(elapsed<0)return;
+    endFrame=strip[TIMED_STRIP_END]; if((s32)frame>=endFrame+32)return;
+    x=strip[TIMED_STRIP_X];y=strip[TIMED_STRIP_Y];
+    revealedSegments=elapsed/TIMED_STRIP_SEGMENT_FRAMES; if(revealedSegments>strip[TIMED_STRIP_SEGMENTS])revealedSegments=strip[TIMED_STRIP_SEGMENTS];
+    if(revealedSegments!=0) {
+        
+        if((s32)frame>=endFrame)alpha=endFrame+31-frame;else alpha=31;
+        if(alpha==0)return;
+        if(alpha>=32)alpha=31;
+        *(volatile u32 *)0x040004a4=0x10000c0|(alpha<<16);
+        revealedWidth=revealedSegments*TIMED_STRIP_SEGMENT_WIDTH;
+        quad[UI_QUAD_FLAGS]=1;quad[UI_QUAD_SOURCE_X]=strip[TIMED_STRIP_SOURCE_X];quad[UI_QUAD_SOURCE_Y]=strip[TIMED_STRIP_SOURCE_Y];quad[UI_QUAD_WIDTH]=(s16)revealedWidth;quad[UI_QUAD_HEIGHT]=TIMED_STRIP_HEIGHT;
+        quad[UI_QUAD_X]=x;quad[UI_QUAD_Y]=y;quad[UI_QUAD_Z]=101;quad[UI_QUAD_TEXTURE_WIDTH]=(s16)revealedWidth;quad[UI_QUAD_TEXTURE_HEIGHT]=TIMED_STRIP_HEIGHT;
+        func_021098ac(quad);
+    }
+    if(revealedSegments==strip[TIMED_STRIP_SEGMENTS])return;
+    alpha=elapsed-revealedSegments*TIMED_STRIP_SEGMENT_FRAMES;
+    if(alpha>=32)alpha=31;
+    if(alpha==0)return;
+    {
+        *(volatile u32 *)0x040004a4=0x10000c0|(alpha<<16);
+        revealedWidth=revealedSegments*TIMED_STRIP_SEGMENT_WIDTH;
+        quad[UI_QUAD_FLAGS]=1;quad[UI_QUAD_SOURCE_X]=strip[TIMED_STRIP_SOURCE_X]+revealedWidth;quad[UI_QUAD_SOURCE_Y]=strip[TIMED_STRIP_SOURCE_Y];quad[UI_QUAD_WIDTH]=TIMED_STRIP_SEGMENT_WIDTH;quad[UI_QUAD_HEIGHT]=TIMED_STRIP_HEIGHT;
+        quad[UI_QUAD_X]=x+revealedWidth;quad[UI_QUAD_Y]=y;quad[UI_QUAD_Z]=101;quad[UI_QUAD_TEXTURE_WIDTH]=TIMED_STRIP_SEGMENT_WIDTH;quad[UI_QUAD_TEXTURE_HEIGHT]=TIMED_STRIP_HEIGHT;
+        func_021098ac(quad);
+    }
 }
 
 void func_020c48b8(void) {
