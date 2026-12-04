@@ -1,5 +1,6 @@
 /* 12 functions from 0x02066D84 to 0x02067744 (main), found by ds-decomp. */
 #include "common.h"
+#include "billboard_render.h"
 typedef struct { u32 ids[6]; } IdList6_6713c;
 typedef struct { u32 ids[18]; } IdList18_6713c;
 extern const IdList6_6713c data_0213fc8c;
@@ -144,26 +145,27 @@ textureId++;
 if(archive) func_0210c5dc(archive);
 }
 
-void func_0206753c(u16 arg0) {
-    u8 *p;
-    u8 *node;
+/* Bind a particle texture and its palette by ID, then set the vertex color to white. */
+void func_0206753c(u16 textureId) {
+    u8 *particles;
+    u8 *textureNode;
 
-    p = data_021600e8;
-    if (p == NULL) return;
-    node = *(u8 **)(p + 0x3c);
-    if (node == NULL) return;
+    particles = data_021600e8;
+    if (particles == NULL) return;
+    textureNode = *(u8 **)(particles + PARTICLE_TEXTURE_LIST);
+    if (textureNode == NULL) return;
     for (;;) {
-        if (*(u16 *)(node + 4) == arg0) {
-            u8 *d = *(u8 **)node;
-            *(volatile u32 *)0x040004a8 = (*(u32 *)(d + 4) >> 3) | (*(u32 *)(d + 0x18) << 26) |
-                                          0x40000000 | (*(u32 *)(d + 0x10) << 20) |
-                                          (*(u32 *)(d + 0x14) << 23) | 0x20000000;
-            *(volatile u32 *)0x040004ac = *(u32 *)(d + 0xc) >> (4 - (*(u32 *)(d + 0x18) == 2));
-            *(volatile u32 *)0x04000480 = 0x7fff;
+        if (*(u16 *)(textureNode + TEXTURE_RESOURCE_NODE_ID) == textureId) {
+            u8 *texture = *(u8 **)textureNode;
+            *(volatile u32 *)GX_TEXIMAGE_PARAM_ADDR = (*(u32 *)(texture + TEXTURE_RESOURCE_VRAM_OFFSET) >> 3) | (*(u32 *)(texture + TEXTURE_RESOURCE_FORMAT) << 26) |
+                                          0x40000000 | (*(u32 *)(texture + TEXTURE_RESOURCE_WIDTH_SHIFT) << 20) |
+                                          (*(u32 *)(texture + TEXTURE_RESOURCE_HEIGHT_SHIFT) << 23) | 0x20000000;
+            *(volatile u32 *)GX_TEXPLTT_BASE_ADDR = *(u32 *)(texture + TEXTURE_PALETTE_VRAM_OFFSET) >> (4 - (*(u32 *)(texture + TEXTURE_RESOURCE_FORMAT) == 2));
+            *(volatile u32 *)GX_COLOR_ADDR = BILLBOARD_COLOR_WHITE;
             return;
         }
-        node = *(u8 **)(node + 0xc);
-        if (node == NULL) return;
+        textureNode = *(u8 **)(textureNode + TEXTURE_RESOURCE_NODE_NEXT);
+        if (textureNode == NULL) return;
     }
 }
 
