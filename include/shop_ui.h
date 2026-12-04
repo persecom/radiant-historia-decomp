@@ -162,4 +162,10 @@ enum ShopPanelEntranceLayout {
     SHOP_PANEL_ENTRANCE_FRAMES = 4, SHOP_PANEL_ENTRANCE_START_Y = 57,
     SHOP_PANEL_ENTRANCE_MIN_ALPHA = 1
 };
+/* Five 16-byte animation records hold position, timer, alpha and phase. */
+enum ShopAnimationDefaults {
+    SHOP_ANIMATION_RECORD_BYTES = 16, SHOP_CYCLE_ANIMATION = 0,
+    SHOP_SIDE_PANEL_ANIMATION = 3, SHOP_SECOND_ALPHA_ANIMATION = 4,
+    SHOP_SIDE_PANEL_START_DISTANCE = 220
+};
 #endif
