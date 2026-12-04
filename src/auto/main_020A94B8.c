@@ -1,6 +1,7 @@
 /* 43 functions from 0x020A94B8 to 0x020AA464 (main), found by ds-decomp. */
 #include "common.h"
 #include "map_cell_pattern.h"
+#include "text_printer.h"
 typedef MapCellPattern6 Table6_020a9b40;
 typedef MapCellPattern7 Table7_020a9b40;
 extern const Table6_020a9b40 data_02143804,data_021437d4;
@@ -260,46 +261,47 @@ void func_020a994c(u8 *arg0) {
     *(u32 *)(arg0 + 0x14) = 0;
 }
 
+/* Advance the active text printer, updating its cursor and completion state. */
 void func_020a9988(void) {
-    u8 *r4 = data_02162880;
-    u8 *r0;
-    u8 *r1;
+    u8 *printer = data_02162880;
+    u8 *textState;
+    u8 *cursor;
     s32 done;
 
-    if (*(s32 *)(r4 + 0x14) == 0 || *(void **)(*(u8 **)(r4 + 0x18) + 0x10) == NULL) {
+    if (*(s32 *)(printer + 0x14) == 0 || *(void **)(*(u8 **)(printer + 0x18) + 0x10) == NULL) {
         return;
     }
 
-    switch (func_020a96d4(*(u32 **)(r4 + 0x18))) {
-        case 0:
+    switch (func_020a96d4(*(u32 **)(printer + 0x18))) {
+        case TEXT_PRINTER_END:
             break;
-        case 1:
+        case TEXT_PRINTER_EMPTY:
             break;
-        case 2:
-            *(s32 *)(r4 + 0x30) -= 1;
+        case TEXT_PRINTER_GLYPH:
+            *(s32 *)(printer + 0x30) -= 1;
             break;
-        case 3:
-            *(u32 *)(*(u8 **)(r4 + 0x18) + 8) = *(u32 *)(r4 + 0x28);
-            *(s32 *)(*(u8 **)(r4 + 0x18) + 0xc) += *(s32 *)(r4 + 0x1c);
+        case TEXT_PRINTER_NEWLINE:
+            *(u32 *)(*(u8 **)(printer + 0x18) + 8) = *(u32 *)(printer + 0x28);
+            *(s32 *)(*(u8 **)(printer + 0x18) + 0xc) += *(s32 *)(printer + 0x1c);
             break;
-        case 4:
+        case TEXT_PRINTER_CONTROL:
             break;
-        case 5:
+        case TEXT_PRINTER_MARKER:
             data_021601d4 = 1;
             break;
     }
 
-    r0 = *(u8 **)(r4 + 0x18);
-    r1 = *(u8 **)(r0 + 0x10);
-    if (r1 == NULL) {
+    textState = *(u8 **)(printer + 0x18);
+    cursor = *(u8 **)(textState + 0x10);
+    if (cursor == NULL) {
         done = 1;
-    } else if (*(s32 *)(r0 + 0x14) == 0 && *r1 == 0xff) {
+    } else if (*(s32 *)(textState + 0x14) == 0 && *cursor == 0xff) {
         done = 1;
     } else {
         done = 0;
     }
     if (done != 0) {
-        *(s32 *)(r4 + 0x14) = 0;
+        *(s32 *)(printer + 0x14) = 0;
     }
 }
 
