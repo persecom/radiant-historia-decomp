@@ -364,32 +364,33 @@ void func_020ccadc(void) {
 }
 
 void func_020ccb10(void) {
-    u8 *a;
+    /* Apply the selected and normal styles to the file-menu yes/no choices. */
+    u8 *choiceWidget;
 
-    switch (data_02160238[0x70a]) {
+    switch (data_02160238[FILE_MENU_CONFIRM_SELECTION]) {
     case 0:
-        a = func_020cda08(2, 7);
-        a[3] = 0x15;
-        a[0x27] = 0;
-        a = func_020cda08(2, 8);
-        a[3] = 0x14;
-        a[0x27] = 0;
-        func_020a8810(*(void **)(data_02160238 + 0xb0), 0x13);
-        func_020a8810(*(void **)(data_02160238 + 0x100), 0x14);
-        *(u32 *)(*(u8 **)(data_02160238 + 0xb0) + 0x40) = 1;
-        *(u32 *)(*(u8 **)(data_02160238 + 0x100) + 0x40) = 1;
+        choiceWidget = func_020cda08(2, FILE_MENU_CONFIRM_YES_TARGET);
+        choiceWidget[FILE_MENU_CONFIRM_WIDGET_STYLE] = FILE_MENU_CONFIRM_STYLE_SELECTED;
+        choiceWidget[FILE_MENU_CONFIRM_WIDGET_DIRTY] = 0;
+        choiceWidget = func_020cda08(2, FILE_MENU_CONFIRM_NO_TARGET);
+        choiceWidget[FILE_MENU_CONFIRM_WIDGET_STYLE] = FILE_MENU_CONFIRM_STYLE_NORMAL;
+        choiceWidget[FILE_MENU_CONFIRM_WIDGET_DIRTY] = 0;
+        func_020a8810(*(void **)(data_02160238 + FILE_MENU_CONFIRM_YES_OBJECT), FILE_MENU_CONFIRM_RESOURCE_SELECTED);
+        func_020a8810(*(void **)(data_02160238 + FILE_MENU_CONFIRM_NO_OBJECT), FILE_MENU_CONFIRM_RESOURCE_NORMAL);
+        *(u32 *)(*(u8 **)(data_02160238 + FILE_MENU_CONFIRM_YES_OBJECT) + SAVE_CONFIRM_OBJECT_ACTIVE) = 1;
+        *(u32 *)(*(u8 **)(data_02160238 + FILE_MENU_CONFIRM_NO_OBJECT) + SAVE_CONFIRM_OBJECT_ACTIVE) = 1;
         break;
     case 1:
-        a = func_020cda08(2, 7);
-        a[3] = 0x14;
-        a[0x27] = 0;
-        a = func_020cda08(2, 8);
-        a[3] = 0x15;
-        a[0x27] = 0;
-        func_020a8810(*(void **)(data_02160238 + 0xb0), 0x14);
-        func_020a8810(*(void **)(data_02160238 + 0x100), 0x13);
-        *(u32 *)(*(u8 **)(data_02160238 + 0xb0) + 0x40) = 1;
-        *(u32 *)(*(u8 **)(data_02160238 + 0x100) + 0x40) = 1;
+        choiceWidget = func_020cda08(2, FILE_MENU_CONFIRM_YES_TARGET);
+        choiceWidget[FILE_MENU_CONFIRM_WIDGET_STYLE] = FILE_MENU_CONFIRM_STYLE_NORMAL;
+        choiceWidget[FILE_MENU_CONFIRM_WIDGET_DIRTY] = 0;
+        choiceWidget = func_020cda08(2, FILE_MENU_CONFIRM_NO_TARGET);
+        choiceWidget[FILE_MENU_CONFIRM_WIDGET_STYLE] = FILE_MENU_CONFIRM_STYLE_SELECTED;
+        choiceWidget[FILE_MENU_CONFIRM_WIDGET_DIRTY] = 0;
+        func_020a8810(*(void **)(data_02160238 + FILE_MENU_CONFIRM_YES_OBJECT), FILE_MENU_CONFIRM_RESOURCE_NORMAL);
+        func_020a8810(*(void **)(data_02160238 + FILE_MENU_CONFIRM_NO_OBJECT), FILE_MENU_CONFIRM_RESOURCE_SELECTED);
+        *(u32 *)(*(u8 **)(data_02160238 + FILE_MENU_CONFIRM_YES_OBJECT) + SAVE_CONFIRM_OBJECT_ACTIVE) = 1;
+        *(u32 *)(*(u8 **)(data_02160238 + FILE_MENU_CONFIRM_NO_OBJECT) + SAVE_CONFIRM_OBJECT_ACTIVE) = 1;
         break;
     case 2:
     case 3:
