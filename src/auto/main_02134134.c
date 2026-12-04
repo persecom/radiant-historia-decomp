@@ -149,32 +149,33 @@ void func_02134368(u8 *arg0) {
     func_02013878(arg0, 0, 0x84);
 }
 
-s32 func_021343a0(u8 *arg0, s32 arg1, s32 arg2) {
-    s32 val = 0;
-    s32 max;
-    if (arg0 == NULL) {
+/* Clamp a CRI file's sector cursor and seek its underlying Nitro file. */
+s32 func_021343a0(u8 *handle, s32 sectorOffset, s32 origin) {
+    s32 sectorPosition = 0;
+    s32 sectorCount;
+    if (handle == NULL) {
         func_02133dd0(0, data_0215bd14);
         return 0;
     }
     func_0213807c();
-    if (arg2 == 0) {
-        val = arg1;
-    } else if (arg2 == 2) {
-        val = *(s32 *)(arg0 + 0x60) + arg1;
-    } else if (arg2 == 1) {
-        val = *(s32 *)(arg0 + 0x64) + arg1;
+    if (origin == NITRO_CI_SEEK_START) {
+        sectorPosition = sectorOffset;
+    } else if (origin == NITRO_CI_SEEK_END) {
+        sectorPosition = *(s32 *)(handle + NITRO_CI_SECTOR_COUNT) + sectorOffset;
+    } else if (origin == NITRO_CI_SEEK_CURRENT) {
+        sectorPosition = *(s32 *)(handle + NITRO_CI_SECTOR_POSITION) + sectorOffset;
     }
-    max = *(s32 *)(arg0 + 0x60);
-    if (val >= max) {
-        val = max;
+    sectorCount = *(s32 *)(handle + NITRO_CI_SECTOR_COUNT);
+    if (sectorPosition >= sectorCount) {
+        sectorPosition = sectorCount;
     }
-    if (val <= 0) {
-        val = 0;
+    if (sectorPosition <= 0) {
+        sectorPosition = 0;
     }
-    *(s32 *)(arg0 + 0x64) = val;
+    *(s32 *)(handle + NITRO_CI_SECTOR_POSITION) = sectorPosition;
     func_0213808c();
-    func_0200bb10(*(void **)(arg0 + 0x4c), *(s32 *)(arg0 + 0x80) + *(s32 *)(arg0 + 0x64) * *(s32 *)(arg0 + 0x58), 0);
-    return *(s32 *)(arg0 + 0x64);
+    func_0200bb10(*(void **)(handle + NITRO_CI_FILE_HANDLE), *(s32 *)(handle + NITRO_CI_BASE_OFFSET) + *(s32 *)(handle + NITRO_CI_SECTOR_POSITION) * *(s32 *)(handle + NITRO_CI_SECTOR_SIZE), 0);
+    return *(s32 *)(handle + NITRO_CI_SECTOR_POSITION);
 }
 
 s32 func_0213443c(u8 *arg0) {
