@@ -188,17 +188,18 @@ testBorrowedLists:
     data_02160c10 = NULL;
 }
 #pragma optimization_level 4
-void func_020f1f28(u8 *arg0) {
-    linked_list_remove(data_02160c10 + arg0[0x20] * 0xc, arg0);
-    if (*(void **)(arg0 + 0x1c) != NULL) {
-        func_020e97ec(*(void **)(arg0 + 0x1c));
-        *(void **)(arg0 + 0x1c) = NULL;
+void func_020f1f28(u8 *resourceEntry) {
+    /* Unlink an owned resource, destroy its payload, clear its cache slot, and free the entry. */
+    linked_list_remove(data_02160c10 + resourceEntry[OWNED_RESOURCE_LIST_INDEX] * OWNED_RESOURCE_LIST_BYTES, resourceEntry);
+    if (*(void **)(resourceEntry + OWNED_RESOURCE_PAYLOAD) != NULL) {
+        func_020e97ec(*(void **)(resourceEntry + OWNED_RESOURCE_PAYLOAD));
+        *(void **)(resourceEntry + OWNED_RESOURCE_PAYLOAD) = NULL;
     }
     if (data_02160aec != 0) {
-        func_020efb74(arg0[0x21], arg0[0x22])[2] = 0;
+        func_020efb74(resourceEntry[OWNED_RESOURCE_CACHE_X], resourceEntry[OWNED_RESOURCE_CACHE_Y])[OWNED_RESOURCE_CACHE_VALUE_WORD] = 0;
     }
-    if (arg0 != NULL) {
-        func_0210c5dc(arg0);
+    if (resourceEntry != NULL) {
+        func_0210c5dc(resourceEntry);
     }
 }
 
