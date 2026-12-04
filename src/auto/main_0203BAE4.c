@@ -122,9 +122,10 @@ void func_0203bc74(u8 *printer, s32 textTable, s32 renderer, s32 textId, s32 x, 
     }
 }
 
-void func_0203bcf8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
-    u32 local[6] = { 0, 0, 0, 0, 0, 0 };
-    func_0203bd68(local, arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7);
+/* Render a complete message using a temporary, zero-initialized text state. */
+void func_0203bcf8(s32 messageArchive, s32 renderer, s32 messageId, s32 x, s32 y, s32 printerOption0, s32 printerOption1, s32 lineHeight) {
+    u32 textState[6] = { 0, 0, 0, 0, 0, 0 };
+    func_0203bd68(textState, messageArchive, renderer, messageId, x, y, printerOption0, printerOption1, lineHeight);
 }
 
 /* Print a message to completion using a temporary registered text printer. */
