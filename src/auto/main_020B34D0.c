@@ -1,6 +1,7 @@
 /* 34 functions from 0x020B34D0 to 0x020B44CC (main), found by ds-decomp. */
 #include "common.h"
 #include "shop_ui.h"
+#include "equipment_stats.h"
 extern u8 *func_020b3880(void);
 
 extern u8 *func_020b3890(void);
@@ -202,15 +203,56 @@ s32 func_020b3a28(void)
   return 0;
 }
 
-void func_020b3a9c(u8 *p) {
- *(s16 *)(p+0x24)=*(s16 *)(p+0x7c)+*(s16 *)(p+0x9e)+*(s16 *)(p+0xc0)+*(s16 *)(p+0xe2)+*(s16 *)(p+0x104);
- *(s16 *)(p+0x26)=*(s16 *)(p+0x7e)+*(s16 *)(p+0xa0)+*(s16 *)(p+0xc2)+*(s16 *)(p+0xe4)+*(s16 *)(p+0x106);
- *(s16 *)(p+0x28)=*(s16 *)(p+0x80)+*(s16 *)(p+0xa2)+*(s16 *)(p+0xc4)+*(s16 *)(p+0xe6)+*(s16 *)(p+0x108);
- *(s16 *)(p+0x2c)=*(s16 *)(p+0x82)+*(s16 *)(p+0xa4)+*(s16 *)(p+0xc6)+*(s16 *)(p+0xe8)+*(s16 *)(p+0x10a);
- *(s16 *)(p+0x2a)=*(s16 *)(p+0x84)+*(s16 *)(p+0xa6)+*(s16 *)(p+0xc8)+*(s16 *)(p+0xea)+*(s16 *)(p+0x10c);
- *(s16 *)(p+0x2e)=*(s16 *)(p+0x86)+*(s16 *)(p+0xa8)+*(s16 *)(p+0xca)+*(s16 *)(p+0xec)+*(s16 *)(p+0x10e);
- *(s16 *)(p+0x30)=*(s16 *)(p+0x88)+*(s16 *)(p+0xaa)+*(s16 *)(p+0xcc)+*(s16 *)(p+0xee)+*(s16 *)(p+0x110);
- *(s16 *)(p+0x32)=*(s16 *)(p+0x8a)+*(s16 *)(p+0xac)+*(s16 *)(p+0xce)+*(s16 *)(p+0xf0)+*(s16 *)(p+0x112);
+/* Recalculate eight equipment bonuses from the weapon, armor and three accessory slots. */
+void func_020b3a9c(u8 *characterData) {
+    ((CharacterEquipmentBonuses *)characterData)->hpBonus =
+        ((CharacterEquipmentBonuses *)characterData)->weapon.value[EQUIPMENT_BONUS_HP] +
+        ((CharacterEquipmentBonuses *)characterData)->armor.value[EQUIPMENT_BONUS_HP] +
+        ((CharacterEquipmentBonuses *)characterData)->accessory1.value[EQUIPMENT_BONUS_HP] +
+        ((CharacterEquipmentBonuses *)characterData)->accessory2.value[EQUIPMENT_BONUS_HP] +
+        ((CharacterEquipmentBonuses *)characterData)->accessory3.value[EQUIPMENT_BONUS_HP];
+    ((CharacterEquipmentBonuses *)characterData)->mpBonus =
+        ((CharacterEquipmentBonuses *)characterData)->weapon.value[EQUIPMENT_BONUS_MP] +
+        ((CharacterEquipmentBonuses *)characterData)->armor.value[EQUIPMENT_BONUS_MP] +
+        ((CharacterEquipmentBonuses *)characterData)->accessory1.value[EQUIPMENT_BONUS_MP] +
+        ((CharacterEquipmentBonuses *)characterData)->accessory2.value[EQUIPMENT_BONUS_MP] +
+        ((CharacterEquipmentBonuses *)characterData)->accessory3.value[EQUIPMENT_BONUS_MP];
+    ((CharacterEquipmentBonuses *)characterData)->attackBonus =
+        ((CharacterEquipmentBonuses *)characterData)->weapon.value[EQUIPMENT_BONUS_ATTACK] +
+        ((CharacterEquipmentBonuses *)characterData)->armor.value[EQUIPMENT_BONUS_ATTACK] +
+        ((CharacterEquipmentBonuses *)characterData)->accessory1.value[EQUIPMENT_BONUS_ATTACK] +
+        ((CharacterEquipmentBonuses *)characterData)->accessory2.value[EQUIPMENT_BONUS_ATTACK] +
+        ((CharacterEquipmentBonuses *)characterData)->accessory3.value[EQUIPMENT_BONUS_ATTACK];
+    ((CharacterEquipmentBonuses *)characterData)->magicBonus =
+        ((CharacterEquipmentBonuses *)characterData)->weapon.value[EQUIPMENT_BONUS_MAGIC] +
+        ((CharacterEquipmentBonuses *)characterData)->armor.value[EQUIPMENT_BONUS_MAGIC] +
+        ((CharacterEquipmentBonuses *)characterData)->accessory1.value[EQUIPMENT_BONUS_MAGIC] +
+        ((CharacterEquipmentBonuses *)characterData)->accessory2.value[EQUIPMENT_BONUS_MAGIC] +
+        ((CharacterEquipmentBonuses *)characterData)->accessory3.value[EQUIPMENT_BONUS_MAGIC];
+    ((CharacterEquipmentBonuses *)characterData)->defenseBonus =
+        ((CharacterEquipmentBonuses *)characterData)->weapon.value[EQUIPMENT_BONUS_DEFENSE] +
+        ((CharacterEquipmentBonuses *)characterData)->armor.value[EQUIPMENT_BONUS_DEFENSE] +
+        ((CharacterEquipmentBonuses *)characterData)->accessory1.value[EQUIPMENT_BONUS_DEFENSE] +
+        ((CharacterEquipmentBonuses *)characterData)->accessory2.value[EQUIPMENT_BONUS_DEFENSE] +
+        ((CharacterEquipmentBonuses *)characterData)->accessory3.value[EQUIPMENT_BONUS_DEFENSE];
+    ((CharacterEquipmentBonuses *)characterData)->magicDefenseBonus =
+        ((CharacterEquipmentBonuses *)characterData)->weapon.value[EQUIPMENT_BONUS_MAGIC_DEFENSE] +
+        ((CharacterEquipmentBonuses *)characterData)->armor.value[EQUIPMENT_BONUS_MAGIC_DEFENSE] +
+        ((CharacterEquipmentBonuses *)characterData)->accessory1.value[EQUIPMENT_BONUS_MAGIC_DEFENSE] +
+        ((CharacterEquipmentBonuses *)characterData)->accessory2.value[EQUIPMENT_BONUS_MAGIC_DEFENSE] +
+        ((CharacterEquipmentBonuses *)characterData)->accessory3.value[EQUIPMENT_BONUS_MAGIC_DEFENSE];
+    ((CharacterEquipmentBonuses *)characterData)->speedBonus =
+        ((CharacterEquipmentBonuses *)characterData)->weapon.value[EQUIPMENT_BONUS_SPEED] +
+        ((CharacterEquipmentBonuses *)characterData)->armor.value[EQUIPMENT_BONUS_SPEED] +
+        ((CharacterEquipmentBonuses *)characterData)->accessory1.value[EQUIPMENT_BONUS_SPEED] +
+        ((CharacterEquipmentBonuses *)characterData)->accessory2.value[EQUIPMENT_BONUS_SPEED] +
+        ((CharacterEquipmentBonuses *)characterData)->accessory3.value[EQUIPMENT_BONUS_SPEED];
+    ((CharacterEquipmentBonuses *)characterData)->luckBonus =
+        ((CharacterEquipmentBonuses *)characterData)->weapon.value[EQUIPMENT_BONUS_LUCK] +
+        ((CharacterEquipmentBonuses *)characterData)->armor.value[EQUIPMENT_BONUS_LUCK] +
+        ((CharacterEquipmentBonuses *)characterData)->accessory1.value[EQUIPMENT_BONUS_LUCK] +
+        ((CharacterEquipmentBonuses *)characterData)->accessory2.value[EQUIPMENT_BONUS_LUCK] +
+        ((CharacterEquipmentBonuses *)characterData)->accessory3.value[EQUIPMENT_BONUS_LUCK];
 }
 
 extern s32 func_020b3f14(u32);
