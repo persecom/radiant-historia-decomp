@@ -11,4 +11,11 @@ enum UiListSelectionOffset {
     UI_LIST_ROW_INDEX = 0x3a
 };
 
+/* Map panel children to style values and optionally refresh sliced geometry. */
+typedef struct UiListChildStyleBinding {
+    u16 childIndex;
+    s16 valueIndex;
+    s16 relayoutSlices;
+} UiListChildStyleBinding;
+
 #endif
