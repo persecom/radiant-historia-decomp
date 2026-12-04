@@ -28,25 +28,20 @@ void func_020b9f6c(void);
 
 extern u16 data_02143948[6];
 
+/* Position the list panel's three edge widgets using its fixed-point slide displacement. */
 void func_020b9f6c(void) {
-    struct {
-        u16 id;
-        s16 type;
-    } arr[3];
-    struct S {
-        u16 a[6];
-    };
-    u8 *p = data_021601ec;
-    u16 i;
+    UiListEdgeRule rules[UI_LIST_EDGE_RULE_COUNT];
+    u8 *menu = data_021601ec;
+    u16 ruleIndex;
 
-    *(struct S *)arr = *(struct S *)data_02143948;
+    *(UiListEdgeRuleTriple *)rules = *(UiListEdgeRuleTriple *)data_02143948;
 
-    for (i = 0; i < 3; i++) {
-        u8 *obj = ui_child_list_get(*(void **)(p + 0x4c), arr[i].id);
-        if (arr[i].type == 0) {
-            ((void (*)(u8 *, s16))(*(void **)(obj + 0x10)))(obj, (*(s32 *)(p + 0x94) >> 12) + 0xa0);
-        } else if (arr[i].type == 1) {
-            ((void (*)(u8 *, s16))(*(void **)(obj + 0x10)))(obj, -(*(s32 *)(p + 0x94) >> 12));
+    for (ruleIndex = 0; ruleIndex < UI_LIST_EDGE_RULE_COUNT; ruleIndex++) {
+        u8 *widget = ui_child_list_get(*(void **)(menu + UI_LIST_EDGE_WIDGETS_OFFSET), rules[ruleIndex].widgetId);
+        if (rules[ruleIndex].edge == UI_LIST_EDGE_BOTTOM) {
+            ((void (*)(u8 *, s16))(*(void **)(widget + 0x10)))(widget, (*(s32 *)(menu + UI_LIST_EDGE_DISPLACEMENT_OFFSET) >> 12) + UI_LIST_EDGE_BOTTOM_Y);
+        } else if (rules[ruleIndex].edge == UI_LIST_EDGE_TOP) {
+            ((void (*)(u8 *, s16))(*(void **)(widget + 0x10)))(widget, -(*(s32 *)(menu + UI_LIST_EDGE_DISPLACEMENT_OFFSET) >> 12));
         }
     }
 }
