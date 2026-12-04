@@ -467,6 +467,13 @@ enum PxiFifoInitConstant {
     PXI_FIFO_RECV_IRQ = 0x40000, PXI_SYNC_INPUT_MASK = 0xf,
     PXI_SYNC_OUTPUT_SHIFT = 8, PXI_SYNC_POLL_TIMEOUT = 1000
 };
+/* Power-management initialization and its ARM7 FIFO service. */
+enum PowerManagementInitLayout {
+    PM_INITIALIZED = 0, PM_FRAME_SNAPSHOT_1 = 4, PM_FRAME_SNAPSHOT_2 = 8,
+    PM_COMMAND_BUSY = 0x2c, PM_COMPLETION_CALLBACK = 0x30,
+    PM_PXI_TAG = 8, PM_ARM7_PROCESSOR = 1, PM_READY_POLL_DELAY = 100,
+    PM_SHARED_FRAME_COUNTER = 0x02fffc3c
+};
 /* Text-widget hit rectangle and the three outcomes of touch tracking. */
 enum TextWidgetHitLayout {
     TEXT_WIDGET_DRAWABLE = 0x30, TEXT_WIDGET_HIT_X = 0x3a,
