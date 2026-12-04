@@ -24,4 +24,11 @@ enum GraphicsPatchFormat {
     GRAPHICS_PATCH_FORMAT_4BPP = 3, GRAPHICS_PATCH_FORMAT_8BPP = 4
 };
 
+/* Owned graphics attachment: two buffers and a resource released with its VRAM wrapper. */
+enum GraphicsAttachmentLayout {
+    GRAPHICS_OWNER_ATTACHMENT = 0x58,
+    GRAPHICS_ATTACHMENT_BUFFER_0 = 0,
+    GRAPHICS_ATTACHMENT_BUFFER_8 = 8,
+    GRAPHICS_ATTACHMENT_RESOURCE = 0x14
+};
 #endif
