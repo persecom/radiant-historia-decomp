@@ -2,6 +2,16 @@
  * in new headers next to it. */
 #ifndef COMMON_H
 #define COMMON_H
+/* Embedded callback records and owned lists in the field model manager. */
+enum FieldModelManagerLayout {
+    FIELD_MODEL_UPDATE_CALLBACK = 0,
+    FIELD_MODEL_DRAW_CALLBACK = 0x14,
+    FIELD_MODEL_ALTERNATE_DRAW_CALLBACK = 0x28,
+    FIELD_MODEL_SECOND_DRAW_CALLBACK = 0x3c,
+    FIELD_MODEL_ALTERNATE_SECOND_DRAW_CALLBACK = 0x50,
+    FIELD_MODEL_LIST = 0x64,
+    FIELD_MODEL_SECOND_LIST = 0x70
+};
 /* Word-at-a-time string copying: subtract one per byte and test high bits. */
 /* Battle text resources pair ten font surfaces with loaded text assets. */
 enum BattleTextResourceLayout {
