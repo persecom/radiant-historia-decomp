@@ -101,33 +101,34 @@ void *func_0209c14c(u16 arg0) {
 }
 
 void func_0209c198(void) {
-    Unk870 buf = data_02142344;
-    u8 *base = data_02160120;
-    void *list;
-    u16 i;
+    /* Expand packed halfword definitions into allocated list entries with full alpha. */
+    Unk870 definitions = data_02142344;
+    u8 *screenState = data_02160120;
+    void *entryList;
+    u16 entryIndex;
 
-    if (base == NULL) {
+    if (screenState == NULL) {
         return;
     }
 
-    list = *(void **)(base + 0x704);
-    for (i = 0; i < 0x5d; i++) {
-        u16 idx = i * 12;
-        u8 *p = (u8 *)func_0210c594(0x2c, data_02155c3c);
-        *(s16 *)(p + 0x06) = buf.data[idx + 0];
-        *(s16 *)(p + 0x08) = buf.data[idx + 1];
-        *(s16 *)(p + 0x0a) = buf.data[idx + 2];
-        *(s16 *)(p + 0x0c) = buf.data[idx + 3];
-        *(s32 *)(p + 0x10) = buf.data[idx + 4];
-        *(s32 *)(p + 0x14) = buf.data[idx + 5];
-        *(s32 *)(p + 0x18) = buf.data[idx + 6];
-        *(s16 *)(p + 0x1c) = buf.data[idx + 7];
-        *(s16 *)(p + 0x1e) = buf.data[idx + 8];
-        *(s16 *)(p + 0x04) = buf.data[idx + 9];
-        *(s16 *)(p + 0x00) = buf.data[idx + 10];
-        *(s16 *)(p + 0x02) = buf.data[idx + 11];
-        p[0x20] = 0x1f;
-        func_021167f0(list, p);
+    entryList = *(void **)(screenState + 0x704);
+    for (entryIndex = 0; entryIndex < 0x5d; entryIndex++) {
+        u16 definitionOffset = entryIndex * 12;
+        u8 *entry = (u8 *)func_0210c594(0x2c, data_02155c3c);
+        *(s16 *)(entry + 0x06) = definitions.data[definitionOffset + 0];
+        *(s16 *)(entry + 0x08) = definitions.data[definitionOffset + 1];
+        *(s16 *)(entry + 0x0a) = definitions.data[definitionOffset + 2];
+        *(s16 *)(entry + 0x0c) = definitions.data[definitionOffset + 3];
+        *(s32 *)(entry + 0x10) = definitions.data[definitionOffset + 4];
+        *(s32 *)(entry + 0x14) = definitions.data[definitionOffset + 5];
+        *(s32 *)(entry + 0x18) = definitions.data[definitionOffset + 6];
+        *(s16 *)(entry + 0x1c) = definitions.data[definitionOffset + 7];
+        *(s16 *)(entry + 0x1e) = definitions.data[definitionOffset + 8];
+        *(s16 *)(entry + 0x04) = definitions.data[definitionOffset + 9];
+        *(s16 *)(entry + 0x00) = definitions.data[definitionOffset + 10];
+        *(s16 *)(entry + 0x02) = definitions.data[definitionOffset + 11];
+        entry[0x20] = 0x1f;
+        func_021167f0(entryList, entry);
     }
 }
 
