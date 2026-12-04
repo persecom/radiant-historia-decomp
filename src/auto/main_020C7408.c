@@ -111,27 +111,28 @@ extern s32 func_02020888(s32, s32);
 extern s32 func_020201f4(s32, s32);
 extern s32 func_020203d4(s32, s32);
 extern s32 func_0201ff40(s32);
-void func_020c753c(void *arg0) {
-    u8 *p = arg0;
-    u8 *obj = *(u8 **)(p + 0x30);
-    switch (p[0x3a]) {
+/* Apply the current phase's interpolated alpha to the target UI widget. */
+void func_020c753c(void *fadeTask) {
+    u8 *fade = fadeTask;
+    u8 *widget = *(u8 **)(fade + UI_FADE_TARGET);
+    switch (fade[UI_FADE_PHASE]) {
     case 0: {
-        s32 a = func_0201f8cc(*(u16 *)(p + 0x36));
-        s32 b = func_0201f8cc(*(u16 *)(p + 0x38));
-        s32 product = func_02020888(a, b);
-        s32 v = func_020201f4(0x41800000, product);
-        s32 r = func_020203d4(0x41700000, v);
-        u8 value = (u8)func_0201ff40(r);
-        ((void (*)(u8 *, s32))(*(void **)(obj + 0x20)))(obj, value);
+        s32 tickFloat = func_0201f8cc(*(u16 *)(fade + UI_FADE_TICK));
+        s32 durationFloat = func_0201f8cc(*(u16 *)(fade + UI_FADE_DURATION));
+        s32 progressFloat = func_02020888(tickFloat, durationFloat);
+        s32 scaledAlphaFloat = func_020201f4(0x41800000, progressFloat);
+        s32 alphaFloat = func_020203d4(0x41700000, scaledAlphaFloat);
+        u8 alpha = (u8)func_0201ff40(alphaFloat);
+        ((void (*)(u8 *, s32))(*(void **)(widget + UI_FADE_SET_ALPHA)))(widget, alpha);
         break;
     }
     case 1: {
-        s32 a = func_0201f8cc(*(u16 *)(p + 0x36));
-        s32 b = func_0201f8cc(*(u16 *)(p + 0x38));
-        s32 product = func_02020888(a, b);
-        s32 v = func_020201f4(0x41700000, product);
-        u8 value = (u8)(func_0201ff40(v) + 0x10);
-        ((void (*)(u8 *, s32))(*(void **)(obj + 0x20)))(obj, value);
+        s32 tickFloat = func_0201f8cc(*(u16 *)(fade + UI_FADE_TICK));
+        s32 durationFloat = func_0201f8cc(*(u16 *)(fade + UI_FADE_DURATION));
+        s32 progressFloat = func_02020888(tickFloat, durationFloat);
+        s32 scaledAlphaFloat = func_020201f4(0x41700000, progressFloat);
+        u8 alpha = (u8)(func_0201ff40(scaledAlphaFloat) + 0x10);
+        ((void (*)(u8 *, s32))(*(void **)(widget + UI_FADE_SET_ALPHA)))(widget, alpha);
         break;
     }
     }
