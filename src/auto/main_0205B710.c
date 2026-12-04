@@ -450,14 +450,15 @@ void func_0205c404(Unk0205B710 *arg0) {
     }
 }
 
-void func_0205c490(Unk0205B710 *arg0) {
-    Unk0205B710_Sub *p = arg0->unk128;
-    func_020d2b78(arg0, p->unk00, (((p->unk52 % 2) << 10) + 0x7000) % 0x10000, 100);
-    arg0->unk28 += (p->unk2e << 12);
-    arg0->unk34 = (arg0->unk28 - arg0->unk04) / 16;
-    arg0->unk30 /= 2;
-    arg0->unk38 /= 2;
-    func_020d4eb8(arg0);
+void func_0205c490(BattleApproachActor *actor) {
+    /* Set an elevated approach target, spread the height change over 16 ticks, and halve horizontal speed. */
+    BattleApproachCommand *command = actor->command;
+    func_020d2b78(actor, command->targetActor, (((command->angleVariant % 2) << 10) + 0x7000) % 0x10000, 100);
+    actor->destinationY += (command->heightOffset << 12);
+    actor->velocityY = (actor->destinationY - actor->positionY) / 16;
+    actor->velocityX /= 2;
+    actor->velocityZ /= 2;
+    func_020d4eb8(actor);
 }
 
 extern void func_0202bcd4(void *, u32);
