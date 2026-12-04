@@ -1112,6 +1112,14 @@ enum BgExtPaletteUploadLayout {
     VRAM_LCDC_BANK_G_BASE = 0x06894000,
     BG_EXT_PALETTE_BANK_G_OFFSET = 0x4000
 };
+/* Sound attenuation is in tenths of a decibel; the result packs gain and divider. */
+enum SoundChannelVolumeConstants {
+    SOUND_VOLUME_MIN_DECIBELS = -723, SOUND_VOLUME_TABLE_BIAS = 723,
+    SOUND_VOLUME_DIVIDE_16_THRESHOLD = -240,
+    SOUND_VOLUME_DIVIDE_4_THRESHOLD = -120,
+    SOUND_VOLUME_DIVIDE_2_THRESHOLD = -60,
+    SOUND_VOLUME_DIVIDER_SHIFT = 8
+};
 enum VramUploadLayout {
     VRAM_UPLOAD_FIRST_BASE = 1,
     VRAM_UPLOAD_SECOND_BASE = 6,
