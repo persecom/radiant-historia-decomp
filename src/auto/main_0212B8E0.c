@@ -1,6 +1,7 @@
 /* 40 functions from 0x0212B8E0 to 0x0212C824 (main), found by ds-decomp. */
 #include "common.h"
 #include "adx_header.h"
+#include "adx_decode.h"
 extern void *memset(void *, int, unsigned long);
 extern u32 data_02173df4[5];
 typedef struct { s8 active; u8 rest[0xb3]; } UnkSlot_0212c660;
@@ -625,44 +626,45 @@ void func_0212c624(void *arg0) {
     *(u32 *)(p + 0xac) = 0;
 }
 
-u8 *func_0212c660(u32 arg0, s32 count, void **items) {
-    u8 *p;
-    s32 width;
-    s32 half;
-    s32 half2;
+/* Allocate a streaming decoder and bind its input and output buffers. */
+u8 *func_0212c660(u32 work, s32 bufferCount, void **buffers) {
+    u8 *stream;
+    s32 bufferSize;
+    s32 halfSize;
+    s32 halfExtra;
     s32 zero = 0;
-    void *first = items[0];
+    void *inputBuffer = buffers[0];
     s32 i;
-    for (i = 0; i < 4; i++) {
-        if (*(volatile s8 *)((u8 *)data_02173e08 + i * 0xb4) == 0) {
+    for (i = 0; i < ADX_STREAM_SLOT_COUNT; i++) {
+        if (*(volatile s8 *)((u8 *)data_02173e08 + i * ADX_STREAM_SLOT_BYTES) == 0) {
             break;
         }
     }
-    if (i == 4) {
+    if (i == ADX_STREAM_SLOT_COUNT) {
         return NULL;
     }
-    p = (u8 *)data_02173e08 + i * 0xb4;
-    width = func_02137d44(first);
-    half = func_02137dbc(first) / 2;
-    half2 = func_02137e34(first) / 2;
-    *(u8 **)(p + 4) = func_02129cac(count, width, half, half + half2);
-    if (!*(u8 **)(p + 4)) {
+    stream = (u8 *)data_02173e08 + i * ADX_STREAM_SLOT_BYTES;
+    bufferSize = func_02137d44(inputBuffer);
+    halfSize = func_02137dbc(inputBuffer) / 2;
+    halfExtra = func_02137e34(inputBuffer) / 2;
+    *(u8 **)(stream + ADX_STREAM_DECODER) = func_02129cac(bufferCount, bufferSize, halfSize, halfSize + halfExtra);
+    if (!*(u8 **)(stream + ADX_STREAM_DECODER)) {
         return NULL;
     }
-    func_0212a1c8(*(void **)(p + 4), func_0212caec, p);
-    *(u32 *)(p + 8) = arg0;
-    p[2] = count;
-    for (i = 0; i < count; i++) {
-        *(void **)(p + 12 + i * 4) = items[i];
+    func_0212a1c8(*(void **)(stream + ADX_STREAM_DECODER), func_0212caec, stream);
+    *(u32 *)(stream + ADX_STREAM_WORK) = work;
+    stream[ADX_STREAM_BUFFER_COUNT] = bufferCount;
+    for (i = 0; i < bufferCount; i++) {
+        *(void **)(stream + ADX_STREAM_BUFFERS + i * 4) = buffers[i];
     }
-    p[1] = zero;
-    func_0212c624(p);
-    *(s32 *)(p + 0x48) = zero;
-    *(s32 *)(p + 0x4c) = zero;
-    *(s32 *)(p + 0x58) = zero;
-    *(s32 *)(p + 0x5c) = zero;
-    p[0] = 1;
-    return p;
+    stream[1] = zero;
+    func_0212c624(stream);
+    *(s32 *)(stream + ADX_STREAM_END_CALLBACK) = zero;
+    *(s32 *)(stream + ADX_STREAM_END_CONTEXT) = zero;
+    *(s32 *)(stream + ADX_STREAM_EVENT_CALLBACK) = zero;
+    *(s32 *)(stream + ADX_STREAM_EVENT_CONTEXT) = zero;
+    stream[0] = 1;
+    return stream;
 }
 
 void func_0212c770(u8 *arg0) {
