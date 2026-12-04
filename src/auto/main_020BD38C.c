@@ -29,19 +29,20 @@ void *func_020bd38c(void) {
     return ptr;
 }
 
-void func_020bd3b8(u8 arg0, u16 arg1, u8 arg2, u8 arg3) {
-    u8 *list = *(u8 **)(data_02160204 + 0x90);
-    if (func_020bd438(arg0) != NULL) {
+/* Add a runtime party slot with initial flags and character identities if absent. */
+void func_020bd3b8(u8 slotIndex, u16 flags, u8 characterIndex, u8 overrideCharacterId) {
+    u8 *partySlots = *(u8 **)(data_02160204 + 0x90);
+    if (func_020bd438(slotIndex) != NULL) {
         return;
     }
-    u8 *p = func_0210c594(4, data_02155c3c);
-    u8 *q = func_0210c594(0x10, data_02155c3c);
-    *(u16 *)(p + 0) |= arg1;
-    *(u8 *)(p + 2) = arg2;
-    *(u8 *)(p + 3) = arg3;
-    *(void **)(q + 0) = p;
-    *(u8 *)(q + 4) = arg0;
-    func_021167f0(list, q);
+    u8 *slot = func_0210c594(PARTY_SLOT_RECORD_SIZE, data_02155c3c);
+    u8 *node = func_0210c594(0x10, data_02155c3c);
+    *(u16 *)(slot + 0) |= flags;
+    *(u8 *)(slot + PARTY_SLOT_CHARACTER_INDEX) = characterIndex;
+    *(u8 *)(slot + PARTY_SLOT_OVERRIDE_CHARACTER_ID) = overrideCharacterId;
+    *(void **)(node + 0) = slot;
+    *(u8 *)(node + 4) = slotIndex;
+    func_021167f0(partySlots, node);
 }
 
 u8 *func_020bd438(u8 arg0) {
