@@ -3,12 +3,8 @@
 void *func_02022ee0(void);
 void func_02022f0c(void *, u16, s16, s32);
 
-typedef struct {
-    s16 x;
-    s16 y;
-    u16 touch;
-    u16 validity;
-} TouchData_02064aac;
+#include "touch_panel.h"
+typedef ScreenTouchSample TouchData_02064aac;
 
 extern u8 *data_02160a6c;
 extern char data_02146654[];
