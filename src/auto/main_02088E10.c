@@ -23,21 +23,15 @@ extern void func_020a994c(void *);
 
 #pragma pop
 
-s32 func_02088e10(const void *arg0, const void *arg1) {
-    struct {
-        u32 unk_00[9];
-        u16 unk_24;
-        s16 unk_26;
-        u32 unk_28[6];
-    } a, b;
-
-    a = *(const typeof(a) *)arg0;
-    b = *(const typeof(b) *)arg1;
-
-    if (a.unk_26 < b.unk_26) {
+/* Compare menu tricks by ascending sort key. */
+s32 func_02088e10(const void *left, const void *right) {
+    UserTrickMenuEntry leftEntry, rightEntry;
+    leftEntry = *(const UserTrickMenuEntry *)left;
+    rightEntry = *(const UserTrickMenuEntry *)right;
+    if (leftEntry.sortKey < rightEntry.sortKey) {
         return -1;
     }
-    if (a.unk_26 > b.unk_26) {
+    if (leftEntry.sortKey > rightEntry.sortKey) {
         return 1;
     }
     return 0;
