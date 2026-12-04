@@ -79,20 +79,21 @@ fail: return -1;
 body: {s32 t=y*ret-ax; _dflt(t*t); func_02020058(); func_0201ff80();}
 }
 
+/* Allocate and schedule the dialogue portrait manager with both sides initially unselected. */
 void func_0203e61c(void) {
-    DialoguePortraitGlobals *g = &data_021600a0;
-    if (g->manager != NULL) return;
-    g->manager = (DialoguePortraitManager *)func_0210c594(0x58, data_02155c3c);
-    func_021167ac(&g->manager->portraits, 0x20);
-    g->manager->updateCallback = func_0203e8c0;
-    g->manager->updatePriority = 0x3f3;
-    func_0210d9e4(g->manager);
-    g->manager->leftSlot = 0xff;
-    g->manager->rightSlot = 0xff;
-    g->manager->previousLeftSlot = 0xff;
-    g->manager->previousRightSlot = 0xff;
-    g->manager->removeLeftSlot = 0;
-    g->manager->removeRightSlot = 0;
+    DialoguePortraitGlobals *portraits = &data_021600a0;
+    if (portraits->manager != NULL) return;
+    portraits->manager = (DialoguePortraitManager *)func_0210c594(DIALOGUE_PORTRAIT_MANAGER_BYTES, data_02155c3c);
+    func_021167ac(&portraits->manager->portraits, DIALOGUE_PORTRAIT_LINK_OFFSET);
+    portraits->manager->updateCallback = func_0203e8c0;
+    portraits->manager->updatePriority = DIALOGUE_PORTRAIT_UPDATE_PRIORITY;
+    func_0210d9e4(portraits->manager);
+    portraits->manager->leftSlot = DIALOGUE_PORTRAIT_NO_SLOT;
+    portraits->manager->rightSlot = DIALOGUE_PORTRAIT_NO_SLOT;
+    portraits->manager->previousLeftSlot = DIALOGUE_PORTRAIT_NO_SLOT;
+    portraits->manager->previousRightSlot = DIALOGUE_PORTRAIT_NO_SLOT;
+    portraits->manager->removeLeftSlot = 0;
+    portraits->manager->removeRightSlot = 0;
 }
 
 void func_0203e6bc(void) {
