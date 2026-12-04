@@ -28,4 +28,14 @@ enum AdxHeaderConstants {
     ADX_ERROR_BAD_MAGIC = -4,
     ADX_ERROR_TRUNCATED = -1, ADX_ERROR_FORMAT = -2
 };
+/* ADXT lifecycle state uses word indices to preserve the original storage layout. */
+enum AdxtLibraryConstants {
+    ADXT_FILESYSTEM_SERVER_ID = 1,
+    ADXT_MAIN_THREAD_SERVER_ID = 3,
+    ADXT_INITIALIZATION_REFERENCES = 4,
+    ADXT_PLAYER_POOL_BYTES = 784,
+    ADXT_TIME_SERVER_GROUP = 2,
+    ADXT_FILESYSTEM_SERVER_GROUP = 4,
+    ADXT_MAIN_THREAD_SERVER_GROUP = 5
+};
 #endif
