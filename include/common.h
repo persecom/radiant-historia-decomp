@@ -612,8 +612,9 @@ enum NNSG3dGlobalLayout {
 /* Split VRAM upload state, indexed in words. */
 /* VRAM bank selection masks and indices in the SDK's four-halfword bank state. */
 enum VramBankMask {
-    VRAM_BANK_A = 1, VRAM_BANK_B = 2, VRAM_BANK_E = 0x10,
-    VRAM_BANK_F = 0x20, VRAM_BANK_G = 0x40,
+    VRAM_BANK_A = 1, VRAM_BANK_B = 2, VRAM_BANK_C = 4, VRAM_BANK_D = 8,
+    VRAM_BANK_E = 0x10, VRAM_BANK_F = 0x20, VRAM_BANK_G = 0x40,
+    VRAM_BANK_H = 0x80, VRAM_BANK_I = 0x100,
     VRAM_STATE_LCDC = 0, VRAM_STATE_MAIN_OBJ = 2
 };
 /* Nitro 3D material texture binding fields and packed texture formats. */
