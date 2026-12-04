@@ -340,15 +340,16 @@ extern void *func_02115994(void *, void *, void *, void *, void *);
 extern void func_0211528c(void *, void *);
 extern void func_02115d68(void *, s32, s32, s32);
 extern u32 func_0211727c(void *, u32);
-void *func_02115a38(void *arg0, void *arg1, s32 arg2) {
-    void *r4 = func_02115264(arg0);
-    if (r4 == NULL) {
-        r4 = func_02115994(arg0, func_02115d68, arg2 != 0 ? func_02114f70() : NULL, arg0, arg1);
-        if (arg2 != 0 && r4 != NULL) {
-            func_0211528c(arg0, r4);
+/* Reuse a loaded archive file or load it into the heap, optionally caching it in the archive. */
+void *func_02115a38(void *fileID, void *heap, s32 cacheFile) {
+    void *fileData = func_02115264(fileID);
+    if (fileData == NULL) {
+        fileData = func_02115994(fileID, func_02115d68, cacheFile != 0 ? func_02114f70() : NULL, fileID, heap);
+        if (cacheFile != 0 && fileData != NULL) {
+            func_0211528c(fileID, fileData);
         }
     }
-    return r4;
+    return fileData;
 }
 
 void *func_02115aa4(void *arg0, void *arg1, s32 arg2) {
