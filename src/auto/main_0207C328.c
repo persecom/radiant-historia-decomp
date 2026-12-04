@@ -34,23 +34,24 @@ typedef struct {
 extern void func_0210c5dc(void *);
 typedef void (*Fn_0207cc20)(u32);
 
+/* Start the field MP ability, spend one MP, and remember the player's position. */
 void func_0207c328(void) {
     u32 zero = 0;
-    u8 *node = *(u8 **)((u8 *)data_021600f0 + 0xc);
-    u8 *res = func_02021f10((u32)zero);
-    u8 *obj = *(u8 **)((u8 *)data_021600ac + 0x68);
-    if (*node == 1) return;
-    *node = 1;
-    *(u16 *)(node + 2) = (u16)zero;
+    u8 *ability = *(u8 **)((u8 *)data_021600f0 + FIELD_MP_ABILITY_STATE);
+    u8 *partyMember = func_02021f10((u32)zero);
+    u8 *player = *(u8 **)((u8 *)data_021600ac + FIELD_MP_ABILITY_PLAYER);
+    if (*ability == 1) return;
+    *ability = 1;
+    *(u16 *)(ability + FIELD_MP_ABILITY_TIMER) = (u16)zero;
     {
-        s32 count = *(u16 *)(res + 0x14);
-        if (count >= 1) {
-            count--;
-            *(u16 *)(res + 0x14) = (u16)count;
-            func_0206e8f0(0x11, obj, 1);
+        s32 mp = *(u16 *)(partyMember + PARTY_CURRENT_MP);
+        if (mp >= 1) {
+            mp--;
+            *(u16 *)(partyMember + PARTY_CURRENT_MP) = (u16)mp;
+            func_0206e8f0(0x11, player, 1);
             func_02057f5c();
             func_0210d27c(0x7d);
-            data_021600f4 = *(S_0207c328 *)obj;
+            data_021600f4 = *(EffectPositionWords *)player;
             return;
         }
     }
