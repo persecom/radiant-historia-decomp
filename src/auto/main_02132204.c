@@ -106,29 +106,30 @@ void func_0213236c(void) {
 }
 
 void func_0213239c(void) {
-    s32 i;
-    s8 *src;
-    s8 *dst;
+    /* Align shared synthesis tables in place, copying backward to preserve overlapping bytes. */
+    s32 byteIndex;
+    s8 *source;
+    s8 *alignedTable;
 
-    if (data_021749ac[1] != 0) {
+    if (data_021749ac[AUDIO_TABLES_ALIGNED] != 0) {
         return;
     }
 
-    src = (s8 *)data_021749ac[0];
-    dst = (s8 *)(((u32)src + 0x1f) & ~0x1f);
-    data_021749ac[3] = (u32)dst;
-    for (i = 0x400; i >= 0; i--) {
-        dst[i] = src[i];
+    source = (s8 *)data_021749ac[AUDIO_TABLE_WINDOW_SOURCE];
+    alignedTable = (s8 *)(((u32)source + AUDIO_SYNTHESIS_ALIGNMENT_MASK) & ~AUDIO_SYNTHESIS_ALIGNMENT_MASK);
+    data_021749ac[AUDIO_TABLE_WINDOW_ALIGNED] = (u32)alignedTable;
+    for (byteIndex = AUDIO_TABLE_WINDOW_LAST_BYTE; byteIndex >= 0; byteIndex--) {
+        alignedTable[byteIndex] = source[byteIndex];
     }
 
-    src = (s8 *)data_021749ac[5];
-    dst = (s8 *)(((u32)src + 0x1f) & ~0x1f);
-    data_021749ac[4] = (u32)dst;
-    for (i = 0x1000; i >= 0; i--) {
-        dst[i] = src[i];
+    source = (s8 *)data_021749ac[AUDIO_TABLE_TRANSFORM_SOURCE];
+    alignedTable = (s8 *)(((u32)source + AUDIO_SYNTHESIS_ALIGNMENT_MASK) & ~AUDIO_SYNTHESIS_ALIGNMENT_MASK);
+    data_021749ac[AUDIO_TABLE_TRANSFORM_ALIGNED] = (u32)alignedTable;
+    for (byteIndex = AUDIO_TABLE_TRANSFORM_LAST_BYTE; byteIndex >= 0; byteIndex--) {
+        alignedTable[byteIndex] = source[byteIndex];
     }
 
-    data_021749ac[1] = 1;
+    data_021749ac[AUDIO_TABLES_ALIGNED] = 1;
 }
 
 extern void func_02013878(void *, s32, u32);
