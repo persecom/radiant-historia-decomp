@@ -42,4 +42,13 @@ enum AdxtLibraryConstants {
     ADXT_FILESYSTEM_SERVER_GROUP = 4,
     ADXT_MAIN_THREAD_SERVER_GROUP = 5
 };
+/* MPEG allocation tables contain one 0x180-byte record per subband. */
+enum AudioBitAllocationConstants {
+    AUDIO_ALLOCATION_CHANNELS = 4,
+    AUDIO_ALLOCATION_SUBBAND_LIMIT = 0x10,
+    AUDIO_ALLOCATION_JOINT_STEREO_BOUND = 0x14,
+    AUDIO_ALLOCATION_TABLE = 0x18,
+    AUDIO_ALLOCATION_RECORD_BYTES = 0x180,
+    AUDIO_ALLOCATION_BIT_COUNT = 4
+};
 #endif
