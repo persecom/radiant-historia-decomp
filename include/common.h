@@ -66,6 +66,9 @@ enum CallbackSelectionLayout {
     CALLBACK_ENTRY_DISABLED = 0xb, CALLBACK_ENTRY_POLL = 0x10
 };
 /* DSProt combines the six-byte MAC with the SDK owner-info record. */
+/* DSProt checksum uses the reflected CRC-32 polynomial, applying it when the low bit is zero. */
+#define DSPROT_CHECKSUM_POLYNOMIAL 0xedb88320U
+
 enum DsProtOwnerCheck {
     DSPROT_MAC_BYTES = 6, DSPROT_PROFILE_BUFFER_BYTES = 0x5c,
     DSPROT_PROFILE_BIRTH_MONTH = 8, DSPROT_PROFILE_BIRTH_DAY = 9,
