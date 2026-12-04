@@ -40,25 +40,28 @@ void func_020b0ca0(void) {
 
 extern u8 *func_020b3880(void);
 extern u8 *func_020adda8(void);
+/* Draw the shop frame, item details, and the active equipment comparison panels. */
 void func_020b0cfc(void) {
- u8 *a=func_020b3880();
- u8 *b=func_020adda8();
- func_020b3fd8();
- switch(*(u32 *)(a+0x3434)) {
- case 0: case 1: case 2:
- func_020aedc0(a,b); func_020af170(b); func_020aeab0(a,b,1); break;
- case 3: case 4:
- func_020aedc0(a,b); func_020af170(b); func_020aeab0(a,b,0);
- if(func_020b3d88()) {
- if(*(u32 *)(b+0x6c8)) func_020af2dc(b);
- if(func_020b3890()[0x263]==1) { func_020b0ca0();
- func_020b0b78(b); }
- func_020b0b0c(b,*(u32 *)(a+0x3438));
- } break;
- case 5:
- func_020aedc0(a,b); func_020af170(b); func_020aeab0(a,b,1); break;
- case 6: break;
- }
+    u8 *menu = func_020b3880();
+    u8 *assets = func_020adda8();
+    func_020b3fd8();
+    switch (*(u32 *)(menu + MENU_FRAME_PHASE)) {
+    case 0: case 1: case 2:
+        func_020aedc0(menu, assets); func_020af170(assets); func_020aeab0(menu, assets, 1); break;
+    case 3: case 4:
+        func_020aedc0(menu, assets); func_020af170(assets); func_020aeab0(menu, assets, 0);
+        if (func_020b3d88()) {
+            if (*(u32 *)(assets + 0x6c8)) func_020af2dc(assets);
+            if (func_020b3890()[0x263] == 1) {
+                func_020b0ca0();
+                func_020b0b78(assets);
+            }
+            func_020b0b0c(assets, *(u32 *)(menu + MENU_FRAME_MODE));
+        } break;
+    case 5:
+        func_020aedc0(menu, assets); func_020af170(assets); func_020aeab0(menu, assets, 1); break;
+    case 6: break;
+    }
 }
 
 extern u8 *func_020ade60(s32);
