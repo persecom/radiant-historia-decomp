@@ -492,15 +492,16 @@ s32 func_020aae98(void) {
 #pragma pop
 s32 func_020aaf08(void)
 {
-    u8 *p = func_020ade60(4);
-    if (p[13] != 0) {
-        if (func_020aaa60(p + 12, 1, 31, 4, *(s32 *)(p + 8))) {
-            p[13] = 0;
-            *(s32 *)(p + 8) = 0;
+    u8 *alphaAnimation = func_020ade60(SHOP_SECOND_ALPHA_ANIMATION);
+    /* Advance the second shop alpha animation to opaque and clear its phase when complete. */
+    if (alphaAnimation[SHOP_PANEL_CYCLE_STATE] != 0) {
+        if (func_020aaa60(alphaAnimation + SHOP_PANEL_ENTRANCE_ALPHA, SHOP_PANEL_ENTRANCE_MIN_ALPHA, SHOP_PANEL_OPAQUE_ALPHA, SHOP_PANEL_ENTRANCE_FRAMES, *(s32 *)(alphaAnimation + SHOP_PANEL_CYCLE_TIMER))) {
+            alphaAnimation[SHOP_PANEL_CYCLE_STATE] = 0;
+            *(s32 *)(alphaAnimation + SHOP_PANEL_CYCLE_TIMER) = 0;
             return 1;
         }
-        p[13] = 2;
-        ++*(s32 *)(p + 8);
+        alphaAnimation[SHOP_PANEL_CYCLE_STATE] = 2;
+        ++*(s32 *)(alphaAnimation + SHOP_PANEL_CYCLE_TIMER);
     }
     return 0;
 }
