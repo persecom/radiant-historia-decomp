@@ -218,16 +218,33 @@ sourceOffset+=fileBytes;
 }
 void func_021100c4(void);
 s32 func_021100c8(void);
+/* Initialize game services, restore field state, and install resource callbacks. */
 void func_02110000(void) {
- func_0210c010(); func_02107b38(); func_020a8404(); func_020a473c();
- func_02021284(); func_021088cc(); func_020e9c90(); func_021071cc(0xd01);
- func_021152a8(); func_021152bc(0x1000); func_020bddc4(); func_02021c48();
- func_020bd690(); *(u32 *)(data_02160204+0x90)=func_020bd38c();
- func_02021ac4();
- if (((Flags_02110000 *)(data_02160204+0x68))->bit0 == 0) func_02021c7c();
- func_020bd574(); func_0207afc8(); func_0210fde8();
- data_02162a70=func_021100c4; data_02162a6c=func_021100c8;
- func_0210959c(0); func_0210959c(1); func_0210959c(2);
+    func_0210c010();
+    func_02107b38();
+    func_020a8404();
+    func_020a473c();
+    func_02021284();
+    func_021088cc();
+    func_020e9c90();
+    func_021071cc(0xd01);
+    func_021152a8();
+    func_021152bc(0x1000);
+    func_020bddc4();
+    func_02021c48();
+    func_020bd690();
+    *(u32 *)(data_02160204 + 0x90) = func_020bd38c();
+    func_02021ac4();
+    if (((Flags_02110000 *)(data_02160204 + 0x68))->bit0 == 0)
+        func_02021c7c();
+    func_020bd574();
+    func_0207afc8();
+    func_0210fde8();
+    data_02162a70 = func_021100c4;
+    data_02162a6c = func_021100c8;
+    func_0210959c(0);
+    func_0210959c(1);
+    func_0210959c(2);
 }
 
 void func_021100c4(void) {
