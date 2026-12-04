@@ -5,6 +5,15 @@
 /* Geometry matrix commands and GXSTAT stack control. */
 /* TimeMove page owns a list of transient nodes and three message files. */
 /* Shared graphics resource state stores three allocation keys and two task records. */
+/* Item reward lists retain a saturated count for each (item, kind) pair. */
+enum ItemRewardListLayout {
+    ITEM_REWARD_NODE_SIZE = 0x10,
+    ITEM_REWARD_ID = 8,
+    ITEM_REWARD_COUNT = 0xa,
+    ITEM_REWARD_KIND = 0xc,
+    ITEM_REWARD_DISTINCT_COUNT = 0xc,
+    ITEM_REWARD_COUNT_MAX = 99
+};
 enum GraphicsResourceCleanupLayout {
     GRAPHICS_RESOURCE_SECOND_KEY = 8,
     GRAPHICS_RESOURCE_THIRD_KEY = 0x10,
