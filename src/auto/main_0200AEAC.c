@@ -77,44 +77,45 @@ void func_0200af30(u8 *s) {
     func_0200aeac((void *)next);
 }
 
-s32 func_0200afb4(void *arg0,s32 arg1,s32 arg2) {
-u8 *p=arg0;
-u8 *arc;
-u32 irq;
+/* Queue an archive command and optionally wait for its synchronous completion. */
+s32 func_0200afb4(void *fileHandle,s32 command,s32 synchronous) {
+u8 *file=fileHandle;
+u8 *archive;
+u32 interruptState;
 u32 zero=0;
-s32 ret=zero;
-arc=*(u8 **)(p+8);
-u32 busy=(*(u32 *)(p+12)&1)?1:ret;
-u8 *next;
+s32 success=zero;
+archive=*(u8 **)(file+FS_FILE_ARCHIVE_OFFSET);
+u32 busy=(*(u32 *)(file+FS_FILE_FLAGS_OFFSET)&1)?1:success;
+u8 *nextFile;
 if(busy) func_02008414();
-if(!arc){*(s32 *)(p+20)=6; return 0;}
-*(s32 *)(p+20)=2;
-*(u32 *)(p+12)=(*(u32 *)(p+12)&~0xff00)|(arg1<<8);
-*(u32 *)(p+12)|=1;
-*(u32 *)p=zero;
-if(arg2) *(u32 *)(p+12)|=4;
-irq=func_02008128();
-if(*(u32 *)(arc+20)&0x80) func_0200a884(p,3);
+if(!archive){*(s32 *)(file+FS_FILE_RESULT_OFFSET)=6; return 0;}
+*(s32 *)(file+FS_FILE_RESULT_OFFSET)=2;
+*(u32 *)(file+FS_FILE_FLAGS_OFFSET)=(*(u32 *)(file+FS_FILE_FLAGS_OFFSET)&~0xff00)|(command<<8);
+*(u32 *)(file+FS_FILE_FLAGS_OFFSET)|=1;
+*(u32 *)file=zero;
+if(synchronous) *(u32 *)(file+FS_FILE_FLAGS_OFFSET)|=FS_FILE_SYNC;
+interruptState=func_02008128();
+if(*(u32 *)(archive+FS_ARCHIVE_FLAGS_OFFSET)&FS_ARCHIVE_UNLOADING) func_0200a884(file,3);
 else {
-u8 **tail=(u8 **)(arc+8);
+u8 **tail=(u8 **)(archive+FS_ARCHIVE_QUEUE_OFFSET);
 while(*tail) tail=(u8 **)*tail;
-*tail=p;
+*tail=file;
 }
 zero=0;
-if(*(u8 **)(arc+8)==p && !(*(u32 *)(arc+20)&0x10)) zero=1;
-func_0200813c(irq);
-if(*(s32 *)(p+20)!=3) {
-next=(u8 *)func_0200ad00(arc,zero);
-if(arg2) {
-func_0200af30(p);
-ret=1;
-if(*(s32 *)(p+20)!=0) ret=0;
+if(*(u8 **)(archive+FS_ARCHIVE_QUEUE_OFFSET)==file && !(*(u32 *)(archive+FS_ARCHIVE_FLAGS_OFFSET)&FS_ARCHIVE_RUNNING)) zero=1;
+func_0200813c(interruptState);
+if(*(s32 *)(file+FS_FILE_RESULT_OFFSET)!=3) {
+nextFile=(u8 *)func_0200ad00(archive,zero);
+if(synchronous) {
+func_0200af30(file);
+success=1;
+if(*(s32 *)(file+FS_FILE_RESULT_OFFSET)!=0) success=0;
 } else {
-if(next) func_0200aeac(next);
-ret=1;
+if(nextFile) func_0200aeac(nextFile);
+success=1;
 }
 }
-return ret;
+return success;
 }
 
 u8 *func_0200b0ec(u8 *arg0, s8 *arg1) {
