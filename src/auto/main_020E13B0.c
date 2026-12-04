@@ -277,20 +277,21 @@ void *func_020e1ccc(u32 arg0) {
     return NULL;
 }
 
-void func_020e1d08(u16 arg0) {
-    Unk20 buf = data_02144998;
-    *(volatile u32 *)0x040004A4 = 0x001F00C0;
-    func_020a3bbc(0x79);
-    buf.unk[1] = 0;
-    buf.unk[2] = 0;
-    buf.unk[3] = 0xc;
-    buf.unk[4] = 0xc;
-    buf.unk[8] = 0xc;
-    buf.unk[9] = 0xc;
-    buf.unk[7] = 0x2cc;
-    buf.unk[5] = 0x74;
-    buf.unk[6] = arg0 + 0x3c;
-    func_021098ac(&buf);
+void func_020e1d08(u16 yOffset) {
+    /* Draw the twelve-pixel battle marker at a caller-selected vertical offset. */
+    Unk20 marker = data_02144998;
+    *(volatile u32 *)QUAD_GX_POLYGON_ATTR = BATTLE_SMALL_MARKER_POLYGON_ATTR;
+    func_020a3bbc(BATTLE_SMALL_MARKER_TEXTURE);
+    marker.unk[QUAD_DESC_TEXTURE_X] = 0;
+    marker.unk[QUAD_DESC_TEXTURE_Y] = 0;
+    marker.unk[QUAD_DESC_TEXTURE_WIDTH] = BATTLE_SMALL_MARKER_SIZE;
+    marker.unk[QUAD_DESC_TEXTURE_HEIGHT] = BATTLE_SMALL_MARKER_SIZE;
+    marker.unk[QUAD_DESC_DISPLAY_WIDTH] = BATTLE_SMALL_MARKER_SIZE;
+    marker.unk[QUAD_DESC_DISPLAY_HEIGHT] = BATTLE_SMALL_MARKER_SIZE;
+    marker.unk[QUAD_DESC_POSITION_Z] = BATTLE_SMALL_MARKER_Z;
+    marker.unk[QUAD_DESC_POSITION_X] = BATTLE_SMALL_MARKER_X;
+    marker.unk[QUAD_DESC_POSITION_Y] = yOffset + BATTLE_SMALL_MARKER_Y_OFFSET;
+    func_021098ac(&marker);
 }
 
 extern u32 func_020a583c(void);
