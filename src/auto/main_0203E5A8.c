@@ -67,16 +67,23 @@ extern void func_0201ff80(void);
 
 #pragma optimization_level 3
 
-s32 func_0203e5a8(Vec_0203e5a8 *a, Vec_0203e5a8 *b, Vec_0203e5a8 *c) {
-s32 y=c->field_4-b->field_4;
-s32 ay=a->field_4-b->field_4;
-s32 x=c->field_0-b->field_0;
-s32 ax=a->field_0-b->field_0;
-s32 ret=(x*ax+y*ay)/(x*x+y*y);
-if(ret<0) goto fail;
-if(ret<=1) goto body;
-fail: return -1;
-body: {s32 t=y*ret-ax; _dflt(t*t); func_02020058(); func_0201ff80();}
+/* Reject projections outside the segment, then evaluate the projected-coordinate distance. */
+s32 func_0203e5a8(Vec_0203e5a8 *point, Vec_0203e5a8 *segmentStart, Vec_0203e5a8 *segmentEnd) {
+    s32 segmentY = segmentEnd->field_4 - segmentStart->field_4;
+    s32 pointY = point->field_4 - segmentStart->field_4;
+    s32 segmentX = segmentEnd->field_0 - segmentStart->field_0;
+    s32 pointX = point->field_0 - segmentStart->field_0;
+    s32 projection = (segmentX * pointX + segmentY * pointY) / (segmentX * segmentX + segmentY * segmentY);
+    if (projection < 0) goto outsideSegment;
+    if (projection <= 1) goto evaluateDistance;
+outsideSegment:
+    return -1;
+evaluateDistance: {
+        s32 distanceComponent = segmentY * projection - pointX;
+        _dflt(distanceComponent * distanceComponent);
+        func_02020058();
+        func_0201ff80();
+    }
 }
 
 /* Allocate and schedule the dialogue portrait manager with both sides initially unselected. */
