@@ -3,6 +3,13 @@
 #ifndef COMMON_H
 #define COMMON_H
 /* Retained effect requests own a position copy only in position-copy attachment mode. */
+/* Field action eligibility reads player state and scene input blockers. */
+enum FieldActionEligibilityLayout {
+    FIELD_ACTION_PLAYER_STATE = 0x10, FIELD_ACTION_PLAYER_CONTROL = 0x68,
+    FIELD_ACTION_CONTROL_FLAGS = 0xac, FIELD_ACTION_SCENE_BLOCKED = 0x85,
+    FIELD_ACTION_NEEDS_GROUP_0 = 0x800, FIELD_ACTION_CONTROL_BLOCKED = 0x400,
+    FIELD_ACTION_CHANNEL_MASK = 3
+};
 enum EffectRequestLayout {
     EFFECT_REQUEST_SIZE = 0x2c, EFFECT_REQUEST_ID = 0,
     EFFECT_REQUEST_EFFECT_ID = 2, EFFECT_REQUEST_ATTACHMENT = 4,
