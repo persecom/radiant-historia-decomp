@@ -2,6 +2,12 @@
  * in new headers next to it. */
 #ifndef COMMON_H
 #define COMMON_H
+/* Standard palette RAM addresses and per-palette transfer sizes. */
+enum PaletteUploadConstants {
+    PALETTE_RAM_MAIN = 0x05000000, PALETTE_RAM_SUB = 0x05000400,
+    PALETTE_FORMAT_16 = 3, PALETTE_FORMAT_256 = 4,
+    PALETTE_16_BYTES = 32, PALETTE_256_BYTES = 512, PALETTE_DMA_CHANNEL_MAX = 3
+};
 
 /* Ratio meter drawn from the current and maximum values of an attached record. */
 enum RatioBarLayout {
