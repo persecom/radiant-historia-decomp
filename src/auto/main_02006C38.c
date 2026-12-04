@@ -222,11 +222,12 @@ u32 func_0200701c(s32 arenaId) {
     }
 }
 
-u32 func_020070fc(s32 arg0) {
-    switch (arg0) {
-    case 0:
+u32 func_020070fc(s32 arenaId) {
+    /* Return the initial upper bound for an ARM9 memory arena. */
+    switch (arenaId) {
+    case OS_ARENA_MAIN:
         return 0x02178600;
-    case 2:
+    case OS_ARENA_MAINEX:
         if (data_0215d058[1] == 0) {
             return 0;
         }
@@ -234,13 +235,13 @@ u32 func_020070fc(s32 arg0) {
             return 0;
         }
         return 0x023e0000;
-    case 3:
+    case OS_ARENA_ITCM:
         return 0x01ff8540;
-    case 4:
+    case OS_ARENA_DTCM:
         return 0x027e0080;
-    case 5:
+    case OS_ARENA_SHARED:
         return 0x02fff000;
-    case 6:
+    case OS_ARENA_WRAM_MAIN:
         return 0x037f8000;
     default:
         return 0;
