@@ -2031,7 +2031,8 @@ typedef struct TextureRotationKey { s16 sine, cosine; } TextureRotationKey;
 enum TextureAnimationTrackFlags {
     TEXTURE_TRACK_CONSTANT = 0x20000000,
     TEXTURE_TRACK_RATE_MASK = 0xc0000000,
-    TEXTURE_TRACK_HALF_RATE = 0x40000000
+    TEXTURE_TRACK_HALF_RATE = 0x40000000,
+    TEXTURE_TRACK_S16_SAMPLES = 0x10000000
 };
 /* Material-color animation offsets and packed geometry-command fields. */
 enum MaterialColorAnimationLayout {
