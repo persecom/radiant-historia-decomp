@@ -14,7 +14,7 @@ enum CvFsDeviceRegistryLimits {
     CVFS_DEVICE_CAPACITY = 32, CVFS_DEVICE_NAME_BYTES = 12
 };
 typedef struct CvFsDeviceEntry {
-    void *interface;
+    void *ptr; /* Device interface returned by its factory. */
     char name[CVFS_DEVICE_NAME_BYTES];
 } CvFsDeviceEntry;
 #endif
