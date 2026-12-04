@@ -197,14 +197,15 @@ s32 func_0211d144(void *model, void *textureResource) {
 #pragma opt_strength_reduction on
 #pragma opt_common_subs on
 #pragma opt_propagation on
-void func_0211d238(u8 *arg0) {
-    u8 *mat = (arg0 != NULL && *(u32 *)(arg0 + 8) != 0) ? (arg0 + *(u32 *)(arg0 + 8)) : NULL;
-    u8 *dict = mat + *(u16 *)mat;
-    u32 i;
-    for (i = 0; i < *(u8 *)(dict + 1); i++) {
-        u8 *entry = (u8 *)get_res_data_by_idx(dict, i);
-        if (entry[3] & 1) {
-            func_0211d08c(mat, entry);
+/* Release every active texture binding in the model's material block. */
+void func_0211d238(u8 *model) {
+    u8 *materials = (model != NULL && *(u32 *)(model + MODEL_MATERIAL_BLOCK_OFFSET) != 0) ? (model + *(u32 *)(model + MODEL_MATERIAL_BLOCK_OFFSET)) : NULL;
+    u8 *textureBindings = materials + *(u16 *)(materials + MATERIAL_TEXTURE_DICT_OFFSET);
+    u32 bindingIndex;
+    for (bindingIndex = 0; bindingIndex < *(u8 *)(textureBindings + RESOURCE_DICT_COUNT); bindingIndex++) {
+        u8 *binding = (u8 *)get_res_data_by_idx(textureBindings, bindingIndex);
+        if (binding[MATERIAL_TEXTURE_BINDING_FLAGS] & MATERIAL_TEXTURE_BOUND) {
+            func_0211d08c(materials, binding);
         }
     }
 }
