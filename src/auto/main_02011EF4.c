@@ -26,40 +26,41 @@ char *func_02012210(char *dst, const char *src) {
 }
 
 int func_02012348(const char *);
-int func_02012244(char *dst,const char *src,int n) {
- u32 align=(u32)dst&3;
- u32 other=(u32)src&3;
- const char *p=src;
- int i=0;
- if((align^other)==0) {
- if(align!=0) {
- while(i+align<4 && i<n-1) {
- dst[i]=*p;
- if(*p==0) goto done;
- p++; i++;
- }
- }
- while(i<n-4) {
- u32 word=*(const u32 *)(src+i);
- u32 mask=0x7f7f7f7f;
- u32 test=(word&mask)+mask;
- test|=word;
- test|=mask;
- if(~test) break;
- *(u32 *)(dst+i)=word;
- i+=4;
- }
- p=src+i;
- }
- while(i<n-1) {
- dst[i]=*p;
- if(*p==0) goto done;
- i++; p++;
- }
+/* Copy a terminated string within capacity and return the full source length. */
+int func_02012244(char *destination, const char *source, int capacity) {
+    u32 destinationAlignment = (u32)destination & 3;
+    u32 sourceAlignment = (u32)source & 3;
+    const char *sourceCursor = source;
+    int length = 0;
+    if ((destinationAlignment ^ sourceAlignment) == 0) {
+        if (destinationAlignment != 0) {
+            while (length + destinationAlignment < 4 && length < capacity - 1) {
+                destination[length] = *sourceCursor;
+                if (*sourceCursor == 0) goto done;
+                sourceCursor++; length++;
+            }
+        }
+        while (length < capacity - 4) {
+            u32 word = *(const u32 *)(source + length);
+            u32 byteLowBits = 0x7f7f7f7f;
+            u32 zeroByteTest = (word & byteLowBits) + byteLowBits;
+            zeroByteTest |= word;
+            zeroByteTest |= byteLowBits;
+            if (~zeroByteTest) break;
+            *(u32 *)(destination + length) = word;
+            length += 4;
+        }
+        sourceCursor = source + length;
+    }
+    while (length < capacity - 1) {
+        destination[length] = *sourceCursor;
+        if (*sourceCursor == 0) goto done;
+        length++; sourceCursor++;
+    }
 done:
- if(i>=n-1 && n>0) dst[i]=0;
- if(*p) i+=func_02012348(p);
- return i;
+    if (length >= capacity - 1 && capacity > 0) destination[length] = 0;
+    if (*sourceCursor) length += func_02012348(sourceCursor);
+    return length;
 }
 
 int func_02012348(const char *s) {
