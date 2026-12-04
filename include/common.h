@@ -1959,6 +1959,9 @@ enum CharacterGrowthLayout {
     CHARACTER_GROWTH_SPECIAL_CAPACITY = 15
 };
 /* Touch selection state keeps a repeat countdown at byte 0x47. */
+/* Four HUD elements are initialized from eleven signed halfwords each. */
+typedef struct HudElementInitTable { s16 field[44]; } HudElementInitTable;
+enum HudElementInitConstants { HUD_INITIAL_ELEMENT_COUNT = 4, HUD_ELEMENT_INIT_STRIDE = 11 };
 enum UiTouchRepeatConstants {
     UI_TOUCH_REPEAT_COUNTDOWN = 0x47,
     UI_TOUCH_REPEAT_DELAY = 12,
