@@ -67,19 +67,20 @@ extern u16 func_020c9924(u8 *);
 
 #pragma pop
 
-u16 func_020c9808(u8 *arg0) {
-    u16 vals[4];
-    u16 *dst = vals;
-    u16 i;
-    u16 r5 = *(u16 *)(arg0 + 0x54);
-    vals[0] = data_021445f8[0];
-    vals[1] = data_021445f8[1];
-    vals[2] = data_021445f8[2];
-    vals[3] = data_021445f8[3];
-    for (i = 0; i < 2; i++) {
-        r5 -= *(u16 *)((u8 *)ui_child_list_get(*(void **)(arg0 + 0x30), dst[i * 2]) + 0x40);
+u16 func_020c9808(u8 *scrollbar) {
+    /* Compute the scrollbar track height after subtracting its two end widgets. */
+    u16 childPairs[4];
+    u16 *childIndices = childPairs;
+    u16 endIndex;
+    u16 trackHeight = *(u16 *)(scrollbar + UI_SCROLL_BOTTOM_OFFSET);
+    childPairs[0] = data_021445f8[0];
+    childPairs[1] = data_021445f8[1];
+    childPairs[2] = data_021445f8[2];
+    childPairs[3] = data_021445f8[3];
+    for (endIndex = 0; endIndex < 2; endIndex++) {
+        trackHeight -= *(u16 *)((u8 *)ui_child_list_get(*(void **)(scrollbar + UI_SCROLL_CHILDREN), childIndices[endIndex * 2]) + UI_SCROLL_CHILD_HEIGHT);
     }
-    return r5;
+    return trackHeight;
 }
 
 s32 func_020c9888(u8 *arg0) {
