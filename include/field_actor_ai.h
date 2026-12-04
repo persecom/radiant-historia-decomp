@@ -43,4 +43,12 @@ enum FieldActorListLayout {
     FIELD_ACTOR_TRANSIENT_ID_BASE = 12000,
     FIELD_ACTOR_TRANSIENT_ID_LAST = 13000
 };
+/* Model-ID ranges select the actor resource loader; 2000 has no model resource. */
+enum FieldActorModelId {
+    FIELD_MODEL_STANDARD_END = 700,
+    FIELD_MODEL_EXTENDED_BASE = 1000,
+    FIELD_MODEL_RESOURCELESS = 2000,
+    FIELD_MODEL_SPECIAL_BASE = 5000,
+    FIELD_MODEL_SPECIAL_END = 6000
+};
 #endif
