@@ -42,6 +42,7 @@ enum LineStripRenderConstant {
     LINE_STRIP_POLYGON_ATTR = 0x1f20c0,
     LINE_STRIP_COLOR_MUTED = 0x4694,
     LINE_STRIP_COLOR_RED = 0x1f,
+    UI_CONNECTION_LINE_DEPTH = 150,
     GX_PRIMITIVE_QUAD_STRIP = 3
 };
 /* Untextured rectangle descriptor halfwords; optional corner colors follow. */
