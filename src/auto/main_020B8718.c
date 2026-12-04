@@ -1,5 +1,6 @@
 /* 21 functions from 0x020B8718 to 0x020B967C (main), found by ds-decomp. */
 #include "common.h"
+#include "ui_slide_animation.h"
 typedef struct { u32 words[5]; } Unk_020b8ef4Entry;
 extern u16 data_021626a8;
 extern s32 func_02112038(void *);
