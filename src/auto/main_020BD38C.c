@@ -223,33 +223,33 @@ s8 func_020bdba0(s32 arg0) {
     return -1;
 }
 
-void func_020bdbe8(s32 arg0, volatile s32 x, s32 unused, volatile s32 arg3, ...)
+/* Save a field return slot and clear the runtime transition coordinates. */
+void func_020bdbe8(s32 slot, volatile s32 x, s32 unused, volatile s32 z, ...)
 {
-  u16 *new_var;
-  s32 y = arg3;
-  u8 index = data_02151118[2];
-  u32 bits;
-  u8 i;
-  for (i = 0; i < 32; i++)
-  {
-    bits = ((u32 *) data_02160200)[index];
-    if (!data_02160200)
+    u16 *savedZ;
+    s32 returnZ = z;
+    u8 flagWordIndex = data_02151118[2];
+    u32 flags;
+    u8 bitIndex;
+    for (bitIndex = 0; bitIndex < 32; bitIndex++)
     {
+        flags = ((u32 *)data_02160200)[flagWordIndex];
+        if (!data_02160200)
+        {
+        }
+        if (flags & (1 << bitIndex))
+        {
+            break;
+        }
     }
-    if (bits & (1 << i))
-    {
-      break;
-    }
-  }
-
-  *((u16 *) ((data_02160200 + (arg0 * 2)) + 0x17c)) = *((u16 *) (data_02160204 + 0x72));
-  *((u16 *) ((data_02160200 + (arg0 * 4)) + 0x170)) = x >> 12;
-  new_var = (u16 *) ((data_02160200 + (arg0 * 4)) + 0x172);
-  *new_var = y >> 12;
-  *((u16 *) (data_02160204 + 0x74)) = 0;
-  *((u16 *) (data_02160204 + 0x76)) = 0;
-  (data_02160200 + (arg0 + 1))[0x16c] = data_02160200[0x16c];
-  *((u32 *) ((data_02160200 + (arg0 * 4)) + 0x184)) = ((u32 *) data_02160200)[index];
+    *((u16 *)((data_02160200 + (slot * 2)) + FIELD_RETURN_AREA)) = *((u16 *)(data_02160204 + FIELD_RUNTIME_AREA_TYPE));
+    *((u16 *)((data_02160200 + (slot * 4)) + FIELD_RETURN_POSITION_X)) = x >> 12;
+    savedZ = (u16 *)((data_02160200 + (slot * 4)) + FIELD_RETURN_POSITION_Z);
+    *savedZ = returnZ >> 12;
+    *((u16 *)(data_02160204 + FIELD_RUNTIME_PLAYER_X)) = 0;
+    *((u16 *)(data_02160204 + FIELD_RUNTIME_PLAYER_Z)) = 0;
+    (data_02160200 + (slot + 1))[FIELD_RETURN_MODES] = data_02160200[FIELD_RETURN_MODES];
+    *((u32 *)((data_02160200 + (slot * 4)) + FIELD_RETURN_FLAGS)) = ((u32 *)data_02160200)[flagWordIndex];
 }
 
 s32 func_020bdcc0(s32 arg0) {
