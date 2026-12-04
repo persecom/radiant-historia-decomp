@@ -1,0 +1,18 @@
+#ifndef FIELD_ACTOR_RESET_H
+#define FIELD_ACTOR_RESET_H
+/* Reset layout for field actors of kind 5251. Unknown control bits retain numeric names. */
+enum FieldActorResetConstants {
+    FIELD_RESET_CONTROL_FLAGS = 0x15c,
+    FIELD_RESET_INHIBIT_BIT25 = 0x2000000,
+    FIELD_RESET_ACTOR_LIST = 0x70,
+    FIELD_RESET_ACTOR_KIND = 0x8e,
+    FIELD_RESET_KIND_5251 = 5251,
+    FIELD_RESET_POSITION = 0,
+    FIELD_RESET_PREVIOUS_POSITION = 0xc,
+    FIELD_RESET_HOME_POSITION = 0x18,
+    FIELD_RESET_TARGET_POSITION = 0x24,
+    FIELD_RESET_MOTION = 0x30,
+    FIELD_RESET_NEXT_ACTOR = 0x17c,
+    FIELD_RESET_VECTOR_BYTES = 12
+};
+#endif
