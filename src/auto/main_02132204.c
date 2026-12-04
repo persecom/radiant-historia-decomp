@@ -559,25 +559,26 @@ void func_02132cbc(const char *arg0, void *(*arg1)(void)) {
     }
 }
 
-void *func_02132d2c(const char *arg0, void *(*arg1)(void)) {
-    s32 i;
-    void *res;
+void *func_02132d2c(const char *deviceName, void *(*createInterface)(void)) {
+    /* Create a device interface and register its uppercase name in the first unused slot. */
+    s32 slot;
+    void *deviceInterface;
     func_02132e0c();
-    res = arg1();
-    if (func_02132dbc(arg0) != NULL) {
-        return res;
+    deviceInterface = createInterface();
+    if (func_02132dbc(deviceName) != NULL) {
+        return deviceInterface;
     }
-    for (i = 0; i < 32; i++) {
-        if (data_02174b64[i].name[0] == '\0') {
+    for (slot = 0; slot < CVFS_DEVICE_CAPACITY; slot++) {
+        if (data_02174b64[slot].name[0] == '\0') {
             break;
         }
     }
-    if (i == 32) {
+    if (slot == CVFS_DEVICE_CAPACITY) {
         return NULL;
     }
-    data_02174b64[i].ptr = res;
-    func_02013858(data_02174b64[i].name, arg0, func_02016da4(arg0) + 1);
-    return res;
+    data_02174b64[slot].ptr = deviceInterface;
+    func_02013858(data_02174b64[slot].name, deviceName, func_02016da4(deviceName) + 1);
+    return deviceInterface;
 }
 
 void *func_02132dbc(const char *arg0) {
