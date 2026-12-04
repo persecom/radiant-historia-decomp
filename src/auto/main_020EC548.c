@@ -42,35 +42,38 @@ void func_020ec8cc(u8 *,s32,u32);
 void *func_020ec908(u32);
 void func_02119130(void *);
 void func_020ec588(void) {
-u8 *node,*obj,*next;
-s32 zero=0,one=1;
-*(s32 *)(data_02160ab4+0x60)=0;
-node=*(u8 **)(data_02160ab4+0x50);
-if(!node)return;
-do {
-u32 flags=*(u32 *)(node+0x28);
-obj=*(u8 **)node;
-if(!(flags&1) || !(flags&2)) { if(!(flags&4)) goto advance; }
-if(!*(s32 *)(obj+0x20)) goto advance;
-next=func_020ec908(*(u32 *)(node+0x2c));
-if(next) {
-*(u32 *)(node+0x28)&=~2;
-*(s32 *)(obj+0x20)=zero;
-func_020ec8cc(node,zero,one);
-func_02119130(*(void **)(obj+8));
-*(u32 *)(next+0x28)|=2;
-func_020ec8cc(next,one,zero);
-func_020ec88c(next,zero,zero);
-} else if(*(s32 *)(node+0x2c)!=0 && *(s32 *)(node+0x2c)==-1) {
-*(u32 *)(node+0x28)&=~2;
-*(s32 *)(obj+0x20)=0;
-func_020ec8cc(node,0,1);
-func_02119130(*(void **)(obj+8));
-*(s32 *)(data_02160ab4+0x60)=1;
-}
+    /* Advance completed event-model animations to their successor or finish the chain. */
+    u8 *entry, *object, *successor;
+    s32 zero = 0, one = 1;
+    *(s32 *)(data_02160ab4 + EVENT_MODEL_CHAIN_FINISHED) = 0;
+    entry = *(u8 **)(data_02160ab4 + EVENT_MODEL_LIST);
+    if (!entry) return;
+    do {
+        u32 flags = *(u32 *)(entry + EVENT_MODEL_CHAIN_FLAGS);
+        object = *(u8 **)entry;
+        if (!(flags & EVENT_MODEL_CHAIN_ENABLED) || !(flags & EVENT_MODEL_CHAIN_ACTIVE)) {
+            if (!(flags & EVENT_MODEL_CHAIN_FORCED)) goto advance;
+        }
+        if (!*(s32 *)(object + EVENT_MODEL_ANIMATION_FINISHED)) goto advance;
+        successor = func_020ec908(*(u32 *)(entry + EVENT_MODEL_SUCCESSOR_ID));
+        if (successor) {
+            *(u32 *)(entry + EVENT_MODEL_CHAIN_FLAGS) &= ~EVENT_MODEL_CHAIN_ACTIVE;
+            *(s32 *)(object + EVENT_MODEL_ANIMATION_FINISHED) = zero;
+            func_020ec8cc(entry, zero, one);
+            func_02119130(*(void **)(object + EVENT_MODEL_RESOURCE));
+            *(u32 *)(successor + EVENT_MODEL_CHAIN_FLAGS) |= EVENT_MODEL_CHAIN_ACTIVE;
+            func_020ec8cc(successor, one, zero);
+            func_020ec88c(successor, zero, zero);
+        } else if (*(s32 *)(entry + EVENT_MODEL_SUCCESSOR_ID) != 0 && *(s32 *)(entry + EVENT_MODEL_SUCCESSOR_ID) == -1) {
+            *(u32 *)(entry + EVENT_MODEL_CHAIN_FLAGS) &= ~EVENT_MODEL_CHAIN_ACTIVE;
+            *(s32 *)(object + EVENT_MODEL_ANIMATION_FINISHED) = 0;
+            func_020ec8cc(entry, 0, 1);
+            func_02119130(*(void **)(object + EVENT_MODEL_RESOURCE));
+            *(s32 *)(data_02160ab4 + EVENT_MODEL_CHAIN_FINISHED) = 1;
+        }
 advance:
-node=*(u8 **)(node+0x48);
-}while(node);
+        entry = *(u8 **)(entry + EVENT_MODEL_NEXT);
+    } while (entry);
 }
 
 void func_020ec6ac(void) {
