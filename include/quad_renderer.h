@@ -61,4 +61,15 @@ enum QuadDescriptorIndex {
     QUAD_DESC_DISPLAY_WIDTH = 8, QUAD_DESC_DISPLAY_HEIGHT = 9
 };
 
+/* World-map marker rendering uses byte offsets into the map and point records. */
+enum WorldMapMarkerConstant {
+    WORLD_MAP_OFFSET_X = 0x44, WORLD_MAP_OFFSET_Y = 0x48,
+    WORLD_MAP_SCALE = 0x6c, WORLD_MAP_MARKER_LIST = 0x124,
+    WORLD_MAP_POINT_X = 6, WORLD_MAP_POINT_Y = 8,
+    WORLD_MAP_POINT_NEXT = 0xa4,
+    WORLD_MAP_MARKER_SIZE = 16, WORLD_MAP_MARKER_TEXTURE = 4,
+    WORLD_MAP_MARKER_POLYGON_ATTR = 0x1f0080,
+    QUAD_COLOR_WHITE = 0x7fff
+};
+
 #endif
