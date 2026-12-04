@@ -2442,6 +2442,14 @@ enum BattleBatchCompletionLayout {
     BATTLE_AI_UNK_14 = 0x14, BATTLE_AI_UNK_16 = 0x16,
     BATTLE_FLOW_UNK_7A = 0x7a
 };
+/* Loaded camp digit texture and palette, with their file lengths. */
+typedef struct CampNumberResources {
+    void *textureData;
+    u32 textureSize;
+    void *paletteData;
+    u32 paletteSize;
+} CampNumberResources;
+enum CampNumberResourceLayout { CAMP_NUMBER_RESOURCE_ALLOCATION_SIZE = 0x24 };
 enum BattleActionBatchLayout {
     BATTLE_BATCH_ACTIONS = 0x10, BATTLE_BATCH_SIDE = 0x38,
     BATTLE_BATCH_COUNT = 0x39, BATTLE_BATCH_CAPACITY = 10,
