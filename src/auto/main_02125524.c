@@ -384,16 +384,17 @@ void func_02125bd4(void *arg0, s32 arg1) {
 
 double func_0201e6b4(double);
 void func_021269f8(void *, s32);
-void func_02125c38(void *arg0, float arg1) {
-void **p;
-s32 value;
+/* Convert linear player volume to tenths of a decibel, clamping silence and unity gain. */
+void func_02125c38(void *handle, float volume) {
+void **slot;
+s32 attenuation;
 if (!data_02173194) {func_02125e68(data_021561f4[7],data_021561f4[1]); return;}
-if (!arg0) {func_02125e68(data_021561f4[7],data_021561f4[5]); return;}
-p=func_02125dc4(arg0);
-if(arg1 < 0.01f) value=-960;
-else if(arg1 >= 1.0f) value=0;
-else value=(s32)(10.0f * (20.0f * (float)func_0201e6b4((double)arg1)));
-func_021269f8(*p,value);
+if (!handle) {func_02125e68(data_021561f4[7],data_021561f4[5]); return;}
+slot=func_02125dc4(handle);
+if(volume < 0.01f) attenuation=-960;
+else if(volume >= 1.0f) attenuation=0;
+else attenuation=(s32)(10.0f * (20.0f * (float)func_0201e6b4((double)volume)));
+func_021269f8(*slot,attenuation);
 }
 
 s32 func_0201f8cc(u32);
