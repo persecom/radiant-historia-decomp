@@ -227,58 +227,59 @@ u16 func_02122684(u8 *animation, u32 trackFlags, u32 frame) {
     return (u16)(((((firstColor&RGB555_RED_BLUE_MASK)+(secondColor&RGB555_RED_BLUE_MASK))>>1)&RGB555_RED_BLUE_MASK)|((((firstColor&RGB555_GREEN_MASK)+(secondColor&RGB555_GREEN_MASK))>>1)&RGB555_GREEN_MASK));
 }
 
-u16 func_021227e4(u8 *base, u32 flags, u32 frame)
+u16 func_021227e4(u8 *animation, u32 trackFlags, u32 frame)
 {
-  u8 *p;
-  u32 limit;
-  u8 *new_var;
-  if (flags & 0x20000000)
-  {
-    return (u16) flags;
-  }
-  p = base + ((u16) flags);
-  if (!(flags & 0xc0000000))
-  {
-    return p[frame];
-  }
-  limit = (flags & 0x1fff0000) >> 16;
-  if (flags & 0x40000000)
-  {
-    if (frame & 1)
+    /* Sample a material alpha track, interpolating half-rate and quarter-rate keys. */
+    u8 *samples;
+    u32 lastFrame;
+    u8 *weightedSample;
+    if (trackFlags & MATERIAL_COLOR_CONSTANT)
     {
-      if (frame > limit)
-      {
-        return (p + (limit >> 1))[1];
-      }
-      return (u16) ((p[frame >> 1] + (p + (frame >> 1))[1]) >> 1);
+        return (u16) trackFlags;
     }
-    return p[frame >> 1];
-  }
-  if (frame & 3)
-  {
-    if (frame > limit)
+    samples = animation + ((u16) trackFlags);
+    if (!(trackFlags & MATERIAL_COLOR_RATE_MASK))
     {
-      return (p + (limit >> 2))[frame & 3];
+        return samples[frame];
     }
-    if (frame & 1)
+    lastFrame = (trackFlags & MATERIAL_COLOR_LAST_FRAME_MASK) >> 16;
+    if (trackFlags & MATERIAL_COLOR_HALF_RATE)
     {
-      u32 a;
-      if (frame & 2)
-      {
-        frame = frame >> 2;
-        a = frame + 1;
-      }
-      else
-      {
-        a = frame >> 2;
-        frame = a + 1;
-      }
-      new_var = &p[a];
-      return (u16) (((3 * (*new_var)) + p[frame]) >> 2);
+        if (frame & 1)
+        {
+            if (frame > lastFrame)
+            {
+                return (samples + (lastFrame >> 1))[1];
+            }
+            return (u16) ((samples[frame >> 1] + (samples + (frame >> 1))[1]) >> 1);
+        }
+        return samples[frame >> 1];
     }
-    return (u16) ((p[frame >> 2] + (p + (frame >> 2))[1]) >> 1);
-  }
-  return p[frame >> 2];
+    if (frame & 3)
+    {
+        if (frame > lastFrame)
+        {
+            return (samples + (lastFrame >> 2))[frame & 3];
+        }
+        if (frame & 1)
+        {
+            u32 weightedIndex;
+            if (frame & 2)
+            {
+                frame = frame >> 2;
+                weightedIndex = frame + 1;
+            }
+            else
+            {
+                weightedIndex = frame >> 2;
+                frame = weightedIndex + 1;
+            }
+            weightedSample = &samples[weightedIndex];
+            return (u16) (((3 * (*weightedSample)) + samples[frame]) >> 2);
+        }
+        return (u16) ((samples[frame >> 2] + (samples + (frame >> 2))[1]) >> 1);
+    }
+    return samples[frame >> 2];
 }
 #pragma opt_propagation on
 void func_021228d0(u8 *arg0, u8 *arg1, u8 *arg2) {
