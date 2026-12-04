@@ -16,4 +16,10 @@ enum SceneCallbackPriority {
     SCENE_UPDATE_PRIORITY_1011 = 1011
 };
 
+/* The setup scene owns a second render node and two additional update nodes. */
+enum SceneSetupCallbackOffset {
+    SCENE_SETUP_RENDER_CALLBACK_B = 0x50,
+    SCENE_SETUP_UPDATE_CALLBACK_A = 0x64,
+    SCENE_SETUP_UPDATE_CALLBACK_B = 0x78
+};
 #endif
