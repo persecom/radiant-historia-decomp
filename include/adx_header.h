@@ -44,6 +44,11 @@ enum AdxtLibraryConstants {
     ADXT_FILESYSTEM_SERVER_GROUP = 4,
     ADXT_MAIN_THREAD_SERVER_GROUP = 5
 };
+/* Derived MPEG frame information used by subband decoding. */
+enum AudioFrameInfoLayout {
+    AUDIO_FRAME_PRECONFIGURED = 0, AUDIO_FRAME_CHANNELS = 4,
+    AUDIO_FRAME_SAMPLE_RATE = 8
+};
 /* MPEG allocation tables contain one 0x180-byte record per subband. */
 enum AudioBitAllocationConstants {
     AUDIO_ALLOCATION_CHANNELS = 4,
