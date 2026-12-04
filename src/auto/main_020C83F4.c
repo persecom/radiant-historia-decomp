@@ -152,14 +152,32 @@ extern u16 data_021628f8;
 extern s16 data_02162908[];
 extern s32 func_020c73d8(void *);
 extern void func_020c738c(void *, s32, s32);
-s32 func_020c8650(u8 *p) {
-u8 old=func_020c73d8(p); s32 x,y,right,bottom,tx,ty; u8 inside; u8 *v;
-if(func_020c73d8(p)) {if(data_021628fa[0]==0)return 1;func_020c738c(p,0,2);}
-else {if(data_021628f8==0)return 1;if((u16)data_02162908[2]==0)return 1;}
-v=*(u8 **)(p+0x30); y=*(s16 *)(p+0x3c);x=*(s16 *)(p+0x3a);
-right=x+*(s32 *)(v+0x18); bottom=y+*(s32 *)(v+0x1c);
-tx=data_02162908[0];ty=data_02162908[1]; inside=contains_020c8650(x,y,right,bottom,tx,ty);
-if(inside) {if(!old)func_020c738c(p,2,2);return 0;}return 2;
+s32 func_020c8650(u8 *widget) {
+    /* Track touch selection against the widget's inclusive screen rectangle. */
+    u8 wasTouched = func_020c73d8(widget);
+    s32 x, y, right, bottom, touchX, touchY;
+    u8 inside;
+    u8 *drawable;
+    if (func_020c73d8(widget)) {
+        if (data_021628fa[0] == 0) return UI_TOUCH_NO_EVENT;
+        func_020c738c(widget, 0, MENU_WIDGET_TOUCHED);
+    } else {
+        if (data_021628f8 == 0) return UI_TOUCH_NO_EVENT;
+        if ((u16)data_02162908[2] == 0) return UI_TOUCH_NO_EVENT;
+    }
+    drawable = *(u8 **)(widget + TEXT_WIDGET_DRAWABLE);
+    y = *(s16 *)(widget + TEXT_WIDGET_HIT_Y);
+    x = *(s16 *)(widget + TEXT_WIDGET_HIT_X);
+    right = x + *(s32 *)(drawable + TEXT_DRAWABLE_WIDTH);
+    bottom = y + *(s32 *)(drawable + TEXT_DRAWABLE_HEIGHT);
+    touchX = data_02162908[0];
+    touchY = data_02162908[1];
+    inside = contains_020c8650(x, y, right, bottom, touchX, touchY);
+    if (inside) {
+        if (!wasTouched) func_020c738c(widget, MENU_WIDGET_TOUCHED, MENU_WIDGET_TOUCHED);
+        return UI_TOUCH_HIT;
+    }
+    return UI_TOUCH_MISS;
 }
 
 extern void func_020c6dbc(void *);
