@@ -71,45 +71,48 @@ extern void func_020020f8(void *, void *, void *);
 
 #pragma pop
 
-void func_0207884c(s32 arg0) {
-s16 z,x;
-u8 *p;
-u8 *obj=0;
-s32 i;
-u32 v;
-u16 r;
-if(*(u16 *)((u8 *)gFieldMgr+0x84)!=0) return;
-x=gSinCosTable[1];z=gSinCosTable[0];
-for(i=0;i<24;i++) {
-p=func_0210c594(0x34,data_02155c3c);
-v=gLcgState[1]*gLcgState[0]+gLcgState[2];
-gLcgState[0]=v;
-r=((v>>16)*29)>>16;
-*(s32 *)(p)=((r*32)+16)<<12;
-*(s32 *)(p+4)=4096;
-v=gLcgState[1]*gLcgState[0]+gLcgState[2];
-gLcgState[0]=v;
-r=((v>>16)*69)>>16;
-*(s32 *)(p+8)=((r*32)+16)<<12;
-p[0x1c]|=1;
-*(s32 *)(p+0x18)=0xa000;
-*(s32 *)(p+0x20)=0;
-if(arg0==0) obj=func_02046f90(0x157e,(u16)(i+0x1b58));
-else if(arg0==1) obj=func_02046f90(0x1587,(u16)(i+0x1b58));
-{ s32 px=*(s32 *)p, py=*(s32 *)(p+4), pz=*(s32 *)(p+8);
-px+=x<<7; py+=0x80000;
-*(s32 *)obj=px;
-*(s32 *)(obj+4)=py;
-pz+=z<<7;
-*(s32 *)(obj+8)=pz;
-}
-*(s32 *)(obj+0x58)=4096;
-*(u32 *)(obj+0x80)&=~2;
-if(arg0==0) func_020477dc(obj,11,0);
-else func_020477dc(obj,0,0);
-*(void **)(p+0x28)=obj;
-func_021167f0((u8 *)gFieldMgr+0x7c,p);
-}
+/* Seed the field with 24 hidden falling hazards at randomized tile centers. */
+void func_0207884c(s32 hazardType) {
+    s16 forwardZ, forwardX;
+    u8 *hazard;
+    u8 *actor = 0;
+    s32 hazardIndex;
+    u32 randomValue;
+    u16 tileIndex;
+
+    if (*(u16 *)((u8 *)gFieldMgr + FALLING_HAZARD_MANAGER_COUNT) != 0) return;
+    forwardX = gSinCosTable[1]; forwardZ = gSinCosTable[0];
+    for (hazardIndex = 0; hazardIndex < FALLING_HAZARD_COUNT; hazardIndex++) {
+        hazard = func_0210c594(FALLING_HAZARD_SIZE, data_02155c3c);
+        randomValue = gLcgState[1] * gLcgState[0] + gLcgState[2];
+        gLcgState[0] = randomValue;
+        tileIndex = ((randomValue >> 16) * 29) >> 16;
+        *(s32 *)(hazard) = ((tileIndex * 32) + 16) << 12;
+        *(s32 *)(hazard + 4) = 4096;
+        randomValue = gLcgState[1] * gLcgState[0] + gLcgState[2];
+        gLcgState[0] = randomValue;
+        tileIndex = ((randomValue >> 16) * 69) >> 16;
+        *(s32 *)(hazard + 8) = ((tileIndex * 32) + 16) << 12;
+        hazard[FALLING_HAZARD_FLAGS] |= FALLING_HAZARD_WAITING;
+        *(s32 *)(hazard + FALLING_HAZARD_SPEED) = 0xa000;
+        *(s32 *)(hazard + FALLING_HAZARD_STATE) = 0;
+        if (hazardType == 0) actor = func_02046f90(0x157e, (u16)(hazardIndex + 0x1b58));
+        else if (hazardType == 1) actor = func_02046f90(0x1587, (u16)(hazardIndex + 0x1b58));
+        {
+            s32 positionX = *(s32 *)hazard, positionY = *(s32 *)(hazard + 4), positionZ = *(s32 *)(hazard + 8);
+            positionX += forwardX << 7; positionY += 0x80000;
+            *(s32 *)actor = positionX;
+            *(s32 *)(actor + 4) = positionY;
+            positionZ += forwardZ << 7;
+            *(s32 *)(actor + 8) = positionZ;
+        }
+        *(s32 *)(actor + 0x58) = 4096;
+        *(u32 *)(actor + 0x80) &= ~2;
+        if (hazardType == 0) func_020477dc(actor, 11, 0);
+        else func_020477dc(actor, 0, 0);
+        *(void **)(hazard + FALLING_HAZARD_ACTOR) = actor;
+        func_021167f0((u8 *)gFieldMgr + FALLING_HAZARD_MANAGER_LIST, hazard);
+    }
 }
 
 void func_020789ec(void) {
