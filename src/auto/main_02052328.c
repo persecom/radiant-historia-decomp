@@ -9,10 +9,7 @@ extern s32 data_02170204[];
 extern void func_02002028(s32);
 extern long long func_02001fd0(void);
 
-typedef struct {
-    s32 x;
-    s32 y;
-} Vec2_02052844;
+typedef FieldIndicatorScreenPosition Vec2_02052844;
 
 extern u8 *data_02160a80;
 static inline u8 *find_node_02052844(u16 id) {
