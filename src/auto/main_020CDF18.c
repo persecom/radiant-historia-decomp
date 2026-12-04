@@ -370,19 +370,19 @@ void func_020ce8d4(void) {
     }
 }
 
-u8 func_020ce9c0(u16 arg0) {
-u8 *node = func_020cda08(2,arg0);
-s32 bx,dy,by,x1,y1,x2,y2;
-if(!node) return 0;
-if((u16)data_02162908[2]==0) return 0;
-x1=*(s16*)(node+12)+(*(s32*)(node+20)>>12);
-dy=*(s32*)(node+24)>>12;
-
-x2=x1+*(s16*)(node+16)+(*(s32*)(node+28)>>12);
-y1=*(s16*)(node+14)+dy;
-y2=y1+*(s16*)(node+18)+(*(s32*)(node+32)>>12);
-bx=data_02162908[0]; by=data_02162908[1];
-return bx>=x1 && bx<=x2 && by>=y1 && by<=y2 ? 1:0;
+u8 func_020ce9c0(u16 buttonId) {
+    /* Test the current valid touch against the button's animated inclusive bounds. */
+    u8 *button = func_020cda08(FILE_MENU_BUTTON_LIST, buttonId);
+    s32 touchX, offsetY, touchY, left, top, right, bottom;
+    if (!button) return 0;
+    if ((u16)data_02162908[FILE_MENU_TOUCH_VALID] == 0) return 0;
+    left = *(s16 *)(button + FILE_MENU_BUTTON_X) + (*(s32 *)(button + FILE_MENU_BUTTON_OFFSET_X) >> 12);
+    offsetY = *(s32 *)(button + FILE_MENU_BUTTON_OFFSET_Y) >> 12;
+    right = left + *(s16 *)(button + FILE_MENU_BUTTON_WIDTH) + (*(s32 *)(button + FILE_MENU_BUTTON_WIDTH_OFFSET) >> 12);
+    top = *(s16 *)(button + FILE_MENU_BUTTON_Y) + offsetY;
+    bottom = top + *(s16 *)(button + FILE_MENU_BUTTON_HEIGHT) + (*(s32 *)(button + FILE_MENU_BUTTON_HEIGHT_OFFSET) >> 12);
+    touchX = data_02162908[FILE_MENU_TOUCH_X]; touchY = data_02162908[FILE_MENU_TOUCH_Y];
+    return touchX >= left && touchX <= right && touchY >= top && touchY <= bottom ? 1 : 0;
 }
 
 void func_020cea64(u8 arg0) {
