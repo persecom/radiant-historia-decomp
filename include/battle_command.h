@@ -44,11 +44,4 @@ enum BattleFogPulseLayout {
     BATTLE_FOG_MAX_INDEX = 15
 };
 
-/* Party skill IDs are one-based entries; the actor's skill list filters learned skills. */
-enum BattleLearnedSkillLayout {
-    BATTLE_LEARNED_SKILL_LIST = 0x11c,
-    BATTLE_PARTY_SKILL_ID_BASE = 0x4e,
-    BATTLE_PARTY_SKILL_END = 30
-};
-
 #endif
