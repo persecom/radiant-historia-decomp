@@ -24,6 +24,12 @@ enum BattleCornerIndicatorLayout {
     BATTLE_CORNER_X = 207, BATTLE_CORNER_Y = 4,
     BATTLE_CORNER_VARIANT_FLAG = 0x4000
 };
+/* Seven-halfword uniform-color quad used by battle HUD fades. */
+typedef struct BattleHudFadeQuad { u16 unk[7]; } BattleHudFadeQuad;
+enum BattleHudFadeQuadField {
+    HUD_FADE_QUAD_DEPTH = 3, HUD_FADE_QUAD_COLOR = 6,
+    HUD_FADE_WHITE = 0x7fff, HUD_FADE_BLACK = 0
+};
 enum TexturedQuadField {
     QUAD_FLAGS, QUAD_SOURCE_X, QUAD_SOURCE_Y, QUAD_SOURCE_WIDTH,
     QUAD_SOURCE_HEIGHT, QUAD_X, QUAD_Y, QUAD_Z, QUAD_WIDTH, QUAD_HEIGHT
