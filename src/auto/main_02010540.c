@@ -298,34 +298,35 @@ void func_02010b10(void) {
     *(u32 *)*(u32 **)data_0215f120 = 0;
     func_0200fddc(data_0215f120);
 }
-s32 func_02010b40(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
-    s32 ret = 0;
-    s32 ok2 = 0;
-    s32 ok1 = 0;
-    if ((arg0 <= 3) && (arg3 != 0) && ((arg1 & 0x1f) == 0)) {
-        s32 in_itcm = 1;
-        if ((arg1 + arg3 > (u32)func_01ff8000) && (arg1 < 0x02000000)) {
-            in_itcm = 0;
+s32 func_02010b40(u32 dmaChannel, u32 destination, u32 sourceOffset, u32 size) {
+    /* Validate direct ROM DMA alignment and reject destinations overlapping either TCM region. */
+    s32 valid = 0;
+    s32 outsideTcm = 0;
+    s32 alignedDestination = 0;
+    if ((dmaChannel <= CARD_DMA_MAX_CHANNEL) && (size != 0) && ((destination & CARD_DMA_DESTINATION_ALIGNMENT_MASK) == 0)) {
+        s32 outsideItcm = 1;
+        if ((destination + size > (u32)func_01ff8000) && (destination < CARD_DMA_ITCM_END)) {
+            outsideItcm = 0;
         }
-        if (in_itcm) {
-            ok1 = 1;
-        }
-    }
-    if (ok1) {
-        s32 in_dtcm = 1;
-        if ((arg1 + arg3 > func_02007490()) && (arg1 < func_02007490() + 0x4000)) {
-            in_dtcm = 0;
-        }
-        if (in_dtcm) {
-            ok2 = 1;
+        if (outsideItcm) {
+            alignedDestination = 1;
         }
     }
-    if (ok2) {
-        if (((arg2 | arg3) & 0x1ff) == 0) {
-            ret = 1;
+    if (alignedDestination) {
+        s32 outsideDtcm = 1;
+        if ((destination + size > func_02007490()) && (destination < func_02007490() + CARD_DMA_DTCM_SIZE)) {
+            outsideDtcm = 0;
+        }
+        if (outsideDtcm) {
+            outsideTcm = 1;
         }
     }
-    return ret;
+    if (outsideTcm) {
+        if (((sourceOffset | size) & CARD_DMA_PAGE_ALIGNMENT_MASK) == 0) {
+            valid = 1;
+        }
+    }
+    return valid;
 }
 
 void func_02010bf4(u8 *arg0) {
