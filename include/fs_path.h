@@ -87,6 +87,15 @@ enum FsDispatchConstants {
     FS_DISPATCH_ARCHIVE_TABLE = 0x20,
     FS_DISPATCH_PROCEDURE = 0x2c, FS_DISPATCH_MASK = 0x30
 };
+/* Overlay loader state is indexed as words; table pairs hold address and byte size. */
+enum FsOverlayLoaderState {
+    FS_OVERLAY_ROM_ARCHIVE = 0,
+    FS_OVERLAY_ARM9_TABLE_ADDRESS = 1, FS_OVERLAY_ARM9_TABLE_SIZE = 2,
+    FS_OVERLAY_ARM7_TABLE_ADDRESS = 3, FS_OVERLAY_ARM7_TABLE_SIZE = 4,
+    FS_OVERLAY_AUTH_KEY = 5, FS_OVERLAY_AUTH_KEY_SIZE = 6,
+    FS_OVERLAY_AUTH_KEY_BYTES = 64, FS_OVERLAY_ROM_NAME_BYTES = 3,
+    FS_OVERLAY_BOOT_MODE_MULTIBOOT = 2
+};
 /* Saved filename-table directory cursor, including the next file ID. */
 typedef struct FsDirectoryPosition {
     void *archive;
