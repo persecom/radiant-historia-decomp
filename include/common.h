@@ -3,11 +3,6 @@
 #ifndef COMMON_H
 #define COMMON_H
 
-/* Expandable-heap block headers use FR/UD signatures and packed allocation attributes. */
-/* Eight text slots share update and draw registrations in the numeric overlay. */
-/* Battle-grid icon nodes hold world X/Z and a one-based icon selector. */
-/* Scanline alarms store a callback, frame/scanline deadline and periodic/cancel flags. */
-/* Child 7 slides in, pauses for one second, then accelerates offscreen. */
 /* A pivot key supplies one unit matrix element and two signed components. */
 enum AnimationRotationKeyEncoding {
     ANIMATION_ROTATION_PIVOT_KEY = 0x8000,
@@ -18,6 +13,7 @@ enum AnimationRotationKeyEncoding {
     ANIMATION_ROTATION_NEGATE_FIRST = 64
 };
 
+/* Child 7 slides in, pauses for one second, then accelerates offscreen. */
 enum UiChildSlideLayout {
     UI_CHILD_SLIDE_LIST = 0x4c, UI_CHILD_SLIDE_PHASE = 0x8c,
     UI_CHILD_SLIDE_OFFSET = 0x90, UI_CHILD_SLIDE_CHILD = 7,
@@ -26,6 +22,7 @@ enum UiChildSlideLayout {
     UI_CHILD_SET_X = 0x10, UI_CHILD_SET_Y = 0x14
 };
 
+/* Scanline alarms store a callback, frame/scanline deadline and periodic/cancel flags. */
 enum VAlarmLayout {
     VALARM_ARGUMENT = 4, VALARM_FRAME = 0xc, VALARM_SCANLINE = 0x10,
     VALARM_PERIODIC = 0x1c, VALARM_CANCELLED = 0x24,
@@ -33,6 +30,7 @@ enum VAlarmLayout {
     VALARM_IRQ_MASK = 4, VALARM_PENDING = 0, VALARM_READY = 1, VALARM_LATE = 2
 };
 
+/* Battle-grid icon nodes hold world X/Z and a one-based icon selector. */
 enum BattleGridIconLayout {
     BATTLE_GRID_ICON_CELL_COUNT = 9,
     BATTLE_GRID_ICON_X = 4, BATTLE_GRID_ICON_Z = 12,
@@ -41,6 +39,7 @@ enum BattleGridIconLayout {
     BATTLE_GRID_ICON_HEIGHT = 0x24000
 };
 
+/* Eight text slots share update and draw registrations in the numeric overlay. */
 enum NumericOverlayLayout {
     NUMERIC_OVERLAY_SIZE = 0x304, NUMERIC_OVERLAY_SLOT_COUNT = 8,
     NUMERIC_OVERLAY_SLOT_STRIDE = 0x50,
@@ -49,6 +48,7 @@ enum NumericOverlayLayout {
     NUMERIC_OVERLAY_SCREEN = 0x302
 };
 
+/* Expandable-heap block headers use FR/UD signatures and packed allocation attributes. */
 enum ExpHeapBlockConstants {
     EXP_HEAP_BLOCK_HEADER_SIZE = 0x10,
     EXP_HEAP_MIN_FREE_REGION = 0x14,
