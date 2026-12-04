@@ -288,27 +288,28 @@ void func_0211cbcc(u32 *arg0, u8 *arg1) {
     }
 }
 
-void func_0211cc30(u8 *arg0, u8 *arg1) {
-    u8 *p;
-    if (arg1 == NULL) {
+/* Add an animation chain and its target mask to the matching render-object category. */
+void func_0211cc30(u8 *renderObject, u8 *animation) {
+    u8 *resource;
+    if (animation == NULL) {
         return;
     }
-    p = *(u8 **)(arg1 + 8);
-    if (p == NULL) {
+    resource = *(u8 **)(animation + NITRO_ANIMATION_RESOURCE);
+    if (resource == NULL) {
         return;
     }
-    switch (*p) {
-    case 0x4d:
-        func_0211cbcc((u32 *)(arg0 + 0x3c), arg1);
-        func_0211cb14((u8 **)(arg0 + 8), arg1);
+    switch (*resource) {
+    case NITRO_ANIMATION_MATERIAL:
+        func_0211cbcc((u32 *)(renderObject + NITRO_RENDER_MATERIAL_TARGETS), animation);
+        func_0211cb14((u8 **)(renderObject + NITRO_RENDER_MATERIAL_ANIMATIONS), animation);
         break;
-    case 0x4a:
-        func_0211cbcc((u32 *)(arg0 + 0x44), arg1);
-        func_0211cb14((u8 **)(arg0 + 0x10), arg1);
+    case NITRO_ANIMATION_JOINT:
+        func_0211cbcc((u32 *)(renderObject + NITRO_RENDER_JOINT_TARGETS), animation);
+        func_0211cb14((u8 **)(renderObject + NITRO_RENDER_JOINT_ANIMATIONS), animation);
         break;
-    case 0x56:
-        func_0211cbcc((u32 *)(arg0 + 0x4c), arg1);
-        func_0211cb14((u8 **)(arg0 + 0x18), arg1);
+    case NITRO_ANIMATION_VISIBILITY:
+        func_0211cbcc((u32 *)(renderObject + NITRO_RENDER_VISIBILITY_TARGETS), animation);
+        func_0211cb14((u8 **)(renderObject + NITRO_RENDER_VISIBILITY_ANIMATIONS), animation);
         break;
     }
 }
