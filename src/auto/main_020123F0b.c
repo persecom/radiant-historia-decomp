@@ -15,84 +15,51 @@ int func_02012348(const char *);
 
 #pragma pop
 
-int func_020124a8(const u8 *a, const u8 *b, s32 n)
+/* Compare at most count string bytes, skipping equal aligned words without NUL bytes. */
+int func_020124a8(const u8 *left, const u8 *right, s32 count)
 {
-  u32 aa;
-  u32 ba;
-  s32 i;
-  u32 mask;
-  if (n == 0)
-  {
-    goto done;
-  }
-  aa = ((u32) a) & 3;
-  ba = ((u32) b) & 3;
-  i = 0;
-  mask = 0x7f7f7f7f;
-  if ((aa ^ ba) != 0)
-  {
-    goto bytes;
-  }
-  if (aa == 0)
-  {
-    goto words;
-  }
-  while ((((u32)i + aa) < 4) && (i < n))
-  {
-    u8 x = a[i];
-    u8 y = b[i];
-    if ((x != y) || (x == 0))
-    {
-      return x - y;
+    u32 leftAlignment;
+    u32 rightAlignment;
+    s32 index;
+    u32 lowBitsMask;
+    if (count == 0) { goto done; }
+    leftAlignment = ((u32)left) & 3;
+    rightAlignment = ((u32)right) & 3;
+    index = 0;
+    lowBitsMask = 0x7f7f7f7f;
+    if ((leftAlignment ^ rightAlignment) != 0) { goto bytes; }
+    if (leftAlignment == 0) { goto words; }
+    while ((((u32)index + leftAlignment) < 4) && (index < count)) {
+        u8 leftByte = left[index];
+        u8 rightByte = right[index];
+        if ((leftByte != rightByte) || (leftByte == 0)) { return leftByte - rightByte; }
+        index++;
     }
-    i++;
-  }
-
-  words:
-  if (i > n - 4)
-  {
-    goto bytes;
-  }
-  do
-  {
-    u32 x = *((const u32 *) (a + i));
-    u32 y = *((const u32 *) (b + i));
-    u32 t;
-    u32 z;
-    if (x != y)
-    {
-      break;
-    }
-    t = (x & mask) + mask;
-    t |= x;
-    t |= mask;
-    z = ~t;
-    if (z != 0)
-    {
-      break;
-    }
-    i += 4;
-  }
-  while (i <= n - 4);
-  bytes:
-  if (i >= n)
-  {
-    goto done;
-  }
-
-  do
-  {
-    u8 x = a[i];
-    u8 y = b[i];
-    if ((x != y) || (x == 0))
-    {
-      return x - y;
-    }
-    i++;
-  }
-  while (i < n);
-  done:
-  return 0;
+words:
+    if (index > count - 4) { goto bytes; }
+    do {
+        u32 leftWord = *((const u32 *)(left + index));
+        u32 rightWord = *((const u32 *)(right + index));
+        u32 byteHighBits;
+        u32 zeroByteBits;
+        if (leftWord != rightWord) { break; }
+        byteHighBits = (leftWord & lowBitsMask) + lowBitsMask;
+        byteHighBits |= leftWord;
+        byteHighBits |= lowBitsMask;
+        zeroByteBits = ~byteHighBits;
+        if (zeroByteBits != 0) { break; }
+        index += 4;
+    } while (index <= count - 4);
+bytes:
+    if (index >= count) { goto done; }
+    do {
+        u8 leftByte = left[index];
+        u8 rightByte = right[index];
+        if ((leftByte != rightByte) || (leftByte == 0)) { return leftByte - rightByte; }
+        index++;
+    } while (index < count);
+done:
+    return 0;
 }
 
 void func_02012590(s32 arg0, const char *arg1, ...) {
