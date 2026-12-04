@@ -471,17 +471,18 @@ BOOL func_020443a8(void *position) {
     return FALSE;
 }
 
-void func_02044428(u16 arg0) {
-    u8 *r6 = *(u8 **)(*(u8 **)(data_021600a8 + 4) + 0x68);
-    func_02047820(arg0);
-    *(u32 *)(*(u8 **)(data_021600a8 + 4) + 0x10) = 3;
-    func_020522d4(r6, 0, 0);
+void func_02044428(u16 actorId) {
+    /* Stop field movement and suspend actor AI before entering a script. */
+    u8 *player = *(u8 **)(*(u8 **)(data_021600a8 + FIELD_SCRIPT_PLAYER_CONTEXT) + FIELD_ACTION_PLAYER_CONTROL);
+    func_02047820(actorId);
+    *(u32 *)(*(u8 **)(data_021600a8 + FIELD_SCRIPT_PLAYER_CONTEXT) + FIELD_ACTION_PLAYER_STATE) = FIELD_SCRIPT_PLAYER_STATE;
+    func_020522d4(player, 0, 0);
     func_020468b0(1);
     func_02052904(2);
     func_0205443c(1);
-    if (*(u8 **)(data_021600a8 + 4) != NULL && *(u8 **)(*(u8 **)(data_021600a8 + 4) + 0x68) != NULL) {
-        u8 *p = *(u8 **)(*(u8 **)(data_021600a8 + 4) + 0x68);
-        *(u32 *)(p + 0xac) &= ~0x44a;
+    if (*(u8 **)(data_021600a8 + FIELD_SCRIPT_PLAYER_CONTEXT) != NULL && *(u8 **)(*(u8 **)(data_021600a8 + FIELD_SCRIPT_PLAYER_CONTEXT) + FIELD_ACTION_PLAYER_CONTROL) != NULL) {
+        u8 *controlledActor = *(u8 **)(*(u8 **)(data_021600a8 + FIELD_SCRIPT_PLAYER_CONTEXT) + FIELD_ACTION_PLAYER_CONTROL);
+        *(u32 *)(controlledActor + FIELD_ACTION_CONTROL_FLAGS) &= ~FIELD_SCRIPT_PLAYER_CLEAR_FLAGS;
     }
 }
 
