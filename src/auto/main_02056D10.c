@@ -76,22 +76,23 @@ void func_02056d10(void) {
     func_02057764(0x3e8 - visible, *(s32 *)((u8 *)data_02160078 + FIELD_HUD_GOLD), 0xe2, 0x75, visible, 8, 0x120, visible, 0);
 }
 
+/* Destroy every field HUD number display and all of its digit sprites. */
 void func_02056f2c(void) {
-    u8 *node = *(u8 **)(data_021600ac + 0x8d0);
-    while (node != NULL) {
-        u8 *child = *(u8 **)(node + 0x14);
-        u8 *next = *(u8 **)(node + 0x24);
-        while (child != NULL) {
-            void *v = *(void **)(child + 4);
-            u8 *child_next = *(u8 **)(child + 0xc);
-            func_020f4f04(v);
-            linked_list_remove((void **)(node + 0x14), child);
-            if (child != NULL) func_0210c5dc(child);
-            child = child_next;
+    u8 *number = *(u8 **)(data_021600ac + FIELD_HUD_NUMBER_LIST);
+    while (number != NULL) {
+        u8 *digit = *(u8 **)(number + FIELD_HUD_NUMBER_DIGITS);
+        u8 *nextNumber = *(u8 **)(number + FIELD_HUD_NUMBER_NEXT);
+        while (digit != NULL) {
+            void *sprite = *(void **)(digit + FIELD_HUD_DIGIT_SPRITE);
+            u8 *nextDigit = *(u8 **)(digit + FIELD_HUD_DIGIT_NEXT);
+            func_020f4f04(sprite);
+            linked_list_remove((void **)(number + FIELD_HUD_NUMBER_DIGITS), digit);
+            if (digit != NULL) func_0210c5dc(digit);
+            digit = nextDigit;
         }
-        linked_list_remove((void **)(data_021600ac + 0x8d0), node);
-        if (node != NULL) func_0210c5dc(node);
-        node = next;
+        linked_list_remove((void **)(data_021600ac + FIELD_HUD_NUMBER_LIST), number);
+        if (number != NULL) func_0210c5dc(number);
+        number = nextNumber;
     }
 }
 
