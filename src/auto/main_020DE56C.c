@@ -1,6 +1,7 @@
 /* 14 functions from 0x020DE56C to 0x020DF56C (main), found by ds-decomp. */
 #include "common.h"
 #include "battle_search_ui.h"
+#include "battle_command.h"
 typedef BattleTargetOrder TargetOrder;
 extern const TargetOrder data_02144948,data_02144934,data_0214495c;
 extern s32 func_0202c658(void *);
@@ -461,26 +462,27 @@ void func_020df224(void *arg0, u8 *arg1) {
     }
 }
 
-void func_020df260(u8 *arg0, u8 *arg1) {
-    u8 v;
-    u8 *p;
-    func_020df224(arg0, arg1);
-    if (arg1[0] == 5) {
-        func_020220b0(arg1[1], 1);
+/* Apply the action's MP adjustment, refund item actions, and refill eligible actors' gauge. */
+void func_020df260(u8 *actor, u8 *action) {
+    u8 gaugeActionIndex;
+    u8 *unit;
+    func_020df224(actor, action);
+    if (action[0] == 5) {
+        func_020220b0(action[1], 1);
         return;
     }
-    v = (u8)((s8)(*(s8 *)(arg1 + 0x1a) - 2));
-    if (v > 1) {
+    gaugeActionIndex = (u8)((s8)(*(s8 *)(action + 0x1a) - 2));
+    if (gaugeActionIndex > 1) {
         return;
     }
-    p = *(u8 **)(arg0 + 0x118);
-    *(s16 *)(p + 0x5a) += 100;
-    p = *(u8 **)(arg0 + 0x118);
-    if (*(s16 *)(p + 0x5a) <= 100) {
+    unit = *(u8 **)(actor + BATTLE_COMMAND_ACTOR_DATA);
+    *(s16 *)(unit + BATTLE_COMMAND_ACTOR_GAUGE) += 100;
+    unit = *(u8 **)(actor + BATTLE_COMMAND_ACTOR_DATA);
+    if (*(s16 *)(unit + BATTLE_COMMAND_ACTOR_GAUGE) <= 100) {
         return;
     }
-    *(s16 *)(p + 0x5a) = 100;
-    func_020e2788((s16)(1U << *(u16 *)(arg0 + 0x90)));
+    *(s16 *)(unit + BATTLE_COMMAND_ACTOR_GAUGE) = 100;
+    func_020e2788((s16)(1U << *(u16 *)(actor + BATTLE_COMMAND_ACTOR_ID)));
 }
 
 /* Consume one item or a full battle gauge when the selected action requires it. */
