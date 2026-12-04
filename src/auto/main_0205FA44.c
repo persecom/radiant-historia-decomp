@@ -1,5 +1,6 @@
 /* 7 functions from 0x0205FA44 to 0x020607F4 (main), found by ds-decomp. */
 #include "common.h"
+#include "actor_motion.h"
 static inline s32 movement_speed(s32 state) {
  if(state==0x13ee) return 1200;
  return 2400;
@@ -452,30 +453,36 @@ void func_02060604(void)
   func_020d9090();
 }
 #pragma opt_propagation on
-void func_020606bc(u8 *arg0) {
- u8 *p=*(u8 **)(arg0+0x128);
- s32 pos[3]; s32 *src; s32 dir; s32 y;
- if(data_02160244[0x10d]==1) return;
- src=func_0202c5a0(arg0);
- pos[0]=src[0]; pos[1]=src[1]; pos[2]=src[2];
- if(*(s32 *)(p+0x24)==0x13ee) {*(s32 *)(arg0+0x78)=1200; func_020ddd5c(arg0);}
- else {*(s32 *)(arg0+0x78)=2400; func_020ddd5c(arg0);}
- dir=func_0202c5d8(arg0);
- if(dir==0) dir=1;
- y=(dir*8192)%65536;
- if(dir==0) func_020d2bf0(arg0,pos,0,0);
- else func_020d2bf0(arg0,pos,y,16);
- y=(func_020265cc(*(void **)(arg0+0x124))*88+32)<<12;
- pos[1]=y;
- if(*(s32 *)(arg0+4)!=y) {
- if(*(s32 *)(arg0+4)<y) {
- func_0206ea84(107,*(u16 *)(arg0+0x90),0);
- func_020265d4(*(void **)(arg0+0x124),(*(s32 *)(arg0+4)>>12)-32);
- } else {
- func_0206ea84(107,*(u16 *)(arg0+0x90),1);
- func_02026608(*(void **)(arg0+0x124));
- }
- }
- *(s32 *)(p+0x24)=0x13ed;
+/* Move an actor back toward its formation slot and adjust its vertical motion. */
+void func_020606bc(u8 *actor) {
+    u8 *commandState = *(u8 **)(actor + ACTOR_RESOURCE_128);
+    s32 formationPosition[3]; s32 *sourcePosition; s32 formationSlot; s32 headingOrHeight;
+    if (data_02160244[0x10d] == 1) return;
+    sourcePosition = func_0202c5a0(actor);
+    formationPosition[0] = sourcePosition[0]; formationPosition[1] = sourcePosition[1]; formationPosition[2] = sourcePosition[2];
+    if (*(s32 *)(commandState + ACTOR_COMMAND_STATE) == 0x13ee) {
+        *(s32 *)(actor + ACTOR_MOVE_SPEED) = ACTOR_RETURN_SPEED_SLOW;
+        func_020ddd5c(actor);
+    } else {
+        *(s32 *)(actor + ACTOR_MOVE_SPEED) = ACTOR_RETURN_SPEED_FAST;
+        func_020ddd5c(actor);
+    }
+    formationSlot = func_0202c5d8(actor);
+    if (formationSlot == 0) formationSlot = 1;
+    headingOrHeight = (formationSlot * ACTOR_FORMATION_ANGLE_STEP) % ACTOR_FORMATION_FULL_TURN;
+    if (formationSlot == 0) func_020d2bf0(actor, formationPosition, 0, 0);
+    else func_020d2bf0(actor, formationPosition, headingOrHeight, 16);
+    headingOrHeight = (func_020265cc(*(void **)(actor + ACTOR_RESOURCE_124)) * ACTOR_FORMATION_HEIGHT_STEP + ACTOR_FORMATION_BASE_HEIGHT) << 12;
+    formationPosition[1] = headingOrHeight;
+    if (*(s32 *)(actor + ACTOR_POSITION_Y) != headingOrHeight) {
+        if (*(s32 *)(actor + ACTOR_POSITION_Y) < headingOrHeight) {
+            func_0206ea84(ACTOR_FORMATION_RETURN_EFFECT, *(u16 *)(actor + ACTOR_INSTANCE_ID), 0);
+            func_020265d4(*(void **)(actor + ACTOR_RESOURCE_124), (*(s32 *)(actor + ACTOR_POSITION_Y) >> 12) - ACTOR_FORMATION_BASE_HEIGHT);
+        } else {
+            func_0206ea84(ACTOR_FORMATION_RETURN_EFFECT, *(u16 *)(actor + ACTOR_INSTANCE_ID), 1);
+            func_02026608(*(void **)(actor + ACTOR_RESOURCE_124));
+        }
+    }
+    *(s32 *)(commandState + ACTOR_COMMAND_STATE) = 0x13ed;
 }
 
