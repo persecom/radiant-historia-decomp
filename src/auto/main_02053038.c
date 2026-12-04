@@ -1,5 +1,7 @@
 /* 15 functions from 0x02052328 to 0x0205317C (main), found by ds-decomp. */
 #include "common.h"
+#include "actor_motion.h"
+#include "field_actor_ai.h"
 
 typedef struct {
     s32 x;
@@ -37,40 +39,41 @@ extern void func_02053d90(void *);
 extern void func_02053f6c(void *);
 extern void func_02053f94(void *);
 
-void func_02053038(void *arg0) {
-u8 *p=*(u8 **)((u8 *)arg0+0xd0);
-u16 type=*(u16 *)(p+0x26);
-if(type==0x16 || type==0xc9) return;
-if(func_02054330(arg0)) {
-if(*(u16 *)(p+0x26)>=20) { p[1]=3; return; }
+/* Update proximity-driven actor behavior, handling pursuit, retreat, and blocked movement. */
+void func_02053038(void *actor) {
+u8 *behavior=*(u8 **)((u8 *)actor+ACTOR_BEHAVIOR);
+u16 action=*(u16 *)(behavior+ACTOR_ROAM_ACTION);
+if(action==0x16 || action==0xc9) return;
+if(func_02054330(actor)) {
+if(*(u16 *)(behavior+ACTOR_ROAM_ACTION)>=20) { behavior[FIELD_AI_MODE]=3; return; }
 }
-if(!func_0205428c(arg0)) {
-p[1]=1;
-func_020477dc(arg0,2,1);
+if(!func_0205428c(actor)) {
+behavior[FIELD_AI_MODE]=1;
+func_020477dc(actor,2,1);
 return;
 }
-if(p[0xd]!=0) return;
-switch(*(u16 *)(p+0x26)%10) {
+if(behavior[FIELD_AI_PROXIMITY_LATCH]!=0) return;
+switch(*(u16 *)(behavior+ACTOR_ROAM_ACTION)%10) {
 case 1: break;
 case 2:
-if(func_02054800(arg0)==1) {
-*(u16 *)(p+4)=0;
-if(p[0x25]!=0x47 && p[0x25]!=0x51) {
-*(u16 *)(p+6)=0;
-p[1]=5;
-} else p[1]=3;
+if(func_02054800(actor)==1) {
+*(u16 *)(behavior+FIELD_AI_PHASE)=0;
+if(behavior[FIELD_AI_BEHAVIOR]!=0x47 && behavior[FIELD_AI_BEHAVIOR]!=0x51) {
+*(u16 *)(behavior+FIELD_AI_ACTION_LATCH)=0;
+behavior[FIELD_AI_MODE]=5;
+} else behavior[FIELD_AI_MODE]=3;
 }
 break;
-case 3: func_0205530c(arg0); break;
+case 3: func_0205530c(actor); break;
 case 4:
-if(func_02054a94(arg0)==1) {
-*(u16 *)(p+4)=0;
-if(p[0x25]!=0x47 && p[0x25]!=0x51) {
-*(u16 *)(p+6)=0;
-p[1]=5;
-} else p[1]=3;
+if(func_02054a94(actor)==1) {
+*(u16 *)(behavior+FIELD_AI_PHASE)=0;
+if(behavior[FIELD_AI_BEHAVIOR]!=0x47 && behavior[FIELD_AI_BEHAVIOR]!=0x51) {
+*(u16 *)(behavior+FIELD_AI_ACTION_LATCH)=0;
+behavior[FIELD_AI_MODE]=5;
+} else behavior[FIELD_AI_MODE]=3;
 }
 break;
-default:p[1]=1;break;
+default:behavior[FIELD_AI_MODE]=1;break;
 }
 }
