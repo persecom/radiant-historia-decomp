@@ -2347,6 +2347,9 @@ typedef struct {
 #define ANIMATION_TRACK_STEP_MASK 0xc0000000u
 #define ANIMATION_TRACK_STEP_2 0x40000000u
 #define ANIMATION_TRACK_LAST_FRAME_MASK 0x1fff0000u
+/* Scalar tracks select signed 16-bit rather than 32-bit samples with this bit. */
+#define ANIMATION_TRACK_S16_SAMPLES 0x20000000u
+#define ANIMATION_LOOP_INTERPOLATION 2
 
 
 typedef struct Unk_020895a0 {
