@@ -352,7 +352,7 @@ updateEffects:
     if (*(u16 *)(func_020becfc() + FIELD_CAMERA_EFFECT_FLAGS) & 2) goto effectsActive;
     if (*(u16 *)(func_020becfc() + FIELD_CAMERA_EFFECT_FLAGS) & 4) goto effectsActive;
     func_020bed54(1, 1);
-    *(u16 *)(camera + FIELD_CAMERA_EFFECT_PHASE) = 0;
+    *(u16 *)(camera + CAMERA_INTRO_TIMER_OFFSET) = 0;
     *(u32 *)(data_021600ac + 0x10) = 0xc;
     func_020468e0(0);
     return 0;
