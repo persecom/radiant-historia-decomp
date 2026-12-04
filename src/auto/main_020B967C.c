@@ -140,23 +140,24 @@ void func_020b9af0(void) {
 
 void func_020ba63c(s32);
 void func_020b9f6c(void);
+/* Prepare the item list and its controls for their slide-in animation. */
 void func_020b9b78(void) {
-u8 *p=data_021601ec;
-Unk_020b9b78_5 a=data_02143930;
-u16 i;
-u8 *obj;
-for(i=0;i<5;i++) func_020c738c(ui_child_list_get(*(void **)(p+0x4c),a.data[i]),0,1);
-{
-Unk_020b9b78_2 b=data_02143900;
-for(i=0;i<2;i++) func_020c738c(ui_child_list_get(*(void **)(p+0x48),b.data[i]),0,1);
-}
-func_020ba63c(1);
-obj=ui_child_list_get(*(void **)(p+0x4c),2);
-obj[0x73]=1;
-func_02111ff0(obj);
-*(s32 *)(p+0x94)=0x5a000;
-p[0x98]=1;
-func_020b9f6c();
+    u8 *menu = data_021601ec;
+    Unk_020b9b78_5 primaryChildIds = data_02143930;
+    u16 i;
+    u8 *list;
+    for (i = 0; i < 5; i++) func_020c738c(ui_child_list_get(*(void **)(menu + ITEM_MENU_CHILDREN), primaryChildIds.data[i]), 0, 1);
+    {
+        Unk_020b9b78_2 secondaryChildIds = data_02143900;
+        for (i = 0; i < 2; i++) func_020c738c(ui_child_list_get(*(void **)(menu + ITEM_MENU_PANEL_CHILDREN), secondaryChildIds.data[i]), 0, 1);
+    }
+    func_020ba63c(1);
+    list = ui_child_list_get(*(void **)(menu + ITEM_MENU_CHILDREN), 2);
+    list[0x73] = 1;
+    func_02111ff0(list);
+    *(s32 *)(menu + 0x94) = 0x5a000;
+    menu[0x98] = 1;
+    func_020b9f6c();
 }
 
 /* Handle the item-use confirmation choices, cancellation, and selection feedback. */
