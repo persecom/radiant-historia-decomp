@@ -1,5 +1,6 @@
 /* 9 functions from 0x02022A48 to 0x0202318C (main), found by ds-decomp. */
 #include "common.h"
+#include "battle_art_level.h"
 
 extern void *data_02155c3c;
 extern void *func_0210c594(s32, void *);
@@ -200,44 +201,45 @@ extern void *func_021092d8(char *);
 extern s32 func_02092ab0(void *, u16);
 extern s32 func_02092994(void *, s32);
 extern void func_021093b0(void *);
-s32 func_02022fb0(u8 *arg0) {
-    char buf[0x20];
-    void *r6;
-    u16 r7;
-    u16 r8;
-    s32 r9;
-    u16 r10;
+/* Load the matching art ID and level's five parameters from _ArtsLevel.csv. */
+s32 func_02022fb0(u8 *artLevel) {
+    char path[BATTLE_ART_LEVEL_PATH_CAPACITY];
+    void *csv;
+    u16 requestedLevel;
+    u16 rowLevel;
+    s32 searching;
+    u16 artId;
 
-    r10 = *(u16 *)(arg0 + 0);
-    r7 = *(u16 *)(arg0 + 2);
-    func_02005e80(buf, data_02145ff0);
-    r6 = func_021092d8(buf);
-    r9 = 1;
+    artId = *(u16 *)(artLevel + BATTLE_ART_LEVEL_ART_ID);
+    requestedLevel = *(u16 *)(artLevel + BATTLE_ART_LEVEL_LEVEL);
+    func_02005e80(path, data_02145ff0);
+    csv = func_021092d8(path);
+    searching = 1;
     do {
-        r8 = 0;
-        if (func_02092ab0(r6, r10) != -1) {
-            r8 = (u16)func_02092994(r6, 0);
-            if (r7 == r8) {
-                r9 = 0;
+        rowLevel = 0;
+        if (func_02092ab0(csv, artId) != -1) {
+            rowLevel = (u16)func_02092994(csv, 0);
+            if (requestedLevel == rowLevel) {
+                searching = 0;
             }
         } else {
-            r9 = 0;
+            searching = 0;
         }
-    } while (r9 != 0);
+    } while (searching != 0);
 
-    if (r8 != 0) {
-        *(u16 *)(arg0 + 6) = (u16)func_02092994(r6, 0);
-        *(u16 *)(arg0 + 8) = (u16)func_02092994(r6, 0);
-        *(u16 *)(arg0 + 10) = (u16)func_02092994(r6, 0);
-        *(u16 *)(arg0 + 0x10) = (u16)func_02092994(r6, 0);
-        *(s32 *)(arg0 + 0x14) = func_02092994(r6, 0);
-        if (r6 != NULL) {
-            func_021093b0(r6);
+    if (rowLevel != 0) {
+        *(u16 *)(artLevel + 6) = (u16)func_02092994(csv, 0);
+        *(u16 *)(artLevel + 8) = (u16)func_02092994(csv, 0);
+        *(u16 *)(artLevel + 10) = (u16)func_02092994(csv, 0);
+        *(u16 *)(artLevel + 0x10) = (u16)func_02092994(csv, 0);
+        *(s32 *)(artLevel + 0x14) = func_02092994(csv, 0);
+        if (csv != NULL) {
+            func_021093b0(csv);
         }
         return 1;
     }
-    if (r6 != NULL) {
-        func_021093b0(r6);
+    if (csv != NULL) {
+        func_021093b0(csv);
     }
     return 0;
 }
