@@ -3,6 +3,14 @@
 #ifndef COMMON_H
 #define COMMON_H
 /* Geometry matrix commands and GXSTAT stack control. */
+/* TimeMove page owns a list of transient nodes and three message files. */
+enum TimeMoveCleanupLayout {
+    TIMEMOVE_TRANSIENT_LIST = 0x1d4,
+    TIMEMOVE_MENU_STATE = 0x3f,
+    TIMEMOVE_MENU_CLOSED = 7,
+    TIMEMOVE_MESSAGE_FILES = 0x64,
+    TIMEMOVE_MESSAGE_FILE_COUNT = 3
+};
 enum G3MatrixRegisters {
     G3_MATRIX_MODE_REGISTER = 0x04000440,
     G3_MATRIX_POP_REGISTER = 0x04000448,
