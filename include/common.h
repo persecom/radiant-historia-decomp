@@ -1859,6 +1859,12 @@ enum PartyDisplayLayout {
 /* Nitro compressed resources store an 8-bit format and a 24-bit decoded size. */
 typedef struct NitroCompressionHeader { u32 type : 8; u32 size : 24; } NitroCompressionHeader;
 enum ResourcePathConstants { RESOURCE_PATH_CAPACITY = 32 };
+/* Integer range updates use an exclusive upper bound. */
+enum RangeBoundaryMode {
+    RANGE_BOUNDARY_CLAMP = 0,
+    RANGE_BOUNDARY_WRAP_TO_END = 1,
+    RANGE_BOUNDARY_WRAP_REMAINDER = 2
+};
 
 /* Partial RNA playback state used while preparing planar PCM output. */
 typedef struct RnaPlaybackState {
