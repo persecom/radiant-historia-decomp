@@ -275,29 +275,30 @@ void func_0203c1f0(u8 *arg0, s32 arg1) {
 }
 
 #pragma opt_propagation off
+/* Poll enabled entries and select the responding entry with the highest priority. */
 void func_0203c20c(void) {
- u8 *p=data_02162880;
- register s32 count=0;
- u8 *best;
- s32 i;
- u8 *elem;
- s32 n;
- p[0x2c]=0;
- *(void **)(p+0x38)=NULL;
- if(p[0x2d]!=0) return;
- n=*(u16 *)(p+0x3c);
- best=NULL;
- i=0;
- if(n>0) do {
- elem=((u8 **)(*(void **)(p+0x34)))[i];
- if(elem[0xb]==0 && *(void **)(elem+0x10)!=NULL) {
- if(((s32 (*)(u8 *))(*(void **)(elem+0x10)))(elem)!=0) {
- ++count;
- if(best==NULL || *(s16 *)(best+4)<*(s16 *)(elem+4)) best=elem;
- }
- }
- } while(++i<n);
- if(count) {p[0x2c]=1; *(void **)(p+0x38)=best;}
+    u8 *selection = data_02162880;
+    register s32 responseCount = 0;
+    u8 *bestEntry;
+    s32 entryIndex;
+    u8 *entry;
+    s32 entryCount;
+    selection[CALLBACK_SELECTION_FOUND] = 0;
+    *(void **)(selection + CALLBACK_SELECTION_BEST) = NULL;
+    if (selection[CALLBACK_SELECTION_DISABLED] != 0) return;
+    entryCount = *(u16 *)(selection + CALLBACK_SELECTION_COUNT);
+    bestEntry = NULL;
+    entryIndex = 0;
+    if (entryCount > 0) do {
+        entry = ((u8 **)(*(void **)(selection + CALLBACK_SELECTION_ENTRIES)))[entryIndex];
+        if (entry[CALLBACK_ENTRY_DISABLED] == 0 && *(void **)(entry + CALLBACK_ENTRY_POLL) != NULL) {
+            if (((s32 (*)(u8 *))(*(void **)(entry + CALLBACK_ENTRY_POLL)))(entry) != 0) {
+                ++responseCount;
+                if (bestEntry == NULL || *(s16 *)(bestEntry + CALLBACK_ENTRY_PRIORITY) < *(s16 *)(entry + CALLBACK_ENTRY_PRIORITY)) bestEntry = entry;
+            }
+        }
+    } while (++entryIndex < entryCount);
+    if (responseCount) { selection[CALLBACK_SELECTION_FOUND] = 1; *(void **)(selection + CALLBACK_SELECTION_BEST) = bestEntry; }
 }
 #pragma opt_propagation on
 /* Enter battle command selection and configure the active actor's command display. */
