@@ -2334,7 +2334,9 @@ enum CreditsTextureLayout {
 /* Field UI state begins with eight scheduler nodes, each callback followed by its priority. */
 enum FieldUiInitializationLayout {
     FIELD_UI_STATE_SIZE = 0x4a1c,
-    FIELD_UI_MAIN_TASK_PRIORITY = 0x3f3,
+    UI_SPRITE_SELECTION_TASK_PRIORITY = 0x3f3,
+ UI_SPRITE_UPDATE_TASK_PRIORITY = 0x3e9,
+ FIELD_UI_MAIN_TASK_PRIORITY = 0x3f3,
     FIELD_UI_INPUT_TASK_PRIORITY = 0x3ec,
     FIELD_UI_RENDER_TASK_PRIORITY = 0x3f8,
     FIELD_UI_OVERLAY_TASK_PRIORITY = 0x3e8,
