@@ -749,17 +749,18 @@ u32 func_02133ee0(u8 *request) {
     return ((u32)bytesRead + *(u32 *)(request + NATIVE_FILE_BLOCK_BYTES) - 1) / *(u32 *)(request + NATIVE_FILE_BLOCK_BYTES);
 }
 
-void func_02133f78(u8 *arg0) {
-    s32 cond = data_02174f9c[0x1cc] == 0 ? (*(u32 *)(*(void **)(arg0 + 0x4c) + 0xc) & 1) != 0 : 0;
-    if (cond != 0) {
+/* Complete a finished native read and advance the file's logical block position. */
+void func_02133f78(u8 *request) {
+    s32 readBusy = data_02174f9c[NATIVE_FILE_SYNC_READ_WORD] == 0 ? (*(u32 *)(*(void **)(request + NATIVE_FILE_HANDLE) + NATIVE_FILE_HANDLE_FLAGS) & NATIVE_FILE_HANDLE_BUSY) != 0 : 0;
+    if (readBusy != 0) {
         return;
     }
     func_0213807c();
-    *(u32 *)(arg0 + 0x50) = 0;
-    *(u8 *)(arg0 + 1) = 1;
-    *(u32 *)(arg0 + 0x64) += _s32_div_f(*(s32 *)(arg0 + 0x74), *(s32 *)(arg0 + 0x58));
-    *(u32 *)(arg0 + 0x68) = *(u32 *)(arg0 + 0x74);
-    *(u32 *)(arg0 + 0x6c) = 0;
+    *(u32 *)(request + NATIVE_FILE_READ_STATE) = NATIVE_FILE_READ_IDLE;
+    *(u8 *)(request + NATIVE_FILE_COMPLETION_FLAG) = NATIVE_FILE_COMPLETED;
+    *(u32 *)(request + NATIVE_FILE_BLOCK_POSITION) += _s32_div_f(*(s32 *)(request + NATIVE_FILE_READ_BYTES), *(s32 *)(request + NATIVE_FILE_BLOCK_BYTES));
+    *(u32 *)(request + NATIVE_FILE_COMPLETED_BYTES) = *(u32 *)(request + NATIVE_FILE_READ_BYTES);
+    *(u32 *)(request + NATIVE_FILE_PENDING_BYTES) = 0;
     func_0213808c();
 }
 
