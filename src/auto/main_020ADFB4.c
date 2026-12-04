@@ -87,18 +87,28 @@ u8 func_020ae05c(u32 value, u32 decimalPlace) {
     return value % 10;
 }
 
-void func_020ae0f0(u32 arg0, s16 arg1, s32 arg2, s16 arg3, s16 arg4, s16 arg5)
+/* Draw up to nine decimal digits right to left, omitting leading blanks. */
+void func_020ae0f0(u32 value, s16 z, s32 x, s16 y, s16 digitWidth, s16 digitHeight)
 {
-  int new_var2;
-  u8 i;
-  int new_var;
-  u8 d;
-  for (i = 1; i < 10; i++)
-  {
-    d = func_020ae05c(arg0, i);
- do { if (d == 10) { break; } new_var2 = 1; if (i != new_var2) { arg2 -= arg4; } new_var = arg4 * d; func_020ae004(arg1, new_var, 0, arg4, arg5, arg2, arg3, arg4, arg5); } while (0);
-  }
-
+    int unitsPlace;
+    u8 decimalPlace;
+    int textureX;
+    u8 digit;
+    for (decimalPlace = 1; decimalPlace < 10; decimalPlace++)
+    {
+        digit = func_020ae05c(value, decimalPlace);
+        do {
+            if (digit == SHOP_NUMBER_BLANK_DIGIT) {
+                break;
+            }
+            unitsPlace = 1;
+            if (decimalPlace != unitsPlace) {
+                x -= digitWidth;
+            }
+            textureX = digitWidth * digit;
+            func_020ae004(z, textureX, 0, digitWidth, digitHeight, x, y, digitWidth, digitHeight);
+        } while (0);
+    }
 }
 
 void func_020ae180(u8 *shop) {
