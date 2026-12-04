@@ -349,21 +349,22 @@ void func_020951e8(u8 *arg0) {
     }
 }
 
-void *func_02095228(u32 arg0, u16 arg1, u32 arg2) {
+/* Insert an actor row at the requested index, shifting existing row indices upward. */
+void *func_02095228(u32 spriteGroup, u16 rowIndex, u32 turnEntry) {
     u8 *cur = (u8 *)func_02095198();
-    u8 *node = (u8 *)func_0210c594(0x1c, data_02155c3c);
+    u8 *node = (u8 *)func_0210c594(ACTOR_ROW_NODE_SIZE, data_02155c3c);
     while (cur != NULL) {
-        if (*(u16 *)(cur + 0x10) >= arg1) {
-            *(u16 *)(cur + 0x10) += 1;
+        if (*(u16 *)(cur + ACTOR_ROW_NODE_INDEX) >= rowIndex) {
+            *(u16 *)(cur + ACTOR_ROW_NODE_INDEX) += 1;
         }
-        cur = *(u8 **)(cur + 4);
+        cur = *(u8 **)(cur + ACTOR_ROW_NODE_NEXT);
     }
-    *(u32 *)(node + 8) = arg0;
-    *(u16 *)(node + 0x10) = arg1;
-    *(u8 *)(node + 0x14) = 0;
-    *(u32 *)(node + 0xc) = arg2;
-    *(u8 *)(node + 0x15) = 0;
-    func_021167f0(data_02160110 + 0x9c, node);
+    *(u32 *)(node + ACTOR_ROW_NODE_SPRITE_GROUP) = spriteGroup;
+    *(u16 *)(node + ACTOR_ROW_NODE_INDEX) = rowIndex;
+    *(u8 *)(node + ACTOR_ROW_NODE_STATE) = 0;
+    *(u32 *)(node + ACTOR_ROW_NODE_TURN_ENTRY) = turnEntry;
+    *(u8 *)(node + ACTOR_ROW_NODE_SECONDARY_STATE) = 0;
+    func_021167f0(data_02160110 + ACTOR_ROW_NODE_LIST, node);
     return node;
 }
 
