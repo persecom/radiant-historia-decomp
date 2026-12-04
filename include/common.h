@@ -6,6 +6,13 @@
 /* Fixed scratch size used when extracting decimal digits from an AI script token. */
 enum { BATTLE_BRAIN_TOKEN_BUFFER_SIZE = 32 };
 
+/* Battle HUD fade records supply polygon alpha, color selection, and depth. */
+enum BattleHudFadeLayout {
+    BATTLE_HUD_FADE_FIRST = 0, BATTLE_HUD_FADE_SECOND = 1,
+    BATTLE_HUD_FADE_COLOR = 0, BATTLE_HUD_FADE_ALPHA = 1,
+    BATTLE_HUD_FADE_DEPTH = 2
+};
+
 /* Nine hardware VRAM banks participate in the OS bank ownership bitmap. */
 enum { OS_VRAM_BANK_MASK = 0x1ff, OS_BITMAP_HIGHEST_BIT = 31 };
 
