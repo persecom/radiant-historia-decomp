@@ -1014,6 +1014,17 @@ enum MaterialAnimationBindingLayout {
     MODEL_MATERIAL_DICT = 4, TEXTURE_PATTERN_ANIM_DICT = 0xc
 };
 
+/* Shared UI texture upload state stores source buffers, VRAM keys and draw parameters. */
+enum UiTextureUploadLayout {
+    UI_UPLOAD_TEXELS = 0, UI_UPLOAD_TEXEL_BYTES = 4,
+    UI_UPLOAD_PALETTE = 8, UI_UPLOAD_PALETTE_BYTES = 0xc,
+    UI_UPLOAD_TEXTURE_KEY = 0x10, UI_UPLOAD_PALETTE_KEY = 0x14,
+    UI_UPLOAD_TEXTURE_PARAM = 0x18, UI_UPLOAD_PALETTE_PARAM = 0x1c,
+    UI_UPLOAD_PALETTE_SELECTION = 0x20,
+    UI_UPLOAD_TEXTURE_FORMAT = 0x68400000,
+    UI_UPLOAD_KEY_ADDRESS_MASK = 0x1fffffff
+};
+
 /* Nitro resource dictionaries use 16-byte names and four-byte Patricia nodes. */
 enum ResourceDictionaryLayout {
     RESOURCE_DICT_COUNT = 1, RESOURCE_DICT_ENTRY_OFFSET = 6,
