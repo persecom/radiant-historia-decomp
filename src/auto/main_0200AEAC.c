@@ -24,36 +24,37 @@ extern s8 data_0215ed78[0x100];
 extern s32 func_02012348(const char *);
 s32 func_0200b77c(const char *str, s32 pos);
 
-void func_0200aeac(u8 *arg0) {
-    u8 *r4;
-    u8 *cur;
-    s32 r6;
-    u8 *next;
-    cur = arg0;
-    r4 = *(u8 **)(cur + 8);
-    if (cur == NULL) {
+/* Dispatch queued archive requests until an asynchronous or synchronous request takes over. */
+void func_0200aeac(u8 *request) {
+    u8 *archive;
+    u8 *currentRequest;
+    s32 activateArchive;
+    u8 *noRequest;
+    currentRequest = request;
+    archive = *(u8 **)(currentRequest + FS_FILE_ARCHIVE_OFFSET);
+    if (currentRequest == NULL) {
         return;
     }
-    next = NULL;
-    r6 = 1;
+    noRequest = NULL;
+    activateArchive = 1;
     for (;;) {
-        u32 r8 = func_02008128();
-        u32 t = *(u32 *)(cur + 0xc);
-        t |= 0x40;
-        *(u32 *)(cur + 0xc) = t;
-        if (t & 4) {
-            func_02006560(cur + 0x18);
-            cur = next;
+        u32 interruptState = func_02008128();
+        u32 flags = *(u32 *)(currentRequest + FS_FILE_FLAGS_OFFSET);
+        flags |= FS_FILE_OPERATING;
+        *(u32 *)(currentRequest + FS_FILE_FLAGS_OFFSET) = flags;
+        if (flags & FS_FILE_SYNC) {
+            func_02006560(currentRequest + FS_FILE_WAIT_QUEUE_OFFSET);
+            currentRequest = noRequest;
         }
-        func_0200813c(r8);
-        if (cur == NULL) {
+        func_0200813c(interruptState);
+        if (currentRequest == NULL) {
             return;
         }
-        if (func_0200a980(cur, (*(u32 *)(cur + 0xc) >> 8) & 0xff) == 0x100) {
+        if (func_0200a980(currentRequest, (*(u32 *)(currentRequest + FS_FILE_FLAGS_OFFSET) >> FS_FILE_COMMAND_SHIFT) & FS_FILE_COMMAND_MASK) == FS_RESULT_ASYNC) {
             return;
         }
-        cur = (u8 *)func_0200ad00(r4, r6);
-        if (cur == NULL) {
+        currentRequest = (u8 *)func_0200ad00(archive, activateArchive);
+        if (currentRequest == NULL) {
             return;
         }
     }
