@@ -148,20 +148,23 @@ void func_020c99e4(u8 *arg0, void *arg1) {
 
 extern u32 data_02155c3c;
 extern void *func_0210c594(u32, u32);
-void func_020c9a04(u8 *p,u16 count) {
-void **tmp=func_0210c594(count*4,data_02155c3c);
-u16 i;
-for(i=0;i<*(u16 *)(p+4);i++) {
-if(i>=count)break;
-tmp[i]=(*(void ***)p)[i];
-}
-for(;i<count;i++) tmp[i]=NULL;
-for(i=count;i<*(u16 *)(p+4);i++) func_020c99e4(p,(*(void ***)p)[i]);
-func_020c994c(p);
-*(u16 *)(p+4)=count;
-*(void ***)p=func_0210c594(count*4,data_02155c3c);
-for(i=0;i<count;i++) (*(void ***)p)[i]=tmp[i];
-if(tmp)func_0210c5dc(tmp);
+void func_020c9a04(u8 *childList, u16 newCount) {
+    /* Resize the child slots, preserving retained children and destroying removed ones. */
+    void **savedChildren = func_0210c594(newCount * 4, data_02155c3c);
+    u16 childIndex;
+    for (childIndex = 0; childIndex < *(u16 *)(childList + 4); childIndex++) {
+        if (childIndex >= newCount) break;
+        savedChildren[childIndex] = (*(void ***)childList)[childIndex];
+    }
+    for (; childIndex < newCount; childIndex++) savedChildren[childIndex] = NULL;
+    for (childIndex = newCount; childIndex < *(u16 *)(childList + 4); childIndex++)
+        func_020c99e4(childList, (*(void ***)childList)[childIndex]);
+    func_020c994c(childList);
+    *(u16 *)(childList + 4) = newCount;
+    *(void ***)childList = func_0210c594(newCount * 4, data_02155c3c);
+    for (childIndex = 0; childIndex < newCount; childIndex++)
+        (*(void ***)childList)[childIndex] = savedChildren[childIndex];
+    if (savedChildren) func_0210c5dc(savedChildren);
 }
 
 extern u8 *func_020c641c(s32);
