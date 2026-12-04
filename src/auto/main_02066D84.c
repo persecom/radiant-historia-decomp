@@ -28,26 +28,30 @@ extern void func_0206ed38(void);
 extern void func_02067744(void);
 s32 func_0210c2f4(void *,void *);
 s32 func_02002404(s32,s32);
+/* Advance the view toward its target and project its position to screen coordinates. */
 void func_02066d84(void) {
-u8 *p=data_021600e0[1];
-switch(p[0xe0]) { case 3: case 4:
-*(s32 *)(p+0xfc)=*(s32 *)(p+0x16c);
-*(s32 *)(p+0x100)=*(s32 *)(p+0x174);
-if(func_0210c2f4(p+0x16c,p+0x160)>3) {
-s32 a=func_02002404(*(s32 *)(p+0x160)-*(s32 *)(p+0x16c),*(s32 *)(p+0x168)-*(s32 *)(p+0x174));
-a=(a%65536)>>4;
-s32 x=gSinCosTable[a*2], y=gSinCosTable[a*2+1];
-*(s32 *)(p+0x16c)+=(x*3)>>12;
-*(s32 *)(p+0x174)+=(y*3)>>12;
-} else {
-*(UnkVec66 *)(p+0x16c)=*(UnkVec66 *)(p+0x160);
-(*(void (**)(void))(p+0x178))();
-}
-break; default:
-*(UnkVec66 *)(p+0xfc)=*(UnkVec66 *)(p+0x50);
-}
-*(s32 *)(p+0x44)=(*(s32 *)(p+0xfc) * *(s32 *)(p+0x6c))/4096+160;
-*(s32 *)(p+0x48)=(*(s32 *)(p+0x100) * *(s32 *)(p+0x6c))/4096+88;
+    u8 *screen = data_021600e0[1];
+    switch (screen[SCREEN_VIEW_MODE]) {
+    case SCREEN_VIEW_MOVING_MODE_3:
+    case SCREEN_VIEW_MOVING_MODE_4:
+        *(s32 *)(screen + SCREEN_VIEW_POSITION) = *(s32 *)(screen + SCREEN_VIEW_MOTION_POSITION);
+        *(s32 *)(screen + SCREEN_VIEW_POSITION + 4) = *(s32 *)(screen + SCREEN_VIEW_MOTION_POSITION + 8);
+        if (func_0210c2f4(screen + SCREEN_VIEW_MOTION_POSITION, screen + SCREEN_VIEW_TARGET) > SCREEN_VIEW_STEP) {
+            s32 angleIndex = func_02002404(*(s32 *)(screen + SCREEN_VIEW_TARGET) - *(s32 *)(screen + SCREEN_VIEW_MOTION_POSITION), *(s32 *)(screen + SCREEN_VIEW_TARGET + 8) - *(s32 *)(screen + SCREEN_VIEW_MOTION_POSITION + 8));
+            angleIndex = (angleIndex % 65536) >> 4;
+            s32 sinAngle = gSinCosTable[angleIndex * 2], cosAngle = gSinCosTable[angleIndex * 2 + 1];
+            *(s32 *)(screen + SCREEN_VIEW_MOTION_POSITION) += (sinAngle * SCREEN_VIEW_STEP) >> 12;
+            *(s32 *)(screen + SCREEN_VIEW_MOTION_POSITION + 8) += (cosAngle * SCREEN_VIEW_STEP) >> 12;
+        } else {
+            *(UnkVec66 *)(screen + SCREEN_VIEW_MOTION_POSITION) = *(UnkVec66 *)(screen + SCREEN_VIEW_TARGET);
+            (*(void (**)(void))(screen + SCREEN_VIEW_ARRIVAL_CALLBACK))();
+        }
+        break;
+    default:
+        *(UnkVec66 *)(screen + SCREEN_VIEW_POSITION) = *(UnkVec66 *)(screen + SCREEN_VIEW_DEFAULT_POSITION);
+    }
+    *(s32 *)(screen + SCREEN_VIEW_SCREEN_X) = (*(s32 *)(screen + SCREEN_VIEW_POSITION) * *(s32 *)(screen + SCREEN_VIEW_SCALE)) / 4096 + SCREEN_VIEW_CENTER_X;
+    *(s32 *)(screen + SCREEN_VIEW_SCREEN_Y) = (*(s32 *)(screen + SCREEN_VIEW_POSITION + 4) * *(s32 *)(screen + SCREEN_VIEW_SCALE)) / 4096 + SCREEN_VIEW_CENTER_Y;
 }
 
 void func_02066eac(s32 arg0) {
