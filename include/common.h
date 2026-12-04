@@ -1958,6 +1958,13 @@ enum CharacterGrowthLayout {
     CHARACTER_GROWTH_SKILL_CAPACITY = 30,
     CHARACTER_GROWTH_SPECIAL_CAPACITY = 15
 };
+/* Touch selection state keeps a repeat countdown at byte 0x47. */
+enum UiTouchRepeatConstants {
+    UI_TOUCH_REPEAT_COUNTDOWN = 0x47,
+    UI_TOUCH_REPEAT_DELAY = 12,
+    UI_TOUCH_ACTIVE_FLAG = 0x10,
+    UI_TOUCH_SELECTION_FLAG = 2
+};
 enum FSCommandDispatchConstants {
     FS_COMMAND_COUNT = 35,
     FS_RESULT_SUCCESS = 0, FS_RESULT_BUSY = 2,
