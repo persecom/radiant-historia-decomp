@@ -118,5 +118,11 @@ typedef struct FieldContactManager {
     FieldContactActor *player;
 } FieldContactManager;
 enum { FIELD_CONTACT_HEIGHT_TOLERANCE = 0x10000 };
+enum ActorRiseConstant {
+    ACTOR_RISE_STOP_DISTANCE = 20,
+    ACTOR_RISE_DECELERATION = 0x840,
+    ACTOR_RISE_MIN_SPEED = 0x600,
+    ACTOR_MOVEMENT_COMPLETE_AXES = 2
+};
 #endif
 
