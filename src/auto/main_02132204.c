@@ -1,5 +1,6 @@
 /* 57 functions from 0x02132204 to 0x02133134 (main), found by ds-decomp. */
 #include "common.h"
+#include "audio_synthesis.h"
 extern char data_0215b6d8[],data_0215b6f8[],data_0215b718[],data_0215b73c[],data_0215b75c[],data_0215b774[];
 extern void func_02133134(void *,void *,const char *);
 extern void *func_021330e8(void);
@@ -56,37 +57,38 @@ extern void func_020159f8(s32, s32, s32);
 
 extern void func_0212f738(void);
 extern u32 data_021749ac[4];
-void func_02132204(s16 *arg0, s16 *arg1, s16 *arg2) {
-    s32 hi = 0x7fff;
-    s32 lo = -0x8000;
-    s32 n = 0x20;
+/* Window the final wrapped synthesis phase into 32 saturated PCM16 samples. */
+void func_02132204(s16 *samples, s16 *windowCoefficients, s16 *pcmOutput) {
+    s32 maximumSample = AUDIO_PCM16_MAX;
+    s32 minimumSample = AUDIO_PCM16_MIN;
+    s32 samplesRemaining = AUDIO_SYNTHESIS_SAMPLES;
     do {
-        s16 *s = arg0;
-        s32 acc = 0;
-        acc += *arg1++ * *arg0++;
-        acc += *arg1++ * s[-0x3a0];
-        acc += *arg1++ * s[-0x380];
-        acc += *arg1++ * s[-0x320];
-        acc += *arg1++ * s[-0x300];
-        acc += *arg1++ * s[-0x2a0];
-        acc += *arg1++ * s[-0x280];
-        acc += *arg1++ * s[-0x220];
-        acc += *arg1++ * s[-0x200];
-        acc += *arg1++ * s[-0x1a0];
-        acc += *arg1++ * s[-0x180];
-        acc += *arg1++ * s[-0x120];
-        acc += *arg1++ * s[-0x100];
-        acc += *arg1++ * s[-0xa0];
-        acc += *arg1++ * s[-0x80];
-        acc += *arg1++ * s[-0x20];
-        if (acc > 0x3fff800) {
-            *arg2++ = hi;
-        } else if (acc < (s32)0xfc000000) {
-            *arg2++ = lo;
+        s16 *sampleBase = samples;
+        s32 windowSum = 0;
+        windowSum += *windowCoefficients++ * *samples++;
+        windowSum += *windowCoefficients++ * sampleBase[-0x3a0];
+        windowSum += *windowCoefficients++ * sampleBase[-0x380];
+        windowSum += *windowCoefficients++ * sampleBase[-0x320];
+        windowSum += *windowCoefficients++ * sampleBase[-0x300];
+        windowSum += *windowCoefficients++ * sampleBase[-0x2a0];
+        windowSum += *windowCoefficients++ * sampleBase[-0x280];
+        windowSum += *windowCoefficients++ * sampleBase[-0x220];
+        windowSum += *windowCoefficients++ * sampleBase[-0x200];
+        windowSum += *windowCoefficients++ * sampleBase[-0x1a0];
+        windowSum += *windowCoefficients++ * sampleBase[-0x180];
+        windowSum += *windowCoefficients++ * sampleBase[-0x120];
+        windowSum += *windowCoefficients++ * sampleBase[-0x100];
+        windowSum += *windowCoefficients++ * sampleBase[-0xa0];
+        windowSum += *windowCoefficients++ * sampleBase[-0x80];
+        windowSum += *windowCoefficients++ * sampleBase[-0x20];
+        if (windowSum > AUDIO_SYNTHESIS_MAX_SUM) {
+            *pcmOutput++ = maximumSample;
+        } else if (windowSum < (s32)AUDIO_SYNTHESIS_MIN_SUM) {
+            *pcmOutput++ = minimumSample;
         } else {
-            *arg2++ = acc >> 11;
+            *pcmOutput++ = windowSum >> AUDIO_SYNTHESIS_SHIFT;
         }
-    } while (--n > 0);
+    } while (--samplesRemaining > 0);
 }
 
 void func_0213234c(u32 arg0) {
