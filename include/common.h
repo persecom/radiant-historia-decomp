@@ -112,6 +112,14 @@ enum VramBankMask {
     VRAM_BANK_F = 0x20, VRAM_BANK_G = 0x40,
     VRAM_STATE_LCDC = 0, VRAM_STATE_MAIN_OBJ = 2
 };
+/* Nitro 3D material texture binding fields and packed texture formats. */
+enum MaterialTextureBindingLayout {
+    MATERIAL_TEXTURE_PARAM = 0x14,
+    MATERIAL_ORIGINAL_WIDTH = 0x20, MATERIAL_ORIGINAL_HEIGHT = 0x22,
+    MATERIAL_TEXTURE_SCALE_S = 0x24, MATERIAL_TEXTURE_SCALE_T = 0x28,
+    TEXTURE_FORMAT_MASK = 0x1c000000, TEXTURE_FORMAT_COMPRESSED_4X4 = 0x14000000,
+    TEXTURE_FIXED_ONE = 0x1000
+};
 enum VramUploadLayout {
     VRAM_UPLOAD_FIRST_BASE = 1,
     VRAM_UPLOAD_SECOND_BASE = 6,
