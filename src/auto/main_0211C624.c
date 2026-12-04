@@ -72,38 +72,41 @@ extern u32 func_021185b8(void *, s32);
 extern s32 func_0211860c(void *, s32);
 extern u32 func_02118600(void *, s32);
 
-void func_0211c624(u8 *p) {
- u8 *texture;
- s32 mode;
- data_021701f8=p;
- mode=*(s32 *)(*(u8 **)p+0x14);
- if (mode==0) {
-  volatile s32 *regs=(volatile s32 *)0x04000440;
-  s32 x,y;
-  u8 *a;
-  u32 value=0;
-  regs[0]=0;
-  regs[1]=0;
-  x=(*(s32 **)p)[0]; y=(*(s32 **)p)[1];
-  regs[12]=-x; regs[12]=-y; regs[12]=0;
-  regs[0]=1;
-  a=*(u8 **)(data_021701f8+8);
-  if (func_021185c0(a,0)) value=func_021185b8(a,0);
-  *(u32 *)(p+0x14)=value;
-  {u8 *b=*(u8 **)(data_021701f8+12);
-  u32 value2=0;
-  if (func_0211860c(b,0)) value2=func_02118600(b,0);
-  *(u32 *)(p+0x18)=value2; }
- } else {
-  u32 value;
-  texture=*(u8 **)(p+8);
-  if (!func_021185c0(texture,mode)) value=0;
-  else {
-   value=func_021185b8(texture,mode);
-   value >>= ((*(s32 *)(texture+0x20)&0x700000)>>20)+5;
-  }
-  *(u32 *)(data_021701f8+16)=value;
- }
+void func_0211c624(u8 *renderer) {
+    /* Activate a renderer and cache its texture or OBJ VRAM bases for the surface target. */
+    u8 *imageProxy;
+    s32 target;
+    data_021701f8 = renderer;
+    target = *(s32 *)(*(u8 **)renderer + RENDERER_SURFACE_TARGET);
+    if (target == CHARACTER_GRAPHICS_TEXTURE) {
+        volatile s32 *matrixRegisters = (volatile s32 *)0x04000440;
+        s32 viewX, viewY;
+        u8 *textureProxy;
+        u32 textureBase = 0;
+        matrixRegisters[0] = 0;
+        matrixRegisters[1] = 0;
+        viewX = (*(s32 **)renderer)[0]; viewY = (*(s32 **)renderer)[1];
+        matrixRegisters[12] = -viewX; matrixRegisters[12] = -viewY; matrixRegisters[12] = 0;
+        matrixRegisters[0] = 1;
+        textureProxy = *(u8 **)(data_021701f8 + RENDERER_CORE_IMAGE_PROXY);
+        if (func_021185c0(textureProxy, 0)) textureBase = func_021185b8(textureProxy, 0);
+        *(u32 *)(renderer + RENDERER_CORE_TEXTURE_BASE) = textureBase;
+        {
+            u8 *paletteProxy = *(u8 **)(data_021701f8 + RENDERER_CORE_PALETTE_PROXY);
+            u32 paletteBase = 0;
+            if (func_0211860c(paletteProxy, 0)) paletteBase = func_02118600(paletteProxy, 0);
+            *(u32 *)(renderer + RENDERER_CORE_PALETTE_BASE) = paletteBase;
+        }
+    } else {
+        u32 objBase;
+        imageProxy = *(u8 **)(renderer + RENDERER_CORE_IMAGE_PROXY);
+        if (!func_021185c0(imageProxy, target)) objBase = 0;
+        else {
+            objBase = func_021185b8(imageProxy, target);
+            objBase >>= ((*(s32 *)(imageProxy + RENDERER_IMAGE_OBJ_MAPPING) & RENDERER_OBJ_MAPPING_MASK) >> RENDERER_OBJ_MAPPING_SHIFT) + 5;
+        }
+        *(u32 *)(data_021701f8 + RENDERER_CORE_OBJ_BASE) = objBase;
+    }
 }
 
 void func_0211c738(void) {
