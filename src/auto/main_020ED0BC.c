@@ -24,41 +24,42 @@ extern u32 data_02162860;
 extern void func_020ed4c4(void *, void *, u32, u32, u32, u32);
 
 extern s32 func_020ed270(void *, u16, s32);
+/* Draw field and auxiliary actors, applying each actor's polygon opacity. */
 void func_020ed0bc(void) {
-    s32 pos[2];
-    u8 *p = NULL;
+    s32 cameraXZ[2];
+    u8 *actor = NULL;
 
-    pos[0] = *(s32 *)(data_02155984 + 0x20) / 0x10000;
-    pos[1] = *(s32 *)(data_02155984 + 0x28) / 0x10000;
+    cameraXZ[0] = *(s32 *)(data_02155984 + 0x20) / 0x10000;
+    cameraXZ[1] = *(s32 *)(data_02155984 + 0x28) / 0x10000;
 
     if (gFieldMgr != NULL) {
-        u32 flag = 0;
+        u32 depthBias = 0;
         if (*(u16 *)(gFieldMgr + 0x2a) == 1) {
-            flag = 0x80;
+            depthBias = 0x80;
         }
-        *(volatile u32 *)0x040004a4 = 0x31f00c0;
+        REG_G3_POLYGON_ATTR = 0x31f00c0;
         *(volatile u32 *)0x04000480 = 0x7fff;
 
-        while ((p = (p != NULL) ? *(u8 **)(p + *(u16 *)(gFieldMgr + 0x6e) + 4) : *(u8 **)(gFieldMgr + 0x64)) != NULL) {
-            if (*(u32 *)(p + 0x80) & 0x40000) {
-                *(volatile u32 *)0x040004a4 = 0x30000c0 | (*(s16 *)(p + 0x9a) << 16);
+        while ((actor = (actor != NULL) ? *(u8 **)(actor + *(u16 *)(gFieldMgr + 0x6e) + 4) : *(u8 **)(gFieldMgr + 0x64)) != NULL) {
+            if (*(u32 *)(actor + 0x80) & 0x40000) {
+                REG_G3_POLYGON_ATTR = 0x30000c0 | (*(s16 *)(actor + 0x9a) << 16);
             } else {
-                *(volatile u32 *)0x040004a4 = 0x31f00c0;
+                REG_G3_POLYGON_ATTR = 0x31f00c0;
             }
-            func_020ed4c4(p, pos, *(u16 *)(gFieldMgr + 0x32), flag, 1, data_02162834);
+            func_020ed4c4(actor, cameraXZ, *(u16 *)(gFieldMgr + 0x32), depthBias, 1, data_02162834);
             *(volatile u32 *)0x04000504 = 0;
         }
     }
 
     if (data_02160210 != NULL) {
-        *(volatile u32 *)0x040004a4 = 0x31f00c0;
+        REG_G3_POLYGON_ATTR = 0x31f00c0;
         *(volatile u32 *)0x04000480 = 0x7fff;
 
-        while ((p = (p != NULL) ? *(u8 **)(p + *(u16 *)(data_02160210 + 0x56) + 4) : *(u8 **)(data_02160210 + 0x4c)) != NULL) {
+        while ((actor = (actor != NULL) ? *(u8 **)(actor + *(u16 *)(data_02160210 + 0x56) + 4) : *(u8 **)(data_02160210 + 0x4c)) != NULL) {
             if (data_02162860 == 0) {
-                func_020ed4c4(p, pos, 0, 0, 3, 0);
+                func_020ed4c4(actor, cameraXZ, 0, 0, 3, 0);
             } else {
-                func_020ed4c4(p, pos, 0, 0, 2, 0);
+                func_020ed4c4(actor, cameraXZ, 0, 0, 2, 0);
             }
             *(volatile u32 *)0x04000504 = 0;
         }
