@@ -473,37 +473,38 @@ quit:
     return ret;
 }
 
-s32 func_0200c370(u8 *p) {
-u8 *out=*(u8 **)(p+0x30);
-u32 pos[2];
-u8 header;
-u16 id;
-s32 ret;
-pos[0]=*(u32 *)(p+8);pos[1]=*(u32 *)(p+0x28);
-ret=func_0200c248(pos,&header,1);
-if(ret)return ret;
-*(u32 *)(out+0x10)=header&0x7f;
-*(u32 *)(out+0xc)=(header>>7)&1;
-if(!*(u32 *)(out+0x10))return 1;
-if(!*(u32 *)(p+0x34)) {
-ret=func_0200c248(pos,out+0x14,*(u32 *)(out+0x10));
-if(ret)return ret;
-(out+*(u32 *)(out+0x10))[0x14]=0;
-} else pos[1]+=*(u32 *)(out+0x10);
-if(!*(u32 *)(out+0xc)) {
-*(u32 *)out=*(u32 *)(p+8);
-*(u32 *)(out+4)=*(u16 *)(p+0x26);
-++*(u16 *)(p+0x26);
-} else {
-ret=func_0200c248(pos,&id,2);
-if(!ret) {
-*(u32 *)out=*(u32 *)(p+8);
-*(u16 *)(out+4)=id&0xfff;
-*(u16 *)(out+6)=0;*(u32 *)(out+8)=0;
-}
-}
-if(!ret) *(u32 *)(p+0x28)=pos[1];
-return ret;
+/* Read the next Nitro filename-table entry, optionally skipping its name. */
+s32 func_0200c370(u8 *file) {
+    u8 *entry=*(u8 **)(file+0x30);
+    u32 position[2];
+    u8 nameHeader;
+    u16 directoryId;
+    s32 result;
+    position[0]=*(u32 *)(file+8);position[1]=*(u32 *)(file+0x28);
+    result=func_0200c248(position,&nameHeader,1);
+    if(result)return result;
+    *(u32 *)(entry+FS_DIRECTORY_NAME_LENGTH)=nameHeader&FS_PATH_NAME_MAX;
+    *(u32 *)(entry+FS_DIRECTORY_IS_DIRECTORY)=(nameHeader>>7)&1;
+    if(!*(u32 *)(entry+FS_DIRECTORY_NAME_LENGTH))return 1;
+    if(!*(u32 *)(file+0x34)) {
+        result=func_0200c248(position,entry+FS_DIRECTORY_NAME,*(u32 *)(entry+FS_DIRECTORY_NAME_LENGTH));
+        if(result)return result;
+        (entry+*(u32 *)(entry+FS_DIRECTORY_NAME_LENGTH))[FS_DIRECTORY_NAME]=0;
+    } else position[1]+=*(u32 *)(entry+FS_DIRECTORY_NAME_LENGTH);
+    if(!*(u32 *)(entry+FS_DIRECTORY_IS_DIRECTORY)) {
+        *(u32 *)entry=*(u32 *)(file+8);
+        *(u32 *)(entry+4)=*(u16 *)(file+0x26);
+        ++*(u16 *)(file+0x26);
+    } else {
+        result=func_0200c248(position,&directoryId,2);
+        if(!result) {
+            *(u32 *)entry=*(u32 *)(file+8);
+            *(u16 *)(entry+4)=directoryId&FS_DIRECTORY_ID_MASK;
+            *(u16 *)(entry+6)=0;*(u32 *)(entry+8)=0;
+        }
+    }
+    if(!result) *(u32 *)(file+0x28)=position[1];
+    return result;
 }
 
 extern s32 func_0200b7bc(const char *,s32);
