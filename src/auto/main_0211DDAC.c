@@ -205,27 +205,28 @@ void func_0211e1a8(u8 *state) {
 }
 
 extern void func_021205ec(u32, void *, u32);
-void func_0211e320(u8 *arg0) {
- u32 flags=*(u32 *)(arg0+8);
- if(!(flags&0x200) && (flags&1)) {
- u32 mode=*(void **)(arg0+0x18) != NULL ? arg0[0x8f]:0;
- u32 handled;
- if(mode==1) {
- *(u32 *)(arg0+8)&=~0x40;
- (*(void (**)(void *))(arg0+0x18))(arg0);
- mode=*(void **)(arg0+0x18) != NULL ? arg0[0x8f]:0;
- handled=*(u32 *)(arg0+8)&0x40;
- } else handled=0;
- if(!handled) {
- u32 value=(*(u8 **)arg0)[1];
- if(!(*(u32 *)(arg0+8)&0x100)) func_021205ec(0x14,&value,1);
- }
- if(mode==3) {
- *(u32 *)(arg0+8)&=~0x40;
- (*(void (**)(void *))(arg0+0x18))(arg0);
- }
- }
- *(u8 **)arg0+=2;
+void func_0211e320(u8 *state) {
+    /* Restore the SBC matrix stack slot for visible nodes, with before/after callbacks. */
+    u32 flags = *(u32 *)(state + 8);
+    if (!(flags & SBC_SKIP_NODE) && (flags & SBC_STATE_VISIBLE)) {
+        u32 callbackTiming = *(void **)(state + SBC_MATRIX_CALLBACK) != NULL ? state[SBC_MATRIX_CALLBACK_TIMING] : 0;
+        u32 handled;
+        if (callbackTiming == 1) {
+            *(u32 *)(state + 8) &= ~SBC_STATE_CALLBACK_HANDLED;
+            (*(void (**)(void *))(state + SBC_MATRIX_CALLBACK))(state);
+            callbackTiming = *(void **)(state + SBC_MATRIX_CALLBACK) != NULL ? state[SBC_MATRIX_CALLBACK_TIMING] : 0;
+            handled = *(u32 *)(state + 8) & SBC_STATE_CALLBACK_HANDLED;
+        } else handled = 0;
+        if (!handled) {
+            u32 matrixSlot = (*(u8 **)state)[1];
+            if (!(*(u32 *)(state + 8) & SBC_SUPPRESS_GEOMETRY)) func_021205ec(SBC_MATRIX_RESTORE_COMMAND, &matrixSlot, 1);
+        }
+        if (callbackTiming == 3) {
+            *(u32 *)(state + 8) &= ~SBC_STATE_CALLBACK_HANDLED;
+            (*(void (**)(void *))(state + SBC_MATRIX_CALLBACK))(state);
+        }
+    }
+    *(u8 **)state += 2;
 }
 
 #pragma push
