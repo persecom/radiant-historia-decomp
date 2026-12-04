@@ -1,5 +1,7 @@
 /* 6 functions from 0x020CB1F4 to 0x020CC09C (main), found by ds-decomp. */
 #include "common.h"
+#include "file_menu_input.h"
+#include "field_save_snapshot.h"
 typedef struct { u32 _[0x5a6]; } SaveWork1698;
 
 extern u32 data_02155c3c;
