@@ -27,36 +27,37 @@ extern void func_02087f70(void);
 
 #pragma pop
 
-s32 func_02087cf4(s32 arg, s16 input) {
+/* Test whether the selected target or any party member needs HP/MP recovery. */
+s32 func_02087cf4(s32 actionIndex, s16 targetIndex) {
  
  s32 zero = 0;
- s16 who = input;
- s32 all = 1;
- u8 *p = func_02021f10(func_02085110(((u8 *)data_0216010c)[0x50dc]));
- s16 kind = *(s16 *)((u8 *)data_0216010c + (arg << 6) + 0x4878);
- if (kind == 101) {
-  if (who == -1) {
-   for (who = 0; who < ((u8 *)data_0216010c)[0x614]; who++) {
-    p = func_02021f10(func_02085110((u8)who));
-    if (*(u16 *)(p+0x10) != *(u16 *)(p+0x12) + *(s16 *)(p+0x24)) all = zero;
+ s16 partyIndex = targetIndex;
+ s32 recoveryNeeded = 1;
+ u8 *character = func_02021f10(func_02085110(((u8 *)data_0216010c)[0x50dc]));
+ s16 recoveryCondition = *(s16 *)((u8 *)data_0216010c + (actionIndex << 6) + 0x4878);
+ if (recoveryCondition == MENU_RECOVERY_HP) {
+  if (partyIndex == MENU_RECOVERY_ALL_TARGETS) {
+   for (partyIndex = 0; partyIndex < ((u8 *)data_0216010c)[0x614]; partyIndex++) {
+    character = func_02021f10(func_02085110((u8)partyIndex));
+    if (((struct InventoryHealingCharacter *)character)->hp != ((struct InventoryHealingCharacter *)character)->maxHp + ((struct InventoryHealingCharacter *)character)->bonusHp) recoveryNeeded = zero;
    }
-   if (all == 1) return 0; else return 1;
+   if (recoveryNeeded == 1) return 0; else return 1;
   }
-  p = func_02021f10(func_02085110(((u8 *)data_0216010c)[0x50de]));
-  if (*(u16 *)(p+0x10) == *(u16 *)(p+0x12) + *(s16 *)(p+0x24)) all = zero;
-  return all;
+  character = func_02021f10(func_02085110(((u8 *)data_0216010c)[0x50de]));
+  if (((struct InventoryHealingCharacter *)character)->hp == ((struct InventoryHealingCharacter *)character)->maxHp + ((struct InventoryHealingCharacter *)character)->bonusHp) recoveryNeeded = zero;
+  return recoveryNeeded;
  }
- if (kind == 102) {
-  if (who == -1) {
-   for (who = 0; who < ((u8 *)data_0216010c)[0x614]; who++) {
-    p = func_02021f10(func_02085110((u8)who));
-    if (*(u16 *)(p+0x14) != *(u16 *)(p+0x16) + *(s16 *)(p+0x26)) all = zero;
+ if (recoveryCondition == MENU_RECOVERY_MP) {
+  if (partyIndex == MENU_RECOVERY_ALL_TARGETS) {
+   for (partyIndex = 0; partyIndex < ((u8 *)data_0216010c)[0x614]; partyIndex++) {
+    character = func_02021f10(func_02085110((u8)partyIndex));
+    if (((struct InventoryHealingCharacter *)character)->mp != ((struct InventoryHealingCharacter *)character)->maxMp + ((struct InventoryHealingCharacter *)character)->bonusMp) recoveryNeeded = zero;
    }
-   if (all == 1) return 0; else return 1;
+   if (recoveryNeeded == 1) return 0; else return 1;
   }
-  p = func_02021f10(func_02085110(((u8 *)data_0216010c)[0x50de]));
-  if (*(u16 *)(p+0x14) == *(u16 *)(p+0x16) + *(s16 *)(p+0x26)) all = zero;
-  return all;
+  character = func_02021f10(func_02085110(((u8 *)data_0216010c)[0x50de]));
+  if (((struct InventoryHealingCharacter *)character)->mp == ((struct InventoryHealingCharacter *)character)->maxMp + ((struct InventoryHealingCharacter *)character)->bonusMp) recoveryNeeded = zero;
+  return recoveryNeeded;
  }
  return zero;
 }
