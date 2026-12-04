@@ -332,31 +332,33 @@ void func_0200fbe8(void);
 void func_02010dc8(void);
 void func_02010e4c(void);
 void func_0200f974(u32);
+/* Initialize card transfer state, start its worker, and register the card IPC handlers once. */
 void func_0200f858(void) {
-u8 *p = data_0215f120;
-if (*(u32 *)(p+4)) return;
-*(u32 *)(p+4)=1;
-if (func_020081e0()==1) func_02009008((void *)0x2fffe00,(void *)0x2fffa80,0x160);
-*(u32 *)(p+0x4fc)=0;
-*(u32 *)(p+0x500)=0;
-*(u32 *)(p+0x504)=0;
-*(u32 *)(p+0x508)=-1;
-*(u32 *)(p+0x50c)=0;
-*(u32 *)(p+0xc)=0x400;
-*(u32 *)(p+0x10)=0x2400;
-data_0215f760[0]=0;
-*(u32 *)(p+8)=4;
-func_0200fbc0();
-*(u32 *)(p+0x4ec)=0;
-*(u32 *)(p+0x4f0)=0;
-*(u32 *)(p+0x4f8)=0;
-*(u32 *)(p+0x4f4)=0;
-func_020062d8(p+0x28,func_0200fd18,0,p+0x4e8,0x400,*(u32 *)(p+8));
-func_020065c8(p+0x28);
-func_0200fbe8();
-func_02010dc8();
-if (func_020081e0()==1) func_0200f974(1);
-func_02010e4c();
+    u8 *card = data_0215f120;
+    if (*(u32 *)(card + CARD_COMMON_FLAGS)) return;
+    *(u32 *)(card + CARD_COMMON_FLAGS) = 1;
+    if (func_020081e0() == CARD_BOOT_FROM_CARD)
+        func_02009008((void *)CARD_BOOT_HEADER, (void *)CARD_HEADER_COPY, CARD_HEADER_BYTES);
+    *(u32 *)(card + CARD_READ_SOURCE) = 0;
+    *(u32 *)(card + CARD_READ_DESTINATION) = 0;
+    *(u32 *)(card + CARD_READ_SIZE) = 0;
+    *(u32 *)(card + CARD_READ_DMA_CHANNEL) = -1;
+    *(u32 *)(card + CARD_READ_DMA_OPERATIONS) = 0;
+    *(u32 *)(card + CARD_COMMON_ROM_PAGE_SIZE) = CARD_INITIAL_ROM_PAGE_SIZE;
+    *(u32 *)(card + CARD_COMMON_BACKUP_PAGE_SIZE) = CARD_INITIAL_BACKUP_PAGE_SIZE;
+    data_0215f760[0] = 0;
+    *(u32 *)(card + CARD_COMMON_PRIORITY) = CARD_WORKER_PRIORITY;
+    func_0200fbc0();
+    *(u32 *)(card + CARD_COMMON_CALLBACK_ARGUMENT) = 0;
+    *(u32 *)(card + CARD_COMMON_WAIT_QUEUE) = 0;
+    *(u32 *)(card + CARD_COMMON_CALLBACK) = 0;
+    *(u32 *)(card + CARD_COMMON_WAIT_QUEUE_TAIL) = 0;
+    func_020062d8(card + CARD_COMMON_THREAD, func_0200fd18, 0, card + CARD_COMMON_STACK_TOP, CARD_WORKER_STACK_SIZE, *(u32 *)(card + CARD_COMMON_PRIORITY));
+    func_020065c8(card + CARD_COMMON_THREAD);
+    func_0200fbe8();
+    func_02010dc8();
+    if (func_020081e0() == CARD_BOOT_FROM_CARD) func_0200f974(1);
+    func_02010e4c();
 }
 
 u32 func_0200f94c(void) {
