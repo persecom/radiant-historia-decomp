@@ -238,32 +238,33 @@ void func_02120bb0(void) {
     func_02117478();
 }
 
-void func_02120bbc(u8 *arg0, u32 arg1, u32 arg2) {
-    u8 *matInfo;
-    u8 *mat;
-    if (arg0 != NULL && *(u32 *)(arg0 + 8) != 0) {
-        matInfo = arg0 + *(u32 *)(arg0 + 8);
+/* Set the polygon ID in one model material's geometry attributes. */
+void func_02120bbc(u8 *model, u32 materialIndex, u32 polygonId) {
+    u8 *materialInfo;
+    u8 *material;
+    if (model != NULL && *(u32 *)(model + MODEL_MATERIAL_OFFSET) != 0) {
+        materialInfo = model + *(u32 *)(model + MODEL_MATERIAL_OFFSET);
     } else {
-        matInfo = NULL;
+        materialInfo = NULL;
     }
-    if (matInfo != NULL) {
-        u8 *dict = matInfo + 4;
+    if (materialInfo != NULL) {
+        u8 *dictionary = materialInfo + MATERIAL_DICTIONARY_OFFSET;
         u32 *entry;
-        if (dict != NULL && arg1 < *(u8 *)(matInfo + 5)) {
-            u16 off = *(u16 *)(matInfo + 10);
-            u16 size = *(u16 *)(dict + off);
-            entry = (u32 *)(dict + off + 4 + size * arg1);
+        if (dictionary != NULL && materialIndex < *(u8 *)(materialInfo + MATERIAL_DICTIONARY_OFFSET + RESOURCE_DICT_COUNT)) {
+            u16 entryOffset = *(u16 *)(materialInfo + MATERIAL_DICTIONARY_OFFSET + RESOURCE_DICT_ENTRY_OFFSET);
+            u16 entrySize = *(u16 *)(dictionary + entryOffset);
+            entry = (u32 *)(dictionary + entryOffset + RESOURCE_DICT_ENTRY_HEADER_BYTES + entrySize * materialIndex);
         } else {
             entry = NULL;
         }
         if (entry != NULL) {
-            mat = matInfo + *entry;
-            goto got_mat;
+            material = materialInfo + *entry;
+            goto got_material;
         }
     }
-    mat = NULL;
-got_mat:
-    *(u32 *)(mat + 0xc) = (*(u32 *)(mat + 0xc) & ~0x3f000000) | (arg2 << 24);
+    material = NULL;
+got_material:
+    *(u32 *)(material + MATERIAL_POLYGON_ATTRIBUTES) = (*(u32 *)(material + MATERIAL_POLYGON_ATTRIBUTES) & ~MATERIAL_POLYGON_ID_MASK) | (polygonId << MATERIAL_POLYGON_ID_SHIFT);
 }
 
 void func_02120c34(u8 *arg0, u32 arg1) {
