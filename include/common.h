@@ -2720,6 +2720,20 @@ enum BattleTransitionLayout {
     BATTLE_TRANSITION_CAMERA_POSITION = 0x14
 };
 
+/* Field presentation owns six animation slots beginning at 0xb4. */
+typedef struct FieldPresentationPrefix {
+    u8 unk_00[0x9c];
+    void *resources[6];
+    void *firstAnimatedObject;
+    u8 firstAnimation[1];
+} FieldPresentationPrefix;
+enum FieldPresentationLayout {
+    FIELD_PRESENTATION_SLOT_COUNT = 6,
+    FIELD_PRESENTATION_SLOT_STRIDE = 0x50,
+    FIELD_PRESENTATION_EXTRA_OBJECT = 0x2e4,
+    FIELD_PRESENTATION_EXTRA_ANIMATION = 0x300
+};
+
 /* CSV fields are zero-terminated in place; cur points to the next field or row. */
 typedef struct CsvReader {
     u8 *buf;
