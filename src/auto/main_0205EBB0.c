@@ -22,25 +22,26 @@ extern void func_0206e990(s32, u32);
 extern void func_0210d27c(s32);
 extern void func_020d0884(void);
 extern void func_020d3160(s32, s32, s32, s32);
-void func_0205ebb0(u8 *arg0) {
-    u8 *r4 = *(u8 **)(arg0 + 0x128);
+/* Start the actor effect and restore the camera, then hand off to battle script 299. */
+void func_0205ebb0(u8 *actor) {
+    u8 *action = *(u8 **)(actor + BATTLE_ACTOR_ACTION_CONTEXT);
     s32 state;
     (*data_02160244)[0x6c] = 2;
-    state = *(s16 *)(r4 + 0x1c);
+    state = *(s16 *)(action + BATTLE_ACTION_PHASE);
     if (state == 0) {
         func_020d9da8(0x20);
         func_020d9ea8(8, 0x30);
-        *(s16 *)(r4 + 0x1c) = 1;
-        func_0206e990(7, *(u16 *)(arg0 + 0x90));
+        *(s16 *)(action + BATTLE_ACTION_PHASE) = 1;
+        func_0206e990(7, *(u16 *)(actor + BATTLE_ACTION_SOUND_ID));
         func_0210d27c(0x6a);
     } else if (state == 1) {
         func_020d0884();
         func_020d3160(7, 0, 0, 0);
         func_020d3160(0, 0, 0, 0);
-        *(u32 *)(r4 + 0x18) |= 2;
-        *(u32 *)(r4 + 0x18) &= ~0x10;
-        *(u16 *)(r4 + 0x1e) |= 0x100;
-        *(s32 *)(r4 + 0x24) = 0x12b;
+        *(u32 *)(action + BATTLE_ACTION_FLAGS) |= 2;
+        *(u32 *)(action + BATTLE_ACTION_FLAGS) &= ~0x10;
+        *(u16 *)(action + 0x1e) |= 0x100;
+        *(s32 *)(action + BATTLE_ACTION_NEXT_STATE) = 0x12b;
     }
 }
 
