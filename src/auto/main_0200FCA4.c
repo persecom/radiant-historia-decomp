@@ -1,5 +1,6 @@
 /* 36 functions from 0x0200F244 to 0x020101F8 (main), found by ds-decomp. */
 #include "common.h"
+#include "async_operation.h"
 
 extern u32 data_0215f0a0[4];
 extern void func_0200fa74(void *, s32);
@@ -99,16 +100,19 @@ void func_0200fd18(void) {
     }
 }
 
-s32 func_0200fd64(u8 *arg0, s32 arg1, u32 arg2, u32 arg3) {
-u32 token = func_02008128();
-while (*(u32 *)(arg0 + 4) & 4) { func_02006510(arg0 + 0x4f4); }
-if (arg1) {
-*(u32 *)(arg0 + 0x4ec) = arg2;
-*(u32 *)(arg0 + 4) |= 4;
-*(u32 *)(arg0 + 0x4f0) = arg3;
-}
-func_0200813c(token);
-return **(u32 **)arg0 == 0;
+/* Wait for the pending operation, optionally reserve its completion callback, and report success. */
+s32 func_0200fd64(u8 *operation, s32 reserveCallback, u32 callback, u32 callbackArg) {
+    u32 interruptState = func_02008128();
+    while (*(u32 *)(operation + ASYNC_OPERATION_FLAGS) & ASYNC_OPERATION_PENDING) {
+        func_02006510(operation + ASYNC_OPERATION_WAIT_QUEUE);
+    }
+    if (reserveCallback) {
+        *(u32 *)(operation + ASYNC_OPERATION_CALLBACK) = callback;
+        *(u32 *)(operation + ASYNC_OPERATION_FLAGS) |= ASYNC_OPERATION_PENDING;
+        *(u32 *)(operation + ASYNC_OPERATION_CALLBACK_ARG) = callbackArg;
+    }
+    func_0200813c(interruptState);
+    return **(u32 **)operation == 0;
 }
 
 void func_0200fddc(u8 *arg0) {
