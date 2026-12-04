@@ -268,23 +268,24 @@ u32 func_0200a068(void) {
     return *data_0215ece0;
 }
 
-void func_0200a08c(u8 *arg0) {
-    s32 i, j;
-    *(u32 *)(arg0 + 4) = 0;
-    *(u16 *)(arg0 + 8) = 0;
-    *(u16 *)(arg0 + 0xa) = 0;
-    *(u32 *)(arg0 + 0) = 0;
-    for (i = 0; i < 16; i++) {
-        u8 *p = arg0 + i * 0x24;
-        *(u32 *)(p + 0x40) = 0;
-        for (j = 0; j < 16; j++) {
-            *(s16 *)(p + 0x20 + j * 2) = -1;
+/* Initialize shared sound status and mark all player/global variables unset. */
+void func_0200a08c(u8 *sharedWork) {
+    s32 playerIndex, variableIndex;
+    *(u32 *)(sharedWork + 4) = 0;
+    *(u16 *)(sharedWork + 8) = 0;
+    *(u16 *)(sharedWork + 0xa) = 0;
+    *(u32 *)(sharedWork + 0) = 0;
+    for (playerIndex = 0; playerIndex < SOUND_SHARED_PLAYER_COUNT; playerIndex++) {
+        u8 *playerBase = sharedWork + playerIndex * SOUND_SHARED_PLAYER_STRIDE;
+        *(u32 *)(playerBase + SOUND_SHARED_PLAYER_STATUS) = 0;
+        for (variableIndex = 0; variableIndex < SOUND_SHARED_VARIABLE_COUNT; variableIndex++) {
+            *(s16 *)(playerBase + SOUND_SHARED_PLAYER_VARIABLES + variableIndex * 2) = SOUND_SHARED_VARIABLE_UNSET;
         }
     }
-    for (i = 0; i < 16; i++) {
-        *(s16 *)(arg0 + 0x260 + i * 2) = -1;
+    for (playerIndex = 0; playerIndex < SOUND_SHARED_VARIABLE_COUNT; playerIndex++) {
+        *(s16 *)(sharedWork + SOUND_SHARED_GLOBAL_VARIABLES + playerIndex * 2) = SOUND_SHARED_VARIABLE_UNSET;
     }
-    func_02006dc4(arg0, 0x280);
+    func_02006dc4(sharedWork, SOUND_SHARED_WORK_BYTES);
 }
 
 extern const u8 data_0213e61c[724];
