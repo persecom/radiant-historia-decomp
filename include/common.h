@@ -20,6 +20,11 @@ enum TimeMoveCleanupLayout {
 };
 /* Text display state embeds a text cursor and keeps its initial position and motion. */
 /* Word indices of the six fixed memory-backed stream records. */
+/* Heap pressure checkpoints in the resource loader's pointed-to state. */
+enum ResourceHeapCheckpoint {
+    RESOURCE_HEAP_HANDLE_WORD = 0, RESOURCE_HEAP_CHECKPOINT_WORD = 4,
+    RESOURCE_HEAP_CHECKPOINT_KIB = 128, RESOURCE_HEAP_ROLLBACK_KIB = 30
+};
 enum MemoryStreamRecordWord {
     MEMORY_STREAM_SLOT_COUNT = 6,
     MEMORY_STREAM_VTABLE = 0, MEMORY_STREAM_ALLOCATED = 1,
