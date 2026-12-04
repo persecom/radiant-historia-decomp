@@ -404,34 +404,35 @@ after_mode:
 }
 
 void func_0209cf68(void) {
-void *saved=*(void **)(data_02160a74+0x94);
-*(u32 *)(data_02160a74+0x58)&=~0x80000;
-*(u32 *)(data_02160a74+0x58)&=~0x80;
-*(u32 *)(data_02160a74+0x58)&=~0x100;
-*(u32 *)(data_02160a74+0x58)&=~0x10;
+    /* Close the search UI, apply its adjustment, and resume command selection. */
+void *promptPanel=*(void **)(data_02160a74+BATTLE_SEARCH_UI_PROMPT_PANEL);
+*(u32 *)(data_02160a74+BATTLE_SEARCH_UI_FLAGS)&=~0x80000;
+*(u32 *)(data_02160a74+BATTLE_SEARCH_UI_FLAGS)&=~0x80;
+*(u32 *)(data_02160a74+BATTLE_SEARCH_UI_FLAGS)&=~0x100;
+*(u32 *)(data_02160a74+BATTLE_SEARCH_UI_FLAGS)&=~0x10;
 func_020d3c98(0);
 data_02160110[0xdc]|=0x20;
-if(data_02160a74[0x1cd]==0) {
-u8 *p=**(u8 ***)(data_02160a74+0xa0);
-u8 *q=*(u8 **)(*(u8 **)p+0x118);
-*(s16 *)(q+0x5a)+=100;
-func_02095f68(*(void **)(p+0x14));
-} else if(data_02160a74[0x1cd]==1) {
-u8 *p=**(u8 ***)(data_02160a74+0xa0);
-func_020df224(*(void **)p,*(int *)(data_02160a74+0xc0));
-func_02095f68(*(void **)(p+0x14));
-func_020961f8(p);
+if(data_02160a74[BATTLE_SEARCH_UI_MODE]==0) {
+u8 *turn=**(u8 ***)(data_02160a74+BATTLE_SEARCH_UI_TURN);
+u8 *actorStats=*(u8 **)(*(u8 **)turn+0x118);
+*(s16 *)(actorStats+0x5a)+=100;
+func_02095f68(*(void **)(turn+0x14));
+} else if(data_02160a74[BATTLE_SEARCH_UI_MODE]==1) {
+u8 *turn=**(u8 ***)(data_02160a74+BATTLE_SEARCH_UI_TURN);
+func_020df224(*(void **)turn,*(int *)(data_02160a74+BATTLE_SEARCH_UI_LABEL_INFO));
+func_02095f68(*(void **)(turn+0x14));
+func_020961f8(turn);
 }
-*(u32 *)(data_02160a74+0x58)&=~0x200000;
-*(u32 *)(data_02160a74+0x58)&=~0x4000;
+*(u32 *)(data_02160a74+BATTLE_SEARCH_UI_FLAGS)&=~0x200000;
+*(u32 *)(data_02160a74+BATTLE_SEARCH_UI_FLAGS)&=~0x4000;
 func_020e25fc(8,0,0);
-*(u32 *)(data_02160a74+0x58)&=~0x100;
-func_020a5ce4(*(void **)(data_02160a74+0x7c));
-func_020a5ce4(saved);
+*(u32 *)(data_02160a74+BATTLE_SEARCH_UI_FLAGS)&=~0x100;
+func_020a5ce4(*(void **)(data_02160a74+BATTLE_SEARCH_UI_TITLE_PANEL));
+func_020a5ce4(promptPanel);
 func_020df38c(2,1);
 if(data_0216011c==0) *(u16 *)(data_02160a74+0x1b8)|=0x40;
-data_02160a74[0x1cd]=0;
-*(u32 *)(data_02160a74+0x58)|=0x2000;
+data_02160a74[BATTLE_SEARCH_UI_MODE]=0;
+*(u32 *)(data_02160a74+BATTLE_SEARCH_UI_FLAGS)|=0x2000;
 func_020e86c0(3);
 }
 
