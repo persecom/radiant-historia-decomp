@@ -43,16 +43,19 @@ s32 func_020e8358(u8 *actor) {
     return 0;
 }
 
-s32 func_020e8410(s32 arg0,u32 arg1,s32 arg2) {
-if(arg0==0) {
-if(arg1>=1 && arg1<=3) {if(data_02160078[0x33] & (1<<(arg1-1))) return 1;}
-return 0;
-}
-if(arg0==1 && arg1>=1 && arg1<=3) {
-if(arg2!=0) data_02160078[0x33] |= (u8)(1<<(arg1-1));
-else data_02160078[0x33] &= (u8)~(1<<(arg1-1));
-}
-return 0;
+/* Read or update a persistent flag for one of the three party slots. */
+s32 func_020e8410(s32 operation, u32 partySlot, s32 enabled) {
+    if (operation == BATTLE_PARTY_FLAG_READ) {
+        if (partySlot >= 1 && partySlot <= BATTLE_PARTY_SLOT_COUNT) {
+            if (data_02160078[BATTLE_PARTY_SLOT_FLAGS] & (1 << (partySlot - 1))) return 1;
+        }
+        return 0;
+    }
+    if (operation == BATTLE_PARTY_FLAG_WRITE && partySlot >= 1 && partySlot <= BATTLE_PARTY_SLOT_COUNT) {
+        if (enabled != 0) data_02160078[BATTLE_PARTY_SLOT_FLAGS] |= (u8)(1 << (partySlot - 1));
+        else data_02160078[BATTLE_PARTY_SLOT_FLAGS] &= (u8)~(1 << (partySlot - 1));
+    }
+    return 0;
 }
 
 void *func_020e84c0(s32 arg0) {
