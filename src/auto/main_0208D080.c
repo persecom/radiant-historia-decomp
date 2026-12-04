@@ -183,46 +183,47 @@ void func_0208d84c(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
     func_021098ac(&b);
 }
 
-void func_0208d900(s32 x, s32 y, s32 z, s32 value) {
-    Unk10 a = data_021411e8;
-    Unk10 b = data_021411d4;
-    Unk10 c = data_021411c0;
-    s16 i;
-    s32 base;
-    s32 n;
-    s32 y1;
-    s32 z1;
-    s32 z2;
+void func_0208d900(s32 x, s32 y, s32 z, s32 experiencePercent) {
+    /* Draw the EXP gauge frame and its eleven empty or filled segments. */
+    BattleUiSpriteQuad frame = data_021411e8;
+    BattleUiSpriteQuad emptySegment = data_021411d4;
+    BattleUiSpriteQuad filledSegment = data_021411c0;
+    s16 segmentIndex;
+    s32 firstSegmentX;
+    s32 filledSegmentCount;
+    s32 segmentY;
+    s32 emptySegmentZ;
+    s32 filledSegmentZ;
 
     func_020a3bbc(42);
-    a.x = x;
-    a.y = y;
-    a.z = z;
-    func_021098ac(&a);
+    frame.x = x;
+    frame.y = y;
+    frame.z = z;
+    func_021098ac(&frame);
 
-    base = x + 1;
-    y1 = y + 1;
-    z1 = z + 1;
-    z2 = z + 2;
-    n = (value % 100) / 9;
-    for (i = 0; i < 11; i++) {
+    firstSegmentX = x + 1;
+    segmentY = y + 1;
+    emptySegmentZ = z + 1;
+    filledSegmentZ = z + 2;
+    filledSegmentCount = (experiencePercent % 100) / 9;
+    for (segmentIndex = 0; segmentIndex < 11; segmentIndex++) {
         func_020a3bbc(42);
-        b.x = base + i * 3;
-        b.y = y1;
-        b.z = z1;
-        func_021098ac(&b);
-        if (value == 100) {
+        emptySegment.x = firstSegmentX + segmentIndex * 3;
+        emptySegment.y = segmentY;
+        emptySegment.z = emptySegmentZ;
+        func_021098ac(&emptySegment);
+        if (experiencePercent == 100) {
             func_020a3bbc(43);
-            c.x = base + i * 3;
-            c.y = y1;
-            c.z = z2;
-            func_021098ac(&c);
-        } else if (i < n) {
+            filledSegment.x = firstSegmentX + segmentIndex * 3;
+            filledSegment.y = segmentY;
+            filledSegment.z = filledSegmentZ;
+            func_021098ac(&filledSegment);
+        } else if (segmentIndex < filledSegmentCount) {
             func_020a3bbc(43);
-            c.x = base + i * 3;
-            c.y = y1;
-            c.z = z2;
-            func_021098ac(&c);
+            filledSegment.x = firstSegmentX + segmentIndex * 3;
+            filledSegment.y = segmentY;
+            filledSegment.z = filledSegmentZ;
+            func_021098ac(&filledSegment);
         }
     }
 }
