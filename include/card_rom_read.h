@@ -1,5 +1,13 @@
 #ifndef CARD_ROM_READ_H
 #define CARD_ROM_READ_H
+/* Direct card DMA needs cache-line aligned RAM and whole 512-byte ROM pages. */
+enum CardDmaReadLimits {
+    CARD_DMA_MAX_CHANNEL = 3,
+    CARD_DMA_DESTINATION_ALIGNMENT_MASK = 0x1f,
+    CARD_DMA_PAGE_ALIGNMENT_MASK = 0x1ff,
+    CARD_DMA_ITCM_END = 0x02000000,
+    CARD_DMA_DTCM_SIZE = 0x4000
+};
 
 /* Shared card transfer request fields, addressed with their original word widths. */
 enum CardReadCommonOffset {
