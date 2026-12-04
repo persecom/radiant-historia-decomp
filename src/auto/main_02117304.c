@@ -159,36 +159,37 @@ void func_021174e4(void) {
     func_021174a8();
 }
 
-void func_021174f0(void *arg) {
-u16 i,j;
-u8 *p=arg;
-RelocEntry174 *a=(RelocEntry174 *)(*(u32 *)(p+4)+(u32)p);
-u8 *b=(u8 *)(*(u32 *)(p+8)+(u32)p);
-u8 *c=(u8 *)(*(u32 *)(p+12)+(u32)p);
-*(RelocEntry174 **)(p+4)=a;*(u8 **)(p+8)=b;*(u8 **)(p+12)=c;
-for(i=0;i<*(u16 *)p;i++){
-a[i].pairs=(RelocPair174 *)(b+(u32)a[i].pairs);
-for(j=0;j<a[i].count;j++){
-a[i].pairs[j].offset=(u32)(c+a[i].pairs[j].offset);
-}
-}
-if(*(u32 *)(p+20)) {
-u8 *extra=(u8 *)(*(u32 *)(p+20)+(u32)p);
-u8 *root;
-u32 k,l;
-*(u8 **)(p+20)=extra;
-root=extra+8;
-*(u32 *)(root+4)+=(u32)root;
-for(k=0;k<*(u16 *)root;k++){
-u8 *entry=*(u8 **)(root+4)+k*12;
-*(u32 *)(entry+4)+=(u32)root;
-*(u32 *)(entry+8)+=(u32)root;
-for(l=0;l<*(u16 *)entry;l++){
-u32 *v=*(u32 **)(entry+8);
-v[l]+=(u32)root;
-}
-}
-}
+/* Convert animation-bank sequence, frame, content, and extension offsets into pointers. */
+void func_021174f0(void *bankData) {
+    u16 sequenceIndex,frameIndex;
+    u8 *bank=bankData;
+    RelocEntry174 *sequences=(RelocEntry174 *)(*(u32 *)(bank+ANIM_BANK_SEQUENCES)+(u32)bank);
+    u8 *frames=(u8 *)(*(u32 *)(bank+ANIM_BANK_FRAMES)+(u32)bank);
+    u8 *content=(u8 *)(*(u32 *)(bank+ANIM_BANK_CONTENT)+(u32)bank);
+    *(RelocEntry174 **)(bank+ANIM_BANK_SEQUENCES)=sequences;*(u8 **)(bank+ANIM_BANK_FRAMES)=frames;*(u8 **)(bank+ANIM_BANK_CONTENT)=content;
+    for(sequenceIndex=0;sequenceIndex<*(u16 *)bank;sequenceIndex++){
+        sequences[sequenceIndex].pairs=(RelocPair174 *)(frames+(u32)sequences[sequenceIndex].pairs);
+        for(frameIndex=0;frameIndex<sequences[sequenceIndex].count;frameIndex++){
+            sequences[sequenceIndex].pairs[frameIndex].offset=(u32)(content+sequences[sequenceIndex].pairs[frameIndex].offset);
+        }
+    }
+    if(*(u32 *)(bank+ANIM_BANK_EXTENSION)) {
+        u8 *extension=(u8 *)(*(u32 *)(bank+ANIM_BANK_EXTENSION)+(u32)bank);
+        u8 *extensionRoot;
+        u32 entryIndex,valueIndex;
+        *(u8 **)(bank+ANIM_BANK_EXTENSION)=extension;
+        extensionRoot=extension+8;
+        *(u32 *)(extensionRoot+4)+=(u32)extensionRoot;
+        for(entryIndex=0;entryIndex<*(u16 *)extensionRoot;entryIndex++){
+            u8 *entry=*(u8 **)(extensionRoot+4)+entryIndex*12;
+            *(u32 *)(entry+4)+=(u32)extensionRoot;
+            *(u32 *)(entry+8)+=(u32)extensionRoot;
+            for(valueIndex=0;valueIndex<*(u16 *)entry;valueIndex++){
+                u32 *values=*(u32 **)(entry+8);
+                values[valueIndex]+=(u32)extensionRoot;
+            }
+        }
+    }
 }
 
 void *func_02117630(u8 *arg0, u32 arg1) {
