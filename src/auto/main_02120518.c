@@ -84,32 +84,33 @@ void func_02120534(u32 *arg0, u32 arg1) {
 extern void func_02008eb4(void *, void *, u32);
 extern void func_02120500(void);
 extern void func_02008e50(void *, volatile void *, u32);
-void func_021205ec(u32 arg0, void *arg1, u32 arg2) {
-    u32 *buf = *(u32 **)(data_02173164 + 0);
+/* Queue a geometry command during DMA, or send it directly after pending work completes. */
+void func_021205ec(u32 command, void *parameters, u32 parameterWords) {
+    u32 *buffer = *(u32 **)(data_02173164 + GX_COMMAND_BUFFER);
 
-    if (buf != NULL) {
-        if (*(volatile u32 *)(data_02173164 + 4) != 0 && buf[0] + 1 + arg2 <= 0xc0) {
-            u32 idx = buf[0];
-            buf[0] = idx + 1;
-            ((u32 *)((u8 *)(*(u32 **)(data_02173164 + 0)) + 4))[idx] = arg0;
-            if (arg2 == 0) {
+    if (buffer != NULL) {
+        if (*(volatile u32 *)(data_02173164 + GX_COMMAND_DMA_BUSY) != 0 && buffer[0] + 1 + parameterWords <= GX_COMMAND_BUFFER_WORDS) {
+            u32 writeIndex = buffer[0];
+            buffer[0] = writeIndex + 1;
+            ((u32 *)((u8 *)(*(u32 **)(data_02173164 + GX_COMMAND_BUFFER)) + 4))[writeIndex] = command;
+            if (parameterWords == 0) {
                 return;
             }
-            buf = *(u32 **)(data_02173164 + 0);
-            func_02008eb4(arg1, &buf[1] + buf[0], arg2 * 4);
-            (*(u32 **)(data_02173164 + 0))[0] += arg2;
+            buffer = *(u32 **)(data_02173164 + GX_COMMAND_BUFFER);
+            func_02008eb4(parameters, &buffer[1] + buffer[0], parameterWords * 4);
+            (*(u32 **)(data_02173164 + GX_COMMAND_BUFFER))[0] += parameterWords;
             return;
         }
-        if (buf[0] != 0) {
+        if (buffer[0] != 0) {
             func_021204a8();
-        } else if (*(volatile u32 *)(data_02173164 + 4) != 0) {
+        } else if (*(volatile u32 *)(data_02173164 + GX_COMMAND_DMA_BUSY) != 0) {
             func_02120500();
         }
-    } else if (*(volatile u32 *)(data_02173164 + 4) != 0) {
+    } else if (*(volatile u32 *)(data_02173164 + GX_COMMAND_DMA_BUSY) != 0) {
         func_02120500();
     }
-    *(volatile u32 *)0x04000400 = arg0;
-    func_02008e50(arg1, (volatile void *)0x04000400, arg2 * 4);
+    *(volatile u32 *)GX_COMMAND_FIFO = command;
+    func_02008e50(parameters, (volatile void *)GX_COMMAND_FIFO, parameterWords * 4);
 }
 
 void func_021206c8(void *arg0, void *arg1) {
