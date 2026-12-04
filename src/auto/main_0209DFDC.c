@@ -293,23 +293,24 @@ void func_0209e688(void)
 }
 
 void func_0209e78c(void) {
-    u16 i;
-    u8 *base = data_021600b0;
-    for (i = 0; i < 0xd; i++) {
-        *(void **)(base + i * 4 + 0xe4) = func_020a583c();
+    /* Allocate the time-travel menu's text panels and configure each panel's role. */
+    u16 panelIndex;
+    u8 *menu = data_021600b0;
+    for (panelIndex = 0; panelIndex < TIME_MOVE_PANEL_COUNT; panelIndex++) {
+        *(void **)(menu + panelIndex * 4 + TIME_MOVE_PANELS_OFFSET) = func_020a583c();
     }
-    func_0209e8a4(*(void **)(base + 0xe4), 1);
-    func_0209e8a4(*(void **)(base + 0xe8), 2);
-    func_0209e8a4(*(void **)(base + 0xec), 4);
-    func_0209e8a4(*(void **)(base + 0xf0), 2);
-    func_0209e8a4(*(void **)(base + 0xf4), 0);
-    func_0209e8a4(*(void **)(base + 0xf8), 4);
-    func_0209e8a4(*(void **)(base + 0xfc), 4);
-    func_0209e8a4(*(void **)(base + 0x100), 4);
-    func_0209e8a4(*(void **)(base + 0x104), 4);
-    func_0209e8a4(*(void **)(base + 0x108), 4);
-    func_0209e8a4(*(void **)(base + 0x10c), 4);
-    func_0209e8a4(*(void **)(base + 0x110), 4);
+    func_0209e8a4(*(void **)(menu + TIME_MOVE_PANELS_OFFSET), TIME_MOVE_BASE_TITLE);
+    func_0209e8a4(*(void **)(menu + TIME_MOVE_PANELS_OFFSET + 4), TIME_MOVE_BASE_EPISODE_A);
+    func_0209e8a4(*(void **)(menu + TIME_MOVE_PANELS_OFFSET + 8), TIME_MOVE_EVENT_TITLE);
+    func_0209e8a4(*(void **)(menu + TIME_MOVE_PANELS_OFFSET + 12), TIME_MOVE_BASE_EPISODE_A);
+    func_0209e8a4(*(void **)(menu + TIME_MOVE_PANELS_OFFSET + 16), TIME_MOVE_INFO);
+    func_0209e8a4(*(void **)(menu + TIME_MOVE_PANELS_OFFSET + 20), TIME_MOVE_EVENT_TITLE);
+    func_0209e8a4(*(void **)(menu + TIME_MOVE_PANELS_OFFSET + 24), TIME_MOVE_EVENT_TITLE);
+    func_0209e8a4(*(void **)(menu + TIME_MOVE_PANELS_OFFSET + 28), TIME_MOVE_EVENT_TITLE);
+    func_0209e8a4(*(void **)(menu + TIME_MOVE_PANELS_OFFSET + 32), TIME_MOVE_EVENT_TITLE);
+    func_0209e8a4(*(void **)(menu + TIME_MOVE_PANELS_OFFSET + 36), TIME_MOVE_EVENT_TITLE);
+    func_0209e8a4(*(void **)(menu + TIME_MOVE_PANELS_OFFSET + 40), TIME_MOVE_EVENT_TITLE);
+    func_0209e8a4(*(void **)(menu + TIME_MOVE_PANELS_OFFSET + 44), TIME_MOVE_EVENT_TITLE);
 }
 
 void func_0209e85c(void) {
