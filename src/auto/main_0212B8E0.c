@@ -354,10 +354,11 @@ s32 func_0212c0a8(void) {
     return 0;
 }
 
+/* Initialize ADXT subsystems and callbacks on the first library reference. */
 void func_0212c0b8(void) {
     data_02156b74 = data_021458c8;
     func_02132be0();
-    if (data_02173ac0[4] == 0) {
+    if (data_02173ac0[ADXT_INITIALIZATION_REFERENCES] == 0) {
         func_0212a98c();
         func_0212a9dc();
         func_02137eac();
@@ -372,7 +373,7 @@ void func_0212c0b8(void) {
         func_021385d4();
         func_0212eae0(func_0212c068, 0);
         func_0212e5ec(func_0212c078, 0);
-        __clear(data_02173ad4, 784);
+        __clear(data_02173ad4, ADXT_PLAYER_POOL_BYTES);
         func_021382fc(2, 1, func_0212c098, 0, data_02156b7c);
         data_02173ac0[1] = func_02138190(4, func_0212c0a8, 0, data_02156b8c);
         data_02173ac0[3] = func_02138190(5, func_0212c088, 0, data_02156b9c);
@@ -381,7 +382,7 @@ void func_0212c0b8(void) {
         func_02128580(0x3c);
         func_0212a9e8();
     }
-    data_02173ac0[4]++;
+    data_02173ac0[ADXT_INITIALIZATION_REFERENCES]++;
 }
 
 extern s32 data_02173ac0[];
