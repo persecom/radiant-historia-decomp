@@ -405,21 +405,27 @@ u8 *func_02134908(void **sources, s32 channelCount, s32 bufferAddress) {
     return stream;
 }
 
-void func_02134b34(u8 *p){
-s32 i=0,j; s32 zero=0;
-if(!p)return;
-func_02134cb4(p,0,1);func_02134c00(p,0);
-for(i=0;i<*(s8 *)(p+2);i++){
-for(j=0;j<*(s32 *)((u8 *)data_021756d8+0x2bc);j++){
-if(((u8 *)data_021756d8)[0x2c0+j]==*(s16 *)(*(u8 **)(p+4*i+0x20)+2)){
-((u8 *)data_021756d8)[0x2c8+j]=zero;break;
-}}
-if(**(u16 **)(p+4*i+0x20)!=0){
-*(u32 *)(*(u8 **)(p+4*i+0x20)+0x30)=zero;
-**(u16 **)(p+4*i+0x20)=zero;
-}
-}
-func_021144f0(p+0x34);p[0]=0;
+/* Stop an RNA stream, release its playback channels, and destroy its sound stream. */
+void func_02134b34(u8 *stream) {
+    s32 channel = 0, poolSlot;
+    s32 zero = 0;
+    if (!stream) return;
+    func_02134cb4(stream, 0, 1);
+    func_02134c00(stream, 0);
+    for (channel = 0; channel < *(s8 *)(stream + RNA_CHANNEL_COUNT); channel++) {
+        for (poolSlot = 0; poolSlot < *(s32 *)((u8 *)data_021756d8 + RNA_POOL_CHANNEL_COUNT); poolSlot++) {
+            if (((u8 *)data_021756d8)[RNA_POOL_CHANNEL_IDS + poolSlot] == *(s16 *)(*(u8 **)(stream + 4 * channel + RNA_CHANNELS) + RNA_CHANNEL_ID)) {
+                ((u8 *)data_021756d8)[RNA_POOL_CHANNEL_USED + poolSlot] = zero;
+                break;
+            }
+        }
+        if (**(u16 **)(stream + 4 * channel + RNA_CHANNELS) != 0) {
+            *(u32 *)(*(u8 **)(stream + 4 * channel + RNA_CHANNELS) + RNA_CHANNEL_OWNER) = zero;
+            **(u16 **)(stream + 4 * channel + RNA_CHANNELS) = zero;
+        }
+    }
+    func_021144f0(stream + RNA_SOUND_STREAM);
+    stream[0] = 0;
 }
 
 extern void func_021146b8(void *);
