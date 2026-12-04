@@ -22,7 +22,9 @@ enum FieldActorAiOffset {
     FIELD_AI_MOVE_SPEED = 0x1a,
     FIELD_ACTOR_MOVE_BLOCKED_TICKS = 0x98,
     FIELD_ACTOR_MOVE_CONTACT_FLAGS = 0xa4,
-    FIELD_ACTOR_AI_TARGET = 0x1b4
+    FIELD_ACTOR_AI_TARGET = 0x1b4,
+    FIELD_ACTOR_AI_TARGET_Y = 0x1b8,
+    FIELD_AI_PURSUIT_OVERSHOOT = 128
 };
 /* Construction fields; model ID selects resources, instance ID identifies the actor. */
 enum FieldActorCreateLayout {
