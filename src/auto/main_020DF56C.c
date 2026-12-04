@@ -49,35 +49,35 @@ void func_020df56c(void *arg0, s32 arg1) {
 }
 
 extern u8 *func_020ddb90(u16);
-void func_020df5dc(s32 arg0) {
-    u8 *node;
-    u8 *res;
-
-    if (arg0 != 0) {
-        node = *(u8 **)(data_02160a6c + 0xb8);
-        while (node != NULL) {
-            res = func_020ddb90((u16)(*(u16 *)(node + 0x90) + 0x135));
-            if (res != NULL) {
-                *(u32 *)(res + 0x80) |= 0x2000;
+void func_020df5dc(s32 setFlag) {
+    /* Toggle flag 0x2000 on both auxiliary actors associated with each party actor. */
+    u8 *partyActor;
+    u8 *auxiliaryActor;
+    if (setFlag != 0) {
+        partyActor = *(u8 **)(data_02160a6c + 0xb8);
+        while (partyActor != NULL) {
+            auxiliaryActor = func_020ddb90((u16)(*(u16 *)(partyActor + BATTLE_ACTOR_ID_OFFSET) + 0x135));
+            if (auxiliaryActor != NULL) {
+                *(u32 *)(auxiliaryActor + BATTLE_ACTOR_FLAGS) |= 0x2000;
             }
-            res = func_020ddb90((u16)(*(u16 *)(node + 0x90) + 0x13f));
-            if (res != NULL) {
-                *(u32 *)(res + 0x80) |= 0x2000;
+            auxiliaryActor = func_020ddb90((u16)(*(u16 *)(partyActor + BATTLE_ACTOR_ID_OFFSET) + 0x13f));
+            if (auxiliaryActor != NULL) {
+                *(u32 *)(auxiliaryActor + BATTLE_ACTOR_FLAGS) |= 0x2000;
             }
-            node = *(u8 **)(node + 0x174);
+            partyActor = *(u8 **)(partyActor + BATTLE_ACTOR_NEXT_B8);
         }
     } else {
-        node = *(u8 **)(data_02160a6c + 0xb8);
-        while (node != NULL) {
-            res = func_020ddb90((u16)(*(u16 *)(node + 0x90) + 0x135));
-            if (res != NULL) {
-                *(u32 *)(res + 0x80) &= ~0x2000;
+        partyActor = *(u8 **)(data_02160a6c + 0xb8);
+        while (partyActor != NULL) {
+            auxiliaryActor = func_020ddb90((u16)(*(u16 *)(partyActor + BATTLE_ACTOR_ID_OFFSET) + 0x135));
+            if (auxiliaryActor != NULL) {
+                *(u32 *)(auxiliaryActor + BATTLE_ACTOR_FLAGS) &= ~0x2000;
             }
-            res = func_020ddb90((u16)(*(u16 *)(node + 0x90) + 0x13f));
-            if (res != NULL) {
-                *(u32 *)(res + 0x80) &= ~0x2000;
+            auxiliaryActor = func_020ddb90((u16)(*(u16 *)(partyActor + BATTLE_ACTOR_ID_OFFSET) + 0x13f));
+            if (auxiliaryActor != NULL) {
+                *(u32 *)(auxiliaryActor + BATTLE_ACTOR_FLAGS) &= ~0x2000;
             }
-            node = *(u8 **)(node + 0x174);
+            partyActor = *(u8 **)(partyActor + BATTLE_ACTOR_NEXT_B8);
         }
     }
 }
