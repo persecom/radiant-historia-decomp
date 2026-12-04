@@ -59,37 +59,38 @@ void func_020c7448(void *arg0) {
     }
 }
 
-s32 func_020c745c(void *arg0) {
-    if (*(s32 *)((u8 *)arg0 + 0x30) == 0) {
-        return 1;
+s32 func_020c745c(void *fadeTask) {
+    /* Advance the repeating UI fade and apply either stepped or interpolated alpha. */
+    if (*(s32 *)((u8 *)fadeTask + UI_FADE_TARGET) == 0) {
+        return UI_FADE_NO_TARGET;
     }
-    switch (*(u8 *)((u8 *)arg0 + 0x3a)) {
+    switch (*(u8 *)((u8 *)fadeTask + UI_FADE_PHASE)) {
     case 0: {
-        u16 max = *(u16 *)((u8 *)arg0 + 0x38);
-        *(u16 *)((u8 *)arg0 + 0x36) += 1;
-        if (*(u16 *)((u8 *)arg0 + 0x36) > max) {
-            *(u8 *)((u8 *)arg0 + 0x3a) = 1;
-            *(u16 *)((u8 *)arg0 + 0x36) = max;
+        u16 duration = *(u16 *)((u8 *)fadeTask + UI_FADE_DURATION);
+        *(u16 *)((u8 *)fadeTask + UI_FADE_TICK) += 1;
+        if (*(u16 *)((u8 *)fadeTask + UI_FADE_TICK) > duration) {
+            *(u8 *)((u8 *)fadeTask + UI_FADE_PHASE) = 1;
+            *(u16 *)((u8 *)fadeTask + UI_FADE_TICK) = duration;
         }
         break;
     }
     case 1:
-        *(u16 *)((u8 *)arg0 + 0x36) -= 1;
-        if (*(u16 *)((u8 *)arg0 + 0x36) == 0) {
-            *(u16 *)((u8 *)arg0 + 0x36) = 0;
-            *(u8 *)((u8 *)arg0 + 0x3a) = 0;
+        *(u16 *)((u8 *)fadeTask + UI_FADE_TICK) -= 1;
+        if (*(u16 *)((u8 *)fadeTask + UI_FADE_TICK) == 0) {
+            *(u16 *)((u8 *)fadeTask + UI_FADE_TICK) = 0;
+            *(u8 *)((u8 *)fadeTask + UI_FADE_PHASE) = 0;
         }
         break;
     }
-    switch (*(u8 *)((u8 *)arg0 + 0x34)) {
+    switch (*(u8 *)((u8 *)fadeTask + UI_FADE_MODE)) {
     case 0:
-        func_020c74fc(arg0);
+        func_020c74fc(fadeTask);
         break;
     case 1:
-        func_020c753c(arg0);
+        func_020c753c(fadeTask);
         break;
     }
-    return 0;
+    return UI_FADE_RUNNING;
 }
 
 void func_020c74fc(void *arg0) {
