@@ -2,6 +2,14 @@
  * in new headers next to it. */
 #ifndef COMMON_H
 #define COMMON_H
+/* Value widgets share selected/normal style pairs and optional inline entry values. */
+enum UiListValueLayout {
+    UI_LIST_STYLE_NORMAL_VALUES = 0x22,
+    UI_LIST_STYLE_SELECTED_VALUES = 0x26,
+    UI_LIST_ENTRY_INLINE_VALUE = 4,
+    UI_LIST_ENTRY_VALUE = 8,
+    UI_LIST_VALUE_WIDGET_STYLE = 0x30
+};
 /* ADX service state words: callbacks, their arguments, and the reentry phase. */
 enum AdxServiceStateWord {
     ADX_SERVICE_AFTER_CALLBACK = 0,
