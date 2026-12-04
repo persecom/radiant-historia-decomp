@@ -13,9 +13,7 @@ extern const Unk20 data_02143dcc;
 extern const Unk20 data_02143e30;
 extern const Unk20 data_02143df4;
 extern const Unk20 data_02143e1c;
-typedef struct {
-    s32 data[16];
-} Unk64;
+typedef ActorPreloadRuleTable Unk64;
 extern const Unk64 data_02143e4c;
 extern const ActorPreloadIdTable data_02143e8c;
 s32 _s32_div_f(s32,s32);
