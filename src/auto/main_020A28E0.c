@@ -57,26 +57,27 @@ extern void func_020a2eb4(void);
 extern void func_020a2ee4(void);
 extern void func_0203be4c(void *);
 extern void func_020a3128(u16);
+/* Load field-event metadata from _feelist.csv and mark completed events. */
 void func_020a28e0(void) {
-u8 path[32],buf[32];
-u8 *base=(u8 *)data_021600b0[0];
-u8 *node;
-void *file;
-s32 flag=0;
-func_02005e80(path,data_02148ac8);
-node=*(u8 **)(base+0x134);
-while(node){
-file=func_021092d8(path);
-if(func_02092ab0(file,*(u16 *)node)!=-1){
-*(u16 *)(node+2)=func_02092994(file,0);
-*(u16 *)(node+6)=func_02092994(file,0);
-*(u16 *)(node+8)=func_02092994(file,0);
-func_02005e80(buf,data_02148ae4,*(u16 *)node);
-if(*(u16 *)node!=32) flag=*(u16 *)node+0x19f;
-if(func_020bdba0((u16)flag)==1) node[4]|=1;
+u8 csvPath[32],eventName[32];
+u8 *timeMoveState=(u8 *)data_021600b0[0];
+u8 *fieldEvent;
+void *csv;
+s32 completionFlag=0;
+func_02005e80(csvPath,data_02148ac8);
+fieldEvent=*(u8 **)(timeMoveState+TIME_MOVE_FIELD_EVENT_LIST);
+while(fieldEvent){
+csv=func_021092d8(csvPath);
+if(func_02092ab0(csv,*(u16 *)fieldEvent)!=-1){
+*(u16 *)(fieldEvent+2)=func_02092994(csv,0);
+*(u16 *)(fieldEvent+6)=func_02092994(csv,0);
+*(u16 *)(fieldEvent+8)=func_02092994(csv,0);
+func_02005e80(eventName,data_02148ae4,*(u16 *)fieldEvent);
+if(*(u16 *)fieldEvent!=32) completionFlag=*(u16 *)fieldEvent+TIME_MOVE_FIELD_EVENT_FLAG_BASE;
+if(func_020bdba0((u16)completionFlag)==1) fieldEvent[TIME_MOVE_FIELD_EVENT_FLAGS]|=1;
 }
-if(file) func_021093b0(file);
-node=*(u8 **)(node+16);
+if(csv) func_021093b0(csv);
+fieldEvent=*(u8 **)(fieldEvent+TIME_MOVE_FIELD_EVENT_NEXT);
 }
 }
 
