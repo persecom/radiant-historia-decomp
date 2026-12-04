@@ -27,33 +27,21 @@ extern void func_0200813c(s32);
 
 extern void func_02116a5c(void *, u32, void *, void *, u16);
 
-BOOL func_02116ee0(void* expHeap, void* region)
+/* Return a region to the free list, merging adjacent blocks on both sides. */
+BOOL func_02116ee0(void* freeList, void* region)
 {
-    typedef struct Block {
-        u16 signature;
-        u16 attribute;
-        u32 blockSize;
-        struct Block* prev;
-        struct Block* next;
-    } Block;
-
-    typedef struct Region {
-        u8* start;
-        u8* end;
-    } Region;
-
-    Region* original = (Region*)region;
-    Region merged = *original;
-    Block* block = *(Block**)expHeap;
-    Block* prev = NULL;
+    ExpHeapRegion* original = (ExpHeapRegion*)region;
+    ExpHeapRegion merged = *original;
+    ExpHeapFreeBlock* block = *(ExpHeapFreeBlock**)freeList;
+    ExpHeapFreeBlock* previousBlock = NULL;
 
     while (block != NULL) {
         if ((u8*)block < original->start) {
-            prev = block;
+            previousBlock = block;
         } else {
             if ((u8*)block == original->end) {
                 merged.end = (u8*)(block->blockSize + (u32)(block + 1));
-                func_02116b1c(expHeap, block);
+                func_02116b1c(freeList, block);
             }
             break;
         }
@@ -61,19 +49,19 @@ BOOL func_02116ee0(void* expHeap, void* region)
         block = block->next;
     }
 
-    if (prev != NULL) {
-        if ((u8*)(prev->blockSize + (u32)(prev + 1)) == original->start) {
-            merged.start = (u8*)prev;
-            prev = (Block*)func_02116b1c(expHeap, prev);
+    if (previousBlock != NULL) {
+        if ((u8*)(previousBlock->blockSize + (u32)(previousBlock + 1)) == original->start) {
+            merged.start = (u8*)previousBlock;
+            previousBlock = (ExpHeapFreeBlock*)func_02116b1c(freeList, previousBlock);
         }
     }
 
-    if ((u32)(merged.end - merged.start) < 0x10) {
+    if ((u32)(merged.end - merged.start) < EXP_HEAP_BLOCK_HEADER_SIZE) {
         return 0;
     }
 
-    block = (Block*)func_02116b74(&merged, 0x4652);
-    func_02116b44(expHeap, block, prev);
+    block = (ExpHeapFreeBlock*)func_02116b74(&merged, EXP_HEAP_FREE_SIGNATURE);
+    func_02116b44(freeList, block, previousBlock);
 
     return 1;
 }
