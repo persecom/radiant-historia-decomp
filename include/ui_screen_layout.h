@@ -56,4 +56,10 @@ enum UiCatalogLayout {
     UI_CATALOG_LIST_SIZE = 0x0c,
     UI_CATALOG_RECORD_NEXT = 0x28
 };
+/* Value rows widen their frame widgets and move the label to leave room for digits. */
+enum UiValueRowLayout {
+    UI_VALUE_ROW_FRAME_FIRST = 0, UI_VALUE_ROW_FRAME_SECOND = 3,
+    UI_VALUE_ROW_LABEL = 2, UI_VALUE_ROW_FRAME_WIDTH = 200,
+    UI_VALUE_ROW_LABEL_X = 20, UI_VALUE_ROW_WIDGET_WIDTH = 0x3e
+};
 #endif
