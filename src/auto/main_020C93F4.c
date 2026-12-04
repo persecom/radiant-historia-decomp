@@ -116,14 +116,15 @@ void func_020c94c8(u8 *arg0, u16 arg1, u16 arg2) {
     func_020c94dc(arg0);
 }
 
-void func_020c94dc(u8 *arg0) {
-    u8 *obj = ui_child_list_get(*(void **)(arg0 + 0x30), 0);
-    ((void (*)(u8 *, s16))(*(void **)(obj + 0x10)))(obj, *(s16 *)(arg0 + 0x34) + *(u16 *)(arg0 + 0x52) - *(s16 *)(obj + 0x3e));
-    ((void (*)(u8 *, s16))(*(void **)(obj + 0x14)))(obj, *(s16 *)(arg0 + 0x36) + *(u16 *)(arg0 + 0x54) - *(s16 *)(obj + 0x40));
-    obj = ui_child_list_get(*(void **)(arg0 + 0x30), 1);
-    ((void (*)(u8 *, s16))(*(void **)(obj + 0x10)))(obj, *(s16 *)(arg0 + 0x34) + *(u16 *)(arg0 + 0x52) - *(s16 *)(obj + 0x3e));
-    ((void (*)(u8 *, s16))(*(void **)(obj + 0x14)))(obj, *(s16 *)(arg0 + 0x36));
-    func_020c9590(arg0);
+void func_020c94dc(u8 *scrollList) {
+    /* Align the bottom and top decorations at the list's right edge, then resize the third child. */
+    u8 *child = ui_child_list_get(*(void **)(scrollList + UI_SCROLL_CHILDREN), 0);
+    ((void (*)(u8 *, s16))(*(void **)(child + UI_CHILD_SET_X)))(child, *(s16 *)(scrollList + UI_SCROLL_X) + *(u16 *)(scrollList + UI_SCROLL_RIGHT_OFFSET) - *(s16 *)(child + UI_SCROLL_CHILD_WIDTH));
+    ((void (*)(u8 *, s16))(*(void **)(child + UI_CHILD_SET_Y)))(child, *(s16 *)(scrollList + UI_SCROLL_Y) + *(u16 *)(scrollList + UI_SCROLL_BOTTOM_OFFSET) - *(s16 *)(child + UI_SCROLL_CHILD_HEIGHT));
+    child = ui_child_list_get(*(void **)(scrollList + UI_SCROLL_CHILDREN), 1);
+    ((void (*)(u8 *, s16))(*(void **)(child + UI_CHILD_SET_X)))(child, *(s16 *)(scrollList + UI_SCROLL_X) + *(u16 *)(scrollList + UI_SCROLL_RIGHT_OFFSET) - *(s16 *)(child + UI_SCROLL_CHILD_WIDTH));
+    ((void (*)(u8 *, s16))(*(void **)(child + UI_CHILD_SET_Y)))(child, *(s16 *)(scrollList + UI_SCROLL_Y));
+    func_020c9590(scrollList);
 }
 
 void func_020c9590(u8 *arg0) {
