@@ -381,24 +381,25 @@ void *func_0210edac(u32 allocationKey, u8 kind) {
     return allocation;
 }
 
-u32 func_0210ee58(s32 arg0, s32 arg1, s32 arg2) {
-    u8 *p;
-    u32 ret;
+u32 func_0210ee58(s32 byteCount, s32 is4x4Compressed, s32 options) {
+    /* Reuse a named texture allocation or allocate and track a new VRAM key. */
+    u8 *allocation;
+    u32 allocationKey;
 
     if (data_02162b00[0] == '\0') {
-        return (*(u32 (**)(s32, s32, s32))((u8 *)data_02162a54 + 0xc))(arg0, arg1, arg2);
+        return (*(u32 (**)(s32, s32, s32))((u8 *)data_02162a54 + VRAM_HOOK_SAVED_TEXTURE_ALLOC))(byteCount, is4x4Compressed, options);
     }
     data_02162a54[0]++;
-    p = func_0210ec9c(data_02162b00, *(volatile u16 *)&data_02162a54[0], 0);
-    if (p != NULL) {
-        *(u16 *)(p + 0x14) += 1;
-        return *(u32 *)(p + 8);
+    allocation = func_0210ec9c(data_02162b00, *(volatile u16 *)&data_02162a54[0], 0);
+    if (allocation != NULL) {
+        *(u16 *)(allocation + NAMED_VRAM_REFERENCES) += 1;
+        return *(u32 *)(allocation + NAMED_VRAM_ALLOCATION_KEY);
     }
-    ret = (*(u32 (**)(s32, s32, s32))((u8 *)data_02162a54 + 0xc))(arg0, arg1, arg2);
-    if (ret != 0) {
-        func_0210edac(ret, 0);
+    allocationKey = (*(u32 (**)(s32, s32, s32))((u8 *)data_02162a54 + VRAM_HOOK_SAVED_TEXTURE_ALLOC))(byteCount, is4x4Compressed, options);
+    if (allocationKey != 0) {
+        func_0210edac(allocationKey, 0);
     }
-    return ret;
+    return allocationKey;
 }
 
 void func_0210eef8(u32 arg0) {
