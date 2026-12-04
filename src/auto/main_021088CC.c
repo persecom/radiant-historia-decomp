@@ -291,15 +291,16 @@ void func_02108eec(u32 arg0, u32 arg1) {
     func_02109264(arg0);
 }
 
-void func_02108f58(u32 arg0) {
-    u16 i, j;
-    if (arg0 >= 2) return;
-    for (i = 0; i < 100; i++) {
-        func_02108d34(arg0, func_02020604(0x3f800000, func_020201f4(0x3dcccccd, func_0201f884(i / 10))));
+void func_02108f58(u32 channel) {
+    /* Fade music down in ten steps, servicing streaming, then pause the player. */
+    u16 fadeTick, pauseTick;
+    if (channel >= ADX_MUSIC_PLAYER_COUNT) return;
+    for (fadeTick = 0; fadeTick < 100; fadeTick++) {
+        func_02108d34(channel, func_02020604(ADX_MUSIC_VOLUME_ONE_BITS, func_020201f4(0x3dcccccd, func_0201f884(fadeTick / 10))));
         func_02108ffc();
     }
-    for (j = 0; j < 5; j++) {
-        func_02108c24(arg0, 0);
+    for (pauseTick = 0; pauseTick < 5; pauseTick++) {
+        func_02108c24(channel, 0);
         func_02108ffc();
     }
 }
