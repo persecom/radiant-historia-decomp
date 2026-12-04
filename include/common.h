@@ -3107,6 +3107,12 @@ enum AudioStreamPlayerLayout {
     AUDIO_DECODER_FINISHED = 3
 };
 
+/* Instrument iterator records: PCM wave index and wave-archive slot follow the type. */
+enum SoundInstrumentRecordLayout {
+    SOUND_INSTRUMENT_RECORD_BYTES = 12, SOUND_INSTRUMENT_PCM = 1,
+    SOUND_INSTRUMENT_WAVE_INDEX = 2, SOUND_INSTRUMENT_ARCHIVE_SLOT = 4
+};
+
 enum EventScriptTaskLayout {
     EVENT_TASK_BYTES = 0x6c,
     EVENT_TASK_CALLBACK = 0, EVENT_TASK_KIND = 4, EVENT_TASK_CONTEXT = 8,
