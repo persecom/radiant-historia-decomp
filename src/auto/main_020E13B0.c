@@ -216,21 +216,22 @@ func_020c33d8(position,0,0,0x1f,0x1f,0x11,0x18);
 }
 
 extern u8 **data_02160244;
+/* Draw a textured base overlay at every existing battle-grid cell. */
 void func_020e1b00(void) {
-    u16 i;
+    u16 cell;
     if (data_02160244 == NULL) {
         return;
     }
-    *(volatile u32 *)0x040004a4 = 0x1f00c0;
-    func_020a3bbc(0x27);
-    for (i = 0; i < 0xc; i++) {
-        u8 *node = *(u8 **)((u8 *)data_02160244 + i * 4 + 8);
+    *(volatile u32 *)QUAD_GX_POLYGON_ATTR = BATTLE_CELL_POLYGON_ATTR;
+    func_020a3bbc(BATTLE_CELL_BASE_TEXTURE);
+    for (cell = 0; cell < BATTLE_CELL_COUNT; cell++) {
+        u8 *node = *(u8 **)((u8 *)data_02160244 + cell * 4 + BATTLE_CELL_POINTERS);
         if (node != NULL) {
-            u32 args[3];
-            args[0] = *(u32 *)(node + 4);
-            args[1] = 0x22000;
-            args[2] = *(u32 *)(node + 0xc);
-            func_020c34c8(args, 0, 0, 0x3f, 0x3f, 0x11, 0x18, 0x7fea);
+            u32 translation[3];
+            translation[0] = *(u32 *)(node + BATTLE_CELL_NODE_X);
+            translation[1] = BATTLE_CELL_BASE_HEIGHT;
+            translation[2] = *(u32 *)(node + BATTLE_CELL_NODE_Z);
+            func_020c34c8(translation, 0, 0, BATTLE_CELL_HIGHLIGHT_TEXTURE_SIZE, BATTLE_CELL_HIGHLIGHT_TEXTURE_SIZE, BATTLE_CELL_HALF_WIDTH, BATTLE_CELL_HALF_DEPTH, BATTLE_CELL_BASE_COLOR);
         }
     }
 }
