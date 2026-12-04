@@ -497,18 +497,19 @@ void func_02119d48(u8 *arg0) {
     *(void **)(arg0 + 0x24) = func_02119694;
 }
 
-void func_02119da4(u32 arg0) {
- s32 i;
- data_0216f234.f8 = arg0;
- data_0216f234.fc = 0;
- *(volatile u16 *)data_02155eb0 = 0xfffe;
- for (i=0;i<(s32)*(volatile u16 *)&data_0216f234.f0;i++) MI_CpuFill32(data_0216f9c4[i].f10,0xffffffff,0x10);
- data_0216f234.f0=0;
- data_0216f234.f2=0;
- MI_CpuFill32(data_0216f2c4,0,0x100);
- *(volatile u32 *)0x04000444=0;
- *(volatile u32 *)0x04000454=0;
- func_02119150();
+/* Begin a cell-renderer pass with empty transform caches and an identity geometry matrix. */
+void func_02119da4(u32 renderer) {
+    s32 matrixIndex;
+    data_0216f234.f8 = renderer;
+    data_0216f234.fc = 0;
+    *(volatile u16 *)data_02155eb0 = CELL_RENDERER_INVALID_MATRIX;
+    for (matrixIndex = 0; matrixIndex < (s32)*(volatile u16 *)&data_0216f234.f0; matrixIndex++) MI_CpuFill32(data_0216f9c4[matrixIndex].f10, 0xffffffff, CELL_RENDERER_MATRIX_CACHE_BYTES);
+    data_0216f234.f0 = 0;
+    data_0216f234.f2 = 0;
+    MI_CpuFill32(data_0216f2c4, 0, CELL_RENDERER_STATE_CACHE_BYTES);
+    *(volatile u32 *)CELL_RENDERER_MATRIX_POP_REGISTER = 0;
+    *(volatile u32 *)CELL_RENDERER_MATRIX_IDENTITY_REGISTER = 0;
+    func_02119150();
 }
 
 void func_02119e4c(void) {
