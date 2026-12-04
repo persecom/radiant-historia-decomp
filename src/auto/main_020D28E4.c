@@ -338,25 +338,26 @@ void func_020d30a0(void) {
 
 extern void func_020c3020(void *);
 extern void func_02026578(void *);
+/* Clean up actors marked for removal, accumulating their two battle totals and removing their turns. */
 void func_020d30d4(void) {
-    u8 *node;
-    u8 *next;
+    u8 *actor;
+    u8 *nextActor;
 
     if (data_02160a6c == NULL) {
         return;
     }
-    node = (u8 *)data_02160a6c->unk64;
-    while (node != NULL) {
-        next = *(u8 **)(node + 0x134);
-        if (*(u8 *)(node + 0xa5) == 1) {
-            if (*(u32 *)(node + 0x80) & 1) {
-                *(u32 *)((u8 *)data_02160a6c + 0x124) += *(u32 *)(*(u8 **)(node + 0x118) + 0x50);
-                *(u32 *)((u8 *)data_02160a6c + 0x128) += *(u32 *)(*(u8 **)(node + 0x118) + 0x80);
+    actor = (u8 *)data_02160a6c->unk64;
+    while (actor != NULL) {
+        nextActor = *(u8 **)(actor + 0x134);
+        if (*(u8 *)(actor + 0xa5) == 1) {
+            if (*(u32 *)(actor + ACTOR_FLAGS_OFFSET) & 1) {
+                *(u32 *)((u8 *)data_02160a6c + 0x124) += *(u32 *)(*(u8 **)(actor + ACTOR_RESOURCE_118) + 0x50);
+                *(u32 *)((u8 *)data_02160a6c + 0x128) += *(u32 *)(*(u8 **)(actor + ACTOR_RESOURCE_118) + 0x80);
             }
-            ((void (*)(void *))func_020d2f44)(node);
-            func_020c3020(node);
+            ((void (*)(void *))func_020d2f44)(actor);
+            func_020c3020(actor);
         }
-        node = next;
+        actor = nextActor;
     }
 }
 
