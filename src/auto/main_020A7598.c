@@ -141,19 +141,20 @@ void func_020a7598(void *spriteList) {
 
 void func_020a76cc(void)
 {
-  u8 *p = data_021600e4;
-  void **new_var2;
-  void **new_var;
-  func_020a78f0();
-  new_var = (void **) (p + 0x154);
-  new_var2 = new_var;
-  if ((*new_var2) == NULL)
-  {
-    *new_var2 = func_020c6d5c(6);
-    func_020c7654(*new_var2, 2, 0x80008000, 0, 0, 0xa0, 0, 6, 0);
-    func_020a7834();
-  }
-  func_020a773c();
+    /* Rebuild title markers, initialize the animated cursor, and refresh marker styles. */
+    u8 *titleState = data_021600e4;
+    void **cursorHandle;
+    void **cursorSlot;
+    func_020a78f0();
+    cursorSlot = (void **)(titleState + TITLE_MARKER_SPRITE);
+    cursorHandle = cursorSlot;
+    if ((*cursorHandle) == NULL)
+    {
+        *cursorHandle = func_020c6d5c(6);
+        func_020c7654(*cursorHandle, 2, 0x80008000, 0, 0, 0xa0, 0, 6, 0);
+        func_020a7834();
+    }
+    func_020a773c();
 }
 
 void func_020a773c(void) {
