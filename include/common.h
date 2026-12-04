@@ -2,6 +2,21 @@
  * in new headers next to it. */
 #ifndef COMMON_H
 #define COMMON_H
+/* Rules position widgets relative to the top or bottom of a sliding list panel. */
+typedef struct UiListEdgeRule {
+    unsigned short widgetId;
+    short edge;
+} UiListEdgeRule;
+typedef struct UiListEdgeRuleTriple {
+    unsigned short words[6];
+} UiListEdgeRuleTriple;
+enum UiListEdgeLayout {
+    UI_LIST_EDGE_BOTTOM = 0, UI_LIST_EDGE_TOP = 1,
+    UI_LIST_EDGE_RULE_COUNT = 3,
+    UI_LIST_EDGE_WIDGETS_OFFSET = 0x4c,
+    UI_LIST_EDGE_DISPLACEMENT_OFFSET = 0x94,
+    UI_LIST_EDGE_BOTTOM_Y = 0xa0
+};
 /* Field message setup: resource, drawing context, and embedded message reader. */
 enum FieldMessageLayout {
     FIELD_MESSAGE_STATE = 4, FIELD_MESSAGE_RESOURCE = 0xa4,
