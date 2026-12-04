@@ -264,37 +264,38 @@ void func_020263b4(void *arg0, u32 arg1)
   *((u32 *) ((*((u8 **) (((u8 *) arg0) + 0x118))) + 0x8c)) &= ~mask;
 }
 
-void func_0202647c(u8 *arg0, s32 arg1) {
-    u32 mask = 0;
-    switch (arg1) {
+void func_0202647c(u8 *actor, s32 statusId) {
+    /* Remove an auxiliary battle status and clear its stored values and active bit. */
+    u32 statusMask = 0;
+    switch (statusId) {
         case 0xab:
-            mask = 8;
+            statusMask = 8;
             break;
         case 0xac:
-            mask = 0x10;
+            statusMask = 0x10;
             break;
         case 0xaf:
-            mask = 0x20;
+            statusMask = 0x20;
             break;
     }
-    if ((*(u32 *)(*(u8 **)(arg0 + 0x118) + 0x90) & mask) == 0) {
+    if ((*(u32 *)(*(u8 **)(actor + BATTLE_AUX_ACTOR_DATA) + BATTLE_AUX_STATUS_FLAGS) & statusMask) == 0) {
         return;
     }
-    ((void (*)(void *, void *))func_020226c0)(*(void **)(*(u8 **)(arg0 + 0x118) + 0x60), ((void *(*)(void *, s32))func_02022558)(*(void **)(*(u8 **)(arg0 + 0x118) + 0x60), arg1));
-    switch (arg1) {
+    ((void (*)(void *, void *))func_020226c0)(*(void **)(*(u8 **)(actor + BATTLE_AUX_ACTOR_DATA) + BATTLE_AUX_STATUS_LIST), ((void *(*)(void *, s32))func_02022558)(*(void **)(*(u8 **)(actor + BATTLE_AUX_ACTOR_DATA) + BATTLE_AUX_STATUS_LIST), statusId));
+    switch (statusId) {
         case 0xab:
-            *(u16 *)(*(u8 **)(arg0 + 0x118) + 0x94) = 0;
-            *(u16 *)(*(u8 **)(arg0 + 0x118) + 0x96) = 0;
+            *(u16 *)(*(u8 **)(actor + BATTLE_AUX_ACTOR_DATA) + BATTLE_AUX_STATUS_AB_VALUE_0) = 0;
+            *(u16 *)(*(u8 **)(actor + BATTLE_AUX_ACTOR_DATA) + BATTLE_AUX_STATUS_AB_VALUE_1) = 0;
             break;
         case 0xac:
-            *(u16 *)(*(u8 **)(arg0 + 0x118) + 0x98) = 0;
-            *(u16 *)(*(u8 **)(arg0 + 0x118) + 0x9a) = 0;
+            *(u16 *)(*(u8 **)(actor + BATTLE_AUX_ACTOR_DATA) + BATTLE_AUX_STATUS_AC_VALUE_0) = 0;
+            *(u16 *)(*(u8 **)(actor + BATTLE_AUX_ACTOR_DATA) + BATTLE_AUX_STATUS_AC_VALUE_1) = 0;
             break;
         case 0xaf:
-            *(u16 *)(*(u8 **)(arg0 + 0x118) + 0x9c) = 0;
+            *(u16 *)(*(u8 **)(actor + BATTLE_AUX_ACTOR_DATA) + BATTLE_AUX_STATUS_AF_VALUE) = 0;
             break;
     }
-    *(u32 *)(*(u8 **)(arg0 + 0x118) + 0x90) &= ~mask;
+    *(u32 *)(*(u8 **)(actor + BATTLE_AUX_ACTOR_DATA) + BATTLE_AUX_STATUS_FLAGS) &= ~statusMask;
 }
 
 void *func_02026548(void) {
