@@ -39,42 +39,43 @@ void func_020ecaa4(void *);
 void func_0210da14(void *);
 void func_0210db10(void *);
 void func_02046e30(void) {
- void *outer;
- void *zero=NULL;
- u8 *node;
- u8 *prev;
- node = *(u8 **)(data_02160204+0xe8);
- while(node) {
-  if(*(u16 *)(node+0x90)>12000 && *(u16 *)(node+0x90)<=13000) {
-   prev=*(u8 **)(node+0x130);
-   func_02047490(node);
-   node=prev;
-  } else if(*(void **)(node+0x108)) {
-   func_020ecaa4(*(void **)(node+0x108));
-   *(void **)(node+0x108)=NULL;
+ /* Remove transient actors, release actor models and nested lists, and unlink field tasks. */
+ void *nestedListEntry;
+ void *nullPointer=NULL;
+ u8 *actorOrChildList;
+ u8 *previousOrChild;
+ actorOrChildList = *(u8 **)(data_02160204+FIELD_STATE_ACTORS);
+ while(actorOrChildList) {
+  if(*(u16 *)(actorOrChildList+FIELD_ACTOR_ID)>FIELD_ACTOR_TRANSIENT_ID_BASE && *(u16 *)(actorOrChildList+FIELD_ACTOR_ID)<=FIELD_ACTOR_TRANSIENT_ID_LAST) {
+   previousOrChild=*(u8 **)(actorOrChildList+FIELD_ACTOR_PREVIOUS);
+   func_02047490(actorOrChildList);
+   actorOrChildList=previousOrChild;
+  } else if(*(void **)(actorOrChildList+FIELD_ACTOR_MODEL_RESOURCE)) {
+   func_020ecaa4(*(void **)(actorOrChildList+FIELD_ACTOR_MODEL_RESOURCE));
+   *(void **)(actorOrChildList+FIELD_ACTOR_MODEL_RESOURCE)=NULL;
   }
-  node=*(u8 **)(node+0x134);
+  actorOrChildList=*(u8 **)(actorOrChildList+FIELD_ACTOR_NEXT);
  }
- while(*(void **)((u8 *)gFieldMgr+0xa0)) {
-  outer=*(void **)((u8 *)gFieldMgr+0xa0);
-  linked_list_remove((void **)((u8 *)gFieldMgr+0xa0),outer);
-  node=*(u8 **)outer;
-  if(node) {
-   while((prev=*(u8 **)node)!=NULL) {
-    linked_list_remove((void **)node,prev);
-    if(prev) func_0210c5dc(prev);
+ while(*(void **)((u8 *)gFieldMgr+FIELD_MANAGER_NESTED_LISTS)) {
+  nestedListEntry=*(void **)((u8 *)gFieldMgr+FIELD_MANAGER_NESTED_LISTS);
+  linked_list_remove((void **)((u8 *)gFieldMgr+FIELD_MANAGER_NESTED_LISTS),nestedListEntry);
+  actorOrChildList=*(u8 **)nestedListEntry;
+  if(actorOrChildList) {
+   while((previousOrChild=*(u8 **)actorOrChildList)!=NULL) {
+    linked_list_remove((void **)actorOrChildList,previousOrChild);
+    if(previousOrChild) func_0210c5dc(previousOrChild);
    }
   }
-  if(*(void **)outer) {func_0210c5dc(*(void **)outer); *(void **)outer=zero;}
-  if(outer) func_0210c5dc(outer);
+  if(*(void **)nestedListEntry) {func_0210c5dc(*(void **)nestedListEntry); *(void **)nestedListEntry=nullPointer;}
+  if(nestedListEntry) func_0210c5dc(nestedListEntry);
  }
- while(*(void **)((u8 *)gFieldMgr+0xb8)) {
-  void *p=*(void **)((u8 *)gFieldMgr+0xb8);
-  linked_list_remove((void **)((u8 *)gFieldMgr+0xb8),p);
-  if(p) func_0210c5dc(p);
+ while(*(void **)((u8 *)gFieldMgr+FIELD_MANAGER_LIST_B8)) {
+  void *relatedEntry=*(void **)((u8 *)gFieldMgr+FIELD_MANAGER_LIST_B8);
+  linked_list_remove((void **)((u8 *)gFieldMgr+FIELD_MANAGER_LIST_B8),relatedEntry);
+  if(relatedEntry) func_0210c5dc(relatedEntry);
  }
  func_0210da14(gFieldMgr);
- func_0210db10((u8 *)gFieldMgr+0x14);
+ func_0210db10((u8 *)gFieldMgr+FIELD_MANAGER_SECOND_TASK);
 }
 
 /* Allocate a field actor, load its model resources, and register its list links. */
