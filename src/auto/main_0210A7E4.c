@@ -332,21 +332,22 @@ s32 func_0210ae0c(u32 *proxy, u32 *resource, void *allocationName) {
     return 1;
 }
 
-s32 func_0210aee0(u32 arg0, u32 *arg1, s32 arg2, void *arg3) {
-    if ((u32)(arg2 == 0) == 0) {
-        u32 sp4 = 0;
-        if (func_02117878(arg3, &sp4) == 0) {
-            sp4 = 0;
+s32 func_0210aee0(u32 paletteProxy, u32 *paletteData, s32 vramTarget, void *fileAllocation) {
+    /* Upload palette colors using the optional index map, then release the source file. */
+    if ((u32)(vramTarget == 0) == 0) {
+        u32 indexMap = 0;
+        if (func_02117878(fileAllocation, &indexMap) == 0) {
+            indexMap = 0;
         }
-        func_02006dc4(arg1[3], arg1[2]);
-        if (sp4 != 0) {
-            func_02118d0c(arg1, sp4, 0, arg2, arg0);
+        func_02006dc4(paletteData[PALETTE_DATA_PIXELS], paletteData[PALETTE_DATA_SIZE]);
+        if (indexMap != 0) {
+            func_02118d0c(paletteData, indexMap, 0, vramTarget, paletteProxy);
         } else {
-            func_02118c14(arg1, 0, arg2, arg0);
+            func_02118c14(paletteData, 0, vramTarget, paletteProxy);
         }
     }
-    if (arg3 != NULL) {
-        func_0210c5dc(arg3);
+    if (fileAllocation != NULL) {
+        func_0210c5dc(fileAllocation);
     }
     return 1;
 }
