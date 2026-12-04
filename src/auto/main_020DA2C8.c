@@ -102,23 +102,24 @@ void func_020da3e4(u8 *actor) {
     *(u32 *)(actionContext + 0x24) = 0x1773;
 }
 
-BOOL func_020da4f0(u8 *arg0, s32 arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x118);
-    s32 val;
-    u32 x;
-    u16 r;
-    if (*p != 0) {
-        val = 0;
+/* Roll for a critical hit using the unit's bonuses and the supplied chance modifier. */
+BOOL func_020da4f0(u8 *actor, s32 chanceBonus) {
+    u8 *unit = *(u8 **)(actor + BATTLE_ACTOR_UNIT);
+    s32 criticalChance;
+    u32 randomState;
+    u16 roll;
+    if (*unit != 0) {
+        criticalChance = 0;
     } else {
-        val = *(s16 *)(p + 0xba) / 30 + *(s8 *)(p + 0x36) + arg1 + 5;
+        criticalChance = *(s16 *)(unit + BATTLE_UNIT_STAT_BA) / BATTLE_CRITICAL_STAT_DIVISOR + *(s8 *)(unit + BATTLE_CRITICAL_UNIT_BONUS) + chanceBonus + BATTLE_CRITICAL_BASE_CHANCE;
     }
-    if (val >= 75) {
-        val = 74;
+    if (criticalChance >= BATTLE_CRITICAL_CHANCE_LIMIT) {
+        criticalChance = BATTLE_CRITICAL_MAX_CHANCE;
     }
-    x = gLcgState[1] * gLcgState[0] + gLcgState[2];
-    gLcgState[0] = x;
-    r = ((x >> 16) * 100) >> 16;
-    return val >= r;
+    randomState = gLcgState[1] * gLcgState[0] + gLcgState[2];
+    gLcgState[0] = randomState;
+    roll = ((randomState >> 16) * 100) >> 16;
+    return criticalChance >= roll;
 }
 
 /* Calculate damage modifiers and divide damage between the first and subsequent skill hits. */
