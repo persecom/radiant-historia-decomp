@@ -169,30 +169,31 @@ void func_0206753c(u16 textureId) {
     }
 }
 
-void *func_020675e4(u8 arg0, u16 arg1) {
-    u8 *p = func_0210c594(0x68, data_02155c3c);
-    *(u32 *)(p + 0x0) = 0;
-    *(u32 *)(p + 0x4) = 0;
-    *(u32 *)(p + 0x8) = 0;
-    *(u32 *)(p + 0xc) = 0;
-    *(u32 *)(p + 0x10) = 0;
-    *(u32 *)(p + 0x14) = 0;
-    *(u8 *)(p + 0x18) = arg0;
-    *(u16 *)(p + 0x1a) = arg1;
-    *(u16 *)(p + 0x1c) = 0;
-    *(u16 *)(p + 0x22) = 0;
-    *(u16 *)(p + 0x26) = 0;
-    *(u32 *)(p + 0x2c) = 0;
-    *(u16 *)(p + 0x30) = 0;
-    *(u16 *)(p + 0x32) = 0;
-    *(u16 *)(p + 0x34) = 0;
-    *(u16 *)(p + 0x36) = 0;
-    *(u8 *)(p + 0x40) = 0;
-    *(u32 *)(p + 0x44) = 1;
-    *(u32 *)(p + 0x48) = 0;
-    *(u32 *)(p + 0x4c) = 0;
-    func_021167ac(p + 0x54, 0x34);
-    return p;
+/* Allocate an effect, initialize its state, and create its empty particle list. */
+void *func_020675e4(u8 effectId, u16 spawnGroup) {
+    u8 *effect = func_0210c594(FX_EFFECT_BYTES, data_02155c3c);
+    *(u32 *)(effect + 0x0) = 0;
+    *(u32 *)(effect + 0x4) = 0;
+    *(u32 *)(effect + 0x8) = 0;
+    *(u32 *)(effect + 0xc) = 0;
+    *(u32 *)(effect + 0x10) = 0;
+    *(u32 *)(effect + 0x14) = 0;
+    *(u8 *)(effect + FX_EFFECT_ID) = effectId;
+    *(u16 *)(effect + FX_EFFECT_SPAWN_GROUP) = spawnGroup;
+    *(u16 *)(effect + 0x1c) = 0;
+    *(u16 *)(effect + FX_EFFECT_PARAMETER) = 0;
+    *(u16 *)(effect + 0x26) = 0;
+    *(u32 *)(effect + 0x2c) = 0;
+    *(u16 *)(effect + 0x30) = 0;
+    *(u16 *)(effect + 0x32) = 0;
+    *(u16 *)(effect + 0x34) = 0;
+    *(u16 *)(effect + 0x36) = 0;
+    *(u8 *)(effect + FX_EFFECT_FLAGS) = 0;
+    *(u32 *)(effect + 0x44) = 1;
+    *(u32 *)(effect + 0x48) = 0;
+    *(u32 *)(effect + FX_EFFECT_ATTACHMENT) = 0;
+    func_021167ac(effect + FX_EFFECT_PARTICLES, FX_EFFECT_PARTICLE_LINK);
+    return effect;
 }
 
 void func_02067674(void) {
