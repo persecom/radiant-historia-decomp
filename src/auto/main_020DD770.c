@@ -17,6 +17,7 @@ typedef struct UnkStruct_020dd770 {
 } UnkStruct_020dd770;
 
 #include "actor_animation_flags.h"
+#include "actor_owned_resources.h"
 
 extern UnkStruct_02160a68 data_02160a68;
 extern void *data_02160a70;
@@ -45,22 +46,23 @@ typedef union {
 } SqUnion;
 extern s32 data_02162440[];
 extern s32 data_0216242c[];
-void func_020dd770(UnkStruct_020dd770 *arg0) {
-    if (arg0->unk00 != NULL) {
-        func_020ec548(arg0->unk00);
+/* Release an actor's animation resource and owned nodes, then unlink and free it. */
+void func_020dd770(ActorOwnedResources *actor) {
+    if (actor->animationResource != NULL) {
+        func_020ec548(actor->animationResource);
     }
-    if (arg0->unk20 != 0 && arg0->unk24 != NULL) {
-        while (arg0->unk24 != NULL) {
-            void *node = arg0->unk24;
-            linked_list_remove(&arg0->unk24, node);
+    if (actor->ownsNodes != 0 && actor->nodes != NULL) {
+        while (actor->nodes != NULL) {
+            void *node = actor->nodes;
+            linked_list_remove(&actor->nodes, node);
             if (node != NULL) {
                 func_0210c5dc(node);
             }
         }
     }
-    linked_list_remove(data_02160a68.unk04 + 0xf4, arg0);
-    if (arg0 != NULL) {
-        func_0210c5dc(arg0);
+    linked_list_remove(data_02160a68.unk04 + ACTOR_MANAGER_RESOURCE_LIST, actor);
+    if (actor != NULL) {
+        func_0210c5dc(actor);
     }
 }
 
