@@ -177,38 +177,39 @@ void func_020bbe20(u32 slot, u32 char_id) {
     }
 }
 
-void func_020bc2c4(u8 *arg0, u8 arg1) {
-    u8 i;
+/* Add a skill to the first free learned-skill slot, ignoring duplicates and full lists. */
+void func_020bc2c4(u8 *member, u8 skillId) {
+    u8 slot;
     u8 found = 0;
-    if (arg1 <= 100) {
-        for (i = 0; i < 30; i++) {
-            u8 *p = arg0 + i;
-            if (arg1 == p[0x4e]) {
+    if (skillId <= 100) {
+        for (slot = 0; slot < PARTY_SKILL_COUNT; slot++) {
+            u8 *skillSlot = member + slot;
+            if (skillId == skillSlot[PARTY_BODY_SKILLS]) {
                 found = 1;
             }
         }
         if (found) return;
-        for (i = 0; i < 30; i++) {
-            u8 *p = arg0 + i;
-            if (p[0x4e] == 0) {
-                p[0x4e] = arg1;
+        for (slot = 0; slot < PARTY_SKILL_COUNT; slot++) {
+            u8 *skillSlot = member + slot;
+            if (skillSlot[PARTY_BODY_SKILLS] == 0) {
+                skillSlot[PARTY_BODY_SKILLS] = skillId;
                 return;
             }
         }
         return;
     }
-    if (arg1 >= 101) {
-        for (i = 0; i < 15; i++) {
-            u8 *p = arg0 + i;
-            if (arg1 == p[0x6c]) {
+    if (skillId >= 101) {
+        for (slot = 0; slot < PARTY_MANA_SKILL_COUNT; slot++) {
+            u8 *skillSlot = member + slot;
+            if (skillId == skillSlot[PARTY_BODY_MANA_SKILLS]) {
                 found = 1;
             }
         }
         if (found) return;
-        for (i = 0; i < 15; i++) {
-            u8 *p = arg0 + i;
-            if (p[0x6c] == 0) {
-                p[0x6c] = arg1;
+        for (slot = 0; slot < PARTY_MANA_SKILL_COUNT; slot++) {
+            u8 *skillSlot = member + slot;
+            if (skillSlot[PARTY_BODY_MANA_SKILLS] == 0) {
+                skillSlot[PARTY_BODY_MANA_SKILLS] = skillId;
                 return;
             }
         }
