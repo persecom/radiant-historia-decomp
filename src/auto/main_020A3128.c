@@ -216,29 +216,30 @@ void func_020a3244(s32 mode) {
         *(void **)(*(u8 **)data_0216012c + 0x30) = func_020a36ac(table, (u16)entry_count);
 }
 
-void *func_020a36ac(void *arg0, s32 arg1) {
-    s32 i;
-    void *first;
-    void *dst;
-    first = func_0203be10(arg1);
-    dst = first;
-    i = 0;
-    if (arg1 > 0) for (; i < arg1; i++) {
-        u8 *src = (u8 *)arg0 + i * 0x14;
-        s32 b = *(s32 *)(src + 4);
-        if (b == 0) {
-            s32 a = *(s32 *)src;
-            func_0203be60(dst, a, a);
+/* Load texture/palette pairs from descriptors, defaulting the palette name to the texture name. */
+void *func_020a36ac(void *descriptors, s32 entryCount) {
+    s32 entryIndex;
+    void *resources;
+    void *resource;
+    resources = func_0203be10(entryCount);
+    resource = resources;
+    entryIndex = 0;
+    if (entryCount > 0) for (; entryIndex < entryCount; entryIndex++) {
+        u8 *descriptor = (u8 *)descriptors + entryIndex * 0x14;
+        s32 paletteName = *(s32 *)(descriptor + 4);
+        if (paletteName == 0) {
+            s32 textureName = *(s32 *)descriptor;
+            func_0203be60(resource, textureName, textureName);
         } else {
-            s32 a = *(s32 *)src;
-            func_0203be60(dst, a, b);
+            s32 textureName = *(s32 *)descriptor;
+            func_0203be60(resource, textureName, paletteName);
         }
-        *(u32 *)((u8 *)dst + 0x10) = *(u32 *)(src + 8);
-        *(u32 *)((u8 *)dst + 0x14) = *(u32 *)(src + 0xc);
-        *(u32 *)((u8 *)dst + 0x18) = *(u32 *)(src + 0x10);
-        dst = (u8 *)dst + 0x1c;
+        *(u32 *)((u8 *)resource + 0x10) = *(u32 *)(descriptor + 8);
+        *(u32 *)((u8 *)resource + 0x14) = *(u32 *)(descriptor + 0xc);
+        *(u32 *)((u8 *)resource + 0x18) = *(u32 *)(descriptor + 0x10);
+        resource = (u8 *)resource + 0x1c;
     }
-    return first;
+    return resources;
 }
 
 void *func_020a3730(void *requests, s32 textureCount) {
