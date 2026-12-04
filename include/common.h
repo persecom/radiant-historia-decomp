@@ -2,6 +2,12 @@
  * in new headers next to it. */
 #ifndef COMMON_H
 #define COMMON_H
+/* AFS archive directory words are big-endian; StartMemIdx uses a memory-backed SJ. */
+enum AdxMemoryArchiveLayout {
+    ADX_AFS_FILE_COUNT = 4, ADX_AFS_DIRECTORY = 8, ADX_AFS_ENTRY_SIZE = 8,
+    ADX_MEMORY_SJ_CAPACITY = 0x40000000, ADX_PLAYER_SOURCE_KIND = 2,
+    ADX_SOURCE_MEMORY = 2
+};
 /* Fixed-point view rectangles and OAM callbacks for the two 2D render surfaces. */
 enum ScreenRenderSurfaceLayout {
     SCREEN_SURFACE_X = 0, SCREEN_SURFACE_Y = 4,
