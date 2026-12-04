@@ -188,27 +188,28 @@ void battle_ui_setup_panel(u8 *panel, u32 mode) {
     }
 }
 
-void func_020e24bc(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 mode) {
-    u8 *self = (u8 *)arg0;
-    u8 *obj = *(u8 **)(self + 4);
-    u8 *f0 = *(u8 **)(self + 0);
+/* Clear and render a battle panel message, then upload it and set its screen position. */
+void func_020e24bc(u32 panelAddress, u32 x, u32 y, u32 messageId, u32 alignment) {
+    u8 *panel = (u8 *)panelAddress;
+    u8 *textObject = *(u8 **)(panel + BATTLE_TEXT_OBJECT);
+    u8 *messageResource = *(u8 **)(panel + BATTLE_TEXT_RESOURCE);
 
-    ((void (*)(void *))*(void **)(obj + 4))(obj);
+    ((void (*)(void *))*(void **)(textObject + BATTLE_TEXT_CLEAR_CALLBACK))(textObject);
 
-    if (mode == 0) {
-        func_0203bc34(f0, obj, (void *)arg3, 0, 0, 0);
-    } else if (mode == 1) {
-        func_0203bc34(f0, obj, (void *)arg3, 0x80, 0, 1);
-    } else if (mode == 2) {
-        func_0203bc34(f0, obj, (void *)arg3, 0x70, 0, 2);
-    } else if (mode == 3) {
-        func_0203bcf8(f0, obj, (void *)arg3, 0, 0, 0x100, 0x40, 0xe);
+    if (alignment == 0) {
+        func_0203bc34(messageResource, textObject, (void *)messageId, 0, 0, 0);
+    } else if (alignment == 1) {
+        func_0203bc34(messageResource, textObject, (void *)messageId, 0x80, 0, 1);
+    } else if (alignment == 2) {
+        func_0203bc34(messageResource, textObject, (void *)messageId, 0x70, 0, 2);
+    } else if (alignment == 3) {
+        func_0203bcf8(messageResource, textObject, (void *)messageId, 0, 0, 0x100, 0x40, 0xe);
     }
 
-    func_020a899c(obj);
-    *(u32 *)(obj + 0x44) = arg1 << 12;
-    *(u32 *)(obj + 0x48) = arg2 << 12;
-    *(u32 *)(obj + 0x4c) = 0x2d0000;
+    func_020a899c(textObject);
+    *(u32 *)(textObject + BATTLE_TEXT_X) = x << 12;
+    *(u32 *)(textObject + BATTLE_TEXT_Y) = y << 12;
+    *(u32 *)(textObject + BATTLE_TEXT_Z) = BATTLE_TEXT_DEPTH_FX;
 }
 
 void func_020e25c4(void) {
