@@ -447,22 +447,23 @@ if (*(u32 *)((u8*)p+20)!=(u32)-3) goto again;
 func_0200813c(state);
 }
 #pragma optimization_level 4
-void func_0200faec(u32 arg0, s32 arg1) {
-    u8 *p = data_0215f120;
-    u32 state = func_02008128();
-    if (*(u32 *)(p + 0x14) != arg0 || *(u32 *)(p + 0x18) == 0) {
+void func_0200faec(u32 lockOwner, s32 lockTarget) {
+    u8 *card = data_0215f120;
+    u32 interruptState = func_02008128();
+    /* Release a recursive card lock and wake waiters when its nesting depth reaches zero. */
+    if (*(u32 *)(card + CARD_LOCK_OWNER) != lockOwner || *(u32 *)(card + CARD_LOCK_DEPTH) == 0) {
         func_02008414();
     } else {
-        if (*(u32 *)(p + 0x24) != (u32)arg1) {
+        if (*(u32 *)(card + CARD_LOCK_TARGET) != (u32)lockTarget) {
             func_02008414();
         }
-        if (--*(u32 *)(p + 0x18) == 0) {
-            *(u32 *)(p + 0x14) = (u32)-3;
-            *(u32 *)(p + 0x24) = 0;
-            func_02006560(p + 0x1c);
+        if (--*(u32 *)(card + CARD_LOCK_DEPTH) == 0) {
+            *(u32 *)(card + CARD_LOCK_OWNER) = (u32)CARD_LOCK_NO_OWNER;
+            *(u32 *)(card + CARD_LOCK_TARGET) = 0;
+            func_02006560(card + CARD_LOCK_WAIT_QUEUE);
         }
     }
-    func_0200813c(state);
+    func_0200813c(interruptState);
 }
 
 u32 func_0200fb6c(void) {
