@@ -15,6 +15,14 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* Eight source-actor to temporary-actor rules drive this preload pass. */
+typedef struct ActorPreloadRuleTable { s32 data[16]; } ActorPreloadRuleTable;
+enum ActorPreloadRuleLayout {
+    ACTOR_PRELOAD_RULE_COUNT = 8, ACTOR_PRELOAD_RULE_ANY = -1,
+    ACTOR_PRELOAD_SOURCE_HEAD = 0x70, ACTOR_PRELOAD_RESULT_COUNT = 0x11f,
+    ACTOR_PRELOAD_RULE_SOURCE_NEXT = 0x13c
+};
+
 /* Script expression tokens map punctuation to arithmetic, bitwise and comparison operations. */
 enum ScriptOperator {
     SCRIPT_OPERATOR_NONE = 0, SCRIPT_OPERATOR_ADD = 1,
