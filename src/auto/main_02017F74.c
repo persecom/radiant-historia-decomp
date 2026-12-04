@@ -10,12 +10,8 @@ extern s32 func_02017f74(s32, s32, void *, void *, s32 *, s32 *, s32 *);
 extern void func_02016c84(void);
 extern s32 data_02160034;
 
-typedef struct UnkNum_02018844 {
-    u8 unk00[2];
-    s16 unk02;
-    u8 unk04;
-    u8 digits[1];
-} UnkNum_02018844;
+#include "decimal_digits.h"
+typedef DecimalDigits UnkNum_02018844;
 
 #pragma opt_propagation off
 extern u32 func_0201fd28(u32, u32);
