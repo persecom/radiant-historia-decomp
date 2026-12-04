@@ -126,25 +126,26 @@ void *func_0205bad4(void *arg0) {
     return NULL;
 }
 
-void func_0205baf8(s32 *arg0) {
-s32 distance = func_0210c2f4(arg0, arg0 + 9);
-s32 dy = arg0[10] - arg0[1];
-s32 a,b,t,aa,bb;
-if (distance <= 0xa000) {
-s32 angle = func_02002404(distance, dy);
-s32 cosine = gSinCosTable[((angle >> 4) * 2) + 1];
-s32 scale = arg0[19];
-arg0[13] = ((long long)cosine * scale + 0x800) >> 12;
-return;
-}
-a = arg0[12]; b = arg0[14];
-aa = a; if (a < 0) aa = -a;
-bb = b; if (b < 0) bb = -b;
-if (bb < aa) t = _s32_div_f(arg0[9] - arg0[0], a);
-else t = _s32_div_f(arg0[11] - arg0[2], b);
-if (t < 0) t = -t;
-arg0[13] = _s32_div_f(dy, t);
-if (t <= 8) arg0[13] = dy / 8;
+void func_0205baf8(s32 *motion) {
+    /* Adjust vertical velocity to reach the destination alongside horizontal movement. */
+    s32 distance = func_0210c2f4(motion, motion + ACTOR_MOTION_DEST_X_WORD);
+    s32 heightDelta = motion[ACTOR_MOTION_DEST_Y_WORD] - motion[ACTOR_MOTION_Y_WORD];
+    s32 velocityX, velocityZ, ticks, absVelocityX, absVelocityZ;
+    if (distance <= ACTOR_HEIGHT_NEAR_DISTANCE) {
+        s32 angle = func_02002404(distance, heightDelta);
+        s32 cosine = gSinCosTable[((angle >> 4) * 2) + 1];
+        s32 speed = motion[ACTOR_MOTION_SPEED_WORD];
+        motion[ACTOR_MOTION_VY_WORD] = ((long long)cosine * speed + 0x800) >> 12;
+        return;
+    }
+    velocityX = motion[ACTOR_MOTION_VX_WORD]; velocityZ = motion[ACTOR_MOTION_VZ_WORD];
+    absVelocityX = velocityX; if (velocityX < 0) absVelocityX = -velocityX;
+    absVelocityZ = velocityZ; if (velocityZ < 0) absVelocityZ = -velocityZ;
+    if (absVelocityZ < absVelocityX) ticks = _s32_div_f(motion[ACTOR_MOTION_DEST_X_WORD] - motion[ACTOR_MOTION_X_WORD], velocityX);
+    else ticks = _s32_div_f(motion[ACTOR_MOTION_DEST_Z_WORD] - motion[ACTOR_MOTION_Z_WORD], velocityZ);
+    if (ticks < 0) ticks = -ticks;
+    motion[ACTOR_MOTION_VY_WORD] = _s32_div_f(heightDelta, ticks);
+    if (ticks <= ACTOR_HEIGHT_MIN_TICKS) motion[ACTOR_MOTION_VY_WORD] = heightDelta / ACTOR_HEIGHT_MIN_TICKS;
 }
 
 void func_0205bbd8(void *arg0) {
