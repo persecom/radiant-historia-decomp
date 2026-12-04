@@ -169,18 +169,19 @@ s32 func_0211b334(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
-s32 func_0211b36c(s32 arg0, s32 *arg1, u16 *arg2, s32 arg3) {
-    u16 h6 = arg2[3];
-    if (h6 == 0 && arg2[2] == 1) {
-        s32 flag;
-        if (arg0 <= 3) {
-            flag = (*(volatile u32 *)0x04000000 & 0x40000000) ? 1 : 0;
+s32 func_0211b36c(s32 background, s32 *paletteData, u16 *screenData, s32 paletteIndexMap) {
+    /* Choose standard or extended palette memory from screen format and display state. */
+    u16 screenFormat = screenData[BG_PALETTE_SCREEN_FORMAT];
+    if (screenFormat == BG_PALETTE_TEXT_SCREEN && screenData[BG_PALETTE_SCREEN_COLOR_MODE] == BG_PALETTE_256_COLOR_MODE) {
+        s32 useExtendedPalette;
+        if (background <= BG_MAIN_LAST_LAYER) {
+            useExtendedPalette = (*(volatile u32 *)BG_MAIN_DISPLAY_CONTROL & GX_BG_EXT_PALETTE_ENABLE) ? 1 : 0;
         } else {
-            flag = (*(volatile u32 *)0x04001000 & 0x40000000) ? 1 : 0;
+            useExtendedPalette = (*(volatile u32 *)BG_SUB_DISPLAY_CONTROL & GX_BG_EXT_PALETTE_ENABLE) ? 1 : 0;
         }
-        return func_0211b334(arg0, flag, (s32)arg1, arg3);
+        return func_0211b334(background, useExtendedPalette, (s32)paletteData, paletteIndexMap);
     } else {
-        return func_0211b334(arg0, (*arg1 != 3 && h6 != 1) ? 1 : 0, (s32)arg1, arg3);
+        return func_0211b334(background, (*paletteData != PALETTE_FORMAT_16_COLORS && screenFormat != BG_PALETTE_AFFINE_SCREEN) ? 1 : 0, (s32)paletteData, paletteIndexMap);
     }
 }
 
