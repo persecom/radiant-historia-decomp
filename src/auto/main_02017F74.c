@@ -320,31 +320,30 @@ void func_02018900(u8 *arg0, s32 arg1) {
     func_020188b0((void *)arg0, arg1);
 }
 
-void func_02018940(UnkNum_02018844 *p, unsigned long long n)
+/* Convert an unsigned 64-bit integer to most-significant-first decimal digits. */
+void func_02018940(DecimalDigits *decimal, unsigned long long value)
 {
-  u8 *a;
-  u8 *b;
-  p->unk00[0] = 0;
-  p->unk04 = 0;
-  while (n)
-  {
-    p->digits[p->unk04++] = n % 10;
-    n /= 10;
-  }
-
-  a = p->digits;
-  b = (a + p->unk04) - 1;
-  while (a < b)
-  {
-    u8 x = *a;
-    u8 y = *b;
-    *a = y;
-    *b = x;
-    a++;
-    b--;
-  }
-
-  p->unk02 = p->unk04 - 1;
+    u8 *firstDigit;
+    u8 *lastDigit;
+    decimal->unk00[0] = 0;
+    decimal->unk04 = 0;
+    while (value)
+    {
+        decimal->digits[decimal->unk04++] = value % 10;
+        value /= 10;
+    }
+    firstDigit = decimal->digits;
+    lastDigit = (firstDigit + decimal->unk04) - 1;
+    while (firstDigit < lastDigit)
+    {
+        u8 firstValue = *firstDigit;
+        u8 lastValue = *lastDigit;
+        *firstDigit = lastValue;
+        *lastDigit = firstValue;
+        firstDigit++;
+        lastDigit--;
+    }
+    decimal->unk02 = decimal->unk04 - 1;
 }
 
 #pragma push
