@@ -86,9 +86,4 @@ enum AcsSoundServerLayout {
     ACS_SERVER_EXEC_TASK_GROUP = 2,
     ACS_SERVER_EXEC_TASK_SLOT = 4
 };
-/* mfCiOpen uses a fixed pool and accepts read-only mode. */
-enum MfCiFileLayout {
-    MF_CI_READ_ONLY = 0, MF_CI_FILENAME = 0x1c,
-    MF_CI_FILENAME_COPY_LIMIT = 0x12
-};
 #endif
