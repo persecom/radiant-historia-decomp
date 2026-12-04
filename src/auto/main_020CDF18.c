@@ -371,35 +371,40 @@ void func_020cea64(u8 arg0) {
     data_021512f0 = arg0;
 }
 
-void func_020cea74(u8 *arg0) {
-s32 i=1; u8 *p = data_02160078; s32 n=0; u8 *entries; u8 *obj;
-arg0[0] = 0; arg0[1] = 0; arg0[2] = 0;
-arg0[n] = p[0x7b];
-arg0[n+3] = 1;
-n++;
-*(u32 *)(arg0+8) = *(u32 *)(p+0x24);
-for (; i<7; i++) {
-entries = p + 0x14d0;
-if (*(u16 *)(entries+i*4) & 1) {
-obj = func_02021f10(entries[i*4+2]);
-if (obj != NULL) {
-arg0[n] = obj[0x43];
-arg0[n+3] = obj[0x42];
-n++;
-if (n == 3) break;
-}
-}
-}
-arg0[6] = 1;
-for (i=0;i<15;i++) {
-u32 bit = i+0xe0;
-if ((*(u32 *)(p+0x14f4+(bit>>5)*4)) & (1u << (bit&31))) {
-arg0[6]=i+1;
-break;
-}
-}
-arg0[7] = (*(u32 *)(p+0x1650) & 0x40000000) != 0;
-*(u32 *)(arg0+12) = *(u16 *)(p+0x20);
+void func_020cea74(u8 *preview) {
+    /* Build a save-slot preview containing party levels, character IDs, and progress. */
+    s32 partyIndex = 1;
+    u8 *save = data_02160078;
+    s32 memberCount = 0;
+    u8 *partyEntries;
+    u8 *character;
+    preview[0] = 0; preview[1] = 0; preview[2] = 0;
+    preview[memberCount] = save[SAVE_PREVIEW_LEADER_LEVEL];
+    preview[memberCount + SAVE_PREVIEW_CHARACTERS] = 1;
+    memberCount++;
+    *(u32 *)(preview + SAVE_PREVIEW_WORD_8) = *(u32 *)(save + 0x24);
+    for (; partyIndex < 7; partyIndex++) {
+        partyEntries = save + SAVE_PREVIEW_PARTY_ENTRIES;
+        if (*(u16 *)(partyEntries + partyIndex * 4) & 1) {
+            character = func_02021f10(partyEntries[partyIndex * 4 + 2]);
+            if (character != NULL) {
+                preview[memberCount] = character[SAVE_PREVIEW_CHARACTER_LEVEL];
+                preview[memberCount + SAVE_PREVIEW_CHARACTERS] = character[SAVE_PREVIEW_CHARACTER_ID];
+                memberCount++;
+                if (memberCount == SAVE_PREVIEW_PARTY_SIZE) break;
+            }
+        }
+    }
+    preview[SAVE_PREVIEW_PROGRESS] = 1;
+    for (partyIndex = 0; partyIndex < SAVE_PREVIEW_PROGRESS_BITS; partyIndex++) {
+        u32 progressBit = partyIndex + SAVE_PREVIEW_PROGRESS_FIRST_BIT;
+        if ((*(u32 *)(save + SAVE_PREVIEW_EVENT_WORDS + (progressBit >> 5) * 4)) & (1u << (progressBit & 31))) {
+            preview[SAVE_PREVIEW_PROGRESS] = partyIndex + 1;
+            break;
+        }
+    }
+    preview[SAVE_PREVIEW_FLAG] = (*(u32 *)(save + SAVE_PREVIEW_FLAGS_WORD) & 0x40000000) != 0;
+    *(u32 *)(preview + SAVE_PREVIEW_WORD_C) = *(u16 *)(save + 0x20);
 }
 
 void func_020ceb74(s32 *arg0, s32 *arg1, s32 *arg2, s32 arg3) {
