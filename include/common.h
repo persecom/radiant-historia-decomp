@@ -501,6 +501,9 @@ enum UiChildSlideLayout {
 /* Scanline alarms store a callback, frame/scanline deadline and periodic/cancel flags. */
 /* Tick alarm nodes form a deadline-sorted doubly linked queue. */
 enum TickAlarmLayout {
+    TICK_ALARM_CALLBACK = 0, TICK_ALARM_ARGUMENT = 4,
+    TICK_ALARM_TIMER_CONTROL = 0x04000106, TICK_ALARM_IRQ_MASK = 0x10,
+    TICK_ALARM_IRQ_CHECK_OFFSET = 0x3ff8,
     TICK_ALARM_DEADLINE = 0x0c, TICK_ALARM_PREVIOUS = 0x14,
     TICK_ALARM_NEXT = 0x18, TICK_ALARM_PERIOD = 0x1c,
     TICK_ALARM_START = 0x24, TICK_ALARM_QUEUE_HEAD = 4, TICK_ALARM_QUEUE_TAIL = 8
