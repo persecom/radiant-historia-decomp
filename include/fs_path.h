@@ -53,6 +53,11 @@ enum FsStatConstants {
     FS_STAT_DIRECTORY = 0x100, FS_STAT_VALID = 0x200, FS_STAT_SPECIAL = 0x400,
     FS_ALLOCATION_ENTRY_SIZE = 8, FS_STAT_NOT_FOUND = 5
 };
+/* Open-by-ID first resolves the allocation range, then issues OPENFILEDIRECT. */
+enum FsOpenFileLayout {
+    FS_OPEN_START = 0x30, FS_OPEN_END_OR_ID = 0x34, FS_OPEN_FILE_ID = 0x38,
+    FS_COMMAND_OPEN_FILE_DIRECT = 7
+};
 /* Nintendo DS ARM9/ARM7 overlay table entries occupy 32 bytes. */
 enum FSOverlayInfoLayout {
     FS_OVERLAY_TABLE_ENTRY_SIZE = 32,
