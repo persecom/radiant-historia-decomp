@@ -36,4 +36,15 @@ enum BattleActionMarkOffsets {
     BATTLE_ACTION_ACTOR_MARK_CLEAR = 0xfd
 };
 
+/* An action owns a unique list of target actors. */
+enum BattleActionTargetLayout {
+    BATTLE_ACTION_TARGET_LIST = 0x28,
+    BATTLE_ACTION_TARGET_SIZE = 0x1c,
+    BATTLE_ACTION_TARGET_FLAGS = 4,
+    BATTLE_ACTION_TARGET_PRIMARY = 0x20,
+    BATTLE_UNIT_TARGET_FLAGS = 0x8c,
+    BATTLE_UNIT_TARGET_FLAG_8 = 8,
+    BATTLE_UNIT_PRIMARY_TARGET_FLAG = 0x800
+};
+
 #endif
