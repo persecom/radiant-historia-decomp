@@ -9,6 +9,12 @@
 /* Finish tracking when the summed fixed-point axis distances are below two units. */
 #define CAMERA_TRACKING_SNAP_DISTANCE 0x2000
 
+/* Camera positions use signed 20.12 coordinates. */
+typedef struct CameraPosition { s32 x, y, z; } CameraPosition;
+enum BattleCameraTargetPreset {
+    BATTLE_CAMERA_TARGET_RIGHT = 0, BATTLE_CAMERA_TARGET_LEFT = 1
+};
+
 /* Battle camera controller offsets; positions are signed 20.12 fixed point. */
 enum BattleCameraOffset {
     BATTLE_CAMERA_BYTES = 0x98,
