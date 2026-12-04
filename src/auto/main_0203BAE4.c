@@ -299,25 +299,26 @@ void func_0203c20c(void) {
  if(count) {p[0x2c]=1; *(void **)(p+0x38)=best;}
 }
 #pragma opt_propagation on
+/* Enter battle command selection and configure the active actor's command display. */
 void func_0203c2b8(void) {
- u8 *p=data_02160a74;
- *(u32 *)(p+0x58)|=0x2000;
- func_020df3f4(func_020e84c0(0),1);
- *(u32 *)(p+0x58)|=6;
- if(func_020e8410(0,2,0)) {
- *(u32 *)(p+0x58)|=0x4000;
- *(u16 *)(p+0x170)=0;
- *(u16 *)(p+0x172)=9999;
- func_020e26f0(7,1,999);
- } else {
- *(u32 *)(p+0x58)&=~0x4000;
- func_020e25fc(8,0,0);
- func_020e26f0(7,0,999);
- func_020e26f0(1<<*(u16 *)(func_020e84c0(0)+0x90),3,999);
- }
- func_020e86c0(5);
- func_020e2be4(*(void **)(p+0xa0),*(u16 *)(p+0xbc),2);
- *(u32 *)(data_02160a6c+0x100)=0;
+    u8 *battleMenu = data_02160a74;
+    *(u32 *)(battleMenu + 0x58) |= 0x2000;
+    func_020df3f4(func_020e84c0(0), 1);
+    *(u32 *)(battleMenu + 0x58) |= 6;
+    if (func_020e8410(0, 2, 0)) {
+        *(u32 *)(battleMenu + 0x58) |= 0x4000;
+        *(u16 *)(battleMenu + 0x170) = 0;
+        *(u16 *)(battleMenu + 0x172) = 9999;
+        func_020e26f0(7, 1, 999);
+    } else {
+        *(u32 *)(battleMenu + 0x58) &= ~0x4000;
+        func_020e25fc(8, 0, 0);
+        func_020e26f0(7, 0, 999);
+        func_020e26f0(1 << *(u16 *)(func_020e84c0(0) + 0x90), 3, 999);
+    }
+    func_020e86c0(5);
+    func_020e2be4(*(void **)(battleMenu + 0xa0), *(u16 *)(battleMenu + 0xbc), 2);
+    *(u32 *)(data_02160a6c + 0x100) = 0;
 }
 
 extern void func_0210968c(s32,s32,s32);
