@@ -1,0 +1,13 @@
+#ifndef UI_LIST_SELECTION_H
+#define UI_LIST_SELECTION_H
+
+/* Scrollable list fields and the visible row's selection identifier. */
+enum UiListSelectionOffset {
+    UI_LIST_VISIBLE_ROWS = 0x34,
+    UI_LIST_SCROLL_WIDGET = 0x6c,
+    UI_LIST_CONFIRMED = 0x75,
+    UI_LIST_ROW_UPDATE = 0x18,
+    UI_LIST_ROW_INDEX = 0x3a
+};
+
+#endif
