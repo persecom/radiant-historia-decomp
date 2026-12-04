@@ -321,19 +321,32 @@ extern u8 *func_02117bd4(void *);
 extern u32 func_021176b0(void *, u32);
 extern void func_0211a7ec(s32, u32, u32);
 #pragma opt_propagation off
-void func_02118f24(void *arg0) {
-u8 *p=arg0, *v, *res, *tbl; u32 kind;
-if (*(u16 *)(*(u8 **)(p+4)+4)==0) return;
-v=func_02117bd4(p); res=*(u8 **)(p+0x34);
-*(u32 *)(p+0x30)=func_021176b0(res,*(u16 *)v);
-kind=*(u32 *)(*(u8 **)(p+0x1c)+4)&255;
-func_02118eec((u32 *)(p+0x3c),1);
-if(kind!=0) {
-if(kind==2) ((void (*)(u8 *, s32, s32))func_02118e94)(p+0x3c,*(s16 *)(v+4),*(s16 *)(v+6));
-else {func_02118ed0(p+0x3c,*(u32 *)(v+4),*(u32 *)(v+8));func_02118eb4(p+0x3c,*(u16 *)(v+2));((void (*)(u8 *, s32, s32))func_02118e94)(p+0x3c,*(s16 *)(v+12),*(s16 *)(v+14));}
-}
-tbl=*(u8 **)(res+12);
-if(has_02118f24_data(res)) {if(has_02118f24_handle(p)) {u32 *a=(u32 *)(*(u8 **)(tbl+4)+*(u16 *)v*8);func_0211a7ec(*(volatile s32 *)(p+0x38),a[0],a[1]);}}
+void func_02118f24(void *animation) {
+    /* Apply the current cell frame's transform and optional VRAM transfer range. */
+    u8 *controller = animation, *frameContent, *cellBank, *transferTable;
+    u32 contentKind;
+    if (*(u16 *)(*(u8 **)(controller + CELL_ANIM_CURRENT_FRAME) + CELL_FRAME_DURATION) == 0) return;
+    frameContent = func_02117bd4(controller);
+    cellBank = *(u8 **)(controller + CELL_ANIM_BANK);
+    *(u32 *)(controller + CELL_ANIM_CURRENT_CELL) = func_021176b0(cellBank, *(u16 *)frameContent);
+    contentKind = *(u32 *)(*(u8 **)(controller + CELL_ANIM_SEQUENCE) + 4) & 255;
+    func_02118eec((u32 *)(controller + CELL_ANIM_TRANSFORM), 1);
+    if (contentKind != 0) {
+        if (contentKind == 2)
+            ((void (*)(u8 *, s32, s32))func_02118e94)(controller + CELL_ANIM_TRANSFORM, *(s16 *)(frameContent + 4), *(s16 *)(frameContent + 6));
+        else {
+            func_02118ed0(controller + CELL_ANIM_TRANSFORM, *(u32 *)(frameContent + 4), *(u32 *)(frameContent + 8));
+            func_02118eb4(controller + CELL_ANIM_TRANSFORM, *(u16 *)(frameContent + 2));
+            ((void (*)(u8 *, s32, s32))func_02118e94)(controller + CELL_ANIM_TRANSFORM, *(s16 *)(frameContent + 12), *(s16 *)(frameContent + 14));
+        }
+    }
+    transferTable = *(u8 **)(cellBank + 12);
+    if (has_02118f24_data(cellBank)) {
+        if (has_02118f24_handle(controller)) {
+            u32 *transferRange = (u32 *)(*(u8 **)(transferTable + 4) + *(u16 *)frameContent * 8);
+            func_0211a7ec(*(volatile s32 *)(controller + CELL_ANIM_TRANSFER_HANDLE), transferRange[0], transferRange[1]);
+        }
+    }
 }
 #pragma opt_propagation on
 void func_02119000(u8 *arg0, void *arg1, void *arg2) {
