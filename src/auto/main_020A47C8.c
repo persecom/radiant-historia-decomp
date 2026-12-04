@@ -33,16 +33,8 @@ extern u32 data_02155c3c;
 extern UnkStruct_02160200 *data_02160200;
 extern void func_0210c5dc(void *);
 extern void *func_0210c594(s32, u32);
-typedef struct UnkStruct_020a48d0 {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unka;
-    s16 unkc;
-    s16 unke;
-} UnkStruct_020a48d0;
+#include "ui_digit_quad.h"
+typedef UiDigitQuad UnkStruct_020a48d0;
 
 typedef struct Unk20 {
     u16 unk[10];
@@ -111,12 +103,12 @@ void func_020a48d0(u32 arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4, s32 arg5, s
     UnkStruct_020a48d0 sp = data_02143350;
     s32 i;
 
-    sp.unka = arg2;
-    sp.unkc = arg3;
-    sp.unke = arg4;
+    sp.x = arg2;
+    sp.y = arg3;
+    sp.z = arg4;
 
     for (i = 0; i < arg1; i++) {
-        sp.unk2 = (arg0 % 10) * 6;
+        sp.sourceX = (arg0 % 10) * 6;
         func_021098ac(&sp);
         if (arg0 != 0) {
             arg0 /= 10;
@@ -124,7 +116,7 @@ void func_020a48d0(u32 arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4, s32 arg5, s
         if (arg6 == 0 && arg0 == 0) {
             return;
         }
-        sp.unka -= (s16)arg5;
+        sp.x -= (s16)arg5;
     }
 }
 
