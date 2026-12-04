@@ -537,25 +537,26 @@ void func_02132ca0(const char *arg0) {
     ((void (*)(void *, const char *, s32))func_02132c7c)(&data_021749d8, arg0, 0);
 }
 
-void func_02132cbc(const char *arg0, void *(*arg1)(void)) {
-    u32 *res;
-    void (*fn)(void *, s32);
-    if (arg0 == NULL) {
+/* Register a CVFS device and install the shared error callback on its interface. */
+void func_02132cbc(const char *deviceName, void *(*createInterface)(void)) {
+    u32 *deviceInterface;
+    void (*setErrorCallback)(void *, s32);
+    if (deviceName == NULL) {
         func_02132ca0(data_0215b61c);
         return;
     }
-    if (arg1 == NULL) {
+    if (createInterface == NULL) {
         func_02132ca0(data_0215b640);
         return;
     }
-    res = func_02132d2c(arg0, arg1);
-    if (res == NULL) {
+    deviceInterface = func_02132d2c(deviceName, createInterface);
+    if (deviceInterface == NULL) {
         func_02132ca0(data_0215b664);
         return;
     }
-    fn = (void (*)(void *, s32))res[1];
-    if (fn != NULL) {
-        fn((void *)func_02132c7c, 0);
+    setErrorCallback = (void (*)(void *, s32))deviceInterface[CVFS_DEVICE_SET_ERROR_CALLBACK_WORD];
+    if (setErrorCallback != NULL) {
+        setErrorCallback((void *)func_02132c7c, 0);
     }
 }
 
