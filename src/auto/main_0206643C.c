@@ -46,33 +46,34 @@ u8 *func_020a5f14(void *,u16);
 void *func_020a583c(void);
 
 void func_0206643c(void) {
+    /* Release the grid view, its resource lists, and sub-screen backgrounds. */
     if (*(void **)data_021600e0[1] != NULL) {
         func_0210c5dc(*(void **)data_021600e0[1]);
         *(void **)data_021600e0[1] = NULL;
     }
     func_020a3b84();
     func_020e9f44();
-    func_020a7494(data_021600e0[1] + 0x130);
-    func_020a62d8(data_021600e0[1] + 0x118);
-    func_020a5ed4(data_021600e0[1] + 0x124);
+    func_020a7494(data_021600e0[1] + UI_GRID_TILE_LIST);
+    func_020a62d8(data_021600e0[1] + UI_GRID_GROUP_LIST);
+    func_020a5ed4(data_021600e0[1] + UI_GRID_PATH_LIST);
     func_020665e0();
-    func_020a5858(*(void **)(data_021600e0[1] + 0x190));
-    func_020a5858(*(void **)(data_021600e0[1] + 0x194));
+    func_020a5858(*(void **)(data_021600e0[1] + UI_GRID_SECONDARY_RESOURCE));
+    func_020a5858(*(void **)(data_021600e0[1] + UI_GRID_TERTIARY_RESOURCE));
     func_020aa464();
     func_020aa0f0();
-    if (*(void **)(data_021600e0[1] + 0x13f4) != NULL) {
-        func_020aa76c(*(void **)(data_021600e0[1] + 0x13f4));
-        *(void **)(data_021600e0[1] + 0x13f4) = NULL;
+    if (*(void **)(data_021600e0[1] + UI_GRID_OWNED_LIST) != NULL) {
+        func_020aa76c(*(void **)(data_021600e0[1] + UI_GRID_OWNED_LIST));
+        *(void **)(data_021600e0[1] + UI_GRID_OWNED_LIST) = NULL;
     }
     func_02066c8c();
     if (data_021600e0[1] != NULL) {
         func_020a78f0();
         func_0210da14(data_021600e0[1] + 8);
         func_0210dba0(data_021600e0[1] + 0x1c);
-        func_020a5858(*(void **)(data_021600e0[1] + 0x18c));
+        func_020a5858(*(void **)(data_021600e0[1] + UI_GRID_PRIMARY_RESOURCE));
         func_02066594();
-        func_020a6e90(data_021600e0[1] + 0x13d4);
-        func_020a6e90(data_021600e0[1] + 0x13e0);
+        func_020a6e90(data_021600e0[1] + UI_GRID_BACKGROUND_LIST);
+        func_020a6e90(data_021600e0[1] + UI_GRID_OVERLAY_LIST);
         if (data_021600e0[1] != NULL) {
             func_0210c5dc(data_021600e0[1]);
             data_021600e0[1] = NULL;
