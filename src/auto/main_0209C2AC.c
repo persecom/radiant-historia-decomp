@@ -316,22 +316,25 @@ u32 func_0209cb98(void) {
     return v;
 }
 
+/* Enable the turn-order change prompt only for an eligible destination actor. */
 void func_0209cbac(void) {
- u8 *p=*(u8 **)(data_02160a74+0x94);
- u8 **a=func_02032254((u16)(*(s16 *)(data_02160110+0xb6)-1));
- u8 **b=func_02032254((u16)(*(s16 *)(data_02160110+0xde)+1));
- data_02160a74[0x1c3]=0;
- if(data_02160a74[0x1cd]==0) {
- if(**(u8 **)(*b+0x118)==0) {
- data_02160a74[0x1c3]=1;func_020a8810(*(u32 *)(p+4),0x17);
- } else func_020a8810(*(u32 *)(p+4),0x14);
- } else if(data_02160a74[0x1cd]==1) {
- u8 *prev=*a;
- u8 *next=*b;
- if(**(u8 **)(next+0x118)==1 || prev==next) {
- data_02160a74[0x1c3]=1;func_020a8810(*(u32 *)(p+4),0x17);
- } else func_020a8810(*(u32 *)(p+4),0x14);
- }
+    u8 *prompt = *(u8 **)(data_02160a74 + BATTLE_SEARCH_UI_PROMPT_PANEL);
+    u8 **currentEntry = func_02032254((u16)(*(s16 *)(data_02160110 + BATTLE_SEARCH_CURRENT_TURN_INDEX) - 1));
+    u8 **destinationEntry = func_02032254((u16)(*(s16 *)(data_02160110 + BATTLE_SEARCH_DESTINATION_INDEX) + 1));
+    data_02160a74[BATTLE_SEARCH_UI_DISABLED] = 0;
+    if (data_02160a74[BATTLE_SEARCH_UI_MODE] == BATTLE_SEARCH_MODE_ENEMY) {
+        if (**(u8 **)(*destinationEntry + BATTLE_SEARCH_ACTOR_UNIT) == BATTLE_SEARCH_UNIT_PARTY) {
+            data_02160a74[BATTLE_SEARCH_UI_DISABLED] = 1;
+            func_020a8810(*(u32 *)(prompt + BATTLE_SEARCH_PROMPT_SPRITE), BATTLE_SEARCH_PROMPT_DISABLED);
+        } else func_020a8810(*(u32 *)(prompt + BATTLE_SEARCH_PROMPT_SPRITE), BATTLE_SEARCH_PROMPT_ENABLED);
+    } else if (data_02160a74[BATTLE_SEARCH_UI_MODE] == BATTLE_SEARCH_MODE_PARTY) {
+        u8 *currentActor = *currentEntry;
+        u8 *destinationActor = *destinationEntry;
+        if (**(u8 **)(destinationActor + BATTLE_SEARCH_ACTOR_UNIT) == BATTLE_SEARCH_UNIT_ENEMY || currentActor == destinationActor) {
+            data_02160a74[BATTLE_SEARCH_UI_DISABLED] = 1;
+            func_020a8810(*(u32 *)(prompt + BATTLE_SEARCH_PROMPT_SPRITE), BATTLE_SEARCH_PROMPT_DISABLED);
+        } else func_020a8810(*(u32 *)(prompt + BATTLE_SEARCH_PROMPT_SPRITE), BATTLE_SEARCH_PROMPT_ENABLED);
+    }
 }
 
 /* Open the battle turn-order search UI and initialize its panels and selection. */
