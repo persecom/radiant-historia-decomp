@@ -162,39 +162,40 @@ void func_020aa94c(void);
 void func_020a638c(void *,s32,void *,s32);
 void func_020a6020(void);
 void func_02066868(void) {
-    u8 *base = data_021600e0[1];
-    s32 i;
-    Params_02066868 p = data_0213fc60;
+    /* Draw four zoomed background tiles, sprite layers, and connecting paths for the grid view. */
+    u8 *gridState = data_021600e0[1];
+    s32 tileIndex;
+    TexturedQuadParameters quad = data_0213fc60;
 
     *(volatile u32 *)0x40004a4 = 0x1f0080;
     *(volatile u32 *)0x4000480 = 0x7fff;
-    p.v[1] = 0;
-    p.v[2] = 0;
-    p.v[3] = 256;
-    p.v[4] = 256;
+    quad.v[TEXTURED_QUAD_SOURCE_X] = 0;
+    quad.v[TEXTURED_QUAD_SOURCE_Y] = 0;
+    quad.v[TEXTURED_QUAD_WIDTH] = 256;
+    quad.v[TEXTURED_QUAD_HEIGHT] = 256;
     {
-        u8 *current = *(u8 *volatile *)&data_021600e0[1];
-        p.v[8] = (*(s32 *)(current + 0x6c) * 256) / 4096;
-        p.v[9] = (*(s32 *)(current + 0x6c) * 256) / 4096;
+        u8 *currentGridState = *(u8 *volatile *)&data_021600e0[1];
+        quad.v[TEXTURED_QUAD_SCALED_WIDTH] = (*(s32 *)(currentGridState + UI_GRID_ZOOM) * 256) / 4096;
+        quad.v[TEXTURED_QUAD_SCALED_HEIGHT] = (*(s32 *)(currentGridState + UI_GRID_ZOOM) * 256) / 4096;
     }
-    for (i = 0; i < 4; i++) {
-        s32 x, y, scale, ty;
-        func_020a3bbc(i);
-        x = ((i % 2) << 8) - ((i % 2) << 3);
-        scale = *(s32 *)(data_021600e0[1] + 0x6c);
-        y = i / 2;
+    for (tileIndex = 0; tileIndex < 4; tileIndex++) {
+        s32 x, y, scale, tileY;
+        func_020a3bbc(tileIndex);
+        x = ((tileIndex % 2) << 8) - ((tileIndex % 2) << 3);
+        scale = *(s32 *)(data_021600e0[1] + UI_GRID_ZOOM);
+        y = tileIndex / 2;
         x = (x * scale) / 4096;
-        ty = (y << 8) - (y << 3);
-        y = (ty * scale) / 4096;
-        p.v[5] = *(s32 *)(data_021600e0[1] + 0x44) + (x - 32);
-        p.v[6] = *(s32 *)(data_021600e0[1] + 0x48) + (y + 8);
-        func_021098ac(&p);
+        tileY = (y << 8) - (y << 3);
+        y = (tileY * scale) / 4096;
+        quad.v[TEXTURED_QUAD_X] = *(s32 *)(data_021600e0[1] + UI_GRID_ORIGIN_X) + (x - 32);
+        quad.v[TEXTURED_QUAD_Y] = *(s32 *)(data_021600e0[1] + UI_GRID_ORIGIN_Y) + (y + 8);
+        func_021098ac(&quad);
     }
-    func_020a7194(base + 0x13d4);
-    func_020a72b8(base + 0x13e0);
+    func_020a7194(gridState + UI_GRID_BACKGROUND_LIST);
+    func_020a72b8(gridState + UI_GRID_OVERLAY_LIST);
     func_020be0ec();
     func_020aa94c();
-    func_020a638c(base + 0x118, *(s32 *)(base + 0x6c), base + 0x44, 0);
+    func_020a638c(gridState + 0x118, *(s32 *)(gridState + UI_GRID_ZOOM), gridState + UI_GRID_ORIGIN_X, 0);
     func_020a6020();
 }
 
