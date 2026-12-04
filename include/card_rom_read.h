@@ -1,5 +1,15 @@
 #ifndef CARD_ROM_READ_H
 #define CARD_ROM_READ_H
+#include "common.h"
+
+/* Card event listeners may unlink themselves while their callback runs. */
+typedef void (*CardEventCallback)(void *argument, s32 event, s32 detail);
+typedef struct CardEventListener {
+    struct CardEventListener *next;
+    void *argument;
+    CardEventCallback callback;
+} CardEventListener;
+enum { CARD_EVENT_HEAD_WORDS_BEFORE_TRANSFER_BUFFER = 8 };
 /* Direct card DMA needs cache-line aligned RAM and whole 512-byte ROM pages. */
 enum CardDmaReadLimits {
     CARD_DMA_MAX_CHANNEL = 3,
