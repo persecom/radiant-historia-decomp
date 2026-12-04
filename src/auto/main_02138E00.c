@@ -425,20 +425,20 @@ void func_02139804(void *arg0) {
 }
 
 void func_021398d0(void *context) {
-    /* Poll channel completion, run pending actions, and notify when playback finishes. */
-    u8 *playback = context; s32 channelIndex; u8 *channel; void *source, *decoder;
-    if (*(s8 *)(playback + STREAM_PLAYBACK_POLL_ACTIVE) != 1) return;
-    for (channelIndex = 0; channelIndex < *(s32 *)(playback + STREAM_PLAYBACK_CHANNEL_COUNT); channelIndex++) {
-        channel = playback + STREAM_PLAYBACK_CHANNELS + channelIndex * STREAM_PLAYBACK_CHANNEL_BYTES;
-        source = ((void **)playback)[channelIndex];
-        decoder = *(void **)(channel + STREAM_CHANNEL_DECODER);
-        if ((*(s32 (**)(void *))(*(u8 **)source + STREAM_SOURCE_STATUS_METHOD))(source) == STREAM_SOURCE_FINISHED) func_02126d1c(decoder);
-        if (func_02126c88(decoder) == 0 && *(s8 *)(channel + STREAM_CHANNEL_PENDING) != 0) {
-            channel[STREAM_CHANNEL_PENDING] = 0; func_021396f0(playback, channel);
+    /* Finish faders for stopped players, dispatch slot actions, and notify when all fades end. */
+    u8 *sound = context; s32 slotIndex; u8 *slot; void *player, *fader;
+    if (*(s8 *)(sound + ACS_SOUND_POLL_ACTIVE) != 1) return;
+    for (slotIndex = 0; slotIndex < *(s32 *)(sound + ACS_SOUND_SLOT_COUNT); slotIndex++) {
+        slot = sound + ACS_SOUND_SLOTS + slotIndex * ACS_SOUND_SLOT_BYTES;
+        player = ((void **)sound)[slotIndex];
+        fader = *(void **)(slot + ACS_SOUND_SLOT_FADER);
+        if ((*(s32 (**)(void *))(*(u8 **)player + ACS_SOUND_PLAYER_STATE_METHOD))(player) == ACS_SOUND_PLAYER_FINISHED) func_02126d1c(fader);
+        if (func_02126c88(fader) == 0 && *(s8 *)(slot + ACS_SOUND_SLOT_STATE) != 0) {
+            slot[ACS_SOUND_SLOT_STATE] = 0; func_021396f0(sound, slot);
         }
     }
-    if (func_02139a34(playback) != 1) return;
-    if (*(void **)(playback + STREAM_PLAYBACK_CALLBACK)) (*(void (**)(void *, s32))(playback + STREAM_PLAYBACK_CALLBACK))(playback, STREAM_PLAYBACK_FINISHED_EVENT);
-    func_021396e8(playback, 0);
+    if (func_02139a34(sound) != 1) return;
+    if (*(void **)(sound + ACS_SOUND_EVENT_CALLBACK)) (*(void (**)(void *, s32))(sound + ACS_SOUND_EVENT_CALLBACK))(sound, ACS_SOUND_FINISHED_EVENT);
+    func_021396e8(sound, 0);
 }
 
