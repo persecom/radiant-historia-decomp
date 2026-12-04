@@ -83,10 +83,11 @@ extern void linked_list_remove(void *, void *);
 extern void func_0210da14(void *);
 extern void func_0210c970(void *);
 void func_020b44cc(void) {
-    u8 *p = func_020b3880();
-    func_0210dba0(p + 0x14);
-    func_0210dbe8(p + 0x28);
-    func_0210dac8(p);
+    /* Unregister shop tasks, free its work area, and restore shared display state. */
+    u8 *shop = func_020b3880();
+    func_0210dba0(shop + SHOP_SCENE_DRAW_TASK);
+    func_0210dbe8(shop + SHOP_PANEL_DRAW_TASK);
+    func_0210dac8(shop);
     if (data_021601e0[1] != NULL) {
         func_0210c5dc(data_021601e0[1]);
     }
