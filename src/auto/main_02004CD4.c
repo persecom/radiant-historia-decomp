@@ -177,31 +177,32 @@ void func_02004fc4(s32 bankMask) {
 }
 
 #pragma opt_common_subs on
-void func_020050c4(s32 arg0) {
-    data_0215cd60[0] = (data_0215cd60[0] | data_0215cd60[3]) & ~arg0;
-    data_0215cd60[3] = arg0;
-    if (arg0 <= 8) {
-        if (arg0 >= 8) {
-            goto case_8;
+void func_020050c4(s32 bankMask) {
+    /* Assign banks C and D to ARM7 memory and return released banks to LCDC. */
+    data_0215cd60[VRAM_STATE_LCDC] = (data_0215cd60[VRAM_STATE_LCDC] | data_0215cd60[VRAM_STATE_ARM7]) & ~bankMask;
+    data_0215cd60[VRAM_STATE_ARM7] = bankMask;
+    if (bankMask <= VRAM_BANK_D) {
+        if (bankMask >= VRAM_BANK_D) {
+            goto bank_d;
         }
-        if (arg0 <= 4) {
-            if (arg0 >= 0 && arg0 != 0) {
-                if (arg0 == 4) {
-                    *(volatile u8 *)0x04000242 = 0x82;
+        if (bankMask <= VRAM_BANK_C) {
+            if (bankMask >= 0 && bankMask != 0) {
+                if (bankMask == VRAM_BANK_C) {
+                    *(volatile u8 *)VRAM_CONTROL_C = VRAM_ARM7_SLOT_0;
                 }
             }
         }
     } else {
-        if (arg0 == 0xc) {
-            *(volatile u8 *)0x04000243 = 0x8a;
-            *(volatile u8 *)0x04000242 = 0x82;
+        if (bankMask == (VRAM_BANK_C | VRAM_BANK_D)) {
+            *(volatile u8 *)VRAM_CONTROL_D = VRAM_ARM7_SLOT_1;
+            *(volatile u8 *)VRAM_CONTROL_C = VRAM_ARM7_SLOT_0;
         }
     }
     goto done;
-case_8:
-    *(volatile u8 *)0x04000243 = 0x82;
+bank_d:
+    *(volatile u8 *)VRAM_CONTROL_D = VRAM_ARM7_SLOT_0;
 done:
-    func_02004810(data_0215cd60[0]);
+    func_02004810(data_0215cd60[VRAM_STATE_LCDC]);
 }
 
 void func_02005168(s32 arg0) {
