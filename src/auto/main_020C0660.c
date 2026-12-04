@@ -337,48 +337,49 @@ void func_020c0e64(void) {
 
 extern void func_021167ac(void *, s32);
 extern void func_021167f0(void *, void *);
+/* Build a deduplicated preload list from active actors, instantiate it, then release it. */
 void func_020c1038(void) {
-    Unk64 table = data_02143e4c;
-    s32 i;
-    u8 *mgr = (u8 *)func_0210c594(0x10, data_02155c3c);
+    ActorPreloadRuleTable rules = data_02143e4c;
+    s32 ruleIndex;
+    u8 *preloadManager = (u8 *)func_0210c594(0x10, data_02155c3c);
 
-    ((u8 **)&data_02160218)[1] = mgr;
-    func_021167ac(mgr + 4, 4);
-    data_02160a6c[0x11f] = 0;
+    ((u8 **)&data_02160218)[1] = preloadManager;
+    func_021167ac(preloadManager + 4, 4);
+    data_02160a6c[ACTOR_PRELOAD_RESULT_COUNT] = 0;
     *(u32 *)(((u8 **)&data_02160218)[1]) = 0;
 
-    for (i = 0; i < 8; i++) {
-        u8 *node = *(u8 **)(data_02160a6c + 0x70);
-        while (node != NULL) {
-            if (*(u16 *)(node + 0x8e) == table.data[i * 2] || table.data[i * 2] == -1) {
-                u8 *list_mgr = ((u8 **)&data_02160218)[1];
-                if (*(u32 *)list_mgr == 0) {
-                    u8 *item = (u8 *)func_0210c594(0xc, data_02155c3c);
-                    *(u16 *)item = table.data[i * 2 + 1];
-                    func_021167f0(((u8 **)&data_02160218)[1] + 4, item);
+    for (ruleIndex = 0; ruleIndex < ACTOR_PRELOAD_RULE_COUNT; ruleIndex++) {
+        u8 *sourceActor = *(u8 **)(data_02160a6c + ACTOR_PRELOAD_SOURCE_HEAD);
+        while (sourceActor != NULL) {
+            if (*(u16 *)(sourceActor + ACTOR_PRELOAD_SOURCE_ID) == rules.data[ruleIndex * 2] || rules.data[ruleIndex * 2] == ACTOR_PRELOAD_RULE_ANY) {
+                u8 *listManager = ((u8 **)&data_02160218)[1];
+                if (*(u32 *)listManager == 0) {
+                    u8 *preloadItem = (u8 *)func_0210c594(0xc, data_02155c3c);
+                    *(u16 *)preloadItem = rules.data[ruleIndex * 2 + 1];
+                    func_021167f0(((u8 **)&data_02160218)[1] + 4, preloadItem);
                     *(u32 *)(((u8 **)&data_02160218)[1]) += 1;
                 } else {
-                    u8 *it = *(u8 **)(list_mgr + 4);
-                    s32 add = 1;
-                    while (it != NULL) {
-                        if (*(u16 *)it == table.data[i * 2 + 1]) {
-                            add = 0;
+                    u8 *existingItem = *(u8 **)(listManager + 4);
+                    s32 shouldAdd = 1;
+                    while (existingItem != NULL) {
+                        if (*(u16 *)existingItem == rules.data[ruleIndex * 2 + 1]) {
+                            shouldAdd = 0;
                         }
-                        it = *(u8 **)(it + 8);
+                        existingItem = *(u8 **)(existingItem + 8);
                     }
-                    if (add != 0) {
-                        u8 *item = (u8 *)func_0210c594(0xc, data_02155c3c);
-                        *(u16 *)item = table.data[i * 2 + 1];
-                        func_021167f0(((u8 **)&data_02160218)[1] + 4, item);
+                    if (shouldAdd != 0) {
+                        u8 *preloadItem = (u8 *)func_0210c594(0xc, data_02155c3c);
+                        *(u16 *)preloadItem = rules.data[ruleIndex * 2 + 1];
+                        func_021167f0(((u8 **)&data_02160218)[1] + 4, preloadItem);
                         *(u32 *)(((u8 **)&data_02160218)[1]) += 1;
                     }
                 }
             }
-            node = *(u8 **)(node + 0x13c);
+            sourceActor = *(u8 **)(sourceActor + ACTOR_PRELOAD_RULE_SOURCE_NEXT);
         }
     }
 
-    data_02160a6c[0x11f] = *(u32 *)(((u8 **)&data_02160218)[1]);
+    data_02160a6c[ACTOR_PRELOAD_RESULT_COUNT] = *(u32 *)(((u8 **)&data_02160218)[1]);
     func_020c0d98();
     func_020c0e08();
     if (((u8 **)&data_02160218)[1] != NULL) {
