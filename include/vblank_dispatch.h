@@ -18,6 +18,12 @@ enum FrameDispatcherOffset {
     FRAME_CALLBACK_HEAD = 0xbc,
     FRAME_CALLBACK_LINK_OFFSET = 0xc6
 };
+/* Nintendo DS held-button bits used by the soft-reset chord. */
+enum FrameResetConstants {
+    FRAME_RESET_START = 8, FRAME_RESET_SELECT = 4,
+    FRAME_RESET_L = 0x200, FRAME_RESET_R = 0x100,
+    FRAME_RESET_PARAMETER = 0x02fffc20
+};
 enum FrameDisplayRegisters {
     FRAME_REG_VCOUNT = 0x04000006,
     FRAME_REG_CAPTURE = 0x04000064,
