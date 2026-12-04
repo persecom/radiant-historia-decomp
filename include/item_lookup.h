@@ -12,7 +12,10 @@ enum ItemCategoryListOffset {
 /* CSV payloads store eight halfwords, then eight bytes beginning at +0x19. */
 enum ItemCsvPayloadOffset {
     ITEM_CSV_PAYLOAD_HALFWORDS = 0,
-    ITEM_CSV_PAYLOAD_BYTES = 0x19
+    ITEM_CSV_PAYLOAD_BYTES = 0x19,
+    ITEM_EQUIPMENT_EXTRA_VALUES = 0x10,
+    ITEM_EQUIPMENT_EXTRA_KINDS = 0x16,
+    ITEM_EQUIPMENT_EXTRA_COUNT = 3
 };
 /* Database flags record which CSV categories have already been loaded. */
 enum ItemDatabaseLoadFlag {
