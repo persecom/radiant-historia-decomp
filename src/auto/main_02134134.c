@@ -296,16 +296,17 @@ void func_0213473c(void) {
 
 void *memset(void *, int, unsigned long);
 #pragma intrinsic on
+/* Acquire TWLRNA and initialize its manager and default channel IDs on first use. */
 void func_02134748(void) {
     data_0215be64 = data_02145aa4;
     if (data_021756d4 == 0) {
         func_02135c18();
-        __clear(data_021756d8, 724);
+        __clear(data_021756d8, TWLRNA_MANAGER_BYTES);
         func_02135ccc();
-        *(u32 *)((u8 *)data_021756d8 + 0x2bc) = 2;
-        ((u8 *)data_021756d8)[0x2c0] = 4;
-        ((u8 *)data_021756d8)[0x2c1] = 5;
-        *(u32 *)((u8 *)data_021756d8 + 0x2b4) = 0;
+        *(u32 *)((u8 *)data_021756d8 + TWLRNA_CHANNEL_COUNT) = 2;
+        ((u8 *)data_021756d8)[TWLRNA_CHANNEL_IDS] = 4;
+        ((u8 *)data_021756d8)[TWLRNA_CHANNEL_IDS + 1] = 5;
+        *(u32 *)((u8 *)data_021756d8 + TWLRNA_MANAGER_FIELD_2B4) = 0;
     }
     data_021756d4++;
 }
