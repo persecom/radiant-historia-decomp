@@ -106,6 +106,12 @@ enum NNSG3dGlobalLayout {
 };
 
 /* Split VRAM upload state, indexed in words. */
+/* VRAM bank selection masks and indices in the SDK's four-halfword bank state. */
+enum VramBankMask {
+    VRAM_BANK_A = 1, VRAM_BANK_B = 2, VRAM_BANK_E = 0x10,
+    VRAM_BANK_F = 0x20, VRAM_BANK_G = 0x40,
+    VRAM_STATE_LCDC = 0, VRAM_STATE_MAIN_OBJ = 2
+};
 enum VramUploadLayout {
     VRAM_UPLOAD_FIRST_BASE = 1,
     VRAM_UPLOAD_SECOND_BASE = 6,
