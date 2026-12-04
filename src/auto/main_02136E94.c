@@ -377,20 +377,21 @@ s32 func_02137654(void *arg0, void *arg1) {
     return ret;
 }
 
-s32 func_02137680(void *arg0, void *arg1) {
-    s32 mode = (s32)arg1;
-    if (arg0 == NULL) {
+/* Return the selected stream-buffer count, reporting invalid handles or unsupported modes. */
+s32 func_02137680(void *streamBuffer, void *modeArgument) {
+    s32 mode = (s32)modeArgument;
+    if (streamBuffer == NULL) {
         func_02137250(data_0215c370, data_0215c37c);
         return 0;
     }
-    if (*(u32 *)((u8 *)arg0 + 4) == 0) {
+    if (*(u32 *)((u8 *)streamBuffer + STREAM_CHUNK_VALID) == 0) {
         func_02137250(data_0215c398, data_0215c3a4);
         return 0;
     }
-    if (mode == 1) return *(s32 *)((u8 *)arg0 + 0xc);
-    if (mode == 0) return *(s32 *)((u8 *)arg0 + 0x10);
-    if (*(void **)((u8 *)arg0 + 0x38) != NULL) {
-        ((void (*)(s32, s32))(*(u32 *)((u8 *)arg0 + 0x38)))(*(u32 *)((u8 *)arg0 + 0x3c), -3);
+    if (mode == 1) return *(s32 *)((u8 *)streamBuffer + 0xc);
+    if (mode == 0) return *(s32 *)((u8 *)streamBuffer + 0x10);
+    if (*(void **)((u8 *)streamBuffer + 0x38) != NULL) {
+        ((void (*)(s32, s32))(*(u32 *)((u8 *)streamBuffer + 0x38)))(*(u32 *)((u8 *)streamBuffer + 0x3c), STREAM_CHUNK_INVALID_MODE);
     }
     return 0;
 }
