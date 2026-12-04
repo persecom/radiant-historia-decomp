@@ -14,6 +14,7 @@ enum FieldActorAiOffset {
     FIELD_ACTOR_HEADING = 0x92,
     FIELD_AI_TIMER = 0,
     FIELD_AI_MODE = 1,
+    FIELD_AI_SAVED_MODE = 0xc, /* Nonzero while the actor's AI mode is suspended. */
     FIELD_AI_PHASE = 4,
     FIELD_AI_ACTION_LATCH = 6,
     FIELD_AI_PROXIMITY_LATCH = 0xd,
