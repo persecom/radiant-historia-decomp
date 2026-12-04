@@ -15,6 +15,18 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 
+/* CRI Nitro file handles retain an embedded FSFile or an externally supplied handle. */
+enum NitroCiFileLayout {
+    NITRO_CI_HANDLE_COUNT = 10, NITRO_CI_HANDLE_SIZE = 0x84,
+    NITRO_CI_PATH_CAPACITY = 0x200, NITRO_CI_FILE = 4,
+    NITRO_CI_FILE_HANDLE = 0x4c, NITRO_CI_ERROR = 0x50,
+    NITRO_CI_POSITION = 0x54, NITRO_CI_SECTOR_SIZE = 0x58,
+    NITRO_CI_FILE_SIZE = 0x5c, NITRO_CI_SECTOR_COUNT = 0x60,
+    NITRO_CI_UNK_64 = 0x64, NITRO_CI_UNK_68 = 0x68, NITRO_CI_UNK_6C = 0x6c,
+    NITRO_CI_HANDLE_INDEX = 0x7c, NITRO_CI_BASE_OFFSET = 0x80,
+    NITRO_CI_SECTOR_BYTES = 0x800
+};
+
 /* ACSV automatic attenuation tracks four players and reverses fades as activity changes. */
 enum AcsvAutoFadeConstants {
     ACSV_AUTO_FADE_PLAYER_COUNT = 4, ACSV_AUTO_FADE_STATE_OFFSET = 0x50,
