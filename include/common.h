@@ -3,6 +3,15 @@
 #ifndef COMMON_H
 #define COMMON_H
 
+/* Word layout of a 24-byte texture VRAM allocation region. */
+enum TextureVramRegionLayout {
+    TEXTURE_VRAM_LOW_EDGE = 0, TEXTURE_VRAM_HIGH_EDGE = 1,
+    TEXTURE_VRAM_REGION_ENABLED = 2, TEXTURE_VRAM_REGION_HALF_SIZE = 3,
+    TEXTURE_VRAM_REGION_COUNT = 5,
+    TEXTURE_VRAM_HALF_REGION_SIZE = 0x10000,
+    TEXTURE_VRAM_FULL_REGION_SIZE = 0x20000
+};
+
 /* ACSV player points to its automatic fade controller at byte 0x10. */
 enum AcsvSoundUpdateLayout { ACSV_SOUND_FADE_CONTROLLER = 0x10 };
 
