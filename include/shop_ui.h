@@ -66,4 +66,10 @@ enum ShopItemTextLayout {
     SHOP_EQUIPMENT_DESCRIPTION_PRINTER = 0x5d0,
     SHOP_EQUIPMENT_DESCRIPTION_REQUEST = 0x604
 };
+/* CSV stock entries are kept only when the item's availability byte equals one. */
+enum ShopStockLayout {
+    SHOP_STOCK_SHOP_ID = 0x3441, SHOP_STOCK_ITEM_IDS = 0x2a48,
+    SHOP_STOCK_COUNT = 0x2a9c, SHOP_STOCK_ITEM_AVAILABILITY = 7,
+    SHOP_STOCK_ITEM_AVAILABLE = 1, SHOP_STOCK_PATH_SIZE = 0x40
+};
 #endif
