@@ -255,26 +255,27 @@ void func_021382fc(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
     func_0213808c();
 }
 
-void func_02138338(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
+/* Register a server callback, argument, and diagnostic name in the requested slot. */
+void func_02138338(u32 serverType, u32 callbackId, u32 callback, u32 callbackArg, u32 callbackName) {
     u8 *entry;
-    if (arg1 >= 6) {
+    if (callbackId >= SVM_CALLBACKS_PER_TYPE) {
         func_02138130(data_0215c74c);
         return;
     }
-    if (arg0 >= 8) {
+    if (serverType >= SVM_SERVER_TYPE_COUNT) {
         func_02138130(data_0215c770);
         return;
     }
-    entry = (u8 *)data_021767bc + arg0 * 0x48 + arg1 * 0xc;
+    entry = (u8 *)data_021767bc + serverType * SVM_CALLBACK_TYPE_BYTES + callbackId * SVM_CALLBACK_BYTES;
     if (*(u32 *)entry != 0) {
         func_02138130(data_0215c798);
     }
-    *(u32 *)entry = arg2;
-    *(u32 *)(entry + 4) = arg3;
-    if (arg4 != 0) {
-        *(u32 *)(entry + 8) = arg4;
+    *(u32 *)entry = callback;
+    *(u32 *)(entry + SVM_CALLBACK_ARGUMENT_OFFSET) = callbackArg;
+    if (callbackName != 0) {
+        *(u32 *)(entry + SVM_CALLBACK_NAME_OFFSET) = callbackName;
     } else {
-        *(u32 *)(entry + 8) = (u32)data_0215c7d0;
+        *(u32 *)(entry + SVM_CALLBACK_NAME_OFFSET) = (u32)data_0215c7d0;
     }
 }
 
