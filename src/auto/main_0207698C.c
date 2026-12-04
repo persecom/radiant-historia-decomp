@@ -219,26 +219,27 @@ void func_02076fdc(s32 x, s32 y) {
     func_021098ac(quad);
 }
 
-s32 func_0207708c(void *arg0, s32 arg1, s32 arg2) {
+/* Draw a visible scrolled prompt line and return its unscrolled vertical position. */
+s32 func_0207708c(void *line, s32 scrollY, s32 originY) {
     s32 x;
-    s32 y = arg2 + *(s32 *)arg0 - arg1;
-    s32 i;
-    if (y <= -13 || y >= 192) {
-        return *(s32 *)arg0;
+    s32 y = originY + *(s32 *)line - scrollY;
+    s32 characterIndex;
+    if (y <= PROMPT_LINE_CLIP_TOP || y >= PROMPT_LINE_CLIP_BOTTOM) {
+        return *(s32 *)line;
     }
-    x = 10;
-    if (*(s32 *)((u8 *)arg0 + 0x24) == 2) {
+    x = PROMPT_LINE_LEFT;
+    if (*(s32 *)((u8 *)line + PROMPT_LINE_STYLE) == PROMPT_LINE_SPECIAL_STYLE) {
         func_02076fdc(x, y);
-        return *(s32 *)arg0;
+        return *(s32 *)line;
     }
-    for (i = 0; i < 32; i++) {
-        s8 c = ((s8 *)arg0 + 4)[i];
-        if (c == 0) {
+    for (characterIndex = 0; characterIndex < PROMPT_LINE_TEXT_CAPACITY; characterIndex++) {
+        s8 character = ((s8 *)line + PROMPT_LINE_TEXT)[characterIndex];
+        if (character == 0) {
             break;
         }
-        x += func_02076df4(c, x, y, *(s32 *)((u8 *)arg0 + 0x24));
+        x += func_02076df4(character, x, y, *(s32 *)((u8 *)line + PROMPT_LINE_STYLE));
     }
-    return *(s32 *)arg0;
+    return *(s32 *)line;
 }
 
 void func_02077110(s32 arg0) {
