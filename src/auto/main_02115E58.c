@@ -179,23 +179,24 @@ s32 func_02115f20(s32 waveArchive, void *instrumentBank, u16 archiveSlot, s32 fi
     return 1;
 }
 
-s32 func_02115fe0(void *arg0) {
- s32 i;
- u8 *p;
- s32 j;
- func_02114f70();
- for(i=0;i<32;i++){
- p=(u8 *)func_02115110(i);
- if(!p)continue;
- func_02113a9c(i,p[0]);
- func_02113abc(i,*(u16 *)(p+2));
- if(*(u32 *)(p+4) && arg0) {
- for(j=0;j<p[0];j++){
- if(!func_02113ad4(i,arg0,*(void **)(p+4)))return 0;
- }
- }
- }
- return 1;
+s32 func_02115fe0(void *heap) {
+    /* Configure the 32 sound players and allocate their requested instance pools. */
+    s32 playerIndex;
+    u8 *playerInfo;
+    s32 instanceIndex;
+    func_02114f70();
+    for (playerIndex = 0; playerIndex < 32; playerIndex++) {
+        playerInfo = (u8 *)func_02115110(playerIndex);
+        if (!playerInfo) continue;
+        func_02113a9c(playerIndex, playerInfo[0]);
+        func_02113abc(playerIndex, *(u16 *)(playerInfo + 2));
+        if (*(u32 *)(playerInfo + 4) && heap) {
+            for (instanceIndex = 0; instanceIndex < playerInfo[0]; instanceIndex++) {
+                if (!func_02113ad4(playerIndex, heap, *(void **)(playerInfo + 4))) return 0;
+            }
+        }
+    }
+    return 1;
 }
 
 s32 func_02116078(u32 arg0, u32 arg1) {
