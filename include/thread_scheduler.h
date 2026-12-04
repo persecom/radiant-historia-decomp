@@ -13,4 +13,12 @@ enum ThreadSleepConstant {
     THREAD_SCHEDULER_CURRENT_THREAD_POINTER = 2,
     THREAD_SLEEP_TICK_MULTIPLIER = 0x82ea, THREAD_SLEEP_TICK_SHIFT = 6
 };
+/* Timer 0 supplies the low 16 bits; software counts its overflows. */
+#define SYSTEM_TICK_TIMER_COUNT 0x04000100
+#define SYSTEM_TICK_IRQ_FLAGS 0x04000214
+#define SYSTEM_TICK_OVERFLOW_MASK 0xffffffffffffULL
+enum SystemTickConstant {
+    SYSTEM_TICK_OVERFLOW_OFFSET = 8, SYSTEM_TICK_TIMER_IRQ = 8,
+    SYSTEM_TICK_HALF_PERIOD = 0x8000, SYSTEM_TICK_LOW_BITS = 16
+};
 #endif
