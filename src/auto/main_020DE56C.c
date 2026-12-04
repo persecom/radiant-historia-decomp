@@ -521,41 +521,42 @@ end:
 }
 
 extern u8 *func_020ddb90(u16);
-void func_020df3f4(u8 *arg0, s32 arg1) {
-    u8 *node;
-    u8 *other;
+void func_020df3f4(u8 *excludedActor, s32 mode) {
+    /* Update party actor flag 2 and the paired actors' flag 0x2000 for the requested mode. */
+    u8 *actor;
+    u8 *pairedActor;
 
-    if (arg1 == 0) {
-        for (node = *(u8 **)(data_02160a6c + 0xac); node != NULL; node = *(u8 **)(node + 0x16c)) {
-            *(u32 *)(node + 0x80) |= 2;
-            other = func_020ddb90((u16)(*(u16 *)(node + 0x90) + 0x190));
-            if (other != NULL) {
-                *(u32 *)(other + 0x80) &= ~0x2000;
+    if (mode == 0) {
+        for (actor = *(u8 **)(data_02160a6c + BATTLE_SCENE_ACTORS_AC); actor != NULL; actor = *(u8 **)(actor + BATTLE_ACTOR_NEXT_AC)) {
+            *(u32 *)(actor + BATTLE_ACTOR_FLAGS) |= 2;
+            pairedActor = func_020ddb90((u16)(*(u16 *)(actor + 0x90) + 0x190));
+            if (pairedActor != NULL) {
+                *(u32 *)(pairedActor + BATTLE_ACTOR_FLAGS) &= ~0x2000;
             }
         }
-    } else if (arg1 == 1) {
-        for (node = *(u8 **)(data_02160a6c + 0xac); node != NULL; node = *(u8 **)(node + 0x16c)) {
-            if (arg0 != node) {
-                *(u32 *)(node + 0x80) &= ~2;
-                other = func_020ddb90((u16)(*(u16 *)(node + 0x90) + 0x190));
-                if (other != NULL) {
-                    *(u32 *)(other + 0x80) |= 0x2000;
+    } else if (mode == 1) {
+        for (actor = *(u8 **)(data_02160a6c + BATTLE_SCENE_ACTORS_AC); actor != NULL; actor = *(u8 **)(actor + BATTLE_ACTOR_NEXT_AC)) {
+            if (excludedActor != actor) {
+                *(u32 *)(actor + BATTLE_ACTOR_FLAGS) &= ~2;
+                pairedActor = func_020ddb90((u16)(*(u16 *)(actor + 0x90) + 0x190));
+                if (pairedActor != NULL) {
+                    *(u32 *)(pairedActor + BATTLE_ACTOR_FLAGS) |= 0x2000;
                 }
             }
         }
-    } else if (arg1 == 2) {
-        for (node = *(u8 **)(data_02160a6c + 0xac); node != NULL; node = *(u8 **)(node + 0x16c)) {
-            *(u32 *)(node + 0x80) &= ~2;
-            other = func_020ddb90((u16)(*(u16 *)(node + 0x90) + 0x190));
-            if (other != NULL) {
-                *(u32 *)(other + 0x80) |= 0x2000;
+    } else if (mode == 2) {
+        for (actor = *(u8 **)(data_02160a6c + BATTLE_SCENE_ACTORS_AC); actor != NULL; actor = *(u8 **)(actor + BATTLE_ACTOR_NEXT_AC)) {
+            *(u32 *)(actor + BATTLE_ACTOR_FLAGS) &= ~2;
+            pairedActor = func_020ddb90((u16)(*(u16 *)(actor + 0x90) + 0x190));
+            if (pairedActor != NULL) {
+                *(u32 *)(pairedActor + BATTLE_ACTOR_FLAGS) |= 0x2000;
             }
         }
-    } else if (arg1 == 3) {
-        for (node = *(u8 **)(data_02160a6c + 0xac); node != NULL; node = *(u8 **)(node + 0x16c)) {
-            other = func_020ddb90((u16)(*(u16 *)(node + 0x90) + 0x190));
-            if (other != NULL) {
-                *(u32 *)(other + 0x80) |= 0x2000;
+    } else if (mode == 3) {
+        for (actor = *(u8 **)(data_02160a6c + BATTLE_SCENE_ACTORS_AC); actor != NULL; actor = *(u8 **)(actor + BATTLE_ACTOR_NEXT_AC)) {
+            pairedActor = func_020ddb90((u16)(*(u16 *)(actor + 0x90) + 0x190));
+            if (pairedActor != NULL) {
+                *(u32 *)(pairedActor + BATTLE_ACTOR_FLAGS) |= 0x2000;
             }
         }
     }
