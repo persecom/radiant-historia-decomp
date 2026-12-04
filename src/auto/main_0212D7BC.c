@@ -91,21 +91,22 @@ void func_0212d7bc(void *readerPtr, s32 file, s32 startSector, s32 byteCount, s3
     func_0212e588();
 }
 
-void *func_0212d89c(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    u8 *entry = NULL;
-    s32 i;
-    for (i = 0; i < data_02156d74[2]; i++) {
-        entry = data_021740f0[data_021740d8[4] + i];
-        if ((s8)entry[0] == 0) {
+void *func_0212d89c(s32 file, s32 startSector, s32 byteCount, s32 destinationPtr) {
+    /* Initialize the first free reader in pool kind 1, or return NULL when that pool is full. */
+    u8 *reader = NULL;
+    s32 readerIndex;
+    for (readerIndex = 0; readerIndex < data_02156d74[2]; readerIndex++) {
+        reader = data_021740f0[data_021740d8[4] + readerIndex];
+        if ((s8)reader[BUFFERED_READ_ALLOCATED] == 0) {
             break;
         }
     }
-    if (i == data_02156d74[2]) {
+    if (readerIndex == data_02156d74[2]) {
         return NULL;
     }
-    func_0212d7bc(entry, arg0, arg1, arg2, arg3);
-    entry[3] = 1;
-    return entry;
+    func_0212d7bc(reader, file, startSector, byteCount, destinationPtr);
+    reader[BUFFERED_READ_POOL_KIND] = 1;
+    return reader;
 }
 
 void *func_0212d938(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
