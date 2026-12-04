@@ -146,4 +146,10 @@ enum ShopListCursorLayout {
     SHOP_LIST_SELECTED_ITEM = 0x2aa0,
     SHOP_LIST_CATEGORY_FILTER = 0x2aa4
 };
+/* Coordinated four-frame panel entrance and alpha animation. */
+enum ShopPanelEntranceLayout {
+    SHOP_PANEL_ALPHA_ANIMATION = 2, SHOP_PANEL_ENTRANCE_ALPHA = 12,
+    SHOP_PANEL_ENTRANCE_FRAMES = 4, SHOP_PANEL_ENTRANCE_START_Y = 57,
+    SHOP_PANEL_ENTRANCE_MIN_ALPHA = 1
+};
 #endif
