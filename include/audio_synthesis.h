@@ -1,6 +1,9 @@
 #ifndef AUDIO_SYNTHESIS_H
 #define AUDIO_SYNTHESIS_H
 
+/* AHX initialization forwards each saved configuration pair through a setter wrapper. */
+typedef void (*AudioInitConfigSetter)(void *value, void *context);
+
 /* Fixed-point window sums are shifted by 11 and saturated to signed PCM16. */
 enum AudioSynthesisConstants {
     /* Minimum caller-owned work area for the AHXSJD decoder wrapper. */
