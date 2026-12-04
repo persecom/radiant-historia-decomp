@@ -358,13 +358,14 @@ void func_02119000(u8 *arg0, void *arg1, void *arg2) {
     func_021190bc(p, arg1);
 }
 
-void func_0211903c(u8 *arg0, void *arg1, u8 *arg2, void *arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9) {
-    func_0211a5fc(arg3, arg4, arg5, arg6, **(u32 **)(arg2 + 0xc), arg7, arg8, arg9);
-    *(void **)(arg0 + 0x34) = arg2;
-    *(void **)(arg0 + 0x38) = arg3;
-    func_02118eec((u32 *)(arg0 + 0x3c), 1);
-    func_02117d9c(arg0);
-    func_021190bc(arg0, arg1);
+/* Initialize a cell animation, its VRAM transfer destinations, and its starting sequence. */
+void func_0211903c(u8 *animation, void *sequence, u8 *cellBank, void *transferHandle, s32 textureDestination, s32 mainObjDestination, s32 subObjDestination, s32 objSource, s32 textureSource, s32 sourceBytes) {
+    func_0211a5fc(transferHandle, textureDestination, mainObjDestination, subObjDestination, **(u32 **)(cellBank + 0xc), objSource, textureSource, sourceBytes);
+    *(void **)(animation + CELL_ANIM_BANK) = cellBank;
+    *(void **)(animation + CELL_ANIM_TRANSFER_HANDLE) = transferHandle;
+    func_02118eec((u32 *)(animation + CELL_ANIM_TRANSFORM), 1);
+    func_02117d9c(animation);
+    func_021190bc(animation, sequence);
 }
 
 extern void func_02117e4c(void *, void *);
