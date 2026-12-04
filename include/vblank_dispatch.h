@@ -73,4 +73,10 @@ enum FrameTaskSortLayout {
     FRAME_TASK_LIST_LINK_OFFSET = 0xa,
     FRAME_TASK_LINK_NEXT = 4
 };
+/* Two task queues are selected by the scheduler's current queue selector. */
+enum FrameTaskQueueLayout {
+    FRAME_TASK_QUEUE_SELECTOR = 0x44,
+    FRAME_TASK_PRIMARY_HEAD = 0xd4, FRAME_TASK_SECONDARY_HEAD = 0xa4,
+    FRAME_TASK_NEXT = 0x10
+};
 #endif
