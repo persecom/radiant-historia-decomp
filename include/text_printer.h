@@ -17,4 +17,13 @@ enum TextMeasureCode {
     TEXT_MEASURE_NEWLINE = 0xfd00,
     TEXT_MEASURE_MARKER = 0xfd14
 };
+/* Scheduled printer embeds a callback-list node before its text state and cursor settings. */
+enum ScheduledTextPrinterLayout {
+    TEXT_TASK_CALLBACK = 0, TEXT_TASK_PRIORITY = 4, TEXT_TASK_CONTEXT = 8,
+    TEXT_TASK_ACTIVE = 0x14, TEXT_TASK_TEXT_STATE = 0x18,
+    TEXT_TASK_LINE_HEIGHT = 0x1c, TEXT_TASK_UNK20 = 0x20, TEXT_TASK_UNK24 = 0x24,
+    TEXT_TASK_START_X = 0x28, TEXT_TASK_START_Y = 0x2c, TEXT_TASK_DELAY = 0x30,
+    TEXT_STATE_CURSOR_X = 8, TEXT_STATE_CURSOR_Y = 0xc,
+    TEXT_TASK_DEFAULT_PRIORITY = 1000, TEXT_TASK_DEFAULT_LINE_HEIGHT = 14
+};
 #endif
