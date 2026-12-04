@@ -1,5 +1,6 @@
 /* 12 functions from 0x020E13B0 to 0x020E1EC8 (main), found by ds-decomp. */
 #include "common.h"
+#include "quad_renderer.h"
 
 typedef struct {
     u16 unk[9];
@@ -154,28 +155,29 @@ void func_020e1850(void) {
 }
 
 extern void func_020c33d8(u32 *, u32, u32, u32, u32, u32, u32);
+/* Draw a textured highlight over each marked battle-grid cell unless highlights are hidden. */
 void func_020e18b4(void) {
-    u16 i;
+    u16 cellIndex;
     if (data_02160244 == NULL) {
         return;
     }
-    if (*(u8 *)((u8 *)data_02160244 + 0x10c) != 0) {
+    if (*(u8 *)((u8 *)data_02160244 + BATTLE_CELL_HIGHLIGHTS_HIDDEN) != 0) {
         return;
     }
-    if (*(u32 *)((u8 *)data_02160244 + 0xf0) == 0) {
+    if (*(u32 *)((u8 *)data_02160244 + BATTLE_CELL_HIGHLIGHT_MASK) == 0) {
         return;
     }
-    *(volatile u32 *)0x040004a4 = 0x1f00c0;
-    func_020a3bbc(0x28);
-    for (i = 0; i < 9; i++) {
-        if (*(u32 *)((u8 *)data_02160244 + 0xf0) & (1 << i)) {
-            u8 *node = *(u8 **)((u8 *)data_02160244 + i * 4 + 8);
-            if (node != NULL) {
-                u32 args[3];
-                args[0] = *(u32 *)(node + 4);
-                args[1] = 0x23000;
-                args[2] = *(u32 *)(node + 0xc);
-                func_020c33d8(args, 0, 0, 0x3f, 0x3f, 0x11, 0x18);
+    *(volatile u32 *)QUAD_GX_POLYGON_ATTR = BATTLE_CELL_POLYGON_ATTR;
+    func_020a3bbc(BATTLE_CELL_HIGHLIGHT_TEXTURE);
+    for (cellIndex = 0; cellIndex < BATTLE_GRID_ICON_CELL_COUNT; cellIndex++) {
+        if (*(u32 *)((u8 *)data_02160244 + BATTLE_CELL_HIGHLIGHT_MASK) & (1 << cellIndex)) {
+            u8 *cell = *(u8 **)((u8 *)data_02160244 + cellIndex * 4 + BATTLE_CELL_POINTERS);
+            if (cell != NULL) {
+                u32 position[3];
+                position[0] = *(u32 *)(cell + BATTLE_GRID_ICON_X);
+                position[1] = BATTLE_CELL_HIGHLIGHT_HEIGHT;
+                position[2] = *(u32 *)(cell + BATTLE_GRID_ICON_Z);
+                func_020c33d8(position, 0, 0, BATTLE_CELL_HIGHLIGHT_TEXTURE_SIZE, BATTLE_CELL_HIGHLIGHT_TEXTURE_SIZE, BATTLE_CELL_HALF_WIDTH, BATTLE_CELL_HALF_DEPTH);
             }
         }
     }
