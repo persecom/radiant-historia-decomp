@@ -2,6 +2,16 @@
  * in new headers next to it. */
 #ifndef COMMON_H
 #define COMMON_H
+/* Embedded callback nodes owned by the battle entrance sequence. */
+enum BattleEntranceCallbackLayout {
+    BATTLE_ENTRANCE_UPDATE_CALLBACK = 0,
+    BATTLE_ENTRANCE_CAMERA_CALLBACK = 0x14,
+    BATTLE_ENTRANCE_SUB_CAMERA_CALLBACK = 0x28,
+    BATTLE_ENTRANCE_RENDER_CALLBACK = 0x3c,
+    BATTLE_ENTRANCE_SUB_RENDER_CALLBACK = 0x50,
+    BATTLE_ENTRANCE_EFFECT_CALLBACK = 0x64,
+    BATTLE_ENTRANCE_SUB_EFFECT_CALLBACK = 0x78
+};
 /* Geometry-engine command ports used for a translated/scaled textured quad. */
 #define GX_REG_MTX_PUSH 0x04000444
 #define GX_REG_MTX_POP 0x04000448
