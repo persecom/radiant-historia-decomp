@@ -2474,6 +2474,10 @@ enum ScriptNumericOperandLayout {
 };
 /* A grid cell stores actor links, including links for multi-cell footprints. */
 enum BattleCellOccupantLayout {
+    BATTLE_GRID_CELL_TABLE = 8,
+    BATTLE_GRID_LAST_CELL = 8,
+    BATTLE_TARGET_ACTOR = 0,
+    BATTLE_TARGET_NEXT = 0x18,
     BATTLE_CELL_OCCUPANT_LIST = 0x10,
     BATTLE_OCCUPANT_PART = 4,
     BATTLE_OCCUPANT_NEXT = 12,
