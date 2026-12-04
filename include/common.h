@@ -3021,6 +3021,18 @@ enum BattleStatId {
  * match absolute addresses used by ((PartySaveSlot *)data_02160078)[slot].
  * Stride is 0x128 (see func_02021f10).
  */
+/* Save-slot preview stores three levels/character IDs and two summary words. */
+enum SavePreviewLayout {
+    SAVE_PREVIEW_LEVELS = 0, SAVE_PREVIEW_CHARACTERS = 3,
+    SAVE_PREVIEW_PROGRESS = 6, SAVE_PREVIEW_FLAG = 7,
+    SAVE_PREVIEW_WORD_8 = 8, SAVE_PREVIEW_WORD_C = 12,
+    SAVE_PREVIEW_PARTY_SIZE = 3,
+    SAVE_PREVIEW_LEADER_LEVEL = 0x7b,
+    SAVE_PREVIEW_PARTY_ENTRIES = 0x14d0,
+    SAVE_PREVIEW_EVENT_WORDS = 0x14f4, SAVE_PREVIEW_FLAGS_WORD = 0x1650,
+    SAVE_PREVIEW_PROGRESS_FIRST_BIT = 0xe0, SAVE_PREVIEW_PROGRESS_BITS = 15,
+    SAVE_PREVIEW_CHARACTER_LEVEL = 0x43, SAVE_PREVIEW_CHARACTER_ID = 0x42
+};
 typedef struct PartySaveSlot {
     u8 pad0[0x44];
     u32 skill_mask;     /* +0x44: bits for skills 11..40 */
