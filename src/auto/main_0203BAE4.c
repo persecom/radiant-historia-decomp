@@ -8,6 +8,7 @@ extern s32 data_02162830,data_02162834[3],data_0216281c,data_02162820[4];
 extern u32 data_02162868[2], data_0216bf84;
 extern u8 *data_02160204;
 extern u16 data_021628f8, data_021626a8;
+/* Quad halfwords: flags, texture x/y/width/height, position x/y/z, scale x/y. */
 typedef struct { s16 unk[10]; } Unk20_0203c824;
 extern const Unk20_0203c824 data_0213eedc;
 extern void func_020a3bbc(s32);
