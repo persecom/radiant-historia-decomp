@@ -227,30 +227,31 @@ s32 func_020f4be4(u32 *arg0, u32 *arg1) {
     return 1;
 }
 
-u8 *func_020f4c2c(u32 arg0) {
-s32 size = 0x54;
-u8 *p = func_0210c518(size, (void *)data_02155c3c);
-s32 zero = 0;
-func_02008e68(zero,p,size);
-if (func_020f4d40(arg0) != 0) {
-if(p != NULL) func_0210c5dc(p);
-return NULL;
-}
-if (arg0 >= 32) {
-if(p != NULL) func_0210c5dc(p);
-return NULL;
-}
-*(s32 *)(p+0x20)=0x1000;
-*(s32 *)(p+0x24)=0x1000;
-*(s32 *)(p+0x28)=1;
-*(u16 *)(p+0x3c)=zero;
-*(s32 *)(p+0x40)=1;
-*(u32 *)(p+0x44)=arg0;
-func_02000bec(p);
-func_02000bec(p+0x10);
-func_02000bec(p+0x2c);
-if (*(u32 *)(p+0x4c)==0) func_021167f0((void *)data_02160c3c[0],p);
-return p;
+u8 *func_020f4c2c(u32 affineId) {
+    /* Allocate a unique sprite affine entry with identity transforms. */
+    s32 size = SPRITE_AFFINE_ENTRY_SIZE;
+    u8 *entry = func_0210c518(size, (void *)data_02155c3c);
+    s32 zero = 0;
+    func_02008e68(zero, entry, size);
+    if (func_020f4d40(affineId) != 0) {
+        if (entry != NULL) func_0210c5dc(entry);
+        return NULL;
+    }
+    if (affineId >= SPRITE_AFFINE_ID_COUNT) {
+        if (entry != NULL) func_0210c5dc(entry);
+        return NULL;
+    }
+    *(s32 *)(entry + SPRITE_AFFINE_SCALE_X) = SPRITE_AFFINE_UNIT_SCALE;
+    *(s32 *)(entry + SPRITE_AFFINE_SCALE_Y) = SPRITE_AFFINE_UNIT_SCALE;
+    *(s32 *)(entry + SPRITE_AFFINE_SCALE_DIRTY) = 1;
+    *(u16 *)(entry + SPRITE_AFFINE_ANGLE) = zero;
+    *(s32 *)(entry + SPRITE_AFFINE_ROTATION_DIRTY) = 1;
+    *(u32 *)(entry + SPRITE_AFFINE_ID) = affineId;
+    func_02000bec(entry);
+    func_02000bec(entry + SPRITE_AFFINE_SCALE_MATRIX);
+    func_02000bec(entry + SPRITE_AFFINE_ROTATION_MATRIX);
+    if (*(u32 *)(entry + SPRITE_AFFINE_LINK_PREVIOUS) == 0) func_021167f0((void *)data_02160c3c[0], entry);
+    return entry;
 }
 
 void func_020f4d0c(void *arg0) {
