@@ -2,6 +2,7 @@
 #include "common.h"
 
 #include "actor_motion.h"
+#include "quad_renderer.h"
 typedef ActorMotionVec3 Vec_0205530c;
 extern const s16 gSinCosTable[];
 static inline s16 Sin_0205530c(s32 a) { return gSinCosTable[((a % 65536) >> 4)*2]; }
@@ -307,20 +308,21 @@ void func_02055564(u8 *actor, s32 speed) {
     }
 }
 
-void func_02055804(s32 arg0) {
+/* Create the HUD overlay, register its tasks, and load its textures and initial elements. */
+void func_02055804(s32 textureVariant) {
     if (data_021600c0 != NULL) {
         return;
     }
-    data_021600c0 = func_0210c594(0x4c, data_02155c3c);
-    *(void **)(data_021600c0 + 0xc) = (void *)func_02055994;
-    *(u32 *)(data_021600c0 + 0x10) = 0x3f3;
-    func_0210d9e4(data_021600c0 + 0xc);
-    *(void **)(data_021600c0 + 0x20) = (void *)func_02055bac;
-    *(u32 *)(data_021600c0 + 0x24) = 0x3f3;
-    func_0210d9e4(data_021600c0 + 0x20);
-    func_021167ac(data_021600c0 + 0x34, 0x2c);
-    func_021167ac(data_021600c0 + 0x40, 8);
-    func_02055c90(arg0);
+    data_021600c0 = func_0210c594(HUD_OVERLAY_SIZE, data_02155c3c);
+    *(void **)(data_021600c0 + HUD_OVERLAY_UPDATE_TASK) = (void *)func_02055994;
+    *(u32 *)(data_021600c0 + HUD_OVERLAY_UPDATE_PRIORITY) = HUD_OVERLAY_TASK_PRIORITY;
+    func_0210d9e4(data_021600c0 + HUD_OVERLAY_UPDATE_TASK);
+    *(void **)(data_021600c0 + HUD_OVERLAY_DRAW_TASK) = (void *)func_02055bac;
+    *(u32 *)(data_021600c0 + HUD_OVERLAY_DRAW_PRIORITY) = HUD_OVERLAY_TASK_PRIORITY;
+    func_0210d9e4(data_021600c0 + HUD_OVERLAY_DRAW_TASK);
+    func_021167ac(data_021600c0 + HUD_OVERLAY_ELEMENTS, HUD_OVERLAY_ELEMENT_LINK);
+    func_021167ac(data_021600c0 + HUD_OVERLAY_TEXTURES, HUD_OVERLAY_TEXTURE_LINK);
+    func_02055c90(textureVariant);
     func_02055ebc();
 }
 
