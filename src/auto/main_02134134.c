@@ -238,21 +238,22 @@ s32 func_021345bc(u8 *arg0) {
     return 0;
 }
 
-s32 func_021345e8(u8 *arg0, s32 arg1) {
-    if (arg0 == NULL) {
+s32 func_021345e8(u8 *handle, s32 sectorSize) {
+    /* Change the CRI file sector size while preserving the byte offset of its sector cursor. */
+    if (handle == NULL) {
         return func_02133dd0(0, data_0215be18);
     }
-    if (arg1 % 32 != 0) {
+    if (sectorSize % NITRO_CI_SECTOR_ALIGNMENT != 0) {
         return func_02133dd0(0, data_0215be30);
     }
-    s32 off = *(s32 *)(arg0 + 0x64) * *(s32 *)(arg0 + 0x58);
-    s32 total = *(s32 *)(arg0 + 0x5c);
-    *(s32 *)(arg0 + 0x58) = arg1;
-    *(s32 *)(arg0 + 0x60) = total / arg1 + (total % arg1 > 0);
-    *(s32 *)(arg0 + 0x64) = off / *(s32 *)(arg0 + 0x58);
-    s32 v = *(s32 *)(arg0 + 0x6c) * *(s32 *)(arg0 + 0x58);
-    *(s32 *)(arg0 + 0x68) = v;
-    return v;
+    s32 byteOffset = *(s32 *)(handle + NITRO_CI_UNK_64) * *(s32 *)(handle + NITRO_CI_SECTOR_SIZE);
+    s32 fileSize = *(s32 *)(handle + NITRO_CI_FILE_SIZE);
+    *(s32 *)(handle + NITRO_CI_SECTOR_SIZE) = sectorSize;
+    *(s32 *)(handle + NITRO_CI_SECTOR_COUNT) = fileSize / sectorSize + (fileSize % sectorSize > 0);
+    *(s32 *)(handle + NITRO_CI_UNK_64) = byteOffset / *(s32 *)(handle + NITRO_CI_SECTOR_SIZE);
+    s32 requestBytes = *(s32 *)(handle + NITRO_CI_REQUEST_SECTORS) * *(s32 *)(handle + NITRO_CI_SECTOR_SIZE);
+    *(s32 *)(handle + NITRO_CI_UNK_68) = requestBytes;
+    return requestBytes;
 }
 
 s32 func_02134690(u8 *arg0) {
