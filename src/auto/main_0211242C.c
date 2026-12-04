@@ -332,16 +332,17 @@ s32 func_02112ce0(void *arg0) {
     return 0;
 }
 
-void func_02112cf4(u8 *arg0, u32 arg1, u32 arg2) {
-    u16 vals[2];
-    u16 *dst = vals;
-    u16 i;
-    u8 *obj;
-    vals[0] = data_02144cfc[0];
-    vals[1] = data_02144cfc[1];
-    for (i = 0; i < 2; i++) {
-        obj = ui_child_list_get(*(void **)(arg0 + 0x30), dst[i]);
-        ((void (*)(u8 *, u32, u32))(*(void **)(obj + 0x24)))(obj, arg1, arg2);
+void func_02112cf4(u8 *screen, u32 primaryState, u32 secondaryState) {
+    /* Forward both state channels to the screen's two child widgets. */
+    u16 childIds[2];
+    u16 *ids = childIds;
+    u16 childIndex;
+    u8 *child;
+    childIds[0] = data_02144cfc[0];
+    childIds[1] = data_02144cfc[1];
+    for (childIndex = 0; childIndex < 2; childIndex++) {
+        child = ui_child_list_get(*(void **)(screen + UI_SCREEN_CHILDREN), ids[childIndex]);
+        ((void (*)(u8 *, u32, u32))(*(void **)(child + UI_WIDGET_STATE_CALLBACK)))(child, primaryState, secondaryState);
     }
 }
 
