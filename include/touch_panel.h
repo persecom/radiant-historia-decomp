@@ -35,5 +35,13 @@ enum TouchRectangleMode {
     TOUCH_RECT_CONTACT = 0, TOUCH_RECT_PRESS = 1,
     TOUCH_RECT_RELEASE = 2, TOUCH_RECT_PRESS_ALTERNATE = 3
 };
+/* Cached calibration stores origins, dot sizes, and 2^28/dotSize reciprocals. */
+enum TouchCalibrationStateOffset {
+    TP_STATE_X_ORIGIN = 0x1c, TP_STATE_X_DOT_SIZE = 0x20,
+    TP_STATE_X_RECIPROCAL = 0x24, TP_STATE_Y_ORIGIN = 0x28,
+    TP_STATE_Y_DOT_SIZE = 0x2c, TP_STATE_Y_RECIPROCAL = 0x30,
+    TP_STATE_CALIBRATION_ENABLED = 0x34,
+    TP_CALIBRATION_RECIPROCAL_NUMERATOR = 0x10000000
+};
 enum TouchSampleIndex { TOUCH_SAMPLE_X, TOUCH_SAMPLE_Y, TOUCH_SAMPLE_CONTACT };
 #endif
