@@ -77,25 +77,26 @@ extern void func_02001160(u8 *, u8 *, u32, u32, u32);
 
 #pragma push
 #pragma optimize 3
-void func_0211d94c(s32 *arg0, s32 *arg1, s32 arg2, s32 arg3)
+/* Accumulate a weighted scale vector, treating an implicit unit scale as (1, 1, 1). */
+void func_0211d94c(s32 *accumulatedScale, s32 *sampleScale, s32 weight, s32 scaleIsOne)
 {
-  if (arg3)
+  if (scaleIsOne)
   {
-    s32 a = arg0[0] + arg2;
-    s32 b = arg0[1] + arg2;
-    s32 c = arg0[2] + arg2;
-    arg0[1] = b;
-    arg0[2] = c;
-    arg0[0] = a;
+    s32 x = accumulatedScale[0] + weight;
+    s32 y = accumulatedScale[1] + weight;
+    s32 z = accumulatedScale[2] + weight;
+    accumulatedScale[1] = y;
+    accumulatedScale[2] = z;
+    accumulatedScale[0] = x;
   }
   else
   {
-    s32 a = arg0[0] + ((arg2 * arg1[0]) >> 12);
-    s32 b = arg0[1] + ((arg2 * arg1[1]) >> 12);
-    s32 c = arg0[2] + ((arg2 * arg1[2]) >> 12);
-    *((volatile s32 *) arg0) = a;
-    *((volatile s32 *) (arg0 + 1)) = b;
-    *((volatile s32 *) (arg0 + 2)) = c;
+    s32 x = accumulatedScale[0] + ((weight * sampleScale[0]) >> 12);
+    s32 y = accumulatedScale[1] + ((weight * sampleScale[1]) >> 12);
+    s32 z = accumulatedScale[2] + ((weight * sampleScale[2]) >> 12);
+    *((volatile s32 *) accumulatedScale) = x;
+    *((volatile s32 *) (accumulatedScale + 1)) = y;
+    *((volatile s32 *) (accumulatedScale + 2)) = z;
   }
 }
 #pragma pop
