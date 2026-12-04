@@ -17,4 +17,14 @@ enum BattleSideBatchOffsets {
     BATTLE_SIDE_BATCH_SIDE = 0xc4
 };
 
+/* Actor movement vectors use signed 20.12 fixed-point coordinates. */
+enum BattleActorMovementOffsets {
+    BATTLE_ACTOR_POSITION_Y = 4,
+    BATTLE_ACTOR_TARGET_Y = 0x28,
+    BATTLE_ACTOR_VELOCITY = 0x30,
+    BATTLE_ACTOR_VELOCITY_Y = 0x34,
+    BATTLE_ACTOR_FIXED_SHIFT = 12,
+    BATTLE_ACTOR_XZ_ARRIVAL_RANGE = 20,
+    BATTLE_ACTOR_Y_ARRIVAL_RANGE = 10
+};
 #endif
