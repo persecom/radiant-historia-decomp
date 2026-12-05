@@ -10,17 +10,18 @@ extern void func_020db35c(void *, s32);
 extern void func_020de0a8(void *);
 extern u8 *data_02160a6c;
 
-void func_020db4ac(void *arg0) {
-    u8 *node = *(u8 **)(data_02160a6c + 0x70);
-    while (node != NULL) {
-        u8 *sub = *(u8 **)(node + 0x128);
-        if (*(void **)(sub + 4) == arg0) {
-            *(void **)(sub + 4) = NULL;
+/* Clear a removed actor's references from every active battle action context. */
+void func_020db4ac(void *removedActor) {
+    u8 *actor = *(u8 **)(data_02160a6c + BATTLE_SCENE_ACTORS_70);
+    while (actor != NULL) {
+        u8 *action = *(u8 **)(actor + BATTLE_ACTOR_ACTION_CONTEXT);
+        if (*(void **)(action + BATTLE_ACTION_TARGET_ACTOR) == removedActor) {
+            *(void **)(action + BATTLE_ACTION_TARGET_ACTOR) = NULL;
         }
-        if (*(void **)(sub + 0) == arg0) {
-            *(void **)(sub + 0) = NULL;
+        if (*(void **)(action + BATTLE_ACTION_ACTOR_REFERENCE_0) == removedActor) {
+            *(void **)(action + BATTLE_ACTION_ACTOR_REFERENCE_0) = NULL;
         }
-        node = *(u8 **)(node + 0x13c);
+        actor = *(u8 **)(actor + BATTLE_ACTOR_NEXT_70);
     }
 }
 
