@@ -80,8 +80,9 @@ void func_02011230(s32 arg0, u32 *arg1) {
     func_0200813c(arg1[1]);
 }
 
-void func_02011254(s32 arg0) {
-    while (func_0200a6e4(0xd, arg0, 0) != 0) {
+void func_02011254(s32 payload) {
+    /* Retry sending the cartridge FIFO payload until the send succeeds. */
+    while (func_0200a6e4(PXI_FIFO_TAG_CTRDG, payload, 0) != 0) {
         WaitByLoop(1);
     }
 }
