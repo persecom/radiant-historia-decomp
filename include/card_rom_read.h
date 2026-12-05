@@ -46,7 +46,8 @@ enum CardRomReadOffset {
 enum CardOwnershipLayout {
     CARD_LOCK_OWNER = 0x14, CARD_LOCK_DEPTH = 0x18,
     CARD_LOCK_WAIT_QUEUE = 0x1c, CARD_LOCK_TARGET = 0x24,
-    CARD_LOCK_NO_OWNER = -3
+    CARD_LOCK_NO_OWNER = -3,
+    CARD_LOCK_TARGET_ROM = 1, CARD_LOCK_TARGET_BACKUP = 2
 };
 enum CardInitLayout {
     CARD_COMMON_FLAGS = 4, CARD_COMMON_PRIORITY = 8,
