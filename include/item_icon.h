@@ -12,6 +12,8 @@ typedef struct ItemIconRange {
     struct ItemIconRange *next;
 } ItemIconRange;
 enum ItemIconStateOffset {
-    ITEM_ICON_RANGE_LIST = 4
+    ITEM_ICON_RANGE_LIST = 4,
+    ITEM_ICON_STATE_BYTES = 0x10,
+    ITEM_ICON_RANGE_LINK_OFFSET = 8
 };
 #endif
