@@ -1131,6 +1131,7 @@ enum BgExtPaletteUploadLayout {
     VRAM_LCDC_BANK_F_BASE = 0x06890000,
     VRAM_LCDC_BANK_G_BASE = 0x06894000,
     VRAM_LCDC_BASE = 0x06800000, VRAM_LCDC_BANK_H_OFFSET = 0x98000,
+    VRAM_LCDC_BANK_I_BASE = 0x068a0000,
     BG_EXT_PALETTE_BANK_G_OFFSET = 0x4000
 };
 /* Sound attenuation is in tenths of a decibel; the result packs gain and divider. */
