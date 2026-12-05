@@ -60,4 +60,9 @@ typedef struct ScreenBackgroundResource {
     void *characterPosition;
     void *paletteCompression;
 } ScreenBackgroundResource;
+/* NSCR loading retains its allocation and unpacked screen block. */
+enum ScreenMapResourceLayout {
+    SCREEN_MAP_FILE = 8, SCREEN_MAP_DATA = 0xc,
+    SCREEN_MAP_PATH_CAPACITY = 0x100
+};
 #endif
