@@ -266,14 +266,15 @@ void func_0211af90(s32 bank, u32 *paletteData, u8 *paletteMap) {
  }
 }
 
-u32 func_0211b0bc(u32 arg0) {
-    u16 val = data_02144e48[arg0];
-    if (val == 0) {
-        return arg0;
+/* Resolve the extended palette slot selected by a background's control register. */
+u32 func_0211b0bc(u32 background) {
+    u16 controlRegisterOffset = data_02144e48[background];
+    if (controlRegisterOffset == 0) {
+        return background;
     }
-    if (*(u16 *)(val + 0x4000000) & 0x2000) {
-        return arg0 + 2;
+    if (*(u16 *)(controlRegisterOffset + GX_REG_DISPCNT) & GX_BG_EXT_PALETTE_SLOT_SELECT) {
+        return background + GX_BG_EXT_PALETTE_SLOT_DELTA;
     }
-    return arg0;
+    return background;
 }
 
