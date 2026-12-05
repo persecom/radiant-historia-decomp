@@ -292,11 +292,12 @@ s32 func_0200cf30(void *archive, u8 *file, u32 start, u32 end, u32 *fileId) {
     return result;
 }
 
-s32 func_0200cf84(void *arg0, u8 *arg1) {
-    s32 res = func_0200cb40(arg1, 8, 1);
-    *(void **)(arg1 + 4) = NULL;
-    *(u32 *)(arg1 + 0xc) &= ~0x30;
-    return res;
+s32 func_0200cf84(void *archive, u8 *file) {
+    /* Close the file synchronously and clear its backing state and open-kind flags. */
+    s32 result = func_0200cb40(file, FS_COMMAND_CLOSE_FILE, 1);
+    *(void **)(file + FS_CLOSE_BACKING_STATE) = NULL;
+    *(u32 *)(file + FS_CLOSE_HANDLE_FLAGS) &= ~(FS_HANDLE_REGULAR_FILE | FS_HANDLE_DIRECTORY);
+    return result;
 }
 
 /* Activate an archive using a temporary file handle without waiting for completion. */
