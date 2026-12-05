@@ -347,15 +347,16 @@ void func_020e9d44(void) {
     }
 }
 
-void func_020e9d64(s32 arg0) {
-    u8 *p = data_02160a7c;
-    if (arg0 == 1) {
-        func_02002ee8(1, 0, 2, 0x5800);
+/* Toggle command-selection fog and refresh its density table when enabled. */
+void func_020e9d64(s32 enabled) {
+    u8 *fogState = data_02160a7c;
+    if (enabled == 1) {
+        func_02002ee8(1, 0, 2, BATTLE_COMMAND_FOG_OFFSET);
         func_020e9dc0();
-        *(u32 *)(p + 0x14) |= 1;
+        *(u32 *)(fogState + BATTLE_COMMAND_FOG_FLAGS) |= BATTLE_COMMAND_FOG_ENABLED;
     } else {
-        func_02002ee8(0, 0, 2, 0x5800);
-        *(u32 *)(p + 0x14) &= ~1;
+        func_02002ee8(0, 0, 2, BATTLE_COMMAND_FOG_OFFSET);
+        *(u32 *)(fogState + BATTLE_COMMAND_FOG_FLAGS) &= ~BATTLE_COMMAND_FOG_ENABLED;
     }
 }
 
