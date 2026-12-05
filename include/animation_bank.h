@@ -2,6 +2,12 @@
 #define ANIMATION_BANK_H
 #include "common.h"
 
+/* Extension pointer tables store offsets relative to the table until unpacked. */
+enum NitroExtensionPointerTableLayout {
+    NITRO_EXTENSION_POINTER_COUNT = 0,
+    NITRO_EXTENSION_POINTER_ARRAY = 4
+};
+
 /* ABNK records store offsets on disk and pointers after unpacking. */
 typedef struct { u32 offset, value; } AnimationBankFrame;
 typedef struct {
