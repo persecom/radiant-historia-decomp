@@ -1377,7 +1377,9 @@ VALARM_SCANLINE = 0x10, VALARM_DELAY = 0x12, VALARM_VCOUNT_REGISTER = 0x04000006
     VALARM_PERIODIC = 0x1c, VALARM_CANCELLED = 0x24,
     VALARM_PREVIOUS = 0x14, VALARM_NEXT = 0x18,
     VALARM_QUEUE_FRAME = 8, VALARM_QUEUE_HEAD = 0xc, VALARM_QUEUE_TAIL = 0x10,
-    VALARM_IRQ_MASK = 4, VALARM_PENDING = 0, VALARM_READY = 1, VALARM_LATE = 2
+    VALARM_IRQ_MASK = 4, VALARM_PENDING = 0, VALARM_READY = 1, VALARM_LATE = 2,
+    /* Scanlines per Nintendo DS display frame, including vertical blanking. */
+    VALARM_SCANLINES_PER_FRAME = 263
 };
 
 /* Battle-grid icon nodes hold world X/Z and a one-based icon selector. */
