@@ -539,8 +539,9 @@ void func_0200d534(u32 *arg0) {
     func_0200b710(arg0, mode);
 }
 
-s32 func_0200d558(u32 arg0, u32 arg1, u32 arg2, void *arg3) {
-    func_02010c40(*(void **)data_0215ef98, arg2, arg1, arg3, func_0200d534, arg0, 1);
+s32 func_0200d558(u32 archive, u32 destination, u32 sourceOffset, void *byteCount) {
+    /* Start an asynchronous archive ROM read and report that completion is pending. */
+    func_02010c40(*(void **)data_0215ef98, sourceOffset, destination, byteCount, func_0200d534, archive, 1);
     return 0x100;
 }
 
