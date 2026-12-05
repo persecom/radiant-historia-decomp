@@ -175,21 +175,22 @@ void func_020cf110(void) {
 #pragma optimization_level 4
 
 #pragma optimization_level 0
+/* Wait for save loading, restoring field state on success or initializing defaults on failure. */
 void func_020cf228(void) {
-    s32 x = 0;
+    s32 unused = 0;
     func_02021a3c();
     do {
         func_0210dc88();
-    } while (func_02021a50() == 1);
-    if (func_02021a50() != 0) {
+    } while (func_02021a50() == FILE_MENU_LOAD_BUSY);
+    if (func_02021a50() != SAVE_RESULT_OK) {
         func_020bdd88();
         func_02021c7c();
-        data_0216023c = 2;
+        data_0216023c = FILE_MENU_LOAD_DEFAULTS;
     } else {
         func_020cf110();
-        data_0216023c = 1;
+        data_0216023c = FILE_MENU_LOAD_RESTORED;
     }
-    (void)x;
+    (void)unused;
 }
 #pragma optimization_level 4
 /* Handle save-slot selection and confirmation, then fade out on cancellation. */
