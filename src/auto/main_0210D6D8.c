@@ -226,9 +226,10 @@ void func_0210db70(u8 *task) {
     func_0210d92c(taskQueue, task);
 }
 
-void func_0210dba0(u8 *arg0) {
-    u8 *list = (*(s32 *)(data_0216280c + 0x44) == 0) ? data_021628a4 : data_0216288c;
-    func_0210d9ac(list, arg0);
+/* Remove a task from the selected late-frame queue and advance scheduler cursors. */
+void func_0210dba0(u8 *task) {
+    u8 *taskQueue = (*(s32 *)(data_0216280c + FRAME_TASK_QUEUE_SELECTOR) == 0) ? data_021628a4 : data_0216288c;
+    func_0210d9ac(taskQueue, task);
 }
 
 void func_0210dbd0(s32 arg0) {
