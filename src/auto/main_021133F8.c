@@ -275,13 +275,14 @@ void func_021138f0(void) {
     func_02009cc0(commandTag);
 }
 
+/* Stop sound capture, flush the timer command, and wait for its completion. */
 void func_02113948(void) {
-    s32 tmp;
+    s32 commandTag;
     func_02114c28();
     func_020095a8(0, 0, 0, 0);
-    tmp = func_02009d2c();
+    commandTag = func_02009d2c();
     func_02009b24(1);
-    func_02009cc0(tmp);
+    func_02009cc0(commandTag);
 }
 
 void func_02113980(void) {
