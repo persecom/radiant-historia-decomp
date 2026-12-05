@@ -142,13 +142,14 @@ void *func_021341cc(const void *filename, s32 unused, s32 writeMode) {
     return handle;
 }
 
-void func_02134368(u8 *arg0) {
-    if (arg0 == NULL) return;
-    if (*(void **)(arg0 + 0x4c) == arg0 + 4) {
-        func_0200baa4(*(void **)(arg0 + 0x4c));
+void func_02134368(u8 *handle) {
+    /* Close an owned Nitro file, then clear and release the CRI handle slot. */
+    if (handle == NULL) return;
+    if (*(void **)(handle + 0x4c) == handle + 4) {
+        func_0200baa4(*(void **)(handle + 0x4c));
     }
-    *(u8 *)arg0 = 0;
-    func_02013878(arg0, 0, 0x84);
+    *(u8 *)handle = 0;
+    func_02013878(handle, 0, 0x84);
 }
 
 /* Clamp a CRI file's sector cursor and seek its underlying Nitro file. */
