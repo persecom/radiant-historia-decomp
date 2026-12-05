@@ -282,10 +282,11 @@ extern s32 func_0200542c(void);
 extern void func_02004d70(u32);
 extern u32 data_0215cd40[8];
 extern u16 data_0213e498[8];
+/* Map texture-palette banks to LCDC and cache their mask and upload base address. */
 void func_02004588(void) {
-    s32 val = func_0200542c();
-    data_0215cd40[3] = val;
-    data_0215cd40[2] = (u32)data_0213e498[val >> 4] << 12;
+    s32 bankMask = func_0200542c();
+    data_0215cd40[VRAM_UPLOAD_SAVED_TEXTURE_PALETTE_BANKS] = bankMask;
+    data_0215cd40[VRAM_UPLOAD_TEXTURE_PALETTE_BASE] = (u32)data_0213e498[bankMask >> 4] << 12;
 }
 
 void func_020045bc(void *source, u32 paletteOffset, u32 byteCount) {
