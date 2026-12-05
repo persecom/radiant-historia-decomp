@@ -189,13 +189,14 @@ void func_020a2850(void) {
 
 extern void linked_list_remove(void *, void *);
 extern void func_0210c5dc(void *);
+/* Unlink and free every entry in the menu entry pool. */
 void func_020a2898(void) {
-    u8 *r4 = data_021600b0;
-    void *r5;
-    while ((r5 = *(void **)(r4 + 0x134)) != NULL) {
-        linked_list_remove(r4 + 0x134, r5);
-        if (r5 != NULL) {
-            func_0210c5dc(r5);
+    u8 *menu = data_021600b0;
+    void *entry;
+    while ((entry = *(void **)(menu + MENU_ENTRY_POOL_LIST)) != NULL) {
+        linked_list_remove(menu + MENU_ENTRY_POOL_LIST, entry);
+        if (entry != NULL) {
+            func_0210c5dc(entry);
         }
     }
 }
