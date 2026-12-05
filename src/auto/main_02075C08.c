@@ -161,14 +161,15 @@ s32 func_02075ca4(void) {
     
 }
 
-void func_02075f18(s32 arg0, u8 *arg1) {
-    u8 *r5 = (u8 *)func_020764e4();
-    s32 sp0;
-    void *p = func_02109b14(arg0, &sp0);
-    func_02006dc4(p, sp0);
-    *(u32 *)(r5 + 0x84) = (*(u32 *)(arg1 + 0) & 0xffff) << 3;
-    *(void **)(r5 + 0x7c) = p;
-    *(u32 *)(r5 + 0x8c) = sp0;
+void func_02075f18(s32 texturePath, u8 *texture) {
+    /* Load and flush a credits texture, then stage its upper-screen VRAM upload. */
+    u8 *credits = (u8 *)func_020764e4();
+    s32 textureBytes;
+    void *textureData = func_02109b14(texturePath, &textureBytes);
+    func_02006dc4(textureData, textureBytes);
+    *(u32 *)(credits + CREDITS_TEXTURE_VRAM_OFFSET) = (*(u32 *)(texture + 0) & 0xffff) << 3;
+    *(void **)(credits + CREDITS_UPPER_BUFFER) = textureData;
+    *(u32 *)(credits + CREDITS_TEXTURE_UPLOAD_BYTES) = textureBytes;
 }
 
 void func_02075f6c(s32 arg0, u8 *arg1) {
