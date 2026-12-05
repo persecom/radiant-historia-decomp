@@ -16,10 +16,11 @@ extern void func_020d626c(void *, void *);
 extern void func_020223f8(void *, s32);
 extern void func_02026ddc(void *);
 
-void func_020d9e48(u32 *arg0, u32 *arg1) {
-    s32 dx = (s32)arg1[0] - (s32)arg0[0];
-    s32 dy = (s32)arg1[2] - (s32)arg0[2];
-    *(u16 *)(data_02160258 + 0x48) = func_02002404(dy, dx);
+/* Set the field camera heading from the horizontal direction between two points. */
+void func_020d9e48(u32 *origin, u32 *target) {
+    s32 deltaX = (s32)target[0] - (s32)origin[0];
+    s32 deltaZ = (s32)target[2] - (s32)origin[2];
+    *(u16 *)(data_02160258 + FIELD_CAMERA_HEADING) = func_02002404(deltaZ, deltaX);
 }
 
 void func_020d9e7c(void) {
