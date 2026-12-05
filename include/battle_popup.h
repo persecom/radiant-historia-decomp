@@ -12,7 +12,7 @@ typedef struct BattlePopup {
     s32 finished;
     u8 *owner;
     u16 delay;
-    u8 links[10];
+    u8 links[10]; /* Intrusive list: previous at 0x44, next at 0x48. */
 } BattlePopup;
 
 /* Update and draw task nodes precede the intrusive popup list. */
