@@ -651,16 +651,17 @@ void func_0210d5dc(s32 sequenceId) {
     *(s32 *)(data_02162730 + AUDIO_SECONDARY_SEQUENCE_PENDING_ID) = AUDIO_SEQUENCE_NONE;
 }
 
-void func_0210d648(s32 arg0, s32 arg1) {
-    void *p = data_02162744;
-    if (arg1 == 0) {
-        func_0210d5dc(arg0);
+/* Fade out the secondary sequence before starting a pending ID, or switch immediately. */
+void func_0210d648(s32 sequenceId, s32 fadeFrames) {
+    void *sequenceHandle = data_02162744;
+    if (fadeFrames == 0) {
+        func_0210d5dc(sequenceId);
         return;
     }
-    func_02113b58(p, arg1 >> data_02162834);
-    *(s32 *)(data_02162730 + 8) = arg0;
-    if (arg0 < 0) {
-        *(s32 *)(data_02162730 + 0xc) = -1;
+    func_02113b58(sequenceHandle, fadeFrames >> data_02162834);
+    *(s32 *)(data_02162730 + AUDIO_SECONDARY_SEQUENCE_PENDING_ID) = sequenceId;
+    if (sequenceId < 0) {
+        *(s32 *)(data_02162730 + AUDIO_SECONDARY_SEQUENCE_ID) = AUDIO_SEQUENCE_NONE;
     }
 }
 
