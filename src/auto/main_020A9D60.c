@@ -37,12 +37,13 @@ extern void func_02066bdc(void);
 extern void func_0210c5dc(void *);
 
 extern void func_020a9aa8(void *);
-void func_020a9d60(void *arg0) {
-    void *ptr;
-    func_020aa348(arg0);
-    while ((ptr = *(void **)arg0) != NULL) {
-        linked_list_remove(arg0, ptr);
-        func_020a9aa8(ptr);
+/* Clear the secondary list, then unlink and free every node in the primary list. */
+void func_020a9d60(void *listOwner) {
+    void *node;
+    func_020aa348(listOwner);
+    while ((node = *(void **)listOwner) != NULL) {
+        linked_list_remove(listOwner, node);
+        func_020a9aa8(node);
     }
 }
 
