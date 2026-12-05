@@ -186,13 +186,14 @@ void func_0212db28(void *arg0) {
     func_0212e5ac();
 }
 
-void func_0212db44(s8 *arg0) {
-    func_0212dce4(arg0);
+void func_0212db44(s8 *reader) {
+    /* Stop transfers, request closure of an open file, and cancel a queued open. */
+    func_0212dce4(reader);
     func_0212e57c();
-    if (arg0[0x4d] == 1) {
-        arg0[0x4a] = 1;
+    if (reader[BUFFERED_READ_OPENED] == 1) {
+        reader[BUFFERED_READ_CLOSE_REQUESTED] = 1;
     }
-    arg0[0x49] = 0;
+    reader[BUFFERED_READ_OPEN_REQUESTED] = 0;
     func_0212e588();
 }
 
