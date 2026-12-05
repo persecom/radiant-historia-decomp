@@ -350,6 +350,7 @@ void func_02109040(void) {
 void func_021091b0(void) {
 }
 
+/* Timestamp and service ADX streaming when a music player requests it and the service state is 1. */
 void func_021091b4(void) {
     if (data_021624f8 == NULL) {
         return;
