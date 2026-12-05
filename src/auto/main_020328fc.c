@@ -301,12 +301,13 @@ void func_02032efc(void *arg0) {
     }
 }
 
+/* Unlink and free all cached battle-turn entries. */
 void func_02032f34(void) {
-    void *node;
-    while ((node = *(void **)(data_02160090 + 0x30)) != NULL) {
-        linked_list_remove(data_02160090 + 0x30, node);
-        if (node != NULL) {
-            func_0210c5dc(node);
+    void *turnEntry;
+    while ((turnEntry = *(void **)(data_02160090 + BATTLE_CACHED_TURN_LIST)) != NULL) {
+        linked_list_remove(data_02160090 + BATTLE_CACHED_TURN_LIST, turnEntry);
+        if (turnEntry != NULL) {
+            func_0210c5dc(turnEntry);
         }
     }
 }
