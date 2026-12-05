@@ -223,17 +223,18 @@ void *func_020224cc(void) {
     return node;
 }
 
-void func_02022508(u8 *arg0) {
-    u8 *node = *(u8 **)(arg0 + 4);
-    while (node != NULL) {
-        linked_list_remove(arg0 + 4, node);
-        if (node != NULL) {
-            func_0210c5dc(node);
+/* Free every battle status entry, then free its owning list. */
+void func_02022508(u8 *statusList) {
+    u8 *statusEntry = *(u8 **)(statusList + BATTLE_STATUS_LIST_LINKS);
+    while (statusEntry != NULL) {
+        linked_list_remove(statusList + BATTLE_STATUS_LIST_LINKS, statusEntry);
+        if (statusEntry != NULL) {
+            func_0210c5dc(statusEntry);
         }
-        node = *(u8 **)(arg0 + 4);
+        statusEntry = *(u8 **)(statusList + BATTLE_STATUS_LIST_LINKS);
     }
-    if (arg0 != NULL) {
-        func_0210c5dc(arg0);
+    if (statusList != NULL) {
+        func_0210c5dc(statusList);
     }
 }
 
