@@ -510,9 +510,10 @@ u32 func_0210957c(s32 arg0) {
 }
 
 extern void func_0210c5dc(u32);
-void func_0210959c(u32 arg0) {
-    if (data_02162504[arg0] == 0) {
-        data_02162504[arg0] = func_021092d8(data_02155b50[arg0]);
+/* Load a CSV reader for the selected table only when it is not already cached. */
+void func_0210959c(u32 tableIndex) {
+    if (data_02162504[tableIndex] == 0) {
+        data_02162504[tableIndex] = func_021092d8(data_02155b50[tableIndex]);
     }
 }
 
