@@ -212,14 +212,15 @@ void *func_0210ca88(void *sectionFile, s32 sectionName) {
     return section;
 }
 
-s32 func_0210cba0(u8 *arg0, s32 arg1) {
-    void *res;
-    if (arg1 == 0) {
+/* Seek the section-file text cursor to a named section, returning whether it exists. */
+s32 func_0210cba0(u8 *sectionFile, s32 sectionName) {
+    void *section;
+    if (sectionName == 0) {
         return 0;
     }
-    res = func_0210ca88(arg0, arg1);
-    if (res != NULL) {
-        *(void **)((u8 *)*(void **)arg0 + 8) = res;
+    section = func_0210ca88(sectionFile, sectionName);
+    if (section != NULL) {
+        *(void **)((u8 *)*(void **)sectionFile + SECTION_TEXT_CURSOR) = section;
         return 1;
     }
     return 0;
