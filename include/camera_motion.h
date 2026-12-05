@@ -19,6 +19,8 @@ enum FieldCameraConstraintLayout {
 
 /* Camera positions use signed 20.12 coordinates. */
 typedef struct CameraPosition { s32 x, y, z; } CameraPosition;
+/* Default battle target is centered at X/Z 512 before its height is adjusted. */
+enum { BATTLE_CAMERA_DEFAULT_TARGET_XZ = 0x200000 };
 enum BattleCameraTargetPreset {
     BATTLE_CAMERA_TARGET_RIGHT = 0, BATTLE_CAMERA_TARGET_LEFT = 1
 };
