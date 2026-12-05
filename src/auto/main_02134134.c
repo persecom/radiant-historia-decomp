@@ -332,18 +332,19 @@ void func_021347e8(void) {
     func_02135c48();
 }
 
-void func_02134844(u8 *arg0, s32 arg1) {
-    if (arg1 > 8) {
+/* Set the stream channel pool size and optionally replace its channel IDs. */
+void func_02134844(u8 *channelIds, s32 channelCount) {
+    if (channelCount > 8) {
         return;
     }
-    *(s32 *)((u8 *)data_021756d8 + 0x2bc) = arg1;
-    if (arg1 <= 0) {
+    *(s32 *)((u8 *)data_021756d8 + RNA_POOL_CHANNEL_COUNT) = channelCount;
+    if (channelCount <= 0) {
         return;
     }
-    if (arg0 == NULL) {
+    if (channelIds == NULL) {
         return;
     }
-    func_02013858(data_02175998, arg0, arg1);
+    func_02013858(data_02175998, channelIds, channelCount);
 }
 
 #pragma opt_propagation off
