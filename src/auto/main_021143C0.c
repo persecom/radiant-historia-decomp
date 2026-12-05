@@ -203,14 +203,15 @@ s32 func_02114518(u8 *stream, u32 format, u32 bufferAddress, u32 bufferSize, u32
     return 1;
 }
 
-void func_021146b8(u8 *arg0) {
-    func_02009580(*(void **)(arg0 + 0x4c), 0, 1u << *(s32 *)(arg0 + 0x48), 0);
-    if (((*(s32 *)(arg0 + 0x2c) << 30) >> 31) != 0) {
+/* Start stream channels and their alarm, then register sleep callbacks once. */
+void func_021146b8(u8 *stream) {
+    func_02009580(*(void **)(stream + SOUND_STREAM_CHANNEL_MASK), 0, 1u << *(s32 *)(stream + SOUND_STREAM_ALARM), 0);
+    if (((*(s32 *)(stream + SOUND_STREAM_FLAGS) << 30) >> 31) != 0) {
         return;
     }
-    func_0200f0a4(arg0 + 8);
-    func_0200f0c4(arg0 + 0x18);
-    *(u32 *)(arg0 + 0x2c) |= 2;
+    func_0200f0a4(stream + 8);
+    func_0200f0c4(stream + 0x18);
+    *(u32 *)(stream + SOUND_STREAM_FLAGS) |= 2;
 }
 
 void func_0211470c(u8 *arg0) {
