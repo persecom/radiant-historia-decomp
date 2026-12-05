@@ -472,12 +472,12 @@ void func_020064d4(u8 *arg0) {
 void func_02006510(void *waitQueue) {
     /* Suspend the current thread, optionally inserting it into a priority-ordered wait queue. */
     u32 interruptState = func_02008128();
-    u8 *currentThread = *(u8 **)data_0215cde4[2];
+    u8 *currentThread = *(u8 **)data_0215cde4[THREAD_SCHEDULER_CURRENT_THREAD_POINTER];
     if (waitQueue != NULL) {
         *(void **)(currentThread + THREAD_WAIT_QUEUE) = waitQueue;
         func_02005ee4(waitQueue, currentThread);
     }
-    *(u32 *)(currentThread + THREAD_CONTEXT_STATE_OFFSET) = 0;
+    *(u32 *)(currentThread + THREAD_CONTEXT_STATE_OFFSET) = THREAD_STATE_WAITING;
     func_020060b8();
     func_0200813c(interruptState);
 }
