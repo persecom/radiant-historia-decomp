@@ -53,7 +53,7 @@ extern u8 gCameraYaw[];
 typedef struct {
     u8 field_0;
     u8 pad[3];
-    void *field_4;
+    void *cameraTask;
 } Unk_02160c34;
 
 extern Unk_02160c34 data_02160c34;
@@ -107,34 +107,34 @@ void func_020f40a4(void) {
     /* Allocate the camera motion task and initialize the default orbit. */
     void *cameraTask;
 
-    if (data_02160c34.field_4 != NULL) {
+    if (data_02160c34.cameraTask != NULL) {
         return;
     }
     cameraTask = func_0210c518(FIELD_CAMERA_TASK_SIZE, (void *)data_02155c3c);
-    data_02160c34.field_4 = cameraTask;
+    data_02160c34.cameraTask = cameraTask;
     func_02008e68(0, cameraTask, FIELD_CAMERA_TASK_SIZE);
     *(u32 *)(gCameraYaw + 4) = FIELD_CAMERA_DEFAULT_DISTANCE;
     *(u16 *)(gCameraYaw + 2) = FIELD_CAMERA_DEFAULT_PITCH;
     *(u16 *)gCameraYaw = FIELD_CAMERA_DEFAULT_YAW;
     data_02160c34.field_0 = 0;
     func_02107d58(FIELD_CAMERA_DEFAULT_DISTANCE, FIELD_CAMERA_DEFAULT_PITCH, FIELD_CAMERA_DEFAULT_YAW);
-    *(void **)data_02160c34.field_4 = func_020f4210;
-    *(u32 *)((u8 *)data_02160c34.field_4 + 4) = FIELD_CAMERA_TASK_PRIORITY;
-    func_0210d9e4(data_02160c34.field_4);
+    *(void **)data_02160c34.cameraTask = func_020f4210;
+    *(u32 *)((u8 *)data_02160c34.cameraTask + 4) = FIELD_CAMERA_TASK_PRIORITY;
+    func_0210d9e4(data_02160c34.cameraTask);
 }
 
 /* Remove the camera motion task from its queue, free it, and clear the task pointer. */
 void func_020f4144(void) {
-    func_0210da14(data_02160c34.field_4);
-    if (data_02160c34.field_4 != NULL) {
-        func_0210c5dc(data_02160c34.field_4);
-        data_02160c34.field_4 = NULL;
+    func_0210da14(data_02160c34.cameraTask);
+    if (data_02160c34.cameraTask != NULL) {
+        func_0210c5dc(data_02160c34.cameraTask);
+        data_02160c34.cameraTask = NULL;
     }
 }
 
 /* Apply pending camera target and yaw changes, then refresh the camera orbit. */
 void func_020f4174(void) {
-    u8 *cameraTask = ((u8 *)data_02160c34.field_4);
+    u8 *cameraTask = ((u8 *)data_02160c34.cameraTask);
     u32 targetChanged = *(u32 *)(cameraTask + 0x2c) | *(u32 *)(cameraTask + 0x30) | *(u32 *)(cameraTask + 0x34);
     if (targetChanged != 0) {
         *(Trip *)(data_02155984 + CAMERA_VIEW_TARGET) = *(Trip *)(cameraTask + 0x20);
@@ -142,10 +142,10 @@ void func_020f4174(void) {
         *(u32 *)(cameraTask + 0x30) = 0;
         *(u32 *)(cameraTask + 0x34) = 0;
     }
-    cameraTask = ((u8 *)data_02160c34.field_4);
+    cameraTask = ((u8 *)data_02160c34.cameraTask);
     if (*(u16 *)(cameraTask + 0x1a) != 0) {
         *(u16 *)(cameraTask + 0x1a) = 0;
-        *(u16 *)gCameraYaw = *(u16 *)(((u8 *)data_02160c34.field_4) + 0x18);
+        *(u16 *)gCameraYaw = *(u16 *)(((u8 *)data_02160c34.cameraTask) + 0x18);
     }
     func_02107d58(*(u32 *)(gCameraYaw + 4), *(u16 *)(gCameraYaw + 2), *(u16 *)gCameraYaw);
 }
