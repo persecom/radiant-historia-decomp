@@ -84,6 +84,7 @@ typedef struct UiTabSourceRectTable {
 } UiTabSourceRectTable;
 enum UiTabStyleStorage {
     UI_TAB_STYLE_BASE = 0x30,
+    UI_TAB_NORMAL_IMAGES = 0x0a, UI_TAB_SELECTED_IMAGES = 0x14,
     UI_TAB_SOURCE_RECTS = 0x1e,
     UI_TAB_SOURCE_RECT_SIZE = 8
 };
