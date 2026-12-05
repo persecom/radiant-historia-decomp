@@ -324,12 +324,13 @@ void func_02004668(void) {
     }
 }
 
-void func_020046f8(void *arg0, u32 arg1) {
-    u32 dst = data_0215cd40[4];
-    if (data_02145ba4 != -1) {
-        func_02008840(data_02145ba4, arg0, dst, arg1, 0, 0, 1);
+/* Upload clear-image color data to its mapped VRAM bank, using DMA when enabled. */
+void func_020046f8(void *source, u32 byteCount) {
+    u32 destination = data_0215cd40[CLEAR_IMAGE_UPLOAD_BASE];
+    if (data_02145ba4 != VRAM_UPLOAD_DMA_DISABLED) {
+        func_02008840(data_02145ba4, source, destination, byteCount, 0, 0, 1);
     } else {
-        func_02008e38(arg0, dst, arg1);
+        func_02008e38(source, destination, byteCount);
     }
 }
 
