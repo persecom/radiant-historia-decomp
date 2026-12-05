@@ -1,6 +1,7 @@
 /* 52 functions from 0x020C83F4 to 0x020C93F4 (main), found by ds-decomp. */
 #include "common.h"
 #include "text_printer.h"
+#include "ui_screen_layout.h"
 typedef struct Row_020c9000 { u16 id; s16 dir; u16 mask; } Row_020c9000;
 typedef struct Table_020c9000 { u16 v[6]; } Table_020c9000;
 extern const Table_020c9000 data_0214460c;
@@ -187,13 +188,14 @@ s32 func_020c8650(u8 *widget) {
 
 extern void func_020c6dbc(void *);
 void func_020c8794(u8 *arg0);
-s32 func_020c874c(u8 *arg0) {
-    func_020c6dbc(arg0);
-    *(void **)(arg0 + 0x48) = (void *)func_020c8794;
-    *(u16 *)(arg0 + 0x36) = 0x10;
-    *(u16 *)(arg0 + 0x38) = 0x10;
-    *(u16 *)(arg0 + 0x3e) = 0x10;
-    *(u16 *)(arg0 + 0x40) = 0x10;
+/* Initialize the callback widget with its handler and default geometry. */
+s32 func_020c874c(u8 *widget) {
+    func_020c6dbc(widget);
+    *(void **)(widget + UI_CALLBACK_WIDGET_CALLBACK) = (void *)func_020c8794;
+    *(u16 *)(widget + UI_CALLBACK_WIDGET_FIELD_36) = UI_CALLBACK_WIDGET_DEFAULT_EXTENT;
+    *(u16 *)(widget + UI_CALLBACK_WIDGET_FIELD_38) = UI_CALLBACK_WIDGET_DEFAULT_EXTENT;
+    *(u16 *)(widget + UI_CALLBACK_WIDGET_WIDTH) = UI_CALLBACK_WIDGET_DEFAULT_EXTENT;
+    *(u16 *)(widget + UI_CALLBACK_WIDGET_HEIGHT) = UI_CALLBACK_WIDGET_DEFAULT_EXTENT;
     return 0;
 }
 
