@@ -610,21 +610,22 @@ void func_02119f1c(void) {
 }
 #pragma push
 #pragma opt_propagation off
+/* Pop the transform stack and invalidate a cached matrix from a deeper level. */
 void func_0211a128(void)
 {
-  int empty = (*((volatile s32 *) (&data_0216f234.fc))) <= 0;
-  if (empty)
-  {
-    return;
-  }
-  int count = data_0216f234.fc;
-  count = --count;
-  int index = *((u16 *) data_02155eb0);
-  data_0216f234.fc = count;
-  if (index > count)
-  {
- do { } while (0);
-    *((u16 *) data_02155eb0) = 0xfffe;
-  }
+    int stackEmpty = (*((volatile s32 *) (&data_0216f234.fc))) <= 0;
+    if (stackEmpty)
+    {
+        return;
+    }
+    int stackDepth = data_0216f234.fc;
+    stackDepth = --stackDepth;
+    int cachedDepth = *((u16 *) data_02155eb0);
+    data_0216f234.fc = stackDepth;
+    if (cachedDepth > stackDepth)
+    {
+        do { } while (0);
+        *((u16 *) data_02155eb0) = CELL_RENDERER_INVALID_MATRIX;
+    }
 }
 #pragma pop
