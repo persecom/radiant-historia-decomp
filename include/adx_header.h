@@ -4,7 +4,9 @@
 /* Default decoder work-buffer configuration: capacities precede buffer addresses. */
 enum AdxDefaultWorkConfigWord {
     ADX_DEFAULT_WORK_BYTES = 0,
-    ADX_DEFAULT_WORK_BUFFER = 2
+    ADX_DEFAULT_SECONDARY_WORK_BYTES = 1,
+    ADX_DEFAULT_WORK_BUFFER = 2,
+    ADX_DEFAULT_SECONDARY_WORK_BUFFER = 3
 };
 
 /* Shared decoder state stores its initialization reference count in the first word. */
