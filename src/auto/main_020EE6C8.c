@@ -59,7 +59,7 @@ extern s32 func_020ee098(void);
 #pragma opt_lifetimes off
 
 #pragma push
-#pragma opt_lifetimes off
+#pragma opt_lifetimes on
 void func_020ee6c8(u32 arg0) {
     char name[0x30];
     struct {u32 low:8;u32 size:24;} header;
@@ -67,9 +67,9 @@ void func_020ee6c8(u32 arg0) {
     u8 *src, *dst;
     s32 zero = 0;
     void *file = 0;
-    s32 width;
+    s16 width;
     s32 y, x, j, k;
-    s32 height = zero;
+    s32 height;
     func_020eec70();
     data_02160aec=func_0210c594(0x58d3c,data_02155c3c);
     func_021091b4();
@@ -154,7 +154,7 @@ void func_020ee6c8(u32 arg0) {
         *(s16 *)(data_02160aec+0x58bd8)=0x7fff;
     } else {
         dst=data_02160aec+0xbc8;
-        for(x=zero;x<0x4000;x++) {*(s8 *)(dst+0)=-1;*(s8 *)(dst+1)=-1;dst[3]=0;dst+=12;}
+        for(x=zero;x<0x4000;x++) {dst[0]=255;dst[1]=255;dst[3]=0;dst+=12;}
     }
 }
 #pragma pop
