@@ -177,9 +177,10 @@ void *func_020aa724(void) {
 }
 
 void *func_020aa740(void) {
-    void *ptr = func_0210c594(0xc, data_02155c3c);
-    func_021167ac(ptr, 0x14);
-    return ptr;
+    /* Allocate a world-map marker list with node links at offset 0x14. */
+    void *markerList = func_0210c594(0xc, data_02155c3c);
+    func_021167ac(markerList, 0x14);
+    return markerList;
 }
 
 extern void linked_list_remove(void *, void *);
