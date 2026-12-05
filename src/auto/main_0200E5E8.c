@@ -226,8 +226,9 @@ extern void func_02008128(void);
 extern void func_02008a00(void);
 extern void func_02008454(void);
 void func_0200e8a8(void) {
+    /* Retry power-off, then disable interrupts and DMA and halt forever. */
     while (func_0200e85c() != 0) {
-        func_020081a4(0x51d23);
+        func_020081a4(PM_POWER_OFF_RETRY_CYCLES);
     }
     func_02008128();
     func_02008a00();
