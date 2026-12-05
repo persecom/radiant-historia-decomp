@@ -362,12 +362,13 @@ void func_021359e4(u8 *stream) {
     }
 }
 #pragma opt_common_subs on
-void func_02135a80(u8 *arg0)
+/* Reset each output voice's measured level and playback position. */
+void func_02135a80(u8 *output)
 {
-    s32 i = 0;
-    for (; i < *(s8 *)(arg0 + 2); i++) {
-        *(u16 *)(((u8 **)(arg0 + 0x20))[i] + 0x24) = 0;
-        *(s32 *)(((u8 **)(arg0 + 0x20))[i] + 0x14) = 0;
+    s32 channel = 0;
+    for (; channel < *(s8 *)(output + ADX_OUTPUT_CHANNEL_COUNT); channel++) {
+        *(u16 *)(((u8 **)(output + ADX_OUTPUT_VOICES))[channel] + PCM_STATE_MEAN_ABSOLUTE_LEVEL) = 0;
+        *(s32 *)(((u8 **)(output + ADX_OUTPUT_VOICES))[channel] + ADX_VOICE_PLAYBACK_POSITION) = 0;
     }
 }
 
