@@ -241,13 +241,14 @@ void func_02125424(u32 arg0, u32 arg1) {
 }
 #pragma opt_schedule reset
 void func_02125448(void) {
- u8 *p=func_021253c8((u8 *)data_02173180);
- if(!func_021253e8((u8 *)data_02173180)) return;
- do {
-  func_02125340((u32 *)p);
-  *(u32 *)((u8 *)data_02173180+0x10)-=*(u32 *)(p+0xc);
-  p=func_021253c8((u8 *)data_02173180);
- } while(func_021253e8((u8 *)data_02173180));
+    /* Drain deferred transfers and subtract each completed request from the pending byte total. */
+    u8 *request = func_021253c8((u8 *)data_02173180);
+    if (!func_021253e8((u8 *)data_02173180)) return;
+    do {
+        func_02125340((u32 *)request);
+        *(u32 *)((u8 *)data_02173180 + 0x10) -= *(u32 *)(request + 0xc);
+        request = func_021253c8((u8 *)data_02173180);
+    } while (func_021253e8((u8 *)data_02173180));
 }
 
 s32 func_021254a8(s32 operation, s32 destination, s32 source, s32 byteCount) {
