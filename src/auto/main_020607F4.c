@@ -252,12 +252,13 @@ void func_02060db4(u8 *actor) {
     *(u32 *)(action + BATTLE_MOVE_COMPLETION) = BATTLE_MOVE_COMPLETE;
 }
 
-void func_02060ec8(u8 *p) {
+/* Dispatch the first two motion effect slots, skip their commands, then start the next action. */
+void func_02060ec8(u8 *actor) {
     s32 zero = 0;
-    func_020d56d8(p, zero, zero, 1);
-    func_020d56d8(p, zero, zero, 2);
-    func_020d5fd0(p);
-    func_020d4eb8(p);
+    func_020d56d8(actor, zero, zero, 1);
+    func_020d56d8(actor, zero, zero, 2);
+    func_020d5fd0(actor);
+    func_020d4eb8(actor);
 }
 
 /* Run command effects once, then advance after the frame delay or animation trigger completes. */
