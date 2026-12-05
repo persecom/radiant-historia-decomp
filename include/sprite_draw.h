@@ -88,5 +88,13 @@ enum SpriteDrawDefaults {
     SPRITE_DRAW_FLAG_0 = 1, SPRITE_DRAW_FLIP = 2,
     SPRITE_DRAW_VISIBLE = 4, SPRITE_DRAW_OPAQUE_ALPHA = 31
 };
+/* Shared render-pass state; fc is the current transform stack depth. */
+typedef struct CellRendererState {
+    u16 f0; /* Number of allocated matrix-cache entries. */
+    u16 f2;
+    u32 f4; /* Translation-only transform mode. */
+    u32 f8; /* Active renderer address. */
+    u32 fc; /* Transform stack depth. */
+} CellRendererState;
 #endif
 
