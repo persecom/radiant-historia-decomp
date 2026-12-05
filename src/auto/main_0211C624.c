@@ -194,16 +194,17 @@ void func_0211c934(s32 *outWidth, s32 *outHeight, s32 background) {
     }
 }
 
-s32 func_0211c9c8(u8 *arg0, u8 *arg1) {
-    if (arg0 == NULL || arg1 == NULL) {
+s32 func_0211c9c8(u8 *animationResource, u8 *model) {
+    /* Return the word-aligned allocation size for the model's animation mapping. */
+    if (animationResource == NULL || model == NULL) {
         return 0;
     }
-    switch (*arg0) {
-        case 'M':
-            return (((arg1[0x18] << 1) + 0x1c) & ~3);
-        case 'J':
-        case 'V':
-            return (((arg1[0x17] << 1) + 0x1c) & ~3);
+    switch (*animationResource) {
+        case ANIMATION_CATEGORY_MATERIAL:
+            return (((model[MODEL_MATERIAL_COUNT] << 1) + MATERIAL_ANIM_OBJECT_SIZE_BIAS) & ~3);
+        case ANIMATION_CATEGORY_JOINT:
+        case ANIMATION_CATEGORY_VISIBILITY:
+            return (((model[ANIMATION_MODEL_NODE_COUNT] << 1) + MATERIAL_ANIM_OBJECT_SIZE_BIAS) & ~3);
         default:
             return 0;
     }
