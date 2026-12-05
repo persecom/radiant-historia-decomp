@@ -132,20 +132,21 @@ u32 arg1;
     return r4;
 }
 
-void func_0210c970(void *arg0) {
-    u8 *p = (u8 *)arg0;
-    if (*(void **)(p + 0x18) != NULL) {
-        func_0210c5dc(*(void **)(p + 0x18));
-        *(void **)(p + 0x18) = NULL;
+void func_0210c970(void *sectionFile) {
+    /* Free the section index and owned text reader, then the section-file parser. */
+    u8 *file = (u8 *)sectionFile;
+    if (*(void **)(file + SECTION_FILE_INDEX) != NULL) {
+        func_0210c5dc(*(void **)(file + SECTION_FILE_INDEX));
+        *(void **)(file + SECTION_FILE_INDEX) = NULL;
     }
-    if (func_021095d0(*(void **)p) == 0) {
-        if (*(void **)p != NULL) {
-            func_021093b0(*(void **)p);
-            *(void **)p = NULL;
+    if (func_021095d0(*(void **)file) == 0) {
+        if (*(void **)file != NULL) {
+            func_021093b0(*(void **)file);
+            *(void **)file = NULL;
         }
     }
-    if (p != NULL) {
-        func_0210c5dc(p);
+    if (file != NULL) {
+        func_0210c5dc(file);
     }
 }
 
