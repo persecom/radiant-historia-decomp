@@ -571,13 +571,14 @@ s32 func_02109754(u32 arg0) {
     return 0;
 }
 
-void func_02109790(u32 arg0) {
+void func_02109790(u32 playerMask) {
+    /* Wait for the selected music players' fades, advancing frames or fades directly. */
     if (data_02162878 == 0) {
-        while (func_02109754(arg0) != 0) {
+        while (func_02109754(playerMask) != 0) {
             func_0210dc88();
         }
     } else {
-        while (func_02109754(arg0) != 0) {
+        while (func_02109754(playerMask) != 0) {
             func_02109600();
         }
     }
