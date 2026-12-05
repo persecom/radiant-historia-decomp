@@ -261,6 +261,9 @@ enum QuadChildGroupLayout {
 
 /* Owned polygon group and material array released with a quad-renderer task. */
 enum QuadRendererResourceLayout {
+    QUAD_RENDERER_POLYGON_GROUP_LIST = 0x14,
+    QUAD_POLYGON_GROUP_MATERIAL_LIST = 0x10,
+    QUAD_POLYGON_GROUP_OWNER = 8,
     QUAD_RENDERER_POLYGON_GROUP = 0x20,
     QUAD_RENDERER_MATERIAL_COUNT = 0x24,
     QUAD_RENDERER_MATERIALS = 0x28,
