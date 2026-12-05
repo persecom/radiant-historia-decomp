@@ -580,12 +580,13 @@ void func_020d4200(void) {
     }
 }
 #pragma pop
-void func_020d4e54(u8 *arg0, void *arg1, void *arg2) {
-    u8 *base = *(u8 **)(arg0 + 0x128);
-    u8 *p = func_0210c594(0x14, data_02155c3c);
-    *(void **)p = arg1;
-    *(void **)(p + 0x8) = arg2;
-    func_021167f0(base + 0x58, p);
+void func_020d4e54(u8 *actor, void *counterTarget, void *amount) {
+    /* Queue a counterattack target and amount in the actor's owned-node list. */
+    u8 *work = *(u8 **)(actor + BATTLE_ACTOR_WORK_POINTER);
+    u8 *counter = func_0210c594(BATTLE_COUNTER_NODE_BYTES, data_02155c3c);
+    *(void **)counter = counterTarget;
+    *(void **)(counter + BATTLE_COUNTER_NODE_AMOUNT) = amount;
+    func_021167f0(work + BATTLE_WORK_OWNED_NODES, counter);
 }
 
 void func_020d4e90(u8 *arg0, void *arg1) {
