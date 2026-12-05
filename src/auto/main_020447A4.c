@@ -92,14 +92,15 @@ void func_020447a4(u8 *runner) {
 }
 
 extern u8 data_02146334[];
-void func_02044820(u32 arg0) {
-    u32 r4;
-    u8 *p = data_021600a8[1];
-    r4 = *(u32 *)(p + 0x2e4);
-    func_020a994c(p + 0x300);
-    func_020a9610(p + 0x2e8, *(u32 *)(p + 0xa8), arg0, r4, 0, 0);
-    func_020a98ac(p + 0x300);
-    func_020a98f4(p + 0x300);
+/* Print a field HUD text entry and run its text task to completion. */
+void func_02044820(u32 textId) {
+    u32 textRenderer;
+    u8 *hud = data_021600a8[1];
+    textRenderer = *(u32 *)(hud + FIELD_HUD_TEXT_RENDERER);
+    func_020a994c(hud + FIELD_HUD_TEXT_TASK);
+    func_020a9610(hud + FIELD_HUD_TEXT_STATE, *(u32 *)(hud + FIELD_HUD_TEXT_RESOURCE), textId, textRenderer, 0, 0);
+    func_020a98ac(hud + FIELD_HUD_TEXT_TASK);
+    func_020a98f4(hud + FIELD_HUD_TEXT_TASK);
 }
 
 #pragma push
