@@ -202,12 +202,13 @@ void func_02138130(void *message) {
 }
 
 extern s32 func_021381cc(u8 *, s32, s32, s32 *);
-s32 func_02138190(u8 *arg0, s32 arg1, s32 arg2, s32 *arg3) {
-    s32 ret;
+s32 func_02138190(u8 *serverType, s32 callback, s32 callbackArgument, s32 *callbackName) {
+    /* Register a server callback while holding the SVM lock. */
+    s32 callbackSlot;
     func_0213807c();
-    ret = func_021381cc(arg0, arg1, arg2, arg3);
+    callbackSlot = func_021381cc(serverType, callback, callbackArgument, callbackName);
     func_0213808c();
-    return ret;
+    return callbackSlot;
 }
 
 /* Register a server callback in the first free slot and return its slot index. */
