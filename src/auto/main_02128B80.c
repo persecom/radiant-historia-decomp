@@ -524,15 +524,16 @@ s32 func_021297c0(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     return 1;
 }
 
-s32 func_021297f8(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    if (*(s32 *)(arg0 + 0xc) != 0) {
+/* Set stereo input and output buffers only while the decode job is idle. */
+s32 func_021297f8(u8 *job, s32 inputAddress, s32 blockCount, s32 leftOutputAddress, s32 rightOutputAddress) {
+    if (*(s32 *)(job + ADX_JOB_STATE) != 0) {
         return 0;
     }
-    *(s32 *)(arg0 + 0x14) = 2;
-    *(s32 *)(arg0 + 0x18) = arg1;
-    *(s32 *)(arg0 + 0x1c) = arg2;
-    *(s32 *)(arg0 + 0x20) = arg3;
-    *(s32 *)(arg0 + 0x24) = arg4;
+    *(s32 *)(job + ADX_JOB_CHANNELS) = 2;
+    *(s32 *)(job + ADX_JOB_INPUT) = inputAddress;
+    *(s32 *)(job + ADX_JOB_BLOCK_COUNT) = blockCount;
+    *(s32 *)(job + ADX_JOB_OUTPUT_LEFT) = leftOutputAddress;
+    *(s32 *)(job + ADX_JOB_OUTPUT_RIGHT) = rightOutputAddress;
     return 1;
 }
 
