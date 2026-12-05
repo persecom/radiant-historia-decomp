@@ -1,6 +1,7 @@
 /* 6 functions from 0x02015994 to 0x02016018 (main), found by ds-decomp. */
 #include "common.h"
 #include "scan_02015.h"
+#include "format_buffer.h"
 extern const ScanSpec_02015 data_0213ec14;
 extern const u16 data_0213eb14[128];
 
@@ -21,21 +22,22 @@ extern s32 func_020150a4(s32 (*)(Unk_02015950 *, void *, u32), Unk_02015950 *, c
 extern s32 func_02015950(Unk_02015950 *, void *, u32);
 extern s32 func_02015994(u8 *, s32, const char *, char *);
 
-s32 func_02015994(u8 *buf, s32 maxlen, const char *fmt, char *vlist) {
-    Unk_02015994 s;
-    s32 ret;
-    s.field_4 = buf;
-    s.field_8 = maxlen;
-    s.field_c = 0;
-    s.field_0 = 0;
-    ret = func_020150a4(func_02015950, (Unk_02015950 *)&s.field_4, fmt, vlist);
-    if (buf == NULL) return ret;
-    if ((u32)ret < (u32)maxlen) {
-        buf[ret] = 0;
-        return ret;
+/* Format into a bounded buffer and terminate it when capacity permits. */
+s32 func_02015994(u8 *buffer, s32 capacity, const char *format, char *arguments) {
+    BoundedFormatState state;
+    s32 formattedLength;
+    state.buffer = buffer;
+    state.capacity = capacity;
+    state.written = 0;
+    state.reserved = 0;
+    formattedLength = func_020150a4(func_02015950, (Unk_02015950 *)&state.buffer, format, arguments);
+    if (buffer == NULL) return formattedLength;
+    if ((u32)formattedLength < (u32)capacity) {
+        buffer[formattedLength] = 0;
+        return formattedLength;
     }
-    if (maxlen != 0) *(buf + maxlen - 1) = 0;
-    return ret;
+    if (capacity != 0) *(buffer + capacity - 1) = 0;
+    return formattedLength;
 }
 
 void func_020159f8(s32 arg0, const char *arg1, char *arg2) {
