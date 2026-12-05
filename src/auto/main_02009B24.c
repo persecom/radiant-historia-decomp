@@ -267,9 +267,10 @@ void func_02009ffc(u32 callbackToken) {
     }
 }
 
+/* Invalidate the ARM7 shared channel-status word before reading active channel bits. */
 u32 func_0200a040(void) {
-    func_02006d8c(data_0215ece0 + 1, 4);
-    return data_0215ece0[1];
+    func_02006d8c(data_0215ece0 + SOUND_SHARED_CHANNEL_STATUS_WORD, SOUND_SHARED_STATUS_WORD_BYTES);
+    return data_0215ece0[SOUND_SHARED_CHANNEL_STATUS_WORD];
 }
 
 extern u32 *data_0215ece0;
