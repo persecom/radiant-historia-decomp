@@ -333,14 +333,15 @@ s32 func_02135960(u8 *arg0, s32 arg1, s32 arg2) {
     return arg2;
 }
 
-void func_02135984(u8 *arg0, s32 arg1, s32 arg2) {
-if(arg2==0) arg2=0x40;
-else if(arg2==-15) arg2=0;
-else if(arg2==15) arg2=0x7f;
-else arg2=(arg2+15)*128/30;
-u8 *p=*(u8 **)(arg0+arg1*4+0x20);
-*(u16 *)(p+0x20)=arg2;
-func_021147e8(arg0+0x34, arg1, arg2);
+void func_02135984(u8 *output, s32 channel, s32 pan) {
+    /* Convert ADX pan to hardware pan and apply it to the output voice. */
+    if (pan == 0) pan = ADX_HARDWARE_PAN_CENTER;
+    else if (pan == ADX_OUTPUT_PAN_LEFT) pan = 0;
+    else if (pan == ADX_OUTPUT_PAN_RIGHT) pan = ADX_HARDWARE_PAN_MAX;
+    else pan = (pan + 15) * 128 / 30;
+    u8 *voice = *(u8 **)(output + channel * 4 + ADX_OUTPUT_VOICES);
+    *(u16 *)(voice + ADX_VOICE_PAN) = pan;
+    func_021147e8(output + ADX_OUTPUT_RNA, channel, pan);
 }
 
 #pragma opt_common_subs off
