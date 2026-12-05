@@ -175,9 +175,10 @@ void func_0212a944(u8 *stream) {
 }
 
 void func_0212a98c(void) {
-    data_02173974[1]++;
-    if (data_02173974[1] == 1) {
-        data_02173974[0] = 0;
+    /* Acquire the ADX stream library and clear its state word for the first user. */
+    data_02173974[STREAM_LIBRARY_REFERENCE_COUNT_WORD]++;
+    if (data_02173974[STREAM_LIBRARY_REFERENCE_COUNT_WORD] == 1) {
+        data_02173974[STREAM_LIBRARY_FIELD_00_WORD] = 0;
     }
 }
 
