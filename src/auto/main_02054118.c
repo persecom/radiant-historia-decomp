@@ -170,15 +170,16 @@ s32 func_020543e4(void *arg0) {
     return func_0207c578() != 1;
 }
 
-void func_0205440c(u8 *arg0, s32 arg1) {
-    if (arg1 != 0) {
-        *(u32 *)(arg0 + 0x80) |= 2;
-        *(u32 *)(arg0 + 0x80) &= ~0x400;
-        *(u32 *)(arg0 + 0xac) |= 1;
+/* Synchronize the actor's enabled flags with its inverse resource flag. */
+void func_0205440c(u8 *actor, s32 enabled) {
+    if (enabled != 0) {
+        *(u32 *)(actor + FIELD_ACTOR_RESOURCE_FLAGS) |= 2;
+        *(u32 *)(actor + FIELD_ACTOR_RESOURCE_FLAGS) &= ~0x400;
+        *(u32 *)(actor + 0xac) |= 1;
     } else {
-        *(u32 *)(arg0 + 0x80) &= ~2;
-        *(u32 *)(arg0 + 0x80) |= 0x400;
-        *(u32 *)(arg0 + 0xac) &= ~1;
+        *(u32 *)(actor + FIELD_ACTOR_RESOURCE_FLAGS) &= ~2;
+        *(u32 *)(actor + FIELD_ACTOR_RESOURCE_FLAGS) |= 0x400;
+        *(u32 *)(actor + 0xac) &= ~1;
     }
 }
 
