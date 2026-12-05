@@ -10,4 +10,12 @@ enum Sha1ContextConstants {
     SHA1_DIGEST_BYTES = 0x14,
     SHA1_CONTEXT_BYTES = 0x60
 };
+/* SHA-1 chaining state, partial input block, and completed-block counters. */
+typedef struct Sha1Context {
+    u32 state[5];
+    u8 block[SHA1_BLOCK_BYTES];
+    u32 bufferedBytes;
+    u32 blockCountLow;
+    u32 blockCountHigh;
+} Sha1Context;
 #endif
