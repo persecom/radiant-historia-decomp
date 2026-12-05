@@ -12,7 +12,8 @@ typedef struct OsMessageQueue {
 enum OsMessageFlags { OS_MESSAGE_BLOCK = 1 };
 /* Priority-sorted sleep/wait queues use the thread's embedded doubly linked node. */
 enum ThreadWaitQueueLayout {
-    THREAD_WAIT_PRIORITY = 0x70, THREAD_WAIT_PREVIOUS = 0x7c,
+    THREAD_WAIT_PRIORITY = 0x70, THREAD_WAIT_QUEUE = 0x78,
+    THREAD_QUEUE_TAIL_OFFSET = 4, THREAD_WAIT_PREVIOUS = 0x7c,
     THREAD_WAIT_NEXT = 0x80, THREAD_QUEUE_HEAD = 0, THREAD_QUEUE_TAIL = 1
 };
 /* ARM9 scheduler context and runnable-thread state. */
