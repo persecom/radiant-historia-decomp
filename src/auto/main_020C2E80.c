@@ -540,19 +540,20 @@ void *func_020c3d64(u16 arg0) {
     return node;
 }
 
-void func_020c3da4(void *arg0, u16 arg1, s32 arg2) {
-    if (arg0 == NULL) {
+/* Set, clear, or reset a quad sprite's flags when the sprite exists. */
+void func_020c3da4(void *sprite, u16 flagMask, s32 operation) {
+    if (sprite == NULL) {
         return;
     }
-    switch (arg2) {
-    case 0:
-        *(u16 *)((u8 *)arg0 + 0x2a) |= arg1;
+    switch (operation) {
+    case UI_QUAD_FLAGS_SET:
+        *(u16 *)((u8 *)sprite + UI_QUAD_SPRITE_FLAGS) |= flagMask;
         break;
-    case 1:
-        *(u16 *)((u8 *)arg0 + 0x2a) &= (u16)~arg1;
+    case UI_QUAD_FLAGS_CLEAR:
+        *(u16 *)((u8 *)sprite + UI_QUAD_SPRITE_FLAGS) &= (u16)~flagMask;
         break;
-    case 2:
-        *(u16 *)((u8 *)arg0 + 0x2a) = 0;
+    case UI_QUAD_FLAGS_RESET:
+        *(u16 *)((u8 *)sprite + UI_QUAD_SPRITE_FLAGS) = 0;
         break;
     }
 }
