@@ -399,16 +399,17 @@ void func_02092814(s32 textureIndex, s32 capMode, s16 x, s16 y, s16 width, s16 h
     func_021098ac(&fillQuad);
 }
 
-s32 func_02092994(u8 *arg0, s32 arg1) {
-    const char *r4 = *(const char **)(arg0 + 8);
-    if (!func_021093f0(arg0)) {
-        return arg1;
+s32 func_02092994(u8 *reader, s32 defaultValue) {
+    /* Read and advance a CSV integer field, retaining the default if it is missing or invalid. */
+    const char *field = (const char *)((CsvReader *)reader)->cur;
+    if (!func_021093f0(reader)) {
+        return defaultValue;
     }
-    if (*r4 == '\0') {
-        return arg1;
+    if (*field == '\0') {
+        return defaultValue;
     }
-    func_02012590(r4, (const char *)data_0214874c, &arg1);
-    return arg1;
+    func_02012590(field, (const char *)data_0214874c, &defaultValue);
+    return defaultValue;
 }
 
 const char *func_020929f4(u8 *arg0, s32 arg1) {
