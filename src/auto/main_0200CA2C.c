@@ -248,17 +248,18 @@ s32 func_0200ce18(void *archive, u16 directoryId, void *path, u32 *entryId, s32 
     return result;
 }
 
-s32 func_0200cea4(void *arg0, u8 *arg1, u32 arg2, u32 arg3, u32 *arg4) {
-    s32 res;
-    *(u16 *)(arg1 + 0x38) = 0;
-    *(u16 *)(arg1 + 0x3a) = 0;
-    *(u32 *)(arg1 + 0x30) = arg3;
-    *(u32 *)(arg1 + 0x34) = *arg4;
-    res = func_0200cb40(arg1, 5, 1);
-    if (res == 0) {
-        *arg4 = *(u32 *)(arg1 + 0x34);
+/* Reconstruct a file's archive path synchronously and return the command's buffer-length value. */
+s32 func_0200cea4(void *archive, u8 *file, u32 unused, u32 pathBuffer, u32 *bufferBytes) {
+    s32 result;
+    *(u16 *)(file + FS_GET_PATH_TOTAL_LENGTH) = 0;
+    *(u16 *)(file + FS_GET_PATH_DIRECTORY_ID) = 0;
+    *(u32 *)(file + FS_GET_PATH_BUFFER) = pathBuffer;
+    *(u32 *)(file + FS_GET_PATH_BUFFER_BYTES) = *bufferBytes;
+    result = func_0200cb40(file, FS_COMMAND_GET_PATH, 1);
+    if (result == 0) {
+        *bufferBytes = *(u32 *)(file + FS_GET_PATH_BUFFER_BYTES);
     }
-    return res;
+    return result;
 }
 
 s32 func_0200cee8(void *archive, u8 *file, u32 fileId, void *unused) {
