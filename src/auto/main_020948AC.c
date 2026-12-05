@@ -396,13 +396,14 @@ void func_020952b4(u8 *row) {
     func_020951e8(row);
 }
 
-void *func_020952f8(u16 arg0) {
-    u8 *node = (u8 *)func_02095198();
-    while (node != NULL) {
-        if (*(u16 *)(node + 0x10) == arg0) {
-            return node;
+/* Find an actor row by its zero-based row index. */
+void *func_020952f8(u16 rowIndex) {
+    u8 *row = (u8 *)func_02095198();
+    while (row != NULL) {
+        if (*(u16 *)(row + ACTOR_ROW_NODE_INDEX) == rowIndex) {
+            return row;
         }
-        node = *(u8 **)(node + 4);
+        row = *(u8 **)(row + ACTOR_ROW_NODE_NEXT);
     }
     return NULL;
 }
