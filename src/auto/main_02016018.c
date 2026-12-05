@@ -238,9 +238,10 @@ s32 func_02016cfc(s32 stringAddress, const char *format, char *arguments) {
     return func_02016018(func_02016c84, &input, format, arguments, 0);
 }
 
-void func_02016d50(s32 arg0, const char *arg1, ...) {
-    char *vlist = (char *)((u32)&arg1 & ~3) + 4;
-    func_02016cfc(arg0, arg1, vlist);
+void func_02016d50(s32 stringAddress, const char *format, ...) {
+    /* Scan formatted values from a string using the stack-based variadic arguments. */
+    char *arguments = (char *)((u32)&format & ~3) + 4;
+    func_02016cfc(stringAddress, format, arguments);
 }
 
 void func_02016d78(s32 a, s32 b, s32 c) {
