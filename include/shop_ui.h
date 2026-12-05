@@ -183,4 +183,10 @@ enum ShopAnimationDefaults {
     SHOP_SIDE_PANEL_ANIMATION = 3, SHOP_SECOND_ALPHA_ANIMATION = 4,
     SHOP_SIDE_PANEL_START_DISTANCE = 220
 };
+/* A registered reference followed by intrusive previous/next links. */
+typedef struct WorldReferenceNode {
+    void *object;
+    struct WorldReferenceNode *previous;
+    struct WorldReferenceNode *next;
+} WorldReferenceNode;
 #endif
