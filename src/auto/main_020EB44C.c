@@ -286,15 +286,16 @@ void func_020ebc94(u8 *sprite, u32 sequenceIndex, s32 unused) {
 }
 
 #pragma optimization_level 3
-s32 func_020ebcfc(u8 *arg0,u32 arg1,s32 arg2) {
-u8 *obj=*(u8 **)(arg0+8);
-u8 *table=*(u8 **)(obj+0x58);
-s32 invalid;
-if(**(u16 **)(table+0xc)<=arg1) return 0;
-invalid=(func_021086d4(obj,arg1)==0);
-if(invalid!=0) return 0;
-func_020ebc94(arg0,arg1,arg2);
-return 1;
+s32 func_020ebcfc(u8 *sprite, u32 sequenceIndex, s32 unused) {
+    /* Apply a sequence only when its index exists and it contains animation frames. */
+    u8 *animation = *(u8 **)(sprite + SPRITE_TRANSFER_ANIMATION);
+    u8 *resources = *(u8 **)(animation + SPRITE_TRANSFER_RESOURCES);
+    s32 emptySequence;
+    if (**(u16 **)(resources + SPRITE_TRANSFER_SEQUENCE_BANK) <= sequenceIndex) return 0;
+    emptySequence = (func_021086d4(animation, sequenceIndex) == 0);
+    if (emptySequence != 0) return 0;
+    func_020ebc94(sprite, sequenceIndex, unused);
+    return 1;
 }
 #pragma optimization_level 4
 /* Play the sequence mapped to a sprite state when its mapping and animation data are valid. */
