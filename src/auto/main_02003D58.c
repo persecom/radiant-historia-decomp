@@ -262,15 +262,16 @@ void func_020043f8(void *source, u32 offset, u32 size) {
     }
 }
 
+/* Finish texture DMA uploads, restore texture banks, and clear the temporary mapping. */
 void func_02004544(void) {
-    if (data_02145ba4 != -1) {
+    if (data_02145ba4 != VRAM_UPLOAD_DMA_DISABLED) {
         func_0200893c();
     }
-    func_02004d70(data_0215cd40[5]);
-    data_0215cd40[7] = 0;
-    data_0215cd40[6] = 0;
-    data_0215cd40[1] = 0;
-    data_0215cd40[5] = 0;
+    func_02004d70(data_0215cd40[VRAM_UPLOAD_SAVED_TEXTURE_BANKS]);
+    data_0215cd40[VRAM_UPLOAD_SPLIT_OFFSET] = 0;
+    data_0215cd40[VRAM_UPLOAD_SECOND_BASE] = 0;
+    data_0215cd40[VRAM_UPLOAD_FIRST_BASE] = 0;
+    data_0215cd40[VRAM_UPLOAD_SAVED_TEXTURE_BANKS] = 0;
 }
 
 extern s32 func_0200542c(void);
