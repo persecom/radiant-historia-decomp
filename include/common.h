@@ -3,6 +3,9 @@
 #ifndef COMMON_H
 #define COMMON_H
 
+/* CRISS player manager callback receiving a formatted diagnostic string. */
+enum { CRISS_ERROR_CALLBACK = 0x1fc };
+
 /* Deferred transfer ring: storage pointer, capacity, indices, count and pending bytes. */
 enum TransferQueueLayout {
     TRANSFER_QUEUE_STORAGE = 0, TRANSFER_QUEUE_CAPACITY = 4,
