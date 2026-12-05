@@ -562,12 +562,13 @@ s32 func_0210f2e4(u32 arg0) {
     return (*(u16 *)(p + 0x14) >= 2) ? 1 : 0;
 }
 
-s32 func_0210f314(u32 arg0) {
-    u8 *p = func_0210ed58(arg0, 1);
-    if (p == NULL) {
+/* Report whether a tracked palette allocation has multiple references. */
+s32 func_0210f314(u32 allocationKey) {
+    u8 *allocation = func_0210ed58(allocationKey, NAMED_VRAM_KIND_ONE);
+    if (allocation == NULL) {
         return 0;
     }
-    return (*(u16 *)(p + 0x14) >= 2) ? 1 : 0;
+    return (*(u16 *)(allocation + NAMED_VRAM_REFERENCES) >= 2) ? 1 : 0;
 }
 
 /* Set the VRAM tracking name, honoring the override, and reset its allocation ordinal. */
