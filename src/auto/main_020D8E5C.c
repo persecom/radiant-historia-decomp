@@ -131,15 +131,16 @@ void func_020d907c(u32 arg0) {
 
 #pragma optimize_for_size on
 void func_020d9090(void) {
-    u8 *q = data_02160258;
-    Unk3Words *p = *(Unk3Words **)(q + 0x54);
-    if (p != NULL) {
-        s32 a = p->unk0;
-        s32 c = p->unk8;
-        s32 b = p->unk4;
-        *(s32 *)(q + 0xc) = a;
-        *(s32 *)(q + 0x10) = b;
-        *(s32 *)(q + 0x14) = c;
+    /* Copy the tracked position into the battle camera's target when attached. */
+    u8 *camera = data_02160258;
+    CameraPosition *trackedPosition = *(CameraPosition **)(camera + BATTLE_CAMERA_TRACKED_POSITION);
+    if (trackedPosition != NULL) {
+        s32 x = trackedPosition->x;
+        s32 z = trackedPosition->z;
+        s32 y = trackedPosition->y;
+        *(s32 *)(camera + BATTLE_CAMERA_TARGET) = x;
+        *(s32 *)(camera + BATTLE_CAMERA_TARGET + 4) = y;
+        *(s32 *)(camera + BATTLE_CAMERA_TARGET + 8) = z;
     }
 }
 #pragma optimize_for_size off
