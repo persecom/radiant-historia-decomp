@@ -295,17 +295,18 @@ void func_02133578(void *arg0, void *arg1) {
     }
 }
 
-s32 func_0213359c(void *arg0) {
-    void *p = func_02132dbc(arg0);
-    s32 (*cb)(void *, s32, s32, s32);
-    if (p == NULL) {
+/* Issue device command 100 when the named device provides a command callback. */
+s32 func_0213359c(void *deviceName) {
+    void *device = func_02132dbc(deviceName);
+    s32 (*command)(void *, s32, s32, s32);
+    if (device == NULL) {
         return 0;
     }
-    cb = *(s32 (**)(void *, s32, s32, s32))((u8 *)p + 0x60);
-    if (cb == NULL) {
+    command = *(s32 (**)(void *, s32, s32, s32))((u8 *)device + CVFS_COMMAND_CALLBACK_OFFSET);
+    if (command == NULL) {
         return 0;
     }
-    return cb(NULL, 0x64, 0, 0);
+    return command(NULL, 0x64, 0, 0);
 }
 
 void func_021335d4(void *deviceName, void *path) {
