@@ -497,17 +497,18 @@ s32 func_02117d80(void *arg0) {
     return (diff << 13) >> 16;
 }
 
-void func_02117d9c(void *arg0) {
-    u32 *p = arg0;
-    func_02117ddc(p + 8);
-    p[0] = 0;
-    p[1] = 0;
-    p[2] = 0;
-    p[3] = 1;
-    p[4] = 0;
-    p[5] = 0x1000;
-    p[6] = 0;
-    p[7] = 0;
+void func_02117d9c(void *controller) {
+    /* Clear frame and callback state, enable playback, and set the rate to one frame per tick. */
+    u32 *animation = controller;
+    func_02117ddc(animation + CELL_ANIM_CALLBACK_TYPE / 4);
+    animation[0] = 0;
+    animation[CELL_ANIM_CURRENT_FRAME / 4] = 0;
+    animation[CELL_ANIM_REVERSE / 4] = 0;
+    animation[CELL_ANIM_PLAYING / 4] = 1;
+    animation[CELL_ANIM_ELAPSED / 4] = 0;
+    animation[CELL_ANIM_RATE / 4] = 0x1000;
+    animation[CELL_ANIM_PLAY_MODE / 4] = 0;
+    animation[CELL_ANIM_SEQUENCE / 4] = 0;
 }
 
 void func_02117ddc(u32 *arg0) {
