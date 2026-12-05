@@ -339,15 +339,16 @@ s32 func_021178d4(void *arg0, void **arg1) {
     return 0;
 }
 
-void *func_02117904(void *arg0, u32 arg1) {
-    u8 *p = (u8 *)arg0 + *(u16 *)((u8 *)arg0 + 0xc);
-    u16 count = *(u16 *)((u8 *)arg0 + 0xe);
-    u16 i;
-    for (i = 0; i < count; i++) {
-        if (*(u32 *)p == arg1) {
-            return p;
+/* Find the first Nitro resource block with the requested signature. */
+void *func_02117904(void *resourceFile, u32 blockSignature) {
+    u8 *block = (u8 *)resourceFile + *(u16 *)((u8 *)resourceFile + 0xc);
+    u16 blockCount = *(u16 *)((u8 *)resourceFile + 0xe);
+    u16 blockIndex;
+    for (blockIndex = 0; blockIndex < blockCount; blockIndex++) {
+        if (*(u32 *)block == blockSignature) {
+            return block;
         }
-        p += *(u32 *)(p + 4);
+        block += *(u32 *)(block + 4);
     }
     return NULL;
 }
