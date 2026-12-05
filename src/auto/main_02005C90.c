@@ -462,12 +462,13 @@ void func_02006478(void) {
     func_02008414();
 }
 
-void func_020064d4(u8 *arg0) {
-    u32 cookie = func_02008128();
-    while (*(u32 *)(arg0 + 0x64) != 2) {
-        func_02006510(arg0 + 0x9c);
+/* Wait until the target thread terminates, sleeping on its join queue. */
+void func_020064d4(u8 *thread) {
+    u32 savedInterrupts = func_02008128();
+    while (*(u32 *)(thread + THREAD_CONTEXT_STATE_OFFSET) != THREAD_STATE_TERMINATED) {
+        func_02006510(thread + OS_THREAD_JOIN_HEAD);
     }
-    func_0200813c(cookie);
+    func_0200813c(savedInterrupts);
 }
 
 void func_02006510(void *waitQueue) {
