@@ -207,12 +207,13 @@ void func_02125374(u8 *arg0) {
     *(u32 *)(arg0 + 0x10) = 0;
 }
 
-s32 func_0212538c(u8 *arg0) {
-    if (func_02125074(arg0) != 0) {
+/* Commit one transfer-queue entry unless the queue is full. */
+s32 func_0212538c(u8 *queue) {
+    if (func_02125074(queue) != 0) {
         return 0;
     }
-    *(u16 *)(arg0 + 0xa) = func_02125054(arg0, *(u16 *)(arg0 + 0xa));
-    *(u16 *)(arg0 + 0xc) += 1;
+    *(u16 *)(queue + TRANSFER_QUEUE_WRITE_INDEX) = func_02125054(queue, *(u16 *)(queue + TRANSFER_QUEUE_WRITE_INDEX));
+    *(u16 *)(queue + TRANSFER_QUEUE_COUNT) += 1;
     return 1;
 }
 
