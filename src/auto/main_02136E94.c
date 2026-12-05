@@ -493,9 +493,10 @@ void func_021378d8(u8 *ring, s32 mode, s32 *chunk) {
 }
 
 extern void func_02137a84(u32, u32, u32);
-void func_02137a58(u32 arg0, u32 arg1, u32 arg2) {
+/* Return the latest reserved ring-buffer chunk to its queue through the locking hooks. */
+void func_02137a58(u32 ringAddress, u32 mode, u32 chunkAddress) {
     func_021369a8();
-    func_02137a84(arg0, arg1, arg2);
+    func_02137a84(ringAddress, mode, chunkAddress);
     func_021369b4();
 }
 
