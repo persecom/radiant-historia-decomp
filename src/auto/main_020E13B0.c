@@ -314,10 +314,11 @@ void func_020e1da0(void) {
 }
 
 void func_020e1e80(void) {
-    u16 i;
-    for (i = 0; i < 0xe; i++) {
-        func_020a5858(*(void **)(data_02160a74 + i * 4 + 0x60));
-        *(u32 *)(data_02160a74 + i * 4 + 0x60) = 0;
+    /* Destroy and clear every text panel owned by the battle UI. */
+    u16 panelIndex;
+    for (panelIndex = 0; panelIndex < BATTLE_UI_PANEL_COUNT; panelIndex++) {
+        func_020a5858(*(void **)(data_02160a74 + panelIndex * 4 + BATTLE_UI_PANELS));
+        *(u32 *)(data_02160a74 + panelIndex * 4 + BATTLE_UI_PANELS) = 0;
     }
 }
 
