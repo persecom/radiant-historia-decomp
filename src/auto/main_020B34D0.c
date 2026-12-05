@@ -188,18 +188,19 @@ void func_020b3924(void) {
     }
 }
 
-u16 func_020b39f4(u8 *arg0, u32 arg1) {
-    u16 res = 0;
-    if (arg1 < 5) {
-        if (arg1 == 0) {
-            res = *(u16 *)(arg0 + 0x38);
-        } else if (arg1 == 1) {
-            res = *(u16 *)(arg0 + 0x3a);
+/* Return the equipped item ID for a slot, or zero for an invalid slot. */
+u16 func_020b39f4(u8 *character, u32 slot) {
+    u16 itemId = 0;
+    if (slot < EQUIPMENT_SLOT_COUNT) {
+        if (slot == EQUIPMENT_SLOT_WEAPON) {
+            itemId = *(u16 *)(character + SHOP_PREVIEW_WEAPON_ID);
+        } else if (slot == EQUIPMENT_SLOT_ARMOR) {
+            itemId = *(u16 *)(character + SHOP_PREVIEW_ARMOR_ID);
         } else {
-            res = *(u16 *)(arg0 + 0x3c + (arg1 - 2) * 2);
+            itemId = *(u16 *)(character + SHOP_PREVIEW_ACCESSORY_IDS + (slot - EQUIPMENT_SLOT_ACCESSORY_FIRST) * 2);
         }
     }
-    return res;
+    return itemId;
 }
 
 s32 func_020b3a28(void)
