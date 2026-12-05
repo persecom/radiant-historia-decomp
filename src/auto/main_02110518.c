@@ -73,13 +73,14 @@ void func_021106cc(u8 *screen, u8 *sourceRects) {
     }
 }
 
-void func_0211071c(u8 *arg0, u16 *arg1) {
-    u8 *sub = arg0 + 0x30;
-    u16 i;
-    for (i = 0; i < 5; i++) {
-        *(u16 *)(sub + i * 2 + 0xa) = arg1[i];
+/* Replace the five normal tab image IDs and refresh the screen's tabs. */
+void func_0211071c(u8 *screen, u16 *imageIds) {
+    u8 *style = screen + UI_TAB_STYLE_BASE;
+    u16 tabIndex;
+    for (tabIndex = 0; tabIndex < UI_TAB_ORDER_COUNT; tabIndex++) {
+        *(u16 *)(style + tabIndex * 2 + UI_TAB_NORMAL_IMAGES) = imageIds[tabIndex];
     }
-    func_02110abc(arg0);
+    func_02110abc(screen);
 }
 
 void func_02110754(u8 *arg0, u16 *arg1) {
