@@ -423,22 +423,23 @@ void *func_02115be8(void *fileId, void *soundHeap, s32 cacheArchive) {
 }
 #pragma opt_common_subs on
 #pragma optimization_level reset
-void func_02115d10(void *arg0, s32 arg1, s32 arg2)
+/* Clear a matching cached sound file under its archive context with interrupts disabled. */
+void func_02115d10(void *fileData, s32 archiveContext, s32 fileId)
 {
-  void *r4;
-  void *r5;
-  if (arg1 == 0)
-  {
-    return;
-  }
-  r5 = func_02008128();
-  r4 = func_02114f58((void *) arg1);
-  if (arg0 == func_02115264((void *) arg2))
-  {
-    func_0211528c((void *) arg2, NULL);
-  }
-  func_02114f58(r4);
-  func_0200813c(r5);
+    void *previousArchiveContext;
+    void *interruptState;
+    if (archiveContext == 0)
+    {
+        return;
+    }
+    interruptState = func_02008128();
+    previousArchiveContext = func_02114f58((void *) archiveContext);
+    if (fileData == func_02115264((void *) fileId))
+    {
+        func_0211528c((void *) fileId, NULL);
+    }
+    func_02114f58(previousArchiveContext);
+    func_0200813c(interruptState);
 }
 #pragma peephole on
 void func_02115d68(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
