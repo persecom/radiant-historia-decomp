@@ -2,6 +2,7 @@
 #include "common.h"
 #include "battle_bounds.h"
 #include "field_save_snapshot.h"
+#include "actor_motion.h"
 extern void func_020c2694(s32);
 extern void func_020c2734(s32,s32,s32);
 extern void func_020c2870(s32);
@@ -461,21 +462,22 @@ s32 func_020331f0(u8 *actor) {
 extern void func_020ddd5c(void *);
 extern void func_020d2c54(void *, void *);
 extern void func_0205baf8(void *);
-void func_02033274(u8 *arg0, u32 arg1, u32 arg2, u32 arg3) {
-    u8 *p = *(u8 **)(arg0 + 0x128);
-    u8 *q = *(u8 **)(p + 0x8c);
-    *(u32 *)(q + 0xc) = 0;
-    *(u32 *)(q + 0x10) = 0;
-    *(u32 *)(q + 0x14) = 0;
-    *(u32 *)(arg0 + 0x30) = 0;
-    *(u32 *)(arg0 + 0x34) = 0;
-    *(u32 *)(arg0 + 0x38) = 0;
-    *(u32 *)(q + 0xc) = arg1;
-    *(u32 *)(q + 0x10) = arg2;
-    *(u32 *)(q + 0x14) = arg3;
-    func_020ddd5c(arg0);
-    func_020d2c54(arg0, q + 0xc);
-    func_0205baf8(arg0);
+void func_02033274(u8 *actor, u32 destinationX, u32 destinationY, u32 destinationZ) {
+    /* Start moving toward the action destination with freshly computed velocity. */
+    u8 *action = *(u8 **)(actor + BATTLE_ACTOR_ACTION_CONTEXT);
+    u8 *moveState = *(u8 **)(action + BATTLE_ACTION_MOVE_STATE);
+    *(u32 *)(moveState + BATTLE_ACTION_MOVE_X) = 0;
+    *(u32 *)(moveState + BATTLE_ACTION_MOVE_Y) = 0;
+    *(u32 *)(moveState + BATTLE_ACTION_MOVE_Z) = 0;
+    *(u32 *)(actor + ACTOR_VELOCITY_X) = 0;
+    *(u32 *)(actor + ACTOR_VELOCITY_Y) = 0;
+    *(u32 *)(actor + ACTOR_VELOCITY_Z) = 0;
+    *(u32 *)(moveState + BATTLE_ACTION_MOVE_X) = destinationX;
+    *(u32 *)(moveState + BATTLE_ACTION_MOVE_Y) = destinationY;
+    *(u32 *)(moveState + BATTLE_ACTION_MOVE_Z) = destinationZ;
+    func_020ddd5c(actor);
+    func_020d2c54(actor, moveState + BATTLE_ACTION_MOVE_X);
+    func_0205baf8(actor);
 }
 
 extern s32 func_02117d80(void *);
