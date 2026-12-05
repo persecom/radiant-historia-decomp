@@ -276,15 +276,16 @@ void func_0211cb14(u8 **list, u8 *chain) {
     *(u8 **)(previous + RESOURCE_CHAIN_NEXT) = chain;
 }
 
-void func_0211cbcc(u32 *arg0, u8 *arg1) {
-    while (arg1 != NULL) {
-        s32 i;
-        for (i = 0; i < *(u8 *)(arg1 + 0x19); i++) {
-            if (*(u16 *)(arg1 + 0x1A + i * 2) & 0x100) {
-                arg0[i >> 5] |= 1 << (i & 0x1F);
+/* Accumulate enabled animation targets into the render object's target bitset. */
+void func_0211cbcc(u32 *targetBits, u8 *animation) {
+    while (animation != NULL) {
+        s32 targetIndex;
+        for (targetIndex = 0; targetIndex < *(u8 *)(animation + NITRO_ANIM_MAP_COUNT); targetIndex++) {
+            if (*(u16 *)(animation + NITRO_ANIM_MAP + targetIndex * 2) & NITRO_ANIM_MAP_ENABLED) {
+                targetBits[targetIndex >> 5] |= 1 << (targetIndex & 0x1F);
             }
         }
-        arg1 = *(u8 **)(arg1 + 0x10);
+        animation = *(u8 **)(animation + NITRO_ANIM_NEXT);
     }
 }
 
