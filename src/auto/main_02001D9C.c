@@ -153,15 +153,16 @@ void func_02002194(const s32 *left, const s32 *right, s32 *crossProduct) {
     crossProduct[2] = z;
 }
 
-s32 func_02002214(const s32 *v) {
-    s64 sum = (s64)v[0] * v[0];
-    sum += (s64)v[1] * v[1];
-    sum += (s64)v[2] * v[2];
-    *(volatile u16 *)0x040002b0 = 1;
-    *(volatile u64 *)0x040002b8 = (u64)sum << 2;
-    while (*(volatile u16 *)0x040002b0 & 0x8000) {
+s32 func_02002214(const s32 *vector) {
+    /* Return the rounded three-dimensional vector magnitude using the hardware square root unit. */
+    s64 squaredLength = (s64)vector[0] * vector[0];
+    squaredLength += (s64)vector[1] * vector[1];
+    squaredLength += (s64)vector[2] * vector[2];
+    *(volatile u16 *)HW_SQRT_CONTROL = HW_SQRT_MODE_64;
+    *(volatile u64 *)HW_SQRT_OPERAND = (u64)squaredLength << 2;
+    while (*(volatile u16 *)HW_SQRT_CONTROL & HW_SQRT_BUSY) {
     }
-    return (*(volatile s32 *)0x040002b4 + 1) >> 1;
+    return (*(volatile s32 *)HW_SQRT_RESULT + 1) >> 1;
 }
 
 #pragma push
