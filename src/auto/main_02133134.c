@@ -791,11 +791,12 @@ void func_02133ff8(u8 *arg0) {
     }
 }
 
+/* Poll pending reads for every active native file handle. */
 void func_02134028(void) {
-    s32 i;
-    for (i = 0; i < 10; i++) {
-        if (*(s8 *)((u8 *)data_02174f9c + i * 0x84) == 1) {
-            func_02133ff8((u8 *)((u8 *)data_02174f9c + i * 0x84));
+    s32 handleIndex;
+    for (handleIndex = 0; handleIndex < NITRO_CI_HANDLE_COUNT; handleIndex++) {
+        if (*(s8 *)((u8 *)data_02174f9c + handleIndex * NITRO_CI_HANDLE_SIZE) == NITRO_CI_HANDLE_ACTIVE) {
+            func_02133ff8((u8 *)((u8 *)data_02174f9c + handleIndex * NITRO_CI_HANDLE_SIZE));
         }
     }
 }
