@@ -1196,6 +1196,8 @@ enum ActiveSoundInstanceLayout {
 
 /* Field-camera distance control flags and configured distance increments. */
 enum FieldCameraDistanceLayout {
+    FIELD_CAMERA_TARGET_X = 0xc, FIELD_CAMERA_TARGET_Z = 0x14,
+    FIELD_CAMERA_TARGET_RADIUS = 0x8e,
     FIELD_CAMERA_DISTANCE_FLAGS = 0x88, FIELD_CAMERA_BASE_DISTANCE = 0x90,
     FIELD_CAMERA_FAR_INCREMENT = 0x92, FIELD_CAMERA_NEAR_INCREMENT = 0x94,
     FIELD_CAMERA_DISTANCE_STEP_FX = 0x20000,
