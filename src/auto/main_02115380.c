@@ -171,13 +171,14 @@ s32 func_021155fc(void *arg0, void *arg1) {
     return func_02115630(arg0) != 0;
 }
 
-s32 func_02115630(void *arg0) {
-    void *r4 = func_0211721c(*(void **)arg0, 0x14, 4);
-    if (r4 == NULL) {
+s32 func_02115630(void *heap) {
+    /* Allocate an empty allocation group and append it to the scoped heap. */
+    void *group = func_0211721c(*(void **)heap, 0x14, 4);
+    if (group == NULL) {
         return 0;
     }
-    func_021155ec(r4);
-    func_021167f0((u8 *)arg0 + 4, r4);
+    func_021155ec(group);
+    func_021167f0((u8 *)heap + SCOPED_HEAP_GROUPS, group);
     return 1;
 }
 
