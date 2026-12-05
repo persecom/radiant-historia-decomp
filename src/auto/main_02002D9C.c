@@ -534,11 +534,12 @@ void func_02003894(void *source, u32 destinationOffset, u32 byteCount) {
     }
 }
 
-s32 func_0200308c(s32 *arg0) {
-    if (*(volatile u32 *)0x04000600 & 0x4000) {
+/* Read the position/vector matrix stack depth, returning -1 while a stack command is busy. */
+s32 func_0200308c(s32 *stackLevel) {
+    if (*(volatile u32 *)GX_GEOMETRY_STATUS_REGISTER & GX_MATRIX_STACK_BUSY) {
         return -1;
     }
-    *arg0 = (*(volatile u32 *)0x04000600 & 0x1f00) >> 8;
+    *stackLevel = (*(volatile u32 *)GX_GEOMETRY_STATUS_REGISTER & GX_POSITION_VECTOR_STACK_LEVEL_MASK) >> GX_POSITION_VECTOR_STACK_LEVEL_SHIFT;
     return 0;
 }
 
