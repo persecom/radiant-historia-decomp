@@ -85,15 +85,16 @@ void func_02002920(u32 *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
     *arg0 = (arg1 | 0x40) | (arg2 << 8) | ((arg3 | (arg4 << 8)) << 16);
 }
 
-void func_0200293c(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 *mtx) {
-    s32 tmp[16];
-    if (mtx == NULL) {
-        mtx = tmp;
+/* Build an orthographic projection and optionally load it into the geometry engine. */
+void func_0200293c(s32 top, s32 bottom, s32 left, s32 right, s32 near, s32 far, s32 scale, s32 loadProjection, s32 *matrix) {
+    s32 temporaryMatrix[16];
+    if (matrix == NULL) {
+        matrix = temporaryMatrix;
     }
-    func_02001d9c(arg0, arg1, arg2, arg3, arg4, arg5, arg6, mtx);
-    if (arg7 != 0) {
-        *(volatile u32 *)0x04000440 = 0;
-        func_02002bbc(mtx);
+    func_02001d9c(top, bottom, left, right, near, far, scale, matrix);
+    if (loadProjection != 0) {
+        *(volatile u32 *)GX_FRAME_MATRIX_MODE = 0;
+        func_02002bbc(matrix);
     }
 }
 
