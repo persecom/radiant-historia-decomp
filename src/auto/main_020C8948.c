@@ -101,13 +101,14 @@ void func_020c8a08(void) {
     func_020c6f14();
 }
 
-void func_020c8a14(u8 *arg0, s32 arg1) {
-    u16 i;
-    u32 count = func_020c9c34(*(void **)(arg0 + 0x54));
-    for (i = 0; i < count; i++) {
-        u8 *obj = ui_child_list_get(*(void **)(arg0 + 0x54), i);
-        if (obj != NULL) {
-            ((void (*)(u8 *, s32))(*(void **)(obj + 0x20)))(obj, arg1);
+/* Apply the requested alpha to every existing content child. */
+void func_020c8a14(u8 *widget, s32 alpha) {
+    u16 childIndex;
+    u32 childCount = func_020c9c34(*(void **)(widget + UI_RELATIVE_DEPTH_CHILDREN));
+    for (childIndex = 0; childIndex < childCount; childIndex++) {
+        u8 *child = ui_child_list_get(*(void **)(widget + UI_RELATIVE_DEPTH_CHILDREN), childIndex);
+        if (child != NULL) {
+            ((void (*)(u8 *, s32))(*(void **)(child + UI_FADE_SET_ALPHA)))(child, alpha);
         }
     }
 }
