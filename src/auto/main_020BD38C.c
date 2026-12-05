@@ -24,9 +24,10 @@ extern u8 *func_020bd438(u8);
 extern void func_020bd3b8(u8, u16, u8, u8);
 
 void *func_020bd38c(void) {
-    void *ptr = func_0210c594(0xc, data_02155c3c);
-    func_021167ac(ptr, 8);
-    return ptr;
+    /* Allocate an empty runtime party-slot list. */
+    void *partySlots = func_0210c594(PARTY_SLOT_LIST_BYTES, data_02155c3c);
+    func_021167ac(partySlots, PARTY_SLOT_NODE_LINK_OFFSET);
+    return partySlots;
 }
 
 /* Add a runtime party slot with initial flags and character identities if absent. */
