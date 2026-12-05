@@ -303,15 +303,16 @@ void func_0211b8a4(u8 *destination, u8 *screenData, s32 sourceX, s32 sourceY, s3
 #pragma opt_propagation on
 extern void func_0211b3dc(s32, s32, u32);
 extern void func_0211b4b8(s32, s32);
-void func_0211b910(s32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5) {
-    if (arg3 != 0 && arg1 != 0) {
-        func_0211b36c(arg0, (s32 *)arg3, (u16 *)arg1, arg5);
+/* Load the supplied background palette, character tiles, and screen map into VRAM. */
+void func_0211b910(s32 backgroundId, u32 screenData, u32 characterData, u32 paletteData, u32 reservedImage, u32 paletteIndexMap) {
+    if (paletteData != 0 && screenData != 0) {
+        func_0211b36c(backgroundId, (s32 *)paletteData, (u16 *)screenData, paletteIndexMap);
     }
-    if (arg2 != 0) {
-        func_0211b3dc(arg0, arg2, arg4);
+    if (characterData != 0) {
+        func_0211b3dc(backgroundId, characterData, reservedImage);
     }
-    if (arg1 != 0) {
-        func_0211b4b8(arg0, arg1);
+    if (screenData != 0) {
+        func_0211b4b8(backgroundId, screenData);
     }
 }
 
