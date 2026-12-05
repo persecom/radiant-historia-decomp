@@ -363,13 +363,14 @@ void func_020bff30(void *arg0) {
     }
 }
 
-void *func_020bff74(u16 arg0, u16 arg1) {
-    u8 *node = *(u8 **)(data_02160214 + 0x28);
-    while (node != NULL) {
-        if (*(u16 *)(node + 0x32) == arg0 && *(u16 *)(node + 0x34) == arg1) {
-            return node;
+/* Find the first battle popup with the requested key and pause state. */
+void *func_020bff74(u16 key, u16 paused) {
+    u8 *popup = *(u8 **)((BattlePopupManager *)data_02160214)->popups;
+    while (popup != NULL) {
+        if (((BattlePopup *)popup)->key == key && ((BattlePopup *)popup)->paused == paused) {
+            return popup;
         }
-        node = *(u8 **)(node + 0x48);
+        popup = *(u8 **)(popup + BATTLE_POPUP_NEXT);
     }
     return NULL;
 }
