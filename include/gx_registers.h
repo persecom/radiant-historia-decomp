@@ -208,4 +208,12 @@ enum GxMatrixStackStatus {
     GX_PROJECTION_STACK_LEVEL_MASK = 0x2000,
     GX_PROJECTION_STACK_LEVEL_SHIFT = 13
 };
+/* Clear-plane color, alpha, polygon ID, fog flag and 15-bit depth. */
+enum GxClearPlaneConstants {
+    GX_CLEAR_COLOR_REGISTER = 0x04000350,
+    GX_CLEAR_DEPTH_REGISTER = 0x04000354,
+    GX_CLEAR_ALPHA_SHIFT = 16,
+    GX_CLEAR_POLYGON_ID_SHIFT = 24,
+    GX_CLEAR_FOG_ENABLE = 0x8000
+};
 #endif
