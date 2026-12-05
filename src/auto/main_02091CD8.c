@@ -432,15 +432,16 @@ BOOL func_02092a28(const char *arg0, const char *arg1) {
     return func_020123f0(arg0, arg1) == 0;
 }
 
-const char *func_02092a40(u8 *arg0, const char *arg1) {
-    const char *r4 = *(const char **)(arg0 + 8);
-    if (!func_021093f0(arg0)) {
-        return arg1;
+/* Consume the current CSV field, using the default when it is empty or cannot advance. */
+const char *func_02092a40(u8 *reader, const char *defaultText) {
+    const char *fieldText = *(const char **)(reader + 8);
+    if (!func_021093f0(reader)) {
+        return defaultText;
     }
-    if (*r4 == '\0') {
-        r4 = arg1;
+    if (*fieldText == '\0') {
+        fieldText = defaultText;
     }
-    return r4;
+    return fieldText;
 }
 
 s32 func_02092a70(const char *text, s32 defaultValue) {
