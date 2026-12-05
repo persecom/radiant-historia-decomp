@@ -99,15 +99,16 @@ void func_0211de7c(void *state, void *render_object) {
     *(u32 *)((u8 *)render_object + 0) &= ~1;
 }
 
-void func_0211e014(u32 *arg0, u8 *arg1) {
-    while (arg1 != NULL) {
-        s32 i;
-        for (i = 0; i < *(u8 *)(arg1 + 0x19); i++) {
-            if (*(u16 *)(arg1 + 0x1A + i * 2) & 0x100) {
-                arg0[i >> 5] |= 1 << (i & 0x1F);
+void func_0211e014(u32 *animatedIndexMask, u8 *animation) {
+    /* Collect enabled model indices from every animation in the chain. */
+    while (animation != NULL) {
+        s32 modelIndex;
+        for (modelIndex = 0; modelIndex < *(u8 *)(animation + NITRO_ANIM_MAP_COUNT); modelIndex++) {
+            if (*(u16 *)(animation + NITRO_ANIM_MAP + modelIndex * 2) & NITRO_ANIM_MAP_ENABLED) {
+                animatedIndexMask[modelIndex >> 5] |= 1 << (modelIndex & 0x1F);
             }
         }
-        arg1 = *(u8 **)(arg1 + 0x10);
+        animation = *(u8 **)(animation + NITRO_ANIM_NEXT);
     }
 }
 
