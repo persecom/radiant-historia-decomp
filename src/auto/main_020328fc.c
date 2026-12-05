@@ -3,6 +3,7 @@
 #include "battle_bounds.h"
 #include "field_save_snapshot.h"
 #include "actor_motion.h"
+#include "battle_actor_work.h"
 extern void func_020c2694(s32);
 extern void func_020c2734(s32,s32,s32);
 extern void func_020c2870(s32);
@@ -400,20 +401,21 @@ void func_02033144(void) {
     func_020c319c();
 }
 
+/* Allocate and initialize the auxiliary state used by battle action handlers. */
 void *func_02033150(void) {
-    u8 *p = func_0210c594(0x34, data_02155c3c);
-    *(u16 *)(p + 0) = 0;
-    *(u16 *)(p + 2) = 0;
-    *(u16 *)(p + 4) = 0;
-    *(u16 *)(p + 6) = 0;
-    *(u16 *)(p + 8) = 0;
-    *(u32 *)(p + 0x18) = 0;
-    *(u32 *)(p + 0x1c) = 0;
-    *(u32 *)(p + 0x20) = 0;
-    *(u32 *)(p + 0x24) = 0;
-    *(u32 *)(p + 0x28) = 0;
-    *(u32 *)(p + 0x2c) = 0;
-    return p;
+    u8 *auxiliaryState = func_0210c594(sizeof(BattleActionAuxiliaryState), data_02155c3c);
+    *(u16 *)(auxiliaryState + 0) = 0;
+    *(u16 *)(auxiliaryState + 2) = 0;
+    *(u16 *)(auxiliaryState + 4) = 0;
+    *(u16 *)(auxiliaryState + 6) = 0;
+    *(u16 *)(auxiliaryState + 8) = 0;
+    *(u32 *)(auxiliaryState + 0x18) = 0;
+    *(u32 *)(auxiliaryState + 0x1c) = 0;
+    *(u32 *)(auxiliaryState + 0x20) = 0;
+    *(u32 *)(auxiliaryState + 0x24) = 0;
+    *(u32 *)(auxiliaryState + 0x28) = 0;
+    *(u32 *)(auxiliaryState + 0x2c) = 0;
+    return auxiliaryState;
 }
 
 extern void func_0210c5dc(void *);
