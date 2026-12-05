@@ -240,10 +240,11 @@ s32 func_020c8d70(u8 *screen) {
     return 0;
 }
 
-s32 func_020c8d98(u8 *arg0) {
-    func_020c9bb8(*(void **)(arg0 + 0x30));
-    func_020c9000(arg0);
-    func_020c8f20(arg0);
+s32 func_020c8d98(u8 *screen) {
+    /* Update child widgets, handle list scrolling, and refresh the scroll controls' frames. */
+    func_020c9bb8(*(void **)(screen + UI_SCREEN_CHILDREN));
+    func_020c9000(screen);
+    func_020c8f20(screen);
     return 0;
 }
 
