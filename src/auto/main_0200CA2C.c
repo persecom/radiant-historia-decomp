@@ -469,8 +469,9 @@ s32 func_0200d3a0(u8 *arg0, void *arg1, s32 arg2, u32 arg3) {
     return 0;
 }
 
-s32 func_0200d3c8(u8 *arg0, void *arg1, s32 arg2, u32 arg3) {
-    func_02009008(arg1, func_0200d500(arg0, arg2), arg3);
+s32 func_0200d3c8(u8 *archive, void *source, s32 offset, u32 byteCount) {
+    /* Copy bytes into the memory archive at the requested offset. */
+    func_02009008(source, func_0200d500(archive, offset), byteCount);
     return 0;
 }
 
