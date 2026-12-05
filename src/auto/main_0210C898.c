@@ -629,14 +629,15 @@ s32 func_0210d548(void) {
     return ret;
 }
 
-void func_0210d568(s32 arg0) {
-    if (arg0 < 0) {
+/* Immediately stop active sounds tagged with the requested sequence ID. */
+void func_0210d568(s32 sequenceId) {
+    if (sequenceId < 0) {
         return;
     }
-    if (func_02113c88(0, arg0) <= 0) {
+    if (func_02113c88(AUDIO_SEQUENCE_OWNER_TAG, sequenceId) <= 0) {
         return;
     }
-    func_02113b68(0, arg0, 0);
+    func_02113b68(AUDIO_SEQUENCE_OWNER_TAG, sequenceId, AUDIO_SEQUENCE_STOP_IMMEDIATELY);
 }
 
 /* Stop and detach the secondary sound sequence, then clear its tracked ID. */
