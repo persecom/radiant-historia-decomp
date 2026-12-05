@@ -562,10 +562,11 @@ void func_020de404(void **list) {
     }
 }
 
+/* Allocate and initialize the actor pointer registry. */
 void func_020de458(void) {
-    void *p = func_0210c594(0xc, data_02155c3c);
-    data_02160a70 = p;
-    func_021167ac(p, 4);
+    void *registry = func_0210c594(ACTOR_REGISTRY_HEADER_BYTES, data_02155c3c);
+    data_02160a70 = registry;
+    func_021167ac(registry, ACTOR_REGISTRY_LINK_OFFSET);
 }
 
 void func_020de488(void) {
