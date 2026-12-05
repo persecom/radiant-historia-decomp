@@ -176,11 +176,12 @@ void func_02009e3c(u32 arg0, u32 arg1) {
 }
 
 void func_02009e60(void) {
-    func_0200a674(7, func_02009e3c);
+    /* Register the sound FIFO callback and wait for the other CPU's sound endpoint when required. */
+    func_0200a674(SOUND_COMMAND_FIFO_TAG, func_02009e3c);
     if (func_02009f34() == 0) {
         return;
     }
-    while (func_0200a6c0(7, 1) == 0) {
+    while (func_0200a6c0(SOUND_COMMAND_FIFO_TAG, 1) == 0) {
         func_020081a4(50);
     }
 }
