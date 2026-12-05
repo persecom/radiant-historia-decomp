@@ -1587,6 +1587,19 @@ enum NitroCiFileLayout {
 };
 
 /* ACSV automatic attenuation tracks four players and reverses fades as activity changes. */
+/* ACSVHL automatic attenuation controller; the embedded fader owns 0x44 bytes. */
+typedef struct AcsvAutoFadeController {
+    void *players;
+    void *fader;
+    u8 faderWork[0x44];
+    s32 enabled;
+    u8 state;
+    u8 padding_51[3];
+    s32 downTime;
+    s32 upTime;
+    s32 depth;
+} AcsvAutoFadeController;
+
 enum AcsvAutoFadeConstants {
 ACSV_AUTO_FADE_WORK_SIZE = 0x60,
     ACSV_AUTO_FADE_PLAYER_COUNT = 4, ACSV_AUTO_FADE_STATE_OFFSET = 0x50,
