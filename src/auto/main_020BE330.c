@@ -317,11 +317,12 @@ void func_020bec5c(s32 arg0) {
     }
 }
 
+/* Recompute the camera target's horizontal offset from yaw and radius, then apply it. */
 void func_020bec90(void) {
-    u16 idx = gCameraYaw;
-    *(s32 *)(data_0216020c + 0xc) = *(s16 *)(data_0216020c + 0x8e) * gSinCosTable[(idx >> 4) * 2 + 1];
-    *(s32 *)(data_0216020c + 0x14) = *(s16 *)(data_0216020c + 0x8e) * gSinCosTable[(idx >> 4) * 2];
-    func_020f4668(data_0216020c + 0xc);
+    u16 yaw = gCameraYaw;
+    *(s32 *)(data_0216020c + FIELD_CAMERA_TARGET_X) = *(s16 *)(data_0216020c + FIELD_CAMERA_TARGET_RADIUS) * gSinCosTable[(yaw >> 4) * 2 + 1];
+    *(s32 *)(data_0216020c + FIELD_CAMERA_TARGET_Z) = *(s16 *)(data_0216020c + FIELD_CAMERA_TARGET_RADIUS) * gSinCosTable[(yaw >> 4) * 2];
+    func_020f4668(data_0216020c + FIELD_CAMERA_TARGET_X);
 }
 
 extern void func_020f4668(void *);
