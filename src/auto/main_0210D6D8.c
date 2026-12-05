@@ -612,12 +612,13 @@ void func_0210e620(s32 arg0) {
 }
 
 void func_0210e640(void) {
-    u16 ime;
-    func_020057e8(1, func_0210e404);
-    func_020059b4(1);
-    ime = *(volatile u16 *)0x04000208;
-    *(volatile u16 *)0x04000208 = 1;
-    func_02002708(1, ime);
+    /* Install the frame VBlank handler and enable VBlank and master interrupts. */
+    u16 previousInterruptMasterEnable;
+    func_020057e8(FRAME_IRQ_VBLANK, func_0210e404);
+    func_020059b4(FRAME_IRQ_VBLANK);
+    previousInterruptMasterEnable = *(volatile u16 *)FRAME_REG_IME;
+    *(volatile u16 *)FRAME_REG_IME = FRAME_INTERRUPTS_ENABLED;
+    func_02002708(FRAME_INTERRUPTS_ENABLED, previousInterruptMasterEnable);
 }
 
 void func_0210e67c(void) {
