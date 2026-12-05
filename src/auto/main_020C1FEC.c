@@ -383,11 +383,12 @@ void func_020c2be4(void) {
 }
 
 void func_020c2c30(void) {
-    void *node;
-    while ((node = *(void **)(data_02160090 + 0x6c)) != NULL) {
-        linked_list_remove(data_02160090 + 0x6c, node);
-        if (node != NULL) {
-            func_0210c5dc(node);
+    /* Remove and free all pending bonus-action turn-order entries. */
+    void *entry;
+    while ((entry = *(void **)(data_02160090 + BATTLE_ORDER_PENDING_LIST)) != NULL) {
+        linked_list_remove(data_02160090 + BATTLE_ORDER_PENDING_LIST, entry);
+        if (entry != NULL) {
+            func_0210c5dc(entry);
         }
     }
 }
