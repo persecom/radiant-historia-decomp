@@ -361,20 +361,21 @@ void *func_0210a6d8(s32 resourceName) {
 }
 
 extern void *data_02156154;
-void func_0210a76c(void *arg0) {
-    void *p;
-    if (arg0 == NULL) {
+/* Free an uncached character image proxy and its texture VRAM allocation. */
+void func_0210a76c(void *imageProxy) {
+    void *textureKey;
+    if (imageProxy == NULL) {
         return;
     }
-    if (*(s32 *)((u8 *)arg0 + 0x30) != 0) {
+    if (*(s32 *)((u8 *)imageProxy + 0x30) != 0) {
         return;
     }
-    p = *(void **)((u8 *)arg0 + 0x24);
-    if (p != NULL) {
-        ((void (*)(void *))data_02156154)(p);
+    textureKey = *(void **)((u8 *)imageProxy + CHARACTER_PROXY_TEXTURE_KEY * sizeof(u32));
+    if (textureKey != NULL) {
+        ((void (*)(void *))data_02156154)(textureKey);
     }
-    if (arg0 != NULL) {
-        func_0210c5dc(arg0);
+    if (imageProxy != NULL) {
+        func_0210c5dc(imageProxy);
     }
 }
 
