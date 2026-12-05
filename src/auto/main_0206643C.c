@@ -236,16 +236,17 @@ void func_020669e0(s32 enable) {
  } while(marker);
 }
 
-void func_02066b7c(u32 arg0, u32 arg1, u32 arg2) {
-    u8 *ptr = data_021600e0[1];
-    ptr[0xe0] = 3;
-    *(u32 *)(ptr + 0x160) = arg0;
-    *(u32 *)(ptr + 0x164) = 0;
-    *(u32 *)(ptr + 0x168) = arg1;
-    *(u32 *)(ptr + 0x16c) = *(u32 *)(ptr + 0xfc);
-    *(u32 *)(ptr + 0x174) = *(u32 *)(ptr + 0x100);
-    *(u32 *)(ptr + 0x178) = arg2;
-    *(u16 *)(ptr + 0x19c) = 0;
+void func_02066b7c(u32 targetX, u32 targetY, u32 arrivalCallback) {
+    /* Begin moving the grid view from its current position to the target. */
+    u8 *gridView = data_021600e0[1];
+    gridView[SCREEN_VIEW_MODE] = SCREEN_VIEW_MOVING_MODE_3;
+    *(u32 *)(gridView + SCREEN_VIEW_TARGET) = targetX;
+    *(u32 *)(gridView + SCREEN_VIEW_TARGET + 4) = 0;
+    *(u32 *)(gridView + SCREEN_VIEW_TARGET + 8) = targetY;
+    *(u32 *)(gridView + SCREEN_VIEW_MOTION_POSITION) = *(u32 *)(gridView + SCREEN_VIEW_POSITION);
+    *(u32 *)(gridView + SCREEN_VIEW_MOTION_POSITION + 8) = *(u32 *)(gridView + SCREEN_VIEW_POSITION + 4);
+    *(u32 *)(gridView + SCREEN_VIEW_ARRIVAL_CALLBACK) = arrivalCallback;
+    *(u16 *)(gridView + 0x19c) = 0;
 }
 
 s32 func_02066bc4(void) {
