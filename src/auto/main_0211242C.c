@@ -314,17 +314,18 @@ s32 func_02112ae8(u8 *widget) {
 }
 #pragma opt_propagation on
 extern void func_020c9940(void *);
-void func_02112c94(u8 *arg0) {
-    if (*(void **)(arg0 + 0x30) != NULL) {
-        func_020c9940(*(void **)(arg0 + 0x30));
-        if (*(void **)(arg0 + 0x30) != NULL) {
-            func_0210c5dc(*(void **)(arg0 + 0x30));
-            *(void **)(arg0 + 0x30) = NULL;
+void func_02112c94(u8 *screen) {
+    /* Destroy the screen's child widgets and list, then free the screen. */
+    if (*(void **)(screen + UI_SCREEN_CHILDREN) != NULL) {
+        func_020c9940(*(void **)(screen + UI_SCREEN_CHILDREN));
+        if (*(void **)(screen + UI_SCREEN_CHILDREN) != NULL) {
+            func_0210c5dc(*(void **)(screen + UI_SCREEN_CHILDREN));
+            *(void **)(screen + UI_SCREEN_CHILDREN) = NULL;
         }
-        *(void **)(arg0 + 0x30) = NULL;
+        *(void **)(screen + UI_SCREEN_CHILDREN) = NULL;
     }
-    if (arg0 != NULL) {
-        func_0210c5dc(arg0);
+    if (screen != NULL) {
+        func_0210c5dc(screen);
     }
 }
 
