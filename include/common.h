@@ -13,6 +13,15 @@ enum MenuStepBoundaryMode {
     MENU_STEP_WRAP = 2
 };
 
+/* Default perspective values in signed 20.12 fixed point. */
+enum CameraProjectionDefaults {
+    CAMERA_DEFAULT_SIN_HALF_FOV = 0x165,
+    CAMERA_DEFAULT_COS_HALF_FOV = 0xff0,
+    CAMERA_DEFAULT_ASPECT_RATIO = 0x1555,
+    CAMERA_DEFAULT_NEAR_PLANE = 0x64000,
+    CAMERA_DEFAULT_FAR_PLANE = 0x800000
+};
+
 /* Fixed-point perspective parameters at the start of a camera view. */
 enum CameraProjectionLayout {
     CAMERA_PROJECTION_SIN_HALF_FOV = 0, CAMERA_PROJECTION_COS_HALF_FOV = 4,
