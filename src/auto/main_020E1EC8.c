@@ -285,20 +285,21 @@ void func_020e26f0(u32 partyMask, s32 mode, s32 shakeFrames) {
     }
 }
 
-void func_020e2788(u32 arg0, s32 arg1) {
-    u8 *node = *(u8 **)((u8 *)data_02160a74[0] + 0x40);
-    while (node != NULL) {
-        if (*(u8 *)(node + 0x28) & arg0) {
-            u8 *sub = *(u8 **)(node + 0x1c);
-            if (arg1 == 0) {
-                *(u8 *)(sub + 0x28) = 0;
-                *(u8 *)(sub + 0x29) = 0;
-            } else if (arg1 == 1) {
-                *(u8 *)(sub + 0x28) = 0;
-                *(u8 *)(sub + 0x29) = 1;
+void func_020e2788(u32 partySlotMask, s32 flashEnabled) {
+    /* Reset or enable portrait flashing for the selected party slots. */
+    u8 *partyNode = *(u8 **)((u8 *)data_02160a74[0] + BATTLE_PARTY_STRIP_NODES);
+    while (partyNode != NULL) {
+        if (*(u8 *)(partyNode + BATTLE_PARTY_NODE_MASK) & partySlotMask) {
+            u8 *portrait = *(u8 **)(partyNode + BATTLE_PARTY_NODE_SPRITE);
+            if (flashEnabled == 0) {
+                *(u8 *)(portrait + BATTLE_PARTY_SPRITE_FLASH_FRAME) = 0;
+                *(u8 *)(portrait + BATTLE_PARTY_SPRITE_FLASH_ENABLED) = 0;
+            } else if (flashEnabled == 1) {
+                *(u8 *)(portrait + BATTLE_PARTY_SPRITE_FLASH_FRAME) = 0;
+                *(u8 *)(portrait + BATTLE_PARTY_SPRITE_FLASH_ENABLED) = 1;
             }
         }
-        node = *(u8 **)(node + 0x24);
+        partyNode = *(u8 **)(partyNode + BATTLE_PARTY_NODE_NEXT);
     }
 }
 
