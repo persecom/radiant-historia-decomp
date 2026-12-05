@@ -377,10 +377,11 @@ void func_0210a76c(void *imageProxy) {
     }
 }
 
+/* Allocate a palette resource with invalid proxy locations and no owned VRAM key. */
 void *func_0210a7b4(void) {
-    u8 *p = func_0210c594(0x24, data_02155c3c);
-    func_021185d4(p);
-    *(u32 *)(p + 0x14) = 0;
-    return p;
+    u8 *paletteResource = func_0210c594(PALETTE_RESOURCE_BYTES, data_02155c3c);
+    func_021185d4(paletteResource);
+    *(u32 *)(paletteResource + PALETTE_RESOURCE_VRAM_KEY * sizeof(u32)) = 0;
+    return paletteResource;
 }
 
