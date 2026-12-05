@@ -197,18 +197,19 @@ void func_02132568(void) {
     data_021749c4--;
 }
 
-void func_02132598(void *arg0) {
-    *(u32 *)((u8 *)arg0 + 0xc) = 0;
-    *(u32 *)((u8 *)arg0 + 0x1c) = 0;
-    *(u32 *)((u8 *)arg0 + 0x20) = 0;
-    *(u32 *)((u8 *)arg0 + 0x24) = 0;
-    *(u32 *)((u8 *)arg0 + 0x28) = 0;
-    *(u32 *)((u8 *)arg0 + 0x2c) = 0;
-    *(u32 *)((u8 *)arg0 + 0x30) = 0;
-    *(s32 *)((u8 *)arg0 + 0x34) = 0x7fffffff;
-    *(s32 *)((u8 *)arg0 + 0x3c) = -1;
-    *(u32 *)((u8 *)arg0 + 0x40) = 0;
-    *(u32 *)((u8 *)arg0 + 0x44) = 0;
+void func_02132598(void *pump) {
+    /* Reset decode progress and disable the pending sample notification. */
+    *(u32 *)((u8 *)pump + 0xc) = 0;
+    *(u32 *)((u8 *)pump + 0x1c) = 0;
+    *(u32 *)((u8 *)pump + AUDIO_PUMP_DECODED) = 0;
+    *(u32 *)((u8 *)pump + AUDIO_PUMP_SOURCE_BYTES) = 0;
+    *(u32 *)((u8 *)pump + AUDIO_PUMP_OUTPUT_SAMPLES) = 0;
+    *(u32 *)((u8 *)pump + AUDIO_PUMP_PRIOR_OUTPUT) = 0;
+    *(u32 *)((u8 *)pump + AUDIO_PUMP_TOTAL_DECODED) = 0;
+    *(s32 *)((u8 *)pump + 0x34) = 0x7fffffff;
+    *(s32 *)((u8 *)pump + AUDIO_PUMP_NOTIFY_SAMPLE) = -1;
+    *(u32 *)((u8 *)pump + AUDIO_PUMP_NOTIFY_PROGRESS) = 0;
+    *(u32 *)((u8 *)pump + 0x44) = 0;
 }
 
 extern void *func_0212f038(void *,void *,u32);
