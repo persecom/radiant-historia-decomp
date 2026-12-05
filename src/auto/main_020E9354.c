@@ -476,19 +476,20 @@ u32 *func_020ea0b8(s32 arg0) {
 extern void *func_0210853c(void);
 extern void func_021091b4(void *);
 void *func_020ea100(void) {
-    u8 *p = (u8 *)func_0210c594(0x44, data_02155c3c);
-    *(u32 *)(p + 0xc) = 0;
-    *(u32 *)(p + 0x14) = 0;
-    *(u32 *)(p + 0x18) = 1;
-    *(u32 *)(p + 0x1c) = 0;
-    *(u32 *)(p + 0x20) = 0;
-    *(u32 *)(p + 0x24) = 0;
-    *(u32 *)(p + 0x28) = 0x1000;
-    *(u32 *)(p + 0x2c) = 0x1000;
-    *(u8 *)(p + 0x30) = 0x1f;
-    *(void **)(p + 0) = func_0210853c();
-    func_021091b4(*(void **)(p + 0));
-    return p;
+    /* Allocate a visible, opaque field sprite with unit scale and a new animation object. */
+    FieldSprite *sprite = (FieldSprite *)func_0210c594(FIELD_SPRITE_BYTES, data_02155c3c);
+    sprite->frameParts = 0;
+    sprite->animationPaused = 0;
+    sprite->drawFlags = FIELD_SPRITE_VISIBLE;
+    sprite->x = 0;
+    sprite->y = 0;
+    sprite->z = 0;
+    sprite->scaleX = QUAD_FX_ONE;
+    sprite->scaleY = QUAD_FX_ONE;
+    sprite->alpha = FIELD_SPRITE_OPAQUE;
+    sprite->animation = func_0210853c();
+    func_021091b4(sprite->animation);
+    return sprite;
 }
 
 void func_020ea164(void **arg0) {
