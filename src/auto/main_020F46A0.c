@@ -259,13 +259,14 @@ u8 *func_020f4c2c(u32 affineId) {
     return entry;
 }
 
-void func_020f4d0c(void *arg0) {
-    if (arg0 == NULL) {
+/* Unlink an affine entry from the sprite manager and free its storage. */
+void func_020f4d0c(void *affineEntry) {
+    if (affineEntry == NULL) {
         return;
     }
-    linked_list_remove((void *)data_02160c3c[0], arg0);
-    if (arg0 != NULL) {
-        func_0210c5dc(arg0);
+    linked_list_remove((void *)data_02160c3c[0], affineEntry);
+    if (affineEntry != NULL) {
+        func_0210c5dc(affineEntry);
     }
 }
 
