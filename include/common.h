@@ -3,6 +3,13 @@
 #ifndef COMMON_H
 #define COMMON_H
 
+/* Queued battle actions own motion work; their manager tracks live entries. */
+enum BattleQueuedActionLayout {
+    BATTLE_QUEUED_ACTION_MOTION_WORK = 0x0c,
+    BATTLE_QUEUED_ACTION_COUNT = 0x16,
+    BATTLE_QUEUED_ACTION_LIST = 0x18
+};
+
 /* Menu entry types select the field-opening transition variant. */
 enum MenuEntryOpeningVariant {
     MENU_ENTRY_OPENING_DEFAULT = 0,
