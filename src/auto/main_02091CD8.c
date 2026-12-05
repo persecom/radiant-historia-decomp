@@ -413,15 +413,16 @@ s32 func_02092994(u8 *reader, s32 defaultValue) {
     return defaultValue;
 }
 
-const char *func_020929f4(u8 *arg0, s32 arg1) {
-    const char *r4 = *(const char **)(arg0 + 8);
-    if (arg1 == 1 && !func_021093f0(arg0)) {
+const char *func_020929f4(u8 *reader, s32 advanceField) {
+    /* Return the current nonempty CSV field, optionally advancing the reader first. */
+    const char *field = (const char *)((CsvReader *)reader)->cur;
+    if (advanceField == 1 && !func_021093f0(reader)) {
         return NULL;
     }
-    if (*r4 == '\0') {
+    if (*field == '\0') {
         return NULL;
     }
-    return r4;
+    return field;
 }
 
 extern u8 data_02148750[4];
