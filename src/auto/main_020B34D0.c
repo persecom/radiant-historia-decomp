@@ -148,12 +148,13 @@ u8 *func_020b38a4(s32 arg0) {
     return func_02021f10((func_020b3890() + arg0)[0x25c]);
 }
 
-void func_020b38c0(s32 arg0) {
-    u8 *p1 = func_020b3890();
-    u8 *p2 = func_020b38a4(arg0);
+/* Refresh equipment bonuses and copy the selected character into both shop comparison snapshots. */
+void func_020b38c0(s32 partyIndex) {
+    u8 *snapshots = func_020b3890();
+    u8 *characterData = func_020b38a4(partyIndex);
     func_020b3a9c();
-    func_02009008(p2, p1, 0x128);
-    func_02009008(p2, p1 + 0x128, 0x128);
+    func_02009008(characterData, snapshots, SHOP_CHARACTER_RECORD_BYTES);
+    func_02009008(characterData, snapshots + SHOP_CHARACTER_RECORD_BYTES, SHOP_CHARACTER_RECORD_BYTES);
 }
 
 u8 *func_020b3908(void) {
