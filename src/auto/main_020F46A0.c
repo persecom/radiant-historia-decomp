@@ -368,14 +368,15 @@ s32 func_020f5068(u8 *arg0, void *arg1, u32 arg2) {
     return 1;
 }
 
-s32 func_020f50bc(u8 *arg0, u32 *arg1, u32 arg2) {
-    u32 *obj = (u32 *)func_020f4bb4();
-    if (!func_020f4be4(obj, arg1)) {
-        func_020f4bd0(obj);
+/* Build the sprite's OAM data, set its dimensions, and register it with its affine entry. */
+s32 func_020f50bc(u8 *sprite, u32 *oamParameters, u32 affineEntry) {
+    u32 *oamData = (u32 *)func_020f4bb4();
+    if (!func_020f4be4(oamData, oamParameters)) {
+        func_020f4bd0(oamData);
         return 0;
     }
-    func_020f4f38(arg0, arg1);
-    return func_020f5068(arg0, obj, arg2);
+    func_020f4f38(sprite, oamParameters);
+    return func_020f5068(sprite, oamData, affineEntry);
 }
 
 void func_020f5114(u8 *arg0, s32 arg1) {
