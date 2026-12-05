@@ -137,11 +137,12 @@ s32 func_0212d9cc(void *arg0, void *arg1) {
     return ret;
 }
 
-s32 func_0212d9f8(void *arg0, void *arg1) {
-    if ((s32)arg1 < 0x100) {
-        return (s32)func_0212d89c(0, 0, 0, (s32)arg0);
+/* Allocate an empty reader for the destination from the selected reader pool. */
+s32 func_0212d9f8(void *destination, void *poolSelector) {
+    if ((s32)poolSelector < BUFFERED_READ_POOL_SELECTOR_BOUNDARY) {
+        return (s32)func_0212d89c(0, 0, 0, (s32)destination);
     }
-    return (s32)func_0212d938(0, 0, 0, (s32)arg0);
+    return (s32)func_0212d938(0, 0, 0, (s32)destination);
 }
 
 void func_0212da24(void *arg0) {
