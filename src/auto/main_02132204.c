@@ -702,16 +702,17 @@ return handle;
 }
 
 void *func_021330e8(void) {
-    s32 i;
-    for (i = 0; i < 10; i++) {
-        if (data_021749e8[i].unk4 == 0) {
+    /* Return the first unused CVFS file handle, or NULL when the pool is full. */
+    s32 slot;
+    for (slot = 0; slot < CVFS_HANDLE_CAPACITY; slot++) {
+        if (((CvFsFileHandle *)data_021749e8)[slot].nativeHandle == 0) {
             break;
         }
     }
-    if (i == 10) {
+    if (slot == CVFS_HANDLE_CAPACITY) {
         return NULL;
     }
-    return &data_021749e8[i];
+    return &data_021749e8[slot];
 }
 
 void func_02133124(u32 *arg0) {
