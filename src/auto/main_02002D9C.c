@@ -436,12 +436,13 @@ u32 func_02003558(void) {
 }
 
 u32 func_020035b0(void) {
-    volatile u8 *reg = (volatile u8 *)0x04001000;
-    s32 mode = *(volatile u32 *)reg & 7;
-    u16 cnt = *(volatile u16 *)(reg + 0xe);
-    if (mode < 3 || (mode < 6 && !(cnt & 0x80))) {
-        u32 offset = (u32)(cnt & 0x3c) >> 2;
-        return 0x06200000 + (offset << 14);
+    /* Return sub-engine BG3's character base, or zero when it uses bitmap mode. */
+    volatile u8 *displayRegisters = (volatile u8 *)GXS_REG_DISPCNT;
+    s32 backgroundMode = *(volatile u32 *)displayRegisters & GX_BG_MODE_MASK;
+    u16 bg3Control = *(volatile u16 *)(displayRegisters + GX_BG3_CONTROL_OFFSET);
+    if (backgroundMode < 3 || (backgroundMode < 6 && !(bg3Control & GX_BG_BITMAP_ENABLE))) {
+        u32 characterBlock = (u32)(bg3Control & GX_BG_CHAR_BLOCK_MASK) >> GX_BG_CHAR_BLOCK_SHIFT;
+        return GX_BG_SUB_VRAM_BASE + (characterBlock << GX_BG_CHAR_BLOCK_BYTE_SHIFT);
     }
     return 0;
 }
