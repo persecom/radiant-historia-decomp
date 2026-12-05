@@ -55,13 +55,14 @@ s32 func_02075c3c(s32 arg0) {
     return p[(arg0 >> 4) * 2 + 1];
 }
 
-u16 func_02075c5c(u32 *arg0, u32 arg1) {
-    u32 val = arg0[1] * arg0[0] + arg0[2];
-    *arg0 = val;
-    if (arg1 == 0) {
-        return val >> 16;
+/* Advance a seed/multiplier/increment LCG and optionally scale its high word to a range. */
+u16 func_02075c5c(u32 *randomState, u32 upperBound) {
+    u32 nextSeed = randomState[1] * randomState[0] + randomState[2];
+    *randomState = nextSeed;
+    if (upperBound == 0) {
+        return nextSeed >> 16;
     } else {
-        return ((val >> 16) * arg1) >> 16;
+        return ((nextSeed >> 16) * upperBound) >> 16;
     }
 }
 
