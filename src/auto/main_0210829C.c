@@ -71,10 +71,11 @@ extern void func_0210c35c(void *, u32, u32, u32);
 extern void func_0210a76c(void *);
 extern void func_0210aa14(void *);
 
-void func_0210829c(u32 arg0, u32 arg1, u32 arg2) {
-    u8 *p = (u8 *)data_02155984;
-    func_0210c35c(p + 0x98, *(u32 *)(p + 0x98), arg0, arg2);
-    *(u32 *)((u8 *)data_02155984 + 0xac) = arg1;
+/* Transition the active camera's bob amplitude and set its phase speed. */
+void func_0210829c(u32 targetAmplitude, u32 phaseSpeed, u32 durationTicks) {
+    u8 *camera = (u8 *)data_02155984;
+    func_0210c35c(camera + CAMERA_VIEW_BOB, *(u32 *)(camera + CAMERA_VIEW_BOB), targetAmplitude, durationTicks);
+    *(u32 *)((u8 *)data_02155984 + CAMERA_VIEW_BOB_SPEED) = phaseSpeed;
 }
 
 extern u8 data_0215599c[];
