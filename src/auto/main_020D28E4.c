@@ -173,12 +173,13 @@ void func_020d2bf0(BattleActorRadialMotion *actor, ActorMotionVec3 *center, s32 
     func_020ddd8c(actor);
 }
 
-void func_020d2c54(UnkA *a, Unk_020895a0 *b) {
-    a->unk24 = b->unk0;
-    a->unk28 = b->unk4;
-    a->unk2c = b->unk8;
-    a->unk92 = func_020ddcb0(a, &a->unk24);
-    func_020ddd8c(a);
+/* Set the actor's destination, then aim and update its horizontal velocity. */
+void func_020d2c54(BattleActorRadialMotion *actor, ActorMotionVec3 *destination) {
+    actor->destinationX = destination->x;
+    actor->destinationY = destination->y;
+    actor->destinationZ = destination->z;
+    actor->heading = func_020ddcb0(actor, &actor->destinationX);
+    func_020ddd8c(actor);
 }
 
 s32 func_02065c44(void *);
