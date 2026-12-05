@@ -545,15 +545,16 @@ extern u8 *data_02160110;
 extern void linked_list_remove(void *, void *);
 extern void func_0210c5dc(void *);
 void func_02092c54(void) {
-    u8 *base = data_02160110;
-    void *node = *(void **)(base + 0x84);
-    while (node != NULL) {
-        linked_list_remove(base + 0x84, node);
-        if (node != NULL) {
-            func_0210c5dc(node);
+    /* Unlink and free all entries in the battle UI's list at offset 0x84. */
+    u8 *battleUi = data_02160110;
+    void *entry = *(void **)(battleUi + 0x84);
+    while (entry != NULL) {
+        linked_list_remove(battleUi + 0x84, entry);
+        if (entry != NULL) {
+            func_0210c5dc(entry);
         }
-        base = data_02160110;
-        node = *(void **)(base + 0x84);
+        battleUi = data_02160110;
+        entry = *(void **)(battleUi + 0x84);
     }
 }
 
