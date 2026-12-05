@@ -21,26 +21,27 @@ s16 func_02063e18(void);
 
 #pragma pop
 
+/* Check the nine battle cells for a field_18 value of at least two, traversing their occupant lists. */
 s16 func_02063e18(void) {
-    u8 *entry;
-    s32 ret = 0;
-    u8 i;
-    for (i = 0; i < 9; i++) {
-        entry = *(u8 **)((u8 *)data_02160244 + i * 4 + 8);
-        u16 val = *(u16 *)(entry + 0x18);
-        if (val != 0) {
-            if (val >= 2) {
-                ret = 1;
+    u8 *cell;
+    s32 found = 0;
+    u8 cellIndex;
+    for (cellIndex = 0; cellIndex < 9; cellIndex++) {
+        cell = *(u8 **)((u8 *)data_02160244 + cellIndex * 4 + BATTLE_GRID_CELL_TABLE);
+        u16 field_18 = *(u16 *)(cell + 0x18);
+        if (field_18 != 0) {
+            if (field_18 >= 2) {
+                found = 1;
             }
         }
         {
-            u8 *node = *(u8 **)(entry + 0x10);
-            while (node != NULL) {
-                node = *(u8 **)(node + 0xc);
+            u8 *occupant = *(u8 **)(cell + BATTLE_CELL_OCCUPANT_LIST);
+            while (occupant != NULL) {
+                occupant = *(u8 **)(occupant + BATTLE_OCCUPANT_NEXT);
             }
         }
     }
-    return ret;
+    return found;
 }
 
 /* Register the battle entity, actor part synchronization and attachment position tasks. */
