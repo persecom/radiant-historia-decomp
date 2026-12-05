@@ -222,10 +222,11 @@ void *func_02022494(u8 *arg0, u16 arg1) {
 
 extern void func_021167ac(void *, u32);
 void *func_020224cc(void) {
-    u16 *node = func_0210c594(0x10, data_02155c3c);
-    func_021167ac((u8 *)node + 4, 0x10);
-    *node = 0;
-    return node;
+    /* Allocate an empty battle status list with links at byte 0x10 in each entry. */
+    u16 *statusList = func_0210c594(BATTLE_STATUS_LIST_BYTES, data_02155c3c);
+    func_021167ac((u8 *)statusList + BATTLE_STATUS_LIST_LINKS, BATTLE_STATUS_ENTRY_LINK_OFFSET);
+    *statusList = 0;
+    return statusList;
 }
 
 /* Free every battle status entry, then free its owning list. */
