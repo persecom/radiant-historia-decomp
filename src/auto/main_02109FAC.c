@@ -187,13 +187,14 @@ void func_0210a2f0(u8 *p) {
     p[0xc] = zero;
 }
 
-s32 func_0210a30c(u32 *arg0,u32 arg1,s32 arg2) {
- switch(arg2) {
- case 1: arg0[0]+=arg1; break;
- case 0: arg0[0]=arg1; break;
- case 2: arg0[0]=arg0[2]-arg1; break;
- }
- return 1;
+/* Set the cursor position relative to the start, current position, or limit. */
+s32 func_0210a30c(u32 *cursor, u32 offset, s32 origin) {
+    switch (origin) {
+    case ARCHIVE_CURSOR_SEEK_CURRENT: cursor[0] += offset; break;
+    case ARCHIVE_CURSOR_SEEK_START: cursor[0] = offset; break;
+    case ARCHIVE_CURSOR_SEEK_BACK_FROM_LIMIT: cursor[0] = cursor[2] - offset; break;
+    }
+    return 1;
 }
 
 /* Initialize an archive file range from its path and report a nonzero archive offset. */
