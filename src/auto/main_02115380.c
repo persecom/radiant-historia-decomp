@@ -165,10 +165,11 @@ void func_021155ec(void *arg0) {
     func_021167ac(arg0, NULL);
 }
 
-s32 func_021155fc(void *arg0, void *arg1) {
-    func_021167ac((u8 *)arg0 + 4, (void *)0xc);
-    *(void **)arg0 = arg1;
-    return func_02115630(arg0) != 0;
+/* Initialize a scoped heap's group list and allocate its first group. */
+s32 func_021155fc(void *heap, void *backingHeap) {
+    func_021167ac((u8 *)heap + SCOPED_HEAP_GROUPS, (void *)0xc);
+    *(void **)heap = backingHeap;
+    return func_02115630(heap) != 0;
 }
 
 s32 func_02115630(void *heap) {
