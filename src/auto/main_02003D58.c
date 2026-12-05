@@ -168,11 +168,12 @@ void func_0200422c(void) {
     data_0215cd24[0] = func_0200547c();
 }
 
-void func_02004244(void *arg0, u32 arg1, u32 arg2) {
-    if (data_02145ba4 != -1) {
-        func_02008840(data_02145ba4, arg0, arg1 + 0x98000 + 0x6800000, arg2, 0, 0, 1);
+/* Upload sub-engine BG extended palettes through LCDC bank H using DMA or a CPU copy. */
+void func_02004244(void *source, u32 paletteOffset, u32 byteCount) {
+    if (data_02145ba4 != VRAM_UPLOAD_DMA_DISABLED) {
+        func_02008840(data_02145ba4, source, paletteOffset + VRAM_LCDC_BANK_H_OFFSET + VRAM_LCDC_BASE, byteCount, 0, 0, 1);
     } else {
-        func_02008e38(arg0, arg1 + 0x98000 + 0x6800000, arg2);
+        func_02008e38(source, paletteOffset + VRAM_LCDC_BANK_H_OFFSET + VRAM_LCDC_BASE, byteCount);
     }
 }
 
