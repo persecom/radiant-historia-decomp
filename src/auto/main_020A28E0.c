@@ -201,15 +201,16 @@ s32 func_020a2dd0(void) {
     return 0;
 }
 
+/* Release the item icon textures, item ranges, and state allocation. */
 void func_020a2e24(void) {
-    u32 *p = &data_02160128;
-    if (*p == 0) {
+    u32 *stateSlot = &data_02160128;
+    if (*stateSlot == 0) {
         return;
     }
     func_020a2eb4();
     func_020a2ee4();
-    if (*p != 0) {
-        func_0210c5dc((void *)*p);
+    if (*stateSlot != 0) {
+        func_0210c5dc((void *)*stateSlot);
     }
     data_02160128 = 0;
 }
