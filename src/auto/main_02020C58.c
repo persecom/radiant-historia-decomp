@@ -69,15 +69,16 @@ void func_020211f0(void *destination, s32 resourceId) {
     func_021160c0(destination, 0, resourceId);
 }
 
+/* Initialize the sound archive heap and save its initial allocation checkpoint. */
 s32 func_02021284(void) {
-    s32 res;
-    func_0210d114(0x40000, data_02145fc8);
+    s32 checkpoint;
+    func_0210d114(SOUND_ARCHIVE_HEAP_BYTES, data_02145fc8);
     data_02155c80 = (void *)func_020211f0;
-    func_0211568c(0, data_02162730[0]);
-    res = func_021154a4(data_02162730[0]);
-    data_02160050 = res;
-    data_02162730[4] = 0;
-    return res;
+    func_0211568c(0, data_02162730[RESOURCE_HEAP_HANDLE_WORD]);
+    checkpoint = func_021154a4(data_02162730[RESOURCE_HEAP_HANDLE_WORD]);
+    data_02160050 = checkpoint;
+    data_02162730[RESOURCE_HEAP_CHECKPOINT_WORD] = 0;
+    return checkpoint;
 }
 
 s32 func_020212ec(void) {
