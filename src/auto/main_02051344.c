@@ -321,13 +321,14 @@ void func_02051ef4(void){
     }
 }
 
-void func_02052240(u8 *arg0) {
-    s32 val = func_020ef4c8();
-    *(s32 *)(arg0 + 0x7c) = 0;
-    *(s32 *)(arg0 + 0x4) = val;
-    *(s32 *)(arg0 + 0x50) = val;
+/* Snap the actor to the sampled ground height and record the current tile's height tier. */
+void func_02052240(u8 *actor) {
+    s32 groundHeight = func_020ef4c8();
+    *(s32 *)(actor + ACTOR_GROUND_HEIGHT_TIER) = 0;
+    *(s32 *)(actor + ACTOR_POSITION_Y) = groundHeight;
+    *(s32 *)(actor + ACTOR_GROUND_HEIGHT) = groundHeight;
     if (data_02160aec != NULL && *(u8 **)(data_02160aec + 0x58be0) != NULL) {
-        *(s32 *)(arg0 + 0x7c) = (*(u8 **)(data_02160aec + 0x58be0))[3];
+        *(s32 *)(actor + ACTOR_GROUND_HEIGHT_TIER) = (*(u8 **)(data_02160aec + 0x58be0))[3];
     }
 }
 
