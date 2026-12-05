@@ -70,17 +70,18 @@ void func_020a9544(void **arg0) {
     }
 }
 
-void func_020a957c(void ***arg0) {
-    if (*arg0 != NULL) {
-        if (**arg0 != NULL) {
-            func_0210c5dc(**arg0);
-            **arg0 = NULL;
+/* Free a message archive and its owned handle, then clear the caller's handle. */
+void func_020a957c(void ***archiveHandle) {
+    if (*archiveHandle != NULL) {
+        if (**archiveHandle != NULL) {
+            func_0210c5dc(**archiveHandle);
+            **archiveHandle = NULL;
         }
-        if (*arg0 != NULL) {
-            func_0210c5dc(*arg0);
-            *arg0 = NULL;
+        if (*archiveHandle != NULL) {
+            func_0210c5dc(*archiveHandle);
+            *archiveHandle = NULL;
         }
-        *arg0 = NULL;
+        *archiveHandle = NULL;
     }
 }
 
