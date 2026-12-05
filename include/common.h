@@ -3935,6 +3935,13 @@ enum BattleActorMarkerLayout {
     BATTLE_ACTOR_SHOW_MARKER = 0x4000, BATTLE_MARKER_TEXTURE = 100,
     BATTLE_MARKER_SIZE = 32, BATTLE_MARKER_HALF_WIDTH = 16
 };
+/* Battle command highlighting controls the main engine's rear-plane fog. */
+enum BattleCommandFogLayout {
+    BATTLE_COMMAND_FOG_FLAGS = 0x14,
+    BATTLE_COMMAND_FOG_ENABLED = 1,
+    BATTLE_COMMAND_FOG_OFFSET = 0x5800
+};
+
 enum BattleActorLayout {
     BATTLE_ACTOR_FLAGS = 0x80,
     BATTLE_ACTOR_UNIT_ID = 0x8c,
