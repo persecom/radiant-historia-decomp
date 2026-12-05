@@ -157,18 +157,19 @@ void func_020c3134(void *turnEntry) {
     }
 }
 
-void func_020c319c(u8 *arg0, u8 *arg1) {
-    u8 *node;
-    u8 i;
-    *(u32 *)(arg0 + 4) = *(u32 *)(arg1 + 4);
-    *(u32 *)(arg0 + 8) = *(u32 *)(arg1 + 8);
-    *(u32 *)(arg0 + 0xc) = *(u32 *)(arg1 + 0xc);
-    node = *(u8 **)(data_02160090 + 0x48);
-    i = 0;
-    while (node != NULL) {
-        i++;
-        node = *(u8 **)(node + 0x24);
-        if (i > 10) {
+/* Copy three words at offsets 4 through 0xc, then visit at most eleven active turns. */
+void func_020c319c(u8 *destination, u8 *source) {
+    u8 *turn;
+    u8 visitedCount;
+    *(u32 *)(destination + 4) = *(u32 *)(source + 4);
+    *(u32 *)(destination + 8) = *(u32 *)(source + 8);
+    *(u32 *)(destination + 0xc) = *(u32 *)(source + 0xc);
+    turn = *(u8 **)(data_02160090 + BATTLE_ORDER_ACTIVE_LIST);
+    visitedCount = 0;
+    while (turn != NULL) {
+        visitedCount++;
+        turn = *(u8 **)(turn + BATTLE_ORDER_NEXT);
+        if (visitedCount > BATTLE_ORDER_PREVIEW_COUNT) {
             return;
         }
     }
