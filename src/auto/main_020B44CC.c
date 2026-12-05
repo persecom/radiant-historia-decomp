@@ -334,14 +334,15 @@ s32 func_020b4c60(u32 eventId, u32 eventVariant, u32 scriptId, void *taskParamet
     return func_020b4b40(scriptPath, taskParameter, scheduleMode) != 0 ? 1 : 0;
 }
 
-void func_020b4cd8(u32 arg0, s32 arg1) {
-    u8 *p = *(u8 **)(data_021626e8 + 0x10);
-    if (arg1 == 1) {
-        *(u32 *)(p + 0x1c) |= arg0;
+/* Set or clear wait flags on the event task attached to the current script interpreter. */
+void func_020b4cd8(u32 waitMask, s32 enabled) {
+    u8 *task = *(u8 **)(data_021626e8 + SCRIPT_INTERPRETER_CONTEXT);
+    if (enabled == 1) {
+        *(u32 *)(task + EVENT_TASK_WAIT_FLAGS) |= waitMask;
         return;
     }
-    if (arg1 == 0) {
-        *(u32 *)(p + 0x1c) &= ~arg0;
+    if (enabled == 0) {
+        *(u32 *)(task + EVENT_TASK_WAIT_FLAGS) &= ~waitMask;
     }
 }
 
