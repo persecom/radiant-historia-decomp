@@ -229,10 +229,11 @@ void func_02137318(void) {
 
 #pragma push
 #pragma intrinsic memset
+/* Release an SJRBF initialization reference and clear the ring pool after the last release. */
 void func_02137330(void) {
     data_02175d3c--;
     if (data_02175d3c == 0) {
-        __clear(data_02175d40, 1728);
+        __clear(data_02175d40, sizeof(data_02175d40));
     }
 }
 #pragma pop
