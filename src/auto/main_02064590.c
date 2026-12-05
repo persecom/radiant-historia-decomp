@@ -187,22 +187,23 @@ void *func_02064be8(void) {
     return ptr;
 }
 
-void func_02064c18(u8 **arg0) {
-    u8 *base = (u8 *)arg0;
-    u8 *node = *(u8 **)(base + 4);
-    while (node != NULL) {
-        if (*(u8 **)(node + 0x2c) != NULL) {
-            func_02022f60((void **)*(u32 *)(node + 0x2c));
-            *(u32 *)(node + 0x2c) = 0;
+/* Destroy every battle trick and its effect list, then free the list owner. */
+void func_02064c18(u8 **trickList) {
+    u8 *listOwner = (u8 *)trickList;
+    u8 *trick = *(u8 **)(listOwner + 4);
+    while (trick != NULL) {
+        if (*(u8 **)(trick + BATTLE_TRICK_EFFECT_LIST) != NULL) {
+            func_02022f60((void **)*(u32 *)(trick + BATTLE_TRICK_EFFECT_LIST));
+            *(u32 *)(trick + BATTLE_TRICK_EFFECT_LIST) = 0;
         }
-        linked_list_remove(base + 4, node);
-        if (node != NULL) {
-            func_0210c5dc(node);
+        linked_list_remove(listOwner + 4, trick);
+        if (trick != NULL) {
+            func_0210c5dc(trick);
         }
-        node = *(u8 **)(base + 4);
+        trick = *(u8 **)(listOwner + 4);
     }
-    if (arg0 != NULL) {
-        func_0210c5dc(arg0);
+    if (trickList != NULL) {
+        func_0210c5dc(trickList);
     }
 }
 
