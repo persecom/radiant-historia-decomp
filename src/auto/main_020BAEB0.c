@@ -110,8 +110,9 @@ void func_020bafe8(void) {
 }
 
 void func_020bb008(void) {
-    func_020c4e00(*(void **)(*(u8 **)((u8 *)&data_021601f0 + 4) + 0x3c), 10);
-    func_020c4fa4(*(void **)(*(u8 **)((u8 *)&data_021601f0 + 4) + 0x40));
+    /* Draw the menu's sub-screen animated panel strips and frame. */
+    func_020c4e00(*(void **)(*(u8 **)((u8 *)&data_021601f0 + 4) + MENU_SCREEN_FRAME), 10);
+    func_020c4fa4(*(void **)(*(u8 **)((u8 *)&data_021601f0 + 4) + MENU_SCREEN_STATE));
 }
 
 extern void *data_02155c3c;
