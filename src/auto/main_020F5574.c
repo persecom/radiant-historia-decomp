@@ -1,6 +1,7 @@
 /* 17 functions from 0x020F5574 to 0x020F6458 (main), found by ds-decomp. */
 #include "common.h"
 #include "field_save_snapshot.h"
+#include "field_sound.h"
 extern const char data_02152020[], data_02152024[], data_02152028[], data_0215202c[];
 extern const char data_02152030[],data_02152034[],data_02152038[],data_0215203c[];
 extern const char *func_0210cd20(s32,s32);
@@ -107,11 +108,12 @@ s32 func_020f5730(s32 arg0) {
     return (data_02160200[(u32)arg0 >> 5] & (1 << (arg0 % 32))) != 0;
 }
 
+/* Allocate field sound state, initialize its handle, and clear its control byte. */
 void func_020f5760(void) {
-    void **p = data_02160c74;
-    *p = func_0210c594(0x30, data_02155c3c);
-    func_02113c0c(*p);
-    *(u8 *)((u8 *)*p + 0x24) = 0;
+    void **soundStateSlot = data_02160c74;
+    *soundStateSlot = func_0210c594(FIELD_SOUND_STATE_BYTES, data_02155c3c);
+    func_02113c0c(*soundStateSlot);
+    *(u8 *)((u8 *)*soundStateSlot + FIELD_SOUND_UNK_24) = 0;
 }
 
 /* Stop the field sound, reset its playback state, and free its handle storage. */
