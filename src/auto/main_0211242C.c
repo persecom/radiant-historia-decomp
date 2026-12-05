@@ -149,10 +149,11 @@ s32 func_02112690(u8 *row) {
     return 0;
 }
 
-void func_021126fc(u8 *arg0, u32 arg1) {
-    u8 *obj = func_020c9b24(*(void **)(arg0 + 0x30), 4, 2);
-    *(u32 *)(obj + 0x4c) = arg1;
-    obj[0x50] = 1;
+void func_021126fc(u8 *row, u32 value) {
+    /* Set the value row's numeric widget and request its refresh. */
+    u8 *valueWidget = func_020c9b24(*(void **)(row + UI_SCREEN_CHILDREN), 4, 2);
+    *(u32 *)(valueWidget + 0x4c) = value;
+    valueWidget[0x50] = 1;
 }
 
 void *func_02112f88(u16);
