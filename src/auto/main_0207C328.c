@@ -123,12 +123,16 @@ u32 func_0207c578(void) {
 }
 
 void func_0207c5d8(void) {
-u8 *node=*(u8 **)((u8 *)data_021600f0+8);
-u8 *result=func_02047820(*(u16 *)(node+0x14));
-if(result==NULL){*node=0;return;}
-if(*node==0)return;
-if(*(u16 *)(node+2)==0){*(u16 *)(node+2)=0x18;func_0206e8f0(0x11,result,2);}
-(*(u16 *)(node+2))--;
+    /* Emit a visual pulse every 24 frames while the field explosive is active. */
+    u8 *explosiveState = *(u8 **)((u8 *)data_021600f0 + 8);
+    u8 *explosiveActor = func_02047820(*(u16 *)(explosiveState + 0x14));
+    if (explosiveActor == NULL) { *explosiveState = 0; return; }
+    if (*explosiveState == 0) return;
+    if (*(u16 *)(explosiveState + 2) == 0) {
+        *(u16 *)(explosiveState + 2) = 0x18;
+        func_0206e8f0(0x11, explosiveActor, EFFECT_ATTACH_POSITION_COPY);
+    }
+    (*(u16 *)(explosiveState + 2))--;
 }
 
 /* Detonate the active field explosive, remove it, and reset the player's movement origin. */
