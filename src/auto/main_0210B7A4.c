@@ -104,11 +104,12 @@ void func_0210b848(s32 arg0) {
     func_02116844(data_02162618, arg0);
 }
 
-void func_0210b860(void **arg0) {
-    linked_list_remove(data_02162618, arg0);
-    func_0210b4cc(*arg0);
-    if (arg0 != NULL) {
-        func_0210c5dc(arg0);
+/* Unlink a model entry, destroy its instance, and free the entry itself. */
+void func_0210b860(void **modelEntry) {
+    linked_list_remove(data_02162618, modelEntry);
+    func_0210b4cc(*modelEntry);
+    if (modelEntry != NULL) {
+        func_0210c5dc(modelEntry);
     }
 }
 
