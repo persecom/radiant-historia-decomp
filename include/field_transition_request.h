@@ -14,6 +14,7 @@ enum FieldTransitionRequestLayout {
 /* Special requests select an opening variant and may defer its setup. */
 enum FieldOpeningRequestFlags {
     FIELD_REQUEST_OPENING_FLAGS = 5,
+    FIELD_REQUEST_EXIT_FLAGS = 9,
     FIELD_REQUEST_OPENING_VARIANT_1 = 0x10,
     FIELD_REQUEST_OPENING_VARIANT_2 = 0x20,
     FIELD_REQUEST_DEFER_OPENING = 0x40,
