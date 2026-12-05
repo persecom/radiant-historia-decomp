@@ -89,23 +89,24 @@ void func_02129c50(u8 *arg0, s32 arg1, s32 arg2) {
 }
 
 #pragma opt_propagation off
-void func_02129c6c(u8 *arg0) {
-    u8 z = 0;
-    u32 i;
-    u8 *p;
-    *(u32 *)(arg0 + 0xc4) = 0;
-    *(s16 *)(arg0 + 0xd8) = 0;
-    *(s16 *)(arg0 + 0xda) = -0x80;
-    *(s16 *)(arg0 + 0xdc) = -0x80;
-    p = arg0 + 0xc8;
-    i = 4;
+/* Clear optional AINF metadata and restore the unset channel values. */
+void func_02129c6c(u8 *decoder) {
+    u8 zero = 0;
+    u32 groupsRemaining;
+    u8 *infoBytes;
+    *(u32 *)(decoder + ADXB_INFO_VALUE) = 0;
+    *(s16 *)(decoder + ADXB_INFO_FIELD_18) = 0;
+    *(s16 *)(decoder + ADXB_INFO_FIELD_1C) = ADXB_INFO_UNSET;
+    *(s16 *)(decoder + ADXB_INFO_FIELD_1E) = ADXB_INFO_UNSET;
+    infoBytes = decoder + ADXB_INFO_BYTES;
+    groupsRemaining = 4;
     do {
-        p[0] = z;
-        p[1] = z;
-        p[2] = z;
-        p[3] = z;
-        p += 4;
-    } while (--i != 0);
+        infoBytes[0] = zero;
+        infoBytes[1] = zero;
+        infoBytes[2] = zero;
+        infoBytes[3] = zero;
+        infoBytes += 4;
+    } while (--groupsRemaining != 0);
 }
 #pragma opt_propagation on
 void *func_0212965c(void);
