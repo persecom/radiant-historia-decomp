@@ -281,12 +281,13 @@ void func_020899e8(s32 entryIndex) {
 }
 #pragma opt_common_subs reset
 void func_02089a98(void) {
-    u8 **pp = &data_0216010c;
-    s32 i;
-    func_020a994c(*pp + 0x2f4);
-    func_020a994c(*pp + 0x344);
-    for (i = 0; i < 7; i++) {
-        func_020a994c(*pp + 0x74 + i * 0x50);
+    /* Reset the two main-menu text objects and the seven character text objects. */
+    u8 **menuWork = &data_0216010c;
+    s32 characterIndex;
+    func_020a994c(*menuWork + MAIN_MENU_TEXT_FIRST);
+    func_020a994c(*menuWork + MAIN_MENU_TEXT_SECOND);
+    for (characterIndex = 0; characterIndex < 7; characterIndex++) {
+        func_020a994c(*menuWork + 0x74 + characterIndex * 0x50);
     }
 }
 
