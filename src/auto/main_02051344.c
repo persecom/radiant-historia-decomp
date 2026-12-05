@@ -1,6 +1,7 @@
 /* 6 functions from 0x02051344 to 0x02052328 (main), found by ds-decomp. */
 #include "common.h"
 #include "billboard_render.h"
+#include "actor_motion.h"
 
 extern u8 *data_02160aec;
 extern s16 gSinCosTable[];
@@ -344,21 +345,22 @@ void func_02052284(void *arg0, s32 arg1) {
     }
 }
 
-void func_020522d4(u8 *arg0, s32 arg1, s32 arg2) {
-    if (arg1 != 0) {
-        if (arg2 != 0) {
-            if (arg0[0x9e] == 0) {
-                *(s32 *)(arg0 + 0x78) = 6;
+void func_020522d4(u8 *actor, s32 moving, s32 running) {
+    /* Select idle, walk or run animation and set the default movement speed when allowed. */
+    if (moving != 0) {
+        if (running != 0) {
+            if (actor[ACTOR_SAVED_MOVE_SPEED] == 0) {
+                *(s32 *)(actor + ACTOR_MOVE_SPEED) = ACTOR_FIELD_RUN_SPEED;
             }
-            func_02052284(arg0, 2);
+            func_02052284(actor, ACTOR_FIELD_RUN_MODE);
         } else {
-            if (arg0[0x9e] == 0) {
-                *(s32 *)(arg0 + 0x78) = 3;
+            if (actor[ACTOR_SAVED_MOVE_SPEED] == 0) {
+                *(s32 *)(actor + ACTOR_MOVE_SPEED) = ACTOR_FIELD_WALK_SPEED;
             }
-            func_02052284(arg0, 1);
+            func_02052284(actor, ACTOR_FIELD_WALK_MODE);
         }
     } else {
-        func_02052284(arg0, 0);
+        func_02052284(actor, ACTOR_FIELD_IDLE_MODE);
     }
 }
 
