@@ -382,15 +382,16 @@ void func_02031fcc(s32 entryAddress, s32 removalMode) {
     --*(u16 *)data_02160090;
 }
 
-void func_0203218c(u8 *arg0) {
-    void *node;
-    if (arg0 == NULL) {
+void func_0203218c(u8 *actionEntry) {
+    /* Unlink and free every target owned by this battle action. */
+    void *target;
+    if (actionEntry == NULL) {
         return;
     }
-    while ((node = *(void **)(arg0 + 0x28)) != NULL) {
-        linked_list_remove(arg0 + 0x28, node);
-        if (node != NULL) {
-            func_0210c5dc(node);
+    while ((target = *(void **)(actionEntry + BATTLE_ACTION_TARGET_LIST)) != NULL) {
+        linked_list_remove(actionEntry + BATTLE_ACTION_TARGET_LIST, target);
+        if (target != NULL) {
+            func_0210c5dc(target);
         }
     }
 }
