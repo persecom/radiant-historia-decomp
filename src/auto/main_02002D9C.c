@@ -479,12 +479,13 @@ void func_02003714(void *src, u32 offset, u32 size) {
     }
 }
 
-void func_02003770(void *src, u32 offset, u32 size) {
-    s32 dma = data_02145ba4;
-    if (dma != -1 && size > 0x30) {
-        func_020085ec(dma, src, 0x07000000 + offset, size, 1);
+void func_02003770(void *source, u32 oamOffset, u32 byteCount) {
+    /* Upload main-engine OAM, using DMA for transfers larger than the CPU-copy threshold. */
+    s32 dmaChannel = data_02145ba4;
+    if (dmaChannel != VRAM_UPLOAD_DMA_DISABLED && byteCount > VRAM_UPLOAD_DMA_THRESHOLD) {
+        func_020085ec(dmaChannel, source, GX_OAM_MAIN + oamOffset, byteCount, 1);
     } else {
-        func_02008e38(src, 0x07000000 + offset, size);
+        func_02008e38(source, GX_OAM_MAIN + oamOffset, byteCount);
     }
 }
 
