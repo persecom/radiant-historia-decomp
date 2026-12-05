@@ -224,13 +224,14 @@ s32 func_02009f34(void) {
     return soundAvailable != 0;
 }
 
+/* Clear all sound FIFO callback slots and reset their generation counters. */
 void func_02009f74(void) {
-    s32 i;
-    for (i = 0; i < 8; i++) {
-        u8 *p = data_0215ec80 + i * 12;
-        *(u32 *)p = 0;
-        *(u32 *)(p + 4) = 0;
-        *(u8 *)(p + 8) = 0;
+    s32 slotIndex;
+    for (slotIndex = 0; slotIndex < 8; slotIndex++) {
+        u8 *slot = data_0215ec80 + slotIndex * SOUND_FIFO_CALLBACK_SLOT_BYTES;
+        ((SoundFifoCallbackSlot *)slot)->callback = 0;
+        ((SoundFifoCallbackSlot *)slot)->argument = 0;
+        ((SoundFifoCallbackSlot *)slot)->generation = 0;
     }
 }
 
