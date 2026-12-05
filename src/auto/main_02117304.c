@@ -218,8 +218,8 @@ void func_02117664(u8 *arg0) {
 s32 func_02117674(void *resourceFile, void **cellBankOut) {
     u8 *block = func_02117904(resourceFile, NITRO_CELL_BANK_BLOCK_SIGNATURE);
     if (block != NULL) {
-        func_021176d8(block + 8);
-        *cellBankOut = block + 8;
+        func_021176d8(block + NITRO_RESOURCE_BLOCK_HEADER_BYTES);
+        *cellBankOut = block + NITRO_RESOURCE_BLOCK_HEADER_BYTES;
         return 1;
     }
     *cellBankOut = NULL;
