@@ -432,19 +432,20 @@ void func_02112f14(void) {
     }
 }
 
-void *func_02112f88(u16 arg0) {
-    s32 i;
-    u8 *node;
+void *func_02112f88(u16 recordId) {
+    /* Find the first catalog record with this ID across all five categories. */
+    s32 category;
+    u8 *record;
     if (data_0216bf88 == 0) {
         return NULL;
     }
-    for (i = 0; i < 5; i++) {
-        node = *(u8 **)((u8 *)data_0216bf88 + i * 0xc);
-        while (node != NULL) {
-            if (*(u16 *)node == arg0) {
-                return node;
+    for (category = 0; category < UI_CATALOG_CATEGORY_COUNT; category++) {
+        record = *(u8 **)((u8 *)data_0216bf88 + category * UI_CATALOG_LIST_SIZE);
+        while (record != NULL) {
+            if (*(u16 *)record == recordId) {
+                return record;
             }
-            node = *(u8 **)(node + 0x28);
+            record = *(u8 **)(record + UI_CATALOG_RECORD_NEXT);
         }
     }
     return NULL;
