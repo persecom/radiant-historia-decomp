@@ -86,9 +86,10 @@ void func_02136e94(u8 *buffer, s32 mode, s32 requestedBytes, u32 *chunk) {
     }
 }
 
-void func_02136f60(u32 arg0, u32 arg1, u32 arg2) {
+/* Validate a completed memory-stream chunk through the stream's locking hooks. */
+void func_02136f60(u32 bufferAddress, u32 mode, u32 chunkAddress) {
     func_021369a8();
-    func_02136f8c(arg0, arg1, arg2);
+    func_02136f8c(bufferAddress, mode, chunkAddress);
     func_021369b4();
 }
 
