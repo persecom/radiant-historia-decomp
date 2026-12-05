@@ -10,6 +10,10 @@ typedef struct CardEventListener {
     CardEventCallback callback;
 } CardEventListener;
 enum { CARD_EVENT_HEAD_WORDS_BEFORE_TRANSFER_BUFFER = 8 };
+/* Shared command buffer sent through the card PXI channel. */
+enum CardIpcConstants {
+    CARD_IPC_COMMAND_BYTES = 0x60, CARD_IPC_FIFO_TAG = 0xb
+};
 /* Direct card DMA needs cache-line aligned RAM and whole 512-byte ROM pages. */
 enum CardDmaReadLimits {
     CARD_DMA_MAX_CHANNEL = 3,
