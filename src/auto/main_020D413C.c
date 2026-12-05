@@ -589,9 +589,10 @@ void func_020d4e54(u8 *actor, void *counterTarget, void *amount) {
     func_021167f0(work + BATTLE_WORK_OWNED_NODES, counter);
 }
 
-void func_020d4e90(u8 *arg0, void *arg1) {
-    linked_list_remove(*(u8 **)(arg0 + 0x128) + 0x58, arg1);
-    if (arg1 != NULL) {
-        func_0210c5dc(arg1);
+void func_020d4e90(u8 *actor, void *ownedNode) {
+    /* Unlink and free a node owned by the actor's battle work. */
+    linked_list_remove(*(u8 **)(actor + BATTLE_ACTOR_WORK_POINTER) + BATTLE_WORK_OWNED_NODES, ownedNode);
+    if (ownedNode != NULL) {
+        func_0210c5dc(ownedNode);
     }
 }
