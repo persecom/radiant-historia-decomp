@@ -73,21 +73,22 @@ void func_0213999c(u8 *sound, u8 *slot) {
     }
 }
 
-s32 func_02139a34(u8 *arg0) {
-    s32 i;
-    s32 ret = 0;
-    if (*(s32 *)(arg0 + 0x6c) == 1) {
-        return ret;
+/* Report completion only after playback stops and every slot's volume fade becomes idle. */
+s32 func_02139a34(u8 *sound) {
+    s32 slotIndex;
+    s32 complete = 0;
+    if (*(s32 *)(sound + ACS_SOUND_PLAYING) == 1) {
+        return complete;
     }
-    for (i = 0; i < *(s32 *)(arg0 + 0xa8); i++) {
-        if (func_02126c88(*(void **)(arg0 + 0x20 + i * 0xc)) != 0) {
+    for (slotIndex = 0; slotIndex < *(s32 *)(sound + ACS_SOUND_SLOT_COUNT); slotIndex++) {
+        if (func_02126c88(*(void **)(sound + ACS_SOUND_SLOTS + ACS_SOUND_SLOT_FADER + slotIndex * ACS_SOUND_SLOT_BYTES)) != 0) {
             break;
         }
     }
-    if (i == *(s32 *)(arg0 + 0xa8)) {
-        ret = 1;
+    if (slotIndex == *(s32 *)(sound + ACS_SOUND_SLOT_COUNT)) {
+        complete = 1;
     }
-    return ret;
+    return complete;
 }
 
 void func_02139a9c(void *arg0, void *arg1) {
