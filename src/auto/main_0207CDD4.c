@@ -198,13 +198,14 @@ void func_0207d3d8(void) {
     }
     *(void **)(data_0216010c + NAME_ENTRY_ARCHIVE_HANDLE) = func_020a94b8(&data_021484dc);
 }
+/* Release name-entry storage and portraits, then reset shared menu resources. */
 void func_0207d464(void) {
     func_02080d30();
-    if (*(void **)(data_0216010c + 0x44)) {
-        func_0210c5dc(*(void **)(data_0216010c + 0x44));
-        *(void **)(data_0216010c + 0x44) = NULL;
+    if (*(void **)(data_0216010c + NAME_ENTRY_WORK_BUFFER)) {
+        func_0210c5dc(*(void **)(data_0216010c + NAME_ENTRY_WORK_BUFFER));
+        *(void **)(data_0216010c + NAME_ENTRY_WORK_BUFFER) = NULL;
     }
-    *(void **)(data_0216010c + 0x44) = NULL;
+    *(void **)(data_0216010c + NAME_ENTRY_WORK_BUFFER) = NULL;
     *(u8 *)(data_0216010c + 0x3f) = 0;
     func_02089a98();
 }
