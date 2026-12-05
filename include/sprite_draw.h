@@ -82,5 +82,11 @@ enum CellRendererInitLayout {
     CELL_RENDERER_BEFORE_OAM_HOOK = 0x20,
     CELL_RENDERER_AFTER_OAM_HOOK = 0x24
 };
+/* Defaults and flag bits in the sprite's embedded draw-parameter block. */
+enum SpriteDrawDefaults {
+    SPRITE_DRAW_DEFAULT_POSITION = 0x20000,
+    SPRITE_DRAW_FLAG_0 = 1, SPRITE_DRAW_FLIP = 2,
+    SPRITE_DRAW_VISIBLE = 4, SPRITE_DRAW_OPAQUE_ALPHA = 31
+};
 #endif
 
