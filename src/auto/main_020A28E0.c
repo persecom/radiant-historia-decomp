@@ -217,6 +217,7 @@ void func_020a2e24(void) {
 }
 
 s32 func_020a2e64(void) {
+    /* Load item icon textures and ID ranges, returning nonzero on failure. */
     if (func_020a2f34() == 0) {
         if (func_020a2fe4() == 0) {
             return 0;
