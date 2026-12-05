@@ -461,17 +461,18 @@ void func_02133864(void *arg0) {
     func_02013878(arg0, 0, 0x38);
 }
 
-void func_02133878(u8 *arg0) {
-    u32 val;
-    *(u32 *)(arg0 + 4) = 0x800;
-    val = func_02133814(arg0 + 0x1c);
-    *(u32 *)(arg0 + 8) = val;
-    *(u32 *)(arg0 + 0xc) = (val + (*(u32 *)(arg0 + 4) - 1)) / *(u32 *)(arg0 + 4);
-    *(u32 *)(arg0 + 0x10) = 0;
-    *(u32 *)(arg0 + 0x18) = 0;
-    *(u32 *)(arg0 + 0x14) = 0;
-    *(s8 *)(arg0 + 1) = 0;
-    *(s8 *)(arg0 + 0) = 1;
+/* Initialize a CRI file's sector count from its encoded size and reset its read state. */
+void func_02133878(u8 *file) {
+    u32 fileSize;
+    *(u32 *)(file + MF_CI_BLOCK_SIZE) = MF_CI_SECTOR_BYTES;
+    fileSize = func_02133814(file + MF_CI_FILENAME);
+    *(u32 *)(file + MF_CI_FILE_SIZE) = fileSize;
+    *(u32 *)(file + MF_CI_BLOCK_COUNT) = (fileSize + (*(u32 *)(file + MF_CI_BLOCK_SIZE) - 1)) / *(u32 *)(file + MF_CI_BLOCK_SIZE);
+    *(u32 *)(file + MF_CI_POSITION) = 0;
+    *(u32 *)(file + MF_CI_FIELD_18) = 0;
+    *(u32 *)(file + MF_CI_FIELD_14) = 0;
+    *(s8 *)(file + MF_CI_STATE) = 0;
+    *(s8 *)(file + MF_CI_ACTIVE) = 1;
 }
 
 /* Open a read-only CRI file handle from the fixed pool and initialize its sector state. */
