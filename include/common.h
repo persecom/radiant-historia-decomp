@@ -100,6 +100,9 @@ enum ScriptRunnerRemovalLayout {
 
 /* Nitro render-object animation categories and their chain/target-mask slots. */
 enum NitroRenderAnimationLayout {
+    NITRO_RENDER_OBJECT_SIZE = 0x54, NITRO_RENDER_MODEL = 4,
+    NITRO_RENDER_MATERIAL_BLEND = 0xc, NITRO_RENDER_JOINT_BLEND = 0x14,
+    NITRO_RENDER_VISIBILITY_BLEND = 0x1c,
     NITRO_ANIMATION_RESOURCE = 8,
     NITRO_ANIMATION_MATERIAL = 'M', NITRO_ANIMATION_JOINT = 'J',
     NITRO_ANIMATION_VISIBILITY = 'V',
