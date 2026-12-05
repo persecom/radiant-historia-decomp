@@ -422,9 +422,10 @@ extern void func_020f37d0(void);
 extern void func_0210db70(void *);
 extern void *func_0210853c(void);
 extern void func_0210aa14(void *);
-void func_020f25b0(u32 arg0) {
+/* Register the actor sprite draw-and-animation callback with its task argument. */
+void func_020f25b0(u32 taskArgument) {
     data_02160c14[3] = (u32)func_020f37d0;
-    data_02160c14[4] = arg0;
+    data_02160c14[4] = taskArgument;
     func_0210db70(data_02160c20);
 }
 
