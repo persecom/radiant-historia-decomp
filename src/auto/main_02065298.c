@@ -1,5 +1,6 @@
 /* 12 functions from 0x02065298 to 0x02065E78 (main), found by ds-decomp. */
 #include "common.h"
+#include "battle_trick_special.h"
 extern char data_02146670[];
 extern s32 func_020230c8(void *, s32);
 extern void func_021167f0(void *, void *);
@@ -286,10 +287,11 @@ void func_02065b80(void) {
     }
 }
 
+/* Create the shared special-trick collection and load its ownerless record 99. */
 void func_02065bbc(void) {
-    data_021600c8[1] = func_0210c594(4, data_02155c3c);
-    *data_021600c8[1] = func_02064be8();
-    func_02064ce4(*data_021600c8[1], 0x63, 0x63, -1);
+    data_021600c8[BATTLE_SPECIAL_TRICK_COLLECTION_SLOT] = func_0210c594(sizeof(void *), data_02155c3c);
+    *data_021600c8[BATTLE_SPECIAL_TRICK_COLLECTION_SLOT] = func_02064be8();
+    func_02064ce4(*data_021600c8[BATTLE_SPECIAL_TRICK_COLLECTION_SLOT], BATTLE_SPECIAL_TRICK_RECORD_KIND, BATTLE_SPECIAL_TRICK_INDEX, BATTLE_SPECIAL_TRICK_NO_OWNER);
 }
 
 void func_02065c08(void) {
