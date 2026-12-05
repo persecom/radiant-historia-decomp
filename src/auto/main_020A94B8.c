@@ -260,15 +260,16 @@ void func_020a98f4(u8 *printer) {
     (*(void (**)(void *))(drawable + 8))(drawable);
 }
 
-void func_020a994c(u8 *arg0) {
-    u8 *p = *(u8 **)(arg0 + 0x18);
-    if (p != NULL) {
-        u8 *obj = *(u8 **)(p + 4);
-        (*(void (**)(void *))(obj + 4))(obj);
-        obj = *(u8 **)(*(u8 **)(arg0 + 0x18) + 4);
-        (*(void (**)(void *))(obj + 8))(obj);
+void func_020a994c(u8 *printer) {
+    /* Clear and refresh the drawable when present, then stop the text printer. */
+    u8 *textState = *(u8 **)(printer + TEXT_TASK_TEXT_STATE);
+    if (textState != NULL) {
+        u8 *drawable = *(u8 **)(textState + TEXT_STATE_DRAWABLE);
+        (*(void (**)(void *))(drawable + 4))(drawable);
+        drawable = *(u8 **)(*(u8 **)(printer + TEXT_TASK_TEXT_STATE) + TEXT_STATE_DRAWABLE);
+        (*(void (**)(void *))(drawable + 8))(drawable);
     }
-    *(u32 *)(arg0 + 0x14) = 0;
+    *(u32 *)(printer + TEXT_TASK_ACTIVE) = 0;
 }
 
 /* Advance the active text printer, updating its cursor and completion state. */
