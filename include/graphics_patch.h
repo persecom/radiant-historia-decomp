@@ -49,4 +49,16 @@ enum BorrowedResourceLayout {
     BORROWED_RESOURCE_CACHE_X = 0xd, BORROWED_RESOURCE_CACHE_Y = 0xe,
     BORROWED_RESOURCE_LIST_BYTES = 12, BORROWED_RESOURCE_CACHE_VALUE_WORD = 2
 };
+/* Sprite instance wrapper; fields without established semantics retain offset names. */
+typedef struct SpriteInstance {
+    void *drawObject;
+    u32 unk_04;
+    u32 unk_08;
+    u16 unk_0c;
+    u16 unk_0e;
+    u32 unk_10;
+    u32 unk_14;
+    u16 unk_18;
+    u16 unk_1a;
+} SpriteInstance;
 #endif
