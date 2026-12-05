@@ -1,6 +1,7 @@
 /* 53 functions from 0x02137E58 to 0x02138E00 (main), found by ds-decomp. */
 #include "common.h"
 #include "svm_callbacks.h"
+#include "acs_sound.h"
 typedef struct { s32 v[10]; } InitParams;
 typedef struct { s32 a,b,c; } InitConfig;
 static inline void InitConfigZero(InitConfig *p) {p->b=0;p->a=0;p->c=0;}
@@ -415,17 +416,18 @@ s32 func_02138658(s32 *flag) {
     return acquired;
 }
 
-void *func_021386a8(void *arg0, u32 arg1) {
-    if (arg0 == NULL) {
+/* Validate the caller's ACSSND work buffer, initialize it, and return the sound state. */
+void *func_021386a8(void *workBuffer, u32 workBytes) {
+    if (workBuffer == NULL) {
         func_02126c20(data_0215c7d8);
         return NULL;
     }
-    if (arg1 < 0xe4) {
+    if (workBytes < ACSSND_WORK_BYTES) {
         func_02126c20(data_0215c80c);
         return NULL;
     }
-    func_021390fc(arg0);
-    return arg0;
+    func_021390fc(workBuffer);
+    return workBuffer;
 }
 
 void func_021386f0(void *arg0) {
