@@ -389,16 +389,17 @@ extern u8 data_02162624[];
 extern u8 data_02162648[];
 extern u8 *func_02120fe4(s32, s32);
 extern u8 *func_02120b8c(void *, u8 *, u32);
-void func_0210b750(u32 arg0) {
-    u32 f;
-    func_021167ac(data_02162624 - 0xc, 4);
-    f = data_02155c18[0];
-    if (f == 0) {
-        f = (u32)func_0210af80;
-        data_02155c18[0] = f;
+void func_0210b750(u32 priority) {
+    /* Initialize the model draw list and register its draw task at the requested priority. */
+    u32 drawCallback;
+    func_021167ac(data_02162624 - MODEL_DRAW_LIST_HEADER_BYTES, MODEL_DRAW_INSTANCE_LINK);
+    drawCallback = data_02155c18[0];
+    if (drawCallback == 0) {
+        drawCallback = (u32)func_0210af80;
+        data_02155c18[0] = drawCallback;
     }
-    *(u32 *)(data_02162618 + 0xc) = f;
-    *(u32 *)(data_02162618 + 0x10) = arg0;
+    *(u32 *)(data_02162618 + MODEL_DRAW_TASK_CALLBACK) = drawCallback;
+    *(u32 *)(data_02162618 + MODEL_DRAW_TASK_PRIORITY) = priority;
     func_0210dae0(data_02162624);
 }
 
