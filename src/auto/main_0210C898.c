@@ -409,9 +409,10 @@ void func_0210cfcc(s32 lcdDisabled) {
 }
 
 void func_0210d014(void) {
-    u32 *p = (u32 *)data_021626f0[0];
-    if (*p != 0) {
-        ((void (*)(void))*(void **)(p + 1))();
+    /* Dispatch the lid callback while monitoring is enabled. */
+    u32 *monitorState = (u32 *)data_021626f0[LID_MONITOR_STATE];
+    if (*monitorState != 0) {
+        ((void (*)(void))*(void **)(monitorState + 1))();
     }
 }
 
