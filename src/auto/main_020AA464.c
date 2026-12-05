@@ -131,13 +131,14 @@ void *func_020aa61c(void) {
 
 extern void func_020aa710(void *);
 void func_020aa65c(void) {
-    void *node;
+    /* Remove and free every registered reference node, then release the list. */
+    void *referenceNode;
     if (data_021601dc == NULL) {
         return;
     }
-    while ((node = *(void **)data_021601dc) != NULL) {
-        linked_list_remove(data_021601dc, node);
-        func_020aa710(node);
+    while ((referenceNode = *(void **)data_021601dc) != NULL) {
+        linked_list_remove(data_021601dc, referenceNode);
+        func_020aa710(referenceNode);
     }
     if (data_021601dc == NULL) {
         return;
