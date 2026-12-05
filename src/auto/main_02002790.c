@@ -115,16 +115,17 @@ void func_020029a0(s32 cameraPosition, s32 cameraUp, s32 target, void *loadView,
     func_02002bd8(viewMatrix);
 }
 
-void func_020029ec(u32 arg0, u32 arg1) {
-    *(volatile u32 *)0x04000468 = arg1;
-    *(volatile u32 *)0x04000468 = arg0;
-    *(volatile u32 *)0x04000468 = 0;
-    *(volatile u32 *)0x04000468 = -arg0;
-    *(volatile u32 *)0x04000468 = arg1;
-    *(volatile u32 *)0x04000468 = 0;
-    *(volatile u32 *)0x04000468 = 0;
-    *(volatile u32 *)0x04000468 = 0;
-    *(volatile u32 *)0x04000468 = 0x1000;
+/* Multiply the current geometry matrix by a Z rotation using 20.12 sine and cosine. */
+void func_020029ec(u32 sine, u32 cosine) {
+    *(volatile u32 *)GX_FRAME_MATRIX_MULT_3X3 = cosine;
+    *(volatile u32 *)GX_FRAME_MATRIX_MULT_3X3 = sine;
+    *(volatile u32 *)GX_FRAME_MATRIX_MULT_3X3 = 0;
+    *(volatile u32 *)GX_FRAME_MATRIX_MULT_3X3 = -sine;
+    *(volatile u32 *)GX_FRAME_MATRIX_MULT_3X3 = cosine;
+    *(volatile u32 *)GX_FRAME_MATRIX_MULT_3X3 = 0;
+    *(volatile u32 *)GX_FRAME_MATRIX_MULT_3X3 = 0;
+    *(volatile u32 *)GX_FRAME_MATRIX_MULT_3X3 = 0;
+    *(volatile u32 *)GX_FRAME_MATRIX_MULT_3X3 = GX_MATRIX_FIXED_ONE;
 }
 
 void func_02002a28(const u32 *matrix) {
