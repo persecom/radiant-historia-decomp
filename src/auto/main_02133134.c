@@ -636,17 +636,18 @@ s32 func_02133c1c(u8 *arg0) {
     return 0;
 }
 
-void func_02133c48(u8 *arg0, u32 arg1) {
-    u32 bytePos;
-    if (arg0 == NULL) {
+/* Change the memory-file block size and recalculate its position and read counts. */
+void func_02133c48(u8 *stream, u32 blockSize) {
+    u32 bytePosition;
+    if (stream == NULL) {
         func_021336c0(0, data_0215bb84);
         return;
     }
-    bytePos = *(u32 *)(arg0 + 0x10) * *(u32 *)(arg0 + 4);
-    *(u32 *)(arg0 + 4) = arg1;
-    *(u32 *)(arg0 + 0xc) = (*(u32 *)(arg0 + 8) + (arg1 - 1)) / arg1;
-    *(u32 *)(arg0 + 0x10) = bytePos / *(u32 *)(arg0 + 4);
-    *(u32 *)(arg0 + 0x14) = *(u32 *)(arg0 + 0x18) * arg1;
+    bytePosition = *(u32 *)(stream + MEMORY_STREAM_POSITION) * *(u32 *)(stream + MEMORY_STREAM_BLOCK_SIZE);
+    *(u32 *)(stream + MEMORY_STREAM_BLOCK_SIZE) = blockSize;
+    *(u32 *)(stream + MEMORY_STREAM_BLOCK_COUNT) = (*(u32 *)(stream + HEX_FILE_BYTE_SIZE) + (blockSize - 1)) / blockSize;
+    *(u32 *)(stream + MEMORY_STREAM_POSITION) = bytePosition / *(u32 *)(stream + MEMORY_STREAM_BLOCK_SIZE);
+    *(u32 *)(stream + MEMORY_STREAM_BYTES_READ) = *(u32 *)(stream + MEMORY_STREAM_REQUEST_BLOCKS) * blockSize;
 }
 
 s32 func_02133cac(u8 *arg0) {
