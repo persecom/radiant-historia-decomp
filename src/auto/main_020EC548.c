@@ -152,15 +152,16 @@ done:;
 }
 #pragma optimization_level 4
 
-void func_020ec88c(u8 *arg0, s32 arg1, s32 arg2) {
-    if (*(s32 *)(arg0 + 0x40) == arg1) {
+void func_020ec88c(u8 *modelEntry, s32 stateIndex, s32 stateArgument) {
+    /* Change the model's animation state and cache it only when the change succeeds. */
+    if (*(s32 *)(modelEntry + EVENT_MODEL_CURRENT_STATE) == stateIndex) {
         return;
     }
-    if (arg2 == 0) {
-        arg2 = 1;
+    if (stateArgument == 0) {
+        stateArgument = 1;
     }
-    if (arg2 != 0 && func_020ebd5c(*(void **)arg0, arg1, arg2) != 0) {
-        *(s32 *)(arg0 + 0x40) = arg1;
+    if (stateArgument != 0 && func_020ebd5c(*(void **)modelEntry, stateIndex, stateArgument) != 0) {
+        *(s32 *)(modelEntry + EVENT_MODEL_CURRENT_STATE) = stateIndex;
     }
 }
 
