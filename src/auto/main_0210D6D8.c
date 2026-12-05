@@ -545,9 +545,10 @@ void func_0210e290(s32 enabled) {
     func_020037d4(*(void **)(data_0216280c + FRAME_CAPTURE_OAM_BUFFER), 0, CAPTURE_OAM_BYTES);
 }
 
+/* Wait for VBlank unless the main screen is fully brightened or darkened. */
 void func_0210e3dc(void) {
-    s32 v = *(s32 *)(data_0216280c + 8);
-    if (v <= -0x10 || v >= 0x10) {
+    s32 mainBrightness = *(s32 *)(data_0216280c + FRAME_MAIN_BRIGHTNESS);
+    if (mainBrightness <= -0x10 || mainBrightness >= 0x10) {
         return;
     }
     func_020081c0();
