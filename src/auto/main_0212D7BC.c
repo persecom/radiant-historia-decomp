@@ -129,12 +129,13 @@ void *func_0212d938(s32 file, s32 startSector, s32 byteCount, s32 destinationPtr
     return reader;
 }
 
-s32 func_0212d9cc(void *arg0, void *arg1) {
-    s32 ret;
+/* Allocate a buffered reader for the destination from the selected pool, between entry and exit hooks. */
+s32 func_0212d9cc(void *destination, void *poolSelector) {
+    s32 reader;
     func_0212e5a0();
-    ret = func_0212d9f8(arg0, arg1);
+    reader = func_0212d9f8(destination, poolSelector);
     func_0212e5ac();
-    return ret;
+    return reader;
 }
 
 /* Allocate an empty reader for the destination from the selected reader pool. */
