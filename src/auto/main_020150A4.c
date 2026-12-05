@@ -1,5 +1,6 @@
 /* 3 functions from 0x02014994 to 0x02015994 (main), found by ds-decomp. */
 #include "common.h"
+#include "format_buffer.h"
 extern u8 data_02145e84[],data_02145e88[];
 extern u8 *func_02016f8c(const u8 *,int);
 extern int func_02016da4(const u8 *);
@@ -189,11 +190,11 @@ s32 func_020150a4(s32 (*write)(void *, const u8 *, u32),void *ctx,const u8 *fmt,
     return total;
 }
 /* Append as many formatting output bytes as the bounded buffer can hold. */
-s32 func_02015950(Unk_02015950 *output, void *text, u32 length) {
-    if (output->field_8 + length > output->field_4) {
-        length = output->field_4 - output->field_8;
+s32 func_02015950(FormatBufferWriter *output, void *text, u32 length) {
+    if (output->written + length > output->capacity) {
+        length = output->capacity - output->written;
     }
-    func_02013858(output->field_0 + output->field_8, text, length);
-    output->field_8 += length;
+    func_02013858(output->buffer + output->written, text, length);
+    output->written += length;
     return 1;
 }
