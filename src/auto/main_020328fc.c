@@ -202,11 +202,12 @@ s32 func_02032c80(void) {
     return 1;
 }
 
+/* Remove all managed action entries using normal cleanup, then invoke the completion hook. */
 void func_02032cac(void) {
-    u8 *node = *(u8 **)(data_02160090 + 8);
-    while (node != NULL) {
-        func_02031fcc(node, 0);
-        node = *(u8 **)(data_02160090 + 8);
+    u8 *entry = *(u8 **)(data_02160090 + 8);
+    while (entry != NULL) {
+        func_02031fcc(entry, 0);
+        entry = *(u8 **)(data_02160090 + 8);
     }
     func_02031c60(2, 0x64);
 }
