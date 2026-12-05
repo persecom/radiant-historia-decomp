@@ -33,7 +33,8 @@ enum CvFsHandleCommandLayout {
 /* Device interface slot used to install the shared CVFS error callback. */
 enum CvFsDeviceInterfaceLayout {
     CVFS_DEVICE_SET_ERROR_CALLBACK_WORD = 1,
-    CVFS_DEVICE_TELL_OFFSET = 0x1c
+    CVFS_DEVICE_TELL_OFFSET = 0x1c,
+    CVFS_DEVICE_SEEK_OFFSET = 0x18
 };
 /* Fixed-width names map to 32-bit values in the middleware lookup table. */
 enum CriNameLookupLayout {
