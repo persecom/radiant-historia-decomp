@@ -78,18 +78,19 @@ BOOL func_020da008(s32 arg0) {
     return data_02151fcc == (arg0 << 12);
 }
 
-BOOL func_020da060(s32 arg0) {
-    s32 *p = (s32 *)data_02160258;
-    s32 dx = p[0] - p[3];
-    s32 dy;
-    s32 dz;
-    if (dx < 0) dx = -dx;
-    dy = p[1] - p[4];
-    if (dy < 0) dy = -dy;
-    dz = p[2] - p[5];
-    if (dx < 0x5000 && dy <= (arg0 << 12)) {
-        if (dz < 0) dz = -dz;
-        if (dz < 0x5000) {
+/* Test whether the camera is near its target within the supplied vertical tolerance. */
+BOOL func_020da060(s32 verticalTolerance) {
+    s32 *cameraPosition = (s32 *)data_02160258;
+    s32 deltaX = cameraPosition[FIELD_CAMERA_CURRENT_X_WORD] - cameraPosition[FIELD_CAMERA_TARGET_X_WORD];
+    s32 deltaY;
+    s32 deltaZ;
+    if (deltaX < 0) deltaX = -deltaX;
+    deltaY = cameraPosition[FIELD_CAMERA_CURRENT_Y_WORD] - cameraPosition[FIELD_CAMERA_TARGET_Y_WORD];
+    if (deltaY < 0) deltaY = -deltaY;
+    deltaZ = cameraPosition[FIELD_CAMERA_CURRENT_Z_WORD] - cameraPosition[FIELD_CAMERA_TARGET_Z_WORD];
+    if (deltaX < FIELD_CAMERA_TARGET_TOLERANCE_FX && deltaY <= (verticalTolerance << FIELD_CAMERA_FRACTION_BITS)) {
+        if (deltaZ < 0) deltaZ = -deltaZ;
+        if (deltaZ < FIELD_CAMERA_TARGET_TOLERANCE_FX) {
             return TRUE;
         }
     }
