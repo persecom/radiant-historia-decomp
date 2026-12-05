@@ -20,6 +20,11 @@ enum ArchiveFileRangeOffset {
     ARCHIVE_RANGE_POSITION = 0, ARCHIVE_RANGE_SIZE = 4,
     ARCHIVE_RANGE_OFFSET = 8, ARCHIVE_RANGE_STATUS = 0xc
 };
+enum ArchiveCursorSeekOrigin {
+    ARCHIVE_CURSOR_SEEK_START = 0,
+    ARCHIVE_CURSOR_SEEK_CURRENT = 1,
+    ARCHIVE_CURSOR_SEEK_BACK_FROM_LIMIT = 2
+};
 /* Bounded read cursor: position is relative to the base used for read offsets. */
 typedef struct ArchiveReadCursor {
     u32 position;
