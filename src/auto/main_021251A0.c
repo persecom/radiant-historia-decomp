@@ -250,18 +250,19 @@ void func_02125448(void) {
  } while(func_021253e8((u8 *)data_02173180));
 }
 
-s32 func_021254a8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    u8 *node;
+s32 func_021254a8(s32 operation, s32 destination, s32 source, s32 byteCount) {
+    /* Queue a deferred transfer and add its byte count to the pending total. */
+    u8 *request;
     if (func_02125074((u8 *)data_02173180) != 0) {
         return 0;
     }
-    node = func_021253d8((u8 *)data_02173180);
-    *(s32 *)(node + 0) = arg0;
-    *(s32 *)(node + 4) = arg2;
-    *(s32 *)(node + 8) = arg1;
-    *(s32 *)(node + 0xc) = arg3;
+    request = func_021253d8((u8 *)data_02173180);
+    *(s32 *)(request + 0) = operation;
+    *(s32 *)(request + 4) = source;
+    *(s32 *)(request + 8) = destination;
+    *(s32 *)(request + 0xc) = byteCount;
     func_0212538c((u8 *)data_02173180);
-    *(s32 *)((u8 *)data_02173180 + 0x10) += *(s32 *)(node + 0xc);
+    *(s32 *)((u8 *)data_02173180 + 0x10) += *(s32 *)(request + 0xc);
     return 1;
 }
 
