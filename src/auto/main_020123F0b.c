@@ -68,16 +68,17 @@ void func_02012590(s32 stringAddress, const char *format, ...) {
     func_02012634(stringAddress, format, arguments);
 }
 
-s32 func_020125b8(s32 c) {
-    u32 d = c - 9;
-    s32 ret = 0;
-    if (d > 0x17) {
-        return ret;
+/* Test for ASCII whitespace: tab through carriage return, or space. */
+s32 func_020125b8(s32 character) {
+    u32 whitespaceIndex = character - 9;
+    s32 isWhitespace = 0;
+    if (whitespaceIndex > 0x17) {
+        return isWhitespace;
     }
-    if (0x80001f & (1 << d)) {
-        ret = 1;
+    if (0x80001f & (1 << whitespaceIndex)) {
+        isWhitespace = 1;
     }
-    return ret;
+    return isWhitespace;
 }
 
 #pragma scheduling off
