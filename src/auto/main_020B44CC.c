@@ -70,6 +70,7 @@ extern u32 func_02002080(u32, u32);
 extern void func_02005e80(char *, const char *, ...);
 extern s32 func_020b4b40(char *, void *, u8);
 #include "event_motion.h"
+#include "gx_registers.h"
 typedef EventMotionVector Unk12_020b4d14;
 extern void func_020b5364(void);
 extern void func_020b4f18(void);
@@ -96,8 +97,9 @@ void func_020b44cc(void) {
 }
 
 void func_020b453c(void) {
-    *(volatile u32 *)0x0400001c = 0;
-    *(volatile u32 *)0x04000000 = (*(volatile u32 *)0x04000000 & ~0x1f00) | 0x1f00;
+    /* Reset main BG3 scrolling and enable all backgrounds and sprites for the shop. */
+    *(volatile u32 *)GX_REG_BG3_SCROLL = 0;
+    *(volatile u32 *)GX_REG_DISPCNT = (*(volatile u32 *)GX_REG_DISPCNT & ~GX_DISPLAY_PLANES_MASK) | GX_DISPLAY_PLANES_MASK;
 }
 
 /* Initialize shop graphics, install display callbacks, and start the shop tasks. */
