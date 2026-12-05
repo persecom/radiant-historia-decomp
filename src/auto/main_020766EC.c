@@ -77,19 +77,20 @@ void func_020766ec(void) {
     func_0210f138();
 }
 
+/* Draw the upper credits image and scrolling text during playback. */
 void func_020767a0(void) {
-    u8 *r4 = (u8 *)func_020764e4();
-    switch (*(u8 *)(r4 + 0x54)) {
-    case 0:
+    u8 *credits = (u8 *)func_020764e4();
+    switch (*(u8 *)(credits + CREDITS_PHASE)) {
+    case CREDITS_PHASE_PLAYING:
         func_020772b8();
-        if (*(s32 *)(r4 + 0x6c) <= 0x1cd4) {
-            func_02077180(0, *(s32 *)(r4 + 0x70));
+        if (*(s32 *)(credits + CREDITS_FRAME) <= CREDITS_LAST_IMAGE_FRAME) {
+            func_02077180(0, *(s32 *)(credits + CREDITS_PAGE_FRAME));
         }
-        func_02077110(*(s32 *)(r4 + 0x6c));
+        func_02077110(*(s32 *)(credits + CREDITS_FRAME));
         break;
-    case 1:
-    case 2:
-    case 3:
+    case CREDITS_PHASE_SKIP_REQUESTED:
+    case CREDITS_PHASE_ENDING:
+    case CREDITS_PHASE_FINISHED:
         break;
     }
 }
