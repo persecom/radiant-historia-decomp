@@ -176,15 +176,16 @@ void func_020c319c(u8 *destination, u8 *source) {
 }
 
 void func_020c31f0(void) {
-    u8 *node;
-    u8 zero = 0;
+    /* Move every active turn entry to the staged list. */
+    u8 *turnEntry;
+    u8 firstEntryOrdinal = 0;
     do {
-        node = func_020c2dd8(zero);
-        if (node != NULL) {
-            linked_list_remove((void **)(data_02160090 + 0x48), node);
-            func_021167f0((void **)(data_02160090 + 0x54), node);
+        turnEntry = func_020c2dd8(firstEntryOrdinal);
+        if (turnEntry != NULL) {
+            linked_list_remove((void **)(data_02160090 + BATTLE_ORDER_ACTIVE_LIST), turnEntry);
+            func_021167f0((void **)(data_02160090 + BATTLE_ORDER_STAGED_LIST), turnEntry);
         }
-    } while (*(u16 *)(data_02160090 + 0x50) != 0);
+    } while (*(u16 *)(data_02160090 + BATTLE_ORDER_ACTIVE_LIST + INTRUSIVE_LIST_COUNT) != 0);
 }
 
 /* Restore staged turns, advancing groups and numbering ranks within each group. */
