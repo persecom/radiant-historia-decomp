@@ -420,10 +420,11 @@ void func_02030748(s32 cleanupMode) {
     }
 }
 
-s32 func_02030808(u32 arg0) {
-    if (arg0 <= 8) {
-        u8 *p = *(u8 **)(data_02160244 + arg0 * 4 + 8);
-        if ((p[0x1c] & 1) && !(p[0x1c] & 4)) {
+/* Test whether a player-grid cell contains an active trap owned by the party. */
+s32 func_02030808(u32 cellIndex) {
+    if (cellIndex <= CELL_TRAP_PLAYER_GRID_CELLS - 1) {
+        u8 *cell = *(u8 **)(data_02160244 + cellIndex * 4 + CELL_TRAP_GRID_CELLS);
+        if ((cell[CELL_TRAP_FLAGS] & CELL_TRAP_ACTIVE) && !(cell[CELL_TRAP_FLAGS] & CELL_TRAP_ENEMY_OWNER)) {
             return 1;
         }
     }
