@@ -116,6 +116,7 @@ s32 func_02139fc4(void) {
     return 36;
 }
 
+/* Probe backup access until it succeeds; show the message after a failed probe. */
 void func_0213a06c(void) {
     if (data_021769fc->showMessage != 0) return;
     if (func_0210723c() == 0) {
