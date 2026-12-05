@@ -270,13 +270,14 @@ s32 func_020a2f34(void) {
     return 0;
 }
 
+/* Replace the icon texture set with the 33 textures from the packed icon archive. */
 s32 func_020a2fa0(void) {
-    void **p = (void **)data_02160128;
-    if (p == NULL) {
+    void **iconTextures = (void **)data_02160128;
+    if (iconTextures == NULL) {
         return 1;
     }
     func_020a2eb4();
-    *p = func_020a3814(data_02148ee0, 0x21, data_02149174);
+    *iconTextures = func_020a3814(data_02148ee0, ITEM_ICON_PACK_TEXTURE_COUNT, data_02149174);
     return 0;
 }
 
