@@ -95,11 +95,12 @@ void func_020c7838(void *widget) {
     *(void **)(widgetBytes + UI_WIDGET_SLICE_CHILDREN) = NULL;
 }
 
-s32 func_020c786c(u8 *arg0) {
-    if (func_020c73c0(arg0) == 0) {
+s32 func_020c786c(u8 *widget) {
+    /* Invoke slice-child callbacks unless the widget's disabled flag is set. */
+    if (func_020c73c0(widget) == 0) {
         return 2;
     }
-    func_020c9b64(*(void **)(arg0 + 0x4c));
+    func_020c9b64(*(void **)(widget + UI_WIDGET_SLICE_CHILDREN));
     return 0;
 }
 
