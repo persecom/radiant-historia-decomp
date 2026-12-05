@@ -172,6 +172,14 @@ enum RuntimeConversionLimits {
     RUNTIME_RANGE_ERROR = 0x22
 };
 
+/* Four-word linear tween; values retain unsigned arithmetic for wraparound. */
+typedef struct LinearTween {
+    unsigned int value;
+    unsigned int target;
+    unsigned int step;
+    unsigned int remainingTicks;
+} LinearTween;
+
 /* Priority-ordered power-management callback record. */
 typedef struct PMCallbackRecord {
     void (*callback)(void *);
