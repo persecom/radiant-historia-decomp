@@ -2,6 +2,9 @@
 #define ANIMATION_BANK_H
 #include "common.h"
 
+/* Optional CPOS block in Nitro character graphics resources. */
+enum { NITRO_CHARACTER_POSITION_SIGNATURE = 0x43504f53 };
+
 /* Extension pointer tables store offsets relative to the table until unpacked. */
 enum NitroExtensionPointerTableLayout {
     NITRO_EXTENSION_POINTER_COUNT = 0,
