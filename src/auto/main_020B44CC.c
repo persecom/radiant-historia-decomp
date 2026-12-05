@@ -271,13 +271,14 @@ void func_020b4af0(void *arg0) {
     }
 }
 
-void *func_020b4b04(u16 arg0) {
-    u8 *node = *(u8 **)data_021601e8;
-    while (node != NULL) {
-        if (*(u16 *)(node + 0x4c) == arg0) {
-            return node;
+/* Find a shop event task by the parameter supplied when its script was loaded. */
+void *func_020b4b04(u16 taskParameter) {
+    u8 *task = *(u8 **)data_021601e8;
+    while (task != NULL) {
+        if (*(u16 *)(task + EVENT_TASK_PARAMETER) == taskParameter) {
+            return task;
         }
-        node = *(u8 **)(node + 0x64);
+        task = *(u8 **)(task + EVENT_TASK_NEXT);
     }
     return NULL;
 }
