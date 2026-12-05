@@ -559,12 +559,13 @@ void func_02011158(s32 *savedTiming) {
     *(volatile u16 *)SLOT2_EXMEMCNT = *(volatile u16 *)SLOT2_EXMEMCNT & ~SLOT2_ROM_SECOND_MASK;
 }
 
-s32 func_020111a0(u32 *arg0) {
-    s32 out;
-    volatile u16 *p = (volatile u16 *)0x4000204;
-    *p = (arg0[0] << 2) | (*p & ~0xc);
-    out = (arg0[1] << 4) | (*p & ~0x10);
-    *p = out;
-    return out;
+/* Restore the saved Slot-2 ROM access timings and return the updated EXMEMCNT value. */
+s32 func_020111a0(u32 *savedTiming) {
+    s32 exmemcntValue;
+    volatile u16 *exmemcnt = (volatile u16 *)SLOT2_EXMEMCNT;
+    *exmemcnt = (savedTiming[0] << SLOT2_ROM_FIRST_SHIFT) | (*exmemcnt & ~SLOT2_ROM_FIRST_MASK);
+    exmemcntValue = (savedTiming[1] << SLOT2_ROM_SECOND_SHIFT) | (*exmemcnt & ~SLOT2_ROM_SECOND_MASK);
+    *exmemcnt = exmemcntValue;
+    return exmemcntValue;
 }
 
