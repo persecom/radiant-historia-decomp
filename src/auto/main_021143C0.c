@@ -482,7 +482,7 @@ u32 func_02114f70(void) {
 void *func_02114f80(s32 sequenceIndex) {
     u8 *archive = (u8 *)data_0216cad0[0];
     u8 *info = *(u8 **)(archive + SOUND_ARCHIVE_INFO);
-    u32 tableOffset = *(u32 *)(info + 8);
+    u32 tableOffset = *(u32 *)(info + SOUND_ARCHIVE_INFO_SEQUENCE_TABLE);
     u8 *sequenceTable = tableOffset == 0 ? NULL : info + tableOffset;
     u32 entryOffset;
     if (sequenceTable == NULL) return NULL;
