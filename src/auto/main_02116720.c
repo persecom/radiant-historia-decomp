@@ -65,15 +65,16 @@ void func_021167ac(void *arg0, u16 arg1) {
 }
 
 void func_021167c4(void *list, void *object) {
-    u8 *l = (u8 *)list;
-    u8 *link = (u8 *)object + *(u16 *)(l + 0xa);
-    u16 n;
-    *(void **)(link + 4) = NULL;
-    *(void **)(link + 0) = NULL;
-    n = *(u16 *)(l + 8);
-    *(void **)(l + 0) = object;
-    *(void **)(l + 4) = object;
-    *(u16 *)(l + 8) = n + 1;
+    /* Insert the first object into an empty intrusive list and clear its links. */
+    u8 *listHeader = (u8 *)list;
+    u8 *objectLink = (u8 *)object + *(u16 *)(listHeader + INTRUSIVE_LIST_LINK_OFFSET);
+    u16 count;
+    *(void **)(objectLink + INTRUSIVE_LINK_NEXT) = NULL;
+    *(void **)(objectLink + INTRUSIVE_LINK_PREVIOUS) = NULL;
+    count = *(u16 *)(listHeader + INTRUSIVE_LIST_COUNT);
+    *(void **)(listHeader + INTRUSIVE_LIST_HEAD) = object;
+    *(void **)(listHeader + INTRUSIVE_LIST_TAIL) = object;
+    *(u16 *)(listHeader + INTRUSIVE_LIST_COUNT) = count + 1;
 }
 
 /* Append an object using the list's embedded-link offset and update its count. */
