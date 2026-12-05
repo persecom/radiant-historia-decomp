@@ -120,4 +120,18 @@ enum FsMemorySeekLayout {
     FS_SEEK_ORIGIN_CURRENT = 1,
     FS_SEEK_ORIGIN_END = 2
 };
+/* Backing storage, metadata tables and I/O callbacks embedded at archive offset 0x28. */
+typedef struct FsArchiveStorage {
+    unsigned int base;
+    unsigned int allocationTable;
+    unsigned int allocationTableBytes;
+    unsigned int nameTable;
+    unsigned int nameTableBytes;
+    unsigned int originalAllocationTable;
+    unsigned int originalNameTable;
+    void *loadedTables;
+    void *readCallback;
+    void *writeCallback;
+} FsArchiveStorage;
+enum { FS_ARCHIVE_STORAGE_OFFSET = 0x28 };
 #endif
