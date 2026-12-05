@@ -86,14 +86,15 @@ void func_02057f5c(void) {
     }
 }
 
-void *func_0205817c(u32 arg0) {
-    u8 *root = data_021600ac;
-    u8 *node = *(u8 **)(root + 0x8c4);
-    while (node != NULL) {
-        if (*(u32 *)(node + 0x48) == arg0) {
-            return node;
+/* Find a field HUD widget by its numeric ID. */
+void *func_0205817c(u32 widgetId) {
+    u8 *hud = data_021600ac;
+    u8 *widget = *(u8 **)(hud + FIELD_HUD_SPRITE_LIST);
+    while (widget != NULL) {
+        if (*(u32 *)(widget + PARTY_HUD_WIDGET_ID) == widgetId) {
+            return widget;
         }
-        node = *(u8 **)(node + 0x3c);
+        widget = *(u8 **)(widget + PARTY_HUD_WIDGET_NEXT);
     }
     return NULL;
 }
