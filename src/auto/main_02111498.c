@@ -218,10 +218,11 @@ extern void func_020c9b64(void *);
 extern void func_02111ad8(u8 *);
 extern void func_02111bf0(u8 *);
 extern void func_02111ff0(u8 *);
-s32 func_021117b0(u8 *arg0) {
-    func_020c9b64(*(void **)(arg0 + 0x30));
-    func_020c9b64(*(void **)(arg0 + 0x34));
-    (*(void (**)(void *))(*(u8 **)(arg0 + 0x6c) + 8))(*(void **)(arg0 + 0x6c));
+/* Draw the list's child containers and scroll widget. */
+s32 func_021117b0(u8 *list) {
+    func_020c9b64(*(void **)(list + UI_LIST_CHILDREN));
+    func_020c9b64(*(void **)(list + UI_LIST_VISIBLE_ROWS));
+    (*(void (**)(void *))(*(u8 **)(list + UI_LIST_SCROLL_WIDGET) + UI_LIST_SCROLL_DRAW_METHOD))(*(void **)(list + UI_LIST_SCROLL_WIDGET));
     return 0;
 }
 
