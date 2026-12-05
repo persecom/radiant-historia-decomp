@@ -193,6 +193,8 @@ enum GxMatrixResultRegisters {
 /* GXSTAT matrix-stack status: reads are unavailable while a stack command is busy. */
 enum GxMatrixStackStatus {
     GX_MATRIX_STACK_BUSY = 0x4000,
+    GX_POSITION_VECTOR_STACK_LEVEL_MASK = 0x1f00,
+    GX_POSITION_VECTOR_STACK_LEVEL_SHIFT = 8,
     GX_PROJECTION_STACK_LEVEL_MASK = 0x2000,
     GX_PROJECTION_STACK_LEVEL_SHIFT = 13
 };
