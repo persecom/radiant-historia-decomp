@@ -509,20 +509,21 @@ s32 func_0210c398(LinearTween *tween) {
     return 1;
 }
 
-void func_0210c3f8(s32 *arg0) {
-    s32 a;
-    s32 b;
-    b = arg0[3];
-    a = arg0[1];
-    if (a > b) {
-        arg0[1] = b;
-        arg0[3] = a;
+void func_0210c3f8(s32 *bounds) {
+    /* Order both coordinate pairs so each minimum precedes its maximum. */
+    s32 firstCoordinate;
+    s32 secondCoordinate;
+    secondCoordinate = bounds[3];
+    firstCoordinate = bounds[1];
+    if (firstCoordinate > secondCoordinate) {
+        bounds[1] = secondCoordinate;
+        bounds[3] = firstCoordinate;
     }
-    b = arg0[2];
-    a = arg0[0];
-    if (a > b) {
-        arg0[0] = b;
-        arg0[2] = a;
+    secondCoordinate = bounds[2];
+    firstCoordinate = bounds[0];
+    if (firstCoordinate > secondCoordinate) {
+        bounds[0] = secondCoordinate;
+        bounds[2] = firstCoordinate;
     }
 }
 
