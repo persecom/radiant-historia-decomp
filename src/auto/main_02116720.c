@@ -194,13 +194,14 @@ void *func_021169cc(void *heapList, const void *memoryBlock) {
     return NULL;
 }
 
-void *func_02116a34(void *memBlock) {
-    void *heap = data_0216e220;
-    void *p = func_021169cc(heap, memBlock);
-    if (p != NULL) {
-        heap = (u8 *)p + 0xc;
+/* Return the containing heap's child list, or the root heap list when none contains the block. */
+void *func_02116a34(void *memoryBlock) {
+    void *heapList = data_0216e220;
+    void *containingHeap = func_021169cc(heapList, memoryBlock);
+    if (containingHeap != NULL) {
+        heapList = (u8 *)containingHeap + 0xc;
     }
-    return heap;
+    return heapList;
 }
 
 void func_02116a5c(void *heap, u32 signature, void *start, void *end, u16 options) {
