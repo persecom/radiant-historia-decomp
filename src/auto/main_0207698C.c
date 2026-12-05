@@ -108,22 +108,23 @@ break;
 }
 
 void func_02076d6c(void) {
-    u8 *ptr = func_020764e4();
-    switch (*(u8 *)(ptr + 0x54)) {
-    case 0:
+    u8 *credits = func_020764e4();
+    /* Advance credits playback, wait after skipping, then update the ending prompt. */
+    switch (*(u8 *)(credits + CREDITS_PHASE)) {
+    case CREDITS_PHASE_PLAYING:
         func_02076868();
         break;
-    case 1:
-        *(s32 *)(ptr + 0xa0) += 1;
-        if (*(s32 *)(ptr + 0xa0) >= 0x1e) {
+    case CREDITS_PHASE_SKIP_REQUESTED:
+        *(s32 *)(credits + CREDITS_SKIP_WAIT_FRAME) += 1;
+        if (*(s32 *)(credits + CREDITS_SKIP_WAIT_FRAME) >= CREDITS_SKIP_WAIT_FRAMES) {
             func_0207763c();
-            *(u8 *)(ptr + 0x54) = 2;
+            *(u8 *)(credits + CREDITS_PHASE) = CREDITS_PHASE_ENDING;
         }
         break;
-    case 2:
+    case CREDITS_PHASE_ENDING:
         func_0207698c();
         break;
-    case 3:
+    case CREDITS_PHASE_FINISHED:
         break;
     }
 }
