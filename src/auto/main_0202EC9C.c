@@ -451,14 +451,15 @@ void *func_0202f5fc(u32 arg0) {
     return NULL;
 }
 
-void func_0202f63c(Node_0202f5fc *arg0) {
-    void **p = &data_02160088;
-    Node_0202f5fc *base = *(Node_0202f5fc **)p;
-    Node_0202f5fc *node = *(Node_0202f5fc **)base;
+/* Update pairwise depth ranks when an actor or effect joins the active set. */
+void func_0202f63c(BattleDepthRankNode *addedNode) {
+    void **poolPointer = &data_02160088;
+    BattleDepthRankNode *pool = *(BattleDepthRankNode **)poolPointer;
+    BattleDepthRankNode *node = *(BattleDepthRankNode **)pool;
     while (node != NULL) {
-        if (node->object != NULL && node != arg0) {
-            if (arg0->depth <= node->depth) {
-                arg0->rank++;
+        if (node->object != NULL && node != addedNode) {
+            if (addedNode->depth <= node->depth) {
+                addedNode->rank++;
             } else {
                 node->rank++;
             }
