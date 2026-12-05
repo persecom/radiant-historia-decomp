@@ -163,13 +163,14 @@ s32 func_02064aac(s32 *rectangle) {
     return 0;
 }
 
-s32 func_02064b3c(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 rect[4] = { 0, 0, 0, 0 };
-    rect[0] = arg0;
-    rect[1] = arg1;
-    rect[2] = arg0 + arg2;
-    rect[3] = arg1 + arg3;
-    return func_02064aac(rect);
+s32 func_02064b3c(s32 x, s32 y, s32 width, s32 height) {
+    /* Test current touch contact against a rectangle given by position and size. */
+    s32 rectangle[4] = { 0, 0, 0, 0 };
+    rectangle[TOUCH_RECT_LEFT] = x;
+    rectangle[TOUCH_RECT_TOP] = y;
+    rectangle[TOUCH_RECT_RIGHT] = x + width;
+    rectangle[TOUCH_RECT_BOTTOM] = y + height;
+    return func_02064aac(rectangle);
 }
 
 s32 func_02064b84(s32 x, s32 y, s32 width, s32 height) {
