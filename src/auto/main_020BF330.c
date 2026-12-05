@@ -172,12 +172,13 @@ void func_020bf65c(void) {
     func_02066eac(1);
 }
 
+/* Remove all battle popups, unregister their tasks, and release popup and effect managers. */
 void func_020bf700(void) {
-    while (*(void **)(data_02160214 + 0x28) != NULL) {
-        func_020bff30(*(void **)(data_02160214 + 0x28));
+    while (*(void **)((BattlePopupManager *)data_02160214)->popups != NULL) {
+        func_020bff30(*(void **)((BattlePopupManager *)data_02160214)->popups);
     }
     func_0210da14(data_02160214);
-    func_0210dba0(data_02160214 + 0x14);
+    func_0210dba0(data_02160214 + BATTLE_POPUP_DRAW_TASK_OFFSET);
     if (data_02160214 != NULL) {
         func_0210c5dc(data_02160214);
         data_02160214 = NULL;
