@@ -2,6 +2,7 @@
 #include "common.h"
 typedef struct { u16 attr[3]; } OamEntry6;
 #include "animation_bank.h"
+#include "heap_header.h"
 typedef AnimationBankFrame RelocPair174;
 typedef AnimationBankSequence RelocEntry174;
  extern u8 data_0216e274[];
@@ -39,22 +40,23 @@ extern void func_021178c4(u8 *);
 extern const u32 data_02144d44[];
 extern void func_02117038(void *);
 extern void func_02008e24(s32, void *, u32);
-BOOL func_02117304(void *arg0, u32 arg1) {
-    u32 *r3 = *(u32 **)((u8 *)arg0 + 0x2c);
-    if (arg1 != 0) {
-        while (r3 != NULL) {
-            if (r3[0] == arg1) {
+BOOL func_02117304(void *heap, u32 stateTag) {
+    /* Restore allocation bounds from the newest saved state matching the tag, or any state for zero. */
+    u32 *state = *(u32 **)((u8 *)heap + FRAME_HEAP_SAVED_STATE);
+    if (stateTag != 0) {
+        while (state != NULL) {
+            if (state[FRAME_HEAP_STATE_TAG_WORD] == stateTag) {
                 break;
             }
-            r3 = (u32 *)r3[3];
+            state = (u32 *)state[FRAME_HEAP_STATE_NEXT_WORD];
         }
     }
-    if (r3 == NULL) {
+    if (state == NULL) {
         return FALSE;
     }
-    *(u32 *)((u8 *)arg0 + 0x24) = r3[1];
-    *(u32 *)((u8 *)arg0 + 0x28) = r3[2];
-    *(u32 *)((u8 *)arg0 + 0x2c) = r3[3];
+    *(u32 *)((u8 *)heap + FRAME_HEAP_HEAD) = state[FRAME_HEAP_STATE_HEAD_WORD];
+    *(u32 *)((u8 *)heap + FRAME_HEAP_TAIL) = state[FRAME_HEAP_STATE_TAIL_WORD];
+    *(u32 *)((u8 *)heap + FRAME_HEAP_SAVED_STATE) = state[FRAME_HEAP_STATE_NEXT_WORD];
     return TRUE;
 }
 
