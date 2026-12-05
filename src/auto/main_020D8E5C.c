@@ -104,14 +104,15 @@ void func_020d8f78(void) {
     func_020d9018();
 }
 
+/* Reset the battle camera target, adjust its height, and apply it to the view. */
 void func_020d9018(void) {
-u8 *volatile *pp=&data_02160258;
-u8 *p=*pp;
-*(u32 *)(p+12)=0x200000;
-*(u32 *)(p+16)=0x30000;
-*(u32 *)(p+20)=0x200000;
-func_020d9cc0(*pp+12);
-func_020f4668(*pp+12);
+    u8 *volatile *cameraAddress = &data_02160258;
+    u8 *camera = *cameraAddress;
+    *(u32 *)(camera + BATTLE_CAMERA_TARGET) = BATTLE_CAMERA_DEFAULT_TARGET_XZ;
+    *(u32 *)(camera + BATTLE_CAMERA_TARGET + 4) = BATTLE_CAMERA_HEIGHT_MIN_FX;
+    *(u32 *)(camera + BATTLE_CAMERA_TARGET + 8) = BATTLE_CAMERA_DEFAULT_TARGET_XZ;
+    func_020d9cc0(*cameraAddress + BATTLE_CAMERA_TARGET);
+    func_020f4668(*cameraAddress + BATTLE_CAMERA_TARGET);
 }
 
 #pragma optimization_level 2
