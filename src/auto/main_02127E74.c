@@ -509,9 +509,10 @@ void *func_021287f4(void *arg0) {
 }
 
 extern void func_02128878(u32, u32, u32);
-void func_02128820(u32 arg0, u32 arg1, u32 arg2) {
+/* Forward the player's left and right settings to this build's empty backend hook. */
+void func_02128820(u32 player, u32 leftSetting, u32 rightSetting) {
     func_0212a9f4();
-    func_02128878(arg0, arg1, arg2);
+    func_02128878(player, leftSetting, rightSetting);
     func_0212a9f8();
 }
 
