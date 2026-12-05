@@ -99,12 +99,13 @@ extern void func_0210af80(void);
 
 #pragma pop
 
-void func_0210b080(u8 *arg0) {
-    void **p;
-    func_0210b0ac(arg0);
-    p = func_0210c518(0xc, data_02155c3c);
-    *p = arg0;
-    func_0210b848(p);
+/* Initialize a model instance's render object and prepend it to the draw registry. */
+void func_0210b080(u8 *modelInstance) {
+    void **registryEntry;
+    func_0210b0ac(modelInstance);
+    registryEntry = func_0210c518(MODEL_DRAW_ENTRY_BYTES, data_02155c3c);
+    *registryEntry = modelInstance;
+    func_0210b848(registryEntry);
 }
 
 extern void func_0211cac0(u8 *, u32);
