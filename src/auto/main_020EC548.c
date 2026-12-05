@@ -204,13 +204,14 @@ extern void func_0210db40(void *);
 extern void func_020ed0bc(void);
 extern void *func_0210c594(s32, void *);
 extern void *func_0210853c(void);
-void *func_020ec950(u32 arg0) {
-    u8 *node = *(u8 **)(data_02160ab4 + 0x50);
-    while (node != NULL) {
-        if (*(u32 *)(node + 0xc) == arg0) {
-            return node;
+void *func_020ec950(u32 lookupValue) {
+    /* Find the first event-model entry whose unresolved field 0x0c matches. */
+    u8 *entry = *(u8 **)(data_02160ab4 + EVENT_MODEL_LIST);
+    while (entry != NULL) {
+        if (*(u32 *)(entry + 0xc) == lookupValue) {
+            return entry;
         }
-        node = *(u8 **)(node + 0x48);
+        entry = *(u8 **)(entry + EVENT_MODEL_NEXT);
     }
     return NULL;
 }
