@@ -506,16 +506,17 @@ void *func_020c3ca8(void) {
 }
 
 extern void linked_list_remove(void *, void *);
-void func_020c3cd4(void **arg0) {
-    void *ptr;
-    while ((ptr = *arg0) != NULL) {
-        linked_list_remove(arg0, ptr);
-        if (ptr != NULL) {
-            func_0210c5dc(ptr);
+void func_020c3cd4(void **list) {
+    /* Unlink and free every list entry, then free the list header. */
+    void *entry;
+    while ((entry = *list) != NULL) {
+        linked_list_remove(list, entry);
+        if (entry != NULL) {
+            func_0210c5dc(entry);
         }
     }
-    if (arg0 != NULL) {
-        func_0210c5dc(arg0);
+    if (list != NULL) {
+        func_0210c5dc(list);
     }
 }
 
