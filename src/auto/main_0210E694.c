@@ -103,24 +103,25 @@ void func_0210e6f0(void) {
     data_021628f8[0] = 0;
 }
 
+/* Poll calibrated touch input, detect contact edges, and retain the last touched position. */
 void func_0210e740(void) {
-    u16 prev = data_021628f8[10];
-    u16 cur;
-    u32 diff;
+    u16 previousContact = data_021628f8[10];
+    u16 currentContact;
+    u32 changedContact;
     func_0200df30(data_02162908);
-    cur = data_021628f8[10];
-    diff = cur ^ prev;
-    data_021628f8[0] = cur & diff;
-    data_021628f8[1] = prev & diff;
-    if (cur == 0) {
+    currentContact = data_021628f8[10];
+    changedContact = currentContact ^ previousContact;
+    data_021628f8[0] = currentContact & changedContact;
+    data_021628f8[1] = previousContact & changedContact;
+    if (currentContact == 0) {
         data_021628f8[8] = data_021628f8[4];
         data_021628f8[9] = data_021628f8[5];
     } else {
-        u16 v;
+        u16 validity;
         *(UnkPair *)&data_021628f8[4] = *(UnkPair *)&data_021628f8[8];
-        v = data_021628f8[11];
-        data_021628f8[6] = cur;
-        data_021628f8[7] = v;
+        validity = data_021628f8[11];
+        data_021628f8[6] = currentContact;
+        data_021628f8[7] = validity;
     }
 }
 
