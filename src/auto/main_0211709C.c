@@ -1,5 +1,6 @@
 /* 54 functions from 0x02116350 to 0x02117304 (main), found by ds-decomp. */
 #include "common.h"
+#include "frame_heap.h"
 
 extern void func_02116ad8();
 extern u32 data_0216e21c;
@@ -36,10 +37,11 @@ void *func_0211709c(void *heap, void *end, u16 opt) {
     return heap;
 }
 
-void* func_021170e4(void* heap, u32 size, s32 alignment)
+/* Allocate an aligned block from the frame heap head, optionally clearing padding too. */
+void* func_021170e4(void* cursorBlock, u32 size, s32 alignment)
 {
-    u8* frame = (u8*)heap;
-    u32 head = *(u32*)(frame + 0x0);
+    u8* cursors = (u8*)cursorBlock;
+    u32 head = *(u32*)(cursors + FRAME_HEAP_CURSOR_HEAD);
     u32 aligned;
     u32 newHead;
     u32 flags;
@@ -50,18 +52,18 @@ void* func_021170e4(void* heap, u32 size, s32 alignment)
     aligned = ~alignment & (alignment + head);
     newHead = size + aligned;
 
-    if (newHead > *(u32*)(frame + 0x4)) {
+    if (newHead > *(u32*)(cursors + FRAME_HEAP_CURSOR_TAIL)) {
         return NULL;
     }
 
-    flags = *(u32*)(frame - 0x4);
+    flags = *(u32*)(cursors + FRAME_HEAP_CURSOR_FLAGS);
     clearSize = newHead - head;
 
-    if ((u8)flags & 1) {
+    if ((u8)flags & FRAME_HEAP_CLEAR_ALLOCATIONS) {
         func_02008e24(0, (void*)head, clearSize);
     }
 
-    *(u32*)(frame + 0x0) = newHead;
+    *(u32*)(cursors + FRAME_HEAP_CURSOR_HEAD) = newHead;
 
     return (void*)aligned;
 }
