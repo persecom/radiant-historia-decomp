@@ -304,8 +304,9 @@ void func_020bebc8(s32 degrees) {
 }
 
 extern u16 data_02151fca;
-void func_020bec04(s32 arg0) {
-    data_02151fca = (u16)((((s64)(arg0 << 12) * 0xb60b60b60bLL) + 0x80000000000LL) >> 44);
+/* Convert integer pitch degrees to the camera's 16-bit turn angle. */
+void func_020bec04(s32 pitchDegrees) {
+    data_02151fca = (u16)((((s64)(pitchDegrees << 12) * CAMERA_DEGREES_TO_TURN_MULTIPLIER) + CAMERA_DEGREES_TO_TURN_ROUNDING) >> 44);
 }
 
 void func_020bec40(u16 arg0) {
