@@ -12,4 +12,6 @@ enum AsyncOperationLayout {
     ASYNC_OPERATION_CALLBACK_ARG = 0x4f0,
     ASYNC_OPERATION_WAIT_QUEUE = 0x4f4
 };
+/* ARM9 data-cache maintenance preserves partial boundary lines before invalidation. */
+enum AsyncCacheConstants { ASYNC_CACHE_LINE_BYTES = 32, ASYNC_CACHE_LINE_MASK = 31 };
 #endif
