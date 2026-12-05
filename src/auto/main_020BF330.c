@@ -355,11 +355,12 @@ void func_020bfd78(s32 screenX, s32 screenY, u16 reverse, s32 kind, s32 value, u
     (*(s32 *)(data_02160214 + 0x34))++;
 }
 
-void func_020bff30(void *arg0) {
-    *(u32 *)(data_02160214 + 0x34) -= 1;
-    linked_list_remove(data_02160214 + 0x28, arg0);
-    if (arg0 != NULL) {
-        func_0210c5dc(arg0);
+/* Unlink a battle popup, decrement the active count, and free its storage. */
+void func_020bff30(void *popup) {
+    *(u32 *)&((BattlePopupManager *)data_02160214)->unk34 -= 1;
+    linked_list_remove(((BattlePopupManager *)data_02160214)->popups, popup);
+    if (popup != NULL) {
+        func_0210c5dc(popup);
     }
 }
 
