@@ -329,26 +329,27 @@ s32 func_0200d084(void *arg0, u8 *arg1, u16 arg2, void *arg3, void *arg4) {
     return func_0200cee8(arg0, arg1, val, arg4);
 }
 
-s32 func_0200d0d4(void *arg0, void *arg1, s32 *arg2, s32 arg3) {
-    s32 *p = *(s32 **)((u8 *)arg1 + 4);
-    s32 pos = *arg2;
-    switch (arg3) {
-    case 0:
-        pos += p[1];
+/* Seek within the file's backing range and return the resulting absolute position. */
+s32 func_0200d0d4(void *archive, void *file, s32 *offset, s32 origin) {
+    s32 *fileState = *(s32 **)((u8 *)file + FS_MEMORY_FILE_STATE);
+    s32 position = *offset;
+    switch (origin) {
+    case FS_SEEK_ORIGIN_START:
+        position += fileState[FS_MEMORY_RANGE_START_WORD];
         break;
-    case 1:
+    case FS_SEEK_ORIGIN_CURRENT:
     default:
-        pos += p[3];
+        position += fileState[FS_MEMORY_POSITION_WORD];
         break;
-    case 2:
-        pos += p[2];
+    case FS_SEEK_ORIGIN_END:
+        position += fileState[FS_MEMORY_RANGE_END_WORD];
         break;
     }
-    if (pos < p[1] || pos > p[2]) {
-        return 6;
+    if (position < fileState[FS_MEMORY_RANGE_START_WORD] || position > fileState[FS_MEMORY_RANGE_END_WORD]) {
+        return FS_PATH_INVALID;
     }
-    p[3] = pos;
-    *arg2 = pos;
+    fileState[FS_MEMORY_POSITION_WORD] = position;
+    *offset = position;
     return 0;
 }
 
