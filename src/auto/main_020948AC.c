@@ -344,14 +344,15 @@ void func_020951b4(void) {
     }
 }
 
-void func_020951e8(u8 *arg0) {
-    if (arg0 == NULL) {
+void func_020951e8(u8 *actorRow) {
+    /* Unlink the actor row, destroy its sprite group, and free the row. */
+    if (actorRow == NULL) {
         return;
     }
-    linked_list_remove(data_02160110 + 0x9c, arg0);
-    func_020934ac(*(void **)(arg0 + 8));
-    if (arg0 != NULL) {
-        func_0210c5dc(arg0);
+    linked_list_remove(data_02160110 + ACTOR_ROW_NODE_LIST, actorRow);
+    func_020934ac(*(void **)(actorRow + ACTOR_ROW_NODE_SPRITE_GROUP));
+    if (actorRow != NULL) {
+        func_0210c5dc(actorRow);
     }
 }
 
