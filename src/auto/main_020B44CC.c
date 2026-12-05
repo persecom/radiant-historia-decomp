@@ -462,15 +462,16 @@ void func_020b52f4(s32 centered) {
     }
 }
 
-void func_020b532c(u32 arg0) {
-    u8 *p = *(u8 **)(data_021601e8 + 0x14);
-    volatile u32 *field = (volatile u32 *)(p + 0x108);
-    if (arg0 != 0) {
-        *field |= 0x20;
+/* Set or clear presentation flag 0x20 on the shared event message. */
+void func_020b532c(u32 enabled) {
+    u8 *message = *(u8 **)(data_021601e8 + SHOP_OBJECT_MANAGER_MESSAGE);
+    volatile u32 *messageFlags = (volatile u32 *)(message + EVENT_MESSAGE_FLAGS);
+    if (enabled != 0) {
+        *messageFlags |= 0x20;
         return;
     }
-    if (arg0 == 0) {
-        *field &= ~0x20;
+    if (enabled == 0) {
+        *messageFlags &= ~0x20;
     }
 }
 
