@@ -1,5 +1,6 @@
 /* 15 functions from 0x020D9E48 to 0x020DAA60 (main), found by ds-decomp. */
 #include "common.h"
+#include "actor_animation_flags.h"
 extern s32 func_020db864(void *,void *,s32),func_0202c668(void *,s32,s32);
 extern u8 *func_02023108(void *);
 u8 *func_02064cb8(u32,s32);
@@ -188,13 +189,14 @@ void func_020da574(u8 *attacker,u8 *defender,u8 *skill,s32 *hitDamage,s32 damage
     }
 }
 
-void func_020da870(u8 *arg0, s32 arg1, s32 arg2) {
-    *(u8 *)(arg0 + 0x9c) = 0;
-    actor_set_anim_state(arg0, arg1, 0);
-    if (*(u32 *)(*(u8 **)(arg0 + 0x118) + 0x78) & 0x10) {
-        *(volatile s32 *)(arg0 + 0xf8) = 1;
+/* Set the battle animation and mirror unit status bit 4 into the actor. */
+void func_020da870(u8 *actor, s32 animationState, s32 unused) {
+    *(u8 *)(actor + BATTLE_ANIMATION_FIELD_9C) = 0;
+    actor_set_anim_state(actor, animationState, 0);
+    if (*(u32 *)(*(u8 **)(actor + ACTOR_BATTLE_STATS) + ACTOR_BATTLE_STATUS_FLAGS) & BATTLE_UNIT_ANIMATION_STATUS_BIT4) {
+        *(volatile s32 *)(actor + BATTLE_ANIMATION_STATUS_BIT4) = 1;
     } else {
-        *(volatile s32 *)(arg0 + 0xf8) = 0;
+        *(volatile s32 *)(actor + BATTLE_ANIMATION_STATUS_BIT4) = 0;
     }
 }
 
