@@ -155,5 +155,14 @@ enum ActorRiseConstant {
     ACTOR_RISE_MIN_SPEED = 0x600,
     ACTOR_MOVEMENT_COMPLETE_AXES = 2
 };
+/* Vertical formation motion stores the height tier, active state, flags, and Q12 velocity. */
+enum ActorFormationVerticalMotion {
+    ACTOR_VERTICAL_ACTIVE = 0,
+    ACTOR_VERTICAL_HEIGHT_TIER = 2,
+    ACTOR_VERTICAL_FLAGS = 8,
+    ACTOR_VERTICAL_VELOCITY = 0xc,
+    ACTOR_VERTICAL_RISING = 0x20,
+    ACTOR_VERTICAL_RISE_SPEED = 0xe000
+};
 #endif
 
