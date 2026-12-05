@@ -3,6 +3,8 @@
 
 /* Pending sequence request and the eight short-lived sound ID timers. */
 enum AudioSequenceUpdateLayout {
+    AUDIO_SEQUENCE_LOAD_CONTEXT = 0,
+    AUDIO_DEFAULT_ARCHIVE_ID = 0,
     AUDIO_PENDING_SEQUENCE_ID = 4,
     AUDIO_PENDING_SEQUENCE_HANDLED = 8,
     AUDIO_DEFERRED_SEQUENCE_ID = 8,
