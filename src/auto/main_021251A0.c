@@ -194,10 +194,11 @@ void func_02125334(void) {
     func_02003894();
 }
 
-void func_02125340(u32 *arg0) {
-    void (*fn)(u32, u32, u32) = data_02144f70[arg0[0]];
-    func_02006dc4(arg0[1], arg0[3]);
-    fn(arg0[1], arg0[2], arg0[3]);
+/* Flush the source cache range, then dispatch a queued VRAM upload by transfer type. */
+void func_02125340(u32 *transfer) {
+    void (*upload)(u32, u32, u32) = data_02144f70[transfer[0]];
+    func_02006dc4(transfer[1], transfer[3]);
+    upload(transfer[1], transfer[2], transfer[3]);
 }
 
 void func_02125374(u8 *arg0) {
