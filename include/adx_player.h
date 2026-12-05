@@ -2,6 +2,14 @@
 #define ADX_PLAYER_H
 #include "common.h"
 
+/* CRISS player slots occupy fixed records; handles store their slot pointer at +4. */
+enum CriSsPlayerSlotLayout {
+    CRISS_PLAYER_SLOT_COUNT = 4,
+    CRISS_PLAYER_SLOT_BYTES = 0x68,
+    CRISS_PLAYER_SLOT_DECODER = 4,
+    CRISS_PLAYER_HANDLE_SLOT = 4
+};
+
 /* ADX player creation accepts allocator callbacks or caller-owned work memory. */
 typedef struct AdxPlayerAllocator {
     void *(*alloc)(u32);
