@@ -118,13 +118,14 @@ void func_021115b0(u8 *arg0, u32 arg1) {
     *(u16 *)(arg0 + 0x3c) = (u8)arg1;
 }
 
-void func_021115bc(u8 *arg0, u16 arg1) {
-    int result = 0;
-    void *p = ui_child_list_get(*(void **)(arg0 + 0x30), 0);
-    result |= (*(u16 *)((u8 *)p + 0x30) != arg1);
-    *(u16 *)((u8 *)p + 0x30) = arg1;
-    if (result) {
-        ui_widget_layout_slices(p);
+void func_021115bc(u8 *screen, u16 frameId) {
+    /* Update the background frame and rebuild its slices when it changes. */
+    int changed = 0;
+    void *background = ui_child_list_get(*(void **)(screen + UI_SCREEN_CHILDREN), 0);
+    changed |= (*(u16 *)((u8 *)background + UI_WIDGET_FRAME_ID) != frameId);
+    *(u16 *)((u8 *)background + UI_WIDGET_FRAME_ID) = frameId;
+    if (changed) {
+        ui_widget_layout_slices(background);
     }
 }
 
