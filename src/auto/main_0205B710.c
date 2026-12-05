@@ -188,17 +188,18 @@ void func_0205bc60(s32 *motion, u8 *completedAxes, s32 arrivalRange) {
 
 extern s32 func_020dd9b4(void *, s32 *);
 extern s32 func_02117d80(s32);
-u32 func_0205bcb0(void *arg0, s32 arg1) {
-    s32 p;
-    u32 ret = 0;
-    s32 a = func_020dd9b4(arg0, &p);
-    if (p != 0) {
-        ret |= 2;
+/* Report whether the actor is at the requested animation frame and has a pending resource. */
+u32 func_0205bcb0(void *actor, s32 requestedFrame) {
+    s32 pendingAnimation;
+    u32 flags = 0;
+    s32 animation = func_020dd9b4(actor, &pendingAnimation);
+    if (pendingAnimation != 0) {
+        flags |= ACTOR_ANIMATION_RESOURCE_PENDING;
     }
-    if (arg1 == func_02117d80(a)) {
-        ret |= 1;
+    if (requestedFrame == func_02117d80(animation)) {
+        flags |= ACTOR_ANIMATION_FRAME_MATCH;
     }
-    return ret;
+    return flags;
 }
 
 extern u32 func_0202e84c(void *);
