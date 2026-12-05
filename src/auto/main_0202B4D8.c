@@ -338,11 +338,12 @@ void func_0202be58(void *actor, u32 cellIndex) {
 }
 
 extern void func_021167f0(void *, void *);
-void func_0202bec8(void *arg0) {
-    u8 i;
-    for (i = 0; i < 0xc; i++) {
-        if (func_0202bf08(arg0, i)) {
-            func_0202be58(arg0, i);
+/* Remove an actor from every battle-grid cell it occupies. */
+void func_0202bec8(void *actor) {
+    u8 cellIndex;
+    for (cellIndex = 0; cellIndex < 0xc; cellIndex++) {
+        if (func_0202bf08(actor, cellIndex)) {
+            func_0202be58(actor, cellIndex);
         }
     }
 }
