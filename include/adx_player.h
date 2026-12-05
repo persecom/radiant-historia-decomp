@@ -105,6 +105,12 @@ enum AcsSoundServerLayout {
     ACS_SERVER_EXEC_TASK_GROUP = 2,
     ACS_SERVER_EXEC_TASK_SLOT = 4
 };
+/* Output commits advance both the current buffer position and total sample count. */
+enum AdxbOutputProgressLayout {
+    ADXB_OUTPUT_COMMITTED_SAMPLES = 0x88,
+    ADXB_OUTPUT_BUFFER_POSITION = 0x8c
+};
+
 /* Optional AINF metadata copied from the stream header; absent pan values use -128. */
 enum AdxbInfoLayout {
     ADXB_INFO_VALUE = 0xc4, ADXB_INFO_BYTES = 0xc8,
