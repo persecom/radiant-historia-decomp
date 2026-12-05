@@ -20,6 +20,8 @@ enum DisplayDrawRecordOffset {
     DISPLAY_DRAW_HEIGHT = 0xa, DISPLAY_DRAW_X = 0xc,
     DISPLAY_DRAW_Z = 0xe, DISPLAY_DRAW_Y = 0x10,
     DISPLAY_DRAW_SCALE_X = 0x12, DISPLAY_DRAW_SCALE_Y = 0x14,
-    DISPLAY_DRAW_NEXT = 0x1c, DISPLAY_DRAW_LIST = 0x48
+    DISPLAY_DRAW_NEXT = 0x1c,
+    /* Embedded list header; its first pointer owns the head display piece. */
+    DISPLAY_DRAW_LIST = 0x48
 };
 #endif
