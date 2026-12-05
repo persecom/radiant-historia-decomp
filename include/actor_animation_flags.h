@@ -33,4 +33,12 @@ enum {
     DS_SQRT_MODE_64 = 1,
     DS_SQRT_BUSY = 0x8000
 };
+/* Battle actor lookup walks the manager's list and filters by side and eligibility. */
+enum ActorBattleLookupLayout {
+    ACTOR_MANAGER_BATTLE_LIST = 0xac,
+    ACTOR_BATTLE_STATS = 0x118, ACTOR_BATTLE_NEXT = 0x16c,
+    ACTOR_BATTLE_SIDE = 0, ACTOR_BATTLE_FIELD_04 = 4,
+    ACTOR_BATTLE_STATUS_FLAGS = 0x78,
+    ACTOR_BATTLE_LOOKUP_EXCLUDED = 0x20
+};
 #endif
