@@ -25,7 +25,8 @@ enum FontTextureSurfaceLayout {
     FONT_TEXTURE_POSITION_Z = 0x4c,
     FONT_TEXTURE_DIRTY_ROWS = 0x50
 };
-enum FontGlyphLayout { FONT_GLYPH_SIZE = 12, FONT_GLYPH_BITMAP_SLOT = 33 };
+enum FontGlyphLayout { FONT_GLYPH_SIZE = 12, FONT_GLYPH_BITMAP_SLOT = 33,
+    FONT_VARIABLE_WIDTH_GLYPH_COUNT = 128 };
 /* Background tile surface geometry and allocation sizes. */
 enum FontTiledSurfaceLayout {
     FONT_TILED_SURFACE_SIZE = 0x3c, FONT_TILED_PIXEL_BYTES = 0x14,
