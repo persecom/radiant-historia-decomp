@@ -338,12 +338,13 @@ void func_02032ff8(void) {
     data_02160090[0x7e] = 1;
 }
 
+/* Unlink and free every record in the battle queue's list at offset 0x3c. */
 void func_02033010(void) {
-    void *node;
-    while ((node = *(void **)(data_02160090 + 0x3c)) != NULL) {
-        linked_list_remove(data_02160090 + 0x3c, node);
-        if (node != NULL) {
-            func_0210c5dc(node);
+    void *entry;
+    while ((entry = *(void **)(data_02160090 + BATTLE_QUEUE_LIST_3C)) != NULL) {
+        linked_list_remove(data_02160090 + BATTLE_QUEUE_LIST_3C, entry);
+        if (entry != NULL) {
+            func_0210c5dc(entry);
         }
     }
 }
