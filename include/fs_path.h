@@ -116,6 +116,8 @@ enum FsDirectorySeekLayout {
     FS_ARCHIVE_NAME_TABLE_INDEX = 3, FS_NAME_DIRECTORY_RECORD_SHIFT = 3,
     FS_NAME_DIRECTORY_RECORD_SIZE = 8
 };
+/* Query a file's byte length through the synchronous archive command. */
+enum { FS_COMMAND_GET_FILE_LENGTH = 15 };
 /* In-memory archive seek state uses absolute byte positions within its backing range. */
 enum FsMemorySeekLayout {
     FS_MEMORY_FILE_STATE = 4,
