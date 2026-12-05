@@ -3,6 +3,13 @@
 #ifndef COMMON_H
 #define COMMON_H
 
+/* ARM946 protection-region size encoding starts at 4 KiB; bit zero enables it. */
+enum OsProtectionRegionEncoding {
+    OS_PROTECTION_REGION_4KB = 0x16,
+    OS_PROTECTION_REGION_BASE_MASK = -0x1000,
+    OS_PROTECTION_REGION_ENABLE = 1
+};
+
 /* Sign bit in the high word of an IEEE 754 double on little-endian ARM. */
 #define DBL_HIGH_WORD_SIGN_MASK 0x80000000
 
