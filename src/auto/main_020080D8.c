@@ -63,13 +63,14 @@ extern void func_0200813c(u32);
 
 #pragma push
 #pragma opt_scheduling off
-u32 func_020080d8(u32 arg0) {
-    u32 irq = func_02008128();
-    if ((s32)arg0 < data_0215d144[1]) {
-        data_0215d144[2]++;
+/* Count scanline wraparounds while interrupts are disabled to obtain the alarm frame. */
+u32 func_020080d8(u32 scanline) {
+    u32 savedInterrupts = func_02008128();
+    if ((s32)scanline < data_0215d144[VALARM_LAST_SCANLINE_WORD]) {
+        data_0215d144[VALARM_FRAME_WORD]++;
     }
-    data_0215d144[1] = arg0;
-    func_0200813c(irq);
-    return data_0215d144[2];
+    data_0215d144[VALARM_LAST_SCANLINE_WORD] = scanline;
+    func_0200813c(savedInterrupts);
+    return data_0215d144[VALARM_FRAME_WORD];
 }
 #pragma pop
