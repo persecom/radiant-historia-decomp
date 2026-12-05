@@ -430,11 +430,12 @@ void func_0207b2c0(void) {
 }
 
 void func_020477dc(void *, s32, s32);
+/* Report whether the group-0 field action is active, if its manager exists. */
 BOOL func_0207b32c(void) {
     if (data_021600f0 == NULL) {
         return FALSE;
     }
-    return (*(u8 **)((u8 *)data_021600f0 + 4))[0] != 0;
+    return (*(u8 **)((u8 *)data_021600f0 + FIELD_OBJECT_GROUP_0))[0] != 0;
 }
 
 /* Check whether behavior 0x47 or 0x51 has no pending action latch. */
