@@ -80,16 +80,17 @@ void func_ov000_021780e0(Rc4FeedbackState *state, u8 *key, u32 keylen)
   while ((--i) >= 0);
 }
 #pragma pop
+/* Advance the feedback-modified RC4 permutation and return the next key byte. */
 u32 func_ov000_0217816c(Rc4FeedbackState *state) {
-    u32 i = (state->indexI + 1 + state->feedback) & 0xff;
-    u32 si = state->permutation[i];
-    u32 j = (si + state->indexJ + state->feedback) & 0xff;
-    u32 sj = state->permutation[j];
-    state->indexI = i;
-    state->indexJ = j;
-    state->permutation[j] = si;
-    state->permutation[i] = sj;
-    return state->permutation[(si + sj) & 0xff];
+    u32 indexI = (state->indexI + 1 + state->feedback) & 0xff;
+    u32 valueI = state->permutation[indexI];
+    u32 indexJ = (valueI + state->indexJ + state->feedback) & 0xff;
+    u32 valueJ = state->permutation[indexJ];
+    state->indexI = indexI;
+    state->indexJ = indexJ;
+    state->permutation[indexJ] = valueI;
+    state->permutation[indexI] = valueJ;
+    return state->permutation[(valueI + valueJ) & 0xff];
 }
 
 s32 func_ov000_021781c4(u32 *p) {
