@@ -3,6 +3,13 @@
 #ifndef COMMON_H
 #define COMMON_H
 
+/* XOR folds Shift-JIS lead-byte ranges 0x81-0x9f and 0xe0-0xfc into one interval. */
+enum ShiftJisLeadByteTest {
+    SJIS_LEAD_RANGE_XOR = 0x20,
+    SJIS_FOLDED_LEAD_FIRST = 0xa1,
+    SJIS_FOLDED_LEAD_COUNT = 0x3c
+};
+
 /* Intrusive link shared by battle skill/item effect records. */
 enum { BATTLE_EFFECT_RECORD_NEXT = 0x1c };
 
