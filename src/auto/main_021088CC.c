@@ -276,20 +276,21 @@ void func_02108ea4(u32 arg0, u32 arg1) {
     data_021624f8->volume_bits[arg0] = 0;
 }
 
-void func_02108eec(u32 arg0, u32 arg1) {
-    if (arg0 >= 2) {
+void func_02108eec(u32 playerIndex, u32 fadeDuration) {
+    /* Fade a music player to silence, wait for it to stop, and release it. */
+    if (playerIndex >= ADX_MUSIC_PLAYER_COUNT) {
         return;
     }
-    func_02108bb8(arg0, 0, arg1);
+    func_02108bb8(playerIndex, 0, fadeDuration);
     while (1) {
-        if (func_021090f4(arg0, 0) == 0) {
+        if (func_021090f4(playerIndex, 0) == 0) {
             break;
         }
         func_02108ffc();
     }
-    data_021624f8->track_ids[arg0] = -1;
-    data_021624f8->volume_bits[arg0] = 0;
-    func_02109264(arg0);
+    data_021624f8->track_ids[playerIndex] = -1;
+    data_021624f8->volume_bits[playerIndex] = 0;
+    func_02109264(playerIndex);
 }
 
 void func_02108f58(u32 channel) {
