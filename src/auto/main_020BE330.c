@@ -141,17 +141,18 @@ void func_020be6a0(void) {
 }
 
 void func_020be704(void) {
-    u8 *p = func_020becfc();
-    u16 val;
-    func_020bec40(*(u16 *)(data_0216020c + 0x8e));
+    /* Reset field camera distance and direction, then apply enabled embedded effects. */
+    u8 *effect = func_020becfc();
+    u16 applyFlags;
+    func_020bec40(*(u16 *)(data_0216020c + FIELD_CAMERA_CONFIGURED_DISTANCE));
     func_020beb64(1);
     func_020bec5c(1);
     func_020be9b8(1);
-    val = *(u16 *)(p + 0xd8);
-    if (val == 0 || (val & 1) != 0) {
+    applyFlags = *(u16 *)(effect + FIELD_CAMERA_EFFECT_APPLY_FLAGS);
+    if (applyFlags == 0 || (applyFlags & FIELD_CAMERA_EFFECT_SKIP_APPLY) != 0) {
         return;
     }
-    func_020bf24c(1, (u8)val);
+    func_020bf24c(1, (u8)applyFlags);
 }
 
 void func_020be764(void) {
