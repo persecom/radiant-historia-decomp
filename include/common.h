@@ -1574,6 +1574,7 @@ enum NitroCiFileLayout {
 
 /* ACSV automatic attenuation tracks four players and reverses fades as activity changes. */
 enum AcsvAutoFadeConstants {
+ACSV_AUTO_FADE_WORK_SIZE = 0x60,
     ACSV_AUTO_FADE_PLAYER_COUNT = 4, ACSV_AUTO_FADE_STATE_OFFSET = 0x50,
     ACSV_AUTO_FADE_TWEEN_WORD = 1, ACSV_AUTO_FADE_DOWN_TIME_WORD = 0x15,
     ACSV_AUTO_FADE_UP_TIME_WORD = 0x16, ACSV_AUTO_FADE_DEPTH_WORD = 0x17,
