@@ -536,19 +536,20 @@ done:
     data_0216f234.f8 = 0;
 }
 
-void func_02119eb8(u32 arg0) {
-    void *x;
-    if (*(void **)((u8 *)data_0216f234.f8 + 0x80) != NULL) {
-        x = func_0211ab38();
+void func_02119eb8(u32 animationAddress) {
+    /* Draw a cell animation with the renderer's optional per-sprite depth step. */
+    void *savedDepthStep;
+    if (*(void **)((u8 *)data_0216f234.f8 + CELL_RENDERER_DEPTH_STEP) != NULL) {
+        savedDepthStep = func_0211ab38();
         func_0211ab04(1);
-        func_0211ab28(*(void **)((u8 *)data_0216f234.f8 + 0x80));
-        func_02119b34(arg0);
+        func_0211ab28(*(void **)((u8 *)data_0216f234.f8 + CELL_RENDERER_DEPTH_STEP));
+        func_02119b34(animationAddress);
         func_0211ab04(0);
-        func_0211ab28(x);
+        func_0211ab28(savedDepthStep);
         func_0211ab14();
         return;
     }
-    func_02119b34(arg0);
+    func_02119b34(animationAddress);
 }
 
 #pragma optimization_level 2
