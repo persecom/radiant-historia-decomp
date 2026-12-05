@@ -146,14 +146,15 @@ void func_0211e158(u8 *state) {
     *(u8 **)state += 1;
 }
 
-void func_0211e180(u8 *arg0)
+/* Invoke the RET callback and stop SBC command execution. */
+void func_0211e180(u8 *state)
 {
-  void (*fn)(void *) = *((void (**)(void *)) (arg0 + 0x10));
-  if (fn != NULL)
-  {
-    fn(arg0);
-  }
-  *((u32 *) (arg0 + 8)) |= 0x20;
+    void (*callback)(void *) = (void (*)(void *))((SbcRenderState *)state)->callbacks[1];
+    if (callback != NULL)
+    {
+        callback(state);
+    }
+    ((SbcRenderState *)state)->flags |= SBC_STATE_RETURN;
 }
 
 void func_0211e1a8(u8 *state) {
