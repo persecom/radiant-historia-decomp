@@ -137,12 +137,13 @@ void func_0211e078(u8 *renderObject) {
     }
 }
 
-void func_0211e158(u8 *arg0) {
-    void (*fn)(void *) = *(void (**)(void *))(arg0 + 0xC);
-    if (fn != NULL) {
-        fn(arg0);
+void func_0211e158(u8 *state) {
+    /* Invoke the NOP callback and advance to the next SBC command. */
+    void (*callback)(void *) = (void (*)(void *))((SbcRenderState *)state)->callbacks[0];
+    if (callback != NULL) {
+        callback(state);
     }
-    *(u8 **)arg0 += 1;
+    *(u8 **)state += 1;
 }
 
 void func_0211e180(u8 *arg0)
