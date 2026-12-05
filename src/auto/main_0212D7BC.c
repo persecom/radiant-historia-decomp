@@ -302,11 +302,12 @@ void func_0212dd4c(void *arg0) {
     func_0212e5ac();
 }
 
-void func_0212dd68(void *arg0) {
-    s8 *r6 = (s8 *)arg0;
-    func_0212dce4(r6);
+/* Stop the buffered reader and service ADX until it is idle with no pending buffer. */
+void func_0212dd68(void *readerPtr) {
+    s8 *reader = (s8 *)readerPtr;
+    func_0212dce4(reader);
     for (;;) {
-        if (r6[1] == 1 && *(u32 *)(r6 + 0x28) == 0) {
+        if (reader[BUFFERED_READ_STATE] == 1 && *(u32 *)(reader + BUFFERED_READ_PENDING_BUFFER) == 0) {
             break;
         }
         func_0212bfa4();
