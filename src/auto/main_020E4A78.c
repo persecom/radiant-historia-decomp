@@ -427,18 +427,19 @@ void func_020e57e8(void *arg0, s32 arg1) {
     func_02064cb8(*(void **)((u8 *)arg0 + 0x11c), val);
 }
 
-s32 func_020e580c(void *arg0, void *arg1, s32 arg2) {
-    if (*(s16 *)(*(u8 **)(*(u8 **)arg0 + 0x118) + 0xc) - *(s16 *)((u8 *)arg1 + 0x1c) >= 0) {
-        if (arg2 != 0) {
-            *(s16 *)(*(u8 **)(*(u8 **)arg0 + 0x118) + 0xc) -= *(s16 *)((u8 *)arg1 + 0x1c);
+/* Select an affordable battle skill, optionally spend its MP, and mirror its target kind in the action flags. */
+s32 func_020e580c(void *action, void *skill, s32 spendMp) {
+    if (*(s16 *)(*(u8 **)(*(u8 **)action + BATTLE_COMMAND_ACTOR_DATA) + BATTLE_COMMAND_ACTOR_MP) - *(s16 *)((u8 *)skill + BATTLE_COMMAND_SKILL_MP_COST) >= 0) {
+        if (spendMp != 0) {
+            *(s16 *)(*(u8 **)(*(u8 **)action + BATTLE_COMMAND_ACTOR_DATA) + BATTLE_COMMAND_ACTOR_MP) -= *(s16 *)((u8 *)skill + BATTLE_COMMAND_SKILL_MP_COST);
         }
-        *(void **)((u8 *)arg0 + 8) = arg1;
-        if (*((u8 *)arg1 + 0x14) == 1) {
-            *(u16 *)((u8 *)arg0 + 0xe) |= 2;
+        *(void **)((u8 *)action + BATTLE_ACTION_SKILL) = skill;
+        if (*((u8 *)skill + BATTLE_SKILL_TARGET_KIND) == BATTLE_SKILL_TARGET_KIND_1) {
+            *(u16 *)((u8 *)action + BATTLE_SKILL_ACTION_FLAGS) |= BATTLE_SKILL_ACTION_TARGET_KIND_1;
         } else {
-            *(u16 *)((u8 *)arg0 + 0xe) &= ~2;
+            *(u16 *)((u8 *)action + BATTLE_SKILL_ACTION_FLAGS) &= ~BATTLE_SKILL_ACTION_TARGET_KIND_1;
         }
-        return func_02032c80(arg0, 6);
+        return func_02032c80(action, 6);
     }
     return 0;
 }
