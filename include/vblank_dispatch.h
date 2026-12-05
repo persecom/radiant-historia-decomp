@@ -88,4 +88,10 @@ enum FrameTaskQueueLayout {
     FRAME_TASK_PRIMARY_HEAD = 0xd4, FRAME_TASK_SECONDARY_HEAD = 0xa4,
     FRAME_TASK_NEXT = 0x10
 };
+/* Character drawing registration stores the callback and priority before its queue node. */
+enum CharacterDrawTaskWord {
+    CHARACTER_DRAW_TASK_CALLBACK = 0,
+    CHARACTER_DRAW_TASK_PRIORITY = 1,
+    CHARACTER_DRAW_TASK_QUEUE_NODE = 2
+};
 #endif
