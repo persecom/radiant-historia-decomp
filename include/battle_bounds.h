@@ -57,4 +57,9 @@ enum BattleUiBackgroundLayout {
     BATTLE_UI_BG_ID = 4, BATTLE_UI_BG_CHARACTER_BASE = 13,
     BATTLE_UI_BG_RESOURCE_ID = 101
 };
+/* Battle skill and cell-value markers share an ID-indexed intrusive list. */
+enum BattleValueMarkerLayout {
+    BATTLE_VALUE_MARKER_LIST = 0x2c,
+    BATTLE_VALUE_MARKER_NEXT = 4, BATTLE_VALUE_MARKER_ID = 8
+};
 #endif
