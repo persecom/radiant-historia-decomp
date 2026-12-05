@@ -358,21 +358,22 @@ void func_02008840(u32 channel, const void *source, void *destination, u32 byteC
     }
 }
 
-void func_0200893c(u32 dmaNo) {
-    u32 enabled = func_02008128();
-    volatile u32 *dmaCnt = (volatile u32 *)(0x040000b8 + dmaNo * 12);
+/* Wait for DMA completion with IRQs masked, then reset channel 0 with a dummy transfer. */
+void func_0200893c(u32 dmaChannel) {
+    u32 savedInterruptMask = func_02008128();
+    volatile u32 *dmaControl = (volatile u32 *)(DMA_CONTROL_REGISTER_BASE + dmaChannel * DMA_CHANNEL_REGISTER_BYTES);
 
-    while (*dmaCnt & 0x80000000) {
+    while (*dmaControl & DMA_CONTROL_ENABLE_BUSY) {
     }
 
-    if (dmaNo == 0) {
-        volatile u32 *dmaReg = (volatile u32 *)(0x040000b0 + dmaNo * 12);
-        dmaReg[0] = 0;
-        dmaReg[1] = 0;
-        dmaReg[2] = 0x81400001;
+    if (dmaChannel == 0) {
+        volatile u32 *dmaRegisters = (volatile u32 *)(DMA_REGISTER_BASE + dmaChannel * DMA_CHANNEL_REGISTER_BYTES);
+        dmaRegisters[0] = 0;
+        dmaRegisters[1] = 0;
+        dmaRegisters[2] = DMA_CHANNEL_0_DUMMY_CONTROL;
     }
 
-    func_0200813c(enabled);
+    func_0200813c(savedInterruptMask);
 }
 
 void func_02008998(u32 channel) {
