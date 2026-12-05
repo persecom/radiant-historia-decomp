@@ -464,19 +464,20 @@ void func_02132b10(void **arg0, void **arg1) {
     }
 }
 
-u8 *func_02132b38(u8 *arg0) {
-    s32 i;
-    u8 *p;
-    s32 count;
-    if (*(s8 *)arg0 == 0) {
+/* Find a middleware lookup entry by its fixed-width name; empty names never match. */
+u8 *func_02132b38(u8 *name) {
+    s32 entryIndex;
+    u8 *entry;
+    s32 entryCount;
+    if (*(s8 *)name == 0) {
         return NULL;
     }
-    i = 0;
-    count = data_021749c8[0];
-    p = (u8 *)data_021749c8[1];
-    for (; i < count; i++, p += 0x10) {
-        if (func_02016f58(p, arg0, 0xc) == 0) {
-            return p;
+    entryIndex = 0;
+    entryCount = data_021749c8[0];
+    entry = (u8 *)data_021749c8[1];
+    for (; entryIndex < entryCount; entryIndex++, entry += CRI_NAME_LOOKUP_ENTRY_BYTES) {
+        if (func_02016f58(entry, name, CRI_NAME_LOOKUP_NAME_BYTES) == 0) {
+            return entry;
         }
     }
     return NULL;
