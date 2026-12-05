@@ -1,5 +1,6 @@
 /* 11 functions from 0x020EB180 to 0x020EC12C (main), found by ds-decomp. */
 #include "common.h"
+#include "sprite_transfer_animation.h"
 static inline s32 has_02118f24_data(u8 *p) { s32 r = 1; if (!*(void **)(p + 12)) r = 0; return r; }
 extern s32 data_02162834[3];
 void func_02117be0(void *, s32);
@@ -273,14 +274,15 @@ void func_020ebc24(u8 *resource) {
     }
 }
 
-void func_020ebc94(u8 *arg0, u32 arg1, s32 arg2) {
-    u8 *p4 = *(u8 **)(arg0 + 4);
-    u8 *p58 = *(u8 **)(*(u8 **)(arg0 + 8) + 0x58);
-    void *res = func_02117630(*(u8 **)(p58 + 0xc), arg1);
+/* Initialize a sprite's cell animation sequence and its texture transfer. */
+void func_020ebc94(u8 *sprite, u32 sequenceIndex, s32 unused) {
+    u8 *image = *(u8 **)(sprite + SPRITE_TRANSFER_IMAGE);
+    u8 *resources = *(u8 **)(*(u8 **)(sprite + SPRITE_TRANSFER_ANIMATION) + SPRITE_TRANSFER_RESOURCES);
+    void *sequence = func_02117630(*(u8 **)(resources + SPRITE_TRANSFER_SEQUENCE_BANK), sequenceIndex);
 
-    func_0211903c(*(u8 **)(arg0 + 8), res, *(void **)(p58 + 4), *(void **)(arg0 + 0x10),
-                  *(s32 *)(arg0 + 0x24), -1, -1, 0,
-                  *(s32 *)(p4 + 0x14), *(s32 *)(p4 + 0x10));
+    func_0211903c(*(u8 **)(sprite + SPRITE_TRANSFER_ANIMATION), sequence, *(void **)(resources + SPRITE_TRANSFER_CELL_BANK), *(void **)(sprite + SPRITE_TRANSFER_HANDLE),
+                  *(s32 *)(sprite + SPRITE_TRANSFER_DESTINATION), SPRITE_TRANSFER_UNUSED_DESTINATION, SPRITE_TRANSFER_UNUSED_DESTINATION, 0,
+                  *(s32 *)(image + SPRITE_TRANSFER_TEXTURE_SOURCE), *(s32 *)(image + SPRITE_TRANSFER_SOURCE_BYTES));
 }
 
 #pragma optimization_level 3
