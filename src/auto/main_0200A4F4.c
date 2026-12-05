@@ -159,23 +159,24 @@ s32 func_0200a6c0(s32 arg0, s32 arg1) {
     } *work = (void *)0x02fffc00;
     return (work->ready[arg1] & (1 << arg0)) ? 1 : 0;
 }
-u32 func_0200a928(u8 *arg0, u32 arg1) {
-    s32 irq;
-    u32 ret = arg1;
+/* Wait for an asynchronous file result, then consume its completion flag. */
+u32 func_0200a928(u8 *file, u32 initialResult) {
+    s32 savedIrqState;
+    u32 result = initialResult;
     u32 flags;
-    if (arg1 == 0x100) {
-        irq = func_02008128();
-        if ((*(u32 *)(arg0 + 0xc) & 8) == 0) {
+    if (initialResult == FS_RESULT_ASYNC) {
+        savedIrqState = func_02008128();
+        if ((*(u32 *)(file + FS_FILE_FLAGS_OFFSET) & 8) == 0) {
             do {
-                func_02006510(arg0 + 0x18);
-            } while ((*(u32 *)(arg0 + 0xc) & 8) == 0);
+                func_02006510(file + FS_FILE_WAIT_QUEUE_OFFSET);
+            } while ((*(u32 *)(file + FS_FILE_FLAGS_OFFSET) & 8) == 0);
         }
-        func_0200813c(irq);
-        flags = *(u32 *)(arg0 + 0xc) & ~8;
-        ret = *(u32 *)(arg0 + 0x14);
-        *(u32 *)(arg0 + 0xc) = flags;
+        func_0200813c(savedIrqState);
+        flags = *(u32 *)(file + FS_FILE_FLAGS_OFFSET) & ~8;
+        result = *(u32 *)(file + FS_FILE_RESULT_OFFSET);
+        *(u32 *)(file + FS_FILE_FLAGS_OFFSET) = flags;
     }
-    return ret;
+    return result;
 }
 /* Unlink a completed file command, record its result, and wake waiting threads. */
 void func_0200a884(u8 *file, u32 result) {
