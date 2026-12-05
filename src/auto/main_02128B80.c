@@ -363,21 +363,22 @@ void func_02129490(arg0)
 void func_021294c4(void) {
 }
 
-void func_021294c8(void *arg0) {
-    u8 *p = arg0;
-    u32 p1 = *(u32 *)(p + 8);
-    if (p1 != 0) {
-        if (func_0212dbe8(p1) == 4) {
-            *(s16 *)(p + 0x60) = -1;
-            p[1] = 6;
+void func_021294c8(void *playerHandle) {
+    /* Put the stream player into its error state when either input reports failure. */
+    u8 *player = playerHandle;
+    u32 reader = *(u32 *)(player + AUDIO_PLAYER_READER);
+    if (reader != 0) {
+        if (func_0212dbe8(reader) == AUDIO_READER_ERROR) {
+            *(s16 *)(player + AUDIO_PLAYER_ERROR_CODE) = -1;
+            player[AUDIO_PLAYER_STATE] = AUDIO_PLAYER_ERROR;
         }
     }
     {
-        u32 p2 = *(u32 *)(p + 0x94);
-        if (p2 != 0) {
-            if (func_0212e5f0(p2) == 3) {
-                *(s16 *)(p + 0x60) = -1;
-                p[1] = 6;
+        u32 secondaryInput = *(u32 *)(player + 0x94);
+        if (secondaryInput != 0) {
+            if (func_0212e5f0(secondaryInput) == 3) {
+                *(s16 *)(player + AUDIO_PLAYER_ERROR_CODE) = -1;
+                player[AUDIO_PLAYER_STATE] = AUDIO_PLAYER_ERROR;
             }
         }
     }
