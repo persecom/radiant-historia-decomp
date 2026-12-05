@@ -1214,6 +1214,7 @@ enum NNSG3dGlobalLayout {
     G3D_GLB_BASE_SCALE_Y = 0xf0,
     G3D_GLB_BASE_SCALE_Z = 0xf4,
     G3D_GLB_FLAGS = 0xfc,
+    G3D_GLB_INVERSE_VIEW_VALID = 0x8,
     G3D_FX_ONE = 0x1000
 };
 
