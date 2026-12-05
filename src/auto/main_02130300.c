@@ -158,12 +158,13 @@ void func_02130300(void *bs, u8 *hdr, s32 bit_alloc[][32], s32 scalefactor[][3][
   }
 }
 #pragma pop
-void func_02130858(u32 *arg0, u32 *arg1) {
-    if (arg0 != NULL) {
-        *arg0 = data_0215a0d8[0];
+void func_02130858(u32 *tableAddress, u32 *tableSize) {
+    /* Return the built-in AHX initialization table address and byte size when requested. */
+    if (tableAddress != NULL) {
+        *tableAddress = data_0215a0d8[0];
     }
-    if (arg1 != NULL) {
-        *arg1 = data_0215a0d8[1];
+    if (tableSize != NULL) {
+        *tableSize = data_0215a0d8[1];
     }
 }
 
