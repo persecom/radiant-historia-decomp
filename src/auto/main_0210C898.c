@@ -251,8 +251,9 @@ extern s32 func_021095d0(void *);
 extern void func_021093b0(void *);
 extern s32 func_02109444(void *);
 extern void *func_0210ca88(void *, s32);
-s32 func_0210cc54(const char *arg0) {
-    if (func_020123f0(arg0, *(const char **)((u8 *)data_021626e8.f4 + 8)) != 0) {
+s32 func_0210cc54(const char *fieldName) {
+    /* Consume the current section-file field only when its text matches. */
+    if (func_020123f0(fieldName, *(const char **)((u8 *)data_021626e8.f4 + SECTION_TEXT_CURSOR)) != 0) {
         return 0;
     }
     func_021093f0(data_021626e8.f4);
