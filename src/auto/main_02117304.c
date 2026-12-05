@@ -144,17 +144,18 @@ void func_0211748c(u32 *arg0, u32 arg1, u32 arg2) {
     arg0[3] = 0;
 }
 
-s32 func_021174a8(arg0, arg1)
-void *arg0;
-void **arg1;
+s32 func_021174a8(resourceFile, animationBank)
+void *resourceFile;
+void **animationBank;
 {
-    u8 *r4 = func_02117904(arg0, 0x41424e4b);
-    if (r4 != NULL) {
-        func_021174f0(r4 + 8);
-        *arg1 = r4 + 8;
+    /* Find the animation bank block and unpack its internal offsets. */
+    u8 *block = func_02117904(resourceFile, NITRO_ANIMATION_BANK_BLOCK_SIGNATURE);
+    if (block != NULL) {
+        func_021174f0(block + NITRO_RESOURCE_BLOCK_HEADER_BYTES);
+        *animationBank = block + NITRO_RESOURCE_BLOCK_HEADER_BYTES;
         return 1;
     }
-    *arg1 = NULL;
+    *animationBank = NULL;
     return 0;
 }
 
