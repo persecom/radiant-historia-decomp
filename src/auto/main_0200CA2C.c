@@ -272,18 +272,19 @@ s32 func_0200cee8(void *arg0, u8 *arg1, u32 arg2, void *arg3) {
     return res;
 }
 
-s32 func_0200cf30(void *arg0, u8 *arg1, u32 arg2, u32 arg3, u32 *arg4) {
-    s32 res;
-    *(u32 *)(arg1 + 0x30) = arg2;
-    *(u32 *)(arg1 + 0x34) = arg3;
-    *(u32 *)(arg1 + 0x38) = *arg4;
-    res = func_0200cb40(arg1, 7, 1);
-    if (res == 0) {
-        *(u32 *)(arg1 + 0xc) = (*(u32 *)(arg1 + 0xc) | 0x10) & ~0x20;
-        *(void **)(arg1 + 4) = arg1 + 0x20;
-        *(void **)(arg1 + 8) = arg0;
+s32 func_0200cf30(void *archive, u8 *file, u32 start, u32 end, u32 *fileId) {
+    /* Open an explicit archive byte range and attach its state to the file handle. */
+    s32 result;
+    *(u32 *)(file + FS_OPEN_START) = start;
+    *(u32 *)(file + FS_OPEN_END_OR_ID) = end;
+    *(u32 *)(file + FS_OPEN_FILE_ID) = *fileId;
+    result = func_0200cb40(file, FS_COMMAND_OPEN_FILE_DIRECT, 1);
+    if (result == 0) {
+        *(u32 *)(file + FS_FILE_FLAGS_OFFSET) = (*(u32 *)(file + FS_FILE_FLAGS_OFFSET) | FS_HANDLE_REGULAR_FILE) & ~FS_HANDLE_DIRECTORY;
+        *(void **)(file + FS_MEMORY_FILE_STATE) = file + FS_FILE_DIRECTORY_POSITION;
+        *(void **)(file + FS_FILE_ARCHIVE_OFFSET) = archive;
     }
-    return res;
+    return result;
 }
 
 s32 func_0200cf84(void *arg0, u8 *arg1) {
