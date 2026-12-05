@@ -503,10 +503,11 @@ extern u8 data_0215fa2c[4];
 extern void CpuSet(const void *, void *, u32);
 extern s32 func_0200a6e4(s32, s32, s32);
 extern void WaitByLoop(s32);
+/* Clear cartridge initialization state and reserve its Slot-2 lock ID. */
 void func_0201101c(void) {
-    u32 zero = 0;
-    CpuSet(&zero, data_0215fa30, 0x05000001);
-    *(u16 *)(data_0215fa2c + 6) = func_02005df8();
+    u32 clearValue = 0;
+    CpuSet(&clearValue, data_0215fa30, CTRDG_CPU_SET_CLEAR_WORD);
+    *(u16 *)(data_0215fa2c + CTRDG_LOCK_ID_OFFSET) = func_02005df8();
 }
 
 extern u8 data_0215fa2c[];
