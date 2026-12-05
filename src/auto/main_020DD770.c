@@ -299,10 +299,11 @@ void func_020ddcd4(u8 *actor) {
     *(s32 *)(actor + 0x38) = velocityZ;
 }
 
-void func_020ddd5c(u8 *arg0) {
-    s32 a = *(s32 *)data_02160a68.unk00;
-    s32 b = *(s32 *)(arg0 + 0x78) << 12;
-    *(s32 *)(arg0 + 0x4c) = (s32)(((s64)a * b + 0x800) >> 12);
+/* Apply the global movement scale to the actor's speed in 20.12 fixed point. */
+void func_020ddd5c(u8 *actor) {
+    s32 movementScale = *(s32 *)data_02160a68.unk00;
+    s32 speedFixed = *(s32 *)(actor + FIELD_ACTOR_MOVE_SCALE) << 12;
+    *(s32 *)(actor + ACTOR_HORIZONTAL_SPEED) = (s32)(((s64)movementScale * speedFixed + 0x800) >> 12);
 }
 
 #pragma push
