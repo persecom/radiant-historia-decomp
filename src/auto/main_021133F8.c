@@ -471,13 +471,14 @@ void func_02113d5c(void *arg0, u16 arg1) {
     }
 }
 
-void func_02113d7c(void *arg0, u16 arg1, u16 arg2) {
-    if (*(void * volatile *)arg0 == NULL) {
+/* Assign an owner/instance tag pair to an occupied sound handle. */
+void func_02113d7c(void *handle, u16 ownerTag, u16 instanceTag) {
+    if (*(void * volatile *)handle == NULL) {
         return;
     }
-    *(u16 *)((u8 *)*(void * volatile *)arg0 + 0x34) = 2;
-    *(u16 *)((u8 *)*(void * volatile *)arg0 + 0x38) = arg1;
-    *(u16 *)((u8 *)*(void * volatile *)arg0 + 0x3a) = arg2;
+    *(u16 *)((u8 *)*(void * volatile *)handle + ACTIVE_SOUND_TAG_MODE) = ACTIVE_SOUND_TAG_PAIR;
+    *(u16 *)((u8 *)*(void * volatile *)handle + ACTIVE_SOUND_OWNER_TAG) = ownerTag;
+    *(u16 *)((u8 *)*(void * volatile *)handle + ACTIVE_SOUND_INSTANCE_TAG) = instanceTag;
 }
 
 extern void func_021167ac(void *, s32);
