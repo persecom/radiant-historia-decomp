@@ -187,6 +187,7 @@ void func_021324b4(void) {
     data_021749c4++;
 }
 
+/* Release an AHX reference, releasing the shared decoder on the final reference. */
 void func_02132568(void) {
     if (data_021749c4 == 1) {
         func_0212f79c();
