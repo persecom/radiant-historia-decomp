@@ -391,15 +391,16 @@ u8 *func_02120f94(u8 *arg0) {
     return arg0 + *(u32 *)(arg0 + off);
 }
 
-u8 *func_02120fa4(u8 *arg0) {
-    u32 *offs = (u32 *)(arg0 + *(u16 *)(arg0 + 0xc));
-    if (*(u16 *)(arg0 + 0xe) == 1) {
-        if (*(u32 *)arg0 == 0x30585442) {
-            return arg0 + offs[0];
+/* Locate the texture block in a Nitro 3D texture or combined model file. */
+u8 *func_02120fa4(u8 *resourceFile) {
+    u32 *blockOffsets = (u32 *)(resourceFile + *(u16 *)(resourceFile + NITRO3D_FILE_HEADER_SIZE));
+    if (*(u16 *)(resourceFile + NITRO3D_FILE_BLOCK_COUNT) == 1) {
+        if (*(u32 *)resourceFile == NITRO3D_BTX0) {
+            return resourceFile + blockOffsets[0];
         }
         return NULL;
     }
-    return arg0 + offs[1];
+    return resourceFile + blockOffsets[1];
 }
 
 /* Return the indexed model from a Nitro 3D model file, or NULL when absent. */
