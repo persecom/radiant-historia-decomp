@@ -83,10 +83,11 @@ void func_020d8e80(void) {
 }
 
 void func_020d8f50(void) {
-    u8 **p = &data_02160258;
-    if (*p != NULL) {
-        func_0210c5dc(*p);
-        *p = NULL;
+    /* Free the battle camera and clear its shared pointer. */
+    u8 **cameraAddress = &data_02160258;
+    if (*cameraAddress != NULL) {
+        func_0210c5dc(*cameraAddress);
+        *cameraAddress = NULL;
     }
 }
 
