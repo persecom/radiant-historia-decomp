@@ -181,9 +181,10 @@ s32 func_021343a0(u8 *handle, s32 sectorOffset, s32 origin) {
     return *(s32 *)(handle + NITRO_CI_SECTOR_POSITION);
 }
 
-s32 func_0213443c(u8 *arg0) {
-    if (arg0 != NULL) {
-        return *(s32 *)(arg0 + 0x64);
+s32 func_0213443c(u8 *handle) {
+    /* Return the CRI file's sector cursor, reporting a null handle through the error callback. */
+    if (handle != NULL) {
+        return *(s32 *)(handle + NITRO_CI_SECTOR_POSITION);
     }
     func_02133dd0(0, data_0215bd2c);
     return 0;
