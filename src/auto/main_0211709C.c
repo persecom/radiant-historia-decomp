@@ -99,16 +99,17 @@ void func_02117198(void* heap)
     *(void**)((u8*)heap + 0x2C) = NULL;
 }
 
+/* Free all tail allocations and reset the tail cursor in every saved heap state. */
 void func_021171ac(void* heap)
 {
-    u8* state = *(u8**)((u8*)heap + 0x2C);
+    FrameHeapState* state = *(FrameHeapState**)((u8*)heap + FRAME_HEAP_SAVED_STATE);
 
     while (state != NULL) {
-        *(u8**)(state + 0x8) = *(u8**)((u8*)heap + 0x1C);
-        state = *(u8**)(state + 0xC);
+        state->tail = *(u8**)&((HeapHeader*)heap)->end;
+        state = state->next;
     }
 
-    *(u8**)((u8*)heap + 0x28) = *(u8**)((u8*)heap + 0x1C);
+    *(u8**)((u8*)heap + FRAME_HEAP_TAIL) = *(u8**)&((HeapHeader*)heap)->end;
 }
 
 /* Align the supplied memory bounds and create a frame heap if its header fits. */
