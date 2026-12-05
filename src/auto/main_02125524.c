@@ -424,20 +424,21 @@ void func_02125d00(void *handle, u32 fadeTime1, u32 fadeTime2) {
     func_02126a58(*playerSlot, ticks);
 }
 
-void **func_02125dc4(void *arg0) {
-    void **ret = NULL;
-    if (arg0 == NULL) {
-        s32 i;
-        for (i = 0; i < 4; i++) {
-            if (*(u32 *)(data_02173198 + i * 0x68 + 4) == 0) {
-                ret = (void **)(data_0217319c + i * 0x68);
+void **func_02125dc4(void *handle) {
+    /* Resolve a player handle, or find the first unused ADX player slot for a new handle. */
+    void **playerSlot = NULL;
+    if (handle == NULL) {
+        s32 slotIndex;
+        for (slotIndex = 0; slotIndex < 4; slotIndex++) {
+            if (*(u32 *)(data_02173198 + slotIndex * 0x68 + 4) == 0) {
+                playerSlot = (void **)(data_0217319c + slotIndex * 0x68);
                 break;
             }
         }
     } else {
-        ret = *(void ***)((u8 *)arg0 + 4);
+        playerSlot = *(void ***)((u8 *)handle + 4);
     }
-    return ret;
+    return playerSlot;
 }
 
 #pragma opt_propagation off
