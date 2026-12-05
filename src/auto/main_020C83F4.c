@@ -242,13 +242,14 @@ void func_020c8818(void *widget) {
     func_020c7838(widget);
 }
 
-s32 func_020c885c(u8 *arg0) {
-    if (func_020c73c0(arg0) == 0) {
-        return 2;
+/* Draw the composite widget's base and children when its visibility gate permits. */
+s32 func_020c885c(u8 *widget) {
+    if (func_020c73c0(widget) == 0) {
+        return UI_WIDGET_DRAW_SKIPPED;
     }
-    func_020c786c(arg0);
-    func_020c9b64(*(void **)(arg0 + 0x54));
-    return 0;
+    func_020c786c(widget);
+    func_020c9b64(*(void **)(widget + COMPOSITE_WIDGET_CHILDREN));
+    return UI_WIDGET_DRAW_COMPLETE;
 }
 
 #pragma scheduling off
