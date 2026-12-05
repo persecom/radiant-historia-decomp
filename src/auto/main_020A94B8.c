@@ -351,13 +351,14 @@ void func_020a9ac8(u8 **arg0) {
     }
 }
 
-void func_020a9af0(u8 *arg0, u16 arg1, u16 arg2) {
-    *(u16 *)(arg0 + 0x1a) = arg1;
-    *(u16 *)(arg0 + 0x1c) = arg2;
-    *(u16 *)(arg0 + 0x18) = 0;
-    func_021167ac(arg0, 0xc);
-    func_021167ac(arg0 + 0xc, 4);
-    func_020a9b28(arg0);
+/* Initialize cell coordinates and lists, then populate its decoration pattern. */
+void func_020a9af0(u8 *cell, u16 row, u16 column) {
+    *(u16 *)(cell + MAP_CELL_GRID_ROW) = row;
+    *(u16 *)(cell + MAP_CELL_GRID_COLUMN) = column;
+    *(u16 *)(cell + MAP_CELL_FLAGS) = 0;
+    func_021167ac(cell, MAP_DECORATION_LINK_OFFSET);
+    func_021167ac(cell + MAP_CELL_SELECTIONS, MAP_SELECTION_LINK_OFFSET);
+    func_020a9b28(cell);
 }
 
 void func_020a9b28(void *arg0) {
