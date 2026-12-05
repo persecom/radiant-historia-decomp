@@ -225,16 +225,17 @@ void func_020c87f8(void *arg0) {
     }
 }
 
-void func_020c8818(void *arg0) {
-    if (*(void **)((u8 *)arg0 + 0x54) != NULL) {
-        func_020c9940(*(void **)((u8 *)arg0 + 0x54));
-        if (*(void **)((u8 *)arg0 + 0x54) != NULL) {
-            func_0210c5dc(*(void **)((u8 *)arg0 + 0x54));
-            *(void **)((u8 *)arg0 + 0x54) = NULL;
+/* Destroy the composite widget's child list, then release its base widget resources. */
+void func_020c8818(void *widget) {
+    if (*(void **)((u8 *)widget + COMPOSITE_WIDGET_CHILDREN) != NULL) {
+        func_020c9940(*(void **)((u8 *)widget + COMPOSITE_WIDGET_CHILDREN));
+        if (*(void **)((u8 *)widget + COMPOSITE_WIDGET_CHILDREN) != NULL) {
+            func_0210c5dc(*(void **)((u8 *)widget + COMPOSITE_WIDGET_CHILDREN));
+            *(void **)((u8 *)widget + COMPOSITE_WIDGET_CHILDREN) = NULL;
         }
-        *(void **)((u8 *)arg0 + 0x54) = NULL;
+        *(void **)((u8 *)widget + COMPOSITE_WIDGET_CHILDREN) = NULL;
     }
-    func_020c7838(arg0);
+    func_020c7838(widget);
 }
 
 s32 func_020c885c(u8 *arg0) {
