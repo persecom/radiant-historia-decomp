@@ -270,20 +270,21 @@ void *func_020aa3b0(void) {
 }
 
 extern void func_020aa39c(void *);
-void func_020aa3e0(u8 *arg0) {
-    u8 *node;
-    if (arg0 == NULL) {
+/* Unlink and free every world fog entry, then free its owning group. */
+void func_020aa3e0(u8 *fogGroup) {
+    u8 *fogEntry;
+    if (fogGroup == NULL) {
         return;
     }
-    node = *(u8 **)(arg0 + 8);
-    while (node != NULL) {
-        u8 *next = *(u8 **)(node + 4);
-        linked_list_remove(arg0 + 8, node);
-        func_020aa39c(node);
-        node = next;
+    fogEntry = *(u8 **)(fogGroup + WORLD_FOG_GROUP_ENTRIES);
+    while (fogEntry != NULL) {
+        u8 *nextEntry = *(u8 **)(fogEntry + INTRUSIVE_LINK_NEXT);
+        linked_list_remove(fogGroup + WORLD_FOG_GROUP_ENTRIES, fogEntry);
+        func_020aa39c(fogEntry);
+        fogEntry = nextEntry;
     }
-    if (arg0 != NULL) {
-        func_0210c5dc(arg0);
+    if (fogGroup != NULL) {
+        func_0210c5dc(fogGroup);
     }
 }
 
