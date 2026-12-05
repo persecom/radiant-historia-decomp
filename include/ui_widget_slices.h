@@ -13,4 +13,10 @@ enum UiWidgetSliceLayout {
     UI_WIDGET_HORIZONTAL_SLICE_COUNT = 3,
     UI_WIDGET_NINE_SLICE_COUNT = 9
 };
+/* Scalar animation widget fields; the signed step stops at the target. */
+enum UiScalarAnimationLayout {
+    UI_SCALAR_VALUE = 0x4c,
+    UI_SCALAR_TARGET = 0x54,
+    UI_SCALAR_STEP = 0x58
+};
 #endif
