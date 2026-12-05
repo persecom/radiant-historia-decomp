@@ -202,9 +202,10 @@ void func_020c2694(void) {
     }
 }
 
-void func_020c2708(u8 arg0) {
-    func_020c2734(arg0, 0, 0);
-    func_020c27b4(arg0, 3, 0);
+/* Append both actor lists to this battle-order group, starting the second list at tie-break 3. */
+void func_020c2708(u8 groupId) {
+    func_020c2734(groupId, 0, 0);
+    func_020c27b4(groupId, 3, 0);
 }
 
 void func_020c2734(u8 groupId, s8 tieBreak, u32 suppressSpeedJitter) {
