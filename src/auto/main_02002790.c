@@ -27,12 +27,13 @@ extern u16 data_02145ba0;
 extern void func_02002028(u32);
 extern s32 func_02001ff4(void);
 
+/* Enable the main display, restoring its saved mode or selecting graphics mode. */
 void func_02002790(void) {
     data_02145ba0 = 1;
-    if (data_0215cd20 != 0) {
-        *(volatile u32 *)0x04000000 = (*(volatile u32 *)0x04000000 & ~0x30000) | (data_0215cd20 << 16);
+    if (data_0215cd20 != GX_DISPLAY_MODE_OFF) {
+        *(volatile u32 *)GX_REG_DISPCNT = (*(volatile u32 *)GX_REG_DISPCNT & ~GX_DISPLAY_MODE_MASK) | (data_0215cd20 << GX_DISPLAY_MODE_SHIFT);
     } else {
-        *(volatile u32 *)0x04000000 |= 0x10000;
+        *(volatile u32 *)GX_REG_DISPCNT |= GX_DISPLAY_MODE_GRAPHICS_BITS;
     }
 }
 
