@@ -484,15 +484,16 @@ void func_0200d3f4(void *archive, u32 base, u32 allocationTable, u32 allocationT
 
 extern const u8 data_0213e964[];
 extern s32 func_0200d140(void *, void *, void *);
-BOOL func_0200d460(u8 *arg0, void *arg1) {
-    BOOL ret = FALSE;
-    u8 *arc = *(u8 **)(arg0 + 8);
-    if (*(const void **)(arc + 0x24) == data_0213e964) {
-        if (func_0200d140(arc, arg0, arg1) == 0) {
-            ret = TRUE;
+/* Query the file length directly when its archive uses the built-in command table. */
+BOOL func_0200d460(u8 *file, void *lengthOut) {
+    BOOL succeeded = FALSE;
+    u8 *archive = *(u8 **)(file + FS_FILE_ARCHIVE);
+    if (*(const void **)(archive + FS_ARCHIVE_COMMAND_TABLE) == data_0213e964) {
+        if (func_0200d140(archive, file, lengthOut) == 0) {
+            succeeded = TRUE;
         }
     }
-    return ret;
+    return succeeded;
 }
 
 extern s32 func_0200d15c(void *, void *, void *);
