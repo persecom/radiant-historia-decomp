@@ -3,6 +3,13 @@
 #ifndef COMMON_H
 #define COMMON_H
 
+/* Status parameters in a battle effect definition, before conversion to a live entry. */
+enum BattleStatusEffectLayout {
+    BATTLE_STATUS_EFFECT_KIND = 2,
+    BATTLE_STATUS_EFFECT_ARG0 = 6, BATTLE_STATUS_EFFECT_ARG1 = 8,
+    BATTLE_STATUS_EFFECT_ARG2 = 0xa, BATTLE_STATUS_EFFECT_DURATION = 0x10
+};
+
 /* Save-menu sprite lists share a 16-bit identifier and intrusive next pointer. */
 enum SaveSpriteLookupLayout {
     SAVE_SPRITE_LIST_MODE_0 = 1, SAVE_SPRITE_LIST_MODE_1 = 2,
