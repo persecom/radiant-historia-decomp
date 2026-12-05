@@ -250,10 +250,11 @@ void func_0210dc00(void *task) {
     func_0200813c(interruptState);
 }
 
-void func_0210dc2c(void *arg0) {
-    s32 irq = func_02008128();
-    linked_list_remove(data_021628c8, arg0);
-    func_0200813c(irq);
+/* Remove a frame task from the queue with interrupts disabled. */
+void func_0210dc2c(void *task) {
+    s32 interruptState = func_02008128();
+    linked_list_remove(data_021628c8, task);
+    func_0200813c(interruptState);
 }
 
 void func_0210dc58(s32 arg0) {
