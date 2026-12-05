@@ -232,10 +232,11 @@ s32 func_0212bcd0(s16 *header, s32 availableBytes, s16 *dataOffset) {
     return 0;
 }
 
+/* Initialize the shared CRI error buffer and clear its callback registration. */
 void func_0212bd48(void) {
-    func_02013878(data_021739ac, 0, 0x100);
-    data_02173984[0] = 0;
-    data_02173984[1] = 0;
+    func_02013878(data_021739ac, 0, CRI_ERROR_MESSAGE_BYTES);
+    data_02173984[CRI_ERROR_CALLBACK_FUNCTION] = 0;
+    data_02173984[CRI_ERROR_CALLBACK_CONTEXT] = 0;
 }
 
 /* Clear the shared CRI error message and unregister its callback. */
