@@ -10,6 +10,10 @@ enum FsArchiveNameConstants {
     FS_ARCHIVE_NEXT_OFFSET = 4,
     FS_ARCHIVE_NAME_REGISTERED = 1
 };
+/* Temporary archive commands use a 72-byte file handle with the archive at word two. */
+enum FsTemporaryFileLayout {
+    FS_TEMPORARY_FILE_WORDS = 0x12, FS_FILE_ARCHIVE_WORD = 2
+};
 /* Temporary find-path request overlays a file's command argument area. */
 enum FsFindPathLayout {
     FS_FIND_PATH_FILE_BYTES = 0x48, FS_FIND_PATH_COMMAND = 4,
