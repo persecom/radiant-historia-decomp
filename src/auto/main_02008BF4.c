@@ -579,8 +579,9 @@ void func_02009780(u32 leftOutput, u32 rightOutput, u32 channel1Output, u32 chan
     func_020097f0(SOUND_COMMAND_SET_OUTPUT_SELECTOR, leftOutput, rightOutput, channel1Output, channel3Output);
 }
 
-void func_020097a8(u32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    func_020097f0(6, arg0, arg1, arg2, arg3);
+void func_020097a8(u32 playerIndex, s32 parameterOffset, s32 value, s32 parameterSize) {
+    /* Queue a sequence player parameter write at the specified offset and width. */
+    func_020097f0(SOUND_COMMAND_SET_PLAYER_PARAMETER, playerIndex, parameterOffset, value, parameterSize);
 }
 
 void func_020097d0(u32 arg0) {
