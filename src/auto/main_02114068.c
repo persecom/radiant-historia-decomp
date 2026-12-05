@@ -198,16 +198,17 @@ void func_02114160(u8 *arg0) {
     func_02116720((s32 *)(arg0 + 0x1c), 0x7f00, 1);
 }
 
-void func_021141a8(void *arg0, u8 *arg1) {
-    void *obj = func_02116958(arg0, NULL);
-    while (obj != NULL) {
-        if (arg1[0x3d] < ((u8 *)obj)[0x3d]) {
+/* Insert a sound into its owner's list in ascending priority order. */
+void func_021141a8(void *ownerList, u8 *sound) {
+    void *existingSound = func_02116958(ownerList, NULL);
+    while (existingSound != NULL) {
+        if (sound[ACTIVE_SOUND_PRIORITY] < ((u8 *)existingSound)[ACTIVE_SOUND_PRIORITY]) {
             break;
         }
-        obj = func_02116958(arg0, obj);
+        existingSound = func_02116958(ownerList, existingSound);
     }
-    func_02116894(arg0, obj, arg1);
-    *(u32 *)(arg1 + 4) = (u32)arg0;
+    func_02116894(ownerList, existingSound, sound);
+    *(u32 *)(sound + ACTIVE_SOUND_OWNER_LIST) = (u32)ownerList;
 }
 
 extern void func_02115368(void *);
