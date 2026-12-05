@@ -1,6 +1,14 @@
 #ifndef QUAD_RENDERER_H
 #define QUAD_RENDERER_H
 
+/* Rectangle registry: a control byte precedes an intrusive list of rectangle records. */
+enum OverlayRectangleRegistryLayout {
+    OVERLAY_RECTANGLE_LIST = 4,
+    OVERLAY_RECTANGLE_REGISTRY_BYTES = 0x10,
+    OVERLAY_RECTANGLE_LINK_OFFSET = 0x14,
+    OVERLAY_RECTANGLE_RECORD_BYTES = 0x1c
+};
+
 /* Overlay quad bounds advance by signed per-frame deltas. */
 typedef struct AnimatedOverlayQuad {
     s16 unk00;
