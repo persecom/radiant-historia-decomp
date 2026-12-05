@@ -81,6 +81,12 @@ enum CardRemovalStateWord {
     CARD_REMOVAL_DETECTED = 1,
     CARD_REMOVAL_CALLBACK = 2
 };
+/* B7 starts a 512-byte ROM read using timing copied from the boot header. */
+#define CARD_ROM_READ_OPCODE 0xb7
+#define CARD_ROM_READ_CONTROL_REGISTER 0x040001a4
+#define CARD_BOOT_ROM_CONTROL_ADDRESS 0x02fffae0
+#define CARD_ROM_BLOCK_SIZE_MASK 0x07000000
+#define CARD_ROM_READ_START_512 0xa1000000
 /* Command writes select the ROM bus and enable transfer-complete interrupts. */
 enum CardCommandRegisters {
     CARD_AUXSPICNT_REGISTER = 0x040001a0,
