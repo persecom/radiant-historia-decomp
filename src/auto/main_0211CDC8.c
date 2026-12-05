@@ -410,11 +410,12 @@ void func_0211d814(void) {
     func_02001194(baseCameraMatrix, data_0217035c);
 }
 
+/* Lazily compute and return the cached inverse base-camera matrix. */
 void *func_0211d878(void) {
-    u8 *p = data_021701fc;
-    if ((*(u32 *)(p + 0xfc) & 0x80) == 0) {
+    u8 *globalState = data_021701fc;
+    if ((*(u32 *)(globalState + G3D_GLB_FLAGS) & G3D_GLB_INVERSE_BASE_CAMERA_VALID) == 0) {
         func_0211d814();
-        *(u32 *)(p + 0xfc) |= 0x80;
+        *(u32 *)(globalState + G3D_GLB_FLAGS) |= G3D_GLB_INVERSE_BASE_CAMERA_VALID;
     }
     return data_0217032c;
 }
