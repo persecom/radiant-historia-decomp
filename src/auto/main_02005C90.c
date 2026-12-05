@@ -506,11 +506,12 @@ void func_02006560(void *waitQueue, u32 unused) {
     func_0200813c(interruptState);
 }
 
-void func_020065c8(void *arg0) {
-    u32 cookie = func_02008128();
-    *(u32 *)((u8 *)arg0 + 0x64) = 1;
+/* Mark a thread ready and reschedule while interrupts are masked. */
+void func_020065c8(void *thread) {
+    u32 savedInterruptMask = func_02008128();
+    *(u32 *)((u8 *)thread + THREAD_CONTEXT_STATE_OFFSET) = THREAD_STATE_READY;
     func_020060b8();
-    func_0200813c(cookie);
+    func_0200813c(savedInterruptMask);
 }
 
 u8 *func_020065f0(void) {
