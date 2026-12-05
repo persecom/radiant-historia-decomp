@@ -207,15 +207,16 @@ s32 func_0200e830(u32 arg0, u32 arg1) {
 }
 
 s32 func_0200e85c(void) {
-    s32 result;
-    s32 ret = func_0200e830((u32)func_0200e314, (u32)&result);
-    if (ret != 0) {
-        return ret;
+    /* Request power-off and poll for completion even when interrupts are disabled. */
+    s32 commandResult;
+    s32 requestResult = func_0200e830((u32)func_0200e314, (u32)&commandResult);
+    if (requestResult != 0) {
+        return requestResult;
     }
-    *(volatile s32 *)&data_02145c18 = 0xc;
+    *(volatile s32 *)&data_02145c18 = TP_WAIT_POLL_IRQ_DISABLED | TP_WAIT_POLL_IME_DISABLED;
     func_0200e290();
-    *(volatile s32 *)&data_02145c18 = 2;
-    return *(volatile s32 *)&result;
+    *(volatile s32 *)&data_02145c18 = TP_WAIT_POLL_IN_IRQ;
+    return *(volatile s32 *)&commandResult;
 }
 
 extern s32 func_0200e85c(void);
