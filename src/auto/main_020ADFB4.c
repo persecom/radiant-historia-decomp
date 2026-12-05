@@ -373,10 +373,11 @@ void func_020aea50(void) {
 extern u8 *func_020adda8(void);
 extern void func_020a994c(void *);
 void func_020aea84(void) {
-    u8 *base = func_020adda8();
-    s32 i;
-    for (i = 0; i < 5; i++) {
-        func_020a994c(base + 0x3f0 + i * 0x50);
+    /* Clear and stop the five visible shop item-name text printers. */
+    u8 *shop = func_020adda8();
+    s32 row;
+    for (row = 0; row < SHOP_ITEM_NAME_COUNT; row++) {
+        func_020a994c(shop + SHOP_ITEM_NAME_PRINTERS + row * SHOP_ITEM_NAME_STRIDE);
     }
 }
 
