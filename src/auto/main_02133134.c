@@ -325,19 +325,20 @@ void func_021335d4(void *deviceName, void *path) {
     }
 }
 
-s32 func_0213363c(void *arg0) {
-    void *p;
-    s32 (*cb)(void *, s32, s32, s32);
-    if (arg0 == NULL) {
+/* Query retry availability through device control, defaulting to available if unsupported. */
+s32 func_0213363c(void *fileHandle) {
+    void *deviceInterface;
+    s32 (*deviceControl)(void *, s32, s32, s32);
+    if (fileHandle == NULL) {
         func_02132ca0(data_0215b994);
         return 0;
     }
-    p = *(void **)arg0;
-    cb = *(s32 (**)(void *, s32, s32, s32))((u8 *)p + 0x60);
-    if (cb == NULL) {
+    deviceInterface = *(void **)fileHandle;
+    deviceControl = *(s32 (**)(void *, s32, s32, s32))((u8 *)deviceInterface + CVFS_DEVICE_CONTROL_OFFSET);
+    if (deviceControl == NULL) {
         return 1;
     }
-    return cb(*(void **)((u8 *)arg0 + 4), 0x190, 0, 0);
+    return deviceControl(*(void **)((u8 *)fileHandle + CVFS_NATIVE_HANDLE_OFFSET), CVFS_CONTROL_IS_AVAILABLE_RETRY, 0, 0);
 }
 
 void func_02133688(void) {
