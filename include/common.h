@@ -3246,7 +3246,8 @@ enum AudioBitstreamMarker {
 enum SoundStreamWorkLayout { SOUND_STREAM_WORK_PLAYER = 8 };
 enum SoundStreamUpdateConstants {
     SOUND_STREAM_PLAYER_COUNT = 4, SOUND_STREAM_VOLUME_FADE_OFFSET = 0xf0,
-    SOUND_STREAM_STOP_CALLBACK = 0x178, SOUND_STREAM_WORKER_MUTEX = 0x10c8
+    SOUND_STREAM_STOP_CALLBACK = 0x178, SOUND_STREAM_WORKER_MUTEX = 0x10c8,
+    SOUND_STREAM_RELEASE_CALLBACK = 0x170, SOUND_STREAM_WORKER_QUEUE = 0x10e0
 };
 /* Stream player status uses signed one-bit fields in the original library ABI. */
 typedef struct SoundStreamPlayerStatus {
