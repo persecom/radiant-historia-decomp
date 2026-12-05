@@ -31,15 +31,16 @@ s32 func_020f685c(u8 *reader, s32 defaultValue) {
     return defaultValue;
 }
 
-const char *func_020f68bc(u8 *arg0, const char *arg1) {
-    const char *r4 = *(const char **)(arg0 + 8);
-    if (!func_021093f0(arg0)) {
-        return arg1;
+/* Read and advance a CSV string field, using the default for a missing or empty field. */
+const char *func_020f68bc(u8 *reader, const char *defaultValue) {
+    const char *field = (const char *)((CsvReader *)reader)->cur;
+    if (!func_021093f0(reader)) {
+        return defaultValue;
     }
-    if (*r4 == '\0') {
-        r4 = arg1;
+    if (*field == '\0') {
+        field = defaultValue;
     }
-    return r4;
+    return field;
 }
 
 extern void *data_02160c74[2];
