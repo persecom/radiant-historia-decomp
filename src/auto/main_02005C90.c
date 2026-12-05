@@ -159,9 +159,10 @@ void func_02005e50(s32 id) {
     *p |= (0x80000000U >> id);
 }
 
-void func_02005e80(s32 arg0, const char *arg1, ...) {
-    char *vlist = (char *)((u32)&arg1 & ~3) + 4;
-    func_02005ea8(arg0, arg1, vlist);
+/* Format a string into the destination using the caller's variadic arguments. */
+void func_02005e80(s32 destination, const char *format, ...) {
+    char *arguments = (char *)((u32)&format & ~3) + 4;
+    func_02005ea8(destination, format, arguments);
 }
 
 extern void func_02005ec0(void);
