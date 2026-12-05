@@ -34,8 +34,9 @@ extern void func_020477dc(void *, s32, s32);
 extern void *func_02047820(s32);
 extern s32 func_020ddc8c(void *, s32);
 void func_02052328(void) {
-    data_02155984[0] = 0x165;
-    data_02155984[1] = 0xff0;
+    /* Restore the active camera's default half-field-of-view sine and cosine. */
+    data_02155984[CAMERA_PROJECTION_SIN_HALF_FOV / 4] = CAMERA_DEFAULT_SIN_HALF_FOV;
+    data_02155984[CAMERA_PROJECTION_COS_HALF_FOV / 4] = CAMERA_DEFAULT_COS_HALF_FOV;
 }
 
 #pragma opt_propagation off
