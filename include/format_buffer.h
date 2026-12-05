@@ -8,4 +8,10 @@ typedef struct BoundedFormatState {
     u32 capacity;
     u32 written;
 } BoundedFormatState;
+/* State passed directly to the bounded formatting output callback. */
+typedef struct FormatBufferWriter {
+    u8 *buffer;
+    u32 capacity;
+    u32 written;
+} FormatBufferWriter;
 #endif
