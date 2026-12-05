@@ -111,15 +111,16 @@ void func_0212491c(s32 *matrix, u8 *textureSrt) {
 }
 
 #pragma opt_propagation off
-void func_021249bc(s32 *__restrict arg0, u8 *__restrict arg1) {
-    s32 x = *(s32 *)(arg1 + 0x18);
-    s32 y = *(s32 *)(arg1 + 0x1c);
-    arg0[5] = y;
-    arg0[0] = x;
-    arg0[1] = 0;
-    arg0[12] = 0;
-    arg0[13] = (-(*(u16 *)(arg1 + 0x2e)) * (y - 0x1000)) << 4;
-    arg0[4] = 0;
+/* Build the scale-only texture matrix, keeping the T origin at the texture edge. */
+void func_021249bc(s32 *__restrict matrix, u8 *__restrict textureSrt) {
+    s32 scaleS = *(s32 *)(textureSrt + TEX_SRT_SCALE_S);
+    s32 scaleT = *(s32 *)(textureSrt + TEX_SRT_SCALE_T);
+    matrix[5] = scaleT;
+    matrix[0] = scaleS;
+    matrix[1] = 0;
+    matrix[12] = 0;
+    matrix[13] = (-(*(u16 *)(textureSrt + TEX_SRT_HEIGHT)) * (scaleT - TEXTURE_SRT_UNIT_SCALE)) << 4;
+    matrix[4] = 0;
 }
 #pragma opt_propagation on
 void func_021249f8(s32 *arg0) {
