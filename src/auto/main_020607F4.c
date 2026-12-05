@@ -488,21 +488,22 @@ void func_020612d0(u8 *actor){
     func_020d4eb8(actor);
 }
 
-void func_020614e0(u8 *p) {
-    u8 *r = *(u8 **)(p + 0x128);
+/* Restore idle stance, stop movement, and apply turn-end status effects. */
+void func_020614e0(u8 *actor) {
+    u8 *action = *(u8 **)(actor + BATTLE_ACTOR_ACTION_CONTEXT);
     s32 zero = 0;
-    if (*(s16 *)(p + 0x98) == 0) {
-        func_020de0a8(p);
+    if (*(s16 *)(actor + 0x98) == 0) {
+        func_020de0a8(actor);
     }
-    func_020bfff4(*(u16 *)(p + 0x90));
-    if ((r[0x76] & 1) == 0) {
-        func_020223f8(r, 0);
+    func_020bfff4(*(u16 *)(actor + ACTOR_INSTANCE_ID));
+    if ((action[ACTION_CHILD_OVERRIDE_FLAGS] & 1) == 0) {
+        func_020223f8(action, 0);
     }
-    *(s32 *)(p + 0x30) = zero;
-    *(s32 *)(p + 0x34) = zero;
-    *(s32 *)(p + 0x38) = zero;
-    actor_apply_dot_effects(p, 0xa);
-    *(s32 *)(r + 0x24) = zero;
+    *(s32 *)(actor + ACTOR_VELOCITY_X) = zero;
+    *(s32 *)(actor + ACTOR_VELOCITY_Y) = zero;
+    *(s32 *)(actor + ACTOR_VELOCITY_Z) = zero;
+    actor_apply_dot_effects(actor, 0xa);
+    *(s32 *)(action + ACTION_CHILD_WAIT_COUNTER) = zero;
 }
 
 void func_02061540(u8 *p) {
