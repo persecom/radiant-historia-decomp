@@ -222,17 +222,18 @@ void func_02044ba0(u16 textureId) {
     }
 }
 
-void func_02044c48(u32 arg0) {
-    u8 *p = data_021600a8[1];
-    u8 *r5;
-    if (p == NULL) return;
-    r5 = *(u8 **)(p + 0x68);
-    if (r5 == NULL) return;
-    if (*(void **)(r5 + 0x108) == NULL) return;
-    func_020ecaa4(*(void **)(r5 + 0x108));
-    *(void **)(r5 + 0x108) = NULL;
-    *(void **)(r5 + 0x108) = func_020eca60();
-    func_020ecd10(*(void **)(r5 + 0x108), arg0, 0);
+/* Recreate the player's sprite resource and load the requested character graphics. */
+void func_02044c48(u32 characterId) {
+    u8 *controller = data_021600a8[1];
+    u8 *player;
+    if (controller == NULL) return;
+    player = *(u8 **)(controller + FIELD_CONTROLLER_PLAYER);
+    if (player == NULL) return;
+    if (*(void **)(player + ACTOR_ANIMATION_CONTROLLER) == NULL) return;
+    func_020ecaa4(*(void **)(player + ACTOR_ANIMATION_CONTROLLER));
+    *(void **)(player + ACTOR_ANIMATION_CONTROLLER) = NULL;
+    *(void **)(player + ACTOR_ANIMATION_CONTROLLER) = func_020eca60();
+    func_020ecd10(*(void **)(player + ACTOR_ANIMATION_CONTROLLER), characterId, 0);
 }
 
 #pragma push
