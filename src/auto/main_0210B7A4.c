@@ -360,6 +360,7 @@ void func_0210bfec(void) {
     *(u32 *)0x04000540 = 0;
 }
 
+/* Initialize hardware, heap, graphics, frame tasks, input, and lid monitoring in startup order. */
 void func_0210c010(void) {
     func_0210be4c();
     func_0210bf68();
@@ -369,10 +370,10 @@ void func_0210c010(void) {
     func_0210d86c();
     func_021097f4();
     func_0210f550();
-    func_0210fcd4(0x40);
+    func_0210fcd4(ENGINE_STARTUP_ALLOCATION_RECORD_COUNT);
     func_0210e694();
     func_02107d20();
-    func_0210b750(0x3ee);
+    func_0210b750(ENGINE_STARTUP_MODEL_DRAW_PRIORITY);
     func_0210e67c();
     func_0210cf10();
     func_0210e7ac();
