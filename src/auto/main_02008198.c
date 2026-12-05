@@ -423,22 +423,23 @@ void func_02008a28(s32 requestedChannel, u32 requestedTiming) {
     }
 }
 
-void func_02008ab4(s32 arg0, u32 arg1, u32 arg2, u32 arg3) {
-    u32 hi;
-    u32 hi2;
-    if (arg0 != 0) {
+void func_02008ab4(s32 channel, u32 sourceAddress, u32 byteCount, u32 sourceMode) {
+    /* Terminate if either end of a channel-zero DMA source range is in a forbidden region. */
+    u32 startRegion;
+    u32 endRegion;
+    if (channel != 0) {
         return;
     }
-    hi = arg1 & 0xff000000;
-    if (arg3 != 0) {
-        if (arg3 == 0x800000) {
-            arg1 -= arg2;
+    startRegion = sourceAddress & DMA_ADDRESS_REGION_MASK;
+    if (sourceMode != 0) {
+        if (sourceMode == DMA_SOURCE_DECREMENT) {
+            sourceAddress -= byteCount;
         }
     } else {
-        arg1 += arg2;
+        sourceAddress += byteCount;
     }
-    hi2 = arg1 & 0xff000000;
-    if (hi == 0x4000000 || hi >= 0x8000000 || hi2 == 0x4000000 || hi2 >= 0x8000000) {
+    endRegion = sourceAddress & DMA_ADDRESS_REGION_MASK;
+    if (startRegion == DMA_IO_REGISTER_BASE || startRegion >= DMA_CARTRIDGE_REGION_BASE || endRegion == DMA_IO_REGISTER_BASE || endRegion >= DMA_CARTRIDGE_REGION_BASE) {
         func_02008414();
     }
 }
