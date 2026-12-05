@@ -247,17 +247,18 @@ s32 func_02022fb0(u8 *artLevel) {
 }
 
 extern void func_0202318c(u32, u8 *, u32, u32);
-u8 *func_020230c8(u8 **arg0, u16 arg1) {
-    u8 *node;
-    if (arg0 == NULL) {
+u8 *func_020230c8(u8 **effectList, u16 effectId) {
+    /* Return the first battle effect record with the requested ID. */
+    u8 *effect;
+    if (effectList == NULL) {
         return NULL;
     }
-    node = *arg0;
-    while (node != NULL) {
-        if (*(u16 *)node == arg1) {
-            return node;
+    effect = *effectList;
+    while (effect != NULL) {
+        if (*(u16 *)effect == effectId) {
+            return effect;
         }
-        node = *(u8 **)(node + 0x1c);
+        effect = *(u8 **)(effect + BATTLE_EFFECT_RECORD_NEXT);
     }
     return NULL;
 }
