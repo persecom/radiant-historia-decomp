@@ -864,6 +864,13 @@ enum BattleTextPanelLayout {
 };
 /* GBA cartridge header marker used to select the module-ID location. */
 enum CartridgeHeaderConstant { CTRDG_GBA_FIXED_VALUE = 0x96 };
+/* Cartridge FIFO removal notification and its one-shot user callback state. */
+enum CartridgeRemovalConstant {
+    CARTRIDGE_FIFO_COMMAND_MASK = 0x3f,
+    CARTRIDGE_FIFO_REMOVED = 0x11,
+    CARTRIDGE_REMOVAL_HANDLED_WORD = 3,
+    CARTRIDGE_REMOVAL_CALLBACK_WORD = 6
+};
 /* Seven-entry menu: enabled rows, animated horizontal positions and selection state. */
 enum SevenEntryMenuLayout {
     SEVEN_MENU_STATE_POINTER = 0x1c0, SEVEN_MENU_STATE = 0x20,
