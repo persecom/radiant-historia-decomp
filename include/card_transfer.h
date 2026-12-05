@@ -45,6 +45,11 @@ enum CardTransferConstants {
     CARD_COMMAND_PROGRAM = 11,
     CARD_COMMAND_SECTOR_ERASE = 15
 };
+/* Cartridge initialization clears one word and reserves a Slot-2 lock ID. */
+enum CartridgeLockInitialization {
+    CTRDG_LOCK_ID_OFFSET = 6,
+    CTRDG_CPU_SET_CLEAR_WORD = 0x05000001
+};
 /* Slot-2 ROM access timing fields in EXMEMCNT; save first and second access settings. */
 enum Slot2RomTiming {
     SLOT2_EXMEMCNT = 0x04000204,
