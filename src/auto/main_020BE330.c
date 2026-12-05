@@ -3,6 +3,7 @@
 #include "camera_motion.h"
 #include "scene_skip_fade.h"
 #include "field_camera_effect.h"
+#include "gx_registers.h"
 typedef BattleUiTexturedQuad Unk_020be490;
 extern const Unk_020be490 data_02143db8;
 extern void func_020a9ebc(s16 *,s16 *);
@@ -117,8 +118,9 @@ void func_020be490(u8 *marker, s16 x, s16 y) {
 }
 
 void func_020be650(void) {
-    *(volatile u32 *)0x0400001c = 0;
-    *(volatile u32 *)0x04000000 = (*(volatile u32 *)0x04000000 & ~0x1f00) | 0x1f00;
+    /* Reset main BG3 scrolling and enable all backgrounds and sprites. */
+    *(volatile u32 *)GX_REG_BG3_SCROLL = 0;
+    *(volatile u32 *)GX_REG_DISPCNT = (*(volatile u32 *)GX_REG_DISPCNT & ~GX_DISPLAY_PLANES_MASK) | GX_DISPLAY_PLANES_MASK;
 }
 
 void func_020be678(void) {
