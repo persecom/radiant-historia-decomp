@@ -472,7 +472,8 @@ void func_020bd2fc(u32 slotIndex, u16 flags, u8 characterIndex, u8 overrideChara
   *((u8 *) (((data_02160078 + PARTY_SLOT_SAVE_FLAGS) + (slotIndex * PARTY_SLOT_RECORD_SIZE)) + PARTY_SLOT_OVERRIDE_CHARACTER_ID)) = overrideCharacterId;
 }
 
-void func_020bd35c(u32 arg0, u16 arg1) {
-    *(u16 *)(data_02160078 + 0x14d0 + arg0 * 4) &= (u16)~arg1;
+/* Clear the selected flags in a saved party slot. */
+void func_020bd35c(u32 slotIndex, u16 flags) {
+    *(u16 *)(data_02160078 + PARTY_SLOT_SAVE_FLAGS + slotIndex * PARTY_SLOT_RECORD_SIZE) &= (u16)~flags;
 }
 
