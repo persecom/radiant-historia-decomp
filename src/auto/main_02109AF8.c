@@ -1,5 +1,6 @@
 /* 33 functions from 0x021098AC to 0x0210A7E4 (main), found by ds-decomp. */
 #include "common.h"
+#include "archive_index.h"
 static inline void SetTranslation_021098ac(s32 x, s32 y, s32 z) {
  *(volatile s32 *)0x4000470=x; *(volatile s32 *)0x4000470=y; *(volatile s32 *)0x4000470=z;
 }
@@ -83,9 +84,10 @@ s32 func_02109c04(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3) {
     func_0210a348((u32)arg0, (u32)arg1);
 }
 
-void func_02109c24(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
-    func_0210a30c(arg0, arg2, 0);
-    func_0210a3d8(arg0, arg1, arg3);
+/* Seek to an archive-relative byte offset and read the requested range. */
+void func_02109c24(u32 fileRange, u32 destination, u32 byteOffset, u32 byteCount) {
+    func_0210a30c(fileRange, byteOffset, ARCHIVE_CURSOR_SEEK_START);
+    func_0210a3d8(fileRange, destination, byteCount);
 }
 
 void func_02109c54(u8 *arg0) {
