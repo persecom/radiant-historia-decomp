@@ -99,6 +99,7 @@ void func_02044e8c(void) {
     *(u32 *)((u8 *)data_021600b0[1] + FIELD_REQUEST_ID) = (*(u32 *)((u8 *)data_021600b0[1] + FIELD_REQUEST_FLAGS) == 0) ? FIELD_REQUEST_NORMAL_ID : FIELD_REQUEST_SPECIAL_ID;
 }
 
+/* Free the field transition request and clear its stored pointer. */
 void func_02044f48(void) {
     if (data_021600b0[1] != 0) {
         func_0210c5dc((void *)data_021600b0[1]);
