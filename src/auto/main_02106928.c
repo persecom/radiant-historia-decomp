@@ -173,17 +173,18 @@ void func_02106bec(s16 *descriptor) {
     func_021167f0(&data_02161064->quadListHead, quad);
 }
 
-UnkNode_02106aa0 *func_02106c9c(u16 arg0) {
-    UnkNode_02106aa0 *node;
+AnimatedOverlayQuad *func_02106c9c(u16 quadId) {
+    /* Find the first animated overlay quad with the requested caller-supplied ID. */
+    AnimatedOverlayQuad *quad;
     if (data_02161064 == NULL) {
         return NULL;
     }
-    node = data_02161064->quadListHead;
-    while (node != NULL) {
-        if (*(u16 *)node == arg0) {
-            return node;
+    quad = data_02161064->quadListHead;
+    while (quad != NULL) {
+        if (*(u16 *)quad == quadId) {
+            return quad;
         }
-        node = node->next;
+        quad = quad->next;
     }
     return NULL;
 }
