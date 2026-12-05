@@ -1,5 +1,6 @@
 /* 7 functions from 0x020617C8 to 0x02062578 (main), found by ds-decomp. */
 #include "common.h"
+#include "battle_bounds.h"
 extern u8 *data_02160080;
 void func_020612d0(void *);
 void func_02060f0c(void *);
@@ -56,16 +57,17 @@ extern void func_020d4eb8(void *);
 
 #pragma scheduling on
 
-void func_020619c8(s32 arg0) {
-    u8 *node = *(u8 **)(data_02160a6c + 0xb8);
-    while (node != NULL) {
-        s32 val = *(s32 *)(node + 4);
-        u8 *sub = *(u8 **)(node + 0x128);
-        if (val == 0x20000) {
-            func_02030b7c(node, 1, arg0);
-            sub[0x7c] = 1;
+/* Apply selected cell traps to actors at their home height and mark their action contexts. */
+void func_020619c8(s32 trapMask) {
+    u8 *actor = *(u8 **)(data_02160a6c + BATTLE_SCENE_ACTORS_B8);
+    while (actor != NULL) {
+        s32 positionY = *(s32 *)(actor + BATTLE_ACTOR_POSITION_Y);
+        u8 *action = *(u8 **)(actor + BATTLE_DEFEAT_ACTION_CONTEXT);
+        if (positionY == BATTLE_ADVANCE_HOME_Y) {
+            func_02030b7c(actor, 1, trapMask);
+            action[0x7c] = 1;
         }
-        node = *(u8 **)(node + 0x174);
+        actor = *(u8 **)(actor + BATTLE_ACTOR_NEXT_B8);
     }
 }
 
