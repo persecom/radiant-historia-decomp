@@ -3,6 +3,12 @@
 /* CVFS separates a device prefix from a path in 298-byte buffers. */
 enum CvFsConstants { CVFS_PATH_BUFFER_BYTES = 0x12a, CVFS_PATH_COPY_LIMIT = 0x129 };
 typedef s32 (*CvFsOpenCallback)(s8 *path, s32 openMode, s32 openOptions);
+/* Fixed pool of MF CI file records; nonzero active marks an occupied record. */
+enum { MF_CI_FILE_CAPACITY = 10 };
+typedef struct MfCiFileRecord {
+    s8 active;
+    u8 unk_01[0x37];
+} MfCiFileRecord;
 /* mfCiOpen uses a fixed pool and accepts read-only mode. */
 enum MfCiFileLayout {
     MF_CI_READ_ONLY = 0, MF_CI_FILENAME = 0x1c,
