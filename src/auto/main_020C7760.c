@@ -2,6 +2,7 @@
 #include "common.h"
 #include "ui_widget_slices.h"
 #include "sprite_manager.h"
+#include "font_surface.h"
 /* 28-byte geometry block at widget+0x30 (copied wholesale to slice children). */
 struct UiWidgetGeomBlk { u32 words[7]; };
 #define Copy28_020c7930 UiWidgetGeomBlk
@@ -422,18 +423,19 @@ void func_020c8310(void **arg0) {
     *arg0 = NULL;
 }
 
-s32 func_020c8344(u8 *arg0, s32 arg1, s32 arg2) {
-    u8 *ptr;
-    func_020c8310((void **)(arg0 + 0x30));
-    ptr = func_020a84b8(arg1, arg2);
-    *(u8 **)(arg0 + 0x30) = ptr;
-    if (ptr != NULL) {
-        *(u32 *)(ptr + 0x4c) = 0x2e000;
-        func_020c8640(arg0, 0);
-        func_0210dba0(*(u8 **)(arg0 + 0x30) + 0x20);
+/* Replace a widget's text surface and register it for updates; return nonzero on failure. */
+s32 func_020c8344(u8 *widget, s32 widthShift, s32 heightShift) {
+    u8 *surface;
+    func_020c8310((void **)(widget + UI_TEXT_WIDGET_SURFACE));
+    surface = func_020a84b8(widthShift, heightShift);
+    *(u8 **)(widget + UI_TEXT_WIDGET_SURFACE) = surface;
+    if (surface != NULL) {
+        *(u32 *)(surface + TEXT_RENDERER_Z) = UI_TEXT_WIDGET_SURFACE_DEPTH;
+        func_020c8640(widget, 0);
+        func_0210dba0(*(u8 **)(widget + UI_TEXT_WIDGET_SURFACE) + FONT_TEXTURE_UPDATE_TASK);
         return 0;
     }
-    func_020c8310((void **)(arg0 + 0x30));
+    func_020c8310((void **)(widget + UI_TEXT_WIDGET_SURFACE));
     return 1;
 }
 
