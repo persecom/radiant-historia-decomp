@@ -530,18 +530,19 @@ extern u32 data_02162834[];
 extern u32 data_0216281c;
 extern u8 func_02117090(void);
 extern void func_02109f24(void *);
+/* Return the microphone write offset, or zero when capture is unavailable or outside its buffer. */
 u32 func_0210c424(void) {
-    u32 val;
-    u32 base;
+    u32 writeAddress;
+    u32 bufferAddress;
     if (func_0200698c() != 0) {
         return 0;
     }
-    val = func_0200e280();
-    base = data_0216267c[0];
-    if (val < base || val >= base + 0x400) {
+    writeAddress = func_0200e280();
+    bufferAddress = data_0216267c[0];
+    if (writeAddress < bufferAddress || writeAddress >= bufferAddress + MICROPHONE_SAMPLE_BUFFER_BYTES) {
         return 0;
     }
-    return val - base;
+    return writeAddress - bufferAddress;
 }
 
 extern u32 func_0210c424(void);
