@@ -38,12 +38,13 @@ extern u8 *func_020f57e8(void);
 
 #pragma pop
 
+/* Draw the enabled flipped menu panel and selected-entry content. */
 void func_020a2534(void) {
-    u8 *r4 = data_021600b0;
-    if (*(u16 *)(r4 + 0xe0) & 1) {
+    u8 *menu = data_021600b0;
+    if (*(u16 *)(menu + MENU_TRANSITION_FLAGS) & MENU_TRANSITION_DRAW_PANEL) {
         func_0209ee60(0xa);
     }
-    if (*(u16 *)(r4 + 0xe0) & 2) {
+    if (*(u16 *)(menu + MENU_TRANSITION_FLAGS) & MENU_TRANSITION_DRAW_CONTENT) {
         func_0209ed58(0, 0);
     }
 }
