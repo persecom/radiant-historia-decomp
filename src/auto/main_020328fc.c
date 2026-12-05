@@ -320,13 +320,14 @@ void func_02032f34(void) {
     }
 }
 
-void *func_02032f80(u32 arg0) {
-    u8 *node = *(u8 **)(data_02160090 + 0x30);
-    while (node != NULL) {
-        if (*(u32 *)node == arg0) {
-            return node;
+void *func_02032f80(u32 actorAddress) {
+    /* Find the cached turn entry associated with the specified battle actor. */
+    u8 *turnEntry = *(u8 **)(data_02160090 + BATTLE_CACHED_TURN_LIST);
+    while (turnEntry != NULL) {
+        if (*(u32 *)turnEntry == actorAddress) {
+            return turnEntry;
         }
-        node = *(u8 **)(node + 0xc);
+        turnEntry = *(u8 **)(turnEntry + BATTLE_CACHED_TURN_NEXT);
     }
     return NULL;
 }
