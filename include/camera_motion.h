@@ -9,6 +9,11 @@
 /* Finish tracking when the summed fixed-point axis distances are below two units. */
 #define CAMERA_TRACKING_SNAP_DISTANCE 0x2000
 
+/* Field camera constraint state ends with an intrusive list of yaw presets. */
+enum FieldCameraConstraintLayout {
+    FIELD_CAMERA_CONSTRAINT_LIST = 0x64
+};
+
 /* Camera positions use signed 20.12 coordinates. */
 typedef struct CameraPosition { s32 x, y, z; } CameraPosition;
 enum BattleCameraTargetPreset {
