@@ -291,6 +291,7 @@ void func_020a5290(void) {
 }
 
 void func_020a5338(void) {
+    /* Free the sliding display's prompt state and clear its pointer. */
     if (data_02160134.unk04 == NULL) {
         return;
     }
