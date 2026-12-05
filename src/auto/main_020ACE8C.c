@@ -1,6 +1,7 @@
 /* 11 functions from 0x020ACE8C to 0x020ADE8C (main), found by ds-decomp. */
 #include "common.h"
 #include "touch_panel.h"
+#include "shop_ui.h"
 extern u8 func_020b3be8(u16,u8);
 extern void func_020ac094(s32 *,s32 *);
 extern void func_020b3fb4(u8,s32 *,s32 *);
@@ -307,15 +308,16 @@ u8 *func_020adda8(void) {
 }
 
 s32 func_020addb8(void) {
-    u8 *p = func_020adda8();
-    func_02008f74(p, 0, 0x6CC);
-    func_020adf34(p);
-    func_020ae180(p);
-    func_020ae560(p);
+    /* Initialize shop graphics and text resources, then clear the selection highlight. */
+    u8 *shop = func_020adda8();
+    func_02008f74(shop, 0, SHOP_VIEW_SIZE);
+    func_020adf34(shop);
+    func_020ae180(shop);
+    func_020ae560(shop);
     func_020adf14();
-    *(s32 *)(p + 0x6C0) = -1;
-    *(s32 *)(p + 0x6BC) = -1;
-    *(s32 *)(p + 0x6C4) = 0;
+    *(s32 *)(shop + SHOP_HIGHLIGHT_PREVIOUS) = -1;
+    *(s32 *)(shop + SHOP_HIGHLIGHT_CURRENT) = -1;
+    *(s32 *)(shop + SHOP_HIGHLIGHT_TIMER) = 0;
     return 1;
 }
 
