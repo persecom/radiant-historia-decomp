@@ -49,4 +49,15 @@ enum ScreenPaletteResourceLayout {
     SCREEN_PALETTE_COMPRESSION = 0x1c,
     SCREEN_PALETTE_PATH_CAPACITY = 0x100
 };
+/* Owns the three file allocations; decoded data and optional blocks point into them. */
+typedef struct ScreenBackgroundResource {
+    void *paletteFile;
+    void *characterFile;
+    void *screenFile;
+    void *screenData;
+    void *characterData;
+    void *paletteData;
+    void *characterPosition;
+    void *paletteCompression;
+} ScreenBackgroundResource;
 #endif
