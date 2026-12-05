@@ -63,13 +63,13 @@ case 0:case 4:if(func_02113834())func_02113834()[0x90]=2;break;
 }
 }
 
-void func_021106cc(u8 *arg0, u8 *arg1) {
-    typedef struct { u16 a, b, c, d; } S;
-    S *src = (S *)arg1;
-    u8 *sub = arg0 + 0x30;
-    u16 i;
-    for (i = 0; i < 5; i++) {
-        *(S *)(sub + i * 8 + 0x1e) = src[i];
+/* Copy the five tab image source rectangles into the owning screen. */
+void func_021106cc(u8 *screen, u8 *sourceRects) {
+    UiTabSourceRect *rects = (UiTabSourceRect *)sourceRects;
+    u8 *style = screen + UI_TAB_STYLE_BASE;
+    u16 tabIndex;
+    for (tabIndex = 0; tabIndex < UI_TAB_ORDER_COUNT; tabIndex++) {
+        *(UiTabSourceRect *)(style + tabIndex * UI_TAB_SOURCE_RECT_SIZE + UI_TAB_SOURCE_RECTS) = rects[tabIndex];
     }
 }
 
