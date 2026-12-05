@@ -72,9 +72,10 @@ void func_0202147c(s32 result) {
     }
 }
 
+/* Toggle save payload encoding using the checksum as the XOR key. */
 void func_02021514(void) {
-    u32 *p = data_02160078;
-    func_020213c4(p + 4, 0x1688, p[2]);
+    u32 *saveRecord = data_02160078;
+    func_020213c4(saveRecord + SAVE_RECORD_PAYLOAD_WORD, SAVE_RECORD_PAYLOAD_SIZE, saveRecord[SAVE_RECORD_CHECKSUM_WORD]);
 }
 
 /* Decode an encoded save payload before completing the save operation. */
