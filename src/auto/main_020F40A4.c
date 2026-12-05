@@ -123,6 +123,7 @@ void func_020f40a4(void) {
     func_0210d9e4(data_02160c34.field_4);
 }
 
+/* Remove the camera motion task from its queue, free it, and clear the task pointer. */
 void func_020f4144(void) {
     func_0210da14(data_02160c34.field_4);
     if (data_02160c34.field_4 != NULL) {
