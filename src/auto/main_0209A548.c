@@ -327,14 +327,15 @@ void func_0209b108(u8 characterId, u16 skillMessageId) {
     }
 }
 
-void func_0209b194(u16 arg0) {
-    Mgr_0209a548 *mgr = data_02160120;
-    if (mgr->unk_60 != arg0) {
-        mgr->unk_698 = 0;
-        mgr->unk_69a = 0;
-        mgr->unk_69c = 0;
+/* Change the battle-results phase, resetting its progress counters when it changes. */
+void func_0209b194(u16 phase) {
+    Mgr_0209a548 *results = data_02160120;
+    if (results->unk_60 != phase) {
+        results->unk_698 = 0;
+        results->unk_69a = 0;
+        results->unk_69c = 0;
     }
-    mgr->unk_60 = arg0;
+    results->unk_60 = phase;
 }
 
 extern u8 *data_02160a6c;
