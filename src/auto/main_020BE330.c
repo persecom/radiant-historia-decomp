@@ -373,14 +373,15 @@ void func_020beda0(void *arg0) {
     func_02008f74(arg0, 0, 0x1c);
 }
 
-void func_020bedb4(u8 *arg0, s32 arg1, u16 arg2, u16 arg3, s32 arg4, s32 arg5) {
-    *(u16 *)(arg0 + 0x10) = arg2;
-    *(u16 *)(arg0 + 0xe) = 0;
-    *(u16 *)(arg0 + 0xc) = 0;
-    *(u16 *)(arg0 + 0x12) = arg3;
-    *(s32 *)(arg0 + 0x14) = -arg4;
-    *(s32 *)(arg0 + 0x18) = arg5;
-    func_02009008(arg1, arg0, 0xc);
+/* Set the shake origin, amplitudes, start delay, and duration. */
+void func_020bedb4(u8 *shake, s32 originAddress, u16 amplitudeX, u16 amplitudeY, s32 delayFrames, s32 durationFrames) {
+    *(u16 *)(shake + TIMED_SHAKE_AMPLITUDE_X) = amplitudeX;
+    *(u16 *)(shake + TIMED_SHAKE_OFFSET_Y) = 0;
+    *(u16 *)(shake + TIMED_SHAKE_OFFSET_X) = 0;
+    *(u16 *)(shake + TIMED_SHAKE_AMPLITUDE_Y) = amplitudeY;
+    *(s32 *)(shake + TIMED_SHAKE_FRAME) = -delayFrames;
+    *(s32 *)(shake + TIMED_SHAKE_DURATION) = durationFrames;
+    func_02009008(originAddress, shake, 0xc);
 }
 
 #pragma optimization_level 3
