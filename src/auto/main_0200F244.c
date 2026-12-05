@@ -290,12 +290,13 @@ s32 func_0200f6ec(void) {
     return func_0200f6fc(0x27);
 }
 
-s32 func_0200f6fc(s32 arg0) {
-    s32 ret = 0;
-    if (func_0200a6e4(5, (arg0 << 8) & 0x7f00, 0) >= 0) {
-        ret = 1;
+/* Send a seven-bit RTC command through PXI and report whether it was queued. */
+s32 func_0200f6fc(s32 command) {
+    s32 queued = 0;
+    if (func_0200a6e4(5, (command << 8) & 0x7f00, 0) >= 0) {
+        queued = 1;
     }
-    return ret;
+    return queued;
 }
 
 /* Compute the Gregorian weekday from an RTC year, month and day. */
