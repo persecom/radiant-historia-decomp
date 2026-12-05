@@ -185,19 +185,20 @@ extern void func_021167ac(void *, s32);
 extern void **data_021601d8;
 extern void *data_021601dc;
 extern void *data_02155c3c;
-void func_020aa76c(void **arg0) {
-    void *ptr;
-    if (arg0 == NULL) {
+void func_020aa76c(void **list) {
+    /* Unlink and free every owned node, then free the list header. */
+    void *node;
+    if (list == NULL) {
         return;
     }
-    while ((ptr = *arg0) != NULL) {
-        linked_list_remove(arg0, ptr);
-        if (ptr != NULL) {
-            func_0210c5dc(ptr);
+    while ((node = *list) != NULL) {
+        linked_list_remove(list, node);
+        if (node != NULL) {
+            func_0210c5dc(node);
         }
     }
-    if (arg0 != NULL) {
-        func_0210c5dc(arg0);
+    if (list != NULL) {
+        func_0210c5dc(list);
     }
 }
 
