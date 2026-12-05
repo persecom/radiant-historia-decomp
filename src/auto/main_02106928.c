@@ -409,16 +409,17 @@ extern char data_0215596c[];
 extern void func_02005e80(char *, char *, ...);
 extern void *func_0210aa5c(u32 *, char *, u32 *);
 void *func_02107390(void) {
-    u32 *p = (u32 *)func_0210c594(0x20, data_02155c3c);
-    p[0] = 0;
-    p[1] = 0;
-    p[2] = 0;
-    p[3] = 0;
-    p[4] = 0;
-    p[5] = 0;
-    p[6] = 0;
-    p[7] = 0;
-    return p;
+    /* Allocate an empty container for background files and their decoded resource blocks. */
+    ScreenBackgroundResource *resource = (ScreenBackgroundResource *)func_0210c594(sizeof(ScreenBackgroundResource), data_02155c3c);
+    resource->paletteFile = 0;
+    resource->characterFile = 0;
+    resource->screenFile = 0;
+    resource->screenData = 0;
+    resource->characterData = 0;
+    resource->paletteData = 0;
+    resource->characterPosition = 0;
+    resource->paletteCompression = 0;
+    return resource;
 }
 
 void func_021073d0(ScreenBackgroundResource *resource) {
