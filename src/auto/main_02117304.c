@@ -387,8 +387,9 @@ void func_02117a48(u32 arg0) {
     data_0216e22c[1] = arg0;
 }
 
-void func_02117a58(Struct60_02117a58 *arg0) {
-    data_0216e234 = *arg0;
+/* Copy the caller's configuration into the shared cell-render settings. */
+void func_02117a58(CellRenderConfig *config) {
+    data_0216e234 = *config;
 }
 
 /* Handle an animation boundary, restarting loops or stopping, then clamp the frame. */
