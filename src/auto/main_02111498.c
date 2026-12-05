@@ -527,11 +527,12 @@ void func_02112048(u8 *arg0) {
     func_02111d7c(arg0, func_020c94a0(*(u8 **)(arg0 + 0x6c)));
 }
 
-void func_02112068(u8 *arg0) {
-    u8 *obj = *(u8 **)(arg0 + 0x6c);
-    *(u16 *)(obj + 0x42) = func_02111d10(arg0);
-    *(u16 *)(obj + 0x40) = func_020c9c34(*(void **)(arg0 + 0x34));
-    func_020c98f8(*(void **)(arg0 + 0x6c));
+void func_02112068(u8 *list) {
+    /* Refresh the scrollbar's total and visible item counts and thumb position. */
+    u8 *scrollbar = *(u8 **)(list + UI_LIST_SCROLL_WIDGET);
+    *(u16 *)(scrollbar + UI_SCROLL_ITEM_COUNT) = func_02111d10(list);
+    *(u16 *)(scrollbar + UI_SCROLL_VISIBLE_COUNT) = func_020c9c34(*(void **)(list + UI_LIST_VISIBLE_ROWS));
+    func_020c98f8(*(void **)(list + UI_LIST_SCROLL_WIDGET));
 }
 
 extern void func_020c8ee4(void *);
