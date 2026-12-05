@@ -106,13 +106,14 @@ void *func_020a95d0(void **archiveHandle, u32 messageId) {
     return archive + MESSAGE_ARCHIVE_HEADER_BYTES + dataOffset + messageOffset;
 }
 
-void func_020a9610(u32 *arg0, void **arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5) {
-    arg0[0] = (u32)arg1;
-    arg0[1] = arg3;
-    arg0[2] = arg4;
-    arg0[3] = arg5;
-    arg0[4] = (u32)func_020a95d0(arg1, arg2);
-    arg0[5] = 0;
+/* Initialize a message printer's renderer, position and encoded text cursor. */
+void func_020a9610(u32 *printer, void **archiveHandle, u32 messageId, u32 rendererAddress, u32 x, u32 y) {
+    printer[TEXT_PRINTER_ARCHIVE_WORD] = (u32)archiveHandle;
+    printer[TEXT_PRINTER_RENDERER_WORD] = rendererAddress;
+    printer[TEXT_PRINTER_X_WORD] = x;
+    printer[TEXT_PRINTER_Y_WORD] = y;
+    printer[TEXT_PRINTER_TEXT_WORD] = (u32)func_020a95d0(archiveHandle, messageId);
+    printer[TEXT_PRINTER_INSERT_CURSOR_WORD] = 0;
 }
 
 /* Draw the next decoded glyph, advance its horizontal position, and classify text controls. */
