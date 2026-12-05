@@ -25,6 +25,8 @@ enum HalfwordStreamScanConstants {
 enum { SAVE_HEADER_MAGIC = 0x6d63, SAVE_HEADER_BYTES = 0x10 };
 
 /* Save payload checksums rotate byte-dependent sums and never return zero. */
+/* ARM code cipher wrappers use a fixed 128-bit key. */
+enum { ARM_CODE_CIPHER_KEY_BYTES = 16 };
 #define SAVE_CHECKSUM_SEED 0x23456789U
 #define SAVE_CHECKSUM_NONZERO_FALLBACK 0xaaaaaaaaU
 
