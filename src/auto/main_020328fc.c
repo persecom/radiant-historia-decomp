@@ -235,15 +235,16 @@ void func_02032cf4(void *actor) {
     }
 }
 
-void func_02032d74(void *arg0) {
-    u8 *node;
-    if (arg0 != NULL) {
+/* Clear mark bit 4 on every queued action when no actor is supplied. */
+void func_02032d74(void *actor) {
+    u8 *actionEntry;
+    if (actor != NULL) {
         return;
     }
-    node = *(u8 **)(data_02160090 + 8);
-    while (node != NULL) {
-        node[0x41] &= 0xfb;
-        node = *(u8 **)(node + 0x1c);
+    actionEntry = *(u8 **)(data_02160090 + BATTLE_ACTION_QUEUE_LIST);
+    while (actionEntry != NULL) {
+        actionEntry[BATTLE_ACTION_MARK_FLAGS] &= BATTLE_ACTION_UNK_MARK_4_CLEAR;
+        actionEntry = *(u8 **)(actionEntry + BATTLE_ACTION_QUEUE_NEXT);
     }
 }
 
