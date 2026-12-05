@@ -305,18 +305,19 @@ void func_020a30c4(u16 arg0) {
     func_020a3128(func_020a30d4(arg0));
 }
 
-u16 func_020a30d4(u16 arg0) {
-    u8 *p = (u8 *)data_02160128;
-    u8 *node;
-    if (p == NULL) {
+/* Find the icon for an inclusive item-ID range, using icon 1 before initialization. */
+u16 func_020a30d4(u16 itemId) {
+    u8 *iconState = (u8 *)data_02160128;
+    ItemIconRange *range;
+    if (iconState == NULL) {
         return 1;
     }
-    node = *(u8 **)(p + 4);
-    while (node != NULL) {
-        if (arg0 >= *(u16 *)node && arg0 <= *(u16 *)(node + 2)) {
-            return *(u16 *)(node + 4);
+    range = *(ItemIconRange **)(iconState + ITEM_ICON_RANGE_LIST);
+    while (range != NULL) {
+        if (itemId >= range->firstItemId && itemId <= range->lastItemId) {
+            return range->iconId;
         }
-        node = *(u8 **)(node + 0xc);
+        range = range->next;
     }
     return 0;
 }
