@@ -280,9 +280,10 @@ s32 func_020c7384(void) {
     return 2;
 }
 
-void func_020c738c(void *arg0, s32 arg1, s32 arg2) {
-    *(volatile u16 *)((u8 *)arg0 + 0x2c) &= (u16)~arg2;
-    *(volatile u16 *)((u8 *)arg0 + 0x2c) |= (u16)(arg1 & arg2);
+/* Replace the selected bits in the widget's flags, preserving all other bits. */
+void func_020c738c(void *widget, s32 flagValues, s32 flagMask) {
+    *(volatile u16 *)((u8 *)widget + 0x2c) &= (u16)~flagMask;
+    *(volatile u16 *)((u8 *)widget + 0x2c) |= (u16)(flagValues & flagMask);
 }
 
 u16 func_020c73b8(u16 *arg0) {
