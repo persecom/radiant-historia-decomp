@@ -530,21 +530,20 @@ u16 func_020de3d8(u8 *arg0) {
     return count;
 }
 
-void func_020de404(arg0)
-void **arg0;
-{
-    void *ptr;
-    if (arg0 == NULL) {
+/* Free every owned node in the list, then free the list header. */
+void func_020de404(void **list) {
+    void *node;
+    if (list == NULL) {
         return;
     }
-    while ((ptr = *arg0) != NULL) {
-        linked_list_remove(arg0, ptr);
-        if (ptr != NULL) {
-            func_0210c5dc(ptr);
+    while ((node = *list) != NULL) {
+        linked_list_remove(list, node);
+        if (node != NULL) {
+            func_0210c5dc(node);
         }
     }
-    if (arg0 != NULL) {
-        func_0210c5dc(arg0);
+    if (list != NULL) {
+        func_0210c5dc(list);
     }
 }
 
