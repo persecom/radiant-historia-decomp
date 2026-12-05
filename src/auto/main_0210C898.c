@@ -108,15 +108,16 @@ void func_0210c898(void) {
     func_02008f74(data_021626b6, 0, 0x18);
 }
 
-u32 func_0210c8e8(u32 arg0) {
-    u32 ret = 0;
-    s32 i;
-    for (i = 0; i < 12; i++) {
-        if (arg0 & (1 << i)) {
-            ret |= data_021626ce[i];
+u32 func_0210c8e8(u32 buttonMask) {
+    /* Combine the configured mappings for each selected input button. */
+    u32 mappedButtons = 0;
+    s32 buttonIndex;
+    for (buttonIndex = 0; buttonIndex < 12; buttonIndex++) {
+        if (buttonMask & (1 << buttonIndex)) {
+            mappedButtons |= data_021626ce[buttonIndex];
         }
     }
-    return ret;
+    return mappedButtons;
 }
 
 /* Open a section-file text reader and install its content-line callback. */
