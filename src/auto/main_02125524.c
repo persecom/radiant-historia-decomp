@@ -542,17 +542,18 @@ void *func_02126010(void **server, void *soundConfig, u8 *workMemory, u32 workSi
 
 extern void func_02138a60(void *);
 extern void func_021386f0(void *);
-void func_021260ec(void *arg0, void *arg1) {
-    void **arr = (void **)arg0;
-    s32 i;
-    if (arg1 == NULL) {
+void func_021260ec(void *server, void *sound) {
+    /* Stop a sound and reset its registered server slot for reuse. */
+    void **soundSlots = (void **)server;
+    s32 slotIndex;
+    if (sound == NULL) {
         return;
     }
-    func_02138a60(arg1);
-    for (i = 0; i < 4; i++) {
-        if (arr[i] == arg1) {
-            func_021386f0(arr[i]);
-            arr[i] = NULL;
+    func_02138a60(sound);
+    for (slotIndex = 0; slotIndex < ACS_SOUND_SERVER_SLOTS; slotIndex++) {
+        if (soundSlots[slotIndex] == sound) {
+            func_021386f0(soundSlots[slotIndex]);
+            soundSlots[slotIndex] = NULL;
             return;
         }
     }
