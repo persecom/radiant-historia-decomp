@@ -308,21 +308,22 @@ u8 *func_020cdbc4(u16 widgetId, u32 value, u16 x, u16 y, s16 z, s8 spacing, u16 
     return number;
 }
 
-void *func_020cdc8c(u16 arg0, u32 mode) {
-    u8 *node = NULL;
-    switch (mode) {
-    case 1:
-        node = *(u8 **)(data_02160238 + 0x758);
+void *func_020cdc8c(u16 widgetId, u32 listMode) {
+    /* Find a numeric save-menu widget by ID in the selected rendering list. */
+    u8 *numberWidget = NULL;
+    switch (listMode) {
+    case SAVE_NUMBER_MODE_1:
+        numberWidget = *(u8 **)(data_02160238 + SAVE_NUMBER_LIST_1);
         break;
-    case 2:
-        node = *(u8 **)(data_02160238 + 0x764);
+    case SAVE_NUMBER_MODE_2:
+        numberWidget = *(u8 **)(data_02160238 + SAVE_NUMBER_LIST_2);
         break;
     }
-    while (node != NULL) {
-        if (*(u16 *)node == arg0) {
-            return node;
+    while (numberWidget != NULL) {
+        if (*(u16 *)numberWidget == widgetId) {
+            return numberWidget;
         }
-        node = *(u8 **)(node + 0x24);
+        numberWidget = *(u8 **)(numberWidget + 0x24);
     }
     return NULL;
 }
