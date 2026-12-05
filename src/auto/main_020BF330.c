@@ -85,13 +85,14 @@ void func_020bf408(void) {
     func_021082ec();
 }
 
-void func_020bf414(s32 arg0) {
-    if (arg0 != 0) {
-        func_020ec9d0(0x3ee, 0);
-        func_020ec9d0(0x3ee, 1);
+/* Enable or disable battle model drawing on both actor draw queues. */
+void func_020bf414(s32 enabled) {
+    if (enabled != 0) {
+        func_020ec9d0(BATTLE_DISPLAY_DRAW_PRIORITY, ACTOR_DRAW_CURRENT_QUEUE);
+        func_020ec9d0(BATTLE_DISPLAY_DRAW_PRIORITY, ACTOR_DRAW_ALTERNATE_QUEUE);
     } else {
-        func_020eca2c(0);
-        func_020eca2c(1);
+        func_020eca2c(ACTOR_DRAW_CURRENT_QUEUE);
+        func_020eca2c(ACTOR_DRAW_ALTERNATE_QUEUE);
     }
 }
 
