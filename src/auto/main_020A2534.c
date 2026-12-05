@@ -70,22 +70,23 @@ void func_020a25c8(void) {
     }
 }
 
-s32 func_020a25fc(s32 arg0, u32 arg1) {
-    u8 *base = data_021600b0;
-    if (arg0 == 0) {
-        *(u32 *)(base + 0x1a0) = 0;
+/* Reset, set, clear, or test the menu's flag mask. */
+s32 func_020a25fc(s32 operation, u32 flagMask) {
+    u8 *menu = data_021600b0;
+    if (operation == MENU_FLAGS_RESET) {
+        *(u32 *)(menu + MENU_FLAGS_OFFSET) = 0;
         goto end;
     }
-    if (arg0 == 1) {
-        *(u32 *)(base + 0x1a0) |= arg1;
+    if (operation == MENU_FLAGS_SET) {
+        *(u32 *)(menu + MENU_FLAGS_OFFSET) |= flagMask;
         goto end;
     }
-    if (arg0 == 2) {
-        *(u32 *)(base + 0x1a0) &= ~arg1;
+    if (operation == MENU_FLAGS_CLEAR) {
+        *(u32 *)(menu + MENU_FLAGS_OFFSET) &= ~flagMask;
         goto end;
     }
-    if (arg0 == 3) {
-        if (*(u32 *)(base + 0x1a0) & arg1) {
+    if (operation == MENU_FLAGS_TEST) {
+        if (*(u32 *)(menu + MENU_FLAGS_OFFSET) & flagMask) {
             return 1;
         }
     }
