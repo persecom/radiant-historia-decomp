@@ -166,10 +166,11 @@ void func_020a1750(u32 state) {
     *(u16 *)(menu + MENU_TRANSITION_STATE) = state;
 }
 
-void func_020a18c8(u16 arg0) {
-    u8 *ptr = data_021600b0;
-    func_020a1750(0xc);
-    *(u16 *)(ptr + 0x1a8) = 0;
-    *(u16 *)(ptr + 0x1a6) = arg0;
+/* Schedule a menu state change after the transition delay. */
+void func_020a18c8(u16 nextState) {
+    u8 *menu = data_021600b0;
+    func_020a1750(MENU_DELAYED_TRANSITION_STATE);
+    *(u16 *)(menu + MENU_DELAYED_FRAME_COUNT) = 0;
+    *(u16 *)(menu + MENU_DELAYED_NEXT_STATE) = nextState;
 }
 
