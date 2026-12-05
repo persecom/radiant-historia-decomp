@@ -77,18 +77,19 @@ u32 *func_020f0a5c(s32 modelId) {
     return NULL;
 }
 
-u32 *func_020f0aa4(s32 arg0) {
-    u8 *base = data_02160af0;
-    u32 *node;
-    if (base == NULL) {
+u32 *func_020f0aa4(s32 instanceId) {
+    /* Find a scene model instance by its numeric ID. */
+    u8 *modelManager = data_02160af0;
+    u32 *instance;
+    if (modelManager == NULL) {
         return NULL;
     }
-    node = *(u32 **)(base + 0x70);
-    while (node != NULL) {
-        if (*(s32 *)((u8 *)node + 0x2c) == arg0) {
-            return node;
+    instance = *(u32 **)(modelManager + SCENE_MODEL_INSTANCE_LIST);
+    while (instance != NULL) {
+        if (*(s32 *)((u8 *)instance + SCENE_MODEL_INSTANCE_ID) == instanceId) {
+            return instance;
         }
-        node = *(u32 **)((u8 *)node + 0x54);
+        instance = *(u32 **)((u8 *)instance + 0x54);
     }
     return NULL;
 }
