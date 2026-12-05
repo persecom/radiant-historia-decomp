@@ -569,10 +569,11 @@ void func_0210968c(u32 arg0, s32 arg1, u32 arg2) {
  }
 }
 #pragma pop
-s32 func_02109754(u32 arg0) {
-    s32 i;
-    for (i = 0; i < 2; i++) {
-        if ((arg0 & (1 << i)) && *(s32 *)(data_02162544 + i * 0x10 + 0xc) > 0) {
+/* Return whether any selected music player still has fade ticks remaining. */
+s32 func_02109754(u32 playerMask) {
+    s32 playerIndex;
+    for (playerIndex = 0; playerIndex < ADX_MUSIC_PLAYER_COUNT; playerIndex++) {
+        if ((playerMask & (1 << playerIndex)) && *(s32 *)(data_02162544 + playerIndex * ADX_MUSIC_FADE_STRIDE + ADX_MUSIC_FADE_REMAINING_TICKS) > 0) {
             return 1;
         }
     }
