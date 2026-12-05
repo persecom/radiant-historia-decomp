@@ -278,14 +278,15 @@ void func_021177b0(u8 *arg0) {
 
 extern void func_0211782c(u8 *);
 extern void func_0211794c(void *);
-s32 func_021177c0(void *arg0, void **arg1) {
-    u8 *r4 = func_02117904(arg0, 0x43484152);
-    if (r4 != NULL) {
-        func_0211782c(r4 + 8);
-        *arg1 = r4 + 8;
+/* Locate character graphics and resolve the block's relative data pointer. */
+s32 func_021177c0(void *resourceFile, void **characterDataOut) {
+    u8 *block = func_02117904(resourceFile, NITRO_CHARACTER_BLOCK_SIGNATURE);
+    if (block != NULL) {
+        func_0211782c(block + NITRO_RESOURCE_BLOCK_HEADER_BYTES);
+        *characterDataOut = block + NITRO_RESOURCE_BLOCK_HEADER_BYTES;
         return 1;
     }
-    *arg1 = NULL;
+    *characterDataOut = NULL;
     return 0;
 }
 
