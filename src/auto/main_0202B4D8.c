@@ -265,18 +265,19 @@ void func_0202bcd4(u32 *__restrict arg0, s32 arg1) {
     arg0[1] = 0x20000;
 }
 #pragma opt_propagation on
-void func_0202bd08(u8 *arg0) {
-    u8 *node = *(u8 **)(arg0 + 0x10);
-    while (node != NULL) {
-        linked_list_remove(arg0 + 0x10, node);
-        if (node != NULL) {
-            func_0210c5dc(node);
+/* Free all occupant nodes, clear the cell's trap, and release the grid cell. */
+void func_0202bd08(u8 *cell) {
+    u8 *occupant = *(u8 **)(cell + BATTLE_GRID_CELL_OCCUPANTS);
+    while (occupant != NULL) {
+        linked_list_remove(cell + BATTLE_GRID_CELL_OCCUPANTS, occupant);
+        if (occupant != NULL) {
+            func_0210c5dc(occupant);
         }
-        node = *(u8 **)(arg0 + 0x10);
+        occupant = *(u8 **)(cell + BATTLE_GRID_CELL_OCCUPANTS);
     }
-    func_0202e874(arg0);
-    if (arg0 != NULL) {
-        func_0210c5dc(arg0);
+    func_0202e874(cell);
+    if (cell != NULL) {
+        func_0210c5dc(cell);
     }
 }
 
