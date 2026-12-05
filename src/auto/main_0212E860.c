@@ -390,12 +390,13 @@ void func_0212efe8(u32 *workBuffer, u32 *workBytes) {
     }
 }
 
-void func_0212f010(u32 *arg0, u32 *arg1) {
-    if (arg0 != NULL) {
-        *arg0 = data_02156f4c[3];
+/* Return the default secondary work buffer and its capacity to optional outputs. */
+void func_0212f010(u32 *workBuffer, u32 *workBytes) {
+    if (workBuffer != NULL) {
+        *workBuffer = data_02156f4c[ADX_DEFAULT_SECONDARY_WORK_BUFFER];
     }
-    if (arg1 != NULL) {
-        *arg1 = data_02156f4c[1];
+    if (workBytes != NULL) {
+        *workBytes = data_02156f4c[ADX_DEFAULT_SECONDARY_WORK_BYTES];
     }
 }
 
