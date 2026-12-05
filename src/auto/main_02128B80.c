@@ -547,16 +547,17 @@ void func_02129830(u8 *arg0) {
     }
 }
 
-void func_0212984c(u8 *arg0) {
-    *(s32 *)(arg0 + 0xc) = 0;
-    *(u8 *)(arg0 + 0x28) = 0;
-    *(u8 *)(arg0 + 0x29) = 0;
-    *(u8 *)(arg0 + 0x2a) = 0;
-    *(u8 *)(arg0 + 0x2b) = 0;
-    *(u8 *)(arg0 + 0x2c) = 0;
-    *(u8 *)(arg0 + 0x2d) = 0;
-    *(u8 *)(arg0 + 0x2e) = 0;
-    *(u8 *)(arg0 + 0x2f) = 0;
+void func_0212984c(u8 *job) {
+    /* Return the decode job to idle and clear both channels' predictor history. */
+    *(s32 *)(job + ADX_JOB_STATE) = ADX_JOB_IDLE;
+    *(u8 *)(job + ADX_JOB_HISTORY_LEFT) = 0;
+    *(u8 *)(job + ADX_JOB_HISTORY_LEFT + 1) = 0;
+    *(u8 *)(job + ADX_JOB_HISTORY_LEFT + 2) = 0;
+    *(u8 *)(job + ADX_JOB_HISTORY_LEFT + 3) = 0;
+    *(u8 *)(job + ADX_JOB_HISTORY_RIGHT) = 0;
+    *(u8 *)(job + ADX_JOB_HISTORY_RIGHT + 1) = 0;
+    *(u8 *)(job + ADX_JOB_HISTORY_RIGHT + 2) = 0;
+    *(u8 *)(job + ADX_JOB_HISTORY_RIGHT + 3) = 0;
 }
 
 void func_02129878(u8 *arg0) {
