@@ -332,13 +332,14 @@ void *func_02032f80(u32 actorAddress) {
     return NULL;
 }
 
-void *func_02032fbc(u16 arg0) {
-    u8 *node = *(u8 **)(data_02160090 + 0x30);
-    while (node != NULL) {
-        if (*(u16 *)(node + 4) == arg0) {
-            return node;
+void *func_02032fbc(u16 turnIndex) {
+    /* Find the cached battle-turn entry with the requested queue index. */
+    u8 *turnEntry = *(u8 **)(data_02160090 + BATTLE_CACHED_TURN_LIST);
+    while (turnEntry != NULL) {
+        if (*(u16 *)(turnEntry + BATTLE_CACHED_TURN_INDEX) == turnIndex) {
+            return turnEntry;
         }
-        node = *(u8 **)(node + 0xc);
+        turnEntry = *(u8 **)(turnEntry + BATTLE_CACHED_TURN_NEXT);
     }
     return NULL;
 }
