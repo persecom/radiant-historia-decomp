@@ -1,6 +1,7 @@
 /* 21 functions from 0x020B8718 to 0x020B967C (main), found by ds-decomp. */
 #include "common.h"
 #include "ui_slide_animation.h"
+#include "gx_registers.h"
 typedef struct { u32 words[5]; } Unk_020b8ef4Entry;
 extern u16 data_021626a8;
 extern s32 func_02112038(void *);
@@ -113,8 +114,9 @@ void func_020b8718(void) {
 }
 
 void func_020b8844(void) {
-    *(volatile u32 *)0x0400001c = 0;
-    *(volatile u32 *)0x04000000 = (*(volatile u32 *)0x04000000 & ~0x1f00) | 0x1f00;
+    /* Reset main BG3 scrolling and enable all backgrounds and sprites. */
+    *(volatile u32 *)GX_REG_BG3_SCROLL = 0;
+    *(volatile u32 *)GX_REG_DISPCNT = (*(volatile u32 *)GX_REG_DISPCNT & ~GX_DISPLAY_PLANES_MASK) | GX_DISPLAY_PLANES_MASK;
 }
 
 void func_020b886c(void) {
