@@ -279,15 +279,16 @@ s32 func_020851bc(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) {
     }
 }
 
-s32 func_020851f8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) {
-    s32 diff = arg0 - arg1;
-    if (arg4 == 0) {
-        return (s16)diff;
+/* Subtract a step, clamping or wrapping when the result falls below the minimum. */
+s32 func_020851f8(s32 value, s32 step, s32 minimum, s32 wrapValue, u8 boundaryMode) {
+    s32 difference = value - step;
+    if (boundaryMode == MENU_STEP_UNBOUNDED) {
+        return (s16)difference;
     }
-    if (arg2 > diff) {
-        return (arg4 == 1) ? arg2 : arg3;
+    if (minimum > difference) {
+        return (boundaryMode == MENU_STEP_CLAMP) ? minimum : wrapValue;
     }
-    return (s16)diff;
+    return (s16)difference;
 }
 
 void func_02085234(void) {
