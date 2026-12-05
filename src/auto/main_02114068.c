@@ -271,19 +271,20 @@ void func_021142f0(u8 *instance) {
     instance[ACTIVE_SOUND_STATE] = 0;
 }
 
-void func_02114370(u8 *arg0) {
-    void *p = *(void **)(arg0 + 8);
-    if (p == NULL) {
+/* Destroy a category child heap and detach it from its sound owner or free list. */
+void func_02114370(u8 *node) {
+    void *childHeap = *(void **)(node + SCOPED_CHILD_HEAP_HANDLE);
+    if (childHeap == NULL) {
         return;
     }
-    func_02115368(p);
+    func_02115368(childHeap);
     {
-        u8 *q = *(u8 **)(arg0 + 0xc);
-        if (q != NULL) {
-            *(u32 *)(q + 8) = 0;
+        u8 *owner = *(u8 **)(node + SCOPED_CHILD_HEAP_OWNER);
+        if (owner != NULL) {
+            *(u32 *)(owner + ACTIVE_SOUND_RESOURCE) = 0;
             return;
         }
     }
-    linked_list_remove(data_0216c424 + *(u32 *)(arg0 + 0x10) * 0x24 + 0xc, arg0);
+    linked_list_remove(data_0216c424 + *(u32 *)(node + SCOPED_CHILD_HEAP_CATEGORY) * SCOPED_HEAP_CATEGORY_BYTES + SCOPED_HEAP_CHILD_LIST, node);
 }
 
