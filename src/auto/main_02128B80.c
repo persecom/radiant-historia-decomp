@@ -383,19 +383,20 @@ void func_021294c8(void *arg0) {
     }
 }
 
-void func_0212951c(void *arg0) {
-    u8 *p = arg0;
-    if (*(u32 *)(p + 8) == 0) return;
-    if (func_021282cc(p) == 0) return;
-    switch (*(s8 *)(p + 2)) {
+/* Service the decoder's input callback when the active player's mode and reader state allow it. */
+void func_0212951c(void *playerHandle) {
+    u8 *player = playerHandle;
+    if (*(u32 *)(player + AUDIO_PLAYER_READER) == 0) return;
+    if (func_021282cc(player) == 0) return;
+    switch (*(s8 *)(player + AUDIO_PLAYER_MODE)) {
     case 0:
     case 1:
-        if (func_0212dbe8(*(u32 *)(p + 8)) == 3) {
-            func_0212c7e0(*(u32 *)(p + 4));
+        if (func_0212dbe8(*(u32 *)(player + AUDIO_PLAYER_READER)) == 3) {
+            func_0212c7e0(*(u32 *)(player + AUDIO_PLAYER_DECODER));
         }
         break;
     case 2:
-        func_0212c7e0(*(u32 *)(p + 4));
+        func_0212c7e0(*(u32 *)(player + AUDIO_PLAYER_DECODER));
         break;
     case 3:
     case 4:
