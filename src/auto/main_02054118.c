@@ -163,8 +163,9 @@ fail:
     return 0;
 }
 
-s32 func_020543e4(void *arg0) {
-    if (*(u32 *)((u8 *)arg0 + 0xac) & 0x4000) {
+/* Allow actor AI only when its motion flag and the active MP ability permit it. */
+s32 func_020543e4(void *actor) {
+    if (*(u32 *)((u8 *)actor + ACTOR_MOTION_FLAGS) & 0x4000) {
         return 0;
     }
     return func_0207c578() != 1;
