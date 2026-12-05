@@ -112,6 +112,13 @@ enum AdxbOutputProgressLayout {
 };
 
 /* Optional AINF metadata copied from the stream header; absent pan values use -128. */
+/* Decode-job history and evolving encryption state retained between blocks. */
+enum AdxbSavedDecodeStateLayout {
+    ADXB_SAVED_KEY = 0xa6, ADXB_SAVED_KEY_MULTIPLIER = 0xa8,
+    ADXB_SAVED_KEY_INCREMENT = 0xaa,
+    ADXB_SAVED_HISTORY_LEFT = 0xb0, ADXB_SAVED_HISTORY_RIGHT = 0xb4
+};
+
 enum AdxbInfoLayout {
     ADXB_INFO_VALUE = 0xc4, ADXB_INFO_BYTES = 0xc8,
     ADXB_INFO_FIELD_18 = 0xd8, ADXB_INFO_FIELD_1C = 0xda,
