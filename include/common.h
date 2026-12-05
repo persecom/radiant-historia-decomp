@@ -1239,6 +1239,11 @@ enum CreditsEntryLayout {
     CREDITS_ENTRY_COUNT = 0x74, CREDITS_ENTRY_TABLE = 0x78
 };
 /* Main BG extended-palette uploads temporarily expose banks E/F/G through LCDC. */
+/* Main OBJ palette uploads save the bank mask and its LCDC address as words. */
+enum ObjExtPaletteUploadLayout {
+    OBJ_EXT_UPLOAD_LCDC_BASE = 1, OBJ_EXT_UPLOAD_SAVED_BANKS = 2,
+    OBJ_EXT_UPLOAD_BANK_F = 0x20, OBJ_EXT_UPLOAD_BANK_G = 0x40
+};
 enum BgExtPaletteUploadLayout {
     BG_EXT_UPLOAD_LOGICAL_OFFSET = 3, BG_EXT_UPLOAD_LCDC_BASE = 4,
     BG_EXT_UPLOAD_SAVED_BANKS = 5,
