@@ -33,6 +33,7 @@ void func_02000b60(void) {
 void func_02000b64(void) {
 }
 
+/* Initialize the game runtime if needed, run its mode loop, then terminate. */
 void main(void) {
     if (data_02160204 == 0) {
         func_02110000();
