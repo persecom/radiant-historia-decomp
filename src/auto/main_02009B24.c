@@ -386,16 +386,17 @@ void func_0200a248(u8 *bank) {
     func_02009880();
 }
 
-void func_0200a2e0(u8 *arg0) {
-    u8 *cur;
+/* Clear every referencing bank link in a wave archive and flush the changes under the sound lock. */
+void func_0200a2e0(u8 *waveArchive) {
+    u8 *bankLink;
     func_0200986c();
-    cur = *(u8 **)(arg0 + 0x18);
-    while (cur != NULL) {
-        u8 *next = *(u8 **)(cur + 4);
-        *(u32 *)(cur + 0) = 0;
-        *(u32 *)(cur + 4) = 0;
-        func_02006da8(cur, 8);
-        cur = next;
+    bankLink = *(u8 **)(waveArchive + SOUND_WAVE_ARCHIVE_BANK_LINKS);
+    while (bankLink != NULL) {
+        u8 *nextLink = *(u8 **)(bankLink + SOUND_BANK_WAVE_LINK_NEXT);
+        *(u32 *)(bankLink + 0) = 0;
+        *(u32 *)(bankLink + SOUND_BANK_WAVE_LINK_NEXT) = 0;
+        func_02006da8(bankLink, SOUND_BANK_WAVE_LINK_BYTES);
+        bankLink = nextLink;
     }
     func_02009880();
 }
