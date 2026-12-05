@@ -133,8 +133,9 @@ s32 func_020f1b70(void *model, s32 animationSlot) {
     return loaded;
 }
 
-void func_020f1dd4(s32 *arg0, s32 arg1) {
-    func_0210b198(*arg0, (u16)(arg1 + 1), 0, 1, 0);
+void func_020f1dd4(s32 *modelHandle, s32 animationIndex) {
+    /* Start the model's one-based animation at frame zero, looping forward. */
+    func_0210b198(*modelHandle, (u16)(animationIndex + 1), 0, 1, 0);
 }
 
 /* Set or clear flag bit zero on the loaded model with the requested ID. */
