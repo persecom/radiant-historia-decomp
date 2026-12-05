@@ -364,11 +364,12 @@ extern s32 data_02175c60;
 extern u32 data_02175c64[6][9];
 extern u32 data_0215beb0[];
 extern const u32 data_02145ae8[];
-void func_021369e0(void *arg0, void *arg1) {
-    u8 buf[0x40];
-    func_02132bf8(buf, 0x40, arg0);
-    func_02132c1c(buf, 0x40, arg1);
-    func_021369c0(buf);
+/* Join two message fragments and send the result to the diagnostic callback. */
+void func_021369e0(void *prefix, void *suffix) {
+    u8 message[SVM_JOINED_DIAGNOSTIC_BYTES];
+    func_02132bf8(message, SVM_JOINED_DIAGNOSTIC_BYTES, prefix);
+    func_02132c1c(message, SVM_JOINED_DIAGNOSTIC_BYTES, suffix);
+    func_021369c0(message);
 }
 
 void func_02136a24(void) {
