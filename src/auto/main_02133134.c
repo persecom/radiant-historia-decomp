@@ -443,16 +443,17 @@ s32 func_02133814(void *arg0) {
     return ret;
 }
 
+/* Find the first unused MF-CI file record without reserving it. */
 void *func_02133828(void) {
-    void *ret = NULL;
-    s32 i;
-    for (i = 0; i < 10; i++) {
-        if (data_02174d6c[i].active == 0) {
-            ret = &data_02174d6c[i];
+    void *freeFile = NULL;
+    s32 fileIndex;
+    for (fileIndex = 0; fileIndex < MF_CI_FILE_CAPACITY; fileIndex++) {
+        if (data_02174d6c[fileIndex].active == 0) {
+            freeFile = &data_02174d6c[fileIndex];
             break;
         }
     }
-    return ret;
+    return freeFile;
 }
 
 extern void func_02013878(void *, s32, s32);
