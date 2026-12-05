@@ -71,10 +71,11 @@ void func_02093224(s32 filterValue) {
     }
 }
 
+/* Allocate a sprite group and initialize its intrusive quad list. */
 void *func_02093278(void) {
-    u8 *ptr = (u8 *)func_0210c594(0x2c, data_02155c3c);
-    func_021167ac(ptr + 0x20, 0x4c);
-    return ptr;
+    u8 *group = (u8 *)func_0210c594(0x2c, data_02155c3c);
+    func_021167ac(group + UI_SPRITE_GROUP_QUADS, 0x4c);
+    return group;
 }
 
 /* Reposition a sprite group, preserving quad offsets and culling by the group origin. */
