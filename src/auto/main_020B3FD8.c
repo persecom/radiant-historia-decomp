@@ -88,16 +88,17 @@ void func_020b40a4(s32 equipmentTab, u32 *categoryEnd, u32 *categoryStart) {
     *categoryStart = first;
 }
 
+/* Reset shop item-list selection, quantity, and filter, then restore menu record zero. */
 void func_020b4150(void) {
-    u8 *base = func_020b3fd8();
-    u8 *p = func_020b3890();
-    *(u8 *)(base + 0x2ab0) = 0;
-    *(u32 *)(base + 0x2a98) = 0;
-    *(u32 *)(base + 0x2aa0) = 0;
-    *(u32 *)(base + 0x2aa8) = 0;
-    *(u32 *)(base + 0x2aac) = 1;
-    *(u32 *)(base + 0x2aa4) = -1;
-    *(u32 *)(p + 0x250) = 0;
+    ShopItemList *list = (ShopItemList *)func_020b3fd8();
+    u8 *menu = func_020b3890();
+    list->flags = 0;
+    *(u32 *)&list->unk_2a98 = 0;
+    *(u32 *)&list->unk_2aa0 = 0;
+    *(u32 *)&list->unk_2aa8 = 0;
+    *(u32 *)&list->active = 1;
+    *(u32 *)&list->filter = -1;
+    *(u32 *)(menu + 0x250) = 0;
     func_020b38c0(0);
 }
 
