@@ -345,11 +345,12 @@ void func_020a9abc(u8 *arg0) {
     arg0[8] = 0x1f;
 }
 
-void func_020a9ac8(u8 **arg0) {
-    u8 *cur = *arg0;
-    while (cur != NULL) {
-        func_020a9abc(cur);
-        cur = *(u8 **)(cur + 0x10);
+/* Reset the state of every decoration in a map cell's list. */
+void func_020a9ac8(u8 **decorationList) {
+    u8 *decoration = *decorationList;
+    while (decoration != NULL) {
+        func_020a9abc(decoration);
+        decoration = *(u8 **)(decoration + MAP_DECORATION_NEXT);
     }
 }
 
