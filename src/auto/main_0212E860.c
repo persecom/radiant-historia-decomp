@@ -380,12 +380,13 @@ s32 func_0212ee80(u8 *source, s32 sourceSize, s32 *headerLength, u8 *decodedHead
     return 0;
 }
 #pragma opt_common_subs on
-void func_0212efe8(u32 *arg0, u32 *arg1) {
-    if (arg0 != NULL) {
-        *arg0 = data_02156f4c[2];
+/* Return the default decoder work buffer and its capacity to optional outputs. */
+void func_0212efe8(u32 *workBuffer, u32 *workBytes) {
+    if (workBuffer != NULL) {
+        *workBuffer = data_02156f4c[ADX_DEFAULT_WORK_BUFFER];
     }
-    if (arg1 != NULL) {
-        *arg1 = data_02156f4c[0];
+    if (workBytes != NULL) {
+        *workBytes = data_02156f4c[ADX_DEFAULT_WORK_BYTES];
     }
 }
 
