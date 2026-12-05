@@ -780,12 +780,13 @@ extern s32 _s32_div_f(s32, s32);
 extern void func_02133f78(u8 *);
 extern s32 func_021346cc(u32);
 extern u8 data_0215bc20[44];
-void func_02133ff8(u8 *arg0) {
-    if (*(u32 *)(arg0 + 0x50) == 1) {
-        func_02133ee0(arg0);
+/* Start a queued native-file read, then poll it for completion. */
+void func_02133ff8(u8 *request) {
+    if (*(u32 *)(request + NATIVE_FILE_READ_STATE) == NITRO_CI_REQUEST_QUEUED) {
+        func_02133ee0(request);
     }
-    if (*(u32 *)(arg0 + 0x50) == 2) {
-        func_02133f78(arg0);
+    if (*(u32 *)(request + NATIVE_FILE_READ_STATE) == NATIVE_FILE_READ_STARTED) {
+        func_02133f78(request);
     }
 }
 
