@@ -502,10 +502,11 @@ void func_020c3c94(void *arg0) {
     }
 }
 
+/* Allocate an empty intrusive list for quad sprites, linked at offset 0x2c. */
 void *func_020c3ca8(void) {
-    void *ptr = func_0210c594(0xc, data_02155c3c);
-    func_021167ac(ptr, 0x2c);
-    return ptr;
+    void *spriteList = func_0210c594(UI_QUAD_SPRITE_LIST_SIZE, data_02155c3c);
+    func_021167ac(spriteList, UI_QUAD_SPRITE_LINK);
+    return spriteList;
 }
 
 extern void linked_list_remove(void *, void *);
