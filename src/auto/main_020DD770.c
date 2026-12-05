@@ -224,7 +224,7 @@ void *func_020ddb90(u16 instanceId) {
     /* Find the field actor with the requested instance ID. */
     u8 *actor = *(u8 **)(data_02160a68.unk04 + FIELD_MANAGER_ACTORS);
     while (actor != NULL) {
-        if (*(u16 *)(actor + 0x90) == instanceId) {
+        if (*(u16 *)(actor + FIELD_ACTOR_ID) == instanceId) {
             return actor;
         }
         actor = *(u8 **)(actor + FIELD_ACTOR_NEXT);
