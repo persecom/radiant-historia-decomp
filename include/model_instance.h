@@ -63,6 +63,8 @@ enum ModelInstanceAnimationFlags {
 enum ModelDrawRegistryLayout {
     MODEL_DRAW_LIST_HEADER_BYTES = 0xc,
     MODEL_DRAW_INSTANCE_LINK = 4,
+    /* Registry entries hold an instance pointer followed by two intrusive links. */
+    MODEL_DRAW_ENTRY_BYTES = 0xc,
     MODEL_DRAW_TASK_CALLBACK = 0xc,
     MODEL_DRAW_TASK_PRIORITY = 0x10
 };
