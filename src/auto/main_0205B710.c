@@ -423,12 +423,13 @@ void func_0205c320(BattleApproachActor *actor) {
     }
 }
 
-void func_0205c39c(u8 *arg0) {
-    u8 *p = *(u8 **)(arg0 + 0x128);
-    func_020d2b78(arg0, *(void **)p, (u16)((((*(s16 *)(p + 0x52) % 2) << 10) + 0x7000) % 0x10000), 10);
-    *(s32 *)(arg0 + 0x28) = *(s32 *)(*(u8 **)p + 0x1ac);
-    *(s32 *)(arg0 + 0x34) = -0x5000;
-    func_020d4eb8(arg0);
+/* Aim near the target's formation anchor, start descending, and advance battle commands. */
+void func_0205c39c(BattleApproachActor *actor) {
+    BattleApproachCommand *command = actor->command;
+    func_020d2b78(actor, command->targetActor, (u16)((((command->angleVariant % 2) << 10) + 0x7000) % 0x10000), 10);
+    actor->destinationY = ((BattleActorFormationAnchor *)command->targetActor)->y;
+    actor->velocityY = -0x5000;
+    func_020d4eb8(actor);
 }
 
 /* Approach the destination height with decreasing speed and advance the command when done. */
