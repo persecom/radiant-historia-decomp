@@ -170,4 +170,12 @@ enum FsTransferLayout {
     FS_COMMAND_READ = 0,
     FS_COMMAND_WRITE = 1
 };
+/* Get-path commands clear cached length/directory fields before reconstructing the path. */
+enum FsGetPathLayout {
+    FS_COMMAND_GET_PATH = 5,
+    FS_GET_PATH_BUFFER = 0x30,
+    FS_GET_PATH_BUFFER_BYTES = 0x34,
+    FS_GET_PATH_TOTAL_LENGTH = 0x38,
+    FS_GET_PATH_DIRECTORY_ID = 0x3a
+};
 #endif
