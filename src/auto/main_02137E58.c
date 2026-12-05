@@ -262,9 +262,10 @@ void func_02138280(u32 serverType, u32 callbackId) {
     data_021767bc[serverType][callbackId].c = 0;
 }
 #pragma opt_lifetimes reset
-void func_021382fc(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
+/* Set a server callback slot while holding the SVM lock. */
+void func_021382fc(u32 serverType, u32 callbackId, u32 callback, u32 callbackArgument, u32 callbackName) {
     func_0213807c();
-    func_02138338(arg0, arg1, arg2, arg3, arg4);
+    func_02138338(serverType, callbackId, callback, callbackArgument, callbackName);
     func_0213808c();
 }
 
