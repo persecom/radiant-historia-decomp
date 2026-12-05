@@ -656,6 +656,7 @@ void func_02006844(volatile u32 *arg0, u32 arg1, u32 arg2) {
     arg0[13] = 0;
     arg0[15] = 0;
 }
+/* Detect and cache the Nitro console type, including installed memory-size flags. */
 u32 func_02006940(void) {
     if (data_02145bb8[1] != -1) {
         return data_02145bb8[1];
