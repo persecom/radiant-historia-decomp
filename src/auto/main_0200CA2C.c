@@ -497,15 +497,16 @@ BOOL func_0200d460(u8 *file, void *lengthOut) {
 }
 
 extern s32 func_0200d15c(void *, void *, void *);
-BOOL func_0200d4a0(u8 *arg0, void *arg1) {
-    BOOL ret = FALSE;
-    u8 *arc = *(u8 **)(arg0 + 8);
-    if (*(const void **)(arc + 0x24) == data_0213e964) {
-        if (func_0200d15c(arc, arg0, arg1) == 0) {
-            ret = TRUE;
+/* Query the current file position directly for an archive using the built-in command table. */
+BOOL func_0200d4a0(u8 *file, void *positionOut) {
+    BOOL succeeded = FALSE;
+    u8 *archive = *(u8 **)(file + FS_FILE_ARCHIVE);
+    if (*(const void **)(archive + FS_ARCHIVE_COMMAND_TABLE) == data_0213e964) {
+        if (func_0200d15c(archive, file, positionOut) == 0) {
+            succeeded = TRUE;
         }
     }
-    return ret;
+    return succeeded;
 }
 
 void func_0200d4e0(void *arg0, void *arg1, u32 arg2) {
