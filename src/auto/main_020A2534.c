@@ -48,15 +48,16 @@ void func_020a2534(void) {
     }
 }
 
+/* Draw the enabled menu panel and map layers at their requested depths. */
 void func_020a2574(void) {
-    u8 *r4 = data_021600b0;
-    if (*(u16 *)(r4 + 0xe0) & 1) {
+    u8 *menu = data_021600b0;
+    if (*(u16 *)(menu + 0xe0) & 1) {
         func_0209f010(0xa);
     }
-    if (*(u16 *)(r4 + 0xe0) & 2) {
+    if (*(u16 *)(menu + 0xe0) & 2) {
         func_0209edc8(0, 0);
     }
-    if (*(u16 *)(r4 + 0xe0) & 4) {
+    if (*(u16 *)(menu + 0xe0) & 4) {
         func_0209f010(0x74);
     }
 }
