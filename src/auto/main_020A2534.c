@@ -120,25 +120,26 @@ s32 func_020a2664(s32 touchX, s32 touchY, s32 touchActive) {
     return 0;
 }
 
-s32 func_020a2754(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+s32 func_020a2754(s32 left, s32 top, s32 width, s32 height)
 {
-  s32 x1 = arg0 + arg2;
-  u16 x;
-  s32 y1 = arg1 + arg3;
-  int new_var;
-  u16 y = data_02162908[1];
-  s32 ret;
-  x = data_02162908[0];
-  new_var = x >= arg0;
-  if (((new_var && (x <= x1)) && (y >= arg1)) && (y <= y1))
-  {
-    ret = 1;
-  }
-  else
-  {
-    ret = 0;
-  }
-  return !(!ret);
+    /* Test the stored touch position against an inclusive rectangle. */
+    s32 right = left + width;
+    u16 touchX;
+    s32 bottom = top + height;
+    int atOrRightOfLeft;
+    u16 touchY = data_02162908[1];
+    s32 inside;
+    touchX = data_02162908[0];
+    atOrRightOfLeft = touchX >= left;
+    if (((atOrRightOfLeft && (touchX <= right)) && (touchY >= top)) && (touchY <= bottom))
+    {
+        inside = 1;
+    }
+    else
+    {
+        inside = 0;
+    }
+    return !(!inside);
 }
 
 /* Map a menu entry type to its field-opening transition variant. */
