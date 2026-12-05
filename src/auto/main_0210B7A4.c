@@ -379,10 +379,11 @@ void func_0210c010(void) {
     func_0210e7ac();
 }
 
-u16 func_0210c060(void *arg0, u32 arg1) {
-    u16 sum = 0;
-    func_02011e20(&sum, arg0, arg1, 0);
-    return ~sum;
+/* Compute the one's-complement 16-bit checksum of a byte buffer. */
+u16 func_0210c060(void *buffer, u32 byteCount) {
+    u16 checksum = 0;
+    func_02011e20(&checksum, buffer, byteCount, 0);
+    return ~checksum;
 }
 
 /* Compute the unnormalized triangle normal from the two edges at origin. */
