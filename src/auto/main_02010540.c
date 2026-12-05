@@ -546,11 +546,12 @@ BOOL func_02011054(void) {
     return matches;
 }
 
-void func_02011158(s32 *arg0) {
-    arg0[0] = (*(volatile u16 *)0x4000204 & 0xc) >> 2;
-    arg0[1] = (*(volatile u16 *)0x4000204 & 0x10) >> 4;
-    *(volatile u16 *)0x4000204 = (*(volatile u16 *)0x4000204 & ~0xc) | 0xc;
-    *(volatile u16 *)0x4000204 = *(volatile u16 *)0x4000204 & ~0x10;
+/* Save Slot-2 ROM timing and select the slowest first and second access cycles. */
+void func_02011158(s32 *savedTiming) {
+    savedTiming[0] = (*(volatile u16 *)SLOT2_EXMEMCNT & SLOT2_ROM_FIRST_MASK) >> SLOT2_ROM_FIRST_SHIFT;
+    savedTiming[1] = (*(volatile u16 *)SLOT2_EXMEMCNT & SLOT2_ROM_SECOND_MASK) >> SLOT2_ROM_SECOND_SHIFT;
+    *(volatile u16 *)SLOT2_EXMEMCNT = (*(volatile u16 *)SLOT2_EXMEMCNT & ~SLOT2_ROM_FIRST_MASK) | SLOT2_ROM_FIRST_MASK;
+    *(volatile u16 *)SLOT2_EXMEMCNT = *(volatile u16 *)SLOT2_EXMEMCNT & ~SLOT2_ROM_SECOND_MASK;
 }
 
 s32 func_020111a0(u32 *arg0) {
