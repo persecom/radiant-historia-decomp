@@ -245,11 +245,12 @@ void func_02114794(SoundStreamBufferState *stream, s32 channelIndex, s32 attenua
     func_0200968c(1u << channelIndex, hardwareVolume & 0xff, hardwareVolume >> SOUND_VOLUME_DIVIDER_SHIFT);
 }
 
-void func_021147e8(u8 *arg0, s32 arg1, s32 arg2) {
-    if (arg1 > *(s32 *)(arg0 + 0x50) - 1) {
+/* Set the hardware pan for one logical stream channel. */
+void func_021147e8(u8 *stream, s32 channelIndex, s32 pan) {
+    if (channelIndex > *(s32 *)(stream + SOUND_STREAM_CHANNEL_COUNT) - 1) {
         return;
     }
-    func_020096b4(1u << (arg0 + arg1)[0x54], arg2);
+    func_020096b4(1u << (stream + channelIndex)[SOUND_STREAM_CHANNELS], pan);
 }
 
 /* Stop active stream playback, wait for the sound command, and release its setup. */
