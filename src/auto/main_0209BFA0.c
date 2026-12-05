@@ -86,17 +86,18 @@ void func_0209c0fc(void **list) {
     }
 }
 
-void *func_0209c14c(u16 arg0) {
-    u8 *node;
+void *func_0209c14c(u16 entryId) {
+    /* Find a battle results entry by its ID in the active screen's list. */
+    u8 *entry;
     if (data_02160120 == NULL) {
         return NULL;
     }
-    node = **(u8 ***)(data_02160120 + 0x704);
-    while (node != NULL) {
-        if (*(u16 *)node == arg0) {
-            return node;
+    entry = **(u8 ***)(data_02160120 + BATTLE_RESULTS_ENTRY_LIST);
+    while (entry != NULL) {
+        if (*(u16 *)(entry + BATTLE_RESULTS_ENTRY_ID) == entryId) {
+            return entry;
         }
-        node = *(u8 **)(node + 0x28);
+        entry = *(u8 **)(entry + BATTLE_RESULTS_ENTRY_NEXT);
     }
     return NULL;
 }
