@@ -68,12 +68,13 @@ void func_0200b710(u32 *archive, u32 result) {
     }
 }
 
-s32 func_0200b77c(const char *str, s32 pos) {
-    s32 i = pos - 1;
-    while (i > 0 && ((u32)(((u8)str[i - 1] ^ 0x20) - 0xa1) < 0x3c)) {
-        i--;
+/* Return the previous Shift-JIS character's byte offset in a path. */
+s32 func_0200b77c(const char *path, s32 position) {
+    s32 leadRunStart = position - 1;
+    while (leadRunStart > 0 && ((u32)(((u8)path[leadRunStart - 1] ^ SJIS_LEAD_RANGE_XOR) - SJIS_FOLDED_LEAD_FIRST) < SJIS_FOLDED_LEAD_COUNT)) {
+        leadRunStart--;
     }
-    return (pos - 1) - (((pos - 1) - i) & 1);
+    return (position - 1) - (((position - 1) - leadRunStart) & 1);
 }
 
 s32 func_0200b7bc(const char *path, s32 position) {
