@@ -483,9 +483,10 @@ void func_021286c0(Unk_02128030 *playback, s32 loopEnabled) {
 }
 
 extern void func_021287c0(void *);
-void func_0212879c(void *arg0, void *arg1) {
+/* Change the ADX output's pause-block flag between platform entry and exit hooks. */
+void func_0212879c(void *player, void *pauseBlocked) {
     func_0212a9f4();
-    ((void (*)(void *, void *))func_021287c0)(arg0, arg1);
+    ((void (*)(void *, void *))func_021287c0)(player, pauseBlocked);
     func_0212a9f8();
 }
 
