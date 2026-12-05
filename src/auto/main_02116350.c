@@ -64,22 +64,14 @@ void func_02116350(void) {
     }
 }
 #pragma optimization_level 4
-void func_0211645c(u8 *arg0) {
-    typedef struct {
-        u8 pad[0x118];
-        s32 b0 : 1;
-        s32 b1 : 1;
-        s32 b2 : 1;
-        s32 b3 : 1;
-        u8 pad2[0x38];
-        void **unk154;
-    } SndStrmPlayer;
-    SndStrmPlayer *p = (SndStrmPlayer *)arg0;
-    if (p->unk154 != NULL) {
-        *p->unk154 = NULL;
-        p->unk154 = NULL;
+void func_0211645c(u8 *playerMemory) {
+    /* Detach the public stream handle and clear the player's active playback flags. */
+    SoundStreamPlayerState *player = (SoundStreamPlayerState *)playerMemory;
+    if (player->handle != NULL) {
+        *player->handle = NULL;
+        player->handle = NULL;
     }
-    p->b0 = 0;
-    p->b2 = 0;
-    p->b1 = 0;
+    player->active = 0;
+    player->startPending = 0;
+    player->playing = 0;
 }
