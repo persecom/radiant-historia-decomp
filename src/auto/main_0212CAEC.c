@@ -420,10 +420,11 @@ s32 func_0212d64c(void *arg0) {
     return 0;
 }
 
-s32 func_0212d694(void *arg0, s32 arg1) {
-    if (func_0212a260(*(void **)((u8 *)arg0 + 4)) > 0) {
-        if ((u8)(s8)(*(s8 *)((u8 *)arg0 + 1) - 2) <= 1) {
-            return func_0212a270(*(void **)((u8 *)arg0 + 4), arg1);
+s32 func_0212d694(void *stream, s32 valueIndex) {
+    /* Query a decoder value only when it is available and the stream is in state 2 or 3. */
+    if (func_0212a260(*(void **)((u8 *)stream + ADX_STREAM_DECODER)) > 0) {
+        if ((u8)(s8)(*(s8 *)((u8 *)stream + 1) - 2) <= 1) {
+            return func_0212a270(*(void **)((u8 *)stream + ADX_STREAM_DECODER), valueIndex);
         }
     }
     return -0x80;
