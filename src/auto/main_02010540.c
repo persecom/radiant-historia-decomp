@@ -1,6 +1,7 @@
 /* 34 functions from 0x020101F8 to 0x020111D4 (main), found by ds-decomp. */
 #include "common.h"
 #include "card_rom_read.h"
+#include "card_transfer.h"
 extern u32 data_0215cdf0[4];
 extern void func_0201088c(void);
 
@@ -95,19 +96,20 @@ void func_02010590(u32 arg0, u32 arg1, u32 arg2) {
     func_0200fd64(data_0215f120, 1, arg1, arg2);
 }
 
-void func_020105e0(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5, u32 arg6, u32 arg7, u32 arg8) {
-    u32 flags = 1;
-    if (arg8 != 0) {
-        flags = 2;
+void func_020105e0(u32 sourceAddress, u32 destinationAddress, u32 byteCount, u32 callback, u32 callbackArg, u32 asynchronous, u32 command, u32 retries, u32 mode) {
+    /* Configure a cartridge transfer and dispatch it synchronously or on the worker thread. */
+    u32 requiredCapabilities = 1;
+    if (mode != 0) {
+        requiredCapabilities = 2;
     }
-    func_02010590(flags, arg3, arg4);
-    *(u32 *)(data_0215f120 + 0x4fc) = arg0;
-    *(u32 *)(data_0215f120 + 0x500) = arg1;
-    *(u32 *)(data_0215f120 + 0x504) = arg2;
-    *(u32 *)(data_0215f120 + 0x510) = arg6;
-    *(u32 *)(data_0215f120 + 0x514) = arg7;
-    *(u32 *)(data_0215f120 + 0x518) = arg8;
-    func_0200fca4(func_02010060, arg5);
+    func_02010590(requiredCapabilities, callback, callbackArg);
+    ((CardTransferContext *)data_0215f120)->source = sourceAddress;
+    ((CardTransferContext *)data_0215f120)->destination = destinationAddress;
+    ((CardTransferContext *)data_0215f120)->remaining = byteCount;
+    ((CardTransferContext *)data_0215f120)->command = command;
+    ((CardTransferContext *)data_0215f120)->retries = retries;
+    ((CardTransferContext *)data_0215f120)->mode = mode;
+    func_0200fca4(func_02010060, asynchronous);
 }
 
 void func_0201064c(void *arg0) {
