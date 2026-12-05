@@ -280,11 +280,12 @@ void func_020468b0(u32 reachedEnd) {
     }
 }
 
-void func_020468e0(u8 arg0) {
-    u8 *node = *(u8 **)data_021600b8;
-    while (node != NULL) {
-        *(u8 *)(node + 0x1e8) = arg0;
-        node = *(u8 **)(node + 0x1dc);
+/* Store field 0x1e8 on every queued field script runner. */
+void func_020468e0(u8 unk_1e8) {
+    u8 *runner = *(u8 **)data_021600b8;
+    while (runner != NULL) {
+        *(u8 *)(runner + SCRIPT_RUNNER_UNK_1E8) = unk_1e8;
+        runner = *(u8 **)(runner + SCRIPT_RUNNER_NEXT);
     }
 }
 
