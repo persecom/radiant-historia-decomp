@@ -19,10 +19,8 @@ extern void func_021147e8(void *, s32, s32);
 extern void func_0211470c(void *);
 extern void func_02135f0c(void *, u16 *, u16 *);
 
-typedef struct {
-    s8 field_0;
-    u8 field_1[0xab];
-} Unk_021756d8;
+typedef RnaPlaybackSlot Unk_021756d8;
+#define field_0 inUse
 extern Unk_021756d8 data_021756d8[4];
 
 extern void func_0213807c(void);
