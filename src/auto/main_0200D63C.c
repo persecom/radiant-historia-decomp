@@ -91,12 +91,13 @@ void func_0200d790(void *file, u32 romOffset, u32 size) {
     func_0200b988(file, data_0215efa0, romOffset, romOffset + size, ROM_ARCHIVE_DIRECT_FILE_INDEX);
 }
 
-void func_0200d7c0(s32 arg0) {
+void func_0200d7c0(s32 defaultDmaChannel) {
+    /* Initialize the ROM archive and overlay loader once, using the requested DMA channel. */
     if (data_0215effc != 0) {
         return;
     }
     data_0215effc = 1;
-    func_0200d63c(arg0);
+    func_0200d63c(defaultDmaChannel);
     func_0200bc24();
 }
 
