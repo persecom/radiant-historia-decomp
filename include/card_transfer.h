@@ -17,6 +17,13 @@ typedef struct CardTransferContext {
     u32 unk_0x51c;
 } CardTransferContext;
 
+/* Word offsets in the shared ARM7 cartridge request. */
+enum CardRequestWord {
+    CARD_REQUEST_SOURCE_WORD = 3,
+    CARD_REQUEST_DESTINATION_WORD = 4,
+    CARD_REQUEST_LENGTH_WORD = 5
+};
+
 enum CardTransferMode {
     CARD_TRANSFER_READ = 0,
     CARD_TRANSFER_WRITE = 1,
