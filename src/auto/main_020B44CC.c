@@ -214,17 +214,18 @@ void func_020b48bc(void) {
     }
 }
 
-void *func_020b498c(void *arg0, s32 arg1, s32 arg2) {
-    u8 *p = func_020ec294(arg0, 0, 0x4000, arg2 << 14);
-    if (arg1 == 0) {
-        *(u32 *)(p + 0x14) = 0;
-        *(u8 *)(*(u8 **)(*(u8 **)p + 8) + 0x70) |= 2;
-    } else if (arg1 == 1) {
-        *(u32 *)(p + 0x14) = 0x100000;
+void *func_020b498c(void *resourceId, s32 side, s32 resourceBlock) {
+    /* Create a shop model at the chosen screen edge with its shared height and depth. */
+    u8 *model = func_020ec294(resourceId, 0, SHOP_SLIDE_RESOURCE_VALUE, resourceBlock << SHOP_SLIDE_RESOURCE_BLOCK_SHIFT);
+    if (side == SHOP_SLIDE_LEFT) {
+        *(u32 *)(model + SHOP_SLIDE_MODEL_X) = 0;
+        *(u8 *)(*(u8 **)(*(u8 **)model + 8) + SHOP_SLIDE_RESOURCE_DRAW_FLAGS) |= SHOP_SLIDE_RESOURCE_FLAG_2;
+    } else if (side == SHOP_SLIDE_RIGHT) {
+        *(u32 *)(model + SHOP_SLIDE_MODEL_X) = 0x100000;
     }
-    *(u32 *)(p + 0x18) = 0x40000;
-    *(u32 *)(p + 0x1c) = 0x257000;
-    return p;
+    *(u32 *)(model + SHOP_SLIDE_MODEL_Y) = SHOP_SLIDE_INITIAL_Y;
+    *(u32 *)(model + SHOP_SLIDE_MODEL_Z) = SHOP_SLIDE_INITIAL_Z;
+    return model;
 }
 
 void func_020b49f0(u8 *slide) {
