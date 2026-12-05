@@ -119,7 +119,7 @@ u32 func_02009d2c(void) {
 s32 func_02009d58(u32 commandTag) {
     /* Test sound command completion using a wraparound-safe comparison of sequence tags. */
     s32 interruptState = func_02008128();
-    u32 completedTag = data_0215d1b8[1];
+    u32 completedTag = data_0215d1b8[SOUND_COMMAND_COMPLETED_COUNT];
     s32 completed;
     if (commandTag > completedTag) {
         if (commandTag - completedTag < 0x80000000U) {
