@@ -165,10 +165,11 @@ void func_02022a48(u8 *actor, u32 mask) {
     }
 }
 
+/* Allocate an empty intrusive list whose links lie at offset 0x18 in each object. */
 void *func_02022ee0(void) {
-    void *ptr = func_0210c594(0xc, data_02155c3c);
-    func_021167ac(ptr, 0x18);
-    return ptr;
+    void *list = func_0210c594(0xc, data_02155c3c);
+    func_021167ac(list, 0x18);
+    return list;
 }
 
 /* Allocate a zeroed battle entry, initialize its IDs and mode, and append it to the list. */
