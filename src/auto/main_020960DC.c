@@ -49,15 +49,16 @@ void func_020960f4(void) {
     *(s16 *)(data_02160110 + ACTOR_ROW_RESTORE_GROUP_OFFSET) = -1;
 }
 
-void func_020961f8(u8 *arg0) {
-    u8 *p = *(u8 **)(*(u8 **)(arg0 + 0x14) + 8);
-    u8 *q = *(u8 **)arg0;
-    *(u16 *)(data_02160110 + 0xce) = *(u16 *)p;
-    data_02160110[0xd0] = q[0x114];
-    data_02160110[0xd1] = ((u8 (*)(u8 *))func_020329d8)(arg0);
-    func_02093510(p, 0xd);
-    func_02093510(p, 6);
-    func_02093510(p, 2);
+void func_020961f8(u8 *turnEntry) {
+    u8 *spriteGroup = *(u8 **)(*(u8 **)(turnEntry + ACTOR_ROW_TURN_ROW_OFFSET) + ACTOR_ROW_NODE_SPRITE_GROUP);
+    u8 *actor = *(u8 **)turnEntry;
+    /* Cache the actor row's identity and turn position, then remove its normal icons. */
+    *(u16 *)(data_02160110 + ACTOR_ROW_RESTORE_GROUP_OFFSET) = *(u16 *)spriteGroup;
+    data_02160110[ACTOR_ROW_RESTORE_ICON_OFFSET] = actor[ACTOR_ROW_ACTOR_ICON_OFFSET];
+    data_02160110[ACTOR_ROW_RESTORE_TURN_OFFSET] = ((u8 (*)(u8 *))func_020329d8)(turnEntry);
+    func_02093510(spriteGroup, ACTOR_ROW_FRAME_TAG);
+    func_02093510(spriteGroup, ACTOR_ROW_ICON_TAG);
+    func_02093510(spriteGroup, ACTOR_ROW_MARKER_TAG);
 }
 
 /* Rebuild each actor row's turn-number badge from its current list position. */
