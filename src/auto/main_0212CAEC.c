@@ -197,19 +197,20 @@ void func_0212d168(u8 *arg0) {
     *(s32 *)(arg0 + 0x34) += b;
 }
 
-void func_0212d1b0(u8 *arg0) {
-    u8 *p = *(u8 **)(arg0 + 4);
-    s16 val;
-    if (func_0212a4b8(p) == 0) {
-        func_0212cbb8(arg0);
+/* Feed and service the decoder, publish ready PCM, and account for output on selected errors. */
+void func_0212d1b0(u8 *stream) {
+    u8 *decoder = *(u8 **)(stream + ADX_STREAM_DECODER);
+    s16 errorCode;
+    if (func_0212a4b8(decoder) == ADX_DECODER_NEEDS_INPUT) {
+        func_0212cbb8(stream);
     }
-    func_0212a904(p);
-    if (func_0212a4b8(p) == 3) {
-        func_0212cfc4(arg0);
+    func_0212a904(decoder);
+    if (func_0212a4b8(decoder) == ADX_DECODER_OUTPUT_READY) {
+        func_0212cfc4(stream);
     }
-    val = *(s16 *)(p + 0x98);
-    if (val == 0xa || val == 0x14 || val == 0xb || val == 0xc || val == 0xf) {
-        func_0212d168(arg0);
+    errorCode = *(s16 *)(decoder + ADX_DECODER_ERROR_CODE);
+    if (errorCode == 0xa || errorCode == 0x14 || errorCode == 0xb || errorCode == 0xc || errorCode == 0xf) {
+        func_0212d168(stream);
     }
 }
 
