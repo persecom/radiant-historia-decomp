@@ -3512,6 +3512,11 @@ typedef struct ExpHeapFreeBlock {
     struct ExpHeapFreeBlock *prev;
     struct ExpHeapFreeBlock *next;
 } ExpHeapFreeBlock;
+/* Emulator sound support query port and request code. */
+enum EmulatorSoundQuery {
+    EMULATOR_SOUND_QUERY_PORT = 0x04fff200,
+    EMULATOR_SOUND_QUERY = 0x10
+};
 typedef struct ExpHeapRegion {
     u8 *start;
     u8 *end;
