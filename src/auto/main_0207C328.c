@@ -111,13 +111,14 @@ void func_0207c528(void) {
     func_0210d27c(0x88);
 }
 
+/* Test whether the field MP ability is active, enabled by flag 0x20, and still has MP. */
 u32 func_0207c578(void) {
     u16 zero = 0;
-    u8 *node = *(u8 **)((u8 *)data_021600f0 + 0xc);
-    u8 *res = func_02021f10(zero);
-    if (*(u16 *)(res + 0x14) == 0) return zero;
+    u8 *ability = *(u8 **)((u8 *)data_021600f0 + FIELD_MP_ABILITY_STATE);
+    u8 *partyMember = func_02021f10(zero);
+    if (*(u16 *)(partyMember + PARTY_CURRENT_MP) == 0) return zero;
     if (*(u32 *)(data_02160200 + 0x34) & 0x20) {
-        if (*node == 1) return 1;
+        if (*ability == 1) return 1;
     }
     return zero;
 }
