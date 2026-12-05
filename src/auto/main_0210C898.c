@@ -286,15 +286,16 @@ const char *func_0210cce4(const char *defaultValue) {
     return field;
 }
 
-const char *func_0210cd20(u8 *arg0, const char *arg1) {
-    const char *r4 = *(const char **)(arg0 + 8);
-    if (!func_021093f0(arg0)) {
-        return arg1;
+/* Read and advance a CSV string field, using the default for a missing or empty field. */
+const char *func_0210cd20(u8 *reader, const char *defaultValue) {
+    const char *field = (const char *)((CsvReader *)reader)->cur;
+    if (!func_021093f0(reader)) {
+        return defaultValue;
     }
-    if (*r4 == '\0') {
-        r4 = arg1;
+    if (*field == '\0') {
+        field = defaultValue;
     }
-    return r4;
+    return field;
 }
 
 void func_0210cd50(void) {
