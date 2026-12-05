@@ -412,15 +412,16 @@ void func_0207b218(void) {
     }
 }
 
+/* Start the group-0 field action, save the player's position, and play its sound. */
 void func_0207b2c0(void) {
-    u8 *node = *(u8 **)((u8 *)data_021600f0 + 4);
-    u8 *obj = *(u8 **)((u8 *)data_021600ac + 0x68);
-    func_020477dc(obj, 5, 1);
-    *(u16 *)(node + 2) = 0x15;
-    node[0] = 1;
-    *(u32 *)(obj + 0xac) |= 0x800;
-    *(u32 *)(obj + 0xac) &= ~0x40;
-    *(Vec3_0207adbc *)(obj + 0x24) = *(Vec3_0207adbc *)obj;
+    u8 *actionGroup = *(u8 **)((u8 *)data_021600f0 + FIELD_OBJECT_GROUP_0);
+    u8 *playerActor = *(u8 **)((u8 *)data_021600ac + 0x68);
+    func_020477dc(playerActor, 5, 1);
+    *(u16 *)(actionGroup + 2) = 0x15;
+    actionGroup[0] = 1;
+    *(u32 *)(playerActor + 0xac) |= 0x800;
+    *(u32 *)(playerActor + 0xac) &= ~0x40;
+    *(Vec3_0207adbc *)(playerActor + 0x24) = *(Vec3_0207adbc *)playerActor;
     func_0210d27c(0x62);
 }
 
