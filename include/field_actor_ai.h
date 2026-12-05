@@ -37,6 +37,7 @@ enum FieldActorAiWaitConstants {
 /* Construction fields; model ID selects resources, instance ID identifies the actor. */
 enum FieldActorCreateLayout {
     FIELD_ACTOR_SIZE = 0x1c8,
+    FIELD_ACTOR_UNIT_ID = 0x8c,
     FIELD_ACTOR_MODEL_ID = 0x8e,
     FIELD_ACTOR_RESOURCE_FLAGS = 0x80,
     FIELD_ACTOR_MODEL_RESOURCE = 0x108,
