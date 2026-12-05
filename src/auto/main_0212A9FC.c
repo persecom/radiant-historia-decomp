@@ -310,21 +310,22 @@ void func_0212b3f8(s32 cutoffFrequency, s32 sampleRate, s16 *coefficient1, s16 *
     *coefficient2 = func_0201ff0c(func_020201f4(ADX_PREDICTOR_SCALE, func_020201f4(func_02020604(0.0f, pole), pole)));
 }
 
-s32 func_0212b550(u8 *arg0, s32 arg1, u16 *arg2) {
-    s32 i;
-    s32 found = 0x7fffffff;
+s32 func_0212b550(u8 *stream, s32 byteCount, u16 *markerOffset) {
+    /* Find the first aligned 0x0080 halfword and return its byte offset. */
+    s32 byteOffset;
+    s32 foundOffset = HALFWORD_STREAM_NOT_FOUND;
 
-    for (i = 0; i < arg1 - 1; i += 2) {
-        if (*(u16 *)(arg0 + i) == 0x80) {
-            found = (i < 0x7fffffff) ? i : 0x7fffffff;
+    for (byteOffset = 0; byteOffset < byteCount - 1; byteOffset += 2) {
+        if (*(u16 *)(stream + byteOffset) == HALFWORD_STREAM_MARKER) {
+            foundOffset = (byteOffset < HALFWORD_STREAM_NOT_FOUND) ? byteOffset : HALFWORD_STREAM_NOT_FOUND;
             break;
         }
     }
-    if (found != 0x7fffffff) {
-        *arg2 = found;
+    if (foundOffset != HALFWORD_STREAM_NOT_FOUND) {
+        *markerOffset = foundOffset;
         return 0;
     }
-    *arg2 = 0;
+    *markerOffset = 0;
     return -1;
 }
 
