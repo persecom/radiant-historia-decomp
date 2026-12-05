@@ -83,13 +83,14 @@ void func_0211071c(u8 *screen, u16 *imageIds) {
     func_02110abc(screen);
 }
 
-void func_02110754(u8 *arg0, u16 *arg1) {
-    u8 *sub = arg0 + 0x30;
-    u16 i;
-    for (i = 0; i < 5; i++) {
-        *(u16 *)(sub + i * 2 + 0x14) = arg1[i];
+void func_02110754(u8 *screen, u16 *imageIds) {
+    /* Replace the five selected tab image IDs and refresh the screen's tabs. */
+    u8 *style = screen + UI_TAB_STYLE_BASE;
+    u16 tabIndex;
+    for (tabIndex = 0; tabIndex < UI_TAB_ORDER_COUNT; tabIndex++) {
+        *(u16 *)(style + tabIndex * 2 + UI_TAB_SELECTED_IMAGES) = imageIds[tabIndex];
     }
-    func_02110abc(arg0);
+    func_02110abc(screen);
 }
 
 /* Restore the screen's five default tab image source rectangles. */
