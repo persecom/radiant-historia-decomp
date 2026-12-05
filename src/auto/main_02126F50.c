@@ -234,8 +234,9 @@ void func_0212750c(void *arg0) {
 
 extern s32 func_021282cc(void *);
 extern void func_021284bc(void *, s32);
-s32 func_0212751c(void *arg0) {
-    switch (func_021282cc(*(void **)((u8 *)arg0 + 4))) {
+/* Map the audio player's internal playback state to its public state group. */
+s32 func_0212751c(void *playerHandle) {
+    switch (func_021282cc(*(void **)((u8 *)playerHandle + 4))) {
     case 0:
         return 0;
     case 1:
