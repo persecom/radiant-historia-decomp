@@ -126,26 +126,27 @@ s32 func_0200e6bc(u32 arg0, u32 arg1, void *arg2) {
 }
 
 extern void func_0200ef78(void *, u32, u32, u32);
-s32 func_0200e6f4(u32 arg0, void *arg1, void *arg2) {
-    u32 val;
-    switch (arg0) {
+/* Translate a power-management mode into an asynchronous utility command. */
+s32 func_0200e6f4(u32 powerMode, void *callback, void *callbackArg) {
+    u32 utilityCommand;
+    switch (powerMode) {
     case 1:
-        val = 1;
+        utilityCommand = 1;
         break;
     case 3:
-        val = 2;
+        utilityCommand = 2;
         break;
     case 2:
-        val = 3;
+        utilityCommand = 3;
         break;
     default:
-        val = 0;
+        utilityCommand = 0;
         break;
     }
-    if (val == 0) {
+    if (utilityCommand == 0) {
         return 0xffff;
     }
-    return func_0200e674(val, 0, NULL, arg1, arg2);
+    return func_0200e674(utilityCommand, 0, NULL, callback, callbackArg);
 }
 
 s32 func_0200e758(u32 arg0) {
