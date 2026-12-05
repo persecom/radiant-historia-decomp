@@ -174,4 +174,8 @@ enum AdxOutputVolumeLayout {
     ADX_OUTPUT_VOLUME_MIN = -999,
     ADX_OUTPUT_VOLUME_MAX = 0
 };
+/* Per-voice playback position is reset along with the measured output level. */
+enum AdxVoicePlaybackLayout {
+    ADX_VOICE_PLAYBACK_POSITION = 0x14
+};
 #endif
