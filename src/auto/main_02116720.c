@@ -31,11 +31,12 @@ extern void linked_list_remove(void *, void *);
 extern s32 func_02008128(void);
 extern void func_0200813c(s32);
 
-void func_02116720(s32 *arg0, s32 arg1, s32 arg2) {
-    arg0[0] = func_02116748(arg0);
-    arg0[1] = arg1;
-    arg0[3] = arg2;
-    arg0[2] = 0;
+/* Start a new ramp from the current interpolated value to the requested endpoint. */
+void func_02116720(s32 *interpolation, s32 endValue, s32 duration) {
+    interpolation[LINEAR_INTERPOLATION_START] = func_02116748(interpolation);
+    interpolation[LINEAR_INTERPOLATION_END] = endValue;
+    interpolation[LINEAR_INTERPOLATION_DURATION] = duration;
+    interpolation[LINEAR_INTERPOLATION_ELAPSED] = 0;
 }
 
 /* Return the interpolated value, clamping to the endpoint once time expires. */
