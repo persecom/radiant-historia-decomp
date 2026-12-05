@@ -554,12 +554,13 @@ s32 func_0210f2a8(const char *contextName, s32 resource) {
     return uploadSucceeded;
 }
 
-s32 func_0210f2e4(u32 arg0) {
-    u8 *p = func_0210ed58(arg0, 0);
-    if (p == NULL) {
+/* Report whether a tracked texture allocation has multiple references. */
+s32 func_0210f2e4(u32 allocationKey) {
+    u8 *allocation = func_0210ed58(allocationKey, 0);
+    if (allocation == NULL) {
         return 0;
     }
-    return (*(u16 *)(p + 0x14) >= 2) ? 1 : 0;
+    return (*(u16 *)(allocation + NAMED_VRAM_REFERENCES) >= 2) ? 1 : 0;
 }
 
 /* Report whether a tracked palette allocation has multiple references. */
