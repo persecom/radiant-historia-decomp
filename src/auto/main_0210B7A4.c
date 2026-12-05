@@ -112,19 +112,20 @@ void func_0210b860(void **arg0) {
     }
 }
 
+/* Destroy all registered model instances and remove their update task. */
 void func_0210b894(void) {
- void *p=*(void **)data_02162618;
- while(p!=NULL) {
- void *q;
- if(p!=NULL) q=*(void **)((u8 *)p+*(u16 *)(data_02162618+0xa)+4);
- else q=*(void **)data_02162618;
- func_0210b860(p);
- p=q;
- }
- if(*(void **)(data_02162618+0xc)!=NULL) {
- *(void **)(data_02162618+0xc)=NULL;
- func_0210db10(data_02162624,data_02162618,0);
- }
+    void *entry = *(void **)data_02162618;
+    while (entry != NULL) {
+        void *nextEntry;
+        if (entry != NULL) nextEntry = *(void **)((u8 *)entry + *(u16 *)(data_02162618 + INTRUSIVE_LIST_LINK_OFFSET) + INTRUSIVE_LINK_NEXT);
+        else nextEntry = *(void **)data_02162618;
+        func_0210b860(entry);
+        entry = nextEntry;
+    }
+    if (*(void **)(data_02162618 + 0xc) != NULL) {
+        *(void **)(data_02162618 + 0xc) = NULL;
+        func_0210db10(data_02162624, data_02162618, 0);
+    }
 }
 
 extern u32 data_02155bac;
