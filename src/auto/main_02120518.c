@@ -267,10 +267,11 @@ got_material:
     *(u32 *)(material + MATERIAL_POLYGON_ATTRIBUTES) = (*(u32 *)(material + MATERIAL_POLYGON_ATTRIBUTES) & ~MATERIAL_POLYGON_ID_MASK) | (polygonId << MATERIAL_POLYGON_ID_SHIFT);
 }
 
-void func_02120c34(u8 *arg0, u32 arg1) {
-    u32 i;
-    for (i = 0; i < *(u8 *)(arg0 + 0x18); i++) {
-        func_02120bbc(arg0, i, arg1);
+/* Assign the same polygon ID to every material in the model. */
+void func_02120c34(u8 *model, u32 polygonId) {
+    u32 materialIndex;
+    for (materialIndex = 0; materialIndex < *(u8 *)(model + MODEL_MATERIAL_COUNT); materialIndex++) {
+        func_02120bbc(model, materialIndex, polygonId);
     }
 }
 
