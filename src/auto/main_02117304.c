@@ -17,9 +17,7 @@ typedef struct {
     s32 y;
     s32 z;
 } Vec3_02117994;
-typedef struct {
-    u32 data[15];
-} Struct60_02117a58;
+typedef CellRenderConfig Struct60_02117a58;
 extern const Vec3_02117994 data_02144d54;
 extern const Vec3_02117994 data_02144d60;
 extern Struct60_02117a58 data_0216e234;
