@@ -44,4 +44,14 @@ enum ActorDrawTaskLayout {
 };
 /* Battle display models use both actor draw queues at this task priority. */
 enum { BATTLE_DISPLAY_DRAW_PRIORITY = 0x3ee };
+/* Actor animation wrapper owns a sprite draw object; unresolved fields keep offset names. */
+typedef struct ActorSpriteController {
+    void *sprite;
+    unsigned int unk04;
+    unsigned int unk08;
+    unsigned short unk0c, unk0e;
+    void *unk10;
+    unsigned int unk14;
+} ActorSpriteController;
+enum { ACTOR_SPRITE_CONTROLLER_BYTES = 0x18 };
 #endif
