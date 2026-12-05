@@ -127,15 +127,16 @@ void *func_020c30b4(u8 groupId, u8 rank) {
     return NULL;
 }
 
+/* Walk up to ten active turn entries without modifying the turn-order list. */
 void func_020c30f8(void) {
-    u8 *node = *(u8 **)(data_02160090 + 0x48);
-    u8 i = 0;
-    while (node != NULL) {
-        i++;
-        if (i > 9) {
+    u8 *turnEntry = *(u8 **)(data_02160090 + BATTLE_ORDER_ACTIVE_LIST);
+    u8 visitedCount = 0;
+    while (turnEntry != NULL) {
+        visitedCount++;
+        if (visitedCount > 9) {
             return;
         }
-        node = *(u8 **)(node + 0x24);
+        turnEntry = *(u8 **)(turnEntry + BATTLE_ORDER_NEXT);
     }
 }
 
