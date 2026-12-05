@@ -45,13 +45,14 @@ extern void func_021167f0(void *, void *);
 
 #pragma scheduling on
 
-void *func_020579dc(u16 arg0) {
-    u8 *node = *(u8 **)(data_021600ac + 0x8d0);
-    while (node != NULL) {
-        if (*(u16 *)node == arg0) {
-            return node;
+void *func_020579dc(u16 numberId) {
+    /* Find a field HUD number by its identifier. */
+    u8 *number = *(u8 **)(data_021600ac + FIELD_HUD_NUMBER_LIST);
+    while (number != NULL) {
+        if (*(u16 *)(number + FIELD_HUD_NUMBER_ID) == numberId) {
+            return number;
         }
-        node = *(u8 **)(node + 0x24);
+        number = *(u8 **)(number + FIELD_HUD_NUMBER_NEXT);
     }
     return NULL;
 }
