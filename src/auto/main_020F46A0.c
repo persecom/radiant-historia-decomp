@@ -123,7 +123,8 @@ void func_020f48b8(u32 priority) {
 }
 
 void func_020f48fc(void) {
-    func_0210da14((void *)data_02160c3c[4]);
+    /* Remove the sprite manager's frame task and decrement the registered task count. */
+    func_0210da14((void *)data_02160c3c[SPRITE_MANAGER_FRAME_TASK_WORD]);
     data_02162840[0]--;
 }
 
