@@ -327,9 +327,10 @@ void *func_021374f4(void *ring) {
 }
 
 extern void func_02137574(u32, u32, u32);
-void func_02137548(u32 arg0, u32 arg1, u32 arg2) {
+/* Register the ring buffer's error callback and context through the stream locking hooks. */
+void func_02137548(u32 ringAddress, u32 errorCallback, u32 errorContext) {
     func_021369a8();
-    func_02137574(arg0, arg1, arg2);
+    func_02137574(ringAddress, errorCallback, errorContext);
     func_021369b4();
 }
 
