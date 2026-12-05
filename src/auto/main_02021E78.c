@@ -82,8 +82,9 @@ s32 func_02022068(s32 arg0, ...) {
 }
 
 #pragma optimization_level 0
-void func_02022088(s32 arg0, s32 arg1, ...) {
-    *(u8 *)func_02021f54(((s32 *)&arg0)[0]) = ((s32 *)&arg0)[1];
+/* Set the item's saved quantity, truncating it to one byte. */
+void func_02022088(s32 itemId, s32 quantity, ...) {
+    *(u8 *)func_02021f54(((s32 *)&itemId)[0]) = ((s32 *)&itemId)[1];
 }
 /* Add to an item's saved quantity, clamping the result to 0 through 99. */
 void func_020220b0(s32 itemId, s32 quantityDelta, ...)
