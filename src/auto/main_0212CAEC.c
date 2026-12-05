@@ -412,10 +412,11 @@ void func_0212d63c(void *arg0) {
     func_0212a258(*(void **)((u8 *)arg0 + 4));
 }
 
-s32 func_0212d64c(void *arg0) {
-    if (func_0212a260(*(void **)((u8 *)arg0 + 4)) > 0) {
-        if ((u8)(s8)(*(s8 *)((u8 *)arg0 + 1) - 2) <= 1) {
-            return func_0212a268(*(void **)((u8 *)arg0 + 4));
+s32 func_0212d64c(void *stream) {
+    /* Return AINF metadata field 0x18 only when present and playback is in state 2 or 3. */
+    if (func_0212a260(*(void **)((u8 *)stream + ADX_STREAM_DECODER)) > 0) {
+        if ((u8)(s8)(*(s8 *)((u8 *)stream + 1) - 2) <= 1) {
+            return func_0212a268(*(void **)((u8 *)stream + ADX_STREAM_DECODER));
         }
     }
     return 0;
