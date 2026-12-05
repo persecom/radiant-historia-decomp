@@ -90,4 +90,12 @@ enum AdxDecoderServiceLayout {
     ADX_DECODER_OUTPUT_READY = 3,
     ADX_DECODER_ERROR_CODE = 0x98
 };
+/* Word indices for the callbacks surrounding the ADXT backend service call. */
+enum AdxtServiceCallbackIndex {
+    ADXT_SERVICE_AFTER_CALLBACK = 0,
+    ADXT_SERVICE_BEFORE_CONTEXT = 1,
+    ADXT_SERVICE_BEFORE_CALLBACK = 2,
+    ADXT_SERVICE_AFTER_CONTEXT = 3
+};
+
 #endif
