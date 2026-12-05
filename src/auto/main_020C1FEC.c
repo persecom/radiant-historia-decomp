@@ -372,11 +372,12 @@ void func_020c2b98(void) {
 }
 
 void func_020c2be4(void) {
-    void *node;
-    while ((node = *(void **)(data_02160090 + 0x60)) != NULL) {
-        linked_list_remove(data_02160090 + 0x60, node);
-        if (node != NULL) {
-            func_0210c5dc(node);
+    /* Remove and free every excess-speed battle turn-order entry. */
+    void *entry;
+    while ((entry = *(void **)(data_02160090 + BATTLE_ORDER_EXCESS_LIST)) != NULL) {
+        linked_list_remove(data_02160090 + BATTLE_ORDER_EXCESS_LIST, entry);
+        if (entry != NULL) {
+            func_0210c5dc(entry);
         }
     }
 }
