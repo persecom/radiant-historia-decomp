@@ -217,10 +217,11 @@ void func_020a899c(void *surfaceArg) {
     func_0210fd94(transferContext);
 }
 #pragma opt_propagation on
-void func_020a8a50(void *arg0) {
-    u8 *p = arg0;
-    func_02008e68(0, *(void **)(p + 0x10), *(u32 *)(p + 0x14));
-    func_02008e68(-1, (u8 *)*(void **)(p + 0x50) + 8, *(u32 *)((u8 *)*(void **)(p + 0x50) + 4));
+void func_020a8a50(void *textureSurface) {
+    /* Clear the font texture pixels and mark every row for upload. */
+    u8 *surface = textureSurface;
+    func_02008e68(0, *(void **)(surface + FONT_SURFACE_PIXELS), *(u32 *)(surface + FONT_TEXTURE_PIXEL_BYTES));
+    func_02008e68(-1, (u8 *)*(void **)(surface + FONT_TEXTURE_DIRTY_ROWS) + FONT_DIRTY_BITMAP_BITS, *(u32 *)((u8 *)*(void **)(surface + FONT_TEXTURE_DIRTY_ROWS) + FONT_DIRTY_BITMAP_BYTE_COUNT));
 }
 
 /* Clear tiled font pixels and mark every tile dirty for upload. */
