@@ -1206,6 +1206,14 @@ enum IntrusiveListLayout {
     INTRUSIVE_LINK_PREVIOUS = 0, INTRUSIVE_LINK_NEXT = 4
 };
 
+/* SSAR sequence entries use -1 as the absent sequence-data offset. */
+enum SoundSequenceArchiveLayout {
+    SOUND_SEQUENCE_ARCHIVE_COUNT = 0x1c,
+    SOUND_SEQUENCE_ARCHIVE_ENTRIES = 0x20,
+    SOUND_SEQUENCE_ARCHIVE_ENTRY_SIZE = 0xc,
+    SOUND_SEQUENCE_ARCHIVE_ENTRY_ABSENT = -1
+};
+
 enum NNSG3dGlobalLayout {
     G3D_GLB_BASE_TRANSLATION_X = 0xe0,
     G3D_GLB_BASE_TRANSLATION_Y = 0xe4,
