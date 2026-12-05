@@ -602,11 +602,13 @@ void func_02109828(void) {
 }
 
 #pragma opt_common_subs off
+/* Cancel both music fades and remove their scheduled update task. */
 void func_02109840(void) {
-s32 i;
-for(i=0;i<2;i++) *(s32 *)(data_02162544+i*16+12)=0;
-func_0210da14(data_02162504+3);
-data_02162510.unk_00 = 0;
+    s32 playerIndex;
+    for (playerIndex = 0; playerIndex < ADX_MUSIC_PLAYER_COUNT; playerIndex++)
+        *(s32 *)(data_02162544 + playerIndex * ADX_MUSIC_FADE_STRIDE + ADX_MUSIC_FADE_REMAINING_TICKS) = 0;
+    func_0210da14(data_02162504 + 3);
+    data_02162510.unk_00 = 0;
 }
 #pragma opt_common_subs on
 void func_02109884(u32 arg0, u32 arg1) {
