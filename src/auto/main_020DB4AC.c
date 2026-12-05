@@ -74,7 +74,7 @@ s32 func_020db630(void) {
     u8 *actor = *(u8 **)(data_02160a6c + BATTLE_SCENE_ACTORS_B8);
     while (actor != NULL) {
         if (*(s32 *)(*(u8 **)(actor + BATTLE_ACTOR_UNIT) + BATTLE_UNIT_HP) >= 1) {
-            u8 animationState = actor[0x104];
+            u8 animationState = actor[ACTOR_ANIMATION_STATE];
             if (animationState != BATTLE_IDLE_ANIMATION && animationState != BATTLE_IDLE_PRESERVED_STATE_13) {
                 return 0;
             }
