@@ -2491,6 +2491,8 @@ enum BattleDeferredEffectLayout {
 
 /* Sprite groups own a list of screen-space quads, each with pixel bounds. */
 enum UiSpriteGroupQuadLayout {
+    UI_SPRITE_GROUP_BYTES = 0x2c,
+    UI_GROUP_QUAD_LINK_OFFSET = 0x4c,
     UI_SPRITE_GROUP_QUADS = 0x20,
     UI_SPRITE_GROUP_REGISTRY = 0x90,
     UI_GROUP_QUAD_X = 8, UI_GROUP_QUAD_Y = 0xc,
