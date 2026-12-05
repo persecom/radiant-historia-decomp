@@ -71,6 +71,8 @@ enum AdxStreamBufferOffset {
 
 /* Queued encrypted ADX decode job; offsets preserve the middleware's byte layout. */
 enum AdxDecodeJobLayout {
+    ADX_JOB_COUNT = 4, ADX_JOB_BYTES = 0x3c,
+    ADX_JOB_POOL_BYTES = ADX_JOB_COUNT * ADX_JOB_BYTES,
     ADX_JOB_STATE = 0x0c, ADX_JOB_BLOCKS_DECODED = 0x10,
     ADX_JOB_CHANNELS = 0x14, ADX_JOB_INPUT = 0x18,
     ADX_JOB_BLOCK_COUNT = 0x1c, ADX_JOB_OUTPUT_LEFT = 0x20,
