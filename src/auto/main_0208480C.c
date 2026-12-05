@@ -213,8 +213,9 @@ u8 func_02084f80(u16 characterIndex) {
     return ((u8 *)func_02116984(data_0216010c + MENU_CHARACTER_LIST, characterIndex))[0];
 }
 
-u8 func_02084fa8(u16 arg0) {
-    return ((u8 *)func_02116984(data_0216010c + 0x608, arg0))[1];
+/* Return the summary byte for the character at the requested menu-list position. */
+u8 func_02084fa8(u16 characterIndex) {
+    return ((u8 *)func_02116984(data_0216010c + MENU_CHARACTER_LIST, characterIndex))[1];
 }
 
 /* Sort character summaries by the menu order and compact nonempty records. */
