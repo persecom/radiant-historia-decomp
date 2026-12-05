@@ -452,6 +452,7 @@ done:
     return sortOrder;
 }
 
+/* Free the loaded item sort table and clear its resource pointer. */
 void func_020bd2cc(void) {
     if (data_021601f8.unk04 == NULL) {
         return;
