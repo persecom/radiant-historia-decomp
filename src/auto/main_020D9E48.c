@@ -23,11 +23,12 @@ void func_020d9e48(u32 *origin, u32 *target) {
     *(u16 *)(data_02160258 + FIELD_CAMERA_HEADING) = func_02002404(deltaZ, deltaX);
 }
 
+/* Clear camera control bit 0 and distance flag bits 1 and 3. */
 void func_020d9e7c(void) {
-    u8 *p = data_02160258;
-    *(u32 *)(p + 0x7c) &= ~1;
-    *(u32 *)(p + 0x88) &= ~2;
-    *(u32 *)(p + 0x88) &= ~8;
+    u8 *camera = data_02160258;
+    *(u32 *)(camera + FIELD_CAMERA_CONTROL_FLAGS) &= ~1;
+    *(u32 *)(camera + FIELD_CAMERA_DISTANCE_FLAGS) &= ~2;
+    *(u32 *)(camera + FIELD_CAMERA_DISTANCE_FLAGS) &= ~8;
 }
 
 BOOL func_020da008(s32);
