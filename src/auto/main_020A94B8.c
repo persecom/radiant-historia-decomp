@@ -240,18 +240,19 @@ void func_020a98ac(u8 *arg0) {
     data_021601d4 = 0;
 }
 
-void func_020a98f4(u8 *arg0) {
-    u8 *obj;
-    data_02162880 = arg0;
+/* Finish the active text immediately, then invoke the drawable's completion hook. */
+void func_020a98f4(u8 *printer) {
+    u8 *drawable;
+    data_02162880 = printer;
     data_021601d4 = 0;
-    if (*(u32 *)(arg0 + 0x14) == 0) {
+    if (*(u32 *)(printer + TEXT_TASK_ACTIVE) == 0) {
         return;
     }
-    while (*(u32 *)(arg0 + 0x14) != 0) {
+    while (*(u32 *)(printer + TEXT_TASK_ACTIVE) != 0) {
         func_020a9988();
     }
-    obj = *(u8 **)(*(u8 **)(arg0 + 0x18) + 4);
-    (*(void (**)(void *))(obj + 8))(obj);
+    drawable = *(u8 **)(*(u8 **)(printer + TEXT_TASK_TEXT_STATE) + TEXT_STATE_DRAWABLE);
+    (*(void (**)(void *))(drawable + 8))(drawable);
 }
 
 void func_020a994c(u8 *arg0) {
