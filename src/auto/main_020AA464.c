@@ -206,11 +206,12 @@ void func_020aa76c(void **list) {
     }
 }
 
-void *func_020aa7c0(void *arg0, u16 arg1) {
-    u16 *node = (u16 *)func_0210c594(0x1c, data_02155c3c);
-    *node = arg1;
-    func_021167f0(arg0, node);
-    return node;
+/* Allocate a zeroed world-map marker, assign its selection ID, and append it to the list. */
+void *func_020aa7c0(void *markerList, u16 selectionId) {
+    u16 *marker = (u16 *)func_0210c594(WORLD_MAP_MARKER_RECORD_BYTES, data_02155c3c);
+    *marker = selectionId;
+    func_021167f0(markerList, marker);
+    return marker;
 }
 
 extern u8 *data_021600e4;
