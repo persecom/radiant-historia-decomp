@@ -355,11 +355,12 @@ void func_02110350(u8 *arg0, u32 arg1) {
     func_021102bc(arg0, *(s16 *)(arg0 + 0x38), arg1);
 }
 
-void func_02110364(u8 *arg0, u32 arg1) {
-    volatile u16 i = 0;
-    u8 *obj = ui_child_list_get(*(void **)(arg0 + 0x30), i);
-    ((void (*)(u8 *, u32))(*(void **)(obj + 0x1c)))(obj, (u8)(arg1 + (obj[0x43] - arg0[0x3c])));
-    arg0[0x3c] = arg1;
+void func_02110364(u8 *widget, u32 depth) {
+    /* Set the wrapper's depth while preserving its first child's relative depth. */
+    volatile u16 childIndex = 0;
+    u8 *child = ui_child_list_get(*(void **)(widget + UI_SINGLE_CHILD_LIST), childIndex);
+    ((void (*)(u8 *, u32))(*(void **)(child + 0x1c)))(child, (u8)(depth + (child[UI_PANEL_CHILD_DEPTH] - widget[0x3c])));
+    widget[0x3c] = depth;
 }
 
 void func_021103a8(void *arg0) {
