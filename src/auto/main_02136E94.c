@@ -533,12 +533,13 @@ void func_02137a84(u32 handle, u32 mode, u32 chunkAddress) {
 }
 
 extern s32 func_02137c68(u8 *, s32, s32, s32 *);
-s32 func_02137c2c(u8 *arg0, s32 arg1, s32 arg2, s32 *arg3) {
-    s32 ret;
+s32 func_02137c2c(u8 *ring, s32 mode, s32 requestedBytes, s32 *availableBytes) {
+    /* Query contiguous ring-buffer bytes while holding the stream lock. */
+    s32 allBytesAvailable;
     func_021369a8();
-    ret = func_02137c68(arg0, arg1, arg2, arg3);
+    allBytesAvailable = func_02137c68(ring, mode, requestedBytes, availableBytes);
     func_021369b4();
-    return ret;
+    return allBytesAvailable;
 }
 
 /* Report the contiguous bytes available without reserving a ring-buffer chunk. */
