@@ -14,7 +14,7 @@ typedef struct CardTransferContext {
     u32 command;
     u32 retries;
     u32 mode;
-    u32 unk_0x51c;
+    u32 unk_0x51c; /* Worker thread awakened by the ARM7 PXI callback. */
 } CardTransferContext;
 
 /* Word offsets in the shared ARM7 cartridge request. */
