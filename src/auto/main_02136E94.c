@@ -203,6 +203,7 @@ void func_02137250(void *prefix, void *suffix) {
     func_021369c0(message);
 }
 
+/* Publish the SJ/TWL version and initialize its stream pool under lock. */
 void func_02137294(void) {
     data_0215c1e0 = data_02145b08;
     func_02136958();
