@@ -30,18 +30,19 @@ static inline void G3dGeTranslate_02123a6c(s32 x, s32 y, s32 z) {
     func_021205ec(0x1c, v, 3);
 }
 extern void (*data_021560f0[8])(s32 *, u8 *);
-void func_021231b0(u32 *arg0, u8 *arg1, u32 arg2) {
-    u8 *ptr = *(u8 **)(arg1 + 8);
-    s32 frame = *(s32 *)(arg1 + 0);
-    s32 limit = *(u16 *)(ptr + 4) << 12;
+/* Sample a node's visibility bit after clamping the animation's fixed-point frame. */
+void func_021231b0(u32 *visibility, u8 *animation, u32 nodeIndex) {
+    u8 *resource = *(u8 **)(animation + 8);
+    s32 frame = *(s32 *)(animation + 0);
+    s32 frameLimit = *(u16 *)(resource + 4) << 12;
     u32 bit;
-    if (frame >= limit) {
-        frame = limit - 1;
+    if (frame >= frameLimit) {
+        frame = frameLimit - 1;
     } else if (frame < 0) {
         frame = 0;
     }
-    bit = (frame >> 12) * *(u16 *)(ptr + 6) + arg2;
-    *arg0 = *(u32 *)(ptr + 0xc + (bit >> 5) * 4) & (1 << (bit & 0x1f));
+    bit = (frame >> 12) * *(u16 *)(resource + 6) + nodeIndex;
+    *visibility = *(u32 *)(resource + 0xc + (bit >> 5) * 4) & (1 << (bit & 0x1f));
 }
 
 void func_02123204(u8 *result) {
