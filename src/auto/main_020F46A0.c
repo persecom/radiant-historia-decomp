@@ -385,18 +385,19 @@ s32 func_020f50bc(u8 *sprite, u32 *oamParameters, u32 affineEntry) {
     return func_020f5068(sprite, oamData, affineEntry);
 }
 
-void func_020f5114(u8 *arg0, s32 arg1) {
-    if (*(s32 *)(arg0 + 0x20) == arg1) {
+/* Change sprite visibility and adjust the owner's counter when field 0x1c enables tracking. */
+void func_020f5114(u8 *sprite, s32 visible) {
+    if (*(s32 *)(sprite + SPRITE_VISIBLE) == visible) {
         return;
     }
-    if (*(s32 *)(arg0 + 0x1c) != 0) {
-        if (arg1 != 0) {
-            (*(u16 *)(*(u8 **)(arg0 + 0x34) + 0xc))--;
+    if (*(s32 *)(sprite + 0x1c) != 0) {
+        if (visible != 0) {
+            (*(u16 *)(*(u8 **)(sprite + SPRITE_OWNER_LIST) + 0xc))--;
         } else {
-            (*(u16 *)(*(u8 **)(arg0 + 0x34) + 0xc))++;
+            (*(u16 *)(*(u8 **)(sprite + SPRITE_OWNER_LIST) + 0xc))++;
         }
     }
-    *(s32 *)(arg0 + 0x20) = arg1;
+    *(s32 *)(sprite + SPRITE_VISIBLE) = visible;
 }
 
 /* Update affine transforms, submit sprites by layer, and queue retired entries. */
