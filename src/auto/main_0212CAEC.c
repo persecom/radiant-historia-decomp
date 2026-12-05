@@ -449,9 +449,10 @@ u32 func_0212d70c(void *arg0) {
     return *(u32 *)((u8 *)arg0 + 0xb0);
 }
 
+/* Acquire a buffered-reader pool reference, clearing the pool for the first caller. */
 s32 func_0212d714(void) {
- if (++data_021740d8[5] == 1) __clear(data_021740f0, 1000);
- return 1;
+    if (++data_021740d8[BUFFERED_READ_INIT_REFERENCES_WORD] == 1) __clear(data_021740f0, BUFFERED_READ_POOL_BYTES);
+    return 1;
 }
 
 extern void *memset(void *, int, unsigned long);
