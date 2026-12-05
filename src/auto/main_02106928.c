@@ -325,11 +325,12 @@ void func_021070c4(void) {
 }
 
 void func_02107104(void) {
-    while (*(void **)(data_02161068 + 4) != NULL) {
-        void *node = *(void **)(data_02161068 + 4);
-        linked_list_remove(data_02161068 + 4, node);
-        if (node != NULL) {
-            func_0210c5dc(node);
+    /* Remove and free every rectangle, then release the rectangle registry. */
+    while (*(void **)(data_02161068 + OVERLAY_RECTANGLE_LIST) != NULL) {
+        void *rectangle = *(void **)(data_02161068 + OVERLAY_RECTANGLE_LIST);
+        linked_list_remove(data_02161068 + OVERLAY_RECTANGLE_LIST, rectangle);
+        if (rectangle != NULL) {
+            func_0210c5dc(rectangle);
         }
     }
     if (data_02161068 != NULL) {
