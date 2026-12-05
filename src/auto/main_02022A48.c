@@ -266,12 +266,13 @@ void *func_02023100(void **arg0) {
     return *arg0;
 }
 
-u8 *func_02023108(u8 **arg0) {
-    u8 i;
-    for (i = 0; i < 3; i++) {
-        u8 *res = func_020230c8(arg0, (u16)(i + 0xd3));
-        if (res != NULL) {
-            return res;
+/* Find the first unit-type damage bonus effect, checking IDs in ascending order. */
+u8 *func_02023108(u8 **effectList) {
+    u8 typeIndex;
+    for (typeIndex = 0; typeIndex < BATTLE_TYPE_BONUS_EFFECT_COUNT; typeIndex++) {
+        u8 *effect = func_020230c8(effectList, (u16)(typeIndex + BATTLE_TYPE_BONUS_EFFECT_FIRST));
+        if (effect != NULL) {
+            return effect;
         }
     }
     return NULL;
