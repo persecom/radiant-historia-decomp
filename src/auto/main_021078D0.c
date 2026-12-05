@@ -221,6 +221,7 @@ void func_02107d20(void) {
     func_02107c70(data_02162360);
 }
 
-void func_02107d58(u32 arg0, u32 arg1, u32 arg2) {
-    func_02107d84(data_02155984, arg0, arg1, arg2);
+void func_02107d58(u32 distance, u32 elevationAngle, u32 azimuthAngle) {
+    /* Position the active camera around its target using distance and two rotation angles. */
+    func_02107d84(data_02155984, distance, elevationAngle, azimuthAngle);
 }
