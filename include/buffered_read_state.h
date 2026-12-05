@@ -3,6 +3,8 @@
 
 /* Size of one pooled reader, including its callback and transfer limits. */
 enum { BUFFERED_READ_STORAGE_SIZE = 0x64 };
+/* Pool selectors below this boundary use pool kind 1; others use pool kind 0. */
+enum { BUFFERED_READ_POOL_SELECTOR_BOUNDARY = 0x100 };
 /* Reader prefix used when restarting a buffered transfer. */
 typedef struct BufferedReadRestartState {
     u8 allocated, state, ioPending, poolKind;
