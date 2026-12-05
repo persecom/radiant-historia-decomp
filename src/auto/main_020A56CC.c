@@ -438,15 +438,16 @@ void func_020a6320(void **list) {
     }
 }
 
-void *func_020a6360(void *arg0, u8 arg1) {
-    u8 *node = *(u8 **)arg0;
-    if (node != NULL) {
+/* Find a world-map route by its identifier, or return NULL. */
+void *func_020a6360(void *routes, u8 routeId) {
+    u8 *route = *(u8 **)routes;
+    if (route != NULL) {
         do {
-            if (*(u16 *)node == arg1) {
-                return node;
+            if (*(u16 *)route == routeId) {
+                return route;
             }
-            node = *(u8 **)(node + 0x14);
-        } while (node != NULL);
+            route = *(u8 **)(route + WORLD_ROUTE_NEXT);
+        } while (route != NULL);
     }
     return NULL;
 }
