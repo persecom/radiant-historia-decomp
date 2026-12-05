@@ -148,15 +148,16 @@ void func_0212a864(u8 *stream) {
     }
 }
 
-void func_0212a904(u8 *arg0) {
-    s16 val = *(s16 *)(arg0 + 0x98);
-    if (val == 0) {
-        func_0212a864(arg0);
-    } else if (val == 10) {
-        func_02129a14(arg0);
+/* Service the selected decoder backend, then report progress when requested. */
+void func_0212a904(u8 *stream) {
+    s16 format = *(s16 *)(stream + ADX_STREAM_FORMAT);
+    if (format == ADX_STREAM_FORMAT_ADPCM) {
+        func_0212a864(stream);
+    } else if (format == ADX_STREAM_FORMAT_EXTERNAL) {
+        func_02129a14(stream);
     }
-    if (*(u32 *)(arg0 + 0xec) != 0) {
-        func_0212a944(arg0);
+    if (*(u32 *)(stream + ADX_STREAM_PROGRESS_CALLBACK) != 0) {
+        func_0212a944(stream);
     }
 }
 
