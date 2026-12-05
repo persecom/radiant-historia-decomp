@@ -205,14 +205,15 @@ void func_020c8794(u8 *arg0) {
     func_020a30c4(*(u16 *)(arg0 + 0x4c));
 }
 
-s32 func_020c87a4(u8 *arg0) {
-    func_020c77d8(arg0);
-    if (*(void **)(arg0 + 0x54) == NULL) {
-        *(void **)(arg0 + 0x54) = func_0210c594(8, data_02155c3c);
+s32 func_020c87a4(u8 *widget) {
+    /* Initialize the widget and lazily allocate its twelve-slot child list. */
+    func_020c77d8(widget);
+    if (*(void **)(widget + COMPOSITE_WIDGET_CHILDREN) == NULL) {
+        *(void **)(widget + COMPOSITE_WIDGET_CHILDREN) = func_0210c594(UI_CHILD_LIST_SIZE, data_02155c3c);
         func_020c992c();
-        func_020c9a04(*(void **)(arg0 + 0x54), 0xc);
+        func_020c9a04(*(void **)(widget + COMPOSITE_WIDGET_CHILDREN), COMPOSITE_WIDGET_INITIAL_CHILD_SLOTS);
     }
-    *(u8 *)(arg0 + 0x5c) = *(u8 *)(arg0 + 0x43) - 1;
+    *(u8 *)(widget + 0x5c) = *(u8 *)(widget + 0x43) - 1;
     return 0;
 }
 
