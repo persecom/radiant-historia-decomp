@@ -363,25 +363,26 @@ void func_021336e8(void) {
     func_020182e4();
 }
 
-u32 func_021336f4(void *arg0, s8 **arg1, s32 arg2) {
-    s8 *p = arg0;
-    u32 ret = 0;
+/* Accumulate hexadecimal digits using the requested radix and return the first unconsumed character. */
+u32 func_021336f4(void *text, s8 **endPointer, s32 radix) {
+    s8 *cursor = text;
+    u32 value = 0;
     while (1) {
-        s32 c = *p;
-        if (c >= '0' && c <= '9') {
-            c -= '0';
-        } else if (c >= 'a' && c <= 'f') {
-            c -= 0x57;
-        } else if (c >= 'A' && c <= 'F') {
-            c -= 0x37;
+        s32 digit = *cursor;
+        if (digit >= '0' && digit <= '9') {
+            digit -= '0';
+        } else if (digit >= 'a' && digit <= 'f') {
+            digit -= 'a' - 10;
+        } else if (digit >= 'A' && digit <= 'F') {
+            digit -= 'A' - 10;
         } else {
             break;
         }
-        ret = arg2 * ret + c;
-        p++;
+        value = radix * value + digit;
+        cursor++;
     }
-    *arg1 = p;
-    return ret;
+    *endPointer = cursor;
+    return value;
 }
 
 /* Parse two hexadecimal values separated by one character, reporting oversized input. */
