@@ -314,14 +314,15 @@ void func_02113a00(u32 arg0) {
 }
 
 s32 func_02113a1c(void) {
-    u32 mask = 1;
-    s32 i;
-    for (i = 0; i < 8; i++) {
-        if ((data_0216bfc0[1] & mask) == 0) {
-            data_0216bfc0[1] |= mask;
-            return i;
+    /* Reserve the first free sound alarm, or return -1 when all eight are in use. */
+    u32 alarmMask = 1;
+    s32 alarmIndex;
+    for (alarmIndex = 0; alarmIndex < 8; alarmIndex++) {
+        if ((data_0216bfc0[1] & alarmMask) == 0) {
+            data_0216bfc0[1] |= alarmMask;
+            return alarmIndex;
         }
-        mask <<= 1;
+        alarmMask <<= 1;
     }
     return -1;
 }
