@@ -447,16 +447,17 @@ s32 func_0210c1dc(void *vertexA, void *vertexB, void *vertexC, void *point, void
     return 0;
 }
 
-s32 func_0210c28c(s32 *arg0, s32 *arg1) {
-    s32 dx = arg0[0] - arg1[0];
-    s32 dy = arg0[1] - arg1[1];
-    s64 sum = (s64)dx * dx;
-    sum += (s64)dy * dy;
-    *(volatile u16 *)0x040002b0 = 1;
-    *(volatile u64 *)0x040002b8 = (u64)sum << 2;
-    while (*(volatile u16 *)0x040002b0 & 0x8000) {
+/* Return the rounded distance between two 2D points using the DS square-root unit. */
+s32 func_0210c28c(s32 *pointA, s32 *pointB) {
+    s32 deltaX = pointA[0] - pointB[0];
+    s32 deltaY = pointA[1] - pointB[1];
+    s64 squaredDistance = (s64)deltaX * deltaX;
+    squaredDistance += (s64)deltaY * deltaY;
+    *(volatile u16 *)HW_SQRT_CONTROL = HW_SQRT_MODE_64;
+    *(volatile u64 *)HW_SQRT_OPERAND = (u64)squaredDistance << 2;
+    while (*(volatile u16 *)HW_SQRT_CONTROL & HW_SQRT_BUSY) {
     }
-    return (*(volatile s32 *)0x040002b4 + 1) >> 1;
+    return (*(volatile s32 *)HW_SQRT_RESULT + 1) >> 1;
 }
 
 s32 func_0210c2f4(s32 *arg0, s32 *arg1) {
