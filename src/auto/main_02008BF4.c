@@ -516,15 +516,16 @@ void func_02009580(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
 }
 
 extern void func_02009fac(s32);
-void func_020095a8(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
-    s32 i;
-    u32 mask = arg2;
-    for (i = 0; i < 8 && mask != 0; i++, mask >>= 1) {
-        if (mask & 1) {
-            func_02009fac(i);
+void func_020095a8(u32 channelMask, u32 captureMask, u32 alarmMask, u32 flags) {
+    /* Invalidate selected alarm callbacks before queuing the timer-stop command. */
+    s32 alarmIndex;
+    u32 remainingAlarms = alarmMask;
+    for (alarmIndex = 0; alarmIndex < SOUND_ALARM_SLOT_COUNT && remainingAlarms != 0; alarmIndex++, remainingAlarms >>= 1) {
+        if (remainingAlarms & 1) {
+            func_02009fac(alarmIndex);
         }
     }
-    func_020097f0(0xd, arg0, arg1, arg2, arg3);
+    func_020097f0(SOUND_COMMAND_STOP_TIMER, channelMask, captureMask, alarmMask, flags);
 }
 
 void func_0200960c(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
