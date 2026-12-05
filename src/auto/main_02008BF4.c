@@ -545,8 +545,9 @@ void func_0200966c(u32 arg0, u32 arg1) {
     func_020097f0(0x1b, arg0, arg1, 0, 0);
 }
 
-void func_0200968c(u32 arg0, u32 arg1, u32 arg2) {
-    func_020097f0(0x14, arg0, arg1, arg2, 0);
+void func_0200968c(u32 channelMask, u32 volume, u32 volumeDivider) {
+    /* Queue volume and divider settings for the selected sound channels. */
+    func_020097f0(SOUND_COMMAND_SET_CHANNEL_VOLUME, channelMask, volume, volumeDivider, 0);
 }
 
 void func_020096b4(u32 arg0, u32 arg1) {
