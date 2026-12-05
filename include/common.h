@@ -149,7 +149,8 @@ enum AcsvSoundUpdateLayout {
 
 /* Script-runner links and embedded callback state used during destruction. */
 enum ScriptRunnerRemovalLayout {
-    SCRIPT_RUNNER_RESOURCE = 0x128, SCRIPT_RUNNER_CALLBACK = 0x144,
+    SCRIPT_RUNNER_RESOURCE = 0x128, SCRIPT_RUNNER_TEXT_STATE = 0x12c,
+ SCRIPT_RUNNER_TEXT_DRAWABLE = 0x130, SCRIPT_RUNNER_CALLBACK = 0x144,
     SCRIPT_RUNNER_STOP_COUNT = 0x178, SCRIPT_RUNNER_NEXT = 0x1dc
 };
 
