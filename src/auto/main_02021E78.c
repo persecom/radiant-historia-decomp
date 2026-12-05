@@ -167,11 +167,12 @@ void func_0202218c(void) {
  }
 }
 
-void func_020223bc(u8 *arg0, void *arg1, u16 arg2) {
-    u8 *p = func_0210c594(0x10, data_02155c3c);
-    *(u16 *)p = arg2;
-    *(void **)(p + 4) = arg1;
-    func_021167f0(arg0 + 0x64, p);
+/* Append a target object and its ID to the battle action target queue. */
+void func_020223bc(u8 *actionContext, void *targetObject, u16 targetId) {
+    u8 *targetNode = func_0210c594(BATTLE_ACTION_TARGET_NODE_BYTES, data_02155c3c);
+    *(u16 *)targetNode = targetId;
+    *(void **)(targetNode + BATTLE_ACTION_TARGET_NODE_OBJECT) = targetObject;
+    func_021167f0(actionContext + BATTLE_ACTION_TARGET_QUEUE, targetNode);
 }
 
 /* Remove and free the action target queue entry at the requested index. */
