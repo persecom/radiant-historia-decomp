@@ -101,6 +101,7 @@ void func_020f4860(u32 arg0) {
 }
 
 void func_020f4870(void) {
+    /* Release the active character and palette resource pair, then clear its manager slot. */
     if (data_02160c3c[1] == 0) {
         return;
     }
