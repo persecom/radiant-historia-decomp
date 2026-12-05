@@ -230,14 +230,15 @@ u32 func_020ec9a0(u8 *arg0, s32 arg1) {
     return ret;
 }
 
-void func_020ec9d0(u32 arg0, s32 arg1) {
-    if (arg1 == 0) {
-        *(void **)(data_02160ab8 + 0x20) = (void *)func_020ed0bc;
-        *(u32 *)(data_02160ab8 + 0x24) = arg0;
+/* Queue actor rendering at the requested priority on either draw queue. */
+void func_020ec9d0(u32 priority, s32 queueSelection) {
+    if (queueSelection == ACTOR_DRAW_CURRENT_QUEUE) {
+        *(void **)(data_02160ab8 + ACTOR_DRAW_CURRENT_CALLBACK) = (void *)func_020ed0bc;
+        *(u32 *)(data_02160ab8 + ACTOR_DRAW_CURRENT_PRIORITY) = priority;
         func_0210dae0(data_02160ad8);
-    } else if (arg1 == 1) {
-        *(void **)(data_02160ab8 + 0xc) = (void *)func_020ed0bc;
-        *(u32 *)(data_02160ab8 + 0x10) = arg0;
+    } else if (queueSelection == ACTOR_DRAW_ALTERNATE_QUEUE) {
+        *(void **)(data_02160ab8 + ACTOR_DRAW_ALTERNATE_CALLBACK) = (void *)func_020ed0bc;
+        *(u32 *)(data_02160ab8 + ACTOR_DRAW_ALTERNATE_PRIORITY) = priority;
         func_0210db40(data_02160ac4);
     }
 }
