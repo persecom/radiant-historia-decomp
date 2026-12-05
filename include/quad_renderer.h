@@ -9,6 +9,17 @@ enum OverlayRectangleRegistryLayout {
     OVERLAY_RECTANGLE_RECORD_BYTES = 0x1c
 };
 
+/* Rectangle bounds and caller-supplied ID, followed by intrusive list links. */
+typedef struct OverlayRectangle {
+    s32 left;
+    s32 top;
+    s32 right;
+    s32 bottom;
+    s32 id;
+    struct OverlayRectangle *previous;
+    struct OverlayRectangle *next;
+} OverlayRectangle;
+
 /* Overlay quad bounds advance by signed per-frame deltas. */
 typedef struct AnimatedOverlayQuad {
     s16 unk00;
