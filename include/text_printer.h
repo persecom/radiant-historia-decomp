@@ -28,4 +28,10 @@ enum ScheduledTextPrinterLayout {
     TEXT_TASK_SIZE = 0x34,
     TEXT_TASK_DEFAULT_PRIORITY = 1000, TEXT_TASK_DEFAULT_LINE_HEIGHT = 14
 };
+/* Child-list storage used by composite widgets. */
+enum CompositeWidgetLayout {
+    COMPOSITE_WIDGET_CHILDREN = 0x54,
+    UI_CHILD_LIST_SIZE = 8,
+    COMPOSITE_WIDGET_INITIAL_CHILD_SLOTS = 12
+};
 #endif
