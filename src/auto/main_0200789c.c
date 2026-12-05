@@ -61,16 +61,17 @@ extern UnkStruct_0215d128 data_0215d128;
 
 #pragma push
 #pragma scheduling off
+/* Count timer-zero overflows, restart after a pending reset, and rearm its IRQ callback. */
 void func_0200789c(void) {
-    void (*cb)(void);
+    void (*overflowCallback)(void);
     data_0215d128.unk08++;
     if (data_0215d128.unk04 != 0) {
-        *(volatile u16 *)0x04000102 = 0;
-        *(volatile u16 *)0x04000100 = 0;
-        *(volatile u16 *)0x04000102 = 0xc1;
+        *(volatile u16 *)TICK_COUNTER_TIMER_CONTROL = 0;
+        *(volatile u16 *)TICK_COUNTER_TIMER_COUNT = 0;
+        *(volatile u16 *)TICK_COUNTER_TIMER_CONTROL = TICK_COUNTER_TIMER_ENABLE_IRQ_DIV64;
         data_0215d128.unk04 = 0;
     }
-    cb = func_0200789c;
-    func_02005944(0, cb, 0);
+    overflowCallback = func_0200789c;
+    func_02005944(0, overflowCallback, 0);
 }
 #pragma pop
