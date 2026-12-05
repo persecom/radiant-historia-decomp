@@ -91,13 +91,14 @@ void func_020a47c8(void) {
     func_020a4898(0);
 }
 
-void func_020a4898(u32 arg0) {
-    u8 *ptr = data_02160130;
-    if (ptr[0x20] == arg0) {
+void func_020a4898(u32 paletteSelection) {
+    /* Select the camp number palette parameter unless it is already selected. */
+    u8 *resources = data_02160130;
+    if (resources[UI_UPLOAD_PALETTE_SELECTION] == paletteSelection) {
         return;
     }
-    ptr[0x20] = arg0;
-    *(u32 *)(ptr + 0x1c) = (u16)(*(u32 *)(ptr + arg0 * 4 + 0x14)) & 0x1fffffff;
+    resources[UI_UPLOAD_PALETTE_SELECTION] = paletteSelection;
+    *(u32 *)(resources + UI_UPLOAD_PALETTE_PARAM) = (u16)(*(u32 *)(resources + paletteSelection * 4 + UI_UPLOAD_PALETTE_KEY)) & UI_UPLOAD_KEY_ADDRESS_MASK;
 }
 
 /* Draw an unsigned decimal value right to left, optionally padding with zeroes. */
