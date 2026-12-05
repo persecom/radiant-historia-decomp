@@ -169,12 +169,12 @@ void func_0211ada0(void) {
 u8 *func_0211adb4(u8 *sizeTable, s32 width, s32 height) {
     s32 sizeIndex;
     for (sizeIndex = 0; sizeIndex < 4; sizeIndex++) {
-        u8 *sizeRecord = sizeTable + sizeIndex * 6;
-        if (width <= *(u16 *)sizeRecord && height <= *(u16 *)(sizeRecord + 2)) {
+        u8 *sizeRecord = sizeTable + sizeIndex * BG_SIZE_LOOKUP_RECORD_BYTES;
+        if (width <= *(u16 *)sizeRecord && height <= *(u16 *)(sizeRecord + BG_SIZE_LOOKUP_HEIGHT)) {
             return sizeRecord;
         }
     }
-    return sizeTable + 0x12;
+    return sizeTable + 3 * BG_SIZE_LOOKUP_RECORD_BYTES;
 }
 
 /* Remap the main background mode through a table while preserving BG0's 3D source. */
