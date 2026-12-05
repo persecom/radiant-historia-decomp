@@ -343,15 +343,16 @@ void func_02047490(void *actorObject) {
     if (actor != NULL) func_0210c5dc(actor);
 }
 
-void func_02047778(Obj_02046e30 *obj) {
-    while (obj->unk_b8 != NULL) {
-        void *node = obj->unk_b8;
-        linked_list_remove(&obj->unk_b8, node);
-        if (node != NULL) {
-            func_0210c5dc(node);
+/* Free the actor's child entries and reset its child count. */
+void func_02047778(Obj_02046e30 *actor) {
+    while (actor->unk_b8 != NULL) {
+        void *child = actor->unk_b8;
+        linked_list_remove(&actor->unk_b8, child);
+        if (child != NULL) {
+            func_0210c5dc(child);
         }
     }
-    obj->unk_b4 = 0;
+    actor->unk_b4 = 0;
 }
 
 void func_020477c0(Obj_02046e30 *obj, void *arg1) {
