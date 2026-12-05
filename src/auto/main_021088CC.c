@@ -455,21 +455,22 @@ s32 func_021093f0(u8 *arg0) {
     return 1;
 }
 
-s32 func_02109444(Unk02109444 *arg0) {
-    u8 *cur = arg0->cur;
-    if (cur == arg0->buf + arg0->size) {
+/* Skip the current CSV line, treating Shift-JIS lead and trail bytes as one character. */
+s32 func_02109444(CsvReader *reader) {
+    u8 *cursor = reader->cur;
+    if (cursor == reader->buf + reader->size) {
         return 0;
     }
-    while (cur < arg0->buf + arg0->size) {
-        u32 c = *cur++;
-        if (c == '\n') {
+    while (cursor < reader->buf + reader->size) {
+        u32 leadByte = *cursor++;
+        if (leadByte == '\n') {
             break;
         }
-        if ((c >= 0x81 && c <= 0x9f) || (c >= 0xe0 && c <= 0xfc)) {
-            cur++;
+        if ((leadByte >= 0x81 && leadByte <= 0x9f) || (leadByte >= 0xe0 && leadByte <= 0xfc)) {
+            cursor++;
         }
     }
-    arg0->cur = cur;
+    reader->cur = cursor;
     return 1;
 }
 
