@@ -440,19 +440,20 @@ void func_02006440(void *arg0) {
     func_02006478();
 }
 
+/* Terminate the current thread, release its mutexes, and wake threads waiting to join it. */
 void func_02006478(void) {
-    u8 *p = *(u8 **)data_0215cde4[2];
+    u8 *thread = *(u8 **)data_0215cde4[THREAD_SCHEDULER_CURRENT_THREAD_POINTER];
     func_020067d8();
-    func_02006b5c(p);
+    func_02006b5c(thread);
     {
-        void *head = *(void **)(p + 0x78);
-        if (head != NULL) {
-            func_02005f90(head, p);
+        void *waitQueue = *(void **)(thread + THREAD_WAIT_QUEUE);
+        if (waitQueue != NULL) {
+            func_02005f90(waitQueue, thread);
         }
     }
-    func_02006070(p);
-    *(u32 *)(p + 0x64) = 2;
-    func_02006560(p + 0x9c, 2);
+    func_02006070(thread);
+    *(u32 *)(thread + THREAD_CONTEXT_STATE_OFFSET) = THREAD_STATE_TERMINATED;
+    func_02006560(thread + OS_THREAD_JOIN_HEAD, THREAD_STATE_TERMINATED);
     func_02006808();
     func_0200661c();
     func_02008414();
