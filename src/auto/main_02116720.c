@@ -273,15 +273,16 @@ void *func_02116b44(void *list, void *block, void *previous) {
     return insertedBlock;
 }
 
+/* Initialize a heap block header spanning the supplied memory region. */
 void *func_02116b74(void *region, u16 signature) {
-    u8 *r = (u8 *)region;
-    u8 *block = *(u8 **)(r + 0);
-    u8 *end = *(u8 **)(r + 4);
-    *(u16 *)(block + 0) = signature;
-    *(u16 *)(block + 2) = 0;
-    *(u32 *)(block + 4) = (u32)(end - (block + 0x10));
-    *(void **)(block + 8) = NULL;
-    *(void **)(block + 0xc) = NULL;
+    ExpHeapRegion *bounds = (ExpHeapRegion *)region;
+    ExpHeapFreeBlock *block = (ExpHeapFreeBlock *)bounds->start;
+    u8 *end = bounds->end;
+    block->signature = signature;
+    block->attribute = 0;
+    block->blockSize = (u32)(end - ((u8 *)block + EXP_HEAP_BLOCK_HEADER_SIZE));
+    block->prev = NULL;
+    block->next = NULL;
     return block;
 }
 
