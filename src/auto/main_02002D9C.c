@@ -443,12 +443,13 @@ u32 func_020035b0(void) {
     return 0;
 }
 
-void func_020035f8(void *src, u32 offset, u32 size) {
-    s32 dma = data_02145ba4;
-    if (dma != -1 && size > 0x1c) {
-        func_02008690(dma, src, 0x05000000 + offset, size, 1);
+void func_020035f8(void *source, u32 paletteOffset, u32 byteCount) {
+    /* Upload main-engine BG palette data, using DMA for larger transfers. */
+    s32 dmaChannel = data_02145ba4;
+    if (dmaChannel != GX_UPLOAD_DMA_DISABLED && byteCount > GX_UPLOAD_CPU_COPY_MAX_BYTES) {
+        func_02008690(dmaChannel, source, PALETTE_RAM_MAIN + paletteOffset, byteCount, 1);
     } else {
-        func_02008e08(src, 0x05000000 + offset, size);
+        func_02008e08(source, PALETTE_RAM_MAIN + paletteOffset, byteCount);
     }
 }
 
