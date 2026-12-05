@@ -117,13 +117,14 @@ void *func_0211543c(void *heap, u32 size, void *cleanup, u32 cleanupArg1, u32 cl
     return (u8 *)allocation + SCOPED_ALLOCATION_PAYLOAD;
 }
 
-s32 func_021154a4(void *arg0) {
-    s32 ret;
-    if (!func_021172b4(*(void **)arg0, *(u16 *)((u8 *)arg0 + 0xc))) return -1;
-    if (func_02115630(arg0) != 0) return *(u16 *)((u8 *)arg0 + 0xc) - 1;
-    ret = 0;
-    func_02117304(*(void **)arg0, ret);
-    return ret - 1;
+/* Save the current heap group and begin a new one, rolling back if allocation fails. */
+s32 func_021154a4(void *heap) {
+    s32 zero;
+    if (!func_021172b4(*(void **)heap, *(u16 *)((u8 *)heap + SCOPED_HEAP_GROUP_COUNT))) return -1;
+    if (func_02115630(heap) != 0) return *(u16 *)((u8 *)heap + SCOPED_HEAP_GROUP_COUNT) - 1;
+    zero = 0;
+    func_02117304(*(void **)heap, zero);
+    return zero - 1;
 }
 
 /* Run cleanup callbacks for newer allocation groups and restore the saved heap state. */
