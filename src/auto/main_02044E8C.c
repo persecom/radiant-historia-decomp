@@ -110,13 +110,14 @@ u32 func_02044f70(void) {
     return data_021600b0[1];
 }
 
+/* Set special transition exit flags and start the player's exit motion. */
 void func_02044f80(void) {
-    u8 *p = (u8 *)func_02044f70();
-    if (*(u32 *)(data_02160200 + 0x15c) & 0x80000000) {
-        *(u32 *)(p + 0xc) = 0;
-        *(u32 *)(p + 0xc) |= 9;
+    u8 *request = (u8 *)func_02044f70();
+    if (*(u32 *)(data_02160200 + FIELD_REQUEST_RUNTIME_FLAGS) & FIELD_REQUEST_SPECIAL_RUNTIME_FLAG) {
+        *(u32 *)(request + FIELD_REQUEST_FLAGS) = 0;
+        *(u32 *)(request + FIELD_REQUEST_FLAGS) |= FIELD_REQUEST_EXIT_FLAGS;
     }
-    func_0205a3cc(p);
+    func_0205a3cc(request);
 }
 
 /* Select the special field opening variant and initialize it unless setup is deferred. */
