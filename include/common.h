@@ -3,6 +3,18 @@
 #ifndef COMMON_H
 #define COMMON_H
 
+/* Save-menu sprite lists share a 16-bit identifier and intrusive next pointer. */
+enum SaveSpriteLookupLayout {
+    SAVE_SPRITE_LIST_MODE_0 = 1, SAVE_SPRITE_LIST_MODE_1 = 2,
+    SAVE_SPRITE_NODE_ID = 0, SAVE_SPRITE_NODE_NEXT = 0x30
+};
+
+/* Pending transfer spans merge only when source and destination are contiguous. */
+enum TransferBatchWord {
+    TRANSFER_BATCH_OPERATION = 0, TRANSFER_BATCH_DESTINATION = 1,
+    TRANSFER_BATCH_SOURCE = 2, TRANSFER_BATCH_BYTES = 3
+};
+
 /* Halfword stream scanning uses 0x80 as its marker and INT_MAX for no match. */
 enum HalfwordStreamScanConstants {
     HALFWORD_STREAM_MARKER = 0x80,
