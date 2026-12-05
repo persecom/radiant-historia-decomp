@@ -83,8 +83,9 @@ extern void func_02005bfc(s32, s32, s32);
 extern void func_02008e24(s32, void *, s32);
 extern void func_02005c80(s32, s32, s32);
 
-void func_02005bb0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    while (func_02005c90(arg0, arg1, arg2, arg3) > 0) {
+void func_02005bb0(s32 lockId, s32 lockWordAddress, s32 acquireCallbackAddress, s32 maskFiq) {
+    /* Retry acquiring the shared lock, pausing between attempts while it is busy. */
+    while (func_02005c90(lockId, lockWordAddress, acquireCallbackAddress, maskFiq) > 0) {
         WaitByLoop(0x400);
     }
 }
