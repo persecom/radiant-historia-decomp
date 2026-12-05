@@ -96,13 +96,14 @@ s32 func_02002080(s32 numerator, u32 denominator) {
     return FX_DIV_QUOTIENT_32;
 }
 
-s32 func_020020bc(s32 arg0, u32 arg1) {
-    *(volatile u16 *)0x04000280 = 0;
-    *(volatile u32 *)0x04000290 = arg0;
-    *(volatile u64 *)0x04000298 = arg1;
-    while (*(volatile u16 *)0x04000280 & 0x8000) {
+s32 func_020020bc(s32 numerator, u32 denominator) {
+    /* Divide signed 32-bit operands with the hardware divider and return the remainder. */
+    FX_DIV_CONTROL = FX_DIV_MODE_32_32;
+    *(volatile u32 *)FX_DIV_NUMERATOR_ADDRESS = numerator;
+    FX_DIV_DENOMINATOR = denominator;
+    while (FX_DIV_CONTROL & FX_DIV_BUSY) {
     }
-    return *(volatile s32 *)0x040002a8;
+    return FX_DIV_REMAINDER_32;
 }
 
 #pragma optimization_level 1
