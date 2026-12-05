@@ -207,21 +207,22 @@ s32 func_02134468(u8 *handle, s32 sectorCount, void *buffer) {
     return *(s32 *)(handle + NITRO_CI_REQUEST_SECTORS);
 }
 
-void func_02134544(u8 *arg0) {
-    s8 flag;
-    if (arg0 == NULL) {
+void func_02134544(u8 *handle) {
+    /* Clear the pending CRI read and cancel an active underlying Nitro read. */
+    s8 previousReadState;
+    if (handle == NULL) {
         func_02133dd0(0, data_0215bdd0);
         return;
     }
-    flag = *(s8 *)(arg0 + 1);
+    previousReadState = *(s8 *)(handle + NITRO_CI_READ_STATE);
     func_0213807c();
-    arg0[1] = 0;
-    *(u32 *)(arg0 + 0x50) = 0;
+    handle[NITRO_CI_READ_STATE] = 0;
+    *(u32 *)(handle + NITRO_CI_REQUEST_STATE) = 0;
     func_0213808c();
-    if (flag != 2) {
+    if (previousReadState != 2) {
         return;
     }
-    func_0200b8b4(*(void **)(arg0 + 0x4c));
+    func_0200b8b4(*(void **)(handle + NITRO_CI_FILE_HANDLE));
 }
 
 extern u8 data_0215bde8[24];
