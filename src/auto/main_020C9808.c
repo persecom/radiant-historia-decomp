@@ -117,16 +117,17 @@ void func_020c9940(void) {
 
 extern void func_0210c5dc(void *);
 extern void func_020c99e4(u8 *, void *);
-void func_020c994c(u8 *arg0) {
-    if (*(void **)arg0 == NULL) {
+/* Free the child-pointer array and reset the list's stored count. */
+void func_020c994c(u8 *childList) {
+    if (*(void **)childList == NULL) {
         return;
     }
-    if (*(void **)arg0 != NULL) {
-        func_0210c5dc(*(void **)arg0);
-        *(void **)arg0 = NULL;
+    if (*(void **)childList != NULL) {
+        func_0210c5dc(*(void **)childList);
+        *(void **)childList = NULL;
     }
-    *(void **)arg0 = NULL;
-    *(u16 *)(arg0 + 4) = 0;
+    *(void **)childList = NULL;
+    *(u16 *)(childList + 4) = 0;
 }
 
 /* Destroy each child, clear its slot, and release the child pointer array. */
