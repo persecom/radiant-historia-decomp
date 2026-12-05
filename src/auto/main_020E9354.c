@@ -117,12 +117,13 @@ void func_020e969c(void *materialObject) {
     linked_list_remove((u8 *)*(void **)(material + QUAD_MATERIAL_OWNER) + QUAD_MATERIAL_OWNER_LIST, materialObject);
 }
 
-void func_020e96e0(u8 *arg0) {
-    if (*(void **)(arg0 + 0x60) != NULL) {
-        func_0210c5dc(*(void **)(arg0 + 0x60));
-        *(void **)(arg0 + 0x60) = NULL;
+/* Free a quad child group's record array and unlink the group from its owner. */
+void func_020e96e0(u8 *childGroup) {
+    if (*(void **)(childGroup + QUAD_CHILD_GROUP_RECORDS) != NULL) {
+        func_0210c5dc(*(void **)(childGroup + QUAD_CHILD_GROUP_RECORDS));
+        *(void **)(childGroup + QUAD_CHILD_GROUP_RECORDS) = NULL;
     }
-    linked_list_remove(*(u8 **)(arg0 + 8) + 0x20, arg0);
+    linked_list_remove(*(u8 **)(childGroup + 8) + 0x20, childGroup);
 }
 
 void func_020e9714(u8 *arg0) {
