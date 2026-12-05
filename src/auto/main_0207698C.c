@@ -348,14 +348,15 @@ void func_02077314(void) {
  func_021093b0(csv);
 }
 
-void func_02077440(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, u32 arg4, u16 arg5) {
-    if (arg5 == 0) {
+void func_02077440(u8 *textSlot, s32 x, s32 y, s32 depth, u32 messageArchive, u16 messageId) {
+    /* Position a prompt text drawable and initialize its message printer. */
+    if (messageId == 0) {
         return;
     }
-    *(s32 *)(*(u8 **)arg0 + 0x4c) = (arg3 + 0x65) << 12;
-    *(s32 *)(*(u8 **)arg0 + 0x44) = arg1 << 12;
-    *(s32 *)(*(u8 **)arg0 + 0x48) = arg2 << 12;
-    func_020a9610(arg0 + 0x38, arg4, arg5, *(void **)arg0, 0, 0);
+    *(s32 *)(*(u8 **)textSlot + MENU_ROW_TEXT_Z) = (depth + OVERLAY_QUAD_DEPTH_BIAS) << 12;
+    *(s32 *)(*(u8 **)textSlot + MENU_ROW_TEXT_X) = x << 12;
+    *(s32 *)(*(u8 **)textSlot + MENU_ROW_TEXT_Y) = y << 12;
+    func_020a9610(textSlot + PROMPT_TEXT_PRINTER, messageArchive, messageId, *(void **)textSlot, 0, 0);
 }
 
 /* Create the backup confirmation prompt's two choice labels and explanatory text. */
