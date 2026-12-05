@@ -234,11 +234,12 @@ s32 func_020a2e8c(void) {
     return 1;
 }
 
+/* Free the item icon texture bundle and clear its pointer in the icon state. */
 void func_020a2eb4(void) {
-    void **p = (void **)data_02160128;
-    if (p != NULL && *p != NULL) {
-        func_0203be4c(*p);
-        *p = NULL;
+    void **iconTextures = (void **)data_02160128;
+    if (iconTextures != NULL && *iconTextures != NULL) {
+        func_0203be4c(*iconTextures);
+        *iconTextures = NULL;
     }
 }
 
