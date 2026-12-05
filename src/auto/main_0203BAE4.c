@@ -267,12 +267,13 @@ void func_0203c168(u8 *selection) {
     }
 }
 
-void func_0203c1c0(u8 *arg0, void *arg1, s32 arg2) {
-    func_0203c1f0(arg0, arg2);
-    *(void **)(arg0 + 4) = (void *)func_0203c20c;
-    *(void **)(arg0 + 8) = arg1;
-    *(void **)(arg0 + 0xc) = arg0;
-    func_0210d9e4(arg0 + 4);
+/* Register the selection's polling and draw tasks with their respective priorities. */
+void func_0203c1c0(u8 *selection, void *pollPriority, s32 drawPriority) {
+    func_0203c1f0(selection, drawPriority);
+    *(void **)(selection + CALLBACK_SELECTION_UPDATE) = (void *)func_0203c20c;
+    *(void **)(selection + CALLBACK_SELECTION_UPDATE_PRIORITY) = pollPriority;
+    *(void **)(selection + CALLBACK_SELECTION_UPDATE_CONTEXT) = selection;
+    func_0210d9e4(selection + CALLBACK_SELECTION_UPDATE);
 }
 
 void func_0203c1f0(u8 *arg0, s32 arg1) {
