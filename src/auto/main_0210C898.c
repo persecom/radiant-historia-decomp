@@ -119,18 +119,19 @@ u32 func_0210c8e8(u32 arg0) {
     return ret;
 }
 
-void *func_0210c924(arg0, arg1)
-void *arg0;
-u32 arg1;
+/* Open a section-file text reader and install its content-line callback. */
+void *func_0210c924(filePath, lineCallback)
+void *filePath;
+u32 lineCallback;
 {
-    void *r4 = func_0210c594(0x60, data_02155c3c);
-    *(void **)r4 = func_021092d8(arg0);
-    if (*(void **)r4 == NULL) {
-        func_0210c970(r4);
+    void *sectionFile = func_0210c594(0x60, data_02155c3c);
+    *(void **)sectionFile = func_021092d8(filePath);
+    if (*(void **)sectionFile == NULL) {
+        func_0210c970(sectionFile);
         return NULL;
     }
-    *(u32 *)((u8 *)r4 + 0xc) = arg1;
-    return r4;
+    *(u32 *)((u8 *)sectionFile + SECTION_FILE_LINE_CALLBACK) = lineCallback;
+    return sectionFile;
 }
 
 void func_0210c970(void *sectionFile) {
