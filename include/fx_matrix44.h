@@ -10,7 +10,7 @@ enum FxProjectionConstants { FX_PROJECTION_ONE = 0x1000 };
 #define FX_DIV_NUMERATOR_32 (*(volatile s32 *)0x04000290)
 #define FX_DIV_QUOTIENT_32 (*(volatile s32 *)0x040002a0)
 #define FX_DIV_REMAINDER_32 (*(volatile s32 *)0x040002a8)
-enum { FX_DIV_MODE_32_32 = 0, FX_DIV_BUSY = 0x8000 };
+enum { FX_DIV_MODE_32_32 = 0, FX_DIV_MODE_64_32 = 1, FX_DIV_BUSY = 0x8000 };
 /* Q32 quotient to Q12 conversion rounds away the low twenty bits. */
 #define FX_DIV_QUOTIENT_ADDRESS 0x040002a0
 enum { FX_DIV_RESULT_SHIFT = 20, FX_DIV_RESULT_ROUND = 0x80000 };
