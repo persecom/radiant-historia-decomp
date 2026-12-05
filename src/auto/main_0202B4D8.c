@@ -179,7 +179,8 @@ void func_0202b864(void) {
 }
 
 void func_0202b928(void) {
-    *(u16 *)data_02160080 |= 1;
+    /* Enable action evaluation, advance enemy script counters, and evaluate queued enemy actions. */
+    *(u16 *)data_02160080 |= BATTLE_AI_ACTION;
     func_02026fbc();
     func_0202b694();
 }
