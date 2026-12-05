@@ -199,10 +199,11 @@ s32 func_02115fe0(void *heap) {
     return 1;
 }
 
-s32 func_02116078(u32 arg0, u32 arg1) {
-    u8 *p = func_02114f80((void *)arg1);
-    if (p == NULL) return 0;
-    return func_02116140(arg0, p[9], *(u16 *)(p + 4), p[8], p, arg1);
+s32 func_02116078(u32 handleAddress, u32 sequenceId) {
+    /* Start an archive sequence using its player, bank, and priority metadata. */
+    u8 *sequenceInfo = func_02114f80((void *)sequenceId);
+    if (sequenceInfo == NULL) return 0;
+    return func_02116140(handleAddress, sequenceInfo[9], *(u16 *)(sequenceInfo + 4), sequenceInfo[8], sequenceInfo, sequenceId);
 }
 
 s32 func_021160c0(u32 handleAddress, u32 archiveId, u32 entryId) {
