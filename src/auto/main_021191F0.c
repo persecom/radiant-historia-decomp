@@ -514,23 +514,24 @@ void func_02119da4(u32 renderer) {
     func_02119150();
 }
 
+/* End the cell-renderer pass, pop its geometry matrix, and release active render state. */
 void func_02119e4c(void) {
-    u32 flags;
-    u8 *p;
-    *(u32 *)0x4000448 = 1;
-    p = (u8 *)data_0216f234.f8;
-    flags = *(u32 *)(p + 0x7c);
-    if (flags == 0) {
+    u32 endFlags;
+    u8 *renderer;
+    *(u32 *)CELL_RENDERER_GEOMETRY_POP_REGISTER = 1;
+    renderer = (u8 *)data_0216f234.f8;
+    endFlags = *(u32 *)(renderer + CELL_RENDERER_END_FLAGS);
+    if (endFlags == 0) {
         goto done;
     }
-    if (flags & 1) {
+    if (endFlags & CELL_RENDERER_END_CLEAR_CACHE) {
         data_0216f234.f4 = 0;
     }
-    if (flags & 2) {
-        *(u32 *)(p + 0x74) = 0;
+    if (endFlags & CELL_RENDERER_END_RELEASE_SURFACE) {
+        *(u32 *)(renderer + CELL_RENDERER_ACTIVE_SURFACE) = 0;
         func_0211c738();
     }
-    *(u32 *)((u8 *)data_0216f234.f8 + 0x7c) = 0;
+    *(u32 *)((u8 *)data_0216f234.f8 + CELL_RENDERER_END_FLAGS) = 0;
 done:
     data_0216f234.f8 = 0;
 }
