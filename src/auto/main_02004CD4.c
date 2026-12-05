@@ -330,6 +330,7 @@ s32 func_02005468(void) {
 }
 
 s32 func_0200547c(void) {
+    /* Disable sub-engine BG extended palettes and return their VRAM banks to LCDC. */
     *(volatile u32 *)0x04001000 &= ~0x40000000;
     return func_02005398(&data_0215cd76);
 }
