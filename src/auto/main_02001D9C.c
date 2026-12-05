@@ -73,10 +73,11 @@ s32 func_02001ff4(void) {
     return (s32)((*(u64 *)FX_DIV_QUOTIENT_ADDRESS + FX_DIV_RESULT_ROUND) >> FX_DIV_RESULT_SHIFT);
 }
 
-void func_02002028(u32 arg0) {
-    *(volatile u16 *)0x04000280 = 1;
-    *(volatile u64 *)0x04000290 = (u64)0x1000 << 32;
-    *(volatile u64 *)0x04000298 = arg0;
+/* Start the hardware division that computes a Q32 reciprocal of a Q12 value. */
+void func_02002028(u32 denominator) {
+    FX_DIV_CONTROL = FX_DIV_MODE_64_32;
+    FX_DIV_NUMERATOR = (u64)FX_PROJECTION_ONE << 32;
+    FX_DIV_DENOMINATOR = denominator;
 }
 
 void func_02002058(s32 arg0, s32 arg1) {
