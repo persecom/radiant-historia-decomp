@@ -149,9 +149,10 @@ void func_020106b8(u32 opcode, u32 address) {
     *(volatile u32 *)CARD_COMMAND_SECOND_REGISTER = ((commandSecond & 0xff000000) >> 24) | ((commandSecond & 0x00ff0000) >> 8) | ((commandSecond & 0x0000ff00) << 8) | (commandSecond << 24);
 }
 
-void func_02010738(u32 arg0) {
-    func_020106b8(0xb7, arg0);
-    *(volatile u32 *)0x40001a4 = (*(volatile u32 *)0x2fffae0 & ~0x07000000) | 0xa1000000;
+/* Issue a 512-byte ROM read with the boot header's cartridge timing settings. */
+void func_02010738(u32 romAddress) {
+    func_020106b8(CARD_ROM_READ_OPCODE, romAddress);
+    *(volatile u32 *)CARD_ROM_READ_CONTROL_REGISTER = (*(volatile u32 *)CARD_BOOT_ROM_CONTROL_ADDRESS & ~CARD_ROM_BLOCK_SIZE_MASK) | CARD_ROM_READ_START_512;
 }
 
 /* Issue a ROM-ID read and discard the returned word. */
