@@ -89,6 +89,7 @@ void func_020437f0(void) {
     }
 }
 
+/* Tear down field graphics, actors, dialogue and sprites, then run scene exit callbacks. */
 void func_02043870(void) {
     u32 zero = 0;
     func_020f0090(zero);
@@ -100,10 +101,10 @@ void func_02043870(void) {
     func_0203ef0c(zero);
     func_020f5798();
     {
-        u8 **pp = &gFieldMgr;
-        if (*pp != NULL) {
-            func_0210c5dc(*pp);
-            *pp = NULL;
+        u8 **fieldManagerSlot = &gFieldMgr;
+        if (*fieldManagerSlot != NULL) {
+            func_0210c5dc(*fieldManagerSlot);
+            *fieldManagerSlot = NULL;
         }
     }
     func_02046600();
