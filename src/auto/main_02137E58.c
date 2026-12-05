@@ -299,10 +299,11 @@ extern u8 data_0215c74c[];
 extern u8 data_0215c770[];
 extern u8 data_0215c798[];
 extern u8 data_0215c7d0[];
-void func_021383cc(u32 arg0, u32 arg1) {
+/* Set the diagnostic output callback and its argument while holding the SVM lock. */
+void func_021383cc(u32 callback, u32 callbackArgument) {
     func_0213807c();
-    data_02176644[0x28 / 4] = arg0;
-    data_02176644[0x2c / 4] = arg1;
+    data_02176644[SVM_DIAGNOSTIC_CALLBACK] = callback;
+    data_02176644[SVM_DIAGNOSTIC_ARGUMENT] = callbackArgument;
     func_0213808c();
 }
 
