@@ -356,7 +356,8 @@ void func_02002598(void) {
     *(volatile u16 *)GXS_REG_BG3PD = GX_AFFINE_ONE;
 }
 
-void func_020026e0(s32 arg0) {
-    u32 v = (u32)arg0 << 24;
-    *(volatile u16 *)0x4000004 = (*(volatile u16 *)0x4000004 & 0x3f) | (v >> 16) | ((arg0 & 0x100) >> 1);
+/* Set the nine-bit scanline comparison value while preserving status and IRQ enables. */
+void func_020026e0(s32 scanline) {
+    u32 compareLowBits = (u32)scanline << 24;
+    *(volatile u16 *)GX_REG_DISPSTAT = (*(volatile u16 *)GX_REG_DISPSTAT & GX_DISPSTAT_STATUS_IRQ_MASK) | (compareLowBits >> 16) | ((scanline & GX_VCOUNT_COMPARE_HIGH_BIT) >> 1);
 }
