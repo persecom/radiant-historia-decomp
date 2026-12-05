@@ -328,13 +328,13 @@ void func_021335d4(void *deviceName, void *path) {
 /* Query retry availability through device control, defaulting to available if unsupported. */
 s32 func_0213363c(void *fileHandle) {
     void *deviceInterface;
-    s32 (*deviceControl)(void *, s32, s32, s32);
+    CvFsCommandCallback deviceControl;
     if (fileHandle == NULL) {
         func_02132ca0(data_0215b994);
         return 0;
     }
     deviceInterface = *(void **)fileHandle;
-    deviceControl = *(s32 (**)(void *, s32, s32, s32))((u8 *)deviceInterface + CVFS_DEVICE_CONTROL_OFFSET);
+    deviceControl = *(CvFsCommandCallback *)((u8 *)deviceInterface + CVFS_COMMAND_CALLBACK_OFFSET);
     if (deviceControl == NULL) {
         return 1;
     }
