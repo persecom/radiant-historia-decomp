@@ -177,6 +177,14 @@ enum BattleControllerFlagOperation {
     BATTLE_CONTROLLER_TEST_FLAGS_70 = 5
 };
 
+/* Per-party-member battle feedback, looked up by party index. */
+typedef struct BattlePartyFeedbackEntry {
+    unsigned char unk_00[6];
+    unsigned char partyIndex;
+    unsigned char unk_07[5];
+    struct BattlePartyFeedbackEntry *next;
+} BattlePartyFeedbackEntry;
+
 /* Partial views of battle trick combo records and active effect records. */
 typedef struct BattleTrickComboEntry {
     unsigned char unk_0; /* combo lookup ID */
