@@ -5,6 +5,7 @@ extern const Table_020a6ed0 data_021435cc;
 extern u8 *data_02160200;
 #include "textured_quad.h"
 #include "field_actor_ai.h"
+#include "sprite_manager.h"
 typedef TexturedQuadCommand Unk_020a7194;
 extern const Unk_020a7194 data_021435a4;
 extern const Unk_020a7194 data_02143590;
@@ -501,10 +502,11 @@ s32 func_020a73e8(s32 resourceId) {
 void func_020a745c(void) {
 }
 
+/* Allocate a cleared UI list node and its owned sprite entry. */
 void *func_020a7460(void) {
-    u8 *p = func_0210c594(0x18, data_02155c3c);
-    *(void **)(p + 4) = func_0210c594(0x54, data_02155c3c);
-    return p;
+    u8 *spriteNode = func_0210c594(UI_SPRITE_NODE_SIZE, data_02155c3c);
+    *(void **)(spriteNode + UI_SPRITE_NODE_SPRITE) = func_0210c594(SPRITE_ENTRY_SIZE, data_02155c3c);
+    return spriteNode;
 }
 
 /* Unlink and free every object in the list, leaving its header empty. */
