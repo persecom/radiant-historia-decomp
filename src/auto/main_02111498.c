@@ -608,14 +608,15 @@ s32 func_02112214(u8 *arg0) {
     return 0;
 }
 
-s32 func_0211223c(u8 *arg0) {
-    if (func_020c7408(arg0)) {
+s32 func_0211223c(u8 *list) {
+    /* Update the extended list and its panel unless widget flag 4 suppresses updates. */
+    if (func_020c7408(list)) {
         return 1;
     }
-    func_021117dc(arg0);
-    func_020c9bb8(*(void **)(arg0 + 0x8c));
-    u8 *obj = *(u8 **)(arg0 + 0x90);
-    ((void (*)(u8 *))*(void **)(obj + 0xc))(obj);
+    func_021117dc(list);
+    func_020c9bb8(*(void **)(list + UI_LIST_PANEL_CHILDREN));
+    u8 *panel = *(u8 **)(list + UI_LIST_PANEL_WIDGET);
+    ((void (*)(u8 *))*(void **)(panel + UI_LIST_PANEL_UPDATE_METHOD))(panel);
     return 0;
 }
 
