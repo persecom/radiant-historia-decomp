@@ -286,26 +286,27 @@ void func_020c8ed0(u8 *arg0, s32 arg1) {
 }
 
 extern void func_020c9610(u8 *);
-void func_020c8ee4(u8 *arg0, u16 *arg1)
+/* Copy three normal/active frame pairs and refresh the screen's child frames. */
+void func_020c8ee4(u8 *screen, u16 *framePairs)
 {
-  u16 v0 = arg1[0];
-  u16 v1 = arg1[1];
-  u16 new_var;
-  u16 v2 = arg1[2];
-  u16 v3 = arg1[3];
-  u16 v4 = arg1[4];
-  u16 v5 = arg1[5];
-  u16 *new_var2;
-  *((u16 *) (arg0 + 0x4c)) = v3;
-  *((u16 *) (arg0 + 0x46)) = v0;
-  *((u16 *) (arg0 + 0x48)) = v1;
-  *((u16 *) (arg0 + 0x4a)) = v2;
-  new_var2 = (u16 *) (arg0 + 0x50);
-  *((u16 *) (arg0 + 0x4c)) = v3;
-  new_var = v4;
-  *((u16 *) (arg0 + 0x4e)) = new_var;
-  *new_var2 = v5;
-  func_020c8f20(arg0);
+    u16 normalFrame0 = framePairs[0];
+    u16 activeFrame0 = framePairs[1];
+    u16 normalFrame2Copy;
+    u16 normalFrame1 = framePairs[2];
+    u16 activeFrame1 = framePairs[3];
+    u16 normalFrame2 = framePairs[4];
+    u16 activeFrame2 = framePairs[5];
+    u16 *activeFrame2Slot;
+    *((u16 *)(screen + UI_SCREEN_FRAME_PAIR_1_ACTIVE)) = activeFrame1;
+    *((u16 *)(screen + UI_SCREEN_FRAME_PAIR_0_NORMAL)) = normalFrame0;
+    *((u16 *)(screen + UI_SCREEN_FRAME_PAIR_0_ACTIVE)) = activeFrame0;
+    *((u16 *)(screen + UI_SCREEN_FRAME_PAIR_1_NORMAL)) = normalFrame1;
+    activeFrame2Slot = (u16 *)(screen + UI_SCREEN_FRAME_PAIR_2_ACTIVE);
+    *((u16 *)(screen + UI_SCREEN_FRAME_PAIR_1_ACTIVE)) = activeFrame1;
+    normalFrame2Copy = normalFrame2;
+    *((u16 *)(screen + UI_SCREEN_FRAME_PAIR_2_NORMAL)) = normalFrame2Copy;
+    *activeFrame2Slot = activeFrame2;
+    func_020c8f20(screen);
 }
 
 /* Select each of three child widget styles from its current state flags. */
