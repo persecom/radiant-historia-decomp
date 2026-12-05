@@ -220,9 +220,10 @@ BOOL func_020bdb30(s32 flagIndex, s32 enabled) {
     return 0;
 }
 
-s8 func_020bdba0(s32 arg0) {
+/* Test a transient field-state bit, returning -1 when field state is unavailable. */
+s8 func_020bdba0(s32 flagIndex) {
     if (data_02160200 != NULL) {
-        return (((u32 *)data_02160200)[(u32)arg0 >> 5] & (1 << (arg0 % 32))) != 0;
+        return (((u32 *)data_02160200)[(u32)flagIndex >> 5] & (1 << (flagIndex % 32))) != 0;
     }
     return -1;
 }
