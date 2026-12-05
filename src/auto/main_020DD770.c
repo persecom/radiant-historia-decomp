@@ -334,13 +334,14 @@ s32 func_020dddfc(s32 *center, s32 *position, s32 halfExtent) {
     return 0;
 }
 
-void *func_020dde4c(u16 arg0) {
-    u8 *node = *(u8 **)(data_02160a68.unk04 + 0xa0);
-    while (node != NULL) {
-        if (*(u16 *)(node + 0x90) == arg0) {
-            return node;
+void *func_020dde4c(u16 instanceId) {
+    /* Find an effect actor by instance ID in the effect actor list. */
+    u8 *actor = *(u8 **)(data_02160a68.unk04 + FIELD_MANAGER_EFFECT_ACTORS);
+    while (actor != NULL) {
+        if (*(u16 *)(actor + FIELD_ACTOR_ID) == instanceId) {
+            return actor;
         }
-        node = *(u8 **)(node + 0x154);
+        actor = *(u8 **)(actor + FIELD_ACTOR_EFFECT_NEXT);
     }
     return NULL;
 }
