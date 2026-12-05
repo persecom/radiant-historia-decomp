@@ -5,6 +5,11 @@
 enum FxProjectionConstants { FX_PROJECTION_ONE = 0x1000 };
 #define FX_PROJECTION_ROUND_12 0x800
 #define FX_PROJECTION_ROUND_32 0x80000000LL
+/* Integer divider control and low signed quotient register. */
+#define FX_DIV_CONTROL (*(volatile u16 *)0x04000280)
+#define FX_DIV_NUMERATOR_32 (*(volatile s32 *)0x04000290)
+#define FX_DIV_QUOTIENT_32 (*(volatile s32 *)0x040002a0)
+enum { FX_DIV_MODE_32_32 = 0, FX_DIV_BUSY = 0x8000 };
 #define FX_DIV_NUMERATOR_ADDRESS 0x04000290
 #define FX_DIV_DENOMINATOR_ADDRESS 0x04000298
 #define FX_DIV_NUMERATOR (*(volatile u64 *)0x04000290)
