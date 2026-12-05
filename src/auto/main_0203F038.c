@@ -198,12 +198,13 @@ void func_0203f038(void) {
 }
 
 void func_0203faf4(void) {
-    UnkData_0203faf4 buf;
-    u8 i;
+    TexturedOverlayTextureRequests requests;
+    u8 textureId;
 
-    buf = data_0213f0d0;
-    for (i = 0; i < 3; i++) {
-        func_0203fb58(&buf.entries[i], i);
+    /* Load the message and system-window textures used by the overlay. */
+    requests = data_0213f0d0;
+    for (textureId = 0; textureId < TEXTURED_OVERLAY_TEXTURE_COUNT; textureId++) {
+        func_0203fb58(&requests.entries[textureId], textureId);
     }
 }
 
