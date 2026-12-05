@@ -5,9 +5,7 @@ extern u8 *func_020b4044(void);
 extern s32 func_02022068(void);
 void func_020ae004(s32, s32, s32, s32, s32, s16, s16, s32, s32);
 
-typedef struct {
-    u16 unk[7];
-} Unk14;
+typedef SolidQuadWords Unk14;
 
 extern const Unk14 data_021438c8;
 extern void func_021099f8(void *);
