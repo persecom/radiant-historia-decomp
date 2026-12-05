@@ -95,16 +95,17 @@ void func_020c0940(void *arg0) {
     }
 }
 
-s16 func_020c0954(u8 *arg0) {
-    u32 tmp;
-    s32 ret = func_020dd9b4(arg0, &tmp);
-    if (*(s32 *)(*(u8 **)(arg0 + 0x108) + 0x14) != 0) {
-        *(u32 *)(arg0 + 0x80) &= ~2;
-        *(s32 *)(arg0 + 0xf8) = 1;
-        arg0[0xa5] = 1;
+/* Return the actor animation frame, or mark its pending-resource transition and return -1. */
+s16 func_020c0954(u8 *actor) {
+    u32 pendingAnimation;
+    s32 animation = func_020dd9b4(actor, &pendingAnimation);
+    if (*(s32 *)(*(u8 **)(actor + ACTOR_RENDER_RESOURCE) + ACTOR_RENDER_PENDING_ANIMATION) != 0) {
+        *(u32 *)(actor + ACTOR_FLAGS_OFFSET) &= ~2;
+        *(s32 *)(actor + 0xf8) = 1;
+        actor[0xa5] = 1;
         return -1;
     }
-    return func_02117d80(ret);
+    return func_02117d80(animation);
 }
 
 s32 func_020c09b0(u8 *actor, s32 horizontalTolerance, s32 heightTolerance) {
