@@ -521,12 +521,13 @@ void func_020c3cd4(void **list) {
     }
 }
 
-void *func_020c3d24(void *arg0) {
-    void *p = func_0210c594(0x34, data_02155c3c);
-    *(u32 *)((u8 *)p + 0xc) = 0x1000;
-    *(u32 *)((u8 *)p + 0x10) = 0x1000;
-    func_021167f0(arg0, p);
-    return p;
+/* Allocate a cleared quad sprite with unit scale and append it to the sprite list. */
+void *func_020c3d24(void *spriteList) {
+    void *sprite = func_0210c594(UI_QUAD_SPRITE_SIZE, data_02155c3c);
+    *(u32 *)((u8 *)sprite + UI_QUAD_SPRITE_SCALE_X) = UI_QUAD_SPRITE_UNIT_SCALE;
+    *(u32 *)((u8 *)sprite + UI_QUAD_SPRITE_SCALE_Z) = UI_QUAD_SPRITE_UNIT_SCALE;
+    func_021167f0(spriteList, sprite);
+    return sprite;
 }
 
 void *func_020c3d64(u16 arg0) {
