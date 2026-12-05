@@ -467,9 +467,10 @@ void func_020de190(s32 *offsetRecord, s32 actorType) {
 extern void func_021167ac(void *, s32);
 extern const s16 gSinCosTable[];
 void *func_020de270(void) {
-    void *ptr = func_0210c594(0x10, data_02155c3c);
-    func_021167ac(ptr, 0);
-    return ptr;
+    /* Allocate an empty item reward list with a zeroed distinct-item count. */
+    void *rewards = func_0210c594(ITEM_REWARD_LIST_SIZE, data_02155c3c);
+    func_021167ac(rewards, ITEM_REWARD_LINK_OFFSET);
+    return rewards;
 }
 
 extern void func_020de404();
