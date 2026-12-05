@@ -401,20 +401,21 @@ u8 *func_02120fa4(u8 *arg0) {
     return arg0 + offs[1];
 }
 
-u8 *func_02120fe4(u8 *arg0, u32 arg1) {
-    if (arg0 != NULL) {
-        u8 *mdlSet = arg0 + *(u32 *)(arg0 + *(u16 *)(arg0 + 0xc));
-        u8 *dict = mdlSet + 8;
-        u32 *entry;
-        if (dict != NULL && arg1 < *(u8 *)(mdlSet + 9)) {
-            u16 off = *(u16 *)(mdlSet + 0xe);
-            u16 size = *(u16 *)(dict + off);
-            entry = (u32 *)(dict + off + 4 + size * arg1);
+/* Return the indexed model from a Nitro 3D model file, or NULL when absent. */
+u8 *func_02120fe4(u8 *modelFile, u32 modelIndex) {
+    if (modelFile != NULL) {
+        u8 *modelSet = modelFile + *(u32 *)(modelFile + *(u16 *)(modelFile + NITRO3D_FILE_HEADER_SIZE));
+        u8 *dictionary = modelSet + NITRO3D_MODEL_SET_DICTIONARY;
+        u32 *modelOffset;
+        if (dictionary != NULL && modelIndex < *(u8 *)(modelSet + NITRO3D_MODEL_SET_COUNT)) {
+            u16 entryOffset = *(u16 *)(modelSet + NITRO3D_MODEL_SET_ENTRY_OFFSET);
+            u16 entrySize = *(u16 *)(dictionary + entryOffset);
+            modelOffset = (u32 *)(dictionary + entryOffset + RESOURCE_DICT_ENTRY_HEADER_BYTES + entrySize * modelIndex);
         } else {
-            entry = NULL;
+            modelOffset = NULL;
         }
-        if (entry != NULL) {
-            return mdlSet + *entry;
+        if (modelOffset != NULL) {
+            return modelSet + *modelOffset;
         }
     }
     return NULL;
