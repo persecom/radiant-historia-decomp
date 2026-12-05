@@ -33,4 +33,11 @@ typedef struct BillboardList {
     u16 linkOffset;
 } BillboardList;
 
+/* Active effects are linked through offset 0x64; a stop request is deferred to their update. */
+enum BillboardEffectLookupLayout {
+    BILLBOARD_ACTIVE_EFFECTS = 0x48,
+    BILLBOARD_EFFECT_STOP_REQUEST = 0x48,
+    BILLBOARD_EFFECT_NEXT = 0x64
+};
+
 #endif
