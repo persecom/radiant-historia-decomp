@@ -205,15 +205,16 @@ void *func_0210853c(void) {
     return sprite;
 }
 
-void func_02108594(u8 *arg0) {
-    if (arg0 == NULL) {
+/* Free a sprite and its resources when the sprite owns them. */
+void func_02108594(u8 *sprite) {
+    if (sprite == NULL) {
         return;
     }
-    if (arg0[0x74] != 0) {
-        func_02108378(*(void ***)(arg0 + 0x58));
+    if (sprite[SPRITE_DRAW_OWNS_RESOURCE] != 0) {
+        func_02108378(*(void ***)(sprite + SPRITE_DRAW_RESOURCE));
     }
-    if (arg0 != NULL) {
-        func_0210c5dc(arg0);
+    if (sprite != NULL) {
+        func_0210c5dc(sprite);
     }
 }
 
