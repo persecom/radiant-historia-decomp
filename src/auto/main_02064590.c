@@ -224,13 +224,14 @@ void func_02064c80(u8 *trick) {
     }
 }
 
-void *func_02064cb8(u8 *arg0, s32 arg1) {
-    u8 *node = *(u8 **)(arg0 + 4);
-    while (node != NULL) {
-        if (node[1] == arg1) {
-            return node;
+/* Find a battle trick by its byte-sized identifier in the container's list. */
+void *func_02064cb8(u8 *trickContainer, s32 trickId) {
+    u8 *trick = *(u8 **)(trickContainer + BATTLE_TRICK_CONTAINER_LIST);
+    while (trick != NULL) {
+        if (trick[1] == trickId) {
+            return trick;
         }
-        node = *(u8 **)(node + 0x34);
+        trick = *(u8 **)(trick + ITEM_TRICK_NEXT);
     }
     return NULL;
 }
