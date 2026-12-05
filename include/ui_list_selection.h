@@ -24,7 +24,9 @@ enum UiListSelectionOffset {
     UI_LIST_PANEL_UPDATE_METHOD = 0x0c,
     UI_LIST_PANEL_STYLE_X = 5, UI_LIST_PANEL_STYLE_Y = 3,
     UI_LIST_ROW_UPDATE = 0x18,
-    UI_LIST_ROW_INDEX = 0x3a
+    UI_LIST_ROW_INDEX = 0x3a,
+    /* Confirmation pulses remain active until their byte countdown expires. */
+    UI_LIST_ROW_PULSE_ACTIVE = 0x40, UI_LIST_ROW_PULSE_COUNTDOWN = 0x44
 };
 
 /* Map panel children to style values and optionally refresh sliced geometry. */
