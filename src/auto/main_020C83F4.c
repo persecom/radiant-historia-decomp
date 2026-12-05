@@ -58,14 +58,15 @@ void func_020c8488(u8 *arg0) {
     (*(void (**)(void *))(*(u8 **)(arg0 + 0x30) + 8))(*(void **)(arg0 + 0x30));
 }
 
-void func_020c84ac(u8 *arg0) {
-    if (*(void **)(arg0 + 0x40) != NULL) {
-        func_020a98a0(*(void **)(arg0 + 0x40));
-        if (*(void **)(arg0 + 0x40) != NULL) {
-            func_0210c5dc(*(void **)(arg0 + 0x40));
-            *(void **)(arg0 + 0x40) = NULL;
+/* Unqueue and free the widget's scheduled text printer. */
+void func_020c84ac(u8 *widget) {
+    if (*(void **)(widget + TEXT_WIDGET_PRINTER) != NULL) {
+        func_020a98a0(*(void **)(widget + TEXT_WIDGET_PRINTER));
+        if (*(void **)(widget + TEXT_WIDGET_PRINTER) != NULL) {
+            func_0210c5dc(*(void **)(widget + TEXT_WIDGET_PRINTER));
+            *(void **)(widget + TEXT_WIDGET_PRINTER) = NULL;
         }
-        *(void **)(arg0 + 0x40) = NULL;
+        *(void **)(widget + TEXT_WIDGET_PRINTER) = NULL;
     }
 }
 
