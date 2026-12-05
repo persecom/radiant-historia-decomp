@@ -608,10 +608,11 @@ s32 func_021121b8(u8 *list) {
 extern s32 func_021117b0(u8 *);
 extern u16 func_02111d10(u8 *);
 extern void func_020c98f8(void *);
-s32 func_02112214(u8 *arg0) {
-    func_021117b0(arg0);
-    func_020c9b64(*(void **)(arg0 + 0x8c));
-    (*(void (**)(void *))(*(u8 **)(arg0 + 0x90) + 8))(*(void **)(arg0 + 0x90));
+/* Draw the base list, its extra children, and its styled panel widget. */
+s32 func_02112214(u8 *list) {
+    func_021117b0(list);
+    func_020c9b64(*(void **)(list + UI_LIST_PANEL_CHILDREN));
+    (*(void (**)(void *))(*(u8 **)(list + UI_LIST_PANEL_WIDGET) + UI_LIST_PANEL_DRAW_METHOD))(*(void **)(list + UI_LIST_PANEL_WIDGET));
     return 0;
 }
 
