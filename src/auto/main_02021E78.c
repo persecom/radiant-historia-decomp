@@ -171,20 +171,21 @@ void func_020223bc(u8 *arg0, void *arg1, u16 arg2) {
     func_021167f0(arg0 + 0x64, p);
 }
 
-void func_020223f8(u8 *arg0, u16 arg1) {
-    u8 *node = *(u8 **)(arg0 + 0x64);
-    u16 i = 0;
-    while (node != NULL) {
-        if (arg1 == i) {
+/* Remove and free the action target queue entry at the requested index. */
+void func_020223f8(u8 *actionContext, u16 targetIndex) {
+    u8 *targetNode = *(u8 **)(actionContext + BATTLE_ACTION_TARGET_QUEUE);
+    u16 index = 0;
+    while (targetNode != NULL) {
+        if (targetIndex == index) {
             break;
         }
-        i++;
-        node = *(u8 **)(node + 0xc);
+        index++;
+        targetNode = *(u8 **)(targetNode + BATTLE_ACTION_TARGET_QUEUE_NEXT);
     }
-    if (node != NULL) {
-        linked_list_remove(arg0 + 0x64, node);
-        if (node != NULL) {
-            func_0210c5dc(node);
+    if (targetNode != NULL) {
+        linked_list_remove(actionContext + BATTLE_ACTION_TARGET_QUEUE, targetNode);
+        if (targetNode != NULL) {
+            func_0210c5dc(targetNode);
         }
     }
 }
