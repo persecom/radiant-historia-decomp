@@ -638,16 +638,17 @@ void func_0210d5a0(void) {
     *(s32 *)(data_02162730 + 0xc) = -1;
 }
 
-void func_0210d5dc(s32 arg0) {
-    void *p = data_02162744;
+/* Replace the secondary sequence, restoring full player volume and its configured gain. */
+void func_0210d5dc(s32 sequenceId) {
+    void *handle = data_02162744;
     func_0210d5a0();
-    if (arg0 > -1) {
-        func_02116078(p, arg0);
-        func_02113ce8(p, 0x7f);
-        func_02113d10(p, data_02155c7c[1], 0);
+    if (sequenceId > AUDIO_SEQUENCE_NONE) {
+        func_02116078(handle, sequenceId);
+        func_02113ce8(handle, AUDIO_SEQUENCE_FULL_VOLUME);
+        func_02113d10(handle, data_02155c7c[AUDIO_SECONDARY_SEQUENCE_VOLUME_INDEX], 0);
     }
-    *(s32 *)(data_02162730 + 0xc) = arg0;
-    *(s32 *)(data_02162730 + 8) = -1;
+    *(s32 *)(data_02162730 + AUDIO_SECONDARY_SEQUENCE_ID) = sequenceId;
+    *(s32 *)(data_02162730 + AUDIO_SECONDARY_SEQUENCE_PENDING_ID) = AUDIO_SEQUENCE_NONE;
 }
 
 void func_0210d648(s32 arg0, s32 arg1) {
