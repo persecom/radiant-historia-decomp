@@ -422,14 +422,15 @@ s32 func_0200c198(void *arg0) {
     return 1;
 }
 
-s32 func_0200c1a8(void *arg0, void *arg1) {
-    u8 buf[0x2c];
-    s32 ret = 0;
-    if (func_0200bd18(buf, arg0, arg1) != 0 && func_0200be78(buf) != 0) {
-        func_0200bfb8(buf);
-        ret = 1;
+/* Load an overlay image and start it after its metadata and file read succeed. */
+s32 func_0200c1a8(void *processor, void *overlayId) {
+    u8 overlayInfo[FS_OVERLAY_INFO_SIZE];
+    s32 success = 0;
+    if (func_0200bd18(overlayInfo, processor, overlayId) != 0 && func_0200be78(overlayInfo) != 0) {
+        func_0200bfb8(overlayInfo);
+        success = 1;
     }
-    return ret;
+    return success;
 }
 
 s32 func_0200c1fc(void *arg0, void *arg1) {
