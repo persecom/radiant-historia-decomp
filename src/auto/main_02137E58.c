@@ -180,16 +180,17 @@ void func_021380bc(const char *format, ...) {
     }
 }
 
-void func_02138130(void *arg0) {
-    if (arg0 == NULL) {
-        ((void (*)(u32, void *))data_02176644[10])(data_02176644[11], NULL);
+/* Copy a diagnostic string into shared storage and deliver it, or forward a null message. */
+void func_02138130(void *message) {
+    if (message == NULL) {
+        ((void (*)(u32, void *))data_02176644[SVM_DIAGNOSTIC_CALLBACK])(data_02176644[SVM_DIAGNOSTIC_ARGUMENT], NULL);
         return;
     }
     {
-        u8 *buf = data_021766bc;
-        func_02132c08(buf, 0x100, arg0, 0xff);
-        if (data_02176644[10] != 0) {
-            ((void (*)(u32, void *))data_02176644[10])(data_02176644[11], buf);
+        u8 *diagnosticBuffer = data_021766bc;
+        func_02132c08(diagnosticBuffer, SVM_DIAGNOSTIC_BUFFER_SIZE, message, SVM_DIAGNOSTIC_BUFFER_SIZE - 1);
+        if (data_02176644[SVM_DIAGNOSTIC_CALLBACK] != 0) {
+            ((void (*)(u32, void *))data_02176644[SVM_DIAGNOSTIC_CALLBACK])(data_02176644[SVM_DIAGNOSTIC_ARGUMENT], diagnosticBuffer);
         }
     }
 }
