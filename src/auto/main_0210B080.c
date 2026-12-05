@@ -117,20 +117,21 @@ void func_0210b0ac(u8 *arg0) {
     func_0211cd78(arg0);
 }
 
-s32 func_0210b0c8(u8 *arg0, s32 arg1) {
-    u8 *x;
-    s32 ret;
-    ret = 0;
-    x = func_02120fe4(arg1, 0);
-    if (x != NULL) {
-        u8 *y = func_02120b8c(data_02162648, x, *(u32 *)(arg0 + 0x54));
-        *(u8 **)(arg0 + 0xfc) = y;
-        func_0211ca28(y, x, *(u32 *)(arg0 + 0x54), *(u32 *)(arg0 + 0x58));
-        func_0211cc30(arg0, *(u8 **)(arg0 + 0xfc));
-        *(u32 *)(arg0 + 0x120) = arg1;
-        ret = 1;
+/* Allocate and attach the first animation from a resource file to model slot A. */
+s32 func_0210b0c8(u8 *modelInstance, s32 resourceFile) {
+    u8 *animationResource;
+    s32 attached;
+    attached = 0;
+    animationResource = func_02120fe4(resourceFile, 0);
+    if (animationResource != NULL) {
+        u8 *animationObject = func_02120b8c(data_02162648, animationResource, *(u32 *)(modelInstance + MODEL_INSTANCE_MODEL));
+        *(u8 **)(modelInstance + MODEL_INSTANCE_ANIMATION_A) = animationObject;
+        func_0211ca28(animationObject, animationResource, *(u32 *)(modelInstance + MODEL_INSTANCE_MODEL), *(u32 *)(modelInstance + MODEL_INSTANCE_TEXTURE));
+        func_0211cc30(modelInstance, *(u8 **)(modelInstance + MODEL_INSTANCE_ANIMATION_A));
+        *(u32 *)(modelInstance + MODEL_INSTANCE_RESOURCE_120) = resourceFile;
+        attached = 1;
     }
-    return ret;
+    return attached;
 }
 
 s32 func_0210b130(u8 *arg0, s32 arg1) {
