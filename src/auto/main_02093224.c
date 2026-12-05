@@ -175,11 +175,12 @@ void func_020934ac(u8 *group) {
     }
 }
 
-void func_02093510(u8 *arg0, s32 arg1) {
-    void *node = func_020935ec(arg0, arg1);
-    if (node != NULL) {
-        linked_list_remove(arg0 + 0x20, node);
-        func_020f4f04(node);
+/* Remove the quad with the requested ID from its sprite group and destroy it. */
+void func_02093510(u8 *spriteGroup, s32 quadId) {
+    void *quad = func_020935ec(spriteGroup, quadId);
+    if (quad != NULL) {
+        linked_list_remove(spriteGroup + UI_SPRITE_GROUP_QUADS, quad);
+        func_020f4f04(quad);
     }
 }
 
