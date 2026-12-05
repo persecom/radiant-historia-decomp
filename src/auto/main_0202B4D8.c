@@ -113,22 +113,23 @@ void func_0202b694(void) {
     }
 }
 
+/* Clear queued-action flag 0x100 and bit zero of each B8 actor's script flags. */
 void func_0202b6ec(void) {
-    u8 *node = func_0203222c();
-    while (node != NULL) {
-        *(u16 *)(node + 0xe) &= 0xfeff;
-        node = *(u8 **)(node + 0x1c);
+    u8 *actionNode = func_0203222c();
+    while (actionNode != NULL) {
+        *(u16 *)(actionNode + BATTLE_QUEUE_FLAGS) &= 0xfeff;
+        actionNode = *(u8 **)(actionNode + 0x1c);
     }
     {
-        u8 *p = *(u8 **)(data_02160a6c + 0xb8);
-        if (p == NULL) {
+        u8 *actor = *(u8 **)(data_02160a6c + BATTLE_SCENE_ACTORS_B8);
+        if (actor == NULL) {
             return;
         }
         do {
-            u8 *q = *(u8 **)(p + 0x12c);
-            *(u32 *)(q + 0x10) &= ~1;
-            p = *(u8 **)(p + 0x174);
-        } while (p != NULL);
+            u8 *script = *(u8 **)(actor + BATTLE_ACTOR_SCRIPT);
+            *(u32 *)(script + 0x10) &= ~1;
+            actor = *(u8 **)(actor + BATTLE_ACTOR_NEXT_B8);
+        } while (actor != NULL);
     }
 }
 
