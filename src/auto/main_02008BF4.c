@@ -67,16 +67,17 @@ void func_02008bf4(void) {
 }
 
 void func_02008ca8(void) {
-    Fn_U32 fn;
-    u32 arg;
-    func_020059e4(0x200000);
+    /* Restore geometry FIFO interrupt state and notify the caller that DMA completed. */
+    Fn_U32 callback;
+    u32 callbackArg;
+    func_020059e4(GX_DMA_FIFO_IRQ);
     *(volatile u32 *)0x04000600 = (data_0215d17c.savedFifoIrqMode << 30) | (*(volatile u32 *)0x04000600 & ~0xc0000000);
-    func_020057e8(0x200000, data_0215d17c.savedIrqHandler);
+    func_020057e8(GX_DMA_FIFO_IRQ, data_0215d17c.savedIrqHandler);
     data_0215d17c.busy = 0;
-    fn = (Fn_U32)data_0215d17c.callback;
-    arg = data_0215d17c.callbackArg;
-    if (fn != NULL) {
-        fn(arg);
+    callback = (Fn_U32)data_0215d17c.callback;
+    callbackArg = data_0215d17c.callbackArg;
+    if (callback != NULL) {
+        callback(callbackArg);
     }
 }
 
