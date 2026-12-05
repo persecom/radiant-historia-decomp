@@ -163,17 +163,18 @@ case 9999:func_020614e0(p);break;
  }
 }
 #pragma opt_propagation on
+/* Report whether a living battle actor still has an action outside the waiting state. */
 s32 func_020624c8(void) {
-    u8 *node = *(u8 **)(data_02160a6c + 0xb8);
-    while (node != NULL) {
-        u8 *sub = *(u8 **)(node + 0x128);
-        if (node != NULL && *(u8 **)(node + 0x118) != NULL && *(s32 *)(*(u8 **)(node + 0x118) + 4) >= 1) {
-            s32 val = *(s32 *)(sub + 0x24);
-            if (val != 0 && val != 0x270e) {
+    u8 *actor = *(u8 **)(data_02160a6c + BATTLE_SCENE_ACTORS_B8);
+    while (actor != NULL) {
+        u8 *action = *(u8 **)(actor + BATTLE_DEFEAT_ACTION_CONTEXT);
+        if (actor != NULL && *(u8 **)(actor + BATTLE_DEFEAT_UNIT) != NULL && *(s32 *)(*(u8 **)(actor + BATTLE_DEFEAT_UNIT) + BATTLE_DEFEAT_UNIT_HP) >= 1) {
+            s32 actionState = *(s32 *)(action + BATTLE_ACTION_NEXT_STATE);
+            if (actionState != BATTLE_ACTION_INACTIVE && actionState != BATTLE_ACTION_WAIT_FOR_OTHERS) {
                 return 1;
             }
         }
-        node = *(u8 **)(node + 0x174);
+        actor = *(u8 **)(actor + BATTLE_ACTOR_NEXT_B8);
     }
     return 0;
 }
