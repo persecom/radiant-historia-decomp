@@ -1,6 +1,9 @@
 #ifndef ADX_HEADER_H
 #define ADX_HEADER_H
 
+/* RNA error reporting retains up to 255 message bytes in its shared buffer. */
+enum { RNA_ERROR_MESSAGE_COPY_BYTES = 0xff };
+
 /* ADXT filename playback retains a copy and passes the requested range to its reader. */
 enum AdxtFilenamePlaybackLayout {
     ADXT_FILENAME_READER = 0x94, ADXT_FILENAME_BUFFER = 0xac,
