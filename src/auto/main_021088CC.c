@@ -424,16 +424,17 @@ u32 func_021092d8(u32 filePath) {
     return (u32)csv;
 }
 
-void func_021093b0(u32 arg0) {
-    if (func_021095d0(arg0) != 0) {
+/* Free a CSV reader and its buffer unless it is one of the cached readers. */
+void func_021093b0(u32 reader) {
+    if (func_021095d0(reader) != 0) {
         return;
     }
-    if (*(u32 *)arg0 != 0) {
-        func_0210c5dc(*(u32 *)arg0);
-        *(u32 *)arg0 = 0;
+    if (*(u32 *)reader != 0) {
+        func_0210c5dc(*(u32 *)reader);
+        *(u32 *)reader = 0;
     }
-    if (arg0 != 0) {
-        func_0210c5dc(arg0);
+    if (reader != 0) {
+        func_0210c5dc(reader);
     }
 }
 
