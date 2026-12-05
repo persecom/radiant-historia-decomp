@@ -214,15 +214,16 @@ void *func_0209c888(u32 lookupMode, u32 key) {
     return NULL;
 }
 
-void *func_0209c8dc(u32 arg0) {
-    u8 *node = *(u8 **)(data_02160120 + 0x708);
-    u8 i = 0;
-    if (node != NULL) {
+/* Return the battle reward at the requested zero-based position in the display list. */
+void *func_0209c8dc(u32 position) {
+    BattleRewardResult *reward = *(BattleRewardResult **)(data_02160120 + BATTLE_RESULTS_LIST_708);
+    u8 index = 0;
+    if (reward != NULL) {
         do {
-            if (i == arg0) return node;
-            node = *(u8 **)(node + 0xc);
-            i++;
-        } while (node != NULL);
+            if (index == position) return reward;
+            reward = reward->next;
+            index++;
+        } while (reward != NULL);
     }
     return NULL;
 }
