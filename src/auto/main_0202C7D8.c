@@ -38,15 +38,16 @@ u8 *func_0202c820(u32 arg0) {
     return sub ? *(u8 **)sub : NULL;
 }
 
-u8 *func_0202c850(u32 arg0) {
-    u8 *sub = NULL;
-    if (arg0 <= 8) {
-        u8 *entry = *(u8 **)((u8 *)data_02160244 + arg0 * 4 + 8);
-        sub = *(u8 **)(entry + 0x10);
+/* Return the cell's first actor only when bit 1 of its unit field 0x64 is set. */
+u8 *func_0202c850(u32 cellIndex) {
+    u8 *occupant = NULL;
+    if (cellIndex <= BATTLE_GRID_LAST_CELL) {
+        u8 *cell = *(u8 **)((u8 *)data_02160244 + cellIndex * 4 + BATTLE_GRID_CELL_TABLE);
+        occupant = *(u8 **)(cell + BATTLE_CELL_OCCUPANT_LIST);
     }
-    if (sub != NULL && *(u8 **)sub != NULL &&
-        (*(u8 *)(*(u8 **)(*(u8 **)sub + 0x118) + 0x64) & 2)) {
-        return *(u8 **)sub;
+    if (occupant != NULL && *(u8 **)occupant != NULL &&
+        (*(u8 *)(*(u8 **)(*(u8 **)occupant + BATTLE_ACTOR_UNIT) + 0x64) & 2)) {
+        return *(u8 **)occupant;
     }
     return NULL;
 }
