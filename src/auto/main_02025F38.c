@@ -475,9 +475,10 @@ void func_02026cec(void) {
     func_021167ac(p + 0x18, 0x14);
 }
 
+/* Destroy all queued battle actions, then release their manager. */
 void func_02026d20(void) {
-    while (*(void **)((u8 *)data_0216007c[1] + 0x18) != NULL) {
-        func_02026ddc(*(void **)((u8 *)data_0216007c[1] + 0x18));
+    while (*(void **)((u8 *)data_0216007c[1] + BATTLE_QUEUED_ACTION_LIST) != NULL) {
+        func_02026ddc(*(void **)((u8 *)data_0216007c[1] + BATTLE_QUEUED_ACTION_LIST));
     }
     if (data_0216007c[1] != NULL) {
         func_0210c5dc(data_0216007c[1]);
