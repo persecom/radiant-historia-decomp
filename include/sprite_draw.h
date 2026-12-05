@@ -60,5 +60,14 @@ enum CellRendererEndLayout {
     CELL_RENDERER_END_RELEASE_SURFACE = 2,
     CELL_RENDERER_GEOMETRY_POP_REGISTER = 0x04000448
 };
+/* Loaded cell/animation files and their associated graphics and palette handles. */
+typedef struct SpriteResources {
+    void *cellFile;
+    void *cellBank;
+    void *animationFile;
+    void *animationBank;
+    void *characterImage;
+    void *palette;
+} SpriteResources;
 #endif
 
