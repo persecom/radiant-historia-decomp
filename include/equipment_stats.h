@@ -1,6 +1,11 @@
 #ifndef EQUIPMENT_STATS_H
 #define EQUIPMENT_STATS_H
 #include "common.h"
+/* Equipment slots are weapon, armor, then three accessories. */
+enum CharacterEquipmentSlot {
+    EQUIPMENT_SLOT_WEAPON = 0, EQUIPMENT_SLOT_ARMOR = 1,
+    EQUIPMENT_SLOT_ACCESSORY_FIRST = 2, EQUIPMENT_SLOT_COUNT = 5
+};
 /* Seventeen signed equipment attributes, stored in each character equipment slot. */
 typedef struct { s16 value[17]; } Stats_020806e8;
 /* Attribute order in each 0x22-byte equipment bonus record. */
