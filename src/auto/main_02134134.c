@@ -314,16 +314,17 @@ void func_02134748(void) {
     }
     data_021756d4++;
 }
+/* Release active RNA streams and shared state when the final reference is dropped. */
 void func_021347e8(void) {
-    s32 i;
-    u8 *p;
+    s32 handleIndex;
+    u8 *stream;
     if (--data_021756d4 != 0) {
         return;
     }
-    for (i = 0; i < 4; i++) {
-        p = (u8 *)data_021756d8 + i * 0xac;
-        if (*(s8 *)p == 1) {
-            func_02134b34(p);
+    for (handleIndex = 0; handleIndex < RNA_HANDLE_COUNT; handleIndex++) {
+        stream = (u8 *)data_021756d8 + handleIndex * RNA_HANDLE_SIZE;
+        if (*(s8 *)stream == 1) {
+            func_02134b34(stream);
         }
     }
     func_02135d20();
