@@ -295,15 +295,16 @@ void func_02085234(void) {
 }
 
 void func_02085240(void) {
-    s32 i = 0;
+    /* Allocate scratch state and replace the name-ID archive when its data is loaded. */
+    s32 unusedIndex = 0;
     u8 unused[4];
-    *(void **)(data_0216010c + 0x44) = func_0210c594(0x1c, data_02155c3c);
-    if (*(void **)(data_0216010c + 0x58)) {
-        if (**(void ***)(data_0216010c + 0x58)) {
-            func_020a9544(*(void **)(data_0216010c + 0x58));
+    *(void **)(data_0216010c + NAME_ID_STATE_SCRATCH) = func_0210c594(NAME_ID_SCRATCH_BYTES, data_02155c3c);
+    if (*(void **)(data_0216010c + NAME_ID_STATE_ARCHIVE)) {
+        if (**(void ***)(data_0216010c + NAME_ID_STATE_ARCHIVE)) {
+            func_020a9544(*(void **)(data_0216010c + NAME_ID_STATE_ARCHIVE));
         }
     }
-    *(void **)(data_0216010c + 0x58) = func_020a94b8(data_021485a0);
+    *(void **)(data_0216010c + NAME_ID_STATE_ARCHIVE) = func_020a94b8(data_021485a0);
 }
 
 /* Close menu page four, releasing its archive, portraits, page state and text. */
