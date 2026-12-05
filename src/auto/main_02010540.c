@@ -337,8 +337,9 @@ s32 func_02010b40(u32 dmaChannel, u32 destination, u32 sourceOffset, u32 size) {
     return valid;
 }
 
-void func_02010bf4(u8 *arg0) {
-    ((void (*)(u32, u32, u32, u32))((u32 *)data_0215f760)[3])(0, *(u32 *)(arg0 + 0x500), *(u32 *)(arg0 + 0x4fc), *(u32 *)(arg0 + 0x504));
+/* Run the pending ROM read, check card removal, and store successful completion. */
+void func_02010bf4(u8 *cardCommon) {
+    ((void (*)(u32, u32, u32, u32))((u32 *)data_0215f760)[CARD_ROM_READ_FUNCTION / 4])(0, *(u32 *)(cardCommon + CARD_READ_DESTINATION), *(u32 *)(cardCommon + CARD_READ_SOURCE), *(u32 *)(cardCommon + CARD_READ_SIZE));
     func_0201076c();
     func_02010f58();
     func_0201082c(8);
