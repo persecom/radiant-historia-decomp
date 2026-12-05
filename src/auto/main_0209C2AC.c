@@ -2,6 +2,7 @@
 #include "common.h"
 #include "battle_search_ui.h"
 #include "field_save_snapshot.h"
+#include "battle_reward_result.h"
 typedef BattleResultsRowTemplates Unk258;
 extern const Unk258 data_021420ec;
 extern int data_0216011c;
@@ -200,14 +201,15 @@ void func_0209c778(void) {
     *(u32 *)(data_02160204 + BATTLE_REWARD_PENDING_ITEMS) = 0;
 }
 
-void *func_0209c888(u32 arg0, u32 arg1) {
-    u8 *node = *(u8 **)(data_02160120 + 0x708);
-    if (node != NULL) {
+/* Find a battle reward by item ID or by its assigned display index. */
+void *func_0209c888(u32 lookupMode, u32 key) {
+    BattleRewardResult *reward = *(BattleRewardResult **)(data_02160120 + BATTLE_RESULTS_LIST_708);
+    if (reward != NULL) {
         do {
-            if (arg0 == 0 && *(u16 *)(node + 2) == arg1) return node;
-            if (arg0 == 1 && *(u16 *)(node + 0) == arg1) return node;
-            node = *(u8 **)(node + 0xc);
-        } while (node != NULL);
+            if (lookupMode == BATTLE_REWARD_BY_ITEM_ID && reward->itemId == key) return reward;
+            if (lookupMode == BATTLE_REWARD_BY_DISPLAY_INDEX && reward->displayIndex == key) return reward;
+            reward = reward->next;
+        } while (reward != NULL);
     }
     return NULL;
 }
