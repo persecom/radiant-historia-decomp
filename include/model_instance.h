@@ -59,3 +59,10 @@ enum ModelInstanceAnimationFlags {
 };
 
 #endif
+/* Model draw registry: list header followed by its scheduler task. */
+enum ModelDrawRegistryLayout {
+    MODEL_DRAW_LIST_HEADER_BYTES = 0xc,
+    MODEL_DRAW_INSTANCE_LINK = 4,
+    MODEL_DRAW_TASK_CALLBACK = 0xc,
+    MODEL_DRAW_TASK_PRIORITY = 0x10
+};
