@@ -147,4 +147,10 @@ enum AdxtOutputVolumeLayout {
 enum AdxtRequestedPanLayout {
     ADXT_PAN_DECODER = 4, ADXT_REQUESTED_PAN_0 = 0x42, ADXT_REQUESTED_PAN_1 = 0x44
 };
+/* ADX output keeps its clamped attenuation before the embedded hardware stream. */
+enum AdxOutputVolumeLayout {
+    ADX_OUTPUT_VOLUME = 0x18,
+    ADX_OUTPUT_VOLUME_MIN = -999,
+    ADX_OUTPUT_VOLUME_MAX = 0
+};
 #endif
