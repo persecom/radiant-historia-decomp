@@ -41,11 +41,12 @@ double _ddiv(double a, double b) { return a / b; }
 void func_0202119c(void) {
 }
 
+/* Invoke the null-terminated ARM9 static constructor table in order. */
 void func_020211a0(void) {
-    void (**p)(void) = ARM9_CTOR_START;
-    while (p != 0 && *p != 0) {
-        (*p)();
-        p++;
+    void (**constructor)(void) = ARM9_CTOR_START;
+    while (constructor != 0 && *constructor != 0) {
+        (*constructor)();
+        constructor++;
     }
 }
 
