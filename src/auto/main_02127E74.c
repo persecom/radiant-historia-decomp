@@ -271,9 +271,10 @@ void *func_02128338(void *player) {
 }
 
 extern void func_021283a0(u32, u32, u32);
-void func_02128374(u32 arg0, u32 arg1, u32 arg2) {
+/* Set one ADXT playback channel's output pan through the API hooks. */
+void func_02128374(u32 playback, u32 channel, u32 pan) {
     func_0212a9f4();
-    func_021283a0(arg0, arg1, arg2);
+    func_021283a0(playback, channel, pan);
     func_0212a9f8();
 }
 
