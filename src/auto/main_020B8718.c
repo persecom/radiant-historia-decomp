@@ -369,14 +369,15 @@ void func_020b90f0(void) {
     func_02111ff0(itemList);
 }
 
+/* Refresh both description text widgets for the selected list entry, or clear them. */
 void func_020b91a8(void) {
     s32 zero = 0;
-    u8 *root = data_021601ec;
-    void *obj = ui_child_list_get(*(void **)(root + 0x4c), 2);
-    u8 *p = func_02112048(obj);
-    if (p != NULL) {
-        func_020b9214(*(void **)(root + *(u16 *)(p + 4) * 4 + 0x60), *(u16 *)(p + 2), zero);
-        func_020b9274(*(void **)(root + *(u16 *)(p + 4) * 4 + 0x74), *(u16 *)(p + 2), zero);
+    u8 *screen = data_021601ec;
+    void *selectionList = ui_child_list_get(*(void **)(screen + 0x4c), 2);
+    u8 *selectedEntry = func_02112048(selectionList);
+    if (selectedEntry != NULL) {
+        func_020b9214(*(void **)(screen + *(u16 *)(selectedEntry + 4) * 4 + 0x60), *(u16 *)(selectedEntry + 2), zero);
+        func_020b9274(*(void **)(screen + *(u16 *)(selectedEntry + 4) * 4 + 0x74), *(u16 *)(selectedEntry + 2), zero);
     } else {
         func_020b9250();
         func_020b92b0();
