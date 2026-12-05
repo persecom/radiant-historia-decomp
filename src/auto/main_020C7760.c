@@ -83,14 +83,15 @@ void func_020c7818(void *arg0) {
     }
 }
 
-void func_020c7838(void *arg0) {
-    u8 *p = arg0;
-    func_020c9940(*(void **)(p + 0x4c));
-    if (*(void **)(p + 0x4c) != NULL) {
-        func_0210c5dc(*(void **)(p + 0x4c));
-        *(void **)(p + 0x4c) = NULL;
+/* Destroy and free the widget's slice-child list, then clear its pointer. */
+void func_020c7838(void *widget) {
+    u8 *widgetBytes = widget;
+    func_020c9940(*(void **)(widgetBytes + UI_WIDGET_SLICE_CHILDREN));
+    if (*(void **)(widgetBytes + UI_WIDGET_SLICE_CHILDREN) != NULL) {
+        func_0210c5dc(*(void **)(widgetBytes + UI_WIDGET_SLICE_CHILDREN));
+        *(void **)(widgetBytes + UI_WIDGET_SLICE_CHILDREN) = NULL;
     }
-    *(void **)(p + 0x4c) = NULL;
+    *(void **)(widgetBytes + UI_WIDGET_SLICE_CHILDREN) = NULL;
 }
 
 s32 func_020c786c(u8 *arg0) {
