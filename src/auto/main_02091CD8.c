@@ -449,16 +449,17 @@ s32 func_02092a70(const char *arg0, s32 arg1) {
     return arg1;
 }
 
-s32 func_02092ab0(u8 *arg0, s32 arg1) {
-    s32 val = func_02092994(arg0, 0);
-    while (val != arg1) {
-        if (func_02109444(arg0)) {
-            val = func_02092994(arg0, 0);
+/* Scan CSV rows until the first integer field matches the requested key. */
+s32 func_02092ab0(u8 *reader, s32 rowKey) {
+    s32 value = func_02092994(reader, 0);
+    while (value != rowKey) {
+        if (func_02109444(reader)) {
+            value = func_02092994(reader, 0);
         } else {
             return -1;
         }
     }
-    return val;
+    return value;
 }
 
 void func_02092b04(void) {
