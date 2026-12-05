@@ -228,17 +228,18 @@ void *func_020aa7fc(void **arg0) {
     return *arg0;
 }
 
-u8 *func_020aa818(u8 **arg0, u16 arg1) {
-    u8 *node;
-    if (arg0 == NULL) {
+/* Find a world-map marker by its selection ID in a nullable marker list. */
+u8 *func_020aa818(u8 **markerList, u16 selectionId) {
+    u8 *marker;
+    if (markerList == NULL) {
         return NULL;
     }
-    node = *arg0;
-    while (node != NULL) {
-        if (*(u16 *)node == arg1) {
-            return node;
+    marker = *markerList;
+    while (marker != NULL) {
+        if (*(u16 *)marker == selectionId) {
+            return marker;
         }
-        node = *(u8 **)(node + 0x18);
+        marker = *(u8 **)(marker + UI_MAP_MARKER_NEXT);
     }
     return NULL;
 }
