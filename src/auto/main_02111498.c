@@ -406,15 +406,16 @@ void *func_02111d3c(u8 *list) {
     return entry;
 }
 
-u8 *func_02111d7c(void *arg0, u32 arg1) {
-    u8 *node = *(u8 **)((u8 *)arg0 + 0x38);
-    if (node != NULL) {
+/* Find a list entry by its identifier, or return NULL. */
+u8 *func_02111d7c(void *list, u32 entryId) {
+    u8 *entry = *(u8 **)((u8 *)list + UI_LIST_ENTRIES);
+    if (entry != NULL) {
         do {
-            if (*(u16 *)node == arg1) {
-                return node;
+            if (*(u16 *)entry == entryId) {
+                return entry;
             }
-            node = *(u8 **)(node + 0x10);
-        } while (node != NULL);
+            entry = *(u8 **)(entry + UI_LIST_ENTRY_NEXT);
+        } while (entry != NULL);
     }
     return NULL;
 }
