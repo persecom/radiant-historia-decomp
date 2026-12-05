@@ -246,20 +246,21 @@ void func_0203c0f4(u8 *selection) {
     *(u16 *)(selection + CALLBACK_SELECTION_COUNT) = 0;
 }
 
-void func_0203c168(u8 *arg0) {
-    if (arg0 == NULL) {
+/* Free selection storage and entries, unregister its callbacks, and release the selection. */
+void func_0203c168(u8 *selection) {
+    if (selection == NULL) {
         return;
     }
-    func_0203be4c(*(void **)(arg0 + 0x30));
-    func_0203c0f4(arg0);
-    if (*(void **)(arg0 + 4) != NULL) {
-        func_0210da14(arg0 + 4);
+    func_0203be4c(*(void **)(selection + CALLBACK_SELECTION_STORAGE));
+    func_0203c0f4(selection);
+    if (*(void **)(selection + CALLBACK_SELECTION_UPDATE) != NULL) {
+        func_0210da14(selection + CALLBACK_SELECTION_UPDATE);
     }
-    if (*(void **)(arg0 + 0x18) != NULL) {
-        func_0210dba0(arg0 + 0x18);
+    if (*(void **)(selection + CALLBACK_SELECTION_DRAW) != NULL) {
+        func_0210dba0(selection + CALLBACK_SELECTION_DRAW);
     }
-    if (arg0 != NULL) {
-        func_0210c5dc(arg0);
+    if (selection != NULL) {
+        func_0210c5dc(selection);
     }
 }
 
