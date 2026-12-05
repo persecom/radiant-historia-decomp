@@ -129,10 +129,11 @@ void func_02127fe0(void) {
 }
 
 void func_02127ff4(void) {
-    s32 i;
-    for (i = 0; i < 4; i++) {
-        if (data_02173ad4[i].field_0 == 1) {
-            func_02127e74((u8 *)&data_02173ad4[i]);
+    /* Destroy every allocated player in the fixed ADXT playback pool. */
+    s32 playerIndex;
+    for (playerIndex = 0; playerIndex < ADXT_MAIN_PLAYER_COUNT; playerIndex++) {
+        if (((AdxtPlayerSlot *)&data_02173ad4[playerIndex])->inUse == 1) {
+            func_02127e74((u8 *)&data_02173ad4[playerIndex]);
         }
     }
 }
