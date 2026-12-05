@@ -138,17 +138,18 @@ s32 func_0200cc10(void *archive, void *file, void *destination, u32 *byteCount) 
     return func_0200cb40(file, FS_COMMAND_READ, 0);
 }
 
-s32 func_0200cc54(void *arg0, void *arg1, void *arg2, u32 *arg3) {
-    void *p = *(void **)((u8 *)arg1 + 0x4);
-    u32 req = *arg3;
-    u32 rem = *(u32 *)((u8 *)p + 0x8) - *(u32 *)((u8 *)p + 0xc);
-    if (req > rem) {
-        *arg3 = rem;
+/* Clamp a write to the remaining file range and dispatch it without waiting. */
+s32 func_0200cc54(void *archive, void *file, void *source, u32 *byteCount) {
+    void *state = *(void **)((u8 *)file + FS_MEMORY_FILE_STATE);
+    u32 requestedBytes = *byteCount;
+    u32 remainingBytes = *(u32 *)((u8 *)state + 0x8) - *(u32 *)((u8 *)state + 0xc);
+    if (requestedBytes > remainingBytes) {
+        *byteCount = remainingBytes;
     }
-    *(u32 *)((u8 *)arg1 + 0x34) = req;
-    *(void **)((u8 *)arg1 + 0x30) = arg2;
-    *(u32 *)((u8 *)arg1 + 0x38) = *arg3;
-    return func_0200cb40(arg1, 1, 0);
+    *(u32 *)((u8 *)file + FS_TRANSFER_REQUESTED_BYTES) = requestedBytes;
+    *(void **)((u8 *)file + FS_TRANSFER_BUFFER) = source;
+    *(u32 *)((u8 *)file + FS_TRANSFER_ACTUAL_BYTES) = *byteCount;
+    return func_0200cb40(file, FS_COMMAND_WRITE, 0);
 }
 
 s32 func_0200cc98(void *archive, u8 *directory, u32 packedIds, u32 nameOffset) {
