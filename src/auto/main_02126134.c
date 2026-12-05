@@ -728,14 +728,15 @@ void func_02126e70(void *faderData) {
 }
 
 s32 func_0212716c(s32, s32);
-s32 func_02126f08(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 a;
-    s32 b;
-    if (arg3 <= 0) {
-        return 0x316938;
+s32 func_02126f08(s32 fader, s32 startDb10, s32 targetDb10, s32 rampFrames) {
+    /* Calculate the per-frame gain change between two decibel levels. */
+    s32 targetGain;
+    s32 startGain;
+    if (rampFrames <= 0) {
+        return AUDIO_GAIN_FULL_SCALE;
     }
-    a = func_0212716c(arg0, arg2);
-    b = func_0212716c(arg0, arg1);
-    return (a - b) / arg3;
+    targetGain = func_0212716c(fader, targetDb10);
+    startGain = func_0212716c(fader, startDb10);
+    return (targetGain - startGain) / rampFrames;
 }
 
