@@ -79,12 +79,13 @@ extern void func_0200fb84(void);
 
 #pragma pop
 
-void func_02010540(u32 **arg0) {
-    func_0200ff10(arg0, 2, 1);
-    (*arg0)[3] = 0;
-    (*arg0)[4] = (u32)data_0215f660;
-    (*arg0)[5] = 1;
-    func_0200ff10(arg0, 6, 1);
+/* Query cartridge state, then read one byte into the shared transfer buffer. */
+void func_02010540(u32 **context) {
+    func_0200ff10(context, 2, 1);
+    (*context)[CARD_REQUEST_SOURCE_WORD] = 0;
+    (*context)[CARD_REQUEST_DESTINATION_WORD] = (u32)data_0215f660;
+    (*context)[CARD_REQUEST_LENGTH_WORD] = 1;
+    func_0200ff10(context, CARD_COMMAND_READ, 1);
 }
 
 void func_02010590(u32 requiredCapabilities, u32 callback, u32 callbackArg) {
