@@ -162,15 +162,16 @@ void func_020a4c98(s32 variant)
 }
 
 void func_020a4f04(void) {
+    /* Remove and free every sliding display piece, then free and clear the display state. */
     if (data_02160134.unk00 == NULL) {
         return;
     }
     if (data_02160134.unk00->unk48 != NULL) {
         while (data_02160134.unk00->unk48 != NULL) {
-            void *node = data_02160134.unk00->unk48;
-            linked_list_remove(&data_02160134.unk00->unk48, node);
-            if (node != NULL) {
-                func_0210c5dc(node);
+            void *displayPiece = data_02160134.unk00->unk48;
+            linked_list_remove(&data_02160134.unk00->unk48, displayPiece);
+            if (displayPiece != NULL) {
+                func_0210c5dc(displayPiece);
             }
         }
     }
