@@ -28,9 +28,10 @@ double func_0201dbfc(double angle, double tail, int hasTail)
     return _dsub(angle, _dsub(_dsub(angleSquared * _dsub(0.5 * tail, angleCubed * remainder), tail), -0.16666666666666632 * angleCubed));
 }
 
-double dbl_copysign(double x, double y) {
-    ((u32 *)&x)[1] = (((u32 *)&x)[1] & ~0x80000000) | (((u32 *)&y)[1] & 0x80000000);
-    return x;
+double dbl_copysign(double magnitude, double signSource) {
+    /* Copy the sign bit while preserving the magnitude's remaining bits. */
+    ((u32 *)&magnitude)[1] = (((u32 *)&magnitude)[1] & ~DBL_HIGH_WORD_SIGN_MASK) | (((u32 *)&signSource)[1] & DBL_HIGH_WORD_SIGN_MASK);
+    return magnitude;
 }
 
 double func_0201cd34(double, double);
