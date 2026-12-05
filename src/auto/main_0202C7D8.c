@@ -82,13 +82,14 @@ fail:
     return 0;
 }
 
-u8 *func_0202c920(u32 arg0) {
-    u8 *sub = NULL;
-    if (arg0 <= 0xb) {
-        u8 *entry = *(u8 **)((u8 *)data_02160244 + arg0 * 4 + 8);
-        sub = *(u8 **)(entry + 0x10);
+/* Return the first actor occupying a battle cell, including cells 9 through 11. */
+u8 *func_0202c920(u32 cellIndex) {
+    u8 *occupant = NULL;
+    if (cellIndex <= 0xb) {
+        u8 *cell = *(u8 **)((u8 *)data_02160244 + cellIndex * 4 + BATTLE_GRID_CELL_TABLE);
+        occupant = *(u8 **)(cell + BATTLE_CELL_OCCUPANT_LIST);
     }
-    return sub ? *(u8 **)sub : NULL;
+    return occupant ? *(u8 **)occupant : NULL;
 }
 
 void func_0202c950(u32 requestedCells, void *targetList, s32 actorFilter) {
