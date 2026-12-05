@@ -194,11 +194,12 @@ extern void func_02005318(u32);
 extern u8 data_0213e4a8[];
 extern u8 data_0213e4aa[];
 extern u8 data_0213e4ac[];
-void func_020042fc(void *arg0, u32 arg1, u32 arg2) {
-    if (data_02145ba4 != -1) {
-        func_02008840(data_02145ba4, arg0, 0x068a0000 + arg1, arg2, 0, 0, 1);
+/* Upload sub-engine OBJ extended palettes through LCDC bank I using DMA or a CPU copy. */
+void func_020042fc(void *source, u32 paletteOffset, u32 byteCount) {
+    if (data_02145ba4 != VRAM_UPLOAD_DMA_DISABLED) {
+        func_02008840(data_02145ba4, source, VRAM_LCDC_BANK_I_BASE + paletteOffset, byteCount, 0, 0, 1);
     } else {
-        func_02008e38(arg0, 0x068a0000 + arg1, arg2);
+        func_02008e38(source, VRAM_LCDC_BANK_I_BASE + paletteOffset, byteCount);
     }
 }
 
