@@ -50,4 +50,6 @@ enum CriNameLookupLayout {
     CRI_NAME_LOOKUP_ENTRY_BYTES = 16,
     CRI_NAME_LOOKUP_VALUE_OFFSET = 12
 };
+/* Initialization clears the complete NitroCI working state, including the current path. */
+enum { NITRO_CI_WORK_STATE_BYTES = 0x738 };
 #endif
