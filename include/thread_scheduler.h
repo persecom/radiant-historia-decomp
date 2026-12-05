@@ -52,6 +52,7 @@ typedef struct OsRecursiveMutex {
 /* Mutex acquisition records which mutex the current thread is waiting to own. */
 enum ThreadMutexLayout {
     THREAD_WAITING_MUTEX = 0x84,
+    THREAD_OWNED_MUTEX_LIST = 0x88,
     THREAD_CURRENT_POINTER_WORD = 1
 };
 #endif
