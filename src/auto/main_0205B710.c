@@ -107,11 +107,12 @@ s32 func_0205b710(u8 *actor, s32 statusId)
     return 0;
 }
 
-s32 func_0205ba98(void *arg0, s32 arg1) {
-    if (func_020dddfc(arg0, (u8 *)arg0 + 0x24, arg1 << 12) != 0) {
+s32 func_0205ba98(void *motion, s32 arrivalRange) {
+    /* Advance by velocity until the destination lies within the arrival square. */
+    if (func_020dddfc(motion, (u8 *)motion + ACTOR_DESTINATION, arrivalRange << 12) != 0) {
         return 1;
     }
-    func_020020f8(arg0, (u8 *)arg0 + 0x30, arg0);
+    func_020020f8(motion, (u8 *)motion + ACTOR_VELOCITY_X, motion);
     return 0;
 }
 
