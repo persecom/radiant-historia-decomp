@@ -174,6 +174,7 @@ typedef struct BattleTrickEffectEntry {
 
 /* Shared Nitro animation object fields used when blending mapped results. */
 enum NitroAnimationObjectLayout {
+    NITRO_ANIM_RESOURCE = 8,
     NITRO_ANIM_EVALUATE = 0xc, NITRO_ANIM_NEXT = 0x10,
     NITRO_ANIM_MAP_COUNT = 0x19, NITRO_ANIM_MAP = 0x1a,
     NITRO_ANIM_MAP_FLAGS = 0x300, NITRO_ANIM_MAP_ENABLED = 0x100,
