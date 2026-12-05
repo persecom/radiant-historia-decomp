@@ -394,19 +394,20 @@ void func_02012d90(u32 *arg0, u8 arg1, s32 arg2) {
     arg0[1] += arg2;
 }
 
-void func_02012de4(u32 *arg0, char *arg1, s32 arg2) {
-    u32 i, n;
-    if (arg2 <= 0) {
+/* Copy within capacity while advancing the formatter cursor by the full requested length. */
+void func_02012de4(u32 *output, char *text, s32 length) {
+    u32 index, copyLength;
+    if (length <= 0) {
         return;
     }
-    n = arg0[0];
-    if (n > (u32)arg2) {
-        n = (u32)arg2;
+    copyLength = output[0];
+    if (copyLength > (u32)length) {
+        copyLength = (u32)length;
     }
-    for (i = 0; i < n; i++) {
-        ((u8 *)arg0[1])[i] = arg1[i];
+    for (index = 0; index < copyLength; index++) {
+        ((u8 *)output[1])[index] = text[index];
     }
-    arg0[0] -= n;
-    arg0[1] += arg2;
+    output[0] -= copyLength;
+    output[1] += length;
 }
 
