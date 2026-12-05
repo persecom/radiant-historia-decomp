@@ -388,12 +388,13 @@ void func_021385d4(void) {
     ((volatile u32 *)data_02176644)[SVM_INITIALIZATION_REFERENCES] = ((volatile u32 *)data_02176644)[SVM_INITIALIZATION_REFERENCES] + 1;
 }
 
+/* Release an SVM initialization reference and reset service state after the last user exits. */
 u32 func_02138618(void) {
-    u32 val;
+    u32 remainingReferences;
     *(volatile u32 *)data_02176644 = *(volatile u32 *)data_02176644 - 1;
-    val = *(volatile u32 *)data_02176644;
-    if (val != 0) {
-        return val;
+    remainingReferences = *(volatile u32 *)data_02176644;
+    if (remainingReferences != 0) {
+        return remainingReferences;
     }
     func_02138520();
     data_0217666c[0] = 0;
