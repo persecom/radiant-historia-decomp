@@ -5108,6 +5108,7 @@ enum {
 /* Expanded time-map destination nodes retain enable and discovery flags. */
 enum TimeMapDestinationLayout {
     TIME_MAP_NODE_NEXT = 0xa4, TIME_MAP_NODE_ENABLED = 0xa8,
+    TIME_MAP_NODE_DISCOVERED = 0xac,
     TIME_MAP_NODE_FLAGS = 0xb0, TIME_MAP_NODE_FIRST_ID = 1,
     TIME_MAP_NODE_LAST_ID = 20
 };
