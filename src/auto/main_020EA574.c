@@ -59,23 +59,24 @@ extern s32 func_020ebddc(void *, s32);
 extern void actor_set_anim_state(void *, s32, s32);
 extern u8 *data_02160a6c;
 
-BOOL func_020ea574(u8 *arg0, s32 arg1, s32 arg2)
+BOOL func_020ea574(u8 *sprite, s32 sequenceIndex, s32 resetAnimation)
 {
-    u8 *obj = *(u8 **)arg0;
-    u8 *table = *(u8 **)(obj + 0x58);
-    BOOL invalid;
+    /* Select an animation sequence only when it exists and contains frames. */
+    u8 *animation = *(u8 **)sprite;
+    u8 *resources = *(u8 **)(animation + 0x58);
+    BOOL emptySequence;
 
-    if (**(u16 **)(table + 0xc) <= (u32)arg1) {
+    if (**(u16 **)(resources + 0xc) <= (u32)sequenceIndex) {
         return FALSE;
     }
 
-    invalid = (func_021086d4(obj, arg1) == 0);
+    emptySequence = (func_021086d4(animation, sequenceIndex) == 0);
 
-    if (invalid != FALSE) {
+    if (emptySequence != FALSE) {
         return FALSE;
     }
 
-    func_02108680(*(u8 **)arg0, arg1, arg2);
+    func_02108680(*(u8 **)sprite, sequenceIndex, resetAnimation);
 
     return TRUE;
 }
