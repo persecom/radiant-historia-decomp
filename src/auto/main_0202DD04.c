@@ -419,12 +419,13 @@ s32 func_0202e63c(u8 *actor, u32 targetCell) {
     return 0;
 }
 
-s32 func_0202e84c(u8 *arg0) {
-    u8 *p = *(u8 **)(*(u8 **)(arg0 + 0x128) + 0x54);
-    if (arg0 == NULL) {
+/* Return the cells covered by the actor's current battle-grid footprint. */
+s32 func_0202e84c(u8 *actor) {
+    u8 *footprint = *(u8 **)(*(u8 **)(actor + BATTLE_FOOTPRINT_ACTOR_STATE) + BATTLE_FOOTPRINT_STATE);
+    if (actor == NULL) {
         return 0;
     }
-    return func_0202e98c(*(s8 *)(p + 1), *(s8 *)(p + 0));
+    return func_0202e98c(*(s8 *)(footprint + 1), *(s8 *)(footprint + 0));
 }
 
 /* Release a cell trap's owned resources, clear it, and refresh the affected units' trap effects. */
