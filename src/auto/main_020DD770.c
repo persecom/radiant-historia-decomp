@@ -533,15 +533,16 @@ void func_020de394(void *list, u16 nodeIndex) {
     }
 }
 
-u16 func_020de3d8(u8 *arg0) {
+/* Count nodes in a list whose links begin at offset zero. */
+u16 func_020de3d8(u8 *list) {
     u16 count = 0;
-    u8 *node = *(u8 **)arg0;
+    u8 *node = *(u8 **)list;
     if (node == NULL) {
         return 0;
     }
     do {
         count++;
-        node = *(u8 **)(node + 4);
+        node = *(u8 **)(node + INTRUSIVE_LINK_NEXT);
     } while (node != NULL);
     return count;
 }
