@@ -136,17 +136,18 @@ u8 *func_02129cac(u32 outputConfig38, u32 outputBuffer, u32 outputCapacity, u32 
     return decoder;
 }
 
-void func_02129d80(u8 *arg0) {
-    if (arg0 == NULL) {
+void func_02129d80(u8 *decoder) {
+    /* Release the ADX decoder's job state and clear its pool slot. */
+    if (decoder == NULL) {
         return;
     }
     {
-        void *p = *(void **)(arg0 + 8);
-        *(void **)(arg0 + 8) = NULL;
-        func_02129798(p);
+        void *jobState = *(void **)(decoder + 8);
+        *(void **)(decoder + 8) = NULL;
+        func_02129798(jobState);
     }
-    func_02013878(arg0, 0, 0xf4);
-    *(u16 *)(arg0 + 0) = 0;
+    func_02013878(decoder, 0, ADXB_DECODER_SIZE);
+    *(u16 *)(decoder + 0) = 0;
 }
 
 void func_02129724(void *,void *,void *);
