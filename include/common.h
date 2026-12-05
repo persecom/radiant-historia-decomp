@@ -2490,6 +2490,13 @@ enum BattleDeferredEffectLayout {
 };
 
 /* Menu state 12 waits three update ticks before entering the requested state. */
+/* Battle trick container embeds an intrusive list whose links are in each trick record. */
+enum BattleTrickContainerLayout {
+    BATTLE_TRICK_CONTAINER_BYTES = 0x10,
+    BATTLE_TRICK_CONTAINER_LIST = 4,
+    BATTLE_TRICK_NODE_LINK_OFFSET = 0x30
+};
+
 enum MenuDelayedTransitionLayout {
     MENU_DELAYED_TRANSITION_STATE = 12,
     MENU_DELAYED_NEXT_STATE = 0x1a6,
