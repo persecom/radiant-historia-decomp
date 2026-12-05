@@ -93,14 +93,15 @@ u32 func_ov000_0217816c(Rc4FeedbackState *state) {
     return state->permutation[(valueI + valueJ) & 0xff];
 }
 
-s32 func_ov000_021781c4(u32 *p) {
-    u32 v = 0x03020100;
-    u32 *end = (u32 *)((u8 *)p + 0x100);
-    u32 mask = 0xffffffff;
+/* Build a lookup table mapping each byte to its bitwise complement. */
+s32 func_ov000_021781c4(u32 *tableWords) {
+    u32 consecutiveBytes = 0x03020100;
+    u32 *end = (u32 *)((u8 *)tableWords + CIPHER_BYTE_TABLE_SIZE);
+    u32 complementMask = 0xffffffff;
     do {
-        *p++ = v ^ mask;
-        v += 0x04040404;
-    } while (p < end);
+        *tableWords++ = consecutiveBytes ^ complementMask;
+        consecutiveBytes += 0x04040404;
+    } while (tableWords < end);
     return 0;
 }
 
