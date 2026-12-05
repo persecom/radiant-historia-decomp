@@ -467,11 +467,12 @@ s32 func_02094700(void) {
     return 1;
 }
 
+/* Free and clear the battle UI background scroll coordinates. */
 void func_02094774(void) {
-    u8 *p = data_02160110;
-    if (*(u8 **)(p + 0x14) != NULL) {
-        func_0210c5dc(*(u8 **)(p + 0x14));
-        *(u8 **)(p + 0x14) = NULL;
+    u8 *battleUi = data_02160110;
+    if (*(u8 **)(battleUi + BATTLE_UI_BG_SCROLL) != NULL) {
+        func_0210c5dc(*(u8 **)(battleUi + BATTLE_UI_BG_SCROLL));
+        *(u8 **)(battleUi + BATTLE_UI_BG_SCROLL) = NULL;
     }
 }
 
