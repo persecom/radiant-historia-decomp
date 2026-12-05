@@ -429,14 +429,14 @@ void **func_02125dc4(void *handle) {
     void **playerSlot = NULL;
     if (handle == NULL) {
         s32 slotIndex;
-        for (slotIndex = 0; slotIndex < 4; slotIndex++) {
-            if (*(u32 *)(data_02173198 + slotIndex * 0x68 + 4) == 0) {
-                playerSlot = (void **)(data_0217319c + slotIndex * 0x68);
+        for (slotIndex = 0; slotIndex < CRISS_PLAYER_SLOT_COUNT; slotIndex++) {
+            if (*(u32 *)(data_02173198 + slotIndex * CRISS_PLAYER_SLOT_BYTES + CRISS_PLAYER_SLOT_DECODER) == 0) {
+                playerSlot = (void **)(data_0217319c + slotIndex * CRISS_PLAYER_SLOT_BYTES);
                 break;
             }
         }
     } else {
-        playerSlot = *(void ***)((u8 *)handle + 4);
+        playerSlot = *(void ***)((u8 *)handle + CRISS_PLAYER_HANDLE_SLOT);
     }
     return playerSlot;
 }
