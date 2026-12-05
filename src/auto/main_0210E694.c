@@ -137,18 +137,19 @@ void func_0210e7d0(void) {
     *(volatile u32 *)0x04001000 &= ~0x10000;
 }
 
-void *func_0210e7f0(s32 arg0, s32 arg1) {
-    s32 local;
-    void *p;
+/* Load a pixel file into texture VRAM and release its temporary resource. */
+void *func_0210e7f0(s32 fileName, s32 allocationAddress) {
+    s32 byteCount;
+    void *pixels;
     void *result;
 
-    p = func_02109b14(arg0, &local);
-    if (p == NULL) {
+    pixels = func_02109b14(fileName, &byteCount);
+    if (pixels == NULL) {
         return NULL;
     }
-    result = func_0210e8b4(p, local, arg0, arg1);
-    if (p != NULL) {
-        func_0210c5dc(p);
+    result = func_0210e8b4(pixels, byteCount, fileName, allocationAddress);
+    if (pixels != NULL) {
+        func_0210c5dc(pixels);
     }
     return result;
 }
