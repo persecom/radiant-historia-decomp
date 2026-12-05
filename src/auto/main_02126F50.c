@@ -346,9 +346,10 @@ void func_0212761c(s16 *src, s32 srcLen, s16 *dst, s32 dstLen) {
 
 extern void func_02127828(void *, void *, s32, s32);
 extern void func_021278c0(void *, void *);
-void func_021277f4(void *arg0, void *arg1, s32 arg2, s32 arg3) {
+/* Start file-range playback between the audio library's entry and exit hooks. */
+void func_021277f4(void *player, void *filename, s32 rangeStart, s32 rangeLength) {
     func_0212a9f4();
-    func_02127828(arg0, arg1, arg2, arg3);
+    func_02127828(player, filename, rangeStart, rangeLength);
     func_0212a9f8();
 }
 
