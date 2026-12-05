@@ -626,19 +626,20 @@ void func_0212c5cc(void) {
     if (streamService[4] != 0) return;
     __clear(data_02173e08, 720);
 }
-void func_0212c624(void *arg0) {
-    u8 *p = (u8 *)arg0;
-    *(u32 *)(p + 0xa0) = 0;
-    *(u32 *)(p + 0x2c) = 0;
-    *(u32 *)(p + 0x30) = 0;
-    *(u32 *)(p + 0x34) = 0;
-    *(s32 *)(p + 0x38) = 0x7fffffff;
-    *(s32 *)(p + 0x3c) = -1;
-    *(u32 *)(p + 0x40) = 0;
-    *(u32 *)(p + 0x44) = 0;
-    *(u8 *)(p + 0x3) = 0;
-    *(u32 *)(p + 0xa8) = 0;
-    *(u32 *)(p + 0xac) = 0;
+void func_0212c624(void *streamPointer) {
+    /* Reset stream counters, sample limits, and pending output state for playback. */
+    u8 *stream = (u8 *)streamPointer;
+    *(u32 *)(stream + 0xa0) = 0;
+    *(u32 *)(stream + ADX_STREAM_BUFFERED_SAMPLES) = 0;
+    *(u32 *)(stream + ADX_STREAM_INPUT_BYTES) = 0;
+    *(u32 *)(stream + ADX_STREAM_DECODED_SAMPLES) = 0;
+    *(s32 *)(stream + ADX_STREAM_MAX_OUTPUT_SAMPLES) = 0x7fffffff;
+    *(s32 *)(stream + ADX_STREAM_SAMPLE_LIMIT) = -1;
+    *(u32 *)(stream + ADX_STREAM_TOTAL_SAMPLES) = 0;
+    *(u32 *)(stream + ADX_STREAM_TOTAL_INPUT_BYTES) = 0;
+    *(u8 *)(stream + 0x3) = 0;
+    *(u32 *)(stream + 0xa8) = 0;
+    *(u32 *)(stream + 0xac) = 0;
 }
 
 /* Allocate a streaming decoder and bind its input and output buffers. */
