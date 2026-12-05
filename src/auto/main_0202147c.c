@@ -284,13 +284,14 @@ extern u32 func_02107294(void);
 extern void func_02107334(u32, u32, u32);
 extern void func_020106a0(void);
 extern u32 func_0200f984(void);
-void func_02021bd0(s32 arg0) {
+/* Clear sixteen bytes at the backup offset and wait for the verified write to finish. */
+void func_02021bd0(s32 backupOffset) {
     if (func_02021344(1) == 0) {
         return;
     }
     {
-        u32 buf[4] = {0};
-        func_021072d0(arg0, (u32)buf, 0x10);
+        u32 zeroData[4] = {0};
+        func_021072d0(backupOffset, (u32)zeroData, 0x10);
     }
     while (func_02107294() != 0) {
     }
