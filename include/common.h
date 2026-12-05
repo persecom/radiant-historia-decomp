@@ -4310,7 +4310,9 @@ enum FieldActorSwitchLayout {
     FIELD_ACTOR_SWITCH_NEXT = 0x1c
 };
 enum FieldTriggerLayout {
-    FIELD_TRIGGER_ID = 0x10,
+    /* Field manager's rectangular hazard-trigger list. */
+FIELD_MANAGER_TRIGGERS = 0xb8,
+FIELD_TRIGGER_ID = 0x10,
     FIELD_TRIGGER_TYPE = 0x12,
     FIELD_TRIGGER_INITIAL_DELAY = 0x14,
     FIELD_TRIGGER_INTERVAL = 0x16,
