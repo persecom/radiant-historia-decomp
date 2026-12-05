@@ -3,6 +3,7 @@
 #include "number_sprite.h"
 #include "battle_popup.h"
 #include "event_model_draw.h"
+#include "field_camera_effect.h"
 extern const Unk_020bfb44 data_02143de0;
 extern void func_020c0018(s16, s16, s32, s32, u8, s16);
 extern const Unk_020bfb44 data_02143e08;
@@ -55,12 +56,13 @@ void func_020bf330(void *arg0) {
     func_02008f74(arg0, 0, 0x2c);
 }
 
-void func_020bf344(u8 *arg0, void *arg1, void *arg2, s32 arg3) {
-    *(f32 *)arg0 = (f32)arg3;
-    *(f32 *)(arg0 + 4) = 0.0f;
-    func_02009008(arg1, arg0 + 8, 0xc);
-    func_02009008(arg2, arg0 + 0x14, 0xc);
-    func_02009008(arg0 + 8, arg0 + 0x20, 0xc);
+/* Initialize a linear camera track and place its current result at the start. */
+void func_020bf344(u8 *motion, void *start, void *end, s32 durationFrames) {
+    *(f32 *)motion = (f32)durationFrames;
+    *(f32 *)(motion + FIELD_CAMERA_LINEAR_FRACTION) = 0.0f;
+    func_02009008(start, motion + FIELD_CAMERA_LINEAR_START, FIELD_CAMERA_LINEAR_VECTOR_BYTES);
+    func_02009008(end, motion + FIELD_CAMERA_LINEAR_END, FIELD_CAMERA_LINEAR_VECTOR_BYTES);
+    func_02009008(motion + FIELD_CAMERA_LINEAR_START, motion + FIELD_CAMERA_LINEAR_RESULT_X, FIELD_CAMERA_LINEAR_VECTOR_BYTES);
 }
 
 s32 func_020bf3a0(u8 *arg0, f32 arg1) {
