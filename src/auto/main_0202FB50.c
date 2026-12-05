@@ -434,10 +434,11 @@ s32 func_02030808(u32 cellIndex) {
     return 0;
 }
 
-s32 func_02030844(u32 arg0) {
-    if (arg0 <= 8) {
-        u8 *p = *(u8 **)(data_02160244 + arg0 * 4 + 8);
-        if (p[0x1c] & 1) {
+s32 func_02030844(u32 cellIndex) {
+    /* Test whether a player-grid cell contains any active trap. */
+    if (cellIndex <= CELL_TRAP_PLAYER_GRID_CELLS - 1) {
+        u8 *cell = *(u8 **)(data_02160244 + cellIndex * 4 + CELL_TRAP_GRID_CELLS);
+        if (cell[CELL_TRAP_FLAGS] & CELL_TRAP_ACTIVE) {
             return 1;
         }
     }
