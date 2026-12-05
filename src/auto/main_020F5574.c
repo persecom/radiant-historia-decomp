@@ -104,8 +104,9 @@ void *func_020f5724(void) {
     return data_02160c9c;
 }
 
-s32 func_020f5730(s32 arg0) {
-    return (data_02160200[(u32)arg0 >> 5] & (1 << (arg0 % 32))) != 0;
+/* Test a bit in the field runtime flag array. */
+s32 func_020f5730(s32 flagIndex) {
+    return (data_02160200[(u32)flagIndex >> 5] & (1 << (flagIndex % 32))) != 0;
 }
 
 /* Allocate field sound state, initialize its handle, and clear its control byte. */
