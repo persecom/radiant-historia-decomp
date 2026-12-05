@@ -144,9 +144,10 @@ void func_0211b1f8(s32 background, u32 screenSize, u32 wraparound, u32 screenBas
     *control = (*control & EXT_BG_PRESERVE_MASK) | (u16)bits;
 }
 
-void func_0211b274(s32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5) {
-    u8 *p = func_0211adb4(data_02144e98, arg2, arg3, arg3);
-    func_0211b0e8(arg0, *(u16 *)(p + 4), arg1, arg4, arg5);
+void func_0211b274(s32 background, u32 colorMode, u32 width, u32 height, u32 screenBase, u32 characterBase) {
+    /* Select a text background size for the requested dimensions and configure its VRAM bases. */
+    u8 *sizeRecord = func_0211adb4(data_02144e98, width, height, height);
+    func_0211b0e8(background, *(u16 *)(sizeRecord + BG_SIZE_LOOKUP_CODE), colorMode, screenBase, characterBase);
 }
 
 void func_0211b2b4(s32 background, u32 width, u32 height, u32 screenBase, u32 characterBase) {
