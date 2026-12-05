@@ -142,14 +142,15 @@ void func_02107a94(void) {
     func_021254a8();
 }
 
-void func_02107aa0(s32 *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 arg4, s32 arg5) {
-    if (arg4 != 0) {
-        (*arg0)--;
-        (*arg2)--;
+void func_02107aa0(s32 *uStart, s32 *vStart, s32 *uEnd, s32 *vEnd, s32 flipX, s32 flipY) {
+    /* Offset flipped texture coordinates by one texel along each flipped axis. */
+    if (flipX != 0) {
+        (*uStart)--;
+        (*uEnd)--;
     }
-    if (arg5 != 0) {
-        (*arg1)--;
-        (*arg3)--;
+    if (flipY != 0) {
+        (*vStart)--;
+        (*vEnd)--;
     }
 }
 
