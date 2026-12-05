@@ -18,5 +18,9 @@ typedef struct ActorRegistryNode {
     struct ActorRegistryNode *previous;
     struct ActorRegistryNode *next;
 } ActorRegistryNode;
-enum { ACTOR_REGISTRY_NODE_BYTES = 0xc };
+enum {
+    ACTOR_REGISTRY_NODE_BYTES = 0xc,
+    ACTOR_REGISTRY_HEADER_BYTES = 0xc,
+    ACTOR_REGISTRY_LINK_OFFSET = 4
+};
 #endif
