@@ -4234,6 +4234,13 @@ enum MenuFrameLayout {
     MENU_FRAME_VARIANT = 0x3440
 };
 
+/* ACSSBADX wrapper: dispatch table, decoder instance and source handle. */
+enum AcssbadxLayout {
+    ACSSBADX_WORK_BYTES = 12,
+    ACSSBADX_DECODER = 4,
+    ACSSBADX_SOURCE = 8
+};
+
 enum AudioStreamPlayerLayout {
     AUDIO_PLAYER_STATE = 1,
     AUDIO_PLAYER_MODE = 2,
