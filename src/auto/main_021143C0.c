@@ -268,11 +268,12 @@ void func_02114818(void *streamState) {
     func_0211488c(stream);
 }
 
-void func_0211488c(void *arg0p) {
-    u8 *arg0 = (u8 *)arg0p;
-    func_02113a60(*(s32 *)(arg0 + 0x48));
-    linked_list_remove((u32)data_0216c8a8, arg0);
-    *(u32 *)(arg0 + 0x2c) &= ~1u;
+/* Release the stream alarm, unlink the stream, and clear its setup flag. */
+void func_0211488c(void *streamState) {
+    u8 *stream = (u8 *)streamState;
+    func_02113a60(*(s32 *)(stream + SOUND_STREAM_ALARM));
+    linked_list_remove((u32)data_0216c8a8, stream);
+    *(u32 *)(stream + SOUND_STREAM_FLAGS) &= ~1u;
 }
 
 void func_021148bc(u8 *arg0) {
