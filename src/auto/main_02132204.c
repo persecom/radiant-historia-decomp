@@ -460,12 +460,13 @@ void func_02132afc(u8 *arg0, s32 arg1) {
     }
 }
 
-void func_02132b10(void **arg0, void **arg1) {
-    if (arg0 != NULL) {
-        *arg0 = (void *)data_0215b1d0[0];
+void func_02132b10(void **windowAddress, void **windowBytes) {
+    /* Return the saved synthesis window address and byte size to optional outputs. */
+    if (windowAddress != NULL) {
+        *windowAddress = (void *)data_0215b1d0[AUDIO_WINDOW_CONFIG_ADDRESS];
     }
-    if (arg1 != NULL) {
-        *arg1 = (void *)data_0215b1d0[1];
+    if (windowBytes != NULL) {
+        *windowBytes = (void *)data_0215b1d0[AUDIO_WINDOW_CONFIG_BYTES];
     }
 }
 
