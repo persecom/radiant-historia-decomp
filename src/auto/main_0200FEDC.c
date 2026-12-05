@@ -1,5 +1,6 @@
 /* 36 functions from 0x0200F244 to 0x020101F8 (main), found by ds-decomp. */
 #include "common.h"
+#include "card_transfer.h"
 extern u8 data_0215f660[256];
 extern void func_02000b64(void *);
 extern u32 func_0201068c(void);
@@ -65,14 +66,15 @@ typedef struct {
 extern u8 data_0215f120[];
 #pragma push
 #pragma opt_dead_code off
-void func_0200fedc(u32 arg0, u32 arg1, u32 arg2) {
-    if (arg0 != 0xb || arg2 == 0) {
+/* Clear the pending card request and wake its worker on a PXI error notification. */
+void func_0200fedc(u32 fifoTag, u32 requestFlags, u32 error) {
+    if (fifoTag != CARD_PXI_TAG || error == 0) {
         return;
     }
-    arg1 = *(volatile u32 *)(data_0215f120 + 4);
-    arg1 &= ~0x20u;
-    *(volatile u32 *)(data_0215f120 + 4) = arg1;
-    func_020065c8((void *)*(volatile u32 *)(data_0215f120 + 0x51c));
+    requestFlags = *(volatile u32 *)(data_0215f120 + CARD_TRANSFER_FLAGS_OFFSET);
+    requestFlags &= ~0x20u;
+    *(volatile u32 *)(data_0215f120 + CARD_TRANSFER_FLAGS_OFFSET) = requestFlags;
+    func_020065c8((void *)*(volatile u32 *)(data_0215f120 + CARD_TRANSFER_WORKER_THREAD_OFFSET));
 }
 #pragma pop
 extern u32 data_0215ce00[];
