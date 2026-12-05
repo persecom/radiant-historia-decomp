@@ -513,12 +513,13 @@ void func_02126b5c(void) {
 }
 
 extern s32 func_02126b94(void *, void *);
-s32 func_02126b68(void *arg0, void *arg1) {
-    s32 ret;
+/* Query a sound player's decoder between the middleware's entry and exit hooks. */
+s32 func_02126b68(void *soundObject, void *playerIndex) {
+    s32 decoder;
     func_02126c18();
-    ret = func_02126b94(arg0, arg1);
+    decoder = func_02126b94(soundObject, playerIndex);
     func_02126c1c();
-    return ret;
+    return decoder;
 }
 
 extern s32 func_02138f34(void *, void *);
