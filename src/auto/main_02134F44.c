@@ -159,10 +159,11 @@ void func_021354ac(u8 *playback) {
 }
 
 void func_0213551c(void) {
-    s32 i;
-    for (i = 0; i < 4; i++) {
-        if (data_021756d8[i].field_0 == 1) {
-            func_021354ac((u8 *)&data_021756d8[i]);
+    /* Service each allocated RNA playback slot. */
+    s32 slotIndex;
+    for (slotIndex = 0; slotIndex < RNA_PLAYBACK_SLOT_COUNT; slotIndex++) {
+        if (data_021756d8[slotIndex].inUse == 1) {
+            func_021354ac((u8 *)&data_021756d8[slotIndex]);
         }
     }
 }
