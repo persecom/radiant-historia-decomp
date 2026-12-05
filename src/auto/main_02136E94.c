@@ -118,9 +118,10 @@ void func_02136f8c(u32 bufferAddress, u32 mode, u32 chunkAddress) {
 }
 
 extern void func_02137044(u32, u32, u32);
-void func_02137018(u32 arg0, u32 arg1, u32 arg2) {
+/* Return a reserved chunk to the memory stream through its locking hooks. */
+void func_02137018(u32 bufferAddress, u32 mode, u32 chunkAddress) {
     func_021369a8();
-    func_02137044(arg0, arg1, arg2);
+    func_02137044(bufferAddress, mode, chunkAddress);
     func_021369b4();
 }
 
