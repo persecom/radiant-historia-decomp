@@ -75,15 +75,16 @@ void func_02007c2c(void) {
     if (alarm) func_020079a4(alarm);
 }
 
+/* Initialize the scanline alarm queue once and disable its VCount interrupt. */
 void func_02007d18(void) {
     if (*(u16 *)data_0215d144 != 0) {
         return;
     }
     *(u16 *)data_0215d144 = 1;
-    *(u32 *)(data_0215d144 + 0xc) = 0;
-    *(u32 *)(data_0215d144 + 0x10) = 0;
-    func_020059e4(4);
-    *(u32 *)(data_0215d144 + 8) = 0;
+    *(u32 *)(data_0215d144 + VALARM_QUEUE_HEAD) = 0;
+    *(u32 *)(data_0215d144 + VALARM_QUEUE_TAIL) = 0;
+    func_020059e4(VALARM_IRQ_MASK);
+    *(u32 *)(data_0215d144 + VALARM_QUEUE_FRAME) = 0;
     *(u32 *)(data_0215d144 + 4) = 0;
 }
 
