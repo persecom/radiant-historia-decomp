@@ -370,17 +370,18 @@ void func_02135a80(u8 *arg0)
     }
 }
 
-void func_02135abc(u8 *arg0, s16 *arg1, s32 arg2) {
-    s32 i;
-    s32 idx = *(u16 *)(arg0 + 0xa8) + *(u16 *)(arg0 + 0x98);
-    if (idx >= *(s32 *)(arg0 + 0xa4)) {
-        idx -= *(s32 *)(arg0 + 0xa4);
+void func_02135abc(u8 *stream, s16 *samples, s32 sampleCount) {
+    /* Queue samples ahead of the stereo filter's read position in its delay ring. */
+    s32 sampleIndex;
+    s32 writePosition = *(u16 *)(stream + RNA_FILTER_READ_POSITION) + *(u16 *)(stream + RNA_FILTER_LENGTH);
+    if (writePosition >= *(s32 *)(stream + RNA_FILTER_CAPACITY)) {
+        writePosition -= *(s32 *)(stream + RNA_FILTER_CAPACITY);
     }
-    for (i = 0; i < arg2; i++) {
-        (*(s16 **)(arg0 + 0x9c))[idx] = arg1[i];
-        idx++;
-        if (idx == *(s32 *)(arg0 + 0xa4)) {
-            idx = 0;
+    for (sampleIndex = 0; sampleIndex < sampleCount; sampleIndex++) {
+        (*(s16 **)(stream + RNA_FILTER_BUFFER))[writePosition] = samples[sampleIndex];
+        writePosition++;
+        if (writePosition == *(s32 *)(stream + RNA_FILTER_CAPACITY)) {
+            writePosition = 0;
         }
     }
 }
