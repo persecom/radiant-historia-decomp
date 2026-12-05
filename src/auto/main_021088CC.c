@@ -312,15 +312,16 @@ void func_02108f58(u32 channel) {
     }
 }
 
+/* Timestamp and service ADX streaming when either music player requests it. */
 static void func_02108ffc(void) {
-    AdxMusicPlayers *p = data_021624f8;
-    if (p == NULL) {
+    AdxMusicPlayers *players = data_021624f8;
+    if (players == NULL) {
         return;
     }
-    if (!(p->flags[0] & 1) && !(p->flags[1] & 1)) {
+    if (!(players->flags[0] & ADX_MUSIC_SERVICE_REQUESTED) && !(players->flags[1] & ADX_MUSIC_SERVICE_REQUESTED)) {
         return;
     }
-    *(u64 *)((u8 *)&data_021624f8 + 4) = func_02007904();
+    *(u64 *)((u8 *)&data_021624f8 + ADX_MUSIC_SERVICE_TICK_OFFSET) = func_02007904();
     func_021256b4();
 }
 
