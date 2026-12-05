@@ -220,12 +220,13 @@ void func_0206ec84(u16 requestId) {
     }
 }
 
-void func_0206ed00(u16 arg0) {
-    u8 *p = *(u8 **)(data_021600e8 + 0x48);
-    while (p != NULL) {
-        if (*(u16 *)(p + 0x50) == arg0) {
-            *(u32 *)(p + 0x44) = 0;
+void func_0206ed00(u16 requestId) {
+    /* Hide every live effect spawned with the given request ID. */
+    u8 *effect = *(u8 **)(data_021600e8 + FX_MANAGER_EFFECTS);
+    while (effect != NULL) {
+        if (*(u16 *)(effect + FX_EFFECT_REQUEST_ID) == requestId) {
+            *(u32 *)(effect + FX_EFFECT_DRAW_ENABLED) = 0;
         }
-        p = *(u8 **)(p + 0x64);
+        effect = *(u8 **)(effect + FX_EFFECT_NEXT);
     }
 }
