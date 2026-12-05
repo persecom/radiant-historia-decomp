@@ -39,13 +39,14 @@ s32 func_0211ddac(u32 *result, u8 *animation, u32 modelIndex) {
     return evaluated;
 }
 
-void func_0211de34(u8 *arg0) {
+void func_0211de34(u8 *state) {
+    /* Dispatch SBC rendering commands until a return command ends execution. */
     do {
-        u8 cmd;
-        *(u32 *)(arg0 + 8) &= ~0x40;
-        cmd = **(u8 **)arg0;
-        data_02156070[cmd & 0x1F](arg0, cmd & 0xE0);
-    } while ((*(u32 *)(arg0 + 8) & 0x20) == 0);
+        u8 command;
+        ((SbcRenderState *)state)->flags &= ~SBC_STATE_CALLBACK_HANDLED;
+        command = **(u8 **)state;
+        data_02156070[command & SBC_OPCODE_MASK](state, command & SBC_COMMAND_OPTION_MASK);
+    } while ((((SbcRenderState *)state)->flags & SBC_STATE_RETURN) == 0);
 }
 
 /* Initialize the model's SBC render state, install its callback, and execute its commands. */
