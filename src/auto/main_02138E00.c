@@ -90,21 +90,22 @@ void func_02138ea4(u8 *sound) {
     }
 }
 
-void *func_02138f34(void *arg0, s32 arg1) {
-    u8 *p = (u8 *)arg0;
-    void *obj;
-    if (*(u32 *)(p + 0x58) == 0) {
+/* Return the ADX decoder handle for a valid slot in an initialized ACSSND object. */
+void *func_02138f34(void *soundObject, s32 playerIndex) {
+    u8 *sound = (u8 *)soundObject;
+    void *player;
+    if (*(u32 *)(sound + ACS_SOUND_INITIALIZED) == 0) {
         func_02126c20(data_0215cb70);
         return NULL;
     }
-    if (*(s32 *)(p + 0x9c) == 1) {
+    if (*(s32 *)(sound + ACS_SOUND_PLAYER_KIND) == 1) {
         return NULL;
     }
-    if (arg1 < 0 || arg1 >= *(s32 *)(p + 0xa8)) {
+    if (playerIndex < 0 || playerIndex >= *(s32 *)(sound + ACS_SOUND_SLOT_COUNT)) {
         return NULL;
     }
-    obj = ((void **)p)[arg1];
-    return (*(void *(**)(void *))(*(u8 **)obj + 0x44))(obj);
+    player = ((void **)sound)[playerIndex];
+    return (*(void *(**)(void *))(*(u8 **)player + ACS_SOUND_PLAYER_DECODER_METHOD))(player);
 }
 
 s32 func_02138f98(u8 *arg0) {
