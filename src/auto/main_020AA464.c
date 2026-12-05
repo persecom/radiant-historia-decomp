@@ -317,21 +317,22 @@ void func_020aa94c(void) {
     }
 }
 
-s32 func_020aaa20(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 ret;
-    if (arg2 == 0) {
-        return arg1;
+/* Linearly interpolate between endpoints, clamping elapsed time to the duration. */
+s32 func_020aaa20(s32 startValue, s32 endValue, s32 duration, s32 elapsed) {
+    s32 result;
+    if (duration == 0) {
+        return endValue;
     }
-    if (arg3 <= 0) {
-        return arg0;
+    if (elapsed <= 0) {
+        return startValue;
     }
-    if (arg3 >= arg2) {
-        return arg1;
+    if (elapsed >= duration) {
+        return endValue;
     } else {
-        s32 delta = arg1 - arg0;
-        ret = _s32_div_f(delta * arg3, arg2);
-        ret += arg0;
-        return ret;
+        s32 delta = endValue - startValue;
+        result = _s32_div_f(delta * elapsed, duration);
+        result += startValue;
+        return result;
     }
 }
 
