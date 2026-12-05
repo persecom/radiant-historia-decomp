@@ -186,16 +186,17 @@ void func_02107b38(void) {
     func_0211a698(data_02161760, RENDER_POOL_CAPACITY, func_02107a94);
 }
 
-void func_02107c70(u8 *arg0) {
-    u32 prev = data_02155984;
-    data_02155984 = (u32)arg0;
-    func_02008f74(arg0, 0, 0xcc);
-    *(s32 *)(arg0 + 0x1c) = 0x1000;
-    *(s32 *)(arg0 + 0x30) = 0x1000;
-    *(s32 *)(arg0 + 0x50) = -0x1000;
-    *(s32 *)(arg0 + 0x5c) = -0x1000;
+/* Initialize a camera view and its default projection while preserving the active camera. */
+void func_02107c70(u8 *camera) {
+    u32 previousCamera = data_02155984;
+    data_02155984 = (u32)camera;
+    func_02008f74(camera, 0, MENU_CAMERA_VIEW_SIZE);
+    *(s32 *)(camera + CAMERA_VIEW_POSITION + 8) = CAMERA_VIEW_FIXED_ONE;
+    *(s32 *)(camera + CAMERA_VIEW_UP + 4) = CAMERA_VIEW_FIXED_ONE;
+    *(s32 *)(camera + CAMERA_VIEW_DEFAULT_BASIS_Z) = -CAMERA_VIEW_FIXED_ONE;
+    *(s32 *)(camera + CAMERA_VIEW_FORWARD_Z) = -CAMERA_VIEW_FIXED_ONE;
     func_02107cf4();
-    data_02155984 = prev;
+    data_02155984 = previousCamera;
 }
 
 void func_02107cb8(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
