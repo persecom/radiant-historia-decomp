@@ -284,13 +284,14 @@ void func_02026564(void *arg0) {
     }
 }
 
-void func_02026578(void *arg0) {
-    if (arg0 != NULL) {
-        *(u16 *)((u8 *)arg0 + 0) = 0;
-        *(u16 *)((u8 *)arg0 + 2) = 0;
-        *(u16 *)((u8 *)arg0 + 4) = 0;
-        *(u32 *)((u8 *)arg0 + 8) = 0;
-        *(u32 *)((u8 *)arg0 + 12) = 0;
+/* Reset the actor's vertical formation motion when its state exists. */
+void func_02026578(void *verticalMotion) {
+    if (verticalMotion != NULL) {
+        *(u16 *)((u8 *)verticalMotion + ACTOR_VERTICAL_ACTIVE) = 0;
+        *(u16 *)((u8 *)verticalMotion + ACTOR_VERTICAL_HEIGHT_TIER) = 0;
+        *(u16 *)((u8 *)verticalMotion + 4) = 0;
+        *(u32 *)((u8 *)verticalMotion + ACTOR_VERTICAL_FLAGS) = 0;
+        *(u32 *)((u8 *)verticalMotion + ACTOR_VERTICAL_VELOCITY) = 0;
     }
 }
 
