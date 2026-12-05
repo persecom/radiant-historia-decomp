@@ -158,7 +158,8 @@ enum GxBackgroundScreenAddress {
 #define GX_GRAPHICS_MODE_KEEP_MASK 0xfff0fff0u
 enum GxGraphicsModeConstants {
     GX_DISPLAY_MODE_SHIFT = 16, GX_BG0_SOURCE_SHIFT = 3,
-    GX_DISPLAY_MODE_OFF = 0
+    GX_DISPLAY_MODE_OFF = 0,
+    GX_DISPLAY_MODE_MASK = 0x30000, GX_DISPLAY_MODE_GRAPHICS_BITS = 0x10000
 };
 /* DISP3DCNT fog fields and the fog depth offset register. */
 enum GxFogConstants {
