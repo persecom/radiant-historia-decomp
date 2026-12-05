@@ -130,20 +130,21 @@ void func_0200fddc(u8 *operation) {
     }
 }
 
-u32 func_0200fe28(u32 arg0) {
-    u32 result = 0;
-    u32 flag = (arg0 & 0x10) != 0;
-    arg0 &= ~0x10;
-    if (arg0 > 3) {
+/* Select card DMA operations, rejecting invalid channels and terminating on special mode. */
+u32 func_0200fe28(u32 dmaSelection) {
+    u32 operationsAddress = 0;
+    u32 specialMode = (dmaSelection & CARD_DMA_SPECIAL_FLAG) != 0;
+    dmaSelection &= ~CARD_DMA_SPECIAL_FLAG;
+    if (dmaSelection > CARD_DMA_LAST_CHANNEL) {
         goto end;
     }
-    if (flag == 0) {
-        result = (u32)data_0213ea64;
+    if (specialMode == 0) {
+        operationsAddress = (u32)data_0213ea64;
         goto end;
     }
     func_02008414();
 end:
-    return result;
+    return operationsAddress;
 }
 
 void func_0200fe64(u32 arg0, u32 arg1, u32 arg2) {
