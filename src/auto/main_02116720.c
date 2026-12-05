@@ -74,19 +74,20 @@ void func_021167c4(void *list, void *object) {
     *(u16 *)(l + 8) = n + 1;
 }
 
+/* Append an object using the list's embedded-link offset and update its count. */
 void func_021167f0(void *list, void *object) {
-    u8 *l = (u8 *)list;
-    if (*(void **)(l + 0) == NULL) {
+    u8 *listHeader = (u8 *)list;
+    if (*(void **)(listHeader + INTRUSIVE_LIST_HEAD) == NULL) {
         func_021167c4(list, object);
     } else {
-        u8 *link = (u8 *)object + *(u16 *)(l + 0xa);
-        u16 n;
-        *(void **)(link + 0) = *(void **)(l + 4);
-        *(void **)(link + 4) = NULL;
-        *(void **)((u8 *)*(void **)(l + 4) + *(u16 *)(l + 0xa) + 4) = object;
-        n = *(u16 *)(l + 8);
-        *(void **)(l + 4) = object;
-        *(u16 *)(l + 8) = n + 1;
+        u8 *objectLink = (u8 *)object + *(u16 *)(listHeader + INTRUSIVE_LIST_LINK_OFFSET);
+        u16 count;
+        *(void **)(objectLink + INTRUSIVE_LINK_PREVIOUS) = *(void **)(listHeader + INTRUSIVE_LIST_TAIL);
+        *(void **)(objectLink + INTRUSIVE_LINK_NEXT) = NULL;
+        *(void **)((u8 *)*(void **)(listHeader + INTRUSIVE_LIST_TAIL) + *(u16 *)(listHeader + INTRUSIVE_LIST_LINK_OFFSET) + INTRUSIVE_LINK_NEXT) = object;
+        count = *(u16 *)(listHeader + INTRUSIVE_LIST_COUNT);
+        *(void **)(listHeader + INTRUSIVE_LIST_TAIL) = object;
+        *(u16 *)(listHeader + INTRUSIVE_LIST_COUNT) = count + 1;
     }
 }
 
