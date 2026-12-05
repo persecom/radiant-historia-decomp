@@ -11,6 +11,8 @@ enum BattleTutorialState {
 
 /* Tutorial script step and the command-selection gate it currently enforces. */
 enum BattleTutorialLayout {
+    BATTLE_TUTORIAL_FLAGS = 0x28, BATTLE_TUTORIAL_GATE_ENABLED = 4,
+    BATTLE_TUTORIAL_GATE_BLOCKED = 0x45,
     BATTLE_TUTORIAL_STEP = 0x2c,
     BATTLE_TUTORIAL_SELECTION_GATE = 0x38,
     BATTLE_TUTORIAL_GATE_TIMER = 0x42,
