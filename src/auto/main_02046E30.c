@@ -375,13 +375,14 @@ void func_020477dc(Obj_02046e30 *actor, u8 actionIndex, s32 updateMode) {
 }
 
 extern u8 *data_02160204;
-void *func_02047820(u16 arg0) {
-    u8 *node = *(u8 **)(data_02160204 + 0xe8);
-    while (node != NULL) {
-        if (*(u16 *)(node + 0x90) == arg0) {
-            return node;
+void *func_02047820(u16 actorId) {
+    /* Find a field actor by its identifier. */
+    u8 *actor = *(u8 **)(data_02160204 + FIELD_STATE_ACTORS);
+    while (actor != NULL) {
+        if (*(u16 *)(actor + FIELD_ACTOR_ID) == actorId) {
+            return actor;
         }
-        node = *(u8 **)(node + 0x134);
+        actor = *(u8 **)(actor + FIELD_ACTOR_NEXT);
     }
     return NULL;
 }
