@@ -38,6 +38,16 @@ enum BattleSearchSelectionLayout {
     BATTLE_SEARCH_PROMPT_ENABLED = 0x14,
     BATTLE_SEARCH_PROMPT_DISABLED = 0x17
 };
+/* Ten UI records are reset together; individual field meanings remain unidentified. */
+enum { BATTLE_UI_RECORD_COUNT = 10 };
+typedef struct BattleUiRecord {
+    u16 unk_00, unk_02, unk_04, unk_06;
+    u32 unk_08, unk_0c;
+} BattleUiRecord;
+typedef struct BattleUiRecordTable {
+    u8 unk_000[0x110];
+    BattleUiRecord *records[BATTLE_UI_RECORD_COUNT];
+} BattleUiRecordTable;
 /* Fourteen panel handles begin at 0x60; some are configured lazily. */
 enum BattleUiPanelArray {
     BATTLE_UI_PANEL_COUNT = 14, BATTLE_UI_PANELS = 0x60
