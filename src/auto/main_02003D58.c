@@ -207,8 +207,9 @@ void func_020042fc(void *source, u32 paletteOffset, u32 byteCount) {
     }
 }
 
+/* Finish pending sub OBJ extended-palette uploads and restore the saved VRAM banks. */
 void func_02004364(void) {
-    if (data_02145ba4 != -1) {
+    if (data_02145ba4 != VRAM_UPLOAD_DMA_DISABLED) {
         func_0200893c();
     }
     func_02005318(data_0215cd24[6]);
