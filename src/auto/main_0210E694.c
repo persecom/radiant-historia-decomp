@@ -1,6 +1,7 @@
 /* 36 functions from 0x0210E694 to 0x0210F550 (main), found by ds-decomp. */
 #include "common.h"
 #include "gx_registers.h"
+#include "field_actor_ai.h"
 
 extern s32 data_02155c94[];
 extern void func_02124bf8(u32, s32);
