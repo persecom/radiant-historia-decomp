@@ -247,23 +247,24 @@ void func_02122fa0(void *textureResource_, u8 textureIndex, u8 *result) {
         : func_02001fb0(height << 12, *(u16 *)(result + TEX_SRT_HEIGHT) << 12);
 }
 
-void func_02123074(u8 *arg0, void *arg1, u32 *arg2) {
-    u32 off;
-    u16 *p;
-    u32 w, flags, v;
-    if (arg0 == NULL || (off = *(u16 *)(arg0 + 0x34)) == 0) {
-        p = NULL;
+void func_02123074(u8 *textureResource, void *paletteName, u32 *result) {
+    u32 dictionaryOffset;
+    u16 *paletteInfo;
+    u32 paletteBase, flags, paletteOffset;
+    /* Resolve a named palette and store its VRAM base in the texture-pattern result. */
+    if (textureResource == NULL || (dictionaryOffset = *(u16 *)(textureResource + TEXTURE_PALETTE_DICT_OFFSET)) == 0) {
+        paletteInfo = NULL;
     } else {
-        p = func_02120c74(arg0 + off);
+        paletteInfo = func_02120c74(textureResource + dictionaryOffset);
     }
-    w = (u16)(((u16)*(u32 *)(arg0 + 0x2c)) & ~0xe0000000u);
-    flags = p[1];
-    v = p[0];
-    if ((flags & 1) == 0) {
-        v = (u16)(v >> 1);
-        w = (u16)(w >> 1);
+    paletteBase = (u16)(((u16)*(u32 *)(textureResource + TEXTURE_RESOURCE_PALETTE_KEY)) & ~0xe0000000u);
+    flags = paletteInfo[PALETTE_INFO_FLAGS_HALFWORD];
+    paletteOffset = paletteInfo[PALETTE_INFO_OFFSET_HALFWORD];
+    if ((flags & PALETTE_INFO_FOUR_COLOR) == 0) {
+        paletteOffset = (u16)(paletteOffset >> 1);
+        paletteBase = (u16)(paletteBase >> 1);
     }
-    arg2[5] = v + w;
+    result[5] = paletteOffset + paletteBase;
 }
 
 /* Sample a clamped texture-pattern frame and apply its texture and optional palette. */
