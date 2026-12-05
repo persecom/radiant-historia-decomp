@@ -38,17 +38,8 @@ typedef struct UnkStruct_0203fc18 {
     u16 unk36;
 } UnkStruct_0203fc18;
 
-typedef struct UnkEntry_0203faf4 {
-    u32 unk00;
-    u32 unk04;
-    u32 unk08;
-    u32 unk0c;
-    u32 unk10;
-} UnkEntry_0203faf4;
-
-typedef struct UnkData_0203faf4 {
-    UnkEntry_0203faf4 entries[3];
-} UnkData_0203faf4;
+#include "textured_overlay.h"
+typedef TexturedOverlayTextureRequests UnkData_0203faf4;
 
 extern u32 data_02155c3c;
 extern UnkData_0203faf4 data_0213f0d0;
