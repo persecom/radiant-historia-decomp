@@ -94,7 +94,10 @@ NAMED_VRAM_KIND = 0xc, NAMED_VRAM_ORDINAL = 0x16,
     NAMED_VRAM_LIST_HEAD = 0x20, NAMED_VRAM_LIST_LINK_OFFSET = 0x2a,
     NAMED_VRAM_ANY_KIND = 2,
     NAMED_VRAM_TRACKING_ENABLED_WORD = 2,
-    NAMED_VRAM_CONTEXT_ORDINAL_HALFWORD = 0
+    NAMED_VRAM_CONTEXT_ORDINAL_HALFWORD = 0,
+    /* Optional callbacks surrounding the named-allocation reset. */
+    NAMED_VRAM_AFTER_RESET_CALLBACK = 0x18,
+    NAMED_VRAM_BEFORE_RESET_CALLBACK = 0x1c
 };
 /* Palette keys encode their VRAM byte offset in units of eight bytes. */
 enum TexturePaletteUploadConstants {
