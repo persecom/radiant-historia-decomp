@@ -118,14 +118,15 @@ void func_02133134(s8 *deviceName, s8 *path, void *sourcePath) {
     func_02132e0c(deviceName);
 }
 
-void func_0213320c(u8 *arg0) {
-    void *p = data_021749dc;
-    s32 v = func_02016da4(p);
-    if (data_021749d0[0xc] == 0) {
-        *arg0 = 0;
+/* Copy the default CVFS device name, including its terminating null byte. */
+void func_0213320c(u8 *deviceName) {
+    void *defaultDeviceName = data_021749dc;
+    s32 nameLength = func_02016da4(defaultDeviceName);
+    if (data_021749d0[CVFS_DEFAULT_DEVICE_NAME_OFFSET] == 0) {
+        *deviceName = 0;
         return;
     }
-    func_02013858(arg0, p, v + 1);
+    func_02013858(deviceName, defaultDeviceName, nameLength + 1);
 }
 
 void func_02133258(void *fileHandle) {
