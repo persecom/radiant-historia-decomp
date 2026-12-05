@@ -338,8 +338,9 @@ u32 func_02095198(void) {
     return 0;
 }
 
+/* Drain the actor-row list through the row destruction helper. */
 void func_020951b4(void) {
-    while (*(u32 *)(data_02160110 + 0x9c) != 0) {
+    while (*(u32 *)(data_02160110 + ACTOR_ROW_NODE_LIST) != 0) {
         func_020951e8();
     }
 }
