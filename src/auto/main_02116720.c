@@ -106,21 +106,22 @@ void func_02116844(void *list, void *object) {
     }
 }
 
+/* Insert an object before target, or append it when target is NULL. */
 void func_02116894(void *list, void *target, void *object) {
-    u8 *l = (u8 *)list;
+    u8 *listHeader = (u8 *)list;
     if (target == NULL) {
         func_021167f0(list, object);
-    } else if (target == *(void **)(l + 0)) {
+    } else if (target == *(void **)(listHeader + INTRUSIVE_LIST_HEAD)) {
         func_02116844(list, object);
     } else {
-        u16 offset = *(u16 *)(l + 0xa);
-        u8 *objLink = (u8 *)object + offset;
-        void *prevObj = *(void **)((u8 *)target + offset);
-        *(void **)(objLink + 0) = prevObj;
-        *(void **)(objLink + 4) = target;
-        *(void **)((u8 *)prevObj + offset + 4) = object;
-        *(void **)((u8 *)target + *(u16 *)(l + 0xa) + 0) = object;
-        *(u16 *)(l + 8) += 1;
+        u16 linkOffset = *(u16 *)(listHeader + INTRUSIVE_LIST_LINK_OFFSET);
+        u8 *objectLink = (u8 *)object + linkOffset;
+        void *previousObject = *(void **)((u8 *)target + linkOffset);
+        *(void **)(objectLink + INTRUSIVE_LINK_PREVIOUS) = previousObject;
+        *(void **)(objectLink + INTRUSIVE_LINK_NEXT) = target;
+        *(void **)((u8 *)previousObject + linkOffset + INTRUSIVE_LINK_NEXT) = object;
+        *(void **)((u8 *)target + *(u16 *)(listHeader + INTRUSIVE_LIST_LINK_OFFSET) + INTRUSIVE_LINK_PREVIOUS) = object;
+        *(u16 *)(listHeader + INTRUSIVE_LIST_COUNT) += 1;
     }
 }
 
