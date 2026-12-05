@@ -67,22 +67,19 @@ void func_021164e0(u8 *player) {
     }
 }
 
-void func_02116578(u8 *arg0) {
-    typedef struct {
-        u8 pad[0x118];
-        s32 b0 : 1;
-    } SndStrmPlayer;
-    SndStrmPlayer *p = (SndStrmPlayer *)arg0;
-    if (!p->b0) {
+/* Release an allocated stream player, cancel its queued work, and clear its handle. */
+void func_02116578(u8 *player) {
+    SoundStreamPlayerStatus *status = (SoundStreamPlayerStatus *)player;
+    if (!status->allocated) {
         return;
     }
-    func_021165e0(arg0);
-    ((void (*)(u8 *))(*(void **)(arg0 + 0x170)))(arg0);
-    func_02116604(data_0216e210, arg0);
+    func_021165e0(player);
+    ((void (*)(u8 *))(*(void **)(player + SOUND_STREAM_RELEASE_CALLBACK)))(player);
+    func_02116604(data_0216e210, player);
     if (data_0216cb10[1] != NULL) {
-        func_02116604(data_0216cb10[1] + 0x10e0, arg0);
+        func_02116604(data_0216cb10[1] + SOUND_STREAM_WORKER_QUEUE, player);
     }
-    func_0211645c(arg0);
+    func_0211645c(player);
 }
 
 void func_021165e0(u8 *arg0) {
