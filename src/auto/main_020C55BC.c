@@ -291,11 +291,12 @@ s32 func_020c5f08(void)
   return directionMask;
 }
 #pragma scheduling on
+/* Display the selected entry's text and request a scene text refresh. */
 void func_020c6124(void) {
-    u8 *ptr = data_021600e4;
-    u16 *res = func_020a5f14(ptr + 0x124, *(u16 *)(ptr + 0xd4));
-    func_020a5c40(*(void **)(ptr + 0x18c), *res);
-    *(u16 *)(ptr + 0x19c) |= 0x20;
+    u8 *scene = data_021600e4;
+    u16 *entry = func_020a5f14(scene + SCENE_TEXT_ENTRY_LIST, *(u16 *)(scene + SCENE_TEXT_SELECTED_ID));
+    func_020a5c40(*(void **)(scene + SCENE_TEXT_DISPLAY), *entry);
+    *(u16 *)(scene + SCENE_TEXT_FLAGS) |= SCENE_TEXT_REFRESH;
 }
 
 /* Create an inactive sprite and append its instance reference to the scene list. */
