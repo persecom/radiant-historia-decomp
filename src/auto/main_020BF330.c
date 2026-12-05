@@ -65,13 +65,14 @@ void func_020bf344(u8 *motion, void *start, void *end, s32 durationFrames) {
     func_02009008(motion + FIELD_CAMERA_LINEAR_START, motion + FIELD_CAMERA_LINEAR_RESULT_X, FIELD_CAMERA_LINEAR_VECTOR_BYTES);
 }
 
-s32 func_020bf3a0(u8 *arg0, f32 arg1) {
-    u8 buf[0xc];
-    if (arg1 > 1.0f) {
+/* Evaluate the linear camera track while its interpolation fraction is at most one. */
+s32 func_020bf3a0(u8 *motion, f32 fraction) {
+    u8 interpolatedPosition[FIELD_CAMERA_LINEAR_VECTOR_BYTES];
+    if (fraction > 1.0f) {
         return 0;
     }
-    func_020bf00c(buf, arg0 + 8, arg0 + 0x14, arg1);
-    func_02009008(buf, arg0 + 0x20, 0xc);
+    func_020bf00c(interpolatedPosition, motion + FIELD_CAMERA_LINEAR_START, motion + FIELD_CAMERA_LINEAR_END, fraction);
+    func_02009008(interpolatedPosition, motion + FIELD_CAMERA_LINEAR_RESULT_X, FIELD_CAMERA_LINEAR_VECTOR_BYTES);
     return 1;
 }
 
