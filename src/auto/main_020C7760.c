@@ -401,16 +401,17 @@ void func_020c8278(u8 *arg0) {
     }
 }
 
-s32 func_020c82a8(u8 *arg0) {
-    if (func_020c73c0(arg0) == 0) {
+s32 func_020c82a8(u8 *widget) {
+    /* Draw the visible text surface at the widget position plus its byte offsets. */
+    if (func_020c73c0(widget) == 0) {
         return 2;
     }
-    data_02162880 = *(u32 *)(arg0 + 0x30);
-    if (*(u8 *)(arg0 + 0x38) == 0) {
+    data_02162880 = *(u32 *)(widget + UI_TEXT_WIDGET_SURFACE);
+    if (*(u8 *)(widget + 0x38) == 0) {
         return 3;
     }
-    func_020c8568(arg0, *(s16 *)(arg0 + 0x3a) + *(u8 *)(arg0 + 0x3e), *(s16 *)(arg0 + 0x3c) + *(u8 *)(arg0 + 0x3f));
-    func_020a9068(*(u8 *)(arg0 + 0x38));
+    func_020c8568(widget, *(s16 *)(widget + UI_WIDGET_SLICE_X) + *(u8 *)(widget + 0x3e), *(s16 *)(widget + UI_WIDGET_SLICE_Y) + *(u8 *)(widget + 0x3f));
+    func_020a9068(*(u8 *)(widget + 0x38));
     return 0;
 }
 
