@@ -296,9 +296,10 @@ void func_0210eb80(u8 *arg0) {
     func_0210eb4c(arg0 + 8);
 }
 
-void *func_0210eb98(void *arg0, ...) {
-    char *vlist = (char *)((u32)&arg0 & ~3) + 4;
-    func_02005ec0(data_02162954, 0x100, arg0, vlist);
+/* Format a string into the shared scratch buffer, replacing its previous contents. */
+void *func_0210eb98(void *format, ...) {
+    char *arguments = (char *)((u32)&format & ~3) + 4;
+    func_02005ec0(data_02162954, SHARED_FORMAT_BUFFER_BYTES, format, arguments);
     return data_02162954;
 }
 
