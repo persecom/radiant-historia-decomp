@@ -150,14 +150,15 @@ void func_0212da24(void *arg0) {
     func_0212e5ac();
 }
 
-void func_0212da40(void *arg0) {
-    if (arg0 == NULL) {
+void func_0212da40(void *reader) {
+    /* Stop and close the reader, then clear its pooled storage for reuse. */
+    if (reader == NULL) {
         return;
     }
-    func_0212dd4c(arg0);
-    func_0212db74(arg0);
-    *(u8 *)arg0 = 0;
-    func_02013878(arg0, 0, 0x64);
+    func_0212dd4c(reader);
+    func_0212db74(reader);
+    *(u8 *)reader = 0;
+    func_02013878(reader, 0, BUFFERED_READ_STORAGE_SIZE);
 }
 
 /* Queue a buffered file open between middleware hooks (both are stubs in this build). */
