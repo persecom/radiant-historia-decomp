@@ -471,17 +471,18 @@ u8 func_020e586c(void *actor, s32 partySlot, u16 skillIndex) {
     return 0;
 }
 
-void *func_020e5910(void *arg0, u16 arg1) {
-    u8 *node = *(u8 **)(*(u8 **)((u8 *)arg0 + 0x11c) + 4);
-    u16 count = 0;
-    while (node != NULL) {
-        if (*(s16 *)(node + 0x26) != 0 && *(s16 *)(node + 0x3c) != -1 && *(s16 *)(node + 0x3c) < 100) {
-            if (count == arg1) {
-                return node;
+/* Return the indexed visible battle skill whose owner ID is in the party range. */
+void *func_020e5910(void *actor, u16 skillIndex) {
+    u8 *skill = *(u8 **)(*(u8 **)((u8 *)actor + BATTLE_ACTOR_TRICKS) + 4);
+    u16 visibleIndex = 0;
+    while (skill != NULL) {
+        if (*(s16 *)(skill + 0x26) != 0 && *(s16 *)(skill + BATTLE_TRICK_OWNER_ID) != -1 && *(s16 *)(skill + BATTLE_TRICK_OWNER_ID) < 100) {
+            if (visibleIndex == skillIndex) {
+                return skill;
             }
-            count++;
+            visibleIndex++;
         }
-        node = *(u8 **)(node + 0x34);
+        skill = *(u8 **)(skill + 0x34);
     }
     return NULL;
 }
