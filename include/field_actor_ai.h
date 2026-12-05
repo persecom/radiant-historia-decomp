@@ -68,4 +68,8 @@ enum FieldActorProximityLayout {
     FIELD_AI_FAR_RADIUS = 0x20,
     FIELD_AI_REACTION_RADIUS = 0x22
 };
+/* AI actors form a separate chain for bulk sprite-action changes. */
+enum FieldActorActionListLayout {
+    FIELD_MANAGER_ACTION_ACTORS = 0x40, FIELD_ACTOR_ACTION_NEXT = 0x13c
+};
 #endif
