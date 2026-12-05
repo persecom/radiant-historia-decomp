@@ -357,14 +357,15 @@ case 8:break;
 }
 }
 #pragma pop
-void func_020a5644(u16 arg0) {
-    u8 *p = data_02160134.unk04;
-    if (p == NULL) {
+/* Set the transition phase and flag a newly requested transition. */
+void func_020a5644(u16 phase) {
+    u8 *transitionState = data_02160134.unk04;
+    if (transitionState == NULL) {
         return;
     }
-    *(u16 *)p = arg0;
-    if (arg0 == 0) {
-        data_02160200->unk160 |= 0x20;
+    *(u16 *)transitionState = phase;
+    if (phase == DISPLAY_TRANSITION_START) {
+        data_02160200->unk160 |= DISPLAY_TRANSITION_REQUESTED;
     }
 }
 
