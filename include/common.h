@@ -2131,6 +2131,9 @@ enum BattleCommandSelectionOffset {
 };
 
 /* Text panels combine a texture, message resource, print task, and text cursor. */
+enum BattleTextPanelConstants {
+    BATTLE_TEXT_PANEL_COUNT = 3, BATTLE_TEXT_TEXTURE_DESTROY_CALLBACK = 0xc
+};
 typedef struct BattleTextPanelTexture {
     u8 unk_00[0x44];
     s32 x, y, depth;
