@@ -285,15 +285,16 @@ void *func_02007234(void *arg0, void *arg1) {
     return arg1;
 }
 
-void *func_02007250(void *arg0, void *arg1) {
-    if (*(void **)((u8 *)arg1 + 4) != NULL) {
-        *(void **)(*(void **)((u8 *)arg1 + 4)) = *(void **)arg1;
+void *func_02007250(void *listHead, void *cell) {
+    /* Unlink a heap cell and return the possibly updated list head. */
+    if (*(void **)((u8 *)cell + ARENA_HEAP_CELL_NEXT) != NULL) {
+        *(void **)(*(void **)((u8 *)cell + ARENA_HEAP_CELL_NEXT)) = *(void **)cell;
     }
-    if (*(void **)arg1 == NULL) {
-        return *(void **)((u8 *)arg1 + 4);
+    if (*(void **)cell == NULL) {
+        return *(void **)((u8 *)cell + ARENA_HEAP_CELL_NEXT);
     }
-    *(void **)((u8 *)*(void **)arg1 + 4) = *(void **)((u8 *)arg1 + 4);
-    return arg0;
+    *(void **)((u8 *)*(void **)cell + ARENA_HEAP_CELL_NEXT) = *(void **)((u8 *)cell + ARENA_HEAP_CELL_NEXT);
+    return listHead;
 }
 
 void *func_02007278(void *head, void *releasedCell) {
