@@ -153,8 +153,8 @@ void func_020b38c0(s32 partyIndex) {
     u8 *snapshots = func_020b3890();
     u8 *characterData = func_020b38a4(partyIndex);
     func_020b3a9c();
-    func_02009008(characterData, snapshots, SHOP_CHARACTER_RECORD_BYTES);
-    func_02009008(characterData, snapshots + SHOP_CHARACTER_RECORD_BYTES, SHOP_CHARACTER_RECORD_BYTES);
+    func_02009008(characterData, snapshots, SHOP_PREVIEW_CHARACTER_BYTES);
+    func_02009008(characterData, snapshots + SHOP_PREVIEW_CHARACTER_BYTES, SHOP_PREVIEW_CHARACTER_BYTES);
 }
 
 u8 *func_020b3908(void) {
