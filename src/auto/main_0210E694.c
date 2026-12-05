@@ -565,13 +565,14 @@ s32 func_0210f314(u32 arg0) {
     return (*(u16 *)(p + 0x14) >= 2) ? 1 : 0;
 }
 
-void func_0210f344(const char *arg0) {
+/* Set the VRAM tracking name, honoring the override, and reset its allocation ordinal. */
+void func_0210f344(const char *contextName) {
     if (data_02162a80[0] == '\0') {
-        func_02012210(data_02162b00, arg0);
+        func_02012210(data_02162b00, contextName);
     } else {
         func_02012210(data_02162b00, data_02162a80);
     }
-    data_02162a54[0] = 0;
+    data_02162a54[NAMED_VRAM_CONTEXT_ORDINAL_HALFWORD] = 0;
 }
 
 void func_0210f38c(void) {
