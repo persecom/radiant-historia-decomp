@@ -80,30 +80,31 @@ void func_0211a5fc(s32 stateIndex, s32 textureDestination, s32 mainObjDestinatio
 
 #pragma push
 #pragma opt_propagation off
-void func_0211a698(u32 arg0, u32 count, u32 arg2) {
-    u32 i = 0;
-    u32 *g = data_021701cc;
+/* Register the cell-transfer pool and callback, then reset every state. */
+void func_0211a698(u32 states, u32 count, u32 transferCallback) {
+    u32 stateIndex = 0;
+    u32 *manager = data_021701cc;
 
-    g[1] = count;
-    g[2] = arg0;
-    g[0] = arg2;
+    manager[CELL_TRANSFER_COUNT_WORD] = count;
+    manager[CELL_TRANSFER_STATES_WORD] = states;
+    manager[CELL_TRANSFER_CALLBACK_WORD] = transferCallback;
     if (count == 0) {
         return;
     }
     do {
-        u8 *p = (u8 *)arg0 + i * 0x30;
-        func_02118e68(p);
-        *(u32 *)(p + 0xc) = 0;
-        *(u32 *)(p + 0x10) = 0;
-        *(u32 *)(p + 0x14) = 0;
-        *(u32 *)(p + 0x18) = 0;
-        *(u32 *)(p + 0x1c) = 0;
-        *(u32 *)(p + 0x20) = 0;
-        *(u32 *)(p + 0x24) = 0;
-        *(u32 *)(p + 0x28) = 0;
-        *(u32 *)(p + 0x2c) = 0;
-        i++;
-    } while (i < count);
+        u8 *state = (u8 *)states + stateIndex * CELL_TRANSFER_STATE_SIZE;
+        func_02118e68(state);
+        *(u32 *)(state + CELL_TRANSFER_DESTINATION_BYTES) = 0;
+        *(u32 *)(state + CELL_TRANSFER_OBJ_SOURCE) = 0;
+        *(u32 *)(state + CELL_TRANSFER_TEXTURE_SOURCE) = 0;
+        *(u32 *)(state + CELL_TRANSFER_SOURCE_BYTES) = 0;
+        *(u32 *)(state + CELL_TRANSFER_ACTIVE) = 0;
+        *(u32 *)(state + CELL_TRANSFER_DRAWN_MASK) = 0;
+        *(u32 *)(state + CELL_TRANSFER_REQUEST_MASK) = 0;
+        *(u32 *)(state + CELL_TRANSFER_SOURCE_OFFSET) = 0;
+        *(u32 *)(state + CELL_TRANSFER_BYTE_SIZE) = 0;
+        stateIndex++;
+    } while (stateIndex < count);
 }
 #pragma opt_propagation off
 /* Queue requested cell-animation transfers for targets drawn during this frame. */
