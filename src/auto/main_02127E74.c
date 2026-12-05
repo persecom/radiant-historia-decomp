@@ -441,9 +441,10 @@ extern void func_021286c0(Unk_02128030 *, s32);
 extern s32 func_0212d63c(void *);
 extern s32 _s32_div_f(s32, s32);
 extern u8 data_0215698c[44];
-void func_0212869c(void *arg0, void *arg1) {
+/* Change ADX looping between the platform's entry and exit hooks. */
+void func_0212869c(void *player, void *loopEnabled) {
     func_0212a9f4();
-    ((void (*)(void *, void *))func_021286c0)(arg0, arg1);
+    ((void (*)(void *, void *))func_021286c0)(player, loopEnabled);
     func_0212a9f8();
 }
 
