@@ -257,6 +257,19 @@ enum QuadRendererResourceLayout {
     QUAD_MATERIAL_SIZE = 0x2c,
     QUAD_MATERIAL_TEXTURE_RESOURCE = 0xc
 };
+/* Field sprite transforms use 20.12 coordinates and independent XY scales. */
+typedef struct FieldSprite {
+    void *animation;
+    u32 resourceId, instanceId;
+    void *frameParts;
+    u32 animationEnded, animationPaused, drawFlags;
+    u32 x, y, z;
+    u32 scaleX, scaleY;
+    u8 alpha;
+    u8 unk_31[0x13];
+} FieldSprite;
+enum { FIELD_SPRITE_BYTES = 0x44, FIELD_SPRITE_VISIBLE = 1, FIELD_SPRITE_OPAQUE = 31 };
+
 /* Intrusive list and scheduler records in the world/field sprite manager. */
 enum FieldSpriteManagerLayout {
     FIELD_SPRITE_MANAGER_UPDATE_TASK = 0x14,
