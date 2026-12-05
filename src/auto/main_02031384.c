@@ -140,17 +140,18 @@ extern void func_020316d8(void);
 extern void func_0210da14(void *);
 extern void func_0210dba0(void *);
 extern void func_021167f0(void *, void *);
+/* Free all battle markers, unregister both manager callbacks, and release the manager. */
 void func_0203160c(void) {
-    UnkStruct_0203157c **ptr = &data_0216008c;
-    if (*ptr == NULL) {
+    UnkStruct_0203157c **manager = &data_0216008c;
+    if (*manager == NULL) {
         return;
     }
     func_020316d8();
-    func_0210da14(*ptr);
-    func_0210dba0(&(*ptr)->unk14);
-    if (*ptr != NULL) {
-        func_0210c5dc(*ptr);
-        *ptr = NULL;
+    func_0210da14(*manager);
+    func_0210dba0(&(*manager)->unk14);
+    if (*manager != NULL) {
+        func_0210c5dc(*manager);
+        *manager = NULL;
     }
 }
 
