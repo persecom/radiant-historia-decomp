@@ -271,14 +271,15 @@ u8 *func_020c46ac(void) {
     return *(u8 **)(data_0216013c + 0x90) + 8;
 }
 
+/* Load the title text texture and palette and set its texture dimensions and format. */
 void func_020c46c4(void) {
-    u8 *base = func_020c46ac();
-    u8 *obj = func_0203be10(1);
-    func_0203be60(obj, data_02151288, data_021512a0);
-    *(s32 *)(obj + 0x10) = 5;
-    *(s32 *)(obj + 0x14) = 5;
-    *(s32 *)(obj + 0x18) = 1;
-    *(u8 **)(base + 0x10) = obj;
+    u8 *titleState = func_020c46ac();
+    u8 *textureBundle = func_0203be10(1);
+    func_0203be60(textureBundle, data_02151288, data_021512a0);
+    *(s32 *)(textureBundle + TEXTURE_BUNDLE_WIDTH_OFFSET) = 5;
+    *(s32 *)(textureBundle + TEXTURE_BUNDLE_HEIGHT_OFFSET) = 5;
+    *(s32 *)(textureBundle + 0x18) = 1;
+    *(u8 **)(titleState + 0x10) = textureBundle;
 }
 
 void func_020c470c(void) {
