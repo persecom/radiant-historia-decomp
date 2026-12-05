@@ -493,8 +493,9 @@ void func_020094c0(u32 arg0) {
     func_020097f0(1, arg0, 0, 0, 0);
 }
 
-void func_020094e0(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
-    func_020097f0(2, arg0, arg1, arg2, arg3);
+/* Queue sequence preparation with its data address, start offset, and bank. */
+void func_020094e0(u32 playerIndex, u32 sequenceData, u32 sequenceOffset, u32 bank) {
+    func_020097f0(SOUND_COMMAND_PREPARE_SEQUENCE, playerIndex, sequenceData, sequenceOffset, bank);
 }
 
 void func_02009508(u32 arg0) {
