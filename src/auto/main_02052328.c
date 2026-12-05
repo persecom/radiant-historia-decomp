@@ -1,6 +1,7 @@
 /* 15 functions from 0x02052328 to 0x0205317C (main), found by ds-decomp. */
 #include "common.h"
 #include "field_actor_ai.h"
+#include "actor_animation_flags.h"
 typedef struct { s32 x,y,z; } Vec3_02052350;
 extern u16 data_02162908[];
 extern u16 data_021628f8;
@@ -240,18 +241,19 @@ extern void func_0205366c(void *);
 extern void func_02053d90(void *);
 extern void func_02053f6c(void *);
 extern void func_02053f94(void *);
-u32 func_02052a88(u8 *arg0, s32 arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x108);
-    s32 a = *(s32 *)(p + 0x14);
-    void *b = *(void **)p;
-    u32 ret = 0;
-    if (a != 0) {
-        ret |= 2;
+u32 func_02052a88(u8 *actor, s32 frameIndex) {
+    /* Report a pending animation in bit 1 and a matching current frame in bit 0. */
+    u8 *resource = *(u8 **)(actor + FIELD_ACTOR_MODEL_RESOURCE);
+    s32 pendingAnimation = *(s32 *)(resource + ACTOR_ANIM_RESOURCE_PENDING);
+    void *animation = *(void **)resource;
+    u32 status = 0;
+    if (pendingAnimation != 0) {
+        status |= 2;
     }
-    if (arg1 == func_02117d80(b)) {
-        ret |= 1;
+    if (frameIndex == func_02117d80(animation)) {
+        status |= 1;
     }
-    return ret;
+    return status;
 }
 
 /* Update shared field actor behavior, then dispatch the current AI mode. */
