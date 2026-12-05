@@ -203,14 +203,15 @@ void func_020a6c04(void *nodeList, u16 nodeId, u8 flags) {
     }
 }
 
-void func_020a6c44(void *arg0, u16 arg1) {
-    u8 *node = *(u8 **)arg0;
+/* Mark the time-map node with the requested ID as discovered. */
+void func_020a6c44(void *nodeList, u16 nodeId) {
+    u8 *node = *(u8 **)nodeList;
     while (node != NULL) {
-        if (*(u16 *)node == arg1) {
-            *(u32 *)(node + 0xac) = 1;
+        if (*(u16 *)node == nodeId) {
+            *(u32 *)(node + TIME_MAP_NODE_DISCOVERED) = 1;
             return;
         }
-        node = *(u8 **)(node + 0xa4);
+        node = *(u8 **)(node + TIME_MAP_NODE_NEXT);
     }
 }
 
