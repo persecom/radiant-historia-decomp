@@ -134,14 +134,15 @@ u8 *func_020c8adc(u8 *arg0) {
     return func_020c9b24(*(void **)(arg0 + 0x54), 0, 4);
 }
 
-u8 *func_020c8b10(u8 *arg0) {
-    u8 *obj = ui_child_list_get(*(void **)(arg0 + 0x54), 1);
-    if (obj != NULL) {
-        return obj;
+/* Return content child 1, creating it and applying the widget's position if absent. */
+u8 *func_020c8b10(u8 *widget) {
+    u8 *existingChild = ui_child_list_get(*(void **)(widget + UI_RELATIVE_DEPTH_CHILDREN), 1);
+    if (existingChild != NULL) {
+        return existingChild;
     }
-    u8 *ret = func_020c9b24(*(void **)(arg0 + 0x54), 1, 1);
-    func_020c8b58(arg0, ret);
-    return ret;
+    u8 *newChild = func_020c9b24(*(void **)(widget + UI_RELATIVE_DEPTH_CHILDREN), 1, 1);
+    func_020c8b58(widget, newChild);
+    return newChild;
 }
 
 void func_020c8b58(u8 *arg0, u8 *obj) {
