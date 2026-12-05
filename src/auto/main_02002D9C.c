@@ -498,12 +498,13 @@ void func_020037d4(void *src, u32 offset, u32 size) {
     }
 }
 
-void func_02003830(void *src, u32 offset, u32 size) {
-    s32 dma = data_02145ba4;
-    if (dma != -1 && size > 0x30) {
-        func_020085ec(dma, src, 0x06400000 + offset, size, 1);
+void func_02003830(void *source, u32 destinationOffset, u32 byteCount) {
+    /* Upload main-engine OBJ graphics, using 32-bit DMA for larger transfers. */
+    s32 dmaChannel = data_02145ba4;
+    if (dmaChannel != GX_UPLOAD_DMA_DISABLED && byteCount > GX_UPLOAD_CPU_COPY32_MAX_BYTES) {
+        func_020085ec(dmaChannel, source, GX_OBJ_MAIN_VRAM_BASE + destinationOffset, byteCount, 1);
     } else {
-        func_02008e38(src, 0x06400000 + offset, size);
+        func_02008e38(source, GX_OBJ_MAIN_VRAM_BASE + destinationOffset, byteCount);
     }
 }
 
