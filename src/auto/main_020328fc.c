@@ -254,12 +254,13 @@ void func_02032db0(void *arg0) {
     }
 }
 
+/* Unlink and free every cached actor-target entry in the battle queue. */
 void func_02032de8(void) {
-    void *node;
-    while ((node = *(void **)(data_02160090 + 0x24)) != NULL) {
-        linked_list_remove(data_02160090 + 0x24, node);
-        if (node != NULL) {
-            func_0210c5dc(node);
+    void *targetEntry;
+    while ((targetEntry = *(void **)(data_02160090 + BATTLE_QUEUE_LIST_24)) != NULL) {
+        linked_list_remove(data_02160090 + BATTLE_QUEUE_LIST_24, targetEntry);
+        if (targetEntry != NULL) {
+            func_0210c5dc(targetEntry);
         }
     }
 }
