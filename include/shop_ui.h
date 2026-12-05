@@ -161,7 +161,9 @@ enum ShopSlidingModelLayout {
 /* Owned sliding-model records in the shop object manager. */
 enum ShopObjectManagerLayout {
     SHOP_OBJECT_MANAGER_SLIDE_0 = 12,
-    SHOP_OBJECT_MANAGER_SLIDE_1 = 16
+    SHOP_OBJECT_MANAGER_SLIDE_1 = 16,
+    SHOP_OBJECT_MANAGER_BYTES = 0x1c, SHOP_SLIDE_RECORD_BYTES = 0xc,
+    SHOP_OBJECT_LIST_LINK_OFFSET = 0x60
 };
 /* Item-list cursor and category used when opening buy/sell selection. */
 enum ShopListCursorLayout {
