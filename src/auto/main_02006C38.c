@@ -390,20 +390,21 @@ void *func_02007320(s32 arena, s32 heap, u32 size) {
     return cell + ARENA_HEAP_CELL_HEADER;
 }
 
-void func_02007428(s32 arg0, s32 arg1, void *arg2) {
+/* Return an allocation to its arena heap and coalesce it with adjacent free cells. */
+void func_02007428(s32 arenaId, s32 heapId, void *allocation) {
     u8 *arena;
     u8 *heap;
     u8 *cell;
-    u32 cookie = func_02008128();
-    arena = data_0215d060[arg0];
-    if (arg1 < 0) {
-        arg1 = *(s32 *)(arena + 0x0);
+    u32 interruptState = func_02008128();
+    arena = data_0215d060[arenaId];
+    if (heapId < 0) {
+        heapId = *(s32 *)(arena + ARENA_HEAP_CURRENT);
     }
-    heap = *(u8 **)(arena + 0x10) + arg1 * 0xc;
-    cell = (u8 *)arg2 - 0x20;
-    *(void **)(heap + 0x8) = func_02007250(*(void **)(heap + 0x8), cell);
-    *(void **)(heap + 0x4) = func_02007278(*(void **)(heap + 0x4), cell);
-    func_0200813c(cookie);
+    heap = *(u8 **)(arena + ARENA_HEAP_DESCRIPTORS) + heapId * 0xc;
+    cell = (u8 *)allocation - ARENA_HEAP_CELL_HEADER;
+    *(void **)(heap + ARENA_HEAP_ALLOCATED_LIST) = func_02007250(*(void **)(heap + ARENA_HEAP_ALLOCATED_LIST), cell);
+    *(void **)(heap + ARENA_HEAP_FREE_LIST) = func_02007278(*(void **)(heap + ARENA_HEAP_FREE_LIST), cell);
+    func_0200813c(interruptState);
 }
 
 void func_02007538(s32 arg0, u32 arg1) {
