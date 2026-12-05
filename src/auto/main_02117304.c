@@ -68,16 +68,17 @@ void *func_02117358(void **arg0) {
     return r2;
 }
 
-void *func_02117370(void *arg0) {
-    void *r4 = func_02117358((void **)((u8 *)arg0 + 0x24));
-    if (r4 != NULL) {
-        u8 flags = *(u32 *)((u8 *)arg0 + 0x20);
-        u32 r2 = *(u32 *)((u8 *)arg0 + 0x28);
-        if (flags & 1) {
-            func_02008e24(0, r4, r2);
+/* Pop a unit heap block and clear it when the heap requests zeroed allocations. */
+void *func_02117370(void *heap) {
+    void *block = func_02117358((void **)((u8 *)heap + UNIT_HEAP_FREE_LIST));
+    if (block != NULL) {
+        u8 options = *(u32 *)((u8 *)heap + UNIT_HEAP_OPTIONS);
+        u32 blockBytes = *(u32 *)((u8 *)heap + UNIT_HEAP_BLOCK_BYTES);
+        if (options & UNIT_HEAP_CLEAR_ALLOCATIONS) {
+            func_02008e24(0, block, blockBytes);
         }
     }
-    return r4;
+    return block;
 }
 
 void func_021173b0(void *arg0, void **arg1) {
