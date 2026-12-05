@@ -396,11 +396,12 @@ void *func_0202f484(s32 actorRole, s32 actor) {
     return NULL;
 }
 
-void func_0202f4d8(void *arg0) {
-    void **p = &data_02160084;
-    linked_list_remove(*p, arg0);
-    if (arg0 != NULL) {
-        func_0210c5dc(arg0);
+/* Unlink a battle effect record from the active list and free it. */
+void func_0202f4d8(void *effectRecord) {
+    void **effectList = &data_02160084;
+    linked_list_remove(*effectList, effectRecord);
+    if (effectRecord != NULL) {
+        func_0210c5dc(effectRecord);
     }
 }
 
