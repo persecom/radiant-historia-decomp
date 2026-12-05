@@ -1,6 +1,7 @@
 /* 37 functions from 0x020BE330 to 0x020BF330 (main), found by ds-decomp. */
 #include "common.h"
 #include "camera_motion.h"
+#include "scene_skip_fade.h"
 typedef BattleUiTexturedQuad Unk_020be490;
 extern const Unk_020be490 data_02143db8;
 extern void func_020a9ebc(s16 *,s16 *);
@@ -350,14 +351,15 @@ u8 *func_020bed44(void) {
     return func_020becfc() + 0xf4;
 }
 
-void func_020bed54(u16 arg0, s32 arg1) {
-    u8 *p = func_020becfc();
-    if (arg1 != 0) {
-        *(u16 *)(p + 0xd8) |= arg0;
+/* Set or clear the requested scene control flags, including camera effects and fades. */
+void func_020bed54(u16 flagMask, s32 enabled) {
+    u8 *sceneControl = func_020becfc();
+    if (enabled != 0) {
+        *(u16 *)(sceneControl + SCENE_CONTROL_FLAGS_OFFSET) |= flagMask;
         return;
     }
-    if ((*(u16 *)(p + 0xd8) & arg0) != 0) {
-        *(u16 *)(p + 0xd8) &= (u16)~arg0;
+    if ((*(u16 *)(sceneControl + SCENE_CONTROL_FLAGS_OFFSET) & flagMask) != 0) {
+        *(u16 *)(sceneControl + SCENE_CONTROL_FLAGS_OFFSET) &= (u16)~flagMask;
     }
 }
 
