@@ -659,9 +659,10 @@ void func_02133c48(u8 *stream, u32 blockSize) {
     *(u32 *)(stream + MEMORY_STREAM_BYTES_READ) = *(u32 *)(stream + MEMORY_STREAM_REQUEST_BLOCKS) * blockSize;
 }
 
-s32 func_02133cac(u8 *arg0) {
-    if (arg0 != NULL) {
-        return *(s32 *)(arg0 + 0x14);
+/* Return the last read's byte count, reporting an error for a null handle. */
+s32 func_02133cac(u8 *stream) {
+    if (stream != NULL) {
+        return *(s32 *)(stream + MEMORY_STREAM_BYTES_READ);
     }
     func_021336c0(0, data_0215bb9c);
     return 0;
