@@ -443,16 +443,17 @@ void func_02113cfc(u8 * volatile *arg0, u8 arg1) {
     }
 }
 
-void func_02113d10(void *arg0, u32 arg1, s32 arg2) {
-    u8 *p;
-    if (*(void * volatile *)arg0 == NULL) {
+/* Ramp an occupied sound handle's volume unless it is already fading out. */
+void func_02113d10(void *handle, u32 targetVolume, s32 fadeFrames) {
+    u8 *soundInstance;
+    if (*(void * volatile *)handle == NULL) {
         return;
     }
-    p = *(u8 **)arg0;
-    if (p[0x2c] == 2) {
+    soundInstance = *(u8 **)handle;
+    if (soundInstance[ACTIVE_SOUND_STATE] == ACTIVE_SOUND_FADING_OUT) {
         return;
     }
-    func_02116720((s32 *)(p + 0x1c), arg1 << 8, arg2);
+    func_02116720((s32 *)(soundInstance + ACTIVE_SOUND_VOLUME_RAMP), targetVolume << 8, fadeFrames);
 }
 
 unsigned long long func_02113d3c(void *arg0)
