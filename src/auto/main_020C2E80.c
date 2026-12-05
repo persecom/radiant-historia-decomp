@@ -138,19 +138,20 @@ void func_020c30f8(void) {
     }
 }
 
-void func_020c3134(void *arg0) {
-    u8 i;
-    u8 *node;
-    linked_list_remove((void **)(data_02160090 + 0x48), arg0);
-    if (arg0 != NULL) {
-        func_0210c5dc(arg0);
+/* Free an active turn entry and walk at most sixteen remaining entries. */
+void func_020c3134(void *turnEntry) {
+    u8 visitedCount;
+    u8 *remainingTurn;
+    linked_list_remove((void **)(data_02160090 + BATTLE_ORDER_ACTIVE_LIST), turnEntry);
+    if (turnEntry != NULL) {
+        func_0210c5dc(turnEntry);
     }
-    i = 0;
-    node = *(u8 **)(data_02160090 + 0x48);
-    while (node != NULL) {
-        i++;
-        node = *(u8 **)(node + 0x24);
-        if (i > 15) {
+    visitedCount = 0;
+    remainingTurn = *(u8 **)(data_02160090 + BATTLE_ORDER_ACTIVE_LIST);
+    while (remainingTurn != NULL) {
+        visitedCount++;
+        remainingTurn = *(u8 **)(remainingTurn + BATTLE_ORDER_NEXT);
+        if (visitedCount > 15) {
             return;
         }
     }
