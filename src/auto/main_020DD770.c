@@ -180,14 +180,15 @@ void *func_020dda78(u16 arg0) {
     return NULL;
 }
 
-void *func_020ddab4(u8 arg0) {
-    u8 *node = *(u8 **)(data_02160a68.unk04 + 0x70);
-    while (node != NULL) {
-        u8 *sub = *(u8 **)(node + 0x118);
-        if (*(void **)(sub + 0x70) != NULL && *sub == arg0) {
-            return node;
+void *func_020ddab4(u8 side) {
+    /* Find the first actor on the requested side with an enabled battle unit. */
+    u8 *actor = *(u8 **)(data_02160a68.unk04 + BATTLE_SCENE_ACTORS_70);
+    while (actor != NULL) {
+        u8 *battleUnit = *(u8 **)(actor + ACTOR_BATTLE_STATS);
+        if (*(void **)(battleUnit + BATTLE_UNIT_STATUS_ENABLED) != NULL && *battleUnit == side) {
+            return actor;
         }
-        node = *(u8 **)(node + 0x13C);
+        actor = *(u8 **)(actor + BATTLE_ACTOR_NEXT_70);
     }
     return NULL;
 }
