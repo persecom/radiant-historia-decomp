@@ -9,4 +9,6 @@ enum JointResultOffset {
     JOINT_RESULT_SCALE = 4, JOINT_RESULT_SCALE_EX0 = 0x10,
     JOINT_RESULT_ROTATION = 0x28, JOINT_RESULT_TRANSLATION = 0x4c
 };
+/* Node resource flags select an implicit unit scale. */
+enum JointNodeScaleFlags { JOINT_NODE_SCALE_ONE = 4 };
 #endif
