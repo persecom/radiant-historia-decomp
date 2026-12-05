@@ -712,10 +712,11 @@ void *func_02133df8(void) {
 }
 
 extern void *memset(void *, int, unsigned long);
+/* Publish the NitroCI version string and reset its file and path working state. */
 void func_02133e04(void)
 {
     data_0215bbb4 = data_02145a60;
-    __clear(data_02174f9c, 1848);
+    __clear(data_02174f9c, NITRO_CI_WORK_STATE_BYTES);
 }
 
 /* Resolve a relative or rooted CVFS path against the current directory and device. */
