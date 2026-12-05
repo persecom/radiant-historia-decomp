@@ -439,18 +439,19 @@ void func_021073d0(ScreenBackgroundResource *resource) {
     }
 }
 
-s32 func_02107438(u8 *arg0, char *arg1) {
-    char buf[0x100];
-    u32 sp4;
-    u32 sp0 = 0;
-    void *res;
-    func_02005e80(buf, data_0215596c, arg1);
-    res = func_0210aa5c(&sp0, buf, &sp4);
-    if (res == NULL) {
+/* Load the named NSCR file and retain its allocation and decoded screen data. */
+s32 func_02107438(u8 *backgroundResource, char *baseName) {
+    char filePath[SCREEN_MAP_PATH_CAPACITY];
+    u32 fileSize;
+    u32 screenData = 0;
+    void *screenFile;
+    func_02005e80(filePath, data_0215596c, baseName);
+    screenFile = func_0210aa5c(&screenData, filePath, &fileSize);
+    if (screenFile == NULL) {
         return 0;
     }
-    *(void **)(arg0 + 8) = res;
-    *(u32 *)(arg0 + 0xc) = sp0;
+    *(void **)(backgroundResource + SCREEN_MAP_FILE) = screenFile;
+    *(u32 *)(backgroundResource + SCREEN_MAP_DATA) = screenData;
     return 1;
 }
 
