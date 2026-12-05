@@ -128,18 +128,19 @@ void func_0213320c(u8 *arg0) {
     func_02013858(arg0, p, v + 1);
 }
 
-void func_02133258(void *arg0) {
-    void *p;
-    void (*cb)(void *);
-    if (arg0 == NULL) {
+void func_02133258(void *fileHandle) {
+    /* Close the device's native file handle, then invalidate the CVFS handle. */
+    void *deviceInterface;
+    void (*closeFile)(void *);
+    if (fileHandle == NULL) {
         func_02132ca0(data_0215b794);
         return;
     }
-    p = *(void **)arg0;
-    cb = *(void (**)(void *))((u8 *)p + 0x14);
-    if (cb != NULL) {
-        cb(*(void **)((u8 *)arg0 + 4));
-        func_02133124(arg0);
+    deviceInterface = *(void **)fileHandle;
+    closeFile = *(void (**)(void *))((u8 *)deviceInterface + CVFS_DEVICE_CLOSE_OFFSET);
+    if (closeFile != NULL) {
+        closeFile(*(void **)((u8 *)fileHandle + CVFS_NATIVE_HANDLE_OFFSET));
+        func_02133124(fileHandle);
         return;
     }
     func_02132ca0(data_0215b7b0);
