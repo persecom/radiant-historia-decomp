@@ -249,13 +249,14 @@ u32 func_02009fcc(s32 arg0, u32 arg1, u32 arg2) {
     return ++p[8];
 }
 
-void func_02009ffc(u32 arg0) {
-    u8 *p = data_0215ec80 + (arg0 & 0xff) * 12;
-    if ((((s32)arg0 >> 8) & 0xff) != p[8]) {
+/* Dispatch a sound FIFO callback only when its token's generation is still current. */
+void func_02009ffc(u32 callbackToken) {
+    u8 *slot = data_0215ec80 + (callbackToken & 0xff) * SOUND_FIFO_CALLBACK_SLOT_BYTES;
+    if ((((s32)callbackToken >> 8) & 0xff) != ((SoundFifoCallbackSlot *)slot)->generation) {
         return;
     }
-    if (*(void **)p != NULL) {
-        (*(void (**)(void *))p)(*(void **)(p + 4));
+    if (*(void **)slot != NULL) {
+        ((SoundFifoCallbackSlot *)slot)->callback(((SoundFifoCallbackSlot *)slot)->argument);
     }
 }
 
