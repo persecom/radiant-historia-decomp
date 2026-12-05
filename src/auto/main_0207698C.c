@@ -404,15 +404,16 @@ extern void func_020a98f4(void *);
 extern void func_02076380(void *);
 extern void func_021099f8(void *);
 extern void func_020a9610(void *, u32, u16, void *, u32, u32);
+/* Restart and finish all three confirmation prompt printers, then reset the page. */
 void func_0207763c(void) {
-    u8 *ptr = func_020764e4();
-    func_020a98ac(ptr + 0xbc);
-    func_020a98f4(ptr + 0xbc);
-    func_020a98ac(ptr + 0x10c);
-    func_020a98f4(ptr + 0x10c);
-    func_020a98ac(ptr + 0x15c);
-    func_020a98f4(ptr + 0x15c);
-    *(u32 *)(ptr + 0xa4) = 0;
+    u8 *prompt = func_020764e4();
+    func_020a98ac(prompt + CONFIRM_PROMPT_FIRST_PRINTER);
+    func_020a98f4(prompt + CONFIRM_PROMPT_FIRST_PRINTER);
+    func_020a98ac(prompt + CONFIRM_PROMPT_FIRST_PRINTER + CONFIRM_PROMPT_SLOT_STRIDE);
+    func_020a98f4(prompt + CONFIRM_PROMPT_FIRST_PRINTER + CONFIRM_PROMPT_SLOT_STRIDE);
+    func_020a98ac(prompt + CONFIRM_PROMPT_ANIMATION);
+    func_020a98f4(prompt + CONFIRM_PROMPT_ANIMATION);
+    *(u32 *)(prompt + CONFIRM_PROMPT_PAGE) = 0;
 }
 
 void func_02077684(void) {
