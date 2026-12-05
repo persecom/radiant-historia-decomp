@@ -4,6 +4,7 @@
 /* Frame dispatcher state offsets; callbacks use an intrusive list. */
 enum FrameDispatcherOffset {
     FRAME_COUNT_LIMITED = 4,
+    FRAME_MAIN_BRIGHTNESS = 8,
     FRAME_COUNT_TOTAL = 0x18,
     FRAME_CAPTURE_OAM_BUFFER = 0x20,
     FRAME_SWAP_CALLBACK_A = 0x48,
