@@ -183,16 +183,17 @@ void func_02022f0c(void *list, u16 firstId, u16 secondId, u8 mode) {
     func_021167f0(list, entry);
 }
 
-void func_02022f60(void **arg0) {
-    void *ptr;
-    while ((ptr = *arg0) != NULL) {
-        linked_list_remove(arg0, ptr);
-        if (ptr != NULL) {
-            func_0210c5dc(ptr);
+void func_02022f60(void **list) {
+    /* Unlink and free every list entry, then free the list header. */
+    void *entry;
+    while ((entry = *list) != NULL) {
+        linked_list_remove(list, entry);
+        if (entry != NULL) {
+            func_0210c5dc(entry);
         }
     }
-    if (arg0 != NULL) {
-        func_0210c5dc(arg0);
+    if (list != NULL) {
+        func_0210c5dc(list);
     }
 }
 
