@@ -188,13 +188,14 @@ void func_0212cfc4(void *streamArg) {
     func_0212a558(decoder);
 }
 
-void func_0212d168(u8 *arg0) {
-    void *p = *(void **)(arg0 + 4);
-    s32 a = func_0212a584(p);
-    s32 b = func_0212a58c(p);
-    *(s32 *)(arg0 + 0x2c) += b;
-    *(s32 *)(arg0 + 0x30) += a;
-    *(s32 *)(arg0 + 0x34) += b;
+/* Accumulate the decoder's consumed input bytes and produced output samples. */
+void func_0212d168(u8 *stream) {
+    void *decoder = *(void **)(stream + ADX_STREAM_DECODER);
+    s32 inputBytes = func_0212a584(decoder);
+    s32 outputSamples = func_0212a58c(decoder);
+    *(s32 *)(stream + ADX_STREAM_BUFFERED_SAMPLES) += outputSamples;
+    *(s32 *)(stream + ADX_STREAM_INPUT_BYTES) += inputBytes;
+    *(s32 *)(stream + ADX_STREAM_DECODED_SAMPLES) += outputSamples;
 }
 
 /* Feed and service the decoder, publish ready PCM, and account for output on selected errors. */
