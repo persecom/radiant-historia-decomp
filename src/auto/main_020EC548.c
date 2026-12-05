@@ -179,13 +179,14 @@ void func_020ec8cc(u8 *arg0, s32 arg1, u32 arg2) {
     }
 }
 
-void *func_020ec908(u32 arg0) {
-    u8 *node = *(u8 **)(data_02160ab4 + 0x50);
-    while (node != NULL) {
-        if (*(u32 *)(node + 0x8) == arg0 && (*(u32 *)(node + 0x4) & 1) == 0) {
-            return node;
+/* Find the disabled event-model entry with the requested ID. */
+void *func_020ec908(u32 modelId) {
+    u8 *entry = *(u8 **)(data_02160ab4 + EVENT_MODEL_LIST);
+    while (entry != NULL) {
+        if (*(u32 *)(entry + EVENT_MODEL_ID) == modelId && (*(u32 *)(entry + EVENT_MODEL_FLAGS) & EVENT_MODEL_ENABLED) == 0) {
+            return entry;
         }
-        node = *(u8 **)(node + 0x48);
+        entry = *(u8 **)(entry + EVENT_MODEL_NEXT);
     }
     return NULL;
 }
