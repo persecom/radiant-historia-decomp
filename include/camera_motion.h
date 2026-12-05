@@ -11,6 +11,8 @@
 
 /* Field camera constraint state ends with an intrusive list of yaw presets. */
 enum FieldCameraConstraintLayout {
+    FIELD_CAMERA_CONSTRAINT_BYTES = 0x70,
+    FIELD_CAMERA_YAW_PRESET_LINK_OFFSET = 4,
     FIELD_CAMERA_CONSTRAINT_OFFSET = 0xc,
     FIELD_CAMERA_CONSTRAINT_LIST = 0x64
 };
