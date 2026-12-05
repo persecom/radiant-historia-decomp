@@ -510,8 +510,9 @@ void func_02009540(u32 arg0, u32 arg1) {
     func_020097a8(arg0, 4, arg1, 1);
 }
 
-void func_02009558(u32 arg0, u32 arg1, u32 arg2) {
-    func_020097f0(9, arg0, arg1, arg2, 0);
+void func_02009558(u32 playerIndex, u32 trackMask, u32 channelMask) {
+    /* Set which hardware channels the selected sequence tracks may allocate. */
+    func_020097f0(SOUND_COMMAND_SET_TRACK_ALLOCATABLE_CHANNEL, playerIndex, trackMask, channelMask, 0);
 }
 
 void func_02009580(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
