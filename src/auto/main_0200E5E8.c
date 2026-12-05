@@ -203,9 +203,10 @@ s32 func_0200e808(u32 arg0, u32 arg1) {
     return result;
 }
 
-s32 func_0200e830(u32 arg0, u32 arg1) {
+/* Prepare the LCD power state and queue power-off with an optional completion callback. */
+s32 func_0200e830(u32 callbackAddress, u32 callbackArgument) {
     func_0200f114();
-    return func_0200e674(0xe, 0, NULL, (void *)arg0, (void *)arg1);
+    return func_0200e674(PM_COMMAND_POWER_OFF, 0, NULL, (void *)callbackAddress, (void *)callbackArgument);
 }
 
 s32 func_0200e85c(void) {
