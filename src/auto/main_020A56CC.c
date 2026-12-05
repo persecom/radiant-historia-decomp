@@ -1,6 +1,7 @@
 /* 24 functions from 0x020A56CC to 0x020A66B8 (main), found by ds-decomp. */
 #include "common.h"
 #include "quad_renderer.h"
+#include "font_surface.h"
 extern char data_0214fe5c[], data_0214fe6c[], data_0214fe78[], data_0214fe84[], data_0214fe90[], data_0214fea0[];
 extern void *func_020a94b8(void *);
 extern void *func_020a8844(int,int,int,int);
@@ -176,12 +177,13 @@ break;
 }
 }
 
-void func_020a5bf4(u8 *arg0, void *arg1) {
-    (*(void (**)(void *))(*(u8 **)(arg0 + 4) + 4))(*(void **)(arg0 + 4));
-    if (arg1 != NULL) {
-        func_0203bc34(*(void **)(arg0 + 0), *(void **)(arg0 + 4), arg1, 0, 0, 0);
+/* Clear the display, draw optional text at the origin, and upload changed texture rows. */
+void func_020a5bf4(u8 *display, void *text) {
+    (*(void (**)(void *))(*(u8 **)(display + TEXT_DISPLAY_RENDERER) + FONT_SURFACE_CLEAR_CALLBACK))(*(void **)(display + TEXT_DISPLAY_RENDERER));
+    if (text != NULL) {
+        func_0203bc34(*(void **)(display + TEXT_DISPLAY_RESOURCES), *(void **)(display + TEXT_DISPLAY_RENDERER), text, 0, 0, 0);
     }
-    func_020a899c(*(void **)(arg0 + 4));
+    func_020a899c(*(void **)(display + TEXT_DISPLAY_RENDERER));
 }
 
 void func_020a5c40(u8 *display, void *text) {
