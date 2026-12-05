@@ -2841,6 +2841,11 @@ enum FieldManagerInitLayout {
     FIELD_MANAGER_LIST_70 = 0x70, FIELD_MANAGER_LIST_7C = 0x7c,
     FIELD_MANAGER_LIST_D0 = 0xd0
 };
+/* Embedded field tasks run actor updates and shadow rendering at separate priorities. */
+enum FieldManagerTaskLayout {
+    FIELD_MANAGER_TASK_PRIORITY = 4, FIELD_MANAGER_SHADOW_PRIORITY = 0x18,
+    FIELD_ACTOR_UPDATE_PRIORITY = 0x3ed, FIELD_SHADOW_DRAW_PRIORITY = 0x3eb
+};
 enum FieldManagerCleanupLayout {
     FIELD_MANAGER_LIST_88 = 136, FIELD_MANAGER_LIST_94 = 148,
     FIELD_MANAGER_NESTED_LISTS = 0xa0, FIELD_MANAGER_LIST_AC = 172,
