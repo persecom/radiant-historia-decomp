@@ -201,18 +201,19 @@ void func_0207c200(void) {
     }
 }
 
+/* Stop the field object scan, clear its timer, and restore flag 0x80000 on every actor. */
 void func_0207c2dc(void) {
-    u8 *p = *(u8 **)(data_021600f0 + 0x10);
+    u8 *scan = *(u8 **)(data_021600f0 + FIELD_OBJECT_SCAN_STATE);
     u8 *node;
-    *(u8 *)(p + 0) = 0;
-    *(u16 *)(p + 2) = 0;
-    node = *(u8 **)(p + 4);
+    *(u8 *)(scan + FIELD_OBJECT_SCAN_ACTIVE) = 0;
+    *(u16 *)(scan + FIELD_OBJECT_SCAN_TIMER) = 0;
+    node = *(u8 **)(scan + FIELD_OBJECT_SCAN_HEAD);
     while (node != NULL) {
-        u8 *r1 = *(u8 **)(node + 0x2c);
-        if (r1 != NULL) {
-            *(u32 *)(r1 + 0xac) |= 0x80000;
+        u8 *actor = *(u8 **)(node + FIELD_OBJECT_NODE_ACTOR);
+        if (actor != NULL) {
+            *(u32 *)(actor + 0xac) |= 0x80000;
         }
-        node = *(u8 **)(node + 0x54);
+        node = *(u8 **)(node + FIELD_OBJECT_NODE_NEXT);
     }
 }
 
