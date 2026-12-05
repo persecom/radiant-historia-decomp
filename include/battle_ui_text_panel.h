@@ -10,4 +10,11 @@ enum BattleUiTextPanelLayout {
     BATTLE_TEXT_PANEL_PRINT_REQUEST = 0x40,
     BATTLE_TEXT_PANEL_VISIBLE = 0x7c
 };
+/* Action records store the item or skill name's message ID at this offset. */
+enum BattleActionNameLayout {
+    BATTLE_ACTION_NAME_MESSAGE = 0x20,
+    BATTLE_ACTION_NAME_HIDDEN_MESSAGE = 5,
+    BATTLE_ACTION_NAME_Y = 7,
+    BATTLE_ACTION_NAME_CENTERED = 1
+};
 #endif
