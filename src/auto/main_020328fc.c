@@ -4,6 +4,7 @@
 #include "field_save_snapshot.h"
 #include "actor_motion.h"
 #include "battle_actor_work.h"
+#include "actor_row_ui.h"
 extern void func_020c2694(s32);
 extern void func_020c2734(s32,s32,s32);
 extern void func_020c2870(s32);
@@ -199,9 +200,10 @@ void *func_02032c44(void) {
     return actionEntry;
 }
 
+/* Restore the default turn-row layout after the first entry and refresh turn numbers. */
 s32 func_02032c80(void) {
     func_02031c60(1, 0x64);
-    func_0209568c(0, 1);
+    func_0209568c(ACTOR_ROW_MODE_DEFAULT, 1);
     func_0209625c();
     return 1;
 }
