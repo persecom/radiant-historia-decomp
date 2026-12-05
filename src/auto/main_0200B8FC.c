@@ -463,12 +463,13 @@ s32 func_0200c248(u32 *cursor, void *destination, u32 byteCount) {
     return result;
 }
 
-s32 func_0200c2a8(u8 *arg0, u32 arg1) {
-    *(u32 *)(arg0 + 0x30) = *(u32 *)(arg0 + 8);
-    *(u16 *)(arg0 + 0x34) = arg1;
-    *(u16 *)(arg0 + 0x36) = 0;
-    *(u32 *)(arg0 + 0x38) = 0;
-    return func_0200cb40(arg0, 2, 1);
+s32 func_0200c2a8(u8 *file, u32 directoryId) {
+    /* Initialize a directory cursor and dispatch a synchronous directory seek. */
+    *(u32 *)(file + FS_FILE_DIRECTORY_ARGUMENT) = *(u32 *)(file + FS_FILE_ARCHIVE);
+    *(u16 *)(file + FS_SEEK_DIRECTORY_ID) = directoryId;
+    *(u16 *)(file + FS_SEEK_DIRECTORY_FILE_ID) = 0;
+    *(u32 *)(file + FS_SEEK_DIRECTORY_NAME_OFFSET) = 0;
+    return func_0200cb40(file, FS_PATH_SEEK_DIRECTORY, FS_COMMAND_SYNCHRONOUS);
 }
 
 /* Seek to a filename-table directory, restoring a saved cursor or its initial position. */
