@@ -3775,7 +3775,8 @@ enum FSCommandDispatchConstants {
     FS_ARCHIVE_LAST_COMMAND_OFFSET = 0x18,
     FS_ARCHIVE_LAST_RESULT_OFFSET = 0x1c,
     FS_FILE_WAIT_QUEUE_OFFSET = 0x18,
-    FS_FILE_COMPLETION_CLEAR_FLAGS = 0xcf
+    FS_FILE_COMPLETION_CLEAR_FLAGS = 0xcf,
+    FS_FILE_INITIAL_COMMAND = FS_COMMAND_COUNT << FS_FILE_COMMAND_SHIFT
 };
 
 /* Buffered file reader uses 2 KiB sectors and a vtable-backed destination queue. */
