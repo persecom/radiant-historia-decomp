@@ -263,8 +263,9 @@ s32 func_0200e914(s32 *topBacklight, s32 *bottomBacklight) {
     return result;
 }
 
-void func_0200e974(u32 arg0) {
-    while (func_0200a6e4(8, arg0, 0) != 0) {}
+void func_0200e974(u32 commandWord) {
+    /* Retry until the power-management command word enters the PXI FIFO. */
+    while (func_0200a6e4(PM_PXI_TAG, commandWord, 0) != 0) {}
 }
 
 /* Save DMA controls and quiesce each channel before entering sleep. */
