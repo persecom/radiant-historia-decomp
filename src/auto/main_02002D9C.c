@@ -378,10 +378,11 @@ u32 func_020033ac(void) {
     }
 }
 
+/* Return the main engine BG0 character-data address selected by display registers. */
 u32 func_02003420(void) {
-    s32 offset = (*(volatile u16 *)0x04000008 & 0x3c) >> 2;
-    u32 base = ((*(volatile u32 *)0x04000000 & 0x07000000) >> 24) << 16;
-    return 0x06000000 + base + (offset << 14);
+    s32 characterBlock = (*(volatile u16 *)GX_REG_BG_CONTROL & GX_BG_CHAR_BLOCK_MASK) >> GX_BG_CHAR_BLOCK_SHIFT;
+    u32 characterBase = ((*(volatile u32 *)0x04000000 & GX_BG_CHAR_BASE_MASK) >> GX_BG_CHAR_BASE_SHIFT) << GX_BG_CHAR_BASE_BYTE_SHIFT;
+    return 0x06000000 + characterBase + (characterBlock << GX_BG_CHAR_BLOCK_BYTE_SHIFT);
 }
 
 u32 func_02003454(void) {
