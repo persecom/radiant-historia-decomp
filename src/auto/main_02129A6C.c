@@ -68,10 +68,11 @@ u32 func_02129bc8(void) {
 }
 
 #pragma intrinsics on
+/* Initialize ADX decoder jobs and key state, clear the ADXB pool, and require aligned headers. */
 void func_02129bd8(void) {
     func_02129624();
     func_02129a50();
-    __clear(data_021735a4, 976);
+    __clear(data_021735a4, ADXB_DECODER_COUNT * ADXB_DECODER_SIZE);
     func_02129bb8(0);
 }
 #pragma intrinsics off
