@@ -304,17 +304,18 @@ void func_020188b0(UnkNum_02018844 *arg0, s32 arg1) {
 void func_020188fc(void) {
 }
 
-void func_02018900(u8 *arg0, s32 arg1) {
-    s32 ret;
-    if (arg1 <= 0 || arg1 >= arg0[4]) {
+/* Reduce decimal precision with round-to-nearest, resolving exact halves to even. */
+void func_02018900(u8 *decimal, s32 retainedDigits) {
+    s32 roundingDirection;
+    if (retainedDigits <= 0 || retainedDigits >= decimal[DECIMAL_DIGIT_COUNT_OFFSET]) {
         return;
     }
-    ret = func_02018844(arg0, arg1);
-    arg0[4] = arg1;
-    if (ret < 0) {
+    roundingDirection = func_02018844(decimal, retainedDigits);
+    decimal[DECIMAL_DIGIT_COUNT_OFFSET] = retainedDigits;
+    if (roundingDirection < 0) {
         return;
     }
-    func_020188b0((void *)arg0, arg1);
+    func_020188b0((void *)decimal, retainedDigits);
 }
 
 /* Convert an unsigned 64-bit integer to most-significant-first decimal digits. */
