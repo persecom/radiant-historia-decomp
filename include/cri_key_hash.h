@@ -20,4 +20,7 @@ enum AdxbDecoderLayout {
     ADXB_QUERY_OUTPUT_CALLBACK = 0x78, ADXB_QUERY_OUTPUT_CONTEXT = 0x7c,
     ADXB_COMMIT_OUTPUT_CALLBACK = 0x80, ADXB_COMMIT_OUTPUT_CONTEXT = 0x84
 };
+/* Shared audio key state byte offset and built-in key string length. */
+#define CRI_AUDIO_KEY_ACQUIRE_COUNT_OFFSET 4
+#define CRI_DEFAULT_KEY_LENGTH 6
 #endif
