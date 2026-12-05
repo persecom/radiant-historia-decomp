@@ -51,6 +51,8 @@ enum ShopLowerPanelLayout {
     SHOP_LOWER_PANEL_ANIMATION = 1, SHOP_PANEL_ANIMATION_Y = 4,
     SHOP_LOWER_PANEL_BASE_Y = 0x87, SHOP_LOWER_PANEL_TEXTURE = 0x14
 };
+/* Texture, text, and highlight storage owned by the shop view. */
+enum { SHOP_VIEW_SIZE = 0x6cc };
 enum ShopHighlightLayout {
     SHOP_HIGHLIGHT_CURRENT = 0x6bc, SHOP_HIGHLIGHT_PREVIOUS = 0x6c0,
     SHOP_HIGHLIGHT_TIMER = 0x6c4, SHOP_HIGHLIGHT_TICKS = 4,
