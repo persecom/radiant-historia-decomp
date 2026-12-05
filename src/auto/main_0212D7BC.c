@@ -283,16 +283,17 @@ void func_0212dce4(void *arg0) {
     func_0212e5ac();
 }
 
-void func_0212dd00(void *arg0) {
-    s8 *r4 = (s8 *)arg0;
+/* Request a stop after pending I/O, or immediately return an inactive reader to idle. */
+void func_0212dd00(void *readerPtr) {
+    s8 *reader = (s8 *)readerPtr;
     func_0212e57c();
-    if (r4[1] == 2 && r4[2] == 1) {
-        r4[0x4c] = 1;
-        if (r4[0x4b] == 1) {
-            r4[0x4b] = 0;
+    if (reader[BUFFERED_READ_STATE] == 2 && reader[BUFFERED_READ_IO_PENDING] == 1) {
+        reader[BUFFERED_READ_STOPPED] = 1;
+        if (reader[BUFFERED_READ_RESET_PENDING] == 1) {
+            reader[BUFFERED_READ_RESET_PENDING] = 0;
         }
     } else {
-        r4[1] = 1;
+        reader[BUFFERED_READ_STATE] = 1;
     }
     func_0212e588();
 }
