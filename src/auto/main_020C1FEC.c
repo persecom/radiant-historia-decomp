@@ -361,11 +361,12 @@ void *func_020c2b20(u8 groupId) {
 }
 
 void func_020c2b98(void) {
-    void *node;
-    while ((node = *(void **)(data_02160090 + 0x48)) != NULL) {
-        linked_list_remove(data_02160090 + 0x48, node);
-        if (node != NULL) {
-            func_0210c5dc(node);
+    /* Remove and free all active battle turn-order entries. */
+    void *entry;
+    while ((entry = *(void **)(data_02160090 + BATTLE_ORDER_ACTIVE_LIST)) != NULL) {
+        linked_list_remove(data_02160090 + BATTLE_ORDER_ACTIVE_LIST, entry);
+        if (entry != NULL) {
+            func_0210c5dc(entry);
         }
     }
 }
