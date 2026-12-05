@@ -100,8 +100,8 @@ s32 func_020ea188(u8 *arg0, s32 id, u8 type)
     data_02160a80[1] = func_0210cd20(file, zero);
     data_02160a80[2] = func_0210cd20(file, zero);
     data_02160a80[3] = func_0210cd20(file, zero);
-    func_021091b4();
   }
+  func_021091b4();
   if (data_02160a80[1] && data_02160a80[2] && data_02160a80[3])
   {
     if (type == 0)
