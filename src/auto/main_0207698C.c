@@ -21,9 +21,7 @@ extern void *func_021092d8(void *);
 extern void *func_0210c594(s32, void *);
 extern char *func_0210cd20(void *, s32);
 
-typedef struct Unk14 {
-    u16 unk[7];
-} Unk14;
+typedef SolidQuadWords Unk14;
 
 extern const Unk14 data_02140c40;
 
