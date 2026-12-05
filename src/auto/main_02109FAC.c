@@ -291,11 +291,12 @@ void *func_0210a4c0(void) {
     return data_02162614;
 }
 
+/* Allocate a character image proxy and clear its owned texture VRAM key. */
 void *func_0210a4cc(void) {
-    u8 *p = func_0210c594(0x34, data_02155c3c);
+    u8 *imageProxy = func_0210c594(CHARACTER_PROXY_BYTES, data_02155c3c);
     func_02118594();
-    *(u32 *)(p + 0x24) = 0;
-    return p;
+    *(u32 *)(imageProxy + CHARACTER_PROXY_TEXTURE_KEY * sizeof(u32)) = 0;
+    return imageProxy;
 }
 
 s32 func_0210a4fc(void *imageProxy, s32 resourceName, s32 target) {
