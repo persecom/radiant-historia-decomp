@@ -522,16 +522,17 @@ BOOL func_02107594(u8 *resource, char *screenPath, char *characterPath, char *pa
     return 1;
 }
 
-void func_021075fc(void *arg0, s32 arg1) {
-    if (arg1 != 0) {
-        if (arg1 == 1) {
+/* Clear the selected engine's background transform registration and free its allocation. */
+void func_021075fc(void *transformAllocation, s32 engine) {
+    if (engine != 0) {
+        if (engine == 1) {
             data_02161070[5] = NULL;
         }
     } else {
         data_02161070[0] = NULL;
     }
-    if (arg0 != NULL) {
-        func_0210c5dc(arg0);
+    if (transformAllocation != NULL) {
+        func_0210c5dc(transformAllocation);
     }
 }
 
