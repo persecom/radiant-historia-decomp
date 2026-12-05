@@ -446,20 +446,21 @@ s32 func_02032294(u8 *arg0) {
     return a + b;
 }
 
-void func_020322ec(s16 arg0) {
-    u8 *p = (u8 *)data_02160090;
-    if (arg0 >= 10) {
+/* Fill upcoming battle turn groups and clamp the next group index. */
+void func_020322ec(s16 previewCount) {
+    u8 *battleOrder = (u8 *)data_02160090;
+    if (previewCount >= BATTLE_ORDER_PREVIEW_COUNT) {
         return;
     }
     do {
-        func_020c2708((u8)*(u16 *)(p + 0x78));
-        func_020c2870((u8)*(u16 *)(p + 0x78));
-        *(volatile u16 *)(p + 0x78) += 1;
-        if (*(volatile u16 *)(p + 0x78) > 0x19) {
-            *(volatile u16 *)(p + 0x78) = 0x19;
+        func_020c2708((u8)*(u16 *)(battleOrder + BATTLE_ORDER_NEXT_GROUP));
+        func_020c2870((u8)*(u16 *)(battleOrder + BATTLE_ORDER_NEXT_GROUP));
+        *(volatile u16 *)(battleOrder + BATTLE_ORDER_NEXT_GROUP) += 1;
+        if (*(volatile u16 *)(battleOrder + BATTLE_ORDER_NEXT_GROUP) > BATTLE_ORDER_LAST_GROUP) {
+            *(volatile u16 *)(battleOrder + BATTLE_ORDER_NEXT_GROUP) = BATTLE_ORDER_LAST_GROUP;
         }
-        arg0++;
-    } while (arg0 <= 10);
+        previewCount++;
+    } while (previewCount <= BATTLE_ORDER_PREVIEW_COUNT);
 }
 
 void func_020c2694(void);
