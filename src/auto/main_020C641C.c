@@ -488,12 +488,12 @@ void func_020c6de0(void *arg0) {
 
 /* Draw the widget's image with its polygon alpha, unless fully transparent. */
 s32 func_020c6df4(u8 *widget) {
-    u8 alpha = widget[0x42];
+    u8 alpha = widget[UI_IMAGE_WIDGET_ALPHA];
     if (alpha == 0) {
         return 0;
     }
-    REG_G3_POLYGON_ATTR = (alpha << 16) | 0xc0;
-    func_020c6e2c(widget, widget + 0x30);
+    REG_G3_POLYGON_ATTR = (alpha << 16) | UI_IMAGE_POLYGON_DRAW_BOTH_FACES;
+    func_020c6e2c(widget, widget + UI_IMAGE_WIDGET_IMAGE);
     return 0;
 }
 
