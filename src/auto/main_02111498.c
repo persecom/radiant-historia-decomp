@@ -367,15 +367,16 @@ void func_02111bf0(u8 *list) {
     }
 }
 
-void func_02111ccc(u8 *arg0) {
-    u8 *node = *(u8 **)(arg0 + 0x38);
-    while (node != NULL) {
-        u8 *next = *(u8 **)(node + 0x10);
-        linked_list_remove(arg0 + 0x38, node);
-        if (node != NULL) {
-            func_0210c5dc(node);
+void func_02111ccc(u8 *list) {
+    /* Unlink and free every entry owned by the list. */
+    u8 *entry = *(u8 **)(list + UI_LIST_ENTRIES);
+    while (entry != NULL) {
+        u8 *nextEntry = *(u8 **)(entry + UI_LIST_ENTRY_LINK_OFFSET + INTRUSIVE_LINK_NEXT);
+        linked_list_remove(list + UI_LIST_ENTRIES, entry);
+        if (entry != NULL) {
+            func_0210c5dc(entry);
         }
-        node = next;
+        entry = nextEntry;
     }
 }
 
