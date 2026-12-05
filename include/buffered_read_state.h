@@ -1,5 +1,8 @@
 #ifndef BUFFERED_READ_STATE_H
 #define BUFFERED_READ_STATE_H
+
+/* Size of one pooled reader, including its callback and transfer limits. */
+enum { BUFFERED_READ_STORAGE_SIZE = 0x64 };
 /* Reader prefix used when restarting a buffered transfer. */
 typedef struct BufferedReadRestartState {
     u8 allocated, state, ioPending, poolKind;
