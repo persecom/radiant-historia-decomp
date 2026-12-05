@@ -4118,6 +4118,7 @@ enum EventScriptWaitFlags {
 };
 
 enum BufferedReadLayout {
+    BUFFERED_READ_POOL_COUNT = 10, BUFFERED_READ_POOL_LOCK_WORD = 3,
     BUFFERED_READ_ALLOCATED = 0,
     BUFFERED_READ_STATE = 1, BUFFERED_READ_IO_PENDING = 2,
 BUFFERED_READ_POOL_KIND = 3, /* Set to 1 by the pool selected for requests below 0x100. */
