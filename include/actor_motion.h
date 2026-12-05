@@ -81,6 +81,14 @@ enum ActorFormationReturnConstant {
     ACTOR_FORMATION_RETURN_EFFECT = 107
 };
 
+/* Field walking/running selects a default speed unless a saved speed is active. */
+enum ActorFieldMoveAnimation {
+    ACTOR_SAVED_MOVE_SPEED = 0x9e,
+    ACTOR_FIELD_WALK_SPEED = 3, ACTOR_FIELD_RUN_SPEED = 6,
+    ACTOR_FIELD_IDLE_MODE = 0, ACTOR_FIELD_WALK_MODE = 1,
+    ACTOR_FIELD_RUN_MODE = 2
+};
+
 #define ACTOR_MOVEMENT_COLLISION_ENABLED 1
 #define ACTOR_MOVE_CONTACT_DISTANCE 3
 #define ACTOR_MOVE_BURST_LAST_TICK 7
