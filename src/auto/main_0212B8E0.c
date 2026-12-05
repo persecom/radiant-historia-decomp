@@ -528,19 +528,20 @@ void func_0212c4b8(u32 arg0) {
     data_02156cd8[0] = arg0;
 }
 
+/* Run all ADXT service groups, group 5, or groups 6 and 7 according to the resolved mode. */
 s32 func_0212c4c8(void) {
-    s32 v = func_0212c54c(data_02156cd8[0]);
-    switch (v) {
-    case -1:
-    case 0:
+    s32 serviceMode = func_0212c54c(data_02156cd8[0]);
+    switch (serviceMode) {
+    case ADXT_SERVICE_AUTO:
+    case ADXT_SERVICE_NONE:
         break;
-    case 1:
+    case ADXT_SERVICE_ALL:
         func_0212c520();
         break;
-    case 2:
+    case ADXT_SERVICE_GROUP_5:
         func_021384f0();
         break;
-    case 3:
+    case ADXT_SERVICE_GROUPS_6_7:
         func_02138500();
         func_02138510();
         break;
