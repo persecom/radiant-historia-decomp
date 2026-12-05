@@ -110,16 +110,17 @@ s32 func_0200b844(char *path) {
     return length;
 }
 
-void func_0200b888(u32 *arg0) {
-    arg0[2] = 0;
-    arg0[1] = 0;
-    arg0[0] = 0;
-    arg0[7] = 0;
-    arg0[6] = 0;
-    arg0[3] = 0;
-    arg0[3] |= 0x2300;
-    arg0[4] = 0;
-    arg0[5] = 0;
+void func_0200b888(u32 *file) {
+    /* Initialize file links, archive, command state, result, and waiter queue. */
+    file[FS_FILE_ARCHIVE_OFFSET / sizeof(u32)] = 0;
+    file[1] = 0;
+    file[0] = 0;
+    file[7] = 0;
+    file[FS_FILE_WAIT_QUEUE_OFFSET / sizeof(u32)] = 0;
+    file[FS_FILE_FLAGS_OFFSET / sizeof(u32)] = 0;
+    file[FS_FILE_FLAGS_OFFSET / sizeof(u32)] |= FS_FILE_INITIAL_COMMAND;
+    file[FS_FILE_ARGUMENTS_OFFSET / sizeof(u32)] = 0;
+    file[FS_FILE_RESULT_OFFSET / sizeof(u32)] = 0;
 }
 
 /* Request cancellation of a busy file command with interrupts disabled. */
