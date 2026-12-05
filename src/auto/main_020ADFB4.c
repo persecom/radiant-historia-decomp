@@ -1,6 +1,7 @@
 /* 23 functions from 0x020ADE8C to 0x020AEDC0 (main), found by ds-decomp. */
 #include "common.h"
 #include "shop_ui.h"
+#include "quad_renderer.h"
 extern u8 *func_020b3fd8(void);
 extern u8 *func_020b4008(u32);
 extern s32 func_020b3f14(u16);
@@ -51,19 +52,20 @@ void func_020adfe8(u16 arg0, u8 arg1) {
     *(u32 *)0x40004A4 = (arg1 << 24) | 0xC0 | (arg0 << 16);
 }
 
-void func_020ae004(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, s16 arg7, s16 arg8) {
-    s16 buf[10];
-    buf[0] = 1;
-    buf[1] = arg1;
-    buf[2] = arg2;
-    buf[3] = arg3;
-    buf[4] = arg4;
-    buf[5] = arg5;
-    buf[6] = arg6;
-    buf[7] = arg0;
-    buf[8] = arg7;
-    buf[9] = arg8;
-    func_021098ac(buf);
+/* Draw a shop texture region at the requested position and display size. */
+void func_020ae004(s16 z, s16 textureX, s16 textureY, s16 textureWidth, s16 textureHeight, s16 x, s16 y, s16 displayWidth, s16 displayHeight) {
+    s16 descriptor[10];
+    descriptor[QUAD_DESC_FLAGS] = QUAD_DESC_EXPLICIT_DISPLAY_SIZE;
+    descriptor[QUAD_DESC_TEXTURE_X] = textureX;
+    descriptor[QUAD_DESC_TEXTURE_Y] = textureY;
+    descriptor[QUAD_DESC_TEXTURE_WIDTH] = textureWidth;
+    descriptor[QUAD_DESC_TEXTURE_HEIGHT] = textureHeight;
+    descriptor[QUAD_DESC_POSITION_X] = x;
+    descriptor[QUAD_DESC_POSITION_Y] = y;
+    descriptor[QUAD_DESC_POSITION_Z] = z;
+    descriptor[QUAD_DESC_DISPLAY_WIDTH] = displayWidth;
+    descriptor[QUAD_DESC_DISPLAY_HEIGHT] = displayHeight;
+    func_021098ac(descriptor);
 }
 
 /* Return the requested decimal place (one is units), or a blank for a leading zero. */
