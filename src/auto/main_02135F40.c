@@ -324,9 +324,10 @@ u32 func_02136944(u8 *arg0) {
 
 extern volatile u32 data_02175c58[2];
 void func_02136958(void) {
-    data_02175c58[1]++;
-    if (data_02175c58[1] == 1) {
-        data_02175c58[0] = 0;
+    /* Retain the stream library and reset its shared state word for the first user. */
+    data_02175c58[STREAM_LIBRARY_REFERENCE_COUNT_WORD]++;
+    if (data_02175c58[STREAM_LIBRARY_REFERENCE_COUNT_WORD] == 1) {
+        data_02175c58[STREAM_LIBRARY_FIELD_00_WORD] = 0;
     }
 }
 
