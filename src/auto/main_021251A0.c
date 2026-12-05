@@ -93,9 +93,10 @@ void func_021251d0(u32 sourceAddress, u32 paletteOffset, u32 byteCount) {
 extern void func_02003ff8(void);
 extern void func_02004084(u32, u32, u32);
 extern void func_020040f8(void);
-void func_021251fc(u32 arg0, u32 arg1, u32 arg2) {
+/* Upload main BG extended palette bytes and restore the original VRAM bank mapping. */
+void func_021251fc(u32 sourceAddress, u32 paletteOffset, u32 byteCount) {
     func_02003ff8();
-    func_02004084(arg0, arg1, arg2);
+    func_02004084(sourceAddress, paletteOffset, byteCount);
     func_020040f8();
 }
 
