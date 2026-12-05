@@ -556,14 +556,15 @@ void func_02005944(s32 timerIndex, u32 callback, u32 callbackArgument) {
     *(volatile u32 *)((u8 *)data_0215cdb0 + recordOffset) = 1;
 }
 #pragma optimization_level 4
-u32 func_02005988(u32 arg0) {
-    u16 ime = *(volatile u16 *)0x04000208;
-    *(volatile u16 *)0x04000208 = 0;
-    u32 old = *(volatile u32 *)0x04000210;
-    *(volatile u32 *)0x04000210 = arg0;
-    *(volatile u16 *)0x04000208;
-    *(volatile u16 *)0x04000208 = ime;
-    return old;
+u32 func_02005988(u32 interruptMask) {
+    /* Replace the enabled IRQ mask with master interrupts disabled, returning the old mask. */
+    u16 masterEnable = *(volatile u16 *)OS_IRQ_MASTER_ENABLE_REGISTER;
+    *(volatile u16 *)OS_IRQ_MASTER_ENABLE_REGISTER = 0;
+    u32 previousMask = *(volatile u32 *)(OS_IRQ_MASTER_ENABLE_REGISTER + OS_IRQ_ENABLE_OFFSET);
+    *(volatile u32 *)(OS_IRQ_MASTER_ENABLE_REGISTER + OS_IRQ_ENABLE_OFFSET) = interruptMask;
+    *(volatile u16 *)OS_IRQ_MASTER_ENABLE_REGISTER;
+    *(volatile u16 *)OS_IRQ_MASTER_ENABLE_REGISTER = masterEnable;
+    return previousMask;
 }
 
 /* Enable the requested interrupt sources atomically and return the previous mask. */
