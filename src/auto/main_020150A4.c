@@ -188,11 +188,12 @@ s32 func_020150a4(s32 (*write)(void *, const u8 *, u32),void *ctx,const u8 *fmt,
     }
     return total;
 }
-s32 func_02015950(Unk_02015950 *arg0, void *arg1, u32 arg2) {
-    if (arg0->field_8 + arg2 > arg0->field_4) {
-        arg2 = arg0->field_4 - arg0->field_8;
+/* Append as many formatting output bytes as the bounded buffer can hold. */
+s32 func_02015950(Unk_02015950 *output, void *text, u32 length) {
+    if (output->field_8 + length > output->field_4) {
+        length = output->field_4 - output->field_8;
     }
-    func_02013858(arg0->field_0 + arg0->field_8, arg1, arg2);
-    arg0->field_8 += arg2;
+    func_02013858(output->field_0 + output->field_8, text, length);
+    output->field_8 += length;
     return 1;
 }
