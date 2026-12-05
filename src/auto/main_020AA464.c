@@ -239,14 +239,15 @@ u8 *func_020aa818(u8 **arg0, u16 arg1) {
     return NULL;
 }
 
+/* Create the world map marker list from the active script sheet's selected entry. */
 void func_020aa850(void) {
-    u32 local;
-    u8 *p = data_021600e4;
-    u16 *r4 = func_02103c6c(&local, func_020bdd40());
-    if (r4 != NULL) {
-        void *list = func_020aa740();
-        *(void **)(p + 0x13f4) = list;
-        func_020aa894(func_020aa7c0(list, *r4));
+    u32 selectionStorage;
+    u8 *map = data_021600e4;
+    u16 *selection = func_02103c6c(&selectionStorage, func_020bdd40());
+    if (selection != NULL) {
+        void *markers = func_020aa740();
+        *(void **)(map + UI_GRID_OWNED_LIST) = markers;
+        func_020aa894(func_020aa7c0(markers, *selection));
     }
 }
 
