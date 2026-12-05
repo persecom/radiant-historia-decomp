@@ -57,10 +57,11 @@ void *func_02109f3c(u32 dataAddress)
     return NULL;
 }
 #pragma opt_schedule on
-s32 func_02109f84(u32 arg0) {
-    u8 *p = func_02109f3c(arg0);
-    if (p == NULL) {
+/* Report whether the cached file has at least two references. */
+s32 func_02109f84(u32 dataAddress) {
+    u8 *entry = func_02109f3c(dataAddress);
+    if (entry == NULL) {
         return 0;
     }
-    return *(u16 *)(p + 0x14) >= 2;
+    return *(u16 *)(entry + FILE_CACHE_REFERENCES) >= 2;
 }
