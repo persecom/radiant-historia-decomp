@@ -481,7 +481,8 @@ void func_02135c8c(void *arg0) {
 
 extern void *memset(void *, int, unsigned long);
 void func_02135ccc(void) {
-    __clear(data_02175ab8, 0x1a0);
+    /* Reset the eight RNA voices and restore their default rate conversion and mode. */
+    __clear(data_02175ab8, RNA_VOICE_COUNT * RNA_VOICE_SIZE);
     data_02175ab4 = 0;
     func_02135d4c(0, 1);
     func_02135d24(2);
