@@ -362,14 +362,15 @@ void func_020fcd54(void) {
     data_02160c74.unk_04 = NULL;
 }
 
-void func_020fce30(s32 arg0, s32 arg1, u8 arg2, u8 arg3) {
+/* Queue a numeric overlay display and restart it at its first text slot. */
+void func_020fce30(s32 displayKind, s32 value, u8 count, u8 textVariant) {
     if (data_02160c74.unk_04 == NULL) {
         return;
     }
-    data_02160c74.unk_04->unk_2f4 = arg0;
-    data_02160c74.unk_04->unk_2fc = arg1;
-    data_02160c74.unk_04->unk_2f8 = arg2;
-    data_02160c74.unk_04->unk_301 = arg3;
+    data_02160c74.unk_04->unk_2f4 = displayKind;
+    data_02160c74.unk_04->unk_2fc = value;
+    data_02160c74.unk_04->unk_2f8 = count;
+    data_02160c74.unk_04->unk_301 = textVariant;
     data_02160c74.unk_04->unk_300 = 0;
     data_02160c74.unk_04->unk_2f0 = 1;
 }
