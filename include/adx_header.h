@@ -1,6 +1,12 @@
 #ifndef ADX_HEADER_H
 #define ADX_HEADER_H
 
+/* Fixed-size ADXT pool slot; a set in-use byte marks allocated players. */
+typedef struct AdxtPlayerSlot {
+    s8 inUse;
+    u8 unk_01[0xc3];
+} AdxtPlayerSlot;
+
 /* RNA error reporting retains up to 255 message bytes in its shared buffer. */
 enum { RNA_ERROR_MESSAGE_COPY_BYTES = 0xff };
 
