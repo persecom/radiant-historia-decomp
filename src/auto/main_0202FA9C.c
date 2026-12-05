@@ -1,5 +1,6 @@
 /* 14 functions from 0x0202EC9C to 0x0202FB50 (main), found by ds-decomp. */
 #include "common.h"
+#include "battle_unit_alloc.h"
 
 extern void *data_02160084;
 extern void *data_02160088;
@@ -35,12 +36,13 @@ void linked_list_remove(void *, void *);
 void func_0202f4d8(void *);
 
 #pragma optimization_level 0
+/* Allocate a zeroed battle unit with an empty status list and buff list. */
 void *func_0202fa9c(void) {
-    u8 *ptr = NULL;
-    ptr = (u8 *)func_0210c594(0xcc, data_02155c3c);
-    *(void **)(ptr + 0x60) = func_020224cc();
-    func_021167ac(ptr + 0xc0, 8);
-    return ptr;
+    u8 *unit = NULL;
+    unit = (u8 *)func_0210c594(BATTLE_UNIT_ALLOCATION_BYTES, data_02155c3c);
+    *(void **)(unit + BATTLE_UNIT_STATUS_LIST) = func_020224cc();
+    func_021167ac(unit + BATTLE_UNIT_BUFF_LIST, BATTLE_UNIT_BUFF_LINK_OFFSET);
+    return unit;
 }
 #pragma optimization_level reset
 void func_0202fad8(u8 *context) {
