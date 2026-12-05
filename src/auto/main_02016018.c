@@ -312,19 +312,20 @@ copy_bytes:
     return destination;
 }
 #pragma pop
-char *func_02016e88(char *dst, const char *src, u32 n) {
-    const u8 *p = (const u8 *)src;
-    u8 *q = (u8 *)dst;
-    while (n) {
-        if (!(*q++ = *p++)) {
-            while (--n) {
-                *q++ = 0;
+/* Copy at most byteCount string bytes, padding the remainder with zeroes. */
+char *func_02016e88(char *destination, const char *source, u32 byteCount) {
+    const u8 *input = (const u8 *)source;
+    u8 *output = (u8 *)destination;
+    while (byteCount) {
+        if (!(*output++ = *input++)) {
+            while (--byteCount) {
+                *output++ = 0;
             }
             break;
         }
-        n--;
+        byteCount--;
     }
-    return dst;
+    return destination;
 }
 
 char *func_02016ed8(char *dst, const char *src) {
