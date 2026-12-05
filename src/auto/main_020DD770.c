@@ -191,14 +191,15 @@ void *func_020ddab4(u8 arg0) {
     return NULL;
 }
 
-void *func_020ddb00(u8 arg0) {
-    u8 *node = *(u8 **)(data_02160a68.unk04 + 0xac);
-    while (node != NULL) {
-        u8 *sub = *(u8 **)(node + 0x118);
-        if (*(s32 *)(sub + 0x4) >= 1 && (*(u32 *)(sub + 0x78) & 0x20) == 0 && *(u8 *)(sub + 0x0) == arg0) {
-            return node;
+/* Find the first eligible battle actor on the requested side with a positive field_04. */
+void *func_020ddb00(u8 side) {
+    u8 *actor = *(u8 **)(data_02160a68.unk04 + ACTOR_MANAGER_BATTLE_LIST);
+    while (actor != NULL) {
+        u8 *battleStats = *(u8 **)(actor + ACTOR_BATTLE_STATS);
+        if (*(s32 *)(battleStats + ACTOR_BATTLE_FIELD_04) >= 1 && (*(u32 *)(battleStats + ACTOR_BATTLE_STATUS_FLAGS) & ACTOR_BATTLE_LOOKUP_EXCLUDED) == 0 && *(u8 *)(battleStats + ACTOR_BATTLE_SIDE) == side) {
+            return actor;
         }
-        node = *(u8 **)(node + 0x16c);
+        actor = *(u8 **)(actor + ACTOR_BATTLE_NEXT);
     }
     return NULL;
 }
