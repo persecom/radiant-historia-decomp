@@ -126,12 +126,13 @@ void func_020c8a6c(u8 *widget, s32 offsetX, s32 offsetY) {
     func_020c80ac(widget, offsetX, offsetY);
 }
 
-u8 *func_020c8adc(u8 *arg0) {
-    u8 *obj = ui_child_list_get(*(void **)(arg0 + 0x54), 0);
-    if (obj != NULL) {
-        return obj;
+/* Return content child zero, creating a type-four widget when its slot is empty. */
+u8 *func_020c8adc(u8 *widget) {
+    u8 *child = ui_child_list_get(*(void **)(widget + UI_RELATIVE_DEPTH_CHILDREN), 0);
+    if (child != NULL) {
+        return child;
     }
-    return func_020c9b24(*(void **)(arg0 + 0x54), 0, 4);
+    return func_020c9b24(*(void **)(widget + UI_RELATIVE_DEPTH_CHILDREN), 0, 4);
 }
 
 /* Return content child 1, creating it and applying the widget's position if absent. */
