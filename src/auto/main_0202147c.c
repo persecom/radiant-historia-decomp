@@ -77,12 +77,13 @@ void func_02021514(void) {
     func_020213c4(p + 4, 0x1688, p[2]);
 }
 
-void func_0202153c(s32 arg0) {
-    if (data_02160054[2] != 0) {
-        data_02160054[2] = 0;
+/* Decode an encoded save payload before completing the save operation. */
+void func_0202153c(s32 result) {
+    if (data_02160054[SAVE_LOAD_REPAIR_INDEX] != 0) {
+        data_02160054[SAVE_LOAD_REPAIR_INDEX] = 0;
         func_02021514();
     }
-    func_0202147c(arg0);
+    func_0202147c(result);
 }
 
 s32 func_02021570(u32 *saveHeader, u32 expectedKind, u32 expectedRecordBytes) {
