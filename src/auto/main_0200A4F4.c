@@ -71,22 +71,23 @@ void func_0200a4fc(u8 *arg0, s32 arg1, u32 arg2) {
     func_02009880();
 }
 
-s32 func_0200a530(u8 *arg0, s32 arg1) {
-    u32 off;
-    s32 ret;
+/* Resolve a wave archive entry from an archive-relative offset or an absolute address under the sound mutex. */
+s32 func_0200a530(u8 *waveArchive, s32 waveIndex) {
+    u32 waveOffsetOrAddress;
+    s32 waveAddress;
     func_0200986c();
-    off = *(u32 *)(arg0 + arg1 * 4 + 0x3c);
-    if (off != 0) {
-        if (off < 0x2000000) {
-            ret = (s32)(arg0 + off);
+    waveOffsetOrAddress = *(u32 *)(waveArchive + waveIndex * 4 + WAVE_ARCHIVE_TABLE);
+    if (waveOffsetOrAddress != 0) {
+        if (waveOffsetOrAddress < WAVE_ARCHIVE_ABSOLUTE_ADDRESS_MIN) {
+            waveAddress = (s32)(waveArchive + waveOffsetOrAddress);
         } else {
-            ret = (s32)off;
+            waveAddress = (s32)waveOffsetOrAddress;
         }
     } else {
-        ret = 0;
+        waveAddress = 0;
     }
     func_02009880();
-    return ret;
+    return waveAddress;
 }
 
 void func_0200a56c(void) {
