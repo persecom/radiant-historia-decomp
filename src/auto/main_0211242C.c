@@ -119,14 +119,15 @@ u16 func_02112620(u8 *arg0) {
     return *(u16 *)(arg0 + 0x9a);
 }
 
-void func_02112628(u8 *arg0, u16 arg1, u16 arg2, u16 arg3) {
-    u8 *obj = ui_child_list_get(*(void **)(arg0 + 0x8c), arg1);
-    *(u16 *)(obj + 0x3e) = arg2;
-    *(u16 *)(obj + 0x40) = arg3;
-    if (((s32 (*)(u8 *))(*(void **)(obj + 0x28)))(obj) == 5) {
-        ui_widget_layout_slices(obj);
+void func_02112628(u8 *panel, u16 childIndex, u16 width, u16 height) {
+    /* Resize a panel child, relayout slices, and update the inset scroll viewport. */
+    u8 *child = ui_child_list_get(*(void **)(panel + UI_PANEL_RESIZE_CHILDREN), childIndex);
+    *(u16 *)(child + UI_PANEL_WIDGET_WIDTH) = width;
+    *(u16 *)(child + UI_PANEL_WIDGET_HEIGHT) = height;
+    if (((s32 (*)(u8 *))(*(void **)(child + UI_DEPTH_CHILD_GET_KIND)))(child) == UI_PANEL_SLICE_WIDGET_KIND) {
+        ui_widget_layout_slices(child);
     }
-    func_020c94c8(*(void **)(arg0 + 0x6c), (u16)(arg2 - 8), (u16)(arg3 - 8));
+    func_020c94c8(*(void **)(panel + UI_PANEL_SCROLL_VIEWPORT), (u16)(width - UI_PANEL_VIEWPORT_INSET), (u16)(height - UI_PANEL_VIEWPORT_INSET));
 }
 
 void *func_02112688(u8 *arg0) {
