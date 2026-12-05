@@ -135,7 +135,8 @@ enum MenuRowTextLayout {
     MENU_ROW_TEXT_DRAWABLE = 0xb4, MENU_ROW_TEXT_PRINTER = 0xb8,
     MENU_ROW_TEXT_CURSOR = 0xec, MENU_ROW_TEXT_X = 0x44,
     MENU_ROW_TEXT_Y = 0x48, MENU_ROW_TEXT_Z = 0x4c,
-    MENU_ROW_TEXT_DEPTH = 0x2bc000, MENU_ROW_TEXT_BOTTOM = 197
+    MENU_ROW_TEXT_DEPTH = 0x2bc000, MENU_ROW_TEXT_BOTTOM = 197,
+    PROMPT_TEXT_PRINTER = 0x38
 };
 
 /* Textured overlay owns update/draw scheduler nodes and a texture resource list. */
