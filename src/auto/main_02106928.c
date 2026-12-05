@@ -3,6 +3,7 @@
 #include "screen_texture.h"
 #include "gx_registers.h"
 #include "quad_renderer.h"
+#include "card_transfer.h"
 
 typedef AnimatedOverlayQuad UnkNode_02106aa0;
 
@@ -387,10 +388,11 @@ u32 func_02107294(void) {
     return data_0216106c;
 }
 
-void func_021072d0(u32 arg0, u32 arg1, u32 arg2) {
+/* Lock backup access and start an asynchronous write with readback verification. */
+void func_021072d0(u32 backupOffset, u32 sourceAddress, u32 byteCount) {
     func_021071fc();
     data_0216106c = 1;
-    func_020105e0(arg1, arg0, arg2, 0, 0, 1, 8, 10, 2);
+    func_020105e0(sourceAddress, backupOffset, byteCount, 0, 0, 1, 8, 10, CARD_TRANSFER_WRITE_VERIFY);
 }
 
 void func_02107334(u32 arg0, u32 arg1, u32 arg2) {
