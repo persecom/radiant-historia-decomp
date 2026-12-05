@@ -321,12 +321,13 @@ void func_020c8008(u8 *widget, u8 depth) {
     *(u8 *)(widget + UI_DEPTH_CHILD_DEPTH) = depth;
 }
 
-void func_020c805c(u8 *arg0, s32 arg1) {
-    u16 i;
-    u32 count = func_020c9c34(*(void **)(arg0 + 0x4c));
-    for (i = 0; i < count; i++) {
-        u8 *obj = ui_child_list_get(*(void **)(arg0 + 0x4c), i);
-        ((void (*)(u8 *, s32))(*(void **)(obj + 0x20)))(obj, arg1);
+/* Apply the same alpha value to every child of a slice widget. */
+void func_020c805c(u8 *widget, s32 alpha) {
+    u16 childIndex;
+    u32 childCount = func_020c9c34(*(void **)(widget + UI_WIDGET_SLICE_CHILDREN));
+    for (childIndex = 0; childIndex < childCount; childIndex++) {
+        u8 *child = ui_child_list_get(*(void **)(widget + UI_WIDGET_SLICE_CHILDREN), childIndex);
+        ((void (*)(u8 *, s32))(*(void **)(child + UI_FADE_SET_ALPHA)))(child, alpha);
     }
 }
 
