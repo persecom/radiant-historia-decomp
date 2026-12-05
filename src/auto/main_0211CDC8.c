@@ -93,11 +93,12 @@ void func_0211cee4(u8 *arg0, u32 arg1) {
     *(u32 *)(arg0 + 0x2c) = arg1;
 }
 
-void func_0211ceec(u8 *arg0, BOOL arg1) {
-if(arg1) func_02004588();
-func_020045bc(arg0+*(u32 *)(arg0+0x38),(*(u32 *)(arg0+0x2c)&0xffff)<<3,*(u16 *)(arg0+0x30)<<3);
-*(u16 *)(arg0+0x32)|=1;
-if(arg1)func_0200462c();
+/* Upload the resource's texture palette, optionally opening and closing the VRAM transfer session. */
+void func_0211ceec(u8 *textureResource, BOOL manageTransfer) {
+    if (manageTransfer) func_02004588();
+    func_020045bc(textureResource + *(u32 *)(textureResource + TEXTURE_RESOURCE_PALETTE_DATA), (*(u32 *)(textureResource + TEXTURE_RESOURCE_PALETTE_KEY) & 0xffff) << 3, *(u16 *)(textureResource + TEXTURE_RESOURCE_PALETTE_SIZE) << 3);
+    *(u16 *)(textureResource + TEXTURE_RESOURCE_PALETTE_FLAGS) |= TEXTURE_RESOURCE_LOADED;
+    if (manageTransfer) func_0200462c();
 }
 
 #pragma schedule off
