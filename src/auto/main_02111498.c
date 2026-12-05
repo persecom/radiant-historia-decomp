@@ -149,13 +149,14 @@ void func_02111638(u8 *arg0) {
     arg0[0x44] = 4;
 }
 
-void func_0211164c(u8 *arg0) {
-    if (*(u32 *)(arg0 + 0x40) == 0) {
+/* Advance the row's confirmation pulse countdown and clear it when it expires. */
+void func_0211164c(u8 *row) {
+    if (*(u32 *)(row + UI_LIST_ROW_PULSE_ACTIVE) == 0) {
         return;
     }
-    arg0[0x44] -= 1;
-    if (arg0[0x44] == 0) {
-        *(u32 *)(arg0 + 0x40) = 0;
+    row[UI_LIST_ROW_PULSE_COUNTDOWN] -= 1;
+    if (row[UI_LIST_ROW_PULSE_COUNTDOWN] == 0) {
+        *(u32 *)(row + UI_LIST_ROW_PULSE_ACTIVE) = 0;
     }
 }
 
