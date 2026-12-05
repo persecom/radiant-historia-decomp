@@ -142,20 +142,21 @@ void *func_0210a984(s32 baseName) {
     return palette;
 }
 
-void func_0210aa14(void *arg0) {
-    void *p;
-    if (arg0 == NULL) {
+void func_0210aa14(void *palette) {
+    /* Release the VRAM key and memory of a palette that is not owned by the cache. */
+    void *vramKey;
+    if (palette == NULL) {
         return;
     }
-    if (*(s32 *)((u8 *)arg0 + 0x20) != 0) {
+    if (*(s32 *)((u8 *)palette + PALETTE_RESOURCE_CACHE_FLAG_OFFSET) != 0) {
         return;
     }
-    p = *(void **)((u8 *)arg0 + 0x14);
-    if (p != NULL) {
-        ((void (*)(void *))data_0215615c)(p);
+    vramKey = *(void **)((u8 *)palette + PALETTE_RESOURCE_VRAM_KEY * 4);
+    if (vramKey != NULL) {
+        ((void (*)(void *))data_0215615c)(vramKey);
     }
-    if (arg0 != NULL) {
-        func_0210c5dc(arg0);
+    if (palette != NULL) {
+        func_0210c5dc(palette);
     }
 }
 
