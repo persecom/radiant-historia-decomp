@@ -107,10 +107,11 @@ void func_02137f1c(void) {
     func_02136980();
 }
 
+/* Release an initialization reference and clear shared SVM storage after the last release. */
 void func_02137f34(void) {
     data_02176400--;
     if (data_02176400 == 0) {
-        __clear(data_02176404, 576);
+        __clear(data_02176404, sizeof(data_02176404));
     }
 }
 
