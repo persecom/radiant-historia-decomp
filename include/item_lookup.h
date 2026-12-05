@@ -33,4 +33,10 @@ enum ItemDatabaseLayout {
 enum ItemResourceContextOffset {
     ITEM_RESOURCE_SORT_TABLE = 4
 };
+/* ItemSortTable.tbl records validate the ID before returning a signed display order. */
+enum ItemSortTableLayout {
+    ITEM_SORT_TABLE_ENTRY_COUNT = 901,
+    ITEM_SORT_TABLE_ENTRY_BYTES = 4,
+    ITEM_SORT_TABLE_ORDER_OFFSET = 2
+};
 #endif
