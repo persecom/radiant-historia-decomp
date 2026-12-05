@@ -192,7 +192,7 @@ void func_02009ec4(void) {
     }
 }
 
-/* Pop a pending sound command with interrupts disabled, clearing the empty-queue state. */
+/* Pop an available sound command with interrupts disabled, clearing the empty-pool state. */
 void *func_02009eec(void) {
     s32 interruptState = func_02008128();
     void **command = (void **)data_0215d1b8[0];
