@@ -300,14 +300,15 @@ void func_0211782c(u8 *arg0) {
     *(u32 *)(arg0 + 0x14) += (u32)arg0;
 }
 
-s32 func_0211783c(void *arg0, void **arg1) {
-    u8 *r4 = func_02117904(arg0, 0x504c5454);
-    if (r4 == NULL) {
-        *arg1 = NULL;
+/* Find the palette resource block, relocate its data pointer, and return its payload. */
+s32 func_0211783c(void *resourceFile, void **paletteData) {
+    u8 *paletteBlock = func_02117904(resourceFile, NITRO_PALETTE_BLOCK_SIGNATURE);
+    if (paletteBlock == NULL) {
+        *paletteData = NULL;
         return 0;
     }
-    func_021178c4(r4 + 8);
-    *arg1 = r4 + 8;
+    func_021178c4(paletteBlock + NITRO_RESOURCE_BLOCK_HEADER_BYTES);
+    *paletteData = paletteBlock + NITRO_RESOURCE_BLOCK_HEADER_BYTES;
     return 1;
 }
 
