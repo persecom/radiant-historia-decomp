@@ -270,12 +270,13 @@ s32 func_020bdcc0(s32 slotIndex) {
     return 1;
 }
 
+/* Return the first set selection bit in field state, or -1 when none is set. */
 s8 func_020bdd40(void) {
-    u8 i;
-    u32 mask = *(u32 *)(data_02160200 + 0x1c);
-    for (i = 0; i < 32; i++) {
-        if (mask & (1 << i)) {
-            return i;
+    u8 bitIndex;
+    u32 selectionMask = *(u32 *)(data_02160200 + FIELD_STATE_SELECTION_MASK);
+    for (bitIndex = 0; bitIndex < FIELD_STATE_BITS_PER_WORD; bitIndex++) {
+        if (selectionMask & (1 << bitIndex)) {
+            return bitIndex;
         }
     }
     return -1;
