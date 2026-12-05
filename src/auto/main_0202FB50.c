@@ -286,11 +286,12 @@ s32 func_02030528(u8 *arg0, u32 arg1) {
     return (*(u32 *)(arg0 + 0x78) & arg1) ? 1 : 0;
 }
 
+/* Allocate an empty status-icon container with links after each icon's ID. */
 void *func_0203053c(void) {
-    u8 *ptr = (u8 *)func_0210c594(0x14, data_02155c3c);
-    func_021167ac(ptr + 8, 4);
-    ptr[4] = 0;
-    return ptr;
+    u8 *statusIcons = (u8 *)func_0210c594(BATTLE_STATUS_ICON_CONTAINER_BYTES, data_02155c3c);
+    func_021167ac(statusIcons + BATTLE_STATUS_ICON_LIST, BATTLE_STATUS_ICON_LINK_OFFSET);
+    statusIcons[BATTLE_STATUS_ICON_COUNT] = 0;
+    return statusIcons;
 }
 
 void func_02030574(u8 *statusIcons) {
