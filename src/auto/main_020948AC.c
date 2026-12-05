@@ -167,15 +167,16 @@ void func_02094bf4(void) {
     *(u16 *)(hud + ACTOR_ROW_POSITION_DIRTY_OFFSET) = 0;
 }
 
-void func_02094c74(u8 *arg0) {
-    u8 *res = (u8 *)func_02064cb8(*(u32 *)(*(u8 **)arg0 + 0x11c));
-    *(u8 **)(arg0 + 8) = res;
-    if (*(u8 *)(res + 0x14) == 1) {
-        *(u16 *)(arg0 + 0xe) |= 2;
+void func_02094c74(u8 *row) {
+    /* Cache the actor's row data and refresh bit 1 from its type byte. */
+    u8 *rowData = (u8 *)func_02064cb8(*(u32 *)(*(u8 **)row + 0x11c));
+    *(u8 **)(row + 8) = rowData;
+    if (*(u8 *)(rowData + 0x14) == 1) {
+        *(u16 *)(row + 0xe) |= 2;
     } else {
-        *(u16 *)(arg0 + 0xe) &= 0xfffd;
+        *(u16 *)(row + 0xe) &= 0xfffd;
     }
-    func_02032c80(arg0, 6);
+    func_02032c80(row, 6);
 }
 
 #pragma push
