@@ -2,6 +2,7 @@
 #include "common.h"
 #include "camera_motion.h"
 #include "scene_skip_fade.h"
+#include "field_camera_effect.h"
 typedef BattleUiTexturedQuad Unk_020be490;
 extern const Unk_020be490 data_02143db8;
 extern void func_020a9ebc(s16 *,s16 *);
@@ -440,10 +441,11 @@ void func_020befc4(void *arg0) {
     func_02008f74(arg0, 0, 0x38);
 }
 
-void func_020befd8(u8 *arg0, s32 arg1, s32 arg2) {
-    *(s32 *)(arg0 + 0x0) = func_0201f884(arg2);
-    func_02009008(arg1, arg0 + 0x8, 0x30);
-    *(s32 *)(arg0 + 0x4) = 0;
+/* Copy four camera path control points, set its duration, and reset progress. */
+void func_020befd8(u8 *path, s32 controlPointsAddress, s32 durationFrames) {
+    *(s32 *)(path + FIELD_CAMERA_PATH_DURATION) = func_0201f884(durationFrames);
+    func_02009008(controlPointsAddress, path + FIELD_CAMERA_PATH_POINTS, FIELD_CAMERA_PATH_POINTS_BYTES);
+    *(s32 *)(path + FIELD_CAMERA_PATH_FRACTION) = 0;
 }
 
 /* Interpolate three integer components as (1 - weight) * start + weight * end. */
