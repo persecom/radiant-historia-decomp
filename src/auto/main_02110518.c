@@ -121,15 +121,16 @@ void func_02110878(u8 *arg0, s32 arg1) {
     func_021107cc(arg0, *(s16 *)(arg0 + 0x34), arg1);
 }
 
-void func_0211088c(u8 *arg0, u8 arg1) {
-    u16 i;
-    u32 count = func_020c9c34(*(void **)(arg0 + 0x30));
-    for (i = 0; i < count; i++) {
-        u8 *obj = ui_child_list_get(*(void **)(arg0 + 0x30), i);
-        s32 delta = obj[0x3c] - arg0[0x38];
-        ((void (*)(u8 *, u8))(*(void **)(obj + 0x1c)))(obj, arg1 + delta);
+/* Change group depth while preserving each child's relative depth. */
+void func_0211088c(u8 *group, u8 newDepth) {
+    u16 childIndex;
+    u32 childCount = func_020c9c34(*(void **)(group + UI_DEPTH_GROUP_CHILDREN));
+    for (childIndex = 0; childIndex < childCount; childIndex++) {
+        u8 *child = ui_child_list_get(*(void **)(group + UI_DEPTH_GROUP_CHILDREN), childIndex);
+        s32 relativeDepth = child[0x3c] - group[UI_DEPTH_GROUP_ORIGIN];
+        ((void (*)(u8 *, u8))(*(void **)(child + UI_DEPTH_CHILD_SET_DEPTH)))(child, newDepth + relativeDepth);
     }
-    arg0[0x38] = arg1;
+    group[UI_DEPTH_GROUP_ORIGIN] = newDepth;
 }
 
 void func_021108f0(u8 *screen, u32 visibleTabs) {
