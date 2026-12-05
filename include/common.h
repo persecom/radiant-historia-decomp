@@ -3,6 +3,13 @@
 #ifndef COMMON_H
 #define COMMON_H
 
+/* Deferred transfer ring: storage pointer, capacity, indices, count and pending bytes. */
+enum TransferQueueLayout {
+    TRANSFER_QUEUE_STORAGE = 0, TRANSFER_QUEUE_CAPACITY = 4,
+    TRANSFER_QUEUE_READ_INDEX = 8, TRANSFER_QUEUE_WRITE_INDEX = 0xa,
+    TRANSFER_QUEUE_COUNT = 0xc, TRANSFER_QUEUE_PENDING_BYTES = 0x10
+};
+
 /* XOR folds Shift-JIS lead-byte ranges 0x81-0x9f and 0xe0-0xfc into one interval. */
 enum ShiftJisLeadByteTest {
     SJIS_LEAD_RANGE_XOR = 0x20,
