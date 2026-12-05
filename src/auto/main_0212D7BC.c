@@ -1,5 +1,6 @@
 /* 71 functions from 0x0212D7BC to 0x0212E764 (main), found by ds-decomp. */
 #include "common.h"
+#include "svm_callbacks.h"
 
 extern u32 data_021744d8[];
 extern u32 data_02174524[0x100];
@@ -732,12 +733,13 @@ void func_0212e628(void) {
 }
 
 void func_0212e634(void) {
-    if (data_021744d8[1] == 0) {
-        u16 ime = *(volatile u16 *)0x04000208;
-        *(volatile u16 *)0x04000208 = 0;
-        data_021744d8[2] = ime;
+    /* Disable interrupts on the outermost entry and increment the nesting depth. */
+    if (data_021744d8[SVM_INTERRUPT_LOCK_DEPTH_WORD] == 0) {
+        u16 savedInterruptEnable = *(volatile u16 *)SVM_INTERRUPT_IME_REGISTER;
+        *(volatile u16 *)SVM_INTERRUPT_IME_REGISTER = 0;
+        data_021744d8[SVM_INTERRUPT_SAVED_IME_WORD] = savedInterruptEnable;
     }
-    data_021744d8[1]++;
+    data_021744d8[SVM_INTERRUPT_LOCK_DEPTH_WORD]++;
 }
 
 void func_0212e670(void) {
