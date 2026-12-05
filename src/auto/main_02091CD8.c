@@ -186,8 +186,9 @@ void func_02092194(s32 textureId, s32 x, s32 y, s32 width, s16 height, s16 textu
     func_021098ac(&quad);
 }
 #pragma opt_propagation reset
-void func_020922bc(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s16 arg4, s16 arg5, s16 arg6, s16 arg7) {
-    func_02092194(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, 5, 5);
+/* Draw a horizontally stretched panel using the default five-pixel atlas borders. */
+void func_020922bc(s32 textureId, s32 x, s32 y, s32 width, s16 height, s16 textureWidth, s16 textureHeight, s16 z) {
+    func_02092194(textureId, x, y, width, height, textureWidth, textureHeight, z, UI_PANEL_DEFAULT_BORDER_WIDTH, UI_PANEL_DEFAULT_CENTER_SOURCE_X);
 }
 
 #pragma opt_propagation off
