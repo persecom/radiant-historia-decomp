@@ -14,6 +14,11 @@ enum ActorAnimationResourceLayout {
     ACTOR_ANIM_SPECIAL_KIND_BASE = 5000,
     ACTOR_ANIM_NO_MODEL_FIRST = 900, ACTOR_ANIM_NO_MODEL_LAST = 999
 };
+/* Horizontal motion derives rounded Q12 velocity from heading and scaled speed. */
+enum ActorHorizontalMotionLayout {
+    ACTOR_HORIZONTAL_HEADING = 0x92, ACTOR_HORIZONTAL_SPEED = 0x4c,
+    ACTOR_HORIZONTAL_VELOCITY_X = 0x30, ACTOR_HORIZONTAL_VELOCITY_Z = 0x38
+};
 /* Distance attenuation uses Q12 actor coordinates and the DS square-root unit. */
 enum {
     ACTOR_POSITION_Y = 0x04,
