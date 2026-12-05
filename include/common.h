@@ -4082,6 +4082,7 @@ enum AcssndDecoderLayout {
 enum ScriptRunnerLayout {
     SCRIPT_RUNNER_SIZE = 0x1f8,
     SCRIPT_RUNNER_INTERPRETER = 0x14,
+    SCRIPT_RUNNER_REGISTERED = 0x1f4, /* Linked into the field script runner list. */
     SCRIPT_RUNNER_SELECTION = 0x1b4,
     SCRIPT_RUNNER_TASK_ID = 1001,
     SCRIPT_INTERPRETER_CONTEXT = 0x10
