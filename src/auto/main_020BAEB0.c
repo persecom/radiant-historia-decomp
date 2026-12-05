@@ -247,14 +247,15 @@ extern void func_020a98a0(void *);
 extern void func_020a9544(void *);
 extern void func_0210c5dc(void *);
 extern void func_020a9610(void *, void *, void *, void *, s32, s32);
-void func_020bb528(u8 *arg0) {
-    if (arg0 == NULL) {
+/* Draw the dialogue decorations selected by flag bits 0x10 and 0x20. */
+void func_020bb528(u8 *dialogue) {
+    if (dialogue == NULL) {
         return;
     }
-    if (*(u32 *)(arg0 + 0x108) & 0x10) {
+    if (*(u32 *)(dialogue + DIALOGUE_FLAGS) & 0x10) {
         func_020bbb1c();
     }
-    if (*(u32 *)(arg0 + 0x108) & 0x20) {
+    if (*(u32 *)(dialogue + DIALOGUE_FLAGS) & 0x20) {
         func_020bbc24();
     }
 }
