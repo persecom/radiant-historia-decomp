@@ -244,10 +244,11 @@ void func_02016d50(s32 stringAddress, const char *format, ...) {
     func_02016cfc(stringAddress, format, arguments);
 }
 
-void func_02016d78(s32 a, s32 b, s32 c) {
-    void (*fn)(s32, s32, s32) = (void (*)(s32, s32, s32))data_02160038;
-    if (fn != NULL) {
-        fn(a, b, c);
+void func_02016d78(s32 messageAddress, s32 contextAddress, s32 errorCode) {
+    /* Dispatch a secure-library constraint violation to the installed handler or default. */
+    void (*handler)(s32, s32, s32) = (void (*)(s32, s32, s32))data_02160038;
+    if (handler != NULL) {
+        handler(messageAddress, contextAddress, errorCode);
     } else {
         func_02016da0();
     }
