@@ -452,14 +452,15 @@ void *func_02112f88(u16 recordId) {
     return NULL;
 }
 
-void func_02112fec(u32 arg0) {
-    UnkFuncTable20 tbl;
-    s32 i;
+/* Clear the item catalog, then reload each category selected by the mask. */
+void func_02112fec(u32 categoryMask) {
+    UnkFuncTable20 categoryLoaders;
+    s32 category;
     func_02112f14();
-    tbl = data_02155d1c;
-    for (i = 0; i < 5; i++) {
-        if (arg0 & (1 << i)) {
-            tbl.fn[i]();
+    categoryLoaders = data_02155d1c;
+    for (category = 0; category < UI_CATALOG_CATEGORY_COUNT; category++) {
+        if (categoryMask & (1 << category)) {
+            categoryLoaders.fn[category]();
         }
     }
 }
