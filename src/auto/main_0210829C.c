@@ -122,22 +122,23 @@ void *func_0210835c(void) {
     return func_0210c594(0x18, data_02155c3c);
 }
 
-void func_02108378(void **arg0) {
-    if (arg0 == NULL) {
+/* Release a sprite's graphics, palette, bank files, and resource bundle. */
+void func_02108378(void **resourceBundle) {
+    if (resourceBundle == NULL) {
         return;
     }
-    func_0210a76c(arg0[4]);
-    func_0210aa14(arg0[5]);
-    if (arg0[0] != NULL) {
-        func_0210c5dc(arg0[0]);
-        arg0[0] = NULL;
+    func_0210a76c(((SpriteResources *)resourceBundle)->characterImage);
+    func_0210aa14(((SpriteResources *)resourceBundle)->palette);
+    if (((SpriteResources *)resourceBundle)->cellFile != NULL) {
+        func_0210c5dc(((SpriteResources *)resourceBundle)->cellFile);
+        ((SpriteResources *)resourceBundle)->cellFile = NULL;
     }
-    if (arg0[2] != NULL) {
-        func_0210c5dc(arg0[2]);
-        arg0[2] = NULL;
+    if (((SpriteResources *)resourceBundle)->animationFile != NULL) {
+        func_0210c5dc(((SpriteResources *)resourceBundle)->animationFile);
+        ((SpriteResources *)resourceBundle)->animationFile = NULL;
     }
-    if (arg0 != NULL) {
-        func_0210c5dc(arg0);
+    if (resourceBundle != NULL) {
+        func_0210c5dc(resourceBundle);
     }
 }
 
