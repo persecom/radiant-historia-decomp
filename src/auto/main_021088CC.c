@@ -135,24 +135,25 @@ void func_02108b54(u32 arg0) {
     func_02125b78(*ptr);
 }
 
-void func_02108bb8(u32 arg0, u32 arg1, u32 arg2) {
-    u32 *ptr = NULL;
-    if (arg0 == 0) {
-        ptr = &data_021624f8->primary_player;
-    } else if (arg0 == 1) {
-        ptr = &data_021624f8->secondary_player;
+/* Set fade times and stop an allocated ADX music channel. */
+void func_02108bb8(u32 channel, u32 fadeTime1, u32 fadeTime2) {
+    u32 *playerHandle = NULL;
+    if (channel == 0) {
+        playerHandle = &data_021624f8->primary_player;
+    } else if (channel == 1) {
+        playerHandle = &data_021624f8->secondary_player;
     }
-    if (arg0 >= 2) {
+    if (channel >= ADX_MUSIC_PLAYER_COUNT) {
         return;
     }
-    if (ptr == NULL) {
+    if (playerHandle == NULL) {
         return;
     }
-    if (data_021624f8->flags[arg0] & 8) {
+    if (data_021624f8->flags[channel] & ADX_MUSIC_PLAYER_RELEASED) {
         return;
     }
-    func_02125d00(*ptr, arg1, arg2);
-    func_02125b78(*ptr);
+    func_02125d00(*playerHandle, fadeTime1, fadeTime2);
+    func_02125b78(*playerHandle);
 }
 
 /* Pause or resume an allocated ADX music channel and record its pause state. */
