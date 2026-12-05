@@ -201,13 +201,14 @@ void func_02067674(void) {
     p[0x26] = 0x1f;
 }
 
-void *fx_get_child_by_id(u8 *arg0, u16 arg1) {
-    u8 *node = *(u8 **)(arg0 + 0x54);
-    while (node != NULL) {
-        if (*(u16 *)(node + 0x2a) == arg1) {
-            return node;
+/* Find the first child particle with the requested ID. */
+void *fx_get_child_by_id(u8 *effect, u16 childId) {
+    u8 *child = *(u8 **)(effect + FX_BURST_CHILDREN);
+    while (child != NULL) {
+        if (*(u16 *)(child + FX_BURST_CHILD_ID) == childId) {
+            return child;
         }
-        node = *(u8 **)(node + 0x38);
+        child = *(u8 **)(child + FX_BURST_CHILD_NEXT);
     }
     return NULL;
 }
