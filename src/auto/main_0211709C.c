@@ -145,13 +145,14 @@ void* func_0211721c(void* heap, u32 size, s32 alignment)
     }
 }
 
-void func_02117250(void* heap, u32 mode)
+/* Discard allocations from the selected ends of the frame heap. */
+void func_02117250(void* heap, u32 freeMode)
 {
-    if (mode & 1) {
+    if (freeMode & FRAME_HEAP_FREE_HEAD) {
         func_02117198(heap);
     }
 
-    if (mode & 2) {
+    if (freeMode & FRAME_HEAP_FREE_TAIL) {
         func_021171ac(heap);
     }
 }
