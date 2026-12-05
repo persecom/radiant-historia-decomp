@@ -262,16 +262,17 @@ void func_021138c0(void) {
     func_02009b24(0);
 }
 
+/* Stop sequence players, streams and capture, then wait for the sound shutdown commands. */
 void func_021138f0(void) {
-    s32 ret;
+    s32 commandTag;
     func_02113bcc(0);
     func_0211630c(0);
     func_02114b44();
     func_020097d0(0);
     func_020095a8(0xffff, 0xffff, 0xffff, 0);
-    ret = func_02009d2c();
-    func_02009b24(1);
-    func_02009cc0(ret);
+    commandTag = func_02009d2c();
+    func_02009b24(SOUND_COMMAND_BLOCK);
+    func_02009cc0(commandTag);
 }
 
 void func_02113948(void) {
