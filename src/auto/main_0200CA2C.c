@@ -322,11 +322,12 @@ s32 func_0200d01c(void *archive) {
     return func_0200cb40(file, FS_COMMAND_SUSPEND, FS_COMMAND_ASYNCHRONOUS);
 }
 
-s32 func_0200d050(void *arg0) {
-    u32 buf[0x12];
-    func_0200b888(buf);
-    buf[2] = (u32)arg0;
-    return func_0200cb40(buf, 0xc, 0);
+/* Dispatch an archive resume notification using a temporary file handle. */
+s32 func_0200d050(void *archive) {
+    u32 file[FS_TEMPORARY_FILE_WORDS];
+    func_0200b888(file);
+    file[FS_FILE_ARCHIVE_WORD] = (u32)archive;
+    return func_0200cb40(file, FS_COMMAND_RESUME, FS_COMMAND_ASYNCHRONOUS);
 }
 
 /* Resolve a path relative to an archive directory, then open the resulting file ID. */
