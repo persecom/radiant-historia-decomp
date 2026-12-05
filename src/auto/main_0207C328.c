@@ -428,21 +428,22 @@ advance:
     return;
 }
 
-void func_0207cd44(s32 arg0) {
-    u8 *p = *(u8 **)((u8 *)data_021600f0 + 0x10);
-    u8 *node = *(u8 **)(p + 4);
-    if (node == NULL) {
+/* Remove an object from field-ability group three if it is registered there. */
+void func_0207cd44(s32 objectAddress) {
+    u8 *group = *(u8 **)((u8 *)data_021600f0 + FIELD_OBJECT_GROUP_3);
+    u8 *object = *(u8 **)(group + FIELD_OBJECT_GROUP_LIST);
+    if (object == NULL) {
         return;
     }
 check:
-    if ((s32)arg0 != (s32)node) {
+    if ((s32)objectAddress != (s32)object) {
         goto advance;
     }
-    linked_list_remove(p + 4, (void *)arg0);
+    linked_list_remove(group + FIELD_OBJECT_GROUP_LIST, (void *)objectAddress);
     return;
 advance:
-    node = *(u8 **)(node + 0x54);
-    if (node != NULL) {
+    object = *(u8 **)(object + FIELD_OBJECT_GROUP_3_LINK + INTRUSIVE_LINK_NEXT);
+    if (object != NULL) {
         goto check;
     }
     return;
