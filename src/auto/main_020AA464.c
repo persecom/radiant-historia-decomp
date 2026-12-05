@@ -250,16 +250,17 @@ void func_020aa850(void) {
     }
 }
 
-void func_020aa894(void *arg0) {
-    u8 *p = data_021600e4;
-    u8 *node = func_020aa7fc(*(void **)(p + 0x13f4));
-    while (node != NULL) {
-        u8 *src = func_020a5f14(p + 0x124, *(u16 *)node);
-        if (src != NULL) {
-            *(s32 *)(node + 4) = *(s16 *)(src + 6);
-            *(s32 *)(node + 8) = *(s16 *)(src + 8);
+/* Initialize active map markers' grid coordinates from their world-map point records. */
+void func_020aa894(void *unused) {
+    u8 *map = data_021600e4;
+    u8 *marker = func_020aa7fc(*(void **)(map + UI_GRID_OWNED_LIST));
+    while (marker != NULL) {
+        u8 *point = func_020a5f14(map + 0x124, *(u16 *)marker);
+        if (point != NULL) {
+            *(s32 *)(marker + UI_MAP_MARKER_GRID_X) = *(s16 *)(point + WORLD_POINT_X);
+            *(s32 *)(marker + UI_MAP_MARKER_GRID_Y) = *(s16 *)(point + WORLD_POINT_Y);
         }
-        node = *(u8 **)(node + 0x18);
+        marker = *(u8 **)(marker + UI_MAP_MARKER_NEXT);
     }
 }
 
