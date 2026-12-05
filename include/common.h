@@ -2058,6 +2058,16 @@ enum TimedScreenSequence {
     TIMED_SCREEN_WAIT_FADE = 101, TIMED_SCREEN_HOLD = 102,
     TIMED_SCREEN_DONE = 104
 };
+/* Active actor/effect nodes accumulate pairwise depth ranks for display ordering. */
+typedef struct BattleDepthRankNode {
+    u8 unk00[4];
+    struct BattleDepthRankNode *next;
+    s32 depth;
+    u8 rank;
+    u8 unk0d[3];
+    void *object;
+} BattleDepthRankNode;
+
 enum ObjectGridLayout {
     OBJECT_GRID_ROWS = 12, OBJECT_GRID_COLUMNS = 11,
     OBJECT_GRID_CELLS = 0x1b4, OBJECT_GRID_ROW_STRIDE = 0x160,
