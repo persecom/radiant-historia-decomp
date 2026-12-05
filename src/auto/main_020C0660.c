@@ -249,6 +249,7 @@ extern void actor_set_anim_state(void *, s32, s32);
 extern void func_020ddb54(u16);
 extern void func_020dd51c(void);
 extern void linked_list_remove(void *, void *);
+/* Unregister and free the field actor update task, then clear its pointer. */
 void func_020c0d68(void) {
     func_0210da14(data_02160218);
     if (data_02160218 != NULL) {
