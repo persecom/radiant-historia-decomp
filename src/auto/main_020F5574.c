@@ -114,10 +114,11 @@ void func_020f5760(void) {
     *(u8 *)((u8 *)*p + 0x24) = 0;
 }
 
+/* Stop the field sound, reset its playback state, and free its handle storage. */
 void func_020f5798(void) {
-    void *p = data_02160c74[0];
-    if (*(void **)p != NULL) {
-        func_0210d6f4(p);
+    void *soundHandle = data_02160c74[0];
+    if (*(void **)soundHandle != NULL) {
+        func_0210d6f4(soundHandle);
         func_0210d828();
     }
     func_0210d6a4(0x7f, 1);
