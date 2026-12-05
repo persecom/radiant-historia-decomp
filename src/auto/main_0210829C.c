@@ -239,17 +239,18 @@ s32 func_02108620(u8 *sprite, u32 cellBaseName, u32 imageBaseName, u32 paletteBa
     return func_021085c8(sprite);
 }
 
-void func_02108680(void *arg0, s32 arg1, s32 arg2) {
-    u8 *p = (u8 *)arg0;
-    u16 *r4 = (u16 *)func_02117630(*(void **)(*(u8 **)(p + 0x58) + 0xc), arg1);
-    if (arg2 != 0) {
-        func_021190bc(p, r4);
+/* Select a sprite animation sequence, optionally restarting its controller. */
+void func_02108680(void *sprite, s32 sequenceIndex, s32 restart) {
+    u8 *spriteBytes = (u8 *)sprite;
+    u16 *sequence = (u16 *)func_02117630(*(void **)(*(u8 **)(spriteBytes + SPRITE_DRAW_RESOURCE) + 0xc), sequenceIndex);
+    if (restart != 0) {
+        func_021190bc(spriteBytes, sequence);
     } else {
-        func_021190d4(p, r4);
+        func_021190d4(spriteBytes, sequence);
     }
-    *(u32 *)(p + 0xc) = 1;
-    *(u16 *)(p + 0x5c) = arg1;
-    *(u16 *)(p + 0x72) = r4[0];
+    *(u32 *)(spriteBytes + 0xc) = 1;
+    *(u16 *)(spriteBytes + SPRITE_DRAW_PARAMETERS) = sequenceIndex;
+    *(u16 *)(spriteBytes + 0x72) = sequence[0];
 }
 
 extern void *func_02117630(void *, s32);
