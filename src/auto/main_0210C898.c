@@ -270,8 +270,9 @@ s32 func_0210cc88(const char *fieldName) {
     return 1;
 }
 
-s32 func_0210ccbc(const char *arg0) {
-    return func_020123f0(arg0, *(const char **)((u8 *)data_021626e8.f4 + 8)) == 0;
+s32 func_0210ccbc(const char *fieldName) {
+    /* Test whether the current section-file field equals the supplied name. */
+    return func_020123f0(fieldName, *(const char **)((u8 *)data_021626e8.f4 + SECTION_TEXT_CURSOR)) == 0;
 }
 
 /* Consume a string field, using the default when no next field exists or this one is empty. */
