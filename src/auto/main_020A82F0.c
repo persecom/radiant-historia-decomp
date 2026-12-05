@@ -1,5 +1,6 @@
 /* 26 functions from 0x020A7598 to 0x020A84B8 (main), found by ds-decomp. */
 #include "common.h"
+#include "text_printer.h"
 
 extern u8 *data_02160140;
 extern u8 data_02150088[16];
@@ -90,8 +91,9 @@ void func_020a83e4(void) {
     func_020c3df4(*(void **)(data_02160140 + 0x3c), 0);
 }
 
+/* Load the shared font, upload its palettes, and reset its usage state. */
 void func_020a8404(void) {
-    data_02160148[33] = func_02109c60(data_02150088, data_021601d0);
+    data_02160148[FONT_RESOURCE_BUFFER_WORD] = func_02109c60(data_02150088, data_021601d0);
     func_020a8440();
     data_02160144 = 0;
 }
