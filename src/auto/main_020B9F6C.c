@@ -231,14 +231,15 @@ void func_020ba520(void) {
     func_020b8aac();
 }
 
+/* Accept the pending item when its validation result has no rejection bit. */
 s32 func_020ba5d4(void) {
-    s32 ret = 0;
-    u32 x = 0;
-    x |= func_021136b0(*(u16 *)(data_021601ec + 0xa2));
-    if ((x & 2) == 0) {
-        ret = 1;
+    s32 accepted = 0;
+    u32 validationFlags = 0;
+    validationFlags |= func_021136b0(*(u16 *)(data_021601ec + ITEM_MENU_SELECTED_ITEM_ID));
+    if ((validationFlags & ITEM_MENU_PENDING_REJECT_MASK) == 0) {
+        accepted = 1;
     }
-    return ret;
+    return accepted;
 }
 
 /* Apply the selected item's quantity change and remove its pending field-list entry. */
