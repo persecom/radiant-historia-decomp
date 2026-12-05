@@ -538,18 +538,19 @@ void *func_021150ac(s32 arg0) {
     return entryOff == 0 ? NULL : hdr + entryOff;
 }
 #pragma optimization_level 4
-void *func_02115110(s32 arg0) {
-    u8 *base = (u8 *)data_0216cad0[0];
-    u8 *hdr = *(u8 **)(base + 0x98);
-    u32 off = *(u32 *)(hdr + 0x18);
-    u8 *tbl = off == 0 ? NULL : hdr + off;
-    u32 entryOff;
-    if (tbl == NULL) return NULL;
-    if (arg0 < 0) return NULL;
-    if ((u32)arg0 >= *(u32 *)tbl) return NULL;
-    entryOff = *(u32 *)(tbl + arg0 * 4 + 4);
-    hdr = *(u8 **)((volatile u8 *)base + 0x98);
-    return entryOff == 0 ? NULL : hdr + entryOff;
+void *func_02115110(s32 playerIndex) {
+    /* Resolve a player's metadata from the current SDAT archive's relative-offset table. */
+    u8 *archive = (u8 *)data_0216cad0[0];
+    u8 *info = *(u8 **)(archive + SOUND_ARCHIVE_INFO);
+    u32 tableOffset = *(u32 *)(info + SOUND_ARCHIVE_INFO_PLAYER_TABLE);
+    u8 *playerTable = tableOffset == 0 ? NULL : info + tableOffset;
+    u32 entryOffset;
+    if (playerTable == NULL) return NULL;
+    if (playerIndex < 0) return NULL;
+    if ((u32)playerIndex >= *(u32 *)playerTable) return NULL;
+    entryOffset = *(u32 *)(playerTable + playerIndex * 4 + 4);
+    info = *(u8 **)((volatile u8 *)archive + SOUND_ARCHIVE_INFO);
+    return entryOffset == 0 ? NULL : info + entryOffset;
 }
 
 u32 func_02115174(u32 arg0) {
