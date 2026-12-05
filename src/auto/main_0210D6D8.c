@@ -243,10 +243,11 @@ void func_0210dbe8(s32 arg0) {
 extern s32 func_02008128(void);
 extern void func_0200813c(s32);
 extern void linked_list_remove(void *, void *);
-void func_0210dc00(void *arg0) {
-    s32 irq = func_02008128();
-    func_0210d92c(data_021628c8, arg0);
-    func_0200813c(irq);
+/* Insert a frame task in priority order with interrupts disabled. */
+void func_0210dc00(void *task) {
+    s32 interruptState = func_02008128();
+    func_0210d92c(data_021628c8, task);
+    func_0200813c(interruptState);
 }
 
 void func_0210dc2c(void *arg0) {
