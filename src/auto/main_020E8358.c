@@ -126,8 +126,9 @@ s32 func_020e861c(s32 touchX, s32 touchY) {
 }
 
 void func_020e8698(void) {
+    /* Clear battle UI flags and its word and halfword state fields at 0x98 and 0x9c. */
     *(u32 *)(data_02160a74 + 0x98) = 0;
-    *(u32 *)(data_02160a74 + 0x58) = 0;
+    *(u32 *)(data_02160a74 + BATTLE_UI_FLAGS) = 0;
     *(u16 *)(data_02160a74 + 0x9c) = 0;
 }
 
