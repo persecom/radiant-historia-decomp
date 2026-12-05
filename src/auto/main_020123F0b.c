@@ -378,20 +378,21 @@ void func_02012d64(u32 *arg0, u8 arg1) {
     arg0[1]++;
 }
 
-void func_02012d90(u32 *arg0, u8 arg1, s32 arg2) {
-    u32 i, n;
-    if (arg2 <= 0) {
+/* Fill padding within capacity and advance the logical cursor by the requested count. */
+void func_02012d90(u32 *output, u8 paddingByte, s32 count) {
+    u32 index, writeCount;
+    if (count <= 0) {
         return;
     }
-    n = arg0[0];
-    if (n > (u32)arg2) {
-        n = (u32)arg2;
+    writeCount = output[0];
+    if (writeCount > (u32)count) {
+        writeCount = (u32)count;
     }
-    for (i = 0; i < n; i++) {
-        ((u8 *)arg0[1])[i] = arg1;
+    for (index = 0; index < writeCount; index++) {
+        ((u8 *)output[1])[index] = paddingByte;
     }
-    arg0[0] -= n;
-    arg0[1] += arg2;
+    output[0] -= writeCount;
+    output[1] += count;
 }
 
 /* Copy within capacity while advancing the formatter cursor by the full requested length. */
