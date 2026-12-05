@@ -152,15 +152,16 @@ u32 func_02009da8(void) {
 }
 
 u32 func_02009de4(void) {
-    s32 irq = func_02008128();
+    /* Count sound commands waiting in the pending batch while interrupts are disabled. */
+    s32 interruptState = func_02008128();
     u32 count = 0;
-    u8 *p = (u8 *)data_0215d1b8[2];
+    u8 *command = (u8 *)data_0215d1b8[SOUND_COMMAND_PENDING_HEAD];
 
-    while (p != NULL) {
-        p = *(u8 **)p;
+    while (command != NULL) {
+        command = *(u8 **)command;
         count++;
     }
-    func_0200813c(irq);
+    func_0200813c(interruptState);
     return count;
 }
 
