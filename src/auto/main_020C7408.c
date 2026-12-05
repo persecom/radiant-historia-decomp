@@ -93,16 +93,17 @@ s32 func_020c745c(void *fadeTask) {
     return UI_FADE_RUNNING;
 }
 
-void func_020c74fc(void *arg0) {
-    u8 *p = arg0;
-    u8 state = p[0x3a];
-    u8 *obj = *(u8 **)(p + 0x30);
-    switch (state) {
+/* Apply fully opaque or transparent alpha according to the repeating fade phase. */
+void func_020c74fc(void *fadeTask) {
+    u8 *fade = fadeTask;
+    u8 phase = fade[UI_FADE_PHASE];
+    u8 *widget = *(u8 **)(fade + UI_FADE_TARGET);
+    switch (phase) {
     case 0:
-        ((void (*)(u8 *, s32))(*(void **)(obj + 0x20)))(obj, 0x1f);
+        ((void (*)(u8 *, s32))(*(void **)(widget + UI_FADE_SET_ALPHA)))(widget, 0x1f);
         break;
     case 1:
-        ((void (*)(u8 *, s32))(*(void **)(obj + 0x20)))(obj, 0);
+        ((void (*)(u8 *, s32))(*(void **)(widget + UI_FADE_SET_ALPHA)))(widget, 0);
         break;
     }
 }
