@@ -494,14 +494,15 @@ void *func_021338c8(void *filename, s32 unused, s32 readWriteMode) {
     return file;
 }
 
-void func_0213395c(u8 *arg0) {
-    if (arg0 == NULL) {
+/* Cancel pending reads and release an active memory-file record. */
+void func_0213395c(u8 *file) {
+    if (file == NULL) {
         return;
     }
-    func_02133bbc(arg0);
-    if (*(s8 *)arg0 == 1) {
-        *(s8 *)arg0 = 0;
-        func_02133864(arg0);
+    func_02133bbc(file);
+    if (*(s8 *)file == 1) {
+        *(s8 *)file = 0;
+        func_02133864(file);
     }
 }
 
