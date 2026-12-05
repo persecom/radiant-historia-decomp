@@ -102,16 +102,17 @@ void func_020e9684(void *arg0) {
     linked_list_remove((u8 *)*(void **)((u8 *)arg0 + 8) + 0x14, arg0);
 }
 
-void func_020e969c(void *arg0) {
-    u8 *p = (u8 *)arg0;
-    if (*(void **)(p + 0xc) != NULL) {
-        func_0210eb80(*(void **)(p + 0xc));
-        if (*(void **)(p + 0xc) != NULL) {
-            func_0210c5dc(*(void **)(p + 0xc));
-            *(void **)(p + 0xc) = NULL;
+/* Release a quad material's texture resource and unlink it from its owner. */
+void func_020e969c(void *materialObject) {
+    u8 *material = (u8 *)materialObject;
+    if (*(void **)(material + QUAD_MATERIAL_TEXTURE_RESOURCE) != NULL) {
+        func_0210eb80(*(void **)(material + QUAD_MATERIAL_TEXTURE_RESOURCE));
+        if (*(void **)(material + QUAD_MATERIAL_TEXTURE_RESOURCE) != NULL) {
+            func_0210c5dc(*(void **)(material + QUAD_MATERIAL_TEXTURE_RESOURCE));
+            *(void **)(material + QUAD_MATERIAL_TEXTURE_RESOURCE) = NULL;
         }
     }
-    linked_list_remove((u8 *)*(void **)(p + 8) + 0x10, arg0);
+    linked_list_remove((u8 *)*(void **)(material + QUAD_MATERIAL_OWNER) + QUAD_MATERIAL_OWNER_LIST, materialObject);
 }
 
 void func_020e96e0(u8 *arg0) {
