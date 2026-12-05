@@ -345,13 +345,14 @@ s32 func_020ae9cc(u32 row, s32 equippedMode) {
     return 1;
 }
 
+/* Hide all five shop item-name widgets that have been created. */
 void func_020aea1c(void) {
-    u8 *base = func_020adda8();
-    s32 i;
-    for (i = 0; i < 5; i++) {
-        u8 *p = *(u8 **)(base + i * 0x50 + 0x3ec);
-        if (p != NULL) {
-            *(u32 *)(p + 0x40) = 0;
+    u8 *shop = func_020adda8();
+    s32 row;
+    for (row = 0; row < SHOP_ITEM_NAME_COUNT; row++) {
+        u8 *nameWidget = *(u8 **)(shop + row * SHOP_ITEM_NAME_STRIDE + SHOP_ITEM_NAME_WIDGETS);
+        if (nameWidget != NULL) {
+            *(u32 *)(nameWidget + SHOP_TEXT_WIDGET_VISIBLE) = 0;
         }
     }
 }
