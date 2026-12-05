@@ -255,7 +255,7 @@ void func_020aa894(void *unused) {
     u8 *map = data_021600e4;
     u8 *marker = func_020aa7fc(*(void **)(map + UI_GRID_OWNED_LIST));
     while (marker != NULL) {
-        u8 *point = func_020a5f14(map + 0x124, *(u16 *)marker);
+        u8 *point = func_020a5f14(map + UI_GRID_PATH_LIST, *(u16 *)marker);
         if (point != NULL) {
             *(s32 *)(marker + UI_MAP_MARKER_GRID_X) = *(s16 *)(point + WORLD_POINT_X);
             *(s32 *)(marker + UI_MAP_MARKER_GRID_Y) = *(s16 *)(point + WORLD_POINT_Y);
