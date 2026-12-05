@@ -344,11 +344,12 @@ void *func_02030630(u8 *arg0, u16 arg1) {
     return NULL;
 }
 
-void *func_0203065c(u8 *arg0, u16 arg1) {
-    u16 *node = (u16 *)func_0210c594(0x10, data_02155c3c);
-    *node = arg1;
-    func_021167f0(arg0 + 0xc0, node);
-    return node;
+void *func_0203065c(u8 *unit, u16 buffId) {
+    /* Allocate a zeroed buff record and append it to the unit's buff list. */
+    u16 *buff = (u16 *)func_0210c594(0x10, data_02155c3c);
+    *buff = buffId;
+    func_021167f0(unit + BATTLE_UNIT_BUFF_LIST, buff);
+    return buff;
 }
 
 extern u8 *data_02160244;
