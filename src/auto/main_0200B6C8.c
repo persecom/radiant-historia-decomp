@@ -119,10 +119,15 @@ void func_0200b888(u32 *arg0) {
     arg0[5] = 0;
 }
 
-void func_0200b8b4(u32 *arg0) {
-u32 bak=func_02008128();
-u32 flag=(arg0[3]&1)!=0;
-if(flag){u32 *arc=(u32 *)arg0[2];arg0[3]|=2;arc[5]|=0x20;}
-func_0200813c(bak);
+/* Request cancellation of a busy file command with interrupts disabled. */
+void func_0200b8b4(u32 *file) {
+    u32 savedInterrupts = func_02008128();
+    u32 isBusy = (file[FS_FILE_FLAGS_OFFSET / sizeof(u32)] & FS_FILE_BUSY) != 0;
+    if (isBusy) {
+        u32 *archive = (u32 *)file[FS_FILE_ARCHIVE_OFFSET / sizeof(u32)];
+        file[FS_FILE_FLAGS_OFFSET / sizeof(u32)] |= FS_FILE_CANCEL_REQUESTED;
+        archive[FS_ARCHIVE_FLAGS_OFFSET / sizeof(u32)] |= FS_ARCHIVE_CANCEL_PENDING;
+    }
+    func_0200813c(savedInterrupts);
 }
 
