@@ -86,10 +86,11 @@ void func_020d0a40(u16 state) {
     }
 }
 #pragma optimization_level reset
-void func_020d0cd4(s32 arg0, u32 arg1) {
-    if (arg0 == 1) {
-        *(u32 *)(data_02160244 + 0x7c) |= arg1;
-    } else if (arg0 == 0) {
-        *(u32 *)(data_02160244 + 0x7c) &= ~arg1;
+void func_020d0cd4(s32 enabled, u32 flagMask) {
+    /* Set or clear selected battle context control flags for a zero/one selector. */
+    if (enabled == 1) {
+        *(u32 *)(data_02160244 + BATTLE_CONTROL_FLAGS_OFFSET) |= flagMask;
+    } else if (enabled == 0) {
+        *(u32 *)(data_02160244 + BATTLE_CONTROL_FLAGS_OFFSET) &= ~flagMask;
     }
 }
