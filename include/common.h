@@ -1221,7 +1221,7 @@ enum BattleStatusEntryLayout {
 /* Result-scene completion and saved battle outcome fields. */
 /* A world fog group owns an intrusive list of fog entries. */
 enum WorldFogGroupLayout {
-    WORLD_FOG_GROUP_ENTRIES = 8
+    WORLD_FOG_GROUP_ENTRIES = 8, WORLD_FOG_GROUP_BYTES = 0x18
 };
 
 /* Allocation-record capacity and model draw-task priority used during engine startup. */
