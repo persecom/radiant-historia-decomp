@@ -550,11 +550,12 @@ void func_020096b4(u32 arg0, u32 arg1) {
     func_020097f0(0x15, arg0, arg1, 0, 0);
 }
 
-void func_020096d4(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5, u32 arg6, u32 arg7, u32 arg8, u32 arg9) {
-    u32 v4 = (arg3 << 26) | (arg1 << 24) | (arg9 << 16) | arg4;
-    u32 v3 = (arg6 << 24) | (arg7 << 22) | arg5;
-    u32 v1 = arg0 | (arg8 << 16);
-    func_020097f0(0xe, v1, arg2, v3, v4);
+void func_020096d4(u32 channel, u32 format, u32 dataAddress, u32 loopMode, u32 loopStart, u32 loopLength, u32 volume, u32 volumeDivider, u32 timer, u32 pan) {
+    /* Pack PCM channel playback parameters into an ARM7 sound command. */
+    u32 playbackParameters = (loopMode << 26) | (format << 24) | (pan << 16) | loopStart;
+    u32 lengthAndVolume = (volume << 24) | (volumeDivider << 22) | loopLength;
+    u32 channelAndTimer = channel | (timer << 16);
+    func_020097f0(SOUND_COMMAND_SETUP_CHANNEL_PCM, channelAndTimer, dataAddress, lengthAndVolume, playbackParameters);
 }
 
 void func_02009720(u32 arg0, u32 arg1) {
