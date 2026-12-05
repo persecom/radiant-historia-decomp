@@ -30,15 +30,8 @@ typedef ActorMotionVec3 Vec3_02078d8c;
 typedef FieldContactActor Obj_02078d8c;
 typedef FieldContactManager Mgr_02078d8c;
 
-typedef struct Node_020789ec {
-    u8 pad_00[0x28];
-    void *unk_28;
-} Node_020789ec;
-
-typedef struct Mgr_020789ec {
-    u8 pad_00[0x7c];
-    Node_020789ec *unk_7c;
-} Mgr_020789ec;
+typedef FallingHazardNode Node_020789ec;
+typedef FallingHazardManagerView Mgr_020789ec;
 
 extern Mgr_020789ec *gFieldMgr;
 extern Mgr_02078d8c *data_021600ac;
@@ -104,10 +97,10 @@ void func_0207884c(s32 hazardType) {
 }
 
 void func_020789ec(void) {
-    while (gFieldMgr->unk_7c != NULL) {
-        Node_020789ec *node = gFieldMgr->unk_7c;
-        linked_list_remove(&gFieldMgr->unk_7c, node);
-        func_02047490(node->unk_28);
+    while (gFieldMgr->hazards != NULL) {
+        Node_020789ec *node = gFieldMgr->hazards;
+        linked_list_remove(&gFieldMgr->hazards, node);
+        func_02047490(node->actor);
         if (node != NULL) {
             func_0210c5dc(node);
         }
@@ -121,7 +114,7 @@ s32 func_02078d8c(Obj_02078d8c *, s32);
 void func_0207ae48(s32, s32);
 /* Spawn falling hazards near the player, animate impacts, and damage the party on contact. */
 void func_02078a40(void) {
-    u8 *hazard = (u8 *)gFieldMgr->unk_7c;
+    u8 *hazard = (u8 *)gFieldMgr->hazards;
     Obj_02078d8c *player = data_021600ac->player;
     if (hazard == NULL) {
         return;
