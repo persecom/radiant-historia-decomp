@@ -435,9 +435,10 @@ s32 func_020be1b0(void) {
     return visibleCount;
 }
 
-void func_020be2d8(s16 *arg0, s16 *arg1) {
-    *arg0 = (*arg0 - 0x38) / 32;
-    *arg1 = (*arg1 - 0x28) / 32;
+/* Convert biased screen coordinates to object-grid row and column indices. */
+void func_020be2d8(s16 *row, s16 *column) {
+    *row = (*row - 0x38) / OBJECT_GRID_TILE_PIXELS;
+    *column = (*column - 0x28) / OBJECT_GRID_TILE_PIXELS;
 }
 
 void func_020be30c(s16 *arg0, s16 *arg1) {
