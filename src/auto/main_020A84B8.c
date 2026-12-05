@@ -98,19 +98,20 @@ void *func_020a8604(s32 widthShift, s32 heightShift) {
     return surface;
 }
 
-void func_020a8750(void *arg0) {
-    u8 *p = (u8 *)arg0;
-    if (*(void **)(p + 0x50) != NULL) {
-        func_0210c5dc(*(void **)(p + 0x50));
+void func_020a8750(void *object) {
+    /* Unregister a font texture surface and release its dirty rows, texture, pixels, and storage. */
+    u8 *surface = (u8 *)object;
+    if (*(void **)(surface + FONT_TEXTURE_DIRTY_ROWS) != NULL) {
+        func_0210c5dc(*(void **)(surface + FONT_TEXTURE_DIRTY_ROWS));
     }
-    func_0210dba0(p + 0x20);
-    data_02156154(*(void **)(p + 0x34));
-    if (*(void **)(p + 0x10) != NULL) {
-        func_0210c5dc(*(void **)(p + 0x10));
-        *(void **)(p + 0x10) = NULL;
+    func_0210dba0(surface + FONT_TEXTURE_UPDATE_TASK);
+    data_02156154(*(void **)(surface + FONT_TEXTURE_KEY));
+    if (*(void **)(surface + FONT_SURFACE_PIXELS) != NULL) {
+        func_0210c5dc(*(void **)(surface + FONT_SURFACE_PIXELS));
+        *(void **)(surface + FONT_SURFACE_PIXELS) = NULL;
     }
-    if (p != NULL) {
-        func_0210c5dc(p);
+    if (surface != NULL) {
+        func_0210c5dc(surface);
     }
 }
 
