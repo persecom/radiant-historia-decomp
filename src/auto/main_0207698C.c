@@ -381,21 +381,22 @@ extern void func_020a994c(void *);
 extern void func_020a98a0(void *);
 extern void func_020a9544(void *);
 void func_020775e8(void) {
-    s32 i;
+    /* Stop all confirmation prompt printers and release their drawables and message archive. */
+    s32 slot;
     s32 offset;
-    void *obj;
-    void (*fn)(void *);
-    u8 *ptr = func_020764e4();
+    void *drawable;
+    void (*destroy)(void *);
+    u8 *prompt = func_020764e4();
 
-    for (i = 0; i < 3; i++) {
-        offset = i * 0x50;
-        func_020a994c(ptr + 0xbc + offset);
-        func_020a98a0(ptr + 0xbc + offset);
-        obj = *(void **)(ptr + offset + 0xb8);
-        fn = *(void (**)(void *))((u8 *)obj + 0xc);
-        fn(obj);
+    for (slot = 0; slot < CONFIRM_PROMPT_SLOT_COUNT; slot++) {
+        offset = slot * CONFIRM_PROMPT_SLOT_STRIDE;
+        func_020a994c(prompt + CONFIRM_PROMPT_FIRST_PRINTER + offset);
+        func_020a98a0(prompt + CONFIRM_PROMPT_FIRST_PRINTER + offset);
+        drawable = *(void **)(prompt + offset + CONFIRM_PROMPT_FIRST_OBJECT);
+        destroy = *(void (**)(void *))((u8 *)drawable + CONFIRM_PROMPT_DESTROY_CALLBACK);
+        destroy(drawable);
     }
-    func_020a9544(*(void **)(ptr + 0x1a8));
+    func_020a9544(*(void **)(prompt + CONFIRM_PROMPT_MESSAGES));
 }
 
 extern void func_020a98ac(void *);
