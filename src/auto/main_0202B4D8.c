@@ -257,13 +257,14 @@ u8 *func_0202bc44(s32 cellIndex) {
 }
 
 #pragma opt_propagation off
-void func_0202bcd4(u32 *__restrict arg0, s32 arg1) {
-    s16 idx = arg1 * 2;
-    u32 a = data_0214618c[idx + 1] << 12;
-    u32 b = data_0214618c[idx] << 12;
-    arg0[0] = b;
-    arg0[2] = a;
-    arg0[1] = 0x20000;
+/* Write a battle grid cell's fixed-point world position. */
+void func_0202bcd4(u32 *__restrict position, s32 cellIndex) {
+    s16 coordinateIndex = cellIndex * 2;
+    u32 z = data_0214618c[coordinateIndex + 1] << 12;
+    u32 x = data_0214618c[coordinateIndex] << 12;
+    position[0] = x;
+    position[2] = z;
+    position[1] = BATTLE_GRID_CELL_HEIGHT;
 }
 #pragma opt_propagation on
 /* Free all occupant nodes, clear the cell's trap, and release the grid cell. */
