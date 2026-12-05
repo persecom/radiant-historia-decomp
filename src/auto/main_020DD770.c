@@ -591,13 +591,14 @@ void func_020de4ec(void) {
     }
 }
 
-u32 func_020de534(u32 arg0) {
-    u8 *node = *(u8 **)data_02160a70;
+/* Return the actor if its pointer is present in the registry, or zero otherwise. */
+u32 func_020de534(u32 actor) {
+    ActorRegistryNode *node = *(ActorRegistryNode **)data_02160a70;
     while (node != NULL) {
-        if (*(u32 *)(node + 0x0) == arg0) {
-            return arg0;
+        if ((u32)node->actor == actor) {
+            return actor;
         }
-        node = *(u8 **)(node + 0x8);
+        node = node->next;
     }
     return 0;
 }
