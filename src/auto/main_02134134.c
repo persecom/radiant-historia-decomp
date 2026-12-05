@@ -236,9 +236,10 @@ s32 func_02134590(void *handle) {
     return 0;
 }
 
-s32 func_021345bc(u8 *arg0) {
-    if (arg0 != NULL) {
-        return *(s32 *)(arg0 + 0x58);
+/* Return the CRI file's sector size, reporting a null handle through the error callback. */
+s32 func_021345bc(u8 *handle) {
+    if (handle != NULL) {
+        return *(s32 *)(handle + NITRO_CI_SECTOR_SIZE);
     }
     func_02133dd0(0, data_0215be00);
     return 0;
