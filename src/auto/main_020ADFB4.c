@@ -199,12 +199,13 @@ void func_020ae50c(s32 arg0) {
     *(u32 *)(obj + 0x40) = 0;
 }
 
+/* Hide all eight shop message text rows. */
 void func_020ae530(void) {
-    u8 *base = (u8 *)func_020adda8();
-    s32 i;
-    for (i = 0; i < 8; i++) {
-        u8 *obj = *(u8 **)(base + i * 0x50 + 0x16c);
-        *(u32 *)(obj + 0x40) = 0;
+    u8 *shop = (u8 *)func_020adda8();
+    s32 row;
+    for (row = 0; row < SHOP_TEXT_ROW_COUNT; row++) {
+        u8 *textWidget = *(u8 **)(shop + row * SHOP_TEXT_ROW_STRIDE + SHOP_TEXT_WIDGETS);
+        *(u32 *)(textWidget + SHOP_TEXT_WIDGET_VISIBLE) = 0;
     }
 }
 
