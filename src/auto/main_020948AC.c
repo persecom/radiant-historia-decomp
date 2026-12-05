@@ -403,17 +403,18 @@ void *func_020952f8(u16 arg0) {
     return NULL;
 }
 
+/* Create default HUD rows for the first ten entries in the battle turn list. */
 void func_0209532c(void) {
-    u8 *node;
-    s32 i = 0;
-    node = (u8 *)func_0203222c();
-    while (node != NULL) {
-        func_02095374(*(u32 *)node, node, i, 0);
-        i++;
-        if (i >= 10) {
+    ActorRowTurnEntry *turnEntry;
+    s32 rowIndex = 0;
+    turnEntry = (ActorRowTurnEntry *)func_0203222c();
+    while (turnEntry != NULL) {
+        func_02095374(turnEntry->actorAddress, turnEntry, rowIndex, ACTOR_ROW_MODE_DEFAULT);
+        rowIndex++;
+        if (rowIndex >= ACTOR_ROW_LIST_LIMIT) {
             return;
         }
-        node = *(u8 **)(node + 0x1c);
+        turnEntry = turnEntry->next;
     }
 }
 
