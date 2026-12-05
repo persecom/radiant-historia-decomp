@@ -279,12 +279,13 @@ void func_02066c28(void) {
     }
 }
 
+/* Release the object and auxiliary lists in every spatial grid cell. */
 void func_02066c8c(void) {
-    u8 *ptr = data_021600e0[1];
-    s16 i, j;
-    for (i = 0; i < 12; i++) {
-        for (j = 0; j < 11; j++) {
-            func_020a9d60(ptr + 0x1b4 + i * 0x160 + j * 0x20);
+    u8 *grid = data_021600e0[1];
+    s16 row, column;
+    for (row = 0; row < OBJECT_GRID_ROWS; row++) {
+        for (column = 0; column < OBJECT_GRID_COLUMNS; column++) {
+            func_020a9d60(grid + OBJECT_GRID_CELLS + row * OBJECT_GRID_ROW_STRIDE + column * OBJECT_GRID_CELL_SIZE);
         }
     }
 }
