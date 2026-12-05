@@ -70,15 +70,16 @@ s32 func_0200b8fc(u32 *fileIdOut, const char *pathName) {
     return success;
 }
 
-s32 func_0200b988(u8 *arg0, void *arg1, u32 arg2, u32 arg3, u32 arg4) {
-    u32 sp0[4];
-    *(void **)(arg0 + 8) = arg1;
-    *(void **)(arg0 + 0x10) = sp0;
-    sp0[0] = arg4;
-    sp0[1] = arg2;
-    sp0[2] = arg3;
-    sp0[3] = 0;
-    return func_0200afb4(arg0, 7, 1);
+/* Open an archive file synchronously using explicit byte bounds and a file index. */
+s32 func_0200b988(u8 *file, void *archive, u32 startOffset, u32 endOffset, u32 fileIndex) {
+    u32 openArguments[4];
+    *(void **)(file + FS_FILE_ARCHIVE_OFFSET) = archive;
+    *(void **)(file + FS_FILE_ARGUMENTS_OFFSET) = openArguments;
+    openArguments[0] = fileIndex;
+    openArguments[1] = startOffset;
+    openArguments[2] = endOffset;
+    openArguments[3] = 0;
+    return func_0200afb4(file, FS_COMMAND_OPEN_FILE_DIRECT, 1);
 }
 
 s32 func_0200b9c8(u8 *file, FSFileID fileId) {
