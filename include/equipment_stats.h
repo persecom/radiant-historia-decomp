@@ -48,5 +48,3 @@ typedef struct {
     u32 unk_2c[14];
 } InventorySortEntry;
 #endif
-/* Shop comparisons retain an original and an editable character record. */
-enum ShopCharacterSnapshotLayout { SHOP_CHARACTER_RECORD_BYTES = 0x128 };
