@@ -232,13 +232,14 @@ void *func_020ddb90(u16 instanceId) {
     return NULL;
 }
 
-void *func_020ddbcc(u16 arg0) {
-    u8 *node = *(u8 **)(data_02160a68.unk04 + 0x64);
-    while (node != NULL) {
-        if (*(u16 *)(node + 0x8c) == arg0) {
-            return node;
+void *func_020ddbcc(u16 unitId) {
+    /* Find the first field actor with the requested unit ID. */
+    u8 *actor = *(u8 **)(data_02160a68.unk04 + FIELD_MANAGER_ACTORS);
+    while (actor != NULL) {
+        if (*(u16 *)(actor + FIELD_ACTOR_UNIT_ID) == unitId) {
+            return actor;
         }
-        node = *(u8 **)(node + 0x134);
+        actor = *(u8 **)(actor + FIELD_ACTOR_NEXT);
     }
     return NULL;
 }
