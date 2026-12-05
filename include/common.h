@@ -188,7 +188,11 @@ enum PMBacklightCommand {
     PM_COMMAND_READ_REGISTER = 0xf,
     PM_REGISTER_CONTROL = 3,
     PM_CONTROL_BACKLIGHT_TOP = 8, PM_CONTROL_BACKLIGHT_BOTTOM = 4,
-    PM_INVALID_ARGUMENT = 0xffff
+    PM_INVALID_ARGUMENT = 0xffff,
+    /* Two-word ARM7 utility request: command byte followed by a 16-bit argument. */
+    PM_UTILITY_COMMAND_WORD = 0x02006100,
+    PM_UTILITY_ARGUMENT_WORD = 0x01010000,
+    PM_UTILITY_WORD_COUNT = 2
 };
 
 /* Inclusive first and exclusive end item IDs for the five inventory categories. */
