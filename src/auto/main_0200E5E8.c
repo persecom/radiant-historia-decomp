@@ -57,29 +57,30 @@ void func_0200ef78(void *callbackList, u32 callback, u32 priority, u32 insertBef
     ((void (*)(s32))func_0200813c)(interruptState);
 }
 
-void func_0200f004(void *arg0, s32 arg1) {
-    s32 intr;
-    u8 *cur;
-    u8 *prev;
-    if (arg0 == NULL) {
+/* Unlink a power-management callback while interrupts are disabled. */
+void func_0200f004(void *callbackList, s32 callback) {
+    s32 interruptState;
+    PMCallbackRecord *current;
+    PMCallbackRecord *previous;
+    if (callbackList == NULL) {
         return;
     }
-    intr = ((s32 (*)(void))func_02008128)();
-    cur = *(u8 **)arg0;
-    prev = cur;
-    while (cur != NULL) {
-        if (cur == (u8 *)arg1) {
-            if (cur == prev) {
-                *(u8 **)arg0 = *(u8 **)(cur + 0xc);
+    interruptState = ((s32 (*)(void))func_02008128)();
+    current = *(PMCallbackRecord **)callbackList;
+    previous = current;
+    while (current != NULL) {
+        if (current == (PMCallbackRecord *)callback) {
+            if (current == previous) {
+                *(PMCallbackRecord **)callbackList = current->next;
             } else {
-                *(u8 **)(prev + 0xc) = *(u8 **)(cur + 0xc);
+                previous->next = current->next;
             }
             break;
         }
-        prev = cur;
-        cur = *(u8 **)(cur + 0xc);
+        previous = current;
+        current = current->next;
     }
-    ((void (*)(s32))func_0200813c)(intr);
+    ((void (*)(s32))func_0200813c)(interruptState);
 }
 
 void func_0200f05c(u32 *arg0) {
