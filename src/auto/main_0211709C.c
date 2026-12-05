@@ -105,11 +105,11 @@ void func_021171ac(void* heap)
     FrameHeapState* state = *(FrameHeapState**)((u8*)heap + FRAME_HEAP_SAVED_STATE);
 
     while (state != NULL) {
-        state->tail = *(u8**)&((HeapHeader*)heap)->end;
+        state->tail = (u8*)((HeapHeader*)heap)->end;
         state = state->next;
     }
 
-    *(u8**)((u8*)heap + FRAME_HEAP_TAIL) = *(u8**)&((HeapHeader*)heap)->end;
+    *(u8**)((u8*)heap + FRAME_HEAP_TAIL) = (u8*)((HeapHeader*)heap)->end;
 }
 
 /* Align the supplied memory bounds and create a frame heap if its header fits. */
