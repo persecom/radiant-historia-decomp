@@ -84,20 +84,21 @@ s32 func_02022068(s32 arg0, ...) {
 void func_02022088(s32 arg0, s32 arg1, ...) {
     *(u8 *)func_02021f54(((s32 *)&arg0)[0]) = ((s32 *)&arg0)[1];
 }
-void func_020220b0(s32 arg0, s32 arg1, ...)
+/* Add to an item's saved quantity, clamping the result to 0 through 99. */
+void func_020220b0(s32 itemId, s32 quantityDelta, ...)
 {
-    u8 *p = func_02021f54(((s32 *)&arg0)[0]);
-    s32 value = p[0];
+    u8 *entry = func_02021f54(((s32 *)&itemId)[0]);
+    s32 quantity = entry[0];
 
-    value += ((s32 *)&arg0)[1];
+    quantity += ((s32 *)&itemId)[1];
 
-    if (value > 99) {
-        value = 99;
-    } else if (value < 0) {
-        value = 0;
+    if (quantity > 99) {
+        quantity = 99;
+    } else if (quantity < 0) {
+        quantity = 0;
     }
 
-    p[0] = value & 0xff;
+    entry[0] = quantity & 0xff;
 }
 #pragma optimization_level 4
 void func_02022100(s32 arg0) {
