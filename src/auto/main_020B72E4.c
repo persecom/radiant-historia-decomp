@@ -21,20 +21,21 @@ typedef struct {
     u32 field_40;
 } Unk_020b72e4;
 
-s32 func_020b72e4(s32 arg) {
-    u8 v;
-    u16 val;
+/* Run the battle command menu until it closes, returning its selected command. */
+s32 func_020b72e4(s32 fallbackSelection) {
+    u8 selectedCommand;
+    u16 initialSelection;
     func_0210968c(3, 0, 0);
-    if (func_020b77d4() != 0) return arg;
-    val = data_02151024;
-    ((Unk_020b72e4 *)data_021601ec)->field_3c = val;
+    if (func_020b77d4() != 0) return fallbackSelection;
+    initialSelection = data_02151024;
+    ((Unk_020b72e4 *)data_021601ec)->field_3c = initialSelection;
     for (;;) {
         if (((Unk_020b72e4 *)data_021601ec)->field_40 == 7) break;
         func_0210dc88();
     }
-    v = ((Unk_020b72e4 *)data_021601ec)->field_3c;
-    func_020b8718(((Unk_020b72e4 *)data_021601ec)->field_40);
-    return v;
+    selectedCommand = ((Unk_020b72e4 *)data_021601ec)->field_3c;
+    battle_command_menu_destroy(((Unk_020b72e4 *)data_021601ec)->field_40);
+    return selectedCommand;
 }
 
 void func_020b7350(u16 arg0) {
