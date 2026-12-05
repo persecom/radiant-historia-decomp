@@ -300,17 +300,18 @@ s32 func_0201375c(s32 a, s32 b, s32 c) {
     return ((s32 (*)(s32, s32, s32))(*(u32 *)data_02145c8c[2]))(a, b, c);
 }
 
-s32 func_02013778(u16 *pwc, const u8 *s, u32 n) {
-    if (!s) {
+/* Decode one single-byte character, reporting an empty input buffer as an error. */
+s32 func_02013778(u16 *wideCharacter, const u8 *source, u32 availableBytes) {
+    if (!source) {
         return 0;
     }
-    if (!n) {
+    if (!availableBytes) {
         return -1;
     }
-    if (pwc) {
-        *pwc = *s;
+    if (wideCharacter) {
+        *wideCharacter = *source;
     }
-    if (*s == 0) {
+    if (*source == 0) {
         return 0;
     }
     return 1;
