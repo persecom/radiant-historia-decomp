@@ -122,16 +122,17 @@ s32 func_0207bff0(u8 *object, f32 rangeMultiplier) {
     return 0;
 }
 
+/* Clear the active field ability and its timer, then restore the player's action. */
 void func_0207c124(void) {
-    u8 *node = *(u8 **)(data_021600f0 + 4);
-    u8 *obj = *(u8 **)(data_021600ac + 0x68);
-    if (*(u8 *)(node + 0) == 0) {
+    u8 *abilityState = *(u8 **)(data_021600f0 + 4);
+    u8 *player = *(u8 **)(data_021600ac + FIELD_MP_ABILITY_PLAYER);
+    if (*(u8 *)(abilityState + 0) == 0) {
         return;
     }
-    *(u16 *)(node + 2) = 0;
-    *(u8 *)(node + 0) = 0;
-    *(u32 *)(obj + 0xac) &= ~0x800;
-    func_020477dc(obj, 2, 1);
+    *(u16 *)(abilityState + 2) = 0;
+    *(u8 *)(abilityState + 0) = 0;
+    *(u32 *)(player + 0xac) &= ~0x800;
+    func_020477dc(player, 2, 1);
 }
 
 void func_0207c17c(void) {
