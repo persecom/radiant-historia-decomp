@@ -1,5 +1,11 @@
 #ifndef ACTOR_MOTION_H
 #define ACTOR_MOTION_H
+
+/* Actor animation queries report the requested frame and a pending resource independently. */
+enum ActorAnimationQueryFlags {
+    ACTOR_ANIMATION_FRAME_MATCH = 1,
+    ACTOR_ANIMATION_RESOURCE_PENDING = 2
+};
 #include "common.h"
 
 /* Battle camera focus is the actor centroid raised by 8 world units. */
