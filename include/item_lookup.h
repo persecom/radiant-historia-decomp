@@ -29,4 +29,8 @@ enum ItemDatabaseLayout {
     ITEM_DATABASE_ALL_LINK = 0xc, ITEM_DATABASE_FIRST_CATEGORY_LINK = 0x18,
     ITEM_DATABASE_EQUIPMENT_LINK = 0x38, ITEM_DATABASE_COMPACT_LINK = 0x14
 };
+/* Item resource context: database pointer followed by the loaded sort table pointer. */
+enum ItemResourceContextOffset {
+    ITEM_RESOURCE_SORT_TABLE = 4
+};
 #endif
