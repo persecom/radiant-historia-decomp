@@ -1,6 +1,7 @@
 /* 5 functions from 0x020938B0 to 0x020948AC (main), found by ds-decomp. */
 #include "common.h"
 #include "battle_bounds.h"
+#include "gx_registers.h"
 
 extern u8 *data_02160110;
 extern u32 data_02155c3c;
@@ -475,10 +476,11 @@ void func_02094774(void) {
 }
 
 void func_020947a0(void) {
-    u8 *p = data_02160110;
-    if (p != NULL) {
-        u32 *q = *(u32 **)(p + 0x14);
-        *(volatile u32 *)0x04001010 = (q[0] & 0x1ff) | ((q[1] << 16) & 0x01ff0000);
+    /* Apply the battle UI scroll coordinates to sub-engine BG2. */
+    u8 *battleUi = data_02160110;
+    if (battleUi != NULL) {
+        u32 *scroll = *(u32 **)(battleUi + BATTLE_UI_BG_SCROLL);
+        *(volatile u32 *)GXS_REG_BG2_OFFSET = (scroll[0] & GX_BG_SCROLL_MASK) | ((scroll[1] << GX_BG_SCROLL_Y_SHIFT) & GX_BG_SCROLL_Y_MASK);
     }
 }
 
