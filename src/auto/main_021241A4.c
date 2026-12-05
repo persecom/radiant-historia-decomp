@@ -77,15 +77,16 @@ arg0[13]=(s32)(b>>8)+(h2<<15);
 }
 arg0[4]=(-*(s16 *)(arg1+0x20)*func_02001ff4())>>12;
 }
-void func_021243ac(s32 *__restrict arg0, u8 *__restrict arg1) {
- s32 x=*(s32*)(arg1+0x18);
- s32 y=*(s32*)(arg1+0x1c);
- arg0[5]=y;
- arg0[0]=x;
- arg0[1]=0;
- arg0[12]=((0x1000-x)* *(u16*)(arg1+0x2c))<<3;
- arg0[13]=((0x1000-y)* *(u16*)(arg1+0x2e))<<3;
- arg0[4]=0;
+/* Build a texture scale matrix that keeps the center of the texture fixed. */
+void func_021243ac(s32 *__restrict matrix, u8 *__restrict material) {
+    s32 scaleS = *(s32 *)(material + TEX_SRT_SCALE_S);
+    s32 scaleT = *(s32 *)(material + TEX_SRT_SCALE_T);
+    matrix[5] = scaleT;
+    matrix[0] = scaleS;
+    matrix[1] = 0;
+    matrix[12] = ((MATERIAL_TEXMTX_ONE - scaleS) * *(u16 *)(material + MATERIAL_TEXMTX_WIDTH)) << MATERIAL_TEXMTX_CENTERED_SCALE_SHIFT;
+    matrix[13] = ((MATERIAL_TEXMTX_ONE - scaleT) * *(u16 *)(material + MATERIAL_TEXMTX_HEIGHT)) << MATERIAL_TEXMTX_CENTERED_SCALE_SHIFT;
+    matrix[4] = 0;
 }
 
 void func_021243f4(s32 *arg0) {
