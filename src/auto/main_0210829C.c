@@ -192,14 +192,15 @@ s32 func_021083d8(void *resource, u32 cellBaseName, u32 imageBaseName, u32 palet
     return 1;
 }
 
+/* Allocate a cleared sprite with default draw parameters and its rendering callback. */
 void *func_0210853c(void) {
-    u8 *p = (u8 *)func_0210c518(0x88, data_02155c3c);
-    func_02008e68(0, p, 0x88);
-    *(u32 *)(p + 0x58) = 0;
-    *(u32 *)(p + 0x78) = 0;
-    *(void **)(p + 0x7c) = (void *)func_021086f8;
-    func_02108308(p + 0x5c);
-    return p;
+    u8 *sprite = (u8 *)func_0210c518(SPRITE_DRAW_OBJECT_BYTES, data_02155c3c);
+    func_02008e68(0, sprite, SPRITE_DRAW_OBJECT_BYTES);
+    *(u32 *)(sprite + SPRITE_DRAW_RESOURCE) = 0;
+    *(u32 *)(sprite + SPRITE_DRAW_RENDERER_INDEX) = 0;
+    *(void **)(sprite + SPRITE_DRAW_CALLBACK) = (void *)func_021086f8;
+    func_02108308(sprite + SPRITE_DRAW_PARAMETERS);
+    return sprite;
 }
 
 void func_02108594(u8 *arg0) {
