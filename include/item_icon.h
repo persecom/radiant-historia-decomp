@@ -16,4 +16,7 @@ enum ItemIconStateOffset {
     ITEM_ICON_STATE_BYTES = 0x10,
     ITEM_ICON_RANGE_LINK_OFFSET = 8
 };
+/* The packed icon texture bundle contains 33 texture/palette specifications. */
+enum { ITEM_ICON_PACK_TEXTURE_COUNT = 33 };
+
 #endif
