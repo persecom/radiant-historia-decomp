@@ -510,22 +510,23 @@ BOOL func_020df2ec(u8 *actor, u8 *action) {
 
 extern void func_020220b0(u32, u32);
 extern void func_020e2788(u32);
-s32 func_020df38c(s32 arg0, u32 arg1) {
-    u8 *base = data_02160a74;
-    if (arg0 == 0) {
-        *(u32 *)(base + 0x144) = 0;
+/* Clear, set, remove, or test battle UI input flags; tests succeed if any masked bit is set. */
+s32 func_020df38c(s32 operation, u32 flagMask) {
+    u8 *battleUi = data_02160a74;
+    if (operation == BATTLE_UI_INPUT_CLEAR) {
+        *(u32 *)(battleUi + BATTLE_UI_INPUT_FLAGS) = 0;
         goto end;
     }
-    if (arg0 == 1) {
-        *(u32 *)(base + 0x144) |= arg1;
+    if (operation == BATTLE_UI_INPUT_SET) {
+        *(u32 *)(battleUi + BATTLE_UI_INPUT_FLAGS) |= flagMask;
         goto end;
     }
-    if (arg0 == 2) {
-        *(u32 *)(base + 0x144) &= ~arg1;
+    if (operation == BATTLE_UI_INPUT_REMOVE) {
+        *(u32 *)(battleUi + BATTLE_UI_INPUT_FLAGS) &= ~flagMask;
         goto end;
     }
-    if (arg0 == 3) {
-        if (*(u32 *)(base + 0x144) & arg1) {
+    if (operation == BATTLE_UI_INPUT_TEST) {
+        if (*(u32 *)(battleUi + BATTLE_UI_INPUT_FLAGS) & flagMask) {
             return 1;
         }
     }
