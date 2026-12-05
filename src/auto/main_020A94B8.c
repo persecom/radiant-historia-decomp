@@ -318,12 +318,13 @@ void func_020a9988(void) {
     }
 }
 
+/* Advance the scheduled text printer and flush its drawable. */
 void func_020a9a58(void) {
-    u8 *p = data_02162880;
-    u8 *obj;
+    u8 *printer = data_02162880;
+    u8 *drawable;
     func_020a9988();
-    obj = *(u8 **)(*(u8 **)(p + 0x18) + 4);
-    (*(void (**)(void *))(obj + 8))(obj);
+    drawable = *(u8 **)(*(u8 **)(printer + TEXT_TASK_TEXT_STATE) + TEXT_STATE_DRAWABLE);
+    (*(void (**)(void *))(drawable + TEXT_DRAWABLE_FLUSH_METHOD))(drawable);
 }
 
 void *func_020a9a80(void) {
