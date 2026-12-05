@@ -241,13 +241,14 @@ void *func_020ddbcc(u16 arg0) {
     return NULL;
 }
 
-void *func_020ddc08(u16 arg0) {
-    u8 *node = *(u8 **)(data_02160a68.unk04 + 0x64);
-    while (node != NULL) {
-        if (*(u16 *)(node + 0x8e) == arg0) {
-            return node;
+/* Find the first field actor using the requested model ID. */
+void *func_020ddc08(u16 modelId) {
+    u8 *actor = *(u8 **)(data_02160a68.unk04 + FIELD_MANAGER_ACTORS);
+    while (actor != NULL) {
+        if (*(u16 *)(actor + FIELD_ACTOR_MODEL_ID) == modelId) {
+            return actor;
         }
-        node = *(u8 **)(node + 0x134);
+        actor = *(u8 **)(actor + FIELD_ACTOR_NEXT);
     }
     return NULL;
 }
