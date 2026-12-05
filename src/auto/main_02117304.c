@@ -353,12 +353,13 @@ void *func_02117904(void *resourceFile, u32 blockSignature) {
     return NULL;
 }
 
-void func_0211794c(void *arg0) {
-    u16 i;
-    *(u32 *)((u8 *)arg0 + 4) += (u32)arg0;
-    for (i = 0; i < *(u16 *)arg0; i++) {
-        u32 *arr = *(u32 **)((u8 *)arg0 + 4);
-        arr[i] = (u32)((u8 *)arg0 + arr[i]);
+/* Relocate a resource pointer table and each of its entries relative to its base. */
+void func_0211794c(void *pointerTable) {
+    u16 entryIndex;
+    *(u32 *)((u8 *)pointerTable + NITRO_EXTENSION_POINTER_ARRAY) += (u32)pointerTable;
+    for (entryIndex = 0; entryIndex < *(u16 *)pointerTable; entryIndex++) {
+        u32 *entries = *(u32 **)((u8 *)pointerTable + NITRO_EXTENSION_POINTER_ARRAY);
+        entries[entryIndex] = (u32)((u8 *)pointerTable + entries[entryIndex]);
     }
 }
 
