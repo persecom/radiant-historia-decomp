@@ -1,5 +1,8 @@
 #ifndef ADX_PLAYER_H
 #define ADX_PLAYER_H
+
+/* Decoder service selects the built-in ADX path or the external format backend. */
+enum { ADX_STREAM_FORMAT = 0x98, ADX_STREAM_FORMAT_ADPCM = 0, ADX_STREAM_FORMAT_EXTERNAL = 10 };
 #include "common.h"
 
 /* CRISS player slots occupy fixed records; handles store their slot pointer at +4. */
