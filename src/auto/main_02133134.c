@@ -536,9 +536,10 @@ s32 func_0213398c(u8 *file, s32 blockOffset, s32 origin) {
     return *(s32 *)(file + MF_CI_POSITION);
 }
 
-s32 func_02133a1c(u8 *arg0) {
-    if (arg0 != NULL) {
-        return *(s32 *)(arg0 + 0x10);
+/* Return the current logical-block position, reporting an error for a null file handle. */
+s32 func_02133a1c(u8 *file) {
+    if (file != NULL) {
+        return *(s32 *)(file + MF_CI_POSITION);
     }
     func_021336c0(0, data_0215bac0);
     return 0;
