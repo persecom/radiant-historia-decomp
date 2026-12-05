@@ -297,11 +297,12 @@ extern void func_020aa464(void);
 extern void func_020aa65c(void);
 extern void func_02066b7c(s32, s32, void *);
 extern void func_02066bdc(void);
+/* Replace the fog-group list with an empty list whose node links begin at offset zero. */
 void func_020aa430(void) {
-    void *p;
+    void *fogGroups;
     func_020aa464();
-    p = func_0210c594(0xc, data_02155c3c);
-    data_021601d8 = p;
-    func_021167ac(p, 0);
+    fogGroups = func_0210c594(0xc, data_02155c3c);
+    data_021601d8 = fogGroups;
+    func_021167ac(fogGroups, 0);
 }
 
