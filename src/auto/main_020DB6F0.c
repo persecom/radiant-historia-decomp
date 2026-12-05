@@ -50,20 +50,21 @@ void func_020db6f0(u8 *actor, s32 damage) {
     func_020da8c0(actor, 9);
 }
 #pragma optimization_level 4
-void func_020db7ec(u8 *arg0) {
-    u8 sp[0x18];
-    if (*(u32 *)(*(u8 **)(arg0 + 0x128) + 0x18) & 2) {
+void func_020db7ec(u8 *actor) {
+    /* Spawn the actor's hit effect and sound unless action-context bit 1 suppresses them. */
+    u8 hitEffect[0x18];
+    if (*(u32 *)(*(u8 **)(actor + BATTLE_ACTOR_ACTION_CONTEXT) + 0x18) & 2) {
         return;
     }
-    *(u8 *)(sp + 0xc) = 0;
-    *(u16 *)(sp + 0xe) = 0;
-    *(u8 *)(sp + 0x10) = 0;
-    *(u16 *)(sp + 0x12) = 0;
-    *(u8 *)(sp + 0x14) = 1;
-    *(u32 *)(sp + 0x0) = 0;
-    *(u32 *)(sp + 0x4) = 0;
-    *(u32 *)(sp + 0x8) = 0;
-    func_0206e7a0(6, arg0, sp, 0);
+    *(u8 *)(hitEffect + EFFECT_SPAWN_ATTACHMENT_MODE) = EFFECT_ATTACH_ACTOR;
+    *(u16 *)(hitEffect + EFFECT_SPAWN_PARAMETER) = 0;
+    *(u8 *)(hitEffect + EFFECT_SPAWN_FLAGS) = 0;
+    *(u16 *)(hitEffect + EFFECT_SPAWN_FIELD_12) = 0;
+    *(u8 *)(hitEffect + EFFECT_SPAWN_VARIANT) = 1;
+    *(u32 *)(hitEffect + 0x0) = 0;
+    *(u32 *)(hitEffect + 0x4) = 0;
+    *(u32 *)(hitEffect + 0x8) = 0;
+    func_0206e7a0(6, actor, hitEffect, 0);
     func_0210d27c(0x13);
 }
 
