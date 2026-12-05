@@ -146,4 +146,10 @@ enum GxBackgroundScreenAddress {
     GX_BG2_CONTROL_OFFSET = 0xc,
     GX_BG3_CONTROL_OFFSET = 0xe
 };
+/* Main display mode and BG0 source occupy bits 16..19 and bit 3 of DISPCNT. */
+#define GX_GRAPHICS_MODE_KEEP_MASK 0xfff0fff0u
+enum GxGraphicsModeConstants {
+    GX_DISPLAY_MODE_SHIFT = 16, GX_BG0_SOURCE_SHIFT = 3,
+    GX_DISPLAY_MODE_OFF = 0
+};
 #endif
