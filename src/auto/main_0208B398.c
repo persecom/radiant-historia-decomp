@@ -16,8 +16,7 @@ typedef struct { u8 pad[0x200]; Entry_0208bff0 entries[2]; } State_0208bff0;
 extern void func_020922bc(s32,s32,s32,s32,s32,s32,s32,s32);
 
 #pragma push
-#pragma peephole off
-void func_0208b398(Pos_0208bda0 pos, s32 arg1) {
+void func_0208b398(Pos_0208bda0 pos, s16 arg1) {
     struct Node { u8 pad[0x28]; };
     s32 col, row;
     s32 startCol = (-pos.x) / 40;
@@ -25,17 +24,14 @@ void func_0208b398(Pos_0208bda0 pos, s32 arg1) {
     s32 endCol;
     s32 py;
     s32 k;
-    Draw_0208bda0 d_bc;
-    Draw_0208bda0 d_a8;
+    Draw_0208bda0 d_bc = data_02140e28;
+    Draw_0208bda0 d_a8 = data_02140e14;
     Draw_0208bda0 d_94;
     Draw_0208bda0 d_80;
     Draw_0208bda0 d_6c;
     Draw_0208bda0 d_58;
     Draw_0208bda0 d_44;
     Draw_0208bda0 d_30;
-
-    d_bc = data_02140e28;
-    d_a8 = data_02140e14;
 
     *(volatile u32 *)0x040004a4 = 0x1f00c0;
     func_020a3bbc(0);
@@ -270,3 +266,4 @@ void func_0208b398(Pos_0208bda0 pos, s32 arg1) {
         }
     } while (++row < 5);
 }
+#pragma pop
