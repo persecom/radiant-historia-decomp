@@ -160,10 +160,11 @@ void func_020a8064(void) {
     func_020c3df4(*(void **)(scene + SCENE_SETUP_EFFECTS), 1);
 }
 
+/* Draw the title scene's background sprites once the intro has finished. */
 void func_020a809c(void) {
-    u8 *p = data_0216013c;
-    if (*(s32 *)(*(u8 **)(p + 0x90) + 4) != 0) {
-        func_020c3df4(*(void **)(p + 0x8c), 0);
+    u8 *scene = data_0216013c;
+    if (*(s32 *)(*(u8 **)(scene + SCENE_SETUP_CONTROLLER) + TITLE_CONTROLLER_STATE) != TITLE_CONTROLLER_INTRO) {
+        func_020c3df4(*(void **)(scene + SCENE_SETUP_EFFECTS), 0);
     }
 }
 
