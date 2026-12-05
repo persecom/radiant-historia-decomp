@@ -165,20 +165,21 @@ void func_0201076c(void) {
 }
 
 u32 func_020107c4(void) {
+    /* Read the cartridge's D6 status word when supported by the boot card flags. */
     u32 zero = 0;
-    u32 base = 0x2fffc00;
-    if ((*(volatile u32 *)base & 0x20000000) == 0) {
+    u32 bootCardFlagsAddress = 0x2fffc00;
+    if ((*(volatile u32 *)bootCardFlagsAddress & 0x20000000) == 0) {
         return 0x20;
     }
     func_020106b8(0xd6, zero);
     {
-        u32 v = *(volatile u32 *)(base - 0x120);
-        v = (v & ~0x07000000) | 0xa7000000;
-        *(volatile u32 *)0x40001a4 = v & (zero - 0x2000);
+        u32 control = *(volatile u32 *)(bootCardFlagsAddress - 0x120);
+        control = (control & ~CARD_ROMCTRL_BLOCK_SIZE_MASK) | 0xa7000000;
+        *(volatile u32 *)CARD_ROMCTRL_REGISTER = control & (zero - 0x2000);
     }
-    while ((*(volatile u32 *)0x40001a4 & 0x800000) == 0) {
+    while ((*(volatile u32 *)CARD_ROMCTRL_REGISTER & CARD_ROMCTRL_DATA_READY) == 0) {
     }
-    return *(volatile u32 *)0x4100010;
+    return *(volatile u32 *)CARD_DATA_REGISTER;
 }
 
 void func_0201082c(u32 arg0)
