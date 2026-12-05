@@ -172,15 +172,16 @@ void func_0205bbd8(void *actionState) {
     }
 }
 
-void func_0205bc60(s32 *arg0, u8 *arg1, s32 arg2) {
-    if (func_020dddfc(arg0, arg0 + 9, arg2 << 12) == 0) {
+/* Stop horizontal movement near the destination and count it and any stopped vertical motion. */
+void func_0205bc60(s32 *motion, u8 *completedAxes, s32 arrivalRange) {
+    if (func_020dddfc(motion, motion + ACTOR_MOTION_DEST_X_WORD, arrivalRange << 12) == 0) {
         return;
     }
-    arg0[0xc] = 0;
-    arg0[0xe] = 0;
-    (*arg1)++;
-    if (arg0[0xd] == 0) {
-        (*arg1)++;
+    motion[ACTOR_MOTION_VX_WORD] = 0;
+    motion[ACTOR_MOTION_VZ_WORD] = 0;
+    (*completedAxes)++;
+    if (motion[ACTOR_MOTION_VY_WORD] == 0) {
+        (*completedAxes)++;
     }
 }
 
