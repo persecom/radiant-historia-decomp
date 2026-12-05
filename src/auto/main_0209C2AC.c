@@ -228,11 +228,12 @@ void *func_0209c8dc(u32 position) {
     return NULL;
 }
 
-unsigned int func_0209c920(u8 *arg0)
+unsigned int func_0209c920(u8 *member)
 {
-  u8 *new_var;
-  new_var = arg0 + 0x3c;
-  if ((*((u32 *) new_var)) == 0)
+  /* Remove and free every learned-skill entry belonging to this result member. */
+  u8 *learnedSkills;
+  learnedSkills = member + RESULT_LEARNED_SKILLS;
+  if ((*((u32 *) learnedSkills)) == 0)
   {
     return;
   }
@@ -241,9 +242,9 @@ unsigned int func_0209c920(u8 *arg0)
     if (1)
     {
     }
-    func_0209c94c(arg0);
+    func_0209c94c(member);
   }
-  while ((*((u32 *) new_var)) != 0);
+  while ((*((u32 *) learnedSkills)) != 0);
 }
 
 void func_0209c94c(u8 *arg0, void *arg1) {
