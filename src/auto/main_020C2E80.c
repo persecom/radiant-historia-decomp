@@ -376,16 +376,17 @@ void func_020c3738(void *spriteList) {
     }
 }
 
-void *func_020c3810(u16 arg0) {
-    u8 **head = *(u8 ***)(data_02160140 + 0x3c);
-    u8 *node = *head;
-    while (node != NULL) {
-        if (*(u16 *)(node + 0x16) == arg0) {
-            return node;
+/* Find a UI quad sprite by ID in the current manager's sprite list. */
+void *func_020c3810(u16 spriteId) {
+    u8 **spriteList = *(u8 ***)(data_02160140 + UI_QUAD_MANAGER_LIST);
+    u8 *sprite = *spriteList;
+    while (sprite != NULL) {
+        if (*(u16 *)(sprite + UI_QUAD_SPRITE_ID) == spriteId) {
+            return sprite;
         }
-        node = *(u8 **)(node + 0x30);
+        sprite = *(u8 **)(sprite + UI_QUAD_SPRITE_NEXT);
     }
-    return node;
+    return sprite;
 }
 
 extern void func_020c3da4(void *,u16,s32);
