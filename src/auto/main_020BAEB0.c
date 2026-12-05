@@ -176,20 +176,21 @@ void *func_020bb034(s32 taskMode) {
     return panels;
 }
 
-void func_020bb234(u8 *arg0) {
-    u16 i;
-    if (arg0 == NULL) {
+void func_020bb234(BattleTextPanels *panels) {
+    /* Remove print tasks and release all three panels' message resources and textures. */
+    u16 panelIndex;
+    if (panels == NULL) {
         return;
     }
-    for (i = 0; i < 3; i++) {
-        void *obj;
-        func_020a98a0(arg0 + 0x18 + i * 0x34);
-        func_020a9544(((void **)(arg0 + 0xc))[i]);
-        obj = ((void **)arg0)[i];
-        ((void (*)(void *))(*(void **)((u8 *)obj + 0xc)))(obj);
+    for (panelIndex = 0; panelIndex < BATTLE_TEXT_PANEL_COUNT; panelIndex++) {
+        void *texture;
+        func_020a98a0(panels->printTasks[panelIndex]);
+        func_020a9544(panels->messages[panelIndex]);
+        texture = panels->textures[panelIndex];
+        ((void (*)(void *))(*(void **)((u8 *)texture + BATTLE_TEXT_TEXTURE_DESTROY_CALLBACK)))(texture);
     }
-    if (arg0 != NULL) {
-        func_0210c5dc(arg0);
+    if (panels != NULL) {
+        func_0210c5dc(panels);
     }
 }
 
