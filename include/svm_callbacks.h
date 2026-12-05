@@ -19,3 +19,5 @@ enum SvmLockWord {
     SVM_LOCK_CALLBACK = 12, SVM_LOCK_ARGUMENT = 13
 };
 #endif
+/* Stream chunks are a byte address followed by a signed byte count. */
+enum SvmChunkWord { SVM_CHUNK_ADDRESS = 0, SVM_CHUNK_BYTES = 1 };
