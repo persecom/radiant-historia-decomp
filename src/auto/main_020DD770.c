@@ -573,10 +573,11 @@ void func_020de488(void) {
     }
 }
 
-void func_020de4b4(void *arg0) {
-    void **node = func_0210c594(0xc, data_02155c3c);
-    *node = arg0;
-    func_021167f0(data_02160a70, node);
+/* Append an actor pointer to the registry in a newly allocated list node. */
+void func_020de4b4(void *actor) {
+    void **registryNode = func_0210c594(ACTOR_REGISTRY_NODE_BYTES, data_02155c3c);
+    *registryNode = actor;
+    func_021167f0(data_02160a70, registryNode);
 }
 
 /* Remove and free every pointer registry node, retaining the list header. */
