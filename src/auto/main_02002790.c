@@ -54,13 +54,14 @@ void func_0200283c(u32 arg0) {
     *(volatile u32 *)0x04001000 = (*(volatile u32 *)0x04001000 & ~7) | arg0;
 }
 
-void func_02002858(volatile u16 *reg, s32 brightness) {
+/* Apply signed master brightness: positive brightens, negative darkens, zero disables. */
+void func_02002858(volatile u16 *brightnessRegister, s32 brightness) {
     if (brightness == 0) {
-        *reg = 0;
+        *brightnessRegister = 0;
     } else if (brightness > 0) {
-        *reg = (u16)(brightness | 0x4000);
+        *brightnessRegister = (u16)(brightness | GX_MASTER_BRIGHTNESS_INCREASE);
     } else {
-        *reg = (u16)((-brightness) | 0x8000);
+        *brightnessRegister = (u16)((-brightness) | GX_MASTER_BRIGHTNESS_DECREASE);
     }
 }
 
