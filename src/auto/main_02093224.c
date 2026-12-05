@@ -140,19 +140,20 @@ void func_02093424(u8 *arg0, s32 arg1) {
     }
 }
 
-void func_02093444(u16 id) {
-    u8 *ptr = (u8 *)func_02093658(id);
-    if (ptr == NULL) {
+void func_02093444(u16 groupId) {
+    /* Destroy every quad in the sprite group, then unlink and free the group. */
+    u8 *group = (u8 *)func_02093658(groupId);
+    if (group == NULL) {
         return;
     }
-    while (*(void **)(ptr + 0x20) != NULL) {
-        void *node = *(void **)(ptr + 0x20);
-        linked_list_remove(ptr + 0x20, node);
-        func_020f4f04(node);
+    while (*(void **)(group + UI_SPRITE_GROUP_QUADS) != NULL) {
+        void *quad = *(void **)(group + UI_SPRITE_GROUP_QUADS);
+        linked_list_remove(group + UI_SPRITE_GROUP_QUADS, quad);
+        func_020f4f04(quad);
     }
-    linked_list_remove(data_02160110 + 0x90, ptr);
-    if (ptr != NULL) {
-        func_0210c5dc(ptr);
+    linked_list_remove(data_02160110 + 0x90, group);
+    if (group != NULL) {
+        func_0210c5dc(group);
     }
 }
 
