@@ -58,6 +58,10 @@ typedef struct PartySlotRecord {
     u8 characterIndex;
     u8 overrideCharacterId;
 } PartySlotRecord;
+/* Runtime party list headers are twelve bytes; each slot node links at byte eight. */
+enum PartySlotListLayout {
+    PARTY_SLOT_LIST_BYTES = 0xc, PARTY_SLOT_NODE_LINK_OFFSET = 8
+};
 enum PartySlotLayout {
     PARTY_SLOT_ACTIVE = 1, PARTY_SLOT_OVERRIDE_ID = 2, PARTY_SLOT_FLAG_04 = 4,
     PARTY_SLOT_ACTIVATE_PENDING = 8, PARTY_SLOT_DEACTIVATE_PENDING = 0x10,
