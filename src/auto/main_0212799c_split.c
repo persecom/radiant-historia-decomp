@@ -101,12 +101,13 @@ void func_021278c0(void *arg0, void *arg1) {
     func_02127828(arg0, arg1, 0, 0xfffff);
 }
 
-void func_021278d8(arg0, arg1, arg2)
-void *arg0;
-u32 arg1, arg2;
+/* Start ADX playback from memory between the library entry and exit hooks. */
+void func_021278d8(player, bufferAddress, bufferSize)
+void *player;
+u32 bufferAddress, bufferSize;
 {
     func_0212a9f4();
-    func_02127904(arg0, arg1, arg2);
+    func_02127904(player, bufferAddress, bufferSize);
     func_0212a9f8();
 }
 
