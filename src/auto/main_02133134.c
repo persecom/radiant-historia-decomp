@@ -628,9 +628,10 @@ void func_02133bbc(void *stream) {
     func_02133694();
 }
 
-s32 func_02133bf0(void *arg0) {
-    if (arg0 != NULL) {
-        return *(s8 *)((u8 *)arg0 + 1);
+s32 func_02133bf0(void *stream) {
+    /* Return the memory stream's read status, reporting a null-handle error. */
+    if (stream != NULL) {
+        return *(s8 *)((u8 *)stream + MEMORY_STREAM_STATUS);
     }
     func_021336c0(0, data_0215bb54);
     return 0;
