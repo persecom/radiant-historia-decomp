@@ -161,11 +161,12 @@ u32 func_02008354(u32 x) {
     return __builtin_clz(x);
 }
 
+/* Clear the VRAM bank lock mask and each bank's owner lock ID. */
 void func_0200835c(void) {
-    s32 i;
+    s32 bankIndex;
     data_0215d15c = 0;
-    for (i = 0; i < 9; i++) {
-        data_0215d160[i] = 0;
+    for (bankIndex = 0; bankIndex < 9; bankIndex++) {
+        data_0215d160[bankIndex] = 0;
     }
 }
 
