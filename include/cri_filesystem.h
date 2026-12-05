@@ -64,6 +64,11 @@ enum CriNameLookupLayout {
 };
 /* Initialization clears the complete NitroCI working state, including the current path. */
 enum { NITRO_CI_WORK_STATE_BYTES = 0x738 };
+/* Optional error callback receives user data, diagnostic text, and the failing handle. */
+enum NitroCiErrorCallbackLayout {
+    NITRO_CI_ERROR_CALLBACK_WORD = 0x1ca,
+    NITRO_CI_ERROR_USER_DATA_WORD = 0x1cb
+};
 /* Optional device control request used by cvFsIsAvailableRetry. */
 enum CvfsRetryControl {
     CVFS_CONTROL_IS_AVAILABLE_RETRY = 0x190
