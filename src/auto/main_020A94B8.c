@@ -194,19 +194,20 @@ u32 func_020a9738(u32 encodedText, u16 lineNumber) {
     return lineWidth;
 }
 
-u32 func_020a97e4(void **arg0, u32 arg1) {
-    u32 total = 0;
-    u32 state[2];
-    s32 val;
-    void *p = func_020a95d0(arg0, arg1);
-    state[0] = (u32)p;
-    state[1] = 0;
+u32 func_020a97e4(void **archiveHandle, u32 messageId) {
+    /* Sum glyph advances in a message, skipping control codes through the terminator. */
+    u32 width = 0;
+    u32 textCursor[2];
+    s32 code;
+    void *message = func_020a95d0(archiveHandle, messageId);
+    textCursor[0] = (u32)message;
+    textCursor[1] = 0;
     while (1) {
-        val = func_020a9194(state);
-        if (val < 0x500) {
-            total += func_020a916c(val);
-        } else if (val == 0xff00) {
-            return total;
+        code = func_020a9194(textCursor);
+        if (code < TEXT_MEASURE_GLYPH_LIMIT) {
+            width += func_020a916c(code);
+        } else if (code == TEXT_CODE_END) {
+            return width;
         }
     }
 }
