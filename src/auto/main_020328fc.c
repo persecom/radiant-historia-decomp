@@ -189,11 +189,12 @@ s32 func_02032c14(u8 *arg0, void *arg1) {
 }
 
 void *func_02032c44(void) {
-    u8 *ptr = func_0210c594(0x54, data_02155c3c);
-    func_021167ac(ptr + 0x28, 0x14);
-    ptr[0x12] = 0;
-    *(u32 *)(ptr + 0x14) = 0;
-    return ptr;
+    /* Allocate a cleared battle action and initialize its intrusive target list. */
+    u8 *actionEntry = func_0210c594(BATTLE_ACTION_ENTRY_BYTES, data_02155c3c);
+    func_021167ac(actionEntry + BATTLE_ACTION_TARGET_LIST, BATTLE_ACTION_TARGET_LINK_OFFSET);
+    actionEntry[BATTLE_ACTION_UNK12] = 0;
+    *(u32 *)(actionEntry + 0x14) = 0;
+    return actionEntry;
 }
 
 s32 func_02032c80(void) {
