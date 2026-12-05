@@ -27,13 +27,14 @@ extern void func_020da0c8(s32);
 extern void func_020e86c0(s32);
 extern void func_020df0c0(void);
 
+/* Allocate cleared field camera constraints and initialize the yaw preset list once. */
 void func_0203d7c0(void) {
-    u8 **p = data_02160098;
-    if (p[1] != NULL) {
+    u8 **cameraState = data_02160098;
+    if (cameraState[1] != NULL) {
         return;
     }
-    p[1] = func_0210c594(0x70, data_02155c3c);
-    func_021167ac(p[1] + 0x64, 4);
+    cameraState[1] = func_0210c594(FIELD_CAMERA_CONSTRAINT_BYTES, data_02155c3c);
+    func_021167ac(cameraState[1] + FIELD_CAMERA_CONSTRAINT_LIST, FIELD_CAMERA_YAW_PRESET_LINK_OFFSET);
 }
 
 void func_0203d800(void) {
