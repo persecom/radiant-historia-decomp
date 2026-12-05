@@ -376,15 +376,16 @@ void func_021190bc(void *arg0, void *arg1) {
     func_02118f24(arg0);
 }
 
-void func_021190d4(u8 *arg0, u32 arg1)
+void func_021190d4(u8 *animation, u32 sequence)
 {
-  void *v = func_02117d80(arg0);
-  *((u32 *) (arg0 - -0x1c)) = arg1;
-  if (func_02117d74(arg0, v) == 0)
+  /* Switch cell-animation sequences, preserving the frame index when it remains valid. */
+  void *frameIndex = func_02117d80(animation);
+  *((u32 *) (animation - -CELL_ANIM_SEQUENCE)) = sequence;
+  if (func_02117d74(animation, frameIndex) == 0)
   {
-    func_02117df4(arg0);
+    func_02117df4(animation);
   }
-  func_02118f24(arg0);
+  func_02118f24(animation);
 }
 
 extern s32 func_02117be0(void *);
