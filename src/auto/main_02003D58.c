@@ -129,18 +129,19 @@ void func_020040f8(void) {
     data_0215cd24[3] = 0;
 }
 
+/* Expose the main OBJ extended-palette bank through LCDC for an upload. */
 void func_02004138(void) {
-    u32 v = func_020053f4();
-    data_0215cd24[2] = v;
-    if (v == 0) {
+    u32 savedBanks = func_020053f4();
+    data_0215cd24[OBJ_EXT_UPLOAD_SAVED_BANKS] = savedBanks;
+    if (savedBanks == 0) {
         return;
     }
-    switch (v) {
-        case 0x20:
-            data_0215cd24[1] = 0x06890000;
+    switch (savedBanks) {
+        case OBJ_EXT_UPLOAD_BANK_F:
+            data_0215cd24[OBJ_EXT_UPLOAD_LCDC_BASE] = VRAM_LCDC_BANK_F_BASE;
             break;
-        case 0x40:
-            data_0215cd24[1] = 0x06894000;
+        case OBJ_EXT_UPLOAD_BANK_G:
+            data_0215cd24[OBJ_EXT_UPLOAD_LCDC_BASE] = VRAM_LCDC_BANK_G_BASE;
             break;
     }
 }
