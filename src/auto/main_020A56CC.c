@@ -338,10 +338,11 @@ void func_020a6020(void) {
     }
 }
 
+/* Allocate a zeroed map route and initialize its intrusive waypoint list. */
 void *func_020a6138(void) {
-    u8 *ptr = (u8 *)func_0210c594(0x24, data_02155c3c);
-    func_021167ac(ptr + 4, 0xc);
-    return ptr;
+    u8 *route = (u8 *)func_0210c594(WORLD_ROUTE_BYTES, data_02155c3c);
+    func_021167ac(route + WORLD_ROUTE_POINTS, WORLD_ROUTE_POINT_LINK);
+    return route;
 }
 
 void *func_020a6168(void) {
