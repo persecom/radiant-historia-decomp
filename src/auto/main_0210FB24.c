@@ -315,15 +315,16 @@ s32 func_02110228(void *arg0) {
     return 0;
 }
 
-s32 func_0211023c(u8 *arg0)
+/* Invoke the first child's callback and copy its flag bit 1 to the wrapper. */
+s32 func_0211023c(u8 *widget)
 {
-    u8 *obj;
-    s32 result;
-    void *rp = &result;
-    obj = (u8 *)ui_child_list_get(*(u8 **)(arg0 + 0x30), 0);
-    *(s32 *)rp = (*(s32 (**)(u8 *))(obj + 0x18))(obj);
-    func_020c738c(arg0, func_020c73b8(obj), 2);
-    return *(s32 *)rp;
+    u8 *child;
+    s32 callbackResult;
+    void *resultStorage = &callbackResult;
+    child = (u8 *)ui_child_list_get(*(u8 **)(widget + UI_SINGLE_CHILD_LIST), 0);
+    *(s32 *)resultStorage = (*(s32 (**)(u8 *))(child + 0x18))(child);
+    func_020c738c(widget, func_020c73b8(child), 2);
+    return *(s32 *)resultStorage;
 }
 
 void func_02110288(void *arg0, u32 arg1, u32 arg2) {
