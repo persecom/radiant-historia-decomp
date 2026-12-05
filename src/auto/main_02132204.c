@@ -283,16 +283,17 @@ void func_02132770(u8 *arg0) {
     *(u8 *)(arg0 + 9) = 0;
 }
 
-void func_0213278c(u8 *arg0) {
-    void *p = *(void **)(arg0 + 0x10);
-    s32 ret;
-    ret = (*(s32 (**)(void *, s32))((u8 *)*(void **)p + 0x24))(p, 1);
-    if (ret < 0x24) {
+/* Read the ADX and MPEG headers once the input stream has enough buffered bytes. */
+void func_0213278c(u8 *pump) {
+    void *inputStream = *(void **)(pump + AUDIO_PUMP_INPUT_STREAM);
+    s32 availableBytes;
+    availableBytes = (*(s32 (**)(void *, s32))((u8 *)*(void **)inputStream + 0x24))(inputStream, 1);
+    if (availableBytes < AUDIO_PUMP_MIN_HEADER_BYTES) {
         return;
     }
-    func_0212f994(*(void **)(arg0 + 0));
-    func_0212fb8c(*(void **)(arg0 + 0));
-    *(u8 *)(arg0 + 9) = 2;
+    func_0212f994(*(void **)(pump + AUDIO_PUMP_DECODER));
+    func_0212fb8c(*(void **)(pump + AUDIO_PUMP_DECODER));
+    *(u8 *)(pump + AUDIO_PUMP_STATE) = AUDIO_PUMP_DECODING;
 }
 
 extern s32 func_02132ac8(void **);
