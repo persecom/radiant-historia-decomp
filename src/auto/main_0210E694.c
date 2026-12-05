@@ -281,13 +281,14 @@ void func_0210eb14(void *textureAllocation) {
     allocation[VRAM_ALLOCATION_BYTE_OFFSET] = 0;
 }
 
-void func_0210eb4c(void *arg0) {
-    if (*(void **)arg0 == NULL) {
+void func_0210eb4c(void *paletteAllocation) {
+    /* Release a texture-palette key and clear its allocation record. */
+    if (*(void **)paletteAllocation == NULL) {
         return;
     }
-    data_0215615c(*(void **)arg0);
-    *(void **)arg0 = NULL;
-    *(void **)((u8 *)arg0 + 4) = NULL;
+    data_0215615c(*(void **)paletteAllocation);
+    *(void **)paletteAllocation = NULL;
+    *(void **)((u8 *)paletteAllocation + 4) = NULL;
 }
 
 extern void func_0210eb14(void *);
