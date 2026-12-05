@@ -102,12 +102,13 @@ ending_effects:
     (*(u16 *)(ability + FIELD_MP_ABILITY_TIMER))++;
 }
 
+/* End the field MP ability, clear the player's ability flag, and play its stop sound. */
 void func_0207c528(void) {
-    u8 *node = *(u8 **)((u8 *)data_021600f0 + 0xc);
-    u8 *obj = *(u8 **)((u8 *)data_021600ac + 0x68);
-    if (*node == 0) return;
-    *(u32 *)(obj + 0xac) &= ~0x40000;
-    *node = 0;
+    u8 *ability = *(u8 **)((u8 *)data_021600f0 + FIELD_MP_ABILITY_STATE);
+    u8 *player = *(u8 **)((u8 *)data_021600ac + FIELD_MP_ABILITY_PLAYER);
+    if (*ability == 0) return;
+    *(u32 *)(player + FIELD_ACTOR_FLAGS) &= ~0x40000;
+    *ability = 0;
     func_0210d27c(0x88);
 }
 
