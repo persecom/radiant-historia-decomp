@@ -1274,6 +1274,7 @@ enum SoundChannelVolumeConstants {
 };
 enum VramUploadLayout {
     VRAM_UPLOAD_FIRST_BASE = 1,
+    VRAM_UPLOAD_SAVED_TEXTURE_BANKS = 5,
     VRAM_UPLOAD_SECOND_BASE = 6,
     VRAM_UPLOAD_SPLIT_OFFSET = 7,
     VRAM_UPLOAD_DMA_THRESHOLD = 0x30,
