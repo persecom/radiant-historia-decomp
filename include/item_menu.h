@@ -7,4 +7,6 @@ enum ItemMenuTransactionLayout {
     ITEM_MENU_QUANTITY_DELTA = 0xa8,
     ITEM_MENU_FIELD_PENDING_LIST = 0x10c
 };
+/* Bit tested by the pending-item validation gate. */
+enum { ITEM_MENU_PENDING_REJECT_MASK = 2 };
 #endif
