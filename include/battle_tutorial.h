@@ -18,6 +18,8 @@ enum BattleTutorialLayout {
 };
 /* Six tutorial steps each supply two signed configuration values. */
 typedef struct BattleTutorialSixStepValues { s16 values[12]; } BattleTutorialSixStepValues;
+/* Ten tutorial steps each supply two signed configuration values. */
+typedef struct BattleTutorialTenStepValues { s16 values[20]; } BattleTutorialTenStepValues;
 /* Eight tutorial steps each supply two signed configuration values. */
 typedef struct BattleTutorialStepValues { s16 values[16]; } BattleTutorialStepValues;
 /* Partial overlay layout: two scheduler nodes followed by owned UI buffers. */
