@@ -11,11 +11,12 @@ extern u32 func_02092994(u32, u32);
 extern void func_02022088(u32, u32);
 extern s32 func_02109444(void *);
 extern void func_0210c970(void *);
+/* Allocate the active save record and clear its halfword at offset 0x22. */
 u8 *func_02021c48(void) {
-    u8 *p = func_0210c594(0x1698, data_02155c3c);
-    data_02160078 = (u32)p;
-    *(u16 *)(p + 0x22) = 0;
-    return p;
+    u8 *saveRecord = func_0210c594(SAVE_SLOT_RECORD_SIZE, data_02155c3c);
+    data_02160078 = (u32)saveRecord;
+    *(u16 *)(saveRecord + 0x22) = 0;
+    return saveRecord;
 }
 
 extern void func_02008e68(s32, void *, s32);
