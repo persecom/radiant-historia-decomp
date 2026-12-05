@@ -172,30 +172,24 @@ u32 func_0211727c(void *heap, s32 alignment)
   return tail - ((~alignment) & (alignment + head));
 }
 
+/* Push a tagged snapshot of the frame heap's allocation bounds. */
 BOOL func_021172b4(void* heap, u32 tag)
 {
-    typedef struct State {
-        u32 tag;
-        u8* head;
-        u8* tail;
-        struct State* next;
-    } State;
+    u8* savedHead = *(u8**)((u8*)heap + FRAME_HEAP_HEAD);
+    FrameHeapState* state;
 
-    u8* head = *(u8**)((u8*)heap + 0x24);
-    State* state;
-
-    state = (State*)func_021170e4((u8*)heap + 0x24, 0x10, 4);
+    state = (FrameHeapState*)func_021170e4((u8*)heap + FRAME_HEAP_HEAD, 0x10, 4);
 
     if (state == NULL) {
         return 0;
     }
 
     state->tag = tag;
-    state->head = head;
-    state->tail = *(u8**)((u8*)heap + 0x28);
-    state->next = *(State**)((u8*)heap + 0x2C);
+    state->head = savedHead;
+    state->tail = *(u8**)((u8*)heap + FRAME_HEAP_TAIL);
+    state->next = *(FrameHeapState**)((u8*)heap + FRAME_HEAP_SAVED_STATE);
 
-    *(State**)((u8*)heap + 0x2C) = state;
+    *(FrameHeapState**)((u8*)heap + FRAME_HEAP_SAVED_STATE) = state;
 
     return 1;
 }
