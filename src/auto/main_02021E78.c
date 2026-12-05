@@ -205,17 +205,18 @@ void func_02022454(u8 *actionContext) {
     }
 }
 
-void *func_02022494(u8 *arg0, u16 arg1) {
-    u8 *node = *(u8 **)(arg0 + 0x64);
-    u16 i = 0;
-    if (node != NULL) {
+/* Return the queued battle action target at an index, or NULL if absent. */
+void *func_02022494(u8 *actionContext, u16 targetIndex) {
+    u8 *targetNode = *(u8 **)(actionContext + BATTLE_ACTION_TARGET_QUEUE);
+    u16 index = 0;
+    if (targetNode != NULL) {
         do {
-            if (i == arg1) {
-                return node;
+            if (index == targetIndex) {
+                return targetNode;
             }
-            node = *(u8 **)(node + 0xc);
-            i++;
-        } while (node != NULL);
+            targetNode = *(u8 **)(targetNode + BATTLE_ACTION_TARGET_QUEUE_NEXT);
+            index++;
+        } while (targetNode != NULL);
     }
     return NULL;
 }
