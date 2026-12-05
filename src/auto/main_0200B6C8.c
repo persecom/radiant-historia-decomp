@@ -38,14 +38,15 @@ u8 *func_0200b0ec(u8 *arg0, s8 *arg1);
 
 #pragma optimization_level 4
 
-s32 func_0200b6c8(u32 *arg0, u32 arg1, u32 arg2) {
-    u32 sp[18];
-    arg0[8] = arg1;
-    arg0[9] = arg2;
-    func_0200b888(sp);
-    sp[2] = (u32)arg0;
-    func_0200a980(sp, 0x11);
-    arg0[5] |= 2;
+/* Set an archive's user procedure and command mask, then notify it of activation. */
+s32 func_0200b6c8(u32 *archive, u32 userProcedure, u32 commandMask) {
+    u32 activationRequest[18];
+    archive[8] = userProcedure;
+    archive[9] = commandMask;
+    func_0200b888(activationRequest);
+    activationRequest[2] = (u32)archive;
+    func_0200a980(activationRequest, 0x11);
+    archive[5] |= 2;
     return 1;
 }
 
