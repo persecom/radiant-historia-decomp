@@ -203,10 +203,11 @@ void func_020f1f28(u8 *resourceEntry) {
     }
 }
 
-void func_020f1fa4(u8 *arg0) {
-    linked_list_remove(data_02160c10 + 0x48 + arg0[0xc] * 0xc, arg0);
+void func_020f1fa4(u8 *resourceEntry) {
+    /* Unlink a borrowed resource entry and clear its terrain cache slot when terrain is loaded. */
+    linked_list_remove(data_02160c10 + BORROWED_RESOURCE_LISTS + resourceEntry[BORROWED_RESOURCE_LIST_INDEX] * BORROWED_RESOURCE_LIST_BYTES, resourceEntry);
     if (data_02160aec != 0) {
-        func_020efb74(arg0[0xd], arg0[0xe])[2] = 0;
+        func_020efb74(resourceEntry[BORROWED_RESOURCE_CACHE_X], resourceEntry[BORROWED_RESOURCE_CACHE_Y])[BORROWED_RESOURCE_CACHE_VALUE_WORD] = 0;
     }
 }
 
