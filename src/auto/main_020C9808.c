@@ -94,11 +94,12 @@ s32 func_020c9888(u8 *scrollbar) {
     return func_02020888(thumbTravelFloatBits, func_0201f884(hiddenItemCount));
 }
 
-void func_020c98f8(u8 *arg0) {
-    func_020c9590(arg0);
-    func_020c9610(arg0);
-    func_020c9348(arg0, 1);
-    ((void (*)(u8 *))func_020c9404)(arg0);
+void func_020c98f8(u8 *scrollbar) {
+    /* Refresh thumb geometry, reveal the selection, and clamp it to the item range. */
+    func_020c9590(scrollbar);
+    func_020c9610(scrollbar);
+    func_020c9348(scrollbar, 1);
+    ((void (*)(u8 *))func_020c9404)(scrollbar);
 }
 
 u16 func_020c9924(u8 *arg0) {
