@@ -268,12 +268,13 @@ s32 func_02066bdc(void) {
     return 0;
 }
 
+/* Initialize every cell in the 12-by-11 object grid with its row and column. */
 void func_02066c28(void) {
-    u8 *ptr = data_021600e0[1];
-    s16 i, j;
-    for (i = 0; i < 12; i++) {
-        for (j = 0; j < 11; j++) {
-            func_020a9af0(ptr + 0x1b4 + i * 0x160 + j * 0x20, i, j);
+    u8 *grid = data_021600e0[1];
+    s16 row, column;
+    for (row = 0; row < OBJECT_GRID_ROWS; row++) {
+        for (column = 0; column < OBJECT_GRID_COLUMNS; column++) {
+            func_020a9af0(grid + OBJECT_GRID_CELLS + row * OBJECT_GRID_ROW_STRIDE + column * OBJECT_GRID_CELL_SIZE, row, column);
         }
     }
 }
