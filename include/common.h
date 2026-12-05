@@ -2001,6 +2001,12 @@ enum UiTextureUploadLayout {
 };
 
 /* Nitro resource dictionaries use 16-byte names and four-byte Patricia nodes. */
+/* Texture-pattern animation resources embed their track dictionary at byte twelve. */
+enum TexturePatternDictionaryLayout {
+    TEXTURE_PATTERN_TRACK_DICTIONARY = 0xc,
+    TEXTURE_PATTERN_TRACK_COUNT = 0xd,
+    TEXTURE_PATTERN_TRACK_ENTRY_OFFSET = 0x12
+};
 enum ResourceDictionaryLayout {
     RESOURCE_DICT_COUNT = 1, RESOURCE_DICT_ENTRY_OFFSET = 6,
     RESOURCE_DICT_ENTRY_HEADER_BYTES = 4, MODEL_NODE_DICT_OFFSET = 0x40,
