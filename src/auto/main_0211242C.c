@@ -405,13 +405,14 @@ extern void func_02112f14(void);
 extern u32 func_020c73b8(void *);
 extern void func_020c738c(void *, u32, s32);
 void func_02112ed8(void) {
-    u32 *p = &data_0216bf88;
-    if (*p == 0) {
+    /* Release all catalog records and their category-list container. */
+    u32 *catalogHandle = &data_0216bf88;
+    if (*catalogHandle == 0) {
         return;
     }
     func_02112f14();
-    if (*p != 0) {
-        func_0210c5dc((void *)*p);
+    if (*catalogHandle != 0) {
+        func_0210c5dc((void *)*catalogHandle);
     }
     data_0216bf88 = 0;
 }
