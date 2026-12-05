@@ -209,19 +209,20 @@ void func_02005ee4(void **queue, u8 *thread) {
     }
 }
 
-void *func_02005f5c(void **arg0) {
-    void *r2 = arg0[0];
-    if (r2 != NULL) {
-        void *r1 = *(void **)((u8 *)r2 + 0x80);
-        arg0[0] = r1;
-        if (r1 != NULL) {
-            *(void **)((u8 *)r1 + 0x7c) = NULL;
+/* Remove and return the head thread from a wait queue. */
+void *func_02005f5c(void **queue) {
+    void *thread = queue[0];
+    if (thread != NULL) {
+        void *nextThread = *(void **)((u8 *)thread + OS_THREAD_QUEUE_NEXT);
+        queue[0] = nextThread;
+        if (nextThread != NULL) {
+            *(void **)((u8 *)nextThread + OS_THREAD_QUEUE_PREV) = NULL;
         } else {
-            arg0[1] = NULL;
-            *(void **)((u8 *)r2 + 0x78) = NULL;
+            queue[1] = NULL;
+            *(void **)((u8 *)thread + OS_THREAD_QUEUE) = NULL;
         }
     }
-    return r2;
+    return thread;
 }
 
 /* Unlink a thread from a wait queue, returning NULL when it is absent. */
