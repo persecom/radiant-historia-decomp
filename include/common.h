@@ -4957,6 +4957,15 @@ enum ActorScriptCommandLayout {
     ACTOR_SCRIPT_FLAGS = 0x40
 };
 
+/* Texture SRT evaluators clamp a 20.12 frame and select texture-coordinate generation. */
+enum TextureSrtEvaluationLayout {
+    TEXTURE_SRT_ANIMATION_FRAME = 0, TEXTURE_SRT_ANIMATION_RESOURCE = 8,
+    TEXTURE_SRT_FRAME_COUNT = 4,
+    TEXTURE_SRT_RESULT_PRESENT = 8,
+    TEXTURE_SRT_TEXGEN_MASK = 0xc0000000u,
+    TEXTURE_SRT_TEXGEN_TEXCOORD = 0x40000000u
+};
+
 /* Texture-pattern animation keys select a texture and an optional palette. */
 enum TexturePatternAnimationLayout {
     TEXTURE_PATTERN_ANIMATION_FRAME = 0,
