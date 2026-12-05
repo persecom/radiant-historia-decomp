@@ -212,10 +212,11 @@ void func_020a5ce4(void *arg0) {
     func_020a899c(*(void **)((u8 *)arg0 + 4));
 }
 
-void func_020a5d0c(void *arg0) {
-    *(s32 *)((u8 *)*(void **)((u8 *)arg0 + 4) + 0x44) = *(s32 *)((u8 *)arg0 + 0x60) + *(s32 *)((u8 *)arg0 + 0x6c);
-    *(s32 *)((u8 *)*(void **)((u8 *)arg0 + 4) + 0x48) = *(s32 *)((u8 *)arg0 + 0x64) + *(s32 *)((u8 *)arg0 + 0x70);
-    *(s32 *)((u8 *)*(void **)((u8 *)arg0 + 4) + 0x4c) = *(s32 *)((u8 *)arg0 + 0x68) + *(s32 *)((u8 *)arg0 + 0x74);
+void func_020a5d0c(void *display) {
+    /* Position the text renderer at its initial position plus the motion offset. */
+    *(s32 *)((u8 *)*(void **)((u8 *)display + TEXT_DISPLAY_RENDERER) + TEXT_RENDERER_POSITION_X) = *(s32 *)((u8 *)display + TEXT_DISPLAY_INITIAL_POSITION) + *(s32 *)((u8 *)display + TEXT_DISPLAY_MOTION_X);
+    *(s32 *)((u8 *)*(void **)((u8 *)display + TEXT_DISPLAY_RENDERER) + TEXT_RENDERER_POSITION_Y) = *(s32 *)((u8 *)display + TEXT_DISPLAY_INITIAL_POSITION + 4) + *(s32 *)((u8 *)display + TEXT_DISPLAY_MOTION_Y);
+    *(s32 *)((u8 *)*(void **)((u8 *)display + TEXT_DISPLAY_RENDERER) + TEXT_RENDERER_POSITION_Z) = *(s32 *)((u8 *)display + TEXT_DISPLAY_INITIAL_POSITION + 8) + *(s32 *)((u8 *)display + TEXT_DISPLAY_MOTION_Z);
 }
 
 void *func_020a5d4c(void) {
