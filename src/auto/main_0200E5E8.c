@@ -109,11 +109,12 @@ s32 func_0200e5e8(u32 sleepTrigger, u32 keyInterruptData) {
     return 0;
 }
 
-s32 func_0200e674(u32 arg0, u32 arg1, void *arg2, void *arg3, void *arg4) {
-    u32 buf[2];
-    buf[0] = 0x02006100 | (arg0 & 0xff);
-    buf[1] = 0x01010000 | (u16)arg1;
-    return func_0200e4a0(buf, 2, arg2, arg3, arg4);
+/* Send a two-word power-management utility request with an optional result and completion callback. */
+s32 func_0200e674(u32 utilityCommand, u32 commandArgument, void *registerResult, void *callback, void *callbackArgument) {
+    u32 commandWords[2];
+    commandWords[0] = PM_UTILITY_COMMAND_WORD | (utilityCommand & 0xff);
+    commandWords[1] = PM_UTILITY_ARGUMENT_WORD | (u16)commandArgument;
+    return func_0200e4a0(commandWords, PM_UTILITY_WORD_COUNT, registerResult, callback, callbackArgument);
 }
 
 s32 func_0200e6bc(u32 arg0, u32 arg1, void *arg2) {
