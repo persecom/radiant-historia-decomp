@@ -3305,7 +3305,8 @@ typedef struct {
 
 /* Battle flow retains its prior state when entering a new state. */
 enum BattleFlowLayout {
-    BATTLE_FLOW_PREVIOUS_STATE = 0x6e,
+    BATTLE_CONTROL_FLAGS_OFFSET = 0x7c,
+BATTLE_FLOW_PREVIOUS_STATE = 0x6e,
     BATTLE_FLOW_TIMER = 4,
     BATTLE_FLOW_ACTOR_UNIT = 0x118,
     BATTLE_FLOW_TURN_NODE_NEXT = 0x1c
