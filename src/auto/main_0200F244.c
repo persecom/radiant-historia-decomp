@@ -425,11 +425,12 @@ void func_0200fa3c(void *arg0) {
     func_0200fa74(arg0, 2);
 }
 
-void func_0200fa4c(u32 arg0) {
+/* Wait for the pending backup transfer to finish before releasing card ownership. */
+void func_0200fa4c(u32 lockOwner) {
     if (func_020106ac() == 0) {
         func_020106a0();
     }
-    func_0200faec(arg0, 2);
+    func_0200faec(lockOwner, CARD_LOCK_TARGET_BACKUP);
 }
 
 #pragma optimization_level 2
