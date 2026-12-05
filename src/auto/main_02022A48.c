@@ -277,13 +277,14 @@ u8 *func_02023108(u8 **arg0) {
     return NULL;
 }
 
-void func_02023148(u8 **arg0, u32 arg1, u32 arg2, u32 arg3) {
-    u8 *node;
-    if (arg0 != NULL) {
-        node = *arg0;
-        while (node != NULL) {
-            func_0202318c(arg3, node, arg1, arg2);
-            node = *(u8 **)(node + 0x1c);
+/* Apply each effect record to the source and target using the selected context mode. */
+void func_02023148(u8 **effectList, u32 source, u32 target, u32 contextMode) {
+    u8 *effect;
+    if (effectList != NULL) {
+        effect = *effectList;
+        while (effect != NULL) {
+            func_0202318c(contextMode, effect, source, target);
+            effect = *(u8 **)(effect + BATTLE_EFFECT_RECORD_NEXT);
         }
     }
 }
