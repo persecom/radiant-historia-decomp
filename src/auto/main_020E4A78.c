@@ -1,6 +1,7 @@
 /* 14 functions from 0x020E4A78 to 0x020E5968 (main), found by ds-decomp. */
 #include "common.h"
 #include "battle_command.h"
+#include "field_save_snapshot.h"
 extern int func_02030844(u8);
 extern u8 *func_02023100(void *);
 extern int func_020230c8(void *, int);
@@ -360,21 +361,22 @@ case 128:break;
     return zero;
 }
 
-u8 func_020e55d8(s32 arg0, s32 arg1) {
-    s32 id;
-    u8 *p;
-    u8 ret;
-    if (func_020bd490(2, arg0) != 0) {
-        id = func_020bd490(1, arg0) - 1;
+u8 func_020e55d8(s32 partySlot, s32 skillIndex) {
+    /* Return a party member's mana skill ID, honoring the slot's character override. */
+    s32 characterIndex;
+    u8 *partyBody;
+    u8 skillId;
+    if (func_020bd490(PARTY_SLOT_QUERY_OVERRIDE, partySlot) != 0) {
+        characterIndex = func_020bd490(PARTY_SLOT_QUERY_CHARACTER_ID, partySlot) - 1;
     } else {
-        id = func_020bd490(3, arg0);
+        characterIndex = func_020bd490(PARTY_SLOT_QUERY_CHARACTER_INDEX, partySlot);
     }
-    p = func_02021f10(id);
-    ret = 0;
-    if (p != NULL) {
-        ret = (p + arg1)[0x6c];
+    partyBody = func_02021f10(characterIndex);
+    skillId = 0;
+    if (partyBody != NULL) {
+        skillId = (partyBody + skillIndex)[PARTY_BODY_MANA_SKILLS];
     }
-    return ret;
+    return skillId;
 }
 
 /* Resolve a command-menu entry, rejecting actions whose resource requirements are unmet. */
