@@ -170,14 +170,15 @@ void *func_02116984(void *list, u16 index) {
     return NULL;
 }
 
-void *func_021169cc(void *list, const void *memBlock) {
+void *func_021169cc(void *heapList, const void *memoryBlock) {
+    /* Find the deepest child heap whose usable range contains the memory block. */
     void *heap = NULL;
-    while ((heap = func_02116958(list, heap)) != NULL) {
-        u8 *h = (u8 *)heap;
-        if (*(void **)(h + 0x18) <= memBlock && memBlock < *(void **)(h + 0x1c)) {
-            void *child = func_021169cc(h + 0xc, memBlock);
-            if (child != NULL) {
-                return child;
+    while ((heap = func_02116958(heapList, heap)) != NULL) {
+        HeapHeader *header = (HeapHeader *)heap;
+        if (header->start <= memoryBlock && memoryBlock < header->end) {
+            void *childHeap = func_021169cc(header->childHeaps, memoryBlock);
+            if (childHeap != NULL) {
+                return childHeap;
             }
             return heap;
         }
