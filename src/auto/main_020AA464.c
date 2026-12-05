@@ -441,13 +441,14 @@ void func_020aad6c(void) {
 extern s32 func_020aaa20(s32, s32, s32, s32);
 extern u8 *func_020ade60(s32);
 extern s32 func_020aae98(void);
+/* Slide the lower shop panel into place over four frames and report completion. */
 s32 func_020aad7c(void) {
-    u8 *p = func_020ade60(1);
-    if (func_020aaaec((s32 *)(p + 4), 0x39, 0, 4, *(s32 *)(p + 8)) != 0) {
-        *(s32 *)(p + 8) = 0;
+    u8 *animation = func_020ade60(SHOP_LOWER_PANEL_ANIMATION);
+    if (func_020aaaec((s32 *)(animation + SHOP_PANEL_ANIMATION_Y), SHOP_PANEL_ENTRANCE_START_Y, 0, SHOP_PANEL_ENTRANCE_FRAMES, *(s32 *)(animation + SHOP_PANEL_CYCLE_TIMER)) != 0) {
+        *(s32 *)(animation + SHOP_PANEL_CYCLE_TIMER) = 0;
         return 1;
     }
-    *(s32 *)(p + 8) += 1;
+    *(s32 *)(animation + SHOP_PANEL_CYCLE_TIMER) += 1;
     return 0;
 }
 
