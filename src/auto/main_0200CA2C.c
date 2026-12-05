@@ -322,13 +322,14 @@ s32 func_0200d050(void *arg0) {
     return func_0200cb40(buf, 0xc, 0);
 }
 
-s32 func_0200d084(void *arg0, u8 *arg1, u16 arg2, void *arg3, void *arg4) {
-    u32 val;
-    s32 res = func_0200ce18(arg0, arg2, arg3, &val, 0);
-    if (res != 0) {
-        return res;
+/* Resolve a path relative to an archive directory, then open the resulting file ID. */
+s32 func_0200d084(void *archive, u8 *file, u16 directoryId, void *path, void *openArg) {
+    u32 fileId;
+    s32 result = func_0200ce18(archive, directoryId, path, &fileId, 0);
+    if (result != 0) {
+        return result;
     }
-    return func_0200cee8(arg0, arg1, val, arg4);
+    return func_0200cee8(archive, file, fileId, openArg);
 }
 
 /* Seek within the file's backing range and return the resulting absolute position. */
