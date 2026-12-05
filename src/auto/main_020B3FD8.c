@@ -48,12 +48,13 @@ u8 *func_020b4044(void) {
     return func_020b3fd8() + 0x2a3c;
 }
 
-void func_020b4058(s32 arg0) {
-    if (func_020b4008(arg0) != NULL) {
-        func_02009008(func_020b4008(arg0), func_020b4044(), 0xc);
+void func_020b4058(s32 itemIndex) {
+    /* Copy the indexed shop item into the selection, or clear an invalid selection. */
+    if (func_020b4008(itemIndex) != NULL) {
+        func_02009008(func_020b4008(itemIndex), func_020b4044(), SHOP_LIST_ENTRY_BYTES);
         return;
     }
-    func_02008f74(func_020b4044(), 0, 0xc);
+    func_02008f74(func_020b4044(), 0, SHOP_LIST_ENTRY_BYTES);
 }
 
 /* Find the first shop entry and exclusive end for the requested equipment category. */
