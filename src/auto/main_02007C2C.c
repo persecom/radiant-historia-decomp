@@ -143,23 +143,24 @@ void func_02007dd4(u8 *arg0)
   func_02007ee4();
 }
 
+/* Unlink a scanline alarm, updating the queue endpoints when necessary. */
 void func_02007e0c(u8 *alarm) {
-    u8 *next;
-    u8 *prev;
+    u8 *previousAlarm;
+    u8 *nextAlarm;
     if (alarm == NULL) {
         return;
     }
-    next = *(u8 **)(alarm + 0x14);
-    prev = *(u8 **)(alarm + 0x18);
-    if (prev != NULL) {
-        *(u8 **)(prev + 0x14) = next;
+    previousAlarm = *(u8 **)(alarm + VALARM_PREVIOUS);
+    nextAlarm = *(u8 **)(alarm + VALARM_NEXT);
+    if (nextAlarm != NULL) {
+        *(u8 **)(nextAlarm + VALARM_PREVIOUS) = previousAlarm;
     } else {
-        *(u8 **)(data_0215d144 + 0x10) = next;
+        *(u8 **)(data_0215d144 + VALARM_QUEUE_TAIL) = previousAlarm;
     }
-    if (next != NULL) {
-        *(u8 **)(next + 0x18) = prev;
+    if (previousAlarm != NULL) {
+        *(u8 **)(previousAlarm + VALARM_NEXT) = nextAlarm;
     } else {
-        *(u8 **)(data_0215d144 + 0x0c) = prev;
+        *(u8 **)(data_0215d144 + VALARM_QUEUE_HEAD) = nextAlarm;
     }
 }
 
