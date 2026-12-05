@@ -457,17 +457,18 @@ void func_0210d114(s32 heapBytes, s32 archivePath) {
     func_0210d828();
 }
 
+/* Stop playback, destroy the archive heap, and shut down optional streaming. */
 void func_0210d220(void) {
     if (data_02162730 == NULL) {
         return;
     }
     func_021138f0(data_02162730);
-    if (*(void **)data_02162730 != NULL) {
-        func_02115368(*(void **)data_02162730);
-        *(void **)data_02162730 = NULL;
+    if (*(void **)(data_02162730 + SOUND_MANAGER_ARCHIVE_HEAP) != NULL) {
+        func_02115368(*(void **)(data_02162730 + SOUND_MANAGER_ARCHIVE_HEAP));
+        *(void **)(data_02162730 + SOUND_MANAGER_ARCHIVE_HEAP) = NULL;
     }
-    if (*(void **)(data_02162730 + 0x14) != NULL) {
-        func_021166a0(*(void **)(data_02162730 + 0x14));
+    if (*(void **)(data_02162730 + SOUND_MANAGER_STREAM_STATE) != NULL) {
+        func_021166a0(*(void **)(data_02162730 + SOUND_MANAGER_STREAM_STATE));
         func_02114a64();
     }
 }
