@@ -155,15 +155,16 @@ void *func_020dd9b4(u8 *actor, void **pendingAnimation) {
     return NULL;
 }
 
-void *func_020dda2c(u16 arg0) {
-    u8 *node = *(u8 **)(data_02160a68.unk04 + 0x70);
-    while (node != NULL) {
-        if (*(void **)(*(u8 **)(node + 0x118) + 0x70) != NULL) {
-            if (*(u16 *)(node + 0x90) == arg0) {
-                return node;
+/* Find an actor by instance ID in the battle list, requiring enabled unit state. */
+void *func_020dda2c(u16 instanceId) {
+    u8 *actor = *(u8 **)(data_02160a68.unk04 + BATTLE_SCENE_ACTORS_70);
+    while (actor != NULL) {
+        if (*(void **)(*(u8 **)(actor + BATTLE_ACTOR_UNIT) + BATTLE_UNIT_STATUS_ENABLED) != NULL) {
+            if (*(u16 *)(actor + BATTLE_ACTOR_ID_OFFSET) == instanceId) {
+                return actor;
             }
         }
-        node = *(u8 **)(node + 0x13C);
+        actor = *(u8 **)(actor + BATTLE_ACTOR_NEXT_70);
     }
     return NULL;
 }
