@@ -214,23 +214,24 @@ void func_021309c8(u32 arg0) {
     }
 }
 
-void func_021309e8(void *arg0) {
-    u8 *r4;
-    void *r5;
-    if (arg0 == NULL) {
+/* Stop and release the player's AHX decoder and its shared resources. */
+void func_021309e8(void *player) {
+    u8 *playback;
+    void *decoder;
+    if (player == NULL) {
         func_0212bda8(data_0215b1a4);
         return;
     }
     func_0212824c();
-    r4 = *(u8 **)(*(u8 **)((u8 *)arg0 + 4) + 4);
-    r5 = *(void **)(r4 + 0xb8);
-    if (r5 == NULL) {
+    playback = *(u8 **)(*(u8 **)((u8 *)player + 4) + 4);
+    decoder = *(void **)(playback + AHX_PLAYBACK_PUMP);
+    if (decoder == NULL) {
         return;
     }
     func_0212e61c();
-    func_02132770(r5);
-    func_021326e4(r5);
-    *(void **)(r4 + 0xb8) = NULL;
+    func_02132770(decoder);
+    func_021326e4(decoder);
+    *(void **)(playback + AHX_PLAYBACK_PUMP) = NULL;
     func_0212e628();
     func_02132568();
 }
