@@ -177,17 +177,18 @@ s32 func_0200b178(const char *directoryPath) {
     return success;
 }
 
-s32 func_0200b24c(char *dst, s32 dst_len, const char *src, s32 src_len, s32 *truncated) {
-    s32 i;
-    s32 max_len = (dst_len - 1 < src_len) ? (dst_len - 1) : src_len;
-    for (i = 0; i < max_len && src[i] != '\0'; i++) {
-        dst[i] = src[i];
+/* Copy a bounded string, terminate it, and flag any source characters that did not fit. */
+s32 func_0200b24c(char *destination, s32 destinationCapacity, const char *source, s32 sourceLength, s32 *truncated) {
+    s32 copiedLength;
+    s32 copyLimit = (destinationCapacity - 1 < sourceLength) ? (destinationCapacity - 1) : sourceLength;
+    for (copiedLength = 0; copiedLength < copyLimit && source[copiedLength] != '\0'; copiedLength++) {
+        destination[copiedLength] = source[copiedLength];
     }
-    if (i < src_len && src[i] != '\0') {
+    if (copiedLength < sourceLength && source[copiedLength] != '\0') {
         *truncated = 1;
     }
-    dst[i] = '\0';
-    return i;
+    destination[copiedLength] = '\0';
+    return copiedLength;
 }
 
 s32 func_0200b24c(char *dst, s32 dst_len, const char *src, s32 src_len, s32 *truncated);
