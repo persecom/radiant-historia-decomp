@@ -74,12 +74,13 @@ void func_02088e90(void)
   }
 }
 
-s32 func_02089220(s32 arg0, s16 arg1) {
-    volatile u8 *base = data_0216010c + arg0 * 0x844;
-    s16 i;
-    for (i = 0; i < (s16)base[0x650]; i++) {
-        if (*(s16 *)(base + 0x600 + (i << 6) + 0x90) == arg1) {
-            return (s8)i;
+s32 func_02089220(s32 characterIndex, s16 trickId) {
+    /* Find a character's loaded trick by ID, returning its slot or -1. */
+    volatile u8 *characterTricks = data_0216010c + characterIndex * USER_TRICK_GROUP_STRIDE;
+    s16 trickIndex;
+    for (trickIndex = 0; trickIndex < (s16)characterTricks[USER_TRICK_COUNT]; trickIndex++) {
+        if (*(s16 *)(characterTricks + 0x600 + (trickIndex << USER_TRICK_ENTRY_SHIFT) + 0x90) == trickId) {
+            return (s8)trickIndex;
         }
     }
     return -1;
