@@ -488,11 +488,11 @@ void func_020612d0(u8 *actor){
     func_020d4eb8(actor);
 }
 
-/* Restore idle stance, stop movement, and apply turn-end status effects. */
+/* Restore idle stance, stop movement, and apply pending status damage. */
 void func_020614e0(u8 *actor) {
     u8 *action = *(u8 **)(actor + BATTLE_ACTOR_ACTION_CONTEXT);
     s32 zero = 0;
-    if (*(s16 *)(actor + 0x98) == 0) {
+    if (*(s16 *)(actor + BATTLE_IDLE_ACTOR_FIELD_98) == 0) {
         func_020de0a8(actor);
     }
     func_020bfff4(*(u16 *)(actor + ACTOR_INSTANCE_ID));
