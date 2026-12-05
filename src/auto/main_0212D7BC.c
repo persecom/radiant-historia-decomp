@@ -198,12 +198,13 @@ void func_0212db74(void *arg0) {
     func_0212e5ac();
 }
 
-void func_0212db90(void *arg0) {
-    s8 *r6 = (s8 *)arg0;
-    func_0212dd4c(r6);
-    func_0212db28(r6);
+/* Stop outstanding reader work and service ADX until the file has closed. */
+void func_0212db90(void *readerPtr) {
+    s8 *reader = (s8 *)readerPtr;
+    func_0212dd4c(reader);
+    func_0212db28(reader);
     for (;;) {
-        if (r6[0x4d] == 0 && r6[0x4a] == 0) {
+        if (reader[BUFFERED_READ_OPENED] == 0 && reader[BUFFERED_READ_CLOSE_REQUESTED] == 0) {
             break;
         }
         func_0212bfa4();
