@@ -344,12 +344,13 @@ s32 battle_grid_try_nudge(s8 *unit, s32 axis, s32 stepCells) {
 }
 
 void func_0202f388(void) {
-    void **p = &data_02160084;
-    if (*p != NULL) {
+    /* Lazily allocate the intrusive list of deferred battle effects. */
+    void **effectList = &data_02160084;
+    if (*effectList != NULL) {
         return;
     }
-    *p = func_0210c594(0xC, data_02155c3c);
-    func_021167ac(*p, 0x14);
+    *effectList = func_0210c594(BATTLE_DEFERRED_EFFECT_LIST_BYTES, data_02155c3c);
+    func_021167ac(*effectList, BATTLE_DEFERRED_EFFECT_LINK_OFFSET);
 }
 
 /* Free all deferred battle effects and their owning list. */
