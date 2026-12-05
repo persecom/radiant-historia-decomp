@@ -427,14 +427,15 @@ void func_0202f508(void) {
 }
 
 void func_0202f594(void) {
+    /* Free the reusable depth-ranking nodes and their owning list. */
     if (data_02160088 == NULL) {
         return;
     }
     while (*(void **)data_02160088 != NULL) {
-        void *node = *(void **)data_02160088;
-        linked_list_remove(data_02160088, node);
-        if (node != NULL) {
-            func_0210c5dc(node);
+        void *depthNode = *(void **)data_02160088;
+        linked_list_remove(data_02160088, depthNode);
+        if (depthNode != NULL) {
+            func_0210c5dc(depthNode);
         }
     }
     if (data_02160088 == NULL) {
