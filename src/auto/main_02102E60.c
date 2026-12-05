@@ -555,14 +555,15 @@ s32 func_02103b90(void *csv, s32 keyColumn, s32 key) {
     return -2;
 }
 
-s32 func_02103c2c(s32 arg0, s32 arg1, void *arg2) {
-    void *p = func_021092d8(arg2);
+/* Open a CSV, find the value paired with the requested string key, then release the reader. */
+s32 func_02103c2c(s32 keyColumn, s32 key, void *filePath) {
+    void *csv = func_021092d8(filePath);
     s32 result;
-    if (p == NULL) {
+    if (csv == NULL) {
         return -1;
     }
-    result = func_02103b90(p, arg0, arg1);
-    func_021093b0(p);
+    result = func_02103b90(csv, keyColumn, key);
+    func_021093b0(csv);
     return result;
 }
 
