@@ -117,10 +117,11 @@ void func_020d2a44(s8 alpha, u8 colorSelection, s16 depth) {
     func_021099f8(&quad);
 }
 
-void func_020d2ac4(Unk3 *arg) {
-    if (arg == NULL) return;
-    if (arg->unk1 < 1 || arg->unk1 > 0x1f) return;
-    func_020d2a44(arg->unk1, arg->unk0, arg->unk2);
+/* Draw the optional battle HUD fade only when its signed alpha is in the visible range. */
+void func_020d2ac4(Unk3 *fade) {
+    if (fade == NULL) return;
+    if (fade->unk1 < 1 || fade->unk1 > 0x1f) return;
+    func_020d2a44(fade->unk1, fade->unk0, fade->unk2);
 }
 
 /* Step a battle HUD polygon's alpha and clamp it after crossing the requested limit. */
