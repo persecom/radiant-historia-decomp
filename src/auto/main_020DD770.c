@@ -10,6 +10,7 @@ typedef struct UnkStruct_02160a68 {
 
 #include "actor_animation_flags.h"
 #include "actor_owned_resources.h"
+#include "field_actor_ai.h"
 
 extern UnkStruct_02160a68 data_02160a68;
 extern void *data_02160a70;
