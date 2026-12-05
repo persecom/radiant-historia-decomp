@@ -8,6 +8,11 @@ enum GxBackgroundScrollConstant {
     BG_SCROLL_SUB_BG2_SLOT = 0, BG_SCROLL_SUB_BG3_SLOT = 5
 };
 /* DISPSTAT bit 3 enables the VBlank interrupt request. */
+/* The ninth VCount compare bit is stored at DISPSTAT bit 7. */
+enum GxVCountCompareConstant {
+    GX_DISPSTAT_STATUS_IRQ_MASK = 0x3f,
+    GX_VCOUNT_COMPARE_HIGH_BIT = 0x100
+};
 enum GxVBlankInterruptControl {
     GX_VBLANK_IRQ_ENABLE = 8, GX_VBLANK_IRQ_DISABLE_MASK = 0xfff7
 };
