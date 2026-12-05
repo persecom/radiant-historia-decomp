@@ -7,6 +7,10 @@ enum GxBackgroundScrollConstant {
     GX_BG_SCROLL_Y_MASK = 0x01ff0000,
     BG_SCROLL_SUB_BG2_SLOT = 0, BG_SCROLL_SUB_BG3_SLOT = 5
 };
+/* DISPSTAT bit 3 enables the VBlank interrupt request. */
+enum GxVBlankInterruptControl {
+    GX_VBLANK_IRQ_ENABLE = 8, GX_VBLANK_IRQ_DISABLE_MASK = 0xfff7
+};
 enum GxRegisterAddress {
     GX_REG_DISPCNT = 0x04000000,
     GX_REG_DISPSTAT = 0x04000004,
