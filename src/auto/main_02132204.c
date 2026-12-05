@@ -244,21 +244,22 @@ void *func_021325d4(void *inputStream, s32 streamCount, u32 *streams, void *work
 
 extern void func_0212f0d4(void *);
 extern void func_0212f880(void *);
-void func_021326e4(void **arg0) {
-    if (arg0 == NULL) {
+/* Clear the pump's source and decoder work areas, then reset the pump itself. */
+void func_021326e4(void **pump) {
+    if (pump == NULL) {
         return;
     }
-    if (arg0[1] != NULL) {
-        void *p = arg0[1];
-        arg0[1] = NULL;
-        func_0212f0d4(p);
+    if (pump[AUDIO_PUMP_SOURCE / sizeof(void *)] != NULL) {
+        void *source = pump[AUDIO_PUMP_SOURCE / sizeof(void *)];
+        pump[AUDIO_PUMP_SOURCE / sizeof(void *)] = NULL;
+        func_0212f0d4(source);
     }
-    if (arg0[0] != NULL) {
-        void *p = arg0[0];
-        arg0[0] = NULL;
-        func_0212f880(p);
+    if (pump[AUDIO_PUMP_DECODER / sizeof(void *)] != NULL) {
+        void *decoder = pump[AUDIO_PUMP_DECODER / sizeof(void *)];
+        pump[AUDIO_PUMP_DECODER / sizeof(void *)] = NULL;
+        func_0212f880(decoder);
     }
-    func_02013878(arg0, 0, 0x5c);
+    func_02013878(pump, 0, AUDIO_PUMP_SIZE);
 }
 
 s8 func_02132734(void *arg0) {
