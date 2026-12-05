@@ -1,6 +1,7 @@
 /* 25 functions from 0x02025F38 to 0x02026F38 (main), found by ds-decomp. */
 #include "common.h"
 #include "camera_motion.h"
+#include "actor_motion.h"
 extern char gBtlMotionUserPathFmt[];
 extern char gBtlMotionEnemyPathFmt[];
 extern char gBtlMotionTokEnd[];
@@ -312,13 +313,14 @@ s16 func_020265cc(s16 *arg0) {
     return arg0[1];
 }
 
-void func_020265d4(u8 *arg0, s32 arg1) {
-    if (arg1 >= *(s16 *)(arg0 + 2) * 0x58) {
+void func_020265d4(u8 *verticalMotion, s32 relativeHeight) {
+    /* Start rising when below the target formation tier, using a Q12 upward velocity. */
+    if (relativeHeight >= *(s16 *)(verticalMotion + ACTOR_VERTICAL_HEIGHT_TIER) * ACTOR_FORMATION_HEIGHT_STEP) {
         return;
     }
-    *(s32 *)(arg0 + 0xc) = 0xe000;
-    *(u16 *)(arg0 + 0) = 1;
-    *(u32 *)(arg0 + 8) |= 0x20;
+    *(s32 *)(verticalMotion + ACTOR_VERTICAL_VELOCITY) = ACTOR_VERTICAL_RISE_SPEED;
+    *(u16 *)(verticalMotion + ACTOR_VERTICAL_ACTIVE) = 1;
+    *(u32 *)(verticalMotion + ACTOR_VERTICAL_FLAGS) |= ACTOR_VERTICAL_RISING;
 }
 
 void func_02026608(u8 *arg0) {
