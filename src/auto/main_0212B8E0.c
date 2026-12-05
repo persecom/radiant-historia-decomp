@@ -557,6 +557,7 @@ extern void func_021384b0(void);
 extern void func_021384c0(void);
 extern void func_021384d0(void);
 extern void func_021384e0(void);
+/* Dispatch all eight middleware server callback groups in their required service order. */
 s32 func_0212c520(void) {
     func_021384a0();
     func_021384b0();
