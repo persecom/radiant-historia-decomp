@@ -1,6 +1,13 @@
 #ifndef ADX_HEADER_H
 #define ADX_HEADER_H
 
+/* RNA playback pool entries have a signed allocation flag and a 0xac-byte stride. */
+typedef struct RnaPlaybackSlot {
+    s8 inUse;
+    u8 unk_01[0xab];
+} RnaPlaybackSlot;
+enum { RNA_PLAYBACK_SLOT_COUNT = 4 };
+
 /* Fixed-size ADXT pool slot; a set in-use byte marks allocated players. */
 typedef struct AdxtPlayerSlot {
     s8 inUse;
