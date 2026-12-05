@@ -378,14 +378,15 @@ void *func_02013878(void *arg0, s32 arg1, u32 arg2) {
     return arg0;
 }
 
-void *func_0201388c(const void *src, s32 val, u32 n) {
-    const u8 *p = (const u8 *)src;
-    u8 v = val;
-    while (n) {
-        if (*p++ == v) {
-            return (void *)(p - 1);
+/* Find the first matching byte within a bounded memory region. */
+void *func_0201388c(const void *src, s32 value, u32 count) {
+    const u8 *cursor = (const u8 *)src;
+    u8 byte = value;
+    while (count) {
+        if (*cursor++ == byte) {
+            return (void *)(cursor - 1);
         }
-        n--;
+        count--;
     }
     return 0;
 }
