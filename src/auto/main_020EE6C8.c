@@ -56,9 +56,6 @@ extern void func_0210c094(void *, void *, void *, void *);
 
 extern s32 func_020ee098(void);
 #pragma push
-#pragma opt_lifetimes off
-
-#pragma push
 #pragma opt_lifetimes on
 void func_020ee6c8(u32 arg0) {
     char name[0x30];
