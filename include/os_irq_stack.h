@@ -1,0 +1,7 @@
+#ifndef OS_IRQ_STACK_H
+#define OS_IRQ_STACK_H
+/* Guard words at the high and low ends of the DTCM IRQ stack. */
+#define OS_IRQ_STACK_HIGH_GUARD 0xfddb597dU
+#define OS_IRQ_STACK_LOW_GUARD 0x7bf9dd5bU
+enum { OS_IRQ_STACK_HIGH_GUARD_OFFSET = 0x3f7c, OS_IRQ_STACK_TOP_OFFSET = 0x3f80 };
+#endif
