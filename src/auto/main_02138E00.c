@@ -108,15 +108,16 @@ void *func_02138f34(void *soundObject, s32 playerIndex) {
     return (*(void *(**)(void *))(*(u8 **)player + ACS_SOUND_PLAYER_DECODER_METHOD))(player);
 }
 
-s32 func_02138f98(u8 *arg0) {
-    if (*(u32 *)(arg0 + 0x58) == 0) {
+/* Return the initialized ACSSND object's ADX player count, or zero for alternate players. */
+s32 func_02138f98(u8 *sound) {
+    if (*(u32 *)(sound + ACS_SOUND_INITIALIZED) == 0) {
         func_02126c20(data_0215cba0);
         return 0;
     }
-    if (*(s32 *)(arg0 + 0x9c) == 1) {
+    if (*(s32 *)(sound + ACS_SOUND_PLAYER_KIND) == 1) {
         return 0;
     }
-    return *(s32 *)(arg0 + 0xa8);
+    return *(s32 *)(sound + ACS_SOUND_SLOT_COUNT);
 }
 
 /* Return the alternate decoder handle for a valid slot in an initialized ACSSND object. */
