@@ -163,13 +163,14 @@ void func_02046448(void) {
     }
 }
 
+/* Allocate the field overlay manager, initialize its three lists, and reset fade state. */
 void func_02046594(void) {
-    data_021600b8 = func_0210c594(0x2c, data_02155c3c);
-    func_021167ac(data_021600b8, 0x1d8);
-    func_021167ac(data_021600b8 + 0xc, 0x1e0);
-    func_021167ac(data_021600b8 + 0x20, 0x1ec);
-    *(u8 *)(data_021600b8 + 0x18) = 0;
-    *(u16 *)(data_021600b8 + 0x1a) = 0;
+    data_021600b8 = func_0210c594(FIELD_OVERLAY_MANAGER_SIZE, data_02155c3c);
+    func_021167ac(data_021600b8, FIELD_OVERLAY_FIRST_WIDGET_LINK);
+    func_021167ac(data_021600b8 + FIELD_OVERLAY_SECOND_WIDGET_LIST, FIELD_OVERLAY_SECOND_WIDGET_LINK);
+    func_021167ac(data_021600b8 + FIELD_OVERLAY_OTHER_LIST, FIELD_OVERLAY_OTHER_LINK);
+    *(u8 *)(data_021600b8 + FIELD_OVERLAY_FADE_ENABLED) = 0;
+    *(u16 *)(data_021600b8 + FIELD_OVERLAY_FADE_ALPHA) = 0;
     *(u16 *)(data_021600b8 + 0x1c) = 0;
 }
 
