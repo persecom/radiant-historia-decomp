@@ -261,23 +261,24 @@ void *func_02005fe4(void **arg0) {
     return r2;
 }
 
-void func_02006014(void *arg0) {
-    void *cur;
-    void *prev = NULL;
-    void *head = (void *)data_0215cde4[9];
+/* Insert a thread into the scheduler list before threads of equal or lower priority. */
+void func_02006014(void *thread) {
+    void *current;
+    void *previous = NULL;
+    void *head = (void *)data_0215cde4[THREAD_SCHEDULER_ALL_LIST_HEAD];
 
-    cur = head;
-    while (cur != NULL && *(u32 *)((u8 *)cur + 0x70) < *(u32 *)((u8 *)arg0 + 0x70)) {
-        prev = cur;
-        cur = *(void **)((u8 *)cur + 0x68);
+    current = head;
+    while (current != NULL && *(u32 *)((u8 *)current + THREAD_WAIT_PRIORITY) < *(u32 *)((u8 *)thread + THREAD_WAIT_PRIORITY)) {
+        previous = current;
+        current = *(void **)((u8 *)current + THREAD_ALL_LIST_NEXT);
     }
 
-    if (prev == NULL) {
-        *(void **)((u8 *)arg0 + 0x68) = head;
-        data_0215cde4[9] = (u32)arg0;
+    if (previous == NULL) {
+        *(void **)((u8 *)thread + THREAD_ALL_LIST_NEXT) = head;
+        data_0215cde4[THREAD_SCHEDULER_ALL_LIST_HEAD] = (u32)thread;
     } else {
-        *(void **)((u8 *)arg0 + 0x68) = *(void **)((u8 *)prev + 0x68);
-        *(void **)((u8 *)prev + 0x68) = arg0;
+        *(void **)((u8 *)thread + THREAD_ALL_LIST_NEXT) = *(void **)((u8 *)previous + THREAD_ALL_LIST_NEXT);
+        *(void **)((u8 *)previous + THREAD_ALL_LIST_NEXT) = thread;
     }
 }
 
