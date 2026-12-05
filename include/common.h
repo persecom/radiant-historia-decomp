@@ -3530,7 +3530,8 @@ enum BattleActionSetupLayout {
 /* Unit buff records combine a percentage and a flat stat adjustment. */
 enum BattleUnitBuffLayout {
     BATTLE_UNIT_BUFF_LIST = 0xc0,
-    BATTLE_BUFF_PERCENT = 2, BATTLE_BUFF_FLAT = 4, BATTLE_BUFF_UNK_06 = 6
+    BATTLE_BUFF_PERCENT = 2, BATTLE_BUFF_FLAT = 4, BATTLE_BUFF_UNK_06 = 6,
+    BATTLE_BUFF_NEXT = 0xc
 };
 enum BattleActionContextLayout {
     BATTLE_ACTOR_ACTION_CONTEXT = 0x128,
