@@ -3,6 +3,9 @@
 #ifndef COMMON_H
 #define COMMON_H
 
+/* Intrusive link shared by battle skill/item effect records. */
+enum { BATTLE_EFFECT_RECORD_NEXT = 0x1c };
+
 /* Temporary buffer used when joining two SVM diagnostic message fragments. */
 enum { SVM_JOINED_DIAGNOSTIC_BYTES = 0x40 };
 
