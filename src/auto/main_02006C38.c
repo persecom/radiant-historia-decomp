@@ -256,21 +256,22 @@ void func_020071b4(s32 arg0, u32 arg1) {
     ((u32 *)0x02fffda0)[arg0] = arg1;
 }
 
-u32 func_020071c8(s32 arg0, u32 arg1, u32 arg2) {
-    u32 lo = func_02007008(arg0);
-    u32 aligned;
-    u32 next;
-    if (lo == 0) {
+u32 func_020071c8(s32 arenaId, u32 byteCount, u32 alignment) {
+    /* Allocate aligned storage from the low end of an arena, leaving it unchanged on failure. */
+    u32 lowAddress = func_02007008(arenaId);
+    u32 alignedAddress;
+    u32 nextLowAddress;
+    if (lowAddress == 0) {
         return 0;
     }
-    aligned = (lo + arg2 - 1) & ~(arg2 - 1);
-    next = aligned + arg1;
-    next = (next + arg2 - 1) & ~(arg2 - 1);
-    if (next > func_02006ff4(arg0)) {
+    alignedAddress = (lowAddress + alignment - 1) & ~(alignment - 1);
+    nextLowAddress = alignedAddress + byteCount;
+    nextLowAddress = (nextLowAddress + alignment - 1) & ~(alignment - 1);
+    if (nextLowAddress > func_02006ff4(arenaId)) {
         return 0;
     }
-    func_020071b4(arg0, next);
-    return aligned;
+    func_020071b4(arenaId, nextLowAddress);
+    return alignedAddress;
 }
 
 void *func_02007234(void *arg0, void *arg1) {
