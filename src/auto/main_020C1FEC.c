@@ -329,13 +329,14 @@ void *func_020c2a98(u8 groupId, u32 rank) {
     return NULL;
 }
 
-void *func_020c2adc(u8 arg0) {
-    u8 *node = *(u8 **)(data_02160090 + 0x48);
-    while (node != NULL) {
-        if (node[0] == arg0 && node[0x1a] == 1) {
-            return node;
+/* Find the first group turn-order entry that still needs speed normalization. */
+void *func_020c2adc(u8 groupId) {
+    u8 *entry = *(u8 **)(data_02160090 + BATTLE_ORDER_ACTIVE_LIST);
+    while (entry != NULL) {
+        if (entry[BATTLE_ORDER_GROUP] == groupId && entry[BATTLE_ORDER_NEEDS_NORMALIZATION] == 1) {
+            return entry;
         }
-        node = *(u8 **)(node + 0x24);
+        entry = *(u8 **)(entry + BATTLE_ORDER_NEXT);
     }
     return NULL;
 }
