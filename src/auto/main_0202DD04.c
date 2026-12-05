@@ -273,13 +273,14 @@ s32 func_0202e468(void) {
 }
 
 void func_0202e4cc(void) {
-    u8 *node = *(u8 **)(data_02160a6c + 0xb8);
-    while (node != NULL) {
-        u8 *src = func_0202c5a0(node);
-        *(u32 *)(node + 0) = *(u32 *)(src + 0);
-        *(u32 *)(node + 4) = *(u32 *)(src + 4);
-        *(u32 *)(node + 8) = *(u32 *)(src + 8);
-        node = *(u8 **)(node + 0x174);
+    /* Restore each battle actor's position from its battle-state position. */
+    u8 *actor = *(u8 **)(data_02160a6c + BATTLE_SCENE_ACTORS_B8);
+    while (actor != NULL) {
+        u8 *savedPosition = func_0202c5a0(actor);
+        *(u32 *)(actor + 0) = *(u32 *)(savedPosition + 0);
+        *(u32 *)(actor + 4) = *(u32 *)(savedPosition + 4);
+        *(u32 *)(actor + 8) = *(u32 *)(savedPosition + 8);
+        actor = *(u8 **)(actor + BATTLE_ACTOR_NEXT_B8);
     }
 }
 
