@@ -24,6 +24,9 @@ enum AnimationBankLayout {
 };
 /* CEBK cells point to OAM records; optional VRAM-transfer and extension tables follow. */
 enum CellBankLayout {
+    CELL_BANK_COUNT = 0, CELL_BANK_ATTRIBUTES = 2,
+    CELL_BANK_HAS_BOUNDS = 1,
+    CELL_WITH_BOUNDS_SIZE_SHIFT = 4, CELL_WITHOUT_BOUNDS_SIZE_SHIFT = 3,
     CELL_BANK_CELLS = 4, CELL_BANK_TRANSFER = 12, CELL_BANK_EXTENSION = 20,
     CELL_OAM_DATA = 4, CELL_TRANSFER_ENTRIES = 4
 };
