@@ -249,16 +249,17 @@ void func_020e267c(void *arg0, u32 arg1, u32 arg2, u32 arg3) {
     *(u32 *)(p + 0x4c) = arg3 << 12;
 }
 
-void func_020e269c(u32 arg0, u8 *arg1, u32 arg2) {
-    if (arg2 == 0) {
-        u16 v = *(u16 *)(arg1 + 0x20);
-        if (v == 5) {
+/* Show an action's item or skill name, unless its default message suppresses the panel. */
+void func_020e269c(u32 panelAddress, u8 *action, u32 messageOverride) {
+    if (messageOverride == 0) {
+        u16 messageId = *(u16 *)(action + BATTLE_ACTION_NAME_MESSAGE);
+        if (messageId == BATTLE_ACTION_NAME_HIDDEN_MESSAGE) {
             func_020b52f4(0);
         } else {
-            func_020e24bc(arg0, 0, 7, v, 1);
+            func_020e24bc(panelAddress, 0, BATTLE_ACTION_NAME_Y, messageId, BATTLE_ACTION_NAME_CENTERED);
         }
     } else {
-        func_020e24bc(arg0, 0, 7, arg2, 1);
+        func_020e24bc(panelAddress, 0, BATTLE_ACTION_NAME_Y, messageOverride, BATTLE_ACTION_NAME_CENTERED);
     }
 }
 
