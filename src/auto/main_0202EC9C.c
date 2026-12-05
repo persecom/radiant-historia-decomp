@@ -380,16 +380,17 @@ void func_0202f41c(s32 effectActor, s32 sourceActor, s32 targetData, s32 actionD
     func_021167f0(data_02160084, effectRecord);
 }
 
-void *func_0202f484(s32 arg0, s32 arg1) {
-    u8 *node = *(u8 **)data_02160084;
-    while (node != NULL) {
-        if (arg0 == 0 && *(s32 *)(node + 0) == arg1) {
-            return node;
+/* Find the first deferred effect associated with the selected actor role. */
+void *func_0202f484(s32 actorRole, s32 actor) {
+    u8 *effectRecord = *(u8 **)data_02160084;
+    while (effectRecord != NULL) {
+        if (actorRole == 0 && *(s32 *)(effectRecord + BATTLE_DEFERRED_EFFECT_ACTOR) == actor) {
+            return effectRecord;
         }
-        if (arg0 == 1 && *(s32 *)(node + 4) == arg1) {
-            return node;
+        if (actorRole == 1 && *(s32 *)(effectRecord + BATTLE_DEFERRED_EFFECT_SOURCE) == actor) {
+            return effectRecord;
         }
-        node = *(u8 **)(node + 0x18);
+        effectRecord = *(u8 **)(effectRecord + 0x18);
     }
     return NULL;
 }
