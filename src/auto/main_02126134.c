@@ -157,17 +157,18 @@ s32 func_02126480(void *arg0) {
     return 0;
 }
 
-void *func_021264a8(void *arg0, u32 arg1) {
-    if (arg0 == NULL) {
+void *func_021264a8(void *work, u32 workSize) {
+    /* Validate caller-provided work memory and reset the ACSVHL automatic fade controller. */
+    if (work == NULL) {
         ((void (*)(void *))func_02126c20)(data_021564b0);
         return NULL;
     }
-    if (arg1 < 0x60) {
+    if (workSize < ACSV_AUTO_FADE_WORK_SIZE) {
         ((void (*)(void *))func_02126c20)(data_021564e4);
         return NULL;
     }
-    func_02126778(arg0);
-    return arg0;
+    func_02126778(work);
+    return work;
 }
 
 void func_021264f0(void *arg0) {
