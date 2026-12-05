@@ -158,7 +158,7 @@ void func_0212da40(void *arg0) {
     func_02013878(arg0, 0, 0x64);
 }
 
-/* Queue a buffered file open while holding the middleware's global lock. */
+/* Queue a buffered file open between middleware hooks (both are stubs in this build). */
 void func_0212da70(void *reader, u32 filename, u32 openMode, u32 startSector, u64 byteCount) {
     func_0212e5a0();
     func_0212dabc(reader, filename, openMode, startSector, byteCount);
