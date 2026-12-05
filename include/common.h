@@ -3,6 +3,9 @@
 #ifndef COMMON_H
 #define COMMON_H
 
+/* Save header validation reads four words and requires the 'cm' signature. */
+enum { SAVE_HEADER_MAGIC = 0x6d63, SAVE_HEADER_BYTES = 0x10 };
+
 /* A zero byte-sum key uses this nonzero XOR mask. */
 enum { BUFFER_XOR_FALLBACK_MASK = 0xaa };
 
