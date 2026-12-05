@@ -47,4 +47,10 @@ enum ActorIdLookupLayout {
     ACTOR_LOOKUP_ID = 0x90,
     ACTOR_ID_LIST_NEXT = 0x174
 };
+/* Battle animation setup clears byte 0x9c and mirrors unit status bit 4 at 0xf8. */
+enum BattleActorAnimationStatusLayout {
+    BATTLE_ANIMATION_FIELD_9C = 0x9c,
+    BATTLE_ANIMATION_STATUS_BIT4 = 0xf8,
+    BATTLE_UNIT_ANIMATION_STATUS_BIT4 = 0x10
+};
 #endif
