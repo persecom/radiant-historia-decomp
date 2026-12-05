@@ -141,11 +141,12 @@ void func_0203bd68(u8 *textState, s32 messageArchive, s32 renderer, s32 messageI
     func_020a98a0(printer);
 }
 
-void *func_0203be10(s32 arg0) {
-    s32 size = arg0 * 0x1c;
-    void *p = func_0210c518(size, data_02155c3c);
-    func_02008e68(0, p, size);
-    return p;
+/* Allocate and clear an array of texture/palette resource records. */
+void *func_0203be10(s32 resourceCount) {
+    s32 size = resourceCount * TEXTURE_RESOURCE_BYTES;
+    void *resources = func_0210c518(size, data_02155c3c);
+    func_02008e68(0, resources, size);
+    return resources;
 }
 
 void func_0203be4c(void *arg0) {
