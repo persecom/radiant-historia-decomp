@@ -151,7 +151,8 @@ enum AcsvSoundUpdateLayout {
 enum ScriptRunnerRemovalLayout {
     SCRIPT_RUNNER_RESOURCE = 0x128, SCRIPT_RUNNER_TEXT_STATE = 0x12c,
  SCRIPT_RUNNER_TEXT_DRAWABLE = 0x130, SCRIPT_RUNNER_CALLBACK = 0x144,
-    SCRIPT_RUNNER_STOP_COUNT = 0x178, SCRIPT_RUNNER_NEXT = 0x1dc
+    SCRIPT_RUNNER_STOP_COUNT = 0x178, SCRIPT_RUNNER_NEXT = 0x1dc,
+    SCRIPT_RUNNER_UNK_1E8 = 0x1e8
 };
 
 /* Nitro render-object animation categories and their chain/target-mask slots. */
