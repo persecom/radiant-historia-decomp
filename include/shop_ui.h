@@ -6,6 +6,13 @@ enum ShopTaskLayout {
     SHOP_UPDATE_TASK = 0, SHOP_SCENE_DRAW_TASK = 0x14,
     SHOP_PANEL_DRAW_TASK = 0x28, SHOP_TASK_DEFAULT_PRIORITY = 1000
 };
+/* Active map markers retain grid coordinates and computed screen coordinates. */
+enum UiMapMarkerLayout {
+    UI_MAP_MARKER_GRID_X = 4, UI_MAP_MARKER_GRID_Y = 8,
+    UI_MAP_MARKER_SCREEN_X = 0x10, UI_MAP_MARKER_SCREEN_Y = 0x12,
+    UI_MAP_MARKER_NEXT = 0x18,
+    UI_MAP_MARKER_X_BIAS = 32, UI_MAP_MARKER_Y_BIAS = 12
+};
 /* Digit atlas index used to suppress leading zeroes. */
 enum ShopNumberDigit { SHOP_NUMBER_BLANK_DIGIT = 10 };
 /* Shop entry/exit brightness transitions and Select-triggered shared-state toggle. */
