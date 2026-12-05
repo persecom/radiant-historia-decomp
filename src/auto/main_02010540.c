@@ -151,17 +151,18 @@ void func_02010738(u32 arg0) {
     *(volatile u32 *)0x40001a4 = (*(volatile u32 *)0x2fffae0 & ~0x07000000) | 0xa1000000;
 }
 
+/* Issue a ROM-ID read and discard the returned word. */
 void func_0201076c(void) {
     u32 zero = 0;
     func_020106b8(0xb8, zero);
     {
-        u32 v = *(volatile u32 *)0x2fffae0;
-        v = (v & ~0x07000000) | 0xa7000000;
-        *(volatile u32 *)0x40001a4 = v & (zero - 0x2000);
+        u32 control = *(volatile u32 *)0x2fffae0;
+        control = (control & ~CARD_ROMCTRL_BLOCK_SIZE_MASK) | 0xa7000000;
+        *(volatile u32 *)CARD_ROMCTRL_REGISTER = control & (zero - 0x2000);
     }
-    while ((*(volatile u32 *)0x40001a4 & 0x800000) == 0) {
+    while ((*(volatile u32 *)CARD_ROMCTRL_REGISTER & CARD_ROMCTRL_DATA_READY) == 0) {
     }
-    (void)*(volatile u32 *)0x4100010;
+    (void)*(volatile u32 *)CARD_DATA_REGISTER;
 }
 
 u32 func_020107c4(void) {
