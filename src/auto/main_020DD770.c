@@ -497,10 +497,11 @@ void *func_020de2a8(u8 *rewards, u16 itemId, u8 kind) {
     return node;
 }
 
-void *func_020de33c(void *arg0, u16 arg1, u8 arg2) {
-    u8 *node = *(u8 **)arg0;
+/* Find the reward entry with the requested item ID and kind. */
+void *func_020de33c(void *rewards, u16 itemId, u8 kind) {
+    u8 *node = *(u8 **)rewards;
     while (node != NULL) {
-        if (arg1 == *(u16 *)(node + 0x8) && *(u8 *)(node + 0xc) == arg2) {
+        if (itemId == *(u16 *)(node + ITEM_REWARD_ID) && *(u8 *)(node + ITEM_REWARD_KIND) == kind) {
             return node;
         }
         node = *(u8 **)(node + 0x4);
