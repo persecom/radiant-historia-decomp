@@ -1,5 +1,6 @@
 /* 52 functions from 0x020C83F4 to 0x020C93F4 (main), found by ds-decomp. */
 #include "common.h"
+#include "text_printer.h"
 typedef struct Row_020c9000 { u16 id; s16 dir; u16 mask; } Row_020c9000;
 typedef struct Table_020c9000 { u16 v[6]; } Table_020c9000;
 extern const Table_020c9000 data_0214460c;
@@ -68,11 +69,12 @@ void func_020c84ac(u8 *arg0) {
     }
 }
 
-void func_020c84e8(u8 *arg0, s32 arg1, s32 arg2) {
-    func_020c84ac(arg0);
-    *(void **)(arg0 + 0x40) = func_0210c594(0x34, data_02155c3c);
-    *(void **)(arg0 + 0x48) = *(void **)(arg0 + 0x30);
-    func_020a9830(*(void **)(arg0 + 0x40), arg0 + 0x44, arg1, arg2, 0, 0);
+/* Replace the widget's scheduled printer and bind it to the current drawable. */
+void func_020c84e8(u8 *widget, s32 printerOption20, s32 printerOption24) {
+    func_020c84ac(widget);
+    *(void **)(widget + TEXT_WIDGET_PRINTER) = func_0210c594(TEXT_TASK_SIZE, data_02155c3c);
+    *(void **)(widget + TEXT_WIDGET_PRINT_STATE + TEXT_STATE_DRAWABLE) = *(void **)(widget + TEXT_WIDGET_DRAWABLE);
+    func_020a9830(*(void **)(widget + TEXT_WIDGET_PRINTER), widget + TEXT_WIDGET_PRINT_STATE, printerOption20, printerOption24, 0, 0);
 }
 
 void func_020c8548(u8 *arg0, s32 arg1) {
