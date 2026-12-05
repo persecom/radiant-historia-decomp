@@ -571,6 +571,7 @@ void func_020de458(void) {
     func_021167ac(registry, ACTOR_REGISTRY_LINK_OFFSET);
 }
 
+/* Destroy the actor pointer registry and clear its global pointer. */
 void func_020de488(void) {
     func_020de4ec();
     if (data_02160a70 != NULL) {
