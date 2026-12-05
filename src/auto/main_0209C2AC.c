@@ -274,17 +274,18 @@ void func_0209c970(void) {
     func_02022100(*(void **)(data_02160204 + BATTLE_RESULT_MONEY_DELTA));
 }
 
-void func_0209ca18(u8 *arg0, u32 arg1, u32 arg2, s16 arg3, s16 arg4, s16 arg5) {
+/* Clear and print text, upload its texture, and set the renderer's fixed-point position. */
+void func_0209ca18(u8 *renderer, u32 textTable, u32 textId, s16 positionX, s16 positionY, s16 positionZ) {
     s32 x, y, z;
-    (*(void (**)(u8 *))(arg0 + 4))(arg0);
-    func_0203bc34(arg1, arg0, arg2, 0, 0, 0);
-    func_020a899c(arg0);
-    x = arg3 << 12;
-    y = arg4 << 12;
-    z = arg5 << 12;
-    *(s32 *)(arg0 + 0x44) = x;
-    *(s32 *)(arg0 + 0x48) = y;
-    *(s32 *)(arg0 + 0x4c) = z;
+    (*(void (**)(u8 *))(renderer + 4))(renderer);
+    func_0203bc34(textTable, renderer, textId, 0, 0, 0);
+    func_020a899c(renderer);
+    x = positionX << 12;
+    y = positionY << 12;
+    z = positionZ << 12;
+    *(s32 *)(renderer + TEXT_RENDERER_POSITION_X) = x;
+    *(s32 *)(renderer + TEXT_RENDERER_POSITION_Y) = y;
+    *(s32 *)(renderer + TEXT_RENDERER_POSITION_Z) = z;
 }
 
 void func_0209ca84(u32 textureId, u16 x, u16 y, u16 z) {
