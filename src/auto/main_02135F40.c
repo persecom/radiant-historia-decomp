@@ -478,9 +478,10 @@ void *func_02136c68(void *stream) {
 }
 
 extern void func_02136ce8(u32, u32, u32);
-void func_02136cbc(u32 arg0, u32 arg1, u32 arg2) {
+/* Register the memory stream's error callback and caller context through its locking hooks. */
+void func_02136cbc(u32 stream, u32 errorCallback, u32 errorContext) {
     func_021369a8();
-    func_02136ce8(arg0, arg1, arg2);
+    func_02136ce8(stream, errorCallback, errorContext);
     func_021369b4();
 }
 
