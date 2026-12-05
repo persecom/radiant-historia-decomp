@@ -85,9 +85,10 @@ extern void func_0212a788(u8 *);
 extern void func_02129a14(u8 *);
 extern void func_0212a864(u8 *);
 extern void func_0212a944(u8 *);
-void func_0212a73c(u16 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    func_0212a71c(arg0, arg0 + arg1, arg3);
-    func_0212a71c(arg0 + arg2, arg0 + (arg2 + arg1), arg3);
+/* Move overflow PCM samples to the start of each planar stereo channel. */
+void func_0212a73c(u16 *pcmBuffer, s32 bufferSamples, s32 channelStride, s32 overflowSamples) {
+    func_0212a71c(pcmBuffer, pcmBuffer + bufferSamples, overflowSamples);
+    func_0212a71c(pcmBuffer + channelStride, pcmBuffer + (channelStride + bufferSamples), overflowSamples);
 }
 
 void func_0212a774(u16 *arg0, u32 arg1, u32 arg2, s32 arg3) {
