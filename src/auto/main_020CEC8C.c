@@ -239,6 +239,7 @@ void func_020cf3b4(void) {
     func_020bd8c8();
 }
 
+/* Snapshot the party, wait for the save operation, and record success or failure. */
 void func_020cf424(void) {
     func_020cf3b4();
     func_02021a28();
