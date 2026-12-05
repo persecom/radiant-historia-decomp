@@ -165,13 +165,14 @@ void func_02052844(u8 *actor, s32 animationMode, s32 visibility) {
     }
 }
 
-void func_02052904(s32 arg0) {
-    u8 *node = *(u8 **)(gFieldMgr + 0x40);
-    while (node != NULL) {
-        if (*(u16 *)(node + 0x8e) != 0x7d0 && *(s32 *)(node + 0xd0) != 0) {
-            func_020477dc(node, arg0, 0);
+void func_02052904(s32 actionIndex) {
+    /* Apply a sprite action to AI actors that have model resources. */
+    u8 *actor = *(u8 **)(gFieldMgr + FIELD_MANAGER_ACTION_ACTORS);
+    while (actor != NULL) {
+        if (*(u16 *)(actor + FIELD_ACTOR_MODEL_ID) != FIELD_MODEL_RESOURCELESS && *(s32 *)(actor + FIELD_ACTOR_AI) != 0) {
+            func_020477dc(actor, actionIndex, 0);
         }
-        node = *(u8 **)(node + 0x13c);
+        actor = *(u8 **)(actor + FIELD_ACTOR_ACTION_NEXT);
     }
 }
 
