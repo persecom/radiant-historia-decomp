@@ -99,14 +99,15 @@ void func_02008d08(u32 dmaChannel, u32 source, u32 byteCount, u32 callback, u32 
     func_01ff845c(dmaChannel, source, GEOMETRY_FIFO_REGISTER, GEOMETRY_FIFO_DMA_CONTROL | (byteCount >> 2), 0);
 }
 
+/* Mark geometry FIFO DMA idle and invoke the saved completion callback. */
 void func_02008dc4(void) {
-    void (*cb)(u32);
-    u32 arg;
+    void (*callback)(u32);
+    u32 callbackArg;
     data_0215d17c.busy = 0;
-    cb = (void (*)(u32))data_0215d17c.callback;
-    arg = data_0215d17c.callbackArg;
-    if (cb != NULL) {
-        cb(arg);
+    callback = (void (*)(u32))data_0215d17c.callback;
+    callbackArg = data_0215d17c.callbackArg;
+    if (callback != NULL) {
+        callback(callbackArg);
     }
 }
 
