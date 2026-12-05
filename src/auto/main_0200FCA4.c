@@ -86,18 +86,19 @@ s32 func_0200fca4(void (*workCallback)(void *), s32 asynchronous) {
     return **(u32 **)operation == 0;
 }
 
+/* Sleep until work is queued, then execute it and deliver its completion notification. */
 void func_0200fd18(void) {
-    u8 *base = data_0215f120;
+    u8 *operation = data_0215f120;
     for (;;) {
-        u32 token = func_02008128();
+        u32 interruptState = func_02008128();
         for (;;) {
-            if ((*(u32 *)(base + 4) & 8) != 0) {
+            if ((*(u32 *)(operation + ASYNC_OPERATION_FLAGS) & ASYNC_OPERATION_WORK_READY) != 0) {
                 break;
             }
             func_02006510(NULL);
         }
-        func_0200813c(token);
-        func_0200fca4(*(void (**)(void *))(base + 0x4e8), 0);
+        func_0200813c(interruptState);
+        func_0200fca4(*(void (**)(void *))(operation + ASYNC_OPERATION_WORK_CALLBACK), 0);
     }
 }
 
