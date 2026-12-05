@@ -194,14 +194,15 @@ s32 func_0200e780(u32 target, u32 power, void *callback, void *callbackArgument)
     return func_0200e674(command, 0, NULL, callback, callbackArgument);
 }
 
-s32 func_0200e808(u32 arg0, u32 arg1) {
-    s32 result;
-    s32 ret = func_0200e780(arg0, arg1, func_0200e314, &result);
-    if (ret != 0) {
-        return ret;
+/* Set the selected LCD backlights and wait for the power-management result. */
+s32 func_0200e808(u32 target, u32 power) {
+    s32 completionResult;
+    s32 sendResult = func_0200e780(target, power, func_0200e314, &completionResult);
+    if (sendResult != 0) {
+        return sendResult;
     }
     func_0200e290();
-    return result;
+    return completionResult;
 }
 
 /* Prepare the LCD power state and queue power-off with an optional completion callback. */
