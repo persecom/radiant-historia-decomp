@@ -66,10 +66,11 @@ buf.unk[5]=x-7; buf.unk[6]=y; buf.unk[1]=(s16)(val%10)*7;
 func_021098ac(&buf); func_021098ac(&buf);
 }
 #pragma pop
+/* Allocate an empty list for battle results entries. */
 void *func_0209c0d0(void) {
-    void *ptr = func_0210c594(0xc, data_02155c3c);
-    func_021167ac(ptr, 0x24);
-    return ptr;
+    void *entryList = func_0210c594(BATTLE_RESULTS_LIST_BYTES, data_02155c3c);
+    func_021167ac(entryList, BATTLE_RESULTS_ENTRY_LINK);
+    return entryList;
 }
 
 void func_0209c0fc(void **list) {
