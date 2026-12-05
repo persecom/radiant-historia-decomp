@@ -263,7 +263,8 @@ enum QuadRendererResourceLayout {
     QUAD_RENDERER_MATERIAL_COUNT = 0x24,
     QUAD_RENDERER_MATERIALS = 0x28,
     QUAD_MATERIAL_SIZE = 0x2c,
-    QUAD_MATERIAL_TEXTURE_RESOURCE = 0xc
+    QUAD_MATERIAL_TEXTURE_RESOURCE = 0xc,
+    QUAD_MATERIAL_OWNER = 8, QUAD_MATERIAL_OWNER_LIST = 0x10
 };
 /* Field sprite transforms use 20.12 coordinates and independent XY scales. */
 typedef struct FieldSprite {
