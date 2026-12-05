@@ -452,10 +452,11 @@ void func_02135c0c(void) {
     func_0213808c();
 }
 
+/* Initialize RNA error reporting by clearing its message and callback registration. */
 void func_02135c18(void) {
-    func_02013878(data_021759b4, 0, 0x100);
-    data_021759ac[1] = 0;
-    data_021759ac[0] = 0;
+    func_02013878(data_021759b4, 0, RNA_ERROR_MESSAGE_BUFFER_BYTES);
+    data_021759ac[RNA_ERROR_CALLBACK_FUNCTION_WORD] = 0;
+    data_021759ac[RNA_ERROR_CALLBACK_CONTEXT_WORD] = 0;
 }
 
 void func_02135c48(void) {
