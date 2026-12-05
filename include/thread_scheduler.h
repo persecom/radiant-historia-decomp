@@ -19,6 +19,8 @@ enum ThreadWaitQueueLayout {
 /* ARM9 scheduler context and runnable-thread state. */
 enum ThreadSchedulerConstants {
     THREAD_CONTEXT_STATE_OFFSET = 0x64,
+    THREAD_ALL_LIST_NEXT = 0x68,
+    THREAD_SCHEDULER_ALL_LIST_HEAD = 9,
     THREAD_STATE_READY = 1,
     THREAD_STATE_TERMINATED = 2,
     ARM_PROCESSOR_MODE_IRQ = 0x12
