@@ -1,5 +1,6 @@
 /* 10 functions from 0x020EA188 to 0x020EB180 (main), found by ds-decomp. */
 #include "common.h"
+#include "vblank_dispatch.h"
 typedef struct {s32 x,y,z;} Vec_EAAE0;
 static inline u32 GetRenderId(const u8 *node) {return node[0x104];}
 extern u8 *data_02160a80;
@@ -113,10 +114,11 @@ void *func_020eaa24(s32 resourceName, s32 patchList) {
 }
 
 #pragma opt_propagation off
-void func_020eaaa0(u32 arg0) {
- data_02160a90[0]=(u32)func_020eaae0;
- data_02160a90[1]=arg0;
- func_0210db70(&data_02160a90[2]);
+void func_020eaaa0(u32 priority) {
+    /* Register the character drawing callback in the active frame task queue. */
+    data_02160a90[CHARACTER_DRAW_TASK_CALLBACK] = (u32)func_020eaae0;
+    data_02160a90[CHARACTER_DRAW_TASK_PRIORITY] = priority;
+    func_0210db70(&data_02160a90[CHARACTER_DRAW_TASK_QUEUE_NODE]);
 }
 #pragma opt_propagation on
 s32 func_020eaacc(void) {
