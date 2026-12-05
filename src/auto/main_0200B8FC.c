@@ -237,11 +237,12 @@ void func_0200bcb0(u32 *overlayInfo) {
     func_02008f74((void *)(ramAddress + imageBytes), 0, totalBytes - imageBytes);
 }
 
-void func_0200bcec(FSFileID *arg0, u8 *arg1) {
-    FSFileID file;
-    file.arc = (void *)data_0215ef7c[0];
-    file.file_id = *(u32 *)(arg1 + 0x18);
-    *arg0 = file;
+void func_0200bcec(FSFileID *fileIdOut, u8 *overlayInfo) {
+    /* Resolve an overlay's backing file ID in the ROM archive. */
+    FSFileID fileId;
+    fileId.arc = (void *)data_0215ef7c[FS_OVERLAY_ROM_ARCHIVE];
+    fileId.file_id = *(u32 *)(overlayInfo + FS_OVERLAY_FILE_ID);
+    *fileIdOut = fileId;
 }
 
 u8 *func_0200f9a4(void);
