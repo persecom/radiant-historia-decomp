@@ -461,16 +461,16 @@ void *func_02136c44(void *arg0) {
 }
 
 void *func_02136c68(void *stream) {
-    /* Return a memory stream's backing buffer after validating its handle. */
+    /* Return a memory stream's interface identifier after validating its handle. */
     if (stream == NULL) {
         func_021369e0(data_0215bf40, data_0215bf4c);
         return NULL;
     }
-    if (*(void **)((u8 *)stream + 4) == NULL) {
+    if (*(void **)((u8 *)stream + MEMORY_STREAM_ALLOCATED * 4) == NULL) {
         func_021369e0(data_0215bf68, data_0215bf74);
         return NULL;
     }
-    return *(void **)((u8 *)stream + 8);
+    return *(void **)((u8 *)stream + MEMORY_STREAM_INTERFACE_ID * 4);
 }
 
 extern void func_02136ce8(u32, u32, u32);
