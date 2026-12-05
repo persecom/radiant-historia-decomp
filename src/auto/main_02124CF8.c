@@ -228,9 +228,10 @@ void func_021250a0(u32 sourceAddress, u32 textureOffset, u32 byteCount) {
 extern void func_02004588(void);
 extern void func_020045bc(u32, u32, u32);
 extern void func_0200462c(void);
-void func_021250cc(u32 arg0, u32 arg1, u32 arg2) {
+/* Upload texture palette bytes and restore the original VRAM bank mapping. */
+void func_021250cc(u32 sourceAddress, u32 paletteOffset, u32 byteCount) {
     func_02004588();
-    func_020045bc(arg0, arg1, arg2);
+    func_020045bc(sourceAddress, paletteOffset, byteCount);
     func_0200462c();
 }
 
