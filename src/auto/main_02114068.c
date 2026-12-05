@@ -172,17 +172,18 @@ void func_021140b8(void *arg0p, s32 arg1) {
     arg0[0x2c] = 2;
 }
 
-void *func_02114108(u32 arg0, u8 *arg1) {
-    u8 *base = (u8 *)data_0216c424 + arg0 * 0x24;
-    void *obj = func_02116958(base + 0xc, NULL);
-    if (obj == NULL) {
+/* Attach a free category resource to a sound instance and reset its heap before use. */
+void *func_02114108(u32 category, u8 *instance) {
+    u8 *resourcePool = (u8 *)data_0216c424 + category * SCOPED_HEAP_CATEGORY_BYTES;
+    void *resource = func_02116958(resourcePool + SCOPED_HEAP_CHILD_LIST, NULL);
+    if (resource == NULL) {
         return NULL;
     }
-    linked_list_remove(base + 0xc, obj);
-    *(u32 *)((u8 *)obj + 0xc) = (u32)arg1;
-    *(u32 *)(arg1 + 8) = (u32)obj;
-    func_02115380(*(u32 *)((u8 *)obj + 8));
-    return *(void **)((u8 *)obj + 8);
+    linked_list_remove(resourcePool + SCOPED_HEAP_CHILD_LIST, resource);
+    *(u32 *)((u8 *)resource + ACTIVE_SOUND_RESOURCE_OWNER) = (u32)instance;
+    *(u32 *)(instance + ACTIVE_SOUND_RESOURCE) = (u32)resource;
+    func_02115380(*(u32 *)((u8 *)resource + 8));
+    return *(void **)((u8 *)resource + 8);
 }
 
 void func_02114160(u8 *arg0) {
