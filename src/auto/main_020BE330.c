@@ -273,10 +273,11 @@ func_020f46a0(0);
 func_020f4668(&target);
 }
 
+/* Select the primary camera, apply vertical bob and configured distance, and refresh its direction. */
 void func_020beb14(void) {
     data_02155984 = data_0216242c;
-    ((s32 *)data_02155984)[9] += *(s32 *)(data_0216020c + 0x98);
-    data_02151fcc = *(s16 *)(data_0216020c + 0x8e) + 0x80;
+    ((s32 *)data_02155984)[9] += *(s32 *)(data_0216020c + CAMERA_VIEW_BOB);
+    data_02151fcc = *(s16 *)(data_0216020c + FIELD_CAMERA_TARGET_RADIUS) + 0x80;
     func_02108240();
 }
 
