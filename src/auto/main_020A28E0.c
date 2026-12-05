@@ -239,17 +239,18 @@ void func_020a2eb4(void) {
     }
 }
 
+/* Unlink and free every item-to-icon range in the current icon state. */
 void func_020a2ee4(void) {
-    u8 *p = (u8 *)data_02160128;
-    if (p != NULL) {
-        u8 *node = *(u8 **)(p + 4);
-        while (node != NULL) {
-            u8 *next = *(u8 **)(node + 0xc);
-            linked_list_remove(p + 4, node);
-            if (node != NULL) {
-                func_0210c5dc(node);
+    u8 *iconState = (u8 *)data_02160128;
+    if (iconState != NULL) {
+        ItemIconRange *range = *(ItemIconRange **)(iconState + ITEM_ICON_RANGE_LIST);
+        while (range != NULL) {
+            ItemIconRange *next = range->next;
+            linked_list_remove(iconState + ITEM_ICON_RANGE_LIST, range);
+            if (range != NULL) {
+                func_0210c5dc(range);
             }
-            node = next;
+            range = next;
         }
     }
 }
