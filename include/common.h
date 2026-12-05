@@ -2489,6 +2489,13 @@ enum BattleDeferredEffectLayout {
     BATTLE_DEFERRED_EFFECT_SPECIAL_HIT = 0x1d
 };
 
+/* Menu state 12 waits three update ticks before entering the requested state. */
+enum MenuDelayedTransitionLayout {
+    MENU_DELAYED_TRANSITION_STATE = 12,
+    MENU_DELAYED_NEXT_STATE = 0x1a6,
+    MENU_DELAYED_FRAME_COUNT = 0x1a8
+};
+
 /* Sprite groups own a list of screen-space quads, each with pixel bounds. */
 enum UiSpriteGroupQuadLayout {
     UI_SPRITE_GROUP_BYTES = 0x2c,
