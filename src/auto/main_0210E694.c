@@ -270,14 +270,15 @@ s32 func_0210ea6c(void *paletteData, u32 byteCount, const char *name, u32 *alloc
     return 1;
 }
 
-void func_0210eb14(void *arg0) {
-    u32 *p = (u32 *)arg0;
-    if (p[1] == 0) {
+/* Release an uploaded texture allocation and clear its key and VRAM offset. */
+void func_0210eb14(void *textureAllocation) {
+    u32 *allocation = (u32 *)textureAllocation;
+    if (allocation[VRAM_ALLOCATION_BYTE_OFFSET] == 0) {
         return;
     }
-    data_02156154(p[0]);
-    p[0] = 0;
-    p[1] = 0;
+    data_02156154(allocation[VRAM_ALLOCATION_KEY]);
+    allocation[VRAM_ALLOCATION_KEY] = 0;
+    allocation[VRAM_ALLOCATION_BYTE_OFFSET] = 0;
 }
 
 void func_0210eb4c(void *arg0) {
