@@ -514,11 +514,12 @@ void func_020065c8(void *arg0) {
 }
 
 u8 *func_020065f0(void) {
-    u8 *p = (u8 *)data_0215cde4[9];
-    while (p != NULL && *(u32 *)(p + 0x64) != 1) {
-        p = *(u8 **)(p + 0x68);
+    /* Select the first ready thread from the scheduler's priority-ordered list. */
+    u8 *thread = (u8 *)data_0215cde4[THREAD_SCHEDULER_ALL_LIST_HEAD];
+    while (thread != NULL && *(u32 *)(thread + THREAD_CONTEXT_STATE_OFFSET) != THREAD_STATE_READY) {
+        thread = *(u8 **)(thread + THREAD_ALL_LIST_NEXT);
     }
-    return p;
+    return thread;
 }
 
 extern void func_020060b8(void);
