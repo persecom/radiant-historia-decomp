@@ -267,22 +267,23 @@ void func_0200f244(s32 tag, u32 data, BOOL err) {
     }
 }
 
-u32 func_0200f684(u32 arg0) {
-    u32 result = 0;
-    s32 i;
-    u32 mult;
-    for (i = 0; i < 8; i++) {
-        if (((arg0 >> (i << 2)) & 0xf) >= 10) {
+u32 func_0200f684(u32 packedBcd) {
+    /* Convert eight packed BCD digits to an integer, returning zero for invalid digits. */
+    u32 value = 0;
+    s32 digitIndex;
+    u32 placeValue;
+    for (digitIndex = 0; digitIndex < 8; digitIndex++) {
+        if (((packedBcd >> (digitIndex << 2)) & 0xf) >= 10) {
             return 0;
         }
     }
-    i = 0;
-    mult = 1;
-    for (; i < 8; i++) {
-        result += ((arg0 >> (i << 2)) & 0xf) * mult;
-        mult *= 10;
+    digitIndex = 0;
+    placeValue = 1;
+    for (; digitIndex < 8; digitIndex++) {
+        value += ((packedBcd >> (digitIndex << 2)) & 0xf) * placeValue;
+        placeValue *= 10;
     }
-    return result;
+    return value;
 }
 
 s32 func_0200f6ec(void) {
