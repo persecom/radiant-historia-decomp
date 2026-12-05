@@ -35,4 +35,12 @@ enum CompositeWidgetLayout {
     UI_CHILD_LIST_SIZE = 8,
     COMPOSITE_WIDGET_INITIAL_CHILD_SLOTS = 12
 };
+/* Message archives begin with a data-section offset, then ID/offset pairs ending at ID zero. */
+enum MessageArchiveLayout {
+    MESSAGE_ARCHIVE_HEADER_BYTES = 4,
+    MESSAGE_ARCHIVE_ENTRY_ID = 0,
+    MESSAGE_ARCHIVE_ENTRY_OFFSET = 1,
+    MESSAGE_ARCHIVE_ENTRY_WORDS = 2,
+    MESSAGE_ARCHIVE_END_ID = 0
+};
 #endif
