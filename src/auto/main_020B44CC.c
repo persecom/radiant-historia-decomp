@@ -181,10 +181,11 @@ if(*(s32 *)(shop+SHOP_PHASE)>=1 && *(s32 *)(shop+SHOP_PHASE)<=5) func_020aac90()
 }
 
 void func_020b485c(void) {
-    data_021601e8 = func_0210c594(0x1c, data_02155c3c);
-    *(void **)(data_021601e8 + 0xc) = func_0210c594(0xc, data_02155c3c);
-    *(void **)(data_021601e8 + 0x10) = func_0210c594(0xc, data_02155c3c);
-    func_021167ac(data_021601e8, 0x60);
+    /* Allocate the shop object manager and its two sliding-model records, then initialize its list. */
+    data_021601e8 = func_0210c594(SHOP_OBJECT_MANAGER_BYTES, data_02155c3c);
+    *(void **)(data_021601e8 + SHOP_OBJECT_MANAGER_SLIDE_0) = func_0210c594(SHOP_SLIDE_RECORD_BYTES, data_02155c3c);
+    *(void **)(data_021601e8 + SHOP_OBJECT_MANAGER_SLIDE_1) = func_0210c594(SHOP_SLIDE_RECORD_BYTES, data_02155c3c);
+    func_021167ac(data_021601e8, SHOP_OBJECT_LIST_LINK_OFFSET);
 }
 
 /* Destroy every shop object, both sliding models, and their owning manager. */
