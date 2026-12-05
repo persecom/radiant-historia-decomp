@@ -1083,6 +1083,13 @@ enum BattleResultsFlowLayout {
     BATTLE_RESULTS_PENDING_ACTORS = 0x10c
 };
 
+/* Intrusive list headers store object pointers; links live at linkOffset in each object. */
+enum IntrusiveListLayout {
+    INTRUSIVE_LIST_HEAD = 0, INTRUSIVE_LIST_TAIL = 4,
+    INTRUSIVE_LIST_COUNT = 8, INTRUSIVE_LIST_LINK_OFFSET = 0xa,
+    INTRUSIVE_LINK_PREVIOUS = 0, INTRUSIVE_LINK_NEXT = 4
+};
+
 enum NNSG3dGlobalLayout {
     G3D_GLB_BASE_TRANSLATION_X = 0xe0,
     G3D_GLB_BASE_TRANSLATION_Y = 0xe4,
