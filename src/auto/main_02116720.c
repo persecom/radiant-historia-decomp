@@ -1,6 +1,7 @@
 /* 54 functions from 0x02116350 to 0x02117304 (main), found by ds-decomp. */
 #include "common.h"
 #include "heap_header.h"
+#include "linear_interpolation.h"
 
 extern void func_02116ad8();
 typedef struct {
@@ -37,11 +38,12 @@ void func_02116720(s32 *arg0, s32 arg1, s32 arg2) {
     arg0[2] = 0;
 }
 
-s32 func_02116748(s32 *arg0) {
-    if (arg0[2] >= arg0[3]) {
-        return arg0[1];
+/* Return the interpolated value, clamping to the endpoint once time expires. */
+s32 func_02116748(s32 *interpolation) {
+    if (interpolation[LINEAR_INTERPOLATION_ELAPSED] >= interpolation[LINEAR_INTERPOLATION_DURATION]) {
+        return interpolation[LINEAR_INTERPOLATION_END];
     }
-    return arg0[0] + (arg0[2] * (arg0[1] - arg0[0])) / arg0[3];
+    return interpolation[LINEAR_INTERPOLATION_START] + (interpolation[LINEAR_INTERPOLATION_ELAPSED] * (interpolation[LINEAR_INTERPOLATION_END] - interpolation[LINEAR_INTERPOLATION_START])) / interpolation[LINEAR_INTERPOLATION_DURATION];
 }
 
 void func_0211677c(s32 *arg0) {
