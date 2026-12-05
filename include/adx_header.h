@@ -143,4 +143,8 @@ enum AdxtOutputVolumeLayout {
     ADXT_VOLUME_DECODER = 4, ADXT_VOLUME_OUTPUT_HANDLE = 0xc,
     ADXT_REQUESTED_VOLUME = 0x40, ADXT_USE_DECODER_VOLUME = 0xa9
 };
+/* Requested output pan is retained separately for the two ADXT channels. */
+enum AdxtRequestedPanLayout {
+    ADXT_PAN_DECODER = 4, ADXT_REQUESTED_PAN_0 = 0x42, ADXT_REQUESTED_PAN_1 = 0x44
+};
 #endif
