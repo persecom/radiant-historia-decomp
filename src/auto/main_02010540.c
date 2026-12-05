@@ -302,11 +302,12 @@ void func_02010a94(u8 *request) {
 }
 
 #pragma peephole off
+/* Check the card ID, wait for the backup status, and complete the request successfully. */
 void func_02010b10(void) {
     func_0201076c();
     func_02010f58();
     func_0201082c(8);
-    *(u32 *)*(u32 **)data_0215f120 = 0;
+    *(u32 *)*(u32 **)data_0215f120 = CARD_RESULT_SUCCESS;
     func_0200fddc(data_0215f120);
 }
 s32 func_02010b40(u32 dmaChannel, u32 destination, u32 sourceOffset, u32 size) {
