@@ -585,12 +585,13 @@ void *func_02132d2c(const char *deviceName, void *(*createInterface)(void)) {
     return deviceInterface;
 }
 
-void *func_02132dbc(const char *arg0) {
-    u32 i;
-    u32 len = func_02016da4(arg0);
-    for (i = 0; i < 32; i++) {
-        if (func_02016f58(arg0, data_02174b64[i].name, len) == 0) {
-            return data_02174b64[i].ptr;
+/* Find the first registered filesystem device whose name starts with the requested name. */
+void *func_02132dbc(const char *deviceName) {
+    u32 slot;
+    u32 nameLength = func_02016da4(deviceName);
+    for (slot = 0; slot < CVFS_DEVICE_CAPACITY; slot++) {
+        if (func_02016f58(deviceName, data_02174b64[slot].name, nameLength) == 0) {
+            return data_02174b64[slot].ptr;
         }
     }
     return NULL;
