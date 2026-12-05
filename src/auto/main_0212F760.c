@@ -80,13 +80,14 @@ u8 *func_0212f7c0(u8 *decoder, u32 bufferLimit) {
     return decoder;
 }
 
-void func_0212f880(u8 *a0) {
-    void *ptr = *(void **)(a0 + 0x1b4);
-    if (ptr != NULL) {
-        *(void **)(a0 + 0x1b4) = NULL;
-        func_0213246c(ptr);
+/* Clear the decode workspace and reset the entire audio decoder. */
+void func_0212f880(u8 *decoder) {
+    void *workspace = *(void **)(decoder + AUDIO_DECODER_WORKSPACE);
+    if (workspace != NULL) {
+        *(void **)(decoder + AUDIO_DECODER_WORKSPACE) = NULL;
+        func_0213246c(workspace);
     }
-    func_02013878(a0, 0, 0xa2c);
+    func_02013878(decoder, 0, AUDIO_DECODER_BYTES);
 }
 
 /* Clear stream decoding state and reinitialize the existing decode workspace. */
