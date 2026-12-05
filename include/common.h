@@ -3123,6 +3123,10 @@ enum MenuPanelAnimationMode {
     MENU_PANEL_ANIMATION_FRAMES = 8
 };
 /* State transitions share a five-column entry grid and six halfword counters. */
+enum MenuTransitionDrawFlags {
+    MENU_TRANSITION_DRAW_PANEL = 1,
+    MENU_TRANSITION_DRAW_CONTENT = 2
+};
 enum MenuTransitionLayout {
     MENU_TRANSITION_STATE = 0xde, MENU_TRANSITION_FLAGS = 0xe0,
     MENU_TRANSITION_COUNTER_0 = 0x126, MENU_TRANSITION_COUNTER_1 = 0x128,
