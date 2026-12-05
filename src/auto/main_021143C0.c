@@ -1,5 +1,6 @@
 /* 43 functions from 0x021143C0 to 0x02115380 (main), found by ds-decomp. */
 #include "common.h"
+#include "thread_scheduler.h"
 extern s32 func_0200bb10(u8 *, u32, u32);
 extern s32 func_0200bb3c(u8 *, void *, s32);
 extern void func_021152d0(u32,u32,u8 *);
@@ -332,11 +333,12 @@ void func_02114a38(void) {
     }
 }
 
+/* Signal the sound capture worker to exit, then wait for its thread to terminate. */
 void func_02114a64(void) {
     if (data_0216c974 != NULL) {
         data_0216c974 = NULL;
-        func_020069a4(&data_0216c97c, NULL, 1);
-        func_020064d4(&data_0216ca10);
+        func_020069a4(&data_0216c97c, NULL, OS_MESSAGE_BLOCK);
+        OS_JoinThread(&data_0216ca10);
     }
 }
 
