@@ -1,5 +1,6 @@
 /* 20 functions from 0x020B967C to 0x020BA63C (main), found by ds-decomp. */
 #include "common.h"
+#include "item_menu.h"
 typedef struct { u16 data[5]; } Unk_020b9b78_5;
 typedef struct { u16 data[2]; } Unk_020b9b78_2;
 extern const Unk_020b9b78_5 data_02143930;
@@ -240,9 +241,10 @@ s32 func_020ba5d4(void) {
     return ret;
 }
 
+/* Apply the selected item's quantity change and remove its pending field-list entry. */
 void func_020ba604(void) {
-    u8 *p = data_021601ec;
-    func_020220b0(*(u16 *)(p + 0xa2), *(u32 *)(p + 0xa8));
-    func_020de394(*(u32 *)(data_02160204 + 0x10c), *(u16 *)(p + 0xa0));
+    u8 *itemMenu = data_021601ec;
+    func_020220b0(*(u16 *)(itemMenu + ITEM_MENU_SELECTED_ITEM_ID), *(u32 *)(itemMenu + ITEM_MENU_QUANTITY_DELTA));
+    func_020de394(*(u32 *)(data_02160204 + ITEM_MENU_FIELD_PENDING_LIST), *(u16 *)(itemMenu + ITEM_MENU_PENDING_NODE_INDEX));
 }
 
