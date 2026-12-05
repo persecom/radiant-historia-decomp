@@ -3,6 +3,13 @@
 #ifndef COMMON_H
 #define COMMON_H
 
+/* Menu stepping can ignore a boundary, clamp to it, or jump to the opposite end. */
+enum MenuStepBoundaryMode {
+    MENU_STEP_UNBOUNDED = 0,
+    MENU_STEP_CLAMP = 1,
+    MENU_STEP_WRAP = 2
+};
+
 /* Fixed-point perspective parameters at the start of a camera view. */
 enum CameraProjectionLayout {
     CAMERA_PROJECTION_SIN_HALF_FOV = 0, CAMERA_PROJECTION_COS_HALF_FOV = 4,
