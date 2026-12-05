@@ -190,8 +190,9 @@ void func_02009e60(void) {
     }
 }
 
+/* Retry until the ARM7 sound command notification is queued successfully. */
 void func_02009ec4(void) {
-    while (func_0200a6e4(7, 0, 0) < 0) {
+    while (func_0200a6e4(SOUND_COMMAND_FIFO_TAG, 0, 0) < 0) {
     }
 }
 
