@@ -3516,6 +3516,11 @@ typedef struct ExpHeapRegion {
     u8 *start;
     u8 *end;
 } ExpHeapRegion;
+/* Expandable heap's free and allocated block lists follow its common header. */
+enum ExpHeapListLayout {
+    EXP_HEAP_FREE_LIST_OFFSET = 0x24,
+    EXP_HEAP_USED_LIST_OFFSET = 0x2c
+};
 /* Texture rotation keys store signed sine then cosine in one packed word. */
 typedef struct TextureRotationKey { s16 sine, cosine; } TextureRotationKey;
 enum TextureAnimationTrackFlags {
