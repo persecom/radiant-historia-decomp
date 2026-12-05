@@ -4652,7 +4652,8 @@ enum {
     MAP_NODE_LINKS = 4, MAP_NODE_NEXT = 0x14, MAP_NODE_ENABLED = 0x18,
  MAP_NODE_DISCOVERED = 0x1c, MAP_NODE_LINK_TARGET = 4, MAP_NODE_LINK_NEXT = 0x10,
     MAP_NODE_FLAGS = 0x20, MAP_NODE_NEW = 1, MAP_NODE_KNOWN = 2,
-    MAP_NODE_WORLD_FLAG_BASE = 0x7f, MAP_NODE_TIME_FLAG_BASE = 0xbf
+    MAP_NODE_WORLD_FLAG_BASE = 0x7f, MAP_NODE_TIME_FLAG_BASE = 0xbf,
+    MAP_NODE_FIRST_WORLD_FLAG = 0x80, MAP_STATE_DISCOVERY_FLAG_BASE = 0x184
 };
 /* Expanded time-map destination nodes retain enable and discovery flags. */
 enum TimeMapDestinationLayout {
