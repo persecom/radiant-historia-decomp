@@ -85,23 +85,24 @@ void func_020a957c(void ***archiveHandle) {
     }
 }
 
-void *func_020a95d0(void **arg0, u32 arg1) {
-    u32 *p;
-    u32 offset;
-    u8 *base = *arg0;
-    u32 key;
-    u32 val;
-    offset = *(u32 *)base;
-    p = (u32 *)(base + 4);
+/* Find encoded message data by ID in a zero-terminated archive directory. */
+void *func_020a95d0(void **archiveHandle, u32 messageId) {
+    u32 *entry;
+    u32 dataOffset;
+    u8 *archive = *archiveHandle;
+    u32 entryId;
+    u32 messageOffset;
+    dataOffset = *(u32 *)archive;
+    entry = (u32 *)(archive + MESSAGE_ARCHIVE_HEADER_BYTES);
     do {
-        key = p[0];
-        if (key == 0) {
+        entryId = entry[MESSAGE_ARCHIVE_ENTRY_ID];
+        if (entryId == MESSAGE_ARCHIVE_END_ID) {
             return NULL;
         }
-        val = p[1];
-        p += 2;
-    } while (key != arg1);
-    return base + 4 + offset + val;
+        messageOffset = entry[MESSAGE_ARCHIVE_ENTRY_OFFSET];
+        entry += MESSAGE_ARCHIVE_ENTRY_WORDS;
+    } while (entryId != messageId);
+    return archive + MESSAGE_ARCHIVE_HEADER_BYTES + dataOffset + messageOffset;
 }
 
 void func_020a9610(u32 *arg0, void **arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5) {
