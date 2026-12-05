@@ -123,13 +123,13 @@ u8 func_020c85cc(u8 *arg0) {
 
 extern void func_020c9940(void *);
 extern void func_020a9544(void *);
-/* Clear the text drawable and release its printer and owned text buffer. */
+/* Clear the text drawable and release its owned allocation and buffer. */
 void func_020c85e8(u8 *widget) {
-    (*(void (**)(void *))(*(u8 **)(widget + 0x30) + 4))(*(void **)(widget + 0x30));
-    (*(void (**)(void *))(*(u8 **)(widget + 0x30) + 8))(*(void **)(widget + 0x30));
-    if (*(void **)(widget + 0x34) != NULL) {
-        func_020a9544(*(void **)(widget + 0x34));
-        *(void **)(widget + 0x34) = NULL;
+    (*(void (**)(void *))(*(u8 **)(widget + TEXT_WIDGET_DRAWABLE) + TEXT_DRAWABLE_PREPARE_METHOD))(*(void **)(widget + TEXT_WIDGET_DRAWABLE));
+    (*(void (**)(void *))(*(u8 **)(widget + TEXT_WIDGET_DRAWABLE) + TEXT_DRAWABLE_CLEAR_METHOD))(*(void **)(widget + TEXT_WIDGET_DRAWABLE));
+    if (*(void **)(widget + TEXT_WIDGET_OWNED_ALLOCATION) != NULL) {
+        func_020a9544(*(void **)(widget + TEXT_WIDGET_OWNED_ALLOCATION));
+        *(void **)(widget + TEXT_WIDGET_OWNED_ALLOCATION) = NULL;
     }
 }
 
