@@ -185,23 +185,24 @@ void *func_02133300(void *fileHandle, s32 offset, s32 origin) {
     return position;
 }
 
-void *func_02133358(void *arg0, s32 arg1, s32 arg2) {
-    void *p;
-    void *(*cb)(void *, s32, s32);
-    void *ret;
-    if (arg0 == NULL) {
+/* Request a sector read into the supplied buffer through the file's device. */
+void *func_02133358(void *fileHandle, s32 sectorCount, s32 destinationAddress) {
+    void *deviceInterface;
+    void *(*requestRead)(void *, s32, s32);
+    void *result;
+    if (fileHandle == NULL) {
         func_02132ca0(data_0215b830);
         return NULL;
     }
-    p = *(void **)arg0;
-    cb = *(void *(**)(void *, s32, s32))((u8 *)p + 0x20);
-    if (cb != NULL) {
-        ret = cb(*(void **)((u8 *)arg0 + 4), arg1, arg2);
+    deviceInterface = *(void **)fileHandle;
+    requestRead = *(void *(**)(void *, s32, s32))((u8 *)deviceInterface + CVFS_DEVICE_REQUEST_READ_OFFSET);
+    if (requestRead != NULL) {
+        result = requestRead(*(void **)((u8 *)fileHandle + CVFS_NATIVE_HANDLE_OFFSET), sectorCount, destinationAddress);
     } else {
-        ret = NULL;
+        result = NULL;
         func_02132ca0(data_0215b84c);
     }
-    return ret;
+    return result;
 }
 
 void func_021333b0(void) {
