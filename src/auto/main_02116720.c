@@ -162,14 +162,15 @@ void *func_02116970(void *list, void *object) {
     return *(void **)((u8 *)object + *(u16 *)(l + 0xa));
 }
 
+/* Return the object at a zero-based list index, or NULL when out of range. */
 void *func_02116984(void *list, u16 index) {
-    s32 count = 0;
+    s32 currentIndex = 0;
     void *object = NULL;
     while ((object = func_02116958(list, object)) != NULL) {
-        if (count == index) {
+        if (currentIndex == index) {
             return object;
         }
-        count++;
+        currentIndex++;
     }
     return NULL;
 }
