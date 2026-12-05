@@ -531,16 +531,17 @@ void *func_020c3d24(void *spriteList) {
     return sprite;
 }
 
-void *func_020c3d64(u16 arg0) {
-    u8 **head = *(u8 ***)(data_0216013c + 0x8c);
-    u8 *node = *head;
-    while (node != NULL) {
-        if (*(u16 *)(node + 0x16) == arg0) {
-            return node;
+/* Find a scene quad sprite by ID, returning NULL when none matches. */
+void *func_020c3d64(u16 spriteId) {
+    u8 **spriteList = *(u8 ***)(data_0216013c + UI_QUAD_SCENE_LIST);
+    u8 *sprite = *spriteList;
+    while (sprite != NULL) {
+        if (*(u16 *)(sprite + UI_QUAD_SPRITE_ID) == spriteId) {
+            return sprite;
         }
-        node = *(u8 **)(node + 0x30);
+        sprite = *(u8 **)(sprite + UI_QUAD_SPRITE_NEXT);
     }
-    return node;
+    return sprite;
 }
 
 /* Set, clear, or reset a quad sprite's flags when the sprite exists. */
