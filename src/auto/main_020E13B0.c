@@ -257,11 +257,12 @@ void func_020e1c3c(void) {
     }
 }
 
-void *func_020e1c88(void *arg0) {
-    void **node = func_0210c594(0x14, data_02155c3c);
-    *node = arg0;
-    func_021167f0(data_02160a74 + 0x1a4, node);
-    return node;
+/* Allocate an entry holding the supplied object and append it to the battle UI list. */
+void *func_020e1c88(void *object) {
+    void **entry = func_0210c594(0x14, data_02155c3c);
+    *entry = object;
+    func_021167f0(data_02160a74 + 0x1a4, entry);
+    return entry;
 }
 
 void *func_020e1ccc(u32 arg0) {
