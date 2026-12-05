@@ -188,16 +188,17 @@ void *func_02114108(u32 category, u8 *instance) {
     return *(void **)((u8 *)resource + 8);
 }
 
-void func_02114160(u8 *arg0) {
-    *(u8 *)(arg0 + 0x2e) = 0;
-    *(u8 *)(arg0 + 0x2d) = 0;
-    *(u8 *)(arg0 + 0x2f) = 0;
-    *(u16 *)(arg0 + 0x34) = 0;
-    *(u16 *)(arg0 + 0x3e) = 0;
-    *(u8 *)(arg0 + 0x40) = 0x7f;
-    *(u8 *)(arg0 + 0x41) = 0x7f;
-    func_02116708(arg0 + 0x1c);
-    func_02116720((s32 *)(arg0 + 0x1c), 0x7f00, 1);
+/* Reset sound command state and initialize the volume ramp to full volume. */
+void func_02114160(u8 *instance) {
+    *(u8 *)(instance + ACTIVE_SOUND_UNK_2E) = 0;
+    *(u8 *)(instance + ACTIVE_SOUND_COMMAND_DONE) = 0;
+    *(u8 *)(instance + ACTIVE_SOUND_PENDING_COMMAND) = 0;
+    *(u16 *)(instance + ACTIVE_SOUND_TAG_MODE) = 0;
+    *(u16 *)(instance + ACTIVE_SOUND_LAST_VOLUME) = 0;
+    *(u8 *)(instance + ACTIVE_SOUND_VOLUME_40) = ACTIVE_SOUND_VOLUME_MAX;
+    *(u8 *)(instance + ACTIVE_SOUND_VOLUME_41) = ACTIVE_SOUND_VOLUME_MAX;
+    func_02116708(instance + ACTIVE_SOUND_VOLUME_RAMP);
+    func_02116720((s32 *)(instance + ACTIVE_SOUND_VOLUME_RAMP), ACTIVE_SOUND_VOLUME_MAX_FIXED, 1);
 }
 
 /* Insert a sound into its owner's list in ascending priority order. */
