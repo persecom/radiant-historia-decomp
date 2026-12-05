@@ -248,11 +248,12 @@ void func_020aa334(void *arg0) {
     }
 }
 
-void func_020aa348(void *arg0) {
-    void *ptr;
-    while ((ptr = *(void **)((u8 *)arg0 + 0xc)) != NULL) {
-        linked_list_remove((u8 *)arg0 + 0xc, ptr);
-        func_020aa334(ptr);
+/* Unlink and free every node in the owner's secondary list. */
+void func_020aa348(void *listOwner) {
+    void *node;
+    while ((node = *(void **)((u8 *)listOwner + 0xc)) != NULL) {
+        linked_list_remove((u8 *)listOwner + 0xc, node);
+        func_020aa334(node);
     }
 }
 
