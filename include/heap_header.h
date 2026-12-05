@@ -29,6 +29,14 @@ typedef struct ExpHeapHeader {
     u16 allocationMode;
 } ExpHeapHeader;
 
+/* Frame heaps save their allocation bounds in a stack of tagged states. */
+enum FrameHeapStateLayout {
+    FRAME_HEAP_HEAD = 0x24, FRAME_HEAP_TAIL = 0x28,
+    FRAME_HEAP_SAVED_STATE = 0x2c,
+    FRAME_HEAP_STATE_TAG_WORD = 0, FRAME_HEAP_STATE_HEAD_WORD = 1,
+    FRAME_HEAP_STATE_TAIL_WORD = 2, FRAME_HEAP_STATE_NEXT_WORD = 3
+};
+
 enum {
     HEAP_HIERARCHY_LINK_OFFSET = 4,
     EXP_HEAP_SIGNATURE = 0x45585048,
