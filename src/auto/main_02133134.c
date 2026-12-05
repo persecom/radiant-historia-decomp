@@ -204,11 +204,12 @@ void *func_02133358(void *fileHandle, s32 sectorCount, s32 destinationAddress) {
 }
 
 void func_021333b0(void) {
-    s32 i;
-    for (i = 0; i < 0x20; i++) {
-        void (**p)(void) = data_02174b64[i].fn;
-        if (p != NULL && *p != NULL) {
-            (*p)();
+    /* Invoke each registered CVFS device's optional service callback. */
+    s32 deviceIndex;
+    for (deviceIndex = 0; deviceIndex < CVFS_DEVICE_CAPACITY; deviceIndex++) {
+        void (**service)(void) = ((CvFsDeviceEntry *)data_02174b64)[deviceIndex].ptr;
+        if (service != NULL && *service != NULL) {
+            (*service)();
         }
     }
 }
