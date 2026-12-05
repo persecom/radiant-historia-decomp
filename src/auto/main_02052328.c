@@ -187,11 +187,12 @@ void func_0205295c(void) {
     }
 }
 
-void func_02052984(u8 val) {
-    u8 *p = func_02047820(0);
-    if (p != NULL) {
-        *(u32 *)(p + 0xac) |= 0x2000;
-        *(u8 *)(p + 0xa3) = val;
+void func_02052984(u8 blinkFrames) {
+    /* Start the player actor's blink effect for the requested number of updates. */
+    u8 *player = func_02047820(FIELD_PLAYER_ACTOR_ID);
+    if (player != NULL) {
+        *(u32 *)(player + FIELD_ACTOR_FLAGS) |= FIELD_ACTOR_BLINK_ACTIVE;
+        *(u8 *)(player + FIELD_ACTOR_BLINK_TIMER) = blinkFrames;
     }
 }
 
