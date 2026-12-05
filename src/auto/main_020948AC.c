@@ -76,8 +76,9 @@ void func_02094990(s32 slotIndex, s32 textKind) {
 }
 
 void func_020949f4(void) {
-    Unk_020949f4 buf = data_021413f0;
-    func_02094a34(buf.data, 0x5e, 8);
+    /* Populate the HUD list from all default templates. */
+    BattleHudTemplateTable templates = data_021413f0;
+    func_02094a34(templates.data, HUD_DEFAULT_TEMPLATE_COUNT, HUD_TEMPLATE_WORDS);
 }
 
 void func_02094a34(u32 *templates, s32 templateCount, s32 strideWords) {
