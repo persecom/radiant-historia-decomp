@@ -33,11 +33,12 @@ extern void func_0210dbd0(void *);
 extern void func_0210dba0(void *);
 extern void func_0210dbe8(void *);
 extern void func_020ea164(void **);
-void func_020e9354(u16 arg0) {
-    u8 *ptr = data_02160a74;
+/* Enter battle state 24 and initialize its two halfword fields. */
+void func_020e9354(u16 stateValue) {
+    u8 *battle = data_02160a74;
     func_020e86c0(0x18);
-    *(u16 *)(ptr + 0x148) = 0;
-    *(u16 *)(ptr + 0x14a) = arg0;
+    *(u16 *)(battle + 0x148) = 0;
+    *(u16 *)(battle + 0x14a) = stateValue;
 }
 
 /* Filter configured battle commands by available skills, inventory, combatant status, and battle restrictions. */
