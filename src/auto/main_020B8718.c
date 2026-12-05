@@ -384,9 +384,10 @@ void func_020b91a8(void) {
     }
 }
 
-void func_020b9214(void *arg0, u16 arg1, s32 arg2) {
-    u8 *obj = ui_child_list_get(*(void **)(data_021601ec + 0x48), 10);
-    func_020c83f4(obj, (s32)arg0, arg1, arg2 & 0xff);
+/* Display the selected message in item-menu text child 10. */
+void func_020b9214(void *messageArchive, u16 messageId, s32 alignment) {
+    u8 *textWidget = ui_child_list_get(*(void **)(data_021601ec + ITEM_MENU_PANEL_CHILDREN), 10);
+    func_020c83f4(textWidget, (s32)messageArchive, messageId, alignment & 0xff);
 }
 
 void func_020b9250(void) {
