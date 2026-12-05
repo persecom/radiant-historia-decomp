@@ -278,7 +278,7 @@ void func_020c46c4(void) {
     func_0203be60(textureBundle, data_02151288, data_021512a0);
     *(s32 *)(textureBundle + TEXTURE_BUNDLE_WIDTH_OFFSET) = 5;
     *(s32 *)(textureBundle + TEXTURE_BUNDLE_HEIGHT_OFFSET) = 5;
-    *(s32 *)(textureBundle + 0x18) = 1;
+    *(s32 *)(textureBundle + TEXTURE_BUNDLE_FORMAT_OFFSET) = 1;
     *(u8 **)(titleState + 0x10) = textureBundle;
 }
 
