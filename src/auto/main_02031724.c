@@ -202,13 +202,14 @@ void func_02031724(void) {
     }
 }
 
-void *func_02031c24(u32 arg0) {
-    void *node = *(void **)((u8 *)data_0216008c + 0x2c);
-    while (node != NULL) {
-        if (*(u8 *)((u8 *)node + 0x8) == arg0) {
-            return node;
+/* Find a battle value marker by its byte-sized ID. */
+void *func_02031c24(u32 markerId) {
+    void *marker = *(void **)((u8 *)data_0216008c + BATTLE_VALUE_MARKER_LIST);
+    while (marker != NULL) {
+        if (*(u8 *)((u8 *)marker + BATTLE_VALUE_MARKER_ID) == markerId) {
+            return marker;
         }
-        node = *(void **)((u8 *)node + 0x4);
+        marker = *(void **)((u8 *)marker + BATTLE_VALUE_MARKER_NEXT);
     }
     return NULL;
 }
