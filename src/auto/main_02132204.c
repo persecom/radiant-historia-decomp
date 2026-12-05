@@ -484,16 +484,17 @@ u8 *func_02132b38(u8 *name) {
     return NULL;
 }
 
-s32 func_02132ba4(u8 *arg0, s32 *arg1) {
-    u8 *p;
+/* Look up a named middleware value, reporting a missing table or missing entry. */
+s32 func_02132ba4(u8 *name, s32 *valueOut) {
+    u8 *entry;
     if (data_021749c8[1] == 0) {
         return -1;
     }
-    p = func_02132b38(arg0);
-    if (p == NULL) {
+    entry = func_02132b38(name);
+    if (entry == NULL) {
         return -3;
     }
-    *arg1 = *(s32 *)(p + 0xc);
+    *valueOut = *(s32 *)(entry + CRI_NAME_LOOKUP_VALUE_OFFSET);
     return 0;
 }
 
