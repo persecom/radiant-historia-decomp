@@ -473,10 +473,11 @@ void func_02026cac(u8 *motionList) {
     }
 }
 
+/* Allocate the battle action manager and initialize its intrusive action queue. */
 void func_02026cec(void) {
-    u8 *p = func_0210c594(0x44, data_02155c3c);
-    data_0216007c[1] = p;
-    func_021167ac(p + 0x18, 0x14);
+    u8 *actionManager = func_0210c594(0x44, data_02155c3c);
+    data_0216007c[1] = actionManager;
+    func_021167ac(actionManager + BATTLE_QUEUED_ACTION_LIST, 0x14);
 }
 
 /* Destroy all queued battle actions, then release their manager. */
