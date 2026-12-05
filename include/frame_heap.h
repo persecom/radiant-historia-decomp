@@ -20,4 +20,9 @@ enum FrameHeapHeaderConstants {
     FRAME_HEAP_SIGNATURE = 0x46524d48,
     FRAME_HEAP_HEADER_SIZE = 0x30
 };
+/* Select which end's allocations to discard. */
+enum FrameHeapFreeMode {
+    FRAME_HEAP_FREE_HEAD = 1,
+    FRAME_HEAP_FREE_TAIL = 2
+};
 #endif
