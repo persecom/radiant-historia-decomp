@@ -35,6 +35,8 @@ enum BattleCellTrapCleanup {
 /* Battle status-icon containers own an intrusive list of icon records. */
 enum BattleStatusIconLayout {
     BATTLE_STATUS_ICON_COUNT = 4,
-    BATTLE_STATUS_ICON_LIST = 8
+    BATTLE_STATUS_ICON_LIST = 8,
+    BATTLE_STATUS_ICON_CONTAINER_BYTES = 0x14,
+    BATTLE_STATUS_ICON_LINK_OFFSET = 4
 };
 #endif
