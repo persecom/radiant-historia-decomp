@@ -4041,6 +4041,13 @@ enum BattleActionOrderLayout {
  BATTLE_ORDER_ENTRY_SIZE = 0x2c, BATTLE_ORDER_SPEED_JITTER = 0x12,
  BATTLE_ORDER_TIE_BREAK = 0x14, BATTLE_ORDER_BASE_SPEED = 0x28
 };
+/* Blink toggles actor visibility every three updates until the byte timer expires. */
+enum FieldActorBlink {
+    FIELD_PLAYER_ACTOR_ID = 0,
+    FIELD_ACTOR_BLINK_TIMER = 0xa3,
+    FIELD_ACTOR_BLINK_ACTIVE = 0x2000,
+    FIELD_ACTOR_DEFAULT_BLINK_FRAMES = 45
+};
 enum FieldActorLayout {
     FIELD_ACTOR_FLAGS = 0xac,
     FIELD_ACTOR_MOVE_X = 0x30, FIELD_ACTOR_MOVE_Y = 0x34,
