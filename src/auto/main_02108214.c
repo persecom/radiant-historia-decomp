@@ -59,6 +59,7 @@ extern void func_02119c80(void *);
 extern void func_02119d38(void *, void *);
 extern void func_02107860(void);
 
+/* Update camera effects and matrices for the current render pass. */
 void func_02108214(void) {
     func_02107e4c((data_02162860 == 0) ? data_0216242c : data_02162360);
 }
