@@ -27,6 +27,12 @@ enum FileMenuInputConstants {
     FILE_MENU_KEY_UP = 0x40, FILE_MENU_KEY_DOWN = 0x80,
     FILE_MENU_KEY_B = 2, FILE_MENU_KEY_X = 0x400, FILE_MENU_KEY_A = 1
 };
+/* The file menu's byte pulse counter reverses at 0 and 255. */
+enum FileMenuPulseConstants {
+    FILE_MENU_PULSE_VALUE = 0x773, FILE_MENU_PULSE_DIRECTION = 0x774,
+    FILE_MENU_PULSE_RISING = 0, FILE_MENU_PULSE_FALLING = 1,
+    FILE_MENU_PULSE_MAX = 0xff
+};
 /* Both display engines fade while the file menu starts and finishes. */
 enum FileMenuRunConstants {
     FILE_MENU_DISPLAY_MASK = 3, FILE_MENU_FADE_IN_FRAMES = 10,
