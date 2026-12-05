@@ -615,13 +615,14 @@ s32 func_02133a48(u8 *stream, s32 requestedBlocks, u8 *destination) {
     return *(s32 *)(stream + MEMORY_STREAM_REQUEST_BLOCKS);
 }
 
-void func_02133bbc(void *arg0) {
-    if (arg0 == NULL) {
+/* Clear the memory stream's read status while holding the filesystem lock. */
+void func_02133bbc(void *stream) {
+    if (stream == NULL) {
         func_021336c0(0, data_0215bb3c);
         return;
     }
     func_02133688();
-    *((u8 *)arg0 + 1) = 0;
+    *((u8 *)stream + MEMORY_STREAM_STATUS) = 0;
     func_02133694();
 }
 
