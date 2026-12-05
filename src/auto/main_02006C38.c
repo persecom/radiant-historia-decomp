@@ -418,20 +418,21 @@ void func_020075d4(s32 arg0, u32 arg1, s32 arg2) {
 
 void func_020075fc(void)
 {
-    s32 inRange = 0;
-    u32 v = *(u32 *)0x02fffd9c;
-    data_0215d084[2] = v;
-    if ((v >= 0x02600000) && (v < 0x02800000)) {
-        inRange = 1;
+    /* Preserve a debugger exception handler, or install the SDK exception handler in both mirrors. */
+    s32 isDebuggerHandler = 0;
+    u32 handler = *(u32 *)0x02fffd9c;
+    data_0215d084[2] = handler;
+    if ((handler >= 0x02600000) && (handler < 0x02800000)) {
+        isDebuggerHandler = 1;
     }
-    if (!inRange) {
-        v = 0;
+    if (!isDebuggerHandler) {
+        handler = 0;
     }
-    data_0215d084[0] = v;
-    if (v == 0) {
-        u32 *addr = (u32 *)0x02fffd9c;
-        *addr = (u32)func_02007674;
-        *(u32 *)((u32)addr & ~0x800000) = (u32)func_02007674;
+    data_0215d084[0] = handler;
+    if (handler == 0) {
+        u32 *exceptionVector = (u32 *)0x02fffd9c;
+        *exceptionVector = (u32)func_02007674;
+        *(u32 *)((u32)exceptionVector & ~0x800000) = (u32)func_02007674;
     }
     data_0215d084[3] = 0;
 }
