@@ -227,6 +227,7 @@ s32 func_020a2e64(void) {
 
 extern s32 func_020a2fa0(void);
 s32 func_020a2e8c(void) {
+    /* Reload packed item icon textures and icon ranges; return 1 on failure. */
     if (func_020a2fa0() == 0) {
         if (func_020a2fe4() == 0) {
             return 0;
