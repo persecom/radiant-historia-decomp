@@ -450,10 +450,11 @@ void func_02115d68(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_02009720(arg0, (u8 *)arg0 + arg1);
 }
 
-void func_02115d90(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    func_02115d10(arg0, arg2, arg3);
-    func_02009740(arg0, (u8 *)arg0 + arg1);
-    func_0200a248(arg0);
+void func_02115d90(void *bankData, s32 byteCount, s32 archiveContext, s32 fileId) {
+    /* Detach the bank file from its archive, invalidate its sound data, and unlink wave archives. */
+    func_02115d10(bankData, archiveContext, fileId);
+    func_02009740(bankData, (u8 *)bankData + byteCount);
+    func_0200a248(bankData);
 }
 
 void func_02115dc0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
