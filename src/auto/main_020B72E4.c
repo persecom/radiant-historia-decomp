@@ -34,7 +34,7 @@ s32 func_020b72e4(s32 fallbackSelection) {
         func_0210dc88();
     }
     selectedCommand = ((Unk_020b72e4 *)data_021601ec)->field_3c;
-    battle_command_menu_destroy(((Unk_020b72e4 *)data_021601ec)->field_40);
+    func_020b8718(((Unk_020b72e4 *)data_021601ec)->field_40);
     return selectedCommand;
 }
 
