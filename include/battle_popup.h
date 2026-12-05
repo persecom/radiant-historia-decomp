@@ -24,7 +24,7 @@ typedef struct BattlePopupManager {
     s32 drawPriority;
     u8 drawLinks[0xc];
     u8 popups[0xc];
-    s32 unk34;
+    s32 unk34; /* Active popup count. */
 } BattlePopupManager;
 enum BattlePopupManagerConstants {
     BATTLE_POPUP_MANAGER_SIZE = 0x38, BATTLE_POPUP_NODE_SIZE = 0x44,
