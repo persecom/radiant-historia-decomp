@@ -46,11 +46,12 @@ void func_02021e78(void) {
     func_0210c970(readerContext);
 }
 
-void *func_02021f10(s32 arg0) {
-    if (arg0 == 0x3e7) goto fail;
-    if (arg0 < 0) goto fail;
-    if (arg0 > 7) goto fail;
-    return (void *)((u8 *)data_02160078 + 0x38 + arg0 * 0x128);
+/* Return a saved party member's body, or NULL for an invalid member index. */
+void *func_02021f10(s32 memberIndex) {
+    if (memberIndex == PARTY_SAVE_INVALID_INDEX) goto fail;
+    if (memberIndex < 0) goto fail;
+    if (memberIndex > PARTY_SAVE_LAST_INDEX) goto fail;
+    return (void *)((u8 *)data_02160078 + PARTY_SAVE_BODY_OFFSET + memberIndex * PARTY_SAVE_RECORD_BYTES);
 fail:
     return NULL;
 }
