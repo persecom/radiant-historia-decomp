@@ -238,10 +238,11 @@ void func_0212bd48(void) {
     data_02173984[1] = 0;
 }
 
+/* Clear the shared CRI error message and unregister its callback. */
 void func_0212bd78(void) {
-    func_02013878(data_021739ac, 0, 0x100);
-    data_02173984[0] = 0;
-    data_02173984[1] = 0;
+    func_02013878(data_021739ac, 0, CRI_ERROR_MESSAGE_BYTES);
+    data_02173984[CRI_ERROR_CALLBACK_FUNCTION] = 0;
+    data_02173984[CRI_ERROR_CALLBACK_CONTEXT] = 0;
 }
 
 void func_0212bda8(void *message) {
