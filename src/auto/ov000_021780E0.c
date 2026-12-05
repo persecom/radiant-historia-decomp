@@ -231,9 +231,10 @@ s32 func_ov000_0217849c(u8 *key, u8 *input, u32 outputAddress, u32 byteCount) {
 }
 
 extern s32 func_ov000_02178314(void *, void *, u32, u32);
-s32 func_ov000_021784f4(u8 *arg0, u8 *arg1, u32 arg2, u32 arg3) {
+s32 func_ov000_021784f4(u8 *key, u8 *input, u32 outputAddress, u32 byteCount) {
+    /* Initialize the feedback cipher with a 128-bit key and encode a word-aligned ARM code buffer. */
     Rc4State state;
-    func_ov000_021780e0(&state, arg0, 0x10);
-    return (func_ov000_02178314(&state, arg1, arg2, arg3) == -1) ? -1 : 0;
+    func_ov000_021780e0(&state, key, ARM_CODE_CIPHER_KEY_BYTES);
+    return (func_ov000_02178314(&state, input, outputAddress, byteCount) == -1) ? -1 : 0;
 }
 
