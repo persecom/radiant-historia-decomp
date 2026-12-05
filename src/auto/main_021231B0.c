@@ -62,19 +62,20 @@ void func_02123204(u8 *result) {
     }
 }
 
-void func_02123278(u32 *arg0, u32 *arg1, s32 arg2, u32 arg3) {
-    if ((arg3 & 4) == 0) {
-        u32 x = arg1[0];
-        u32 y = arg1[1];
-        u32 z = arg1[2];
-        arg0[1] = x;
-        arg0[1] = x;
-        arg0[2] = y;
-        arg0[3] = z;
+/* Copy the node scale or mark it as unit scale, with no scale compensation. */
+void func_02123278(u32 *result, u32 *scale, s32 unusedNode, u32 nodeFlags) {
+    if ((nodeFlags & JOINT_NODE_SCALE_ONE) == 0) {
+        u32 x = scale[0];
+        u32 y = scale[1];
+        u32 z = scale[2];
+        result[1] = x;
+        result[1] = x;
+        result[2] = y;
+        result[3] = z;
     } else {
-        arg0[0] |= 1;
+        result[0] |= JOINT_SCALE_ONE;
     }
-    arg0[0] |= 0x18;
+    result[0] |= JOINT_SCALE_EX0_ONE | JOINT_SCALE_EX1_ONE;
 }
 
 /* Emit the joint transform, applying scale compensation before rotation when requested. */
