@@ -2663,7 +2663,8 @@ enum RnaVoiceLayout {
 
 /* RNA voice rate conversion optionally maps eighth-rate steps to 32728 Hz output. */
 enum RnaVoiceRateLayout {
-    RNA_VOICE_TIMER = 8, RNA_VOICE_RATE_CONVERSION = 0x26,
+    RNA_VOICE_QUEUED_BYTES = 0x1c, RNA_VOICE_FREE_BYTES = 0x1e,
+RNA_VOICE_TIMER = 8, RNA_VOICE_RATE_CONVERSION = 0x26,
     RNA_VOICE_RATE_STEP = 0x28, RNA_VOICE_FULL_RATE_STEP = 8,
     RNA_VOICE_RATE_UNIT = 4091,
     RNA_TIMER_CLOCK_FLOAT_BITS = 0x48ffb0e0,
