@@ -101,4 +101,6 @@ enum UiCallbackWidgetLayout {
     UI_CALLBACK_WIDGET_CALLBACK = 0x48,
     UI_CALLBACK_WIDGET_DEFAULT_EXTENT = 16
 };
+/* Widget draw callbacks return 2 when their visibility gate skips rendering. */
+enum UiWidgetDrawResult { UI_WIDGET_DRAW_COMPLETE = 0, UI_WIDGET_DRAW_SKIPPED = 2 };
 #endif
