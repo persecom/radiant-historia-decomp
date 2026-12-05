@@ -119,11 +119,12 @@ void func_020e4bc8(void) {
 }
 
 void func_020e4c38(void) {
-    u8 *node = *(u8 **)((u8 *)data_02160a6c + 0x70);
-    while (node != NULL) {
-        *(u32 *)(node + 0x80) &= ~0x1000;
-        func_0202eac4(1, *(u16 *)(node + 0x8e));
-        node = *(u8 **)(node + 0x13c);
+    /* Clear target highlighting on every actor and its multipart companions. */
+    u8 *actor = *(u8 **)((u8 *)data_02160a6c + 0x70);
+    while (actor != NULL) {
+        *(u32 *)(actor + ACTOR_FLAGS_OFFSET) &= ~ACTOR_FLAG_1000;
+        func_0202eac4(1, *(u16 *)(actor + 0x8e));
+        actor = *(u8 **)(actor + BATTLE_ACTOR_NEXT_70);
     }
 }
 
