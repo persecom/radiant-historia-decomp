@@ -227,9 +227,10 @@ void func_02134544(u8 *handle) {
 }
 
 extern u8 data_0215bde8[24];
-s32 func_02134590(void *arg0) {
-    if (arg0 != NULL) {
-        return *(s8 *)((u8 *)arg0 + 1);
+/* Return the CRI file's read state, reporting a null handle through the error callback. */
+s32 func_02134590(void *handle) {
+    if (handle != NULL) {
+        return *(s8 *)((u8 *)handle + NITRO_CI_READ_STATE);
     }
     func_02133dd0(0, data_0215bde8);
     return 0;
