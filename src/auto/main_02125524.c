@@ -181,14 +181,15 @@ void func_021256b4(void) {
     }
 }
 
-void func_021256d4(u32 arg0, u32 arg1, u32 arg2) {
-    u32 args[5];
-    args[0] = arg0;
-    args[1] = 0;
-    args[2] = arg1;
-    args[3] = arg2;
-    args[4] = 1;
-    func_02125708(args);
+void func_021256d4(u32 allocatorAddress, u32 channelCount, u32 decoderOption) {
+    /* Create an ADX player using allocator callbacks and the default enabled mode. */
+    u32 createArgs[5];
+    createArgs[0] = allocatorAddress;
+    createArgs[1] = 0;
+    createArgs[2] = channelCount;
+    createArgs[3] = decoderOption;
+    createArgs[4] = 1;
+    func_02125708(createArgs);
 }
 
 extern char data_0215633c[];
