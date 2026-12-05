@@ -192,14 +192,15 @@ s32 func_0211adf4(u8 *modeMap) {
     return func_020027d4(GX_DISPLAY_MODE_GRAPHICS, mappedMode, bg0Source);
 }
 
-s32 func_0211ae38(u8 *arg0) {
-    u32 idx = *(volatile u32 *)0x04001000 & 7;
-    s32 val = arg0[idx];
+/* Remap the sub-engine background mode through the supplied mode table. */
+s32 func_0211ae38(u8 *modeMap) {
+    u32 currentMode = *(volatile u32 *)GXS_REG_DISPCNT & GX_BG_MODE_MASK;
+    s32 mappedMode = modeMap[currentMode];
 
-    if (val >= 8) {
-        val -= 8;
+    if (mappedMode >= GX_BG_MODE_TABLE_FLAG) {
+        mappedMode -= GX_BG_MODE_TABLE_FLAG;
     }
-    return func_0200283c(val);
+    return func_0200283c(mappedMode);
 }
 
 void func_02003ff8(void);
