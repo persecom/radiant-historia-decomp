@@ -24,6 +24,13 @@ enum FrameResetConstants {
     FRAME_RESET_L = 0x200, FRAME_RESET_R = 0x100,
     FRAME_RESET_PARAMETER = 0x02fffc20
 };
+/* VBlank uses IRQ bit zero and the interrupt master-enable register. */
+enum FrameInterruptConstants {
+    FRAME_IRQ_VBLANK = 1,
+    FRAME_REG_IME = 0x04000208,
+    FRAME_INTERRUPTS_ENABLED = 1
+};
+
 enum FrameDisplayRegisters {
     FRAME_REG_VCOUNT = 0x04000006,
     FRAME_REG_CAPTURE = 0x04000064,
