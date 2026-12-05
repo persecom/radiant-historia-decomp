@@ -92,11 +92,12 @@ s32 func_02002f3c(void *clipMatrix) {
     return 0;
 }
 
-s32 func_02002f6c(void *arg0) {
-    if (*(volatile u32 *)0x04000600 & 0x08000000) {
+/* Read the 3x3 vector matrix, returning -1 while the geometry engine is busy. */
+s32 func_02002f6c(void *vectorMatrix) {
+    if (*(volatile u32 *)GX_GEOMETRY_STATUS_REGISTER & GX_GEOMETRY_BUSY) {
         return -1;
     }
-    func_02008f08((void *)0x04000680, arg0);
+    func_02008f08((void *)GX_VECTOR_MATRIX_RESULT, vectorMatrix);
     return 0;
 }
 
