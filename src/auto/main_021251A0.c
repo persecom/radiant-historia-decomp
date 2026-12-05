@@ -83,9 +83,10 @@ void func_021251c4(void) {
 extern void func_02004138(void);
 extern void func_02004180(u32, u32, u32);
 extern void func_020041f0(void);
-void func_021251d0(u32 arg0, u32 arg1, u32 arg2) {
+/* Upload main OBJ extended palette bytes and restore the original VRAM bank mapping. */
+void func_021251d0(u32 sourceAddress, u32 paletteOffset, u32 byteCount) {
     func_02004138();
-    func_02004180(arg0, arg1, arg2);
+    func_02004180(sourceAddress, paletteOffset, byteCount);
     func_020041f0();
 }
 
