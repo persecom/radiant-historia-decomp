@@ -600,13 +600,14 @@ void *func_02132dbc(const char *deviceName) {
     return NULL;
 }
 
-void func_02132e0c(char *str) {
-    u32 len = func_02016da4(str);
-    u32 i;
-    for (i = 0; i < len + 1; i++) {
-        s8 c = str[i];
-        if (c >= 'a' && c <= 'z') {
-            str[i] = c - 0x20;
+/* Convert ASCII lowercase letters in a filesystem name to uppercase in place. */
+void func_02132e0c(char *name) {
+    u32 length = func_02016da4(name);
+    u32 byteIndex;
+    for (byteIndex = 0; byteIndex < length + 1; byteIndex++) {
+        s8 character = name[byteIndex];
+        if (character >= 'a' && character <= 'z') {
+            name[byteIndex] = character - ('a' - 'A');
         }
     }
 }
