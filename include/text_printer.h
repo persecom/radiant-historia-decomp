@@ -29,6 +29,8 @@ enum ScheduledTextPrinterLayout {
     TEXT_TASK_SIZE = 0x34,
     TEXT_TASK_DEFAULT_PRIORITY = 1000, TEXT_TASK_DEFAULT_LINE_HEIGHT = 14
 };
+/* Clearing a text widget releases the owned allocation stored beside its drawable. */
+enum { TEXT_WIDGET_OWNED_ALLOCATION = 0x34 };
 /* Child-list storage used by composite widgets. */
 enum CompositeWidgetLayout {
     COMPOSITE_WIDGET_CHILDREN = 0x54,
