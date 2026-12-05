@@ -579,9 +579,10 @@ void func_02107774(void) {
     }
 }
 
-void func_021077f0(u32 arg0, u32 arg1) {
-    func_02117f54(arg0, 0, 0x7f, arg1);
-    ((void (*)(u32, u32, u32))func_02118008)(arg0, 0, 0x1f);
+/* Reserve all 128 sprite entries and 32 affine matrices for this OAM manager's bank. */
+void func_021077f0(u32 manager, u32 bank) {
+    func_02117f54(manager, 0, 0x7f, bank);
+    ((void (*)(u32, u32, u32))func_02118008)(manager, 0, 0x1f);
 }
 
 void func_02107820(void) {
