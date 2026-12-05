@@ -1,6 +1,9 @@
 #ifndef DMA_SETUP_H
 #define DMA_SETUP_H
 
+/* Delay between synchronous power-off retries, in OS_SpinWait cycles. */
+enum { PM_POWER_OFF_RETRY_CYCLES = 0x51d23 };
+
 /* ARM9 DMA register layout and internal setup options. */
 enum DmaSetupConstant {
     DMA_IO_REGISTER_BASE = 0x04000000,
