@@ -525,19 +525,20 @@ void func_0212f178(u8 *reader) {
     }
 }
 
-void func_0212f384(s32 *arg0, s32 arg1, s32 *arg2, s32 *arg3) {
-    s32 ptr = *(volatile s32 *)arg0;
-    s32 len = *(volatile s32 *)(arg0 + 1);
-    s32 rem;
-    *(volatile s32 *)arg2 = ptr;
-    *(volatile s32 *)(arg2 + 1) = len;
-    arg3[1] = len;
-    if (arg2[1] > arg1) {
-        arg2[1] = arg1;
+/* Split a byte span into a prefix of at most maxBytes and its remaining suffix. */
+void func_0212f384(s32 *sourceSpan, s32 maxBytes, s32 *prefixSpan, s32 *suffixSpan) {
+    s32 address = *(volatile s32 *)sourceSpan;
+    s32 length = *(volatile s32 *)(sourceSpan + STREAM_SPAN_LENGTH);
+    s32 remainingBytes;
+    *(volatile s32 *)prefixSpan = address;
+    *(volatile s32 *)(prefixSpan + STREAM_SPAN_LENGTH) = length;
+    suffixSpan[STREAM_SPAN_LENGTH] = length;
+    if (prefixSpan[STREAM_SPAN_LENGTH] > maxBytes) {
+        prefixSpan[STREAM_SPAN_LENGTH] = maxBytes;
     }
-    rem = arg3[1] - arg2[1];
-    arg3[1] = rem;
-    arg3[0] = (rem == 0) ? 0 : (arg2[0] + arg2[1]);
+    remainingBytes = suffixSpan[STREAM_SPAN_LENGTH] - prefixSpan[STREAM_SPAN_LENGTH];
+    suffixSpan[STREAM_SPAN_LENGTH] = remainingBytes;
+    suffixSpan[STREAM_SPAN_ADDRESS] = (remainingBytes == 0) ? 0 : (prefixSpan[STREAM_SPAN_ADDRESS] + prefixSpan[STREAM_SPAN_LENGTH]);
 }
 
 BOOL func_0212f3cc(u8 *arg0, s32 arg1) {
