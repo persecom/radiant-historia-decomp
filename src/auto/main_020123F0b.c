@@ -62,9 +62,10 @@ done:
     return 0;
 }
 
-void func_02012590(s32 arg0, const char *arg1, ...) {
-    char *vlist = (char *)((u32)&arg1 & ~3) + 4;
-    func_02012634(arg0, arg1, vlist);
+void func_02012590(s32 stringAddress, const char *format, ...) {
+    /* Scan formatted values from a string using the stack-based variadic arguments. */
+    char *arguments = (char *)((u32)&format & ~3) + 4;
+    func_02012634(stringAddress, format, arguments);
 }
 
 s32 func_020125b8(s32 c) {
