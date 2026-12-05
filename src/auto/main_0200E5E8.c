@@ -430,14 +430,15 @@ s32 func_0200ed20(s32 power,s32 backlight,s32 forcePowerOn,s32 waitForBacklight)
     return 1;
 }
 
-void func_0200ef20(s32 arg0) {
-    if (arg0 != 1) {
-        arg0 = 0;
+void func_0200ef20(s32 power) {
+    /* Switch LCD power, stopping display output before powering the LCD off. */
+    if (power != LCD_POWER_ON) {
+        power = LCD_POWER_OFF;
         if (func_02002740() != 0) {
             func_02002750();
         }
     }
-    func_0200ed20(arg0, 0, 0, 1);
+    func_0200ed20(power, 0, 0, 1);
 }
 
 void func_0200f084(u32 arg0) {
