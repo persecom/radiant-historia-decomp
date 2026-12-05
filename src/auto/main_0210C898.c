@@ -638,10 +638,11 @@ void func_0210d568(s32 arg0) {
     func_02113b68(0, arg0, 0);
 }
 
+/* Stop and detach the secondary sound sequence, then clear its tracked ID. */
 void func_0210d5a0(void) {
     func_02113b58(data_02162744, 0);
     func_02113c18(data_02162744);
-    *(s32 *)(data_02162730 + 0xc) = -1;
+    *(s32 *)(data_02162730 + AUDIO_SECONDARY_SEQUENCE_ID) = AUDIO_SEQUENCE_NONE;
 }
 
 /* Replace the secondary sequence, restoring full player volume and its configured gain. */
