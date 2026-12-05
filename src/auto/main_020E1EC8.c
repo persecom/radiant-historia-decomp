@@ -213,13 +213,14 @@ void func_020e24bc(u32 panelAddress, u32 x, u32 y, u32 messageId, u32 alignment)
     *(u32 *)(textObject + BATTLE_TEXT_Z) = BATTLE_TEXT_DEPTH_FX;
 }
 
+/* Update each allocated battle text panel and upload its dirty texture rows. */
 void func_020e25c4(void) {
-    s32 i;
-    for (i = 0; i < 0xe; i++) {
-        void **arr = (void **)data_02160a74[0];
-        void *p = arr[i + 0x18];
-        if (p != NULL) {
-            func_020a5ce4(p);
+    s32 panelIndex;
+    for (panelIndex = 0; panelIndex < BATTLE_UI_TEXT_PANEL_SLOT_COUNT; panelIndex++) {
+        void **battleUi = (void **)data_02160a74[0];
+        void *panel = battleUi[panelIndex + BATTLE_TEXT_PANEL_TABLE_WORD];
+        if (panel != NULL) {
+            func_020a5ce4(panel);
         }
     }
 }
