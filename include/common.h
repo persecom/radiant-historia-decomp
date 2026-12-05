@@ -4470,6 +4470,15 @@ enum EquipmentItemIdRange {
 };
 enum MenuTouchWord { MENU_TOUCH_TARGET = 0, MENU_TOUCH_FRAMES = 1, MENU_TOUCH_RELEASED = 2, MENU_TOUCH_REPEAT = 3 };
 
+/* Word groups preserve the inventory record's original aggregate-copy layout. */
+typedef struct InventoryRecordWordGroup {
+    u32 words[4];
+} InventoryRecordWordGroup;
+typedef struct InventoryRecordCopy {
+    InventoryRecordWordGroup groups[6];
+    u32 finalWord;
+} InventoryRecordCopy;
+
 /* Inventory menu list records are 100 bytes; item data begins four bytes in. */
 enum InventoryListLayout {
     INVENTORY_LIST_COUNT = 0x50d4,
