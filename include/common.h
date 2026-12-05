@@ -1361,7 +1361,8 @@ enum ActiveSoundInstanceLayout {
     ACTIVE_SOUND_VOLUME_41 = 0x41, ACTIVE_SOUND_FADING_OUT = 2,
     ACTIVE_SOUND_TAG_MODE = 0x34, ACTIVE_SOUND_OWNER_TAG = 0x38,
     ACTIVE_SOUND_INSTANCE_TAG = 0x3a, ACTIVE_SOUND_TAG_PAIR = 2,
-    ACTIVE_SOUND_PRIORITY = 0x3d
+    ACTIVE_SOUND_PRIORITY = 0x3d,
+ACTIVE_SOUND_SLOT_COUNT = 16, ACTIVE_SOUND_SLOT_BYTES = 0x44
 };
 
 /* Field-camera distance control flags and configured distance increments. */
