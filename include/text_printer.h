@@ -48,4 +48,10 @@ enum MessageArchiveLayout {
     MESSAGE_ARCHIVE_ENTRY_WORDS = 2,
     MESSAGE_ARCHIVE_END_ID = 0
 };
+/* Six-word printer state: archive, renderer, coordinates and two-word encoded cursor. */
+enum TextPrinterStateWord {
+    TEXT_PRINTER_ARCHIVE_WORD = 0, TEXT_PRINTER_RENDERER_WORD = 1,
+    TEXT_PRINTER_X_WORD = 2, TEXT_PRINTER_Y_WORD = 3,
+    TEXT_PRINTER_TEXT_WORD = 4, TEXT_PRINTER_INSERT_CURSOR_WORD = 5
+};
 #endif
