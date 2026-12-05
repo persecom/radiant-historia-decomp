@@ -101,11 +101,12 @@ void func_02001134(const u32 *in, u32 *out)
     dst->z = 0;
 }
 
-void func_02001160(const Mtx43 *src, Mtx43 *dst, s32 x, s32 y, s32 z) {
-    func_02000cd8((void *)src, dst, x, y, z);
-    dst->v[9] = src->v[9];
-    dst->v[10] = src->v[10];
-    dst->v[11] = src->v[11];
+/* Scale the affine matrix's three basis rows while preserving its translation. */
+void func_02001160(const FxAffineMatrix43 *source, FxAffineMatrix43 *destination, s32 scaleX, s32 scaleY, s32 scaleZ) {
+    func_02000cd8((void *)source, destination, scaleX, scaleY, scaleZ);
+    destination->v[9] = source->v[9];
+    destination->v[10] = source->v[10];
+    destination->v[11] = source->v[11];
 }
 
 extern void func_02002028(s32);
