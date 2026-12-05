@@ -59,20 +59,21 @@ extern void func_02119d48(void *);
 extern void func_02119c80(void *);
 extern void func_02119d38(void *, void *);
 extern void func_02107860(void);
-void func_021078d0(void *arg0, void *arg1) {
-    u32 val = 0xc0000;
-    func_02119d48(arg1);
-    *(u32 *)((u8 *)arg1 + 0x0) = 0;
-    *(u32 *)((u8 *)arg1 + 0x4) = 0;
-    *(u32 *)((u8 *)arg1 + 0x8) = 0x100000;
-    *(u32 *)((u8 *)arg1 + 0xc) = val;
-    *(u32 *)((u8 *)arg1 + 0x28) = 0;
-    *(u32 *)((u8 *)arg1 + 0x2c) = 0;
-    *(void **)((u8 *)arg1 + 0x34) = func_02107860;
-    *(u32 *)((u8 *)arg1 + 0x14) = 0;
-    func_02119c80(arg0);
-    func_02119d38(arg0, arg1);
-    *(u32 *)((u8 *)arg0 + 0x80) = val - 0xc1000;
+/* Initialize a full-screen render surface with custom visibility testing and attach its renderer. */
+void func_021078d0(void *renderer, void *surface) {
+    u32 screenHeight = SCREEN_HEIGHT_FX;
+    func_02119d48(surface);
+    *(u32 *)((u8 *)surface + SCREEN_SURFACE_X) = 0;
+    *(u32 *)((u8 *)surface + SCREEN_SURFACE_Y) = 0;
+    *(u32 *)((u8 *)surface + SCREEN_SURFACE_WIDTH) = SCREEN_WIDTH_FX;
+    *(u32 *)((u8 *)surface + SCREEN_SURFACE_HEIGHT) = screenHeight;
+    *(u32 *)((u8 *)surface + SCREEN_SURFACE_OAM_CALLBACK) = 0;
+    *(u32 *)((u8 *)surface + SCREEN_SURFACE_AFFINE_CALLBACK) = 0;
+    *(void **)((u8 *)surface + SCREEN_SURFACE_VISIBILITY_CALLBACK) = func_02107860;
+    *(u32 *)((u8 *)surface + SCREEN_SURFACE_TARGET) = 0;
+    func_02119c80(renderer);
+    func_02119d38(renderer, surface);
+    *(u32 *)((u8 *)renderer + SCREEN_RENDERER_Z) = screenHeight - 0xc1000;
 }
 
 extern u8 data_021610c0[72];
