@@ -116,23 +116,24 @@ void func_021089e8(u32 channel, s32 track_id, u32 flags) {
     func_02125bd4(*player_handle, 0);
 }
 
-void func_02108b54(u32 arg0) {
-    u32 *ptr = NULL;
-    if (arg0 == 0) {
-        ptr = &data_021624f8->primary_player;
-    } else if (arg0 == 1) {
-        ptr = &data_021624f8->secondary_player;
+/* Stop an allocated ADX music channel unless its player has been released. */
+void func_02108b54(u32 channel) {
+    u32 *playerHandle = NULL;
+    if (channel == 0) {
+        playerHandle = &data_021624f8->primary_player;
+    } else if (channel == 1) {
+        playerHandle = &data_021624f8->secondary_player;
     }
-    if (arg0 >= 2) {
+    if (channel >= ADX_MUSIC_PLAYER_COUNT) {
         return;
     }
-    if (ptr == NULL) {
+    if (playerHandle == NULL) {
         return;
     }
-    if (data_021624f8->flags[arg0] & 8) {
+    if (data_021624f8->flags[channel] & ADX_MUSIC_PLAYER_RELEASED) {
         return;
     }
-    func_02125b78(*ptr);
+    func_02125b78(*playerHandle);
 }
 
 /* Set fade times and stop an allocated ADX music channel. */
