@@ -204,12 +204,13 @@ void func_020a5cd4(void *arg0) {
     *(s32 *)((u8 *)arg0 + 0x6c) = -0x5000;
 }
 
-void func_020a5ce4(void *arg0) {
-    if (*(void **)((u8 *)arg0 + 4) == NULL) {
+/* Clear the text display's renderer and upload its changed texture rows, if present. */
+void func_020a5ce4(void *display) {
+    if (*(void **)((u8 *)display + TEXT_DISPLAY_RENDERER) == NULL) {
         return;
     }
-    ((void (*)(void *))*(void **)((u8 *)*(void **)((u8 *)arg0 + 4) + 4))(*(void **)((u8 *)arg0 + 4));
-    func_020a899c(*(void **)((u8 *)arg0 + 4));
+    ((void (*)(void *))*(void **)((u8 *)*(void **)((u8 *)display + TEXT_DISPLAY_RENDERER) + FONT_SURFACE_CLEAR_CALLBACK))(*(void **)((u8 *)display + TEXT_DISPLAY_RENDERER));
+    func_020a899c(*(void **)((u8 *)display + TEXT_DISPLAY_RENDERER));
 }
 
 void func_020a5d0c(void *display) {
