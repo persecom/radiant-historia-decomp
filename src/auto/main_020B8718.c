@@ -265,9 +265,10 @@ s32 func_020b8d60(void) {
 }
 
 void func_020b8d94(void) {
-    u8 *root = data_021601ec;
-    if (root[0x44] == 0) {
-        *(u32 *)(root + 0x5c) = 0x55000;
+    /* Initialize the command panel's entrance offset when its mode is not ready, then advance the slide. */
+    u8 *menu = data_021601ec;
+    if (menu[ITEM_MENU_MODE_READY] == 0) {
+        *(u32 *)(menu + BATTLE_COMMAND_SLIDE_OFFSET) = BATTLE_COMMAND_SLIDE_INITIAL_OFFSET;
     }
     func_020b8dbc();
 }
