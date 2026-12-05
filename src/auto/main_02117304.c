@@ -258,14 +258,15 @@ void func_021176d8(u8 *bank) {
     func_02117664((void *)*(u32 *)(bank + CELL_BANK_EXTENSION));
 }
 
-s32 func_02117774(void *arg0, void **arg1) {
-    u8 *r4 = func_02117904(arg0, 0x43484152);
-    if (r4 != NULL) {
-        func_021177b0(r4 + 8);
-        *arg1 = r4 + 8;
+s32 func_02117774(void *resourceFile, void **characterData) {
+    /* Find the character graphics block and unpack its pixel-data pointer. */
+    u8 *block = func_02117904(resourceFile, NITRO_CHARACTER_BLOCK_SIGNATURE);
+    if (block != NULL) {
+        func_021177b0(block + NITRO_RESOURCE_BLOCK_HEADER_BYTES);
+        *characterData = block + NITRO_RESOURCE_BLOCK_HEADER_BYTES;
         return 1;
     }
-    *arg1 = NULL;
+    *characterData = NULL;
     return 0;
 }
 
