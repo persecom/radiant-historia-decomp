@@ -77,17 +77,18 @@ void *func_02109fac(void *arg0) {
     return p;
 }
 
+/* Load Data.idx and open two file handles for the Data.bin archive. */
 void func_0210a014(void) {
-    void *p = ((void *(*)(void *, u32))func_02109fac)(data_02155bb0, 0);
-    void *a;
-    *(u32 *)(data_02162578 + 4) = (u32)p;
-    *(u32 *)(data_02162578 + 0) = *(u32 *)p;
-    a = data_021625c8;
-    func_0200b888(a);
-    func_0200bc08(a, data_02155bc0);
-    a = data_02162580;
-    func_0200b888(a);
-    func_0200bc08(a, data_02155bd0);
+    void *indexData = ((void *(*)(void *, u32))func_02109fac)(data_02155bb0, 0);
+    void *archiveFile;
+    *(u32 *)(data_02162578 + 4) = (u32)indexData;
+    *(u32 *)(data_02162578 + 0) = *(u32 *)indexData;
+    archiveFile = data_021625c8;
+    func_0200b888(archiveFile);
+    func_0200bc08(archiveFile, data_02155bc0);
+    archiveFile = data_02162580;
+    func_0200b888(archiveFile);
+    func_0200bc08(archiveFile, data_02155bd0);
 }
 
 /* Hash a case-insensitive archive path, normalizing separators and ignoring its leading slash. */
