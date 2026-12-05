@@ -383,16 +383,17 @@ void func_02111ccc(u8 *list) {
     }
 }
 
-u16 func_02111d10(u8 *arg0) {
+/* Count the entries in the scrollable list. */
+u16 func_02111d10(u8 *list) {
     u16 count = 0;
-    u8 *node = *(u8 **)(arg0 + 0x38);
-    if (node == NULL) {
+    u8 *entry = *(u8 **)(list + UI_LIST_ENTRIES);
+    if (entry == NULL) {
         return 0;
     }
     do {
         count++;
-        node = *(u8 **)(node + 0x10);
-    } while (node != NULL);
+        entry = *(u8 **)(entry + UI_LIST_ENTRY_LINK_OFFSET + INTRUSIVE_LINK_NEXT);
+    } while (entry != NULL);
     return count;
 }
 
