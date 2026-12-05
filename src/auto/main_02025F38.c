@@ -294,18 +294,19 @@ void func_02026578(void *arg0) {
     }
 }
 
-void func_0202659c(u8 *arg0, s32 arg1) {
-    volatile s16 *p;
-    s16 v;
+/* Adjust the actor's vertical height tier and clamp it to the three formation levels. */
+void func_0202659c(u8 *verticalMotion, s32 tierDelta) {
+    volatile s16 *tierAddress;
+    s16 heightTier;
 
-    *(s16 *)(arg0 + 2) += arg1;
-    p = (volatile s16 *)(arg0 + 2);
-    v = *p;
-    if (v > 2) {
-        *(s16 *)(arg0 + 2) = 2;
+    *(s16 *)(verticalMotion + ACTOR_VERTICAL_HEIGHT_TIER) += tierDelta;
+    tierAddress = (volatile s16 *)(verticalMotion + ACTOR_VERTICAL_HEIGHT_TIER);
+    heightTier = *tierAddress;
+    if (heightTier > 2) {
+        *(s16 *)(verticalMotion + ACTOR_VERTICAL_HEIGHT_TIER) = 2;
     }
-    if (*(s16 *)(arg0 + 2) < 0) {
-        *(s16 *)(arg0 + 2) = 0;
+    if (*(s16 *)(verticalMotion + ACTOR_VERTICAL_HEIGHT_TIER) < 0) {
+        *(s16 *)(verticalMotion + ACTOR_VERTICAL_HEIGHT_TIER) = 0;
     }
 }
 
