@@ -214,14 +214,15 @@ void func_02117664(u8 *arg0) {
     func_0211794c(arg0 + 8);
 }
 
-s32 func_02117674(void *arg0, void **arg1) {
-    u8 *r4 = func_02117904(arg0, 0x4345424b);
-    if (r4 != NULL) {
-        func_021176d8(r4 + 8);
-        *arg1 = r4 + 8;
+/* Locate the cell-bank block and resolve its relative pointers in place. */
+s32 func_02117674(void *resourceFile, void **cellBankOut) {
+    u8 *block = func_02117904(resourceFile, NITRO_CELL_BANK_BLOCK_SIGNATURE);
+    if (block != NULL) {
+        func_021176d8(block + 8);
+        *cellBankOut = block + 8;
         return 1;
     }
-    *arg1 = NULL;
+    *cellBankOut = NULL;
     return 0;
 }
 
