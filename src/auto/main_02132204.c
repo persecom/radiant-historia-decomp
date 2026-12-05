@@ -404,12 +404,13 @@ void func_02132a24(s32 *chunk, s32 maxBytes, s32 *prefix, s32 *remainder) {
     remainder[PCM_CHUNK_ADDRESS] = (remainingBytes == 0) ? 0 : (prefix[PCM_CHUNK_ADDRESS] + prefix[PCM_CHUNK_BYTES]);
 }
 
-void func_02132a6c(u8 *arg0) {
-    s8 state = *(s8 *)(arg0 + 9);
-    if (state == 2) {
-        func_021327cc(arg0);
-    } else if (state == 1) {
-        func_0213278c(arg0);
+/* Advance the audio pump's header reader or active decoder. */
+void func_02132a6c(u8 *pump) {
+    s8 state = *(s8 *)(pump + AUDIO_PUMP_STATE);
+    if (state == AUDIO_PUMP_DECODING) {
+        func_021327cc(pump);
+    } else if (state == AUDIO_PUMP_READING_HEADER) {
+        func_0213278c(pump);
     }
 }
 
