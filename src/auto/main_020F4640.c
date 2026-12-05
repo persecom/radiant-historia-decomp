@@ -100,9 +100,10 @@ extern void func_020f4774(u32,u8);
 
 #pragma pop
 
+/* Reset the active camera target to the world origin. */
 void func_020f4640(void) {
-    u32 buf[3] = {0, 0, 0};
-    func_020f4668(buf);
+    u32 origin[3] = {0, 0, 0};
+    func_020f4668(origin);
 }
 
 /* Set the active camera target and reapply its configured distance, pitch and yaw. */
