@@ -270,11 +270,12 @@ void func_0213273c(void *arg0, u32 arg1) {
     *(u32 *)((u8 *)arg0 + 0x10) = arg1;
 }
 
-void func_02132744(u8 *arg0) {
-    func_02132598(arg0);
-    func_0212f0f0(*(u32 *)(arg0 + 4), *(u32 *)(arg0 + 0x10));
-    func_0212f97c(*(u32 *)(arg0 + 0), *(u32 *)(arg0 + 4));
-    *(u8 *)(arg0 + 9) = 1;
+/* Reset decode progress, reconnect the input reader and decoder, and begin header processing. */
+void func_02132744(u8 *pump) {
+    func_02132598(pump);
+    func_0212f0f0(*(u32 *)(pump + AUDIO_PUMP_SOURCE), *(u32 *)(pump + AUDIO_PUMP_INPUT_STREAM));
+    func_0212f97c(*(u32 *)(pump + AUDIO_PUMP_DECODER), *(u32 *)(pump + AUDIO_PUMP_SOURCE));
+    *(u8 *)(pump + AUDIO_PUMP_STATE) = AUDIO_PUMP_READING_HEADER;
 }
 
 void func_02132770(u8 *arg0) {
