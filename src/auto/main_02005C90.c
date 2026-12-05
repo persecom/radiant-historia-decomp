@@ -607,16 +607,17 @@ s32 func_020067d8(void) {
     return ret;
 }
 
+/* Re-enable one level of scheduler nesting and return the previous disable count. */
 s32 func_02006808(void) {
-    u32 irq = func_02008128();
-    u32 v = data_0215cde4[1];
-    s32 ret = 0;
-    if (v != 0) {
-        ret = v;
-        data_0215cde4[1] = v - 1;
+    u32 savedInterruptState = func_02008128();
+    u32 disableCount = data_0215cde4[THREAD_SCHEDULER_DISABLE_COUNT];
+    s32 previousDisableCount = 0;
+    if (disableCount != 0) {
+        previousDisableCount = disableCount;
+        data_0215cde4[THREAD_SCHEDULER_DISABLE_COUNT] = disableCount - 1;
     }
-    func_0200813c(irq);
-    return ret;
+    func_0200813c(savedInterruptState);
+    return previousDisableCount;
 }
 
 extern void func_02005ea8(s32, const char *, char *);
