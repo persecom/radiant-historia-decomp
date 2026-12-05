@@ -2,6 +2,8 @@
 #define SHA1_CONTEXT_H
 /* Word indices preserve the SDK's five state words, block buffer, and counters. */
 enum Sha1ContextConstants {
+    SHA1_ZEROED_WORD_6_OFFSET = 0x2c,
+    SHA1_ZEROED_WORD_14_OFFSET = 0x4c,
     SHA1_BUFFERED_BYTES_WORD = 21,
     SHA1_BLOCK_COUNT_LOW_WORD = 22,
     SHA1_BLOCK_COUNT_HIGH_WORD = 23,
