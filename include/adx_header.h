@@ -57,6 +57,12 @@ enum AdxHeaderConstants {
     ADX_ERROR_BAD_MAGIC = -4,
     ADX_ERROR_TRUNCATED = -1, ADX_ERROR_FORMAT = -2
 };
+/* ADXT service passes select all groups, group 5, or groups 6 and 7. */
+enum AdxtServiceMode {
+    ADXT_SERVICE_AUTO = -1, ADXT_SERVICE_NONE = 0,
+    ADXT_SERVICE_ALL = 1, ADXT_SERVICE_GROUP_5 = 2,
+    ADXT_SERVICE_GROUPS_6_7 = 3
+};
 /* ADXT lifecycle state uses word indices to preserve the original storage layout. */
 enum AdxtLibraryConstants {
     ADXT_FILESYSTEM_SERVER_ID = 1,
