@@ -337,20 +337,21 @@ char *func_02016ed8(char *dst, const char *src) {
     return dst;
 }
 
-char *func_02016f08(char *dst, const char *src, u32 n) {
-    const u8 *p = (const u8 *)src;
-    u8 *q = (u8 *)dst;
-    while (*q++) {}
-    q--;
-    while (n) {
-        if (!(*q++ = *p++)) {
-            q--;
+/* Append at most byteCount source bytes and terminate the destination string. */
+char *func_02016f08(char *destination, const char *source, u32 byteCount) {
+    const u8 *input = (const u8 *)source;
+    u8 *output = (u8 *)destination;
+    while (*output++) {}
+    output--;
+    while (byteCount) {
+        if (!(*output++ = *input++)) {
+            output--;
             break;
         }
-        n--;
+        byteCount--;
     }
-    *q = 0;
-    return dst;
+    *output = 0;
+    return destination;
 }
 
 s32 func_02016f58(const char *str1, const char *str2, u32 n) {
