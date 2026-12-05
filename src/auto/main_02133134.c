@@ -309,13 +309,14 @@ s32 func_0213359c(void *arg0) {
     return cb(NULL, 0x64, 0, 0);
 }
 
-void func_021335d4(void *arg0, void *arg1) {
-    if (arg0 == NULL) {
-        arg0 = func_02132f14();
+void func_021335d4(void *deviceName, void *path) {
+    /* Prefix the path with its device name when the device requests qualification. */
+    if (deviceName == NULL) {
+        deviceName = func_02132f14();
     }
-    if (func_0213359c(arg0) == 1) {
-        func_02132bf8(data_02174a38, 0x129, arg1);
-        func_02132c40(arg1, 0x129, data_0215b98c, arg0, data_02174a38);
+    if (func_0213359c(deviceName) == 1) {
+        func_02132bf8(data_02174a38, CVFS_PATH_COPY_LIMIT, path);
+        func_02132c40(path, CVFS_PATH_COPY_LIMIT, data_0215b98c, deviceName, data_02174a38);
     }
 }
 
