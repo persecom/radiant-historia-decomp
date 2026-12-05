@@ -224,18 +224,19 @@ void func_020676c4(u8 effectId, u16 actorId) {
     }
 }
 
-void func_02067708(u32 arg0) {
-    u8 *p = data_021600e8;
-    u8 *node;
-    if (p == NULL) {
+/* Detach every active effect that references the specified attachment. */
+void func_02067708(u32 attachment) {
+    u8 *particles = data_021600e8;
+    u8 *effect;
+    if (particles == NULL) {
         return;
     }
-    node = *(u8 **)(p + 0x48);
-    while (node != NULL) {
-        if (*(u32 *)(node + 0x4c) == arg0) {
-            *(u32 *)(node + 0x4c) = 0;
+    effect = *(u8 **)(particles + BILLBOARD_ACTIVE_EFFECTS);
+    while (effect != NULL) {
+        if (*(u32 *)(effect + FX_EFFECT_ATTACHMENT) == attachment) {
+            *(u32 *)(effect + FX_EFFECT_ATTACHMENT) = 0;
         }
-        node = *(u8 **)(node + 0x64);
+        effect = *(u8 **)(effect + BILLBOARD_EFFECT_NEXT);
     }
 }
 
