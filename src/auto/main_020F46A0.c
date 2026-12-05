@@ -357,14 +357,15 @@ void func_020f4f38(void *sprite, void *resource) {
  }
 }
 
-s32 func_020f5068(u8 *arg0, void *arg1, u32 arg2) {
-    *(void **)arg0 = arg1;
-    *(u32 *)(arg0 + 4) = arg2;
-    if (*(void **)(arg0 + 0x34) == NULL) {
-        func_021167f0((void *)data_02160c3c[3], arg0);
-        *(u32 *)(arg0 + 0x34) = data_02160c3c[3];
+/* Bind OAM and affine data, register the sprite, and copy its priority into OAM. */
+s32 func_020f5068(u8 *sprite, void *oamData, u32 affineEntry) {
+    *(void **)sprite = oamData;
+    *(u32 *)(sprite + SPRITE_AFFINE) = affineEntry;
+    if (*(void **)(sprite + SPRITE_OWNER_LIST) == NULL) {
+        func_021167f0((void *)data_02160c3c[SPRITE_MANAGER_ACTIVE_LIST_WORD], sprite);
+        *(u32 *)(sprite + SPRITE_OWNER_LIST) = data_02160c3c[SPRITE_MANAGER_ACTIVE_LIST_WORD];
     }
-    *(u16 *)(*(u8 **)arg0 + 4) = (*(u16 *)(*(u8 **)arg0 + 4) & ~0xc00) | (arg0[0x10] << 10);
+    *(u16 *)(*(u8 **)sprite + SPRITE_OAM_ATTRIBUTE_2) = (*(u16 *)(*(u8 **)sprite + SPRITE_OAM_ATTRIBUTE_2) & ~SPRITE_OAM_PRIORITY_MASK) | (sprite[SPRITE_PRIORITY] << SPRITE_OAM_PRIORITY_SHIFT);
     return 1;
 }
 
