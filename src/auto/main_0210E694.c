@@ -85,10 +85,11 @@ extern void func_0210f38c(void);
 extern void *func_0210ec9c(const char *, s32, s32);
 extern void *func_0210edac(u32, u8);
 void func_0210e694(void) {
-    u8 buf[8];
+    /* Apply firmware touch calibration and start four samples per frame in an eight-entry ring. */
+    u8 calibration[8];
     func_0200dadc();
-    if (func_0200db50(buf)) {
-        func_0200dbe4(buf);
+    if (func_0200db50(calibration)) {
+        func_0200dbe4(calibration);
     }
     func_0200dcd4(0x64, 4, data_02162910, 8);
     func_0200e254(2);
