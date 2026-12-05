@@ -233,19 +233,20 @@ void func_0211424c(u8 *arg0) {
     func_021142f0(arg0);
 }
 
-void *func_02114284(s32 arg0) {
-    void *obj = func_02116958(data_0216bfcc, NULL);
-    if (obj == NULL) {
-        obj = func_02116958(data_0216bfd8, NULL);
-        if (arg0 < *(u8 *)((u8 *)obj + 0x3d)) {
+/* Acquire a free player, or reclaim the lowest-priority player when priority permits. */
+void *func_02114284(s32 priority) {
+    void *player = func_02116958(data_0216bfcc, NULL);
+    if (player == NULL) {
+        player = func_02116958(data_0216bfd8, NULL);
+        if (priority < *(u8 *)((u8 *)player + 0x3d)) {
             return NULL;
         }
-        func_0211424c(obj);
+        func_0211424c(player);
     }
-    linked_list_remove(data_0216bfcc, obj);
-    *(u8 *)((u8 *)obj + 0x3d) = (u8)arg0;
-    func_021141f8(obj);
-    return obj;
+    linked_list_remove(data_0216bfcc, player);
+    *(u8 *)((u8 *)player + 0x3d) = (u8)priority;
+    func_021141f8(player);
+    return player;
 }
 
 /* Detach a sound instance, return its resource, and recycle it into the free pool. */
