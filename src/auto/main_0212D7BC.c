@@ -328,9 +328,10 @@ void func_0212dd68(void *readerPtr) {
     }
 }
 
-void func_0212ddb8(void *arg0, u32 arg1, u32 arg2) {
+/* Set the sector-boundary callback and its context between API hooks. */
+void func_0212ddb8(void *reader, u32 callback, u32 callbackContext) {
     func_0212e5a0();
-    func_0212dde4(arg0, arg1, arg2);
+    func_0212dde4(reader, callback, callbackContext);
     func_0212e5ac();
 }
 
