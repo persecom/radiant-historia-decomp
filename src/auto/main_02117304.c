@@ -428,16 +428,17 @@ void func_02117a8c(u32 *controller) {
     if (currentFrame < firstFrame) controller[0] = firstFrame;
 }
 
-BOOL func_02117b9c(arg0, arg1)
-void *arg0;
-u32 arg1;
+/* Select a sequence frame and update the displayed frame when its duration is nonzero. */
+BOOL func_02117b9c(controller, frameIndex)
+void *controller;
+u32 frameIndex;
 {
-    u32 *t = *(u32 **)((u8 *)arg0 + 0x1c);
-    if (arg1 < *(u16 *)t) {
-        u8 *p = *(u8 **)(t + 3) + arg1 * 8;
-        *(u8 **)arg0 = p;
-        if (*(u16 *)(p + 4) != 0) {
-            *(u8 **)((u8 *)arg0 + 4) = p;
+    u32 *sequence = *(u32 **)((u8 *)controller + CELL_ANIM_SEQUENCE);
+    if (frameIndex < *(u16 *)sequence) {
+        u8 *frame = *(u8 **)(sequence + CELL_SEQUENCE_FRAMES / 4) + frameIndex * CELL_SEQUENCE_FRAME_BYTES;
+        *(u8 **)controller = frame;
+        if (*(u16 *)(frame + CELL_FRAME_DURATION) != 0) {
+            *(u8 **)((u8 *)controller + 4) = frame;
         }
         return TRUE;
     }
