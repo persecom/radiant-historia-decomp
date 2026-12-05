@@ -5,11 +5,7 @@
 extern u8 *data_021600b0;
 extern void func_0208c420(s32, s32);
 
-typedef struct {
-    u16 x;
-    u16 y;
-    u16 z;
-} UnkVec3_0208b144;
+typedef MenuGridDrawPosition UnkVec3_0208b144;
 
 extern void func_0208b398(UnkVec3_0208b144, s16);
 void func_0208b198(void);
