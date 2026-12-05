@@ -61,20 +61,21 @@ typedef struct Unk_0210a39c {
 } Unk_0210a39c;
 extern s32 func_0210a39c(u32 *, s32, u32 *);
 
-void *func_02109fac(void *arg0) {
-    register u8 *buf asm("r5");
-    register void *src asm("r4") = arg0;
-    u8 stack[0x48];
-    u32 size;
-    void *p;
-    buf = stack;
-    func_0200b888(buf);
-    func_0200bc08(buf, src);
-    size = func_0200bc18(buf);
-    p = func_0210c594(size, data_02155c3c);
-    func_0200bb3c(buf, p, size);
-    func_0200baa4(buf);
-    return p;
+/* Read an entire file into a newly allocated buffer and close its handle. */
+void *func_02109fac(void *path) {
+    register u8 *file asm("r5");
+    register void *filePath asm("r4") = path;
+    u8 fileStorage[0x48];
+    u32 fileSize;
+    void *contents;
+    file = fileStorage;
+    func_0200b888(file);
+    func_0200bc08(file, filePath);
+    fileSize = func_0200bc18(file);
+    contents = func_0210c594(fileSize, data_02155c3c);
+    func_0200bb3c(file, contents, fileSize);
+    func_0200baa4(file);
+    return contents;
 }
 
 /* Load Data.idx and open two file handles for the Data.bin archive. */
