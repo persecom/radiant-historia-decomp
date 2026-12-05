@@ -3,6 +3,7 @@
 /* The manager owns two scheduled callbacks and its intrusive marker list. */
 enum BattleMarkerManagerConstants {
     BATTLE_MARKER_MANAGER_BYTES = 0x38,
+BATTLE_MARKER_MANAGER_LIST = 0x2c,
     BATTLE_MARKER_UPDATE_PRIORITY = 0x3ea
 };
 /* Marker positions use 20.12 fixed point; callers of creation pass whole units. */
