@@ -526,13 +526,14 @@ void func_020d3c98(s32 arg0) {
     }
 }
 
-void *func_020d3cb0(s32 arg0) {
-    Node12c_020d3160 *node = data_02160244->unk_12c;
-    while (node != NULL) {
-        if (node->unk_0 == arg0) {
-            return node;
+void *func_020d3cb0(s32 effectKind) {
+    /* Find the first active battle trick effect with the requested kind. */
+    BattleTrickEffectEntry *effectEntry = data_02160244->unk_12c;
+    while (effectEntry != NULL) {
+        if (effectEntry->unk_0 == effectKind) {
+            return effectEntry;
         }
-        node = node->next;
+        effectEntry = effectEntry->next;
     }
     return NULL;
 }
