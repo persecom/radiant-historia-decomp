@@ -335,6 +335,8 @@ enum InfoListRendererLayout {
 #define BIT_COUNT_NIBBLES_U64 0x0f0f0f0f0f0f0f0full
 
 enum ItemRewardListLayout {
+    ITEM_REWARD_LIST_SIZE = 0x10,
+    ITEM_REWARD_LINK_OFFSET = 0,
     ITEM_REWARD_NODE_SIZE = 0x10,
     ITEM_REWARD_ID = 8,
     ITEM_REWARD_COUNT = 0xa,
