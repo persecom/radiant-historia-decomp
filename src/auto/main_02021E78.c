@@ -122,10 +122,11 @@ void *func_0202214c(void) {
     return *(void **)((u8 *)data_02160078 + 0x28);
 }
 
-void func_02022160(u32 arg0) {
-    *(u32 *)((u8 *)data_02160078 + 0x28) = arg0;
-    if (*(u32 *)((u8 *)data_02160078 + 0x28) > 0x98967f) {
-        *(u32 *)((u8 *)data_02160078 + 0x28) = 0x98967f;
+void func_02022160(u32 money) {
+    /* Set the saved money balance, clamping it to the game's currency cap. */
+    *(u32 *)((u8 *)data_02160078 + SAVED_MONEY_OFFSET) = money;
+    if (*(u32 *)((u8 *)data_02160078 + SAVED_MONEY_OFFSET) > SAVED_MONEY_MAX) {
+        *(u32 *)((u8 *)data_02160078 + SAVED_MONEY_OFFSET) = SAVED_MONEY_MAX;
     }
 }
 
