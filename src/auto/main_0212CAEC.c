@@ -458,7 +458,8 @@ s32 func_0212d714(void) {
 
 extern void *memset(void *, int, unsigned long);
 #pragma intrinsic on
+/* Release one buffered-reader initialization reference and clear the pool after the last user. */
 void func_0212d76c(void) {
- if (--data_021740d8[5] != 0) return;
- __clear(data_021740f0, 1000);
+    if (--data_021740d8[BUFFERED_READ_INIT_REFERENCES_WORD] != 0) return;
+    __clear(data_021740f0, BUFFERED_READ_POOL_BYTES);
 }
