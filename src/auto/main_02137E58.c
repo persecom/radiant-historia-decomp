@@ -115,19 +115,20 @@ void func_02137f34(void) {
     }
 }
 
-void func_02137f80(s32 *arg0, s32 arg1, s32 *arg2, s32 *arg3) {
-    s32 ptr = *(volatile s32 *)arg0;
-    s32 len = *(volatile s32 *)(arg0 + 1);
-    s32 rem;
-    *(volatile s32 *)arg2 = ptr;
-    *(volatile s32 *)(arg2 + 1) = len;
-    arg3[1] = len;
-    if (arg2[1] > arg1) {
-        arg2[1] = arg1;
+void func_02137f80(s32 *chunk, s32 maxBytes, s32 *prefix, s32 *remainder) {
+    /* Split a stream chunk into a bounded prefix and the remaining bytes. */
+    s32 address = *(volatile s32 *)chunk;
+    s32 length = *(volatile s32 *)(chunk + 1);
+    s32 remainingBytes;
+    *(volatile s32 *)prefix = address;
+    *(volatile s32 *)(prefix + 1) = length;
+    remainder[SVM_CHUNK_BYTES] = length;
+    if (prefix[SVM_CHUNK_BYTES] > maxBytes) {
+        prefix[SVM_CHUNK_BYTES] = maxBytes;
     }
-    rem = arg3[1] - arg2[1];
-    arg3[1] = rem;
-    arg3[0] = (rem == 0) ? 0 : (arg2[0] + arg2[1]);
+    remainingBytes = remainder[SVM_CHUNK_BYTES] - prefix[SVM_CHUNK_BYTES];
+    remainder[SVM_CHUNK_BYTES] = remainingBytes;
+    remainder[SVM_CHUNK_ADDRESS] = (remainingBytes == 0) ? 0 : (prefix[SVM_CHUNK_ADDRESS] + prefix[SVM_CHUNK_BYTES]);
 }
 
 void func_02137fc8(s32 arg0) {
