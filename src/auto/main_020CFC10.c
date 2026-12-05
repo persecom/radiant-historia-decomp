@@ -423,13 +423,14 @@ void func_020d08d0(void) {
     for (actor = *(u8 **)(data_02160a6c + BATTLE_SCENE_ACTORS_B8); actor; actor = *(u8 **)(actor + BATTLE_ACTOR_NEXT_B8)) func_020d09d8(actor);
 }
 
-void func_020d09d8(u8 *arg0) {
-    u8 *r4 = *(u8 **)(arg0 + 0x128);
-    *(s32 *)(r4 + 0x54) = func_0202bd60(*(u8 *)(arg0 + 0x1a0), *(u8 *)(*(u8 **)(arg0 + 0x118) + 0x54));
-    func_0202bfa8(arg0, *(u8 *)(arg0 + 0x1a0));
+void func_020d09d8(u8 *actor) {
+    /* Create the actor's grid footprint, place it, apply entry traps, and select idle animation. */
+    u8 *action = *(u8 **)(actor + BATTLE_ACTOR_ACTION_CONTEXT);
+    *(s32 *)(action + BATTLE_FOOTPRINT_STATE) = func_0202bd60(*(u8 *)(actor + 0x1a0), *(u8 *)(*(u8 **)(actor + BATTLE_ACTOR_UNIT) + 0x54));
+    func_0202bfa8(actor, *(u8 *)(actor + 0x1a0));
     if (*(u8 *)(data_02160a74 + 0x1e3) != 1) {
-        func_02030b7c(arg0, 1, 0x1ff);
+        func_02030b7c(actor, 1, 0x1ff);
     }
-    actor_set_anim_state(arg0, 0, 0);
+    actor_set_anim_state(actor, 0, 0);
 }
 
