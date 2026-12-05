@@ -379,12 +379,13 @@ void func_021375e0(void *ring)
 }
 
 extern s32 func_02137680(void *, void *);
-s32 func_02137654(void *arg0, void *arg1) {
-    s32 ret;
+/* Query queued or free ring-buffer bytes between the synchronization hooks. */
+s32 func_02137654(void *streamBuffer, void *queryMode) {
+    s32 byteCount;
     func_021369a8();
-    ret = func_02137680(arg0, arg1);
+    byteCount = func_02137680(streamBuffer, queryMode);
     func_021369b4();
-    return ret;
+    return byteCount;
 }
 
 /* Return the selected stream-buffer count, reporting invalid handles or unsupported modes. */
