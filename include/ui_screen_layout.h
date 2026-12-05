@@ -77,6 +77,10 @@ enum UiPanelResizeLayout {
 typedef struct UiTabSourceRect {
     u16 x, y, width, height;
 } UiTabSourceRect;
+/* Packed source rectangles for all five tab categories. */
+typedef struct UiTabSourceRectTable {
+    u16 v[20];
+} UiTabSourceRectTable;
 enum UiTabStyleStorage {
     UI_TAB_STYLE_BASE = 0x30,
     UI_TAB_SOURCE_RECTS = 0x1e,
