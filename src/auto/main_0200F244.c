@@ -501,10 +501,11 @@ s32 func_0200fbc0(void) {
 }
 
 void func_0200fbe8(void) {
+    /* Clear and flush the shared card command buffer, then install its PXI handler. */
     *(void **)data_0215f120 = data_0215f0c0;
-    func_02008e68(0, data_0215f0c0, 0x60);
-    func_02006dc4(data_0215f0c0, 0x60);
-    func_0200a674(0xb, (void *)func_0200fedc);
+    func_02008e68(0, data_0215f0c0, CARD_IPC_COMMAND_BYTES);
+    func_02006dc4(data_0215f0c0, CARD_IPC_COMMAND_BYTES);
+    func_0200a674(CARD_IPC_FIFO_TAG, (void *)func_0200fedc);
 }
 
 #pragma opt_common_subs off
