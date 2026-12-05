@@ -23,7 +23,8 @@ enum ThreadSchedulerConstants {
     THREAD_SCHEDULER_ALL_LIST_HEAD = 9,
     THREAD_STATE_READY = 1,
     THREAD_STATE_TERMINATED = 2,
-    ARM_PROCESSOR_MODE_IRQ = 0x12
+    ARM_PROCESSOR_MODE_IRQ = 0x12,
+    ARM_CONTEXT_IRQ_DISABLED = 0x80
 };
 /* Thread sleep uses a stack alarm and converts milliseconds to hardware ticks. */
 enum ThreadSleepConstant {
