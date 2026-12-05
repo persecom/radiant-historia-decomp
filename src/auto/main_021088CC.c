@@ -256,14 +256,15 @@ void func_02108da0(u32 playerIndex, u32 trackId) {
     func_021089e8(playerIndex, (s8)trackId, 3);
 }
 
-void func_02108e54(u32 arg0) {
-    if (arg0 >= 2) {
+/* Pump ADX streaming until this music player stops, requesting a stop in status 2. */
+void func_02108e54(u32 playerIndex) {
+    if (playerIndex >= ADX_MUSIC_PLAYER_COUNT) {
         return;
     }
     while (1) {
-        if (func_021090f4(arg0, 0) == 2) {
-            func_02108b54(arg0);
-        } else if (func_021090f4(arg0, 0) == 0) {
+        if (func_021090f4(playerIndex, 0) == 2) {
+            func_02108b54(playerIndex);
+        } else if (func_021090f4(playerIndex, 0) == 0) {
             return;
         }
         func_02108ffc();
