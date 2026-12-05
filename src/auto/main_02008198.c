@@ -98,7 +98,14 @@ u32 func_020081f0(void) {
     return 0x2fffc40;
 }
 
-void func_020081fc(void) { if (data_0215d158 != 0) return; data_0215d158=1; func_0200a56c(); while (func_0200a6c0(12,1)==0) {} func_0200a674(12,func_02005a84); }
+void func_020081fc(void) {
+    /* Initialize the reset service once and install its FIFO callback after ARM7 is ready. */
+    if (data_0215d158 != 0) return;
+    data_0215d158 = 1;
+    func_0200a56c();
+    while (func_0200a6c0(PXI_FIFO_TAG_OS, PXI_ARM7_PROCESSOR) == 0) {}
+    func_0200a674(PXI_FIFO_TAG_OS, func_02005a84);
+}
 
 void func_02008250(u32 resetParameter) {
     /* Lock the card, stop DMA, and hand the reset parameter to the reboot routine. */
