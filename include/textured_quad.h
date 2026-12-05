@@ -57,4 +57,12 @@ enum UiSquareSpriteLayout {
     UI_SQUARE_SPRITE_SIZE = 68, UI_SQUARE_SPRITE_CULL_MARGIN = 100,
     UI_SQUARE_SPRITE_CULL_RIGHT = 356, UI_SQUARE_SPRITE_CULL_BOTTOM = 292
 };
+/* Three halfword coordinates passed by value when drawing the scrolling menu grid. */
+typedef struct MenuGridDrawPosition {
+    u16 x, y, z;
+} MenuGridDrawPosition;
+enum {
+    MENU_GRID_DRAW_SELECTION = 0x1ea,
+    MENU_GRID_DRAW_STATE_5 = 5, MENU_GRID_DRAW_STATE_6 = 6
+};
 #endif
