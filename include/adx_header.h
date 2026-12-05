@@ -1,6 +1,9 @@
 #ifndef ADX_HEADER_H
 #define ADX_HEADER_H
 
+/* Shared decoder state stores its initialization reference count in the first word. */
+enum { AUDIO_DECODER_REFERENCE_COUNT = 0 };
+
 /* RNA playback pool entries have a signed allocation flag and a 0xac-byte stride. */
 typedef struct RnaPlaybackSlot {
     s8 inUse;
