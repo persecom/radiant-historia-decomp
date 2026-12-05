@@ -68,31 +68,25 @@ void* func_021170e4(void* cursorBlock, u32 size, s32 alignment)
     return (void*)aligned;
 }
 
-void* func_02117140(void* heap, u32 size, s32 alignment)
+/* Allocate an aligned block from the frame heap tail, optionally clearing its padding. */
+void* func_02117140(void* cursorBlock, u32 size, s32 alignment)
 {
-    u8* frame = (u8*)heap;
-    u32 tail = *(u32*)(frame + 0x4);
+    u8* cursors = (u8*)cursorBlock;
+    u32 tail = *(u32*)(cursors + FRAME_HEAP_CURSOR_TAIL);
     u32 aligned;
     u32 flags;
     u32 clearSize;
-
     alignment -= 1;
-
     aligned = ~alignment & (tail - size);
-
-    if (aligned < *(u32*)(frame + 0x0)) {
+    if (aligned < *(u32*)(cursors + FRAME_HEAP_CURSOR_HEAD)) {
         return NULL;
     }
-
-    flags = *(u32*)(frame - 0x4);
+    flags = *(u32*)(cursors + FRAME_HEAP_CURSOR_FLAGS);
     clearSize = tail - aligned;
-
-    if ((u8)flags & 1) {
+    if ((u8)flags & FRAME_HEAP_CLEAR_ALLOCATIONS) {
         func_02008e24(0, (void*)aligned, clearSize);
     }
-
-    *(u32*)(frame + 0x4) = aligned;
-
+    *(u32*)(cursors + FRAME_HEAP_CURSOR_TAIL) = aligned;
     return (void*)aligned;
 }
 
