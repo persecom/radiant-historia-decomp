@@ -2,6 +2,10 @@
 #define ACTOR_ROW_UI_H
 /* Sprite group keys for actor rows cycle through 500..600. */
 /* The battle HUD owns ten text assets and their corresponding drawing surfaces. */
+/* Text slots can load skill names or item names. */
+enum BattleHudTextKind {
+    BATTLE_HUD_TEXT_SKILL_NAMES = 0, BATTLE_HUD_TEXT_ITEM_NAMES = 1
+};
 enum BattleHudTextCleanup {
     BATTLE_HUD_TEXT_SLOT_COUNT = 10, BATTLE_HUD_SURFACE_DESTROY = 0xc
 };
