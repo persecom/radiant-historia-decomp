@@ -24,6 +24,10 @@ enum HalfwordStreamScanConstants {
 /* Save header validation reads four words and requires the 'cm' signature. */
 enum { SAVE_HEADER_MAGIC = 0x6d63, SAVE_HEADER_BYTES = 0x10 };
 
+/* Save payload checksums rotate byte-dependent sums and never return zero. */
+#define SAVE_CHECKSUM_SEED 0x23456789U
+#define SAVE_CHECKSUM_NONZERO_FALLBACK 0xaaaaaaaaU
+
 /* A zero byte-sum key uses this nonzero XOR mask. */
 enum { BUFFER_XOR_FALLBACK_MASK = 0xaa };
 
