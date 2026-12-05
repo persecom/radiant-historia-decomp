@@ -303,12 +303,13 @@ s32 func_0211398c(u32 channelMask) {
     return 1;
 }
 
-void func_021139d0(u32 arg0) {
-    if (arg0 == 0) {
+/* Unlock the requested sound channels and clear their local reservation bits. */
+void func_021139d0(u32 channelMask) {
+    if (channelMask == 0) {
         return;
     }
-    func_0200966c(arg0, 0);
-    data_0216bfc0[2] &= ~arg0;
+    func_0200966c(channelMask, 0);
+    data_0216bfc0[2] &= ~channelMask;
 }
 
 void func_02113a00(u32 arg0) {
