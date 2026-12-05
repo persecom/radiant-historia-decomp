@@ -97,13 +97,14 @@ void func_020a2a08(void) {
     }
 }
 
+/* Unlink and free every time-move event entry. */
 void func_020a2a50(void) {
- u8 *base=(u8*)data_021600b0[0];
- void *node;
- while ((node=*(void**)(base+0x140)) != NULL) {
- linked_list_remove(base+0x140,node);
- if(node != NULL) func_0210c5dc(node);
- }
+    u8 *timeMoveState = (u8 *)data_021600b0[0];
+    void *event;
+    while ((event = *(void **)(timeMoveState + TIME_MOVE_EVENT_LIST)) != NULL) {
+        linked_list_remove(timeMoveState + TIME_MOVE_EVENT_LIST, event);
+        if (event != NULL) func_0210c5dc(event);
+    }
 }
 
 void func_020a2a98(void) {
