@@ -11,7 +11,11 @@ enum { DISPLAY_PIECE_COUNT = 10, DISPLAY_PIECE_TEMPLATE_WORDS = 11,
        DISPLAY_STATE_BYTES = 0x58, DISPLAY_SLIDE_OFFSET = 0x3c };
 /* The companion screen transition starts idle and owns a 20-byte state block. */
 enum DisplayTransitionConstant {
-    DISPLAY_TRANSITION_STATE_BYTES = 0x14, DISPLAY_TRANSITION_IDLE = 8
+    DISPLAY_TRANSITION_STATE_BYTES = 0x14, DISPLAY_TRANSITION_IDLE = 8,
+    DISPLAY_TRANSITION_START = 0,
+    /* Runtime flag asserted when a transition is requested. */
+    DISPLAY_TRANSITION_REQUESTED = 0x20,
+    DISPLAY_TRANSITION_KEEP_MAIN_FADE = 0x10
 };
 /* Linked draw records share texture selection and quad geometry. */
 enum DisplayDrawRecordOffset {
