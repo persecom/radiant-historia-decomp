@@ -167,9 +167,10 @@ void func_0210d9ac(void *taskList, u8 *task) {
     linked_list_remove(taskList, task);
 }
 
-void func_0210d9e4(u8 *arg0) {
-    u8 *list = (*(s32 *)(data_0216280c + 0x44) == 0) ? data_021628e0 : data_021628b0;
-    func_0210d92c(list, arg0);
+/* Insert an update task into the selected frame queue in absolute-priority order. */
+void func_0210d9e4(u8 *task) {
+    u8 *taskQueue = (*(s32 *)(data_0216280c + FRAME_TASK_QUEUE_SELECTOR) == 0) ? data_021628e0 : data_021628b0;
+    func_0210d92c(taskQueue, task);
 }
 
 void func_0210da14(u8 *arg0) {
