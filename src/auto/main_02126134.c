@@ -148,12 +148,13 @@ BOOL func_0212646c(void *arg0) {
     return *(s32 *)((u8 *)arg0 + 0x74) > 0;
 }
 
-s32 func_02126480(void *arg0) {
-    if (arg0 == NULL) {
+s32 func_02126480(void *player) {
+    /* Service a non-null ACSV player between the library's update hooks. */
+    if (player == NULL) {
         return 0;
     }
     func_02126c18();
-    func_02126330(arg0);
+    func_02126330(player);
     func_02126c1c();
     return 0;
 }
