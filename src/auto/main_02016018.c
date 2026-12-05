@@ -226,18 +226,16 @@ s32 func_02016c84(void *context, s32 character, s32 action) {
     }
 }
 
-s32 func_02016cfc(s32 s_arg, const char *fmt, char *arg) {
-    const u8 *s = (const u8 *)s_arg;
-    struct {
-        const u8 *str;
-        s32 eof;
-    } isc;
-    isc.str = s;
-    if (s == NULL || *s == 0) {
-        return -1;
+s32 func_02016cfc(s32 stringAddress, const char *format, char *arguments) {
+    /* Scan a nonempty string using the runtime's formatted-input engine. */
+    const u8 *string = (const u8 *)stringAddress;
+    RuntimeStringInput input;
+    input.cursor = (const char *)string;
+    if (string == NULL || *string == 0) {
+        return RUNTIME_SCAN_EOF;
     }
-    isc.eof = 0;
-    return func_02016018(func_02016c84, &isc, fmt, arg, 0);
+    input.endOfInput = 0;
+    return func_02016018(func_02016c84, &input, format, arguments, 0);
 }
 
 void func_02016d50(s32 arg0, const char *arg1, ...) {
