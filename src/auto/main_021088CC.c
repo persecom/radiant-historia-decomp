@@ -434,25 +434,26 @@ void func_021093b0(u32 arg0) {
     }
 }
 
-s32 func_021093f0(u8 *arg0) {
-    u8 *start = *(u8 **)arg0;
-    u8 *end = start + *(u32 *)(arg0 + 4);
-    u8 *ptr = *(u8 **)(arg0 + 8);
-    if (ptr == end) {
+s32 func_021093f0(CsvReader *csv) {
+    /* Advance to the next null-separated CSV field without crossing the line ending. */
+    u8 *start = csv->buf;
+    u8 *end = start + (u32)csv->size;
+    u8 *field = csv->cur;
+    if (field == end) {
         return 0;
     }
-    if (ptr[1] == '\n') {
+    if (field[1] == '\n') {
         return 0;
     }
-    while (*ptr++ != 0) {
+    while (*field++ != 0) {
     }
-    if (ptr >= end) {
-        ptr = end;
+    if (field >= end) {
+        field = end;
     }
-    if (*ptr == '\n') {
-        ptr--;
+    if (*field == '\n') {
+        field--;
     }
-    *(u8 **)(arg0 + 8) = ptr;
+    csv->cur = field;
     return 1;
 }
 
