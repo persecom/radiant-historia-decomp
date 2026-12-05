@@ -168,6 +168,11 @@ enum ShopObjectManagerLayout {
     SHOP_OBJECT_MANAGER_BYTES = 0x1c, SHOP_SLIDE_RECORD_BYTES = 0xc,
     SHOP_OBJECT_LIST_LINK_OFFSET = 0x60
 };
+/* Flags controlling the shared event-message presentation. */
+enum EventMessageLayout {
+    EVENT_MESSAGE_FLAGS = 0x108,
+    EVENT_MESSAGE_CENTERED = 0x10
+};
 /* Item-list cursor and category used when opening buy/sell selection. */
 enum ShopListCursorLayout {
     SHOP_LIST_CURSOR_BASE = 0x2000,
