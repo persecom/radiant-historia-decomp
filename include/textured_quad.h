@@ -65,4 +65,6 @@ enum {
     MENU_GRID_DRAW_SELECTION = 0x1ea,
     MENU_GRID_DRAW_STATE_5 = 5, MENU_GRID_DRAW_STATE_6 = 6
 };
+/* Default horizontal panel uses five-pixel borders and a center slice starting at X=5. */
+enum { UI_PANEL_DEFAULT_BORDER_WIDTH = 5, UI_PANEL_DEFAULT_CENTER_SOURCE_X = 5 };
 #endif
