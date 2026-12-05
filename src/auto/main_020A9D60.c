@@ -72,10 +72,11 @@ void func_020a9e38(volatile s16 *x, volatile s16 *y) {
     *y = *(s32 *)(grid + OBJECT_GRID_POINT_TRANSLATE_Y) + *y;
 }
 
-void func_020a9ebc(s16 *arg0, s16 *arg1) {
-    u8 *p = data_021600e4;
-    *arg0 = (*arg0 * *(s32 *)(p + 0x6c)) / 0x1000;
-    *arg1 = (*arg1 * *(s32 *)(p + 0x6c)) / 0x1000;
+/* Scale a coordinate pair by the grid's fixed-point display scale. */
+void func_020a9ebc(s16 *x, s16 *y) {
+    u8 *grid = data_021600e4;
+    *x = (*x * *(s32 *)(grid + OBJECT_GRID_POINT_SCALE)) / OBJECT_GRID_POINT_SCALE_ONE;
+    *y = (*y * *(s32 *)(grid + OBJECT_GRID_POINT_SCALE)) / OBJECT_GRID_POINT_SCALE_ONE;
 }
 
 void func_020aa0f0(void);
