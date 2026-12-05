@@ -296,11 +296,12 @@ void func_02065bbc(void) {
 }
 
 void func_02065c08(void) {
-    if (data_021600c8[1] != NULL) {
-        func_02064c18(*data_021600c8[1]);
-        if (data_021600c8[1] != NULL) {
-            func_0210c5dc(data_021600c8[1]);
-            data_021600c8[1] = NULL;
+    /* Destroy the shared special-trick collection and its owning pointer. */
+    if (data_021600c8[BATTLE_SPECIAL_TRICK_COLLECTION_SLOT] != NULL) {
+        func_02064c18(*data_021600c8[BATTLE_SPECIAL_TRICK_COLLECTION_SLOT]);
+        if (data_021600c8[BATTLE_SPECIAL_TRICK_COLLECTION_SLOT] != NULL) {
+            func_0210c5dc(data_021600c8[BATTLE_SPECIAL_TRICK_COLLECTION_SLOT]);
+            data_021600c8[BATTLE_SPECIAL_TRICK_COLLECTION_SLOT] = NULL;
         }
     }
 }
