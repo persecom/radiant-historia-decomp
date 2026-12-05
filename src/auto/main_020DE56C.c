@@ -105,16 +105,17 @@ u8 *func_020de810(void) {
     return NULL;
 }
 
-u8 *func_020de844(s32 arg0) {
-    if (arg0 == 0) {
-        u8 i = 0;
+/* For mode zero, return the first occupant found by probing cell indices 9 through 11. */
+u8 *func_020de844(s32 mode) {
+    if (mode == 0) {
+        u8 probeIndex = 0;
         do {
-            u8 *res = func_0202c7d8((s8)(u8)(i + 9));
-            if (res != NULL) {
-                return res;
+            u8 *occupant = func_0202c7d8((s8)(u8)(probeIndex + 9));
+            if (occupant != NULL) {
+                return occupant;
             }
-            i++;
-        } while (i < 3);
+            probeIndex++;
+        } while (probeIndex < 3);
     }
     return NULL;
 }
