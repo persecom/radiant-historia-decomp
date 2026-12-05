@@ -319,12 +319,13 @@ void func_021357e8(s32 arg0, s32 count, s32 arg2, u32 arg3, s32 arg4, u8 **arg5)
     }
 }
 #pragma pop
-s32 func_02135920(u8 *arg0, s32 arg1) {
-    s16 val = (arg1 >= 0) ? 0 : arg1;
-    val = (-999 >= val) ? -999 : val;
-    *(s16 *)(arg0 + 0x18) = val;
-    func_02114728(arg0 + 0x34, val);
-    return arg1;
+/* Clamp output attenuation, apply it to the hardware stream, and return the requested value. */
+s32 func_02135920(u8 *output, s32 requestedVolume) {
+    s16 volume = (requestedVolume >= ADX_OUTPUT_VOLUME_MAX) ? ADX_OUTPUT_VOLUME_MAX : requestedVolume;
+    volume = (ADX_OUTPUT_VOLUME_MIN >= volume) ? ADX_OUTPUT_VOLUME_MIN : volume;
+    *(s16 *)(output + ADX_OUTPUT_VOLUME) = volume;
+    func_02114728(output + ADX_OUTPUT_RNA, volume);
+    return requestedVolume;
 }
 
 extern void func_02114794(u8 *, s32, s32);
