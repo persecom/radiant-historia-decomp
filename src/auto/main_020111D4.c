@@ -227,20 +227,21 @@ void func_020115c8(u32 arg0, u32 arg1) {
     data_0215fa30 = 1;
 }
 
-void func_020115f0(u32 arg0, u32 arg1) {
-    if ((arg1 & 0x3f) == 0x11) {
-        s32 ret;
-        if (data_0215fa34[3] != 0) {
+/* Handle cartridge removal once, invoking the user callback and terminating if requested. */
+void func_020115f0(u32 unusedTag, u32 fifoData) {
+    if ((fifoData & CARTRIDGE_FIFO_COMMAND_MASK) == CARTRIDGE_FIFO_REMOVED) {
+        s32 terminateRequested;
+        if (data_0215fa34[CARTRIDGE_REMOVAL_HANDLED_WORD] != 0) {
             return;
         }
-        ret = 0;
-        if (data_0215fa34[6] != 0) {
-            ret = ((s32 (*)(void))data_0215fa34[6])();
+        terminateRequested = 0;
+        if (data_0215fa34[CARTRIDGE_REMOVAL_CALLBACK_WORD] != 0) {
+            terminateRequested = ((s32 (*)(void))data_0215fa34[CARTRIDGE_REMOVAL_CALLBACK_WORD])();
         }
-        if (ret != 0) {
+        if (terminateRequested != 0) {
             func_0201164c();
         }
-        data_0215fa34[3] = 1;
+        data_0215fa34[CARTRIDGE_REMOVAL_HANDLED_WORD] = 1;
     } else {
         func_02008414();
     }
