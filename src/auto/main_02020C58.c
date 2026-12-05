@@ -86,12 +86,13 @@ s32 func_020212ec(void) {
     return func_02021284();
 }
 
+/* Roll the sound archive heap back to its initial checkpoint and clear the pressure checkpoint. */
 s32 func_020212fc(void) {
     if (data_02160050 <= 0) {
         return 0;
     }
-    func_021154f4(data_02162730[0], data_02160050);
-    data_02162730[4] = 0;
+    func_021154f4(data_02162730[RESOURCE_HEAP_HANDLE_WORD], data_02160050);
+    data_02162730[RESOURCE_HEAP_CHECKPOINT_WORD] = 0;
     return 1;
 }
 
