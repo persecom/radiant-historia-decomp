@@ -320,16 +320,17 @@ void func_0205d644(u8 *actor, char mode, char force)
     data_02160244[0x14d]=0;
     }
 
-void func_0205de08(u8 *arg0) {
-    u8 *p = *(u8 **)(arg0 + 0x128);
-    u32 res = func_0205bcb0(arg0, (u16)*(u32 *)(p + 0x34));
-    if ((res & 1) && *(s16 *)(p + 0x1c) == 0) {
-        *(s16 *)(p + 0x1c) = 1;
-        func_020d56d8(arg0, 0, 0, 1);
-        func_020d5fd0(arg0);
+void func_0205de08(u8 *actor) {
+    /* Run motion effects once at the trigger frame, then dispatch pending animation commands. */
+    u8 *actionContext = *(u8 **)(actor + 0x128);
+    u32 timingFlags = battle_get_animation_timing_flags(actor, (u16)*(u32 *)(actionContext + 0x34));
+    if ((timingFlags & 1) && *(s16 *)(actionContext + 0x1c) == 0) {
+        *(s16 *)(actionContext + 0x1c) = 1;
+        func_020d56d8(actor, 0, 0, 1);
+        func_020d5fd0(actor);
     }
-    if (res & 2) {
-        func_020d4eb8(arg0);
+    if (timingFlags & 2) {
+        func_020d4eb8(actor);
     }
 }
 
