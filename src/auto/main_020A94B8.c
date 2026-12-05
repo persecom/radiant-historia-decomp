@@ -143,18 +143,19 @@ s32 func_020a96d4(u32 *arg0) {
     return res;
 }
 
-u32 func_020a96f0(u32 arg0) {
-    u32 total = 0;
-    u32 state[2];
-    s32 val;
-    state[0] = arg0;
-    state[1] = 0;
+u32 func_020a96f0(u32 textAddress) {
+    /* Sum glyph advances in encoded text, expanding inserted names and ignoring control codes. */
+    u32 width = 0;
+    u32 textCursor[2];
+    s32 code;
+    textCursor[0] = textAddress;
+    textCursor[1] = 0;
     while (1) {
-        val = func_020a9194(state);
-        if (val < 0x500) {
-            total += func_020a916c(val);
-        } else if (val == 0xff00) {
-            return total;
+        code = func_020a9194(textCursor);
+        if (code < 0x500) {
+            width += func_020a916c(code);
+        } else if (code == TEXT_CODE_END) {
+            return width;
         }
     }
 }
