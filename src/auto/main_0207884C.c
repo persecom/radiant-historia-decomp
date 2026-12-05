@@ -97,12 +97,13 @@ void func_0207884c(s32 hazardType) {
 }
 
 void func_020789ec(void) {
+    /* Destroy each falling hazard's actor, unlink the hazard, and release its memory. */
     while (gFieldMgr->hazards != NULL) {
-        Node_020789ec *node = gFieldMgr->hazards;
-        linked_list_remove(&gFieldMgr->hazards, node);
-        func_02047490(node->actor);
-        if (node != NULL) {
-            func_0210c5dc(node);
+        FallingHazardNode *hazard = gFieldMgr->hazards;
+        linked_list_remove(&gFieldMgr->hazards, hazard);
+        func_02047490(hazard->actor);
+        if (hazard != NULL) {
+            func_0210c5dc(hazard);
         }
     }
 }
