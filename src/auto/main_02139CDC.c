@@ -11,12 +11,10 @@ extern void func_020a8810(void *,s32);
 extern void func_020a9830(void *,void *,s32,s32,s32,s32);
 extern void func_020a9610(void *,void *,void *,void *,s32,s32);
 
-typedef struct {
-    u8 pad[0x3c];
-    u32 field_3c;
-    u8 pad2[0x144];
-    u8 field_184;
-} Unk_021769fc;
+#include "backup_message.h"
+#define field_3c complete
+#define field_184 showMessage
+typedef BackupMessageState Unk_021769fc;
 
 extern Unk_021769fc *data_021769fc;
 extern u32 data_02162868;
