@@ -159,10 +159,11 @@ void func_020c9610(u8 *scrollbar) {
     ui_widget_layout_slices(thumb);
 }
 
-void func_020c9680(u8 *arg0, s16 *arg1, s16 *arg2) {
-    u8 *obj = ui_child_list_get(*(void **)(arg0 + 0x30), 1);
-    *arg2 = *(s16 *)(obj + 0x3c) + *(s16 *)(obj + 0x40);
-    *arg1 = *(s16 *)(obj + 0x3a);
+/* Return the scrollbar track origin just below its top decoration. */
+void func_020c9680(u8 *scrollbar, s16 *trackX, s16 *trackY) {
+    u8 *topDecoration = ui_child_list_get(*(void **)(scrollbar + UI_SCROLL_CHILDREN), UI_SCROLL_TOP_CHILD);
+    *trackY = *(s16 *)(topDecoration + 0x3c) + *(s16 *)(topDecoration + UI_SCROLL_CHILD_HEIGHT);
+    *trackX = *(s16 *)(topDecoration + 0x3a);
 }
 
 /* Drag the scroll widget vertically, clamp it to the track, and refresh its slices. */
