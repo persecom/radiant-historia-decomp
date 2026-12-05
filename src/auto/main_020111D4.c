@@ -57,17 +57,18 @@ extern u8 data_0215fc0c[1060];
 extern u32 data_02160030;
 extern u8 data_0213ea6c[];
 extern u8 data_0213ea6d[];
-void func_020111d4(s32 arg0, u32 *arg1) {
+void func_020111d4(s32 lockId, u32 *lockState) {
+    /* Wait for cartridge bus ownership, preserving the interrupt mask for the matching release. */
     for (;;) {
-        arg1[1] = func_02008128();
-        arg1[0] = func_02005df0((void *)0x02ffffe8) & 0x40;
-        if (arg1[0] != 0) {
+        lockState[1] = func_02008128();
+        lockState[0] = func_02005df0((void *)0x02ffffe8) & 0x40;
+        if (lockState[0] != 0) {
             break;
         }
-        if (func_02005d38(arg0) == 0) {
+        if (func_02005d38(lockId) == 0) {
             break;
         }
-        func_0200813c(arg1[1]);
+        func_0200813c(lockState[1]);
         WaitByLoop(1);
     }
 }
