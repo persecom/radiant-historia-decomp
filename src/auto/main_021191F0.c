@@ -489,14 +489,15 @@ void func_02119d38(void *arg0, void **arg1) {
     *(void **)((u8 *)arg0 + 0x70) = arg1;
 }
 
-void func_02119d48(u8 *arg0) {
-    func_02008df0(0, arg0, 0x48);
-    *(s32 *)(arg0 + 0x10) = 1;
-    *(s32 *)(arg0 + 0x14) = 3;
-    *(void **)(arg0 + 0x18) = func_02119334;
-    *(void **)(arg0 + 0x1c) = func_02119448;
-    *(void **)(arg0 + 0x20) = func_021194cc;
-    *(void **)(arg0 + 0x24) = func_02119694;
+/* Clear the base cell renderer and install the surface-dispatch hooks. */
+void func_02119d48(u8 *renderer) {
+    func_02008df0(0, renderer, CELL_RENDERER_BASE_BYTES);
+    *(s32 *)(renderer + CELL_RENDERER_INITIAL_MODE) = 1;
+    *(s32 *)(renderer + CELL_RENDERER_SUPPORTED_MODES) = 3;
+    *(void **)(renderer + CELL_RENDERER_BEFORE_CELL_HOOK) = func_02119334;
+    *(void **)(renderer + CELL_RENDERER_AFTER_CELL_HOOK) = func_02119448;
+    *(void **)(renderer + CELL_RENDERER_BEFORE_OAM_HOOK) = func_021194cc;
+    *(void **)(renderer + CELL_RENDERER_AFTER_OAM_HOOK) = func_02119694;
 }
 
 /* Begin a cell-renderer pass with empty transform caches and an identity geometry matrix. */
