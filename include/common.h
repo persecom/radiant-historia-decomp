@@ -4170,7 +4170,10 @@ enum SoundManagerLayout {
 
 enum BattleActionTargetQueueLayout {
     BATTLE_ACTION_TARGET_QUEUE = 0x64,
-    BATTLE_ACTION_TARGET_QUEUE_NEXT = 0xc
+    BATTLE_ACTION_TARGET_QUEUE_NEXT = 0xc,
+    BATTLE_ACTION_TARGET_NODE_BYTES = 0x10,
+    BATTLE_ACTION_TARGET_NODE_ID = 0,
+    BATTLE_ACTION_TARGET_NODE_OBJECT = 4
 };
 
 enum BattleCommandFogLayout {
