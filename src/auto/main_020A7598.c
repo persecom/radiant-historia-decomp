@@ -242,12 +242,13 @@ void func_020a78f0(void) {
     }
 }
 
-volatile char func_020a795c(u32 arg0, u32 *arg1, u32 *arg2)
+/* Look up a world-map route and copy its two endpoint IDs to the caller. */
+volatile char func_020a795c(u32 routeId, u32 *endpointA, u32 *endpointB)
 {
-  u8 *p = data_021600e4;
-  u8 *result = func_020a6360(p + 0x118, ((arg0 - (*((u32 *) (p + 0x184)))) + 1) & 0xff);
-  *arg1 = *((u32 *) (result + 4));
-  *arg2 = *((u32 *) (result + 8));
+  u8 *mapState = data_021600e4;
+  u8 *route = func_020a6360(mapState + WORLD_MAP_ROUTE_LIST, ((routeId - (*((u32 *) (mapState + 0x184)))) + 1) & 0xff);
+  *endpointA = *((u32 *) (route + WORLD_ROUTE_ENDPOINT_A));
+  *endpointB = *((u32 *) (route + WORLD_ROUTE_ENDPOINT_B));
 }
 
 s32 func_020a79a4(void) {
