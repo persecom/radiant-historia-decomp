@@ -53,16 +53,17 @@ s16 func_02026f38(char *token) {
     return value;
 }
 
+/* Advance each actor's battle AI counter, wrapping after thirty. */
 void func_02026fbc(void) {
-    void *p = *(void **)(data_02160a6c + 0xb8);
-    if (p == NULL) return;
+    void *actor = *(void **)(data_02160a6c + BATTLE_SCENE_ACTORS_B8);
+    if (actor == NULL) return;
     do {
-        void *q = *(void **)((u8 *)p + 0x12c);
-        u16 *c = (u16 *)((u8 *)q + 0xe);
-        *c = *c + 1;
-        if (*c > 30) *c = 0;
-        p = *(void **)((u8 *)p + 0x174);
-    } while (p != NULL);
+        void *brain = *(void **)((u8 *)actor + BATTLE_ACTOR_SCRIPT);
+        u16 *counter = (u16 *)((u8 *)brain + BATTLE_BRAIN_CYCLIC_COUNTER);
+        *counter = *counter + 1;
+        if (*counter > BATTLE_BRAIN_COUNTER_MAX) *counter = 0;
+        actor = *(void **)((u8 *)actor + BATTLE_ACTOR_NEXT_B8);
+    } while (actor != NULL);
 }
 
 /* Run actor's BtlBrain CSV script (fom/mif/skl/fol) to create or update an AI action. */
