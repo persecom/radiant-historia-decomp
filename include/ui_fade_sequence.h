@@ -16,6 +16,8 @@ enum UiFadeSequenceState {
 /* Byte offsets in the quad sprite; presets contain eleven signed halfwords each. */
 enum UiQuadSpritePresetLayout {
     UI_QUAD_SPRITE_X = 0, UI_QUAD_SPRITE_Y = 4, UI_QUAD_SPRITE_Z = 8,
+    UI_QUAD_SPRITE_SCALE_X = 0xc, UI_QUAD_SPRITE_SCALE_Z = 0x10,
+    UI_QUAD_SPRITE_SIZE = 0x34, UI_QUAD_SPRITE_UNIT_SCALE = 0x1000,
     UI_QUAD_SPRITE_RESOURCE = 0x14, UI_QUAD_SPRITE_ID = 0x16,
     UI_QUAD_SPRITE_ALPHA = 0x18, UI_QUAD_SPRITE_FLAGS = 0x2a,
     UI_QUAD_SPRITE_SOLID_WIDTH = 0x1e, UI_QUAD_SPRITE_SOLID_HEIGHT = 0x20,
