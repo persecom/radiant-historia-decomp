@@ -174,11 +174,12 @@ void *func_0203165c(u32 markerId, u32 x, u32 y, u32 z, u16 value) {
 }
 
 void func_020316d8(void) {
-    void *node;
-    while ((node = *(void **)&data_0216008c->unk2c) != NULL) {
-        linked_list_remove(&data_0216008c->unk2c, node);
-        if (node != NULL) {
-            func_0210c5dc(node);
+    /* Unlink and free every marker owned by the battle marker manager. */
+    void *marker;
+    while ((marker = *(void **)&data_0216008c->unk2c) != NULL) {
+        linked_list_remove(&data_0216008c->unk2c, marker);
+        if (marker != NULL) {
+            func_0210c5dc(marker);
         }
     }
 }
