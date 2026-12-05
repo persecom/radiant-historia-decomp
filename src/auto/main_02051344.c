@@ -331,16 +331,17 @@ void func_02052240(u8 *arg0) {
     }
 }
 
-void func_02052284(void *arg0, s32 arg1) {
-    switch (arg1) {
-    case 0:
-        func_020477dc(arg0, 2, 0);
+/* Select the actor's idle, walk, or run sprite action for its field movement mode. */
+void func_02052284(void *actor, s32 movementMode) {
+    switch (movementMode) {
+    case ACTOR_FIELD_IDLE_MODE:
+        func_020477dc(actor, 2, 0);
         break;
-    case 1:
-        func_020477dc(arg0, 0, 0);
+    case ACTOR_FIELD_WALK_MODE:
+        func_020477dc(actor, 0, 0);
         break;
-    case 2:
-        func_020477dc(arg0, 1, 0);
+    case ACTOR_FIELD_RUN_MODE:
+        func_020477dc(actor, 1, 0);
         break;
     }
 }
