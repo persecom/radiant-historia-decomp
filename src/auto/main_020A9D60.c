@@ -267,10 +267,11 @@ void func_020aa39c(void *arg0) {
     }
 }
 
+/* Allocate a zeroed world fog group and initialize its entry list. */
 void *func_020aa3b0(void) {
-    u8 *ptr = (u8 *)func_0210c594(0x18, data_02155c3c);
-    func_021167ac(ptr + 8, 0);
-    return ptr;
+    u8 *fogGroup = (u8 *)func_0210c594(WORLD_FOG_GROUP_BYTES, data_02155c3c);
+    func_021167ac(fogGroup + WORLD_FOG_GROUP_ENTRIES, 0);
+    return fogGroup;
 }
 
 extern void func_020aa39c(void *);
