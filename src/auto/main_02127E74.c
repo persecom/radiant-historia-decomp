@@ -628,12 +628,13 @@ void func_02128ab0(Unk_02128030 *playback) {
     func_0212dc14(stream, (void *)(loopStart / 2048));
 }
 
-void func_02128b3c(void *arg0) {
-    if (func_0212d5b0(*(void **)((u8 *)arg0 + 4)) == 1) {
-        func_02128374((u32)arg0, 0, *(s16 *)((u8 *)arg0 + 0x42));
+/* Reapply saved output pan for the decoder's mono or stereo channels. */
+void func_02128b3c(void *playback) {
+    if (func_0212d5b0(*(void **)((u8 *)playback + ADXT_PAN_DECODER)) == ADX_OUTPUT_MONO_CHANNELS) {
+        func_02128374((u32)playback, 0, *(s16 *)((u8 *)playback + ADXT_REQUESTED_PAN_0));
     } else {
-        func_02128374((u32)arg0, 0, *(s16 *)((u8 *)arg0 + 0x42));
-        func_02128374((u32)arg0, 1, *(s16 *)((u8 *)arg0 + 0x44));
+        func_02128374((u32)playback, 0, *(s16 *)((u8 *)playback + ADXT_REQUESTED_PAN_0));
+        func_02128374((u32)playback, 1, *(s16 *)((u8 *)playback + ADXT_REQUESTED_PAN_1));
     }
 }
 
