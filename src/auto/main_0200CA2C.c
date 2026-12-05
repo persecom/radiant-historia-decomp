@@ -60,14 +60,15 @@ s32 func_0200cab4(void *arg0) {
     return 0;
 }
 
-s32 func_0200cad8(void *arg0) {
-    void *arc = *(void **)((u8 *)arg0 + 0x8);
-    void *vtbl = *(void **)((u8 *)arc + 0x20);
-    u32 pos = *(u32 *)((u8 *)arg0 + 0x2c);
-    u32 len = *(u32 *)((u8 *)arg0 + 0x38);
-    void *dst = *(void **)((u8 *)arg0 + 0x30);
-    *(u32 *)((u8 *)arg0 + 0x2c) = pos + len;
-    return (*(s32 (**)(void *, void *, u32, u32))((u8 *)vtbl + 0x20))(arc, dst, pos, len);
+/* Advance the file cursor and read the requested bytes through the archive callback. */
+s32 func_0200cad8(void *file) {
+    void *archive = *(void **)((u8 *)file + FS_FILE_ARCHIVE_OFFSET);
+    void *storage = *(void **)((u8 *)archive + FS_DISPATCH_ARCHIVE_TABLE);
+    u32 position = *(u32 *)((u8 *)file + FS_FILE_ABSOLUTE_POSITION);
+    u32 byteCount = *(u32 *)((u8 *)file + FS_TRANSFER_ACTUAL_BYTES);
+    void *destination = *(void **)((u8 *)file + FS_TRANSFER_BUFFER);
+    *(u32 *)((u8 *)file + FS_FILE_ABSOLUTE_POSITION) = position + byteCount;
+    return (*(s32 (**)(void *, void *, u32, u32))((u8 *)storage + FS_TABLE_STORAGE_READ_CALLBACK))(archive, destination, position, byteCount);
 }
 
 /* Advance the file cursor and write the requested bytes through the archive callback. */
