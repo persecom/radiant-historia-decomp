@@ -254,8 +254,9 @@ void func_020b8c44(void) {
     func_020b91a8();
 }
 
+/* Report whether the battle has no item rewards to display. */
 s32 func_020b8d60(void) {
-    if (*(u32 *)(data_02160204 + 0x10c) == 0) {
+    if (*(u32 *)(data_02160204 + BATTLE_ITEM_REWARD_LIST) == 0) {
         return 1;
     }
     return func_020de3d8() == 0;
