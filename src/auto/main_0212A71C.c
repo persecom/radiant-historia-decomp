@@ -182,9 +182,10 @@ void func_0212a98c(void) {
 }
 
 void func_0212a9b4(void) {
-    data_02173974[1]--;
-    if (data_02173974[1] == 0) {
-        data_02173974[0] = 0;
+    /* Release the ADX stream library and clear its state word when the last user exits. */
+    data_02173974[STREAM_LIBRARY_REFERENCE_COUNT_WORD]--;
+    if (data_02173974[STREAM_LIBRARY_REFERENCE_COUNT_WORD] == 0) {
+        data_02173974[STREAM_LIBRARY_FIELD_00_WORD] = 0;
     }
 }
 
