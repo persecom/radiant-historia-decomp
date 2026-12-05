@@ -478,16 +478,17 @@ s32 func_0210c2f4(s32 *pointA, s32 *pointB) {
 
 extern s32 func_02002080(s32, s32);
 extern s32 func_02002158(void *, void *);
-void func_0210c35c(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    arg0[1] = arg2;
-    arg0[3] = arg3;
-    if (arg3 == 0) {
-        arg0[0] = arg2;
-        arg0[2] = 0;
+/* Initialize a linear tween, snapping to the target when its duration is zero. */
+void func_0210c35c(LinearTween *tween, s32 startValue, s32 targetValue, s32 durationTicks) {
+    tween->target = targetValue;
+    tween->remainingTicks = durationTicks;
+    if (durationTicks == 0) {
+        tween->value = targetValue;
+        tween->step = 0;
         return;
     }
-    arg0[0] = arg1;
-    arg0[2] = func_02002080(arg2 - arg1, arg3);
+    tween->value = startValue;
+    tween->step = func_02002080(targetValue - startValue, durationTicks);
 }
 
 /* Advance an active linear tween and snap to its target when the duration expires. */
