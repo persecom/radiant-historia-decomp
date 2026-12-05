@@ -385,11 +385,12 @@ void func_0211d664(void) {
     *(u32 *)(globalState + 0x260) = -G3D_FX_ONE;
 }
 
+/* Submit the global geometry command block and clear its two matrix-state flags. */
 void func_0211d7a4(void) {
-    u32 *p = (u32 *)data_021701fc;
-    func_021205ec(p[0], p + 1, 0x3e);
-    p[0x3f] &= ~1;
-    p[0x3f] &= ~2;
+    u32 *globalState = (u32 *)data_021701fc;
+    func_021205ec(globalState[G3D_GLB_COMMAND_WORD], globalState + G3D_GLB_PARAMETER_WORD, G3D_GLB_PARAMETER_WORDS);
+    globalState[G3D_GLB_FLAGS_WORD] &= ~1;
+    globalState[G3D_GLB_FLAGS_WORD] &= ~2;
 }
 
 /* Compute the inverse view matrix on demand and return its cached storage. */
