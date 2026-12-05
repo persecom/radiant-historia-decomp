@@ -80,12 +80,13 @@ void func_02002028(u32 denominator) {
     FX_DIV_DENOMINATOR = denominator;
 }
 
-void func_02002058(s32 arg0, s32 arg1) {
-    *(volatile u16 *)0x04000280 = 1;
-    *(volatile s32 *)0x04000290 = 0;
-    *(volatile s32 *)0x04000294 = arg0;
-    *(volatile s32 *)0x04000298 = arg1;
-    *(volatile s32 *)0x0400029c = 0;
+void func_02002058(s32 numerator, s32 denominator) {
+    /* Start division of a Q32 numerator by a 32-bit denominator. */
+    FX_DIV_CONTROL = FX_DIV_MODE_64_32;
+    *(volatile s32 *)FX_DIV_NUMERATOR_ADDRESS = 0;
+    *(volatile s32 *)(FX_DIV_NUMERATOR_ADDRESS + 4) = numerator;
+    *(volatile s32 *)FX_DIV_DENOMINATOR_ADDRESS = denominator;
+    *(volatile s32 *)(FX_DIV_DENOMINATOR_ADDRESS + 4) = 0;
 }
 
 /* Divide signed 32-bit operands with the hardware divider and wait for the quotient. */
