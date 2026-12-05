@@ -506,19 +506,20 @@ void func_020614e0(u8 *actor) {
     *(s32 *)(action + ACTION_CHILD_WAIT_COUNTER) = zero;
 }
 
-void func_02061540(u8 *p) {
-    u8 *q = *(u8 **)(p + 0x118);
-    u8 *r = *(u8 **)(p + 0x128);
-    u8 *s;
-    u8 v;
-    if (*(u32 *)(q + 4) == 0) return;
-    if (*(u32 *)(r + 0x18) & 8) return;
-    s = *(u8 **)(r + 0x58);
-    if (s == NULL) return;
-    v = s[4];
-    if ((v & 1) == 0) {
-        s[4] = v | 1;
-        *(u32 *)(r + 0x24) = 0x578;
+/* Mark the current target entry once and queue action state 0x578 for a living actor. */
+void func_02061540(u8 *actor) {
+    u8 *unit = *(u8 **)(actor + BATTLE_ACTOR_UNIT);
+    u8 *action = *(u8 **)(actor + BATTLE_ACTOR_ACTION_CONTEXT);
+    u8 *targetEntry;
+    u8 targetFlags;
+    if (*(u32 *)(unit + BATTLE_UNIT_HP) == 0) return;
+    if (*(u32 *)(action + 0x18) & 8) return;
+    targetEntry = *(u8 **)(action + 0x58);
+    if (targetEntry == NULL) return;
+    targetFlags = targetEntry[4];
+    if ((targetFlags & 1) == 0) {
+        targetEntry[4] = targetFlags | 1;
+        *(u32 *)(action + BATTLE_ACTION_NEXT_STATE) = 0x578;
     }
 }
 
