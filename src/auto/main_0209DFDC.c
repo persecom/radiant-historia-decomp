@@ -314,10 +314,11 @@ void func_0209e78c(void) {
 }
 
 void func_0209e85c(void) {
-    u16 i;
-    for (i = 0; i < 0xd; i++) {
-        func_020a5858(*(void **)(data_021600b0 + i * 4 + 0xe4));
-        *(u32 *)(data_021600b0 + i * 4 + 0xe4) = 0;
+    /* Destroy and clear all thirteen text panels owned by the field UI. */
+    u16 panelIndex;
+    for (panelIndex = 0; panelIndex < 0xd; panelIndex++) {
+        func_020a5858(*(void **)(data_021600b0 + panelIndex * 4 + 0xe4));
+        *(u32 *)(data_021600b0 + panelIndex * 4 + 0xe4) = 0;
     }
 }
 
