@@ -202,14 +202,15 @@ void func_02135564(u8 *playback, s32 sampleRate) {
     }
 }
 
-void func_02135650(u8 *arg0) {
-    s32 i;
-    if (arg0 == NULL) {
+/* Apply the output volume and reset each channel's attenuation to zero. */
+void func_02135650(u8 *output) {
+    s32 channelIndex;
+    if (output == NULL) {
         return;
     }
     func_02135920();
-    for (i = 0; i < *(s8 *)(arg0 + 2); i++) {
-        func_02135960(arg0, i, 0);
+    for (channelIndex = 0; channelIndex < *(s8 *)(output + ADX_OUTPUT_CHANNEL_COUNT); channelIndex++) {
+        func_02135960(output, channelIndex, 0);
     }
 }
 
