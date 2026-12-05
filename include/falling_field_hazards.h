@@ -20,6 +20,16 @@ enum FallingHazardLayout {
     FALLING_HAZARD_MAX_SHADOW = 6
 };
 
+/* Partial views used when releasing hazards and their owned actor objects. */
+typedef struct FallingHazardNode {
+    unsigned char unk_00[0x28];
+    void *actor;
+} FallingHazardNode;
+typedef struct FallingHazardManagerView {
+    unsigned char unk_00[0x7c];
+    FallingHazardNode *hazards;
+} FallingHazardManagerView;
+
 /* Ambient effect spawning makes eight independent one-in-four attempts per update. */
 enum FieldAmbientEffectConstants {
     FIELD_AMBIENT_SPAWN_ATTEMPTS = 8,
