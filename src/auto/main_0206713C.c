@@ -212,14 +212,15 @@ void *fx_get_child_by_id(u8 *arg0, u16 arg1) {
     return NULL;
 }
 
-void func_020676c4(u8 arg0, u16 arg1) {
-    u8 *node = *(u8 **)(data_021600e8 + 0x48);
-    while (node != NULL) {
-        if (*(u16 *)(node + 0x24) == arg1 && *(u8 *)(node + 0x18) == arg0) {
-            *(u32 *)(node + 0x48) = 1;
+/* Request that the first effect matching an effect ID and actor ID stop. */
+void func_020676c4(u8 effectId, u16 actorId) {
+    u8 *effect = *(u8 **)(data_021600e8 + BILLBOARD_ACTIVE_EFFECTS);
+    while (effect != NULL) {
+        if (*(u16 *)(effect + FX_EFFECT_ACTOR_ID) == actorId && *(u8 *)(effect + FX_EFFECT_ID) == effectId) {
+            *(u32 *)(effect + BILLBOARD_EFFECT_STOP_REQUEST) = 1;
             return;
         }
-        node = *(u8 **)(node + 0x64);
+        effect = *(u8 **)(effect + BILLBOARD_EFFECT_NEXT);
     }
 }
 
