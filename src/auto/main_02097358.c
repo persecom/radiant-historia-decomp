@@ -1,5 +1,6 @@
 /* 4 functions from 0x02097358 to 0x02098268 (main), found by ds-decomp. */
 #include "common.h"
+#include "battle_tutorial.h"
 extern u8 *data_02160244;
 extern u16 data_021626a8,data_021628f8,data_02160a78;
 extern void func_020a8810(void *,s32);
@@ -193,15 +194,16 @@ break;
 }
 }
 
-s32 func_020981fc(u16 arg0) {
-    u8 *p = data_0216011c;
-    if (p == NULL) {
+/* Test whether the tutorial currently permits this selection gate. */
+s32 func_020981fc(u16 selectionGate) {
+    u8 *tutorial = data_0216011c;
+    if (tutorial == NULL) {
         return 0;
     }
-    if ((*(u16 *)(p + 0x28) & 4) != 0 &&
-        *(u16 *)(p + 0x38) == arg0 &&
-        *(u16 *)(p + 0x42) == 0 &&
-        *(u8 *)(p + 0x45) == 0) {
+    if ((*(u16 *)(tutorial + BATTLE_TUTORIAL_FLAGS) & BATTLE_TUTORIAL_GATE_ENABLED) != 0 &&
+        *(u16 *)(tutorial + BATTLE_TUTORIAL_SELECTION_GATE) == selectionGate &&
+        *(u16 *)(tutorial + BATTLE_TUTORIAL_GATE_TIMER) == 0 &&
+        *(u8 *)(tutorial + BATTLE_TUTORIAL_GATE_BLOCKED) == 0) {
         return 1;
     }
     return 0;
