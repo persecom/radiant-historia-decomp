@@ -73,4 +73,13 @@ enum UiPanelResizeLayout {
     UI_PANEL_WIDGET_WIDTH = 0x3e, UI_PANEL_WIDGET_HEIGHT = 0x40,
     UI_PANEL_SLICE_WIDGET_KIND = 5, UI_PANEL_VIEWPORT_INSET = 8
 };
+/* Source rectangle copied to each tab's image widget. */
+typedef struct UiTabSourceRect {
+    u16 x, y, width, height;
+} UiTabSourceRect;
+enum UiTabStyleStorage {
+    UI_TAB_STYLE_BASE = 0x30,
+    UI_TAB_SOURCE_RECTS = 0x1e,
+    UI_TAB_SOURCE_RECT_SIZE = 8
+};
 #endif
