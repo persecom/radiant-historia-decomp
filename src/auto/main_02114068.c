@@ -211,15 +211,16 @@ void func_021141a8(void *arg0, u8 *arg1) {
 }
 
 extern void func_02115368(void *);
-void func_021141f8(u8 *arg0) {
-    void *obj = func_02116958(data_0216bfd8, NULL);
-    while (obj != NULL) {
-        if (arg0[0x3d] < ((u8 *)obj)[0x3d]) {
+void func_021141f8(u8 *sound) {
+    /* Insert a sound into the active list in ascending priority order. */
+    void *existingSound = func_02116958(data_0216bfd8, NULL);
+    while (existingSound != NULL) {
+        if (sound[ACTIVE_SOUND_PRIORITY] < ((u8 *)existingSound)[ACTIVE_SOUND_PRIORITY]) {
             break;
         }
-        obj = func_02116958(data_0216bfd8, obj);
+        existingSound = func_02116958(data_0216bfd8, existingSound);
     }
-    func_02116894(data_0216bfd8, obj, arg0);
+    func_02116894(data_0216bfd8, existingSound, sound);
 }
 
 extern void func_02009528(u8, s32);
