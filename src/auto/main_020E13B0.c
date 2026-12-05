@@ -265,14 +265,15 @@ void *func_020e1c88(void *object) {
     return entry;
 }
 
-void *func_020e1ccc(u32 arg0) {
-    u8 *root = data_02160a74;
-    u8 *node = *(u8 **)(root + 0x1a4);
-    while (node != NULL) {
-        if (*(u32 *)(node + 0x0) == arg0) {
-            return node;
+/* Find the battle UI list entry that references the supplied object. */
+void *func_020e1ccc(u32 object) {
+    u8 *battleUi = data_02160a74;
+    u8 *entry = *(u8 **)(battleUi + BATTLE_UI_LIST_1A4);
+    while (entry != NULL) {
+        if (*(u32 *)(entry + 0x0) == object) {
+            return entry;
         }
-        node = *(u8 **)(node + 0x10);
+        entry = *(u8 **)(entry + 0x10);
     }
     return NULL;
 }
