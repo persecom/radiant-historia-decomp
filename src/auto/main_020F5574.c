@@ -163,19 +163,20 @@ void *func_020f57e8(void *scriptPath) {
     return runner;
 }
 
-void func_020f58c0(u8 *p) {
-    if (p[0x1f4] == 1) {
-        func_02046760(p);
+void func_020f58c0(u8 *runner) {
+    /* Unregister the script runner and release its resource, interpreter, and storage. */
+    if (runner[SCRIPT_RUNNER_REGISTERED] == 1) {
+        func_02046760(runner);
     }
-    func_0210da14(p);
-    void **q;
-    q = *(void ***)(p + 0x128);
-    if (q != NULL && *q != NULL) {
-        func_020a9544(q);
+    func_0210da14(runner);
+    void **resource;
+    resource = *(void ***)(runner + SCRIPT_RUNNER_RESOURCE);
+    if (resource != NULL && *resource != NULL) {
+        func_020a9544(resource);
     }
-    func_0210c970(*(void **)(p + 0x14));
-    if (p != NULL) {
-        func_0210c5dc(p);
+    func_0210c970(*(void **)(runner + SCRIPT_RUNNER_INTERPRETER));
+    if (runner != NULL) {
+        func_0210c5dc(runner);
     }
 }
 
