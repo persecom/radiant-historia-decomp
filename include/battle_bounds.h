@@ -36,6 +36,13 @@ enum BattleActionMarkOffsets {
     BATTLE_ACTION_ACTOR_MARK_CLEAR = 0xfd
 };
 
+/* Zero-initialized action entries own targets linked at offset 0x14 in each target record. */
+enum BattleActionAllocationLayout {
+    BATTLE_ACTION_ENTRY_BYTES = 0x54,
+    BATTLE_ACTION_UNK12 = 0x12,
+    BATTLE_ACTION_TARGET_LINK_OFFSET = 0x14
+};
+
 /* An action owns a unique list of target actors. */
 enum BattleActionTargetLayout {
     BATTLE_ACTION_TARGET_LIST = 0x28,
