@@ -306,15 +306,16 @@ void func_021086f8(u8 *sprite) {
     if(restoreFlipCallback) func_0211ada0();
 }
 
+/* Allocate a sprite with default draw parameters and an empty resource bundle. */
 void *func_02108844(void) {
-    u8 *p = (u8 *)func_0210c518(0x88, data_02155c3c);
-    func_02008e68(0, p, 0x88);
-    *(u32 *)(p + 0x58) = 0;
-    *(u32 *)(p + 0x78) = 0;
-    *(u32 *)(p + 0x7c) = 0;
-    func_02108308(p + 0x5c);
-    *(void **)(p + 0x58) = func_0210835c();
-    return p;
+    u8 *sprite = (u8 *)func_0210c518(SPRITE_DRAW_OBJECT_BYTES, data_02155c3c);
+    func_02008e68(0, sprite, SPRITE_DRAW_OBJECT_BYTES);
+    *(u32 *)(sprite + SPRITE_DRAW_RESOURCE) = 0;
+    *(u32 *)(sprite + SPRITE_DRAW_RENDERER_INDEX) = 0;
+    *(u32 *)(sprite + SPRITE_DRAW_CALLBACK) = 0;
+    func_02108308(sprite + SPRITE_DRAW_PARAMETERS);
+    *(void **)(sprite + SPRITE_DRAW_RESOURCE) = func_0210835c();
+    return sprite;
 }
 
 extern u32 data_02155c3c;
