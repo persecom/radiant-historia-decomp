@@ -3164,6 +3164,8 @@ enum BattleActionContextLayout {
     BATTLE_ACTION_ARGUMENT_0 = 0x30, BATTLE_ACTION_TRIGGER_ID = 0x34,
     BATTLE_ACTION_RECOVERY_TIMER = 0x14,
     BATTLE_ACTION_NEXT_STATE = 0x24,
+    /* Action dispatcher states that do not block the end-of-action transition. */
+    BATTLE_ACTION_INACTIVE = 0, BATTLE_ACTION_WAIT_FOR_OTHERS = 9998,
     BATTLE_ACTION_SOUND_ID = 0x90
 };
 /* Field menu text slots own a window, a task, and a text-reader context. */
