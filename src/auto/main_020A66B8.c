@@ -133,14 +133,15 @@ void func_020a6888(s32 mapMode, s32 worldId, void *nodeList) {
     }
 }
 
-void func_020a6a20(void *arg0) {
-    u8 *node = *(u8 **)arg0;
-    s32 i = 0;
+/* Refresh each world-map node's enabled and discovered states from saved flags. */
+void func_020a6a20(void *nodeList) {
+    u8 *node = *(u8 **)nodeList;
+    s32 nodeIndex = 0;
     while (node != NULL) {
-        *(u32 *)(node + 0x18) = (u8)func_020bdba0((u16)(i + 0x80));
-        *(u32 *)(node + 0x1c) = (u8)func_020bdba0((u16)(*(u32 *)(data_021600e4 + 0x184) + i));
-        node = *(u8 **)(node + 0x14);
-        i++;
+        *(u32 *)(node + MAP_NODE_ENABLED) = (u8)func_020bdba0((u16)(nodeIndex + MAP_NODE_FIRST_WORLD_FLAG));
+        *(u32 *)(node + MAP_NODE_DISCOVERED) = (u8)func_020bdba0((u16)(*(u32 *)(data_021600e4 + MAP_STATE_DISCOVERY_FLAG_BASE) + nodeIndex));
+        node = *(u8 **)(node + MAP_NODE_NEXT);
+        nodeIndex++;
     }
 }
 
