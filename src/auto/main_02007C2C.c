@@ -198,11 +198,12 @@ void func_02007e58(u8 *alarm, s16 scanline, s16 allowedDelay, void *handler, voi
     func_0200813c(interruptState);
 }
 
+/* Arm the scanline alarm by installing its handler and enabling VCount interrupts. */
 void func_02007ee4(u8 *alarm) {
-    func_020057e8(4, func_02007f24);
-    func_020026e0(*(s16 *)(alarm + 0x10));
-    *(volatile u16 *)0x04000004 |= 0x20;
-    func_020059b4(4);
+    func_020057e8(VALARM_IRQ_MASK, func_02007f24);
+    func_020026e0(*(s16 *)(alarm + VALARM_SCANLINE));
+    *(volatile u16 *)VALARM_DISPLAY_STATUS_REGISTER |= VALARM_VCOUNT_IRQ_ENABLE;
+    func_020059b4(VALARM_IRQ_MASK);
 }
 
 extern s32 func_0200808c(u8 *, s32, s32);
