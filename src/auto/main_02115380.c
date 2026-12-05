@@ -458,10 +458,11 @@ void func_02115d90(void *bankData, s32 byteCount, s32 archiveContext, s32 fileId
     func_0200a248(bankData);
 }
 
-void func_02115dc0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    func_02115d10(arg0, arg2, arg3);
-    func_02009760(arg0, (u8 *)arg0 + arg1);
-    func_0200a2e0(arg0);
+/* Detach a wave archive from its file cache, invalidate its sound range and clear bank links. */
+void func_02115dc0(void *waveArchive, s32 byteCount, s32 archiveContext, s32 fileId) {
+    func_02115d10(waveArchive, archiveContext, fileId);
+    func_02009760(waveArchive, (u8 *)waveArchive + byteCount);
+    func_0200a2e0(waveArchive);
 }
 
 void func_02115df0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
