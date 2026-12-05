@@ -91,9 +91,10 @@ void func_02110754(u8 *arg0, u16 *arg1) {
     func_02110abc(arg0);
 }
 
-void func_0211078c(u8 *arg0) {
-    Unk40 buf = data_02144bd8;
-    func_021106cc(arg0, (u8 *)&buf);
+/* Restore the screen's five default tab image source rectangles. */
+void func_0211078c(u8 *screen) {
+    UiTabSourceRectTable defaultRects = data_02144bd8;
+    func_021106cc(screen, (u8 *)&defaultRects);
 }
 
 /* Translate screen children while preserving their offsets from the screen origin. */
