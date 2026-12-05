@@ -240,12 +240,13 @@ void func_02137330(void) {
 }
 #pragma pop
 extern s32 func_021373b0(s32, s32, s32);
-s32 func_0213737c(s32 arg0, s32 arg1, s32 arg2) {
-    s32 ret;
+/* Create a ring-buffer stream while holding the stream library lock. */
+s32 func_0213737c(s32 bufferAddress, s32 capacity, s32 extraBytes) {
+    s32 ringBuffer;
     func_021369a8();
-    ret = func_021373b0(arg0, arg1, arg2);
+    ringBuffer = func_021373b0(bufferAddress, capacity, extraBytes);
     func_021369b4();
-    return ret;
+    return ringBuffer;
 }
 
 /* Allocate and initialize an SJRBF ring-buffer handle from the fixed pool. */
