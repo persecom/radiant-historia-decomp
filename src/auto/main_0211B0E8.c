@@ -149,9 +149,10 @@ void func_0211b274(s32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5) {
     func_0211b0e8(arg0, *(u16 *)(p + 4), arg1, arg4, arg5);
 }
 
-void func_0211b2b4(s32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
-    u8 *p = func_0211adb4(data_02144e80, arg1, arg2, arg3);
-    func_0211b17c(arg0, *(u16 *)(p + 4), data_021701f4, arg3, arg4);
+void func_0211b2b4(s32 background, u32 width, u32 height, u32 screenBase, u32 characterBase) {
+    /* Select the smallest affine background size that holds the requested dimensions. */
+    u8 *sizeRecord = func_0211adb4(data_02144e80, width, height, screenBase);
+    func_0211b17c(background, *(u16 *)(sizeRecord + BG_SIZE_LOOKUP_CODE), data_021701f4, screenBase, characterBase);
 }
 
 extern u8 data_02144e68[24];
