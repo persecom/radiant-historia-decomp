@@ -490,17 +490,18 @@ void func_02121138(u8 *animation, u8 *resource, u8 * __restrict model) {
     }
 }
 
-void func_021211b4(u32 *arg0, u8 *arg1, u32 arg2) {
-    u8 *ptr = *(u8 **)(arg1 + 8);
-    s32 frame = *(s32 *)(arg1 + 0);
-    s32 limit = *(u16 *)(ptr + 4) << 12;
+/* Clamp the animation frame and evaluate the selected joint track. */
+void func_021211b4(u32 *jointResult, u8 *animation, u32 nodeIndex) {
+    u8 *resource = *(u8 **)(animation + JOINT_ANIMATION_RESOURCE);
+    s32 frameFx12 = *(s32 *)(animation + JOINT_ANIMATION_FRAME);
+    s32 frameLimitFx12 = *(u16 *)(resource + JOINT_ANIMATION_FRAME_COUNT) << JOINT_ANIMATION_FRAME_SHIFT;
 
-    if (frame >= limit) {
-        frame = limit - 1;
-    } else if (frame < 0) {
-        frame = 0;
+    if (frameFx12 >= frameLimitFx12) {
+        frameFx12 = frameLimitFx12 - 1;
+    } else if (frameFx12 < 0) {
+        frameFx12 = 0;
     }
-    func_02121494(ptr, arg2, frame, arg0);
+    func_02121494(resource, nodeIndex, frameFx12, jointResult);
 }
 
 /* Copy the current model node's translation into a joint result, or mark it as zero. */
