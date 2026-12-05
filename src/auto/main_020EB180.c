@@ -98,14 +98,15 @@ void func_020eb3dc(void) {
 }
 
 void *func_020eb400(void) {
-    u8 *p = (u8 *)func_0210c594(0x28, data_02155c3c);
-    *(u32 *)(p + 0x18) = 1;
-    *(u16 *)(p + 0x1c) = 1;
-    *(u32 *)(p + 0) = 0;
-    *(u32 *)(p + 4) = 0;
-    *(void **)(p + 8) = func_02108844();
-    *(void **)(p + 0x10) = func_0211a810();
-    return p;
+    /* Create an empty 2D character resource with its sprite and cell-transfer slot. */
+    u8 *resource = (u8 *)func_0210c594(CHARACTER2D_RESOURCE_BYTES, data_02155c3c);
+    *(u32 *)(resource + CHARACTER2D_RESOURCE_UNK18) = 1;
+    *(u16 *)(resource + CHARACTER2D_RESOURCE_UNK1C) = 1;
+    *(u32 *)(resource + CHARACTER2D_RESOURCE_FILE) = 0;
+    *(u32 *)(resource + CHARACTER2D_RESOURCE_DATA) = 0;
+    *(void **)(resource + CHARACTER2D_RESOURCE_SPRITE) = func_02108844();
+    *(void **)(resource + CHARACTER2D_RESOURCE_TRANSFER) = func_0211a810();
+    return resource;
 }
 
 extern void func_02005e80(char *, const char *, ...);
