@@ -181,14 +181,15 @@ void func_020ba3f8(void) {
     *(u16 *)(widget + UI_LIST_OWNER_STYLE) = style;
 }
 
+/* Mark item-list entries disabled when their item check returns a nonzero result. */
 void func_020ba4b4(void) {
-    u8 *obj = ui_child_list_get(*(void **)(data_021601ec + 0x4c), 2);
-    u8 *node = func_02111da8(obj);
-    while (node != NULL) {
-        if (func_020ba504(node) != 0) {
-            node[6] |= 1;
+    u8 *itemList = ui_child_list_get(*(void **)(data_021601ec + ITEM_MENU_CHILDREN), 2);
+    u8 *entry = func_02111da8(itemList);
+    while (entry != NULL) {
+        if (func_020ba504(entry) != 0) {
+            entry[ITEM_MENU_ENTRY_FLAGS] |= ITEM_MENU_ENTRY_DISABLED;
         }
-        node = *(u8 **)(node + 0x10);
+        entry = *(u8 **)(entry + 0x10);
     }
 }
 
