@@ -123,21 +123,22 @@ u32 func_02021368(u8 *data, u32 len) {
     return hash;
 }
 
-void func_020213c4(void *ptr, s32 len, u32 key) {
-    u8 *p = (u8 *)ptr;
-    u8 *end = p + len;
-    u8 *kb = (u8 *)&key;
-    u8 k = kb[0] + kb[1] + kb[2] + kb[3];
-    if (k == 0) {
-        k = 0xaa;
+void func_020213c4(void *buffer, s32 length, u32 key) {
+    /* XOR each byte with the sum of the key's bytes, using a nonzero fallback. */
+    u8 *cursor = (u8 *)buffer;
+    u8 *end = cursor + length;
+    u8 *keyBytes = (u8 *)&key;
+    u8 mask = keyBytes[0] + keyBytes[1] + keyBytes[2] + keyBytes[3];
+    if (mask == 0) {
+        mask = BUFFER_XOR_FALLBACK_MASK;
     }
-    if (p >= end) {
+    if (cursor >= end) {
         return;
     }
     do {
-        *p = *p ^ k;
-        p++;
-    } while (p < end);
+        *cursor = *cursor ^ mask;
+        cursor++;
+    } while (cursor < end);
 }
 
 extern s32 func_0210723c(void);
