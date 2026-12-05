@@ -115,6 +115,11 @@ enum AudioDecoderWorkConstants {
     AUDIO_DECODER_SAMPLE_BITS = 0x1ab,
     AUDIO_DECODER_DEFAULT_SAMPLE_BITS = 16
 };
+/* Stream method at 0x24 reports available bytes for the selected channel. */
+typedef struct AudioBitReaderStreamVtable {
+    u8 reserved[0x24];
+    s32 (*availableBytes)(void *, s32);
+} AudioBitReaderStreamVtable;
 /* Word layout of the buffered, big-endian audio bit reader. */
 enum AudioBitReaderLayout {
     AUDIO_BIT_READER_WORK_BYTES = 0x34, AUDIO_BIT_READER_BYTES = 0x2c,
