@@ -105,13 +105,14 @@ void func_02002f9c(void *arg0) {
     func_02008eec(arg0, (void *)0x04000360);
 }
 
-void func_02002fb0(u32 arg0, u32 arg1, u16 arg2, u32 arg3, s32 arg4) {
-    u32 val = arg0 | (arg1 << 16) | (arg3 << 24);
-    if (arg4) {
-        val |= 0x8000;
+/* Set the clear-plane color, alpha, depth, polygon ID and fog enable flag. */
+void func_02002fb0(u32 color, u32 alpha, u16 depth, u32 polygonId, s32 fogEnabled) {
+    u32 clearColor = color | (alpha << GX_CLEAR_ALPHA_SHIFT) | (polygonId << GX_CLEAR_POLYGON_ID_SHIFT);
+    if (fogEnabled) {
+        clearColor |= GX_CLEAR_FOG_ENABLE;
     }
-    *(volatile u32 *)0x04000350 = val;
-    *(volatile u16 *)0x04000354 = arg2;
+    *(volatile u32 *)GX_CLEAR_COLOR_REGISTER = clearColor;
+    *(volatile u16 *)GX_CLEAR_DEPTH_REGISTER = depth;
 }
 
 void func_02002fd8(void) {
