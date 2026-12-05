@@ -276,14 +276,15 @@ void func_020d8558(void) {
     }
 }
 
-void func_020d85f4(u16 *arg) {
-    u16 *dst = func_0210c594(0x14, data_02155c3c);
-    u16 i;
-    for (i = 0; i < 3; i++) {
-        dst[i] = arg[i];
-        dst[i + 3] = arg[i + 3];
+/* Copy a unit's paired affinity values into an owned pending battle record. */
+void func_020d85f4(u16 *affinityValues) {
+    u16 *record = func_0210c594(BATTLE_AFFINITY_RECORD_SIZE, data_02155c3c);
+    u16 index;
+    for (index = 0; index < BATTLE_AFFINITY_VALUE_COUNT; index++) {
+        record[index] = affinityValues[index];
+        record[index + BATTLE_AFFINITY_VALUE_COUNT] = affinityValues[index + BATTLE_AFFINITY_VALUE_COUNT];
     }
-    func_021167f0(data_02160248.unk08, dst);
+    func_021167f0(data_02160248.unk08, record);
 }
 
 /* Copy a unit's drop values into an owned record and append it to the pending list. */
