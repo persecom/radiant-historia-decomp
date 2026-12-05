@@ -145,23 +145,24 @@ void func_02133258(void *arg0) {
     func_02132ca0(data_0215b7b0);
 }
 
-void *func_021332a8(void *arg0) {
-    void *p;
-    void *(*cb)(void *);
-    void *ret;
-    if (arg0 == NULL) {
+/* Return the native file position through the device's tell callback. */
+void *func_021332a8(void *fileHandle) {
+    void *deviceInterface;
+    void *(*tell)(void *);
+    void *position;
+    if (fileHandle == NULL) {
         func_02132ca0(data_0215b7c8);
         return NULL;
     }
-    p = *(void **)arg0;
-    cb = *(void *(**)(void *))((u8 *)p + 0x1c);
-    if (cb != NULL) {
-        ret = cb(*(void **)((u8 *)arg0 + 4));
+    deviceInterface = *(void **)fileHandle;
+    tell = *(void *(**)(void *))((u8 *)deviceInterface + CVFS_DEVICE_TELL_OFFSET);
+    if (tell != NULL) {
+        position = tell(*(void **)((u8 *)fileHandle + CVFS_NATIVE_HANDLE_OFFSET));
     } else {
-        ret = NULL;
+        position = NULL;
         func_02132ca0(data_0215b7e4);
     }
-    return ret;
+    return position;
 }
 
 void *func_02133300(void *arg0, s32 arg1, s32 arg2) {
