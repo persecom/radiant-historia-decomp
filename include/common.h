@@ -3936,6 +3936,12 @@ enum BattleActorMarkerLayout {
     BATTLE_MARKER_SIZE = 32, BATTLE_MARKER_HALF_WIDTH = 16
 };
 /* Battle command highlighting controls the main engine's rear-plane fog. */
+/* Action target queue nodes contain an ID, an actor pointer, and intrusive links. */
+enum BattleActionTargetQueueLayout {
+    BATTLE_ACTION_TARGET_QUEUE = 0x64,
+    BATTLE_ACTION_TARGET_QUEUE_NEXT = 0xc
+};
+
 enum BattleCommandFogLayout {
     BATTLE_COMMAND_FOG_FLAGS = 0x14,
     BATTLE_COMMAND_FOG_ENABLED = 1,
