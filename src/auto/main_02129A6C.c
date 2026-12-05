@@ -425,11 +425,12 @@ void func_0212a53c(u8 *arg0) {
     *(s32 *)(arg0 + 0x4) = 0;
 }
 
-void func_0212a558(u8 *arg0) {
-    if (*(s32 *)(arg0 + 0x4) == 3) {
-        func_02129878(*(void **)(arg0 + 0x8));
-        *(s32 *)(arg0 + 0x8c) = 0;
-        *(s32 *)(arg0 + 0x4) = 0;
+void func_0212a558(u8 *decoder) {
+    /* Release a completed decode job and reset the output buffer position and state. */
+    if (*(s32 *)(decoder + ADX_STREAM_STATE) == ADX_STREAM_BLOCK_READY) {
+        func_02129878(*(void **)(decoder + ADX_STREAM_JOB));
+        *(s32 *)(decoder + ADXB_OUTPUT_BUFFER_POSITION) = 0;
+        *(s32 *)(decoder + ADX_STREAM_STATE) = 0;
     }
 }
 
