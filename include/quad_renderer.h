@@ -203,6 +203,8 @@ enum PromptSpecialTextRowConstant {
 };
 
 /* World-map marker rendering uses byte offsets into the map and point records. */
+/* Allocated map marker records start with a 16-bit script selection ID. */
+enum { WORLD_MAP_MARKER_RECORD_BYTES = 0x1c };
 enum WorldMapMarkerConstant {
     WORLD_MAP_OFFSET_X = 0x44, WORLD_MAP_OFFSET_Y = 0x48,
     WORLD_MAP_SCALE = 0x6c, WORLD_MAP_MARKER_LIST = 0x124,
