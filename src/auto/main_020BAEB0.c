@@ -1,5 +1,6 @@
 /* 28 functions from 0x020BA63C to 0x020BB558 (main), found by ds-decomp. */
 #include "common.h"
+#include "gx_registers.h"
 extern u8 *data_02160204;
 extern u16 data_021626a8,data_021628f8,data_021626aa;
 extern s32 func_02064b3c(s32,s32,s32,s32);
@@ -96,8 +97,9 @@ void func_020baeb0(void) {
 }
 
 void func_020bafb4(void) {
-    *(volatile u32 *)0x0400001c = 0;
-    *(volatile u32 *)0x04000000 = (*(volatile u32 *)0x04000000 & ~0x1f00) | 0x1f00;
+    /* Reset main BG3 scrolling and enable all backgrounds and sprites for the menu. */
+    *(volatile u32 *)GX_REG_BG3_SCROLL = 0;
+    *(volatile u32 *)GX_REG_DISPCNT = (*(volatile u32 *)GX_REG_DISPCNT & ~GX_DISPLAY_PLANES_MASK) | GX_DISPLAY_PLANES_MASK;
 }
 
 void func_020bafdc(void) {
