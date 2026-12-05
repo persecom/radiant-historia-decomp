@@ -224,13 +224,14 @@ void func_02116ad8(void *heap) {
 }
 
 void func_02116af0(void *region, void *block) {
-    u8 *b = (u8 *)block;
-    u16 offset = (*(u16 *)(b + 2) >> 8) & 0x7f;
-    u32 size;
-    *(u8 **)region = b - offset;
-    size = *(u32 *)(b + 4);
-    size += (u32)(b + 0x10);
-    *(u8 **)((u8 *)region + 4) = (u8 *)size;
+    /* Recover the full block region, including its leading alignment gap. */
+    ExpHeapFreeBlock *blockHeader = (ExpHeapFreeBlock *)block;
+    u16 alignmentGap = (blockHeader->attribute >> 8) & (EXP_HEAP_ALIGNMENT_GAP_MASK >> 8);
+    u32 endAddress;
+    ((ExpHeapRegion *)region)->start = (u8 *)blockHeader - alignmentGap;
+    endAddress = blockHeader->blockSize;
+    endAddress += (u32)((u8 *)blockHeader + EXP_HEAP_BLOCK_HEADER_SIZE);
+    ((ExpHeapRegion *)region)->end = (u8 *)endAddress;
 }
 
 void *func_02116b1c(void *list, void *block) {
