@@ -2398,7 +2398,7 @@ enum BackupMessageLayout {
 /* Renderer core records retain the selected surface and cached VRAM bases. */
 /* Word indices in the lid-monitor callback registration block. */
 enum LidMonitorLayout {
-    LID_MONITOR_STATE = 0, LID_MONITOR_CALLBACK_0 = 3,
+    LID_MONITOR_STATE = 0, LID_MONITOR_LCD_DISABLED = 2, LID_MONITOR_CALLBACK_0 = 3,
     LID_MONITOR_CALLBACK_0_ARGUMENT = 4, LID_MONITOR_CALLBACK_1 = 7,
     LID_MONITOR_CALLBACK_1_ARGUMENT = 8, LID_MONITOR_UPDATE = 11,
     LID_MONITOR_PRIORITY = 12, LID_MONITOR_UPDATE_PRIORITY = 9999
