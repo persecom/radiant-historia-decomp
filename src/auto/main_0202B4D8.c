@@ -297,18 +297,19 @@ void func_0202bdbc(void *arg0) {
     }
 }
 
-void *func_0202bdf0(void *arg0, u32 arg1, u8 arg2) {
-    u8 *entry = NULL;
-    if (arg1 <= 0xb) {
-        u8 *node;
-        entry = *(u8 **)(data_02160244 + arg1 * 4 + 8);
-        *(u8 *)(entry + 2) += 1;
-        node = func_0210c594(0x10, (void *)data_02155c3c);
-        *(void **)(node + 0) = arg0;
-        *(u8 *)(node + 4) = arg2;
-        func_021167f0(entry + 0x10, node);
+/* Add an actor and its footprint part to a battle-grid cell's occupant list. */
+void *func_0202bdf0(void *actor, u32 cellIndex, u8 footprintPart) {
+    u8 *cell = NULL;
+    if (cellIndex <= 0xb) {
+        u8 *occupant;
+        cell = *(u8 **)(data_02160244 + cellIndex * 4 + BATTLE_GRID_CELL_TABLE);
+        *(u8 *)(cell + BATTLE_GRID_CELL_OCCUPANT_COUNT) += 1;
+        occupant = func_0210c594(0x10, (void *)data_02155c3c);
+        *(void **)(occupant + BATTLE_GRID_OCCUPANT_ACTOR) = actor;
+        *(u8 *)(occupant + 4) = footprintPart;
+        func_021167f0(cell + BATTLE_GRID_CELL_OCCUPANTS, occupant);
     }
-    return entry;
+    return cell;
 }
 
 /* Remove an actor's occupant node from the specified battle-grid cell. */
