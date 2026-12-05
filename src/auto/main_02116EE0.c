@@ -79,6 +79,7 @@ void* func_02116fd0(void* start, u32 size, u16 options)
     return func_02116ba0(start, (void*)end, options);
 }
 
+/* Allocate at least one word; the alignment sign selects the heap's head or tail. */
 void* func_02117008(void* heap, u32 size, s32 alignment)
 {
     extern void* func_02116d7c(void*, u32, s32);
