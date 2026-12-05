@@ -214,19 +214,20 @@ void func_020f4bd0(void *arg0) {
     }
 }
 
-s32 func_020f4be4(u32 *arg0, u32 *arg1) {
-    u32 a = arg1[0];
-    u32 e = arg1[4];
-    u32 b = arg1[1];
-    u32 c = arg1[2];
-    u32 d = arg1[3];
-    arg0[2] = a;
-    arg0[6] = e;
-    arg0[3] = b;
-    arg0[4] = c;
-    arg0[5] = d;
-    arg0[0] = e | (b | (a << 10));
-    *(u16 *)(arg0 + 1) = (c | 0x800) | (d << 12);
+/* Cache the sprite resource fields and pack their initial OAM attributes. */
+s32 func_020f4be4(u32 *oamData, u32 *parameters) {
+    u32 objectMode = parameters[0];
+    u32 colorBits = parameters[4];
+    u32 shapeAndSize = parameters[1];
+    u32 tileIndex = parameters[2];
+    u32 palette = parameters[3];
+    oamData[2] = objectMode;
+    oamData[6] = colorBits;
+    oamData[3] = shapeAndSize;
+    oamData[4] = tileIndex;
+    oamData[5] = palette;
+    oamData[0] = colorBits | (shapeAndSize | (objectMode << SPRITE_OAM_MODE_SHIFT));
+    *(u16 *)(oamData + 1) = (tileIndex | SPRITE_OAM_DEFAULT_PRIORITY) | (palette << SPRITE_OAM_PALETTE_SHIFT);
     return 1;
 }
 
