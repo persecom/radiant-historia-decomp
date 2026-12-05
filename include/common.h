@@ -3938,6 +3938,14 @@ enum BattleActorMarkerLayout {
 /* Battle command highlighting controls the main engine's rear-plane fog. */
 /* Action target queue nodes contain an ID, an actor pointer, and intrusive links. */
 /* Sound manager retains its archive heap and optional streaming state. */
+/* Nitro 3D files store a block-offset table after their binary header. */
+enum NitroModelFileLayout {
+    NITRO3D_FILE_HEADER_SIZE = 0xc,
+    NITRO3D_MODEL_SET_DICTIONARY = 8,
+    NITRO3D_MODEL_SET_COUNT = 9,
+    NITRO3D_MODEL_SET_ENTRY_OFFSET = 0xe
+};
+
 enum SoundManagerLayout {
     SOUND_MANAGER_ARCHIVE_HEAP = 0,
     SOUND_MANAGER_STREAM_STATE = 0x14
