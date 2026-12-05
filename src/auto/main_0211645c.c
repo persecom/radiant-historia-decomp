@@ -25,26 +25,20 @@ extern void linked_list_remove(void *, void *);
 extern s32 func_02008128(void);
 extern void func_0200813c(s32);
 
-void func_02116488(u8 *arg0, s32 arg1) {
-    typedef struct {
-        u8 pad[0x118];
-        s32 b0 : 1;
-        s32 b1 : 1;
-        s32 b2 : 1;
-        s32 b3 : 1;
-    } SndStrmPlayer;
-    SndStrmPlayer *p = (SndStrmPlayer *)arg0;
-    if (!p->b1) {
-        func_021164e0(arg0);
+/* Stop immediately when idle or requested, otherwise fade the stream volume to zero. */
+void func_02116488(u8 *player, s32 fadeFrames) {
+    SoundStreamPlayerStatus *status = (SoundStreamPlayerStatus *)player;
+    if (!status->playing) {
+        func_021164e0(player);
         return;
     }
-    if (arg1 == 0) {
-        func_021164e0(arg0);
+    if (fadeFrames == 0) {
+        func_021164e0(player);
         return;
     }
-    func_02116720(arg0 + 0xf0, 0, arg1);
-    p->b3 = 1;
-    *(void **)(arg0 + 0x158) = NULL;
+    func_02116720(player + SOUND_STREAM_VOLUME_FADE_OFFSET, 0, fadeFrames);
+    status->fadingOut = 1;
+    *(void **)(player + 0x158) = NULL;
 }
 
 /* Stop playback, invoke the stream stop callback, and release queued work under both mutexes. */
