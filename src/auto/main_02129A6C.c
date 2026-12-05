@@ -1,6 +1,7 @@
 /* 57 functions from 0x02129A6C to 0x0212A9FC (main), found by ds-decomp. */
 #include "common.h"
 #include "cri_key_hash.h"
+#include "adx_header.h"
 extern char data_02156a84[], data_02156aa4[], data_02156ac4[], data_02156ae4[];
 extern void func_0212be08(void *,void *);
 extern s32 func_0212b5ac(void *,s32,void *,void *,void *,void *,void *,void *,void *,void *);
@@ -223,14 +224,15 @@ void func_0212a0e4(u8 *decoder) {
     *(u8 *)(decoder+223)=0;
 }
 
-s32 func_0212a180(void *arg0, u8 *arg1, u32 arg2) {
-    u16 v;
-    func_02129c6c(arg0);
-    v = (arg1[0] << 8) | arg1[1];
-    if (v != 0x8000) {
+/* Reset header extension state, validate ADX magic, and parse the supplied header. */
+s32 func_0212a180(void *decoder, u8 *headerData, u32 headerSize) {
+    u16 magic;
+    func_02129c6c(decoder);
+    magic = (headerData[0] << 8) | headerData[1];
+    if (magic != ADX_HEADER_MAGIC) {
         return -1;
     }
-    return func_02129db4(arg0, arg1, arg2);
+    return func_02129db4(decoder, headerData, headerSize);
 }
 
 void func_0212a1c8(u8 *arg0, u32 arg1, u32 arg2) {
