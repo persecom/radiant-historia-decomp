@@ -483,9 +483,10 @@ void func_02010f58(u32 cardId) {
     }
 }
 
-void func_02010fa8(s32 arg0, s32 arg1) {
-    while (func_0200a6e4(0xe, arg0, 0) != 0) {
-        WaitByLoop(arg1);
+/* Retry the card-removal FIFO message, delaying between unsuccessful sends. */
+void func_02010fa8(s32 message, s32 retryDelay) {
+    while (func_0200a6e4(CARD_REMOVAL_FIFO_TAG, message, 0) != 0) {
+        WaitByLoop(retryDelay);
     }
 }
 
