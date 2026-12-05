@@ -372,16 +372,17 @@ void func_02125b78(void *arg0) {
     func_02126970(*func_02125dc4(arg0));
 }
 
-void func_02125bd4(void *arg0, s32 arg1) {
+void func_02125bd4(void *playerHandle, s32 pause) {
+    /* Validate the CRISS player handle before changing its pause state. */
     if (!data_02173194) {
-        func_02125e68(data_021561f4[6], data_021561f4[1]);
+        func_02125e68(data_021561f4[CRISS_PAUSE_FUNCTION_NAME], data_021561f4[CRISS_FADE_NOT_INITIALIZED]);
         return;
     }
-    if (arg0 == NULL) {
-        func_02125e68(data_021561f4[6], data_021561f4[5]);
+    if (playerHandle == NULL) {
+        func_02125e68(data_021561f4[CRISS_PAUSE_FUNCTION_NAME], data_021561f4[CRISS_FADE_NULL_HANDLE]);
         return;
     }
-    func_02126998(*func_02125dc4(arg0), arg1);
+    func_02126998(*func_02125dc4(playerHandle), pause);
 }
 
 double func_0201e6b4(double);
