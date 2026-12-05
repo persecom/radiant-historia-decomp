@@ -381,12 +381,13 @@ void func_02113b68(u32 ownerTag, u32 instanceTag, s32 fadeFrames) {
     }
 }
 
-void func_02113bcc(s32 arg0) {
-    s32 i;
-    for (i = 0; i < 16; i++) {
-        UnkEntry_0216bfe4 *entry = (UnkEntry_0216bfe4 *)&data_0216bfe4[i * 0x44];
-        if (entry->flag_2c != 0) {
-            func_021140b8(entry, arg0);
+void func_02113bcc(s32 fadeTicks) {
+    /* Stop every occupied sound slot, fading its volume when a duration is supplied. */
+    s32 slotIndex;
+    for (slotIndex = 0; slotIndex < ACTIVE_SOUND_SLOT_COUNT; slotIndex++) {
+        UnkEntry_0216bfe4 *sound = (UnkEntry_0216bfe4 *)&data_0216bfe4[slotIndex * ACTIVE_SOUND_SLOT_BYTES];
+        if (sound->flag_2c != 0) {
+            func_021140b8(sound, fadeTicks);
         }
     }
 }
