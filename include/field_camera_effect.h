@@ -22,6 +22,8 @@ typedef struct FieldCameraPath {
 
 /* Linear interpolation stores start/end integer vectors and the latest result. */
 enum FieldCameraLinearMotionOffset {
+    FIELD_CAMERA_LINEAR_TRACKS = 0x54, FIELD_CAMERA_LINEAR_TRACK_COUNT = 3,
+    FIELD_CAMERA_LINEAR_TRACK_BYTES = 0x2c,
     FIELD_CAMERA_LINEAR_DURATION = 0, FIELD_CAMERA_LINEAR_FRACTION = 4,
     FIELD_CAMERA_LINEAR_START = 8, FIELD_CAMERA_LINEAR_END = 0x14,
     FIELD_CAMERA_LINEAR_VECTOR_BYTES = 0xc,
