@@ -397,11 +397,12 @@ void func_020ddfd0(u8 *actor, s32 flagValue) {
     }
 }
 
+/* Clear field 0x192 for every actor in the battle actor list. */
 void func_020de078(void) {
-    u8 *node = *(u8 **)(data_02160a68.unk04 + 0x70);
-    while (node != NULL) {
-        *(u8 *)(node + 0x192) = 0;
-        node = *(u8 **)(node + 0x13c);
+    u8 *actor = *(u8 **)(data_02160a68.unk04 + BATTLE_SCENE_ACTORS_70);
+    while (actor != NULL) {
+        *(u8 *)(actor + 0x192) = 0;
+        actor = *(u8 **)(actor + BATTLE_ACTOR_NEXT_70);
     }
 }
 
