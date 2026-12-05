@@ -86,11 +86,12 @@ void func_0206643c(void) {
 }
 
 void func_02066594(void) {
-    void *node;
-    while ((node = *(void **)(data_021600e0[1] + 0x10c)) != NULL) {
-        linked_list_remove(data_021600e0[1] + 0x10c, node);
-        if (node != NULL) {
-            func_0210c5dc(node);
+    /* Remove and free every node owned by the grid view's node list. */
+    void *entry;
+    while ((entry = *(void **)(data_021600e0[1] + UI_GRID_NODE_LIST)) != NULL) {
+        linked_list_remove(data_021600e0[1] + UI_GRID_NODE_LIST, entry);
+        if (entry != NULL) {
+            func_0210c5dc(entry);
         }
     }
 }
