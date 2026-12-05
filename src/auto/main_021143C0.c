@@ -232,15 +232,16 @@ void func_02114728(UnkStruct_02114728 *stream, s32 volume) {
     }
 }
 
-void func_02114794(UnkStruct_02114728 *arg0, s32 arg1, s32 arg2) {
-    s32 val;
-    if (arg1 > arg0->unk_50 - 1) {
+void func_02114794(SoundStreamBufferState *stream, s32 channelIndex, s32 attenuation) {
+    /* Apply a channel's attenuation together with the stream volume to its hardware gain. */
+    s32 hardwareVolume;
+    if (channelIndex > stream->channelCount - 1) {
         return;
     }
-    arg1 = arg0->unk_54[arg1];
-    *(s32 *)(data_0216c8f8 + arg1 * 8) = arg2;
-    val = func_0200a108(arg0->unk_44 + arg2);
-    func_0200968c(1u << arg1, val & 0xff, val >> 8);
+    channelIndex = stream->channels[channelIndex];
+    *(s32 *)(data_0216c8f8 + channelIndex * 8) = attenuation;
+    hardwareVolume = func_0200a108(stream->volume + attenuation);
+    func_0200968c(1u << channelIndex, hardwareVolume & 0xff, hardwareVolume >> SOUND_VOLUME_DIVIDER_SHIFT);
 }
 
 void func_021147e8(u8 *arg0, s32 arg1, s32 arg2) {
