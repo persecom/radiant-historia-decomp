@@ -2390,6 +2390,13 @@ enum AcsSoundPollLayout {
 };
 
 /* Field HUD numbers preserve placement and digit style when their value changes. */
+/* Equipment menu's separately allocated working state. */
+enum EquipmentMenuWorkLayout {
+    EQUIPMENT_MENU_WORK = 0x44,
+    EQUIPMENT_MENU_WORK_SIZE = 0x38,
+    EQUIPMENT_MENU_WORK_UNK_02 = 2
+};
+
 enum FieldHudNumberLayout {
     FIELD_HUD_NUMBER_ID = 0, FIELD_HUD_NUMBER_X = 8, FIELD_HUD_NUMBER_Y = 0xa,
     FIELD_HUD_NUMBER_DEPTH = 0xc, FIELD_HUD_NUMBER_SPACING = 0xe,
