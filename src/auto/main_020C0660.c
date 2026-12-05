@@ -273,17 +273,18 @@ void func_020c0d98(void) {
 }
 
 void func_020c0e08(void) {
-    u8 *g = (u8 *)&data_02160218;
-    u8 *q = *(u8 **)(*(u8 **)(g + 4) + 4);
-    while (q != NULL) {
-        u8 *next = *(u8 **)(q + 8);
-        func_020ddb54(*(u16 *)q);
+    /* Destroy every actor referenced by the tracked actor list and release its tracking node. */
+    u8 *manager = (u8 *)&data_02160218;
+    u8 *entry = *(u8 **)(*(u8 **)(manager + 4) + 4);
+    while (entry != NULL) {
+        u8 *nextEntry = *(u8 **)(entry + 8);
+        func_020ddb54(*(u16 *)entry);
         func_020dd51c();
-        linked_list_remove(*(u8 **)(g + 4) + 4, q);
-        if (q != NULL) {
-            func_0210c5dc(q);
+        linked_list_remove(*(u8 **)(manager + 4) + 4, entry);
+        if (entry != NULL) {
+            func_0210c5dc(entry);
         }
-        q = next;
+        entry = nextEntry;
     }
 }
 
