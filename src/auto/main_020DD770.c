@@ -571,12 +571,13 @@ void func_020de4b4(void *arg0) {
     func_021167f0(data_02160a70, node);
 }
 
+/* Remove and free every pointer registry node, retaining the list header. */
 void func_020de4ec(void) {
-    void *node;
-    while ((node = *(void **)data_02160a70) != NULL) {
-        linked_list_remove(data_02160a70, node);
-        if (node != NULL) {
-            func_0210c5dc(node);
+    void *registryNode;
+    while ((registryNode = *(void **)data_02160a70) != NULL) {
+        linked_list_remove(data_02160a70, registryNode);
+        if (registryNode != NULL) {
+            func_0210c5dc(registryNode);
         }
     }
 }
