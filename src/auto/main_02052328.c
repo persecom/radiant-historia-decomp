@@ -209,17 +209,18 @@ s32 func_020529ac(void *position, s32 facingAngle, s32 targetPosition) {
     return 0;
 }
 
-u32 func_02052a54(void *arg0, s32 arg1) {
-    s32 p;
-    u32 ret = 0;
-    s32 a = func_020dd9b4(arg0, &p);
-    if (p != 0) {
-        ret |= 2;
+/* Return bit 1 for a pending animation resource and bit 0 for a matching frame. */
+u32 func_02052a54(void *actor, s32 expectedFrame) {
+    s32 pendingAnimation;
+    u32 flags = 0;
+    s32 animation = func_020dd9b4(actor, &pendingAnimation);
+    if (pendingAnimation != 0) {
+        flags |= 2;
     }
-    if (arg1 == func_02117d80(a)) {
-        ret |= 1;
+    if (expectedFrame == func_02117d80(animation)) {
+        flags |= 1;
     }
-    return ret;
+    return flags;
 }
 extern void func_02053824(void *);
 extern void func_02052d30(void *);
