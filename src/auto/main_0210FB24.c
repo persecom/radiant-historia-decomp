@@ -105,19 +105,19 @@ void func_0210fd24(u32 *arg0, u32 arg1) {
 
 void func_0210fd38(u32 *batch, u32 destination, u32 source, u32 byteCount) {
     /* Merge contiguous transfers, queueing the previous span when either address changes. */
-    u32 pendingBytes = batch[3];
+    u32 pendingBytes = batch[TRANSFER_BATCH_BYTES];
     if (pendingBytes != 0) {
-        u32 pendingSource = batch[2];
+        u32 pendingSource = batch[TRANSFER_BATCH_SOURCE];
         u32 sourceEnd = pendingSource + pendingBytes;
-        if (sourceEnd == source && destination == batch[1] + pendingBytes) {
-            batch[3] = pendingBytes + byteCount;
+        if (sourceEnd == source && destination == batch[TRANSFER_BATCH_DESTINATION] + pendingBytes) {
+            batch[TRANSFER_BATCH_BYTES] = pendingBytes + byteCount;
             return;
         }
-        func_021254a8(batch[0], batch[1], pendingSource, pendingBytes);
+        func_021254a8(batch[TRANSFER_BATCH_OPERATION], batch[TRANSFER_BATCH_DESTINATION], pendingSource, pendingBytes);
     }
-    batch[2] = source;
-    batch[1] = destination;
-    batch[3] = byteCount;
+    batch[TRANSFER_BATCH_SOURCE] = source;
+    batch[TRANSFER_BATCH_DESTINATION] = destination;
+    batch[TRANSFER_BATCH_BYTES] = byteCount;
 }
 
 extern void *ui_child_list_get(void *, u32);
