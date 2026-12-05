@@ -514,12 +514,13 @@ void func_0212c464(void) {
 }
 
 void func_0212c478(void) {
-    if (data_02173de4[2] != 0) {
-        ((void (*)(u32))data_02173de4[2])(data_02173de4[1]);
+    /* Invoke the callbacks before and after the ADXT backend service hook. */
+    if (data_02173de4[ADXT_SERVICE_BEFORE_CALLBACK] != 0) {
+        ((void (*)(u32))data_02173de4[ADXT_SERVICE_BEFORE_CALLBACK])(data_02173de4[ADXT_SERVICE_BEFORE_CONTEXT]);
     }
     func_0212e600();
-    if (data_02173de4[0] != 0) {
-        ((void (*)(u32))data_02173de4[0])(data_02173de4[3]);
+    if (data_02173de4[ADXT_SERVICE_AFTER_CALLBACK] != 0) {
+        ((void (*)(u32))data_02173de4[ADXT_SERVICE_AFTER_CALLBACK])(data_02173de4[ADXT_SERVICE_AFTER_CONTEXT]);
     }
 }
 
