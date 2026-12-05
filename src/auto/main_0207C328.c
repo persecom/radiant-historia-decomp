@@ -342,17 +342,18 @@ void func_0207c9bc(u8 *blastCenter)
     }
 }
 
+/* Unlink and free all pending field destruction requests. */
 void func_0207cbac(void) {
-    u8 *node = *(u8 **)((u8 *)data_021600f0 + 8);
-    u8 *child = *(u8 **)(node + 0x18);
-    if (child == NULL) return;
-    while (child != NULL) {
-        u8 *next = *(u8 **)(child + 0x10);
-        linked_list_remove(node + 0x18, child);
-        if (child != NULL) {
-            func_0210c5dc(child);
+    u8 *manager = *(u8 **)((u8 *)data_021600f0 + 8);
+    u8 *request = *(u8 **)(manager + FIELD_DESTRUCTION_LIST);
+    if (request == NULL) return;
+    while (request != NULL) {
+        u8 *next = *(u8 **)(request + FIELD_DESTRUCTION_NEXT);
+        linked_list_remove(manager + FIELD_DESTRUCTION_LIST, request);
+        if (request != NULL) {
+            func_0210c5dc(request);
         }
-        child = next;
+        request = next;
     }
 }
 
