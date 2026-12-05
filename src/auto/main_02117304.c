@@ -224,14 +224,15 @@ s32 func_02117674(void *resourceFile, void **cellBankOut) {
     return 0;
 }
 
-void *func_021176b0(u8 *arg0, u32 arg1) {
-    if (arg1 >= *(u16 *)arg0) {
+void *func_021176b0(u8 *cellBank, u32 cellIndex) {
+    /* Locate a cell using the bank's record size, which includes optional bounds. */
+    if (cellIndex >= *(u16 *)cellBank) {
         return NULL;
     }
-    if (*(u16 *)(arg0 + 2) & 1) {
-        return *(u8 **)(arg0 + 4) + (arg1 << 4);
+    if (*(u16 *)(cellBank + CELL_BANK_ATTRIBUTES) & CELL_BANK_HAS_BOUNDS) {
+        return *(u8 **)(cellBank + CELL_BANK_CELLS) + (cellIndex << CELL_WITH_BOUNDS_SIZE_SHIFT);
     }
-    return *(u8 **)(arg0 + 4) + (arg1 << 3);
+    return *(u8 **)(cellBank + CELL_BANK_CELLS) + (cellIndex << CELL_WITHOUT_BOUNDS_SIZE_SHIFT);
 }
 
 /* Unpack cell OAM pointers and optional transfer and extension tables in place. */
