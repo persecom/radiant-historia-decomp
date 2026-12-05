@@ -54,4 +54,10 @@ enum SpriteOamBinding {
     SPRITE_OAM_PRIORITY_MASK = 0xc00,
     SPRITE_OAM_PRIORITY_SHIFT = 10
 };
+/* OAM resource inputs are mode, packed shape/size, tile index, palette, and color bits. */
+enum SpriteOamBuild {
+    SPRITE_OAM_MODE_SHIFT = 10,
+    SPRITE_OAM_PALETTE_SHIFT = 12,
+    SPRITE_OAM_DEFAULT_PRIORITY = 0x800
+};
 #endif
