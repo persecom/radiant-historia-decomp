@@ -163,13 +163,14 @@ void func_020d2b78(BattleActorRadialMotion *actor, BattleActorFormationAnchor *a
     func_020ddd8c(actor);
 }
 
-void func_020d2bf0(UnkA *a, Unk_020895a0 *b, s32 c, s32 d) {
-    s32 idx = c >> 4;
-    a->unk24 = b->unk0 + d * gSinCosTable[idx * 2 + 1];
-    a->unk28 = b->unk4;
-    a->unk2c = b->unk8 + d * gSinCosTable[idx * 2];
-    a->unk92 = func_020ddcb0(a, &a->unk24);
-    func_020ddd8c(a);
+void func_020d2bf0(BattleActorRadialMotion *actor, ActorMotionVec3 *center, s32 angle, s32 radius) {
+    /* Set a radial destination and update the actor's heading and horizontal velocity. */
+    s32 angleIndex = angle >> 4;
+    actor->destinationX = center->x + radius * gSinCosTable[angleIndex * 2 + 1];
+    actor->destinationY = center->y;
+    actor->destinationZ = center->z + radius * gSinCosTable[angleIndex * 2];
+    actor->heading = func_020ddcb0(actor, &actor->destinationX);
+    func_020ddd8c(actor);
 }
 
 void func_020d2c54(UnkA *a, Unk_020895a0 *b) {
