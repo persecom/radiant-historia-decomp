@@ -72,4 +72,14 @@ enum FieldActorProximityLayout {
 enum FieldActorActionListLayout {
     FIELD_MANAGER_ACTION_ACTORS = 0x40, FIELD_ACTOR_ACTION_NEXT = 0x13c
 };
+/* Touch history is indexed in halfwords; samples contain coordinates, contact and validity. */
+typedef struct FieldTouchHalfwordPair {
+    unsigned short first, second;
+} FieldTouchHalfwordPair;
+enum FieldTouchHistoryLayout {
+    FIELD_TOUCH_PRESSED = 0, FIELD_TOUCH_RELEASED = 1,
+    FIELD_TOUCH_PREVIOUS_X = 4, FIELD_TOUCH_PREVIOUS_CONTACT = 6,
+    FIELD_TOUCH_CURRENT_X = 8, FIELD_TOUCH_CURRENT_CONTACT = 10,
+    FIELD_TOUCH_SAMPLE_BYTES = 8
+};
 #endif
