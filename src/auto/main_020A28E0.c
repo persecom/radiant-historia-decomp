@@ -88,11 +88,12 @@ void func_020a29dc(u16 arg0) {
     *(u8 *)((u8 *)p + 0xc) = 0;
 }
 
+/* Allocate time-move event entries with IDs 1 through 61 and append them to the event list. */
 void func_020a2a08(void) {
-    u16 i;
-    u8 *base = (u8 *)data_021600b0[0];
-    for (i = 0; i < 0x3d; i++) {
-        func_021167f0(base + 0x140, ((void *(*)(u16))func_020a29dc)((u16)(i + 1)));
+    u16 eventIndex;
+    u8 *timeMoveState = (u8 *)data_021600b0[0];
+    for (eventIndex = 0; eventIndex < TIME_MOVE_EVENT_COUNT; eventIndex++) {
+        func_021167f0(timeMoveState + TIME_MOVE_EVENT_LIST, ((void *(*)(u16))func_020a29dc)((u16)(eventIndex + 1)));
     }
 }
 
