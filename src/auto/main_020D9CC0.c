@@ -45,17 +45,18 @@ extern void func_020d9da8(u32);
 extern void func_020d9ea8(u32, s32);
 extern void func_020d914c(s32);
 
-void func_020d9cc0(void *arg0) {
-    s32 *p = (s32 *)arg0;
+/* Slide the camera target height toward 48 or 65 according to battle UI state. */
+void func_020d9cc0(void *targetPosition) {
+    s32 *target = (s32 *)targetPosition;
     if (func_020e27ec() != 0) {
-        p[1] -= 0x5000;
-        if ((p[1] >> 12) < 0x30) {
-            p[1] = 0x30000;
+        target[1] -= 0x5000;
+        if ((target[1] >> 12) < 0x30) {
+            target[1] = 0x30000;
         }
     } else {
-        p[1] += 0x5000;
-        if ((p[1] >> 12) > 0x41) {
-            p[1] = 0x41000;
+        target[1] += 0x5000;
+        if ((target[1] >> 12) > 0x41) {
+            target[1] = 0x41000;
         }
     }
 }
