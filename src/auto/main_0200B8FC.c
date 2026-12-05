@@ -125,17 +125,18 @@ s32 func_0200baa4(u8 *arg0) {
     return func_0200afb4(arg0, 8, 1);
 }
 
-u32 func_0200bab8(u8 *arg0) {
-    u32 ret = 0;
-    if (func_0200d460(arg0, &ret) == 0) {
-        u32 sp0;
-        *(u32 **)(arg0 + 0x10) = &sp0;
-        sp0 = 0;
-        if (func_0200afb4(arg0, 0xf, 1) != 0) {
-            ret = sp0;
+/* Obtain the file length directly for memory archives, or issue a synchronous query. */
+u32 func_0200bab8(u8 *file) {
+    u32 fileLength = 0;
+    if (func_0200d460(file, &fileLength) == 0) {
+        u32 queriedLength;
+        *(u32 **)(file + FS_FILE_ARGUMENTS_OFFSET) = &queriedLength;
+        queriedLength = 0;
+        if (func_0200afb4(file, FS_COMMAND_GET_FILE_LENGTH, 1) != 0) {
+            fileLength = queriedLength;
         }
     }
-    return ret;
+    return fileLength;
 }
 
 s32 func_0200bb10(u8 *arg0, u32 arg1, u32 arg2) {
