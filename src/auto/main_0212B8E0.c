@@ -447,14 +447,15 @@ void func_0212c200(void) {
     }
 }
 
-void func_0212c2d8(u8 *arg0, void *arg1, u32 arg2, u32 arg3) {
-    u32 x = *(u32 *)(arg0 + 0x94);
-    if (arg0 == NULL) {
+void func_0212c2d8(u8 *player, void *filename, u32 rangeStart, u32 rangeLength) {
+    /* Queue a filename range for ADXT playback and report parameter or entry errors. */
+    u32 filenameReader = *(u32 *)(player + ADXT_FILENAME_READER);
+    if (player == NULL) {
         func_0212bda8(data_02156c28);
         return;
     }
-    if (func_0212e604(x, arg1, 0, arg2, arg3) < 0) {
-        func_0212be08(data_02156c58, arg1);
+    if (func_0212e604(filenameReader, filename, 0, rangeStart, rangeLength) < 0) {
+        func_0212be08(data_02156c58, filename);
     }
 }
 
