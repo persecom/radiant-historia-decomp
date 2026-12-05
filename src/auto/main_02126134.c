@@ -328,8 +328,9 @@ s32 func_02126868(s32 soundConfig, s32 workMemory, s32 workSize) {
     return soundHandle;
 }
 
-s32 func_0212689c(s32 arg0, s32 arg1, s32 arg2) {
-    return func_02126010(data_02156580[1], arg0, arg1, arg2);
+/* Create a sound object on the default sound server using the supplied work memory. */
+s32 func_0212689c(s32 soundConfig, s32 workMemory, s32 workSize) {
+    return func_02126010(data_02156580[1], soundConfig, workMemory, workSize);
 }
 
 extern void func_02126c18(void);
