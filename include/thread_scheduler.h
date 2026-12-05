@@ -41,6 +41,14 @@ enum SystemTickConstant {
     SYSTEM_TICK_OVERFLOW_OFFSET = 8, SYSTEM_TICK_TIMER_IRQ = 8,
     SYSTEM_TICK_HALF_PERIOD = 0x8000, SYSTEM_TICK_LOW_BITS = 16
 };
+/* Recursive mutex state packs a 24-bit lock count and an 8-bit kind. */
+typedef struct OsRecursiveMutex {
+    void *waitHead;
+    void *waitTail;
+    void *owner;
+    u32 lockCount : 24;
+    u32 kind : 8;
+} OsRecursiveMutex;
 /* Mutex acquisition records which mutex the current thread is waiting to own. */
 enum ThreadMutexLayout {
     THREAD_WAITING_MUTEX = 0x84,
