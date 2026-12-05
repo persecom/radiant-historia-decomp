@@ -618,10 +618,11 @@ void func_0212c808(u8 *arg0) {
 #pragma optimize_for_size off
 extern void *memset(void *, int, unsigned long);
 #pragma intrinsics on
+/* Clear the ADX stream pool when its last initialization reference is released. */
 void func_0212c5cc(void) {
-    volatile u32 *p = data_02173df4;
-    p[4]--;
-    if (p[4] != 0) return;
+    volatile u32 *streamService = data_02173df4;
+    streamService[4]--;
+    if (streamService[4] != 0) return;
     __clear(data_02173e08, 720);
 }
 void func_0212c624(void *arg0) {
