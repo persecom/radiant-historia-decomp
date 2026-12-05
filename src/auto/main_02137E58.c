@@ -92,6 +92,7 @@ void func_02137eac(void) {
 }
 
 #pragma intrinsic on
+/* Clear shared SVM storage on first initialization, then acquire an initialization reference. */
 void func_02137ec4(void) {
     if (data_02176400 == 0) {
         __clear(data_02176404, sizeof(data_02176404));
