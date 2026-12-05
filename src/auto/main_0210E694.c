@@ -151,18 +151,19 @@ void *func_0210e7f0(s32 arg0, s32 arg1) {
     return result;
 }
 
-s32 func_0210e848(const char *arg0, u32 *arg1) {
-    u32 local;
-    void *p;
+s32 func_0210e848(const char *fileName, u32 *allocation) {
+    /* Load a texture palette file, upload it, and release the source data. */
+    u32 byteCount;
+    void *paletteData;
 
-    p = func_02109b14((s32)arg0, &local);
-    if (p == NULL) {
-        data_02156154(arg1[0]);
+    paletteData = func_02109b14((s32)fileName, &byteCount);
+    if (paletteData == NULL) {
+        data_02156154(allocation[VRAM_ALLOCATION_KEY]);
         return 0;
     }
-    func_0210e93c(p, local, arg0, arg1);
-    if (p != NULL) {
-        func_0210c5dc(p);
+    func_0210e93c(paletteData, byteCount, fileName, allocation);
+    if (paletteData != NULL) {
+        func_0210c5dc(paletteData);
     }
     return 1;
 }
