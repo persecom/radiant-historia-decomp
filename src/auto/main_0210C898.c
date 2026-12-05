@@ -407,9 +407,10 @@ void func_0210d014(void) {
     }
 }
 
+/* Sleep while the lid is closed, then restore LCD power after waking. */
 void func_0210d03c(void) {
-    if (((*(volatile u16 *)0x02ffffa8 & 0x8000) >> 15) == 1) {
-        func_0200ea34(0xc, 0, 0);
+    if (((*(volatile u16 *)LID_SHARED_KEY_STATE & LID_CLOSED_MASK) >> LID_CLOSED_SHIFT) == 1) {
+        func_0200ea34(LID_SLEEP_WAKE_TRIGGERS, 0, 0);
         func_0210cfcc(0);
     }
 }
