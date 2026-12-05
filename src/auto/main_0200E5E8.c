@@ -240,19 +240,20 @@ s32 func_0200e8e4(u32 arg0) {
     return func_0200e6bc(0x10, (u16)arg0, NULL);
 }
 
-s32 func_0200e914(s32 *arg0, s32 *arg1) {
-    u16 val;
-    s32 ret = func_0200e6bc(0xf, 3, &val);
-    if (ret != 0) {
-        return ret;
+/* Read the top and bottom LCD backlight switches from the power-control register. */
+s32 func_0200e914(s32 *topBacklight, s32 *bottomBacklight) {
+    u16 control;
+    s32 result = func_0200e6bc(PM_COMMAND_READ_REGISTER, PM_REGISTER_CONTROL, &control);
+    if (result != 0) {
+        return result;
     }
-    if (arg0 != NULL) {
-        *arg0 = (val & 8) ? 1 : 0;
+    if (topBacklight != NULL) {
+        *topBacklight = (control & PM_CONTROL_BACKLIGHT_TOP) ? 1 : 0;
     }
-    if (arg1 != NULL) {
-        *arg1 = (val & 4) ? 1 : 0;
+    if (bottomBacklight != NULL) {
+        *bottomBacklight = (control & PM_CONTROL_BACKLIGHT_BOTTOM) ? 1 : 0;
     }
-    return ret;
+    return result;
 }
 
 void func_0200e974(u32 arg0) {
