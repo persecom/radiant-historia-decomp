@@ -31,4 +31,6 @@ typedef struct ArchiveReadCursor {
     u32 baseOffset;
     u32 limit;
 } ArchiveReadCursor;
+/* Palette resources embed a three-target palette proxy followed by VRAM ownership. */
+enum PaletteResourceAllocation { PALETTE_RESOURCE_BYTES = 0x24 };
 #endif
