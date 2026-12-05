@@ -395,11 +395,12 @@ void func_020d0838(void) {
 }
 
 void func_020d0884(void) {
-    void *node;
-    while ((node = *(void **)(data_02160244 + 0x160)) != NULL) {
-        linked_list_remove(data_02160244 + 0x160, node);
-        if (node != NULL) {
-            func_0210c5dc(node);
+    /* Unlink and free all entries in the battle manager's list at offset 0x160. */
+    void *entry;
+    while ((entry = *(void **)(data_02160244 + BATTLE_MANAGER_LIST_160)) != NULL) {
+        linked_list_remove(data_02160244 + BATTLE_MANAGER_LIST_160, entry);
+        if (entry != NULL) {
+            func_0210c5dc(entry);
         }
     }
 }
