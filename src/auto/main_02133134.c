@@ -350,13 +350,14 @@ char *func_021336a0(void) {
     return data_0215b9c4;
 }
 
-void func_021336c0(s32 arg0, void *arg1)
+/* Report a filesystem error through the registered callback and user argument. */
+void func_021336c0(s32 stream, void *message)
 {
-  u32 *p = (u32 *) (&data_02174d64);
-  if (p[0] != 0)
-  {
-    ((void (*)(u32, void *, s32)) p[0])(((u32 *) (&data_02174d64))[1], arg1, arg0);
-  }
+    u32 *errorCallback = (u32 *)(&data_02174d64);
+    if (errorCallback[0] != 0)
+    {
+        ((void (*)(u32, void *, s32))errorCallback[0])(((u32 *)(&data_02174d64))[1], message, stream);
+    }
 }
 
 extern void func_020182e4(void);
