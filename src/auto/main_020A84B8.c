@@ -223,10 +223,11 @@ void func_020a8a50(void *arg0) {
     func_02008e68(-1, (u8 *)*(void **)(p + 0x50) + 8, *(u32 *)((u8 *)*(void **)(p + 0x50) + 4));
 }
 
-void func_020a8a84(void *arg0) {
-    u8 *p = arg0;
-    func_02008e68(0, *(void **)(p + 0x10), *(u32 *)(p + 0x14));
-    func_02008e68(-1, (u8 *)*(void **)(p + 0x38) + 8, *(u32 *)((u8 *)*(void **)(p + 0x38) + 4));
+/* Clear tiled font pixels and mark every tile dirty for upload. */
+void func_020a8a84(void *surfaceArg) {
+    u8 *surface = surfaceArg;
+    func_02008e68(0, *(void **)(surface + FONT_SURFACE_PIXELS), *(u32 *)(surface + FONT_TILED_PIXEL_BYTES));
+    func_02008e68(-1, (u8 *)*(void **)(surface + FONT_SURFACE_DIRTY_BITMAP) + FONT_DIRTY_BITMAP_BITS, *(u32 *)((u8 *)*(void **)(surface + FONT_SURFACE_DIRTY_BITMAP) + FONT_DIRTY_BITMAP_BYTE_COUNT));
 }
 
 /* Upload dirty font tiles, coalescing adjacent transfers, then clear their dirty bits. */
