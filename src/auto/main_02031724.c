@@ -397,10 +397,11 @@ void func_0203218c(u8 *actionEntry) {
     }
 }
 
-void func_020321cc(s32 arg0) {
-    void *node;
-    while ((node = *(void **)((u8 *)data_02160090 + 8)) != NULL) {
-        func_02031fcc((s32)node, arg0);
+/* Remove every managed battle entry using the requested action-removal mode. */
+void func_020321cc(s32 removalMode) {
+    void *entry;
+    while ((entry = *(void **)((u8 *)data_02160090 + 8)) != NULL) {
+        func_02031fcc((s32)entry, removalMode);
     }
 }
 
