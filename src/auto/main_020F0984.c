@@ -60,18 +60,19 @@ void func_020f09d4(void *entry)
 void func_020f0a58(void) {
 }
 
-u32 *func_020f0a5c(s32 arg0) {
-    u8 *base = data_02160af0;
-    u32 *node;
-    if (base == NULL) {
+u32 *func_020f0a5c(s32 modelId) {
+    /* Find a loaded model entry by its numeric ID. */
+    u8 *modelManager = data_02160af0;
+    u32 *modelEntry;
+    if (modelManager == NULL) {
         return NULL;
     }
-    node = *(u32 **)(base + 0x64);
-    while (node != NULL) {
-        if (*(s32 *)((u8 *)node + 0x10) == arg0) {
-            return node;
+    modelEntry = *(u32 **)(modelManager + 0x64);
+    while (modelEntry != NULL) {
+        if (*(s32 *)((u8 *)modelEntry + 0x10) == modelId) {
+            return modelEntry;
         }
-        node = *(u32 **)((u8 *)node + 0x4c);
+        modelEntry = *(u32 **)((u8 *)modelEntry + 0x4c);
     }
     return NULL;
 }
