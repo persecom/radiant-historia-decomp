@@ -208,17 +208,18 @@ void *func_02009eec(void) {
     return command;
 }
 
+/* Check sound support, querying the emulator port only on an emulated console. */
 s32 func_02009f34(void) {
-    s32 irq;
-    u32 val;
+    s32 interruptState;
+    u32 soundAvailable;
     if (func_0200698c() == 0) {
         return 1;
     }
-    irq = func_02008128();
-    *(volatile u32 *)0x4fff200 = 0x10;
-    val = *(volatile u32 *)0x4fff200;
-    func_0200813c(irq);
-    return val != 0;
+    interruptState = func_02008128();
+    *(volatile u32 *)EMULATOR_SOUND_QUERY_PORT = EMULATOR_SOUND_QUERY;
+    soundAvailable = *(volatile u32 *)EMULATOR_SOUND_QUERY_PORT;
+    func_0200813c(interruptState);
+    return soundAvailable != 0;
 }
 
 void func_02009f74(void) {
