@@ -371,15 +371,16 @@ u32 func_020118c0(u32 arg0) {
     return old;
 }
 
-void func_020118fc(u8 *a0) {
-    *(u32 *)(a0 + 0x58) = 0;
-    *(u32 *)(a0 + 0x5c) = 0;
-    *(u32 *)(a0 + 0x54) = 0;
-    *(u32 *)(a0 + 0x0) = 0x67452301;
-    *(u32 *)(a0 + 0x4) = 0xefcdab89;
-    *(u32 *)(a0 + 0x8) = 0x98badcfe;
-    *(u32 *)(a0 + 0xc) = 0x10325476;
-    *(u32 *)(a0 + 0x10) = 0xc3d2e1f0;
+void func_020118fc(Sha1Context *context) {
+    /* Reset the SHA-1 counters and initialize the five chaining words. */
+    context->blockCountLow = 0;
+    context->blockCountHigh = 0;
+    context->bufferedBytes = 0;
+    context->state[0] = 0x67452301;
+    context->state[1] = 0xefcdab89;
+    context->state[2] = 0x98badcfe;
+    context->state[3] = 0x10325476;
+    context->state[4] = 0xc3d2e1f0;
 }
 
 /* Feed bytes into SHA-1, compressing full blocks and updating the 64-bit block count. */
