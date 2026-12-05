@@ -726,17 +726,18 @@ void func_02006ad8(Unk6AD8 *arg0) {
     arg0->unkC_24 = 0;
 }
 
-void func_02006afc(u8 *arg0) {
-    u32 cookie = func_02008128();
-    u8 *p = (u8 *)data_0215ce00[1];
-    void *zero = NULL;
+/* Acquire a recursive mutex, sleeping until its owner releases it. */
+void func_02006afc(u8 *mutex) {
+    u32 interruptState = func_02008128();
+    u8 *currentThread = (u8 *)data_0215ce00[THREAD_CURRENT_POINTER_WORD];
+    void *noMutex = NULL;
     while (1) {
-        if (func_02006ba4(arg0) != 0) break;
-        *(void **)(p + 0x84) = arg0;
-        func_02006510(arg0);
-        *(void **)(p + 0x84) = zero;
+        if (func_02006ba4(mutex) != 0) break;
+        *(void **)(currentThread + THREAD_WAITING_MUTEX) = mutex;
+        func_02006510(mutex);
+        *(void **)(currentThread + THREAD_WAITING_MUTEX) = noMutex;
     }
-    func_0200813c(cookie);
+    func_0200813c(interruptState);
 }
 
 extern void func_02006c38(void *, u32);
