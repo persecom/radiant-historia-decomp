@@ -268,11 +268,12 @@ void func_020f4d0c(void *arg0) {
     }
 }
 
-void *func_020f4d40(u32 arg0) {
-    u8 *p = NULL;
-    for (; (p = (p != NULL) ? *(u8 **)(p + *(u16 *)((u8 *)data_02160c3c[0] + 0xa) + 4) : *(u8 **)data_02160c3c[0]) != NULL;) {
-        if (*(u32 *)(p + 0x44) == arg0) {
-            return p;
+/* Find a registered sprite affine entry by its ID. */
+void *func_020f4d40(u32 affineId) {
+    u8 *entry = NULL;
+    for (; (entry = (entry != NULL) ? *(u8 **)(entry + *(u16 *)((u8 *)data_02160c3c[0] + INTRUSIVE_LIST_LINK_OFFSET) + INTRUSIVE_LINK_NEXT) : *(u8 **)data_02160c3c[0]) != NULL;) {
+        if (*(u32 *)(entry + SPRITE_AFFINE_ID) == affineId) {
+            return entry;
         }
     }
     return NULL;
