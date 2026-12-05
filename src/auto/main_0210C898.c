@@ -438,9 +438,10 @@ void func_0210d07c(void) {
     func_02117a58(&config);
 }
 
-void func_0210d0dc(u32 arg0, u16 arg1) {
-    func_021156bc(arg1, *(void **)data_02162730);
-    func_021160c0(arg0, 0, arg1);
+/* Load a sequence's resources and start it from the default sound archive. */
+void func_0210d0dc(u32 handleAddress, u16 sequenceId) {
+    func_021156bc(sequenceId, *(void **)(data_02162730 + AUDIO_SEQUENCE_LOAD_CONTEXT));
+    func_021160c0(handleAddress, AUDIO_DEFAULT_ARCHIVE_ID, sequenceId);
 }
 
 /* Initialize the sound archive with a private heap and clear playback slots. */
