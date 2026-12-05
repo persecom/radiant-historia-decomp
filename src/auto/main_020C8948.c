@@ -146,9 +146,10 @@ u8 *func_020c8b10(u8 *widget) {
     return newChild;
 }
 
-void func_020c8b58(u8 *arg0, u8 *obj) {
-    ((void (*)(u8 *, s16))(*(void **)(obj + 0x10)))(obj, *(s16 *)(arg0 + 0x58));
-    ((void (*)(u8 *, s16))(*(void **)(obj + 0x14)))(obj, *(s16 *)(arg0 + 0x5a));
+/* Initialize a content child's position from its composite widget. */
+void func_020c8b58(u8 *widget, u8 *child) {
+    ((void (*)(u8 *, s16))(*(void **)(child + UI_CHILD_SET_X)))(child, *(s16 *)(widget + UI_COMPOSITE_X));
+    ((void (*)(u8 *, s16))(*(void **)(child + UI_CHILD_SET_Y)))(child, *(s16 *)(widget + UI_COMPOSITE_Y));
 }
 
 s32 func_020c8b88(void) {
