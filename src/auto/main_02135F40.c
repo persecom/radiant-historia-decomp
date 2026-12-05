@@ -482,17 +482,18 @@ void func_02136cbc(u32 arg0, u32 arg1, u32 arg2) {
     func_021369b4();
 }
 
-void func_02136ce8(u32 arg0, u32 arg1, u32 arg2) {
-    if (arg0 == 0) {
+/* Validate a memory stream and install its error callback and context. */
+void func_02136ce8(u32 stream, u32 errorCallback, u32 errorContext) {
+    if (stream == 0) {
         func_021369e0(data_0215bf94, data_0215bfa0);
         return;
     }
-    if (*(void **)(arg0 + 4) == NULL) {
+    if (*(void **)(stream + MEMORY_STREAM_ALLOCATED * 4) == NULL) {
         func_021369e0(data_0215bfbc, data_0215bfc8);
         return;
     }
-    *(u32 *)(arg0 + 0x1c) = arg1;
-    *(u32 *)(arg0 + 0x20) = arg2;
+    *(u32 *)(stream + MEMORY_STREAM_ERROR_CALLBACK * 4) = errorCallback;
+    *(u32 *)(stream + MEMORY_STREAM_ERROR_CONTEXT * 4) = errorContext;
 }
 
 extern void func_02136d54(void *);
