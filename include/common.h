@@ -1211,6 +1211,12 @@ enum WeaponCsvRecordLayout {
     WEAPON_CSV_FIELD_1E = 0x1e, WEAPON_CSV_FIELD_20 = 0x20
 };
 
+/* ARM7 sound timer command and the eight software alarm slots. */
+enum SoundTimerCommandConstants {
+    SOUND_COMMAND_STOP_TIMER = 0x0d,
+    SOUND_ALARM_SLOT_COUNT = 8
+};
+
 /* Active sound instances retain a volume ramp, command completion and channel state. */
 enum ActiveSoundInstanceLayout {
     ACTIVE_SOUND_VOLUME_RAMP = 0x1c, ACTIVE_SOUND_STATE = 0x2c,
