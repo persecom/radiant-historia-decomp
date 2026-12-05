@@ -608,6 +608,7 @@ extern void func_02009b24(s32);
 extern void func_02009ec4(void);
 extern s32 func_02008128(void);
 extern void func_0200813c(s32);
+/* Initialize the sound command queue, alarm callbacks, and synchronization state once. */
 void func_02009834(void) {
     if (data_0215d19c != 0) {
         return;
