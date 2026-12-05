@@ -1118,6 +1118,12 @@ enum BattleStatusEntryLayout {
 
 /* Byte offsets in the NitroSystem global 3D command and transform state. */
 /* Result-scene completion and saved battle outcome fields. */
+/* Allocation-record capacity and model draw-task priority used during engine startup. */
+enum EngineStartupConstants {
+    ENGINE_STARTUP_ALLOCATION_RECORD_COUNT = 0x40,
+    ENGINE_STARTUP_MODEL_DRAW_PRIORITY = 0x3ee
+};
+
 enum ResourceGroupLoadConstants {
     RESOURCE_GROUP_CHILD_COUNT = 4,
     RESOURCE_GROUP_NO_CHILD = 0xffff,
