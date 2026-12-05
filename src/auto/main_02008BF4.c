@@ -515,8 +515,9 @@ void func_02009558(u32 playerIndex, u32 trackMask, u32 channelMask) {
     func_020097f0(SOUND_COMMAND_SET_TRACK_ALLOCATABLE_CHANNEL, playerIndex, trackMask, channelMask, 0);
 }
 
-void func_02009580(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
-    func_020097f0(0xc, arg0, arg1, arg2, arg3);
+void func_02009580(u32 channelMask, u32 captureMask, u32 alarmMask, u32 flags) {
+    /* Queue simultaneous starts for the selected channels, captures, and alarms. */
+    func_020097f0(SOUND_COMMAND_START_TIMER, channelMask, captureMask, alarmMask, flags);
 }
 
 extern void func_02009fac(s32);
