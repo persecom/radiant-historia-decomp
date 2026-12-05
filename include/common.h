@@ -3,6 +3,13 @@
 #ifndef COMMON_H
 #define COMMON_H
 
+/* Fixed-point perspective parameters at the start of a camera view. */
+enum CameraProjectionLayout {
+    CAMERA_PROJECTION_SIN_HALF_FOV = 0, CAMERA_PROJECTION_COS_HALF_FOV = 4,
+    CAMERA_PROJECTION_ASPECT_RATIO = 8, CAMERA_PROJECTION_NEAR_PLANE = 0xc,
+    CAMERA_PROJECTION_FAR_PLANE = 0x10
+};
+
 /* CRISS player manager callback receiving a formatted diagnostic string. */
 enum { CRISS_ERROR_CALLBACK = 0x1fc };
 
