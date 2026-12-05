@@ -1,6 +1,7 @@
 /* 11 functions from 0x02030878 to 0x02031724 (main), found by ds-decomp. */
 #include "common.h"
 #include "battle_marker_manager.h"
+#include "battle_cell_trap.h"
 
 extern u8 **data_02160244;
 extern u32 data_02155c3c;
@@ -85,12 +86,13 @@ s32 func_02031384(u8 *cell, u32 corner, s32 markerValue) {
     return 0;
 }
 
+/* Clear traps marked for removal from each of the nine player grid cells. */
 void func_02031498(void) {
-    s32 i;
-    for (i = 0; i < 9; i++) {
-        u8 *entry = data_02160244[2 + i];
-        if (entry != NULL && (entry[0x1c] & 8) != 0) {
-            func_0202e874(entry);
+    s32 cellIndex;
+    for (cellIndex = 0; cellIndex < CELL_TRAP_PLAYER_GRID_CELLS; cellIndex++) {
+        u8 *cell = data_02160244[2 + cellIndex];
+        if (cell != NULL && (cell[CELL_TRAP_FLAGS] & CELL_TRAP_CLEAR_REQUESTED) != 0) {
+            func_0202e874(cell);
         }
     }
 }
