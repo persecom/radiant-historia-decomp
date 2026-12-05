@@ -88,14 +88,15 @@ s32 func_0200b7bc(const char *path, s32 position) {
     return position;
 }
 
-s32 func_0200b810(const char *str, s32 pos) {
+/* Find the preceding path separator, respecting Shift-JIS character boundaries, or return -1. */
+s32 func_0200b810(const char *path, s32 position) {
     for (;;) {
-        pos = func_0200b77c(str, pos);
-        if (pos < 0 || (u8)str[pos] == '/' || (u8)str[pos] == '\\') {
+        position = func_0200b77c(path, position);
+        if (position < 0 || (u8)path[position] == '/' || (u8)path[position] == '\\') {
             break;
         }
     }
-    return pos;
+    return position;
 }
 
 /* Remove one trailing path separator without mistaking a Shift-JIS trail byte for one. */
