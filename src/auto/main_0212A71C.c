@@ -160,15 +160,16 @@ void func_0212a904(u8 *arg0) {
     }
 }
 
-void func_0212a944(u8 *arg0) {
-    u32 count = *(u32 *)(arg0 + 0x90);
-    s32 delta = *(u32 *)(arg0 + 0x94) - *(u32 *)(arg0 + 0xe4);
-    if (delta < 0) {
-        delta = 0x7fffffff - *(u32 *)(arg0 + 0xe4) + *(u32 *)(arg0 + 0x94);
+/* Report decoded-byte progress and the scaled PCM block size, then save the byte counter. */
+void func_0212a944(u8 *stream) {
+    u32 decodedSamples = *(u32 *)(stream + ADX_STREAM_DECODED_SAMPLES);
+    s32 byteDelta = *(u32 *)(stream + ADX_STREAM_DECODED_BYTES) - *(u32 *)(stream + ADX_STREAM_PROGRESS_PREVIOUS_BYTES);
+    if (byteDelta < 0) {
+        byteDelta = 0x7fffffff - *(u32 *)(stream + ADX_STREAM_PROGRESS_PREVIOUS_BYTES) + *(u32 *)(stream + ADX_STREAM_DECODED_BYTES);
     }
-    ((void (*)(u32, s32, u32))(*(u32 *)(arg0 + 0xec)))(
-        *(u32 *)(arg0 + 0xf0), delta, *(s8 *)(arg0 + 0xe) * (count << 1));
-    *(u32 *)(arg0 + 0xe4) = *(u32 *)(arg0 + 0x94);
+    ((void (*)(u32, s32, u32))(*(u32 *)(stream + ADX_STREAM_PROGRESS_CALLBACK)))(
+        *(u32 *)(stream + ADX_STREAM_PROGRESS_CONTEXT), byteDelta, *(s8 *)(stream + ADX_STREAM_UNK_0E) * (decodedSamples << 1));
+    *(u32 *)(stream + ADX_STREAM_PROGRESS_PREVIOUS_BYTES) = *(u32 *)(stream + ADX_STREAM_DECODED_BYTES);
 }
 
 void func_0212a98c(void) {
