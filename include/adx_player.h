@@ -105,4 +105,10 @@ enum AcsSoundServerLayout {
     ACS_SERVER_EXEC_TASK_GROUP = 2,
     ACS_SERVER_EXEC_TASK_SLOT = 4
 };
+/* Optional AINF metadata copied from the stream header; absent pan values use -128. */
+enum AdxbInfoLayout {
+    ADXB_INFO_VALUE = 0xc4, ADXB_INFO_BYTES = 0xc8,
+    ADXB_INFO_FIELD_18 = 0xd8, ADXB_INFO_FIELD_1C = 0xda,
+    ADXB_INFO_FIELD_1E = 0xdc, ADXB_INFO_UNSET = -128
+};
 #endif
