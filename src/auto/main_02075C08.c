@@ -340,17 +340,18 @@ extern void func_02075fb8(s32);
 extern u16 data_021626a8;
 extern s16 data_02162908[4];
 extern u16 data_021628f8;
-void func_02076380(u8 *arg0) {
-    s32 shift;
-    *(volatile u32 *)0x040004a8 = (*(u32 *)(arg0 + 4) >> 3) | (*(u32 *)(arg0 + 0x18) << 26) |
-                                  0x40000000 | (*(u32 *)(arg0 + 0x10) << 20) |
-                                  (*(u32 *)(arg0 + 0x14) << 23) | 0x20000000;
-    shift = 1;
-    if (*(u32 *)(arg0 + 0x18) != 2) {
-        shift = 0;
+/* Bind the texture and palette, enable transparent color zero, and reset vertex color to white. */
+void func_02076380(u8 *texture) {
+    s32 paletteShiftAdjustment;
+    *(volatile u32 *)GEOMETRY_TEXIMAGE_PARAM = (*(u32 *)(texture + GEOMETRY_TEXTURE_ADDRESS) >> 3) | (*(u32 *)(texture + GEOMETRY_TEXTURE_FORMAT) << 26) |
+                                  GEOMETRY_TEXCOORD_TRANSFORM | (*(u32 *)(texture + GEOMETRY_TEXTURE_WIDTH_SHIFT) << 20) |
+                                  (*(u32 *)(texture + GEOMETRY_TEXTURE_HEIGHT_SHIFT) << 23) | GEOMETRY_COLOR0_TRANSPARENT;
+    paletteShiftAdjustment = 1;
+    if (*(u32 *)(texture + GEOMETRY_TEXTURE_FORMAT) != GEOMETRY_TEXTURE_FORMAT_PLTT4) {
+        paletteShiftAdjustment = 0;
     }
-    *(volatile u32 *)0x040004ac = *(u32 *)(arg0 + 0xc) >> (4 - shift);
-    *(volatile u32 *)0x04000480 = 0x7fff;
+    *(volatile u32 *)GEOMETRY_TEXPLTT_BASE = *(u32 *)(texture + GEOMETRY_PALETTE_ADDRESS) >> (4 - paletteShiftAdjustment);
+    *(volatile u32 *)GEOMETRY_COLOR = GEOMETRY_COLOR_WHITE;
 }
 
 extern void func_020a49a4(s32, s32, s32, s32, s32, s32, s32, s32, s32);
