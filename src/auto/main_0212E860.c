@@ -541,11 +541,12 @@ void func_0212f384(s32 *sourceSpan, s32 maxBytes, s32 *prefixSpan, s32 *suffixSp
     suffixSpan[STREAM_SPAN_ADDRESS] = (remainingBytes == 0) ? 0 : (prefixSpan[STREAM_SPAN_ADDRESS] + prefixSpan[STREAM_SPAN_LENGTH]);
 }
 
-BOOL func_0212f3cc(u8 *arg0, s32 arg1) {
-    if (*(s32 *)(arg0 + 0xc) < arg1) {
-        ((void (*)(void *, s32))func_0212f178)(arg0, arg1);
+/* Refill the audio bit accumulator if needed and report whether enough bits are available. */
+BOOL func_0212f3cc(u8 *reader, s32 requiredBits) {
+    if (*(s32 *)(reader + AUDIO_BIT_READER_BIT_COUNT * sizeof(u32)) < requiredBits) {
+        ((void (*)(void *, s32))func_0212f178)(reader, requiredBits);
     }
-    if (arg1 > *(s32 *)(arg0 + 0xc)) {
+    if (requiredBits > *(s32 *)(reader + AUDIO_BIT_READER_BIT_COUNT * sizeof(u32))) {
         return FALSE;
     }
     return TRUE;
