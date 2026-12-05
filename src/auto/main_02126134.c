@@ -567,17 +567,18 @@ void func_02126c20(void) {
 }
 
 void func_02126e70(void *);
-void *func_02126c2c(void *arg0, u32 arg1) {
-    if (arg0 == NULL) {
+/* Validate caller-provided work memory and initialize an ACSFDR audio fader. */
+void *func_02126c2c(void *work, u32 workSize) {
+    if (work == NULL) {
         ((void (*)(void *))func_02126c20)(data_02156588);
         return NULL;
     }
-    if (arg1 < 0x44) {
+    if (workSize < AUDIO_GAIN_WORK_BYTES) {
         ((void (*)(void *))func_02126c20)(data_021565bc);
         return NULL;
     }
-    func_02126e70(arg0);
-    return arg0;
+    func_02126e70(work);
+    return work;
 }
 
 extern void func_02126e70(void *);
