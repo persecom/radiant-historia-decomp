@@ -181,17 +181,18 @@ void func_0206eb80(u16 requestId, u8 field20, u8 effectId, EffectPositionWords *
     func_0206e7a0(effectId, attachment, spawnParams, requestId);
 }
 
-void *func_0206ec3c(u16 arg0) {
-    u8 *p;
+/* Find a retained effect request by its request ID. */
+void *func_0206ec3c(u16 requestId) {
+    u8 *request;
     if (data_021600e8 == NULL) {
         return NULL;
     }
-    p = *(u8 **)(data_021600e8 + 0x54);
-    while (p != NULL) {
-        if (*(u16 *)p == arg0) {
-            return p;
+    request = *(u8 **)(data_021600e8 + EFFECT_MANAGER_REQUEST_LIST);
+    while (request != NULL) {
+        if (*(u16 *)request == requestId) {
+            return request;
         }
-        p = *(u8 **)(p + 0x28);
+        request = *(u8 **)(request + EFFECT_REQUEST_NEXT);
     }
     return NULL;
 }
