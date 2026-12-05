@@ -395,6 +395,7 @@ void func_020055d4(const u32 *src, volatile u32 *dst) {
 }
 
 void func_020055f0(void) {
+    /* Clear cached VRAM bank allocations and disable banks A through I. */
     data_0215cd60[0] = 0;
     data_0215cd60[1] = 0;
     data_0215cd60[2] = 0;
@@ -408,11 +409,11 @@ void func_020055f0(void) {
     data_0215cd60[10] = 0;
     data_0215cd60[11] = 0;
     data_0215cd60[12] = 0;
-    *(volatile u32 *)0x04000240 = 0;
-    *(volatile u8 *)0x04000244 = 0;
-    *(volatile u8 *)0x04000245 = 0;
-    *(volatile u8 *)0x04000246 = 0;
-    *(volatile u16 *)0x04000248 = 0;
+    *(volatile u32 *)VRAM_CONTROL_A = 0;
+    *(volatile u8 *)VRAM_CONTROL_E = 0;
+    *(volatile u8 *)VRAM_CONTROL_F = 0;
+    *(volatile u8 *)VRAM_CONTROL_G = 0;
+    *(volatile u16 *)VRAM_CONTROL_H = 0;
 }
 
 /* Sleep on the IRQ wait queue until a requested interrupt is recorded, optionally clearing old flags. */
