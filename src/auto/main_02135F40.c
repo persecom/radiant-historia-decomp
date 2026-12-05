@@ -402,12 +402,13 @@ void func_02136ab4(void) {
     }
 }
 extern s32 func_02136b34(void *, void *);
-s32 func_02136b08(void *arg0, void *arg1) {
-    s32 ret;
+/* Allocate a memory-backed stream while holding the stream synchronization hooks. */
+s32 func_02136b08(void *data, void *byteCount) {
+    s32 stream;
     func_021369a8();
-    ret = func_02136b34(arg0, arg1);
+    stream = func_02136b34(data, byteCount);
     func_021369b4();
-    return ret;
+    return stream;
 }
 
 int func_02136b34(void *data, void *byteCount) {
