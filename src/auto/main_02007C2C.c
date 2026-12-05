@@ -262,13 +262,14 @@ void func_02007f24(void) {
     }
 }
 
-s32 func_0200808c(u8 *arg0, s32 arg1, s32 arg2) {
-s32 a = arg1 - *(s32 *)(arg0 + 0xc);
-s32 b = arg2 - *(s16 *)(arg0 + 0x10);
-if (a < 0 || (a == 0 && b < 0)) return 0;
-if (b < 0) b += 0x107;
-if (b <= *(s16 *)(arg0 + 0x12)) return 1;
-return 2;
+/* Classify a scanline alarm as pending, within its allowed delay, or late. */
+s32 func_0200808c(u8 *alarm, s32 currentFrame, s32 currentScanline) {
+    s32 frameDelta = currentFrame - *(s32 *)(alarm + VALARM_FRAME);
+    s32 scanlineDelta = currentScanline - *(s16 *)(alarm + VALARM_SCANLINE);
+    if (frameDelta < 0 || (frameDelta == 0 && scanlineDelta < 0)) return VALARM_PENDING;
+    if (scanlineDelta < 0) scanlineDelta += VALARM_SCANLINES_PER_FRAME;
+    if (scanlineDelta <= *(s16 *)(alarm + VALARM_DELAY)) return VALARM_READY;
+    return VALARM_LATE;
 }
 
 #pragma opt_propagation off
