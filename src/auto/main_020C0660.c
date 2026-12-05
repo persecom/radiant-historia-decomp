@@ -2,6 +2,7 @@
 #include "common.h"
 #include "battle_hit_effect.h"
 #include "actor_motion.h"
+#include "vblank_dispatch.h"
 
 typedef struct {
     s16 unk[10];
@@ -233,10 +234,11 @@ void func_020c0a58(u8 *actionActor) {
     func_0202f4d8(hitEvent);
 }
 
+/* Allocate and schedule the field-object update callback. */
 void func_020c0d1c(void) {
-    data_02160218 = func_0210c594(0x14, data_02155c3c);
+    data_02160218 = func_0210c594(FRAME_TASK_BYTES, data_02155c3c);
     *(void (**)(void))data_02160218 = update_field_objects;
-    *(u32 *)((u8 *)data_02160218 + 4) = 0x3ed;
+    *(u32 *)((u8 *)data_02160218 + FRAME_TASK_PRIORITY) = FIELD_ACTOR_UPDATE_PRIORITY;
     func_0210d9e4(data_02160218);
 }
 
