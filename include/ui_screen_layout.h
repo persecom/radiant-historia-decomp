@@ -10,7 +10,8 @@ enum UiScreenOffset {
 };
 /* Widget state callbacks take the same boolean for both state channels here. */
 enum UiWidgetStateLayout {
-    UI_WIDGET_STATE_CALLBACK = 0x24
+    UI_WIDGET_STATE_CALLBACK = 0x24,
+    UI_WIDGET_FRAME_ID = 0x30 /* Frame propagated to the widget's slices. */
 };
 /* Halfword positions in a ten-field widget layout row. */
 enum UiWidgetLayoutField {
