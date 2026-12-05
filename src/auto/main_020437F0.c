@@ -2,6 +2,8 @@
 #include "common.h"
 #include "scene_callbacks.h"
 #include "field_save_snapshot.h"
+#include "actor_motion.h"
+#include "field_actor_ai.h"
 extern u8 data_02146438[],data_02146460[];
 extern u8 data_02146408[],data_02146410[];
 extern void *data_021600b8;
@@ -136,16 +138,17 @@ extern void func_0205443c(s32);
 extern u8 *func_020f0aa4(void);
 extern void func_02047490(void);
 extern void func_0210d568(s32);
-u16 func_02043964(u16 arg0) {
-    u8 *node = *(u8 **)(gFieldMgr + 0x40);
-    while (node != NULL) {
-        if (*(u16 *)(node + 0x90) == arg0) {
+/* Find a field action actor by instance ID and return its hit-info halfword at offset 8. */
+u16 func_02043964(u16 instanceId) {
+    u8 *actor = *(u8 **)(gFieldMgr + FIELD_MANAGER_ACTION_ACTORS);
+    while (actor != NULL) {
+        if (*(u16 *)(actor + ACTOR_INSTANCE_ID) == instanceId) {
             break;
         }
-        node = *(u8 **)(node + 0x13c);
+        actor = *(u8 **)(actor + FIELD_ACTOR_ACTION_NEXT);
     }
-    if (node != NULL) {
-        return *(u16 *)(*(u8 **)(node + 0xb0) + 8);
+    if (actor != NULL) {
+        return *(u16 *)(*(u8 **)(actor + ACTOR_HIT_INFO) + 8);
     }
     return 0;
 }
