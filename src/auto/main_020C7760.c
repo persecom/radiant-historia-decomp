@@ -419,13 +419,14 @@ s32 func_020c82a8(u8 *widget) {
     return 0;
 }
 
-void func_020c8310(void **arg0) {
-    if (*arg0 == NULL) {
+/* Queue the widget's task, invoke its release callback, and clear the owning pointer. */
+void func_020c8310(void **widgetSlot) {
+    if (*widgetSlot == NULL) {
         return;
     }
-    func_0210db70((u8 *)(*arg0) + 0x20);
-    ((void (*)(void *))(*(void **)((u8 *)(*arg0) + 0xc)))(*arg0);
-    *arg0 = NULL;
+    func_0210db70((u8 *)(*widgetSlot) + 0x20);
+    ((void (*)(void *))(*(void **)((u8 *)(*widgetSlot) + 0xc)))(*widgetSlot);
+    *widgetSlot = NULL;
 }
 
 /* Replace a widget's text surface and register it for updates; return nonzero on failure. */
