@@ -239,18 +239,19 @@ u32 func_02021a50(void) {
     return data_02160054[3];
 }
 
-s32 func_02021a60(u32 arg0) {
-    u32 buf[4];
-    func_02107334(arg0, (u32)buf, 0x10);
+s32 func_02021a60(u32 saveOffset) {
+    /* Read a save header and accept its signature and version only after successful I/O. */
+    u32 header[4];
+    func_02107334(saveOffset, (u32)header, SAVE_HEADER_BYTES);
     func_020106a0();
     func_02107294();
     if (func_0200f984() != 0) {
         return 0;
     }
-    if (buf[0] != 0x6d63) {
+    if (header[0] != SAVE_HEADER_MAGIC) {
         return 0;
     }
-    return buf[1] == 0;
+    return header[1] == 0;
 }
 
 void func_02021ac4(void) {
