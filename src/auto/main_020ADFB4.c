@@ -328,18 +328,19 @@ s32 func_020ae7e0(s32 row,s32 textStyle,s32 equippedMode){
     return 1;
 }
 
-s32 func_020ae9cc(u32 arg0, s32 arg1) {
-    u8 *base = func_020adda8();
-    u8 *p;
-    if (arg1 == 0) {
-        if (arg0 >= 5) {
+/* Hide a shop item-name row after validating its index for either display mode. */
+s32 func_020ae9cc(u32 row, s32 equippedMode) {
+    u8 *shop = func_020adda8();
+    u8 *nameWidget;
+    if (equippedMode == 0) {
+        if (row >= SHOP_ITEM_NAME_COUNT) {
             return 0;
         }
-    } else if (arg0 >= 5) {
+    } else if (row >= SHOP_ITEM_NAME_COUNT) {
         return 0;
     }
-    p = *(u8 **)(base + arg0 * 0x50 + 0x3ec);
-    *(u32 *)(p + 0x40) = 0;
+    nameWidget = *(u8 **)(shop + row * SHOP_ITEM_NAME_STRIDE + SHOP_ITEM_NAME_WIDGETS);
+    *(u32 *)(nameWidget + SHOP_TEXT_WIDGET_VISIBLE) = 0;
     return 1;
 }
 
