@@ -385,12 +385,13 @@ void func_02112dcc(void *screenArg, s32 originX, s32 originY) {
     *(s16 *)(screen + UI_TAB_Y_OFFSET) = originY;
 }
 
+/* Replace the UI catalog with five empty category lists linked at record offset 0x24. */
 s32 func_02112e80(void) {
-    s32 i;
+    s32 category;
     func_02112ed8();
     data_0216bf88 = func_0210c594(0x3c, data_02155c3c);
-    for (i = 0; i < 5; i++) {
-        func_021167ac((u8 *)data_0216bf88 + i * 0xc, 0x24);
+    for (category = 0; category < UI_CATALOG_CATEGORY_COUNT; category++) {
+        func_021167ac((u8 *)data_0216bf88 + category * UI_CATALOG_LIST_SIZE, 0x24);
     }
     return 0;
 }
