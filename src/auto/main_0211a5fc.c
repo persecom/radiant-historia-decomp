@@ -160,18 +160,19 @@ s32 func_0211a810(void) {
     return -1;
 }
 
-void func_0211a860(u32 arg0) {
-    u8 *p = (u8 *)data_021701cc[2] + arg0 * 0x30;
-    func_02118e68(p);
-    *(u32 *)(p + 0xc) = 0;
-    *(u32 *)(p + 0x10) = 0;
-    *(u32 *)(p + 0x14) = 0;
-    *(u32 *)(p + 0x18) = 0;
-    *(u32 *)(p + 0x1c) = 0;
-    *(u32 *)(p + 0x20) = 0;
-    *(u32 *)(p + 0x24) = 0;
-    *(u32 *)(p + 0x28) = 0;
-    *(u32 *)(p + 0x2c) = 0;
+void func_0211a860(u32 stateIndex) {
+    /* Clear a cell-transfer state and invalidate all three VRAM destinations. */
+    u8 *state = (u8 *)data_021701cc[CELL_TRANSFER_STATES_WORD] + stateIndex * CELL_TRANSFER_STATE_SIZE;
+    func_02118e68(state);
+    *(u32 *)(state + CELL_TRANSFER_DESTINATION_BYTES) = 0;
+    *(u32 *)(state + CELL_TRANSFER_OBJ_SOURCE) = 0;
+    *(u32 *)(state + CELL_TRANSFER_TEXTURE_SOURCE) = 0;
+    *(u32 *)(state + CELL_TRANSFER_SOURCE_BYTES) = 0;
+    *(u32 *)(state + CELL_TRANSFER_ACTIVE) = 0;
+    *(u32 *)(state + CELL_TRANSFER_DRAWN_MASK) = 0;
+    *(u32 *)(state + CELL_TRANSFER_REQUEST_MASK) = 0;
+    *(u32 *)(state + CELL_TRANSFER_SOURCE_OFFSET) = 0;
+    *(u32 *)(state + CELL_TRANSFER_BYTE_SIZE) = 0;
 }
 
 #pragma push
