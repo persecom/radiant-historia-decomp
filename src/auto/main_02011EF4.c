@@ -16,13 +16,14 @@ for(i=60;i<80;i++) {v=w[(i-16)&15]^w[(i-14)&15]^w[(i-8)&15]^w[(i-3)&15]; w[i&15]
 ctx[0]+=a;ctx[1]+=b;ctx[2]+=c;ctx[3]+=d;ctx[4]+=e;
 }
 
-char *func_02012210(char *dst, const char *src) {
-    char *p = dst;
-    while (*src != 0) {
-        *dst++ = *src++;
+/* Copy a null-terminated string and return the destination start. */
+char *func_02012210(char *destination, const char *source) {
+    char *destinationStart = destination;
+    while (*source != 0) {
+        *destination++ = *source++;
     }
-    *dst = 0;
-    return p;
+    *destination = 0;
+    return destinationStart;
 }
 
 int func_02012348(const char *);
