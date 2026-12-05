@@ -194,8 +194,9 @@ void func_020bb234(BattleTextPanels *panels) {
     }
 }
 
-void func_020bb294(u8 *arg0, s32 arg1) {
-    func_020a9610(arg0 + 0xb4 + arg1 * 0x18, ((void **)(arg0 + 0xc))[arg1], ((void **)(arg0 + 0xfc))[arg1], ((void **)arg0)[arg1], 0, 0);
+/* Reset one battle text panel's cursor to its selected message and texture. */
+void func_020bb294(u8 *panels, s32 panelIndex) {
+    func_020a9610(((BattleTextPanels *)panels)->textCursors[panelIndex], ((BattleTextPanels *)panels)->messages[panelIndex], (void *)((BattleTextPanels *)panels)->messageIds[panelIndex], ((BattleTextPanels *)panels)->textures[panelIndex], 0, 0);
 }
 
 /* Handle dialogue reveal/advance input and animate the waiting prompt. */
