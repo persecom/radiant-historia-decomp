@@ -2496,6 +2496,7 @@ enum BattleTrickContainerLayout {
     BATTLE_TRICK_NODE_LINK_OFFSET = 0x30
 };
 
+/* Menu state 12 waits three update ticks before entering the requested state. */
 enum MenuDelayedTransitionLayout {
     MENU_DELAYED_TRANSITION_STATE = 12,
     MENU_DELAYED_NEXT_STATE = 0x1a6,
