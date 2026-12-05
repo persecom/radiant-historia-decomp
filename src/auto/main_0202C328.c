@@ -73,16 +73,17 @@ void func_0202c328(u8 *actor, u8 cellIndex) {
     *(s8 *)footprint = cellIndex;
 }
 
-u8 *func_0202c5a0(u8 *arg0) {
-    u8 *p128 = *(u8 **)(arg0 + 0x128);
-    u8 *q = *(u8 **)(p128 + 0x54);
-    u8 *p118;
-    u8 x;
-    if (arg0 != NULL) {
-        p118 = *(u8 **)(arg0 + 0x118);
-        x = *p118;
-        if (x == 0) return q + 0x18;
-        if (x == 1) return q + 0x18;
+u8 *func_0202c5a0(u8 *actor) {
+    /* Return the footprint center for battle unit kinds zero and one. */
+    u8 *actorState = *(u8 **)(actor + BATTLE_FOOTPRINT_ACTOR_STATE);
+    u8 *footprint = *(u8 **)(actorState + BATTLE_FOOTPRINT_STATE);
+    u8 *unitData;
+    u8 unitKind;
+    if (actor != NULL) {
+        unitData = *(u8 **)(actor + BATTLE_ACTOR_UNIT);
+        unitKind = *unitData;
+        if (unitKind == 0) return footprint + BATTLE_FOOTPRINT_CENTER_X;
+        if (unitKind == 1) return footprint + BATTLE_FOOTPRINT_CENTER_X;
     }
     return NULL;
 }
