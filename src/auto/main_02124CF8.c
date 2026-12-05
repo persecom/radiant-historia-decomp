@@ -145,10 +145,11 @@ void func_02124e68(u32 *arg0) {
     }
 }
 
-void func_02124eac(u32 arg0, s32 arg1) {
-    data_02173174[2] = arg0;
+/* Initialize the frame palette VRAM arena and optionally install its default allocation callbacks. */
+void func_02124eac(u32 capacity, s32 useAsDefault) {
+    data_02173174[PALETTE_VRAM_CAPACITY] = capacity;
     func_02125038();
-    if (arg1 != 0) {
+    if (useAsDefault != 0) {
         data_02156158 = func_02124ef8;
         data_0215615c = func_02125014;
     }
