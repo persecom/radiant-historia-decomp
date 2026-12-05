@@ -158,18 +158,19 @@ void func_02114068(u8 *arg0) {
     arg0[0x2c] = 1;
 }
 #pragma pop
-void func_021140b8(void *arg0p, s32 arg1) {
-    u8 *arg0 = (u8 *)arg0p;
-    if (arg0 == NULL || arg0[0x2c] == 0) {
+/* Stop immediately or fade the sound to silence over the requested number of ticks. */
+void func_021140b8(void *instancePtr, s32 fadeTicks) {
+    u8 *instance = (u8 *)instancePtr;
+    if (instance == NULL || instance[ACTIVE_SOUND_STATE] == 0) {
         return;
     }
-    if (arg1 == 0) {
-        ((void (*)(void *))func_0211424c)(arg0);
+    if (fadeTicks == 0) {
+        ((void (*)(void *))func_0211424c)(instance);
         return;
     }
-    func_02116720((s32 *)(arg0 + 0x1c), 0, arg1);
-    func_021143c0(arg0, 0);
-    arg0[0x2c] = 2;
+    func_02116720((s32 *)(instance + ACTIVE_SOUND_VOLUME_RAMP), 0, fadeTicks);
+    func_021143c0(instance, 0);
+    instance[ACTIVE_SOUND_STATE] = ACTIVE_SOUND_FADING_OUT;
 }
 
 /* Attach a free category resource to a sound instance and reset its heap before use. */
