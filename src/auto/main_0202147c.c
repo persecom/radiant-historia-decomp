@@ -85,17 +85,18 @@ void func_0202153c(s32 arg0) {
     func_0202147c(arg0);
 }
 
-s32 func_02021570(u32 *arg0, u32 arg1, u32 arg2) {
-    if (arg0[0] != 0x6d63) {
+s32 func_02021570(u32 *saveHeader, u32 expectedKind, u32 expectedRecordBytes) {
+    /* Validate the save signature, reserved word, record kind, and record size. */
+    if (saveHeader[0] != SAVE_HEADER_MAGIC) {
         return 0;
     }
-    if (arg0[1] != 0) {
+    if (saveHeader[1] != 0) {
         return 0;
     }
-    if (((u16 *)arg0)[6] != arg1) {
+    if (((u16 *)saveHeader)[6] != expectedKind) {
         return 0;
     }
-    if (((u16 *)arg0)[7] != arg2) {
+    if (((u16 *)saveHeader)[7] != expectedRecordBytes) {
         return 0;
     }
     return 1;
