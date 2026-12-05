@@ -47,4 +47,11 @@ enum UiCursorSpriteLayout {
     UI_CURSOR_UNIT_SCALE = 0x1000,
     UI_CURSOR_OAM_FLAGS = 0x300
 };
+/* OAM attribute 2 holds priority in bits 10-11; manager word 3 owns active sprites. */
+enum SpriteOamBinding {
+    SPRITE_MANAGER_ACTIVE_LIST_WORD = 3,
+    SPRITE_OAM_ATTRIBUTE_2 = 4,
+    SPRITE_OAM_PRIORITY_MASK = 0xc00,
+    SPRITE_OAM_PRIORITY_SHIFT = 10
+};
 #endif
