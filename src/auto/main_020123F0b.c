@@ -367,12 +367,13 @@ finish:
     return count;
 }
 
-void func_02012d64(u32 *arg0, u8 arg1) {
-    if (arg0[0] != 0) {
-        *(u8 *)arg0[1] = arg1;
-        arg0[0]--;
+/* Emit a byte while capacity remains, always advancing the logical output position. */
+void func_02012d64(u32 *output, u8 character) {
+    if (output[0] != 0) {
+        *(u8 *)output[1] = character;
+        output[0]--;
     }
-    arg0[1]++;
+    output[1]++;
 }
 
 /* Fill padding within capacity and advance the logical cursor by the requested count. */
