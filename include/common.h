@@ -1631,6 +1631,7 @@ enum MapMarkerLayout {
 /* CRI Nitro file handles retain an embedded FSFile or an externally supplied handle. */
 enum NitroCiFileLayout {
     NITRO_CI_HANDLE_COUNT = 10, NITRO_CI_HANDLE_SIZE = 0x84,
+    NITRO_CI_HANDLE_ACTIVE = 1,
     NITRO_CI_PATH_CAPACITY = 0x200, NITRO_CI_FILE = 4,
     NITRO_CI_FILE_HANDLE = 0x4c, NITRO_CI_ERROR = 0x50,
     NITRO_CI_POSITION = 0x54, NITRO_CI_SECTOR_SIZE = 0x58,
