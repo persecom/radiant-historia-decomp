@@ -11,6 +11,7 @@ enum TimeMoveFieldEventOffset {
 };
 enum TimeMoveEventOffset {
     TIME_MOVE_EVENT_COUNT = 61,
+    TIME_MOVE_EVENT_BYTES = 0x20,
     TIME_MOVE_EVENT_LIST = 0x140,
     TIME_MOVE_EVENT_FLAGS = 12,
     TIME_MOVE_EVENT_NEXT = 28
