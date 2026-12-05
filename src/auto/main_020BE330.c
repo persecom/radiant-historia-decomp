@@ -537,10 +537,11 @@ void func_020bf24c(s32 preserveTargetHeight, u8 flags) {
     func_02108240();
 }
 
-void *func_020bf308(u32 arg0) {
-    if (arg0 >= 3) {
+/* Get one of the three camera linear-motion tracks, or NULL for an invalid index. */
+void *func_020bf308(u32 trackIndex) {
+    if (trackIndex >= FIELD_CAMERA_LINEAR_TRACK_COUNT) {
         return NULL;
     }
-    return func_020becfc() + 0x54 + arg0 * 0x2c;
+    return func_020becfc() + FIELD_CAMERA_LINEAR_TRACKS + trackIndex * FIELD_CAMERA_LINEAR_TRACK_BYTES;
 }
 
