@@ -621,8 +621,9 @@ void func_02005a84(u32 fifoTag, s32 message) {
     func_02008414();
 }
 
-void func_02005ab4(u32 arg0) {
-    while (func_0200a6e4(0xc, arg0 << 8, 0) != 0) {}
+/* Retry until the OS command has been sent to ARM7 through the PXI FIFO. */
+void func_02005ab4(u32 command) {
+    while (func_0200a6e4(PXI_FIFO_TAG_OS, command << OS_FIFO_COMMAND_SHIFT, 0) != 0) {}
 }
 
 extern s32 data_0215cde0;
