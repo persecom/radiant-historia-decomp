@@ -103,4 +103,6 @@ enum UiCallbackWidgetLayout {
 };
 /* Widget draw callbacks return 2 when their visibility gate skips rendering. */
 enum UiWidgetDrawResult { UI_WIDGET_DRAW_COMPLETE = 0, UI_WIDGET_DRAW_SKIPPED = 2 };
+/* Composite content children inherit these signed screen coordinates on insertion. */
+enum UiCompositePosition { UI_COMPOSITE_X = 0x58, UI_COMPOSITE_Y = 0x5a };
 #endif
