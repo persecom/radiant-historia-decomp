@@ -503,12 +503,13 @@ void *func_020a7460(void) {
     return p;
 }
 
-void func_020a7494(void **arg0) {
-    void *ptr;
-    while ((ptr = *arg0) != NULL) {
-        linked_list_remove(arg0, ptr);
-        if (ptr != NULL) {
-            func_0210c5dc(ptr);
+/* Unlink and free every object in the list, leaving its header empty. */
+void func_020a7494(void **list) {
+    void *object;
+    while ((object = *list) != NULL) {
+        linked_list_remove(list, object);
+        if (object != NULL) {
+            func_0210c5dc(object);
         }
     }
 }
