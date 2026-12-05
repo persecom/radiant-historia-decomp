@@ -84,4 +84,10 @@ enum AdxDecodeJobState {
     ADX_JOB_RUNNING = 2, ADX_JOB_COMPLETE = 3
 };
 
+/* Decoder service status is separate from the stream's playback state. */
+enum AdxDecoderServiceLayout {
+    ADX_DECODER_NEEDS_INPUT = 0,
+    ADX_DECODER_OUTPUT_READY = 3,
+    ADX_DECODER_ERROR_CODE = 0x98
+};
 #endif
