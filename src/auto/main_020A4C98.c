@@ -302,8 +302,7 @@ void func_020a5338(void) {
 }
 
 #pragma push
-#pragma opt_strength_reduction off
-#pragma opt_dead_assignments off
+#pragma optimization_level 4
 void func_020a5368(void){
 Unk20 buf=data_0214339c;
 switch(*(u16 *)data_02160134.unk04){
@@ -345,9 +344,7 @@ data_02162814=-16;data_02162884=-16;
 data_02160200->unk160&=~0x20;
 break;
 case 4:case 6:
-data_02162814+=4;
-if(data_02162814<=0)return;
-data_02162814=0;func_02109884(1,0);
+{ s32 v=data_02162814+4; data_02162814=v; if(v>0){data_02162814=0;func_02109884(1,0);}else return; }
 if(*(s32 *)((u8 *)data_02160134.unk04+0x10)==0){data_02162884=0;func_02109884(2,0);}
 func_02108cc8(0);func_02108cc8(1);
 data_02160200->unk160&=~0x20;
