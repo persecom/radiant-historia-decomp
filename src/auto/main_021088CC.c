@@ -472,23 +472,24 @@ s32 func_02109444(Unk02109444 *arg0) {
     return 1;
 }
 
-s32 func_021094a4(Unk02109444 *arg0, char *arg1) {
-    char *cur = (char *)arg0->buf;
-    char *end = cur + arg0->size;
+s32 func_021094a4(CsvReader *reader, char *position) {
+    /* Find the one-based line containing a character boundary, skipping Shift-JIS trail bytes. */
+    char *cursor = (char *)reader->buf;
+    char *end = cursor + reader->size;
     s32 line = 1;
-    while (cur < end) {
-        if (cur == arg1) {
+    while (cursor < end) {
+        if (cursor == position) {
             break;
         }
-        if (*cur == '\n') {
+        if (*cursor == '\n') {
             line++;
         }
-        if ((*cur >= 0x81 && *cur <= 0x9f) || (*cur >= 0xe0 && *cur <= 0xfc)) {
-            cur++;
+        if ((*cursor >= 0x81 && *cursor <= 0x9f) || (*cursor >= 0xe0 && *cursor <= 0xfc)) {
+            cursor++;
         }
-        cur++;
+        cursor++;
     }
-    if (cur == end) {
+    if (cursor == end) {
         line = -1;
     }
     return line;
