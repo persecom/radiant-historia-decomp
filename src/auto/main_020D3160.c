@@ -629,13 +629,14 @@ void func_020d3f38(u8 mode) {
     data_02160244->unk_144 = mode;
 }
 
-void *func_020d3fac(u8 arg0) {
-    Node_020d3fac *node = data_02160244->unk_150;
-    while (node != NULL) {
-        if (node->unk_6 == arg0) {
-            return node;
+void *func_020d3fac(u8 partyIndex) {
+    /* Find the battle feedback record for a party member. */
+    BattlePartyFeedbackEntry *feedbackEntry = (BattlePartyFeedbackEntry *)data_02160244->unk_150;
+    while (feedbackEntry != NULL) {
+        if (feedbackEntry->partyIndex == partyIndex) {
+            return feedbackEntry;
         }
-        node = node->next;
+        feedbackEntry = feedbackEntry->next;
     }
     return NULL;
 }
