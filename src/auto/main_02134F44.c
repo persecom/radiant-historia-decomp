@@ -475,8 +475,9 @@ extern void func_02016e88(void *, void *, s32);
 extern void func_02135d4c(s32, u16);
 extern void func_02135d24(u16);
 extern s32 data_02175ab4;
-void func_02135c8c(void *arg0) {
-    func_02016e88(data_021759b4, arg0, 0xff);
+/* Retain the RNA error message and notify the registered error callback. */
+void func_02135c8c(void *message) {
+    func_02016e88(data_021759b4, message, RNA_ERROR_MESSAGE_COPY_BYTES);
     if (data_021759ac[1] != 0) {
         ((void (*)(u32, void *))data_021759ac[1])(data_021759ac[0], data_021759b4);
     }
