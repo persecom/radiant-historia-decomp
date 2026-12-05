@@ -33,6 +33,13 @@ enum BattleCommandOffset {
     BATTLE_COMMAND_ACTOR_MP = 12, BATTLE_COMMAND_ACTOR_GAUGE = 0x5a,
     BATTLE_COMMAND_SKILL_MP_COST = 28
 };
+/* Skill target kind 1 is mirrored in bit 1 of the action's halfword flags. */
+enum BattleSkillActionLayout {
+    BATTLE_SKILL_TARGET_KIND = 0x14,
+    BATTLE_SKILL_TARGET_KIND_1 = 1,
+    BATTLE_SKILL_ACTION_FLAGS = 0xe,
+    BATTLE_SKILL_ACTION_TARGET_KIND_1 = 2
+};
 /* Persistent party-slot flags use one bit for each of the three party slots. */
 enum BattlePartySlotFlag {
     BATTLE_PARTY_SLOT_FLAGS = 0x33,
