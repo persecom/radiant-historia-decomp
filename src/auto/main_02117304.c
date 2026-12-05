@@ -513,18 +513,19 @@ void func_02117ddc(u32 *arg0) {
     *(u16 *)(arg0 + 3) = 0;
 }
 
-void func_02117df4(void *arg0) {
-    u8 *a = arg0;
-    if ((*(s32 *)(a + 0x14) > 0) ^ *(u32 *)(a + 8)) {
-        u8 *p = *(u8 **)(a + 0x1c);
-        *(u32 *)(a + 0) = *(u32 *)(p + 0xc) + (*(u16 *)(p + 2) << 3);
+/* Reset the animation to its directional loop boundary and refresh its frame state. */
+void func_02117df4(void *controller) {
+    u8 *animation = controller;
+    if ((*(s32 *)(animation + CELL_ANIM_RATE) > 0) ^ *(u32 *)(animation + CELL_ANIM_REVERSE)) {
+        u8 *sequence = *(u8 **)(animation + CELL_ANIM_SEQUENCE);
+        *(u32 *)(animation + 0) = *(u32 *)(sequence + CELL_SEQUENCE_FRAMES) + (*(u16 *)(sequence + CELL_SEQUENCE_LOOP_START) << 3);
     } else {
-        u8 *p = *(u8 **)(a + 0x1c);
-        *(u32 *)(a + 0) = *(u32 *)(p + 0xc) + (*(u16 *)(p + 0) << 3) - 8;
+        u8 *sequence = *(u8 **)(animation + CELL_ANIM_SEQUENCE);
+        *(u32 *)(animation + 0) = *(u32 *)(sequence + CELL_SEQUENCE_FRAMES) + (*(u16 *)(sequence + 0) << 3) - 8;
     }
-    *(u32 *)(a + 4) = *(u32 *)(a + 0);
-    *(u32 *)(a + 0x10) = 0;
-    func_02117be0(arg0);
+    *(u32 *)(animation + 4) = *(u32 *)(animation + 0);
+    *(u32 *)(animation + CELL_ANIM_ELAPSED) = 0;
+    func_02117be0(controller);
 }
 
 void func_02117e4c(void *arg0, void *arg1) {
