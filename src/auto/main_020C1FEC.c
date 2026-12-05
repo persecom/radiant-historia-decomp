@@ -235,13 +235,14 @@ void func_020c27b4(u8 groupId, s8 tieBreak, u32 suppressSpeedJitter) {
     }
 }
 
-void func_020c2824(u8 arg0, u8 arg1, u32 arg2, u16 arg3) {
-    u8 *node = func_020ddb90(arg3);
-    if (node != NULL) {
-        u8 *res = func_020c2584(node, arg2);
-        res[0] = arg0;
-        res[0x14] = arg1;
-        func_021167f0(data_02160090 + 0x48, res);
+void func_020c2824(u8 groupId, u8 tieBreak, u32 suppressSpeedJitter, u16 actorId) {
+    /* Append a turn-order entry for the actor with the requested ID. */
+    u8 *actor = func_020ddb90(actorId);
+    if (actor != NULL) {
+        u8 *entry = func_020c2584(actor, suppressSpeedJitter);
+        entry[BATTLE_ORDER_GROUP] = groupId;
+        entry[BATTLE_ORDER_TIE_BREAK] = tieBreak;
+        func_021167f0(data_02160090 + BATTLE_ORDER_ACTIVE_LIST, entry);
     }
 }
 
