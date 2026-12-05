@@ -41,4 +41,10 @@ enum ActorBattleLookupLayout {
     ACTOR_BATTLE_STATUS_FLAGS = 0x78,
     ACTOR_BATTLE_LOOKUP_EXCLUDED = 0x20
 };
+/* Actor ID lookup uses the manager's list at 0xb8 and its matching link. */
+enum ActorIdLookupLayout {
+    ACTOR_MANAGER_ID_LIST = 0xb8,
+    ACTOR_LOOKUP_ID = 0x90,
+    ACTOR_ID_LIST_NEXT = 0x174
+};
 #endif
