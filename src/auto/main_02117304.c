@@ -335,13 +335,14 @@ void func_021178c4(u8 *arg0) {
     *(u32 *)(arg0 + 0xc) += (u32)arg0;
 }
 
-s32 func_021178d4(void *arg0, void **arg1) {
-    u8 *r0 = func_02117904(arg0, 0x5343524e);
-    if (r0 != NULL) {
-        *arg1 = r0 + 8;
+/* Find the SCRN screen-data block and return its payload when present. */
+s32 func_021178d4(void *resourceFile, void **screenData) {
+    u8 *block = func_02117904(resourceFile, 0x5343524e);
+    if (block != NULL) {
+        *screenData = block + NITRO_RESOURCE_BLOCK_HEADER_BYTES;
         return 1;
     }
-    *arg1 = NULL;
+    *screenData = NULL;
     return 0;
 }
 
