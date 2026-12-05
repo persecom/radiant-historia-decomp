@@ -47,3 +47,5 @@ enum AudioSynthesisTableState {
     AUDIO_TABLE_WINDOW_LAST_BYTE = 0x400, AUDIO_TABLE_TRANSFORM_LAST_BYTE = 0x1000
 };
 #endif
+/* PCM output chunk descriptor words: byte address and signed byte count. */
+enum PcmChunkWord { PCM_CHUNK_ADDRESS = 0, PCM_CHUNK_BYTES = 1 };
