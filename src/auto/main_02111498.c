@@ -533,14 +533,15 @@ u8 func_021120a4(u8 *arg) {
     return arg[0x75];
 }
 
-void func_021120ac(u8 *arg0) {
-    u32 count = func_020c9c34(*(void **)(arg0 + 0x34));
-    s16 val = (s16)func_020c94a0(*(u8 **)(arg0 + 0x6c));
-    u16 i;
-    for (i = 0; i < count; i++) {
-        u8 *obj = ui_child_list_get(*(void **)(arg0 + 0x34), i);
-        if (val == *(u16 *)(obj + 0x3a)) {
-            func_02111638(obj);
+void func_021120ac(u8 *list) {
+    /* Start the confirmation flash on the visible row matching the selected index. */
+    u32 rowCount = func_020c9c34(*(void **)(list + UI_LIST_VISIBLE_ROWS));
+    s16 selectedIndex = (s16)func_020c94a0(*(u8 **)(list + UI_LIST_SCROLL_WIDGET));
+    u16 rowIndex;
+    for (rowIndex = 0; rowIndex < rowCount; rowIndex++) {
+        u8 *row = ui_child_list_get(*(void **)(list + UI_LIST_VISIBLE_ROWS), rowIndex);
+        if (selectedIndex == *(u16 *)(row + UI_LIST_ROW_INDEX)) {
+            func_02111638(row);
         }
     }
 }
