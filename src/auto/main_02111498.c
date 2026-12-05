@@ -129,13 +129,14 @@ void func_021115bc(u8 *screen, u16 frameId) {
     }
 }
 
-void func_021115f8(u8 *arg0, u32 arg1, u16 arg2) {
-    void *p = ui_child_list_get(*(void **)(arg0 + 0x30), arg1);
-    int result = 0;
-    result |= (*(u16 *)((u8 *)p + 0x30) != arg2);
-    *(u16 *)((u8 *)p + 0x30) = arg2;
-    if (result) {
-        ui_widget_layout_slices(p);
+/* Change a child widget's frame and rebuild its slices only when the frame changes. */
+void func_021115f8(u8 *screen, u32 childIndex, u16 frameId) {
+    void *child = ui_child_list_get(*(void **)(screen + UI_SCREEN_CHILDREN), childIndex);
+    int changed = 0;
+    changed |= (*(u16 *)((u8 *)child + UI_WIDGET_FRAME_ID) != frameId);
+    *(u16 *)((u8 *)child + UI_WIDGET_FRAME_ID) = frameId;
+    if (changed) {
+        ui_widget_layout_slices(child);
     }
 }
 
