@@ -188,17 +188,18 @@ void func_020362e8(s32 arg0, s32 arg1) {
     *(s32 *)(p + 0xf8) = arg1;
 }
 
-void func_020362fc(s32 arg0, s32 arg1) {
-    u8 *p = func_020ddc08(arg0);
-    if (arg1 != 0) {
-        *(u32 *)(p + 0x80) |= 2;
-        p[0xa1] |= 0x08;
-        p[0xa1] |= 0x20;
+/* Toggle the actor group's resource and display flags for this actor ID. */
+void func_020362fc(s32 actorId, s32 enableFlags) {
+    u8 *actor = func_020ddc08(actorId);
+    if (enableFlags != 0) {
+        *(u32 *)(actor + ACTOR_FLAGS_OFFSET) |= 2;
+        actor[0xa1] |= 0x08;
+        actor[0xa1] |= 0x20;
         return;
     }
-    *(u32 *)(p + 0x80) &= ~2;
-    p[0xa1] &= 0xf7;
-    p[0xa1] &= 0xdf;
+    *(u32 *)(actor + ACTOR_FLAGS_OFFSET) &= ~2;
+    actor[0xa1] &= 0xf7;
+    actor[0xa1] &= 0xdf;
 }
 
 void func_02036348(s32 enableFlags) {
