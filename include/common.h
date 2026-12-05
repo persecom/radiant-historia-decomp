@@ -228,7 +228,8 @@ enum TimeMoveCleanupLayout {
 /* Heap pressure checkpoints in the resource loader's pointed-to state. */
 enum ResourceHeapCheckpoint {
     RESOURCE_HEAP_HANDLE_WORD = 0, RESOURCE_HEAP_CHECKPOINT_WORD = 4,
-    RESOURCE_HEAP_CHECKPOINT_KIB = 128, RESOURCE_HEAP_ROLLBACK_KIB = 30
+    RESOURCE_HEAP_CHECKPOINT_KIB = 128, RESOURCE_HEAP_ROLLBACK_KIB = 30,
+    SOUND_ARCHIVE_HEAP_BYTES = 0x40000
 };
 enum MemoryStreamRecordWord {
     MEMORY_STREAM_SLOT_COUNT = 6,
