@@ -4,6 +4,7 @@ extern const u8 data_02144b9c[];
 extern u32 func_0210c8e8(u32);
 #include "section_file.h"
 #include "audio_sequence_update.h"
+#include "animation_bank.h"
 extern char data_02155c40[4], data_02155c44[8];
 extern s32 func_02012348(const char *);
 extern s32 func_0210c060(const char *, s32);
@@ -410,30 +411,24 @@ void func_0210d03c(void) {
 }
 
 void func_0210d07c(void) {
-    struct {
-        u32 unk0[3];
-        void *ptr;
-        u32 unk10, unk14;
-        u16 unk18, unk1a;
-        u32 unk1c, unk20, unk24, unk28, unk2c, unk30;
-        u16 unk34, unk36, unk38, unk3a;
-    } unk;
-    unk.unk1c = 0;
-    unk.unk24 = 0;
-    unk.unk20 = 0;
-    unk.unk28 = 0;
-    unk.unk2c = 0;
-    unk.unk30 = 0;
-    unk.unk34 = 0;
-    unk.unk36 = 0;
-    unk.unk38 = 0;
-    unk.unk3a = 0;
-    unk.ptr = &data_02155c64;
-    unk.unk10 = 0;
-    unk.unk14 = 0;
-    unk.unk18 = 0;
-    unk.unk1a = 0;
-    func_02117a58(&unk);
+    /* Install the default cell rendering parameters with zeroed optional settings. */
+    CellRenderConfig config;
+    config.unk_0x1c = 0;
+    config.unk_0x24 = 0;
+    config.unk_0x20 = 0;
+    config.unk_0x28 = 0;
+    config.unk_0x2c = 0;
+    config.unk_0x30 = 0;
+    config.unk_0x34 = 0;
+    config.unk_0x36 = 0;
+    config.unk_0x38 = 0;
+    config.unk_0x3a = 0;
+    config.parameters = &data_02155c64;
+    config.unk_0x10 = 0;
+    config.unk_0x14 = 0;
+    config.unk_0x18 = 0;
+    config.unk_0x1a = 0;
+    func_02117a58(&config);
 }
 
 void func_0210d0dc(u32 arg0, u16 arg1) {
