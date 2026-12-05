@@ -154,4 +154,11 @@ enum GxGraphicsModeConstants {
     GX_DISPLAY_MODE_SHIFT = 16, GX_BG0_SOURCE_SHIFT = 3,
     GX_DISPLAY_MODE_OFF = 0
 };
+/* DISP3DCNT fog fields and the fog depth offset register. */
+enum GxFogConstants {
+    GX_FOG_OFFSET_REGISTER = 0x0400035c,
+    GX_FOG_CONTROL_MASK = 0x3f40,
+    GX_FOG_SLOPE_SHIFT = 8, GX_FOG_MODE_SHIFT = 6,
+    GX_FOG_ENABLE = 0x80, GX_FOG_DISABLE_MASK = 0xcf7f
+};
 #endif
