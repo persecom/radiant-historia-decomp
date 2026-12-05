@@ -124,14 +124,15 @@ void func_02098694(u32 step) {
     *(s16 *)(tutorial + BATTLE_TUTORIAL_STEP_VALUE_3C) = stepValue3C;
 }
 
-void func_02098710(u16 arg0) {
-    u8 *out = (u8 *)data_0216011c;
-    struct Table40 { s16 v[20]; } buf = *(const struct Table40 *)data_0214202c;
-    u16 idx = arg0 * 2;
-    s16 v0 = buf.v[idx];
-    s16 v1 = buf.v[idx + 1];
-    *(s16 *)(out + 0x3a) = v0;
-    *(s16 *)(out + 0x3c) = v1;
+/* Load this tutorial step's pair of values from the ten-step table. */
+void func_02098710(u16 step) {
+    u8 *tutorial = (u8 *)data_0216011c;
+    BattleTutorialTenStepValues stepValues = *(const BattleTutorialTenStepValues *)data_0214202c;
+    u16 valueIndex = step * 2;
+    s16 stepValue3A = stepValues.values[valueIndex];
+    s16 stepValue3C = stepValues.values[valueIndex + 1];
+    *(s16 *)(tutorial + BATTLE_TUTORIAL_STEP_VALUE_3A) = stepValue3A;
+    *(s16 *)(tutorial + BATTLE_TUTORIAL_STEP_VALUE_3C) = stepValue3C;
 }
 
 void func_0209877c(u16 arg0) {
