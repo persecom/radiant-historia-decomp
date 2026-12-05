@@ -456,18 +456,19 @@ void *func_02121090(u8 *resource, u16 trackIndex, u16 frame) {
     return keys + keyIndex * 4;
 }
 
-u8 *func_02121104(u8 *arg0, u32 arg1) {
-    u8 *p = arg0 + 0xc;
-    if (p == NULL) {
+/* Return the indexed texture-pattern track from the resource's embedded dictionary. */
+u8 *func_02121104(u8 *resource, u32 trackIndex) {
+    u8 *dictionary = resource + TEXTURE_PATTERN_TRACK_DICTIONARY;
+    if (dictionary == NULL) {
         goto fail;
     }
-    if (arg1 >= *(u8 *)(arg0 + 0xd)) {
+    if (trackIndex >= *(u8 *)(resource + TEXTURE_PATTERN_TRACK_COUNT)) {
         goto fail;
     }
     {
-        u32 off = *(u16 *)(arg0 + 0x12);
-        u32 entry = *(u16 *)(p + off);
-        return (u8 *)(p + off + 4) + entry * arg1;
+        u32 entriesOffset = *(u16 *)(resource + TEXTURE_PATTERN_TRACK_ENTRY_OFFSET);
+        u32 entrySize = *(u16 *)(dictionary + entriesOffset);
+        return (u8 *)(dictionary + entriesOffset + RESOURCE_DICT_ENTRY_HEADER_BYTES) + entrySize * trackIndex;
     }
 fail:
     return NULL;
