@@ -580,12 +580,13 @@ void func_02006780(void *arg0) {
     func_020065c8(r2);
 }
 
-s32 func_020067a0(s32 arg0) {
-    u32 irq = func_02008128();
-    s32 old = data_0215cde4[10];
-    data_0215cde4[10] = arg0;
-    func_0200813c(irq);
-    return old;
+s32 func_020067a0(s32 schedulerValue) {
+    /* Exchange scheduler word 10 with interrupts disabled and return its previous value. */
+    u32 savedInterruptMask = func_02008128();
+    s32 previousValue = data_0215cde4[10];
+    data_0215cde4[10] = schedulerValue;
+    func_0200813c(savedInterruptMask);
+    return previousValue;
 }
 
 extern void func_02008114(void);
