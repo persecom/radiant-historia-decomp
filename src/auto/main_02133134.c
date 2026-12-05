@@ -814,15 +814,16 @@ s32 func_02134078(s8 *arg0) {
 extern s32 func_02134134(void *);
 extern s32 func_021346bc(void *);
 extern s32 func_021346c4(void *);
-s32 func_021340d0(void *arg0, s32 arg1) {
-    switch (arg1) {
-        case 0x12c:
-            return func_02134134(arg0);
-        case 0xc8:
-            return func_021346bc(arg0);
-        case 0xc9:
-            return func_021346c4(arg0);
-        case 0x190:
+/* Dispatch Nitro file queries, returning -1 for unsupported query codes. */
+s32 func_021340d0(void *fileHandle, s32 query) {
+    switch (query) {
+        case CVFS_COMMAND_GET_FILE_SIZE:
+            return func_02134134(fileHandle);
+        case HEX_FILE_QUERY_200:
+            return func_021346bc(fileHandle);
+        case HEX_FILE_QUERY_201:
+            return func_021346c4(fileHandle);
+        case HEX_FILE_QUERY_400:
             return 1;
         default:
             return -1;
