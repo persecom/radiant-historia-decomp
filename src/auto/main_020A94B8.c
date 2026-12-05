@@ -58,14 +58,15 @@ void *func_020a94b8(s32 archiveName) {
     return archiveHandle;
 }
 
-void func_020a9544(void **arg0) {
-    if (arg0 != NULL) {
-        if (*arg0 != NULL) {
-            func_0210c5dc(*arg0);
-            *arg0 = NULL;
+/* Free the message archive data and its owned handle. */
+void func_020a9544(void **archiveHandle) {
+    if (archiveHandle != NULL) {
+        if (*archiveHandle != NULL) {
+            func_0210c5dc(*archiveHandle);
+            *archiveHandle = NULL;
         }
-        if (arg0 != NULL) {
-            func_0210c5dc(arg0);
+        if (archiveHandle != NULL) {
+            func_0210c5dc(archiveHandle);
         }
     }
 }
