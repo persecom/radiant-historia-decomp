@@ -246,13 +246,14 @@ void func_02022508(u8 *statusList) {
     }
 }
 
-void *func_02022558(u8 *arg0, u16 arg1) {
-    u8 *node = *(u8 **)(arg0 + 4);
-    while (node != NULL) {
-        if (*(u16 *)node == arg1) {
-            return node;
+void *func_02022558(u8 *statusList, u16 statusId) {
+    /* Find the first battle status entry with the requested ID. */
+    u8 *statusEntry = *(u8 **)(statusList + BATTLE_STATUS_LIST_LINKS);
+    while (statusEntry != NULL) {
+        if (*(u16 *)statusEntry == statusId) {
+            return statusEntry;
         }
-        node = *(u8 **)(node + 0x14);
+        statusEntry = *(u8 **)(statusEntry + BATTLE_STATUS_ENTRY_NEXT);
     }
     return NULL;
 }
