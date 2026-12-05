@@ -37,6 +37,8 @@ enum AdxtSeamlessPlaybackConstants {
 /* ADX loop metadata is big endian; version 4 inserts twelve bytes before it. */
 /* Four-byte copies preserve the two halfwords in each decoded loop field. */
 typedef struct AdxLoopFieldPair { u16 low, high; } AdxLoopFieldPair;
+/* Opaque eight-byte key retained for subsequent stream-header decoding. */
+typedef struct AdxSavedKey { u8 bytes[8]; } AdxSavedKey;
 enum AdxStreamHeaderConstants {
     ADX_STREAM_READER_OFFSET = 0x1b0,
     ADX_STREAM_INFO_OFFSET = 0x1e8,
