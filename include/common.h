@@ -804,6 +804,7 @@ typedef struct PxiSystemWork {
 } PxiSystemWork;
 enum PxiFifoInitConstant {
     PXI_FIFO_TAG_COUNT = 32, PXI_FIFO_INIT_CONTROL = 0xc408,
+    PXI_FIFO_TAG_OS = 12, PXI_ARM7_PROCESSOR = 1,
     PXI_FIFO_RECV_IRQ = 0x40000, PXI_SYNC_INPUT_MASK = 0xf,
     PXI_SYNC_OUTPUT_SHIFT = 8, PXI_SYNC_POLL_TIMEOUT = 1000
 };
