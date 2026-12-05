@@ -15,7 +15,8 @@ enum BattleCellTrapOffset {
 enum BattleCellTrapFlag {
     CELL_TRAP_ACTIVE = 1,
     CELL_TRAP_PERSISTENT = 2,
-    CELL_TRAP_ENEMY_OWNER = 4
+    CELL_TRAP_ENEMY_OWNER = 4,
+    CELL_TRAP_CLEAR_REQUESTED = 8
 };
 enum BattleCellTrapLimit {
     CELL_TRAP_EFFECT_FIRST = 0x190,
