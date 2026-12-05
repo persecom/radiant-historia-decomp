@@ -303,17 +303,18 @@ const char *func_0210cd60(const char *arg0) {
     return r4;
 }
 
-s32 func_0210cd90(s32 arg0) {
-    void *r0 = data_021626e8.f4;
-    const char *r4 = *(const char **)((u8 *)r0 + 8);
-    if (!func_021093f0(r0)) {
-        return arg0;
+/* Parse the current section token as a decimal integer, retaining the default if absent. */
+s32 func_0210cd90(s32 defaultValue) {
+    void *tokenReader = data_021626e8.f4;
+    const char *token = *(const char **)((u8 *)tokenReader + 8);
+    if (!func_021093f0(tokenReader)) {
+        return defaultValue;
     }
-    if (*r4 == '\0') {
-        return arg0;
+    if (*token == '\0') {
+        return defaultValue;
     }
-    func_02012590(r4, (const char *)data_02155c58, &arg0);
-    return arg0;
+    func_02012590(token, (const char *)data_02155c58, &defaultValue);
+    return defaultValue;
 }
 
 extern u8 data_02155c5c[4];
