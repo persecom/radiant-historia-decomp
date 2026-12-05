@@ -1,6 +1,12 @@
 #ifndef ADX_HEADER_H
 #define ADX_HEADER_H
 
+/* Default decoder work-buffer configuration: capacities precede buffer addresses. */
+enum AdxDefaultWorkConfigWord {
+    ADX_DEFAULT_WORK_BYTES = 0,
+    ADX_DEFAULT_WORK_BUFFER = 2
+};
+
 /* Shared decoder state stores its initialization reference count in the first word. */
 enum { AUDIO_DECODER_REFERENCE_COUNT = 0 };
 
