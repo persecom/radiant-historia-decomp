@@ -108,18 +108,19 @@ typedef struct {
     u32 unk_4c;
     u32 unk_50;
 } Unk_02114420;
-void func_021143c0(u8 *arg0, u8 arg1) {
-    u32 old = *(u32 *)(arg0 + 4);
-    if (old != 0) {
-        linked_list_remove(old, arg0);
-        *(u32 *)(arg0 + 4) = 0;
+void func_021143c0(u8 *soundInstance, u8 priority) {
+    /* Change priority and reinsert the sound into its sorted owner and active lists. */
+    u32 ownerList = *(u32 *)(soundInstance + ACTIVE_SOUND_OWNER_LIST);
+    if (ownerList != 0) {
+        linked_list_remove(ownerList, soundInstance);
+        *(u32 *)(soundInstance + ACTIVE_SOUND_OWNER_LIST) = 0;
     }
-    linked_list_remove((u32)data_0216bfd8, arg0);
-    arg0[0x3d] = arg1;
-    if (old != 0) {
-        func_021141a8((void *)old, arg0);
+    linked_list_remove((u32)data_0216bfd8, soundInstance);
+    soundInstance[ACTIVE_SOUND_PRIORITY] = priority;
+    if (ownerList != 0) {
+        func_021141a8((void *)ownerList, soundInstance);
     }
-    func_021141f8(arg0);
+    func_021141f8(soundInstance);
 }
 
 /* Initialize PCM stream callbacks and clear its channel allocation and playback state. */
