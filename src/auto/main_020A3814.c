@@ -159,6 +159,7 @@ return textures;
 }
 
 void func_020a3b84(void) {
+    /* Destroy the menu texture selection, then free and clear its owner. */
     func_0203c168(*data_0216012c);
     if (data_0216012c != NULL) {
         func_0210c5dc(data_0216012c);
