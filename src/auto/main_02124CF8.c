@@ -218,9 +218,10 @@ s32 func_0212508c(u8 *arg0) {
 extern void func_0200439c(void);
 extern void func_020043f8(u32, u32, u32);
 extern void func_02004544(void);
-void func_021250a0(u32 arg0, u32 arg1, u32 arg2) {
+/* Upload texture bytes while temporarily mapping the texture VRAM banks for CPU access. */
+void func_021250a0(u32 sourceAddress, u32 textureOffset, u32 byteCount) {
     func_0200439c();
-    func_020043f8(arg0, arg1, arg2);
+    func_020043f8(sourceAddress, textureOffset, byteCount);
     func_02004544();
 }
 
