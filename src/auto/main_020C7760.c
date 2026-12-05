@@ -60,14 +60,15 @@ s32 func_020c7760(u8 *widget, s32 centerX, s32 centerY) {
     return 0;
 }
 #pragma opt_propagation on
-s32 func_020c77d8(u8 *arg0) {
-    if (arg0 != NULL) {
+/* Initialize the widget and allocate its child-list state, returning zero on success. */
+s32 func_020c77d8(u8 *widget) {
+    if (widget != NULL) {
         func_020c6dbc();
-        *(void **)(arg0 + 0x4c) = func_0210c594(8, data_02155c3c);
+        *(void **)(widget + 0x4c) = func_0210c594(8, data_02155c3c);
         func_020c992c();
         return 0;
     }
-    func_020c7818(arg0);
+    func_020c7818(widget);
     return 1;
 }
 
