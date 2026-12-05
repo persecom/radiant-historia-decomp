@@ -144,18 +144,19 @@ extern void func_02114160(u8 *);
 
 #pragma push
 #pragma opt_common_subexpressions off
-void func_02114068(u8 *arg0) {
-    u8 *p = *(u8 **)(arg0 + 4);
-    s32 v;
-    func_020094e0(arg0[0x3c]);
-    v = *(s32 *)(p + 0x1c);
-    if (v != 0) {
-        func_02009558(arg0[0x3c], 0xffff, v);
+/* Queue sound preparation and the owner's optional channel setting, then track completion. */
+void func_02114068(u8 *instance) {
+    u8 *owner = *(u8 **)(instance + ACTIVE_SOUND_OWNER_LIST);
+    s32 channelSetting;
+    func_020094e0(instance[ACTIVE_SOUND_CHANNEL]);
+    channelSetting = *(s32 *)(owner + 0x1c);
+    if (channelSetting != 0) {
+        func_02009558(instance[ACTIVE_SOUND_CHANNEL], 0xffff, channelSetting);
     }
-    func_02114160(arg0);
-    *(s32 *)(arg0 + 0x30) = func_02009d2c();
-    arg0[0x2f] = 1;
-    arg0[0x2c] = 1;
+    func_02114160(instance);
+    *(s32 *)(instance + ACTIVE_SOUND_COMMAND_TAG) = func_02009d2c();
+    instance[ACTIVE_SOUND_PENDING_COMMAND] = 1;
+    instance[ACTIVE_SOUND_STATE] = 1;
 }
 #pragma pop
 /* Stop immediately or fade the sound to silence over the requested number of ticks. */
