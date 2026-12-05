@@ -298,8 +298,9 @@ void func_020beb64(s32 directionMode) {
     }
 }
 
-void func_020bebc8(s32 arg0) {
-    gCameraYaw = (u16)((((s64)(arg0 << 12) * 0xb60b60b60bLL) + 0x80000000000LL) >> 44);
+/* Convert integer degrees to the camera's 16-bit turn angle. */
+void func_020bebc8(s32 degrees) {
+    gCameraYaw = (u16)((((s64)(degrees << 12) * 0xb60b60b60bLL) + 0x80000000000LL) >> 44);
 }
 
 extern u16 data_02151fca;
