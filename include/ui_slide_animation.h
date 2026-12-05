@@ -20,6 +20,8 @@ enum UiSlideConstants {
     UI_SLIDE_FRAME = 0x52, UI_SLIDE_OFFSET_X = 0x54, UI_SLIDE_OFFSET_Y = 0x58
 };
 /* States dispatched by the battle command/item menu's per-frame task. */
+/* Item-reward list pointer in the shared game context. */
+enum BattleRewardContextOffset { BATTLE_ITEM_REWARD_LIST = 0x10c };
 enum BattleCommandMenuState {
     BATTLE_COMMAND_MENU_SELECT = 0,
     BATTLE_COMMAND_MENU_ENTER_ITEMS = 1,
