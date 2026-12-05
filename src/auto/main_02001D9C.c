@@ -66,10 +66,11 @@ s64 func_02001fd0(void) {
     return *(s64 *)0x040002a0;
 }
 
+/* Wait for the divider and return its rounded Q12 quotient. */
 s32 func_02001ff4(void) {
-    while (*(volatile u16 *)0x04000280 & 0x8000) {
+    while (FX_DIV_CONTROL & FX_DIV_BUSY) {
     }
-    return (s32)((*(u64 *)0x040002a0 + 0x80000) >> 20);
+    return (s32)((*(u64 *)FX_DIV_QUOTIENT_ADDRESS + FX_DIV_RESULT_ROUND) >> FX_DIV_RESULT_SHIFT);
 }
 
 void func_02002028(u32 arg0) {
