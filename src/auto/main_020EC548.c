@@ -166,18 +166,19 @@ void func_020ec88c(u8 *modelEntry, s32 stateIndex, s32 stateArgument) {
     }
 }
 
-void func_020ec8cc(u8 *arg0, s32 arg1, u32 arg2) {
-    if (arg0 == NULL) {
+/* Enable or disable an event model, selecting whether its animation stays paused. */
+void func_020ec8cc(u8 *modelEntry, s32 enabled, u32 animationPaused) {
+    if (modelEntry == NULL) {
         return;
     }
-    if (arg1 == 1) {
-        *(u32 *)(arg0 + 0x38) = arg2;
-        *(u32 *)(arg0 + 0x4) |= 1;
+    if (enabled == 1) {
+        *(u32 *)(modelEntry + EVENT_MODEL_ANIMATION_PAUSED) = animationPaused;
+        *(u32 *)(modelEntry + EVENT_MODEL_FLAGS) |= EVENT_MODEL_ENABLED;
         return;
     }
-    if (arg1 == 0) {
-        *(u32 *)(arg0 + 0x4) &= ~1;
-        *(u32 *)(arg0 + 0x38) = 1;
+    if (enabled == 0) {
+        *(u32 *)(modelEntry + EVENT_MODEL_FLAGS) &= ~EVENT_MODEL_ENABLED;
+        *(u32 *)(modelEntry + EVENT_MODEL_ANIMATION_PAUSED) = 1;
     }
 }
 
