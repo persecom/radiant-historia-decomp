@@ -3,6 +3,10 @@
 /* Owned resources in the battle actor work block. */
 enum BattleActorWorkLayout {
     BATTLE_WORK_SIZE = 0xb0,
+    BATTLE_ACTOR_WORK_POINTER = 0x128,
+    BATTLE_COUNTER_NODE_BYTES = 0x14,
+    BATTLE_COUNTER_NODE_ACTOR = 0,
+    BATTLE_COUNTER_NODE_AMOUNT = 8,
     BATTLE_WORK_FLAGS = 0x04,
     BATTLE_WORK_STATE = 0x24,
     BATTLE_WORK_SECONDARY_NODES = 0x64,
