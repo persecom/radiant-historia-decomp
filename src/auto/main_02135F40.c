@@ -53,13 +53,14 @@ extern s16 *func_02136210(void *, void *, u32);
 extern void func_02135f0c(void *, u16 *, u16 *);
 
 extern void func_0213807c(void);
-void func_02135f40(u8 *arg0, u32 arg1) {
-    u16 ime = *(volatile u16 *)0x04000208;
-    *(volatile u16 *)0x04000208 = 0;
-    *(u16 *)(arg0 + 0x1e) -= arg1;
-    *(u16 *)(arg0 + 0x1c) += arg1;
-    (void)*(volatile u16 *)0x04000208;
-    *(volatile u16 *)0x04000208 = ime;
+/* Transfer written bytes from free space to queued PCM with interrupts disabled. */
+void func_02135f40(u8 *stream, u32 byteCount) {
+    u16 interruptMasterEnable = *(volatile u16 *)PCM_REG_IME;
+    *(volatile u16 *)PCM_REG_IME = 0;
+    *(u16 *)(stream + PCM_RING_FREE_BYTES) -= byteCount;
+    *(u16 *)(stream + PCM_RING_QUEUED_BYTES) += byteCount;
+    (void)*(volatile u16 *)PCM_REG_IME;
+    *(volatile u16 *)PCM_REG_IME = interruptMasterEnable;
 }
 
 extern u32 func_021361bc(u8 *, u16 *, u16 *);
