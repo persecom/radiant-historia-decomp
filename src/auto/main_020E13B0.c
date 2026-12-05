@@ -247,11 +247,12 @@ void func_020e1bc4(u16 depth, s32 strongerShade) {
 }
 
 void func_020e1c3c(void) {
-    void *node;
-    while ((node = *(void **)(data_02160a74 + 0x1a4)) != NULL) {
-        linked_list_remove(data_02160a74 + 0x1a4, node);
-        if (node != NULL) {
-            func_0210c5dc(node);
+    /* Remove and free every entry in the battle UI's list at 0x1a4. */
+    void *entry;
+    while ((entry = *(void **)(data_02160a74 + BATTLE_UI_LIST_1A4)) != NULL) {
+        linked_list_remove(data_02160a74 + BATTLE_UI_LIST_1A4, entry);
+        if (entry != NULL) {
+            func_0210c5dc(entry);
         }
     }
 }
