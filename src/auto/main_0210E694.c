@@ -580,16 +580,17 @@ void func_0210f38c(void) {
     data_02162a54[0] = 0;
 }
 
-s32 func_0210f3ac(const char *arg0, s32 arg1, s32 arg2) {
-    u8 *p = func_0210ec9c(arg0, 0, arg2);
-    if (p == NULL) {
+s32 func_0210f3ac(const char *resourceName, s32 resourceData, s32 kind) {
+    /* Replace a named VRAM entry's owned resource data, releasing the previous allocation. */
+    u8 *allocation = func_0210ec9c(resourceName, 0, kind);
+    if (allocation == NULL) {
         return 0;
     }
-    if (*(void **)(p + 0x10) != NULL) {
-        func_0210c5dc(*(void **)(p + 0x10));
-        *(void **)(p + 0x10) = NULL;
+    if (*(void **)(allocation + NAMED_VRAM_RESOURCE_DATA) != NULL) {
+        func_0210c5dc(*(void **)(allocation + NAMED_VRAM_RESOURCE_DATA));
+        *(void **)(allocation + NAMED_VRAM_RESOURCE_DATA) = NULL;
     }
-    *(s32 *)(p + 0x10) = arg1;
+    *(s32 *)(allocation + NAMED_VRAM_RESOURCE_DATA) = resourceData;
     return 1;
 }
 
