@@ -109,11 +109,12 @@ void func_02009cc0(u32 commandTag) {
     } while (!func_02009d58(commandTag));
 }
 
+/* Return the completed command tag if no batch is pending, otherwise the pending batch tag. */
 u32 func_02009d2c(void) {
-    s32 irq = func_02008128();
-    u32 ret = (data_0215d1b8[2] == 0) ? data_0215d1b8[1] : data_0215d1b8[8];
-    func_0200813c(irq);
-    return ret;
+    s32 interruptState = func_02008128();
+    u32 commandTag = (data_0215d1b8[SOUND_COMMAND_PENDING_HEAD] == 0) ? data_0215d1b8[SOUND_COMMAND_COMPLETED_COUNT] : data_0215d1b8[SOUND_COMMAND_NEXT_TAG];
+    func_0200813c(interruptState);
+    return commandTag;
 }
 
 s32 func_02009d58(u32 commandTag) {
