@@ -104,9 +104,10 @@ void func_0203bae4(void) {
     func_020e86c0(7);
 }
 
-void func_0203bc34(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 arg5) {
-    u8 local[0x18];
-    func_0203bc74(local, arg0, arg1, arg2, arg3, arg4, arg5);
+/* Render an aligned message to completion using a temporary text printer. */
+void func_0203bc34(s32 textTable, s32 renderer, s32 textId, s32 x, s32 y, u8 alignment) {
+    u8 printer[0x18];
+    func_0203bc74(printer, textTable, renderer, textId, x, y, alignment);
 }
 
 extern void func_020a9610(void *, s32, s32, s32, s32, s32);
