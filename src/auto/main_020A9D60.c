@@ -222,13 +222,14 @@ s32 func_020aa1f4(u8 *object) {
     return blocked ? 0 : OBJECT_GRID_UNSELECTED;
 }
 
+/* Set the field-state flag for every object in the grid's tracked-object list. */
 void func_020aa2b0(void) {
-    u8 *node = (u8 *)func_020aa724();
-    u32 a = 0, b = 0;
-    while (node != NULL) {
-        func_020a795c(*(u32 *)node, &a, &b);
-        func_020bdb30((u16) *(u32 *)node, 1);
-        node = *(u8 **)(node + 8);
+    u8 *objectEntry = (u8 *)func_020aa724();
+    u32 objectValueA = 0, objectValueB = 0;
+    while (objectEntry != NULL) {
+        func_020a795c(*(u32 *)objectEntry, &objectValueA, &objectValueB);
+        func_020bdb30((u16) *(u32 *)objectEntry, 1);
+        objectEntry = *(u8 **)(objectEntry + 8);
     }
 }
 
