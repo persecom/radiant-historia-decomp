@@ -258,15 +258,16 @@ void *func_02128314(void *arg0) {
     return ret;
 }
 
-void *func_02128338(void *arg0) {
-    if (arg0 == NULL) {
+/* Return the ADXT player's channel count once its header is ready, or -1 for a null player. */
+void *func_02128338(void *player) {
+    if (player == NULL) {
         func_0212bda8(data_0215687c);
         return (void *)-1;
     }
-    if (*(s8 *)((u8 *)arg0 + 1) < 2) {
+    if (*(s8 *)((u8 *)player + ADXT_PLAYBACK_STATE) < 2) {
         return NULL;
     }
-    return (void *)func_0212d5b0(*(void **)((u8 *)arg0 + 4));
+    return (void *)func_0212d5b0(*(void **)((u8 *)player + ADXT_DECODER));
 }
 
 extern void func_021283a0(u32, u32, u32);
