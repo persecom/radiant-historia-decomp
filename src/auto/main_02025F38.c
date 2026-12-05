@@ -1,5 +1,6 @@
 /* 25 functions from 0x02025F38 to 0x02026F38 (main), found by ds-decomp. */
 #include "common.h"
+#include "camera_motion.h"
 extern char gBtlMotionUserPathFmt[];
 extern char gBtlMotionEnemyPathFmt[];
 extern char gBtlMotionTokEnd[];
@@ -431,17 +432,18 @@ void *func_02026c58(void **arg0) {
     return *arg0;
 }
 
-void *func_02026c60(void *arg0, u32 arg1) {
-    u8 *node = *(u8 **)arg0;
-    u8 i = 0;
-    if (node != NULL) {
+/* Return the battle motion command at a zero-based list index, or NULL. */
+void *func_02026c60(void *motionList, u32 commandIndex) {
+    u8 *command = *(u8 **)motionList;
+    u8 index = 0;
+    if (command != NULL) {
         do {
-            if (i == arg1) {
-                return node;
+            if (index == commandIndex) {
+                return command;
             }
-            node = *(u8 **)(node + 0x20);
-            i++;
-        } while (node != NULL);
+            command = *(u8 **)(command + BATTLE_MOTION_COMMAND_NEXT);
+            index++;
+        } while (command != NULL);
     }
     return NULL;
 }
