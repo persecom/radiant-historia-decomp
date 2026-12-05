@@ -183,18 +183,19 @@ int func_020a2c5c(u32 backgroundId, u32 characterBase, u32 screenBase, int resou
     return 1;
 }
 
+/* Allocate the item icon state and initialize its item-range list. */
 s32 func_020a2dd0(void) {
-    u32 *ptr = &data_02160128;
-    void *p;
-    if (*ptr != 0) {
+    u32 *stateSlot = &data_02160128;
+    void *iconState;
+    if (*stateSlot != 0) {
         return 1;
     }
-    p = func_0210c594(0x10, data_02155c3c);
-    *ptr = (u32)p;
-    if (p == NULL) {
+    iconState = func_0210c594(ITEM_ICON_STATE_BYTES, data_02155c3c);
+    *stateSlot = (u32)iconState;
+    if (iconState == NULL) {
         return 2;
     }
-    func_021167ac((u8 *)p + 4, 8);
+    func_021167ac((u8 *)iconState + ITEM_ICON_RANGE_LIST, ITEM_ICON_RANGE_LINK_OFFSET);
     return 0;
 }
 
