@@ -146,9 +146,10 @@ void func_020ba2d0(void) {
     }
 }
 
+/* Select widget 1's style from its state flag. */
 void func_020ba3c0(void) {
-    u8 *obj = ui_child_list_get(*(void **)(data_021601ec + 0x4c), 1);
-    *(u16 *)(obj + 0x30) = func_020c73d8(obj) != 0 ? 0x1a : 0x19;
+    u8 *widget = ui_child_list_get(*(void **)(data_021601ec + UI_SLIDE_LIST_WIDGETS), 1);
+    *(u16 *)(widget + UI_LIST_OWNER_STYLE) = func_020c73d8(widget) != 0 ? 0x1a : 0x19;
 }
 
 /* Refresh the list controls' styles from widget 3's state flag and relayout changed slices. */
