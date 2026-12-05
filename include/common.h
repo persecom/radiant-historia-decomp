@@ -4548,6 +4548,12 @@ enum BufferedReadConstants {
 };
 
 /* Camera offsets for applying bob, shake and horizontal tracking to the view. */
+/* Shared stream library state words; word zero is reset at lifecycle boundaries. */
+enum StreamLibraryStateWord {
+    STREAM_LIBRARY_FIELD_00_WORD = 0,
+    STREAM_LIBRARY_REFERENCE_COUNT_WORD = 1
+};
+
 enum CameraViewLayout {
     CAMERA_VIEW_POSITION = 0x14, CAMERA_VIEW_TARGET = 0x20,
     CAMERA_VIEW_DEFAULT_BASIS_Z = 0x50,
