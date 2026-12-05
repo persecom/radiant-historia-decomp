@@ -90,15 +90,16 @@ u8 func_020329a0(void) {
     return count;
 }
 
-u16 func_020329d8(void *arg0) {
-    u16 i = 0;
-    u8 *node = func_0203222c();
-    while (node != NULL) {
-        if (node == arg0) {
-            return i;
+u16 func_020329d8(void *actionEntry) {
+    /* Find an action's queue position, returning 0x100 when it is absent. */
+    u16 queueIndex = 0;
+    u8 *queuedAction = func_0203222c();
+    while (queuedAction != NULL) {
+        if (queuedAction == actionEntry) {
+            return queueIndex;
         }
-        i++;
-        node = *(u8 **)(node + 0x1c);
+        queueIndex++;
+        queuedAction = *(u8 **)(queuedAction + BATTLE_FLOW_TURN_NODE_NEXT);
     }
     return 0x100;
 }
