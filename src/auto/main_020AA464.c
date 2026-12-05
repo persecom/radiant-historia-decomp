@@ -2,6 +2,7 @@
 #include "common.h"
 #include "shop_ui.h"
 #include "quad_renderer.h"
+#include "world_fog.h"
 extern s32 (*const data_02143898[])(u8 *);
 extern s32 (*const data_021438b0[])(u8 *);
 extern s32 (*const data_0214388c[])(u8 *);
@@ -70,13 +71,14 @@ void func_020aa464(void) {
     data_021601d8 = NULL;
 }
 
-void *func_020aa4d0(s32 arg0) {
-    u8 *node = (u8 *)*data_021601d8;
-    while (node != NULL) {
-        if (*(s16 *)(node + 0x14) == arg0) {
-            return node;
+void *func_020aa4d0(s32 groupId) {
+    /* Find the world fog group with the requested CSV identifier. */
+    u8 *group = (u8 *)*data_021601d8;
+    while (group != NULL) {
+        if (*(s16 *)(group + WORLD_FOG_GROUP_ID) == groupId) {
+            return group;
         }
-        node = *(u8 **)(node + 4);
+        group = *(u8 **)(group + WORLD_FOG_GROUP_NEXT);
     }
     return NULL;
 }
