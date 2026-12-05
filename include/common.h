@@ -142,6 +142,7 @@ enum TextureVramRegionLayout {
 /* ACSV player points to its automatic fade controller at byte 0x10. */
 enum AcsvSoundUpdateLayout {
     ACSV_SOUND_FADE_CONTROLLER = 0x10,
+    ACSV_SOUND_ACTIVE = 0x74, ACSV_SOUND_UNK_78 = 0x78, ACSV_SOUND_UNK_7C = 0x7c,
     ACSV_SOUND_PRE_UPDATE_CALLBACK = 0x80, ACSV_SOUND_PRE_UPDATE_ARGUMENT = 0x84,
     ACSV_SOUND_POST_UPDATE_CALLBACK = 0x88, ACSV_SOUND_POST_UPDATE_ARGUMENT = 0x8c
 };
