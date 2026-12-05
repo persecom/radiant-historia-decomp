@@ -9,6 +9,7 @@ extern int func_020895a0(int, int, int, int, u8, void *, u8, int, int);
 extern void func_020a994c(void *);
 
 #include "equipment_stats.h"
+#include "gx_registers.h"
 
 
 extern char data_021485f0[];
@@ -169,8 +170,9 @@ void func_02089284(s32 characterId, s32 specialOnly) {
 }
 
 void func_02089550(void) {
-    *(volatile u32 *)0x0400001c = 0;
-    *(volatile u32 *)0x04000000 = (*(volatile u32 *)0x04000000 & ~0x1f00) | 0x1f00;
+    /* Reset main BG3 scrolling and enable all four backgrounds and OBJ rendering. */
+    *(volatile u32 *)GX_REG_BG3_SCROLL = 0;
+    *(volatile u32 *)GX_REG_DISPCNT = (*(volatile u32 *)GX_REG_DISPCNT & ~GX_DISPLAY_PLANES_MASK) | GX_DISPLAY_PLANES_MASK;
 }
 
 void func_02089578(void) {
