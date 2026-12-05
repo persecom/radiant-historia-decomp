@@ -596,16 +596,17 @@ void func_020067c8(void) {
     }
 }
 
+/* Disable thread scheduling and return the previous nesting count unless saturated. */
 s32 func_020067d8(void) {
-    u32 irq = func_02008128();
-    u32 v = data_0215cde4[1];
-    s32 ret;
-    if (v < 0xFFFFFFFFu) {
-        ret = v;
-        data_0215cde4[1] = v + 1;
+    u32 savedInterruptMask = func_02008128();
+    u32 disableCount = data_0215cde4[THREAD_SCHEDULER_DISABLE_COUNT];
+    s32 previousCount;
+    if (disableCount < 0xFFFFFFFFu) {
+        previousCount = disableCount;
+        data_0215cde4[THREAD_SCHEDULER_DISABLE_COUNT] = disableCount + 1;
     }
-    func_0200813c(irq);
-    return ret;
+    func_0200813c(savedInterruptMask);
+    return previousCount;
 }
 
 /* Re-enable one level of scheduler nesting and return the previous disable count. */
