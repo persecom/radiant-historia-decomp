@@ -96,10 +96,11 @@ void func_020e9620(void *rendererTask) {
     func_0210db10(rendererTask);
 }
 
-void func_020e965c(void *arg0, void *arg1) {
-    func_021167f0((u8 *)arg0 + 0x14, arg1);
-    func_021167ac((u8 *)arg1 + 0x10, 0);
-    *(void **)((u8 *)arg1 + 8) = arg0;
+void func_020e965c(void *renderer, void *polygonGroup) {
+    /* Attach a polygon group to the renderer and initialize its material list. */
+    func_021167f0((u8 *)renderer + QUAD_RENDERER_POLYGON_GROUP_LIST, polygonGroup);
+    func_021167ac((u8 *)polygonGroup + QUAD_POLYGON_GROUP_MATERIAL_LIST, 0);
+    *(void **)((u8 *)polygonGroup + QUAD_POLYGON_GROUP_OWNER) = renderer;
 }
 
 void func_020e9684(void *arg0) {
