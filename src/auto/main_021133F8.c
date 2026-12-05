@@ -288,15 +288,16 @@ void func_02113980(void) {
     func_02114c80();
 }
 
-s32 func_0211398c(u32 arg0) {
-    if (arg0 == 0) {
+s32 func_0211398c(u32 channelMask) {
+    /* Lock sound channels unless any requested channel is already locked. */
+    if (channelMask == 0) {
         return 1;
     }
-    if (arg0 & data_0216bfc0[2]) {
+    if (channelMask & data_0216bfc0[2]) {
         return 0;
     }
-    func_0200964c(arg0, 0);
-    data_0216bfc0[2] |= arg0;
+    func_0200964c(channelMask, 0);
+    data_0216bfc0[2] |= channelMask;
     return 1;
 }
 
