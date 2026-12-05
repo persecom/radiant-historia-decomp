@@ -20,6 +20,18 @@ enum BattleTargetCursorLayout {
     BATTLE_TARGET_CURSOR_DISABLED = 1
 };
 
+/* Cursor position and allowed row interval for the selected target side. */
+typedef struct BattleTargetCursorBounds {
+    u8 flags;
+    u8 unk1;
+    s8 row;
+    s8 column;
+    u8 firstRow;
+    u8 lastRow;
+    u8 unk6[3];
+    u8 side;
+} BattleTargetCursorBounds;
+
 /* Byte offsets used while filtering the active combatant's command menu. */
 enum BattleCommandOffset {
     BATTLE_COMMAND_ENABLED_MASK = 0x1b0,
