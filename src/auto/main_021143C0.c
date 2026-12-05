@@ -297,17 +297,18 @@ void func_021148cc(u8 *streamBytes, s32 callbackReason)
     }
 }
 
-void func_0211497c(u8 *arg0) {
+void func_0211497c(u8 *stream) {
+    /* Stop the playing PCM stream's channel and alarm timers and wait for completion. */
     s32 one = 1;
-    s32 v = *(s32 *)(arg0 + 0x2c);
-    if (((v << 30) >> 31) == 0) {
+    s32 flags = *(s32 *)(stream + SOUND_STREAM_FLAGS);
+    if (((flags << 30) >> 31) == 0) {
         return;
     }
-    func_020095a8((void *)(*(u32 *)(arg0 + 0x4c)), 0, one << *(u32 *)(arg0 + 0x48), 0);
+    func_020095a8((void *)(*(u32 *)(stream + SOUND_STREAM_CHANNEL_MASK)), 0, one << *(u32 *)(stream + SOUND_STREAM_ALARM), 0);
     {
-        s32 ret = func_02009d2c();
+        s32 commandTag = func_02009d2c();
         func_02009b24(one);
-        func_02009cc0(ret);
+        func_02009cc0(commandTag);
     }
 }
 
