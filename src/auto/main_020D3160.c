@@ -587,13 +587,14 @@ void func_020d3dd8(void) {
     }
 }
 
-void *func_020d3e60(u32 arg0) {
-    Node120_020d3160 *node = data_02160244->unk_120;
-    while (node != NULL) {
-        if (node->unk_0 == arg0) {
-            return node;
+void *func_020d3e60(u32 comboId) {
+    /* Find a battle trick combo record by its lookup identifier. */
+    BattleTrickComboEntry *comboEntry = data_02160244->unk_120;
+    while (comboEntry != NULL) {
+        if (comboEntry->unk_0 == comboId) {
+            return comboEntry;
         }
-        node = node->next;
+        comboEntry = comboEntry->next;
     }
     return NULL;
 }
