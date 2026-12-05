@@ -307,16 +307,17 @@ extern u8 data_0215c274[];
 extern u8 data_0215c280[];
 extern u8 data_0215c29c[];
 extern u8 data_0215c2a8[];
-void *func_021374f4(void *arg0) {
-    if (arg0 == NULL) {
+void *func_021374f4(void *ring) {
+    /* Return the interface identifier of a valid SJRBF ring-buffer handle. */
+    if (ring == NULL) {
         func_02137250(data_0215c274, data_0215c280);
         return NULL;
     }
-    if (*(void **)((u8 *)arg0 + 4) == NULL) {
+    if (*(void **)((u8 *)ring + SJRBF_VALID) == NULL) {
         func_02137250(data_0215c29c, data_0215c2a8);
         return NULL;
     }
-    return *(void **)((u8 *)arg0 + 8);
+    return *(void **)((u8 *)ring + SJRBF_INTERFACE_ID_WORD * 4);
 }
 
 extern void func_02137574(u32, u32, u32);
