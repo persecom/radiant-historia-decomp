@@ -366,11 +366,12 @@ void func_0210af80(void) {
     func_0210b300();
 }
 
+/* Allocate and zero an instance, then initialize its default rendering state. */
 void *func_0210af8c(void) {
-    void *p = func_0210c518(0x1bc, data_02155c3c);
-    func_02008e68(0, p, 0x1bc);
-    func_0210afcc(p);
-    return p;
+    void *instance = func_0210c518(0x1bc, data_02155c3c);
+    func_02008e68(0, instance, 0x1bc);
+    func_0210afcc(instance);
+    return instance;
 }
 
 extern void func_0210af80(void);
