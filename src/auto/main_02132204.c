@@ -629,10 +629,11 @@ void func_02132e4c(char *deviceName) {
     func_02132ca0(data_0215b6b0);
 }
 
-s32 func_02132ec8(char *arg0, u32 arg1) {
-    s32 i;
-    for (i = 0; i < 32; i++) {
-        if (func_02016f58(arg0, data_02174b64[i].name, arg1) == 0) {
+s32 func_02132ec8(char *deviceName, u32 nameLength) {
+    /* Test whether a registered filesystem device matches the requested name prefix. */
+    s32 slot;
+    for (slot = 0; slot < CVFS_DEVICE_CAPACITY; slot++) {
+        if (func_02016f58(deviceName, data_02174b64[slot].name, nameLength) == 0) {
             return 1;
         }
     }
