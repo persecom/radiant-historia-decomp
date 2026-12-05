@@ -45,10 +45,10 @@ enum CardTransferConstants {
     CARD_COMMAND_PROGRAM = 11,
     CARD_COMMAND_SECTOR_ERASE = 15
 };
-#endif
 /* Slot-2 ROM access timing fields in EXMEMCNT; save first and second access settings. */
 enum Slot2RomTiming {
     SLOT2_EXMEMCNT = 0x04000204,
     SLOT2_ROM_FIRST_MASK = 0xc, SLOT2_ROM_FIRST_SHIFT = 2,
     SLOT2_ROM_SECOND_MASK = 0x10, SLOT2_ROM_SECOND_SHIFT = 4
 };
+#endif
