@@ -224,27 +224,28 @@ void *func_02005f5c(void **arg0) {
     return r2;
 }
 
-void *func_02005f90(void **arg0, void *arg1) {
-    void *r2 = arg0[0];
-    while (r2 != NULL) {
-        void *r3 = *(void **)((u8 *)r2 + 0x80);
-        if (r2 == arg1) {
-            void *r12 = *(void **)((u8 *)r2 + 0x7c);
-            if (arg0[0] == r2) {
-                arg0[0] = r3;
+/* Unlink a thread from a wait queue, returning NULL when it is absent. */
+void *func_02005f90(void **queue, void *thread) {
+    void *current = queue[THREAD_QUEUE_HEAD];
+    while (current != NULL) {
+        void *next = *(void **)((u8 *)current + THREAD_WAIT_NEXT);
+        if (current == thread) {
+            void *previous = *(void **)((u8 *)current + THREAD_WAIT_PREVIOUS);
+            if (queue[THREAD_QUEUE_HEAD] == current) {
+                queue[THREAD_QUEUE_HEAD] = next;
             } else {
-                *(void **)((u8 *)r12 + 0x80) = r3;
+                *(void **)((u8 *)previous + THREAD_WAIT_NEXT) = next;
             }
-            if (arg0[1] == r2) {
-                arg0[1] = r12;
+            if (queue[THREAD_QUEUE_TAIL] == current) {
+                queue[THREAD_QUEUE_TAIL] = previous;
             } else {
-                *(void **)((u8 *)r3 + 0x7c) = r12;
+                *(void **)((u8 *)next + THREAD_WAIT_PREVIOUS) = previous;
             }
             break;
         }
-        r2 = r3;
+        current = next;
     }
-    return r2;
+    return current;
 }
 
 void *func_02005fe4(void **arg0) {
