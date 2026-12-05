@@ -357,11 +357,12 @@ void func_02112d74(u8 *arg0, s32 arg1) {
     func_02112dcc(arg0, *(s16 *)(arg0 + 0x34), arg1);
 }
 
-u32 func_02112d88(u8 *arg0) {
-    u8 *obj = ui_child_list_get(*(void **)(arg0 + 0x30), 0);
-    u32 ret = ((u32 (*)(u8 *))(*(void **)(obj + 0x18)))(obj);
-    func_020c738c(arg0, func_020c73b8(obj), 2);
-    return ret;
+/* Run the first child callback and copy its flag bit 1 to the parent panel. */
+u32 func_02112d88(u8 *panel) {
+    u8 *child = ui_child_list_get(*(void **)(panel + 0x30), 0);
+    u32 result = ((u32 (*)(u8 *))(*(void **)(child + 0x18)))(child);
+    func_020c738c(panel, func_020c73b8(child), 2);
+    return result;
 }
 
 /* Move the two child widgets while preserving their offsets from the screen origin. */
