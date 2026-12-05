@@ -60,4 +60,9 @@ enum SpriteOamBuild {
     SPRITE_OAM_PALETTE_SHIFT = 12,
     SPRITE_OAM_DEFAULT_PRIORITY = 0x800
 };
+/* Manager word 4 owns the frame task used to update and submit sprites. */
+enum SpriteFrameTaskLayout {
+    SPRITE_MANAGER_FRAME_TASK_WORD = 4,
+    SPRITE_FRAME_TASK_PRIORITY = 4
+};
 #endif
