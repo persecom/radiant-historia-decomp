@@ -414,13 +414,14 @@ void func_020a6ed0(s32 mode)
 
 }
 #pragma optimization_level reset
-void *func_020a7154(u16 arg0) {
-    u8 *node = *(u8 **)(data_021600e4 + 0x13e0);
-    while (node != NULL) {
-        if (*(u16 *)(node + 0x22) == arg0) {
-            return node;
+/* Find an overlay sprite by ID in the map grid's overlay list. */
+void *func_020a7154(u16 spriteId) {
+    u8 *sprite = *(u8 **)(data_021600e4 + UI_GRID_OVERLAY_LIST);
+    while (sprite != NULL) {
+        if (*(u16 *)(sprite + UI_SPRITE_ID) == spriteId) {
+            return sprite;
         }
-        node = *(u8 **)(node + 0x38);
+        sprite = *(u8 **)(sprite + UI_SPRITE_NEXT);
     }
     return NULL;
 }
