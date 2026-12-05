@@ -244,14 +244,15 @@ void func_0212bd78(void) {
     data_02173984[1] = 0;
 }
 
-void func_0212bda8(void *arg0) {
-    if (arg0 == NULL) {
+void func_0212bda8(void *message) {
+    /* Dispatch an error message to the CRI callback and diagnostic logger. */
+    if (message == NULL) {
         func_021380bc(data_02156b60);
         return;
     }
-    func_02132c08(data_021739ac, 0x100, arg0, 0xff);
-    if (data_02173984[0] != 0) {
-        ((void (*)(u32, void *))data_02173984[0])(data_02173984[1], data_021739ac);
+    func_02132c08(data_021739ac, CRI_ERROR_MESSAGE_BYTES, message, CRI_ERROR_STRING_LIMIT);
+    if (data_02173984[CRI_ERROR_CALLBACK_FUNCTION] != 0) {
+        ((void (*)(u32, void *))data_02173984[CRI_ERROR_CALLBACK_FUNCTION])(data_02173984[CRI_ERROR_CALLBACK_CONTEXT], data_021739ac);
     }
     func_021380bc(data_021739ac);
 }
