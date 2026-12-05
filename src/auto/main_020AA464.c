@@ -264,25 +264,26 @@ void func_020aa894(void *arg0) {
 #pragma optimization_level 4
 void func_020aa8e8(void)
 {
-  u8 *p = data_021600e4;
-  int new_var3;
-  s32 *new_var;
-  u8 *node = func_020aa7fc(*((void **) (p + 0x13f4)));
-  int new_var2;
-  new_var3 = 8;
-  while (node != NULL)
+  u8 *map = data_021600e4;
+  int gridYOffset;
+  s32 *gridXAddress;
+  u8 *marker = func_020aa7fc(*((void **) (map + UI_GRID_OWNED_LIST)));
+  int screenXOffset;
+  /* Project active marker grid coordinates into the scrolled, scaled map view. */
+  gridYOffset = UI_MAP_MARKER_GRID_Y;
+  while (marker != NULL)
   {
-    s32 a = *(new_var = (s32 *) (node + 4));
-    unsigned int b = *((s32 *) (node + new_var3));
-    s32 scale = *((s32 *) (p + 0x70));
-    a = a * scale;
-    b = b * scale;
-    a = a - 0x20;
-    b = b + 0xc;
-    new_var2 = 0x10;
-    *((u16 *) (node + new_var2)) = (*((s32 *) (p + 0x44))) + a;
-    *((u16 *) (node + 0x12)) = (*((s32 *) (p + 0x48))) + b;
-    node = *((u8 **) (node + 0x18));
+    s32 screenX = *(gridXAddress = (s32 *) (marker + UI_MAP_MARKER_GRID_X));
+    unsigned int screenY = *((s32 *) (marker + gridYOffset));
+    s32 scale = *((s32 *) (map + UI_GRID_INTEGER_ZOOM));
+    screenX = screenX * scale;
+    screenY = screenY * scale;
+    screenX = screenX - UI_MAP_MARKER_X_BIAS;
+    screenY = screenY + UI_MAP_MARKER_Y_BIAS;
+    screenXOffset = UI_MAP_MARKER_SCREEN_X;
+    *((u16 *) (marker + screenXOffset)) = (*((s32 *) (map + UI_GRID_ORIGIN_X))) + screenX;
+    *((u16 *) (marker + UI_MAP_MARKER_SCREEN_Y)) = (*((s32 *) (map + UI_GRID_ORIGIN_Y))) + screenY;
+    marker = *((u8 **) (marker + UI_MAP_MARKER_NEXT));
   }
 }
 #pragma pop
