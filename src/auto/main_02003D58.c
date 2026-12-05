@@ -351,13 +351,14 @@ void func_02004764(void *source, u32 byteCount) {
 }
 
 extern void func_02004fc4(u32);
+/* Finish the clear-image upload and restore its saved VRAM banks. */
 void func_020047d4(void) {
-    if (data_02145ba4 != -1) {
+    if (data_02145ba4 != VRAM_UPLOAD_DMA_DISABLED) {
         func_0200893c();
     }
-    func_02004fc4(data_0215cd40[0]);
-    data_0215cd40[0] = 0;
-    data_0215cd40[4] = 0;
+    func_02004fc4(data_0215cd40[CLEAR_IMAGE_SAVED_BANKS]);
+    data_0215cd40[CLEAR_IMAGE_SAVED_BANKS] = 0;
+    data_0215cd40[CLEAR_IMAGE_UPLOAD_BASE] = 0;
 }
 
 /* Map each selected VRAM bank into the LCDC address space. */
