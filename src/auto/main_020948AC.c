@@ -20,7 +20,7 @@ extern void func_020a8ab8(void *);
 extern void *func_020a94b8(void *);
 extern u8 data_021488b0[];
 extern u8 data_021488bc[];
-typedef struct { u32 data[0x2f0]; } Unk_020949f4;
+typedef BattleHudTemplateTable Unk_020949f4;
 extern const Unk_020949f4 data_021413f0;
 extern void func_020951e8();
 extern void *func_02064cb8(u32);
