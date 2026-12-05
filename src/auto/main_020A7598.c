@@ -158,20 +158,21 @@ void func_020a76cc(void)
 }
 
 void func_020a773c(void) {
-    u8 *p = data_021600e4;
-    void *obj;
-    u8 *node = *(u8 **)(p + 0x148);
-    if (node == NULL) {
+    /* Select each title marker's palette according to its membership in the active list. */
+    u8 *titleState = data_021600e4;
+    void *sprite;
+    u8 *marker = *(u8 **)(titleState + TITLE_MARKER_LIST);
+    if (marker == NULL) {
         return;
     }
-    while (node != NULL) {
-        s32 val = 4;
-        obj = *(void **)(node + 0);
-        if (func_020aa818(*(void **)(p + 0x13f4), *(u16 *)(node + 0xc)) != 0) {
-            val = 6;
+    while (marker != NULL) {
+        s32 palette = TITLE_MARKER_DEFAULT_PALETTE;
+        sprite = *(void **)(marker + TITLE_MARKER_NODE_SPRITE);
+        if (func_020aa818(*(void **)(titleState + TITLE_MARKER_MEMBERSHIP_LIST), *(u16 *)(marker + TITLE_MARKER_NODE_ID)) != 0) {
+            palette = TITLE_MARKER_MEMBER_PALETTE;
         }
-        func_020c7734(obj, val);
-        node = *(u8 **)(node + 8);
+        func_020c7734(sprite, palette);
+        marker = *(u8 **)(marker + TITLE_MARKER_NODE_NEXT);
     }
 }
 
