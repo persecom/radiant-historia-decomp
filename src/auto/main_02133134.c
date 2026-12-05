@@ -215,22 +215,23 @@ void func_021333b0(void) {
     }
 }
 
-s32 func_021333e8(void *arg0) {
-    s32 ret = 3;
-    void *p;
-    s32 (*cb)(void *);
-    if (arg0 == NULL) {
+s32 func_021333e8(void *fileHandle) {
+    /* Query the native file status through its device, returning an error if unavailable. */
+    s32 status = CVFS_STATUS_ERROR;
+    void *deviceInterface;
+    s32 (*getStatus)(void *);
+    if (fileHandle == NULL) {
         func_02132ca0(data_0215b864);
-        return ret;
+        return status;
     }
-    p = *(void **)arg0;
-    cb = *(s32 (**)(void *))((u8 *)p + 0x2c);
-    if (cb != NULL) {
-        ret = cb(*(void **)((u8 *)arg0 + 4));
+    deviceInterface = *(void **)fileHandle;
+    getStatus = *(s32 (**)(void *))((u8 *)deviceInterface + CVFS_DEVICE_GET_STATUS_OFFSET);
+    if (getStatus != NULL) {
+        status = getStatus(*(void **)((u8 *)fileHandle + CVFS_NATIVE_HANDLE_OFFSET));
     } else {
         func_02132ca0(data_0215b880);
     }
-    return ret;
+    return status;
 }
 
 s32 func_02133440(void *fileName) {
