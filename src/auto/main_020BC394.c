@@ -427,15 +427,16 @@ void *func_020bd058(u32 itemId) {
     return foundItem;
 }
 
+/* Load ItemSortTable.tbl once; return whether a load was attempted. */
 s32 func_020bd250(void) {
-    u8 *p = (u8 *)&data_021601f8;
-    volatile u32 buf;
-    s32 ret = 0;
-    if (*(void **)(p + 4) == NULL) {
-        *(void **)(p + 4) = func_02109b14(data_021510fc, (void *)&buf);
-        ret = 1;
+    u8 *itemResources = (u8 *)&data_021601f8;
+    volatile u32 fileSize;
+    s32 loadAttempted = 0;
+    if (*(void **)(itemResources + ITEM_RESOURCE_SORT_TABLE) == NULL) {
+        *(void **)(itemResources + ITEM_RESOURCE_SORT_TABLE) = func_02109b14(data_021510fc, (void *)&fileSize);
+        loadAttempted = 1;
     }
-    return ret;
+    return loadAttempted;
 }
 
 s32 func_020bd294(u32 arg0) {
