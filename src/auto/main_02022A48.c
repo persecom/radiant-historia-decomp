@@ -171,15 +171,16 @@ void *func_02022ee0(void) {
     return ptr;
 }
 
-void func_02022f0c(void *arg0, u16 arg1, u16 arg2, u8 arg3) {
-    u8 *ptr = func_0210c594(0x20, data_02155c3c);
-    *(u16 *)(ptr + 0x0) = arg1;
-    *(u16 *)(ptr + 0x2) = arg2;
-    *(u8 *)(ptr + 0xe) = arg3;
-    *(u16 *)(ptr + 0x6) = 0;
-    *(u16 *)(ptr + 0x8) = 0;
-    *(u16 *)(ptr + 0xa) = 0;
-    func_021167f0(arg0, ptr);
+/* Allocate a zeroed battle entry, initialize its IDs and mode, and append it to the list. */
+void func_02022f0c(void *list, u16 firstId, u16 secondId, u8 mode) {
+    u8 *entry = func_0210c594(0x20, data_02155c3c);
+    *(u16 *)(entry + 0x0) = firstId;
+    *(u16 *)(entry + 0x2) = secondId;
+    *(u8 *)(entry + 0xe) = mode;
+    *(u16 *)(entry + 0x6) = 0;
+    *(u16 *)(entry + 0x8) = 0;
+    *(u16 *)(entry + 0xa) = 0;
+    func_021167f0(list, entry);
 }
 
 void func_02022f60(void **arg0) {
