@@ -125,11 +125,12 @@ extern void func_02115dc0(void *, s32, s32, s32);
 
 #pragma push
 #pragma optimization_level 4
-void func_02115e10(s32 arg0, s32 arg1, void *arg2, s32 arg3) {
-    if (func_0200a530(arg2, arg3) == arg0) {
-        func_0200a4fc(arg2, arg3, 0);
+/* Detach a disposed wave from its archive and invalidate its sound-driver address range. */
+void func_02115e10(s32 waveAddress, s32 byteCount, void *waveArchive, s32 waveIndex) {
+    if (func_0200a530(waveArchive, waveIndex) == waveAddress) {
+        func_0200a4fc(waveArchive, waveIndex, 0);
     }
-    func_02009760((void *)arg0, (void *)(arg0 + arg1));
+    func_02009760((void *)waveAddress, (void *)(waveAddress + byteCount));
 }
 #pragma pop
 extern s32 func_0200a4f4(void *);
