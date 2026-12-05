@@ -1,6 +1,20 @@
 #ifndef BATTLE_TURN_CONDITIONS_H
 #define BATTLE_TURN_CONDITIONS_H
 
+/* Occupied battle-grid cells and the cell assigned to each actor. */
+typedef struct BattleGridOccupancy {
+    u8 pad[0x70];
+    u32 occupiedCells;
+} BattleGridOccupancy;
+typedef struct BattleActorGridWork {
+    u8 pad[0x74];
+    u8 cell;
+} BattleActorGridWork;
+typedef struct BattleGridActor {
+    u8 pad[0x128];
+    BattleActorGridWork *work;
+} BattleGridActor;
+
 /* Turn-order condition IDs dispatched by the battle script evaluator.
  * Side values are the byte at actor battle-stats +0; unknown counters
  * retain their offsets until their gameplay meaning is established. */
