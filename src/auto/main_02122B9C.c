@@ -1,5 +1,6 @@
 /* 16 functions from 0x021221E4 to 0x021231B0 (main), found by ds-decomp. */
 #include "common.h"
+#include "sbc_render.h"
 static inline void cross_021221e4(const s32 *a, const s32 *b, s32 *out) {
  s32 x=(a[1]*b[2]-a[2]*b[1])>>12;
  s32 y=(a[2]*b[0]-a[0]*b[2])>>12;
@@ -288,13 +289,14 @@ void func_021230d8(u8 *result, u8 *animation, s32 trackIndex) {
     }
 }
 
-void func_02123168(u8 *arg0, u8 *arg1, u8 * __restrict arg2) {
-    u32 i;
-    *(void **)(arg0 + 0xc) = data_02155ed8;
-    arg0[0x19] = arg2[0x17];
-    *(void **)(arg0 + 8) = arg1;
-    for (i = 0; i < arg0[0x19]; i++) {
-        *(u16 *)(arg0 + 0x1a + i * 2) = (u16)(i | 0x100);
+/* Initialize visibility animation with an enabled identity mapping for every model node. */
+void func_02123168(u8 *animation, u8 *resource, u8 * __restrict model) {
+    u32 nodeIndex;
+    *(void **)(animation + NITRO_ANIM_EVALUATE) = data_02155ed8;
+    animation[NITRO_ANIM_MAP_COUNT] = model[MODEL_NODE_COUNT];
+    *(void **)(animation + NITRO_ANIM_RESOURCE) = resource;
+    for (nodeIndex = 0; nodeIndex < animation[NITRO_ANIM_MAP_COUNT]; nodeIndex++) {
+        *(u16 *)(animation + NITRO_ANIM_MAP + nodeIndex * 2) = (u16)(nodeIndex | NITRO_ANIM_MAP_ENABLED);
     }
 }
 
