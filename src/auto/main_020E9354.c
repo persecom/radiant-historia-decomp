@@ -459,18 +459,19 @@ u8 *func_020e9fe8(u32 resourceId, u32 instanceId) {
     return sprite;
 }
 
-u32 *func_020ea0b8(s32 arg0) {
-    u8 *base = data_02160a80;
-    u32 *node;
-    if (base == NULL) {
+/* Find a field sprite by instance ID, returning NULL if the manager is absent. */
+u32 *func_020ea0b8(s32 instanceId) {
+    u8 *manager = data_02160a80;
+    u32 *sprite;
+    if (manager == NULL) {
         return NULL;
     }
-    node = *(u32 **)(base + 0x48);
-    while (node != NULL) {
-        if (*(s32 *)((u8 *)node + 0x8) == arg0) {
-            return node;
+    sprite = *(u32 **)(manager + FIELD_SPRITE_MANAGER_INSTANCE_LOOKUP);
+    while (sprite != NULL) {
+        if (*(s32 *)((u8 *)sprite + FIELD_SPRITE_INSTANCE_ID) == instanceId) {
+            return sprite;
         }
-        node = *(u32 **)((u8 *)node + 0x40);
+        sprite = *(u32 **)((u8 *)sprite + FIELD_SPRITE_LOOKUP_NEXT);
     }
     return NULL;
 }
