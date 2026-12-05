@@ -356,18 +356,19 @@ s32 func_0202bf08(void *arg0, u32 arg1) {
     return 0;
 }
 
-s32 func_0202bf4c(u16 arg0, u32 arg1) {
-    u8 *entry = *(u8 **)(data_02160244 + arg1 * 4 + 8);
-    u8 *node = *(u8 **)(entry + 0x10);
-    while (node != NULL) {
-        u8 *obj = *(u8 **)(node + 0);
-        if (obj != NULL) {
-            u32 flags = *(u32 *)(*(u8 **)(obj + 0x118) + 0x78);
-            if ((flags & 0x30) == 0 && *(u16 *)(obj + 0x8c) == arg0) {
+/* Test whether a cell contains the requested unit with neither status bit 0x10 nor 0x20 set. */
+s32 func_0202bf4c(u16 unitId, u32 cellIndex) {
+    u8 *cell = *(u8 **)(data_02160244 + cellIndex * 4 + BATTLE_GRID_CELL_TABLE);
+    u8 *occupant = *(u8 **)(cell + BATTLE_GRID_CELL_OCCUPANTS);
+    while (occupant != NULL) {
+        u8 *actor = *(u8 **)(occupant + BATTLE_GRID_OCCUPANT_ACTOR);
+        if (actor != NULL) {
+            u32 statusFlags = *(u32 *)(*(u8 **)(actor + BATTLE_ACTOR_UNIT) + BATTLE_SETUP_UNIT_STATUS);
+            if ((statusFlags & 0x30) == 0 && *(u16 *)(actor + BATTLE_ACTOR_UNIT_ID) == unitId) {
                 return 1;
             }
         }
-        node = *(u8 **)(node + 0xc);
+        occupant = *(u8 **)(occupant + BATTLE_GRID_OCCUPANT_NEXT);
     }
     return 0;
 }
