@@ -1,6 +1,7 @@
 /* 15 functions from 0x0207698C to 0x02077688 (main), found by ds-decomp. */
 #include "common.h"
 #include "quad_renderer.h"
+#include "gx_registers.h"
 extern u16 data_021626a8;
 s32 func_02076914(s32);
 void func_0210d27c(s32);
@@ -128,8 +129,9 @@ void func_02076d6c(void) {
 }
 
 void func_02076dcc(void) {
-    *(volatile u32 *)0x0400001c = 0;
-    *(volatile u32 *)0x04000000 = (*(volatile u32 *)0x04000000 & ~0x1f00) | 0x1f00;
+    /* Reset BG3 scroll and enable all main display backgrounds and sprites. */
+    *(volatile u32 *)GX_REG_BG3_SCROLL = 0;
+    *(volatile u32 *)GX_REG_DISPCNT = (*(volatile u32 *)GX_REG_DISPCNT & ~GX_DISPLAY_PLANES_MASK) | GX_DISPLAY_PLANES_MASK;
 }
 
 /* Draw one atlas glyph and return its horizontal advance. */
