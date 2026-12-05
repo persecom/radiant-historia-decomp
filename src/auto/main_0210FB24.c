@@ -2,6 +2,7 @@
 #include "common.h"
 #include "packed_file.h"
 #include "ui_screen_layout.h"
+#include "ui_widget_slices.h"
 typedef struct { s16 v[10]; } Config_021100e4;
 extern const Config_021100e4 data_02144bb8;
 extern u8 *func_020c9b24(void *, u16, u8);
@@ -330,10 +331,11 @@ s32 func_0211023c(u8 *widget)
     return *(s32 *)resultStorage;
 }
 
-void func_02110288(void *arg0, u32 arg1, u32 arg2) {
-    volatile u16 i = 0;
-    u8 *obj = ui_child_list_get(*(void **)((u8 *)arg0 + 0x30), i);
-    ((void (*)(u8 *, u32, u32))(*(void **)(obj + 0x24)))(obj, arg1, arg2);
+void func_02110288(void *widget, u32 offsetX, u32 offsetY) {
+    /* Forward the draw offset to the wrapper's first child. */
+    volatile u16 childIndex = 0;
+    u8 *child = ui_child_list_get(*(void **)((u8 *)widget + UI_SINGLE_CHILD_LIST), childIndex);
+    ((void (*)(u8 *, u32, u32))(*(void **)(child + UI_WIDGET_SET_DRAW_OFFSET)))(child, offsetX, offsetY);
 }
 
 /* Move the wrapper and its first child, preserving the child's relative position. */
