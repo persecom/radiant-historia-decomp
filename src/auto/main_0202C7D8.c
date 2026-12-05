@@ -15,16 +15,17 @@ static inline void mark_first_c950(u8 *node) {
  }
 }
 
-u8 *func_0202c7d8(s32 arg0) {
-    u8 *sub = NULL;
-    if (arg0 >= 0) {
-        if (arg0 <= 8) {
-            u8 *entry = *(u8 **)((u8 *)data_02160244 + arg0 * 4 + 8);
-            sub = *(u8 **)(entry + 0x10);
+/* Return the first cell occupant's actor only for its primary footprint part. */
+u8 *func_0202c7d8(s32 cellIndex) {
+    u8 *occupant = NULL;
+    if (cellIndex >= 0) {
+        if (cellIndex <= BATTLE_GRID_LAST_CELL) {
+            u8 *cell = *(u8 **)((u8 *)data_02160244 + cellIndex * 4 + BATTLE_GRID_CELL_TABLE);
+            occupant = *(u8 **)(cell + BATTLE_CELL_OCCUPANT_LIST);
         }
     }
-    if (sub != NULL && *(u8 *)(sub + 4) == 0) {
-        return *(u8 **)sub;
+    if (occupant != NULL && *(u8 *)(occupant + BATTLE_OCCUPANT_PART) == 0) {
+        return *(u8 **)occupant;
     }
     return NULL;
 }
