@@ -511,10 +511,11 @@ void func_020d8a5c(void) {
     }
 }
 
+/* Fade the screen brightness back to neutral, clear the battle flag, and resume state 3. */
 s32 func_020d8c30(void) {
-    s32 v = --data_02162814;
-    if (v >= 0) {
-        return v;
+    s32 brightness = --data_02162814;
+    if (brightness >= 0) {
+        return brightness;
     }
     data_02162814 = 0;
     data_02160244[0xe8] = 0;
