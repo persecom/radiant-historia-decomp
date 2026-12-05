@@ -137,11 +137,12 @@ s32 func_02124e60(void) {
     return 0;
 }
 
-void func_02124e68(u32 *arg0) {
-    s32 i;
-    for (i = 0; i < 5; i++) {
-        arg0[i * 2] = data_0215617c[i].f[0];
-        arg0[i * 2 + 1] = data_0215617c[i].f[1];
+void func_02124e68(u32 *savedArenaEdges) {
+    /* Save both allocation edges of each of the five texture VRAM arenas. */
+    s32 arenaIndex;
+    for (arenaIndex = 0; arenaIndex < 5; arenaIndex++) {
+        savedArenaEdges[arenaIndex * 2] = data_0215617c[arenaIndex].f[0];
+        savedArenaEdges[arenaIndex * 2 + 1] = data_0215617c[arenaIndex].f[1];
     }
 }
 
