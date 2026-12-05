@@ -220,8 +220,9 @@ void func_020113e4(void)
   func_02005988(irq);
 }
 #pragma pop
-void func_020115c8(u32 arg0, u32 arg1) {
-    if ((arg1 & 0x3f) != 1) {
+void func_020115c8(u32 fifoTag, u32 payload) {
+    /* Accept the cartridge initialization acknowledgement; terminate on an unexpected command. */
+    if ((payload & CTRDG_FIFO_COMMAND_MASK) != CTRDG_FIFO_INIT_ACK) {
         func_02008414();
         return;
     }
