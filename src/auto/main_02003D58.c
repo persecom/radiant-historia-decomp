@@ -299,13 +299,14 @@ void func_020045bc(void *source, u32 paletteOffset, u32 byteCount) {
 extern void func_02004ee8(u32);
 extern void func_02004d70(u32);
 extern s32 func_02005440(void);
+/* Finish the texture palette upload and restore its saved VRAM banks. */
 void func_0200462c(void) {
-    if (data_02145ba4 != -1) {
+    if (data_02145ba4 != VRAM_UPLOAD_DMA_DISABLED) {
         func_0200893c();
     }
-    func_02004ee8(data_0215cd40[3]);
-    data_0215cd40[3] = 0;
-    data_0215cd40[2] = 0;
+    func_02004ee8(data_0215cd40[VRAM_UPLOAD_SAVED_TEXTURE_PALETTE_BANKS]);
+    data_0215cd40[VRAM_UPLOAD_SAVED_TEXTURE_PALETTE_BANKS] = 0;
+    data_0215cd40[VRAM_UPLOAD_TEXTURE_PALETTE_BASE] = 0;
 }
 
 void func_02004668(void) {
