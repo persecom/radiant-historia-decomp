@@ -8,7 +8,7 @@ enum AsyncOperationLayout {
     ASYNC_OPERATION_WORK_CALLBACK = 0x4e8,
     ASYNC_OPERATION_WORK_READY = 8,
     ASYNC_OPERATION_PENDING = 4,
-    /* Pending, work-ready, and active-transfer bits cleared on completion. */
+    /* Flags cleared when an operation completes. */
     ASYNC_OPERATION_COMPLETION_CLEAR_MASK = 0x4c,
     ASYNC_OPERATION_CALLBACK = 0x4ec,
     ASYNC_OPERATION_CALLBACK_ARG = 0x4f0,
