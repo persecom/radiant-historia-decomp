@@ -170,13 +170,14 @@ void *func_020dda2c(u16 instanceId) {
     return NULL;
 }
 
-void *func_020dda78(u16 arg0) {
-    u8 *node = *(u8 **)(data_02160a68.unk04 + 0x70);
-    while (node != NULL) {
-        if (*(u16 *)(node + 0x90) == arg0) {
-            return node;
+/* Find a battle-list actor by instance ID without filtering unit state. */
+void *func_020dda78(u16 instanceId) {
+    u8 *actor = *(u8 **)(data_02160a68.unk04 + BATTLE_SCENE_ACTORS_70);
+    while (actor != NULL) {
+        if (*(u16 *)(actor + BATTLE_ACTOR_ID_OFFSET) == instanceId) {
+            return actor;
         }
-        node = *(u8 **)(node + 0x13C);
+        actor = *(u8 **)(actor + BATTLE_ACTOR_NEXT_70);
     }
     return NULL;
 }
