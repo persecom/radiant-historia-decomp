@@ -186,6 +186,10 @@ enum FsGetPathLayout {
     FS_GET_PATH_TOTAL_LENGTH = 0x38,
     FS_GET_PATH_DIRECTORY_ID = 0x3a
 };
+/* Open-file state retains its allocation range and file ID alongside the cursor. */
+enum FsOpenFileStateLayout {
+    FS_FILE_ID = 0x20, FS_FILE_RANGE_START = 0x24, FS_FILE_RANGE_END = 0x28
+};
 /* Default file writes advance the absolute cursor before calling archive storage. */
 enum FsDefaultTransferLayout {
     FS_FILE_ABSOLUTE_POSITION = 0x2c,
