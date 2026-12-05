@@ -425,9 +425,10 @@ u8 *func_02120fe4(u8 *modelFile, u32 modelIndex) {
     return NULL;
 }
 
-u8 *func_02121040(u8 *arg0, u32 arg1) {
-    if (arg0 != NULL && arg1 < *(u8 *)(arg0 + 6)) {
-        return arg0 + *(u16 *)(arg0 + 8) + (arg1 << 4);
+u8 *func_02121040(u8 *resource, u32 textureIndex) {
+    /* Return the indexed texture name from a texture-pattern animation, or NULL. */
+    if (resource != NULL && textureIndex < *(u8 *)(resource + TEXTURE_PATTERN_TEXTURE_COUNT)) {
+        return resource + *(u16 *)(resource + TEXTURE_PATTERN_TEXTURE_NAMES_OFFSET) + (textureIndex << TEXTURE_PATTERN_NAME_SIZE_SHIFT);
     }
     return NULL;
 }
