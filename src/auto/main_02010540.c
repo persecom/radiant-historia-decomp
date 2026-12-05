@@ -469,15 +469,16 @@ void func_02010f20(void) {
     func_02008414();
 }
 
-void func_02010f58(u32 arg0) {
-    volatile u32 id = *(u32 *)0x02fffc00;
-    if (arg0 == id) {
+/* Report card removal under interrupt protection if the read card ID differs from the boot ID. */
+void func_02010f58(u32 cardId) {
+    volatile u32 bootCardId = *(u32 *)CARD_REMOVAL_BOOT_CARD_ID_ADDRESS;
+    if (cardId == bootCardId) {
         return;
     }
     {
-        u32 bak = func_02008128();
-        func_02010e80(0xe, 0x11, 0);
-        func_0200813c(bak);
+        u32 interruptState = func_02008128();
+        func_02010e80(CARD_REMOVAL_FIFO_TAG, CARD_REMOVAL_MESSAGE_PULLED_OUT, 0);
+        func_0200813c(interruptState);
     }
 }
 
