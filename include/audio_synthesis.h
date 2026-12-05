@@ -46,6 +46,10 @@ enum AudioSynthesisTableState {
     AUDIO_TABLE_TRANSFORM_ALIGNED = 4, AUDIO_TABLE_TRANSFORM_SOURCE = 5,
     AUDIO_TABLE_WINDOW_LAST_BYTE = 0x400, AUDIO_TABLE_TRANSFORM_LAST_BYTE = 0x1000
 };
+/* Saved synthesis window configuration: coefficient address and byte size. */
+enum AudioWindowConfigWord {
+    AUDIO_WINDOW_CONFIG_ADDRESS = 0, AUDIO_WINDOW_CONFIG_BYTES = 1
+};
 #endif
 /* PCM output chunk descriptor words: byte address and signed byte count. */
 enum PcmChunkWord { PCM_CHUNK_ADDRESS = 0, PCM_CHUNK_BYTES = 1 };
