@@ -51,6 +51,8 @@ typedef struct OsRecursiveMutex {
 } OsRecursiveMutex;
 /* Mutex acquisition records which mutex the current thread is waiting to own. */
 enum ThreadMutexLayout {
+    /* One-shot destructor called with the thread exit argument. */
+    THREAD_EXIT_DESTRUCTOR = 0xb4,
     THREAD_WAITING_MUTEX = 0x84,
     THREAD_OWNED_MUTEX_LIST = 0x88,
     THREAD_CURRENT_POINTER_WORD = 1
