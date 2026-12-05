@@ -140,12 +140,13 @@ u32 func_0200bab8(u8 *file) {
     return fileLength;
 }
 
-s32 func_0200bb10(u8 *arg0, u32 arg1, u32 arg2) {
-    u32 sp0[2];
-    *(u32 **)(arg0 + 0x10) = sp0;
-    sp0[0] = arg1;
-    sp0[1] = arg2;
-    return func_0200afb4(arg0, 0xe, 1);
+s32 func_0200bb10(u8 *file, u32 offset, u32 origin) {
+    /* Seek synchronously using a byte offset relative to the requested origin. */
+    u32 seekArguments[2];
+    *(u32 **)(file + FS_FILE_ARGUMENTS_OFFSET) = seekArguments;
+    seekArguments[0] = offset;
+    seekArguments[1] = origin;
+    return func_0200afb4(file, FS_COMMAND_SEEK_FILE, FS_COMMAND_SYNCHRONOUS);
 }
 
 s32 func_0200bb3c(u8 *file, void *destination, s32 length) {
