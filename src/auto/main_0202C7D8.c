@@ -30,13 +30,14 @@ u8 *func_0202c7d8(s32 cellIndex) {
     return NULL;
 }
 
-u8 *func_0202c820(u32 arg0) {
-    u8 *sub = NULL;
-    if (arg0 <= 8) {
-        u8 *entry = *(u8 **)((u8 *)data_02160244 + arg0 * 4 + 8);
-        sub = *(u8 **)(entry + 0x10);
+/* Return the first actor occupying one of the nine regular battle cells. */
+u8 *func_0202c820(u32 cellIndex) {
+    u8 *occupant = NULL;
+    if (cellIndex <= BATTLE_GRID_LAST_CELL) {
+        u8 *cell = *(u8 **)((u8 *)data_02160244 + cellIndex * 4 + BATTLE_GRID_CELL_TABLE);
+        occupant = *(u8 **)(cell + BATTLE_CELL_OCCUPANT_LIST);
     }
-    return sub ? *(u8 **)sub : NULL;
+    return occupant ? *(u8 **)occupant : NULL;
 }
 
 /* Return the cell's first actor only when bit 1 of its unit field 0x64 is set. */
