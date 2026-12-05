@@ -193,12 +193,13 @@ void func_020223f8(u8 *actionContext, u16 targetIndex) {
     }
 }
 
-void func_02022454(u8 *arg0) {
-    void *ptr;
-    while ((ptr = *(void **)(arg0 + 0x64)) != NULL) {
-        linked_list_remove(arg0 + 0x64, ptr);
-        if (ptr != NULL) {
-            func_0210c5dc(ptr);
+/* Unlink and free every queued target from the battle action context. */
+void func_02022454(u8 *actionContext) {
+    void *targetNode;
+    while ((targetNode = *(void **)(actionContext + BATTLE_ACTION_TARGET_QUEUE)) != NULL) {
+        linked_list_remove(actionContext + BATTLE_ACTION_TARGET_QUEUE, targetNode);
+        if (targetNode != NULL) {
+            func_0210c5dc(targetNode);
         }
     }
 }
