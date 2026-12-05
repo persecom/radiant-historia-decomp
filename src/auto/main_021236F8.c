@@ -110,15 +110,16 @@ void func_02123824(s32 *arg0, u8 *arg1)
   arg0[4] = ((*((s16 *) (arg1 + 0x20))) * func_02001ff4()) >> 12;
 }
 #pragma pop
-void func_021238d0(s32 *__restrict arg0, u8 *__restrict arg1) {
-    s32 x = *(s32 *)(arg1 + 0x18);
-    s32 y = *(s32 *)(arg1 + 0x1c);
-    arg0[5] = y;
-    arg0[0] = x;
-    arg0[1] = 0;
-    arg0[12] = 0;
-    arg0[13] = (*(u16 *)(arg1 + 0x2e) * ((-(y << 1)) + 0x2000U)) << 3;
-    arg0[4] = 0;
+/* Build the scale-only texture matrix, compensating for the inverted T coordinate. */
+void func_021238d0(s32 *__restrict matrix, u8 *__restrict material) {
+    s32 scaleS = *(s32 *)(material + TEX_SRT_SCALE_S);
+    s32 scaleT = *(s32 *)(material + TEX_SRT_SCALE_T);
+    matrix[5] = scaleT;
+    matrix[0] = scaleS;
+    matrix[1] = 0;
+    matrix[12] = 0;
+    matrix[13] = (*(u16 *)(material + MATERIAL_TEXMTX_HEIGHT) * ((-(scaleT << 1)) + (u32)MATERIAL_TEXMTX_TWO)) << MATERIAL_TEXMTX_CENTERED_SCALE_SHIFT;
+    matrix[4] = 0;
 }
 
 void func_02123910(s32 *arg0) {
