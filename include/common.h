@@ -3,6 +3,9 @@
 #ifndef COMMON_H
 #define COMMON_H
 
+/* A zero byte-sum key uses this nonzero XOR mask. */
+enum { BUFFER_XOR_FALLBACK_MASK = 0xaa };
+
 /* Queued battle actions own motion work; their manager tracks live entries. */
 enum BattleQueuedActionLayout {
     BATTLE_QUEUED_ACTION_MOTION_WORK = 0x0c,
