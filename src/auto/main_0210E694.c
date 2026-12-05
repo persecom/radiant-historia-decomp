@@ -97,12 +97,13 @@ void func_0210e694(void) {
     func_0200e26c(2);
 }
 
+/* Clear the current touch sample, reset its history, and clear contact edges. */
 void func_0210e6f0(void) {
-    func_02008f74(data_02162908, 0, 8);
-    *(UnkPair *)&data_021628f8[4] = *(UnkPair *)&data_021628f8[8];
-    *(UnkPair *)&data_021628f8[6] = *(UnkPair *)&data_021628f8[10];
-    data_021628f8[1] = 0;
-    data_021628f8[0] = 0;
+    func_02008f74(data_02162908, 0, FIELD_TOUCH_SAMPLE_BYTES);
+    *(FieldTouchHalfwordPair *)&data_021628f8[FIELD_TOUCH_PREVIOUS_X] = *(FieldTouchHalfwordPair *)&data_021628f8[FIELD_TOUCH_CURRENT_X];
+    *(FieldTouchHalfwordPair *)&data_021628f8[FIELD_TOUCH_PREVIOUS_CONTACT] = *(FieldTouchHalfwordPair *)&data_021628f8[FIELD_TOUCH_CURRENT_CONTACT];
+    data_021628f8[FIELD_TOUCH_RELEASED] = 0;
+    data_021628f8[FIELD_TOUCH_PRESSED] = 0;
 }
 
 /* Poll calibrated touch input, detect contact edges, and retain the last touched position. */
