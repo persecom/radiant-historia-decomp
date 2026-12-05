@@ -137,15 +137,16 @@ void func_020f1dd4(s32 *arg0, s32 arg1) {
     func_0210b198(*arg0, (u16)(arg1 + 1), 0, 1, 0);
 }
 
-void func_020f1dfc(s32 arg0, s32 arg1) {
-    u32 *ptr = func_020f0a5c(arg0);
-    if (ptr == NULL) {
+/* Set or clear flag bit zero on the loaded model with the requested ID. */
+void func_020f1dfc(s32 modelId, s32 enabled) {
+    u32 *modelEntry = func_020f0a5c(modelId);
+    if (modelEntry == NULL) {
         return;
     }
-    if (arg1 != 0) {
-        ptr[5] |= 1;
+    if (enabled != 0) {
+        modelEntry[5] |= 1;
     } else {
-        ptr[5] &= ~1;
+        modelEntry[5] &= ~1;
     }
 }
 
