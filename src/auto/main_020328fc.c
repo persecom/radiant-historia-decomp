@@ -249,13 +249,14 @@ void func_02032d74(void *actor) {
     }
 }
 
-void func_02032db0(void *arg0) {
-    if (arg0 == NULL) {
+/* Unlink and free a cached actor-target entry when one is supplied. */
+void func_02032db0(void *targetEntry) {
+    if (targetEntry == NULL) {
         return;
     }
-    linked_list_remove(data_02160090 + 0x24, arg0);
-    if (arg0 != NULL) {
-        func_0210c5dc(arg0);
+    linked_list_remove(data_02160090 + BATTLE_QUEUE_LIST_24, targetEntry);
+    if (targetEntry != NULL) {
+        func_0210c5dc(targetEntry);
     }
 }
 
