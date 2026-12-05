@@ -36,14 +36,15 @@ void func_02002790(void) {
     }
 }
 
-void func_020027d4(u32 dispMode, u32 bgMode, u32 bg0_2d3d) {
-    u32 cnt = *(volatile u32 *)0x04000000;
-    data_0215cd20 = (u16)dispMode;
+/* Cache the requested main display mode and apply BG mode and BG0 source while respecting display enable. */
+void func_020027d4(u32 displayMode, u32 backgroundMode, u32 bg0Source) {
+    u32 displayControl = *(volatile u32 *)GX_REG_DISPCNT;
+    data_0215cd20 = (u16)displayMode;
     if (data_02145ba0 == 0) {
-        dispMode = 0;
+        displayMode = GX_DISPLAY_MODE_OFF;
     }
-    *(volatile u32 *)0x04000000 = (cnt & 0xfff0fff0) | (dispMode << 16) | bgMode | (bg0_2d3d << 3);
-    if (data_0215cd20 == 0) {
+    *(volatile u32 *)GX_REG_DISPCNT = (displayControl & GX_GRAPHICS_MODE_KEEP_MASK) | (displayMode << GX_DISPLAY_MODE_SHIFT) | backgroundMode | (bg0Source << GX_BG0_SOURCE_SHIFT);
+    if (data_0215cd20 == GX_DISPLAY_MODE_OFF) {
         data_02145ba0 = 0;
     }
 }
