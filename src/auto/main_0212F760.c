@@ -237,9 +237,9 @@ s32 func_0212fd20(void) {
     return 0x60;
 }
 
-void func_0212fd28(u8 *a0, u8 *a1) {
-    struct s8 { u8 data[8]; };
-    *(struct s8 *)(a0 + 0xa24) = *(struct s8 *)a1;
+/* Save the eight-byte key used when decoding the stream header. */
+void func_0212fd28(u8 *decoder, u8 *key) {
+    *(AdxSavedKey *)(decoder + ADX_STREAM_SAVED_KEY_OFFSET) = *(AdxSavedKey *)key;
 }
 
 extern s32 func_0212f3fc(u8 *, s32);
