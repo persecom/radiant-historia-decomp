@@ -315,15 +315,16 @@ void func_020305b0(void *arg0, void *arg1) {
     }
 }
 
-void func_020305e4(u8 *arg0, u16 arg1) {
-    u16 *node;
-    if (func_02030630(arg0, arg1) != NULL) {
+/* Append a status icon only if its ID is absent, then increment the icon count. */
+void func_020305e4(u8 *statusIcons, u16 iconId) {
+    u16 *iconNode;
+    if (func_02030630(statusIcons, iconId) != NULL) {
         return;
     }
-    node = (u16 *)func_0210c594(0xc, data_02155c3c);
-    *node = arg1;
-    func_021167f0(arg0 + 8, node);
-    arg0[4]++;
+    iconNode = (u16 *)func_0210c594(0xc, data_02155c3c);
+    *iconNode = iconId;
+    func_021167f0(statusIcons + 8, iconNode);
+    statusIcons[4]++;
 }
 
 extern void linked_list_remove(void *, void *);
