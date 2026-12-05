@@ -594,14 +594,15 @@ void *func_02103c6c(void *selection, s32 sheetId) {
 }
 
 s32 func_02103d30(void) {
-    u8 *p = data_02160c74;
-    if (p == NULL) {
+    /* Initialize the field sound handle's extra state unless it is absent or already initialized. */
+    u8 *soundHandle = data_02160c74;
+    if (soundHandle == NULL) {
         return 2;
     }
-    if (*(s32 *)(p + 0x28) != 0) {
+    if (*(s32 *)(soundHandle + 0x28) != 0) {
         return 1;
     }
-    *(s32 *)(p + 0x28) = 0x4a1;
+    *(s32 *)(soundHandle + 0x28) = 0x4a1;
     *(s32 *)(data_02160c74 + 0x2c) = 0x80;
     return 0;
 }
