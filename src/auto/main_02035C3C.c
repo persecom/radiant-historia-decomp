@@ -177,11 +177,12 @@ void func_02036298(s32 modelId, u8 value_192, s32 value_64) {
     *(u16 *)(actor + 0x190) = 0;
 }
 
-void func_020362c0(s32 arg0, u8 arg1, u16 arg2, s32 arg3) {
-    u8 *p = func_020ddc08(arg0);
-    p[0x192] = arg1;
-    *(u16 *)(p + 0x190) = arg2;
-    *(s32 *)(p + 0x64) = arg3;
+void func_020362c0(s32 modelId, u8 value_192, u16 value_190, s32 value_64) {
+    /* Set three fields of the field actor selected by model ID. */
+    u8 *actor = func_020ddc08(modelId);
+    actor[0x192] = value_192;
+    *(u16 *)(actor + 0x190) = value_190;
+    *(s32 *)(actor + 0x64) = value_64;
 }
 
 void func_020362e8(s32 arg0, s32 arg1) {
