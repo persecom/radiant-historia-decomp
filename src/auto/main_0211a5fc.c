@@ -145,15 +145,16 @@ void func_0211a7ec(s32 arg0, u32 arg1, u32 arg2) {
     *(u32 *)(p + 0x2c) = arg2;
 }
 
+/* Reserve the first inactive cell-transfer state, or return -1 when the pool is full. */
 s32 func_0211a810(void) {
-    u32 i = 0;
-    u32 count = data_021701cc[1];
+    u32 stateIndex = 0;
+    u32 stateCount = data_021701cc[CELL_TRANSFER_COUNT_WORD];
 
-    for (; i < count; i++) {
-        u8 *p = (u8 *)data_021701cc[2] + i * 0x30;
-        if (*(u32 *)(p + 0x1c) != 1) {
-            *(u32 *)(p + 0x1c) = 1;
-            return i;
+    for (; stateIndex < stateCount; stateIndex++) {
+        u8 *state = (u8 *)data_021701cc[CELL_TRANSFER_STATES_WORD] + stateIndex * CELL_TRANSFER_STATE_SIZE;
+        if (*(u32 *)(state + CELL_TRANSFER_ACTIVE) != 1) {
+            *(u32 *)(state + CELL_TRANSFER_ACTIVE) = 1;
+            return stateIndex;
         }
     }
     return -1;
