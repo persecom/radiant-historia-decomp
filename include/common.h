@@ -1152,7 +1152,8 @@ enum RatioBarLayout {
 enum BattleCommandSlideConstants {
     BATTLE_COMMAND_SLIDE_OFFSET = 0x5c,
     BATTLE_COMMAND_SLIDE_RETAIN_PERCENT = 60,
-    BATTLE_COMMAND_SLIDE_ACTIVE_THRESHOLD = 0x800
+    BATTLE_COMMAND_SLIDE_ACTIVE_THRESHOLD = 0x800,
+    BATTLE_COMMAND_SLIDE_INITIAL_OFFSET = 85 << 12
 };
 
 /* Saved camera views used while the menu is displayed. */
