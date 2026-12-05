@@ -1,6 +1,7 @@
 /* 45 functions from 0x02111498 to 0x0211242C (main), found by ds-decomp. */
 #include "common.h"
 #include "ui_list_selection.h"
+#include "ui_screen_layout.h"
 
 typedef struct {
     u8 pad[0x6c];
@@ -501,12 +502,13 @@ void func_02111dc8(u8 *list, u32 categoryMask) {
     func_02111ff0(list);
 }
 
-void func_02111ff0(u8 *arg0) {
-    u32 count = func_020c9c34(*(void **)(arg0 + 0x34));
-    u16 i;
-    for (i = 0; i < count; i++) {
-        u8 *obj = ui_child_list_get(*(void **)(arg0 + 0x34), i);
-        ((void (*)(u8 *))(*(void **)(obj + 0x4c)))(obj);
+void func_02111ff0(u8 *list) {
+    /* Invoke the refresh callback on every visible list row. */
+    u32 rowCount = func_020c9c34(*(void **)(list + UI_LIST_VISIBLE_ROWS));
+    u16 rowIndex;
+    for (rowIndex = 0; rowIndex < rowCount; rowIndex++) {
+        u8 *row = ui_child_list_get(*(void **)(list + UI_LIST_VISIBLE_ROWS), rowIndex);
+        ((void (*)(u8 *))(*(void **)(row + UI_SCREEN_REFRESH_CALLBACK)))(row);
     }
 }
 
