@@ -217,11 +217,12 @@ s32 func_0212f58c(s8 *keyBytes, s32 keyLength, s16 *key1, s16 *key2, s16 *key3) 
     return 0;
 }
 
-s32 func_0212f6e4(void *arg0, void *arg1, void *arg2) {
-    if (*(u32 *)((u8 *)data_021747a0 + 4) == 0) {
+/* Derive the three audio encryption key values from the built-in CRI-MW string. */
+s32 func_0212f6e4(void *outSeed, void *outMultiplier, void *outIncrement) {
+    if (*(u32 *)((u8 *)data_021747a0 + CRI_AUDIO_KEY_ACQUIRE_COUNT_OFFSET) == 0) {
         func_0212f570();
     }
-    func_0212f58c(data_0215a0d0, 6, arg0, arg1, arg2);
+    func_0212f58c(data_0215a0d0, CRI_DEFAULT_KEY_LENGTH, outSeed, outMultiplier, outIncrement);
     return 0;
 }
 
