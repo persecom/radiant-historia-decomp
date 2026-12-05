@@ -410,11 +410,12 @@ s32 func_02113c34(u32 arg0) {
     return count;
 }
 
-s32 func_02113c88(u32 arg0, u32 arg1) {
+s32 func_02113c88(u32 ownerTag, u32 instanceTag) {
+    /* Count active sounds carrying both requested owner tags. */
     s32 count = 0;
-    void *obj = NULL;
-    while ((obj = func_02116958(data_0216bfd8, obj)) != NULL) {
-        if (*(u16 *)((u8 *)obj + 0x34) == 2 && *(u16 *)((u8 *)obj + 0x38) == arg0 && *(u16 *)((u8 *)obj + 0x3a) == arg1) {
+    void *soundInstance = NULL;
+    while ((soundInstance = func_02116958(data_0216bfd8, soundInstance)) != NULL) {
+        if (*(u16 *)((u8 *)soundInstance + ACTIVE_SOUND_TAG_MODE) == ACTIVE_SOUND_TAG_PAIR && *(u16 *)((u8 *)soundInstance + ACTIVE_SOUND_OWNER_TAG) == ownerTag && *(u16 *)((u8 *)soundInstance + ACTIVE_SOUND_INSTANCE_TAG) == instanceTag) {
             count++;
         }
     }
