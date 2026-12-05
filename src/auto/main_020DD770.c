@@ -250,17 +250,18 @@ void *func_020ddc08(u16 arg0) {
     return NULL;
 }
 
-void *func_020ddc44(u16 arg0) {
-    u8 *node = data_02160a68.unk04;
-    if (node == NULL) {
+/* Find an actor by ID in the manager's ID lookup list. */
+void *func_020ddc44(u16 actorId) {
+    u8 *actor = data_02160a68.unk04;
+    if (actor == NULL) {
         return NULL;
     }
-    node = *(u8 **)(node + 0xb8);
-    while (node != NULL) {
-        if (*(u16 *)(node + 0x90) == arg0) {
-            return node;
+    actor = *(u8 **)(actor + ACTOR_MANAGER_ID_LIST);
+    while (actor != NULL) {
+        if (*(u16 *)(actor + ACTOR_LOOKUP_ID) == actorId) {
+            return actor;
         }
-        node = *(u8 **)(node + 0x174);
+        actor = *(u8 **)(actor + ACTOR_ID_LIST_NEXT);
     }
     return NULL;
 }
