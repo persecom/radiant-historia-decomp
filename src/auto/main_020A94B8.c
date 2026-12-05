@@ -327,10 +327,11 @@ void func_020a9a58(void) {
     (*(void (**)(void *))(drawable + TEXT_DRAWABLE_FLUSH_METHOD))(drawable);
 }
 
+/* Allocate a zeroed map decoration and initialize its default state. */
 void *func_020a9a80(void) {
-    void *ptr = func_0210c594(0x14, data_02155c3c);
-    func_020a9abc(ptr);
-    return ptr;
+    void *decoration = func_0210c594(MAP_DECORATION_BYTES, data_02155c3c);
+    func_020a9abc(decoration);
+    return decoration;
 }
 
 extern void func_0210c5dc(void *);
