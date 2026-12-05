@@ -736,20 +736,21 @@ u32 *func_02009a64(s32 flags) {
     return command;
 }
 
-void func_02009aec(u32 *arg0)
+/* Append a sound command to the pending batch with interrupts disabled. */
+void func_02009aec(u32 *command)
 {
-  s32 irq = func_02008128();
-  if (data_0215d1b8[3] == NULL)
+  s32 interruptState = func_02008128();
+  if (data_0215d1b8[SOUND_COMMAND_PENDING_TAIL] == NULL)
   {
-    data_0215d1b8[2] = arg0;
-    data_0215d1b8[3] = arg0;
+    data_0215d1b8[SOUND_COMMAND_PENDING_HEAD] = command;
+    data_0215d1b8[SOUND_COMMAND_PENDING_TAIL] = command;
   }
   else
   {
-    data_0215d1b8[3][0] = (u32) arg0;
-    data_0215d1b8[3] = arg0;
+    data_0215d1b8[SOUND_COMMAND_PENDING_TAIL][0] = (u32) command;
+    data_0215d1b8[SOUND_COMMAND_PENDING_TAIL] = command;
   }
-  arg0[0] = 0;
-  func_0200813c(irq);
+  command[0] = 0;
+  func_0200813c(interruptState);
 }
 
