@@ -107,6 +107,7 @@ void func_02116674(void *work) {
     func_0200813c(interruptState);
 }
 
+/* Clear surround decay when enabled, then stop capture that requires output reset. */
 void func_021166a0(void) {
     if (data_02155dc4[0] == 1) {
         func_020097d0(0);
