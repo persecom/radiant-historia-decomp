@@ -560,7 +560,7 @@ s32 func_02103c2c(s32 keyColumn, s32 key, void *filePath) {
     void *csv = func_021092d8(filePath);
     s32 result;
     if (csv == NULL) {
-        return -1;
+        return CSV_LOOKUP_OPEN_FAILED;
     }
     result = func_02103b90(csv, keyColumn, key);
     func_021093b0(csv);
