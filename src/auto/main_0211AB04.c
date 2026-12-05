@@ -164,15 +164,16 @@ void func_0211ada0(void) {
     data_021701d8[0] = 0;
 }
 
-u8 *func_0211adb4(u8 *arg0, s32 arg1, s32 arg2) {
-    s32 i;
-    for (i = 0; i < 4; i++) {
-        u8 *p = arg0 + i * 6;
-        if (arg1 <= *(u16 *)p && arg2 <= *(u16 *)(p + 2)) {
-            return p;
+/* Return the first background size that fits, falling back to the final record. */
+u8 *func_0211adb4(u8 *sizeTable, s32 width, s32 height) {
+    s32 sizeIndex;
+    for (sizeIndex = 0; sizeIndex < 4; sizeIndex++) {
+        u8 *sizeRecord = sizeTable + sizeIndex * 6;
+        if (width <= *(u16 *)sizeRecord && height <= *(u16 *)(sizeRecord + 2)) {
+            return sizeRecord;
         }
     }
-    return arg0 + 0x12;
+    return sizeTable + 0x12;
 }
 
 /* Remap the main background mode through a table while preserving BG0's 3D source. */
