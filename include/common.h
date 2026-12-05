@@ -2179,6 +2179,18 @@ enum FieldHudNumberLayout {
     FIELD_HUD_DIGIT_SPRITE = 4, FIELD_HUD_DIGIT_NEXT = 0xc
 };
 
+/* Deferred battle effects retain their source, target data and hit parameters. */
+enum BattleDeferredEffectLayout {
+    BATTLE_DEFERRED_EFFECT_SIZE = 0x20,
+    BATTLE_DEFERRED_EFFECT_ACTOR = 0,
+    BATTLE_DEFERRED_EFFECT_SOURCE = 4,
+    BATTLE_DEFERRED_EFFECT_TARGET = 8,
+    BATTLE_DEFERRED_EFFECT_ACTION = 0xc,
+    BATTLE_DEFERRED_EFFECT_TARGET_NODE = 0x10,
+    BATTLE_DEFERRED_EFFECT_MODE = 0x1c,
+    BATTLE_DEFERRED_EFFECT_SPECIAL_HIT = 0x1d
+};
+
 /* Sprite groups own a list of screen-space quads, each with pixel bounds. */
 enum UiSpriteGroupQuadLayout {
     UI_SPRITE_GROUP_QUADS = 0x20,
