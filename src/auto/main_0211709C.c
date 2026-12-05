@@ -154,20 +154,21 @@ void func_02117250(void* heap, u32 mode)
     }
 }
 
+/* Return the frame heap's free bytes after aligning its head cursor. */
 u32 func_0211727c(void *heap, s32 alignment)
 {
   u32 head;
   u32 tail;
-  u32 aligned;
+  u32 alignedHead;
   alignment = func_02013630(alignment);
   alignment -= 1;
   if (alignment)
   {
   }
-  head = *((u32 *) (((u8 *) heap) + 0x24));
-  aligned = (~alignment) & (alignment + head);
-  tail = *((u32 *) (((u8 *) heap) + 0x28));
-  if (aligned > tail)
+  head = *((u32 *) (((u8 *) heap) + FRAME_HEAP_HEAD));
+  alignedHead = (~alignment) & (alignment + head);
+  tail = *((u32 *) (((u8 *) heap) + FRAME_HEAP_TAIL));
+  if (alignedHead > tail)
   {
     return 0;
   }
