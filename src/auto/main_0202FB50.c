@@ -305,15 +305,16 @@ void func_02030574(u8 *statusIcons) {
     }
 }
 
-void func_020305b0(void *arg0, void *arg1) {
-    u8 *p = (u8 *)arg0;
-    if (arg1 == NULL) {
+void func_020305b0(void *container, void *iconNode) {
+    /* Unlink and free a status icon, decrementing its container's icon count. */
+    u8 *statusIcons = (u8 *)container;
+    if (iconNode == NULL) {
         return;
     }
-    p[4]--;
-    linked_list_remove(p + 8, arg1);
-    if (arg1 != NULL) {
-        func_0210c5dc(arg1);
+    statusIcons[BATTLE_STATUS_ICON_COUNT]--;
+    linked_list_remove(statusIcons + BATTLE_STATUS_ICON_LIST, iconNode);
+    if (iconNode != NULL) {
+        func_0210c5dc(iconNode);
     }
 }
 
