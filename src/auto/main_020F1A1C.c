@@ -433,14 +433,15 @@ s32 func_020f25dc(void) {
     return func_0210dba0(&data_02160c20);
 }
 
+/* Allocate a sprite instance with a new draw object and default control fields. */
 void *func_020f25f0(void) {
-    u8 *r4 = (u8 *)func_0210c594(0x1c, data_02155c3c);
-    *(u32 *)(r4 + 8) = 1;
-    *(u16 *)(r4 + 0xc) = 0xffff;
-    *(u32 *)(r4 + 0x10) = 0;
-    *(u16 *)(r4 + 0x18) = 0;
-    *(void **)(r4 + 0) = func_0210853c();
-    return r4;
+    SpriteInstance *instance = (SpriteInstance *)func_0210c594(sizeof(SpriteInstance), data_02155c3c);
+    instance->unk_08 = 1;
+    instance->unk_0c = 0xffff;
+    instance->unk_10 = 0;
+    instance->unk_18 = 0;
+    instance->drawObject = func_0210853c();
+    return instance;
 }
 
 extern void func_02108594(void *);
