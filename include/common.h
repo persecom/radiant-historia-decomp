@@ -3,6 +3,9 @@
 #ifndef COMMON_H
 #define COMMON_H
 
+/* Temporary buffer used when joining two SVM diagnostic message fragments. */
+enum { SVM_JOINED_DIAGNOSTIC_BYTES = 0x40 };
+
 /* Status parameters in a battle effect definition, before conversion to a live entry. */
 enum BattleStatusEffectLayout {
     BATTLE_STATUS_EFFECT_KIND = 2,
