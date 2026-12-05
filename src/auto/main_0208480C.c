@@ -257,10 +257,11 @@ u32 func_02085140(u32 arg0) {
     return *(u32 *)(ptr + 0x61c);
 }
 
-s32 func_02085158(u32 arg0) {
-    s16 i;
-    for (i = 0; i < *(u8 *)(data_0216010c + 0x614); i++) {
-        if (func_02085110((u8)i) == arg0) return func_02085140((u8)(i & 0xff));
+s32 func_02085158(u32 characterId) {
+    /* Look up the next experience threshold in the character's menu summary. */
+    s16 summaryIndex;
+    for (summaryIndex = 0; summaryIndex < *(u8 *)(data_0216010c + MENU_CHARACTER_LIST_COUNT); summaryIndex++) {
+        if (func_02085110((u8)summaryIndex) == characterId) return func_02085140((u8)(summaryIndex & 0xff));
     }
     return 0;
 }
