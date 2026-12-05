@@ -37,4 +37,9 @@ enum ExtendedAffineBgControl {
     EXT_BG_SCREEN_BASE_SHIFT = 8, EXT_BG_CHARACTER_BASE_SHIFT = 2,
     EXT_BG_PRESERVE_MASK = 0x43
 };
+/* Size lookup records contain width, height, and the BG control size code. */
+enum BgSizeLookupLayout {
+    BG_SIZE_LOOKUP_WIDTH = 0, BG_SIZE_LOOKUP_HEIGHT = 2,
+    BG_SIZE_LOOKUP_CODE = 4, BG_SIZE_LOOKUP_RECORD_BYTES = 6
+};
 #endif
