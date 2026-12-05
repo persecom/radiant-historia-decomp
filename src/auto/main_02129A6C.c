@@ -328,11 +328,12 @@ void func_0212a27c(u8 *decoder) {
     func_0212977c(*(void **)(decoder + ADX_STREAM_JOB), decoder + ADXB_SAVED_KEY, decoder + ADXB_SAVED_KEY_MULTIPLIER, decoder + ADXB_SAVED_KEY_INCREMENT);
 }
 
-void func_0212a2ac(u8 *arg0) {
+/* Restore saved predictor history and encryption state to the current decode job. */
+void func_0212a2ac(u8 *decoder) {
     extern void func_02129724(void *, void *, void *);
     extern void func_0212976c(void *, s32, s32, s32);
-    func_02129724(*(void **)(arg0 + 8), arg0 + 0xb0, arg0 + 0xb4);
-    func_0212976c(*(void **)(arg0 + 8), *(s16 *)(arg0 + 0xa6), *(s16 *)(arg0 + 0xa8), *(s16 *)(arg0 + 0xaa));
+    func_02129724(*(void **)(decoder + ADX_STREAM_JOB), decoder + ADXB_SAVED_HISTORY_LEFT, decoder + ADXB_SAVED_HISTORY_RIGHT);
+    func_0212976c(*(void **)(decoder + ADX_STREAM_JOB), *(s16 *)(decoder + ADXB_SAVED_KEY), *(s16 *)(decoder + ADXB_SAVED_KEY_MULTIPLIER), *(s16 *)(decoder + ADXB_SAVED_KEY_INCREMENT));
 }
 
 /* Resolve ADX/AHX encryption keys, rejecting keyed streams in the old format. */
