@@ -223,17 +223,18 @@ void func_020ec98c(u32 arg0) {
 
 extern s32 func_02117d80(void *);
 extern s32 func_020ebd5c(void *, s32, s32);
-u32 func_020ec9a0(u8 *arg0, s32 arg1) {
-    s32 a = *(s32 *)(arg0 + 0x20);
-    void *b = *(void **)(arg0 + 8);
-    u32 ret = 0;
-    if (a != 0) {
-        ret |= 2;
+/* Return bit 1 for finished animation and bit 0 for the requested current frame. */
+u32 func_020ec9a0(u8 *model, s32 expectedFrameIndex) {
+    s32 animationFinished = *(s32 *)(model + EVENT_MODEL_ANIMATION_FINISHED);
+    void *animation = *(void **)(model + EVENT_MODEL_RESOURCE);
+    u32 status = 0;
+    if (animationFinished != 0) {
+        status |= 2;
     }
-    if (arg1 == func_02117d80(b)) {
-        ret |= 1;
+    if (expectedFrameIndex == func_02117d80(animation)) {
+        status |= 1;
     }
-    return ret;
+    return status;
 }
 
 /* Queue actor rendering at the requested priority on either draw queue. */
