@@ -1,6 +1,9 @@
 #ifndef TEXT_PRINTER_H
 #define TEXT_PRINTER_H
 
+/* The shared font buffer follows the 33 palette keys in the font resource table. */
+enum { FONT_RESOURCE_BUFFER_WORD = 33 };
+
 /* Results returned while consuming encoded text. */
 enum TextPrinterStepResult {
     TEXT_PRINTER_END = 0,
