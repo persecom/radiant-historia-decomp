@@ -215,14 +215,15 @@ void func_020a6c44(void *nodeList, u16 nodeId) {
     }
 }
 
-void func_020a6c74(void *arg0, u16 arg1, u16 arg2) {
-    u8 *node = *(u8 **)arg0;
+/* Assign the owning map node ID to the requested time-map destination. */
+void func_020a6c74(void *nodeList, u16 nodeId, u16 ownerId) {
+    u8 *node = *(u8 **)nodeList;
     while (node != NULL) {
-        if (*(u16 *)node == arg1) {
-            *(u16 *)(node + 4) = arg2;
+        if (*(u16 *)node == nodeId) {
+            *(u16 *)(node + TIME_MAP_NODE_OWNER) = ownerId;
             return;
         }
-        node = *(u8 **)(node + 0xa4);
+        node = *(u8 **)(node + TIME_MAP_NODE_NEXT);
     }
 }
 
