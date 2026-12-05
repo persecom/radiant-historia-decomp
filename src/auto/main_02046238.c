@@ -306,16 +306,17 @@ void func_0204690c(u32 alpha, s32 enabled) {
     func_021098ac(&fadeQuad);
 }
 
+/* Step the field fade alpha toward its target and disable the fade at zero. */
 void func_020469ac(void) {
-    u16 cur = *(u16 *)(data_021600b8 + 0x1a);
-    u16 target = *(u16 *)(data_021600b8 + 0x1c);
-    if (target < cur) {
-        *(u16 *)(data_021600b8 + 0x1a) = cur - 1;
-    } else if (target > cur) {
-        *(u16 *)(data_021600b8 + 0x1a) = cur + 1;
+    u16 currentAlpha = *(u16 *)(data_021600b8 + FIELD_OVERLAY_FADE_ALPHA);
+    u16 targetAlpha = *(u16 *)(data_021600b8 + FIELD_OVERLAY_FADE_TARGET_ALPHA);
+    if (targetAlpha < currentAlpha) {
+        *(u16 *)(data_021600b8 + FIELD_OVERLAY_FADE_ALPHA) = currentAlpha - 1;
+    } else if (targetAlpha > currentAlpha) {
+        *(u16 *)(data_021600b8 + FIELD_OVERLAY_FADE_ALPHA) = currentAlpha + 1;
     }
-    if (*(u16 *)(data_021600b8 + 0x1a) == 0) {
-        *(u8 *)(data_021600b8 + 0x18) = 0;
+    if (*(u16 *)(data_021600b8 + FIELD_OVERLAY_FADE_ALPHA) == 0) {
+        *(u8 *)(data_021600b8 + FIELD_OVERLAY_FADE_ENABLED) = 0;
     }
 }
 
