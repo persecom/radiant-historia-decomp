@@ -7,7 +7,11 @@ typedef s32 (*CvFsOpenCallback)(s8 *path, s32 openMode, s32 openOptions);
 enum MfCiFileLayout {
     MF_CI_READ_ONLY = 0, MF_CI_FILENAME = 0x1c,
     MF_CI_FILENAME_COPY_LIMIT = 0x12,
-    MF_CI_BLOCK_COUNT = 0x0c, MF_CI_POSITION = 0x10
+    MF_CI_BLOCK_COUNT = 0x0c, MF_CI_POSITION = 0x10,
+    MF_CI_ACTIVE = 0, MF_CI_STATE = 1,
+    MF_CI_BLOCK_SIZE = 4, MF_CI_FILE_SIZE = 8,
+    MF_CI_FIELD_14 = 0x14, MF_CI_FIELD_18 = 0x18,
+    MF_CI_SECTOR_BYTES = 0x800
 };
 /* Device names are uppercased before insertion into the fixed CVFS registry. */
 enum CvFsDeviceRegistryLimits {
