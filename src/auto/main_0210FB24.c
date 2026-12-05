@@ -363,17 +363,18 @@ void func_021103a8(void *arg0) {
     func_020c7090(ui_child_list_get(*(void **)((u8 *)arg0 + 0x30), 0));
 }
 
-void func_021103c0(u8 *arg0, s32 arg1) {
-    u8 *base = *(u8 **)(arg0 + 0x34) + 0x30;
-    u8 *obj;
-    u8 *entry;
-    arg0[0x3d] = arg1;
-    u16 *table = (arg1 & 0xff) ? (u16 *)(base + 0x14) : (u16 *)(base + 0xa);
-    obj = ui_child_list_get(*(void **)(arg0 + 0x30), 0);
-    *(u16 *)(obj + 0x30) = table[*(u16 *)(arg0 + 0x3e)];
-    entry = base + *(u16 *)(arg0 + 0x3e) * 8;
-    *(Pair_021103c0 *)(obj + 0x32) = *(Pair_021103c0 *)(entry + 0x1e);
-    *(Pair_021103c0 *)(obj + 0x36) = *(Pair_021103c0 *)(entry + 0x22);
+void func_021103c0(u8 *widget, s32 selected) {
+    /* Apply the selected or normal image and geometry to the widget's first child. */
+    u8 *style = *(u8 **)(widget + 0x34) + 0x30;
+    u8 *child;
+    u8 *geometry;
+    widget[0x3d] = selected;
+    u16 *imageTable = (selected & 0xff) ? (u16 *)(style + 0x14) : (u16 *)(style + 0xa);
+    child = ui_child_list_get(*(void **)(widget + UI_SINGLE_CHILD_LIST), 0);
+    *(u16 *)(child + 0x30) = imageTable[*(u16 *)(widget + 0x3e)];
+    geometry = style + *(u16 *)(widget + 0x3e) * 8;
+    *(Pair_021103c0 *)(child + 0x32) = *(Pair_021103c0 *)(geometry + 0x1e);
+    *(Pair_021103c0 *)(child + 0x36) = *(Pair_021103c0 *)(geometry + 0x22);
 }
 
 u32 func_02110428(u8 *arg0) {
