@@ -1018,6 +1018,8 @@ enum TexturePatternBindingLayout {
     TEXTURE_PATTERN_SIZE_MASK = 0x7ff, TEXTURE_PATTERN_HEIGHT_SHIFT = 11
 };
 /* Texture SRT result: fixed-point scales, rotation, translation and texel dimensions. */
+/* Word indices in the scanline alarm queue state. */
+enum VAlarmQueueWord { VALARM_LAST_SCANLINE_WORD = 1, VALARM_FRAME_WORD = 2 };
 enum TextureSrtLayout {
     TEX_SRT_SCALE_S = 0x18, TEX_SRT_SCALE_T = 0x1c,
     TEX_SRT_SIN = 0x20, TEX_SRT_COS = 0x22,
