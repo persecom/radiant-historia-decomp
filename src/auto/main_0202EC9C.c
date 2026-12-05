@@ -373,16 +373,17 @@ void func_0202f3c4(void) {
     }
 }
 
-void func_0202f41c(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 arg5, u8 arg6) {
-    u8 *node = func_0210c594(0x20, data_02155c3c);
-    *(s32 *)(node + 0x0) = arg0;
-    *(s32 *)(node + 0x4) = arg1;
-    *(s32 *)(node + 0x8) = arg2;
-    *(s32 *)(node + 0xc) = arg3;
-    *(s32 *)(node + 0x10) = arg4;
-    *(u8 *)(node + 0x1c) = arg5;
-    *(u8 *)(node + 0x1d) = arg6;
-    func_021167f0(data_02160084, node);
+void func_0202f41c(s32 effectActor, s32 sourceActor, s32 targetData, s32 actionData, s32 targetNode, u8 mode, u8 specialHit) {
+    /* Append the actor and hit parameters for a deferred battle effect. */
+    u8 *effectRecord = func_0210c594(BATTLE_DEFERRED_EFFECT_SIZE, data_02155c3c);
+    *(s32 *)(effectRecord + BATTLE_DEFERRED_EFFECT_ACTOR) = effectActor;
+    *(s32 *)(effectRecord + BATTLE_DEFERRED_EFFECT_SOURCE) = sourceActor;
+    *(s32 *)(effectRecord + BATTLE_DEFERRED_EFFECT_TARGET) = targetData;
+    *(s32 *)(effectRecord + BATTLE_DEFERRED_EFFECT_ACTION) = actionData;
+    *(s32 *)(effectRecord + BATTLE_DEFERRED_EFFECT_TARGET_NODE) = targetNode;
+    *(u8 *)(effectRecord + BATTLE_DEFERRED_EFFECT_MODE) = mode;
+    *(u8 *)(effectRecord + BATTLE_DEFERRED_EFFECT_SPECIAL_HIT) = specialHit;
+    func_021167f0(data_02160084, effectRecord);
 }
 
 void *func_0202f484(s32 arg0, s32 arg1) {
