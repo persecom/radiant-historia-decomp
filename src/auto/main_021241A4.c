@@ -21,13 +21,14 @@ extern Row24 data_02156194, data_021561ac;
 extern Row24 *data_02156168[];
 
 extern int func_02124e60(void);
-void func_021241a4(s32 *__restrict arg0, u8 *__restrict arg1) {
-    arg0[0] = 0x1000;
-    arg0[5] = 0x1000;
-    arg0[1] = 0;
-    arg0[12] = (-*(s32 *)(arg1 + 0x24) * *(u16 *)(arg1 + 0x2c)) << 4;
-    arg0[13] = (*(s32 *)(arg1 + 0x28) * *(u16 *)(arg1 + 0x2e)) << 4;
-    arg0[4] = 0;
+void func_021241a4(s32 *__restrict matrix, u8 *__restrict material) {
+    /* Build the translation-only texture matrix from normalized material offsets. */
+    matrix[0] = MATERIAL_TEXMTX_ONE;
+    matrix[5] = MATERIAL_TEXMTX_ONE;
+    matrix[1] = 0;
+    matrix[12] = (-*(s32 *)(material + MATERIAL_TEXMTX_TRANSLATE_S) * *(u16 *)(material + MATERIAL_TEXMTX_WIDTH)) << MATERIAL_TEXMTX_TRANSLATION_SHIFT;
+    matrix[13] = (*(s32 *)(material + MATERIAL_TEXMTX_TRANSLATE_T) * *(u16 *)(material + MATERIAL_TEXMTX_HEIGHT)) << MATERIAL_TEXMTX_TRANSLATION_SHIFT;
+    matrix[4] = 0;
 }
 
 void func_021241f0(s32 *out, u8 *p) {
