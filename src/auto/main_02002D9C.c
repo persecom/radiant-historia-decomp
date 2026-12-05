@@ -83,11 +83,12 @@ void func_02002ee8(s32 enabled, u32 blendMode, u32 densitySlope, u16 depthOffset
     }
 }
 
-s32 func_02002f3c(void *arg0) {
-    if (*(volatile u32 *)0x04000600 & 0x08000000) {
+/* Read the 4x4 clip matrix, returning -1 while the geometry engine is busy. */
+s32 func_02002f3c(void *clipMatrix) {
+    if (*(volatile u32 *)GX_GEOMETRY_STATUS_REGISTER & GX_GEOMETRY_BUSY) {
         return -1;
     }
-    func_02008f48((void *)0x04000640, arg0);
+    func_02008f48((void *)GX_CLIP_MATRIX_RESULT, clipMatrix);
     return 0;
 }
 
