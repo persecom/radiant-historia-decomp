@@ -198,8 +198,9 @@ extern s32 func_021157d0(u16, u32, void *, s32, void *);
 extern void *func_02115a38(void *, void *, s32);
 extern void *func_02115aa4(void *, void *, s32);
 extern s32 func_02115770(void *, u32, void *, s32, void **);
-BOOL func_0211568c(void *arg0, void *arg1) {
-    return func_02115770(arg0, 0xff, arg1, 1, NULL) == 0;
+/* Load and cache a sequence archive in the supplied sound heap, reporting success. */
+BOOL func_0211568c(void *sequenceArchiveId, void *soundHeap) {
+    return func_02115770(sequenceArchiveId, SOUND_LOAD_ALL_FLAGS, soundHeap, SOUND_LOAD_CACHE_ARCHIVE, NULL) == RESOURCE_LOAD_OK;
 }
 
 /* Load and cache a resource group with all load flags, returning whether it succeeded. */
