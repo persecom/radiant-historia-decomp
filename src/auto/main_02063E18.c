@@ -59,9 +59,10 @@ void func_02063e84(void) {
 }
 
 void func_02063f20(void) {
+    /* Unregister the three battle frame tasks and free their shared storage. */
     func_0210da14(data_021600c4);
-    func_0210da14(data_021600c4 + 0x14);
-    func_0210da14(data_021600c4 + 0x28);
+    func_0210da14(data_021600c4 + BATTLE_FRAME_TASK_BYTES);
+    func_0210da14(data_021600c4 + 2 * BATTLE_FRAME_TASK_BYTES);
     if (data_021600c4 != NULL) {
         func_0210c5dc(data_021600c4);
         data_021600c4 = NULL;
