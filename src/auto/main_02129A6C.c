@@ -76,11 +76,12 @@ void func_02129bd8(void) {
     func_02129bb8(0);
 }
 #pragma intrinsics off
-u32 func_02129c20(u8 *arg0, u32 *arg1, u32 *arg2, u32 *arg3) {
-    *arg1 = *(u32 *)(arg0 + 0x8c);
-    *arg2 = *(u32 *)(arg0 + 0x40) - *(u32 *)(arg0 + 0x8c);
-    *arg3 = *(u32 *)(arg0 + 0x18) - *(u32 *)(arg0 + 0x88);
-    return *(u32 *)(arg0 + 0x3c);
+/* Report the PCM buffer, its current write position, and the remaining output samples. */
+u32 func_02129c20(u8 *decoder, u32 *writePosition, u32 *bufferSamplesLeft, u32 *streamSamplesLeft) {
+    *writePosition = *(u32 *)(decoder + ADXB_OUTPUT_BUFFER_POSITION);
+    *bufferSamplesLeft = *(u32 *)(decoder + ADXB_OUTPUT_CAPACITY) - *(u32 *)(decoder + ADXB_OUTPUT_BUFFER_POSITION);
+    *streamSamplesLeft = *(u32 *)(decoder + ADXB_HEADER_SAMPLE_COUNT) - *(u32 *)(decoder + ADXB_OUTPUT_COMMITTED_SAMPLES);
+    return *(u32 *)(decoder + ADXB_OUTPUT_BUFFER);
 }
 
 void func_02129c50(u8 *arg0, s32 arg1, s32 arg2) {
