@@ -3,6 +3,7 @@
 #include "ui_widget_slices.h"
 #include "sprite_manager.h"
 #include "font_surface.h"
+#include "ui_screen_layout.h"
 /* 28-byte geometry block at widget+0x30 (copied wholesale to slice children). */
 struct UiWidgetGeomBlk { u32 words[7]; };
 #define Copy28_020c7930 UiWidgetGeomBlk
@@ -309,14 +310,15 @@ void func_020c7ff4(u8 *arg0, s32 arg1) {
     ((void (*)(u8 *, s16, s32))func_020c7f6c)(arg0, *(s16 *)(arg0 + 0x3a), arg1);
 }
 
-void func_020c8008(u8 *arg0, u8 arg1) {
-    u16 i;
-    u32 count = func_020c9c34(*(void **)(arg0 + 0x4c));
-    for (i = 0; i < count; i++) {
-        u8 *obj = ui_child_list_get(*(void **)(arg0 + 0x4c), i);
-        ((void (*)(u8 *, u8))(*(void **)(obj + 0x1c)))(obj, arg1);
+/* Apply the same draw depth to every slice child and remember it on the widget. */
+void func_020c8008(u8 *widget, u8 depth) {
+    u16 childIndex;
+    u32 childCount = func_020c9c34(*(void **)(widget + UI_WIDGET_SLICE_CHILDREN));
+    for (childIndex = 0; childIndex < childCount; childIndex++) {
+        u8 *child = ui_child_list_get(*(void **)(widget + UI_WIDGET_SLICE_CHILDREN), childIndex);
+        ((void (*)(u8 *, u8))(*(void **)(child + UI_DEPTH_CHILD_SET_DEPTH)))(child, depth);
     }
-    *(u8 *)(arg0 + 0x43) = arg1;
+    *(u8 *)(widget + UI_DEPTH_CHILD_DEPTH) = depth;
 }
 
 void func_020c805c(u8 *arg0, s32 arg1) {
