@@ -122,16 +122,17 @@ s32 func_0211c5e8(u8 *arg0) {
     return (*(s32 *)(arg0 + 0x24) & 2) ? 1 : 0;
 }
 
-void func_0211c5fc(u8 *arg0, s32 arg1, s32 arg2) {
-    if (arg1 != 0) {
-        *(u32 *)(arg0 + 0x24) |= 1;
+void func_0211c5fc(u8 *renderer, s32 flipX, s32 flipY) {
+    /* Set the cell renderer's horizontal and vertical mirroring independently. */
+    if (flipX != 0) {
+        *(u32 *)(renderer + CELL_RENDERER_FLIP_FLAGS) |= CELL_RENDERER_FLIP_X;
     } else {
-        *(u32 *)(arg0 + 0x24) &= ~1;
+        *(u32 *)(renderer + CELL_RENDERER_FLIP_FLAGS) &= ~CELL_RENDERER_FLIP_X;
     }
-    if (arg2 != 0) {
-        *(u32 *)(arg0 + 0x24) |= 2;
+    if (flipY != 0) {
+        *(u32 *)(renderer + CELL_RENDERER_FLIP_FLAGS) |= CELL_RENDERER_FLIP_Y;
     } else {
-        *(u32 *)(arg0 + 0x24) &= ~2;
+        *(u32 *)(renderer + CELL_RENDERER_FLIP_FLAGS) &= ~CELL_RENDERER_FLIP_Y;
     }
 }
 
