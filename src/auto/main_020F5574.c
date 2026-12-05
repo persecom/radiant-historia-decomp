@@ -389,12 +389,13 @@ s32 func_020f6118(s32 token, s32 fallback) {
     return 0;
 }
 
-s32 func_020f62f4(s32 arg0, s32 arg1) {
-    switch (arg1) {
-    case 0:
-        return (arg0 << 17) + 0x8000;
-    case 1:
-        return ((arg0 % 360) << 16) / 360;
+s32 func_020f62f4(s32 value, s32 conversionMode) {
+    /* Convert a map coordinate to centered fixed point, or degrees to a binary angle. */
+    switch (conversionMode) {
+    case SCRIPT_VALUE_MAP_COORDINATE:
+        return (value << 17) + 0x8000;
+    case SCRIPT_VALUE_ANGLE_DEGREES:
+        return ((value % SCRIPT_LITERAL_DEGREES_PER_TURN) << 16) / SCRIPT_LITERAL_DEGREES_PER_TURN;
     default:
         return 0;
     }
