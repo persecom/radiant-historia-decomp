@@ -36,10 +36,11 @@ u16 func_02002740(void) {
     return data_02145ba0;
 }
 
+/* Save the main display mode, disable display output, and snapshot the VBlank counter. */
 void func_02002750(void) {
-    u32 tmp = *(volatile u32 *)0x04000000;
+    u32 displayControl = *(volatile u32 *)GX_REG_DISPCNT;
     data_02145ba0 = 0;
-    data_0215cd20 = (u16)((tmp & 0x30000) >> 16);
-    *(volatile u32 *)0x04000000 = tmp & ~0x30000;
+    data_0215cd20 = (u16)((displayControl & GX_DISPLAY_MODE_MASK) >> GX_DISPLAY_MODE_SHIFT);
+    *(volatile u32 *)GX_REG_DISPCNT = displayControl & ~GX_DISPLAY_MODE_MASK;
     func_0200f1bc();
 }
