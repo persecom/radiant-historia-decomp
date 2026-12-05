@@ -135,9 +135,10 @@ void func_02139b34(u8 *workspace, s32 subbandAddress, s32 channel, void *pcmOutp
     data_0215cc6c[*(s32 *)((u8 *)workspace + AUDIO_SYNTHESIS_CURSOR + channel * 4) >> AUDIO_SYNTHESIS_PHASE_SHIFT](ring + *(s32 *)((u8 *)workspace + AUDIO_SYNTHESIS_CURSOR + channel * 4) * 2, *(u32 *)(workspace + AUDIO_SYNTHESIS_WINDOW_TABLE), pcmOutput);
 }
 
-void func_02139bbc(u32 arg0, u32 arg1, u32 arg2) {
+/* Start playback of an AFS archive entry between the ADX synchronization hooks. */
+void func_02139bbc(u32 player, u32 archiveId, u32 entryId) {
     func_0212a9f4();
-    func_02139be8(arg0, arg1, arg2);
+    func_02139be8(player, archiveId, entryId);
     func_0212a9f8();
 }
 
