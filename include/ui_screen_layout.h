@@ -87,4 +87,10 @@ enum UiTabStyleStorage {
     UI_TAB_SOURCE_RECTS = 0x1e,
     UI_TAB_SOURCE_RECT_SIZE = 8
 };
+/* Three child widgets each have normal and active frame IDs. */
+enum UiScreenFramePairs {
+    UI_SCREEN_FRAME_PAIR_0_NORMAL = 0x46, UI_SCREEN_FRAME_PAIR_0_ACTIVE = 0x48,
+    UI_SCREEN_FRAME_PAIR_1_NORMAL = 0x4a, UI_SCREEN_FRAME_PAIR_1_ACTIVE = 0x4c,
+    UI_SCREEN_FRAME_PAIR_2_NORMAL = 0x4e, UI_SCREEN_FRAME_PAIR_2_ACTIVE = 0x50
+};
 #endif
