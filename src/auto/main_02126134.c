@@ -319,12 +319,13 @@ extern s32 func_0212689c(s32, s32, s32);
 extern void func_02125ea4(u32);
 extern const u8 data_02145000[];
 extern u32 data_02156580[2];
-s32 func_02126868(s32 arg0, s32 arg1, s32 arg2) {
-    s32 ret;
+/* Create a sound on the default server between the library's entry and exit hooks. */
+s32 func_02126868(s32 soundConfig, s32 workMemory, s32 workSize) {
+    s32 soundHandle;
     func_02126c18();
-    ret = func_0212689c(arg0, arg1, arg2);
+    soundHandle = func_0212689c(soundConfig, workMemory, workSize);
     func_02126c1c();
-    return ret;
+    return soundHandle;
 }
 
 s32 func_0212689c(s32 arg0, s32 arg1, s32 arg2) {
