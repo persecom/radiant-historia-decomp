@@ -3974,6 +3974,11 @@ typedef struct AdxMusicPlayers {
     u8 unk_1c[8];
     u32 volume_bits[2];
 } AdxMusicPlayers;
+/* Byte layout of the two music fade tween records. */
+enum AdxMusicFadeLayout {
+    ADX_MUSIC_FADE_STRIDE = sizeof(LinearTween),
+    ADX_MUSIC_FADE_REMAINING_TICKS = 12
+};
 enum AdxMusicConstants {
     ADX_MUSIC_SERVICE_REQUESTED = 1, ADX_MUSIC_SERVICE_TICK_OFFSET = 4,
     ADX_MUSIC_PLAYER_COUNT = 2, ADX_MUSIC_PLAYER_RELEASED = 8,
