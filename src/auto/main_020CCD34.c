@@ -240,20 +240,21 @@ void func_020cd0b0(void) {
     }
 }
 
-void *func_020cda08(u32 mode, u16 arg1) {
-    u8 *node;
-    if (mode == 1) {
-        node = *(u8 **)(data_02160238 + 0x740);
-    } else if (mode == 2) {
-        node = *(u8 **)(data_02160238 + 0x74c);
+void *func_020cda08(u32 listMode, u16 spriteId) {
+    /* Find a save-menu sprite by ID in the selected sprite list. */
+    u8 *sprite;
+    if (listMode == SAVE_SPRITE_LIST_MODE_0) {
+        sprite = *(u8 **)(data_02160238 + SAVE_MENU_LIST_0);
+    } else if (listMode == SAVE_SPRITE_LIST_MODE_1) {
+        sprite = *(u8 **)(data_02160238 + SAVE_MENU_LIST_1);
     } else {
         return NULL;
     }
-    while (node != NULL) {
-        if (*(u16 *)node == arg1) {
-            return node;
+    while (sprite != NULL) {
+        if (*(u16 *)sprite == spriteId) {
+            return sprite;
         }
-        node = *(u8 **)(node + 0x30);
+        sprite = *(u8 **)(sprite + SAVE_SPRITE_NODE_NEXT);
     }
     return NULL;
 }
