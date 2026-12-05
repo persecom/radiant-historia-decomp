@@ -32,4 +32,9 @@ enum BattleCellTrapCleanup {
     CELL_TRAP_OWNER_STATE = 0x118,
     CELL_TRAP_OWNER_STATE_FIELD_70 = 0x70
 };
+/* Battle status-icon containers own an intrusive list of icon records. */
+enum BattleStatusIconLayout {
+    BATTLE_STATUS_ICON_COUNT = 4,
+    BATTLE_STATUS_ICON_LIST = 8
+};
 #endif
