@@ -139,17 +139,16 @@ void func_020e13b0(s32 cell, s32 mode) {
 }
 
 void func_020e1850(void) {
-    struct Inner { u16 a, b, c, d; u32 e, f; };
-    struct Outer { u8 pad[0x110]; struct Inner *arr[10]; };
-    struct Outer *root = (struct Outer *)data_02160a74;
-    u16 i;
-    for (i = 0; i < 10; i++) {
-        root->arr[i]->a = 0;
-        root->arr[i]->b = 0;
-        root->arr[i]->c = 0;
-        root->arr[i]->d = 0;
-        root->arr[i]->e = 0;
-        root->arr[i]->f = 0;
+    BattleUiRecordTable *ui = (BattleUiRecordTable *)data_02160a74;
+    u16 recordIndex;
+    /* Clear all six stored fields in each of the ten battle UI records. */
+    for (recordIndex = 0; recordIndex < BATTLE_UI_RECORD_COUNT; recordIndex++) {
+        ui->records[recordIndex]->unk_00 = 0;
+        ui->records[recordIndex]->unk_02 = 0;
+        ui->records[recordIndex]->unk_04 = 0;
+        ui->records[recordIndex]->unk_06 = 0;
+        ui->records[recordIndex]->unk_08 = 0;
+        ui->records[recordIndex]->unk_0c = 0;
     }
 }
 
