@@ -440,12 +440,13 @@ void func_0202f594(void) {
     data_02160088 = NULL;
 }
 
-void *func_0202f5fc(u32 arg0) {
-    void **p = &data_02160088;
-    Node_0202f5fc *base = *(Node_0202f5fc **)p;
-    Node_0202f5fc *node = *(Node_0202f5fc **)base;
+/* Find an unused depth-ranking node for lookup mode zero. */
+void *func_0202f5fc(u32 lookupMode) {
+    void **poolPointer = &data_02160088;
+    BattleDepthRankNode *pool = *(BattleDepthRankNode **)poolPointer;
+    BattleDepthRankNode *node = *(BattleDepthRankNode **)pool;
     while (node != NULL) {
-        if (arg0 == 0 && node->object == NULL) {
+        if (lookupMode == 0 && node->object == NULL) {
             return node;
         }
         node = node->next;
