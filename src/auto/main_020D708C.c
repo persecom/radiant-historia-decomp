@@ -98,16 +98,17 @@ func_02109444(fp);result++;
 }while(result<512);
 if(fp)func_021093b0(fp);return count;
 }
-void *func_020d7a68(u32 arg0, u8 *arg1, u32 arg2) {
-    u8 *p = func_02021f10(arg0);
-    if (p != NULL) {
-        *(u16 *)(p + 0x10) = *(u32 *)(*(u8 **)(arg1 + 0x118) + 4);
-        *(s16 *)(p + 0x14) = *(s16 *)(*(u8 **)(arg1 + 0x118) + 0xc);
-        *(s16 *)(p + 0x34) = *(s16 *)(*(u8 **)(arg1 + 0x118) + 0x5a);
-        *(u32 *)(p + 8) = arg2;
-        *(u8 *)(p + 0x44) = *(u32 *)(*(u8 **)(arg1 + 0x118) + 0x70);
+void *func_020d7a68(u32 slotIndex, u8 *actor, u32 snapshotValue) {
+    /* Copy the actor's HP, MP, gauge, and unit state into the selected battle record. */
+    u8 *record = func_02021f10(slotIndex);
+    if (record != NULL) {
+        *(u16 *)(record + 0x10) = *(u32 *)(*(u8 **)(actor + BATTLE_ACTOR_UNIT) + 4);
+        *(s16 *)(record + 0x14) = *(s16 *)(*(u8 **)(actor + BATTLE_ACTOR_UNIT) + 0xc);
+        *(s16 *)(record + 0x34) = *(s16 *)(*(u8 **)(actor + BATTLE_ACTOR_UNIT) + 0x5a);
+        *(u32 *)(record + 8) = snapshotValue;
+        *(u8 *)(record + 0x44) = *(u32 *)(*(u8 **)(actor + BATTLE_ACTOR_UNIT) + 0x70);
     }
-    return p;
+    return record;
 }
 
 /* Select an enemy setup index using the matching CSV rows' percentage weights. */
