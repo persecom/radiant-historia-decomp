@@ -313,17 +313,18 @@ void func_020e421c(u16 *quad) {
     }
 }
 
-void func_020e43e4(u16 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    arg0[1] = 0;
-    arg0[2] = 0;
-    arg0[3] = 0x10;
-    arg0[4] = 0x10;
-    arg0[8] = 0x10;
-    arg0[9] = 0x10;
-    arg0[5] = arg1;
-    arg0[6] = arg2;
-    arg0[7] = arg3;
-    func_021098ac(arg0);
+/* Draw a 16-by-16 texture quad at the requested position and depth. */
+void func_020e43e4(u16 *quad, s32 x, s32 y, s32 z) {
+    quad[UI_QUAD_SOURCE_X] = 0;
+    quad[UI_QUAD_SOURCE_Y] = 0;
+    quad[UI_QUAD_WIDTH] = 0x10;
+    quad[UI_QUAD_HEIGHT] = 0x10;
+    quad[UI_QUAD_TEXTURE_WIDTH] = 0x10;
+    quad[UI_QUAD_TEXTURE_HEIGHT] = 0x10;
+    quad[UI_QUAD_X] = x;
+    quad[UI_QUAD_Y] = y;
+    quad[UI_QUAD_Z] = z;
+    func_021098ac(quad);
 }
 
 extern const UnkBuf10_020e3f30 data_021449ac;
