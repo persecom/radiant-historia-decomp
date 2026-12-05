@@ -316,14 +316,15 @@ s32 func_0211783c(void *resourceFile, void **paletteData) {
     return 1;
 }
 
-s32 func_02117878(void *arg0, void **arg1) {
-    u8 *r4 = func_02117904(arg0, 0x50434d50);
-    if (r4 != NULL) {
-        func_021178b4(r4 + 8);
-        *arg1 = r4 + 8;
+/* Find and unpack the resource file's palette compression block. */
+s32 func_02117878(void *resourceFile, void **compressionInfo) {
+    u8 *block = func_02117904(resourceFile, NITRO_PALETTE_COMPRESSION_BLOCK_SIGNATURE);
+    if (block != NULL) {
+        func_021178b4(block + NITRO_RESOURCE_BLOCK_HEADER_BYTES);
+        *compressionInfo = block + NITRO_RESOURCE_BLOCK_HEADER_BYTES;
         return 1;
     }
-    *arg1 = NULL;
+    *compressionInfo = NULL;
     return 0;
 }
 
