@@ -297,13 +297,13 @@ void func_020ddd5c(u8 *arg0) {
 
 #pragma push
 #pragma optimization_level 2
-void func_020ddd8c(u8 *arg0) {
-    s32 idx = (*(u16 *)(arg0 + 0x92) >> 4) * 2;
-    
-    s32 c = gSinCosTable[idx + 1];
-    s32 s = gSinCosTable[idx];
-    *(s32 *)(arg0 + 0x30) = (s32)(((s64)c * *(s32 *)(arg0 + 0x4c) + 0x800) >> 12);
-    *(s32 *)(arg0 + 0x38) = (s32)(((s64)s * *(s32 *)(arg0 + 0x4c) + 0x800) >> 12);
+void func_020ddd8c(u8 *actor) {
+    s32 tableIndex = (*(u16 *)(actor + ACTOR_HORIZONTAL_HEADING) >> 4) * 2;
+    s32 cosine = gSinCosTable[tableIndex + 1];
+    s32 sine = gSinCosTable[tableIndex];
+    /* Convert heading and scaled speed into rounded 20.12 horizontal velocity. */
+    *(s32 *)(actor + ACTOR_HORIZONTAL_VELOCITY_X) = (s32)(((s64)cosine * *(s32 *)(actor + ACTOR_HORIZONTAL_SPEED) + 0x800) >> 12);
+    *(s32 *)(actor + ACTOR_HORIZONTAL_VELOCITY_Z) = (s32)(((s64)sine * *(s32 *)(actor + ACTOR_HORIZONTAL_SPEED) + 0x800) >> 12);
 }
 #pragma pop
 void func_020dddf0(void) {
