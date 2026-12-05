@@ -4,6 +4,7 @@
 #include "sprite_manager.h"
 #include "font_surface.h"
 #include "ui_screen_layout.h"
+#include "text_printer.h"
 /* 28-byte geometry block at widget+0x30 (copied wholesale to slice children). */
 struct UiWidgetGeomBlk { u32 words[7]; };
 #define Copy28_020c7930 UiWidgetGeomBlk
@@ -397,12 +398,13 @@ s32 func_020c8268(u8 *arg0) {
     return 0;
 }
 
-void func_020c8278(u8 *arg0) {
-    func_020c85e8(arg0);
-    func_020c8310((void **)(arg0 + 0x30));
-    func_020c84ac(arg0);
-    if (arg0 != NULL) {
-        func_0210c5dc(arg0);
+/* Release the text widget's content, drawable and printer, then free the widget. */
+void func_020c8278(u8 *widget) {
+    func_020c85e8(widget);
+    func_020c8310((void **)(widget + TEXT_WIDGET_DRAWABLE));
+    func_020c84ac(widget);
+    if (widget != NULL) {
+        func_0210c5dc(widget);
     }
 }
 
