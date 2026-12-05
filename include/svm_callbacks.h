@@ -19,6 +19,12 @@ enum SvmLockWord {
     SVM_UNLOCK_CALLBACK = 6, SVM_UNLOCK_ARGUMENT = 7,
     SVM_LOCK_CALLBACK = 12, SVM_LOCK_ARGUMENT = 13
 };
+/* Nested hardware interrupt masking saves IME on the outermost entry. */
+enum SvmInterruptLockLayout {
+    SVM_INTERRUPT_LOCK_DEPTH_WORD = 1,
+    SVM_INTERRUPT_SAVED_IME_WORD = 2,
+    SVM_INTERRUPT_IME_REGISTER = 0x04000208
+};
 #endif
 /* Stream chunks are a byte address followed by a signed byte count. */
 enum SvmChunkWord { SVM_CHUNK_ADDRESS = 0, SVM_CHUNK_BYTES = 1 };
