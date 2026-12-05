@@ -111,11 +111,12 @@ u8 *func_020bf458(s32 resourceId, s32 slotIndex) {
     return model;
 }
 
-void *func_020bf4dc(s32 arg0) {
-    u8 *p = func_0210c594(0x28, data_02155c3c);
-    *(s32 *)(p + 0x4) = arg0;
-    *(u32 *)(p + 0x24) = 0;
-    return p;
+/* Allocate a zeroed battle display slot for a party member, with no model attached. */
+void *func_020bf4dc(s32 partySlotIndex) {
+    u8 *slot = func_0210c594(BATTLE_DISPLAY_SLOT_BYTES, data_02155c3c);
+    *(s32 *)(slot + BATTLE_DISPLAY_SLOT_PARTY_INDEX) = partySlotIndex;
+    *(u32 *)(slot + BATTLE_DISPLAY_SLOT_MODEL) = 0;
+    return slot;
 }
 
 /* Create, position, or remove one of the three battle display models according to its slot state. */
