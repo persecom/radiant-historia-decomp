@@ -421,13 +421,14 @@ u32 func_02003518(void) {
     return 0;
 }
 
+/* Return main BG3's tile graphics address, or zero when BG3 uses bitmap graphics. */
 u32 func_02003558(void) {
-    s32 mode = *(volatile u32 *)0x04000000 & 7;
-    u16 cnt = *(volatile u16 *)0x0400000e;
-    if (mode < 3 || (mode < 6 && !(cnt & 0x80))) {
-        u32 base = ((*(volatile u32 *)0x04000000 & 0x07000000) >> 24) << 16;
-        u32 offset = (u32)(cnt & 0x3c) >> 2;
-        return 0x06000000 + base + (offset << 14);
+    s32 backgroundMode = *(volatile u32 *)GX_REG_DISPCNT & 7;
+    u16 backgroundControl = *(volatile u16 *)0x0400000e;
+    if (backgroundMode < 3 || (backgroundMode < 6 && !(backgroundControl & GX_BG_BITMAP_ENABLE))) {
+        u32 characterBase = ((*(volatile u32 *)GX_REG_DISPCNT & 0x07000000) >> 24) << 16;
+        u32 characterBlock = (u32)(backgroundControl & 0x3c) >> 2;
+        return GX_BG_MAIN_VRAM_BASE + characterBase + (characterBlock << 14);
     }
     return 0;
 }
