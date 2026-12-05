@@ -3,6 +3,9 @@
 #ifndef COMMON_H
 #define COMMON_H
 
+/* Shared scratch string overwritten by each formatting call. */
+enum { SHARED_FORMAT_BUFFER_BYTES = 256 };
+
 /* Menu stepping can ignore a boundary, clamp to it, or jump to the opposite end. */
 enum MenuStepBoundaryMode {
     MENU_STEP_UNBOUNDED = 0,
