@@ -87,13 +87,14 @@ void func_02010540(u32 **arg0) {
     func_0200ff10(arg0, 6, 1);
 }
 
-void func_02010590(u32 arg0, u32 arg1, u32 arg2) {
+void func_02010590(u32 requiredCapabilities, u32 callback, u32 callbackArg) {
+    /* Check cartridge access and reserve the transfer completion callback. */
     func_02000b64((void *)0x02000bac);
     func_0200f95c();
-    if ((arg0 & func_0200fb6c()) != arg0) {
+    if ((requiredCapabilities & func_0200fb6c()) != requiredCapabilities) {
         func_02008414();
     }
-    func_0200fd64(data_0215f120, 1, arg1, arg2);
+    func_0200fd64(data_0215f120, 1, callback, callbackArg);
 }
 
 void func_020105e0(u32 sourceAddress, u32 destinationAddress, u32 byteCount, u32 callback, u32 callbackArg, u32 asynchronous, u32 command, u32 retries, u32 mode) {
