@@ -34,7 +34,7 @@ void func_020b0b78(u8 *menuResources) {
 
 /* Dim the shop screen with a full-screen black quad behind the panels. */
 void func_020b0ca0(void) {
-    Unk14 screenShade = data_021438c8;
+    SolidQuadWords screenShade = data_021438c8;
     *(volatile u32 *)QUAD_GX_POLYGON_ATTR = SHOP_SCREEN_SHADE_POLYGON_ATTR;
     func_021099f8(&screenShade);
 }
