@@ -382,10 +382,11 @@ void func_021103c0(u8 *widget, s32 selected) {
     *(Pair_021103c0 *)(child + 0x36) = *(Pair_021103c0 *)(geometry + 0x22);
 }
 
-u32 func_02110428(u8 *arg0) {
-    func_020c6d78(arg0);
-    if (*(u32 *)(arg0 + 0x30) == 0) {
-        *(u32 *)(arg0 + 0x30) = (u32)func_0210c594(8, data_02155c3c);
+/* Initialize the screen and allocate its child-widget list if absent. */
+u32 func_02110428(u8 *screen) {
+    func_020c6d78(screen);
+    if (*(u32 *)(screen + UI_SCREEN_CHILDREN) == 0) {
+        *(u32 *)(screen + UI_SCREEN_CHILDREN) = (u32)func_0210c594(8, data_02155c3c);
         func_020c992c();
     }
     return 0;
