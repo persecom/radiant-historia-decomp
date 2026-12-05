@@ -2,6 +2,9 @@
 #define SPRITE_DRAW_H
 /* Byte offsets in the sprite object passed to the cell renderer. */
 enum SpriteDrawLayout {
+    SPRITE_DRAW_OBJECT_BYTES = 0x88,
+    SPRITE_DRAW_PARAMETERS = 0x5c,
+    SPRITE_DRAW_CALLBACK = 0x7c,
     SPRITE_DRAW_RESOURCE = 0x58,
     SPRITE_DRAW_ANGLE = 0x5e,
     SPRITE_DRAW_FIELD_60 = 0x60,
