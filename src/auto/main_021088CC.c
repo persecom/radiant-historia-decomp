@@ -595,8 +595,9 @@ void func_02109790(u32 playerMask) {
     }
 }
 
+/* Clear both music fade records and the initial fade-task state. */
 void func_021097f4(void) {
-    func_02008f74(data_02162544, 0, 0x20);
+    func_02008f74(data_02162544, 0, ADX_MUSIC_PLAYER_COUNT * ADX_MUSIC_FADE_STRIDE);
     func_02008f74(&data_02162510, 0, 0x14);
 }
 
