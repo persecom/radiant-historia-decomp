@@ -115,13 +115,14 @@ void func_0200e314(u32 val, u32 *ptr) {
     }
 }
 
-void func_0200e320(u32 arg0) {
-    void (*cb)(u32, u32) = (void (*)(u32, u32))*(u32 *)(data_0215f03c + 0x30);
-    u32 arg1 = *(u32 *)(data_0215f03c + 0x34);
-    *(u32 *)(data_0215f03c + 0x2c) = 0;
-    if (cb != NULL) {
-        *(u32 *)(data_0215f03c + 0x30) = 0;
-        cb(arg0, arg1);
+/* Clear the pending power-management command and invoke its completion callback once. */
+void func_0200e320(u32 result) {
+    void (*completionCallback)(u32, u32) = (void (*)(u32, u32))*(u32 *)(data_0215f03c + PM_COMPLETION_CALLBACK);
+    u32 callbackArgument = *(u32 *)(data_0215f03c + PM_COMPLETION_ARGUMENT);
+    *(u32 *)(data_0215f03c + PM_COMMAND_BUSY) = 0;
+    if (completionCallback != NULL) {
+        *(u32 *)(data_0215f03c + PM_COMPLETION_CALLBACK) = 0;
+        completionCallback(result, callbackArgument);
     }
 }
 
