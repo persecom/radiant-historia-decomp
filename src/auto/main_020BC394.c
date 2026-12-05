@@ -439,16 +439,17 @@ s32 func_020bd250(void) {
     return loadAttempted;
 }
 
-s32 func_020bd294(u32 arg0) {
-    s32 ret = -1;
-    u16 v;
-    if (arg0 >= 0x385) goto done;
-    v = *(u16 *)((u8 *)data_021601f8.unk04 + arg0 * 4);
-    if (v == arg0) {
-        ret = *(s16 *)((u8 *)data_021601f8.unk04 + arg0 * 4 + 2);
+/* Return an item's validated sort order, or -1 when no matching entry exists. */
+s32 func_020bd294(u32 itemId) {
+    s32 sortOrder = -1;
+    u16 storedItemId;
+    if (itemId >= ITEM_SORT_TABLE_ENTRY_COUNT) goto done;
+    storedItemId = *(u16 *)((u8 *)data_021601f8.unk04 + itemId * ITEM_SORT_TABLE_ENTRY_BYTES);
+    if (storedItemId == itemId) {
+        sortOrder = *(s16 *)((u8 *)data_021601f8.unk04 + itemId * ITEM_SORT_TABLE_ENTRY_BYTES + ITEM_SORT_TABLE_ORDER_OFFSET);
     }
 done:
-    return ret;
+    return sortOrder;
 }
 
 void func_020bd2cc(void) {
