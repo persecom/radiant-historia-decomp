@@ -344,9 +344,10 @@ s32 func_0210ce6c(void) {
 }
 
 s32 func_0210ce90(void) {
-    char buf[0x40] = {0};
-    func_02005e80(buf, data_02155c60, *(const char **)((u8 *)data_021626e8.f4 + 8));
-    return buf[0] == '[';
+    /* Test whether the current token starts a bracketed section name. */
+    char token[SECTION_FILE_NAME_CAPACITY] = {0};
+    func_02005e80(token, data_02155c60, *(const char **)((u8 *)data_021626e8.f4 + SECTION_TEXT_CURSOR));
+    return token[0] == '[';
 }
 
 extern char data_02155c58[];
