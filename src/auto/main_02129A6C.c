@@ -324,7 +324,7 @@ s16 func_0212a270(u8 *a0, s32 a1) {
 void func_0212a27c(u8 *decoder) {
     extern void func_02129748(void *, void *, void *);
     extern void func_0212977c(void *, void *, void *, void *);
-    func_02129748(*(void **)(decoder + ADX_STREAM_JOB), decoder + ADXB_SAVED_HISTORY_LEFT, decoder + ADXB_SAVED_HISTORY_RIGHT);
+    func_02129748(*(void **)(decoder + ADX_STREAM_JOB), decoder + ADXB_SAVED_HISTORY_RECENT, decoder + ADXB_SAVED_HISTORY_OLDER);
     func_0212977c(*(void **)(decoder + ADX_STREAM_JOB), decoder + ADXB_SAVED_KEY, decoder + ADXB_SAVED_KEY_MULTIPLIER, decoder + ADXB_SAVED_KEY_INCREMENT);
 }
 
