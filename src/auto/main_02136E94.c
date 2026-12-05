@@ -150,12 +150,13 @@ void func_02137044(u32 bufferAddress, u32 mode, u32 chunkAddress) {
     }
 }
 
-s32 func_02137154(u8 *arg0, s32 arg1, s32 arg2, s32 *arg3) {
-    s32 ret;
+s32 func_02137154(u8 *buffer, s32 mode, s32 requestedBytes, s32 *availableBytes) {
+    /* Query available stream bytes while holding the stream lock. */
+    s32 allBytesAvailable;
     func_021369a8();
-    ret = func_02137190(arg0, arg1, arg2, arg3);
+    allBytesAvailable = StreamChunk_CheckAvailableUnlocked(buffer, mode, requestedBytes, availableBytes);
     func_021369b4();
-    return ret;
+    return allBytesAvailable;
 }
 
 /* Report how many requested bytes are available without consuming the stream buffer. */
