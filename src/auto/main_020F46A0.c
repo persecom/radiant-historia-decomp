@@ -332,14 +332,15 @@ void *func_020f4ec4(void) {
     return sprite;
 }
 
-void func_020f4f04(u8 *arg0) {
-    if (arg0 == NULL) {
+/* Free a sprite's OAM data, unlink it from its owner list, and release the sprite. */
+void func_020f4f04(u8 *sprite) {
+    if (sprite == NULL) {
         return;
     }
-    func_020f4bd0(*(void **)arg0);
-    linked_list_remove(*(void **)(arg0 + 0x34), arg0);
-    if (arg0 != NULL) {
-        func_0210c5dc(arg0);
+    func_020f4bd0(*(void **)sprite);
+    linked_list_remove(*(void **)(sprite + SPRITE_OWNER_LIST), sprite);
+    if (sprite != NULL) {
+        func_0210c5dc(sprite);
     }
 }
 
