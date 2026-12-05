@@ -1,5 +1,6 @@
 /* 10 functions from 0x020F36B0 to 0x020F46A0 (main), found by ds-decomp. */
 #include "common.h"
+#include "sprite_transfer_animation.h"
 static inline s32 positionSide(const s32 *target, const s32 *current) {
 s32 z = target[2]-current[2]>=0;
 s32 x = target[0]-current[0]>=0;
@@ -254,23 +255,24 @@ entity=*(u8 **)(entity+*(u16 *)(data_02160a6c+0x92)+4);
 #pragma opt_peephole reset
 #pragma opt_strength_reduction reset
 #pragma optimization_level reset
-BOOL func_020f3fcc(u8 *arg0, s32 arg1, s32 arg2)
+BOOL func_020f3fcc(u8 *spriteHandle, s32 sequenceIndex, s32 restart)
 {
-    u8 *obj = *(u8 **)arg0;
-    u8 *table = *(u8 **)(obj + 0x58);
+    /* Change the sprite's cell sequence only when the index and initial cell are valid. */
+    u8 *sprite = *(u8 **)spriteHandle;
+    u8 *resources = *(u8 **)(sprite + SPRITE_TRANSFER_RESOURCES);
     BOOL invalid;
 
-    if (**(u16 **)(table + 0xc) <= (u32)arg1) {
+    if (**(u16 **)(resources + SPRITE_TRANSFER_SEQUENCE_BANK) <= (u32)sequenceIndex) {
         return FALSE;
     }
 
-    invalid = (func_021086d4(obj, arg1) == 0);
+    invalid = (func_021086d4(sprite, sequenceIndex) == 0);
 
     if (invalid != FALSE) {
         return FALSE;
     }
 
-    func_02108680(*(u8 **)arg0, arg1, arg2);
+    func_02108680(*(u8 **)spriteHandle, sequenceIndex, restart);
 
     return TRUE;
 }
