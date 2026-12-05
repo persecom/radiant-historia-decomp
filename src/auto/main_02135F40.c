@@ -522,12 +522,13 @@ void func_02136d54(void *stream) {
 }
 
 extern s32 func_02136dd8(void *, void *);
-s32 func_02136dac(void *arg0, void *arg1) {
-    s32 ret;
+/* Query the memory stream's available bytes between the synchronization hooks. */
+s32 func_02136dac(void *stream, void *queryMode) {
+    s32 availableBytes;
     func_021369a8();
-    ret = func_02136dd8(arg0, arg1);
+    availableBytes = func_02136dd8(stream, queryMode);
     func_021369b4();
-    return ret;
+    return availableBytes;
 }
 
 extern void func_021369e0(void *, void *);
