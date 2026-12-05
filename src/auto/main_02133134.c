@@ -65,11 +65,7 @@ extern void func_02016ed8(s8 *, s8 *);
 extern s32 func_0200bb3c(void *, void *, s32);
 extern s32 func_0200bb90(void *, void *, s32);
 extern void func_02008f74(void *, s32, s32);
-typedef struct {
-    void (**fn)(void);
-    u32 pad[3];
-} UnkEntry_021333b0;
-extern UnkEntry_021333b0 data_02174b64[32];
+extern CvFsDeviceEntry data_02174b64[CVFS_DEVICE_CAPACITY];
 
 extern void func_0213807c(void);
 extern void func_02132e0c(s8 *);
