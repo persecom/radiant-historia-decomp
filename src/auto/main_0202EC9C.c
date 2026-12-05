@@ -352,16 +352,17 @@ void func_0202f388(void) {
     func_021167ac(*p, 0x14);
 }
 
+/* Free all deferred battle effects and their owning list. */
 void func_0202f3c4(void) {
-    void **p = &data_02160084;
-    if (*p == NULL) {
+    void **listPointer = &data_02160084;
+    if (*listPointer == NULL) {
         return;
     }
-    while (*(void **)*p != NULL) {
-        func_0202f4d8(*(void **)*p);
+    while (*(void **)*listPointer != NULL) {
+        func_0202f4d8(*(void **)*listPointer);
     }
-    if (*p != NULL) {
-        func_0210c5dc(*p);
+    if (*listPointer != NULL) {
+        func_0210c5dc(*listPointer);
         data_02160084 = NULL;
     }
 }
