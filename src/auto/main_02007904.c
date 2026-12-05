@@ -101,14 +101,15 @@ void func_020079a4(u8 *alarm) {
     func_020059b4(TICK_ALARM_IRQ_MASK);
 }
 
+/* Initialize the alarm queue once, reserve timer 1, and disable its interrupt. */
 void func_02007a2c(void) {
-    u8 *p = (u8 *)&data_0215d138;
-    if (*(u16 *)p == 0) {
-        *(u16 *)p = 1;
+    u8 *alarmState = (u8 *)&data_0215d138;
+    if (*(u16 *)alarmState == 0) {
+        *(u16 *)alarmState = 1;
         func_020077f8(1);
-        *(u32 *)(p + 4) = 0;
-        *(u32 *)(p + 8) = 0;
-        func_020059e4(0x10);
+        *(u32 *)(alarmState + TICK_ALARM_QUEUE_HEAD) = 0;
+        *(u32 *)(alarmState + TICK_ALARM_QUEUE_TAIL) = 0;
+        func_020059e4(TICK_ALARM_IRQ_MASK);
     }
 }
 
