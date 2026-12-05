@@ -67,4 +67,10 @@ enum UiValueRowLayout {
     UI_VALUE_ROW_LABEL = 2, UI_VALUE_ROW_FRAME_WIDTH = 200,
     UI_VALUE_ROW_LABEL_X = 20, UI_VALUE_ROW_WIDGET_WIDTH = 0x3e
 };
+/* Panel child resizing also updates the inset scroll viewport. */
+enum UiPanelResizeLayout {
+    UI_PANEL_RESIZE_CHILDREN = 0x8c, UI_PANEL_SCROLL_VIEWPORT = 0x6c,
+    UI_PANEL_WIDGET_WIDTH = 0x3e, UI_PANEL_WIDGET_HEIGHT = 0x40,
+    UI_PANEL_SLICE_WIDGET_KIND = 5, UI_PANEL_VIEWPORT_INSET = 8
+};
 #endif
