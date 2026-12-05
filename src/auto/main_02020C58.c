@@ -107,20 +107,21 @@ s32 func_02021344(u32 arg0) {
     return ret;
 }
 
-u32 func_02021368(u8 *data, u32 len) {
-    u32 hash = 0x23456789;
-    u32 i = 0;
-    if (i < len) {
-        for (; i < len; i++) {
-            u32 v = *data++ + hash;
-            u32 shift = (i + v) & 0x1f;
-            hash += (v << shift) | (v >> (0x20 - shift));
+u32 func_02021368(u8 *payload, u32 length) {
+    /* Compute the save payload checksum with byte-dependent rotations and a nonzero fallback. */
+    u32 checksum = SAVE_CHECKSUM_SEED;
+    u32 byteIndex = 0;
+    if (byteIndex < length) {
+        for (; byteIndex < length; byteIndex++) {
+            u32 byteSum = *payload++ + checksum;
+            u32 rotation = (byteIndex + byteSum) & 0x1f;
+            checksum += (byteSum << rotation) | (byteSum >> (0x20 - rotation));
         }
     }
-    if (hash == 0) {
-        hash = 0xaaaaaaaa;
+    if (checksum == 0) {
+        checksum = SAVE_CHECKSUM_NONZERO_FALLBACK;
     }
-    return hash;
+    return checksum;
 }
 
 void func_020213c4(void *buffer, s32 length, u32 key) {
