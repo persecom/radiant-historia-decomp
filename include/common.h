@@ -5169,3 +5169,5 @@ enum FieldCameraInitialSettings {
 /* Saved currency is capped at 9,999,999. */
 #define SAVED_MONEY_OFFSET 0x28
 #define SAVED_MONEY_MAX 9999999
+/* Microphone capture wraps within a 1 KiB sample buffer. */
+#define MICROPHONE_SAMPLE_BUFFER_BYTES 0x400
