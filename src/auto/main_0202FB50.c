@@ -333,15 +333,16 @@ void func_020305e4(u8 *statusIcons, u16 iconId) {
 extern void linked_list_remove(void *, void *);
 extern void func_021167f0(void *, void *);
 extern void *func_02030630(u8 *, u16);
-void *func_02030630(u8 *arg0, u16 arg1) {
-    u8 *node = *(u8 **)(arg0 + 8);
-    if (node != NULL) {
+/* Find the first status icon with the requested ID. */
+void *func_02030630(u8 *statusIcons, u16 iconId) {
+    u8 *icon = *(u8 **)(statusIcons + BATTLE_STATUS_ICON_LIST);
+    if (icon != NULL) {
         do {
-            if (*(u16 *)node == arg1) {
-                return node;
+            if (*(u16 *)icon == iconId) {
+                return icon;
             }
-            node = *(u8 **)(node + 8);
-        } while (node != NULL);
+            icon = *(u8 **)(icon + BATTLE_STATUS_ICON_NEXT);
+        } while (icon != NULL);
     }
     return NULL;
 }
