@@ -305,17 +305,18 @@ void func_020e2788(u32 partySlotMask, s32 flashEnabled) {
 }
 
 s32 func_020e27ec(void) {
-    u8 *base = (u8 *)data_02160a74[0];
-    u8 *node;
-    if (base == NULL) {
+    /* Check whether any party portrait is in its normal display mode. */
+    u8 *battleUi = (u8 *)data_02160a74[0];
+    u8 *partyNode;
+    if (battleUi == NULL) {
         return 0;
     }
-    node = *(u8 **)(base + 0x40);
-    while (node != NULL) {
-        if (*(s32 *)node == 0) {
+    partyNode = *(u8 **)(battleUi + BATTLE_PARTY_STRIP_NODES);
+    while (partyNode != NULL) {
+        if (*(s32 *)partyNode == 0) {
             return 1;
         }
-        node = *(u8 **)(node + 0x24);
+        partyNode = *(u8 **)(partyNode + BATTLE_PARTY_NODE_NEXT);
     }
     return 0;
 }
