@@ -78,16 +78,17 @@ void func_020328fc(void) {
     }
 }
 
+/* Count actions in the current side's batch, truncating the result to eight bits. */
 u8 func_020329a0(void) {
-    u8 count = 0;
-    u8 *node = *(u8 **)(data_02160090 + 0x14);
-    while (node != NULL) {
-        if (node != NULL) {
-            count++;
+    u8 actionCount = 0;
+    u8 *actionEntry = *(u8 **)(data_02160090 + BATTLE_SIDE_BATCH_LIST);
+    while (actionEntry != NULL) {
+        if (actionEntry != NULL) {
+            actionCount++;
         }
-        node = *(u8 **)(node + 0x24);
+        actionEntry = *(u8 **)(actionEntry + BATTLE_SIDE_BATCH_NEXT);
     }
-    return count;
+    return actionCount;
 }
 
 u16 func_020329d8(void *actionEntry) {
