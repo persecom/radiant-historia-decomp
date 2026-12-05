@@ -321,18 +321,19 @@ void func_02011714(void *workerArgument)
     func_020063c8();
 }
 
-void func_02011804(u8 *a0) {
-    s32 a = *(s32 *)(a0 + 0x2c);
-    s32 b;
+void func_02011804(u8 *context) {
+    /* Compress with block words 6 and 14 zeroed, then restore the input block. */
+    s32 savedWord6 = *(s32 *)(context + SHA1_ZEROED_WORD_6_OFFSET);
+    s32 savedWord14;
     s32 zero;
 
     zero = 0;
-    b = *(s32 *)(a0 + 0x4c);
-    *(s32 *)(a0 + 0x2c) = zero;
-    *(s32 *)(a0 + 0x4c) = zero;
-    func_02011ef4(a0);
-    *(s32 *)(a0 + 0x2c) = a;
-    *(s32 *)(a0 + 0x4c) = b;
+    savedWord14 = *(s32 *)(context + SHA1_ZEROED_WORD_14_OFFSET);
+    *(s32 *)(context + SHA1_ZEROED_WORD_6_OFFSET) = zero;
+    *(s32 *)(context + SHA1_ZEROED_WORD_14_OFFSET) = zero;
+    func_02011ef4(context);
+    *(s32 *)(context + SHA1_ZEROED_WORD_6_OFFSET) = savedWord6;
+    *(s32 *)(context + SHA1_ZEROED_WORD_14_OFFSET) = savedWord14;
 }
 
 /* Fill the SHA-1 buffer with a repeated byte, compressing full blocks and counting them. */
