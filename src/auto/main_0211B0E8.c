@@ -268,17 +268,18 @@ void func_0211b614(void *dst, void *src, s32 sx, s32 sy, s32 dx, s32 dy, s32 dw,
     }
 }
 #pragma pop
-void func_0211b83c(u8 *dst, u8 *src, s32 srcX, s32 srcY, s32 dstX, s32 dstY, s32 dstStride, s32 width, s32 height) {
-    s32 srcStride = (u32)(*(u16 *)src) >> 3;
+/* Copy an affine 8-bit screen-map rectangle, with coordinates and strides in tiles. */
+void func_0211b83c(u8 *dst, u8 *screen, s32 srcX, s32 srcY, s32 dstX, s32 dstY, s32 dstStride, s32 width, s32 height) {
+    s32 srcStride = (u32)(*(u16 *)screen) >> SCREEN_BLIT_TILE_SHIFT;
     s32 endY = srcY + height;
-    s32 dstOff = (dstY * dstStride) + dstX;
-    u8 *s = (src + 0xc) + (srcY * srcStride + srcX);
-    u8 *d = dst + dstOff;
+    s32 dstOffset = (dstY * dstStride) + dstX;
+    u8 *srcRow = (screen + BG_SCREEN_DATA) + (srcY * srcStride + srcX);
+    u8 *dstRow = dst + dstOffset;
     s32 y;
     for (y = srcY; y < endY; y++) {
-        func_02009008(s, d, width);
-        s += srcStride;
-        d += dstStride;
+        func_02009008(srcRow, dstRow, width);
+        srcRow += srcStride;
+        dstRow += dstStride;
     }
 }
 
