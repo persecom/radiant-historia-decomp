@@ -382,6 +382,7 @@ s32 func_0210723c(void) {
 }
 
 u32 func_02107294(void) {
+    /* Poll asynchronous backup I/O and unlock backup access once it completes. */
     if (data_0216106c != 0) {
         if (func_020106ac() != 0) {
             data_0216106c = 0;
