@@ -41,4 +41,9 @@ enum SystemTickConstant {
     SYSTEM_TICK_OVERFLOW_OFFSET = 8, SYSTEM_TICK_TIMER_IRQ = 8,
     SYSTEM_TICK_HALF_PERIOD = 0x8000, SYSTEM_TICK_LOW_BITS = 16
 };
+/* Mutex acquisition records which mutex the current thread is waiting to own. */
+enum ThreadMutexLayout {
+    THREAD_WAITING_MUTEX = 0x84,
+    THREAD_CURRENT_POINTER_WORD = 1
+};
 #endif
