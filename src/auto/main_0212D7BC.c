@@ -1,6 +1,7 @@
 /* 71 functions from 0x0212D7BC to 0x0212E764 (main), found by ds-decomp. */
 #include "common.h"
 #include "svm_callbacks.h"
+#include "buffered_read_state.h"
 
 extern u32 data_021744d8[];
 extern u32 data_02174524[0x100];
@@ -245,21 +246,22 @@ s32 func_0212dc40(void *arg0, s32 arg1) {
     return *(s32 *)((u8 *)arg0 + 0x5c);
 }
 
-void func_0212dc58(void *arg0) {
-    UnkStruct_0212dc58 *p = arg0;
-    if (p->unk18 == 0) {
-        p->unk38 = 0;
-        p->unk50 = 0;
-        p->unk01 = 3;
+/* Restart transfer accounting, completing immediately when there are no sectors to read. */
+void func_0212dc58(void *readerStorage) {
+    BufferedReadRestartState *reader = readerStorage;
+    if (reader->totalSectors == 0) {
+        reader->completedBytes = 0;
+        reader->retryCount = 0;
+        reader->state = BUFFERED_TRANSFER_COMPLETE;
     } else {
-        p->unk38 = 0;
-        p->unk50 = 0;
-        p->unk01 = 2;
+        reader->completedBytes = 0;
+        reader->retryCount = 0;
+        reader->state = BUFFERED_TRANSFER_READING;
     }
-    p->unk02 = 0;
-    p->unk28 = 0;
-    p->unk2c = 0;
-    p->unk4b = 1;
+    reader->ioPending = 0;
+    reader->pendingBuffer = 0;
+    reader->pendingBytes = 0;
+    reader->resetPending = 1;
 }
 
 s32 func_0212dc94(void *arg0) {
