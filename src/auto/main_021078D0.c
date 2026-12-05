@@ -209,7 +209,8 @@ void func_02107cb8(u32 sinHalfFov, u32 cosHalfFov, u32 aspectRatio, u32 nearPlan
 }
 
 void func_02107cf4(void) {
-    func_02107cb8(0x165, 0xff0, 0x1555, 0x64000, 0x800000);
+    /* Restore the camera's default fixed-point perspective projection. */
+    func_02107cb8(CAMERA_DEFAULT_SIN_HALF_FOV, CAMERA_DEFAULT_COS_HALF_FOV, CAMERA_DEFAULT_ASPECT_RATIO, CAMERA_DEFAULT_NEAR_PLANE, CAMERA_DEFAULT_FAR_PLANE);
 }
 
 /* Queue updates for both camera views, then initialize each view. */
