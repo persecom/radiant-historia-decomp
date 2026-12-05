@@ -138,4 +138,9 @@ enum AdxOutputPanLayout {
     ADX_OUTPUT_MONO_CHANNELS = 1,
     ADX_OUTPUT_STEREO_CHANNELS = 2
 };
+/* ADXT applies the requested output volume with an optional decoder volume offset. */
+enum AdxtOutputVolumeLayout {
+    ADXT_VOLUME_DECODER = 4, ADXT_VOLUME_OUTPUT_HANDLE = 0xc,
+    ADXT_REQUESTED_VOLUME = 0x40, ADXT_USE_DECODER_VOLUME = 0xa9
+};
 #endif
