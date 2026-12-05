@@ -224,12 +224,13 @@ u8 *func_021253d8(u8 *arg0) {
     return *(u8 **)(arg0 + 0) + (*(u16 *)(arg0 + 0xa) << 4);
 }
 
-s32 func_021253e8(u8 *arg0) {
-    if (func_0212508c(arg0) != 0) {
+s32 func_021253e8(u8 *queue) {
+    /* Remove the oldest transfer, returning zero when the ring is empty. */
+    if (func_0212508c(queue) != 0) {
         return 0;
     }
-    *(u16 *)(arg0 + 8) = func_02125054(arg0, *(u16 *)(arg0 + 8));
-    *(u16 *)(arg0 + 0xc) -= 1;
+    *(u16 *)(queue + TRANSFER_QUEUE_READ_INDEX) = func_02125054(queue, *(u16 *)(queue + TRANSFER_QUEUE_READ_INDEX));
+    *(u16 *)(queue + TRANSFER_QUEUE_COUNT) -= 1;
     return 1;
 }
 
