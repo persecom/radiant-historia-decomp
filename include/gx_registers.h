@@ -192,6 +192,10 @@ enum GxMatrixResultRegisters {
     GX_VECTOR_MATRIX_RESULT = 0x04000680
 };
 /* GXSTAT matrix-stack status: reads are unavailable while a stack command is busy. */
+/* Geometry FIFO interrupt selection in GXSTAT bits 30-31. */
+#define GX_FIFO_IRQ_MODE_MASK 0xc0000000u
+#define GX_FIFO_IRQ_WHEN_EMPTY 0x80000000u
+
 enum GxMatrixStackStatus {
     GX_MATRIX_STACK_BUSY = 0x4000,
     GX_POSITION_VECTOR_STACK_LEVEL_MASK = 0x1f00,
