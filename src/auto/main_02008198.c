@@ -191,11 +191,12 @@ void func_02008390(u16 bankMask, u16 lockId) {
     func_0200813c(interruptState);
 }
 
+/* Invoke the termination callback once, then halt with interrupts disabled. */
 void func_02008414(void) {
-    void (*fn)(void *) = (void (*)(void *))data_0215d174[0];
-    if (fn != NULL) {
+    void (*terminationCallback)(void *) = (void (*)(void *))data_0215d174[0];
+    if (terminationCallback != NULL) {
         data_0215d174[0] = NULL;
-        fn(data_0215d174[1]);
+        terminationCallback(data_0215d174[1]);
     }
     func_02008444();
 }
