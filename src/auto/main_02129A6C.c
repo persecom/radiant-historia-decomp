@@ -320,11 +320,12 @@ s16 func_0212a270(u8 *a0, s32 a1) {
     return *(s16 *)(a0 + a1 * 2 + 0xda);
 }
 
-void func_0212a27c(u8 *arg0) {
+/* Save predictor history and encryption state from the decoder's current job. */
+void func_0212a27c(u8 *decoder) {
     extern void func_02129748(void *, void *, void *);
     extern void func_0212977c(void *, void *, void *, void *);
-    func_02129748(*(void **)(arg0 + 8), arg0 + 0xb0, arg0 + 0xb4);
-    func_0212977c(*(void **)(arg0 + 8), arg0 + 0xa6, arg0 + 0xa8, arg0 + 0xaa);
+    func_02129748(*(void **)(decoder + ADX_STREAM_JOB), decoder + ADXB_SAVED_HISTORY_LEFT, decoder + ADXB_SAVED_HISTORY_RIGHT);
+    func_0212977c(*(void **)(decoder + ADX_STREAM_JOB), decoder + ADXB_SAVED_KEY, decoder + ADXB_SAVED_KEY_MULTIPLIER, decoder + ADXB_SAVED_KEY_INCREMENT);
 }
 
 void func_0212a2ac(u8 *arg0) {
