@@ -277,13 +277,14 @@ void *func_02032e34(u32 arg0) {
     return NULL;
 }
 
-void func_02032e70(void *arg0) {
-    u8 *node = *(u8 **)(data_02160090 + 0x24);
-    while (node != NULL) {
-        if (arg0 == *(void **)(node + 4)) {
-            *(void **)(node + 4) = func_020de56c(*(void **)node);
+/* Replace cached references to an actor with an eligible target for each owner. */
+void func_02032e70(void *removedActor) {
+    u8 *targetEntry = *(u8 **)(data_02160090 + BATTLE_QUEUE_LIST_24);
+    while (targetEntry != NULL) {
+        if (removedActor == *(void **)(targetEntry + BATTLE_CACHED_TARGET_ACTOR)) {
+            *(void **)(targetEntry + BATTLE_CACHED_TARGET_ACTOR) = func_020de56c(*(void **)(targetEntry + BATTLE_CACHED_TARGET_OWNER));
         }
-        node = *(u8 **)(node + 0x14);
+        targetEntry = *(u8 **)(targetEntry + BATTLE_CACHED_TARGET_NEXT);
     }
 }
 
