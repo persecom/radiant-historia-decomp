@@ -220,13 +220,14 @@ void *func_020ddb54(u16 modelId) {
     return NULL;
 }
 
-void *func_020ddb90(u16 arg0) {
-    u8 *node = *(u8 **)(data_02160a68.unk04 + 0x64);
-    while (node != NULL) {
-        if (*(u16 *)(node + 0x90) == arg0) {
-            return node;
+void *func_020ddb90(u16 instanceId) {
+    /* Find the field actor with the requested instance ID. */
+    u8 *actor = *(u8 **)(data_02160a68.unk04 + FIELD_MANAGER_ACTORS);
+    while (actor != NULL) {
+        if (*(u16 *)(actor + 0x90) == instanceId) {
+            return actor;
         }
-        node = *(u8 **)(node + 0x134);
+        actor = *(u8 **)(actor + FIELD_ACTOR_NEXT);
     }
     return NULL;
 }
