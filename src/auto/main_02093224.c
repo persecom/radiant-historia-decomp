@@ -73,8 +73,8 @@ void func_02093224(s32 filterValue) {
 
 /* Allocate a sprite group and initialize its intrusive quad list. */
 void *func_02093278(void) {
-    u8 *group = (u8 *)func_0210c594(0x2c, data_02155c3c);
-    func_021167ac(group + UI_SPRITE_GROUP_QUADS, 0x4c);
+    u8 *group = (u8 *)func_0210c594(UI_SPRITE_GROUP_BYTES, data_02155c3c);
+    func_021167ac(group + UI_SPRITE_GROUP_QUADS, UI_GROUP_QUAD_LINK_OFFSET);
     return group;
 }
 
