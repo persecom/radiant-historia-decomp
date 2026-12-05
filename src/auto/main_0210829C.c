@@ -215,14 +215,15 @@ void func_02108594(u8 *arg0) {
     }
 }
 
-s32 func_021085c8(u8 *arg0) {
-    u8 *r4;
-    void *r0;
-    func_02117630(*(void **)(*(u8 **)(arg0 + 0x58) + 0xc), 0);
-    r4 = *(u8 **)(arg0 + 0x58);
-    r0 = func_02117630(*(void **)(r4 + 0xc), 0);
-    func_02119000(arg0, r0, *(void **)(r4 + 4));
-    func_02108680(arg0, 0, 1);
+s32 func_021085c8(u8 *sprite) {
+    /* Initialize the cell animation from the resource bundle and start sequence zero. */
+    SpriteResources *resources;
+    void *sequence;
+    func_02117630((*(SpriteResources **)(sprite + SPRITE_DRAW_RESOURCE))->animationBank, 0);
+    resources = *(SpriteResources **)(sprite + SPRITE_DRAW_RESOURCE);
+    sequence = func_02117630(resources->animationBank, 0);
+    func_02119000(sprite, sequence, resources->cellBank);
+    func_02108680(sprite, 0, 1);
     return 1;
 }
 
