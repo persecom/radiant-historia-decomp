@@ -27,6 +27,12 @@ enum FieldSaveSnapshotConstants {
     FIELD_RUNTIME_TRANSITION_FLAGS = 0x102,
     FIELD_RUNTIME_PREVIOUS_TRANSITION_FLAGS = 0x104
 };
+/* Startup fallback uses the same field defaults as the new-game menu path. */
+enum FieldNewGameDefaults {
+    FIELD_NEW_GAME_AREA = 331, FIELD_NEW_GAME_EVENT_GROUP = 1,
+    FIELD_NEW_GAME_UNK_DA = 999, FIELD_NEW_GAME_UNK_DC = 231,
+    FIELD_RUNTIME_UNK_DA = 0xda, FIELD_RUNTIME_UNK_DC = 0xdc
+};
 /* Three return slots retain area, coordinates, mode byte and field flag word. */
 enum FieldReturnSlotLayout {
     FIELD_RETURN_MODES = 0x16c, FIELD_RETURN_POSITION_X = 0x170,
