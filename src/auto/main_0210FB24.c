@@ -87,13 +87,14 @@ void func_0210fb24(void)
   *((volatile u16 *) 0x400100e) = ((*((volatile u16 *) 0x400100e)) & (~3)) | 3;
 }
 #pragma pop
-void func_0210fcd4(u32 arg0) {
+void func_0210fcd4(u32 transferCapacity) {
+    /* Replace the graphics transfer queue storage and initialize its capacity. */
     if (data_02162b80 != NULL) {
         func_0210c5dc(data_02162b80);
         data_02162b80 = NULL;
     }
-    data_02162b80 = func_0210c518(arg0 << 4, data_02155c3c);
-    func_02125424(data_02162b80, arg0);
+    data_02162b80 = func_0210c518(transferCapacity << 4, data_02155c3c);
+    func_02125424(data_02162b80, transferCapacity);
 }
 
 void func_0210fd24(u32 *arg0, u32 arg1) {
