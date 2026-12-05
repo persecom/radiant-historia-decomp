@@ -457,30 +457,20 @@ s32 func_0200d3c8(u8 *arg0, void *arg1, s32 arg2, u32 arg3) {
     return 0;
 }
 
-void func_0200d3f4(void *p, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5, void *arg6, void *arg7) {
-    struct {
-        u32 base;
-        u32 fat;
-        u32 fat_size;
-        u32 fnt;
-        u32 fnt_size;
-        u32 fat_bak;
-        u32 fnt_bak;
-        void *load_mem;
-        void *read_func;
-        void *write_func;
-    } *s = (void *)((u8 *)p + 0x28);
-    s->base = arg1;
-    s->fat = arg2;
-    s->fat_size = arg3;
-    s->fnt_size = arg5;
-    s->fnt = arg4;
-    s->fat_bak = arg2;
-    s->fnt_bak = arg4;
-    s->read_func = arg6 ? arg6 : (void *)func_0200d3a0;
-    s->write_func = arg7 ? arg7 : (void *)func_0200d3c8;
-    s->load_mem = 0;
-    func_0200b6c8(p, (u32)s, (u32)data_0213e964);
+/* Initialize archive metadata and storage callbacks, then load its filesystem tables. */
+void func_0200d3f4(void *archive, u32 base, u32 allocationTable, u32 allocationTableBytes, u32 nameTable, u32 nameTableBytes, void *readCallback, void *writeCallback) {
+    FsArchiveStorage *storage = (void *)((u8 *)archive + FS_ARCHIVE_STORAGE_OFFSET);
+    storage->base = base;
+    storage->allocationTable = allocationTable;
+    storage->allocationTableBytes = allocationTableBytes;
+    storage->nameTableBytes = nameTableBytes;
+    storage->nameTable = nameTable;
+    storage->originalAllocationTable = allocationTable;
+    storage->originalNameTable = nameTable;
+    storage->readCallback = readCallback ? readCallback : (void *)func_0200d3a0;
+    storage->writeCallback = writeCallback ? writeCallback : (void *)func_0200d3c8;
+    storage->loadedTables = 0;
+    func_0200b6c8(archive, (u32)storage, (u32)data_0213e964);
 }
 
 extern const u8 data_0213e964[];
