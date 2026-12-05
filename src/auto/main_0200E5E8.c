@@ -83,12 +83,13 @@ void func_0200f004(void *callbackList, s32 callback) {
     ((void (*)(s32))func_0200813c)(interruptState);
 }
 
-void func_0200f05c(u32 *arg0) {
-    if (arg0 == NULL) return;
+/* Invoke each power-management callback in list order. */
+void func_0200f05c(u32 *callbackRecord) {
+    if (callbackRecord == NULL) return;
     do {
-        ((void (*)(u32))arg0[0])(arg0[1]);
-        arg0 = (u32 *)arg0[3];
-    } while (arg0 != NULL);
+        ((PMCallbackRecord *)callbackRecord)->callback(((PMCallbackRecord *)callbackRecord)->argument);
+        callbackRecord = (u32 *)((PMCallbackRecord *)callbackRecord)->next;
+    } while (callbackRecord != NULL);
 }
 
 extern u32 data_0215f058[4];
