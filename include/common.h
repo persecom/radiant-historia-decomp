@@ -2734,6 +2734,21 @@ enum ScriptNumericOperandLayout {
     SCRIPT_OPERAND_BUFFER_SIZE = 0x40
 };
 /* A grid cell stores actor links, including links for multi-cell footprints. */
+/* Packed texture descriptor offsets and geometry-engine register values. */
+enum GeometryTextureBinding {
+    GEOMETRY_TEXTURE_ADDRESS = 4,
+    GEOMETRY_PALETTE_ADDRESS = 0xc,
+    GEOMETRY_TEXTURE_WIDTH_SHIFT = 0x10,
+    GEOMETRY_TEXTURE_HEIGHT_SHIFT = 0x14,
+    GEOMETRY_TEXTURE_FORMAT = 0x18,
+    GEOMETRY_TEXTURE_FORMAT_PLTT4 = 2,
+    GEOMETRY_TEXIMAGE_PARAM = 0x040004a8,
+    GEOMETRY_TEXPLTT_BASE = 0x040004ac,
+    GEOMETRY_COLOR = 0x04000480,
+    GEOMETRY_TEXCOORD_TRANSFORM = 0x40000000,
+    GEOMETRY_COLOR0_TRANSPARENT = 0x20000000,
+    GEOMETRY_COLOR_WHITE = 0x7fff
+};
 enum BattleCellOccupantLayout {
     BATTLE_GRID_CELL_TABLE = 8,
     BATTLE_GRID_LAST_CELL = 8,
