@@ -72,6 +72,10 @@ typedef struct BattleMotionQueueOwner {
     unsigned char unk_00[0x120];
     void *motionCommands;
 } BattleMotionQueueOwner;
+/* Motion-list headers track the remaining commands separately from intrusive-list count. */
+enum BattleMotionListLayout {
+    BATTLE_MOTION_LIST_REMAINING = 0x0e
+};
 enum BattleMotionEffectCommand {
     BATTLE_MOTION_SPAWN_OBJECT = 6, BATTLE_MOTION_SPAWN_EFFECT = 7,
     BATTLE_MOTION_COMMAND_08 = 8, BATTLE_MOTION_SPAWN_OBJECT_EXTENDED = 0x18
