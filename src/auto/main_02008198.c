@@ -375,18 +375,19 @@ void func_0200893c(u32 dmaNo) {
     func_0200813c(enabled);
 }
 
-void func_02008998(u32 arg0) {
-u32 irq = func_02008128();
-volatile u32 *p = (volatile u32 *)(0x40000b8 + arg0 * 12);
-*p &= ~0x3a000000;
-*p &= ~0x80000000;
-(void)*p;
-(void)*p;
-if (arg0 == 0) {
-volatile u32 *q = (volatile u32 *)(0x40000b0 + arg0 * 12);
-q[0]=0; q[1]=0; q[2]=0x81400001;
-}
-func_0200813c(irq);
+void func_02008998(u32 channel) {
+    /* Stop a DMA channel and restore the channel-zero dummy transfer. */
+    u32 interruptState = func_02008128();
+    volatile u32 *control = (volatile u32 *)(DMA_CONTROL_REGISTER_BASE + channel * DMA_CHANNEL_REGISTER_BYTES);
+    *control &= ~(DMA_START_TIMING_MASK | DMA_REPEAT);
+    *control &= ~DMA_CONTROL_ENABLE_BUSY;
+    (void)*control;
+    (void)*control;
+    if (channel == 0) {
+        volatile u32 *registers = (volatile u32 *)(DMA_REGISTER_BASE + channel * DMA_CHANNEL_REGISTER_BYTES);
+        registers[0] = 0; registers[1] = 0; registers[2] = DMA_CHANNEL_0_DUMMY_CONTROL;
+    }
+    func_0200813c(interruptState);
 }
 
 extern void func_02008998(u32);
