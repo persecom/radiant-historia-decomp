@@ -113,16 +113,17 @@ void func_021166a0(void) {
     func_02114a38();
 }
 
-void *func_021166c8(u8 *arg0, s32 arg1) {
+/* Return a sequence archive entry when its index and sequence-data offset are valid. */
+void *func_021166c8(u8 *archive, s32 entryIndex) {
     u8 *entry;
-    if (arg1 < 0) {
+    if (entryIndex < 0) {
         return NULL;
     }
-    if ((u32)arg1 >= *(u32 *)(arg0 + 0x1c)) {
+    if ((u32)entryIndex >= *(u32 *)(archive + SOUND_SEQUENCE_ARCHIVE_COUNT)) {
         return NULL;
     }
-    entry = arg0 + 0x20 + arg1 * 0xc;
-    if (*(s32 *)entry == -1) {
+    entry = archive + SOUND_SEQUENCE_ARCHIVE_ENTRIES + entryIndex * SOUND_SEQUENCE_ARCHIVE_ENTRY_SIZE;
+    if (*(s32 *)entry == SOUND_SEQUENCE_ARCHIVE_ENTRY_ABSENT) {
         return NULL;
     }
     return entry;
