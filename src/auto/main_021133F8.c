@@ -174,13 +174,14 @@ void func_02113630(s32 *messageArchives, s32 *detailMessageArchives) {
 extern s32 func_02110b38(u16);
 extern s32 func_021136e4(s32);
 #pragma optimization_level 0
-s32 func_021136b0(u16 arg0, ...) {
-    s32 x;
-    s32 ret = 0;
-    s32 y;
-    x = func_02110b38(arg0);
-    y = func_021136e4(x);
-    return ret;
+/* Count the item's inventory category, discard the count, and return zero. */
+s32 func_021136b0(u16 itemId, ...) {
+    s32 category;
+    s32 result = 0;
+    s32 ownedCount;
+    category = func_02110b38(itemId);
+    ownedCount = func_021136e4(category);
+    return result;
 }
 
 extern void func_0211379c(s32, u16 *, u16 *);
