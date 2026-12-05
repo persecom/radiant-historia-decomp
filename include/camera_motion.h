@@ -77,4 +77,6 @@ enum BattleCameraTargetHeight {
     BATTLE_CAMERA_HEIGHT_MIN = 0x30, BATTLE_CAMERA_HEIGHT_MAX = 0x41,
     BATTLE_CAMERA_HEIGHT_MIN_FX = 0x30000, BATTLE_CAMERA_HEIGHT_MAX_FX = 0x41000
 };
+/* Battle motion command entries carry their intrusive next link at byte 0x20. */
+enum { BATTLE_MOTION_COMMAND_NEXT = 0x20 };
 #endif
