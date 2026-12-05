@@ -182,37 +182,36 @@ u32 func_020107c4(void) {
     return *(volatile u32 *)CARD_DATA_REGISTER;
 }
 
-void func_0201082c(u32 arg0)
+/* Issue cartridge command B5 when requested status bits are set, then poll until status bit 0x20 is set. */
+void func_0201082c(u32 statusMask)
 {
-  unsigned int new_var;
-  u32 status = func_020107c4();
-  if ((arg0 & status) == 0)
-  {
-    return;
-  }
-  func_0201088c();
-  status = func_020107c4();
-  if (status & 0x20)
-  {
-    if (!data_0215cdf0)
-    {
+    unsigned int zero;
+    u32 status = func_020107c4();
+    if ((statusMask & status) == 0) {
+        return;
     }
-    return;
-  }
-  {
-    u32 one = 1;
-    new_var = 0;
-    while (1)
-    {
- do { if (data_0215cdf0[new_var] == new_var) { break; } if (func_02007a68() == new_var) { break; } func_020066e0(one); } while (0);
-      status = func_020107c4();
-      if (status & 0x20)
-      {
-        break;
-      }
+    func_0201088c();
+    status = func_020107c4();
+    if (status & 0x20) {
+        if (!data_0215cdf0) {
+        }
+        return;
     }
-
-  }
+    {
+        u32 sleepMilliseconds = 1;
+        zero = 0;
+        while (1) {
+            do {
+                if (data_0215cdf0[zero] == zero) { break; }
+                if (func_02007a68() == zero) { break; }
+                func_020066e0(sleepMilliseconds);
+            } while (0);
+            status = func_020107c4();
+            if (status & 0x20) {
+                break;
+            }
+        }
+    }
 }
 
 void func_0201088c(void) {
