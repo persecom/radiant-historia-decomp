@@ -16,4 +16,9 @@ enum AsyncOperationLayout {
 };
 /* ARM9 data-cache maintenance preserves partial boundary lines before invalidation. */
 enum AsyncCacheConstants { ASYNC_CACHE_LINE_BYTES = 32, ASYNC_CACHE_LINE_MASK = 31 };
+/* Card DMA selection accepts channels 0-3; bit 4 requests unsupported special handling. */
+enum CardDmaSelection {
+    CARD_DMA_SPECIAL_FLAG = 0x10,
+    CARD_DMA_LAST_CHANNEL = 3
+};
 #endif
