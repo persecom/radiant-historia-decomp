@@ -70,6 +70,7 @@ enum FrameSchedulerInit {
 /* Task priority sorting traverses the list's configurable embedded links. */
 enum FrameTaskSortLayout {
     FRAME_TASK_PRIORITY = 4,
+    FRAME_TASK_BYTES = 0x14,
     FRAME_TASK_LIST_LINK_OFFSET = 0xa,
     FRAME_TASK_LINK_NEXT = 4
 };
