@@ -244,14 +244,15 @@ void func_020d7e7c(s32 arg0, s32 arg1) {
     }
 }
 #pragma pop
+/* Allocate and initialize the pending affinity and drop record lists once. */
 void func_020d850c(void) {
-    UnkStruct_020d60248 *p = &data_02160248;
-    if (p->unk08 != NULL) {
+    BattlePendingListOwner *owner = &data_02160248;
+    if (owner->unk08 != NULL) {
         return;
     }
-    p->unk08 = func_0210c594(0x18, data_02155c3c);
-    func_021167ac(p->unk08, 0xc);
-    func_021167ac((u8 *)p->unk08 + 0xc, 8);
+    owner->unk08 = func_0210c594(BATTLE_PENDING_LISTS_SIZE, data_02155c3c);
+    func_021167ac(owner->unk08, BATTLE_AFFINITY_LINK_OFFSET);
+    func_021167ac((u8 *)owner->unk08 + BATTLE_PENDING_DROP_LIST, BATTLE_DROP_LINK_OFFSET);
 }
 
 /* Free both pending battle record lists and their shared list container. */
