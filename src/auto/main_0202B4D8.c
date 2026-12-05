@@ -341,7 +341,7 @@ extern void func_021167f0(void *, void *);
 /* Remove an actor from every battle-grid cell it occupies. */
 void func_0202bec8(void *actor) {
     u8 cellIndex;
-    for (cellIndex = 0; cellIndex < 0xc; cellIndex++) {
+    for (cellIndex = 0; cellIndex < BATTLE_GRID_OCCUPANCY_SLOT_COUNT; cellIndex++) {
         if (func_0202bf08(actor, cellIndex)) {
             func_0202be58(actor, cellIndex);
         }
