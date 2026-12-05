@@ -155,20 +155,21 @@ void func_02122da4(u8 *animationObject, u8 *animation, u8 *model) {
 }
 
 extern void func_02122ca8(u8 *arg0, u16 arg1, s32 arg2, u32 *arg3);
-void func_02122e70(u32 *arg0, u8 *arg1, u32 arg2) {
-    u8 *ptr = *(u8 **)(arg1 + 8);
-    s32 frame = *(s32 *)(arg1 + 0);
-    s32 limit = *(u16 *)(ptr + 4) << 12;
+void func_02122e70(u32 *result, u8 *animationObject, u32 trackIndex) {
+    /* Sample a clamped texture SRT frame and enable texture-coordinate generation. */
+    u8 *animation = *(u8 **)(animationObject + TEXTURE_SRT_ANIMATION_RESOURCE);
+    s32 frame = *(s32 *)(animationObject + TEXTURE_SRT_ANIMATION_FRAME);
+    s32 limit = *(u16 *)(animation + TEXTURE_SRT_FRAME_COUNT) << 12;
 
     if (frame >= limit) {
         frame = limit - 1;
     } else if (frame < 0) {
         frame = 0;
     }
-    func_02122ca8(ptr, (u16)arg2, frame >> 12, arg0);
+    func_02122ca8(animation, (u16)trackIndex, frame >> 12, result);
 
-    arg0[4] = (arg0[4] & ~0xc0000000u) | 0x40000000u;
-    arg0[0] |= 0x8;
+    result[TEXTURE_PATTERN_RESULT_PARAM / 4] = (result[TEXTURE_PATTERN_RESULT_PARAM / 4] & ~TEXTURE_SRT_TEXGEN_MASK) | TEXTURE_SRT_TEXGEN_TEXCOORD;
+    result[0] |= TEXTURE_SRT_RESULT_PRESENT;
 }
 
 extern void *data_02155ee4;
