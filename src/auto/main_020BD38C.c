@@ -291,8 +291,9 @@ void func_020bdd84(void) {
 }
 
 void func_020bdd88(void) {
+    /* Clear the field state buffer when it has been allocated. */
     if (data_02160200 != NULL) {
-        func_02008e68(0, data_02160200, 0x1a0);
+        func_02008e68(0, data_02160200, FIELD_STATE_BUFFER_BYTES);
     }
 }
 
