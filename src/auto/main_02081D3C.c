@@ -76,10 +76,11 @@ void func_02081e78(void) {
     }
 }
 
-void func_02081f08(u32 *dst, s32 idx) {
-    Data_02081f08 *src = (Data_02081f08 *)(data_0216010c + idx * 0x64 + 0x5570);
-    Data_02081f08 *d = (Data_02081f08 *)dst;
-    *d = *src;
+/* Copy one complete inventory list record to the caller's buffer. */
+void func_02081f08(u32 *destination, s32 itemIndex) {
+    InventoryRecordCopy *sourceRecord = (InventoryRecordCopy *)(data_0216010c + itemIndex * INVENTORY_LIST_ENTRY_SIZE + INVENTORY_LIST_ENTRIES);
+    InventoryRecordCopy *destinationRecord = (InventoryRecordCopy *)destination;
+    *destinationRecord = *sourceRecord;
 }
 
 extern const u16 data_02140c50[];
