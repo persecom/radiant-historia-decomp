@@ -18,7 +18,6 @@ enum CellBankLayout {
     CELL_BANK_CELLS = 4, CELL_BANK_TRANSFER = 12, CELL_BANK_EXTENSION = 20,
     CELL_OAM_DATA = 4, CELL_TRANSFER_ENTRIES = 4
 };
-#endif
 /* Sixty-byte configuration copied by the cell rendering support; unresolved fields retain offsets. */
 typedef struct CellRenderConfig {
     u32 unk_0x00[3];
@@ -28,3 +27,4 @@ typedef struct CellRenderConfig {
     u32 unk_0x1c, unk_0x20, unk_0x24, unk_0x28, unk_0x2c, unk_0x30;
     u16 unk_0x34, unk_0x36, unk_0x38, unk_0x3a;
 } CellRenderConfig;
+#endif
