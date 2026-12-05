@@ -97,14 +97,15 @@ s32 func_0200b810(const char *str, s32 pos) {
     return pos;
 }
 
-s32 func_0200b844(char *str) {
-    s32 len = func_02012348(str);
-    s32 pos = func_0200b77c(str, len);
-    if (pos >= 0 && ((u8)str[pos] == '/' || (u8)str[pos] == '\\')) {
-        str[pos] = '\0';
-        len = pos;
+/* Remove one trailing path separator without mistaking a Shift-JIS trail byte for one. */
+s32 func_0200b844(char *path) {
+    s32 length = func_02012348(path);
+    s32 lastCharacter = func_0200b77c(path, length);
+    if (lastCharacter >= 0 && ((u8)path[lastCharacter] == '/' || (u8)path[lastCharacter] == '\\')) {
+        path[lastCharacter] = '\0';
+        length = lastCharacter;
     }
-    return len;
+    return length;
 }
 
 void func_0200b888(u32 *arg0) {
