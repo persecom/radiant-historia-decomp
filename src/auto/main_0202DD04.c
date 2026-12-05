@@ -469,15 +469,16 @@ void func_0202e874(u8 *trap) {
 }
 
 s32 func_0202e930(void) {
-    u8 *node = *(u8 **)(data_02160a6c + 0xb8);
-    s32 result = 0;
-    while (node != NULL) {
-        if (node != NULL && *(u8 **)(node + 0x118) != NULL && *(s32 *)(*(u8 **)(node + 0x118) + 4) >= 1) {
-            result |= func_0202e84c(node);
+    /* Combine occupied battle-grid cells for actors whose unit has positive HP. */
+    u8 *actor = *(u8 **)(data_02160a6c + BATTLE_SCENE_ACTORS_B8);
+    s32 occupiedCells = 0;
+    while (actor != NULL) {
+        if (actor != NULL && *(u8 **)(actor + BATTLE_ACTOR_UNIT_OFFSET) != NULL && *(s32 *)(*(u8 **)(actor + BATTLE_ACTOR_UNIT_OFFSET) + 4) >= 1) {
+            occupiedCells |= func_0202e84c(actor);
         }
-        node = *(u8 **)(node + 0x174);
+        actor = *(u8 **)(actor + BATTLE_ACTOR_NEXT_B8);
     }
-    return result;
+    return occupiedCells;
 }
 
 /* Build the occupied-cell mask for a footprint anchored on the 3x3 battle grid. */
