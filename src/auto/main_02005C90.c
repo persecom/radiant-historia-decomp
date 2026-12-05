@@ -249,18 +249,19 @@ void *func_02005f90(void **queue, void *thread) {
     return current;
 }
 
-void *func_02005fe4(void **arg0) {
-    void *r2 = arg0[0];
-    if (r2 != NULL) {
-        void *r1 = *(void **)((u8 *)r2 + 0x10);
-        arg0[0] = r1;
-        if (r1 != NULL) {
-            *(void **)((u8 *)r1 + 0x14) = NULL;
+void *func_02005fe4(void **ownedMutexes) {
+    /* Remove and return the first mutex owned by a thread. */
+    void *mutex = ownedMutexes[0];
+    if (mutex != NULL) {
+        void *nextMutex = *(void **)((u8 *)mutex + MUTEX_OWNED_NEXT);
+        ownedMutexes[0] = nextMutex;
+        if (nextMutex != NULL) {
+            *(void **)((u8 *)nextMutex + MUTEX_OWNED_PREVIOUS) = NULL;
         } else {
-            arg0[1] = NULL;
+            ownedMutexes[1] = NULL;
         }
     }
-    return r2;
+    return mutex;
 }
 
 /* Insert a thread into the scheduler list before threads of equal or lower priority. */
