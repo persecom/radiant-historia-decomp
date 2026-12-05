@@ -42,18 +42,19 @@ static inline void func_020e4a78_set(Node_020e4a78 *p) {
     p->unk4 = 0;
 }
 
-void func_020e4a78(Node_020e4a78 *p) {
-    if (p->unk0 & 1) return;
-    if (p->unk9 == 0 || p->unk9 == 2) {
-        p->unk5 = 2;
-        if (p->unk9 == 2) p->unk5 = 3;
-        p->unk4 = 0;
+/* Set the cursor's allowed rows for its target side, preserving group selections. */
+void func_020e4a78(BattleTargetCursorBounds *cursor) {
+    if (cursor->flags & TARGET_GROUP_SELECTION) return;
+    if (cursor->side == TARGET_GRID_SIDE || cursor->side == TARGET_OTHER_SIDE) {
+        cursor->lastRow = 2;
+        if (cursor->side == TARGET_OTHER_SIDE) cursor->lastRow = 3;
+        cursor->firstRow = 0;
         return;
     }
-    if (p->unk9 == 1) {
-        p->unk5 = 3;
-        p->unk4 = 3;
-        p->unk2 = 3;
+    if (cursor->side == TARGET_PARTY_SIDE) {
+        cursor->lastRow = 3;
+        cursor->firstRow = 3;
+        cursor->row = 3;
     }
 }
 
