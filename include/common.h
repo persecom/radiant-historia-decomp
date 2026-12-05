@@ -597,7 +597,8 @@ enum BattleActorIdleResetLayout {
 enum WaveArchiveLoadLayout {
     WAVE_ARCHIVE_FILE_SIZE = 8, WAVE_ARCHIVE_WAVE_COUNT = 0x38,
     WAVE_ARCHIVE_TABLE = 0x3c, WAVE_ARCHIVE_NEXT_TABLE_WORD = 0x40,
-    WAVE_ARCHIVE_LOAD_PADDING = 0x20
+    WAVE_ARCHIVE_LOAD_PADDING = 0x20,
+    WAVE_ARCHIVE_ABSOLUTE_ADDRESS_MIN = 0x02000000
 };
 /* Numeric display nodes used by the save-screen rendering lists. */
 enum SaveNumberNodeLayout {
