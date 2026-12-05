@@ -101,18 +101,19 @@ s32 func_02021570(u32 *arg0, u32 arg1, u32 arg2) {
     return 1;
 }
 
+/* Validate the loaded save header, decode its payload, and verify its checksum. */
 s32 func_020215bc(void) {
-    void *p = data_02160078;
-    u32 size = 0x1698;
-    s32 res = 0;
-    if (func_02021570(p, res, size) == 0) {
-        return res;
+    void *saveRecord = data_02160078;
+    u32 recordSize = SAVE_SLOT_RECORD_SIZE;
+    s32 valid = 0;
+    if (func_02021570(saveRecord, valid, recordSize) == 0) {
+        return valid;
     }
     func_02021514();
-    if (*(u32 *)((u8 *)p + 8) == func_02021368((u8 *)p + 16, size - 0x10)) {
-        res = 1;
+    if (*(u32 *)((u8 *)saveRecord + SAVE_RECORD_CHECKSUM_WORD * sizeof(u32)) == func_02021368((u8 *)saveRecord + SAVE_HEADER_BYTES, recordSize - SAVE_HEADER_BYTES)) {
+        valid = 1;
     }
-    return res;
+    return valid;
 }
 
 /* Write the selected save slot's primary record, then its backup copy. */
