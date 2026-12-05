@@ -13,11 +13,12 @@ extern double func_02020058(double);
 extern u32 data_02145c2c;
 extern u32 data_02160034;
 extern void func_0201e2b8(u64, s32);
-void func_02019c20(u32 arg0, u32 arg1, s32 arg2) {
-    s32 local;
-    u64 tmp = func_0201e1f8(arg0, arg1, &local);
-    local += arg2;
-    func_0201e2b8(tmp, local);
+/* Scale a double, passed as two words, by adding to its base-two exponent. */
+void func_02019c20(u32 valueLowWord, u32 valueHighWord, s32 scaleExponent) {
+    s32 exponent;
+    u64 fractionBits = func_0201e1f8(valueLowWord, valueHighWord, &exponent);
+    exponent += scaleExponent;
+    func_0201e2b8(fractionBits, exponent);
 }
 
 #pragma opt_propagation off
