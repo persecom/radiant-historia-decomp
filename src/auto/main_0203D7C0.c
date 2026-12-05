@@ -1,5 +1,6 @@
 /* 9 functions from 0x0203C998 to 0x0203D970 (main), found by ds-decomp. */
 #include "common.h"
+#include "camera_motion.h"
 
 extern u8 *data_02160098[2];
 extern u32 data_02155c3c;
@@ -36,11 +37,12 @@ void func_0203d7c0(void) {
 }
 
 void func_0203d800(void) {
-    while (*(void **)(data_02160098[1] + 0x64) != NULL) {
-        void *node = *(void **)(data_02160098[1] + 0x64);
-        linked_list_remove(data_02160098[1] + 0x64, node);
-        if (node != NULL) {
-            func_0210c5dc(node);
+    /* Free every camera yaw preset, then release the camera constraint state. */
+    while (*(void **)(data_02160098[1] + FIELD_CAMERA_CONSTRAINT_LIST) != NULL) {
+        void *yawPreset = *(void **)(data_02160098[1] + FIELD_CAMERA_CONSTRAINT_LIST);
+        linked_list_remove(data_02160098[1] + FIELD_CAMERA_CONSTRAINT_LIST, yawPreset);
+        if (yawPreset != NULL) {
+            func_0210c5dc(yawPreset);
         }
     }
     if (data_02160098[1] != NULL) {
