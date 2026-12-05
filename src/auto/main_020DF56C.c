@@ -184,9 +184,10 @@ void *func_020df944(void *entryList, u16 initialValue, u32 turnNodeAddress) {
     return entry;
 }
 
-void func_020df99c(void **arg0) {
-    while (*arg0 != NULL) {
-        func_020df9dc(arg0, *arg0);
+/* Remove and free each node until the list is empty. */
+void func_020df99c(void **list) {
+    while (*list != NULL) {
+        func_020df9dc(list, *list);
     }
 }
 
