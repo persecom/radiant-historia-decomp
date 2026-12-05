@@ -229,24 +229,25 @@ s32 func_021156ec(void *resourceId, u32 loadFlags, void *loadContext, s32 cacheR
     return RESOURCE_LOAD_OK;
 }
 
-s32 func_02115770(void *arg0, u32 arg1, void *arg2, s32 arg3, void **arg4) {
-    u8 *p = func_02114fe4(arg0);
-    void *val;
-    if (p == NULL) {
-        return 3;
+/* Resolve a sequence archive, loading its file into the sound heap when requested. */
+s32 func_02115770(void *sequenceArchiveId, u32 loadFlags, void *soundHeap, s32 cacheArchive, void **outSequenceArchive) {
+    u8 *entry = func_02114fe4(sequenceArchiveId);
+    void *sequenceArchive;
+    if (entry == NULL) {
+        return SOUND_LOAD_SEQUENCE_ARCHIVE_MISSING;
     }
-    if ((arg1 & 8) != 0) {
-        val = func_02115aa4(*(void **)p, arg2, arg3);
-        if (val == NULL) {
-            return 7;
+    if ((loadFlags & SOUND_LOAD_SEQUENCE_ARCHIVE) != 0) {
+        sequenceArchive = func_02115aa4(*(void **)entry, soundHeap, cacheArchive);
+        if (sequenceArchive == NULL) {
+            return SOUND_LOAD_SEQUENCE_ARCHIVE_FAILED;
         }
     } else {
-        val = func_02115264(*(void **)p);
+        sequenceArchive = func_02115264(*(void **)entry);
     }
-    if (arg4 != NULL) {
-        *arg4 = val;
+    if (outSequenceArchive != NULL) {
+        *outSequenceArchive = sequenceArchive;
     }
-    return 0;
+    return RESOURCE_LOAD_OK;
 }
 
 u8 *func_02115048(u16);
