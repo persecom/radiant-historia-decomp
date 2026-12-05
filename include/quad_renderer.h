@@ -22,7 +22,7 @@ typedef struct OverlayRectangle {
 
 /* Overlay quad bounds advance by signed per-frame deltas. */
 typedef struct AnimatedOverlayQuad {
-    s16 unk00;
+    s16 unk00; /* Caller-supplied quad ID, compared as an unsigned halfword. */
     u8 unk02;
     u8 unk03;
     s16 unk04;
