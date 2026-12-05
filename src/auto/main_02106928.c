@@ -413,24 +413,25 @@ void *func_02107390(void) {
     return p;
 }
 
-void func_021073d0(void **arg0) {
-    if (arg0 == NULL) {
+void func_021073d0(ScreenBackgroundResource *resource) {
+    /* Free the palette, character and screen files, then their resource container. */
+    if (resource == NULL) {
         return;
     }
-    if (arg0[0] != NULL) {
-        func_0210c5dc(arg0[0]);
-        arg0[0] = NULL;
+    if (resource->paletteFile != NULL) {
+        func_0210c5dc(resource->paletteFile);
+        resource->paletteFile = NULL;
     }
-    if (arg0[1] != NULL) {
-        func_0210c5dc(arg0[1]);
-        arg0[1] = NULL;
+    if (resource->characterFile != NULL) {
+        func_0210c5dc(resource->characterFile);
+        resource->characterFile = NULL;
     }
-    if (arg0[2] != NULL) {
-        func_0210c5dc(arg0[2]);
-        arg0[2] = NULL;
+    if (resource->screenFile != NULL) {
+        func_0210c5dc(resource->screenFile);
+        resource->screenFile = NULL;
     }
-    if (arg0 != NULL) {
-        func_0210c5dc(arg0);
+    if (resource != NULL) {
+        func_0210c5dc(resource);
     }
 }
 
