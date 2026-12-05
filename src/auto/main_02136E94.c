@@ -279,17 +279,18 @@ void func_02137454(void *arg0) {
     func_021369b4();
 }
 
-void func_02137470(void *arg0) {
-    if (arg0 == NULL) {
+void func_02137470(void *ring) {
+    /* Validate and clear an SJRBF handle, returning its slot to the pool. */
+    if (ring == NULL) {
         func_02137250(data_0215c220, data_0215c22c);
         return;
     }
-    if (*(void **)((u8 *)arg0 + 4) == NULL) {
+    if (*(void **)((u8 *)ring + SJRBF_VALID) == NULL) {
         func_02137250(data_0215c248, data_0215c254);
         return;
     }
-    func_02013878(arg0, 0, 0x48);
-    *(void **)((u8 *)arg0 + 4) = NULL;
+    func_02013878(ring, 0, SJRBF_HANDLE_BYTES);
+    *(void **)((u8 *)ring + SJRBF_VALID) = NULL;
 }
 
 extern void *func_021374f4(void *);
