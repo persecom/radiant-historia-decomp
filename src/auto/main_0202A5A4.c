@@ -510,9 +510,10 @@ s32 func_0202b3b0(s32 arg0) {
     return 1;
 }
 
-void func_0202b3d4(Unk_0202B3D4 *arg0, u8 arg1) {
-    arg0->ptr_128->field_74 = arg1;
-    data_02160244->field_70 |= 1 << arg1;
+void func_0202b3d4(Unk_0202B3D4 *actor, u8 cell) {
+    /* Assign the actor's grid cell and mark that cell occupied. */
+    ((BattleGridActor *)actor)->work->cell = cell;
+    ((BattleGridOccupancy *)data_02160244)->occupiedCells |= 1 << cell;
 }
 
 void func_0202b3fc(u8 arg0) {
