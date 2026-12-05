@@ -263,11 +263,12 @@ void func_020a5ed4(void **list) {
     }
 }
 
-void *func_020a5f14(u8 **arg0, u16 arg1) {
-    u8 *node = *arg0;
-    while (node != NULL) {
-        if (*(u16 *)(node + 0) == arg1) return node;
-        node = *(u8 **)(node + 0xa4);
+/* Find a world or time-move map point by its ID. */
+void *func_020a5f14(u8 **pointList, u16 pointId) {
+    u8 *point = *pointList;
+    while (point != NULL) {
+        if (*(u16 *)(point + 0) == pointId) return point;
+        point = *(u8 **)(point + WORLD_MAP_POINT_NEXT);
     }
     return NULL;
 }
