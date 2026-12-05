@@ -132,15 +132,16 @@ void func_02137f80(s32 *chunk, s32 maxBytes, s32 *prefix, s32 *remainder) {
     remainder[SVM_CHUNK_ADDRESS] = (remainingBytes == 0) ? 0 : (prefix[SVM_CHUNK_ADDRESS] + prefix[SVM_CHUNK_BYTES]);
 }
 
-void func_02137fc8(s32 arg0) {
-    if (data_02176644[0xc] == 0) {
+/* Invoke the SVM lock callback and record the type of the outermost lock. */
+void func_02137fc8(s32 lockType) {
+    if (data_02176644[SVM_LOCK_CALLBACK] == 0) {
         return;
     }
-    ((void (*)(u32))data_02176644[0xc])(data_02176644[0xd]);
-    if (data_02176644[3] == 0) {
-        data_02176644[1] = (u32)arg0;
+    ((void (*)(u32))data_02176644[SVM_LOCK_CALLBACK])(data_02176644[SVM_LOCK_ARGUMENT]);
+    if (data_02176644[SVM_LOCK_DEPTH] == 0) {
+        data_02176644[SVM_LOCK_TYPE] = (u32)lockType;
     }
-    data_02176644[3]++;
+    data_02176644[SVM_LOCK_DEPTH]++;
 }
 
 void func_0213800c(s32 lockType) {
