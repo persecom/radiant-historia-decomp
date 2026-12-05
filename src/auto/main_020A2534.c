@@ -178,11 +178,12 @@ void func_020a2824(u16 arg0) {
     *(u8 *)((u8 *)p + 4) = 0;
 }
 
+/* Populate the menu entry pool with IDs 1 through 32. */
 void func_020a2850(void) {
-    u16 i;
-    u8 *base = data_021600b0;
-    for (i = 0; i < 0x20; i++) {
-        func_021167f0(base + 0x134, ((void *(*)(u16))func_020a2824)((u16)(i + 1)));
+    u16 entryIndex;
+    u8 *menu = data_021600b0;
+    for (entryIndex = 0; entryIndex < MENU_ENTRY_POOL_COUNT; entryIndex++) {
+        func_021167f0(menu + MENU_ENTRY_POOL_LIST, ((void *(*)(u16))func_020a2824)((u16)(entryIndex + 1)));
     }
 }
 
