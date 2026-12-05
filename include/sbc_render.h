@@ -73,6 +73,8 @@ enum SbcRenderConstants {
 };
 /* Joint-animation objects map animation tracks to model node IDs. */
 enum JointAnimationMapLayout {
+    JOINT_ANIMATION_FRAME = 0, JOINT_ANIMATION_FRAME_COUNT = 4,
+    JOINT_ANIMATION_FRAME_SHIFT = 12,
     JOINT_ANIMATION_RESOURCE = 8, JOINT_ANIMATION_EVALUATOR = 0xc,
     JOINT_ANIMATION_NODE_COUNT = 0x19, JOINT_ANIMATION_NODE_MAP = 0x1a,
     MODEL_NODE_COUNT = 0x17,
