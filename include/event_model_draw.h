@@ -42,4 +42,6 @@ enum ActorDrawTaskLayout {
     ACTOR_DRAW_CURRENT_CALLBACK = 0x20, ACTOR_DRAW_CURRENT_PRIORITY = 0x24,
     ACTOR_DRAW_ALTERNATE_CALLBACK = 0xc, ACTOR_DRAW_ALTERNATE_PRIORITY = 0x10
 };
+/* Battle display models use both actor draw queues at this task priority. */
+enum { BATTLE_DISPLAY_DRAW_PRIORITY = 0x3ee };
 #endif
