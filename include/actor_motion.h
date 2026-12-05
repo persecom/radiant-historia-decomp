@@ -141,6 +141,12 @@ typedef struct FieldContactManager {
     FieldContactActor *player;
 } FieldContactManager;
 enum { FIELD_CONTACT_HEIGHT_TOLERANCE = 0x10000 };
+/* Battle action movement keeps its requested destination in an auxiliary state. */
+enum BattleActionMoveLayout {
+    BATTLE_ACTION_MOVE_STATE = 0x8c,
+    BATTLE_ACTION_MOVE_X = 0xc, BATTLE_ACTION_MOVE_Y = 0x10,
+    BATTLE_ACTION_MOVE_Z = 0x14
+};
 enum ActorRiseConstant {
     ACTOR_RISE_STOP_DISTANCE = 20,
     ACTOR_FALL_GRAVITY = 0xa00,
