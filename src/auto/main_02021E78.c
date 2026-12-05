@@ -294,11 +294,12 @@ void func_02022584(u8 *statusList, u16 statusId, u8 kind, s16 effectArg0, s16 ef
     func_021167f0(statusList + BATTLE_STATUS_LIST_LINKS, entry);
 }
 
-void func_020226c0(u8 *arg0, void *arg1) {
-    (*(u16 *)arg0)--;
-    linked_list_remove(arg0 + 4, arg1);
-    if (arg1 != NULL) {
-        func_0210c5dc(arg1);
+void func_020226c0(u8 *statusList, void *statusEntry) {
+    /* Decrement the status count, unlink the entry, and release its memory. */
+    (*(u16 *)statusList)--;
+    linked_list_remove(statusList + BATTLE_STATUS_LIST_LINKS, statusEntry);
+    if (statusEntry != NULL) {
+        func_0210c5dc(statusEntry);
     }
 }
 
