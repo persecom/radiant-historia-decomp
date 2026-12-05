@@ -26,11 +26,7 @@ extern s32 func_0212fb8c(void *);
 extern u32 data_021749c8[2];
 extern void func_021327cc(u8 *);
 extern s32 func_02016f58(const char *, const char *, u32);
-struct S_021749e8 {
-    u32 unk0;
-    u32 unk4;
-};
-extern struct S_021749e8 data_021749e8[10];
+extern CvFsFileHandle data_021749e8[CVFS_HANDLE_CAPACITY];
 extern CvFsDeviceEntry data_02174b64[CVFS_DEVICE_CAPACITY];
 extern char data_0215b61c[];
 extern char data_0215b640[];
