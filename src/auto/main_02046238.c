@@ -2,6 +2,7 @@
 #include "common.h"
 #include "field_save_snapshot.h"
 #include "quad_renderer.h"
+#include "section_file.h"
 extern u8 *data_0216020c, *data_02160aec;
 extern u16 data_02162908[];
 extern u32 data_0216281c;
@@ -270,11 +271,12 @@ u16 func_0204680c(s32 unused, u16 eventScriptId) {
     return scriptHandle;
 }
 
-void func_020468b0(u32 arg0) {
-    u8 *node = *(u8 **)data_021600b8;
-    while (node != NULL) {
-        *(u32 *)(*(u8 **)(node + 0x14) + 8) = arg0;
-        node = *(u8 **)(node + 0x1dc);
+/* Set the end-of-file flag on every queued field script parser. */
+void func_020468b0(u32 reachedEnd) {
+    u8 *runner = *(u8 **)data_021600b8;
+    while (runner != NULL) {
+        *(u32 *)(*(u8 **)(runner + SCRIPT_RUNNER_INTERPRETER) + SECTION_FILE_REACHED_END) = reachedEnd;
+        runner = *(u8 **)(runner + SCRIPT_RUNNER_NEXT);
     }
 }
 
