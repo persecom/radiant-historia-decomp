@@ -1,6 +1,7 @@
 /* 14 functions from 0x020BC394 to 0x020BD38C (main), found by ds-decomp. */
 #include "common.h"
 #include "item_lookup.h"
+#include "field_save_snapshot.h"
 extern char data_02151064[], data_0215107c[];
 extern void *func_021092d8(void *);
 extern s32 func_020f685c(void *, s32);
@@ -459,12 +460,13 @@ void func_020bd2cc(void) {
     data_021601f8.unk04 = NULL;
 }
 
-void func_020bd2fc(u32 arg0, u16 arg1, u8 arg2, u8 arg3)
+/* Replace a saved party slot's flags, character index and optional character ID override. */
+void func_020bd2fc(u32 slotIndex, u16 flags, u8 characterIndex, u8 overrideCharacterId)
 {
-  *((u16 *) ((data_02160078 + 0x14d0) + ((arg0 & 0xFFFFFFFFFFFFFFFFu) * 4))) = 0;
-  *((u16 *) ((data_02160078 + 0x14d0) + (arg0 * 4))) |= arg1;
-  *((u8 *) (((data_02160078 + 0x14d0) + (arg0 * 4)) + 2)) = arg2;
-  *((u8 *) (((data_02160078 + 0x14d0) + (arg0 * 4)) + 3)) = arg3;
+  *((u16 *) ((data_02160078 + PARTY_SLOT_SAVE_FLAGS) + ((slotIndex & 0xFFFFFFFFFFFFFFFFu) * PARTY_SLOT_RECORD_SIZE))) = 0;
+  *((u16 *) ((data_02160078 + PARTY_SLOT_SAVE_FLAGS) + (slotIndex * PARTY_SLOT_RECORD_SIZE))) |= flags;
+  *((u8 *) (((data_02160078 + PARTY_SLOT_SAVE_FLAGS) + (slotIndex * PARTY_SLOT_RECORD_SIZE)) + PARTY_SLOT_CHARACTER_INDEX)) = characterIndex;
+  *((u8 *) (((data_02160078 + PARTY_SLOT_SAVE_FLAGS) + (slotIndex * PARTY_SLOT_RECORD_SIZE)) + PARTY_SLOT_OVERRIDE_CHARACTER_ID)) = overrideCharacterId;
 }
 
 void func_020bd35c(u32 arg0, u16 arg1) {
