@@ -110,4 +110,14 @@ enum FsDirectorySeekLayout {
     FS_ARCHIVE_NAME_TABLE_INDEX = 3, FS_NAME_DIRECTORY_RECORD_SHIFT = 3,
     FS_NAME_DIRECTORY_RECORD_SIZE = 8
 };
+/* In-memory archive seek state uses absolute byte positions within its backing range. */
+enum FsMemorySeekLayout {
+    FS_MEMORY_FILE_STATE = 4,
+    FS_MEMORY_RANGE_START_WORD = 1,
+    FS_MEMORY_RANGE_END_WORD = 2,
+    FS_MEMORY_POSITION_WORD = 3,
+    FS_SEEK_ORIGIN_START = 0,
+    FS_SEEK_ORIGIN_CURRENT = 1,
+    FS_SEEK_ORIGIN_END = 2
+};
 #endif
