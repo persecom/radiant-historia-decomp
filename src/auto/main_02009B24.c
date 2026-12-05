@@ -138,15 +138,16 @@ s32 func_02009d58(u32 commandTag) {
 }
 
 u32 func_02009da8(void) {
-    s32 irq = func_02008128();
+    /* Count available sound command records while interrupts protect the free list. */
+    s32 interruptState = func_02008128();
     u32 count = 0;
-    u8 *p = (u8 *)data_0215d1b8[0];
+    u8 *command = (u8 *)data_0215d1b8[SOUND_COMMAND_FREE_HEAD];
 
-    while (p != NULL) {
-        p = *(u8 **)p;
+    while (command != NULL) {
+        command = *(u8 **)command;
         count++;
     }
-    func_0200813c(irq);
+    func_0200813c(interruptState);
     return count;
 }
 
