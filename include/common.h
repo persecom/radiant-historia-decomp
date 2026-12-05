@@ -5088,6 +5088,10 @@ enum SavePreviewLayout {
     SAVE_PREVIEW_CHARACTER_LEVEL = 0x43, SAVE_PREVIEW_CHARACTER_ID = 0x42
 };
 /* Offsets relative to a party body returned by func_02021f10, after the 0x38-byte save header. */
+enum PartySaveRecordLayout {
+    PARTY_SAVE_BODY_OFFSET = 0x38, PARTY_SAVE_RECORD_BYTES = 0x128,
+    PARTY_SAVE_LAST_INDEX = 7, PARTY_SAVE_INVALID_INDEX = 999
+};
 enum PartySaveBodyLayout {
     PARTY_BODY_UNK_00 = 0, PARTY_BODY_UNK_04 = 4, PARTY_BODY_UNK_08 = 8,
     PARTY_BODY_HP = 0x10, PARTY_BODY_MAX_HP = 0x12,
