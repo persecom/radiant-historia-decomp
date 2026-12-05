@@ -574,6 +574,7 @@ s32 func_0212c54c(u32 arg0) {
 }
 
 void func_0212c56c(void) {
+    /* Initialize the ADX stream service and clear its stream slots on the first reference. */
     if (data_02173df4[4] == 0) {
         func_02129bd8();
         __clear(data_02173e08, 720);
