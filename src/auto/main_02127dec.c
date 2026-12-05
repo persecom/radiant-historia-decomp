@@ -119,12 +119,13 @@ extern void *func_02127e18(void *, s32);
 extern void *func_02127ad0(void *, void *, s32);
 extern void (*data_02173428[])(void *);
 
-void *func_02127dec(void *arg0, s32 arg1) {
-    void *ret;
+/* Create a mono stream player in the supplied work buffer between middleware hooks. */
+void *func_02127dec(void *workBuffer, s32 workBufferSize) {
+    void *player;
     func_0212a9f4();
-    ret = func_02127e18(arg0, arg1);
+    player = func_02127e18(workBuffer, workBufferSize);
     func_0212a9f8();
-    return ret;
+    return player;
 }
 
 void *func_02127e18(void *arg0, s32 arg1) {
