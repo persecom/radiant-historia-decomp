@@ -10,12 +10,7 @@ return 0;
 typedef BattleTrickComboEntry Node120_020d3160;
 typedef BattleTrickEffectEntry Node12c_020d3160;
 
-typedef struct Node_020d3fac {
-    u8 pad_0[6];
-    u8 unk_6;
-    u8 pad_7[5];
-    struct Node_020d3fac *next;
-} Node_020d3fac;
+typedef BattlePartyFeedbackEntry Node_020d3fac;
 
 typedef struct Mgr_020d3160 {
     u8 pad_00[4];
