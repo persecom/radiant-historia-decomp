@@ -20,7 +20,7 @@ extern void func_02110abc(void *);
 extern void func_0211111c(void *, s32, s32);
 extern u32 func_020c9c34(void *);
 extern u8 *ui_child_list_get(void *, u16);
-typedef struct { u16 v[20]; } Unk40;
+typedef UiTabSourceRectTable Unk40;
 extern const Unk40 data_02144bd8;
 extern const u16 data_02144c1c[6];
 extern u32 func_020c73c0(void *);
