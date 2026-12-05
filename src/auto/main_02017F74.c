@@ -256,34 +256,30 @@ void func_02018830(void *arg0) {
     func_02018378(arg0, 0, 0xa);
 }
 
-s32 func_02018844(u8 *arg0, s32 arg1)
+/* Choose round up or down, resolving exact halves toward an even retained digit. */
+s32 func_02018844(u8 *decimal, s32 discardedIndex)
 {
-  u8 *p;
-  u8 *data = arg0 + 5;
-  u8 digit = data[arg1];
-  if (digit > 5)
-  {
-    return 1;
-  }
-  if (digit < 5)
-  {
-    return -1;
-  }
-  p = (data + arg1) + 1;
-  while (p < ((arg0 + 5) + arg0[4]))
-  {
-    if ((*p) != 0)
-    {
-      return 1;
+    u8 *trailingDigit;
+    u8 *digits = decimal + DECIMAL_DIGITS_OFFSET;
+    u8 firstDiscarded = digits[discardedIndex];
+    if (firstDiscarded > DECIMAL_ROUND_HALF) {
+        return DECIMAL_ROUND_UP;
     }
-    p++;
-  }
-
-  {
-    s32 prev = arg1 - 1;
-    u8 *prevPtr = arg0 + prev;
-    return (prevPtr[5] & 1) ? (1) : (-1);
-  }
+    if (firstDiscarded < DECIMAL_ROUND_HALF) {
+        return DECIMAL_ROUND_DOWN;
+    }
+    trailingDigit = (digits + discardedIndex) + 1;
+    while (trailingDigit < ((decimal + DECIMAL_DIGITS_OFFSET) + decimal[DECIMAL_DIGIT_COUNT_OFFSET])) {
+        if ((*trailingDigit) != 0) {
+            return DECIMAL_ROUND_UP;
+        }
+        trailingDigit++;
+    }
+    {
+        s32 retainedIndex = discardedIndex - 1;
+        u8 *retainedBase = decimal + retainedIndex;
+        return (retainedBase[DECIMAL_DIGITS_OFFSET] & 1) ? (DECIMAL_ROUND_UP) : (DECIMAL_ROUND_DOWN);
+    }
 }
 
 #pragma push
