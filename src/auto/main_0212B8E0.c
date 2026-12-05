@@ -682,18 +682,19 @@ u8 *func_0212c660(u32 work, s32 bufferCount, void **buffers) {
     return stream;
 }
 
-void func_0212c770(u8 *arg0) {
-    u8 *p;
-    if (arg0 == NULL) {
+/* Release a streaming decoder and clear its stream-pool slot under the library lock. */
+void func_0212c770(u8 *stream) {
+    u8 *decoder;
+    if (stream == NULL) {
         return;
     }
-    p = *(u8 **)(arg0 + 4);
-    if (p != NULL) {
-        *(u32 *)(arg0 + 4) = 0;
-        func_02129d80(p);
+    decoder = *(u8 **)(stream + ADX_STREAM_DECODER);
+    if (decoder != NULL) {
+        *(u32 *)(stream + ADX_STREAM_DECODER) = 0;
+        func_02129d80(decoder);
     }
     func_0212a9dc();
-    func_02013878(arg0, 0, 0xb4);
+    func_02013878(stream, 0, ADX_STREAM_SLOT_BYTES);
     func_0212a9e8();
 }
 
