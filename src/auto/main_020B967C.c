@@ -94,11 +94,12 @@ void func_020b9930(void) {
     func_02111ff0(itemList);
 }
 
+/* Clear child 14's first flag and start the item menu's 250-pixel slide. */
 void func_020b9990(void) {
-    u8 *p = data_021601ec;
-    u16 arr[1] = { 0xe };
-    func_020c738c(ui_child_list_get(*(void **)(p + 0x4c), arr[0]), 0, 1);
-    *(s32 *)(p + 0x5c) = 0xfa000;
+    u8 *menu = data_021601ec;
+    u16 childIds[1] = { 0xe };
+    func_020c738c(ui_child_list_get(*(void **)(menu + ITEM_MENU_CHILDREN), childIds[0]), 0, 1);
+    *(s32 *)(menu + ITEM_MENU_SLIDE_OFFSET) = 0xfa000;
 }
 
 void func_020b99d8(void) {
