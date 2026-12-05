@@ -122,12 +122,13 @@ s32 func_0212716c(u8 *fader, s32 decibels) {
     return (s32)gain;
 }
 
-BOOL func_02127350(void *arg0) {
-    void (*cb)(void *, void *) = *(void (**)(void *, void *))((u8 *)arg0 + 0x2c);
-    if (cb == NULL) {
+/* Invoke the gain fader's start callback when one is registered. */
+BOOL func_02127350(void *fader) {
+    void (*callback)(void *, void *) = *(void (**)(void *, void *))((u8 *)fader + AUDIO_GAIN_START_CALLBACK);
+    if (callback == NULL) {
         return FALSE;
     }
-    cb(*(void **)((u8 *)arg0 + 0x30), *(void **)((u8 *)arg0 + 0x34));
+    callback(*(void **)((u8 *)fader + AUDIO_GAIN_START_ARGUMENT1), *(void **)((u8 *)fader + AUDIO_GAIN_START_ARGUMENT2));
     return TRUE;
 }
 
