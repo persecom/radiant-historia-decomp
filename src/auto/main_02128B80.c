@@ -591,15 +591,16 @@ void func_0212999c(u8 *arg0, s32 arg1) {
     }
 }
 
-void func_021299c0(u8 *arg0, s32 arg1) {
-s32 val;
-if (*(s32 *)(arg0+0xb8)!=0) {
-((void (*)(s32,s32))data_0217357c[1])(*(s32 *)(arg0+0xb8),arg1);
-}
-val=arg1/0x60;
-*(s32 *)(arg0+0xc0)=val;
-*(s32 *)(arg0+0xbc)=arg1;
-if(val<=0) *(s32 *)(arg0+0xc0)=1;
+void func_021299c0(u8 *playbackState, s32 decoderSetting) {
+    /* Forward the decoder setting and cache its positive 1/96 service quantum. */
+    s32 serviceQuantum;
+    if (*(s32 *)(playbackState + 0xb8) != 0) {
+        ((void (*)(s32, s32))data_0217357c[1])(*(s32 *)(playbackState + 0xb8), decoderSetting);
+    }
+    serviceQuantum = decoderSetting / 0x60;
+    *(s32 *)(playbackState + 0xc0) = serviceQuantum;
+    *(s32 *)(playbackState + 0xbc) = decoderSetting;
+    if (serviceQuantum <= 0) *(s32 *)(playbackState + 0xc0) = 1;
 }
 
 void func_02129a14(u8 *arg0) {
