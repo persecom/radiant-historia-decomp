@@ -275,10 +275,11 @@ s32 func_0212dc94(void *arg0) {
     return ret;
 }
 
-s32 func_0212dcb8(void *arg0) {
+/* Restart the buffered reader and remove its sector transfer limit. */
+s32 func_0212dcb8(void *reader) {
     func_0212e57c();
-    func_0212dc58(arg0);
-    *(u32 *)((u8 *)arg0 + 0x60) = 0xfffff;
+    func_0212dc58(reader);
+    *(u32 *)((u8 *)reader + BUFFERED_READ_LIMIT) = BUFFERED_READ_NO_LIMIT;
     func_0212e588();
     return 1;
 }
