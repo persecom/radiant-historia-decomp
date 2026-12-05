@@ -554,16 +554,17 @@ void func_02138af0(u8 *arg0, void *arg1) {
     func_02139200(arg0, arg0 + 0x30);
 }
 
-void func_02138b40(u8 *arg0) {
-    if (*(u32 *)(arg0 + 0x58) == 0) {
+void func_02138b40(u8 *sound) {
+    /* Stop the current sound slot when its player is active, reporting uninitialized use. */
+    if (*(u32 *)(sound + ACS_SOUND_INITIALIZED) == 0) {
         func_02126c20(data_0215c994);
         return;
     }
     {
-        void *obj = *(void **)(arg0 + 0x8);
-        if (((s32 (*)(void *))(*(u32 **)obj)[11])(obj) != 0) {
+        void *player = *(void **)(sound + ACS_SOUND_CURRENT_PLAYER);
+        if (((s32 (*)(void *))(*(u32 **)player)[ACS_SOUND_PLAYER_STATE_METHOD / 4])(player) != 0) {
             func_02126c00();
-            func_021394f8(arg0, arg0 + 0x18 + *(s32 *)(arg0 + 0x10) * 0xc, 0, 2);
+            func_021394f8(sound, sound + 0x18 + *(s32 *)(sound + ACS_SOUND_CURRENT_SLOT) * 0xc, 0, ACS_SOUND_ACTION_STOP);
             func_02126c0c();
         }
     }
