@@ -111,16 +111,17 @@ void func_021171ac(void* heap)
     *(u8**)((u8*)heap + 0x28) = *(u8**)((u8*)heap + 0x1C);
 }
 
-void* func_021171d8(void* start, u32 size, u16 opt)
+/* Align the supplied memory bounds and create a frame heap if its header fits. */
+void* func_021171d8(void* start, u32 size, u16 options)
 {
     u32 end = (size + (u32)start) & ~3;
     start = (void*)(((u32)start + 3) & ~3);
 
-    if ((u32)start > end || end - (u32)start < 0x30) {
+    if ((u32)start > end || end - (u32)start < FRAME_HEAP_HEADER_SIZE) {
         return NULL;
     }
 
-    return func_0211709c(start, (void*)end, opt);
+    return func_0211709c(start, (void*)end, options);
 }
 
 void func_02117210(void) {
