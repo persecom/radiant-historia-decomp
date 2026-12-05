@@ -123,23 +123,24 @@ append:
     }
 }
 
-void func_02007dd4(u8 *arg0)
+/* Append a scanline alarm, arming the interrupt when the queue was empty. */
+void func_02007dd4(u8 *alarm)
 {
-  u8 *new_var2;
-  u8 *p = data_0215d144;
-  u8 *tail = *((u8 **) (p + 0x10));
-  u8 *new_var;
-  *((u8 **) (arg0 + 0x14)) = tail;
-  *((u8 **) (arg0 + 0x18)) = NULL;
-  *((u8 **) (p + 0x10)) = arg0;
-  new_var2 = p;
+  u8 *queueAfterAppend;
+  u8 *queue = data_0215d144;
+  u8 *tail = *((u8 **) (queue + VALARM_QUEUE_TAIL));
+  u8 *emptyQueue;
+  *((u8 **) (alarm + VALARM_PREVIOUS)) = tail;
+  *((u8 **) (alarm + VALARM_NEXT)) = NULL;
+  *((u8 **) (queue + VALARM_QUEUE_TAIL)) = alarm;
+  queueAfterAppend = queue;
   if (tail != NULL)
   {
-    *((u8 **) (tail + 0x18)) = arg0;
+    *((u8 **) (tail + VALARM_NEXT)) = alarm;
     return;
   }
-  new_var = new_var2;
-  *((u8 **) (new_var + 0xc)) = arg0;
+  emptyQueue = queueAfterAppend;
+  *((u8 **) (emptyQueue + VALARM_QUEUE_HEAD)) = alarm;
   func_02007ee4();
 }
 
