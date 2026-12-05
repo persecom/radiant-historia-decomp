@@ -44,11 +44,7 @@ extern void *func_02132dbc(void *);
 extern void *func_02132f14(void);
 extern void func_02132bf8(void *, s32, void *);
 extern void func_02132c40(void *, s32, void *, void *, void *);
-typedef struct {
-    s8 field_0;
-    u8 pad[0x37];
-} UnkStruct_02174d6c;
-extern UnkStruct_02174d6c data_02174d6c[10];
+extern MfCiFileRecord data_02174d6c[MF_CI_FILE_CAPACITY];
 extern u32 func_021336f4(void *, s8 **, s32);
 extern void func_021337c4();
 extern u8 data_0215bac0[28];
@@ -418,7 +414,7 @@ void func_021337c4(void) {
 void func_021337c8(void) {
     s32 i;
     for (i = 0; i < 10; i++) {
-        if (data_02174d6c[i].field_0 != 0) {
+        if (data_02174d6c[i].active != 0) {
             ((void (*)(void *))func_021337c4)(&data_02174d6c[i]);
         }
     }
@@ -450,7 +446,7 @@ void *func_02133828(void) {
     void *ret = NULL;
     s32 i;
     for (i = 0; i < 10; i++) {
-        if (data_02174d6c[i].field_0 == 0) {
+        if (data_02174d6c[i].active == 0) {
             ret = &data_02174d6c[i];
             break;
         }
