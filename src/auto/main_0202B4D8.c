@@ -93,23 +93,24 @@ u8 *func_0202b4d8(s32 targetList) {
     }
     return selectedActor;
 }
+/* Evaluate pending enemy actions, processing at most eleven list entries. */
 void func_0202b694(void) {
-    u8 *node;
-    s32 i;
-    i = 0;
-    node = func_0203222c();
-    while (node != NULL) {
-        u8 *p = *(u8 **)(node + 0);
-        if (*(u8 *)(*(u8 **)(p + 0x118)) == 1) {
-            if ((*(u16 *)(node + 0xe) & 0x100) == 0) {
-                func_02027004(p, node);
+    u8 *action;
+    s32 visitedCount;
+    visitedCount = 0;
+    action = func_0203222c();
+    while (action != NULL) {
+        u8 *actor = *(u8 **)(action + 0);
+        if (*(u8 *)(*(u8 **)(actor + 0x118)) == 1) {
+            if ((*(u16 *)(action + 0xe) & 0x100) == 0) {
+                func_02027004(actor, action);
             }
         }
-        i++;
-        if (i > 10) {
+        visitedCount++;
+        if (visitedCount > 10) {
             return;
         }
-        node = *(u8 **)(node + 0x1c);
+        action = *(u8 **)(action + 0x1c);
     }
 }
 
