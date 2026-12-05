@@ -568,12 +568,13 @@ void *func_02115110(s32 playerIndex) {
     return entryOffset == 0 ? NULL : info + entryOffset;
 }
 
-u32 func_02115174(u32 arg0) {
-    u8 *p = *(u8 **)(data_0216cad0[0] + 0x90);
-    if (arg0 >= *(u32 *)(p + 8)) {
+/* Return an archived sound file's byte size, or zero for an invalid file ID. */
+u32 func_02115174(u32 fileId) {
+    u8 *fileTable = *(u8 **)(data_0216cad0[0] + SOUND_ARCHIVE_FAT);
+    if (fileId >= *(u32 *)(fileTable + SOUND_ARCHIVE_FAT_COUNT)) {
         return 0;
     }
-    return *(u32 *)(p + arg0 * 0x10 + 0x10);
+    return *(u32 *)(fileTable + fileId * SOUND_ARCHIVE_FAT_ENTRY_SIZE + SOUND_ARCHIVE_FAT_ENTRIES + SOUND_ARCHIVE_FAT_FILE_SIZE);
 }
 
 extern s32 func_0200bb10(u8 *, u32, u32);
