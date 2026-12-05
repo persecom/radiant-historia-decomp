@@ -574,8 +574,9 @@ void func_02009760(u32 arg0, u32 arg1) {
     func_020097f0(0x20, arg0, arg1, 0, 0);
 }
 
-void func_02009780(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
-    func_020097f0(0x19, arg0, arg1, arg2, arg3);
+void func_02009780(u32 leftOutput, u32 rightOutput, u32 channel1Output, u32 channel3Output) {
+    /* Queue mixer output and channel bypass selections. */
+    func_020097f0(SOUND_COMMAND_SET_OUTPUT_SELECTOR, leftOutput, rightOutput, channel1Output, channel3Output);
 }
 
 void func_020097a8(u32 arg0, s32 arg1, s32 arg2, s32 arg3) {
