@@ -431,11 +431,12 @@ void func_0209ebec(u32 topText, u32 secondText, u32 bodyText, s32 footerLineCoun
 }
 
 void func_0209ed00(void) {
-    u8 *base = data_021600b0;
-    func_020a5ce4(*(void **)(base + 0xe4));
-    func_020a5ce4(*(void **)(base + 0xe8));
-    func_020a5ce4(*(void **)(base + 0xec));
-    func_020a5ce4(*(void **)(base + 0xf0));
+    /* Refresh the four text panels owned by this screen. */
+    u8 *screenState = data_021600b0;
+    func_020a5ce4(*(void **)(screenState + 0xe4));
+    func_020a5ce4(*(void **)(screenState + 0xe8));
+    func_020a5ce4(*(void **)(screenState + 0xec));
+    func_020a5ce4(*(void **)(screenState + 0xf0));
 }
 
 void func_0209ed34(u32 arg0, u32 arg1) {
