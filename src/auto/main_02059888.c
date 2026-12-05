@@ -311,8 +311,9 @@ u16 commandType=*(volatile u16 *)(battleUi+BATTLE_UI_SELECTED_COMMAND);
 func_020e2be4(*(void *volatile *)(battleUi+0xa0),commandType,2);
 }
 
+/* Clear change-picker flag 1 and actor highlighting, then enter battle command state 13. */
 void func_0205a810(void) {
-    data_02160a74[0x1c2] &= 0xfd;
+    data_02160a74[BATTLE_CHANGE_PICKER_FLAGS] &= 0xfd;
     func_020e4c38();
     func_020e86c0(0xd);
 }
