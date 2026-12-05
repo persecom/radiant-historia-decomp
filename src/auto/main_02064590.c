@@ -183,10 +183,11 @@ s32 func_02064b84(s32 x, s32 y, s32 width, s32 height) {
     return (func_02064aac(rectangle) != 0 && data_021628f8 != 0) ? 1 : 0;
 }
 
+/* Allocate a battle trick container and initialize its intrusive trick list. */
 void *func_02064be8(void) {
-    u8 *ptr = (u8 *)func_0210c594(0x10, data_02155c3c);
-    func_021167ac(ptr + 0x4, 0x30);
-    return ptr;
+    u8 *trickList = (u8 *)func_0210c594(BATTLE_TRICK_CONTAINER_BYTES, data_02155c3c);
+    func_021167ac(trickList + BATTLE_TRICK_CONTAINER_LIST, BATTLE_TRICK_NODE_LINK_OFFSET);
+    return trickList;
 }
 
 /* Destroy every battle trick and its effect list, then free the list owner. */
