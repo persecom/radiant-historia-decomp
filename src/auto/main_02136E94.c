@@ -405,9 +405,10 @@ s32 func_02137680(void *streamBuffer, void *modeArgument) {
 
 extern void func_02137708();
 extern void func_0213773c(void *, void *, s32, s32);
-void func_02137708(void *arg0, void *arg1, s32 arg2, s32 arg3) {
+/* Reserve a read or write ring-buffer chunk under the stream library lock. */
+void func_02137708(void *ring, void *mode, s32 maxBytes, s32 chunkAddress) {
     func_021369a8();
-    func_0213773c(arg0, arg1, arg2, arg3);
+    func_0213773c(ring, mode, maxBytes, chunkAddress);
     func_021369b4();
 }
 
