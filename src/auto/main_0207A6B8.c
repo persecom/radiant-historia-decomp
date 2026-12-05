@@ -240,17 +240,18 @@ found:
     }
 }
 
-void func_0207adbc(void *arg0) {
-    u8 *p = *(u8 **)((u8 *)data_021600f0 + 8);
-    u8 *q;
-    p[0] = 1;
-    *(u16 *)(p + 0x14) = *(u16 *)((u8 *)arg0 + 0x90);
-    *(u16 *)(p + 2) = 0x18;
-    func_0206e8f0(0x11, arg0, 2);
-    q = *(u8 **)((u8 *)data_021600ac + 0x68);
-    *(Vec3_0207adbc *)(q + 0x24) = *(Vec3_0207adbc *)q;
-    *(s32 *)((u8 *)data_021600ac + 0x888) = 1;
-    func_0210d27c(0x8d);
+/* Start a target action, attach its effect, and save the player's position. */
+void func_0207adbc(void *targetActor) {
+    u8 *action = *(u8 **)((u8 *)data_021600f0 + FIELD_ACTION_PRIMARY_BLOCK);
+    u8 *player;
+    action[FIELD_ACTION_STATE] = FIELD_ACTION_ACTIVE;
+    *(u16 *)(action + FIELD_ACTION_TARGET_ID) = *(u16 *)((u8 *)targetActor + FIELD_ACTION_ACTOR_ID);
+    *(u16 *)(action + FIELD_ACTION_TIMER) = FIELD_ACTION_INITIAL_TIMER;
+    func_0206e8f0(FIELD_ACTION_EFFECT, targetActor, FIELD_ACTION_ATTACHMENT_REFERENCE);
+    player = *(u8 **)((u8 *)data_021600ac + FIELD_ACTION_PLAYER_ACTOR);
+    *(FieldActionPosition *)(player + FIELD_ACTION_SAVED_POSITION) = *(FieldActionPosition *)player;
+    *(s32 *)((u8 *)data_021600ac + FIELD_ACTION_STARTED) = 1;
+    func_0210d27c(FIELD_ACTION_SOUND);
 }
 
 BOOL func_0207ae24(void) {
