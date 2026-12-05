@@ -249,10 +249,11 @@ void func_020ec9d0(u32 priority, s32 queueSelection) {
     }
 }
 
-void func_020eca2c(s32 arg0) {
-    if (arg0 == 0) {
+/* Remove the actor-rendering task from the selected draw queue. */
+void func_020eca2c(s32 queueSelection) {
+    if (queueSelection == ACTOR_DRAW_CURRENT_QUEUE) {
         func_0210db10(data_02160ad8);
-    } else if (arg0 == 1) {
+    } else if (queueSelection == ACTOR_DRAW_ALTERNATE_QUEUE) {
         func_0210db58(data_02160ac4);
     }
 }
