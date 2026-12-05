@@ -254,6 +254,7 @@ void func_02113844(void) {
     data_0216bf90.unk_04 = 1;
 }
 
+/* Reclaim completed sound commands, update sound fades and streams, then flush pending commands. */
 void func_021138c0(void) {
     while (func_02009964(0) != 0) {
     }
