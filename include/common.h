@@ -454,6 +454,8 @@ enum AdxServiceStateWord {
 };
 /* Widget image descriptors bind their texture before emitting a positioned quad. */
 /* Image widgets embed the image descriptor after their callback table. */
+enum { EXP_HEAP_MIN_REGION_SIZE = 0x4c };
+
 enum UiImageWidgetLayout {
     UI_IMAGE_WIDGET_IMAGE = 0x30, UI_IMAGE_WIDGET_ALPHA = 0x42,
     UI_IMAGE_POLYGON_DRAW_BOTH_FACES = 0xc0
