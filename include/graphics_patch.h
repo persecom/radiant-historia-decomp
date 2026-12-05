@@ -43,4 +43,10 @@ enum GraphicsResourcePairLayout {
     GRAPHICS_RESOURCE_PAIR_CHARACTER = 0,
     GRAPHICS_RESOURCE_PAIR_PALETTE = 1
 };
+/* Borrowed entries link into category lists and refer to a terrain cache cell. */
+enum BorrowedResourceLayout {
+    BORROWED_RESOURCE_LISTS = 0x48, BORROWED_RESOURCE_LIST_INDEX = 0xc,
+    BORROWED_RESOURCE_CACHE_X = 0xd, BORROWED_RESOURCE_CACHE_Y = 0xe,
+    BORROWED_RESOURCE_LIST_BYTES = 12, BORROWED_RESOURCE_CACHE_VALUE_WORD = 2
+};
 #endif
