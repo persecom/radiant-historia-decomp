@@ -271,13 +271,14 @@ void func_02108e54(u32 playerIndex) {
     }
 }
 
-void func_02108ea4(u32 arg0, u32 arg1) {
-    if (arg0 >= 2) {
+/* Stop a music channel and clear its cached track and volume. */
+void func_02108ea4(u32 channel, u32 fadeTime) {
+    if (channel >= ADX_MUSIC_PLAYER_COUNT) {
         return;
     }
-    func_02108bb8(arg0, 0, arg1);
-    data_021624f8->track_ids[arg0] = -1;
-    data_021624f8->volume_bits[arg0] = 0;
+    func_02108bb8(channel, 0, fadeTime);
+    data_021624f8->track_ids[channel] = -1;
+    data_021624f8->volume_bits[channel] = 0;
 }
 
 void func_02108eec(u32 playerIndex, u32 fadeDuration) {
