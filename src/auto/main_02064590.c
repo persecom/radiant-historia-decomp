@@ -209,16 +209,17 @@ void func_02064c18(u8 **trickList) {
     }
 }
 
-void func_02064c80(u8 *arg0) {
-    if (arg0 == NULL) {
+void func_02064c80(u8 *trick) {
+    /* Free a battle trick's effect list and then the trick itself. */
+    if (trick == NULL) {
         return;
     }
-    if (*(u8 **)(arg0 + 0x2c) != NULL) {
-        func_02022f60((void **)*(u32 *)(arg0 + 0x2c));
-        *(u32 *)(arg0 + 0x2c) = 0;
+    if (*(u8 **)(trick + BATTLE_TRICK_EFFECT_LIST) != NULL) {
+        func_02022f60((void **)*(u32 *)(trick + BATTLE_TRICK_EFFECT_LIST));
+        *(u32 *)(trick + BATTLE_TRICK_EFFECT_LIST) = 0;
     }
-    if (arg0 != NULL) {
-        func_0210c5dc(arg0);
+    if (trick != NULL) {
+        func_0210c5dc(trick);
     }
 }
 
