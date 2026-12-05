@@ -704,9 +704,10 @@ s32 func_02133cd8(u8 *fileHandle, s32 query) {
     }
 }
 
-void func_02133dd0(u32 arg0, u32 arg1) {
-    if (data_02174f9c[0x1ca] != 0) {
-        ((void (*)(u32, u32, u32))data_02174f9c[0x1ca])(data_02174f9c[0x1cb], arg1, arg0);
+/* Report a native filesystem error through the registered callback, if present. */
+void func_02133dd0(u32 fileHandle, u32 errorMessage) {
+    if (data_02174f9c[NITRO_CI_ERROR_CALLBACK_WORD] != 0) {
+        ((void (*)(u32, u32, u32))data_02174f9c[NITRO_CI_ERROR_CALLBACK_WORD])(data_02174f9c[NITRO_CI_ERROR_USER_DATA_WORD], errorMessage, fileHandle);
     }
 }
 
