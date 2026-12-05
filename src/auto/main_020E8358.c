@@ -58,16 +58,17 @@ s32 func_020e8410(s32 operation, u32 partySlot, s32 enabled) {
     return 0;
 }
 
-void *func_020e84c0(s32 arg0) {
-    u8 *p = data_02160a74;
-    void **a = *(void **)(p + 0xa0);
-    void *b = *a;
-    void *c = *(void **)b;
-    switch (arg0) {
+/* Return the current turn's actor (0) or its actor entry (1). */
+void *func_020e84c0(s32 resultKind) {
+    u8 *battleUi = data_02160a74;
+    void **currentTurn = *(void **)(battleUi + 0xa0);
+    void *actorEntry = *currentTurn;
+    void *actor = *(void **)actorEntry;
+    switch (resultKind) {
     case 0:
-        return c;
+        return actor;
     case 1:
-        return b;
+        return actorEntry;
     default:
         return NULL;
     }
