@@ -45,6 +45,8 @@ enum BattleCommandOffset {
     BATTLE_COMMAND_ACTOR_MP = 12, BATTLE_COMMAND_ACTOR_GAUGE = 0x5a,
     BATTLE_COMMAND_SKILL_MP_COST = 28
 };
+/* Signed MP adjustment stored in a selected action, applied when undoing it. */
+enum { BATTLE_SELECTED_ACTION_MP_ADJUSTMENT = 0x1c };
 /* Skill target kind 1 is mirrored in bit 1 of the action's halfword flags. */
 enum BattleSkillActionLayout {
     BATTLE_SKILL_TARGET_KIND = 0x14,
