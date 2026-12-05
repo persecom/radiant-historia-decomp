@@ -192,17 +192,18 @@ u8 *func_020c9b24(u8 *arg0, s32 arg1, s32 arg2) {
     return obj;
 }
 
-u32 func_020c9b64(u8 *arg0) {
-    u16 count = *(u16 *)(arg0 + 4);
-    u16 i;
-    u32 ret = 0;
-    for (i = 0; i < count; i++) {
-        u8 *obj = (*(u8 ***)arg0)[i];
-        if (obj != NULL) {
-            ret |= ((u32 (*)(u8 *))(*(void **)(obj + 8)))(obj);
+u32 func_020c9b64(u8 *childList) {
+    /* Invoke each present child's callback at offset 8 and combine its result flags. */
+    u16 childCount = *(u16 *)(childList + 4);
+    u16 childIndex;
+    u32 resultFlags = 0;
+    for (childIndex = 0; childIndex < childCount; childIndex++) {
+        u8 *child = (*(u8 ***)childList)[childIndex];
+        if (child != NULL) {
+            resultFlags |= ((u32 (*)(u8 *))(*(void **)(child + 8)))(child);
         }
     }
-    return ret;
+    return resultFlags;
 }
 
 #pragma opt_lifetimes off
