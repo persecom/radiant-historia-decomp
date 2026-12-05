@@ -72,16 +72,17 @@ extern u8 data_0215c638[32];
 extern s32 data_02176400;
 extern u32 data_02176404[144];
 extern void *memset(void *, int, unsigned long);
-void *func_02137e58(void *arg0) {
-    if (arg0 == NULL) {
+/* Return the extra-byte value stored in a valid SJRBF handle, reporting invalid handles. */
+void *func_02137e58(void *ring) {
+    if (ring == NULL) {
         func_02137250(data_0215c604, data_0215c610);
         return NULL;
     }
-    if (*(void **)((u8 *)arg0 + 4) == NULL) {
+    if (*(void **)((u8 *)ring + SJRBF_VALID) == NULL) {
         func_02137250(data_0215c62c, data_0215c638);
         return NULL;
     }
-    return *(void **)((u8 *)arg0 + 0x24);
+    return *(void **)((u8 *)ring + 0x24);
 }
 
 void func_02137eac(void) {
