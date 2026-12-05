@@ -33,4 +33,6 @@ typedef struct ArchiveReadCursor {
 } ArchiveReadCursor;
 /* Palette resources embed a three-target palette proxy followed by VRAM ownership. */
 enum PaletteResourceAllocation { PALETTE_RESOURCE_BYTES = 0x24 };
+/* Image proxy plus its texture allocation, texture parameters, and cache ownership. */
+enum CharacterProxyAllocation { CHARACTER_PROXY_BYTES = 0x34 };
 #endif
