@@ -768,13 +768,14 @@ extern void func_0212ea7c(void);
 extern void func_020065c8(u32);
 extern void func_021384e0(void);
 extern void func_02006510(s32);
+/* Dispatch secondary SVM callbacks, wake the service thread, and sleep until resumed. */
 void func_0212e70c(void) {
-    while (data_02174524[4] == 1) {
-        func_020065c8(data_02174524[0x264 / 4]);
+    while (data_02174524[SVM_SECONDARY_RUNNING] == 1) {
+        func_020065c8(data_02174524[SVM_SERVICE_WAKE_THREAD]);
         func_021384e0();
-        data_02174524[0x26c / 4]++;
+        data_02174524[SVM_SECONDARY_LOOP_COUNT]++;
         func_02006510(0);
     }
-    data_02174524[5] = 1;
+    data_02174524[SVM_SECONDARY_STOPPED] = 1;
 }
 
