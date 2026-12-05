@@ -64,13 +64,14 @@ void func_0209491c(s32 slotIndex, u32 messageId, s32 showMessage) {
     func_020a8ab8(surface);
 }
 
-void func_02094990(s32 arg0, s32 arg1) {
-    u8 *p = data_02160110;
-    func_020a9544(*(void **)(p + arg0 * 4 + 0x18));
-    if (arg1 == 0) {
-        *(void **)(p + arg0 * 4 + 0x18) = func_020a94b8(data_021488b0);
-    } else if (arg1 == 1) {
-        *(void **)(p + arg0 * 4 + 0x18) = func_020a94b8(data_021488bc);
+void func_02094990(s32 slotIndex, s32 textKind) {
+    /* Replace a HUD text slot's archive with skill names or item names. */
+    u8 *textResources = data_02160110;
+    func_020a9544(*(void **)(textResources + slotIndex * 4 + BATTLE_TEXT_ASSETS));
+    if (textKind == BATTLE_HUD_TEXT_SKILL_NAMES) {
+        *(void **)(textResources + slotIndex * 4 + BATTLE_TEXT_ASSETS) = func_020a94b8(data_021488b0);
+    } else if (textKind == BATTLE_HUD_TEXT_ITEM_NAMES) {
+        *(void **)(textResources + slotIndex * 4 + BATTLE_TEXT_ASSETS) = func_020a94b8(data_021488bc);
     }
 }
 
