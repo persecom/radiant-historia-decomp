@@ -5166,3 +5166,6 @@ enum FieldCameraInitialSettings {
 };
 
 #endif
+/* Saved currency is capped at 9,999,999. */
+#define SAVED_MONEY_OFFSET 0x28
+#define SAVED_MONEY_MAX 9999999
