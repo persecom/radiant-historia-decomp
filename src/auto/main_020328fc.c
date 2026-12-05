@@ -301,13 +301,14 @@ void func_02032eb8(void *actor, u16 turnId) {
     func_021167f0(data_02160090 + BATTLE_CACHED_TURN_LIST, turnEntry);
 }
 
-void func_02032efc(void *arg0) {
-    if (arg0 == NULL) {
+/* Unlink and free a cached battle-turn entry when one is supplied. */
+void func_02032efc(void *turnEntry) {
+    if (turnEntry == NULL) {
         return;
     }
-    linked_list_remove(data_02160090 + 0x30, arg0);
-    if (arg0 != NULL) {
-        func_0210c5dc(arg0);
+    linked_list_remove(data_02160090 + BATTLE_CACHED_TURN_LIST, turnEntry);
+    if (turnEntry != NULL) {
+        func_0210c5dc(turnEntry);
     }
 }
 
