@@ -132,12 +132,13 @@ void func_02127904(void *player, u32 bufferAddress, s32 bufferSize) {
     func_0212a9e8();
 }
 
-void func_02127988(arg0, arg1, arg2)
-void *arg0;
-u32 arg1, arg2;
+/* Start an AFS archive entry from memory between the ADX entry and exit hooks. */
+void func_02127988(player, archiveAddress, fileIndex)
+void *player;
+u32 archiveAddress, fileIndex;
 {
     func_0212a9f4();
-    func_021279b4(arg0, arg1, arg2);
+    func_021279b4(player, archiveAddress, fileIndex);
     func_0212a9f8();
 }
 
