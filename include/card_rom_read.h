@@ -66,6 +66,8 @@ enum CardDmaInterruptConstant {
 };
 /* ARM7 card-removal notifications and the ARM9 removal latch. */
 enum CardRemovalMessage {
+    CARD_REMOVAL_BOOT_CARD_ID_ADDRESS = 0x02fffc00,
+    CARD_REMOVAL_FIFO_TAG = 0xe,
     CARD_REMOVAL_MESSAGE_MASK = 0x3f,
     CARD_REMOVAL_MESSAGE_RESET = 2,
     CARD_REMOVAL_MESSAGE_PULLED_OUT = 0x11
