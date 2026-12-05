@@ -147,15 +147,16 @@ void func_020aa65c(void) {
     data_021601dc = NULL;
 }
 
-void *func_020aa6bc(void *arg0) {
-    void **node;
+/* Allocate and append a reference wrapper to the shared registration list. */
+void *func_020aa6bc(void *object) {
+    void **referenceNode;
     if (data_021601dc == NULL) {
         func_020aa61c();
     }
-    node = func_0210c594(0xC, data_02155c3c);
-    *node = arg0;
-    func_021167f0(data_021601dc, node);
-    return node;
+    referenceNode = func_0210c594(sizeof(WorldReferenceNode), data_02155c3c);
+    *referenceNode = object;
+    func_021167f0(data_021601dc, referenceNode);
+    return referenceNode;
 }
 
 void func_020aa710(void *arg0) {
