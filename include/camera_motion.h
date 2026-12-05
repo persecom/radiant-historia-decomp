@@ -63,4 +63,10 @@ enum CameraShakeOperation {
     CAMERA_SHAKE_STOP = 2, CAMERA_SHAKE_START_CONTINUOUS = 3,
     CAMERA_SHAKE_MAX_FRAMES = 30
 };
+/* Camera target height slides five units between its two battle UI limits. */
+enum BattleCameraTargetHeight {
+    BATTLE_CAMERA_HEIGHT_STEP = 0x5000,
+    BATTLE_CAMERA_HEIGHT_MIN = 0x30, BATTLE_CAMERA_HEIGHT_MAX = 0x41,
+    BATTLE_CAMERA_HEIGHT_MIN_FX = 0x30000, BATTLE_CAMERA_HEIGHT_MAX_FX = 0x41000
+};
 #endif
