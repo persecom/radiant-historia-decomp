@@ -618,11 +618,12 @@ s32 func_02103d78(s32 arg0)
 
 extern s32 func_020bdba0(u16);
 extern void func_020aa6bc(s32);
-s32 func_02103d98(s32 arg0) {
-    if (func_020bdba0((u16)arg0) != 0) {
+/* Queue the flag value only when the corresponding story flag is clear. */
+s32 func_02103d98(s32 flagIndex) {
+    if (func_020bdba0((u16)flagIndex) != 0) {
         return 0;
     }
-    func_020aa6bc(arg0);
+    func_020aa6bc(flagIndex);
     return 1;
 }
 
