@@ -378,16 +378,17 @@ s32 func_0200d15c(void *arg0, void *arg1, void *arg2) {
     return 0;
 }
 
-void func_0200d178(u8 *arg0) {
-    u32 *p = *(u32 **)(arg0 + 0x20);
-    func_0200d510(arg0);
-    p[0] = 0;
-    p[1] = 0;
-    p[2] = 0;
-    p[3] = 0;
-    p[4] = 0;
-    p[5] = 0;
-    p[6] = 0;
+/* Clear the archive's backing-store metadata, preserving its cache and callbacks. */
+void func_0200d178(u8 *archive) {
+    u32 *storage = *(u32 **)(archive + FS_DISPATCH_ARCHIVE_TABLE);
+    func_0200d510(archive);
+    storage[0] = 0;
+    storage[1] = 0;
+    storage[2] = 0;
+    storage[3] = 0;
+    storage[4] = 0;
+    storage[5] = 0;
+    storage[6] = 0;
 }
 
 void func_0200d1a8(u32 arg0, u32 *ptr) {
