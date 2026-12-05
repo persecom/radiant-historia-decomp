@@ -325,10 +325,11 @@ void func_020f4ea4(u8 *arg0, u32 arg1) {
 }
 
 void *func_020f4ec4(void) {
-    void *p = func_0210c518(0x54, (void *)data_02155c3c);
-    func_02008e68(0, p, 0x54);
-    *(u32 *)((u8 *)p + 0x20) = 1;
-    return p;
+    /* Allocate a cleared sprite entry with visibility enabled. */
+    void *sprite = func_0210c518(SPRITE_ENTRY_SIZE, (void *)data_02155c3c);
+    func_02008e68(0, sprite, SPRITE_ENTRY_SIZE);
+    *(u32 *)((u8 *)sprite + SPRITE_VISIBLE) = 1;
+    return sprite;
 }
 
 void func_020f4f04(u8 *arg0) {
