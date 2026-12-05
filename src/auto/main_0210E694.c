@@ -538,15 +538,16 @@ s32 func_0210f20c(const char *contextName, s32 arg1, s32 arg2, s32 arg3) {
     return result;
 }
 
-s32 func_0210f2a8(const char *arg0, s32 arg1) {
-    s32 ret;
-    if (data_02155c94[2] != 0) {
-        func_0210f344(arg0);
+/* Set the optional allocation context, upload a Nitro 3D resource, and clear the context. */
+s32 func_0210f2a8(const char *contextName, s32 resource) {
+    s32 uploadSucceeded;
+    if (data_02155c94[NAMED_VRAM_TRACKING_ENABLED_WORD] != 0) {
+        func_0210f344(contextName);
     }
     func_0210e3dc();
-    ret = func_02120828(arg1);
+    uploadSucceeded = func_02120828(resource);
     func_0210f38c();
-    return ret;
+    return uploadSucceeded;
 }
 
 s32 func_0210f2e4(u32 arg0) {
