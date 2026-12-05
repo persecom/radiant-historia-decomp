@@ -137,19 +137,17 @@ void func_0200a578(void) {
     func_0200813c(savedInterrupts);
 }
 
-void func_0200a674(s32 arg0, void *arg1) {
-    struct {
-        u8 pad[0x388];
-        u32 flags;
-    } *work = (void *)0x02fffc00;
-    s32 cookie = func_02008128();
-    data_0215ece8[arg0] = arg1;
-    if (arg1 != NULL) {
-        work->flags |= 1 << arg0;
+/* Register a PXI receive callback and publish its readiness with interrupts disabled. */
+void func_0200a674(s32 tag, void *callback) {
+    PxiSystemWork *work = (void *)0x02fffc00;
+    s32 savedInterrupts = func_02008128();
+    data_0215ece8[tag] = callback;
+    if (callback != NULL) {
+        work->callbackReady |= 1 << tag;
     } else {
-        work->flags &= ~(1 << arg0);
+        work->callbackReady &= ~(1 << tag);
     }
-    func_0200813c(cookie);
+    func_0200813c(savedInterrupts);
 }
 
 s32 func_0200a6c0(s32 arg0, s32 arg1) {
