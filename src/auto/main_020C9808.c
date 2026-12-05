@@ -129,16 +129,17 @@ void func_020c994c(u8 *arg0) {
     *(u16 *)(arg0 + 4) = 0;
 }
 
-void func_020c9980(u8 *arg0) {
-    u16 i;
-    if (*(void **)arg0 == NULL) {
+/* Destroy each child, clear its slot, and release the child pointer array. */
+void func_020c9980(u8 *childList) {
+    u16 childIndex;
+    if (*(void **)childList == NULL) {
         return;
     }
-    for (i = 0; i < *(u16 *)(arg0 + 4); i++) {
-        func_020c99e4(arg0, (*(void ***)arg0)[i]);
-        (*(void ***)arg0)[i] = NULL;
+    for (childIndex = 0; childIndex < *(u16 *)(childList + 4); childIndex++) {
+        func_020c99e4(childList, (*(void ***)childList)[childIndex]);
+        (*(void ***)childList)[childIndex] = NULL;
     }
-    func_020c994c(arg0);
+    func_020c994c(childList);
 }
 
 void func_020c99e4(u8 *arg0, void *arg1) {
