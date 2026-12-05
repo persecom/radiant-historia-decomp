@@ -152,11 +152,12 @@ s32 func_0200e6f4(u32 powerMode, void *callback, void *callbackArg) {
     return func_0200e674(utilityCommand, 0, NULL, callback, callbackArg);
 }
 
-s32 func_0200e758(u32 arg0) {
+s32 func_0200e758(u32 powerMode) {
+    /* Submit a power-mode utility request and wait for its completion result. */
     s32 result;
-    s32 ret = func_0200e6f4(arg0, func_0200e314, &result);
-    if (ret != 0) {
-        return ret;
+    s32 requestStatus = func_0200e6f4(powerMode, func_0200e314, &result);
+    if (requestStatus != 0) {
+        return requestStatus;
     }
     func_0200e290();
     return result;
