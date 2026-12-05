@@ -329,8 +329,9 @@ void func_021149c8(u8 *stream) {
     func_02009580(*(void **)(stream + SOUND_STREAM_CHANNEL_MASK), 0, 1u << *(u32 *)(stream + SOUND_STREAM_ALARM), 0);
 }
 
+/* Stop active sound capture when its reset-on-stop mode is enabled. */
 void func_02114a38(void) {
-    if (*(u32 *)data_0216c9bc != 0 && *(u32 *)(data_0216c9bc + 4) == 1) {
+    if ((u32)((SoundCaptureState *)data_0216c9bc)->active != 0 && (u32)((SoundCaptureState *)data_0216c9bc)->resetOnStop == 1) {
         func_02114b44();
     }
 }
