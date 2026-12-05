@@ -116,15 +116,16 @@ s32 func_0200fd64(u8 *operation, s32 reserveCallback, u32 callback, u32 callback
     return **(u32 **)operation == 0;
 }
 
-void func_0200fddc(u8 *arg0) {
-    void (*cb)(u32) = *(void (**)(u32))(arg0 + 0x4ec);
-    u32 cbarg = *(u32 *)(arg0 + 0x4f0);
-    u32 state = func_02008128();
-    *(u32 *)(arg0 + 4) &= ~0x4c;
-    func_02006560(arg0 + 0x4f4);
-    func_0200813c(state);
-    if (cb != NULL) {
-        cb(cbarg);
+/* Clear completion flags, wake waiting threads, and invoke the completion callback. */
+void func_0200fddc(u8 *operation) {
+    void (*completionCallback)(u32) = *(void (**)(u32))(operation + ASYNC_OPERATION_CALLBACK);
+    u32 callbackArg = *(u32 *)(operation + ASYNC_OPERATION_CALLBACK_ARG);
+    u32 interruptState = func_02008128();
+    *(u32 *)(operation + ASYNC_OPERATION_FLAGS) &= ~ASYNC_OPERATION_COMPLETION_CLEAR_MASK;
+    func_02006560(operation + ASYNC_OPERATION_WAIT_QUEUE);
+    func_0200813c(interruptState);
+    if (completionCallback != NULL) {
+        completionCallback(callbackArg);
     }
 }
 
