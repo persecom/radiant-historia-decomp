@@ -109,7 +109,8 @@ void func_020b7360(void);
 void func_020b8aac(void);
 void func_020b8718(void);
 
-#pragma opt_loop_invariants off
+#pragma push
+#pragma opt_dead_assignments off
 s32 func_020b77d4(void) {
     u8 *p;
     TblA_020b77d4 tblA;
@@ -191,10 +192,11 @@ s32 func_020b77d4(void) {
         }
         {
             u8 *w;
-            u8 *sub;
+            register u8 *sub;
             u8 *sub2;
             u8 *slot;
-            slot = (u8 *)0x16;
+            s32 text_id = 0x16;
+            slot = (u8 *)text_id;
             w = func_020c9b24(*(void **)(data_021601ec + 0x48), 0xd, 0x12);
             *(u16 *)(w + 0x30) = 0x25;
             *(s16 *)(w + 0x36) = 0x20;
@@ -205,8 +207,8 @@ s32 func_020b77d4(void) {
             sub = func_020c8adc(w);
             func_020c8344(sub, 4, 1);
             func_020c83f4(sub, *(void **)(data_021601ec + 0x88), 1, 0);
-            func_020c8640(sub, (s32)slot);
             slot = w;
+            func_020c8640(sub, text_id);
             ((void (*)(u8 *, s32))(*(void **)(sub + 0x10)))(sub, 0x17);
             ((void (*)(u8 *, s32))(*(void **)(sub + 0x14)))(sub, 3);
             sub2 = func_020c8b10(slot);
@@ -391,22 +393,26 @@ s32 func_020b77d4(void) {
             ((void (*)(u8 *, s32))(*(void **)(w + 0x14)))(w, 0x1c);
             ((void (*)(u8 *, u8))(*(void **)(w + 0x1c)))(w, *(u8 *)(w + 0x43));
 
-            w = func_020c9b24(*(void **)(r9 + 0x4c), 0xf, 0x12);
+            { u8 *last_sub;
+ s32 texture=1;
+w = func_020c9b24(*(void **)(r9 + 0x4c), 0xf, 0x12);
             *(u16 *)(w + 0x30) = 0x24;
             *(s16 *)(w + 0x36) = 0x20;
             *(s16 *)(w + 0x38) = 0x11;
             *(s16 *)(w + 0x3e) = 0x58;
             *(s16 *)(w + 0x40) = 0x11;
             func_020c7894(w, 1);
-            sub = func_020c8adc(w);
-            func_020c8344(sub, 4, 2);
-            func_020c83f4(sub, *(void **)(r9 + 0x88), 1, 0);
-            func_020c8640(sub, 9);
-            ((void (*)(u8 *, s32))(*(void **)(sub + 0x10)))(sub, 8);
-            ((void (*)(u8 *, s32))(*(void **)(sub + 0x14)))(sub, 2);
+            last_sub = func_020c8adc(w);
+            func_020c8344(last_sub, 4, 2);
+            func_020c83f4(last_sub, *(void **)(r9 + 0x88), texture, 0);
+            func_020c8640(last_sub, 9);
+            ((void (*)(u8 *, s32))(*(void **)(last_sub + 0x10)))(last_sub, 8);
+            ((void (*)(u8 *, s32))(*(void **)(last_sub + 0x14)))(last_sub, 2);
             ((void (*)(u8 *, s32))(*(void **)(w + 0x10)))(w, 0x1c);
             ((void (*)(u8 *, s32))(*(void **)(w + 0x14)))(w, 0x1c);
             ((void (*)(u8 *, u8))(*(void **)(w + 0x1c)))(w, *(u8 *)(w + 0x43));
+
+}
 
             {
                 u16 i;
@@ -484,3 +490,4 @@ s32 func_020b77d4(void) {
     func_020b8718();
     return 1;
 }
+#pragma pop
