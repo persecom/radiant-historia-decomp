@@ -680,10 +680,11 @@ void func_0210d648(s32 sequenceId, s32 fadeFrames) {
 void func_0210d6a4(void) {
 }
 
-void func_0210d6a8(void *arg0, s32 arg1) {
-    if (!(*(s32 (**)(void *, s32))(data_02155c7c + 4))(arg0, arg1)) {
+/* Start a sequence through the configured callback and apply its primary volume. */
+void func_0210d6a8(void *handle, s32 sequenceId) {
+    if (!(*(s32 (**)(void *, s32))(data_02155c7c + AUDIO_SEQUENCE_START_CALLBACK))(handle, sequenceId)) {
         return;
     }
-    func_02113ce8(arg0, data_02155c7c[0]);
+    func_02113ce8(handle, data_02155c7c[AUDIO_PRIMARY_SEQUENCE_VOLUME_INDEX]);
 }
 
