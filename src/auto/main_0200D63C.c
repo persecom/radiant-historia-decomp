@@ -86,8 +86,9 @@ void func_0200d63c(u32 defaultDmaChannel) {
     func_0200b178(data_02145c10);
 }
 
-void func_0200d790(void *arg0, u32 arg1, u32 arg2) {
-    func_0200b988(arg0, data_0215efa0, arg1, arg1 + arg2, 0xffff);
+/* Open a byte range of the cartridge ROM as a file in the ROM archive. */
+void func_0200d790(void *file, u32 romOffset, u32 size) {
+    func_0200b988(file, data_0215efa0, romOffset, romOffset + size, ROM_ARCHIVE_DIRECT_FILE_INDEX);
 }
 
 void func_0200d7c0(s32 arg0) {
