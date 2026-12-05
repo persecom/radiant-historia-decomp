@@ -32,11 +32,12 @@ void func_0212f760(void) {
     func_0213235c();
 }
 
+/* Acquire a decoder reference, initializing the shared audio tables for the first user. */
 void func_0212f76c(void) {
-    if (data_021747a0[0] == 0) {
+    if (data_021747a0[AUDIO_DECODER_REFERENCE_COUNT] == 0) {
         func_0213236c();
     }
-    data_021747a0[0]++;
+    data_021747a0[AUDIO_DECODER_REFERENCE_COUNT]++;
 }
 
 void func_0212f79c(void) {
