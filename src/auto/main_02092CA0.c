@@ -27,11 +27,12 @@ void *func_0210c594(s32, s32);
 void func_021167ac(void *, s32);
 void func_020f5114(void *, s32);
 void func_02092ca0(void) {
-    void *node;
-    while ((node = *(void **)(data_02160110 + 0x90)) != NULL) {
-        linked_list_remove(data_02160110 + 0x90, node);
-        if (node != NULL) {
-            func_0210c5dc(node);
+    /* Unlink and free every object in the manager's list at offset 0x90. */
+    void *object;
+    while ((object = *(void **)(data_02160110 + 0x90)) != NULL) {
+        linked_list_remove(data_02160110 + 0x90, object);
+        if (object != NULL) {
+            func_0210c5dc(object);
         }
     }
 }
