@@ -447,9 +447,10 @@ void func_02115d10(void *fileData, s32 archiveContext, s32 fileId)
     func_0200813c(interruptState);
 }
 #pragma peephole on
-void func_02115d68(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    func_02115d10(arg0, arg2, arg3);
-    func_02009720(arg0, (u8 *)arg0 + arg1);
+/* Clear the cached archive file and invalidate sequences using its memory. */
+void func_02115d68(void *fileData, s32 byteCount, s32 archiveContext, s32 fileId) {
+    func_02115d10(fileData, archiveContext, fileId);
+    func_02009720(fileData, (u8 *)fileData + byteCount);
 }
 
 void func_02115d90(void *bankData, s32 byteCount, s32 archiveContext, s32 fileId) {
