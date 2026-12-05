@@ -93,6 +93,10 @@ enum SolidQuadDescriptorIndex {
     SOLID_QUAD_WIDTH, SOLID_QUAD_HEIGHT, SOLID_QUAD_COLOR
 };
 
+/* Uniform-color solid quad: flags, XYZ, width, height, and RGB555 color. */
+typedef struct SolidQuadWords { u16 words[7]; } SolidQuadWords;
+#define CREDITS_BACKGROUND_POLYGON_ATTR 0x1f00c0
+
 /* Compact solid rectangle descriptor; a uniform color uses only seven halfwords. */
 typedef struct SolidQuadDescriptor { u16 unk[9]; } SolidQuadDescriptor;
 enum BattleScreenShadeConstants {
