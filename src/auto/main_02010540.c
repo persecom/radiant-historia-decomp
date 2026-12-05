@@ -417,11 +417,12 @@ extern void func_0200f9b0(u16);
 extern void func_0200fa20(u16);
 extern void func_02005e50(u16);
 void func_02010e4c(void) {
+    /* Clear card-removal state and register the ARM7 notification handler. */
     func_0200a56c();
-    data_0215fa20[0] = 0;
-    data_0215fa20[1] = 0;
-    func_0200a674(0xe, func_02010e80);
-    data_0215fa20[2] = 0;
+    data_0215fa20[CARD_REMOVAL_RESET_COUNT] = 0;
+    data_0215fa20[CARD_REMOVAL_DETECTED] = 0;
+    func_0200a674(CARD_REMOVAL_FIFO_TAG, func_02010e80);
+    data_0215fa20[CARD_REMOVAL_CALLBACK] = 0;
 }
 
 void func_02010e80(u32 fifoTag, u32 message, u32 fifoError) {
