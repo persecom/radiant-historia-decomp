@@ -337,19 +337,20 @@ void func_020b3cfc(void) {
     func_020b38c0(*(u32 *)(preview + SHOP_PREVIEW_CHARACTER_INDEX) & 0xff);
 }
 
+/* Enable character comparison for buying in list display modes outside category 3. */
 s32 func_020b3d88(void) {
-    s32 r = 0;
-    u8 *base1 = func_020b3880();
+    s32 comparisonEnabled = 0;
+    u8 *menuState = func_020b3880();
     func_020b3890();
-    u8 *base3 = func_020b3fd8();
-    if (*(u32 *)(base1 + 0x3438) == 0) {
-        if (*(u8 *)(base1 + 0x3440) != 0) {
-            if (*(u32 *)(base3 + 0x2aa4) != 3) {
-                r = 1;
+    u8 *stock = func_020b3fd8();
+    if (*(u32 *)(menuState + SHOP_MAIN_SELECTED_OPTION) == 0) {
+        if (*(u8 *)(menuState + SHOP_LIST_DISPLAY_MODE) != 0) {
+            if (*(u32 *)(stock + SHOP_LIST_CATEGORY_FILTER) != 3) {
+                comparisonEnabled = 1;
             }
         }
     }
-    return r;
+    return comparisonEnabled;
 }
 
 extern char data_02150c9c[];
