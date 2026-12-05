@@ -15,7 +15,12 @@ typedef struct AdxtPlayerSlot {
 } AdxtPlayerSlot;
 
 /* RNA error reporting retains up to 255 message bytes in its shared buffer. */
-enum { RNA_ERROR_MESSAGE_COPY_BYTES = 0xff };
+enum {
+    RNA_ERROR_MESSAGE_COPY_BYTES = 0xff,
+    RNA_ERROR_MESSAGE_BUFFER_BYTES = 0x100,
+    RNA_ERROR_CALLBACK_CONTEXT_WORD = 0,
+    RNA_ERROR_CALLBACK_FUNCTION_WORD = 1
+};
 
 /* ADXT filename playback retains a copy and passes the requested range to its reader. */
 enum AdxtFilenamePlaybackLayout {
