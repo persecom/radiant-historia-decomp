@@ -402,6 +402,7 @@ void func_02008998(u32 channel) {
 }
 
 extern void func_02008998(u32);
+/* Stop all four hardware DMA channels. */
 void func_02008a00(void) {
     func_02008998(0);
     func_02008998(1);
