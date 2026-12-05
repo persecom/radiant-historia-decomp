@@ -184,12 +184,13 @@ s32 func_02089f94(u8 *record, s32 category, s32 itemId, u32 *csv) {
     {u32 lastColumn=func_02092994(csv,0); record[INVENTORY_CSV_CATEGORY]=category; *(u16 *)(record+38)=lastColumn;} *(u16 *)(record+INVENTORY_CSV_RESET_HALFWORD)=0; record[INVENTORY_CSV_RESET_BYTE]=0;
 }
 
-void func_0208a168(u8 *arg0, s32 arg1, s32 arg2, u32 *arg3) {
-    arg3[2] = arg3[0];
-    if (func_02092ab0(arg3, arg1) == -1) {
+/* Load a valuable item's first CSV value into its inventory record. */
+void func_0208a168(u8 *record, s32 itemId, s32 unusedCategory, u32 *csv) {
+    csv[CSV_CURSOR_WORD] = csv[CSV_BUFFER_WORD];
+    if (func_02092ab0(csv, itemId) == -1) {
         return;
     }
-    *(u16 *)(arg0 + 0x26) = func_02092994(arg3, 0);
+    *(u16 *)(record + 0x26) = func_02092994(csv, 0);
 }
 
 void func_0208a1a0(s32 equipmentCategory) {
