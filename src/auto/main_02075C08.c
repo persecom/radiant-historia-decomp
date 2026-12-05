@@ -172,13 +172,14 @@ void func_02075f18(s32 texturePath, u8 *texture) {
     *(u32 *)(credits + CREDITS_TEXTURE_UPLOAD_BYTES) = textureBytes;
 }
 
-void func_02075f6c(s32 arg0, u8 *arg1) {
-    u8 *r5 = (u8 *)func_020764e4();
-    s32 sp0;
-    void *p = func_02109b14(arg0, &sp0);
-    func_02006dc4(p, sp0);
-    *(u32 *)(r5 + 0x88) = (*(u32 *)(arg1 + 8) & 0xffff) << 3;
-    *(void **)(r5 + 0x80) = p;
+/* Load and flush a credits palette, then stage its VRAM destination and upload buffer. */
+void func_02075f6c(s32 palettePath, u8 *texture) {
+    u8 *credits = (u8 *)func_020764e4();
+    s32 paletteBytes;
+    void *paletteData = func_02109b14(palettePath, &paletteBytes);
+    func_02006dc4(paletteData, paletteBytes);
+    *(u32 *)(credits + CREDITS_PALETTE_VRAM_OFFSET) = (*(u32 *)(texture + 8) & 0xffff) << 3;
+    *(void **)(credits + CREDITS_LOWER_BUFFER) = paletteData;
 }
 
 extern char data_021481bc[];
