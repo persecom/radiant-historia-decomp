@@ -600,14 +600,15 @@ void func_02138ba8(u8 *sound, s32 paused) {
     func_02126c0c();
 }
 
-s32 func_02138c1c(u8 *arg0) {
-    if (*(u32 *)(arg0 + 0x58) == 0) {
+/* Query the current decoder's pause state, reporting uninitialized sounds. */
+s32 func_02138c1c(u8 *sound) {
+    if (*(u32 *)(sound + ACS_SOUND_INITIALIZED) == 0) {
         func_02126c20(data_0215c9ec);
-        return 4;
+        return ACSSND_INVALID_PAUSE_STATUS;
     }
     {
-        void *obj = *(void **)(arg0 + 0x8);
-        return ((s32 (*)(void *))(*(u32 **)obj)[10])(obj);
+        void *decoder = *(void **)(sound + ACS_SOUND_CURRENT_PLAYER);
+        return ((s32 (*)(void *))(*(u32 **)decoder)[ACSSND_DECODER_GET_PAUSE_METHOD])(decoder);
     }
 }
 
