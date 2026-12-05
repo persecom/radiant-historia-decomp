@@ -617,12 +617,13 @@ void func_02109840(void) {
     data_02162510.unk_00 = 0;
 }
 #pragma opt_common_subs on
-void func_02109884(u32 arg0, u32 arg1) {
-    if (arg0 & 1) {
-        *(u32 *)((u8 *)&data_02162510 + 0x34) = arg1 << 0xc;
+/* Set the selected music fade values in Q12 fixed point. */
+void func_02109884(u32 playerMask, u32 fadeValue) {
+    if (playerMask & ADX_MUSIC_PRIMARY_MASK) {
+        *(u32 *)((u8 *)&data_02162510 + ADX_MUSIC_PRIMARY_FADE_VALUE) = fadeValue << ADX_MUSIC_FADE_FRACTION_BITS;
     }
-    if (arg0 & 2) {
-        *(u32 *)((u8 *)&data_02162510 + 0x44) = arg1 << 0xc;
+    if (playerMask & ADX_MUSIC_SECONDARY_MASK) {
+        *(u32 *)((u8 *)&data_02162510 + ADX_MUSIC_SECONDARY_FADE_VALUE) = fadeValue << ADX_MUSIC_FADE_FRACTION_BITS;
     }
 }
 /* Query one of the two ADX players, optionally exposing status 3 to the caller. */
