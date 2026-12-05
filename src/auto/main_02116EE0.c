@@ -96,22 +96,18 @@ void* func_02117008(void* heap, u32 size, s32 alignment)
     }
 }
 
-void func_02117038(void* heap, void* mem)
+/* Return an allocated block to the heap, coalescing neighboring free regions. */
+void func_02117038(void* heap, void* memory)
 {
-    typedef struct Region {
-        u8* start;
-        u8* end;
-    } Region;
+    ExpHeapRegion region;
+    register u32 regionAddress;
+    u8* block = (u8*)memory - EXP_HEAP_BLOCK_HEADER_SIZE;
 
-    Region region;
-    register u32 regionAddr;
-    u8* block = (u8*)mem - 0x10;
+    regionAddress = (u32)&region;
 
-    regionAddr = (u32)&region;
-
-    func_02116af0((Region*)regionAddr, block);
-    func_02116b1c((u8*)heap + 0x2C, block);
-    func_02116ee0((u8*)heap + 0x24, (Region*)regionAddr);
+    func_02116af0((ExpHeapRegion*)regionAddress, block);
+    func_02116b1c((u8*)heap + EXP_HEAP_USED_LIST_OFFSET, block);
+    func_02116ee0((u8*)heap + EXP_HEAP_FREE_LIST_OFFSET, (ExpHeapRegion*)regionAddress);
 }
 
 u16 func_02117078(void *arg0, u16 arg1) {
