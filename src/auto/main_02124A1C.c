@@ -127,12 +127,13 @@ extern s32 (*data_0215615c)(void);
 extern void func_02125038(void);
 extern u32 func_02124ef8(u32, s32, s32);
 extern s32 func_02125014(void);
-void func_02124bb0(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
-    data_02156160[2] = (u32)&data_0215617c[a0];
-    data_02156160[3] = (u32)&data_0215617c[a1];
-    data_02156160[4] = (u32)&data_0215617c[a2];
-    data_02156160[5] = (u32)&data_0215617c[a3];
-    data_02156160[6] = (u32)&data_0215617c[a4];
+/* Set the five texture VRAM regions in allocation priority order. */
+void func_02124bb0(s32 firstRegion, s32 secondRegion, s32 thirdRegion, s32 fourthRegion, s32 fifthRegion) {
+    data_02156160[TEXTURE_VRAM_PRIORITY_FIRST] = (u32)&data_0215617c[firstRegion];
+    data_02156160[TEXTURE_VRAM_PRIORITY_SECOND] = (u32)&data_0215617c[secondRegion];
+    data_02156160[TEXTURE_VRAM_PRIORITY_THIRD] = (u32)&data_0215617c[thirdRegion];
+    data_02156160[TEXTURE_VRAM_PRIORITY_FOURTH] = (u32)&data_0215617c[fourthRegion];
+    data_02156160[TEXTURE_VRAM_PRIORITY_FIFTH] = (u32)&data_0215617c[fifthRegion];
 }
 
 /* Initialize texture VRAM region priority for the slot count and optionally install allocator callbacks. */
