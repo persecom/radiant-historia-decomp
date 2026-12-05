@@ -202,8 +202,9 @@ BOOL func_0211568c(void *arg0, void *arg1) {
     return func_02115770(arg0, 0xff, arg1, 1, NULL) == 0;
 }
 
-BOOL func_021156bc(u16 arg0, void *arg1) {
-    return func_021157d0(arg0, 0xff, arg1, 1, NULL) == 0;
+/* Load and cache a resource group with all load flags, returning whether it succeeded. */
+BOOL func_021156bc(u16 groupId, void *loadContext) {
+    return func_021157d0(groupId, 0xff, loadContext, 1, NULL) == 0;
 }
 
 /* Resolve a resource's group dependencies, then load or retrieve the resource itself. */
