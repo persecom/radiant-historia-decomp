@@ -430,20 +430,21 @@ void *func_02032254(u16 arg0) {
     return NULL;
 }
 
-s32 func_02032294(u8 *arg0) {
-    s32 a = 0;
-    s32 b = 0;
-    u8 *p = func_02030698(*(void **)(arg0 + 0x118), 8);
-    if (p != NULL) {
-        a += *(s16 *)(p + 2);
-        b += *(s16 *)(p + 4);
+/* Sum the actor's speed bonuses from effect 8 and penalties from effect 9. */
+s32 func_02032294(u8 *actor) {
+    s32 firstModifier = 0;
+    s32 secondModifier = 0;
+    u8 *effect = func_02030698(*(void **)(actor + BATTLE_AUX_ACTOR_DATA), 8);
+    if (effect != NULL) {
+        firstModifier += *(s16 *)(effect + 2);
+        secondModifier += *(s16 *)(effect + 4);
     }
-    p = func_02030698(*(void **)(arg0 + 0x118), 9);
-    if (p != NULL) {
-        a -= *(s16 *)(p + 2);
-        b -= *(s16 *)(p + 4);
+    effect = func_02030698(*(void **)(actor + BATTLE_AUX_ACTOR_DATA), 9);
+    if (effect != NULL) {
+        firstModifier -= *(s16 *)(effect + 2);
+        secondModifier -= *(s16 *)(effect + 4);
     }
-    return a + b;
+    return firstModifier + secondModifier;
 }
 
 /* Fill upcoming battle turn groups and clamp the next group index. */
