@@ -235,21 +235,22 @@ void func_02116af0(void *region, void *block) {
 }
 
 void *func_02116b1c(void *list, void *block) {
-    u8 *l = (u8 *)list;
-    u8 *b = (u8 *)block;
-    u8 *prev = *(u8 **)(b + 8);
-    u8 *next = *(u8 **)(b + 0xc);
-    if (prev != NULL) {
-        *(u8 **)(prev + 0xc) = next;
+    /* Unlink a heap block from its free or used list and return its predecessor. */
+    ExpHeapBlockList *blockList = (ExpHeapBlockList *)list;
+    ExpHeapFreeBlock *blockHeader = (ExpHeapFreeBlock *)block;
+    ExpHeapFreeBlock *previousBlock = blockHeader->prev;
+    ExpHeapFreeBlock *nextBlock = blockHeader->next;
+    if (previousBlock != NULL) {
+        previousBlock->next = nextBlock;
     } else {
-        *(u8 **)(l + 0) = next;
+        blockList->head = nextBlock;
     }
-    if (next != NULL) {
-        *(u8 **)(next + 8) = prev;
+    if (nextBlock != NULL) {
+        nextBlock->prev = previousBlock;
     } else {
-        *(u8 **)(l + 4) = prev;
+        blockList->tail = previousBlock;
     }
-    return prev;
+    return previousBlock;
 }
 
 void *func_02116b44(void *list, void *block, void *previous) {
