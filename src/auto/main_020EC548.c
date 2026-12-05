@@ -28,12 +28,13 @@ extern void func_0210dbe8(void *);
 extern void func_0210dc70(void *);
 void func_020ec548(u8 *arg0);
 
-void func_020ec548(u8 *arg0) {
-    if (arg0 == NULL) return;
-    func_020ebc24(*(u8 **)arg0);
-    linked_list_remove(data_02160ab4 + 0x50, arg0);
-    if (arg0 != NULL) {
-        func_0210c5dc(arg0);
+/* Destroy an event model's resources, unlink its entry, and free the entry. */
+void func_020ec548(u8 *modelEntry) {
+    if (modelEntry == NULL) return;
+    func_020ebc24(*(u8 **)modelEntry);
+    linked_list_remove(data_02160ab4 + EVENT_MODEL_LIST, modelEntry);
+    if (modelEntry != NULL) {
+        func_0210c5dc(modelEntry);
     }
 }
 
