@@ -263,9 +263,10 @@ s32 func_021345e8(u8 *handle, s32 sectorSize) {
     return requestBytes;
 }
 
-s32 func_02134690(u8 *arg0) {
-    if (arg0 != NULL) {
-        return *(s32 *)(arg0 + 0x68);
+/* Return the CRI handle's byte-count field, reporting a null handle through the error callback. */
+s32 func_02134690(u8 *handle) {
+    if (handle != NULL) {
+        return *(s32 *)(handle + NITRO_CI_UNK_68);
     }
     func_02133dd0(0, data_0215be4c);
     return 0;
