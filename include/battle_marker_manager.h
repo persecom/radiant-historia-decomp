@@ -9,6 +9,9 @@ enum BattleMarkerManagerConstants {
 enum BattleMarkerLayout {
     BATTLE_MARKER_BYTES = 0x2c, BATTLE_MARKER_ID = 8,
     BATTLE_MARKER_X = 0xc, BATTLE_MARKER_Y = 0x10, BATTLE_MARKER_Z = 0x14,
-    BATTLE_MARKER_VALUE = 0x20, BATTLE_MARKER_POSITION_SHIFT = 12
+    BATTLE_MARKER_VALUE = 0x20, BATTLE_MARKER_POSITION_SHIFT = 12,
+    /* Cell value markers sit 64 units above their cell's position. */
+    BATTLE_CELL_VALUE_MARKER_ID_BASE = 0xc,
+    BATTLE_CELL_VALUE_MARKER_HEIGHT_FX = 0x40000
 };
 #endif
