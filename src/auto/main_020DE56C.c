@@ -2,6 +2,7 @@
 #include "common.h"
 #include "battle_search_ui.h"
 #include "battle_command.h"
+#include "battle_turn_conditions.h"
 typedef BattleTargetOrder TargetOrder;
 extern const TargetOrder data_02144948,data_02144934,data_0214495c;
 extern s32 func_0202c658(void *);
@@ -94,12 +95,13 @@ void *func_020de56c(void *actorObject) {
     return 0;
 }
 
+/* Return the first primary actor occupying one of the nine battle-grid cells. */
 u8 *func_020de810(void) {
-    u8 i;
-    for (i = 0; i < 9; i++) {
-        u8 *res = func_0202c7d8((s8)i);
-        if (res != NULL) {
-            return res;
+    u8 cellIndex;
+    for (cellIndex = 0; cellIndex < BATTLE_GRID_CELL_COUNT; cellIndex++) {
+        u8 *actor = func_0202c7d8((s8)cellIndex);
+        if (actor != NULL) {
+            return actor;
         }
     }
     return NULL;
