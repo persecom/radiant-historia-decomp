@@ -395,10 +395,11 @@ void func_021072d0(u32 backupOffset, u32 sourceAddress, u32 byteCount) {
     func_020105e0(sourceAddress, backupOffset, byteCount, 0, 0, 1, 8, 10, CARD_TRANSFER_WRITE_VERIFY);
 }
 
-void func_02107334(u32 arg0, u32 arg1, u32 arg2) {
+/* Lock backup access and start an asynchronous read into the destination buffer. */
+void func_02107334(u32 backupOffset, u32 destinationAddress, u32 byteCount) {
     func_021071fc();
     data_0216106c = 1;
-    func_020105e0(arg0, arg1, arg2, 0, 0, 1, 6, 1, 0);
+    func_020105e0(backupOffset, destinationAddress, byteCount, 0, 0, 1, CARD_COMMAND_READ, 1, CARD_TRANSFER_READ);
 }
 
 extern char data_0215596c[];
