@@ -2,6 +2,7 @@
 #include "common.h"
 #include "cri_key_hash.h"
 #include "adx_header.h"
+#include "adx_player.h"
 extern char data_02156a84[], data_02156aa4[], data_02156ac4[], data_02156ae4[];
 extern void func_0212be08(void *,void *);
 extern s32 func_0212b5ac(void *,s32,void *,void *,void *,void *,void *,void *,void *,void *);
@@ -440,7 +441,7 @@ void func_0212a594(u8 *arg0, u32 arg1) { u8 *p = *(u8 * volatile *)(arg0 + 8); u
 void func_0212a5d4(u8 *decoder, u32 sampleCount) {
     /* Configure two PCM output regions and start the core decoder. */
     u8 *coreDecoder = *(u8 **)(decoder + ADXB_CORE_DECODER);
-    u32 firstOutput = *(u32 *)(decoder + 0x5c) + *(u32 *)(decoder + 0x68) * 2;
+    u32 firstOutput = *(u32 *)(decoder + ADX_STREAM_PCM_BUFFER) + *(u32 *)(decoder + ADX_STREAM_WRITE_POSITION) * 2;
     u32 secondOutput = firstOutput + *(u32 *)(decoder + 0x64) * 2;
     func_021297f8(coreDecoder, *(u32 *)(decoder + ADXB_INPUT_BUFFER), sampleCount * 2, firstOutput, secondOutput);
     func_02129830(coreDecoder);
