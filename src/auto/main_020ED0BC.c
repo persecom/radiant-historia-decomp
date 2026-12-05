@@ -68,23 +68,20 @@ void func_020ed0bc(void) {
 
 extern s32 func_021086d4(void *, s32);
 extern void func_02108680(void *, u32, s32);
-s32 func_020ed270(void *arg0, u16 arg1, s32 arg2) {
-    u8 *obj = *(u8 **)arg0;
-    u8 *table = *(u8 **)(obj + 0x58);
-    s32 invalid;
+/* Select a sprite animation sequence only when it exists and contains frames. */
+s32 func_020ed270(void *spriteLink, u16 sequenceIndex, s32 resetMode) {
+    u8 *controller = *(u8 **)spriteLink;
+    u8 *resources = *(u8 **)(controller + SPRITE_ANIMATION_RESOURCES);
+    s32 emptySequence;
 
-    if (**(u16 **)(table + 0xc) <= (u32)arg1) {
+    if (**(u16 **)(resources + SPRITE_ANIMATION_BANK) <= (u32)sequenceIndex) {
         return 0;
     }
-
-    invalid = (func_021086d4(obj, arg1) == 0);
-
-    if (invalid != 0) {
+    emptySequence = (func_021086d4(controller, sequenceIndex) == 0);
+    if (emptySequence != 0) {
         return 0;
     }
-
-    func_02108680(*(u8 **)arg0, arg1, arg2);
-
+    func_02108680(*(u8 **)spriteLink, sequenceIndex, resetMode);
     return 1;
 }
 
