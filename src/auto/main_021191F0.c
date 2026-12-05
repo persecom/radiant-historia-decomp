@@ -6,13 +6,7 @@ extern Cache02119728 data_0216fdc4;
 extern void *data_0216fdc8[];
 static inline s32 palette_021194cc(u8 *p) { return (*(volatile u16 *)(p+0x3c)&0xf000)>>12; }
 static inline void attr_021194cc(u8 *p,s32 palette,u32 mode) { u32 attr; u32 word; word=*(u16 *)(p+0x3c); attr=*(u32 *)(p+0x38); attr=(attr&~0xc00)|(mode<<10); word=(word&~0xf000)|(palette<<12); *(u32 *)(p+0x38)=attr; *(u16 *)(p+0x3c)=word; }
-typedef struct {
-    u16 f0;
-    u16 f2;
-    u32 f4;
-    u32 f8;
-    u32 fc;
-} Struct0216f234;
+typedef CellRendererState Struct0216f234;
 
 typedef struct {
     u8 pad[0x70];
