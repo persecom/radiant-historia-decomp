@@ -187,10 +187,11 @@ void func_02055240(u8 *actor) {
     *(s16 *)(actor + FIELD_ACTOR_MOVE_BLOCKED_TICKS) = 0;
 }
 
-s32 func_020552e4(u8 *arg0) {
-    *(s16 *)(arg0 + 0x98) += 1;
-    if (*(s16 *)(arg0 + 0x98) > 0x78) {
-        *(s16 *)(arg0 + 0x98) = 0;
+/* Advance the actor's behavior timer, resetting it after 120 ticks. */
+s32 func_020552e4(u8 *actor) {
+    *(s16 *)(actor + 0x98) += 1;
+    if (*(s16 *)(actor + 0x98) > 120) {
+        *(s16 *)(actor + 0x98) = 0;
         return 1;
     }
     return 0;
