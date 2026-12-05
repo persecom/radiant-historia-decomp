@@ -212,6 +212,7 @@ void func_02107cf4(void) {
     func_02107cb8(0x165, 0xff0, 0x1555, 0x64000, 0x800000);
 }
 
+/* Queue updates for both camera views, then initialize each view. */
 void func_02107d20(void) {
     func_0210dae0(data_0215599c);
     func_0210db40(data_02155988);
