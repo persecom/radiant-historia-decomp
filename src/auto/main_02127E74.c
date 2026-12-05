@@ -341,19 +341,20 @@ void func_021284bc(void *arg0, void *arg1) {
     func_0212a9f8();
 }
 
-void func_021284e0(u8 *arg0, s16 arg1) {
-    s32 offset;
-    if (arg0 == NULL) {
+/* Set ADXT output volume, adding the decoder offset when enabled. */
+void func_021284e0(u8 *player, s16 volume) {
+    s32 volumeOffset;
+    if (player == NULL) {
         func_0212bda8(data_02156934);
         return;
     }
-    *(s16 *)(arg0 + 0x40) = arg1;
-    if (*(s8 *)(arg0 + 0xa9) == 1) {
-        offset = func_0212d64c(*(void **)(arg0 + 4));
+    *(s16 *)(player + ADXT_REQUESTED_VOLUME) = volume;
+    if (*(s8 *)(player + ADXT_USE_DECODER_VOLUME) == 1) {
+        volumeOffset = func_0212d64c(*(void **)(player + ADXT_VOLUME_DECODER));
     } else {
-        offset = 0;
+        volumeOffset = 0;
     }
-    func_0212eb74(*(void **)(arg0 + 0xc), *(s16 *)(arg0 + 0x40) + offset);
+    func_0212eb74(*(void **)(player + ADXT_VOLUME_OUTPUT_HANDLE), *(s16 *)(player + ADXT_REQUESTED_VOLUME) + volumeOffset);
 }
 
 extern void *func_02128554(void *);
