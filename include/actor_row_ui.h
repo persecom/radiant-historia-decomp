@@ -11,8 +11,13 @@ enum BattleHudTextCleanup {
 };
 /* HUD template nodes retain the source table's unidentified words. */
 enum BattleHudTemplateLayout {
-    HUD_TEMPLATE_BYTES = 0x44, HUD_TEMPLATE_LIST = 0x84
+    HUD_TEMPLATE_BYTES = 0x44, HUD_TEMPLATE_LIST = 0x84,
+    HUD_DEFAULT_TEMPLATE_COUNT = 94, HUD_TEMPLATE_WORDS = 8
 };
+/* Preserve the complete default template table for the original stack copy. */
+typedef struct BattleHudTemplateTable {
+    unsigned int data[HUD_DEFAULT_TEMPLATE_COUNT * HUD_TEMPLATE_WORDS];
+} BattleHudTemplateTable;
 /* Row-list nodes own a sprite group and refer back to the battle turn entry. */
 enum ActorRowNodeLayout {
     ACTOR_ROW_NODE_SIZE = 0x1c, ACTOR_ROW_NODE_NEXT = 4,
