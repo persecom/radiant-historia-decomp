@@ -701,7 +701,7 @@ void *func_021330e8(void) {
     /* Return the first unused CVFS file handle, or NULL when the pool is full. */
     s32 slot;
     for (slot = 0; slot < CVFS_HANDLE_CAPACITY; slot++) {
-        if (((CvFsFileHandle *)data_021749e8)[slot].nativeHandle == 0) {
+        if (data_021749e8[slot].nativeHandle == 0) {
             break;
         }
     }
