@@ -33,7 +33,8 @@ enum BattleActionMarkOffsets {
     BATTLE_ACTION_QUEUE_NEXT = 0x1c,
     BATTLE_ACTION_MARK_FLAGS = 0x41,
     BATTLE_ACTION_ACTOR_MARK = 2,
-    BATTLE_ACTION_ACTOR_MARK_CLEAR = 0xfd
+    BATTLE_ACTION_ACTOR_MARK_CLEAR = 0xfd,
+    BATTLE_ACTION_UNK_MARK_4_CLEAR = 0xfb
 };
 
 /* Zero-initialized action entries own targets linked at offset 0x14 in each target record. */
