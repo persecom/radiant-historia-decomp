@@ -1,6 +1,7 @@
 /* 30 functions from 0x0211BDE8 to 0x0211CDC8 (main), found by ds-decomp. */
 #include "common.h"
 #include "gx_registers.h"
+#include "sbc_render.h"
 typedef struct { s32 a,b,c,d; } Mat22_0211bd;
 typedef struct { s32 x,y; } Vec2_0211bd;
 typedef struct { u32 tile:10; u32 rest:22; } Tile_0211bd;
@@ -341,13 +342,14 @@ s32 func_0211ccb0(u8 *listHead, u8 *animation) {
     return 0;
 }
 
-void func_0211cd24(u8 *arg0, u8 *arg1) {
-    if (func_0211ccb0(arg0 + 8, arg1) == 0 &&
-        func_0211ccb0(arg0 + 0x10, arg1) == 0 &&
-        func_0211ccb0(arg0 + 0x18, arg1) == 0) {
+/* Remove an animation from any category and request a rebuild of the target masks. */
+void func_0211cd24(u8 *renderObject, u8 *animation) {
+    if (func_0211ccb0(renderObject + NITRO_RENDER_MATERIAL_ANIMATIONS, animation) == 0 &&
+        func_0211ccb0(renderObject + NITRO_RENDER_JOINT_ANIMATIONS, animation) == 0 &&
+        func_0211ccb0(renderObject + NITRO_RENDER_VISIBILITY_ANIMATIONS, animation) == 0) {
         return;
     }
-    *(u32 *)arg0 |= 0x10;
+    *(u32 *)renderObject |= SBC_OBJECT_ANIMATION_MASKS_DIRTY;
 }
 
 void func_0211cd78(u8 *arg0) {
