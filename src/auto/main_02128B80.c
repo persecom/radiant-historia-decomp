@@ -436,7 +436,8 @@ void func_021295a4(void *playerHandle) {
 }
 
 void func_02129624(void) {
-    __clear(data_0217348c, 240);
+    /* Reset all four encrypted ADX decode jobs, releasing every pool slot. */
+    __clear(data_0217348c, ADX_JOB_POOL_BYTES);
 }
 
 /* Reserve an ADX decode job and initialize its predictor coefficients and sample history. */
