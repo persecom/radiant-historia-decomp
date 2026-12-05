@@ -351,12 +351,13 @@ u8 *player;
     }
 }
 
-void func_02129490(arg0)
-    u8 *arg0;
+/* Record output progress and finish the player when its output leaves the active state. */
+void func_02129490(player)
+    u8 *player;
 {
-    data_02173478[1] = func_0212eb2c(*(u32 *)(arg0 + 0xc));
-    if (func_0212eb44(*(u32 *)(arg0 + 0xc)) != 2) {
-        arg0[1] = 5;
+    data_02173478[1] = func_0212eb2c(*(u32 *)(player + AUDIO_PLAYER_OUTPUT));
+    if (func_0212eb44(*(u32 *)(player + AUDIO_PLAYER_OUTPUT)) != 2) {
+        player[AUDIO_PLAYER_STATE] = AUDIO_PLAYER_FINISHED;
     }
 }
 
