@@ -203,15 +203,16 @@ u16 func_02110b20(u8 *arg0) {
 }
 
 #pragma optimization_level 0
-u8 func_02110b38(u16 arg0) {
-u8 i;
-for(i=0;i<5;i++){
-u16 hi;
-u16 lo;
-func_0211379c(i,&hi,&lo);
-if(arg0>=hi && arg0<lo) return i;
-}
-return 5;
+/* Return the inventory category containing this item ID, or the category count if none matches. */
+u8 func_02110b38(u16 itemId) {
+    u8 category;
+    for (category = 0; category < INVENTORY_CATEGORY_COUNT; category++) {
+        u16 firstItemId;
+        u16 endItemId;
+        func_0211379c(category, &firstItemId, &endItemId);
+        if (itemId >= firstItemId && itemId < endItemId) return category;
+    }
+    return INVENTORY_CATEGORY_COUNT;
 }
 #pragma optimization_level reset
 extern void func_020c6d78(void *);
