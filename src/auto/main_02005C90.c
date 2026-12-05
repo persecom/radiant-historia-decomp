@@ -431,13 +431,14 @@ void func_020063e8(void *threadContext, s32 exitValue) {
     }
 }
 
-void func_02006440(void *arg0) {
-    u8 **pp = (u8 **)data_0215cde4[2];
-    u8 *p = *pp;
-    void (*fn)(void *) = *(void (**)(void *))(p + 0xb4);
-    if (fn != NULL) {
-        *(void (**)(void *))(p + 0xb4) = NULL;
-        fn(arg0);
+/* Run the current thread's one-shot exit destructor, then terminate the thread. */
+void func_02006440(void *exitArgument) {
+    u8 **currentThreadSlot = (u8 **)data_0215cde4[THREAD_SCHEDULER_CURRENT_THREAD_POINTER];
+    u8 *thread = *currentThreadSlot;
+    void (*destructor)(void *) = *(void (**)(void *))(thread + THREAD_EXIT_DESTRUCTOR);
+    if (destructor != NULL) {
+        *(void (**)(void *))(thread + THREAD_EXIT_DESTRUCTOR) = NULL;
+        destructor(exitArgument);
         func_02008128();
     }
     func_02006478();
