@@ -105,8 +105,9 @@ void func_020f4640(void) {
     func_020f4668(buf);
 }
 
-void func_020f4668(void *arg0) {
-    *(Trip *)(data_02155984 + 0x20) = *(Trip *)arg0;
+/* Set the active camera target and reapply its configured distance, pitch and yaw. */
+void func_020f4668(void *targetPosition) {
+    *(Trip *)(data_02155984 + CAMERA_VIEW_TARGET) = *(Trip *)targetPosition;
     func_02107d58(*(u32 *)(gCameraYaw + 4), *(u16 *)(gCameraYaw + 2), *(u16 *)gCameraYaw);
 }
 
