@@ -465,8 +465,9 @@ u32 func_02010f10(void) {
     return data_0215fa20[1];
 }
 
+/* Power off if the lid is closed; otherwise notify ARM7 of card removal, stop DMA, and terminate. */
 void func_02010f20(void) {
-    if ((*(volatile u16 *)0x02ffffa8 & 0x8000) >> 15) {
+    if ((*(volatile u16 *)LID_SHARED_KEY_STATE & LID_CLOSED_MASK) >> 15) {
         func_0200e8a8();
     }
     func_02010fa8(1, 1);
