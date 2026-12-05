@@ -334,7 +334,7 @@ void func_021347e8(void) {
 
 /* Set the stream channel pool size and optionally replace its channel IDs. */
 void func_02134844(u8 *channelIds, s32 channelCount) {
-    if (channelCount > 8) {
+    if (channelCount > RNA_POOL_CHANNEL_CAPACITY) {
         return;
     }
     *(s32 *)((u8 *)data_021756d8 + RNA_POOL_CHANNEL_COUNT) = channelCount;
