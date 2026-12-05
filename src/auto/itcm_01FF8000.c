@@ -1,6 +1,7 @@
 /* 8 functions from 0x01FF8000 to 0x01FF852C (itcm), found by ds-decomp. */
 #include "common.h"
 #include "dma_setup.h"
+#include "os_irq_stack.h"
 
 typedef struct {
     u32 x;
@@ -27,9 +28,10 @@ void func_01ff8000(void) {
 }
 
 void func_01ff81b8(void) {
+    /* Wait for reset readiness, disable interrupts, reload the program, and restart it. */
     while (func_02005a74() == 0) {
     }
-    *(volatile u16 *)0x4000208 = 0;
+    *(volatile u16 *)OS_IRQ_MASTER_ENABLE_REGISTER = 0;
     func_01ff82c8(0);
     func_01ff81e4();
 }
