@@ -77,16 +77,17 @@ advance:
 }
 
 void func_020ec6ac(void) {
-    u8 *obj = *(u8 **)(data_02160ab4 + 0x50);
-    s32 zero = 0;
-    s32 one = 1;
-    s32 arg;
-    if (obj == NULL) return;
-    while (obj != NULL) {
-        arg = one;
-        if (*(u32 *)(obj + 0x38) != 0) arg = zero;
-        func_020ebddc(*(u8 **)(obj + 0x0), arg);
-        obj = *(u8 **)(obj + 0x48);
+    /* Advance each event model's animation unless its list entry is paused. */
+    u8 *entry = *(u8 **)(data_02160ab4 + EVENT_MODEL_LIST);
+    s32 paused = 0;
+    s32 advancing = 1;
+    s32 advance;
+    if (entry == NULL) return;
+    while (entry != NULL) {
+        advance = advancing;
+        if (*(u32 *)(entry + 0x38) != 0) advance = paused;
+        func_020ebddc(*(u8 **)(entry + 0x0), advance);
+        entry = *(u8 **)(entry + EVENT_MODEL_NEXT);
     }
 }
 
