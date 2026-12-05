@@ -610,8 +610,9 @@ u16 func_02005a74(void) {
     return data_0215cddc;
 }
 
-void func_02005a84(u32 arg0, s32 arg1) {
-    if ((u16)((arg1 & 0x7f00) >> 8) == 0x10) {
+/* Record the ARM7 reset notification, terminating on an unexpected OS FIFO command. */
+void func_02005a84(u32 fifoTag, s32 message) {
+    if ((u16)((message & 0x7f00) >> 8) == 0x10) {
         data_0215cddc = 1;
         return;
     }
