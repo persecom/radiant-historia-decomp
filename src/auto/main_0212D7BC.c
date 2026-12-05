@@ -233,12 +233,13 @@ s32 func_0212dc0c(s8 *arg0) {
     return arg0[1];
 }
 
-s32 func_0212dc14(void *arg0, void *arg1) {
-    s32 ret;
+/* Set the reader's notification sector, clamped to its total sectors, between entry and exit hooks. */
+s32 func_0212dc14(void *reader, void *notificationSector) {
+    s32 clampedSector;
     func_0212e5a0();
-    ret = func_0212dc40(arg0, (s32)arg1);
+    clampedSector = func_0212dc40(reader, (s32)notificationSector);
     func_0212e5ac();
-    return ret;
+    return clampedSector;
 }
 
 s32 func_0212dc40(void *arg0, s32 arg1) {
