@@ -278,12 +278,13 @@ void func_02065a30(void) {
     }
 }
 
+/* Destroy the item-trick collection and free its owning pointer. */
 void func_02065b80(void) {
-    if (data_021600c8[0] != NULL) {
-        func_02064c18(*data_021600c8[0]);
-        if (data_021600c8[0] != NULL) {
-            func_0210c5dc(data_021600c8[0]);
-            data_021600c8[0] = NULL;
+    if (data_021600c8[BATTLE_ITEM_TRICK_COLLECTION_SLOT] != NULL) {
+        func_02064c18(*data_021600c8[BATTLE_ITEM_TRICK_COLLECTION_SLOT]);
+        if (data_021600c8[BATTLE_ITEM_TRICK_COLLECTION_SLOT] != NULL) {
+            func_0210c5dc(data_021600c8[BATTLE_ITEM_TRICK_COLLECTION_SLOT]);
+            data_021600c8[BATTLE_ITEM_TRICK_COLLECTION_SLOT] = NULL;
         }
     }
 }
