@@ -397,10 +397,10 @@ void func_0203218c(u8 *actionEntry) {
     }
 }
 
-/* Remove every managed battle entry using the requested action-removal mode. */
+/* Remove every queued battle action using the requested removal mode. */
 void func_020321cc(s32 removalMode) {
     void *entry;
-    while ((entry = *(void **)((u8 *)data_02160090 + 8)) != NULL) {
+    while ((entry = *(void **)((u8 *)data_02160090 + BATTLE_ACTION_QUEUE_LIST)) != NULL) {
         func_02031fcc((s32)entry, removalMode);
     }
 }
