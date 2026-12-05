@@ -264,15 +264,16 @@ void func_020c8dc0(void *groupAddress, s32 newX, s32 newY) {
     *(s16 *)(group + UI_CHILD_GROUP_Y) = newY;
 }
 
-void func_020c8e5c(u8 *arg0, u8 arg1) {
-    u16 i;
-    u32 count = func_020c9c34(*(void **)(arg0 + 0x30));
-    for (i = 0; i < count; i++) {
-        u8 *obj = ui_child_list_get(*(void **)(arg0 + 0x30), i);
-        s32 delta = obj[0x43] - arg0[0x38];
-        ((void (*)(u8 *, u8))(*(void **)(obj + 0x1c)))(obj, arg1 + delta);
+void func_020c8e5c(u8 *group, u8 depth) {
+    /* Shift every child's depth while preserving its offset from the group origin. */
+    u16 childIndex;
+    u32 childCount = func_020c9c34(*(void **)(group + UI_DEPTH_GROUP_CHILDREN));
+    for (childIndex = 0; childIndex < childCount; childIndex++) {
+        u8 *child = ui_child_list_get(*(void **)(group + UI_DEPTH_GROUP_CHILDREN), childIndex);
+        s32 depthOffset = child[UI_DEPTH_CHILD_DEPTH] - group[UI_DEPTH_GROUP_ORIGIN];
+        ((void (*)(u8 *, u8))(*(void **)(child + UI_DEPTH_CHILD_SET_DEPTH)))(child, depth + depthOffset);
     }
-    arg0[0x38] = arg1;
+    group[UI_DEPTH_GROUP_ORIGIN] = depth;
 }
 
 void func_020c8ec0(u8 *arg0, s32 arg1) {
