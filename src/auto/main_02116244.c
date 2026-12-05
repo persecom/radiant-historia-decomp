@@ -126,11 +126,12 @@ s32 func_02116244(u32 handleAddress, u8 playerIndex, u16 groupId, u8 priority, v
     return 1;
 }
 
-void func_0211630c(s32 arg0) {
-    s32 i;
-    for (i = 0; i < 4; i++) {
-        if (data_0216cb40[i].flag) {
-            func_02116488(&data_0216cb40[i], arg0);
+/* Stop every allocated sound stream, optionally fading out over fadeFrames. */
+void func_0211630c(s32 fadeFrames) {
+    s32 playerIndex;
+    for (playerIndex = 0; playerIndex < SOUND_STREAM_PLAYER_COUNT; playerIndex++) {
+        if (data_0216cb40[playerIndex].flag) {
+            func_02116488(&data_0216cb40[playerIndex], fadeFrames);
         }
     }
 }
