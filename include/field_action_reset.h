@@ -12,4 +12,8 @@ enum FieldActionResetLayout {
     FIELD_ACTION_SAVED_POSITION = 0x24, FIELD_ACTION_STARTED = 0x888,
     FIELD_ACTION_SOUND = 0x8d
 };
+/* World position components use signed 20.12 fixed-point values. */
+typedef struct FieldActionPosition {
+    s32 x, y, z;
+} FieldActionPosition;
 #endif
