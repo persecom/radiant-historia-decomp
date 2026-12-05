@@ -616,12 +616,13 @@ void func_0212e534(void) {
 }
 
 extern s32 func_0212e56c(s32, s32, s32);
-s32 func_0212e538(s32 arg0, s32 arg1, s32 arg2) {
-    s32 ret;
+s32 func_0212e538(s32 readerAddress, s32 minFreeBytes, s32 bufferRequestBytes) {
+    /* Set the reader's free-space threshold and buffer request size between synchronization hooks. */
+    s32 result;
     func_0212e5a0();
-    ret = func_0212e56c(arg0, arg1, arg2);
+    result = func_0212e56c(readerAddress, minFreeBytes, bufferRequestBytes);
     func_0212e5ac();
-    return ret;
+    return result;
 }
 
 s32 func_0212e56c(s32 arg0, s32 arg1, s32 arg2) {
