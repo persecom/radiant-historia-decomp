@@ -351,12 +351,13 @@ void func_020469f4(void) {
 }
 
 void func_02046b6c(void) {
+    /* Register the field actor update and shadow drawing tasks. */
     *(void **)gFieldMgr = (void *)func_0204798c;
-    *(u32 *)(gFieldMgr + 4) = 0x3ed;
+    *(u32 *)(gFieldMgr + FIELD_MANAGER_TASK_PRIORITY) = FIELD_ACTOR_UPDATE_PRIORITY;
     func_0210d9e4(gFieldMgr);
-    *(void **)(gFieldMgr + 0x14) = (void *)func_02051ef4;
-    *(u32 *)(gFieldMgr + 0x18) = 0x3eb;
-    func_0210dae0(gFieldMgr + 0x14);
+    *(void **)(gFieldMgr + FIELD_MANAGER_SECOND_TASK) = (void *)func_02051ef4;
+    *(u32 *)(gFieldMgr + FIELD_MANAGER_SHADOW_PRIORITY) = FIELD_SHADOW_DRAW_PRIORITY;
+    func_0210dae0(gFieldMgr + FIELD_MANAGER_SECOND_TASK);
 }
 
 void func_02046bcc(void) {
