@@ -2,6 +2,7 @@
 #include "common.h"
 #include "ui_sprite_node.h"
 #include "quad_renderer.h"
+#include "bounded_step.h"
 extern const Init_02084828 data_02140ca0;
 void func_0210d27c(s32);
 void func_020a994c(void *);
@@ -266,16 +267,17 @@ s32 func_02085158(u32 characterId) {
     return 0;
 }
 
-s32 func_020851bc(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) {
-    s32 sum = arg0 + arg1;
-    s32 ret;
-    if (arg4 == 0) return (s16)sum;
-    if (arg2 < sum) {
-        ret = arg2;
-        if (arg4 != 1) ret = arg3;
-        return ret;
+/* Add a step, clamping or replacing the value when it exceeds the upper bound. */
+s32 func_020851bc(s32 value, s32 step, s32 upperBound, s32 replacement, u8 mode) {
+    s32 nextValue = value + step;
+    s32 result;
+    if (mode == BOUNDED_STEP_UNCHECKED) return (s16)nextValue;
+    if (upperBound < nextValue) {
+        result = upperBound;
+        if (mode != BOUNDED_STEP_CLAMP) result = replacement;
+        return result;
     } else {
-        return (s16)sum;
+        return (s16)nextValue;
     }
 }
 
