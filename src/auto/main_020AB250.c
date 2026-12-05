@@ -1,6 +1,7 @@
 /* 10 functions from 0x020AB250 to 0x020AC0B0 (main), found by ds-decomp. */
 #include "common.h"
 #include "touch_panel.h"
+#include "shop_ui.h"
 void func_020b40a4(s32,s32 *,s32 *);
 void func_020b4058(s32);
 extern u16 data_021626a6;
@@ -222,14 +223,15 @@ func_0210d27c(2);
 return 0;
 }
 
-s32 func_020ab9c8(u8 *arg0) {
-    u16 flags = data_021626a8;
-    if ((flags & 1) || (flags & 2)) {
-        *arg0 = 0;
-        func_020ae50c(6);
-        return 2;
+s32 func_020ab9c8(u8 *selectionResult) {
+    /* Dismiss the shop message on confirm or cancel and reset its text widget. */
+    u16 pressedKeys = data_021626a8;
+    if ((pressedKeys & MENU_INPUT_CONFIRM) || (pressedKeys & MENU_INPUT_CANCEL)) {
+        *selectionResult = 0;
+        func_020ae50c(SHOP_SUBMENU_PANEL_TEXT_ROW);
+        return SHOP_INPUT_CONFIRM;
     }
-    return 0;
+    return SHOP_INPUT_IDLE;
 }
 
 s32 func_020aba08(u8 *arg0) {
