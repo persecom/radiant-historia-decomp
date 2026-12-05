@@ -316,10 +316,11 @@ void func_020bec40(u16 arg0) {
     data_02151fcc = (s32)arg0 << 12;
 }
 
-void func_020bec5c(s32 arg0) {
-    if (arg0 == 0) {
+void func_020bec5c(s32 viewIndex) {
+    /* Select the primary (0) or secondary (1) camera view. */
+    if (viewIndex == 0) {
         data_02155984 = data_0216242c;
-    } else if (arg0 == 1) {
+    } else if (viewIndex == 1) {
         data_02155984 = data_02162360;
     }
 }
