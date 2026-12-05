@@ -2442,6 +2442,8 @@ enum FieldHudNumberLayout {
 /* Deferred battle effects retain their source, target data and hit parameters. */
 enum BattleDeferredEffectLayout {
     BATTLE_DEFERRED_EFFECT_SIZE = 0x20,
+    BATTLE_DEFERRED_EFFECT_LIST_BYTES = 0x0c,
+    BATTLE_DEFERRED_EFFECT_LINK_OFFSET = 0x14,
     BATTLE_DEFERRED_EFFECT_ACTOR = 0,
     BATTLE_DEFERRED_EFFECT_SOURCE = 4,
     BATTLE_DEFERRED_EFFECT_TARGET = 8,
