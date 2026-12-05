@@ -355,12 +355,13 @@ void func_020cc988(void) {
 }
 
 void func_020ccadc(void) {
-    u8 *p = data_02160238;
-    u32 v;
-    v = p[0x708];
-    func_020ce170(v, v, 1);
-    v = p[0x709];
-    func_020ce170(v, v, 0);
+    /* Refresh the selected and previous file-slot panels with opposite orientations. */
+    u8 *menu = data_02160238;
+    u32 slotIndex;
+    slotIndex = menu[0x708];
+    func_020ce170(slotIndex, slotIndex, 1);
+    slotIndex = menu[0x709];
+    func_020ce170(slotIndex, slotIndex, 0);
 }
 
 void func_020ccb10(void) {
