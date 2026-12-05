@@ -179,10 +179,11 @@ void func_02052904(s32 actionIndex) {
 }
 
 void func_0205295c(void) {
-    u8 *p = func_02047820(0);
-    if (p != NULL) {
-        *(u32 *)(p + 0xac) |= 0x2000;
-        *(u8 *)(p + 0xa3) = 0x2d;
+    /* Start a 45-frame blink on the player actor. */
+    u8 *player = func_02047820(FIELD_PLAYER_ACTOR_ID);
+    if (player != NULL) {
+        *(u32 *)(player + FIELD_ACTOR_FLAGS) |= FIELD_ACTOR_BLINK_ACTIVE;
+        *(u8 *)(player + FIELD_ACTOR_BLINK_TIMER) = FIELD_ACTOR_DEFAULT_BLINK_FRAMES;
     }
 }
 
