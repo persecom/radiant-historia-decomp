@@ -302,15 +302,16 @@ void func_0200a75c(void) {
     }
 }
 
-s32 func_0200a85c(s32 c) {
-    u32 d = c - 9;
-    s32 ret = 0;
-    if (d > 0x1a) {
-        return ret;
+/* Identify file commands whose completion must not replace the archive's last result. */
+s32 func_0200a85c(s32 command) {
+    u32 commandIndex = command - 9;
+    s32 preservesArchiveResult = 0;
+    if (commandIndex > 0x1a) {
+        return preservesArchiveResult;
     }
-    if (0x400030f & (1 << d)) {
-        ret = 1;
+    if (0x400030f & (1 << commandIndex)) {
+        preservesArchiveResult = 1;
     }
-    return ret;
+    return preservesArchiveResult;
 }
 
