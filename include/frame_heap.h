@@ -15,4 +15,9 @@ enum FrameHeapCursorLayout {
     FRAME_HEAP_CURSOR_HEAD = 0, FRAME_HEAP_CURSOR_TAIL = 4,
     FRAME_HEAP_CURSOR_FLAGS = -4, FRAME_HEAP_CLEAR_ALLOCATIONS = 1
 };
+/* Frame heaps append two allocation cursors and the saved-state list to the common header. */
+enum FrameHeapHeaderConstants {
+    FRAME_HEAP_SIGNATURE = 0x46524d48,
+    FRAME_HEAP_HEADER_SIZE = 0x30
+};
 #endif
