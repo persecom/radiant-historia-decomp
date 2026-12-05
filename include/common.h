@@ -3870,7 +3870,9 @@ enum FieldHudInitLayout {
     FIELD_HUD_PARTY_LEVEL = 0x43, FIELD_HUD_GOLD = 0x28,
     FIELD_HUD_LOCATION_TEXT_ID = 0x72
 };
+/* HUD widget lookup compares its ID and follows the intrusive list link. */
 enum PartyHudBarLayout {
+    PARTY_HUD_WIDGET_NEXT = 0x3c, PARTY_HUD_WIDGET_ID = 0x48,
     PARTY_HUD_WIDGET_X = 8, PARTY_HUD_WIDGET_VISIBLE = 0x20,
     PARTY_HUD_BAR_SCALE = 0x20, PARTY_HUD_BAR_VISIBLE = 0x28
 };
