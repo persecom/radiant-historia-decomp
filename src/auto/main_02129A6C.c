@@ -437,12 +437,13 @@ void *func_0212a58c(u8 *arg0) {
 #pragma scheduling off
 void func_0212a594(u8 *arg0, u32 arg1) { u8 *p = *(u8 * volatile *)(arg0 + 8); u32 v = *(u32 *)(arg0 + 0x5c) + *(volatile u32 *)(arg0 + 0x68) * 2; func_021297c0(p, *(u32 *)(arg0 + 0x48), arg1, v, 0); func_02129830(p); }
 #pragma scheduling on
-void func_0212a5d4(u8 *arg0, u32 arg1) {
-    u8 *p = *(u8 **)(arg0 + 8);
-    u32 v1 = *(u32 *)(arg0 + 0x5c) + *(u32 *)(arg0 + 0x68) * 2;
-    u32 v2 = v1 + *(u32 *)(arg0 + 0x64) * 2;
-    func_021297f8(p, *(u32 *)(arg0 + 0x48), arg1 * 2, v1, v2);
-    func_02129830(p);
+void func_0212a5d4(u8 *decoder, u32 sampleCount) {
+    /* Configure two PCM output regions and start the core decoder. */
+    u8 *coreDecoder = *(u8 **)(decoder + ADXB_CORE_DECODER);
+    u32 firstOutput = *(u32 *)(decoder + 0x5c) + *(u32 *)(decoder + 0x68) * 2;
+    u32 secondOutput = firstOutput + *(u32 *)(decoder + 0x64) * 2;
+    func_021297f8(coreDecoder, *(u32 *)(decoder + ADXB_INPUT_BUFFER), sampleCount * 2, firstOutput, secondOutput);
+    func_02129830(coreDecoder);
 }
 
 #pragma scheduling off
