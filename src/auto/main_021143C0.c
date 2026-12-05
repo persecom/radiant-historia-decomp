@@ -139,19 +139,20 @@ void func_02114420(u8 *stream) {
     *(u32 *)(stream + SOUND_STREAM_FLAGS) &= ~SOUND_PCM_STREAM_PLAYING;
 }
 
-s32 func_02114494(u8 *arg0, s32 arg1, u8 *arg2) {
-    u32 bits = 0;
-    s32 i;
-    for (i = 0; i < arg1; i++) {
-        u8 c = arg2[i];
-        arg0[0x54 + i] = c;
-        bits |= 1 << c;
+/* Reserve the requested hardware channels and record their order for PCM streaming. */
+s32 func_02114494(u8 *stream, s32 channelCount, u8 *channelIds) {
+    u32 channelMask = 0;
+    s32 channelIndex;
+    for (channelIndex = 0; channelIndex < channelCount; channelIndex++) {
+        u8 channelId = channelIds[channelIndex];
+        stream[SOUND_STREAM_CHANNELS + channelIndex] = channelId;
+        channelMask |= 1 << channelId;
     }
-    if (func_0211398c(bits) == 0) {
+    if (func_0211398c(channelMask) == 0) {
         return 0;
     }
-    *(u32 *)(arg0 + 0x50) = arg1;
-    *(u32 *)(arg0 + 0x4c) = bits;
+    *(u32 *)(stream + SOUND_STREAM_CHANNEL_COUNT) = channelCount;
+    *(u32 *)(stream + SOUND_STREAM_CHANNEL_MASK) = channelMask;
     return 1;
 }
 
