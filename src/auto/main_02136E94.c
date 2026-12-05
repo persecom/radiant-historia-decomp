@@ -212,6 +212,7 @@ void *memset(void *, int, unsigned long);
 #pragma ANSI_strict off
 #pragma iso_inline on
 #pragma inline_intrinsics on
+/* Initialize the SJRBF handle pool on its first reference. */
 void func_021372c0(void) {
     if (data_02175d3c == 0) {
         __clear(data_02175d40, sizeof(data_02175d40));
