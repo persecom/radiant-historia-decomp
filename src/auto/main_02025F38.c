@@ -496,17 +496,18 @@ void *func_02026d70(u32 actor, u32 actionEntry, u32 actionContextValue) {
     return queuedAction;
 }
 
-void func_02026ddc(void *arg0) {
-    void *sub = *(void **)((u8 *)arg0 + 0xc);
-    func_0203218c(sub);
-    if (sub != NULL) {
-        func_0210c5dc(sub);
+void func_02026ddc(void *queuedAction) {
+    /* Free the action's motion work and targets, then remove the queued action. */
+    void *motionWork = *(void **)((u8 *)queuedAction + BATTLE_QUEUED_ACTION_MOTION_WORK);
+    func_0203218c(motionWork);
+    if (motionWork != NULL) {
+        func_0210c5dc(motionWork);
     }
-    linked_list_remove((u8 *)data_0216007c[1] + 0x18, arg0);
-    if (arg0 != NULL) {
-        func_0210c5dc(arg0);
+    linked_list_remove((u8 *)data_0216007c[1] + BATTLE_QUEUED_ACTION_LIST, queuedAction);
+    if (queuedAction != NULL) {
+        func_0210c5dc(queuedAction);
     }
-    *(u16 *)((u8 *)data_0216007c[1] + 0x16) -= 1;
+    *(u16 *)((u8 *)data_0216007c[1] + BATTLE_QUEUED_ACTION_COUNT) -= 1;
 }
 
 void func_02026e40(u16 arg0) {
