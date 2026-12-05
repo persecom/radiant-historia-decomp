@@ -137,15 +137,16 @@ void func_020a7fe8(void) {
 }
 
 void func_020a8010(void) {
-    u8 *p = *(u8 **)(data_0216013c + 0x90);
-    if (*(s32 *)(p + 4) == 0) {
-        func_020c49ec(p);
+    /* Advance the intro or title menu and wrap the menu animation frame counter. */
+    u8 *controller = *(u8 **)(data_0216013c + SCENE_SETUP_CONTROLLER);
+    if (*(s32 *)(controller + TITLE_CONTROLLER_STATE) == TITLE_CONTROLLER_INTRO) {
+        func_020c49ec(controller);
         return;
     }
-    func_020c3fa0(p);
-    *(s32 *)(data_0216013c + 0x22c) += 1;
-    if (*(s32 *)(data_0216013c + 0x22c) >= 0x280) {
-        *(s32 *)(data_0216013c + 0x22c) -= 0x280;
+    func_020c3fa0(controller);
+    *(s32 *)(data_0216013c + SCENE_SETUP_FRAME) += 1;
+    if (*(s32 *)(data_0216013c + SCENE_SETUP_FRAME) >= SCENE_SETUP_FRAME_CYCLE) {
+        *(s32 *)(data_0216013c + SCENE_SETUP_FRAME) -= SCENE_SETUP_FRAME_CYCLE;
     }
 }
 
