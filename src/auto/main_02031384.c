@@ -110,14 +110,15 @@ u8 *func_020314dc(void *cell, s32 markerValue) {
     return marker;
 }
 
-void func_02031534(u8 *arg0) {
-    void *node = func_02031c24((u8)(arg0[0] + 0xc));
-    if (node == NULL) {
+/* Remove and free the value marker belonging to a battle cell. */
+void func_02031534(u8 *cell) {
+    void *marker = func_02031c24((u8)(cell[0] + BATTLE_CELL_VALUE_MARKER_ID_BASE));
+    if (marker == NULL) {
         return;
     }
-    linked_list_remove((u8 *)data_0216008c + 0x2c, node);
-    if (node != NULL) {
-        func_0210c5dc(node);
+    linked_list_remove((u8 *)data_0216008c + BATTLE_MARKER_MANAGER_LIST, marker);
+    if (marker != NULL) {
+        func_0210c5dc(marker);
     }
 }
 
