@@ -107,7 +107,7 @@ void func_0203bae4(void) {
 
 /* Render an aligned message to completion using a temporary text printer. */
 void func_0203bc34(s32 textTable, s32 renderer, s32 textId, s32 x, s32 y, u8 alignment) {
-    u8 printer[0x18];
+    u8 printer[TEXT_STATE_BYTES];
     func_0203bc74(printer, textTable, renderer, textId, x, y, alignment);
 }
 
