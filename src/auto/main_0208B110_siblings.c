@@ -52,8 +52,9 @@ extern void func_0208c680(s32, s32, s32, s32, u16);
 #pragma pop
 
 void func_0208b110(void) {
-    u16 state = *(u16 *)(data_021600b0 + 0xde);
-    if (state != 5 && state != 6) {
+    /* Draw the selected-entry banner and atlas panels during the menu's visible states. */
+    u16 menuState = *(u16 *)(data_021600b0 + MENU_TRANSITION_STATE);
+    if (menuState != MENU_GRID_DRAW_STATE_5 && menuState != MENU_GRID_DRAW_STATE_6) {
         return;
     }
     func_0208c420(0, 0);
