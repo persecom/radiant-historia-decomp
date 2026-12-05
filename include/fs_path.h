@@ -162,4 +162,12 @@ enum FsRomResourceLayout {
     FS_ROM_HEADER_USED_SIZE = 0x80,
     FS_ROM_RESOURCE_LIMIT = 0x7fffffff
 };
+/* Read/write commands retain the original request as well as the range-clamped length. */
+enum FsTransferLayout {
+    FS_TRANSFER_BUFFER = 0x30,
+    FS_TRANSFER_REQUESTED_BYTES = 0x34,
+    FS_TRANSFER_ACTUAL_BYTES = 0x38,
+    FS_COMMAND_READ = 0,
+    FS_COMMAND_WRITE = 1
+};
 #endif
