@@ -199,9 +199,10 @@ void func_020a9068(u32 alpha) {
 
 extern s8 data_02150008[128];
 extern u32 data_02160144;
-s32 func_020a916c(s32 arg0) {
-    s32 v = arg0 >= 0x80 ? 0xc : data_02150008[arg0];
-    return v + data_02160144;
+/* Return the glyph advance width including the current spacing adjustment. */
+s32 func_020a916c(s32 glyphIndex) {
+    s32 glyphWidth = glyphIndex >= FONT_VARIABLE_WIDTH_GLYPH_COUNT ? FONT_GLYPH_SIZE : data_02150008[glyphIndex];
+    return glyphWidth + data_02160144;
 }
 
 /* Decode the next text code, expanding name substitutions and resuming the parent string. */
