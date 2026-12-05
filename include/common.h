@@ -593,6 +593,11 @@ enum FieldMessageLayout {
     FIELD_MESSAGE_DRAW_Y = 0x48, FIELD_MESSAGE_DRAW_DEPTH = 0x4c,
     FIELD_MESSAGE_STYLE = 0x11
 };
+/* Cached actor-target pairs use intrusive links beginning at offset 0x10. */
+enum BattleCachedTargetLayout {
+    BATTLE_CACHED_TARGET_OWNER = 0, BATTLE_CACHED_TARGET_ACTOR = 4,
+    BATTLE_CACHED_TARGET_NEXT = 0x14
+};
 /* Battle queue storage and offsets of embedded intrusive-list links. */
 enum BattleQueueInitLayout {
     BATTLE_QUEUE_STATE_SIZE = 0x84,
