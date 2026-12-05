@@ -358,12 +358,13 @@ advance:
     return NULL;
 }
 
-void *func_0210ed58(u32 arg0, u8 arg1) {
-    u8 *node = NULL;
-    while ((node = (node != NULL) ? *(u8 **)(node + *(u16 *)((u8 *)data_02162a54 + 0x2a) + 4)
-                                  : *(u8 **)((u8 *)data_02162a54 + 0x20)) != NULL) {
-        if (*(u32 *)(node + 8) == arg0 && *(u8 *)(node + 0xc) == arg1) {
-            return node;
+/* Find a tracked VRAM allocation by its allocator key and texture/palette kind. */
+void *func_0210ed58(u32 allocationKey, u8 kind) {
+    u8 *allocation = NULL;
+    while ((allocation = (allocation != NULL) ? *(u8 **)(allocation + *(u16 *)((u8 *)data_02162a54 + NAMED_VRAM_LIST_LINK_OFFSET) + 4)
+                                  : *(u8 **)((u8 *)data_02162a54 + NAMED_VRAM_LIST_HEAD)) != NULL) {
+        if (*(u32 *)(allocation + NAMED_VRAM_ALLOCATION_KEY) == allocationKey && *(u8 *)(allocation + NAMED_VRAM_KIND) == kind) {
+            return allocation;
         }
     }
     return NULL;
