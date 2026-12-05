@@ -69,16 +69,17 @@ void func_020db56c(void) {
 
 extern void func_0206e7a0(u8, void *, void *, u16);
 extern void func_0210d27c(s32);
+/* Report whether every living actor in the B8 list is idle or in preserved state 0x13. */
 s32 func_020db630(void) {
-    u8 *node = *(u8 **)(data_02160a6c + 0xb8);
-    while (node != NULL) {
-        if (*(s32 *)(*(u8 **)(node + 0x118) + 4) >= 1) {
-            u8 val = node[0x104];
-            if (val != 0 && val != 0x13) {
+    u8 *actor = *(u8 **)(data_02160a6c + BATTLE_SCENE_ACTORS_B8);
+    while (actor != NULL) {
+        if (*(s32 *)(*(u8 **)(actor + BATTLE_ACTOR_UNIT) + BATTLE_UNIT_HP) >= 1) {
+            u8 animationState = actor[0x104];
+            if (animationState != BATTLE_IDLE_ANIMATION && animationState != BATTLE_IDLE_PRESERVED_STATE_13) {
                 return 0;
             }
         }
-        node = *(u8 **)(node + 0x174);
+        actor = *(u8 **)(actor + BATTLE_ACTOR_NEXT_B8);
     }
     return 1;
 }
