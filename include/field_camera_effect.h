@@ -29,4 +29,9 @@ enum FieldCameraLinearMotionOffset {
     FIELD_CAMERA_LINEAR_RESULT_Z = 0x28
 };
 enum { FIELD_CAMERA_PATH_POINT_COUNT = 4, FIELD_CAMERA_FX_SHIFT = 12 };
+/* Byte layout used by the path setup routine's soft-float bit stores. */
+enum FieldCameraPathOffset {
+    FIELD_CAMERA_PATH_DURATION = 0, FIELD_CAMERA_PATH_FRACTION = 4,
+    FIELD_CAMERA_PATH_POINTS = 8, FIELD_CAMERA_PATH_POINTS_BYTES = 0x30
+};
 #endif
