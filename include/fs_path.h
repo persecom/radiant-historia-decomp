@@ -103,6 +103,12 @@ typedef struct FsDirectoryPosition {
     unsigned short fileId;
     unsigned int nameOffset;
 } FsDirectoryPosition;
+/* Seeking a directory marks the handle as a directory rather than a regular file. */
+enum FsDirectoryHandleFlags {
+    FS_HANDLE_DIRECTORY = 0x20, FS_HANDLE_REGULAR_FILE = 0x10,
+    FS_SEEK_DIRECTORY_ID = 0x34, FS_SEEK_DIRECTORY_FILE_ID = 0x36,
+    FS_SEEK_DIRECTORY_NAME_OFFSET = 0x38
+};
 enum FsDirectorySeekLayout {
     FS_FILE_ARCHIVE = 8, FS_FILE_DIRECTORY_POSITION = 0x20,
     FS_FILE_DIRECTORY_ARGUMENT = 0x30, FS_FILE_DIRECTORY_FILE_ID = 0x26,
