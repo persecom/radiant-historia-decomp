@@ -517,10 +517,11 @@ void func_0210959c(u32 tableIndex) {
     }
 }
 
-s32 func_021095d0(u32 arg0) {
-    s32 i;
-    for (i = 0; i < 3; i++) {
-        if (arg0 == data_02162504[i]) {
+/* Test whether the CSV reader belongs to the three-entry reader cache. */
+s32 func_021095d0(u32 reader) {
+    s32 cacheIndex;
+    for (cacheIndex = 0; cacheIndex < 3; cacheIndex++) {
+        if (reader == data_02162504[cacheIndex]) {
             return 1;
         }
     }
