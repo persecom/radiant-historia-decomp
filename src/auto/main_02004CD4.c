@@ -1,6 +1,7 @@
 /* 55 functions from 0x02004CD4 to 0x02005C90 (main), found by ds-decomp. */
 #include "common.h"
 #include "gx_registers.h"
+#include "os_irq_stack.h"
 
 
 extern u32 func_02008128(void);
@@ -596,10 +597,11 @@ u32 func_02005a14(u32 arg0) {
 }
 
 extern u8 SDK_IRQ_STACKSIZE[];
+/* Install the overflow and underflow guard words around the IRQ stack. */
 void func_02005a40(void) {
-    u32 dtcm = (u32)data_027e0000;
-    *(volatile u32 *)(dtcm + 0x3f7c) = 0xfddb597d;
-    *(volatile u32 *)(dtcm + 0x3f80 - (u32)SDK_IRQ_STACKSIZE) = 0x7bf9dd5b;
+    u32 dtcmBase = (u32)data_027e0000;
+    *(volatile u32 *)(dtcmBase + OS_IRQ_STACK_HIGH_GUARD_OFFSET) = OS_IRQ_STACK_HIGH_GUARD;
+    *(volatile u32 *)(dtcmBase + OS_IRQ_STACK_TOP_OFFSET - (u32)SDK_IRQ_STACKSIZE) = OS_IRQ_STACK_LOW_GUARD;
 }
 
 extern u16 data_0215cddc;
