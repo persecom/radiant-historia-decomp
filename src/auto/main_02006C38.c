@@ -170,10 +170,11 @@ void func_02006e90(void) {
     func_020071b4(6, func_020070fc(6));
 }
 
+/* Initialize the extended arena bounds and the main-memory protection region. */
 void func_02006fac(void) {
     func_02006940();
-    func_020071a0(2, func_0200701c(2));
-    func_020071b4(2, func_020070fc(2));
+    func_020071a0(OS_ARENA_MAINEX, func_0200701c(OS_ARENA_MAINEX));
+    func_020071b4(OS_ARENA_MAINEX, func_020070fc(OS_ARENA_MAINEX));
     func_020075d4(1, 0x2000000, 0x2a);
 }
 
