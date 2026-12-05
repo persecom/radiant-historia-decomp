@@ -365,7 +365,7 @@ void *func_02030698(u8 *unit, u16 buffId) {
             if (*(u16 *)buff == buffId) {
                 return buff;
             }
-            buff = *(u8 **)(buff + 0xc);
+            buff = *(u8 **)(buff + BATTLE_BUFF_NEXT);
         } while (buff != NULL);
     }
     return NULL;
