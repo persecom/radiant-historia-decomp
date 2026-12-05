@@ -15,6 +15,7 @@ enum GxRegisterAddress {
     GX_REG_DISPCNT = 0x04000000,
     GX_REG_DISPSTAT = 0x04000004,
     GX_REG_BG_CONTROL = 0x04000008,
+    GX_REG_BG3_SCROLL = 0x0400001c, /* Packed BG3 horizontal/vertical scroll. */
     GX_REG_BG2PA = 0x04000020,
     GX_REG_BG2PD = 0x04000026,
     GX_REG_BG3PA = 0x04000030,
