@@ -368,14 +368,15 @@ void *func_02030698(u8 *arg0, u16 arg1) {
     return NULL;
 }
 
-void func_020306c4(u8 *arg0, u16 arg1) {
-    void *node = func_02030698(arg0, arg1);
-    if (node == NULL) {
+/* Remove and free a unit's buff record with the requested ID, if present. */
+void func_020306c4(u8 *unit, u16 buffId) {
+    void *buff = func_02030698(unit, buffId);
+    if (buff == NULL) {
         return;
     }
-    linked_list_remove(arg0 + 0xc0, node);
-    if (node != NULL) {
-        func_0210c5dc(node);
+    linked_list_remove(unit + BATTLE_UNIT_BUFF_LIST, buff);
+    if (buff != NULL) {
+        func_0210c5dc(buff);
     }
 }
 
