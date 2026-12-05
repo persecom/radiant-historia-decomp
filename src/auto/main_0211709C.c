@@ -28,12 +28,13 @@ extern void func_0200813c(s32);
 
 extern void func_02116a5c(void *, u32, void *, void *, u16);
 
-void *func_0211709c(void *heap, void *end, u16 opt) {
-    u32 *h = (u32 *)heap;
-    func_02116a5c(heap, 0x46524D48, (u8 *)heap + 0x30, end, opt);
-    h[9] = h[6];
-    h[10] = h[7];
-    h[11] = 0;
+/* Register a frame heap and initialize its allocation cursors and saved-state list. */
+void *func_0211709c(void *heap, void *end, u16 options) {
+    u32 *headerWords = (u32 *)heap;
+    func_02116a5c(heap, FRAME_HEAP_SIGNATURE, (u8 *)heap + FRAME_HEAP_HEADER_SIZE, end, options);
+    headerWords[9] = headerWords[6];
+    headerWords[10] = headerWords[7];
+    headerWords[11] = 0;
     return heap;
 }
 
