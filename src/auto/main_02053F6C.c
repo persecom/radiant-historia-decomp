@@ -5,13 +5,14 @@
 extern s32 func_02054e14(void *);
 extern s32 func_020552e4(void *);
 
-void func_02053f6c(void *arg0) {
-    u8 *p = *(u8 **)((u8 *)arg0 + 0xd0);
+/* Switch to AI mode 5 and clear its phase and action latch when movement completes. */
+void func_02053f6c(void *actor) {
+    u8 *ai = *(u8 **)((u8 *)actor + FIELD_ACTOR_AI);
 
-    if (func_02054e14(arg0) == 1) {
-        *(u16 *)(p + 4) = 0;
-        *(u16 *)(p + 6) = 0;
-        *(u8 *)(p + 1) = 5;
+    if (func_02054e14(actor) == 1) {
+        *(u16 *)(ai + FIELD_AI_PHASE) = 0;
+        *(u16 *)(ai + FIELD_AI_ACTION_LATCH) = 0;
+        *(u8 *)(ai + FIELD_AI_MODE) = 5;
     }
 }
 
