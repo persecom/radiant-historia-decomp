@@ -12,4 +12,11 @@ typedef struct ActorOwnedResources {
 } ActorOwnedResources;
 
 enum { ACTOR_MANAGER_RESOURCE_LIST = 0xf4 };
+/* Registry nodes contain an actor pointer followed by previous and next links. */
+typedef struct ActorRegistryNode {
+    void *actor;
+    struct ActorRegistryNode *previous;
+    struct ActorRegistryNode *next;
+} ActorRegistryNode;
+enum { ACTOR_REGISTRY_NODE_BYTES = 0xc };
 #endif
