@@ -349,13 +349,14 @@ void func_02033010(void) {
 void func_0203305c(void) {
 }
 
+/* Free every queued battle action and its target entries. */
 void func_02033060(void) {
-    void *node;
-    while ((node = *(void **)(data_02160090 + 8)) != NULL) {
-        func_0203218c(node);
-        linked_list_remove(data_02160090 + 8, node);
-        if (node != NULL) {
-            func_0210c5dc(node);
+    void *actionEntry;
+    while ((actionEntry = *(void **)(data_02160090 + BATTLE_ACTION_QUEUE_LIST)) != NULL) {
+        func_0203218c(actionEntry);
+        linked_list_remove(data_02160090 + BATTLE_ACTION_QUEUE_LIST, actionEntry);
+        if (actionEntry != NULL) {
+            func_0210c5dc(actionEntry);
         }
     }
 }
