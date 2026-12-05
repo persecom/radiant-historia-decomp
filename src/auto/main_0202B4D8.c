@@ -293,10 +293,11 @@ s8 *func_0202bd60(s32 cellIndex, s32 footprintShape) {
     return footprint;
 }
 
-void func_0202bdbc(void *arg0) {
-    linked_list_remove(data_02160244 + 0x50, arg0);
-    if (arg0 != NULL) {
-        func_0210c5dc(arg0);
+/* Unlink a battle footprint from the registry and free its storage. */
+void func_0202bdbc(void *footprint) {
+    linked_list_remove(data_02160244 + BATTLE_FOOTPRINT_LIST, footprint);
+    if (footprint != NULL) {
+        func_0210c5dc(footprint);
     }
 }
 
