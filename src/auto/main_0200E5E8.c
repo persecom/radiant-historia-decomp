@@ -238,11 +238,12 @@ void func_0200e8a8(void) {
     }
 }
 
-s32 func_0200e8e4(u32 arg0) {
+/* Send the LCD power utility value synchronously while LCD power is enabled. */
+s32 func_0200e8e4(u32 lcdPowerValue) {
     if (func_0200ef5c() == 0) {
         return 0;
     }
-    return func_0200e6bc(0x10, (u16)arg0, NULL);
+    return func_0200e6bc(0x10, (u16)lcdPowerValue, NULL);
 }
 
 /* Read the top and bottom LCD backlight switches from the power-control register. */
