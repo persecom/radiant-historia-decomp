@@ -577,14 +577,15 @@ u32 func_020059b4(u32 interruptMask) {
     return previousMask;
 }
 
-u32 func_020059e4(u32 arg0) {
-    u16 ime = *(volatile u16 *)0x04000208;
-    *(volatile u16 *)0x04000208 = 0;
-    u32 old = *(volatile u32 *)(0x04000208 + 8);
-    *(volatile u32 *)(0x04000208 + 8) = old & ~arg0;
-    (void)*(volatile u16 *)0x04000208;
-    *(volatile u16 *)0x04000208 = ime;
-    return old;
+/* Disable the requested interrupt sources atomically and return the previous mask. */
+u32 func_020059e4(u32 interruptMask) {
+    u16 savedMasterEnable = *(volatile u16 *)OS_IRQ_MASTER_ENABLE_REGISTER;
+    *(volatile u16 *)OS_IRQ_MASTER_ENABLE_REGISTER = 0;
+    u32 previousMask = *(volatile u32 *)(OS_IRQ_MASTER_ENABLE_REGISTER + OS_IRQ_ENABLE_OFFSET);
+    *(volatile u32 *)(OS_IRQ_MASTER_ENABLE_REGISTER + OS_IRQ_ENABLE_OFFSET) = previousMask & ~interruptMask;
+    (void)*(volatile u16 *)OS_IRQ_MASTER_ENABLE_REGISTER;
+    *(volatile u16 *)OS_IRQ_MASTER_ENABLE_REGISTER = savedMasterEnable;
+    return previousMask;
 }
 
 u32 func_02005a14(u32 arg0) {
