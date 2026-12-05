@@ -390,15 +390,16 @@ void func_0205b2ac(void){
  }
 }
 
+/* Delay one update, then test camera tracking and reset the battle flow timer. */
 void func_0205b4e0(void) {
-    u8 *p = *data_02160244;
-    if (*(u8 *)(p + 0x3c) == 0) {
-        *(u8 *)(p + 0x3c) += 1;
+    u8 *battleFlow = *data_02160244;
+    if (*(u8 *)(battleFlow + 0x3c) == 0) {
+        *(u8 *)(battleFlow + 0x3c) += 1;
         return;
     }
-    if (*(u8 *)(p + 0x3c) == 1) {
+    if (*(u8 *)(battleFlow + 0x3c) == 1) {
         func_020d90bc(1);
-        *(u32 *)(p + 0x4) = 0;
+        *(u32 *)(battleFlow + BATTLE_FLOW_TIMER) = 0;
     }
 }
 
