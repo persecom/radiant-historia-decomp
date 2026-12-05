@@ -239,13 +239,14 @@ u8 *func_02093624(s32 quadId) {
     return NULL;
 }
 
-void *func_02093658(u16 arg0) {
-    u8 *node = (u8 *)func_02092c38();
-    while (node != NULL) {
-        if (*(u16 *)node == arg0) {
-            return node;
+void *func_02093658(u16 groupId) {
+    /* Find a sprite group by ID in the global group registry. */
+    u8 *group = (u8 *)func_02092c38();
+    while (group != NULL) {
+        if (*(u16 *)group == groupId) {
+            return group;
         }
-        node = *(u8 **)(node + 0x1c);
+        group = *(u8 **)(group + 0x1c);
     }
     return NULL;
 }
