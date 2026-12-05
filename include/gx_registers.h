@@ -81,6 +81,7 @@ enum GxGeometryResetConstants {
 enum GxFrameConstants {
     GX_FRAME_POSITION_MATRIX = 1, GX_FRAME_TEXTURE_MATRIX = 3,
     GX_MATRIX_LOAD_4X4_WORD_OFFSET = 6, GX_TEXTURE_MATRIX_TEXEL_SHIFT = 4,
+    GX_MATRIX_FIXED_ONE = 0x1000,
     GX_FRAME_WHITE = 0x7fff, GX_FRAME_WHITE_MATERIAL = 0x7fff7fff
 };
 /* Named VRAM allocations are keyed by name checksum, ordinal and kind. */
