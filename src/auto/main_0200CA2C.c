@@ -436,18 +436,19 @@ s32 func_0200d224(void *archive, u16 directoryId, void *path, void *stat) {
     return result;
 }
 
-s32 func_0200d350(void *arg0, u32 *arg1) {
-    void *p = func_0200f998(arg0);
-    arg1[8] = 0;
-    arg1[9] = 0;
-    arg1[10] = 0;
-    arg1[11] = 0;
-    *(u64 *)(arg1 + 0) = *(u32 *)((u8 *)p + 0x80);
-    *(u64 *)(arg1 + 2) = 0;
-    arg1[4] = 0x7fffffff;
-    arg1[5] = 0;
-    arg1[6] = 0x7fffffff;
-    arg1[7] = 0;
+/* Report ROM size, no free space, and the archive's fixed resource limits. */
+s32 func_0200d350(void *archive, u32 *resources) {
+    void *romHeader = func_0200f998(archive);
+    resources[FS_ROM_RESOURCE_UNK20_WORD] = 0;
+    resources[FS_ROM_RESOURCE_UNK24_WORD] = 0;
+    resources[FS_ROM_RESOURCE_UNK28_WORD] = 0;
+    resources[FS_ROM_RESOURCE_UNK2C_WORD] = 0;
+    *(u64 *)(resources + FS_ROM_RESOURCE_SIZE_WORD) = *(u32 *)((u8 *)romHeader + FS_ROM_HEADER_USED_SIZE);
+    *(u64 *)(resources + FS_ROM_RESOURCE_FREE_WORD) = 0;
+    resources[FS_ROM_RESOURCE_LIMIT_10_WORD] = FS_ROM_RESOURCE_LIMIT;
+    resources[5] = 0;
+    resources[FS_ROM_RESOURCE_LIMIT_18_WORD] = FS_ROM_RESOURCE_LIMIT;
+    resources[7] = 0;
     return 0;
 }
 
