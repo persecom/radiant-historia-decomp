@@ -182,4 +182,10 @@ enum GxFogConstants {
     GX_FOG_SLOPE_SHIFT = 8, GX_FOG_MODE_SHIFT = 6,
     GX_FOG_ENABLE = 0x80, GX_FOG_DISABLE_MASK = 0xcf7f
 };
+/* Geometry result matrices are readable after the geometry engine becomes idle. */
+enum GxMatrixResultRegisters {
+    GX_GEOMETRY_STATUS_REGISTER = 0x04000600,
+    GX_CLIP_MATRIX_RESULT = 0x04000640,
+    GX_VECTOR_MATRIX_RESULT = 0x04000680
+};
 #endif
