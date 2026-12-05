@@ -379,12 +379,13 @@ void func_02138520(void) {
     __clear(data_021767bc, SVM_CALLBACK_TABLE_BYTES);
 }
 #pragma optimization_level 4
+/* Publish the SVM version and reset shared state on the first initialization reference. */
 void func_021385d4(void) {
     *(volatile u32 *)&data_0215c658 = (u32)data_02145b48;
-    if (*(volatile u32 *)data_02176644 == 0) {
+    if (((volatile u32 *)data_02176644)[SVM_INITIALIZATION_REFERENCES] == 0) {
         func_02138520();
     }
-    *(volatile u32 *)data_02176644 = *(volatile u32 *)data_02176644 + 1;
+    ((volatile u32 *)data_02176644)[SVM_INITIALIZATION_REFERENCES] = ((volatile u32 *)data_02176644)[SVM_INITIALIZATION_REFERENCES] + 1;
 }
 
 u32 func_02138618(void) {
