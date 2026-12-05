@@ -398,13 +398,14 @@ void func_02043de4(void)
     }
 }
 
-void *func_02044180(u16 arg0) {
-    u8 *node = *(u8 **)(gFieldMgr + 0xb8);
-    while (node != NULL) {
-        if (*(u16 *)(node + 0x10) == arg0) {
-            return node;
+/* Find a rectangular field hazard trigger by its identifier. */
+void *func_02044180(u16 triggerId) {
+    u8 *trigger = *(u8 **)(gFieldMgr + FIELD_MANAGER_TRIGGERS);
+    while (trigger != NULL) {
+        if (*(u16 *)(trigger + FIELD_TRIGGER_ID) == triggerId) {
+            return trigger;
         }
-        node = *(u8 **)(node + 0x30);
+        trigger = *(u8 **)(trigger + FIELD_TRIGGER_NEXT);
     }
     return NULL;
 }
