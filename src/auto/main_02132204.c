@@ -137,14 +137,15 @@ void func_0213240c(void) {
     data_021749ac[2]--;
 }
 
-void *func_02132424(void *arg0, u32 arg1) {
-    func_02013878(arg0, 0, arg1);
-    *(u32 *)((u8 *)arg0 + 8) = 0x40;
-    *(u32 *)((u8 *)arg0 + 4) = 0x40;
-    *(u32 *)((u8 *)arg0 + 0x10) = data_021749ac[3];
-    *(u32 *)((u8 *)arg0 + 0xc) = data_021749ac[4];
-    *(u8 *)arg0 = 1;
-    return arg0;
+/* Clear synthesis work memory, reset both channel cursors and attach the aligned tables. */
+void *func_02132424(void *workspace, u32 workBytes) {
+    func_02013878(workspace, 0, workBytes);
+    *(u32 *)((u8 *)workspace + AUDIO_SYNTHESIS_CURSOR + 4) = AUDIO_SYNTHESIS_BLOCK_SAMPLES;
+    *(u32 *)((u8 *)workspace + AUDIO_SYNTHESIS_CURSOR) = AUDIO_SYNTHESIS_BLOCK_SAMPLES;
+    *(u32 *)((u8 *)workspace + AUDIO_SYNTHESIS_WINDOW_TABLE) = data_021749ac[AUDIO_TABLE_WINDOW_ALIGNED];
+    *(u32 *)((u8 *)workspace + AUDIO_SYNTHESIS_TRANSFORM_TABLE) = data_021749ac[AUDIO_TABLE_TRANSFORM_ALIGNED];
+    *(u8 *)workspace = 1;
+    return workspace;
 }
 
 void func_0213246c(void *arg0) {
