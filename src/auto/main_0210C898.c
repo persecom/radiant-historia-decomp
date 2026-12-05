@@ -93,6 +93,7 @@ extern s32 func_02109444(void *);
 extern void *func_0210ca88(void *, s32);
 
 void func_0210c898(void) {
+    /* Clear the button input state and all twelve per-button repeat counters. */
     *(u16 *)(data_021626a0 + 0xc) = 0;
     *(u16 *)(data_021626a0 + 0xe) = 0;
     *(u16 *)(data_021626a0 + 0x10) = 0;
