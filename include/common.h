@@ -3,6 +3,12 @@
 #ifndef COMMON_H
 #define COMMON_H
 
+/* Halfword stream scanning uses 0x80 as its marker and INT_MAX for no match. */
+enum HalfwordStreamScanConstants {
+    HALFWORD_STREAM_MARKER = 0x80,
+    HALFWORD_STREAM_NOT_FOUND = 0x7fffffff
+};
+
 /* Save header validation reads four words and requires the 'cm' signature. */
 enum { SAVE_HEADER_MAGIC = 0x6d63, SAVE_HEADER_BYTES = 0x10 };
 
