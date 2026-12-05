@@ -121,12 +121,13 @@ s32 func_02135e18(void *voicePtr, s32 sampleRate) {
     return sampleRate;
 }
 
-void func_02135f0c(void *arg0, u16 *arg1, u16 *arg2) {
-    u16 ime = *(volatile u16 *)0x04000208;
-    *(volatile u16 *)0x04000208 = 0;
-    *arg1 = *(u16 *)((u8 *)arg0 + 0x1e);
-    *arg2 = *(u16 *)((u8 *)arg0 + 0x1c);
-    (void)*(volatile u16 *)0x04000208;
-    *(volatile u16 *)0x04000208 = ime;
+/* Snapshot the voice ring buffer's free and queued byte counts with interrupts masked. */
+void func_02135f0c(void *voice, u16 *freeBytesOut, u16 *queuedBytesOut) {
+    u16 savedInterruptMasterEnable = *(volatile u16 *)PCM_REG_IME;
+    *(volatile u16 *)PCM_REG_IME = 0;
+    *freeBytesOut = *(u16 *)((u8 *)voice + RNA_VOICE_FREE_BYTES);
+    *queuedBytesOut = *(u16 *)((u8 *)voice + RNA_VOICE_QUEUED_BYTES);
+    (void)*(volatile u16 *)PCM_REG_IME;
+    *(volatile u16 *)PCM_REG_IME = savedInterruptMasterEnable;
 }
 
