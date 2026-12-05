@@ -59,13 +59,14 @@ extern void func_020f4860(void *);
 
 #pragma pop
 
-void func_02093224(s32 arg0) {
-    u16 i;
-    for (i = 0; i < 0xc; i++) {
-        u16 id = (u16)(i + 10);
-        u8 *ptr = (u8 *)func_02093658(id);
-        if (ptr != NULL && *(s32 *)(ptr + 8) == arg0) {
-            func_02093444(id);
+void func_02093224(s32 filterValue) {
+    /* Destroy sprite groups 10 through 21 whose filter field matches the requested value. */
+    u16 groupIndex;
+    for (groupIndex = 0; groupIndex < 0xc; groupIndex++) {
+        u16 groupId = (u16)(groupIndex + 10);
+        u8 *group = (u8 *)func_02093658(groupId);
+        if (group != NULL && *(s32 *)(group + 8) == filterValue) {
+            func_02093444(groupId);
         }
     }
 }
