@@ -38,12 +38,13 @@ extern void func_020ae530(void);
 extern void func_0203be4c(void *);
 extern void func_021098ac(void *);
 
-void func_020adfb4(void **arg0) {
-    s32 i;
-    for (i = 0; i < 0x3b; i++) {
-        if (arg0[i] != NULL) {
-            func_0203be4c(arg0[i]);
-            arg0[i] = NULL;
+/* Free and clear all 59 resource slots in the shop's resource array. */
+void func_020adfb4(void **resources) {
+    s32 resourceIndex;
+    for (resourceIndex = 0; resourceIndex < 0x3b; resourceIndex++) {
+        if (resources[resourceIndex] != NULL) {
+            func_0203be4c(resources[resourceIndex]);
+            resources[resourceIndex] = NULL;
         }
     }
 }
