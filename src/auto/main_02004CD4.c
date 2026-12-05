@@ -537,11 +537,12 @@ u32 func_02005870(u32 irqMask) {
 
 #pragma push
 #pragma scheduling off
-void func_020058fc(s32 index, u32 arg1, u32 arg2) {
-    s32 offset = index * 12;
-    *(volatile u32 *)(data_0215cd7c + offset) = arg1;
-    *(volatile u32 *)(data_0215cd84 + offset) = arg2;
-    *(volatile u32 *)(data_0215cd80 + offset) = func_020059b4(1 << (index + 8)) & (1 << (index + 8));
+/* Register a DMA completion callback, enable its IRQ, and save its previous enable bit. */
+void func_020058fc(s32 dmaChannel, u32 callback, u32 callbackArg) {
+    s32 recordOffset = dmaChannel * IRQ_CALLBACK_RECORD_BYTES;
+    *(volatile u32 *)(data_0215cd7c + recordOffset) = callback;
+    *(volatile u32 *)(data_0215cd84 + recordOffset) = callbackArg;
+    *(volatile u32 *)(data_0215cd80 + recordOffset) = func_020059b4(1 << (dmaChannel + IRQ_DMA_FIRST_INDEX)) & (1 << (dmaChannel + IRQ_DMA_FIRST_INDEX));
 }
 #pragma pop
 void func_02005944(s32 arg0, u32 arg1, u32 arg2) {
