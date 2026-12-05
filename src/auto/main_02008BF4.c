@@ -529,9 +529,10 @@ void func_020095a8(u32 channelMask, u32 captureMask, u32 alarmMask, u32 flags) {
     func_020097f0(SOUND_COMMAND_STOP_TIMER, channelMask, captureMask, alarmMask, flags);
 }
 
-void func_0200960c(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
-    u32 ret = func_02009fcc(arg0, arg3, arg4);
-    func_020097f0(0x12, arg0, arg1, arg2, ret);
+/* Register the alarm callback and queue its initial delay, period, and generation. */
+void func_0200960c(u32 alarmIndex, u32 initialTick, u32 period, u32 callback, u32 callbackArgument) {
+    u32 generation = func_02009fcc(alarmIndex, callback, callbackArgument);
+    func_020097f0(SOUND_COMMAND_SETUP_ALARM, alarmIndex, initialTick, period, generation);
 }
 
 void func_0200964c(u32 arg0, u32 arg1) {
