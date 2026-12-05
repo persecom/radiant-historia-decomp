@@ -100,6 +100,7 @@ void func_020b453c(void) {
     *(volatile u32 *)0x04000000 = (*(volatile u32 *)0x04000000 & ~0x1f00) | 0x1f00;
 }
 
+/* Initialize shop graphics, install display callbacks, and start the shop tasks. */
 void func_020b4564(void) {
     func_020a2c20();
     func_0210f6d4();
