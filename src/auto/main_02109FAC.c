@@ -201,17 +201,18 @@ s32 func_0210a30c(u32 *arg0,u32 arg1,s32 arg2) {
  return 1;
 }
 
-s32 func_0210a348(u8 *arg0, s32 arg1) {
-    s32 result = 0;
-    *(u32 *)arg0 = result;
-    arg0[0xc] = result;
-    if (func_0210a0f4(arg1, arg0 + 8, arg0 + 4) == 1) {
+/* Initialize an archive file range from its path and report a nonzero archive offset. */
+s32 func_0210a348(u8 *fileRange, s32 pathAddress) {
+    s32 hasOffset = 0;
+    *(u32 *)fileRange = hasOffset;
+    fileRange[ARCHIVE_RANGE_STATUS] = hasOffset;
+    if (func_0210a0f4(pathAddress, fileRange + ARCHIVE_RANGE_OFFSET, fileRange + ARCHIVE_RANGE_SIZE) == 1) {
         return 0;
     }
-    if (*(u32 *)(arg0 + 8) != 0) {
-        result = 1;
+    if (*(u32 *)(fileRange + ARCHIVE_RANGE_OFFSET) != 0) {
+        hasOffset = 1;
     }
-    return result;
+    return hasOffset;
 }
 
 s32 func_0210a38c(u8 *arg0) {
