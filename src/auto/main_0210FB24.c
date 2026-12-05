@@ -148,12 +148,13 @@ extern u8 data_02162b88[];
 extern u8 data_02162c0c[];
 extern u8 data_02162c10[];
 extern s32 func_0210feb8(u32, u32, u32, u32, u32);
-void func_0210fd94(u32 *arg0) {
-    if (arg0[3] != 0) {
-        func_021254a8(arg0[0], arg0[1], arg0[2], arg0[3]);
-        arg0[1] = 0;
-        arg0[2] = 0;
-        arg0[3] = 0;
+/* Queue the pending graphics transfer span and clear the batch's addresses and size. */
+void func_0210fd94(u32 *batch) {
+    if (batch[TRANSFER_BATCH_BYTES] != 0) {
+        func_021254a8(batch[TRANSFER_BATCH_OPERATION], batch[TRANSFER_BATCH_DESTINATION], batch[TRANSFER_BATCH_SOURCE], batch[TRANSFER_BATCH_BYTES]);
+        batch[TRANSFER_BATCH_DESTINATION] = 0;
+        batch[TRANSFER_BATCH_SOURCE] = 0;
+        batch[TRANSFER_BATCH_BYTES] = 0;
     }
 }
 
