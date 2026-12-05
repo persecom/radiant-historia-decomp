@@ -1,5 +1,6 @@
 /* 40 functions from 0x02127E74 to 0x02128B80 (main), found by ds-decomp. */
 #include "common.h"
+#include "adx_header.h"
 extern u8 data_02156804[40];
 
 typedef struct {
@@ -209,24 +210,25 @@ void func_0212824c(void *arg0) {
     func_0212a9f8();
 }
 
-void func_02128268(void *arg0) {
-    Unk_02128030 *a = (Unk_02128030 *)arg0;
-    void *p;
-    if (arg0 == NULL) {
+void func_02128268(void *handle) {
+    Unk_02128030 *playback = (Unk_02128030 *)handle;
+    void *inputStream;
+    /* Stop buffered input, reset seamless playback resources, then stop decoding and output. */
+    if (handle == NULL) {
         func_0212bda8(data_0215682c);
         return;
     }
-    if (a->f8 != NULL) {
-        func_0212db28(a->f8);
+    if (playback->f8 != NULL) {
+        func_0212db28(playback->f8);
     }
-    if (a->f2 == 4) {
-        func_0212e5fc(*(void **)((u8 *)a + 0x94));
-        if (a->f14 != 0) {
-            p = (void *)a->f14;
-            ((void (**)(void *))*(void **)p)[5](p);
+    if (playback->f2 == ADXT_SOURCE_SEAMLESS) {
+        func_0212e5fc(*(void **)((u8 *)playback + ADXT_FILENAME_READER));
+        if (playback->f14 != 0) {
+            inputStream = (void *)playback->f14;
+            ((void (**)(void *))*(void **)inputStream)[ADXT_STREAM_RESET_SLOT](inputStream);
         }
     }
-    func_021281cc(arg0);
+    func_021281cc(handle);
 }
 
 extern void *func_021282f0(void *);
