@@ -1774,6 +1774,7 @@ enum BattleRandomTargetLayout {
 
 /* PCM resampling expands input bytes by eight divided by this rate numerator. */
 enum PcmResampleLayout {
+    PCM_RING_WRITE_POSITION = 0x1a,
     PCM_RESAMPLE_RATE = 0x28, PCM_RESAMPLE_RATE_DENOMINATOR = 8,
     PCM_RESAMPLE_CHUNK_BYTES = 0xc00,
     PCM_STATE_FLAGS = 0, PCM_STATE_MEASURE_LEVEL = 4,
