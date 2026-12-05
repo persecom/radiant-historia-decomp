@@ -469,16 +469,17 @@ void func_020064d4(u8 *arg0) {
     func_0200813c(cookie);
 }
 
-void func_02006510(void *arg0) {
-    u32 cookie = func_02008128();
-    u8 *p = *(u8 **)data_0215cde4[2];
-    if (arg0 != NULL) {
-        *(void **)(p + 0x78) = arg0;
-        func_02005ee4(arg0, p);
+void func_02006510(void *waitQueue) {
+    /* Suspend the current thread, optionally inserting it into a priority-ordered wait queue. */
+    u32 interruptState = func_02008128();
+    u8 *currentThread = *(u8 **)data_0215cde4[2];
+    if (waitQueue != NULL) {
+        *(void **)(currentThread + THREAD_WAIT_QUEUE) = waitQueue;
+        func_02005ee4(waitQueue, currentThread);
     }
-    *(u32 *)(p + 0x64) = 0;
+    *(u32 *)(currentThread + THREAD_CONTEXT_STATE_OFFSET) = 0;
     func_020060b8();
-    func_0200813c(cookie);
+    func_0200813c(interruptState);
 }
 
 /* Wake every thread on the wait queue, clear its queue links, and reschedule. */
