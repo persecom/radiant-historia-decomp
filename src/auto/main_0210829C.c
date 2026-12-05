@@ -224,14 +224,15 @@ s32 func_021085c8(u8 *arg0) {
     return 1;
 }
 
-s32 func_02108620(u8 *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
-    *(u32 *)(arg0 + 0x78) = arg4;
-    *(void **)(arg0 + 0x58) = func_0210835c();
-    if (func_021083d8(*(void **)(arg0 + 0x58), arg1, arg2, arg3, arg4) == 0) {
+s32 func_02108620(u8 *sprite, u32 cellBaseName, u32 imageBaseName, u32 paletteBaseName, u32 vramType) {
+    /* Load owned sprite resources and initialize the first animation. */
+    *(u32 *)(sprite + SPRITE_DRAW_RENDERER_INDEX) = vramType;
+    *(void **)(sprite + SPRITE_DRAW_RESOURCE) = func_0210835c();
+    if (func_021083d8(*(void **)(sprite + SPRITE_DRAW_RESOURCE), cellBaseName, imageBaseName, paletteBaseName, vramType) == 0) {
         return 0;
     }
-    arg0[0x74] = 1;
-    return func_021085c8(arg0);
+    sprite[SPRITE_DRAW_OWNS_RESOURCE] = 1;
+    return func_021085c8(sprite);
 }
 
 void func_02108680(void *arg0, s32 arg1, s32 arg2) {
