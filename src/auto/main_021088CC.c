@@ -374,11 +374,12 @@ s32 func_0210920c(u32 arg0) {
     return arg0 >= 2 ? -1 : data_021624f8->track_ids[arg0];
 }
 
-s32 func_0210922c(u32 arg0) {
-    if (arg0 >= 2) {
+/* Test whether a music player's volume is below full, treating invalid slots as true. */
+s32 func_0210922c(u32 playerIndex) {
+    if (playerIndex >= 2) {
         return 1;
     }
-    return *(f32 *)&data_021624f8->volume_bits[arg0] < 1.0f;
+    return *(f32 *)&data_021624f8->volume_bits[playerIndex] < 1.0f;
 }
 
 /* Release an allocated music player and mark its channel as released. */
