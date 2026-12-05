@@ -9,6 +9,7 @@ enum FxProjectionConstants { FX_PROJECTION_ONE = 0x1000 };
 #define FX_DIV_CONTROL (*(volatile u16 *)0x04000280)
 #define FX_DIV_NUMERATOR_32 (*(volatile s32 *)0x04000290)
 #define FX_DIV_QUOTIENT_32 (*(volatile s32 *)0x040002a0)
+#define FX_DIV_REMAINDER_32 (*(volatile s32 *)0x040002a8)
 enum { FX_DIV_MODE_32_32 = 0, FX_DIV_BUSY = 0x8000 };
 #define FX_DIV_NUMERATOR_ADDRESS 0x04000290
 #define FX_DIV_DENOMINATOR_ADDRESS 0x04000298
