@@ -328,13 +328,14 @@ char *func_02016e88(char *destination, const char *source, u32 byteCount) {
     return destination;
 }
 
-char *func_02016ed8(char *dst, const char *src) {
-    const u8 *p = (const u8 *)src;
-    u8 *q = (u8 *)dst;
-    while (*q++) {}
-    q--;
-    while ((*q++ = *p++) != 0) {}
-    return dst;
+/* Append the source string, including its terminator, and return the destination. */
+char *func_02016ed8(char *destination, const char *source) {
+    const u8 *sourceCursor = (const u8 *)source;
+    u8 *destinationCursor = (u8 *)destination;
+    while (*destinationCursor++) {}
+    destinationCursor--;
+    while ((*destinationCursor++ = *sourceCursor++) != 0) {}
+    return destination;
 }
 
 /* Append at most byteCount source bytes and terminate the destination string. */
