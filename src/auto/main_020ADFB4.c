@@ -441,17 +441,18 @@ s32 func_020aeab0(u8 *menuState,u8 *detailPanel,s32 displayMode) {
     return 0;
 }
 
-void func_020aed5c(s32 arg0) {
-    u8 *ptr = func_020adda8();
-    if (arg0 == 0) {
-        u8 *sub = *(u8 **)(ptr + 0x57c);
-        if (sub != NULL) {
-            *(u32 *)(sub + 0x40) = 0;
+/* Hide the selected item's name row or equipment-description row if it exists. */
+void func_020aed5c(s32 rowIndex) {
+    u8 *detailPanel = func_020adda8();
+    if (rowIndex == 0) {
+        u8 *textWidget = *(u8 **)(detailPanel + SHOP_SELECTED_NAME_WIDGET);
+        if (textWidget != NULL) {
+            *(u32 *)(textWidget + SHOP_TEXT_WIDGET_VISIBLE) = 0;
         }
-    } else if (arg0 == 1) {
-        u8 *sub = *(u8 **)(ptr + 0x5cc);
-        if (sub != NULL) {
-            *(u32 *)(sub + 0x40) = 0;
+    } else if (rowIndex == 1) {
+        u8 *textWidget = *(u8 **)(detailPanel + SHOP_EQUIPMENT_DESCRIPTION_WIDGET);
+        if (textWidget != NULL) {
+            *(u32 *)(textWidget + SHOP_TEXT_WIDGET_VISIBLE) = 0;
         }
     }
 }
