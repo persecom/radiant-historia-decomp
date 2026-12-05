@@ -1,5 +1,6 @@
 /* 8 functions from 0x020EE098 to 0x020EEEA4 (main), found by ds-decomp. */
 #include "common.h"
+#include "map_block_texture.h"
 
 extern u8 *data_02160aec;
 extern u32 data_02155c3c;
@@ -269,11 +270,12 @@ s32 func_020ee098(void)
   }
   return zero;
 }
-u8 *func_020ee52c(s32 arg0) {
-    u8 *node = NULL;
-    for (; (node = (node != NULL) ? *(u8 **)(node + *(u16 *)(data_02160aec + 0xa) + 4) : *(u8 **)data_02160aec) != NULL;) {
-        if (*(u16 *)(node + 0x24) == arg0) {
-            return node;
+/* Find the loaded map block texture with the requested resource ID. */
+u8 *func_020ee52c(s32 textureId) {
+    u8 *texture = NULL;
+    for (; (texture = (texture != NULL) ? *(u8 **)(texture + *(u16 *)(data_02160aec + INTRUSIVE_LIST_LINK_OFFSET) + INTRUSIVE_LINK_NEXT) : *(u8 **)data_02160aec) != NULL;) {
+        if (*(u16 *)(texture + MAP_BLOCK_TEXTURE_ID) == textureId) {
+            return texture;
         }
     }
     return NULL;
