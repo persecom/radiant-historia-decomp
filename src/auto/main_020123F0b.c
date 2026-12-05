@@ -80,26 +80,23 @@ s32 func_020125b8(s32 c) {
 }
 
 #pragma scheduling off
-void func_020125e0(u32 *bits, u32 start, u32 end)
+void func_020125e0(u32 *bits, u32 firstBit, u32 endBit)
 {
-  if (start >= end)
-  {
-    return;
-  }
-  do
-  {
-    u32 word = start >> 5;
-    u32 mask = (~0U) << (start & 0x1f);
-    u32 endMask = (1U << (end & 0x1f)) - 1;
-    u32 next = (word + 1) << 5;
-    if (end < next)
-    {
-      mask &= endMask;
+    /* Set the half-open bit range [firstBit, endBit), preserving surrounding bits. */
+    if (firstBit >= endBit) {
+        return;
     }
-    bits[word] |= mask;
-    start = next;
-  }
-  while (start < end);
+    do {
+        u32 wordIndex = firstBit >> 5;
+        u32 rangeMask = (~0U) << (firstBit & 0x1f);
+        u32 endMask = (1U << (endBit & 0x1f)) - 1;
+        u32 nextWordBit = (wordIndex + 1) << 5;
+        if (endBit < nextWordBit) {
+            rangeMask &= endMask;
+        }
+        bits[wordIndex] |= rangeMask;
+        firstBit = nextWordBit;
+    } while (firstBit < endBit);
 }
 #pragma scheduling on
 extern void func_02008e24(u32, void *, u32);
