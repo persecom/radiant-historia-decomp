@@ -34,7 +34,8 @@ enum CvFsHandleCommandLayout {
 enum CvFsDeviceInterfaceLayout {
     CVFS_DEVICE_SET_ERROR_CALLBACK_WORD = 1,
     CVFS_DEVICE_TELL_OFFSET = 0x1c,
-    CVFS_DEVICE_SEEK_OFFSET = 0x18
+    CVFS_DEVICE_SEEK_OFFSET = 0x18,
+    CVFS_DEVICE_REQUEST_READ_OFFSET = 0x20
 };
 /* Fixed-width names map to 32-bit values in the middleware lookup table. */
 enum CriNameLookupLayout {
