@@ -28,6 +28,12 @@ enum FieldActorAiOffset {
     FIELD_AI_PURSUIT_OVERSHOOT = 128,
     FIELD_AI_RETREAT_EXTENSION = 80
 };
+/* Mode 8 waits for the actor counter to exceed 120 before resuming AI. */
+enum FieldActorAiWaitConstants {
+    FIELD_AI_WAIT_TICKS = 120,
+    FIELD_AI_MODE_DEFAULT = 1, FIELD_AI_MODE_SPECIAL = 3,
+    FIELD_AI_SPECIAL_ACTION_LATCH = 2
+};
 /* Construction fields; model ID selects resources, instance ID identifies the actor. */
 enum FieldActorCreateLayout {
     FIELD_ACTOR_SIZE = 0x1c8,
