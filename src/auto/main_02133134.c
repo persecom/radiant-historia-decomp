@@ -636,9 +636,10 @@ s32 func_02133bf0(void *arg0) {
     return 0;
 }
 
-s32 func_02133c1c(u8 *arg0) {
-    if (arg0 != NULL) {
-        return *(s32 *)(arg0 + 4);
+/* Return the file's logical block size, reporting an error for a null handle. */
+s32 func_02133c1c(u8 *file) {
+    if (file != NULL) {
+        return *(s32 *)(file + MF_CI_BLOCK_SIZE);
     }
     func_021336c0(0, data_0215bb6c);
     return 0;
