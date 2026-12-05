@@ -224,10 +224,11 @@ void func_020466f4(void) {
     }
 }
 
-void func_02046760(u8 *arg0) {
+/* Unregister a pending field script runner and clear its registered flag. */
+void func_02046760(u8 *scriptRunner) {
     if (data_021600b8 != NULL) {
-        linked_list_remove(data_021600b8 + 0x20, arg0);
-        *(u8 *)(arg0 + 0x1f4) = 0;
+        linked_list_remove(data_021600b8 + FIELD_OVERLAY_OTHER_LIST, scriptRunner);
+        *(u8 *)(scriptRunner + SCRIPT_RUNNER_REGISTERED) = 0;
     }
 }
 
