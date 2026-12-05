@@ -1,6 +1,7 @@
 /* 27 functions from 0x02120518 to 0x02121494 (main), found by ds-decomp. */
 #include "common.h"
 #include "sbc_render.h"
+#include "gx_registers.h"
 extern u32 (*data_02156150)(u32, u32, u32);
 extern u32 (*data_02156158)(u32, u32, u32);
 u32 func_0211cd8c(void *);
@@ -168,9 +169,10 @@ got_node:
 }
 
 void func_02120800(void) {
+    /* Initialize geometry hardware and Nitro3D state, then interrupt when the FIFO is empty. */
     func_02002c2c();
     func_0211d664();
-    *(volatile u32 *)0x4000600 = (*(volatile u32 *)0x4000600 & ~0xc0000000) | 0x80000000;
+    *(volatile u32 *)GX_GEOMETRY_STATUS_REGISTER = (*(volatile u32 *)GX_GEOMETRY_STATUS_REGISTER & ~GX_FIFO_IRQ_MODE_MASK) | GX_FIFO_IRQ_WHEN_EMPTY;
 }
 
 /* Allocate and upload texture and palette VRAM, then bind model resources to their textures. */
