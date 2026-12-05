@@ -298,11 +298,12 @@ s32 func_0200cf84(void *arg0, u8 *arg1) {
     return res;
 }
 
-s32 func_0200cfb4(void *arg0) {
-    u32 buf[0x12];
-    func_0200b888(buf);
-    buf[2] = (u32)arg0;
-    return func_0200cb40(buf, 9, 0);
+/* Activate an archive using a temporary file handle without waiting for completion. */
+s32 func_0200cfb4(void *archive) {
+    u32 file[FS_TEMPORARY_FILE_WORDS];
+    func_0200b888(file);
+    file[FS_FILE_ARCHIVE_WORD] = (u32)archive;
+    return func_0200cb40(file, FS_COMMAND_ACTIVATE, FS_COMMAND_ASYNCHRONOUS);
 }
 
 s32 func_0200cfe8(void *arg0) {
