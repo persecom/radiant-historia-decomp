@@ -283,19 +283,20 @@ void func_02006014(void *thread) {
     }
 }
 
-void func_02006070(u8 *arg0) {
-    u8 *prev = NULL;
-    u8 *cur = (u8 *)data_0215cde4[9];
+void func_02006070(u8 *thread) {
+    /* Unlink a thread from the scheduler's list of all threads. */
+    u8 *previousThread = NULL;
+    u8 *currentThread = (u8 *)data_0215cde4[THREAD_SCHEDULER_ALL_LIST_HEAD];
 
-    while (cur != NULL && cur != arg0) {
-        prev = cur;
-        cur = *(u8 **)(cur + 0x68);
+    while (currentThread != NULL && currentThread != thread) {
+        previousThread = currentThread;
+        currentThread = *(u8 **)(currentThread + OS_THREAD_NEXT);
     }
 
-    if (prev == NULL) {
-        data_0215cde4[9] = (u32)*(u8 **)(arg0 + 0x68);
+    if (previousThread == NULL) {
+        data_0215cde4[THREAD_SCHEDULER_ALL_LIST_HEAD] = (u32)*(u8 **)(thread + OS_THREAD_NEXT);
     } else {
-        *(u8 **)(prev + 0x68) = *(u8 **)(arg0 + 0x68);
+        *(u8 **)(previousThread + OS_THREAD_NEXT) = *(u8 **)(thread + OS_THREAD_NEXT);
     }
 }
 
