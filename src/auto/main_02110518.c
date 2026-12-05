@@ -355,15 +355,16 @@ s32 func_021110a8(u8 *arg0) {
     return 0;
 }
 
-s32 func_021110d0(u8 *arg0)
+s32 func_021110d0(u8 *screen)
 {
-    u8 *obj;
-    s32 result;
-    void *rp = &result;
-    obj = (u8 *)ui_child_list_get(*(u8 **)(arg0 + 0x30), 0);
-    *(s32 *)rp = (*(s32 (**)(u8 *))(obj + 0x18))(obj);
-    func_020c738c(arg0, func_020c73b8(obj), 2);
-    return *(s32 *)rp;
+    /* Update the first child and propagate its state bit to the owning screen. */
+    u8 *child;
+    s32 updateResult;
+    void *resultStorage = &updateResult;
+    child = (u8 *)ui_child_list_get(*(u8 **)(screen + UI_SCREEN_CHILDREN), 0);
+    *(s32 *)resultStorage = (*(s32 (**)(u8 *))(child + 0x18))(child);
+    func_020c738c(screen, func_020c73b8(child), 2);
+    return *(s32 *)resultStorage;
 }
 
 extern const u16 data_02144c10[];
