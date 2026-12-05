@@ -308,16 +308,17 @@ s32 func_020b4b40(char *scriptPath, void *taskParameter, u8 scheduleMode) {
     return (s32)task;
 }
 
-void func_020b4c00(u8 *arg0) {
-    linked_list_remove(data_021601e8, arg0);
-    if (*(u8 *)(arg0 + 0x68) == 0) {
-        func_0210da14(arg0);
-    } else if (*(u8 *)(arg0 + 0x68) == 1) {
-        func_0210dac8(arg0);
+void func_020b4c00(u8 *task) {
+    /* Unregister an event script task and release its interpreter and task storage. */
+    linked_list_remove(data_021601e8, task);
+    if (*(u8 *)(task + 0x68) == 0) {
+        func_0210da14(task);
+    } else if (*(u8 *)(task + 0x68) == 1) {
+        func_0210dac8(task);
     }
-    func_0210c970(*(void **)(arg0 + 0x14));
-    if (arg0 != NULL) {
-        func_0210c5dc(arg0);
+    func_0210c970(*(void **)(task + 0x14));
+    if (task != NULL) {
+        func_0210c5dc(task);
     }
 }
 
