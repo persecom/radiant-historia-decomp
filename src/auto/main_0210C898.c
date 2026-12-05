@@ -271,16 +271,17 @@ s32 func_0210ccbc(const char *arg0) {
     return func_020123f0(arg0, *(const char **)((u8 *)data_021626e8.f4 + 8)) == 0;
 }
 
-const char *func_0210cce4(const char *arg0) {
-    void *r0 = data_021626e8.f4;
-    const char *r4 = *(const char **)((u8 *)r0 + 8);
-    if (!func_021093f0(r0)) {
-        return arg0;
+/* Consume a string field, using the default when no next field exists or this one is empty. */
+const char *func_0210cce4(const char *defaultValue) {
+    void *reader = data_021626e8.f4;
+    const char *field = *(const char **)((u8 *)reader + SECTION_TEXT_CURSOR);
+    if (!func_021093f0(reader)) {
+        return defaultValue;
     }
-    if (*r4 == '\0') {
-        r4 = arg0;
+    if (*field == '\0') {
+        field = defaultValue;
     }
-    return r4;
+    return field;
 }
 
 const char *func_0210cd20(u8 *arg0, const char *arg1) {
