@@ -216,4 +216,9 @@ enum GxClearPlaneConstants {
     GX_CLEAR_POLYGON_ID_SHIFT = 24,
     GX_CLEAR_FOG_ENABLE = 0x8000
 };
+/* MASTER_BRIGHT selects increasing or decreasing intensity with a signed factor. */
+enum GxMasterBrightnessMode {
+    GX_MASTER_BRIGHTNESS_INCREASE = 0x4000,
+    GX_MASTER_BRIGHTNESS_DECREASE = 0x8000
+};
 #endif
