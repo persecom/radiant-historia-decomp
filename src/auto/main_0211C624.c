@@ -231,12 +231,13 @@ void func_0211ca28(u8 *animationObject, u8 *animationResource, u32 model, s32 te
     }
 }
 
-void func_0211cac0(u8 *arg0, u32 arg1) {
-    func_02008e24(0, arg0, 0x54);
-    *(u32 *)(arg0 + 0xc) = data_02155ef4;
-    *(u32 *)(arg0 + 0x14) = data_02155ef0;
-    *(u32 *)(arg0 + 0x1c) = data_02155eec;
-    *(u32 *)(arg0 + 0x4) = arg1;
+/* Clear a render object and install its model and default animation blend callbacks. */
+void func_0211cac0(u8 *renderObject, u32 model) {
+    func_02008e24(0, renderObject, NITRO_RENDER_OBJECT_SIZE);
+    *(u32 *)(renderObject + NITRO_RENDER_MATERIAL_BLEND) = data_02155ef4;
+    *(u32 *)(renderObject + NITRO_RENDER_JOINT_BLEND) = data_02155ef0;
+    *(u32 *)(renderObject + NITRO_RENDER_VISIBILITY_BLEND) = data_02155eec;
+    *(u32 *)(renderObject + NITRO_RENDER_MODEL) = model;
 }
 
 void func_0211cb14(u8 **list, u8 *chain) {
