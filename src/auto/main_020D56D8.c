@@ -274,14 +274,15 @@ void func_020d61b8(s32 showHelp, s32 messageId) {
     func_020e24bc(panel, zero, 0x4a, messageId, centered);
 }
 
+/* Clear the two UI flags, refresh the help panel, and release its text resource. */
 void func_020d622c(void) {
     s32 zero = 0;
-    void *p = *(void **)(data_02160a74 + 0x94);
+    void *helpPanel = *(void **)(data_02160a74 + BATTLE_TEXT_SEARCH_HELP_PANEL);
     func_020b52f4(zero);
     func_020b532c(zero);
-    func_020a5ce4(p);
-    func_020a9544(*(void **)p);
-    *(u32 *)p = zero;
+    func_020a5ce4(helpPanel);
+    func_020a9544(*(void **)helpPanel);
+    *(u32 *)helpPanel = zero;
 }
 
 extern u8 *data_02160244;
