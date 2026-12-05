@@ -226,13 +226,14 @@ u32 func_0200bc94(u8 *arg0) {
     return *(u32 *)(arg0 + 8);
 }
 
-void func_0200bcb0(u32 *arg0) {
-    u32 a = arg0[1];
-    u32 b = arg0[2];
-    u32 sum = b + arg0[3];
-    func_02006e00(a, sum);
-    func_02006d8c(a, sum);
-    func_02008f74((void *)(a + b), 0, sum - b);
+/* Invalidate the overlay's instruction/data caches and clear its trailing BSS before loading. */
+void func_0200bcb0(u32 *overlayInfo) {
+    u32 ramAddress = overlayInfo[FS_OVERLAY_RAM_ADDRESS / 4];
+    u32 imageBytes = overlayInfo[FS_OVERLAY_RAM_SIZE / 4];
+    u32 totalBytes = imageBytes + overlayInfo[FS_OVERLAY_BSS_SIZE / 4];
+    func_02006e00(ramAddress, totalBytes);
+    func_02006d8c(ramAddress, totalBytes);
+    func_02008f74((void *)(ramAddress + imageBytes), 0, totalBytes - imageBytes);
 }
 
 void func_0200bcec(FSFileID *arg0, u8 *arg1) {
