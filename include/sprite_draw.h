@@ -69,5 +69,15 @@ typedef struct SpriteResources {
     void *characterImage;
     void *palette;
 } SpriteResources;
+/* Base cell renderer initialization and hook slots. */
+enum CellRendererInitLayout {
+    CELL_RENDERER_BASE_BYTES = 0x48,
+    CELL_RENDERER_INITIAL_MODE = 0x10,
+    CELL_RENDERER_SUPPORTED_MODES = 0x14,
+    CELL_RENDERER_BEFORE_CELL_HOOK = 0x18,
+    CELL_RENDERER_AFTER_CELL_HOOK = 0x1c,
+    CELL_RENDERER_BEFORE_OAM_HOOK = 0x20,
+    CELL_RENDERER_AFTER_OAM_HOOK = 0x24
+};
 #endif
 
