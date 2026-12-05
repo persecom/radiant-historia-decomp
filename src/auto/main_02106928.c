@@ -321,8 +321,9 @@ void func_0210701c(u16 textureId) {
 }
 
 void func_021070c4(void) {
-    data_02161068 = func_0210c594(0x10, data_02155c3c);
-    func_021167ac(data_02161068 + 4, 0x14);
+    /* Allocate the overlay rectangle registry and initialize its empty intrusive list. */
+    data_02161068 = func_0210c594(OVERLAY_RECTANGLE_REGISTRY_BYTES, data_02155c3c);
+    func_021167ac(data_02161068 + OVERLAY_RECTANGLE_LIST, OVERLAY_RECTANGLE_LINK_OFFSET);
     data_02161068[0] = 0;
 }
 
