@@ -262,9 +262,10 @@ u32 func_020031bc(void) {
 }
 
 u32 func_020031dc(void) {
-    s32 offset = (*(volatile u16 *)0x0400000a & 0x1f00) >> 8;
-    u32 base = ((*(volatile u32 *)0x04000000 & 0x38000000) >> 27) << 16;
-    return 0x06000000 + base + (offset << 11);
+    /* Return the main-engine BG1 tile-map address selected by BG1CNT and DISPCNT. */
+    s32 screenBlock = (*(volatile u16 *)GX_REG_BG1CNT & GX_BG_SCREEN_BLOCK_MASK) >> GX_BG_SCREEN_BLOCK_SHIFT;
+    u32 screenBase = ((*(volatile u32 *)GX_REG_DISPCNT & GX_BG_SCREEN_BASE_MASK) >> GX_BG_SCREEN_BASE_SHIFT) << GX_BG_CHAR_BASE_BYTE_SHIFT;
+    return GX_BG_MAIN_VRAM_BASE + screenBase + (screenBlock << GX_BG_TEXT_BLOCK_BYTE_SHIFT);
 }
 
 u32 func_02003210(void) {
