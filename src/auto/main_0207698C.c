@@ -313,10 +313,11 @@ void func_02077180(s32 useLowerImages, s32 pageFrame) {
     func_021098ac(quad);
 }
 
+/* Draw the full-screen black background behind the credits. */
 void func_020772b8(void) {
-    Unk14 buf = data_02140c40;
-    *(volatile u32 *)0x040004a4 = 0x1f00c0;
-    func_021099f8(&buf);
+    Unk14 backgroundQuad = data_02140c40;
+    *(volatile u32 *)QUAD_GX_POLYGON_ATTR = CREDITS_BACKGROUND_POLYGON_ATTR;
+    func_021099f8(&backgroundQuad);
 }
 
 /* Load credit rows from CSV, counting them first and converting large numeric values to 78 percent. */
