@@ -310,11 +310,12 @@ void func_02118eec(u32 *arg0, u32 arg1) {
     func_02118efc(arg0);
 }
 
-void func_02118efc(void *arg0) {
-    u8 *p = (u8 *)arg0;
-    func_02008df0(0, p + 4, 0x18);
-    *(s32 *)(p + 4) = 0x1000;
-    *(s32 *)(p + 8) = 0x1000;
+/* Reset the cell transform to unit scale with zero rotation and translation. */
+void func_02118efc(void *transform) {
+    u8 *transformBytes = (u8 *)transform;
+    func_02008df0(0, transformBytes + 4, 0x18);
+    *(s32 *)(transformBytes + 4) = 0x1000;
+    *(s32 *)(transformBytes + 8) = 0x1000;
 }
 
 extern u8 *func_02117bd4(void *);
