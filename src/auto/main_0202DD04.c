@@ -286,10 +286,11 @@ void func_0202e4cc(void) {
 
 extern void func_0202bcd4();
 extern void func_0202eac4(u32, u16);
-void func_0202e518(u8 *arg0, s32 arg1) {
-    u8 *p = *(u8 **)(*(u8 **)(arg0 + 0x128) + 0x54);
-    if (arg0 != NULL && **(u8 **)(arg0 + 0x118) == 0) {
-        func_0202bcd4(p + 0x18, arg1);
+/* Set an enemy actor's footprint center to the selected grid cell's position. */
+void func_0202e518(u8 *actor, s32 cellIndex) {
+    u8 *footprint = *(u8 **)(*(u8 **)(actor + BATTLE_FOOTPRINT_ACTOR_STATE) + BATTLE_FOOTPRINT_STATE);
+    if (actor != NULL && **(u8 **)(actor + BATTLE_ACTOR_UNIT) == 0) {
+        func_0202bcd4(footprint + BATTLE_FOOTPRINT_CENTER_X, cellIndex);
     }
 }
 
