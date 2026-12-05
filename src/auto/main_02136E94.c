@@ -154,7 +154,7 @@ s32 func_02137154(u8 *buffer, s32 mode, s32 requestedBytes, s32 *availableBytes)
     /* Query available stream bytes while holding the stream lock. */
     s32 allBytesAvailable;
     func_021369a8();
-    allBytesAvailable = StreamChunk_CheckAvailableUnlocked(buffer, mode, requestedBytes, availableBytes);
+    allBytesAvailable = func_02137190(buffer, mode, requestedBytes, availableBytes);
     func_021369b4();
     return allBytesAvailable;
 }
