@@ -180,12 +180,13 @@ void func_02004244(void *source, u32 paletteOffset, u32 byteCount) {
     }
 }
 
+/* Finish palette DMA uploads and restore the sub-engine BG extended palette banks. */
 void func_020042ac(void) {
-    if (data_02145ba4 != -1) {
+    if (data_02145ba4 != VRAM_UPLOAD_DMA_DISABLED) {
         func_0200893c();
     }
-    func_02005298(data_0215cd24[0]);
-    data_0215cd24[0] = 0;
+    func_02005298(data_0215cd24[SUB_BG_EXT_UPLOAD_SAVED_BANKS]);
+    data_0215cd24[SUB_BG_EXT_UPLOAD_SAVED_BANKS] = 0;
 }
 
 void func_020042e4(void) {
