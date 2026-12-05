@@ -3,12 +3,7 @@
 
 extern s32 func_ov000_021781fc(void *, void *, u32, u32);
 
-typedef struct {
-    u32 field_0;
-    u32 field_4;
-    u32 field_8;
-    u8 s[0x100];
-} Rc4State;
+#include "rc4_feedback.h"
 
 
 extern s32 func_02005df8(void);
@@ -31,7 +26,7 @@ extern void func_02005e50(u32);
 
 #pragma push
 #pragma peephole off
-void func_ov000_021780e0(Rc4State *state, u8 *key, u32 keylen)
+void func_ov000_021780e0(Rc4FeedbackState *state, u8 *key, u32 keylen)
 {
   u32 j;
   u32 new_var;
@@ -44,12 +39,12 @@ void func_ov000_021780e0(Rc4State *state, u8 *key, u32 keylen)
   u32 step;
   marker = 0xaa;
   k = 0;
-  *((volatile u32 *) (&state->field_0)) = marker;
-  state->field_4 = k;
+  *((volatile u32 *) (&state->feedback)) = marker;
+  state->indexI = k;
   word = 0x03020100;
   step = 0x04040404;
   j = k;
-  state->field_8 = k;
+  state->indexJ = k;
   cursor = ((u32) state) + 0xc;
   i = ((u32) state) + 0x10c;
   do
@@ -85,16 +80,16 @@ void func_ov000_021780e0(Rc4State *state, u8 *key, u32 keylen)
   while ((--i) >= 0);
 }
 #pragma pop
-u32 func_ov000_0217816c(Rc4State *state) {
-    u32 i = (state->field_4 + 1 + state->field_0) & 0xff;
-    u32 si = state->s[i];
-    u32 j = (si + state->field_8 + state->field_0) & 0xff;
-    u32 sj = state->s[j];
-    state->field_4 = i;
-    state->field_8 = j;
-    state->s[j] = si;
-    state->s[i] = sj;
-    return state->s[(si + sj) & 0xff];
+u32 func_ov000_0217816c(Rc4FeedbackState *state) {
+    u32 i = (state->indexI + 1 + state->feedback) & 0xff;
+    u32 si = state->permutation[i];
+    u32 j = (si + state->indexJ + state->feedback) & 0xff;
+    u32 sj = state->permutation[j];
+    state->indexI = i;
+    state->indexJ = j;
+    state->permutation[j] = si;
+    state->permutation[i] = sj;
+    return state->permutation[(si + sj) & 0xff];
 }
 
 s32 func_ov000_021781c4(u32 *p) {
@@ -112,7 +107,7 @@ s32 func_ov000_021774e4(u32);
 s32 func_ov000_021781fc(void *cipherState, void *input, u32 outputAddress, u32 byteCount) {
     /* Decode ARM words while restoring transformed branches and updating cipher feedback. */
     u8 complementTable[CIPHER_BYTE_TABLE_SIZE];
-    Rc4State *state = cipherState;
+    Rc4FeedbackState *state = cipherState;
     u8 *inputBytes = input, *outputBytes = (u8 *)outputAddress;
     unsigned long offset;
     u8 *outputWord;
@@ -134,21 +129,21 @@ s32 func_ov000_021781fc(void *cipherState, void *input, u32 outputAddress, u32 b
             opcode = word & 0xff000000;
             displacement += CIPHER_BRANCH_DISPLACEMENT_BIAS;
             opcode ^= CIPHER_BRANCH_LINK_BIT;
-            state->field_0 += opcode >> 24;
+            state->feedback += opcode >> 24;
             *(u32 *)(outputBytes + offset) = opcode | (displacement & 0xffffff);
             break;
         }
         case CIPHER_BRANCH_B:
             *(u32 *)inputWord ^= CIPHER_BRANCH_LINK_BIT;
         default:
-            state->field_0 = inputWord[0] ^ func_ov000_0217816c(state);
+            state->feedback = inputWord[0] ^ func_ov000_0217816c(state);
             outputWord = outputBytes + offset;
-            outputWord[0] = state->field_0;
-            state->field_0 = inputWord[1] ^ func_ov000_0217816c(state);
-            outputWord[1] = state->field_0;
+            outputWord[0] = state->feedback;
+            state->feedback = inputWord[1] ^ func_ov000_0217816c(state);
+            outputWord[1] = state->feedback;
             outputWord[2] = complementTable[inputWord[2]];
             outputWord[3] = inputWord[3];
-            state->field_0 = state->field_0 * outputWord[2] - outputWord[3];
+            state->feedback = state->feedback * outputWord[2] - outputWord[3];
         }
     }
     return 0;
@@ -162,7 +157,7 @@ s32 func_ov000_02178314(void *cipherState, void *input, u32 outputAddress, u32 b
     u8 complementTable[CIPHER_BYTE_TABLE_SIZE];
     register u8 * inputWord;
     unsigned long offset;
-    Rc4State * state = (Rc4State *)cipherState;
+    Rc4FeedbackState * state = (Rc4FeedbackState *)cipherState;
     register u8 * outputBytes = (u8 *)outputAddress;
     register u8 * inputBytes = (u8 *)input;
     if (byteCount & 3) return -1;
@@ -176,7 +171,7 @@ s32 func_ov000_02178314(void *cipherState, void *input, u32 outputAddress, u32 b
         switch (kind) {
         case CIPHER_BRANCH_BLX:
         case CIPHER_BRANCH_B:
-            state->field_0 += word >> 24;
+            state->feedback += word >> 24;
             *(u32 *)(outputBytes + offset) = ((word & 0xff000000) ^ CIPHER_BRANCH_LINK_BIT) | (((word & 0xffffff) - CIPHER_BRANCH_DISPLACEMENT_BIAS) & 0xffffff);
             break;
         case CIPHER_BRANCH_BL: {
@@ -187,13 +182,13 @@ s32 func_ov000_02178314(void *cipherState, void *input, u32 outputAddress, u32 b
             u8 *outputWord;
             firstKeyByte = func_ov000_0217816c(state);
             outputWord = outputBytes + offset;
-            state->field_0 = firstByte;
+            state->feedback = firstByte;
             outputWord[0] = firstByte ^ firstKeyByte;
             secondByte = inputWord[1];
             secondKeyByte = func_ov000_0217816c(state);
-            state->field_0 = secondByte;
+            state->feedback = secondByte;
             outputWord[1] = secondByte ^ secondKeyByte;
-            state->field_0 = state->field_0 * inputWord[2] - inputWord[3];
+            state->feedback = state->feedback * inputWord[2] - inputWord[3];
             outputWord[2] = complementTable[inputWord[2]];
             outputWord[3] = inputWord[3];
             *(u32 *)inputWord ^= CIPHER_BRANCH_LINK_BIT;
@@ -207,13 +202,13 @@ s32 func_ov000_02178314(void *cipherState, void *input, u32 outputAddress, u32 b
             u8 *outputWord;
             firstKeyByte = func_ov000_0217816c(state);
             outputWord = outputBytes + offset;
-            state->field_0 = firstByte;
+            state->feedback = firstByte;
             outputWord[0] = firstByte ^ firstKeyByte;
             secondByte = inputWord[1];
             secondKeyByte = func_ov000_0217816c(state);
-            state->field_0 = secondByte;
+            state->feedback = secondByte;
             outputWord[1] = secondByte ^ secondKeyByte;
-            state->field_0 = state->field_0 * inputWord[2] - inputWord[3];
+            state->feedback = state->feedback * inputWord[2] - inputWord[3];
             outputWord[2] = complementTable[inputWord[2]];
             outputWord[3] = inputWord[3];
             break;
@@ -225,7 +220,7 @@ s32 func_ov000_02178314(void *cipherState, void *input, u32 outputAddress, u32 b
 }
 s32 func_ov000_0217849c(u8 *key, u8 *input, u32 outputAddress, u32 byteCount) {
     /* Initialize the feedback cipher with a 128-bit key and decode a word-aligned ARM code buffer. */
-    Rc4State state;
+    Rc4FeedbackState state;
     func_ov000_021780e0(&state, key, ARM_CODE_CIPHER_KEY_BYTES);
     return (func_ov000_021781fc(&state, input, outputAddress, byteCount) == -1) ? -1 : 0;
 }
@@ -233,7 +228,7 @@ s32 func_ov000_0217849c(u8 *key, u8 *input, u32 outputAddress, u32 byteCount) {
 extern s32 func_ov000_02178314(void *, void *, u32, u32);
 s32 func_ov000_021784f4(u8 *key, u8 *input, u32 outputAddress, u32 byteCount) {
     /* Initialize the feedback cipher with a 128-bit key and encode a word-aligned ARM code buffer. */
-    Rc4State state;
+    Rc4FeedbackState state;
     func_ov000_021780e0(&state, key, ARM_CODE_CIPHER_KEY_BYTES);
     return (func_ov000_02178314(&state, input, outputAddress, byteCount) == -1) ? -1 : 0;
 }
