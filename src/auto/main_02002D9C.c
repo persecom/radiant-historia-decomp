@@ -400,13 +400,14 @@ u32 func_020034a8(void) {
     return 0x06200000 + (offset << 14);
 }
 
+/* Return main BG2's character VRAM address, or zero when BG2 uses bitmap storage. */
 u32 func_020034c8(void) {
-    s32 mode = *(volatile u32 *)0x04000000 & 7;
-    u16 cnt = *(volatile u16 *)0x0400000c;
-    if (mode < 5 || !(cnt & 0x80)) {
-        u32 base = ((*(volatile u32 *)0x04000000 & 0x07000000) >> 24) << 16;
-        u32 offset = (u32)(cnt & 0x3c) >> 2;
-        return 0x06000000 + base + (offset << 14);
+    s32 bgMode = *(volatile u32 *)GX_REG_DISPCNT & GX_BG_MODE_MASK;
+    u16 bg2Control = *(volatile u16 *)GX_REG_BG2CNT;
+    if (bgMode < GX_BG_EXTENDED_MODE_FIRST || !(bg2Control & GX_BG_BITMAP_ENABLE)) {
+        u32 characterBase = ((*(volatile u32 *)GX_REG_DISPCNT & GX_BG_CHAR_BASE_MASK) >> GX_BG_CHAR_BASE_SHIFT) << GX_BG_CHAR_BASE_BYTE_SHIFT;
+        u32 characterBlock = (u32)(bg2Control & GX_BG_CHAR_BLOCK_MASK) >> GX_BG_CHAR_BLOCK_SHIFT;
+        return GX_BG_MAIN_VRAM_BASE + characterBase + (characterBlock << GX_BG_CHAR_BLOCK_BYTE_SHIFT);
     }
     return 0;
 }
