@@ -110,13 +110,14 @@ void func_0211c624(u8 *renderer) {
     }
 }
 
+/* End the active renderer pass, restoring projection state or clearing OBJ caches. */
 void func_0211c738(void) {
-    if (*(s32 *)(*(u8 **)data_021701f8 + 0x14) == 0) {
-        *(volatile u32 *)0x04000440 = 0;
-        *(volatile u32 *)0x04000448 = 1;
-        *(volatile u32 *)0x04000440 = 1;
+    if (*(s32 *)(*(u8 **)data_021701f8 + RENDERER_SURFACE_TARGET) == CHARACTER_GRAPHICS_TEXTURE) {
+        *(volatile u32 *)G3_MATRIX_MODE_REGISTER = G3_MATRIX_PROJECTION;
+        *(volatile u32 *)G3_MATRIX_POP_REGISTER = 1;
+        *(volatile u32 *)G3_MATRIX_MODE_REGISTER = 1;
     } else {
-        *(u32 *)(data_021701f8 + 0x10) = 0;
+        *(u32 *)(data_021701f8 + RENDERER_CORE_OBJ_BASE) = 0;
         *(u32 *)(data_021701f8 + 0x2C) = 0;
         *(u32 *)(data_021701f8 + 0x28) = 0;
     }
