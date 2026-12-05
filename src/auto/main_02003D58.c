@@ -119,14 +119,15 @@ void func_02004084(void *source, u32 paletteOffset, u32 byteCount) {
     }
 }
 
+/* Finish the main BG extended-palette upload and restore its saved VRAM banks. */
 void func_020040f8(void) {
-    if (data_02145ba4 != -1) {
+    if (data_02145ba4 != VRAM_UPLOAD_DMA_DISABLED) {
         func_0200893c();
     }
-    func_02004bdc(data_0215cd24[5]);
-    data_0215cd24[5] = 0;
-    data_0215cd24[4] = 0;
-    data_0215cd24[3] = 0;
+    func_02004bdc(data_0215cd24[BG_EXT_UPLOAD_SAVED_BANKS]);
+    data_0215cd24[BG_EXT_UPLOAD_SAVED_BANKS] = 0;
+    data_0215cd24[BG_EXT_UPLOAD_LCDC_BASE] = 0;
+    data_0215cd24[BG_EXT_UPLOAD_LOGICAL_OFFSET] = 0;
 }
 
 /* Expose the main OBJ extended-palette bank through LCDC for an upload. */
