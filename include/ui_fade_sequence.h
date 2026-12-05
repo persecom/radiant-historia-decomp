@@ -25,4 +25,11 @@ enum UiQuadSpritePresetLayout {
     UI_QUAD_SPRITE_LONG_PRESET_COUNT = 12
 };
 
+/* Operations on a quad sprite's flag halfword. */
+enum UiQuadSpriteFlagOperation {
+    UI_QUAD_FLAGS_SET = 0,
+    UI_QUAD_FLAGS_CLEAR = 1,
+    UI_QUAD_FLAGS_RESET = 2
+};
+
 #endif
