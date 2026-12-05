@@ -168,12 +168,13 @@ void func_021279b4(void *player, u32 archiveAddress, s32 fileIndex) {
     func_0212a9e8();
 }
 
-void *func_02127a9c(void *arg0, void *arg1, s32 arg2) {
-    void *ret;
+/* Create an ADX player in the supplied work buffer between the library's entry and exit hooks. */
+void *func_02127a9c(void *channelCount, void *workBuffer, s32 workBufferSize) {
+    void *player;
     func_0212a9f4();
-    ret = func_02127ad0(arg0, arg1, arg2);
+    player = func_02127ad0(channelCount, workBuffer, workBufferSize);
     func_0212a9f8();
-    return ret;
+    return player;
 }
 
 extern u8 data_02156780[40];
