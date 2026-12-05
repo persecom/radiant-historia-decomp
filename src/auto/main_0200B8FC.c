@@ -147,20 +147,21 @@ s32 func_0200bb10(u8 *arg0, u32 arg1, u32 arg2) {
     return func_0200afb4(arg0, 0xe, 1);
 }
 
-s32 func_0200bb3c(u8 *arg0, void *arg1, s32 arg2) {
-    u32 sp0[2];
-    *(u32 **)(arg0 + 0x10) = sp0;
-    sp0[0] = (u32)arg1;
-    sp0[1] = arg2;
-    if (func_0200afb4(arg0, 0, 1) != 0) {
-        arg2 = sp0[1];
+s32 func_0200bb3c(u8 *file, void *destination, s32 length) {
+    /* Read synchronously, returning the transferred length or -1 for a file error. */
+    u32 readArguments[2];
+    *(u32 **)(file + FS_FILE_ARGUMENTS_OFFSET) = readArguments;
+    readArguments[0] = (u32)destination;
+    readArguments[1] = length;
+    if (func_0200afb4(file, FS_COMMAND_READ_FILE, 1) != 0) {
+        length = readArguments[1];
     } else {
-        arg2 = -1;
-        if (*(u32 *)(arg0 + 0x14) != 6) {
-            arg2 = sp0[1];
+        length = -1;
+        if (*(u32 *)(file + FS_FILE_RESULT_OFFSET) != FS_RESULT_ERROR) {
+            length = readArguments[1];
         }
     }
-    return arg2;
+    return length;
 }
 
 /* Queue an asynchronous file read, clamping its length to the remaining bytes. */
