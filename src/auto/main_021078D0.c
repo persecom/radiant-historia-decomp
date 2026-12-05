@@ -199,12 +199,13 @@ void func_02107c70(u8 *camera) {
     data_02155984 = previousCamera;
 }
 
-void func_02107cb8(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
-    *(u32 *)data_02155984 = arg0;
-    *(u32 *)(data_02155984 + 4) = arg1;
-    *(u32 *)(data_02155984 + 8) = arg2;
-    *(u32 *)(data_02155984 + 0xc) = arg3;
-    *(u32 *)(data_02155984 + 0x10) = arg4;
+void func_02107cb8(u32 sinHalfFov, u32 cosHalfFov, u32 aspectRatio, u32 nearPlane, u32 farPlane) {
+    /* Set the active camera's fixed-point perspective projection parameters. */
+    *(u32 *)data_02155984 = sinHalfFov;
+    *(u32 *)(data_02155984 + CAMERA_PROJECTION_COS_HALF_FOV) = cosHalfFov;
+    *(u32 *)(data_02155984 + CAMERA_PROJECTION_ASPECT_RATIO) = aspectRatio;
+    *(u32 *)(data_02155984 + CAMERA_PROJECTION_NEAR_PLANE) = nearPlane;
+    *(u32 *)(data_02155984 + CAMERA_PROJECTION_FAR_PLANE) = farPlane;
 }
 
 void func_02107cf4(void) {
