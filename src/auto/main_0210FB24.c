@@ -300,14 +300,15 @@ void func_021101cc(void *arg0) {
     }
 }
 
-void func_021101ec(void *arg0) {
-    if (*(void **)((u8 *)arg0 + 0x30) != NULL) {
-        func_020c9940(*(void **)((u8 *)arg0 + 0x30));
-        if (*(void **)((u8 *)arg0 + 0x30) != NULL) {
-            func_0210c5dc(*(void **)((u8 *)arg0 + 0x30));
-            *(void **)((u8 *)arg0 + 0x30) = NULL;
+/* Destroy the screen's child widgets and free its child-list owner. */
+void func_021101ec(void *screen) {
+    if (*(void **)((u8 *)screen + UI_SCREEN_CHILDREN) != NULL) {
+        func_020c9940(*(void **)((u8 *)screen + UI_SCREEN_CHILDREN));
+        if (*(void **)((u8 *)screen + UI_SCREEN_CHILDREN) != NULL) {
+            func_0210c5dc(*(void **)((u8 *)screen + UI_SCREEN_CHILDREN));
+            *(void **)((u8 *)screen + UI_SCREEN_CHILDREN) = NULL;
         }
-        *(void **)((u8 *)arg0 + 0x30) = NULL;
+        *(void **)((u8 *)screen + UI_SCREEN_CHILDREN) = NULL;
     }
 }
 
