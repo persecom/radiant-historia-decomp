@@ -746,13 +746,14 @@ void func_02006b4c(void *arg0) {
     func_02006c38(arg0, 0x10000000);
 }
 
-void func_02006b5c(void *arg0) {
-    while (*(void **)((u8 *)arg0 + 0x88) != NULL) {
-        Unk6AD8 *p = func_02005fe4((void **)((u8 *)arg0 + 0x88));
-        p->unkC_0 = 0;
-        p->unk8 = 0;
-        p->unkC_24 = 0;
-        ((void (*)(void *))func_02006560)(p);
+/* Release every mutex owned by a thread and wake each mutex's waiting threads. */
+void func_02006b5c(void *thread) {
+    while (*(void **)((u8 *)thread + THREAD_OWNED_MUTEX_LIST) != NULL) {
+        OsRecursiveMutex *mutex = func_02005fe4((void **)((u8 *)thread + THREAD_OWNED_MUTEX_LIST));
+        mutex->lockCount = 0;
+        mutex->owner = 0;
+        mutex->kind = 0;
+        ((void (*)(void *))func_02006560)(mutex);
     }
 }
 
