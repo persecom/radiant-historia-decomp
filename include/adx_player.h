@@ -63,6 +63,11 @@ enum AdxStreamLayout {
     ADX_STREAM_REMAINING_SAMPLES = 0x70,
     ADX_STREAM_DECODED_SAMPLES = 0x90,
     ADX_STREAM_DECODED_BYTES = 0x94,
+    /* Progress notifications retain the previous byte counter across updates. */
+    ADX_STREAM_PROGRESS_PREVIOUS_BYTES = 0xe4,
+    ADX_STREAM_PROGRESS_CALLBACK = 0xec,
+    ADX_STREAM_PROGRESS_CONTEXT = 0xf0,
+    ADX_STREAM_UNK_0E = 0x0e,
     ADX_STREAM_STEREO = 2
 };
 /* The stream acquires a buffer, decodes it, then publishes the completed block. */
