@@ -181,18 +181,18 @@ void func_02110a28(u8 *screen) {
     }
 }
 
-void func_02110abc(void *arg0)
+/* Attach tabs to their screen and refresh each tab's selected or normal style. */
+void func_02110abc(void *screenObject)
 {
-  u8 *p = (u8 *) arg0;
-  u32 count = func_020c9c34(*((void **) (p + 0x30)));
-  u16 i;
-  for (i = 0; i < count; i++)
-  {
-    u8 *obj = ui_child_list_get(*((void **) (p + 0x30)), i);
-    *((u8 **) (obj + 0x34)) = p;
-    func_021103c0(obj, (u8) (i == p[0x39]));
-  }
-
+    u8 *screen = (u8 *)screenObject;
+    u32 tabCount = func_020c9c34(*((void **)(screen + UI_SCREEN_CHILDREN)));
+    u16 tabIndex;
+    for (tabIndex = 0; tabIndex < tabCount; tabIndex++)
+    {
+        u8 *tab = ui_child_list_get(*((void **)(screen + UI_SCREEN_CHILDREN)), tabIndex);
+        *((u8 **)(tab + UI_TAB_OWNER_SCREEN)) = screen;
+        func_021103c0(tab, (u8)(tabIndex == screen[UI_SCREEN_TAB_SELECTION]));
+    }
 }
 
 extern s32 func_020c73d8(u16 *);
