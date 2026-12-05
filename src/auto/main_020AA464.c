@@ -119,14 +119,15 @@ s32 func_020aa50c(void) {
     return 0;
 }
 
+/* Lazily allocate the shared world-reference list with links at node offset four. */
 void *func_020aa61c(void) {
-    void **p = &data_021601dc;
-    if (*p != NULL) {
-        return *p;
+    void **listPointer = &data_021601dc;
+    if (*listPointer != NULL) {
+        return *listPointer;
     }
-    *p = func_0210c594(0xC, data_02155c3c);
-    func_021167ac(*p, 4);
-    return *p;
+    *listPointer = func_0210c594(0xC, data_02155c3c);
+    func_021167ac(*listPointer, 4);
+    return *listPointer;
 }
 
 extern void func_020aa710(void *);
