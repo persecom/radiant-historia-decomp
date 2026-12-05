@@ -545,12 +545,13 @@ void func_020058fc(s32 dmaChannel, u32 callback, u32 callbackArg) {
     *(volatile u32 *)(data_0215cd80 + recordOffset) = func_020059b4(1 << (dmaChannel + IRQ_DMA_FIRST_INDEX)) & (1 << (dmaChannel + IRQ_DMA_FIRST_INDEX));
 }
 #pragma pop
-void func_02005944(s32 arg0, u32 arg1, u32 arg2) {
-    s32 offset = arg0 * 12;
-    *(volatile u32 *)((u8 *)data_0215cdac + offset) = arg1;
-    *(volatile u32 *)((u8 *)data_0215cdb4 + offset) = arg2;
-    func_020059b4(1 << (arg0 + 3));
-    *(volatile u32 *)((u8 *)data_0215cdb0 + offset) = 1;
+/* Register a timer completion callback and argument, enable its IRQ, and arm the callback. */
+void func_02005944(s32 timerIndex, u32 callback, u32 callbackArgument) {
+    s32 recordOffset = timerIndex * IRQ_CALLBACK_RECORD_BYTES;
+    *(volatile u32 *)((u8 *)data_0215cdac + recordOffset) = callback;
+    *(volatile u32 *)((u8 *)data_0215cdb4 + recordOffset) = callbackArgument;
+    func_020059b4(1 << (timerIndex + IRQ_TIMER_FIRST_INDEX));
+    *(volatile u32 *)((u8 *)data_0215cdb0 + recordOffset) = 1;
 }
 #pragma optimization_level 4
 u32 func_02005988(u32 arg0) {
