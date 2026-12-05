@@ -132,12 +132,13 @@ BOOL func_02127350(void *fader) {
     return TRUE;
 }
 
-BOOL func_0212737c(void *arg0) {
-    void (*cb)(void *, void *) = *(void (**)(void *, void *))((u8 *)arg0 + 0x38);
-    if (cb == NULL) {
+/* Invoke the gain fader's end callback when one is registered. */
+BOOL func_0212737c(void *fader) {
+    void (*callback)(void *, void *) = *(void (**)(void *, void *))((u8 *)fader + AUDIO_GAIN_END_CALLBACK);
+    if (callback == NULL) {
         return FALSE;
     }
-    cb(*(void **)((u8 *)arg0 + 0x3c), *(void **)((u8 *)arg0 + 0x40));
+    callback(*(void **)((u8 *)fader + AUDIO_GAIN_END_ARGUMENT1), *(void **)((u8 *)fader + AUDIO_GAIN_END_ARGUMENT2));
     return TRUE;
 }
 
