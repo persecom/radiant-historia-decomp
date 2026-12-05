@@ -1264,7 +1264,12 @@ enum SoundSequenceArchiveLayout {
     SOUND_SEQUENCE_ARCHIVE_ENTRY_ABSENT = -1
 };
 
+/* Packed geometry commands precede the global matrix-cache flags. */
 enum NNSG3dGlobalLayout {
+    G3D_GLB_COMMAND_WORD = 0,
+    G3D_GLB_PARAMETER_WORD = 1,
+    G3D_GLB_PARAMETER_WORDS = 0x3e,
+    G3D_GLB_FLAGS_WORD = 0x3f,
     G3D_GLB_BASE_TRANSLATION_X = 0xe0,
     G3D_GLB_BASE_TRANSLATION_Y = 0xe4,
     G3D_GLB_BASE_TRANSLATION_Z = 0xe8,
