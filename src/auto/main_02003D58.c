@@ -157,13 +157,14 @@ void func_02004180(void *source, u32 paletteOffset, u32 byteCount) {
     }
 }
 
+/* Finish the main OBJ extended-palette upload and restore its saved VRAM bank. */
 void func_020041f0(void) {
-    if (data_02145ba4 != -1) {
+    if (data_02145ba4 != VRAM_UPLOAD_DMA_DISABLED) {
         func_0200893c();
     }
-    func_02004cd4(data_0215cd24[2]);
-    data_0215cd24[2] = 0;
-    data_0215cd24[1] = 0;
+    func_02004cd4(data_0215cd24[OBJ_EXT_UPLOAD_SAVED_BANKS]);
+    data_0215cd24[OBJ_EXT_UPLOAD_SAVED_BANKS] = 0;
+    data_0215cd24[OBJ_EXT_UPLOAD_LCDC_BASE] = 0;
 }
 
 void func_0200422c(void) {
