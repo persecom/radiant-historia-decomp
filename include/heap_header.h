@@ -37,6 +37,12 @@ enum FrameHeapStateLayout {
     FRAME_HEAP_STATE_TAIL_WORD = 2, FRAME_HEAP_STATE_NEXT_WORD = 3
 };
 
+/* Unit heaps pop fixed-size blocks from a singly linked free list. */
+enum UnitHeapLayout {
+    UNIT_HEAP_OPTIONS = 0x20, UNIT_HEAP_FREE_LIST = 0x24,
+    UNIT_HEAP_BLOCK_BYTES = 0x28, UNIT_HEAP_CLEAR_ALLOCATIONS = 1
+};
+
 enum {
     HEAP_HIERARCHY_LINK_OFFSET = 4,
     EXP_HEAP_SIGNATURE = 0x45585048,
