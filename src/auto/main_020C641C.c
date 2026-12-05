@@ -455,11 +455,12 @@ void *func_020c6d5c(u32 type) {
     return ptr;
 }
 
-s32 func_020c6d78(void *arg0) {
-    if (arg0 == NULL) {
+s32 func_020c6d78(void *widget) {
+    /* Validate the widget and perform its initial masked flag update. */
+    if (widget == NULL) {
         return 1;
     }
-    func_020c738c(arg0, 0, 0);
+    func_020c738c(widget, 0, 0);
     return 0;
 }
 
