@@ -75,7 +75,8 @@ enum FSOverlayInfoLayout {
     FS_OVERLAY_DIGEST_BYTES = 20, FS_OVERLAY_DOWNLOAD_PLAY_CHILD = 1,
     FS_OVERLAY_INFO_PROCESSOR = 0x20,
     FS_OVERLAY_INFO_FILE_START = 0x24,
-    FS_OVERLAY_INFO_FILE_LENGTH = 0x28
+    FS_OVERLAY_INFO_FILE_LENGTH = 0x28,
+    FS_OVERLAY_INFO_SIZE = 0x2c
 };
 /* Archive procedures may defer commands to the built-in handler table. */
 enum FsDispatchConstants {
