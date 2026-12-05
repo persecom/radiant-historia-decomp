@@ -405,23 +405,24 @@ return list;
 fail: return (void *)zero;
 }
 
-void func_02026c00(void **arg0) {
-    void *ptr;
-    void *next;
-    if (arg0 == NULL) {
+/* Unlink and free all battle motion entries, then free their list header. */
+void func_02026c00(void **motionList) {
+    void *motion;
+    void *nextMotion;
+    if (motionList == NULL) {
         return;
     }
-    ptr = *arg0;
-    while (ptr != NULL) {
-        next = *(void **)((u8 *)ptr + 0x20);
-        linked_list_remove(arg0, ptr);
-        if (ptr != NULL) {
-            func_0210c5dc(ptr);
+    motion = *motionList;
+    while (motion != NULL) {
+        nextMotion = *(void **)((u8 *)motion + 0x20);
+        linked_list_remove(motionList, motion);
+        if (motion != NULL) {
+            func_0210c5dc(motion);
         }
-        ptr = next;
+        motion = nextMotion;
     }
-    if (arg0 != NULL) {
-        func_0210c5dc(arg0);
+    if (motionList != NULL) {
+        func_0210c5dc(motionList);
     }
 }
 
