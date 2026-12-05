@@ -166,11 +166,12 @@ u8 *func_0210fdc4(u8 *dst, u32 src, s32 size) {
     return dst;
 }
 
+/* Mark every queued file request unused and clear its request kind. */
 void func_0210fde8(void) {
-    s32 i;
-    for (i = 0; i < 0x100; i++) {
-        ((Entry_94 *)data_02162b84)[i].field_0 = 0;
-        ((Entry_94 *)data_02162b84)[i].field_4 = 0;
+    s32 requestIndex;
+    for (requestIndex = 0; requestIndex < FILE_REQUEST_CAPACITY; requestIndex++) {
+        ((Entry_94 *)data_02162b84)[requestIndex].field_0 = 0;
+        ((Entry_94 *)data_02162b84)[requestIndex].field_4 = 0;
     }
 }
 
