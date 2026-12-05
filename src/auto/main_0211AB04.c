@@ -1,5 +1,6 @@
 /* 28 functions from 0x0211A178 to 0x0211B0E8 (main), found by ds-decomp. */
 #include "common.h"
+#include "gx_registers.h"
 typedef union {
  u32 word[2];
  struct { u32 unused0:13; u32 format:1; u32 unused1:14; u32 flipX:1; u32 flipY:1; u32 size:2;
@@ -174,18 +175,19 @@ u8 *func_0211adb4(u8 *arg0, s32 arg1, s32 arg2) {
     return arg0 + 0x12;
 }
 
-s32 func_0211adf4(u8 *arg0) {
-    u32 idx = *(volatile u32 *)0x04000000 & 7;
-    s32 val = arg0[idx];
-    s32 is3d = (*(volatile u32 *)0x04000000 & 8) ? 1 : 0;
-    s32 arg2 = 1;
+/* Remap the main background mode through a table while preserving BG0's 3D source. */
+s32 func_0211adf4(u8 *modeMap) {
+    u32 currentMode = *(volatile u32 *)GX_REG_DISPCNT & GX_BG_MODE_MASK;
+    s32 mappedMode = modeMap[currentMode];
+    s32 is3d = (*(volatile u32 *)GX_REG_DISPCNT & GX_BG0_SOURCE_3D_BIT) ? 1 : 0;
+    s32 bg0Source = 1;
     if (is3d == 0) {
-        arg2 = 0;
+        bg0Source = 0;
     }
-    if (val >= 8) {
-        val -= 8;
+    if (mappedMode >= GX_BG_MODE_TABLE_FLAG) {
+        mappedMode -= GX_BG_MODE_TABLE_FLAG;
     }
-    return func_020027d4(1, val, arg2);
+    return func_020027d4(GX_DISPLAY_MODE_GRAPHICS, mappedMode, bg0Source);
 }
 
 s32 func_0211ae38(u8 *arg0) {
