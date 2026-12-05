@@ -303,14 +303,15 @@ void func_0210cd50(void) {
     func_0210cce4(0);
 }
 
-const char *func_0210cd60(const char *arg0) {
-    void *r0 = data_021626e8.f4;
-    const char *r4 = *(const char **)((u8 *)r0 + 8);
-    func_02109444(r0);
-    if (*r4 == '\0') {
-        r4 = arg0;
+/* Consume the current text line, returning the fallback when it is empty. */
+const char *func_0210cd60(const char *fallback) {
+    void *textReader = data_021626e8.f4;
+    const char *line = *(const char **)((u8 *)textReader + SECTION_TEXT_CURSOR);
+    func_02109444(textReader);
+    if (*line == '\0') {
+        line = fallback;
     }
-    return r4;
+    return line;
 }
 
 /* Parse the current section token as a decimal integer, retaining the default if absent. */
