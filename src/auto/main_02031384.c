@@ -95,18 +95,19 @@ void func_02031498(void) {
     }
 }
 
-u8 *func_020314dc(void *arg0, s32 arg1) {
-    u32 v4 = *(u32 *)((u8 *)arg0 + 4);
-    u32 v8 = *(u32 *)((u8 *)arg0 + 8);
-    u32 vc = *(u32 *)((u8 *)arg0 + 0xc);
-    u16 val = (u16)arg1;
-    u8 *node = func_0203165c((u8)(*(u8 *)arg0 + 0xc), 0, 0, 0, val);
-    node[0x18] |= 9;
-    *(u16 *)(node + 0x20) = val;
-    *(u32 *)(node + 0xc) = v4;
-    *(u32 *)(node + 0x10) = v8 + 0x40000;
-    *(u32 *)(node + 0x14) = vc;
-    return node;
+/* Create or update a cell's value marker 64 units above its position. */
+u8 *func_020314dc(void *cell, s32 markerValue) {
+    u32 x = *(u32 *)((u8 *)cell + 4);
+    u32 y = *(u32 *)((u8 *)cell + 8);
+    u32 z = *(u32 *)((u8 *)cell + 0xc);
+    u16 value = (u16)markerValue;
+    u8 *marker = func_0203165c((u8)(*(u8 *)cell + BATTLE_CELL_VALUE_MARKER_ID_BASE), 0, 0, 0, value);
+    marker[BATTLE_CORNER_MARKER_FLAGS] |= 9;
+    *(u16 *)(marker + BATTLE_MARKER_VALUE) = value;
+    *(u32 *)(marker + BATTLE_MARKER_X) = x;
+    *(u32 *)(marker + BATTLE_MARKER_Y) = y + BATTLE_CELL_VALUE_MARKER_HEIGHT_FX;
+    *(u32 *)(marker + BATTLE_MARKER_Z) = z;
+    return marker;
 }
 
 void func_02031534(u8 *arg0) {
