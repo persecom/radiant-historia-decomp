@@ -255,20 +255,21 @@ u8 *func_0202e2e8(void) {
 }
 
 s32 func_0202e468(void) {
-u8 *sub;
-u32 i;
-for(i=0;i<9;i++){
-u8 *entry=data_02160244[2+i];
-sub=*(u8 **)(entry+0x10);
-while(sub!=NULL){
-u8 *a=*(u8 **)sub;
-if(a!=NULL && *(u8 **)(a+0x118)!=NULL){
-if(*(s32 *)(*(u8 **)(a+0x118)+4)>=1) return (s32)a;
-}
-sub=*(u8 **)(sub+0xc);
-}
-}
-return 0;
+    /* Return the first living actor occupying the enemy grid, or zero if none remain. */
+    u8 *occupant;
+    u32 cellIndex;
+    for (cellIndex = 0; cellIndex < 9; cellIndex++) {
+        u8 *cell = data_02160244[2 + cellIndex];
+        occupant = *(u8 **)(cell + BATTLE_CELL_OCCUPANT_LIST);
+        while (occupant != NULL) {
+            u8 *actor = *(u8 **)occupant;
+            if (actor != NULL && *(u8 **)(actor + BATTLE_ACTOR_UNIT_OFFSET) != NULL) {
+                if (*(s32 *)(*(u8 **)(actor + BATTLE_ACTOR_UNIT_OFFSET) + BATTLE_UNIT_HP) >= 1) return (s32)actor;
+            }
+            occupant = *(u8 **)(occupant + BATTLE_OCCUPANT_NEXT);
+        }
+    }
+    return 0;
 }
 
 void func_0202e4cc(void) {
