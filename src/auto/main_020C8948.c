@@ -231,11 +231,12 @@ void func_020c8d24(u8 *screen) {
     }
 }
 
-s32 func_020c8d70(u8 *arg0) {
-    if (func_020c73c0(arg0) == 0) {
+s32 func_020c8d70(u8 *screen) {
+    /* Dispatch child draw callbacks unless screen flag bit zero suppresses drawing. */
+    if (func_020c73c0(screen) == 0) {
         return 1;
     }
-    func_020c9b64(*(void **)(arg0 + 0x30));
+    func_020c9b64(*(void **)(screen + UI_SCREEN_CHILDREN));
     return 0;
 }
 
