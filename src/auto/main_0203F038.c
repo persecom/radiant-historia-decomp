@@ -39,6 +39,7 @@ typedef struct UnkStruct_0203fc18 {
 } UnkStruct_0203fc18;
 
 #include "textured_overlay.h"
+#include "quad_renderer.h"
 typedef TexturedOverlayTextureRequests UnkData_0203faf4;
 
 extern u32 data_02155c3c;
@@ -270,9 +271,10 @@ void func_0203fcc0(u16 arg0) {
 }
 
 #pragma peephole off
-void func_0203fcd4(s32 arg0) {
-    if (arg0 != 0) {
-        data_021600a0->unk36 |= 0x8000;
+/* Enable the overlay's blinking advance indicator, or reset its timer and flags. */
+void func_0203fcd4(s32 enabled) {
+    if (enabled != 0) {
+        data_021600a0->unk36 |= TEXTURED_OVERLAY_BLINK_ENABLED;
     } else {
         data_021600a0->unk36 = 0;
         return;
