@@ -144,20 +144,20 @@ object=*(u8 **)(object+OBJECT_GRID_OBJECT_NEXT);
 func_020aa2b0();
 }
 
-/* Unlink and free every entry in the grid's selection queue. */
+/* Unlink and free every pending-cell reference in the grid's queue. */
 void func_020aa0f0(void) {
     u8 *grid = data_021600e4;
-    u8 *selection = *(u8 **)(grid + OBJECT_GRID_SELECTION_QUEUE);
-    if (selection == NULL) {
+    u8 *cellReference = *(u8 **)(grid + OBJECT_GRID_PENDING_CELLS);
+    if (cellReference == NULL) {
         return;
     }
-    while (selection != NULL) {
-        u8 *nextSelection = *(u8 **)(selection + OBJECT_GRID_SELECTION_NEXT);
-        linked_list_remove(grid + OBJECT_GRID_SELECTION_QUEUE, selection);
-        if (selection != NULL) {
-            func_0210c5dc(selection);
+    while (cellReference != NULL) {
+        u8 *nextReference = *(u8 **)(cellReference + OBJECT_GRID_SELECTION_NEXT);
+        linked_list_remove(grid + OBJECT_GRID_PENDING_CELLS, cellReference);
+        if (cellReference != NULL) {
+            func_0210c5dc(cellReference);
         }
-        selection = nextSelection;
+        cellReference = nextReference;
     }
 }
 
