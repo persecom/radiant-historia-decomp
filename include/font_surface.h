@@ -2,6 +2,7 @@
 #define FONT_SURFACE_H
 /* Byte offsets in a tiled 4bpp font destination surface. */
 enum FontSurfaceOffset {
+    FONT_SURFACE_CLEAR_CALLBACK = 4,
     FONT_SURFACE_PIXELS = 0x10,
     FONT_SURFACE_WIDTH = 0x18,
     FONT_SURFACE_HEIGHT = 0x1c,
