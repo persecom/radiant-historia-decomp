@@ -227,13 +227,14 @@ void *func_020935ec(void *spriteGroup, s32 quadId) {
 
 void *func_02092c1c(void);
 void *func_02092c38(void);
-u8 *func_02093624(s32 arg0) {
-    u8 *node = (u8 *)func_02092c1c();
-    while (node != NULL) {
-        if (*(s32 *)(node + 0x14) == arg0) {
-            return node;
+u8 *func_02093624(s32 quadId) {
+    /* Find a quad by ID in the global quad list. */
+    u8 *quad = (u8 *)func_02092c1c();
+    while (quad != NULL) {
+        if (*(s32 *)(quad + 0x14) == quadId) {
+            return quad;
         }
-        node = *(u8 **)(node + 0x40);
+        quad = *(u8 **)(quad + 0x40);
     }
     return NULL;
 }
