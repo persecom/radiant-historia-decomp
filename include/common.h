@@ -4077,6 +4077,10 @@ enum BattleCommandFogLayout {
     BATTLE_COMMAND_FOG_OFFSET = 0x5800
 };
 
+/* Battle AI script counters cycle through values zero to thirty. */
+enum BattleBrainCounterLayout {
+    BATTLE_BRAIN_CYCLIC_COUNTER = 0xe, BATTLE_BRAIN_COUNTER_MAX = 30
+};
 enum BattleActorLayout {
     BATTLE_ACTOR_FLAGS = 0x80,
     BATTLE_ACTOR_UNIT_ID = 0x8c,
