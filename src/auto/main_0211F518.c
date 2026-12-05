@@ -196,15 +196,18 @@ void func_0211fc60(u8 *renderState) {
     *(u8 **)renderState += SBC_DISPLAY_LIST_COMMAND_BYTES;
 }
 
-void func_0211fd3c(u8 *arg0, s32 arg1) {
- s32 flags=*(s32 *)(arg0+8); s32 arr[3];
- if (!(flags&0x100)) {
- if (!(flags&0x200)) {
- if(arg1==0) arr[0]=arr[1]=arr[2]=*(s32 *)(arg0+0xe0);
- else arr[0]=arr[1]=arr[2]=*(s32 *)(arg0+0xe4);
- func_021205ec(0x1b,arr,3);
- }}
- *(s32 *)arg0+=1;
+void func_0211fd3c(u8 *renderState, s32 inverse) {
+    /* Apply the model position scale or its inverse, then advance the SBC command. */
+    s32 flags = *(s32 *)(renderState + 8);
+    s32 scale[3];
+    if (!(flags & SBC_SUPPRESS_GEOMETRY)) {
+        if (!(flags & SBC_SKIP_NODE)) {
+            if (inverse == 0) scale[0] = scale[1] = scale[2] = *(s32 *)(renderState + 0xe0);
+            else scale[0] = scale[1] = scale[2] = *(s32 *)(renderState + 0xe4);
+            func_021205ec(TEXMTX_CMD_SCALE, scale, 3);
+        }
+    }
+    *(s32 *)renderState += 1;
 }
 
 /* Build the environment-mapping texture matrix, honoring material callbacks. */
