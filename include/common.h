@@ -4229,6 +4229,13 @@ enum InventoryMenuInitLayout {
 
 enum InventoryHealingEffect { INVENTORY_HEAL_HP = 501, INVENTORY_HEAL_MP = 502, INVENTORY_HEAL_PARTY = 12 };
 
+/* Skill entries use MP costs only for kind 5; availability returns 0 or 2. */
+enum MenuSkillAvailabilityLayout {
+    MENU_SKILL_ENTRY_KIND = 0x487b, MENU_SKILL_ENTRY_MP_COST = 0x4890,
+    MENU_SKILL_KIND_USES_MP = 5,
+    MENU_SKILL_MP_SUFFICIENT = 0, MENU_SKILL_MP_UNAVAILABLE = 2
+};
+
 /* Recovery conditions used by the menu's 0x40-byte action entries. */
 enum MenuRecoveryCondition {
     MENU_RECOVERY_HP = 101,
