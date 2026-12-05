@@ -453,12 +453,13 @@ void func_020035f8(void *source, u32 paletteOffset, u32 byteCount) {
     }
 }
 
-void func_0200365c(void *src, u32 offset, u32 size) {
-    s32 dma = data_02145ba4;
-    if (dma != -1 && size > 0x1c) {
-        func_02008690(dma, src, 0x05000400 + offset, size, 1);
+void func_0200365c(void *source, u32 paletteOffset, u32 byteCount) {
+    /* Upload sub-engine BG palette data using 16-bit DMA for larger transfers. */
+    s32 dmaChannel = data_02145ba4;
+    if (dmaChannel != -1 && byteCount > VRAM_UPLOAD_DMA16_THRESHOLD) {
+        func_02008690(dmaChannel, source, PALETTE_RAM_SUB + paletteOffset, byteCount, 1);
     } else {
-        func_02008e08(src, 0x05000400 + offset, size);
+        func_02008e08(source, PALETTE_RAM_SUB + paletteOffset, byteCount);
     }
 }
 
