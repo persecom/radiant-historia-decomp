@@ -7,4 +7,9 @@ enum BattleArtLevelLayout {
     BATTLE_ART_LEVEL_LEVEL = 2,
     BATTLE_ART_LEVEL_PATH_CAPACITY = 0x20
 };
+/* Three consecutive effects grant a damage bonus against the corresponding unit type. */
+enum BattleTypeBonusEffects {
+    BATTLE_TYPE_BONUS_EFFECT_FIRST = 0xd3,
+    BATTLE_TYPE_BONUS_EFFECT_COUNT = 3
+};
 #endif
