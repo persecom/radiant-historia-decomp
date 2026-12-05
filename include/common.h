@@ -5110,6 +5110,15 @@ enum PartySaveBodyLayout {
     PARTY_BODY_MANA_SKILLS = 0x6c,
     PARTY_EQUIPMENT_COUNT = 8, PARTY_SKILL_COUNT = 30, PARTY_MANA_SKILL_COUNT = 15
 };
+/* Sound FIFO callback tokens contain a slot byte and a generation byte. */
+typedef struct SoundFifoCallbackSlot {
+    void (*callback)(void *);
+    void *argument;
+    u8 generation;
+    u8 padding[3];
+} SoundFifoCallbackSlot;
+enum { SOUND_FIFO_CALLBACK_SLOT_BYTES = 12 };
+
 typedef struct PartySaveSlot {
     u8 pad0[0x44];
     u32 skill_mask;     /* +0x44: bits for skills 11..40 */
