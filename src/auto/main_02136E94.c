@@ -565,16 +565,17 @@ void *func_02137d44(void *arg0) {
     return ret;
 }
 
-void *func_02137d68(void *arg0) {
-    if (arg0 == NULL) {
+/* Return the ring buffer's backing storage after validating its handle. */
+void *func_02137d68(void *ring) {
+    if (ring == NULL) {
         func_02137250(data_0215c55c, data_0215c568);
         return NULL;
     }
-    if (*(void **)((u8 *)arg0 + 4) == NULL) {
+    if (*(void **)((u8 *)ring + SJRBF_VALID) == NULL) {
         func_02137250(data_0215c584, data_0215c590);
         return NULL;
     }
-    return *(void **)((u8 *)arg0 + 0x1c);
+    return *(void **)((u8 *)ring + SJRBF_BUFFER);
 }
 
 extern void *func_02137de0(void *);
