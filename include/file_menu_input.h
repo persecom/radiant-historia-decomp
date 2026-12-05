@@ -33,6 +33,12 @@ enum FileMenuPulseConstants {
     FILE_MENU_PULSE_RISING = 0, FILE_MENU_PULSE_FALLING = 1,
     FILE_MENU_PULSE_MAX = 0xff
 };
+/* The blocking load selects either the loaded game or fresh save defaults. */
+enum FileMenuLoadResult {
+    FILE_MENU_LOAD_RESTORED = 1,
+    FILE_MENU_LOAD_DEFAULTS = 2,
+    FILE_MENU_LOAD_BUSY = 1
+};
 /* Both display engines fade while the file menu starts and finishes. */
 enum FileMenuRunConstants {
     FILE_MENU_DISPLAY_MASK = 3, FILE_MENU_FADE_IN_FRAMES = 10,
