@@ -178,13 +178,14 @@ void *func_02032b98(u8 *action, u8 *targetActor, s32 primaryTarget) {
     return NULL;
 }
 
-s32 func_02032c14(u8 *arg0, void *arg1) {
-    u8 *node = *(u8 **)(arg0 + 0x28);
-    while (node != NULL) {
-        if (*(void **)node == arg1) {
+/* Return whether the actor is absent from the battle action's target list. */
+s32 func_02032c14(u8 *action, void *targetActor) {
+    u8 *targetEntry = *(u8 **)(action + BATTLE_ACTION_TARGET_LIST);
+    while (targetEntry != NULL) {
+        if (*(void **)targetEntry == targetActor) {
             return 0;
         }
-        node = *(u8 **)(node + 0x18);
+        targetEntry = *(u8 **)(targetEntry + BATTLE_ACTION_TARGET_LINK_OFFSET + 4);
     }
     return 1;
 }
