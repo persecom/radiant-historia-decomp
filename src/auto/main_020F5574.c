@@ -183,9 +183,10 @@ void func_020f58c0(u8 *runner) {
     }
 }
 
-void func_020f5914(u8 *p, s32 a, s32 b, s32 c, s32 d, s32 e) {
-    *(s32 *)(p + 0x130) = a;
-    func_020a9830(p + 0x144, p + 0x12c, b, c, d, e);
+/* Bind the script runner's drawable and start its scheduled text printer. */
+void func_020f5914(u8 *runner, s32 drawable, s32 unk20, s32 unk24, s32 startX, s32 startY) {
+    *(s32 *)(runner + SCRIPT_RUNNER_TEXT_DRAWABLE) = drawable;
+    func_020a9830(runner + SCRIPT_RUNNER_CALLBACK, runner + SCRIPT_RUNNER_TEXT_STATE, unk20, unk24, startX, startY);
 }
 
 /* Decode the current numeric script operand, resolving variable and coordinate prefixes. */
