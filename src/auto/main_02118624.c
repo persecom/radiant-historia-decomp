@@ -349,13 +349,14 @@ void func_02118f24(void *animation) {
     }
 }
 #pragma opt_propagation on
-void func_02119000(u8 *arg0, void *arg1, void *arg2) {
-    u8 *p = arg0;
-    *(void **)(p + 0x34) = arg2;
-    *(s32 *)(p + 0x38) = -1;
-    func_02118eec((u32 *)(p + 0x3c), 1);
-    func_02117d9c(p);
-    func_021190bc(p, arg1);
+/* Initialize cell animation without a VRAM transfer handle and apply its first sequence frame. */
+void func_02119000(u8 *animationStorage, void *sequence, void *cellBank) {
+    u8 *animation = animationStorage;
+    *(void **)(animation + CELL_ANIM_BANK) = cellBank;
+    *(s32 *)(animation + CELL_ANIM_TRANSFER_HANDLE) = -1;
+    func_02118eec((u32 *)(animation + CELL_ANIM_TRANSFORM), 1);
+    func_02117d9c(animation);
+    func_021190bc(animation, sequence);
 }
 
 /* Initialize a cell animation, its VRAM transfer destinations, and its starting sequence. */
