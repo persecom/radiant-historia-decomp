@@ -411,11 +411,12 @@ u32 func_02133750(void *text, void *secondValueOut) {
 void func_021337c4(void) {
 }
 
+/* Invoke the currently empty service hook for each active MF CI file record. */
 void func_021337c8(void) {
-    s32 i;
-    for (i = 0; i < 10; i++) {
-        if (data_02174d6c[i].active != 0) {
-            ((void (*)(void *))func_021337c4)(&data_02174d6c[i]);
+    s32 fileIndex;
+    for (fileIndex = 0; fileIndex < MF_CI_FILE_CAPACITY; fileIndex++) {
+        if (data_02174d6c[fileIndex].active != 0) {
+            ((void (*)(void *))func_021337c4)(&data_02174d6c[fileIndex]);
         }
     }
 }
