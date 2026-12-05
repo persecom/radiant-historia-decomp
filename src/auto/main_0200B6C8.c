@@ -75,14 +75,15 @@ s32 func_0200b77c(const char *str, s32 pos) {
     return (pos - 1) - (((pos - 1) - i) & 1);
 }
 
-s32 func_0200b7bc(const char *str, s32 pos) {
-    s32 c;
-    while ((c = str[pos]) != '\0' && (u8)c != '/' && (u8)c != '\\') {
-        s32 step = ((u32)(((u8)c ^ 0x20) - 0xa1) < 0x3c) ? 1 : 0;
-        pos += 1;
-        pos += step;
+s32 func_0200b7bc(const char *path, s32 position) {
+    /* Find the next path separator or terminator, skipping Shift-JIS trail bytes. */
+    s32 character;
+    while ((character = path[position]) != '\0' && (u8)character != '/' && (u8)character != '\\') {
+        s32 trailByteCount = ((u32)(((u8)character ^ 0x20) - 0xa1) < 0x3c) ? 1 : 0;
+        position += 1;
+        position += trailByteCount;
     }
-    return pos;
+    return position;
 }
 
 s32 func_0200b810(const char *str, s32 pos) {
