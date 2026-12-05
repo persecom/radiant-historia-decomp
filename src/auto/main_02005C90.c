@@ -415,16 +415,17 @@ void func_020063c8(void) {
 
 extern void func_02006440(void *);
 extern void func_0200661c(void);
-void func_020063e8(void *arg0, s32 arg1) {
-    u8 *p = (u8 *)arg0;
+void func_020063e8(void *threadContext, s32 exitValue) {
+    /* Run thread exit cleanup directly or through a restored context with IRQs disabled. */
+    u8 *context = (u8 *)threadContext;
     if (data_0215cde4[5] != 0) {
-        func_02006844(p, func_02006440);
-        *(u32 *)p = *(u32 *)p | 0x80;
-        *(u32 *)(p + 4) = (u32)arg1;
-        *(u32 *)(p + 0x64) = 1;
-        func_020068fc(p);
+        func_02006844(context, func_02006440);
+        *(u32 *)context = *(u32 *)context | ARM_CONTEXT_IRQ_DISABLED;
+        *(u32 *)(context + OS_THREAD_ARGUMENT) = (u32)exitValue;
+        *(u32 *)(context + OS_THREAD_STATE) = THREAD_STATE_READY;
+        func_020068fc(context);
     } else {
-        func_02006440((void *)(u32)arg1);
+        func_02006440((void *)(u32)exitValue);
     }
 }
 
