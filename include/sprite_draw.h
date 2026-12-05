@@ -50,5 +50,13 @@ enum CellRendererResetConstants {
 /* Cell hooks receive the renderer, surface, cell, and active affine transform. */
 typedef void (*CellDrawCallback)(void *renderer, void *surface, s32 cellAddress, void *transform);
 enum { CELL_SURFACE_AFTER_CELL_CALLBACK = 0x3c };
+/* End-of-pass state tracked by the cell renderer. */
+enum CellRendererEndLayout {
+    CELL_RENDERER_END_FLAGS = 0x7c,
+    CELL_RENDERER_ACTIVE_SURFACE = 0x74,
+    CELL_RENDERER_END_CLEAR_CACHE = 1,
+    CELL_RENDERER_END_RELEASE_SURFACE = 2,
+    CELL_RENDERER_GEOMETRY_POP_REGISTER = 0x04000448
+};
 #endif
 
