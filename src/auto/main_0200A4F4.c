@@ -64,10 +64,11 @@ s32 func_0200a4f4(u8 *arg0) {
     return *(s32 *)(arg0 + 0x38);
 }
 
-void func_0200a4fc(u8 *arg0, s32 arg1, u32 arg2) {
+/* Publish a wave archive entry under the sound mutex and clean its data cache line. */
+void func_0200a4fc(u8 *waveArchive, s32 waveIndex, u32 waveOffsetOrAddress) {
     func_0200986c();
-    *(u32 *)(arg0 + arg1 * 4 + 0x3c) = arg2;
-    func_02006da8(arg0 + 0x3c + arg1 * 4, 4);
+    *(u32 *)(waveArchive + waveIndex * 4 + WAVE_ARCHIVE_TABLE) = waveOffsetOrAddress;
+    func_02006da8(waveArchive + WAVE_ARCHIVE_TABLE + waveIndex * 4, 4);
     func_02009880();
 }
 
