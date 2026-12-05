@@ -396,20 +396,21 @@ u32 func_02138618(void) {
     return 0;
 }
 
-s32 func_02138658(s32 *arg0) {
-    s32 ret;
-    if (data_02176644[2] != 0) {
-        ret = ((s32 (*)(void *))data_02176644[2])(arg0);
+/* Atomically set a flag to one and report whether it was previously clear. */
+s32 func_02138658(s32 *flag) {
+    s32 acquired;
+    if (data_02176644[SVM_TEST_AND_SET_CALLBACK] != 0) {
+        acquired = ((s32 (*)(void *))data_02176644[SVM_TEST_AND_SET_CALLBACK])(flag);
     } else {
         func_0213807c();
-        ret = 1;
-        if (*arg0 == 1) {
-            ret = 0;
+        acquired = 1;
+        if (*flag == 1) {
+            acquired = 0;
         }
-        *arg0 = 1;
+        *flag = 1;
         func_0213808c();
     }
-    return ret;
+    return acquired;
 }
 
 void *func_021386a8(void *arg0, u32 arg1) {
