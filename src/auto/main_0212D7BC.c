@@ -164,14 +164,15 @@ void func_0212da70(void *arg0, u32 arg1, u32 arg2, u32 arg3, u64 arg4) {
     func_0212e5ac();
 }
 
-void func_0212dabc(void *arg0, u32 arg1, u32 arg2, u32 arg3, u64 arg4) {
+void func_0212dabc(void *reader, u32 filename, u32 openMode, u32 startSector, u64 byteCount) {
+    /* Queue a buffered file open with its starting sector and rounded-up sector count. */
     func_0212e57c();
-    *(u32 *)((u8 *)arg0 + 0xc) = arg3;
-    *(u64 *)((u8 *)arg0 + 0x10) = arg4;
-    *(u32 *)((u8 *)arg0 + 0x18) = (u32)(((s64)arg4 + 0x7ff) / 0x800);
-    *(u32 *)((u8 *)arg0 + 0x54) = arg1;
-    *(u32 *)((u8 *)arg0 + 0x58) = arg2;
-    *(u8 *)((u8 *)arg0 + 0x49) = 1;
+    *(u32 *)((u8 *)reader + BUFFERED_READ_START_SECTOR) = startSector;
+    *(u64 *)((u8 *)reader + BUFFERED_READ_TOTAL_BYTES) = byteCount;
+    *(u32 *)((u8 *)reader + BUFFERED_READ_TOTAL_SECTORS) = (u32)(((s64)byteCount + (BUFFERED_READ_SECTOR_SIZE - 1)) / BUFFERED_READ_SECTOR_SIZE);
+    *(u32 *)((u8 *)reader + BUFFERED_READ_FILENAME) = filename;
+    *(u32 *)((u8 *)reader + BUFFERED_READ_OPEN_MODE) = openMode;
+    *(u8 *)((u8 *)reader + BUFFERED_READ_OPEN_REQUESTED) = 1;
     func_0212e588();
 }
 
