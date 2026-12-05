@@ -250,26 +250,27 @@ void *func_02116b1c(void *list, void *block) {
     return prev;
 }
 
-void *func_02116b44(void *list, void *target, void *prev) {
-    u8 *l = (u8 *)list;
-    u8 *t = (u8 *)target;
-    u8 *p = (u8 *)prev;
-    u8 *next;
-    *(u8 **)(t + 8) = p;
-    if (p != NULL) {
-        next = *(u8 **)(p + 0xc);
-        *(u8 **)(p + 0xc) = t;
+void *func_02116b44(void *list, void *block, void *previous) {
+    /* Insert a block after previous, or at the head when previous is NULL. */
+    ExpHeapBlockList *blockList = (ExpHeapBlockList *)list;
+    ExpHeapFreeBlock *insertedBlock = (ExpHeapFreeBlock *)block;
+    ExpHeapFreeBlock *previousBlock = (ExpHeapFreeBlock *)previous;
+    ExpHeapFreeBlock *nextBlock;
+    insertedBlock->prev = previousBlock;
+    if (previousBlock != NULL) {
+        nextBlock = previousBlock->next;
+        previousBlock->next = insertedBlock;
     } else {
-        next = *(u8 **)(l + 0);
-        *(u8 **)(l + 0) = t;
+        nextBlock = blockList->head;
+        blockList->head = insertedBlock;
     }
-    *(u8 **)(t + 0xc) = next;
-    if (next != NULL) {
-        *(u8 **)(next + 8) = t;
+    insertedBlock->next = nextBlock;
+    if (nextBlock != NULL) {
+        nextBlock->prev = insertedBlock;
     } else {
-        *(u8 **)(l + 4) = t;
+        blockList->tail = insertedBlock;
     }
-    return t;
+    return insertedBlock;
 }
 
 void *func_02116b74(void *region, u16 signature) {
