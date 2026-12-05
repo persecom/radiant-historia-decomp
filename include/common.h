@@ -3612,6 +3612,11 @@ typedef struct ExpHeapFreeBlock {
     struct ExpHeapFreeBlock *prev;
     struct ExpHeapFreeBlock *next;
 } ExpHeapFreeBlock;
+/* Both free and used block chains have a head and tail, with links in each header. */
+typedef struct ExpHeapBlockList {
+    ExpHeapFreeBlock *head;
+    ExpHeapFreeBlock *tail;
+} ExpHeapBlockList;
 /* Emulator sound support query port and request code. */
 enum EmulatorSoundQuery {
     EMULATOR_SOUND_QUERY_PORT = 0x04fff200,
