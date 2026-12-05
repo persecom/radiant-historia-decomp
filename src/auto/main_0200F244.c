@@ -491,14 +491,15 @@ BOOL func_0200fba4(void) {
     return (*(u32 *)(data_0215f120 + 4) & 4) == 0;
 }
 
+/* Initialize card ownership with no owner, no nesting, and an empty wait queue. */
 s32 func_0200fbc0(void) {
-    u32 *p = (u32 *)data_0215f120;
+    u32 *card = (u32 *)data_0215f120;
     s32 zero = 0;
-    p[5] = -3;
-    p[6] = zero;
-    p[9] = zero;
-    p[8] = zero;
-    p[7] = zero;
+    card[CARD_LOCK_OWNER / sizeof(u32)] = CARD_LOCK_NO_OWNER;
+    card[CARD_LOCK_DEPTH / sizeof(u32)] = zero;
+    card[CARD_LOCK_TARGET / sizeof(u32)] = zero;
+    card[(CARD_LOCK_WAIT_QUEUE + sizeof(u32)) / sizeof(u32)] = zero;
+    card[CARD_LOCK_WAIT_QUEUE / sizeof(u32)] = zero;
     return zero;
 }
 
