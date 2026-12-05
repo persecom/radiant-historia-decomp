@@ -299,12 +299,13 @@ s32 func_020a6dd8(u32 operation, u32 actionMask) {
     return 0;
 }
 
-void *func_020a6e50(void *arg0) {
-    u8 *p = func_0210c594(0x3c, data_02155c3c);
-    *(u32 *)(p + 0x18) = 0x1000;
-    *(u32 *)(p + 0x1c) = 0x1000;
-    func_021167f0(arg0, p);
-    return p;
+/* Allocate a zeroed sprite at unit scale and append it to the sprite list. */
+void *func_020a6e50(void *spriteList) {
+    u8 *sprite = func_0210c594(0x3c, data_02155c3c);
+    *(u32 *)(sprite + UI_SPRITE_SCALE_X) = 0x1000;
+    *(u32 *)(sprite + UI_SPRITE_SCALE_Y) = 0x1000;
+    func_021167f0(spriteList, sprite);
+    return sprite;
 }
 
 /* Unlink and free every object in the list, leaving its header empty. */
