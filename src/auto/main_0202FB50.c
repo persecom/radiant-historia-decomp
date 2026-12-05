@@ -293,13 +293,14 @@ void *func_0203053c(void) {
     return ptr;
 }
 
-void func_02030574(u8 *arg0) {
-    void *ptr;
-    while ((ptr = *(void **)(arg0 + 8)) != NULL) {
-        func_020305b0(arg0, ptr);
+void func_02030574(u8 *statusIcons) {
+    /* Remove every status icon and free its owning container. */
+    void *iconNode;
+    while ((iconNode = *(void **)(statusIcons + BATTLE_STATUS_ICON_LIST)) != NULL) {
+        func_020305b0(statusIcons, iconNode);
     }
-    if (arg0 != NULL) {
-        func_0210c5dc(arg0);
+    if (statusIcons != NULL) {
+        func_0210c5dc(statusIcons);
     }
 }
 
