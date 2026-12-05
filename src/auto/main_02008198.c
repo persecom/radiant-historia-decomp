@@ -248,13 +248,14 @@ u32 func_02008474(volatile u32 *event, u32 pattern, s32 mode, u32 clearBitPatter
 }
 
 extern void func_02006560(void *, u32);
-void func_0200851c(u8 *arg0, u32 arg1) {
-    u32 irq = func_02008128();
-    if (arg1 != 0) {
-        *(u32 *)arg0 |= arg1;
-        func_02006560(arg0 + 4, *(u32 *)arg0);
+void func_0200851c(u8 *event, u32 flags) {
+    /* Set event bits and wake waiting threads while interrupts are disabled. */
+    u32 interruptState = func_02008128();
+    if (flags != 0) {
+        *(u32 *)event |= flags;
+        func_02006560(event + 4, *(u32 *)event);
     }
-    func_0200813c(irq);
+    func_0200813c(interruptState);
 }
 
 void func_02008558(u8 arg0) {
