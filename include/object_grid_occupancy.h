@@ -14,4 +14,6 @@ enum ObjectGridPointTransform {
     OBJECT_GRID_POINT_SCALE = 0x6c, OBJECT_GRID_POINT_SCALE_ONE = 4096,
     OBJECT_GRID_POINT_BIAS_X = 32, OBJECT_GRID_POINT_BIAS_Y = 20
 };
+/* Selection queue nodes use the next link at byte 8. */
+enum { OBJECT_GRID_SELECTION_QUEUE = 0x13c8 };
 #endif
