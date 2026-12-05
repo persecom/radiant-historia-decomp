@@ -12,8 +12,6 @@ extern void func_020a9830(void *,void *,s32,s32,s32,s32);
 extern void func_020a9610(void *,void *,void *,void *,s32,s32);
 
 #include "backup_message.h"
-#define field_3c complete
-#define field_184 showMessage
 typedef BackupMessageState Unk_021769fc;
 
 extern Unk_021769fc *data_021769fc;
@@ -107,7 +105,7 @@ s32 func_02139fc4(void) {
     func_0210968c(3, 0, 30);
     func_02109790(3);
     for (;;) {
-        if (data_021769fc->field_3c != 0) break;
+        if (data_021769fc->complete != 0) break;
         func_0210dc88();
     }
     func_0210968c(3, -16, 20);
@@ -119,11 +117,11 @@ s32 func_02139fc4(void) {
 }
 
 void func_0213a06c(void) {
-    if (data_021769fc->field_184 != 0) return;
+    if (data_021769fc->showMessage != 0) return;
     if (func_0210723c() == 0) {
-        data_021769fc->field_184++;
+        data_021769fc->showMessage++;
     } else {
-        data_021769fc->field_3c = 1;
+        data_021769fc->complete = 1;
     }
 }
 
@@ -135,7 +133,7 @@ extern void func_0209250c(int,int,int,int,int,int,int,int,int,int,int,int,int);
 extern void func_020a8810(void *, int);
 /* Draw the backup message panel and position its four text lines while the message is visible. */
 void func_0213a0b4(void) {
-if(data_021769fc->field_184 != BACKUP_MESSAGE_SHOW) return;
+if(data_021769fc->showMessage != BACKUP_MESSAGE_SHOW) return;
 func_0209250c(1,1,0x20,0x30,0xc2,0x38,8,16,2,2,2,2,0x66);
 func_0213a248(0,(40 << 12),(56 << 12),BACKUP_MESSAGE_TEXT_Z,(void *)14,0,0,0);
 *(s32 *)(*(u8 **)((u8 *)data_021769fc+BACKUP_MESSAGE_LINE_TEXTURE+0*BACKUP_MESSAGE_LINE_STRIDE)+0x40)=1;
