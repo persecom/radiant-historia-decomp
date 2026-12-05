@@ -36,4 +36,9 @@ enum FontTiledSurfaceLayout {
     FONT_TILE_BYTES = 32, FONT_DIRTY_BITMAP_HEADER_WORDS = 2,
     FONT_BG_TILE_TRANSFER_KIND = 0x23, FONT_TRANSFER_CONTEXT_WORDS = 4
 };
+/* Dirty bitmap header followed by packed dirty bits. */
+enum FontDirtyBitmapLayout {
+    FONT_DIRTY_BITMAP_BYTE_COUNT = 4,
+    FONT_DIRTY_BITMAP_BITS = 8
+};
 #endif
