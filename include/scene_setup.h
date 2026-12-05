@@ -37,4 +37,10 @@ enum SceneSpriteReferenceLayout {
     SCENE_SPRITE_REFERENCE_OBJECT = 4,
     SCENE_REFERENCED_SPRITE_FLAGS = 0x18, SCENE_REFERENCED_SPRITE_ACTIVE = 1
 };
+/* Selection scene text lookup and refresh flag. */
+enum SceneSelectionTextLayout {
+    SCENE_TEXT_SELECTED_ID = 0xd4, SCENE_TEXT_ENTRY_LIST = 0x124,
+    SCENE_TEXT_DISPLAY = 0x18c, SCENE_TEXT_FLAGS = 0x19c,
+    SCENE_TEXT_REFRESH = 0x20
+};
 #endif
