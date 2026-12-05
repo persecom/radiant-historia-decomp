@@ -338,9 +338,10 @@ void func_021283a0(u32 handleValue, u32 channelValue, u32 panValue) {
 }
 
 extern void func_021284e0(u8 *, s16);
-void func_021284bc(void *arg0, void *arg1) {
+/* Set ADX playback volume between the platform's entry and exit hooks. */
+void func_021284bc(void *player, void *volume) {
     func_0212a9f4();
-    ((void (*)(void *, void *))func_021284e0)(arg0, arg1);
+    ((void (*)(void *, void *))func_021284e0)(player, volume);
     func_0212a9f8();
 }
 
