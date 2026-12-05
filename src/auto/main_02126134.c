@@ -300,11 +300,12 @@ s32 func_021267c8(s32 *arg0) {
     return val - (val * (s32)func_02126c90((void *)arg0[1])) / -arg0[0x17];
 }
 
-s32 func_02126804(s32 *arg0) {
-    if (arg0[0x17] == 0) {
+/* Scale the fade-down duration to reverse an in-progress restoration of volume. */
+s32 func_02126804(s32 *controller) {
+    if (controller[ACSV_AUTO_FADE_DEPTH_WORD] == 0) {
         return 0;
     }
-    return arg0[0x15] - (arg0[0x16] * (s32)func_02126c90((void *)arg0[1])) / -arg0[0x17];
+    return controller[ACSV_AUTO_FADE_DOWN_TIME_WORD] - (controller[ACSV_AUTO_FADE_UP_TIME_WORD] * (s32)func_02126c90((void *)controller[ACSV_AUTO_FADE_TWEEN_WORD])) / -controller[ACSV_AUTO_FADE_DEPTH_WORD];
 }
 
 void func_02126844(void) {
