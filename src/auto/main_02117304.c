@@ -288,13 +288,14 @@ s32 func_021177c0(void *resourceFile, void **characterDataOut) {
     return 0;
 }
 
-s32 func_021177fc(void *arg0, void **arg1) {
-    u8 *r0 = func_02117904(arg0, 0x43504f53);
-    if (r0 != NULL) {
-        *arg1 = r0 + 8;
+s32 func_021177fc(void *characterFile, void **positionData) {
+    /* Return the optional CPOS payload, clearing the output when the block is absent. */
+    u8 *positionBlock = func_02117904(characterFile, NITRO_CHARACTER_POSITION_SIGNATURE);
+    if (positionBlock != NULL) {
+        *positionData = positionBlock + NITRO_RESOURCE_BLOCK_HEADER_BYTES;
         return 1;
     }
-    *arg1 = NULL;
+    *positionData = NULL;
     return 0;
 }
 
