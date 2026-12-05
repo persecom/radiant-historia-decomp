@@ -392,11 +392,12 @@ void func_0211d7a4(void) {
     p[0x3f] &= ~2;
 }
 
+/* Compute the inverse view matrix on demand and return its cached storage. */
 void *func_0211d7d4(void) {
-    u8 *p = data_021701fc;
-    if ((*(u32 *)(p + 0xfc) & 0x8) == 0) {
+    u8 *globalState = data_021701fc;
+    if ((*(u32 *)(globalState + G3D_GLB_FLAGS) & G3D_GLB_INVERSE_VIEW_VALID) == 0) {
         func_02001194(data_02170248, data_021702fc);
-        *(u32 *)(p + 0xfc) |= 0x8;
+        *(u32 *)(globalState + G3D_GLB_FLAGS) |= G3D_GLB_INVERSE_VIEW_VALID;
     }
     return data_021702fc;
 }
