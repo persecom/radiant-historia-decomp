@@ -1,6 +1,7 @@
 /* 58 functions from 0x0212E764 to 0x0212F760 (main), found by ds-decomp. */
 #include "common.h"
 #include "cri_key_hash.h"
+#include "adx_header.h"
 typedef struct { u32 words[9]; } Config_0212e860;
 typedef struct { s32 ptr, len; } Buffer_0212f178;
 typedef struct { s32 f0, f4, f8, fc, f10; } S_0212f3fc;
@@ -141,12 +142,13 @@ void *func_0212f468(void *arg0) {
     return *(void **)((u8 *)arg0 + 0x10);
 }
 
-BOOL func_0212f470(u8 *arg0) {
-    void *obj = *(void **)(arg0 + 4);
-    Unk_0212f038 *vtbl = *(Unk_0212f038 **)obj;
-    BOOL one = TRUE;
-    if (vtbl->method(obj, one) == 0 && *(u32 *)(arg0 + 0xc) == 0 && *(u32 *)(arg0 + 0x24) == 0) {
-        return one;
+/* Report exhaustion only when the stream and both buffered input layers are empty. */
+BOOL func_0212f470(u8 *reader) {
+    void *stream = *(void **)(reader + AUDIO_BIT_READER_STREAM * 4);
+    AudioBitReaderStreamVtable *vtable = *(AudioBitReaderStreamVtable **)stream;
+    BOOL inputChannel = TRUE;
+    if (vtable->availableBytes(stream, inputChannel) == 0 && *(u32 *)(reader + AUDIO_BIT_READER_BIT_COUNT * 4) == 0 && *(u32 *)(reader + AUDIO_BIT_READER_BYTES_LEFT * 4) == 0) {
+        return inputChannel;
     }
     return 0;
 }
