@@ -154,12 +154,13 @@ void func_02107aa0(s32 *uStart, s32 *vStart, s32 *uEnd, s32 *vEnd, s32 flipX, s3
     }
 }
 
-void func_02107aec(s32 *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 arg4, s32 arg5) {
-    (*arg0)--;
-    (*arg2)--;
-    if (arg4 != 0 || arg5 != 0) {
-        (*arg1)--;
-        (*arg3)--;
+void func_02107aec(s32 *uStart, s32 *vStart, s32 *uEnd, s32 *vEnd, s32 flipX, s32 flipY) {
+    /* Offset U by one texel and also offset V when either flip is enabled. */
+    (*uStart)--;
+    (*uEnd)--;
+    if (flipX != 0 || flipY != 0) {
+        (*vStart)--;
+        (*vEnd)--;
     }
 }
 
