@@ -334,16 +334,17 @@ void func_0205de08(u8 *actor) {
     }
 }
 
+/* Count enabled units in the battle scene's B8 actor list. */
 s16 func_0205de70(void) {
-    s16 count = 0;
-    u8 *node = *(u8 **)(data_02160a6c + 0xb8);
-    while (node != NULL) {
-        if (*(u32 *)(*(u8 **)(node + 0x118) + 0x70) != 0) {
-            count++;
+    s16 enabledCount = 0;
+    u8 *actor = *(u8 **)(data_02160a6c + BATTLE_SCENE_ACTORS_B8);
+    while (actor != NULL) {
+        if (*(u32 *)(*(u8 **)(actor + BATTLE_ACTOR_UNIT_OFFSET) + BATTLE_UNIT_STATUS_ENABLED) != 0) {
+            enabledCount++;
         }
-        node = *(u8 **)(node + 0x174);
+        actor = *(u8 **)(actor + BATTLE_ACTOR_NEXT_B8);
     }
-    return count;
+    return enabledCount;
 }
 
 void func_0205deb4(u8 *action) {
