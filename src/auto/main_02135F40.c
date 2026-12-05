@@ -393,9 +393,10 @@ void func_02136a9c(void) {
 
 #pragma inline_intrinsics on
 void func_02136ab4(void) {
+    /* Release a pool reference and clear all memory streams when the last user exits. */
     data_02175c60--;
     if (data_02175c60 == 0) {
-        __clear(data_02175c64, 216);
+        __clear(data_02175c64, MEMORY_STREAM_POOL_BYTES);
     }
 }
 extern s32 func_02136b34(void *, void *);
