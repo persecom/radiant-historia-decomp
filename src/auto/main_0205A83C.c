@@ -436,16 +436,17 @@ void func_0205b524(void) {
 }
 
 void func_0205b6bc(void) {
-    u8 *p = *data_02160244;
-    if (*(u8 *)(p + 0x3a) == 0) {
+    /* Clear the scene field once, then advance flow state when the selected actor's action finishes. */
+    u8 *battleFlow = *data_02160244;
+    if (*(u8 *)(battleFlow + 0x3a) == 0) {
         *(u32 *)(data_02160a6c + 0x100) = 0;
-        *(u8 *)(p + 0x3a) = 1;
+        *(u8 *)(battleFlow + 0x3a) = 1;
     }
     {
-        u8 *q = *(u8 **)(p + 0x60);
-        u8 *r = *(u8 **)(q + 0x128);
-        if (*(u32 *)(r + 0x24) == 0) {
-            *(u32 *)(p + 0xc) = 0xc;
+        u8 *actor = *(u8 **)(battleFlow + 0x60);
+        u8 *action = *(u8 **)(actor + BATTLE_ACTOR_ACTION_CONTEXT);
+        if (*(u32 *)(action + BATTLE_ACTION_NEXT_STATE) == 0) {
+            *(u32 *)(battleFlow + 0xc) = 0xc;
         }
     }
 }
