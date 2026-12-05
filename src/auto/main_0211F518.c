@@ -389,13 +389,14 @@ func_021205ec(0x16,clip,16);
 *(u8 **)p+=3;
 }
 #pragma pop
+/* Wait for an active transfer, submit buffered geometry words, then clear their count. */
 void func_021204a8(void) {
- u8 *p;
- if (*(s32 *)(data_02173164+4)!=0) func_02120500();
- p=*(u8 **)data_02173164;
- if(p==0 || *(s32 *)p==0) return;
- func_02008e50(p+4,(void *)0x4000400,*(s32 *)p*4);
- **(s32 **)data_02173164=0;
+    u8 *commandBuffer;
+    if (*(s32 *)(data_02173164 + 4) != 0) func_02120500();
+    commandBuffer = *(u8 **)data_02173164;
+    if (commandBuffer == 0 || *(s32 *)commandBuffer == 0) return;
+    func_02008e50(commandBuffer + 4, (void *)GEOMETRY_FIFO_REGISTER, *(s32 *)commandBuffer * 4);
+    **(s32 **)data_02173164 = 0;
 }
 
 void func_02120500(void) {
