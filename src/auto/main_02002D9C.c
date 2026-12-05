@@ -73,12 +73,13 @@ void func_02002e58(void) {
     *(volatile u32 *)G3_MATRIX_IDENTITY_REGISTER = 0;
 }
 
-void func_02002ee8(s32 arg0, u32 arg1, u32 arg2, u16 arg3) {
-    if (arg0) {
-        *(volatile u16 *)0x0400035c = arg3;
-        *(volatile u16 *)0x04000060 = (*(volatile u16 *)0x04000060 & ~0x3f40) | ((arg2 << 8) | (arg1 << 6) | 0x80);
+/* Enable fog with the requested blend mode, density slope and depth offset, or disable it. */
+void func_02002ee8(s32 enabled, u32 blendMode, u32 densitySlope, u16 depthOffset) {
+    if (enabled) {
+        *(volatile u16 *)GX_FOG_OFFSET_REGISTER = depthOffset;
+        *(volatile u16 *)GX_FRAME_DISP3DCNT = (*(volatile u16 *)GX_FRAME_DISP3DCNT & ~GX_FOG_CONTROL_MASK) | ((densitySlope << GX_FOG_SLOPE_SHIFT) | (blendMode << GX_FOG_MODE_SHIFT) | GX_FOG_ENABLE);
     } else {
-        *(volatile u16 *)0x04000060 &= 0xcf7f;
+        *(volatile u16 *)GX_FRAME_DISP3DCNT &= GX_FOG_DISABLE_MASK;
     }
 }
 
