@@ -65,8 +65,8 @@ void func_020ee6c8(u32 arg0) {
     struct {u32 low:8;u32 size:24;} header;
     u8 *decoded, *packed;
     u8 *src, *dst;
-    s32 zero = 0;
     void *file = 0;
+    s32 zero = 0;
     s16 width;
     s32 y, x, j, k;
     s32 height;
