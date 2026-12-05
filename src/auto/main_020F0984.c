@@ -14,13 +14,14 @@ extern void func_0210da14(void *);
 extern void func_0210db10(void *);
 extern void func_0210db58(void *);
 
-void func_020f0984(u32 *arg0) {
-    linked_list_remove(data_02160af0 + 0x64, arg0);
-    if (*(u32 *)((u8 *)arg0 + 0x10) < 0x2710) {
-        func_0210b4cc(*(void **)arg0);
+/* Unlink a model entry, release models below ID 10000, and free the entry. */
+void func_020f0984(u32 *modelEntry) {
+    linked_list_remove(data_02160af0 + 0x64, modelEntry);
+    if (*(u32 *)((u8 *)modelEntry + 0x10) < 0x2710) {
+        func_0210b4cc(*(void **)modelEntry);
     }
-    if (arg0 != NULL) {
-        func_0210c5dc(arg0);
+    if (modelEntry != NULL) {
+        func_0210c5dc(modelEntry);
     }
 }
 
