@@ -188,4 +188,10 @@ enum FsDefaultTransferLayout {
     FS_FILE_ABSOLUTE_POSITION = 0x2c,
     FS_TABLE_STORAGE_WRITE_CALLBACK = 0x24
 };
+/* Closing clears the handle's backing state and both open-kind flags. */
+enum FsCloseLayout {
+    FS_COMMAND_CLOSE_FILE = 8,
+    FS_CLOSE_BACKING_STATE = 4,
+    FS_CLOSE_HANDLE_FLAGS = 0xc
+};
 #endif
