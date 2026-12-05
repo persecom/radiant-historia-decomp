@@ -100,10 +100,11 @@ void func_02116604(void *workList, void *player) {
     func_0200813c(savedIrqState);
 }
 
-void func_02116674(void *arg0) {
-    s32 irq = func_02008128();
-    func_021167f0(data_0216cb1c, arg0);
-    func_0200813c(irq);
+/* Return a stream work item to the free pool with interrupts disabled. */
+void func_02116674(void *work) {
+    s32 interruptState = func_02008128();
+    func_021167f0(data_0216cb1c, work);
+    func_0200813c(interruptState);
 }
 
 void func_021166a0(void) {
