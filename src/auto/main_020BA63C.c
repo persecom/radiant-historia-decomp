@@ -1,5 +1,6 @@
 /* 28 functions from 0x020BA63C to 0x020BB558 (main), found by ds-decomp. */
 #include "common.h"
+#include "ui_screen_layout.h"
 
 extern void func_02110b94(void *);
 extern void func_02110d94(void *);
@@ -83,17 +84,18 @@ void func_020ba6d0(u32 selection) {
     func_020c7894(frame,1);
 }
 
-s32 func_020ba78c(u8 *arg0) {
-    u8 *obj;
-    func_02110b94(arg0);
-    *(void **)(arg0 + 0x4c) = (void *)func_020ba948;
-    *(void **)(arg0 + 0x50) = (void *)func_020baa74;
-    obj = ui_child_list_get(*(void **)(arg0 + 0x30), 0);
-    *(u16 *)(obj + 0x3e) = 0x87;
-    obj = ui_child_list_get(*(void **)(arg0 + 0x30), 3);
-    *(u16 *)(obj + 0x3e) = 0x87;
-    obj = ui_child_list_get(*(void **)(arg0 + 0x30), 2);
-    ((void (*)(u8 *, s32))(*(void **)(obj + 0x10)))(obj, 0x23);
+s32 func_020ba78c(u8 *row) {
+    /* Initialize a single-value list row, its callbacks, and its label geometry. */
+    u8 *widget;
+    func_02110b94(row);
+    *(void **)(row + UI_SCREEN_REFRESH_CALLBACK) = (void *)func_020ba948;
+    *(void **)(row + UI_SCREEN_SECONDARY_CALLBACK) = (void *)func_020baa74;
+    widget = ui_child_list_get(*(void **)(row + UI_LIST_ROW_CHILDREN), 0);
+    *(u16 *)(widget + UI_SCROLL_CHILD_WIDTH) = 0x87;
+    widget = ui_child_list_get(*(void **)(row + UI_LIST_ROW_CHILDREN), 3);
+    *(u16 *)(widget + UI_SCROLL_CHILD_WIDTH) = 0x87;
+    widget = ui_child_list_get(*(void **)(row + UI_LIST_ROW_CHILDREN), 2);
+    ((void (*)(u8 *, s32))(*(void **)(widget + UI_CHILD_SET_X)))(widget, 0x23);
     return 0;
 }
 
