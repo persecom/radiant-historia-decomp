@@ -365,13 +365,14 @@ void func_02113b58(void **arg0, s32 arg1) {
     func_021140b8(*arg0, arg1);
 }
 
-void func_02113b68(u32 arg0, u32 arg1, s32 arg2) {
-    s32 i;
-    for (i = 0; i < 16; i++) {
-        u8 *p = data_0216bfe4 + i * 0x44;
-        if (p[0x2c] != 0) {
-            if (*(u16 *)(p + 0x34) == 2 && *(u16 *)(p + 0x38) == arg0 && *(u16 *)(p + 0x3a) == arg1) {
-                func_021140b8(p, arg2);
+/* Stop active sounds carrying the requested pair of owner tags, optionally fading out. */
+void func_02113b68(u32 ownerTag, u32 instanceTag, s32 fadeFrames) {
+    s32 slotIndex;
+    for (slotIndex = 0; slotIndex < 16; slotIndex++) {
+        u8 *soundInstance = data_0216bfe4 + slotIndex * 0x44;
+        if (soundInstance[ACTIVE_SOUND_STATE] != 0) {
+            if (*(u16 *)(soundInstance + 0x34) == 2 && *(u16 *)(soundInstance + 0x38) == ownerTag && *(u16 *)(soundInstance + 0x3a) == instanceTag) {
+                func_021140b8(soundInstance, fadeFrames);
             }
         }
     }
