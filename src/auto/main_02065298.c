@@ -139,9 +139,10 @@ void *func_02065624(u16 trickId, s32 variant, void *csv) {
     return trick;
 }
 
-s32 func_02065840(s32 arg0, u32 arg1) {
-    if (arg0 == 0) {
-        switch (arg1) {
+/* Test whether mode zero uses the trick categories that also affect the primary target. */
+s32 func_02065840(s32 mode, u32 trickCategory) {
+    if (mode == 0) {
+        switch (trickCategory) {
         case 2:
         case 5:
         case 6:
