@@ -141,8 +141,9 @@ void func_02002128(s32 *arg0, s32 *arg1, s32 *arg2)
     arg2[2] = (s32)(az - bz);
 }
 #pragma optimization_level 4
-s32 func_02002158(const s32 *a, const s32 *b) {
-    return (s32)(((s64)a[0] * b[0] + (s64)a[1] * b[1] + (s64)a[2] * b[2] + 0x800) >> 12);
+s32 func_02002158(const s32 *left, const s32 *right) {
+    /* Return the rounded Q20.12 dot product of two three-dimensional vectors. */
+    return (s32)(((s64)left[0] * right[0] + (s64)left[1] * right[1] + (s64)left[2] * right[2] + FX_PROJECTION_ROUND_12) >> FX_MATRIX_FRACTION_BITS);
 }
 
 /* Compute the rounded Q20.12 cross product, allowing output to alias either input. */
