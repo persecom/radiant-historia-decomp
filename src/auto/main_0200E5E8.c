@@ -117,14 +117,15 @@ s32 func_0200e674(u32 utilityCommand, u32 commandArgument, void *registerResult,
     return func_0200e4a0(commandWords, PM_UTILITY_WORD_COUNT, registerResult, callback, callbackArgument);
 }
 
-s32 func_0200e6bc(u32 arg0, u32 arg1, void *arg2) {
-    s32 result;
-    s32 ret = func_0200e674(arg0, arg1, arg2, func_0200e314, &result);
-    if (ret != 0) {
-        return ret;
+/* Send a power-management utility request and wait for its completion result. */
+s32 func_0200e6bc(u32 utilityCommand, u32 commandArgument, void *registerResult) {
+    s32 completionResult;
+    s32 sendResult = func_0200e674(utilityCommand, commandArgument, registerResult, func_0200e314, &completionResult);
+    if (sendResult != 0) {
+        return sendResult;
     }
     func_0200e290();
-    return result;
+    return completionResult;
 }
 
 extern void func_0200ef78(void *, u32, u32, u32);
