@@ -499,17 +499,18 @@ void func_02136d38(void *arg0) {
     func_021369b4();
 }
 
-void func_02136d54(void *arg0) {
-    if (arg0 == NULL) {
+void func_02136d54(void *stream) {
+    /* Validate a memory-backed stream and rewind its available bytes and read offset. */
+    if (stream == NULL) {
         func_021369e0(data_0215bfe8, data_0215bff4);
         return;
     }
-    if (*(void **)((u8 *)arg0 + 4) == NULL) {
+    if (*(void **)((u8 *)stream + MEMORY_STREAM_ALLOCATED * 4) == NULL) {
         func_021369e0(data_0215c010, data_0215c01c);
         return;
     }
-    *(void **)((u8 *)arg0 + 0xc) = *(void **)((u8 *)arg0 + 0x18);
-    *(void **)((u8 *)arg0 + 0x10) = NULL;
+    *(void **)((u8 *)stream + MEMORY_STREAM_AVAILABLE_BYTES * 4) = *(void **)((u8 *)stream + MEMORY_STREAM_SIZE * 4);
+    *(void **)((u8 *)stream + MEMORY_STREAM_READ_OFFSET_WORD * 4) = NULL;
 }
 
 extern s32 func_02136dd8(void *, void *);
