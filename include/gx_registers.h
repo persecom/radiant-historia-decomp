@@ -190,4 +190,10 @@ enum GxMatrixResultRegisters {
     GX_CLIP_MATRIX_RESULT = 0x04000640,
     GX_VECTOR_MATRIX_RESULT = 0x04000680
 };
+/* GXSTAT matrix-stack status: reads are unavailable while a stack command is busy. */
+enum GxMatrixStackStatus {
+    GX_MATRIX_STACK_BUSY = 0x4000,
+    GX_PROJECTION_STACK_LEVEL_MASK = 0x2000,
+    GX_PROJECTION_STACK_LEVEL_SHIFT = 13
+};
 #endif
