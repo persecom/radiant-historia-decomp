@@ -6,6 +6,9 @@
 
 /* Orbit angles wrap over a full unsigned 16-bit turn. */
 #define CAMERA_HALF_TURN 0x8000
+/* Multiply 20.12 degrees by 65536/360, then round before the 44-bit shift. */
+#define CAMERA_DEGREES_TO_TURN_MULTIPLIER 0xb60b60b60bLL
+#define CAMERA_DEGREES_TO_TURN_ROUNDING 0x80000000000LL
 /* Finish tracking when the summed fixed-point axis distances are below two units. */
 #define CAMERA_TRACKING_SNAP_DISTANCE 0x2000
 
