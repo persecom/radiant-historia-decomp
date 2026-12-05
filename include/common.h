@@ -269,6 +269,16 @@ enum ItemRewardListLayout {
     ITEM_REWARD_DISTINCT_COUNT = 0xc,
     ITEM_REWARD_COUNT_MAX = 99
 };
+/* A 2D character resource owns character data, a sprite and a cell-transfer slot. */
+enum Character2DResourceLayout {
+    CHARACTER2D_RESOURCE_BYTES = 0x28,
+    CHARACTER2D_RESOURCE_FILE = 0,
+    CHARACTER2D_RESOURCE_DATA = 4,
+    CHARACTER2D_RESOURCE_SPRITE = 8,
+    CHARACTER2D_RESOURCE_TRANSFER = 0x10,
+    CHARACTER2D_RESOURCE_UNK18 = 0x18,
+    CHARACTER2D_RESOURCE_UNK1C = 0x1c
+};
 enum GraphicsResourceCleanupLayout {
     GRAPHICS_RESOURCE_SECOND_KEY = 8,
     GRAPHICS_RESOURCE_THIRD_KEY = 0x10,
