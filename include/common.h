@@ -3301,6 +3301,11 @@ enum BattleActionSetupLayout {
     BATTLE_SETUP_ACTION_MOTION_ID = 0x18,
     BATTLE_SETUP_QUEUE_SPECIAL = 0x200
 };
+/* Unit buff records combine a percentage and a flat stat adjustment. */
+enum BattleUnitBuffLayout {
+    BATTLE_UNIT_BUFF_LIST = 0xc0,
+    BATTLE_BUFF_PERCENT = 2, BATTLE_BUFF_FLAT = 4, BATTLE_BUFF_UNK_06 = 6
+};
 enum BattleActionContextLayout {
     BATTLE_ACTOR_ACTION_CONTEXT = 0x128,
     /* Actor references cleared when a participant leaves an action. */
