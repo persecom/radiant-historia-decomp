@@ -2,6 +2,7 @@
 #include "common.h"
 #include "quad_renderer.h"
 #include "battle_command.h"
+#include "scene_callbacks.h"
 extern u8 *data_02160204;
 extern u8 **data_02160244;
 s32 func_020e586c(void *, u8, u8);
@@ -333,12 +334,13 @@ extern void func_02002ee8(s32, u32, u32, u16);
 extern void func_02002f9c(void *);
 void func_020e9dc0(void);
 void func_020e9e0c(void);
-void func_020e9d0c(void *arg0) {
+/* Register the battle fog pulse update at the supplied callback priority. */
+void func_020e9d0c(void *priority) {
     if (data_02160a7c == NULL) {
         return;
     }
-    *(void **)(data_02160a7c + 0) = (void *)func_020e9e0c;
-    *(void **)(data_02160a7c + 4) = arg0;
+    *(void **)(data_02160a7c + SCENE_CALLBACK_FUNCTION) = (void *)func_020e9e0c;
+    *(void **)(data_02160a7c + SCENE_CALLBACK_PRIORITY) = priority;
     func_0210d9e4(data_02160a7c);
 }
 
