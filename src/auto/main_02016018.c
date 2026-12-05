@@ -354,20 +354,21 @@ char *func_02016f08(char *destination, const char *source, u32 byteCount) {
     return destination;
 }
 
-s32 func_02016f58(const char *str1, const char *str2, u32 n) {
-    const u8 *p1 = (const u8 *)str1;
-    const u8 *p2 = (const u8 *)str2;
-    u8 c1, c2;
-    while (n) {
-        c2 = *p2++;
-        c1 = *p1++;
-        if (c1 != c2) {
-            return c1 - c2;
+s32 func_02016f58(const char *left, const char *right, u32 remaining) {
+    /* Compare at most remaining unsigned bytes, stopping at a string terminator. */
+    const u8 *leftCursor = (const u8 *)left;
+    const u8 *rightCursor = (const u8 *)right;
+    u8 leftByte, rightByte;
+    while (remaining) {
+        rightByte = *rightCursor++;
+        leftByte = *leftCursor++;
+        if (leftByte != rightByte) {
+            return leftByte - rightByte;
         }
-        if (c1 == 0) {
+        if (leftByte == 0) {
             break;
         }
-        n--;
+        remaining--;
     }
     return 0;
 }
