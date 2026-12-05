@@ -104,18 +104,19 @@ void *func_021082ec(void) {
     return NULL;
 }
 
-void func_02108308(u8 *arg0) {
-    *(u16 *)(arg0 + 0) = 0;
-    *(u16 *)(arg0 + 2) = 0;
-    *(u32 *)(arg0 + 4) = 0x1000;
-    *(u32 *)(arg0 + 8) = 0x20000;
-    *(u32 *)(arg0 + 0xc) = 0x20000;
-    *(u32 *)(arg0 + 0x10) = 0;
-    arg0[0x14] &= ~1;
-    arg0[0x14] &= ~2;
-    arg0[0x14] |= 4;
-    *(u16 *)(arg0 + 0x16) = 0;
-    arg0[0x15] = 0x1f;
+/* Reset sprite draw parameters to the default position, unit scale, and full opacity. */
+void func_02108308(u8 *parameters) {
+    *(u16 *)(parameters + 0) = 0;
+    *(u16 *)(parameters + SPRITE_DRAW_ANGLE - SPRITE_DRAW_PARAMETERS) = 0;
+    *(u32 *)(parameters + SPRITE_DRAW_FIELD_60 - SPRITE_DRAW_PARAMETERS) = SPRITE_DRAW_UNIT_SCALE;
+    *(u32 *)(parameters + SPRITE_DRAW_X - SPRITE_DRAW_PARAMETERS) = SPRITE_DRAW_DEFAULT_POSITION;
+    *(u32 *)(parameters + SPRITE_DRAW_Y - SPRITE_DRAW_PARAMETERS) = SPRITE_DRAW_DEFAULT_POSITION;
+    *(u32 *)(parameters + SPRITE_DRAW_Z - SPRITE_DRAW_PARAMETERS) = 0;
+    parameters[SPRITE_DRAW_FLAGS - SPRITE_DRAW_PARAMETERS] &= ~SPRITE_DRAW_FLAG_0;
+    parameters[SPRITE_DRAW_FLAGS - SPRITE_DRAW_PARAMETERS] &= ~SPRITE_DRAW_FLIP;
+    parameters[SPRITE_DRAW_FLAGS - SPRITE_DRAW_PARAMETERS] |= SPRITE_DRAW_VISIBLE;
+    *(u16 *)(parameters + 0x16) = 0;
+    parameters[SPRITE_DRAW_ALPHA - SPRITE_DRAW_PARAMETERS] = SPRITE_DRAW_OPAQUE_ALPHA;
 }
 
 void *func_0210835c(void) {
