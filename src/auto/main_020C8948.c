@@ -165,31 +165,26 @@ void func_020c8ba0(void *arg0) {
     }
 }
 
-BOOL func_020c8bb4(u8 *arg0)
+BOOL func_020c8bb4(u8 *animation)
 {
-  s32 delta;
-  s32 cur = *((s32 *) (arg0 + 0x4c));
-  s32 next = cur + (*((s32 *) (arg0 + 0x58)));
-  *((s32 *) (arg0 + 0x4c)) = next;
-  cur = 0x54;
-  if ((*((s32 *) (arg0 + 0x58))) > 0)
-  {
-    if (next >= (*((s32 *) (arg0 + 0x54))))
-    {
-      *((s32 *) (arg0 + 0x4c)) = *((s32 *) (arg0 + cur));
-      *((s32 *) (arg0 + 0x58)) = 0x4c * 0;
+    /* Advance a scalar toward its target, clamping and stopping on arrival. */
+    s32 unusedStep;
+    s32 valueOrTargetOffset = *((s32 *)(animation + UI_SCALAR_VALUE));
+    s32 nextValue = valueOrTargetOffset + (*((s32 *)(animation + UI_SCALAR_STEP)));
+    *((s32 *)(animation + UI_SCALAR_VALUE)) = nextValue;
+    valueOrTargetOffset = UI_SCALAR_TARGET;
+    if ((*((s32 *)(animation + UI_SCALAR_STEP))) > 0) {
+        if (nextValue >= (*((s32 *)(animation + UI_SCALAR_TARGET)))) {
+            *((s32 *)(animation + UI_SCALAR_VALUE)) = *((s32 *)(animation + valueOrTargetOffset));
+            *((s32 *)(animation + UI_SCALAR_STEP)) = UI_SCALAR_VALUE * 0;
+        }
+    } else if ((*((s32 *)(animation + UI_SCALAR_STEP))) < 0) {
+        if (nextValue <= (*((s32 *)(animation + valueOrTargetOffset)))) {
+            *((s32 *)(animation + UI_SCALAR_VALUE)) = *((s32 *)(animation + valueOrTargetOffset));
+            *((s32 *)(animation + UI_SCALAR_STEP)) = 0;
+        }
     }
-  }
-  else
-    if ((*((s32 *) (arg0 + 0x58))) < 0)
-  {
-    if (next <= (*((s32 *) (arg0 + cur))))
-    {
-      *((s32 *) (arg0 + 0x4c)) = *((s32 *) (arg0 + cur));
-      *((s32 *) (arg0 + 0x58)) = 0;
-    }
-  }
-  return FALSE;
+    return FALSE;
 }
 
 s32 func_020c8c08(u8 *widget) {
