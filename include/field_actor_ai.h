@@ -57,6 +57,8 @@ enum FieldActorTouchConstants {
 /* Links in the persistent actor list; transient instance IDs are removed on resource reset. */
 enum FieldActorListLayout {
     FIELD_MANAGER_ACTORS = 0x64,
+    FIELD_MANAGER_EFFECT_ACTORS = 0xa0,
+    FIELD_ACTOR_EFFECT_NEXT = 0x154,
     FIELD_ACTOR_PREVIOUS = 0x130,
     FIELD_ACTOR_NEXT = 0x134,
     FIELD_ACTOR_TRANSIENT_ID_BASE = 12000,
