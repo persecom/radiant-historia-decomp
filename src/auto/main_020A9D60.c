@@ -190,14 +190,15 @@ extern void *func_020aa724(void);
 extern volatile char func_020a795c(u32, u32 *, u32 *);
 extern BOOL func_020bdb30(s32, s32);
 void func_020aa1b4(void) {
-    u8 *base = data_021600e4;
-    void *node = (void *)func_020aa19c();
-    if (node == NULL) {
+    /* Remove and free the first pending cell entry from the object grid. */
+    u8 *grid = data_021600e4;
+    void *pendingCell = (void *)func_020aa19c();
+    if (pendingCell == NULL) {
         return;
     }
-    linked_list_remove(base + 0x13c8, node);
-    if (node != NULL) {
-        func_0210c5dc(node);
+    linked_list_remove(grid + OBJECT_GRID_PENDING_CELLS, pendingCell);
+    if (pendingCell != NULL) {
+        func_0210c5dc(pendingCell);
     }
 }
 
