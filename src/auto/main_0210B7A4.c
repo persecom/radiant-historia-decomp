@@ -384,12 +384,13 @@ u16 func_0210c060(void *arg0, u32 arg1) {
     return ~sum;
 }
 
-void func_0210c094(void *arg0, void *arg1, void *arg2, void *arg3) {
-    Vec a;
-    Vec b;
-    func_02002128(arg1, arg0, &a);
-    func_02002128(arg2, arg0, &b);
-    func_02002194(&a, &b, arg3);
+/* Compute the unnormalized triangle normal from the two edges at origin. */
+void func_0210c094(void *origin, void *firstVertex, void *secondVertex, void *normal) {
+    Vec firstEdge;
+    Vec secondEdge;
+    func_02002128(firstVertex, origin, &firstEdge);
+    func_02002128(secondVertex, origin, &secondEdge);
+    func_02002194(&firstEdge, &secondEdge, normal);
 }
 
 extern s32 func_02001fb0(s32, s32);
