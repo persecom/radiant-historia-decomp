@@ -5,6 +5,7 @@ typedef struct { u16 x, y; } FieldSaveHalfwordPair;
 typedef FieldSaveHalfwordPair BDPair;
 /* Field-state bit indices select a 32-bit word and a signed remainder bit position. */
 enum FieldStateBitLayout {
+    FIELD_STATE_BUFFER_BYTES = 0x1a0,
     FIELD_STATE_WORD_SHIFT = 5, FIELD_STATE_BITS_PER_WORD = 32,
     FIELD_STATE_SELECTION_MASK = 0x1c
 };
