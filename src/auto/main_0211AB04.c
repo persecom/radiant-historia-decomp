@@ -1,6 +1,7 @@
 /* 28 functions from 0x0211A178 to 0x0211B0E8 (main), found by ds-decomp. */
 #include "common.h"
 #include "gx_registers.h"
+#include "screen_blit.h"
 typedef union {
  u32 word[2];
  struct { u32 unused0:13; u32 format:1; u32 unused1:14; u32 flipX:1; u32 flipY:1; u32 size:2;
