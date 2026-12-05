@@ -17,6 +17,7 @@ extern void func_020a3bbc(int);
 extern void func_021098ac(void *);
 
 #include "textured_quad.h"
+#include "field_actor_ai.h"
 typedef BattleHudFadeQuad Unk14;
 
 typedef struct {
@@ -336,8 +337,9 @@ void func_020d2f44(u8 *actor) {
 }
 
 void func_020d30a0(void) {
-    while (data_02160a6c->unk64 != 0) {
-        func_020d2f44((u8 *)data_02160a6c->unk64);
+    /* Destroy actors from the manager list until none remain. */
+    while (*(s32 *)((u8 *)data_02160a6c + FIELD_MANAGER_ACTORS) != 0) {
+        func_020d2f44((u8 *)*(s32 *)((u8 *)data_02160a6c + FIELD_MANAGER_ACTORS));
     }
 }
 
