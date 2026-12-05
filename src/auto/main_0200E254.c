@@ -125,12 +125,13 @@ void func_0200e320(u32 arg0) {
     }
 }
 
+/* Wait until the shared VBlank counter advances. */
 void func_0200e350(void) {
-    volatile u32 v = *(volatile u32 *)0x02fffc3c;
-    u32 cur;
+    volatile u32 initialFrame = *(volatile u32 *)SYSTEM_VBLANK_COUNTER;
+    u32 currentFrame;
     for (;;) {
-        cur = *(volatile u32 *)0x02fffc3c;
-        if (v != cur) {
+        currentFrame = *(volatile u32 *)SYSTEM_VBLANK_COUNTER;
+        if (initialFrame != currentFrame) {
             break;
         }
     }
