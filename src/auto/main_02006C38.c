@@ -130,6 +130,7 @@ void func_02006e3c(void) {
     func_02006e48();
 }
 
+/* Initialize ARM9 SDK services in dependency order, then synchronize to scanline zero. */
 void func_02006e48(void) {
     func_0200a56c();
     func_02006e90();
