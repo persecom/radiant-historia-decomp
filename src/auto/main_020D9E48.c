@@ -67,15 +67,16 @@ data_02151fcc=*(u16 *)(data_02160258+FIELD_CAMERA_BASE_DISTANCE)<<12;
 return (*(u32 *)(camera+FIELD_CAMERA_DISTANCE_FLAGS)&requestedFlags)!=0;
 }
 
-BOOL func_020da008(s32 arg0) {
-    if (data_02151fcc - arg0 < 0) {
-        data_02151fcc += 0x20000;
-        if (data_02151fcc > (arg0 << 12)) data_02151fcc = arg0 << 12;
+/* Step the field-camera distance toward the requested distance and report arrival. */
+BOOL func_020da008(s32 targetDistance) {
+    if (data_02151fcc - targetDistance < 0) {
+        data_02151fcc += FIELD_CAMERA_DISTANCE_STEP_FX;
+        if (data_02151fcc > (targetDistance << FIELD_CAMERA_FRACTION_BITS)) data_02151fcc = targetDistance << FIELD_CAMERA_FRACTION_BITS;
     } else {
-        data_02151fcc -= 0x20000;
-        if (data_02151fcc < (arg0 << 12)) data_02151fcc = arg0 << 12;
+        data_02151fcc -= FIELD_CAMERA_DISTANCE_STEP_FX;
+        if (data_02151fcc < (targetDistance << FIELD_CAMERA_FRACTION_BITS)) data_02151fcc = targetDistance << FIELD_CAMERA_FRACTION_BITS;
     }
-    return data_02151fcc == (arg0 << 12);
+    return data_02151fcc == (targetDistance << FIELD_CAMERA_FRACTION_BITS);
 }
 
 /* Test whether the camera is near its target within the supplied vertical tolerance. */
