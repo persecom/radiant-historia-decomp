@@ -3937,6 +3937,12 @@ enum BattleActorMarkerLayout {
 };
 /* Battle command highlighting controls the main engine's rear-plane fog. */
 /* Action target queue nodes contain an ID, an actor pointer, and intrusive links. */
+/* Sound manager retains its archive heap and optional streaming state. */
+enum SoundManagerLayout {
+    SOUND_MANAGER_ARCHIVE_HEAP = 0,
+    SOUND_MANAGER_STREAM_STATE = 0x14
+};
+
 enum BattleActionTargetQueueLayout {
     BATTLE_ACTION_TARGET_QUEUE = 0x64,
     BATTLE_ACTION_TARGET_QUEUE_NEXT = 0xc
