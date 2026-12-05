@@ -494,17 +494,18 @@ BOOL func_02107514(u8 *resource, char *basePath) {
     return 1;
 }
 
-BOOL func_02107594(u8 *arg0, char *arg1, char *arg2, char *arg3) {
-    if (!func_02107438(arg0, arg1)) {
+BOOL func_02107594(u8 *resource, char *screenPath, char *characterPath, char *palettePath) {
+    /* Load the screen map and any requested character and palette resources. */
+    if (!func_02107438(resource, screenPath)) {
         return 0;
     }
-    if (arg2 != NULL) {
-        if (!func_02107494(arg0, arg2)) {
+    if (characterPath != NULL) {
+        if (!func_02107494(resource, characterPath)) {
             return 0;
         }
     }
-    if (arg3 != NULL) {
-        if (!func_02107514(arg0, arg3)) {
+    if (palettePath != NULL) {
+        if (!func_02107514(resource, palettePath)) {
             return 0;
         }
     }
