@@ -357,15 +357,16 @@ void *func_0203065c(u8 *unit, u16 buffId) {
 
 extern u8 *data_02160244;
 extern void func_0202e874(void *);
-void *func_02030698(u8 *arg0, u16 arg1) {
-    u8 *node = *(u8 **)(arg0 + 0xc0);
-    if (node != NULL) {
+/* Find the first buff record with the requested ID in a unit's buff list. */
+void *func_02030698(u8 *unit, u16 buffId) {
+    u8 *buff = *(u8 **)(unit + BATTLE_UNIT_BUFF_LIST);
+    if (buff != NULL) {
         do {
-            if (*(u16 *)node == arg1) {
-                return node;
+            if (*(u16 *)buff == buffId) {
+                return buff;
             }
-            node = *(u8 **)(node + 0xc);
-        } while (node != NULL);
+            buff = *(u8 **)(buff + 0xc);
+        } while (buff != NULL);
     }
     return NULL;
 }
