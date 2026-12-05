@@ -1,5 +1,6 @@
 /* 17 functions from 0x020F5574 to 0x020F6458 (main), found by ds-decomp. */
 #include "common.h"
+#include "field_save_snapshot.h"
 extern const char data_02152020[], data_02152024[], data_02152028[], data_0215202c[];
 extern const char data_02152030[],data_02152034[],data_02152038[],data_0215203c[];
 extern const char *func_0210cd20(s32,s32);
@@ -79,12 +80,13 @@ func_0200c1fc(0,scopeName);return nextState;
 #pragma opt_strength_reduction on
 #pragma opt_propagation on
 void func_020f56a4(void) {
-    *(u16 *)((u8 *)data_02160204 + 0x72) = 0x14b;
-    *(u16 *)((u8 *)data_02160204 + 0xdc) = 0xe7;
-    *(u16 *)((u8 *)data_02160204 + 0x74) = 0;
-    *(u16 *)((u8 *)data_02160204 + 0x76) = 0;
-    *(u16 *)((u8 *)data_02160204 + 0xd4) = 1;
-    *(u16 *)((u8 *)data_02160204 + 0xda) = 999;
+    /* Apply new-game field defaults, initialize the save, and restore runtime field state. */
+    *(u16 *)((u8 *)data_02160204 + FIELD_RUNTIME_AREA_TYPE) = FIELD_NEW_GAME_AREA;
+    *(u16 *)((u8 *)data_02160204 + FIELD_RUNTIME_UNK_DC) = FIELD_NEW_GAME_UNK_DC;
+    *(u16 *)((u8 *)data_02160204 + FIELD_RUNTIME_PLAYER_X) = 0;
+    *(u16 *)((u8 *)data_02160204 + FIELD_RUNTIME_PLAYER_Z) = 0;
+    *(u16 *)((u8 *)data_02160204 + FIELD_RUNTIME_EVENT_GROUP) = FIELD_NEW_GAME_EVENT_GROUP;
+    *(u16 *)((u8 *)data_02160204 + FIELD_RUNTIME_UNK_DA) = FIELD_NEW_GAME_UNK_DA;
     func_02021c7c();
     func_020bd690();
 }
