@@ -200,6 +200,7 @@ void func_020be784(void) {
     func_020bed10();
 }
 
+/* Free the field camera state and clear its global pointer. */
 void func_020be844(void) {
     if (data_0216020c == NULL) {
         return;
