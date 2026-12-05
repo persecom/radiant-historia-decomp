@@ -588,14 +588,15 @@ u32 func_020059e4(u32 interruptMask) {
     return previousMask;
 }
 
-u32 func_02005a14(u32 arg0) {
-    u16 ime = *(volatile u16 *)0x04000208;
-    *(volatile u16 *)0x04000208 = 0;
-    u32 old = *(volatile u32 *)(0x04000208 + 0xc);
-    *(volatile u32 *)(0x04000208 + 0xc) = arg0;
-    (void)*(volatile u16 *)0x04000208;
-    *(volatile u16 *)0x04000208 = ime;
-    return old;
+/* Acknowledge selected interrupt requests with interrupts disabled and return the prior flags. */
+u32 func_02005a14(u32 requestMask) {
+    u16 masterEnable = *(volatile u16 *)OS_IRQ_MASTER_ENABLE_REGISTER;
+    *(volatile u16 *)OS_IRQ_MASTER_ENABLE_REGISTER = 0;
+    u32 previousRequests = *(volatile u32 *)(OS_IRQ_MASTER_ENABLE_REGISTER + OS_IRQ_REQUEST_OFFSET);
+    *(volatile u32 *)(OS_IRQ_MASTER_ENABLE_REGISTER + OS_IRQ_REQUEST_OFFSET) = requestMask;
+    (void)*(volatile u16 *)OS_IRQ_MASTER_ENABLE_REGISTER;
+    *(volatile u16 *)OS_IRQ_MASTER_ENABLE_REGISTER = masterEnable;
+    return previousRequests;
 }
 
 extern u8 SDK_IRQ_STACKSIZE[];
