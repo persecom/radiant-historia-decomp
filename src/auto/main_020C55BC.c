@@ -314,13 +314,14 @@ void func_020c6160(void *resourceId, u16 instanceId) {
     func_021167f0((u8 *)data_021600e4 + SCENE_SPRITE_REFERENCE_LIST, reference);
 }
 
-void *func_020c61cc(u16 arg0) {
-    u8 *node = *(u8 **)((u8 *)data_021600e4 + 0x1a0);
-    while (node != NULL) {
-        if (*(u16 *)node == arg0) {
-            return *(void **)(node + 4);
+/* Find a scene-owned sprite by its reference ID. */
+void *func_020c61cc(u16 spriteId) {
+    u8 *reference = *(u8 **)((u8 *)data_021600e4 + SCENE_SPRITE_REFERENCE_LIST);
+    while (reference != NULL) {
+        if (*(u16 *)reference == spriteId) {
+            return *(void **)(reference + SCENE_SPRITE_REFERENCE_OBJECT);
         }
-        node = *(u8 **)(node + 0xc);
+        reference = *(u8 **)(reference + SCENE_SPRITE_REFERENCE_NEXT);
     }
     return NULL;
 }
