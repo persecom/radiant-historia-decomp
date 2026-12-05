@@ -257,10 +257,11 @@ void func_0208a3a4(u16 characterId) {
 }
 
 void func_0208a4ac(void) {
-    *(s16 *)(data_0216010c + 0x50e4) = 0x100;
-    *(s16 *)(data_0216010c + 0x50fa) = 0;
-    *(s16 *)(data_0216010c + 0x50f8) = 0;
-    *(s16 *)(data_0216010c + 0x50f8) |= 8;
+    /* Start the equipment name slide from the right edge of the screen. */
+    *(s16 *)(data_0216010c + EQUIPMENT_NAME_X) = 0x100;
+    *(s16 *)(data_0216010c + EQUIPMENT_NAME_SLIDE_TICK) = 0;
+    *(s16 *)(data_0216010c + EQUIPMENT_NAME_FLAGS) = 0;
+    *(s16 *)(data_0216010c + EQUIPMENT_NAME_FLAGS) |= EQUIPMENT_NAME_SLIDING;
 }
 
 /* Reload the TimeMove page's title messages and reset its twelve text printers. */
