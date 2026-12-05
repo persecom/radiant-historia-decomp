@@ -279,17 +279,18 @@ void func_020beb14(void) {
     func_02108240();
 }
 
-void func_020beb64(s32 arg0) {
-    switch (arg0) {
+void func_020beb64(s32 directionMode) {
+    /* Set the field camera's horizontal direction from the current yaw. */
+    switch (directionMode) {
     case 1: {
-        u16 idx = gCameraYaw;
-        *(s32 *)(data_0216020c + 0xc) = gSinCosTable[((idx >> 4) * 2) + 1];
-        *(s32 *)(data_0216020c + 0x14) = gSinCosTable[(idx >> 4) * 2];
+        u16 yaw = gCameraYaw;
+        *(s32 *)(data_0216020c + FIELD_CAMERA_DIRECTION_X) = gSinCosTable[((yaw >> 4) * 2) + 1];
+        *(s32 *)(data_0216020c + FIELD_CAMERA_DIRECTION_Z) = gSinCosTable[(yaw >> 4) * 2];
         break;
     }
     default:
-        *(s32 *)(data_0216020c + 0xc) = gSinCosTable[((gCameraYaw >> 4) * 2) + 1];
-        *(s32 *)(data_0216020c + 0x14) = gSinCosTable[(gCameraYaw >> 4) * 2];
+        *(s32 *)(data_0216020c + FIELD_CAMERA_DIRECTION_X) = gSinCosTable[((gCameraYaw >> 4) * 2) + 1];
+        *(s32 *)(data_0216020c + FIELD_CAMERA_DIRECTION_Z) = gSinCosTable[(gCameraYaw >> 4) * 2];
         break;
     }
 }
