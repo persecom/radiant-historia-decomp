@@ -142,7 +142,7 @@ typedef struct FsArchiveStorage {
     void *readCallback;
     void *writeCallback;
 } FsArchiveStorage;
-enum { FS_ARCHIVE_STORAGE_OFFSET = 0x28 };
+enum { FS_ARCHIVE_STORAGE_OFFSET = 0x28, FS_ARCHIVE_COMMAND_TABLE = 0x24 };
 /* Table reads keep an archive pointer and byte cursor; cached tables bypass the read callback. */
 enum FsTableReadLayout {
     FS_TABLE_CURSOR_ARCHIVE_WORD = 0, FS_TABLE_CURSOR_POSITION_WORD = 1,
