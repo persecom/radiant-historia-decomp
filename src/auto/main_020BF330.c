@@ -383,18 +383,19 @@ extern void func_0210c5dc(void *);
 extern void func_02066f9c(void);
 extern void linked_list_remove(void *, void *);
 void func_020bff30(void *arg0);
-void func_020bffb8(u32 arg0) {
-    u8 *p = data_02160214;
-    u8 *node;
-    if (p == NULL) {
+void func_020bffb8(u32 ownerAddress) {
+    /* Detach active battle popups from the specified owner. */
+    u8 *manager = data_02160214;
+    u8 *popup;
+    if (manager == NULL) {
         return;
     }
-    node = *(u8 **)(p + 0x28);
-    while (node != NULL) {
-        if (*(u32 *)(node + 0x3c) == arg0) {
-            *(u32 *)(node + 0x3c) = 0;
+    popup = *(u8 **)((BattlePopupManager *)manager)->popups;
+    while (popup != NULL) {
+        if (*(u32 *)&((BattlePopup *)popup)->owner == ownerAddress) {
+            *(u32 *)&((BattlePopup *)popup)->owner = 0;
         }
-        node = *(u8 **)(node + 0x48);
+        popup = *(u8 **)(popup + BATTLE_POPUP_NEXT);
     }
 }
 
