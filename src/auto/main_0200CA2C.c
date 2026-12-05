@@ -49,14 +49,15 @@ s32 func_0200ca2c(void *file) {
     return result;
 }
 
-s32 func_0200cab4(void *arg0) {
-    u32 r3 = *(u32 *)((u8 *)arg0 + 0x30);
-    u32 r2 = *(u32 *)((u8 *)arg0 + 0x34);
-    u32 r1 = *(u32 *)((u8 *)arg0 + 0x38);
-    *(u32 *)((u8 *)arg0 + 0x24) = r3;
-    *(u32 *)((u8 *)arg0 + 0x2c) = r3;
-    *(u32 *)((u8 *)arg0 + 0x28) = r2;
-    *(u32 *)((u8 *)arg0 + 0x20) = r1;
+/* Open the supplied file range and initialize its cursor to the range start. */
+s32 func_0200cab4(void *file) {
+    u32 rangeStart = *(u32 *)((u8 *)file + FS_OPEN_START);
+    u32 rangeEnd = *(u32 *)((u8 *)file + FS_OPEN_END_OR_ID);
+    u32 fileId = *(u32 *)((u8 *)file + FS_OPEN_FILE_ID);
+    *(u32 *)((u8 *)file + FS_FILE_RANGE_START) = rangeStart;
+    *(u32 *)((u8 *)file + FS_FILE_ABSOLUTE_POSITION) = rangeStart;
+    *(u32 *)((u8 *)file + FS_FILE_RANGE_END) = rangeEnd;
+    *(u32 *)((u8 *)file + FS_FILE_ID) = fileId;
     return 0;
 }
 
