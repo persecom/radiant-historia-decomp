@@ -116,24 +116,25 @@ u32 func_02009d2c(void) {
     return ret;
 }
 
-s32 func_02009d58(u32 arg0) {
-    s32 irq = func_02008128();
-    u32 cur = data_0215d1b8[1];
-    s32 ret;
-    if (arg0 > cur) {
-        if (arg0 - cur < 0x80000000U) {
-            ret = 0;
+s32 func_02009d58(u32 commandTag) {
+    /* Test sound command completion using a wraparound-safe comparison of sequence tags. */
+    s32 interruptState = func_02008128();
+    u32 completedTag = data_0215d1b8[1];
+    s32 completed;
+    if (commandTag > completedTag) {
+        if (commandTag - completedTag < 0x80000000U) {
+            completed = 0;
         } else {
-            ret = 1;
+            completed = 1;
         }
     } else {
-        ret = 1;
-        if (cur - arg0 >= 0x80000000U) {
-            ret = 0;
+        completed = 1;
+        if (completedTag - commandTag >= 0x80000000U) {
+            completed = 0;
         }
     }
-    func_0200813c(irq);
-    return ret;
+    func_0200813c(interruptState);
+    return completed;
 }
 
 u32 func_02009da8(void) {
