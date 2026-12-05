@@ -224,13 +224,14 @@ void func_020a6c74(void *arg0, u16 arg1, u16 arg2) {
     }
 }
 
-void *func_020a6ca0(u16 arg0) {
-    u8 *node = *(u8 **)(data_021600e4 + 0x118);
-    while (node != NULL) {
-        if (*(u16 *)node == arg0) {
-            return node;
+/* Find a world-map route by its identifier in the active route list. */
+void *func_020a6ca0(u16 routeId) {
+    u8 *route = *(u8 **)(data_021600e4 + WORLD_MAP_ROUTE_LIST);
+    while (route != NULL) {
+        if (*(u16 *)route == routeId) {
+            return route;
         }
-        node = *(u8 **)(node + 0x14);
+        route = *(u8 **)(route + WORLD_ROUTE_NEXT);
     }
     return NULL;
 }
