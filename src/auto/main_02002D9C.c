@@ -542,11 +542,12 @@ s32 func_0200308c(s32 *arg0) {
     return 0;
 }
 
-s32 func_020030b8(s32 *arg0) {
-    if (*(volatile u32 *)0x04000600 & 0x4000) {
+/* Read the projection stack level, returning -1 while a matrix-stack command is busy. */
+s32 func_020030b8(s32 *projectionLevel) {
+    if (*(volatile u32 *)GX_GEOMETRY_STATUS_REGISTER & GX_MATRIX_STACK_BUSY) {
         return -1;
     }
-    *arg0 = (*(volatile u32 *)0x04000600 & 0x2000) >> 13;
+    *projectionLevel = (*(volatile u32 *)GX_GEOMETRY_STATUS_REGISTER & GX_PROJECTION_STACK_LEVEL_MASK) >> GX_PROJECTION_STACK_LEVEL_SHIFT;
     return 0;
 }
 
