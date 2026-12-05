@@ -181,15 +181,16 @@ extern void func_020ca010(void);
 extern s32 data_02162868;
 extern s32 data_0216bf84;
 extern u8 *data_02160234;
-u8 *func_020c9b24(u8 *arg0, s32 arg1, s32 arg2) {
-    u8 *obj = (*(u8 ***)arg0)[arg1];
-    if (obj != NULL) {
-        return obj;
+u8 *func_020c9b24(u8 *childList, s32 childIndex, s32 widgetType) {
+    /* Return the cached child, or allocate and initialize it in its slot. */
+    u8 *widget = (*(u8 ***)childList)[childIndex];
+    if (widget != NULL) {
+        return widget;
     }
-    obj = func_020c641c(arg2);
-    (*(u8 ***)arg0)[arg1] = obj;
-    ((void (*)(u8 *))(*(void **)obj))(obj);
-    return obj;
+    widget = func_020c641c(widgetType);
+    (*(u8 ***)childList)[childIndex] = widget;
+    ((void (*)(u8 *))(*(void **)widget))(widget);
+    return widget;
 }
 
 u32 func_020c9b64(u8 *childList) {
