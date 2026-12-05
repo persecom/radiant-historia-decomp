@@ -291,13 +291,14 @@ void func_021267c0(void *arg0, u8 arg1) {
     *(u8 *)((u8 *)arg0 + 0x50) = arg1;
 }
 
-s32 func_021267c8(s32 *arg0) {
-    s32 val;
-    if (arg0[0x17] == 0) {
+/* Scale the fade-down time by current attenuation when reversing toward full volume. */
+s32 func_021267c8(s32 *controller) {
+    s32 downTime;
+    if (controller[ACSV_AUTO_FADE_DEPTH_WORD] == 0) {
         return 0;
     }
-    val = arg0[0x15];
-    return val - (val * (s32)func_02126c90((void *)arg0[1])) / -arg0[0x17];
+    downTime = controller[ACSV_AUTO_FADE_DOWN_TIME_WORD];
+    return downTime - (downTime * (s32)func_02126c90((void *)controller[ACSV_AUTO_FADE_TWEEN_WORD])) / -controller[ACSV_AUTO_FADE_DEPTH_WORD];
 }
 
 /* Scale the fade-down duration to reverse an in-progress restoration of volume. */
