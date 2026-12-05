@@ -61,13 +61,14 @@ void func_0208b110(void) {
 }
 
 void func_0208b144(void) {
-    u8 *p = data_021600b0;
-    u16 state = *(u16 *)(p + 0xde);
-    if (state != 5 && state != 6) {
+    /* Draw the menu grid panels and entries during its two visible states. */
+    u8 *menu = data_021600b0;
+    u16 state = *(u16 *)(menu + MENU_TRANSITION_STATE);
+    if (state != MENU_GRID_DRAW_STATE_5 && state != MENU_GRID_DRAW_STATE_6) {
         return;
     }
     func_0208b298();
-    func_0208b398(*(UnkVec3_0208b144 *)(p + 0x1e0), *(s16 *)(p + 0x1ea));
+    func_0208b398(*(MenuGridDrawPosition *)(menu + MENU_EDGE_SCROLL_OFFSET), *(s16 *)(menu + MENU_GRID_DRAW_SELECTION));
 }
 
 void func_0208b198(void) {
