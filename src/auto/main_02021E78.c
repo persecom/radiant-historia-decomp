@@ -101,17 +101,18 @@ void func_020220b0(s32 itemId, s32 quantityDelta, ...)
     entry[0] = quantity & 0xff;
 }
 #pragma optimization_level 4
-void func_02022100(s32 arg0) {
-    u32 *base = (u32 *)data_02160078;
-    *(u32 *)((u8 *)base + 0x28) += arg0;
-    base = (u32 *)data_02160078;
-    if (arg0 > 0) {
-        if (*(u32 *)((u8 *)base + 0x28) > 0x98967f) {
-            *(u32 *)((u8 *)base + 0x28) = 0x98967f;
+/* Apply a signed money change, clamping overflow to the cap and underflow to zero. */
+void func_02022100(s32 moneyDelta) {
+    u32 *saveData = (u32 *)data_02160078;
+    *(u32 *)((u8 *)saveData + SAVED_MONEY_OFFSET) += moneyDelta;
+    saveData = (u32 *)data_02160078;
+    if (moneyDelta > 0) {
+        if (*(u32 *)((u8 *)saveData + SAVED_MONEY_OFFSET) > SAVED_MONEY_MAX) {
+            *(u32 *)((u8 *)saveData + SAVED_MONEY_OFFSET) = SAVED_MONEY_MAX;
         }
     } else {
-        if (*(u32 *)((u8 *)base + 0x28) > 0x98967f) {
-            *(u32 *)((u8 *)base + 0x28) = 0;
+        if (*(u32 *)((u8 *)saveData + SAVED_MONEY_OFFSET) > SAVED_MONEY_MAX) {
+            *(u32 *)((u8 *)saveData + SAVED_MONEY_OFFSET) = 0;
         }
     }
 }
