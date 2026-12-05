@@ -393,12 +393,13 @@ u16 func_02111d10(u8 *arg0) {
     return count;
 }
 
-void *func_02111d3c(u8 *arg0) {
-    u16 count = func_02111d10(arg0);
-    u16 *node = func_0210c594(0x14, data_02155c3c);
-    *node = count;
-    func_021167f0(arg0 + 0x38, node);
-    return node;
+void *func_02111d3c(u8 *list) {
+    /* Append a cleared list entry whose identifier is the current entry count. */
+    u16 entryIndex = func_02111d10(list);
+    u16 *entry = func_0210c594(UI_LIST_ENTRY_BYTES, data_02155c3c);
+    *entry = entryIndex;
+    func_021167f0(list + UI_LIST_ENTRIES, entry);
+    return entry;
 }
 
 u8 *func_02111d7c(void *arg0, u32 arg1) {
