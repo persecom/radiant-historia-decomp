@@ -82,10 +82,11 @@ fieldEvent=*(u8 **)(fieldEvent+TIME_MOVE_FIELD_EVENT_NEXT);
 }
 }
 
-void func_020a29dc(u16 arg0) {
-    void *p = func_0210c594(0x20, data_02155c3c);
-    *(u16 *)p = arg0;
-    *(u8 *)((u8 *)p + 0xc) = 0;
+/* Allocate a zeroed time-move event entry and initialize its ID and completion flags. */
+void func_020a29dc(u16 eventId) {
+    void *event = func_0210c594(TIME_MOVE_EVENT_BYTES, data_02155c3c);
+    *(u16 *)event = eventId;
+    *(u8 *)((u8 *)event + TIME_MOVE_EVENT_FLAGS) = 0;
 }
 
 /* Allocate time-move event entries with IDs 1 through 61 and append them to the event list. */
