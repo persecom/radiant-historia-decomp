@@ -317,17 +317,18 @@ extern void func_0210c5dc(void *);
 extern void func_02064c80(u32);
 extern void func_02031534(u8 *);
 extern void func_02030b7c(void *, s32, s32);
-void func_0202e5d8(u32 arg0) {
-    u8 *node;
-    u32 i;
-    for (i = 9; i < 12; i++) {
-        if (arg0 & (1 << i)) {
-            node = *(u8 **)(data_02160244[2 + i] + 0x10);
-            while (node != NULL) {
-                u8 *obj = *(u8 **)(node + 0);
-                *(u8 *)(obj + 0x192) = 0;
-                *(u32 *)(obj + 0x80) |= 0x1000;
-                node = *(u8 **)(node + 0xc);
+void func_0202e5d8(u32 cellMask) {
+    /* Clear field 0x192 and set actor flag 0x1000 in selected party cells (9 through 11). */
+    u8 *occupant;
+    u32 cellIndex;
+    for (cellIndex = 9; cellIndex < 12; cellIndex++) {
+        if (cellMask & (1 << cellIndex)) {
+            occupant = *(u8 **)(data_02160244[2 + cellIndex] + BATTLE_CELL_OCCUPANT_LIST);
+            while (occupant != NULL) {
+                u8 *actor = *(u8 **)(occupant + 0);
+                *(u8 *)(actor + 0x192) = 0;
+                *(u32 *)(actor + ACTOR_FLAGS_OFFSET) |= ACTOR_FLAG_1000;
+                occupant = *(u8 **)(occupant + BATTLE_OCCUPANT_NEXT);
             }
         }
     }
