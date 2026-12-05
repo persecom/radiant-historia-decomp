@@ -283,22 +283,21 @@ void func_0211b83c(u8 *dst, u8 *src, s32 srcX, s32 srcY, s32 dstX, s32 dstY, s32
 }
 
 #pragma opt_propagation off
-void func_0211b8a4(u8 *dst, u8 *src, s32 srcX, s32 srcY, s32 dstX, s32 dstY, s32 dstStride, s32 width, s32 height)
+/* Copy a rectangle of 16-bit screen entries into a linear destination tilemap. */
+void func_0211b8a4(u8 *destination, u8 *screenData, s32 sourceX, s32 sourceY, s32 destinationX, s32 destinationY, s32 destinationStride, s32 width, s32 height)
 {
-  s32 srcStride = ((u32) (*((u16 *) src))) >> 3;
-  s32 size = width * 2;
-  s32 endY = srcY + height;
-  u8 *s = (src + 0xc) + (((srcY * srcStride) + srcX) * 2);
-  s32 dstOff = (dstY * dstStride) + dstX;
-  u8 *d = dst + (dstOff * 2);
-  s32 y;
-  for (y = srcY; y < endY; y++)
-  {
-    func_02008e08(s, d, size);
-    s += srcStride * 2;
-    d += dstStride * 2;
-  }
-
+    s32 sourceStride = ((u32)(*((u16 *)screenData))) >> SCREEN_BLIT_TILE_SHIFT;
+    s32 rowBytes = width * 2;
+    s32 endY = sourceY + height;
+    u8 *sourceRow = (screenData + BG_SCREEN_DATA) + (((sourceY * sourceStride) + sourceX) * 2);
+    s32 destinationOffset = (destinationY * destinationStride) + destinationX;
+    u8 *destinationRow = destination + (destinationOffset * 2);
+    s32 row;
+    for (row = sourceY; row < endY; row++) {
+        func_02008e08(sourceRow, destinationRow, rowBytes);
+        sourceRow += sourceStride * 2;
+        destinationRow += destinationStride * 2;
+    }
 }
 #pragma opt_propagation on
 extern void func_0211b3dc(s32, s32, u32);
