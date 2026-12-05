@@ -496,13 +496,14 @@ void func_0210f0b0(void) {
     func_02125038();
 }
 
+/* Reset named VRAM allocations between the registered before and after callbacks. */
 void func_0210f138(void) {
-    if (*(void (**)(void))((u8 *)data_02162a54 + 0x1c) != NULL) {
-        (*(void (**)(void))((u8 *)data_02162a54 + 0x1c))();
+    if (*(void (**)(void))((u8 *)data_02162a54 + NAMED_VRAM_BEFORE_RESET_CALLBACK) != NULL) {
+        (*(void (**)(void))((u8 *)data_02162a54 + NAMED_VRAM_BEFORE_RESET_CALLBACK))();
     }
     func_0210f0b0();
-    if (*(void (**)(void))((u8 *)data_02162a54 + 0x18) != NULL) {
-        (*(void (**)(void))((u8 *)data_02162a54 + 0x18))();
+    if (*(void (**)(void))((u8 *)data_02162a54 + NAMED_VRAM_AFTER_RESET_CALLBACK) != NULL) {
+        (*(void (**)(void))((u8 *)data_02162a54 + NAMED_VRAM_AFTER_RESET_CALLBACK))();
     }
 }
 
