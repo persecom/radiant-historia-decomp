@@ -94,11 +94,12 @@ void func_0213235c(u32 arg0) {
 
 extern void func_02016e88(s32, s32, s32);
 void func_0213239c(void);
+/* Align the shared synthesis tables on first use and acquire a reference. */
 void func_0213236c(void) {
-    if (data_021749ac[2] == 0) {
+    if (data_021749ac[AUDIO_TABLE_REFERENCE_COUNT] == 0) {
         func_0213239c();
     }
-    data_021749ac[2]++;
+    data_021749ac[AUDIO_TABLE_REFERENCE_COUNT]++;
 }
 
 void func_0213239c(void) {
