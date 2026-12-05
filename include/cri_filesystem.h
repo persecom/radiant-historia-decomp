@@ -52,4 +52,9 @@ enum CriNameLookupLayout {
 };
 /* Initialization clears the complete NitroCI working state, including the current path. */
 enum { NITRO_CI_WORK_STATE_BYTES = 0x738 };
+/* Optional device control request used by cvFsIsAvailableRetry. */
+enum CvfsRetryControl {
+    CVFS_DEVICE_CONTROL_OFFSET = 0x60,
+    CVFS_CONTROL_IS_AVAILABLE_RETRY = 0x190
+};
 #endif
