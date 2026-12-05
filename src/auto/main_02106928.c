@@ -369,10 +369,11 @@ void func_0210721c(void) {
 }
 
 s32 func_0210723c(void) {
-    u8 var = 0;
+    /* Test backup access by reading one byte and waiting for completion. */
+    u8 probeByte = 0;
     s32 result;
     func_021071fc();
-    func_020105e0(0, (u32)&var, 1, 0, 0, 1, 6, 1, 0);
+    func_020105e0(0, (u32)&probeByte, 1, 0, 0, 1, CARD_COMMAND_READ, 1, CARD_TRANSFER_READ);
     result = func_020106a0();
     func_0210721c();
     return result;
