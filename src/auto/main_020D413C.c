@@ -12,13 +12,14 @@ extern void func_02022454(void *arg0);
 extern void func_0202bdbc(void *arg0);
 extern void func_0203319c(void *arg0);
 
+/* Allocate battle actor work and initialize its two intrusive lists. */
 void *func_020d413c(void) {
-    u8 *p = func_0210c594(0xb0, data_02155c3c);
-    func_021167ac(p + 0x64, 8);
-    func_021167ac(p + 0x58, 0xc);
-    *(u32 *)(p + 0x24) = 0;
-    *(u32 *)(p + 0x4) = 0;
-    return p;
+    u8 *work = func_0210c594(BATTLE_WORK_SIZE, data_02155c3c);
+    func_021167ac(work + BATTLE_WORK_SECONDARY_NODES, BATTLE_WORK_SECONDARY_LINK_OFFSET);
+    func_021167ac(work + BATTLE_WORK_OWNED_NODES, BATTLE_WORK_OWNED_LINK_OFFSET);
+    *(u32 *)(work + BATTLE_WORK_STATE) = 0;
+    *(u32 *)(work + BATTLE_WORK_FLAGS) = 0;
+    return work;
 }
 
 /* Destroy the battle actor work block and its owned lists and resources. */
