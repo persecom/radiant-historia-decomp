@@ -130,11 +130,12 @@ func_02137f80(&buf[i],consumed,&buf[i],&rem[i]);
 }
 }
 #pragma pop
-void func_0213545c(u8 *arg0) {
-    s32 i = 0;
-    s32 n = ((s8)arg0[4] >= 1 && (s8)arg0[3] == 1 && (s8)arg0[2] == 2) ? 2 : (s8)arg0[3];
-    for (; i < n; i++) {
-        func_0213689c(((void **)(arg0 + 0x20))[i]);
+/* Silence pending output on each channel, including duplicated mono output in stereo mode. */
+void func_0213545c(u8 *playback) {
+    s32 channelIndex = 0;
+    s32 outputCount = ((s8)playback[RNA_MONO_STEREO_MODE] >= 1 && (s8)playback[RNA_SOURCE_COUNT] == 1 && (s8)playback[RNA_CHANNEL_COUNT] == 2) ? 2 : (s8)playback[RNA_SOURCE_COUNT];
+    for (; channelIndex < outputCount; channelIndex++) {
+        func_0213689c(((void **)(playback + RNA_CHANNELS))[channelIndex]);
     }
 }
 
