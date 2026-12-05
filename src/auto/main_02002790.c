@@ -100,17 +100,18 @@ void func_0200293c(s32 top, s32 bottom, s32 left, s32 right, s32 near, s32 far, 
 
 extern void func_02001720(s32, s32, s32, void *);
 extern void func_02002bd8(void *);
-void func_020029a0(s32 arg0, s32 arg1, s32 arg2, void *arg3, u8 *arg4) {
-    u8 buf[0x30];
-    if (arg4 == NULL) {
-        arg4 = buf;
+/* Build a look-at view matrix and optionally load it into the geometry engine. */
+void func_020029a0(s32 cameraPosition, s32 cameraUp, s32 target, void *loadView, u8 *viewMatrix) {
+    u8 temporaryMatrix[0x30];
+    if (viewMatrix == NULL) {
+        viewMatrix = temporaryMatrix;
     }
-    func_02001720(arg0, arg1, arg2, arg4);
-    if (arg3 == NULL) {
+    func_02001720(cameraPosition, cameraUp, target, viewMatrix);
+    if (loadView == NULL) {
         return;
     }
-    *(volatile u32 *)0x04000440 = 2;
-    func_02002bd8(arg4);
+    *(volatile u32 *)GX_FRAME_MATRIX_MODE = 2;
+    func_02002bd8(viewMatrix);
 }
 
 void func_020029ec(u32 arg0, u32 arg1) {
