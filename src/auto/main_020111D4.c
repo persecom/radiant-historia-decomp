@@ -361,15 +361,16 @@ void func_02011830(u8 *context, u8 *fillValue, u32 remainingBytes) {
     } while (remainingBytes != 0);
 }
 
-u32 func_020118c0(u32 arg0) {
-    u32 old = data_02160030;
-    data_02160030 = arg0;
-    if (arg0 != 0) {
+u32 func_020118c0(u32 zeroBlockWordsEnabled) {
+    /* Select SHA-1 compression with block words 6 and 14 temporarily zeroed, returning the previous mode. */
+    u32 previousMode = data_02160030;
+    data_02160030 = zeroBlockWordsEnabled;
+    if (zeroBlockWordsEnabled != 0) {
         data_02145c24 = (void *)func_02011804;
     } else {
         data_02145c24 = (void *)func_02011ef4;
     }
-    return old;
+    return previousMode;
 }
 
 void func_020118fc(Sha1Context *context) {
