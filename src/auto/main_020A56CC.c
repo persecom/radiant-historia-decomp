@@ -410,13 +410,14 @@ void func_020a6184(void *routes, s32 routeTable) {
     }
 }
 
-void func_020a62d8(void **arg0) {
-    void *ptr;
-    while ((ptr = *arg0) != NULL) {
-        func_020a6320((void **)((u8 *)ptr + 4));
-        linked_list_remove(arg0, ptr);
-        if (ptr != NULL) {
-            func_0210c5dc(ptr);
+void func_020a62d8(void **routes) {
+    /* Free every map route after freeing its waypoint list. */
+    void *route;
+    while ((route = *routes) != NULL) {
+        func_020a6320((void **)((u8 *)route + WORLD_ROUTE_POINTS));
+        linked_list_remove(routes, route);
+        if (route != NULL) {
+            func_0210c5dc(route);
         }
     }
 }
