@@ -384,11 +384,12 @@ void func_020d0824(void *arg0) {
 }
 
 void func_020d0838(void) {
-    void *node;
-    while ((node = *(void **)(data_02160244 + 0x150)) != NULL) {
-        linked_list_remove(data_02160244 + 0x150, node);
-        if (node != NULL) {
-            func_0210c5dc(node);
+    /* Unlink and free all entries in the battle manager's party list. */
+    void *partyEntry;
+    while ((partyEntry = *(void **)(data_02160244 + BATTLE_MANAGER_PARTY_LIST)) != NULL) {
+        linked_list_remove(data_02160244 + BATTLE_MANAGER_PARTY_LIST, partyEntry);
+        if (partyEntry != NULL) {
+            func_0210c5dc(partyEntry);
         }
     }
 }
