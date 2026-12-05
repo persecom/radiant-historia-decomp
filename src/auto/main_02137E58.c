@@ -82,7 +82,7 @@ void *func_02137e58(void *ring) {
         func_02137250(data_0215c62c, data_0215c638);
         return NULL;
     }
-    return *(void **)((u8 *)ring + 0x24);
+    return *(void **)((u8 *)ring + SJRBF_EXTRA_BYTES);
 }
 
 void func_02137eac(void) {
