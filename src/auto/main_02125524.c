@@ -443,11 +443,12 @@ void **func_02125dc4(void *handle) {
 }
 
 #pragma opt_propagation off
-void func_02125e20(void *arg0) {
-    u8 *p = (u8 *)arg0;
-    s32 flag = (*(u32 *)(p + 0x28) & 0x10) != 0;
-    if (flag != 0) {
-        func_0200baa4(p + 0x1c);
+/* Close the embedded file handle if its open flag is set. */
+void func_02125e20(void *fileObject) {
+    u8 *file = (u8 *)fileObject;
+    s32 isOpen = (*(u32 *)(file + 0x28) & 0x10) != 0;
+    if (isOpen != 0) {
+        func_0200baa4(file + 0x1c);
     }
 }
 #pragma opt_propagation on
