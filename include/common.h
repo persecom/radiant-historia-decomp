@@ -3,6 +3,9 @@
 #ifndef COMMON_H
 #define COMMON_H
 
+/* Sign bit in the high word of an IEEE 754 double on little-endian ARM. */
+#define DBL_HIGH_WORD_SIGN_MASK 0x80000000
+
 /* Shared scratch string overwritten by each formatting call. */
 enum { SHARED_FORMAT_BUFFER_BYTES = 256 };
 
