@@ -84,13 +84,14 @@ else func_0210d27c(7);
 }
 
 void func_020b9930(void) {
-    u8 *obj = ui_child_list_get(*(void **)(data_021601ec + 0x4c), 2);
+    /* Rebuild the selected item category and refresh its availability, scrolling and rows. */
+    u8 *itemList = ui_child_list_get(*(void **)(data_021601ec + ITEM_MENU_CHILDREN), 2);
     func_02112688();
-    func_02111dc8(obj, (u16)(1 << func_02110b20()));
+    func_02111dc8(itemList, (u16)(1 << func_02110b20()));
     func_020ba4b4();
-    func_02112068(obj);
-    func_02111bf0(obj);
-    func_02111ff0(obj);
+    func_02112068(itemList);
+    func_02111bf0(itemList);
+    func_02111ff0(itemList);
 }
 
 void func_020b9990(void) {
