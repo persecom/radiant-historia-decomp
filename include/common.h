@@ -2449,6 +2449,8 @@ enum RendererStateStackConstants {
 typedef struct StreamByteSpan {
     s32 ptr, len;
 } StreamByteSpan;
+/* Word indices for span operations that preserve potentially aliased descriptors. */
+enum StreamByteSpanWord { STREAM_SPAN_ADDRESS = 0, STREAM_SPAN_LENGTH = 1 };
 
 /* Scratch vectors used when projecting a point onto a finite 2D segment. */
 typedef struct SegmentProjectionWork {
