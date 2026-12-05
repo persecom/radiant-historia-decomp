@@ -413,9 +413,10 @@ void func_02007538(s32 arg0, u32 arg1) {
     data_02145bc0[arg0](arg1);
 }
 
-void func_020075d4(s32 arg0, u32 arg1, s32 arg2) {
-    u32 mask = (u32)(-0x1000) << ((u32)(arg2 - 0x16) >> 1);
-    func_02007538(arg0, arg2 | (arg1 & mask) | 1);
+/* Align the region base to its encoded size and enable the MPU protection region. */
+void func_020075d4(s32 region, u32 baseAddress, s32 sizeEncoding) {
+    u32 baseMask = (u32)(OS_PROTECTION_REGION_BASE_MASK) << ((u32)(sizeEncoding - OS_PROTECTION_REGION_4KB) >> 1);
+    func_02007538(region, sizeEncoding | (baseAddress & baseMask) | OS_PROTECTION_REGION_ENABLE);
 }
 
 void func_020075fc(void)
