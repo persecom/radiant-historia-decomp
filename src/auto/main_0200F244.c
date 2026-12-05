@@ -313,11 +313,12 @@ s32 func_0200f728(s32 *date) {
     return (day + (marchMonth * 26 - 2) / 10 + yearInCentury + yearInCentury / 4 + century / 4 + century * 5) % RTC_DAYS_PER_WEEK;
 }
 
-void func_0200f7e4(u8 *arg0) {
-    if (((s32 (*)(void *))*(u32 *)(arg0 + 0x34))(*(void **)(arg0 + 0x38)) != 0) {
-        func_0200851c(arg0, 1);
+void func_0200f7e4(u8 *waitState) {
+    /* Signal card-lock completion or retry its predicate at the next polling scanline. */
+    if (((s32 (*)(void *))*(u32 *)(waitState + CARD_LOCK_WAIT_PREDICATE))(*(void **)(waitState + CARD_LOCK_WAIT_ARGUMENT)) != 0) {
+        func_0200851c(waitState, CARD_LOCK_ACQUIRED_EVENT);
     } else {
-        func_02007e58(arg0 + 0xc, 0xc0, 0xc0 + 0x47, (void *)func_0200f7e4, arg0);
+        func_02007e58(waitState + CARD_LOCK_WAIT_ALARM, CARD_LOCK_POLL_SCANLINE, CARD_LOCK_POLL_SCANLINE + CARD_LOCK_POLL_DELAY, (void *)func_0200f7e4, waitState);
     }
 }
 
