@@ -535,9 +535,10 @@ void func_0212887c(u32 arg0, u32 arg1, u32 arg2) {
 }
 
 extern void func_021288a4(u8 *, u8);
-void func_02128880(void *arg0, void *arg1) {
+void func_02128880(void *playback, void *flag98) {
+    /* Forward the playback flag at offset 0x98 through the paired library hooks. */
     func_0212a9f4();
-    ((void (*)(void *, void *))func_021288a4)(arg0, arg1);
+    ((void (*)(void *, void *))func_021288a4)(playback, flag98);
     func_0212a9f8();
 }
 
