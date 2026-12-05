@@ -14,7 +14,7 @@ enum SvmDiagnosticConstants {
 };
 /* Recursive SVM locking records the outer lock type for balanced unlock checks. */
 enum SvmLockWord {
-    SVM_LOCK_TYPE = 1, SVM_LOCK_DEPTH = 3,
+    SVM_LOCK_TYPE = 1, SVM_TEST_AND_SET_CALLBACK = 2, SVM_LOCK_DEPTH = 3,
     SVM_UNLOCK_CALLBACK = 6, SVM_UNLOCK_ARGUMENT = 7,
     SVM_LOCK_CALLBACK = 12, SVM_LOCK_ARGUMENT = 13
 };
