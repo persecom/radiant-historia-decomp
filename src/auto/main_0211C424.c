@@ -84,15 +84,16 @@ void func_0211c424(void *arg0, void *arg1) {
  }
 }
 #pragma pop
-void func_0211c4ec(u8 *arg0) {
-    func_02008df0(0, arg0, 0x70);
-    *(s32 *)(arg0 + 0x0) = 0;
-    *(s32 *)(arg0 + 0x4) = 2;
-    *(s32 *)(arg0 + 0x8) = 0;
-    *(s32 *)(arg0 + 0xc) = 0;
-    *(s32 *)(arg0 + 0x24) = 0;
-    *(s32 *)(arg0 + 0x30) = 1;
-    *(s32 *)(arg0 + 0x28) = 0;
+/* Clear the cell renderer core and initialize its target, proxies, and draw state. */
+void func_0211c4ec(u8 *renderer) {
+    func_02008df0(0, renderer, CELL_RENDERER_CORE_SIZE);
+    *(s32 *)(renderer + CELL_RENDERER_SURFACE) = 0;
+    *(s32 *)(renderer + CELL_RENDERER_TARGET) = CELL_RENDERER_TARGET_UNSET;
+    *(s32 *)(renderer + RENDERER_CORE_IMAGE_PROXY) = 0;
+    *(s32 *)(renderer + RENDERER_CORE_PALETTE_PROXY) = 0;
+    *(s32 *)(renderer + CELL_RENDERER_FLIP_FLAGS) = 0;
+    *(s32 *)(renderer + RENDERER_CORE_DRAW_ENABLED) = 1;
+    *(s32 *)(renderer + CELL_RENDERER_AFFINE_MODE) = 0;
 }
 
 void func_0211c52c(u8 *arg0, s32 arg1, s32 arg2) {
