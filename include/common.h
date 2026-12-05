@@ -3303,6 +3303,8 @@ enum BattleActionSetupLayout {
 };
 enum BattleActionContextLayout {
     BATTLE_ACTOR_ACTION_CONTEXT = 0x128,
+    /* Actor references cleared when a participant leaves an action. */
+    BATTLE_ACTION_ACTOR_REFERENCE_0 = 0, BATTLE_ACTION_TARGET_ACTOR = 4,
     BATTLE_ACTION_PHASE = 0x1c,
     BATTLE_ACTION_SKILL = 8, BATTLE_ACTION_TARGET_DATA = 0xc,
     BATTLE_ACTION_ARGUMENT_0 = 0x30, BATTLE_ACTION_TRIGGER_ID = 0x34,
