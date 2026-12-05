@@ -235,18 +235,19 @@ u32 func_ov000_021772a4(void) {
     return DSPROT_SIGNATURE_MISMATCH;
 }
 
-u32 func_ov000_021774e4(u32 arg0) {
-    u32 v = (arg0 >> 24) & 0xff;
-    if ((v & 0xe) == 0xa) {
-        if ((v & 0xf0) == 0xf0) {
-            return 1;
+/* Classify an ARM immediate branch as BLX, BL, B, or a non-branch instruction. */
+u32 func_ov000_021774e4(u32 instruction) {
+    u32 opcode = (instruction >> CIPHER_ARM_OPCODE_SHIFT) & CIPHER_ARM_OPCODE_MASK;
+    if ((opcode & CIPHER_ARM_BRANCH_MASK) == CIPHER_ARM_BRANCH_OPCODE) {
+        if ((opcode & CIPHER_ARM_CONDITION_MASK) == CIPHER_ARM_UNCONDITIONAL) {
+            return CIPHER_BRANCH_BLX;
         }
-        if (v & 1) {
-            return 2;
+        if (opcode & CIPHER_ARM_LINK_OPCODE_BIT) {
+            return CIPHER_BRANCH_BL;
         }
-        return 3;
+        return CIPHER_BRANCH_B;
     }
-    return 0;
+    return CIPHER_BRANCH_NONE;
 }
 
 extern u8 func_ov000_02178058[];
