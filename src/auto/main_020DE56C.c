@@ -449,18 +449,19 @@ void func_020df164(void) {
     }
 }
 
-void func_020df224(void *arg0, u8 *arg1) {
-    s16 delta;
-    u8 *p;
-    s16 max;
-    if (arg1 != NULL && arg0 != NULL && *(s16 *)(arg1 + 0x1c) != 0) {
-        delta = *(s16 *)(arg1 + 0x1c);
-        p = *(u8 **)((u8 *)arg0 + 0x118);
-        *(s16 *)(p + 0xc) += delta;
-        p = *(u8 **)((u8 *)arg0 + 0x118);
-        max = *(s16 *)(p + 0xe);
-        if (*(s16 *)(p + 0xc) > max) {
-            *(s16 *)(p + 0xc) = max;
+/* Apply the action's signed MP adjustment and clamp the actor to maximum MP. */
+void func_020df224(void *actor, u8 *action) {
+    s16 mpAdjustment;
+    u8 *unit;
+    s16 maximumMp;
+    if (action != NULL && actor != NULL && *(s16 *)(action + BATTLE_SELECTED_ACTION_MP_ADJUSTMENT) != 0) {
+        mpAdjustment = *(s16 *)(action + BATTLE_SELECTED_ACTION_MP_ADJUSTMENT);
+        unit = *(u8 **)((u8 *)actor + BATTLE_COMMAND_ACTOR_DATA);
+        *(s16 *)(unit + BATTLE_UNIT_MP) += mpAdjustment;
+        unit = *(u8 **)((u8 *)actor + BATTLE_COMMAND_ACTOR_DATA);
+        maximumMp = *(s16 *)(unit + BATTLE_UNIT_MAX_MP);
+        if (*(s16 *)(unit + BATTLE_UNIT_MP) > maximumMp) {
+            *(s16 *)(unit + BATTLE_UNIT_MP) = maximumMp;
         }
     }
 }
