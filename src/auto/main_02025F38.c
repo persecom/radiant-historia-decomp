@@ -55,15 +55,16 @@ extern char data_021460ec[];
 extern void func_02005e80(char *, const char *, ...);
 extern s32 func_02022558(void *, ...);
 extern void func_020226c0(void *, ...);
-void func_02025f38(void *arg0, void *arg1, s32 arg2) {
+/* Append an actor status using the effect definition's arguments and duration. */
+void func_02025f38(void *actor, void *effect, s32 statusId) {
     func_02022584(
-        *(void **)((u8 *)(*(void **)((u8 *)arg0 + 0x118)) + 0x60),
-        arg2,
-        (s8)(*(s16 *)((u8 *)arg1 + 0x2)),
-        *(s16 *)((u8 *)arg1 + 0x6),
-        *(s16 *)((u8 *)arg1 + 0x8),
-        *(s16 *)((u8 *)arg1 + 0xa),
-        *(s16 *)((u8 *)arg1 + 0x10)
+        *(void **)((u8 *)(*(void **)((u8 *)actor + BATTLE_ACTOR_UNIT)) + BATTLE_AUX_STATUS_LIST),
+        statusId,
+        (s8)(*(s16 *)((u8 *)effect + BATTLE_STATUS_EFFECT_KIND)),
+        *(s16 *)((u8 *)effect + BATTLE_STATUS_EFFECT_ARG0),
+        *(s16 *)((u8 *)effect + BATTLE_STATUS_EFFECT_ARG1),
+        *(s16 *)((u8 *)effect + BATTLE_STATUS_EFFECT_ARG2),
+        *(s16 *)((u8 *)effect + BATTLE_STATUS_EFFECT_DURATION)
     );
 }
 
