@@ -311,12 +311,12 @@ s32 func_020b4b40(char *scriptPath, void *taskParameter, u8 scheduleMode) {
 void func_020b4c00(u8 *task) {
     /* Unregister an event script task and release its interpreter and task storage. */
     linked_list_remove(data_021601e8, task);
-    if (*(u8 *)(task + 0x68) == 0) {
+    if (*(u8 *)(task + EVENT_TASK_SCHEDULE_MODE) == 0) {
         func_0210da14(task);
-    } else if (*(u8 *)(task + 0x68) == 1) {
+    } else if (*(u8 *)(task + EVENT_TASK_SCHEDULE_MODE) == 1) {
         func_0210dac8(task);
     }
-    func_0210c970(*(void **)(task + 0x14));
+    func_0210c970(*(void **)(task + EVENT_TASK_SCRIPT));
     if (task != NULL) {
         func_0210c5dc(task);
     }
