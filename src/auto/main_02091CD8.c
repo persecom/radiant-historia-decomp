@@ -441,12 +441,13 @@ const char *func_02092a40(u8 *arg0, const char *arg1) {
     return r4;
 }
 
-s32 func_02092a70(const char *arg0, s32 arg1) {
-    if (*arg0 == '\0') {
-        return arg1;
+s32 func_02092a70(const char *text, s32 defaultValue) {
+    /* Parse a decimal integer, retaining the default for empty or invalid text. */
+    if (*text == '\0') {
+        return defaultValue;
     }
-    func_02012590(arg0, (const char *)data_02148750, &arg1);
-    return arg1;
+    func_02012590(text, (const char *)data_02148750, &defaultValue);
+    return defaultValue;
 }
 
 /* Scan CSV rows until the first integer field matches the requested key. */
