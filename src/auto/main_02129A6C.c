@@ -437,7 +437,13 @@ void *func_0212a58c(u8 *arg0) {
 }
 
 #pragma scheduling off
-void func_0212a594(u8 *arg0, u32 arg1) { u8 *p = *(u8 * volatile *)(arg0 + 8); u32 v = *(u32 *)(arg0 + 0x5c) + *(volatile u32 *)(arg0 + 0x68) * 2; func_021297c0(p, *(u32 *)(arg0 + 0x48), arg1, v, 0); func_02129830(p); }
+/* Configure one PCM output region at the write position and start the decode job. */
+void func_0212a594(u8 *decoder, u32 sampleCount) {
+    u8 *coreDecoder = *(u8 * volatile *)(decoder + ADXB_CORE_DECODER);
+    u32 outputAddress = *(u32 *)(decoder + ADX_STREAM_PCM_BUFFER) + *(volatile u32 *)(decoder + ADX_STREAM_WRITE_POSITION) * 2;
+    func_021297c0(coreDecoder, *(u32 *)(decoder + ADXB_INPUT_BUFFER), sampleCount, outputAddress, 0);
+    func_02129830(coreDecoder);
+}
 #pragma scheduling on
 void func_0212a5d4(u8 *decoder, u32 sampleCount) {
     /* Configure two PCM output regions and start the core decoder. */
