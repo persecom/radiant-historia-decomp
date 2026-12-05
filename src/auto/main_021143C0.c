@@ -157,11 +157,12 @@ s32 func_02114494(u8 *stream, s32 channelCount, u8 *channelIds) {
     return 1;
 }
 
-void func_021144f0(u8 *arg0) {
-    if (*(void **)(arg0 + 0x4c) != NULL) {
-        func_021139d0(*(void **)(arg0 + 0x4c));
-        *(void **)(arg0 + 0x4c) = NULL;
-        *(void **)(arg0 + 0x50) = NULL;
+/* Release reserved PCM stream channels and clear the channel mask and count. */
+void func_021144f0(u8 *stream) {
+    if (*(void **)(stream + SOUND_STREAM_CHANNEL_MASK) != NULL) {
+        func_021139d0(*(void **)(stream + SOUND_STREAM_CHANNEL_MASK));
+        *(void **)(stream + SOUND_STREAM_CHANNEL_MASK) = NULL;
+        *(void **)(stream + SOUND_STREAM_CHANNEL_COUNT) = NULL;
     }
 }
 
