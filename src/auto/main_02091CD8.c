@@ -414,7 +414,7 @@ s32 func_02092994(u8 *reader, s32 defaultValue) {
 }
 
 const char *func_020929f4(u8 *reader, s32 advanceField) {
-    /* Return the current nonempty CSV field, optionally advancing the reader first. */
+    /* Save the current CSV field, optionally advance the reader, and return the saved nonempty field. */
     const char *field = (const char *)((CsvReader *)reader)->cur;
     if (advanceField == 1 && !func_021093f0(reader)) {
         return NULL;
