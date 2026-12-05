@@ -80,16 +80,17 @@ void func_020e95ec(u8 *arg0) {
     func_0210dae0(arg0);
 }
 
-void func_020e9620(void *arg0) {
-    u8 *p = (u8 *)arg0;
-    if (*(void **)(p + 0x20) != NULL) {
-        func_020e9684(*(void **)(p + 0x20));
-        if (*(void **)(p + 0x20) != NULL) {
-            func_0210c5dc(*(void **)(p + 0x20));
-            *(void **)(p + 0x20) = NULL;
+/* Release the renderer's polygon group and unregister its render callback. */
+void func_020e9620(void *rendererTask) {
+    u8 *renderer = (u8 *)rendererTask;
+    if (*(void **)(renderer + QUAD_RENDERER_POLYGON_GROUP) != NULL) {
+        func_020e9684(*(void **)(renderer + QUAD_RENDERER_POLYGON_GROUP));
+        if (*(void **)(renderer + QUAD_RENDERER_POLYGON_GROUP) != NULL) {
+            func_0210c5dc(*(void **)(renderer + QUAD_RENDERER_POLYGON_GROUP));
+            *(void **)(renderer + QUAD_RENDERER_POLYGON_GROUP) = NULL;
         }
     }
-    func_0210db10(arg0);
+    func_0210db10(rendererTask);
 }
 
 void func_020e965c(void *arg0, void *arg1) {
