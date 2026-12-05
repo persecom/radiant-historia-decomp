@@ -1,5 +1,6 @@
 /* 10 functions from 0x020DF56C to 0x020DFF7C (main), found by ds-decomp. */
 #include "common.h"
+#include "battle_ui_turn_entry.h"
 
 extern void func_020e5968(void);
 s32 func_020e291c(void);
@@ -170,16 +171,17 @@ void func_020df824(void) {
     }
 }
 
-void *func_020df944(void *arg0, u16 arg1, u32 arg2) {
-    u8 *ptr = func_0210c594(0x18, data_02155c3c);
+void *func_020df944(void *entryList, u16 initialValue, u32 turnNodeAddress) {
+    /* Allocate a battle UI turn entry with default state and append it to the list. */
+    BattleUiTurnEntry *entry = func_0210c594(sizeof(BattleUiTurnEntry), data_02155c3c);
 
-    *(u32 *)(ptr + 0) = arg2;
-    *(u16 *)(ptr + 4) = 0;
-    *(s16 *)(ptr + 6) = -0x11;
-    *(u16 *)(ptr + 8) = 0;
-    *(u16 *)(ptr + 0xa) = arg1;
-    func_021167f0(arg0, ptr);
-    return ptr;
+    entry->turnNodeAddress = turnNodeAddress;
+    entry->unk_04 = 0;
+    entry->unk_06 = BATTLE_UI_TURN_ENTRY_INITIAL_06;
+    entry->unk_08 = 0;
+    entry->unk_0a = initialValue;
+    func_021167f0(entryList, entry);
+    return entry;
 }
 
 void func_020df99c(void **arg0) {
