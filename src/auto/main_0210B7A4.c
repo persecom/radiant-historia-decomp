@@ -620,26 +620,27 @@ void* func_0210c518(u32 size, s32 alignment)
     return memory;
 }
 
-void* func_0210c594(u32 size, s32 arg1)
+/* Allocate an aligned block from the game heap, clear it, and service audio. */
+void *func_0210c594(u32 size, s32 alignment)
 {
-    extern void* func_0210c518(u32, s32);
-    extern void func_02008f74(void*, u32, u32);
-    extern void func_02008e68(u32, void*, u32);
+    extern void *func_0210c518(u32, s32);
+    extern void func_02008f74(void *, u32, u32);
+    extern void func_02008e68(u32, void *, u32);
     extern void func_021091b4(void);
 
-    void* ptr = func_0210c518(size, arg1);
+    void *memory = func_0210c518(size, alignment);
 
-    if (ptr != NULL) {
+    if (memory != NULL) {
         if (size & 3) {
-            func_02008f74(ptr, 0, size);
+            func_02008f74(memory, 0, size);
         } else {
-            func_02008e68(0, ptr, size);
+            func_02008e68(0, memory, size);
         }
     }
 
     func_021091b4();
 
-    return ptr;
+    return memory;
 }
 
 /* Release a managed resource reference or return an ordinary allocation to the game heap. */
