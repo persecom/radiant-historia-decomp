@@ -43,14 +43,15 @@ void func_020a0dc8(void **arg0) {
     }
 }
 
-s32 func_020a0e08(void *arg0,s32 arg1) {
-s32 i=0;
-do {
-s16 *ptr=func_02116984(arg0,(u16)i);
-if(ptr[0]==arg1) return ptr[1];
-i++;
-} while(func_02116984(arg0,(u16)i)!=NULL);
-return 0;
+s32 func_020a0e08(void *entries, s32 key) {
+    /* Return the signed value paired with a key in the entry list, or zero if absent. */
+    s32 entryIndex = 0;
+    do {
+        s16 *entry = func_02116984(entries, (u16)entryIndex);
+        if (entry[0] == key) return entry[1];
+        entryIndex++;
+    } while (func_02116984(entries, (u16)entryIndex) != NULL);
+    return 0;
 }
 
 extern s32 func_020123f0(const char *, const char *);
