@@ -494,10 +494,11 @@ void func_02135ccc(void) {
 void func_02135d20(void) {
 }
 
-void func_02135d24(u16 arg0) {
-    s32 i;
-    for (i = 0; i < 8; i++) {
-        *(u16 *)((u8 *)data_02175ab8 + i * 0x34 + 0x2c) = arg0;
+void func_02135d24(u16 voiceSetting) {
+    /* Set the shared halfword setting at offset 0x2c in all RNA voices. */
+    s32 voiceIndex;
+    for (voiceIndex = 0; voiceIndex < RNA_VOICE_COUNT; voiceIndex++) {
+        *(u16 *)((u8 *)data_02175ab8 + voiceIndex * RNA_VOICE_SIZE + 0x2c) = voiceSetting;
     }
 }
 
