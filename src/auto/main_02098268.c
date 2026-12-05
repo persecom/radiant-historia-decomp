@@ -3,6 +3,7 @@
 #include "battle_command.h"
 #include "battle_search_ui.h"
 #include "battle_tutorial.h"
+#include "gx_registers.h"
 extern u8 *data_02160244;
 extern u32 data_02162868;
 extern u32 data_0216bf84;
@@ -171,8 +172,9 @@ void func_02098854(u16 step) {
 }
 
 void func_020988c0(void) {
-    *(volatile u32 *)0x0400001c = 0;
-    *(volatile u32 *)0x04000000 = (*(volatile u32 *)0x04000000 & ~0x1f00) | 0x1f00;
+    /* Reset main BG3 scrolling and enable all backgrounds and sprites. */
+    *(volatile u32 *)GX_REG_BG3_SCROLL = 0;
+    *(volatile u32 *)GX_REG_DISPCNT = (*(volatile u32 *)GX_REG_DISPCNT & ~GX_DISPLAY_PLANES_MASK) | GX_DISPLAY_PLANES_MASK;
 }
 
 /* Run the battle results scene with music transitions, then select the next scene. */
