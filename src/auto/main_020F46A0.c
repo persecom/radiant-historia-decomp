@@ -113,10 +113,11 @@ void func_020f4870(void) {
     }
 }
 
-void func_020f48b8(u32 arg0) {
-    *(u32 *)((u8 **)data_02160c3c)[4] = (u32)func_020f5150;
-    *(u32 *)(((u8 **)data_02160c3c)[4] + 4) = arg0;
-    func_0210d9e4(((u8 **)data_02160c3c)[4]);
+/* Queue the sprite update task at the requested priority and increment the task count. */
+void func_020f48b8(u32 priority) {
+    *(u32 *)((u8 **)data_02160c3c)[SPRITE_MANAGER_FRAME_TASK_WORD] = (u32)func_020f5150;
+    *(u32 *)(((u8 **)data_02160c3c)[SPRITE_MANAGER_FRAME_TASK_WORD] + SPRITE_FRAME_TASK_PRIORITY) = priority;
+    func_0210d9e4(((u8 **)data_02160c3c)[SPRITE_MANAGER_FRAME_TASK_WORD]);
     data_02162840[0]++;
 }
 
