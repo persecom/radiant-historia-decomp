@@ -150,20 +150,21 @@ s32 func_0200cc54(void *arg0, void *arg1, void *arg2, u32 *arg3) {
     return func_0200cb40(arg1, 1, 0);
 }
 
-s32 func_0200cc98(void *arg0, u8 *arg1, u32 arg2, u32 arg3) {
-    s32 res;
-    *(void **)(arg1 + 0x8) = arg0;
-    *(void **)(arg1 + 0x30) = arg0;
-    *(u16 *)(arg1 + 0x34) = (u16)arg2;
-    *(u16 *)(arg1 + 0x36) = (u16)(arg2 >> 16);
-    *(u32 *)(arg1 + 0x38) = arg3;
-    res = func_0200cb40(arg1, 2, 1);
-    if (res == 0) {
-        *(u32 *)(arg1 + 0xc) = (*(u32 *)(arg1 + 0xc) | 0x20) & ~0x10;
-        *(void **)(arg1 + 0x4) = arg1 + 0x20;
-        *(void **)(arg1 + 0x8) = arg0;
+s32 func_0200cc98(void *archive, u8 *directory, u32 packedIds, u32 nameOffset) {
+    /* Seek to a saved directory position and mark the handle as an open directory on success. */
+    s32 result;
+    *(void **)(directory + FS_FILE_ARCHIVE_OFFSET) = archive;
+    *(void **)(directory + FS_FILE_DIRECTORY_ARGUMENT) = archive;
+    *(u16 *)(directory + FS_SEEK_DIRECTORY_ID) = (u16)packedIds;
+    *(u16 *)(directory + FS_SEEK_DIRECTORY_FILE_ID) = (u16)(packedIds >> 16);
+    *(u32 *)(directory + FS_SEEK_DIRECTORY_NAME_OFFSET) = nameOffset;
+    result = func_0200cb40(directory, FS_PATH_SEEK_DIRECTORY, 1);
+    if (result == 0) {
+        *(u32 *)(directory + FS_FILE_FLAGS_OFFSET) = (*(u32 *)(directory + FS_FILE_FLAGS_OFFSET) | FS_HANDLE_DIRECTORY) & ~FS_HANDLE_REGULAR_FILE;
+        *(void **)(directory + FS_MEMORY_FILE_STATE) = directory + FS_FILE_DIRECTORY_POSITION;
+        *(void **)(directory + FS_FILE_ARCHIVE_OFFSET) = archive;
     }
-    return res;
+    return result;
 }
 
 extern s32 func_0200d52c();
