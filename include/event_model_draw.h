@@ -3,6 +3,7 @@
 /* Event model list entries retain visibility and 20.12 transform values. */
 enum EventModelDrawLayout {
     EVENT_MODEL_FLAGS = 4,
+    EVENT_MODEL_ID = 8,
     EVENT_MODEL_X = 0x14,
     EVENT_MODEL_Y = 0x18,
     EVENT_MODEL_Z = 0x1c,
