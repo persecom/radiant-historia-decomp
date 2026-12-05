@@ -2,6 +2,7 @@
 #include "common.h"
 #include "falling_hazard.h"
 #include "party_hp_adjustment.h"
+#include "field_action_reset.h"
 extern u8 data_0216242c[];
 s32 func_02052a54(void *, s32);
 s32 func_0210c2f4(void *, void *);
@@ -298,22 +299,23 @@ void func_0207ae48(s32 adjustmentMode, s32 amount) {
     func_02057f5c();
 }
 
+/* Clear field-action state and release the player's action flags. */
 void func_0207af60(void) {
-    u8 *p = *(u8 **)((u8 *)data_021600f0 + 8);
-    u8 *q = *(u8 **)((u8 *)data_021600f0 + 4);
-    u8 *ac;
-    if (p[0] == 1) {
-        *((u8 *)data_021600ac + 0x879) = 1;
+    u8 *action = *(u8 **)((u8 *)data_021600f0 + FIELD_ACTION_PRIMARY_BLOCK);
+    u8 *secondaryAction = *(u8 **)((u8 *)data_021600f0 + FIELD_ACTION_SECONDARY_BLOCK);
+    u8 *field;
+    if (action[FIELD_ACTION_STATE] == FIELD_ACTION_ACTIVE) {
+        *((u8 *)data_021600ac + FIELD_ACTION_FINISHED_FLAG) = 1;
     }
-    p[0] = 0;
-    *(u16 *)(p + 2) = 0;
-    *(u16 *)(p + 0x14) = 0;
-    q[0] = 0;
-    ac = data_021600ac;
-    if (ac != NULL) {
-        u8 *sub = *(u8 **)(ac + 0x68);
-        if (sub != NULL) {
-            *(u32 *)(sub + 0xac) &= ~0x0a000000;
+    action[FIELD_ACTION_STATE] = 0;
+    *(u16 *)(action + FIELD_ACTION_TIMER) = 0;
+    *(u16 *)(action + FIELD_ACTION_TARGET_ID) = 0;
+    secondaryAction[FIELD_ACTION_STATE] = 0;
+    field = data_021600ac;
+    if (field != NULL) {
+        u8 *player = *(u8 **)(field + FIELD_ACTION_PLAYER_ACTOR);
+        if (player != NULL) {
+            *(u32 *)(player + FIELD_ACTION_ACTOR_FLAGS) &= ~FIELD_ACTION_CLEAR_FLAGS;
         }
     }
 }
