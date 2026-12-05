@@ -9,14 +9,7 @@ void *func_020224cc(void);
 void func_02022508(void *);
 void func_02030574(void *);
 
-typedef struct Node_0202f5fc {
-    u8 pad0[4];
-    struct Node_0202f5fc *next;
-    s32 unk8;
-    u8 unkc;
-    u8 padD[3];
-    void *unk10;
-} Node_0202f5fc;
+typedef BattleDepthRankNode Node_0202f5fc;
 
 void *func_0210c594(u32, void *);
 void func_0210c5dc(void *);
@@ -450,7 +443,7 @@ void *func_0202f5fc(u32 arg0) {
     Node_0202f5fc *base = *(Node_0202f5fc **)p;
     Node_0202f5fc *node = *(Node_0202f5fc **)base;
     while (node != NULL) {
-        if (arg0 == 0 && node->unk10 == NULL) {
+        if (arg0 == 0 && node->object == NULL) {
             return node;
         }
         node = node->next;
@@ -463,11 +456,11 @@ void func_0202f63c(Node_0202f5fc *arg0) {
     Node_0202f5fc *base = *(Node_0202f5fc **)p;
     Node_0202f5fc *node = *(Node_0202f5fc **)base;
     while (node != NULL) {
-        if (node->unk10 != NULL && node != arg0) {
-            if (arg0->unk8 <= node->unk8) {
-                arg0->unkc++;
+        if (node->object != NULL && node != arg0) {
+            if (arg0->depth <= node->depth) {
+                arg0->rank++;
             } else {
-                node->unkc++;
+                node->rank++;
             }
         }
         node = node->next;
