@@ -268,13 +268,14 @@ void func_02032de8(void) {
     }
 }
 
-void *func_02032e34(u32 arg0) {
-    u8 *node = *(u8 **)(data_02160090 + 0x24);
-    while (node != NULL) {
-        if (*(u32 *)node == arg0) {
-            return node;
+void *func_02032e34(u32 ownerActorAddress) {
+    /* Find the cached target record belonging to the specified battle actor. */
+    u8 *targetEntry = *(u8 **)(data_02160090 + BATTLE_QUEUE_LIST_24);
+    while (targetEntry != NULL) {
+        if (*(u32 *)targetEntry == ownerActorAddress) {
+            return targetEntry;
         }
-        node = *(u8 **)(node + 0x14);
+        targetEntry = *(u8 **)(targetEntry + BATTLE_CACHED_TARGET_NEXT);
     }
     return NULL;
 }
