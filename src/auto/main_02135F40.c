@@ -151,20 +151,21 @@ u32 func_02136138(u8 *pcmState, s16 *samples, u32 byteCount) {
     return byteCount;
 }
 
-u32 func_021361bc(u8 *arg0, u16 *arg1, u16 *arg2) {
-    u16 a;
-    u16 b;
-    s32 sum;
-    func_02135f0c(arg0, &a, &b);
-    sum = *(u16 *)(arg0 + 0x1a) + a;
-    if (sum > 0x1800) {
-        *arg1 = 0x1800 - *(u16 *)(arg0 + 0x1a);
-        *arg2 = sum - 0x1800;
+u32 func_021361bc(u8 *stream, u16 *contiguousFreeBytes, u16 *wrappedFreeBytes) {
+    /* Split available PCM ring-buffer space at the end of the buffer. */
+    u16 freeBytes;
+    u16 queuedBytes;
+    s32 endPosition;
+    func_02135f0c(stream, &freeBytes, &queuedBytes);
+    endPosition = *(u16 *)(stream + PCM_RING_WRITE_POSITION) + freeBytes;
+    if (endPosition > RNA_RING_BUFFER_BYTES) {
+        *contiguousFreeBytes = RNA_RING_BUFFER_BYTES - *(u16 *)(stream + PCM_RING_WRITE_POSITION);
+        *wrappedFreeBytes = endPosition - RNA_RING_BUFFER_BYTES;
     } else {
-        *arg1 = a;
-        *arg2 = 0;
+        *contiguousFreeBytes = freeBytes;
+        *wrappedFreeBytes = 0;
     }
-    return a;
+    return freeBytes;
 }
 
 extern void func_02009008(void *, void *, u32);
