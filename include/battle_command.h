@@ -73,7 +73,9 @@ enum BattleFogPulseLayout {
     BATTLE_FOG_DESCENDING = 2,
     BATTLE_FOG_MAX_INDEX = 15,
     BATTLE_FOG_STATE_BYTES = 0x3c, BATTLE_FOG_DENSITY_TABLE = 0x1c,
-    BATTLE_FOG_DENSITY_WORDS = 8
+    BATTLE_FOG_DENSITY_WORDS = 8,
+    /* RGB555 white with maximum fog alpha (31). */
+    BATTLE_FOG_COLOR = 0x1f7fff
 };
 
 #endif
