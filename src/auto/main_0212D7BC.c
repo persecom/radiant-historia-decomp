@@ -753,10 +753,11 @@ void func_0212e634(void) {
 }
 
 void func_0212e670(void) {
-    if (--data_021744d8[1] == 0) {
-        u32 saved = ((volatile u32 *)data_021744d8)[2];
-        (void)*(volatile u16 *)0x04000208;
-        *(volatile u16 *)0x04000208 = saved;
+    /* Restore the saved interrupt enable state when the outermost SVM lock exits. */
+    if (--data_021744d8[SVM_INTERRUPT_LOCK_DEPTH_WORD] == 0) {
+        u32 savedInterruptEnable = ((volatile u32 *)data_021744d8)[SVM_INTERRUPT_SAVED_IME_WORD];
+        (void)*(volatile u16 *)SVM_INTERRUPT_IME_REGISTER;
+        *(volatile u16 *)SVM_INTERRUPT_IME_REGISTER = savedInterruptEnable;
     }
 }
 
