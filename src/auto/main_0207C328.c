@@ -363,12 +363,13 @@ void func_0207cbfc(u32 arg0, u32 arg1) {
     func_021167f0(p + 4, (void *)arg1);
 }
 
-void func_0207cc20(u32 arg0) {
-    u8 i;
+void func_0207cc20(u32 objectAddress) {
+    /* Ask each of the five field-ability managers to remove the object. */
+    u8 abilityIndex;
     if (data_021600f0 == NULL) return;
-    for (i = 0; i < 5; i++) {
-        Fn_0207cc20 fn = *(Fn_0207cc20 *)(*(u8 **)((u8 *)data_021600f0 + i * 4 + 4) + 0x10);
-        fn(arg0);
+    for (abilityIndex = 0; abilityIndex < 5; abilityIndex++) {
+        Fn_0207cc20 removeObject = *(Fn_0207cc20 *)(*(u8 **)((u8 *)data_021600f0 + abilityIndex * 4 + 4) + 0x10);
+        removeObject(objectAddress);
     }
 }
 
