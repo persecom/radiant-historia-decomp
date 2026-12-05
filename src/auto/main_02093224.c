@@ -209,17 +209,18 @@ void func_0209353c(u16 groupId, s16 x, s16 y) {
     }
 }
 
-void *func_020935ec(void *arg0, s32 arg1) {
-    u8 *node;
-    if (arg0 == NULL) {
+void *func_020935ec(void *spriteGroup, s32 quadId) {
+    /* Find a quad by ID within a sprite group. */
+    u8 *quad;
+    if (spriteGroup == NULL) {
         return NULL;
     }
-    node = *(u8 **)((u8 *)arg0 + 0x20);
-    while (node != NULL) {
-        if (*(s32 *)(node + 0x48) == arg1) {
-            return node;
+    quad = *(u8 **)((u8 *)spriteGroup + UI_SPRITE_GROUP_QUADS);
+    while (quad != NULL) {
+        if (*(s32 *)(quad + UI_GROUP_QUAD_ID) == quadId) {
+            return quad;
         }
-        node = *(u8 **)(node + 0x50);
+        quad = *(u8 **)(quad + UI_GROUP_QUAD_NEXT);
     }
     return NULL;
 }
