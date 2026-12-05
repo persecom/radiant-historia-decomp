@@ -3815,7 +3815,9 @@ enum AcsSoundFadeLayout {
     ACS_SOUND_VOLUME_OFFSET = 0xcc,
     ACS_SOUND_PLAYER_VOLUME_METHOD = 0x30,
     ACS_SOUND_PLAYER_CHANNEL_VOLUME_METHOD = 0x38,
-    ACS_SOUND_AHX_WORK_PER_PLAYER = 0x1800
+    ACS_SOUND_AHX_WORK_PER_PLAYER = 0x1800,
+/* Player vtable entry returning the underlying decoder handle. */
+ACS_SOUND_PLAYER_DECODER_METHOD = 0x44
 };
 
 /* Actor display positions include an optional resource translation. */
