@@ -43,19 +43,26 @@ void func_020cec8c(void) {
     }
 }
 
+/* Advance the file menu pulse counter, reversing direction at each byte endpoint. */
 void func_020cecfc(void) {
-u8 *p=data_02160238;
-switch(p[0x774]){
-case 0: {
-u32 v=p[0x773]+1;
-if((v&0xff)>=0xff){p[0x773]=v;p[0x774]=1;}else{p[0x773]=v;}
-}break;
-case 1:{
-u32 v=p[0x773]-1;p[0x773]=v;
-if((v&0xff)==0)p[0x774]=0;
-}break;
-default:break;
-}
+    u8 *menu = data_02160238;
+    switch (menu[FILE_MENU_PULSE_DIRECTION]) {
+    case FILE_MENU_PULSE_RISING: {
+        u32 nextValue = menu[FILE_MENU_PULSE_VALUE] + 1;
+        if ((nextValue & 0xff) >= FILE_MENU_PULSE_MAX) {
+            menu[FILE_MENU_PULSE_VALUE] = nextValue;
+            menu[FILE_MENU_PULSE_DIRECTION] = FILE_MENU_PULSE_FALLING;
+        } else {
+            menu[FILE_MENU_PULSE_VALUE] = nextValue;
+        }
+    } break;
+    case FILE_MENU_PULSE_FALLING: {
+        u32 nextValue = menu[FILE_MENU_PULSE_VALUE] - 1;
+        menu[FILE_MENU_PULSE_VALUE] = nextValue;
+        if ((nextValue & 0xff) == 0) menu[FILE_MENU_PULSE_DIRECTION] = FILE_MENU_PULSE_RISING;
+    } break;
+    default: break;
+    }
 }
 
 void func_020ced5c(void) {
