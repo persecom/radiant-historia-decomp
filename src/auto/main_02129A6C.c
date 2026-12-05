@@ -385,20 +385,21 @@ s32 func_0212a4b8(s32 *arg0) {
     return arg0[1];
 }
 
-void func_0212a4c0(u8 *arg0, s32 arg1, s32 arg2) {
-    if (*(s16 *)(arg0 + 0x98) == 0) {
-        *(s32 *)(arg0 + 0x48) = arg1;
-        *(s32 *)(arg0 + 0x4c) = _s32_div_f(arg2, *(s8 *)(arg0 + 0xf));
-        *(s32 *)(arg0 + 0x74) = 0;
+/* Set the encoded input buffer, compute its block count, and reset decoder progress. */
+void func_0212a4c0(u8 *decoder, s32 inputBufferAddress, s32 inputByteCount) {
+    if (*(s16 *)(decoder + ADXB_DECODE_MODE) == 0) {
+        *(s32 *)(decoder + ADXB_INPUT_BUFFER) = inputBufferAddress;
+        *(s32 *)(decoder + ADXB_INPUT_BLOCK_COUNT) = _s32_div_f(inputByteCount, *(s8 *)(decoder + ADXB_HEADER_BLOCK_BYTES));
+        *(s32 *)(decoder + 0x74) = 0;
     } else {
-        *(s32 *)(arg0 + 0x48) = arg1;
-        *(s32 *)(arg0 + 0x4c) = _s32_div_f(arg2, (*(s8 *)(arg0 + 0xd) / 8) * *(s8 *)(arg0 + 0xe));
-        *(s32 *)(arg0 + 0x74) = 0;
+        *(s32 *)(decoder + ADXB_INPUT_BUFFER) = inputBufferAddress;
+        *(s32 *)(decoder + ADXB_INPUT_BLOCK_COUNT) = _s32_div_f(inputByteCount, (*(s8 *)(decoder + ADXB_HEADER_SAMPLE_BITS) / 8) * *(s8 *)(decoder + ADXB_HEADER_CHANNELS));
+        *(s32 *)(decoder + 0x74) = 0;
     }
-    *(s32 *)(arg0 + 0x90) = 0;
-    *(s32 *)(arg0 + 0x94) = 0;
-    *(s32 *)(arg0 + 0xe8) = 0;
-    *(s32 *)(arg0 + 0xe4) = 0;
+    *(s32 *)(decoder + ADXB_DECODED_SAMPLES) = 0;
+    *(s32 *)(decoder + ADXB_DECODED_BYTES) = 0;
+    *(s32 *)(decoder + 0xe8) = 0;
+    *(s32 *)(decoder + 0xe4) = 0;
 }
 
 extern u64 _s32_div_f(s32, s32);
