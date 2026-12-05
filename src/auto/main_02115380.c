@@ -101,19 +101,20 @@ void func_02115380(void *heap) {
     func_02115630(heap);
 }
 
-void *func_0211543c(void *arg0, u32 arg1, void *arg2, u32 arg3, u32 arg4) {
-    void *buf = func_0211721c(*(void **)arg0, ((arg1 + 0x1f) & ~0x1f) + 0x20, 0x20);
-    void *head;
-    if (buf == NULL) {
+void *func_0211543c(void *heap, u32 size, void *cleanup, u32 cleanupArg1, u32 cleanupArg2) {
+    /* Allocate a 32-byte-aligned payload and register its cleanup in the current heap group. */
+    void *allocation = func_0211721c(*(void **)heap, ((size + 0x1f) & ~0x1f) + SCOPED_ALLOCATION_PAYLOAD, 0x20);
+    void *group;
+    if (allocation == NULL) {
         return NULL;
     }
-    head = func_02116970((u8 *)arg0 + 4, NULL);
-    *(u32 *)((u8 *)buf + 8) = arg1;
-    *(void **)((u8 *)buf + 0xc) = arg2;
-    *(u32 *)((u8 *)buf + 0x10) = arg3;
-    *(u32 *)((u8 *)buf + 0x14) = arg4;
-    func_021167f0(head, buf);
-    return (u8 *)buf + 0x20;
+    group = func_02116970((u8 *)heap + SCOPED_HEAP_GROUPS, NULL);
+    *(u32 *)((u8 *)allocation + SCOPED_ALLOCATION_SIZE) = size;
+    *(void **)((u8 *)allocation + SCOPED_ALLOCATION_CLEANUP) = cleanup;
+    *(u32 *)((u8 *)allocation + SCOPED_ALLOCATION_CLEANUP_ARG1) = cleanupArg1;
+    *(u32 *)((u8 *)allocation + SCOPED_ALLOCATION_CLEANUP_ARG2) = cleanupArg2;
+    func_021167f0(group, allocation);
+    return (u8 *)allocation + SCOPED_ALLOCATION_PAYLOAD;
 }
 
 s32 func_021154a4(void *arg0) {
