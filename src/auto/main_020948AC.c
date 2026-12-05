@@ -375,21 +375,22 @@ void *func_02095228(u32 spriteGroup, u16 rowIndex, u32 turnEntry) {
 
 extern void *func_0203222c(void);
 extern void func_02095374(u32, void *, s32, s32);
-void func_020952b4(u8 *arg0) {
-    s16 idx;
-    u8 *cur;
-    if (arg0 == NULL) {
+/* Remove an actor row and close the gap in the remaining row indices. */
+void func_020952b4(u8 *row) {
+    s16 removedIndex;
+    u8 *currentRow;
+    if (row == NULL) {
         return;
     }
-    idx = *(s16 *)(arg0 + 0x10);
-    cur = (u8 *)func_02095198();
-    while (cur != NULL) {
-        if (*(u16 *)(cur + 0x10) > idx) {
-            *(u16 *)(cur + 0x10) -= 1;
+    removedIndex = *(s16 *)(row + ACTOR_ROW_NODE_INDEX);
+    currentRow = (u8 *)func_02095198();
+    while (currentRow != NULL) {
+        if (*(u16 *)(currentRow + ACTOR_ROW_NODE_INDEX) > removedIndex) {
+            *(u16 *)(currentRow + ACTOR_ROW_NODE_INDEX) -= 1;
         }
-        cur = *(u8 **)(cur + 4);
+        currentRow = *(u8 **)(currentRow + ACTOR_ROW_NODE_NEXT);
     }
-    func_020951e8(arg0);
+    func_020951e8(row);
 }
 
 void *func_020952f8(u16 arg0) {
