@@ -220,27 +220,28 @@ s32 func_0210a38c(u8 *arg0) {
     return 1;
 }
 
-s32 func_0210a39c(u32 *arg0, s32 arg1, u32 *arg2) {
-    Unk_0210a39c *p = (Unk_0210a39c *)arg0;
-    s32 ret = arg1;
-    u32 sum = p->field_4 + p->field_0;
-    *arg2 = sum;
+/* Return a bounded read length and its starting offset, advancing the cursor. */
+s32 func_0210a39c(u32 *cursorStorage, s32 requestedBytes, u32 *outOffset) {
+    ArchiveReadCursor *cursor = (ArchiveReadCursor *)cursorStorage;
+    s32 readBytes = requestedBytes;
+    u32 readOffset = cursor->baseOffset + cursor->position;
+    *outOffset = readOffset;
     {
-        u32 max = p->field_8;
-        u32 cur = p->field_0;
-        if (cur >= max) {
-            ret = 0;
+        u32 limit = cursor->limit;
+        u32 position = cursor->position;
+        if (position >= limit) {
+            readBytes = 0;
         } else {
-            u32 next = cur + arg1;
-            if (next > max) {
-                p->field_0 = max;
-                ret = max - cur;
+            u32 nextPosition = position + requestedBytes;
+            if (nextPosition > limit) {
+                cursor->position = limit;
+                readBytes = limit - position;
             } else {
-                p->field_0 = next;
+                cursor->position = nextPosition;
             }
         }
     }
-    return ret;
+    return readBytes;
 }
 
 s32 func_0210a3d8(u8 *fileRange, u8 *destination, s32 bytesRemaining) {
