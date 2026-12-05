@@ -382,13 +382,14 @@ void func_0200d1a8(u32 arg0, u32 *ptr) {
     *ptr = 0;
 }
 
-s32 func_0200d1b4(void *arg0, u8 *arg1, u16 arg2, void *arg3) {
-    u32 val = 0;
-    s32 res = func_0200ce18(arg0, arg2, arg3, &val, 1);
-    if (res != 0) {
-        return res;
+/* Resolve a directory path relative to its parent and open its directory handle. */
+s32 func_0200d1b4(void *archive, u8 *directory, u16 parentDirectoryId, void *path) {
+    u32 directoryId = 0;
+    s32 result = func_0200ce18(archive, parentDirectoryId, path, &directoryId, 1);
+    if (result != 0) {
+        return result;
     }
-    return func_0200cc98(arg0, arg1, val, 0);
+    return func_0200cc98(archive, directory, directoryId, 0);
 }
 
 s32 func_0200d20c(u32 arg0, void *arg1) {
