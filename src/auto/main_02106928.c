@@ -353,11 +353,12 @@ void func_02107168(s32 x, s32 y, s32 width, s32 height, s32 id) {
     func_021167f0(data_02161068 + OVERLAY_RECTANGLE_LIST, rectangle);
 }
 
-void func_021071cc(void *arg0) {
+/* Initialize card access, reserve a lock ID, and configure backup storage while locked. */
+void func_021071cc(void *backupType) {
     func_0200f858();
     data_02155968 = func_02005df8();
     func_021071fc();
-    func_0201064c(arg0);
+    func_0201064c(backupType);
     func_0210721c();
 }
 
