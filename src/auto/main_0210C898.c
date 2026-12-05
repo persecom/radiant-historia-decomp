@@ -260,8 +260,9 @@ s32 func_0210cc54(const char *fieldName) {
     return 1;
 }
 
-s32 func_0210cc88(const char *arg0) {
-    if (func_020123f0(arg0, *(const char **)((u8 *)data_021626e8.f4 + 8)) != 0) {
+s32 func_0210cc88(const char *fieldName) {
+    /* Skip the rest of the section-file line when its current field matches. */
+    if (func_020123f0(fieldName, *(const char **)((u8 *)data_021626e8.f4 + SECTION_TEXT_CURSOR)) != 0) {
         return 0;
     }
     func_02109444(data_021626e8.f4);
