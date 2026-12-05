@@ -4185,7 +4185,10 @@ typedef struct AdxMusicPlayers {
 /* Byte layout of the two music fade tween records. */
 enum AdxMusicFadeLayout {
     ADX_MUSIC_FADE_STRIDE = sizeof(LinearTween),
-    ADX_MUSIC_FADE_REMAINING_TICKS = 12
+    ADX_MUSIC_FADE_REMAINING_TICKS = 12,
+    ADX_MUSIC_PRIMARY_MASK = 1, ADX_MUSIC_SECONDARY_MASK = 2,
+    ADX_MUSIC_PRIMARY_FADE_VALUE = 0x34, ADX_MUSIC_SECONDARY_FADE_VALUE = 0x44,
+    ADX_MUSIC_FADE_FRACTION_BITS = 12
 };
 enum AdxMusicConstants {
     ADX_MUSIC_SERVICE_REQUESTED = 1, ADX_MUSIC_SERVICE_TICK_OFFSET = 4,
