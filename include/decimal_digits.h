@@ -7,4 +7,7 @@ typedef struct DecimalDigits {
     u8 unk04;    /* Number of significant digits. */
     u8 digits[1];
 } DecimalDigits;
+/* Byte layout used by decimal rounding routines. */
+enum { DECIMAL_DIGIT_COUNT_OFFSET = 4, DECIMAL_DIGITS_OFFSET = 5,
+       DECIMAL_ROUND_HALF = 5, DECIMAL_ROUND_UP = 1, DECIMAL_ROUND_DOWN = -1 };
 #endif
