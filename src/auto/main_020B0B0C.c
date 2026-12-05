@@ -1,5 +1,6 @@
 /* 7 functions from 0x020B0B0C to 0x020B1790 (main), found by ds-decomp. */
 #include "common.h"
+#include "quad_renderer.h"
 extern u8 *func_020b4044(void);
 extern s32 func_02022068(void);
 void func_020ae004(s32, s32, s32, s32, s32, s16, s16, s32, s32);
@@ -33,10 +34,11 @@ void func_020b0b78(u8 *menuResources) {
     func_020adfe8(MENU_POLYGON_OPAQUE,0);
 }
 
+/* Dim the shop screen with a full-screen black quad behind the panels. */
 void func_020b0ca0(void) {
-    Unk14 buf = data_021438c8;
-    *(volatile u32 *)0x040004A4 = 0x011200C0;
-    func_021099f8(&buf);
+    Unk14 screenShade = data_021438c8;
+    *(volatile u32 *)QUAD_GX_POLYGON_ATTR = SHOP_SCREEN_SHADE_POLYGON_ATTR;
+    func_021099f8(&screenShade);
 }
 
 extern u8 *func_020b3880(void);
