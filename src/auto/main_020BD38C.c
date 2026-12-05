@@ -53,13 +53,14 @@ u8 *func_020bd438(u8 arg0) {
     return NULL;
 }
 
-void *func_020bd450(u8 arg0) {
-    u8 *node = *(u8 **)(*(u8 **)(data_02160204 + 0x90));
-    while (node != NULL) {
-        if (node[4] == arg0) {
-            return node;
+/* Find the runtime party-list node for the requested slot index. */
+void *func_020bd450(u8 slotIndex) {
+    u8 *slotNode = *(u8 **)(*(u8 **)(data_02160204 + 0x90));
+    while (slotNode != NULL) {
+        if (slotNode[4] == slotIndex) {
+            return slotNode;
         }
-        node = *(u8 **)(node + 0xc);
+        slotNode = *(u8 **)(slotNode + 0xc);
     }
     return NULL;
 }
