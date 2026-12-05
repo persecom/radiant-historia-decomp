@@ -114,12 +114,13 @@ void func_020105e0(u32 sourceAddress, u32 destinationAddress, u32 byteCount, u32
     func_0200fca4(func_02010060, asynchronous);
 }
 
-void func_0201064c(void *arg0) {
-    if (arg0 == NULL) {
+/* Configure the backup device type and synchronously probe it with a one-byte read. */
+void func_0201064c(void *backupType) {
+    if (backupType == NULL) {
         func_02008414();
     }
     func_02010590(0, 0, 0);
-    func_020101f8(arg0);
+    func_020101f8(backupType);
     func_0200fca4((void (*)(void))func_02010540, 0);
 }
 
