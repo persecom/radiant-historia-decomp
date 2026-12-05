@@ -311,14 +311,15 @@ void func_020dddf0(void) {
     func_0210c2f4();
 }
 
-s32 func_020dddfc(s32 *arg0, s32 *arg1, s32 arg2) {
-    s32 minX = arg0[0] - arg2;
-    s32 minZ = arg0[2] - arg2;
-    s32 maxX = arg0[0] + arg2;
-    s32 maxZ = arg0[2] + arg2;
-    s32 x1 = arg1[0];
-    s32 z1 = arg1[2];
-    if (x1 >= minX && x1 <= maxX && z1 >= minZ && z1 <= maxZ) {
+/* Test whether a position lies inside the inclusive X/Z square around a center. */
+s32 func_020dddfc(s32 *center, s32 *position, s32 halfExtent) {
+    s32 minX = center[0] - halfExtent;
+    s32 minZ = center[2] - halfExtent;
+    s32 maxX = center[0] + halfExtent;
+    s32 maxZ = center[2] + halfExtent;
+    s32 x = position[0];
+    s32 z = position[2];
+    if (x >= minX && x <= maxX && z >= minZ && z <= maxZ) {
         return 1;
     }
     return 0;
