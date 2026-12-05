@@ -3,6 +3,7 @@
 #include "falling_hazard.h"
 #include "party_hp_adjustment.h"
 #include "field_action_reset.h"
+#include "field_actor_ai.h"
 extern u8 data_0216242c[];
 s32 func_02052a54(void *, s32);
 s32 func_0210c2f4(void *, void *);
@@ -436,13 +437,14 @@ BOOL func_0207b32c(void) {
     return (*(u8 **)((u8 *)data_021600f0 + 4))[0] != 0;
 }
 
-BOOL func_0207b35c(void *arg0) {
-    u8 *p = *(u8 **)((u8 *)arg0 + 0xd0);
-    if (p == NULL) {
+/* Check whether behavior 0x47 or 0x51 has no pending action latch. */
+BOOL func_0207b35c(void *actor) {
+    u8 *ai = *(u8 **)((u8 *)actor + FIELD_ACTOR_AI);
+    if (ai == NULL) {
         return FALSE;
     }
-    if (p[0x25] == 0x47 || p[0x25] == 0x51) {
-        if (*(u16 *)(p + 6) == 0) {
+    if (ai[FIELD_AI_BEHAVIOR] == 0x47 || ai[FIELD_AI_BEHAVIOR] == 0x51) {
+        if (*(u16 *)(ai + FIELD_AI_ACTION_LATCH) == 0) {
             return TRUE;
         }
     }
