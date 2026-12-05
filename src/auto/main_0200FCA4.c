@@ -152,12 +152,19 @@ void func_0200fe64(u32 arg0, u32 arg1, u32 arg2) {
     }
 }
 
-void func_0200fe80(u32 arg0,u32 arg1,u32 arg2) {
-u32 rem;
-if(arg1>=arg2){func_02006d58(); return;}
-rem=arg0&31;
-if(rem){arg0-=rem;func_02006da8(arg0,32);func_02006da8(arg0+arg1,32);arg1+=32;}
-func_02006d8c(arg0,arg1);func_02006de8();
+/* Invalidate a transfer buffer, preserving partial cache lines or flushing the whole cache for large transfers. */
+void func_0200fe80(u32 address, u32 length, u32 wholeCacheThreshold) {
+    u32 lineOffset;
+    if (length >= wholeCacheThreshold) { func_02006d58(); return; }
+    lineOffset = address & ASYNC_CACHE_LINE_MASK;
+    if (lineOffset) {
+        address -= lineOffset;
+        func_02006da8(address, ASYNC_CACHE_LINE_BYTES);
+        func_02006da8(address + length, ASYNC_CACHE_LINE_BYTES);
+        length += ASYNC_CACHE_LINE_BYTES;
+    }
+    func_02006d8c(address, length);
+    func_02006de8();
 }
 
 #pragma peephole off
