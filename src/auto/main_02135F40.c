@@ -378,8 +378,9 @@ void func_02136a24(void) {
 }
 
 void func_02136a3c(void) {
-if(data_02175c60==0) __clear(data_02175c64,216);
-data_02175c60++;
+    /* Clear the memory stream pool on its first initialization, then retain a reference. */
+    if (data_02175c60 == 0) __clear(data_02175c64, 216);
+    data_02175c60++;
 }
 
 void func_02136a9c(void) {
