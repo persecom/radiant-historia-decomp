@@ -389,15 +389,16 @@ void func_02114b44(void) {
 }
 
 void func_02114c28(void) {
-    UnkStruct_0216c9bc *p = (UnkStruct_0216c9bc *)data_0216c9bc;
-    s32 tag;
-    if (p->unk_00 == 0) {
+    /* Stop the capture timers and wait until the sound processor completes the command. */
+    SoundCaptureState *capture = (SoundCaptureState *)data_0216c9bc;
+    s32 commandTag;
+    if (capture->active == 0) {
         return;
     }
-    func_020095a8(p->unk_24, p->unk_28, p->unk_2c >= 0 ? (1u << p->unk_2c) : 0, 0);
-    tag = func_02009d2c();
-    func_02009b24(1);
-    func_02009cc0(tag);
+    func_020095a8(capture->timerChannelMask, capture->captureUnitMask, capture->alarmIndex >= 0 ? (1u << capture->alarmIndex) : 0, 0);
+    commandTag = func_02009d2c();
+    func_02009b24(SOUND_COMMAND_BLOCK);
+    func_02009cc0(commandTag);
 }
 
 /* Clear and flush both capture buffers, then restart the reserved sound timers. */
