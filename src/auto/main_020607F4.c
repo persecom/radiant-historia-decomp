@@ -303,8 +303,8 @@ void func_02060ff8(u8 *p)
   u16 i;
   s32 zero = 0;
   u8 *a;
-  s32 mode;
-  s32 mark;
+  u8 mode;
+  u8 mark;
   s32 flags = func_0205bcb0(p, (u16) (*((s32 *) (r + 0x34))));
   if ((flags & 1) && (!(*((s16 *) (r + 0x1c)))))
   {
@@ -350,9 +350,8 @@ void func_02060ff8(u8 *p)
         {
           func_0210d27c(*((s16 *) (r + 0x90)));
           *((s16 *) (r + 0x90)) = zero;
-          first = id;
         }
-        func_0202f41c(actor, p, id, a, *((u8 **) (node + 0x18)), mode, mark);
+        func_0202f41c(actor, p, id, a, node, mode, mark);
         *((s32 *) (actor + 0x28)) += 0x10000;
         if ((*((s32 *) (actor + 4))) != (*((s32 *) (actor + 0x28))))
         {
