@@ -34,7 +34,7 @@ extern void func_0212eaa4(void);
 extern void func_0213808c(void);
 extern void func_02006510(s32);
 extern void func_0212c4b8(s32);
-extern void func_0212e860(void *);
+
 extern u32 func_0212ea54(void);
 extern void func_02013878(void *, s32, u32);
 extern void func_0212f178();
@@ -59,7 +59,7 @@ void func_0212e764(void);
 #pragma optimization_level 4
 
 #pragma push
-#pragma opt_loop_invariants off
+#pragma opt_cse off
 void func_0212e860(void *arg)
 {
   u32 value;
@@ -67,8 +67,8 @@ void func_0212e860(void *arg)
   u32 base;
   u32 *new_var;
   Config_0212e860 *p = arg;
-  u32 zero;
-  u32 one;
+  u16 zero;
+  u16 one;
   (void) (*((volatile const u32 *) (&data_0214590c)));
   if (!p)
   {
