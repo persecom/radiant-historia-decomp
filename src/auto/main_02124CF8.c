@@ -15,7 +15,7 @@ extern void func_02003c78(void);
 extern void func_02002058(s32, s32);
 extern s32 func_02001ff4(void);
 extern void func_02124c78(void);
-extern u32 func_02124cf8();
+
 extern Row24 data_02156194, data_021561ac;
 extern Row24 *data_02156168[];
 
@@ -57,7 +57,7 @@ extern s32 func_02125014(void);
 #pragma opt_strength_reduction off
 
 #pragma push
-#pragma opt_strength_reduction off
+#pragma optimization_level 4
 u32 func_02124cf8(u32 size, u32 flag)
 {
   u32 addr;
@@ -65,7 +65,7 @@ u32 func_02124cf8(u32 size, u32 flag)
   size = (size == 0) ? (16) : ((size + 15) & (~15));
   int ok;
   Row24 *q;
-  Row24 *p;
+  register Row24 *p;
   if (size >= 0x7fff0)
   {
     return 0;
