@@ -23,17 +23,15 @@ void func_02079374(void) {
     long long inv;
     s32 screenX, screenY;
     const s32 *m = data_02170248;
-    const long *p;
+    const long *const p = (const long *)data_02170204;
     u32 *rng;
     u32 seed;
     register unsigned short r;
     x = m[9] + (s32)(((s64)pos.x * m[0] + (s64)pos.y * m[3] + (s64)pos.z * m[6]) >> 12);
     y = m[10] + (s32)(((s64)pos.x * m[1] + (s64)pos.y * m[4] + (s64)pos.z * m[7]) >> 12);
     z = m[11] + (s32)(((s64)pos.x * m[2] + (s64)pos.y * m[5] + (s64)pos.z * m[8]) >> 12);
-    p = (const long *)data_02170204;
     w = p[15] + (s32)(((s64)x * p[3] + (s64)y * p[7] + (s64)z * p[11]) >> 12);
     func_02002028(w);
-    p = (const long *)data_02170204;
     sx = p[12] + (s32)(((s64)x * p[0] + (s64)y * p[4] + (s64)z * p[8]) >> 12);
     sy = p[13] + (s32)(((s64)x * p[1] + (s64)y * p[5] + (s64)z * p[9]) >> 12);
     inv = func_02001fd0();
