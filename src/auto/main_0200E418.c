@@ -81,40 +81,24 @@ extern void func_0200a75c(void);
 #pragma opt_dead_assignments off
 void func_0200e418(u32 arg0, u32 arg1, u32 arg2)
 {
-  arg0 = arg1 & 0xff;
-  u32 v = ((arg1 & 0x7f00) << 8) >> 16;
-  if (arg2 != 0)
-  {
-    func_0200e320(((v == 0x61) || (v == 0x62)) ? (1) : (2));
-    return;
-  }
-  switch (v)
-  {
-    case 0x61:
-    {
-      u8 *p = *((u8 **) (data_0215f03c + 0x38));
-      if (p)
-      {
-        *((u16 *) p) = arg0;
-      }
-      arg0 = 0;
-      break;
+    arg0 = arg1 & 0xff;
+    arg1 = ((arg1 & 0x7f00) << 8) >> 16;
+    if (arg2 != 0) {
+        func_0200e320(arg1 == 0x61 || arg1 == 0x62 ? 1 : 2);
+        return;
     }
-
-    case 0x60:
-      arg0 = 0;
-      break;
-
-    case 0x62:
-      break;
-
-    case 0x63:
-      *((u32 *) (data_0215f03c + 0xc)) = 1;
-      break;
-
-  }
-
-  func_0200e320(arg0);
+    switch (arg1) {
+    case 0x61: {
+        u16 *result = *(u16 **)(data_0215f03c + 0x38);
+        if (result) *result = (u16)arg0;
+        arg0 = 0;
+        break;
+    }
+    case 0x60: arg0 = 0; break;
+    case 0x62: break;
+    case 0x63: *(u32 *)(data_0215f03c + 0xc) = 1; break;
+    }
+    func_0200e320(arg0);
 }
 #pragma pop
 extern s32 func_02008128(void);
