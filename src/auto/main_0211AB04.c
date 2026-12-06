@@ -96,9 +96,8 @@ extern void func_0211a8ac(void *, void *, void *, void *, s32 *);
 extern u16 data_02144d84[][4];
 extern u16 data_02144d6c[][4];
 #pragma push
-#pragma opt_dead_assignments off
-#pragma opt_schedule off
-void func_0211ab48(s32 x, s32 y, s32 z, u32 *oam, void *pTex, void *pPltt, void *pChar) {
+#pragma opt_lifetimes off
+void func_0211ab48(s32 x, s32 y, s32 z, const u32 *oam, void *pTex, void *pPltt, void *pChar) {
     s32 uv[6];
     u32 attr;
     u32 mode;
@@ -115,8 +114,8 @@ void func_0211ab48(s32 x, s32 y, s32 z, u32 *oam, void *pTex, void *pPltt, void 
         u32 size = (shape_size & 0xc0000000) >> 30;
         s32 shape = (s32)(shape_size & 0xc000) >> 14;
         u16 h, w;
-        w = data_02144d84[shape][size];
-        h = data_02144d6c[shape][size];
+        w = *(u16 *)((u8 *)data_02144d84 + shape*8 + size*2);
+        h = *(u16 *)((u8 *)data_02144d6c + shape*8 + size*2);
         s32 zz = data_021701d8[2] ? ((s32)data_021701d8[1] + (z << 12)) : (z << 12);
         *(volatile s32 *)0x04000470 = (x + ((s32)w >> 1)) << 12;
         *(volatile s32 *)0x04000470 = (y + ((s32)h >> 1)) << 12;
