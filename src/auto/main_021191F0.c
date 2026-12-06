@@ -454,30 +454,29 @@ void func_02119b34(u32 animationAddress) {
 }
 
 #pragma push
-#pragma opt_lifetimes on
+#pragma scheduling on
+#pragma opt_instruction_scheduling on
 void func_02119c80(u8 *arg0) {
-    s32 i;
-    func_0211c4ec(arg0);
-    *(u32 *)(arg0 + 0x70) = 0;
-    *(u32 *)(arg0 + 0x74) = 0;
-    *(u32 *)(arg0 + 0x78) = 0;
-    *(u32 *)(arg0 + 0x7c) = 0;
-    *(u32 *)(arg0 + 0x80) = 0;
-    *(u32 *)(arg0 + 0x84) = 0;
-    *(u16 *)(arg0 + 0x88) = 0;
-    *(u16 *)(arg0 + 0x8a) = 0;
-    *(u32 *)(arg0 + 0x8c) = 0;
-    *(u32 *)(arg0 + 0x90) = 0;
-    *(u16 *)(arg0 + 0x94) = 0;
-    data_0216f234.fc = 0;
-    *(u16 *)data_02155eb0 = 0xfffe;
-    for (i = 0; i < 0x20; i++) {
-        func_02008e68(-1, data_0216f9c4[i].f10, 0x10);
-    }
-    data_0216f234.f0 = 0;
-    data_0216f234.f2 = 0;
-    func_02008e68(0, data_0216f2c4, 0x100);
-    data_0216f234.f4 = 0;
+register s32 i;
+func_0211c4ec(arg0);
+*(u32 *)(arg0+0x70)=0;
+*(u32 *)(arg0+0x74)=0;
+*(u32 *)(arg0+0x78)=0;
+*(u32 *)(arg0+0x7c)=0;
+*(u32 *)(arg0+0x80)=0;
+*(u32 *)(arg0+0x84)=0;
+*(u16 *)(arg0+0x88)=0;
+*(u16 *)(arg0+0x8a)=0;
+*(u32 *)(arg0+0x8c)=0;
+*(u32 *)(arg0+0x90)=0;
+*(u16 *)(arg0+0x94)=0;
+data_0216f234.fc=0;
+*(u16 *)data_02155eb0=(u16)~1u;
+for(i=0;i<0x20;i++)func_02008e68(-1,data_0216f9c4[i].f10,0x10);
+data_0216f234.f0=0;
+data_0216f234.f2=0;
+func_02008e68(0,data_0216f2c4,0x100);
+data_0216f234.f4=0;
 }
 #pragma pop
 void func_02119d38(void *arg0, void **arg1) {
