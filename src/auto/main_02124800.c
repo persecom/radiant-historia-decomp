@@ -70,14 +70,15 @@ void func_02124850(s32 *__restrict out, u8 *__restrict p) {
     s32 w = *(u16 *)(p + 0x2c) << 12;
     s32 h = *(u16 *)(p + 0x2e) << 12;
     s32 c, s, sx, cx, ss, cy;
+    const s32 *scaleT = (s32 *)(p + 0x1c);
     s32 sy;
     func_02002058(h, w);
     c = *(s16 *)(p + 0x22);
     sx = *(s32 *)(p + 0x18);
     s = *(s16 *)(p + 0x20);
-    sy = *(s32 *)(p + 0x1c);
+    sy = *scaleT;
     cx = ((s64)sx * c) >> 12;
-    ss = ((s64)sx * s) >> 12;
+    ss = (s32)((u64)((s64)sx * s) >> 12);
     cy = ((s64)sy * c) >> 12;
     out[0] = cx;
     out[5] = cy;

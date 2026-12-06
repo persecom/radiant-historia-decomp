@@ -89,8 +89,8 @@ void func_02135d4c(s32 arg0, u16 arg1)
     {
       u8 *entry = new_var2 + (i * stride);
       *((u16 *) (entry + 0x26)) = arg1;
-      i++;
       *((u16 *) (entry + 0x28)) = eight;
+      i++;
     }
     while (i < 8);
     return;

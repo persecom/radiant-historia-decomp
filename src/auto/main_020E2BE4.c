@@ -36,18 +36,19 @@ extern s32 func_020e5630(u8, u8 *, u8);
 extern s32 func_02022068(u8);
 extern s32 func_020a30d4(u8);
 extern s32 func_020e55d8(u8, u8);
+s32 func_020e5630(u8, u8 *, u8);
 #pragma push
-#pragma optimization_level 4
-#pragma opt_schedule on
-s32 func_020e2be4(u8 ***arg0, u32 type, u32 flags) {
+#pragma opt_code_motion off
+s32 func_020e2be4(u8 ***arg0, u32 type, u16 flags) {
     u16 idx;
     s32 count;
     u16 i;
-    u16 k;
     UnkMenuState *g = (UnkMenuState *)data_02160a74;
-    u8 *obj = **arg0;
-    u8 *entry;
-    entry = NULL;
+    u8 *obj;
+    obj = **arg0;
+    u8 *entry = NULL;
+
+
 
     count = 0;
     for (i = 0; i < 6; i++) {
@@ -171,6 +172,7 @@ s32 func_020e2be4(u8 ***arg0, u32 type, u32 flags) {
         break;
     }
     case 6: {
+        u16 k;
         g->unk_180 = 0x2f;
         for (idx = 0; idx < 6; idx++) {
             g->unk_174[idx] = -1;

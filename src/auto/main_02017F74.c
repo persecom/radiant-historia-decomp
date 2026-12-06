@@ -353,7 +353,7 @@ void func_02018a04(UnkNum_02018844 *out, const UnkNum_02018844 *a, const UnkNum_
     s32 n, i, j;
     const u8 *y, *x;
     u8 *p = buf + k + 1;
-    u8 *end = p;
+    const u8 *end = p;
     out->unk00[0] = 0;
     while (k > 0) {
         j = b->unk04 - 1;

@@ -117,8 +117,7 @@ extern s32 func_0201ff0c(f32);
 #pragma optimization_level 4
 
 #pragma push
-#pragma optimization_level 4
-#pragma peephole off
+#pragma opt_lifetimes off
 void *func_02127ad0(void *arg0, void *arg1, s32 arg2) {
     u8 *obj;
     s32 i;
@@ -203,7 +202,7 @@ void *func_02127ad0(void *arg0, void *arg1, s32 arg2) {
     for (k = 0; k < n; k++) {
         *(s16 *)(obj + 0x42 + k * 2) = -128;
     }
-    zero = (s16)(k - n);
+    zero = (s16)((u32)k >> 31);
     *(s16 *)(obj + 0x46) = zero;
     obj[0x6c] = 1;
     *(s32 *)(obj + 0x54) = zero;

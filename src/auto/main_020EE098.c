@@ -47,7 +47,8 @@ extern s32 func_0210e848(char *, void *);
 extern void func_021167f0(void *, void *);
 
 u8 *func_020ee52c(s32 arg0);
-#pragma opt_peephole off
+#pragma push
+#pragma opt_dead_code off
 s32 func_020ee098(void)
 {
   struct S24
@@ -59,7 +60,7 @@ s32 func_020ee098(void)
     u32 e;
     u32 f;
   };
-  s32 zero = 0;
+  const s32 zero = 0;
   s32 id;
   s32 flag;
   s32 one = 1;
@@ -68,7 +69,7 @@ s32 func_020ee098(void)
   s32 s3;
   s32 f2;
   s32 f3;
-  s32 zero2;
+  unsigned long zero2;
   s32 i;
   u8 *new_var[2];
   char name[0x40];
@@ -270,6 +271,7 @@ s32 func_020ee098(void)
   }
   return zero;
 }
+#pragma pop
 /* Find the loaded map block texture with the requested resource ID. */
 u8 *func_020ee52c(s32 textureId) {
     u8 *texture = NULL;

@@ -17,8 +17,7 @@ extern s16 gSinCosTable[];
 extern u16 gCameraYaw;
 extern u16 data_02151fca;
 #pragma push
-#pragma opt_dead_assignments off
-#pragma opt_lifetimes on
+#pragma optimization_level 4
 void func_02077688(void) {
 List_02077688 a,b,c;
 Vec_02077688 pos,other;
@@ -26,7 +25,7 @@ u16 ids[3]={0,0,0};
 s16 cell;
 s32 value;
 u8 order=0,count=order,groups=count;
-u8 *scan,*next,*node; u8 *player=*(u8**)(data_021600ac+0x68);
+u8 *node,*next,*scan; u8 *player=*(u8**)(data_021600ac+0x68);
 List_02077688 *result=func_0210c594(12,data_02155c3c);
 s32 angle; u8 *actor;
 func_021167ac(&a,20);func_021167ac(&b,20);func_021167ac(&c,20);func_021167ac(result,8);
@@ -86,7 +85,7 @@ linked_list_remove(&b,node);if(node)func_0210c5dc(node);
 {u8 *nxt;for(node=b.head;node;node=nxt){nxt=*(u8**)(node+24);linked_list_remove(&b,node);func_021167f0(&c,node);}}
 {
 u16 total=order;u32 choice;u16 entry;u8 i;
-u8 occupied[9]={0,0,0,0,0,0,0,0,0};
+u8 occupied[9]={0};
 for(node=c.head;node;node=next){
 next=*(u8**)(node+24);*(u16*)(node+6)=0;
 if(total==0){

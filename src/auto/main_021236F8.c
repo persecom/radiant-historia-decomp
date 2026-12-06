@@ -82,7 +82,7 @@ void func_02123744(s32 *__restrict matrix, u8 *material) {
 }
 
 #pragma push
-#pragma opt_lifetimes off
+#pragma optimization_level 2
 void func_02123824(s32 *arg0, u8 *arg1)
 {
   s32 w = (*((u16 *) (arg1 + 0x2c))) << 12;
@@ -96,12 +96,12 @@ void func_02123824(s32 *arg0, u8 *arg1)
   func_02002058(w, h);
   {
     u16 w2 = *((u16 *) (arg1 + 0x2c));
-    u16 h2 = *((u16 *) (arg1 + 0x2e));
+    const u16 h2 = *((u16 *) (arg1 + 0x2e));
     s32 s1 = *((s16 *) (arg1 + 0x20));
     s32 s2 = *((s16 *) (arg1 + 0x22));
     s32 sum = s1 + s2;
     s32 diff = s1 - s2;
-    s32 neg = (s32) (((u32) 0) - ((u32) sum));
+    register s32 neg = (s32) (((u32) 0) - ((u32) sum));
     s32 a = (w2 * (neg + 0x1000)) << 3;
     s32 b = (h2 * (diff + 0x1000)) << 3;
     arg0[13] = b;

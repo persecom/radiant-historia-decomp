@@ -54,32 +54,27 @@ s32 func_02001fc0(s32);
 
 extern void func_0211c52c(void);
 
-#pragma optimization_level 2
-#pragma opt_strength_reduction off
+#pragma push
+#pragma opt_instruction_scheduling off
 void func_0211a4e0(void *arg0, void *arg1, void *arg2) {
-    s32 *a = arg0, *b = arg1;
-    Mtx23 tmp;
-    register Mtx23 *p = arg2;
-    Mtx23 *orig = arg2;
-    register s32 y;
-    s32 x;
-    if (orig == (Mtx23 *)b)
-        p = &tmp;
-    y = a[1];
-    x = a[0];
-    p->v[0] = (b[0] * (s64)x + b[2] * (s64)y) >> 12;
-    p->v[1] = (b[1] * (s64)x + b[3] * (s64)y) >> 12;
-    y = a[3];
-    x = a[2];
-    p->v[2] = (b[0] * (s64)x + b[2] * (s64)y) >> 12;
-    p->v[3] = (b[1] * (s64)x + b[3] * (s64)y) >> 12;
-    y = a[5];
-    x = a[4];
-    p->v[4] = b[4] + (s32)((b[0] * (s64)x + b[2] * (s64)y) >> 12);
-    p->v[5] = b[5] + (s32)((b[1] * (s64)x + b[3] * (s64)y) >> 12);
-    if (p == &tmp)
-        *orig = tmp;
+s32 *a=arg0,*b=arg1;
+Mtx23 tmp;
+register Mtx23 *p=arg2;
+register Mtx23 *orig=arg2;
+register s32 x,y;
+if(orig==(Mtx23 *)b) p=&tmp;
+y=a[1];x=a[0];
+p->v[0]=((s64)x*b[0]+(s64)y*b[2])>>12;
+p->v[1]=((s64)x*b[1]+b[3]*(s64)y)>>12;
+y=a[3];x=a[2];
+p->v[2]=(b[0]*(s64)x+(s64)y*b[2])>>12;
+p->v[3]=((s64)x*b[1]+b[3]*(s64)y)>>12;
+y=a[5];x=a[4];
+p->v[4]=b[4]+(s32)((b[0]*(s64)x+(s64)y*b[2])>>12);
+p->v[5]=b[5]+(s32)(((s64)x*b[1]+b[3]*(s64)y)>>12);
+if(p==&tmp) *orig=tmp;
 }
+#pragma pop
 u8 *func_0211a5e4(s32 arg0) {
     return (u8 *)data_021701cc[2] + arg0 * 0x30;
 }

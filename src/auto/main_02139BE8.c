@@ -62,6 +62,8 @@ void func_02128880(void *,s32);
 #pragma push
 #pragma optimization_level 4
 
+#pragma push
+#pragma optimization_level 2
 void func_02139be8(u32 arg0, u32 arg1, u32 arg2)
 {
   u8 *p = (u8 *) arg0;

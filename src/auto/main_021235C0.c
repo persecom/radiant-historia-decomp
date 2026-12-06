@@ -34,7 +34,8 @@ extern void (*data_021560f0[8])(s32 *, u8 *);
 #pragma scheduling off
 
 #pragma push
-#pragma opt_peephole off
+#pragma opt_common_subs off
+#pragma opt_dead_assignments on
 void func_021235c0(s32 *arg0, u8 *arg1) {
 s32 w=*(u16*)(arg1+0x2c)<<12;
 s32 h=*(u16*)(arg1+0x2e)<<12;

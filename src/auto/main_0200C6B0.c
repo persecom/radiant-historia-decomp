@@ -33,7 +33,7 @@ s32 func_0200c6b0(u8 *arg0)
   u32 id;
   u32 dir;
   u32 i;
-  u8 *new_var;
+  u32 *new_var;
   u32 n;
   u32 *new_var2;
   u32 parent;
@@ -116,8 +116,8 @@ s32 func_0200c6b0(u8 *arg0)
   dst = *((u8 **) (arg0 + 48));
   *((u16 *) (arg0 + 56)) = len + 1;
   *((u16 *) (arg0 + 58)) = dir;
-  new_var = (u8 *) ctx;
-  sync = 1;
+  new_var = ctx;
+  sync = (s16)1;
   if (dst && ((*((u32 *) (arg0 + 52))) >= ((u32) (*((u16 *) (arg0 + 56))))))
   {
     n = *((u16 *) (arg0 + 56));

@@ -72,10 +72,7 @@ extern void func_020bebc8(u16);
 #pragma scheduling off
 
 #pragma push
-#pragma optimization_level 4
-#pragma opt_common_subs off
-#pragma opt_loop_invariants off
-#pragma scheduling off
+#pragma opt_peephole off
 void func_020cb320(void) {
     s32 stride = 0x50;
     s32 two = 2;
@@ -99,7 +96,7 @@ void func_020cb320(void) {
     data_02162854 = (u32)func_02089578;
     func_020a31c8(0xd);
     {
-        s32 sz = 0x2c;
+        u32 sz = 0x2c;
         func_021167ac(data_02160238 + 0x740, sz);
         func_021167ac(data_02160238 + 0x74c, sz);
         sz = 0x20;
@@ -110,11 +107,11 @@ void func_020cb320(void) {
     {
         s32 four = 4;
         s32 five = 5;
-        s32 zero = i;
+        s32 zero = 0;
 loop16:
         if (i >= 8) goto ge8;
         off = i * stride;
-        if ((u8)(i + 0xfe) <= 1) {
+        if ((u8)(i - 2) < 2) {
             *(void **)(data_02160238 + off + 0x60) = func_020a8604(five, two);
         } else {
             *(void **)(data_02160238 + off + 0x60) = func_020a8604(four, two);
@@ -122,16 +119,16 @@ loop16:
         goto common16;
 ge8:
         off = i * stride;
-        if (i != 8) {
-            *(void **)(data_02160238 + off + 0x60) = func_020a84b8(4, two);
+        if ((u8)(i - 8) != 0) {
+            *(void **)(data_02160238 + off + 0x60) = func_020a84b8(four, two);
         } else {
-            *(void **)(data_02160238 + off + 0x60) = func_020a84b8(5, two);
+            *(void **)(data_02160238 + off + 0x60) = func_020a84b8(five, two);
         }
 common16:
         func_020a8810(*(void **)(data_02160238 + off + 0x60), 0x14);
         func_020a9830(data_02160238 + 0x64 + off, data_02160238 + 0x98 + off, 0xf0, 0x10, zero, zero);
         func_020a9610((u32 *)(data_02160238 + 0x98 + off), (void **)*(void **)(data_02160238 + 0x40), 1, *(void **)(data_02160238 + off + 0x60), zero, zero);
-        i = (u8)(i + 1);
+        ++i;
         if (i < 16) goto loop16;
     }
     func_020a8810(*(void **)(data_02160238 + 0x60), 0x16);
@@ -220,7 +217,7 @@ common16:
         s32 a65 = 0x65;
         s32 a12 = 0x12;
         s32 one = 1;
-        s32 two2 = 2;
+        s32 two2 = two;
         s32 z = 0;
         func_020cdbc4(0xa, z, 0x64, 0x20, a65, z, a12, one, two2);
         func_020cdbc4(0xb, z, 0x8f, 0x20, a65, z, a12, one, two2);
@@ -253,9 +250,9 @@ common16:
     }
     func_020ccd34(0);
     switch (data_021512f0) {
-    case 0: func_020cda64(3, 0x10000, 0x5000, 6, 0, 8, 0, 0, 0); break;
-    case 1: func_020cda64(3, 0x10000, 0x5000, 6, 0, 7, 0, 0, 0); break;
-    }
+ case 0: func_020cda64(3, 0x10000, 0x5000, 6, 0, 8, 0, 0, 0);break;
+ case 1: func_020cda64(3, 0x10000, 0x5000, 6, 0, 7, 0, 0, 0);break;
+ }
     func_020a8810(*(void **)(data_02160238 + 0x150), 0x16);
     *(u8 *)(data_02160238 + 0x770) = 1;
     *(u32 *)(data_02160238 + 4) = (u32)func_020cc09c;

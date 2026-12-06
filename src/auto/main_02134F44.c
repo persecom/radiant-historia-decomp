@@ -30,7 +30,7 @@ void func_02135abc(u8 *,s16 *,s32);
 void func_02135b1c(u8 *,s16 *,s32,s16 **);
 void func_02137f80(void *,s32,void *,void *);
 #pragma push
-#pragma optimization_level 4
+#pragma opt_dead_code off
 void func_02134f44(u8 *arg0){
 struct {s16 *ptr;s32 len;} buf[2],rem[2];
 s16 *out[2];
@@ -389,24 +389,24 @@ void func_02135abc(u8 *stream, s16 *samples, s32 sampleCount) {
 }
 
 #pragma push
-#pragma optimization_level 3
+#pragma opt_cse off
 void func_02135b1c(u8 *arg0, s16 *arg1, s32 count, s16 **out)
 {
   s16 *new_var2;
+  long length;
   s16 *left = *((s16 **) (((u8 *) data_021756d8) + 0x2b4));
   s16 *right;
   u8 *new_var;
   u16 pos;
   s32 i;
-  s32 z;
   out[0] = left;
-  new_var2 = (*((s16 **) (((u8 *) data_021756d8) + 0x2b4))) + (*((s32 *) (arg0 + 0xa4)));
+  length = *((s32 *)(arg0+0xa4));
+  new_var2 = (*((s16 **) (((u8 *) data_021756d8) + 0x2b4))) + length;
   right = new_var2;
   out[1] = right;
   pos = *((u16 *) (arg0 + ((unsigned long) 0xa8)));
   new_var = arg0 + 0xa8;
-  z = 0;
-  for (i = z; i < count; i++)
+  for (i = 0; ((0, i)) < count; i++)
   {
     s32 v = ((3 * arg1[i]) + (2 * (*((s16 **) (arg0 + 0x9c)))[pos])) >> 2;
     if (v > 32767)
@@ -436,7 +436,7 @@ void func_02135b1c(u8 *arg0, s16 *arg1, s32 count, s16 **out)
     pos++;
     if ((*((s32 *) (arg0 + 0xa4))) == pos)
     {
-      pos = z;
+      pos = 0;
     }
   }
 

@@ -26,18 +26,18 @@ extern void func_020eb0f8(void);
 extern s32 func_0209cb14(s32, s32);
 extern s32 func_02064b3c(s32, s32, s32, s32);
 #pragma push
-#pragma optimization_level 3
+#pragma optimization_level 4
 void func_020996e0(void) {
     typedef struct { s16 x; s16 y; u16 touch; u16 validity; } Touch;
     extern Touch data_02162908;
     extern u16 data_021628fa;
     extern void *func_0209c8dc(u32);
     register u8 *work;
-    register s32 sixteen;
+    register long sixteen;
     register u8 *entry;
     register s32 alpha;
-    register s32 y;
-    register s32 y2;
+    register long y;
+    register long y2;
     register s32 row;
     work = data_02160120;
     sixteen = 16;
@@ -100,7 +100,7 @@ void func_020996e0(void) {
                 *(u16 *)(work + 0x7a8) = 0;
                 node = *(u8 **)(work + 0x6ec);
                 if (node != NULL) {
-                    linked_list_remove(work + 0x6ec, node);
+                    func_021168f8(work + 0x6ec, node);
                     if (node != NULL) func_0210c5dc(node);
                 }
                 if (*(u16 *)(work + 0x6f4) == 0) *(u16 *)(work + 0x78e) = 3;
@@ -320,9 +320,9 @@ void func_020996e0(void) {
                     p = (u8 *)func_0209c14c((u16)a);
                     alpha = row * 0x13;
                     y = alpha + 0x23;
-                    *(u16 *)(p + 2) &= sixteen;
                     *(s32 *)(p + 0x14) = y;
-                    b = row + 0x69;
+                    *(u16 *)(p + 2) &= sixteen;
+                    b = (s16)(row + 0x69);
                     p = (u8 *)func_0209c14c((u16)b);
                     c = row + 0x70;
                     *(u16 *)(p + 2) &= sixteen;

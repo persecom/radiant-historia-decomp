@@ -13,7 +13,7 @@ extern void func_020ec548(void),func_0210d27c(s32),func_020df3f4(u8 *,s32);
 extern void func_020daefc(u8 *,u8 *,s32,s32,s32,s32,s32),func_020d56d8(u8 *,u8 *,s32,s32);
 
 #pragma push
-#pragma optimization_level 4
+#pragma optimization_level 3
 void func_0203a3b0(u8 *actor) {
     u8 *ctx = *(u8 **)(actor + 0x128);
     u8 *state = *(u8 **)(ctx + 0x8c);
@@ -45,7 +45,7 @@ void func_0203a3b0(u8 *actor) {
         break;
     case 3:
         if (!(*(u16 *)(state + 8) & 4)) {
-            func_020dd810(actor, 14, 0);
+            actor_set_anim_state(actor, 14, 0);
             func_020331d0(state, 4, 1);
         }
         if ((*(u16 *)(state + 8) & 4) && !(*(u16 *)(state + 8) & 8)) {
@@ -57,7 +57,7 @@ void func_0203a3b0(u8 *actor) {
             }
         }
         if (func_0205bcb0(actor, 6) & 2) {
-            func_020dd810(actor, 16, 0);
+            actor_set_anim_state(actor, 16, 0);
             func_020331d0(state, 1, 0);
             func_020331d0(state, 2, 0);
             func_020331d0(state, 4, 0);
@@ -80,12 +80,12 @@ void func_0203a3b0(u8 *actor) {
             if (*(s16 *)(state + 2) > 30) {
                 func_020ec950(1);
                 func_020ec548();
-                func_020dd810(actor, 17, 0);
-                func_020331d0(state, 2, 1);
+                actor_set_anim_state(actor, 17, 0);
+                func_020331d0(state, 2, !next);
             }
         }
         if ((*(u16 *)(state + 8) & 2) && (func_0205bcb0(actor, 6) & 2)) {
-            func_020dd810(actor, 0, 0);
+            actor_set_anim_state(actor, 0, 0);
             func_020331d0(state, 1, 0);
             func_020331d0(state, 2, 0);
             func_020331d0(state, 4, 0);

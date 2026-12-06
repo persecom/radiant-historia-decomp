@@ -91,11 +91,11 @@ s32 func_021086d4(void *, u16);
 #pragma opt_schedule off
 
 #pragma push
-#pragma optimization_level 3
+#pragma optimization_level 4
 #pragma opt_dead_assignments off
 s32 func_020ecd10(void **arg0, u32 arg1, void **arg2)
 {
-  char buf1[50];
+  signed char buf1[50];
   char buf2[50];
   char buf3[50];
   u8 *res;
@@ -148,7 +148,7 @@ s32 func_020ecd10(void **arg0, u32 arg1, void **arg2)
           u8 *end = *((u8 **) (sub + 4));
           do
           {
-            if (!(r6 != end))
+            if (r6 == end)
               break;
             if (arg1 == (*((u16 *) (r6 + 0x10e))))
             {

@@ -304,7 +304,7 @@ void func_0211fda4(u8 *renderState){
 }
 
 #pragma push
-#pragma opt_peephole off
+#pragma optimization_level 4
 void func_021200f4(u8 *p){
 s32 matrix[12];
 s32 clip[16];
@@ -381,7 +381,7 @@ while(func_02002f3c(clip)!=0){}
 *(volatile u32 *)0x4000448=1;
 *(volatile u32 *)0x4000440=3;
 func_021205ec(0x16,clip,16);
-{u32 packed=texcoord_021200f4((s16)(clip[12]>>4),clip[13]>>4);func_021205ec(0x22,&packed,1);}
+{u32 packed=texcoord_021200f4((s16)(clip[12]>>4) & 0xffffff,clip[13]>>4);func_021205ec(0x22,&packed,1);}
 }
 {u32 command=2;func_021205ec(0x10,&command,1);}
 {u32 command=30;func_021205ec(0x14,&command,1);}

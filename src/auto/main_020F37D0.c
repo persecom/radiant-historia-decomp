@@ -100,9 +100,8 @@ sy=192-sy;
 #pragma opt_strength_reduction off
 #pragma opt_peephole off
 
+#pragma push
 #pragma optimization_level 3
-#pragma opt_strength_reduction off
-#pragma opt_peephole off
 void func_020f37d0(u8 *arg) {
 u8 *link,*anim;
 u8 *entity=0;
@@ -116,7 +115,7 @@ while(entity) {
 link=*(u8 **)(entity+0x108);
 anim=*(u8 **)link;
 s32 offscreen;
-s32 one=1,zero=0;
+const s32 one=1,zero=0;
 pos=*(Trip *)entity;
 update=*(s32 *)(entity+0xf8)==0;
 if(!(*(u32 *)(entity+0x80)&2)) {
@@ -156,13 +155,13 @@ if(entity[0xa1]&32) {draw=1;offscreen=0;}
 if(draw && !offscreen) {
 s32 sx=*(s32 *)(entity+0x54),sy=sx;
 s32 x,y,z;
-s32 poly=3;
-u32 flag=0;
-u32 command;
+register s32 poly=3;
+u32 flag=poly;
+unsigned long command;
 if(((SpriteFlipFlags *)(anim+0x70))->flipX) sx*=poly-4;
 else if(((SpriteFlipFlags *)(anim+0x70))->flipY) sy*=poly-4;
 if(*(u32 *)(entity+0x80)&0x1000) flag=0x8000;
-command=flag|(poly<<6)|(*(s16 *)(entity+0x9a)<<16);
+command=(flag-3)|(poly<<6)|(*(s16 *)(entity+0x9a)<<16);
 func_021205ec(0x29,&command,1);
 *(volatile u32 *)0x04000480=*(u16 *)(entity+0x88);
 func_0211a4d4(data_021612c8,*(s32 *)(*(u8 **)(anim+0x58)+0x10),*(s32 *)(*(u8 **)(anim+0x58)+0x14));
@@ -252,9 +251,7 @@ entity=*(u8 **)(entity+*(u16 *)(data_02160a6c+0x92)+4);
 }
 }
 }
-#pragma opt_peephole reset
-#pragma opt_strength_reduction reset
-#pragma optimization_level reset
+#pragma pop
 BOOL func_020f3fcc(u8 *spriteHandle, s32 sequenceIndex, s32 restart)
 {
     /* Change the sprite's cell sequence only when the index and initial cell are valid. */

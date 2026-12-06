@@ -23,19 +23,16 @@ extern void func_021205ec(u32, void *, u32);
 #pragma opt_lifetimes off
 
 #pragma push
-#pragma optimization_level 4
-#pragma opt_lifetimes on
+#pragma opt_peephole on
 void func_0211e3ec(u8 *__restrict ctx,u32 command,u8 *__restrict mat,u32 idx) {
 u32 stage,handled;
 u32 zero=0;
 u32 stride=0x38;
 u8 *out;
 u32 packets[7];
-{
-u32 flags0=*(u32 *)(ctx+8);
-*(u32 *)(ctx+8)=flags0|8;
-stage=*(void **)(ctx+0x1c)?ctx[0x90]:zero;
-}
+*(u32 *)(ctx+8)|=8;
+stage=zero;
+if(*(void **)(ctx+0x1c)) stage=ctx[0x90];
 ctx[0xad]=idx;
 *(u8 **)(ctx+0xb0)=ctx+0xf4;
 if(stage==1) {
@@ -66,8 +63,8 @@ tbl=*(u8 **)(ctx+0xd8);
 if(tbl) {
 u8 *dict=tbl+4;
 if(dict && idx<tbl[5]) {
-u16 offset=*(u16 *)(tbl+10);
-u16 size=*(u16 *)(dict+offset);
+unsigned long offset=*(u16 *)(tbl+10);
+unsigned long size=*(u16 *)(dict+offset);
 entry=dict+offset+4+size*idx;
 } else entry=0;
 if(entry) source=tbl+*(u32 *)entry;

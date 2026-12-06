@@ -118,8 +118,8 @@ void func_0211a26c(s32 x, s32 y)
 #pragma pop
 
 #pragma push
-#pragma scheduling off
-void func_0211a3ac(s32 sine, s32 cosine)
+#pragma opt_strength_reduction off
+void func_0211a3ac(s16 sine, s16 cosine)
 {
   s32 storage[6];
   u32 offset;
@@ -131,11 +131,9 @@ void func_0211a3ac(s32 sine, s32 cosine)
   s32 active;
   m[1] = sine;
   offset = index * stride;
-  m[0] = cosine;
-  m[3] = cosine;
+  m[3] = (m[0] = cosine);
   m[2] = -sine;
-  m[4] = 0;
-  m[5] = 0;
+  m[5] = m[4] = 0;
   func_0211a4e0((void *) m, ((u8 *) data_0216f3c4) + offset, ((u8 *) data_0216f3c4) + (index * stride));
   func_0211a4e0((void *) m, ((u8 *) data_0216f6c4) + (state[3] * stride), data_0216f6c4[data_0216f234[3]]);
   active = Active0211a3ac();
@@ -148,8 +146,11 @@ void func_0211a3ac(s32 sine, s32 cosine)
   {
     case 1:
       break;
+
     case 0:
+
     case 2:
+
     case 3:
     {
       u16 n = ((u16 *) data_0216f234)[1];
@@ -158,7 +159,9 @@ void func_0211a3ac(s32 sine, s32 cosine)
     }
       entry[2] = 1;
       break;
+
   }
+
 }
 #pragma pop
 void func_0211a4c0(void) {

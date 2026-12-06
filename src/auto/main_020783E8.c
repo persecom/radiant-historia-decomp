@@ -66,8 +66,7 @@ extern s32 func_02044c98(void);
 extern void func_02002128(void *, void *, void *);
 extern void func_020020f8(void *, void *, void *);
 #pragma push
-#pragma optimization_level 4
-#pragma opt_lifetimes off
+#pragma opt_peephole off
 void func_020783e8(u8 *arg0)
 {
   u8 *p00ac;
@@ -75,7 +74,7 @@ void func_020783e8(u8 *arg0)
   s32 tx;
   u32 flags;
   u8 *p68;
-  int new_var = 0xac;
+  u16 new_var = 0xac;
   s32 dx;
   s32 dy;
   if (data_02162908[2] != 0)

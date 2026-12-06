@@ -72,16 +72,17 @@ void func_020619c8(s32 trapMask) {
 }
 
 void func_02061540(void *);
+#pragma push
 #pragma opt_propagation off
 void func_02061a20(void) {
  u8 *p=(*(u8 * *)(data_02160a6c + 0xb8)), *next, *s, *q, *v, *n;
  s32 active;
- while(p) {
+ while(p!=0) {
  next=(*(u8 * *)(p + 0x174)); s=(*(u8 * *)(p + 0x128));
  active=1;
  if(!(*(s32 *)((*(u8 * *)(p + 0x118)) + 0x70))) active=0;
  if(active && !(*(s32 *)(s + 0x24))) {func_02061540(p);active=0;}
- if(active) switch((*(u32 *)(s + 0x24))) {
+ if(active!=0) switch((*(u32 *)(s + 0x24))) {
  case 9998:
  if(!func_020624c8() && !data_02160244[0x145]) {
  (*(u16 *)((*(u8 * *)(data_02160244 + 0)) + 2))=9;func_020d0a40(13);data_02160244[0x145]=1;
@@ -164,7 +165,7 @@ case 9999:func_020614e0(p);break;
  p=next;
  }
 }
-#pragma opt_propagation on
+#pragma pop
 /* Report whether a living battle actor still has an action outside the waiting state. */
 s32 func_020624c8(void) {
     u8 *actor = *(u8 **)(data_02160a6c + BATTLE_SCENE_ACTORS_B8);

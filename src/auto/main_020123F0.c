@@ -10,11 +10,12 @@ int func_02012348(const char *);
 #pragma optimization_level 3
 
 #pragma optimization_level 4
-#pragma optimizewith peephole off
+#pragma opt_schedule off
+#pragma opt_peephole off
 int func_020123f0(const u8 *a, const u8 *b)
 {
-  register u32 aa = ((u32)a) & 3;
-  u32 ba = ((u32)b) & 3;
+  register u32 aa = ((u32) a) & 3;
+  u32 ba = ((u32) b) & 3;
   u32 i = 0;
   u32 mask = 0x7f7f7f7f;
   if ((aa ^ ba) != 0)
@@ -43,8 +44,8 @@ int func_020123f0(const u8 *a, const u8 *b)
   words:
   for (;;)
   {
-    u32 x = *((const u32 *)(a + i));
-    u32 y = *((const u32 *)(b + i));
+    u32 x = *((const u32 *) (a + i));
+    u32 y = *((const u32 *) (b + i));
     u32 t;
     u32 z;
     if (x != y)
@@ -64,6 +65,8 @@ int func_020123f0(const u8 *a, const u8 *b)
       break;
     }
   }
+
+
   bytes:
   for (;;)
   {
@@ -75,4 +78,6 @@ int func_020123f0(const u8 *a, const u8 *b)
     }
     i++;
   }
+
+
 }

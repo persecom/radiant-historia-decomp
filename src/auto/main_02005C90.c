@@ -342,7 +342,8 @@ void func_020060b8(void) {
 }
 
 #pragma push
-#pragma scheduling off
+#pragma opt_scheduling on
+#pragma opt_lifetimes on
 void func_0200617c(void) {
  u32 end,start; s32 size;
  if(((volatile u32 *)data_0215cde4)[3]) return;

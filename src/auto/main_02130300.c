@@ -30,7 +30,10 @@ extern s32 func_0212f3fc(void *, s32);
 #pragma peephole off
 void func_02130300(void *bs, u8 *hdr, s32 bit_alloc[][32], s32 scalefactor[][3][32], unsigned long gr, s16 samples[][3][32], s32 *sf_table)
 {
-  s32 sb, ch, j;
+  s32 sb;
+  s32 ch;
+  int new_var;
+  s32 j;
   s32 sblimit = *((s32 *) (hdr + 0x10));
   s32 nch = *((s32 *) (hdr + 0x4));
   s32 jsbound = *((s32 *) (hdr + 0x14));
@@ -62,17 +65,17 @@ void func_02130300(void *bs, u8 *hdr, s32 bit_alloc[][32], s32 scalefactor[][3][
         {
           s32 bits = entry[1];
           new_var3 = &c;
-          new_var2 = d;
           if (bits <= 8)
           {
             s32 code = func_0212f3fc(bs, bits * 3);
             s32 mask = data_0215a07c[bits];
             s32 tmp = ((c * (code & mask)) + new_var2) >> 2;
+            new_var2 = d;
             tmp = tmp * sf;
-            samples[ch][2][sb] = (s16)(tmp >> 16);
-            samples[ch][1][sb] = (s16) ((((((*new_var3) * (mask & (code >> bits))) + d) >> 2) * sf) >> 16);
+            samples[ch][2][sb] = (s16) (tmp >> 16);
             code >>= bits;
-            samples[ch][0][sb] = (s16) ((((((code >> bits) * (*(new_var7 = new_var3))) + d) >> 2) * sf) >> 16);
+            samples[ch][1][sb] = (s16) ((((((*new_var3) * (mask & (code >> bits))) + d) >> 2) * sf) >> 16);
+            samples[ch][0][sb] = (s16) (((((((sblimit = code) >> bits) * (*(new_var7 = new_var3))) + d) >> 2) * sf) >> 16);
           }
           else
           {
@@ -101,17 +104,19 @@ void func_02130300(void *bs, u8 *hdr, s32 bit_alloc[][32], s32 scalefactor[][3][
             code /= 3;
             samples[ch][2][sb] = (s16) ((((((code % 3) * (*new_var7)) + d) >> 2) * sf) >> 16);
           }
-          else if (steps == 5)
+          else
+            if (steps == 5)
           {
             samples[ch][0][sb] = (s16) (((((((*new_var12) % 5) * c) + d) >> 2) * sf) >> 16);
             code /= 5;
             samples[ch][1][sb] = (s16) ((((((code % 5) * c) + d) >> 2) * sf) >> 16);
             code /= 5;
-            samples[ch][2][sb] = (s16) ((((((code % 5) * c) + d) >> 2) * sf) >> 16);
+            samples[ch][2][sb] = (s16) (new_var = (((((code % 5) * c) + d) >> 2) * sf) >> 16);
           }
-          else if (steps == 9)
+          else
+            if (steps == 9)
           {
-            new_var6 = code % 9;
+            new_var6 = ((((code % 9) & 0xFF) & 0xFF) & 0xFF) & 0xFF;
             new_var11 = ((new_var6 * (*new_var7)) + d) >> 2;
             samples[ch][0][sb] = (s16) ((new_var11 * sf) >> 16);
             new_var9 = &c;
@@ -124,10 +129,11 @@ void func_02130300(void *bs, u8 *hdr, s32 bit_alloc[][32], s32 scalefactor[][3][
           {
             for (j = 0; j < 3; j++)
             {
-              new_var10 = code % steps;
-              samples[ch][j][sb] = (s16) ((((((new_var10 * (*new_var7)) + d) >> 2) * sf) >> 16));
+              new_var10 = (0, code % steps);
+              samples[ch][j][sb] = (s16) (((((new_var10 * (*new_var7)) + d) >> 2) * sf) >> 16);
               code /= steps;
             }
+
           }
         }
       }
@@ -143,9 +149,12 @@ void func_02130300(void *bs, u8 *hdr, s32 bit_alloc[][32], s32 scalefactor[][3][
         {
           samples[1][j][sb] = samples[0][j][sb];
         }
+
       }
     }
+
   }
+
   for (sb = sblimit; sb < 32; sb++)
   {
     for (ch = 0; ch < nch; ch++)
@@ -154,8 +163,11 @@ void func_02130300(void *bs, u8 *hdr, s32 bit_alloc[][32], s32 scalefactor[][3][
       {
         samples[ch][j][sb] = 0;
       }
+
     }
+
   }
+
 }
 #pragma pop
 void func_02130858(u32 *tableAddress, u32 *tableSize) {

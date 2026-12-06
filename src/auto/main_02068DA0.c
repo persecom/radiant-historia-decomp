@@ -45,7 +45,6 @@ static inline u16 Random_02068ac4(u32 limit) {
 #pragma optimization_level 4
 
 #pragma push
-#pragma optimization_level 4
 #pragma opt_common_subs off
 void func_02068da0(u8 *arg0)
 {
@@ -117,8 +116,8 @@ void func_02068da0(u8 *arg0)
             p->timer++;
         } else {
             u32 seed;
-            u32 multiplier;
-            u32 increment;
+            register u32 multiplier;
+            register u32 increment;
             unsigned next;
             s32 first;
             unsigned int result;
@@ -176,7 +175,7 @@ void func_02068da0(u8 *arg0)
             next = seed * multiplier + increment;
 
             first = (u16)(((seed >> 16) * 2) >> 16) - 1;
-            gLcgState[0] = (unsigned short)next;
+            gLcgState[0] = next;
 
             if (first >= 0) {
                 result = (s32)(u16)(((next >> 16) * 2) >> 16) - 1;
@@ -196,7 +195,7 @@ void func_02068da0(u8 *arg0)
             next = seed * multiplier + increment;
 
             first = (u16)(((seed >> 16) * 2) >> 16) - 1;
-            gLcgState[0] = (unsigned short)next;
+            gLcgState[0] = next;
 
             if (first >= 0) {
                 result = (s32)(u16)(((next >> 16) * 2) >> 16) - 1;
@@ -235,9 +234,9 @@ void func_02068da0(u8 *arg0)
     }
 
     {
-        Pair directions[4];
+        volatile Pair directions[4];
         unsigned long count = 4;
-        u8 *dst = (u8 *)directions;
+        volatile u8 *dst = (u8 *)directions;
         const u8 *src = data_0213fcfc;
         s16 (*trig)[2];
         u16 j;
@@ -261,7 +260,7 @@ void func_02068da0(u8 *arg0)
             s32 sy;
             s32 height;
             s32 absY;
-            s8 dx, dy;
+            s32 dx, dy;
 
             p = (Particle *)fx_get_child_by_id(arg0, j);
 

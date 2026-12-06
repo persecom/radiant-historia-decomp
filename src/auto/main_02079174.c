@@ -85,7 +85,8 @@ extern void func_0206e8f0(u32, void *, u32);
 #pragma optimization_level 3
 
 #pragma push
-#pragma opt_lifetimes off
+#pragma optimization_level 4
+#pragma opt_register_coloring off
 void func_02079174(void)
 {
   u32 seed = (gLcgState[1] * gLcgState[0]) + gLcgState[2];
@@ -98,7 +99,7 @@ void func_02079174(void)
   s32 sy;
   s64 inv;
   const s32 *m;
-  const s32 *p;
+  const long *p;
   gLcgState[0] = seed;
   r = ((seed >> 16) * 16) >> 16;
   if (r != 0)

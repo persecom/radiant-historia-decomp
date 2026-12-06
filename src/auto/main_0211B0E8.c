@@ -255,18 +255,19 @@ void func_0211b584(s32 background, s32 mapFormat, u32 colorMode, u32 width, u32 
 }
 
 #pragma push
-#pragma scheduling off
+#pragma opt4
 void func_0211b614(void *dst, void *src, s32 sx, s32 sy, s32 dx, s32 dy, s32 dw, s32 dh, s32 w, s32 h) {
     s32 ey = sy + h;
-    u16 *p = (u16 *)((u8 *)src + 12);
+    register u16 *p = (u16 *)src + 6;
     s32 ex = sx + w;
-    s32 sh = (u32)*((u16 *)src + 1) >> 3;
+    s32 sh = (u32)*(u16 *)((u8*)src+2) >> 3;
     s32 sw = (u32)*(u16 *)src >> 3;
     s32 yy = dy;
+ s32 sw32=sw*32;
     s32 x, xx;
     for (; sy < ey; sy++, yy++) {
         for (x = sx, xx = dx; x < ex; x++, xx++) {
-            u16 *q = p + tile_offset(x, sy, sw, sh);
+            u16 *q = p + tile_offset(x, sy, sw32/32, sh);
             ((u16 *)dst)[tile_offset(xx, yy, dw, dh)] = *q;
         }
     }
@@ -354,12 +355,14 @@ void func_0211b9e8(void *destination, void *source, s32 sourceX, s32 sourceY, s3
 }
 
 #pragma push
-#pragma opt_peephole off
+#pragma optimization_level 4
+#pragma opt_lifetimes off
+#pragma opt_stores off
 void func_0211bb3c(const s32 *m, u32 *sprite, const Vec2_bb3c *translation) {
     Vec2_bb3c pos;
     s16 x = (s16)((*sprite & 0x1ff0000) >> 16);
-    s16 y;
-    s32 mode, w, h;
+    register signed short y;
+    long mode; s32 w,h;
     if (x > 255) x |= 0xff00;
     pos.x = x << 12;
     y = *sprite & 255;
@@ -385,11 +388,11 @@ void func_0211bb3c(const s32 *m, u32 *sprite, const Vec2_bb3c *translation) {
         }
     }
     mode = Double_bb3c(*sprite);
-    w = Width_bb3c(*sprite) >> 1;
     h = Height_bb3c(*sprite) >> 1;
+    w = Width_bb3c(*sprite) >> 1;
     {
         s32 oy = -(h << 12), ox = -(w << 12);
-        ox += m[0] * w; oy += m[1] * w;
+        ox += w * m[0]; oy += w * m[1];
         ox += m[2] * h; oy += m[3] * h;
         pos.y += oy; pos.x += ox;
     }
@@ -400,8 +403,8 @@ void func_0211bb3c(const s32 *m, u32 *sprite, const Vec2_bb3c *translation) {
             pos.y -= h << 12;
             break;
     }
-    pos.x += translation->x;
-    pos.y += translation->y;
+    ((volatile Vec2_bb3c *)&pos)->x += translation->x;
+    ((volatile Vec2_bb3c *)&pos)->y += translation->y;
     *sprite = (*sprite & 0xfe00ff00) | ((pos.y >> 12) & 255) | (((pos.x >> 12) & 511) << 16);
 }
 #pragma pop

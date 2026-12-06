@@ -84,19 +84,17 @@ extern void func_02045800(void);
 #pragma optimization_level 3
 
 #pragma push
-#pragma optimization_level 3
-#pragma push
-#pragma optimization_level 4
+#pragma opt_boolean on
 s32 func_02045034(void) {
 u8 *obj=NULL,*state;
 s32 result;
 func_02044e8c();
 data_02162870[0]=0;data_02162868[0]=1;data_0216bf84=0;
-func_0210968c(3,-16,1);func_02109790(3);field_scene_init();
+func_0210968c(3,-16,1);func_02109790(3);func_020451fc();
 state=(u8 *)func_02044f70();
 if(state) {
-if(*(s32 *)(state+4)==0x7d0)obj=func_020f52dc(data_021600b8,100,0x7d0);
-else if(*(s32 *)(state+4)==0x7d1)obj=func_020f52dc(data_021600b8,100,0x7d1);
+if(*(s32 *)(state+4)==2000)obj=func_020f52dc(data_021600b8,100,2000);
+else if(*(s32 *)(state+4)==2001)obj=func_020f52dc(data_021600b8,100,2001);
 if(obj)for(;;){if(*(s32 *)(*(u8 **)(obj+20)+8)!=0)break;func_0210dc88();}
 func_02108c24(0,0);func_02108c24(1,0);
 }
@@ -105,7 +103,7 @@ if(obj) {
 if(obj)func_020f5364(data_021600b8,obj);
 func_02045800();data_0216bf84=1;func_020468e0(1);
 *(s32 *)(data_021600ac+16)=12;
-do { func_0210dc88(); if(*(s32 *)(data_021600ac+12)!=0) break; } while(obj);
+do { func_0210dc88(); if(*(s32 *)(data_021600ac+12)!=0) break; } while(*(s32 *)(data_021600ac+12)<=0);
 }
 fade:
 do {
@@ -118,5 +116,4 @@ func_02045b44();func_02045a78();func_02044f48();func_0210dc88();
 data_02162868[0]=0;
 return result;
 }
-#pragma pop
 #pragma pop

@@ -9,6 +9,8 @@ extern void func_02012d90(u32 *, s32, s32);
 extern void func_02012de4(u32 *, const s8 *, s32);
 
 #pragma push
+#pragma optimization_level 4
+#pragma opt_lifetimes on
 #pragma opt_common_subs off
 #pragma opt_dead_assignments off
 s32 func_02012e3c(s8 *dst, u32 size, const s8 *fmt, u8 *ap) {
@@ -33,13 +35,13 @@ s32 func_02012e3c(s8 *dst, u32 size, const s8 *fmt, u8 *ap) {
             continue;
         }
         {
-            s32 prefixes;
+            long prefixes;
             s32 flags, width, precision;
             flags = 0; width = 0; precision = -1;
             const s8 *start = fmt;
             s32 base = 10;
             s32 hex = 0x57;
-            s32 count;
+            long count;
             u64 value;
             for (;;) {
                 c = *++fmt;

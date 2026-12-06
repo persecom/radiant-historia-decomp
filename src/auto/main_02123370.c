@@ -31,7 +31,7 @@ static inline void G3dGeTranslate_02123a6c(s32 x, s32 y, s32 z) {
 extern void (*data_021560f0[8])(s32 *, u8 *);
 
 #pragma push
-#pragma opt_propagation off
+#pragma opt_store_scheduling off
 void func_02123370(u32 *out, const u32 *in, const u8 *p, u32 flags)
 {
   u8 bits = p[3];
@@ -40,7 +40,7 @@ void func_02123370(u32 *out, const u32 *in, const u8 *p, u32 flags)
     out[0] |= 1;
     if (bits & 2)
     {
-      u32 index = p[1];
+      const u32 index = p[1];
       u32 *map = (u32 *) (data_02170460 + 0xc4);
       map[index >> 5] |= 1 << (index & 31);
     }
@@ -58,9 +58,9 @@ void func_02123370(u32 *out, const u32 *in, const u8 *p, u32 flags)
       u32 index = p[1];
       u32 *map = (u32 *) (data_02170460 + 0xc4);
       map[index >> 5] &= ~(1 << (index & 31));
-      *((volatile u32 *)((u8 *)data_02171270 + (s16)index * 24)) = in[3];
-      *((volatile u32 *)((u8 *)data_02171274 + (s16)index * 24)) = ((volatile u32 *)in)[4];
-      *((volatile u32 *)((u8 *)data_02171278 + (s16)index * 24)) = in[5];
+      *((volatile u32 *)((u8 *)data_02171270 + 24 * (s16)index)) = in[3];
+      *((volatile u32 *)((u8 *)data_02171274 + 24 * (s16)index)) = ((volatile u32 *)in)[4];
+      *((volatile u32 *)((u8 *)data_02171278 + 24 * (s16)index)) = in[5];
     }
   }
   if (bits & 1)

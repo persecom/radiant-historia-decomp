@@ -86,26 +86,27 @@ extern s32 data_02162834[];
 #pragma opt_propagation off
 
 #pragma push
-#pragma opt_propagation off
-#pragma opt_strength_reduction off
+#pragma opt_lifetimes off
 void func_020ea64c(void)
 {
   u8 *g;
   u8 *node;
   u8 *obj;
-  u8 *bank;
-  u8 *seq;
+  void *bank;
+  void *seq;
   u8 *v;
-  s32 scale;
-  s32 vis;
-  s32 sx;
+  register unsigned long scale;
+  register signed long vis;
+  signed long sx;
+  s32 saved_scale;
   u8 *new_var2;
-  s32 sy;
-  s32 flip = 0;
-  s32 idx;
-  unsigned char new_var;
+  signed long sy;
+  s32 flip;
+  register s32 idx;
+  signed char new_var;
   struct { u8 b0 : 1; u8 b1 : 1; } *bf;
   u32 cull = 2;
+flip = 0;
   *((volatile u32 *)0x040004a4) = (cull << 6) | 0x1f0000;
   *((volatile u32 *)0x04000480) = 0x7fff;
   func_0211a4c0(data_021612c8, 0, 0);
@@ -120,7 +121,7 @@ void func_020ea64c(void)
   while (node != NULL) {
     u32 flag1 = (*((u32 *)(node + 0x18))) & 1;
     obj = *((u8 **)(node + 0));
-    new_var2 = obj + 0x0;
+    new_var2 = obj;
     vis = 1;
     if (flag1 && !(*((u32 *)(node + 0x18)) & 0x10)) {
       sx = (*((s32 *)(node + 0x1c))) >> 12;
@@ -171,13 +172,16 @@ void func_020ea64c(void)
           changed = 1;
           *((s32 *)(obj + 0x10)) -= (s32)((*((u16 *)(*((u8 **)new_var2) + 4))) << 12);
           *((u8 **)new_var2) += 8;
+          { s32 direction = *((s32 *)(obj + 0x14)) > 0;
           cur = *((u8 **)new_var2);
+          direction ^= *((s32 *)(obj + 0x8));
           seq = *((u8 **)v);
           base = *((u8 **)(seq + 0xc));
-          if (((*((s32 *)(obj + 0x14)) > 0) ^ (*((s32 *)(obj + 0x8)))) != 0)
+          if (direction != 0)
             ended = (cur >= base + ((*((u16 *)(seq + 0))) << 3)) ? 1 : 0;
           else
             ended = (cur <= base + ((*((u16 *)(seq + 2))) << 3) - 8) ? 1 : 0;
+          }
           if (node != NULL)
             *((s32 *)(node + 0x10)) = ended;
           if (ended != 0) {
@@ -187,7 +191,7 @@ void func_020ea64c(void)
             if (mode != 2 && mode != 4) {
               *((s32 *)(obj + 0xc)) = 0;
             } else {
-              seq = *((u8 **)(obj + (new_var = 0x1c)));
+              seq = *((u8 **)(obj + 0x1c));
               *((u8 **)new_var2) = *((u8 **)(seq + 0xc)) + ((*((u16 *)(seq + 2))) << 3);
               *((s32 *)(obj + 0x10)) = 0;
               func_02117be0(obj, 0);

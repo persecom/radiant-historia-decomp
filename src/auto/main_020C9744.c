@@ -65,6 +65,8 @@ extern u16 func_020c9924(u8 *);
 #pragma push
 #pragma opt_lifetimes off
 
+#pragma push
+#pragma opt_propagation on
 u16 func_020c9744(u8 *arg0, u8 *arg1) {
  s16 x=0,y=0;
  s16 delta;

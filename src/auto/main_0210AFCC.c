@@ -96,37 +96,28 @@ extern void func_0210af80(void);
 #pragma push
 #pragma peephole off
 
+#pragma push
+#pragma opt_dead_assignments off
 void func_0210afcc(void *arg) {
-    u8 *arg0 = (u8 *)arg;
-    Unk_0210afcc *s;
-    s32 zero;
-    s32 k1f;
-    void *fp;
-    u16 fill;
-    s32 two;
+    u8 *arg0 = arg;
+    Unk_0210afcc *s = (Unk_0210afcc *)(arg0 + 0x100);
     s32 i;
-    s = (Unk_0210afcc *)(arg0 + 0x100);
-    zero = 0;
-    k1f = 0x1f;
-    fp = func_0210af80;
-    fill = (u16)(k1f + 0x3c8);
-    two = 2;
-    s->flags.bit3 = zero;
-    s->flags.bit1 = zero;
+    s->flags.bit3 = 0;
+    s->flags.bit1 = 0;
     s->flags.bit2 = s->flags.bit1;
     *(u32 *)(arg0 + 0x104) = 0x1000;
-    *(u8 *)(arg0 + 0x128) = zero;
+    *(u8 *)(arg0 + 0x128) = 0;
     s->flags.bit0 = 1;
-    *(u32 *)(arg0 + 0x12c) = zero;
-    *(u32 *)(arg0 + 0x130) = two;
-    *(u8 *)(arg0 + 0x134) = zero;
-    *(u8 *)(arg0 + 0x135) = k1f;
-    *(u32 *)(arg0 + 0x138) = zero;
-    *(volatile u16 *)((u8 *)s + 0xa4) &= ~0x100;
-    *(void **)(arg0 + 0x1a8) = fp;
-    s->unkA2 = fill;
-    for (i = zero; i < 0x10; i++) {
-        *(u16 *)(arg0 + 0x180 + i * 2) = fill;
+    *(u32 *)(arg0 + 0x12c) = 0;
+    *(u32 *)(arg0 + 0x130) = 2;
+    *(u8 *)(arg0 + 0x134) = 0;
+    *(u8 *)(arg0 + 0x135) = 0x1f;
+    *(u32 *)(arg0 + 0x138) = 0;
+    *(volatile u16 *)(arg0 + 0x1a4) &= ~0x100;
+    *(void **)(arg0 + 0x1a8) = func_0210af80;
+    s->unkA2 = 0x3e7;
+    for (i = 0; i < 0x10; i++) {
+        *(u16 *)(arg0 + 0x180 + i * 2) = 0x3e7;
     }
 }
 #pragma pop

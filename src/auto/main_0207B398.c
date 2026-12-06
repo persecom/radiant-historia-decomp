@@ -50,6 +50,7 @@ extern void func_0205443c(s32);
 #pragma scheduling off
 #pragma opt_propagation off
 #pragma opt_common_subs off
+#pragma opt_pointer_aliasing off
 void func_0207b398(void) {
     extern void func_020f5714(s32, s32);
     typedef u8 *(*CreateEvent)(void *);
@@ -66,14 +67,16 @@ void func_0207b398(void) {
     }
     if (s[0] == 1) {
         if (*(u16 *)(s + 2) == 0xe) {
-            hit = 0;
+            hit = 1;
             node = *(u8 **)(s + 4);
             while (node != NULL) {
                 u8 *obj = *(u8 **)(node + 0x2c);
                 u16 id;
                 u16 uid;
+                s32 temp_id;
                 node = *(u8 **)(node + 0x3c);
-                id = *(u16 *)(obj + 0x8e);
+                temp_id=*(u16 *)(obj + 0x8e);
+                id=temp_id;
                 uid = *(u16 *)(obj + 0x90);
                 if (id > 100 && id < 700) {
                     if (id == 2000 || func_0207b35c(obj)) {
@@ -114,35 +117,35 @@ void func_0207b398(void) {
                         }
                         break;
                     case 2:
-                        hit = 1;
+                        hit = 0;
                         break;
                     default:
                         if (func_0207bee0(obj)) {
                             func_02047490(obj);
-                            hit = 1;
+                            hit = 0;
                         }
                         break;
                     }
                 } else {
                     const s32 *m = data_02170248;
                     const s32 *p = data_02170204;
-                    s64 vx = *(s32 *)(obj + 0);
-                    s64 vy = *(s32 *)(obj + 4);
-                    s64 vz = *(s32 *)(obj + 8);
+                    s32 vx = *(s32 *)(obj + 0);
+                    s32 vy = *(s32 *)(obj + 4);
+                    s32 vz = *(s32 *)(obj + 8);
                     s32 tx, ty, tz, px, py, sx, sy;
                     u64 inv;
                     u16 special;
                     void *e;
                     Vec3 pos;
-                    tx = m[9] + (s32)((vx * m[0] + vy * m[3] + vz * m[6]) >> 12);
-                    ty = m[10] + (s32)((vx * m[1] + vy * m[4] + vz * m[7]) >> 12);
-                    tz = m[11] + (s32)((vx * m[2] + vy * m[5] + vz * m[8]) >> 12);
+                    tx = m[9] + (s32)(((s64)vx * m[0] + (s64)vy * m[3] + (s64)vz * m[6]) >> 12);
+                    ty = m[10] + (s32)(((s64)vx * m[1] + (s64)vy * m[4] + (s64)vz * m[7]) >> 12);
+                    tz = m[11] + (s32)(((s64)vx * m[2] + (s64)vy * m[5] + (s64)vz * m[8]) >> 12);
                     func_02002028(p[15] + (s32)((((s64)tx) * p[3] + ((s64)ty) * p[7] + ((s64)tz) * p[11]) >> 12));
                     px = p[12] + (s32)((((s64)tx) * p[0] + ((s64)ty) * p[4] + ((s64)tz) * p[8]) >> 12);
                     py = p[13] + (s32)((((s64)tx) * p[1] + ((s64)ty) * p[5] + ((s64)tz) * p[9]) >> 12);
                     inv = func_02001fd0();
                     sy = ((s32)(((s64)inv * py + 0x80000000LL) >> 32) + 0x1000) >> 1;
-                    sy = (sy << 6) + (sy << 7);
+                    sy = (sy << 7) + (sy << 6);
                     sx = (s32)(((s64)inv * px + 0x80000000LL) >> 32);
                     sy = (sy + 0x800) >> 12;
                     sx = (sx + 0x1000) >> 1;
@@ -162,12 +165,12 @@ void func_0207b398(void) {
                         s[0] = 4;
                         func_02047490(obj);
                         if (e == NULL) {
-                            hit = 1;
+                            hit = 0;
                             goto check_event;
                         }
                     remove_event:
                         func_020f09d4(e);
-                        hit = 1;
+                        hit = 0;
                     } else if (special == 0x13ed) {
                         s32 bit;
                         u32 *flags;
@@ -176,15 +179,15 @@ void func_0207b398(void) {
                         flags = (u32 *)data_02160200;
                         if (flags[bit / 32] & (1u << (bit % 32))) {
                             s[0] = 6;
-                            hit = 1;
+                            hit = 0;
                         } else if (!(flags[0x15c / 4] & 0x20000000)) {
                             s[0] = 6;
-                            hit = 1;
+                            hit = 0;
                         } else {
                             s[0] = 5;
                             bit = *(s16 *)(*(u8 **)(obj + 0xb0) + 0xe);
                             ((u32 *)data_02160200)[bit / 32] |= 1u << (bit % 32);
-                            hit = 1;
+                            hit = 0;
                         }
                     } else if (special == 0x14d3) {
                         u32 *flags = (u32 *)data_02160200;
@@ -198,7 +201,7 @@ void func_0207b398(void) {
                         func_0210d27c(0x28);
                         func_02047490(obj);
                         if (e == NULL) {
-                            hit = 1;
+                            hit = 0;
                             goto check_event;
                         }
                         goto remove_event;
@@ -207,7 +210,7 @@ void func_0207b398(void) {
                         func_0210d27c(0x28);
                         func_02047490(obj);
                         if (e == NULL) {
-                            hit = 1;
+                            hit = 0;
                             goto check_event;
                         }
                         goto remove_event;
@@ -216,7 +219,7 @@ void func_0207b398(void) {
                     }
                 }
             check_event:
-                if (hit != 0) {
+                if (hit == 0) {
                     u8 *it = *(u8 **)(gFieldMgr + 0xc4);
                     while (it != NULL) {
                         if (*(u16 *)(it + 0x16) == uid) {

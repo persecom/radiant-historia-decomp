@@ -20,9 +20,10 @@ extern s32 func_020d2af4(s32, s32, s32, s32, s32);
 extern u8 *func_020f0a5c(u16);
 extern void func_020df3f4(u8 *, s32);
 extern void func_020df56c(u8 *, s32);
+void func_020d9ea8(s32, s32);
 #pragma push
 #pragma optimization_level 3
-#pragma scheduling off
+#pragma opt_scheduling off
 void func_0203447c(u8 *actor) {
 typedef struct { s32 x, y, z; } Vec;
 typedef struct { u16 phase; volatile s16 timer; u8 pad04[4]; u16 flags; u8 pad0a[0xe]; Vec savedActor; Vec savedTarget; } State;
@@ -36,7 +37,7 @@ extern void func_020d9d10(s32, s32, s32);
 extern void func_0205db90(u8 *, u8 *, s32, s32);
 extern void func_02002028(s32);
 extern s64 func_02001fd0(void);
-extern u32 gLcgState[];
+extern u32 data_0216263c[];
 extern s32 data_02170248[];
 extern s32 data_02170204[];
 u8 *ctx = *(u8 **)(actor + 0x128);
@@ -64,7 +65,7 @@ case 1:
 if (!(state->flags & 1)) {
 *(s32 *)(actor + 0x78) = 0x8fc;
 func_02033274(actor, *(s32 *)(target + 0), *(s32 *)(target + 4), *(s32 *)(target + 8));
-actor_set_anim_state(actor, one, next); func_020331d0((u8 *)state, one, one);
+func_020dd810(actor, one, next); func_020331d0((u8 *)state, one, one);
 }
 if (func_020331f0(actor)) { func_020331d0((u8 *)state, 1, 0); next = 3; }
 break;
@@ -77,20 +78,20 @@ node = (Node *)func_0205bad4(ctx);
 while (node != NULL) {
 u8 *obj = node->obj;
 if (obj != NULL && *(u8 **)(obj + 0x118) != NULL) {
-if (!(*(u32 *)(*(u8 **)(obj + 0x118) + 0x78) & 0x20)) actor_set_anim_state(obj, 9, zero);
+if (!(*(u32 *)(*(u8 **)(obj + 0x118) + 0x78) & 0x20)) func_020dd810(obj, 9, zero);
 }
 node = node->next;
 }
 func_0210d27c(0x72);
 }
-if (result & 2) { actor_set_anim_state(actor, 0xe, 0); next = 9; }
+if (result & 2) { func_020dd810(actor, 0xe, 0); next = 9; }
 }
-if (!(state->flags & 1)) { actor_set_anim_state(actor, 2, 0); func_020331d0((u8 *)state, 1, 1); }
+if (!(state->flags & 1)) { func_020dd810(actor, 2, 0); func_020331d0((u8 *)state, 1, 1); }
 break;
 case 9:
 state->timer++;
 if (state->timer > 10) {
-actor_set_anim_state(actor, 0x10, next); actor[0x192] = 0x28; *(s32 *)(actor + 0x64) = next; *(s32 *)(target + 0x64) = next; target[0x192] = 0x64;
+func_020dd810(actor, 0x10, next); actor[0x192] = 0x28; *(s32 *)(actor + 0x64) = next; *(s32 *)(target + 0x64) = next; target[0x192] = 0x64;
 *(s32 *)(target + 0) = *(s32 *)(actor + 0); *(s32 *)(target + 8) = *(s32 *)(actor + 8); *(s32 *)(target + 4) = *(s32 *)(actor + 4) + 0x40000;
 func_02035c3c(target, 3);
 if (*(u16 *)(target + 0x8e) >= 0x320) { *(s32 *)(target + 0x64) = next; target[0x192] = 0x64; }
@@ -159,13 +160,13 @@ func_020331d0((u8 *)state, 1, 1);
 state->timer++; if (state->timer > 16) next = 13; break;
 case 13:
 if (!(state->flags & 1)) {
-for (i = 0; i < 6; i++) { u8 *obj = func_020dde4c((u16)(i + 1000)); *(s32 *)(obj + 0x78) = 8; actor_set_anim_state(obj, 3, zero); }
+for (i = 0; i < 6; i++) { u8 *obj = func_020dde4c((u16)(i + 1000)); *(s32 *)(obj + 0x78) = 8; func_020dd810(obj, 3, zero); }
 func_020331d0((u8 *)state, 1, 1);
 }
 state->timer++; if (state->timer > 8) next = 14; break;
 case 14:
 if (!(state->flags & 1)) {
-for (i = 0; i < 6; i++) { u8 *obj = func_020dde4c((u16)(i + 1000)); *(s32 *)(obj + 0x78) = 4; actor_set_anim_state(obj, zero, zero); }
+for (i = 0; i < 6; i++) { u8 *obj = func_020dde4c((u16)(i + 1000)); *(s32 *)(obj + 0x78) = 4; func_020dd810(obj, zero, zero); }
 func_020331d0((u8 *)state, 1, 1);
 }
 state->timer++; if (state->timer > 8) next = 15; break;
@@ -179,7 +180,7 @@ func_0210d27c(0x7a); func_020331d0((u8 *)state, one, one);
 }
 for (i = 0; i < 2; i++) {
 Effect *effect = (Effect *)func_020ec950(i);
-u32 *rng = gLcgState;
+u32 *rng = data_0216263c;
 if (i == 0) { effect->x = 0x2e000; effect->y = 0x2d000; }
 else if (i == 1) { effect->x = 0xcb000; effect->y = 0x96000; }
 effect->sx += 0x200; effect->sy += 0x200;
@@ -207,12 +208,12 @@ func_020331d0((u8 *)state, 1, 1);
 }
 state->timer++; if (state->timer > 20) next = 23; break;
 case 23:
-actor_set_anim_state(actor, 0x11, next); func_0210d27c(0x7f);
+func_020dd810(actor, 0x11, next); func_0210d27c(0x7f);
 for (i = 0; i < 6; i++) {
-u8 *obj = func_020dde4c((u16)(i + 1000)); *(s32 *)(obj + 0x78) = 8; actor_set_anim_state(obj, 8, zero);
+u8 *obj = func_020dde4c((u16)(i + 1000)); *(s32 *)(obj + 0x78) = 8; func_020dd810(obj, 8, zero);
 if (*(s32 *)(obj + 4) < 0) {
-u32 r = gLcgState[1] * gLcgState[0] + gLcgState[2]; u16 v = (u16)(((r >> 16) * 100U) >> 16);
-gLcgState[0] = r; *(s32 *)(obj + 4) = v + 0xc0;
+u32 r = data_0216263c[1] * data_0216263c[0] + data_0216263c[2]; u16 v = (u16)(((r >> 16) * 100U) >> 16);
+data_0216263c[0] = r; *(s32 *)(obj + 4) = v + 0xc0;
 }
 }
 state->timer = 0; next = 24; break;
@@ -256,7 +257,7 @@ state->savedTarget = *(Vec *)target; state->savedTarget.y -= 0x40000; func_020d9
 break;
 case 19:
 if (!(state->flags & 1)) {
-Node *node; u16 done = 0; u16 total = 0;
+Node *node; u16 done; u16 total; done = total = 0;
 node = (Node *)func_0205bad4(ctx);
 while (node != NULL) {
 u8 *obj = node->obj;
@@ -278,7 +279,7 @@ func_0205db90(actor, target, 4, 3); func_0210d27c(0x90); func_020331d0((u8 *)sta
 }
 if (state->flags & 2) {
 s32 x, y, z, tx, ty, tz, w, px, py; s32 sx, sy; s64 inv; Effect *effect; u8 *obj;
-y = *(s32 *)(target + 4); x = *(s32 *)(target + 0); z = *(s32 *)(target + 8);
+y = *(volatile s32 *)(target + 4); x = *(volatile s32 *)(target + 0); z = *(volatile s32 *)(target + 8);
 ty = data_02170248[10] + (s32)(((s64)y * data_02170248[4] + (s64)x * data_02170248[1] + (s64)z * data_02170248[7]) >> 12);
 tx = data_02170248[9] + (s32)(((s64)y * data_02170248[3] + (s64)x * data_02170248[0] + (s64)z * data_02170248[6]) >> 12);
 tz = data_02170248[11] + (s32)(((s64)y * data_02170248[5] + (s64)x * data_02170248[2] + (s64)z * data_02170248[8]) >> 12);
@@ -316,7 +317,7 @@ break;
 case 20:
 if (!(state->flags & 1)) {
 (*(u8 **)data_02160244)[0x6c] = 2; *(s32 *)(actor + 4) = 0x12c000; *(u32 *)(actor + 0x80) |= 2;
-actor_set_anim_state(actor, 5, next); func_020331d0((u8 *)state, one, one); state->timer = next; next = 21;
+func_020dd810(actor, 5, next); func_020331d0((u8 *)state, one, one); state->timer = next; next = 21;
 }
 break;
 case 21:
@@ -331,11 +332,12 @@ switch (obj[0x104]) {
 case 0: case 2: case 3: {
 s32 half; s32 val; u16 r; u16 range; u32 *rng;
 obj[0xa1] |= 2;
-rng = gLcgState;
+rng = data_0216263c;
 half = *(s32 *)(obj + 0x78) / 2;
 if (half != 0) {
-u32 rval = rng[1] * rng[0] + rng[2];
+u32 rval;
 range = (u16)(half * 2);
+rval = rng[1] * rng[0] + rng[2];
 rng[0] = rval;
 if (range == 0) r = (u16)(rval >> 16);
 else r = (u16)(((rval >> 16) * range) >> 16);
@@ -344,8 +346,9 @@ val = (s32)r - *(s32 *)(obj + 0x78) / 2;
 *(s32 *)(obj + 0x68) = val;
 half = *(s32 *)(obj + 0x78) / 2;
 if (half != 0) {
-u32 rval = rng[1] * rng[0] + rng[2];
+u32 rval;
 range = (u16)(half * 2);
+rval = rng[1] * rng[0] + rng[2];
 rng[0] = rval;
 if (range == 0) r = (u16)(rval >> 16);
 else r = (u16)(((rval >> 16) * range) >> 16);
@@ -363,8 +366,8 @@ break;
 }
 case 8:
 *(s32 *)(obj + 4) -= *(s32 *)(obj + 0x78);
-if (*(s32 *)(obj + 4) < -40) { *(s32 *)(obj + 4) = -40; actor_set_anim_state(obj, 9, zero); }
-if (func_0205bcb0(obj, zero) & 2) { actor_set_anim_state(obj, 9, zero); }
+if (*(s32 *)(obj + 4) < -40) { *(s32 *)(obj + 4) = -40; func_020dd810(obj, 9, zero); }
+if (func_0205bcb0(obj, zero) & 2) { func_020dd810(obj, 9, zero); }
 break;
 case 9:
 *(s32 *)(obj + 4) -= *(s32 *)(obj + 0x78);
@@ -374,4 +377,3 @@ break;
 }
 }
 }
-#pragma pop

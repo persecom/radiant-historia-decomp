@@ -70,10 +70,12 @@ extern s32 func_020027d4(s32, s32, s32);
 #pragma opt_loop_invariants off
 #pragma opt_propagation off
 
+#pragma push
+#pragma opt_dead_assignments off
 void func_0211a8ac(void *oam0, void *tex0, void *image, void *palette, s32 *uv)
 {
-  SpriteOam_1a8ac *oam = oam0;
   SpriteTex_1a8ac *tex = tex0;
+  SpriteOam_1a8ac *oam = oam0;
   u16 tile = oam->bits.tile;
   u32 attr = oam->word[0] & 0xc000c000;
   int new_var4;
@@ -104,9 +106,10 @@ void func_0211a8ac(void *oam0, void *tex0, void *image, void *palette, s32 *uv)
     {
       tile >>= 1;
     }
+    address = (s32) tile;
     {
       s32 width = tex->width;
-      s32 v = (((s32) tile) >> width) << 15;
+      s32 v = (address >> width) << 15;
       s32 u = (tile & (data_02144db8[width] - 1)) << 15;
       uv[0] = u;
       uv[1] = v;
@@ -164,5 +167,4 @@ void func_0211a8ac(void *oam0, void *tex0, void *image, void *palette, s32 *uv)
   }
   *((volatile u32 *) 0x40004ac) = (((u32) palette) + address) >> (4 - (2 == format));
 }
-#pragma opt_propagation on
 #pragma pop

@@ -42,29 +42,29 @@ extern void func_0210d9e4(u8 *);
 #pragma optimization_level 3
 
 #pragma push
-#pragma opt_schedule off
-s32 func_02021428(u16 *arg)
+#pragma optimization_level 1
+#pragma opt_epilogue off
+void func_02021428(u16 *arg)
 {
-  int new_var2;
-  int new_var;
-  data_02160054[4] = (u32) arg;
-  data_02160054[5] = 1000;
-  func_0210d9e4(data_02160064);
-  data_02160054[3] = new_var2;
-  data_02160054[1] = 0;
+  u32 *base = data_02160054;
+  s16 t = 1000;
+  u8 *buf;
+  base[4] = (u32)arg;
+  buf = data_02160064;
+  base[5] = t;
+  func_0210d9e4(buf);
+  base[3] = 1;
   {
+    u32 z = 0;
     u32 **pp = &data_021626f0;
-    u32 *p = *pp;
-    data_02160054[5] = new_var;
-    if (p != NULL)
+    base[1] = z;
     {
-      u32 v = *p;
-      data_02160054[(unsigned char) 0] = v;
-      *p = 0;
-      new_var = 1000;
-      return (s32) v;
+      register u32 *p = *pp;
+      if (p != 0) {
+        base[0] = *p;
+        *p = z;
+      }
     }
-    return pp;
   }
 }
 #pragma pop

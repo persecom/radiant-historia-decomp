@@ -57,7 +57,7 @@ extern s32 func_02125014(void);
 #pragma opt_strength_reduction off
 
 #pragma push
-#pragma optimization_level 4
+#pragma opt_peephole off
 u32 func_02124cf8(u32 size, u32 flag)
 {
   u32 addr;
@@ -65,7 +65,7 @@ u32 func_02124cf8(u32 size, u32 flag)
   size = (size == 0) ? (16) : ((size + 15) & (~15));
   int ok;
   Row24 *q;
-  register Row24 *p;
+  Row24 *p;
   if (size >= 0x7fff0)
   {
     return 0;

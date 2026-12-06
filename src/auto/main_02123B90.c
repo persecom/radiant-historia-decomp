@@ -55,9 +55,9 @@ typedef struct { u32 f; } Flags_02123934;
 
 #pragma opt_lifetimes off
 
-#pragma opt_lifetimes off
-  #pragma opt_strength_reduction off
-  void func_02123b90(u32 *out, s32 *in, u8 *p, u32 flags)
+#pragma push
+#pragma opt_peephole off
+void func_02123b90(u32 *out, s32 *in, u8 *p, u8 flags)
 {
   u32 dst = p[1];
   u32 src = p[2];
@@ -109,3 +109,4 @@ typedef struct { u32 f; } Flags_02123934;
     func_02008e38(((u8 *) data_02171264) + (src * 24), out + 4, 24);
   }
 }
+#pragma pop

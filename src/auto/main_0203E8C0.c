@@ -36,7 +36,7 @@ extern void func_0210db70(void *);
 extern void func_0210dbd0(void *);
 extern void func_0203faf4(void);
 #pragma push
-#pragma optimization_level 4
+#pragma opt_strength_reduction off
 void func_0203e8c0(void)
 {
   u8 **g = (u8 **) (&data_021600a0);

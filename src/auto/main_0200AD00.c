@@ -24,7 +24,7 @@ extern s8 data_0215ed78[0x100];
 extern s32 func_02012348(const char *);
 s32 func_0200b77c(const char *str, s32 pos);
 
-#pragma optimization_level 3
+#pragma opt_schedule off
 s32 func_0200ad00(void *arg0, s32 arg1) {
     u8 *arc = arg0;
     u8 *ret = NULL;

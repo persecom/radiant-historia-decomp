@@ -25,20 +25,13 @@ extern u8 *data_02160204;
 extern u32 D_0203FD08_a9c, D_0203FD08_aa0, D_0203FD08_aa4, D_0203FD08_aa8, D_0203FD08_ac0, D_0203FD08_ac8, D_0203FD08_acc, D_0203FD08_ad0, D_0203FD08_ad4, D_0203FD08_ad8, D_0203FD08_adc;
 #pragma push
 #pragma optimization_level 3
-#pragma optimize_for_size off
-#pragma opt_lifetimes off
-#pragma opt_dead_code off
-#pragma opt_common_subs off
-#pragma opt_peephole off
-#pragma opt_strength_reduction off
-#pragma opt_tail_merge off
 u32 func_0203fd08(void) {
     typedef struct { u32 x, y, z; } Vec;
-    struct { u32 vram[2]; u32 palettes[10]; Vec origin; } scratch;
+    struct { u32 vram[2]; u32 palettes[7]; Vec origin; } scratch;
     extern u32 data_02162870;
     extern u8 *data_0216009c;
     extern u8 data_0214634c[];
-    extern u16 gCameraYaw;
+    extern u16 data_02151fc8;
     extern u16 data_02151fca;
     extern u32 data_02151fcc;
     extern u8 *data_021600c0;
@@ -57,14 +50,15 @@ u32 func_0203fd08(void) {
     u8 *ticket = NULL;
     u8 *mgr;
     u8 *obj;
-    u32 three = 3;
+    s32 three = 3;
+    u32 zero = 0;
     u32 screens;
     u32 one = 1;
     u32 two = 2;
     func_0200781c();
     func_02007904();
+    data_0216bf84 = zero;
     data_02162830 = 0x1e;
-    data_0216bf84 = 0;
     mgr = data_02160204;
     data_02162868 = one;
     data_02162834 = one;
@@ -73,10 +67,9 @@ u32 func_0203fd08(void) {
     if (mgr[0x120] == 0) {
         func_0210968c(three, three - 0x13, one);
         func_02109790(three);
-        mgr[0x120] = 0;
     } else {
-        func_0210968c(three, 0x10, 1);
-        func_02109790(0x10 - 13);
+        func_0210968c(three, 0x10, one);
+        func_02109790(three);
         data_02160204[0x120] = 0;
     }
     data_02160204[0x11e] = 0;
@@ -108,9 +101,9 @@ u32 func_0203fd08(void) {
                     func_020471b8(obj);
                     func_020ed2d0(*(u8 **)(obj + 0x108), flag);
                     if (*(u16 *)(obj + 0x90) == 0) {
-                        u32 x = *(u32 *)(obj + 0);
-                        u32 y = *(u32 *)(obj + 4);
                         u32 z = *(u32 *)(obj + 8);
+                        u32 y = *(u32 *)(obj + 4);
+                        u32 x = *(u32 *)(obj + 0);
                         *(u32 *)(obj + 0x24) = x;
                         *(u32 *)(obj + 0x28) = y;
                         *(u32 *)(obj + 0x2c) = z;
@@ -121,7 +114,7 @@ u32 func_0203fd08(void) {
                     *(u32 *)(effect + 0x24) = 0x32000;
                     *(u32 *)(effect + 0x18) &= ~1u;
                 } else {
-                    u32 id = *(u16 *)(obj + 0x8e);
+                    unsigned long id = *(u16 *)(obj + 0x8e);
                     if (id > 0x2710 && id < 0x2b01) {
                         u32 index = *(u16 *)(obj + 0x90);
                         u8 *res;
@@ -281,7 +274,7 @@ scene_transition:
         if (*(u8 **)(mgr + 0xe4) != NULL) {
             u16 angle;
             angle = (u16)(*(u16 *)(*(u8 **)(mgr + 0xe4) + 8) % 360);
-            gCameraYaw = (u16)(((s32)((u32)angle << 16)) / 360);
+            data_02151fc8 = (u16)(((s32)((u32)angle << 16)) / 360);
             angle = (u16)(*(u16 *)(*(u8 **)(mgr + 0xe4) + 0xa) % 360);
             data_02151fca = (u16)(((s32)((u32)angle << 16)) / 360);
             data_02151fcc = *(u32 *)(*(u8 **)(mgr + 0xe4) + 0xc) << 12;

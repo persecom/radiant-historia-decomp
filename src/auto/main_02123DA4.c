@@ -148,44 +148,44 @@ void func_02123f54(s32 *matrix, u8 *transform)
 }
 
 #pragma push
-#pragma opt_schedule off
+#pragma opt_strength_reduction off
 void func_02124058(s32 *arg0, u8 *arg1)
 {
-  s32 w = (*((u16 *) (arg1 + 0x2c))) << 12;
-  s32 h = (*((u16 *) (arg1 + 0x2e))) << 12;
-  s32 val;
-  func_02002058(h, w);
-  val = *((s16 *) (arg1 + 0x22));
-  arg0[0] = val;
-  arg0[5] = val;
-  arg0[1] = ((*((s16 *) (arg1 + 0x20))) * func_02001ff4()) >> 12;
-  func_02002058(w, h);
-  {
-    u16 h2 = *((u16 *) (arg1 + 0x2e));
-    unsigned int w2 = *((u16 *) (arg1 + 0x2c));
-    s16 c = *((s16 *) (arg1 + 0x22));
-    s32 y = ((-h2) << 11) + ((*((s32 *) (arg1 + 0x28))) * h2);
-    s16 s = *((s16 *) (arg1 + 0x20));
-    s32 x = ((-w2) << 11) - ((*((s32 *) (arg1 + 0x24))) * w2);
-    s64 a = x * ((s64) c);
-    s64 b = (((s64) s) * x) + (((s64) c) * y);
-    a -= y * ((s64) s);
-    arg0[12] = ((s32) (a >> 8)) + (w2 << 15);
-    arg0[13] = ((s32) (b >> 8)) + (h2 << 15);
-  }
-  arg0[4] = ((-(*((s16 *) (arg1 + 0x20)))) * func_02001ff4()) >> 12;
+s32 w=*(u16 *)(arg1+0x2c)<<12;
+s32 h=*(u16 *)(arg1+0x2e)<<12;
+s32 val;
+func_02002058(h,w);
+val=*(s16 *)(arg1+0x22); arg0[0]=val; arg0[5]=val;
+arg0[1]=(*(s16 *)(arg1+0x20)*func_02001ff4())>>12;
+func_02002058(w,h);
+{
+u16 h2=*(u16 *)(arg1+0x2e);
+unsigned int w2=*(u16 *)(arg1+0x2c);
+s16 c=*(s16 *)(arg1+0x22);
+s32 ty=*(s32 *)(arg1+0x28);
+s32 tx=*(s32 *)(arg1+0x24);
+s32 y=((-h2)<<11)+ty*h2;
+s16 s=*(s16 *)(arg1+0x20);
+s32 x=((-w2)<<11)-tx*w2;
+s64 a=x*(s64)c;
+register s64 b=(s64)s*x+(s64)c*y;
+a-=y*(s64)s;
+arg0[12]=(s32)(a>>8)+(w2<<15);
+arg0[13]=(s32)(b>>8)+(h2<<15);
+}
+arg0[4]=(-*(s16 *)(arg1+0x20)*func_02001ff4())>>12;
 }
 #pragma pop
 extern void func_02002058(s32, s32);
 extern s32 func_02001ff4(void);
 #pragma push
-#pragma optimization_level 2
+#pragma opt_instruction_scheduling off
 void func_02124130(s32 *__restrict arg0, u8 *__restrict arg1) {
     s32 a = *(s32 *)(arg1 + 0x18);
     s32 b = *(s32 *)(arg1 + 0x1c);
     s32 y = *(s32 *)(arg1 + 0x28);
-    s32 x = *(s32 *)(arg1 + 0x24);
-    s32 h = *(u16 *)(arg1 + 0x2e);
+    const signed long x = *(s32 *)(arg1 + 0x24);
+    register signed long h = *(u16 *)(arg1 + 0x2e);
     s32 w = *(u16 *)(arg1 + 0x2c);
     arg0[0] = a;
     arg0[5] = b;

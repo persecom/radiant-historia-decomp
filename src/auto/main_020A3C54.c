@@ -76,9 +76,8 @@ extern void func_021091b4(void);
 #pragma optimize 3
 
 #pragma push
-#pragma optimization_level 3
+#pragma optimization_level 2
 #pragma scheduling off
-#pragma opt_propagation off
 void func_020a3c54(s32 arg0) {
     UnkStruct_020a3bbc *base = *(UnkStruct_020a3bbc **)((u8 *)*data_0216012c + 0x30);
     *(volatile u32 *)0x040004a8 = (base[arg0].unk4 >> 3) | (base[arg0].unk18 << 26) |

@@ -37,12 +37,12 @@ f64 func_02016fc4(s32 arg0, void *arg1, void *arg2, s32 *arg3, s32 *arg4) {
     extern const u8 data_0213ec3c[5];
     extern const u16 data_0213eb14[];
     extern const u8 data_0213ea94[];
-    extern const f32 gFloatInf;
+    extern const f32 data_02145c28;
     extern const f64 data_02145c30;
     extern f64 func_02020604(f32, f32);
     extern f64 func_0201f800(f32);
     extern f64 func_02013618(const u8 *);
-    extern f64 decimal_to_double(void *);
+    extern f64 func_0201962c(void *);
 
     s32 hex_state = 0;
     s32 count = 0;
@@ -124,9 +124,9 @@ f64 func_02016fc4(s32 arg0, void *arg1, void *arg2, s32 *arg3, s32 *arg4) {
             }
             if (state == 3 || state == 8) {
                 if (negative) {
-                    value = func_02020604(0.0f, gFloatInf);
+                    value = func_02020604(0.0f, data_02145c28);
                 } else {
-                    value = func_0201f800(gFloatInf);
+                    value = func_0201f800(data_02145c28);
                 }
                 *arg3 = spaces + state + sign_count;
                 return value;
@@ -245,8 +245,7 @@ f64 func_02016fc4(s32 arg0, void *arg1, void *arg2, s32 *arg3, s32 *arg4) {
                     if (c >= 'A') c -= 55; else c -= '0';
                     {
                         u8 digit = (u8)c;
-                        if (n % 2 != 0) hex_byte = (u8)(hex_byte | digit);
-                        else hex_byte = (u8)(hex_byte | (u8)(digit << 4));
+                        if (n % 2 != 0) { hex_byte |= digit; } else { hex_byte |= (u8)(digit << 4); }
                     }
                     hex_ptr[n / 2] = hex_byte; ++n;
                 }
@@ -312,7 +311,7 @@ next_char:
             return 0.0 - data_02145c30;
         }
         dec.exponent = (s16)n;
-        value = decimal_to_double(&dec);
+        value = func_0201962c(&dec);
         if (0.0 != value && value < 2.2250738585072014e-308) *arg4 = 1;
         else if (value > 1.7976931348623157e308) { *arg4 = 1; value = data_02145c30; }
         if (negative && (state & 0xe2c)) value = 0.0 - value;

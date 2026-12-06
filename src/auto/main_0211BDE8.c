@@ -58,8 +58,7 @@ extern void func_0211c1f8(void *);
 s32 func_0211c5d4(u8 *);
 s32 func_0211c5e8(u8 *);
 #pragma push
-#pragma opt_scheduling off
-#pragma peephole off
+#pragma lifetimes off
 void func_0211bde8(void *__restrict arg0,void *arg1){
 Mat22_0211bd baseMat,flipMat;
 Vec2_0211bd delta;
@@ -68,8 +67,7 @@ const s32 *base=*(s32 **)(state+0x2c);
 u8 *input=arg0;
 u16 i;
 u8 *cache;u32 flip;
-u32 tile;
-u32 pad;
+long tile;
 u32 idx;
 u32 fx,fy;
 s32 affine;

@@ -95,8 +95,7 @@ void func_02123934(const u8 *material)
 #pragma pop
 
 #pragma push
-#pragma peephole off
-#pragma scheduling off
+#pragma opt_lifetimes off
 void func_02123a6c(u8 *arg0)
 {
   s32 sendTrans = 0;
@@ -151,4 +150,4 @@ void func_02123a6c(u8 *arg0)
     func_021205ec(0x1b, arg0 + 4, 3);
   }
 }
-#pragma opt_lifetimes off
+#pragma pop

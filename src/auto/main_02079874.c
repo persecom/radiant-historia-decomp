@@ -9,18 +9,17 @@ extern void func_02002028(s32);
 extern s64 func_02001fd0(void);
 
 #pragma push
-#pragma opt_lifetimes off
-#pragma scheduling off
-#pragma opt_value_propagation off
+#pragma optimization_level 4
 void func_02079874(void) {
 u32 active;
 int direction, mode;
 u8 *base,*a,*node,*b,*p;
 int near, far;
 if(data_02160204[0x7e]) return;
-direction=0;active=0;mode=0;
-node=*(u8 **)(data_02160a80[0]+0x3c);
-base=data_021600ac;
+direction=0;mode=0;active=0;
+u8 *gs=data_02160a80;
+base=*(u8 *volatile *)&data_021600ac;
+node=*(u8 **)(gs+0x3c);
 a=*(u8 **)(base+0x68);b=*(u8 **)(base+0x370);
 while(node) {if(*(u32 *)(node+8)==0x32c9) goto found;node=*(u8 **)(node+0x38);}
 node=0;
@@ -82,13 +81,13 @@ s32 box3[4]; u16 ang; s32 pz,px,hit,s,c,rad; u8 i;
 rad=*(s32 *)(*(u8 **)(a+0xb0));
 box3[0]=*(s32 *)(a+0)-rad; box3[2]=*(s32 *)(a+0)+rad;
 box3[1]=*(s32 *)(a+8)-rad; box3[3]=*(s32 *)(a+8)+rad;
-rad=b[0x9d];
+s32 radius=b[0x9d];
 for(i=0;i<8;i++) {
 ang=(u16)(i<<13);
 s=gSinCosTable[(((s32)ang%0x10000)>>4)*2];
-px=*(s32 *)(b+0)+rad*s;
+px=*(s32 *)(b+0)+radius*s;
 c=gSinCosTable[(((s32)ang%0x10000)>>4)*2+1];
-pz=*(s32 *)(b+8)+rad*c;
+pz=*(s32 *)(b+8)+radius*c;
 if(px>=box3[0] && px<=box3[2] && pz>=box3[1] && pz<=box3[3]) hit=1; else hit=0;
 if(hit) { near=1; goto near_done; }
 }
@@ -138,13 +137,13 @@ s32 box3[4]; u16 ang; s32 pz,px,hit,s,c,rad; u8 i;
 rad=*(s32 *)(*(u8 **)(a+0xb0));
 box3[0]=*(s32 *)(a+0)-rad; box3[2]=*(s32 *)(a+0)+rad;
 box3[1]=*(s32 *)(a+8)-rad; box3[3]=*(s32 *)(a+8)+rad;
-rad=b[0x9d];
+s32 radius=b[0x9d];
 for(i=0;i<8;i++) {
 ang=(u16)(i<<13);
 s=gSinCosTable[(((s32)ang%0x10000)>>4)*2];
-px=*(s32 *)(b+0)+rad*s;
+px=*(s32 *)(b+0)+radius*s;
 c=gSinCosTable[(((s32)ang%0x10000)>>4)*2+1];
-pz=*(s32 *)(b+8)+rad*c;
+pz=*(s32 *)(b+8)+radius*c;
 if(px>=box3[0] && px<=box3[2] && pz>=box3[1] && pz<=box3[3]) hit=1; else hit=0;
 if(hit) { far=1; goto far_done; }
 }
@@ -176,10 +175,10 @@ if(data_02162908[2]) {
 s32 x,y,z,sx,sy,w,screenX,screenY;
 s64 inv;
 const s32 *m=data_02170248,*pr=data_02170204;
-y=m[10]+(s32)(((s64)*(s32 *)a*m[1]+(s64)*(s32 *)(a+4)*m[4]+(s64)*(s32 *)(a+8)*m[7])>>12);
-x=m[9]+(s32)(((s64)*(s32 *)a*m[0]+(s64)*(s32 *)(a+4)*m[3]+(s64)*(s32 *)(a+8)*m[6])>>12);
+y=m[10]+(s32)(((s64)*(s32 *)(a+4)*m[4]+(s64)*(s32 *)a*m[1]+(s64)*(s32 *)(a+8)*m[7])>>12);
+x=m[9]+(s32)(((s64)*(s32 *)(a+4)*m[3]+(s64)*(s32 *)a*m[0]+(s64)*(s32 *)(a+8)*m[6])>>12);
 z=m[11]+(s32)(((s64)*(s32 *)a*m[2]+(s64)*(s32 *)(a+4)*m[5]+(s64)*(s32 *)(a+8)*m[8])>>12);
-w=pr[15]+(s32)(((s64)x*pr[3]+(s64)y*pr[7]+(s64)z*pr[11])>>12);
+w=pr[15]+(s32)(((s64)y*pr[7]+(s64)x*pr[3]+(s64)z*pr[11])>>12);
 func_02002028(w);
 sx=pr[12]+(s32)(((s64)x*pr[0]+(s64)y*pr[4]+(s64)z*pr[8])>>12);
 sy=pr[13]+(s32)(((s64)x*pr[1]+(s64)y*pr[5]+(s64)z*pr[9])>>12);
@@ -210,7 +209,7 @@ if(data_021626aa[0]&16) active|=8;
 if(node) {if(*(u32 *)(node+0x10)) func_020ea5d4(node,4);*(u32 *)(node+0x18)|=1;}
 }
 }
-{ int speed=3;
+{ signed char speed=3;
 if(active) {
 if((active&16)&&(active&4)) active&=~20;
 if((active&2)&&(active&8)) active&=~10;
@@ -227,7 +226,7 @@ case 0:
 default:active|=1;break;
 }
 if(!(active&1)) {
-int angle,cosine,sine;
+s32 angle; s16 cosine,sine;
 *(s32 *)(a+0x30)=0;*(s32 *)(a+0x34)=0;*(s32 *)(a+0x38)=0;
 if(*(u32 *)(base+0x74)==active) angle=*(u16 *)(base+0x6c);else angle=gCameraYaw;
 angle=(u16)((angle+mode)%65536);

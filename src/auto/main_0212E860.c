@@ -59,8 +59,7 @@ void func_0212e764(void);
 #pragma optimization_level 4
 
 #pragma push
-#pragma optimization_level 4
-#pragma opt_lifetimes off
+#pragma opt_loop_invariants off
 void func_0212e860(void *arg)
 {
   u32 value;

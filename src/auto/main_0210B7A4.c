@@ -398,7 +398,7 @@ void func_0210c094(void *origin, void *firstVertex, void *secondVertex, void *no
 
 extern s32 func_02001fb0(s32, s32);
 #pragma push
-#pragma opt_schedule off
+#pragma opt_scheduling off
 s32 func_0210c0e8(Vec *arg0, Vec *arg1, Vec *arg2, Vec *arg3, Vec *arg4) {
     Vec v;
     s32 d1;

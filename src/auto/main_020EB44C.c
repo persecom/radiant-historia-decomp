@@ -87,21 +87,20 @@ s32 func_020eb44c(u8 *arg0, u16 arg1, s32 arg2, void *arg3, s32 arg4) {
     char buf_a6[50];
     char buf_74[50];
     char buf_34[64];
-    s32 mode = arg4;
     void *handle = NULL;
     void *v30 = NULL;
     void *v2c = NULL;
     u32 v28;
-    u32 v24 = 0;
+    s32 v24 = 0;
     s32 idx;
 
-    if (mode == 0) {
+    if (arg4 == 0) {
         func_02005e80(buf_list, data_021518c8);
-    } else if (mode == 1) {
+    } else if (arg4 == 1) {
         func_02005e80(buf_list, data_021518e8);
-    } else if (mode == 2) {
+    } else if (arg4 == 2) {
         func_02005e80(buf_list, data_02151900);
-    } else if (mode == 3) {
+    } else if (arg4 == 3) {
         func_02005e80(buf_list, data_02151918);
     }
 
@@ -125,22 +124,22 @@ s32 func_020eb44c(u8 *arg0, u16 arg1, s32 arg2, void *arg3, s32 arg4) {
     }
 
     if (((u32 *)&data_02160aa4)[1] != 0 && ((u32 *)&data_02160aa4)[2] != 0 && ((u32 *)&data_02160aa4)[3] != 0) {
-        if (mode == 0) {
+        if (arg4 == 0) {
             func_02005e80(buf_d8, data_02151934, ((u32 *)&data_02160aa4)[1]);
             func_02005e80(buf_a6, data_02151950, ((u32 *)&data_02160aa4)[1]);
             func_02005e80(buf_74, data_0215196c, ((u32 *)&data_02160aa4)[2]);
             func_02005e80(buf_34, data_0215198c, ((u32 *)&data_02160aa4)[3]);
-        } else if (mode == 1) {
+        } else if (arg4 == 1) {
             func_02005e80(buf_d8, data_021519b0, ((u32 *)&data_02160aa4)[1]);
             func_02005e80(buf_a6, data_021519c4, ((u32 *)&data_02160aa4)[1]);
             func_02005e80(buf_74, data_021519d8, ((u32 *)&data_02160aa4)[2]);
             func_02005e80(buf_34, data_021519f4, ((u32 *)&data_02160aa4)[3]);
-        } else if (mode == 2) {
+        } else if (arg4 == 2) {
             func_02005e80(buf_d8, data_02151a10, ((u32 *)&data_02160aa4)[1]);
             func_02005e80(buf_a6, data_02151a24, ((u32 *)&data_02160aa4)[1]);
             func_02005e80(buf_74, data_02151a38, ((u32 *)&data_02160aa4)[2]);
             func_02005e80(buf_34, data_02151a54, ((u32 *)&data_02160aa4)[3]);
-        } else if (mode == 3) {
+        } else if (arg4 == 3) {
             func_02005e80(buf_d8, data_02151a70, ((u32 *)&data_02160aa4)[1]);
             func_02005e80(buf_a6, data_02151a88, ((u32 *)&data_02160aa4)[1]);
             func_02005e80(buf_74, data_02151aa0, ((u32 *)&data_02160aa4)[2]);
@@ -157,17 +156,17 @@ s32 func_020eb44c(u8 *arg0, u16 arg1, s32 arg2, void *arg3, s32 arg4) {
 
         if (arg1 >= 0xfa1 && arg1 <= 0xfb4) {
             u32 v1c = 0;
-            struct { u32 a : 4; u32 b : 4; u32 c : 24; } hdr;
+            struct { unsigned long a : 4; unsigned long b : 4; unsigned long c : 24; } hdr;
             void *dst;
             u32 v10;
             u32 *src = NULL;
             func_02005e80(buf_74, data_02151adc, buf_74);
             src = func_02109b14(buf_74, &v10);
             hdr.a = 0;
-            mode = *src & 0xf0;
-            hdr.b = (s32)mode >> 4;
-            mode = *src >> 8;
-            hdr.c = mode;
+            arg4 = *src & 0xf0;
+            hdr.b = (s32)arg4 >> 4;
+            arg4 = *src >> 8;
+            hdr.c = arg4;
             dst = func_0210c594(hdr.c, data_02155c3c);
             func_02009354(src, dst);
             if (src) {
@@ -184,17 +183,17 @@ s32 func_020eb44c(u8 *arg0, u16 arg1, s32 arg2, void *arg3, s32 arg4) {
             *(void **)(arg0 + 4) = v2c;
         } else if (arg1 >= 0x1f40 && arg1 <= 0x2327) {
             u32 v0c = 0;
-            struct { u32 a : 4; u32 b : 4; u32 c : 24; } hdr;
+            struct { unsigned long a : 4; unsigned long b : 4; unsigned long c : 24; } hdr;
             void *dst;
             u32 v00;
             u32 *src = NULL;
             func_02005e80(buf_74, data_02151ae8, buf_74);
             src = func_02109b14(buf_74, &v00);
             hdr.a = 0;
-            mode = *src & 0xf0;
-            hdr.b = (s32)mode >> 4;
-            mode = *src >> 8;
-            hdr.c = mode;
+            arg4 = *src & 0xf0;
+            hdr.b = (s32)arg4 >> 4;
+            arg4 = *src >> 8;
+            hdr.c = arg4;
             dst = func_0210c594(hdr.c, data_02155c3c);
             func_02009230(src, dst);
             if (src) {

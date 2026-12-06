@@ -46,40 +46,92 @@ extern void func_020a9610(void *, s32, s32, s32, s32, s32);
 extern void func_020a98ac(void *);
 extern void func_020a98f4(void *);
 #pragma push
-#pragma opt_schedule on
-#pragma opt_level 2
-void func_020cdce8(s32 value, s16 x, s16 y, s16 z, s8 spacing, u16 kind, s32 align, u8 count) {
- DigitSprite sprite=data_02144678;
- s32 n=value;
- s8 width,height;
- u8 digits=0, i;
- s16 padding;
- switch(kind) {
- case 7: width=6; height=8; break;
- case 18: case 19: width=8; height=10; break;
- }
- for(;;) { if(n==0) break; digits++; n/=10; }
- if(digits==0) digits=1;
- func_020a3bbc();
- padding=count-digits;
- for(i=0;i<padding;i++) {
- sprite.field[1]=0; sprite.field[2]=0;
- sprite.field[3]=width; sprite.field[4]=height;
- sprite.field[8]=width; sprite.field[9]=height;
- sprite.field[6]=y; sprite.field[5]=x+(-(width+spacing))*(digits+i);
- sprite.field[7]=z+101;
- func_021098ac(&sprite);
- }
- *(volatile u32 *)0x40004a4=0x1f00c0;
- for(i=0;i<digits;i++) {
- sprite.field[3]=width; sprite.field[4]=height;
- sprite.field[8]=width; sprite.field[9]=height;
- sprite.field[2]=0; sprite.field[6]=y;
- { u8 digit=value%10; value/=10; sprite.field[1]=digit*width; }
- if(align) sprite.field[5]=x+i*(-(width+spacing));
- else { s32 left=(digits-1)*(width+spacing); s32 off=i*(-(width+spacing))+left; sprite.field[5]=off+x; }
- sprite.field[7]=z+101;
- func_021098ac(&sprite);
- }
+#pragma opt_dead_assignments off
+void func_020cdce8(s32 value, s16 x, s16 y, s16 z, s8 spacing, u16 kind, unsigned char align, u8 count)
+{
+  DigitSprite sprite = data_02144678;
+  s32 n = value;
+  DigitSprite *new_var;
+  s8 width;
+  s8 height;
+  u8 digits = 0;
+  u8 i;
+  s16 padding;
+  switch (kind)
+  {
+    case 7:
+      width = 6;
+      height = 8;
+      break;
+
+    case 18:
+
+    case 19:
+      width = 8;
+      height = 10;
+      break;
+
+  }
+
+  for (;;)
+  {
+    if (n == 0)
+    {
+      break;
+    }
+    digits += 1;
+    n /= (s16)10;
+  }
+
+  if (digits == 0)
+  {
+    digits = 1;
+  }
+  func_020a3bbc();
+  padding = count - digits;
+  for (i = 0; i < padding; i++)
+  {
+    sprite.field[1] = 0;
+    sprite.field[2] = 0;
+    new_var = &sprite;
+    sprite.field[3] = width;
+    sprite.field[4] = height;
+    new_var->field[8] = width;
+    sprite.field[9] = height;
+    sprite.field[6] = y;
+    sprite.field[5] = x + ((-(width + spacing)) * (digits + i));
+    sprite.field[7] = z + 101;
+    func_021098ac(new_var);
+  }
+
+  *((volatile u32 *) 0x40004a4) = 0x1f00c0;
+  for (i = 0; i < digits; i++)
+  {
+    sprite.field[3] = width;
+    sprite.field[4] = height;
+    sprite.field[8] = width;
+    sprite.field[9] = height;
+    sprite.field[2] = 0;
+    {
+      u8 digit = value % 10;
+      value /= 10;
+      sprite.field[1] = digit * width;
+    }
+    if (align)
+    {
+      new_var=&sprite;
+      new_var->field[5] = x + (i * (-(width + spacing)));
+    }
+    else
+    {
+      s32 left = (digits - 1) * (width + spacing);
+      s32 off = (i * (-(width + spacing))) + left;
+      sprite.field[5] = off + x;
+    }
+    sprite.field[6] = y;
+    sprite.field[7] = z + 101;
+    func_021098ac(&sprite);
+  }
+
 }
 #pragma pop

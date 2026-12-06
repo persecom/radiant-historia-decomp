@@ -38,9 +38,7 @@ extern s32 func_020a2664(s32, s32, s32);
 extern s32 func_020a27a8(s32);
 #pragma push
 #pragma optimization_level 3
-#pragma opt_peephole off
-#pragma opt_schedule off
-  void func_020a18f8(void)
+void func_020a18f8(void)
 {
   u8 *p = data_021600b0;
   s32 zero = 0;
@@ -90,10 +88,10 @@ extern s32 func_020a27a8(s32);
           }
         }
         {
-          u8 *q = p + 0x100;
+          u8 *q = p;
           *((s16 *) ((p + 0x100) + 0xce)) = ((*((s16 *) ((p + 0x100) + 0xee))) * 0x1c) + 0x57;
           *((s16 *) ((p + 0x100) + 0xc6)) = ((*((s16 *) ((p + 0x100) + 0xcc))) - (*((s16 *) ((p + 0x100) + 0xe0)))) / 40;
-          *((s16 *) (q + 0xc8)) = ((*((s16 *) ((p + 0x100) + 0xce))) - ((*((s16 *) ((p + 0x100) + 0xe2))) + 28)) / 28;
+          *((s16 *) (q + 0x1c8)) = ((*((s16 *) ((p + 0x100) + 0xce))) - ((*((s16 *) ((p + 0x100) + 0xe2))) + 28)) / 28;
           p[0x1fa] = 3;
           if ((*((s16 *) ((p + 0x100) + 0xf8))) == 0x58)
           {
@@ -154,12 +152,13 @@ extern s32 func_020a27a8(s32);
             if (!(p[0x1f3] & 2))
           {
             u16 *touch = data_02162908;
-            u8 *q = p + 0x100;
-            s32 dx = touch[0] - (*((s16 *) (q + 0xe0)));
-            s32 dy = touch[1] - ((*((s16 *) (q + 0xe2))) + 28);
-            s16 cx = dx / 40;
+            u8 *q = p;
+            s32 dx = touch[0] - (*((s16 *) (q + 0x1e0)));
+            s32 dy = touch[1] - ((*((s16 *) (q + 0x1e2))) + 28);
             s16 cy = dy / 28;
-            if (((s16) ((cx * 5) + cy)) == (*((s16 *) (p + 0x1e8))))
+            s16 cx = dx / 40;
+            s16 idx = (cx * 5) + cy;
+            if (idx == (*((s16 *) (p + 0x1e8))))
             {
               fp[0x212] |= 2;
               flag = zero;
@@ -175,10 +174,10 @@ extern s32 func_020a27a8(s32);
           else
             if (!(p[0x1f3] & 2))
           {
-            u8 *q = p + 0x100;
+            u8 *q = p;
             u16 *touch = data_02162908;
-            s32 dx = touch[0] - (*((s16 *) (q + 0xe0)));
-            s32 dy = touch[1] - ((*((s16 *) (q + 0xe2))) + 28);
+            s32 dx = touch[0] - (*((s16 *) (q + 0x1e0)));
+            s32 dy = touch[1] - ((*((s16 *) (q + 0x1e2))) + 28);
             s16 cy = dy / 28;
             s16 cx = dx / 40;
             s16 idx = (cx * 5) + cy;
@@ -261,8 +260,8 @@ extern s32 func_020a27a8(s32);
           goto selection;
         }
         touchState = data_02162908[2];
-        tx = data_02162908[0];
         ty = data_02162908[1];
+        tx = data_02162908[0];
         extra = data_02162908[3];
         pos[0] = tx;
         pos[1] = ty;
@@ -303,8 +302,8 @@ extern s32 func_020a27a8(s32);
         }
         else
         {
-          s16 oldx = *((s16 *) (p + 0x1cc));
-          s16 oldy = *((s16 *) (p + 0x1ce));
+          register s16 oldx = *((s16 *) (p + 0x1cc));
+          register s16 oldy = *((s16 *) (p + 0x1ce));
           u16 keys = data_021626b0[0];
           ix = oldx;
           iy = oldy;
@@ -433,8 +432,9 @@ extern s32 func_020a27a8(s32);
           }
           else
           {
+            entry = p + off;
             s32 vv = v + 1;
-            if ((*((s16 *) (((p + 0x250) + off) + (vv * 4)))) != 0)
+            if ((*((s16 *) ((entry + 0x250) + (vv * 4)))) != 0)
             {
               p[0x1e6] = vv;
             }
@@ -497,3 +497,4 @@ extern s32 func_020a27a8(s32);
   }
 
 }
+#pragma pop

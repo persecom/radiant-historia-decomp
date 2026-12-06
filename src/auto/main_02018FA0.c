@@ -112,13 +112,10 @@ s32 func_02019080(const u8 *left, const u8 *right) {
 }
 
 #pragma push
-#pragma opt_peephole off
-#pragma opt_common_subs off
+#pragma optimization_level 3
 void func_02019160(Decimal19160 *a,const Decimal19160 *b,const Decimal19160 *c){
-s32 i,n;
-u8 *start;
-s32 shift;
-u8 *end;
+long i,n,shift;
+u8 *start,*end;
 const u8 *cs,*cp,*stop;
 s32 rd;
 s32 diff;
@@ -168,7 +165,7 @@ while(q!=end){--*q;++q;*q+=10;}
 }
 normalize:
 {
-u8 *scan=start;
+u8 *scan=end=start;
 while(*scan==0)++scan;
 if(scan>start){
 u8 count=scan-start;

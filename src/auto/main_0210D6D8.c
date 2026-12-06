@@ -339,7 +339,7 @@ extern void *data_0216267c;
 void func_0210ddfc(void) {
     u8 *cfg = data_02155c84;
     u8 *base = data_0216280c;
-    u8 *null = 0;
+    unsigned long null = 0;
     u8 *node, *list2, *list3, *list1, *p;
     s32 v;
 
@@ -452,8 +452,8 @@ void func_0210ddfc(void) {
             }
         }
         {
-          u32 addr = 0x04000540;
-          *(volatile u32 *)addr = *(u32 *)(cfg + 0xc);
+          volatile unsigned long *addr = (volatile u32 *)0x04000540;
+          *addr = *(volatile u32 *)(cfg + 0xc);
           *(s32 *)(base + 0x50) = 1;
         }
         func_0200813c(v);
@@ -494,13 +494,15 @@ void func_0210ddfc(void) {
         func_0210e6f0();
     }
 
+    { u32 *rng = &gLcgState;
     (*(s32 *)(base + 0x68))++;
     ((u32 *)&gLcgState)[0] = ((u32 *)&gLcgState)[1] * ((u32 *)&gLcgState)[0] + ((u32 *)&gLcgState)[2];
+    }
     {
-        u64 *q = (u64 *)&data_02162658;
-        void *cb = data_0216267c;
-        q[0] = q[1] * q[0] + q[2];
-        if (cb != NULL && *(void **)((u8 *)cb + 0x24) != NULL)
+        register u64 *q = (u64 *)&data_02162658;
+        u8 *cb = data_0216267c;
+        q[0] = q[2] + q[1] * q[0];
+        if (cb != NULL && *(void **)(cb + 0x24) != NULL)
             func_0210c470();
     }
 }

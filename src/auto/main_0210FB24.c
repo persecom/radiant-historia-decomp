@@ -53,10 +53,12 @@ int func_02002fb0(s32,s32,s32,s32,s32);
 #pragma scheduling on
 
 #pragma push
-#pragma optimization_level 2
+#pragma opt_common_subs off
 void func_0210fb24(void)
 {
   s32 one = 1;
+  const u32 displayMask = 0xffcfffef;
+  const u32 geometryMask = 0xffffcffd;
   s32 zero = 0;
   func_0210f448();
   func_02004d70(7);
@@ -66,20 +68,20 @@ void func_0210fb24(void)
   func_02005228(8);
   func_020027d4(one, 4, one);
   func_020030e4(zero);
-  *((volatile u32 *) 0x4000000) &= 0xffcfffef;
+  *((volatile u32 *) 0x4000000) &= displayMask;
   *((volatile u32 *) 0x4000000) &= ~0x1f00;
   *((volatile u32 *) 0x4000000) = ((*((volatile u32 *) 0x4000000)) & (~0x1f00)) | 0x100;
   *((volatile u16 *) 0x400000a) = ((*((volatile u16 *) 0x400000a)) & (~3)) | 1;
   *((volatile u16 *) 0x400000e) = ((*((volatile u16 *) 0x400000e)) & (~3)) | 2;
   *((volatile u16 *) 0x400000c) = ((*((volatile u16 *) 0x400000c)) & (~3)) | 3;
   *((volatile u16 *) 0x4000008) = ((*((volatile u16 *) 0x4000008)) & (~3)) | 3;
-  *((volatile u16 *) 0x4000060) &= 0xffffcffd;
+  *((volatile u16 *) 0x4000060) &= geometryMask;
   *((volatile u16 *) 0x4000060) = ((*((volatile u16 *) 0x4000060)) & (~0x3000)) | 0x10;
   *((volatile u16 *) 0x4000060) = ((*((volatile u16 *) 0x4000060)) & (~0x3000)) | 8;
   func_02002920((void *) 0x4000050, one, 32, zero, zero);
-  func_02002fb0(zero, zero, 0x7fff, 0x3f, zero);
+  func_02002fb0(zero, zero, (s16)(geometryMask >> 17), 0x3f, zero);
   func_0210f410(3, 0x10000);
-  *((volatile u32 *) 0x4001000) &= 0xffcfffef;
+  *((volatile u32 *) 0x4001000) &= displayMask;
   func_0200283c(2);
   *((volatile u32 *) 0x4001000) &= ~0x1f00;
   *((volatile u32 *) 0x4001000) = ((*((volatile u32 *) 0x4001000)) & (~0x1f00)) | 0x1100;

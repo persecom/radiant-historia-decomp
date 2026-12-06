@@ -41,8 +41,7 @@ extern void *data_02155c3c;
 extern u32 data_02162564[];
 extern u32 func_0210a498(u32 *);
 #pragma push
-#pragma opt_peephole off
-#pragma opt_schedule off
+#pragma opt_strength_reduction off
 void func_021098ac(s16 *arg0) {
     s32 x = *(volatile s16 *)(arg0 + 1);
     s32 y = *(volatile s16 *)(arg0 + 2);

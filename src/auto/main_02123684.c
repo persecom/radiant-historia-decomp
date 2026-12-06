@@ -39,13 +39,13 @@ extern void (*data_021560f0[8])(s32 *, u8 *);
 #pragma opt_lifetimes on
 typedef struct { u8 pad[0x18]; s32 s, t; u8 pad2[4]; s32 a, b; u16 w, h; } S_02123684;
 #pragma push
-#pragma optimization_level 4
+#pragma opt_propagation off
 void func_02123684(s32 *__restrict arg0, u8 *__restrict arg1) {
     s32 scaleS = *(s32 *)(arg1 + 0x18);
     s32 scaleT = *(s32 *)(arg1 + 0x1c);
-    s64 pS = (s64)scaleS * *(s32 *)(arg1 + 0x24);
-    s64 pT = (s64)scaleT * *(s32 *)(arg1 + 0x28);
-    u16 w = *(u16 *)(arg1 + 0x2c);
+    const signed long long pS = (s64)scaleS * *(s32 *)(arg1 + 0x24);
+    const signed long long pT = (s64)scaleT * *(s32 *)(arg1 + 0x28);
+    register u16 w = *(u16 *)(arg1 + 0x2c);
     u16 h = *(u16 *)(arg1 + 0x2e);
     arg0[0] = scaleS;
     arg0[5] = scaleT;

@@ -16,11 +16,10 @@ extern const s32 data_02145888[];
 
 s32 func_0212abac(s8 *, s32, s16 *, s16 *, s16 *, s16 *, s16, s16, s16 *, s16, s16);
 #pragma push
-#pragma opt_cse off
+#pragma opt_peephole off
 s32 func_0212a9fc(s8 *src, s32 nblk, s16 *dst, s16 *dly, s16 coef1, s16 coef2, s16 *xor_key, s16 mult, s16 inc)
 {
   s32 s0;
-  u32 high;
   s32 predictor;
   s32 s1;
   s32 d;
@@ -28,8 +27,9 @@ s32 func_0212a9fc(s8 *src, s32 nblk, s16 *dst, s16 *dly, s16 coef1, s16 coef2, s
   s32 i;
   s32 j;
   s16 scale;
-  s1 = dly[0];
-  s2 = dly[1];
+ const s16 *history = dly;
+  s1 = history[0];
+  s2 = history[1];
   for (i = 0; i < nblk; i++)
   {
     scale = *((s16 *) src);
@@ -46,8 +46,7 @@ s32 func_0212a9fc(s8 *src, s32 nblk, s16 *dst, s16 *dly, s16 coef1, s16 coef2, s
     {
       s0 = (coef1 * s1) + (coef2 * s2);
       d = *(src++);
-      high = d >> 4;
-      s2 = (high * scale) + (s0 >> 12);
+      s2 = ((d >> 4) * scale) + (s0 >> 12);
       s2 += data_02173980;
       if ((s2 > 0x7fff) || (s2 < (-0x8000)))
       {
@@ -275,7 +274,7 @@ s32 func_0212afc0(s8 *src, s32 nblk, s16 *dst, s16 *dly, s16 *dstR, s16 *dlyR, s
         *xor_key = e;
         *(volatile s16 *)xor_key &= 0x7fff;
         src += 2;
-        scaleR = (s16)((bits & 0x1fff) + 1);
+        scaleR = (s16)(((scaleR ^ *xor_key) & 0x1fff) + 1);
         for (j = 0; j < 32; j += 2) {
             d = *src; e = src[18]; src++;
             s2 = ((d >> 4) * scale) + ((c1 * s1 + c2 * s2) >> 12);

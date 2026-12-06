@@ -47,9 +47,10 @@ extern int func_02124e60(void);
 
 void func_02124a1c(u8 *arg0) {
     s32 data[19];
-    s32 zero = 0;
+    register u32 zero = 0;
     s32 one;
     u32 t;
+    u32 two=2, three=3;
     u32 idx;
     s32 scale;
 
@@ -64,11 +65,11 @@ void func_02124a1c(u8 *arg0) {
         *(u32 *)(arg0 + 0x18) = one;
     }
     t = *(u32 *)arg0;
-    if (t & 2) {
+    if (t & two) {
         *(u16 *)(arg0 + 0x20) = 0;
     }
     data[17] = one;
-    if (t & 2) {
+    if (t & two) {
         *(u16 *)(arg0 + 0x22) = one;
     }
     if (*(u32 *)arg0 & 4) {
@@ -85,8 +86,8 @@ void func_02124a1c(u8 *arg0) {
     data[8] = zero;
     data[5] = zero;
     data[4] = zero;
-    data[1] = 3;
-    data[18] = 2;
+    data[1] = three;
+    data[18] = two;
 
     ((void (*)(s32 *, u8 *))data_02156130[idx])(&data[2], arg0);
 

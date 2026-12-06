@@ -121,7 +121,7 @@ extern void func_02003894(void);
 #pragma opt_lifetimes off
 
 #pragma push
-#pragma optimization_level 2
+#pragma opt_dead_assignments off
 void func_02125524(s32 arg0, s32 arg1, s32 arg2, s32 arg3, volatile s32 arg4) {
     if (data_02173194 != 0) {
         data_02173194 = data_02173194 + 1;
@@ -150,19 +150,18 @@ void func_02125524(s32 arg0, s32 arg1, s32 arg2, s32 arg3, volatile s32 arg4) {
     } else {
         s32 blk[9];
         s32 (*allocate)(s32) = *(s32 (**)(s32))arg0;
- const s32 size=0x1000;
         blk[0] = 0xc;
         blk[1] = 0xe;
         blk[2] = 0x18;
-        *(u32 *)((u8 *)data_02173198 + 0x1b0) = allocate(size);
+        *(u32 *)((u8 *)data_02173198 + 0x1b0) = allocate(0x1000);
         *(u32 *)((u8 *)data_02173198 + 0x1b4) = (*(s32 (**)(s32))arg0)(0x1000);
         *(u32 *)((u8 *)data_02173198 + 0x1b8) = (*(s32 (**)(s32))arg0)(0x1000);
-        blk[6] = size;
+        blk[6] = 0x1000;
         blk[7] = 0x1000;
         blk[8] = 0x1000;
-        blk[3] = *(s32 *)((u8 *)data_02173198 + 0x1b0);
+        *(volatile s32 *)&blk[3] = *(s32 *)((u8 *)data_02173198 + 0x1b0);
         blk[4] = *(s32 *)((u8 *)data_02173198 + 0x1b4);
-        blk[5] = *(s32 *)((u8 *)data_02173198 + 0x1b8);
+        *(volatile s32 *)&blk[5] = *(s32 *)((u8 *)data_02173198 + 0x1b8);
         func_0212e7f0(2, blk);
         data_02173198[0] = 1;
     }

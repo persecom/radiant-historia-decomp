@@ -63,22 +63,22 @@ extern s32 func_020ebd5c(void *, s32, s32);
 #pragma optimization_level 3
 
 #pragma push
-#pragma optimization_level 3
+#pragma opt_strength_reduction off
 s32 func_020ecac8(u8 *self, s32 id)
 {
-  u32 *new_var = data_02160ab8;
-  register s32 zero = 0;
+  u32 *new_var = &data_02160ab8[0];
+  register u32 zero = 0;
   char a[50];
   char b[50];
   char c[50];
   s32 extra;
-  s32 one;
+  s32 one = 1;
   s32 j;
-  s32 k;
+  long k;
   u8 *entry;
   s32 n;
-  s32 clear;
-  s32 bit;
+  long clear = 0;
+  s32 bit = 1;
   u8 *resource;
   s32 i;
   u8 *entries;
@@ -94,11 +94,11 @@ s32 func_020ecac8(u8 *self, s32 id)
     data_02160ab8[1] = func_0210cd20(stream, zero);
     data_02160ab8[2] = func_0210cd20(stream, zero);
   }
-  if ((data_02160ab8[0] && data_02160ab8[1]) && new_var[2])
+  if ((data_02160ab8[0] != 0) && (new_var[1] != 0) && (new_var[2] != 0))
   {
     func_02005e80(a, data_02151b0c, data_02160ab8[0]);
     func_02005e80(b, data_02151b28, new_var[1]);
-    func_02005e80(c, data_02151b48, data_02160ab8[2]);
+    func_02005e80(c, data_02151b48, new_var[2]);
     if (!func_02108620(*((void **) self), a, b, c, zero))
     {
       return zero;
@@ -114,17 +114,12 @@ s32 func_020ecac8(u8 *self, s32 id)
     count = (u16) (count + extra);
     entries = func_0210c594(count * 4, data_02155c3c);
     entry = entries;
-    i = 0;
     {
-      for (; i < count; i++, entry += 4)
+      for (i = 0; i < count; i++, entry += 4)
       {
-        one = 1;
-        clear = 0;
-        bit = one;
-        k = i << 2;
+        k = i * 4;
         *((u16 *) (entry + 2)) = k;
-        j = 0;
-        entry[0] = j;
+        entry[0] = (j = 0);
         for (; j < 4; j++, k++)
         {
           if (n <= k)

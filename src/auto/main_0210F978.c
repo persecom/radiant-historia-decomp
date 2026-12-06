@@ -53,9 +53,9 @@ void func_020027d4(u32,u32,u32);
 void func_0210f978(void)
 {
   volatile u16 *new_var;
-  s32 one;
+  s32 one = 1;
   long long new_var2;
-  s32 four;
+  s32 four = 4;
   s32 zero = 0;
   func_0210f448();
   func_02004d70(15);
@@ -64,8 +64,6 @@ void func_0210f978(void)
   func_020048a8(0x60);
   func_0200518c(0x80);
   func_02005228(0x100);
-  one = 1;
-  four = 4;
   func_020027d4(one, four, one);
   func_020030e4(zero);
   *((volatile u32 *) 0x4000000) &= 0xffcfffef;
@@ -79,7 +77,7 @@ void func_0210f978(void)
   *((volatile u16 *) 0x4000060) = ((*((volatile u16 *) 0x4000060)) & (~0x3000)) | new_var2;
   *((volatile u16 *) 0x4000060) = ((*((volatile u16 *) 0x4000060)) & (~0x3000)) | 8;
   func_02002920((void *) 0x4000050, one, 0x20, zero, zero);
-  func_02002fb0(zero, zero, 0x7fff, 0x3f, zero);
+  func_02002fb0(zero, zero, (u16)(0xffffcffdU >> 17), 0x3f, zero);
   func_0210f410(four, 0x10000);
   *((volatile u32 *) 0x4001000) &= 0xffcfffef;
   func_0200283c(2);

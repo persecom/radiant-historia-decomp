@@ -66,16 +66,16 @@ s32 func_0211c5e8(u8 *);
 #pragma optimization_level 3
 
 #pragma push
-#pragma optimization_level 4
+#pragma opt_lifetimes off
 void func_0211c424(void *arg0, void *arg1) {
  State_0211c424 *p=(State_0211c424 *)data_021701f8;
- u16 i;
+ unsigned short i;
  for(i=0;i<((List_0211c424 *)arg1)->count;i++) {
   Unk_0211c424 *entry;
   void (*callback)(void *,void *,u16);
   ((State_0211c424 *)data_021701f8)->enabled=1;
-  entry=((List_0211c424 *)arg1)->entries+i;
-  p->x=entry->x;
+  entry=(Unk_0211c424 *)((u8 *)((List_0211c424 *)arg1)->entries+6*i);
+  p->x=*(const volatile u16 *)&entry->x;
   callback=((Callbacks_0211c424 *)arg0)->before; p->y=entry->y; p->z=entry->z;
   if(callback) callback(data_021701f8,arg1,i);
   if(((State_0211c424 *)data_021701f8)->enabled) func_0211c1f8(&p->x);

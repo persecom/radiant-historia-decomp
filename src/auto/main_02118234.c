@@ -116,14 +116,15 @@ void func_02118234(void *manager)
   }
 }
 #pragma push
-#pragma opt_unroll_loops off
+#pragma opt_loads off
 void func_02118430(void *arg0)
 {
   u8 *p = arg0;
+ OamManager_2118234 *range=arg0;
   if (*((u32 *) (p + 0x14)))
   {
     u32 size;
-    u8 *dst;
+    register u8 *dst;
     s32 valid = 0;
     u32 channel;
     if (((*((u16 *) (p + 8))) <= ((*((u16 *) (p + 6))) + 1)) && ((*((u16 *) (p + 4))) <= (*((u16 *) (p + 6)))))
@@ -138,7 +139,8 @@ void func_02118430(void *arg0)
     {
       size = ((u16) (((*((u16 *) (p + 6))) - (*((u16 *) (p + 4)))) + 1)) * 8;
     }
-    dst = (u8 *)((*((u32 *) p)) * 0x540 + (u32)data_0216e274) + 0x100 + ((*((u16 *) (p + 4))) * 8);
+    dst = (u8 *)((u32)data_0216e274+range->type*0x540+0x100);
+    dst += *(u16 *)(p+4)*8;
     func_02006d8c(dst, size);
     channel = data_02145ba4;
     if (channel > 3)
@@ -157,8 +159,9 @@ void func_02118430(void *arg0)
   else
   {
     u16 count = ((*((u16 *) (p + 6))) - (*((u16 *) (p + 4)))) + 1;
-    u8 *dst = (u8 *)((*((u32 *) p)) * 0x540 + (u32)data_0216e274) + 0x100 + ((*((u16 *) (p + 4))) * 8);
+    register u8 *dst = (u8 *)((u32)data_0216e274+range->type*0x540+0x100);
     u16 i;
+    dst += *(u16 *)(p+4)*8;
     for (i = 0; i < count; i++)
     {
       *((u16 *) dst) = 0xc0;

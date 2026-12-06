@@ -154,6 +154,7 @@ void func_02011334(void) {
 #pragma opt_common_subs off
 #pragma opt_propagation off
 #pragma opt_loop_invariants off
+#pragma opt_dead_assignments off
 void func_020113e4(void)
 {
   volatile u16 *reg;
@@ -168,8 +169,8 @@ void func_020113e4(void)
   }
   {
     u16 power = *((volatile u16 *) 0x4000300);
-    data_0215fa34[0] = 1;
-    if (!(power & 1))
+    *((volatile u32 *)data_0215fa34) = 1;
+    if (!((power & 1) * 0x80000000u))
     {
       return;
     }

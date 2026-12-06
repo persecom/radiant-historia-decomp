@@ -79,7 +79,7 @@ void func_020101f8(void *arg)
   u8 *p = *((u8 **) data_0215f120);
   s32 value = (s32) arg;
   u32 flag;
-  u32 k2;
+  u32 kind;
   u32 version;
   func_02008f74(p + 0x18, 0, 0x48);
   *((s32 *) (p + 4)) = value;
@@ -89,11 +89,11 @@ void func_020101f8(void *arg)
     return;
   }
   flag = 1 << ((value >> 8) & 255);
-  k2 = value & 255;
+  kind = value & 255;
   version = (value >> 16) & 255;
   *((u32 *) (p + 0x18)) = flag;
   p[0x54] = 255;
-  if (k2 == 1)
+  if (kind == 1)
   {
     switch (flag)
     {
@@ -136,7 +136,7 @@ void func_020101f8(void *arg)
     return;
   }
   else
-    if (k2 == 2)
+    if (kind == 2)
   {
     switch (flag)
     {
@@ -211,7 +211,7 @@ void func_020101f8(void *arg)
     return;
   }
   else
-    if (k2 == 3)
+    if (kind == 3)
   {
     if ((flag == 0x2000) || (flag == 0x8000))
     {
@@ -227,7 +227,7 @@ void func_020101f8(void *arg)
   invalid:
   *((u32 *) (p + 4)) = 0;
 
-  *((u32 *) ((*((u8 **) data_0215f120)) + 0x18)) = 0;
-  set_zero_0210b10(*((ZeroTarget_0215f120 **) data_0215f120), 3);
+  *((volatile u32 *)(p + 0x18)) = 0;
+  *((u32 *)*(u8 **)(data_0215f120 + *((u8 *)(p + 0x18)))) = 3;
 }
 #pragma pop

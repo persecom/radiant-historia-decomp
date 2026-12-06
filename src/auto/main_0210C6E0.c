@@ -90,12 +90,12 @@ extern void func_021093b0(void *);
 extern s32 func_02109444(void *);
 extern void *func_0210ca88(void *, s32);
 #pragma push
-#pragma optimization_level 3
-#pragma scheduling off
+#pragma opt_peephole off
 void func_0210c6e0(void) {
-u16 i=0;
+u16 i;
+i=0;
 s32 keys=(u16)(((*(volatile u16 *)0x4000130 | *(volatile u16 *)0x2ffffa8)^0x2fff)&0x2fff);
-u16 prev;
+unsigned int prev;
 keys = (u16)(keys & ~((keys & 0x40)<<1) & ~((keys & 0x20)>>1));
 prev=((InputState *)data_021626a0)->raw;
 ((InputState *)data_021626a0)->down=(prev^keys)&keys;

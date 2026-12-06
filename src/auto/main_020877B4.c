@@ -25,7 +25,8 @@ extern void func_02087f70(void);
 #pragma opt_loop_invariants off
 #pragma scheduling off
 
-#pragma opt_loop_invariants off
+#pragma push
+#pragma opt_instruction_scheduling off
 s32 func_020877b4(s32 arg,s16 who){
 u8 *actor;
 s32 all=1;
@@ -37,9 +38,9 @@ s32 count;
 actor=func_02021f10(func_02085110(((u8 *)data_0216010c)[0x50dc]));
 entry=(u8 *)data_0216010c+arg*64+0x4800;
 if(*(s16 *)(entry+0x78)==101){
-amount=((actor[0x43]*5+(data_02140d10[*(s16 *)(entry+0x76)-1]+((*(u16 *)(actor+0x1c)+*(s16 *)(actor+0x28))*150)/100))*(s32)((u16)((((gLcgState[0]=gLcgState[1]*gLcgState[0]+gLcgState[2])>>16)*4)>>16)+98))/100;
-if(amount>=data_02140cfc[*(s16 *)(entry+0x76)-1])amount=(data_02140cfc[*(s16 *)(entry+0x76)-1]*(s32)((u16)((((gLcgState[0]=gLcgState[1]*gLcgState[0]+gLcgState[2])>>16)*4)>>16)+98))/100;
-else amount=(amount*(s32)((u16)((((gLcgState[0]=gLcgState[1]*gLcgState[0]+gLcgState[2])>>16)*4)>>16)+98))/100;
+amount=((actor[0x43]*5+(data_02140d10[*(s16 *)(entry+0x76)-1]+((*(u16 *)(actor+0x1c)+*(s16 *)(actor+0x28))*150)/100))*(s32)((u16)((((gLcgState[0]=gLcgState[2]+gLcgState[1]*gLcgState[0])>>16)*4)>>16)+98))/100;
+if(amount>=data_02140cfc[*(s16 *)(entry+0x76)-1])amount=(data_02140cfc[*(s16 *)(entry+0x76)-1]*(s32)((u16)((((gLcgState[0]=gLcgState[2]+gLcgState[1]*gLcgState[0])>>16)*4)>>16)+98))/100;
+else amount=(amount*(s32)((u16)((((gLcgState[0]=gLcgState[2]+gLcgState[1]*gLcgState[0])>>16)*4)>>16)+98))/100;
 if(who==-1){
 for(i=0;i<(count=((u8 *)data_0216010c)[0x614]);i++){
 u8 *p=func_02021f10(func_02085110((u8)i));
@@ -58,9 +59,9 @@ if(*(u16 *)(p+16)==*(u16 *)(p+18)+*(s16 *)(p+36))return 0;
 if(*(volatile u16 *)(p+16)>*(u16 *)(p+18)+*(s16 *)(p+36))*(u16 *)(p+16)=*(u16 *)(p+18)+*(s16 *)(p+36);
 }
 }else if(*(s16 *)(entry+0x78)==102){
-amount=((actor[0x43]/5+(data_02140ce8[*(s16 *)(entry+0x76)-1]+(*(u16 *)(actor+0x1c)+*(s16 *)(actor+0x28))/20))*(s32)((u16)((((gLcgState[0]=gLcgState[1]*gLcgState[0]+gLcgState[2])>>16)*4)>>16)+98))/100;
-if(amount>=data_02140d24[*(s16 *)(entry+0x76)-1])amount=(data_02140d24[*(s16 *)(entry+0x76)-1]*(s32)((u16)((((gLcgState[0]=gLcgState[1]*gLcgState[0]+gLcgState[2])>>16)*4)>>16)+98))/100;
-else amount=(amount*(s32)((u16)((((gLcgState[0]=gLcgState[1]*gLcgState[0]+gLcgState[2])>>16)*4)>>16)+98))/100;
+amount=((actor[0x43]/5+(data_02140ce8[*(s16 *)(entry+0x76)-1]+(*(u16 *)(actor+0x1c)+*(s16 *)(actor+0x28))/20))*(s32)((u16)((((gLcgState[0]=gLcgState[2]+gLcgState[1]*gLcgState[0])>>16)*4)>>16)+98))/100;
+if(amount>=data_02140d24[*(s16 *)(entry+0x76)-1])amount=(data_02140d24[*(s16 *)(entry+0x76)-1]*(s32)((u16)((((gLcgState[0]=gLcgState[2]+gLcgState[1]*gLcgState[0])>>16)*4)>>16)+98))/100;
+else amount=(amount*(s32)((u16)((((gLcgState[0]=gLcgState[2]+gLcgState[1]*gLcgState[0])>>16)*4)>>16)+98))/100;
 if(who==-1){
 for(i=0;i<(count=((u8 *)data_0216010c)[0x614]);i++){
 u8 *p=func_02021f10(func_02085110((u8)i));
@@ -82,3 +83,4 @@ if(*(volatile u16 *)(p+20)>*(u16 *)(p+22)+*(s16 *)(p+38))*(u16 *)(p+20)=*(u16 *)
 *(u16 *)(actor+0x14)-=(u16)cost;
 func_0210d27c(16);return 1;
 }
+#pragma pop

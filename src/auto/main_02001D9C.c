@@ -172,13 +172,13 @@ s32 func_02002214(const s32 *vector) {
 }
 
 #pragma push
-#pragma opt_ldm_stm off
+#pragma opt_instruction_scheduling off
 void func_02002274(const Vec3 *pSrc, Vec3 *pDst)
 {
-  s64 t = ((s64) pSrc->y) * pSrc->y;
+  s64 t = ((s64) pSrc->y) * (s64)pSrc->y;
   s32 s;
   s64 d;
-  t += ((s64) pSrc->x) * (pSrc->x ^ 0);
+  t += ((s64) pSrc->x) * *(volatile s32 *)&pSrc->x;
   t += ((s64) pSrc->z) * pSrc->z;
   *((volatile u16 *) 0x04000280) = 2;
   *((volatile u64 *) 0x04000290) = ((u64) 1) << 56;

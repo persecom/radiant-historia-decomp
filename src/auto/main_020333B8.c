@@ -43,6 +43,8 @@ extern s32 func_020332c8(u8 *);
 extern void func_020ec548(u8 *);
 #pragma push
 #pragma optimization_level 4
+#pragma opt_dead_assignments off
+#pragma opt_dead_code on
 void func_020333b8(RHArg *arg) {
 typedef struct { s32 x, y, z; } Vec;
 typedef struct { u16 phase; volatile s16 timer; volatile s16 step; volatile s16 delay; u16 flags; u8 pad0a[0xe]; Vec saved; u8 pad24[0xc]; volatile s16 counter; u8 sound; } State;
@@ -51,7 +53,7 @@ extern void func_020331b0(u8 *, s32); extern void func_020332e8(void *);
 extern void func_020ec8cc(u8 *, s32, s32); extern void func_0206e7a0(u8, void *, void *, u16);
 extern void func_020d9d10(s32, s32, s32); extern void func_0205db90(u8 *, u8 *, u16, u16);
 register u8 *p = (u8 *)arg; register State *s = (State *)arg->obj->state;
-register s32 zero = 0; register s32 two = 2; register s32 next = zero;
+register s32 two = 2; register s32 zero = 0; register s32 next = zero;
 Vec vec; EffectArgs effect; Vec temp;
 switch (s->phase) {
 case 0:
@@ -64,8 +66,8 @@ s->timer++; if (s->timer > 10) { s->timer = next; next = two; } break;
 case 2: {
 register s32 x = 0x80000;
 if (!(s->flags & 1)) {
-s32 z; s32 px, py; func_020331d0(s, 1, 1); actor_set_anim_state(p, 5, next); *(s32 *)(p + 0x78) = 0x8fc;
-z = *(s32 *)(p + 8); px = *(s32 *)(p + 0); py = *(s32 *)(p + 4);
+s32 z; long px, py; func_020331d0(s, 1, 1); actor_set_anim_state(p, 5, next); *(s32 *)(p + 0x78) = 0x8fc;
+{ s64 xy; z = *(s32 *)(p+8); xy = *(s64 *)p; px = (s32)xy; py=(s32)(xy>>32); }
 func_02033274(p, px - 0x12c000, py + 0x64000, z); func_0210d27c(0x60);
 }
 if (!(s->flags & 2)) { if (func_020331f0(p) != 0) func_020331d0(s, 2, 1); }
@@ -77,7 +79,7 @@ p[0x192] = 0x64; *(u16 *)((u8 *)data_02160a74 + 0x1e0) = zero; func_020331d0(s, 
 }
 }
 if ((s->flags & 2) && (s->flags & 4)) {
-register s32 z = 0x231000; register s32 y = 0x60000; register s32 id = 0x7e7;
+register s32 y = 0x60000; register s32 z = 0x231000; register s32 id = 0x7e7;
 vec.x = x; vec.y = y; vec.z = z; func_020c1370(1, &vec, id, 1, zero);
 vec.z = z; vec.x = x; vec.y = y; func_020c1370(2, &vec, id, 2, 0x200);
 s->counter = zero; s->sound = zero; next = 3;
@@ -129,7 +131,7 @@ case 10: {
 register s32 x = 0x80000; u16 i;
 if (!(s->flags & 1)) {
 register s32 z; register s32 y; register s32 px;
-actor_set_anim_state(p, 0x10, next); z = 0x259000; px = x; y = 0x60000;
+actor_set_anim_state(p, 0x10, next); y = 0x60000; px = x; z = 0x259000;
 vec.x = px; vec.z = z; vec.y = y; func_020c1370(4, &vec, 0x7e7, 3, next);
 vec.x = px; vec.y = y; vec.z = z; func_020c1370(5, &vec, 0x7e7, 4, 0x140);
 vec.x = px; vec.y = y; vec.z = z; func_020c1370(6, &vec, 0x7e7, 6, 0x280);
@@ -170,7 +172,7 @@ if ((func_0205bcb0(p, 6) & 1) && !(s->flags & 2)) {
 if (s->counter == 0) { s->counter = 1; func_0210d27c(0x60); }
 s->timer++;
 if (s->timer > 15) {
-u8 *e; vec.y = 0x4c000; vec.z = 0x295000; vec.x = 0x6c000;
+u8 *e; vec.x = 0x6c000; vec.y = 0x4c000; vec.z = 0x295000;
 e = func_020c1370(1, &vec, 0x7e7, 5, 0xd00);
 *(s32 *)(e + 0x20) = 0x400; *(s32 *)(e + 0x24) = 0x400; func_020331d0(s, 2, 1);
 }
@@ -220,13 +222,13 @@ camera = (u8 *)data_02160258; *(Vec *)camera = *(Vec *)(camera + 0xc);
 }
 s->timer++;
 {
-register s32 four = 4;
+register long four = 4;
 for (i = 0; i < 5; i++) {
-s32 threshold; u16 mask; func_020332e8(v); vec.y += 0xa000;
+s32 threshold; u32 mask; func_020332e8(v); vec.y += 0xa000;
 switch (i) {
 case 0: vec.y += 0xa000; threshold = 15; goto add_xa000;
 case 1: { u8 *camera; s32 cy, cz, cx; vec.y -= 0xa000; camera = (u8 *)data_02160258; vec.x -= 0xa000;
-cy = *(s32 *)(camera + 0x10); cz = *(s32 *)(camera + 0x14); cx = *(s32 *)(camera + 0xc);
+cx = *(s32 *)(camera + 0xc); cy = *(s32 *)(camera + 0x10); cz = *(s32 *)(camera + 0x14);
 threshold = 20; vec.y = cy - 0xa000; vec.z = cz; vec.x = cx - 0xa000; break; }
 case 2: vec.y -= 0xf000; threshold = 21; vec.x += 0x37000; break;
 case 3: vec.y -= 0x19000; threshold = 27; vec.x -= 0x14000; break;
@@ -262,7 +264,7 @@ break;
 case 23: {
 register s32 x = 0x80000; u8 *e;
 if (!(s->flags & 1)) {
-register s32 y = 0x74000; register s32 z = 0x21c000; u8 *node;
+register s32 z = 0x21c000; register s32 y = 0x74000; u8 *node;
 vec.x = x; vec.y = y; vec.z = z; func_020c1370(next, &vec, 0x7e8, 1, next);
 z -= 0x1000; vec.z = z; vec.x = x; vec.y = y;
 e = func_020c1370(1, &vec, 0x7e8, two, 0x840); *(s32 *)(e + 0x20) = 0x800; *(s32 *)(e + 0x24) = 0x800;

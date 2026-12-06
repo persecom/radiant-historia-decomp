@@ -57,16 +57,18 @@ extern void func_020f4860(void *);
 #pragma optimization_level 4
 #pragma opt_scheduling off
 
+#pragma push
+#pragma opt_pointer_aliasing off
 s32 func_02092cec(void)
 {
-  List_02092cec new_var[2];
+  struct { List_02092cec a,b; } lists;
   char buf[0x40];
   u32 seen[3] = {0, 0, 0};
   u16 count;
   u8 *node;
   void **res;
-  func_021167ac(&new_var[1], 0x114);
-  func_021167ac(&new_var[0], 0x114);
+  func_021167ac(&lists.b, 0x114);
+  func_021167ac(&lists.a, 0x114);
   {
     u16 i;
     for (i = 0; i < 3; i++)
@@ -112,13 +114,13 @@ s32 func_02092cec(void)
         *((u16 *) (a + 0x106)) = 0;
         *((u16 *) (a + 0x108)) = 4;
         *((u16 *) (a + 0x10a)) = 2;
-        func_021167f0(&new_var[1], a);
+        func_021167f0(&lists.b, a);
         *((u16 *) (b + 0x102)) = i + 13;
         *((u16 *) (b + 0x106)) = 0;
-        func_021167f0(&new_var[0], b);
+        func_021167f0(&lists.a, b);
         *((u16 *) (c + 0x102)) = i + 6;
         *((u16 *) (c + 0x106)) = 0;
-        func_021167f0(&new_var[0], c);
+        func_021167f0(&lists.a, c);
       }
     }
 
@@ -177,10 +179,10 @@ s32 func_02092cec(void)
       *((u16 *) (a + 0x106)) = 0;
       *((u16 *) (a + 0x108)) = 4;
       *((u16 *) (a + 0x10a)) = 2;
-      func_021167f0(&new_var[1], a);
+      func_021167f0(&lists.b, a);
       *((u16 *) (b + 0x102)) = count + 10;
       *((u16 *) (b + 0x106)) = 0;
-      func_021167f0(&new_var[0], b);
+      func_021167f0(&lists.a, b);
       seen[count] = *((u16 *) ((*((u8 **) (node + 0x118))) + 0x56));
       count++;
     }
@@ -203,21 +205,21 @@ s32 func_02092cec(void)
   func_0210a4a0();
   func_020f4870();
   res[0] = func_0210a4cc();
-  if (func_020f1ffc(res[0], data_02148840, 2, &new_var[0]) == 0)
+  if (func_020f1ffc(res[0], data_02148840, 2, &lists.a) == 0)
   {
     return 0;
   }
   res[1] = func_0210a7b4();
-  if (func_020f2104(res[1], data_02148864, 2, &new_var[1]) == 0)
+  if (func_020f2104(res[1], data_02148864, 2, &lists.b) == 0)
   {
     return 0;
   }
   func_020f4860(res);
   {
-    List_02092cec *pList = &new_var[0];
+    List_02092cec * const pList = &lists.a;
     while ((node = (u8 *) pList->head) != NULL)
     {
-      linked_list_remove(pList, node);
+      func_021168f8(pList, node);
       if (node != NULL)
       {
         func_0210c5dc(node);
@@ -226,10 +228,10 @@ s32 func_02092cec(void)
 
   }
   {
-    List_02092cec *pList = &new_var[1];
+    List_02092cec *pList = &lists.b;
     while ((node = (u8 *) pList->head) != NULL)
     {
-      linked_list_remove(pList, node);
+      func_021168f8(pList, node);
       if (node != NULL)
       {
         func_0210c5dc(node);

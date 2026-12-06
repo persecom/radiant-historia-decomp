@@ -20,16 +20,16 @@ extern void func_020477dc(void *, s32, s32);
 extern void func_020468e0(u8);
 extern u8 *func_02044f70(void);
 extern void func_0208c788(u8, u8, s32 *, s32 *);
-#pragma optimization_level 4
-#pragma optimizewith strength_reduction off
+#pragma push
+#pragma opt_peephole off
 void func_02057ae4(void) {
     u8 i;
     u16 j;
     u8 *slot;
     u8 *widget;
-    u8 *bar;
-    u8 *actor;
-    f32 ratio;
+    register u8 *bar;
+    register const u8 *actor;
+    register f32 ratio;
     s32 sp2c;
     s32 sp28;
 
@@ -141,3 +141,4 @@ void func_02057ae4(void) {
         }
     }
 }
+#pragma pop
