@@ -49,8 +49,6 @@ void func_020a033c(s32 id)
     s32 col = 0;
     register s32 matched;
     long row;
-    s32 slot;
-    s16 special_count;
     void *fp;
     register s8 *g;
     const char *alt_kind;
@@ -65,7 +63,7 @@ void func_020a033c(s32 id)
     s16 item_req[5];
     s16 item_args[5];
     s32 unlocked[10];
-    s16 links[4];
+    s16 links[3];
     s32 id_word;
     s32 id_bit;
     unsigned req_word;
@@ -79,6 +77,8 @@ void func_020a033c(s32 id)
     s32 entry_col;
     s32 entry_row;
     s16 entry_id;
+    s32 slot;
+    s16 special_count;
     
 
     matched = col;
