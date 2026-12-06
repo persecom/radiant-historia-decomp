@@ -67,7 +67,7 @@ extern s32 func_020f5e70(s32);
 extern u8 *func_020efbe4(s32, s32);
 extern void func_020efc58(void *, s32, s32);
 #pragma push
-#pragma optimization_level 4
+#pragma opt_dead_code off
 s32 func_02103dc8(void) {
     Vec3_02103dc8 v;
     Vec3_02103dc8 tmp;
@@ -192,7 +192,8 @@ s32 func_02103dc8(void) {
         s32 id = func_0210ce5c();
         if (id > lo && id < lo + 1000) {
             u8 *p = func_020f0aa4((u16)func_0210ce5c());
-            if (p != NULL) { *(s32 *)(p + 0x34) = func_020f5948(); *(s32 *)(p + 0x3c) = func_020f5948(); *(u8 *)(p + 0x44) = (u8)func_0210ce5c(); *(u32 *)(p + 0x14) |= 8; *(Vec3_02103dc8 *)(p + 0x20) = *(Vec3_02103dc8 *)(p + 4); return (one * one); }
+            if (p != NULL) { *(s32 *)(p + 0x34) = func_020f5948(); *(s32 *)(p + 0x3c) = func_020f5948(); *(u8 *)(p + 0x44) = (u8)func_0210ce5c(); *(u32 *)(p + 0x14) |= 8; *(Vec3_02103dc8 *)(p + 0x20) = *(Vec3_02103dc8 *)(p + 4); }
+            return 1;
         }
         return zero;
     }
@@ -200,7 +201,8 @@ s32 func_02103dc8(void) {
         s32 id = func_0210ce5c();
         if (id > lo && id < lo + 1000) {
             u8 *p = func_020f0aa4((u16)func_0210ce5c());
-            if (p != NULL) { *(s32 *)(p + 0x38) = func_020f5948(); *(s32 *)(p + 0x40) = func_020f5948(); *(u32 *)(p + 0x14) |= 4; *(Vec3_02103dc8 *)(p + 0x20) = *(Vec3_02103dc8 *)(p + 4); return (one * one); }
+            if (p != NULL) { *(s32 *)(p + 0x38) = func_020f5948(); *(s32 *)(p + 0x40) = func_020f5948(); *(u32 *)(p + 0x14) |= 4; *(Vec3_02103dc8 *)(p + 0x20) = *(Vec3_02103dc8 *)(p + 4); }
+            return 1;
         }
         return zero;
     }
