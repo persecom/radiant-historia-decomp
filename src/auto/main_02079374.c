@@ -13,23 +13,27 @@ extern u32 gLcgState[3];
 extern u32 data_0216244c[43];
 extern u64 data_02162658[3];
 extern void func_0206e8f0(u32, void *, u32);
-#pragma optimization_level 2
+#pragma push
+#pragma optimization_level 3
+#pragma opt_pointer_aliasing on
 void func_02079374(void) {
     Vec3_B793 pos = *(Vec3_B793 *)data_0216244c;
-    s32 x, y, z, sx, sy, w;
-    s64 inv;
+    register s32 sx, sy, w;
+    register long z, y, x;
+    long long inv;
     s32 screenX, screenY;
     const s32 *m = data_02170248;
-    const s32 *p;
+    const long *p;
     u32 *rng;
     u32 seed;
-    u16 r;
+    register unsigned short r;
     x = m[9] + (s32)(((s64)pos.x * m[0] + (s64)pos.y * m[3] + (s64)pos.z * m[6]) >> 12);
     y = m[10] + (s32)(((s64)pos.x * m[1] + (s64)pos.y * m[4] + (s64)pos.z * m[7]) >> 12);
     z = m[11] + (s32)(((s64)pos.x * m[2] + (s64)pos.y * m[5] + (s64)pos.z * m[8]) >> 12);
-    p = data_02170204;
+    p = (const long *)data_02170204;
     w = p[15] + (s32)(((s64)x * p[3] + (s64)y * p[7] + (s64)z * p[11]) >> 12);
     func_02002028(w);
+    p = (const long *)data_02170204;
     sx = p[12] + (s32)(((s64)x * p[0] + (s64)y * p[4] + (s64)z * p[8]) >> 12);
     sy = p[13] + (s32)(((s64)x * p[1] + (s64)y * p[5] + (s64)z * p[9]) >> 12);
     inv = func_02001fd0();
@@ -57,7 +61,7 @@ void func_02079374(void) {
     if (r != 0) return;
     {
         Vec3_B793 v = *(Vec3_B793 *)data_0216244c;
-        s32 dx, dz;
+        long dx,dz;
         data_02162658[0] = data_02162658[1] * data_02162658[0] + data_02162658[2];
         dx = (s32)(((u64)(u32)(data_02162658[0] >> 32) * 0x1c0000u) >> 32) - 0xa0000;
         data_02162658[0] = data_02162658[1] * data_02162658[0] + data_02162658[2];
