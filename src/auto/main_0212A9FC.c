@@ -16,7 +16,7 @@ extern const s32 data_02145888[];
 
 s32 func_0212abac(s8 *, s32, s16 *, s16 *, s16 *, s16 *, s16, s16, s16 *, s16, s16);
 #pragma push
-#pragma opt_instruction_scheduling off
+#pragma opt_expression off
 s32 func_0212a9fc(s8 *src, s32 nblk, s16 *dst, s16 *dly, s16 coef1, s16 coef2, s16 *xor_key, s16 mult, s16 inc)
 {
   s32 s0;
@@ -256,7 +256,6 @@ s32 func_0212afc0(s8 *src, s32 nblk, s16 *dst, s16 *dly, s16 *dstR, s16 *dlyR, s
     t2 = dlyRp[1];
     i = 0;
     if (blocks > 0) {
-    s32 keyMult=mult; s32 keyInc=inc;
     c1 = coef1; c2 = coef2;
     do {
         register s16 scale = *(s16 *)src, scaleR;
@@ -264,13 +263,13 @@ s32 func_0212afc0(s8 *src, s32 nblk, s16 *dst, s16 *dly, s16 *dstR, s16 *dlyR, s
         scale = (s16)(((scale >> 8) & 255) | ((scale << 8) & 0xff00));
         if (scale & 0x8000) return i * 2;
         scale = (s16)(((scale ^ *xor_key) & 0x1fff) + 1);
-        *xor_key = *xor_key * keyMult + keyInc;
+        *xor_key = *xor_key * mult + inc;
         *(volatile s16 *)xor_key &= 0x7fff;
         scaleR = *(s16 *)(src + 18);
         scaleR = (s16)(((scaleR >> 8) & 255) | ((scaleR << 8) & 0xff00));
         if (scaleR & 0x8000) return i * 2;
         s32 bits = scaleR ^ *xor_key;
-        e = *xor_key * keyMult + keyInc;
+        e = *xor_key * mult + inc;
         *xor_key = e;
         *(volatile s16 *)xor_key &= 0x7fff;
         src += 2;
