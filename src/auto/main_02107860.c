@@ -103,21 +103,17 @@ extern u32 *data_02161070[];
 #pragma opt_lifetimes on
 
 #pragma push
-#pragma optimization_level 3
-s32 func_02107860(u8 *arg0, u8 *arg1, u8 *arg2) {
-    u8 r4 = *(u16 *)(arg0 + 2) & 0x3f;
-    s32 dy, dx;
-    s32 y0, y1, x0, x1;
-    r4 <<= 2;
-    dy = *(s32 *)(arg1 + 0x14) - *(s32 *)(arg2 + 4);
-    y0 = dy + (r4 << 12);
-    y1 = dy - (r4 << 12);
-    dx = *(s32 *)(arg1 + 0x10) - *(s32 *)(arg2 + 0);
-    x0 = dx - (r4 << 12);
-    x1 = dx + (r4 << 12);
-    if (y0 > 0 && y1 < *(s32 *)(arg2 + 0xc) && x1 > 0 && x0 < *(s32 *)(arg2 + 8)) {
-        return 1;
-    }
-    return 0;
+#pragma optimization_level 2
+#pragma opt_common_subs off
+s32 func_02107860(u8 *arg0,u8 *arg1,u8 *arg2) {
+ u8 radius=*(u16 *)(arg0+2)&63;
+ s32 y=*(s32 *)(arg1+20), cy=*(s32 *)(arg2+4);
+ radius<<=2;
+ register s32 x=*(s32 *)(arg1+16), cx=*(s32 *)arg2;
+ s32 dx=x-cx, dy=y-cy;
+ s32 bottom=dy+(radius<<12), top=dy-(radius<<12);
+ s32 left=dx-(radius<<12), right=dx+(radius<<12);
+ if(bottom>0 && top<*(s32 *)(arg2+12) && right>0 && left<*(s32 *)(arg2+8))return 1;
+ return 0;
 }
 #pragma pop
