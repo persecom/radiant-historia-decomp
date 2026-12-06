@@ -62,9 +62,9 @@ void func_020617c8(u8 *obj) {
  u8 *base;
  u8 *node;
  u16 i;
- s32 empty;
+ u8 empty;
  s32 value;
- s32 mode;
+ u8 mode;
  s32 flags;
  base = *(u8 **)(obj+0x128);
  mode=0;
@@ -99,7 +99,7 @@ void func_020617c8(u8 *obj) {
      func_0210d27c(*(s16 *)(base+0x90));
      *(s16 *)(base+0x90)=0;
     }
-    { s32 v=value; s32 m=mode; func_0202f41c(child,obj,data,v,node,m,empty); }
+    func_0202f41c(child,obj,data,value,node,mode,empty);
     *(s32 *)(child+0x28)+=0x10000;
     if(*(s32 *)(child+4)!=*(s32 *)(child+0x28)) func_0205baf8(child);
     if(selected==data && func_020d9df4()==*(u16 *)(obj+0x90)) {
