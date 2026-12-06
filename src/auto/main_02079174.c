@@ -82,11 +82,7 @@ extern u64 data_02162658[3];
 extern void func_0206e8f0(u32, void *, u32);
 
 #pragma push
-#pragma optimization_level 3
-
-#pragma push
 #pragma optimization_level 4
-#pragma opt_register_coloring off
 void func_02079174(void)
 {
   u32 seed = (gLcgState[1] * gLcgState[0]) + gLcgState[2];
