@@ -41,6 +41,29 @@ static inline u16 Random_02068ac4(u32 limit) {
     return (u16)(((seed >> 16) * limit) >> 16);
 }
 
+static inline s32 RandomSigned_02068da0(u32 scale, s32 bias) {
+    u32 seed;
+    u32 multiplier;
+    u32 increment;
+    s32 first;
+    s32 result;
+
+    seed = gLcgState[0];
+    multiplier = gLcgState[1];
+    increment = gLcgState[2];
+    seed = multiplier * seed + increment;
+    increment = multiplier * seed + increment;
+    first = (u16)(((seed >> 16) * scale) >> 16);
+    result = (u16)(((increment >> 16) * scale) >> 16);
+    first -= bias;
+    gLcgState[0] = increment;
+    result -= bias;
+    if (first < 0) {
+        result = -result;
+    }
+    return result;
+}
+
 #pragma push
 #pragma optimization_level 4
 
@@ -93,7 +116,7 @@ void func_02068da0(u8 *arg0)
     s32 depth = -0x10000;
     s32 zero = 0;
     u16 i = 0;
-    s32 one = 1;
+    unsigned long one = 1;
     flipX = (s16)(depth >> 16);
     flipY = flipX;
 
@@ -236,7 +259,7 @@ void func_02068da0(u8 *arg0)
     {
         volatile Pair directions[4];
         unsigned long count = 4;
-        volatile u8 *dst = (u8 *)directions;
+        u8 *dst = (u8 *)directions;
         const u8 *src = data_0213fcfc;
         s16 (*trig)[2];
         u16 j;
@@ -259,8 +282,8 @@ void func_02068da0(u8 *arg0)
             s32 wave;
             s32 sy;
             s32 height;
-            s32 absY;
-            s32 dx, dy;
+            long absY;
+            s8 dx, dy;
 
             p = (Particle *)fx_get_child_by_id(arg0, j);
 
