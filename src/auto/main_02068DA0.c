@@ -42,7 +42,7 @@ static inline u16 Random_02068ac4(u32 limit) {
 }
 
 static inline s32 RandomSigned_02068da0(u32 scale, s32 bias) {
-    u32 seed;
+    register u32 seed;
     u32 multiplier;
     u32 increment;
     s32 first;
@@ -53,14 +53,13 @@ static inline s32 RandomSigned_02068da0(u32 scale, s32 bias) {
     increment = gLcgState[2];
     seed = multiplier * seed + increment;
     increment = multiplier * seed + increment;
-    first = (u16)(((seed >> 16) * scale) >> 16);
-    result = (u16)(((increment >> 16) * scale) >> 16);
-    first -= bias;
-    gLcgState[0] = increment;
-    result -= bias;
-    if (first < 0) {
-        result = -result;
+    first = (u16)(((seed >> 16) * scale) >> 16) - bias;
+    if (first >= 0) {
+        result = (s32)(u16)(((increment >> 16) * scale) >> 16) - bias;
+    } else {
+        result = -((s32)(u16)(((increment >> 16) * scale) >> 16) - bias);
     }
+    gLcgState[0] = increment;
     return result;
 }
 
