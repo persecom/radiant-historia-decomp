@@ -13,7 +13,7 @@ extern u32 gLcgState[3];
   extern void func_0207c124(void);
   extern void func_0203d970(void *);
   extern void func_0203df40(void *);
-      static inline u16 random_4487c(u16 max) {
+      static inline u32 random_4487c(u16 max) {
        u32 seed=gLcgState[1]*gLcgState[0]+gLcgState[2];
        u32 value;
        gLcgState[0]=seed;
@@ -122,7 +122,8 @@ void func_0204487c(u8 *obj) {
  s32 n=0;
  if((*(u8 **)(obj+0xb0))[13]) {
  u32 v=random_4487c((*(u8 **)(obj+0xb0))[13]*2);
- n=(s32)(u16)v-(*(u8 **)(obj+0xb0))[13];
+ n=(s32)(v & 65535L);
+ n += -(*(u8 **)(obj+0xb0))[13];
  }
  *(u16 *)(data_02160204+0x6a)=*(u16 *)(*(u8 **)(obj+0xb0)+8)+abs_4487c(n);
  }
