@@ -257,20 +257,20 @@ void func_0211b584(s32 background, s32 mapFormat, u32 colorMode, u32 width, u32 
 #pragma push
 #pragma opt4
 void func_0211b614(void *dst, void *src, s32 sx, s32 sy, s32 dx, s32 dy, s32 dw, s32 dh, s32 w, s32 h) {
-    s32 ey = sy + h;
-    register u16 *p = (u16 *)src + 6;
-    s32 ex = sx + w;
-    s32 sh = (u32)*(u16 *)((u8*)src+2) >> 3;
-    s32 sw = (u32)*(u16 *)src >> 3;
-    s32 yy = dy;
+ s32 ey=sy+h;
+ register u16 *p=(u16 *)src+6;
+ const s32 ex=sx+w;
+ s32 sh=(u32)*(u16 *)((u8 *)src+2)>>3;
+ s32 sw=(u32)*(u16 *)src>>3;
+ s32 yy=dy;
  s32 sw32=sw*32;
-    s32 x, xx;
-    for (; sy < ey; sy++, yy++) {
-        for (x = sx, xx = dx; x < ex; x++, xx++) {
-            u16 *q = p + tile_offset(x, sy, sw32/32, sh);
-            ((u16 *)dst)[tile_offset(xx, yy, dw, dh)] = *q;
-        }
-    }
+ s32 x,xx;
+ for(;sy<ey;sy++,yy++) {
+ for(x=sx,xx=dx;x<ex;x++,xx++) {
+ u16 *q=p+tile_offset(x,sy,sw32/32,sh);
+ ((u16 *)dst)[tile_offset(xx,yy,dw,dh)]=*q;
+ }
+ }
 }
 #pragma pop
 /* Copy an affine 8-bit screen-map rectangle, with coordinates and strides in tiles. */
@@ -335,7 +335,7 @@ void func_0211b96c(s32 arg0, u16 *arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5, 
     func_0211b910(arg0, (u32)arg1, arg2, arg3, arg4, arg5);
 }
 #pragma pop
-extern void func_0211b614(void *, void *, s32,s32,s32,s32,s32,s32,s32,s32);
+
 /* Clip a tile rectangle against source and destination bounds, then copy it by screen format. */
 void func_0211b9e8(void *destination, void *source, s32 sourceX, s32 sourceY, s32 destinationX, s32 destinationY, s32 destinationWidth, s32 destinationHeight, s32 copyWidth, s32 copyHeight) {
     if (destinationX < 0) { destinationX = -destinationX; sourceX += destinationX; copyWidth -= destinationX; destinationX = 0; }
@@ -355,14 +355,12 @@ void func_0211b9e8(void *destination, void *source, s32 sourceX, s32 sourceY, s3
 }
 
 #pragma push
-#pragma optimization_level 4
-#pragma opt_lifetimes off
-#pragma opt_stores off
+#pragma opt_peephole off
 void func_0211bb3c(const s32 *m, u32 *sprite, const Vec2_bb3c *translation) {
     Vec2_bb3c pos;
     s16 x = (s16)((*sprite & 0x1ff0000) >> 16);
-    register signed short y;
-    long mode; s32 w,h;
+    register s16 y;
+    s32 mode, w, h;
     if (x > 255) x |= 0xff00;
     pos.x = x << 12;
     y = *sprite & 255;
@@ -388,12 +386,12 @@ void func_0211bb3c(const s32 *m, u32 *sprite, const Vec2_bb3c *translation) {
         }
     }
     mode = Double_bb3c(*sprite);
-    h = Height_bb3c(*sprite) >> 1;
+    h = Height_bb3c(*sprite) / 2;
     w = Width_bb3c(*sprite) >> 1;
     {
         s32 oy = -(h << 12), ox = -(w << 12);
         ox += w * m[0]; oy += w * m[1];
-        ox += m[2] * h; oy += m[3] * h;
+        ox += h * m[2]; oy += h * m[3];
         pos.y += oy; pos.x += ox;
     }
     switch (mode) {
