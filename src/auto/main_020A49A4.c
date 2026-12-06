@@ -80,7 +80,7 @@ extern void func_020a4898(u32);
 #pragma push
 #pragma opt_reorder off
 
-void func_020a49a4(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s32 arg5, s32 arg6, s16 arg7, s16 arg8)
+void func_020a49a4(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, s16 arg7, s16 arg8)
 {
   S16x10_020a49a4 buf = *((const S16x10_020a49a4 *) (&data_02143360));
   s16 dx = arg3 / 3;
@@ -152,6 +152,7 @@ void func_020a49a4(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s32 arg5, s
   func_021098ac(&buf);
   buf.m[3] = dx;
   buf.m[1] = xv;
+  buf.m[2] = yv;
   buf.m[4] = dy;
   buf.m[5] = wv;
   buf.m[6] = hv;
