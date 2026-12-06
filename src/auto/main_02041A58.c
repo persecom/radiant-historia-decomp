@@ -63,7 +63,8 @@ extern void func_0207c328(void);
 extern void func_0207ace8(u8 *);
 extern s32 func_0207ab34(u8 *);
 
-#pragma optimization_level 3
+#pragma push
+#pragma optimization_level 4
 void func_02041a58(void) {
 u8 *screen;
 s32 one;
@@ -74,7 +75,7 @@ u16 kind;
 s32 zero=0;
 screen=data_021600a8[1];
 one=1;
-player=*(u8 **)(screen+0x68);
+player=*(u8 **)(data_021600a8[1]+0x68);
 done=zero;
 if(!func_02044dd0()) return;
 id=*(u16 *)(*(u8 **)(player+0xb0)+4);
@@ -137,7 +138,7 @@ func_020bdb30(*(u16 *)(*(u8 **)(target+0xb0)+0x22),done);
 func_02044428(id);
 event=func_020f57e8(data_021463b0);event[0x1c1]=2;func_021167f0(data_021600b8,event);
 }else if(kind==5301 || kind==5321) {
-u16 count;
+register u16 count;
 if(func_0207b32c()) goto end;
 if(!((data_021626a8&1)||func_02052350(id))) goto end;
 if(func_0210c2f4(obj,player)>=0x20000) goto end;
@@ -191,3 +192,4 @@ data_021600a8[1][0x879]=0;
 end:
 if(!done) func_020416d4(obj);
 }
+#pragma pop
