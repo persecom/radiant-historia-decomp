@@ -24,7 +24,7 @@ extern u32 data_02173180[5];
 typedef struct {
     u32 f0, f4, f8, fc, f10;
 } Header_02173180;
-extern void func_02125524(s32, s32, s32, s32, s32);
+
 extern void func_0212e610(void);
 extern s32 func_02125708(u32 *);
 extern s32 func_0212508c(u8 *);
@@ -145,19 +145,19 @@ void func_02125524(s32 arg0, s32 arg1, s32 arg2, s32 arg3, volatile s32 arg4) {
         *(u32 *)(data_02173198 + 0x1ac) = second;
     }
     if (arg4 == 0) {
-        s32 z = 0;
-        func_0212e7f0(1, z);
-        data_02173198[0] = z;
+        func_0212e7f0(1, 0);
+        data_02173198[0] = 0;
     } else {
         s32 blk[9];
         s32 (*allocate)(s32) = *(s32 (**)(s32))arg0;
+ const s32 size=0x1000;
         blk[0] = 0xc;
         blk[1] = 0xe;
         blk[2] = 0x18;
-        *(u32 *)((u8 *)data_02173198 + 0x1b0) = allocate(0x1000);
+        *(u32 *)((u8 *)data_02173198 + 0x1b0) = allocate(size);
         *(u32 *)((u8 *)data_02173198 + 0x1b4) = (*(s32 (**)(s32))arg0)(0x1000);
         *(u32 *)((u8 *)data_02173198 + 0x1b8) = (*(s32 (**)(s32))arg0)(0x1000);
-        blk[6] = 0x1000;
+        blk[6] = size;
         blk[7] = 0x1000;
         blk[8] = 0x1000;
         blk[3] = *(s32 *)((u8 *)data_02173198 + 0x1b0);
