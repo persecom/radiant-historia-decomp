@@ -14,7 +14,7 @@ static inline u16 random_0203e8c0(u16 limit) {
         seed = gLcgState[1] * gLcgState[0] + gLcgState[2];
         gLcgState[0] = seed;
         r = seed >> 16;
-        if (limit != 0) r = (limit * r) >> 16;
+        if (limit != 0) r = (r * limit) >> 16;
         return r;
     }
 static inline s32 rand_0203e8c0(s32 max) {
@@ -154,10 +154,10 @@ void func_0203e8c0(void)
     {
       u8 *cfg = ((u8 **) (&data_021600a0))[1];
       s32 value;
-      u16 r;
+      u8 r;
       if (cfg[0x42])
       {
-        r = (u16)(random_0203e8c0((u16) (cfg[0x42] * 2)) & 0xFFFFFFFFFFFFFFFFu);
+        r = (u16)(random_0203e8c0((u16) (cfg[0x42] * 2)) );
         value = r - cfg[0x42];
       }
       else
@@ -169,10 +169,10 @@ void func_0203e8c0(void)
     {
       u8 *cfg = ((u8 **) (&data_021600a0))[1];
       s32 value;
-      u16 r;
+      u8 r;
       if (cfg[0x42])
       {
-        r = (u16)(random_0203e8c0((u16) (cfg[0x42] * 2)) & 0xFFFFFFFFFFFFFFFFu);
+        r = (u16)(random_0203e8c0((u16) (cfg[0x42] * 2)) );
         value = r - cfg[0x42];
       }
       else
@@ -187,10 +187,10 @@ void func_0203e8c0(void)
     {
       u8 *cfg = ((u8 **) (&data_021600a0))[1];
       s32 value;
-      u16 r;
+      u8 r;
       if (cfg[0x48])
       {
-        r = (u16)(random_0203e8c0((u16) (cfg[0x48] * 2)) & 0xFFFFFFFFFFFFFFFFu);
+        r = (u16)(random_0203e8c0((u16) (cfg[0x48] * 2)) );
         value = r - cfg[0x48];
       }
       else
@@ -202,10 +202,10 @@ void func_0203e8c0(void)
     {
       u8 *cfg = ((u8 **) (&data_021600a0))[1];
       s32 value;
-      u16 r;
+      u8 r;
       if (cfg[0x48])
       {
-        r = (u16)(random_0203e8c0((u16) (cfg[0x48] * 2)) & 0xFFFFFFFFFFFFFFFFu);
+        r = (u16)(random_0203e8c0((u16) (cfg[0x48] * 2)) );
         value = r - cfg[0x48];
       }
       else
@@ -224,7 +224,7 @@ void func_0203e8c0(void)
     {
       *((u16 *) (((u8 **) (&data_021600a0))[1] + 0x38)) = zero;
       func_020ec8cc(obj, zero, one);
-      linked_list_remove(((u8 **) (&data_021600a0))[1] + 0x28, node);
+      func_021168f8(((u8 **) (&data_021600a0))[1] + 0x28, node);
       func_020ec548(obj);
       if (node != NULL)
       {
@@ -238,7 +238,7 @@ void func_0203e8c0(void)
     {
       *((u16 *) (((u8 **) (&data_021600a0))[1] + 0x3e)) = zero;
       func_020ec8cc(obj, zero, one);
-      linked_list_remove(((u8 **) (&data_021600a0))[1] + 0x28, node);
+      func_021168f8(((u8 **) (&data_021600a0))[1] + 0x28, node);
       func_020ec548(obj);
       if (node != NULL)
       {
