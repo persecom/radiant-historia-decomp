@@ -23,12 +23,20 @@ extern u8 *data_02160204;
 extern const char data_021489f8[28];
 extern const u8 data_02148a14[4];
 
+    extern void *func_020a0dac(void);
+    extern s32 func_020a0e5c(const char *);
+    extern u32 func_020a1734(u32);
+    extern s32 func_020123f0(const char *, const char *);
+    extern void func_021093b0(u32);
+    extern void func_02108ffc(void);
+    extern void func_021167f0(void *, void *);
 #pragma push
 #pragma optimization_level 4
 #pragma opt_common_subs off
 #pragma opt_lifetimes off
 #pragma opt_pointer_aliasing off
 #pragma opt_scheduling off
+#pragma opt_strength_reduction off
 void func_020a033c(s32 id)
 {
     extern void *func_020a0dac(void);
@@ -41,18 +49,19 @@ void func_020a033c(s32 id)
     s32 col = 0;
     register s32 matched;
     s32 slot;
-    s32 special_count;
+    s16 special_count;
     void *fp;
-    s32 row;
+    long row;
     register s8 *g;
-    const char *alt_kind;
+    register const char *alt_kind;
     const char *kind;
     register s32 requirement;
-    s16 entry_group;
-    s32 alt_requirement;
-    s16 entry_extra;
-    s16 item_base;
-    s16 special_slots[36];
+    register s16 entry_group;
+    s16 alt_requirement;
+    register long entry_extra;
+    register s16 item_base;
+    s32 volatile values[3];
+    s16 special_slots[32];
     s16 item_req[5];
     s16 item_args[5];
     s32 unlocked[10];
@@ -69,9 +78,8 @@ void func_020a033c(s32 id)
     register s32 i;
     s32 entry_col;
     s32 entry_row;
-    s32 entry_id;
-    s32 volatile entry_value_unsigned;
-    s32 volatile item_arg;
+    s16 entry_id;
+    
 
     matched = col;
     special_count = matched;
@@ -84,9 +92,7 @@ void func_020a033c(s32 id)
         return;
     }
     func_02109444(fp);
-    for (i = col; i < 10; ++i) {
-        unlocked[i] = 0;
-    }
+    { s32 j; for (j = col; j < 10; ++j) { unlocked[j] = 0; } }
     *(u16 *)(g + 0x1ec) = 1;
     *(u16 *)(g + 0x1ee) = 0;
     g[0x238] = 8;
@@ -105,12 +111,12 @@ next_record:
     links[2] = (s16)func_0210cdfc(fp, i);
     requirement = (s16)(u16)func_0210cdfc(fp, i);
     entry_group = (s16)(u16)func_0210cdfc(fp, i);
-    entry_value_unsigned = (s16)(u16)func_0210cdfc(fp, i);
+    values[0] = (s16)(u16)func_0210cdfc(fp, i);
     alt_requirement = (s16)func_0210cdfc(fp, i);
     alt_kind = (const char *)func_0210cd20(fp, i);
     entry_extra = (s16)(u16)func_0210cdfc(fp, i);
     item_base = (s16)(u16)func_0210cdfc(fp, i);
-    item_arg = (s16)(u16)func_0210cdfc(fp, i);
+    values[1] = (s16)(u16)func_0210cdfc(fp, i);
     {
         s32 zero = i;
         for (; i < 5; ++i) {
@@ -125,7 +131,7 @@ next_record:
     alt_word = alt_requirement / 32;
     alt_bit = alt_requirement % 32;
     group_byte = (u8)entry_group;
-    base_arg = (s8)item_arg;
+    base_arg = (s8)values[1];
     row_byte = (s8)entry_row;
 
 fill_slot:
@@ -144,7 +150,7 @@ fill_slot:
                 record[0x23e] = row_byte;
                 *(s16 *)(rf + 0x46) = (s16)entry_id;
                 record[0x248] = (s8)group_byte;
-                *(s16 *)(rf + 0x4a) = (s16)entry_value_unsigned;
+                *(s16 *)(rf + 0x4a) = (s16)values[0];
                 *(s16 *)(rf + 0x4c) = (s16)entry_extra;
                 if (*(u32 *)(data_02160200 + 0x160) & 0x40) {
                     s32 j;
