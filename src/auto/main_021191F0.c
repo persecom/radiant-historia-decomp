@@ -261,7 +261,8 @@ extern void func_0211c544(void *);
 extern void func_0211c5cc(void *,void *);
 extern void func_0211c538(void *,u32,u32);
 extern void func_0211c624(void *);
-#pragma opt_peephole off
+#pragma push
+#pragma opt_common_subs off
 void func_02119728(u32 arg) {
 u8 *root=(u8 *)data_0216f234.f8;
 u8 *node=*(u8 **)(root+0x70);
@@ -285,10 +286,10 @@ matrix=&data_0216f9c4[data_0216f2c4[(u16)data_0216f234.fc].f0];
 break;
 case 0: break;
 }
-if(data_0216f234.f4==0) material=data_0216f3c4+data_0216f234.fc*0x18;
+if(data_0216f234.f4==0) material=data_0216f3c4+data_0216f234.fc*24;
 else {
-*(volatile u32 *)(data_02155eb0+24)=*(volatile u32 *)(data_0216f3d4+data_0216f234.fc*0x18);
-*(volatile u32 *)(data_02155eb0+28)=*(volatile u32 *)(data_0216f3d8+data_0216f234.fc*0x18);
+*(volatile u32 *)(data_02155eb0+24)=*(volatile u32 *)(data_0216f3d4+data_0216f234.fc*24);
+*(volatile u32 *)(data_02155eb0+28)=*(volatile u32 *)(data_0216f3d8+data_0216f234.fc*24);
 material=data_02155eb8;
 }
 func_0211c5ac(material,matrix);
@@ -298,10 +299,10 @@ case 0: func_0211c79c(arg); break;
 }
 } else {
 func_0211c5c4(root,data_0216f244[data_0216f234.fc]);
-if(data_0216f234.f4==0) material=data_0216f3c4+data_0216f234.fc*0x18;
+if(data_0216f234.f4==0) material=data_0216f3c4+data_0216f234.fc*24;
 else {
-*(volatile u32 *)(data_02155eb0+24)=*(volatile u32 *)(data_0216f3d4+data_0216f234.fc*0x18);
-*(volatile u32 *)(data_02155eb0+28)=*(volatile u32 *)(data_0216f3d8+data_0216f234.fc*0x18);
+*(volatile u32 *)(data_02155eb0+24)=*(volatile u32 *)(data_0216f3d4+data_0216f234.fc*24);
+*(volatile u32 *)(data_02155eb0+28)=*(volatile u32 *)(data_0216f3d8+data_0216f234.fc*24);
 material=data_02155eb8;
 }
 func_0211c544(material);
@@ -339,9 +340,9 @@ matrix=&data_0216f9c4[data_0216f2c4[(u16)data_0216f234.fc].f0];
 break;
 case 0: break;
 }
-if(data_0216f234.f4==0) material=data_0216f3c4+data_0216f234.fc*0x18;
+if(data_0216f234.f4==0) material=data_0216f3c4+data_0216f234.fc*24;
 else {
-u8 *entry=data_0216f3c4+data_0216f234.fc*0x18;
+u8 *entry=data_0216f3c4+data_0216f234.fc*24;
 *(volatile u32 *)(data_02155eb0+24)=*(volatile u32 *)(entry+16);
 *(volatile u32 *)(data_02155eb0+28)=*(volatile u32 *)(entry+20);
 material=data_02155eb8;
@@ -360,9 +361,9 @@ func_0211c738();
 func_0211c5cc(current,node);
 func_0211c624(current);
 func_0211c5c4(root,data_0216f244[data_0216f234.fc]);
-if(data_0216f234.f4==0) material=data_0216f3c4+data_0216f234.fc*0x18;
+if(data_0216f234.f4==0) material=data_0216f3c4+data_0216f234.fc*24;
 else {
-u8 *entry=data_0216f3c4+data_0216f234.fc*0x18;
+u8 *entry=data_0216f3c4+data_0216f234.fc*24;
 *(volatile u32 *)(data_02155eb0+24)=*(volatile u32 *)(entry+16);
 *(volatile u32 *)(data_02155eb0+28)=*(volatile u32 *)(entry+20);
 material=data_02155eb8;
@@ -381,6 +382,7 @@ func_0211c738();
 node=*(u8 **)(node+48);
 }
 }
+#pragma pop
 extern s16 gSinCosTable[];
 extern void func_02119728(u32);
 extern void func_02119f1c(void);
@@ -452,7 +454,7 @@ void func_02119b34(u32 animationAddress) {
 }
 
 #pragma push
-#pragma opt_common_subs off
+#pragma opt_lifetimes on
 void func_02119c80(u8 *arg0) {
     s32 i;
     func_0211c4ec(arg0);
