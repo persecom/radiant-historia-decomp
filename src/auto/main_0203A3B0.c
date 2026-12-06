@@ -5,15 +5,14 @@ typedef struct {u16 state; s16 timer, counter_a, counter_b; u16 flags; u8 pad[14
 extern u8 *data_02160244,*data_02160204,*data_02160260;
 extern u8 *func_020f0a5c(u16),*func_020dda78(u16),*func_020dda2c(u16);
 extern void func_020c1370(s32,void *,s32,s32,s32);
-extern void func_020331d0(u8 *,u16,s32),func_020331b0(u8 *,s32);
+extern void func_020331d0(u8 *,u16,u8),func_020331b0(u8 *,s32);
 extern void actor_set_anim_state(u8 *,s32,s32),func_020d9ea8(s32,s32);
 extern void func_020d907c(u8 *),func_020df56c(s32,s32),func_020a2c38(u16,s32);
 extern s32 func_020d90bc(s32),func_0205bcb0(u8 *,s32),func_020ec950(s32);
 extern void func_020ec548(void),func_0210d27c(s32),func_020df3f4(u8 *,s32);
 extern void func_020daefc(u8 *,u8 *,s32,s32,s32,s32,s32),func_020d56d8(u8 *,u8 *,s32,s32);
 
-#pragma push
-#pragma optimization_level 3
+#pragma optimization_level 4
 void func_0203a3b0(u8 *actor) {
     u8 *ctx = *(u8 **)(actor + 0x128);
     u8 *state = *(u8 **)(ctx + 0x8c);
@@ -80,8 +79,8 @@ void func_0203a3b0(u8 *actor) {
             if (*(s16 *)(state + 2) > 30) {
                 func_020ec950(1);
                 func_020ec548();
-                actor_set_anim_state(actor, 17, 0);
-                func_020331d0(state, 2, !next);
+                actor_set_anim_state(actor, 17, next);
+                func_020331d0(state, 2, next + 1);
             }
         }
         if ((*(u16 *)(state + 8) & 2) && (func_0205bcb0(actor, 6) & 2)) {
@@ -180,4 +179,3 @@ void func_0203a3b0(u8 *actor) {
     }
     if (next) func_020331b0(state, next);
 }
-#pragma pop
