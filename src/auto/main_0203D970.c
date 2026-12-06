@@ -82,6 +82,8 @@ extern void func_0201ff80(void);
 #pragma push
 #pragma scheduling off
 #pragma opt_strength_reduction off
+#pragma opt_propagation off
+#pragma opt_common_subs off
 void func_0203d970(Vec_0203d970 *pos, s32 unused, s32 index)
 {
   s32 x = pos->x / 65536;
@@ -109,11 +111,10 @@ void func_0203d970(Vec_0203d970 *pos, s32 unused, s32 index)
     if (distance > 0xa000)
     {
       s32 a = (angle % 65536) >> 4;
-      const long cosine0 = gSinCosTable[(a * 2) + 1];
- s32 cosine = cosine0;
+      s32 cosine = gSinCosTable[(a * 2) + 1];
  s32 sine = gSinCosTable[a * 2];
-      s32 dx = v.x - pos->x;
       s32 dz = v.z - pos->z;
+      s32 dx = v.x - pos->x;
       sine *= 10;
       cosine *= 10;
       sine = dx - sine;
@@ -165,7 +166,7 @@ void func_0203d970(Vec_0203d970 *pos, s32 unused, s32 index)
     }
     {
       long minx = table.v[index + 2];
-      s32 minz = table.v[index + 3];
+      long minz = table.v[index + 3];
       long delta = (minx << 12) - pos->x;
  s32 vx = (minx << 12) - delta;
       gCameraYaw = *((s32 *) (state + 0x24));
@@ -247,11 +248,11 @@ void func_0203df40(Vec_0203d970 *arg) {
     u8 *map;
     s32 flags;
     State_0203df40 *state;
-    s16 h, w;
+    s16 w, h;
     u16 n;
     register u16 i;
-    register unsigned short j;
-    u16 marker;
+    unsigned short j;
+    register unsigned long marker;
     s32 f0, f1, f2, f3;
     s32 d, tmp, delta;
     u16 v, tileId;
@@ -276,10 +277,10 @@ void func_0203df40(Vec_0203d970 *arg) {
     if (h > 0) {
         w = *(s16 *)(map + 0x58d36);
         do {
-            j = n & 0;
+            j = 0;
             if (w > 0) {
                 marker = prev[1];
-                u8 *row = map + 10 * (i * w);
+                const u8 *row = map + 10 * (i * w);
 
                 do {
                     if (*(u16 *)(row + 10 * j + 0x30bc8) == marker) {
