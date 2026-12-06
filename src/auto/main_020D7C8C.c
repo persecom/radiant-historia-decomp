@@ -51,8 +51,8 @@ extern void func_0202fad8(void *);
 #pragma optimization_level 3
 
 #pragma push
-#pragma optimization_level 3
-s32 func_020d7c8c(s32 a,s32 b,s32 c,u32 match,u16 index,s16 *out,s32 *text) {
+#pragma opt_deadcode off
+s32 func_020d7c8c(u16 a,s32 b,s8 c,s16 match,u16 index,s16 *out,s32 *text) {
  char name[64];
  s32 zero;
  u8 *fp;
