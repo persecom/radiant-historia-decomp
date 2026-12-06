@@ -64,9 +64,9 @@ else if(value<=12){func_020a3bbc(0x6c);w=0x37;height16: kind=0x10;}
 else if(value<=18){func_020a3bbc(0x6d);w=0x67;goto height19;}
 else if(value<=24){func_020a3bbc(0x6e);w=0x7a;height19: kind=0x13;}
 else {func_020a3bbc(0x6f);w=0x79;kind=0x17;}
-buf.unk[1]=zero;buf.unk[2]=zero;
-buf.unk[3]=w;buf.unk[4]=kind;buf.unk[8]=w;buf.unk[9]=kind;
-if(w){
+((volatile Unk20 *)&buf)->unk[1]=zero;((volatile Unk20 *)&buf)->unk[2]=zero;
+((volatile Unk20 *)&buf)->unk[3]=w;((volatile Unk20 *)&buf)->unk[4]=kind;((volatile Unk20 *)&buf)->unk[8]=w;((volatile Unk20 *)&buf)->unk[9]=kind;
+{
 Unk20 *p=&buf;
 buf.unk[5]=x;buf.unk[6]=y;buf.unk[7]=depth+0x2bf;
 func_021098ac(p);
