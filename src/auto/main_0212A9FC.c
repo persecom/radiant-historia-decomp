@@ -16,10 +16,11 @@ extern const s32 data_02145888[];
 
 s32 func_0212abac(s8 *, s32, s16 *, s16 *, s16 *, s16 *, s16, s16, s16 *, s16, s16);
 #pragma push
-#pragma optimization_level 4
+#pragma opt_cse off
 s32 func_0212a9fc(s8 *src, s32 nblk, s16 *dst, s16 *dly, s16 coef1, s16 coef2, s16 *xor_key, s16 mult, s16 inc)
 {
-  register s32 s0;
+  s32 s0;
+  s32 high;
   s32 predictor;
   s32 s1;
   s32 d;
@@ -45,7 +46,8 @@ s32 func_0212a9fc(s8 *src, s32 nblk, s16 *dst, s16 *dly, s16 coef1, s16 coef2, s
     {
       s0 = (coef1 * s1) + (coef2 * s2);
       d = *(src++);
-      s2 = ((d >> 4) * scale) + (s0 >> 12);
+      high = d >> 4;
+      s2 = (high * scale) + (s0 >> 12);
       s2 += data_02173980;
       if ((s2 > 0x7fff) || (s2 < (-0x8000)))
       {
@@ -53,7 +55,8 @@ s32 func_0212a9fc(s8 *src, s32 nblk, s16 *dst, s16 *dly, s16 coef1, s16 coef2, s
         {
           s2 = -0x8000;
         }
-        else if (s2 > 0x7fff)
+        else
+          if (s2 > 0x7fff)
         {
           s2 = 0x7fff;
         }
@@ -68,14 +71,17 @@ s32 func_0212a9fc(s8 *src, s32 nblk, s16 *dst, s16 *dly, s16 coef1, s16 coef2, s
         {
           s1 = -0x8000;
         }
-        else if (s1 > 0x7fff)
+        else
+          if (s1 > 0x7fff)
         {
           s1 = 0x7fff;
         }
       }
       *(dst++) = s1;
     }
+
   }
+
   dly[0] = s1;
   dly[1] = s2;
   return nblk;
