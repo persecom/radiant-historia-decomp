@@ -13,7 +13,7 @@ extern u32 gLcgState[3];
   extern void func_0207c124(void);
   extern void func_0203d970(void *);
   extern void func_0203df40(void *);
-      static inline u32 random_4487c(u16 max) {
+      static inline u16 random_4487c(u16 max) {
        u32 seed=gLcgState[1]*gLcgState[0]+gLcgState[2];
        u32 value;
        gLcgState[0]=seed;
