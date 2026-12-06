@@ -64,7 +64,7 @@ extern void func_020ecd10(void *, u32, u32);
 extern s16 data_02162908[2];
 extern u8 *data_021600f0;
 extern u32 data_0216bf84;
-extern u8 *data_02160204;
+extern u8 * volatile data_02160204;
 extern u8 *gFieldMgr;
 extern u32 func_02109754(u32);
 extern void func_02059888(void);
@@ -83,38 +83,27 @@ extern void func_020a4c98(s32);
 
 #pragma push
 #pragma optimization_level 3
-void func_02044cfc(void)
-{
-    s32 one = 1;
-    s32 one2 = 1;
-    s32 zero = 0;
-    u8 *r6 = *(u8 **)(gFieldMgr + 0x40);
-    u8 *node;
-    s32 flag;
-
-    if (r6 != NULL) {
-        do {
-            u8 * volatile base = data_02160204;
-            flag = zero;
-            for (node = **(u8 ***)(base + 0x6c); node != NULL; node = *(u8 **)(node + 0xc)) {
-                if (*(u16 *)(r6 + 0x90) == *(u16 *)(node + 4)) {
-                    flag = one;
-                    break;
-                }
-            }
-            if (flag == 0) {
-                u16 v = *(u16 *)(r6 + 0x8e);
-                if (v > 100 && v < 700) {
-                    *(u32 *)(r6 + 0x84) = *(u32 *)(r6 + 0x80);
-                    *(u32 *)(r6 + 0x80) = (*(u32 *)(r6 + 0x80) & ~2) | 0x400;
-                    func_020544d8(r6, one2);
-                }
-            }
-            r6 = *(u8 **)(r6 + 0x13c);
-        } while (r6 != NULL);
-    }
-    func_020a4c98(0);
-    *(u32 *)(data_021600a8[1] + 0x10) = 10;
+void func_02044cfc(void) {
+ s32 one=1, one2=1, zero=0;
+ u8 *r6=*(u8 **)(gFieldMgr+0x40);
+ u8 *node; s32 flag;
+ if(r6) do {
+ register u8 * volatile base=data_02160204;
+ flag=zero;
+ for(node=**(u8 ***)(base+0x6c);node;node=*(u8 **)(node+0xc)) {
+ if(*(u16 *)(r6+0x90)==*(u16 *)(node+4)) {flag=one;break;}
+ }
+ if(flag==0) {
+ u16 v=*(u16 *)(r6+0x8e);
+ if(v>100 && v<700) {
+ *(u32 *)(r6+0x84)=*(u32 *)(r6+0x80);
+ *(u32 *)(r6+0x80)=(*(u32 *)(r6+0x80)&~2)|0x400;
+ func_020544d8(r6,one2);
+ }}
+ r6=*(u8 **)(r6+0x13c);
+ } while(r6);
+ func_020a4c98(0);
+ *(u32 *)(data_021600a8[1]+0x10)=10;
 }
 #pragma pop
 /* Check whether player state and field blockers permit a field action. */
