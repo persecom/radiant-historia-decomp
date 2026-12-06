@@ -56,15 +56,13 @@ void func_020a033c(s32 id)
     register s32 requirement;
     s16 entry_group;
     s16 alt_requirement;
-    s16 special_count;
     s32 entry_extra;
     s16 item_base;
-    s32 volatile values[4];
-    s16 special_slots[32];
-    s16 item_req[5];
-    s16 item_args[5];
-    s32 unlocked[10];
-    s16 links[4];
+    s32 slot;
+    s16 special_count;
+    s32 entry_col;
+    s32 entry_row;
+    s16 entry_id;
     s32 id_word;
     s32 id_bit;
     unsigned req_word;
@@ -75,10 +73,12 @@ void func_020a033c(s32 id)
     volatile u8 group_byte;
     s8 base_arg;
     register s32 i;
-    s32 entry_col;
-    s32 entry_row;
-    s16 entry_id;
-    s32 slot;
+    s32 volatile values[4];
+    s16 special_slots[32];
+    s16 item_req[5];
+    s16 item_args[5];
+    s32 unlocked[10];
+    s16 links[4];
     
 
     matched = col;
@@ -273,7 +273,7 @@ finish_file:
     {
         register s32 j;
         for (j = special_count - 1; j > -1; --j) {
-            s8 *fields = g + special_slots[j] * 40 + 0x200;
+            s8 *fields = g + (unsigned long)(s32)special_slots[j] * 40 + 0x200;
             s32 link;
             switch (fields[0x3a]) {
             case 10:
