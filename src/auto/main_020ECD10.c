@@ -95,7 +95,7 @@ s32 func_021086d4(void *, u16);
 #pragma opt_dead_assignments off
 s32 func_020ecd10(void **arg0, u32 arg1, void **arg2)
 {
-  signed char buf1[50];
+  char buf1[50];
   char buf2[50];
   char buf3[50];
   u8 *res;
@@ -152,7 +152,7 @@ s32 func_020ecd10(void **arg0, u32 arg1, void **arg2)
               break;
             if (arg1 == (*((u16 *) (r6 + 0x10e))))
             {
-              func_02005e80(buf2, data_02151c84);
+              func_02005e80(buf2, data_02151c84, end);
               break;
             }
             r6 = *((u8 **) (r6 + 0x118));
