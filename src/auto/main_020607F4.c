@@ -290,7 +290,7 @@ void func_02060f0c(u8 *actor) {
     }
 }
 
-void func_0202f41c(u8 *,u8 *,s32,u8 *,u8 *,s32,s32);
+void func_0202f41c(u8 *,u8 *,s32,u8 *,u8 *,u8,u8);
 #pragma push
 #pragma optimization_level 3
 void func_02060ff8(u8 *p)
