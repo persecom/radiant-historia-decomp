@@ -250,9 +250,10 @@ s32 func_0212afc0(s8 *src, s32 nblk, s16 *dst, s16 *dly, s16 *dstR, s16 *dlyR, s
     s2 = dly[1];
     t1 = dlyRp[0];
     t2 = dlyRp[1];
+    i = 0;
     if (blocks > 0) {
     c1 = coef1; c2 = coef2;
-    for (i = 0; i < blocks; i++) {
+    do {
         register s16 scale = *(s16 *)src, scaleR;
         s32 min = -0x8000;
         scale = (s16)(((scale >> 8) & 255) | ((scale << 8) & 0xff00));
@@ -263,11 +264,12 @@ s32 func_0212afc0(s8 *src, s32 nblk, s16 *dst, s16 *dly, s16 *dstR, s16 *dlyR, s
         scaleR = *(s16 *)(src + 18);
         scaleR = (s16)(((scaleR >> 8) & 255) | ((scaleR << 8) & 0xff00));
         if (scaleR & 0x8000) return i * 2;
+        s32 bits = scaleR ^ *xor_key;
         e = *xor_key * mult + inc;
-        src += 2;
-        scaleR = (s16)(((scaleR ^ *xor_key) & 0x1fff) + 1);
         *xor_key = e;
         *(volatile s16 *)xor_key &= 0x7fff;
+        src += 2;
+        scaleR = (s16)((bits & 0x1fff) + 1);
         for (j = 0; j < 32; j += 2) {
             d = *src; e = src[18]; src++;
             s2 = ((d >> 4) * scale) + ((c1 * s1 + c2 * s2) >> 12);
@@ -287,7 +289,7 @@ s32 func_0212afc0(s8 *src, s32 nblk, s16 *dst, s16 *dly, s16 *dstR, s16 *dlyR, s
             *dst++ = s1; *dstRp++ = t1;
         }
         src += 18;
-    }
+    } while (++i < blocks);
     }
     dly[0] = s1; dly[1] = s2; dlyRp[0] = t1; dlyRp[1] = t2;
     return nblk;
