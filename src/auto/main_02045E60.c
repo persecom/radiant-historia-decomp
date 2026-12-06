@@ -59,7 +59,6 @@ void func_02045e60(void) {
   s32 zero;
   s32 *pos;
   u8 *system;
-  s32 *new_var;
   u8 *state = data_021600ac;
   u8 *obj;
   pos = *((s32 **) (state + 0x68));
@@ -101,7 +100,7 @@ void func_02045e60(void) {
     }
   } else if ((*((s32 *) (mode + 4))) == 2001) {
     u8 *entry;
-    s32 *anim;
+    volatile s32 *anim;
     *((s32 *) (data_0216020c + 0xd4)) = 0x8000;
     entry = func_020f0aa4(501);
     if (entry) {
@@ -143,12 +142,11 @@ void func_02045e60(void) {
     s32 z = *((s32 *) (obj + 0xb4));
     if ((*((s32 *) (mode + 4))) != 2001) {
       *((s32 *) (obj + 0xa0)) = x - 0x8000;
-      new_var = (s32 *) (obj + 0xa4);
-      *new_var = z - 0xa000;
+      *((s32 *) (obj + 0xa4)) = z - 0xa000;
       *((s32 *) (obj + 0xa8)) = y + 0x80000;
     } else {
       *((s32 *) (obj + 0xa0)) = x << 12;
-      *((s32 *)(obj + 0xa4)) = z << 12;
+      *((s32 *) (obj + 0xa4)) = z << 12;
       *((s32 *) (obj + 0xa8)) = y << 12;
     }
   }
