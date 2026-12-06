@@ -9,7 +9,7 @@ extern u16 func_02043964(u16);
 extern u8 *func_02047820(u16);
 extern s32 func_020ddc8c(void*,void*),func_0210c2f4(void*,void*);
 extern u16 func_020d7ab8(s32,s32,s32);
-extern s32 func_020d7c8c(s32,s32,s32,u32,u16,s16*,s32*);
+extern s32 func_020d7c8c(u16,s32,s8,s16,u16,s16*,s32*);
 
 extern u8 *data_02160204;
 extern u16 data_021626aa;
@@ -17,18 +17,18 @@ extern s16 gSinCosTable[];
 extern u16 gCameraYaw;
 extern u16 data_02151fca;
 #pragma push
-#pragma optimization_level 4
-#pragma opt_ldm_stm off
+#pragma opt_dead_assignments off
+#pragma opt_lifetimes on
 void func_02077688(void) {
 List_02077688 a,b,c;
 Vec_02077688 pos,other;
 u16 ids[3]={0,0,0};
 s16 cell;
 s32 value;
-u8 order=0,count=0,groups=0;
-u8 *player=*(u8**)(data_021600ac+0x68),*actor,*node,*next,*scan;
+u8 order=0,count=order,groups=count;
+u8 *scan,*next,*node; u8 *player=*(u8**)(data_021600ac+0x68);
 List_02077688 *result=func_0210c594(12,data_02155c3c);
-s32 angle;
+s32 angle; u8 *actor;
 func_021167ac(&a,20);func_021167ac(&b,20);func_021167ac(&c,20);func_021167ac(result,8);
 for(actor=*(u8**)(data_02160204+0xe8);actor;actor=*(u8**)(actor+0x134)){
 if(*(u16*)(actor+0x90) && *(u8**)(actor+0xd0) && func_02043964(*(u16*)(actor+0x90))){
@@ -46,13 +46,13 @@ node=func_0210c594(28,data_02155c3c);
 func_021167f0(&a,node);count++;
 }}}
 while(count){
-s32 nearest=0;u32 id=0;
-for(scan=a.head;scan;scan=*(u8**)(scan+24)){
-if(nearest){if(*(s32*)(scan+12)<nearest){nearest=*(s32*)(scan+12);id=*(u16*)(scan+2);}}
-else {id=*(u16*)(scan+2);nearest=*(s32*)(scan+12);}
+u32 id=0;s32 nearest=0;
+u8 *s;for(s=a.head;s;s=*(u8**)(s+24)){
+if(nearest){if(*(s32*)(s+12)<nearest){nearest=*(s32*)(s+12);id=*(u16*)(s+2);}}
+else {id=*(u16*)(s+2);nearest=*(s32*)(s+12);}
 }
-for(node=a.head;node;node=next){
-next=*(u8**)(node+24);
+u8 *nxt;for(node=a.head;node;node=nxt){
+nxt=*(u8**)(node+24);
 if(*(u16*)(node+2)==id){node[16]=order;linked_list_remove(&a,node);func_021167f0(&b,node);break;}
 }
 order++;count--;
@@ -71,11 +71,11 @@ if(angle>((*(u16*)(player+0x92)+0x5550)%65536) || angle<((*(u16*)(player+0x92)+0
 }else if(angle>((*(u16*)(player+0x92)+0x5550)%65536) && angle<((*(u16*)(player+0x92)+0xaaa0)%65536))data_02160204[0x8d]=2;
 }}}
 for(node=b.head;node;node=*(u8**)(node+24)){
-if(groups==0)ids[groups++]=*(u16*)node;
+if(groups==0){ids[groups]=*(u16*)node;groups++;}
 else {
-u8 matches=0,i;
+u8 i,matches=0;
 for(i=0;i<groups;i++)if(ids[i]==*(u16*)node)matches++;
-if(!matches)ids[groups++]=*(u16*)node;
+if(!matches){ids[groups]=*(u16*)node;groups++;}
 }
 if(groups>=3)break;
 }
@@ -83,9 +83,9 @@ for(node=b.head;node;node=next){next=*(u8**)(node+24);
 if(ids[0]!=*(u16*)node && ids[1]!=*(u16*)node && ids[2]!=*(u16*)node){
 linked_list_remove(&b,node);if(node)func_0210c5dc(node);
 }}
-for(node=b.head;node;node=next){next=*(u8**)(node+24);linked_list_remove(&b,node);func_021167f0(&c,node);}
+{u8 *nxt;for(node=b.head;node;node=nxt){nxt=*(u8**)(node+24);linked_list_remove(&b,node);func_021167f0(&c,node);}}
 {
-u32 choice;u16 total=0,entry;u8 i;
+u16 total=order;u32 choice;u16 entry;u8 i;
 u8 occupied[9]={0,0,0,0,0,0,0,0,0};
 for(node=c.head;node;node=next){
 next=*(u8**)(node+24);*(u16*)(node+6)=0;
