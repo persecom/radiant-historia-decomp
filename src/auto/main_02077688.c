@@ -9,7 +9,7 @@ extern u16 func_02043964(u16);
 extern u8 *func_02047820(u16);
 extern s32 func_020ddc8c(void*,void*),func_0210c2f4(void*,void*);
 extern u16 func_020d7ab8(s32,s32,s32);
-extern s32 func_020d7c8c(s32,s32,s32,u32,u16,s16*,s32*);
+extern s32 func_020d7c8c(s32,s32,s8,s16,u16,s16*,s32*);
 
 extern u8 *data_02160204;
 extern u16 data_021626aa;
@@ -17,7 +17,7 @@ extern s16 gSinCosTable[];
 extern u16 gCameraYaw;
 extern u16 data_02151fca;
 #pragma push
-#pragma optimization_level 4
+#pragma opt_peephole off
 void func_02077688(void) {
 List_02077688 a,b,c;
 Vec_02077688 pos,other;
@@ -85,7 +85,7 @@ linked_list_remove(&b,node);if(node)func_0210c5dc(node);
 {u8 *nxt;for(node=b.head;node;node=nxt){nxt=*(u8**)(node+24);linked_list_remove(&b,node);func_021167f0(&c,node);}}
 {
 u16 total=order;u32 choice;u16 entry;u8 i;
-u8 occupied[9]={0};
+u8 occupied[9]={0,0,0,0,0,0,0,0,0};
 for(node=c.head;node;node=next){
 next=*(u8**)(node+24);*(u16*)(node+6)=0;
 if(total==0){
