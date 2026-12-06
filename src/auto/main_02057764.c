@@ -45,7 +45,7 @@ extern void func_021167f0(void *, void *);
 
 #pragma push
 #pragma opt_stores off
-u8 *func_02057764(u16 a0, s32 a1, s16 a2, s16 a3, s16 a4, s8 a5, u16 a6, u8 a7, s32 a8) {
+u8 *func_02057764(u16 a0, s32 a1, s16 a2, s16 a3, s16 a4, s8 a5, u16 a6, u8 a7, s16 a8) {
     u32 local[5] = {0};
     u8 *p;
     u8 *buf;
