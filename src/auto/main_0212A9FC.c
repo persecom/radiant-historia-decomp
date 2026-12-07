@@ -16,73 +16,39 @@ extern const s32 data_02145888[];
 
 s32 func_0212abac(s8 *, s32, s16 *, s16 *, s16 *, s16 *, s16, s16, s16 *, s16, s16);
 #pragma push
-#pragma optimization_level 4
-s32 func_0212a9fc(s8 *src, s32 nblk, s16 *dst, s16 *dly, s16 coef1, s16 coef2, s16 *xor_key, s16 mult, s16 inc)
-{
-  long s0;
-  long predictor;
-  s32 s1;
-  s32 d;
-  s32 s2;
-  s32 i;
-  s32 j;
-  s16 scale;
-  s1 = dly[0];
-  s2 = dly[1];
-  for (i = 0; i < nblk; i++)
-  {
-    scale = *((s16 *) src);
-    scale = (s16) (((scale >> 8) & 0xff) | ((scale << 8) & 0xff00));
-    if (scale & 0x8000)
-    {
-      return i;
-    }
-    src += 2;
-    scale = (s16) (((scale ^ (*xor_key)) & 0x1fff) + 1);
-    *xor_key = ((*xor_key) * mult) + inc;
-    *xor_key &= 0x7fff;
-    for (j = 0; j < 32; j += 2)
-    {
-      s0 = (coef1 * s1) + (coef2 * s2);
-      d = *(src++);
-      s2 = ((d >> 4) * scale) + (s0 >> 12);
-      s2 += data_02173980;
-      if ((s2 > 0x7fff) || (s2 < (-0x8000)))
-      {
-        if (s2 < (-0x8000))
-        {
-          s2 = -0x8000;
-        }
-        else
-          if (s2 > 0x7fff)
-        {
-          s2 = 0x7fff;
-        }
-      }
-      *(dst++) = s2;
-      predictor = (s1 * coef2) + (coef1 * s2);
-      s1 = (data_02145888[d & 0xf] * scale) + (predictor >> 12);
-      s1 += data_02173980;
-      if ((s1 > 0x7fff) || (s1 < (-0x8000)))
-      {
-        if (s1 < (-0x8000))
-        {
-          s1 = -0x8000;
-        }
-        else
-          if (s1 > 0x7fff)
-        {
-          s1 = 0x7fff;
-        }
-      }
-      *(dst++) = s1;
-    }
-
-  }
-
-  dly[0] = s1;
-  dly[1] = s2;
-  return nblk;
+#pragma opt_lifetimes on
+s32 func_0212a9fc(s8 *src,s32 nblk,s16 *dst,s16 *dly,s16 coef1,s16 coef2,s16 *xor_key,s16 mult,s16 inc) {
+s32 i,j;
+s32 d0=dly[0],d1=dly[1];
+s32 dt,qsig;
+s16 code,scale;
+for(i=0;i<nblk;i++){
+code=*(s16 *)src;
+code=(s16)(((code>>8)&255)|((code<<8)&0xff00));
+if(code&0x8000) return i;
+src+=2;
+scale=((code^*xor_key)&0x1fff)+1;
+*xor_key=*xor_key*mult+inc;
+*xor_key&=0x7fff;
+for(j=0;j<32;j+=2){
+qsig=*src++;
+dt=(qsig>>4)*scale+((coef1*d0+coef2*d1)>>12);
+dt+=data_02173980;
+if ((dt>0x7fff)||(dt<-0x8000)) {if (dt<-0x8000) dt=-0x8000; else if (dt>0x7fff) dt=0x7fff;}
+d1=d0;
+d0=dt;
+*dst++=dt;
+qsig=data_02145888[qsig&15];
+dt=qsig*scale+((coef1*d0+coef2*d1)>>12);
+dt+=data_02173980;
+if ((dt>0x7fff)||(dt<-0x8000)) {if (dt<-0x8000) dt=-0x8000; else if (dt>0x7fff) dt=0x7fff;}
+d1=d0;
+d0=dt;
+*dst++=dt;
+}
+}
+dly[0]=d0;dly[1]=d1;
+return nblk;
 }
 #pragma pop
 /* Decode encrypted stereo ADX block pairs and write their saturated mono mix to both outputs. */
@@ -273,7 +239,7 @@ s32 func_0212afc0(s8 *src, s32 nblk, s16 *dst, s16 *dly, s16 *dstR, s16 *dlyR, s
         *xor_key = e;
         *(volatile s16 *)xor_key &= 0x7fff;
         src += 2;
-        scaleR = (s16)((bits & 0x1fff) + 1);
+        scaleR = (s16)(((scaleR ^ *xor_key) & 0x1fff) + 1);
         for (j = 0; j < 32; j += 2) {
             d = *src; e = src[18]; src++;
             s2 = ((d >> 4) * scale) + ((c1 * s1 + c2 * s2) >> 12);
