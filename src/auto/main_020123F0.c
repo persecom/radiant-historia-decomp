@@ -9,16 +9,16 @@ int func_02012348(const char *);
 
 #pragma optimization_level 3
 
-#pragma optimization_level 4
-#pragma opt_schedule off
-#pragma opt_peephole off
+#pragma push
+#pragma optimization_level 3
 int func_020123f0(const u8 *a, const u8 *b)
 {
-  register u32 aa = ((u32) a) & 3;
-  u32 ba = ((u32) b) & 3;
-  u32 i = 0;
+  u32 aa = ((u32) a) & 3;
+  u32 i = ((u32) b) & 3;
   u32 mask = 0x7f7f7f7f;
-  if ((aa ^ ba) != 0)
+  u32 diff = aa ^ i;
+  i = 0;
+  if (diff != 0)
   {
     goto bytes;
   }
@@ -41,33 +41,27 @@ int func_020123f0(const u8 *a, const u8 *b)
     i++;
   }
   while ((i + aa) < 4);
-  words:
+words:
   for (;;)
   {
     u32 x = *((const u32 *) (a + i));
     u32 y = *((const u32 *) (b + i));
     u32 t;
-    u32 z;
     if (x != y)
     {
       break;
     }
-    t = ((((((((x & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & mask) + mask;
+    t = (x & mask) + mask;
     t |= x;
     t |= mask;
-    z = ~t;
-    if (z == 0)
-    {
-      i += 4;
-    }
-    else
+    t = ~t;
+    if (t != 0)
     {
       break;
     }
+    i += 4;
   }
-
-
-  bytes:
+bytes:
   for (;;)
   {
     u8 x = a[i];
@@ -78,6 +72,5 @@ int func_020123f0(const u8 *a, const u8 *b)
     }
     i++;
   }
-
-
 }
+#pragma pop
