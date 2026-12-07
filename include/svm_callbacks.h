@@ -20,6 +20,11 @@ enum SvmLockWord {
     SVM_LOCK_CALLBACK = 12, SVM_LOCK_ARGUMENT = 13
 };
 /* Nested hardware interrupt masking saves IME on the outermost entry. */
+/* Optional callback invoked when the SVM server worker first runs. */
+enum SvmStartupCallbackWord {
+    SVM_STARTUP_CALLBACK = 7,
+    SVM_STARTUP_ARGUMENT = 8
+};
 enum SvmInterruptLockLayout {
     SVM_INTERRUPT_LOCK_DEPTH_WORD = 1,
     SVM_INTERRUPT_SAVED_IME_WORD = 2,
