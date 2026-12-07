@@ -183,10 +183,11 @@ s32 func_02111674(u8 *list) {
     return 0;
 }
 
-void func_02111708(void *arg0) {
-    func_02111728(arg0);
-    if (arg0 != NULL) {
-        func_0210c5dc(arg0);
+void func_02111708(void *list) {
+    /* Destroy the list and release its allocation. */
+    func_02111728(list);
+    if (list != NULL) {
+        func_0210c5dc(list);
     }
 }
 
