@@ -283,22 +283,22 @@ s32 func_02018844(u8 *decimal, s32 discardedIndex)
 }
 
 #pragma push
-#pragma opt_dead_assignments off
-void func_020188b0(UnkNum_02018844 *arg0, s32 arg1) {
+#pragma optimization_level 4
+#pragma opt_dead_code on
+#pragma opt_branch_folding on
+#pragma opt_instruction_scheduling off
+static void func_020188b0(UnkNum_02018844 *arg0, s32 arg1);
+#pragma push
+#pragma opt_propagation on
+#pragma opt_lifetimes on
+static void func_020188b0(UnkNum_02018844 *arg0, s32 arg1) {
     u8 *data = arg0->digits;
     u8 *p = data + arg1 - 1;
-    do {
-        if (*p < 9) {
-            (*p)++;
-            return;
-        }
-        if (p == data) {
-            *p = 1;
-            arg0->unk02++;
-            return;
-        }
+    for (;;) {
+        if (*p < 9) { (*p)++; return; }
+        if (p == data) { *p = 1; arg0->unk02++; return; }
         *p-- = 0;
-    } while (1);
+    }
 }
 #pragma pop
 void func_020188fc(void) {
@@ -345,57 +345,74 @@ void func_02018940(DecimalDigits *decimal, unsigned long long value)
 }
 
 #pragma push
-#pragma optimization_level 4
-void func_02018a04(UnkNum_02018844 *out, const UnkNum_02018844 *a, const UnkNum_02018844 *b) {
-    u8 buf[64];
-    u32 carry = 0;
-    s32 k = a->unk04 + b->unk04 - 1;
-    s32 n, i, j;
-    const u8 *y, *x;
-    u8 *p = buf + k + 1;
-    const u8 *end = p;
-    out->unk00[0] = 0;
-    while (k > 0) {
-        j = b->unk04 - 1;
-        i = k - j - 1;
-        if (i < 0) {
-            i = 0;
-            j = k - 1;
+#pragma opt_scheduling off
+void func_02018a04(UnkNum_02018844 *result, const UnkNum_02018844 *x, const UnkNum_02018844 *y) {
+    unsigned int accumulator = 0;
+    unsigned char mantissa[64];
+    int i = x->unk04 + y->unk04 - 1;
+    unsigned char *pDigit;
+    unsigned char *ip = mantissa + i + 1;
+    unsigned char *ep = ip;
+
+    result->unk00[0] = 0;
+
+    for (; i > 0; i--) {
+        int k = y->unk04 - 1;
+        int j = i - k - 1;
+        int l;
+        int t;
+        const unsigned char *jp;
+        const unsigned char *kp;
+
+        if (j < 0) {
+            j = 0;
+            k = i - 1;
         }
-        x = a->digits + i;
-        y = b->digits + j;
-        n = j + 1;
-        if (n > a->unk04 - i) n = a->unk04 - i;
-        while (n > 0) {
-            carry += (u32)*x++ * *y--;
-            n--;
+
+        jp = x->digits + j;
+        kp = y->digits + k;
+        l = k + 1;
+        t = x->unk04 - j;
+
+        if (l > t) {
+            l = t;
         }
-        *--p = carry % 10;
-        carry /= 10;
-        k--;
-    }
-    out->unk02 = a->unk02 + b->unk02;
-    if (carry) {
-        *--p = carry;
-        out->unk02++;
-    }
-    i = 0;
-    while (i < 32 && p < end) {
-        out->digits[i++] = *p++;
-    }
-    out->unk04 = i;
-    if (p >= end) return;
-    if (*p < 5) return;
-    if (*p == 5) {
-        u8 *q = p + 1;
-        while (q < end) {
-            if (*q) goto round_up;
-            q++;
+
+        for (; l > 0; l--, jp++, kp--) {
+            accumulator += *jp * *kp;
         }
-        if (!(p[-1] & 1)) return;
+
+        *--ip = (unsigned char)(accumulator % 10);
+        accumulator /= 10;
     }
-round_up:
-    func_020188b0(out, out->unk04);
+
+    result->unk02 = (short)(x->unk02 + y->unk02);
+
+    if (accumulator) {
+        *--ip = (unsigned char)(accumulator);
+        result->unk02++;
+    }
+
+    for (i = 0; i < 32 && ip < ep; i++, ip++) {
+        result->digits[i] = *ip;
+    }
+    result->unk04 = (unsigned char)(i);
+
+    if (ip < ep && *ip >= 5) {
+        if (*ip == 5) {
+            unsigned char *jp = ip + 1;
+            for (; jp < ep; jp++) {
+                if (*jp != 0) {
+                    goto round;
+                }
+            }
+            if ((ip[-1] & 1) == 0) {
+                return;
+            }
+        }
+    round:
+        func_020188b0(result, result->unk04);
+    }
 }
 #pragma pop
 /* Copy up to 32 ASCII digits into an unpacked decimal and round using the remaining input. */
