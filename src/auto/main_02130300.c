@@ -32,12 +32,19 @@ void func_02130300(void *bs, u8 *hdr, s32 bit_alloc[][32], s32 scalefactor[][3][
 {
   s32 sb;
   s32 ch;
+  int new_var;
   s32 j;
-  s32 new_var, new_var2, new_var4, new_var5, new_var6, new_var8, new_var10, new_var11;
   s32 sblimit = *((s32 *) (hdr + 0x10));
   s32 nch = *((s32 *) (hdr + 0x4));
   s32 jsbound = *((s32 *) (hdr + 0x14));
   u8 *alloc_tbl = *((u8 **) (hdr + 0x18));
+  int new_var5;
+  int new_var6;
+  int new_var10;
+  int new_var11;
+  s32 new_var4;
+  s32 new_var8;
+  s32 new_var2;
   for (sb = 0; sb < sblimit; sb++)
   {
     for (ch = 0; (ch < ((sb < jsbound) ? (nch) : (1))) != 0; ch++)
