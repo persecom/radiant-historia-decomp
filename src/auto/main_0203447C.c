@@ -84,9 +84,9 @@ node = node->next;
 }
 func_0210d27c(0x72);
 }
-if (result & 2) { func_020dd810(actor, 0xe, 0); next = 9; }
-}
-if (!(state->flags & 1)) { func_020dd810(actor, 2, 0); func_020331d0((u8 *)state, 1, 1); }
+if (result & 2) { actor_set_anim_state(actor, 0xe, 0); next = 9; }
+  }
+  if (!(state->flags & 1)) { actor_set_anim_state(actor, 2, 0); func_020331d0((u8 *)state, 1, 1); }
 break;
 case 9:
 state->timer++;
