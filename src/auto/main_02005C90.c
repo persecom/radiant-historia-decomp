@@ -576,11 +576,12 @@ void func_020066e0(u32 milliseconds) {
     func_0200813c(savedInterrupts);
 }
 
-void func_02006780(void *arg0) {
-    void *r2 = *(void **)arg0;
-    *(void **)arg0 = NULL;
-    *(u32 *)((u8 *)r2 + 0xb0) = 0;
-    func_020065c8(r2);
+/* Clear the completed sleep alarm and wake its sleeping thread. */
+void func_02006780(void *threadSlot) {
+    void *thread = *(void **)threadSlot;
+    *(void **)threadSlot = NULL;
+    *(u32 *)((u8 *)thread + THREAD_SLEEP_ALARM_OFFSET) = 0;
+    func_020065c8(thread);
 }
 
 s32 func_020067a0(s32 schedulerValue) {
