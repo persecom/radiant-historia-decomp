@@ -406,8 +406,9 @@ u32 func_02003474(void) {
 }
 
 u32 func_020034a8(void) {
-    s32 offset = (*(volatile u16 *)0x0400100a & 0x3c) >> 2;
-    return 0x06200000 + (offset << 14);
+    /* Return the sub-engine BG1 character data address selected by BG1CNT. */
+    s32 characterBlock = (*(volatile u16 *)GX_REG_SUB_BG1CNT & GX_BG_CHAR_BLOCK_MASK) >> GX_BG_CHAR_BLOCK_SHIFT;
+    return GX_BG_SUB_VRAM_BASE + (characterBlock << GX_BG_CHAR_BLOCK_BYTE_SHIFT);
 }
 
 /* Return main BG2's character VRAM address, or zero when BG2 uses bitmap storage. */
