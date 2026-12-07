@@ -486,9 +486,10 @@ void func_02126adc(void) {
     func_02138df0();
 }
 
-void func_02126ae8(void *arg0, void *arg1) {
+/* Set the sound fade interval between middleware entry and exit hooks. */
+void func_02126ae8(void *sound, void *intervalTicks) {
     func_02126c18();
-    ((void (*)(void *, void *))func_02126b0c)(arg0, arg1);
+    ((void (*)(void *, void *))func_02126b0c)(sound, intervalTicks);
     func_02126c1c();
 }
 
