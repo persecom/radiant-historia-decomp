@@ -25,9 +25,13 @@ extern u8 *data_02160204;
 extern u32 D_0203FD08_a9c, D_0203FD08_aa0, D_0203FD08_aa4, D_0203FD08_aa8, D_0203FD08_ac0, D_0203FD08_ac8, D_0203FD08_acc, D_0203FD08_ad0, D_0203FD08_ad4, D_0203FD08_ad8, D_0203FD08_adc;
 #pragma push
 #pragma optimization_level 3
+#pragma opt_lifetimes off
+#pragma opt_peephole off
 u32 func_0203fd08(void) {
     typedef struct { u32 x, y, z; } Vec;
-    struct { u32 vram[2]; u32 palettes[7]; Vec origin; } scratch;
+    Vec zvec;
+    u32 palettes[10];
+    u32 vram[2];
     extern u32 data_02162870;
     extern u8 *data_0216009c;
     extern u8 data_0214634c[];
@@ -47,7 +51,7 @@ u32 func_0203fd08(void) {
     extern void func_020f5798(void);
     extern void func_02041160(void);
     extern void func_02043870(void);
-    u8 *ticket = NULL;
+    void *ticket = NULL;
     u8 *mgr;
     u8 *obj;
     s32 three = 3;
@@ -114,7 +118,7 @@ u32 func_0203fd08(void) {
                     *(u32 *)(effect + 0x24) = 0x32000;
                     *(u32 *)(effect + 0x18) &= ~1u;
                 } else {
-                    unsigned long id = *(u16 *)(obj + 0x8e);
+                    u32 id = *(u16 *)(obj + 0x8e);
                     if (id > 0x2710 && id < 0x2b01) {
                         u32 index = *(u16 *)(obj + 0x90);
                         u8 *res;
@@ -124,7 +128,6 @@ u32 func_0203fd08(void) {
                         } else {
                             u16 index16 = (u16)index;
                             u16 id16 = (u16)id;
-                            Vec zvec;
                             zvec.x = (u32)(index16 - index16);
                             zvec.y = (u32)(id16 - id16);
                             zvec.z = 0;
@@ -256,8 +259,8 @@ scene_transition:
             func_021167f0((u32)(data_0216009c + 0x64), q);
         }
         *(u16 *)(data_02160204 + 0x72) -= 0x64;
-        func_02124e68(scratch.palettes);
-        func_0212501c(scratch.vram);
+        func_02124e68(palettes);
+        func_0212501c(vram);
     }
     mgr = data_02160204;
     if (*(u16 *)(mgr + 0xda) != 0 && mgr[0xde] == 0) {
