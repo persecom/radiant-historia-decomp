@@ -77,8 +77,9 @@ void *func_02021f54(s32 itemId) {
     return entry;
 }
 #pragma optimization_level 4
-s32 func_02022068(s32 arg0, ...) {
-    return *(u8 *)func_02021f54(((s32 *)&arg0)[0]);
+/* Return the item's saved inventory quantity. */
+s32 func_02022068(s32 itemId, ...) {
+    return *(u8 *)func_02021f54(((s32 *)&itemId)[0]);
 }
 
 #pragma optimization_level 0
