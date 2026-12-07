@@ -51,6 +51,7 @@ void func_020211a0(void) {
 }
 
 u32 func_020211d0(void) {
+    /* Return the sound resource heap's allocatable space in kibibytes. */
     return func_021155c8(*data_02162730) >> 10;
 }
 
