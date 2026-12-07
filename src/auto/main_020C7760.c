@@ -450,9 +450,10 @@ s32 func_020c8344(u8 *widget, s32 widthShift, s32 heightShift) {
     return 1;
 }
 
-void func_020c83b0(u8 *arg0, void *arg1) {
-    func_020c85e8(arg0);
-    *(void **)(arg0 + 0x34) = func_020a94b8(arg1);
+/* Clear the widget's text and replace its owned message archive. */
+void func_020c83b0(u8 *widget, void *archiveName) {
+    func_020c85e8(widget);
+    *(void **)(widget + TEXT_WIDGET_OWNED_ALLOCATION) = func_020a94b8(archiveName);
 }
 
 /* Print a message from the widget's owned archive when one is loaded. */
