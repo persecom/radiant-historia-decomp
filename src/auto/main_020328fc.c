@@ -450,11 +450,12 @@ void func_020331b0(u16 *arg0, u16 arg1) {
     arg0[5] = 0;
 }
 
-void func_020331d0(u8 *arg0, u16 arg1, s32 arg2) {
-    if (arg2 != 0) {
-        *(u16 *)(arg0 + 8) |= arg1;
+/* Set or clear the requested auxiliary battle action flags. */
+void func_020331d0(BattleActionAuxiliaryState *auxiliaryState, u16 flagMask, s32 enabled) {
+    if (enabled != 0) {
+        auxiliaryState->flags |= flagMask;
     } else {
-        *(u16 *)(arg0 + 8) &= (u16)~arg1;
+        auxiliaryState->flags &= (u16)~flagMask;
     }
 }
 
