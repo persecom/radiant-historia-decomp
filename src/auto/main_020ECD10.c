@@ -93,112 +93,113 @@ s32 func_021086d4(void *, u16);
 #pragma push
 #pragma optimization_level 4
 #pragma opt_dead_assignments off
-s32 func_020ecd10(void **arg0, u32 arg1, void **arg2)
+s32 func_020ecd10(void **spriteHandle, u32 characterId, void **characterLists)
 {
-  char buf1[50];
-  char buf2[50];
-  char buf3[50];
-  u8 *res;
-  s32 i;
-  u8 *alloc;
-  u16 count;
-  void *r9;
+  /* Load field sprite resources and cache four-animation availability masks. */
+  char cellPath[50];
+  char characterPath[50];
+  char palettePath[50];
+  u8 *cacheEntry;
+  s32 groupIndex;
+  u8 *frameMasks;
+  u16 groupCount;
+  void *resourceCsv;
   ((u32 *) data_02160ab8)[0] = 0;
   ((u32 *) data_02160ab8)[2] = (((u32 *) data_02160ab8)[1] = 0);
-  r9 = func_0210957c(0);
-  if (func_02092ab0(r9, arg1) != (-1))
+  resourceCsv = func_0210957c(0);
+  if (func_02092ab0(resourceCsv, characterId) != (-1))
   {
-    ((u32 *) data_02160ab8)[0] = func_0210cd20(r9, 0);
-    ((u32 *) data_02160ab8)[1] = func_0210cd20(r9, 0);
-    ((u32 *) data_02160ab8)[2] = func_0210cd20(r9, 0);
+    ((u32 *) data_02160ab8)[0] = func_0210cd20(resourceCsv, 0);
+    ((u32 *) data_02160ab8)[1] = func_0210cd20(resourceCsv, 0);
+    ((u32 *) data_02160ab8)[2] = func_0210cd20(resourceCsv, 0);
   }
   func_02108ffc();
   if (((((u32 *) data_02160ab8)[0] != 0) && (((u32 *) data_02160ab8)[1] != 0)) && (((u32 *) data_02160ab8)[2] != 0))
   {
-    u8 *r6 = NULL;
-    if ((arg1 > 1000) && (arg1 < 5000))
+    u8 *characterEntry = NULL;
+    if ((characterId > 1000) && (characterId < 5000))
     {
-      func_02005e80(buf1, data_02151b6c, ((u32 *) data_02160ab8)[0]);
-      func_02005e80(buf2, data_02151b84, ((u32 *) data_02160ab8)[1]);
-      func_02005e80(buf3, data_02151ba4, ((u32 *) data_02160ab8)[2]);
+      func_02005e80(cellPath, data_02151b6c, ((u32 *) data_02160ab8)[0]);
+      func_02005e80(characterPath, data_02151b84, ((u32 *) data_02160ab8)[1]);
+      func_02005e80(palettePath, data_02151ba4, ((u32 *) data_02160ab8)[2]);
     }
-    else if ((arg1 != 0) && (arg1 < 0x52))
+    else if ((characterId != 0) && (characterId < 0x52))
     {
-      func_02005e80(buf1, data_02151bc4, ((u32 *) data_02160ab8)[0]);
-      func_02005e80(buf2, data_02151be0, ((u32 *) data_02160ab8)[1]);
-      func_02005e80(buf3, data_02151c00, ((u32 *) data_02160ab8)[2]);
+      func_02005e80(cellPath, data_02151bc4, ((u32 *) data_02160ab8)[0]);
+      func_02005e80(characterPath, data_02151be0, ((u32 *) data_02160ab8)[1]);
+      func_02005e80(palettePath, data_02151c00, ((u32 *) data_02160ab8)[2]);
     }
     else
     {
-      func_02005e80(buf1, data_02151c24, ((u32 *) data_02160ab8)[0]);
-      func_02005e80(buf2, data_02151c40, ((u32 *) data_02160ab8)[1]);
-      func_02005e80(buf3, data_02151c60, ((u32 *) data_02160ab8)[2]);
+      func_02005e80(cellPath, data_02151c24, ((u32 *) data_02160ab8)[0]);
+      func_02005e80(characterPath, data_02151c40, ((u32 *) data_02160ab8)[1]);
+      func_02005e80(palettePath, data_02151c60, ((u32 *) data_02160ab8)[2]);
     }
-    if ((arg2 != NULL) && ((*arg2) != NULL))
+    if ((characterLists != NULL) && ((*characterLists) != NULL))
     {
-      u8 *node;
-      for (node = *arg2; node != NULL; node = *((u8 **) (node + 8)))
+      u8 *listNode;
+      for (listNode = *characterLists; listNode != NULL; listNode = *((u8 **) (listNode + 8)))
       {
-        u8 *sub = *((u8 **) node);
-        if (sub == NULL)
+        u8 *characterList = *((u8 **) listNode);
+        if (characterList == NULL)
           break;
-        r6 = *((u8 **) sub);
-        if (r6 != NULL)
+        characterEntry = *((u8 **) characterList);
+        if (characterEntry != NULL)
         {
-          u8 *end = *((u8 **) (sub + 4));
+          u8 *listEnd = *((u8 **) (characterList + 4));
           do
           {
-            if (r6 == end)
+            if (characterEntry == listEnd)
               break;
-            if (arg1 == (*((u16 *) (r6 + 0x10e))))
+            if (characterId == (*((u16 *) (characterEntry + 0x10e))))
             {
-              func_02005e80(buf2, data_02151c84, end);
+              func_02005e80(characterPath, data_02151c84, listEnd);
               break;
             }
-            r6 = *((u8 **) (r6 + 0x118));
-          } while (r6 != NULL);
+            characterEntry = *((u8 **) (characterEntry + 0x118));
+          } while (characterEntry != NULL);
         }
       }
     }
-    if (!func_02108620(*arg0, buf1, buf2, buf3, 0))
+    if (!func_02108620(*spriteHandle, cellPath, characterPath, palettePath, 0))
       return 0;
-    if ((func_02109f84(*(*((void ***) (((u8 *) (*arg0)) + 0x58)))) == 0) && (r6 != NULL))
+    if ((func_02109f84(*(*((void ***) (((u8 *) (*spriteHandle)) + SPRITE_ANIMATION_RESOURCES)))) == 0) && (characterEntry != NULL))
     {
-      if (((*((u16 *) (r6 + 0x100))) != 0) || ((*((u16 *) (r6 + 0x102))) != 0))
+      if (((*((u16 *) (characterEntry + 0x100))) != 0) || ((*((u16 *) (characterEntry + 0x102))) != 0))
       {
-        func_020ed3a4(arg0, *((u16 *) (r6 + 0x100)), *((u16 *) (r6 + 0x102)));
+        func_020ed3a4(spriteHandle, *((u16 *) (characterEntry + 0x100)), *((u16 *) (characterEntry + 0x102)));
       }
     }
   }
   func_02108ffc();
-  res = func_02109f3c(*((void **) ((*((u8 **) (((u8 *) (*arg0)) + 0x58))) + 8)));
-  if ((*((void **) (res + 0x10))) == NULL)
+  cacheEntry = func_02109f3c(*((void **) ((*((u8 **) (((u8 *) (*spriteHandle)) + SPRITE_ANIMATION_RESOURCES))) + 8)));
+  if ((*((void **) (cacheEntry + 0x10))) == NULL)
   {
-    u16 total = *(*((u16 **) ((*((u8 **) (((u8 *) (*arg0)) + 0x58))) + 0xc)));
-    s32 j;
-    s32 idx;
-    u8 *cur;
-    count = ((func_020020bc(total, 4) != 0) ? (1) : (0)) + func_02002080(total, 4);
-    alloc = (u8 *) func_0210c594(count * 4, data_02155c3c);
-    cur = alloc;
-    for (i = 0; i < count; i++, cur += 4)
+    u16 animationCount = *(*((u16 **) ((*((u8 **) (((u8 *) (*spriteHandle)) + SPRITE_ANIMATION_RESOURCES))) + 0xc)));
+    s32 bitIndex;
+    s32 animationIndex;
+    u8 *maskEntry;
+    groupCount = ((func_020020bc(animationCount, 4) != 0) ? (1) : (0)) + func_02002080(animationCount, 4);
+    frameMasks = (u8 *) func_0210c594(groupCount * 4, data_02155c3c);
+    maskEntry = frameMasks;
+    for (groupIndex = 0; groupIndex < groupCount; groupIndex++, maskEntry += 4)
     {
-      idx = i * 4;
-      *((u16 *) (cur + 2)) = idx;
-      cur[0] = 0;
-      for (j = 0; j < 4; j++, idx++)
+      animationIndex = groupIndex * 4;
+      *((u16 *) (maskEntry + 2)) = animationIndex;
+      maskEntry[0] = 0;
+      for (bitIndex = 0; bitIndex < 4; bitIndex++, animationIndex++)
       {
-        s32 found;
-        if (total <= idx)
+        s32 isEmpty;
+        if (animationCount <= animationIndex)
           break;
-        found = func_021086d4(*arg0, (u16) idx) == 0;
-        if (!found)
-          cur[0] |= (u8) (1 << j);
+        isEmpty = func_021086d4(*spriteHandle, (u16) animationIndex) == 0;
+        if (!isEmpty)
+          maskEntry[0] |= (u8) (1 << bitIndex);
       }
     }
-    *((void **) (res + 0x10)) = alloc;
+    *((void **) (cacheEntry + 0x10)) = frameMasks;
   }
-  arg0[4] = *((void **) (res + 0x10));
+  spriteHandle[4] = *((void **) (cacheEntry + 0x10));
   return 1;
 }
 #pragma pop
