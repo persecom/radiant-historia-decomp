@@ -160,7 +160,7 @@ func_020331d0((u8 *)state, 1, 1);
 state->timer++; if (state->timer > 16) next = 13; break;
 case 13:
 if (!(state->flags & 1)) {
-for (i = 0; i < 6; i++) { u8 *obj = func_020dde4c((u16)(i + 1000)); *(s32 *)(obj + 0x78) = 8; func_020dd810(obj, 3, zero); }
+for (i = 0; i < 6; i++) { u8 *obj = func_020dde4c((u16)(i + 1000)); *(s32 *)(obj + 0x78) = 8; actor_set_anim_state(obj, 3, zero); }
 func_020331d0((u8 *)state, 1, 1);
 }
 state->timer++; if (state->timer > 8) next = 14; break;
