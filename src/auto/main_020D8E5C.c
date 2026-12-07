@@ -118,13 +118,14 @@ void func_020d9018(void) {
 }
 
 #pragma optimization_level 2
-void func_020d9058(Unk3Words *arg0) {
-u64 ab = *(u64 *)arg0;
-u8 *p = data_02160258;
-u32 c = arg0->unk8;
-*(u32 *)(p+0xc) = (u32)ab;
-*(u32 *)(p+0x10) = (u32)(ab>>32);
-*(u32 *)(p+0x14) = c;
+/* Copy a fixed-point position into the battle camera's target. */
+void func_020d9058(Unk3Words *target) {
+    u64 packedXY = *(u64 *)target;
+    u8 *camera = data_02160258;
+    u32 z = ((CameraPosition *)target)->z;
+    *(u32 *)(camera + BATTLE_CAMERA_TARGET) = (u32)packedXY;
+    *(u32 *)(camera + BATTLE_CAMERA_TARGET + 4) = (u32)(packedXY >> 32);
+    *(u32 *)(camera + BATTLE_CAMERA_TARGET + 8) = z;
 }
 #pragma optimization_level 4
 void func_020d907c(u32 arg0) {
