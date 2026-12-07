@@ -84,12 +84,13 @@ s16 func_020e4ad4(void) {
     return cellIndex;
 }
 
+/* Return the selected skill's target pattern, defaulting to a single target. */
 u8 func_020e4b88(void) {
-    u8 *p = *(u8 **)((u8 *)data_02160a74[0] + 0xc0);
-    if (p != NULL) {
-        return *(u8 *)(p + 6);
+    u8 *selectedSkill = *(u8 **)((u8 *)data_02160a74[0] + BATTLE_UI_SELECTED_SKILL);
+    if (selectedSkill != NULL) {
+        return *(u8 *)(selectedSkill + BATTLE_SKILL_TARGET_PATTERN);
     }
-    return 1;
+    return BATTLE_TARGET_PATTERN_SINGLE;
 }
 
 u16 func_020e4ba8(void) {
