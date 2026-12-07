@@ -525,8 +525,9 @@ void func_02112038(MainSub_6C *arg0) {
     func_020c9490(arg0->field);
 }
 
-void func_02112048(u8 *arg0) {
-    func_02111d7c(arg0, func_020c94a0(*(u8 **)(arg0 + 0x6c)));
+/* Look up the list entry for the scroll widget's current selection. */
+void func_02112048(u8 *list) {
+    func_02111d7c(list, func_020c94a0(*(u8 **)(list + UI_LIST_SCROLL_WIDGET)));
 }
 
 void func_02112068(u8 *list) {
