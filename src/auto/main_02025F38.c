@@ -521,9 +521,10 @@ void func_02026ddc(void *queuedAction) {
     *(u16 *)((u8 *)data_0216007c[1] + BATTLE_QUEUED_ACTION_COUNT) -= 1;
 }
 
-void func_02026e40(u16 arg0) {
-    void *p = func_0210c594(0x28, data_02155c3c);
-    *(u16 *)p = arg0;
+void func_02026e40(u16 scriptId) {
+    /* Allocate zeroed battle AI work and initialize its script ID. */
+    void *brainWork = func_0210c594(BATTLE_BRAIN_WORK_BYTES, data_02155c3c);
+    *(u16 *)brainWork = scriptId;
 }
 
 /* Close the owned data reader and free its containing object. */
