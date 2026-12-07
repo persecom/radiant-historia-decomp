@@ -2,7 +2,8 @@
 #include "common.h"
 
 #pragma push
-#pragma optimization_level 2
+#pragma optimization_level 3
+#pragma optimize_with_store_motion off
 s32 func_021011a8(void)
 {
     typedef struct { s32 x, y, z; } Vec11a8;
