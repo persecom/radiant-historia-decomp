@@ -54,7 +54,7 @@ s32 func_021011a8(void)
     extern s32 func_0210ce5c(void);
     extern s32 func_0210ce6c(void);
     extern void func_0210cef8(void);
-    extern void *func_02046f90(u16, u16);
+    extern void *func_02046f90(u32, u16);
     extern void *func_020e9fe8(void *, u16);
     extern s32 func_020ef4c8(void *);
     extern void func_02052240(u8 *);
@@ -587,8 +587,8 @@ s32 func_021011a8(void)
     }
     if (func_0210cc54(data_02155674)) {
         u8 idx;
-        s32 anim, v, id;
-        u16 instance;
+        s32 anim, v; register s32 id;
+        register u16 instance;
         u8 *record, *file, *secondary, *node, *obj;
         file = func_0210c594(0x60, data_02155c3c);
         (*(u8 **)(file + 0)) = func_0210957c(two);
