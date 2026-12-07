@@ -36,14 +36,29 @@ static inline u16 RandomStateRange_020279b8(RandomState_020279b8 *state,u16 max)
 
 static inline void Shuffle_020279b8(u8 *cells) {
  u32 i;
- for(i=0;i<16;i++){u8 a=Random_020279b8(9),b=Random_020279b8(9);u8 tmp=cells[b];cells[b]=cells[a];cells[a]=tmp;}
+ RandomState_020279b8 *rng = &gLcgState;
+ for(i=0;i<16;i++){
+  u32 seed = rng->seed;
+  u32 mult = rng->multiplier;
+  u32 inc = rng->increment;
+  u32 next;
+  u8 a, b, tmp;
+  seed = mult * seed + inc;
+  next = mult * seed + inc;
+  a = (u16)(((seed >> 16) * 9) >> 16);
+  b = (u16)(((next >> 16) * 9) >> 16);
+  rng->seed = next;
+  tmp = cells[b];
+  cells[b] = cells[a];
+  cells[a] = tmp;
+ }
 }
 static inline void ShuffleSigned_020279b8(s8 *cells) {
  u32 i;
  for(i=0;i<16;i++){s8 a=Random_020279b8(9),b=Random_020279b8(9);s8 tmp=cells[b];cells[b]=cells[a];cells[a]=tmp;}
 }
 #pragma push
-#pragma opt_lifetimes on
+#pragma opt_reorder off
 s32 func_020279b8(u8 *self,u8 *parser) {
  u32 count=0;
  u8 *info=*(u8 **)(self+0x12c);
@@ -78,7 +93,7 @@ s32 func_020279b8(u8 *self,u8 *parser) {
  case 3:{
  u8 available[9]={0};Grid_020279b8 order=data_0213ee7c;u32 i;
  for(i=0;i<9;i++)if(func_0202c820(i)==self || !func_0202c820(i))available[i]=1;
- for(i=0;i<16;i++){u8 a=Random_020279b8(9);u8 *pa=&order.cells[a];u8 b=Random_020279b8(9);u8 *pb=&order.cells[b];u8 tmp=*pb;*pb=*pa;*pa=tmp;}
+ for(i=0;i<16;i++){u8 a=Random_020279b8(9);u8 *pa=order.cells+a;u8 b=Random_020279b8(9);u8 *pb=&order.cells[b];u8 tmp=*pb;*pb=*pa;*pa=tmp;}
  for(i=0;i<9;i++){u8 k=order.cells[i];if(available[k]==1 && func_0202e63c(self,k)){func_0202b3d4(self,k);return 1;}}
  break;
  }
