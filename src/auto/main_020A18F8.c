@@ -38,7 +38,6 @@ extern s32 func_020a2664(s32, s32, s32);
 extern s32 func_020a27a8(s32);
 #pragma push
 #pragma optimization_level 3
-#pragma schedule off
 void func_020a18f8(void)
 {
   u8 *p = data_021600b0;
