@@ -439,9 +439,10 @@ void func_02126a1c(void) {
     func_02138d68();
 }
 
-void func_02126a28(void *arg0, void *arg1) {
+void func_02126a28(void *sound, void *fadeOutTicks) {
+    /* Set the sound's fade-out duration between the ACSV entry and exit hooks. */
     func_02126c18();
-    ((void (*)(void *, void *))func_02126a4c)(arg0, arg1);
+    ((void (*)(void *, void *))func_02126a4c)(sound, fadeOutTicks);
     func_02126c1c();
 }
 
