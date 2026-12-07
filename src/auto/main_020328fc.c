@@ -501,11 +501,12 @@ void func_02033274(u8 *actor, u32 destinationX, u32 destinationY, u32 destinatio
 }
 
 extern s32 func_02117d80(void *);
-s32 func_020332c8(void *arg0) {
-    if (arg0 == NULL) {
+/* Return the effect's current animation frame, or zero for a missing effect. */
+s32 func_020332c8(void *effect) {
+    if (effect == NULL) {
         return 0;
     }
-    return func_02117d80(*(void **)(*(void **)arg0 + 8));
+    return func_02117d80(*(void **)(*(void **)effect + 8));
 }
 
 extern u8 *data_02160a6c;
