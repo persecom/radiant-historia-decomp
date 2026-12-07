@@ -263,3 +263,4 @@
         return one;
     }
     /*BODY_CONT*/
+    return 0x1234;
