@@ -208,9 +208,10 @@ done:
     func_02004810(data_0215cd60[VRAM_STATE_LCDC]);
 }
 
-void func_02005168(s32 arg0) {
-    data_0215cd60[0] |= (u16)arg0;
-    func_02004810(arg0);
+/* Track the selected VRAM banks as LCDC memory and enable their LCDC mapping. */
+void func_02005168(s32 bankMask) {
+    data_0215cd60[VRAM_ALLOCATION_LCDC] |= (u16)bankMask;
+    func_02004810(bankMask);
 }
 
 /* Assign C or H/I to sub-engine backgrounds and return released banks to LCDC. */
