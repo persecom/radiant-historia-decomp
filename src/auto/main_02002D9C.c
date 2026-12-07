@@ -25,8 +25,9 @@ extern void func_02008f48(void *, void *);
 extern void func_02008f08(void *, void *);
 
 void func_02002d9c(void) {
-    func_020030f4((void *)0x04000400);
-    while (*(volatile u32 *)0x04000600 & 0x08000000) {
+    /* Flush geometry commands with zero words, then wait for the geometry engine to become idle. */
+    func_020030f4((void *)GX_GEOMETRY_FIFO);
+    while (*(volatile u32 *)GX_GEOMETRY_STATUS_REGISTER & GX_GEOMETRY_BUSY) {
     }
 }
 
