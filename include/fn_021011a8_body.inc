@@ -1,5 +1,4 @@
 #error unused
-#if 0
     typedef struct { s32 x, y, z; } Vec11a8;
     extern void *data_021626e8[];
     extern u8 *data_02160204;
