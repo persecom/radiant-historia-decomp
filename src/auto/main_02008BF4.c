@@ -593,8 +593,9 @@ void func_020097a8(u32 playerIndex, s32 parameterOffset, s32 value, s32 paramete
     func_020097f0(SOUND_COMMAND_SET_PLAYER_PARAMETER, playerIndex, parameterOffset, value, parameterSize);
 }
 
-void func_020097d0(u32 arg0) {
-    func_020097f0(0x16, arg0, 0, 0, 0);
+/* Queue the surround-decay setting for the sound processor. */
+void func_020097d0(u32 decay) {
+    func_020097f0(0x16, decay, 0, 0, 0);
 }
 
 void func_020097f0(u32 commandId, u32 parameter0, u32 parameter1, u32 parameter2, u32 parameter3) {
