@@ -1,12 +1,6 @@
 /* 10 functions from 0x020F36B0 to 0x020F46A0 (main), found by ds-decomp. */
 #include "common.h"
 #include "sprite_transfer_animation.h"
-static inline s32 positionSide(const s32 *target, const s32 *current) {
-s32 z = target[2]-current[2]>=0;
-s32 x = target[0]-current[0]>=0;
-s32 y = target[1]-current[1]>=0;
-return x | (y<<1) | (z<<2);
-}
 
 typedef struct UnkF_020f36b0 {
     u8 unk00[4];
