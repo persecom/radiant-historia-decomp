@@ -57,101 +57,102 @@ extern void func_0210c094(void *, void *, void *, void *);
 extern s32 func_020ee098(void);
 #pragma push
 #pragma opt_lifetimes on
-void func_020ee6c8(u32 arg0) {
-    char name[0x30];
-    struct {u32 low:8;u32 size:24;} header;
-    u8 *decoded, *packed;
-    u8 *src, *dst;
-    void *file = 0;
+void func_020ee6c8(u32 mapId) {
+    /* Load the map dimensions and expand its compressed text cells into terrain records. */
+    char sizeCsvPath[0x30];
+    MapCompressionHeader header;
+    u8 *decodedMap, *compressedMap;
+    u8 *encodedCell, *terrainCell;
+    void *sizeCsv = 0;
     s32 zero = 0;
     s16 width;
-    s32 y, x, j, k;
+    s32 y, x, paddingIndex, paddingColumn;
     s32 height;
     func_020eec70();
     data_02160aec=func_0210c594(0x58d3c,data_02155c3c);
     func_021091b4();
     func_020ee574();
-    *(s16 *)(data_02160aec+0x58d36)=zero;
-    *(s16 *)(data_02160aec+0x58d38)=zero;
-    *(u16 *)(data_02160aec+12)=arg0;
-    if(arg0) {
+    *(s16 *)(data_02160aec+FIELD_TERRAIN_ROW_STRIDE)=zero;
+    *(s16 *)(data_02160aec+FIELD_TERRAIN_ROW_COUNT)=zero;
+    *(u16 *)(data_02160aec+12)=mapId;
+    if(mapId) {
         func_021167ac(data_02160aec,zero);
         func_0210ca6c((u32)data_02151cd0,(u32)func_020ee098);
-        func_02005e80(name,data_02151ce0);
-        file=func_021092d8(name);
-        if(func_02092ab0(file,(u16)arg0)!=0x400) {
-            *(s16 *)(data_02160aec+0x58d36)=func_02092994(file,zero);
-            width=*(s16 *)(data_02160aec+0x58d36);
-            *(s16 *)(data_02160aec+0x58d38)=func_02092994(file,zero);
-            height=*(s16 *)(data_02160aec+0x58d38);
+        func_02005e80(sizeCsvPath,data_02151ce0);
+        sizeCsv=func_021092d8(sizeCsvPath);
+        if(func_02092ab0(sizeCsv,(u16)mapId)!=0x400) {
+            *(s16 *)(data_02160aec+FIELD_TERRAIN_ROW_STRIDE)=func_02092994(sizeCsv,zero);
+            width=*(s16 *)(data_02160aec+FIELD_TERRAIN_ROW_STRIDE);
+            *(s16 *)(data_02160aec+FIELD_TERRAIN_ROW_COUNT)=func_02092994(sizeCsv,zero);
+            height=*(s16 *)(data_02160aec+FIELD_TERRAIN_ROW_COUNT);
         }
         if(data_02160204[0x139]==1) {
-            width=*(s16 *)(data_02160aec+0x58d36);
-            height=*(s16 *)(data_02160aec+0x58d38);
-            *(s16 *)(data_02160aec+0x58d36)=128;
-            *(s16 *)(data_02160aec+0x58d38)=128;
+            width=*(s16 *)(data_02160aec+FIELD_TERRAIN_ROW_STRIDE);
+            height=*(s16 *)(data_02160aec+FIELD_TERRAIN_ROW_COUNT);
+            *(s16 *)(data_02160aec+FIELD_TERRAIN_ROW_STRIDE)=128;
+            *(s16 *)(data_02160aec+FIELD_TERRAIN_ROW_COUNT)=128;
             if(width>128 || height>128) {
-                *(s16 *)(data_02160aec+0x58d36)=width;
-                *(s16 *)(data_02160aec+0x58d38)=height;
+                *(s16 *)(data_02160aec+FIELD_TERRAIN_ROW_STRIDE)=width;
+                *(s16 *)(data_02160aec+FIELD_TERRAIN_ROW_COUNT)=height;
             }
         }
-        if(file) func_021093b0(file);
+        if(sizeCsv) func_021093b0(sizeCsv);
         func_020e95ec(data_02160aec+0x58bf4);
         func_020e965c(data_02160aec+0x58bf4,data_02160aec+0x58c20);
         *(u32 *)(data_02160aec+0x58c2c)=0x1f00c0;
-        packed=func_02109b14(func_0210eb98(data_02151cf4,arg0),zero);
+        compressedMap=func_02109b14(func_0210eb98(data_02151cf4,mapId),zero);
         func_021091b4();
-        header.size=*(u32 *)packed>>8;
-        decoded=func_0210c594(header.size,data_02155c3c);
+        header.size=*(u32 *)compressedMap>>8;
+        decodedMap=func_0210c594(header.size,data_02155c3c);
         func_021091b4();
-        func_02009150(packed,decoded);
+        func_02009150(compressedMap,decodedMap);
         func_021091b4();
-        if(decoded) {
-            src=decoded;
-            dst=data_02160aec+0xbc8;
+        if(decodedMap) {
+            encodedCell=decodedMap;
+            terrainCell=data_02160aec+FIELD_TERRAIN_CELLS;
             for(y=zero;y<height;y++) {
                 for(x=zero;x<width;x++) {
-                    if(y<*(s16 *)(data_02160aec+0x58d38) && x<*(s16 *)(data_02160aec+0x58d36)) {
-                        if(src[0]!=32) dst[0]=src[0]-64; else dst[0]=255;
-                        if(src[1]!=32) dst[2]=src[1]-65; else dst[2]=0;
-                        dst[3]=0; dst[4]=0;
-                        if(src[2]!=32) {dst[3]=src[2]-32;dst[4]=src[2]-32;}
-                        if(src[3]!=32) dst[1]=src[3]-64; else dst[1]=255;
-                        if(src[4]!=32) dst[5]=src[4]-32; else dst[5]=255;
-                        if(src[5]>=97 && src[5]<=122) {dst[6]=src[5]-96;dst[7]=99;}
-                        else if(src[5]>=65 && src[5]<=90) {dst[6]=0;dst[7]=src[5]-64;}
-                        else {dst[6]=0;dst[7]=99;}
-                        src+=6;
-                    } else {dst[0]=255;dst[1]=255;dst[3]=0;}
-                    dst+=12;
+                    if(y<*(s16 *)(data_02160aec+FIELD_TERRAIN_ROW_COUNT) && x<*(s16 *)(data_02160aec+FIELD_TERRAIN_ROW_STRIDE)) {
+                        if(encodedCell[0]!=32) terrainCell[0]=encodedCell[0]-64; else terrainCell[0]=255;
+                        if(encodedCell[1]!=32) terrainCell[2]=encodedCell[1]-65; else terrainCell[2]=0;
+                        terrainCell[3]=0; terrainCell[4]=0;
+                        if(encodedCell[2]!=32) {terrainCell[3]=encodedCell[2]-32;terrainCell[4]=encodedCell[2]-32;}
+                        if(encodedCell[3]!=32) terrainCell[1]=encodedCell[3]-64; else terrainCell[1]=255;
+                        if(encodedCell[4]!=32) terrainCell[5]=encodedCell[4]-32; else terrainCell[5]=255;
+                        if(encodedCell[5]>=97 && encodedCell[5]<=122) {terrainCell[6]=encodedCell[5]-96;terrainCell[7]=99;}
+                        else if(encodedCell[5]>=65 && encodedCell[5]<=90) {terrainCell[6]=0;terrainCell[7]=encodedCell[5]-64;}
+                        else {terrainCell[6]=0;terrainCell[7]=99;}
+                        encodedCell+=6;
+                    } else {terrainCell[0]=255;terrainCell[1]=255;terrainCell[3]=0;}
+                    terrainCell+=FIELD_TERRAIN_CELL_SIZE;
                 }
-                if(data_02160204[0x139]==1 && width<*(s16 *)(data_02160aec+0x58d36)) {
-                    for(j=zero;j<*(s16 *)(data_02160aec+0x58d36)-width;j++) {
-                        dst[0]=255;dst[1]=255;dst[3]=0;dst+=12;
+                if(data_02160204[0x139]==1 && width<*(s16 *)(data_02160aec+FIELD_TERRAIN_ROW_STRIDE)) {
+                    for(paddingIndex=zero;paddingIndex<*(s16 *)(data_02160aec+FIELD_TERRAIN_ROW_STRIDE)-width;paddingIndex++) {
+                        terrainCell[0]=255;terrainCell[1]=255;terrainCell[3]=0;terrainCell+=FIELD_TERRAIN_CELL_SIZE;
                     }
                 }
-                src+=2;
+                encodedCell+=2;
             }
-            if(data_02160204[0x139]==1 && height<*(s16 *)(data_02160aec+0x58d38)) {
-                for(j=zero;j<*(s16 *)(data_02160aec+0x58d38)-height;j++) {
-                    for(k=zero;k<*(s16 *)(data_02160aec+0x58d36);k++) {
-                        dst[0]=255;dst[1]=255;dst[3]=0;dst+=12;
+            if(data_02160204[0x139]==1 && height<*(s16 *)(data_02160aec+FIELD_TERRAIN_ROW_COUNT)) {
+                for(paddingIndex=zero;paddingIndex<*(s16 *)(data_02160aec+FIELD_TERRAIN_ROW_COUNT)-height;paddingIndex++) {
+                    for(paddingColumn=zero;paddingColumn<*(s16 *)(data_02160aec+FIELD_TERRAIN_ROW_STRIDE);paddingColumn++) {
+                        terrainCell[0]=255;terrainCell[1]=255;terrainCell[3]=0;terrainCell+=FIELD_TERRAIN_CELL_SIZE;
                     }
                 }
             }
-            if(decoded) func_0210c5dc(decoded);
+            if(decodedMap) func_0210c5dc(decodedMap);
             func_021091b4();
         }
-        if(packed) func_0210c5dc(packed);
+        if(compressedMap) func_0210c5dc(compressedMap);
         func_021091b4();
-        ((void (*)(s32,s32,s32,s32))func_020eedc8)(0,0,*(s16 *)(data_02160aec+0x58d36)-1,*(s16 *)(data_02160aec+0x58d38)-1);
+        ((void (*)(s32,s32,s32,s32))func_020eedc8)(0,0,*(s16 *)(data_02160aec+FIELD_TERRAIN_ROW_STRIDE)-1,*(s16 *)(data_02160aec+FIELD_TERRAIN_ROW_COUNT)-1);
         func_021091b4();
         func_020eedcc();
         func_021091b4();
         *(s16 *)(data_02160aec+0x58bd8)=0x7fff;
     } else {
-        dst=data_02160aec+0xbc8;
-        for(x=zero;x<0x4000;x++) {dst[0]=255;dst[1]=255;dst[3]=0;dst+=12;}
+        terrainCell=data_02160aec+FIELD_TERRAIN_CELLS;
+        for(x=zero;x<FIELD_TERRAIN_CELL_CAPACITY;x++) {terrainCell[0]=255;terrainCell[1]=255;terrainCell[3]=0;terrainCell+=FIELD_TERRAIN_CELL_SIZE;}
     }
 }
 #pragma pop
