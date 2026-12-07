@@ -101,12 +101,13 @@ void func_02021340(s32 arg0) {
     (void)arg0;
 }
 
-s32 func_02021344(u32 arg0) {
-    s32 ret = func_0210723c();
-    if (ret == 0) {
-        func_02021340((s32)arg0);
+s32 func_02021344(u32 failureArgument) {
+    /* Probe backup access and invoke the failure hook when the probe fails. */
+    s32 backupAccessible = func_0210723c();
+    if (backupAccessible == 0) {
+        func_02021340((s32)failureArgument);
     }
-    return ret;
+    return backupAccessible;
 }
 
 u32 func_02021368(u8 *payload, u32 length) {
