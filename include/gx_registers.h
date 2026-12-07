@@ -84,6 +84,7 @@ enum GxFrameRegister {
 };
 /* Geometry reset waits for idle and acknowledges display overflow flags. */
 enum GxGeometryResetConstants {
+    GX_GEOMETRY_FIFO = 0x04000400, /* Packed geometry command FIFO. */
     GX_GEOMETRY_BUSY = 0x08000000,
     GX_DISPLAY_LINE_UNDERFLOW = 0x2000, GX_DISPLAY_RAM_OVERFLOW = 0x1000,
     GX_RESET_POLYGON_ATTR_REGISTER = 0x040004a4,
