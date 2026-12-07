@@ -161,6 +161,7 @@ enum GxBackgroundScreenAddress {
     GX_OBJ_MAIN_VRAM_BASE = 0x06400000,
     GX_OBJ_SUB_VRAM_BASE = 0x06600000,
     GX_REG_SUB_BG0CNT = 0x04001008,
+    GX_REG_SUB_BG1CNT = 0x0400100a, /* Sub BG1 character/screen block selection. */
     GX_REG_BG1CNT = 0x0400000a,
     GX_REG_BG2CNT = 0x0400000c,
     GX_BG_SCREEN_BASE_SHIFT = 27,
