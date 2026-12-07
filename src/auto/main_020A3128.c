@@ -62,18 +62,22 @@ extern s32 func_020a2fa0(void);
 #pragma push
 #pragma optimization_level 2
 
-#pragma optimization_level 3
+#pragma push
+#pragma optimization_level 2
 void func_020a3128(u16 arg0) {
-UnkStruct_020a3128 *d; u32 idx; s32 shift;
+UnkStruct_020a3128 *d; u32 idx;
 if(arg0==0)return;
 d=*(UnkStruct_020a3128 **)data_02160128;
 idx=arg0-1;
-u32 *fmt=&d[idx].unk18;
+u8 *fmt=(u8 *)&d->unk18;
+s32 offset=idx*sizeof(*d);
 *(volatile u32 *)0x040004a8=(((((d[idx].unk4>>3)|(d[idx].unk18<<26))|0x40000000)|(d[idx].unk10<<20))|(d[idx].unk14<<23))|0x20000000;
-*(volatile u32 *)0x040004ac=d[idx].unkC>>(4-((*fmt)==2));
+*(volatile u32 *)0x040004ac=((volatile UnkStruct_020a3128 *)d)[idx].unkC>>(4-((*(u32 *)(fmt+offset))==2));
 d[idx].unk18=d[idx].unk18;
 *(volatile u32 *)0x04000480=0x7fff;
 }
+#pragma pop
+#pragma optimization_level 3
 extern u32 *data_0216012c;
 extern void func_02108ffc(void);
 extern u32 func_0203c0d8(void);
@@ -290,12 +294,13 @@ extern void func_0210c5dc(void *);
 extern void func_020a2eb4(void);
 extern void func_020a2ee4(void);
 extern void func_0203be4c(void *);
-u8 *func_020a37f0(u8 *dst, const s8 *src, s32 size) {
-    u8 *p = dst;
-    while (size > 0) {
-        *p++ = *src++;
-        size--;
+/* Copy bytes forward and return the destination; nonpositive lengths copy nothing. */
+u8 *func_020a37f0(u8 *destination, const s8 *source, s32 bytesRemaining) {
+    u8 *writePosition = destination;
+    while (bytesRemaining > 0) {
+        *writePosition++ = *source++;
+        bytesRemaining--;
     }
-    return dst;
+    return destination;
 }
 
