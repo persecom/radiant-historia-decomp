@@ -78,7 +78,7 @@ node = (Node *)func_0205bad4(ctx);
 while (node != NULL) {
 u8 *obj = node->obj;
 if (obj != NULL && *(u8 **)(obj + 0x118) != NULL) {
-if (!(*(u32 *)(*(u8 **)(obj + 0x118) + 0x78) & 0x20)) func_020dd810(obj, 9, zero);
+if (!(*(u32 *)(*(u8 **)(obj + 0x118) + 0x78) & 0x20)) actor_set_anim_state(obj, 9, zero);
 }
 node = node->next;
 }
