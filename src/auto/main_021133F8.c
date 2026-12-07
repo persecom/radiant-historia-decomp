@@ -466,10 +466,11 @@ unsigned long long func_02113d3c(void *arg0)
   func_02009540(*((u8 *) (((u8 *) (*((void * volatile *) arg0))) + 0x3c)));
 }
 
-void func_02113d5c(void *arg0, u16 arg1) {
-    if (*(void * volatile *)arg0 != NULL) {
-        *(u16 *)((u8 *)*(void * volatile *)arg0 + 0x34) = 1;
-        *(u16 *)((u8 *)*(void * volatile *)arg0 + 0x38) = arg1;
+void func_02113d5c(void *handle, u16 ownerTag) {
+    /* Assign a single owner tag to an occupied sound handle. */
+    if (*(void * volatile *)handle != NULL) {
+        *(u16 *)((u8 *)*(void * volatile *)handle + ACTIVE_SOUND_TAG_MODE) = ACTIVE_SOUND_TAG_SINGLE;
+        *(u16 *)((u8 *)*(void * volatile *)handle + ACTIVE_SOUND_OWNER_TAG) = ownerTag;
     }
 }
 
