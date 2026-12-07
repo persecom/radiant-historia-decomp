@@ -268,7 +268,7 @@ void func_020a18f8(void)
       {
         s32 a[2] = {*((s16 *) (p + 0x1cc)), *((s16 *) (p + 0x1ce))};
         s32 b[2] = {ix, iy};
-        if (func_0210c28c(a, b, p + 0x100) <= 2
+        if (func_0210c28c(a, b, p + 0x100) <= 2)
         {
           ix = *((s16 *) (p + 0x1cc));
           iy = *((s16 *) (p + 0x1ce));
