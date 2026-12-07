@@ -261,9 +261,10 @@ u32 func_02003188(void) {
     return GX_BG_MAIN_VRAM_BASE + screenBase + (screenBlock << GX_BG_TEXT_BLOCK_BYTE_SHIFT);
 }
 
+/* Return the sub-engine BG0 screen-map address selected by its control register. */
 u32 func_020031bc(void) {
-    u16 v = *(volatile u16 *)0x04001008;
-    return 0x06200000 + (((v & 0x1f00) >> 8) << 11);
+    u16 bgControl = *(volatile u16 *)0x04001008;
+    return GX_BG_SUB_VRAM_BASE + (((bgControl & GX_BG_SCREEN_BLOCK_MASK) >> GX_BG_SCREEN_BLOCK_SHIFT) << 11);
 }
 
 u32 func_020031dc(void) {
