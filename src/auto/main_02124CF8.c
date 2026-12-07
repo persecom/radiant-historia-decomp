@@ -203,8 +203,9 @@ void func_02125038(void) {
     data_02173174[1] = data_02173174[2];
 }
 
-u16 func_02125054(u32 *arg0, u32 arg1) {
-    return (arg1 + 1) % arg0[1];
+/* Advance a transfer ring index, wrapping at the queue's capacity. */
+u16 func_02125054(u32 *queue, u32 index) {
+    return (index + 1) % queue[TRANSFER_QUEUE_CAPACITY / 4];
 }
 
 s32 func_02125074(u8 *arg0) {
