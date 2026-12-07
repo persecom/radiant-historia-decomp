@@ -178,4 +178,4 @@
         return one;
     }
 #endif
-PLACEHOLDER
+#endif
