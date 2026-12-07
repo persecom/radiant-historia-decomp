@@ -49,10 +49,11 @@ s32 func_021185c0(s32 *arg0, s32 arg1) {
     return arg0[arg1] != -1;
 }
 
-void func_021185d4(s32 *arg0) {
-    s32 i;
-    for (i = 0; i < 3; i++) {
-        arg0[i + 2] = -1;
+/* Invalidate the palette proxy's VRAM location for each rendering target. */
+void func_021185d4(s32 *paletteProxy) {
+    s32 target;
+    for (target = 0; target < PALETTE_PROXY_TARGET_COUNT; target++) {
+        paletteProxy[target + PALETTE_PROXY_LOCATION_FIRST_WORD] = PALETTE_PROXY_LOCATION_INVALID;
     }
 }
 
