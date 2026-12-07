@@ -138,13 +138,14 @@ void func_021249bc(s32 *__restrict matrix, u8 *__restrict textureSrt) {
     matrix[4] = 0;
 }
 #pragma opt_propagation on
-void func_021249f8(s32 *arg0) {
-    arg0[0] = 0x1000;
-    arg0[1] = 0;
-    arg0[4] = 0;
-    arg0[5] = 0x1000;
-    arg0[12] = 0;
-    arg0[13] = 0;
+/* Reset the texture matrix's S/T transform to unit scale with no translation. */
+void func_021249f8(s32 *matrix) {
+    matrix[0] = TEXTURE_SRT_UNIT_SCALE;
+    matrix[1] = 0;
+    matrix[4] = 0;
+    matrix[5] = TEXTURE_SRT_UNIT_SCALE;
+    matrix[12] = 0;
+    matrix[13] = 0;
 }
 
 #pragma opt_propagation off
