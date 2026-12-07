@@ -128,12 +128,13 @@ void *func_02127dec(void *workBuffer, s32 workBufferSize) {
     return player;
 }
 
-void *func_02127e18(void *arg0, s32 arg1) {
-    void *ret = func_02127ad0((void *)1, arg0, arg1);
-    if (ret == NULL) {
+/* Create a mono stream player using the caller's work buffer. */
+void *func_02127e18(void *workBuffer, s32 workBufferSize) {
+    void *player = func_02127ad0((void *)1, workBuffer, workBufferSize);
+    if (player == NULL) {
         return NULL;
     }
-    return ret;
+    return player;
 }
 
 /* Notify the optional middleware callback before destroying an ADXT player. */
