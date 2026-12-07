@@ -1,15 +1,11 @@
 /* 1 function from 0x021011A8 to 0x02102E60 (main), found by ds-decomp. */
-#ifndef DECOMP_COMPILE_WRAPPER
 #include "common.h"
-#endif
 
-#ifndef DECOMP_COMPILE_WRAPPER
 #pragma push
 #pragma optimization_level 3
 #pragma opt_reorder off
 s32 func_021011a8(void)
 {
-#endif
     typedef struct { s32 x, y, z; } Vec11a8;
     extern void *data_021626e8[];
     extern u8 *data_02160204;
