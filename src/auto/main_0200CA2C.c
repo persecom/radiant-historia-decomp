@@ -546,13 +546,14 @@ s32 func_0200d52c(void) {
     return 0;
 }
 
-void func_0200d534(u32 *arg0) {
-    s32 res = func_02010f10();
-    u32 mode = 5;
-    if (res == 0) {
-        mode = 0;
+/* Complete the archive request with success or a game-card removal error. */
+void func_0200d534(u32 *archive) {
+    s32 cardRemoved = func_02010f10();
+    u32 result = FS_RESULT_MEDIA_REMOVED;
+    if (cardRemoved == 0) {
+        result = FS_RESULT_SUCCESS;
     }
-    func_0200b710(arg0, mode);
+    func_0200b710(archive, result);
 }
 
 s32 func_0200d558(u32 archive, u32 destination, u32 sourceOffset, void *byteCount) {
