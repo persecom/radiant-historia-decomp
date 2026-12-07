@@ -59,7 +59,7 @@ u32 func_0203fd08(void) {
     u32 screens;
     u32 one = 1;
     u32 two = 2;
-          func_0200781c();
+                func_0200781c();
       func_02007904();
       data_02162830 = 0x1e;
       data_0216bf84 = zero;
