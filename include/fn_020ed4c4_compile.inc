@@ -43,7 +43,7 @@ void func_020ed4c4(void *arg0, void *arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg
         py = (s32)(((s64)vy * data_02170204[5] + (s64)vx * data_02170204[1] + (s64)vz * data_02170204[9]) >> 12) + data_02170204[13];
         inv = func_02001fd0();
         { u32 lo = inv; u32 hi = (u32)((u64)inv >> 32); u64 prod = (u64)lo * (u32)py; u32 upper; upper = (u32)(prod >> 32) + lo * (u32)(py >> 31) + hi * (u32)py; screenY = (s32)(((u64)upper << 32) + (u32)prod + 0x80000000ULL >> 32); }
-        screenY = (screenY + 0x1000) >> 1; screenY = (s32)((((u32)screenY << 6) + (screenY << 7) + 0x800) & 0xffffffffu) >> 12; screenY = 0xc0 - screenY; *(s32 *)(actor + 0x100) = screenY;
+        screenY = (screenY + 0x1000) >> 1; screenY = (s32)(((((u32)screenY << 6) + (screenY << 7) + 0x800) & 0xffffffffu) >> 12)); screenY = 0xc0 - screenY; *(s32 *)(actor + 0x100) = screenY;
         { u32 lo = inv; unsigned long hi = (u32)((u64)inv >> 32); u64 prod = (u64)lo * (u32)role10; u32 upper; upper = (u32)(prod >> 32) + lo * (u32)(role10 >> 31) + hi * (u32)role10; sx = (s32)(((u64)upper << 32) + (u32)prod + 0x80000000ULL >> 32); }
         sx = (sx + 0x1000) >> 1; sx = (s32)((sx << 8) + 0x800) >> 12; outside = 0; *(s32 *)(actor + 0xfc) = sx;
         if (sx < -0x30 || sx > 0x130 || screenY < -0x10 || screenY > 0xf0) { outside = 1; *(u32 *)(actor + 0x80) &= ~4u; } else { *(u32 *)(actor + 0x80) |= 4; }
