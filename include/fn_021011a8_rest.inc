@@ -860,4 +860,3 @@
     }
 error_11a8:
     return 0;
-#endif
