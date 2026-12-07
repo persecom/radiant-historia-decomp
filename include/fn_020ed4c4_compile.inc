@@ -1,3 +1,9 @@
+/* fn_020ed4c4 compile helper (optional). Best 84.3%/11812 retained in src/auto/main_020ED0BC.c.
+ * Keep: opt_strength_reduction off; volatile s32 py; manual lo/hi mul (NOT s64 FX_Mul — grows 0xc4->0xc8);
+ * 2D tables data_02144d84/6c[(shape&0xc000)>>14][shape>>30]. O3 regresses; O4 ties.
+ * Residual: whole-frame reg color (link/pos/cam/visible). Empty body below so include is inert if pulled in.
+ */
+#if 0
 #pragma push
 #pragma opt_strength_reduction off
 void func_020ed4c4(void *arg0, void *arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5) {
