@@ -1889,6 +1889,12 @@ SOUND_ARCHIVE_INFO_PLAYER_TABLE = 0x18,
 };
 
 /* Palette resources retain their VRAM allocation key and byte address. */
+/* Palette proxy locations are indexed by texture, main OBJ, and sub OBJ targets. */
+enum PaletteProxyLocation {
+    PALETTE_PROXY_LOCATION_FIRST_WORD = 2,
+    PALETTE_PROXY_TARGET_COUNT = 3,
+    PALETTE_PROXY_LOCATION_INVALID = -1
+};
 enum PaletteResourceWord {
     PALETTE_RESOURCE_CACHE_FLAG_OFFSET = 0x20,
 PALETTE_RESOURCE_VRAM_KEY = 5, PALETTE_RESOURCE_VRAM_ADDRESS = 6,
