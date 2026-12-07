@@ -577,8 +577,9 @@ void func_02009740(u32 arg0, u32 arg1) {
     func_020097f0(0x1f, arg0, arg1, 0, 0);
 }
 
-void func_02009760(u32 arg0, u32 arg1) {
-    func_020097f0(0x20, arg0, arg1, 0, 0);
+/* Invalidate wave archives whose data lies in the specified address range. */
+void func_02009760(u32 startAddress, u32 endAddress) {
+    func_020097f0(0x20, startAddress, endAddress, 0, 0);
 }
 
 void func_02009780(u32 leftOutput, u32 rightOutput, u32 channel1Output, u32 channel3Output) {
