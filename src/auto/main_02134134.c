@@ -469,11 +469,12 @@ void func_02134c00(u8 *playback, s32 enabled) {
     } else if (enabled == 0) playback[RNA_PLAYBACK_FLAGS] ^= RNA_PLAYBACK_ENABLED;
 }
 
-BOOL func_02134c94(u8 *arg0) {
-    if (arg0 == NULL) {
+/* Return whether RNA playback is enabled, or -1 for a null playback handle. */
+BOOL func_02134c94(u8 *playback) {
+    if (playback == NULL) {
         return -1;
     }
-    return (arg0[1] & 1) != 0;
+    return (playback[RNA_PLAYBACK_FLAGS] & RNA_PLAYBACK_ENABLED) != 0;
 }
 
 /* Pause or resume RNA playback, optionally resetting channel timing counters. */
