@@ -36,57 +36,66 @@ extern int func_02124e60(void);
 #pragma push
 #pragma optimization_level 1
 
-void func_02124800(s32 *arg0, u8 *arg1) {
-    u32 h = *(u16 *)(arg1 + 0x2e);
-    u32 ty = (u32)*(s32 *)(arg1 + 0x28);
-    u32 tx = (u32)*(s32 *)(arg1 + 0x24);
-    u32 w = *(u16 *)(arg1 + 0x2c);
-    u32 s, t, nh;
-    s32 one, zero;
-
-    tx = 0u - tx;
-    ty = 0u - ty;
-    s = (u32)w * tx;
-    nh = 0u - (u32)h;
-    t = nh * ty;
-
-    one = 0x1000;
-    zero = 0;
-
+void func_02124800(s32 *arg0, u8 *arg1)
+{
+  u32 new_var2[2];
+  register u32 tx;
+  short new_var;
+  register u32 w;
+  register u32 s;
+  register u32 t;
+  register u32 nh;
+  new_var2[0] += 0;
+  new_var2[0] = *((u16 *) (arg1 + 0x2e));
+  new_var2[1] = (u32) (*((s32 *) (arg1 + 0x28)));
+  tx = (u32) (*((s32 *) (arg1 + 0x24)));
+  w = *((u16 *) (arg1 + 0x2c));
+  tx = 0u - tx;
+  new_var = !arg1;
+  new_var2[1] = 0u - new_var2[1];
+  s <<= 4;
+  s = ((u32) w) * tx;
+  nh = 0u - ((u32) new_var2[0]);
+  t = nh * new_var2[1];
+  {
+    register s32 one = 0x1000;
+    register s32 zero = 0;
     arg0[5] = one;
     arg0[0] = one;
     arg0[1] = zero;
-
-    s <<= 4;
     t <<= 4;
-
-    arg0[12] = (s32)s;
-    arg0[13] = (s32)t;
+    if (new_var)
+    {
+    }
+    arg0[12] = (s32) s;
+    arg0[13] = (s32) t;
     arg0[4] = zero;
+  }
 }
 #pragma push
 #pragma optimization_level 4
 #pragma opt_coalescing off
-void func_02124850(s32 *__restrict out, u8 *__restrict p) {
-    s32 w = *(u16 *)(p + 0x2c) << 12;
-    s32 h = *(u16 *)(p + 0x2e) << 12;
-    s32 c, s, sx, cx, ss, cy;
-    s32 sy;
-    func_02002058(h, w);
-    c = *(s16 *)(p + 0x22);
-    sx = *(s32 *)(p + 0x18);
-    s = *(s16 *)(p + 0x20);
-    sy = *(s32 *)(p + 0x1c);
-    cx = ((s64)sx * c) >> 12;
-    ss = ((s64)sx * s) >> 12;
-    cy = ((s64)sy * c) >> 12;
-    out[0] = cx;
-    out[5] = cy;
-    out[1] = (((s32)(((s64)sy * s) >> 12)) * func_02001ff4()) >> 12;
-    func_02002058(w, h);
-    out[12] = (*(u16 *)(p + 0x2c) * ss) << 4;
-    out[13] = (-(s32)*(u16 *)(p + 0x2e) * (cy - 0x1000)) << 4;
-    out[4] = (-ss * func_02001ff4()) >> 12;
+void func_02124850(s32 *__restrict matrix, u8 *__restrict textureSrt) {
+    /* Build a scaled, rotated texture matrix with texture aspect correction. */
+    s32 widthFx = *(u16 *)(textureSrt + TEX_SRT_WIDTH) << 12;
+    s32 heightFx = *(u16 *)(textureSrt + TEX_SRT_HEIGHT) << 12;
+    s32 cosine, sine, scaleS, scaledCosS, scaledSinS, scaledCosT;
+    s32 scaleT;
+    func_02002058(heightFx, widthFx);
+    cosine = *(s16 *)(textureSrt + TEX_SRT_COS);
+    scaleS = *(s32 *)(textureSrt + TEX_SRT_SCALE_S);
+    sine = *(s16 *)(textureSrt + TEX_SRT_SIN);
+    scaleT = *(s32 *)(textureSrt + TEX_SRT_SCALE_T);
+    scaledCosS = ((s64)scaleS * cosine) >> 12;
+    scaledSinS = ((s64)scaleS * sine) >> 12;
+    scaledCosT = ((s64)scaleT * cosine) >> 12;
+    matrix[0] = scaledCosS;
+    matrix[5] = scaledCosT;
+    matrix[1] = (((s32)(((s64)scaleT * sine) >> 12)) * func_02001ff4()) >> 12;
+    func_02002058(widthFx, heightFx);
+    matrix[12] = (*(u16 *)(textureSrt + TEX_SRT_WIDTH) * scaledSinS) << 4;
+    matrix[13] = (-(s32)*(u16 *)(textureSrt + TEX_SRT_HEIGHT) * (scaledCosT - TEXTURE_SRT_UNIT_SCALE)) << 4;
+    matrix[4] = (-scaledSinS * func_02001ff4()) >> 12;
 }
 #pragma pop
 #pragma optimization_level 3
