@@ -42,6 +42,18 @@ return mode;
       return r;
       }
   static inline s32 Double_bb3c(u32 a) { return Mode_bb3c(a)==0x300; }
+static inline s32 ModeWH_bb3c(u32 a, const u16 (*wtab)[4], s32 *w, s32 *h) {
+    s32 mode = a & 0x300;
+    u32 size_bits; s32 shape;
+    if (mode != 0x100 && mode != 0x300) mode |= a & 0x30000000;
+    a &= 0xc000c000;
+    size_bits = a & 0xc0000000;
+    a &= 0xc000;
+    shape = (s32)a >> 14;
+    *w = wtab[shape][size_bits >> 30];
+    *h = data_02144d6c[shape][size_bits >> 30];
+    return mode;
+}
 static inline void GetDouble_bb3c(u32 a,s32 *result) { *result=Double_bb3c(a); }
 static inline void SetMode_bb3c(u32 *p,s32 mode) {
 if(mode==0x100) { *(volatile u32 *)p=(*p&0xc1fffcff)|mode; }
@@ -255,22 +267,22 @@ void func_0211b584(s32 background, s32 mapFormat, u32 colorMode, u32 width, u32 
 }
 
 #pragma push
-#pragma opt4
+#pragma optimization_level 4
 void func_0211b614(void *dst, void *src, s32 sx, s32 sy, s32 dx, s32 dy, s32 dw, s32 dh, s32 w, s32 h) {
- s32 ey=sy+h;
- register u16 *p=(u16 *)src+6;
- const s32 ex=sx+w;
- s32 sh=(u32)*(u16 *)((u8 *)src+2)>>3;
- s32 sw=(u32)*(u16 *)src>>3;
- s32 yy=dy;
+    const s32 ey = sy + h;
+    register u16 *p = (u16 *)src + 6;
+    const s32 ex = sx + w;
+    s32 sh = (u32)*(u16 *)((u8*)src+2) >> 3;
+    s32 sw = (u32)*(u16 *)src >> 3;
+    s32 yy = dy;
  s32 sw32=sw*32;
- s32 x,xx;
- for(;sy<ey;sy++,yy++) {
- for(x=sx,xx=dx;x<ex;x++,xx++) {
- u16 *q=p+tile_offset(x,sy,sw32/32,sh);
- ((u16 *)dst)[tile_offset(xx,yy,dw,dh)]=*q;
- }
- }
+    s32 x, xx;
+    for (; sy < ey; sy++, yy++) {
+        for (x = sx, xx = dx; x < ex; x++, xx++) {
+            u16 *q = p + tile_offset(x, sy, sw32/32, sh);
+            ((u16 *)dst)[tile_offset(xx, yy, dw, dh)] = *q;
+        }
+    }
 }
 #pragma pop
 /* Copy an affine 8-bit screen-map rectangle, with coordinates and strides in tiles. */
@@ -355,7 +367,7 @@ void func_0211b9e8(void *destination, void *source, s32 sourceX, s32 sourceY, s3
 }
 
 #pragma push
-#pragma opt_peephole off
+#pragma optimization_level 4
 void func_0211bb3c(const s32 *m, u32 *sprite, const Vec2_bb3c *translation) {
     Vec2_bb3c pos;
     s16 x = (s16)((*sprite & 0x1ff0000) >> 16);
@@ -386,10 +398,10 @@ void func_0211bb3c(const s32 *m, u32 *sprite, const Vec2_bb3c *translation) {
         }
     }
     mode = Double_bb3c(*sprite);
-    h = Height_bb3c(*sprite) / 2;
+    h = Height_bb3c(*sprite) >> 1;
     w = Width_bb3c(*sprite) >> 1;
     {
-        s32 oy = -(h << 12), ox = -(w << 12);
+        long oy = -(h << 12), ox = -(w << 12);
         ox += w * m[0]; oy += w * m[1];
         ox += h * m[2]; oy += h * m[3];
         pos.y += oy; pos.x += ox;
