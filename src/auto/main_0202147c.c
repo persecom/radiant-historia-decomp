@@ -311,9 +311,10 @@ extern void func_0211568c(s32, u32);
 extern u8 data_02145fc8[];
 extern void *data_02155c80;
 extern s32 data_02160050;
-void func_02021c28(s32 arg0) {
-    s32 offset = arg0 * 0x4800;
-    func_02021bd0(offset);
-    func_02021bd0(offset + 0x2400);
+/* Invalidate both save-slot copies by clearing their record headers. */
+void func_02021c28(s32 slotIndex) {
+    s32 slotOffset = slotIndex * SAVE_SLOT_STRIDE;
+    func_02021bd0(slotOffset);
+    func_02021bd0(slotOffset + SAVE_SLOT_BACKUP_OFFSET);
 }
 
