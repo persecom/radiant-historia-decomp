@@ -616,11 +616,12 @@ void *func_02137de0(void *ring) {
 }
 
 extern void *func_02137e58(void *);
-void *func_02137e34(void *arg0) {
-    void *ret;
+/* Return the ring stream extra-byte count between library entry/exit hooks. */
+void *func_02137e34(void *ring) {
+    void *extraBytes;
     func_021369a8();
-    ret = func_02137e58(arg0);
+    extraBytes = func_02137e58(ring);
     func_021369b4();
-    return ret;
+    return extraBytes;
 }
 
