@@ -1,5 +1,7 @@
 #ifndef FIELD_ACTOR_AI_H
 #define FIELD_ACTOR_AI_H
+/* Word indices in the actor's fixed-point world position vector. */
+enum FieldPositionWord { FIELD_POSITION_X_WORD = 0, FIELD_POSITION_Y_WORD = 1, FIELD_POSITION_Z_WORD = 2 };
 /* Screen-space position passed by value to field indicator updates. */
 typedef struct FieldIndicatorScreenPosition { s32 x, y; } FieldIndicatorScreenPosition;
 enum FieldActorIndicatorLayout {
