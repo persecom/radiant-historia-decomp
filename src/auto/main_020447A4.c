@@ -15,11 +15,10 @@ extern u32 gLcgState[3];
   extern void func_0203df40(void *);
               static inline u32 random_4487c(u16 max) {
          u32 seed=gLcgState[1]*gLcgState[0]+gLcgState[2];
-         u32 value;
          gLcgState[0]=seed;
-           value=seed>>16;
-          if(max) value=(value*max)>>16;
-          return value;
+         seed>>=16;
+         if(max) seed=(seed*max)>>16;
+         return seed;
          }
 extern s32 data_02162870[2], data_02162868[2], data_02162814[2], data_02162884[2];
 static inline s32 abs_4487c(s32 x) { return x < 0 ? -x : x; }
