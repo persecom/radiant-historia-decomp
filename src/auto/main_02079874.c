@@ -9,7 +9,7 @@ extern void func_02002028(s32);
 extern s64 func_02001fd0(void);
 
 #pragma push
-#pragma optimization_level 4
+#pragma opt_cse off
 void func_02079874(void) {
 u32 active;
 int direction, mode;
@@ -17,9 +17,11 @@ u8 *base,*a,*node,*b,*p;
 int near, far;
 if(data_02160204[0x7e]) return;
 direction=0;mode=0;active=0;
-u8 *gs=data_02160a80;
 base=*(u8 *volatile *)&data_021600ac;
+{
+u8 *gs=data_02160a80;
 node=*(u8 **)(gs+0x3c);
+}
 a=*(u8 **)(base+0x68);b=*(u8 **)(base+0x370);
 while(node) {if(*(u32 *)(node+8)==0x32c9) goto found;node=*(u8 **)(node+0x38);}
 node=0;
@@ -173,7 +175,7 @@ else if(d==1 || d==3) direction=2;
 if(node && a) {*(s32 *)(node+0x1c)=*(s32 *)(a+0xfc)<<12;*(s32 *)(node+0x20)=(*(s32 *)(a+0x100)-24)<<12;}
 if(data_02162908[2]) {
 s32 x,y,z,sx,sy,w,screenX,screenY;
-s64 inv;
+unsigned long long inv;
 const s32 *m=data_02170248,*pr=data_02170204;
 y=m[10]+(s32)(((s64)*(s32 *)(a+4)*m[4]+(s64)*(s32 *)a*m[1]+(s64)*(s32 *)(a+8)*m[7])>>12);
 x=m[9]+(s32)(((s64)*(s32 *)(a+4)*m[3]+(s64)*(s32 *)a*m[0]+(s64)*(s32 *)(a+8)*m[6])>>12);
@@ -209,7 +211,7 @@ if(data_021626aa[0]&16) active|=8;
 if(node) {if(*(u32 *)(node+0x10)) func_020ea5d4(node,4);*(u32 *)(node+0x18)|=1;}
 }
 }
-{ signed char speed=3;
+{ int speed=3;
 if(active) {
 if((active&16)&&(active&4)) active&=~20;
 if((active&2)&&(active&8)) active&=~10;
