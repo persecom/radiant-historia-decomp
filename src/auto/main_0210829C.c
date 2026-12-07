@@ -261,10 +261,11 @@ extern void func_02008e68(s32, void *, u32);
 extern void func_021086f8(u8 *);
 extern void func_02119000(void *, void *, void *);
 extern void func_02108680(void *, s32, s32);
-u16 func_021086d4(u8 *arg0, s32 arg1) {
-    u8 *p = (u8 *)func_02117630(*(void **)(*(u8 **)(arg0 + 0x58) + 0xc), arg1);
-    u16 idx = *(u16 *)(p + 2);
-    return **(u16 **)(*(u8 **)(p + 0xc) + (idx << 3));
+/* Return the cell index stored in the sequence's starting frame. */
+u16 func_021086d4(u8 *sprite, s32 sequenceIndex) {
+    u8 *sequence = (u8 *)func_02117630((*(SpriteResources **)(sprite + SPRITE_DRAW_RESOURCE))->animationBank, sequenceIndex);
+    u16 startFrame = *(u16 *)(sequence + 2);
+    return **(u16 **)(*(u8 **)(sequence + 0xc) + (startFrame << 3));
 }
 
 extern void func_02107aec(void);
