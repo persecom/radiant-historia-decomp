@@ -210,7 +210,7 @@ state->timer++; if (state->timer > 20) next = 23; break;
 case 23:
 actor_set_anim_state(actor, 0x11, next); func_0210d27c(0x7f);
 for (i = 0; i < 6; i++) {
-u8 *obj = func_020dde4c((u16)(i + 1000)); *(s32 *)(obj + 0x78) = 8; func_020dd810(obj, 8, zero);
+u8 *obj = func_020dde4c((u16)(i + 1000)); *(s32 *)(obj + 0x78) = 8; actor_set_anim_state(obj, 8, zero);
 if (*(s32 *)(obj + 4) < 0) {
 u32 r = data_0216263c[1] * data_0216263c[0] + data_0216263c[2]; u16 v = (u16)(((r >> 16) * 100U) >> 16);
 data_0216263c[0] = r; *(s32 *)(obj + 4) = v + 0xc0;
