@@ -589,7 +589,8 @@ extern void func_02008f74(void *, s32, u32);
 extern void *func_0210c594(s32, u32);
 extern void *func_021092d8(void *);
 void func_0210d448(void) {
-    func_02113b58(data_0216273c, 0);
+    /* Stop the primary sequence immediately and detach its playback handle. */
+    func_02113b58(data_0216273c, AUDIO_SEQUENCE_STOP_IMMEDIATELY);
     func_02113c18(data_0216273c);
 }
 
