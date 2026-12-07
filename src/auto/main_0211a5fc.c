@@ -138,11 +138,12 @@ void func_0211a700(void) {
     }
 }
 #pragma opt_propagation on
-void func_0211a7ec(s32 arg0, u32 arg1, u32 arg2) {
-    u8 *p = func_0211a5e4(arg0);
-    *(u32 *)(p + 0x24) = -1;
-    *(u32 *)(p + 0x28) = arg1;
-    *(u32 *)(p + 0x2c) = arg2;
+/* Request a source range for all VRAM targets of a cell-transfer state. */
+void func_0211a7ec(s32 stateIndex, u32 sourceOffset, u32 byteSize) {
+    u8 *state = func_0211a5e4(stateIndex);
+    *(u32 *)(state + CELL_TRANSFER_REQUEST_MASK) = -1;
+    *(u32 *)(state + CELL_TRANSFER_SOURCE_OFFSET) = sourceOffset;
+    *(u32 *)(state + CELL_TRANSFER_BYTE_SIZE) = byteSize;
 }
 
 /* Reserve the first inactive cell-transfer state, or return -1 when the pool is full. */
