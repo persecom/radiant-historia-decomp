@@ -443,8 +443,9 @@ void func_020be2d8(s16 *row, s16 *column) {
     *column = (*column - 0x28) / OBJECT_GRID_TILE_PIXELS;
 }
 
-void func_020be30c(s16 *arg0, s16 *arg1) {
-    *arg0 = (*arg0 << 5) + 0x38;
-    *arg1 = (*arg1 << 5) + 0x28;
+/* Convert object-grid indices to screen coordinates using 32-pixel cells and a (56, 40) origin. */
+void func_020be30c(s16 *rowX, s16 *columnY) {
+    *rowX = (*rowX << 5) + 0x38;
+    *columnY = (*columnY << 5) + 0x28;
 }
 
