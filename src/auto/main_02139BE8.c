@@ -63,40 +63,27 @@ void func_02128880(void *,s32);
 
 #pragma push
 #pragma optimization_level 2
-void func_02139be8(u32 arg0, u32 arg1, u32 arg2)
+void func_02139be8(State_02139be8 *arg0, s32 arg1, s32 arg2)
 {
-  u8 *p = (u8 *) arg0;
-  char buf[16];
-  u32 c;
-  u32 b;
-  u32 a;
-  if (p == 0)
-  {
-    func_0212bda8(data_0215ccac);
-    return;
-  }
-  func_0212824c(p);
-  if (func_0212e5d4(arg1, arg2, *((u32 *) (p + 0xac)), &a, &c, &b) != 0)
-  {
-    return;
-  }
-  if ((*((u32 *) (p + 8))) == 0)
-  {
-    s32 size = 16;
-    func_0212bf38(arg1, arg2, buf, size);
-    func_0212be08(data_0215ccd8, buf);
-    p = p + 0xac;
-    *((s16 *) (p + 0x60)) = (double) (16 - 17);
-    return;
-    p[1] = 6;
-  }
-  *((u32 *) (p + 0xb0)) = *((u32 *) (p + 0xac));
-  *((u32 *) (p + 0xb4)) = a;
-  *((u32 *) (((u8 *) arg0) + 0xb8)) = c;
-  *((u32 *) (((u8 *) arg0) + 0xbc)) = b;
-  ((u8 *) arg0)[1] = 1;
-  ((u8 *) arg0)[0xa8] = 1;
-  ((u8 *) arg0)[2] = 1;
-  func_02128880((u8 *) arg0, 0);
+ u8 *p=(u8*)arg0;
+ char buf[16];
+ u32 c,b,a;
+ if (!p) {func_0212bda8(data_0215ccac);return;}
+ func_0212824c(p);
+ if(func_0212e5d4(arg1,arg2,*(u32*)(p+0xac),&a,&c,&b)) return;
+ if(!*(u32*)(p+8)) {
+ s32 size=16;
+ func_0212bf38(arg1,arg2,buf,size);
+ func_0212be08(data_0215ccd8,buf);
+ *(s16*)(p+0x60)=size-17;
+ p[1]=6;
+ return;
+ }
+ *(u32*)(p+0xb0)=*(u32*)(p+0xac);
+ *(u32*)(p+0xb4)=a;
+ *(u32*)(p+0xb8)=c;
+ *(u32*)(p+0xbc)=b;
+ p[1]=1;p[0xa8]=1;p[2]=1;
+ func_02128880(p,0);
 }
 #pragma pop
