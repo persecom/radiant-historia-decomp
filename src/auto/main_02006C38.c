@@ -91,16 +91,17 @@ void func_02006c38(u8 *lock, u32 requiredKind) {
     func_0200813c(interruptState);
 }
 
-void func_02006d10(u8 *arg0, u8 *arg1) {
-    u8 *tail = *(u8 **)(arg0 + 0x8c);
+/* Append a mutex to its owning thread's doubly linked mutex list. */
+void func_02006d10(u8 *thread, u8 *mutex) {
+    u8 *tail = *(u8 **)(thread + THREAD_OWNED_MUTEX_LIST + THREAD_QUEUE_TAIL_OFFSET);
     if (tail == NULL) {
-        *(u8 **)(arg0 + 0x88) = arg1;
+        *(u8 **)(thread + THREAD_OWNED_MUTEX_LIST) = mutex;
     } else {
-        *(u8 **)(tail + 0x10) = arg1;
+        *(u8 **)(tail + MUTEX_OWNED_NEXT) = mutex;
     }
-    *(u8 **)(arg1 + 0x14) = tail;
-    *(u8 **)(arg1 + 0x10) = NULL;
-    *(u8 **)(arg0 + 0x8c) = arg1;
+    *(u8 **)(mutex + MUTEX_OWNED_PREVIOUS) = tail;
+    *(u8 **)(mutex + MUTEX_OWNED_NEXT) = NULL;
+    *(u8 **)(thread + THREAD_OWNED_MUTEX_LIST + THREAD_QUEUE_TAIL_OFFSET) = mutex;
 }
 
 void func_02006d34(u8 *thread, u8 *mutex) {
