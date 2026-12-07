@@ -243,11 +243,12 @@ s32 func_020e25fc(u32 panelIndex, u32 messageId, u32 show) {
     return 0;
 }
 
-void func_020e267c(void *arg0, u32 arg1, u32 arg2, u32 arg3) {
-    u8 *p = *(u8 **)((u8 *)arg0 + 4);
-    *(u32 *)(p + 0x44) = arg1 << 12;
-    *(u32 *)(p + 0x48) = arg2 << 12;
-    *(u32 *)(p + 0x4c) = arg3 << 12;
+/* Set the panel window's position, converting integer coordinates to 20.12 fixed point. */
+void func_020e267c(void *panel, u32 x, u32 y, u32 z) {
+    u8 *window = *(u8 **)((u8 *)panel + BATTLE_TEXT_PANEL_WINDOW);
+    *(u32 *)(window + BATTLE_TEXT_POSITION_X) = x << BATTLE_TEXT_POSITION_SHIFT;
+    *(u32 *)(window + BATTLE_TEXT_POSITION_Y) = y << BATTLE_TEXT_POSITION_SHIFT;
+    *(u32 *)(window + BATTLE_TEXT_POSITION_Z) = z << BATTLE_TEXT_POSITION_SHIFT;
 }
 
 /* Show an action's item or skill name, unless its default message suppresses the panel. */
