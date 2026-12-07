@@ -3,6 +3,12 @@
 #ifndef COMMON_H
 #define COMMON_H
 
+/* Entry zero of each 2D background palette supplies the backdrop color. */
+enum BackdropPalette {
+    BACKDROP_ENGINE_MAIN = 0, BACKDROP_ENGINE_SUB = 1,
+    BACKDROP_PALETTE_MAIN = 0x05000000, BACKDROP_PALETTE_SUB = 0x05000400
+};
+
 /* ARM946 protection-region size encoding starts at 4 KiB; bit zero enables it. */
 enum OsProtectionRegionEncoding {
     OS_PROTECTION_REGION_4KB = 0x16,
