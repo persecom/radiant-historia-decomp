@@ -84,7 +84,7 @@
     op = arg1[0];
     switch (op)
     {
-#include "fn_0202318c_p2.inc"
-#include "fn_0202318c_p3.inc"
-#include "fn_0202318c_p4.inc"
-#include "fn_0202318c_p5.inc"
+      default:
+        break;
+      }
+      return 0;
