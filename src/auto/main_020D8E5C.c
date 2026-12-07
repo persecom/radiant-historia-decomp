@@ -289,147 +289,148 @@ void func_020d91bc(s32 mode) {
 #pragma push
 #pragma optimization_level 3
 void func_020d93b8(void) {
-    u8 *p = data_02160258;
-    s16 timer;
+    /* Advance battle camera motion, yaw return and shake, then apply its position. */
+    u8 *camera = data_02160258;
+    s16 shakeFrames;
 
-    if (*(s32 *)(p + 0x5c) == 1) {
+    if (*(s32 *)(camera + BATTLE_CAMERA_MODE) == 1) {
         return;
     }
 
-    switch (*(s32 *)(p + 0x5c)) {
+    switch (*(s32 *)(camera + BATTLE_CAMERA_MODE)) {
     case 2: {
-        s32 dx = (*(s32 *)p - *(s32 *)(p + 12)) / 5;
-        s32 dz;
-        *(s32 *)p -= dx;
-        dz = (*(s32 *)(p + 8) - *(s32 *)(p + 20)) / 5;
-        *(s32 *)(p + 8) -= dz;
+        s32 deltaX = (*(s32 *)camera - *(s32 *)(camera + 12)) / 5;
+        s32 deltaZ;
+        *(s32 *)camera -= deltaX;
+        deltaZ = (*(s32 *)(camera + 8) - *(s32 *)(camera + 20)) / 5;
+        *(s32 *)(camera + 8) -= deltaZ;
         break;
     }
     case 3: {
-        u8 *q;
-        s32 dx;
-        s32 dz;
+        u8 *updatedCamera;
+        s32 deltaX;
+        s32 deltaZ;
         func_020d9ea8(0, 0);
-        q = data_02160258;
-        dx = (*(s32 *)q - *(s32 *)(q + 12)) / 5;
-        *(s32 *)q -= dx;
-        dz = (*(s32 *)(q + 8) - *(s32 *)(q + 20)) / 5;
-        *(s32 *)(q + 8) -= dz;
-        *(s32 *)(q + 4) -= (*(s32 *)(q + 4) - *(s32 *)(q + 16)) / 4;
-        if ((dx < 0 ? -dx : dx) < 0x1000 && (dz < 0 ? -dz : dz) < 0x1000) {
-            func_020d91bc(4);
-            *(s32 *)(p + 0x84) = 0;
+        updatedCamera = data_02160258;
+        deltaX = (*(s32 *)updatedCamera - *(s32 *)(updatedCamera + 12)) / 5;
+        *(s32 *)updatedCamera -= deltaX;
+        deltaZ = (*(s32 *)(updatedCamera + 8) - *(s32 *)(updatedCamera + 20)) / 5;
+        *(s32 *)(updatedCamera + 8) -= deltaZ;
+        *(s32 *)(updatedCamera + 4) -= (*(s32 *)(updatedCamera + 4) - *(s32 *)(updatedCamera + 16)) / 4;
+        if ((deltaX < 0 ? -deltaX : deltaX) < 0x1000 && (deltaZ < 0 ? -deltaZ : deltaZ) < 0x1000) {
+            BattleCamera_SetMode(4);
+            *(s32 *)(camera + 0x84) = 0;
         }
         break;
     }
     case 4: {
-        s32 dx = (*(s32 *)p - *(s32 *)(p + 12)) / 5;
-        s32 dz;
-        *(s32 *)p -= dx;
-        dz = (*(s32 *)(p + 8) - *(s32 *)(p + 20)) / 5;
-        *(s32 *)(p + 8) -= dz;
-        if ((dx < 0 ? -dx : dx) < 0x1000 && (dz < 0 ? -dz : dz) < 0x1000) {
-            *(s32 *)(p + 0x84) = 0;
+        s32 deltaX = (*(s32 *)camera - *(s32 *)(camera + 12)) / 5;
+        s32 deltaZ;
+        *(s32 *)camera -= deltaX;
+        deltaZ = (*(s32 *)(camera + 8) - *(s32 *)(camera + 20)) / 5;
+        *(s32 *)(camera + 8) -= deltaZ;
+        if ((deltaX < 0 ? -deltaX : deltaX) < 0x1000 && (deltaZ < 0 ? -deltaZ : deltaZ) < 0x1000) {
+            *(s32 *)(camera + 0x84) = 0;
         }
         break;
     }
     case 12: {
-        s32 dx = (*(s32 *)p - *(s32 *)(p + 12)) / 5;
-        s32 dz;
-        *(s32 *)p -= dx;
-        dz = (*(s32 *)(p + 8) - *(s32 *)(p + 20)) / 5;
-        *(s32 *)(p + 8) -= dz;
-        if ((dx < 0 ? -dx : dx) < 0x1000 && (dz < 0 ? -dz : dz) < 0x1000) {
-            func_020d91bc(13);
-            *(s32 *)(p + 0x84) = 0;
+        s32 deltaX = (*(s32 *)camera - *(s32 *)(camera + 12)) / 5;
+        s32 deltaZ;
+        *(s32 *)camera -= deltaX;
+        deltaZ = (*(s32 *)(camera + 8) - *(s32 *)(camera + 20)) / 5;
+        *(s32 *)(camera + 8) -= deltaZ;
+        if ((deltaX < 0 ? -deltaX : deltaX) < 0x1000 && (deltaZ < 0 ? -deltaZ : deltaZ) < 0x1000) {
+            BattleCamera_SetMode(13);
+            *(s32 *)(camera + 0x84) = 0;
         }
         break;
     }
     case 5: {
-        u8 *q;
-        s32 dx;
-        s32 dz;
+        u8 *updatedCamera;
+        s32 deltaX;
+        s32 deltaZ;
         func_020d9ea8(0, 0);
-        q = data_02160258;
-        dx = (*(s32 *)q - *(s32 *)(q + 12)) / 5;
-        *(s32 *)q -= dx;
-        dz = (*(s32 *)(q + 8) - *(s32 *)(q + 20)) / 5;
-        *(s32 *)(q + 8) -= dz;
+        updatedCamera = data_02160258;
+        deltaX = (*(s32 *)updatedCamera - *(s32 *)(updatedCamera + 12)) / 5;
+        *(s32 *)updatedCamera -= deltaX;
+        deltaZ = (*(s32 *)(updatedCamera + 8) - *(s32 *)(updatedCamera + 20)) / 5;
+        *(s32 *)(updatedCamera + 8) -= deltaZ;
         break;
     }
     case 6: {
-        u8 *q;
-        s32 d;
+        u8 *updatedCamera;
+        s32 axisDelta;
         func_020d9ea8(0, 0);
-        q = data_02160258;
-        d = *(s32 *)q - *(s32 *)(q + 12);
-        *(s32 *)q -= d / 8;
-        d = *(s32 *)(q + 8) - *(s32 *)(q + 20);
-        *(s32 *)(q + 8) -= d / 8;
-        d = *(s32 *)(q + 4) - *(s32 *)(q + 16);
-        *(s32 *)(q + 4) -= d / 4;
+        updatedCamera = data_02160258;
+        axisDelta = *(s32 *)updatedCamera - *(s32 *)(updatedCamera + 12);
+        *(s32 *)updatedCamera -= axisDelta / 8;
+        axisDelta = *(s32 *)(updatedCamera + 8) - *(s32 *)(updatedCamera + 20);
+        *(s32 *)(updatedCamera + 8) -= axisDelta / 8;
+        axisDelta = *(s32 *)(updatedCamera + 4) - *(s32 *)(updatedCamera + 16);
+        *(s32 *)(updatedCamera + 4) -= axisDelta / 4;
         break;
     }
     case 7: {
-        s32 dy = *(s32 *)(p + 4) - *(s32 *)(p + 16);
-        u8 *q;
-        s32 dx;
-        s32 dz;
-        if (dy < 0x1000) {
-            *(s32 *)(p + 4) = *(s32 *)(p + 16);
+        s32 deltaY = *(s32 *)(camera + 4) - *(s32 *)(camera + 16);
+        u8 *updatedCamera;
+        s32 deltaX;
+        s32 deltaZ;
+        if (deltaY < 0x1000) {
+            *(s32 *)(camera + 4) = *(s32 *)(camera + 16);
         } else {
-            *(s32 *)(p + 4) -= dy >> 2;
+            *(s32 *)(camera + 4) -= deltaY >> 2;
         }
-        q = data_02160258;
-        dx = (*(s32 *)q - *(s32 *)(q + 12)) / 5;
-        *(s32 *)q -= dx;
-        dz = (*(s32 *)(q + 8) - *(s32 *)(q + 20)) / 5;
-        *(s32 *)(q + 8) -= dz;
+        updatedCamera = data_02160258;
+        deltaX = (*(s32 *)updatedCamera - *(s32 *)(updatedCamera + 12)) / 5;
+        *(s32 *)updatedCamera -= deltaX;
+        deltaZ = (*(s32 *)(updatedCamera + 8) - *(s32 *)(updatedCamera + 20)) / 5;
+        *(s32 *)(updatedCamera + 8) -= deltaZ;
         break;
     }
     case 8: {
         s32 height;
         s32 x, y, z;
-        s32 z0 = *(s32 *)(p + 0x38);
-        *(s32 *)(p + 0x34) += 0x40000;
-        *(s32 *)(p + 0x38) = z0;
-        height = *(s32 *)(p + 0x34) >> 12;
+        s32 savedZ = *(s32 *)(camera + 0x38);
+        *(s32 *)(camera + 0x34) += 0x40000;
+        *(s32 *)(camera + 0x38) = savedZ;
+        height = *(s32 *)(camera + 0x34) >> 12;
         if (height >= 200 && height <= 300) {
-            *(s32 *)(p + 0x34) = 0x4b0000;
+            *(s32 *)(camera + 0x34) = 0x4b0000;
         }
-        if ((*(s32 *)(p + 0x34) >> 12) > 1864) {
-            *(s32 *)(p + 0x34) = 1864 << 12;
+        if ((*(s32 *)(camera + 0x34) >> 12) > 1864) {
+            *(s32 *)(camera + 0x34) = 1864 << 12;
         }
-        z = *(s32 *)(p + 0x38);
-        y = *(s32 *)(p + 0x34);
-        x = *(s32 *)(p + 0x30);
-        *(s32 *)(p + 0x0) = x;
-        *(s32 *)(p + 0x4) = y;
-        *(s32 *)(p + 0x8) = z;
+        z = *(s32 *)(camera + 0x38);
+        y = *(s32 *)(camera + 0x34);
+        x = *(s32 *)(camera + 0x30);
+        *(s32 *)(camera + 0x0) = x;
+        *(s32 *)(camera + 0x4) = y;
+        *(s32 *)(camera + 0x8) = z;
         break;
     }
     case 9: {
-        s32 x = *(s32 *)(p + 0x30);
-        s32 z = *(s32 *)(p + 0x38);
-        *(s32 *)(p + 0x0) = x;
-        *(s32 *)(p + 0x4) = 0x41000;
-        *(s32 *)(p + 0x8) = z;
+        s32 x = *(s32 *)(camera + 0x30);
+        s32 z = *(s32 *)(camera + 0x38);
+        *(s32 *)(camera + 0x0) = x;
+        *(s32 *)(camera + 0x4) = BATTLE_CAMERA_HEIGHT_MAX_FX;
+        *(s32 *)(camera + 0x8) = z;
         break;
     }
     case 10: {
-        s32 dx = (*(s32 *)p - *(s32 *)(p + 12)) / 5;
-        s32 dz;
-        *(s32 *)p -= dx;
-        dz = (*(s32 *)(p + 8) - *(s32 *)(p + 20)) / 5;
-        *(s32 *)(p + 8) -= dz;
+        s32 deltaX = (*(s32 *)camera - *(s32 *)(camera + 12)) / 5;
+        s32 deltaZ;
+        *(s32 *)camera -= deltaX;
+        deltaZ = (*(s32 *)(camera + 8) - *(s32 *)(camera + 20)) / 5;
+        *(s32 *)(camera + 8) -= deltaZ;
         break;
     }
     case 11: {
-        s32 dx = (*(s32 *)p - *(s32 *)(p + 12)) / 5;
-        s32 dz;
-        *(s32 *)p -= dx;
-        dz = (*(s32 *)(p + 8) - *(s32 *)(p + 20)) / 5;
-        *(s32 *)(p + 8) -= dz;
+        s32 deltaX = (*(s32 *)camera - *(s32 *)(camera + 12)) / 5;
+        s32 deltaZ;
+        *(s32 *)camera -= deltaX;
+        deltaZ = (*(s32 *)(camera + 8) - *(s32 *)(camera + 20)) / 5;
+        *(s32 *)(camera + 8) -= deltaZ;
         break;
     }
     case 0:
@@ -438,62 +439,62 @@ void func_020d93b8(void) {
         break;
     }
 
-    if ((*(u32 *)(p + 0x7c) & 0x40) && gCameraYaw != 0x8000) {
-        if (gCameraYaw > 0x8000) {
+    if ((*(u32 *)(camera + BATTLE_CAMERA_FLAGS) & BATTLE_CAMERA_RETURN_YAW) && gCameraYaw != CAMERA_HALF_TURN) {
+        if (gCameraYaw > CAMERA_HALF_TURN) {
             gCameraYaw -= 108;
-            if (*(volatile u16 *)&gCameraYaw < 0x8000) {
-                gCameraYaw = 0x8000;
+            if (*(volatile u16 *)&gCameraYaw < CAMERA_HALF_TURN) {
+                gCameraYaw = CAMERA_HALF_TURN;
             }
         } else {
             gCameraYaw += 108;
-            if (*(volatile u16 *)&gCameraYaw > 0x8000) {
-                gCameraYaw = 0x8000;
+            if (*(volatile u16 *)&gCameraYaw > CAMERA_HALF_TURN) {
+                gCameraYaw = CAMERA_HALF_TURN;
             }
         }
     }
 
-    timer = *(s16 *)(p + 0x76);
-    if (timer != 0) {
-        if (timer == -1) {
-            s32 idx = (((s32)gCameraYaw) >> 4) * 2;
-            s32 cosv = gSinCosTable[((((s32)gCameraYaw) >> 4) * 2) + 1];
-            s32 dx = (*(u16 *)(p + 0x78) != 0) ? (s32)Rand16_020d9a08(gLcgState, *(u16 *)(p + 0x78) * 2) - *(u16 *)(p + 0x78) : 0;
-            s32 sinv;
-            s32 dz;
-            *(s32 *)(p + 0) += cosv * dx;
-            sinv = gSinCosTable[idx];
-            dz = (*(u16 *)(p + 0x78) != 0) ? (s32)Rand16_020d9a08(gLcgState, *(u16 *)(p + 0x78) * 2) - *(u16 *)(p + 0x78) : 0;
-            *(s32 *)(p + 8) += sinv * dz;
+    shakeFrames = *(s16 *)(camera + CAMERA_SHAKE_TIMER);
+    if (shakeFrames != 0) {
+        if (shakeFrames == CAMERA_SHAKE_CONTINUOUS) {
+            s32 angleIndex = (((s32)gCameraYaw) >> 4) * 2;
+            s32 yawCosine = gSinCosTable[((((s32)gCameraYaw) >> 4) * 2) + 1];
+            s32 deltaX = (*(u16 *)(camera + CAMERA_SHAKE_AMPLITUDE) != 0) ? (s32)Rand16_020d9a08(gLcgState, *(u16 *)(camera + CAMERA_SHAKE_AMPLITUDE) * 2) - *(u16 *)(camera + CAMERA_SHAKE_AMPLITUDE) : 0;
+            s32 yawSine;
+            s32 deltaZ;
+            *(s32 *)(camera + 0) += yawCosine * deltaX;
+            yawSine = gSinCosTable[angleIndex];
+            deltaZ = (*(u16 *)(camera + CAMERA_SHAKE_AMPLITUDE) != 0) ? (s32)Rand16_020d9a08(gLcgState, *(u16 *)(camera + CAMERA_SHAKE_AMPLITUDE) * 2) - *(u16 *)(camera + CAMERA_SHAKE_AMPLITUDE) : 0;
+            *(s32 *)(camera + 8) += yawSine * deltaZ;
         } else {
-            if (*(u16 *)(p + 0x78) == 0) {
-                s32 idx = (((s32)gCameraYaw) >> 4) * 2;
-                s32 cosv = gSinCosTable[((((s32)gCameraYaw) >> 4) * 2) + 1];
-                s32 dx = (*(s16 *)(p + 0x76) != 0) ? (s32)Rand16_020d9a08(gLcgState, *(s16 *)(p + 0x76) * 2) - *(s16 *)(p + 0x76) : 0;
-                s32 sinv;
-                s32 dz;
-                *(s32 *)(p + 0) += cosv * dx;
-                sinv = gSinCosTable[idx];
-                dz = (*(s16 *)(p + 0x76) != 0) ? (s32)Rand16_020d9a08(gLcgState, *(s16 *)(p + 0x76) * 2) - *(s16 *)(p + 0x76) : 0;
-                *(s32 *)(p + 8) += sinv * dz;
+            if (*(u16 *)(camera + CAMERA_SHAKE_AMPLITUDE) == 0) {
+                s32 angleIndex = (((s32)gCameraYaw) >> 4) * 2;
+                s32 yawCosine = gSinCosTable[((((s32)gCameraYaw) >> 4) * 2) + 1];
+                s32 deltaX = (*(s16 *)(camera + CAMERA_SHAKE_TIMER) != 0) ? (s32)Rand16_020d9a08(gLcgState, *(s16 *)(camera + CAMERA_SHAKE_TIMER) * 2) - *(s16 *)(camera + CAMERA_SHAKE_TIMER) : 0;
+                s32 yawSine;
+                s32 deltaZ;
+                *(s32 *)(camera + 0) += yawCosine * deltaX;
+                yawSine = gSinCosTable[angleIndex];
+                deltaZ = (*(s16 *)(camera + CAMERA_SHAKE_TIMER) != 0) ? (s32)Rand16_020d9a08(gLcgState, *(s16 *)(camera + CAMERA_SHAKE_TIMER) * 2) - *(s16 *)(camera + CAMERA_SHAKE_TIMER) : 0;
+                *(s32 *)(camera + 8) += yawSine * deltaZ;
             } else {
-                s32 idx = (((s32)gCameraYaw) >> 4) * 2;
-                s32 cosv = gSinCosTable[((((s32)gCameraYaw) >> 4) * 2) + 1];
-                s32 dx = (*(u16 *)(p + 0x78) != 0) ? (s32)Rand16_020d9a08(gLcgState, *(u16 *)(p + 0x78) * 2) - *(u16 *)(p + 0x78) : 0;
-                s32 sinv;
-                s32 dz;
-                *(s32 *)(p + 0) += cosv * dx;
-                sinv = gSinCosTable[idx];
-                dz = (*(u16 *)(p + 0x78) != 0) ? (s32)Rand16_020d9a08(gLcgState, *(u16 *)(p + 0x78) * 2) - *(u16 *)(p + 0x78) : 0;
-                *(s32 *)(p + 8) += sinv * dz;
+                s32 angleIndex = (((s32)gCameraYaw) >> 4) * 2;
+                s32 yawCosine = gSinCosTable[((((s32)gCameraYaw) >> 4) * 2) + 1];
+                s32 deltaX = (*(u16 *)(camera + CAMERA_SHAKE_AMPLITUDE) != 0) ? (s32)Rand16_020d9a08(gLcgState, *(u16 *)(camera + CAMERA_SHAKE_AMPLITUDE) * 2) - *(u16 *)(camera + CAMERA_SHAKE_AMPLITUDE) : 0;
+                s32 yawSine;
+                s32 deltaZ;
+                *(s32 *)(camera + 0) += yawCosine * deltaX;
+                yawSine = gSinCosTable[angleIndex];
+                deltaZ = (*(u16 *)(camera + CAMERA_SHAKE_AMPLITUDE) != 0) ? (s32)Rand16_020d9a08(gLcgState, *(u16 *)(camera + CAMERA_SHAKE_AMPLITUDE) * 2) - *(u16 *)(camera + CAMERA_SHAKE_AMPLITUDE) : 0;
+                *(s32 *)(camera + 8) += yawSine * deltaZ;
             }
-            (*(s16 *)(p + 0x76))--;
+            (*(s16 *)(camera + CAMERA_SHAKE_TIMER))--;
         }
     }
 
-    if (*(s32 *)(p + 4) < 0x30000) {
-        *(s32 *)(p + 4) = 0x30000;
+    if (*(s32 *)(camera + 4) < BATTLE_CAMERA_HEIGHT_MIN_FX) {
+        *(s32 *)(camera + 4) = BATTLE_CAMERA_HEIGHT_MIN_FX;
     }
-    func_020f4668(p);
+    func_020f4668(camera);
 }
 #pragma pop
 /* Submit a shaken camera position without changing the controller's base position. */
