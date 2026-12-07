@@ -4344,7 +4344,8 @@ enum BattleCommandFogLayout {
 
 /* Battle AI script counters cycle through values zero to thirty. */
 enum BattleBrainCounterLayout {
-    BATTLE_BRAIN_CYCLIC_COUNTER = 0xe, BATTLE_BRAIN_COUNTER_MAX = 30
+    BATTLE_BRAIN_CYCLIC_COUNTER = 0xe, BATTLE_BRAIN_COUNTER_MAX = 30,
+    BATTLE_BRAIN_WORK_BYTES = 0x28
 };
 enum BattleActorLayout {
     BATTLE_ACTOR_FLAGS = 0x80,
