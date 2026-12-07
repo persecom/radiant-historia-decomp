@@ -37,21 +37,20 @@ void func_02130300(void *bs, u8 *hdr, s32 bit_alloc[][32], s32 scalefactor[][3][
   s32 nch = *((s32 *) (hdr + 0x4));
   s32 jsbound = *((s32 *) (hdr + 0x14));
   u8 *alloc_tbl = *((u8 **) (hdr + 0x18));
-  int new_var5;
-  int new_var10;
-  int new_var11;
-  s32 new_var4;
-  s32 new_var8;
-  s32 new_var2;
+  int sample0;
+  int digit;
+  int remainder;
+  int scaled;
+  s32 sample2;
+  s32 sample1;
   for (sb = 0; sb < sblimit; sb++)
   {
     for (ch = 0; (ch < ((sb < jsbound) ? (nch) : (1))) != 0; ch++)
     {
       s32 ba = bit_alloc[ch][sb];
-      new_var2 = ba;
       if (ba != 0)
       {
-        s32 *entry = (s32 *) ((alloc_tbl + (sb * 0x180)) + (new_var2 * 0x18));
+        s32 *entry = (s32 *) ((alloc_tbl + (sb * 0x180)) + (ba * 0x18));
         long d = entry[5];
         long c = entry[4];
         s32 sf = sf_table[scalefactor[ch][gr][sb]];
@@ -72,14 +71,14 @@ void func_02130300(void *bs, u8 *hdr, s32 bit_alloc[][32], s32 scalefactor[][3][
           else
           {
             s16 *row;
-            new_var5 = func_0212f3fc(bs, bits);
-            new_var5 = ((new_var5 * c) + d) >> 2;
-            samples[ch][0][sb] = (s16) ((new_var5 * sf) >> 16);
+            sample0 = func_0212f3fc(bs, bits);
+            sample0 = ((sample0 * c) + d) >> 2;
+            samples[ch][0][sb] = (s16) ((sample0 * sf) >> 16);
             row = &samples[ch][0][sb];
-            new_var8 = func_0212f3fc(bs, bits);
-            row[0x20] = (s16) (((((new_var8 * c) + d) >> 2) * sf) >> 16);
-            new_var4 = func_0212f3fc(bs, bits);
-            row[0x40] = (s16) (((((new_var4 * c) + d) >> 2) * sf) >> 16);
+            sample1 = func_0212f3fc(bs, bits);
+            row[0x20] = (s16) (((((sample1 * c) + d) >> 2) * sf) >> 16);
+            sample2 = func_0212f3fc(bs, bits);
+            row[0x40] = (s16) (((((sample2 * c) + d) >> 2) * sf) >> 16);
           }
         }
         else
@@ -106,8 +105,9 @@ void func_02130300(void *bs, u8 *hdr, s32 bit_alloc[][32], s32 scalefactor[][3][
           else
             if (steps == 9)
           {
-            new_var11 = (((code % 9) * c) + d) >> 2;
-            samples[ch][0][sb] = (s16) ((new_var11 * sf) >> 16);
+            digit = code % 9;
+            scaled = ((digit * c) + d) >> 2;
+            samples[ch][0][sb] = (s16) ((scaled * sf) >> 16);
             code /= 9;
             samples[ch][1][sb] = (s16) ((((((code % 9) * c) + d) >> 2) * sf) >> 16);
             code /= 9;
@@ -117,8 +117,8 @@ void func_02130300(void *bs, u8 *hdr, s32 bit_alloc[][32], s32 scalefactor[][3][
           {
             for (j = 0; j < 3; j++)
             {
-              new_var10 = (0, code % steps);
-              samples[ch][j][sb] = (s16) (((((new_var10 * c) + d) >> 2) * sf) >> 16);
+              remainder = code % steps;
+              samples[ch][j][sb] = (s16) (((((remainder * c) + d) >> 2) * sf) >> 16);
               code /= steps;
             }
 
