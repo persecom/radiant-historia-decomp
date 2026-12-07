@@ -230,161 +230,162 @@ extern s32 func_020f1b70(u8 *, s32);
 extern void func_020f18ec(u8 *, s32);
 extern char data_02151d10[], data_02151d20[], data_02151d24[], data_02151d28[], data_02151d30[], data_02151d44[], data_02151d48[];
 void func_0210b080(u8 *);
-s32 func_020f0154(u16 arg0) {
-    u8 flag = 0;
-    s32 tmp;
-    void *file = NULL;
-    u8 *mgr = NULL;
-    u8 *node = NULL;
+/* Load a scene model and its animation slots from CSV metadata, then register the resource. */
+s32 func_020f0154(u16 resourceId) {
+    u8 compressedModel = 0;
+    s32 animationLoaded;
+    void *csv = NULL;
+    u8 *modelInstance = NULL;
+    u8 *resourceNode = NULL;
     s32 zero = 0;
-    volatile s32 result;
-    char name[50];
-    char path[50];
-    s32 found;
-    char *p;
+    volatile s32 loadResult;
+    char modelPath[SCENE_MODEL_RESOURCE_PATH_BYTES];
+    char texturePath[SCENE_MODEL_RESOURCE_PATH_BYTES];
+    s32 matchingRow;
+    char *extension;
 
     if (!data_02160af0) return 0;
 
-    ((s32 *)&data_02160af0)[1] = 0;
-    ((s32 *)&data_02160af0)[2] = 0;
-    ((s32 *)&data_02160af0)[3] = 0;
-    ((s32 *)&data_02160af0)[4] = 0;
-    ((s32 *)&data_02160af0)[7] = 0;
-    mgr = func_0210af8c();
+    ((s32 *)&data_02160af0)[SCENE_MODEL_CSV_MODEL_PATH_WORD] = 0;
+    ((s32 *)&data_02160af0)[SCENE_MODEL_CSV_TEXTURE_PATH_WORD] = 0;
+    ((s32 *)&data_02160af0)[SCENE_MODEL_CSV_ANIMATION_A_WORD] = 0;
+    ((s32 *)&data_02160af0)[SCENE_MODEL_CSV_ANIMATION_B_WORD] = 0;
+    ((s32 *)&data_02160af0)[SCENE_MODEL_CSV_SCALE_WORD] = 0;
+    modelInstance = func_0210af8c();
     func_02108ffc();
 
-    if (arg0 != 0 && arg0 < 1000) {
-        func_02005e80(name, data_02151d10);
-        file = func_021092d8(name);
-        if (!file) { mgr = mgr; }
-        found = func_02092ab0(file, arg0);
-        if (found != -1) {
-            ((s32 *)&data_02160af0)[1] = func_0210cd20(file, 0);
-            ((s32 *)&data_02160af0)[2] = func_0210cd20(file, 0);
-            ((s32 *)&data_02160af0)[3] = func_0210cd20(file, 0);
-            ((s32 *)&data_02160af0)[4] = func_0210cd20(file, 0);
-            ((s32 *)&data_02160af0)[7] = func_0210cdfc(file, 0);
+    if (resourceId != 0 && resourceId < 1000) {
+        func_02005e80(modelPath, data_02151d10);
+        csv = func_021092d8(modelPath);
+        if (!csv) { modelInstance = modelInstance; }
+        matchingRow = func_02092ab0(csv, resourceId);
+        if (matchingRow != -1) {
+            ((s32 *)&data_02160af0)[SCENE_MODEL_CSV_MODEL_PATH_WORD] = func_0210cd20(csv, 0);
+            ((s32 *)&data_02160af0)[SCENE_MODEL_CSV_TEXTURE_PATH_WORD] = func_0210cd20(csv, 0);
+            ((s32 *)&data_02160af0)[SCENE_MODEL_CSV_ANIMATION_A_WORD] = func_0210cd20(csv, 0);
+            ((s32 *)&data_02160af0)[SCENE_MODEL_CSV_ANIMATION_B_WORD] = func_0210cd20(csv, 0);
+            ((s32 *)&data_02160af0)[SCENE_MODEL_CSV_SCALE_WORD] = func_0210cdfc(csv, 0);
         }
-        func_02005e80(name, data_02151d20, ((s32 *)&data_02160af0)[1]);
-        func_02005e80(path, data_02151d24, ((s32 *)&data_02160af0)[2]);
-        p = name;
-        for (;;) { if (*p == '.') break; p++; }
-        if (func_020123f0(p, data_02151d28) == 0) {
-            flag = 1;
+        func_02005e80(modelPath, data_02151d20, ((s32 *)&data_02160af0)[SCENE_MODEL_CSV_MODEL_PATH_WORD]);
+        func_02005e80(texturePath, data_02151d24, ((s32 *)&data_02160af0)[SCENE_MODEL_CSV_TEXTURE_PATH_WORD]);
+        extension = modelPath;
+        for (;;) { if (*extension == '.') break; extension++; }
+        if (func_020123f0(extension, data_02151d28) == 0) {
+            compressedModel = 1;
         }
-        if (flag == 0) {
-            func_0210b8f8(mgr, (u32)name, (u32)path, 0);
+        if (compressedModel == 0) {
+            func_0210b8f8(modelInstance, (u32)modelPath, (u32)texturePath, 0);
         } else {
-            func_0210ba48(mgr, (u32)name, (u32)path, 0);
+            func_0210ba48(modelInstance, (u32)modelPath, (u32)texturePath, 0);
         }
         func_02108ffc();
-        func_0210b0ac(mgr);
-    } else if (arg0 > 0x2710 && arg0 < 0x2b01) {
-        func_02005e80(name, data_02151d30);
-        file = func_021092d8(name);
-        if (!file) { mgr = mgr; }
-        found = func_02092ab0(file, arg0);
-        if (found != -1) {
-            ((s32 *)&data_02160af0)[1] = func_0210cd20(file, 0);
-            ((s32 *)&data_02160af0)[2] = func_0210cd20(file, 0);
-            ((s32 *)&data_02160af0)[3] = func_0210cd20(file, 0);
-            ((s32 *)&data_02160af0)[4] = func_0210cd20(file, 0);
-            ((s32 *)&data_02160af0)[7] = func_0210cdfc(file, 0);
+        func_0210b0ac(modelInstance);
+    } else if (resourceId > 0x2710 && resourceId < 0x2b01) {
+        func_02005e80(modelPath, data_02151d30);
+        csv = func_021092d8(modelPath);
+        if (!csv) { modelInstance = modelInstance; }
+        matchingRow = func_02092ab0(csv, resourceId);
+        if (matchingRow != -1) {
+            ((s32 *)&data_02160af0)[SCENE_MODEL_CSV_MODEL_PATH_WORD] = func_0210cd20(csv, 0);
+            ((s32 *)&data_02160af0)[SCENE_MODEL_CSV_TEXTURE_PATH_WORD] = func_0210cd20(csv, 0);
+            ((s32 *)&data_02160af0)[SCENE_MODEL_CSV_ANIMATION_A_WORD] = func_0210cd20(csv, 0);
+            ((s32 *)&data_02160af0)[SCENE_MODEL_CSV_ANIMATION_B_WORD] = func_0210cd20(csv, 0);
+            ((s32 *)&data_02160af0)[SCENE_MODEL_CSV_SCALE_WORD] = func_0210cdfc(csv, 0);
         }
-        func_02005e80(name, data_02151d44, ((s32 *)&data_02160af0)[1]);
-        func_02005e80(path, data_02151d48, ((s32 *)&data_02160af0)[2]);
-        func_0210bbc8(mgr, (u32)name, (u32)path, 0);
-        func_02120c34(*(u8 **)(mgr + 0x54), 1);
-        func_0210b080(mgr);
+        func_02005e80(modelPath, data_02151d44, ((s32 *)&data_02160af0)[SCENE_MODEL_CSV_MODEL_PATH_WORD]);
+        func_02005e80(texturePath, data_02151d48, ((s32 *)&data_02160af0)[SCENE_MODEL_CSV_TEXTURE_PATH_WORD]);
+        func_0210bbc8(modelInstance, (u32)modelPath, (u32)texturePath, 0);
+        func_02120c34(*(u8 **)(modelInstance + 0x54), 1);
+        func_0210b080(modelInstance);
         func_02108ffc();
     }
 
-    *(u8 *)(mgr + 0x134) = 0;
-    *(u16 *)(mgr + 0x1b8) = arg0;
-    SetScale_020f0154(mgr, ((s32 *)&data_02160af0)[7]);
-    *(u32 *)(mgr + 0xf4) = 1;
-    *(u16 *)(mgr + 0x94) = 0x8000;
-    *(u16 *)(mgr + 0x96) = 0x8000;
-    *(u32 *)(mgr + 0xf4) = 1;
-    *(u32 *)(mgr + 0xf8) = 1;
-    node = func_0210c594(0x58, data_02155c3c);
+    *(u8 *)(modelInstance + 0x134) = 0;
+    *(u16 *)(modelInstance + SCENE_MODEL_RESOURCE_ID) = resourceId;
+    SetScale_020f0154(modelInstance, ((s32 *)&data_02160af0)[SCENE_MODEL_CSV_SCALE_WORD]);
+    *(u32 *)(modelInstance + 0xf4) = 1;
+    *(u16 *)(modelInstance + 0x94) = 0x8000;
+    *(u16 *)(modelInstance + 0x96) = 0x8000;
+    *(u32 *)(modelInstance + 0xf4) = 1;
+    *(u32 *)(modelInstance + 0xf8) = 1;
+    resourceNode = func_0210c594(SCENE_MODEL_INSTANCE_BYTES, data_02155c3c);
     func_02108ffc();
-    *(u32 *)(node + 0x10) = arg0;
+    *(u32 *)(resourceNode + SCENE_MODEL_NODE_RESOURCE_ID) = resourceId;
 
-    if (arg0 > 0x2af8) {
-        *(u32 *)(mgr + 0x1a8) = (u32)func_020eff58;
-        *(u32 *)(node + 0) = (u32)mgr;
-        *(u32 *)(node + 0x18) = 0;
-    } else if (arg0 > 0x2710) {
-        *(u32 *)(mgr + 0x1a8) = (u32)func_020eff58;
-        *(u32 *)(mgr + 0x104) = 0x1000;
-        *(u32 *)(node + 0) = (u32)mgr;
-        if (arg0 != 0x2774) {
-            result = func_020f1a1c(mgr, 0);
-            *(u32 *)(node + 0) = (u32)mgr;
-            if (result != 0) {
-                *(u32 *)(node + 0x18) = 1;
-                ((Flags_020f0154 *)(mgr + 0x1a4))->bit3 = 1;
-                ((Flags_020f0154 *)(mgr + 0x1a4))->bit5 = 1;
+    if (resourceId > 0x2af8) {
+        *(u32 *)(modelInstance + 0x1a8) = (u32)func_020eff58;
+        *(u32 *)(resourceNode + 0) = (u32)modelInstance;
+        *(u32 *)(resourceNode + SCENE_MODEL_INSTANCE_FIELD_18) = 0;
+    } else if (resourceId > 0x2710) {
+        *(u32 *)(modelInstance + 0x1a8) = (u32)func_020eff58;
+        *(u32 *)(modelInstance + 0x104) = 0x1000;
+        *(u32 *)(resourceNode + 0) = (u32)modelInstance;
+        if (resourceId != 0x2774) {
+            loadResult = func_020f1a1c(modelInstance, 0);
+            *(u32 *)(resourceNode + 0) = (u32)modelInstance;
+            if (loadResult != 0) {
+                *(u32 *)(resourceNode + SCENE_MODEL_INSTANCE_FIELD_18) = 1;
+                ((Flags_020f0154 *)(modelInstance + 0x1a4))->bit3 = 1;
+                ((Flags_020f0154 *)(modelInstance + 0x1a4))->bit5 = 1;
             } else {
-                *(u32 *)(node + 0x18) = 0;
+                *(u32 *)(resourceNode + SCENE_MODEL_INSTANCE_FIELD_18) = 0;
             }
-            result = func_020f1a1c(mgr, 1);
-            if (result != 0) {
-                *(u32 *)(node + 0x1c) = 1;
-                ((Flags_020f0154 *)(mgr + 0x1a4))->bit4 = 1;
-                ((Flags_020f0154 *)(mgr + 0x1a4))->bit6 = 1;
+            loadResult = func_020f1a1c(modelInstance, 1);
+            if (loadResult != 0) {
+                *(u32 *)(resourceNode + SCENE_MODEL_INSTANCE_FIELD_1C) = 1;
+                ((Flags_020f0154 *)(modelInstance + 0x1a4))->bit4 = 1;
+                ((Flags_020f0154 *)(modelInstance + 0x1a4))->bit6 = 1;
             } else {
-                *(u32 *)(node + 0x1c) = 0;
+                *(u32 *)(resourceNode + SCENE_MODEL_INSTANCE_FIELD_1C) = 0;
             }
         }
-        if (arg0 == 0x2774) {
-            func_020f18ec(mgr, 0x385);
-            *(u32 *)(node + 0x18) = 1;
+        if (resourceId == 0x2774) {
+            func_020f18ec(modelInstance, 0x385);
+            *(u32 *)(resourceNode + SCENE_MODEL_INSTANCE_FIELD_18) = 1;
         }
-        mgr = mgr;
-    } else if (arg0 != 0 && arg0 < 0x3e8) {
-        tmp = func_020f1b70(mgr, 0);
-        *(u32 *)(node + 0) = (u32)mgr;
-        if (tmp != 0) {
-            *(u32 *)(node + 0x18) = 1;
-            ((Flags_020f0154 *)(mgr + 0x1a4))->bit3 = 1;
-            ((Flags_020f0154 *)(mgr + 0x1a4))->bit5 = 1;
+        modelInstance = modelInstance;
+    } else if (resourceId != 0 && resourceId < 0x3e8) {
+        animationLoaded = func_020f1b70(modelInstance, 0);
+        *(u32 *)(resourceNode + 0) = (u32)modelInstance;
+        if (animationLoaded != 0) {
+            *(u32 *)(resourceNode + SCENE_MODEL_INSTANCE_FIELD_18) = 1;
+            ((Flags_020f0154 *)(modelInstance + 0x1a4))->bit3 = 1;
+            ((Flags_020f0154 *)(modelInstance + 0x1a4))->bit5 = 1;
         } else {
-            *(u32 *)(node + 0x18) = 0;
+            *(u32 *)(resourceNode + SCENE_MODEL_INSTANCE_FIELD_18) = 0;
         }
-        tmp = func_020f1b70(mgr, 1);
-        if (tmp != 0) {
-            *(u32 *)(node + 0x1c) = 1;
-            ((Flags_020f0154 *)(mgr + 0x1a4))->bit4 = 1;
-            ((Flags_020f0154 *)(mgr + 0x1a4))->bit6 = 1;
+        animationLoaded = func_020f1b70(modelInstance, 1);
+        if (animationLoaded != 0) {
+            *(u32 *)(resourceNode + SCENE_MODEL_INSTANCE_FIELD_1C) = 1;
+            ((Flags_020f0154 *)(modelInstance + 0x1a4))->bit4 = 1;
+            ((Flags_020f0154 *)(modelInstance + 0x1a4))->bit6 = 1;
         } else {
-            *(u32 *)(node + 0x1c) = 0;
+            *(u32 *)(resourceNode + SCENE_MODEL_INSTANCE_FIELD_1C) = 0;
         }
     } else {
-        tmp = func_020f1a1c(mgr, 0);
-        *(u32 *)(node + 0) = (u32)mgr;
-        if (tmp != 0) {
-            *(u32 *)(node + 0x18) = 1;
-            ((Flags_020f0154 *)(mgr + 0x1a4))->bit3 = 1;
-            ((Flags_020f0154 *)(mgr + 0x1a4))->bit5 = 1;
+        animationLoaded = func_020f1a1c(modelInstance, 0);
+        *(u32 *)(resourceNode + 0) = (u32)modelInstance;
+        if (animationLoaded != 0) {
+            *(u32 *)(resourceNode + SCENE_MODEL_INSTANCE_FIELD_18) = 1;
+            ((Flags_020f0154 *)(modelInstance + 0x1a4))->bit3 = 1;
+            ((Flags_020f0154 *)(modelInstance + 0x1a4))->bit5 = 1;
         } else {
-            *(u32 *)(node + 0x18) = 0;
+            *(u32 *)(resourceNode + SCENE_MODEL_INSTANCE_FIELD_18) = 0;
         }
-        tmp = func_020f1a1c(mgr, 1);
-        if (tmp != 0) {
-            *(u32 *)(node + 0x1c) = 1;
-            ((Flags_020f0154 *)(mgr + 0x1a4))->bit4 = 1;
-            ((Flags_020f0154 *)(mgr + 0x1a4))->bit6 = 1;
+        animationLoaded = func_020f1a1c(modelInstance, 1);
+        if (animationLoaded != 0) {
+            *(u32 *)(resourceNode + SCENE_MODEL_INSTANCE_FIELD_1C) = 1;
+            ((Flags_020f0154 *)(modelInstance + 0x1a4))->bit4 = 1;
+            ((Flags_020f0154 *)(modelInstance + 0x1a4))->bit6 = 1;
         } else {
-            *(u32 *)(node + 0x1c) = 0;
+            *(u32 *)(resourceNode + SCENE_MODEL_INSTANCE_FIELD_1C) = 0;
         }
     }
 
-    func_021167f0(data_02160af0 + 0x64, node);
-    if (file) {
-        func_021093b0(file);
-        file = NULL;
+    func_021167f0(data_02160af0 + SCENE_MODEL_RESOURCE_LIST, resourceNode);
+    if (csv) {
+        func_021093b0(csv);
+        csv = NULL;
     }
     func_02108ffc();
     return 1;
