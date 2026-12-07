@@ -197,8 +197,9 @@ void *func_020675e4(u8 effectId, u16 spawnGroup) {
 }
 
 void func_02067674(void) {
-    u8 *p = func_0210c594(0x3c, data_02155c3c);
-    p[0x26] = 0x1f;
+    /* Allocate a zeroed child particle and initialize it to full opacity. */
+    u8 *particle = func_0210c594(BILLBOARD_PARTICLE_BYTES, data_02155c3c);
+    particle[BILLBOARD_PARTICLE_ALPHA] = BILLBOARD_PARTICLE_ALPHA_OPAQUE;
 }
 
 /* Find the first child particle with the requested ID. */
