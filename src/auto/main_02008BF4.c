@@ -568,7 +568,7 @@ void func_020096d4(u32 channel, u32 format, u32 dataAddress, u32 loopMode, u32 l
     func_020097f0(SOUND_COMMAND_SETUP_CHANNEL_PCM, channelAndTimer, dataAddress, lengthAndVolume, playbackParameters);
 }
 
-/* Notify the sound processor that the specified wave-data range is invalid. */
+/* Invalidate sequences whose data lies in the specified address range. */
 void func_02009720(u32 startAddress, u32 endAddress) {
     func_020097f0(0x1e, startAddress, endAddress, 0, 0);
 }
