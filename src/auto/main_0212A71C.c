@@ -70,11 +70,12 @@ extern void func_02129878(void *);
 
 #pragma scheduling off
 
-void func_0212a71c(u16 *arg0, s16 *arg1, s32 arg2) {
-    if (arg2 > 0) {
+/* Copy the requested number of 16-bit samples in forward order. */
+void func_0212a71c(u16 *destination, s16 *source, s32 sampleCount) {
+    if (sampleCount > 0) {
         do {
-            *arg0++ = *arg1++;
-        } while (--arg2 > 0);
+            *destination++ = *source++;
+        } while (--sampleCount > 0);
     }
 }
 
