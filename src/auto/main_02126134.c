@@ -380,9 +380,10 @@ void *func_02126924(void *arg0) {
 }
 
 extern void func_02126964(void);
-void func_02126940(void *arg0, void *arg1) {
+void func_02126940(void *sound, void *filename) {
+    /* Queue a sound filename between the ACSV entry and exit hooks. */
     func_02126c18();
-    ((void (*)(void *, void *))func_02126964)(arg0, arg1);
+    ((void (*)(void *, void *))func_02126964)(sound, filename);
     func_02126c1c();
 }
 
