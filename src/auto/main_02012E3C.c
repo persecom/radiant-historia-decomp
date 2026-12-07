@@ -9,10 +9,7 @@ extern void func_02012d90(u32 *, s32, s32);
 extern void func_02012de4(u32 *, const s8 *, s32);
 
 #pragma push
-#pragma optimization_level 4
-#pragma opt_lifetimes on
 #pragma opt_common_subs off
-#pragma opt_dead_assignments off
 s32 func_02012e3c(s8 *dst, u32 size, const s8 *fmt, u8 *ap) {
     s8 digits[24];
     u32 out[3];
@@ -35,13 +32,13 @@ s32 func_02012e3c(s8 *dst, u32 size, const s8 *fmt, u8 *ap) {
             continue;
         }
         {
-            long prefixes;
+            s32 prefixes;
             s32 flags, width, precision;
             flags = 0; width = 0; precision = -1;
             const s8 *start = fmt;
             s32 base = 10;
             s32 hex = 0x57;
-            long count;
+            s32 count;
             u64 value;
             for (;;) {
                 c = *++fmt;
@@ -222,11 +219,9 @@ hexadecimal:
                 break;
             }
             {
-            s8 *buffer = digits;
-            u32 *output = out;
             s32 left;
             if (prefixes > 0 && prefix[0] == '0') {
-                buffer[count++] = '0';
+                digits[count++] = '0';
                 prefixes = 0;
             }
             precision -= count;
@@ -236,7 +231,7 @@ hexadecimal:
             width -= prefixes + count;
             left = flags & 8;
             if (!left) func_02012d90(out, ' ', width);
-            while (prefixes > 0) func_02012d64(output, prefix[--prefixes]);
+            while (prefixes > 0) func_02012d64(out, prefix[--prefixes]);
             func_02012d90(out, '0', precision);
             while (count > 0) func_02012d64(out, digits[--count]);
             if (left) func_02012d90(out, ' ', width);
