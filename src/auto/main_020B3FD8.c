@@ -103,17 +103,18 @@ void func_020b4150(void) {
     func_020b38c0(0);
 }
 
-s32 func_020b4198(u8 *arg0, u8 *arg1) {
-    s32 ret = 0;
-    u16 b = *(u16 *)((u8 *)arg1 + 6);
-    u16 a = *(u16 *)((u8 *)arg0 + 6);
-    if (a > b) {
+s32 func_020b4198(u8 *leftItem, u8 *rightItem) {
+    /* Compare shop entries by ascending item sort order within a category. */
+    s32 comparison = 0;
+    u16 rightOrder = ((ShopItemEntry *)rightItem)->order;
+    u16 leftOrder = ((ShopItemEntry *)leftItem)->order;
+    if (leftOrder > rightOrder) {
         return 1;
     }
-    if (a < b) {
-        ret = -1;
+    if (leftOrder < rightOrder) {
+        comparison = -1;
     }
-    return ret;
+    return comparison;
 }
 
 extern u8 *func_020bd058(u16);
