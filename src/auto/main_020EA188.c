@@ -1,5 +1,6 @@
 /* 10 functions from 0x020EA188 to 0x020EB180 (main), found by ds-decomp. */
 #include "common.h"
+#include "sprite_draw.h"
 typedef struct {s32 x,y,z;} Vec_EAAE0;
 static inline u32 GetRenderId(const u8 *node) {return node[0x104];}
 extern s32 data_02160a80[4];
@@ -61,123 +62,124 @@ extern u8 *data_02160a6c;
 #pragma push
 #pragma optimization_level 4
 #pragma scheduling off
-s32 func_020ea188(u8 *arg0, s32 id, u8 type)
+s32 func_020ea188(u8 *actor, s32 spriteId, u8 sourceKind)
 {
-  char filename[40];
-  char pathA[50];
-  char pathB[50];
-  char pathC[50];
+  /* Load actor sprite files and cache the available animation groups. */
+  char csvPath[40];
+  char cellPath[50];
+  char imagePath[50];
+  char palettePath[50];
   s32 zero = 0;
-  void *file = 0;
-  s32 cached = zero;
-  u8 *resource;
-  if (type == 0)
+  void *reader = 0;
+  s32 usesCachedReader = zero;
+  u8 *cacheEntry;
+  if (sourceKind == ACTOR_SPRITE_WORLD)
   {
-    func_02005e80(filename, data_02151784);
+    func_02005e80(csvPath, data_02151784);
   }
-  else if (((u8)(type + 255)) <= 1)
+  else if (((u8)(sourceKind + 255)) <= 1)
   {
     if (func_0210957c(zero))
     {
-      file = func_0210957c(zero);
-      func_0210950c(file);
-      cached = 1;
+      reader = func_0210957c(zero);
+      csv_reset_fields(reader);
+      usesCachedReader = 1;
     }
     else
     {
-      func_02005e80(filename, data_0215179c);
+      func_02005e80(csvPath, data_0215179c);
     }
   }
   data_02160a80[1] = zero;
   data_02160a80[2] = zero;
   data_02160a80[3] = zero;
-  if (!cached)
+  if (!usesCachedReader)
   {
-    file = func_021092d8(filename);
+    reader = func_021092d8(csvPath);
   }
-  if (func_02092ab0(file, id) != -1)
+  if (func_02092ab0(reader, spriteId) != -1)
   {
-    data_02160a80[1] = func_0210cd20(file, zero);
-    data_02160a80[2] = func_0210cd20(file, zero);
-    data_02160a80[3] = func_0210cd20(file, zero);
+    data_02160a80[1] = func_0210cd20(reader, zero);
+    data_02160a80[2] = func_0210cd20(reader, zero);
+    data_02160a80[3] = func_0210cd20(reader, zero);
   }
   func_021091b4();
   if (data_02160a80[1] && data_02160a80[2] && data_02160a80[3])
   {
-    if (type == 0)
+    if (sourceKind == ACTOR_SPRITE_WORLD)
     {
-      func_02005e80(pathA, data_021517b4, data_02160a80[1]);
-      func_02005e80(pathB, data_021517c8, data_02160a80[2]);
-      func_02005e80(pathC, data_021517e4, data_02160a80[3]);
+      func_02005e80(cellPath, data_021517b4, data_02160a80[1]);
+      func_02005e80(imagePath, data_021517c8, data_02160a80[2]);
+      func_02005e80(palettePath, data_021517e4, data_02160a80[3]);
     }
-    else if (type == 1)
+    else if (sourceKind == ACTOR_SPRITE_FIELD_OBJECT)
     {
-      func_02005e80(pathA, data_02151800, data_02160a80[1]);
-      func_02005e80(pathB, data_0215181c, data_02160a80[2]);
-      func_02005e80(pathC, data_0215183c, data_02160a80[3]);
+      func_02005e80(cellPath, data_02151800, data_02160a80[1]);
+      func_02005e80(imagePath, data_0215181c, data_02160a80[2]);
+      func_02005e80(palettePath, data_0215183c, data_02160a80[3]);
     }
-    else if (type == 2)
+    else if (sourceKind == ACTOR_SPRITE_FIELD_PLAYER)
     {
-      func_02005e80(pathA, data_02151860, data_02160a80[1]);
-      func_02005e80(pathB, data_0215187c, data_02160a80[2]);
-      func_02005e80(pathC, data_0215189c, data_02160a80[3]);
+      func_02005e80(cellPath, data_02151860, data_02160a80[1]);
+      func_02005e80(imagePath, data_0215187c, data_02160a80[2]);
+      func_02005e80(palettePath, data_0215189c, data_02160a80[3]);
     }
-    if (!func_02108620(*((void **)arg0), pathA, pathB, pathC, zero))
+    if (!func_02108620(*((void **)actor), cellPath, imagePath, palettePath, zero))
     {
       return zero;
     }
   }
-  if ((!cached) && file)
+  if ((!usesCachedReader) && reader)
   {
-    func_021093b0(file);
+    func_021093b0(reader);
   }
-  resource = func_02109f3c(*((void **)((*((u8 **)((*((u8 **)arg0)) + 0x58))) + 8)));
-  if (!(*((u8 **)(resource + 0x10))))
+  cacheEntry = func_02109f3c(*((void **)((*((u8 **)((*((u8 **)actor)) + SPRITE_DRAW_RESOURCE))) + 8)));
+  if (!(*((u8 **)(cacheEntry + SPRITE_CACHE_ANIMATION_GROUPS))))
   {
-    if (type <= 1)
+    if (sourceKind <= ACTOR_SPRITE_FIELD_OBJECT)
     {
-      u16 total = *(*((u16 **)((*((u8 **)((*((u8 **)arg0)) + 0x58))) + 0xc)));
-      s32 j;
-      s32 idx;
-      s32 i;
-      u8 *cur;
-      u16 count = ((func_020020bc(total, 2) != 0) ? 1 : 0) + func_02002080(total, 2);
-      u8 *alloc = (u8 *)func_0210c594(count * 4, data_02155c3c);
-      cur = alloc;
-      for (i = 0; i < count; i++, cur += 4)
+      u16 sequenceCount = *(*((u16 **)((*((u8 **)((*((u8 **)actor)) + SPRITE_DRAW_RESOURCE))) + 0xc)));
+      s32 direction;
+      s32 sequenceIndex;
+      s32 groupIndex;
+      u8 *group;
+      u16 groupCount = ((func_020020bc(sequenceCount, 2) != 0) ? 1 : 0) + func_02002080(sequenceCount, 2);
+      u8 *groups = (u8 *)func_0210c594(groupCount * ACTOR_SPRITE_GROUP_BYTES, data_02155c3c);
+      group = groups;
+      for (groupIndex = 0; groupIndex < groupCount; groupIndex++, group += ACTOR_SPRITE_GROUP_BYTES)
       {
-        idx = i * 2;
-        *((u16 *)(cur + 2)) = idx;
-        cur[0] = 0;
-        for (j = 0; j < 2; j++, idx++)
+        sequenceIndex = groupIndex * 2;
+        *((u16 *)(group + ACTOR_SPRITE_GROUP_FIRST)) = sequenceIndex;
+        group[ACTOR_SPRITE_GROUP_MASK] = 0;
+        for (direction = 0; direction < 2; direction++, sequenceIndex++)
         {
-          s32 found;
-          if (total <= idx)
+          s32 isEmpty;
+          if (sequenceCount <= sequenceIndex)
             break;
-          found = func_021086d4(*((void **)arg0), (u16)idx) == 0;
-          if (!found)
-            cur[0] |= (u8)(1 << j);
+          isEmpty = func_021086d4(*((void **)actor), (u16)sequenceIndex) == 0;
+          if (!isEmpty)
+            group[ACTOR_SPRITE_GROUP_MASK] |= (u8)(1 << direction);
         }
       }
-      *((u8 **)(resource + 0x10)) = alloc;
+      *((u8 **)(cacheEntry + SPRITE_CACHE_ANIMATION_GROUPS)) = groups;
     }
-    else if (type == 2)
+    else if (sourceKind == ACTOR_SPRITE_FIELD_PLAYER)
     {
-      u16 total = *(*((u16 **)((*((u8 **)((*((u8 **)arg0)) + 0x58))) + 0xc)));
-      u16 count = ((func_020020bc(total, 4) != 0) ? 1 : 0) + func_02002080(total, 4);
-      u8 *alloc = (u8 *)func_0210c594(count * 4, data_02155c3c);
-      u8 *p;
-      s32 i;
-      p = alloc;
-      for (i = 0; i < count; i++, p += 4)
+      u16 sequenceCount = *(*((u16 **)((*((u8 **)((*((u8 **)actor)) + SPRITE_DRAW_RESOURCE))) + 0xc)));
+      u16 groupCount = ((func_020020bc(sequenceCount, 4) != 0) ? 1 : 0) + func_02002080(sequenceCount, 4);
+      u8 *groups = (u8 *)func_0210c594(groupCount * ACTOR_SPRITE_GROUP_BYTES, data_02155c3c);
+      u8 *group;
+      s32 groupIndex;
+      group = groups;
+      for (groupIndex = 0; groupIndex < groupCount; groupIndex++, group += ACTOR_SPRITE_GROUP_BYTES)
       {
-        *((u16 *)(p + 2)) = i;
-        p[0] |= 1;
+        *((u16 *)(group + ACTOR_SPRITE_GROUP_FIRST)) = groupIndex;
+        group[ACTOR_SPRITE_GROUP_MASK] |= 1;
       }
-      *((u8 **)(resource + 0x10)) = alloc;
+      *((u8 **)(cacheEntry + SPRITE_CACHE_ANIMATION_GROUPS)) = groups;
     }
   }
-  *((u8 **)(arg0 + 0xc)) = *((u8 **)(resource + 0x10));
+  *((u8 **)(actor + ACTOR_SPRITE_GROUPS)) = *((u8 **)(cacheEntry + SPRITE_CACHE_ANIMATION_GROUPS));
   return 1;
 }
 #pragma pop
