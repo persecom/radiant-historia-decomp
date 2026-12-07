@@ -233,12 +233,13 @@ void func_02128268(void *handle) {
 }
 
 extern void *func_021282f0(void *);
-void *func_021282cc(void *arg0) {
-    void *ret;
+void *func_021282cc(void *player) {
+    /* Query the player's status between the platform's entry and exit hooks. */
+    void *status;
     func_0212a9f4();
-    ret = func_021282f0(arg0);
+    status = func_021282f0(player);
     func_0212a9f8();
-    return ret;
+    return status;
 }
 
 void *func_021282f0(void *arg0) {
