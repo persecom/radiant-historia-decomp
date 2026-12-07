@@ -514,10 +514,11 @@ void *func_020de33c(void *rewards, u16 itemId, u8 kind) {
     return NULL;
 }
 
-void func_020de374(void *arg0, void *arg1) {
-    linked_list_remove(arg0, arg1);
-    if (arg1 != NULL) {
-        func_0210c5dc(arg1);
+/* Unlink an object and free it through the current resource heap. */
+void func_020de374(void *list, void *object) {
+    linked_list_remove(list, object);
+    if (object != NULL) {
+        func_0210c5dc(object);
     }
 }
 
