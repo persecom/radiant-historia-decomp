@@ -9,6 +9,7 @@ extern void func_02002028(s32);
 extern s64 func_02001fd0(void);
 
 #pragma push
+#pragma optimization_level 4
 #pragma opt_cse off
 void func_02079874(void) {
 u32 active;
