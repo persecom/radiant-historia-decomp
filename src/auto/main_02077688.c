@@ -9,7 +9,7 @@ extern u16 func_02043964(u16);
 extern u8 *func_02047820(u16);
 extern s32 func_020ddc8c(void*,void*),func_0210c2f4(void*,void*);
 extern u16 func_020d7ab8(s32,s32,s32);
-extern s32 func_020d7c8c(s32,s32,s32,u32,u16,s16*,s32*);
+extern s32 func_020d7c8c(u16,s32,s8,s16,u16,s16*,s32*);
 
 extern u8 *data_02160204;
 extern u16 data_021626aa;
@@ -25,7 +25,7 @@ u16 ids[3]={0,0,0};
 s16 cell;
 s32 value;
 u8 order=0,count=order,groups=count;
-u8 *node,*next,*scan; u8 *player=*(u8**)(data_021600ac+0x68);
+u8 *node,*scan; u8 *player=*(u8**)(data_021600ac+0x68);
 List_02077688 *result=func_0210c594(12,data_02155c3c);
 s32 angle; u8 *actor;
 func_021167ac(&a,20);func_021167ac(&b,20);func_021167ac(&c,20);func_021167ac(result,8);
@@ -78,22 +78,26 @@ if(!matches){ids[groups]=*(u16*)node;groups++;}
 }
 if(groups>=3)break;
 }
-for(node=b.head;node;node=next){next=*(u8**)(node+24);
+{u8 *next;for(node=b.head;node;node=next){next=*(u8**)(node+24);
 if(ids[0]!=*(u16*)node && ids[1]!=*(u16*)node && ids[2]!=*(u16*)node){
 linked_list_remove(&b,node);if(node)func_0210c5dc(node);
-}}
+}}}
 {u8 *nxt;for(node=b.head;node;node=nxt){nxt=*(u8**)(node+24);linked_list_remove(&b,node);func_021167f0(&c,node);}}
 {
-u16 total=order;u32 choice;u16 entry;u8 i;
+u8 *next;
+u32 choice;
+u16 entry;
+u8 i;
 u8 occupied[9]={0,0,0,0,0,0,0,0,0};
+u16 total=0;
 for(node=c.head;node;node=next){
 next=*(u8**)(node+24);*(u16*)(node+6)=0;
 if(total==0){
 total=1;
 choice=func_020d7ab8((u16)((*(u16*)(data_02160204+0x72)-1)/20+1),0,*(u16*)(node+10));
-if(choice==0)choice=1;else if(choice>=10)choice=1;
+if(choice==0)choice=total;else if(choice>=10)choice=total;
 for(entry=1;entry<9;entry++){
-u16 shape;s32 placed;
+u16 shape;u32 placed;
 cell=0;value=0;
 shape=func_020d7c8c((u16)((*(u16*)(data_02160204+0x72)-1)/20+1),0,*(u16*)(node+10),choice,entry,&cell,&value);
 placed=0;
@@ -121,9 +125,9 @@ total++;
 }
 }
 }
-for(node=a.head;node;node=next){next=*(u8**)(node+24);if(node)func_0210c5dc(node);}
+{u8 *next;for(node=a.head;node;node=next){next=*(u8**)(node+24);if(node)func_0210c5dc(node);}
 for(node=b.head;node;node=next){next=*(u8**)(node+24);if(node)func_0210c5dc(node);}
-for(node=c.head;node;node=next){next=*(u8**)(node+24);if(node)func_0210c5dc(node);}
+for(node=c.head;node;node=next){next=*(u8**)(node+24);if(node)func_0210c5dc(node);}}
 *(List_02077688**)(data_02160204+0x6c)=result;
 }
 #pragma pop
