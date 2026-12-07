@@ -555,8 +555,9 @@ void func_0200968c(u32 channelMask, u32 volume, u32 volumeDivider) {
     func_020097f0(SOUND_COMMAND_SET_CHANNEL_VOLUME, channelMask, volume, volumeDivider, 0);
 }
 
-void func_020096b4(u32 arg0, u32 arg1) {
-    func_020097f0(0x15, arg0, arg1, 0, 0);
+void func_020096b4(u32 channelMask, u32 pan) {
+    /* Enqueue a stereo pan setting for the selected sound channels. */
+    func_020097f0(SOUND_COMMAND_SET_CHANNEL_PAN, channelMask, pan, 0, 0);
 }
 
 void func_020096d4(u32 channel, u32 format, u32 dataAddress, u32 loopMode, u32 loopStart, u32 loopLength, u32 volume, u32 volumeDivider, u32 timer, u32 pan) {
