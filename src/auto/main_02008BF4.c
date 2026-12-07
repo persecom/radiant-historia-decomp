@@ -573,8 +573,9 @@ void func_02009720(u32 startAddress, u32 endAddress) {
     func_020097f0(0x1e, startAddress, endAddress, 0, 0);
 }
 
-void func_02009740(u32 arg0, u32 arg1) {
-    func_020097f0(0x1f, arg0, arg1, 0, 0);
+void func_02009740(u32 startAddress, u32 endAddress) {
+    /* Enqueue invalidation of bank data in the half-open memory range. */
+    func_020097f0(SOUND_COMMAND_INVALIDATE_BANK_DATA, startAddress, endAddress, 0, 0);
 }
 
 /* Invalidate wave archives whose data lies in the specified address range. */
