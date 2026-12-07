@@ -616,10 +616,11 @@ extern void func_0210e404(void);
 extern void func_020057e8(s32, void (*)(void));
 extern void func_020059b4(s32);
 extern void func_02002708(s32, u16);
-void func_0210e620(s32 arg0) {
-    s32 tmp = func_02008128();
-    *(s32 *)(data_0216280c + 4) = arg0;
-    func_0200813c(tmp);
+/* Set the limited frame counter while IRQs are disabled. */
+void func_0210e620(s32 frameCount) {
+    s32 savedInterruptMask = func_02008128();
+    *(s32 *)(data_0216280c + FRAME_COUNT_LIMITED) = frameCount;
+    func_0200813c(savedInterruptMask);
 }
 
 void func_0210e640(void) {
