@@ -185,9 +185,10 @@ s32 func_02115630(void *heap) {
 }
 
 void func_0211566c(void) {
-    u32 ret = func_02009d2c();
-    func_02009b24(1);
-    func_02009cc0(ret);
+    /* Flush pending sound commands and wait for that batch to finish on ARM7. */
+    u32 commandTag = func_02009d2c();
+    func_02009b24(SOUND_COMMAND_BLOCK);
+    func_02009cc0(commandTag);
 }
 
 extern u32 func_02009d2c(void);
