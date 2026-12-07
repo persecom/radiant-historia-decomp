@@ -136,9 +136,10 @@ void *func_02127e18(void *arg0, s32 arg1) {
     return ret;
 }
 
-void func_02127e38(void *arg0) {
+/* Notify the optional middleware callback before destroying an ADXT player. */
+void func_02127e38(void *playback) {
     if (data_02173428[3] != NULL) {
-        data_02173428[3](arg0);
+        data_02173428[3](playback);
     }
 }
 
