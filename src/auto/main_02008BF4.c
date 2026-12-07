@@ -489,8 +489,9 @@ void func_020094a8(void) {
     func_02008998(0);
 }
 
-void func_020094c0(u32 arg0) {
-    func_020097f0(1, arg0, 0, 0, 0);
+/* Enqueue a stop-sequence command for the selected sound player. */
+void func_020094c0(u32 playerIndex) {
+    func_020097f0(1, playerIndex, 0, 0, 0);
 }
 
 /* Queue sequence preparation with its data address, start offset, and bank. */
