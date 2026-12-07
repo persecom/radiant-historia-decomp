@@ -81,3 +81,4 @@ void func_020ed4c4(void *arg0, void *arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg
 }
 #pragma pop
 #endif
+/* temporary compile helper cleared; see src/auto/main_020ED0BC.c for func_020ed4c4 */
