@@ -54,9 +54,10 @@ void func_020c83f4(u8 *widget, s32 messageFile, s32 messageId, s32 alignment) {
     }
 }
 
-void func_020c8488(u8 *arg0) {
-    (*(void (**)(void *))(*(u8 **)(arg0 + 0x30) + 4))(*(void **)(arg0 + 0x30));
-    (*(void (**)(void *))(*(u8 **)(arg0 + 0x30) + 8))(*(void **)(arg0 + 0x30));
+/* Prepare and clear the widget's text drawable. */
+void func_020c8488(u8 *widget) {
+    (*(void (**)(void *))(*(u8 **)(widget + TEXT_WIDGET_DRAWABLE) + TEXT_DRAWABLE_PREPARE_METHOD))(*(void **)(widget + TEXT_WIDGET_DRAWABLE));
+    (*(void (**)(void *))(*(u8 **)(widget + TEXT_WIDGET_DRAWABLE) + TEXT_DRAWABLE_CLEAR_METHOD))(*(void **)(widget + TEXT_WIDGET_DRAWABLE));
 }
 
 /* Unqueue and free the widget's scheduled text printer. */
