@@ -602,12 +602,13 @@ s32 func_0210f3ac(const char *resourceName, s32 resourceData, s32 kind) {
     return 1;
 }
 
-void *func_0210f3ec(void *arg0, s32 arg1) {
-    void *ret = func_0210ec9c((const char *)arg0, 0, arg1);
-    if (ret == NULL) {
+/* Find a named VRAM allocation of the requested kind and return its resource data. */
+void *func_0210f3ec(void *resourceName, s32 kind) {
+    void *allocation = func_0210ec9c((const char *)resourceName, 0, kind);
+    if (allocation == NULL) {
         return NULL;
     }
-    return *(void **)((u8 *)ret + 0x10);
+    return *(void **)((u8 *)allocation + NAMED_VRAM_RESOURCE_DATA);
 }
 
 /* Apply texture-slot and palette-byte capacities, then reset tracked VRAM allocations. */
