@@ -5539,6 +5539,13 @@ enum BattleGridCellLayout {
     BATTLE_GRID_CELL_HEIGHT = 0x20000
 };
 
+/* Interleaved signed Q12 sine/cosine samples discard four low binary-angle bits. */
+enum SinCosTableLayout {
+    SINCOS_ANGLE_INDEX_SHIFT = 4,
+    SINCOS_SAMPLE_STRIDE = 2,
+    SINCOS_COSINE_INDEX = 1
+};
+
 enum FieldCameraInitialSettings {
     FIELD_CAMERA_TASK_SIZE = 0x50,
     FIELD_CAMERA_DEFAULT_DISTANCE = 0x226000,
