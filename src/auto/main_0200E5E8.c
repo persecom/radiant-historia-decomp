@@ -302,14 +302,13 @@ extern void func_02005988(u32);
 extern u16 func_020081e0(void);
 extern s32 func_02011054(void);
 #pragma push
-#pragma optimization_level 4
-#pragma opt_pointer_aliasing on
+#pragma peephole off
 void func_0200ea34(u32 trigger, u32 logic, u32 keyPattern) {
     s32 flag = 0;
     u32 intr;
     u32 mask;
-    register unsigned long dispCnt;
-    register unsigned long subDispCnt;
+    u32 dispCnt;
+    u32 subDispCnt;
     s32 lcdPower;
     s32 backLight2;
     s32 backLight1;
@@ -461,8 +460,9 @@ void func_0200f0a4(u32 arg0) {
     func_0200ef78(data_0215f04c, arg0, -0xff, 1);
 }
 
-void func_0200f0c4(u32 arg0) {
-    func_0200ef78(data_0215f054, arg0, 0xff, 0);
+void func_0200f0c4(u32 callbackRecord) {
+    /* Register a power-management callback after existing callbacks at the default priority. */
+    func_0200ef78(data_0215f054, callbackRecord, PM_CALLBACK_DEFAULT_PRIORITY, PM_CALLBACK_AFTER_EQUAL);
 }
 
 void func_0200f0e4(s32 arg0) {
