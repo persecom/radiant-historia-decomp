@@ -277,16 +277,25 @@ effect->sx = 0x800; effect->sy = 0x800;
 func_0205db90(actor, target, 4, 3); func_0210d27c(0x90); func_020331d0((u8 *)state, 1, 1); func_020331d0((u8 *)state, 2, 1);
 }
 }
-if (state->flags & 2) {
-s32 x, y, z, tx, ty, tz, w, px, py; s32 sx, sy; s64 inv; Effect *effect; u8 *obj;
-y = *(volatile s32 *)(target + 4); x = *(volatile s32 *)(target + 0); z = *(volatile s32 *)(target + 8);
-ty = data_02170248[10] + (s32)(((s64)y * data_02170248[4] + (s64)x * data_02170248[1] + (s64)z * data_02170248[7]) >> 12);
-tx = data_02170248[9] + (s32)(((s64)y * data_02170248[3] + (s64)x * data_02170248[0] + (s64)z * data_02170248[6]) >> 12);
-tz = data_02170248[11] + (s32)(((s64)y * data_02170248[5] + (s64)x * data_02170248[2] + (s64)z * data_02170248[8]) >> 12);
-w = data_02170204[15] + (s32)(((s64)ty * data_02170204[7] + (s64)tx * data_02170204[3] + (s64)tz * data_02170204[11]) >> 12);
-func_02002028(w);
-px = data_02170204[12] + (s32)(((s64)ty * data_02170204[4] + (s64)tx * data_02170204[0] + (s64)tz * data_02170204[8]) >> 12);
-py = data_02170204[13] + (s32)(((s64)ty * data_02170204[5] + (s64)tx * data_02170204[1] + (s64)tz * data_02170204[9]) >> 12);
+  if (state->flags & 2) {
+  s32 x, y, z, tx, ty, tz, w, px, py; s32 sx, sy; register s64 inv; Effect *effect; u8 *obj;
+  s32 *m = data_02170248;
+  y = *(volatile s32 *)(target + 4); x = *(volatile s32 *)(target + 0); z = *(volatile s32 *)(target + 8);
+  {
+  s64 a = (s64)y * m[4];
+  s64 b = (s64)y * m[3];
+  a += (s64)x * m[1];
+  a += (s64)z * m[7];
+  b += (s64)x * m[0];
+  b += (s64)z * m[6];
+  ty = m[10] + (s32)(a >> 12);
+  tx = m[9] + (s32)(b >> 12);
+  }
+  tz = m[11] + (s32)(((s64)y * m[5] + (s64)x * m[2] + (s64)z * m[8]) >> 12);
+  w = data_02170204[15] + (s32)(((s64)ty * data_02170204[7] + (s64)tx * data_02170204[3] + (s64)tz * data_02170204[11]) >> 12);
+  func_02002028(w);
+  px = data_02170204[12] + (s32)(((s64)ty * data_02170204[4] + (s64)tx * data_02170204[0] + (s64)tz * data_02170204[8]) >> 12);
+  py = data_02170204[13] + (s32)(((s64)ty * data_02170204[5] + (s64)tx * data_02170204[1] + (s64)tz * data_02170204[9]) >> 12);
 inv = func_02001fd0();
 sy = ((s32)((inv * (s64)py + 0x80000000ULL) >> 32) + 0x1000) >> 1; sy = 0xc0 - ((((sy << 7) + (sy << 6)) + 0x800) >> 12);
 sx = ((s32)((inv * (s64)px + 0x80000000ULL) >> 32) + 0x1000) >> 1; sx = (sx * 0x100 + 0x800) >> 12;
@@ -377,3 +386,4 @@ break;
 }
 }
 }
+#pragma pop
