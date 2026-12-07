@@ -91,7 +91,7 @@ break;
 case 9:
 state->timer++;
 if (state->timer > 10) {
-func_020dd810(actor, 0x10, next); actor[0x192] = 0x28; *(s32 *)(actor + 0x64) = next; *(s32 *)(target + 0x64) = next; target[0x192] = 0x64;
+actor_set_anim_state(actor, 0x10, next); actor[0x192] = 0x28; *(s32 *)(actor + 0x64) = next; *(s32 *)(target + 0x64) = next; target[0x192] = 0x64;
 *(s32 *)(target + 0) = *(s32 *)(actor + 0); *(s32 *)(target + 8) = *(s32 *)(actor + 8); *(s32 *)(target + 4) = *(s32 *)(actor + 4) + 0x40000;
 func_02035c3c(target, 3);
 if (*(u16 *)(target + 0x8e) >= 0x320) { *(s32 *)(target + 0x64) = next; target[0x192] = 0x64; }
