@@ -83,4 +83,4 @@
     two = 2;
     zero = 0;
     one = 1;
-    /*__B1__*/
+#include "fn_021011a8_rest.inc"
