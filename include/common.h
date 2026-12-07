@@ -5,6 +5,8 @@
 
 /* Frames remaining before a widget's pressed flags may be cleared. */
 enum { UI_WIDGET_RELEASE_COUNTDOWN = 0x46 };
+/* Kept set during the widget's press/release delay. */
+enum { UI_WIDGET_FLAG_PRESSED = 2 };
 
 /* ADXCS singleton words: published version string and default sound server. */
 /* Slot two forwards the AHX decoder's word-0x10 setting. */
