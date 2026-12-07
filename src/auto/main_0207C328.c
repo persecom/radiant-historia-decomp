@@ -358,9 +358,10 @@ void func_0207cbac(void) {
     }
 }
 
-void func_0207cbfc(u32 arg0, u32 arg1) {
-    u8 *p = *(u8 **)((u8 *)data_021600f0 + arg0 * 4 + 4);
-    func_021167f0(p + 4, (void *)arg1);
+void func_0207cbfc(u32 groupIndex, u32 objectAddress) {
+    /* Append an object to the selected field-ability group's intrusive list. */
+    u8 *group = *(u8 **)((u8 *)data_021600f0 + groupIndex * 4 + FIELD_OBJECT_GROUP_0);
+    func_021167f0(group + FIELD_OBJECT_GROUP_LIST, (void *)objectAddress);
 }
 
 void func_0207cc20(u32 objectAddress) {
