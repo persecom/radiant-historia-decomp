@@ -52,68 +52,69 @@ extern void func_0202fad8(void *);
 
 #pragma push
 #pragma opt_deadcode off
-s32 func_020d7c8c(u16 a,s32 b,s8 c,s16 match,u16 index,s16 *out,s32 *text) {
- char name[64];
+s32 func_020d7c8c(u16 areaId,s32 setupId,s8 rowKind,s16 groupId,u16 entryIndex,s16 *entryParameter,s32 *sourceLine) {
+ /* Find an enemy setup entry, return its unit value, and report its parameter and CSV line. */
+ char csvPath[64];
  s32 zero;
- u8 *fp;
- s32 active;
- s32 count;
- s32 result;
- s32 value;
- s32 id;
- func_02005e80(name,data_02151454,a,b);
- fp=func_021092d8(name);
- id=-1;
- result=0;
- count=0;
- *out=-1;
- active=1;
- while(result<512) {
- while(active) {
+ u8 *setupCsv;
+ s32 searching;
+ s32 matchingEntries;
+ s32 rowKey;
+ s32 setupValue;
+ s32 unitId;
+ func_02005e80(csvPath,data_02151454,areaId,setupId);
+ setupCsv=func_021092d8(csvPath);
+ unitId=-1;
+ rowKey=0;
+ matchingEntries=0;
+ *entryParameter=-1;
+ searching=1;
+ while(rowKey<512) {
+ while(searching) {
  zero=0;
- result=func_02092ab0(fp,c);
- if(result!=-1) {
- if(match==(u16)func_02092994(fp,zero)) {
- if(func_02092a28(*(void **)(fp+8),data_0215147c)) {
- if(index==count) {
- value=99;
- active=zero;
- result=513;
- *text=func_021094a4(fp,*(void **)(fp+8));
+ rowKey=func_02092ab0(setupCsv,rowKind);
+ if(rowKey!=-1) {
+ if(groupId==(u16)func_02092994(setupCsv,zero)) {
+ if(func_02092a28(((CsvReader *)setupCsv)->cur,data_0215147c)) {
+ if(entryIndex==matchingEntries) {
+ setupValue=99;
+ searching=zero;
+ rowKey=513;
+ *sourceLine=func_021094a4(setupCsv,((CsvReader *)setupCsv)->cur);
  }
- } else if(func_02092a28(*(void **)(fp+8),data_02151484)) {
- if(index==count) {
- value=99;
- active=zero;
- result=513;
- *text=func_021094a4(fp,*(void **)(fp+8));
- }
- } else {
- s32 n=func_02092994(fp,zero);
- if(index==count) {
- id=n;
- *out=func_02092994(fp,zero);
- *out=func_02092994(fp,zero);
- active=zero;
- *text=func_021094a4(fp,*(void **)(fp+8));
- result=513;
- }
- }
- count++;
+ } else if(func_02092a28(((CsvReader *)setupCsv)->cur,data_02151484)) {
+ if(entryIndex==matchingEntries) {
+ setupValue=99;
+ searching=zero;
+ rowKey=513;
+ *sourceLine=func_021094a4(setupCsv,((CsvReader *)setupCsv)->cur);
  }
  } else {
- result=513;
- active=0;
+ s32 entryUnitId=func_02092994(setupCsv,zero);
+ if(entryIndex==matchingEntries) {
+ unitId=entryUnitId;
+ *entryParameter=func_02092994(setupCsv,zero);
+ *entryParameter=func_02092994(setupCsv,zero);
+ searching=zero;
+ *sourceLine=func_021094a4(setupCsv,((CsvReader *)setupCsv)->cur);
+ rowKey=513;
  }
- if(result<512)func_02109444(fp);
+ }
+ matchingEntries++;
+ }
+ } else {
+ rowKey=513;
+ searching=0;
+ }
+ if(rowKey<512)func_02109444(setupCsv);
  }
  }
- if(fp)func_021093b0(fp);
- if(id!=-1 && id>100) {
- u8 *p=func_0202fb50(id,1);
- value=p[0x54];
- if(p)func_0202fad8(p);
+ if(setupCsv)func_021093b0(setupCsv);
+ if(unitId!=-1 && unitId>100) {
+ u8 *unit=func_0202fb50(unitId,1);
+ setupValue=unit[0x54];
+ if(unit)func_0202fad8(unit);
  }
- return value;
+ return setupValue;
 }
 #pragma pop
