@@ -13,4 +13,9 @@ typedef struct {
 enum { SHOP_LIST_BUY = 0, SHOP_LIST_SELL = 1, SHOP_STOCK_CAPACITY = 40,
        SHOP_ITEM_ID_LIMIT = 901, SHOP_CATEGORY_COUNT = 4,
        SHOP_LIST_ENTRY_BYTES = 12, SHOP_LIST_ITEMS_BYTES = 0x2a3c };
+/* Category-mask endpoints define a half-open range for category navigation. */
+enum ShopCategoryRange {
+    SHOP_CATEGORY_FIRST_ENABLED = 1, SHOP_CATEGORY_LAST_ENABLED = 8,
+    SHOP_CATEGORY_FIRST = 0, SHOP_CATEGORY_LAST = 3
+};
 #endif
