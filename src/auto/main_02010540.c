@@ -248,9 +248,9 @@ if(page==cached_page) buf=data_0215f820;
 else {
 if(page!=arg2 || ((u32)arg1&3)!=0 || arg3<chunk) {buf=data_0215f820;cached_page=page;}
 func_02010738(page);
-{u32 i=0,ctrl;do {
+{u32 i=0; signed long ctrl;do {
 ctrl=*(volatile u32 *)0x040001a4;
-if(ctrl&0x800000) {u32 word=*(volatile u32 *)0x04100010;if(i<0x80){buf[i]=word; i-=~0U;}}
+if(ctrl&0x800000) {u32 word=*(volatile u32 *)0x04100010;if(i<0x80){buf[i]=word;i++;}}
 }while(ctrl&0x80000000);}
 }
 if(buf==data_0215f820){u32 off=arg2-page;chunk=0x200-off;if(arg3<=chunk)chunk=arg3;func_02009008((u8 *)data_0215f820+off,arg1,chunk);}
@@ -498,8 +498,9 @@ void func_02010fa8(s32 message, s32 retryDelay) {
     }
 }
 
+/* Report whether the cached Slot-2 cartridge module ID is present. */
 s32 func_02010ff8(void) {
-    return (*(volatile u16 *)0x2fffc30 != 0xffff) ? 1 : 0;
+    return (*(volatile u16 *)CTRDG_MODULE_ID_ADDRESS != CTRDG_MODULE_ID_NONE) ? 1 : 0;
 }
 
 extern u8 data_0215fa30[4];
