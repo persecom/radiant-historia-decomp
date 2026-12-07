@@ -350,10 +350,11 @@ s32 func_0210ce5c(void) {
     return func_0210cd90(0);
 }
 
+/* Read an integer with a zero default, then advance the active CSV reader to the next line. */
 s32 func_0210ce6c(void) {
-    s32 r4 = func_0210ce5c();
+    s32 value = func_0210ce5c();
     func_02109444(data_021626e8.f4);
-    return r4;
+    return value;
 }
 
 s32 func_0210ce90(void) {
