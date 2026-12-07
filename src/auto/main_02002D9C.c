@@ -392,9 +392,10 @@ u32 func_02003420(void) {
     return 0x06000000 + characterBase + (characterBlock << GX_BG_CHAR_BLOCK_BYTE_SHIFT);
 }
 
+/* Return the sub-engine BG0 character graphics base address. */
 u32 func_02003454(void) {
-    s32 offset = (*(volatile u16 *)0x04001008 & 0x3c) >> 2;
-    return 0x06200000 + (offset << 14);
+    s32 characterBlock = (*(volatile u16 *)GX_REG_SUB_BG0CNT & GX_BG_CHAR_BLOCK_MASK) >> GX_BG_CHAR_BLOCK_SHIFT;
+    return GX_BG_SUB_VRAM_BASE + (characterBlock << GX_BG_CHAR_BLOCK_BYTE_SHIFT);
 }
 
 /* Return the main engine BG1 character-data address selected by display registers. */
