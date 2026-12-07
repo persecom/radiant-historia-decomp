@@ -363,12 +363,13 @@ void func_021284e0(u8 *player, s16 volume) {
 }
 
 extern void *func_02128554(void *);
-void *func_02128530(void *arg0) {
-    void *ret;
+void *func_02128530(void *player) {
+    /* Query ADXT output volume between the platform's entry and exit hooks. */
+    void *outputVolume;
     func_0212a9f4();
-    ret = func_02128554(arg0);
+    outputVolume = func_02128554(player);
     func_0212a9f8();
-    return ret;
+    return outputVolume;
 }
 
 void *func_02128554(void *arg0) {
