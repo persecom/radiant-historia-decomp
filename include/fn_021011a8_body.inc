@@ -85,3 +85,4 @@
     zero = 0;
     one = 1;
 #include "fn_021011a8_rest.inc"
+/* body for func_021011a8 — see .decomp extract */
