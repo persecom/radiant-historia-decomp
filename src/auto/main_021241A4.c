@@ -33,45 +33,27 @@ void func_021241a4(s32 *__restrict matrix, u8 *__restrict material) {
 
 #pragma push
 #pragma opt_lifetimes off
-void func_021241f0(s32 *out, u8 *p)
-{
-  s32 w = (*((u16 *) (p + 0x2c))) << 12;
-  s32 h = (*((u16 *) (p + 0x2e))) << 12;
-  s16 c;
-  s32 s;
-  s32 sx;
-  s32 sy;
-  s32 cx;
-  s32 ss;
-  s32 cy;
-  s32 ys;
-  func_02002058(h, w);
-  c = *((s16 *) (p + 0x22));
-  sx = *((s32 *) (p + 0x18));
-  s = *((s16 *) (p + 0x20));
-  sy = *((s32 *) (p + 0x1c));
-  cx = (((s64) sx) * c) >> 12;
-  ss = (((s64) sx) * s) >> 12;
-  cy = (((s64) sy) * c) >> 12;
-  ys = (((s64) sy) * s) >> 12;
-  out[0] = cx;
-  out[5] = cy;
-  out[1] = (ys * func_02001ff4()) >> 12;
-  func_02002058(w, h);
-  {
-    s32 w2 = *((u16 *) (p + 0x2c));
-    s32 h2 = *((u16 *) (p + 0x2e));
-    const s32 height = h2;
-    s32 x = (-w2) << 11;
-    s32 y = (-h2) << 11;
-    s64 a = ((s64) cx) * x;
-    out[12] = ((s32) ((a - (((s64) ss) * y)) >> 8)) + (w2 << 15);
-    out[13] = ((s32) (((((s64) ys) * x) + (((s64) cy) * y)) >> 8)) + (height << 15);
-  }
-  out[4] = ((-ss) * func_02001ff4()) >> 12;
+void func_021241f0(s32 *out, u8 *p) {
+s32 w=*(u16*)(p+0x2c)<<12,h=*(u16*)(p+0x2e)<<12;
+s32 c,s,sx,sy,cx,ss,cy,ys;
+func_02002058(h,w);
+c=*(s16*)(p+0x22); sx=*(s32*)(p+0x18);
+s=*(s16*)(p+0x20); sy=*(s32*)(p+0x1c);
+cx=((s64)sx*c)>>12;ss=((s64)sx*s)>>12;
+cy=((s64)sy*c)>>12;ys=((s64)sy*s)>>12;
+out[0]=cx;out[5]=cy;out[1]=(ys*func_02001ff4())>>12;
+func_02002058(w,h);
+{ register s32 w2=*(u16*)(p+0x2c),h2=*(u16*)(p+0x2e);
+s32 x=(-w2)<<11; const s32 y=(-h2)<<11;
+s64 a=(s64)cx*x;
+out[12]=(s32)((a-(s64)ss*y)>>8)+(w2<<15);
+out[13]=(s32)(((s64)ys*x+(s64)cy*y)>>8)+(h2<<15);
+}
+out[4]=(-ss*func_02001ff4())>>12;
 }
 #pragma push
-#pragma optimization_level 4
+#pragma opt_reorder off
+#pragma opt_lifetimes off
 void func_021242e4(s32 *arg0, u8 *arg1)
 {
 s32 w=*(u16 *)(arg1+0x2c)<<12;
@@ -86,10 +68,10 @@ u16 h2=*(u16 *)(arg1+0x2e);
 s32 w2=*(u16 *)(arg1+0x2c);
 s16 c=*(s16 *)(arg1+0x22);
 s32 y=-h2<<11;
-s16 s=*(s16 *)(arg1+0x20);
-s32 x=-w2<<11;
-register s64 a=(s64)c*x;
-register s64 b=(s64)s*x+(s64)c*y;
+register s16 s=*(s16 *)(arg1+0x20);
+register s32 x=-w2<<11;
+s64 a=(s64)c*x;
+s64 b=(s64)s*x+(s64)c*y;
 a-=y*(s64)s;
 arg0[12]=(s32)(a>>8)+(w2<<15);
 arg0[13]=(s32)(b>>8)+(h2<<15);
@@ -109,13 +91,14 @@ void func_021243ac(s32 *__restrict matrix, u8 *__restrict material) {
     matrix[4] = 0;
 }
 
-void func_021243f4(s32 *arg0) {
-    arg0[0] = 0x1000;
-    arg0[1] = 0;
-    arg0[4] = 0;
-    arg0[5] = 0x1000;
-    arg0[12] = 0;
-    arg0[13] = 0;
+/* Set the texture matrix's S/T transform to identity. */
+void func_021243f4(s32 *matrix) {
+    matrix[0] = MATERIAL_TEXMTX_ONE;
+    matrix[1] = 0;
+    matrix[4] = 0;
+    matrix[5] = MATERIAL_TEXMTX_ONE;
+    matrix[12] = 0;
+    matrix[13] = 0;
 }
 
 /* Build the material's scaled texture matrix and submit it between matrix-mode commands. */
@@ -164,10 +147,10 @@ void func_02124418(const u8 *material)
   func_021205ec(packet[0], (s32 *) (((u8 *) packet) + 4), MATERIAL_TEXMTX_PARAMETER_WORDS);
 }
 #pragma push
-#pragma opt_schedule off
+#pragma opt_loads off
 void func_02124550(s32 *__restrict arg0, u8 *__restrict arg1) {
-    s32 w = *(u16 *)(arg1 + 0x2c) << 12;
-    s32 h = *(u16 *)(arg1 + 0x2e) << 12;
+    u32 w = *(u16 *)(arg1 + 0x2c) << 12;
+    u32 h = *(u16 *)(arg1 + 0x2e) << 12;
     s32 c, s, sx, sy, ss, cy;
 
     func_02002058(h, w);
