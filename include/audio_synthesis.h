@@ -25,6 +25,9 @@ enum AhxPlaybackLayout {
     AHX_PLAYBACK_IDLE = 0, AHX_PLAYBACK_START = 1, AHX_PLAYBACK_RUNNING = 2
 };
 
+/* Callback slot used to signal the playback wrapper's pump. */
+enum { AHX_PUMP_SIGNAL_CALLBACK = 0 };
+
 /* Synthesis workspace: two channel cursors followed by 1024-sample rings. */
 enum AudioSynthesisWorkspaceLayout {
     AUDIO_SYNTHESIS_CURSOR = 4,
