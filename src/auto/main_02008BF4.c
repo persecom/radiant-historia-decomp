@@ -545,8 +545,9 @@ void func_0200964c(u32 arg0, u32 arg1) {
     func_020097f0(0x1a, arg0, arg1, 0, 0);
 }
 
-void func_0200966c(u32 arg0, u32 arg1) {
-    func_020097f0(0x1b, arg0, arg1, 0, 0);
+/* Queue release of the selected sound channels with the supplied lock flags. */
+void func_0200966c(u32 channelMask, u32 flags) {
+    func_020097f0(0x1b, channelMask, flags, 0, 0);
 }
 
 void func_0200968c(u32 channelMask, u32 volume, u32 volumeDivider) {
