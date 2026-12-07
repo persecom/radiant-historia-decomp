@@ -608,12 +608,13 @@ s32 func_02103d30(void) {
     return 0;
 }
 
-s32 func_02103d78(s32 arg0)
+/* Translate a value between the two bases stored in the field sound handle. */
+s32 func_02103d78(s32 value)
 {
-  int new_var;
-  u8 *new_var2;
-  new_var = (arg0 - (*((s32 *) (data_02160c74 + 0x2c)))) + (*((s32 *) (new_var2 = data_02160c74 + 0x28)));
-  return new_var;
+    int translatedValue;
+    u8 *destinationBase;
+    translatedValue = (value - (*((s32 *)(data_02160c74 + 0x2c)))) + (*((s32 *)(destinationBase = data_02160c74 + 0x28)));
+    return translatedValue;
 }
 
 extern s32 func_020bdba0(u16);
