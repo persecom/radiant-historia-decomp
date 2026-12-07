@@ -426,9 +426,10 @@ s32 func_020e5630(u32 commandType, u8 *actor, u16 entryIndex) {
     return 0;
 }
 
-void func_020e57e8(void *arg0, s32 arg1) {
-    s32 val = func_020e55d8((u8)*(u16 *)((u8 *)arg0 + 0x90), arg1);
-    func_02064cb8(*(void **)((u8 *)arg0 + 0x11c), val);
+void func_020e57e8(void *actor, s32 skillIndex) {
+    /* Look up the actor's indexed mana skill in its trick list. */
+    s32 skillId = func_020e55d8((u8)*(u16 *)((u8 *)actor + BATTLE_COMMAND_ACTOR_ID), skillIndex);
+    func_02064cb8(*(void **)((u8 *)actor + BATTLE_ACTOR_TRICKS), skillId);
 }
 
 /* Select an affordable battle skill, optionally spend its MP, and mirror its target kind in the action flags. */
