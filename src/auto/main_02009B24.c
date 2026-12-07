@@ -173,10 +173,11 @@ s32 func_02009e20(void) {
     return 0x100 - func_02009da8() - func_02009de4();
 }
 
-void func_02009e3c(u32 arg0, u32 arg1) {
-    s32 irq = func_02008128();
-    func_02009ffc(arg1);
-    func_0200813c(irq);
+/* Dispatch a sound FIFO callback token with interrupts disabled. */
+void func_02009e3c(u32 fifoTag, u32 callbackToken) {
+    s32 interruptState = func_02008128();
+    func_02009ffc(callbackToken);
+    func_0200813c(interruptState);
 }
 
 void func_02009e60(void) {
