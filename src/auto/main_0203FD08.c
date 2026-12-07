@@ -59,15 +59,15 @@ u32 func_0203fd08(void) {
     u32 screens;
     u32 one = 1;
     u32 two = 2;
-    func_0200781c();
-    func_02007904();
-    data_0216bf84 = zero;
-    data_02162830 = 0x1e;
-    mgr = data_02160204;
-    data_02162868 = one;
-    data_02162834 = one;
-    data_0216281c = two;
-    data_02162820 = two;
+          func_0200781c();
+      func_02007904();
+      data_02162830 = 0x1e;
+      data_0216bf84 = zero;
+      mgr = data_02160204;
+      data_02162868 = one;
+      data_02162834 = one;
+      data_0216281c = two;
+      data_02162820 = two;
     if (mgr[0x120] == 0) {
         func_0210968c(three, three - 0x13, one);
         func_02109790(three);
