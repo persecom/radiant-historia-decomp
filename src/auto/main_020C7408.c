@@ -144,10 +144,11 @@ s32 func_020c7604(void) {
     return 0;
 }
 
-void func_020c760c(u8 *arg0) {
-    func_020c7630(arg0 + 0x30);
-    if (arg0 != NULL) {
-        func_0210c5dc(arg0);
+void func_020c760c(u8 *cursorWidget) {
+    /* Release the cursor sprite, then free its owning widget. */
+    func_020c7630(cursorWidget + UI_CURSOR_SPRITE);
+    if (cursorWidget != NULL) {
+        func_0210c5dc(cursorWidget);
     }
 }
 
