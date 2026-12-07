@@ -1,3 +1,5 @@
+#error "fn_021011a8_rest.inc should not be included; delete this file"
+#if 0
     if (func_0210cc54(data_021555c8)) {
         s32 scale, v, instance, id;
         u8 *secondary, *obj;
