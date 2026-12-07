@@ -6,12 +6,13 @@ extern u8 *func_020ddc08(s32);
 void func_02036298(s32 arg0, u8 arg1, s32 arg2);
 void func_020362c0(s32 arg0, u8 arg1, u16 arg2, s32 arg3);
 void func_020362e8(s32 arg0, s32 arg1);
-void func_02035c3c(u8 *p, s32 mode) {
-    switch (mode) {
+/* Apply one of four preset configurations to a leader actor and its model-specific linked actors. */
+void func_02035c3c(u8 *actor, s32 groupMode) {
+    switch (groupMode) {
     case 0:
-        if (*(u16 *)(p + 0x8e) < 0x320) return;
-        *(s32 *)(p + 0x64) = 200;
-        switch (*(u16 *)(p + 0x8e)) {
+        if (*(u16 *)(actor + ACTOR_ANIMATION_KIND) < 0x320) return;
+        *(s32 *)(actor + 0x64) = 200;
+        switch (*(u16 *)(actor + ACTOR_ANIMATION_KIND)) {
         case 0x321:
             func_02036298(0x322, 10, 0x104);
             func_02036298(0x323, 10, 0x12c);
@@ -30,10 +31,10 @@ void func_02035c3c(u8 *p, s32 mode) {
             func_02036298(0x34b, 10, 0x104);
             break;
         case 0x353: {
-            s32 id = 0x354;
-            *(s32 *)(p + 0x64) = 100;
-            func_02036298(id, 100, 0);
-            func_02036298(id + 1, 100, 0);
+            s32 linkedModelId = 0x354;
+            *(s32 *)(actor + 0x64) = 100;
+            func_02036298(linkedModelId, 100, 0);
+            func_02036298(linkedModelId + 1, 100, 0);
             break;
         }
         case 0x35d:
@@ -42,10 +43,10 @@ void func_02035c3c(u8 *p, s32 mode) {
         }
         break;
     case 1:
-        if (*(u16 *)(p + 0x8e) < 0x320) return;
-        *(s32 *)(p + 0x64) = 100;
-        *(u16 *)(p + 0x190) = 0;
-        switch (*(u16 *)(p + 0x8e)) {
+        if (*(u16 *)(actor + ACTOR_ANIMATION_KIND) < 0x320) return;
+        *(s32 *)(actor + 0x64) = 100;
+        *(u16 *)(actor + 0x190) = 0;
+        switch (*(u16 *)(actor + ACTOR_ANIMATION_KIND)) {
         case 0x321:
             func_02036298(0x322, 0, 0x104);
             func_02036298(0x323, 0, 0x140);
@@ -64,13 +65,13 @@ void func_02035c3c(u8 *p, s32 mode) {
             func_02036298(0x34b, 0, 200);
             break;
         case 0x353: {
-            s32 id = 0x354;
-            *(s32 *)(p + 0x64) = 200;
-            func_02036298(id, 100, 0);
-            func_02036298(id + 1, 100, 0);
-            func_020362e8(id - 1, 0);
-            func_020362e8(id, 0);
-            func_020362e8(id + 1, 0);
+            s32 linkedModelId = 0x354;
+            *(s32 *)(actor + 0x64) = 200;
+            func_02036298(linkedModelId, 100, 0);
+            func_02036298(linkedModelId + 1, 100, 0);
+            func_020362e8(linkedModelId - 1, 0);
+            func_020362e8(linkedModelId, 0);
+            func_020362e8(linkedModelId + 1, 0);
             break;
         }
         case 0x35d:
@@ -79,11 +80,11 @@ void func_02035c3c(u8 *p, s32 mode) {
         }
         break;
     case 2:
-        if (*(u16 *)(p + 0x8e) < 0x320) return;
-        p[0x192] = 100;
-        *(u16 *)(p + 0x190) = 0x97;
-        *(s32 *)(p + 0x64) = 0;
-        switch (*(u16 *)(p + 0x8e)) {
+        if (*(u16 *)(actor + ACTOR_ANIMATION_KIND) < 0x320) return;
+        actor[0x192] = 100;
+        *(u16 *)(actor + 0x190) = 0x97;
+        *(s32 *)(actor + 0x64) = 0;
+        switch (*(u16 *)(actor + ACTOR_ANIMATION_KIND)) {
         case 0x321:
             func_020362c0(0x322, 100, 0xbe, 0);
             func_020362c0(0x323, 100, 0xfa, 0);
@@ -102,13 +103,13 @@ void func_02035c3c(u8 *p, s32 mode) {
             func_020362c0(0x34b, 100, 200, 0);
             break;
         case 0x353: {
-            s32 id = 0x354;
-            func_020362e8(id - 1, 1);
-            func_020362e8(id, 1);
-            func_020362e8(id + 1, 1);
-            func_020362c0(id - 1, 100, 200, 0);
-            func_020362c0(id, 100, 200, 0);
-            func_020362c0(id + 1, 100, 200, 0);
+            s32 linkedModelId = 0x354;
+            func_020362e8(linkedModelId - 1, 1);
+            func_020362e8(linkedModelId, 1);
+            func_020362e8(linkedModelId + 1, 1);
+            func_020362c0(linkedModelId - 1, 100, 200, 0);
+            func_020362c0(linkedModelId, 100, 200, 0);
+            func_020362c0(linkedModelId + 1, 100, 200, 0);
             break;
         }
         case 0x35d:
@@ -117,51 +118,51 @@ void func_02035c3c(u8 *p, s32 mode) {
         }
         break;
     case 3:
-        if (*(u16 *)(p + 0x8e) < 0x320) return;
-        switch (*(u16 *)(p + 0x8e)) {
+        if (*(u16 *)(actor + ACTOR_ANIMATION_KIND) < 0x320) return;
+        switch (*(u16 *)(actor + ACTOR_ANIMATION_KIND)) {
         case 0x321:
-            p[0x192] = 100;
-            *(s32 *)(p + 0x64) = 0;
-            *(u16 *)(p + 0x190) = 0xd3;
+            actor[0x192] = 100;
+            *(s32 *)(actor + 0x64) = 0;
+            *(u16 *)(actor + 0x190) = 0xd3;
             func_02036298(0x322, 0xe6, 0);
             func_02036298(0x323, 0x18, 0);
             break;
         case 0x32b:
-            p[0x192] = 100;
-            *(s32 *)(p + 0x64) = 0;
-            *(u16 *)(p + 0x190) = 0xd3;
+            actor[0x192] = 100;
+            *(s32 *)(actor + 0x64) = 0;
+            *(u16 *)(actor + 0x190) = 0xd3;
             func_02036298(0x32d, 0x18, 0);
             break;
         case 0x335:
-            p[0x192] = 100;
-            *(s32 *)(p + 0x64) = 0;
-            *(u16 *)(p + 0x190) = 0xd3;
+            actor[0x192] = 100;
+            *(s32 *)(actor + 0x64) = 0;
+            *(u16 *)(actor + 0x190) = 0xd3;
             func_02036298(0x337, 0x18, 0);
             break;
         case 0x33f:
-            p[0x192] = 100;
-            *(s32 *)(p + 0x64) = 0;
-            *(u16 *)(p + 0x190) = 0xd3;
+            actor[0x192] = 100;
+            *(s32 *)(actor + 0x64) = 0;
+            *(u16 *)(actor + 0x190) = 0xd3;
             func_02036298(0x340, 0xe6, 0);
             func_02036298(0x341, 0x18, 0);
             break;
         case 0x349:
-            p[0x192] = 100;
-            *(s32 *)(p + 0x64) = 0;
-            *(u16 *)(p + 0x190) = 0xd3;
+            actor[0x192] = 100;
+            *(s32 *)(actor + 0x64) = 0;
+            *(u16 *)(actor + 0x190) = 0xd3;
             func_02036298(0x34b, 0x18, 0);
             break;
         case 0x353: {
-            s32 id = 0x354;
-            *(s32 *)(p + 0x64) = 100;
-            func_02036298(id, 100, 0);
-            func_02036298(id + 1, 100, 0);
+            s32 linkedModelId = 0x354;
+            *(s32 *)(actor + 0x64) = 100;
+            func_02036298(linkedModelId, 100, 0);
+            func_02036298(linkedModelId + 1, 100, 0);
             break;
         }
         case 0x35d:
-            p[0x192] = 100;
-            *(s32 *)(p + 0x64) = 0;
-            *(u16 *)(p + 0x190) = 0xd3;
+            actor[0x192] = 100;
+            *(s32 *)(actor + 0x64) = 0;
+            *(u16 *)(actor + 0x190) = 0xd3;
             func_02036298(0x35f, 0x18, 0);
             break;
         }
