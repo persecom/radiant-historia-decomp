@@ -484,11 +484,12 @@ void func_02129724(u8 *job, s16 *recentSamples, s16 *olderSamples) {
     *(s16 *)(job + ADX_JOB_HISTORY_RIGHT + ADX_HISTORY_OLDER_SAMPLE_OFFSET) = olderSamples[1];
 }
 
-void func_02129748(u8 *arg0, s16 *arg1, s16 *arg2) {
-    arg1[0] = *(s16 *)(arg0 + 0x28);
-    arg2[0] = *(s16 *)(arg0 + 0x2a);
-    arg1[1] = *(s16 *)(arg0 + 0x2c);
-    arg2[1] = *(s16 *)(arg0 + 0x2e);
+/* Save the two predictor-history samples for each channel of an ADX job. */
+void func_02129748(u8 *job, s16 *recentSamples, s16 *olderSamples) {
+    recentSamples[0] = *(s16 *)(job + ADX_JOB_HISTORY_LEFT);
+    olderSamples[0] = *(s16 *)(job + ADX_JOB_HISTORY_LEFT + ADX_HISTORY_OLDER_SAMPLE_OFFSET);
+    recentSamples[1] = *(s16 *)(job + ADX_JOB_HISTORY_RIGHT);
+    olderSamples[1] = *(s16 *)(job + ADX_JOB_HISTORY_RIGHT + ADX_HISTORY_OLDER_SAMPLE_OFFSET);
 }
 
 void func_0212976c(u8 *arg0, u16 arg1, u16 arg2, u16 arg3) {
