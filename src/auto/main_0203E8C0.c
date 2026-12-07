@@ -9,24 +9,18 @@ extern u32 gLcgState[3];
 extern void func_020ec8cc(void *, s32, s32);
 extern void func_020ec548(void *);
 static inline u16 random_0203e8c0(u16 limit) {
-    u32 seed;
-    u32 r;
-    seed = gLcgState[1] * gLcgState[0] + gLcgState[2];
-    gLcgState[0] = seed;
-    r = seed >> 16;
+    u32 *rng = gLcgState;
+    u32 seed = rng[1] * rng[0] + rng[2];
+    u32 hi;
+    rng[0] = seed;
+    hi = seed >> 16;
     if (limit != 0) {
-        r = r * limit;
-        r = r >> 16;
+        u32 prod = hi * limit;
+        hi = prod >> 16;
     }
-    r = (r << 16) >> 16;
-    return (u16)r;
-}
-static inline s32 rand_0203e8c0(s32 max) {
-    u16 r;
-    if (!max)
-        return 0;
-    r = random_0203e8c0((u16)(max * 2));
-    return (s32)r - max;
+    hi <<= 16;
+    hi >>= 16;
+    return (u16)hi;
 }
 extern void linked_list_remove(void *, void *);
 extern void func_0210c5dc(void *);
