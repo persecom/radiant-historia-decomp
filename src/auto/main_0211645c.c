@@ -76,12 +76,13 @@ void func_02116578(u8 *player) {
     func_0211645c(player);
 }
 
-void func_021165e0(u8 *arg0) {
-    if (*(s32 *)(arg0 + 0x128) == 0) {
+/* Release the stream's channels when its last channel reference is dropped. */
+void func_021165e0(u8 *player) {
+    if (*(s32 *)(player + SOUND_STREAM_CHANNEL_REFERENCES) == 0) {
         return;
     }
-    if (--(*(s32 *)(arg0 + 0x128)) == 0) {
-        func_021144f0(arg0);
+    if (--(*(s32 *)(player + SOUND_STREAM_CHANNEL_REFERENCES)) == 0) {
+        func_021144f0(player);
     }
 }
 
