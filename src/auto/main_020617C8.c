@@ -1,5 +1,7 @@
 /* 7 functions from 0x020617C8 to 0x02062578 (main), found by ds-decomp. */
 #include "common.h"
+#include "actor_motion.h"
+#include "battle_action_children.h"
 extern u8 *data_02160080;
 void func_020612d0(void *);
 void func_02060f0c(void *);
@@ -55,64 +57,65 @@ extern void func_020d4eb8(void *);
 #pragma push
 #pragma optimization_level 4
 #pragma opt_pointer_aliasing off
-void func_020617c8(u8 *obj) {
- u8 *data;
- u8 *selected;
- u8 *child;
- u8 *base;
- u8 *node;
- u16 i;
- u8 empty;
- s32 value;
- u8 mode;
- s32 flags;
- base = *(u8 **)(obj+0x128);
- mode=0;
- selected=0;
- flags=func_0205bcb0(obj,(u16)*(u32 *)(base+0x34));
- if ((flags&1) && *(s16 *)(base+0x1c)==0) {
-  *(s16 *)(base+0x1c)=1;
-  if (!(base[0x76]&1)) {
-   node=func_0205bad4(base);
-   value=*(s32 *)(base+8);
-   selected=*(u8 **)base;
+void func_020617c8(u8 *actor) {
+ /* Spawn and queue per-target action effects when the animation reaches its trigger frame. */
+ u8 *target;
+ u8 *selectedTarget;
+ u8 *effectActor;
+ u8 *actionState;
+ u8 *targetNode;
+ u16 targetIndex;
+ u8 specialHit;
+ s32 actionData;
+ u8 usesOverride;
+ s32 animationFlags;
+ actionState = *(u8 **)(actor+ACTOR_SCRIPT_STATE);
+ usesOverride=0;
+ selectedTarget=0;
+ animationFlags=func_0205bcb0(actor,(u16)*(u32 *)(actionState+0x34));
+ if ((animationFlags&ACTOR_ANIMATION_FRAME_MATCH) && *(s16 *)(actionState+0x1c)==0) {
+  *(s16 *)(actionState+0x1c)=1;
+  if (!(actionState[ACTION_CHILD_OVERRIDE_FLAGS]&1)) {
+   targetNode=func_0205bad4(actionState);
+   actionData=*(s32 *)(actionState+8);
+   selectedTarget=*(u8 **)actionState;
   } else {
-   u8 *p=*(u8 **)(base+0x78);
-   mode=1;
-   node=*(u8 **)(*(u8 **)(p+0xc)+0x28);
-   value=*(s32 *)(p+4);
+   u8 *override=*(u8 **)(actionState+ACTION_CHILD_OVERRIDE);
+   usesOverride=1;
+   targetNode=*(u8 **)(*(u8 **)(override+0xc)+0x28);
+   actionData=*(s32 *)(override+4);
   }
-  for(i=0;node; i++,node=*(u8 **)(node+0x18)) {
-   data=*(u8 **)node;
-   child=func_020d56d8(obj,data,0,1);
-   if(child) {
+  for(targetIndex=0;targetNode; targetIndex++,targetNode=*(u8 **)(targetNode+ACTION_CHILD_NEXT)) {
+   target=*(u8 **)targetNode;
+   effectActor=func_020d56d8(actor,target,0,1);
+   if(effectActor) {
 
-    *(u16 *)(child+0x90)=i+0x276+(*(u16 *)(obj+0x90)-0x65)*10;
-    *(u32 *)child=*(u32 *)data;
-    *(u32 *)(child+4)=*(u32 *)(data+4);
-    *(u32 *)(child+8)=*(u32 *)(data+8);
-    if(*(s32 *)(base+0x30)==0) {
-     empty=1;
-     *(u16 *)(node+4)|=0x10;
-    } else empty=0;
-    if(*(s16 *)(base+0x90)) {
-     func_0210d27c(*(s16 *)(base+0x90));
-     *(s16 *)(base+0x90)=0;
+    *(u16 *)(effectActor+ACTION_CHILD_ACTOR_ID)=targetIndex+0x276+(*(u16 *)(actor+ACTION_CHILD_ACTOR_ID)-0x65)*10;
+    *(u32 *)effectActor=*(u32 *)target;
+    *(u32 *)(effectActor+4)=*(u32 *)(target+4);
+    *(u32 *)(effectActor+8)=*(u32 *)(target+8);
+    if(*(s32 *)(actionState+0x30)==0) {
+     specialHit=1;
+     *(u16 *)(targetNode+4)|=0x10;
+    } else specialHit=0;
+    if(*(s16 *)(actionState+ACTION_CHILD_ACTOR_ID)) {
+     func_0210d27c(*(s16 *)(actionState+ACTION_CHILD_ACTOR_ID));
+     *(s16 *)(actionState+ACTION_CHILD_ACTOR_ID)=0;
     }
-    func_0202f41c(child,obj,data,value,node,mode,empty);
-    *(s32 *)(child+0x28)+=0x10000;
-    if(*(s32 *)(child+4)!=*(s32 *)(child+0x28)) func_0205baf8(child);
-    if(selected==data && func_020d9df4()==*(u16 *)(obj+0x90)) {
-     func_020d9e48(child,selected);
-     func_020d9dc8(child,*(u16 *)(child+0x90),10,1);
+    func_0202f41c(effectActor,actor,target,actionData,targetNode,usesOverride,specialHit);
+    *(s32 *)(effectActor+0x28)+=0x10000;
+    if(*(s32 *)(effectActor+4)!=*(s32 *)(effectActor+0x28)) func_0205baf8(effectActor);
+    if(selectedTarget==target && func_020d9df4()==*(u16 *)(actor+ACTION_CHILD_ACTOR_ID)) {
+     func_020d9e48(effectActor,selectedTarget);
+     func_020d9dc8(effectActor,*(u16 *)(effectActor+ACTION_CHILD_ACTOR_ID),10,1);
      func_020d9da8(0x20);
      func_020d9ea8(8,0);
     }
-    func_020d56d8(obj,data,child,2);
+    func_020d56d8(actor,target,effectActor,2);
    }
   }
-  func_020d5fd0(obj);
+  func_020d5fd0(actor);
  }
- if(flags&2) func_020d4eb8(obj);
+ if(animationFlags&ACTOR_ANIMATION_RESOURCE_PENDING) func_020d4eb8(actor);
 }
 #pragma pop
