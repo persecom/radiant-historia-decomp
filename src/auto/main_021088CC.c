@@ -370,8 +370,9 @@ void func_021091b4(void) {
 
 extern void func_02125c38(u32);
 extern void func_021089e8(u32, s32, u32);
-s32 func_0210920c(u32 arg0) {
-    return arg0 >= 2 ? -1 : data_021624f8->track_ids[arg0];
+s32 func_0210920c(u32 playerIndex) {
+    /* Return the music player's track ID, or -1 for an invalid player index. */
+    return playerIndex >= ADX_MUSIC_PLAYER_COUNT ? -1 : data_021624f8->track_ids[playerIndex];
 }
 
 /* Test whether a music player's volume is below full, treating invalid slots as true. */
