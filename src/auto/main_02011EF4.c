@@ -90,9 +90,10 @@ done:
     return length;
 }
 
-char *func_020123cc(char *dst, const char *src) {
-    func_02012210(dst + func_02012348(dst), src);
-    return dst;
+char *func_020123cc(char *destination, const char *source) {
+    /* Append the source string and return the original destination pointer. */
+    func_02012210(destination + func_02012348(destination), source);
+    return destination;
 }
 
 #pragma optimization_level 3
