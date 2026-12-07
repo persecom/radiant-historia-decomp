@@ -324,6 +324,12 @@ typedef struct LinearTween {
     unsigned int remainingTicks;
 } LinearTween;
 
+/* Cursor through a sound bank's instruments and their drum/key regions. */
+typedef struct SoundInstrumentIterator {
+    unsigned int instrumentIndex;
+    unsigned int regionIndex;
+} SoundInstrumentIterator;
+
 /* Priority-ordered power-management callback record. */
 typedef struct PMCallbackRecord {
     void (*callback)(void *);
