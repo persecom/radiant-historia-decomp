@@ -593,12 +593,13 @@ void *func_02137d68(void *ring) {
 }
 
 extern void *func_02137de0(void *);
-void *func_02137dbc(void *arg0) {
-    void *ret;
+/* Return the ring stream byte capacity between library entry/exit hooks. */
+void *func_02137dbc(void *ring) {
+    void *capacityBytes;
     func_021369a8();
-    ret = func_02137de0(arg0);
+    capacityBytes = func_02137de0(ring);
     func_021369b4();
-    return ret;
+    return capacityBytes;
 }
 
 /* Return the ring buffer capacity after validating its handle; the original API returns a pointer-sized value. */
