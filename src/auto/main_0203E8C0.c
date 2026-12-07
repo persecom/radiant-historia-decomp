@@ -9,14 +9,14 @@ extern u32 gLcgState[3];
 extern void func_020ec8cc(void *, s32, s32);
 extern void func_020ec548(void *);
 static inline u16 random_0203e8c0(u16 limit) {
-        u32 seed;
-        u32 r;
-        seed = gLcgState[1] * gLcgState[0] + gLcgState[2];
-        gLcgState[0] = seed;
-        r = seed >> 16;
-        if (limit != 0) r = (limit * r) >> 16;
-        return r;
-    }
+          u32 seed;
+          u32 r;
+          seed = gLcgState[1] * gLcgState[0] + gLcgState[2];
+          gLcgState[0] = seed;
+          r = seed >> 16;
+          if (limit != 0) r = (r * limit) >> 16;
+          return r;
+      }
 static inline s32 rand_0203e8c0(s32 max) {
     if (!max) return 0;
     return random_0203e8c0((u16)(max*2))-max;
