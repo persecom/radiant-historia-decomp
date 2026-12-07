@@ -402,9 +402,10 @@ void func_0212698c(void) {
     func_02138b40();
 }
 
-void func_02126998(void *arg0, void *arg1) {
+/* Set pause state on all sound decoders between middleware entry and exit hooks. */
+void func_02126998(void *sound, void *paused) {
     func_02126c18();
-    ((void (*)(void *, void *))func_021269bc)(arg0, arg1);
+    ((void (*)(void *, void *))func_021269bc)(sound, paused);
     func_02126c1c();
 }
 
