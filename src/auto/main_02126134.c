@@ -539,12 +539,13 @@ s32 func_02126b94(void *arg0, void *arg1) {
     return func_02138f34(arg0, arg1);
 }
 
-void *func_02126ba0(void *arg0) {
-    void *ret;
+/* Query the sound's slot count between the library's enter and leave hooks. */
+void *func_02126ba0(void *sound) {
+    void *slotCount;
     func_02126c18();
-    ret = ((void *(*)(void *))func_02126bc4)(arg0);
+    slotCount = ((void *(*)(void *))func_02126bc4)(sound);
     func_02126c1c();
-    return ret;
+    return slotCount;
 }
 
 extern void func_02138f98(void);
