@@ -374,9 +374,10 @@ void *func_02128530(void *player) {
     return outputVolume;
 }
 
-void *func_02128554(void *arg0) {
-    if (arg0 != NULL) {
-        return (void *)(s32)*(s16 *)((u8 *)arg0 + 0x40);
+/* Return the requested ADXT output volume, reporting a null player as a parameter error. */
+void *func_02128554(void *player) {
+    if (player != NULL) {
+        return (void *)(s32)*(s16 *)((u8 *)player + ADXT_REQUESTED_VOLUME);
     }
     func_0212bda8(data_02156960);
     return NULL;
