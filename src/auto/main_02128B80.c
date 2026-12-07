@@ -593,9 +593,10 @@ void func_021298a8(u8 *job) {
     *(s32 *)(job + ADX_JOB_STATE) = ADX_JOB_COMPLETE;
 }
 
-void func_0212999c(u8 *arg0, s32 arg1) {
-    if (*(u32 *)(arg0 + 0xb8) != 0) {
-        ((void (*)(u32, s32))data_0217357c[2]) (*(u32 *)(arg0 + 0xb8), arg1);
+/* Forward the decoder setting only while this playback state owns an AHX decoder. */
+void func_0212999c(u8 *playbackState, s32 decoderSetting) {
+    if (*(u32 *)(playbackState + ADXB_AHX_DECODER) != 0) {
+        ((void (*)(u32, s32))data_0217357c[AHX_DECODER_SETTING_CALLBACK]) (*(u32 *)(playbackState + ADXB_AHX_DECODER), decoderSetting);
     }
 }
 
