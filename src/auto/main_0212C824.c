@@ -32,31 +32,27 @@ extern void func_0212a0e4(void *);
 extern void func_0212a0d0(void *);
 extern void func_02013858(void *, void *, s32);
 typedef struct { void *data; s32 length; } StreamChunk_0212c824;
-static inline s32 stream_chunk_length_0212c824(const StreamChunk_0212c824 *chunk) { return chunk->length; }
+
 #pragma push
-#pragma opt_common_subs off
+#pragma peephole off
 void func_0212c824(void *arg0) {
     u8 *p = (u8 *)arg0;
     u8 *ctx = *(u8 **)(p + 4);
     void *obj = *(void **)(p + 8);
-    StreamChunk_0212c824 buf; s32 length;
+    StreamChunk_0212c824 buf;
     StreamChunk_0212c824 tmp;
     s32 ret;
-    void (*readChunk)(void *, s32, s32, void *);
-    void (*setChunk)(void *, long, void *, ...);
 
-    readChunk = *(void (**)(void *, s32, s32, void *))(*(u8 **)obj + 0x18);
-    readChunk(obj, 1, 0xc800, &buf);
-    length=buf.length; if (0 >= length) {
+    (*(void (**)(void *, s32, s32, void *))(*(u8 **)obj + 0x18))(obj, 1, 0xc800, &buf);
+    ret=buf.length; if (0 >= ret) {
         (*(void (**)(void *, long, void *, ...))(*(u8 **)obj + 0x1c))(obj, 1, &buf);
         return;
     }
 
     if (*(s16 *)(ctx + 0x9a) == 0 && *(s16 *)(ctx + 0x98) != 0xd) {
         func_02137f80(&buf, 0, &tmp, &buf);
-        setChunk = *(void (**)(void *, long, void *, ...))(*(u8 **)obj + 0x20);
-        setChunk(obj, 0, &tmp);
-        length=buf.length; if (0x10 > length) {
+        (*(void (**)(void *, long, void *, ...))(*(u8 **)obj + 0x20))(obj, 0, &tmp);
+        ret=buf.length; if (0x10 > ret) {
             (*(void (**)(void *, long, void *, ...))(*(u8 **)obj + 0x1c))(obj, 1, &buf);
             return;
         }
