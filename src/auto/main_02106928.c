@@ -587,6 +587,7 @@ void func_021077f0(u32 manager, u32 bank) {
     ((void (*)(u32, u32, u32))func_02118008)(manager, 0, 0x1f);
 }
 
+/* Upload the renderer's OAM range twice, then reset its sprite and affine allocation cursors. */
 void func_02107820(void) {
     func_02118234(data_02161088);
     func_02118570(data_02161088);
