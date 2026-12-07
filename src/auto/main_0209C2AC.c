@@ -247,10 +247,11 @@ unsigned int func_0209c920(u8 *member)
   while ((*((u32 *) learnedSkills)) != 0);
 }
 
-void func_0209c94c(u8 *arg0, void *arg1) {
-    linked_list_remove(arg0 + 0x3c, arg1);
-    if (arg1 != NULL) {
-        func_0210c5dc(arg1);
+/* Unlink and free one learned-skill entry from a battle result member. */
+void func_0209c94c(u8 *member, void *learnedSkill) {
+    linked_list_remove(member + RESULT_LEARNED_SKILLS, learnedSkill);
+    if (learnedSkill != NULL) {
+        func_0210c5dc(learnedSkill);
     }
 }
 
