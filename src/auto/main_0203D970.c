@@ -238,7 +238,6 @@ void func_0203d970(Vec_0203d970 *pos, s32 unused, s32 index)
 }
 #pragma push
 #pragma optimization_level 2
-#pragma opt_peephole off
 void func_0203df40(Vec_0203d970 *arg) {
     Vec_0203e5a8 vec;
     u16 *prev;
