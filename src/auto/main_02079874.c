@@ -17,11 +17,9 @@ u8 *base,*a,*node,*b,*p;
 int near, far;
 if(data_02160204[0x7e]) return;
 direction=0;mode=0;active=0;
-base=*(u8 *volatile *)&data_021600ac;
-{
 u8 *gs=data_02160a80;
+base=*(u8 *volatile *)&data_021600ac;
 node=*(u8 **)(gs+0x3c);
-}
 a=*(u8 **)(base+0x68);b=*(u8 **)(base+0x370);
 while(node) {if(*(u32 *)(node+8)==0x32c9) goto found;node=*(u8 **)(node+0x38);}
 node=0;
