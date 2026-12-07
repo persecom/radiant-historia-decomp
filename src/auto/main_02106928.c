@@ -368,6 +368,7 @@ void func_021071fc(void) {
 }
 
 extern void func_0200fa4c(u16);
+/* Release backup storage ownership using the game's reserved card lock ID. */
 void func_0210721c(void) {
     func_0200fa4c((u16)data_02155968);
 }
