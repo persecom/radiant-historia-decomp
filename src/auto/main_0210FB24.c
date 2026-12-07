@@ -298,10 +298,11 @@ s32 func_021100e4(u8 *widget) {
 #pragma opt_propagation on
 extern void func_0210c5dc(void *);
 extern void func_021101ec(void *);
-void func_021101cc(void *arg0) {
-    func_021101ec(arg0);
-    if (arg0 != NULL) {
-        func_0210c5dc(arg0);
+/* Destroy the screen's child widgets, then release the screen allocation. */
+void func_021101cc(void *screen) {
+    func_021101ec(screen);
+    if (screen != NULL) {
+        func_0210c5dc(screen);
     }
 }
 
