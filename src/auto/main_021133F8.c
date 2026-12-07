@@ -331,8 +331,9 @@ s32 func_02113a1c(void) {
     return -1;
 }
 
-void func_02113a60(s32 arg0) {
-    data_0216bfc0[1] &= ~(1 << arg0);
+void func_02113a60(s32 alarmIndex) {
+    /* Release a reserved sound alarm by clearing its allocation bit. */
+    data_0216bfc0[SOUND_RESOURCE_ALARM_MASK_WORD] &= ~(1 << alarmIndex);
 }
 
 void func_02113a80(void) {
