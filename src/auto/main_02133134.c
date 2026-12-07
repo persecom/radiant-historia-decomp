@@ -347,6 +347,7 @@ void func_02133694(void) {
 }
 
 char *func_021336a0(void) {
+    /* Set the MFCI version string pointer and return its CVFS device operations table. */
     data_0215b9c0 = data_02145a20;
     return data_0215b9c4;
 }
