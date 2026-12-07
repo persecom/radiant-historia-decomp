@@ -173,7 +173,7 @@ else if(d==1 || d==3) direction=2;
 if(node && a) {*(s32 *)(node+0x1c)=*(s32 *)(a+0xfc)<<12;*(s32 *)(node+0x20)=(*(s32 *)(a+0x100)-24)<<12;}
 if(data_02162908[2]) {
 s32 x,y,z,sx,sy,w,screenX,screenY;
-unsigned long long inv;
+s64 inv;
 const s32 *m=data_02170248,*pr=data_02170204;
 y=m[10]+(s32)(((s64)*(s32 *)(a+4)*m[4]+(s64)*(s32 *)a*m[1]+(s64)*(s32 *)(a+8)*m[7])>>12);
 x=m[9]+(s32)(((s64)*(s32 *)(a+4)*m[3]+(s64)*(s32 *)a*m[0]+(s64)*(s32 *)(a+8)*m[6])>>12);
