@@ -295,8 +295,9 @@ s32 func_02005398(u16 *allocation) {
 }
 
 extern u16 data_0215cd6e;
+/* Disable main BG extended palettes and return their VRAM banks to LCDC. */
 s32 func_020053d0(void) {
-    *(volatile u32 *)0x04000000 &= ~0x40000000;
+    *(volatile u32 *)GX_REG_DISPCNT &= ~GX_BG_EXT_PALETTE_ENABLE;
     return func_02005398(&data_0215cd6e);
 }
 
