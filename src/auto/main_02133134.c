@@ -285,13 +285,14 @@ s32 func_02133500(void *fileHandle) {
     return fileSize;
 }
 
-void func_02133578(void *arg0, void *arg1) {
-    if (arg0 == NULL) {
-        ((void **)data_021749d0)[1] = NULL;
-        ((void **)data_021749d0)[2] = NULL;
+/* Install the CVFS error callback and user data, clearing both when disabled. */
+void func_02133578(void *errorCallback, void *userData) {
+    if (errorCallback == NULL) {
+        ((void **)data_021749d0)[CVFS_ERROR_CALLBACK_WORD] = NULL;
+        ((void **)data_021749d0)[CVFS_ERROR_USER_DATA_WORD] = NULL;
     } else {
-        ((void **)data_021749d0)[1] = arg0;
-        ((void **)data_021749d0)[2] = arg1;
+        ((void **)data_021749d0)[CVFS_ERROR_CALLBACK_WORD] = errorCallback;
+        ((void **)data_021749d0)[CVFS_ERROR_USER_DATA_WORD] = userData;
     }
 }
 
