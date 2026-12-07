@@ -251,12 +251,13 @@ void *func_021282f0(void *arg0) {
 }
 
 extern void *func_02128338(void *);
-void *func_02128314(void *arg0) {
-    void *ret;
+/* Return the ADXT player channel count through the library entry/exit hooks. */
+void *func_02128314(void *player) {
+    void *channelCount;
     func_0212a9f4();
-    ret = func_02128338(arg0);
+    channelCount = func_02128338(player);
     func_0212a9f8();
-    return ret;
+    return channelCount;
 }
 
 /* Return the ADXT player's channel count once its header is ready, or -1 for a null player. */
