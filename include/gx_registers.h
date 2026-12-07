@@ -79,7 +79,8 @@ enum GxFrameRegister {
     GX_FRAME_VERTEX_COLOR = 0x04000480,
     GX_FRAME_TEXCOORD = 0x04000484,
     GX_FRAME_DIFFUSE_AMBIENT = 0x040004c0,
-    GX_FRAME_SPECULAR_EMISSION = 0x040004c4
+    GX_FRAME_SPECULAR_EMISSION = 0x040004c4,
+    GX_FRAME_SWAP_BUFFERS = 0x04000540 /* Zero selects automatic sorting and Z buffering. */
 };
 /* Geometry reset waits for idle and acknowledges display overflow flags. */
 enum GxGeometryResetConstants {
