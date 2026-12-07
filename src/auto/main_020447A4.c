@@ -124,10 +124,12 @@ void func_0204487c(u8 *obj) {
  s32 n=0;
  if((*(u8 **)(obj+0xb0))[13]) {
  u32 v=random_4487c((*(u8 **)(obj+0xb0))[13]*2);
+ s32 hi;
  u8 *node;
  v<<=16;
  node=*(u8 **)(obj+0xb0);
- n=(v>>16)-node[13];
+ hi=(s32)v>>16;
+ n=hi-node[13];
  }
  *(u16 *)(data_02160204+0x6a)=*(u16 *)(*(u8 **)(obj+0xb0)+8)+abs_4487c(n);
  }
@@ -156,23 +158,13 @@ void func_0204487c(u8 *obj) {
  }
  data_02160204[0x85]=5;
 }
-void func_02044a98(s32 arg0)
-{
-  volatile unsigned int new_var3;
-  u16 *new_var;
-  S_02044a98 *new_var2;
-  S_02044a98 local[1];
-  int new_var5;
-  int new_var4;
-  S_02044a98 *new_var6;
-  new_var6 = &data_0213f2d0;
-  local[0] = *new_var6;
-  new_var4 = new_var5;
-  new_var5 = 0xb4;
-  new_var3 = new_var4;
-  new_var3 = new_var4;
-  new_var = (u16 *) (new_var3 + new_var);
-  func_02044aec(new_var2 = &local[arg0], *new_var);
+#pragma push
+#pragma opt_propagation off
+void func_02044a98(s32 arg0) {
+ S_02044a98 local[1];
+ u8 **hud = data_021600a8;
+ local[0] = data_0213f2d0;
+ func_02044aec(&local[arg0], *(u16 *)(hud[1]+0x8b4));
 }
 #pragma pop
 void *func_02044aec(void *textureDefinition, u16 textureId) {
