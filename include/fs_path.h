@@ -203,4 +203,9 @@ enum FsCloseLayout {
 };
 /* Archive completion reports an absent game card as filesystem result 5. */
 enum { FS_RESULT_MEDIA_REMOVED = 5 };
+/* Optional archive procedure and the command mask selecting when it runs. */
+enum FsArchiveProcedureLayout {
+    FS_ARCHIVE_PROCEDURE = 0x54,
+    FS_ARCHIVE_PROCEDURE_COMMAND_MASK = 0x58
+};
 #endif
