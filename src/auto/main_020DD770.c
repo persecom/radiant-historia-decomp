@@ -279,10 +279,11 @@ s32 func_020ddc8c(u32 *originPosition, u32 *targetPosition) {
     return func_02002404(deltaX, deltaZ);
 }
 
-s32 func_020ddcb0(u32 *arg0, u32 *arg1) {
-    s32 dy = (s32)arg1[2] - (s32)arg0[2];
-    s32 dx = (s32)arg1[0] - (s32)arg0[0];
-    return func_02002404(dy, dx);
+/* Compute the heading from the source position to the destination on the X/Z plane. */
+s32 func_020ddcb0(u32 *sourcePosition, u32 *destinationPosition) {
+    s32 deltaZ = (s32)destinationPosition[FIELD_POSITION_Z_WORD] - (s32)sourcePosition[FIELD_POSITION_Z_WORD];
+    s32 deltaX = (s32)destinationPosition[FIELD_POSITION_X_WORD] - (s32)sourcePosition[FIELD_POSITION_X_WORD];
+    return func_02002404(deltaZ, deltaX);
 }
 
 /* Convert scaled movement speed and heading into the actor's X/Z velocity. */
