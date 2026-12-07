@@ -153,12 +153,13 @@ void func_021154f4(void *heap, s32 groupId) {
     func_02115630(heap);
 }
 
-u32 func_021155c8(void *arg0) {
-    u32 val = func_0211727c(*(void **)arg0, 0x20);
-    if (val < 0x20) {
+/* Return the largest aligned payload that fits after its scoped allocation header. */
+u32 func_021155c8(void *heap) {
+    u32 freeBytes = func_0211727c(*(void **)heap, 0x20);
+    if (freeBytes < 0x20) {
         return 0;
     }
-    return (val - 0x20) & ~0x1f;
+    return (freeBytes - SCOPED_ALLOCATION_PAYLOAD) & ~0x1f;
 }
 
 void func_021155ec(void *arg0) {
