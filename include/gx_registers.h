@@ -223,4 +223,6 @@ enum GxMasterBrightnessMode {
     GX_MASTER_BRIGHTNESS_INCREASE = 0x4000,
     GX_MASTER_BRIGHTNESS_DECREASE = 0x8000
 };
+/* Sub-engine BG0 control selects its character and screen blocks. */
+enum { GXS_REG_BG0_CONTROL = 0x04001008 };
 #endif
