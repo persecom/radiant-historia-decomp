@@ -1,5 +1,6 @@
 /* 40 functions from 0x02126F50 to 0x02127E74 (main), found by ds-decomp. */
 #include "common.h"
+#include "adx_header.h"
 static inline void init_playback_02127ad0(u8 *obj) {
     *(s16 *)(obj + 0x46) = 0;
     obj[0x6c] = 1;
@@ -84,26 +85,27 @@ extern void func_021278c0(void *, void *);
 
 #pragma push
 #pragma opt_common_subs off
-void func_02127828(void *arg0, void *arg1, s32 arg2, s32 arg3)
+void func_02127828(void *playback, void *filename, s32 rangeStart, s32 rangeLength)
 {
-  u8 *new_var;
-  u8 *new_var2;
-  if ((arg0 == NULL) || (arg1 == NULL))
+  /* Stop ADXT playback and prepare a copied filename with its requested input range. */
+  u8 *playbackBytes;
+  u8 *rangeLengthField;
+  if ((playback == NULL) || (filename == NULL))
   {
     func_0212bda8(data_02156698);
     return;
   }
-  func_0212824c(arg0);
-  func_02132bf8(*((void **) (((u8 *) arg0) + 0xac)), 0x100, arg1);
-  new_var = (u8 *) arg0;
-  *((void **) (new_var + 0xb0)) = *((void **) (new_var + 0xac));
-  *((s32 *) (new_var + 0xb4)) = 0;
-  *((s32 *) (((u8 *) arg0) + 0xb8)) = arg2;
-  new_var2 = ((u8 *) arg0) + 0xbc;
-  *((s32 *) new_var2) = arg3;
-  *(((u8 *) arg0) + 1) = 1;
-  *(((u8 *) arg0) + 0xa8) = 1;
-  *(((u8 *) arg0) + 2) = 0;
-  func_02128880(arg0, 0);
+  func_0212824c(playback);
+  func_02132bf8(*((void **) (((u8 *) playback) + ADXT_FILENAME_BUFFER)), ADXT_FILENAME_BUFFER_BYTES, filename);
+  playbackBytes = (u8 *) playback;
+  *((void **) (playbackBytes + ADXT_ACTIVE_FILENAME)) = *((void **) (playbackBytes + ADXT_FILENAME_BUFFER));
+  *((s32 *) (playbackBytes + 0xb4)) = 0;
+  *((s32 *) (((u8 *) playback) + 0xb8)) = rangeStart;
+  rangeLengthField = ((u8 *) playback) + 0xbc;
+  *((s32 *) rangeLengthField) = rangeLength;
+  *(((u8 *) playback) + 1) = 1;
+  *(((u8 *) playback) + 0xa8) = 1;
+  *(((u8 *) playback) + 2) = 0;
+  func_02128880(playback, 0);
 }
 #pragma pop
