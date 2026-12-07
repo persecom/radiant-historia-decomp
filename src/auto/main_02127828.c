@@ -83,7 +83,7 @@ extern void func_021278c0(void *, void *);
 #pragma optimization_level 4
 
 #pragma push
-#pragma opt_schedule off
+#pragma opt_common_subs off
 void func_02127828(void *arg0, void *arg1, s32 arg2, s32 arg3)
 {
   u8 *new_var;
@@ -101,9 +101,9 @@ void func_02127828(void *arg0, void *arg1, s32 arg2, s32 arg3)
   *((s32 *) (((u8 *) arg0) + 0xb8)) = arg2;
   new_var2 = ((u8 *) arg0) + 0xbc;
   *((s32 *) new_var2) = arg3;
-  *(((u8 *) arg0) + 2) = 0;
-  *(((u8 *) arg0) + 0xa8) = (*(((u8 *) arg0) + 1) = 1);
   *(((u8 *) arg0) + 1) = 1;
-  func_02128880(arg0);
+  *(((u8 *) arg0) + 0xa8) = 1;
+  *(((u8 *) arg0) + 2) = 0;
+  func_02128880(arg0, 0, 1);
 }
 #pragma pop
