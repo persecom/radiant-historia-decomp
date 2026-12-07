@@ -244,9 +244,10 @@ extern s32 func_02009f34(void);
 extern s32 func_0200a6c0(s32, s32);
 extern void func_020081a4(s32);
 extern s32 func_0200a6e4();
-void func_02009fac(s32 arg0) {
-    u8 *p = data_0215ec80 + arg0 * 12;
-    p[8]++;
+void func_02009fac(s32 slotIndex) {
+    /* Invalidate outstanding sound FIFO tokens by advancing the slot's generation. */
+    u8 *slot = data_0215ec80 + slotIndex * SOUND_FIFO_CALLBACK_SLOT_BYTES;
+    ((SoundFifoCallbackSlot *)slot)->generation++;
 }
 
 /* Install a sound FIFO callback and argument, returning its new generation. */
