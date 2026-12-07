@@ -3,6 +3,9 @@
 #ifndef COMMON_H
 #define COMMON_H
 
+/* Frames remaining before a widget's pressed flags may be cleared. */
+enum { UI_WIDGET_RELEASE_COUNTDOWN = 0x46 };
+
 /* Nonzero enables the graphics task's queued cell-transfer updates. */
 enum { GRAPHICS_RESOURCE_CELL_TRANSFER_ENABLED = 0x18 };
 
