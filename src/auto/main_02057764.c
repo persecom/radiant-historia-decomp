@@ -45,66 +45,67 @@ extern void func_021167f0(void *, void *);
 
 #pragma push
 #pragma opt_stores off
-u8 *func_02057764(u16 a0, s32 a1, s16 a2, s16 a3, s16 a4, s8 a5, u16 a6, u8 a7, s16 a8) {
-    u32 local[5] = {0};
-    u8 *p;
-    u8 *buf;
-    register s32 v = a1;
-    u8 j;
-    u8 count = 0;
-    u8 *result;
-    u8 *node;
+u8 *func_02057764(u16 numberId, s32 value, s16 x, s16 y, s16 depth, s8 spacing, u16 baseGlyph, u8 rightAligned, s16 alternateStyle) {
+    /* Create a field HUD number as a linked set of decimal digit sprites. */
+    u32 oamParameters[5] = {0};
+    u8 *number;
+    u8 *affineEntry;
+    register s32 remainingValue = value;
+    u8 digitIndex;
+    u8 digitCount = 0;
+    u8 *digitSprite;
+    u8 *digitNode;
     u8 digit;
 
-    p = func_0210c594(0x28, data_02155c3c);
-    func_021167ac(p + 0x14, 8);
-    *(u16 *)(p + 0) = a0;
-    *(u32 *)(p + 4) = a1;
-    *(u16 *)(p + 8) = a2;
-    *(u16 *)(p + 0xa) = a3;
-    *(s16 *)(p + 0xc) = a4;
-    *(u8 *)(p + 0xe) = a5;
-    *(u16 *)(p + 0x10) = a6;
-    *(u8 *)(p + 0x12) = a7;
+    number = func_0210c594(0x28, data_02155c3c);
+    func_021167ac(number + FIELD_HUD_NUMBER_DIGITS, 8);
+    *(u16 *)(number + 0) = numberId;
+    *(u32 *)(number + 4) = value;
+    *(u16 *)(number + FIELD_HUD_NUMBER_X) = x;
+    *(u16 *)(number + FIELD_HUD_NUMBER_Y) = y;
+    *(s16 *)(number + FIELD_HUD_NUMBER_DEPTH) = depth;
+    *(u8 *)(number + FIELD_HUD_NUMBER_SPACING) = spacing;
+    *(u16 *)(number + FIELD_HUD_NUMBER_BASE_GLYPH) = baseGlyph;
+    *(u8 *)(number + FIELD_HUD_NUMBER_RIGHT_ALIGNED) = rightAligned;
     for (;;) {
-        if (v == 0) break;
-        count++;
-        v /= 10;
+        if (remainingValue == 0) break;
+        digitCount++;
+        remainingValue /= 10;
     }
-    if (count == 0) {
-        count = 1;
+    if (digitCount == 0) {
+        digitCount = 1;
     }
-    buf = func_020f4d40(0);
-    if (buf == 0) {
-        buf = func_020f4c2c(0);
-        *(u32 *)(buf + 0x20) = 0x1000;
-        *(u32 *)(buf + 0x24) = 0x1000;
+    affineEntry = func_020f4d40(0);
+    if (affineEntry == 0) {
+        affineEntry = func_020f4c2c(0);
+        *(u32 *)(affineEntry + 0x20) = 0x1000;
+        *(u32 *)(affineEntry + 0x24) = 0x1000;
     }
-    for (j = 0; j < count; j++) {
-        result = func_020f4ec4();
-        node = func_0210c594(0x10, data_02155c3c);
-        digit = (u8)(a1 % 10);
-        a1 /= 10;
-        *(s32 *)(result + 8) = (a7 != 0) ? (a2 - j * a5) : (a5 * (count - 1 - j) + a2);
-        *(s32 *)(result + 0xc) = (a8 == 0) ? (a3 - 1) : a3;
-        *(u16 *)(result + 0x44) = a4;
-        *(u32 *)(result + 0x48) = a0;
-        if (a8 == 0) {
-            local[1] = 0x8000;
+    for (digitIndex = 0; digitIndex < digitCount; digitIndex++) {
+        digitSprite = func_020f4ec4();
+        digitNode = func_0210c594(0x10, data_02155c3c);
+        digit = (u8)(value % 10);
+        value /= 10;
+        *(s32 *)(digitSprite + 8) = (rightAligned != 0) ? (x - digitIndex * spacing) : (spacing * (digitCount - 1 - digitIndex) + x);
+        *(s32 *)(digitSprite + 0xc) = (alternateStyle == 0) ? (y - 1) : y;
+        *(u16 *)(digitSprite + 0x44) = depth;
+        *(u32 *)(digitSprite + 0x48) = numberId;
+        if (alternateStyle == 0) {
+            oamParameters[1] = 0x8000;
         } else {
-            local[1] = 0;
+            oamParameters[1] = 0;
         }
-        local[3] = 0;
-        local[2] = a6 + digit * data_02146568;
-        if (func_020f50bc(result, local, buf, local[2]) == 0) {
+        oamParameters[3] = 0;
+        oamParameters[2] = baseGlyph + digit * data_02146568;
+        if (func_020f50bc(digitSprite, oamParameters, affineEntry, oamParameters[2]) == 0) {
             return 0;
         }
-        func_020f5114(result, 1);
-        *(u32 *)(node + 4) = result;
-        *(u8 *)(node + 0) = j;
-        func_021167f0(p + 0x14, node);
+        func_020f5114(digitSprite, 1);
+        *(u32 *)(digitNode + FIELD_HUD_DIGIT_SPRITE) = digitSprite;
+        *(u8 *)(digitNode + 0) = digitIndex;
+        func_021167f0(number + FIELD_HUD_NUMBER_DIGITS, digitNode);
     }
-    func_021167f0(data_021600ac + 0x8d0, p);
-    return p;
+    func_021167f0(data_021600ac + FIELD_HUD_NUMBER_LIST, number);
+    return number;
 }
 #pragma pop
