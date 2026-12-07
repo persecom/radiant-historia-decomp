@@ -88,8 +88,9 @@ void func_020a83c4(void) {
     func_020c3df4(*(void **)(data_02160140 + UI_CONTEXT_WIDGET_LIST), 1);
 }
 
+/* Draw the UI context's sprite list in render pass 0. */
 void func_020a83e4(void) {
-    func_020c3df4(*(void **)(data_02160140 + 0x3c), 0);
+    func_020c3df4(*(void **)(data_02160140 + UI_CONTEXT_WIDGET_LIST), 0);
 }
 
 /* Load the shared font, upload its palettes, and reset its usage state. */
