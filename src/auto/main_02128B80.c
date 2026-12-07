@@ -1,6 +1,7 @@
 /* 32 functions from 0x02128B80 to 0x02129A6C (main), found by ds-decomp. */
 #include "common.h"
 #include "adx_decode.h"
+#include "audio_synthesis.h"
 extern u32 data_02173478[4];
 extern u32 data_02173488;
 extern u32 data_0217357c[3];
@@ -614,10 +615,11 @@ void func_02129a14(u8 *arg0) {
     ((void (*)(u8 *))data_0217357c[3])(arg0);
 }
 
-void func_02129a2c(u8 *arg0) {
-    s32 val = *(s32 *)(arg0 + 0xb8);
-    if (val != 0) {
-        ((void (*)(s32))data_0217357c[0])(val);
+/* Signal the playback pump through its registered callback when it exists. */
+void func_02129a2c(u8 *playbackState) {
+    s32 pump = *(s32 *)(playbackState + AHX_PLAYBACK_PUMP);
+    if (pump != 0) {
+        ((void (*)(s32))data_0217357c[AHX_PUMP_SIGNAL_CALLBACK])(pump);
     }
 }
 
