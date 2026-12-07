@@ -33,4 +33,8 @@
         }
         break;
       }
-/* P2_MORE */
+      default:
+        break;
+      }
+      return 0;
+
