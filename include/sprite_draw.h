@@ -97,4 +97,13 @@ typedef struct CellRendererState {
     u32 fc; /* Transform stack depth. */
 } CellRendererState;
 #endif
-
+/* Actor sprite sources and four-byte animation group records. */
+enum ActorSpriteSource {
+    ACTOR_SPRITE_WORLD = 0, ACTOR_SPRITE_FIELD_OBJECT = 1,
+    ACTOR_SPRITE_FIELD_PLAYER = 2
+};
+enum ActorSpriteGroupLayout {
+    ACTOR_SPRITE_GROUP_MASK = 0, ACTOR_SPRITE_GROUP_FIRST = 2,
+    ACTOR_SPRITE_GROUP_BYTES = 4, ACTOR_SPRITE_GROUPS = 0xc,
+    SPRITE_CACHE_ANIMATION_GROUPS = 0x10
+};
