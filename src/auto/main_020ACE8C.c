@@ -322,10 +322,11 @@ s32 func_020addb8(void) {
 }
 
 void func_020ade0c(void) {
-    u8 *p = func_020adda8();
-    func_020adfb4(p);
-    func_020ae35c(p);
-    func_020ae6e8(p);
+    /* Release the shop's graphics resources, text rows, and item-name widgets. */
+    u8 *shop = func_020adda8();
+    func_020adfb4(shop);
+    func_020ae35c(shop);
+    func_020ae6e8(shop);
 }
 
 void func_020ade30(s32 arg0) {
