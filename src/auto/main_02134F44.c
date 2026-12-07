@@ -30,7 +30,7 @@ void func_02135abc(u8 *,s16 *,s32);
 void func_02135b1c(u8 *,s16 *,s32,s16 **);
 void func_02137f80(void *,s32,void *,void *);
 #pragma push
-#pragma opt_dead_code off
+#pragma opt_lifetimes off
 void func_02134f44(u8 *arg0){
 struct {s16 *ptr;s32 len;} buf[2],rem[2];
 s16 *out[2];
@@ -274,7 +274,7 @@ void func_021357dc(u8 **arg0, u8 arg1) {
 }
 
 #pragma push
-#pragma opt_strength_reduction off
+#pragma optimization_level 4
 void func_021357e8(s32 arg0, s32 count, s32 arg2, u32 arg3, s32 arg4, u8 **arg5) {
     s32 i = 0;
     s32 flag = 0;
@@ -326,11 +326,12 @@ s32 func_02135920(u8 *output, s32 requestedVolume) {
 }
 
 extern void func_02114794(u8 *, s32, s32);
-s32 func_02135960(u8 *arg0, s32 arg1, s32 arg2) {
-    u8 *p = *(u8 **)(arg0 + 0x20 + arg1 * 4);
-    *(s16 *)(p + 0x22) = arg2;
-    func_02114794(arg0 + 0x34, arg1, arg2);
-    return arg2;
+/* Store a voice's attenuation and apply it to the corresponding hardware stream channel. */
+s32 func_02135960(u8 *output, s32 channelIndex, s32 attenuation) {
+    u8 *voice = *(u8 **)(output + RNA_OUTPUT_VOICES + channelIndex * 4);
+    *(s16 *)(voice + RNA_VOICE_ATTENUATION) = attenuation;
+    func_02114794(output + RNA_OUTPUT_SOUND_STREAM, channelIndex, attenuation);
+    return attenuation;
 }
 
 void func_02135984(u8 *output, s32 channel, s32 pan) {
@@ -389,26 +390,25 @@ void func_02135abc(u8 *stream, s16 *samples, s32 sampleCount) {
 }
 
 #pragma push
-#pragma opt_cse off
+#pragma optimization_level 3
+#pragma scheduling off
 void func_02135b1c(u8 *arg0, s16 *arg1, s32 count, s16 **out)
 {
   s16 *new_var2;
-  long length;
   s16 *left = *((s16 **) (((u8 *) data_021756d8) + 0x2b4));
   s16 *right;
   u8 *new_var;
   u16 pos;
-  s32 i;
+  signed int i;
   out[0] = left;
-  length = *((s32 *)(arg0+0xa4));
-  new_var2 = (*((s16 **) (((u8 *) data_021756d8) + 0x2b4))) + length;
+  new_var2 = (*((s16 **) (((u8 *) data_021756d8) + 0x2b4))) + (*((s32 *) (arg0 + 0xa4)));
   right = new_var2;
   out[1] = right;
   pos = *((u16 *) (arg0 + ((unsigned long) 0xa8)));
   new_var = arg0 + 0xa8;
   for (i = 0; ((0, i)) < count; i++)
   {
-    s32 v = ((3 * arg1[i]) + (2 * (*((s16 **) (arg0 + 0x9c)))[pos])) >> 2;
+    long v = ((3 * arg1[i]) + (2 * (*((s16 **) (arg0 + 0x9c)))[pos])) >> 2;
     if (v > 32767)
     {
       v = 32767;
