@@ -84,4 +84,8 @@ enum BattleCameraTargetHeight {
 };
 /* Battle motion command entries carry their intrusive next link at byte 0x20. */
 enum { BATTLE_MOTION_COMMAND_NEXT = 0x20 };
+/* Battle transitions create or destroy the field camera update task. */
+enum FieldCameraTaskOperation {
+    FIELD_CAMERA_TASK_CREATE = 0, FIELD_CAMERA_TASK_DESTROY = 1
+};
 #endif
