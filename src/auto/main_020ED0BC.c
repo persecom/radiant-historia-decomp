@@ -169,7 +169,7 @@ void func_020ed4c4(void *arg0, void *arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg
     extern void *func_021176b0(void *, u32);
     extern void func_02118eec(void *, s32);
     extern void func_02118e94(void *, s16, s16);
-    register s32 role10 ;
+    register s32 role10;
     register u8 *sprite;
     register u8 *link;
     u8 *actor = (u8 *)arg0;
