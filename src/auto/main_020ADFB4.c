@@ -463,6 +463,7 @@ void func_020aed5c(s32 rowIndex) {
     }
 }
 
+/* Hide the selected name, equipment description, item names, and message text. */
 void func_020aeda0(void) {
     func_020aed5c(0);
     func_020aed5c(1);
