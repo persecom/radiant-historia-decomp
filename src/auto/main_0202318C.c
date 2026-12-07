@@ -48,7 +48,7 @@ s32 func_0202318c(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
   u8 *b;
   u8 *other;
       u8 *src;
-    s32 active;
+    s16 active;
     u8 *dst;
   s32 result;
   s32 op;
