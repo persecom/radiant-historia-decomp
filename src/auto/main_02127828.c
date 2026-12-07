@@ -104,6 +104,6 @@ void func_02127828(void *arg0, void *arg1, s32 arg2, s32 arg3)
   *(((u8 *) arg0) + 1) = 1;
   *(((u8 *) arg0) + 0xa8) = 1;
   *(((u8 *) arg0) + 2) = 0;
-  func_02128880(arg0, 0, 1);
+  func_02128880(arg0, 0);
 }
 #pragma pop
