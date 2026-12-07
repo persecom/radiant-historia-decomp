@@ -404,12 +404,13 @@ void func_020b3dd0(u8 shopId) {
     }
 }
 
-s32 func_020b3ef4(s32 arg0) {
-    s32 r = 0;
-    if ((u32)(func_020b3f14(arg0) - 1) <= 2) {
-        r = 1;
+/* Return whether the item belongs to a weapon, armor or accessory category. */
+s32 func_020b3ef4(s32 itemId) {
+    s32 isEquipment = 0;
+    if ((u32)(func_020b3f14(itemId) - EQUIPMENT_KIND_WEAPON) <= EQUIPMENT_KIND_ACCESSORY - EQUIPMENT_KIND_WEAPON) {
+        isEquipment = 1;
     }
-    return r;
+    return isEquipment;
 }
 
 s32 func_020b3f14(u32 itemId) {
