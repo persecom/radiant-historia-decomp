@@ -272,10 +272,11 @@ void *func_020ddc44(u16 actorId) {
     return NULL;
 }
 
-s32 func_020ddc8c(u32 *arg0, u32 *arg1) {
-    s32 dx = (s32)arg1[0] - (s32)arg0[0];
-    s32 dy = (s32)arg1[2] - (s32)arg0[2];
-    return func_02002404(dx, dy);
+/* Return the heading from the origin to the target in the world X/Z plane. */
+s32 func_020ddc8c(u32 *originPosition, u32 *targetPosition) {
+    s32 deltaX = (s32)targetPosition[FIELD_POSITION_X_WORD] - (s32)originPosition[FIELD_POSITION_X_WORD];
+    s32 deltaZ = (s32)targetPosition[FIELD_POSITION_Z_WORD] - (s32)originPosition[FIELD_POSITION_Z_WORD];
+    return func_02002404(deltaX, deltaZ);
 }
 
 s32 func_020ddcb0(u32 *arg0, u32 *arg1) {
