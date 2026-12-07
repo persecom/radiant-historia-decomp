@@ -504,9 +504,10 @@ s32 func_021094a4(CsvReader *reader, char *position) {
     return line;
 }
 
-u32 func_0210957c(s32 arg0) {
-    func_0210950c(data_02162504[arg0]);
-    return data_02162504[arg0];
+/* Reset and split the cached CSV table into NUL-terminated fields. */
+u32 func_0210957c(s32 tableIndex) {
+    func_0210950c(data_02162504[tableIndex]);
+    return data_02162504[tableIndex];
 }
 
 extern void func_0210c5dc(u32);
