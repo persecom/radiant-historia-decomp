@@ -97,58 +97,59 @@ extern u16 data_02144d84[][4];
 extern u16 data_02144d6c[][4];
 #pragma push
 #pragma opt_lifetimes off
-void func_0211ab48(s32 x, s32 y, s32 z, const u32 *oam, void *pTex, void *pPltt, void *pChar) {
-    s32 uv[6];
-    u32 attr;
-    u32 mode;
+void func_0211ab48(s32 x, s32 y, s32 z, const u32 *oam, void *textureInfo, void *imageAddress, void *paletteAddress) {
+    /* Render an OAM sprite as a textured 3D quad, centering double-size affine sprites. */
+    s32 textureRect[6];
+    u32 attributes;
+    u32 transformMode;
 
-    func_0211a8ac(oam, pTex, pPltt, pChar, &uv[0]);
+    func_0211a8ac(oam, textureInfo, imageAddress, paletteAddress, &textureRect[0]);
 
-    attr = *oam;
-    mode = attr & 0x300;
-    if (mode != 0x100 && mode != 0x300) {
-        mode |= attr & 0x30000000;
+    attributes = *oam;
+    transformMode = attributes & 0x300;
+    if (transformMode != 0x100 && transformMode != 0x300) {
+        transformMode |= attributes & 0x30000000;
     }
-    if (mode == 0x300) {
-        u32 shape_size = attr & 0xc000c000;
-        u32 size = (shape_size & 0xc0000000) >> 30;
-        s32 shape = (s32)(shape_size & 0xc000) >> 14;
-        u16 h, w;
-        w = *(u16 *)((u8 *)data_02144d84 + shape*8 + size*2);
-        h = *(u16 *)((u8 *)data_02144d6c + shape*8 + size*2);
-        s32 zz = data_021701d8[2] ? ((s32)data_021701d8[1] + (z << 12)) : (z << 12);
-        *(volatile s32 *)0x04000470 = (x + ((s32)w >> 1)) << 12;
-        *(volatile s32 *)0x04000470 = (y + ((s32)h >> 1)) << 12;
-        *(volatile s32 *)0x04000470 = zz;
+    if (transformMode == 0x300) {
+        u32 shapeAndSize = attributes & 0xc000c000;
+        u32 size = (shapeAndSize & 0xc0000000) >> 30;
+        s32 shape = (s32)(shapeAndSize & 0xc000) >> 14;
+        u16 height, width;
+        width = *(u16 *)((u8 *)data_02144d84 + shape*8 + size*2);
+        height = *(u16 *)((u8 *)data_02144d6c + shape*8 + size*2);
+        s32 translatedZ = data_021701d8[2] ? ((s32)data_021701d8[1] + (z << 12)) : (z << 12);
+        *(volatile s32 *)GX_REG_MTX_TRANSLATE = (x + ((s32)width >> 1)) << 12;
+        *(volatile s32 *)GX_REG_MTX_TRANSLATE = (y + ((s32)height >> 1)) << 12;
+        *(volatile s32 *)GX_REG_MTX_TRANSLATE = translatedZ;
     } else {
-        s32 zz = data_021701d8[2] ? ((s32)data_021701d8[1] + (z << 12)) : (z << 12);
-        *(volatile s32 *)0x04000470 = x << 12;
-        *(volatile s32 *)0x04000470 = y << 12;
-        *(volatile s32 *)0x04000470 = zz;
+        s32 translatedZ = data_021701d8[2] ? ((s32)data_021701d8[1] + (z << 12)) : (z << 12);
+        *(volatile s32 *)GX_REG_MTX_TRANSLATE = x << 12;
+        *(volatile s32 *)GX_REG_MTX_TRANSLATE = y << 12;
+        *(volatile s32 *)GX_REG_MTX_TRANSLATE = translatedZ;
     }
 
     {
-        s32 sx = uv[4];
-        s32 sy = uv[5];
-        *(volatile s32 *)0x0400046c = sx << 12;
-        *(volatile s32 *)0x0400046c = sy << 12;
-        *(volatile s32 *)0x0400046c = 0x1000;
+        s32 quadWidth = textureRect[4];
+        s32 quadHeight = textureRect[5];
+        *(volatile s32 *)GX_REG_MTX_SCALE = quadWidth << 12;
+        *(volatile s32 *)GX_REG_MTX_SCALE = quadHeight << 12;
+        *(volatile s32 *)GX_REG_MTX_SCALE = 0x1000;
     }
-    *(volatile s32 *)0x04000500 = 1;
+    *(volatile s32 *)GX_REG_BEGIN = 1;
 
-    *(volatile u32 *)0x04000488 = (u16)(s16)(uv[0] >> 8) | ((u32)(u16)(s16)(uv[3] >> 8) << 16);
-    *(volatile u32 *)0x04000490 = 0x10000;
+    *(volatile u32 *)GX_REG_TEXCOORD = (u16)(s16)(textureRect[0] >> 8) | ((u32)(u16)(s16)(textureRect[3] >> 8) << 16);
+    *(volatile u32 *)GX_REG_VERTEX_XY = 0x10000;
 
-    *(volatile u32 *)0x04000488 = (u16)(s16)(uv[2] >> 8) | ((u32)(u16)(s16)(uv[3] >> 8) << 16);
-    *(volatile u32 *)0x04000490 = 0x10040;
+    *(volatile u32 *)GX_REG_TEXCOORD = (u16)(s16)(textureRect[2] >> 8) | ((u32)(u16)(s16)(textureRect[3] >> 8) << 16);
+    *(volatile u32 *)GX_REG_VERTEX_XY = 0x10040;
 
-    *(volatile u32 *)0x04000488 = (u16)(s16)(uv[2] >> 8) | ((u32)(u16)(s16)(uv[1] >> 8) << 16);
-    *(volatile u32 *)0x04000490 = 0x00040;
+    *(volatile u32 *)GX_REG_TEXCOORD = (u16)(s16)(textureRect[2] >> 8) | ((u32)(u16)(s16)(textureRect[1] >> 8) << 16);
+    *(volatile u32 *)GX_REG_VERTEX_XY = 0x00040;
 
-    *(volatile u32 *)0x04000488 = (u16)(s16)(uv[0] >> 8) | ((u32)(u16)(s16)(uv[1] >> 8) << 16);
-    *(volatile u32 *)0x04000490 = 0x00000;
+    *(volatile u32 *)GX_REG_TEXCOORD = (u16)(s16)(textureRect[0] >> 8) | ((u32)(u16)(s16)(textureRect[1] >> 8) << 16);
+    *(volatile u32 *)GX_REG_VERTEX_XY = 0x00000;
 
-    *(volatile s32 *)0x04000504 = 0;
+    *(volatile s32 *)GX_REG_END = 0;
 
     if (data_021701d8[2]) {
         data_021701d8[1] += data_02155ed0[0];
