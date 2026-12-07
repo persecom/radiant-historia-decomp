@@ -195,10 +195,11 @@ void func_020df9c8(u32 arg0) {
     *(u32 *)(data_02160a74 + 0xa0) = arg0;
 }
 
-void func_020df9dc(void *arg0, void *arg1) {
-    linked_list_remove(arg0, arg1);
-    if (arg1 != NULL) {
-        func_0210c5dc(arg1);
+/* Unlink a battle UI entry and release its allocation. */
+void func_020df9dc(void *list, void *entry) {
+    linked_list_remove(list, entry);
+    if (entry != NULL) {
+        func_0210c5dc(entry);
     }
 }
 
