@@ -1,6 +1,7 @@
 /* 58 functions from 0x0212E764 to 0x0212F760 (main), found by ds-decomp. */
 #include "common.h"
 #include "adx_header.h"
+#include "svm_callbacks.h"
 typedef struct { u32 words[9]; } Config_0212e860;
 typedef struct { s32 ptr, len; } Buffer_0212f178;
 static inline u32 stack_top_0212e860(u32 size,u32 base) { return ((size+3)&~3)+base; }
@@ -59,16 +60,17 @@ void func_0212e764(void);
 #pragma optimization_level 4
 
 #pragma push
-#pragma opt_cse off
+#pragma opt_reorder off
 void func_0212e860(void *arg)
 {
   u32 value;
   u32 stack;
   u32 base;
   u32 *new_var;
-  Config_0212e860 *p = arg;
-  u16 zero;
-  u16 one;
+  Config_0212e860 *p;
+  p = (Config_0212e860 *)arg;
+  u32 zero;
+  u32 one;
   (void) (*((volatile const u32 *) (&data_0214590c)));
   if (!p)
   {
@@ -144,8 +146,9 @@ void func_0212ea90(void) {
 }
 
 void func_0212eaa4(void) {
-    if (data_021744d8[7] != 0) {
-        ((void (*)(u32))data_021744d8[7])(data_021744d8[8]);
+    /* Invoke the optional SVM server startup callback with its registered argument. */
+    if (data_021744d8[SVM_STARTUP_CALLBACK] != 0) {
+        ((void (*)(u32))data_021744d8[SVM_STARTUP_CALLBACK])(data_021744d8[SVM_STARTUP_ARGUMENT]);
     }
 }
 
