@@ -1,6 +1,6 @@
-/* compile helper for func_020ed4c4 — keep in sync with main_020ED0BC.c */
-#if 1
-void func_020ed4c4(void *arg0, void *arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5) {
+/* staging cleared — best in src/auto/main_020ED0BC.c. Do not include. */
+#if 0
+void func_020ed4c4_STAGING(void *arg0, void *arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5) {
     typedef struct { s32 x, y, z; } Vec3_020ed4c4;
     typedef struct { u16 attr0, attr1, attr2; } Attr_020ed4c4;
     typedef struct { u16 count; u16 pad; Attr_020ed4c4 *items; } Cell_020ed4c4;
