@@ -152,12 +152,10 @@ void func_0200a674(s32 tag, void *callback) {
     func_0200813c(savedInterrupts);
 }
 
-s32 func_0200a6c0(s32 arg0, s32 arg1) {
-    struct {
-        u8 pad[0x388];
-        u32 ready[2];
-    } *work = (void *)0x02fffc00;
-    return (work->ready[arg1] & (1 << arg0)) ? 1 : 0;
+/* Test whether the selected processor has registered a callback for this FIFO tag. */
+s32 func_0200a6c0(s32 tag, s32 processor) {
+    PxiCallbackReadyWork *work = (void *)0x02fffc00;
+    return (work->callbackReady[processor] & (1 << tag)) ? 1 : 0;
 }
 /* Wait for an asynchronous file result, then consume its completion flag. */
 u32 func_0200a928(u8 *file, u32 initialResult) {
