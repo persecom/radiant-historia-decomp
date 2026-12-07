@@ -431,16 +431,17 @@ s32 func_020b3f14(u32 itemId) {
     return itemKind;
 }
 
-void func_020b3fb4(u32 arg0, s32 *arg1, s32 *arg2) {
-    if (arg0 & 1) {
-        *arg2 = 0;
+/* Select the half-open shop category range from its endpoint mask bits. */
+void func_020b3fb4(u32 categoryMask, s32 *categoryEnd, s32 *categoryStart) {
+    if (categoryMask & SHOP_CATEGORY_FIRST_ENABLED) {
+        *categoryStart = SHOP_CATEGORY_FIRST;
     } else {
-        *arg2 = 3;
+        *categoryStart = SHOP_CATEGORY_LAST;
     }
-    if (arg0 & 8) {
-        *arg1 = 4;
+    if (categoryMask & SHOP_CATEGORY_LAST_ENABLED) {
+        *categoryEnd = SHOP_CATEGORY_RANGE_END;
     } else {
-        *arg1 = 3;
+        *categoryEnd = SHOP_CATEGORY_LAST;
     }
 }
 
