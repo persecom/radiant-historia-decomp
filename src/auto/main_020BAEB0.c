@@ -106,9 +106,10 @@ void func_020bafdc(void) {
     func_020c52c0();
 }
 
+/* Draw the active menu's main-screen animated panel strips at depth ten. */
 void func_020bafe8(void) {
-    u8 *p = *(u8 **)(&data_021601f0 + 4);
-    func_020c4c60(*(void **)(p + 0x3c), 10);
+    u8 *menuScreen = *(u8 **)(&data_021601f0 + 4);
+    func_020c4c60(*(void **)(menuScreen + MENU_SCREEN_FRAME), 10);
 }
 
 void func_020bb008(void) {
