@@ -3036,6 +3036,8 @@ enum UiGridSpriteLayout {
 };
 /* Grid view coordinates use 20.12 fixed point; the target lies in the X/Z plane. */
 typedef struct UiGridVector { s32 x, y, z; } UiGridVector;
+/* Signed 20.12 coordinates used by projected and world-space effects. */
+typedef struct EffectPositionFx32 { s32 x, y, z; } EffectPositionFx32;
 enum UiGridViewLayout {
     UI_GRID_SCROLL_X = 0x50, UI_GRID_SCROLL_Y = 0x54,
     UI_GRID_INTEGER_ZOOM = 0x70,
