@@ -686,4 +686,71 @@
             (*(u8 *)((*(u8 **)(obj + 0xd0)) + 1)) = one;
             (*(u32 *)(obj + 0xac)) |= 0x200;
         } else {
-            /*__REST8__*/
+            switch (func_0210ce5c()) {
+            default:
+            case 0:
+                func_0210ce5c();
+                (*(u8 *)(obj + 0x9d)) = zero;
+                (*(s32 *)((*(u8 **)(obj + 0xb0)) + 0)) = zero;
+                break;
+            case 1:
+                (*(u8 *)(obj + 0x9d)) = func_0210ce5c();
+                break;
+            case 2:
+                (*(s32 *)((*(u8 **)(obj + 0xb0)) + 0)) = func_0210ce5c() * 4096;
+                break;
+            }
+            v = func_0210ce5c();
+            (*(u8 *)(obj + 0xce)) = v;
+            if ((v & 255) == 3) {
+                func_0207cbfc(3, (u32)(*(u8 **)(obj + 0xb0)));
+                flags = data_02160200;
+                flag = (*(s32 *)(flags + 0x168));
+                if (((u32 *)flags)[flag / 32] & (1U << (flag % 32))) {
+                    func_02047490(obj);
+                    return one;
+                }
+                (*(u32 *)(obj + 0xac)) |= 0x80000;
+                if (data_02160200 != NULL) (*(u16 *)((*(u8 **)(obj + 0xb0)) + 0x22)) = (*(s32 *)(data_02160200 + 0x168));
+            }
+            (*(u8 *)(obj + 0xcf)) = func_0210ce6c();
+        }
+        if ((*(u16 *)(obj + 0x8e)) == 5001 && data_02160200 != NULL) (*(u16 *)((*(u8 **)(obj + 0xb0)) + 0x22)) = (*(s32 *)(data_02160200 + 0x168));
+        if ((*(u16 *)(obj + 0x8e)) == 5555) func_0205440c(obj, zero);
+
+        (*(s32 *)(obj + 0x58)) = 0x1000;
+        id = (*(u16 *)(obj + 0x8e));
+        if ((u32)id > 1000U && (u32)id < 5000U) {
+            func_020477dc(obj, two, zero);
+        } else if (id != zero && (u32)id < 700U) {
+            func_020477dc(obj, two, zero);
+        } else {
+            func_020477dc(obj, zero, zero);
+        }
+        }
+        return one;
+    }
+    if (func_0210cc54(data_02155684)) {
+        u16 j;
+        u8 value, slot;
+        s32 found, i, id, key;
+        u8 *entry;
+        if (func_0210cc54(data_0215568c)) {
+            found = zero;
+            id = func_0210ce5c();
+            key = func_0210ce5c();
+            value = (u8)func_0210ce6c();
+            for (slot = zero; slot < 3; slot++) {
+                if (found == zero && func_020bd490(zero, slot) != zero && id == func_020bd490(one, slot)) {
+                    entry = func_02021f10(func_020bd490(3, slot));
+                    if (key <= 100) {
+                        for (i = zero; i < 30; i++) if (entry[0x4e + i] == key) entry[0x4e + i] = value;
+                    } else if (key >= 101) {
+                        for (i = zero; i < 15; i++) if (entry[0x6c + i] == key) entry[0x6c + i] = value;
+                    }
+                    found = one;
+                }
+            }
+            return found;
+        }
+        /*__REST9__*/
