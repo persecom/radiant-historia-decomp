@@ -342,16 +342,15 @@ void func_020060b8(void) {
 }
 
 #pragma push
-#pragma opt_scheduling on
-#pragma opt_lifetimes on
+#pragma opt_reorder off
 void func_0200617c(void) {
  u32 end,start; s32 size;
  if(((volatile u32 *)data_0215cde4)[3]) return;
- ((volatile u32 *)data_0215cde4)[3]=1;
+ ((volatile u32 *)data_0215cde4)[3]=(u8)1;
  ((volatile u32 *)data_0215cde4)[2]=(u32)data_0215ce04;
  
  *(volatile u32 *)((u8 *)data_0215ced0+0x70)=16; *(volatile u32 *)((u8 *)data_0215ced0+0x6c)=0;
- *(volatile u32 *)((u8 *)data_0215ced0+0x64)=1; *(volatile u32 *)((u8 *)data_0215ced0+0x68)=0; *(volatile u32 *)((u8 *)data_0215ced0+0x74)=0;
+ *(volatile u32 *)((u8 *)data_0215ced0+0x64)=(u8)1; *(volatile u32 *)((u8 *)data_0215ced0+0x68)=0; *(volatile u32 *)((u8 *)data_0215ced0+0x74)=0;
  ((volatile u32 *)data_0215cde4)[9]=(u32)data_0215ced0; ((volatile u32 *)data_0215cde4)[8]=(u32)data_0215ced0;
  size=(s32)SDK_SYS_STACKSIZE;
  if(size<=0) start=0x027e0080-size;
@@ -731,12 +730,13 @@ BOOL func_02006a38(OsMessageQueue *queue, void **messageOut, s32 flags) {
 #pragma opt_propagation on
 extern u32 data_02145bb8[2];
 extern u32 func_02006974(void);
-void func_02006ad8(Unk6AD8 *arg0) {
-    arg0->unk4 = 0;
-    arg0->unk0 = 0;
-    arg0->unk8 = 0;
-    arg0->unkC_0 = 0;
-    arg0->unkC_24 = 0;
+/* Initialize an unlocked recursive mutex with an empty waiting-thread queue. */
+void func_02006ad8(OsRecursiveMutex *mutex) {
+    mutex->waitTail = 0;
+    mutex->waitHead = 0;
+    mutex->owner = 0;
+    mutex->lockCount = 0;
+    mutex->kind = 0;
 }
 
 /* Acquire a recursive mutex, sleeping until its owner releases it. */
