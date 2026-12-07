@@ -4853,6 +4853,12 @@ enum CornerSparkEffectState {
     CORNER_SPARK_SPAWN_FRAMES = 32, CORNER_SPARK_LIFETIME = 128
 };
 
+/* Nitro compression header stores the output byte count above the encoding byte. */
+typedef struct MapCompressionHeader {
+    u32 encoding : 8;
+    u32 size : 24;
+} MapCompressionHeader;
+
 /* Twelve-byte field terrain cells and the active collision-search bounds. */
 enum FieldTerrainLayout {
     FIELD_TERRAIN_CELLS = 0xbc8, FIELD_TERRAIN_CELL_SIZE = 12,
