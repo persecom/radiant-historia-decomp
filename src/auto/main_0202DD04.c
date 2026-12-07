@@ -294,8 +294,9 @@ void func_0202e518(u8 *actor, s32 cellIndex) {
     }
 }
 
-u8 *func_0202e548(u32 arg0) {
-    return (arg0 <= 11) ? *(u8 **)((u8 *)data_02160244 + arg0 * 4 + 8) : NULL;
+/* Return the battle cell record for a valid enemy-grid or party cell index. */
+u8 *func_0202e548(u32 cellIndex) {
+    return (cellIndex <= BATTLE_GRID_OCCUPANCY_SLOT_COUNT - 1) ? *(u8 **)((u8 *)data_02160244 + cellIndex * 4 + BATTLE_GRID_CELL_TABLE) : NULL;
 }
 
 void func_0202e568(u32 cellMask) {
