@@ -102,12 +102,13 @@ void func_0211ceec(u8 *textureResource, BOOL manageTransfer) {
 }
 
 #pragma schedule off
-u32 func_0211cf3c(u8 *arg0) {
-u32 key;
-*(u16 *)(arg0+0x32)&=~1;
-key=*(u32 *)(arg0+0x2c);
-*(u32 *)(arg0+0x2c)=0;
-return key;
+/* Detach the texture palette's VRAM key and clear its loaded flag. */
+u32 func_0211cf3c(u8 *textureResource) {
+    u32 paletteKey;
+    *(u16 *)(textureResource + TEXTURE_RESOURCE_PALETTE_FLAGS) &= ~TEXTURE_RESOURCE_LOADED;
+    paletteKey = *(u32 *)(textureResource + TEXTURE_RESOURCE_PALETTE_KEY);
+    *(u32 *)(textureResource + TEXTURE_RESOURCE_PALETTE_KEY) = 0;
+    return paletteKey;
 }
 
 s32 func_02001fb0(s32,s32);
