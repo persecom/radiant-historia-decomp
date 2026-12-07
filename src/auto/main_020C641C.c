@@ -474,10 +474,11 @@ s32 func_020c6db4(void) {
     return 1;
 }
 
-s32 func_020c6dbc(u8 *arg0) {
-    arg0[0x42] = 0x1f;
-    arg0[0x43] = 0x2d;
-    *(void **)(arg0 + 0x48) = (void *)func_020c6ef4;
+s32 func_020c6dbc(u8 *widget) {
+    /* Initialize the image widget's opacity, depth and texture-binding callback. */
+    widget[UI_IMAGE_WIDGET_ALPHA] = UI_IMAGE_ALPHA_OPAQUE;
+    widget[UI_IMAGE_WIDGET_Z] = UI_IMAGE_DEFAULT_Z;
+    *(void **)(widget + UI_IMAGE_WIDGET_BIND_CALLBACK) = (void *)func_020c6ef4;
     return 0;
 }
 
