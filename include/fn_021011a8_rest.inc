@@ -244,4 +244,74 @@
         }
         return one;
     }
-    /*__REST3__*/
+    if (func_0210cc54(data_02155644)) {
+        s32 mode, id;
+        u8 *node, *player, *next, *obj;
+        u8 *player2, *next2, *node2;
+        u32 event_id;
+        mode = func_0210ce6c();
+        if (mode == zero) goto delete_mode_zero;
+        if (mode != one) goto delete_invalid_new;
+
+        node = (*(u8 **)(data_02160204 + 0xe8));
+        player = (*(u8 **)(data_021600ac + 0x68));
+        if (node != NULL) {
+            event_id = 0x11;
+            do {
+            id = (*(u16 *)(node + 0x8e));
+            next = (*(u8 **)(node + 0x134));
+            if ((u32)id > 100U && (u32)id < 700U) {
+                if (func_0210c2f4(player, node) < 0x40000) func_0206e8f0(event_id, node, two);
+                func_02047490(node);
+            }
+            node = next;
+            } while (node != NULL);
+        }
+        goto delete_done_new;
+    delete_mode_zero:
+
+        node2 = (*(u8 **)(data_02160204 + 0xe8));
+        player2 = (*(u8 **)(data_021600ac + 0x68));
+        while (node2 != NULL) {
+            id = (*(u16 *)(node2 + 0x90));
+            next2 = (*(u8 **)(node2 + 0x134));
+            obj = (u8 *)func_020f0aa4(id);
+            if (node2 != player2) {
+                func_02047490(node2);
+                if (obj != NULL) func_020f09d4(obj);
+            }
+            node2 = next2;
+        }
+        goto delete_done_new;
+    delete_invalid_new:
+        return zero;
+    delete_done_new:
+        return one;
+    }
+    if (func_0210cc54(data_0215564c)) {
+        u8 *obj;
+        s32 i, id, count;
+        if ((*(u8 *)(data_02160204 + 0x7a)) == zero && (*(u8 *)(data_02160204 + 0x7e)) == zero) {
+            id = func_0210ce5c();
+            count = func_0210ce5c();
+            obj = func_02047820((u16)id);
+            if (obj != NULL && count > 0) {
+                i = zero;
+                do {
+                    (*(u16 *)((*(u8 **)(obj + 0xb0)) + i * 2 + 0xe)) = func_0210ce6c();
+                } while (++i < count);
+            }
+        }
+        return one;
+    }
+    if (func_0210cc54(data_02155654)) {
+        u8 *obj;
+        obj = func_02047820((u16)func_0210ce5c());
+        if (obj != NULL && func_0210cc88(data_0215565c)) {
+            (*(u8 *)((*(u8 **)(obj + 0xd0)) + 0x24)) = zero;
+            (*(u8 *)((*(u8 **)(obj + 0xd0)) + 1)) = one;
+            return one;
+        }
+        goto error_11a8;
+    }
+    /*__REST4__*/
