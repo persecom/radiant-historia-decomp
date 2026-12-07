@@ -5,6 +5,7 @@
 #pragma optimization_level 4
 #pragma opt_propagation off
 #pragma opt_lifetimes off
+#pragma opt_reorder off
 s32 func_0202318c(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
 {
   extern s32 func_02022fb0(u8 *);
@@ -51,10 +52,10 @@ s32 func_0202318c(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
   u8 *b;
   u8 *other;
   u8 *src;
-  s8 active;
+  s16 active;
   u8 *dst;
   s32 result;
-  u16 op;
+  s32 op;
   a = 0;
   b = 0;
   other = 0;
