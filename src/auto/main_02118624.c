@@ -401,10 +401,11 @@ void func_02119110(void *animation) {
     }
 }
 
-void func_02119130(u8 *arg0) {
-    func_02117df4(arg0);
-    *(u32 *)(arg0 + 0xc) = 1;
-    func_02118f24(arg0);
+/* Restart playback from the sequence's starting frame and apply that cell. */
+void func_02119130(u8 *animation) {
+    func_02117df4(animation);
+    *(u32 *)(animation + CELL_ANIM_PLAYING) = 1;
+    func_02118f24(animation);
 }
 
 #pragma optimization_level 3
