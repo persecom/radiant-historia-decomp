@@ -34,7 +34,7 @@ void func_020ed4c4(void *arg0, void *arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg
     if (*(u32 *)(actor + 0x80) & 2) { visible = 1; } else { *(u32 *)(actor + 0x80) &= ~4u; visible = 0; }
     center = (s32 *)arg1;
     if ((center[0] + 0x20 > x && center[0] - 0x20 < x && center[1] + 0x20 > z && center[1] - 0x20 < z) || (arg4 & 2)) {
-        register s32 vx, vy, vz; s32 sx; s32 py; s64 inv;
+        register s32 vx, vy, vz; s32 sx; volatile s32 py; s64 inv;
         vx = (s32)(((s64)pos.x * data_02170248[0] + (s64)pos.y * data_02170248[3] + (s64)pos.z * data_02170248[6]) >> 12) + data_02170248[9];
         vy = (s32)(((s64)pos.y * data_02170248[4] + (s64)pos.x * data_02170248[1] + (s64)pos.z * data_02170248[7]) >> 12) + data_02170248[10];
         vz = (s32)(((s64)pos.y * data_02170248[5] + (s64)pos.x * data_02170248[2] + (s64)pos.z * data_02170248[8]) >> 12) + data_02170248[11];
