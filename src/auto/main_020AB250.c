@@ -365,12 +365,13 @@ else func_0210d490(7);
 return 0;
 }
 
+/* Clear the shop touch selection, release flag, and held-frame counter. */
 void *func_020abf3c(void) {
-    void *p = func_020b442c();
-    *(s32 *)p = -1;
-    *(s32 *)((u8 *)p + 0x8) = 0;
-    *(s32 *)((u8 *)p + 0x4) = 0;
-    return p;
+    void *touchState = func_020b442c();
+    *(s32 *)touchState = SHOP_TOUCH_NONE;
+    *(s32 *)((u8 *)touchState + SHOP_TOUCH_RELEASED * sizeof(s32)) = 0;
+    *(s32 *)((u8 *)touchState + SHOP_TOUCH_HELD_FRAMES * sizeof(s32)) = 0;
+    return touchState;
 }
 
 /* Test contact, press or release within an inclusive screen rectangle. */
