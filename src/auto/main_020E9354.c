@@ -503,9 +503,10 @@ void *func_020ea100(void) {
     return sprite;
 }
 
-void func_020ea164(void **arg0) {
-    func_02108594(*arg0);
-    if (arg0 != NULL) {
-        func_0210c5dc(arg0);
+/* Destroy the wrapped sprite and free its owning wrapper. */
+void func_020ea164(void **spriteWrapper) {
+    func_02108594(*spriteWrapper);
+    if (spriteWrapper != NULL) {
+        func_0210c5dc(spriteWrapper);
     }
 }
