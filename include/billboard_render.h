@@ -40,4 +40,9 @@ enum BillboardEffectLookupLayout {
     BILLBOARD_EFFECT_NEXT = 0x64
 };
 
+/* Child particles store the geometry engine's five-bit alpha value at byte 0x26. */
+enum BillboardParticleLayout {
+    BILLBOARD_PARTICLE_BYTES = 0x3c, BILLBOARD_PARTICLE_ALPHA = 0x26,
+    BILLBOARD_PARTICLE_ALPHA_OPAQUE = 0x1f
+};
 #endif
