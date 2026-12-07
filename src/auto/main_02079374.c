@@ -17,57 +17,58 @@ extern void func_0206e8f0(u32, void *, u32);
 #pragma optimization_level 3
 #pragma opt_pointer_aliasing on
 void func_02079374(void) {
-    Vec3_B793 pos = *(Vec3_B793 *)data_0216244c;
-    register s32 sx, sy, w;
-    register long z, y, x;
-    long long inv;
+    /* Randomly spawn one projected effect and one nearby ground effect around the current position. */
+    EffectPositionFx32 effectPosition = *(EffectPositionFx32 *)data_0216244c;
+    register s32 clipX, clipY, clipW;
+    register long viewZ, viewY, viewX;
+    long long inverseW;
     s32 screenX, screenY;
-    const s32 *m = data_02170248;
-    const long *const p = (const long *)data_02170204;
+    const s32 *viewMatrix = data_02170248;
+    const long *const projectionMatrix = (const long *)data_02170204;
     u32 *rng;
     u32 seed;
-    register unsigned short r;
-    x = m[9] + (s32)(((s64)pos.x * m[0] + (s64)pos.y * m[3] + (s64)pos.z * m[6]) >> 12);
-    y = m[10] + (s32)(((s64)pos.x * m[1] + (s64)pos.y * m[4] + (s64)pos.z * m[7]) >> 12);
-    z = m[11] + (s32)(((s64)pos.x * m[2] + (s64)pos.y * m[5] + (s64)pos.z * m[8]) >> 12);
-    w = p[15] + (s32)(((s64)x * p[3] + (s64)y * p[7] + (s64)z * p[11]) >> 12);
-    func_02002028(w);
-    sx = p[12] + (s32)(((s64)x * p[0] + (s64)y * p[4] + (s64)z * p[8]) >> 12);
-    sy = p[13] + (s32)(((s64)x * p[1] + (s64)y * p[5] + (s64)z * p[9]) >> 12);
-    inv = func_02001fd0();
-    screenY = (s32)((inv * sy + 0x80000000LL) >> 32);
-    sy = (screenY + 4096) >> 1;
-    sy = (sy << 7) + (sy << 6);
-    screenY = (sy + 2048) >> 12;
-    screenX = (s32)((inv * sx + 0x80000000LL) >> 32);
+    register unsigned short spawnRoll;
+    viewX = viewMatrix[9] + (s32)(((s64)effectPosition.x * viewMatrix[0] + (s64)effectPosition.y * viewMatrix[3] + (s64)effectPosition.z * viewMatrix[6]) >> 12);
+    viewY = viewMatrix[10] + (s32)(((s64)effectPosition.x * viewMatrix[1] + (s64)effectPosition.y * viewMatrix[4] + (s64)effectPosition.z * viewMatrix[7]) >> 12);
+    viewZ = viewMatrix[11] + (s32)(((s64)effectPosition.x * viewMatrix[2] + (s64)effectPosition.y * viewMatrix[5] + (s64)effectPosition.z * viewMatrix[8]) >> 12);
+    clipW = projectionMatrix[15] + (s32)(((s64)viewX * projectionMatrix[3] + (s64)viewY * projectionMatrix[7] + (s64)viewZ * projectionMatrix[11]) >> 12);
+    func_02002028(clipW);
+    clipX = projectionMatrix[12] + (s32)(((s64)viewX * projectionMatrix[0] + (s64)viewY * projectionMatrix[4] + (s64)viewZ * projectionMatrix[8]) >> 12);
+    clipY = projectionMatrix[13] + (s32)(((s64)viewX * projectionMatrix[1] + (s64)viewY * projectionMatrix[5] + (s64)viewZ * projectionMatrix[9]) >> 12);
+    inverseW = func_02001fd0();
+    screenY = (s32)((inverseW * clipY + 0x80000000LL) >> 32);
+    clipY = (screenY + 4096) >> 1;
+    clipY = (clipY << 7) + (clipY << 6);
+    screenY = (clipY + 2048) >> 12;
+    screenX = (s32)((inverseW * clipX + 0x80000000LL) >> 32);
     screenX = ((((screenX + 4096) >> 1) * 256 + 2048) >> 12);
     screenY = 192 - screenY;
     rng = gLcgState;
     seed = rng[1] * rng[0] + rng[2];
-    r = ((seed >> 16) * 8) >> 16;
+    spawnRoll = ((seed >> 16) * 8) >> 16;
     rng[0] = seed;
-    if (r == 0) {
-        pos.x = (screenX / 2) << 13;
-        pos.y = (screenY / 2) << 13;
-        pos.z = 0;
-        func_0206e8f0(128, &pos, 3);
+    if (spawnRoll == 0) {
+        effectPosition.x = (screenX / 2) << 13;
+        effectPosition.y = (screenY / 2) << 13;
+        effectPosition.z = 0;
+        func_0206e8f0(128, &effectPosition, 3);
     }
     rng = gLcgState;
     seed = rng[1] * rng[0] + rng[2];
-    r = ((seed >> 16) * 8) >> 16;
+    spawnRoll = ((seed >> 16) * 8) >> 16;
     rng[0] = seed;
-    if (r != 0) return;
+    if (spawnRoll != 0) return;
     {
-        Vec3_B793 v = *(Vec3_B793 *)data_0216244c;
-        long dx,dz;
+        EffectPositionFx32 worldPosition = *(EffectPositionFx32 *)data_0216244c;
+        long offsetX,offsetZ;
         data_02162658[0] = data_02162658[1] * data_02162658[0] + data_02162658[2];
-        dx = (s32)(((u64)(u32)(data_02162658[0] >> 32) * 0x1c0000u) >> 32) - 0xa0000;
+        offsetX = (s32)(((u64)(u32)(data_02162658[0] >> 32) * 0x1c0000u) >> 32) - 0xa0000;
         data_02162658[0] = data_02162658[1] * data_02162658[0] + data_02162658[2];
-        dz = (s32)(((u64)(u32)(data_02162658[0] >> 32) * 0x200000u) >> 32) - 0x100000;
-        v.y = 0;
-        v.x += dx;
-        v.z += dz;
-        v.z -= 0x40000;
-        func_0206e8f0(129, &v, 2);
+        offsetZ = (s32)(((u64)(u32)(data_02162658[0] >> 32) * 0x200000u) >> 32) - 0x100000;
+        worldPosition.y = 0;
+        worldPosition.x += offsetX;
+        worldPosition.z += offsetZ;
+        worldPosition.z -= 0x40000;
+        func_0206e8f0(129, &worldPosition, 2);
     }
 }
