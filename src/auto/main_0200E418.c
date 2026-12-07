@@ -79,42 +79,38 @@ extern void func_0200a75c(void);
 
 #pragma push
 #pragma opt_dead_assignments off
-void func_0200e418(u32 arg0, u32 arg1, u32 arg2)
+void func_0200e418(u32 fifoTag, u32 responseWord, u32 fifoError)
 {
-  u32 v = ((arg1 & 0x7f00) << 8) >> 16;
-  u16 b = (u16)(arg1 & 0xff);
-  if (arg2 != 0)
+  /* Complete a power-manager FIFO request and store a returned register value. */
+  u32 responseCommand = ((responseWord & 0x7f00) << 8) >> 16;
+  u16 result = (u16)(responseWord & 0xff);
+  if (fifoError != 0)
   {
-    func_0200e320(((v == 0x61) || (v == 0x62)) ? (1) : (2));
+    func_0200e320(((responseCommand == 0x61) || (responseCommand == 0x62)) ? (1) : (2));
     return;
   }
-  switch (v)
+  switch (responseCommand)
   {
     case 0x61:
     {
-      u8 *p = *((u8 **) (data_0215f03c + 0x38));
-      if (p)
+      u8 *registerResult = *((u8 **) (data_0215f03c + PM_REGISTER_RESULT));
+      if (registerResult)
       {
-        *((u16 *) p) = b;
+        *((u16 *) registerResult) = result;
       }
-      b = 0;
+      result = 0;
       break;
     }
-
     case 0x60:
-      b = 0;
+      result = 0;
       break;
-
     case 0x62:
       break;
-
     case 0x63:
       *((u32 *) (data_0215f03c + 0xc)) = 1;
       break;
-
   }
-
-  func_0200e320(b);
+  func_0200e320(result);
 }
 #pragma pop
 extern s32 func_02008128(void);
