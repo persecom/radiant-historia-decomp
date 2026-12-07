@@ -414,9 +414,10 @@ void func_020062d8(u8 *thread, void (*entry)(void *), void *argument, u8 *stackB
     func_0200813c(interruptState);
 }
 
+/* Disable IRQs and exit the current thread with a zero exit value. */
 void func_020063c8(void) {
     func_02008128();
-    func_020063e8((void *)data_0215cde4[8], 0);
+    func_020063e8((void *)data_0215cde4[THREAD_SCHEDULER_CURRENT_THREAD], 0);
 }
 
 extern void func_02006440(void *);
