@@ -363,6 +363,7 @@ void func_021071cc(void *backupType) {
 }
 
 void func_021071fc(void) {
+    /* Acquire the backup card lock using the reserved owner ID. */
     func_0200fa3c((u16)data_02155968);
 }
 
