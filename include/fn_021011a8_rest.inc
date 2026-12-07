@@ -140,4 +140,108 @@
         }
         return one;
     }
-    /*__REST2__*/
+    if (func_0210cc54(data_0215560c)) {
+        s32 v, id;
+        u8 *entry, *node, *obj;
+        obj = func_02047820((u16)func_0210ce5c());
+        id = func_0210ce5c();
+        node = (*(u8 **)((*(u8 **)(obj + 0x108)) + 0));
+        func_020477dc(obj, (u8)id, one);
+        (*(s32 *)(node + 0x18)) = func_0210ce5c();
+        if (func_0210ce6c() != zero) {
+            entry = (*(u8 **)((*(u8 **)(obj + 0x108)) + 0x10)) + id * 4;
+            v = zero;
+            s32 kind=*(u8 *)entry;
+            if(kind > 14) goto kind_high;
+            if(kind >= 14) goto kind_plus;
+            if(kind > 4) goto kind_done;
+            if(kind < 0) goto kind_done;
+            if(kind == 0) return zero;
+            if(kind == 4) goto kind_plus;
+            goto kind_done;
+        kind_high:
+            if(kind == 15) v=*(u16 *)(entry+2);
+            goto kind_done;
+        kind_plus:
+            v=*(u16 *)(entry+2)+two;
+        kind_done:
+            func_02117630((*(u8 **)((*(u8 **)(node + 0x58)) + 0xc)), (u16)v);
+            (*(s32 *)(context + 0x2c)) = one;
+            func_0210cef8();
+        }
+        return one;
+    }
+    if (func_0210cc54(data_02155614)) {
+        s32 id;
+        u8 *obj;
+        if (func_0210cc54(data_02155618)) {
+            if (func_0210cc88(data_02155620)) {
+                id = func_020f5704(zero);
+                if (id != zero - 1) {
+                    obj = func_02047820((u16)id);
+                    if (obj != NULL) func_02052844(obj, zero, zero - 1);
+                }
+            }
+        } else {
+            obj = func_02047820((u16)func_0210ce6c());
+            if (obj != NULL) {
+                func_02052844(obj, zero, zero - 1);
+            }
+        }
+        return one;
+    }
+    if (func_0210cc54(data_02155628)) {
+        u8 *obj;
+        if (func_0210cc54(data_0215562c)) {
+            obj = func_02047820((u16)func_0210ce5c());
+            if (obj != NULL) {
+                if (func_0210ce6c() != zero) (*(u32 *)(obj + 0xac)) |= 1;
+                else (*(u32 *)(obj + 0xac)) &= ~1U;
+                return one;
+            }
+        }
+        if (func_0210cc54(data_02155634)) {
+            obj = func_02047820((u16)func_0210ce5c());
+            if (obj != NULL) {
+                if (func_0210ce6c() != zero) (*(u32 *)(obj + 0xac)) &= ~0x1000000U;
+                else (*(u32 *)(obj + 0xac)) |= 0x1000000;
+                return one;
+            }
+        }
+        goto error_11a8;
+    }
+    if (func_0210cc54(data_02155638)) {
+        u8 *obj;
+        obj = func_02047820((u16)func_0210ce5c());
+        if (obj == NULL) goto error_11a8;
+        if (func_0210ce6c() != zero) {
+            (*(u32 *)(obj + 0x80)) = ((*(u32 *)(obj + 0x80)) | 2) & ~0x400U;
+        } else {
+            (*(u32 *)(obj + 0x80)) = ((*(u32 *)(obj + 0x80)) & ~2U) | 0x400;
+        }
+        (*(u8 *)(obj + 0xa3)) = zero;
+        (*(u32 *)(obj + 0xac)) &= ~0x2000U;
+        return one;
+    }
+    if (func_0210cc54(data_02155640)) {
+        s32 id;
+        u8 *manager, *node, *obj;
+        obj = func_02047820((u16)func_0210ce6c());
+        if (obj != NULL) {
+            id = (*(u16 *)(obj + 0x8e));
+            if ((u32)id > 5000U && (u32)id < 6000U) {
+                manager = gFieldMgr;
+                node = (*(u8 **)(manager + 0x40));
+                while (node != NULL) {
+                    if (node == obj) {
+                        linked_list_remove(manager + 0x40, obj);
+                        break;
+                    }
+                    node = (*(u8 **)(node + 0x13c));
+                }
+            }
+            func_02047490(obj);
+        }
+        return one;
+    }
+    /*__REST3__*/
