@@ -632,10 +632,11 @@ void func_02126cb0(void *fader, s32 targetDb10, s32 rampFrames, s32 startDelay, 
     func_02127350(fader);
 }
 
-void func_02126d1c(void *arg0) {
-    func_02126c98(arg0, *(s32 *)((u8 *)arg0 + 0x24));
-    *(u8 *)arg0 = 0;
-    func_0212737c(arg0);
+void func_02126d1c(void *fader) {
+    /* Apply the fade target, stop the ramp, and invoke its completion callback. */
+    func_02126c98(fader, *(s32 *)((u8 *)fader + AUDIO_GAIN_TARGET_DB10));
+    *(u8 *)fader = AUDIO_GAIN_IDLE;
+    func_0212737c(fader);
 }
 
 extern s32 func_02126f50(void *, s32);
