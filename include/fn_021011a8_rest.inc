@@ -314,4 +314,80 @@
         }
         goto error_11a8;
     }
-    /*__REST4__*/
+    if (func_0210cc54(data_02155664)) {
+        u8 idx;
+        s32 anim, v, instance, id;
+        u8 *secondary, *node, *obj;
+        if ((*(u8 *)(data_02160204 + 0x7a)) == zero && (*(u8 *)(data_02160204 + 0x7e)) == zero) {
+            id = func_0210ce5c();
+            instance = func_0210ce5c();
+            obj = func_02046f90((u16)id, (u16)instance);
+            if (id != 2000) {
+                secondary = func_020e9fe8((void *)6001, (u16)(instance + 3001));
+                (*(s32 *)(secondary + 0x1c)) = zero;
+                (*(s32 *)(secondary + 0x20)) = zero;
+                (*(s32 *)(secondary + 0x24)) = 0x32000;
+                (*(u32 *)(secondary + 0x18)) &= ~1U;
+            }
+            (*(u16 *)(obj + 0x92)) = func_020f5948();
+            v = func_020f5948();
+            (*(s32 *)(obj + 0x0)) = v;
+            (*(s32 *)(obj + 0x18)) = v;
+            v = func_020f5948();
+            (*(s32 *)(obj + 0x8)) = v;
+            (*(s32 *)(obj + 0x20)) = v;
+            (*(u16 *)((*(u8 **)(obj + 0xb0)) + 8)) = func_0210ce5c();
+            (*(u16 *)((*(u8 **)(obj + 0xb0)) + 0xa)) = func_0210ce5c();
+            func_02052240(obj);
+            switch (func_0210ce6c()) {
+            case 0: break;
+            case 1:
+                (*(u8 **)(obj + 0xd0)) = func_0210c594(0x3c, data_02155c3c);
+                (*(u8 *)((*(u8 **)(obj + 0xd0)) + 0x19)) = 3;
+                (*(u8 *)((*(u8 **)(obj + 0xd0)) + 0x1a)) = 5;
+                (*(u8 *)((*(u8 **)(obj + 0xd0)) + 0x1b)) = 30;
+                (*(u16 *)((*(u8 **)(obj + 0xd0)) + 0x1c)) = 0x80;
+                (*(u16 *)((*(u8 **)(obj + 0xd0)) + 0x26)) = 14;
+                (*(u16 *)((*(u8 **)(obj + 0xd0)) + 0x1e)) = 80;
+                (*(u16 *)((*(u8 **)(obj + 0xd0)) + 0x20)) = 90;
+                goto spawn_finish;
+            case 2:
+                instance = one;
+                (*(u8 **)(obj + 0xd0)) = func_0210c594(0x3c, data_02155c3c);
+                func_021167ac((*(u8 **)(obj + 0xd0)) + 0x30, 0x10);
+                node = func_0210c594(0x18, data_02155c3c);
+                (*(s32 *)(node + 0x4)) = (*(s32 *)(obj + 0x0));
+                (*(s32 *)(node + 0xc)) = (*(s32 *)(obj + 0x8));
+                func_021167f0((*(u8 **)(obj + 0xd0)) + 0x30, node);
+                (*(u8 *)((*(u8 **)(obj + 0xd0)) + 0x19)) = func_0210ce5c();
+                (*(u8 *)((*(u8 **)(obj + 0xd0)) + 0x1b)) = func_0210ce5c();
+                waypoint_again_1:
+                v = func_020f5948();
+                if (v != zero) {
+                    node = func_0210c594(node_size, data_02155c3c);
+                    (*(s32 *)(node + 0x4)) = v;
+                    (*(s32 *)(node + 0xc)) = func_020f5948();
+                    (*(u8 *)(node + 0x0)) = instance;
+                    func_021167f0((*(u8 **)(obj + 0xd0)) + 0x30, node);
+                    instance = (u8)(instance + 1);
+                    goto waypoint_again_1;
+                }
+            spawn_finish:
+                (*(u8 *)((*(u8 **)(obj + 0xd0)) + 0x25)) = two;
+                (*(u8 *)((*(u8 **)(obj + 0xd0)) + 0x1)) = one;
+                (*(u32 *)(obj + 0xac)) |= 0x200;
+                break;
+            }
+            (*(s32 *)(obj + 0x58)) = 0x1000;
+            id = (*(u16 *)(obj + 0x8e));
+            if ((u32)id > 1000U && (u32)id < 5000U) {
+                func_020477dc(obj, two, zero);
+            } else if (id != zero && (u32)id < 700U) {
+                func_020477dc(obj, two, zero);
+            } else {
+                func_020477dc(obj, zero, zero);
+            }
+        }
+        return one;
+    }
+    /*__REST5__*/
