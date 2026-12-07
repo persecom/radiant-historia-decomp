@@ -232,8 +232,9 @@ void func_02120a68(u8 *resourceFile) {
     }
 }
 
-void func_02120b8c(void *arg0, void *arg1, void *arg2) {
-    func_02117464(arg0, func_0211c9c8(arg1, arg2));
+/* Allocate an animation mapping of the size required by the resource and model. */
+void func_02120b8c(void *allocator, void *animationResource, void *model) {
+    func_02117464(allocator, func_0211c9c8(animationResource, model));
 }
 
 void func_02120bb0(void) {
