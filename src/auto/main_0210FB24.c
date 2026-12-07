@@ -53,7 +53,7 @@ void func_02002fb0(u32,u32,u16,u32,s32);
 #pragma scheduling on
 
 #pragma push
-#pragma opt_common_subs off
+#pragma opt_reorder off
 void func_0210fb24(void)
 {
   s32 one = 1;
@@ -77,7 +77,7 @@ void func_0210fb24(void)
   *((volatile u16 *) 0x4000060) = ((*((volatile u16 *) 0x4000060)) & (~0x3000)) | 0x10;
   *((volatile u16 *) 0x4000060) = ((*((volatile u16 *) 0x4000060)) & (~0x3000)) | 8;
   func_02002920((void *) 0x4000050, one, 32, zero, zero);
-  func_02002fb0(zero, zero, (u16)0x7fff, (u8)0x3f, (u8)zero);
+  func_02002fb0(zero, zero, (u16)0x7fff, 0x3f, zero);
   func_0210f410(3, 0x10000);
   *((volatile u32 *) 0x4001000) &= 0xffcfffef;
   func_0200283c(2);
@@ -177,8 +177,9 @@ void func_0210fde8(void) {
     }
 }
 
-s32 func_0210fe1c(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
-    return func_0210feb8(arg0, arg0, arg1, arg2, arg3);
+s32 func_0210fe1c(u32 sourceAddress, u32 fileBytes, u32 pathAddress, u32 isPacked) {
+    /* Queue a file or packed archive, retaining its source address as the request identifier. */
+    return func_0210feb8(sourceAddress, sourceAddress, fileBytes, pathAddress, isPacked);
 }
 
 void func_0210fe40(u32 requestKind, u32 sourceAddress, u32 fileBytes, u32 pathAddress) {
