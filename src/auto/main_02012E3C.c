@@ -358,15 +358,16 @@ u32 func_020137e0(u8 *destination, u16 *wideString, u32 maxBytes) {
     return bytesWritten;
 }
 
-u8 *func_02013858(u8 *dst, const u8 *src, u32 n) {
-    u8 *p = dst;
-    if (n == 0) {
-        return dst;
+/* Copy bytes forward and return the original destination pointer. */
+u8 *func_02013858(u8 *destination, const u8 *source, u32 byteCount) {
+    u8 *writePointer = destination;
+    if (byteCount == 0) {
+        return destination;
     }
     do {
-        *p++ = *src++;
-    } while (--n != 0);
-    return dst;
+        *writePointer++ = *source++;
+    } while (--byteCount != 0);
+    return destination;
 }
 
 extern void func_020138f8(void *, s32, u32);
