@@ -73,11 +73,12 @@ void func_020111d4(s32 lockId, u32 *lockState) {
     }
 }
 
-void func_02011230(s32 arg0, u32 *arg1) {
-    if (arg1[0] == 0) {
-        func_02005d2c(arg0);
+void func_02011230(s32 lockId, u32 *lockState) {
+    /* Release cartridge bus ownership acquired here and restore the saved interrupt mask. */
+    if (lockState[0] == 0) {
+        func_02005d2c(lockId);
     }
-    func_0200813c(arg1[1]);
+    func_0200813c(lockState[1]);
 }
 
 void func_02011254(s32 payload) {
@@ -170,7 +171,7 @@ void func_020113e4(void)
   {
     u16 power = *((volatile u16 *) 0x4000300);
     *((volatile u32 *)data_0215fa34) = 1;
-    if (!((power & 1) * 0x80000000u))
+    if (!((power << 31)))
     {
       return;
     }
