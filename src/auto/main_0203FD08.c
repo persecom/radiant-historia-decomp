@@ -405,10 +405,13 @@ teardown:
     }
     data_02146324[3] = 4;
 finish:
-    func_0210dc88();
-    data_02162868 = 0;
-    data_0216bf84 = 0;
-    data_02162870 = 0;
-    return data_02146324[3];
+      {
+          u32 ret = data_02146324[3];
+          func_0210dc88();
+          data_02162868 = 0;
+          data_0216bf84 = 0;
+          data_02162870 = 0;
+          return ret;
+      }
 }
 #pragma pop
