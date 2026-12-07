@@ -456,8 +456,9 @@ extern void func_0200893c(u32);
 extern void func_02008998(u32);
 extern s32 func_02002740(void);
 extern void func_02002750(void);
-void func_0200f0a4(u32 arg0) {
-    func_0200ef78(data_0215f04c, arg0, -0xff, 1);
+void func_0200f0a4(u32 callbackRecord) {
+    /* Insert a power-management callback before the default-priority callbacks. */
+    func_0200ef78(data_0215f04c, callbackRecord, -PM_CALLBACK_DEFAULT_PRIORITY, PM_CALLBACK_BEFORE_EQUAL);
 }
 
 void func_0200f0c4(u32 callbackRecord) {
