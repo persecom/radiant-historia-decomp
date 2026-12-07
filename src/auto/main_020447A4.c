@@ -13,14 +13,15 @@ extern u32 gLcgState[3];
   extern void func_0207c124(void);
   extern void func_0203d970(void *);
   extern void func_0203df40(void *);
-              static inline u32 random_4487c(u16 max) {
-         u32 lo=gLcgState[0], hi=gLcgState[1], add=gLcgState[2];
-         u32 seed=hi*lo+add;
-         gLcgState[0]=seed;
-         seed>>=16;
-         if(max) seed=(seed*max)>>16;
-         return seed;
-         }
+      typedef struct { u32 seed, multiplier, increment; } RandomState_4487c;
+static inline u32 random_4487c(u16 max) {
+ RandomState_4487c *state = (RandomState_4487c *)gLcgState;
+ u32 value;
+ state->seed = state->multiplier * state->seed + state->increment;
+ value = state->seed >> 16;
+ if (max) value = (value * max) >> 16;
+ return value;
+}
 extern s32 data_02162870[2], data_02162868[2], data_02162814[2], data_02162884[2];
 static inline s32 abs_4487c(s32 x) { return x < 0 ? -x : x; }
 static inline s32 random_signed_4487c(u8 **obj) {
