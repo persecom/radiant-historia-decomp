@@ -5,6 +5,8 @@
 
 /* Frames remaining before a widget's pressed flags may be cleared. */
 enum { UI_WIDGET_RELEASE_COUNTDOWN = 0x46 };
+/* Word one of the sound resource masks tracks reserved hardware alarms. */
+enum { SOUND_RESOURCE_ALARM_MASK_WORD = 1 };
 /* Kept set during the widget's press/release delay. */
 enum { UI_WIDGET_FLAG_PRESSED = 2 };
 
