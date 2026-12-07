@@ -362,12 +362,13 @@ void func_021268e4(void *arg0) {
     func_021260ec(data_02156580[1], arg0);
 }
 
-void *func_02126900(void *arg0) {
-    void *ret;
+void *func_02126900(void *configData) {
+    /* Calculate ACSV work memory requirements between the platform hooks. */
+    void *workSize;
     func_02126c18();
-    ret = func_02126924(arg0);
+    workSize = func_02126924(configData);
     func_02126c1c();
-    return ret;
+    return workSize;
 }
 
 extern void *func_02126134(u32, void *);
