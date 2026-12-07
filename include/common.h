@@ -2394,6 +2394,11 @@ enum PromptFontConstants {
 /* Scene model instances reference loaded resources and retain their spawn position. */
 enum SceneModelInstanceLayout {
     SCENE_MODEL_RESOURCE_LIST = 0x64, SCENE_MODEL_INSTANCE_LIST = 0x70,
+    /* CSV scratch words follow the manager pointer in global storage. */
+    SCENE_MODEL_CSV_MODEL_PATH_WORD = 1, SCENE_MODEL_CSV_TEXTURE_PATH_WORD = 2,
+    SCENE_MODEL_CSV_ANIMATION_A_WORD = 3, SCENE_MODEL_CSV_ANIMATION_B_WORD = 4,
+    SCENE_MODEL_CSV_SCALE_WORD = 7,
+    SCENE_MODEL_RESOURCE_PATH_BYTES = 50, SCENE_MODEL_NODE_RESOURCE_ID = 0x10,
     SCENE_MODEL_RESOURCE_ID = 0x1b8, SCENE_MODEL_RESOURCE_NEXT = 0x4c,
     SCENE_MODEL_INSTANCE_BYTES = 0x58, SCENE_MODEL_INSTANCE_POSITION = 4,
     SCENE_MODEL_INSTANCE_ID = 0x2c,
