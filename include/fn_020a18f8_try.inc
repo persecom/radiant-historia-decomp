@@ -364,3 +364,4 @@ void func_020a18f8(void)
     }
   }
 #pragma pop
+/* intentionally empty - leftover probe stub; safe to delete */
