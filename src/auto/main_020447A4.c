@@ -15,11 +15,13 @@ extern u32 gLcgState[3];
   extern void func_0203df40(void *);
       static inline u16 random_4487c(u16 max) {
  u32 seed=gLcgState[1]*gLcgState[0]+gLcgState[2];
- u32 value;
  gLcgState[0]=seed;
- value=seed>>16;
- if(max) value=(value*max)>>16;
- return value;
+ if (!max) {
+  seed = seed >> 16;
+ } else {
+  seed = ((seed >> 16) * max) >> 16;
+ }
+ return seed;
 }
 extern s32 data_02162870[2], data_02162868[2], data_02162814[2], data_02162884[2];
 static inline s32 abs_4487c(s32 x) { return x < 0 ? -x : x; }
@@ -122,7 +124,10 @@ void func_0204487c(u8 *obj) {
  s32 n=0;
  if((*(u8 **)(obj+0xb0))[13]) {
  u32 v=random_4487c((*(u8 **)(obj+0xb0))[13]*2);
- n=(long)(unsigned short)v-(*(u8 **)(obj+0xb0))[13];
+ u8 *node;
+ v<<=16;
+ node=*(u8 **)(obj+0xb0);
+ n=(v>>16)-node[13];
  }
  *(u16 *)(data_02160204+0x6a)=*(u16 *)(*(u8 **)(obj+0xb0)+8)+abs_4487c(n);
  }
@@ -151,8 +156,6 @@ void func_0204487c(u8 *obj) {
  }
  data_02160204[0x85]=5;
 }
-#pragma push
-#pragma opt_schedule off
 void func_02044a98(s32 arg0)
 {
   volatile unsigned int new_var3;
