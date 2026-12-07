@@ -45,6 +45,7 @@ extern s32 func_02117878(void *, u32 *);
 extern void func_02118d0c(void *, u32, s32, s32, u32);
 extern void func_02118c14(void *, s32, s32, u32);
 extern void func_02008e68(s32, void *, u32);
+extern void func_0210afcc(void *);
 extern void func_021167ac(void *, s32);
 extern void func_0210dae0(void *);
 extern u32 data_02155c18[];
@@ -96,39 +97,35 @@ extern void func_0210af80(void);
 #pragma peephole off
 
 #pragma push
+#pragma optimization_level 3
 #pragma peephole off
 #pragma opt_reorder off
 #pragma opt_lifetimes off
 void func_0210afcc(void *arg) {
-    u8 c1f;
-    void (*fp)(void);
-    u16 fill;
+    s32 z = 0;
+    s32 two = 2;
+    void (*fp)(void) = func_0210af80;
+    u8 *arg0 = arg;
+    Unk_0210afcc *s = (Unk_0210afcc *)(arg0 + 0x100);
     s32 i;
-    u8 *arg0;
-    Unk_0210afcc *s;
-
-    c1f = 0x1f;
-    arg0 = arg;
-    s = (Unk_0210afcc *)(arg0 + 0x100);
-    fp = func_0210af80;
-    fill = (u16)(c1f + 0x3c8);
+    u8 c1f = 0x1f;
 
     s->flags.bit3 = 0;
     s->flags.bit1 = 0;
     s->flags.bit2 = s->flags.bit1;
     *(u32 *)(arg0 + 0x104) = 0x1000;
-    *(u8 *)(arg0 + 0x128) = 0;
+    *(u8 *)(arg0 + 0x128) = (u8)z;
     s->flags.bit0 = 1;
-    *(u32 *)(arg0 + 0x12c) = 0;
-    *(u32 *)(arg0 + 0x130) = 2;
-    *(u8 *)(arg0 + 0x134) = 0;
+    *(u32 *)(arg0 + 0x12c) = (u32)z;
+    *(u32 *)(arg0 + 0x130) = (u32)two;
+    *(u8 *)(arg0 + 0x134) = (u8)z;
     *(u8 *)(arg0 + 0x135) = c1f;
-    *(u32 *)(arg0 + 0x138) = 0;
+    *(u32 *)(arg0 + 0x138) = (u32)z;
     *(volatile u16 *)((u8 *)s + 0xa4) &= ~0x100;
     *(void **)(arg0 + 0x1a8) = fp;
-    s->unkA2 = fill;
-    for (i = 0; i < 0x10; i++) {
-        *(u16 *)(arg0 + 0x180 + i * 2) = fill;
+    s->unkA2 = (u16)(c1f + 0x3c8);
+    for (i = z; i < 0x10; i++) {
+        *(u16 *)(arg0 + 0x180 + i * 2) = (u16)(c1f + 0x3c8);
     }
 }
 #pragma pop
