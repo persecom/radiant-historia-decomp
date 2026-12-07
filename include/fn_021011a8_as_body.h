@@ -1,0 +1,1 @@
+#define DECOMP_COMPILE_WRAPPER 1
