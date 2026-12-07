@@ -269,10 +269,11 @@ void *func_020eca60(void) {
     return controller;
 }
 
-void func_020ecaa4(void **arg0) {
-    func_02108594(*arg0);
-    if (arg0 != NULL) {
-        func_0210c5dc(arg0);
+void func_020ecaa4(void **controller) {
+    /* Destroy the actor controller's sprite draw object, then free the controller. */
+    func_02108594(*controller);
+    if (controller != NULL) {
+        func_0210c5dc(controller);
     }
 }
 
