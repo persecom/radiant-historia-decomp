@@ -302,12 +302,13 @@ void func_02137470(void *ring) {
 }
 
 extern void *func_021374f4(void *);
-void *func_021374d0(void *arg0) {
-    void *ret;
+void *func_021374d0(void *ring) {
+    /* Return the ring-buffer interface identifier while holding the SVM lock. */
+    void *interfaceId;
     func_021369a8();
-    ret = func_021374f4(arg0);
+    interfaceId = func_021374f4(ring);
     func_021369b4();
-    return ret;
+    return interfaceId;
 }
 
 extern u8 data_0215c274[];
