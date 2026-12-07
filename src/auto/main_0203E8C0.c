@@ -11,9 +11,11 @@ extern void func_020ec548(void *);
 static inline u32 random_0203e8c0(u16 max) {
     u32 seed = gLcgState[1] * gLcgState[0] + gLcgState[2];
     gLcgState[0] = seed;
-    seed >>= 16;
-    if (max != 0)
-        seed *= max;
+    if (!max) {
+        seed = seed >> 16;
+    } else {
+        seed = ((seed >> 16) * max) >> 16;
+    }
     return seed;
 }
 extern void linked_list_remove(void *, void *);
