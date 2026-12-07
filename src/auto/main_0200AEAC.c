@@ -352,12 +352,13 @@ u8 *func_0200b2ac(const char *path, u32 *directoryIdOut, u8 *normalizedPath)
   return archive;
 }
 
-void func_0200b594(u8 *arg0) {
-    u32 r4 = 0;
-    u8 *r5 = arg0;
-    func_02008f74(arg0, r4, 0x5c);
-    *(u32 *)(r5 + 0x10) = r4;
-    *(u32 *)(r5 + 0xc) = r4;
+void func_0200b594(u8 *file) {
+    /* Clear an FSFile work area and reset its request flags and command word. */
+    u32 zero = 0;
+    u8 *fileWork = file;
+    func_02008f74(file, zero, FS_FILE_WORK_BYTES);
+    *(u32 *)(fileWork + FS_FILE_ARGUMENTS_OFFSET) = zero;
+    *(u32 *)(fileWork + FS_FILE_FLAGS_OFFSET) = zero;
 }
 
 #pragma optimization_level 4
