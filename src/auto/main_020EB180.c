@@ -91,9 +91,10 @@ void func_020eb344(s32 allocationMode, s32 secondaryTaskEnabled) {
 }
 
 void func_020eb3dc(void) {
-    void *p = *(void **)(data_02160aa4 + 0x18);
-    if (p != NULL) {
-        func_0211a700(p);
+    /* Process queued cell transfers when the graphics task is enabled. */
+    void *transferEnabled = *(void **)(data_02160aa4 + GRAPHICS_RESOURCE_CELL_TRANSFER_ENABLED);
+    if (transferEnabled != NULL) {
+        func_0211a700(transferEnabled);
     }
 }
 
