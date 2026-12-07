@@ -93,9 +93,10 @@ u8 func_020e4b88(void) {
 }
 
 u16 func_020e4ba8(void) {
-    u8 *p = *(u8 **)((u8 *)data_02160a74[0] + 0xc0);
-    if (p != NULL) {
-        return *(u16 *)(p + 0x38);
+    /* Return the selected action's target-cell mask, defaulting to the first cell. */
+    u8 *selectedAction = *(u8 **)((u8 *)data_02160a74[0] + BATTLE_COMMAND_SELECTED_ACTION);
+    if (selectedAction != NULL) {
+        return *(u16 *)(selectedAction + BATTLE_SELECTED_ACTION_TARGET_MASK);
     }
     return 1;
 }
