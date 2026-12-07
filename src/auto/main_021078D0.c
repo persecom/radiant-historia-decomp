@@ -127,8 +127,9 @@ void func_02107a24(s32 attributes, s32 affineIndex) {
     func_0211809c(data_02161088, attributes, affineIndex);
 }
 
-void func_02107a44(s32 arg0, s32 arg1) {
-    func_0211809c(data_021610a4, arg0, arg1);
+void func_02107a44(s32 attributes, s32 affineIndex) {
+    /* Append sprite attributes to the sub-engine OAM range with the requested affine index. */
+    func_0211809c(data_021610a4, attributes, affineIndex);
 }
 
 void func_02107a64(s32 arg0) {
