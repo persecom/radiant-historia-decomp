@@ -1,5 +1,6 @@
 /* 73 functions from 0x02006C38 to 0x02007C2C (main), found by ds-decomp. */
 #include "common.h"
+#include "thread_scheduler.h"
 
 extern void func_02006e48(void);
 extern void func_0200a56c(void);
@@ -102,18 +103,19 @@ void func_02006d10(u8 *arg0, u8 *arg1) {
     *(u8 **)(arg0 + 0x8c) = arg1;
 }
 
-void func_02006d34(u8 *arg0, u8 *arg1) {
-    u8 *next = *(u8 **)(arg1 + 0x10);
-    u8 *prev = *(u8 **)(arg1 + 0x14);
+void func_02006d34(u8 *thread, u8 *mutex) {
+    /* Unlink a released mutex from its owning thread's mutex list. */
+    u8 *next = *(u8 **)(mutex + MUTEX_OWNED_NEXT);
+    u8 *prev = *(u8 **)(mutex + MUTEX_OWNED_PREVIOUS);
     if (next == NULL) {
-        *(u8 **)(arg0 + 0x8c) = prev;
+        *(u8 **)(thread + THREAD_OWNED_MUTEX_LIST + THREAD_QUEUE_TAIL_OFFSET) = prev;
     } else {
-        *(u8 **)(next + 0x14) = prev;
+        *(u8 **)(next + MUTEX_OWNED_PREVIOUS) = prev;
     }
     if (prev == NULL) {
-        *(u8 **)(arg0 + 0x88) = next;
+        *(u8 **)(thread + THREAD_OWNED_MUTEX_LIST) = next;
     } else {
-        *(u8 **)(prev + 0x10) = next;
+        *(u8 **)(prev + MUTEX_OWNED_NEXT) = next;
     }
 }
 
