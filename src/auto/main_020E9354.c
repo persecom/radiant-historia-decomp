@@ -348,10 +348,11 @@ void func_020e9d0c(void *priority) {
     func_0210d9e4(data_02160a7c);
 }
 
+/* Remove the battle fog update task from the active frame queue, if allocated. */
 void func_020e9d44(void) {
-    void *p = data_02160a7c;
-    if (p != NULL) {
-        func_0210da14(p);
+    void *fogTask = data_02160a7c;
+    if (fogTask != NULL) {
+        func_0210da14(fogTask);
     }
 }
 
