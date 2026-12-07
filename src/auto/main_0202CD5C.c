@@ -8,190 +8,191 @@ extern s32 func_0202c898(u8, s32, void *);
 extern s32 func_02030808(u8);
 extern s32 func_0202c850(u8);
 extern void func_0202c328(void *, u8);
-s32 func_0202cd5c(u8 *arg0, u8 *arg1, s32 arg2) {
-    u8 *p54 = *(u8 **)(*(u8 **)(arg0 + 0x128) + 0x54);
-    s8 origPos = func_0202c658(arg0);
-    s8 pos = origPos;
-    u32 dir = 0;
-    s16 count;
-    s8 prevPos;
+/* Move an actor's grid footprint in the action's direction, checking occupants and traps. */
+s32 func_0202cd5c(u8 *actor, u8 *action, s32 actionState) {
+    u8 *footprint = *(u8 **)(*(u8 **)(actor + BATTLE_FOOTPRINT_ACTOR_STATE) + BATTLE_FOOTPRINT_STATE);
+    s8 originalCell = func_0202c658(actor);
+    s8 cellIndex = originalCell;
+    u32 directions = 0;
+    s16 remainingSteps;
+    s8 previousCell;
 
-    if (*(u32 *)(arg1 + 8) & 0x4) {
-        dir |= 0x2;
-    } else if (*(u32 *)(arg1 + 8) & 0x8) {
-        dir |= 0x1;
-    } else if (*(u32 *)(arg1 + 8) & 0x10) {
-        dir |= 0x4;
-    } else if (*(u32 *)(arg1 + 8) & 0x20) {
-        dir |= 0x8;
-    } else if (*(u32 *)(arg1 + 8) & 0x40) {
-        switch (origPos) {
-            case 0: dir |= 0x6; break;
-            case 1: dir |= 0x2; break;
-            case 2: dir |= 0xa; break;
-            case 3: dir |= 0x4; break;
+    if (*(u32 *)(action + BATTLE_GRID_ACTION_MOVE_FLAGS) & BATTLE_GRID_ACTION_DOWN) {
+        directions |= BATTLE_GRID_STEP_DOWN;
+    } else if (*(u32 *)(action + BATTLE_GRID_ACTION_MOVE_FLAGS) & BATTLE_GRID_ACTION_UP) {
+        directions |= BATTLE_GRID_STEP_UP;
+    } else if (*(u32 *)(action + BATTLE_GRID_ACTION_MOVE_FLAGS) & BATTLE_GRID_ACTION_RIGHT) {
+        directions |= BATTLE_GRID_STEP_RIGHT;
+    } else if (*(u32 *)(action + BATTLE_GRID_ACTION_MOVE_FLAGS) & BATTLE_GRID_ACTION_LEFT) {
+        directions |= BATTLE_GRID_STEP_LEFT;
+    } else if (*(u32 *)(action + BATTLE_GRID_ACTION_MOVE_FLAGS) & BATTLE_GRID_ACTION_CENTER) {
+        switch (originalCell) {
+            case 0: directions |= 0x6; break;
+            case 1: directions |= BATTLE_GRID_STEP_DOWN; break;
+            case 2: directions |= 0xa; break;
+            case 3: directions |= BATTLE_GRID_STEP_RIGHT; break;
             case 4: break;
-            case 5: dir |= 0x8; break;
-            case 6: dir |= 0x5; break;
-            case 7: dir |= 0x1; break;
-            case 8: dir |= 0x9; break;
+            case 5: directions |= BATTLE_GRID_STEP_LEFT; break;
+            case 6: directions |= 0x5; break;
+            case 7: directions |= BATTLE_GRID_STEP_UP; break;
+            case 8: directions |= 0x9; break;
         }
     }
-    if (*(u32 *)(arg1 + 8) & 0x80) {
-        dir |= 0x80;
+    if (*(u32 *)(action + BATTLE_GRID_ACTION_MOVE_FLAGS) & BATTLE_GRID_ACTION_EXCLUDE_TARGETS) {
+        directions |= BATTLE_GRID_STEP_EXCLUDE_TARGETS;
     }
-    if (dir != 0) {
-        count = 1;
+    if (directions != 0) {
+        remainingSteps = 1;
         do {
-            count--;
-            prevPos = pos;
-            switch ((s8)p54[1]) {
+            remainingSteps--;
+            previousCell = cellIndex;
+            switch ((s8)footprint[BATTLE_FOOTPRINT_SHAPE]) {
                 case 0:
-                    if (dir & 0x2) {
-                        if (pos <= 5) pos += 3;
+                    if (directions & BATTLE_GRID_STEP_DOWN) {
+                        if (cellIndex <= 5) cellIndex += 3;
                     }
-                    if (dir & 0x1) {
-                        if (pos >= 3) pos -= 3;
+                    if (directions & BATTLE_GRID_STEP_UP) {
+                        if (cellIndex >= 3) cellIndex -= 3;
                     }
-                    if (dir & 0x4) {
-                        if (pos % 3 <= 1) pos += 1;
+                    if (directions & BATTLE_GRID_STEP_RIGHT) {
+                        if (cellIndex % 3 <= 1) cellIndex += 1;
                     }
-                    if (dir & 0x8) {
-                        if (pos % 3 >= 1) pos -= 1;
+                    if (directions & BATTLE_GRID_STEP_LEFT) {
+                        if (cellIndex % 3 >= 1) cellIndex -= 1;
                     }
                     break;
                 case 1:
-                    if (dir & 0x2) {
-                        if (pos <= 4) pos += 3;
+                    if (directions & BATTLE_GRID_STEP_DOWN) {
+                        if (cellIndex <= 4) cellIndex += 3;
                     }
-                    if (dir & 0x1) {
-                        if (pos >= 3) pos -= 3;
+                    if (directions & BATTLE_GRID_STEP_UP) {
+                        if (cellIndex >= 3) cellIndex -= 3;
                     }
-                    if (dir & 0x4) {
-                        if (pos % 3 == 0) pos += 1;
+                    if (directions & BATTLE_GRID_STEP_RIGHT) {
+                        if (cellIndex % 3 == 0) cellIndex += 1;
                     }
-                    if (dir & 0x8) {
-                        if (pos % 3 == 1) pos -= 1;
+                    if (directions & BATTLE_GRID_STEP_LEFT) {
+                        if (cellIndex % 3 == 1) cellIndex -= 1;
                     }
                     break;
                 case 2:
-                    if (dir & 0x2) {
-                        if (pos <= 5) pos += 3;
+                    if (directions & BATTLE_GRID_STEP_DOWN) {
+                        if (cellIndex <= 5) cellIndex += 3;
                     }
-                    if (dir & 0x1) {
-                        if (pos >= 6) pos -= 3;
+                    if (directions & BATTLE_GRID_STEP_UP) {
+                        if (cellIndex >= 6) cellIndex -= 3;
                     }
-                    if (dir & 0x4) {
-                        if (pos % 3 <= 1) pos += 1;
+                    if (directions & BATTLE_GRID_STEP_RIGHT) {
+                        if (cellIndex % 3 <= 1) cellIndex += 1;
                     }
-                    if (dir & 0x8) {
-                        if (pos % 3 >= 1) pos -= 1;
+                    if (directions & BATTLE_GRID_STEP_LEFT) {
+                        if (cellIndex % 3 >= 1) cellIndex -= 1;
                     }
                     break;
                 case 3:
-                    if (dir & 0x2) {
-                        if (pos <= 4) pos += 3;
+                    if (directions & BATTLE_GRID_STEP_DOWN) {
+                        if (cellIndex <= 4) cellIndex += 3;
                     }
-                    if (dir & 0x1) {
-                        if (pos >= 6) pos -= 3;
+                    if (directions & BATTLE_GRID_STEP_UP) {
+                        if (cellIndex >= 6) cellIndex -= 3;
                     }
-                    if (dir & 0x4) {
-                        if (pos % 3 == 0) pos += 1;
+                    if (directions & BATTLE_GRID_STEP_RIGHT) {
+                        if (cellIndex % 3 == 0) cellIndex += 1;
                     }
-                    if (dir & 0x8) {
-                        if (pos % 3 == 1) pos -= 1;
+                    if (directions & BATTLE_GRID_STEP_LEFT) {
+                        if (cellIndex % 3 == 1) cellIndex -= 1;
                     }
                     break;
                 case 4:
                     break;
             }
-            if (*(u32 *)(arg1 + 8) & 0x40) {
-                pos = 4;
+            if (*(u32 *)(action + BATTLE_GRID_ACTION_MOVE_FLAGS) & BATTLE_GRID_ACTION_CENTER) {
+                cellIndex = 4;
             }
-            if (prevPos == pos) {
+            if (previousCell == cellIndex) {
                 break;
             }
-            if (!(dir & 0x80)) {
-                if (func_0202c820((u8)pos) != 0) {
+            if (!(directions & BATTLE_GRID_STEP_EXCLUDE_TARGETS)) {
+                if (func_0202c820((u8)cellIndex) != 0) {
                     break;
                 }
             } else {
-                if (func_0202c898((u8)pos, arg2, arg0) != 0) {
+                if (func_0202c898((u8)cellIndex, actionState, actor) != 0) {
                     break;
                 }
             }
-            if (func_02030808((u8)pos) != 0) {
+            if (func_02030808((u8)cellIndex) != 0) {
                 break;
             }
-            if (func_0202c850((u8)pos) != 0) {
+            if (func_0202c850((u8)cellIndex) != 0) {
                 break;
             }
             {
-                u8 found = 0;
-                switch ((s8)p54[1]) {
+                u8 occupiedCells = 0;
+                switch ((s8)footprint[BATTLE_FOOTPRINT_SHAPE]) {
                     case 0:
                         break;
                     case 1:
-                        if (!(dir & 0x80)) {
-                            if (func_0202c820((u8)(pos + 1)) != 0) found++;
+                        if (!(directions & BATTLE_GRID_STEP_EXCLUDE_TARGETS)) {
+                            if (func_0202c820((u8)(cellIndex + 1)) != 0) occupiedCells++;
                         } else {
-                            if (func_0202c898((u8)(pos + 1), arg2, arg0) != 0) found++;
+                            if (func_0202c898((u8)(cellIndex + 1), actionState, actor) != 0) occupiedCells++;
                         }
-                        if (func_02030808((u8)(pos + 1)) != 0) found++;
+                        if (func_02030808((u8)(cellIndex + 1)) != 0) occupiedCells++;
                         break;
                     case 2:
-                        if (!(dir & 0x80)) {
-                            if (func_0202c820((u8)(pos - 3)) != 0) found++;
+                        if (!(directions & BATTLE_GRID_STEP_EXCLUDE_TARGETS)) {
+                            if (func_0202c820((u8)(cellIndex - 3)) != 0) occupiedCells++;
                         } else {
-                            if (func_0202c898((u8)(pos - 3), arg2, arg0) != 0) found++;
+                            if (func_0202c898((u8)(cellIndex - 3), actionState, actor) != 0) occupiedCells++;
                         }
-                        if (func_02030808((u8)(pos - 3)) != 0) found++;
+                        if (func_02030808((u8)(cellIndex - 3)) != 0) occupiedCells++;
                         break;
                     case 3:
-                        if (!(dir & 0x80)) {
-                            if (func_0202c820((u8)(pos + 1)) != 0) found++;
+                        if (!(directions & BATTLE_GRID_STEP_EXCLUDE_TARGETS)) {
+                            if (func_0202c820((u8)(cellIndex + 1)) != 0) occupiedCells++;
                         } else {
-                            if (func_0202c898((u8)(pos + 1), arg2, arg0) != 0) found++;
+                            if (func_0202c898((u8)(cellIndex + 1), actionState, actor) != 0) occupiedCells++;
                         }
-                        if (func_02030808((u8)(pos + 1)) != 0) found++;
-                        if (!(dir & 0x80)) {
-                            if (func_0202c820((u8)(pos - 3)) != 0) found++;
+                        if (func_02030808((u8)(cellIndex + 1)) != 0) occupiedCells++;
+                        if (!(directions & BATTLE_GRID_STEP_EXCLUDE_TARGETS)) {
+                            if (func_0202c820((u8)(cellIndex - 3)) != 0) occupiedCells++;
                         } else {
-                            if (func_0202c898((u8)(pos - 3), arg2, arg0) != 0) found++;
+                            if (func_0202c898((u8)(cellIndex - 3), actionState, actor) != 0) occupiedCells++;
                         }
-                        if (func_02030808((u8)(pos - 3)) != 0) found++;
-                        if (!(dir & 0x80)) {
-                            if (func_0202c820((u8)(pos - 2)) != 0) found++;
+                        if (func_02030808((u8)(cellIndex - 3)) != 0) occupiedCells++;
+                        if (!(directions & BATTLE_GRID_STEP_EXCLUDE_TARGETS)) {
+                            if (func_0202c820((u8)(cellIndex - 2)) != 0) occupiedCells++;
                         } else {
-                            if (func_0202c898((u8)(pos - 2), arg2, arg0) != 0) found++;
+                            if (func_0202c898((u8)(cellIndex - 2), actionState, actor) != 0) occupiedCells++;
                         }
-                        if (func_02030808((u8)(pos - 2)) != 0) found++;
+                        if (func_02030808((u8)(cellIndex - 2)) != 0) occupiedCells++;
                         break;
                     case 4:
                         break;
                 }
-                if (found != 0) {
+                if (occupiedCells != 0) {
                     break;
                 }
             }
-        } while (count >= 0);
+        } while (remainingSteps >= 0);
 
-        if (dir & 0x2) {
-            if (origPos != pos) {
-                func_0202c328(arg0, (u8)pos);
+        if (directions & BATTLE_GRID_STEP_DOWN) {
+            if (originalCell != cellIndex) {
+                func_0202c328(actor, (u8)cellIndex);
                 return 1;
             }
-        } else if (dir & 0x1) {
-            func_0202c328(arg0, (u8)pos);
+        } else if (directions & BATTLE_GRID_STEP_UP) {
+            func_0202c328(actor, (u8)cellIndex);
             return 1;
-        } else if (dir & 0x4) {
-            if (origPos != pos) {
-                func_0202c328(arg0, (u8)pos);
+        } else if (directions & BATTLE_GRID_STEP_RIGHT) {
+            if (originalCell != cellIndex) {
+                func_0202c328(actor, (u8)cellIndex);
                 return 1;
             }
-        } else if (dir & 0x8) {
-            if (origPos != pos) {
-                func_0202c328(arg0, (u8)pos);
+        } else if (directions & BATTLE_GRID_STEP_LEFT) {
+            if (originalCell != cellIndex) {
+                func_0202c328(actor, (u8)cellIndex);
                 return 1;
             }
         }
