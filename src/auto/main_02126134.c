@@ -414,12 +414,13 @@ void func_021269bc(void) {
     func_02138ba8();
 }
 
-void *func_021269c8(void *arg0) {
-    void *ret;
+/* Query the ACSV player's combined channel status between platform entry and exit hooks. */
+void *func_021269c8(void *player) {
+    void *playbackStatus;
     func_02126c18();
-    ret = ((void *(*)(void *))func_021269ec)(arg0);
+    playbackStatus = ((void *(*)(void *))func_021269ec)(player);
     func_02126c1c();
-    return ret;
+    return playbackStatus;
 }
 
 extern void func_02138c54(void);
