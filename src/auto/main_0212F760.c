@@ -40,8 +40,9 @@ void func_0212f76c(void) {
     data_021747a0[AUDIO_DECODER_REFERENCE_COUNT]++;
 }
 
+/* Release the shared synthesis-table reference when the last decoder user exits. */
 void func_0212f79c(void) {
-    if (--data_021747a0[0] == 0) {
+    if (--data_021747a0[AUDIO_DECODER_REFERENCE_COUNT] == 0) {
         func_0213240c();
     }
 }
