@@ -276,8 +276,9 @@ u32 func_0200a040(void) {
 extern u32 *data_0215ece0;
 extern void func_02006d8c(void *, s32);
 extern void func_02006dc4(void *, s32);
+/* Invalidate the shared sound status word and read the ARM7's completed-command count. */
 u32 func_0200a068(void) {
-    func_02006d8c(data_0215ece0, 4);
+    func_02006d8c(data_0215ece0, SOUND_SHARED_STATUS_WORD_BYTES);
     return *data_0215ece0;
 }
 
