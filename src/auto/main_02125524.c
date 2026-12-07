@@ -121,8 +121,8 @@ extern void func_02003894(void);
 #pragma opt_lifetimes off
 
 #pragma push
-#pragma opt_dead_assignments off
-void func_02125524(s32 arg0, s32 arg1, s32 arg2, s32 arg3, volatile s32 arg4) {
+#pragma opt_loads off
+void func_02125524(s32 arg0, s16 arg1, s16 arg2, s32 arg3, volatile s32 arg4) {
     if (data_02173194 != 0) {
         data_02173194 = data_02173194 + 1;
         return;
@@ -134,7 +134,7 @@ void func_02125524(s32 arg0, s32 arg1, s32 arg2, s32 arg3, volatile s32 arg4) {
         *(u32 *)((u8 *)data_02173198 + 0x1fc) = (u32)arg3;
     }
     if (arg0 == 0) {
-        s32 handler = data_021561f4[3];
+        u32 handler = data_021561f4[3];
         func_02125e68((u32)func_02125e48, handler);
         return;
     }
@@ -156,12 +156,10 @@ void func_02125524(s32 arg0, s32 arg1, s32 arg2, s32 arg3, volatile s32 arg4) {
         *(u32 *)((u8 *)data_02173198 + 0x1b0) = allocate(0x1000);
         *(u32 *)((u8 *)data_02173198 + 0x1b4) = (*(s32 (**)(s32))arg0)(0x1000);
         *(u32 *)((u8 *)data_02173198 + 0x1b8) = (*(s32 (**)(s32))arg0)(0x1000);
-        blk[6] = 0x1000;
-        blk[7] = 0x1000;
-        blk[8] = 0x1000;
         *(volatile s32 *)&blk[3] = *(s32 *)((u8 *)data_02173198 + 0x1b0);
         blk[4] = *(s32 *)((u8 *)data_02173198 + 0x1b4);
         *(volatile s32 *)&blk[5] = *(s32 *)((u8 *)data_02173198 + 0x1b8);
+        blk[6] = 0x1000; blk[7] = 0x1000; blk[8] = 0x1000;
         func_0212e7f0(2, blk);
         data_02173198[0] = 1;
     }
@@ -174,6 +172,7 @@ void func_02125524(s32 arg0, s32 arg1, s32 arg2, s32 arg3, volatile s32 arg4) {
     data_02173194 = 1;
 }
 #pragma pop
+/* Service the configured ADX task groups while the audio library is initialized. */
 void func_021256b4(void) {
     if (data_02173194 != 0) {
         func_0212e610();
