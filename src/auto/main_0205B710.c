@@ -2,6 +2,7 @@
 #include "common.h"
 extern void func_020ddd5c(void *);
 #include "actor_motion.h"
+#include "battle_bounds.h"
 typedef ActorMotionVec3 Vec5C04C;
 extern s16 gSinCosTable[];
 
@@ -116,12 +117,13 @@ s32 func_0205ba98(void *motion, s32 arrivalRange) {
     return 0;
 }
 
-void *func_0205bad4(void *arg0) {
-    u8 *p = func_02022494(arg0, 0);
-    if (p != NULL) {
-        p = *(u8 **)(p + 4);
-        if (p != NULL) {
-            return *(void **)(p + 0x28);
+void *func_0205bad4(void *actionContext) {
+    /* Return the first queued action's hit-target list, or NULL if it is absent. */
+    u8 *targetNode = func_02022494(actionContext, 0);
+    if (targetNode != NULL) {
+        targetNode = *(u8 **)(targetNode + BATTLE_ACTION_TARGET_NODE_OBJECT);
+        if (targetNode != NULL) {
+            return *(void **)(targetNode + BATTLE_ACTION_TARGET_LIST);
         }
     }
     return NULL;
