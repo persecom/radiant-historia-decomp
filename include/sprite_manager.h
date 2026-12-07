@@ -64,7 +64,9 @@ enum SpriteOamBinding {
 enum SpriteOamBuild {
     SPRITE_OAM_MODE_SHIFT = 10,
     SPRITE_OAM_PALETTE_SHIFT = 12,
-    SPRITE_OAM_DEFAULT_PRIORITY = 0x800
+    SPRITE_OAM_DEFAULT_PRIORITY = 0x800,
+    SPRITE_OAM_TILE_INDEX_MASK = 0x3ff,
+    SPRITE_OAM_CACHED_TILE_INDEX = 0x10
 };
 /* Manager word 4 owns the frame task used to update and submit sprites. */
 enum SpriteFrameTaskLayout {
