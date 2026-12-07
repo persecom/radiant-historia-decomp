@@ -375,8 +375,8 @@ break;
 }
 case 8:
 *(s32 *)(obj + 4) -= *(s32 *)(obj + 0x78);
-if (*(s32 *)(obj + 4) < -40) { *(s32 *)(obj + 4) = -40; func_020dd810(obj, 9, zero); }
-if (func_0205bcb0(obj, zero) & 2) { func_020dd810(obj, 9, zero); }
+  if (*(s32 *)(obj + 4) < -40) { *(s32 *)(obj + 4) = -40; actor_set_anim_state(obj, 9, zero); }
+  if (func_0205bcb0(obj, zero) & 2) { actor_set_anim_state(obj, 9, zero); }
 break;
 case 9:
 *(s32 *)(obj + 4) -= *(s32 *)(obj + 0x78);
