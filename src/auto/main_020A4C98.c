@@ -303,55 +303,117 @@ void func_020a5338(void) {
 
 #pragma push
 #pragma optimization_level 4
-void func_020a5368(void){
-Unk20 buf=data_0214339c;
+void func_020a5368(void) {
+    /* Advance the display transition, draw its background, and restore fades on completion. */
+Unk20 backgroundQuad=data_0214339c;
+
 switch(*(u16 *)data_02160134.unk04){
-case 0:
+case DISPLAY_TRANSITION_START:
 *(u16 *)data_02160134.unk04=1;
+
 if(func_02109754(3)==1)func_02109840();
+
 *(s32 *)((u8 *)data_02160134.unk04+0x10)=0;
+
 if(data_02162884<0)*(s32 *)((u8 *)data_02160134.unk04+0x10)=1;
+
 break;
+
 case 1:
 data_02162814-=4;
+
 if(data_02162814>=-16)return;
+
 data_02162884=-16;
+
 data_02162814=0;
+
 data_02160200->unk160|=4;
-data_02160200->unk160&=~0x20;
-func_020a3bbc(0x26);func_021098ac(&buf);
+
+data_02160200->unk160&=~DISPLAY_TRANSITION_REQUESTED;
+
+func_020a3bbc(0x26);
+func_021098ac(&backgroundQuad);
+
 *(u16 *)data_02160134.unk04=2;
+
 *(s16 *)((u8 *)data_02160134.unk04+0xa)|=0x10;
+
 *(s16 *)((u8 *)data_02160134.unk04+0xa)|=8;
+
 *(s16 *)((u8 *)data_02160134.unk04+0xc)=0;
+
 *((u8 *)data_02160134.unk04+4)=0;
+
 *((u8 *)data_02160134.unk04+5)=0;
+
 {
-u8 *node=*(u8 **)(gFieldMgr+0x40);
-if(!node)return;
+u8 *actor=*(u8 **)(gFieldMgr+0x40);
+
+if(!actor)return;
+
 do{
-if(*(u32 *)(node+0xac)&0x2000000){node[0x104]=2;*(u32 *)(node+0xac)&=~0x2000000;}
-node=*(u8 **)(node+0x13c);
-}while(node);
+if(*(u32 *)(actor+FIELD_ACTOR_FLAGS)&0x2000000){
+actor[0x104]=2;
+*(u32 *)(actor+FIELD_ACTOR_FLAGS)&=~0x2000000;
+}
+actor=*(u8 **)(actor+0x13c);
+
+}
+while(actor);
+
 }
 break;
-case 2:func_020a3bbc(0x26);func_021098ac(&buf);func_020a56cc();break;
-case 7:func_020a3bbc(0x26);func_021098ac(&buf);break;
+
+case 2:func_020a3bbc(0x26);
+func_021098ac(&backgroundQuad);
+func_020a56cc();
+break;
+
+case 7:func_020a3bbc(0x26);
+func_021098ac(&backgroundQuad);
+break;
+
 case 3:case 5:
-func_020a3bbc(0x26);func_021098ac(&buf);
+func_020a3bbc(0x26);
+func_021098ac(&backgroundQuad);
+
 *(u16 *)data_02160134.unk04=4;
-data_02162814=-16;data_02162884=-16;
-data_02160200->unk160&=~0x20;
+
+data_02162814=-16;
+data_02162884=-16;
+
+data_02160200->unk160&=~DISPLAY_TRANSITION_REQUESTED;
+
 break;
+
 case 4:case 6:
-{ s32 v=data_02162814+4; data_02162814=v; if(v>0){data_02162814=0;func_02109884(1,0);}else return; }
-if(*(s32 *)((u8 *)data_02160134.unk04+0x10)==0){data_02162884=0;func_02109884(2,0);}
-func_02108cc8(0);func_02108cc8(1);
-data_02160200->unk160&=~0x20;
+{
+ s32 fadeValue=data_02162814+4;
+ data_02162814=fadeValue;
+ if(fadeValue>0){
+data_02162814=0;
+func_02109884(1,0);
+}
+else return;
+ }
+if(*(s32 *)((u8 *)data_02160134.unk04+0x10)==0){
+data_02162884=0;
+func_02109884(2,0);
+}
+func_02108cc8(0);
+func_02108cc8(1);
+
+data_02160200->unk160&=~DISPLAY_TRANSITION_REQUESTED;
+
 data_02160200->unk160&=~4;
+
 *(u16 *)data_02160134.unk04=8;
+
 break;
-case 8:break;
+
+case DISPLAY_TRANSITION_IDLE:break;
+
 }
 }
 #pragma pop
