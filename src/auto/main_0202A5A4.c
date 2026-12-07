@@ -517,8 +517,9 @@ void func_0202b3d4(Unk_0202B3D4 *actor, u8 cell) {
     ((BattleGridOccupancy *)data_02160244)->occupiedCells |= 1 << cell;
 }
 
-void func_0202b3fc(u8 arg0) {
-    data_02160244->field_70 |= 1 << arg0;
+/* Mark the specified battle grid cell occupied. */
+void func_0202b3fc(u8 cell) {
+    ((BattleGridOccupancy *)data_02160244)->occupiedCells |= 1 << cell;
 }
 
 extern u8 *func_0202c7d8(s32);
