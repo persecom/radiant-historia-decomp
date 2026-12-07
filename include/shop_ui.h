@@ -197,4 +197,10 @@ typedef struct WorldReferenceNode {
     struct WorldReferenceNode *previous;
     struct WorldReferenceNode *next;
 } WorldReferenceNode;
+/* Category-mask endpoints define a half-open range for category navigation. */
+enum ShopCategoryRange {
+    SHOP_CATEGORY_FIRST_ENABLED = 1, SHOP_CATEGORY_LAST_ENABLED = 8,
+    SHOP_CATEGORY_FIRST = 0, SHOP_CATEGORY_LAST = 3,
+    SHOP_CATEGORY_RANGE_END = 4
+};
 #endif
