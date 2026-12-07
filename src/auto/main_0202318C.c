@@ -39,9 +39,8 @@ s32 func_0202318c(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
   extern s32 func_0202e930(void);
   extern u16 func_020d708c(s32, s32, s32, u32);
   extern void func_020d09d8(u8 *);
-  extern void func_020dde88(u8 *);
-  u8 *new_var2;
-  extern u32 gLcgState[3];
+      extern void func_020dde88(u8 *);
+    extern u32 gLcgState[3];
   extern u8 *data_02160204;
   extern u8 *data_02160244;
   extern u8 *data_02160a6c;
