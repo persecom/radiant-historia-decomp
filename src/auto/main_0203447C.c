@@ -65,7 +65,7 @@ case 1:
 if (!(state->flags & 1)) {
 *(s32 *)(actor + 0x78) = 0x8fc;
 func_02033274(actor, *(s32 *)(target + 0), *(s32 *)(target + 4), *(s32 *)(target + 8));
-func_020dd810(actor, one, next); func_020331d0((u8 *)state, one, one);
+actor_set_anim_state(actor, one, next); func_020331d0((u8 *)state, one, one);
 }
 if (func_020331f0(actor)) { func_020331d0((u8 *)state, 1, 0); next = 3; }
 break;
