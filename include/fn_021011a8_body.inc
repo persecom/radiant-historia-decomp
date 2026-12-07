@@ -1,5 +1,5 @@
-/* body provided by rest.inc chain; leading typedef follows */
-    typedef struct { s32 x, y, z; } Vec11a8;
+/* temporary compile helper — safe to delete */
+#error "fn_021011a8_body.inc should not be included; delete this file"
     extern void *data_021626e8[];
     extern u8 *data_02160204;
     extern u32 data_02155c3c;
