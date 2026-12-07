@@ -96,10 +96,9 @@ u32 func_0203fd08(void) {
     if (mgr[0x7a] != 0) {
         obj = *(u8 **)(mgr + 0xe8);
         if (obj != NULL) {
-            do {
-                if (*(u32 *)(obj + 0x108) == 0 &&
-                    *(u16 *)(obj + 0x8e) != 0x7d0 &&
-                    *(u16 *)(obj + 0x8e) < 0x1770) {
+                          do {
+                  u16 id8e = *(u16 *)(obj + 0x8e);
+                  if (*(u32 *)(obj + 0x108) == 0 && id8e != 0x7d0 && id8e < 0x1770) {
                     u8 flag = obj[0x104];
                     u8 *effect;
                     func_020471b8(obj);
