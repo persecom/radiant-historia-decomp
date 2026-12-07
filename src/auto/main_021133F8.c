@@ -458,13 +458,14 @@ void func_02113d10(void *handle, u32 targetVolume, s32 fadeFrames) {
     func_02116720((s32 *)(soundInstance + ACTIVE_SOUND_VOLUME_RAMP), targetVolume << 8, fadeFrames);
 }
 
-unsigned long long func_02113d3c(void *arg0)
+/* Forward the channel-priority command for an occupied sound handle. */
+unsigned long long func_02113d3c(void *handle)
 {
-  if ((*((void * volatile *) arg0)) == NULL)
-  {
-    return;
-  }
-  func_02009540(*((u8 *) (((u8 *) (*((void * volatile *) arg0))) + 0x3c)));
+    if ((*(void * volatile *)handle) == NULL)
+    {
+        return;
+    }
+    func_02009540(*(u8 *)((u8 *)(*(void * volatile *)handle) + ACTIVE_SOUND_CHANNEL));
 }
 
 void func_02113d5c(void *handle, u16 ownerTag) {
