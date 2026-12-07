@@ -236,12 +236,13 @@ if(!(*(u16 *)(dialogue+DIALOGUE_PROMPT_FLAGS)&0x40)){dialogue[DIALOGUE_PROMPT_FR
 ++*(s8 *)(dialogue+DIALOGUE_PROMPT_FRAME);*(s8 *)(dialogue+DIALOGUE_PROMPT_FRAME)=*(s8 *)(dialogue+DIALOGUE_PROMPT_FRAME)%30;
 }
 
-void func_020bb508(u8 *arg0) {
-    if (arg0 == NULL) {
+/* Draw the textbox frame when dialogue input is enabled. */
+void func_020bb508(u8 *dialogue) {
+    if (dialogue == NULL) {
         return;
     }
-    if (*(u32 *)(arg0 + 0x108) & 1) {
-        draw_textbox_frame(arg0);
+    if (*(u32 *)(dialogue + DIALOGUE_FLAGS) & DIALOGUE_INPUT_ENABLED) {
+        draw_textbox_frame(dialogue);
     }
 }
 
