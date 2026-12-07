@@ -21,6 +21,8 @@ enum AudioSequenceUpdateLayout {
     AUDIO_SECONDARY_SEQUENCE_PENDING_ID = 8,
     AUDIO_PRIMARY_SEQUENCE_VOLUME_INDEX = 0,
     AUDIO_SECONDARY_SEQUENCE_VOLUME_INDEX = 1,
-    AUDIO_SEQUENCE_FULL_VOLUME = 0x7f
+    AUDIO_SEQUENCE_FULL_VOLUME = 0x7f,
+    /* Owner zero is considered saturated at six active paired-tag sounds. */
+    AUDIO_SEQUENCE_ACTIVE_SOUND_LIMIT = 6
 };
 #endif
