@@ -129,7 +129,7 @@ void func_020f48fc(void) {
 }
 
 #pragma push
-#pragma optimization_level 3
+#pragma opt_schedule off
 void func_020f4928(void) {
     u8 *p;
     s32 i;
@@ -322,9 +322,10 @@ void func_020f4d88(void) {
 extern void linked_list_remove(void *, void *);
 extern void *func_0210c518(u32, void *);
 extern void func_02008e68(u32, void *, u32);
-void func_020f4ea4(u8 *arg0, u32 arg1) {
-    *(u32 *)(arg0 + 0x10) = arg1;
-    *(u16 *)(arg0 + 4) = (*(u16 *)(arg0 + 4) & ~0x3ff) | arg1;
+/* Cache the sprite tile index and update its packed OAM attribute. */
+void func_020f4ea4(u8 *oamData, u32 tileIndex) {
+    *(u32 *)(oamData + SPRITE_OAM_CACHED_TILE_INDEX) = tileIndex;
+    *(u16 *)(oamData + SPRITE_OAM_ATTRIBUTE_2) = (*(u16 *)(oamData + SPRITE_OAM_ATTRIBUTE_2) & ~SPRITE_OAM_TILE_INDEX_MASK) | tileIndex;
 }
 
 void *func_020f4ec4(void) {
