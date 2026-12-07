@@ -3,6 +3,9 @@
 #ifndef COMMON_H
 #define COMMON_H
 
+/* Nonzero enables the graphics task's queued cell-transfer updates. */
+enum { GRAPHICS_RESOURCE_CELL_TRANSFER_ENABLED = 0x18 };
+
 /* Entry zero of each 2D background palette supplies the backdrop color. */
 enum BackdropPalette {
     BACKDROP_ENGINE_MAIN = 0, BACKDROP_ENGINE_SUB = 1,
