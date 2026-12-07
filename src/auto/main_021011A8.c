@@ -953,7 +953,5 @@ s32 func_021011a8(void)
     }
 error_11a8:
     return 0;
-#ifndef DECOMP_COMPILE_WRAPPER
 }
 #pragma pop
-#endif
