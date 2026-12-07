@@ -595,6 +595,7 @@ void func_02107820(void) {
 
 extern u8 data_021610a4[28];
 void func_02107840(void) {
+    /* Upload the sub-engine OAM ranges twice, then reset their allocation state. */
     func_02118234(data_021610a4);
     func_02118570(data_021610a4);
 }
