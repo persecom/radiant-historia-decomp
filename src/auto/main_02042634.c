@@ -14,7 +14,9 @@ void func_021099f8(void *, s32);
 extern const u16 data_0213f1a8[10];
 extern u32 data_021600f0, data_021600b8, data_02160200;
 #pragma push
-#pragma opt_dead_assignments off
+#pragma opt_strength_reduction off
+#pragma opt_reorder off
+#pragma opt_lifetimes off
 void func_02042634(void) {
 typedef struct { s16 v[10]; } Draw;
 typedef struct { s16 v[7]; } Fill;
@@ -30,7 +32,7 @@ extern void func_020469ac(void);
 extern void func_0204690c(u32, s32);
 extern void func_02044ba0(u16);
 extern u32 func_0207c578(void);
-s32 white = 0x7fff; const unsigned zero = 0;
+s32 white = 0x7fff; s32 zero = 0;
 u8 *player = (u8 *)func_02021f10(zero);
 if ((*(u8 *)((u8 *)data_02160204 + 0x12a)) & 2) return;
 {
@@ -235,7 +237,7 @@ otherDetail = *(const Draw *)(const void *)data_0213f26c;
 otherDetailText = *(const Draw *)(const void *)data_0213f2bc;
 if ((*(s32 *)(g + 0x83c)) == 1) {
 u8 *current = *(u8 **)(data_021600a8 + 4);
-s16 shift = (*(s32 *)(g + 0x82c));
+u16 shift = (*(s32 *)(g + 0x82c));
 s32 moving = (*(s32 *)(current + 0x87c));
 position = (*(u8 **)(current + 0x68));
 if (moving == 0) {
