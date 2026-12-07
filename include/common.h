@@ -4949,6 +4949,8 @@ typedef struct OSLockWord {
     u16 extension;
 } OSLockWord;
 enum { OS_LOCK_WORD_OWNER_OFFSET = 4 };
+/* Shared cartridge-bus lock used when transferring Slot-2 ownership. */
+#define OS_CARTRIDGE_LOCK_ADDRESS 0x02ffffe8
 /* Nitro joint animation result: fx32 scales, row-major rotation and translation. */
 typedef struct JointAnimationResult {
     u32 flags;
