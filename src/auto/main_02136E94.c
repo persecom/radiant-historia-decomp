@@ -570,12 +570,13 @@ s32 func_02137c68(u8 *ring, s32 mode, s32 requestedBytes, s32 *availableBytes) {
 }
 
 extern void *func_02137d68(void *);
-void *func_02137d44(void *arg0) {
-    void *ret;
+/* Return the ring stream backing buffer between library entry/exit hooks. */
+void *func_02137d44(void *ring) {
+    void *buffer;
     func_021369a8();
-    ret = func_02137d68(arg0);
+    buffer = func_02137d68(ring);
     func_021369b4();
-    return ret;
+    return buffer;
 }
 
 /* Return the ring buffer's backing storage after validating its handle. */
