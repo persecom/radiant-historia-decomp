@@ -448,10 +448,11 @@ void *func_020f25f0(void) {
 }
 
 extern void func_02108594(void *);
-void func_020f2638(void **arg0) {
-    func_02108594(*arg0);
-    if (arg0 != NULL) {
-        func_0210c5dc(arg0);
+void func_020f2638(void **instance) {
+    /* Destroy the sprite instance's draw object, then free the instance. */
+    func_02108594(*instance);
+    if (instance != NULL) {
+        func_0210c5dc(instance);
     }
 }
 
