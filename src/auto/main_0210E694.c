@@ -584,9 +584,10 @@ void func_0210f344(const char *contextName) {
     data_02162a54[NAMED_VRAM_CONTEXT_ORDINAL_HALFWORD] = 0;
 }
 
+/* Clear the named VRAM allocation context and restart its allocation ordinal. */
 void func_0210f38c(void) {
     data_02162b00[0] = '\0';
-    data_02162a54[0] = 0;
+    data_02162a54[NAMED_VRAM_CONTEXT_ORDINAL_HALFWORD] = 0;
 }
 
 s32 func_0210f3ac(const char *resourceName, s32 resourceData, s32 kind) {
