@@ -84,9 +84,10 @@ extern void func_021278c0(void *, void *);
 
 #pragma optimization_level 2
 
-void func_0212789c(void *arg0, void *arg1) {
+/* Start ADXT filename playback between the platform's entry and exit hooks. */
+void func_0212789c(void *player, void *filename) {
     func_0212a9f4();
-    func_021278c0(arg0, arg1);
+    func_021278c0(player, filename);
     func_0212a9f8();
 }
 
