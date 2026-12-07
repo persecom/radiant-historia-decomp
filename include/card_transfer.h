@@ -47,6 +47,11 @@ enum CardTransferConstants {
     CARD_COMMAND_PROGRAM = 11,
     CARD_COMMAND_SECTOR_ERASE = 15
 };
+/* Cached Slot-2 module ID uses all ones to indicate that no cartridge exists. */
+enum CartridgePresence {
+    CTRDG_MODULE_ID_ADDRESS = 0x02fffc30,
+    CTRDG_MODULE_ID_NONE = 0xffff
+};
 /* Cartridge initialization clears one word and reserves a Slot-2 lock ID. */
 enum CartridgeLockInitialization {
     CTRDG_LOCK_ID_OFFSET = 6,
