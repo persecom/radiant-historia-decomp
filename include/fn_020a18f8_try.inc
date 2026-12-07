@@ -1,3 +1,5 @@
+#pragma push
+#pragma optimization_level 3
 void func_020a18f8(void)
 {
   u8 *p = data_021600b0;
