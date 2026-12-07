@@ -241,9 +241,10 @@ void func_020baae0(u8 *parent) {
     (*(void (**)(u8 *, s32))(widget + 0x14))(widget, 5);
 }
 
-s32 func_020baba8(u8 *arg0) {
-    func_02110b94(arg0);
-    *(void **)(arg0 + 0x4c) = (void *)func_020babe8;
+s32 func_020baba8(u8 *screen) {
+    /* Initialize the screen layout and install its empty refresh callback. */
+    func_02110b94(screen);
+    *(void **)(screen + UI_SCREEN_REFRESH_CALLBACK) = (void *)func_020babe8;
     return 0;
 }
 
