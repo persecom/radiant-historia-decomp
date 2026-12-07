@@ -400,10 +400,11 @@ void func_020bffb8(u32 ownerAddress) {
     }
 }
 
-void func_020bfff4(s32 arg0) {
-    u8 *p = func_020bff74((u16)arg0, 1);
-    if (p != NULL) {
-        *(u32 *)(p + 0x38) = 1;
+void func_020bfff4(s32 popupKey) {
+    /* Mark the paused battle popup with this key as finished, if it exists. */
+    u8 *popup = func_020bff74((u16)popupKey, 1);
+    if (popup != NULL) {
+        *(u32 *)&((BattlePopup *)popup)->finished = 1;
     }
 }
 
