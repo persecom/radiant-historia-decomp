@@ -62,8 +62,9 @@ s32 func_02005cfc(u16 arg0, void *arg1, void *arg2) {
     return func_02005c90(arg0, arg1, (void (*)(void))arg2, 0);
 }
 
-s32 func_02005d0c(u16 arg0) {
-    return func_02005c0c(arg0, (void *)0x02ffffe8, func_02005d70, 1);
+s32 func_02005d0c(u16 lockId) {
+    /* Release the cartridge lock and return cartridge-bus ownership to ARM7. */
+    return func_02005c0c(lockId, (void *)OS_CARTRIDGE_LOCK_ADDRESS, func_02005d70, OS_LOCK_MASK_IRQ_AND_FIQ);
 }
 
 extern void func_020063e8(void *, s32);
