@@ -256,7 +256,8 @@ void func_0207adbc(void *targetActor) {
 }
 
 BOOL func_0207ae24(void) {
-    return (*(u8 **)((u8 *)data_021600f0 + 8))[0] == 1;
+    /* Report whether the primary field action is active. */
+    return (*(u8 **)((u8 *)data_021600f0 + FIELD_ACTION_PRIMARY_BLOCK))[FIELD_ACTION_STATE] == FIELD_ACTION_ACTIVE;
 }
 
 void *func_020bd438(u8);
