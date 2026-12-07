@@ -115,11 +115,12 @@ void func_020c6334(void *arg0) {
     }
 }
 
-s32 func_020c6348(u8 *arg0) {
-    u32 v = arg0[0x4d] + 1;
-    arg0[0x4d] = v;
-    if ((v & 0xff) > 12) {
-        arg0[0x4d] = 0;
+/* Advance the image widget's repeating horizontal slide distance counter. */
+s32 func_020c6348(u8 *widget) {
+    u32 nextDistance = widget[UI_SLIDE_DISTANCE] + 1;
+    widget[UI_SLIDE_DISTANCE] = nextDistance;
+    if ((nextDistance & 0xff) > UI_SLIDE_DISTANCE_MAX) {
+        widget[UI_SLIDE_DISTANCE] = 0;
     }
     return 0;
 }
