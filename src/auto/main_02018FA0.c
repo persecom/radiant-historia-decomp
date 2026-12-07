@@ -112,73 +112,116 @@ s32 func_02019080(const u8 *left, const u8 *right) {
 }
 
 #pragma push
-#pragma optimization_level 3
-void func_02019160(Decimal19160 *a,const Decimal19160 *b,const Decimal19160 *c){
-long i,n,shift;
-u8 *start,*end;
-const u8 *cs,*cp,*stop;
-s32 rd;
-s32 diff;
-*a=*b;
-if(c->digits[0]==0)return;
-i=a->length;n=i;
-if(n<c->length)n=c->length;
-shift=a->exponent-c->exponent;
-n+=shift;if(n>32)n=32;
-for(;i<n;i=a->length){a->length++;a->digits[i]=0;}
-start=a->digits;
-end=start+n;
-i=c->length+shift;
-if(i<n)end=start+i;
-diff=end-start;
-cs=c->digits;
-cp=cs+(diff-shift);
-stop=cp;
-while(end>start&&cp>cs){
---end;--cp;
-if(*end<*cp){
-u8 *q=end-1;
-while(*q==0)--q;
-while(q!=end){--*q;++q;*q+=10;}
-}
-*end-=*cp;
-}
-i=stop-cs;
-if(i<c->length){
-rd=0;
-if(*stop<5)rd=1;
-else if(*stop==5){
-const u8 *last=c->digits+c->length;
-++stop;
-while(stop<last){if(*stop!=0)goto normalize;++stop;}
-end=start+i+shift-1;
-if(*end&1)rd=1;
-}
-if(rd){
-if(*end<1){
-u8 *q=end-1;
-while(*q==0)--q;
-while(q!=end){--*q;++q;*q+=10;}
-}
---*end;
-}
-}
-normalize:
-{
-u8 *scan=end=start;
-while(*scan==0)++scan;
-if(scan>start){
-u8 count=scan-start;
-u8 *q=start+a->length;
-a->exponent-=count;
-while(scan<q)*start++=*scan++;
-a->length-=count;
-}
-}
-start=a->digits;
-end=start+a->length;
-while(end>start){if(*--end!=0)break;}
-a->length=end-start+1;
+#pragma optimization_level 4
+void func_02019160(Decimal19160 *z, const Decimal19160 *x, const Decimal19160 *y) {
+    int zlen, dexp;
+    unsigned char *ib, *i, *ie;
+    unsigned char const *jb, *j, *jn;
+
+    *z = *x;
+
+    if (y->digits[0] == 0) {
+        return;
+    }
+
+    zlen = z->length;
+    if (zlen < y->length) {
+        zlen = y->length;
+    }
+
+    dexp = z->exponent - y->exponent;
+    zlen += dexp;
+
+    if (zlen > 32) {
+        zlen = 32;
+    }
+
+    while (z->length < zlen) {
+        z->digits[z->length++] = 0;
+    }
+
+    ib = z->digits;
+    i = ib + zlen;
+
+    if (y->length + dexp < zlen) {
+        i = ib + (y->length + dexp);
+    }
+
+    jb = y->digits;
+    j = jb + (i - ib - dexp);
+    jn = j;
+
+    while (i > ib && j > jb) {
+        i--;
+        j--;
+        if (*i < *j) {
+            unsigned char *k = i - 1;
+            while (*k == 0) {
+                k--;
+            }
+            while (k != i) {
+                --*k;
+                *++k += 10;
+            }
+        }
+        *i -= *j;
+    }
+
+    if (jn - jb < y->length) {
+        int round_down = 0;
+
+        if (*jn < 5) {
+            round_down = 1;
+        } else if (*jn == 5) {
+            unsigned char const *je = y->digits + y->length;
+
+            for (j = jn + 1; j < je; j++) {
+                if (*j != 0) {
+                    goto done;
+                }
+            }
+            i = ib + (jn - jb) + dexp - 1;
+            if (*i & 1) {
+                round_down = 1;
+            }
+        }
+        if (round_down) {
+            if (*i < 1) {
+                unsigned char *k = i - 1;
+                while (*k == 0) {
+                    k--;
+                }
+                while (k != i) {
+                    --*k;
+                    *++k += 10;
+                }
+            }
+            *i -= 1;
+        }
+    }
+
+done:
+    for (i = ib; *i == 0; ++i) {
+    }
+
+    if (i > ib) {
+        unsigned char dl = (unsigned char)(i - ib);
+        z->exponent -= dl;
+        ie = ib + z->length;
+        for (; i < ie; ++i, ++ib) {
+            *ib = *i;
+        }
+        z->length -= dl;
+    }
+
+    ib = z->digits;
+    for (i = ib + z->length; i > ib;) {
+        i--;
+        if (*i != 0) {
+            break;
+        }
+    }
+    z->length = (unsigned char)(i - ib + 1);
 }
 #pragma pop
 extern s32 func_020136d0(double);
