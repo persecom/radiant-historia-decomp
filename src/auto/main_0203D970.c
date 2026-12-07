@@ -109,9 +109,9 @@ void func_0203d970(Vec_0203d970 *pos, s32 unused, s32 index)
     if (distance > 0xa000)
     {
       s32 a = (angle % 65536) >> 4;
-      s32 cosine = gSinCosTable[(a * 2) + 1];
- s32 sine = gSinCosTable[a * 2];
-      s32 dx = v.x - pos->x;
+      long cosine = gSinCosTable[(a * 2) + 1];
+ long sine = gSinCosTable[a * 2];
+      long dx = v.x - pos->x;
       s32 dz = v.z - pos->z;
       sine *= 10;
       cosine *= 10;
@@ -238,6 +238,7 @@ void func_0203d970(Vec_0203d970 *pos, s32 unused, s32 index)
 }
 #pragma push
 #pragma optimization_level 2
+#pragma opt_lifetimes off
 void func_0203df40(Vec_0203d970 *arg) {
     Vec_0203e5a8 vec;
     u16 *prev;
@@ -248,9 +249,11 @@ void func_0203df40(Vec_0203d970 *arg) {
     s16 h, w;
     u16 n;
     register u16 i;
-    unsigned short j;
-    register unsigned long marker;
-    s32 f0, f1, f2, f3;
+    register unsigned short j;
+    u16 marker;
+    s32 f0, f1;
+long f2;
+s32 f3;
     s32 d, tmp, delta;
     u16 v, tileId;
 
