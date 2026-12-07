@@ -339,8 +339,8 @@ extern void *data_0216267c;
 void func_0210ddfc(void) {
     u8 *cfg = data_02155c84;
     u8 *base = data_0216280c;
-    unsigned long null = 0;
-    u8 *node, *list2, *list3, *list1, *p;
+    register void *null = 0;
+    u8 *node, *list1, *list2, *list3, *p;
     s32 v;
 
     if (*(u8 *)base != 0 && *(s32 *)(base + 0x54) == 0 && *(void **)(base + 0x2c) != NULL) {
@@ -452,8 +452,8 @@ void func_0210ddfc(void) {
             }
         }
         {
-          volatile unsigned long *addr = (volatile u32 *)0x04000540;
-          *addr = *(volatile u32 *)(cfg + 0xc);
+          volatile u32 *disp3dcnt = (volatile u32 *)0x04000540;
+          *disp3dcnt = *(u32 *)(cfg + 0xc);
           *(s32 *)(base + 0x50) = 1;
         }
         func_0200813c(v);
@@ -494,15 +494,13 @@ void func_0210ddfc(void) {
         func_0210e6f0();
     }
 
-    { u32 *rng = &gLcgState;
     (*(s32 *)(base + 0x68))++;
     ((u32 *)&gLcgState)[0] = ((u32 *)&gLcgState)[1] * ((u32 *)&gLcgState)[0] + ((u32 *)&gLcgState)[2];
-    }
     {
-        register u64 *q = (u64 *)&data_02162658;
-        u8 *cb = data_0216267c;
-        q[0] = q[2] + q[1] * q[0];
-        if (cb != NULL && *(void **)(cb + 0x24) != NULL)
+        u64 *q = (u64 *)&data_02162658;
+        void *cb = data_0216267c;
+        q[0] = q[1] * q[0] + q[2];
+        if (cb != NULL && *(void **)((u8 *)cb + 0x24) != NULL)
             func_0210c470();
     }
 }
@@ -606,11 +604,12 @@ if(*(volatile u32 *)(dispatcher+FRAME_DEBUG_HOOK_ENABLED)==1) func_021091b0();
 *(volatile u32 *)((u32)data_027e0000+0x3ff8)|=1;
 }
 
+/* Read the limited frame counter with IRQs disabled to protect the snapshot. */
 s32 func_0210e600(void) {
-    s32 irq = func_02008128();
-    s32 v = *(s32 *)(data_0216280c + 4);
-    func_0200813c(irq);
-    return v;
+    s32 previousIrqMask = func_02008128();
+    s32 frameCount = *(s32 *)(data_0216280c + FRAME_COUNT_LIMITED);
+    func_0200813c(previousIrqMask);
+    return frameCount;
 }
 
 extern void func_0210e404(void);
