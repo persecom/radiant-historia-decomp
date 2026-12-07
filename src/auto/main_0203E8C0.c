@@ -8,7 +8,7 @@ extern u8 *data_02160200;
 extern u32 gLcgState[3];
 extern void func_020ec8cc(void *, s32, s32);
 extern void func_020ec548(void *);
-static inline u32 random_0203e8c0(u16 max) {
+static inline u16 random_0203e8c0(u16 max) {
     u32 seed = gLcgState[1] * gLcgState[0] + gLcgState[2];
     gLcgState[0] = seed;
     if (!max) {
@@ -152,7 +152,7 @@ void func_0203e8c0(void)
     {
       u8 *cfg = ((u8 **) (&data_021600a0))[1];
       s32 value;
-      u16 r;
+      u8 r;
       if (cfg[0x42])
       {
         r = (u16)(random_0203e8c0((u16) (cfg[0x42] * 2)) );
@@ -167,7 +167,7 @@ void func_0203e8c0(void)
     {
       u8 *cfg = ((u8 **) (&data_021600a0))[1];
       s32 value;
-      u16 r;
+      u8 r;
       if (cfg[0x42])
       {
         r = (u16)(random_0203e8c0((u16) (cfg[0x42] * 2)) );
@@ -185,7 +185,7 @@ void func_0203e8c0(void)
     {
       u8 *cfg = ((u8 **) (&data_021600a0))[1];
       s32 value;
-      u16 r;
+      u8 r;
       if (cfg[0x48])
       {
         r = (u16)(random_0203e8c0((u16) (cfg[0x48] * 2)) );
@@ -200,7 +200,7 @@ void func_0203e8c0(void)
     {
       u8 *cfg = ((u8 **) (&data_021600a0))[1];
       s32 value;
-      u16 r;
+      u8 r;
       if (cfg[0x48])
       {
         r = (u16)(random_0203e8c0((u16) (cfg[0x48] * 2)) );
