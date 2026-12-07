@@ -586,8 +586,8 @@ s32 func_021011a8(void)
     }
     if (func_0210cc54(data_02155674)) {
         u8 idx;
-        s32 anim, v, id;
-        u16 instance;
+        s32 anim, v;
+        u16 id, instance;
         u8 *record, *file, *secondary, *node, *obj;
         file = func_0210c594(0x60, data_02155c3c);
         (*(u8 **)(file + 0)) = func_0210957c(two);
@@ -951,6 +951,6 @@ s32 func_021011a8(void)
         goto error_11a8;
     }
 error_11a8:
-      return zero;
+    return 0;
 }
 #pragma pop
