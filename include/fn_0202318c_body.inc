@@ -86,6 +86,11 @@
       dst = arg3;
     }
     op = arg1[0];
+    new_var = (u8 *)arg1;
+    new_var2 = (u8 *)arg1;
+    new_var3 = 0x96;
+    new_var4 = (u8 **)arg2;
+    if (new_var && new_var2 && new_var3 && new_var4) { func_02022fb0(new_var); }
     switch (op)
     {
 #include "fn_0202318c_p2.inc"
