@@ -302,7 +302,8 @@ s32 func_020053d0(void) {
 }
 
 s32 func_020053f4(void) {
-    *(volatile u32 *)0x04000000 &= ~0x80000000;
+    /* Disable main OBJ extended palettes and return their VRAM banks to LCDC. */
+    *(volatile u32 *)GX_REG_DISPCNT &= ~GX_OBJ_EXT_PALETTE_ENABLE;
     return func_02005398(&data_0215cd70);
 }
 
