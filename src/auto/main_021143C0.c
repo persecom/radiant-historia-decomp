@@ -346,6 +346,7 @@ void func_02114a64(void) {
     }
 }
 
+/* Clear the pending sound callback and mark sound capture inactive. */
 void func_02114aa4(void) {
     data_0216c974 = NULL;
     *(u32 *)data_0216c9bc = 0;
