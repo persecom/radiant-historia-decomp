@@ -192,6 +192,11 @@ enum AdxOutputVolumeLayout {
     ADX_OUTPUT_VOLUME_MIN = -999,
     ADX_OUTPUT_VOLUME_MAX = 0
 };
+/* RNA channel attenuation is retained in each voice and applied through its embedded stream. */
+enum RnaChannelAttenuationLayout {
+    RNA_OUTPUT_VOICES = 0x20, RNA_OUTPUT_SOUND_STREAM = 0x34,
+    RNA_VOICE_ATTENUATION = 0x22
+};
 /* Per-voice playback position is reset along with the measured output level. */
 enum AdxVoicePlaybackLayout {
     ADX_VOICE_PLAYBACK_POSITION = 0x14
