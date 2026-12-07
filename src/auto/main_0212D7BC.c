@@ -221,12 +221,13 @@ void func_0212db90(void *readerPtr) {
     }
 }
 
-s32 func_0212dbe8(s8 *arg0) {
-    s32 ret;
+/* Query the buffered reader's transfer state between library entry and exit hooks. */
+s32 func_0212dbe8(s8 *reader) {
+    s32 transferState;
     func_0212e5a0();
-    ret = func_0212dc0c(arg0);
+    transferState = func_0212dc0c(reader);
     func_0212e5ac();
-    return ret;
+    return transferState;
 }
 
 s32 func_0212dc0c(s8 *arg0) {
