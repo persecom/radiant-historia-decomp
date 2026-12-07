@@ -238,7 +238,7 @@ void func_0203d970(Vec_0203d970 *pos, s32 unused, s32 index)
 }
 #pragma push
 #pragma optimization_level 2
-#pragma opt_lifetimes off
+#pragma opt_reorder off
 void func_0203df40(Vec_0203d970 *arg) {
     Vec_0203e5a8 vec;
     u16 *prev;
@@ -251,9 +251,7 @@ void func_0203df40(Vec_0203d970 *arg) {
     register u16 i;
     register unsigned short j;
     u16 marker;
-    s32 f0, f1;
-long f2;
-s32 f3;
+    s32 f0, f1, f2, f3;
     s32 d, tmp, delta;
     u16 v, tileId;
 
