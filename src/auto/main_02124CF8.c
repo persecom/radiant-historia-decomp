@@ -57,7 +57,7 @@ extern s32 func_02125014(void);
 #pragma opt_strength_reduction off
 
 #pragma push
-#pragma opt_peephole off
+#pragma opt_reorder off
 u32 func_02124cf8(u32 size, u32 flag)
 {
   u32 addr;
@@ -245,9 +245,10 @@ void func_021250f8(void *arg0, void *arg1, void *arg2) {
 }
 
 extern void func_02004764(void *, void *);
-void func_0212511c(void *arg0, void *arg1, void *arg2) {
+void func_0212511c(void *source, void *unusedDestination, void *byteCount) {
+    /* Upload clear-image depth data while temporarily mapping its VRAM banks to LCDC. */
     func_02004668();
-    ((void (*)(void *, void *))func_02004764)(arg0, arg2);
+    ((void (*)(void *, void *))func_02004764)(source, byteCount);
     func_020047d4();
 }
 
