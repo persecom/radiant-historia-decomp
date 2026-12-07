@@ -341,9 +341,10 @@ void func_0212dde4(void *arg0, u32 arg1, u32 arg2) {
     *(u32 *)((u8 *)arg0 + 0x40) = arg2;
 }
 
-void func_0212ddf0(void *arg0, void *arg1) {
+void func_0212ddf0(void *reader, void *notifySector) {
+    /* Select the callback sector between API hooks; a negative value selects the final sector. */
     func_0212e5a0();
-    func_0212de14(arg0, arg1);
+    func_0212de14(reader, notifySector);
     func_0212e5ac();
 }
 
