@@ -129,9 +129,10 @@ void func_0210e740(void) {
 }
 
 void func_0210e7ac(void) {
+    /* Wait for display synchronization, then enable the main and sub displays. */
     func_020081c0();
     func_02002790();
-    *(volatile u32 *)0x04001000 |= 0x10000;
+    *(volatile u32 *)GXS_REG_DISPCNT |= 0x10000;
 }
 
 void func_0210e7d0(void) {
