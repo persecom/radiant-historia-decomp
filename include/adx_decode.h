@@ -81,6 +81,8 @@ enum AdxDecodeJobLayout {
     ADX_JOB_COEF2 = 0x32, ADX_JOB_KEY = 0x34,
     ADX_JOB_KEY_MULTIPLIER = 0x36, ADX_JOB_KEY_INCREMENT = 0x38
 };
+/* Each channel stores its most recent sample followed by the preceding sample. */
+enum { ADX_HISTORY_OLDER_SAMPLE_OFFSET = 2 };
 enum AdxDecodeJobState {
     ADX_JOB_IDLE = 0, ADX_JOB_QUEUED = 1,
     ADX_JOB_RUNNING = 2, ADX_JOB_COMPLETE = 3
