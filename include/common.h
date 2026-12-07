@@ -6,6 +6,11 @@
 /* Frames remaining before a widget's pressed flags may be cleared. */
 enum { UI_WIDGET_RELEASE_COUNTDOWN = 0x46 };
 
+/* ADXCS singleton words: published version string and default sound server. */
+enum AdxcsSingletonWord {
+    ADXCS_VERSION_STRING_WORD = 0, ADXCS_DEFAULT_SERVER_WORD = 1
+};
+
 /* Nonzero enables the graphics task's queued cell-transfer updates. */
 enum { GRAPHICS_RESOURCE_CELL_TRANSFER_ENABLED = 0x18 };
 
