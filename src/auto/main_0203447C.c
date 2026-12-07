@@ -326,7 +326,7 @@ break;
 case 20:
 if (!(state->flags & 1)) {
 (*(u8 **)data_02160244)[0x6c] = 2; *(s32 *)(actor + 4) = 0x12c000; *(u32 *)(actor + 0x80) |= 2;
-func_020dd810(actor, 5, next); func_020331d0((u8 *)state, one, one); state->timer = next; next = 21;
+actor_set_anim_state(actor, 5, next); func_020331d0((u8 *)state, one, one); state->timer = next; next = 21;
 }
 break;
 case 21:
