@@ -50,9 +50,10 @@ s32 func_02075c24(s32 arg0) {
     return *(s16 *)(gSinCosTable + (arg0 >> 4) * 4);
 }
 
-s32 func_02075c3c(s32 arg0) {
-    s16 *p = (s16 *)gSinCosTable;
-    return p[(arg0 >> 4) * 2 + 1];
+/* Look up the Q12 cosine of a binary angle using the interleaved trig table. */
+s32 func_02075c3c(s32 angle) {
+    s16 *sinCosSamples = (s16 *)gSinCosTable;
+    return sinCosSamples[(angle >> SINCOS_ANGLE_INDEX_SHIFT) * SINCOS_SAMPLE_STRIDE + SINCOS_COSINE_INDEX];
 }
 
 /* Advance a seed/multiplier/increment LCG and optionally scale its high word to a range. */
