@@ -331,10 +331,11 @@ s32 func_02110d94(u8 *screen) {
     return 0;
 }
 
-void func_0211104c(void *arg0) {
-    func_0211106c(arg0);
-    if (arg0 != NULL) {
-        func_0210c5dc(arg0);
+/* Destroy the screen's child widgets and release the screen allocation. */
+void func_0211104c(void *screen) {
+    func_0211106c(screen);
+    if (screen != NULL) {
+        func_0210c5dc(screen);
     }
 }
 
