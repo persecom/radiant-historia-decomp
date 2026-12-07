@@ -79,9 +79,10 @@ void *func_02109b14(void *fileName, u32 *sizeOut) {
     return *(void **)(cacheEntry + FILE_CACHE_DATA);
 }
 
-s32 func_02109c04(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3) {
+/* Initialize an archive file range and resolve its path in the archive index. */
+s32 func_02109c04(u8 *fileRange, u8 *path, s32 unused2, s32 unused3) {
     func_0210a2f0();
-    func_0210a348((u32)arg0, (u32)arg1);
+    func_0210a348((u32)fileRange, (u32)path);
 }
 
 /* Seek to an archive-relative byte offset and read the requested range. */
