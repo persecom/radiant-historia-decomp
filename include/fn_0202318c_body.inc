@@ -38,7 +38,7 @@
     u8 *b;
     u8 *other;
     u8 *src;
-    s32 active;
+    s16 active;
     u8 *dst;
     s32 result;
     s32 op;
