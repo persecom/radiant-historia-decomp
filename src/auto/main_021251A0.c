@@ -241,10 +241,11 @@ s32 func_021253e8(u8 *queue) {
 }
 
 #pragma opt_schedule off
-void func_02125424(u32 arg0, u32 arg1) {
- data_02173180[0]=arg0;
- data_02173180[1]=arg1;
- func_02125374((u8 *)&data_02173180[2]);
+/* Configure deferred transfer storage and capacity, then reset the trailing queue state. */
+void func_02125424(u32 storageAddress, u32 capacity) {
+    data_02173180[TRANSFER_QUEUE_STORAGE / 4] = storageAddress;
+    data_02173180[TRANSFER_QUEUE_CAPACITY / 4] = capacity;
+    func_02125374((u8 *)&data_02173180[2]);
 }
 #pragma opt_schedule reset
 void func_02125448(void) {
