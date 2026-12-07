@@ -202,3 +202,5 @@ enum FsCloseLayout {
     FS_CLOSE_HANDLE_FLAGS = 0xc
 };
 #endif
+/* Archive completion reports an absent game card as filesystem result 5. */
+enum { FS_RESULT_MEDIA_REMOVED = 5 };
