@@ -242,9 +242,10 @@ void *func_021282cc(void *player) {
     return status;
 }
 
-void *func_021282f0(void *arg0) {
-    if (arg0 != NULL) {
-        return (void *)(s32)*(s8 *)((u8 *)arg0 + 1);
+void *func_021282f0(void *playback) {
+    /* Return the signed playback status, reporting an error for a null player. */
+    if (playback != NULL) {
+        return (void *)(s32)*(s8 *)((u8 *)playback + ADXT_PLAYBACK_STATE);
     }
     func_0212bda8(data_02156854);
     return (void *)-1;
