@@ -944,6 +944,11 @@ typedef struct PxiSystemWork {
     unsigned char reserved[0x388];
     unsigned int callbackReady;
 } PxiSystemWork;
+/* Each processor publishes one bit per registered PXI FIFO tag. */
+typedef struct PxiCallbackReadyWork {
+    unsigned char reserved[0x388];
+    unsigned int callbackReady[2];
+} PxiCallbackReadyWork;
 enum PxiFifoInitConstant {
     PXI_FIFO_TAG_COUNT = 32, PXI_FIFO_INIT_CONTROL = 0xc408,
     PXI_FIFO_TAG_OS = 12, PXI_FIFO_TAG_CTRDG = 13, PXI_ARM7_PROCESSOR = 1,
