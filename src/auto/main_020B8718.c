@@ -395,7 +395,8 @@ void func_020b9214(void *messageArchive, u16 messageId, s32 alignment) {
 }
 
 void func_020b9250(void) {
-    func_020c8488(ui_child_list_get(*(void **)(data_021601ec + 0x48), 10));
+    /* Clear the item menu's message text drawable. */
+    func_020c8488(ui_child_list_get(*(void **)(data_021601ec + ITEM_MENU_PANEL_CHILDREN), ITEM_MENU_MESSAGE_TEXT_CHILD));
 }
 
 /* Display the selected message in item-menu text child 11. */
