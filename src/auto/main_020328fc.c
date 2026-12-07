@@ -441,13 +441,14 @@ void func_0203319c(void *arg0) {
     }
 }
 
-void func_020331b0(u16 *arg0, u16 arg1) {
-    arg0[0] = arg1;
-    arg0[1] = 0;
-    arg0[2] = 0;
-    arg0[3] = 0;
-    arg0[4] = 0;
-    arg0[5] = 0;
+/* Change the action handler state and clear its halfword control fields. */
+void func_020331b0(BattleActionAuxiliaryState *auxiliaryState, u16 state) {
+    auxiliaryState->state = state;
+    auxiliaryState->unk_02 = 0;
+    auxiliaryState->unk_04 = 0;
+    auxiliaryState->unk_06 = 0;
+    auxiliaryState->flags = 0;
+    *(u16 *)auxiliaryState->unk_0a = 0;
 }
 
 /* Set or clear the requested auxiliary battle action flags. */
