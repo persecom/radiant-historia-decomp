@@ -306,11 +306,19 @@ void func_020a18f8(void)
         p[0x239] = zero;
         p[0x238] = 8;
       }
-      if (func_020a2664(ix, iy, x6) == 0)
-      {
-        s32 a[2] = {*((s16 *) (p + 0x1cc)), *((s16 *) (p + 0x1ce))};
-        s32 b[2] = {ix, iy};
-        if (func_0210c28c(a, b, p + 0x100) <= 2)
+              if (func_020a2664(ix, iy, x6) == 0)
+        {
+          s32 ay;
+          s32 ax;
+          s32 b[2];
+          s32 a[2];
+          ax = *((s16 *) (p + 0x1cc));
+          ay = *((s16 *) (p + 0x1ce));
+          a[0] = ax;
+          a[1] = ay;
+          b[0] = ix;
+          b[1] = iy;
+          if (func_0210c28c(a, b, p + 0x100) <= 2)
         {
           ix = *((s16 *) (p + 0x1cc));
           iy = *((s16 *) (p + 0x1ce));
