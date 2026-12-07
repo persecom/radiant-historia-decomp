@@ -572,11 +572,12 @@ s32 func_0212c520(void) {
 }
 
 extern s32 func_0212ea3c(void);
-s32 func_0212c54c(u32 arg0) {
-    if (arg0 != (u32)-1) {
-        return arg0;
+/* Resolve automatic ADXT servicing to group 5 when the threaded service is initialized. */
+s32 func_0212c54c(u32 serviceMode) {
+    if (serviceMode != (u32)ADXT_SERVICE_AUTO) {
+        return serviceMode;
     }
-    return func_0212ea3c() == 1 ? 2 : 1;
+    return func_0212ea3c() == 1 ? ADXT_SERVICE_GROUP_5 : ADXT_SERVICE_ALL;
 }
 
 void func_0212c56c(void) {
