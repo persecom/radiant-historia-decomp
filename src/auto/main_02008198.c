@@ -82,11 +82,12 @@ void func_020081a4(u32 arg0) {
     }
 }
 
+/* Delay briefly, then wait for a newly signaled VBlank interrupt. */
 void func_020081c0(void) {
-    s32 i;
-    for (i = 1; i < 2; i++) {
-        WaitByLoop(i);
-        func_02005650(i, i);
+    s32 waitCount;
+    for (waitCount = 1; waitCount < 2; waitCount++) {
+        WaitByLoop(waitCount);
+        func_02005650(waitCount, waitCount);
     }
 }
 
