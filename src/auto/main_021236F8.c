@@ -82,32 +82,34 @@ void func_02123744(s32 *__restrict matrix, u8 *material) {
 }
 
 #pragma push
-#pragma optimization_level 2
+#pragma optimization_level 3
+#pragma opt_common_subs off
 void func_02123824(s32 *arg0, u8 *arg1)
 {
-  s32 w = (*((u16 *) (arg1 + 0x2c))) << 12;
-  s32 h = (*((u16 *) (arg1 + 0x2e))) << 12;
+  s32 w = *(u16 *)(arg1 + 0x2c) << 12;
+  s32 h = *(u16 *)(arg1 + 0x2e) << 12;
   s32 val;
   func_02002058(h, w);
-  val = *((s16 *) (arg1 + 0x22));
+  val = *(s16 *)(arg1 + 0x22);
   arg0[0] = val;
   arg0[5] = val;
-  arg0[1] = ((-(*((s16 *) (arg1 + 0x20)))) * func_02001ff4()) >> 12;
+  arg0[1] = ((-*(s16 *)(arg1 + 0x20)) * func_02001ff4()) >> 12;
   func_02002058(w, h);
   {
-    u16 w2 = *((u16 *) (arg1 + 0x2c));
-    const u16 h2 = *((u16 *) (arg1 + 0x2e));
-    s32 s1 = *((s16 *) (arg1 + 0x20));
-    s32 s2 = *((s16 *) (arg1 + 0x22));
-    s32 sum = s1 + s2;
-    s32 diff = s1 - s2;
-    register s32 neg = (s32) (((u32) 0) - ((u32) sum));
+    u16 w2 = *(volatile u16 *)(arg1 + 0x2c);
+    s32 s1 = *(s16 *)(arg1 + 0x20);
+    s32 s2 = *(s16 *)(arg1 + 0x22);
+    u16 h2 = *(u16 *)(arg1 + 0x2e);
+    u32 sum = (u32)s1 + (u32)s2;
+    u32 diff = (u32)s1 - (u32)s2;
+    s32 neg = (s32)(0u - (u32)sum);
     s32 a = (w2 * (neg + 0x1000)) << 3;
     s32 b = (h2 * (diff + 0x1000)) << 3;
-    arg0[13] = b;
     arg0[12] = a;
+    arg0[13] = b;
+    w = a;
   }
-  arg0[4] = ((*((s16 *) (arg1 + 0x20))) * func_02001ff4()) >> 12;
+  arg0[4] = (*(s16 *)(arg1 + 0x20) * func_02001ff4()) >> 12;
 }
 #pragma pop
 /* Build the scale-only texture matrix, compensating for the inverted T coordinate. */
@@ -122,13 +124,14 @@ void func_021238d0(s32 *__restrict matrix, u8 *__restrict material) {
     matrix[4] = 0;
 }
 
-void func_02123910(s32 *arg0) {
-    arg0[0] = 0x1000;
-    arg0[1] = 0;
-    arg0[4] = 0;
-    arg0[5] = 0x1000;
-    arg0[12] = 0;
-    arg0[13] = 0;
+/* Set the texture matrix's S/T transform to identity. */
+void func_02123910(s32 *matrix) {
+    matrix[0] = MATERIAL_TEXMTX_ONE;
+    matrix[1] = 0;
+    matrix[4] = 0;
+    matrix[5] = MATERIAL_TEXMTX_ONE;
+    matrix[12] = 0;
+    matrix[13] = 0;
 }
 
 typedef struct { u32 f; } Flags_02123934;
