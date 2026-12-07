@@ -82,7 +82,7 @@ extern void func_0201ff80(void);
 #pragma push
 #pragma scheduling off
 #pragma opt_strength_reduction off
-#pragma opt_propagation off
+#pragma opt_common_subs off
 void func_0203d970(Vec_0203d970 *pos, s32 unused, s32 index)
 {
   s32 x = pos->x / 65536;
