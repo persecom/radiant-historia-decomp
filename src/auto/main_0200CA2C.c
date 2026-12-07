@@ -520,14 +520,15 @@ BOOL func_0200d4a0(u8 *file, void *positionOut) {
     return succeeded;
 }
 
-void func_0200d4e0(void *arg0, void *arg1, u32 arg2) {
-    if (arg2 == 0) {
-        arg1 = NULL;
-    } else if (arg1 == NULL) {
-        arg2 = 0;
+/* Set the archive procedure and its command mask, disabling both if either is absent. */
+void func_0200d4e0(void *archive, void *procedure, u32 commandMask) {
+    if (commandMask == 0) {
+        procedure = NULL;
+    } else if (procedure == NULL) {
+        commandMask = 0;
     }
-    *(void **)((u8 *)arg0 + 0x54) = arg1;
-    *(u32 *)((u8 *)arg0 + 0x58) = arg2;
+    *(void **)((u8 *)archive + FS_ARCHIVE_PROCEDURE) = procedure;
+    *(u32 *)((u8 *)archive + FS_ARCHIVE_PROCEDURE_COMMAND_MASK) = commandMask;
 }
 
 u8 *func_0200d500(u8 *arg0, s32 arg1) {
