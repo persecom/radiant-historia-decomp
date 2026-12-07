@@ -19,8 +19,13 @@ return mode;
           return wtab[shape][size_bits >> 30];
           }
           static inline s32 Width_bb3c(u32 a) {
-          return WidthTab_bb3c(data_02144d84, a);
-          }
+            u32 size_bits; s32 shape;
+            a &= 0xc000c000;
+            size_bits = a & 0xc0000000;
+            a &= 0xc000;
+            shape = (s32)a >> 14;
+            return data_02144d84[shape][size_bits >> 30];
+            }
           static inline s32 Height_bb3c(u32 a) {
           u32 size_bits; s32 shape;
           a &= 0xc000c000;
@@ -368,6 +373,7 @@ void func_0211b9e8(void *destination, void *source, s32 sourceX, s32 sourceY, s3
 
 #pragma push
 #pragma optimization_level 4
+#pragma optimize_for_space on
 void func_0211bb3c(const s32 *m, u32 *sprite, const Vec2_bb3c *translation) {
     Vec2_bb3c pos;
     s16 x = (s16)((*sprite & 0x1ff0000) >> 16);
