@@ -36,10 +36,11 @@ typedef struct {
     s32 unk8;
 } Unk3Words;
 
-void func_020d8e5c(s32 arg0) {
-    if (arg0 == 0) {
+void func_020d8e5c(s32 operation) {
+    /* Create or destroy the field camera task during battle transitions. */
+    if (operation == FIELD_CAMERA_TASK_CREATE) {
         func_020f40a4();
-    } else if (arg0 == 1) {
+    } else if (operation == FIELD_CAMERA_TASK_DESTROY) {
         func_020f4144();
     }
 }
