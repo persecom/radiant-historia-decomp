@@ -468,9 +468,10 @@ void func_02115dc0(void *waveArchive, s32 byteCount, s32 archiveContext, s32 fil
     func_0200a2e0(waveArchive);
 }
 
-void func_02115df0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    func_02115d10(arg0, arg2, arg3);
-    func_0200a2e0(arg0);
+/* Clear the cached wave archive and detach its links from sound banks. */
+void func_02115df0(void *waveArchive, s32 unusedByteCount, s32 archiveContext, s32 fileId) {
+    func_02115d10(waveArchive, archiveContext, fileId);
+    func_0200a2e0(waveArchive);
 }
 
 #pragma opt_propagation off
