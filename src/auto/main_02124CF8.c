@@ -238,9 +238,10 @@ void func_021250cc(u32 sourceAddress, u32 paletteOffset, u32 byteCount) {
 extern void func_02004668(void);
 extern void func_020046f8(void *, void *);
 extern void func_020047d4(void);
-void func_021250f8(void *arg0, void *arg1, void *arg2) {
+void func_021250f8(void *source, void *unusedDestination, void *byteCount) {
+    /* Upload clear-image color data and restore the original VRAM bank mapping. */
     func_02004668();
-    ((void (*)(void *, void *))func_020046f8)(arg0, arg2);
+    ((void (*)(void *, void *))func_020046f8)(source, byteCount);
     func_020047d4();
 }
 
