@@ -171,6 +171,7 @@ u32 func_021361bc(u8 *stream, u16 *contiguousFreeBytes, u16 *wrappedFreeBytes) {
 
 extern void func_02009008(void *, void *, u32);
 #pragma push
+#pragma optimization_level 4
 #pragma opt_lifetimes off
 #pragma opt_common_subs off
 #pragma peephole off
@@ -216,7 +217,7 @@ s16 *func_02136210(void *arg0, void *arg1, u32 arg2)
       s32 count = ((s32) (arg2 >> 1)) / 4; s32 i; s16 *dst16 = (s16 *) dst;
       for (i = 0; i < count; i++) {
         s16 s0 = src[0]; s16 s1 = src[1]; new_var10 = src[2]; last = new_var10; new_var = s0 + (s1 * 2);
-        dst16[0] = s0; dst16[2] = (last + (s1 * 2)) / 3; dst16[1] = new_var / 3; dst16[3] = last; src += 3; dst16 += 4;
+        dst16[0] = s0; dst16[1] = new_var / 3; dst16[2] = (last + (s1 * 2)) / 3; dst16[3] = last; src += 3; dst16 += 4;
       }
       *((s16 *) (p + 0x2a)) = last;
     } else if (mode == 3) {
@@ -459,12 +460,13 @@ void func_02136be4(void *stream) {
 }
 
 extern void *func_02136c68(void *);
-void *func_02136c44(void *arg0) {
-    void *ret;
+/* Return the memory stream interface identifier between library entry/exit hooks. */
+void *func_02136c44(void *stream) {
+    void *interfaceId;
     func_021369a8();
-    ret = func_02136c68(arg0);
+    interfaceId = func_02136c68(stream);
     func_021369b4();
-    return ret;
+    return interfaceId;
 }
 
 void *func_02136c68(void *stream) {
