@@ -541,8 +541,9 @@ void func_0200960c(u32 alarmIndex, u32 initialTick, u32 period, u32 callback, u3
     func_020097f0(SOUND_COMMAND_SETUP_ALARM, alarmIndex, initialTick, period, generation);
 }
 
-void func_0200964c(u32 arg0, u32 arg1) {
-    func_020097f0(0x1a, arg0, arg1, 0, 0);
+/* Queue reservation of the selected sound channels with the supplied lock flags. */
+void func_0200964c(u32 channelMask, u32 flags) {
+    func_020097f0(SOUND_COMMAND_LOCK_CHANNEL, channelMask, flags, 0, 0);
 }
 
 /* Queue release of the selected sound channels with the supplied lock flags. */
