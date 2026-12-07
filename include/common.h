@@ -332,6 +332,7 @@ typedef struct PMCallbackRecord {
     struct PMCallbackRecord *next;
 } PMCallbackRecord;
 enum PMCallbackInsertOrder {
+    PM_CALLBACK_DEFAULT_PRIORITY = 0xff,
     PM_CALLBACK_AFTER_EQUAL = 0,
     PM_CALLBACK_BEFORE_EQUAL = 1
 };
