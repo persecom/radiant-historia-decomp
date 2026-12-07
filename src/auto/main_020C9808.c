@@ -225,11 +225,12 @@ u32 func_020c9bb8(u8 *childList) {
 }
 #pragma opt_lifetimes on
 extern u16 func_020c9c34(u8 *);
-u8 *ui_child_list_get(void *arg0, s32 arg1) {
-    if ((u32)arg1 >= func_020c9c34(arg0)) {
+/* Return the indexed child, or NULL for an index outside the child list. */
+u8 *ui_child_list_get(void *childList, s32 childIndex) {
+    if ((u32)childIndex >= func_020c9c34(childList)) {
         return NULL;
     }
-    return (*(u8 ***)arg0)[arg1];
+    return (*(u8 ***)childList)[childIndex];
 }
 
 u16 func_020c9c34(u8 *arg0) {
