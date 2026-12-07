@@ -193,10 +193,11 @@ void func_020ae3f8(s32 row, s32 palette, s32 messageId, s16 x, s16 y, s8 z) {
     func_020a98f4(shop + SHOP_TEXT_PRINTERS + row * (u32)SHOP_TEXT_ROW_STRIDE);
 }
 
-void func_020ae50c(s32 arg0) {
-    u8 *base = (u8 *)func_020adda8();
-    u8 *obj = *(u8 **)(base + arg0 * 0x50 + 0x16c);
-    *(u32 *)(obj + 0x40) = 0;
+/* Hide the text widget for one shop message row. */
+void func_020ae50c(s32 row) {
+    u8 *shop = (u8 *)func_020adda8();
+    u8 *textWidget = *(u8 **)(shop + row * SHOP_TEXT_ROW_STRIDE + SHOP_TEXT_WIDGETS);
+    *(u32 *)(textWidget + SHOP_TEXT_WIDGET_VISIBLE) = 0;
 }
 
 /* Hide all eight shop message text rows. */
