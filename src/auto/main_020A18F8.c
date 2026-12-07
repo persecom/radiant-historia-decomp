@@ -36,9 +36,9 @@ extern u8 *func_020f57e8(void);
 extern s32 func_020a25fc(s32, u32);
 extern s32 func_020a2664(s32, s32, s32);
 extern s32 func_020a27a8(s32);
-typedef struct { u16 x, y, state, extra; } TouchPos_020a18f8;
 #pragma push
 #pragma optimization_level 3
+#pragma schedule off
 void func_020a18f8(void)
 {
   u8 *p = data_021600b0;
@@ -233,24 +233,21 @@ void func_020a18f8(void)
         func_0210d27c(0xb);
       }
       fp[0x206] &= ~4;
-              {
-          s32 sound;
-          u16 touchState;
-          u16 tx;
-          u16 ty;
-          u16 extra;
-          if (flag != 1)
-          {
-            goto selection;
-          }
-          touchState = data_02162908[2];
-          ty = data_02162908[1];
-          tx = data_02162908[0];
-          extra = data_02162908[3];
-          pos[0] = tx;
-          pos[1] = ty;
-          pos[2] = touchState;
-          pos[3] = extra;
+      {
+        s32 sound;
+        u16 touchState;
+        u16 tx;
+        u16 ty;
+        u16 extra;
+        if (flag != 1) { goto selection; }
+        touchState = data_02162908[2];
+        ty = data_02162908[1];
+        tx = data_02162908[0];
+        extra = data_02162908[3];
+        pos[0] = tx;
+        pos[1] = ty;
+        pos[2] = touchState;
+        pos[3] = extra;
         if (touchState == 1)
         {
           p[0x1f3] |= 2;
@@ -306,19 +303,11 @@ void func_020a18f8(void)
         p[0x239] = zero;
         p[0x238] = 8;
       }
-              if (func_020a2664(ix, iy, x6) == 0)
-        {
-          s32 ay;
-          s32 ax;
-          s32 b[2];
-          s32 a[2];
-          ax = *((s16 *) (p + 0x1cc));
-          ay = *((s16 *) (p + 0x1ce));
-          a[0] = ax;
-          a[1] = ay;
-          b[0] = ix;
-          b[1] = iy;
-          if (func_0210c28c(a, b, p + 0x100) <= 2)
+      if (func_020a2664(ix, iy, x6) == 0)
+      {
+        s32 a[2] = {*((s16 *) (p + 0x1cc)), *((s16 *) (p + 0x1ce))};
+        s32 b[2] = {ix, iy};
+        if (func_0210c28c(a, b, p + 0x100) <= 2)
         {
           ix = *((s16 *) (p + 0x1cc));
           iy = *((s16 *) (p + 0x1ce));
@@ -411,4 +400,5 @@ void func_020a18f8(void)
     }
   }
 }
+#pragma schedule on
 #pragma pop
