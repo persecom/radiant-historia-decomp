@@ -249,11 +249,10 @@ void func_020a18f8(void)
       }
       fp[0x206] &= ~4;
       {
-        s32 sound;
-        u16 touchState;
-        u16 tx;
-        u16 ty;
-        u16 extra;
+                  s32 sound;
+          u16 touchState;
+          u16 ty;
+          u16 extra;
         if (flag != 1)
         {
           goto selection;
