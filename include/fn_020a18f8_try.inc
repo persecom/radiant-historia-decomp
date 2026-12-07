@@ -365,7 +365,8 @@ void func_020a18f8(void)
       *((u32 *) (p + 0x20c)) = zero;
       if (obj == NULL) { func_020a1750(4); }
       else { obj[0x1c1] = 5; func_020a1750(1); }
-      return;
+              return;
+      }
     }
   }
-}
+#pragma pop
