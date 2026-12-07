@@ -325,10 +325,11 @@ void func_020265d4(u8 *verticalMotion, s32 relativeHeight) {
     *(u32 *)(verticalMotion + ACTOR_VERTICAL_FLAGS) |= ACTOR_VERTICAL_RISING;
 }
 
-void func_02026608(u8 *arg0) {
-    *(s32 *)(arg0 + 0xc) = -0x1000;
-    *(u16 *)(arg0 + 0) = 1;
-    *(u32 *)(arg0 + 8) |= 0x40;
+/* Start falling from the actor's formation height with a Q12 downward velocity. */
+void func_02026608(u8 *verticalMotion) {
+    *(s32 *)(verticalMotion + ACTOR_VERTICAL_VELOCITY) = ACTOR_VERTICAL_FALL_SPEED;
+    *(u16 *)(verticalMotion + ACTOR_VERTICAL_ACTIVE) = 1;
+    *(u32 *)(verticalMotion + ACTOR_VERTICAL_FLAGS) |= ACTOR_VERTICAL_FALLING;
 }
 
 extern void *func_021092d8(char *);
