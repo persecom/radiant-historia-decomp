@@ -5,6 +5,7 @@
 #pragma optimization_level 3
 s32 func_021011a8(void)
 {
+    /* disk-inline-compile */
     typedef struct { s32 x, y, z; } Vec11a8;
     extern void *data_021626e8[];
     extern u8 *data_02160204;
