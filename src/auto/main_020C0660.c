@@ -39,50 +39,51 @@ extern void func_021167f0(void *, void *);
 #pragma push
 #pragma opt_propagation off
 
-void func_020c0660(s16 kind, s16 x, s16 y, s16 depth, u32 value, s16 size) {
-Unk20 buf = data_02143e30;
-s16 w;
-register s16 zero=0;
-u32 hwval = 0x1f00c0;
-volatile u32 *hw = (volatile u32 *)0x40004a4;
-*hw = hwval;
-switch(kind) {
-case 0: case 1: case 2:
-if(value<=6)func_020a3bbc(0x70);
-else if(value<=12)func_020a3bbc(0x71);
-else if(value<=18)func_020a3bbc(0x72);
-else if(value<=24)func_020a3bbc(0x73);
-else func_020a3bbc(0x74);
-buf.unk[1]=0x97;buf.unk[2]=3;buf.unk[3]=21;buf.unk[4]=13;buf.unk[8]=21;buf.unk[9]=13;
-buf.unk[5]=x;buf.unk[6]=y;buf.unk[7]=depth+0x2bf;
-func_021098ac(&buf);break;
-case 3: case 4: case 5:
-func_020c0284(x,y,depth,value,size);break;
-case 6: case 7:
-if(value<=6){func_020a3bbc(0x6b);w=0x35;goto height16;}
-else if(value<=12){func_020a3bbc(0x6c);w=0x37;height16: kind=0x10;}
-else if(value<=18){func_020a3bbc(0x6d);w=0x67;goto height19;}
-else if(value<=24){func_020a3bbc(0x6e);w=0x7a;height19: kind=0x13;}
-else {func_020a3bbc(0x6f);w=0x79;kind=0x17;}
-((volatile Unk20 *)&buf)->unk[1]=zero;((volatile Unk20 *)&buf)->unk[2]=zero;
-((volatile Unk20 *)&buf)->unk[3]=w;((volatile Unk20 *)&buf)->unk[4]=kind;((volatile Unk20 *)&buf)->unk[8]=w;((volatile Unk20 *)&buf)->unk[9]=kind;
-{
-Unk20 *p=&buf;
-buf.unk[5]=x;buf.unk[6]=y;buf.unk[7]=depth+0x2bf;
-func_021098ac(p);
+void func_020c0660(s16 kind, s16 x, s16 y, s16 depth, u32 value, s16 sizeStep) {
+    /* Draw the selected battle result graphic, choosing its texture by value. */
+    Unk20 quad = data_02143e30;
+    s16 graphicWidth;
+    register s16 zero=0;
+    u32 polygonAttributes = 0x1f00c0;
+    volatile u32 *polygonAttributeRegister = (volatile u32 *)0x40004a4;
+    *polygonAttributeRegister = polygonAttributes;
+    switch(kind) {
+    case 0: case 1: case 2:
+    if(value<=6)func_020a3bbc(0x70);
+    else if(value<=12)func_020a3bbc(0x71);
+    else if(value<=18)func_020a3bbc(0x72);
+    else if(value<=24)func_020a3bbc(0x73);
+    else func_020a3bbc(0x74);
+    quad.unk[UI_QUAD_SOURCE_X]=0x97;quad.unk[UI_QUAD_SOURCE_Y]=3;quad.unk[UI_QUAD_WIDTH]=21;quad.unk[UI_QUAD_HEIGHT]=13;quad.unk[UI_QUAD_TEXTURE_WIDTH]=21;quad.unk[UI_QUAD_TEXTURE_HEIGHT]=13;
+    quad.unk[UI_QUAD_X]=x;quad.unk[UI_QUAD_Y]=y;quad.unk[UI_QUAD_Z]=depth+BATTLE_NUMBER_DEPTH_BASE;
+    func_021098ac(&quad);break;
+    case 3: case 4: case 5:
+    func_020c0284(x,y,depth,value,sizeStep);break;
+    case 6: case 7:
+    if(value<=6){func_020a3bbc(0x6b);graphicWidth=0x35;goto height16;}
+    else if(value<=12){func_020a3bbc(0x6c);graphicWidth=0x37;height16: kind=0x10;}
+    else if(value<=18){func_020a3bbc(0x6d);graphicWidth=0x67;goto height19;}
+    else if(value<=24){func_020a3bbc(0x6e);graphicWidth=0x7a;height19: kind=0x13;}
+    else {func_020a3bbc(0x6f);graphicWidth=0x79;kind=0x17;}
+    ((volatile Unk20 *)&quad)->unk[UI_QUAD_SOURCE_X]=zero;((volatile Unk20 *)&quad)->unk[UI_QUAD_SOURCE_Y]=zero;
+    ((volatile Unk20 *)&quad)->unk[UI_QUAD_WIDTH]=graphicWidth;((volatile Unk20 *)&quad)->unk[UI_QUAD_HEIGHT]=kind;((volatile Unk20 *)&quad)->unk[UI_QUAD_TEXTURE_WIDTH]=graphicWidth;((volatile Unk20 *)&quad)->unk[UI_QUAD_TEXTURE_HEIGHT]=kind;
+    {
+    Unk20 *quadCommand=&quad;
+    quad.unk[UI_QUAD_X]=x;quad.unk[UI_QUAD_Y]=y;quad.unk[UI_QUAD_Z]=depth+BATTLE_NUMBER_DEPTH_BASE;
+    func_021098ac(quadCommand);
 }
-break;
-case 8:
-*hw = hwval - 0x120000;func_020a3bbc(0x75);
-buf.unk[1]=zero;buf.unk[2]=1;buf.unk[3]=-64;buf.unk[4]=25;buf.unk[8]=64;buf.unk[9]=25;
-buf.unk[5]=x;buf.unk[6]=y;buf.unk[7]=703;
-func_021098ac(&buf);
-buf.unk[1]=zero;buf.unk[2]=1;buf.unk[3]=28;buf.unk[4]=25;buf.unk[8]=196;buf.unk[9]=25;
-buf.unk[5]=x+64;buf.unk[6]=y;buf.unk[7]=depth+0x2bf;
-func_021098ac(&buf);
-buf.unk[1]=28;buf.unk[2]=1;buf.unk[3]=36;buf.unk[4]=-25;buf.unk[8]=36;buf.unk[9]=25;
-buf.unk[5]=x+260;buf.unk[6]=y;buf.unk[7]=depth+0x2bf;
-func_021098ac(&buf);break;
+    break;
+    case 8:
+    *polygonAttributeRegister = polygonAttributes - 0x120000;func_020a3bbc(0x75);
+    quad.unk[UI_QUAD_SOURCE_X]=zero;quad.unk[UI_QUAD_SOURCE_Y]=1;quad.unk[UI_QUAD_WIDTH]=-64;quad.unk[UI_QUAD_HEIGHT]=25;quad.unk[UI_QUAD_TEXTURE_WIDTH]=64;quad.unk[UI_QUAD_TEXTURE_HEIGHT]=25;
+    quad.unk[UI_QUAD_X]=x;quad.unk[UI_QUAD_Y]=y;quad.unk[UI_QUAD_Z]=BATTLE_NUMBER_DEPTH_BASE;
+    func_021098ac(&quad);
+    quad.unk[UI_QUAD_SOURCE_X]=zero;quad.unk[UI_QUAD_SOURCE_Y]=1;quad.unk[UI_QUAD_WIDTH]=28;quad.unk[UI_QUAD_HEIGHT]=25;quad.unk[UI_QUAD_TEXTURE_WIDTH]=196;quad.unk[UI_QUAD_TEXTURE_HEIGHT]=25;
+    quad.unk[UI_QUAD_X]=x+64;quad.unk[UI_QUAD_Y]=y;quad.unk[UI_QUAD_Z]=depth+BATTLE_NUMBER_DEPTH_BASE;
+    func_021098ac(&quad);
+    quad.unk[UI_QUAD_SOURCE_X]=28;quad.unk[UI_QUAD_SOURCE_Y]=1;quad.unk[UI_QUAD_WIDTH]=36;quad.unk[UI_QUAD_HEIGHT]=-25;quad.unk[UI_QUAD_TEXTURE_WIDTH]=36;quad.unk[UI_QUAD_TEXTURE_HEIGHT]=25;
+    quad.unk[UI_QUAD_X]=x+260;quad.unk[UI_QUAD_Y]=y;quad.unk[UI_QUAD_Z]=depth+BATTLE_NUMBER_DEPTH_BASE;
+    func_021098ac(&quad);break;
 }
 }
 #pragma pop
