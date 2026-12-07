@@ -537,9 +537,10 @@ void func_02132c68(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_020159f8(arg0, arg2, arg3);
 }
 
-void func_02132c7c(void *arg0, const char *arg1, s32 arg2) {
-    if (data_021749d0[1] != 0) {
-        ((void (*)(u32, const char *, s32))data_021749d0[1])(data_021749d0[2], arg1, arg2);
+/* Forward a device error to the registered CVFS callback and its user data. */
+void func_02132c7c(void *unused, const char *message, s32 errorDetail) {
+    if (data_021749d0[CVFS_ERROR_CALLBACK_WORD] != 0) {
+        ((void (*)(u32, const char *, s32))data_021749d0[CVFS_ERROR_CALLBACK_WORD])(data_021749d0[CVFS_ERROR_USER_DATA_WORD], message, errorDetail);
     }
 }
 
