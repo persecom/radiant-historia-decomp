@@ -122,8 +122,9 @@ void func_02107938(void)
   }
 }
 #pragma pop
-void func_02107a24(s32 arg0, s32 arg1) {
-    func_0211809c(data_02161088, arg0, arg1);
+/* Append sprite attributes to the main display's OAM range, with an optional affine index override. */
+void func_02107a24(s32 attributes, s32 affineIndex) {
+    func_0211809c(data_02161088, attributes, affineIndex);
 }
 
 void func_02107a44(s32 arg0, s32 arg1) {
