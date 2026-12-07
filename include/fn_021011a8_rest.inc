@@ -753,4 +753,110 @@
             }
             return found;
         }
-        /*__REST9__*/
+        if (func_0210cc54(data_02155690)) {
+            u8 *slot_ptr;
+            s32 localKey;
+            found = zero;
+            id = func_0210ce5c();
+            localKey = func_0210ce6c();
+            entry = func_02021f10(id - 1);
+            if (entry != NULL) {
+                if (localKey <= 100) {
+                    for (i = zero; i < 30; i++) if (entry[0x4e + i] == localKey) found = one;
+                    if (found == zero) {
+                        for (i = zero; i < 30; i++) {
+                            slot_ptr = entry + i;
+                            if (slot_ptr[0x4e] == 0) { slot_ptr[0x4e] = localKey; break; }
+                        }
+                    }
+                } else if (localKey >= 101) {
+                    for (i = zero; i < 15; i++) if (entry[0x6c + i] == localKey) found = one;
+                    if (found == zero) {
+                        for (i = zero; i < 15; i++) {
+                            slot_ptr = entry + i;
+                            if (slot_ptr[0x6c] == 0) { slot_ptr[0x6c] = localKey; break; }
+                        }
+                    }
+                }
+                found = one;
+            }
+            return found;
+        }
+        if (func_0210cc88(data_02155694)) {
+            (*(u8 *)(data_02160204 + 0x11c)) = one;
+            (*(u8 *)(data_02160078 + 0x36)) = one;
+            i = zero;
+            key = 101;
+            for (; i <= 7; i++) {
+                found = zero;
+                if (i == 5) continue;
+                entry = func_02021f10(i);
+                if (entry == NULL) continue;
+                for (j = zero; j < 15; j++) if (entry[0x6c + j] == key) found = one;
+                if (found == zero) {
+                    for (j = zero; j < 15; j++) {
+                        if (entry[0x6c + j] == zero) { entry[0x6c + j] = key; break; }
+                    }
+                }
+            }
+            return one;
+        }
+        if (func_0210cc88(data_02155698)) {
+            (*(u8 *)(data_02160204 + 0x11c)) = one;
+            (*(u8 *)(data_02160078 + 0x36)) = one;
+            i = zero;
+            key = 102;
+            for (; i <= 7; i++) {
+                found = zero;
+                if (i == 5) continue;
+                entry = func_02021f10(i);
+                if (entry == NULL) continue;
+                for (j = zero; j < 15; j++) if (entry[0x6c + j] == key) found = one;
+                if (found == zero) {
+                    for (j = zero; j < 15; j++) {
+                        if (entry[0x6c + j] == zero) { entry[0x6c + j] = key; break; }
+                    }
+                }
+            }
+            return one;
+        }
+        if (func_0210cc88(data_021556a0)) {
+            (*(u8 *)(data_02160204 + 0x11c)) = one;
+            (*(u8 *)(data_02160078 + 0x36)) = one;
+            i = zero;
+            key = 103;
+            for (; i <= 7; i++) {
+                found = zero;
+                if (i == 5) continue;
+                entry = func_02021f10(i);
+                if (entry == NULL) continue;
+                for (j = zero; j < 15; j++) if (entry[0x6c + j] == key) found = one;
+                if (found == zero) {
+                    for (j = zero; j < 15; j++) {
+                        if (entry[0x6c + j] == zero) { entry[0x6c + j] = key; break; }
+                    }
+                }
+            }
+            return one;
+        }
+        return zero;
+    }
+    if (func_0210cc54(data_021556a8)) {
+
+        if ((*(s16 *)(data_02160204 + 0x74)) == zero && (*(s16 *)(data_02160204 + 0x76)) == zero) {
+            (*(s16 *)(data_02160204 + 0x74)) = func_020f5948() >> 12;
+            (*(s16 *)(data_02160204 + 0x76)) = func_020f5948() >> 12;
+        }
+        return one;
+    }
+    if (func_0210cc54(data_021556b0)) {
+        u8 *obj;
+        obj = func_02047820((u16)func_0210ce5c());
+        if (obj != NULL) {
+            (*(u8 *)((*(u8 **)((*(u8 **)(obj + 0x108)) + 0)) + 0x71)) = func_0210ce6c();
+            return one;
+        }
+        goto error_11a8;
+    }
+error_11a8:
+    return 0;
