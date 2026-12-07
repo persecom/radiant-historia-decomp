@@ -595,7 +595,8 @@ void func_0210d448(void) {
 
 extern u8 data_02162740[];
 void func_0210d46c(void) {
-    func_02113b58(data_02162740, 0);
+    /* Stop the secondary sequence immediately and detach its playback handle. */
+    func_02113b58(data_02162740, AUDIO_SEQUENCE_STOP_IMMEDIATELY);
     func_02113c18(data_02162740);
 }
 
