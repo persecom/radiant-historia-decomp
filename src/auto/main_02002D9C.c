@@ -275,8 +275,9 @@ u32 func_020031dc(void) {
 }
 
 u32 func_02003210(void) {
-    s32 offset = (*(volatile u16 *)0x0400100a & 0x1f00) >> 8;
-    return 0x06200000 + (offset << 11);
+    /* Return the sub engine BG1 tile-map address selected by BG1CNT. */
+    s32 screenBlock = (*(volatile u16 *)GX_REG_SUB_BG1CNT & GX_BG_SCREEN_BLOCK_MASK) >> GX_BG_SCREEN_BLOCK_SHIFT;
+    return GX_BG_SUB_VRAM_BASE + (screenBlock << GX_BG_TEXT_BLOCK_BYTE_SHIFT);
 }
 
 /* Return the main BG2 screen-map or bitmap address for the current display mode. */
