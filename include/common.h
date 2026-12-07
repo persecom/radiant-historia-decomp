@@ -7,6 +7,8 @@
 enum { UI_WIDGET_RELEASE_COUNTDOWN = 0x46 };
 /* Word one of the sound resource masks tracks reserved hardware alarms. */
 enum { SOUND_RESOURCE_ALARM_MASK_WORD = 1 };
+/* Shared cartridge-bus lock; release masks IRQ and FIQ while returning the bus to ARM7. */
+enum { OS_CARTRIDGE_LOCK_ADDRESS = 0x02ffffe8, OS_LOCK_MASK_IRQ_AND_FIQ = 1 };
 /* Kept set during the widget's press/release delay. */
 enum { UI_WIDGET_FLAG_PRESSED = 2 };
 
