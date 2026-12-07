@@ -38,9 +38,10 @@ void func_020ade8c(s32 animationIndex) {
     }
 }
 
+/* Reset all shop panel position and alpha animations to their starting values. */
 void func_020adf14(void) {
-    s32 i;
-    for (i = 0; i < 5; i++) {
-        func_020ade8c(i);
+    s32 animationIndex;
+    for (animationIndex = 0; animationIndex < SHOP_ANIMATION_COUNT; animationIndex++) {
+        func_020ade8c(animationIndex);
     }
 }
