@@ -446,8 +446,9 @@ void func_0200ef20(s32 power) {
     func_0200ed20(power, 0, 0, 1);
 }
 
-void func_0200f084(u32 arg0) {
-    func_0200ef78(data_0215f04c, arg0, 0xff, 0);
+/* Register a pre-sleep callback after existing callbacks at the default priority. */
+void func_0200f084(u32 callbackRecord) {
+    func_0200ef78(data_0215f04c, callbackRecord, PM_CALLBACK_DEFAULT_PRIORITY, PM_CALLBACK_AFTER_EQUAL);
 }
 
 extern s32 func_0200a6e4(s32, u32, s32);
