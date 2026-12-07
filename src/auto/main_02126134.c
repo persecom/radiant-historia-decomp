@@ -451,9 +451,10 @@ void func_02126a4c(void) {
     func_02138dd8();
 }
 
-void func_02126a58(void *arg0, void *arg1) {
+/* Set the sound fade-in duration in player ticks between middleware entry and exit hooks. */
+void func_02126a58(void *sound, void *durationTicks) {
     func_02126c18();
-    ((void (*)(void *, void *))func_02126a7c)(arg0, arg1);
+    ((void (*)(void *, void *))func_02126a7c)(sound, durationTicks);
     func_02126c1c();
 }
 
