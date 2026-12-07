@@ -250,7 +250,7 @@ void func_020a18f8(void)
       }
       fp[0x206] &= ~4;
       {
-        s32 sound;
+        u16 sound;
         u16 touchState;
         u16 tx;
         u16 ty;
@@ -259,10 +259,10 @@ void func_020a18f8(void)
         {
           goto selection;
         }
-        touchState = data_02162908[2];
-        ty = data_02162908[1];
-        tx = data_02162908[0];
-        extra = data_02162908[3];
+                  touchState = data_02162908[2];
+          tx = data_02162908[0];
+          ty = data_02162908[1];
+          extra = data_02162908[3];
         pos[0] = tx;
         pos[1] = ty;
         pos[2] = touchState;
@@ -302,8 +302,8 @@ void func_020a18f8(void)
         }
         else
         {
-          register s16 oldx = *((s16 *) (p + 0x1cc));
-          register s16 oldy = *((s16 *) (p + 0x1ce));
+          s16 oldx = *((s16 *) (p + 0x1cc));
+          s16 oldy = *((s16 *) (p + 0x1ce));
           u16 keys = data_021626b0[0];
           ix = oldx;
           iy = oldy;
