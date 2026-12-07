@@ -82,6 +82,7 @@ extern void func_0201ff80(void);
 #pragma push
 #pragma scheduling off
 #pragma opt_strength_reduction off
+#pragma optimization_level 2
 void func_0203d970(Vec_0203d970 *pos, s32 unused, s32 index)
 {
   s32 x = pos->x / 65536;
@@ -110,9 +111,9 @@ void func_0203d970(Vec_0203d970 *pos, s32 unused, s32 index)
     {
       s32 a = (angle % 65536) >> 4;
       s32 cosine = gSinCosTable[(a * 2) + 1];
- s32 sine = gSinCosTable[a * 2];
-      s32 dz = v.z - pos->z;
+ register s32 sine = gSinCosTable[a * 2];
       s32 dx = v.x - pos->x;
+      s32 dz = v.z - pos->z;
       sine *= 10;
       cosine *= 10;
       sine = dx - sine;
@@ -164,9 +165,9 @@ void func_0203d970(Vec_0203d970 *pos, s32 unused, s32 index)
     }
     {
       long minx = table.v[index + 2];
-      long minz = table.v[index + 3];
+      s32 minz = table.v[index + 3];
       long delta = (minx << 12) - pos->x;
- s32 vx = (minx << 12) - delta;
+ long vx = (minx << 12) - delta;
       gCameraYaw = *((s32 *) (state + 0x24));
       v.x = vx;
       v.y = zero;
@@ -238,7 +239,6 @@ void func_0203d970(Vec_0203d970 *pos, s32 unused, s32 index)
 }
 #pragma push
 #pragma optimization_level 2
-#pragma scheduling off
 void func_0203df40(Vec_0203d970 *arg) {
     Vec_0203e5a8 vec;
     u16 *prev;
@@ -246,7 +246,7 @@ void func_0203df40(Vec_0203d970 *arg) {
     u8 *map;
     s32 flags;
     State_0203df40 *state;
-    s16 w, h;
+    s16 h, w;
     u16 n;
     register u16 i;
     unsigned short j;
@@ -278,7 +278,7 @@ void func_0203df40(Vec_0203d970 *arg) {
             j = 0;
             if (w > 0) {
                 marker = prev[1];
-                const u8 *row = map + 10 * (i * w);
+                u8 *row = map + 10 * (i * w);
 
                 do {
                     if (*(u16 *)(row + 10 * j + 0x30bc8) == marker) {
