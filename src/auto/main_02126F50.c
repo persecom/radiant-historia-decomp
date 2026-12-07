@@ -251,11 +251,12 @@ s32 func_0212751c(void *playerHandle) {
     }
 }
 
-void func_02127580(void *arg0, s32 arg1) {
-    if (arg1 < -960) {
-        arg1 = -960;
+void func_02127580(void *playerHandle, s32 volumeDb10) {
+    /* Clamp volume to the silence floor and apply it to the audio player. */
+    if (volumeDb10 < AUDIO_GAIN_SILENCE_DB10) {
+        volumeDb10 = AUDIO_GAIN_SILENCE_DB10;
     }
-    func_021284bc(*(void **)((u8 *)arg0 + 4), arg1);
+    func_021284bc(*(void **)((u8 *)playerHandle + 4), volumeDb10);
 }
 
 extern s32 func_02128530(void *);
