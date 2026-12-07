@@ -48,7 +48,6 @@ typedef struct { u8 pad[0x38]; Fn3 f38; } Vt3;
 typedef struct { u8 pad[0x30]; Fn2 f30; } Vt2;
 
 extern void func_0212a9f4(void);
-extern void func_02139be8(u32, u32, u32);
 extern void func_0212a9f8(void);
 
 extern void func_02126d40(void *);
