@@ -36,18 +36,17 @@ static inline u16 RandomStateRange_020279b8(RandomState_020279b8 *state,u16 max)
 
 static inline void Shuffle_020279b8(u8 *cells) {
  u32 i;
- RandomState_020279b8 *rng = &gLcgState;
  for(i=0;i<16;i++){
-  u32 seed = rng->seed;
-  u32 mult = rng->multiplier;
-  u32 inc = rng->increment;
+  u32 seed = gLcgState.seed;
+  u32 mult = gLcgState.multiplier;
+  u32 inc = gLcgState.increment;
   u32 next;
   u8 a, b, tmp;
   seed = mult * seed + inc;
   next = mult * seed + inc;
   a = (u16)(((seed >> 16) * 9) >> 16);
   b = (u16)(((next >> 16) * 9) >> 16);
-  rng->seed = next;
+  gLcgState.seed = next;
   tmp = cells[b];
   cells[b] = cells[a];
   cells[a] = tmp;
