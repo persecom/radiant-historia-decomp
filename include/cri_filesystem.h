@@ -33,7 +33,10 @@ enum CvFsCurrentPathLayout {
     CVFS_CURRENT_DEVICE_SECOND = 0x529
 };
 /* The default device name begins 12 bytes after the CVFS callback-state base. */
-enum CvFsCallbackStateLayout { CVFS_DEFAULT_DEVICE_NAME_OFFSET = 0x0c };
+enum CvFsCallbackStateLayout {
+    CVFS_ERROR_CALLBACK_WORD = 1, CVFS_ERROR_USER_DATA_WORD = 2,
+    CVFS_DEFAULT_DEVICE_NAME_OFFSET = 0x0c
+};
 /* A zero native handle marks an available entry in the fixed CVFS handle pool. */
 enum { CVFS_HANDLE_CAPACITY = 10 };
 typedef struct CvFsFileHandle {
