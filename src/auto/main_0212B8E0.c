@@ -482,9 +482,10 @@ void func_0212c338(u8 *playback) {
     func_02128880(playback, 1);
 }
 
-void func_0212c3b0(void *arg0, void *arg1) {
+void func_0212c3b0(void *player, void *filename) {
+    /* Start file playback between the platform's entry and exit hooks. */
     func_0212a9f4();
-    ((void (*)(void *, void *))func_0212c3d4)(arg0, arg1);
+    ((void (*)(void *, void *))func_0212c3d4)(player, filename);
     func_0212a9f8();
 }
 
