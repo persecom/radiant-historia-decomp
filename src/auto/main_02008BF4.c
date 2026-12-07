@@ -499,8 +499,9 @@ void func_020094e0(u32 playerIndex, u32 sequenceData, u32 sequenceOffset, u32 ba
     func_020097f0(SOUND_COMMAND_PREPARE_SEQUENCE, playerIndex, sequenceData, sequenceOffset, bank);
 }
 
-void func_02009508(u32 arg0) {
-    func_020097f0(3, arg0, 0, 0, 0);
+void func_02009508(u32 playerIndex) {
+    /* Enqueue playback of the sequence already prepared for this player. */
+    func_020097f0(SOUND_COMMAND_START_PREPARED_SEQUENCE, playerIndex, 0, 0, 0);
 }
 
 void func_02009528(u32 arg0, s32 arg1) {
