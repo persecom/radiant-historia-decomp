@@ -425,10 +425,11 @@ void func_021269ec(void) {
     func_02138c54();
 }
 
-void func_021269f8(void *arg0, void *arg1) {
+/* Set the sound's target output volume between the middleware entry and exit hooks. */
+void func_021269f8(void *sound, void *targetVolume) {
     func_02126c18();
-    ((void (*)(void *, void *))func_02126a1c)(arg0, arg1);
-    func_02126c1c();
+    ((void (*)(void *, void *))func_02126a1c)(sound, targetVolume);
+    ACSV_Leave();
 }
 
 extern void func_02138d68(void);
