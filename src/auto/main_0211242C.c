@@ -217,10 +217,11 @@ s32 func_021128c4(void) {
 
 extern void func_0210c5dc(void *);
 extern void func_021121b8(void *);
-void func_021128d4(void *arg0) {
-    func_021121b8(arg0);
-    if (arg0 != NULL) {
-        func_0210c5dc(arg0);
+void func_021128d4(void *list) {
+    /* Destroy the extended list panel and release its allocation. */
+    func_021121b8(list);
+    if (list != NULL) {
+        func_0210c5dc(list);
     }
 }
 
