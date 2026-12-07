@@ -57,11 +57,12 @@ extern void func_021146b8(void *);
 
 void func_02134cb4(u8 *,s32,s32);
 
-BOOL func_02134edc(u8 *arg0) {
-    if (arg0 == NULL) {
+/* Report whether RNA playback is paused, or -1 for a null playback object. */
+BOOL func_02134edc(u8 *playback) {
+    if (playback == NULL) {
         return -1;
     }
-    return (arg0[1] & 2) != 0;
+    return (playback[RNA_PLAYBACK_FLAGS] & RNA_PLAYBACK_PAUSED) != 0;
 }
 
 s32 func_02134efc(void *arg0) {
