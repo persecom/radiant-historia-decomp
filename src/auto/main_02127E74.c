@@ -497,12 +497,13 @@ void func_021287c0(void *arg0) {
 }
 
 extern void *func_021287f4(void *);
-void *func_021287d0(void *arg0) {
-    void *ret;
+void *func_021287d0(void *player) {
+    /* Query ADXT output pause state between the platform's entry and exit hooks. */
+    void *pauseState;
     func_0212a9f4();
-    ret = func_021287f4(arg0);
+    pauseState = func_021287f4(player);
     func_0212a9f8();
-    return ret;
+    return pauseState;
 }
 
 void *func_021287f4(void *player) {
