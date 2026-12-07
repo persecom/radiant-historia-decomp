@@ -20,6 +20,14 @@ enum BattleTargetCursorLayout {
     BATTLE_TARGET_CURSOR_DISABLED = 1
 };
 
+/* Selected skill fields used to draw its affected battle cells. */
+enum BattleSelectedSkillLayout {
+    BATTLE_UI_SELECTED_SKILL = 0xc0,
+    BATTLE_SKILL_TARGET_PATTERN = 6,
+    BATTLE_SKILL_TARGET_CELL_MASK = 0x38,
+    BATTLE_TARGET_PATTERN_SINGLE = 1
+};
+
 /* Cursor position and allowed row interval for the selected target side. */
 typedef struct BattleTargetCursorBounds {
     u8 flags;
