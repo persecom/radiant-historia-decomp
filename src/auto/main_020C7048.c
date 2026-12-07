@@ -160,9 +160,10 @@ extern void func_020c7090(u8 *);
 extern s16 data_02162908[];
 #pragma optimization_level 3
 
-s32 func_020c7048(u8 *arg0) {
-    if (arg0[0x46] != 0) {
-        arg0[0x46]--;
+/* Advance the release delay; report ready only when it was already zero. */
+s32 func_020c7048(u8 *widget) {
+    if (widget[UI_WIDGET_RELEASE_COUNTDOWN] != 0) {
+        widget[UI_WIDGET_RELEASE_COUNTDOWN]--;
     } else {
         return 1;
     }
