@@ -7,6 +7,8 @@ enum UiSlideFields {
     UI_SLIDE_DIRECTION = 0x4c,
     UI_SLIDE_DISTANCE = 0x4d,
     UI_SLIDE_RIGHT = 0,
-    UI_SLIDE_LEFT = 1
+    UI_SLIDE_LEFT = 1,
+    /* The distance counter cycles through 0..12 before drawing divides it by four. */
+    UI_SLIDE_DISTANCE_MAX = 12
 };
 #endif
