@@ -33,11 +33,11 @@ void func_020996e0(void) {
     extern u16 data_021628fa;
     extern void *func_0209c8dc(u32);
     register u8 *work;
-    register long sixteen;
+    register s32 sixteen;
     register u8 *entry;
     register s32 alpha;
-    register long y;
-    register long y2;
+    register s32 y;
+    register s32 y2;
     register s32 row;
     work = data_02160120;
     sixteen = 16;
@@ -382,11 +382,11 @@ void func_020996e0(void) {
                     }
                     y = *(u16 *)(entry + 2);
                     y2 = 0;
-                    if ((u32)y >= 1 && (u32)y <= 0x33) {
-                    } else if ((u32)y >= (u32)min1 && (u32)y <= (u32)max1) y2 = 1;
-                    else if ((u32)y >= 0x208 && (u32)y <= 0x26c) y2 = 2;
-                    else if ((u32)y >= (u32)min3 && (u32)y <= (u32)max3) y2 = 3;
-                    else if ((u32)y >= 0xc9 && (u32)y <= (u32)max4) y2 = 4;
+                    if (y >= 1 && y <= 0x33) {
+                    } else if (y >= min1 && y <= max1) y2 = 1;
+                    else if (y >= 0x208 && y <= 0x26c) y2 = 2;
+                    else if (y >= min3 && y <= max3) y2 = 3;
+                    else if (y >= 0xc9 && y <= max4) y2 = 4;
                     if (entry[6] == 0) func_020a8810(*(void **)(work + row * 4 + 0x718), 20);
                     else func_020a8810(*(void **)(work + row * 4 + 0x718), 32);
                     func_0209ca18(*(void **)(work + row * 4 + 0x718), *(void **)(work + y2 * 4 + 0x6a4), y, 0x3c, (s16)(alpha + 0x24), 0x11);
