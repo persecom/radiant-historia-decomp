@@ -194,8 +194,9 @@ s32 func_020c7654(u8 *widget, s32 affineId, s32 spriteSize, s32 centerX, s32 cen
     return 0;
 }
 
-s32 func_020c7734(u8 *arg0, s32 arg1) {
-    func_020f4ea4(func_020c7754((u32 **)(arg0 + 0x30)), arg1);
+/* Set the tile index in the cursor widget's sprite OAM data. */
+s32 func_020c7734(u8 *cursorWidget, s32 tileIndex) {
+    func_020f4ea4(func_020c7754((u32 **)(cursorWidget + UI_CURSOR_SPRITE)), tileIndex);
     return 0;
 }
 
