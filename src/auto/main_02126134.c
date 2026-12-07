@@ -196,10 +196,11 @@ BOOL func_02126504(void *player) {
     return TRUE;
 }
 
-void func_02126584(void *arg0) {
-    if (*(void **)((u8 *)arg0 + 4) != NULL) {
-        func_02126c74(*(void **)((u8 *)arg0 + 4));
-        *(void **)((u8 *)arg0 + 4) = NULL;
+void func_02126584(void *controller) {
+    /* Reset and detach the automatic attenuation controller's embedded fader. */
+    if (((AcsvAutoFadeController *)controller)->fader != NULL) {
+        func_02126c74(((AcsvAutoFadeController *)controller)->fader);
+        ((AcsvAutoFadeController *)controller)->fader = NULL;
     }
 }
 
