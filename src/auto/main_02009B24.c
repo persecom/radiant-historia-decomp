@@ -414,11 +414,12 @@ void func_0200a2e0(u8 *waveArchive) {
 }
 
 extern s32 func_0200698c(void);
-void func_0200a328(u32 *arg0) {
-    volatile u32 a;
-    volatile u32 b;
-    b = 0;
-    a = 0;
-    arg0[0] = 0;
-    arg0[1] = 0;
+/* Start iterating at the first instrument and its first region. */
+void func_0200a328(SoundInstrumentIterator *iterator) {
+    volatile u32 instrumentIndex;
+    volatile u32 regionIndex;
+    regionIndex = 0;
+    instrumentIndex = 0;
+    iterator->instrumentIndex = 0;
+    iterator->regionIndex = 0;
 }
