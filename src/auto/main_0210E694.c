@@ -135,9 +135,10 @@ void func_0210e7ac(void) {
     *(volatile u32 *)GXS_REG_DISPCNT |= 0x10000;
 }
 
+/* Disable the main and sub displays, preserving the main display mode for restoration. */
 void func_0210e7d0(void) {
     func_02002750();
-    *(volatile u32 *)0x04001000 &= ~0x10000;
+    *(volatile u32 *)GXS_REG_DISPCNT &= ~GX_DISPLAY_MODE_GRAPHICS_BITS;
 }
 
 /* Load a pixel file into texture VRAM and release its temporary resource. */
