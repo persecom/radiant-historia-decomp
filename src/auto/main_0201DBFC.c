@@ -53,7 +53,8 @@ double func_0201dea0(double angle) {
     }
 }
 
-double func_0201e014(double x) {
-    ((u32 *)&x)[1] &= ~0x80000000;
-    return x;
+/* Return the absolute value by clearing the double's sign bit. */
+double func_0201e014(double value) {
+    ((u32 *)&value)[1] &= ~DBL_HIGH_WORD_SIGN_MASK;
+    return value;
 }
