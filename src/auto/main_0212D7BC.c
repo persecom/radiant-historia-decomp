@@ -269,12 +269,13 @@ void func_0212dc58(void *readerStorage) {
     reader->resetPending = 1;
 }
 
-s32 func_0212dc94(void *arg0) {
-    s32 ret;
+/* Restart buffered reading without a read limit between library entry and exit hooks. */
+s32 func_0212dc94(void *reader) {
+    s32 result;
     func_0212e5a0();
-    ret = func_0212dcb8(arg0);
+    result = func_0212dcb8(reader);
     func_0212e5ac();
-    return ret;
+    return result;
 }
 
 /* Restart the buffered reader and remove its sector transfer limit. */
