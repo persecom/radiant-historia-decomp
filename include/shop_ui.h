@@ -189,6 +189,7 @@ enum ShopPanelEntranceLayout {
 enum ShopAnimationDefaults {
     SHOP_ANIMATION_RECORD_BYTES = 16, SHOP_CYCLE_ANIMATION = 0,
     SHOP_SIDE_PANEL_ANIMATION = 3, SHOP_SECOND_ALPHA_ANIMATION = 4,
+    SHOP_ANIMATION_COUNT = 5,
     SHOP_SIDE_PANEL_START_DISTANCE = 220
 };
 /* A registered reference followed by intrusive previous/next links. */
