@@ -10,7 +10,7 @@ extern void func_020ec8cc(void *, s32, s32);
 extern void func_020ec548(void *);
 static inline u32 random_0203e8c0(u16 limit) {
               u32 seed;
-              u32 r;
+              u16 r;
               u32 tmp;
               seed = gLcgState[1] * gLcgState[0] + gLcgState[2];
               gLcgState[0] = seed;
