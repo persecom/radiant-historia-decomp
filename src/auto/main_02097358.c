@@ -209,8 +209,9 @@ s32 func_020981fc(u16 selectionGate) {
     return 0;
 }
 
-void func_02098248(s32 arg0) {
-    if (arg0 != 0 && data_0216011c != NULL) {
-        *(u16 *)(data_0216011c + 0x42) = 0;
+/* Reset the active tutorial's selection gate timer when requested. */
+void func_02098248(s32 resetTimer) {
+    if (resetTimer != 0 && data_0216011c != NULL) {
+        *(u16 *)(data_0216011c + BATTLE_TUTORIAL_GATE_TIMER) = 0;
     }
 }
