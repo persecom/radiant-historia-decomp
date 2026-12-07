@@ -64,7 +64,7 @@ void func_02130300(void *bs, u8 *hdr, s32 bit_alloc[][32], s32 scalefactor[][3][
         if (entry[2] == 3)
         {
           s32 bits = entry[1];
-
+          new_var3 = &c;
           if (bits <= 8)
           {
             s32 code = func_0212f3fc(bs, bits * 3);
@@ -80,7 +80,7 @@ void func_02130300(void *bs, u8 *hdr, s32 bit_alloc[][32], s32 scalefactor[][3][
           else
           {
             s16 *row;
-
+            new_var9 = new_var7;
             new_var5 = func_0212f3fc(bs, bits);
             new_var5 = ((new_var5 * c) + d) >> 2;
             samples[ch][0][sb] = (s16) ((new_var5 * sf) >> 16);
@@ -95,7 +95,7 @@ void func_02130300(void *bs, u8 *hdr, s32 bit_alloc[][32], s32 scalefactor[][3][
         {
           s32 steps = entry[0];
           s32 code = func_0212f3fc(bs, entry[1]);
-
+          new_var12 = &code;
           if (steps == 3)
           {
             samples[ch][0][sb] = (s16) ((((((code % 3) * c) + d) >> 2) * sf) >> 16);
@@ -119,7 +119,7 @@ void func_02130300(void *bs, u8 *hdr, s32 bit_alloc[][32], s32 scalefactor[][3][
             new_var6 = code % 9;
             new_var11 = ((new_var6 * c) + d) >> 2;
             samples[ch][0][sb] = (s16) ((new_var11 * sf) >> 16);
-
+            new_var9 = &c;
             code /= 9;
             samples[ch][1][sb] = (s16) ((((((code % 9) * c) + d) >> 2) * sf) >> 16);
             code /= 9;
