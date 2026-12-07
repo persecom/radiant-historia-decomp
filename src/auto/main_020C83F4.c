@@ -223,10 +223,11 @@ s32 func_020c87a4(u8 *widget) {
 }
 
 extern void func_020c8818(void *);
-void func_020c87f8(void *arg0) {
-    func_020c8818(arg0);
-    if (arg0 != NULL) {
-        func_0210c5dc(arg0);
+/* Destroy the composite widget's children and base state, then free the widget. */
+void func_020c87f8(void *widget) {
+    func_020c8818(widget);
+    if (widget != NULL) {
+        func_0210c5dc(widget);
     }
 }
 
