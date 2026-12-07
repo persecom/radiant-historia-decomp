@@ -103,8 +103,9 @@ s32 func_02005d2c(u16 arg0) {
 
 extern void func_02005d58(void);
 extern s32 func_02005d38(u16);
-s32 func_02005d38(u16 arg0) {
-    return func_02005c90(arg0, (void *)0x02ffffe8, func_02005d58, 1);
+/* Try to lock the cartridge bus and switch ownership to ARM9 on success. */
+s32 func_02005d38(u16 lockID) {
+    return func_02005c90(lockID, (void *)OS_CARTRIDGE_LOCK_ADDRESS, func_02005d58, 1);
 }
 
 void func_02005d58(void) {
