@@ -248,9 +248,10 @@ s32 func_020baba8(u8 *screen) {
     return 0;
 }
 
-s32 func_020babc8(u8 *arg0) {
-    func_02110d94(arg0);
-    *(void **)(arg0 + 0x4c) = (void *)func_020babe8;
+s32 func_020babc8(u8 *screen) {
+    /* Initialize the alternate screen layout and install its empty refresh callback. */
+    func_02110d94(screen);
+    *(void **)(screen + UI_SCREEN_REFRESH_CALLBACK) = (void *)func_020babe8;
     return 0;
 }
 
