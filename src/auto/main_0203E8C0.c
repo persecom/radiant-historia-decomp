@@ -14,7 +14,7 @@ static inline u16 random_0203e8c0(u16 limit) {
           seed = gLcgState[1] * gLcgState[0] + gLcgState[2];
           gLcgState[0] = seed;
           r = seed >> 16;
-          if (limit != 0) r = (limit * r) >> 16;
+          if (limit != 0) r = (r * limit) >> 16;
           return r;
       }
 static inline s32 rand_0203e8c0(s32 max) {
