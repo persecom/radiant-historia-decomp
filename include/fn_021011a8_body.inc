@@ -70,7 +70,7 @@
     extern s32 func_020f685c(u8 *, s32);
     extern s32 func_02109444(void *);
     extern void func_0210c970(void *);
-    extern void *func_0204785c(u16, u16);
+    extern void *func_0204785c(u32, u32);
     extern void func_0207cbfc(u32, u32);
     extern void func_0205440c(u8 *, s32);
     extern s32 func_020bd490(s32, u8);
