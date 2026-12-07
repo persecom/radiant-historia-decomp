@@ -152,10 +152,11 @@ void func_020c760c(u8 *cursorWidget) {
     }
 }
 
-void func_020c7630(void *arg0) {
-    if (*(void **)arg0 != NULL) {
-        func_020f4f04(*(void **)arg0);
-        *(void **)arg0 = NULL;
+void func_020c7630(void *spriteSlot) {
+    /* Destroy the sprite stored in this slot and clear the owner's pointer. */
+    if (*(void **)spriteSlot != NULL) {
+        func_020f4f04(*(void **)spriteSlot);
+        *(void **)spriteSlot = NULL;
     }
 }
 
