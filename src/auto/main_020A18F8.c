@@ -353,8 +353,11 @@ void func_020a18f8(void)
       }
       if (func_020a2664(ix, iy, x6) == 0)
       {
-        s32 a[2] = {*((s16 *) (p + 0x1cc)), *((s16 *) (p + 0x1ce))};
-        s32 b[2] = {ix, iy};
+                  s32 ay = *((s16 *) (p + 0x1ce));
+          s32 a[2];
+          s32 b[2] = {ix, iy};
+          a[0] = *((s16 *) (p + 0x1cc));
+          a[1] = ay;
         if (func_0210c28c(a, b, p + 0x100) <= 2)
         {
           ix = *((s16 *) (p + 0x1cc));
