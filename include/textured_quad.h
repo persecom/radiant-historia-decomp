@@ -68,13 +68,3 @@ enum {
 /* Default horizontal panel uses five-pixel borders and a center slice starting at X=5. */
 enum { UI_PANEL_DEFAULT_BORDER_WIDTH = 5, UI_PANEL_DEFAULT_CENTER_SOURCE_X = 5 };
 #endif
-#ifndef TEXTURED_QUAD_H
-#define TEXTURED_QUAD_H
-/* Halfword fields submitted to the scaled textured-quad renderer. */
-enum TexturedQuadField {
-    QUAD_FLAGS = 0, QUAD_X = 1, QUAD_Y = 2,
-    QUAD_WIDTH = 3, QUAD_HEIGHT = 4,
-    QUAD_TRANSLATE_X = 5, QUAD_TRANSLATE_Y = 6, QUAD_TRANSLATE_Z = 7,
-    QUAD_SCALE_X = 8, QUAD_SCALE_Y = 9
-};
-#endif
