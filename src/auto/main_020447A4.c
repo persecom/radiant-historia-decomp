@@ -160,11 +160,12 @@ void func_0204487c(u8 *obj) {
 }
 #pragma push
 #pragma opt_propagation off
-void func_02044a98(s32 arg0) {
- S_02044a98 local[1];
- u8 **hud = data_021600a8;
- local[0] = data_0213f2d0;
- func_02044aec(&local[arg0], *(u16 *)(hud[1]+0x8b4));
+void func_02044a98(s32 definitionIndex) {
+    /* Register the selected built-in texture under the field HUD's texture ID. */
+    S_02044a98 textureDefinitions[1];
+    u8 **hud = data_021600a8;
+    textureDefinitions[0] = data_0213f2d0;
+    func_02044aec(&textureDefinitions[definitionIndex], *(u16 *)(hud[1] + 0x8b4));
 }
 #pragma pop
 void *func_02044aec(void *textureDefinition, u16 textureId) {
