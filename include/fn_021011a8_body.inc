@@ -1,6 +1,4 @@
-#error "fn_021011a8_body.inc should not be included; delete this file"
-#if 0
-#endif
+#error unused
 #if 0
     typedef struct { s32 x, y, z; } Vec11a8;
     extern void *data_021626e8[];
