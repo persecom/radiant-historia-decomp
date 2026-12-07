@@ -405,10 +405,11 @@ void func_020321cc(s32 removalMode) {
     }
 }
 
-void func_02032208(u8 *arg0, void *arg1) {
-    linked_list_remove(arg0 + 0x28, arg1);
-    if (arg1 != NULL) {
-        func_0210c5dc(arg1);
+void func_02032208(u8 *actionEntry, void *target) {
+    /* Unlink and free one target owned by a battle action. */
+    linked_list_remove(actionEntry + BATTLE_ACTION_TARGET_LIST, target);
+    if (target != NULL) {
+        func_0210c5dc(target);
     }
 }
 
