@@ -192,9 +192,10 @@ void func_020c7090(u8 *arg0) {
     func_020c70a0(arg0, 4);
 }
 
-void func_020c70a0(u8 *arg0, u8 arg1) {
-    func_020c738c(arg0, 2, 2);
-    arg0[0x46] = arg1;
+/* Mark the widget pressed and start its release delay. */
+void func_020c70a0(u8 *widget, u8 releaseDelay) {
+    func_020c738c(widget, UI_WIDGET_FLAG_PRESSED, UI_WIDGET_FLAG_PRESSED);
+    widget[UI_WIDGET_RELEASE_COUNTDOWN] = releaseDelay;
 }
 
 /* Update touch selection and its repeat delay, clearing touch flags when input ends. */
