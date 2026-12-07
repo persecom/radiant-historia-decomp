@@ -476,6 +476,7 @@ u32 func_0200fb6c(void) {
     return (func_020081e0() == 1) ? 7 : 3;
 }
 
+/* Wait for the shared card operation to finish without reserving a callback. */
 void func_0200fb84(void) {
     func_0200fd64(data_0215f120, 0, 0, 0);
 }
