@@ -631,12 +631,13 @@ s32 func_0210d490(s32 sequenceId) {
     return 1;
 }
 
+/* Check whether owner zero has reached six active paired-tag sounds. */
 s32 func_0210d548(void) {
-    s32 ret = 0;
-    if (func_02113c34(0) >= 6) {
-        ret = 1;
+    s32 atSoundLimit = 0;
+    if (func_02113c34(AUDIO_SEQUENCE_OWNER_TAG) >= AUDIO_SEQUENCE_ACTIVE_SOUND_LIMIT) {
+        atSoundLimit = 1;
     }
-    return ret;
+    return atSoundLimit;
 }
 
 /* Immediately stop active sounds tagged with the requested sequence ID. */
