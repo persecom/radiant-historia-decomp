@@ -158,14 +158,15 @@ void func_0210fd94(u32 *batch) {
     }
 }
 
-u8 *func_0210fdc4(u8 *dst, u32 src, s32 size) {
-    u8 *p = dst;
-    const s8 *s = (const s8 *)src;
-    while (size > 0) {
-        *p++ = *s++;
-        size--;
+/* Copy a positive byte count forward and return the original destination. */
+u8 *func_0210fdc4(u8 *destination, u32 sourceAddress, s32 bytesRemaining) {
+    u8 *writeCursor = destination;
+    const s8 *readCursor = (const s8 *)sourceAddress;
+    while (bytesRemaining > 0) {
+        *writeCursor++ = *readCursor++;
+        bytesRemaining--;
     }
-    return dst;
+    return destination;
 }
 
 /* Mark every queued file request unused and clear its request kind. */
