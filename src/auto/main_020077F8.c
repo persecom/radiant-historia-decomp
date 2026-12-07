@@ -55,6 +55,7 @@ extern u32 data_0215d084[3];
 extern s32 func_020076fc(s32);
 extern void func_0200777c(s32);
 
-void func_020077f8(s32 arg0) {
-    data_0215d124 |= (u16)(1 << arg0);
+/* Reserve a hardware timer by setting its bit in the shared reservation mask. */
+void func_020077f8(s32 timerIndex) {
+    data_0215d124 |= (u16)(1 << timerIndex);
 }
