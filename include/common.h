@@ -7,6 +7,9 @@
 enum { UI_WIDGET_RELEASE_COUNTDOWN = 0x46 };
 
 /* ADXCS singleton words: published version string and default sound server. */
+/* Slot two forwards the AHX decoder's word-0x10 setting. */
+enum { AHX_DECODER_SETTING_CALLBACK = 2 };
+
 enum AdxcsSingletonWord {
     ADXCS_VERSION_STRING_WORD = 0, ADXCS_DEFAULT_SERVER_WORD = 1
 };
