@@ -1,5 +1,6 @@
 /* 1 function from 0x021011A8 to 0x02102E60 (main), found by ds-decomp. */
 #include "common.h"
+/* agent extract: .decomp/agents/cursor-1/fn_021011a8_compile.c */
 
 #pragma push
 #pragma optimization_level 3
