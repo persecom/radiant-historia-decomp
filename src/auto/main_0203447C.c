@@ -25,6 +25,7 @@ void func_020d9ea8(s32, s32);
 #pragma optimization_level 3
 #pragma opt_scheduling off
 void func_0203447c(u8 *actor) {
+
 typedef struct { s32 x, y, z; } Vec;
 typedef struct { u16 phase; volatile s16 timer; u8 pad04[4]; u16 flags; u8 pad0a[0xe]; Vec savedActor; Vec savedTarget; } State;
 typedef struct Node { u8 *obj; u8 pad04[0x14]; struct Node *next; } Node;
