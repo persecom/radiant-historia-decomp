@@ -240,9 +240,10 @@ s32 func_021381cc(u8 *serverType, s32 callback, s32 callbackArgument, s32 *callb
     return slot;
 }
 
-void func_0213825c(void *arg0, void *arg1) {
+void func_0213825c(void *serverType, void *callbackId) {
+    /* Clear a server callback slot while holding the SVM lock. */
     func_0213807c();
-    ((void (*)(void *, void *))func_02138280)(arg0, arg1);
+    ((void (*)(void *, void *))func_02138280)(serverType, callbackId);
     func_0213808c();
 }
 
