@@ -439,9 +439,10 @@ void func_0209ed00(void) {
     func_020a5ce4(*(void **)(screenState + 0xf0));
 }
 
-void func_0209ed34(u32 arg0, u32 arg1) {
-    u8 *p = data_021600b0 + arg0 * 4;
-    func_020a8810(*(void **)(*(void **)(p + 0xe4) + 4), arg1);
+void func_0209ed34(u32 panelIndex, u32 paletteIndex) {
+    /* Select the palette used by a menu text panel's texture surface. */
+    u8 *panelSlot = data_021600b0 + panelIndex * 4;
+    func_020a8810(*(void **)(*(void **)(panelSlot + MENU_TEXT_PANEL_POINTERS) + MENU_TEXT_PANEL_TEXTURE), paletteIndex);
 }
 
 void func_0209ed58(s32 x, s32 y)
