@@ -2917,6 +2917,13 @@ enum SpriteAnimationStateMapLayout {
     SPRITE_STATE_UNAVAILABLE = 0, SPRITE_STATE_KIND_1 = 1,
     SPRITE_STATE_KIND_3 = 3
 };
+/* SRT controls store signed pixel translations as halfwords. */
+enum CellSrtControlLayout {
+    CELL_SRT_CONTROL_TYPE = 1,
+    CELL_SRT_TRANSLATION_X = 0xc, CELL_SRT_TRANSLATION_Y = 0xe,
+    CELL_SRT_COMPONENT_FLAGS = 0x12,
+    CELL_SRT_HAS_TRANSLATION = 8
+};
 enum CellAnimationLayout {
     CELL_ANIM_CURRENT_FRAME = 4,
     CELL_ANIM_REVERSE = 8, CELL_ANIM_PLAYING = 12,
