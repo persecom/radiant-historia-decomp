@@ -579,10 +579,11 @@ s32 func_02112110(u8 *list) {
 }
 
 extern s32 func_021121b8(u8 *);
-void func_02112198(void *arg0) {
-    func_021121b8(arg0);
-    if (arg0 != NULL) {
-        func_0210c5dc(arg0);
+void func_02112198(void *panel) {
+    /* Destroy the list panel's contents and free its storage. */
+    func_021121b8(panel);
+    if (panel != NULL) {
+        func_0210c5dc(panel);
     }
 }
 
