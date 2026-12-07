@@ -92,8 +92,9 @@ void func_020d9d8c(u32 arg0) {
     *(u32 *)(data_02160258 + 0x7c) |= arg0;
 }
 
-void func_020d9da8(u32 arg0) {
-    *(u32 *)(data_02160258 + 0x7c) &= ~arg0;
+/* Clear the requested battle camera control flags. */
+void func_020d9da8(u32 flagsToClear) {
+    *(u32 *)(data_02160258 + BATTLE_CAMERA_FLAGS) &= ~flagsToClear;
 }
 
 /* Select the camera's tracked actor and ID, store tracking options, and clear field 0x58. */
