@@ -144,11 +144,12 @@ void func_020c9980(u8 *childList) {
     func_020c994c(childList);
 }
 
-void func_020c99e4(u8 *arg0, void *arg1) {
-    if (arg0 == NULL || arg1 == NULL) {
+/* Invoke a child's cleanup callback when both the list and child exist. */
+void func_020c99e4(u8 *childList, void *child) {
+    if (childList == NULL || child == NULL) {
         return;
     }
-    ((void (*)(void *))(*(void **)((u8 *)arg1 + 4)))(arg1);
+    ((void (*)(void *))(*(void **)((u8 *)child + 4)))(child);
 }
 
 extern u32 data_02155c3c;
