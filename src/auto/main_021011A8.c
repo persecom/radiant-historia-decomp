@@ -1,5 +1,7 @@
 /* 1 function from 0x021011A8 to 0x02102E60 (main), found by ds-decomp. */
+#ifndef DECOMP_COMPILE_WRAPPER
 #include "common.h"
+#endif
 
 #ifndef DECOMP_COMPILE_WRAPPER
 #pragma push
