@@ -1,5 +1,6 @@
 /* 16 functions from 0x02092CA0 to 0x020938B0 (main), found by ds-decomp. */
 #include "common.h"
+#include "sprite_manager.h"
 
 typedef struct List_02092cec {
     void *head;
@@ -134,11 +135,12 @@ void func_02093358(u16 groupId, s16 deltaX, s16 deltaY) {
 
 void func_020f4f04(void *);
 void *func_020935ec(void *, s32);
-void func_02093424(u8 *arg0, s32 arg1) {
-    u8 *node = *(u8 **)(arg0 + 0x20);
-    while (node != NULL) {
-        *(s32 *)(node + 0x20) = arg1;
-        node = *(u8 **)(node + 0x50);
+/* Set visibility directly on every quad in the sprite group. */
+void func_02093424(u8 *spriteGroup, s32 visible) {
+    u8 *quad = *(u8 **)(spriteGroup + UI_SPRITE_GROUP_QUADS);
+    while (quad != NULL) {
+        *(s32 *)(quad + SPRITE_VISIBLE) = visible;
+        quad = *(u8 **)(quad + UI_GROUP_QUAD_NEXT);
     }
 }
 
