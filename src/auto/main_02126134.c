@@ -475,9 +475,10 @@ void func_02126aac(void) {
     func_02138de8();
 }
 
-void func_02126ab8(void *arg0, void *arg1) {
+void func_02126ab8(void *sound, void *delayTicks) {
+    /* Set the signed restart delay between the middleware entry and exit hooks. */
     func_02126c18();
-    ((void (*)(void *, void *))func_02126adc)(arg0, arg1);
+    ((void (*)(void *, void *))func_02126adc)(sound, delayTicks);
     func_02126c1c();
 }
 
