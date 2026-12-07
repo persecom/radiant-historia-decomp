@@ -61,10 +61,6 @@ extern s32 func_02002080(s32, u32);
 extern void func_021167ac(void *, s32);
 extern void *data_02160c60[];
 extern void *data_02160c54[];
-static inline void *func_020f4928_store(void **slot, void *p) {
-    *slot = p;
-    return p;
-}
 /* Add a yaw increment and update the camera position using its current pitch and distance. */
 s32 func_020f46a0(u16 yawIncrement) {
     *(u16 *)gCameraYaw += yawIncrement;
