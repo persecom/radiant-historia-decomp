@@ -312,9 +312,10 @@ s32 func_02126804(s32 *controller) {
     return controller[ACSV_AUTO_FADE_DOWN_TIME_WORD] - (controller[ACSV_AUTO_FADE_UP_TIME_WORD] * (s32)func_02126c90((void *)controller[ACSV_AUTO_FADE_TWEEN_WORD])) / -controller[ACSV_AUTO_FADE_DEPTH_WORD];
 }
 
+/* Publish the ADXCS version string and acquire the default sound server. */
 void func_02126844(void) {
-    data_02156580[0] = (u32)data_02145000;
-    func_02125ea4(data_02156580[1]);
+    data_02156580[ADXCS_VERSION_STRING_WORD] = (u32)data_02145000;
+    func_02125ea4(data_02156580[ADXCS_DEFAULT_SERVER_WORD]);
 }
 
 extern s32 func_0212689c(s32, s32, s32);
