@@ -257,11 +257,12 @@ u32 func_0212a1e4(u8 *arg0) {
     return *(u32 *)(arg0 + 0x14);
 }
 
-s32 func_0212a1ec(u8 *arg0) {
+/* Return the header channel count, reporting a null decoder as an error. */
+s32 func_0212a1ec(u8 *decoder) {
     extern char data_02156b08[];
     extern void func_0212bda8(char *);
-    if (arg0 != NULL) {
-        return *(s8 *)(arg0 + 0xe);
+    if (decoder != NULL) {
+        return *(s8 *)(decoder + ADXB_HEADER_CHANNELS);
     }
     func_0212bda8(data_02156b08);
     return -1;
