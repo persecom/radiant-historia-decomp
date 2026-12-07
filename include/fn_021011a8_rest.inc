@@ -1,5 +1,5 @@
 #error unused
-#if 0
+#if 0 /* neutralized */
     if (func_0210cc54(data_021555c8)) {
         s32 scale, v, instance, id;
         u8 *secondary, *obj;
