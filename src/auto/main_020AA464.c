@@ -465,10 +465,11 @@ s32 func_020aad7c(void) {
 
 extern void *func_020a5f14(u8 *, u16);
 extern s32 _s32_div_f(s32, s32);
+/* Reset the shop's lower panel, panel alpha and side-panel entrance animations. */
 void func_020aadd8(void) {
-    func_020ade8c(1);
-    func_020ade8c(2);
-    func_020ade8c(3);
+    func_020ade8c(SHOP_LOWER_PANEL_ANIMATION);
+    func_020ade8c(SHOP_PANEL_ALPHA_ANIMATION);
+    func_020ade8c(SHOP_SIDE_PANEL_ANIMATION);
 }
 
 /* Fade in the panel while sliding it into place, completing when the side panel arrives. */
