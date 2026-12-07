@@ -53,7 +53,7 @@ typedef struct {
 } Unk_020c627c;
 
 static inline s32 whole_020c627c(s32 value) { return value >> 12; }
-static inline s32 scaled_whole_020c627c(s32 value, s32 scale) { return (value >> 12) * scale; }
+static inline s32 scaled_whole_020c627c(s32 value, s32 scale) { s32 whole = value >> 12; return scale * whole; }
 
 #pragma scheduling off
 
