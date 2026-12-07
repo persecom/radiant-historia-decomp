@@ -103,12 +103,13 @@ void func_021173f8(void) {
 
 extern void func_02007320(u32, u32, u32);
 extern void *func_02117370(void *);
-void *func_021173fc(void *arg0, u32 arg1) {
-    void *p = *(void **)((u8 *)arg0 + 4);
-    if (arg1 > *(u32 *)((u8 *)p + 0x28)) {
+/* Allocate one unit-heap block only when it can hold the requested byte count. */
+void *func_021173fc(void *allocator, u32 requestedBytes) {
+    void *heap = *(void **)((u8 *)allocator + 4);
+    if (requestedBytes > *(u32 *)((u8 *)heap + UNIT_HEAP_BLOCK_BYTES)) {
         return NULL;
     }
-    return func_02117370(p);
+    return func_02117370(heap);
 }
 
 extern void func_021173b0(void *, void **);
