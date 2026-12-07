@@ -60,10 +60,11 @@ s32 func_02001fc0(u32 arg0) {
     return func_02001ff4();
 }
 
+/* Wait for hardware division to finish and return the signed 64-bit quotient. */
 s64 func_02001fd0(void) {
-    while (*(volatile u16 *)0x04000280 & 0x8000) {
+    while (FX_DIV_CONTROL & FX_DIV_BUSY) {
     }
-    return *(s64 *)0x040002a0;
+    return *(s64 *)FX_DIV_QUOTIENT_ADDRESS;
 }
 
 /* Wait for the divider and return its rounded Q12 quotient. */
@@ -172,10 +173,10 @@ s32 func_02002214(const s32 *vector) {
 }
 
 #pragma push
-#pragma opt_instruction_scheduling off
+#pragma optimization_level 4
 void func_02002274(const Vec3 *pSrc, Vec3 *pDst)
 {
-  s64 t = ((s64) pSrc->y) * (s64)pSrc->y;
+  s64 t = ((s64) pSrc->y) * pSrc->y;
   s32 s;
   s64 d;
   t += ((s64) pSrc->x) * *(volatile s32 *)&pSrc->x;
