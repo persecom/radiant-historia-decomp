@@ -63,22 +63,22 @@ extern s32 func_020c992c(u8 *);
 extern u16 func_020c9924(u8 *);
 
 #pragma push
-#pragma opt_lifetimes off
-
-#pragma push
-#pragma opt_propagation on
+#pragma optimization_level 4
+#pragma opt_coalesce on
+#pragma opt_common_subs off
 u16 func_020c9744(u8 *arg0, u8 *arg1) {
- s16 x=0,y=0;
- s16 delta;
- s32 scale, value;
- u16 result;
- func_020c9680(arg0,&x,&y);
- delta=*(s16 *)(arg1+0x3c)-y;
- func_020201f4(0x447a0000,func_020c9888(arg0));
- scale=func_0201ff0c();
- value=delta*1000;
- result=(s16)(value/scale);
- if((s16)((value%scale)/1000) > (scale/1000)/2) result++;
- return result;
+    s16 x = 0, y = 0;
+    s32 scale;
+    u16 result;
+    u8 *p = arg0;
+    func_020c9680(arg0, &x, &y);
+    arg0 = (u8 *)(*(s16 *)(arg1 + 0x3c) - y);
+    func_020201f4(0x447a0000, func_020c9888(p));
+    scale = func_0201ff0c();
+    arg0 = (u8 *)((s16)(s32)arg0 * (s16)1000);
+    result = (u16)(s16)((s32)arg0 / scale);
+    if ((s16)(((s32)arg0 % scale) / 1000) > (scale / 1000) / 2)
+        result++;
+    return result;
 }
 #pragma pop
