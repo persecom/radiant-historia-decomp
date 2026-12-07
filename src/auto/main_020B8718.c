@@ -406,7 +406,8 @@ void func_020b9274(void *messageArchive, u16 messageId, s32 alignment) {
 }
 
 void func_020b92b0(void) {
-    func_020c8488(ui_child_list_get(*(void **)(data_021601ec + 0x48), 11));
+    /* Clear the item menu's second description text drawable. */
+    func_020c8488(ui_child_list_get(*(void **)(data_021601ec + ITEM_MENU_PANEL_CHILDREN), ITEM_MENU_SECOND_MESSAGE_TEXT_CHILD));
 }
 
 /* Clear bit 0 on the two item-menu children and start their slide at 250 pixels in Q12. */
