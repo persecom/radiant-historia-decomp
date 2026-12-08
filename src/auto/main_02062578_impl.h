@@ -306,20 +306,20 @@
                 work[0x6c] = info[0x1e];
             }
         }
-                  if (work[0x6c] != 0) {
+                            if (work[0x6c] != 0) {
               *(u32 *)(work + 0xc) = 4;
           } else {
               if (work[0x3b] == 0) {
                   work[0x3b] = one;
               }
-              if (*(u32 *)(ctx + 0x24) == 0x3c) {
-                  *(u32 *)(work + 0xc) = 4;
+              if (*(u32 *)(ctx + 0x24) != 0x3c) {
+                  break;
               }
+              *(u32 *)(work + 0xc) = 4;
           }
-        break;
-    }
+      }
 
-    case 4:
+      case 4:
         switch (work[0x6c]) {
         case 0: {
             s32 invalid = -1;
