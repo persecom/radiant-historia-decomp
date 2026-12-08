@@ -935,10 +935,9 @@
       break;
     }
 
-    case 0x1f7:
-    {
-      long value;
-      if (func_02022fb0((u8 *) arg1) && (!active))
+          case 0x1f7:
+      {
+        if (func_02022fb0((u8 *) arg1) && (!active))
       {
         value = *((s16 *) (((u8 *) arg1) + 6));
         *((s32 *) (((u8 *) dst) + 4)) = value;
