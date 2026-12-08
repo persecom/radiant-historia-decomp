@@ -590,6 +590,7 @@ s32 func_021011a8(void) {
            register u16 instance;
            u8 *record, *file, *secondary, *node, *obj;
                        u8 *(*find_obj)(u32, u32);
+            void *(*const make_obj)(u32, u16) = (void *(*)(u32, u16))func_02046f90;
            
            file = func_0210c594(0x60, data_02155c3c);
            (*(u8 **)(file + 0)) = func_0210957c(two);
