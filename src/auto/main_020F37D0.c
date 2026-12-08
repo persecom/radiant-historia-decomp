@@ -151,7 +151,7 @@ u32 command;
 if(((SpriteFlipFlags *)(anim+0x70))->flipX) sx*=poly-4;
 else if(((SpriteFlipFlags *)(anim+0x70))->flipY) sy*=poly-4;
 if(*(u32 *)(entity+0x80)&0x1000) flag=0x8000;
-command=(flag-3)|(poly<<6)|(*(s16 *)(entity+0x9a)<<16);
+command=(flag)|(poly<<6)|(*(s16 *)(entity+0x9a)<<16);
 func_021205ec(0x29,&command,1);
 *(volatile u32 *)0x04000480=*(u16 *)(entity+0x88);
 func_0211a4d4(data_021612c8,*(s32 *)(*(u8 **)(anim+0x58)+0x10),*(s32 *)(*(u8 **)(anim+0x58)+0x14));
