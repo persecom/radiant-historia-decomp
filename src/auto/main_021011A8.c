@@ -585,7 +585,7 @@ s32 func_021011a8(void) {
     }
                 if (func_0210cc54(data_02155674)) {
                                  u8 idx;
-            s32 anim, v; s32 id;
+            s32 anim, v; u16 id;
             register u16 instance;
             u8 *record, *file, *secondary, *node, *obj;
                         u8 *(*find_obj)(u32, u32);
