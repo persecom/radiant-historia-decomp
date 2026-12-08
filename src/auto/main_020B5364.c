@@ -65,8 +65,8 @@ extern s32 func_0210cbd0(void);
 #pragma opt_dead_assignments off
 #pragma opt_tail_calls off
 s32 func_020b5364(void) {
- s32 a,b,c,d,result; const s32 dark=-16;
- unsigned long mask;
+ s32 a,b,c,d,result; const s32 dark=~15;
+ s32 mask;
  u8 *ctx=(*(u8 **)((u8 *)(data_021626e8)+(0x10))), *base=data_02160258;
  u8 *p,*q,*t;
  if(func_0210cc54(data_02150d0c)){if(func_0210ce5c()==0)(*(u32 *)&data_0216bf84)=0;else (*(u32 *)&data_0216bf84)=1;return 1;}
@@ -87,7 +87,7 @@ s32 func_020b5364(void) {
  if(func_0210cc54(data_02150d68)){
   if(func_0210cc54(data_02150d6c)){
    a=func_0210ce5c();b=func_0210ce5c();p=(u8*)func_020bd438((u8)a);
-   if(b==-1)(*(u16 *)((u8 *)(p)+(0)))&=0xfffd;
+   if(b==-1)(*(u16 *)((u8 *)(p)+(0)))&=~2;
    else if(b==0){if((*(u16 *)((u8 *)(p)+(0)))&1)(*(u16 *)((u8 *)(p)+(0)))|=8;(*(u16 *)((u8 *)(p)+(0)))&=0xfffe;}
    else if(b!=-1 && b!=0){if(!((*(u16 *)((u8 *)(p)+(0)))&1)){(*(u16 *)((u8 *)(p)+(0)))|=1;(*(u16 *)((u8 *)(p)+(0)))|=0x10;}(*(u16 *)((u8 *)(p)+(0)))|=2;(*(u8 *)((u8 *)(p)+(3)))=b;}
    else {if((*(u16 *)((u8 *)(p)+(0)))&1)(*(u16 *)((u8 *)(p)+(0)))|=8;(*(u16 *)((u8 *)(p)+(0)))&=0xfffe;}
