@@ -53,7 +53,7 @@ extern void func_020331b0(u8 *, s32); extern void func_020332e8(void *);
 extern void func_020ec8cc(u8 *, s32, s32); extern void func_0206e7a0(u8, void *, void *, u16);
 extern void func_020d9d10(s32, s32, s32); extern void func_0205db90(u8 *, u8 *, u16, u16);
 register u8 *p = (u8 *)arg; register State *s = (State *)arg->obj->state;
-register s32 two = 2; register s32 zero = 0; register s32 next = zero;
+register s32 zero = 0; register s32 next = zero; register s32 two = 2;
 Vec vec; EffectArgs effect; Vec temp;
 switch (s->phase) {
 case 0:
@@ -66,9 +66,9 @@ s->timer++; if (s->timer > 10) { s->timer = next; next = two; } break;
 case 2: {
 register s32 x = 0x80000;
 if (!(s->flags & 1)) {
-s32 z; s32 px, py; func_020331d0(s, 1, 1); actor_set_anim_state(p, 5, next); *(s32 *)(p + 0x78) = 0x8fc;
-{ s64 xy; z = *(s32 *)(p+8); xy = *(s64 *)p; px = (s32)xy; py=(s32)(xy>>32); }
-func_02033274(p, px - 0x12c000, py + 0x64000, z); func_0210d27c(0x60);
+s32 z; func_020331d0(s, 1, 1); actor_set_anim_state(p, 5, next); *(s32 *)(p + 0x78) = 0x8fc;
+z = *(s32 *)(p+8);
+func_02033274(p, *(s32 *)(p+0) - 0x12c000, *(s32 *)(p+4) + 0x64000, z); func_0210d27c(0x60);
 }
 if (!(s->flags & 2)) { if (func_020331f0(p) != 0) func_020331d0(s, 2, 1); }
 if (!(s->flags & 4)) {
@@ -224,7 +224,7 @@ s->timer++;
 {
 register long four = 4;
 for (i = 0; i < 5; i++) {
-const s32 unused = 0; long threshold; unsigned long mask; func_020332e8(v); vec.y += 0xa000;
+s32 threshold; u32 mask; func_020332e8(v); vec.y += 0xa000;
 switch (i) {
 case 0: vec.y += 0xa000; threshold = 15; goto add_xa000;
 case 1: { u8 *camera; s32 cy, cz, cx; vec.y -= 0xa000; camera = (u8 *)data_02160258; vec.x -= 0xa000;
@@ -234,7 +234,7 @@ case 2: vec.y -= 0xf000; threshold = 21; vec.x += 0x37000; break;
 case 3: vec.y -= 0x19000; threshold = 27; vec.x -= 0x14000; break;
 case 4: vec.y -= 0x37000; threshold = 30;
 add_xa000: vec.x += 0xa000; break;
-default: threshold = 0; break;
+default: continue;
 }
 mask = (u16)(four << i);
 if (!(s->flags & mask) && s->timer > threshold) {
