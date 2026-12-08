@@ -71,9 +71,10 @@ static inline void ProjectSpritePosition(const s32 *pos,s32 *outX,s32 *outY) {
   s32 x,y,z;
   s32 px,py,sx,sy;
   long long inv;
-  x=m[9]+(s32)(((long long)pos[0]*m[0]+(long long)pos[1]*m[3]+(long long)pos[2]*m[6])>>12);
-  y=m[10]+(s32)(((long long)pos[0]*m[1]+(long long)pos[1]*m[4]+(long long)pos[2]*m[7])>>12);
-  z=m[11]+(s32)(((long long)pos[0]*m[2]+(long long)pos[1]*m[5]+(long long)pos[2]*m[8])>>12);
+  /* Target emits pos[1], then pos[0], then pos[2] multiply terms. */
+  x=m[9]+(s32)(((long long)pos[1]*m[3]+(long long)pos[0]*m[0]+(long long)pos[2]*m[6])>>12);
+  y=m[10]+(s32)(((long long)pos[1]*m[4]+(long long)pos[0]*m[1]+(long long)pos[2]*m[7])>>12);
+  z=m[11]+(s32)(((long long)pos[1]*m[5]+(long long)pos[0]*m[2]+(long long)pos[2]*m[8])>>12);
   func_02002028(data_02170204[15]+(s32)(((long long)x*data_02170204[3]+(long long)y*data_02170204[7]+(long long)z*data_02170204[11])>>12));
   px=data_02170204[12]+(s32)(((long long)x*data_02170204[0]+(long long)y*data_02170204[4]+(long long)z*data_02170204[8])>>12);
   py=data_02170204[13]+(s32)(((long long)x*data_02170204[1]+(long long)y*data_02170204[5]+(long long)z*data_02170204[9])>>12);
@@ -90,13 +91,13 @@ static inline void ProjectSpritePosition(const s32 *pos,s32 *outX,s32 *outY) {
 #pragma opt_strength_reduction off
 #pragma opt_peephole off
 
-#pragma optimization_level 3
+#pragma optimization_level 4
 #pragma opt_strength_reduction off
 #pragma opt_peephole off
 #pragma opt_propagation off
 void func_020f37d0(u8 *arg) {
     u8 *link, *anim;
-    u8 *entity = 0;
+    register u8 *entity asm("r7") = 0;
     Trip pos;
     s32 update, draw;
     if (!data_02160a6c) return;
@@ -148,7 +149,7 @@ void func_020f37d0(u8 *arg) {
         if (draw && !offscreen) {
             s32 sx = *(s32 *)(entity + 0x54), sy = sx;
             s32 x, y, z;
-            register s32 poly = 3;
+            register long poly = 3;
             u32 flag;
             u32 command;
             if (((SpriteFlipFlags *)(anim + 0x70))->flipX) sx *= poly - 4;
