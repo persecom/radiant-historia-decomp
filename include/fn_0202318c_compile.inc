@@ -1706,12 +1706,11 @@
       break;
     }
 
-    case 0x98:
-    {
-      u8 *node;
-      u8 *list;
-      s32 value;
-      if (!(func_02022fb0((u8 *) arg1) && active))
+          case 0x98:
+      {
+        u8 *node;
+        u8 *list;
+        if (!(func_02022fb0((u8 *) arg1) && active))
       {
         break;
       }
