@@ -32,7 +32,7 @@ if(*(s16*)(ctx+0x90)){func_0210d27c(*(s16*)(ctx+0x90));*(s16*)(ctx+0x90)=b;}
 void func_020d5fd0(void *);
 void func_020d4eb8(void *);
 #pragma push
-#pragma opt_propagation on
+#pragma opt_propagation off
 void func_0205ee3c(u8 *self, s32 arg1) {
     u8 *target, *aux, *ctx, *action, *node, *entry;
     u8 *filter;
