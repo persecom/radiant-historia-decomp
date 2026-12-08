@@ -232,7 +232,6 @@ void *func_02127ad0(void *arg0, void *arg1, s32 arg2) {
     func_0212a9e8();
     return obj;
 }
-#pragma pop
 extern void *func_02127e18(void *, s32);
 extern void *func_02127ad0(void *, void *, s32);
 extern void (*data_02173428[])(void *);
