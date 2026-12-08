@@ -1,8 +1,6 @@
 /* 1 function from 0x02062578 to 0x020637E4 (main), found by ds-decomp. */
 #include "common.h"
 
-typedef struct { s32 x, y; } Vec2_02062578;
-
 extern u8 *data_02160244;
 extern u8 *data_02160258;
 extern u8 *data_02160a74;
