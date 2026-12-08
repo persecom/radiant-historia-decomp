@@ -87,22 +87,6 @@ if(out==&temp) {dst->x=temp.x;dst->y=temp.y;}
         s32 bh = by == height / 32 ? height % 32 : 32;
         return rx + (by * (width * 32) + bx * (bh * 32) + bw * ry);
     }
-    static inline void blit_screen_tile(u16 *dst, u16 *p, s32 x, s32 y, s32 xx, s32 yy, s32 sw, s32 sh, s32 dw, s32 dh) {
-        s32 by = y / 32;
-        s32 ry = y % 32;
-        s32 bx = x / 32;
-        s32 rx = x % 32;
-        s32 dby = yy / 32;
-        s32 dry = yy % 32;
-        s32 dbx = xx / 32;
-        s32 drx = xx % 32;
-        s32 bh = by == sh / 32 ? sh % 32 : 32;
-        s32 dbh = dby == dh / 32 ? dh % 32 : 32;
-        s32 bw = bx == sw / 32 ? sw % 32 : 32;
-        s32 dbw = dbx == dw / 32 ? dw % 32 : 32;
-        dst[drx + dby * (dw * 32) + dbx * (dbh * 32) + dbw * dry] =
-            p[rx + by * (sw * 32) + bx * (bh * 32) + bw * ry];
-    }
 extern void func_02006dc4(void *, u32);
 extern u32 data_02145ba4;
 extern void func_02008690(u32, void *, void *, u32, u32);
