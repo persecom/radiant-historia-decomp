@@ -98,7 +98,7 @@ void func_02005ae0(void)
   data_0215cde0 = 1;
   func_02005bfc(0x7e, (s32) p, 0);
   ;
-  while ((*((volatile u16 *) (p + 6))) != 0)
+  while ((*((volatile u16 *) (((u8 *) 0x02fffff0) + 6))) != 0)
   {
     WaitByLoop(0x400);
   }
