@@ -159,7 +159,7 @@ extern void func_0207af60(void);
 extern void func_0207c2dc(void);
 #pragma push
 #pragma optimization_level 3
-#pragma opt_schedule off
+#pragma opt_scheduling off
 u32 func_020439a8(void) {
     u8 *node, *pos;
     u32 ret = 0;
