@@ -250,9 +250,9 @@ if(page==cached_page) buf=data_0215f820;
 else {
 if(page!=arg2 || ((u32)arg1&3)!=0 || arg3<chunk) {buf=data_0215f820;cached_page=page;}
 func_02010738(page);
-{u32 i=0,ctrl;do {
+{u32 ctrl;fifo_i=0;do {
 ctrl=*(volatile u32 *)0x040001a4;
-if(ctrl&0x800000) {u32 word=*(volatile u32 *)0x04100010;if(i<0x80){*(buf+i)=word; i=i+1;}}
+if(ctrl&0x800000) {fifo_word=*(volatile u32 *)0x04100010;if(fifo_i<0x80){*(buf+fifo_i)=fifo_word; fifo_i=fifo_i+1;}}
 }while(ctrl&0x80000000);}
 }
 if(buf==data_0215f820){u32 off=arg2-page;chunk=0x200-off;if(arg3<=chunk)chunk=arg3;func_02009008((u8 *)data_0215f820+off,arg1,chunk);}
