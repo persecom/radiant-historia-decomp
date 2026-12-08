@@ -211,7 +211,7 @@ after_actor:
     if(func_0210cc54(data_02151000)){if(func_0210cc54(data_02151008)){p=data_02160244;if(p){(*(u8 *)((u8 *)(p)+(0xe8)))=1;return 1;}}}
  if(func_0210cc54(data_0215100c)){a=func_0210ce5c();p=((*(u8 **)&data_02160260));if(p){if(a==0){(*(s32 *)((u8 *)(p)+(0x88)))=0;return 1;}if(a==1){(*(s32 *)((u8 *)(p)+(0x88)))=1;return 1;}}}
  if(func_0210cc54(data_02151014)){if(((*(u8 **)&data_02160260)))(*(u8 *)((u8 *)((*(u8 **)&data_02160260))+(0x8c)))=func_0210ce5c();return 1;}
- if(func_0210cc54(data_0215101c)){a=func_0210ce5c();p=(*battle_addr);if(p){(*(u16 *)((u8 *)(p)+(0xf4)))=a;func_020d0cd4(1,0x20);return 1;}}
+    if(func_0210cc54(data_0215101c)){a=func_0210ce5c();p=data_02160244;if(p){(*(u16 *)((u8 *)(p)+(0xf4)))=a;func_020d0cd4(1,0x20);return 1;}}
  return func_0210cbd0();
  }
 }
