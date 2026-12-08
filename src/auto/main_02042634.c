@@ -15,6 +15,7 @@ extern const u16 data_0213f1a8[10];
 extern u32 data_021600f0, data_021600b8, data_02160200;
 #pragma push
 #pragma optimization_level 4
+#pragma opt_coalescing off
 void func_02042634(void) {
 typedef struct { s16 v[10]; } Draw;
 typedef struct { s16 v[7]; } Fill;
@@ -30,7 +31,7 @@ extern void func_020469ac(void);
 extern void func_0204690c(u32, s32);
 extern void func_02044ba0(u16);
 extern u32 func_0207c578(void);
-unsigned long white = 0x7fff; s32 zero = 0;
+unsigned long white = 0x7fff; enum { zero = 0 };
 u8 *player = (u8 *)func_02021f10(zero);
 if ((*(u8 *)((u8 *)data_02160204 + 0x12a)) & 2) return;
 {
