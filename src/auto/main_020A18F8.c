@@ -248,8 +248,8 @@ void func_020a18f8(void)
         flag = zero;
         func_0210d27c(0xb);
       }
-      fp[0x206] &= ~4;
-              {
+              fp[0x206] &= ~4;
+        {
           s32 sound;
           u16 touchState;
           u16 tx;
@@ -330,7 +330,7 @@ void func_020a18f8(void)
             }
           }
         }
-      if (moved == 1)
+        if (moved == 1)
       {
         p[0x239] = (p[0x239] + 1) & 0xff;
         if (p[0x239] >= 0x1e)
