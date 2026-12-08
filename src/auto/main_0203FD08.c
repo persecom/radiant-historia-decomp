@@ -28,12 +28,10 @@ extern u32 D_0203FD08_a9c, D_0203FD08_aa0, D_0203FD08_aa4, D_0203FD08_aa8, D_020
 #pragma opt_lifetimes off
 #pragma opt_peephole off
 u32 func_0203fd08(void) {
-    /* release-session compile */
     typedef struct { u32 x, y, z; } Vec;
     Vec zvec;
     u32 palettes[10];
     u32 vram[2];
-    register u32 unused;
     extern u32 data_02162870;
     extern u8 *data_0216009c;
     extern u8 data_0214634c[];
@@ -58,16 +56,16 @@ u32 func_0203fd08(void) {
     u8 *obj;
     s32 three = 3;
     u32 zero = 0;
-    u32 screens;
+    s32 screens;
     u32 one = 1;
     u32 two = 2;
     func_0200781c();
     func_02007904();
-    data_0216bf84 = zero;
     data_02162830 = 0x1e;
+    data_0216bf84 = zero;
     mgr = data_02160204;
-    data_02162868 = one;
     data_02162834 = one;
+    data_02162868 = one;
     data_0216281c = two;
     data_02162820 = two;
     if (mgr[0x120] == 0) {
