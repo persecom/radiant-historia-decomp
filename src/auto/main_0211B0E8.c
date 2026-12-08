@@ -78,15 +78,20 @@ out->x=((s64)m[2]*src->y+0x1000+(s64)m[0]*src->x)>>12;
 out->y=((s64)m[3]*src->y+0x1000+(s64)m[1]*src->x)>>12;
 if(out==&temp) {dst->x=temp.x;dst->y=temp.y;}
 }
-          static inline s32 tile_offset(s32 x, s32 y, s32 width, s32 height) {
-          s32 by = y / 32;
-          s32 ry = y % 32;
-          s32 bx = x / 32;
-          s32 rx = x % 32;
-          s32 bw = bx == width / 32 ? width % 32 : 32;
-          s32 bh = by == height / 32 ? height % 32 : 32;
-          return rx + (by * (width * 32) + bx * (bh * 32) + bw * ry);
-      }
+                     static inline s32 tile_offset(s32 x, s32 y, s32 width, s32 height) {
+           s32 wq = width / 32;
+           s32 wr = width % 32;
+           s32 hq = height / 32;
+           s32 hr = height % 32;
+           s32 w32 = width * 32;
+           s32 by = y / 32;
+           s32 ry = y % 32;
+           s32 bx = x / 32;
+           s32 rx = x % 32;
+           s32 bw = bx == wq ? wr : 32;
+           s32 bh = by == hq ? hr : 32;
+           return rx + (by * w32 + bx * (bh * 32) + bw * ry);
+       }
 extern void func_02006dc4(void *, u32);
 extern u32 data_02145ba4;
 extern void func_02008690(u32, void *, void *, u32, u32);
@@ -272,13 +277,13 @@ void func_0211b584(s32 background, s32 mapFormat, u32 colorMode, u32 width, u32 
 }
 
 #pragma push
-#pragma opt_register_coloring off
+#pragma opt_scheduling off
 void func_0211b614(void *dst, void *src, s32 sx, s32 sy, s32 dx, s32 dy, s32 dw, s32 dh, s32 w, s32 h) {
     s32 ey = sy + h;
     register u16 *p = (u16 *)src + 6;
     s32 ex = sx + w;
-    s32 sh = (u32)*(u16 *)((u8*)src+2) >> 3;
     s32 sw = (u32)*(u16 *)src >> 3;
+    s32 sh = (u32)*(u16 *)((u8*)src+2) >> 3;
     s32 yy = dy;
  s32 sw32=sw*32;
     s32 x, xx;
