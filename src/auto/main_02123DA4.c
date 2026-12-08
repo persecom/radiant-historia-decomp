@@ -148,7 +148,7 @@ void func_02123f54(s32 *matrix, u8 *transform)
 }
 
 #pragma push
-#pragma optimization_level 4
+#pragma opt_strength_reduction off
 void func_02124058(s32 *arg0, u8 *arg1) {
 s32 w=*(u16 *)(arg1+0x2c)<<12;
 s32 h=*(u16 *)(arg1+0x2e)<<12;
@@ -181,28 +181,29 @@ extern void func_02002058(s32, s32);
 extern s32 func_02001ff4(void);
 #pragma push
 #pragma opt_common_subs off
-#pragma opt_instruction_scheduling off
-#pragma opt_lifetimes off
+#pragma scheduling off
+#pragma opt_lifetimes on
 void func_02124130(s32 *__restrict arg0, u8 *__restrict arg1) {
     s32 a = *(s32 *)(arg1 + 0x18);
     s32 b = *(s32 *)(arg1 + 0x1c);
-    s32 y = *(s32 *)(arg1 + 0x28);
-    s32 x = *(s32 *)(arg1 + 0x24);
-    u32 h = *(u16 *)(arg1 + 0x2e);
+    s32 h = *(u16 *)(arg1 + 0x2e);
     s32 w = *(u16 *)(arg1 + 0x2c);
-    s32 wx;
+    s32 y = *(s32 *)(arg1 + 0x28);
     s32 hy;
+    s32 wx;
+    s32 x;
     arg0[0] = a;
     arg0[5] = b;
     arg0[1] = 0;
-    hy = y * (s32)h;
-    hy = hy + ((-(s32)h) << 11);
-    wx = x * w;
-    wx = ((-w) << 11) - wx;
+    hy = y * h;
+    hy = hy + ((-h) << 11);
+    x = *(s32 *)(arg1 + 0x24);
+    y = x * w;
+    wx = ((-w) << 11) - y;
     w = (s32)(((s64)a * wx) >> 8) + (w << 15);
-    hy = (s32)(((s64)b * hy) >> 8) + (h << 15);
+    h = (s32)(((s64)b * hy) >> 8) + (h << 15);
     arg0[12] = w;
-    arg0[13] = hy;
+    arg0[13] = h;
     arg0[4] = 0;
 }
 #pragma pop
