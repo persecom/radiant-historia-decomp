@@ -41,10 +41,10 @@ extern void *data_02155c3c;
 extern u32 data_02162564[];
 extern u32 func_0210a498(u32 *);
 #pragma push
-#pragma optimization_level 4
+#pragma opt_register_coloring off
 void func_021098ac(s16 *arg0) {
 s32 xx,yy,w,h,right,bottom,flags;
- s32 tz,ty,tx;
+ s16 tz,ty,tx;
  s32 y,x,width,height;
  y=*(volatile s16 *)(arg0+2);x=*(volatile s16 *)(arg0+1);
  width=*(volatile s16 *)(arg0+3);
@@ -52,7 +52,7 @@ s32 xx,yy,w,h,right,bottom,flags;
  w=width<<12;xx=x<<12;
  tz=arg0[7];height=*(volatile s16 *)(arg0+4);
  yy=y<<12;h=height<<12;
- u16 x0,y0,x1,y1;
+ register u16 y1,x1,y0,x0;
  if(w<0){right=xx-1;w=-w;xx=w+right;}else right=w+xx;
  if(h<0){bottom=yy-1;h=-h;yy=h+bottom;}else bottom=h+yy;
  flags=*(volatile s16 *)arg0;

@@ -34,7 +34,7 @@ s32 func_0200c6b0(u8 *arg0)
   u32 dir;
   u32 i;
   u32 n;
-  s32 remaining;
+  signed long remaining;
   void *new_var2;
   u32 parent;
   u32 len;
@@ -96,7 +96,7 @@ s32 func_0200c6b0(u8 *arg0)
   *((u16 *)(arg0 + 56)) = len + 1;
   *((u16 *)(arg0 + 58)) = dir;
   parent = (u32)ctx;
-  s32 one = 1;
+  sync = 1;
   if (dst && (*((u32 *)(arg0 + 52)) >= (u32)(*((u16 *)(arg0 + 56))))) {
     remaining = *((u16 *)(arg0 + 56));
     arg0 = func_0200b6b8(arc);
@@ -111,11 +111,11 @@ s32 func_0200c6b0(u8 *arg0)
       *((void **)(((u8 *)ctx) + 48)) = entry;
       *((u32 *)(((u8 *)ctx) + 52)) = 0;
       {
-        s32 res = func_0200cb40((u8 *)parent, 3, one);
+        s32 res = func_0200cb40((u8 *)parent, 3, sync);
         while (res == 0) {
           if ((*((u32 *)(entry + 12)) == 0) && (*((u32 *)(entry + 4)) == id))
             break;
-          res = func_0200cb40((u8 *)parent, 3, one);
+          res = func_0200cb40((u8 *)parent, 3, sync);
         }
       }
       id = (*((u32 *)(entry + 16))) + 1;

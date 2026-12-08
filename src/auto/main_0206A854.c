@@ -34,7 +34,7 @@
 
 
 #pragma push
-#pragma optimization_level 4
+#pragma opt_peephole off
 void func_0206a854(u8 *arg0)
 {
     Effect *e = (Effect *)arg0;
@@ -194,7 +194,7 @@ void func_0206a854(u8 *arg0)
                 p->scaleX = negativeWidth - sx;
                 p->scaleY = h;
 
-                if ((((s32)p->timer - 8) | inactive) == 0) {
+                if ((s32)p->timer - 8 == 0) {
                     p->active = inactive;
                 } else {
                     p->active = active;

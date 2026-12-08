@@ -118,17 +118,7 @@ extern s32 func_0201ff0c(f32);
 
 void *func_02127ad0(void *, void *, s32);
 #pragma push
-#pragma optimization_level 4
-#pragma pop
-#pragma push
-#pragma optimization_level 4
-#pragma optimization_level 2
-#pragma push
-#pragma optimization_level 3
-#pragma opt_schedule off
-#pragma optimization_level 4
-#pragma push
-#pragma opt_register_coloring off
+#pragma opt_strength_reduction off
 void *func_02127ad0(void *arg0, void *arg1, s32 arg2) {
     u8 *obj;
     s32 i;
@@ -232,6 +222,7 @@ void *func_02127ad0(void *arg0, void *arg1, s32 arg2) {
     func_0212a9e8();
     return obj;
 }
+#pragma pop
 extern void *func_02127e18(void *, s32);
 extern void *func_02127ad0(void *, void *, s32);
 extern void (*data_02173428[])(void *);

@@ -44,7 +44,6 @@ extern void func_0210d9e4(u8 *);
 #pragma push
 #pragma optimization_level 1
 #pragma peephole off
-#pragma opt_conditional_execution on
 void func_02021428(u16 *arg)
 {
   u32 *base = data_02160054;

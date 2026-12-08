@@ -63,12 +63,10 @@ extern s32 func_020c992c(u8 *);
 extern u16 func_020c9924(u8 *);
 
 #pragma push
-#pragma optimization_level 4
-#pragma opt_coalesce on
-#pragma opt_common_subs off
+#pragma opt_propagation off
 u16 func_020c9744(u8 *arg0, u8 *arg1) {
  s16 x=0,y=0;
- s32 value, scale;
+ register s32 value; s32 scale;
  u32 result;
  func_020c9680(arg0,&x,&y);
  value=*(s16 *)(arg1+0x3c)-y;

@@ -38,6 +38,8 @@ return 0;
 #pragma opt_lifetimes off
 #pragma opt_loop_invariants off
 #pragma opt_propagation off
+#pragma opt_register_coloring off
+#pragma opt_scheduling off
 void func_0211e3ec(u8 *__restrict ctx,u32 command,u8 *__restrict mat,u32 idx) {
 u32 stage,handled;
 u32 zero=0;
@@ -76,8 +78,8 @@ tbl=*(u8 **)(ctx+0xd8);
 if(tbl) {
 u8 *dict=tbl+4;
 if(dict && idx<tbl[5]) {
-u16 offset=*(u16 *)(tbl+10);
-u16 size=*(u16 *)(dict+offset);
+register unsigned long offset=*(u16 *)(tbl+10);
+register unsigned long size=*(u16 *)(dict+offset);
 entry=dict+offset+4+size*idx;
 } else entry=0;
 if(entry) { source=tbl+*(u32 *)entry; goto source_ready; }
@@ -86,7 +88,6 @@ source=0;
 source_ready:
 flags=*(u16 *)(mat+0x1e);
 if(*(u16 *)(source+0x1e)&0x20) *(u32 *)out|=0x20;
-{
 const u32 *masks=data_02144f08;
 maska=masks[(flags>>6)&7];
 a=*(u32 *)(mat+4);
@@ -95,7 +96,6 @@ b=*(u32 *)(mat+8);
 *(u32 *)(out+4)=(a&maska)|(*(u32 *)(data_021701fc+0x94)&~maska);
 *(u32 *)(out+8)=(b&maskb)|(*(u32 *)(data_021701fc+0x98)&~maskb);
 *(u32 *)(out+12)=(*(u32 *)(data_021701fc+0x9c)&~*(u32 *)(mat+16))|(*(u32 *)(mat+12)&*(u32 *)(mat+16));
-}
 *(u32 *)(out+16)=*(u32 *)(mat+20);
 *(u32 *)(out+20)=*(u16 *)(mat+28);
 if(flags&1) {

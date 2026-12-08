@@ -89,7 +89,7 @@ void func_0203d970(Vec_0203d970 *pos, s32 unused, s32 index)
   u8 *map = data_02160aec;
   u8 *state = data_02160098[1];
   Vec_0203d970 v;
-  unsigned long tile;
+  s32 tile;
   s32 zero = 0;
   long distance;
   s32 angle;
@@ -109,8 +109,8 @@ void func_0203d970(Vec_0203d970 *pos, s32 unused, s32 index)
     if (distance > 0xa000)
     {
       s32 a = (angle % 65536) >> 4;
-      s32 sine = gSinCosTable[a * 2];
- s32 cosine = gSinCosTable[(a * 2) + 1];
+      register long cosine = gSinCosTable[(a * 2) + 1];
+ register long sine = gSinCosTable[a * 2];
       s32 dx = v.x - pos->x;
       s32 dz = v.z - pos->z;
       sine *= 10;

@@ -92,32 +92,33 @@ static inline void ProjectOwner_02067744(s32 ox, s32 oy, s32 oz, s32 *outX, s32 
 #pragma push
 #pragma optimization_level 3
 #pragma opt_scheduling off
-  void func_02067744(void)
-  {
-      s16 table[10];
-      u32 count = 5;
-      u16 *dst = (u16 *)table;
-      u16 *src = data_0213fc78;
-      u8 *owner = *(u8 **)(data_021600e8 + 0x48);
+void func_02067744(void)
+{
+    s32 draw;
+    s32 signX;
+    s16 table[10];
+    u32 count = 5;
+    u16 *dst = (u16 *)table;
+    u16 *src = data_0213fc78;
+    u8 *owner;
+    s32 signY;
 
-      do {
-          u16 a = src[0];
-          u16 b = src[1];
-          src += 2;
-          dst[1] = b;
-          dst[0] = a;
-          dst += 2;
-      } while (--count);
+    owner = *(u8 **)(data_021600e8 + 0x48);
+    do {
+        u16 a = src[0];
+        u16 b = src[1];
+        src += 2;
+        dst[1] = b;
+        dst[0] = a;
+        dst += 2;
+    } while (--count);
 
-      while (owner) {
-          s32 draw;
-          s32 signX;
-          s32 signY;
-          u8 flags = owner[0x40];
-          void *link;
+    while (owner) {
+        u8 flags = owner[0x40];
+        void *link;
 
-          signY = 1;
-          signX = 1;
+        signY = 1;
+        signX = 1;
         if (flags & 2)
             signX = signY - 2;
         link = *(void **)(owner + 0x44);
@@ -156,14 +157,14 @@ static inline void ProjectOwner_02067744(s32 ox, s32 oy, s32 oz, s32 *outX, s32 
                         } else {
                             s32 *m = data_02170248;
                             volatile s32 *mv = data_02170248;
-                                                          s32 y = *(s32 *)(owner + 4);
-                              s32 x = *(volatile s32 *)owner;
-                              s32 z = *(s32 *)(owner + 8);
-                              s32 ty, tx, tz, px, py, sy, t;
-                              register u64 inv;
+                            s32 y = *(s32 *)(owner + 4);
+                            s32 x = *(volatile s32 *)owner;
+                            s32 z = *(s32 *)(owner + 8);
+                            s32 ty, tx, tz, px, py, sy, t;
+                            register u64 inv;
 
-                              tx = m[9] + (s32)(((s64)y * m[3] + (s64)x * mv[0] + (s64)z * m[6]) >> 12);
-                              ty = m[10] + (s32)(((s64)y * m[4] + (s64)x * m[1] + (s64)z * m[7]) >> 12);
+                            ty = m[10] + (s32)(((s64)y * m[4] + (s64)x * m[1] + (s64)z * m[7]) >> 12);
+                            tx = m[9] + (s32)(((s64)y * m[3] + (s64)x * mv[0] + (s64)z * m[6]) >> 12);
                             tz = m[11] + (s32)(((s64)y * m[5] + (s64)x * m[2] + (s64)z * m[8]) >> 12);
                             func_02002028(data_02170204[15] + (s32)(((s64)ty * data_02170204[7] + (s64)tx * data_02170204[3] + (s64)tz * data_02170204[11]) >> 12));
                             px = data_02170204[12] + (s32)(((s64)ty * data_02170204[4] + (s64)tx * data_02170204[0] + (s64)tz * data_02170204[8]) >> 12);

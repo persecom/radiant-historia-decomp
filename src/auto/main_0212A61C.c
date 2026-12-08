@@ -81,21 +81,21 @@ void func_0212a61c(u8 *p) {
     format = *(s32 *)(p + 0x50);
     count = *(s32 *)(p + 0x4c) / format;
     remaining = *(s32 *)(p + 0x70);
-    start = *(s32 *)(p + 0x58);
-    unit = *(s32 *)(p + 0x68);
+    unit = *(s32 *)(p + 0x58);
+    start = *(s32 *)(p + 0x68);
     length = *(s32 *)(p + 0x6c);
-    rounded = remaining + start - 1;
-    limit = rounded / start;
-    rounded = start - 1 - rounded % start;
+    rounded = remaining + unit - 1;
+    limit = rounded / unit;
+    rounded = unit - 1 - rounded % unit;
     end = *(s32 *)(p + 0x60);
-    blocks = (start + (end - unit) - 1) / start;
-    span = blocks * start;
+    blocks = (unit + (end - start) - 1) / unit;
+    span = blocks * unit;
     if (limit < blocks) {
-        unit += span;
-        if (unit - rounded < end) blocks++;
+        start += span;
+        if (start - rounded < end) blocks++;
     }
     if (remaining < length) length += rounded;
-    max = length / start;
+    max = length / unit;
     if (count > max) count = max;
     if (count > limit) count = limit;
     if (count > blocks) count = blocks;

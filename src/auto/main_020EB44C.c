@@ -87,12 +87,12 @@ s32 func_020eb44c(u8 *arg0, u16 arg1, s32 arg2, void *arg3, s32 arg4) {
     char buf_a6[50];
     char buf_74[50];
     char buf_34[64];
-    char *handle = NULL;
+    void *handle = NULL;
     void *v30 = NULL;
     void *v2c = NULL;
     u32 v28;
     u32 v24 = 0;
-    u32 idx;
+    s32 idx;
 
     if (arg4 == 0) {
         func_02005e80(buf_list, data_021518c8);
@@ -155,7 +155,7 @@ s32 func_020eb44c(u8 *arg0, u16 arg1, s32 arg2, void *arg3, s32 arg4) {
         }
 
         if (arg1 >= 0xfa1 && arg1 <= 0xfb4) {
-            s32 v1c = 0;
+            u32 v1c = 0;
             struct { u32 a : 4; u32 b : 4; u32 c : 24; } hdr;
             void *dst;
             u32 v10;
@@ -182,7 +182,7 @@ s32 func_020eb44c(u8 *arg0, u16 arg1, s32 arg2, void *arg3, s32 arg4) {
             *(void **)(arg0 + 0) = src;
             *(void **)(arg0 + 4) = v2c;
         } else if (arg1 >= 0x1f40 && arg1 <= 0x2327) {
-            s32 v0c = 0;
+            u32 v0c = 0;
             struct { u32 a : 4; u32 b : 4; u32 c : 24; } hdr;
             void *dst;
             u32 v00;

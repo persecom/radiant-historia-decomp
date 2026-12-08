@@ -54,7 +54,7 @@ out[13]=(s32)(((s64)ys*x+(s64)cy*y)>>8)+((*(u16*)(p+0x2e))<<15);
 out[4]=(-ss*func_02001ff4())>>12;
 }
 #pragma push
-#pragma opt_peephole off
+#pragma optimization_level 4
 void func_021242e4(s32 *arg0, u8 *arg1)
 {
 s32 w=*(u16 *)(arg1+0x2c)<<12;
@@ -65,12 +65,13 @@ val=*(s16 *)(arg1+0x22); arg0[0]=val; arg0[5]=val;
 arg0[1]=(*(s16 *)(arg1+0x20)*func_02001ff4())>>12;
 func_02002058(w,h);
 {
+s32 w2;
 u16 h2=*(u16 *)(arg1+0x2e);
-u32 w2=*(u16 *)(arg1+0x2c);
+w2=*(u16 *)(arg1+0x2c);
 s16 c=*(s16 *)(arg1+0x22);
 s32 y=-h2<<11;
 s16 s=*(s16 *)(arg1+0x20);
-s32 x=-(s32)w2<<11;
+s32 x=-w2<<11;
 s64 a=(s64)c*x;
 s64 b=(s64)s*x+(s64)c*y;
 a=(a-y*(s64)s)>>8;
@@ -148,12 +149,11 @@ void func_02124418(const u8 *material)
   func_021205ec(packet[0], (s32 *) (((u8 *) packet) + 4), MATERIAL_TEXMTX_PARAMETER_WORDS);
 }
 #pragma push
-#pragma scheduling off
-#pragma opt_lifetimes off
+#pragma opt_load_motion off
 void func_02124550(s32 *__restrict arg0, u8 *__restrict arg1) {
-    s32 w = *(u16 *)(arg1 + 0x2c) << 12;
-    s32 h = *(u16 *)(arg1 + 0x2e) << 12;
-    s32 c, s, sx, sy, ss, cy;
+    register signed long w = *(u16 *)(arg1 + 0x2c) << 12;
+    register signed long h = *(u16 *)(arg1 + 0x2e) << 12;
+    register s32 c, s, sx, sy, ss, cy;
 
     func_02002058(h, w);
     c = *(s16 *)(arg1 + 0x22);
@@ -169,7 +169,9 @@ void func_02124550(s32 *__restrict arg0, u8 *__restrict arg1) {
     {
         s64 a = ((s64)*(s32 *)(arg1 + 0x24) * s - (s64)*(s32 *)(arg1 + 0x28) * *(s16 *)(arg1 + 0x22)) >> 12;
         s64 b = ((s64)*(s32 *)(arg1 + 0x24) * *(s16 *)(arg1 + 0x22) + (s64)*(s32 *)(arg1 + 0x28) * s) >> 12;
-        arg0[13] = (-*(u16 *)(arg1 + 0x2e) * ((cy - 0x1000) + (s32)((a * (s64)sy) >> 12))) << 4;
+        cy += (s32)((a * (s64)sy) >> 12);
+        cy -= 0x1000;
+        arg0[13] = (-*(u16 *)(arg1 + 0x2e) * cy) << 4;
         arg0[12] = (*(u16 *)(arg1 + 0x2c) * (ss - (s32)((b * *(s32 *)(arg1 + 0x18)) >> 12))) << 4;
     }
     arg0[4] = (-ss * func_02001ff4()) >> 12;

@@ -53,11 +53,14 @@ void func_02002fb0(u32,u32,u16,u32,s32);
 #pragma scheduling on
 
 #pragma push
-#pragma opt_reorder off
+#pragma opt_common_subs off
+#pragma opt_strength_reduction off
 void func_0210fb24(void)
 {
   s32 one = 1;
   s32 zero = 0;
+  u32 maskDisp;
+  u32 maskCap;
   func_0210f448();
   func_02004d70(7);
   func_02004ee8(16);
@@ -66,20 +69,22 @@ void func_0210fb24(void)
   func_02005228(8);
   func_020027d4(one, 4, one);
   func_020030e4(zero);
-  *((volatile u32 *) 0x4000000) &= 0xffcfffef;
+  maskDisp = 0xffcfffef;
+  maskCap = 0xffffcffd;
+  *((volatile u32 *) 0x4000000) &= maskDisp;
   *((volatile u32 *) 0x4000000) &= ~0x1f00;
   *((volatile u32 *) 0x4000000) = ((*((volatile u32 *) 0x4000000)) & (~0x1f00)) | 0x100;
   *((volatile u16 *) 0x400000a) = ((*((volatile u16 *) 0x400000a)) & (~3)) | 1;
   *((volatile u16 *) 0x400000e) = ((*((volatile u16 *) 0x400000e)) & (~3)) | 2;
   *((volatile u16 *) 0x400000c) = ((*((volatile u16 *) 0x400000c)) & (~3)) | 3;
   *((volatile u16 *) 0x4000008) = ((*((volatile u16 *) 0x4000008)) & (~3)) | 3;
-  *((volatile u16 *) 0x4000060) &= 0xffffcffd;
+  *((volatile u16 *) 0x4000060) &= maskCap;
   *((volatile u16 *) 0x4000060) = ((*((volatile u16 *) 0x4000060)) & (~0x3000)) | 0x10;
   *((volatile u16 *) 0x4000060) = ((*((volatile u16 *) 0x4000060)) & (~0x3000)) | 8;
   func_02002920((void *) 0x4000050, one, 32, zero, zero);
-  func_02002fb0(zero, zero, (u16)0x7fff, 0x3f, zero);
+  func_02002fb0(zero, zero, 0x7fff, 0x3f, zero);
   func_0210f410(3, 0x10000);
-  *((volatile u32 *) 0x4001000) &= 0xffcfffef;
+  *((volatile u32 *) 0x4001000) &= maskDisp;
   func_0200283c(2);
   *((volatile u32 *) 0x4001000) &= ~0x1f00;
   *((volatile u32 *) 0x4001000) = ((*((volatile u32 *) 0x4001000)) & (~0x1f00)) | 0x1100;

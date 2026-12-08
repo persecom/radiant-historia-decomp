@@ -23,7 +23,7 @@ List_02077688 a,b,c;
 Vec_02077688 pos,other;
 u16 ids[3]={0,0,0};
 s16 cell;
-s32 value;
+u32 value;
 u8 order=0,count=order,groups=count;
 u8 *node,*scan; u8 *player=*(u8**)(data_021600ac+0x68);
 List_02077688 *result=func_0210c594(12,data_02155c3c);
@@ -86,9 +86,9 @@ linked_list_remove(&b,node);if(node)func_0210c5dc(node);
 {
 u8 *next;
 u32 choice;
-u16 entry;
+register unsigned long entry;
 u8 i;
-u8 occupied[9]={0,0,0,0,0,0,0,0,0};
+u8 occupied[9]={0,(u8)0,0,0,0,0,0,0,0};
 u16 total=0;
 for(node=c.head;node;node=next){
 next=*(u8**)(node+24);*(u16*)(node+6)=0;
@@ -96,8 +96,8 @@ if(total==0){
 total=1;
 choice=func_020d7ab8((u16)((*(u16*)(data_02160204+0x72)-1)/20+1),0,*(u16*)(node+10));
 if(choice==0)choice=1;else if(choice>=10)choice=1;
-for(entry=1;entry<9;entry++){
-u16 shape;register u32 placed;
+for(entry=1;entry<9;entry=(u16)(entry+1)){
+u16 shape;u32 placed;
 cell=0;value=0;
 shape=func_020d7c8c((u16)((*(u16*)(data_02160204+0x72)-1)/20+1),0,*(u16*)(node+10),choice,entry,&cell,&value);
 placed=0;

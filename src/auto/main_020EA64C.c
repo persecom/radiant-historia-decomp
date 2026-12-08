@@ -86,7 +86,7 @@ extern s32 data_02162834[];
 #pragma opt_propagation off
 
 #pragma push
-#pragma opt_strength_reduction off
+#pragma opt_coalesce off
 void func_020ea64c(void)
 {
   s32 flip;
@@ -156,7 +156,7 @@ flip = 0;
     }
     if (*((s32 *)(node + 0x14)) == 0) {
       s32 step = (*((s32 *)(obj + 0x60))) << data_02162834[0];
-      register unsigned long changed = 0;
+      s32 changed = 0;
       *((s32 *)(node + 0x10)) = 0;
       if (*((s32 *)(obj + 0xc)) != 0) {
         s32 delta = (s32)(((((s64)(*((s32 *)(obj + 0x14)))) * step) + 0x800) >> 12);
@@ -167,14 +167,13 @@ flip = 0;
         while (*((s32 *)(obj + 0xc)) != 0 && *((s32 *)(obj + 0x10)) >= (s32)((*((u16 *)(*((u8 **)new_var2) + 4))) << 12)) {
           s32 ended;
           u8 *cur;
- s32 direction;
           u8 *base;
           u8 *end;
           changed = 1;
           *((s32 *)(obj + 0x10)) -= (s32)((*((u16 *)(*((u8 **)new_var2) + 4))) << 12);
           *((u8 **)new_var2) += 8;
-          { direction = *((s32 *)(obj + 0x14)) > 0;
-          cur = *((u8 **)new_var2);
+          { s32 direction = *((s32 *)(obj + 0x14)) > 0;
+          cur = *((u8 *volatile *)new_var2);
           direction ^= *((s32 *)(obj + 0x8));
           seq = *((u8 **)v);
           base = *((u8 **)(seq + 0xc));

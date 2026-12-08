@@ -45,7 +45,7 @@ u8 fmt[4]; Decimal_02014994 num;
 s32 sign,alternate,conversion,precision;
 precision=spec.precision;conversion=spec.conversion;alternate=spec.alternate;sign=spec.sign;
 u8 *p=0,*q;
-s32 unused2=0,pad=32,i,j,whole,frac,exp;
+s32 zero=0,pad=32,i,j,whole,frac,exp;
 if(precision>509)return p;
 fmt[0]=0;*(s16*)(fmt+2)=pad;
 func_02019580(fmt,value,&num);
@@ -60,6 +60,7 @@ p=(u8*)((u32)end-4);if((u32)conversion>=128?0:data_0213eb14[conversion]&0x200){*
 case 'N':
 if(num.sign){p=(u8*)((u32)end-5);if((u32)conversion>=128?0:data_0213eb14[conversion]&0x200){*(FormatText5*)p=*(FormatText5*)&data_02145e6c;return p;}else{*(FormatText5*)p=*(FormatText5*)&data_02145e74;return p;}}
 p=(u8*)((u32)end-4);if((u32)conversion>=128?0:data_0213eb14[conversion]&0x200){*(FormatText4*)p=*(FormatText4*)&data_02145e7c;return p;}else{*(FormatText4*)p=*(FormatText4*)&data_02145e80;return p;}
+
 }
 num.exponent+=(s16)(num.length-1);
 p=end;*--p=0;

@@ -15,7 +15,7 @@ extern void func_0202d444(void *);
 extern s32 battle_grid_resolve_moves(void *);
 s16 func_02063e18(void);
 #pragma push
-#pragma opt_strength_reduction off
+#pragma optimization_level 4
 void func_020637e4(void) {
     typedef struct {
         s8 f0;
@@ -24,7 +24,7 @@ void func_020637e4(void) {
         s8 f3;
         u8 f4;
     } Info020637e4;
-    u8 *p0 = *data_02160244;
+    register u8 *p0 = *data_02160244;
     s32 saved[9];
     s32 i;
     s32 count;
@@ -45,21 +45,24 @@ void func_020637e4(void) {
         u8 *cell = ((u8 **)((u8 *)data_02160244 + 8))[i];
         u8 *node = *(u8 **)(cell + 0x10);
         while (node != NULL && node[4] == 0) {
-            const u8 *unit = *(u8 **)(node + 0);
+            u8 *unit = *(u8 **)(node + 0);
             node = *(u8 **)(node + 0xc);
             if (unit != NULL) {
-                saved[count] = (*(Info020637e4 **)(*(u8 **)(unit + 0x128) + 0x54))->f2;
+                saved[(u32)count] = (*(Info020637e4 **)(*(u8 **)(unit + 0x128) + 0x54))->f2;
                 count++;
             }
         }
     }
 
     for (i = 0; i < 9; i++) {
+        u8 *node = *(u8 **)(((u8 **)((u8 *)data_02160244 + 8))[i] + 0x10);
         u8 *cell = ((u8 **)((u8 *)data_02160244 + 8))[i];
-        u8 *node = *(u8 **)(cell + 0x10);
         while (node != NULL && node[4] == 0) {
-            const u8 *unit = *(u8 **)(node + 0);
+            u8 *unit = *(u8 **)(node + 0);
             if (unit != NULL) {
+s8 left = (s8)(i - 3);
+s8 middle = (s8)(i - 2);
+s8 right = (s8)(i + 1);
                 Info020637e4 *info = *(Info020637e4 **)(*(u8 **)(unit + 0x128) + 0x54);
                 info->f4 = 0;
                 if (info->f0 == info->f2) {
@@ -70,26 +73,26 @@ void func_020637e4(void) {
                     case 4:
                         break;
                     case 1:
-                        if ((u8)cell[0] == info->f0) {
-                            s8 idx = (s8)(i + 1);
+                        if (info->f0 == (u8)cell[0]) {
+                            s8 idx = right;
                             if (idx >= 0 && idx <= 8) {
                                 ((u8 *)data_02160244)[0x38 + idx] = 1;
                             }
                         }
                         break;
                     case 2:
-                        if ((u8)cell[0] == info->f0) {
-                            s8 idx = (s8)(i - 3);
+                        if (info->f0 == (u8)cell[0]) {
+                            s8 idx = left;
                             if (idx >= 0 && idx <= 8) {
                                 ((u8 *)data_02160244)[0x38 + idx] = 1;
                             }
                         }
                         break;
                     case 3:
-                        if ((u8)cell[0] == info->f0) {
-                            s8 idx3 = (s8)(i - 2);
-                            s8 idx1 = (s8)(i - 3);
-                            s8 idx2 = (s8)(i + 1);
+                        if (info->f0 == (u8)cell[0]) {
+                            s8 idx3 = middle;
+                            s8 idx1 = left;
+                            s8 idx2 = right;
                             if (idx1 >= 0 && idx1 <= 8) {
                                 ((u8 *)data_02160244)[0x38 + idx1] = 1;
                             }
@@ -203,16 +206,17 @@ void func_020637e4(void) {
     if (list == NULL) {
         return;
     }
-    if (func_0202dd04(list) != 0) {
-        register count = 0;
+    if (battle_grid_resolve_moves(list) != 0) {
+        s32 count = 0;
         for (i = 0; i < 9; i++) {
             u8 *cell = ((u8 **)((u8 *)data_02160244 + 8))[i];
             u8 *node = *(u8 **)(cell + 0x10);
             while (node != NULL && node[4] == 0) {
-                const u8 *unit = *(u8 **)(node + 0);
+                u8 *unit = *(u8 **)(node + 0);
                 if (unit != NULL) {
                     Info020637e4 *info = *(Info020637e4 **)(*(u8 **)(unit + 0x128) + 0x54);
-                    info->f2 = (s8)saved[count++];
+                    info->f2 = (s8)saved[(u32)count];
+                    ++count;
                     info->f3 = -1;
                 }
                 node = *(u8 **)(node + 0xc);

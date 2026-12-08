@@ -121,7 +121,7 @@ if(timer>=2) {
 ((volatile u16 *)data_021626b6)[i]=0;
 {
 u16 rep=((volatile InputState *)data_021626a0)->repeat;
-u16 clr=(u16)~bit;
+u16 clr=(u16)(rep^(rep|bit));
 ((volatile InputState *)data_021626a0)->repeat=rep&clr;
 ((volatile InputState *)data_021626a0)->trigger=((volatile InputState *)data_021626a0)->trigger&clr;
 }

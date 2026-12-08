@@ -37,8 +37,8 @@ void func_020996e0(void) {
     register s32 sixteen;
     register u8 *entry;
     register s32 alpha;
-    register s32 y;
-    register s32 y2;
+    register unsigned long y;
+    register long y2;
     register s32 row;
     work = data_02160120;
     sixteen = 16;
@@ -299,7 +299,7 @@ void func_020996e0(void) {
         }
     }
     {
-                  u8 * volatile scroll = work + 0x700;
+        u8 *scroll; scroll = work + 0x700;
         volatile s32 index = *(s16 *)(scroll + 0x34);
         s32 min1, min3, max4;
         s32 max1 = 0x1a9;

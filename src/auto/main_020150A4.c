@@ -152,7 +152,7 @@ s32 func_020150a4(s32 (*write)(void *, const u8 *, u32),void *ctx,const u8 *fmt,
             ap+=4;buf[0]=*(int *)(ap-4);text=buf;len=1;break;
         case '%':
             buf[0]='%';text=buf;len=1;break;
-        case 'b':case 'p':case 'h':case 'j':
+        case 'b':case 'p':
         case 255:
         default:
         invalid:

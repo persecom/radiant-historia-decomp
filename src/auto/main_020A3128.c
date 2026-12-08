@@ -65,14 +65,13 @@ extern s32 func_020a2fa0(void);
 #pragma push
 #pragma optimization_level 2
 void func_020a3128(u16 arg0) {
-UnkStruct_020a3128 *d; u32 idx;
+UnkStruct_020a3128 *d; u32 idx; s32 shift;
 if(arg0==0)return;
 d=*(UnkStruct_020a3128 **)data_02160128;
 idx=arg0-1;
-u8 *fmt=(u8 *)&d->unk18;
-s32 offset=idx*sizeof(*d);
+u32 *fmt=&d[idx].unk18;
 *(volatile u32 *)0x040004a8=(((((d[idx].unk4>>3)|(d[idx].unk18<<26))|0x40000000)|(d[idx].unk10<<20))|(d[idx].unk14<<23))|0x20000000;
-*(volatile u32 *)0x040004ac=((volatile UnkStruct_020a3128 *)d)[idx].unkC>>(4-((*(volatile u32 *)(fmt+offset))==2));
+*(volatile u32 *)0x040004ac=d[idx].unkC>>(4-((*fmt)==2));
 d[idx].unk18=d[idx].unk18;
 *(volatile u32 *)0x04000480=0x7fff;
 }

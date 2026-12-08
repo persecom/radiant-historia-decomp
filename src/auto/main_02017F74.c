@@ -289,23 +289,26 @@ s32 func_02018844(u8 *decimal, s32 discardedIndex)
 #pragma opt_instruction_scheduling off
 static void func_020188b0(UnkNum_02018844 *arg0, s32 arg1);
 #pragma push
-#pragma dead_code on
-static void func_020188b0(UnkNum_02018844 *d, int digits) {
-    unsigned char *b = d->digits;
-    unsigned char *i = b + digits - 1;
-    while (1) {
-        if (*i < 9) {
-            *i = *i + 1;
-            return;
-        }
-        if (i == b) {
-            *i = 1;
-            d->unk02 = d->unk02 + 1;
-            return;
-        }
-        *i = 0;
-        i--;
+#pragma optimization_level 4
+#pragma opt_dead_code on
+#pragma opt_branch_folding on
+#pragma opt_instruction_scheduling off
+void func_020188b0(UnkNum_02018844 *dec, int count) {
+  unsigned char *first = dec->digits;
+  unsigned char *digit = first + count - 1;
+  unsigned char zero = 0;
+  for (;;) {
+    if (*digit < 9) {
+      (*digit)++;
+      break;
     }
+    if (digit == first) {
+      *digit = 1;
+      ++dec->unk02;
+      break;
+    }
+    *digit-- = zero;
+  }
 }
 #pragma pop
 void func_020188fc(void) {

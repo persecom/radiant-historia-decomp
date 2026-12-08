@@ -171,11 +171,11 @@ void func_020a3bb8(void) {
 }
 
 #pragma push
-#pragma optimization_level 3
-void func_020a3bbc(s16 arg0)
+#pragma optimization_level 2
+void func_020a3bbc(s32 arg0)
 {
   UnkStruct_020a3bbc *base = *((UnkStruct_020a3bbc **) (((u8 *) (*data_0216012c)) + 0x30));
-  u32 *fmt = &base[arg0].unk18;
+  u32 *fmt = (u32 *)((u8 *)base + 0x18 + arg0 * 28);
   *((volatile u32 *) 0x040004a8) = (((((base[arg0].unk4 >> 3) | (base[arg0].unk18 << 26)) | 0x40000000) | (base[arg0].unk10 << 20)) | (base[arg0].unk14 << 23)) | 0x20000000;
   *((volatile u32 *) 0x040004ac) = base[arg0].unkc >> (4 - ((*fmt) == 2));
   base[arg0].unk18 = base[arg0].unk18;

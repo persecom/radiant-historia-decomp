@@ -344,18 +344,18 @@ void func_020060b8(void) {
 }
 
 #pragma push
-#pragma opt_reorder off
+#pragma optimization_level 3
 void func_0200617c(void) {
  u32 end,start; s32 size;
  if(((volatile u32 *)data_0215cde4)[3]) return;
- ((volatile u32 *)data_0215cde4)[3]=(u8)1;
+ ((volatile u32 *)data_0215cde4)[3]=1;
  ((volatile u32 *)data_0215cde4)[2]=(u32)data_0215ce04;
  
  *(volatile u32 *)((u8 *)data_0215ced0+0x70)=16; *(volatile u32 *)((u8 *)data_0215ced0+0x6c)=0;
- *(volatile u32 *)((u8 *)data_0215ced0+0x64)=(u8)1; *(volatile u32 *)((u8 *)data_0215ced0+0x68)=0; *(volatile u32 *)((u8 *)data_0215ced0+0x74)=0;
+ *(volatile u32 *)((u8 *)data_0215ced0+0x64)=1; *(volatile u32 *)((u8 *)data_0215ced0+0x68)=0; *(volatile u32 *)((u8 *)data_0215ced0+0x74)=0;
  ((volatile u32 *)data_0215cde4)[9]=(u32)data_0215ced0; ((volatile u32 *)data_0215cde4)[8]=(u32)data_0215ced0;
  size=(s32)SDK_SYS_STACKSIZE;
- if(size<=0) start=0x027e0080-size;
+ if(size<=0) start=(u32)((u8 *)0x027e0080-size);
  else start=((u32)data_027e0000+0x3f80)-(u32)SDK_IRQ_STACKSIZE-size;
  end=((u32)data_027e0000+0x3f80)-(u32)SDK_IRQ_STACKSIZE;
  *(volatile u32 *)((u8 *)data_0215ced0+0x94)=end; *(volatile u32 *)((u8 *)data_0215ced0+0x90)=start; *(volatile u32 *)((u8 *)data_0215ced0+0x98)=0;

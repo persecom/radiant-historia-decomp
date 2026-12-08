@@ -87,13 +87,13 @@ sy=192-sy;
 }
 
 #pragma push
-#pragma opt_strength_reduction off
+#pragma opt_code_motion off
 void func_02067de0(u8 *arg0)
 {
   int new_var;
   Particle *p;
   u16 i;
-  u16 state;
+  unsigned long state;
   s32 posY = *((s32 *) (arg0 + 0x4));
   *((s32 *) (arg0 + 0x4)) = posY + 0x18000;
   state = *(u16 *)(arg0 + 0x34);
@@ -116,11 +116,9 @@ void func_02067de0(u8 *arg0)
       p->active = 1;
       p->alpha = 24;
     }
-
       *((u16 *) (arg0 + 0x32)) = 0x1000;
       *((u16 *) (arg0 + 0x34)) = 1;
       break;
-
     case 1:
     {
       Tables_02067de0 tables;
@@ -150,7 +148,9 @@ void func_02067de0(u8 *arg0)
         const Pair *dir;
         p = (Particle *) fx_get_child_by_id(arg0, i);
         dir = &tables.directions.values[i];
-        sx = ((0x1000 - (*((u16 *) (arg0 + 0x32)))) * 45) * ((s8 *)tables.directions.values)[i*2];
+        sx = (0x1000 - *(u16 *)(arg0+0x32));
+        sx *= 45;
+        sx *= dir->x;
         p->fxScaleX = sx;
         sy = ((0x1000 - (*((u16 *) (arg0 + 0x32)))) * 45) * ((s8 *)tables.directions.values)[i*2+1];
         p->fxScaleY = sy;
@@ -159,15 +159,14 @@ void func_02067de0(u8 *arg0)
         p->x = sx / 2;
         p->y = sy / 2;
       }
-
       dst = (u8 *) tables.spawn.values;
       src = data_0213fd1c;
       i = 4;
       count = 14;
       do
       {
-        u8 y=src[1];
         u8 x = src[0];
+        u8 y=src[1];
         src += 2;
         dst[1] = y;
         dst[0] = x;
@@ -205,8 +204,8 @@ void func_02067de0(u8 *arg0)
           {
             s32 index;
             s32 speed;
-            s32 dx;
-            s32 dy;
+            s8 dx;
+            s8 dy;
             s32 tx;
             s32 ty;
             s32 x;
@@ -234,15 +233,16 @@ void func_02067de0(u8 *arg0)
             gLcgState[0] = rng;
             index = (s8) (random - 3);
             index = (s8) ((index < 0) ? (-index) : (index));
-            entry = &tables.temp.values[new_var];
+            entry = &tables.temp.values[i - 4];
             dir = &tables.directions.values[index];
             tx = entry->x;
             dx = dir->x;
             index = tx * 2;
             x = dx * index;
             sx = dx * entry->sx;
+            sy = entry->sy;
             dy = dir->y;
-            sy = entry->sy * dy;
+            sy *= dy;
             random = sx;
             ty = entry->y;
             p->scaleX = random;
@@ -266,7 +266,6 @@ void func_02067de0(u8 *arg0)
           }
         }
       }
-
       for (i = 11; i < 15; i++)
       {
         p = (Particle *) fx_get_child_by_id(arg0, i);
@@ -306,12 +305,9 @@ void func_02067de0(u8 *arg0)
           p->active = 1;
         }
       }
-
       break;
     }
-
   }
-
   if ((*((u32 *) (arg0 + 0x2c))) > 90)
   {
     *((s32 *) (arg0 + 0x48)) = 1;

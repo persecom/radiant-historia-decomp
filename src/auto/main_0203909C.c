@@ -55,7 +55,10 @@ void func_0203909c(u8 *actor)
     s32 four = 4;
     u16 two = 2;
     s32 one = 1;
-    s16 next = zero;
+    register s16 next = zero;
+    register u8 **camera asm("r11");
+    register s32 mode asm("r10");
+    register u8 **position asm("r9");
     Vec_3909C pos;
 
     switch (s->phase) {

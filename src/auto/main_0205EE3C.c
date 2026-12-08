@@ -32,14 +32,13 @@ void func_020d5fd0(void *);
 void func_020d4eb8(void *);
 #pragma push
 #pragma opt_propagation off
-#pragma opt_scheduling off
 void func_0205ee3c(u8 *self, s32 arg1) {
     u8 *target, *aux, *ctx, *action, *node, *entry;
     u8 *filter;
     s32 done = 0;
     s32 flags;
     ctx = *(u8 **)(self + 0x128);
-    filter = NULL;
+filter = NULL;
     func_020d9da8(32);
     func_020d9ea8(8, 48);
     flags = func_0205bcb0(self, (u16)*(u32 *)(ctx + 52));
@@ -103,7 +102,7 @@ void func_0205ee3c(u8 *self, s32 arg1) {
             }
             case 10: {
                 aux = (u8 *)(u32)done;
-                func_020daefc(self, self, action, 0, 0, 0, aux);
+ func_020daefc(self, self, action, 0, 0, 0, aux);
                 if (*(s16 *)(ctx + 0x90)) {
                     func_0210d27c(*(s16 *)(ctx + 0x90));
                     *(s16 *)(ctx + 0x90) = (s32)aux;
@@ -232,7 +231,7 @@ void func_0205ee3c(u8 *self, s32 arg1) {
         }
     }
     if (flags & 2) {
-        actor_set_anim_state(self, 0, 0);
+        func_020dd810(self, 0, 0);
         *(s16 *)(ctx + 28) = 2;
     }
     if (*(s16 *)(ctx + 28) == 2 && ((u8 *)data_02160244)[0x16e] == 0) {

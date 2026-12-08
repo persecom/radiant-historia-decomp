@@ -82,35 +82,34 @@ void func_02123744(s32 *__restrict matrix, u8 *material) {
 }
 
 #pragma push
-#pragma optimization_level 3
+#pragma optimization_level 2
+#pragma opt_lifetimes off
 void func_02123824(s32 *arg0, u8 *arg1)
 {
   s32 w = *(u16 *)(arg1 + 0x2c) << 12;
   s32 h = *(u16 *)(arg1 + 0x2e) << 12;
   s32 val;
-  s16 *rotation = (s16 *)(arg1 + 0x20);
-  u16 *size = (u16 *)(arg1 + 0x2c);
   func_02002058(h, w);
-  val = rotation[1];
+  val = *(s16 *)(arg1 + 0x22);
   arg0[0] = val;
   arg0[5] = val;
-  arg0[1] = ((-rotation[0]) * func_02001ff4()) >> 12;
+  arg0[1] = ((-*(s16 *)(arg1 + 0x20)) * func_02001ff4()) >> 12;
   func_02002058(w, h);
   {
     u16 w2 = *(volatile u16 *)(arg1 + 0x2c);
-    s32 s1 = rotation[0];
-    s32 s2 = rotation[1];
-    u16 h2 = size[1];
+    s32 s1 = *(s16 *)(arg1 + 0x20);
+    s32 s2 = *(s16 *)(arg1 + 0x22);
+    u16 h2 = *(u16 *)(arg1 + 0x2e);
     s32 sum = s1 + s2;
     s32 diff = s1 - s2;
     s32 neg = (s32)(0u - (u32)sum);
-    s32 a = (w2 * (neg + 0x1000)) * 8;
-    s32 b = (h2 * (diff + 0x1000)) * 8;
+    s32 a = (w2 * (neg + 0x1000)) << 3;
+    s32 b = (h2 * (diff + 0x1000)) << 3;
     arg0[12] = a;
     arg0[13] = b;
-    h = a;
+    w = a;
   }
-  arg0[4] = (rotation[0] * func_02001ff4()) >> 12;
+  arg0[4] = (*(s16 *)(arg1 + 0x20) * func_02001ff4()) >> 12;
 }
 #pragma pop
 /* Build the scale-only texture matrix, compensating for the inverted T coordinate. */

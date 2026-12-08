@@ -2,7 +2,7 @@
 #include "common.h"
 
 #pragma push
-#pragma scheduling off
+#pragma opt_register_coloring off
 s32 func_021011a8(void) {
     typedef struct { s32 x, y, z; } Vec11a8;
     extern void *data_021626e8[];
@@ -82,7 +82,7 @@ s32 func_021011a8(void) {
     extern s32 func_020bd490(s32, u8);
     extern u8 *func_02021f10(s32);
          u8 *context;
-     s32 node_size; long zero, one, two;
+     register s32 node_size; long zero, one, two;
 
     context = (*(u8 **)((u8 *)data_021626e8[0] + 0x10));
     node_size = 0x18;
@@ -586,7 +586,7 @@ s32 func_021011a8(void) {
                 if (func_0210cc54(data_02155674)) {
                                  u8 idx;
             s32 anim, v; s32 id;
-            register u16 instance;
+            u32 instance;
             u8 *record, *file, *secondary, *node, *obj;
                         u8 *(*find_obj)(u32, u32);
              void *(*const make_obj)(unsigned long, u32) = (void *(*)(unsigned long, u32))func_02046f90;

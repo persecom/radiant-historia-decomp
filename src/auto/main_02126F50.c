@@ -163,14 +163,21 @@ void func_021273f0(void *arg0) {
 }
 
 #pragma push
-#pragma opt_conditionals off
+#pragma optimization_level 3
 BOOL func_02127404(void *arg0, void *arg1, void *arg2, s32 arg3) {
-void *p;
-if (*(s32 *)((u8 *)arg1+8)!=0) p=func_02127dec(arg2,arg3-12);
-else p=func_02127a9c(*(void **)arg1,arg2,arg3-12);
-*(void **)((u8 *)arg0+4)=p;
-if (p!=NULL) { *(void **)((u8 *)arg0+8)=*(void **)arg1; return TRUE; }
-func_02126c20(data_0215665c);return FALSE;
+    void *p;
+    if (*(s32 *)((u8 *)arg1 + 8) != 0) {
+        p = func_02127dec(arg2, arg3 - 0xc);
+    } else {
+        p = func_02127a9c(*(void **)arg1, arg2, arg3 - 0xc);
+    }
+    *(void **)((u8 *)arg0 + 4) = p;
+    if (p != NULL) {
+        *(void **)((u8 *)arg0 + 8) = *(void **)arg1;
+        return 1;
+    }
+    func_02126c20(data_0215665c);
+    return 0;
 }
 #pragma pop
 /* Destroy the wrapper's ADXT playback object and clear its handle. */

@@ -96,7 +96,7 @@ static inline void ProjectSpritePosition(const s32 *pos,s32 *outX,s32 *outY) {
 #pragma opt_propagation off
 void func_020f37d0(u8 *arg) {
     u8 *link, *anim;
-    register u8 *entity asm("r7") = 0;
+    u8 *entity = 0;
     Trip pos;
     s32 update, draw;
     if (!data_02160a6c) return;
@@ -115,7 +115,21 @@ void func_020f37d0(u8 *arg) {
         } else draw = 1;
         if (*(s32 *)(entity + 0x64) == 0) {
             s32 x, y;
-            ProjectSpritePosition((s32 *)&pos, &x, &y);
+            {
+              const s32 *m=data_02170248;
+              long p1=(s32)pos.b,p0=(s32)pos.a,p2=(s32)pos.c;
+              s32 tx,ty,tz,px,py,sx,sy; long long inv;
+              tx=m[9]+(s32)(((long long)p1*m[3]+(long long)p0*m[0]+(long long)p2*m[6])>>12);
+              ty=m[10]+(s32)(((long long)p1*m[4]+(long long)p0*m[1]+(long long)p2*m[7])>>12);
+              tz=m[11]+(s32)(((long long)p1*m[5]+(long long)p0*m[2]+(long long)p2*m[8])>>12);
+              func_02002028(data_02170204[15]+(s32)(((long long)tx*data_02170204[3]+(long long)ty*data_02170204[7]+(long long)tz*data_02170204[11])>>12));
+              px=data_02170204[12]+(s32)(((long long)tx*data_02170204[0]+(long long)ty*data_02170204[4]+(long long)tz*data_02170204[8])>>12);
+              py=data_02170204[13]+(s32)(((long long)tx*data_02170204[1]+(long long)ty*data_02170204[5]+(long long)tz*data_02170204[9])>>12);
+              inv=func_02001fd0();
+              sy=(s32)((inv*py+0x80000000LL)>>32); sy=(sy+4096)>>1; sy=((sy<<7)+(sy<<6)+2048)>>12;
+              sx=(s32)((inv*px+0x80000000LL)>>32); sx=((((sx+4096)>>1)<<8)+2048)>>12;
+              sy=192-sy; x=sx; y=sy;
+            }
             *(s32 *)(entity + 0xfc) = x;
             *(s32 *)(entity + 0x100) = y;
             offscreen = 0;
@@ -125,7 +139,21 @@ void func_020f37d0(u8 *arg) {
             } else *(u32 *)(entity + 0x80) |= 4;
         } else {
             s32 x, y;
-            ProjectSpritePosition((s32 *)&pos, &x, &y);
+            {
+              const s32 *m=data_02170248;
+              long p1=(s32)pos.b,p0=(s32)pos.a,p2=(s32)pos.c;
+              s32 tx,ty,tz,px,py,sx,sy; long long inv;
+              tx=m[9]+(s32)(((long long)p1*m[3]+(long long)p0*m[0]+(long long)p2*m[6])>>12);
+              ty=m[10]+(s32)(((long long)p1*m[4]+(long long)p0*m[1]+(long long)p2*m[7])>>12);
+              tz=m[11]+(s32)(((long long)p1*m[5]+(long long)p0*m[2]+(long long)p2*m[8])>>12);
+              func_02002028(data_02170204[15]+(s32)(((long long)tx*data_02170204[3]+(long long)ty*data_02170204[7]+(long long)tz*data_02170204[11])>>12));
+              px=data_02170204[12]+(s32)(((long long)tx*data_02170204[0]+(long long)ty*data_02170204[4]+(long long)tz*data_02170204[8])>>12);
+              py=data_02170204[13]+(s32)(((long long)tx*data_02170204[1]+(long long)ty*data_02170204[5]+(long long)tz*data_02170204[9])>>12);
+              inv=func_02001fd0();
+              sy=(s32)((inv*py+0x80000000LL)>>32); sy=(sy+4096)>>1; sy=((sy<<7)+(sy<<6)+2048)>>12;
+              sx=(s32)((inv*px+0x80000000LL)>>32); sx=((((sx+4096)>>1)<<8)+2048)>>12;
+              sy=192-sy; x=sx; y=sy;
+            }
             *(s32 *)(entity + 0xfc) = x;
             *(s32 *)(entity + 0x100) = y;
             offscreen = 0;

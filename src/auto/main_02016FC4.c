@@ -41,9 +41,10 @@ f64 func_02016fc4(s32 arg0, void *arg1, void *arg2, s32 *arg3, s32 *arg4) {
     extern f64 func_0201f800(f32);
     extern f64 func_02013618(const u8 *);
     extern f64 func_0201962c(void *);
+
     s32 hex_state = 0;
-    long count = 0;
-    s32 spaces = 0;
+    s32 count = 0;
+    long spaces = 0;
     s32 state = 1;
     Decimal dec = { 0 };
     s32 negative = 0;
@@ -61,18 +62,24 @@ f64 func_02016fc4(s32 arg0, void *arg1, void *arg2, s32 *arg3, s32 *arg4) {
     Text5 nan_copy;
     DoubleBits result;
     Text5 nan_word;
+    s32 n;
     s32 c;
     s32 ch;
     u8 hex_byte;
     f64 value;
     Reader read;
-    s32 n;
-    *arg4 = hex_state;
+
+    {
+        s32 t = hex_state;
+        s32 *ovf = arg4;
+        *ovf = t;
+    }
     ++count;
     read = (Reader)arg1;
     c = read(arg2, 0, 0);
     inf_word = *(const Text9 *)data_0213ec44;
     nan_word = *(const Text5 *)data_0213ec3c;
+
     while (count <= arg0 && c != -1 && !(state & 0x1800)) {
         switch (state) {
         case 1:
@@ -114,17 +121,20 @@ f64 func_02016fc4(s32 arg0, void *arg1, void *arg2, s32 *arg3, s32 *arg4) {
                 c = read(arg2, 0, 0);
             }
             if (state == 3 || state == 8) {
-                if (negative) value = func_02020604(0.0f, data_02145c28);
-                else value = func_0201f800(data_02145c28);
+                if (negative) {
+                    value = func_02020604(0.0f, data_02145c28);
+                } else {
+                    value = func_0201f800(data_02145c28);
+                }
                 *arg3 = spaces + state + sign_count;
                 return value;
             }
             state = 0x1000;
             break;
         case 0x2000: {
+            s32 nn = 0;
             nan_copy = nan_word;
             state = 1;
-            n = 0;
             {
                 u8 *p = text.payload;
                 u32 remaining = 8;
@@ -139,19 +149,19 @@ f64 func_02016fc4(s32 arg0, void *arg1, void *arg2, s32 *arg3, s32 *arg4) {
             }
             if ((u32)(state - 3) > 1) { state = 0x1000; break; }
             if (state == 4) {
-                while (n < 32 &&
+                while (nn < 32 &&
                        (((u32)c >= 0x80 ? 0 : data_0213eb14[c] & 8) ||
                         ((u32)c >= 0x80 ? 0 : data_0213eb14[c] & 1) || c == '.')) {
-                    text.payload[n] = (u8)c; ++n; ++count; c = read(arg2, 0, 0);
+                    text.payload[nn] = (u8)c; ++nn; ++count; c = read(arg2, 0, 0);
                 }
                 if (c != ')') { state = 0x1000; break; }
-                ++n;
+                ++nn;
             }
             hex_state = 0;
-            text.payload[n] = 0;
+            text.payload[nn] = 0;
             if (negative) value = 0.0 - func_02013618(text.payload);
             else value = func_02013618(text.payload);
-            *arg3 = spaces + state + n + sign_count;
+            *arg3 = spaces + state + nn + sign_count;
             return value;
         }
         case 2:
@@ -254,7 +264,7 @@ f64 func_02016fc4(s32 arg0, void *arg1, void *arg2, s32 *arg3, s32 *arg4) {
                 else if (c != '+') { read(arg2, c, 1); --count; }
                 hex_state = 0x40; goto next_char;
             case 0x40:
-                if (!((u32)c >= 0x80 ? 0 : data_0213eb14[c] & 0x8)) { state = 0x1000; break; }
+                if (!((u32)c >= 0x80 ? 0 : data_0213eb14[c] & 8)) { state = 0x1000; break; }
                 if (c != '0') { hex_state = 0x100; break; }
                 hex_state = 0x80; goto next_char;
             case 0x80:
@@ -272,12 +282,14 @@ f64 func_02016fc4(s32 arg0, void *arg1, void *arg2, s32 *arg3, s32 *arg4) {
 next_char:
         ++count; c = read(arg2, 0, 0);
     }
+
     if (state != 0x8000) n = !(state & 0xe2c);
     else if (count - 1 > 2 && (hex_state & 0x18e)) n = 0;
     else n = 1;
     if (n) *arg3 = 0;
     else *arg3 = count - 1 + spaces;
     read(arg2, c, 1);
+
     if (!hex_state) {
         u8 *end;
         if (exp_negative) exponent = -exponent;
@@ -304,10 +316,10 @@ next_char:
         if (negative && (state & 0xe2c)) value = 0.0 - value;
         return value;
     } else {
-        u8 *out = result.bytes;
-        u8 carry, byte;
         u32 bit, offset, leading, biased;
         s32 shift, i;
+        u8 carry, byte;
+        u8 *out = result.bytes;
         if (hex_exp_negative) hex_exp = -hex_exp;
         hex_exp += (s32)(hex_digits << 2);
         byte = hex[0];
@@ -334,16 +346,11 @@ next_char:
             out[offset >> 3] |= byte;
             bit += 8;
         } while (bit < 52);
-        biased = (u32)exponent + 0x3ff + (u32)hex_exp;
+        biased = (u32)hex_exp + ((u32)exponent + 0x3ff);
         if (biased & 0xfffff800u) { *arg4 = 1; return 0.0; }
         biased <<= 21;
-        {
-            u8 high = (u8)(biased >> 25);
-            u8 low = (u8)(biased >> 17);
-            high = (u8)(out[0] | high);
-            low = (u8)(out[1] | low);
-            out[1] = low; out[0] = high;
-        }
+        out[0] |= (u8)(biased >> 25);
+        out[1] |= (u8)(biased >> 17);
         if (negative) out[0] |= 0x80;
         i = 0;
         do {

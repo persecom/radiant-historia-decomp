@@ -72,7 +72,7 @@ void func_0210f7b0(void)
   *((volatile u32 *) 0x4001000) &= 0xffcfffef;
   func_0200283c(2);
   *((volatile u32 *) 0x4001000) &= ~0x1f00;
-  *((volatile u32 *) 0x4001000) = ((*((volatile u32 *) 0x4001000)) & (~0x1f00)) | 0x1100;
+  *((volatile u32 *) 0x4001000) = ((*((volatile u32 *) ((0x4001000 & 0xFFu) & 0xFFu))) & (~0x1f00)) | 0x1100;
   *((volatile u16 *) 0x4001008) = ((*((volatile u16 *) 0x4001008)) & (~3)) | 3;
   *((volatile u16 *) 0x400100c) = ((*((volatile u16 *) 0x400100c)) & (~3)) | (2 & 0xffffffffffffffffULL);
   *((volatile u16 *) 0x400100e) = ((*((volatile u16 *) 0x400100e)) & (~3)) | 1;

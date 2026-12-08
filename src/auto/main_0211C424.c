@@ -66,7 +66,8 @@ s32 func_0211c5e8(u8 *);
 #pragma optimization_level 3
 
 #pragma push
-#pragma opt_load_motion off
+#pragma opt_load_motion on
+#pragma opt_common_subs off
 void func_0211c424(void *arg0, void *arg1) {
  State_0211c424 *p=(State_0211c424 *)data_021701f8;
  u16 i;

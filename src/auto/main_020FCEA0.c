@@ -32,7 +32,7 @@ extern void func_020a994c(void *);
 extern void func_020a98a0(void *);
 extern void func_020a899c(void *);
 #pragma push
-#pragma optimization_level 4
+#pragma opt_strength_reduction off
 void func_020fcea0(void) {
     s8 digits[6];
     s32 i;
@@ -81,7 +81,7 @@ void func_020fcea0(void) {
                 x = func_020fd8bc(*(s8 *)(data_02160c74[1] + 0x300), *(void **)(data_02160c74[1] + 0x2c), 0x12, x, 0);
                 cnt = data_02160c74[1][0x2f8];
                 if (cnt >= 100) {
-                    digits[0] = cnt / 100L;
+                    digits[0] = cnt / 100;
                     digits[1] = (cnt - digits[0] * 100) / 10;
                     digits[2] = (cnt - digits[0] * 100) - digits[1] * 10;
                     ndigits = 3;
@@ -107,25 +107,25 @@ void func_020fcea0(void) {
                 digits[0] = val / 100000;
                 digits[1] = (val - digits[0] * 100000) / 10000;
                 digits[2] = ((val - digits[0] * 100000) - digits[1] * 10000) / 1000;
-                digits[3] = (((val - digits[0] * 100000) - digits[1] * 10000) - digits[2] * 1000) / 100L;
+                digits[3] = (((val - digits[0] * 100000) - digits[1] * 10000) - digits[2] * 1000) / 100;
                 digits[4] = ((((val - digits[0] * 100000) - digits[1] * 10000) - digits[2] * 1000) - digits[3] * 100) / 10;
                 digits[5] = ((((val - digits[0] * 100000) - digits[1] * 10000) - digits[2] * 1000) - digits[3] * 100) - digits[4] * 10;
                 ndigits = 6;
             } else if (val >= 10000) {
                 digits[0] = val / 10000;
                 digits[1] = (val - digits[0] * 10000) / 1000;
-                digits[2] = ((val - digits[0] * 10000) - digits[1] * 1000) / 100L;
+                digits[2] = ((val - digits[0] * 10000) - digits[1] * 1000) / 100;
                 digits[3] = (((val - digits[0] * 10000) - digits[1] * 1000) - digits[2] * 100) / 10;
                 digits[4] = (((val - digits[0] * 10000) - digits[1] * 1000) - digits[2] * 100) - digits[3] * 10;
                 ndigits = 5;
             } else if (val >= 1000) {
                 digits[0] = val / 1000;
-                digits[1] = (val - digits[0] * 1000) / 100L;
+                digits[1] = (val - digits[0] * 1000) / 100;
                 digits[2] = ((val - digits[0] * 1000) - digits[1] * 100) / 10;
                 digits[3] = ((val - digits[0] * 1000) - digits[1] * 100) - digits[2] * 10;
                 ndigits = 4;
             } else if (val >= 100) {
-                digits[0] = val / 100L;
+                digits[0] = val / 100;
                 digits[1] = (val - digits[0] * 100) / 10;
                 digits[2] = (val - digits[0] * 100) - digits[1] * 10;
                 ndigits = 3;
@@ -233,6 +233,7 @@ void func_020fcea0(void) {
         break;
     }
 }
+#pragma pop
 s32 func_020fd8bc(s32 runIndex, void *messageBank, s32 messageId, s32 x, s8 line) {
     /* Configure and position a message text run, then return the next horizontal offset. */
     s32 runOffset = runIndex * FIELD_MESSAGE_RUN_STRIDE;

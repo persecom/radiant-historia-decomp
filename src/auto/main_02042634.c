@@ -14,7 +14,7 @@ void func_021099f8(void *, s32);
 extern const u16 data_0213f1a8[10];
 extern u32 data_021600f0, data_021600b8, data_02160200;
 #pragma push
-#pragma optimization_level 4
+#pragma optimization_level 3
 void func_02042634(void) {
 typedef struct { s16 v[10]; } Draw;
 typedef struct { s16 v[7]; } Fill;
@@ -30,7 +30,7 @@ extern void func_020469ac(void);
 extern void func_0204690c(u32, s32);
 extern void func_02044ba0(u16);
 extern u32 func_0207c578(void);
-s32 zero = 0;
+s32 white = 0x7fff; s32 zero = 0;
 u8 *player = (u8 *)func_02021f10(zero);
 if ((*(u8 *)((u8 *)data_02160204 + 0x12a)) & 2) return;
 {
@@ -39,7 +39,7 @@ Draw left; Draw rightDetail; Draw rightDetailText; Draw leftDetail;
 Draw leftDetailText; Draw other; Draw otherDetail; Draw otherDetailText; volatile Fade fade;
 func_020a5138();
 if ((*(u8 *)((u8 *)data_02160204 + 0x7e)) == 0) {
-u8 *current = *(u8 **)(data_021600a8 + 4); u32 idle = (*(s32 *)(current + 0x7c)); register long i;
+u8 *current = *(u8 **)(data_021600a8 + 4); u32 idle = (*(s32 *)(current + 0x7c)); s32 i;
 menu = *(const Draw *)(const void *)data_0213f294;
 if ((*(s32 *)(current + 0x10)) == 6 && idle == 0) {
 func_020a3bbc(4); i = 0;
@@ -47,10 +47,10 @@ menu.v[1] = i; menu.v[2] = i; menu.v[3] = 0x2f; menu.v[4] = 0x1b;
 menu.v[7] = 0x28a; menu.v[8] = 0x2f; menu.v[9] = 0x1b;
 for (; i < 3; i++) {
 if ((*(s8 *)(*(u8 **)(data_021600a8 + 4) + 0x36c)) != i) (*(volatile u32 *)0x04000480) = 0x4e73;
-else (*(volatile u32 *)0x04000480) = 0x7fff;
+else (*(volatile u32 *)0x04000480) = white;
 menu.v[5] = i * 0x37 + 0x14; menu.v[6] = 0x18; func_021098ac(&menu);
 }
-(*(volatile u32 *)0x04000480) = 0x7fff;
+(*(volatile u32 *)0x04000480) = white;
 menu.v[1] = 0x32; menu.v[2] = 2; menu.v[3] = 9; menu.v[4] = 0xc;
 menu.v[7] = 0x294 - 9; menu.v[8] = 9; menu.v[9] = 0xc;
 menu.v[5] = (*(s8 *)(*(u8 **)(data_021600a8 + 4) + 0x36c)) * 0x37 + 0x29;

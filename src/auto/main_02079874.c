@@ -9,7 +9,7 @@ extern void func_02002028(s32);
 extern s64 func_02001fd0(void);
 
 #pragma push
-#pragma optimization_level 4
+#pragma opt_instruction_scheduling off
 void func_02079874(void) {
 u32 active;
 int direction, mode;
@@ -17,7 +17,7 @@ u8 *base,*a,*node,*b,*p;
 int near, far;
 if(data_02160204[0x7e]) return;
 direction=0;mode=0;active=0;
-u8 *gs=*(u8 *volatile *)&data_02160a80;
+u8 *gs=data_02160a80;
 base=*(u8 *volatile *)&data_021600ac;
 node=*(u8 **)(gs+0x3c);
 a=*(u8 **)(base+0x68);b=*(u8 **)(base+0x370);

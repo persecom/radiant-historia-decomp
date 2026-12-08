@@ -57,80 +57,50 @@ extern s32 func_02125014(void);
 #pragma opt_strength_reduction off
 
 #pragma push
-#pragma opt_register_coalescing on
-u32 func_02124cf8(u32 size, u32 flag)
-{
-  u32 addr;
-  register int i;
-  size = RoundupSize_02124cf8(size);
-  int ok;
-  Row24 *q;
-  Row24 *p;
-  if (size >= 0x7fff0)
-  {
-    return 0;
-  }
-  if (flag)
-  {
-    for (i = 0; i < 2; i++)
-    {
-      p = (Row24 *) data_02156160[i];
-      if (p->f[2] && ((p->f[1] - p->f[0]) >= size))
-      {
-        switch (*((u16 *) (&p->f[4])))
-        {
-          case 0:
-            q = &data_02156194;
-            break;
-
-          case 3:
-            q = &data_021561ac;
-            break;
-
-          default:
-            q = 0;
-            break;
-
-        }
-
-        if (q->f[2] && ((q->f[1] - q->f[0]) >= (size / 2)))
-        {
-          u32 start = *((volatile u32 *) (&p->f[0]));
-          p->f[0] = size;
-          p->f[0] = start + p->f[0];
-          q->f[0] += size / 2;
-          addr = start + p->f[5];
-          ok = 1;
-          goto done;
-        }
-      }
-    }
-
-  }
-  else
-  {
-    for (i = 0; i < 5; i++)
-    {
-      p = data_02156168[i];
-      if (p->f[2] && ((p->f[1] - p->f[0]) >= size))
-      {
-        u32 start = (*((volatile u32 *) (&p->f[1]))) - size;
-        p->f[1] = start;
-        addr = start + p->f[5];
-        ok = 1;
-        goto done;
-      }
-    }
-
-  }
-  ok = 0;
-  done:
-  if (!ok)
-  {
-    return 0;
-  }
-
-  return (((size >> 4) << 16) | ((addr >> 3) & 0xffff)) | (flag << 31);
+#pragma opt_lifetimes on
+#pragma opt_register_coloring off
+u32 func_02124cf8(u32 size, u32 flag) {
+u32 addr;
+int i;
+size=(size==0)?16:((size+15)&~15);
+int ok;
+Row24 *q;
+Row24 *p;
+if(size>=0x7fff0) return 0;
+if(flag) {
+for(i=0;i<2;i++) {
+p=(Row24 *)data_02156160[i];
+if(p->f[2] && p->f[1]-p->f[0]>=size) {
+switch(*((u16 *)&p->f[4])) {
+case 0:q=&data_02156194;break;
+case 3:q=&data_021561ac;break;
+default:q=0;break;
+}
+if(q->f[2] && q->f[1]-q->f[0]>=size/2) {
+u32 start=*((volatile u32 *)&p->f[0]);
+p->f[0]=size;
+p->f[0]=start+p->f[0];
+q->f[0]+=size/2;
+addr=start+p->f[5];
+ok=1;goto done;
+}
+}
+}
+} else {
+for(i=0;i<5;i++) {
+p=data_02156168[i];
+if(p->f[2] && p->f[1]-p->f[0]>=size) {
+u32 start=*((volatile u32 *)&p->f[1])-size;
+p->f[1]=start;
+addr=start+p->f[5];
+ok=1;goto done;
+}
+}
+}
+ok=0;
+done:
+if(!ok) return 0;
+return ((size>>4)<<16)|((addr>>3)&0xffff)|(flag<<31);
 }
 #pragma pop
 s32 func_02124e60(void) {

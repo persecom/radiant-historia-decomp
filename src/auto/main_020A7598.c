@@ -177,7 +177,7 @@ void func_020a773c(void) {
 }
 
 #pragma push
-#pragma optimization_level 2
+#pragma optimization_level 4
 #pragma opt_propagation off
 void func_020a779c(void) {
  u8 *p = data_021600e4;

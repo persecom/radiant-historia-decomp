@@ -70,6 +70,7 @@ extern u16 gCameraYaw;
 extern void func_02052328(void);
 #pragma push
 #pragma opt_dead_code off
+#pragma optimization_level 2
 void func_0203d8a8(u32 *arg0)
 {
   u16 val = *((u16 *) ((void *) data_02160098));

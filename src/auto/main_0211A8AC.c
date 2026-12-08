@@ -101,7 +101,7 @@ void func_0211a8ac(void *oam0, void *tex0, void *image, void *palette, s32 *uv)
   {
     s32 fmt = tex->format;
     new_var = address >> 3;
-    *((volatile u32 *) 0x40004a8) = ((((((((u32) fmt) << 26) | new_var) | 0x40000000) | (tex->width << 20)) | (tex->height << 23)) | (tex->transparent << 29));
+    *((volatile u32 *) 0x40004a8) = ((((((((u32) fmt) << 26) | new_var) | 0x40000000) | (tex->width << 20)) | (tex->height << 23)) | (tex->transparent << 29)) & 0xFF;
     if (fmt == 4)
     {
       tile >>= 1;
@@ -109,7 +109,7 @@ void func_0211a8ac(void *oam0, void *tex0, void *image, void *palette, s32 *uv)
     address = (s32) tile;
     {
       s32 width = tex->width;
-      s32 v = ((s32)address >> width) << 15;
+      s32 v = (address >> width) << 15;
       s32 u = (tile & (data_02144db8[width] - 1)) << 15;
       uv[0] = u;
       uv[1] = v;
@@ -117,8 +117,8 @@ void func_0211a8ac(void *oam0, void *tex0, void *image, void *palette, s32 *uv)
   }
   else
   {
-    s32 shift = ((s32)(mapping & 0x700000) >> 20) + 5;
-    address += tile << shift;
+    tile = (s32) (mapping & 0x700000);
+    address += tile << ((tile >> 20) + 5);
     new_var4 = (tex->format << 26) | (address >> 3);
     *((volatile u32 *) 0x40004a8) = (((new_var4 | 0x40000000) | (data_02144dd8[(u16) shape][(u16) ((attr & 0xc0000000) >> 30)] << 20)) | (data_02144e08[(u16) shape][(u16) ((attr & 0xc0000000) >> 30)] << 23)) | (tex->transparent << 29);
     uv[0] = 0;
@@ -131,9 +131,9 @@ void func_0211a8ac(void *oam0, void *tex0, void *image, void *palette, s32 *uv)
   uv[3] = (*(new_var5 = &uv[1])) + uv[3];
   if (fx)
   {
-    s32 tmp = uv[0];
+    s32 tmp;
     uv[0] = uv[2];
-    uv[2] = tmp;
+    uv[2] = uv[0];
   }
   if (fy)
   {

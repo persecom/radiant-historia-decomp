@@ -173,32 +173,25 @@ s32 func_02002214(const s32 *vector) {
 }
 
 #pragma push
-#pragma optimization_level 4
-void func_02002274(const Vec3 *pSrc, Vec3 *pDst)
-{
-  s64 t = ((s64) pSrc->y) * pSrc->y;
-  s32 s;
-  s64 d;
-  t += ((s64) pSrc->x) * *(volatile s32 *)&pSrc->x;
-  t += ((s64) pSrc->z) * pSrc->z;
-  *((volatile u16 *) 0x04000280) = 2;
-  *((volatile u64 *) 0x04000290) = ((u64) 1) << 56;
-  *((volatile u64 *) 0x04000298) = t;
-  *((volatile u16 *) 0x040002b0) = 1;
-  *((volatile u64 *) 0x040002b8) = t << 2;
-  while ((*((volatile u16 *) 0x040002b0)) & 0x8000)
-  {
-  }
-
-  s = *((volatile s32 *) 0x040002b4);
-  while ((*((volatile u16 *) 0x04000280)) & 0x8000)
-  {
-  }
-
-  d = (*((volatile s64 *) 0x040002a0)) * s;
-  pDst->x = (s32) (((d * pSrc->x) + (((s64) 1) << 44)) >> 45);
-  pDst->y = (s32) (((d * pSrc->y) + (((s64) 1) << 44)) >> 45);
-  pDst->z = (s32) (((d * pSrc->z) + (((s64) 1) << 44)) >> 45);
+#pragma opt_load_motion off
+void func_02002274(const Vec3 *pSrc, Vec3 *pDst) {
+s64 t=(s64)pSrc->y*pSrc->y;
+s32 s;
+s64 d;
+t+=(s64)pSrc->x * *(volatile s32 *)&pSrc->x;
+t+=(s64)pSrc->z*pSrc->z;
+*(volatile u16 *)0x04000280=2;
+*(volatile u64 *)0x04000290=(u64)1<<56;
+*(volatile u64 *)0x04000298=t;
+*(volatile u16 *)0x040002b0=1;
+*(volatile u64 *)0x040002b8=t*4;
+while(*(volatile u16 *)0x040002b0&0x8000){}
+s=*(volatile s32 *)0x040002b4;
+while(*(volatile u16 *)0x04000280&0x8000){}
+d=*(volatile s64 *)0x040002a0*s;
+pDst->x=(s32)((d*pSrc->x+((s64)1<<44))>>45);
+pDst->y=(s32)((d*pSrc->y+((s64)1<<44))>>45);
+pDst->z=(s32)((d*pSrc->z+((s64)1<<44))>>45);
 }
 #pragma pop
 s32 func_02002388(s32 *pointA, s32 *pointB) {

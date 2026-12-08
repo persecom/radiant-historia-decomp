@@ -58,7 +58,7 @@ void func_0207b398(void) {
     u8 *s = *(u8 **)(data_021600f0 + 4);
     u8 *player = *(u8 **)(data_021600ac + 0x68);
     s32 hit;
-    u8 *node;
+    register u8 *node;
     if (s[0] != 0 && *(u16 *)(s + 2) != 0) {
         (*(u16 *)(s + 2))--;
     }
@@ -69,11 +69,11 @@ void func_0207b398(void) {
         if (*(u16 *)(s + 2) == 0xe) {
             hit = 1;
             node = *(u8 **)(s + 4);
-            while (node != NULL) {
+            for (; node; ) {
                 u8 *obj = *(u8 **)(node + 0x2c);
-                u32 id;
+                u16 id;
                 u16 uid;
-                u32 temp_id;
+                s32 temp_id;
                 node = *(u8 **)(node + 0x3c);
                 temp_id=*(u16 *)(obj + 0x8e);
                 id=temp_id;
@@ -132,9 +132,9 @@ void func_0207b398(void) {
                     s32 vx = *(s32 *)(obj + 0);
                     s32 vy = *(s32 *)(obj + 4);
                     s32 vz = *(s32 *)(obj + 8);
-                    s32 tx, ty, tz, px, py, sx, sy;
+                    s32 tz, ty, tx, py, px, sy, sx;
                     u64 inv;
-                    s16 special;
+                    u16 special;
                     void *e;
                     Vec3 pos;
                     tx = m[9] + (s32)(((s64)vx * m[0] + (s64)vy * m[3] + (s64)vz * m[6]) >> 12);
@@ -216,10 +216,11 @@ void func_0207b398(void) {
                         goto remove_event;
                     } else {
                         func_0210d27c(0x4d);
+                        hit = 0;
                     }
                 }
             check_event:
-                if (hit == 0) {
+                if (!hit) {
                     u8 *it = *(u8 **)(gFieldMgr + 0xc4);
                     while (it != NULL) {
                         if (*(u16 *)(it + 0x16) == uid) {

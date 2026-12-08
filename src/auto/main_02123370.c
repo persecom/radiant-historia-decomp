@@ -31,7 +31,7 @@ static inline void G3dGeTranslate_02123a6c(s32 x, s32 y, s32 z) {
 extern void (*data_021560f0[8])(s32 *, u8 *);
 
 #pragma push
-#pragma optimization_level 4
+#pragma opt_propagation off
 void func_02123370(u32 *out, const u32 *in, const u8 *p, u32 flags)
 {
   u8 bits = p[3];
@@ -41,7 +41,7 @@ void func_02123370(u32 *out, const u32 *in, const u8 *p, u32 flags)
     if (bits & 2)
     {
       u32 index = p[1];
-      volatile u32 *map = (u32 *) (data_02170460 + 0xc4);
+      u32 *map = (u32 *) (data_02170460 + 0xc4);
       map[index >> 5] |= 1 << (index & 31);
     }
   }
@@ -57,10 +57,14 @@ void func_02123370(u32 *out, const u32 *in, const u8 *p, u32 flags)
     {
       u32 index = p[1];
       u32 *map = (u32 *) (data_02170460 + 0xc4);
-      map[index >> 5] &= ~(1 << (index & 31));
-      *((volatile u32 *)((u8 *)data_02171270 + (s16)index * 24)) = in[3];
-      *((volatile u32 *)((u8 *)data_02171274 + (s16)index * 24)) = ((volatile u32 *)in)[4];
-      *((volatile u32 *)((u8 *)data_02171278 + (s16)index * 24)) = in[5];
+      u32 old=map[index >> 5];
+ u32 mask=~(1 << (index & 31));
+ s32 offset=(s16)index*24;
+ u32 cacheX=((const volatile u32 *)in)[3]; const u32 *cacheBase=(const u32 *)data_02171270;
+ map[index >> 5]=old&mask;
+      *((volatile u32 *)((u8 *)cacheBase + offset)) = cacheX;
+      *((volatile u32 *)((u8 *)data_02171274 + offset)) = ((volatile u32 *)in)[4];
+      *((volatile u32 *)((u8 *)data_02171278 + offset)) = in[5];
     }
   }
   if (bits & 1)

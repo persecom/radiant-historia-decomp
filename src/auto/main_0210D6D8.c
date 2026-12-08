@@ -336,11 +336,12 @@ extern u32 data_02162658;
 extern void *data_0216267c;
 #pragma push
 #pragma opt_propagation off
+#pragma opt_schedule off
 void func_0210ddfc(void) {
     u8 *cfg = data_02155c84;
     u8 *base = data_0216280c;
-    register void *null = 0;
-    u8 *node, *list1, *list2, *list3, *p;
+    u8 *null = 0;
+    u8 *node, *list2, *list3, *list1, *p;
     s32 v;
 
     if (*(u8 *)base != 0 && *(s32 *)(base + 0x54) == 0 && *(void **)(base + 0x2c) != NULL) {
@@ -452,9 +453,8 @@ void func_0210ddfc(void) {
             }
         }
         {
-          volatile u32 *disp3dcnt = (volatile u32 *)0x04000540;
-          u32 control = *(u32 *)(cfg+0xc);
-          *disp3dcnt = control;
+          volatile unsigned long *disp3dcnt = (volatile u32 *)0x04000540;
+          *disp3dcnt = *(u32 *)(cfg + 0xc);
           *(s32 *)(base + 0x50) = 1;
         }
         func_0200813c(v);
@@ -498,9 +498,9 @@ void func_0210ddfc(void) {
     (*(s32 *)(base + 0x68))++;
     ((u32 *)&gLcgState)[0] = ((u32 *)&gLcgState)[1] * ((u32 *)&gLcgState)[0] + ((u32 *)&gLcgState)[2];
     {
-        u64 *q = (u64 *)&data_02162658;
+        const u64 *q = (u64 *)&data_02162658;
         void *cb = data_0216267c;
-        q[0] = q[1] * q[0] + q[2];
+        *(u64 *)q = q[1] * q[0] + q[2];
         if (cb != NULL && *(void **)((u8 *)cb + 0x24) != NULL)
             func_0210c470();
     }

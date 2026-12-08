@@ -82,11 +82,11 @@ extern void func_020544d8(void *, s32);
 extern void func_020a4c98(s32);
 
 #pragma push
-#pragma optimization_level 4
+#pragma opt_lifetimes off
 void func_02044cfc(void)
 {
     s32 one = 1;
-    s16 one2 = 1;
+    s32 one2 = 1;
     s32 zero = 0;
     u8 *r6 = *(u8 **)(gFieldMgr + 0x40);
     u8 *node;
@@ -94,8 +94,9 @@ void func_02044cfc(void)
 
     if (r6 != NULL) {
         do {
-            u8 * volatile base = data_02160204;
-            flag = zero;
+            volatile s16 barrier = zero;
+            u8 *base = data_02160204;
+            flag = barrier;
             for (node = **(u8 ***)(base + 0x6c); node != NULL; node = *(u8 **)(node + 0xc)) {
                 if (*(u16 *)(r6 + 0x90) == *(u16 *)(node + 4)) {
                     flag = one;

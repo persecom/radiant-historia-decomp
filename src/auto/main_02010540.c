@@ -239,18 +239,22 @@ extern void func_02009008(const void *, void *, u32);
 #pragma optimization_level 2
 #pragma opt_propagation off
 #pragma peephole off
+#pragma opt_lifetimes off
 u32 func_020108d8(u32 arg0, void *arg1, u32 arg2, u32 arg3) {
 u32 ret=arg3,cached_page=data_02145c1c;
-u32 *buf;u32 page,chunk;
+u32 *buf;u32 page,chunk,i;
 while(arg3>0) {
 page=arg2&-0x200;buf=(u32 *)arg1;chunk=0x200;
 if(page==cached_page) buf=data_0215f820;
 else {
 if(page!=arg2 || ((u32)arg1&3)!=0 || arg3<chunk) {buf=data_0215f820;cached_page=page;}
 func_02010738(page);
-fifo_fill_020108d8(buf);
+{u32 ctrl;i=0;do {
+ctrl=*(volatile u32 *)0x040001a4;
+if(ctrl&0x800000) {u32 word=*(volatile u32 *)0x04100010;if(i<0x80){buf[i]=word;i++;}}
+}while(ctrl&0x80000000);}
 }
-if(buf==data_0215f820){u32 off=arg2-page;chunk=0x200-off;if(arg3<=chunk)chunk=arg3;func_02009008((u8 *)data_0215f820+off,arg1,chunk);}
+if(buf==data_0215f820){i=arg2-page;chunk=0x200-i;if(arg3<=chunk)chunk=arg3;func_02009008((u8 *)data_0215f820+i,arg1,chunk);}
 arg1=(u8 *)arg1+chunk;arg2+=chunk;arg3-=chunk;
 }
 func_0201076c();func_02010f58();data_02145c1c=cached_page;return ret;

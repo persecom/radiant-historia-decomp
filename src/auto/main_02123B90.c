@@ -50,13 +50,11 @@ typedef struct { u32 f; } Flags_02123934;
 #pragma pop
 
 #pragma push
-#pragma peephole off
-#pragma push
-#pragma optimization_level 4
+#pragma opt_register_coloring off
 void func_02123b90(u32 *out, s32 *in, u8 *p, u32 flags)
 {
   unsigned long dst = p[1];
-  u32 src = p[2];
+  unsigned long src = p[2];
   u32 *bits;
   if (flags & 4)
   {
@@ -97,16 +95,15 @@ void func_02123b90(u32 *out, s32 *in, u8 *p, u32 flags)
     *((volatile s32 *) (((u8 *) data_0217126c) + (dst * 24))) = (((s64) z) * (*((volatile s32 *) (((u8 *) data_0217126c) + (src * 24))))) >> 12;
     s32 w = in[3];
     u8 *next = (u8 *)data_02171274;
-    u8 *last = (u8 *)data_02171278;
     *((volatile s32 *) (((u8 *) data_02171270) + (dst * 24))) = (((s64) w) * (*((volatile s32 *) (((u8 *) data_02171270) + (src * 24))))) >> 12;
     {
       s32 b = in[4];
-      s32 c = in[5];
       s64 product;
+      s32 c = in[5];
       product = (s64)b * *((volatile s32 *)(next + src * 24));
       *((volatile s32 *)(next + dst * 24)) = product >> 12;
       u32 *o4 = out + 4;
-      *((volatile s32 *) (last + (dst * 24))) = (((s64) c) * (*((volatile s32 *) (last + (src * 24))))) >> 12;
+      *((volatile s32 *) (((u8 *) data_02171278) + (dst * 24))) = (((s64) c) * (*((volatile s32 *) (((u8 *) data_02171278) + (src * 24))))) >> 12;
       func_02008e38(((u8 *) data_02171264) + (src * 24), o4, 24);
     }
   }

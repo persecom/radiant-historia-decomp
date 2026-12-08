@@ -46,7 +46,7 @@ extern void func_020a9610(void *, s32, s32, s32, s32, s32);
 extern void func_020a98ac(void *);
 extern void func_020a98f4(void *);
 #pragma push
-#pragma scheduling off
+#pragma opt_common_subs off
 void func_020cdce8(s32 value, s16 x, s16 y, s16 z, s8 spacing, u16 kind, unsigned char align, u8 count)
 {
   DigitSprite sprite = data_02144678;
@@ -80,7 +80,7 @@ void func_020cdce8(s32 value, s16 x, s16 y, s16 z, s8 spacing, u16 kind, unsigne
       break;
     }
     digits++;
-    { const s32 divisor = 10; n = n / divisor; }
+    n /= 10;
   }
 
   if (digits == 0)

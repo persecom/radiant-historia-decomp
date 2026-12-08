@@ -128,7 +128,7 @@ void func_0204487c(u8 *obj) {
  u8 *node;
  v<<=16;
  node=*(u8 **)(obj+0xb0);
- hi=v>>16;
+ hi=(s32)v>>16;
  n=hi-node[13];
  }
  *(u16 *)(data_02160204+0x6a)=*(u16 *)(*(u8 **)(obj+0xb0)+8)+abs_4487c(n);

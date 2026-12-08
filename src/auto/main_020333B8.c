@@ -42,9 +42,7 @@ extern u8 *func_020ec950(s32);
 extern s32 func_020332c8(u8 *);
 extern void func_020ec548(u8 *);
 #pragma push
-#pragma optimization_level 4
 #pragma opt_dead_assignments off
-#pragma opt_dead_code on
 void func_020333b8(RHArg *arg) {
 typedef struct { s32 x, y, z; } Vec;
 typedef struct { u16 phase; volatile s16 timer; volatile s16 step; volatile s16 delay; u16 flags; u8 pad0a[0xe]; Vec saved; u8 pad24[0xc]; volatile s16 counter; u8 sound; } State;
@@ -227,8 +225,8 @@ for (i = 0; i < 5; i++) {
 s32 threshold; u32 mask; func_020332e8(v); vec.y += 0xa000;
 switch (i) {
 case 0: vec.y += 0xa000; threshold = 15; goto add_xa000;
-case 1: { u8 *camera; s32 cy, cz, cx; vec.y -= 0xa000; camera = (u8 *)data_02160258; vec.x -= 0xa000;
-cx = *(s32 *)(camera + 0xc); cy = *(s32 *)(camera + 0x10); cz = *(s32 *)(camera + 0x14);
+case 1: { u8 *camera; long cx, cy, cz; vec.y -= 0xa000; camera = (u8 *)data_02160258; vec.x -= 0xa000;
+cy = *(s32 *)(camera + 0x10); cx = *(s32 *)(camera + 0xc); cz = *(s32 *)(camera + 0x14);
 threshold = 20; vec.y = cy - 0xa000; vec.z = cz; vec.x = cx - 0xa000; break; }
 case 2: vec.y -= 0xf000; threshold = 21; vec.x += 0x37000; break;
 case 3: vec.y -= 0x19000; threshold = 27; vec.x -= 0x14000; break;

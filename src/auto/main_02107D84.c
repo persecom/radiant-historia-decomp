@@ -73,26 +73,37 @@ extern void func_02107860(void);
 #pragma optimization_level 3
 void func_02107d84(u32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {
-    u8 *p = (u8 *)arg0;
-    s32 idxA = (arg2 >> 4) * 2;
-    s32 a1 = gSinCosTable[idxA + 1];
-    s32 idxB = (arg3 >> 4) * 2;
-    s32 a0 = gSinCosTable[idxA];
-    s32 b0 = gSinCosTable[idxB];
-    s32 b1 = gSinCosTable[idxB + 1];
-    s32 a = (s32)(((s64)arg1 * a1 + 0x800) >> 12);
-    s32 dx = (s32)(((s64)b0 * a + 0x800) >> 12);
-    s32 dy = (s32)(((s64)arg1 * a0 + 0x800) >> 12);
-    s32 dz = (s32)(((s64)b1 * a + 0x800) >> 12);
-    s32 x = *(s32 *)(p + 0x20) - dx;
-    s32 y = *(s32 *)(p + 0x24) + dy;
-    s32 z = *(s32 *)(p + 0x28) + dz;
-    *(s32 *)(p + 0x14) = x;
-    *(s32 *)(p + 0x18) = y;
-    *(s32 *)(p + 0x1c) = z;
-    *(s32 *)(p + 0x90) = arg2;
-    *(s32 *)(p + 0x94) = arg3;
+  u8 *p = (u8 *) arg0;
+  s32 idxA;
+  s32 a1 = gSinCosTable[((arg2 >> 4) * 2) + 1];
+  s32 idxB = (arg3 >> 4) * ((0, 2));
+  s32 a0 = gSinCosTable[(arg2 >> 4) * 2];
+  s32 b0;
+  u8 *new_var;
+  s32 b1 = gSinCosTable[idxB + 1];
+  s32 a = (s32) (((a1 * ((s64) arg1)) + 0x800) >> 12);
+  s32 dx = (s32) (((((s64) gSinCosTable[idxB]) * a) + 0x800) >> 12);
+  u8 *new_var2;
+  s32 dy = (s32) (((((s64) arg1) * a0) + 0x800) >> 12);
+  s32 dz = (s32) (((((s64) b1) * a) + 0x800) >> 12);
+  s32 x = (*((s32 *) (((u8 *) arg0) + 0x20))) - dx;
+  s32 y = (*((s32 *) (p + 0x24))) + dy;
+  unsigned char z = (*((s32 *) (p + 0x28))) + dz;
+  *((s32 *) (p + 0x14)) = x;
+  if ((arg2 >> 4) * 2)
+  {
+  }
+  new_var = p;
+  *((s32 *) (new_var + 0x18)) = y;
+  do
+  {
+    *((s32 *) (new_var + 0x90)) = arg2;
+    *((s32 *) (p + 0x1c)) = z;
+    new_var2 = p + 0x94;
+    *((s32 *) new_var2) = arg3;
     func_02108240();
+  }
+  while (0);
 }
 #pragma pop
 extern u32 data_02162834[];

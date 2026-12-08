@@ -96,7 +96,7 @@ void func_020ebc94(void *,u16,s32);
 #pragma opt_propagation off
 
 #pragma push
-#pragma opt_cse off
+#pragma opt_loop_invariants off
 void func_020eaae0(void)
 {
   Vec_EAAE0 pos;
@@ -254,7 +254,7 @@ void func_020eaae0(void)
         {
           *((u16 *) (node + 0x88)) = 31;
         }
-        *((volatile u32 *) ((u8 *) 0x040004a4 - 0x24)) = *((u16 *) (node + 0x88));
+        *((volatile u32 *) 0x04000480) = *((u16 *) (node + 0x88));
         func_0211a4c0(data_021612c8, 0, 0);
         func_0211a4d4(data_021612c8, *((void **) ((*((u8 **) (obj + 0x58))) + 0x10)), *((void **) ((*((u8 **) (obj + 0x58))) + 0x14)));
         func_02119da4(data_021612c8);

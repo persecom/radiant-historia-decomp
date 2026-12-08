@@ -37,13 +37,13 @@ else if(p[0]==9) enabled=0;
 else if(*(u32 *)(q+0x18)&8) enabled=0;
 else if(*(u16 *)(list+14)&0x200) enabled=0;
 target=*(u8 **)(list+4);
-{
+{ int zero=0;
 if(enabled) {
 if(p[6]==7 || (u8)(p[6]+0xf4)<=4) {
 switch(p[6]) {
 case 7: {
 int two=2;
-*(u32 *)q=0;
+*(u32 *)q=zero;
 if(func_02065c44(p)==1) {
 func_0202c950(*(u16 *)(p+0x38),list,-1);
 q[0x75]=1;
@@ -72,7 +72,7 @@ if(func_0202e468()) obj=func_0202e2e8(); else obj=func_0202e260(0);
 p[0x3b]=func_0202c658(obj);
 }
 }
-*(u32 *)q=0;
+*(u32 *)q=zero;
 if(func_02065c44(p)==1) {
 if((int)p[0x3b]%3==0) {func_0202c950(73,list,-1);p[0x3a]=0;}
 else if((int)p[0x3b]%3==1) {func_0202c950(146,list,-1);p[0x3a]=1;}
@@ -101,7 +101,7 @@ if(func_0202e468()) obj=func_0202e2e8(); else obj=func_0202e260(0);
 p[0x3b]=func_0202c658(obj);
 }
 }
-*(u32 *)q=0;
+*(u32 *)q=zero;
 if(func_02065c44(p)==1) {
 if((int)p[0x3b]/3==0) {func_0202c950(7,list,-1);p[0x3a]=1;}
 else if((int)p[0x3b]/3==1) {func_0202c950(56,list,-1);p[0x3a]=4;}
@@ -129,7 +129,7 @@ if(func_0202e468()) obj=func_0202e2e8(); else obj=func_0202e260(0);
 p[0x3b]=func_0202c658(obj);
 }
 }
-*(u32 *)q=0;
+*(u32 *)q=zero;
 if(func_02065c44(p)==1) {
 if((int)p[0x3b]/3==0) {func_0202c950(63,list,-1);p[0x3a]=1;}
 else  {func_0202c950(504,list,-1);p[0x3a]=4;}
@@ -165,7 +165,7 @@ if(func_0202e468()) obj=func_0202e2e8(); else obj=func_0202e260(0);
 p[0x3b]=func_0202c658(obj);
 }
 }
-*(u32 *)q=0;
+*(u32 *)q=zero;
 if(func_02065c44(p)==1) {
 s16 n=((s8 *)p)[0x3b];
 u32 mask=0;
@@ -234,7 +234,7 @@ else if(**(u8 **)(target+0x118)==0) {
 if(p[7]==9 || p[7]==5 || p[7]==6 || p[7]==11) func_0202ccec(mask,list);
 }
 }
-} else {*(u32 *)q=0;q[0x75]=1;}
+} else {*(u32 *)q=zero;q[0x75]=1;}
 }
 }
 }

@@ -228,6 +228,6 @@ void func_020101f8(void *arg)
   *((u32 *) (p + 4)) = 0;
 
   *((volatile u32 *)(p + 0x18)) = 0;
-  **(u32 **)data_0215f120 = 3;
+  *((u32 *)*(u8 **)(data_0215f120 + *((u8 *)(p + 0x18)))) = 3;
 }
 #pragma pop

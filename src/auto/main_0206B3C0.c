@@ -3,7 +3,7 @@
 
 #pragma push
 #pragma opt_dead_assignments off
-#pragma opt_peephole off
+#pragma opt_peephole on
 void func_0206b3c0(u8*arg){
 #define RH_DEF(N) typedef struct { s8 data[N];} Table##N;
 #define RH_E(N,A) extern const Table##N data_02##A;
@@ -101,7 +101,7 @@ RH_E(96,140684)
 RH_E(90,140508)
 RH_E(24,13feb0)
 RH_E(48,140128)
-  RH_E(162,1408cc)
+RH_E(162,1408cc)
 u16 i=0;
 switch(arg[0x18]){
 case 0x37: RH_C(42,13ffdc,7,0)
@@ -129,7 +129,7 @@ s32 first;
 s32 second;
 if(!empty){
 u32 seed=data_0216263c[1]*data_0216263c[0]+data_0216263c[2];
-unsigned long random=seed;
+u32 random=seed;
 s32 firstVal;
 data_0216263c[0]=seed;
 if((u16)twice!=0)random=(seed>>16)*width;

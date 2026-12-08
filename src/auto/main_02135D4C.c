@@ -72,8 +72,9 @@ extern void *memset(void *, int, unsigned long);
 #pragma push
 #pragma opt_propagation off
 
+void func_02135d4c(s32, u16);
 #pragma push
-#pragma scheduling off
+#pragma opt_register_coloring off
 void func_02135d4c(s32 arg0, u16 arg1)
 {
   u16 eight = 8;

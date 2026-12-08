@@ -53,9 +53,9 @@ u32 func_0203fd08(void) {
     u8 *mgr;
     u8 *obj;
     s32 three = 3;
-    u32 zero = 0;
+    const u32 zero = 0;
     u32 screens;
-    u32 one = 1;
+    unsigned long one = 1;
     u32 two = 2;
     func_0200781c();
     func_02007904();
@@ -118,7 +118,7 @@ u32 func_0203fd08(void) {
                 } else {
                     u32 id = *(u16 *)(obj + 0x8e);
                     if (id > 0x2710 && id < 0x2b01) {
-                        u32 index = *(u16 *)(obj + 0x90);
+                        unsigned long index = *(u16 *)(obj + 0x90);
                         u8 *res;
                         func_020f0154((u16)id);
                         if ((s32)id > 0x2710 && (s32)id < 0x2af8) {
@@ -198,6 +198,7 @@ ticket_ready:
                             amount = ((u32 (*)(u32, u32))func_02020604)(0x3f800000, amount);
                             func_02108d34((u8)(data_02160204[0x111] - 1), amount);
                             func_0210dc88();
+
                             k = (u16)(k - 1);
                         } while (k != 0);
                         func_02108d34((u8)(data_02160204[0x111] - 1), 0x3f800000);

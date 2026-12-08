@@ -75,19 +75,20 @@ extern void func_020e26f0(u32, s32, s32);
 #pragma opt_register_coloring off
 #pragma opt_dead_code off
 #pragma opt_common_subs off
-#pragma scheduling off
+#pragma opt_instruction_scheduling off
 #pragma opt_lifetimes off
-#pragma peephole off
+#pragma opt_peephole off
 void func_02062578(void) {
-    register s32 one asm("r11") = 1;
-    register u8 **pw = &data_02160258;
+/* body extracted for compile_and_diff wrapper; safe to delete after claim */
     const s32 zero = 0;
-    register u8 **pg = &data_02160244;
+    u8 **pw = &data_02160258;
+    register s32 one asm("r11") = 1;
+    u8 **pg = &data_02160244;
     register u8 *work asm("r7") = *(u8 **)*pg;
     s32 flag;
-    s32 two;
+    unsigned long two;
     s32 i;
-    s8 transition; s8 delay;
+    long transition; short delay;
 
     if (*(u32 *)(work + 0xc) == 1) {
         register long index;
@@ -204,7 +205,6 @@ void func_02062578(void) {
         }
         *(u32 *)(work + 0xc) = 0x18;
     }
-
     two = 2;
     if (*(u32 *)(work + 0xc) != 0x12 && *(u32 *)(work + 0xc) != 0x15 &&
         *(u32 *)(work + 0xc) != 0x16 && *(u32 *)(work + 0xc) != 0x10 &&
@@ -390,7 +390,6 @@ void func_02062578(void) {
         }
         break;
     }
-
     case 7: {
         u8 *info = *(u8 **)(*(u8 **)(work + 0x10) + 8);
         u8 *ctx = *(u8 **)(*(u8 **)(work + 0x60) + 0x128);
@@ -524,7 +523,6 @@ void func_02062578(void) {
     case 9:
         *(u32 *)(work + 0xc) = 6;
         break;
-
     case 6:
         switch (work[0x6c]) {
         case 2: {
@@ -671,7 +669,6 @@ void func_02062578(void) {
         }
         break;
     }
-
     case 0x11: {
         u8 *cam = *pw;
         *(s32 *)(cam + 0xc) = 0x244000;
@@ -802,7 +799,7 @@ void func_02062578(void) {
     for (i = 0; i < 3; i++) {
         u8 *entry = func_020d3fac(i);
         if (entry[7] & 1) {
-            u8 *o = func_020dda2c(i);
+            u8 *o = func_020dda2c((u8)i);
             if (o != NULL) {
                 u8 *info = *(u8 **)(o + 0x118);
                 *(s16 *)(info + 0x5a) += 3;

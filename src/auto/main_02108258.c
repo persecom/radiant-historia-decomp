@@ -70,20 +70,7 @@ extern s32 func_02108258(u32);
 
 #pragma opt_register_coloring off
 #pragma opt_dead_code off
-s32 func_02108258(u32 arg0) {
-    u8 *p = (u8 *)arg0;
-    u32 x;
-    u32 z;
-    u32 *out;
-    func_02002128(p + 0x20, p + 0x14, p + 0x48);
-    func_02002274(p + 0x48, p + 0x48);
-    x = *(volatile u32 *)(p + 0x48);
-    z = *(volatile u32 *)(p + 0x50);
-    out = (u32 *)(p + 0x54);
-    out[0] = x;
-    out[2] = z;
-    func_02002274(out, out);
-}
+s32 func_02108258(u32 arg0){u8 *p=(u8 *)arg0;u32 x,z;func_02002128(p+0x20,p+0x14,p+0x48);func_02002274(p+0x48,p+0x48);x=*(volatile u32 *)(p+0x48);z=*(volatile u32 *)(p+0x50);*(u32 *)(p+0x54)=x;*(u32 *)(p+0x5c)=z;func_02002274(p+0x54,p+0x54);}
 extern void func_0210c35c(void *, u32, u32, u32);
 extern void func_0210a76c(void *);
 extern void func_0210aa14(void *);

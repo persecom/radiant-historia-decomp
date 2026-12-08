@@ -280,7 +280,7 @@ void func_02121a8c(s32 *out, s32 pos, u32 *desc, u8 *data)
   u32 index = pos >> 12;
   u8 *p = data + offset;
   u32 end;
-  u8 *new_var = p;
+  u8 *new_var;
   u32 rem;
   u32 a;
   u32 b;

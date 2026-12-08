@@ -272,13 +272,13 @@ void func_0211b584(s32 background, s32 mapFormat, u32 colorMode, u32 width, u32 
 }
 
 #pragma push
-#pragma opt_scheduling off
+#pragma optimization_level 4
 void func_0211b614(void *dst, void *src, s32 sx, s32 sy, s32 dx, s32 dy, s32 dw, s32 dh, s32 w, s32 h) {
     s32 ey = sy + h;
     register u16 *p = (u16 *)src + 6;
     s32 ex = sx + w;
-    s32 sw = (u32)*(u16 *)src >> 3;
     s32 sh = (u32)*(u16 *)((u8*)src+2) >> 3;
+    s32 sw = (u32)*(u16 *)src >> 3;
     s32 yy = dy;
  s32 sw32=sw*32;
     s32 x, xx;
@@ -381,8 +381,9 @@ void func_0211b9e8(void *destination, void *source, s32 sourceX, s32 sourceY, s3
 void func_0211bb3c(const s32 *m, u32 *sprite, const Vec2_bb3c *translation) {
     Vec2_bb3c pos;
     s16 x = (s16)((*sprite & 0x1ff0000) >> 16);
-    register s16 y;
-    s32 mode; unsigned w,h;
+    s16 y;
+    s32 mode;
+ register long w, h;
     if (x > 255) x |= 0xff00;
     pos.x = x << 12;
     y = *sprite & 255;

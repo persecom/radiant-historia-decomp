@@ -400,19 +400,39 @@ void func_0210c094(void *origin, void *firstVertex, void *secondVertex, void *no
 
 extern s32 func_02001fb0(s32, s32);
 #pragma push
-#pragma opt_common_subs off
+#pragma opt_peephole off
 s32 func_0210c0e8(Vec *arg0, Vec *arg1, Vec *arg2, Vec *arg3, Vec *arg4) {
- Vec v; s32 d1,d2,t; s64 x,y,z; s32 sx,sy,sz; register s32 ax,ay,az;
- func_02002128(arg2,arg0,&v);
- d1=func_02002158(&v,arg3);
- d2=func_02002158(arg1,arg3);
- if(0.0==(double)d2)return 0;
- t=func_02001fb0(d1,d2);
- x=(s64)arg1->x*t;y=(s64)arg1->y*t;z=(s64)arg1->z*t;
- sx=(s32)((x+0x800)>>12);sy=(s32)((y+0x800)>>12);sz=(s32)((z+0x800)>>12);
- ax=arg0->x;ay=arg0->y;ax+=sx;az=arg0->z;ay+=sy;az+=sz;
- arg4->x=ax;arg4->y=ay;arg4->z=az;
- return 1;
+    Vec v;
+    s32 d1;
+    s32 d2;
+    s32 t;
+    s64 x, y, z;
+    s32 sx, sy, sz;
+    s32 ax, ay, az;
+
+    func_02002128(arg2, arg0, &v);
+    d1 = func_02002158(&v, arg3);
+    d2 = func_02002158(arg1, arg3);
+    if (0.0 == (double)d2) {
+        return 0;
+    }
+    t = func_02001fb0(d1, d2);
+    x = (s64)arg1->x * t;
+    y = (s64)arg1->y * t;
+    z = (s64)arg1->z * t;
+    sx = (s32)((x + 0x800) >> 12);
+    sy = (s32)((y + 0x800) >> 12);
+    sz = (s32)((z + 0x800) >> 12);
+    ax = arg0->x;
+    ay = arg0->y;
+    ax += sx;
+    az = arg0->z;
+    ay += sy;
+    az += sz;
+    arg4->x = ax;
+    arg4->y = ay;
+    arg4->z = az;
+    return 1;
 }
 #pragma pop
 extern void func_0210c094(void *, void *, void *, void *);

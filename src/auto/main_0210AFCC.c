@@ -95,25 +95,24 @@ extern u32 func_021185b8(void *, s32);
 extern void func_0210af80(void);
 #pragma push
 #pragma optimization_level 4
-#pragma peephole off
-#pragma opt_reorder off
-#pragma opt_lifetimes off
 void func_0210afcc(void *arg) {
     u8 *arg0 = arg;
+    Flags_0210afcc *fl;
     Unk_0210afcc *s = (Unk_0210afcc *)(arg0 + 0x100);
     s32 i;
-    s->flags.bit3 = 0;
-    s->flags.bit1 = 0;
-    s->flags.bit2 = s->flags.bit1;
+    fl = &s->flags;
+    fl->bit3 = 0;
+    fl->bit1 = 0;
+    fl->bit2 = fl->bit1;
     *(u32 *)(arg0 + 0x104) = 0x1000;
     *(u8 *)(arg0 + 0x128) = 0;
-    s->flags.bit0 = 1;
+    fl->bit0 = 1;
     *(u32 *)(arg0 + 0x12c) = 0;
     *(u32 *)(arg0 + 0x130) = 2;
     *(u8 *)(arg0 + 0x134) = 0;
     *(u8 *)(arg0 + 0x135) = 0x1f;
     *(u32 *)(arg0 + 0x138) = 0;
-    *(volatile u16 *)((u8 *)s + 0xa4) &= ~0x100;
+    *(volatile u16 *)fl &= ~0x100;
     *(void **)(arg0 + 0x1a8) = func_0210af80;
     s->unkA2 = 0x3e7;
     for (i = 0; i < 0x10; i++) {

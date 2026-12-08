@@ -129,7 +129,7 @@ void func_020f48fc(void) {
 }
 
 #pragma push
-#pragma opt_schedule off
+#pragma opt_common_subs off
 void func_020f4928(void) {
     u8 *p;
     s32 i;

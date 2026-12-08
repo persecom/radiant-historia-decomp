@@ -17,15 +17,15 @@ extern void func_020c34c8(s32 *, s32, s32, s32, s32, s32, s32, u16);
 
 void func_020e18b4(void);
 #pragma push
-#pragma opt_pointer_aliasing on
+#pragma opt_register_coloring on
 void func_020dff7c(void) {
-    const u8 *p9;
-    register s16 idx;
+    s16 idx;
+    u8 *p9;
     u8 *p5;
     u8 *p6;
     u16 i;
     u32 flags;
-    register s32 one;
+    s32 one;
     u8 *actor;
     s32 pos[3];
 

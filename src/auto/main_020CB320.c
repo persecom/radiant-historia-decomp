@@ -72,9 +72,9 @@ extern void func_020bebc8(u16);
 #pragma scheduling off
 
 #pragma push
-#pragma opt_lifetimes on
+#pragma opt_register_coloring off
 void func_020cb320(void) {
-    u16 stride = 0x50;
+    s32 stride = 0x50;
     s32 two = 2;
     u8 i = 0;
     u8 j;
@@ -84,7 +84,7 @@ void func_020cb320(void) {
     u8 *work;
     void *buf;
     u8 *node;
-    long bestIdx;
+    s32 bestIdx;
     s32 best;
     u32 off;
 
@@ -96,7 +96,7 @@ void func_020cb320(void) {
     data_02162854 = (u32)func_02089578;
     func_020a31c8(0xd);
     {
-        u16 sz = 0x2c;
+        u32 sz = 0x2c;
         func_021167ac(data_02160238 + 0x740, sz);
         func_021167ac(data_02160238 + 0x74c, sz);
         sz = 0x20;
@@ -105,9 +105,9 @@ void func_020cb320(void) {
     }
     *(void **)(data_02160238 + 0x40) = func_020a94b8((s32)data_021512f8);
     {
-        s32 four = 4;
         s32 five = 5;
-        unsigned long zero = 0;
+        s32 four = 4;
+        s32 zero = 0;
 loop16:
         if (i >= 8) goto ge8;
         off = i * stride;

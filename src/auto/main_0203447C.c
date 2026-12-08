@@ -23,7 +23,6 @@ extern void func_020df56c(u8 *, s32);
 void func_020d9ea8(s32, s32);
 #pragma push
 #pragma optimization_level 3
-#pragma opt_scheduling off
 void func_0203447c(u8 *actor) {
 
 typedef struct { s32 x, y, z; } Vec;
@@ -44,7 +43,7 @@ extern s32 data_02170204[];
 u8 *ctx = *(u8 **)(actor + 0x128);
 register u8 *target = *(u8 **)ctx;
 register State *state = *(State **)(ctx + 0x8c);
-s32 zero = 0; s32 next = 0; s32 one = 1; Vec pos; u16 i; u32 *rng;
+register long zero = 0; long next = 0; s32 one = 1; Vec pos; u16 i; u32 *rng;
 switch (state->phase) {
 case 0: {
 Node *node;

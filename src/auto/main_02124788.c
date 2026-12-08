@@ -1,5 +1,6 @@
 /* 45 functions from 0x021241A4 to 0x021251A0 (main), found by ds-decomp. */
 #include "common.h"
+#include "texture_matrix_commands.h"
 
 typedef struct { u32 f[6]; } Row24;
 extern Row24 data_0215617c[];
@@ -34,8 +35,8 @@ extern int func_02124e60(void);
 #pragma scheduling off
 
 #pragma push
-#pragma opt_strength_reduction off
-#pragma opt_instruction_scheduling off
+#pragma opt_register_coloring off
+#pragma scheduling off
 void func_02124788(s32 *__restrict arg0, u8 *__restrict arg1) {
     s32 ty = *(s32 *)(arg1 + 0x28);
     s32 sx = *(s32 *)(arg1 + 0x18);

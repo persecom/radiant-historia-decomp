@@ -29,9 +29,9 @@ extern void func_0210d6a4(s32,s32);
 #pragma opt_loop_invariants off
 
 #pragma push
-#pragma opt_reorder off
+#pragma opt_lifetimes off
 s32 func_020dbd0c(void){
-s32 one=1,zero=0; s32 nine=9;
+register long zero=0; const long one=1;
 data_02162870[0]=zero;
 data_02160204[0x123]=zero;
 data_02160204[0x137]|=1;
@@ -42,7 +42,7 @@ if(*(void **)(data_02160204+0x10c)){func_020de29c(*(void **)(data_02160204+0x10c
 *(volatile u32 *)(data_02160204+0x108)=zero;
 *(volatile u32 *)(data_02160204+0x13c)=zero;
 *(volatile u32 *)&data_02162868[0]=one;*(volatile u32 *)&data_0216bf84=zero;
-data_0216025c[0]=nine;
+data_0216025c[0]=9;
 func_0200781c();
 data_0216025c[2]=zero;
 data_02160668[0]=((u32)func_02007904()<<6)/33514;
@@ -72,7 +72,7 @@ func_020a2c38(*(u16 *)((u8 *)data_0216025c[1]+0x48),0);
 s32 done=0;
 while(1) {
 u32 flags=*(u32 *)((u8 *)data_0216025c[1]+0x60);
-if(flags&4){done=one;data_0216025c[0]=nine;}
+if(flags&4){done=one;data_0216025c[0]=9;}
 else if(flags&8){if(data_02160204[0x7a])func_020414b0();done=one;data_0216025c[0]=15;}
 else if(flags&64){if(data_02160204[0x7a])func_020414b0();done=one;}
 if(*(u32 *)((u8 *)data_0216025c[1]+0x60)&16){done=one;data_0216025c[0]=2;}
