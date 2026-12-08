@@ -82,6 +82,7 @@ extern void func_0201ff80(void);
 #pragma push
 #pragma scheduling off
 #pragma opt_strength_reduction off
+#pragma opt_common_subs off
 void func_0203d970(Vec_0203d970 *pos, s32 unused, s32 index)
 {
   s32 x = pos->x / 65536;
@@ -91,7 +92,7 @@ void func_0203d970(Vec_0203d970 *pos, s32 unused, s32 index)
   Vec_0203d970 v;
   s32 tile;
   s32 zero = 0;
-  long distance;
+  s32 distance;
   s32 angle;
   if (!map)
   {
@@ -163,7 +164,7 @@ void func_0203d970(Vec_0203d970 *pos, s32 unused, s32 index)
       data_02151fca = 0x1900;
     }
     {
-      long minx = table.v[index + 2];
+      register long minx = table.v[index + 2];
       s32 minz = table.v[index + 3];
       long delta = (minx << 12) - pos->x;
  s32 vx = (minx << 12) - delta;
@@ -249,7 +250,7 @@ void func_0203df40(Vec_0203d970 *arg) {
     u16 n;
     register u16 i;
     register unsigned short j;
-    long marker;
+    u16 marker;
     s32 f0, f1, f2, f3;
     s32 d, tmp, delta;
     u16 v, tileId;
