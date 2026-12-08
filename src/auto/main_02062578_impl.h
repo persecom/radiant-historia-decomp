@@ -1,4 +1,4 @@
-    register u8 **pg asm("r10") = &data_02160244;
+    u8 **pg = &data_02160244;
     register s32 one asm("r11") = 1;
     register u8 **pw asm("r4") = &data_02160258;
     register u8 *work asm("r7") = *(u8 **)*pg;
