@@ -330,14 +330,17 @@ state->timer++; if (state->timer > 10) { next = 26; (*(u8 **)data_02160244)[0x6c
 break;
 }
 if (next != 0) func_020331b0((u8 *)state, next);
+rng = data_0216263c;
+{
+s32 lim_neg40 = -40;
+s32 lim_50 = 0x50;
 for (i = 0; i < 6; i++) {
 u8 *obj = func_020dde4c((u16)(i + 1000));
 if (obj != NULL) {
 switch (obj[0x104]) {
 case 0: case 2: case 3: {
-s32 half; s32 val; u16 r; u16 range; u32 *rng;
+s32 half; s32 val; u16 r; u16 range;
 obj[0xa1] |= 2;
-rng = data_0216263c;
 half = *(s32 *)(obj + 0x78) / 2;
 if (half != 0) {
 u32 rval;
@@ -371,13 +374,14 @@ break;
 }
 case 8:
 *(s32 *)(obj + 4) -= *(s32 *)(obj + 0x78);
-  if (*(s32 *)(obj + 4) < -40) { *(s32 *)(obj + 4) = -40; actor_set_anim_state(obj, 9, zero); }
+  if (*(s32 *)(obj + 4) < lim_neg40) { *(s32 *)(obj + 4) = lim_neg40; actor_set_anim_state(obj, 9, zero); }
   if (func_0205bcb0(obj, zero) & 2) { actor_set_anim_state(obj, 9, zero); }
 break;
 case 9:
 *(s32 *)(obj + 4) -= *(s32 *)(obj + 0x78);
-if (*(s32 *)(obj + 4) < 0x50) *(s32 *)(obj + 4) = 0x50;
+if (*(s32 *)(obj + 4) < lim_50) *(s32 *)(obj + 4) = lim_50;
 break;
+}
 }
 }
 }
