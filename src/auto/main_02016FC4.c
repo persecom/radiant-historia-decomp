@@ -67,11 +67,7 @@ f64 func_02016fc4(s32 arg0, void *arg1, void *arg2, s32 *arg3, s32 *arg4) {
     f64 value;
     Reader read;
     s32 n;
-    {
-        s32 t = hex_state;
-        s32 *ovf = arg4;
-        *ovf = t;
-    }
+    *arg4 = hex_state;
     ++count;
     read = (Reader)arg1;
     c = read(arg2, 0, 0);
