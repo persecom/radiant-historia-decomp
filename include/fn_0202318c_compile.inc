@@ -1186,14 +1186,13 @@
 
       break;
     }
-          case 0xa1:
-      {
-        u8 *node;
-        u8 *list;
-        s32 value;
-        u16 bits;
-        u16 id;
-        u32 mask;
+                      case 0xa1:
+        {
+          u8 *node;
+          u8 *list;
+          u16 bits;
+          u16 id;
+          u32 mask;
       if (!func_02022fb0((u8 *) arg1))
       {
         break;
