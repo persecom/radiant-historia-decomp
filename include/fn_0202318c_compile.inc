@@ -42,10 +42,10 @@
   u8 *b;
   u8 *other;
   u8 *src;
-  s32 active;
+  s16 active;
   u8 *dst;
   s32 result;
-  u16 op;
+  s32 op;
   a = 0;
   b = 0;
   other = 0;
