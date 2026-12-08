@@ -34,6 +34,7 @@ extern u32 data_021488c4[3];
 #pragma opt_common_subs off
 #pragma opt_strength_reduction on
 #pragma opt_lifetimes on
+#pragma opt_coalescing off
 void func_02098a28(void) {
 s32 a,b,c,zero;
 s16 i,j,k,n; s32 index; u8 *p,*work,*node; s32 id,diff;
