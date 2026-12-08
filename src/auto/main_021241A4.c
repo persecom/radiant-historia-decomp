@@ -57,7 +57,7 @@ out[4]=(-ss*func_02001ff4())>>12;
 #pragma opt_coalescing off
 #pragma opt_lifetimes on
 #pragma opt_reorder off
-#pragma peephole off
+#pragma optimization_level 3
 void func_021242e4(s32 *arg0, u8 *arg1)
 {
 s32 w=*(u16 *)(arg1+0x2c)<<12;
@@ -71,7 +71,7 @@ func_02002058(w,h);
 u16 h2=*(u16 *)(arg1+0x2e);
 s32 w2=*(u16 *)(arg1+0x2c);
 s16 c=*(s16 *)(arg1+0x22);
-register s32 y=-h2<<11;
+s32 y=-h2<<11;
 s16 s=*(s16 *)(arg1+0x20);
 s32 x=-w2<<11;
 s64 a=(s64)c*x;
