@@ -2,8 +2,7 @@
 #include "common.h"
 
 #pragma push
-#pragma optimization_level 3
-#pragma opt_auto_inline off
+#pragma opt_scheduling off
 void func_0206ed38(void)
 {
     extern u8 *data_021600e8;
@@ -109,7 +108,7 @@ void func_0206ed38(void)
     typedef struct { s8 v[3]; } Bytes3;
     typedef struct { Triple v[8]; } Triples8;
     typedef struct { Pose v[8]; } Poses8;
-    register s32 one = 1;
+    register s16 one = 1;
     register Scheduled *scheduled;
     register Effect *e;
     Effect *next;
@@ -162,7 +161,7 @@ void func_0206ed38(void)
 #define ABS(x) ((x) >= 0 ? (x) : -(x))
 #define FX(x) ((s32)(x) * 0x1000)
 #define SCALE(p) do { (p)->sx = (p)->fx >> 12; (p)->sy = (p)->fy >> 12; } while (0)
-#define SET_SCALE(p,xv,yv) do { s32 xx=(xv); s32 yy; (p)->fx=xx; yy=(yv); (p)->fy=yy; (p)->sx=xx>>12; (p)->sy=yy>>12; } while (0)
+#define SET_SCALE(p,xv,yv) do { (p)->fx=(xv); (p)->fy=(yv); SCALE(p); } while (0)
 #define SET_SCALE8(p,xv,yv) do { s32 xx=(xv); s32 yy; (p)->fx=xx; yy=(yv); (p)->fy=yy; (p)->sx=(s8)(xx>>12); (p)->sy=(s8)(yy>>12); } while (0)
 #define SET_SCALE_POS(p,xv,yv) do { s32 xx=(xv); s32 yy; (p)->fx=xx; yy=(yv); (p)->fy=yy; (p)->sx=xx>>12; (p)->sy=yy>>12; (p)->x=xx/2; (p)->y=yy/2; } while (0)
 #define SCALE8(p) do { (p)->sx = (s8)((p)->fx >> 12); (p)->sy = (s8)((p)->fy >> 12); } while (0)
@@ -186,27 +185,27 @@ void func_0206ed38(void)
     }
     if (e == NULL) return;
 
-    { const u16 *src = (const u16 *)data_02140990; u16 *dst = (u16 *)&t0990; u32 n = sizeof(Pairs3) / 4; if (sizeof(Pairs3) >= 16) { do { u16 a=src[0]; dst[1]=src[1]; src+=2; *dst=a; dst+=2; } while (--n); } else t0990 = *(const Pairs3 *)data_02140990; }
-    { const u16 *src = (const u16 *)data_02140bc0; u16 *dst = (u16 *)&t0bc0; u32 n = sizeof(Quads16) / 4; if (sizeof(Quads16) >= 16) { do { u16 a=src[0]; dst[1]=src[1]; src+=2; *dst=a; dst+=2; } while (--n); } else t0bc0 = *(const Quads16 *)data_02140bc0; }
-    { const u16 *src = (const u16 *)data_02140ae0; u16 *dst = (u16 *)&t0ae0; u32 n = sizeof(Pairs16) / 4; if (sizeof(Pairs16) >= 16) { do { u16 a=src[0]; dst[1]=src[1]; src+=2; *dst=a; dst+=2; } while (--n); } else t0ae0 = *(const Pairs16 *)data_02140ae0; }
-    { const u16 *src = (const u16 *)data_02140980; u16 *dst = (u16 *)&t0980; u32 n = sizeof(Shorts4) / 4; if (sizeof(Shorts4) >= 16) { do { u16 a=src[0]; dst[1]=src[1]; src+=2; *dst=a; dst+=2; } while (--n); } else t0980 = *(const Shorts4 *)data_02140980; }
-    { const u16 *src = (const u16 *)data_02140a28; u16 *dst = (u16 *)&t0a28; u32 n = sizeof(Pairs9) / 4; if (sizeof(Pairs9) >= 16) { do { u16 a=src[0]; dst[1]=src[1]; src+=2; *dst=a; dst+=2; } while (--n); } else t0a28 = *(const Pairs9 *)data_02140a28; }
-    { const u16 *src = (const u16 *)data_02140a4c; u16 *dst = (u16 *)&t0a4c; u32 n = sizeof(Pairs9) / 4; if (sizeof(Pairs9) >= 16) { do { u16 a=src[0]; dst[1]=src[1]; src+=2; *dst=a; dst+=2; } while (--n); } else t0a4c = *(const Pairs9 *)data_02140a4c; }
-    { const u16 *src = (const u16 *)data_02140970; u16 *dst = (u16 *)&t0970; u32 n = sizeof(Bytes3) / 4; if (sizeof(Bytes3) >= 16) { do { u16 a=src[0]; dst[1]=src[1]; src+=2; *dst=a; dst+=2; } while (--n); } else t0970 = *(const Bytes3 *)data_02140970; }
-    { const u16 *src = (const u16 *)data_02140aa0; u16 *dst = (u16 *)&t0aa0; u32 n = sizeof(Pairs16) / 4; if (sizeof(Pairs16) >= 16) { do { u16 a=src[0]; dst[1]=src[1]; src+=2; *dst=a; dst+=2; } while (--n); } else t0aa0 = *(const Pairs16 *)data_02140aa0; }
-    { const u16 *src = (const u16 *)data_0214099c; u16 *dst = (u16 *)&t099c; u32 n = sizeof(Pairs4) / 4; if (sizeof(Pairs4) >= 16) { do { u16 a=src[0]; dst[1]=src[1]; src+=2; *dst=a; dst+=2; } while (--n); } else t099c = *(const Pairs4 *)data_0214099c; }
-    { const u16 *src = (const u16 *)data_02140988; u16 *dst = (u16 *)&t0988; u32 n = sizeof(Shorts4) / 4; if (sizeof(Shorts4) >= 16) { do { u16 a=src[0]; dst[1]=src[1]; src+=2; *dst=a; dst+=2; } while (--n); } else t0988 = *(const Shorts4 *)data_02140988; }
-    { const u16 *src = (const u16 *)data_02140a08; u16 *dst = (u16 *)&t0a08; u32 n = sizeof(Pairs8) / 4; if (sizeof(Pairs8) >= 16) { do { u16 a=src[0]; dst[1]=src[1]; src+=2; *dst=a; dst+=2; } while (--n); } else t0a08 = *(const Pairs8 *)data_02140a08; }
-    { const u16 *src = (const u16 *)data_021409bc; u16 *dst = (u16 *)&t09bc; u32 n = sizeof(Pairs4) / 4; if (sizeof(Pairs4) >= 16) { do { u16 a=src[0]; dst[1]=src[1]; src+=2; *dst=a; dst+=2; } while (--n); } else t09bc = *(const Pairs4 *)data_021409bc; }
-    { const u16 *src = (const u16 *)data_021409cc; u16 *dst = (u16 *)&t09cc; u32 n = sizeof(Pairs4) / 4; if (sizeof(Pairs4) >= 16) { do { u16 a=src[0]; dst[1]=src[1]; src+=2; *dst=a; dst+=2; } while (--n); } else t09cc = *(const Pairs4 *)data_021409cc; }
-    { const u16 *src = (const u16 *)data_021409dc; u16 *dst = (u16 *)&t09dc; u32 n = sizeof(Pairs4) / 4; if (sizeof(Pairs4) >= 16) { do { u16 a=src[0]; dst[1]=src[1]; src+=2; *dst=a; dst+=2; } while (--n); } else t09dc = *(const Pairs4 *)data_021409dc; }
-    { const u16 *src = (const u16 *)data_02140974; u16 *dst = (u16 *)&t0974; u32 n = sizeof(Shorts2) / 4; if (sizeof(Shorts2) >= 16) { do { u16 a=src[0]; dst[1]=src[1]; src+=2; *dst=a; dst+=2; } while (--n); } else t0974 = *(const Shorts2 *)data_02140974; }
-    { const u16 *src = (const u16 *)data_021409ec; u16 *dst = (u16 *)&t09ec; u32 n = sizeof(Pairs7) / 4; if (sizeof(Pairs7) >= 16) { do { u16 a=src[0]; dst[1]=src[1]; src+=2; *dst=a; dst+=2; } while (--n); } else t09ec = *(const Pairs7 *)data_021409ec; }
-    { const u16 *src = (const u16 *)data_021409ac; u16 *dst = (u16 *)&t09ac; u32 n = sizeof(Pairs4) / 4; if (sizeof(Pairs4) >= 16) { do { u16 a=src[0]; dst[1]=src[1]; src+=2; *dst=a; dst+=2; } while (--n); } else t09ac = *(const Pairs4 *)data_021409ac; }
-    { const u16 *src = (const u16 *)data_02140978; u16 *dst = (u16 *)&t0978; u32 n = sizeof(Shorts4) / 4; if (sizeof(Shorts4) >= 16) { do { u16 a=src[0]; dst[1]=src[1]; src+=2; *dst=a; dst+=2; } while (--n); } else t0978 = *(const Shorts4 *)data_02140978; }
-    { const u16 *src = (const u16 *)data_02140a70; u16 *dst = (u16 *)&t0a70; u32 n = sizeof(Triples8) / 4; if (sizeof(Triples8) >= 16) { do { u16 a=src[0]; dst[1]=src[1]; src+=2; *dst=a; dst+=2; } while (--n); } else t0a70 = *(const Triples8 *)data_02140a70; }
-    { const u16 *src = (const u16 *)data_02140b20; u16 *dst = (u16 *)&t0b20; u32 n = sizeof(Poses8) / 4; if (sizeof(Poses8) >= 16) { do { u16 a=src[0]; dst[1]=src[1]; src+=2; *dst=a; dst+=2; } while (--n); } else t0b20 = *(const Poses8 *)data_02140b20; }
-    { const u16 *src = (const u16 *)data_02140b70; u16 *dst = (u16 *)&t0b70; u32 n = sizeof(Poses8) / 4; if (sizeof(Poses8) >= 16) { do { u16 a=src[0]; dst[1]=src[1]; src+=2; *dst=a; dst+=2; } while (--n); } else t0b70 = *(const Poses8 *)data_02140b70; }
+    t0990 = *(const Pairs3 *)data_02140990;
+    t0bc0 = *(const Quads16 *)data_02140bc0;
+    t0ae0 = *(const Pairs16 *)data_02140ae0;
+    t0980 = *(const Shorts4 *)data_02140980;
+    t0a28 = *(const Pairs9 *)data_02140a28;
+    t0a4c = *(const Pairs9 *)data_02140a4c;
+    t0970 = *(const Bytes3 *)data_02140970;
+    t0aa0 = *(const Pairs16 *)data_02140aa0;
+    t099c = *(const Pairs4 *)data_0214099c;
+    t0988 = *(const Shorts4 *)data_02140988;
+    t0a08 = *(const Pairs8 *)data_02140a08;
+    t09bc = *(const Pairs4 *)data_021409bc;
+    t09cc = *(const Pairs4 *)data_021409cc;
+    t09dc = *(const Pairs4 *)data_021409dc;
+    t0974 = *(const Shorts2 *)data_02140974;
+    t09ec = *(const Pairs7 *)data_021409ec;
+    t09ac = *(const Pairs4 *)data_021409ac;
+    t0978 = *(const Shorts4 *)data_02140978;
+    t0a70 = *(const Triples8 *)data_02140a70;
+    t0b20 = *(const Poses8 *)data_02140b20;
+    t0b70 = *(const Poses8 *)data_02140b70;
     rng = gLcgState;
 
     do {
@@ -314,7 +313,7 @@ void func_0206ed38(void)
                 p=FIND(i); if(!p) continue;
                 if(!p->active) {
                     if(ABS(RAND(8)-4)==0) {
-                        { const u16 *src=(const u16 *)&t0990; u16 *dst=(u16 *)&copy0990; u32 n=sizeof(t0990)/4; if(sizeof(t0990)>=16){do{dst[1]=src[1];*dst=*src;src+=2;dst+=2;}while(--n);}else copy0990=t0990; }
+                        copy0990=t0990;
                         p->active=one;
                         p->x=FX(copy0990.v[(i)*2]); p->y=FX(copy0990.v[(i)*2+1])-0x18000;
                         p->sy=0;
@@ -345,7 +344,8 @@ void func_0206ed38(void)
             break;
         }
         /* 0x0de8 and 0x0ec0: shared child-effect creation paths. */
-        case 0x33: case 0x35:
+        case 0x33: case 0x35: {
+            register u32 childType;
             if(e->mode==0) {
                 if(e->frame==0) {childType=0x37;goto spawn_id;}
                 if(e->frame==5) {
@@ -372,6 +372,7 @@ void func_0206ed38(void)
                 }
             }
             END_IF(e->frame==26);break;
+        }
         case 0x34:
             if(e->mode==0) {
                 if(e->frame==0) goto spawn39_id;
@@ -400,7 +401,7 @@ void func_0206ed38(void)
         case 1:
             e->y+=0x18000;
             if(e->state==0){for(p=e->particles;p;p=p->next){p->z-=0x8000;p->active=one;p->timer=0x1000;p->phase=RAND(4)+2;p->fx=0;p->fy=0;p->sx=0;p->sy=0;}e->state=one;}
-            if(e->state==1){ { const u16 *src=(const u16 *)&t0bc0; u16 *dst=(u16 *)&copy0bc0; u32 n=sizeof(t0bc0)/4; if(sizeof(t0bc0)>=16){do{dst[1]=src[1];*dst=*src;src+=2;dst+=2;}while(--n);}else copy0bc0=t0bc0; }for(p=e->particles;p;p=p->next){s32 t;DEC_TIMER(p,p->phase);t=0x1000-p->timer;SET_SCALE8(p,(s16)t*copy0bc0.v[p->id].sx,(s16)t*copy0bc0.v[p->id].sy);p->x=(s16)t*copy0bc0.v[p->id].x;p->y=(s16)t*copy0bc0.v[p->id].y;p->x+=0x10000;if(p->timer<0x333){if(p->alpha<4)p->active=0;else p->alpha-=(u8)(p->alpha/4);}}}
+            if(e->state==1){ copy0bc0=t0bc0;for(p=e->particles;p;p=p->next){s32 t;DEC_TIMER(p,p->phase);t=0x1000-p->timer;SET_SCALE8(p,(s16)t*copy0bc0.v[p->id].sx,(s16)t*copy0bc0.v[p->id].sy);p->x=(s16)t*copy0bc0.v[p->id].x;p->y=(s16)t*copy0bc0.v[p->id].y;p->x+=0x10000;if(p->timer<0x333){if(p->alpha<4)p->active=0;else p->alpha-=(u8)(p->alpha/4);}}}
             end_frame32_a:
             END_IF(e->frame>32);break;
         /* 0x133c */
@@ -457,14 +458,14 @@ void func_0206ed38(void)
         case 0x65: {
             u8 i;
             e->y+=0xe000;
-            if(e->state==0){{ const u16 *src=(const u16 *)&t0ae0; u16 *dst=(u16 *)&copy0ae0; u32 n=sizeof(t0ae0)/4; if(sizeof(t0ae0)>=16){do{dst[1]=src[1];*dst=*src;src+=2;dst+=2;}while(--n);}else copy0ae0=t0ae0; }for(i=0;i<16;i++){p=FIND(i);if(p){s16 x=copy0ae0.v[i*2], y=copy0ae0.v[i*2+1];p->x=FX(x);p->y=FX(y);}}e->state=one;}
+            if(e->state==0){copy0ae0=t0ae0;for(i=0;i<16;i++){p=FIND(i);if(p){s16 x=copy0ae0.v[i*2], y=copy0ae0.v[i*2+1];p->x=FX(x);p->y=FX(y);}}e->state=one;}
             if(e->state==1){for(i=0;i<16;i++){p=FIND(i);if(!p)continue;if(p->active==0 && p->phase==0){if(ABS(RAND(8)-4)==0)p->active=one;}else{p->x-=p->x/6;p->y-=p->y/6;p->sx-=(s16)(p->sx/6);p->sy-=(s16)(p->sy/6);if((p->sx<6 && p->sx>-6)||(p->sy<6 && p->sy>-6)){p->active=0;p->phase=one;}}}e->timer++;END_IF(e->timer>32);}
             break;
         }
         /* 0x1cdc */
         case 0x3f: case 0x40: {
             u8 i;
-            if(e->state==0){{ const u16 *src=(const u16 *)&t0980; u16 *dst=(u16 *)&copy0980; u32 n=sizeof(t0980)/4; if(sizeof(t0980)>=16){do{dst[1]=src[1];*dst=*src;src+=2;dst+=2;}while(--n);}else copy0980=t0980; }for(i=0;i<4;i++){p=FIND(i);if(p){p->fx=0;p->fy=0;p->z=FX(copy0980.v[i]);p->active=one;}}e->timer=0x1000;e->state=one;}
+            if(e->state==0){copy0980=t0980;for(i=0;i<4;i++){p=FIND(i);if(p){p->fx=0;p->fy=0;p->z=FX(copy0980.v[i]);p->active=one;}}e->timer=0x1000;e->state=one;}
             if(e->state==1){
                 {u16 decrement;if(e->param==0)decrement=(u16)(e->timer/8);else decrement=(u16)func_0201fb1c(e->timer,e->param);e->timer-=decrement;}
                 for(i=0;i<4;i++){p=FIND(i);if(!p)continue;p->fx=(0x1000-e->timer)*34;p->fy=(0x1000-e->timer)*18;if(i==1)p->fx*=-1;else if(i==2)p->fy*=-1;else if(i==3){p->fx*=-1;p->fy*=-1;}HALF_POS(p);if(e->timer>32){if(i==2||i==3)p->y+=0x1000;if(i==1||i==3)p->x+=0x1000;}SCALE8(p);}
@@ -553,7 +554,7 @@ void func_0206ed38(void)
         case 0x7c: {
             u8 i;
             switch(e->state){
-            case 0:{{ const u16 *src=(const u16 *)&t0970; u16 *dst=(u16 *)&copy0970; u32 n=sizeof(t0970)/4; if(sizeof(t0970)>=16){do{dst[1]=src[1];*dst=*src;src+=2;dst+=2;}while(--n);}else copy0970=t0970; }
+            case 0:{copy0970=t0970;
                 for(i=0;i<3;i++){p=FIND(i);p->active=one;p->dx=copy0970.v[i]*0x4000;p->dy=FX(RAND(2)+3);if(i==1)p->dy+=0x1000;p->sx+=(s16)(RAND(2)-1);p->sy+=(s16)(RAND(2)-1);}
                 for(i=3;i<6;i++){p=FIND(i);p->active=one;p->dx=FX(RAND(16)-8);p->dy=FX(RAND(8)-4);}e->state=one;break;}
             case 1:
@@ -644,14 +645,14 @@ void func_0206ed38(void)
             }
             if(e->state==2){for(i=3;i<6;i++){p=FIND(i);if(p)FADE(p,5);}}
             if(e->timer==2){for(i=6;i<22;i++){if(ABS(RAND(2)-1)!=0)continue;p=FIND(i);if(p){p->active=one;p->timer=0x1000;p->phase=ABS(RAND(6)-3)+3;}}}
-            if(e->timer>=2){{ const u16 *src=(const u16 *)&t0aa0; u16 *dst=(u16 *)&copy0aa0; u32 n=sizeof(t0aa0)/4; if(sizeof(t0aa0)>=16){do{dst[1]=src[1];*dst=*src;src+=2;dst+=2;}while(--n);}else copy0aa0=t0aa0; }for(i=6;i<22;i++){p=FIND(i);if(p&&p->active){DEC_TIMER(p,p->phase);p->x=(0x1000-p->timer)*copy0aa0.v[(i-6)*2];p->y=(0x1000-p->timer)*copy0aa0.v[(i-6)*2+1];if(p->timer<0x500)FADE(p,3);}}}
+            if(e->timer>=2){copy0aa0=t0aa0;for(i=6;i<22;i++){p=FIND(i);if(p&&p->active){DEC_TIMER(p,p->phase);p->x=(0x1000-p->timer)*copy0aa0.v[(i-6)*2];p->y=(0x1000-p->timer)*copy0aa0.v[(i-6)*2+1];if(p->timer<0x500)FADE(p,3);}}}
             goto end_frame32_a;
         }
         /* 0x405c */
         case 0xe: {
             u8 i;
             e->y+=0x18000;
-            if(e->state==0){{ const u16 *src=(const u16 *)&t099c; u16 *dst=(u16 *)&copy099c; u32 n=sizeof(t099c)/4; if(sizeof(t099c)>=16){do{dst[1]=src[1];*dst=*src;src+=2;dst+=2;}while(--n);}else copy099c=t099c; }for(i=0;i<8;i++){p=FIND(i);if(p){p->x=FX(copy099c.v[(i/2)*2]);p->y=FX(copy099c.v[(i/2)*2+1]);SET_SCALE(p,p->fx+(5*(p->fx/10)),p->fy+(5*(p->fy/10)));}}e->state=one;}
+            if(e->state==0){copy099c=t099c;for(i=0;i<8;i++){p=FIND(i);if(p){p->x=FX(copy099c.v[(i/2)*2]);p->y=FX(copy099c.v[(i/2)*2+1]);SET_SCALE(p,p->fx+(5*(p->fx/10)),p->fy+(5*(p->fy/10)));}}e->state=one;}
             if(e->state==1){s16 previous;e->timer++;if(e->timer>=8)e->timer=0;previous=e->timer-1;if(previous<0)previous=7;p=FIND(previous);if(p)p->active=0;p=FIND(e->timer);if(p)p->active=one;}
             goto end_frame32_b;
         }
@@ -669,11 +670,11 @@ void func_0206ed38(void)
             e->y+=0x10000;
             if(e->state==0){for(i=0;i<2;i++){p=FIND(i);if(p){p->active=one;p->x+=0x28000;if(e->param){p->fx*=2;p->fy*=2;}p->timer=0;}}e->phase=one;e->state=one;}
             if(e->state==1){
-                { const u16 *src=(const u16 *)&t0988; u16 *dst=(u16 *)&copy0988; u32 n=sizeof(t0988)/4; if(sizeof(t0988)>=16){do{dst[1]=src[1];*dst=*src;src+=2;dst+=2;}while(--n);}else copy0988=t0988; }
+                copy0988=t0988;
                 for(i=0;i<2;i++){p=FIND(i);if(!p)continue;p->x-=0x10000;if(e->phase==0)p->timer-=(u16)(p->timer/3);else if(e->phase==2)p->timer+=(u16)((0x1000-p->timer)/3);if(p->timer<0x200 && e->phase!=2)e->phase=one;
                     if(e->param==0){p->fx=(0x1000-p->timer)*copy0988.v[i*2];p->fy=(0x1000-p->timer)*copy0988.v[i*2+1];}else{p->fx=(0x1000-p->timer)*(copy0988.v[i*2]+copy0988.v[i*2]/2);p->fy=(0x1000-p->timer)*(copy0988.v[i*2+1]+copy0988.v[i*2+1]/2);}SCALE(p);if(p->sy<2 && p->sy>-2)p->active=0;p->y=p->fy/2;
                 }
-                {{ const u16 *src=(const u16 *)&t0a08; u16 *dst=(u16 *)&copy0a08; u32 n=sizeof(t0a08)/4; if(sizeof(t0a08)>=16){do{dst[1]=src[1];*dst=*src;src+=2;dst+=2;}while(--n);}else copy0a08=t0a08; }for(i=2;i<10;i++){p=FIND(i);if(!p)continue;if(p->active){p->timer-=(u16)(p->timer/4);if(e->param==0){p->x=(0x1000-p->timer)*copy0a08.v[(i-2)*2];p->y=(0x1000-p->timer)*copy0a08.v[(i-2)*2+1];}else{p->x=(0x1000-p->timer)*(copy0a08.v[(i-2)*2]+copy0a08.v[(i-2)*2]/2);p->y=(0x1000-p->timer)*(copy0a08.v[(i-2)*2+1]+copy0a08.v[(i-2)*2+1]/2);}if(e->timer2>6)FADE(p,6);}else{p->active=one;p->timer=0x1000;if(e->param){p->fx+=p->fx/2;p->fy+=p->fy/2;}}SCALE(p);}}
+                {copy0a08=t0a08;for(i=2;i<10;i++){p=FIND(i);if(!p)continue;if(p->active){p->timer-=(u16)(p->timer/4);if(e->param==0){p->x=(0x1000-p->timer)*copy0a08.v[(i-2)*2];p->y=(0x1000-p->timer)*copy0a08.v[(i-2)*2+1];}else{p->x=(0x1000-p->timer)*(copy0a08.v[(i-2)*2]+copy0a08.v[(i-2)*2]/2);p->y=(0x1000-p->timer)*(copy0a08.v[(i-2)*2+1]+copy0a08.v[(i-2)*2+1]/2);}if(e->timer2>6)FADE(p,6);}else{p->active=one;p->timer=0x1000;if(e->param){p->fx+=p->fx/2;p->fy+=p->fy/2;}}SCALE(p);}}
                 e->timer2++;if(e->phase==1){e->timer++;if(e->timer>=3)e->phase=2;}
             }
             goto end_frame32_b;
@@ -697,7 +698,7 @@ void func_0206ed38(void)
                 for(i=4;i<12;i+=4){
                     p=FIND(i);if(!p)continue;
                     if(!p->active){
-                        if(ABS(RAND(4)-2)==0){ s16 x,y; s8 delta;{ const u16 *src=(const u16 *)&t09bc; u16 *dst=(u16 *)&copy09bc; u32 n=sizeof(t09bc)/4; if(sizeof(t09bc)>=16){do{dst[1]=src[1];*dst=*src;src+=2;dst+=2;}while(--n);}else copy09bc=t09bc; }x=(s16)(RAND(40)-20);y=(s16)(RAND(40)-20);delta=(s8)(RAND(10)-5);
+                        if(ABS(RAND(4)-2)==0){ s16 x,y; s8 delta;copy09bc=t09bc;x=(s16)(RAND(40)-20);y=(s16)(RAND(40)-20);delta=(s8)(RAND(10)-5);
                             for(j=i;j<i+4;j++){p=FIND(j);if(!p)continue;k=j-i;p->active=one;SET_SCALE(p,FX((ABS(delta)+8)*(copy09bc.v[(k)*2]/10)),FX((ABS(delta)+8)*(copy09bc.v[(k)*2+1]/10)));p->x=-p->fx/2+FX(x);p->y=p->fy/2+FX(y);p->z=-0x10000;CORNER(p,k);p->dx=(s8)x;p->dy=(s8)y;}
                         }
                     }else{for(j=i;j<i+4;j++){p=FIND(j);if(!p)continue;SET_SCALE(p,p->fx-(p->fx/4),p->fy-(p->fy/4));if(p->fx<0x3000&&p->fx>-0x3000)p->active=0;p->x=-p->fx/2+FX(p->dx);p->y=p->fy/2+FX(p->dy);CORNER(p,j-i);}}
@@ -710,7 +711,7 @@ void func_0206ed38(void)
             u8 i;
             e->y+=0x10000;
             if(e->state==0){
-                { const u16 *src=(const u16 *)&t09cc; u16 *dst=(u16 *)&copy09cc; u32 n=sizeof(t09cc)/4; if(sizeof(t09cc)>=16){do{dst[1]=src[1];*dst=*src;src+=2;dst+=2;}while(--n);}else copy09cc=t09cc; }
+                copy09cc=t09cc;
                 for(i=0;i<4;i++){
                     p=FIND(i);if(!p)continue;
                     if(p->active){if(p->timer>=2)p->active=0;else p->alpha-=10;p->timer++;}
@@ -774,8 +775,8 @@ void func_0206ed38(void)
                         if((s32)e->timer%8==0 && e->frame<20){
                             s16 x, y;
                             s8 d;
-                            { const u16 *src=(const u16 *)&t0974; u16 *dst=(u16 *)&copy0974; u32 n=sizeof(t0974)/4; if(sizeof(t0974)>=16){do{dst[1]=src[1];*dst=*src;src+=2;dst+=2;}while(--n);}else copy0974=t0974; }
-                            { const u16 *src=(const u16 *)&t09dc; u16 *dst=(u16 *)&copy09dc; u32 n=sizeof(t09dc)/4; if(sizeof(t09dc)>=16){do{dst[1]=src[1];*dst=*src;src+=2;dst+=2;}while(--n);}else copy09dc=t09dc; }
+                            copy0974=t0974;
+                            copy09dc=t09dc;
                             x=(s16)(RAND(12)-6);y=(s16)(RAND(6)-3);d=(s8)(RAND(4)-2);
                             for(j=i;j<i+4;j++){
                                 p=FIND(j);if(!p)continue;k=j-i;p->active=one;
@@ -811,7 +812,7 @@ void func_0206ed38(void)
                     if(p->active){
                         DEC_TIMER(p,p->phase);p->x=p->dx*(0x1000-p->timer);p->y=p->dy*(0x1000-p->timer);
                         if(p->timer<0x400)FADE(p,3);
-                        if(e->type==0xb||e->type==0x15){{ const u16 *src=(const u16 *)&t09ec; u16 *dst=(u16 *)&copy09ec; u32 n=sizeof(t09ec)/4; if(sizeof(t09ec)>=16){do{dst[1]=src[1];*dst=*src;src+=2;dst+=2;}while(--n);}else copy09ec=t09ec; }p->sx=copy09ec.v[(i)*2]+(RAND(6)-3);p->sy=copy09ec.v[(i)*2+1]+(RAND(6)-3);}
+                        if(e->type==0xb||e->type==0x15){copy09ec=t09ec;p->sx=copy09ec.v[(i)*2]+(RAND(6)-3);p->sy=copy09ec.v[(i)*2+1]+(RAND(6)-3);}
                     }else if(p->phase==0){
                         p->active=one;
                         do {p->dx=(s8)ABS(RAND(56)-28);p->dy=(s8)ABS(RAND(56)-28);} while(p->dx+p->dy<=20);
@@ -848,7 +849,7 @@ void func_0206ed38(void)
             if(e->state==2)e->state=3;
             if(e->state==3){for(i=5;i<9;i++){p=FIND(i);if(p)p->active=one;}e->timer2=0x1000;e->state=4;}
             if(e->state==4){
-                { const u16 *src=(const u16 *)&t09ac; u16 *dst=(u16 *)&copy09ac; u32 n=sizeof(t09ac)/4; if(sizeof(t09ac)>=16){do{dst[1]=src[1];*dst=*src;src+=2;dst+=2;}while(--n);}else copy09ac=t09ac; }e->timer2-=e->timer2/16;
+                copy09ac=t09ac;e->timer2-=e->timer2/16;
                 for(i=0;i<5;i++){p=FIND(i);if(p){p->active=ABS(RAND(2)-1);p->x=FX(RAND(36)-18);p->y=FX(RAND(36)-18)+0xc000;}}
                 for(i=5;i<9;i++){p=FIND(i);if(p){SET_SCALE_POS(p,(0x1000-e->timer2)*copy09ac.v[(i-5)*2],(0x1000-e->timer2)*copy09ac.v[(i-5)*2+1]);if(e->timer2<0x400)FADE(p,3);}}
                 END_IF(e->frame>60);
@@ -895,7 +896,7 @@ void func_0206ed38(void)
             u8 i;
             e->x+=0x18000;e->y+=0x18000;
             switch(e->state){
-            case 0:{{ const u16 *src=(const u16 *)&t0978; u16 *dst=(u16 *)&copy0978; u32 n=sizeof(t0978)/4; if(sizeof(t0978)>=16){do{dst[1]=src[1];*dst=*src;src+=2;dst+=2;}while(--n);}else copy0978=t0978; }
+            case 0:{copy0978=t0978;
                 for(i=0;i<4;i++){p=FIND(i);p->x=FX(copy0978.v[i]);p->y=p->fy/2;if(i==0)p->sx=256;else if(i==1){p->sx=256;p->y+=0x1000;}else if(i==3)p->y+=0x1000;p->active=one;}e->state=one;break;}
             case 1:
                 for(i=0;i<4;i++){p=FIND(i);p->fy=p->fy*75/100;p->sy=p->fy>>12;p->y=p->fy/2;if(i==1||i==3)p->y+=0x1000;END_IF(p->sy==0);}break;
@@ -906,10 +907,10 @@ void func_0206ed38(void)
         case 0x47: {
             u8 i;
             switch(e->state){
-            case 0:{{ const u16 *src=(const u16 *)&t0a70; u16 *dst=(u16 *)&copy0a70; u32 n=sizeof(t0a70)/4; if(sizeof(t0a70)>=16){do{dst[1]=src[1];*dst=*src;src+=2;dst+=2;}while(--n);}else copy0a70=t0a70; }
+            case 0:{copy0a70=t0a70;
                 for(i=(u8)(e->frame*2);i<e->frame*2+2;i++){p=FIND(copy0a70.v[i].id);if(p){p->active=one;p->x=FX(copy0a70.v[i].x);p->y=FX(copy0a70.v[i].y);}}if(e->frame>=3)e->state=one;break;}
-            case 1:{{ const u16 *src=(const u16 *)&t0b20; u16 *dst=(u16 *)&copy0b20; u32 n=sizeof(t0b20)/4; if(sizeof(t0b20)>=16){do{dst[1]=src[1];*dst=*src;src+=2;dst+=2;}while(--n);}else copy0b20=t0b20; }for(i=0;i<8;i++){p=FIND(copy0b20.v[i].id);if(p){p->x=FX(copy0b20.v[i].x);p->y=FX(copy0b20.v[i].y);p->sx=copy0b20.v[i].sx;p->sy=copy0b20.v[i].sy;}}e->state=4;break;}
-            case 2:{{ const u16 *src=(const u16 *)&t0b70; u16 *dst=(u16 *)&copy0b70; u32 n=sizeof(t0b70)/4; if(sizeof(t0b70)>=16){do{dst[1]=src[1];*dst=*src;src+=2;dst+=2;}while(--n);}else copy0b70=t0b70; }for(i=0;i<8;i++){p=FIND(copy0b70.v[i].id);if(p){p->x=FX(copy0b70.v[i].x);p->y=FX(copy0b70.v[i].y);p->sx=copy0b70.v[i].sx;p->sy=copy0b70.v[i].sy;}}e->state=4;break;}
+            case 1:{copy0b20=t0b20;for(i=0;i<8;i++){p=FIND(copy0b20.v[i].id);if(p){p->x=FX(copy0b20.v[i].x);p->y=FX(copy0b20.v[i].y);p->sx=copy0b20.v[i].sx;p->sy=copy0b20.v[i].sy;}}e->state=4;break;}
+            case 2:{copy0b70=t0b70;for(i=0;i<8;i++){p=FIND(copy0b70.v[i].id);if(p){p->x=FX(copy0b70.v[i].x);p->y=FX(copy0b70.v[i].y);p->sx=copy0b70.v[i].sx;p->sy=copy0b70.v[i].sy;}}e->state=4;break;}
             case 4:for(i=0;i<8;i++){p=FIND(i);if(p){if(p->alpha>=2)p->alpha-=2;else e->finished=one;}}break;
             }
             break;
