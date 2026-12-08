@@ -607,7 +607,6 @@
           u8 *node;
           s32 chance;
             s32 resist;
-          new_var = ((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x78;
           switch (op)
         {
                     case 0x85:
