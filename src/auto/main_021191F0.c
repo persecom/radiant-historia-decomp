@@ -459,7 +459,7 @@ void func_02119c80(u8 *arg0) {
     s32 i;
     s32 z;
     Struct0216f234 *st;
-    unsigned long inv;
+    s32 inv;
     u8 *eb0;
     func_0211c4ec(arg0);
     z = 0;
