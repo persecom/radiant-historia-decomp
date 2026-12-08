@@ -65,9 +65,15 @@ extern void func_02002028(s32);
 extern long long func_02001fd0(void);
 extern s32 func_0210c2f4(void *, void *);
 extern void func_021098ac(void *);
-  static inline s32 DotShift12_02067744(s32 a, s32 ma, s32 b, s32 mb, s32 c, s32 mc) {
-        return (s32)(((long long)a * ma + (long long)b * mb + (long long)c * mc) >> 12);
-    }
+    static inline s32 DotShift12_02067744(s32 a, s32 ma, s32 b, s32 mb, s32 c, s32 mc) {
+          return (s32)(((long long)a * ma + (long long)b * mb + (long long)c * mc) >> 12);
+      }
+  static inline s32 DotShift12YFirst_02067744(s32 y, s32 my, s32 x, s32 mx, s32 z, s32 mz) {
+          long long acc = (long long)y * my;
+          acc += (long long)x * mx;
+          acc += (long long)z * mz;
+          return (s32)(acc >> 12);
+      }
 static inline void ProjectOwner_02067744(s32 ox, s32 oy, s32 oz, s32 *outX, s32 *outY) {
     const s32 *m = data_02170248, *p = data_02170204;
     register s32 z, y;
@@ -89,7 +95,6 @@ static inline void ProjectOwner_02067744(s32 ox, s32 oy, s32 oz, s32 *outX, s32 
     *outX = sx;
     *outY = sy;
 }
-#pragma push
 #pragma opt_lifetimes off
 #pragma scheduling off
 #pragma opt_register_coloring off
@@ -98,13 +103,16 @@ void func_02067744(void)
     s32 draw;
     s32 signX;
     s16 table[10];
-    u32 count = 5;
-    u16 *dst = (u16 *)table;
-    u16 *src = data_0213fc78;
-    register u8 *owner asm("r5");
+    u32 count;
+    u16 *dst;
+    u16 *src;
+    u8 *owner;
     s32 signY;
 
+    src = data_0213fc78;
     owner = *(u8 **)(data_021600e8 + 0x48);
+    dst = (u16 *)table;
+    count = 5;
     do {
         u16 a = src[0];
         u16 b = src[1];
@@ -127,8 +135,7 @@ void func_02067744(void)
             signY = ~0;
 
         if (link) {
-            register u8 *part asm("r6");
-            part = *(u8 **)(owner + 0x54);
+            u8 *part = *(u8 **)(owner + 0x54);
             while (part) {
                 draw = 1;
                 *((volatile u32 *)0x040004a4) =
@@ -139,11 +146,10 @@ void func_02067744(void)
                     s32 screenX;
                     s32 screenY;
 
-                    if (texture == 0) {
+                    if (texture == 0)
                         func_0206753c(*(u16 *)(owner + 0x26) + owner[0x28]);
-                    } else {
+                    else
                         func_0206753c(texture);
-                    }
 
                     table[1] = *(s8 *)(part + 0xc);
                     table[2] = *(s8 *)(part + 0xd);
@@ -285,13 +291,11 @@ void func_02067744(void)
                                         table[6] = (s16)(table[6] + *(s16 *)(*disp + 0x4a));
                                     else
                                         draw = 0;
-                                } else {
+                                } else
                                     draw = 0;
-                                }
                             }
-                        } else {
+                        } else
                             draw = 0;
-                        }
                     }
 
                     switch (owner[0x20]) {
@@ -333,4 +337,3 @@ void func_02067744(void)
 
     *((volatile u32 *)0x040004a4) = 0x1f00c0;
 }
-#pragma pop
