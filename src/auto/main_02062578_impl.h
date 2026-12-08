@@ -631,7 +631,7 @@
             while (o != NULL) {
                 if (*(s32 *)(*(u8 **)(o + 0x118) + 4) <= 0 &&
                     (*(u32 *)(o + 0x80) & 0x800) == 0 && o[0x104] != 6) {
-                    if (!(data_02160260[0x8c] == 1 && *(u16 *)(o + 0x8c) == 1)) {
+                    if (!(data_02160260[0x8c] == one && *(u16 *)(o + 0x8c) == one)) {
                         func_0210d27c(0x29);
                         actor_set_anim_state(o, 6, zero);
                     }
