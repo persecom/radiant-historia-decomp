@@ -300,7 +300,7 @@
           *((s16 *) (((u8 *) dst) + 0xc)) -= (s16) value;
         }
       }
-                              else
+                                              else
           {
             func_0205b710(b, 0x9c);
             func_020db7ec(b);
