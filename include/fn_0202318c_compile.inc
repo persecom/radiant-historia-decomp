@@ -431,7 +431,6 @@
       switch (op)
       {
         case 0x72:
-            new_var = ((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x78;
             id = 0x98;
             mask = 0x80000;
             break;
