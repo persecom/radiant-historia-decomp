@@ -234,7 +234,7 @@ else if(**(u8 **)(target+0x118)==0) {
 if(p[7]==9 || p[7]==5 || p[7]==6 || p[7]==11) func_0202ccec(mask,list);
 }
 }
-} else {*(u32 *)q=zero;q[0x75]=1;}
+} else {*(u32 *)q=0;q[0x75]=1;}
 }
 }
 }
