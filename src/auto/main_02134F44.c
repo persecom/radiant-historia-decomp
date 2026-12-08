@@ -30,7 +30,7 @@ void func_02135abc(u8 *,s16 *,s32);
 void func_02135b1c(u8 *,s16 *,s32,s16 **);
 void func_02137f80(void *,s32,void *,void *);
 #pragma push
-#pragma opt_lifetimes off
+#pragma opt_strength_reduction off
 void func_02134f44(u8 *arg0){
 struct {s16 *ptr;s32 len;} buf[2],rem[2];
 s16 *out[2];
@@ -274,9 +274,10 @@ void func_021357dc(u8 **arg0, u8 arg1) {
 }
 
 #pragma push
-#pragma opt_strength_reduction off
+#pragma opt_lifetimes on
+#pragma opt_register_coloring off
 void func_021357e8(s32 arg0, s32 count, s32 arg2, u32 arg3, s32 arg4, u8 **arg5) {
-    s32 i = 0;
+    register s32 i = 0;
     s32 flag = 0;
 
     while (i < count) {
@@ -394,20 +395,19 @@ void func_02135abc(u8 *stream, s16 *samples, s32 sampleCount) {
 #pragma scheduling off
 void func_02135b1c(u8 *arg0, s16 *arg1, s32 count, s16 **out)
 {
-  s16 *const *slot = (s16 *const *)((u8 *)data_021756d8+0x2b4);
   s16 *new_var2;
-  s16 *left = *slot;
+  s16 *left = *((s16 **) (((u8 *) data_021756d8) + 0x2b4));
   s16 *right;
   u8 *new_var;
   u16 pos;
   s32 i;
   out[0] = left;
-  new_var2 = (*slot) + (*((s32 *) (arg0 + 0xa4)));
+  new_var2 = (*((s16 **) (((u8 *) data_021756d8) + 0x2b4))) + (*((s32 *) (arg0 + 0xa4)));
   right = new_var2;
   out[1] = right;
   pos = *((u16 *) (arg0 + ((unsigned long) 0xa8)));
   new_var = arg0 + 0xa8;
-  for (i = 0; i < count; i++)
+  for (i = 0; ((0, i)) < count; i++)
   {
     s32 v = ((3 * arg1[i]) + (2 * (*((s16 **) (arg0 + 0x9c)))[pos])) >> 2;
     if (v > 32767)
@@ -420,6 +420,9 @@ void func_02135b1c(u8 *arg0, s16 *arg1, s32 count, s16 **out)
       v = -32768;
     }
     left[i] = v;
+    if ((arg0 && arg0) != 0)
+    {
+    }
     v = ((3 * arg1[i]) - (2 * (*((s16 **) (arg0 + 0x9c)))[pos])) >> 2;
     if (v > 32767)
     {
