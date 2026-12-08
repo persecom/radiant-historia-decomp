@@ -12,7 +12,7 @@
     pg = &data_02160244;
     pw = &data_02160258;
     work = *(u8 **)*pg;
-    zero = 0;
+    zero = (s32)((u32)pw - (u32)pw);
     if (*(u32 *)(work + 0xc) == 1) {
         s32 index;
         func_020d3c98(zero);
