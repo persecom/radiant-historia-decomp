@@ -83,7 +83,7 @@ extern u8 * func_020e1ccc();
   extern void func_0210d27c();
       u8 *ui=data_02160110;
     u8 *p=data_02160a74;
-    u8 mode=(*(u8 *)((u8 *)(data_02160260)+(0x95)));
+    s32 mode=(*(u8 *)((u8 *)(data_02160260)+(0x95)));
     signed char zero=0;
     s32 one=1;
     s32 tw=2;
