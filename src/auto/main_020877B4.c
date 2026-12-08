@@ -26,7 +26,7 @@ extern void func_02087f70(void);
 #pragma scheduling off
 
 #pragma push
-#pragma opt_strength_reduction on
+#pragma opt_register_coloring off
 s32 func_020877b4(s32 arg,s16 who){
 u8 *actor;
 s32 all=1;
@@ -36,7 +36,8 @@ s16 i;
 s32 count;
 u8 *entry;
 actor=func_02021f10(func_02085110(((u8 *)data_0216010c)[0x50dc]));
-entry=(u8 *)data_0216010c+arg*64+0x4800;
+entry=(u8 *)data_0216010c+arg*64;
+entry+=0x4800;
 if(*(s16 *)(entry+0x78)!=101)goto not_hp;
 {
 amount=((actor[0x43]*5+(data_02140d10[*(s16 *)(entry+0x76)-1]+((*(u16 *)(actor+0x1c)+*(s16 *)(actor+0x28))*150)/100))*(s32)((u16)((((gLcgState[0]=gLcgState[1]*gLcgState[0]+gLcgState[2])>>16)*4)>>16)+98))/100;
@@ -64,7 +65,7 @@ goto tail;
 not_hp:
 if(*(s16 *)(entry+0x78)!=102)goto tail;
 {
-amount=((actor[0x43]/5+(data_02140ce8[*(s16 *)(entry+0x76)-1]+(*(u16 *)(actor+0x1c)+*(s16 *)(actor+0x28))/20))*(s32)((u16)((((gLcgState[0]=gLcgState[1]*gLcgState[0]+gLcgState[2])>>16)*4)>>16)+98))/100;
+amount=((actor[0x43]/5+((*(u16 *)(actor+0x1c)+*(s16 *)(actor+0x28))/20+data_02140ce8[*(s16 *)(entry+0x76)-1]))*(s32)((u16)((((gLcgState[0]=gLcgState[1]*gLcgState[0]+gLcgState[2])>>16)*4)>>16)+98))/100;
 if(amount>=data_02140d24[*(s16 *)(entry+0x76)-1])amount=(data_02140d24[*(s16 *)(entry+0x76)-1]*(s32)((u16)((((gLcgState[0]=gLcgState[1]*gLcgState[0]+gLcgState[2])>>16)*4)>>16)+98))/100;
 else amount=(amount*(s32)((u16)((((gLcgState[0]=gLcgState[1]*gLcgState[0]+gLcgState[2])>>16)*4)>>16)+98))/100;
 }
