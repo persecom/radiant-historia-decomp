@@ -77,7 +77,7 @@ s32 func_020279b8(u8 *self,u8 *parser) {
  case 3:{
  u8 available[9]={0};Grid_020279b8 order=data_0213ee7c;u32 i;
  for(i=0;i<9;i++)if(func_0202c820(i)==self || !func_0202c820(i))available[i]=1;
- for(i=0;i<16;i++){u8 b,a; a=Random_020279b8(9);b=Random_020279b8(9);u8 *pa=&order.cells[a],*pb=&order.cells[b];u8 tmp=*pb;*pb=*pa;*pa=tmp;}
+ Shuffle_020279b8(order.cells);
  for(i=0;i<9;i++){u8 k=order.cells[i];if(available[k]==1 && func_0202e63c(self,k)){func_0202b3d4(self,k);return 1;}}
  break;
  }
