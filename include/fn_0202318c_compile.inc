@@ -336,8 +336,9 @@
       break;
     }
 
-                      case 0x6a:
+                                  case 0x6a:
         {
+          s32 value;
           s32 chance;
           u16 bits;
         if (!(func_02022fb0((u8 *) arg1) && active))
