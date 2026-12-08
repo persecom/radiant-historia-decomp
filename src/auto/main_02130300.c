@@ -31,83 +31,55 @@ extern s32 func_0212f3fc(void *, s32);
 #pragma opt_strength_reduction off
 void func_02130300(void *bs, u8 *hdr, s32 bit_alloc[][32], s32 scalefactor[][3][32], unsigned long gr, s16 samples[][3][32], s32 *sf_table)
 {
- s32 sb,ch,t;
- s32 sblimit=*(s32 *)(hdr+16);
- s32 nch=*(s32 *)(hdr+4);
- s32 jsbound=*(s32 *)(hdr+20);
+ s32 sb,ch,j;
+ s32 sblimit=*(s32 *)(hdr+16), nch=*(s32 *)(hdr+4), jsbound=*(s32 *)(hdr+20);
  u8 *alloc_tbl=*(u8 **)(hdr+24);
  for(sb=0;sb<sblimit;sb++) {
   for(ch=0;ch<((sb<jsbound)?nch:1);ch++) {
    s32 ba=bit_alloc[ch][sb];
    if(ba) {
-    s32 *entry=(s32 *)(alloc_tbl+sb*0x180+ba*24);
-    s32 c=entry[4],d=entry[5];
-    s32 sf=sf_table[scalefactor[ch][gr][sb]];
+    s32 *entry=(s32 *)(alloc_tbl+sb*384+ba*24);
+    s32 d=entry[5],c=entry[4],sf=sf_table[scalefactor[ch][gr][sb]];
     if(entry[2]==3) {
-     register long bits=entry[1];
+     s32 bits=entry[1];
      if(bits<=8) {
-      s32 code=func_0212f3fc(bs,bits*3);
-      s32 mask=data_0215a07c[bits];
-      s32 a=((c*(code&mask)+d)>>2)*sf;
-      s32 b=((c*(mask&(code>>bits))+d)>>2)*sf;
-      s32 z=((c*((code>>bits)>>bits)+d)>>2)*sf;
+      s32 code=func_0212f3fc(bs,bits*3),mask=data_0215a07c[bits];
+      s32 a=(((c*(code&mask)+d)>>2)*sf);
+      s32 b=(((c*((code>>bits)&mask)+d)>>2)*sf);
+      s32 z=(((c*(code>>(bits*2))+d)>>2)*sf);
       samples[ch][2][sb]=a>>16;
       samples[ch][1][sb]=b>>16;
       samples[ch][0][sb]=z>>16;
      } else {
-      s16 *row;
-      t=func_0212f3fc(bs,bits);
-      samples[ch][0][sb]=((((t*c+d)>>2)*sf)>>16);
-      row=&samples[ch][0][sb];
-      t=func_0212f3fc(bs,bits);
-      row[32]=((((t*c+d)>>2)*sf)>>16);
-      t=func_0212f3fc(bs,bits);
-      row[64]=((((t*c+d)>>2)*sf)>>16);
+      s32 code=func_0212f3fc(bs,bits);
+      samples[ch][0][sb]=((((code*c+d)>>2)*sf)>>16);
+      code=func_0212f3fc(bs,bits);
+      samples[ch][1][sb]=((((code*c+d)>>2)*sf)>>16);
+      code=func_0212f3fc(bs,bits);
+      samples[ch][2][sb]=((((code*c+d)>>2)*sf)>>16);
      }
     } else {
-     s32 steps=entry[0];
+     long steps=entry[0];
      s32 code=func_0212f3fc(bs,entry[1]);
-     if(steps==3) {
-      samples[ch][0][sb]=((((code%3*c+d)>>2)*sf)>>16);
-      code/=3;
-      samples[ch][1][sb]=((((code%3*c+d)>>2)*sf)>>16);
-      code/=3;
-      samples[ch][2][sb]=((((code%3*c+d)>>2)*sf)>>16);
-     } else if(steps==5) {
-      samples[ch][0][sb]=((((code%5*c+d)>>2)*sf)>>16);
-      code/=5;
-      samples[ch][1][sb]=((((code%5*c+d)>>2)*sf)>>16);
-      code/=5;
-      samples[ch][2][sb]=((((code%5*c+d)>>2)*sf)>>16);
-     } else if(steps==9) {
-      samples[ch][0][sb]=((((code%9*c+d)>>2)*sf)>>16);
-      code/=9;
-      samples[ch][1][sb]=((((code%9*c+d)>>2)*sf)>>16);
-      code/=9;
-      samples[ch][2][sb]=((((code%9*c+d)>>2)*sf)>>16);
-     } else {
-      s32 j;
-      for(j=0;j<3;j++) {
-       samples[ch][j][sb]=((((code%steps*c+d)>>2)*sf)>>16);
-       code/=steps;
-      }
-     }
+if(steps==3) {
+ samples[ch][0][sb]=(((((code%3)*c+d)>>2)*sf)>>16); code/=3;
+ samples[ch][1][sb]=(((((code%3)*c+d)>>2)*sf)>>16); code/=3;
+ samples[ch][2][sb]=(((((code%3)*c+d)>>2)*sf)>>16);
+ }else if(steps==5) {
+ samples[ch][0][sb]=(((((code%5)*c+d)>>2)*sf)>>16); code/=5;
+ samples[ch][1][sb]=(((((code%5)*c+d)>>2)*sf)>>16); code/=5;
+ samples[ch][2][sb]=(((((code%5)*c+d)>>2)*sf)>>16);
+ }else if(steps==9) {
+ samples[ch][0][sb]=(((((code%9)*c+d)>>2)*sf)>>16); code/=9;
+ samples[ch][1][sb]=(((((code%9)*c+d)>>2)*sf)>>16); code/=9;
+ samples[ch][2][sb]=(((((code%9)*c+d)>>2)*sf)>>16);
+ }else for(j=0;j<3;j++) {samples[ch][j][sb]=(((((code%steps)*c+d)>>2)*sf)>>16);code/=steps;}
     }
-   } else {
-    samples[ch][0][sb]=0; samples[ch][1][sb]=0; samples[ch][2][sb]=0;
-   }
-   if(nch==2 && sb>=jsbound) {
-    s32 j;
-    for(j=0;j<3;j++) samples[1][j][sb]=samples[0][j][sb];
-   }
+   } else {samples[ch][0][sb]=0;samples[ch][1][sb]=0;samples[ch][2][sb]=0;}
+   if(nch==2 && sb>=jsbound) for(j=0;j<3;j++) samples[1][j][sb]=samples[0][j][sb];
   }
  }
- for(sb=sblimit;sb<32;sb++) {
-  for(ch=0;ch<nch;ch++) {
-   s32 j;
-   for(j=0;j<3;j++) samples[ch][j][sb]=0;
-  }
- }
+ for(sb=sblimit;sb<32;sb++) for(ch=0;ch<nch;ch++) for(j=0;j<3;j++) samples[ch][j][sb]=0;
 }
 #pragma pop
 void func_02130858(u32 *tableAddress, u32 *tableSize) {
