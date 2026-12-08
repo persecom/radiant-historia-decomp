@@ -707,7 +707,7 @@
         break;
     }
     func_0205b01c();
-          for (i = 0; i < 3; i = (u8)(i + 1)) {
+          for (i = 0; i < 3; i++) {
           u8 *entry = func_020d3fac(i);
           if (entry[7] & 1) {
               u8 *o = func_020dda2c(i);
