@@ -49,9 +49,15 @@ typedef struct { u32 f; } Flags_02123934;
 
 #pragma pop
 
+static inline void ScaleTail_02123b90(s32 b, s32 c, u32 src, unsigned long dst) {
+  u8 *next = (u8 *)data_02171274;
+  s64 product = (s64)b * *((volatile s32 *)(next + src * 24));
+  *((volatile s32 *)(next + dst * 24)) = product >> 12;
+  *((volatile s32 *) (((u8 *) data_02171278) + (dst * 24))) = (((s64) c) * (*((volatile s32 *) (((u8 *) data_02171278) + (src * 24))))) >> 12;
+}
+
 #pragma push
 #pragma peephole off
-
 #pragma push
 #pragma optimization_level 4
 void func_02123b90(u32 *out, s32 *in, u8 *p, u32 flags)
@@ -77,6 +83,8 @@ void func_02123b90(u32 *out, s32 *in, u8 *p, u32 flags)
   }
   else
   {
+    s32 c;
+    s32 b;
     s32 x = in[0];
     s32 y = in[1];
     s32 z = in[2];
@@ -100,11 +108,13 @@ void func_02123b90(u32 *out, s32 *in, u8 *p, u32 flags)
     u8 *next = (u8 *)data_02171274;
     *((volatile s32 *) (((u8 *) data_02171270) + (dst * 24))) = (((s64) w) * (*((volatile s32 *) (((u8 *) data_02171270) + (src * 24))))) >> 12;
     {
-      s32 b = in[4];
-      s32 c = in[5];
-      *((volatile s32 *)(next + dst * 24)) = ScaleMul_02123b90(b, (volatile s32 *)(next + src * 24));
+      b = in[4];
+      c = in[5];
+      s64 product;
+      product = (s64)b * *((volatile s32 *)(next + src * 24));
+      *((volatile s32 *)(next + dst * 24)) = product >> 12;
       u32 *o4 = out + 4;
-      *((volatile s32 *) (((u8 *) data_02171278) + (dst * 24))) = ScaleMul_02123b90(c, (volatile s32 *)(((u8 *) data_02171278) + (src * 24)));
+      *((volatile s32 *) (((u8 *) data_02171278) + (dst * 24))) = (((s64) c) * (*((volatile s32 *) (((u8 *) data_02171278) + (src * 24))))) >> 12;
       func_02008e38(((u8 *) data_02171264) + (src * 24), o4, 24);
     }
   }
