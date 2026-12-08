@@ -154,12 +154,10 @@
         }
         case 0x67:
 
-    case 0xa2:
-    {
-      u8 *node;
-      s32 value;
-      s32 cap;
-      if (!(func_02022fb0((u8 *) arg1) && active))
+          case 0xa2:
+      {
+        u8 *node;
+        if (!(func_02022fb0((u8 *) arg1) && active))
       {
         break;
       }
