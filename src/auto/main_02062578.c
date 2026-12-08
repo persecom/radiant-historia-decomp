@@ -71,7 +71,7 @@ extern void func_0205b01c(void);
 extern void *func_020d3fac(u8);
 extern void func_020e26f0(u32, s32, s32);
 #pragma push
-#pragma optimization_level 3
+#pragma optimization_level 2
 #pragma opt_register_coloring off
 #pragma opt_dead_code off
 #pragma opt_common_subs off
@@ -79,18 +79,18 @@ extern void func_020e26f0(u32, s32, s32);
 #pragma opt_lifetimes off
 #pragma peephole off
 void func_02062578(void) {
-      register s32 one asm("r11") = 1;
-      register u8 **pw = &data_02160258;
-      register s32 zero = 0;
-      register u8 **pg = &data_02160244;
-      register u8 *work asm("r7") = *(u8 **)*pg;
-      register s32 flag asm("r6");
-      s16 two;
-      long i;
-      long transition; short delay;
+    register s32 one asm("r11") = 1;
+    register u8 **pw = &data_02160258;
+    const s32 zero = 0;
+    register u8 **pg = &data_02160244;
+    register u8 *work asm("r7") = *(u8 **)*pg;
+    s32 flag;
+    s32 two;
+    s32 i;
+    s8 transition; s8 delay;
 
     if (*(u32 *)(work + 0xc) == 1) {
-        register s32 index;
+        register long index;
         func_020d3c98(zero);
         func_020a5ce4(*(void **)(data_02160a74 + 0x78));
         *(u32 *)(data_02160a74 + 0x58) &= ~0x4000;
@@ -248,7 +248,7 @@ void func_02062578(void) {
     case 2: {
         s32 n = *(s8 *)(work + 0x39);
         s32 cnt = zero;
-        s32 index = cnt;
+        long index = cnt;
         if (n > 0) do {
             u8 *o = func_02062568(*(void **)(work + index * 4 + 0x10));
             u8 st = o[0x104];
@@ -286,10 +286,10 @@ void func_02062578(void) {
             u8 *o;
             u8 *e;
             u8 *info;
-                          s32 invalid = (s32)0x80000000;
-              s32 j = 0;
-              u8 *ui = data_0216011c;
-              s32 normal = two;
+            s32 j = 0;
+            u8 *ui = data_0216011c;
+            s32 normal = two;
+            s32 invalid = (s32)0x80000000;
             if (ui != NULL && ui[0x45] != 0) {
                 ui[0x45]--;
             }
@@ -425,7 +425,7 @@ void func_02062578(void) {
                     if (pos != NULL) {
                         s32 angle = (*(u16 *)(cam + 0x48) >> 4) * 2;
                         s32 y = pos[1] + 0x10000;
-                        register long distance = *(s16 *)(cam + 0x50);
+                        s32 distance = *(s16 *)(cam + 0x50);
                         s32 x = distance * (s32)gSinCosTable[angle + 1] + pos[0];
                         s32 z;
                         s32 *override;
@@ -585,7 +585,7 @@ void func_02062578(void) {
                     if (pos != NULL) {
                         s32 angle = (*(u16 *)(cam + 0x48) >> 4) * 2;
                         s32 y = pos[1] + 0x10000;
-                        register long distance = *(s16 *)(cam + 0x50);
+                        s32 distance = *(s16 *)(cam + 0x50);
                         s32 x = distance * (s32)gSinCosTable[angle + 1] + pos[0];
                         register s32 z = distance * (s32)gSinCosTable[angle] + pos[2];
                         if (y < 0x30000) y = 0x30000;
@@ -649,8 +649,9 @@ void func_02062578(void) {
                 *(s32 *)(cam + 0x14) = z;
             }
         } else {
-            u16 pending = 0;
+            u16 pending;
             func_020db56c();
+            pending = 0;
             o = *(u8 **)(data_02160a6c + 0xb8);
             while (o != NULL) {
                 if (o[0xa2] != 0 && (o[0xa2] & 0x10) == 0) {
