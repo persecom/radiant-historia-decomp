@@ -181,15 +181,15 @@
                 func_020de0a8(o);
             } else if (st == 0x13) {
                 *(u32 *)(info + 0x6c) = zero;
-            } else if (st == 0x12) {
-                u32 flags = *(u32 *)(info + 0x78);
-                u8 *ctx = *(u8 **)(o + 0x128);
-                u8 *e = *(u8 **)(work + index * 4 + 0x10);
-                if ((flags & 0x30) == 0 && (*(u16 *)(e + 0xe) & 0x200) == 0 &&
-                    (*(u32 *)(ctx + 0x18) & 8) == 0) {
-                    cnt++;
-                }
-            }
+                          } else if (st == 0x12) {
+                  u8 *e = *(u8 **)(work + index * 4 + 0x10);
+                  u32 flags = *(u32 *)(info + 0x78);
+                  u8 *ctx = *(u8 **)(o + 0x128);
+                  if ((flags & 0x30) == 0 && (*(u16 *)(e + 0xe) & 0x200) == 0 &&
+                      (*(u32 *)(ctx + 0x18) & 8) == 0) {
+                      cnt++;
+                  }
+              }
         }
         two = one;
         if (*(u16 *)(data_02160080 + 0x16) == 0 && *(s8 *)(work + 0x39) == cnt) {
