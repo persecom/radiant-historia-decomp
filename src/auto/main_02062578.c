@@ -81,13 +81,14 @@ void func_02062578(void) {
     register signed long one = 1;
     register u8 **pw asm("r4") = &data_02160258;
     register u8 **pg asm("r10") = &data_02160244;
-    register unsigned long zero asm("r5") = 0;
+    register unsigned long zero asm("r5");
     register u8 *work asm("r7") = *(u8 **)*pg;
     register signed long flag;
     s32 two;
     s32 i;
     long transition; short delay;
 
+    zero = 0;
     if (*(u32 *)(work + 0xc) == 1) {
         register s32 index;
         func_020d3c98(zero);
