@@ -335,13 +335,13 @@
                     s32 *pos = *(s32 **)(cam + 0x4c);
                     if (pos != NULL) {
                         s32 angle = (*(u16 *)(cam + 0x48) >> 4) * 2;
-                        s32 y = pos[1] + 0x10000;
-                        s32 distance = *(s16 *)(cam + 0x50);
-                        s32 x = distance * gSinCosTable[angle + 1] + pos[0];
-                        s32 z;
-                        s32 *override;
-                        if ((y >> 12) < 0x30) y = 0x30000;
-                        z = distance * gSinCosTable[angle] + pos[2];
+                                                  s32 y = pos[1] + 0x10000;
+                          s32 distance = *(s16 *)(cam + 0x50);
+                          s32 x = distance * (s32)gSinCosTable[angle + 1] + pos[0];
+                          s32 z;
+                          s32 *override;
+                          if ((y >> 12) < 0x30) y = 0x30000;
+                          z = distance * (s32)gSinCosTable[angle] + pos[2];
                                                   override = *(s32 **)(*(u8 *volatile *)pw + 0x58);
                                                                                 if (override != NULL) {
                               s32 ox = override[0];
