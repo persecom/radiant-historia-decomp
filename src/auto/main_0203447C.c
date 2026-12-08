@@ -335,8 +335,9 @@ u8 *obj = func_020dde4c((u16)(i + 1000));
 if (obj != NULL) {
 switch (obj[0x104]) {
 case 0: case 2: case 3: {
-s32 half; s32 val; u16 r; u16 range;
+s32 half; s32 val; u16 r; u16 range; u32 *rng;
 obj[0xa1] |= 2;
+rng = data_0216263c;
 half = *(s32 *)(obj + 0x78) / 2;
 if (half != 0) {
 u32 rval;
