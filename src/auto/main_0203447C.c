@@ -181,6 +181,7 @@ func_0210d27c(0x7a); func_020331d0((u8 *)state, one, one);
 }
 for (i = 0; i < 2; i++) {
 Effect *effect = (Effect *)func_020ec950(i);
+rng = data_0216263c;
 if (i == 0) { effect->x = 0x2e000; effect->y = 0x2d000; }
 else if (i == 1) { effect->x = 0xcb000; effect->y = 0x96000; }
 effect->sx += 0x200; effect->sy += 0x200;
