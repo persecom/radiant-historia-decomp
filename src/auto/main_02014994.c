@@ -40,7 +40,6 @@ extern void func_02013858(u8 *, void *, s32);
 #pragma push
 #pragma optimization_level 4
 #pragma push
-#pragma opt_lifetimes off
 u8 *func_02014994(double value,u8 *end,FormatSpec spec) {
 u8 fmt[4]; Decimal_02014994 num;
 s32 sign,alternate,conversion,precision;
