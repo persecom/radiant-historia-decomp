@@ -38,8 +38,9 @@ extern s32 func_020a2664(s32, s32, s32);
 extern s32 func_020a27a8(s32);
 #pragma optimization_level 3
 #pragma opt_lifetimes on
-#pragma opt_coalescing on
 #pragma opt_dead_code off
+#pragma push
+#pragma opt_coalescing on
 void func_020a18f8(void)
 {
   u8 *p = data_021600b0;
@@ -259,17 +260,14 @@ void func_020a18f8(void)
         {
           goto selection;
         }
-                            {
-            u16 *touch = data_02162908;
-            touchState = touch[2];
-            tx = touch[0];
-            ty = touch[1];
-            extra = touch[3];
-          }
-          pos[0] = tx;
-          pos[1] = ty;
-          pos[2] = touchState;
-          pos[3] = extra;
+        touchState = data_02162908[2];
+        ty = data_02162908[1];
+        tx = data_02162908[0];
+        extra = data_02162908[3];
+        pos[0] = tx;
+        pos[1] = ty;
+        pos[2] = touchState;
+        pos[3] = extra;
         if (touchState == 1)
         {
           p[0x1f3] |= 2;
@@ -499,3 +497,4 @@ void func_020a18f8(void)
   }
 
 }
+#pragma pop
