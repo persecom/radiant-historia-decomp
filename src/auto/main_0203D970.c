@@ -82,6 +82,7 @@ extern void func_0201ff80(void);
 #pragma scheduling off
 #pragma opt_strength_reduction off
 #pragma opt_register_coloring off
+#pragma opt_propagation off
 void func_0203d970(Vec_0203d970 *pos, s32 unused, s32 index)
 {
   s32 x = pos->x / 65536;
@@ -89,7 +90,7 @@ void func_0203d970(Vec_0203d970 *pos, s32 unused, s32 index)
   u8 *map = data_02160aec;
   u8 *state = data_02160098[1];
   Vec_0203d970 v;
-  s32 tile;
+  unsigned long tile;
   s32 zero = 0;
   long distance;
   s32 angle;
@@ -109,8 +110,8 @@ void func_0203d970(Vec_0203d970 *pos, s32 unused, s32 index)
     if (distance > 0xa000)
     {
       s32 a = (angle % 65536) >> 4;
-      s32 cosine = gSinCosTable[(a * 2) + 1];
       s32 sine = gSinCosTable[a * 2];
+ s32 cosine = gSinCosTable[(a * 2) + 1];
       s32 dx = v.x - pos->x;
       s32 dz = v.z - pos->z;
       sine *= 10;
@@ -163,15 +164,13 @@ void func_0203d970(Vec_0203d970 *pos, s32 unused, s32 index)
       data_02151fca = 0x1900;
     }
     {
-      s32 yaw = *((s32 *) (state + 0x24));
       long minx = table.v[index + 2];
       s32 minz = table.v[index + 3];
-      long scaled = minx << 12;
-      long delta = scaled - pos->x;
-      s32 vx = scaled - delta;
-      gCameraYaw = yaw;
-      v.y = zero;
+      long delta = (minx << 12) - pos->x;
+ s32 vx = (minx << 12) - delta;
+      gCameraYaw = *((s32 *) (state + 0x24));
       v.x = vx;
+      v.y = zero;
       v.z = minz << 12;
       if (v.x <= (minx << 12))
         v.x = minx << 12;
