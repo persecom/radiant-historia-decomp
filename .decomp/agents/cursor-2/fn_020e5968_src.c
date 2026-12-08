@@ -81,7 +81,6 @@ extern u8 * func_020e1ccc();
   extern void func_020e9354();
   extern void func_020e9d64();
   extern void func_0210d27c();
-  #endif
   u8 *ui=data_02160110;
   u8 *p=data_02160a74;
   u8 mode=(*(u8 *)((u8 *)(data_02160260)+(0x95)));
