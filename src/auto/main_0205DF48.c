@@ -37,13 +37,13 @@ else if(p[0]==9) enabled=0;
 else if(*(u32 *)(q+0x18)&8) enabled=0;
 else if(*(u16 *)(list+14)&0x200) enabled=0;
 target=*(u8 **)(list+4);
-{ unsigned long zero=0;
+{ int zero=0;
 if(enabled) {
 if(p[6]==7 || (u8)(p[6]+0xf4)<=4) {
 switch(p[6]) {
 case 7: {
 int two=2;
-*(u32 *)q=zero;
+*(u32 *)q=0;
 if(func_02065c44(p)==1) {
 func_0202c950(*(u16 *)(p+0x38),list,-1);
 q[0x75]=1;
