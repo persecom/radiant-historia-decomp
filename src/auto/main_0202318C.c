@@ -347,7 +347,7 @@ s32 func_0202318c(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
                                   case 0x6a:
         {
           s32 value;
-          s32 chance;
+          s16 chance;
           u16 bits;
         if (!(func_02022fb0((u8 *) arg1) && active))
       {
