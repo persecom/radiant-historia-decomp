@@ -50,7 +50,7 @@
             u8 *e = *(u8 **)(work + index * 4 + 0x10);
             if (e != NULL) {
                 u8 *obj = *(u8 **)e;
-                if ((*(u8 **)(obj + 0x118))[0] == 1) {
+                if ((*(u8 **)(obj + 0x118))[0] == one) {
                     func_02096504(*(void **)(e + 0x14), zero, (u16)index, zero);
                     if (*(u32 *)(*(u8 **)(obj + 0x118) + 0x78) & 4) {
                         gLcgState[0] = gLcgState[1] * gLcgState[0] + gLcgState[2];
