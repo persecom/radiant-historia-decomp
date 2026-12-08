@@ -25,8 +25,10 @@ extern void func_0210c5dc(void *);
 extern void func_020eb0f8(void);
 extern s32 func_0209cb14(s32, s32);
 extern s32 func_02064b3c(s32, s32, s32, s32);
+extern void func_021168f8(void *, void *);
 #pragma push
-#pragma opt_lifetimes off
+#pragma scheduling off
+#pragma opt_common_subs off
 void func_020996e0(void) {
     typedef struct { s16 x; s16 y; u16 touch; u16 validity; } Touch;
     extern Touch data_02162908;
@@ -35,13 +37,12 @@ void func_020996e0(void) {
     register u8 *work;
     register s32 sixteen;
     register u8 *entry;
-    register s32 alpha;
+    register s32 row;
+    register unsigned long alpha;
     register unsigned long y;
     register long y2;
-    register s32 row;
-    work = data_02160120;
-    sixteen = 16;
     alpha = 20;
+    work = data_02160120;
     switch (*(u16 *)(work + 0x60)) {
     case 0: func_0209b1c4(); break;
     case 1: func_0209b2b4(); break;
@@ -83,13 +84,13 @@ void func_020996e0(void) {
                 lower = id + 0x22c;
                 x = 12;
                 func_0209ca18(*(void **)(work + 0x79c), *(void **)(work + 0x794), (u16)(node[0] + 10), x, ypos, lower);
-                func_020a8810(*(void **)(work + 0x79c), alpha);
+                func_020a8810(*(void **)(work + 0x79c), 20);
                 ypos = 0xac;
                 func_0209ca18(*(void **)(work + 0x7a0), *(void **)(work + 0x6a0), *(u16 *)(node + 2), x, ypos, lower);
-                func_020a8810(*(void **)(work + 0x7a0), alpha);
+                func_020a8810(*(void **)(work + 0x7a0), 20);
                 x = (s16)(func_020a97e4(*(void **)(work + 0x6a0), *(u16 *)(node + 2)) + 12);
                 func_0209ca18(*(void **)(work + 0x7a0), *(void **)(work + 0x798), *(u16 *)(node + 2), x, ypos, lower);
-                func_020a8810(*(void **)(work + 0x7a0), alpha);
+                func_020a8810(*(void **)(work + 0x7a0), 20);
             }
             break;
         }
@@ -134,13 +135,13 @@ void func_020996e0(void) {
                 lower = id + 0x22c;
                 x = 12;
                 func_0209ca18(*(void **)(work + 0x79c), *(void **)(work + 0x794), (u16)(node[0] + 10), x, 0x9c, lower);
-                func_020a8810(*(void **)(work + 0x79c), alpha);
+                func_020a8810(*(void **)(work + 0x79c), 20);
                 ypos = 0xac;
                 func_0209ca18(*(void **)(work + 0x7a0), *(void **)(work + 0x6a0), *(u16 *)(node + 2), x, ypos, lower);
-                func_020a8810(*(void **)(work + 0x7a0), alpha);
+                func_020a8810(*(void **)(work + 0x7a0), 20);
                 x = (s16)(func_020a97e4(*(void **)(work + 0x6a0), *(u16 *)(node + 2)) + 12);
                 func_0209ca18(*(void **)(work + 0x7a4), *(void **)(work + 0x798), 100, x, ypos, lower);
-                func_020a8810(*(void **)(work + 0x7a4), alpha);
+                func_020a8810(*(void **)(work + 0x7a4), 20);
             }
             break;
         }
@@ -197,6 +198,7 @@ void func_020996e0(void) {
         }
         break;
     }
+    sixteen = 16;
     if (*(s16 *)(work + 0x5a) < sixteen && *(s16 *)(work + 0x5a) != 0) {
         u32 r;
         *(s16 *)(work + 0x5c) = 0;
@@ -298,8 +300,8 @@ void func_020996e0(void) {
         }
     }
     {
-                  u8 *scroll = work + 0x700;
-          volatile s32 index = *(s16 *)(scroll + 0x34);
+        u8 *scroll = work + 0x700;
+        volatile s32 index = *(s16 *)(scroll + 0x34);
         s32 min1, min3, max4;
         s32 max1 = 0x1a9;
         s32 max3 = 0x31e;
@@ -314,19 +316,19 @@ void func_020996e0(void) {
                 { u8 ix=(u8)index; entry = (u8 *)func_0209c8dc(ix); }
                 if (entry != NULL) {
                     s32 a, b, c, d, f, g, h;
-                    register s32 e;
+                    s32 e;
                     u8 *p;
-                                          a = row + 0x62;
-                      p = (u8 *)func_0209c14c((u16)a);
-                      alpha = row * 0x13;
-                      y = alpha + 0x23;
-                      *(s32 *)(p + 0x14) = y;
-                      *(u16 *)(p + 2) &= sixteen;
-                      b = (s16)(row + 0x69);
-                      p = (u8 *)func_0209c14c((u16)b);
-                      c = row + 0x70;
-                      *(u16 *)(p + 2) &= sixteen;
-                      *(s32 *)(p + 0x14) = y;
+                    a = row + 0x62;
+                    p = (u8 *)func_0209c14c((u16)a);
+                    alpha = row * 0x13;
+                    y = alpha + 0x23;
+                    *(s32 *)(p + 0x14) = y;
+                    *(u16 *)(p + 2) &= sixteen;
+                    b = (s16)(row + 0x69);
+                    p = (u8 *)func_0209c14c((u16)b);
+                    c = row + 0x70;
+                    *(u16 *)(p + 2) &= sixteen;
+                    *(s32 *)(p + 0x14) = y;
                     p = (u8 *)func_0209c14c((u16)c);
                     d = row + 0x77;
                     *(u16 *)(p + 2) &= sixteen;
