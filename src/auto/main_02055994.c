@@ -25,6 +25,21 @@ typedef struct {
     u16 timer;
 } State_02055994;
 
+typedef struct {
+    u8 _0[2];
+    u8 f2;
+    u8 _3[3];
+    s16 f6;
+    s16 f8;
+    s16 f10;
+    s16 f12;
+    u8 _14[2];
+    s16 f16;
+    s16 f18;
+    u8 _20[4];
+    s32 f24;
+} Entry_02055994;
+
 extern u8 *data_021600ac;
 extern u8 *data_021600c0;
 extern u32 data_02155c3c;
