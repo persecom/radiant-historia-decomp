@@ -94,11 +94,11 @@ s32 func_020ecac8(u8 *self, s32 id)
     data_02160ab8[1] = func_0210cd20(stream, zero);
     data_02160ab8[2] = func_0210cd20(stream, zero);
   }
-  if ((data_02160ab8[0] && new_var[1]) && new_var[2])
+  if ((data_02160ab8[0] && data_02160ab8[1]) && data_02160ab8[2])
   {
     func_02005e80(a, data_02151b0c, data_02160ab8[0]);
-    func_02005e80(b, data_02151b28, new_var[1]);
-    func_02005e80(c, data_02151b48, new_var[2]);
+    func_02005e80(b, data_02151b28, data_02160ab8[1]);
+    func_02005e80(c, data_02151b48, data_02160ab8[2]);
     if (!func_02108620(*((void **) self), a, b, c, zero))
     {
       return zero;
@@ -147,7 +147,6 @@ s32 func_020ecac8(u8 *self, s32 id)
   *((u8 **) (self + 16)) = *((u8 **) (resource + 16));
   return 1;
 }
-#pragma pop
 extern char data_02151b6c[];
 extern char data_02151b84[];
 extern char data_02151ba4[];
