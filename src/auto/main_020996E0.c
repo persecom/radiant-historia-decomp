@@ -1,4 +1,5 @@
 /* 1 function from 0x020996E0 to 0x0209A548 (main), found by ds-decomp. */
+/* extract-probe */
 #include "common.h"
 
 extern u8 *data_02160120;
@@ -27,21 +28,22 @@ extern s32 func_0209cb14(s32, s32);
 extern s32 func_02064b3c(s32, s32, s32, s32);
 extern void func_021168f8(void *, void *);
 #pragma push
-#pragma scheduling off
+#pragma optimization_level 4
 void func_020996e0(void) {
     typedef struct { s16 x; s16 y; u16 touch; u16 validity; } Touch;
     extern Touch data_02162908;
     extern u16 data_021628fa;
     extern void *func_0209c8dc(u32);
     register u8 *work;
-    register s32 sixteen;
+    s32 sixteen;
     register u8 *entry;
-    register s32 row;
-    register unsigned long alpha;
+    register s32 alpha;
     register unsigned long y;
     register long y2;
-    alpha = 20;
+    register s32 row;
     work = data_02160120;
+    sixteen = 16;
+    alpha = 20;
     switch (*(u16 *)(work + 0x60)) {
     case 0: func_0209b1c4(); break;
     case 1: func_0209b2b4(); break;
@@ -83,13 +85,13 @@ void func_020996e0(void) {
                 lower = id + 0x22c;
                 x = 12;
                 func_0209ca18(*(void **)(work + 0x79c), *(void **)(work + 0x794), (u16)(node[0] + 10), x, ypos, lower);
-                func_020a8810(*(void **)(work + 0x79c), 20);
+                func_020a8810(*(void **)(work + 0x79c), alpha);
                 ypos = 0xac;
                 func_0209ca18(*(void **)(work + 0x7a0), *(void **)(work + 0x6a0), *(u16 *)(node + 2), x, ypos, lower);
-                func_020a8810(*(void **)(work + 0x7a0), 20);
+                func_020a8810(*(void **)(work + 0x7a0), alpha);
                 x = (s16)(func_020a97e4(*(void **)(work + 0x6a0), *(u16 *)(node + 2)) + 12);
                 func_0209ca18(*(void **)(work + 0x7a0), *(void **)(work + 0x798), *(u16 *)(node + 2), x, ypos, lower);
-                func_020a8810(*(void **)(work + 0x7a0), 20);
+                func_020a8810(*(void **)(work + 0x7a0), alpha);
             }
             break;
         }
@@ -134,13 +136,13 @@ void func_020996e0(void) {
                 lower = id + 0x22c;
                 x = 12;
                 func_0209ca18(*(void **)(work + 0x79c), *(void **)(work + 0x794), (u16)(node[0] + 10), x, 0x9c, lower);
-                func_020a8810(*(void **)(work + 0x79c), 20);
+                func_020a8810(*(void **)(work + 0x79c), alpha);
                 ypos = 0xac;
                 func_0209ca18(*(void **)(work + 0x7a0), *(void **)(work + 0x6a0), *(u16 *)(node + 2), x, ypos, lower);
-                func_020a8810(*(void **)(work + 0x7a0), 20);
+                func_020a8810(*(void **)(work + 0x7a0), alpha);
                 x = (s16)(func_020a97e4(*(void **)(work + 0x6a0), *(u16 *)(node + 2)) + 12);
                 func_0209ca18(*(void **)(work + 0x7a4), *(void **)(work + 0x798), 100, x, ypos, lower);
-                func_020a8810(*(void **)(work + 0x7a4), 20);
+                func_020a8810(*(void **)(work + 0x7a4), alpha);
             }
             break;
         }
@@ -197,7 +199,6 @@ void func_020996e0(void) {
         }
         break;
     }
-    sixteen = 16;
     if (*(s16 *)(work + 0x5a) < sixteen && *(s16 *)(work + 0x5a) != 0) {
         u32 r;
         *(s16 *)(work + 0x5c) = 0;
@@ -312,10 +313,10 @@ void func_020996e0(void) {
             min3 = max3 - 0x61;
             max4 = max1 - 0x9a;
             do {
-                { u8 ix=(u8)index; entry = (u8 *)func_0209c8dc(ix); }
+                entry = (u8 *)func_0209c8dc((u8)index);
                 if (entry != NULL) {
                     s32 a, b, c, d, f, g, h;
-                    s32 e;
+                    register s32 e;
                     u8 *p;
                     a = row + 0x62;
                     p = (u8 *)func_0209c14c((u16)a);
