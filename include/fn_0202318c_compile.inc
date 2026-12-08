@@ -657,7 +657,7 @@
         {
           if (bits & 1)
           {
-            if ((*((u32 *) new_var)) & mask)
+            if ((*((u32 *) status_flags)) & mask)
           {
             node = func_02022558(list, id);
             if (node && ((*((s8 *) (((u8 *) node) + 2))) <= (*((s16 *) (((u8 *) arg1) + 2)))))
