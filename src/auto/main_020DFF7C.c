@@ -19,7 +19,7 @@ void func_020e18b4(void);
 #pragma push
 #pragma opt_dead_code off
 void func_020dff7c(void) {
-    register s16 idx asm("r8");
+    signed short int idx;
     char *p9;
     u8 *p5;
     u8 *p6;
