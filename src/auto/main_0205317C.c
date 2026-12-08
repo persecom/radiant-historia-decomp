@@ -357,7 +357,7 @@ void func_02053824(u8 *p) {
             *(u16 *)(ctx + 6) = 2;
             func_0205440c(p, 1);
             func_020477dc(p, 2, 1);
-            return;
+            break;
         }
     case 0x2a: case 0x2b: case 0x2c:
         if (*(u16 *)(ctx + 6) == 1) {

@@ -46,7 +46,7 @@ extern const Unk20 data_021420b0;
 #pragma opt_lifetimes off
 
 #pragma push
-#pragma opt_propagation off
+#pragma optimization_level 4
 void func_0209bfa0(s32 val,s32 x,s32 y,s32 arg3,u8 flag) {
 Unk20 buf=data_021420d8;
 *(volatile u32 *)0x40004a4=0x1f0080;

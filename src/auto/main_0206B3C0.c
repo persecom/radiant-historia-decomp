@@ -359,7 +359,7 @@ case 0x0d: RH_CF(48,140098,8,0x38)
 case 0x81:
 {
 RH_T(36,13ff8c)
-u16 choice;
+unsigned long choice;
 RH_R(choice,6)
 RH_N(choice)
 RH_F(13ff8c)

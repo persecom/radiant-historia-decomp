@@ -83,16 +83,20 @@ extern void func_020a4c98(s32);
 
 #pragma push
 #pragma optimization_level 4
-void func_02044cfc(void) {
-    s32 one = 1, one2 = 1, zero = 0;
+void func_02044cfc(void)
+{
+    s32 one = 1;
+    s16 one2 = 1;
+    s32 zero = 0;
     u8 *r6 = *(u8 **)(gFieldMgr + 0x40);
     u8 *node;
     s32 flag;
-    if (r6) {
+
+    if (r6 != NULL) {
         do {
             u8 * volatile base = data_02160204;
             flag = zero;
-            for (node = **(u8 ***)(base + 0x6c); node; node = *(u8 **)(node + 0xc)) {
+            for (node = **(u8 ***)(base + 0x6c); node != NULL; node = *(u8 **)(node + 0xc)) {
                 if (*(u16 *)(r6 + 0x90) == *(u16 *)(node + 4)) {
                     flag = one;
                     break;
@@ -107,7 +111,7 @@ void func_02044cfc(void) {
                 }
             }
             r6 = *(u8 **)(r6 + 0x13c);
-        } while (r6);
+        } while (r6 != NULL);
     }
     func_020a4c98(0);
     *(u32 *)(data_021600a8[1] + 0x10) = 10;

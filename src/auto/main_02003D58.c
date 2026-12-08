@@ -220,12 +220,13 @@ void func_02004364(void) {
 #pragma optimization_level 1
 void func_0200439c(void) {
 s32 val=func_02005418(); s32 off=val*6;
-u8 *pb=data_0213e4aa; u8 *pa=data_0213e4a8;
+u8 *pa; u8 *pb;
+pb=data_0213e4aa; pa=data_0213e4a8;
 u32 a=*(volatile u16*)(pa+off);
 u8 *pc=data_0213e4ac;
 u32 b=*(volatile u16*)(pb+off);
-volatile u32 *dst=data_0215cd40;
-unsigned long c=*(u16*)(pc+off);
+u32 *dst=data_0215cd40;
+u32 c=*(u16*)(pc+off);
 dst[5]=val; dst[1]=a<<12;
 dst[6]=b<<12; dst[7]=c<<12;
 }

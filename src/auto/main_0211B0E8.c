@@ -274,9 +274,9 @@ void func_0211b584(s32 background, s32 mapFormat, u32 colorMode, u32 width, u32 
 #pragma push
 #pragma optimization_level 4
 void func_0211b614(void *dst, void *src, s32 sx, s32 sy, s32 dx, s32 dy, s32 dw, s32 dh, s32 w, s32 h) {
-    const s32 ey = sy + h;
-    register u16 *p = (u16 *)src + 6;
-    const s32 ex = sx + w;
+    s32 ey = sy + h;
+    u16 * const p = (u16 *)src + 6;
+    s32 ex = sx + w;
     s32 sh = (u32)*(u16 *)((u8*)src+2) >> 3;
     s32 sw = (u32)*(u16 *)src >> 3;
     s32 yy = dy;
@@ -340,16 +340,21 @@ void func_0211b910(s32 backgroundId, u32 screenData, u32 characterData, u32 pale
 
 #pragma push
 #pragma optimization_level 4
-void func_0211b96c(s32 arg0, u16 *arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5, u32 arg6, u32 arg7) {
-    u16 c = arg1[1];
-    u32 flag = 0;
-    u16 a = arg1[3];
-    u16 b = arg1[0];
-    if (arg1[2] != 0) {
-        flag = 1;
-    }
-    func_0211b584(arg0, a, flag, b, c, arg6, arg7);
-    func_0211b910(arg0, (u32)arg1, arg2, arg3, arg4, arg5);
+void func_0211b96c(s32 arg0, u16 *arg1, u32 arg2, u32 arg3, u32 arg4, unsigned long long arg5, u32 arg6, u32 arg7)
+{
+  u32 flag = 0;
+  u16 a = arg1[3];
+  u16 b = arg1[0];
+  u16 *new_var;
+  u16 c;
+  new_var = arg1;
+  if (new_var[2] != 0)
+  {
+    flag = 1;
+  }
+  func_0211b584(arg0, a, flag, b, c, arg6, arg7);
+  func_0211b910(arg0, (u32) arg1, arg2, arg3, arg4, arg5);
+  c = new_var[1];
 }
 #pragma pop
 
@@ -373,12 +378,11 @@ void func_0211b9e8(void *destination, void *source, s32 sourceX, s32 sourceY, s3
 
 #pragma push
 #pragma optimization_level 4
-#pragma optimize_for_space on
 void func_0211bb3c(const s32 *m, u32 *sprite, const Vec2_bb3c *translation) {
     Vec2_bb3c pos;
     s16 x = (s16)((*sprite & 0x1ff0000) >> 16);
     register s16 y;
-    s32 mode, w, h;
+    s32 mode; register s32 w,h;
     if (x > 255) x |= 0xff00;
     pos.x = x << 12;
     y = *sprite & 255;
@@ -407,7 +411,7 @@ void func_0211bb3c(const s32 *m, u32 *sprite, const Vec2_bb3c *translation) {
     h = Height_bb3c(*sprite) >> 1;
     w = Width_bb3c(*sprite) >> 1;
     {
-        long oy = -(h << 12), ox = -(w << 12);
+        s32 oy = -(h << 12), ox = -(w << 12);
         ox += w * m[0]; oy += w * m[1];
         ox += h * m[2]; oy += h * m[3];
         pos.y += oy; pos.x += ox;

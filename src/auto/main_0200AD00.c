@@ -24,7 +24,10 @@ extern s8 data_0215ed78[0x100];
 extern s32 func_02012348(const char *);
 s32 func_0200b77c(const char *str, s32 pos);
 
-#pragma opt_schedule off
+#pragma push
+#pragma optimization_level 4
+#pragma opt_reorder off
+#pragma peephole off
 s32 func_0200ad00(void *arg0, s32 arg1) {
     u8 *arc = arg0;
     u8 *ret = NULL;
@@ -84,3 +87,4 @@ s32 func_0200ad00(void *arg0, s32 arg1) {
     func_0200813c(irq);
     return (s32)ret;
 }
+#pragma pop

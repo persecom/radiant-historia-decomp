@@ -29,14 +29,15 @@ int enabled=1;
 u8 *q=*(u8 **)(arg0+0x128);
 u8 *p=*(u8 **)(q+8);
 u8 *list=*(u8 **)(q+12);
-u8 *target=*(u8 **)(list+4);
-s32 v[3];
+u8 *target;
+volatile u32 v[3];
 if(p[0]==3) enabled=0;
 else if(p[0]==4) enabled=0;
 else if(p[0]==9) enabled=0;
 else if(*(u32 *)(q+0x18)&8) enabled=0;
 else if(*(u16 *)(list+14)&0x200) enabled=0;
-{ int zero=0;
+target=*(u8 **)(list+4);
+{ unsigned long zero=0;
 if(enabled) {
 if(p[6]==7 || (u8)(p[6]+0xf4)<=4) {
 switch(p[6]) {

@@ -120,22 +120,19 @@ extern u32 data_02145914[];
 #pragma push
 #pragma opt_schedule off
 s32 func_0212f3fc(u8 *arg0, s32 arg1) {
-    s32 rem;
-    s32 result;
-    S_0212f3fc *s = (S_0212f3fc *)arg0;
-    if (s->fc < arg1) {
-        func_0212f178(arg0);
-    }
-    if (arg1 > s->fc) {
-        s->f10 += s->fc;
-        s->fc = 0;
-        return 0;
-    }
-    rem = s->fc - arg1;
-    result = data_02145914[arg1] & (s->f8 >> rem);
-    s->fc = rem;
-    s->f10 += arg1;
-    return result;
+s32 rem,result,value;
+if(*(s32 *)(arg0+12)<arg1) func_0212f178(arg0);
+if(arg1>*(s32 *)(arg0+12)) {
+*(s32 *)(arg0+16)+=*(s32 *)(arg0+12);
+*(s32 *)(arg0+12)=0; return 0;
+}
+value=*(s32 *)(arg0+8);
+rem=*(s32 *)(arg0+12)-arg1;
+result=data_02145914[arg1];
+result &= value>>rem;
+*(s32 *)(arg0+12)=rem;
+*(s32 *)(arg0+16)+=arg1;
+return result;
 }
 #pragma pop
 void *func_0212f468(void *arg0) {

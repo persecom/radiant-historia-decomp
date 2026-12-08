@@ -86,22 +86,22 @@ extern s32 data_02162834[];
 #pragma opt_propagation off
 
 #pragma push
-#pragma opt_lifetimes off
+#pragma opt_strength_reduction off
 void func_020ea64c(void)
 {
+  s32 flip;
+  register signed long scale;
   u8 *g;
   u8 *node;
   u8 *obj;
-  void *bank;
-  void *seq;
+  u8 *bank;
+  u8 *seq;
   u8 *v;
-  register unsigned long scale;
   register signed long vis;
   signed long sx;
   s32 saved_scale;
   u8 *new_var2;
   signed long sy;
-  s32 flip;
   register s32 idx;
   signed char new_var;
   struct { u8 b0 : 1; u8 b1 : 1; } *bf;
@@ -156,7 +156,7 @@ flip = 0;
     }
     if (*((s32 *)(node + 0x14)) == 0) {
       s32 step = (*((s32 *)(obj + 0x60))) << data_02162834[0];
-      s32 changed = 0;
+      register unsigned long changed = 0;
       *((s32 *)(node + 0x10)) = 0;
       if (*((s32 *)(obj + 0xc)) != 0) {
         s32 delta = (s32)(((((s64)(*((s32 *)(obj + 0x14)))) * step) + 0x800) >> 12);
@@ -167,12 +167,13 @@ flip = 0;
         while (*((s32 *)(obj + 0xc)) != 0 && *((s32 *)(obj + 0x10)) >= (s32)((*((u16 *)(*((u8 **)new_var2) + 4))) << 12)) {
           s32 ended;
           u8 *cur;
+ s32 direction;
           u8 *base;
           u8 *end;
           changed = 1;
           *((s32 *)(obj + 0x10)) -= (s32)((*((u16 *)(*((u8 **)new_var2) + 4))) << 12);
           *((u8 **)new_var2) += 8;
-          { s32 direction = *((s32 *)(obj + 0x14)) > 0;
+          { direction = *((s32 *)(obj + 0x14)) > 0;
           cur = *((u8 **)new_var2);
           direction ^= *((s32 *)(obj + 0x8));
           seq = *((u8 **)v);

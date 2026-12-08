@@ -70,8 +70,9 @@ extern void func_02129878(void *);
 #pragma scheduling off
 
 #pragma push
+#pragma optimization_level 4
 #pragma opt_lifetimes off
-#pragma opt_instruction_scheduling off
+#pragma opt_cse off
 void func_0212a61c(u8 *p) {
     register s32 rounded, length, blocks, unit, start, count;
     s32 remaining, end, format, limit, span, max;
@@ -85,7 +86,7 @@ void func_0212a61c(u8 *p) {
     limit = rounded / unit;
     rounded = unit - 1 - rounded % unit;
     end = *(s32 *)(p + 0x60);
-    blocks = (unit + (end - start) - 1) / unit;
+    blocks = ((end - start) + unit - 1) / unit;
     span = blocks * unit;
     if (limit < blocks) {
         start += span;

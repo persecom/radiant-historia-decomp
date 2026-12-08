@@ -24,7 +24,8 @@ extern void *func_0200b6b8(void *);
 extern u32 func_02012348(void *);
 extern u8 data_02145c08[];
 #pragma push
-#pragma optimization_level 4
+#pragma opt_reorder off
+#pragma opt_lifetimes off
 s32 func_0200c6b0(u8 *arg0)
 {
   u8 entry[148];
@@ -33,9 +34,10 @@ s32 func_0200c6b0(u8 *arg0)
   u32 id;
   u32 dir;
   u32 i;
-  u32 *new_var;
+
   u32 n;
-  u32 *new_var2;
+  signed long remaining;
+  void *new_var2;
   u32 parent;
   u32 len;
   u8 *dst;
@@ -116,17 +118,17 @@ s32 func_0200c6b0(u8 *arg0)
   dst = *((u8 **) (arg0 + 48));
   *((u16 *) (arg0 + 56)) = len + 1;
   *((u16 *) (arg0 + 58)) = dir;
-  new_var = ctx;
-  sync = (s16)1;
+  parent = (u32) ctx;
+  sync = 1;
   if (dst && ((*((u32 *) (arg0 + 52))) >= ((u32) (*((u16 *) (arg0 + 56))))))
   {
-    n = *((u16 *) (arg0 + 56));
+    remaining = *((u16 *) (arg0 + 56));
     arg0 = func_0200b6b8(arc);
     len = func_02012348(arg0);
     func_02009008(arg0, dst, len);
     pos = 0;
     pos += len;
-    new_var2 = (u32 *) new_var;
+    new_var2 = (u32 *) ((u8 *)parent);
     func_02009008(data_02145c08, dst + pos, 2);
     func_0200c2a8(new_var2, dir);
     if (id != 0x10000)
@@ -134,40 +136,41 @@ s32 func_0200c6b0(u8 *arg0)
       *((void **) (((u8 *) ctx) + 48)) = entry;
       *((u32 *) (((u8 *) ctx) + 52)) = 0;
       {
-        s32 res = func_0200cb40(new_var, 3, sync);
+        s32 res = func_0200cb40(((u8 *)parent), 3, sync);
         while (res == 0)
         {
           if (((*((u32 *) (entry + 12))) == 0) && ((*((u32 *) (entry + 4))) == id))
           {
             break;
           }
-          res = func_0200cb40(new_var, 3, sync);
+          res = func_0200cb40(((u8 *)parent), 3, sync);
         }
 
       }
-      len = (*((u32 *) (entry + 16))) + 1;
-      func_02009008(entry + 20, (dst + n) - len, len);
-      n -= len;
+      id = (*((u32 *) (entry + 16))) + 1;
+      func_02009008(entry + 20, (dst + remaining) - id, id);
+      remaining -= id;
     }
     else
     {
-      (dst + n)[-1] = 0;
-      n--;
+      (dst + remaining)[-1] = 0;
+      remaining--;
     }
+    new_var2 = (void *)((u32)ctx + (dir >> 31));
     while (dir != 0)
     {
-      func_0200c2a8(new_var, *((u32 *) (((u8 *) ctx) + 44)));
+      func_0200c2a8(new_var2, *((u32 *) (((u8 *) ctx) + 44)));
       *((void **) (((u8 *) ctx) + 48)) = entry;
       *((u32 *) (((u8 *) ctx) + 52)) = 0;
-      (dst + n)[-1] = '/';
-      n--;
+      (dst + remaining)[-1] = '/';
+      remaining--;
       while (func_0200cb40(new_var2, 3, sync) == 0)
       {
         if (((*((u32 *) (entry + 12))) != 0) && ((*((u16 *) (entry + 4))) == dir))
         {
           dir = *((u32 *) (entry + 16));
-          func_02009008(entry + 20, (dst + n) - dir, dir);
-          n -= dir;
+          func_02009008(entry + 20, (dst + remaining) - dir, dir);
+          remaining -= dir;
           break;
         }
       }

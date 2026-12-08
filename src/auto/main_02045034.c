@@ -84,7 +84,8 @@ extern void func_02045800(void);
 #pragma optimization_level 3
 
 #pragma push
-#pragma opt_boolean on
+#pragma optimization_level 4
+#pragma opt_peephole off
 s32 func_02045034(void) {
 u8 *obj=NULL,*state;
 s32 result;
@@ -103,7 +104,9 @@ if(obj) {
 if(obj)func_020f5364(data_021600b8,obj);
 func_02045800();data_0216bf84=1;func_020468e0(1);
 *(s32 *)(data_021600ac+16)=12;
-do { func_0210dc88(); if(*(s32 *)(data_021600ac+12)!=0) break; } while(*(s32 *)(data_021600ac+12)<=0);
+#pragma control_flow off
+do { func_0210dc88(); if(*(s32 *)(data_021600ac+12)!=0) break; } while(*(s32 *)(data_021600ac+12)==0);
+#pragma control_flow on
 }
 fade:
 do {

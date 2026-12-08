@@ -45,8 +45,8 @@ u8 *func_02013eb0(s32, u8 *, FormatSpec);
 u8 *func_020143d4(double, u8 *, FormatSpec);
 #pragma opt_lifetimes off
 
-#pragma opt_peephole off
-#pragma opt_lifetimes off
+#pragma push
+#pragma opt_peephole on
 s32 func_020150a4(s32 (*write)(void *, const u8 *, u32),void *ctx,const u8 *fmt,u8 *ap,s32 secure) {
     u8 buf[512];
     FormatSpec spec;
@@ -152,7 +152,7 @@ s32 func_020150a4(s32 (*write)(void *, const u8 *, u32),void *ctx,const u8 *fmt,
             ap+=4;buf[0]=*(int *)(ap-4);text=buf;len=1;break;
         case '%':
             buf[0]='%';text=buf;len=1;break;
-        case 'p':
+        case 'b':case 'p':case 'h':case 'j':
         case 255:
         default:
         invalid:
@@ -189,6 +189,7 @@ s32 func_020150a4(s32 (*write)(void *, const u8 *, u32),void *ctx,const u8 *fmt,
     }
     return total;
 }
+#pragma pop
 /* Append as many formatting output bytes as the bounded buffer can hold. */
 s32 func_02015950(FormatBufferWriter *output, void *text, u32 length) {
     if (output->written + length > output->capacity) {

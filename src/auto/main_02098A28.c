@@ -35,8 +35,9 @@ extern u32 data_021488c4[3];
 #pragma opt_strength_reduction on
 #pragma opt_lifetimes on
 void func_02098a28(void) {
-s32 a=2; unsigned b=3; long c=1; u8 zero=0;
-s16 i,j,k,n; s32 index; u8 *p,*work,*node; s32 id,diff;
+long a=2,b=3,c=1,zero=0;
+s16 i,j,k,n; long index; u8 *p,*work,*node; s32 id,diff;
+u32 *pool;
 func_020a2c20();func_0210f6d4();
 data_02162854=(u32)func_020988c0;data_02162858[0]=(u32)func_020988c0;
 *(volatile u16*)0x4000304|=0x8000;
@@ -60,9 +61,9 @@ p=func_02021f10(id);if(p)func_0209c510((u16)i,p[0x42]);
 *(void**)(work+0x6a0)=func_020a94b8(data_021488c4);
 *(void**)(work+0x794)=func_020a94b8(data_021488d0);
 *(void**)(work+0x798)=func_020a94b8(data_021488d8);
-*(void**)(work+0x79c)=func_020a84b8(5,1);
-*(void**)(work+0x7a0)=func_020a84b8(5,1);
-*(void**)(work+0x7a4)=func_020a84b8(4,1);
+*(void**)(work+0x79c)=func_020a84b8(5,c);
+*(void**)(work+0x7a0)=func_020a84b8(5,c);
+*(void**)(work+0x7a4)=func_020a84b8(4,c);
 func_021167ac(work+0x6d4,0x34);func_021167ac(work+0x708,8);
 func_021167ac(work+0x6ec,4);func_021167ac(work+0x6f8,4);
 a=work[0x694]=0;
@@ -96,11 +97,12 @@ func_021167f0(work+0x6d4,node);
 }
 work[0x694]++;func_0209c2ac((u16)k);
 }}
-for(n=0;n<3;n++){
+pool=&data_02155c3c;
+n=zero; do {
 if(func_020bd490(0,(u8)n)){
 if(func_020bd490(2,(u8)n))id=func_020bd490(1,(u8)n)-1;else id=func_020bd490(3,(u8)n);
-p=func_02021f10(id);node=func_0210c594(12,data_02155c3c);*(u8**)node=p;func_021167f0(work+0x6f8,node);
-}}
+p=func_02021f10(id);node=func_0210c594(12,*pool);*(u8**)node=p;func_021167f0(work+0x6f8,node);
+} n++; }while(n<3);
 
 for(i=0;i<7;i++){
 u8 *entry=func_020bd438((u8)i);

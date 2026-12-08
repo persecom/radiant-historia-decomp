@@ -116,59 +116,27 @@ void func_02118234(void *manager)
   }
 }
 #pragma push
-#pragma opt_loads off
-void func_02118430(void *arg0)
-{
-  u8 *p = arg0;
+#pragma optimization_level 4
+void func_02118430(void *arg0) {
  OamManager_2118234 *range=arg0;
-  if (*((u32 *) (p + 0x14)))
-  {
-    u32 size;
-    register u8 *dst;
-    s32 valid = 0;
-    u32 channel;
-    if (((*((u16 *) (p + 8))) <= ((*((u16 *) (p + 6))) + 1)) && ((*((u16 *) (p + 4))) <= (*((u16 *) (p + 6)))))
-    {
-      valid = 1;
-    }
-    if (!valid)
-    {
-      size = 0;
-    }
-    else
-    {
-      size = ((u16) (((*((u16 *) (p + 6))) - (*((u16 *) (p + 4)))) + 1)) * 8;
-    }
-    dst = (u8 *)((u32)data_0216e274+range->type*0x540+0x100);
-    dst += *(u16 *)(p+4)*8;
-    func_02006d8c(dst, size);
-    channel = data_02145ba4;
-    if (channel > 3)
-    {
-      channel = -1;
-    }
-    if (channel != (-1))
-    {
-      func_02008568(channel, dst, 0xc0, size, 1);
-    }
-    else
-    {
-      func_02008e24(0xc0, dst, size);
-    }
-  }
-  else
-  {
-    u16 count = ((*((u16 *) (p + 6))) - (*((u16 *) (p + 4)))) + 1;
-    register u8 *dst = (u8 *)((u32)data_0216e274+range->type*0x540+0x100);
-    u16 i;
-    dst += *(u16 *)(p+4)*8;
-    for (i = 0; i < count; i++)
-    {
-      *((u16 *) dst) = 0xc0;
-      dst += 8;
-    }
-  }
-  *((u16 *) (p + 8)) = *((u16 *) (p + 4));
-  *((u16 *) (p + 0xe)) = *((u16 *) (p + 0xa));
+ if(range->full) {
+ u32 size; u8 *dst; u32 valid=0; register u32 channel;
+ if(range->unk_08<=range->last+1 && range->first<=range->last)valid=1;
+ if(!valid)size=0;else size=(u16)(range->last-range->first+1)*8;
+ { u32 type=*(volatile u32 *)&range->type; dst=(u8 *)(data_0216e274+type); }
+ dst+=0x100;
+ dst+=range->first*8;
+ func_02006d8c(dst,size);
+ channel=data_02145ba4;if(channel>3)channel=-1;
+ if(channel!=-1)func_02008568(channel,dst,0xc0,size,1);else func_02008e24(0xc0,dst,size);
+ }else {
+ u32 type=*(volatile u32 *)&range->type; u8 *dst=(u8 *)(data_0216e274+type);
+ const u16 count=range->last-range->first+1;
+ u16 i;
+ dst+=0x100;
+ dst+=range->first*8;
+ for(i=0;i<count;i++){*(u16 *)dst=0xc0;dst+=8;}
+ }
+ range->unk_08=range->first;range->affineLimit=range->affineFirst;
 }
 #pragma pop

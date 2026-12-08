@@ -32,10 +32,10 @@ extern void func_020a994c(void *);
 extern void func_020a98a0(void *);
 extern void func_020a899c(void *);
 #pragma push
-#pragma opt_pointer_aliasing off
+#pragma opt_code_motion on
 void func_020fcea0(void) {
     s8 digits[6];
-    s32 i;
+    long i;
     s32 ndigits;
     s32 x;
     if (data_02160c74[1] == NULL) {
@@ -69,9 +69,9 @@ void func_020fcea0(void) {
             }
             func_020fd9f4(1, 4);
             if (*(s8 *)(data_02160c74[1] + 0x301) == 1) {
-                x = func_020fd8bc(*(s8 *)(data_02160c74[1] + 0x300), *(void **)(data_02160c74[1] + 0x2c), 4, 0, 0);
+                x = ((s32 (*)(s32, void *, long, long, s8))func_020fd8bc)(*(s8 *)(data_02160c74[1] + 0x300), *(void **)(data_02160c74[1] + 0x2c), 4, 0, 0);
             } else {
-                x = func_020fd8bc(*(s8 *)(data_02160c74[1] + 0x300), *(void **)(data_02160c74[1] + 0x2c), 1, 0, 0);
+                x = ((s32 (*)(s32, void *, long, long, s8))func_020fd8bc)(*(s8 *)(data_02160c74[1] + 0x300), *(void **)(data_02160c74[1] + 0x2c), 1, 0, 0);
             }
             x = func_020fd8bc(*(s8 *)(data_02160c74[1] + 0x300), *(void **)(data_02160c74[1] + 0x28), *(s32 *)(data_02160c74[1] + 0x2fc), x, 0);
             if (data_02160c74[1][0x2f8] <= 1) {

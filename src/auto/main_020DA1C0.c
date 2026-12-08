@@ -35,23 +35,21 @@ extern u8 *data_02160090;
 #pragma opt_propagation off
 
 #pragma push
-#pragma opt_instruction_scheduling off
+#pragma optimization_level 4
 void func_020da1c0(void) {
-    u8 *node; u8 *sub;
+    u8 *node;
     u8 *next;
-    if (*(u16 *)(data_02160080 + 0x14) == 0) {
-        return;
-    }
+    if (*(u16 *)(data_02160080 + 0x14) == 0) return;
     node = *(u8 **)(data_02160080 + 0x18);
     while (node != NULL) {
         u8 *obj = *(u8 **)(node + 0);
-
+        register u8 *sub;
         next = *(u8 **)(node + 0x18);
         if (obj != NULL && (sub = *(u8 **)(obj + 0x128)) != NULL) {
             switch (*(s16 *)(node + 0x10)) {
             case 0:
                 *(u8 *)(sub + 0x76) |= 1;
-                *(u32 *)(sub + 0x78) = (u32)node;
+                *(void **)(sub + 0x78) = node;
                 *(s16 *)(node + 0x10) = 1;
                 break;
             case 1:
@@ -63,11 +61,9 @@ void func_020da1c0(void) {
                 break;
             case 2:
                 if (*(u32 *)(sub + 0x24) == 0) {
-                    *(u32 *)(sub + 0x78) = 0;
+                    *(void **)(sub + 0x78) = NULL;
                     *(u8 *)(sub + 0x76) = 0;
-                    if (*(u8 *)(node + 0x12) & 1) {
-                        func_020223f8(sub, 0);
-                    }
+                    if (*(u8 *)(node + 0x12) & 1) func_020223f8(sub, 0);
                     func_02026ddc(node);
                 }
                 break;
@@ -75,9 +71,7 @@ void func_020da1c0(void) {
         }
         node = next;
     }
-    if (*(u16 *)(data_02160080 + 0x16) == 0) {
-        *(u16 *)(data_02160080 + 0x14) = 0;
-    }
+    if (*(u16 *)(data_02160080 + 0x16) == 0) *(u16 *)(data_02160080 + 0x14) = 0;
 }
 #pragma pop
 void func_0202b950(u8 *);

@@ -56,8 +56,8 @@ typedef struct { u32 f; } Flags_02123934;
 #pragma opt_lifetimes off
 
 #pragma push
-#pragma opt_peephole off
-void func_02123b90(u32 *out, s32 *in, u8 *p, u8 flags)
+#pragma opt_reorder off
+void func_02123b90(u32 *out, s32 *in, u8 *p, u32 flags)
 {
   u32 dst = p[1];
   u32 src = p[2];
@@ -99,11 +99,12 @@ void func_02123b90(u32 *out, s32 *in, u8 *p, u8 flags)
     *((volatile s32 *) (((u8 *) data_02171264) + (dst * 24))) = (((s64) x) * (*((volatile s32 *) (((u8 *) data_02171264) + (src * 24))))) >> 12;
     *((volatile s32 *) (((u8 *) data_02171268) + (dst * 24))) = (((s64) y) * (*((volatile s32 *) (((u8 *) data_02171268) + (src * 24))))) >> 12;
     *((volatile s32 *) (((u8 *) data_0217126c) + (dst * 24))) = (((s64) z) * (*((volatile s32 *) (((u8 *) data_0217126c) + (src * 24))))) >> 12;
-    *((volatile s32 *) (((u8 *) data_02171270) - (-(dst * 24)))) = (((s64) in[3]) * (*((volatile s32 *) (((u8 *) data_02171270) + (src * 24))))) >> 12;
+    u8 *next = (u8 *)data_02171274;
+    *((volatile s32 *) (((u8 *) data_02171270) + (dst * 24))) = (((s64) in[3]) * (*((volatile s32 *) (((u8 *) data_02171270) + (src * 24))))) >> 12;
     {
       s32 b = in[4];
       s32 c = in[5];
-      *((volatile s32 *) (((u8 *) data_02171274) + (dst * 24))) = (((s64) b) * (*((volatile s32 *) (((u8 *) data_02171274) + (src * 24))))) >> 12;
+      *((volatile s32 *) (next + (dst * 24))) = (((s64) b) * (*((volatile s32 *) (next + (src * 24))))) >> 12;
       *((volatile s32 *) (((u8 *) data_02171278) + (dst * 24))) = (((s64) c) * (*((volatile s32 *) (((u8 *) data_02171278) + (src * 24))))) >> 12;
     }
     func_02008e38(((u8 *) data_02171264) + (src * 24), out + 4, 24);

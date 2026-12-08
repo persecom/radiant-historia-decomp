@@ -66,7 +66,7 @@ s->timer++; if (s->timer > 10) { s->timer = next; next = two; } break;
 case 2: {
 register s32 x = 0x80000;
 if (!(s->flags & 1)) {
-s32 z; long px, py; func_020331d0(s, 1, 1); actor_set_anim_state(p, 5, next); *(s32 *)(p + 0x78) = 0x8fc;
+s32 z; s32 px, py; func_020331d0(s, 1, 1); actor_set_anim_state(p, 5, next); *(s32 *)(p + 0x78) = 0x8fc;
 { s64 xy; z = *(s32 *)(p+8); xy = *(s64 *)p; px = (s32)xy; py=(s32)(xy>>32); }
 func_02033274(p, px - 0x12c000, py + 0x64000, z); func_0210d27c(0x60);
 }
@@ -224,7 +224,7 @@ s->timer++;
 {
 register long four = 4;
 for (i = 0; i < 5; i++) {
-s32 threshold; u32 mask; func_020332e8(v); vec.y += 0xa000;
+const s32 unused = 0; long threshold; unsigned long mask; func_020332e8(v); vec.y += 0xa000;
 switch (i) {
 case 0: vec.y += 0xa000; threshold = 15; goto add_xa000;
 case 1: { u8 *camera; s32 cy, cz, cx; vec.y -= 0xa000; camera = (u8 *)data_02160258; vec.x -= 0xa000;

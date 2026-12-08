@@ -58,13 +58,12 @@ extern void func_020f4860(void *);
 #pragma opt_scheduling off
 
 #pragma push
-#pragma opt_pointer_aliasing off
+#pragma opt_strength_reduction off
 s32 func_02092cec(void)
 {
   struct { List_02092cec a,b; } lists;
   char buf[0x40];
   u32 seen[3] = {0, 0, 0};
-  u16 count;
   u8 *node;
   void **res;
   func_021167ac(&lists.b, 0x114);
@@ -125,12 +124,13 @@ s32 func_02092cec(void)
     }
 
   }
-  count = 0;
+  {
+  u16 count = 0;
   node = *((u8 **) (data_02160a6c + 0xb8));
   while (node != NULL)
   {
     u16 id = *((u16 *) ((*((u8 **) (node + 0x118))) + 0x56));
-    s32 isNew = 1;
+    long isNew = 1;
     u16 j;
     for (j = 0; j < 3; j++)
     {
@@ -201,22 +201,23 @@ s32 func_02092cec(void)
     node = *((u8 **) (node + 0x174));
   }
 
+  }
   res = (void **) func_0210c594(8, data_02155c3c);
   func_0210a4a0();
   func_020f4870();
   res[0] = func_0210a4cc();
-  if (func_020f1ffc(res[0], data_02148840, 2, &lists.a) == 0)
+  if (func_020f1ffc(res[0], data_02148840, 2, &lists.b) == 0)
   {
     return 0;
   }
   res[1] = func_0210a7b4();
-  if (func_020f2104(res[1], data_02148864, 2, &lists.b) == 0)
+  if (func_020f2104(res[1], data_02148864, 2, &lists.a) == 0)
   {
     return 0;
   }
   func_020f4860(res);
   {
-    List_02092cec * const pList = &lists.a;
+    List_02092cec * const pList = &lists.b;
     while ((node = (u8 *) pList->head) != NULL)
     {
       func_021168f8(pList, node);
@@ -228,7 +229,7 @@ s32 func_02092cec(void)
 
   }
   {
-    List_02092cec *pList = &lists.b;
+    List_02092cec *pList = &lists.a;
     while ((node = (u8 *) pList->head) != NULL)
     {
       func_021168f8(pList, node);

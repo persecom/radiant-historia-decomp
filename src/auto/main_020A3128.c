@@ -72,7 +72,7 @@ idx=arg0-1;
 u8 *fmt=(u8 *)&d->unk18;
 s32 offset=idx*sizeof(*d);
 *(volatile u32 *)0x040004a8=(((((d[idx].unk4>>3)|(d[idx].unk18<<26))|0x40000000)|(d[idx].unk10<<20))|(d[idx].unk14<<23))|0x20000000;
-*(volatile u32 *)0x040004ac=((volatile UnkStruct_020a3128 *)d)[idx].unkC>>(4-((*(u32 *)(fmt+offset))==2));
+*(volatile u32 *)0x040004ac=((volatile UnkStruct_020a3128 *)d)[idx].unkC>>(4-((*(volatile u32 *)(fmt+offset))==2));
 d[idx].unk18=d[idx].unk18;
 *(volatile u32 *)0x04000480=0x7fff;
 }

@@ -17,17 +17,17 @@ extern void func_020c34c8(s32 *, s32, s32, s32, s32, s32, s32, u16);
 
 void func_020e18b4(void);
 #pragma push
-#pragma opt_scheduling off
+#pragma opt_dead_assignments on
 void func_020dff7c(void) {
     s16 idx;
-    u32 *p9;
+    u8 *p9;
     u8 *p5;
     u8 *p6;
     u16 i;
     u32 flags;
     s32 one;
     u8 *actor;
-    s32 pos[3];
+    signed long pos[3];
 
     p5 = 0;
     p9 = 0;
@@ -47,7 +47,7 @@ void func_020dff7c(void) {
         if (a0 != 0) {
             p5 = *(u8 **)(a0 + 0);
             if (p5 != 0) {
-                p9 = *(u32 **)(p5 + 8);
+                p9 = *(u8 **)(p5 + 8);
             }
         }
     }
@@ -68,7 +68,7 @@ void func_020dff7c(void) {
         *(volatile u32 *)0x040004a4 = 0x1f00c0;
         p6 = *(u8 **)(data_02160244 + (idx<<2) + 8);
         if (p6 != 0) {
-            u32 f = *(u32 *)((u8 *)p9+8);
+            u32 f = *(u32 *)(p9+8);
             if (f & 4) {
 func_020a3bbc(0x44);
 pos[1]=0x26000;
@@ -208,7 +208,7 @@ if (data_02160a74[0x1d3]==0) func_020c34c8(pos,0,0,63,63,12,12,0x7fff);
             if (mask & (one<<i)) {
                 func_020e13b0((s16)i,one);
                 p6=*(u8 **)(data_02160244+i*4+8);
-                if (*(u32 *)((u8 *)p9+8)&4) {
+                if (*(u32 *)(p9+8)&4) {
                     func_020a3bbc(0x44);
                     pos[1]=0x26000; pos[2]=*(s32 *)(p6+12)-0x8000;
                     if (data_02160a74[0x1d3] == 0) *(u16 *)(data_02160a74 + 0x1d0) += 4;
@@ -218,7 +218,7 @@ if (*(u16 *)(data_02160a74 + 0x1d0) > 0x154) { *(u16 *)(data_02160a74 + 0x1d0)=0
                     if (data_02160a74[0x1d3] != 0) { data_02160a74[0x1d3]++; if (data_02160a74[0x1d3] > 30) data_02160a74[0x1d3]=0; }
 
                     if (data_02160a74[0x1d3]==0) func_020c34c8(pos,0,0,63,63,12,12,0x7fff);
-                } else if (*(u32 *)((u8 *)p9+8)&8) {
+                } else if (*(u32 *)(p9+8)&8) {
                     func_020a3bbc(0x44);
                     pos[1]=0x26000; pos[2]=*(s32 *)(p6+12)-0x8000;
                     if (data_02160a74[0x1d3] == 0) *(u16 *)(data_02160a74 + 0x1d0) += 1;

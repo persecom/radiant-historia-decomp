@@ -26,7 +26,7 @@ extern void func_020eb0f8(void);
 extern s32 func_0209cb14(s32, s32);
 extern s32 func_02064b3c(s32, s32, s32, s32);
 #pragma push
-#pragma optimization_level 4
+#pragma opt_lifetimes off
 void func_020996e0(void) {
     typedef struct { s16 x; s16 y; u16 touch; u16 validity; } Touch;
     extern Touch data_02162908;
@@ -36,8 +36,8 @@ void func_020996e0(void) {
     register s32 sixteen;
     register u8 *entry;
     register s32 alpha;
-    register s32 y;
-    register s32 y2;
+    register unsigned long y;
+    register long y2;
     register s32 row;
     work = data_02160120;
     sixteen = 16;
@@ -298,7 +298,7 @@ void func_020996e0(void) {
         }
     }
     {
-        u8 * volatile scroll = work + 0x700;
+        u8 *scroll = work + 0x700;
         volatile s32 index = *(s16 *)(scroll + 0x34);
         s32 min1, min3, max4;
         s32 max1 = 0x1a9;
@@ -387,11 +387,11 @@ void func_020996e0(void) {
                     else if (y >= 0x208 && y <= 0x26c) y2 = 2;
                     else if (y >= min3 && y <= max3) y2 = 3;
                     else if (y >= 0xc9 && y <= max4) y2 = 4;
-                    if (entry[6] == 0) func_020a8810(*(void **)(work + row * 4 + 0x718), 20);
+                    if (*(volatile u8 *)(entry + 6) == 0) func_020a8810(*(void **)(work + row * 4 + 0x718), 20);
                     else func_020a8810(*(void **)(work + row * 4 + 0x718), 32);
                     func_0209ca18(*(void **)(work + row * 4 + 0x718), *(void **)(work + y2 * 4 + 0x6a4), y, 0x3c, (s16)(alpha + 0x24), 0x11);
                 }
-                row = (s16)(row + 1);
+                row = (short)(1 + row);
                 if (row >= 7) break;
                 {
                     s32 next = (s16)(index + 1);

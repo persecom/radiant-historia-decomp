@@ -55,12 +55,12 @@ s32 func_02001fc0(s32);
 extern void func_0211c52c(void);
 
 #pragma push
-#pragma opt_instruction_scheduling off
+#pragma opt_reorder off
 void func_0211a4e0(void *arg0, void *arg1, void *arg2) {
-s32 *a=arg0,*b=arg1;
+s32 *b=arg1,*a=arg0;
 Mtx23 tmp;
 register Mtx23 *p=arg2;
-register Mtx23 *orig=arg2;
+Mtx23 *orig=arg2;
 register s32 x,y;
 if(orig==(Mtx23 *)b) p=&tmp;
 y=a[1];x=a[0];

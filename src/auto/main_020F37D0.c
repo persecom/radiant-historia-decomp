@@ -105,7 +105,7 @@ while(entity) {
 link=*(u8 **)(entity+0x108);
 anim=*(u8 **)link;
 s32 offscreen;
-s32 one=1,zero=0;
+const s32 one=1,zero=0;
 pos=*(Trip *)entity;
 update=*(s32 *)(entity+0xf8)==0;
 if(!(*(u32 *)(entity+0x80)&2)) {

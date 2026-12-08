@@ -453,7 +453,8 @@ void func_0210ddfc(void) {
         }
         {
           volatile u32 *disp3dcnt = (volatile u32 *)0x04000540;
-          *disp3dcnt = *(u32 *)(cfg + 0xc);
+          u32 control = *(u32 *)(cfg+0xc);
+          *disp3dcnt = control;
           *(s32 *)(base + 0x50) = 1;
         }
         func_0200813c(v);

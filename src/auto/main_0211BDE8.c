@@ -58,18 +58,18 @@ extern void func_0211c1f8(void *);
 s32 func_0211c5d4(u8 *);
 s32 func_0211c5e8(u8 *);
 #pragma push
-#pragma opt_pointer_aliasing off
+#pragma opt_lifetimes off
 void func_0211bde8(void *__restrict arg0,void *arg1){
 Mat22_0211bd baseMat,flipMat;
 Vec2_0211bd delta;
 u8 *state=data_021701f8;
 const s32 *base=*(s32 **)(state+0x2c);
-u8 *input=arg0;
+const u8 *input=arg0;
 u16 i;
 u8 *cache;u32 flip;
 u32 tile;
 u32 idx;
-u32 fx,fy;
+unsigned long fx,fy;
 s32 affine;
 List_0211c424 *list=arg1;
 base=base?base:(const s32 *)data_02144ed0;
@@ -80,8 +80,8 @@ tile=*(u32 *)(ctx+0x10);
 if(*(u32 *)(ctx+0x24)==0 && *(u32 *)(ctx+0x28)!=0)affine=1;else affine=0;}
 for(i=0;i<list->count;i++){
 Unk_0211c424 *entry;
-void (*cb)(void *,void *,u16); register u32 enabled = 1;
-*(s32 *)(data_021701f8+0x30)=enabled;
+void (*cb)(void *,void *,u16);
+*(s32 *)(data_021701f8+0x30)=1;
 cb=((Callbacks_0211c424 *)input)->before;
 entry=list->entries+i;
 *(u16 *)(state+0x38)=entry->x;

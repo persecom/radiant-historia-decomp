@@ -177,15 +177,15 @@ void func_020a773c(void) {
 }
 
 #pragma push
-#pragma optimization_level 3
+#pragma optimization_level 2
 #pragma opt_propagation off
 void func_020a779c(void) {
- const u8 *p = data_021600e4;
- const long c=*(s32 *)(p+0xc8), d=*(s32 *)(p+0xd0);
+ u8 *p = data_021600e4;
+ s32 c=*(s32 *)(p+0xc8), d=*(s32 *)(p+0xd0);
  s32 a=*(s32 *)(p+0x7c), b=*(s32 *)(p+0x80);
  s32 ax=a*-235, by=b*-235;
- register long cx=(c>>12)*a, dy=(d>>12)*b;
- ax/=4096; by/=4096; cx/=4096; dy/=4096;
+ s32 cx=(c>>12)*a, dy=(d>>12)*b;
+ ax=ax/4096; cx=cx/4096; by=by/4096; dy=dy/4096;
  s32 x=ax+128+cx, y=by+96+dy;
  func_020c7760(*(void **)(p+0x154),(s16)(x-8),(s16)(y-24));
 }

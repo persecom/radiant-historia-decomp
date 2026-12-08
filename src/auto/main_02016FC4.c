@@ -8,8 +8,6 @@ extern s32 data_02160034;
 #pragma push
 #pragma optimization_level 4
 #pragma opt_propagation off
-#pragma opt_strength_reduction off
-#pragma opt_peephole off
 f64 func_02016fc4(s32 arg0, void *arg1, void *arg2, s32 *arg3, s32 *arg4) {
     typedef s32 (*Reader)(void *, s32, s32);
     typedef struct {
@@ -45,7 +43,7 @@ f64 func_02016fc4(s32 arg0, void *arg1, void *arg2, s32 *arg3, s32 *arg4) {
     extern f64 func_0201962c(void *);
 
     s32 hex_state = 0;
-    s32 count = 0;
+    long count = 0;
     s32 spaces = 0;
     s32 state = 1;
     Decimal dec = { 0 };
@@ -123,11 +121,8 @@ f64 func_02016fc4(s32 arg0, void *arg1, void *arg2, s32 *arg3, s32 *arg4) {
                 c = read(arg2, 0, 0);
             }
             if (state == 3 || state == 8) {
-                if (negative) {
-                    value = func_02020604(0.0f, data_02145c28);
-                } else {
-                    value = func_0201f800(data_02145c28);
-                }
+                if (negative) value = func_02020604(0.0f, data_02145c28);
+                else value = func_0201f800(data_02145c28);
                 *arg3 = spaces + state + sign_count;
                 return value;
             }
@@ -254,7 +249,8 @@ f64 func_02016fc4(s32 arg0, void *arg1, void *arg2, s32 *arg3, s32 *arg4) {
                 if (!((u32)c >= 0x80 ? 0 : data_0213eb14[c] & 0x400)) { hex_state = 0x10; break; }
                 if (hex_digits < 14) {
                     hex_byte = hex_ptr[n / 2];
-                    if (c >= 0) { if (c < 0x80) c = data_0213ea94[c]; goto pack_digit; }
+                    if ((u32)c < 0x80) c = data_0213ea94[c];
+ goto pack_digit;
                 }
                 goto next_char;
             case 0x10:
@@ -337,14 +333,16 @@ next_char:
         }
         out[0]=0; out[1]=0; out[2]=0; out[3]=0; out[4]=0; out[5]=0; out[6]=0; out[7]=0;
         offset = 12;
-        for (bit = 0; bit < 52; bit += 8) {
+        bit = 0;
+        do {
             byte = hex[bit >> 3];
             if (bit + 8 > 52) byte &= (u8)(0xff << (52 - bit));
             out[offset >> 3] |= (u8)(byte >> (offset & 7));
             byte = (u8)(byte << (8 - (offset & 7)));
             offset += 8;
             out[offset >> 3] |= byte;
-        }
+            bit += 8;
+        } while (bit < 52);
         biased = (u32)exponent + 0x3ff + (u32)hex_exp;
         if (biased & 0xfffff800u) { *arg4 = 1; return 0.0; }
         biased <<= 21;

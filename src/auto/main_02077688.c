@@ -17,7 +17,7 @@ extern s16 gSinCosTable[];
 extern u16 gCameraYaw;
 extern u16 data_02151fca;
 #pragma push
-#pragma opt_load_scheduling off
+#pragma optimization_level 4
 void func_02077688(void) {
 List_02077688 a,b,c;
 Vec_02077688 pos,other;
@@ -97,7 +97,7 @@ total=1;
 choice=func_020d7ab8((u16)((*(u16*)(data_02160204+0x72)-1)/20+1),0,*(u16*)(node+10));
 if(choice==0)choice=1;else if(choice>=10)choice=1;
 for(entry=1;entry<9;entry++){
-u16 shape;u32 placed;
+u16 shape;register u32 placed;
 cell=0;value=0;
 shape=func_020d7c8c((u16)((*(u16*)(data_02160204+0x72)-1)/20+1),0,*(u16*)(node+10),choice,entry,&cell,&value);
 placed=0;

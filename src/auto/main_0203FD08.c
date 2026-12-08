@@ -28,10 +28,12 @@ extern u32 D_0203FD08_a9c, D_0203FD08_aa0, D_0203FD08_aa4, D_0203FD08_aa8, D_020
 #pragma opt_lifetimes off
 #pragma opt_peephole off
 u32 func_0203fd08(void) {
+    /* release-session compile */
     typedef struct { u32 x, y, z; } Vec;
     Vec zvec;
     u32 palettes[10];
     u32 vram[2];
+    register u32 unused;
     extern u32 data_02162870;
     extern u8 *data_0216009c;
     extern u8 data_0214634c[];
@@ -51,7 +53,7 @@ u32 func_0203fd08(void) {
     extern void func_020f5798(void);
     extern void func_02041160(void);
     extern void func_02043870(void);
-    void *ticket = NULL;
+    u8 *ticket = NULL;
     u8 *mgr;
     u8 *obj;
     s32 three = 3;
@@ -59,15 +61,15 @@ u32 func_0203fd08(void) {
     u32 screens;
     u32 one = 1;
     u32 two = 2;
-                func_0200781c();
-      func_02007904();
-      data_02162830 = 0x1e;
-      data_0216bf84 = zero;
-      mgr = data_02160204;
-      data_02162868 = one;
-      data_02162834 = one;
-      data_0216281c = two;
-      data_02162820 = two;
+    func_0200781c();
+    func_02007904();
+    data_0216bf84 = zero;
+    data_02162830 = 0x1e;
+    mgr = data_02160204;
+    data_02162868 = one;
+    data_02162834 = one;
+    data_0216281c = two;
+    data_02162820 = two;
     if (mgr[0x120] == 0) {
         func_0210968c(three, three - 0x13, one);
         func_02109790(three);
@@ -96,9 +98,10 @@ u32 func_0203fd08(void) {
     if (mgr[0x7a] != 0) {
         obj = *(u8 **)(mgr + 0xe8);
         if (obj != NULL) {
-                                      do {
-                u16 id8e = *(u16 *)(obj + 0x8e);
-                if (*(u32 *)(obj + 0x108) == 0 && id8e != 0x7d0 && id8e < 0x1770) {
+            do {
+                if (*(u32 *)(obj + 0x108) == 0 &&
+                    *(u16 *)(obj + 0x8e) != 0x7d0 &&
+                    *(u16 *)(obj + 0x8e) < 0x1770) {
                     u8 flag = obj[0x104];
                     u8 *effect;
                     func_020471b8(obj);
@@ -405,13 +408,10 @@ teardown:
     }
     data_02146324[3] = 4;
 finish:
-      {
-          u32 ret = data_02146324[3];
-          func_0210dc88();
-          data_02162868 = 0;
-          data_0216bf84 = 0;
-          data_02162870 = 0;
-          return ret;
-      }
+    func_0210dc88();
+    data_02162868 = 0;
+    data_0216bf84 = 0;
+    data_02162870 = 0;
+    return data_02146324[3];
 }
 #pragma pop

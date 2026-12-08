@@ -171,8 +171,8 @@ void func_020a3bb8(void) {
 }
 
 #pragma push
-#pragma optimization_level 2
-void func_020a3bbc(s32 arg0)
+#pragma optimization_level 3
+void func_020a3bbc(s16 arg0)
 {
   UnkStruct_020a3bbc *base = *((UnkStruct_020a3bbc **) (((u8 *) (*data_0216012c)) + 0x30));
   u32 *fmt = &base[arg0].unk18;

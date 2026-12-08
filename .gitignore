@@ -1,8 +1,49 @@
-# made from your copy of the game, or by the build
+# Original game and generated build files
 extract/
 build/
 build.ninja
 .ninja_*
 objdiff.json
+*.nds
+*.sav
+*.o
+*.elf
+*.pyc
+
+# Python caches
 __pycache__/
+.venv/
+
+# Decompilation tool working files
 .decomp-wtf/
+/.decomp/agents/
+/scratch_agent/
+
+# Agent-generated root-level compilation probes
+/fn_*_compile.c
+/fn_*_src.c
+/func_*_try.c
+
+# Known obsolete agent probes
+/src/auto/_agent_dump*
+/src/auto/zz_probe/
+/src/auto/_EXTRACTED_DUMP.c
+/src/auto/_probe_noop_a.c
+/src/auto/_q_claim_read.c
+/src/auto/_claim_inc.h
+/src/auto/_fold_020d0d1c_p1.inc
+/src/auto/_qopen.inc
+/src/auto/_qclose.inc
+/include/_fix_ninja.h
+
+# Temporary files and backups
+*.tmp
+*.bak
+*.orig
+*.rej
+*.swp
+*~
+
+# Operating system metadata
+.DS_Store
+Thumbs.db

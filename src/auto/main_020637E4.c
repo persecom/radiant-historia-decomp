@@ -15,7 +15,7 @@ extern void func_0202d444(void *);
 extern s32 battle_grid_resolve_moves(void *);
 s16 func_02063e18(void);
 #pragma push
-#pragma optimization_level 3
+#pragma opt_strength_reduction off
 void func_020637e4(void) {
     typedef struct {
         s8 f0;
@@ -45,7 +45,7 @@ void func_020637e4(void) {
         u8 *cell = ((u8 **)((u8 *)data_02160244 + 8))[i];
         u8 *node = *(u8 **)(cell + 0x10);
         while (node != NULL && node[4] == 0) {
-            u8 *unit = *(u8 **)(node + 0);
+            const u8 *unit = *(u8 **)(node + 0);
             node = *(u8 **)(node + 0xc);
             if (unit != NULL) {
                 saved[count] = (*(Info020637e4 **)(*(u8 **)(unit + 0x128) + 0x54))->f2;
@@ -58,7 +58,7 @@ void func_020637e4(void) {
         u8 *cell = ((u8 **)((u8 *)data_02160244 + 8))[i];
         u8 *node = *(u8 **)(cell + 0x10);
         while (node != NULL && node[4] == 0) {
-            u8 *unit = *(u8 **)(node + 0);
+            const u8 *unit = *(u8 **)(node + 0);
             if (unit != NULL) {
                 Info020637e4 *info = *(Info020637e4 **)(*(u8 **)(unit + 0x128) + 0x54);
                 info->f4 = 0;
@@ -87,9 +87,9 @@ void func_020637e4(void) {
                         break;
                     case 3:
                         if ((u8)cell[0] == info->f0) {
+                            s8 idx3 = (s8)(i - 2);
                             s8 idx1 = (s8)(i - 3);
                             s8 idx2 = (s8)(i + 1);
-                            s8 idx3 = (s8)(i - 2);
                             if (idx1 >= 0 && idx1 <= 8) {
                                 ((u8 *)data_02160244)[0x38 + idx1] = 1;
                             }
@@ -209,7 +209,7 @@ void func_020637e4(void) {
             u8 *cell = ((u8 **)((u8 *)data_02160244 + 8))[i];
             u8 *node = *(u8 **)(cell + 0x10);
             while (node != NULL && node[4] == 0) {
-                u8 *unit = *(u8 **)(node + 0);
+                const u8 *unit = *(u8 **)(node + 0);
                 if (unit != NULL) {
                     Info020637e4 *info = *(Info020637e4 **)(*(u8 **)(unit + 0x128) + 0x54);
                     info->f2 = (s8)saved[count++];

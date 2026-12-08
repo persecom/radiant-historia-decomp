@@ -148,7 +148,7 @@ void func_02123f54(s32 *matrix, u8 *transform)
 }
 
 #pragma push
-#pragma opt_strength_reduction off
+#pragma optimization_level 4
 void func_02124058(s32 *arg0, u8 *arg1) {
 s32 w=*(u16 *)(arg1+0x2c)<<12;
 s32 h=*(u16 *)(arg1+0x2e)<<12;

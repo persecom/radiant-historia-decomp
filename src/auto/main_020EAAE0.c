@@ -96,7 +96,7 @@ void func_020ebc94(void *,u16,s32);
 #pragma opt_propagation off
 
 #pragma push
-#pragma opt_dead_code off
+#pragma opt_strength_reduction off
 void func_020eaae0(void)
 {
   Vec_EAAE0 pos;
@@ -106,7 +106,7 @@ void func_020eaae0(void)
   u8 *obj;
   u8 *next;
   s64 new_var2;
-  u16 visible;
+  s32 visible;
   s32 culled;
   func_02001134(data_02170248, u.m);
   if (!data_02160a6c)
@@ -141,8 +141,8 @@ void func_020eaae0(void)
       s32 x;
       s32 y;
       s32 z;
-      long sx;
-      long sy;
+      s32 sx;
+      s32 sy;
       s32 px;
       s32 py;
       s64 inv;
@@ -180,8 +180,8 @@ void func_020eaae0(void)
       s32 x;
       s32 y;
       s32 z;
-      long sx;
-      long sy;
+      s32 sx;
+      s32 sy;
       s32 px;
       s32 py;
       s64 inv;

@@ -46,10 +46,10 @@ extern void func_02116894(void *, void *, void *);
 #pragma optimization_level 4
 
 #pragma push
-#pragma opt_strength_reduction off
+#pragma instruction_scheduling off
 void func_0203d2d4(void) {
     s32 one = 1;
-    unsigned long zero = 0;
+    s32 zero = 0;
     s32 flag;
     u8 *a, *b, *obj;
     switch (*(u16 *)(data_02160110 + 0xec)) {
@@ -124,10 +124,10 @@ void func_0203d2d4(void) {
         a = func_02032254((u16)(*(s16 *)(data_02160110 + 0xb6) - 1));
         b = func_02032254((u16)(*(s16 *)(data_02160110 + 0xde) + 1));
         obj = *(u8 **)a;
-        two = 1;
+        two = zero + 1;
         *(u32 *)(obj + 0x80) |= 0x20000;
         *(u16 *)(*(u8 **)(obj + 0x118) + 0xbc) = two;
-        if (!*(u32 *)&data_0216011c) {
+        if (*(volatile u32 *)&data_0216011c == 0) {
             func_02096740(a, two);
         } else {
             func_02096ad4(zero, zero);
@@ -146,19 +146,19 @@ void func_0203d2d4(void) {
         flag = 0;
         if (a == *(u8 **)(b + 0x18) || a == *(u8 **)(b + 0x1c)) flag = 1;
         if (flag == 1) {
-            func_021168f8((u8 *)data_02160090 + 8, b);
+            linked_list_remove((u8 *)data_02160090 + 8, b);
             base = data_02160090;
             if (a == NULL) func_021167f0(base + 8, b);
             else if (a == *(u8 **)(base + 8)) func_02116844(base + 8, b);
             else func_02116894(base + 8, a, b);
         } else if (flag == 0) {
             next = *(u8 **)(b + 0x1c);
-            func_021168f8((u8 *)data_02160090 + 8, b);
+            linked_list_remove((u8 *)data_02160090 + 8, b);
             base = data_02160090;
             if (a == NULL) func_021167f0(base + 8, b);
             else if (a == *(u8 **)(base + 8)) func_02116844(base + 8, b);
             else func_02116894(base + 8, a, b);
-            func_021168f8((u8 *)data_02160090 + 8, a);
+            linked_list_remove((u8 *)data_02160090 + 8, a);
             base = data_02160090;
             if (next == NULL) func_021167f0(base + 8, a);
             else if (next == *(u8 **)(base + 8)) func_02116844(base + 8, a);

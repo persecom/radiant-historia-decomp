@@ -69,6 +69,7 @@ void func_0203d864(u32 *position) {
 extern u16 gCameraYaw;
 extern void func_02052328(void);
 #pragma push
+#pragma optimization_level 3
 #pragma opt_strength_reduction off
 void func_0203d8a8(u32 *arg0)
 {
@@ -98,14 +99,14 @@ do_call:
     p[3] = zero;
     p = (u32 *)((u8 *volatile *)data_02160098)[1];
     p[4] = value;
-    x = *(volatile u32 *)&arg0[0];
+    x = arg0[0];
     p = (u32 *)((u8 *volatile *)data_02160098)[1];
     p[5] = zero;
-    value = *(volatile u32 *)&arg0[2];
+    value = arg0[2];
     p = args;
-    *(volatile u32 *)&p[0] = x;
-    *(volatile u32 *)&p[1] = zero;
-    *(volatile u32 *)&p[2] = value;
+    p[0] = x;
+    p[1] = zero;
+    p[2] = value;
     func_0203d864(p);
     *((u16 *)(((u8 *volatile *)data_02160098)[1] + 0x60)) = zero;
   }

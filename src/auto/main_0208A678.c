@@ -59,14 +59,14 @@ void func_0208a678(void) {
         u8 *node = *(u8 **)(data_0216010c + 0x5f0);
         while (node != NULL) {
             u8 *next = *(u8 **)(node + 0x30);
-            linked_list_remove(data_0216010c + 0x5f0, node);
+            func_021168f8(data_0216010c + 0x5f0, node);
             if (node != NULL) { func_0210c5dc(node); }
             node = next;
         }
         node = *(u8 **)(data_0216010c + 0x5fc);
         while (node != NULL) {
             u8 *next = *(u8 **)(node + 0x30);
-            linked_list_remove(data_0216010c + 0x5fc, node);
+            func_021168f8(data_0216010c + 0x5fc, node);
             if (node != NULL) { func_0210c5dc(node); }
             node = next;
         }

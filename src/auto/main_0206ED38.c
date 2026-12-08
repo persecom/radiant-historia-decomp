@@ -1,6 +1,8 @@
 /* 1 function from 0x0206ED38 to 0x02075C08 (main), found by ds-decomp. */
 #include "common.h"
 
+#pragma push
+#pragma optimization_level 3
 void func_0206ed38(void)
 {
     extern u8 *data_021600e8;
@@ -971,3 +973,4 @@ void func_0206ed38(void)
 #undef FIND
 #undef ORBIT
 }
+#pragma pop

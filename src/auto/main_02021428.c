@@ -43,11 +43,12 @@ extern void func_0210d9e4(u8 *);
 
 #pragma push
 #pragma optimization_level 1
-#pragma opt_epilogue off
+#pragma peephole off
+#pragma opt_conditional_execution on
 void func_02021428(u16 *arg)
 {
   u32 *base = data_02160054;
-  s16 t = 1000;
+  u32 t = 1000;
   u8 *buf;
   base[4] = (u32)arg;
   buf = data_02160064;
@@ -59,7 +60,7 @@ void func_02021428(u16 *arg)
     u32 **pp = &data_021626f0;
     base[1] = z;
     {
-      register u32 *p = *pp;
+      u32 *p = *pp;
       if (p != 0) {
         base[0] = *p;
         *p = z;

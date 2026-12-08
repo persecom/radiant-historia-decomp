@@ -288,7 +288,7 @@ case 0: break;
 }
 if(data_0216f234.f4==0) material=data_0216f3c4+data_0216f234.fc*24;
 else {
-*(volatile u32 *)(data_02155eb0+24)=*(volatile u32 *)(data_0216f3d4+data_0216f234.fc*24);
+*(volatile u32 *)(data_02155eb0+24)=*(volatile u32 *)(data_0216f3d4+(s16)data_0216f234.fc*24);
 *(volatile u32 *)(data_02155eb0+28)=*(volatile u32 *)(data_0216f3d8+data_0216f234.fc*24);
 material=data_02155eb8;
 }
@@ -301,7 +301,7 @@ case 0: func_0211c79c(arg); break;
 func_0211c5c4(root,data_0216f244[data_0216f234.fc]);
 if(data_0216f234.f4==0) material=data_0216f3c4+data_0216f234.fc*24;
 else {
-*(volatile u32 *)(data_02155eb0+24)=*(volatile u32 *)(data_0216f3d4+data_0216f234.fc*24);
+*(volatile u32 *)(data_02155eb0+24)=*(volatile u32 *)(data_0216f3d4+(s16)data_0216f234.fc*24);
 *(volatile u32 *)(data_02155eb0+28)=*(volatile u32 *)(data_0216f3d8+data_0216f234.fc*24);
 material=data_02155eb8;
 }
@@ -454,30 +454,40 @@ void func_02119b34(u32 animationAddress) {
 }
 
 #pragma push
-#pragma scheduling on
-#pragma opt_instruction_scheduling on
+#pragma optimization_level 4
 void func_02119c80(u8 *arg0) {
     s32 i;
+    s32 z;
+    Struct0216f234 *st;
+    u32 inv;
+    u8 *eb0;
     func_0211c4ec(arg0);
-    *(u32 *)(arg0 + 0x70) = 0;
-    *(u32 *)(arg0 + 0x74) = 0;
-    *(u32 *)(arg0 + 0x78) = 0;
-    *(u32 *)(arg0 + 0x7c) = 0;
-    *(u32 *)(arg0 + 0x80) = 0;
-    *(u32 *)(arg0 + 0x84) = 0;
-    *(u16 *)(arg0 + 0x88) = 0;
-    *(u16 *)(arg0 + 0x8a) = 0;
-    *(u32 *)(arg0 + 0x8c) = 0;
-    *(u32 *)(arg0 + 0x90) = 0;
-    *(u16 *)(arg0 + 0x94) = 0;
-    data_0216f234.fc = 0;
-    *(u16 *)data_02155eb0 = 0xfffe;
+    z = 0;
+    eb0 = data_02155eb0;
+    st = &data_0216f234;
+    inv = CELL_RENDERER_INVALID_MATRIX;
+    if (eb0 == 0 || st == 0 || inv == 0) {
+        return;
+    }
+    *(u32 *)(arg0 + 0x70) = z;
+    *(u32 *)(arg0 + 0x74) = z;
+    *(u32 *)(arg0 + 0x78) = z;
+    *(u32 *)(arg0 + 0x7c) = z;
+    *(u32 *)(arg0 + 0x80) = z;
+    *(u32 *)(arg0 + 0x84) = z;
+    *(u16 *)(arg0 + 0x88) = z;
+    *(u16 *)(arg0 + 0x8a) = z;
+    *(u32 *)(arg0 + 0x8c) = z;
+    *(u32 *)(arg0 + 0x90) = z;
+    *(u16 *)(arg0 + 0x94) = z;
+    st->fc = z;
+    *(u16 *)eb0 = (u16)inv;
     for (i = 0; i < 0x20; i++) {
-        func_02008e68(-1, data_0216f9c4[i].f10, 0x10);
+        MI_CpuFill32(data_0216f9c4[i].f10, 0xffffffff, 0x10);
     }
     data_0216f234.f0 = 0;
     data_0216f234.f2 = 0;
-    func_02008e68(0, data_0216f2c4, 0x100);
+    MI_CpuFill32(data_0216f2c4, 0, 0x100);
     data_0216f234.f4 = 0;
 }
 #pragma pop

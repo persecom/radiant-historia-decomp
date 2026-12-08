@@ -63,10 +63,10 @@ extern s32 func_020ebd5c(void *, s32, s32);
 #pragma optimization_level 3
 
 #pragma push
-#pragma opt_strength_reduction off
+#pragma opt_scheduling off
 s32 func_020ecac8(u8 *self, s32 id)
 {
-  u32 *new_var = &data_02160ab8[0];
+  u32 *new_var = data_02160ab8;
   register u32 zero = 0;
   char a[50];
   char b[50];
@@ -77,7 +77,7 @@ s32 func_020ecac8(u8 *self, s32 id)
   long k;
   u8 *entry;
   s32 n;
-  long clear = 0;
+  s32 clear = 0;
   s32 bit = 1;
   u8 *resource;
   s32 i;
@@ -94,7 +94,7 @@ s32 func_020ecac8(u8 *self, s32 id)
     data_02160ab8[1] = func_0210cd20(stream, zero);
     data_02160ab8[2] = func_0210cd20(stream, zero);
   }
-  if ((data_02160ab8[0] != 0) && (new_var[1] != 0) && (new_var[2] != 0))
+  if ((data_02160ab8[0] && new_var[1]) && new_var[2])
   {
     func_02005e80(a, data_02151b0c, data_02160ab8[0]);
     func_02005e80(b, data_02151b28, new_var[1]);

@@ -34,6 +34,7 @@ extern int func_02124e60(void);
 #pragma scheduling off
 
 #pragma push
+#pragma opt_strength_reduction off
 #pragma opt_instruction_scheduling off
 void func_02124788(s32 *__restrict arg0, u8 *__restrict arg1) {
     s32 ty = *(s32 *)(arg1 + 0x28);
@@ -41,7 +42,7 @@ void func_02124788(s32 *__restrict arg0, u8 *__restrict arg1) {
     s32 sy = *(s32 *)(arg1 + 0x1c);
     s32 tx = *(s32 *)(arg1 + 0x24);
     s64 p1 = (s64)(-ty) * sy;
-    const s64 p2 = (s64)tx * sx;
+    s64 p2 = (s64)tx * sx;
     s32 h = *(u16 *)(arg1 + 0x2e);
     s32 w = *(u16 *)(arg1 + 0x2c);
     arg0[0] = sx;

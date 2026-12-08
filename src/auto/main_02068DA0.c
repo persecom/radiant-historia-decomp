@@ -92,9 +92,9 @@ void func_02068da0(u8 *arg0)
     register s16 flipY;
     s16 flipX;
     s32 depth = -0x10000;
-    s32 zero = 0;
+    u16 zero = 0;
     u16 i = 0;
-    unsigned long one = 1;
+    s32 one = 1;
     flipX = (s16)(depth >> 16);
     flipY = flipX;
 
@@ -258,8 +258,8 @@ void func_02068da0(u8 *arg0)
             s32 index;
             s32 angle;
             s32 wave;
-            s32 sy;
-            s32 height;
+            long sy;
+            long height;
             long absY;
             s8 dx, dy;
 

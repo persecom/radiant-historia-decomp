@@ -4,8 +4,7 @@
 #pragma push
 #pragma optimization_level 3
 #pragma opt_reorder off
-s32 func_021011a8(void)
-{
+s32 func_021011a8(void) {
     typedef struct { s32 x, y, z; } Vec11a8;
     extern void *data_021626e8[];
     extern u8 *data_02160204;
@@ -83,14 +82,14 @@ s32 func_021011a8(void)
     extern void func_0205440c(u8 *, s32);
     extern s32 func_020bd490(s32, u8);
     extern u8 *func_02021f10(s32);
-    u8 *context;
-    s32 node_size, zero, one, two;
+         u8 *context;
+     s32 node_size, zero, one, two;
 
     context = (*(u8 **)((u8 *)data_021626e8[0] + 0x10));
     node_size = 0x18;
-    two = 2;
-    zero = 0;
-    one = 1;
+         two = 2;
+     zero = 0;
+     one = 1;
     if (func_0210cc54(data_021555c8)) {
         s32 scale, v, instance, id;
         u8 *secondary, *obj;
@@ -114,9 +113,9 @@ s32 func_021011a8(void)
         func_02052240(obj);
         if ((*(u8 *)(data_02160204 + 0x7e)) == zero) (*(u8 **)(obj + 0xc4)) = context;
         if (func_0210ce6c() != zero) (*(u32 *)(obj + 0xac)) |= 0x200;
-        (*(s32 *)(obj + 0x58)) = scale;
-        (*(s32 *)(obj + 0x78)) = 3;
-        func_020477dc(obj, two, zero);
+                            (*(s32 *)(obj + 0x58)) = scale;
+          (*(s32 *)(obj + 0x78)) = 3;
+          func_020477dc(obj, two, zero);
         return one;
     }
     if (func_0210cc54(data_021555d0)) {
@@ -511,18 +510,18 @@ s32 func_021011a8(void)
         (*(s32 *)(obj + 0x20)) = v;
         (*(u32 *)(obj + 0xac)) |= 0x200;
         func_02052240(obj);
-        (*(s32 *)(obj + 0x58)) = 0x1000;
-        (*(s32 *)(obj + 0x78)) = 3;
-        id = (*(u16 *)(obj + 0x8e));
-        if ((u32)id > 1000U && (u32)id < 5000U) {
-            func_020477dc(obj, two, zero);
-        } else if (id != zero && (u32)id < 700U) {
-            func_020477dc(obj, two, zero);
-        } else {
-            func_020477dc(obj, zero, zero);
-        }
-        id = (u16)func_0210ce5c();
-        file_compare_final_0:
+                            (*(s32 *)(obj + 0x58)) = 0x1000;
+          (*(s32 *)(obj + 0x78)) = 3;
+          id = (*(u16 *)(obj + 0x8e));
+          if ((u32)id > 1000U && (u32)id < 5000U) {
+              func_020477dc(obj, two, zero);
+          } else if (id != zero && (u32)id < 700U) {
+              func_020477dc(obj, two, zero);
+          } else {
+              func_020477dc(obj, zero, zero);
+          }
+          id = (u16)func_0210ce5c();
+          file_compare_final_0:
         if (id != func_020f685c((*(u8 **)(file + 0)), zero)) goto file_advance_final_0;
         record = func_0210c594(0x3c, data_02155c3c);
         (*(u8 *)(record + 0x18)) = func_020f685c((*(u8 **)(file + 0)), zero);
@@ -585,18 +584,22 @@ s32 func_021011a8(void)
         }
         return one;
     }
-    if (func_0210cc54(data_02155674)) {
-        u8 idx;
-        s32 anim, v; register s32 id;
-        register u16 instance;
-        u8 *record, *file, *secondary, *node, *obj;
-        file = func_0210c594(0x60, data_02155c3c);
-        (*(u8 **)(file + 0)) = func_0210957c(two);
-        if ((*(u8 **)(file + 0)) == NULL) return zero;
-        id = (u16)func_0210ce5c();
-        instance = (u16)func_0210ce5c();
-        if (func_0204785c(id, instance) != NULL) goto already_exists_final;
-        obj = func_02046f90(id, instance);
+                if (func_0210cc54(data_02155674)) {
+                     u8 idx;
+           s32 anim, v; register s32 id;
+           register u16 instance;
+           u8 *record, *file, *secondary, *node, *obj;
+           u8 *(*find_obj)(u32, u32);
+           void *(*make_obj)(u32, u16);
+           file = func_0210c594(0x60, data_02155c3c);
+           (*(u8 **)(file + 0)) = func_0210957c(two);
+           if ((*(u8 **)(file + 0)) == NULL) return zero;
+           id = (u16)func_0210ce5c();
+           instance = (u16)func_0210ce5c();
+           find_obj = (u8 *(*)(u32, u32))func_0204785c;
+           make_obj = (void *(*)(u32, u16))func_02046f90;
+           if (find_obj(id, instance) != NULL) goto already_exists_final;
+           obj = (*make_obj)(id, instance);
         (*(u32 *)(obj + 0x84)) = (*(u32 *)(obj + 0x80));
         if (id != 2000) {
             secondary = func_020e9fe8((void *)6001, (u16)(instance + 3001));
@@ -614,18 +617,18 @@ s32 func_021011a8(void)
         (*(s32 *)(obj + 0x20)) = v;
         (*(u32 *)(obj + 0xac)) |= 0x200;
         func_02052240(obj);
-        (*(s32 *)(obj + 0x58)) = 0x1000;
-        (*(s32 *)(obj + 0x78)) = 3;
-        id = (*(u16 *)(obj + 0x8e));
-        if ((u32)id > 1000U && (u32)id < 5000U) {
-            func_020477dc(obj, two, zero);
-        } else if (id != zero && (u32)id < 700U) {
-            func_020477dc(obj, two, zero);
-        } else {
-            func_020477dc(obj, zero, zero);
-        }
-        id = (u16)func_0210ce5c();
-        file_compare_final_1:
+                            (*(s32 *)(obj + 0x58)) = 0x1000;
+          (*(s32 *)(obj + 0x78)) = 3;
+          id = (*(u16 *)(obj + 0x8e));
+          if ((u32)id > 1000U && (u32)id < 5000U) {
+              func_020477dc(obj, two, zero);
+          } else if (id != zero && (u32)id < 700U) {
+              func_020477dc(obj, two, zero);
+          } else {
+              func_020477dc(obj, zero, zero);
+          }
+          id = (u16)func_0210ce5c();
+          file_compare_final_1:
         if (id != func_020f685c((*(u8 **)(file + 0)), zero)) goto file_advance_final_1;
         record = func_0210c594(0x3c, data_02155c3c);
         (*(u8 *)(record + 0x18)) = func_020f685c((*(u8 **)(file + 0)), zero);

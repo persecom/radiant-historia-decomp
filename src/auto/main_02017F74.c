@@ -289,15 +289,22 @@ s32 func_02018844(u8 *decimal, s32 discardedIndex)
 #pragma opt_instruction_scheduling off
 static void func_020188b0(UnkNum_02018844 *arg0, s32 arg1);
 #pragma push
-#pragma opt_propagation on
-#pragma opt_lifetimes on
-static void func_020188b0(UnkNum_02018844 *arg0, s32 arg1) {
-    u8 *data = arg0->digits;
-    u8 *p = data + arg1 - 1;
-    for (;;) {
-        if (*p < 9) { (*p)++; return; }
-        if (p == data) { *p = 1; arg0->unk02++; return; }
-        *p-- = 0;
+#pragma dead_code on
+static void func_020188b0(UnkNum_02018844 *d, int digits) {
+    unsigned char *b = d->digits;
+    unsigned char *i = b + digits - 1;
+    while (1) {
+        if (*i < 9) {
+            *i = *i + 1;
+            return;
+        }
+        if (i == b) {
+            *i = 1;
+            d->unk02 = d->unk02 + 1;
+            return;
+        }
+        *i = 0;
+        i--;
     }
 }
 #pragma pop

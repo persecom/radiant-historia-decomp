@@ -28,6 +28,8 @@ extern u8 *func_020ec950(s32);
 extern void func_020ec548(void);
 extern void func_020ec8cc(u8 *, s32, s32);
 
+#pragma push
+#pragma opt_loop_invariants off
 void func_0203909c(u8 *actor)
 {
     extern void func_02035c3c(u8 *, s32);
@@ -50,7 +52,7 @@ void func_0203909c(u8 *actor)
     u8 *ctx = *(u8 **)(actor + 0x128);
     s32 zero = 0;
     State *s = *(State **)(ctx + 0x8c);
-    u16 four = 4;
+    s32 four = 4;
     u16 two = 2;
     s32 one = 1;
     register s16 next = zero;
@@ -76,9 +78,9 @@ void func_0203909c(u8 *actor)
         break;
     }
     case 1: {
-        u8 **camera = &data_02160244;
-        s32 mode = 8;
-        u8 **position = &data_02160258;
+        register u8 **camera asm("r11") = &data_02160244;
+        register s32 mode asm("r10") = 8;
+        register u8 **position asm("r9") = &data_02160258;
         if (!(s->flags & 1)) {
             func_020331d0((u8 *)s, one, one);
             actor_set_anim_state(actor, one, zero);
@@ -175,7 +177,7 @@ void func_0203909c(u8 *actor)
         }
         break;
     case 9: {
-        s32 effectId = 0x7f1;
+        register s32 effectId asm("r11") = 0x7f1;
         if (!(s->flags & 1)) {
             u8 *eff;
             s32 depth;
@@ -226,21 +228,28 @@ void func_0203909c(u8 *actor)
         if (!(s->flags & 1)) {
             u8 *node;
             s32 found = zero;
-            s32 x, y, z;
+            register s32 x;
+            register s32 y;
+            s32 z;
+            register s32 effectId asm("r2") = 0x7f1;
             for (node = *(u8 **)(data_02160a6c + 0xb8); node != NULL; node = *(u8 **)(node + 0x174)) {
                 if (*(u16 *)(node + 0x8e) == 0x353) found = one;
             }
             x = 0x80000;
             y = 0x60000;
-            z = (found == 1) ? 0x235000 : 0x24e000;
+            if (found == 1) {
+                z = 0x235000;
+            } else {
+                z = 0x24e000;
+            }
             pos.x = x;
             pos.y = y;
             pos.z = z;
-            func_020ec8cc(func_020c1370(4, &pos, 0x7f1, 7, 0x200), 0, 0);
+            func_020ec8cc(func_020c1370(4, &pos, effectId, 7, 0x200), 0, 0);
             pos.x = x;
             pos.y = y;
             pos.z = z;
-            func_020c1370(6, &pos, 0x7f1, 6, 0x700);
+            func_020c1370(6, &pos, effectId, 6, 0x700);
             func_020331d0((u8 *)s, 1, 1);
         }
         if (!(s->flags & 2)) {
@@ -337,7 +346,7 @@ void func_0203909c(u8 *actor)
             func_020331d0((u8 *)s, 1, 1);
         }
         if (!(s->flags & 8)) {
-            s32 eight = 8;
+            register s32 eight asm("r9") = 8;
             if (s->flags & 4) {
                 *(s32 *)actor += 0xf000;
                 if (s->flags & 2) {
@@ -363,8 +372,9 @@ void func_0203909c(u8 *actor)
             }
         }
         if ((s->flags & 2) && !(s->flags & 0x10)) {
-            if (s->timer30 == 0) {
-                s->timer30 = 1;
+            s32 t = s->timer30;
+            if (t == 0) {
+                s->timer30 = t + 1;
                 func_0210d27c(0x6f);
             }
             if (func_020d2af4(one, 0xb, 0x1f, zero, 0x2bc)) {
@@ -393,18 +403,19 @@ void func_0203909c(u8 *actor)
             }
         }
         if (!(s->flags & 2)) {
-            *(s32 *)(data_02160258 + 0xc) += 0xf000;
+            u8 **pp = &data_02160258;
+            *(s32 *)(*pp + 0xc) += 0xf000;
             func_020332e8(&pos);
-            if (*(s32 *)(data_02160258 + 0xc) >= pos.x) {
+            if (*(s32 *)(*pp + 0xc) >= pos.x) {
                 u8 *node;
-                *(s32 *)(data_02160258 + 0xc) = pos.x;
+                *(s32 *)(*pp + 0xc) = pos.x;
                 for (node = *(u8 **)(data_02160a6c + 0xb8); node != NULL; node = *(u8 **)(node + 0x174)) {
                     actor_set_anim_state(node, zero, zero);
                     *(s32 *)(node + 0xf8) = one;
                 }
                 func_020331d0((u8 *)s, 2, 1);
             }
-            *(Vec_3909C *)data_02160258 = *(Vec_3909C *)(data_02160258 + 0xc);
+            *(Vec_3909C *)*pp = *(Vec_3909C *)(*pp + 0xc);
         }
         if ((s->flags & 2) && (s->flags & 8) && (s->flags & 0x20) &&
             (s->flags & 0x80) && (s->flags & 0x100)) {
@@ -413,9 +424,9 @@ void func_0203909c(u8 *actor)
         }
         break;
     case 13: {
-        s32 effectId = 0x7f1;
-        s32 mask = 8;
-        u8 **camera = &data_02160244;
+        register s32 effectId asm("r11") = 0x7f1;
+        register s32 mask asm("r8") = 8;
+        register u8 **camera = &data_02160244;
         u16 i;
         if (!(s->flags & 1)) {
             pos.x = 0x72000;
@@ -527,3 +538,4 @@ void func_0203909c(u8 *actor)
     }
     if (next != 0) func_020331b0((u8 *)s, next);
 }
+#pragma pop

@@ -73,16 +73,16 @@ void func_020619c8(s32 trapMask) {
 
 void func_02061540(void *);
 #pragma push
-#pragma opt_propagation off
+#pragma opt_cse off
 void func_02061a20(void) {
  u8 *p=(*(u8 * *)(data_02160a6c + 0xb8)), *next, *s, *q, *v, *n;
- s32 active;
- while(p!=0) {
+ int active;
+ while(p) {
  next=(*(u8 * *)(p + 0x174)); s=(*(u8 * *)(p + 0x128));
  active=1;
  if(!(*(s32 *)((*(u8 * *)(p + 0x118)) + 0x70))) active=0;
  if(active && !(*(s32 *)(s + 0x24))) {func_02061540(p);active=0;}
- if(active!=0) switch((*(u32 *)(s + 0x24))) {
+ if(active != 0) switch((*(u32 *)(s + 0x24))) {
  case 9998:
  if(!func_020624c8() && !data_02160244[0x145]) {
  (*(u16 *)((*(u8 * *)(data_02160244 + 0)) + 2))=9;func_020d0a40(13);data_02160244[0x145]=1;
@@ -144,8 +144,8 @@ case 5101:func_020607f4(p);break;
 case 1033:func_020617c8(p);break;
 case 1080:func_0205ee3c(p,0);break;
  case 1081:func_0205ee3c(p,1);break;
- case 1608:(*(u16 *)(s + 0x1e))&=0xfff7;(*(volatile s32 *)(s + 0x24))=1300;break;
  case 1609:(*(s32 *)(s + 0x24))=9999;break;
+ case 1608:(*(u16 *)(s + 0x1e))&=0xfff7;(*(volatile s32 *)(s + 0x24))=1300;break;
 case 1607:break;
 case 1400:func_0206158c(p);break;
 case 1401:func_02061628(p);break;

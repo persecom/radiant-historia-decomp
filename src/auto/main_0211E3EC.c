@@ -23,16 +23,18 @@ extern void func_021205ec(u32, void *, u32);
 #pragma opt_lifetimes off
 
 #pragma push
-#pragma opt_peephole on
+#pragma opt_lifetimes off
+#pragma opt_loop_invariants off
+#pragma opt_propagation off
+#pragma opt_instruction_scheduling off
 void func_0211e3ec(u8 *__restrict ctx,u32 command,u8 *__restrict mat,u32 idx) {
 u32 stage,handled;
 u32 zero=0;
-u32 stride=0x38;
 u8 *out;
 u32 packets[7];
 *(u32 *)(ctx+8)|=8;
-stage=zero;
-if(*(void **)(ctx+0x1c)) stage=ctx[0x90];
+if(*(void **)(ctx+0x1c)!=0) stage=ctx[0x90];
+else stage=zero;
 ctx[0xad]=idx;
 *(u8 **)(ctx+0xb0)=ctx+0xf4;
 if(stage==1) {
@@ -43,7 +45,7 @@ handled=*(u32 *)(ctx+8)&0x40;
 } else handled=0;
 if(!handled) {
 u8 *cache=*(u8 **)(*(u8 **)(ctx+4)+0x38);
-if(cache && !(*(u32 *)(ctx+8)&0x80)) out=cache+idx*stride;
+if(cache && !(*(u32 *)(ctx+8)&0x80)) out=cache+idx*0x38;
 else if((command==0x20 || command==0x40) && (*(u32 *)(ctx+0xbc+(idx>>5)*4)&(1<<(idx&31)))) {
 if(cache) out=cache+idx*0x38;
 else out=data_02170464+idx*0x38;
@@ -53,31 +55,33 @@ u16 flags;
 u32 maska,maskb,a,b;
 if(cache) {
 *(u32 *)(ctx+0xbc+(idx>>5)*4)|=1<<(idx&31);
-out=*(u8 **)(*(u8 **)(ctx+4)+0x38)+idx*stride;
+out=*(u8 **)(*(u8 **)(ctx+4)+0x38)+idx*0x38;
 } else if(command==0x40) {
 *(u32 *)(ctx+0xbc+(idx>>5)*4)|=1<<(idx&31);
-out=data_02170464+idx*stride;
+out=data_02170464+idx*0x38;
 } else out=ctx+0xf4;
 *(u32 *)out=zero;
 tbl=*(u8 **)(ctx+0xd8);
 if(tbl) {
 u8 *dict=tbl+4;
 if(dict && idx<tbl[5]) {
-unsigned long offset=*(u16 *)(tbl+10);
-unsigned long size=*(u16 *)(dict+offset);
+u16 offset=*(u16 *)(tbl+10);
+u16 size=*(u16 *)(dict+offset);
 entry=dict+offset+4+size*idx;
 } else entry=0;
-if(entry) source=tbl+*(u32 *)entry;
-else source=0;
-} else source=0;
+if(entry) { source=tbl+*(u32 *)entry; goto source_ready; }
+}
+source=0;
+source_ready:
 flags=*(u16 *)(mat+0x1e);
 if(*(u16 *)(source+0x1e)&0x20) *(u32 *)out|=0x20;
-maska=data_02144f08[(flags>>6)&7];
+const u32 *masks=data_02144f08;
+maska=masks[(flags>>6)&7];
 a=*(u32 *)(mat+4);
-maskb=data_02144f08[(flags>>9)&7];
+maskb=masks[(flags>>9)&7];
 b=*(u32 *)(mat+8);
 *(u32 *)(out+4)=(*(u32 *)(data_021701fc+0x94)&~maska)|(a&maska);
-*(u32 *)(out+8)=(*(u32 *)(data_021701fc+0x98)&~maskb)|(b&maskb);
+*(u32 *)(out+8)=(b&maskb)|(*(u32 *)(data_021701fc+0x98)&~maskb);
 *(u32 *)(out+12)=(*(u32 *)(data_021701fc+0x9c)&~*(u32 *)(mat+16))|(*(u32 *)(mat+12)&*(u32 *)(mat+16));
 *(u32 *)(out+16)=*(u32 *)(mat+20);
 *(u32 *)(out+20)=*(u16 *)(mat+28);

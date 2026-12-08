@@ -39,6 +39,10 @@ extern void func_02047820(u16);
 #pragma opt_dead_code off
 #pragma opt_strength_reduction off
 #pragma opt_dead_store off
+#pragma opt_lifetimes off
+#pragma opt_propagation on
+#pragma scheduling on
+#pragma opt_reorder on
 s32 func_020f6990(void){
 #define E(x) extern const char D(52##x)[];
 #define R0(f) r0=(u32)((u32(*)(void))F(f))();
@@ -84,7 +88,7 @@ s32 func_020f6990(void){
 #define INT F(10ce5c)()
 #define TOK F(10cd50)()
 #define S(p,o) (*(s32*)((u8*)(p)+o))
-#define H16(p,o) (*(u16*)((u8*)(p)+o))
+#define H16(p,o) (*(volatile u16*)((u8*)(p)+o))
 #define B8(p,o) (*(s8*)((u8*)(p)+o))
 #define PTR(p,o) (*(u8**)((u8*)(p)+o))
 #define D(x) data_021##x
@@ -167,7 +171,7 @@ if(S(D(60200),0x160)&4){F(0f46cc)(ctx+0x1c,2);F(0f4174)();}else{F(0f46cc)(ctx+0x
 value=NUM;if(S(D(60200),0x160)&4){F(0f46cc)(ctx+0x1c,2);F(0f4174)();}else{F(0f4774)(ctx+0x1c,(u8)value);S(ctx,0x18)|=0x10;}F(10cef8)();return 1;}
 if(CC(14c)){value=NUM;F(0f4774)(ctx+0x1c,(u8)value);PTR(D(60c38),0x3c)=ctx+0x1c;B8(D(60c38),0x40)=(u8)value;S(ctx,0x18)|=0x10;H16(D(60c38),0x38)|=1;
 F(10cef8)();return 1;}if(CC(154)){u8*p;value=NUM;S(D(60c38),0x44)=value;value=INT;H16(D(60c38),0x4c)=value;p=D(60c38);
-if((*(volatile u16*)(p+0x4c))==0){S(&D(51fcc),0)=S(p,0x44);S(p,0x44)=0;}else S(p,0x48)=(S(p,0x44)-S(&D(51fcc),0))/(*(volatile u16*)(p+0x4c));return 1;}if(CC(15c))return 1;
+if(H16(p,0x4c)==0){S(&D(51fcc),0)=S(p,0x44);S(p,0x44)=0;}else S(p,0x48)=(S(p,0x44)-S(&D(51fcc),0))/H16(p,0x4c);return 1;}if(CC(15c))return 1;
 if(CC(164)){F(0f4668)(ctx+0x1c);return 1;}if(CC(168)){value=INT;if(value>=0){u8*p=(u8*)((u32(*)(u32))F(047820))((u16)value);if(!p)return 0;
 PTR(ctx,0x17c)=p;S(ctx,0x18)|=0x200;}else S(ctx,0x18)&=~0x200;return 1;}if(CC(170)){H16(&D(51fc8),0)=NUM;H16(&D(51fca),0)=NUM;S(&D(51fcc),0)=NUM;
 F(0f4640)();if(D(600bc))H16(D(600bc),0x2e)=H16(&D(51fc8),0);return 1;}if(CC(178)){u8*p=(u8*)F(10c594)(12,D(55c3c));
@@ -181,7 +185,7 @@ while(p){if(H16(p,4)==value){B8(p,6)=0;break;}p=PTR(p,0xc);}return 1;}return 0;}
 if(CC(1d0)){
  unsigned int pending=0;
  u8 *node,*obj,*params;
- u8 mode;u32 height;u32 kind;u32 quantity;u32 id;s32 width; s32 negative;
+ s32 mode;u32 height;u8 kind;u32 quantity;u32 id;s32 width; s8 negative;
  if(S(D(60200),0x160)&4)return 1;
  for(;;){
   if(CC(1d4)){
@@ -192,7 +196,7 @@ if(CC(1d0)){
     PTR(D(600ac),0x7c)=ctx;
     F(0f5914)(ctx,PTR(D(600ac),0x78),240,32,0,0);
     node=PTR(D(600b8),0);
-    while(node&&node!=ctx)node=PTR(node,0x1dc);
+    if(node)do{if(node==ctx)break;node=PTR(node,0x1dc);}while(node);
     if(!node)F(1167f0)(D(600b8),PTR(D(600ac),0x7c));
    }else F(0f5914)(ctx,PTR(D(600ac),0x78),240,32,0,0);
    goto redraw_dialogue;
@@ -209,7 +213,7 @@ if(CC(1d0)){
    redraw_dialogue:F(108ffc)();continue;
   }
   pending=CC(1ec)?-1:(CC(1f4)?-2:pending);
-  if(pending==-1||pending==-2){
+  if((s32)pending<0){
    if(!skip){
     if(!PTR(ctx,0x128))return 0;
     ++S(ctx,0x178);F(0a994c)(ctx+0x144);mode=0;
@@ -282,12 +286,12 @@ apply_item:F(0fce30)(kind,id,(u8)quantity,negative);continue;}
   if(CC(26c)){if(!skip)pending=1;continue;}
   if(CC(274)){pending=0;continue;}
   if(CC(27c)){
-   F(03fcc0)(0);S(D(600a0),0x38)=0;F(0a994c)(D(600ac)+0xb8);F(0a994c)(D(600ac)+0x108);F(0a994c)((short)ctx+0x144);
+   F(03fcc0)(0);S(D(600a0),0x38)=0;F(0a994c)(D(600ac)+0xb8);F(0a994c)(D(600ac)+0x108);F(0a994c)((s16)(ctx+0x144));
    if(PTR(ctx,0x130))S(PTR(ctx,0x130),0x40)=0;S(PTR(D(600ac),0xb4),0x40)=0;F(0fce80)();continue;
   }
   if(CC(284)){F(0a98a0)(ctx+0x144);if(PTR(ctx,0x128))goto release_dialogue;continue;}
   if(CC(288)){
-   node=PTR(D(600b8),0);while(node&&node!=ctx)node=PTR(node,0x1dc);
+   node=PTR(D(600b8),0);if(node)do{if(ctx==node)break;node=PTR(node,0x1dc);}while(node);
    if(node){F(1168f8)(D(600b8),node);if(PTR(node,0x128)){++S(node,0x178);F(0a994c)(node+0x144);F(0a98a0)(node+0x144);F(0a957c)(node+0x128);}PTR(D(600ac),0x7c)=0;}continue;
   }
   if(CC(290)){
@@ -544,10 +548,9 @@ L3b5c:SL(a,e,t)M(e,q)M(b,e)SR(a,a,t)R2(0bdb30)T0 EQ(M(e,z))M(a,e)RET(a)
 L3b84:C(5a4,3bd4)M(e,z)M(a,e)R1(10cd90)T0 if((s32)n<=(s32)o){M(a,e)RET(a)}
 SL(a,a,t)M(b,e)SR(a,a,t)R2(0bdb30)T0 NE(M(e,q))M(a,e)RET(a)
 L3bd4:Z
-L3be0:C(5a8,3c34)P(a,l)T0 J0 a=~(z);R1(10cd90)P(b,l)WS(b,168,a)P(b,l)W(a,b,168)T0 
-if((s32)n<(s32)o){AA WS(b,168,a)}if((s32)n>=(s32)o){AY }RET((u32)a)
+L3be0:if(CC(5a8)){if(!D(60200))return 0;s32 duration=F(10cd90)(-1);S(D(60200),0x168)=duration;if(duration<0)S(D(60200),0x168)=0;return 1;}
 L3c34:C(5b4,3c50)R0(0f53fc)RET(a)
-L3c50:C(5bc,3e4c)C(5c4,3ca0)A0(525c8)CK T0 J0 Q P(b,l)*(u32*)(b+((u32)(a)<<(x)))=(u32)i;Y
+L3c50:C(5bc,3e4c)if(CC(5c4)){if(!CC(5c8))return 0;u32 index=INT;((u32*)D(60200))[index]=0;return 1;}
 L3ca0:C(5d0,3d64)P(a,l)M(e,z)T0 EQ(M(a,e)RET(a))C(5d4,3d0c)Q e=((u32)frame)-8+0xd4;M(c,a)A(b,525d8)M(a,e)V3(005e80)QT M(b,e)R2(103b04)P(b,l)M(e,q)US(b,16c,a)G(3d58)
 L3d0c:C(5ec,3d58)Q e=((u32)frame)-8+0x54;M(c,a)A(b,525f0)M(a,e)V3(005e80)QT M(b,e)R2(103b04)P(c,l)a=a&0xff;U(b,c,16c)M(e,q)a=b+a;US(c,16c,a)
 L3d58:M(a,e)RET(a)
@@ -625,13 +628,12 @@ L4914:M(a,h)base_tmp=i;b=*(u32*)(base_tmp+0);c=*(u32*)(base_tmp+4);d=*(u32*)(bas
 L4930:P(a,e)WS(a,10,g)CE 
 L493c:Y
 L4948:A0(52740)CK T0 J0 M(a,x)V1(0bdcc0)M(a,x)V1(0bdd84)P(b,h)M(a,x)US(b,d8,a)P(b,e)AY WS(b,c,a)RET(a)
-L4990:C(748,4abc)Q e=a&0xff;C(74c,49dc)R0(0f68ec)P(b,k)c=b+y;b=(u32)(*(const u32*)(c+((u32)(e)<<(x))));a=b+a;
-*(u32*)(c+((u32)(e)<<(x)))=(u32)a;Y
-L49dc:C(750,4a10)R0(0f68ec)P(b,k)c=b+y;b=(u32)(*(const u32*)(c+((u32)(e)<<(x))));a=b-a;*(u32*)(c+((u32)(e)<<(x)))=(u32)a;Y
-L4a10:C(754,4a44)R0(0f68ec)P(b,k)c=b+y;b=(u32)(*(const u32*)(c+((u32)(e)<<(x))));a=b*a;*(u32*)(c+((u32)(e)<<(x)))=(u32)a;Y
-L4a44:C(758,4a88)R0(0f68ec)M(b,a)T(b,0)J0 P(a,k)f=a+y;a=(u32)(*(const u32*)(f+((u32)(e)<<(x))));
-a=(u32)((s32)a/(s32)b);*(u32*)(f+((u32)(e)<<(x)))=(u32)a;Y
-L4a88:A0(5275c)CK T0 J0 R0(0f68ec)P(b,k)b=b+((u32)(e)<<(x));WS(b,4,a)Y
+L4990:if(CC(748)){u8 index=INT;
+if(CC(74c)){s32 operand=F(0f68ec)();s32 *values=(s32*)(*(u8**)r10+4);values[index]+=operand;return 1;}
+if(CC(750)){s32 operand=F(0f68ec)();s32 *values=(s32*)(*(u8**)r10+4);values[index]-=operand;return 1;}
+if(CC(754)){s32 operand=F(0f68ec)();s32 *values=(s32*)(*(u8**)r10+4);values[index]*=operand;return 1;}
+if(CC(758)){s32 operand=F(0f68ec)();if(!operand)return 0;s32 *values=(s32*)(*(u8**)r10+4);values[index]/=operand;return 1;}
+if(CC(75c)){s32 operand=F(0f68ec)();s32 *values=(s32*)(*(u8**)r10+4);values[index]=operand;return 1;}return 0;}
 L4abc:C(760,4ad8)R0(104f68)RET(a)
 L4ad8:C(764,4af8)V0(07b148)Y
 L4af8:C(76c,50d0)A0(52774)A(h,60078)M(j,0xc)CK B0(4c90)Q a=a+q;WS(k,8,a)Q WS(k,c,a)P(b,l)W(b,b,160)B(b&y,0,4bc0)AA R1(0f5704)e=a-q;M(g,q)
@@ -719,7 +721,7 @@ R1(0f5730)BN(a,q,59cc)a=e+x;R1(0f5730)BN(a,q,59cc)a=e+0x3;R1(0f5730)BN(a,q,59cc)
 BN(a,q,59cc)a=e+0x7;R1(0f5730)BN(a,q,59cc)a=e+0x8;R1(0f5730)BN(a,q,59cc)a=e+0x9;R1(0f5730)BN(a,q,59cc){s32 index=(s32)g/32;s32 bit=(s32)g%32;u32 *bits=*(u32**)l;u32 mask=f<<bit;bits[index]=mask|bits[index];}
 L59cc:Y
 L59d8:if(CC(9cc)){
- u16 flag=INT;u16 bit=INT;
+ u32 flag=INT;u16 bit=INT;
  if(F(0f5730)(flag)==1)((u32*)D(60200))[bit/32]|=1u<<(bit%32);
  return 1;
 }

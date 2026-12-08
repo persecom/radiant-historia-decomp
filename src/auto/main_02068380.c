@@ -6,7 +6,7 @@
 #pragma optimization_level 4
 void func_02068380(u8 *arg0)
 {
-    extern void *func_02067698(u8 *, u16);
+    extern void *fx_get_child_by_id(u8 *, u16);
     extern s32 func_0201fb1c(s32, s32);
     extern u8 data_0213fd04[];
     extern u8 data_0213a394[];
@@ -60,7 +60,7 @@ void func_02068380(u8 *arg0)
         u16 i;
 
         for (i = 0; i < 4; i++) {
-            p = (Particle *)func_02067698(arg0, i);
+            p = (Particle *)fx_get_child_by_id(arg0, i);
 
             p->active = 1;
             p->x = -p->fxScaleX / 2;
@@ -85,7 +85,7 @@ void func_02068380(u8 *arg0)
             s32 sy;
             const Pair *dir;
 
-            p = (Particle *)func_02067698(arg0, i);
+            p = (Particle *)fx_get_child_by_id(arg0, i);
 
             dir = &directions.entries[i];
             dx = dir->x;
@@ -146,7 +146,7 @@ void func_02068380(u8 *arg0)
         u16 random;
 
         for (i = 7; i < 10; i++) {
-            p = (Particle *)func_02067698(arg0, i);
+            p = (Particle *)fx_get_child_by_id(arg0, i);
 
             if (p->active != 0) {
                 s32 sx, sy;
@@ -225,7 +225,7 @@ void func_02068380(u8 *arg0)
         u16 random;
 
         for (i = 4; i < 7; i++) {
-            p = (Particle *)func_02067698(arg0, i);
+            p = (Particle *)fx_get_child_by_id(arg0, i);
 
             if (p->active != 0) {
                 s32 sx, sy;
@@ -287,7 +287,7 @@ void func_02068380(u8 *arg0)
 
         if (phase == 1) {
             for (i = 10; i < 16; i++) {
-                p = (Particle *)func_02067698(arg0, i);
+                p = (Particle *)fx_get_child_by_id(arg0, i);
 
                 p->active = 1;
                 p->flag2f = 1;
@@ -307,7 +307,7 @@ void func_02068380(u8 *arg0)
             e->phase++;
         } else if (phase == 2) {
             for (i = 10; i < 16; i++) {
-                p = (Particle *)func_02067698(arg0, i);
+                p = (Particle *)fx_get_child_by_id(arg0, i);
 
                 p->y += e->velocity;
             }
@@ -324,11 +324,11 @@ void func_02068380(u8 *arg0)
                 s32 index;
                 s32 sx, sy;
 
-                p = (Particle *)func_02067698(arg0, i);
+                p = (Particle *)fx_get_child_by_id(arg0, i);
 
                 index = ((((i - 10) * 0x2aa8) % 0x10000) >> 4) * 2;
 
-                {s32 oldY=p->y; s32 velocity=e->velocity; p->y=oldY+velocity;}
+                ((volatile Particle *)p)->y += e->velocity;
                 p->x += ((p->fxScaleX / 3) >> 12) * ((s16 *)data_0213a394)[index];
                 p->z += ((p->fxScaleY / 3) >> 12) * ((s16 *)data_0213a394)[index + 1];
 

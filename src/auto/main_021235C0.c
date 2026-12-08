@@ -35,7 +35,7 @@ extern void (*data_021560f0[8])(s32 *, u8 *);
 
 #pragma push
 #pragma opt_common_subs off
-#pragma opt_dead_assignments on
+#pragma optimization_level 3
 void func_021235c0(s32 *arg0, u8 *arg1) {
 s32 w=*(u16*)(arg1+0x2c)<<12;
 s32 h=*(u16*)(arg1+0x2e)<<12;

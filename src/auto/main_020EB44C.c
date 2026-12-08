@@ -80,8 +80,8 @@ extern void *func_020ec00c(u8 *);
 
 #pragma optimization_level 0
 #pragma scheduling off
-s32 func_020eb44c(u8 *arg0, u16 arg1, s32 arg2, void *arg3, s32 arg4) {
-    u8 *r8;
+s32 func_020eb44c(u8 *arg0, u16 arg1, u32 arg2, void *arg3, s32 arg4) {
+    register u8 *r8;
     char buf_list[0x1a];
     char buf_d8[50];
     char buf_a6[50];
@@ -91,7 +91,7 @@ s32 func_020eb44c(u8 *arg0, u16 arg1, s32 arg2, void *arg3, s32 arg4) {
     void *v30 = NULL;
     void *v2c = NULL;
     u32 v28;
-    s32 v24 = 0;
+    u32 v24 = 0;
     s32 idx;
 
     if (arg4 == 0) {
@@ -156,8 +156,8 @@ s32 func_020eb44c(u8 *arg0, u16 arg1, s32 arg2, void *arg3, s32 arg4) {
 
         if (arg1 >= 0xfa1 && arg1 <= 0xfb4) {
             u32 v1c = 0;
-            struct { unsigned long a : 4; unsigned long b : 4; unsigned long c : 24; } hdr;
-            void *dst;
+            struct { u32 a : 4; u32 b : 4; u32 c : 24; } hdr;
+            unsigned long *dst;
             u32 v10;
             u32 *src = NULL;
             func_02005e80(buf_74, data_02151adc, buf_74);
@@ -183,8 +183,8 @@ s32 func_020eb44c(u8 *arg0, u16 arg1, s32 arg2, void *arg3, s32 arg4) {
             *(void **)(arg0 + 4) = v2c;
         } else if (arg1 >= 0x1f40 && arg1 <= 0x2327) {
             u32 v0c = 0;
-            struct { unsigned long a : 4; unsigned long b : 4; unsigned long c : 24; } hdr;
-            void *dst;
+            struct { u32 a : 4; u32 b : 4; u32 c : 24; } hdr;
+            unsigned long *dst;
             u32 v00;
             u32 *src = NULL;
             func_02005e80(buf_74, data_02151ae8, buf_74);

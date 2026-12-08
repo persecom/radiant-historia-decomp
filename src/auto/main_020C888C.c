@@ -63,25 +63,21 @@ extern void func_020c8818(void *);
 #pragma push
 #pragma opt_lifetimes off
 #pragma opt_propagation off
-#pragma opt_strength_reduction off
 void func_020c888c(u8 *arg0, s32 arg1, s32 arg2) {
     u8 *obj;
-    s32 x;
-    s32 ysum;
-    s16 sx;
-    s16 sy;
+    u32 xy[2];
+    u16 y;
     u16 i;
     u32 count = func_020c9c34(*(void **)(arg0 + 0x54));
     for (i = 0; i < count; i++) {
         obj = ui_child_list_get(*(void **)(arg0 + 0x54), i);
         if (obj != NULL) {
             ((void (*)(u8 *))(*(void **)(obj + 0x28)))(obj);
-            x = arg1 + (*(s16 *)(obj + 0x3a) - *(s16 *)(arg0 + 0x58));
-            ysum = arg2 + (*(s16 *)(obj + 0x3c) - *(s16 *)(arg0 + 0x5a));
-            sx = (s16)x;
-            sy = (s16)ysum;
-            ((void (*)(u8 *, s32))(*(void **)(obj + 0x10)))(obj, sx);
-            ((void (*)(u8 *, s32))(*(void **)(obj + 0x14)))(obj, sy);
+            xy[0] = arg1 + (*(s16 *)(obj + 0x3a) - *(s16 *)(arg0 + 0x58));
+            xy[1] = arg2 + (*(s16 *)(obj + 0x3c) - *(s16 *)(arg0 + 0x5a));
+            y = (s16)xy[1];
+            ((void (*)(u8 *, s32))(*(void **)(obj + 0x10)))(obj, (s16)xy[0]);
+            ((void (*)(u8 *, s32))(*(void **)(obj + 0x14)))(obj, y);
         }
     }
     *(s16 *)(arg0 + 0x58) = arg1;

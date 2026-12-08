@@ -71,9 +71,9 @@ void func_0207b398(void) {
             node = *(u8 **)(s + 4);
             while (node != NULL) {
                 u8 *obj = *(u8 **)(node + 0x2c);
-                u16 id;
+                u32 id;
                 u16 uid;
-                s32 temp_id;
+                u32 temp_id;
                 node = *(u8 **)(node + 0x3c);
                 temp_id=*(u16 *)(obj + 0x8e);
                 id=temp_id;
@@ -134,7 +134,7 @@ void func_0207b398(void) {
                     s32 vz = *(s32 *)(obj + 8);
                     s32 tx, ty, tz, px, py, sx, sy;
                     u64 inv;
-                    u16 special;
+                    s16 special;
                     void *e;
                     Vec3 pos;
                     tx = m[9] + (s32)(((s64)vx * m[0] + (s64)vy * m[3] + (s64)vz * m[6]) >> 12);

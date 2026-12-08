@@ -45,8 +45,7 @@ u8 fmt[4]; Decimal_02014994 num;
 s32 sign,alternate,conversion,precision;
 precision=spec.precision;conversion=spec.conversion;alternate=spec.alternate;sign=spec.sign;
 u8 *p=0,*q;
-s32 zero=0,pad=32,i,j,whole,frac,exp;
-register u8 *copySrc asm("r3");
+s32 unused2=0,pad=32,i,j,whole,frac,exp;
 if(precision>509)return p;
 fmt[0]=0;*(s16*)(fmt+2)=pad;
 func_02019580(fmt,value,&num);
@@ -56,12 +55,11 @@ pad='0';
 switch(num.digits[0]){
 case '0':num.exponent=0;break;
 case 'I':
-if(value<fmt[0]){p=(u8*)((u32)end-5);if((u32)conversion>=128?0:data_0213eb14[conversion]&0x200){copySrc=(u8*)&data_02145e54;*(FormatText5*)p=*(FormatText5*)copySrc;return p;}else{copySrc=(u8*)&data_02145e5c;*(FormatText5*)p=*(FormatText5*)copySrc;return p;}}
-p=(u8*)((u32)end-4);if((u32)conversion>=128?0:data_0213eb14[conversion]&0x200){copySrc=(u8*)&data_02145e64;*(FormatText4*)p=*(FormatText4*)copySrc;return p;}else{copySrc=(u8*)&data_02145e68;*(FormatText4*)p=*(FormatText4*)copySrc;return p;}
+if(value<fmt[0]){p=(u8*)((u32)end-5);if((u32)conversion>=128?0:data_0213eb14[conversion]&0x200){*(FormatText5*)p=*(FormatText5*)&data_02145e54;return p;}else{*(FormatText5*)p=*(FormatText5*)&data_02145e5c;return p;}}
+p=(u8*)((u32)end-4);if((u32)conversion>=128?0:data_0213eb14[conversion]&0x200){*(FormatText4*)p=*(FormatText4*)&data_02145e64;return p;}else{*(FormatText4*)p=*(FormatText4*)&data_02145e68;return p;}
 case 'N':
-if(num.sign){p=(u8*)((u32)end-5);if((u32)conversion>=128?0:data_0213eb14[conversion]&0x200){copySrc=(u8*)&data_02145e6c;*(FormatText5*)p=*(FormatText5*)copySrc;return p;}else{copySrc=(u8*)&data_02145e74;*(FormatText5*)p=*(FormatText5*)copySrc;return p;}}
-p=(u8*)((u32)end-4);if((u32)conversion>=128?0:data_0213eb14[conversion]&0x200){copySrc=(u8*)&data_02145e7c;*(FormatText4*)p=*(FormatText4*)copySrc;return p;}else{copySrc=(u8*)&data_02145e80;*(FormatText4*)p=*(FormatText4*)copySrc;return p;}
-
+if(num.sign){p=(u8*)((u32)end-5);if((u32)conversion>=128?0:data_0213eb14[conversion]&0x200){*(FormatText5*)p=*(FormatText5*)&data_02145e6c;return p;}else{*(FormatText5*)p=*(FormatText5*)&data_02145e74;return p;}}
+p=(u8*)((u32)end-4);if((u32)conversion>=128?0:data_0213eb14[conversion]&0x200){*(FormatText4*)p=*(FormatText4*)&data_02145e7c;return p;}else{*(FormatText4*)p=*(FormatText4*)&data_02145e80;return p;}
 }
 num.exponent+=(s16)(num.length-1);
 p=end;*--p=0;

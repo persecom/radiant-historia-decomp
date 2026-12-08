@@ -47,8 +47,8 @@ extern int func_02124e60(void);
 
 void func_02124a1c(u8 *arg0) {
     s32 data[19];
-    register u32 zero = 0;
-    s32 one;
+    s32 zero = 0;
+    u16 one;
     u32 t;
     u32 two=2, three=3;
     u32 idx;

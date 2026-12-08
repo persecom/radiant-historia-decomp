@@ -95,7 +95,7 @@ void func_02036514(u8 *arg0)
     volatile s32 anim;
     next = 0;
     Actor *target = ctx->target;
-    State *state = ctx->state;
+    State *state = *(State *volatile *)&ctx->state;
     Vec vec;
 
     switch (state->phase) {
@@ -597,6 +597,7 @@ void func_02036514(u8 *arg0)
             func_020d2af4(next, next - 0x1f, next, next, 0x21c);
             func_020de078();
             func_02035c3c((u8 *)target, 1);
+            vec.x = 0x80000;
             vec.x = 0x80000;
             vec.y = 0x60000;
             vec.z = 0x1f9000;

@@ -67,11 +67,14 @@ s32 func_0200a6e4(s32,u32,s32);
 
 #pragma push
 #pragma opt_store_scheduling off
+void func_0200e138(u32, u32);
+#pragma push
+#pragma optimization_level 4
 void func_0200e138(u32 arg0,u32 arg1) {
  Coord0200e138 *dst=(Coord0200e138 *)arg0;
  const Coord0200e138 *src=(const Coord0200e138 *)arg1;
- s32 *coeff;
- s32 v;
+ const s32 *coeff;
+ long v;
  if(((State0200dcd4 *)data_0215f000)->f34==0) {
  u16 x=((volatile Coord0200e138 *)src)->x;
  u16 y=((volatile Coord0200e138 *)src)->y;
@@ -82,10 +85,10 @@ void func_0200e138(u32 arg0,u32 arg1) {
  }
  u16 w=src->w,z=src->z;
  coeff=data_0215f01c;
- if(z==0) {src=0;dst->x=0;dst->y=0;}
+ if(!z) {src=0;dst->y=0;dst->x=0;}
  dst->w=w;
  dst->z=z;
- if(!src) return;
+ if(z==0) return;
  dst->x=(s16)((((s64)((s32)src->x<<2)-coeff[0])*coeff[2])>>22);
  v=*(volatile s16 *)&dst->x;
  if(v<0) dst->x=0;
