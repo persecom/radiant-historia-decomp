@@ -106,9 +106,6 @@ RH_E(48,140128)
   u16 j=0;
   u32 *lcg=data_0216263c;
   u8 *root=data_021600e8;
-  (void)lcg;
-  (void)root;
-  (void)j;
   switch(arg[0x18]){
 case 0x37: RH_C(42,13ffdc,7,0)
 case 0x39: RH_C(18,13fe84,3,0)
