@@ -1,4 +1,4 @@
-/* leftover cleared; safe to delete this file */
+/* cleared prefix */
 #if 0
 void func_020a18f8_UNUSED_EXTRACT(void)
 {
