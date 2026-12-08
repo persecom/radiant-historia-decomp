@@ -79,13 +79,12 @@ extern void func_020e26f0(u32, s32, s32);
 #pragma opt_lifetimes off
 #pragma peephole off
 void func_02062578(void) {
-      register u8 **pg = &data_02160244;
       register s32 one asm("r11") = 1;
       register u8 **pw = &data_02160258;
-      register u8 *work asm("r7") = *(u8 **)*pg;
       register s32 zero = 0;
-      register u8 **pa74 = &data_02160a74;
-      s32 flag;
+      register u8 **pg = &data_02160244;
+      register u8 *work asm("r7") = *(u8 **)*pg;
+      register s32 flag asm("r6");
       s16 two;
       long i;
       long transition; short delay;
@@ -93,8 +92,8 @@ void func_02062578(void) {
     if (*(u32 *)(work + 0xc) == 1) {
         register s32 index;
         func_020d3c98(zero);
-        func_020a5ce4(*(void **)(*pa74 + 0x78));
-        *(u32 *)(*pa74 + 0x58) &= ~0x4000;
+        func_020a5ce4(*(void **)(data_02160a74 + 0x78));
+        *(u32 *)(data_02160a74 + 0x58) &= ~0x4000;
         func_02062530();
         func_020d2e98();
         func_020d9ea8(8, 0x30);
