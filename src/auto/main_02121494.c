@@ -400,10 +400,9 @@ void func_02121a8c(s32 *out, s32 pos, u32 *desc, u8 *data)
   }
   else
   {
-    Pair32_02121 *q;
-    s32 x = q[0, 0].x + q[new_var2].x;
-    s32 y = q[0].y + q[new_var2].y;
-    q = ((Pair32_02121 *) new_var) + a;
+         Pair32_02121 *q = ((Pair32_02121 *) new_var) + a;
+     s32 x = q[0].x + q[new_var2].x;
+     s32 y = q[0].y + q[new_var2].y;
     out[0] = x >> 1;
     out[new_var2] = y >> 1;
   }
