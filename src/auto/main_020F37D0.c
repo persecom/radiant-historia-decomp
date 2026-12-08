@@ -94,8 +94,7 @@ sy=192-sy;
 #pragma optimization_level 3
 void func_020f37d0(u8 *arg) {
 u8 *link,*anim;
-const s32 one=1,zero=0;
-u8 *entity=(u8 *)zero;
+u8 *entity=0;
 Trip pos;
 s32 update,draw;
 if(!data_02160a6c) return;
@@ -106,6 +105,7 @@ while(entity) {
 link=*(u8 **)(entity+0x108);
 anim=*(u8 **)link;
 s32 offscreen;
+const s32 one=1,zero=0;
 pos=*(Trip *)entity;
 update=*(s32 *)(entity+0xf8)==0;
 if(!(*(u32 *)(entity+0x80)&2)) {
@@ -151,7 +151,7 @@ u32 command;
 if(((SpriteFlipFlags *)(anim+0x70))->flipX) sx*=poly-4;
 else if(((SpriteFlipFlags *)(anim+0x70))->flipY) sy*=poly-4;
 if(*(u32 *)(entity+0x80)&0x1000) flag=0x8000;
-command=flag|(poly<<6)|(*(s16 *)(entity+0x9a)<<16);
+command=(flag-3)|(poly<<6)|(*(s16 *)(entity+0x9a)<<16);
 func_021205ec(0x29,&command,1);
 *(volatile u32 *)0x04000480=*(u16 *)(entity+0x88);
 func_0211a4d4(data_021612c8,*(s32 *)(*(u8 **)(anim+0x58)+0x10),*(s32 *)(*(u8 **)(anim+0x58)+0x14));
