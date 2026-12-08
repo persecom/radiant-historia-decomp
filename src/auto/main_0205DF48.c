@@ -165,7 +165,7 @@ if(func_0202e468()) obj=func_0202e2e8(); else obj=func_0202e260(0);
 p[0x3b]=func_0202c658(obj);
 }
 }
-*(u32 *)q=zero;
+*(u32 *)q=0;
 if(func_02065c44(p)==1) {
 s16 n=((s8 *)p)[0x3b];
 u32 mask=0;
