@@ -3,6 +3,10 @@
 
 typedef struct { u16 wave[2]; u8 envelope[6]; } InstParam_a348;
 typedef struct { u8 type; InstParam_a348 param; } InstData_a348;
+typedef struct { u8 pad[0x38]; u32 instCount; u32 instOffset[1]; } BankData_a348;
+typedef struct { u32 prgNo; s32 index; } InstPos_a348;
+typedef struct { u8 min; u8 max; InstData_a348 instOffset[1]; } DrumSet_a348;
+typedef struct { u8 key[8]; InstData_a348 instOffset[1]; } KeySplit_a348;
 
 extern u32 data_0215d1b8[9];
 extern u8 data_0215ec80[0x60];
