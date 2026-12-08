@@ -33,7 +33,7 @@ void func_0210dbd0(void *);
 void func_020eb180(u32 arg0, s32 arg1) {
  u32 mode = arg0;
  u8 *p;
- u8 enabled = arg1;
+ s32 enabled = arg1;
  u8 **state = &data_02160aa4;
  if ((*state) != 0) return;
  (*state) = func_0210c594(0x44, data_02155c3c);
