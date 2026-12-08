@@ -1207,13 +1207,14 @@
             u16 bits;
             u16 id;
             u32 mask;
+          new_var2 = (u8 *) arg1;
           if (!func_02022fb0((u8 *) arg1))
-      {
-        break;
-      }
-      list = *((u8 **) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x60));
-      bits = 0;
-      id = 0xae;
+        {
+          break;
+        }
+        list = *((u8 **) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x60));
+        bits = 0;
+        id = 0xae;
       mask = 0x80000000;
       {
         if (!((*((u32 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x78))) & mask))
