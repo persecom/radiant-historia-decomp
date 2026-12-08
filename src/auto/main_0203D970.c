@@ -236,6 +236,8 @@ void func_0203d970(Vec_0203d970 *pos, s32 unused, s32 index)
     *((s32 *) (data_02160204 + 0x80)) = 0;
   }
 }
+#pragma push
+#pragma optimization_level 2
 void func_0203df40(Vec_0203d970 *arg) {
     Vec_0203e5a8 vec;
     u16 *prev;
@@ -246,6 +248,7 @@ void func_0203df40(Vec_0203d970 *arg) {
     s16 h, w;
     u16 n;
     register u16 i;
+    register unsigned short j;
     u16 marker;
     s32 f0, f1, f2, f3;
     s32 d, tmp, delta;
@@ -269,7 +272,6 @@ void func_0203df40(Vec_0203d970 *arg) {
     n = 0;
     i = n;
     if (h > 0) {
-        register unsigned long j;
         w = *(s16 *)(map + 0x58d36);
         do {
             j = 0;
@@ -284,7 +286,7 @@ void func_0203df40(Vec_0203d970 *arg) {
                         n++;
                     }
                     j = (u16)(j + 1);
-                } while (w > (s32)j);
+                } while (w > j);
             }
             i = (u16)(i + 1);
         } while (h > i);
