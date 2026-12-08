@@ -420,13 +420,13 @@
 
     case 0x90:
 
-    case 0x12e:
-    {
-      u8 *node;
-      u8 *list;
-      s32 bits;
-      u16 id;
-      u32 mask;
+          case 0x12e:
+      {
+        u8 *node;
+        u8 *list;
+        u16 bits;
+        u16 id;
+        u32 mask;
       bits = 0;
       id = 0;
       switch (op)
