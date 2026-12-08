@@ -85,7 +85,7 @@ void func_02055994(void)
 {
   u8 *p = data_021600c0;
   u8 i;
-      u8 *new_var = p;
+  u8 *new_var = p;
   u8 j;
   u8 k;
   u8 *n;
