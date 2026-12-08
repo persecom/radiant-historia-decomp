@@ -19,8 +19,8 @@ void func_020e18b4(void);
 #pragma push
 #pragma opt_pointer_aliasing on
 void func_020dff7c(void) {
-    register s16 idx;
     const u8 *p9;
+    register s16 idx;
     u8 *p5;
     u8 *p6;
     u16 i;
