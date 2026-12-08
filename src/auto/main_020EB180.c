@@ -30,6 +30,8 @@ void func_0210db70(void *);
 void func_0210dbd0(void *);
 #pragma push
 #pragma opt_common_subs off
+#pragma peephole on
+#pragma optimization_level 4
 void func_020eb180(u32 arg0, s32 arg1) {
  u32 mode = arg0;
  u8 *p;
