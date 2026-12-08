@@ -274,20 +274,16 @@ void func_0203df40(Vec_0203d970 *arg) {
     if (h > 0) {
         w = *(s16 *)(map + 0x58d36);
         do {
-            j = 0;
             if (w > 0) {
                 marker = prev[1];
                 u8 *row = map + 10 * (i * w);
-
-                do {
-                    u16 cell = *(u16 *)(row + 10 * j + 0x30bc8);
-                    if (cell == marker) {
+                for (j = 0; w > j; j = (u16)(j + 1)) {
+                    if (*(u16 *)(row + 10 * j + 0x30bc8) == marker) {
                         if (n == 0) { f0 = j; f1 = i; }
                         else { f2 = j; f3 = i; }
                         n++;
                     }
-                    j = (u16)(j + 1);
-                } while (w > j);
+                }
             }
             i = (u16)(i + 1);
         } while (h > i);
