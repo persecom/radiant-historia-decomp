@@ -217,7 +217,7 @@ s32 func_02092cec(void)
     List_02092cec * const pList = &lists.b;
     while ((node = (u8 *) pList->head) != NULL)
     {
-      func_021168f8(pList, node);
+      linked_list_remove(pList, node);
       if (node != NULL)
       {
         func_0210c5dc(node);
