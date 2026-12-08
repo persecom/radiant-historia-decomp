@@ -64,11 +64,11 @@
             }
         }
         func_020d91bc(6);
-        if (work[0x38] == 0) {
+        if (work[0x38] == zero) {
             if (data_02160080 != NULL) {
                 data_02160080[0x40] = zero;
             }
-            for (flag = 0; flag < *(s8 *)(work + 0x39); flag++) {
+            for (flag = zero; flag < *(s8 *)(work + 0x39); flag++) {
                 func_02062568(*(void **)(work + flag * 4 + 0x10));
             }
         }
