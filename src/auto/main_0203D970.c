@@ -109,9 +109,8 @@ void func_0203d970(Vec_0203d970 *pos, s32 unused, s32 index)
     if (distance > 0xa000)
     {
       s32 a = (angle % 65536) >> 4;
-                const s16 *sc = &gSinCosTable[a << 1];
-          s32 sine = sc[0];
-          s32 cosine = sc[1];
+                s32 cosine = gSinCosTable[(a * 2) + 1];
+          s32 sine = gSinCosTable[a * 2];
           s32 dx = v.x - pos->x;
           s32 dz = v.z - pos->z;
           sine *= 10;
