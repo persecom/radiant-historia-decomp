@@ -146,28 +146,29 @@ void func_020a18f8(void)
       }
       fp[0x206] &= ~4;
       {
-        s32 sound;
-          u16 touchState;
-          u16 tx;
+        u16 touchState;
           u16 ty;
+          u16 tx;
           u16 extra;
           if (flag != 1) goto selection;
           touchState = data_02162908[2];
-          tx = data_02162908[0];
           ty = data_02162908[1];
+          tx = data_02162908[0];
           extra = data_02162908[3];
           pos[0] = tx; pos[1] = ty; pos[2] = touchState; pos[3] = extra;
-        if (touchState == 1) { p[0x1f3] |= 2; ix = (s16) tx; iy = (s16) ty; x6 = 1; }
-        else if ((data_021626a8 & 0x100) && ((*((s32 *) (p + 0x230))) == 1)) {
-          *((s16 *) (p + 0x1e0)) -= 0xc8;
-          if ((((s16) ((-(*((s16 *) (p + 0x1e0)))) / 40)) + 6) >= ((s16) (*((s16 *) (p + 0x1f8)))))
-            *((s16 *) (p + 0x1e0)) = ((s16) ((*((s16 *) (p + 0x1f8))) - ((s8) p[0x1fa]))) * (-40);
-          sound = 2; fp[0x236] |= 4; goto scroll_sound;
-        } else if ((data_021626a8 & 0x200) && ((*((s32 *) (p + 0x224))) == 1)) {
-          *((s16 *) (p + 0x1e0)) += 0xc8;
-          if ((*((s16 *) (p + 0x1e0))) > 0) *((s16 *) (p + 0x1e0)) = zero;
-          sound = 2; fp[0x22a] |= 4;
-          scroll_sound: func_0210d27c(sound);
+          if (touchState == 1) { p[0x1f3] |= 2; ix = (s16) tx; iy = (s16) ty; x6 = 1; }
+          else if ((data_021626a8 & 0x100) && ((*((s32 *) (p + 0x230))) == 1)) {
+            s32 sound;
+            *((s16 *) (p + 0x1e0)) -= 0xc8;
+            if ((((s16) ((-(*((s16 *) (p + 0x1e0)))) / 40)) + 6) >= ((s16) (*((s16 *) (p + 0x1f8)))))
+              *((s16 *) (p + 0x1e0)) = ((s16) ((*((s16 *) (p + 0x1f8))) - ((s8) p[0x1fa]))) * (-40);
+            sound = 2; fp[0x236] |= 4; goto scroll_sound;
+          } else if ((data_021626a8 & 0x200) && ((*((s32 *) (p + 0x224))) == 1)) {
+            s32 sound;
+            *((s16 *) (p + 0x1e0)) += 0xc8;
+            if ((*((s16 *) (p + 0x1e0))) > 0) *((s16 *) (p + 0x1e0)) = zero;
+            sound = 2; fp[0x22a] |= 4;
+            scroll_sound: func_0210d27c(sound);
         } else {
           s16 oldx = *((s16 *) (p + 0x1cc)); s16 oldy = *((s16 *) (p + 0x1ce)); u16 keys = data_021626b0[0];
           ix = oldx; iy = oldy;
