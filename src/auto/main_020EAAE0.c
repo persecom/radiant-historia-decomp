@@ -36,10 +36,8 @@ extern void func_02001134(void *,void *);
 extern void func_02002028(s32);
 extern s64 func_02001fd0(void);
 static inline void ProjectRenderPosition(const Vec_EAAE0 *pos,s32 *outX,s32 *outY){
-const s32 *m=data_02170248;
-register const s32 *p asm("r6") = data_02170204;
-register s32 z asm("r4");
-register s32 y asm("r5");
+const s32 *m=data_02170248,*p=data_02170204;
+register s32 z,y;
 s32 x,py,px,sy,sx;
 s64 inv;
 x=m[9]+(s32)(((s64)pos->x*m[0]+(s64)pos->y*m[3]+(s64)pos->z*m[6])>>12);
