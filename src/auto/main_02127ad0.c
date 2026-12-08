@@ -131,6 +131,7 @@ void *func_02127ad0(void *, void *, s32);
 #pragma opt_register_coloring off
 #pragma push
 #pragma scheduling off
+#pragma optimization_level 2
 void *func_02127ad0(void *arg0, void *arg1, s32 arg2) {
     u8 *obj;
     s32 i;
