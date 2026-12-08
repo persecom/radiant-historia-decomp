@@ -109,7 +109,7 @@ void func_0206ed38(void)
     typedef struct { Pose v[8]; } Poses8;
     register Scheduled *scheduled;
     register Effect *e;
-    register s32 one = 1;
+    s32 one = 1;
     Effect *next;
     register u32 *rng;
     register Particle *p;
