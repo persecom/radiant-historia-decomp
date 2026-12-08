@@ -60,7 +60,7 @@ void func_020a033c(s32 id)
     s32 entry_extra;
     s16 item_base;
                 s32 volatile values[2];
-      s16 special_slots[32];
+      s16 special_slots[36];
       s16 item_req[5];
       s16 item_args[5];
       s32 unlocked[10];
