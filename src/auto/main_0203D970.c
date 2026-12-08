@@ -248,8 +248,7 @@ void func_0203df40(Vec_0203d970 *arg) {
     s16 h, w;
     u16 n;
     register u16 i;
-    register unsigned short j;
-    u16 marker;
+    register unsigned long j;
     s32 f0, f1, f2, f3;
     s32 d, tmp, delta;
     u16 v, tileId;
@@ -276,17 +275,20 @@ void func_0203df40(Vec_0203d970 *arg) {
         do {
             j = 0;
             if (w > 0) {
+                u16 marker;
                 marker = prev[1];
                 u8 *row = map + 10 * (i * w);
 
                 do {
-                    if (*(u16 *)(row + 10 * j + 0x30bc8) == marker) {
+                    register u16 cell;
+                    cell = *(u16 *)(row + 10 * j + 0x30bc8);
+                    if (cell == marker) {
                         if (n == 0) { f0 = j; f1 = i; }
                         else { f2 = j; f3 = i; }
                         n++;
                     }
                     j = (u16)(j + 1);
-                } while (w > j);
+                } while (w > (s32)j);
             }
             i = (u16)(i + 1);
         } while (h > i);
