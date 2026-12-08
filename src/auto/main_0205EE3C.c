@@ -103,8 +103,10 @@ void func_0205ee3c(u8 *self, s32 arg1) {
                 break;
             }
             case 10: {
-                aux = (u8 *)(u32)done;
- func_020daefc(self, self, action, 0, 0, 0, aux);
+                s32 a = done;
+                s32 b = done;
+                aux = (u8 *)(u32)b;
+                func_020daefc(self, self, action, b, a, a, b);
                 if (*(s16 *)(ctx + 0x90)) {
                     func_0210d27c(*(s16 *)(ctx + 0x90));
                     *(s16 *)(ctx + 0x90) = (s32)aux;
