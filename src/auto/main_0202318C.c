@@ -2,16 +2,18 @@
 #include "common.h"
 
 #pragma push
-#pragma optimization_level 3
+#pragma optimization_level 4
 #pragma opt_propagation off
-#pragma opt_lifetimes off
+#pragma opt_lifetimes on
 #pragma opt_reorder off
+#pragma opt_dead_code off
+#pragma opt_dead_assignments off
 s32 func_0202318c(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
 {
   extern s32 func_02022fb0(u8 *);
   extern void func_020de0a8(u8 *);
-  u8 *new_var;
-  extern void func_020da8a4(u8 *);
+    u8 *new_var;
+    extern void func_020da8a4(u8 *);
   extern void func_02060328(u8 *);
   extern void func_02025f84(u8 *, u16);
   extern void func_020c3020(void *);
@@ -22,8 +24,8 @@ s32 func_0202318c(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
   extern void *func_020d3fac(u8);
   extern void *func_02022558(u8 *, u16);
   extern void func_02025f38(void *, void *, s32);
-  s32 new_var3;
-  extern void func_020226ec(u8 *, u32);
+    long new_var3;
+    extern void func_020226ec(u8 *, u32);
   extern void func_020306f8(u8 *, u16, s16, s16, s16);
   extern void *func_020d3e60(u32);
   extern void *func_020de2a8(u8 *, u16, u8);
@@ -31,8 +33,8 @@ s32 func_0202318c(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
   extern void func_020da8c0(u8 *, s32);
   extern void func_02060560(u8 *);
   extern void actor_set_anim_state(void *, s32, s32);
-  u8 **new_var4;
-  extern void func_0202bfa8(u8 *, s32);
+    u8 **new_var4;
+    extern void func_0202bfa8(u8 *, s32);
   extern void func_02032ff8(u8 *, s32);
   extern void func_02022584(u8 *, u16, s8, s16, s16, s16, s16);
   extern void func_020263b4(void *, u32);
@@ -41,22 +43,22 @@ s32 func_0202318c(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
   extern s32 func_0202e930(void);
   extern u16 func_020d708c(s32, s32, s32, u32);
   extern void func_020d09d8(u8 *);
-  extern void func_020dde88(u8 *);
-      register u8 *new_var2;
-  extern u32 gLcgState[3];
+    extern void func_020dde88(u8 *);
+    u8 *new_var2;
+    extern u32 gLcgState[3];
   extern u8 *data_02160204;
   extern u8 *data_02160244;
   extern u8 *data_02160a6c;
   extern u8 *data_02160a74;
   u8 *a;
   u8 *b;
-  u8 *other;
+  register u8 *other;
   u8 *src;
   s16 active;
   u8 *dst;
-  s32 result;
-  s32 op;
-  a = 0;
+          s32 result;
+    s32 op;
+    a = 0;
   b = 0;
   other = 0;
   src = 0;
@@ -104,74 +106,74 @@ s32 func_0202318c(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
 
     case 0x199:
 
-    case 0x1a1:
-    {
-      s32 value;
-      s32 cap;
-      if (!(func_02022fb0((u8 *) arg1) && active))
+                      case 0x1a1:
       {
-        break;
-      }
-      value = ((((*((s16 *) (((u8 *) arg1) + 6))) + (((*((s16 *) (((u8 *) src) + 0x2c))) * 150) / 100)) + ((*((s16 *) (((u8 *) src) + 0x34))) * 5)) * (((s32) ((u16) ((((gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2]) >> 16) * 4) >> 16))) + 98)) / 100;
-      cap = *((s16 *) (((u8 *) arg1) + 8));
-      if (value >= cap)
-      {
-        value = (cap * (((s32) ((u16) ((((gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2]) >> 16) * 4) >> 16))) + 98)) / 100;
-      }
-      else
-      {
-        value = (value * (((s32) ((u16) ((((gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2]) >> 16) * 4) >> 16))) + 98)) / 100;
-      }
-      *((s32 *) (((u8 *) dst) + 4)) += value;
-      if ((*((s32 *) (((u8 *) dst) + 8))) < (*((s32 *) (((u8 *) dst) + 4))))
-      {
-        *((s32 *) (((u8 *) dst) + 4)) = *((s32 *) (((u8 *) dst) + 8));
-      }
-      if (mode == 0)
-      {
-        if ((((u8 *) (*((u8 **) (((u8 *) b) + 0x118))))[0] == 0) && (b != a))
+        s32 value;
+        s32 cap;
+        if (!(func_02022fb0((u8 *) arg1) && active))
         {
-          func_020de0a8(b);
+          break;
         }
-        func_020bfd78(0x80, 0x60, 1, 7, value, b, *((u16 *) (((u8 *) b) + 0x90)), 0);
-      }
-      break;
-    }
-
-    case 0x66:
-    {
-      s32 value;
-      s32 cap;
-      if (!(func_02022fb0((u8 *) arg1) && active))
-      {
-        break;
-      }
-      value = ((((*((s16 *) (((u8 *) arg1) + 6))) + ((*((s16 *) (((u8 *) src) + 0x2c))) / 20)) + ((*((s16 *) (((u8 *) src) + 0x34))) / 5)) * (((s32) ((u16) ((((gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2]) >> 16) * 4) >> 16))) + 98)) / 100;
-      cap = *((s16 *) (((u8 *) arg1) + 8));
-      if (value >= cap)
-      {
-        value = (cap * (((s32) ((u16) ((((gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2]) >> 16) * 4) >> 16))) + 98)) / 100;
-      }
-      else
-      {
-        value = (value * (((s32) ((u16) ((((gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2]) >> 16) * 4) >> 16))) + 98)) / 100;
-      }
-              *((s16 *) (((u8 *) dst) + 0xc)) += (s16) value;
-        if ((*((s16 *) (((u8 *) dst) + 0xe))) < (*((s16 *) (((u8 *) dst) + 0xc))))
+        value = ((((*((s16 *) (((u8 *) arg1) + 6))) + (((*((s16 *) (((u8 *) src) + 0x2c))) * 150) / 100)) + ((*((s16 *) (((u8 *) src) + 0x34))) * 5)) * (((s32) ((u16) ((((gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2]) >> 16) * 4) >> 16))) + 98)) / 100;
+        cap = *((s16 *) (((u8 *) arg1) + 8));
+        if (value >= cap)
         {
-          *((s16 *) (((u8 *) dst) + 0xc)) = *((s16 *) (((u8 *) dst) + 0xe));
+          value = (cap * (((s32) ((u16) ((((gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2]) >> 16) * 4) >> 16))) + 98)) / 100;
         }
-        func_020bfd78(0x80, 0x60, 1, 8, value, b, *((u16 *) (((u8 *) b) + 0x90)), 0);
-        break;
-      }
-      case 0x67:
+        else
+        {
+          value = (value * (((s32) ((u16) ((((gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2]) >> 16) * 4) >> 16))) + 98)) / 100;
+        }
+        *((s32 *) (((u8 *) dst) + 4)) += value;
+        if ((*((s32 *) (((u8 *) dst) + 8))) < (*((s32 *) (((u8 *) dst) + 4))))
+        {
+          *((s32 *) (((u8 *) dst) + 4)) = *((s32 *) (((u8 *) dst) + 8));
+        }
+                  if (mode == 0)
+          {
+            if ((((u8 *) (*((u8 **) (((u8 *) b) + 0x118))))[0] == 0) && (b != a))
+            {
+                          func_020de0a8(b);
+              }
+              func_020bfd78(0x80, 0x60, 1, 7, value, b, *((u16 *) (((u8 *) b) + 0x90)), 0);
+            }
+            break;
+        }
 
-    case 0xa2:
-    {
-      u8 *node;
-      s32 value;
-      s32 cap;
-      if (!(func_02022fb0((u8 *) arg1) && active))
+                      case 0x66:
+        {
+          s32 value;
+          s32 cap;
+          if (!(func_02022fb0((u8 *) arg1) && active))
+        {
+          break;
+        }
+        value = ((((*((s16 *) (((u8 *) arg1) + 6))) + ((*((s16 *) (((u8 *) src) + 0x2c))) / 20)) + ((*((s16 *) (((u8 *) src) + 0x34))) / 5)) * (((s32) ((u16) ((((gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2]) >> 16) * 4) >> 16))) + 98)) / 100;
+        cap = *((s16 *) (((u8 *) arg1) + 8));
+        if (value >= cap)
+        {
+          value = (cap * (((s32) ((u16) ((((gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2]) >> 16) * 4) >> 16))) + 98)) / 100;
+        }
+        else
+        {
+          value = (value * (((s32) ((u16) ((((gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2]) >> 16) * 4) >> 16))) + 98)) / 100;
+        }
+                *((s16 *) (((u8 *) dst) + 0xc)) += (s16) value;
+                      if ((*((s16 *) (((u8 *) dst) + 0xe))) < (*((s16 *) (((u8 *) dst) + 0xc))))
+            {
+              *((s16 *) (((u8 *) dst) + 0xc)) = *((s16 *) (((u8 *) dst) + 0xe));
+            }
+            func_020bfd78(0x80, 0x60, 1, 8, value, b, *((u16 *) (((u8 *) b) + 0x90)), 0);
+            break;
+          }
+          case 0x67:
+
+                case 0xa2:
+      {
+        u8 *node;
+        s32 value;
+        s32 cap;
+        if (!(func_02022fb0((u8 *) arg1) && active))
       {
         break;
       }
@@ -181,88 +183,88 @@ s32 func_0202318c(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
       {
         value = (cap * (((s32) ((u16) ((((gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2]) >> 16) * 4) >> 16))) + 98)) / 100;
       }
-      else
-      {
-        value = (value * (((s32) ((u16) ((((gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2]) >> 16) * 4) >> 16))) + 98)) / 100;
-      }
-      if (op == 0x67)
-      {
-        func_02025f84(b, 0x89);
-        func_020da8a4(b);
-        if (!((*((u32 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x78))) & 0x800000))
+              else
         {
-          if ((*((s32 *) (((u8 *) dst) + 4))) <= value)
+          value = (value * (((s32) ((u16) ((((gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2]) >> 16) * 4) >> 16))) + 98)) / 100;
+        }
+        if (op == 0x67)
+        {
+          func_02025f84(b, 0x89);
+          func_020da8a4(b);
+          if (!((*((u32 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x78))) & 0x800000))
           {
-            value = (*((s32 *) (((u8 *) dst) + 4))) - 1;
-            *((s32 *) (((u8 *) dst) + 4)) = 1;
+            if ((*((s32 *) (((u8 *) dst) + 4))) <= value)
+            {
+              value = (*((s32 *) (((u8 *) dst) + 4))) - 1;
+              *((s32 *) (((u8 *) dst) + 4)) = 1;
+            }
+            else
+            {
+              *((s32 *) (((u8 *) dst) + 4)) -= value;
+            }
+          }
+                      else
+            {
+              goto hp_immune;
+            }
           }
           else
+            if (op == 0xa2)
           {
-            *((s32 *) (((u8 *) dst) + 4)) -= value;
-          }
-        }
-        else
-        {
-          goto hp_immune;
-        }
-      }
-      else
-        if (op == 0xa2)
-      {
-        func_02025f84(b, 0x89);
-        func_020da8a4(b);
-        if (!((*((u32 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x78))) & 0x800000))
-        {
-          if ((*((s32 *) (((u8 *) dst) + 4))) <= value)
-          {
-            value = *((s32 *) (((u8 *) dst) + 4));
-            *((s32 *) (((u8 *) dst) + 4)) = 0;
-            if ((*((u32 *) (((u8 *) b) + 0x80))) & 0x800)
+            func_02025f84(b, 0x89);
+            func_020da8a4(b);
+            if (!((*((u32 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x78))) & 0x800000))
             {
+              if ((*((s32 *) (((u8 *) dst) + 4))) <= value)
+              {
+                value = *((s32 *) (((u8 *) dst) + 4));
+                *((s32 *) (((u8 *) dst) + 4)) = 0;
+                if ((*((u32 *) (((u8 *) b) + 0x80))) & 0x800)
+                {
+                  if ((*((s32 *) (((u8 *) dst) + 4))) <= 0)
+                  {
+                    *((s32 *) (((u8 *) dst) + 4)) = 1;
+                  }
+                }
               if ((*((s32 *) (((u8 *) dst) + 4))) <= 0)
               {
-                *((s32 *) (((u8 *) dst) + 4)) = 1;
+                if ((((u8 *) (*((u8 **) (((u8 *) b) + 0x118))))[0] == 0) && ((*((u32 *) (((u8 *) b) + 0x80))) & 0x20000))
+                {
+                  *((u32 *) (((u8 *) b) + 0x80)) &= ~0x20000;
+                  *((s16 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0xbc)) = 0;
+                }
+                if (((u8 *) (*((u8 **) (((u8 *) b) + 0x118))))[0] == 0)
+                {
+                  func_02060328(b);
+                }
+                if (!((*((u32 *) (((u8 *) b) + 0x80))) & 0x800))
+                {
+                  *((s32 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x70)) = 0;
+                }
+                func_020c3020(b);
               }
+              ;
             }
-            if ((*((s32 *) (((u8 *) dst) + 4))) <= 0)
+            else
             {
-              if ((((u8 *) (*((u8 **) (((u8 *) b) + 0x118))))[0] == 0) && ((*((u32 *) (((u8 *) b) + 0x80))) & 0x20000))
-              {
-                *((u32 *) (((u8 *) b) + 0x80)) &= ~0x20000;
-                *((s16 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0xbc)) = 0;
-              }
-              if (((u8 *) (*((u8 **) (((u8 *) b) + 0x118))))[0] == 0)
-              {
-                func_02060328(b);
-              }
-              if (!((*((u32 *) (((u8 *) b) + 0x80))) & 0x800))
-              {
-                *((s32 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x70)) = 0;
-              }
-              func_020c3020(b);
+              *((s32 *) (((u8 *) dst) + 4)) -= value;
             }
-            ;
           }
           else
           {
-            *((s32 *) (((u8 *) dst) + 4)) -= value;
+            goto hp_immune;
           }
-        }
-        else
-        {
-          goto hp_immune;
-        }
-      }
-      goto hp_transfer;
-      hp_immune:
-      func_0205b710(b, 0x9c);
-
-      func_020db7ec(b);
-      value = 0;
-      hp_transfer:
-      func_020bfd78(0x80, 0x60, 0, 1, value, b, *((u16 *) (((u8 *) b) + 0x90)), 2);
-
-      *((s32 *) (((u8 *) src) + 4)) += value;
+                  }
+        goto hp_transfer;
+                hp_immune:
+          func_0205b710(b, 0x9c);
+    
+          func_020db7ec(b);
+          value = 0;
+          hp_transfer:
+        func_020bfd78(0x80, 0x60, 0, 1, value, b, *((u16 *) (((u8 *) b) + 0x90)), 2);
+  
+        *((s32 *) (((u8 *) src) + 4)) += value;
       if ((*((s32 *) (((u8 *) src) + 8))) < (*((s32 *) (((u8 *) src) + 4))))
       {
         *((s32 *) (((u8 *) src) + 4)) = *((s32 *) (((u8 *) src) + 8));
@@ -278,59 +280,59 @@ s32 func_0202318c(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
       }
       break;
     }
-    case 0x68:
-    {
-      s32 value;
-      s32 cap;
-      if (!(func_02022fb0((u8 *) arg1) && active))
-      {
-        break;
-      }
-      value = ((((*((s16 *) (((u8 *) arg1) + 6))) + ((*((s16 *) (((u8 *) src) + 0x2c))) / 50)) + ((*((s16 *) (((u8 *) src) + 0x34))) / 10)) * (((s32) ((u16) ((((gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2]) >> 16) * 4) >> 16))) + 98)) / 100;
-      cap = *((s16 *) (((u8 *) arg1) + 8));
-      if (value >= cap)
-      {
-        value = (cap * (((s32) ((u16) ((((gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2]) >> 16) * 4) >> 16))) + 98)) / 100;
-      }
-      else
-      {
-        value = (value * (((s32) ((u16) ((((gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2]) >> 16) * 4) >> 16))) + 98)) / 100;
-      }
-      func_02025f84(b, 0x89);
-      func_020da8a4(b);
-      if (!((*((u32 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x78))) & 0x800000))
-      {
-        if ((*((s16 *) (((u8 *) dst) + 0xc))) <= value)
+                                                  case 0x68:
         {
-          value = *((s16 *) (((u8 *) dst) + 0xc));
-          *((s16 *) (((u8 *) dst) + 0xc)) = 0;
+          s32 value;
+          s32 cap;
+          if (!(func_02022fb0((u8 *) arg1) && active))
+        {
+          break;
+        }
+        value = ((((*((s16 *) (((u8 *) arg1) + 6))) + ((*((s16 *) (((u8 *) src) + 0x2c))) / 50)) + ((*((s16 *) (((u8 *) src) + 0x34))) / 10)) * (((s32) ((u16) ((((gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2]) >> 16) * 4) >> 16))) + 98)) / 100;
+        cap = *((s16 *) (((u8 *) arg1) + 8));
+        if (value >= cap)
+        {
+          value = (cap * (((s32) ((u16) ((((gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2]) >> 16) * 4) >> 16))) + 98)) / 100;
         }
         else
         {
-          *((s16 *) (((u8 *) dst) + 0xc)) -= (s16) value;
+          value = (value * (((s32) ((u16) ((((gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2]) >> 16) * 4) >> 16))) + 98)) / 100;
         }
-      }
-              else
+        func_02025f84(b, 0x89);
+        func_020da8a4(b);
+        if (!((*((u32 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x78))) & 0x800000))
         {
-          func_0205b710(b, 0x9c);
-          func_020db7ec(b);
-          value = 0;
+          if ((*((s16 *) (((u8 *) dst) + 0xc))) <= value)
+          {
+            value = *((s16 *) (((u8 *) dst) + 0xc));
+            *((s16 *) (((u8 *) dst) + 0xc)) = 0;
+          }
+          else
+          {
+            *((s16 *) (((u8 *) dst) + 0xc)) -= (s16) value;
+          }
         }
-        func_020bfd78(0x80, 0x60, 0, 2, value, b, *((u16 *) (((u8 *) b) + 0x90)), 2);
-        *((s16 *) (((u8 *) src) + 0xc)) += (s16) value;
-        if ((*((s16 *) (((u8 *) src) + 0xe))) < (*((s16 *) (((u8 *) src) + 0xc))))
-        {
-          *((s16 *) (((u8 *) src) + 0xc)) = *((s16 *) (((u8 *) src) + 0xe));
+                else
+          {
+            func_0205b710(b, 0x9c);
+            func_020db7ec(b);
+            value = 0;
+          }
+          func_020bfd78(0x80, 0x60, 0, 2, value, b, *((u16 *) (((u8 *) b) + 0x90)), 2);
+          *((s16 *) (((u8 *) src) + 0xc)) += (s16) value;
+          if ((*((s16 *) (((u8 *) src) + 0xe))) < (*((s16 *) (((u8 *) src) + 0xc))))
+          {
+            *((s16 *) (((u8 *) src) + 0xc)) = *((s16 *) (((u8 *) src) + 0xe));
+          }
+          func_020bfd78(0x80, 0x60, 1, 8, value, a, *((u16 *) (((u8 *) a) + 0x90)), 0);
+          break;
         }
-        func_020bfd78(0x80, 0x60, 1, 8, value, a, *((u16 *) (((u8 *) a) + 0x90)), 0);
-        break;
-      }
 
-                  case 0x69:
-        {
-          register u8 *node;
-          s32 value;
-      if (!(func_02022fb0((u8 *) arg1) && active))
+                                      case 0x69:
+          {
+            register u8 *node;
+            s32 value;
+        if (!(func_02022fb0((u8 *) arg1) && active))
       {
         break;
       }
@@ -344,12 +346,12 @@ s32 func_0202318c(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
       break;
     }
 
-    case 0x6a:
-    {
-      s32 value;
-      s32 chance;
-      u16 bits;
-      if (!(func_02022fb0((u8 *) arg1) && active))
+                                  case 0x6a:
+        {
+          s32 value;
+          s32 chance;
+          u32 bits;
+        if (!(func_02022fb0((u8 *) arg1) && active))
       {
         break;
       }
@@ -363,22 +365,22 @@ s32 func_0202318c(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
       {
         bits |= 1;
       }
-      if (bits & 1)
-      {
-        value = *((s16 *) (((u8 *) arg1) + 6));
-        *((s16 *) (((u8 *) dst) + 0x5a)) = ((*((s16 *) (((u8 *) dst) + 0x5a))) > value) ? ((*((s16 *) (((u8 *) dst) + 0x5a))) - value) : (0);
-        if (mode == 0)
+              if (bits & 1)
         {
-          func_020bfd78(0x80, 0x60, 0, 1, value, b, *((u16 *) (((u8 *) b) + 0x90)), 2);
+          value = *((s16 *) (((u8 *) arg1) + 6));
+          *((s16 *) (((u8 *) dst) + 0x5a)) = ((*((s16 *) (((u8 *) dst) + 0x5a))) > value) ? ((*((s16 *) (((u8 *) dst) + 0x5a))) - value) : (0);
+          if (mode == 0)
+          {
+            func_020bfd78(0x80, 0x60, 0, 1, value, b, *((u16 *) (((u8 *) b) + 0x90)), 2);
+          }
         }
-      }
       break;
     }
 
-    case 0x6c:
-    {
-      s32 chance;
-      u16 bits;
+          case 0x6c:
+      {
+        s32 chance;
+        u32 bits;
       if (!(func_02022fb0((u8 *) arg1) && active))
       {
         break;
@@ -393,30 +395,30 @@ s32 func_0202318c(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
       {
         bits |= 1;
       }
-      if (bits & 1)
-      {
-        if ((((u8 *) (*((u8 **) (((u8 *) b) + 0x118))))[0] == 0) && ((*((u32 *) (((u8 *) b) + 0x80))) & 0x20000))
+              if (bits & 1)
         {
-          *((u32 *) (((u8 *) b) + 0x80)) &= ~0x20000;
-          *((s16 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0xbc)) = 0;
+          if ((((u8 *) (*((u8 **) (((u8 *) b) + 0x118))))[0] == 0) && ((*((u32 *) (((u8 *) b) + 0x80))) & 0x20000))
+          {
+            *((u32 *) (((u8 *) b) + 0x80)) &= ~0x20000;
+            *((s16 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0xbc)) = 0;
+          }
+          if (((u8 *) (*((u8 **) (((u8 *) b) + 0x118))))[0] == 0)
+          {
+            func_02060328(b);
+          }
+          if (!((*((u32 *) (((u8 *) b) + 0x80))) & 0x800))
+          {
+            *((s32 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x70)) = 0;
+          }
+          func_020c3020(b);
         }
-        if (((u8 *) (*((u8 **) (((u8 *) b) + 0x118))))[0] == 0)
-        {
-          func_02060328(b);
-        }
-        if (!((*((u32 *) (((u8 *) b) + 0x80))) & 0x800))
-        {
-          *((s32 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x70)) = 0;
-        }
-        func_020c3020(b);
+        ;
+        break;
       }
-      ;
-      break;
-    }
-    case 0x72:
-      new_var = ((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x78;
-
-    case 0x73:
+                      case 0x72:
+        new_var = ((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x78;
+  
+      case 0x73:
 
     case 0x82:
 
@@ -430,21 +432,21 @@ s32 func_0202318c(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
 
     case 0x90:
 
-    case 0x12e:
-    {
-      u8 *node;
-      u8 *list;
-      u16 bits;
-      u16 id;
-      u32 mask;
-      bits = 0;
-      id = 0;
-      switch (op)
+          case 0x12e:
       {
-        case 0x72:
-          id = 0x98;
-          mask = 0x80000;
-          break;
+        u8 *node;
+          u8 *list;
+          u32 bits;
+          u16 id;
+          u32 mask;
+        bits = 0;
+        id = 0;
+        switch (op)
+        {
+                      case 0x72:
+            id = 0x98;
+            mask = 0x80000;
+            break;
 
         case 0x73:
           id = 0x99;
@@ -498,25 +500,25 @@ s32 func_0202318c(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
         if (bits & 1)
         {
           if ((*((u32 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x78))) & mask)
-          {
-            node = func_02022558(list, id);
-            if (node && ((*((s8 *) (((u8 *) node) + 2))) <= (*((s16 *) (((u8 *) arg1) + 2)))))
             {
-              func_02025f84(b, id);
+              node = func_02022558(list, id);
+              if (node && ((*((s8 *) (((u8 *) node) + 2))) <= (*((s16 *) (((u8 *) arg1) + 2)))))
+              {
+                func_02025f84(b, id);
+                bits |= 2;
+              }
+            }
+            else
+            {
               bits |= 2;
             }
           }
-          else
-          {
-            bits |= 2;
-          }
         }
-      }
-      ;
-      if (bits == 3)
-      {
-        func_02025f38(b, arg1, id);
-        *((u32 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x78)) |= mask;
+        ;
+        if (bits == 3)
+        {
+          func_02025f38(b, arg1, id);
+          *((u32 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x78)) |= mask;
         func_020226ec(b, mask);
       }
       ;
@@ -540,7 +542,7 @@ s32 func_0202318c(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
         s32 got = 0;
         s16 roll;
         s32 bonus;
-        long limit;
+        s32 limit;
         u8 *items;
         if (((u8 *) data_02160204)[0x140] == 0)
         {
@@ -609,63 +611,63 @@ s32 func_0202318c(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
 
     case 0x9a:
 
-    case 0x192:
-    {
-      u32 mask;
-      u16 id;
-      u16 bits;
-      u8 *list;
-      u8 *node;
-      s32 chance;
-      s32 resist;
-      switch (op)
-      {
-        case 0x85:
-
-        case 0x99:
-
-        case 0x192:
-          mask = 1;
-          id = 0x85;
+                      case 0x192:
+        {
+          u32 mask;
+          u16 id;
+          u32 bits;
+          u8 *list;
+          u8 *node;
+          s32 chance;
+            s32 resist;
+          switch (op)
+        {
+                    case 0x85:
+  
+          case 0x99:
+  
+          case 0x192:
+            mask = 1;
+            id = 0x85;
+            break;
+  
+          case 0x86:
+  
+          case 0x9a:
+            mask = 2;
+            id = 0x86;
+            break;
+  
+        }
+  
+        if (!func_02022fb0((u8 *) arg1))
+        {
           break;
-
-        case 0x86:
-
-        case 0x9a:
-          mask = 2;
-          id = 0x86;
-          break;
-
-      }
-
-      if (!func_02022fb0((u8 *) arg1))
-      {
-        break;
-      }
-      list = *((u8 **) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x60));
-      bits = 0;
-      {
-        chance = (s16) ((*((s16 *) (((u8 *) arg1) + 8))) + (func_020db864(a, 0, 1) / 5));
-        resist = (s16) ((((*((s8 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + (0x37 + mask)))) + (*((s16 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + (0xaa + (2 * mask)))))) + (*((s16 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x84)))) - (*((s16 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x86))));
-        if (chance > 100)
-        {
-          chance = 100;
         }
-        chance = (s16) (chance - ((resist * 10) + (func_020db864(b, 0, 3) / 5)));
-        if (((s32) ((u16) ((((gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2]) >> 16) * 100) >> 16))) < chance)
+        list = *((u8 **) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x60));
+        bits = 0;
         {
-          bits |= 1;
-        }
-        if ((*((u32 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x78))) & 0x20)
-        {
-          bits = 0;
-        }
-      }
-      ;
-      {
-        if (bits & 1)
-        {
-          if ((*((u32 *) new_var)) & mask)
+          chance = (s16) ((*((s16 *) (((u8 *) arg1) + 8))) + (func_020db864(a, 0, 1) / 5));
+          resist = (s16) ((((*((s8 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + (0x37 + mask)))) + (*((s16 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + (0xaa + (2 * mask)))))) + (*((s16 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x84)))) - (*((s16 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x86))));
+            if (chance > 100)
+            {
+              chance = 100;
+            }
+            chance = (s16) (chance - ((resist * 10) + (func_020db864(b, 0, 3) / 5)));
+            if (((s32) ((u16) ((((gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2]) >> 16) * 100) >> 16))) < chance)
+            {
+              bits |= 1;
+            }
+            if ((*((u32 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x78))) & 0x20)
+            {
+              bits = 0;
+            }
+          }
+          ;
+          {
+            if (bits & 1)
+            {
+              if ((*((u32 *) new_var)) & mask)
           {
             node = func_02022558(list, id);
             if (node && ((*((s8 *) (((u8 *) node) + 2))) <= (*((s16 *) (((u8 *) arg1) + 2)))))
@@ -716,16 +718,16 @@ s32 func_0202318c(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
 
     case 0x9e:
 
-    case 0x1a3:
-    {
-      u32 mask;
-      u16 id;
-      s32 index;
-      u16 bits;
-      u8 *list;
-      u8 *node;
-      s32 chance;
-      s32 resist;
+          case 0x1a3:
+      {
+        u32 mask;
+        u16 id;
+        s32 index;
+        u32 bits;
+        u8 *list;
+        u8 *node;
+        s32 chance;
+        s32 resist;
       switch (op)
       {
         case 0x87:
@@ -857,10 +859,10 @@ s32 func_0202318c(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
 
       break;
     }
-    case 0x1f5:
-    {
-      s32 cap;
-      if (func_02022fb0((u8 *) arg1) && active)
+                case 0x1f5:
+      {
+        s32 cap;
+        if (func_02022fb0((u8 *) arg1) && active)
       {
         result = *((s16 *) (((u8 *) arg1) + 6));
         if (mode == 0)
@@ -894,10 +896,10 @@ s32 func_0202318c(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
       return result;
     }
 
-    case 0x1f6:
-    {
-      s32 cap;
-      if (func_02022fb0((u8 *) arg1) && active)
+                case 0x1f6:
+      {
+        s32 cap;
+        if (func_02022fb0((u8 *) arg1) && active)
       {
         result = *((s16 *) (((u8 *) arg1) + 6));
         if (mode == 0)
@@ -931,10 +933,10 @@ s32 func_0202318c(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
       return result;
     }
 
-    case 0x6d:
-    {
-      s32 value;
-      if (func_02022fb0((u8 *) arg1) && (!active))
+                case 0x6d:
+      {
+        s32 value;
+        if (func_02022fb0((u8 *) arg1) && (!active))
       {
         value = ((*((s32 *) (((u8 *) dst) + 8))) * ((*((s16 *) (((u8 *) arg1) + 6))) + ((*((s16 *) (((u8 *) src) + 0x34))) / 2))) / 100;
         *((s32 *) (((u8 *) dst) + 4)) += value;
@@ -956,10 +958,10 @@ s32 func_0202318c(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
       break;
     }
 
-    case 0x1f7:
-    {
-      long value;
-      if (func_02022fb0((u8 *) arg1) && (!active))
+                case 0x1f7:
+      {
+        long value;
+        if (func_02022fb0((u8 *) arg1) && (!active))
       {
         value = *((s16 *) (((u8 *) arg1) + 6));
         *((s32 *) (((u8 *) dst) + 4)) = value;
@@ -1076,10 +1078,10 @@ s32 func_0202318c(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
     }
           case 0x74:
 
-      case 0x76:
-        register new_var2 = (u8 *) arg1;
-
-    case 0x78:
+                      case 0x76:
+          register new_var2 = (u8 *) arg1;
+  
+      case 0x78:
 
     case 0x7a:
 
@@ -1089,15 +1091,15 @@ s32 func_0202318c(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
 
     case 0x80:
 
-    case 0xa0:
-    {
-      u32 mask;
-      u16 id;
-      u16 bits;
-      u8 *list;
-      u8 *node;
-      bits = 0;
-      if (!(func_02022fb0((u8 *) arg1) && active))
+          case 0xa0:
+      {
+        u32 mask;
+          u16 id;
+          u32 bits;
+          u8 *list;
+          u8 *node;
+        bits = 0;
+        if (!(func_02022fb0((u8 *) arg1) && active))
       {
         break;
       }
@@ -1108,10 +1110,10 @@ s32 func_0202318c(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
           mask = 0x80;
           break;
 
-        case 0x76:
-          id = 0x8e;
-          mask = 0x200;
-          break;
+                  case 0x76:
+            id = 0x8e;
+            mask = 0x200;
+            break;
 
         case 0x78:
           id = 0x90;
@@ -1176,8 +1178,8 @@ s32 func_0202318c(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
           break;
 
         case 0x76:
-          func_020306f8(*((u8 **) (((u8 *) b) + 0x118)), 2, (s16) (*((s16 *) (((u8 *) arg1) + 8))), (s16) ((*((s16 *) (((u8 *) arg1) + 6))) + ((*((s16 *) (((u8 *) (*((u8 **) (((u8 *) a) + 0x118)))) + 0x2c))) / 5)), 0);
-          break;
+            func_020306f8(*((u8 **) (((u8 *) b) + 0x118)), 2, (s16) (*((s16 *) (((u8 *) arg1) + 8))), (s16) ((*((s16 *) (((u8 *) arg1) + 6))) + ((*((s16 *) (((u8 *) (*((u8 **) (((u8 *) a) + 0x118)))) + 0x2c))) / 5)), 0);
+            break;
 
         case 0x78:
           func_020306f8(*((u8 **) (((u8 *) b) + 0x118)), 4, (s16) (*((s16 *) (((u8 *) arg1) + 8))), (s16) ((*((s16 *) (((u8 *) arg1) + 6))) + ((*((s16 *) (((u8 *) (*((u8 **) (((u8 *) a) + 0x118)))) + 0x2c))) / 5)), 0);
@@ -1208,22 +1210,22 @@ s32 func_0202318c(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
 
       break;
     }
-    case 0xa1:
-    {
-      u8 *node;
-      u8 *list;
-      s32 value;
-      u16 bits;
-      u16 id;
-      u32 mask;
-      if (!func_02022fb0((u8 *) arg1))
-      {
-        break;
-      }
-      list = *((u8 **) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x60));
-      bits = 0;
-      id = 0xae;
-      mask = 0x80000000;
+                                                                      case 0xa1:
+          {
+            u8 *node;
+            u8 *list;
+            s32 value;
+            u32 bits;
+            u16 id;
+            u32 mask;
+          if (!func_02022fb0((u8 *) arg1))
+        {
+          break;
+        }
+        list = *((u8 **) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x60));
+        bits = 0;
+        id = 0xae;
+        mask = 0x80000000;
       {
         if (!((*((u32 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x78))) & mask))
         {
@@ -1245,9 +1247,9 @@ s32 func_0202318c(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
         break;
       }
       *((u32 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x78)) |= mask;
-      func_02022584(list, 0xae, (s8) (*((s16 *) (new_var2 + 2))), *((s16 *) (((u8 *) arg1) + 6)), *((s16 *) (((u8 *) arg1) + 8)), *((s16 *) (((u8 *) arg1) + 0xa)), *((s16 *) (((u8 *) arg1) + 0x10)));
-      {
-        func_02025f84(b, 0x85);
+                      func_02022584(list, 0xae, (s8) (*((s16 *) (new_var2 + 2))), *((s16 *) (((u8 *) arg1) + 6)), *((s16 *) (((u8 *) arg1) + 8)), *((s16 *) (((u8 *) arg1) + 0xa)), *((s16 *) (((u8 *) arg1) + 0x10)));
+        {
+          func_02025f84(b, 0x85);
         func_02025f84(b, 0x86);
         func_02025f84(b, 0x87);
         func_02025f84(b, 0x88);
@@ -1262,9 +1264,9 @@ s32 func_0202318c(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
         func_02025f84(b, 0x9b);
       }
       ;
-      func_020306f8(*((u8 **) (((u8 *) b) + 0x118)), 0xe, (s16) ((((*((s16 *) (((u8 *) arg1) + 8))) + ((*((s16 *) (((u8 *) (*((u8 **) (((u8 *) a) + 0x118)))) + 0x2c))) / 99)) + 5) / 100), (s16) (((*((s16 *) (((u8 *) arg1) + 6))) + ((*((s16 *) (((u8 *) (*((u8 **) (((u8 *) a) + 0x118)))) + 0x2c))) / 20)) + 50), 0);
-      new_var4 = (u8 **) (((u8 *) a) + 0x118);
-      func_020306f8(*((u8 **) (((u8 *) b) + 0x118)), 0xf, (s16) ((((*((s16 *) (((u8 *) arg1) + 8))) + ((*((s16 *) (((u8 *) (*new_var4)) + 0x2c))) / 99)) + 5) / 100), (s16) (((*((s16 *) (((u8 *) arg1) + 6))) + ((*((s16 *) (((u8 *) (*((u8 **) (((u8 *) a) + 0x118)))) + 0x2c))) / 20)) + 50), 0);
+              func_020306f8(*((u8 **) (((u8 *) b) + 0x118)), 0xe, (s16) ((((*((s16 *) (((u8 *) arg1) + 8))) + ((*((s16 *) (((u8 *) (*((u8 **) (((u8 *) a) + 0x118)))) + 0x2c))) / 99)) + 5) / 100), (s16) (((*((s16 *) (((u8 *) arg1) + 6))) + ((*((s16 *) (((u8 *) (*((u8 **) (((u8 *) a) + 0x118)))) + 0x2c))) / 20)) + 50), 0);
+        new_var4 = (u8 **) (((u8 *) a) + 0x118);
+          func_020306f8(*((u8 **) (((u8 *) b) + 0x118)), 0xf, (s16) ((((*((s16 *) (((u8 *) arg1) + 8))) + ((*((s16 *) (((u8 *) (*new_var4)) + 0x2c))) / 99)) + 5) / 100), (s16) (((*((s16 *) (((u8 *) arg1) + 6))) + ((*((s16 *) (((u8 *) (*((u8 **) (((u8 *) a) + 0x118)))) + 0x2c))) / 20)) + 50), 0);
       func_020306f8(*((u8 **) (((u8 *) b) + 0x118)), 0x10, (s16) ((((*((s16 *) (((u8 *) arg1) + 8))) + ((*((s16 *) (((u8 *) (*((u8 **) (((u8 *) a) + 0x118)))) + 0x2c))) / 99)) + 5) / 100), (s16) (((*((s16 *) (((u8 *) arg1) + 6))) + ((*((s16 *) (((u8 *) (*((u8 **) (((u8 *) a) + 0x118)))) + 0x2c))) / 20)) + 50), 0);
       func_020306f8(*((u8 **) (((u8 *) b) + 0x118)), 0x11, (s16) ((((*((s16 *) (((u8 *) arg1) + 8))) + ((*((s16 *) (((u8 *) (*((u8 **) (((u8 *) a) + 0x118)))) + 0x2c))) / 99)) + 5) / 100), (s16) (((*((s16 *) (((u8 *) arg1) + 6))) + ((*((s16 *) (((u8 *) (*((u8 **) (((u8 *) a) + 0x118)))) + 0x2c))) / 20)) + 50), 0);
       if (!active)
@@ -1300,15 +1302,15 @@ s32 func_0202318c(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
 
     case 0x7f:
 
-    case 0x81:
-    {
-      u32 mask;
-      u16 id;
-      u16 bits;
-      u8 *list;
-      u8 *node;
-      s32 chance;
-      s32 resist;
+          case 0x81:
+      {
+        u32 mask;
+        u16 id;
+        u32 bits;
+        u8 *list;
+        u8 *node;
+        s32 chance;
+        s32 resist;
       if (!(func_02022fb0((u8 *) arg1) && active))
       {
         break;
@@ -1356,42 +1358,42 @@ s32 func_0202318c(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
       bits = 0;
       {
         chance = (s16) ((*((s16 *) (((u8 *) arg1) + 0xa))) + (func_020db864(a, 0, 1) / 5));
-        resist = (s16) ((((*((s8 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + (0x37 + 0)))) + (*((s16 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + (0xaa + (2 * 0)))))) + (*((s16 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x84)))) - (*((s16 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x86))));
-        if (chance > 100)
-        {
-          chance = 100;
-        }
-        chance = (s16) (chance - ((resist * 10) + (func_020db864(b, 0, 3) / 5)));
-        if (((s32) ((u16) ((((gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2]) >> 16) * 100) >> 16))) < chance)
-        {
-          bits |= 1;
-        }
-        if ((*((u32 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x78))) & 0x20)
-        {
-          bits = 0;
-        }
-      }
-      ;
-      {
-        if (bits & 1)
-        {
-          if ((*((u32 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x78))) & mask)
+          resist = (s16) ((((*((s8 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + (0x37 + 0)))) + (*((s16 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + (0xaa + (2 * 0)))))) + (*((s16 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x84)))) - (*((s16 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x86))));
+          if (chance > 100)
           {
-            node = func_02022558(list, id);
-            if (node && ((*((s8 *) (((u8 *) node) + 2))) <= (*((s16 *) (((u8 *) arg1) + 2)))))
+            chance = 100;
+          }
+          chance = (s16) (chance - ((resist * 10) + (func_020db864(b, 0, 3) / 5)));
+          if (((s32) ((u16) ((((gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2]) >> 16) * 100) >> 16))) < chance)
+          {
+            bits |= 1;
+          }
+          if ((*((u32 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x78))) & 0x20)
+          {
+            bits = 0;
+          }
+        }
+        ;
+        {
+          if (bits & 1)
+          {
+            if ((*((u32 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x78))) & mask)
             {
-              func_02025f84(b, id);
+              node = func_02022558(list, id);
+              if (node && ((*((s8 *) (((u8 *) node) + 2))) <= (*((s16 *) (((u8 *) arg1) + 2)))))
+              {
+                func_02025f84(b, id);
+                bits |= 2;
+              }
+            }
+            else
+            {
               bits |= 2;
             }
           }
-          else
-          {
-            bits |= 2;
-          }
         }
-      }
-      ;
-      if (bits != 3)
+        ;
+        if (bits != 3)
       {
         break;
       }
@@ -1432,10 +1434,10 @@ s32 func_0202318c(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
       func_020226ec(b, mask);
       break;
     }
-    case 0x8c:
-    {
-      s32 value;
-      if (func_02022fb0((u8 *) arg1) && active)
+                case 0x8c:
+      {
+        s32 value;
+        if (func_02022fb0((u8 *) arg1) && active)
       {
         value = *((s16 *) (((u8 *) arg1) + 6));
         if ((*((s16 *) (((u8 *) dst) + 0xc))) <= value)
@@ -1506,13 +1508,13 @@ s32 func_0202318c(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
 
     case 0x134:
 
-    case 0x135:
-    {
-      u8 *node;
-      u8 *list;
-      u16 bits;
-      u16 id;
-      u32 mask;
+          case 0x135:
+      {
+        u8 *node;
+        u8 *list;
+        u32 bits;
+        u16 id;
+        u32 mask;
       if (!(func_02022fb0((u8 *) arg1) && active))
       {
         break;
@@ -1526,7 +1528,7 @@ s32 func_0202318c(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
 
         case 0x95:
           id = 0xa3;
-          mask = 2;
+          register mask = 2;
           break;
 
         case 0x12d:
@@ -1599,13 +1601,13 @@ s32 func_0202318c(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
 
     case 0x19f:
 
-    case 0x1a0:
-    {
-      u8 *node;
-      u8 *list;
-      u16 bits;
-      u16 id;
-      u32 mask;
+          case 0x1a0:
+      {
+        u8 *node;
+        u8 *list;
+        u32 bits;
+        u16 id;
+        u32 mask;
       if (!(func_02022fb0((u8 *) arg1) && active))
       {
         break;
@@ -1635,9 +1637,9 @@ s32 func_0202318c(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
 
       }
 
-      new_var3 = 0x96;
-      bits = 1;
-      list = *((u8 **) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x60));
+                              new_var3 = 0x96;
+        bits = 1;
+        list = *((u8 **) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x60));
       {
         if (bits & 1)
         {
@@ -1668,8 +1670,8 @@ s32 func_0202318c(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
         case 0x197:
 
         case 0x19f:
-          *((s16 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x94)) = (s16) ((((*((s16 *) (((u8 *) arg1) + 8))) + ((*((s16 *) (((u8 *) (*((u8 **) (((u8 *) a) + 0x118)))) + 0x2c))) / 99)) + 5) / (((((100 & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu));
-          *((s16 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + new_var3)) = (s16) (((*((s16 *) (((u8 *) arg1) + 6))) + ((*((s16 *) (((u8 *) (*((u8 **) (((u8 *) a) + 0x118)))) + 0x2c))) / 20)) + 50);
+                      *((s16 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x94)) = (s16) ((((*((s16 *) (((u8 *) arg1) + 8))) + ((*((s16 *) (((u8 *) (*((u8 **) (((u8 *) a) + 0x118)))) + 0x2c))) / 99)) + 5) / (((((100 & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu));
+            *((s16 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x96)) = (s16) (((*((s16 *) (((u8 *) arg1) + 6))) + ((*((s16 *) (((u8 *) (*((u8 **) (((u8 *) a) + 0x118)))) + 0x2c))) / 20)) + 50);
           break;
 
         case 0x198:
@@ -1701,12 +1703,12 @@ s32 func_0202318c(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
       break;
     }
 
-    case 0x97:
-    {
-      u8 *node;
-      u8 *list;
-      s32 value;
-      if (!(func_02022fb0((u8 *) arg1) && active))
+                case 0x97:
+      {
+        u8 *node;
+        u8 *list;
+        s32 value;
+        if (!(func_02022fb0((u8 *) arg1) && active))
       {
         break;
       }
@@ -1731,12 +1733,12 @@ s32 func_0202318c(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
       break;
     }
 
-    case 0x98:
-    {
-      u8 *node;
-      u8 *list;
-      s32 value;
-      if (!(func_02022fb0((u8 *) arg1) && active))
+                case 0x98:
+      {
+        u8 *node;
+        u8 *list;
+        s32 value;
+        if (!(func_02022fb0((u8 *) arg1) && active))
       {
         break;
       }
