@@ -30,7 +30,7 @@ void func_02135abc(u8 *,s16 *,s32);
 void func_02135b1c(u8 *,s16 *,s32,s16 **);
 void func_02137f80(void *,s32,void *,void *);
 #pragma push
-#pragma opt_strength_reduction off
+#pragma opt_register_coloring off
 void func_02134f44(u8 *arg0){
 struct {s16 *ptr;s32 len;} buf[2],rem[2];
 s16 *out[2];
@@ -39,6 +39,7 @@ register u32 used;
 register u32 samples;
 register s32 len;
 register u32 consumed;
+register u32 zero;
 register s16 *src=0;
 register s32 n;
 register u8 *p=arg0;
@@ -72,7 +73,6 @@ func_0212761c(src,samples,*(s16 **)(p+0x28)+*(u16 *)(p+0x30),size);
 src=(s16 *)((u32)*(s16 **)(p+0x28)+2*(u32)*(u16 *)(p+0x2e));
 *(u16 *)(p+0x30)+=(u16)size;
 *(u16 *)(p+0x2c)+=(u16)len;
-
 }
 }
 }else{
@@ -80,6 +80,7 @@ len=*(u16 *)(p+0x2c);if(len==0)return;
 src=*(s16 **)(p+0x28)+*(u16 *)(p+0x2e);buf[0].ptr=0;
 }
 }
+zero=0;
 if(*(s8 *)(p+2)==2 && *(s8 *)(p+4)>=1){
 used=func_02135f7c(*(u8 **)(p+0x20),len,&ca);
 ub=func_02135f7c(*(u8 **)(p+0x24),len,&cb);
@@ -274,10 +275,11 @@ void func_021357dc(u8 **arg0, u8 arg1) {
 }
 
 #pragma push
-#pragma opt_lifetimes on
+#pragma opt_store_motion off
 void func_021357e8(s32 arg0, s32 count, s32 arg2, u32 arg3, s32 arg4, u8 **arg5) {
     s32 i = 0;
     s32 flag = 0;
+
     while (i < count) {
         if (arg0 == 1) {
             *(u32 *)(arg5[i + 8] + 0xc) += arg3;
