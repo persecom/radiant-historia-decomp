@@ -131,10 +131,10 @@ for(;;){
 s32 first;
 s32 second;
 if(!empty){
-u32 seed=gLcgState[1]*gLcgState[0]+gLcgState[2];
+u32 seed=lcg[1]*lcg[0]+lcg[2];
 unsigned long random=seed;
 s32 firstVal;
-gLcgState[0]=seed;
+lcg[0]=seed;
 if((u16)twice!=0)random=(seed>>16)*width;
 firstVal=(u16)(random>>16);
 first=-(span-(s32)firstVal);
