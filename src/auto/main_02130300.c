@@ -44,12 +44,12 @@ void func_02130300(void *bs, u8 *hdr, s32 bit_alloc[][32], s32 scalefactor[][3][
      s32 bits=entry[1];
      if(bits<=8) {
       s32 code=func_0212f3fc(bs,bits*3),mask=data_0215a07c[bits];
-      s32 a=(((c*(code&mask)+d)>>2)*sf);
-      s32 b=(((c*((code>>bits)&mask)+d)>>2)*sf);
-      s32 z=(((c*(code>>(bits*2))+d)>>2)*sf);
-      samples[ch][2][sb]=a>>16;
-      samples[ch][1][sb]=b>>16;
-      samples[ch][0][sb]=z>>16;
+      s32 t=((c*(code&mask)+d)>>2)*sf;
+samples[ch][2][sb]=t>>16;
+code >>= bits;
+samples[ch][1][sb]=((((c*(code&mask)+d)>>2)*sf)>>16);
+code >>= bits;
+samples[ch][0][sb]=((((code*c+d)>>2)*sf)>>16);
      } else {
       s32 code=func_0212f3fc(bs,bits);
       samples[ch][0][sb]=((((code*c+d)>>2)*sf)>>16);
@@ -59,7 +59,7 @@ void func_02130300(void *bs, u8 *hdr, s32 bit_alloc[][32], s32 scalefactor[][3][
       samples[ch][2][sb]=((((code*c+d)>>2)*sf)>>16);
      }
     } else {
-     long steps=entry[0];
+     s32 steps=entry[0];
      s32 code=func_0212f3fc(bs,entry[1]);
 if(steps==3) {
  samples[ch][0][sb]=(((((code%3)*c+d)>>2)*sf)>>16); code/=3;
