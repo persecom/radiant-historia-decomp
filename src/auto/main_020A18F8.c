@@ -106,11 +106,6 @@ void func_020a18f8(void)
       s8 *fp = (s8 *) p;
       volatile u16 pos[4];
       s32 flag = 1;
-      s32 sound;
-      u16 touchState;
-      u16 tx;
-      u16 ty;
-      u16 extra;
       s32 x6 = zero;
       s32 x7 = zero;
       s32 moved = zero;
