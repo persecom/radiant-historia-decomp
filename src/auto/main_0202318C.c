@@ -24,6 +24,7 @@ s32 func_0202318c(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
   extern void *func_020d3fac(u8);
   extern void *func_02022558(u8 *, u16);
   extern void func_02025f38(void *, void *, s32);
+    long new_var3;
     extern void func_020226ec(u8 *, u32);
   extern void func_020306f8(u8 *, u16, s16, s16, s16);
   extern void *func_020d3e60(u32);
@@ -349,7 +350,7 @@ s32 func_0202318c(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
         {
           s32 value;
           s32 chance;
-          u32 bits;
+          u16 bits;
         if (!(func_02022fb0((u8 *) arg1) && active))
       {
         break;
@@ -379,7 +380,7 @@ s32 func_0202318c(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
           case 0x6c:
       {
         s32 chance;
-        u32 bits;
+        u16 bits;
       if (!(func_02022fb0((u8 *) arg1) && active))
       {
         break;
@@ -435,7 +436,7 @@ s32 func_0202318c(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
       {
         u8 *node;
           u8 *list;
-          u32 bits;
+          u16 bits;
           u16 id;
           u32 mask;
         bits = 0;
@@ -614,7 +615,7 @@ s32 func_0202318c(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
         {
           u32 mask;
           u16 id;
-          u32 bits;
+          u16 bits;
           u8 *list;
           u8 *node;
           s32 chance;
@@ -722,7 +723,7 @@ s32 func_0202318c(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
         u32 mask;
         u16 id;
         s32 index;
-        u32 bits;
+        u16 bits;
         u8 *list;
         u8 *node;
         s32 chance;
@@ -1094,7 +1095,7 @@ s32 func_0202318c(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
       {
         u32 mask;
           u16 id;
-          u32 bits;
+          u16 bits;
           u8 *list;
           u8 *node;
         bits = 0;
@@ -1214,7 +1215,7 @@ s32 func_0202318c(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
             u8 *node;
             u8 *list;
             s32 value;
-            u32 bits;
+            u16 bits;
             u16 id;
             u32 mask;
           if (!func_02022fb0((u8 *) arg1))
@@ -1305,7 +1306,7 @@ s32 func_0202318c(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
       {
         u32 mask;
         u16 id;
-        u32 bits;
+        u16 bits;
         u8 *list;
         u8 *node;
         s32 chance;
@@ -1511,7 +1512,7 @@ s32 func_0202318c(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
       {
         u8 *node;
         u8 *list;
-        u32 bits;
+        u16 bits;
         u16 id;
         u32 mask;
       if (!(func_02022fb0((u8 *) arg1) && active))
@@ -1604,7 +1605,7 @@ s32 func_0202318c(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
       {
         u8 *node;
         u8 *list;
-        u32 bits;
+        u16 bits;
         u16 id;
         u32 mask;
       if (!(func_02022fb0((u8 *) arg1) && active))
@@ -1636,7 +1637,8 @@ s32 func_0202318c(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
 
       }
 
-                                       bits = 1;
+                              new_var3 = 0x96;
+        bits = 1;
         list = *((u8 **) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x60));
       {
         if (bits & 1)
