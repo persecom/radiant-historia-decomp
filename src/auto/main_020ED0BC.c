@@ -158,6 +158,7 @@ extern void func_020055b0(void *);
 extern u16 data_02151fc8;
 #pragma push
 #pragma optimization_level 4
+#pragma opt_lifetimes off
 void func_020ed4c4(void *arg0, void *arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5) {
     typedef struct { s32 x, y, z; } Vec3_020ed4c4;
     typedef struct { u16 attr0, attr1, attr2; } Attr_020ed4c4;
