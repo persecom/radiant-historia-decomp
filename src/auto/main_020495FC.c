@@ -16,7 +16,7 @@ extern BOOL func_02050e2c(s32*,s32*,s32*);extern s32 _s32_div_f(s32,s32);
 extern s32 func_02002404(s32,s32);
 register o *f;
 s32 aj,ad;BOOL d;long zz;register BOOL q;s32 dz,R,M;unsigned long aH,au,ap;
-{unsigned long l;register s32 F=8;register long i;register s32 x;
+{unsigned long l;const s32 F=8;register long i;register s32 x;
 s32 N,S,O,T,z;u32 K;u32 j;long C,G,w,n;u8 Y,ao;u32 H;s32 m[2],c[2],k[2],h[2],B[2];
 s32 J[2],Z[2],ae[2];o*I=NULL;register BOOL r=FALSE;u32 A[20]={0};register u8*aC;
 f=NULL;l=0;aC=gFieldMgr;if(!data_02160aec){return;}if(aB==2){return;}if((((ac*)aI)->D&0x1000000)!=0){
