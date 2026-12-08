@@ -105,7 +105,7 @@ RH_E(162,1408cc)
 u16 i=0;
 u16 j=0;
 switch(arg[0x18]){
-case 0x37: RH_C(42,13ffdc,7,0)
+case 0x38: RH_C(42,13ffdc,7,0)
 case 0x39: RH_C(18,13fe84,3,0)
 case 0x3a: RH_C(30,13fee0,5,0)
 case 0x3b: RH_C(18,13fe5c,3,0)
