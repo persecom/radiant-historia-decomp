@@ -302,7 +302,8 @@ extern void func_02005988(u32);
 extern u16 func_020081e0(void);
 extern s32 func_02011054(void);
 #pragma push
-#pragma peephole off
+#pragma opt_dead_code off
+#pragma opt_register_coloring off
 void func_0200ea34(u32 trigger, u32 logic, u32 keyPattern) {
     s32 flag = 0;
     u32 intr;
@@ -383,9 +384,13 @@ void func_0200ea34(u32 trigger, u32 logic, u32 keyPattern) {
                 func_020081a4(0x51d23);
             }
         }
-        *(volatile u32 *)0x4000000 = dispCnt;
-        *(volatile u32 *)0x4001000 = subDispCnt;
-        func_020081a4(0x360000);
+        {
+            u32 reg = 0x4000000;
+            *(volatile u32 *)reg = dispCnt;
+            reg += 0x1000;
+            *(volatile u32 *)reg = subDispCnt;
+            func_020081a4((reg, 0x360000));
+        }
     }
     (void)*(volatile u16 *)0x4000208;
     *(volatile u16 *)0x4000208 = 0;
@@ -398,7 +403,6 @@ void func_0200ea34(u32 trigger, u32 logic, u32 keyPattern) {
     }
     func_0200f05c((u32 *)data_0215f03c[6]);
 }
-#pragma pop
 extern void func_0200e350(void);
 s32 func_0200ed20(s32 power,s32 backlight,s32 forcePowerOn,s32 waitForBacklight) {
     /* Switch LCD power with settling delays and optional backlight commands. */
