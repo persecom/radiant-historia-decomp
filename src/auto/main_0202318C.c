@@ -8,7 +8,7 @@
 #pragma opt_reorder off
 #pragma opt_dead_code off
 #pragma opt_dead_assignments off
-s32 func_0202318c(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
+static s32 func_0202318c_best(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
 {
   extern s32 func_02022fb0(u8 *);
   extern void func_020de0a8(u8 *);
