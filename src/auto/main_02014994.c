@@ -119,6 +119,7 @@ break;
 return p;
 }
 #pragma pop
+#pragma pop
 u8 *func_02014100(s64, u8 *, FormatSpec);
 u8 *func_02013eb0(s32, u8 *, FormatSpec);
 u8 *func_020143d4(double, u8 *, FormatSpec);
