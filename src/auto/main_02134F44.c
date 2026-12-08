@@ -59,8 +59,7 @@ if(len>=(s32)(samples<<1))consumed=(u16)(samples*2);
 else{
 func_02013858(*(void **)((u8 *)data_021756d8+0x2b0),src,len);
 (*( void (**)(void *, s32, void *))(*(u8 **)(*(void **)(p+0x10+0*4))+0x20))(*(void **)(p+0x10+0*4),0,&buf[0]);
-consumed=(u16)((u32)samples*2-len);
-(*( void (**)(void *, s32, s32, void *))(*(u8 **)(*(void **)(p+0x10+0*4))+0x18))(*(void **)(p+0x10+0*4),1,consumed,&buf[0]);
+(*( void (**)(void *, s32, s32, void *))(*(u8 **)(*(void **)(p+0x10+0*4))+0x18))(*(void **)(p+0x10+0*4),1,consumed=(u16)((u32)samples*2-len),&buf[0]);
 func_02013858(*(s16 **)((u8 *)data_021756d8+0x2b0)+len/2,buf[0].ptr,buf[0].len);
 src=*(s16 **)((u8 *)data_021756d8+0x2b0);len=buf[0].len;
 }
@@ -80,7 +79,6 @@ len=*(u16 *)(p+0x2c);if(len==0)return;
 src=*(s16 **)(p+0x28)+*(u16 *)(p+0x2e);buf[0].ptr=0;
 }
 }
-i=0;
 if(*(s8 *)(p+2)==2 && *(s8 *)(p+4)>=1){
 used=func_02135f7c(*(u8 **)(p+0x20),len,&ca);
 ub=func_02135f7c(*(u8 **)(p+0x24),len,&cb);
@@ -100,7 +98,7 @@ if(*(u16 *)(p+0x2c)){
 *(u16 *)(p+0x2c)-=used;*(u16 *)(p+0x2e)+=(u16)(used>>1);
 if(*(u16 *)(p+0x2c)<6){
 if(*(u16 *)(p+0x2c))func_02013858(*(void **)(p+0x28),*(s16 **)(p+0x28)+*(u16 *)(p+0x2e),*(u16 *)(p+0x2c));
-*(u16 *)(p+0x2e)=i;*(u16 *)(p+0x30)=(u32)*(u16 *)(p+0x2c)>>1;
+*(u16 *)(p+0x2e)=0;*(u16 *)(p+0x30)=(u32)*(u16 *)(p+0x2c)>>1;
 }
 }
 }else consumed=used;
@@ -275,7 +273,7 @@ void func_021357dc(u8 **arg0, u8 arg1) {
 }
 
 #pragma push
-#pragma optimization_level 4
+#pragma opt_strength_reduction off
 void func_021357e8(s32 arg0, s32 count, s32 arg2, u32 arg3, s32 arg4, u8 **arg5) {
     s32 i = 0;
     s32 flag = 0;
@@ -395,21 +393,22 @@ void func_02135abc(u8 *stream, s16 *samples, s32 sampleCount) {
 #pragma scheduling off
 void func_02135b1c(u8 *arg0, s16 *arg1, s32 count, s16 **out)
 {
+  s16 *const *slot = (s16 *const *)((u8 *)data_021756d8+0x2b4);
   s16 *new_var2;
-  s16 *left = *((s16 **) (((u8 *) data_021756d8) + 0x2b4));
+  s16 *left = *slot;
   s16 *right;
   u8 *new_var;
   u16 pos;
-  signed int i;
+  s32 i;
   out[0] = left;
-  new_var2 = (*((s16 **) (((u8 *) data_021756d8) + 0x2b4))) + (*((s32 *) (arg0 + 0xa4)));
+  new_var2 = (*slot) + (*((s32 *) (arg0 + 0xa4)));
   right = new_var2;
   out[1] = right;
   pos = *((u16 *) (arg0 + ((unsigned long) 0xa8)));
   new_var = arg0 + 0xa8;
-  for (i = 0; ((0, i)) < count; i++)
+  for (i = 0; i < count; i++)
   {
-    long v = ((3 * arg1[i]) + (2 * (*((s16 **) (arg0 + 0x9c)))[pos])) >> 2;
+    s32 v = ((3 * arg1[i]) + (2 * (*((s16 **) (arg0 + 0x9c)))[pos])) >> 2;
     if (v > 32767)
     {
       v = 32767;
@@ -420,9 +419,6 @@ void func_02135b1c(u8 *arg0, s16 *arg1, s32 count, s16 **out)
       v = -32768;
     }
     left[i] = v;
-    if ((arg0 && arg0) != 0)
-    {
-    }
     v = ((3 * arg1[i]) - (2 * (*((s16 **) (arg0 + 0x9c)))[pos])) >> 2;
     if (v > 32767)
     {
