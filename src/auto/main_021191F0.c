@@ -84,7 +84,8 @@ static inline s32 is_valid_id(s32 id) {
       return 0;
   }
 
-  static inline u8 *set_child_02119728(u8 *current, u8 *node) {
+      static inline u32 load_at_02119728(u8 *base, s32 off) { return *(volatile u32 *)(base + off); }
+    static inline u8 *set_child_02119728(u8 *current, u8 *node) {
       *(u8 **)(current + 0x74) = node;
       return current;
   }
