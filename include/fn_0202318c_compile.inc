@@ -128,33 +128,33 @@
       break;
     }
 
-    case 0x66:
-    {
-      s32 value;
-      s32 cap;
-      if (!(func_02022fb0((u8 *) arg1) && active))
+          case 0x66:
       {
-        break;
-      }
-      value = ((((*((s16 *) (((u8 *) arg1) + 6))) + ((*((s16 *) (((u8 *) src) + 0x2c))) / 20)) + ((*((s16 *) (((u8 *) src) + 0x34))) / 5)) * (((s32) ((u16) ((((gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2]) >> 16) * 4) >> 16))) + 98)) / 100;
-      cap = *((s16 *) (((u8 *) arg1) + 8));
-      if (value >= cap)
-      {
-        value = (cap * (((s32) ((u16) ((((gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2]) >> 16) * 4) >> 16))) + 98)) / 100;
-      }
-      else
-      {
-        value = (value * (((s32) ((u16) ((((gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2]) >> 16) * 4) >> 16))) + 98)) / 100;
-      }
-                                              *((s16 *) (((u8 *) dst) + 0xc)) += (s16) value;
+        s32 value;
+        s32 cap;
+        if (!(func_02022fb0((u8 *) arg1) && active))
+        {
+          break;
+        }
+        value = ((((*((s16 *) (((u8 *) arg1) + 6))) + ((*((s16 *) (((u8 *) src) + 0x2c))) / 20)) + ((*((s16 *) (((u8 *) src) + 0x34))) / 5)) * (((s32) ((u16) ((((gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2]) >> 16) * 4) >> 16))) + 98)) / 100;
+        cap = *((s16 *) (((u8 *) arg1) + 8));
+        if (value >= cap)
+        {
+          value = (cap * (((s32) ((u16) ((((gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2]) >> 16) * 4) >> 16))) + 98)) / 100;
+        }
+        else
+        {
+          value = (value * (((s32) ((u16) ((((gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2]) >> 16) * 4) >> 16))) + 98)) / 100;
+        }
+                *((s16 *) (((u8 *) dst) + 0xc)) += (s16) value;
           if ((*((s16 *) (((u8 *) dst) + 0xe))) < (*((s16 *) (((u8 *) dst) + 0xc))))
           {
             *((s16 *) (((u8 *) dst) + 0xc)) = *((s16 *) (((u8 *) dst) + 0xe));
           }
           func_020bfd78(0x80, 0x60, 1, 8, value, b, *((u16 *) (((u8 *) b) + 0x90)), 0);
           break;
-      }
-      case 0x67:
+        }
+        case 0x67:
 
     case 0xa2:
     {
