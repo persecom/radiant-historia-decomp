@@ -79,10 +79,10 @@ extern void func_020e26f0(u32, s32, s32);
 #pragma opt_lifetimes off
 #pragma peephole off
 void func_02062578(void) {
-    register signed long one asm("r11") = 1;
-    register u8 **pw asm("r4") = &data_02160258;
-    register unsigned long zero asm("r5") = 0;
-    register u8 **pg asm("r10") = &data_02160244;
+    register unsigned char one = 1;
+    register u8 **pw = &data_02160258;
+    const s32 zero = 0;
+    register u8 **pg = &data_02160244;
     register u8 *work asm("r7") = *(u8 **)*pg;
     s32 flag;
     s32 two;
@@ -288,7 +288,7 @@ void func_02062578(void) {
             u8 *info;
             s32 j = 0;
             u8 *ui = data_0216011c;
-            register long normal = two;
+            s32 normal = two;
             s32 invalid = (s32)0x80000000;
             if (ui != NULL && ui[0x45] != 0) {
                 ui[0x45]--;
@@ -305,7 +305,7 @@ void func_02062578(void) {
             func_020d9e08(invalid);
             *(u32 *)(work + 0xc) = 0xc;
             {
-                register long wait = 1000;
+                s32 wait = 1000;
                 for (; j < *(s8 *)(work + 0x39); j++) {
                     u8 *ctx;
                     o = func_02062568(*(void **)(work + j * 4 + 0x10));
