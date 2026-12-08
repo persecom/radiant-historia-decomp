@@ -41,7 +41,6 @@ f64 func_02016fc4(s32 arg0, void *arg1, void *arg2, s32 *arg3, s32 *arg4) {
     extern f64 func_0201f800(f32);
     extern f64 func_02013618(const u8 *);
     extern f64 func_0201962c(void *);
-
     s32 hex_state = 0;
     long count = 0;
     s32 spaces = 0;
@@ -52,10 +51,10 @@ f64 func_02016fc4(s32 arg0, void *arg1, void *arg2, s32 *arg3, s32 *arg4) {
     s32 exponent = 0;
     s32 adjustment = 0;
     s32 sign_count = 0;
-    u32 hex_digits = 0;
+    volatile u32 hex_digits = 0;
     s32 hex_exp = 0;
     s32 hex_exp_negative = 0;
-    u8 *hex_ptr;
+    volatile u8 *hex_ptr;
     Payload text;
     Text9 inf_word;
     u8 hex[8];
@@ -68,7 +67,6 @@ f64 func_02016fc4(s32 arg0, void *arg1, void *arg2, s32 *arg3, s32 *arg4) {
     u8 hex_byte;
     f64 value;
     Reader read;
-
     {
         s32 t = hex_state;
         s32 *ovf = arg4;
@@ -79,7 +77,6 @@ f64 func_02016fc4(s32 arg0, void *arg1, void *arg2, s32 *arg3, s32 *arg4) {
     c = read(arg2, 0, 0);
     inf_word = *(const Text9 *)data_0213ec44;
     nan_word = *(const Text5 *)data_0213ec3c;
-
     while (count <= arg0 && c != -1 && !(state & 0x1800)) {
         switch (state) {
         case 1:
@@ -261,7 +258,7 @@ f64 func_02016fc4(s32 arg0, void *arg1, void *arg2, s32 *arg3, s32 *arg4) {
                 else if (c != '+') { read(arg2, c, 1); --count; }
                 hex_state = 0x40; goto next_char;
             case 0x40:
-                if (!((u32)c >= 0x80 ? 0 : data_0213eb14[c] & 8)) { state = 0x1000; break; }
+                if (!((u32)c >= 0x80 ? 0 : data_0213eb14[c] & 0x8)) { state = 0x1000; break; }
                 if (c != '0') { hex_state = 0x100; break; }
                 hex_state = 0x80; goto next_char;
             case 0x80:
@@ -279,14 +276,12 @@ f64 func_02016fc4(s32 arg0, void *arg1, void *arg2, s32 *arg3, s32 *arg4) {
 next_char:
         ++count; c = read(arg2, 0, 0);
     }
-
     if (state != 0x8000) n = !(state & 0xe2c);
     else if (count - 1 > 2 && (hex_state & 0x18e)) n = 0;
     else n = 1;
     if (n) *arg3 = 0;
     else *arg3 = count - 1 + spaces;
     read(arg2, c, 1);
-
     if (!hex_state) {
         u8 *end;
         if (exp_negative) exponent = -exponent;
