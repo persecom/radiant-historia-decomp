@@ -156,7 +156,8 @@ void func_0203e8c0(void)
       if (cfg[0x42])
       {
         r = (u16)(random_0203e8c0((u16) (cfg[0x42] * 2)) );
-        value = r - cfg[0x42];
+        value = r;
+        value -= cfg[0x42];
       }
       else
       {
