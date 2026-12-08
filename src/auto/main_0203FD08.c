@@ -27,6 +27,7 @@ extern u32 D_0203FD08_a9c, D_0203FD08_aa0, D_0203FD08_aa4, D_0203FD08_aa8, D_020
 #pragma optimization_level 3
 #pragma opt_lifetimes off
 #pragma opt_peephole off
+#pragma opt_common_subs off
 u32 func_0203fd08(void) {
     typedef struct { u32 x, y, z; } Vec;
     Vec zvec;
@@ -56,16 +57,16 @@ u32 func_0203fd08(void) {
     u8 *obj;
     s32 three = 3;
     u32 zero = 0;
-    s32 screens;
+    u32 screens;
     u32 one = 1;
     u32 two = 2;
     func_0200781c();
     func_02007904();
-    data_0216bf84 = zero;
     data_02162830 = 0x1e;
+    data_0216bf84 = zero;
     mgr = data_02160204;
-    data_02162834 = one;
     data_02162868 = one;
+    data_02162834 = one;
     data_0216281c = two;
     data_02162820 = two;
     if (mgr[0x120] == 0) {
@@ -276,9 +277,11 @@ scene_transition:
         mgr = data_02160204;
         if (*(u8 **)(mgr + 0xe4) != NULL) {
             u16 angle;
-            angle = (u16)(*(u16 *)(*(u8 **)(mgr + 0xe4) + 8) % 360);
+            s32 rawAngle = *(u16 *)(*(u8 **)(mgr + 0xe4) + 8);
+            angle = (u16)(rawAngle % 360);
             data_02151fc8 = (u16)(((s32)((u32)angle << 16)) / 360);
-            angle = (u16)(*(u16 *)(*(u8 **)(mgr + 0xe4) + 0xa) % 360);
+            rawAngle = *(u16 *)(*(u8 **)(mgr + 0xe4) + 0xa);
+            angle = (u16)(rawAngle % 360);
             data_02151fca = (u16)(((s32)((u32)angle << 16)) / 360);
             data_02151fcc = *(u32 *)(*(u8 **)(mgr + 0xe4) + 0xc) << 12;
             func_020f4640();
@@ -410,6 +413,6 @@ finish:
     data_02162868 = 0;
     data_0216bf84 = 0;
     data_02162870 = 0;
-    return data_02146324[3];
+    {u32 result = data_02146324[3]; return result;}
 }
 #pragma pop
