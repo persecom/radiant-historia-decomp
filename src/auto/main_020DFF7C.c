@@ -18,7 +18,6 @@ extern void func_020c34c8(s32 *, s32, s32, s32, s32, s32, s32, u16);
 void func_020e18b4(void);
 #pragma push
 #pragma opt_pointer_aliasing on
-#pragma opt_register_coloring off
 void func_020dff7c(void) {
     register s16 idx;
     const u8 *p9;
