@@ -353,15 +353,12 @@
       {
         bits |= 1;
       }
-      if (bits & 1)
-      {
-        value = *((s16 *) (((u8 *) arg1) + 6));
-        *((s16 *) (((u8 *) dst) + 0x5a)) = ((*((s16 *) (((u8 *) dst) + 0x5a))) > value) ? ((*((s16 *) (((u8 *) dst) + 0x5a))) - value) : (0);
-        if (mode == 0)
+              if (bits & 1)
         {
+          value = *((s16 *) (((u8 *) arg1) + 6));
+          *((s16 *) (((u8 *) dst) + 0x5a)) = ((*((s16 *) (((u8 *) dst) + 0x5a))) > value) ? ((*((s16 *) (((u8 *) dst) + 0x5a))) - value) : (0);
           func_020bfd78(0x80, 0x60, 0, 1, value, b, *((u16 *) (((u8 *) b) + 0x90)), 2);
         }
-      }
       break;
     }
 
