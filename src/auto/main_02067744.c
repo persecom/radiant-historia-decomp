@@ -156,14 +156,14 @@ static inline void ProjectOwner_02067744(s32 ox, s32 oy, s32 oz, s32 *outX, s32 
                         } else {
                             s32 *m = data_02170248;
                             volatile s32 *mv = data_02170248;
-                            s32 y = *(s32 *)(owner + 4);
-                            s32 x = *(volatile s32 *)owner;
-                            s32 z = *(s32 *)(owner + 8);
-                            s32 ty, tx, tz, px, py, sy, t;
-                            register u64 inv;
+                                                          s32 y = *(s32 *)(owner + 4);
+                              s32 x = *(volatile s32 *)owner;
+                              s32 z = *(s32 *)(owner + 8);
+                              s32 ty, tx, tz, px, py, sy, t;
+                              register u64 inv;
 
-                            ty = m[10] + (s32)(((s64)y * m[4] + (s64)x * m[1] + (s64)z * m[7]) >> 12);
-                            tx = m[9] + (s32)(((s64)y * m[3] + (s64)x * mv[0] + (s64)z * m[6]) >> 12);
+                              tx = m[9] + (s32)(((s64)y * m[3] + (s64)x * mv[0] + (s64)z * m[6]) >> 12);
+                              ty = m[10] + (s32)(((s64)y * m[4] + (s64)x * m[1] + (s64)z * m[7]) >> 12);
                             tz = m[11] + (s32)(((s64)y * m[5] + (s64)x * m[2] + (s64)z * m[8]) >> 12);
                             func_02002028(data_02170204[15] + (s32)(((s64)ty * data_02170204[7] + (s64)tx * data_02170204[3] + (s64)tz * data_02170204[11]) >> 12));
                             px = data_02170204[12] + (s32)(((s64)ty * data_02170204[4] + (s64)tx * data_02170204[0] + (s64)tz * data_02170204[8]) >> 12);
