@@ -1,18 +1,13 @@
-    register s32 one;
-    u8 **pg;
-    u8 **pw;
-    u8 *work;
-    s32 zero;
+    register s32 one = 1;
+    u8 **pg = &data_02160244;
+    u8 *work = *(u8 **)*pg;
+    s32 zero = 0;
+    u8 **pw = &data_02160258;
     s32 flag;
     s32 two;
     s32 i;
     s32 transition, delay;
 
-    one = 1;
-    pg = &data_02160244;
-    pw = &data_02160258;
-    work = *(u8 **)*pg;
-    zero = (s32)((u32)pw - (u32)pw);
     if (*(u32 *)(work + 0xc) == 1) {
         s32 index;
         func_020d3c98(zero);
