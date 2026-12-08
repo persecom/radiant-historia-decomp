@@ -26,17 +26,17 @@ extern void func_0209491c(s32,s32,s32);
 
 #pragma opt_propagation on
 
-#pragma opt_lifetimes off
-
 #pragma push
-#pragma opt_pointer_aliasing off
 void func_02095fe8(u8 *arg0) {
-    u8 **gptr = (u8 **)&data_02160110;
-    u8 *group;
     u8 *actor;
+    u8 *group;
+    u8 **gptr;
     s16 x, y;
-    group = *(u8 **)(*(u8 **)(arg0 + 0x14) + 8);
+    s32 thirty;
+    s32 zero;
     actor = *(u8 **)arg0;
+    group = *(u8 **)(*(u8 **)(arg0 + 0x14) + 8);
+    gptr = (u8 **)&data_02160110;
     *(u16 *)(*gptr + 0xce) = *(u16 *)group;
     (*gptr)[0xd0] = actor[0x114];
     (*gptr)[0xd1] = ((u8 (*)(u8 *))func_020329d8)(arg0);
