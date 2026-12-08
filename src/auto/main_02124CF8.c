@@ -2,6 +2,7 @@
 #include "common.h"
 
 typedef struct { u32 f[6]; } Row24;
+static inline u32 RoundupSize_02124cf8(u32 s) { return (s == 0) ? 16 : ((s + 15) & (~15)); }
 extern Row24 data_0215617c[];
 extern u32 data_02156160[];
 extern u16 data_02173170;
@@ -57,16 +58,17 @@ extern s32 func_02125014(void);
 #pragma opt_strength_reduction off
 
 #pragma push
-#pragma opt_reorder off
+#pragma opt_register_coalescing on
 u32 func_02124cf8(u32 size, u32 flag)
 {
   u32 addr;
-  int i;
-  size = (size == 0) ? (16) : ((size + 15) & (~15));
+  register int i asm("r4");
+  register u32 sz asm("r3");
+  sz = (size == 0) ? (16) : ((size + 15) & (~15));
   int ok;
   Row24 *q;
   Row24 *p;
-  if (size >= 0x7fff0)
+  if (sz >= 0x7fff0)
   {
     return 0;
   }
@@ -75,7 +77,7 @@ u32 func_02124cf8(u32 size, u32 flag)
     for (i = 0; i < 2; i++)
     {
       p = (Row24 *) data_02156160[i];
-      if (p->f[2] && ((p->f[1] - p->f[0]) >= size))
+      if (p->f[2] && ((p->f[1] - p->f[0]) >= sz))
       {
         switch (*((u16 *) (&p->f[4])))
         {
@@ -93,12 +95,12 @@ u32 func_02124cf8(u32 size, u32 flag)
 
         }
 
-        if (q->f[2] && ((q->f[1] - q->f[0]) >= (size / 2)))
+        if (q->f[2] && ((q->f[1] - q->f[0]) >= (sz / 2)))
         {
           u32 start = *((volatile u32 *) (&p->f[0]));
-          p->f[0] = size;
+          p->f[0] = sz;
           p->f[0] = start + p->f[0];
-          q->f[0] += size / 2;
+          q->f[0] += sz / 2;
           addr = start + p->f[5];
           ok = 1;
           goto done;
@@ -112,9 +114,9 @@ u32 func_02124cf8(u32 size, u32 flag)
     for (i = 0; i < 5; i++)
     {
       p = data_02156168[i];
-      if (p->f[2] && ((p->f[1] - p->f[0]) >= size))
+      if (p->f[2] && ((p->f[1] - p->f[0]) >= sz))
       {
-        u32 start = (*((volatile u32 *) (&p->f[1]))) - size;
+        u32 start = (*((volatile u32 *) (&p->f[1]))) - sz;
         p->f[1] = start;
         addr = start + p->f[5];
         ok = 1;
@@ -130,7 +132,7 @@ u32 func_02124cf8(u32 size, u32 flag)
     return 0;
   }
 
-  return (((size >> 4) << 16) | ((addr >> 3) & 0xffff)) | (flag << 31);
+  return (((sz >> 4) << 16) | ((addr >> 3) & 0xffff)) | (flag << 31);
 }
 #pragma pop
 s32 func_02124e60(void) {
