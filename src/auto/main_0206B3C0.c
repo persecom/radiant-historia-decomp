@@ -48,6 +48,12 @@ extern void func_0206e8f0(u32,Vec12*,u8);
 extern void func_0210c5dc(void*);
 extern u32 data_0216263c[3];
 extern u8*data_021600e8;
+register u32 *lcg=data_0216263c;
+register u8 **fieldMgr=&data_021600e8;
+register s32 z0=0;
+register s32 six=6;
+register s32 one=1;
+(void)lcg;(void)fieldMgr;(void)z0;(void)six;(void)one;
 RH_E(42,13ffdc)
 RH_E(18,13fe84)
 RH_E(30,13fee0)
@@ -126,7 +132,7 @@ empty=(span==0);
 width=(u16)twice;
 for(;;){
 s32 first;
-s32 second;
+long second;
 if(!empty){
 u32 seed=data_0216263c[1]*data_0216263c[0]+data_0216263c[2];
 unsigned long random=seed;
@@ -142,7 +148,7 @@ if(first>=0){
 if(span!=0){
 u32 random;
 RH_RANGE(random)
-second=-(span-(s32)(u16)random);
+random=(u16)random; second=(long)random-span;
 }else{
 second=0;
 }
