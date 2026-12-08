@@ -1,14 +1,15 @@
 /* body extracted for compile_and_diff wrapper; safe to delete after claim */
     register s32 one asm("r11") = 1;
     register u8 **pw = &data_02160258;
-    const s32 zero = 0;
-    register u8 **pg asm("r10") = &data_02160244;
+    register u8 **pg = &data_02160244;
     register u8 *work asm("r7") = *(u8 **)*pg;
+    s32 zero;
     s32 flag;
     s32 two;
     s32 i;
     s8 transition; s8 delay;
 
+    zero = 0;
     if (*(u32 *)(work + 0xc) == 1) {
         register long index;
         func_020d3c98(zero);
