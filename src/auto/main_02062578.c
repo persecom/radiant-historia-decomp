@@ -286,10 +286,10 @@ extern void func_020e26f0(u32, s32, s32);
             u8 *o;
             u8 *e;
             u8 *info;
-            s32 j = 0;
-            u8 *ui = data_0216011c;
-            s32 normal = two;
-            s32 invalid = (s32)0x80000000;
+                          s32 invalid = (s32)0x80000000;
+              s32 j = 0;
+              u8 *ui = data_0216011c;
+              s32 normal = two;
             if (ui != NULL && ui[0x45] != 0) {
                 ui[0x45]--;
             }
