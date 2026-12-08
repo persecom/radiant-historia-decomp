@@ -181,7 +181,7 @@ s16 *func_02136210(void *arg0, void *arg1, u32 arg2)
   s16 new_var10;
   u8 *p = (u8 *) arg0;
   u8 **new_var8;
-  volatile unsigned long new_var3;
+  unsigned long new_var3;
   s16 *src = (s16 *) arg1;
   s32 new_var9;
   u32 pos = *((u16 *) (p + 0x1a));
@@ -189,7 +189,7 @@ s16 *func_02136210(void *arg0, void *arg1, u32 arg2)
   int new_var7;
   s16 **new_var5;
   u16 nextPos = pos + arg2;
-  unsigned int new_var2;
+  s32 new_var2;
   u16 mode;
   s16 **new_var4;
   int new_var;
@@ -221,20 +221,20 @@ s16 *func_02136210(void *arg0, void *arg1, u32 arg2)
       }
       *((s16 *) (p + 0x2a)) = last;
     } else if (mode == 3) {
-      s32 count = ((s32) (arg2 >> 1)) / 8; s32 i; s16 *dst16;
+      s32 count = ((s32) (arg2 >> 1)) / 8; s32 i; s16 *dst16 = (s16 *)dst;
       for (i = 0; i < count; i++) {
         s16 s0 = src[0]; prev = *((s16 *) (p + 0x2a)); s16 s1 = src[1]; new_var7 = s0 + (s1 * 2); s16 s2 = src[2];
         s16 m1 = new_var7 / 3; s16 m2 = (s2 + (s1 * 2)) / 3;
-        ((s16 *) dst)[0] = prev; ((s16 *) dst)[0] = ((s16 *) dst)[0] + s0; ((s16 *) dst)[0] = ((s16 *) dst)[0] / 2;
-        ((s16 *) dst)[2] = (((s16 *) dst)[1] = s0); ((s16 *) dst)[2] = (((s16 *) dst)[2] + ((s0 + (s1 * 2)) / 3)) / 2;
-        ((s16 *) dst)[3] = m1; ((s16 *) dst)[4] = ((new_var7 / 3) + m2) / 2; ((s16 *) dst)[5] = m2;
-        ((s16 *) dst)[6] = (s2 + m2) / 2; ((s16 *) dst)[7] = s2; *((s16 *) (p + 0x2a)) = s2; src += 3; dst16 += 8;
+        dst16[0] = (prev + s0) / 2;
+        dst16[1] = s0; dst16[2] = (s0 + m1) / 2;
+        dst16[3] = m1; dst16[4] = ((new_var7 / 3) + m2) / 2; dst16[5] = m2;
+        dst16[6] = (s2 + m2) / 2; dst16[7] = s2; *((s16 *) (p + 0x2a)) = s2; src += 3; dst16 += 8;
       }
     } else if (mode == 4) {
       s32 count = arg2 >> 2; prev = *((s16 *) (p + 0x2a)); u32 *src32 = (u32 *) src; u32 *dst32 = (u32 *) dst;
-      new_var9 = count; new_var6 = (s32 *) (src32++);
-      while ((new_var9 - 1) >= 0) {
-        s32 pair = *new_var6; s16 s0 = (s16) pair; s16 s1 = (s16) (pair >> 16);
+      
+      while (count > 0) {
+        s32 pair = *(s32 *)src32++; s16 s0 = (s16) pair; s16 s1 = (s16) (pair >> 16);
         s16 a0 = (s16) ((prev + s0) / 2); s16 a1 = (s16) ((s1 + s0) / 2); count -= 2;
         dst32[0] = pack_pcm_02136210((u16) a0, (u16) s0); dst32[1] = pack_pcm_02136210((u16) a1, (u16) s1); prev = s1; dst32 += 2;
       }
@@ -260,9 +260,9 @@ s16 *func_02136210(void *arg0, void *arg1, u32 arg2)
           s16 m0 = (s16) ((last + s0) / 2); s16 q0 = (s16) ((last + m0) / 2); s16 e0 = (s16) ((last + q0) / 2); s16 e1 = (s16) ((q0 + m0) / 2);
           s16 q1; s16 m1; s16 q2; s16 q3;
           dst32[0] = pack_pcm_02136210((u16) e0, (u16) q0); dst32[1] = pack_pcm_02136210((u16) e1, (u16) m0);
-          count = s0; m1 = (s16) ((count + s1) / 2); q1 = (s16) ((m0 + count) / 2);
-          dst32[2] = pack_pcm_02136210((u16) ((s16) ((m0 + q1) / 2)), (u16) q1); dst32[3] = pack_pcm_02136210((u16) ((s16) ((q1 + count) / 2)), (u16) count);
-          q2 = (s16) ((count + m1) / 2); dst32[4] = pack_pcm_02136210((u16) ((s16) ((count + q2) / 2)), (u16) q2);
+          m1 = (s16) ((s0 + s1) / 2); q1 = (s16) ((m0 + s0) / 2);
+          dst32[2] = pack_pcm_02136210((u16) ((s16) ((m0 + q1) / 2)), (u16) q1); dst32[3] = pack_pcm_02136210((u16) ((s16) ((q1 + s0) / 2)), (u16) s0);
+          q2 = (s16) ((s0 + m1) / 2); dst32[4] = pack_pcm_02136210((u16) ((s16) ((s0 + q2) / 2)), (u16) q2);
           dst32[5] = pack_pcm_02136210((u16) ((s16) ((q2 + m1) / 2)), (u16) m1); q3 = (s16) ((m1 + s1) / 2);
           new_var3 = (dst32[7] = pack_pcm_02136210((u16) ((s16) ((q3 + s1) / 2)), (u16) s1));
           dst32[6] = pack_pcm_02136210((u16) ((s16) ((m1 + q3) / 2)), (u16) q3); last = s1; dst32 += 8;
@@ -273,7 +273,7 @@ s16 *func_02136210(void *arg0, void *arg1, u32 arg2)
   } else { func_02009008(src, dst, arg2); src += (s32) (arg2 >> 1); }
   if ((*((void **) (p + 0x30))) != NULL)
     ((void (*)(s16, void *, u32)) (*((void **) (p + 0x30))))(*((s16 *) (p + 0x2)), pos + (*((u8 **) (p + 0x4))), arg2);
-  new_var5 = new_var4; return *new_var5;
+  return src;
 }
 #pragma pop
 /* Silence the pending PCM bytes, including the portion that wraps around the ring buffer. */
