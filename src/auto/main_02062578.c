@@ -77,7 +77,7 @@ extern void func_020e26f0(u32, s32, s32);
 #pragma opt_common_subs off
 #pragma scheduling off
 #pragma opt_lifetimes off
-#pragma opt_strength_reduction off
+#pragma opt_propagation off
 void func_02062578(void) {
     register signed long one = 1;
     register u8 **pw = &data_02160258;
