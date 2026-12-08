@@ -270,8 +270,10 @@
       }
       break;
     }
-                              case 0x68:
+                                                  case 0x68:
         {
+          s32 value;
+          s32 cap;
           if (!(func_02022fb0((u8 *) arg1) && active))
         {
           break;
