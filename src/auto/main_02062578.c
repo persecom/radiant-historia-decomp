@@ -79,14 +79,14 @@ extern void func_020e26f0(u32, s32, s32);
 #pragma opt_lifetimes off
 #pragma peephole off
 void func_02062578(void) {
-    register unsigned char one = 1;
-    register u8 **pw = &data_02160258;
-    const s32 zero = 0;
-    register u8 **pg = &data_02160244;
-    register u8 *work asm("r7") = *(u8 **)*pg;
-    s32 flag;
+          register s32 one asm("r11") = 1;
+      register u8 **pw asm("r4") = &data_02160258;
+      register s32 zero asm("r5") = 0;
+      register u8 **pg asm("r10") = &data_02160244;
+      register u8 *work asm("r7") = *(u8 **)*pg;
+    register s32 flag asm("r6");
     s32 two;
-    s32 i;
+    long i;
     long transition; short delay;
 
     if (*(u32 *)(work + 0xc) == 1) {
@@ -425,7 +425,7 @@ void func_02062578(void) {
                     if (pos != NULL) {
                         s32 angle = (*(u16 *)(cam + 0x48) >> 4) * 2;
                         s32 y = pos[1] + 0x10000;
-                        s32 distance = *(s16 *)(cam + 0x50);
+                        register long distance = *(s16 *)(cam + 0x50);
                         s32 x = distance * (s32)gSinCosTable[angle + 1] + pos[0];
                         s32 z;
                         s32 *override;
@@ -585,7 +585,7 @@ void func_02062578(void) {
                     if (pos != NULL) {
                         s32 angle = (*(u16 *)(cam + 0x48) >> 4) * 2;
                         s32 y = pos[1] + 0x10000;
-                        s32 distance = *(s16 *)(cam + 0x50);
+                        register long distance = *(s16 *)(cam + 0x50);
                         s32 x = distance * (s32)gSinCosTable[angle + 1] + pos[0];
                         register s32 z = distance * (s32)gSinCosTable[angle] + pos[2];
                         if (y < 0x30000) y = 0x30000;
