@@ -74,7 +74,7 @@ h[0]=F+((w-((ac*)aI)->s)>>12);k[0]=((C-((ac*)aI)->s)>>12)-F; h[1]=F+((n-((ac*)aI
 f;f=f->next){R=((ac*)aI)->x-f->x;dz=((ac*)aI)->z-f->z;if((aj>=0?aj:-aj)+(ad>=0?ad:-ad)>(R>=0?R:-R)+(dz>=0?dz:-dz)){
 aj=R;ad=dz;I=f;}}if(!I){goto ab;}((ac*)aI)->x=I->x;((ac*)aI)->z=I->z;J[0]=((ac*)aI)->X>>12;
 J[1]=((ac*)aI)->M>>12;Z[0]=I->a[0];Z[1]=I->a[1];ae[0]=I->b[0];ae[1]=I->b[1];func_02047778(((ac*)aI));
-if(aB==0){{s32 ak[3];s32 C,G,w,n;s32 N,S,O,T,x,z;u8 Y;u8*aC=gFieldMgr;
+if(aB==0){{s32 ak[3];aC=gFieldMgr;
 if(!data_02160aec||(((ac*)aI)->D&0x1000000)!=0){goto an;}ak[0]=((ac*)aI)->x;ak[1]=((ac*)aI)->y;ak[2]=((ac*)aI)->z;
 ak[0]+=-(gSinCosTable[(((((ac*)aI)->ag+0)%0x10000)>>4)*2+1]*2);ak[2]+=gSinCosTable[(((((ac*)aI)->ag+0)%0x10000)>>4)*2]*2;
 N=ak[0]/0x10000-1;S=N+2;O=ak[2]/0x10000-1;T=O+2;if(N<*(s32*)(data_02160aec+0x58BC8)){
