@@ -31,10 +31,10 @@ extern void func_021205ec(s32, void *, s32);
 static inline u32 texcoord_0211fda4(s16 s,s16 t) {
 return (u16)s|((u32)(u16)t<<16);
 }
-                      static inline s32 texfixed_021200f4(s32 v) {
-    s32 t = v << 8;
-    return t >> 16;
-}
+                                             static inline s32 texfixed_021200f4(s32 v) {
+      s32 t = (v << 4) << 4;
+      return t >> 16;
+  }
 static inline u32 texcoord_021200f4(s32 s, s32 t) {
     s32 y, x;
     y = texfixed_021200f4(t);
@@ -305,6 +305,8 @@ void func_0211fda4(u8 *renderState){
 
 #pragma push
 #pragma opt_coalesce off
+#pragma opt_strength_reduction off
+#pragma opt_peephole off
 void func_021200f4(u8 *p){
 s32 matrix[12];
 s32 clip[16];
