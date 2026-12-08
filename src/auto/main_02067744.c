@@ -65,15 +65,8 @@ extern void func_02002028(s32);
 extern long long func_02001fd0(void);
 extern s32 func_0210c2f4(void *, void *);
 extern void func_021098ac(void *);
-static inline long long MulStart_02067744(s32 v, s32 m) {
-    return (long long)v * m;
-}
-static inline s32 DotFrom_02067744(long long a, s32 b, s32 mb, s32 c, s32 mc) {
-    return (s32)((a + (long long)b * mb + (long long)c * mc) >> 12);
-}
-static inline s32 Scale192_02067744(s32 sy) {
-    s32 lo = sy << 6;
-    return lo + (sy << 7);
+static inline s32 DotShift12_02067744(s32 a, s32 ma, s32 b, s32 mb, s32 c, s32 mc) {
+    return (s32)(((long long)a * ma + (long long)b * mb + (long long)c * mc) >> 12);
 }
 #pragma push
 #pragma opt_lifetimes off
