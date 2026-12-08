@@ -38,7 +38,7 @@ extern s32 func_020a2664(s32, s32, s32);
 extern s32 func_020a27a8(s32);
 #pragma push
 #pragma optimization_level 3
-#pragma opt_dead_code off
+#pragma opt_dead_code on
 #pragma opt_lifetimes on
 void func_020a18f8(void)
 {
