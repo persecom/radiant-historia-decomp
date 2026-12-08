@@ -165,8 +165,8 @@ void func_0203d970(Vec_0203d970 *pos, s32 unused, s32 index)
     {
       long minx = table.v[index + 2];
       s32 minz = table.v[index + 3];
-      long delta = (minx << 12) - pos->x;
-      long vx = (minx << 12) - delta;
+              long delta = (minx << 12) - pos->x;
+        s32 vx = (minx << 12) - delta;
       gCameraYaw = *((s32 *) (state + 0x24));
       v.x = vx;
       v.y = zero;
