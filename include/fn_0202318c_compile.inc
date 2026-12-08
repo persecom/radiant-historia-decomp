@@ -123,12 +123,12 @@
         {
           func_020de0a8(b);
         }
-        func_020bfd78(0x80, 0x60, 1, 7, value, b, *((u16 *) (((u8 *) b) + 0x90)), 0);
+                  func_020bfd78(0x80, 0x60, 1, 7, value, b, *((u16 *) (((u8 *) b) + 0x90)), 0);
+        }
+        break;
       }
-      break;
-    }
 
-                case 0x66:
+      case 0x66:
       {
         s32 value;
         s32 cap;
