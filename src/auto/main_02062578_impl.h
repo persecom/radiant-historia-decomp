@@ -1,7 +1,7 @@
-    s32 one = 1;
+    register unsigned long one = 1;
     u8 **pg = &data_02160244;
     u8 *work = *(u8 **)*pg;
-    s32 zero = 0;
+    register unsigned long zero = 0;
     u8 **pw = &data_02160258;
     s32 flag;
     s32 two;
