@@ -32,7 +32,7 @@ static inline u32 texcoord_0211fda4(s16 s,s16 t) {
 return (u16)s|((u32)(u16)t<<16);
 }
           static inline s32 texfixed_021200f4(s32 v) {
-    s32 t = v << 8;
+    s32 t = v * 256;
     return t >> 16;
 }
 static inline u32 texcoord_021200f4(s32 s, s32 t) {
@@ -304,8 +304,7 @@ void func_0211fda4(u8 *renderState){
 }
 
 #pragma push
-#pragma opt_propagation off
-#pragma optimization_level 4
+#pragma opt_strength_reduction off
 void func_021200f4(u8 *p){
 s32 matrix[12];
 s32 clip[16];
@@ -342,7 +341,7 @@ func_021205ec(0x16,data_02155fa0,16);
 if(mode==2){
 *(u32 *)(p+8)&=~0x40;
 (*(void (**)(u8 *))(p+0x40))(p);
-mode=*(void (**)(u8 *))(p+0x40)?p[0x99]:0;
+mode=*(void **)(p+0x40)?p[0x99]:0;
 skip=*(u32 *)(p+8)&0x40;
 }else skip=0;
 if(skip==0){
@@ -388,6 +387,7 @@ func_021205ec(0x16,clip,16);
 }
 *(u8 **)p+=3;
 }
+#pragma pop
 /* Wait for an active transfer, submit buffered geometry words, then clear their count. */
 void func_021204a8(void) {
     u8 *commandBuffer;
