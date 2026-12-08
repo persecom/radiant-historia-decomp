@@ -14,8 +14,8 @@ void func_021099f8(void *, s32);
 extern const u16 data_0213f1a8[10];
 extern u32 data_021600f0, data_021600b8, data_02160200;
 #pragma push
-#pragma optimization_level 4
-#pragma opt_coalescing off
+#pragma opt_dead_assignments on
+#pragma opt_propagation off
 void func_02042634(void) {
 typedef struct { s16 v[10]; } Draw;
 typedef struct { s16 v[7]; } Fill;
@@ -31,8 +31,9 @@ extern void func_020469ac(void);
 extern void func_0204690c(u32, s32);
 extern void func_02044ba0(u16);
 extern u32 func_0207c578(void);
-unsigned long white = 0x7fff; enum { zero = 0 };
-u8 *player = (u8 *)func_02021f10(zero);
+u32 zero = 0;
+u8 *player = (u8 *)func_02021f10(0);
+s32 white = 0x7fff;
 if ((*(u8 *)((u8 *)data_02160204 + 0x12a)) & 2) return;
 {
 Draw menu; Fill bars; Draw notice; Draw object; Draw hp; Draw mp;
@@ -140,7 +141,7 @@ func_021098ac(&mp);
 u8 *g; u32 flags = (*(s32 *)((u8 *)data_02160200 + 0x34));
 if ((flags & 8) && ((g = *(u8 **)(data_021600a8 + 4))[0x3ac] & 0x20) &&
 ((flags & 0x20) || (flags & 0x40) || (flags & 8) || (flags & 0x10))) {
-s16 baseY; u8 *selected; u8 *position; Draw *finalDetail;
+u32 baseY; u8 *selected; u8 *position; Draw *finalDetail;
 left = *(const Draw *)(const void *)data_0213f244;
 rightDetail = *(const Draw *)(const void *)data_0213f258;
 rightDetailText = *(const Draw *)(const void *)data_0213f280;
@@ -230,7 +231,7 @@ func_021098ac(finalDetail);
 u8 *g; u32 flags = (*(s32 *)((u8 *)data_02160200 + 0x34));
 if ((flags & 4) && ((g = *(u8 **)(data_021600a8 + 4))[0x3ac] & 0x20) &&
 ((flags & 0x20) || (flags & 0x40) || (flags & 8) || (flags & 0x10))) {
-s16 baseY; u8 *position;
+u32 baseY; u8 *position;
 other = *(const Draw *)(const void *)data_0213f230;
 otherDetail = *(const Draw *)(const void *)data_0213f26c;
 otherDetailText = *(const Draw *)(const void *)data_0213f2bc;
