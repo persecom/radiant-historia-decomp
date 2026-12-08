@@ -81,7 +81,7 @@
         }
         {
             u8 *manager = data_02160244;
-            if (manager[0x14c] == 0) {
+            if (manager[0x14c] == zero) {
                 u8 *it = *(u8 **)(manager + 0x50);
                 while (it != NULL) {
                     it[4] = zero;
@@ -93,7 +93,7 @@
                 manager[0x14c] = zero;
             }
         }
-        if ((*pg)[0x10e] == 1) {
+        if ((*pg)[0x10e] == one) {
             u8 *it = *(u8 **)(data_02160a6c + 0xac);
             while (it != NULL) {
                 u8 *o = func_020e1ccc(it);
