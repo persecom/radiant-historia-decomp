@@ -35,10 +35,10 @@ void func_02134f44(u8 *arg0){
 struct {s16 *ptr;s32 len;} buf[2],rem[2];
 s16 *out[2];
 u16 count,ca,cb;
+register u32 used;
 register u32 samples;
 register s32 len;
 register u32 consumed;
-register u32 used;
 register s16 *src=0;
 register s32 n;
 register u8 *p=arg0;
