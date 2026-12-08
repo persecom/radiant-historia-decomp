@@ -45,15 +45,15 @@ extern int func_02124e60(void);
 
 #pragma opt_propagation off
 
+#pragma push
+#pragma scheduling off
 void func_02124a1c(u8 *arg0) {
     s32 data[19];
-    s32 zero = 0;
-    u16 one;
-    u32 t;
-    u32 two=2, three=3;
+    register s32 zero = 0;
+    register s32 one;
+    register u32 two=2, three=3;
     u32 idx;
     s32 scale;
-
     if (*(u32 *)arg0 & 8) {
         data[0] = 0x101610;
     } else {
@@ -64,12 +64,9 @@ void func_02124a1c(u8 *arg0) {
         *(u32 *)(arg0 + 0x1c) = one;
         *(u32 *)(arg0 + 0x18) = one;
     }
-    t = *(u32 *)arg0;
-    if (t & two) {
+    if (*(u32 *)arg0 & 2) {
         *(u16 *)(arg0 + 0x20) = 0;
-    }
-    data[17] = one;
-    if (t & two) {
+        data[17] = one;
         *(u16 *)(arg0 + 0x22) = one;
     }
     if (*(u32 *)arg0 & 4) {
@@ -88,9 +85,7 @@ void func_02124a1c(u8 *arg0) {
     data[4] = zero;
     data[1] = three;
     data[18] = two;
-
     ((void (*)(s32 *, u8 *))data_02156130[idx])(&data[2], arg0);
-
     scale = *(s32 *)(arg0 + 0x30);
     if (scale != 0x1000) {
         data[2] = (s32)(((s64)scale * data[2]) >> 12);
