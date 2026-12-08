@@ -27,7 +27,6 @@ extern void func_02087f70(void);
 
 #pragma push
 #pragma opt_strength_reduction on
-#pragma opt_common_subs off
 s32 func_020877b4(s32 arg,s16 who){
 u8 *actor;
 s32 all=1;
