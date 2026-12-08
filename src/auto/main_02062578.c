@@ -77,15 +77,15 @@ extern void func_020e26f0(u32, s32, s32);
 #pragma opt_common_subs off
 #pragma scheduling off
 void func_02062578(void) {
-        u8 **pg = &data_02160244;
-    u8 **pw = &data_02160258;
-    register s32 zero = 0;
     register unsigned char one = 1;
+    u8 **pg = &data_02160244;
+    u8 **pw = &data_02160258;
     register u8 *work asm("r7") = *(u8 **)*pg;
+    register s32 zero = 0;
     s32 flag;
     s32 two;
     s32 i;
-    s32 transition, delay;
+    long transition; short delay;
 
     if (*(u32 *)(work + 0xc) == 1) {
         register s32 index;
@@ -579,7 +579,7 @@ void func_02062578(void) {
                                                   s32 y = pos[1] + 0x10000;
                           s32 distance = *(s16 *)(cam + 0x50);
                           s32 x = distance * (s32)gSinCosTable[angle + 1] + pos[0];
-                          s32 z = distance * (s32)gSinCosTable[angle] + pos[2];
+                          register s32 z = distance * (s32)gSinCosTable[angle] + pos[2];
                           if (y < 0x30000) y = 0x30000;
                           if (*(u32 *)(cam + 0x7c) & 1) {
                               if (x > 0x1e0000) x = 0x1e0000;
