@@ -89,36 +89,35 @@ static inline void ProjectOwner_02067744(s32 ox, s32 oy, s32 oz, s32 *outX, s32 
     *outX = sx;
     *outY = sy;
 }
-#pragma opt_lifetimes off
-#pragma scheduling off
-#pragma opt_register_coloring off
-void func_02067744(void)
-{
-    s32 draw;
-    s32 signX;
-    s16 table[10];
-    u32 count = 5;
-    u16 *dst = (u16 *)table;
-    u16 *src = data_0213fc78;
-    register u8 *owner asm("r5");
-    s32 signY;
+#pragma push
+#pragma optimization_level 3
+#pragma opt_scheduling off
+  void func_02067744(void)
+  {
+      s16 table[10];
+      u32 count = 5;
+      u16 *dst = (u16 *)table;
+      u16 *src = data_0213fc78;
+      u8 *owner = *(u8 **)(data_021600e8 + 0x48);
 
-    owner = *(u8 **)(data_021600e8 + 0x48);
-    do {
-        u16 a = src[0];
-        u16 b = src[1];
-        src += 2;
-        dst[1] = b;
-        dst[0] = a;
-        dst += 2;
-    } while (--count);
+      do {
+          u16 a = src[0];
+          u16 b = src[1];
+          src += 2;
+          dst[1] = b;
+          dst[0] = a;
+          dst += 2;
+      } while (--count);
 
-    while (owner) {
-        u8 flags = owner[0x40];
-        void *link;
+      while (owner) {
+          s32 draw;
+          s32 signX;
+          s32 signY;
+          u8 flags = owner[0x40];
+          void *link;
 
-        signY = 1;
-        signX = 1;
+          signY = 1;
+          signX = 1;
         if (flags & 2)
             signX = signY - 2;
         link = *(void **)(owner + 0x44);
@@ -126,8 +125,7 @@ void func_02067744(void)
             signY = ~0;
 
         if (link) {
-            register u8 *part asm("r6");
-            part = *(u8 **)(owner + 0x54);
+            u8 *part = *(u8 **)(owner + 0x54);
             while (part) {
                 draw = 1;
                 *((volatile u32 *)0x040004a4) =
@@ -156,120 +154,56 @@ void func_02067744(void)
                             screenX = (*(s32 *)owner) >> 12;
                             screenY = (*(s32 *)(owner + 4)) >> 12;
                         } else {
+                            s32 *m = data_02170248;
+                            volatile s32 *mv = data_02170248;
                             s32 y = *(s32 *)(owner + 4);
-                            s32 x = *(s32 *)owner;
+                            s32 x = *(volatile s32 *)owner;
                             s32 z = *(s32 *)(owner + 8);
-                            s32 m3 = data_02170248[3];
-                            s32 m10 = data_02170248[10];
-                            s32 m9 = data_02170248[9];
-                            s32 m0 = data_02170248[0];
-                            s32 m6 = data_02170248[6];
-                            s32 tx = m9 + DotShift12_02067744(y, m3, x, m0, z, m6);
-                            s32 m4 = data_02170248[4];
-                            s32 m1 = data_02170248[1];
-                            s32 m7 = data_02170248[7];
-                            s32 ty = m10 + DotShift12_02067744(y, m4, x, m1, z, m7);
-                            s32 m5 = data_02170248[5];
-                            s32 m2 = data_02170248[2];
-                            s32 m8 = data_02170248[8];
-                            s32 m11 = data_02170248[11];
-                            s32 tz = m11 + DotShift12_02067744(y, m5, x, m2, z, m8);
-                            s32 p7 = data_02170204[7];
-                            s32 p3 = data_02170204[3];
-                            s32 p11 = data_02170204[11];
-                            s32 p15 = data_02170204[15];
-                            s32 pw = p15 + DotShift12_02067744(ty, p7, tx, p3, tz, p11);
-                            s32 px, py, sy, t;
-                            long long inv;
+                            s32 ty, tx, tz, px, py, sy, t;
+                            register u64 inv;
 
-                            func_02002028(pw);
-                            {
-                                s32 p4 = data_02170204[4];
-                                s32 p0 = data_02170204[0];
-                                s32 p8v = data_02170204[8];
-                                s32 p12 = data_02170204[12];
-                                px = p12 + DotShift12_02067744(ty, p4, tx, p0, tz, p8v);
-                            }
-                            {
-                                s32 p5 = data_02170204[5];
-                                s32 p1 = data_02170204[1];
-                                s32 p9 = data_02170204[9];
-                                s32 p13 = data_02170204[13];
-                                py = p13 + DotShift12_02067744(ty, p5, tx, p1, tz, p9);
-                            }
+                            ty = m[10] + (s32)(((s64)y * m[4] + (s64)x * m[1] + (s64)z * m[7]) >> 12);
+                            tx = m[9] + (s32)(((s64)y * m[3] + (s64)x * mv[0] + (s64)z * m[6]) >> 12);
+                            tz = m[11] + (s32)(((s64)y * m[5] + (s64)x * m[2] + (s64)z * m[8]) >> 12);
+                            func_02002028(data_02170204[15] + (s32)(((s64)ty * data_02170204[7] + (s64)tx * data_02170204[3] + (s64)tz * data_02170204[11]) >> 12));
+                            px = data_02170204[12] + (s32)(((s64)ty * data_02170204[4] + (s64)tx * data_02170204[0] + (s64)tz * data_02170204[8]) >> 12);
+                            py = data_02170204[13] + (s32)(((s64)ty * data_02170204[5] + (s64)tx * data_02170204[1] + (s64)tz * data_02170204[9]) >> 12);
                             inv = func_02001fd0();
-                            sy = (s32)((inv * py + 0x80000000LL) >> 32);
-                            sy = (sy + 4096) >> 1;
-                            t = sy << 7;
-                            t = t + (sy << 6);
-                            t = (t + 2048) >> 12;
-                            screenY = 192 - t;
+                            sy = ((s32)((inv * (s64)py + 0x80000000ULL) >> 32) + 0x1000) >> 1;
+                            sy = 0xc0 - ((((sy << 7) + (sy << 6)) + 0x800) >> 12);
+                            screenY = sy;
                             {
-                                s32 sx = (s32)((inv * px + 0x80000000LL) >> 32);
-                                sx = (sx + 4096) >> 1;
-                                screenX = ((sx << 8) + 2048) >> 12;
+                                s32 sx = ((s32)((inv * (s64)px + 0x80000000ULL) >> 32) + 0x1000) >> 1;
+                                screenX = (sx * 0x100 + 0x800) >> 12;
                             }
                         }
                         table[5] = (s16)((screenX + ((signX * (-*(s32 *)part)) >> 12)) - ((*(s16 *)(part + 0x10) * signX) / 2));
                         table[6] = (s16)((screenY + ((signY * (-*(s32 *)(part + 4))) >> 12)) - ((*(s16 *)(part + 0x12) * signY) / 2));
                     } else if (part[0x2f] == 1) {
-                        s32 y = *(s32 *)(owner + 4) + *(s32 *)(part + 4) * signY;
+                        s32 *m = data_02170248;
+                        volatile s32 *mv = data_02170248;
                         s32 x = *(s32 *)owner + *(s32 *)part * signX;
+                        s32 y = *(s32 *)(owner + 4) + *(s32 *)(part + 4) * signY;
                         s32 z = *(s32 *)(owner + 8) + *(s32 *)(part + 8);
-                        s32 m3 = data_02170248[3];
-                        s32 m10 = data_02170248[10];
-                        s32 m9 = data_02170248[9];
-                        s32 m0 = data_02170248[0];
-                        s32 m6 = data_02170248[6];
-                        s32 tx = m9 + DotShift12_02067744(y, m3, x, m0, z, m6);
-                        s32 m4 = data_02170248[4];
-                        s32 m1 = data_02170248[1];
-                        s32 m7 = data_02170248[7];
-                        s32 ty = m10 + DotShift12_02067744(y, m4, x, m1, z, m7);
-                        s32 m5 = data_02170248[5];
-                        s32 m2 = data_02170248[2];
-                        s32 m8 = data_02170248[8];
-                        s32 m11 = data_02170248[11];
-                        s32 tz = m11 + DotShift12_02067744(y, m5, x, m2, z, m8);
-                        s32 p7 = data_02170204[7];
-                        s32 p3 = data_02170204[3];
-                        s32 p11 = data_02170204[11];
-                        s32 p15 = data_02170204[15];
-                        s32 pw = p15 + DotShift12_02067744(ty, p7, tx, p3, tz, p11);
-                        s32 px, py;
-                        long long inv;
+                        s32 ty, tx, tz, px, py;
+                        register u64 inv;
 
-                        func_02002028(pw);
-                        {
-                            s32 p4 = data_02170204[4];
-                            s32 p0 = data_02170204[0];
-                            s32 p8v = data_02170204[8];
-                            s32 p12 = data_02170204[12];
-                            px = p12 + DotShift12_02067744(ty, p4, tx, p0, tz, p8v);
-                        }
-                        {
-                            s32 p5 = data_02170204[5];
-                            s32 p1 = data_02170204[1];
-                            s32 p9 = data_02170204[9];
-                            s32 p13 = data_02170204[13];
-                            py = p13 + DotShift12_02067744(ty, p5, tx, p1, tz, p9);
-                        }
+                        ty = m[10] + (s32)(((s64)y * m[4] + (s64)x * m[1] + (s64)z * m[7]) >> 12);
+                        tx = m[9] + (s32)(((s64)y * m[3] + (s64)x * mv[0] + (s64)z * m[6]) >> 12);
+                        tz = m[11] + (s32)(((s64)y * m[5] + (s64)x * m[2] + (s64)z * m[8]) >> 12);
+                        func_02002028(data_02170204[15] + (s32)(((s64)ty * data_02170204[7] + (s64)tx * data_02170204[3] + (s64)tz * data_02170204[11]) >> 12));
+                        px = data_02170204[12] + (s32)(((s64)ty * data_02170204[4] + (s64)tx * data_02170204[0] + (s64)tz * data_02170204[8]) >> 12);
+                        py = data_02170204[13] + (s32)(((s64)ty * data_02170204[5] + (s64)tx * data_02170204[1] + (s64)tz * data_02170204[9]) >> 12);
                         inv = func_02001fd0();
                         {
-                            s32 sy = (s32)((inv * py + 0x80000000LL) >> 32);
+                            s32 sy = ((s32)((inv * (s64)py + 0x80000000ULL) >> 32) + 0x1000) >> 1;
                             s32 half = *(s16 *)(part + 0x10) * signX;
-                            s32 t;
-                            s32 sx;
-                            sy = (sy + 4096) >> 1;
-                            t = sy << 7;
-                            t = t + (sy << 6);
-                            sx = (s32)((inv * px + 0x80000000LL) >> 32);
-                            sx = (sx + 4096) >> 1;
+                            s32 t = (((sy << 7) + (sy << 6)) + 0x800) >> 12;
+                            s32 sx = ((s32)((inv * (s64)px + 0x80000000ULL) >> 32) + 0x1000) >> 1;
                             half = half / 2;
-                            t = (t + 2048) >> 12;
-                            screenX = (((sx << 8) + 2048) >> 12) - half;
+                            screenX = ((sx * 0x100 + 0x800) >> 12) - half;
                             table[5] = (s16)screenX;
-                            screenY = 192 - t;
+                            screenY = 0xc0 - t;
                             table[6] = (s16)(screenY - (*(s16 *)(part + 0x12) * signY) / 2);
                         }
                     }
@@ -332,3 +266,4 @@ void func_02067744(void)
 
     *((volatile u32 *)0x040004a4) = 0x1f00c0;
 }
+#pragma pop
