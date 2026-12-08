@@ -68,8 +68,12 @@ extern void func_021098ac(void *);
 static inline s32 DotShift12_02067744(s32 a, s32 ma, s32 b, s32 mb, s32 c, s32 mc) {
     return (s32)(((long long)a * ma + (long long)b * mb + (long long)c * mc) >> 12);
 }
+static inline s32 DotPtr12_02067744(s32 a, const s32 *pa, s32 b, const s32 *pb, s32 c, const s32 *pc) {
+    return (s32)(((long long)a * *pa + (long long)b * *pb + (long long)c * *pc) >> 12);
+}
 #pragma push
 #pragma opt_lifetimes off
+#pragma scheduling off
 void func_02067744(void)
 {
     s32 draw;
@@ -78,7 +82,7 @@ void func_02067744(void)
     u32 count = 5;
     u16 *dst = (u16 *)table;
     u16 *src = data_0213fc78;
-    register u8 *owner asm("r5");
+    u8 *owner;
     s32 signY;
 
     owner = *(u8 **)(data_021600e8 + 0x48);
@@ -104,8 +108,7 @@ void func_02067744(void)
             signY = ~0;
 
         if (link) {
-            register u8 *part asm("r6");
-            part = *(u8 **)(owner + 0x54);
+            u8 *part = *(u8 **)(owner + 0x54);
             while (part) {
                 draw = 1;
                 *((volatile u32 *)0x040004a4) =
