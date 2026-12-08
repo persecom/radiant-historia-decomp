@@ -29,6 +29,8 @@ extern const u16 data_0213eb14[];
 static inline s32 format_upper(s32 c) { if ((u32)c>=128) return 0; return data_0213eb14[c]&0x200; }
 extern void func_02019580(void *,double,void *);
 extern void func_02014880(u8 *,s32);
+extern int func_0201f468(double,double);
+extern int _dls(double,double) __attribute__((alias("func_0201f468")));
 
 typedef struct {
     u8 *field_0;
