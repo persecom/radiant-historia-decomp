@@ -65,7 +65,7 @@ void func_020a033c(s32 id)
     s16 item_req[5];
     s16 item_args[5];
     s32 unlocked[10];
-    s16 links[4];
+          s16 links[3];
     s32 id_word;
     s32 id_bit;
     unsigned req_word;
@@ -275,7 +275,7 @@ finish_file:
     {
         register s32 j;
         for (j = special_count - 1; j > -1; --j) {
-            s8 *fields = g + special_slots[j] * 40 + 0x200;
+            s8 *fields = g + (unsigned long)(s32)special_slots[j] * 40 + 0x200;
             s32 link;
             switch (fields[0x3a]) {
             case 10:
