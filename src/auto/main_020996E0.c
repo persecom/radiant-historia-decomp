@@ -28,7 +28,6 @@ extern s32 func_02064b3c(s32, s32, s32, s32);
 extern void func_021168f8(void *, void *);
 #pragma push
 #pragma scheduling off
-#pragma opt_common_subs off
 void func_020996e0(void) {
     typedef struct { s16 x; s16 y; u16 touch; u16 validity; } Touch;
     extern Touch data_02162908;
