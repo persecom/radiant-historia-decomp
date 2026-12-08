@@ -442,3 +442,149 @@
     case 9:
         *(u32 *)(work + 0xc) = 6;
         break;
+    case 6:
+        switch (work[0x6c]) {
+        case 2: {
+            u8 *cam = *pw;
+            *(s32 *)(cam + 0xc) = 0x1e0000;
+            *(s32 *)(cam + 0x10) = 0x30000;
+            *(s32 *)(cam + 0x14) = 0x200000;
+            break;
+        }
+        case 3: {
+            u8 *cam = *pw;
+            *(s32 *)(cam + 0xc) = 0x1e0000;
+            *(s32 *)(cam + 0x10) = 0x30000;
+            *(s32 *)(cam + 0x14) = 0x200000;
+            data_02151fcc += 0x1e000;
+            if (data_02151fcc > 0x500000) {
+                data_02151fcc = 0x500000;
+            }
+            break;
+        }
+        case 6: {
+            u8 *cam = *pw;
+            *(s32 *)(cam + 0xc) = 0x230000;
+            *(s32 *)(cam + 0x10) = 0x30000;
+            *(s32 *)(cam + 0x14) = 0x200000;
+            break;
+        }
+        case 1:
+            *(s32 *)(*pw + 0x10) = 0x30000;
+            func_020d9090();
+            if (*(s32 *)(*pw + 0xc) < 0x212000) {
+                work[0x6c] = two;
+            }
+            break;
+        case 9:
+            *(s32 *)(*pw + 0x10) = 0x30000;
+            func_020d9090();
+            (*pw)[0x96]++;
+            if ((*pw)[0x96] > 0x10) {
+                (*pw)[0x96] = 0x10;
+                work[0x6c] = two;
+            }
+            break;
+        case 0:
+        case 4:
+        case 5:
+        case 7:
+        case 8:
+        default: {
+            s32 invalid = -1;
+            if (*(u16 *)(*pw + 0x48) == 0) {
+                *(u16 *)(*pw + 0x48) = 0x8000;
+            }
+            if (*(s32 *)(*pw + 0x80) != invalid) {
+                if (func_020ddb90((u16)*(s32 *)(*pw + 0x80)) != NULL) {
+                    u8 *cam = *pw;
+                    s32 *pos = *(s32 **)(cam + 0x4c);
+                    if (pos != NULL) {
+                        s32 angle = (*(u16 *)(cam + 0x48) >> 4) * 2;
+                        s32 y = pos[1] + 0x10000;
+                        s32 distance = *(s16 *)(cam + 0x50);
+                        s32 x = distance * (s32)gSinCosTable[angle + 1] + pos[0];
+                        register s32 z = distance * (s32)gSinCosTable[angle] + pos[2];
+                        if (y < 0x30000) y = 0x30000;
+                        if (*(u32 *)(cam + 0x7c) & 1) {
+                            if (x > 0x1e0000) x = 0x1e0000;
+                            if (z != 0x200000) z = 0x200000;
+                            if (y != 0x30000) y = 0x30000;
+                        } else if (x < 0x200000) {
+                            *(u32 *)(cam + 0x7c) |= 1;
+                        }
+                        cam = *pw;
+                        *(s32 *)(cam + 0xc) = x;
+                        *(s32 *)(cam + 0x10) = y;
+                        *(s32 *)(cam + 0x14) = z;
+                    }
+                } else if (*(void **)(*(u8 *volatile *)pw + 0x4c) != NULL) {
+                    *(void **)(work + 0x60) = NULL;
+                    *(void **)(*pw + 0x58) = NULL;
+                    *(void **)(*pw + 0x4c) = NULL;
+                    *(s32 *)(*pw + 0x80) = invalid;
+                    *(u16 *)(*pw + 0x48) = zero;
+                }
+            }
+            break;
+        }
+        }
+        if (func_0205a83c() != 0) {
+            if (func_020981fc(5) == 0) {
+                *(u32 *)(work + 0xc) = 0xc;
+                break;
+            }
+        enable_window:
+            *(u16 *)(data_0216011c + 0x28) |= 8;
+        }
+        break;
+
+    case 0xc: {
+        s32 count = 0;
+        u8 *o = *(u8 **)(data_02160a6c + 0xb8);
+        while (o != NULL) {
+            if (*(s32 *)(*(u8 **)(o + 0x118) + 4) >= 0) {
+                u8 *ctx = *(u8 **)(o + 0x124);
+                if (*(u16 *)ctx == 3) {
+                    *(u16 *)ctx = 7;
+                }
+                if (*(u16 *)ctx != 0) {
+                    count++;
+                }
+            }
+            o = *(u8 **)(o + 0x174);
+        }
+        if (count != 0) {
+            u8 *cam = *pw;
+            s32 *pos = *(s32 **)(cam + 0x4c);
+            if (pos != NULL) {
+                s32 y = pos[1] + 0x10000;
+                s32 z = *(s32 *)(cam + 0x14);
+                s32 x = *(s32 *)(cam + 0xc);
+                *(volatile s32 *)(cam + 0xc) = x;
+                *(s32 *)(cam + 0x10) = y;
+                *(s32 *)(cam + 0x14) = z;
+            }
+        } else {
+            u16 pending;
+            func_020db56c();
+            pending = 0;
+            o = *(u8 **)(data_02160a6c + 0xb8);
+            while (o != NULL) {
+                if (o[0xa2] != 0 && (o[0xa2] & 0x10) == 0) {
+                    pending++;
+                }
+                o = *(u8 **)(o + 0x174);
+            }
+            if (pending == 0) {
+                func_0202b754();
+                if (*(u32 *)(*pg + 0xf0) != 0 && ((*pg)[0x10a] & 1) == 0) {
+                    (*pg)[0x10b] = zero;
+                    *(u32 *)(work + 0xc) = 0x11;
+                } else {
+                    *(u32 *)(work + 0xc) = 0xf;
+                }
+            }
+        }
+        break;
+    }
