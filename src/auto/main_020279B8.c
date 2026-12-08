@@ -36,7 +36,7 @@ static inline u16 RandomStateRange_020279b8(RandomState_020279b8 *state,u16 max)
 
 static inline void Shuffle_020279b8(u8 *cells) {
  u32 i;
- for(i=0;i<16;i++){u8 a=Random_020279b8(9);u8 b=Random_020279b8(9);u8 tmp=cells[b];cells[b]=cells[a];cells[a]=tmp;}
+ for(i=0;i<16;i++){u8 a=Random_020279b8(9);u8 *pa=cells+a;u8 b=Random_020279b8(9);u8 *pb=cells+b;u8 tmp=*pb;*pb=*pa;*pa=tmp;}
 }
 static inline void ShuffleSigned_020279b8(s8 *cells) {
  u32 i;
