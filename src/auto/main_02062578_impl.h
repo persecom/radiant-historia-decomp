@@ -245,12 +245,12 @@
                     work[0x6c] = 6;
                 }
             }
-                          if (work[0x38] == 0) {
-                  *(u32 *)(work + 0xc) = 7;
-              } else {
+                                        if (work[0x38] != 0) {
                   if (work[0x38] == 1) {
                       *(u32 *)(work + 0xc) = 9;
                   }
+              } else {
+                  *(u32 *)(work + 0xc) = 7;
               }
             o = func_02062568(*(void **)(work + 0x10));
             if ((*(u8 **)(o + 0x118))[0] == 0) {
