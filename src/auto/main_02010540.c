@@ -3,6 +3,8 @@
 #include "card_rom_read.h"
 #include "card_transfer.h"
 extern u32 data_0215cdf0[4];
+u32 fifo_i asm("r3");
+u32 fifo_word asm("r1");
 extern void func_0201088c(void);
 
 extern s32 func_0200a6e4(s32, s32, s32);
@@ -248,9 +250,9 @@ if(page==cached_page) buf=data_0215f820;
 else {
 if(page!=arg2 || ((u32)arg1&3)!=0 || arg3<chunk) {buf=data_0215f820;cached_page=page;}
 func_02010738(page);
-{u32 i=0; signed long ctrl;do {
+{u32 i=0,ctrl;do {
 ctrl=*(volatile u32 *)0x040001a4;
-if(ctrl&0x800000) {u32 word=*(volatile u32 *)0x04100010;if(i<0x80){buf[i]=word;i++;}}
+if(ctrl&0x800000) {u32 word=*(volatile u32 *)0x04100010;if(i<0x80){*(buf+i)=word; i=i+1;}}
 }while(ctrl&0x80000000);}
 }
 if(buf==data_0215f820){u32 off=arg2-page;chunk=0x200-off;if(arg3<=chunk)chunk=arg3;func_02009008((u8 *)data_0215f820+off,arg1,chunk);}
