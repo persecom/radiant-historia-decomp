@@ -75,6 +75,7 @@ extern void func_020e26f0(u32, s32, s32);
 #pragma opt_register_coloring off
 #pragma opt_dead_code off
 #pragma opt_common_subs off
+#pragma peephole off
 void func_02062578(void) {
     register signed long one asm("r11") = 1;
     register u8 **pw asm("r4") = &data_02160258;
