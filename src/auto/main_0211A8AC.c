@@ -82,7 +82,7 @@ void func_0211a8ac(void *oam0, void *tex0, void *image, void *palette, s32 *uv)
   u32 new_var3;
   u32 size;
   s32 *new_var5;
-  u32 mapping = tex->mapping;
+  s32 mapping = tex->mapping;
   s32 shape = ((s32) (attr & 0xc000)) >> 14;
   u32 address = (u32) image;
   u32 fx;
@@ -117,7 +117,7 @@ void func_0211a8ac(void *oam0, void *tex0, void *image, void *palette, s32 *uv)
   }
   else
   {
-    address += tile << (((s32)(mapping & 0x700000) >> 20) + 5);
+    address += tile << (((mapping & 0x700000) >> 20) + 5);
     new_var4 = (tex->format << 26) | (address >> 3);
     *((volatile u32 *) 0x40004a8) = (((new_var4 | 0x40000000) | (data_02144dd8[(u16) shape][(u16) ((attr & 0xc0000000) >> 30)] << 20)) | (data_02144e08[(u16) shape][(u16) ((attr & 0xc0000000) >> 30)] << 23)) | (tex->transparent << 29);
     uv[0] = 0;
