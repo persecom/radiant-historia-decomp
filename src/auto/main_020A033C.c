@@ -64,7 +64,7 @@ void func_020a033c(s32 id)
     s16 item_req[5];
     s16 item_args[5];
     s32 unlocked[10];
-    s16 links[4];
+    s16 links[3];
     s32 id_word;
     s32 id_bit;
     unsigned req_word;
