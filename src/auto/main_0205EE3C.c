@@ -32,13 +32,13 @@ if(*(s16*)(ctx+0x90)){func_0210d27c(*(s16*)(ctx+0x90));*(s16*)(ctx+0x90)=b;}
 void func_020d5fd0(void *);
 void func_020d4eb8(void *);
 #pragma push
-#pragma opt_propagation off
+#pragma opt_propagation on
 void func_0205ee3c(u8 *self, s32 arg1) {
     u8 *target, *aux, *ctx, *action, *node, *entry;
-    register u8 *filter;
+    u8 *filter;
     s32 done = 0;
     s32 flags;
-    ctx = *(u8 **)(self + 0x128);
+    ctx = *(u8 *volatile *)(self + 0x128);
 filter = NULL;
     func_020d9da8(32);
     func_020d9ea8(8, 48);
