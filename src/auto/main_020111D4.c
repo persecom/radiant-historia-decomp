@@ -156,6 +156,7 @@ void func_02011334(void) {
 #pragma opt_propagation off
 #pragma opt_loop_invariants off
 #pragma opt_dead_assignments off
+#pragma opt_store_scheduling off
 void func_020113e4(void)
 {
   volatile u16 *reg;
