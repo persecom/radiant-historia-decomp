@@ -33,23 +33,42 @@ void func_021241a4(s32 *__restrict matrix, u8 *__restrict material) {
 
 #pragma push
 #pragma opt_lifetimes off
+#pragma push
+#pragma opt_coalescing off
 void func_021241f0(s32 *out, u8 *p) {
-s32 w=*(u16*)(p+0x2c)<<12,h=*(u16*)(p+0x2e)<<12;
-s32 c,s,sx,sy,cx,ss,cy,ys,w2,h2,x,y;
-func_02002058(h,w);
-c=*(s16*)(p+0x22); sx=*(s32*)(p+0x18);
-s=*(s16*)(p+0x20); sy=*(s32*)(p+0x1c);
-cx=((s64)sx*c)>>12;ss=((s64)sx*s)>>12;
-cy=((s64)sy*c)>>12;ys=((s64)sy*s)>>12;
-out[0]=cx;out[5]=cy;out[1]=(ys*func_02001ff4())>>12;
-func_02002058(w,h);
-w2=*(u16*)(p+0x2c);h2=*(u16*)(p+0x2e);
-x=(-w2)<<11; y=(-h2)<<11;
-{ s64 a=(s64)cx*x;
-out[12]=(s32)((a-(s64)ss*y)>>8)+(w2<<15);
-out[13]=(s32)(((s64)ys*x+(s64)cy*y)>>8)+(h2<<15);
-}
-out[4]=(-ss*func_02001ff4())>>12;
+  s32 w = (*((u16 *) (p + 0x2c))) << 12;
+  s32 h = (*((u16 *) (p + 0x2e))) << 12;
+  s32 c;
+  s32 s;
+  s32 sx;
+  s32 sy;
+  s32 cx;
+  s32 ss;
+  s32 cy;
+  s32 ys;
+  func_02002058(h, w);
+  c = *((s16 *) (p + 0x22));
+  sx = *((s32 *) (p + 0x18));
+  s = *((s16 *) (p + 0x20));
+  sy = *((s32 *) (p + 0x1c));
+  cx = (((s64) sx) * c) >> 12;
+  ss = (((s64) sx) * s) >> 12;
+  cy = (((s64) sy) * c) >> 12;
+  ys = (((s64) sy) * s) >> 12;
+  out[0] = cx;
+  out[5] = cy;
+  out[1] = (ys * func_02001ff4()) >> 12;
+  func_02002058(w, h);
+  {
+    s32 w2 = *((u16 *) (p + 0x2c));
+    s32 h2 = *((u16 *) (p + 0x2e));
+    s32 x = (-w2) << 11;
+    s32 y = (-h2) << 11;
+    s64 a = ((s64) cx) * x;
+    out[12] = ((s32) ((a - (((s64) ss) * y)) >> 8)) + (w2 << 15);
+    out[13] = ((s32) (((((s64) ys) * x) + (((s64) cy) * y)) >> 8)) + (h2 << 15);
+  }
+  out[4] = ((-ss) * func_02001ff4()) >> 12;
 }
 #pragma push
 #pragma opt_lifetimes on
