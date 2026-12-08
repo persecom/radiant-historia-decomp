@@ -403,10 +403,9 @@
         ;
         break;
       }
-      case 0x72:
-      new_var = ((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x78;
-
-    case 0x73:
+              case 0x72:
+  
+      case 0x73:
 
     case 0x82:
 
