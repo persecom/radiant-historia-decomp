@@ -51,7 +51,6 @@ out[13]=(s32)(((s64)ys*x+(s64)cy*y)>>8)+(h2<<15);
 }
 out[4]=(-ss*func_02001ff4())>>12;
 }
-#pragma pop
 #pragma push
 #pragma opt_lifetimes on
 #pragma opt_coalescing on
