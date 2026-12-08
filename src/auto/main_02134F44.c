@@ -39,6 +39,7 @@ register u32 used;
 register u32 samples;
 register s32 len;
 register u32 consumed;
+register s32 zero;
 register s16 *src=0;
 register s32 n;
 register u8 *p=arg0;
