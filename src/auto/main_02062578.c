@@ -70,30 +70,31 @@ extern void func_0205b524(void);
 extern void func_0205b01c(void);
 extern void *func_020d3fac(u8);
 extern void func_020e26f0(u32, s32, s32);
-  #pragma push
-  #pragma optimization_level 3
-  #pragma opt_register_coloring off
-  #pragma opt_dead_code off
-  #pragma opt_common_subs off
-  #pragma scheduling off
-  #pragma opt_lifetimes off
-  #pragma peephole off
-  void func_02062578(void) {
+#pragma push
+#pragma optimization_level 3
+#pragma opt_register_coloring off
+#pragma opt_dead_code off
+#pragma opt_common_subs off
+#pragma scheduling off
+#pragma opt_lifetimes off
+#pragma peephole off
+void func_02062578(void) {
+      register u8 **pg asm("r10") = &data_02160244;
       register s32 one asm("r11") = 1;
-      register u8 **pw = &data_02160258;
-      register s32 zero = 0;
-      register u8 **pg = &data_02160244;
+      register u8 **pw asm("r4") = &data_02160258;
       register u8 *work asm("r7") = *(u8 **)*pg;
-      register s32 flag asm("r6");
-      s32 two;
+      register s32 zero asm("r5") = 0;
+      register u8 *pa74 asm("r6") = data_02160a74;
+      s32 flag;
+      s16 two;
       long i;
       long transition; short delay;
 
     if (*(u32 *)(work + 0xc) == 1) {
         register s32 index;
         func_020d3c98(zero);
-        func_020a5ce4(*(void **)(data_02160a74 + 0x78));
-        *(u32 *)(data_02160a74 + 0x58) &= ~0x4000;
+        func_020a5ce4(*(void **)(pa74 + 0x78));
+        *(u32 *)(pa74 + 0x58) &= ~0x4000;
         func_02062530();
         func_020d2e98();
         func_020d9ea8(8, 0x30);
