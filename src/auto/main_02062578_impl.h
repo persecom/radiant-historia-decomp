@@ -312,11 +312,11 @@
               if (work[0x3b] == 0) {
                   work[0x3b] = one;
               }
-              if (*(u32 *)(ctx + 0x24) != 0x3c) {
-                  break;
+              if (*(u32 *)(ctx + 0x24) == 0x3c) {
+                  *(u32 *)(work + 0xc) = 4;
               }
-              *(u32 *)(work + 0xc) = 4;
           }
+          break;
       }
 
       case 4:
