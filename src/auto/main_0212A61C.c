@@ -74,7 +74,7 @@ extern void func_02129878(void *);
 #pragma opt_lifetimes off
 #pragma opt_cse off
 #pragma opt_coalescing off
-#pragma opt_scheduling on
+#pragma opt_scheduling off
 void func_0212a61c(u8 *p) {
     register s32 rounded, length, blocks, unit, start, count;
     s32 remaining, end, format, limit, span, max;
