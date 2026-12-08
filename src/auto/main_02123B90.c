@@ -7,8 +7,8 @@ static inline void ScalePair_02123da4(s32 scale, u32 *a, u32 *b) {
  s32 y=((s64)scale*(s32)*b)>>12;
  *a=x;*b=y;
 }
-static inline s32 ScaleMul_02123b90(s32 v, s32 s) {
- s64 p=(s64)v*s;
+static inline s32 ScaleMul_02123b90(s32 v, volatile s32 *s) {
+ s64 p=(s64)v*(*s);
  return (s32)(p>>12);
 }
 extern u8 *data_02170460;
