@@ -236,7 +236,7 @@ otherDetail = *(const Draw *)(const void *)data_0213f26c;
 otherDetailText = *(const Draw *)(const void *)data_0213f2bc;
 if ((*(s32 *)(g + 0x83c)) == 1) {
 u8 *current = *(u8 **)(data_021600a8 + 4);
-s32 shift = (*(s32 *)(g + 0x82c));
+s32 shift = (*(s32 *)(g + 0x82c)); /* exp3 */
 s32 moving = (*(s32 *)(current + 0x87c));
 position = (*(u8 **)(current + 0x68));
 if (moving == 0) {
