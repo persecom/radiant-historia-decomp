@@ -107,7 +107,7 @@ void func_02130300(void *bs, u8 *hdr, s32 bit_alloc[][32], s32 scalefactor[][3][
           else
             if (steps == 5)
           {
-            samples[ch][0][sb] = (s16) ((((((code % 5) * c) + d) >> 2) * sf) >> 16);
+            samples[ch][0][sb] = (s16) (((((((*new_var12) % 5) * c) + d) >> 2) * sf) >> 16);
             code /= 5;
             samples[ch][1][sb] = (s16) ((((((code % 5) * c) + d) >> 2) * sf) >> 16);
             code /= 5;
