@@ -72,6 +72,7 @@ extern void *func_020d3fac(u8);
 extern void func_020e26f0(u32, s32, s32);
 #pragma push
 #pragma peephole off
+#pragma opt_common_subs off
 void func_02062578(void) {
     s32 one = 1;
     u8 **pg = &data_02160244;
