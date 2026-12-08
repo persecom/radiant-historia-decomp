@@ -275,11 +275,9 @@ void func_021357dc(u8 **arg0, u8 arg1) {
 
 #pragma push
 #pragma opt_lifetimes on
-#pragma opt_register_coloring off
 void func_021357e8(s32 arg0, s32 count, s32 arg2, u32 arg3, s32 arg4, u8 **arg5) {
-    register s32 i = 0;
+    s32 i = 0;
     s32 flag = 0;
-
     while (i < count) {
         if (arg0 == 1) {
             *(u32 *)(arg5[i + 8] + 0xc) += arg3;
