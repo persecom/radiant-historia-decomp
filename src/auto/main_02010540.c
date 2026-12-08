@@ -3,8 +3,6 @@
 #include "card_rom_read.h"
 #include "card_transfer.h"
 extern u32 data_0215cdf0[4];
-u32 fifo_i asm("r3");
-u32 fifo_word asm("r1");
 extern void func_0201088c(void);
 
 extern s32 func_0200a6e4(s32, s32, s32);
