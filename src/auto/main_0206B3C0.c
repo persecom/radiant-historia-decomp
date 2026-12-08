@@ -182,7 +182,7 @@ RH_RET
 case 0x08:
 {
 RH_L(12,13fe30,2)
-*(u16*)(arg+0x1c)=i;
+*(u16*)(arg+0x1c)=j;
 *(u16*)(arg+0x26)=9;
 if(*(s16*)(arg+0x22)==0)*(s16*)(arg+0x22)=3;
 RH_RET
