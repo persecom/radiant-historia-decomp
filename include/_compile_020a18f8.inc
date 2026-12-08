@@ -1,5 +1,5 @@
 /* safe to delete */
-
+#if 0
     case 4:
     {
       s8 *fp = (s8 *) p;
