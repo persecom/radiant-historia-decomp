@@ -114,7 +114,6 @@ void func_0206ed38(void)
     Effect *next;
     register u32 *rng;
     register Particle *p;
-    u32 childType;
     Pairs3 copy0990;
     Quads16 copy0bc0;
     Pairs16 copy0ae0;
