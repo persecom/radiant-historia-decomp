@@ -1086,7 +1086,6 @@
           u16 bits;
           u8 *list;
           u8 *node;
-        new_var2 = (u8 *) arg1;
         bits = 0;
         if (!(func_02022fb0((u8 *) arg1) && active))
       {
