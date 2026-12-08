@@ -242,18 +242,17 @@
           {
             goto hp_immune;
           }
-        }
-        func_020bfd78(0x80, 0x60, 0, 1, value, b, *((u16 *) (((u8 *) b) + 0x90)), 2);
+                  }
         goto hp_transfer;
                 hp_immune:
           func_0205b710(b, 0x9c);
     
           func_020db7ec(b);
           value = 0;
-          func_020bfd78(0x80, 0x60, 0, 1, value, b, *((u16 *) (((u8 *) b) + 0x90)), 2);
           hp_transfer:
-
-      *((s32 *) (((u8 *) src) + 4)) += value;
+        func_020bfd78(0x80, 0x60, 0, 1, value, b, *((u16 *) (((u8 *) b) + 0x90)), 2);
+  
+        *((s32 *) (((u8 *) src) + 4)) += value;
       if ((*((s32 *) (((u8 *) src) + 8))) < (*((s32 *) (((u8 *) src) + 4))))
       {
         *((s32 *) (((u8 *) src) + 4)) = *((s32 *) (((u8 *) src) + 8));
