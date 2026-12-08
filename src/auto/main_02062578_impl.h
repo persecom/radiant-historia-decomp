@@ -343,10 +343,11 @@
                         z = distance * gSinCosTable[angle] + pos[2];
                                                   override = *(s32 **)(*(u8 *volatile *)pw + 0x58);
                           if (override != NULL) {
-                              s32 ox = override[0];
-                              s32 oy = override[1];
-                              x = ox;
-                              y = oy + 0x10000;
+                              s32 pair[2];
+                              pair[0] = override[0];
+                              pair[1] = override[1];
+                              x = pair[0];
+                              y = pair[1] + 0x10000;
                               if ((y >> 12) < 0x30) y = 0x30000;
                               z = override[2];
                           }
