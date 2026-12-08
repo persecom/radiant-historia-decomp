@@ -948,8 +948,9 @@
       break;
     }
 
-          case 0x1f7:
+                case 0x1f7:
       {
+        long value;
         if (func_02022fb0((u8 *) arg1) && (!active))
       {
         value = *((s16 *) (((u8 *) arg1) + 6));
