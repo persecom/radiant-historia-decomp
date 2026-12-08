@@ -88,11 +88,11 @@ extern void func_020e26f0(u32, s32, s32);
       register u8 **pg;
       register s32 one asm("r11");
       long transition; short delay;
-      pw = &data_02160258;
-      zero = 0;
       pg = &data_02160244;
       one = 1;
+      pw = &data_02160258;
       work = *(u8 **)*pg;
+      zero = 0;
 
     if (*(u32 *)(work + 0xc) == 1) {
         register s32 index;
