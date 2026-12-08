@@ -35,8 +35,8 @@ extern u32 data_021488c4[3];
 #pragma opt_strength_reduction on
 #pragma opt_lifetimes on
 void func_02098a28(void) {
-long a=2,b=3,c=1,zero=0;
-s16 i,j,k,n; long index; u8 *p,*work,*node; s32 id,diff;
+s32 a,b=3,c=1,zero=0;
+s16 i,j,k,n; s32 index; u8 *p,*work,*node; long diff,id;
 u32 *pool;
 func_020a2c20();func_0210f6d4();
 data_02162854=(u32)func_020988c0;data_02162858[0]=(u32)func_020988c0;
@@ -98,7 +98,7 @@ func_021167f0(work+0x6d4,node);
 work[0x694]++;func_0209c2ac((u16)k);
 }}
 pool=&data_02155c3c;
-n=zero; do {
+n=0; do {
 if(func_020bd490(0,(u8)n)){
 if(func_020bd490(2,(u8)n))id=func_020bd490(1,(u8)n)-1;else id=func_020bd490(3,(u8)n);
 p=func_02021f10(id);node=func_0210c594(12,*pool);*(u8**)node=p;func_021167f0(work+0x6f8,node);
