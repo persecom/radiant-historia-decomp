@@ -259,10 +259,10 @@ void func_020a18f8(void)
         {
           goto selection;
         }
-        touchState = data_02162908[2];
-        ty = data_02162908[1];
-        tx = data_02162908[0];
-        extra = data_02162908[3];
+                  touchState = data_02162908[2];
+          tx = data_02162908[0];
+          ty = data_02162908[1];
+          extra = data_02162908[3];
         pos[0] = tx;
         pos[1] = ty;
         pos[2] = touchState;
