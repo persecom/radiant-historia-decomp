@@ -1,9 +1,6 @@
-
-#pragma optimization_level 3
-#pragma opt_lifetimes on
-#pragma opt_coalescing on
-#pragma opt_dead_code off
-void func_020a18f8(void)
+/* leftover cleared; safe to delete this file */
+#if 0
+void func_020a18f8_UNUSED_EXTRACT(void)
 {
   u8 *p = data_021600b0;
   s32 zero = 0;
