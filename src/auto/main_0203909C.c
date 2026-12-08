@@ -29,7 +29,7 @@ extern void func_020ec548(void);
 extern void func_020ec8cc(u8 *, s32, s32);
 
 #pragma push
-#pragma opt_loop_invariants off
+#pragma opt_strength_reduction off
 void func_0203909c(u8 *actor)
 {
     extern void func_02035c3c(u8 *, s32);
@@ -56,6 +56,9 @@ void func_0203909c(u8 *actor)
     u16 two = 2;
     s32 one = 1;
     register s16 next = zero;
+    register u8 **camera asm("r11");
+    register s32 mode asm("r10");
+    register u8 **position asm("r9");
     Vec_3909C pos;
 
     switch (s->phase) {
