@@ -46,7 +46,8 @@ extern void func_0206a75c(u8*);
 extern void func_0206e990(u32,u16);
 extern void func_0206e8f0(u32,Vec12*,u8);
 extern void func_0210c5dc(void*);
-extern u32 data_0216263c[3];
+extern u32 gLcgState[3];
+#define data_0216263c gLcgState
 extern u8*data_021600e8;
 RH_E(42,13ffdc)
 RH_E(18,13fe84)
@@ -359,7 +360,7 @@ case 0x0d: RH_CF(48,140098,8,0x38)
 case 0x81:
 {
 RH_T(36,13ff8c)
-unsigned long choice;
+u32 choice;
 RH_R(choice,6)
 RH_N(choice)
 RH_F(13ff8c)
