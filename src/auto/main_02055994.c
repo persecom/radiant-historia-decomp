@@ -19,6 +19,12 @@ typedef struct {
     UnkEntry_02055c90 entries[2];
 } UnkData_02055c90;
 
+typedef struct {
+    u8 active;
+    u8 state;
+    u16 timer;
+} State_02055994;
+
 extern u8 *data_021600ac;
 extern u8 *data_021600c0;
 extern u32 data_02155c3c;
