@@ -65,20 +65,15 @@ extern u16 data_021628fa[];
 extern s32 func_02044c98(void);
 extern void func_02002128(void *, void *, void *);
 extern void func_020020f8(void *, void *, void *);
-static inline u8 rect_hit_020783e8(s32 tx, s32 ty, s32 x0, s32 x1, s32 y0, s32 y1)
-{
-    return (u8) ((((tx >= x0) && (tx <= x1)) && (ty >= y0)) && (ty <= y1));
-}
 #pragma push
 #pragma opt_lifetimes off
-#pragma opt_register_coloring off
 void func_020783e8(u8 *arg0)
 {
   u8 *p00ac;
   s32 ty;
   s32 tx;
   u32 flags;
-  u8 *p68;
+  u8 *fmgr;
   int new_var = 0xac;
   s32 dx;
   s32 dy;
@@ -92,7 +87,8 @@ void func_020783e8(u8 *arg0)
     {
       return;
     }
-    flags = *((u32 *) (data_02160200 + 0x34));
+    fmgr = data_02160200;
+    flags = *(u32 *) (fmgr + 0x34);
     tx = *((s16 *) (&data_02162908[0]));
     ty = *((s16 *) (&data_02162908[1]));
     if (((flags & 0x10) != 0) && (u8) ((((tx >= 0xe0) && (tx <= 0x100)) && (ty >= 0xa0)) && (ty <= 0xc0)))
@@ -144,20 +140,20 @@ void func_020783e8(u8 *arg0)
     {
       return;
     }
-    p68 = *((u8 **) (p00ac + 0x68));
+    fmgr = *((u8 **) (p00ac + 0x68));
     {
-      s32 *pos = (s32 *) (p68 + 0xfc);
+      s32 *pos = (s32 *) (fmgr + 0xfc);
       s32 x0 = pos[0] - 0x46;
       s32 x1 = pos[0] + 0x46;
       s32 y0 = pos[1] - 0x36;
       s32 y1 = pos[1] + 0x2a;
       if ((u8) ((((tx >= x0) && (tx <= x1)) && (ty >= y0)) && (ty <= y1)))
       {
-        *((u32 *) (p68 + new_var)) |= 0x80;
+        *((u32 *) (fmgr + new_var)) |= 0x80;
       }
       else
       {
-        *((u32 *) (p68 + 0xac)) &= ~0x80;
+        *((u32 *) (fmgr + 0xac)) &= ~0x80;
       }
     }
     {
