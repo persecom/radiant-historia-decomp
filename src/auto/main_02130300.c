@@ -59,7 +59,7 @@ void func_02130300(void *bs, u8 *hdr, s32 bit_alloc[][32], s32 scalefactor[][3][
       {
         s32 *entry = (s32 *) ((alloc_tbl + (sb * 0x180)) + (new_var2 * 0x18));
         s32 d = entry[5];
-        s32 c = entry[4];
+        long c = entry[4];
         s32 sf = sf_table[scalefactor[ch][gr][sb]];
         if (entry[2] == 3)
         {
