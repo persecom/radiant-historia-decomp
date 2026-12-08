@@ -29,7 +29,7 @@ extern void func_020ec548(void);
 extern void func_020ec8cc(u8 *, s32, s32);
 
 #pragma push
-#pragma opt_strength_reduction off
+#pragma opt_register_coloring off
 void func_0203909c(u8 *actor)
 {
     extern void func_02035c3c(u8 *, s32);
@@ -56,9 +56,6 @@ void func_0203909c(u8 *actor)
     u16 two = 2;
     s32 one = 1;
     register s16 next = zero;
-    register u8 **camera asm("r11");
-    register s32 mode asm("r10");
-    register u8 **position asm("r9");
     Vec_3909C pos;
 
     switch (s->phase) {
@@ -81,9 +78,9 @@ void func_0203909c(u8 *actor)
         break;
     }
     case 1: {
-        camera = &data_02160244;
-        mode = 8;
-        position = &data_02160258;
+        u8 **position = &data_02160258;
+        u8 **camera = &data_02160244;
+        s32 mode = four * 2;
         if (!(s->flags & 1)) {
             func_020331d0((u8 *)s, one, one);
             actor_set_anim_state(actor, one, zero);
@@ -240,11 +237,8 @@ void func_0203909c(u8 *actor)
             }
             x = 0x80000;
             y = 0x60000;
-            if (found == 1) {
-                z = 0x235000;
-            } else {
-                z = 0x24e000;
-            }
+            z = 0x24e000;
+            if (found == 1) z -= 0x19000;
             pos.x = x;
             pos.y = y;
             pos.z = z;
@@ -427,7 +421,7 @@ void func_0203909c(u8 *actor)
         break;
     case 13: {
         register s32 effectId asm("r11") = 0x7f1;
-        register s32 mask asm("r8") = 8;
+        register u32 mask = 8;
         register u8 **camera = &data_02160244;
         u16 i;
         if (!(s->flags & 1)) {
