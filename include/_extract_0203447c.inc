@@ -360,6 +360,7 @@ break;
 }
 }
 #pragma pop
+/* EXTRACT */
 #pragma push
 #pragma optimization_level 3
 #pragma opt_scheduling off
