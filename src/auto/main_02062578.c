@@ -78,13 +78,12 @@ extern void func_020e26f0(u32, s32, s32);
 #pragma scheduling off
 #pragma opt_lifetimes off
 void func_02062578(void) {
-    register u8 **pg = &data_02160244;
     register signed long one = 1;
-    register u8 *pg_deref = *pg;
     register u8 **pw = &data_02160258;
-    register u8 *work asm("r7") = *(u8 **)pg_deref;
     register unsigned long zero = 0;
-    register signed long flag;
+    register u8 **pg = &data_02160244;
+    register u8 *work asm("r7") = *(u8 **)*pg;
+    s32 flag;
     s32 two;
     s32 i;
     long transition; short delay;
@@ -251,7 +250,7 @@ void func_02062578(void) {
         s32 index = cnt;
         if (n > 0) do {
             u8 *o = func_02062568(*(void **)(work + index * 4 + 0x10));
-            register unsigned long st = o[0x104];
+            u8 st = o[0x104];
             u8 *info;
             if (st == 0 || st == 7 || st == 0xc || st == 0x13) {
                 if (*(u32 *)(*(u8 **)(o + 0x118) + 0x6c) == 0) {
@@ -288,7 +287,7 @@ void func_02062578(void) {
             u8 *info;
             s32 j = 0;
             u8 *ui = data_0216011c;
-            s32 normal = two;
+            register long normal = two;
             s32 invalid = (s32)0x80000000;
             if (ui != NULL && ui[0x45] != 0) {
                 ui[0x45]--;
@@ -305,7 +304,7 @@ void func_02062578(void) {
             func_020d9e08(invalid);
             *(u32 *)(work + 0xc) = 0xc;
             {
-                register unsigned long wait = 1000;
+                register long wait = 1000;
                 for (; j < *(s8 *)(work + 0x39); j++) {
                     u8 *ctx;
                     o = func_02062568(*(void **)(work + j * 4 + 0x10));
@@ -680,7 +679,7 @@ void func_02062578(void) {
         (*pg)[0x10b]++;
         if ((*pg)[0x10b] > 0x20) {
             (*pg)[0x10b] = zero;
-            (*pg)[0x10a] |= one;
+            (*pg)[0x10a] |= 1;
             *(u32 *)(work + 0xc) = 0xf;
         }
         break;
