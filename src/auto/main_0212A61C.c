@@ -70,7 +70,7 @@ extern void func_02129878(void *);
 #pragma scheduling off
 
 #pragma push
-#pragma optimization_level 2
+#pragma optimization_level 4
 #pragma opt_lifetimes off
 #pragma opt_cse off
 #pragma opt_coalescing off
