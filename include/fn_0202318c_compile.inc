@@ -839,10 +839,9 @@
 
       break;
     }
-    case 0x1f5:
-    {
-      s32 cap;
-      if (func_02022fb0((u8 *) arg1) && active)
+          case 0x1f5:
+      {
+        if (func_02022fb0((u8 *) arg1) && active)
       {
         result = *((s16 *) (((u8 *) arg1) + 6));
         if (mode == 0)
