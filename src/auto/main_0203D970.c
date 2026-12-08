@@ -276,12 +276,12 @@ void func_0203df40(Vec_0203d970 *arg) {
         do {
             j = 0;
             if (w > 0) {
-                s32 iw = i * w;
                 marker = prev[1];
-                u8 *row = map + 10 * iw;
+                u8 *row = map + 10 * (i * w);
 
                 do {
-                    if (*(u16 *)(row + 10 * j + 0x30bc8) == marker) {
+                    u16 cell = *(u16 *)(row + 10 * j + 0x30bc8);
+                    if (cell == marker) {
                         if (n == 0) { f0 = j; f1 = i; }
                         else { f2 = j; f3 = i; }
                         n++;
