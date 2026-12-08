@@ -23,24 +23,23 @@ extern void func_020d56d8(void *, void *, int, int);
 extern void actor_set_anim_state(void *, int, int);
 extern void func_020bfff4(u16);
 static inline void apply_self_action(u8 *self,u8 *action,u8 *ctx) {
-s32 a=0;
-s32 b=0;
-func_020daefc(self,self,action,b,a,a,b);
-if(*(s16*)(ctx+0x90)){func_0210d27c(*(s16*)(ctx+0x90));*(s16*)(ctx+0x90)=b;}
+s32 zero=0;
+func_020daefc(self,self,action,zero,0,0,zero);
+if(*(s16*)(ctx+0x90)){func_0210d27c(*(s16*)(ctx+0x90));*(s16*)(ctx+0x90)=zero;}
 }
 
 void func_020d5fd0(void *);
 void func_020d4eb8(void *);
 #pragma push
+#pragma opt_propagation off
+#pragma opt_scheduling off
 void func_0205ee3c(u8 *self, s32 arg1) {
     u8 *target, *aux, *ctx, *action, *node, *entry;
     u8 *filter;
-    s32 done;
+    s32 done = 0;
     s32 flags;
     ctx = *(u8 **)(self + 0x128);
-    done = (s32)(ctx - ctx);
-    filter = (u8 *)(u32)done;
-#pragma opt_propagation off
+    filter = NULL;
     func_020d9da8(32);
     func_020d9ea8(8, 48);
     flags = func_0205bcb0(self, (u16)*(u32 *)(ctx + 52));
@@ -103,10 +102,8 @@ void func_0205ee3c(u8 *self, s32 arg1) {
                 break;
             }
             case 10: {
-                s32 a = done;
-                s32 b = done;
-                aux = (u8 *)(u32)b;
-                func_020daefc(self, self, action, b, a, a, b);
+                aux = (u8 *)(u32)done;
+                func_020daefc(self, self, action, 0, 0, 0, aux);
                 if (*(s16 *)(ctx + 0x90)) {
                     func_0210d27c(*(s16 *)(ctx + 0x90));
                     *(s16 *)(ctx + 0x90) = (s32)aux;
@@ -235,7 +232,7 @@ void func_0205ee3c(u8 *self, s32 arg1) {
         }
     }
     if (flags & 2) {
-        func_020dd810(self, 0, 0);
+        actor_set_anim_state(self, 0, 0);
         *(s16 *)(ctx + 28) = 2;
     }
     if (*(s16 *)(ctx + 28) == 2 && ((u8 *)data_02160244)[0x16e] == 0) {
@@ -287,4 +284,3 @@ void func_0205ee3c(u8 *self, s32 arg1) {
         }
     }
 }
-#pragma pop
