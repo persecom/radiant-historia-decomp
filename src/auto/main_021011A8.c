@@ -585,16 +585,20 @@ s32 func_021011a8(void) {
     }
                 if (func_0210cc54(data_02155674)) {
                                  u8 idx;
-            s32 anim, v, id, instance;
+            s32 anim, v; unsigned long id;
+            register u16 instance;
             u8 *record, *file, *secondary, *node, *obj;
-
+                        u8 *(*find_obj)(u32, u32);
+             void *(*const make_obj)(unsigned long, u32) = (void *(*)(unsigned long, u32))func_02046f90;
+            
             file = func_0210c594(0x60, data_02155c3c);
             (*(u8 **)(file + 0)) = func_0210957c(two);
             if ((*(u8 **)(file + 0)) == NULL) return zero;
-            id = func_0210ce5c();
-            instance = func_0210ce5c();
-            if (func_0204785c((u16)id, (u16)instance) != NULL) goto already_exists_final;
-            obj = func_02046f90((u16)id, (u16)instance);
+            id = (u16)func_0210ce5c();
+            instance = (u16)func_0210ce5c();
+            find_obj = (u8 *(*)(u32, u32))func_0204785c;
+            if (find_obj(id, instance) != NULL) goto already_exists_final;
+             obj = (*make_obj)(id, instance);
         (*(u32 *)(obj + 0x84)) = (*(u32 *)(obj + 0x80));
         if (id != 2000) {
             secondary = func_020e9fe8((void *)6001, (u16)(instance + 3001));
