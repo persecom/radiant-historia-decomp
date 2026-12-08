@@ -678,9 +678,9 @@
         }
         break;
 
-    case 0x12:
-        *(volatile u32 *)(work + 0xc) = one;
-        break;
+          case 0x12:
+          *(u32 *)(work + 0xc) = one;
+          break;
     case 0x14:
         func_0205b6bc();
         break;
