@@ -16,8 +16,6 @@ static inline u32 random_0203e8c0(u16 max) {
       } else {
           seed = ((seed >> 16) * max) >> 16;
       }
-      seed <<= 16;
-      seed >>= 16;
       return seed;
   }
 extern void linked_list_remove(void *, void *);
