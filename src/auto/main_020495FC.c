@@ -118,7 +118,7 @@ l++;A[l]=(x)+(z+1)**(s16*)(data_02160aec+0x58D36);l++;break;case 3:A[l]=(x+1)+(z
 l++;break;case 4:A[l]=(x-1)+(z)**(s16*)(data_02160aec+0x58D36);l++;A[l]=(x)+(z-1)**(s16*)(data_02160aec+0x58D36);l++;break;case 5:A[l]=(x)+(z-1)**(s16*)(data_02160aec+0x58D36);
 l++;break;case 6:A[l]=(x)+(z+1)**(s16*)(data_02160aec+0x58D36);l++;break;case 7:A[l]=(x+1)+(z)**(s16*)(data_02160aec+0x58D36);l++;
 break;case 8:A[l]=(x-1)+(z)**(s16*)(data_02160aec+0x58D36);l++;break;}}}}for(i=0;i<l;i++){aH=A[i];
-for(j=1;j<l;j++){if(aH==A[j]&&i!=j&&A[j]!=0){A[j]=0;}}}if(l!=0){au=1;
+for(K=1;K<l;K++){if(aH==A[K]&&i!=K&&A[K]!=0){A[K]=0;}}}if(l!=0){au=1;
 ap=1;for(;;){if(A[au]==0){A[au]=A[au+ap];A[au+ap]=0;ap++;if((s32)(au+ap)>=16){
 break;}}else{ap=1;au++;}}l=au;}for(i=0;i<l;i++){x=A[i]%*(s16*)(data_02160aec+0x58D36);z=A[i]/ *(s16*)(data_02160aec+0x58D36);C=x<<16;w=(x<<16)+0x10000;G=z<<16;n=(z<<16)+0x10000; c[0]=0;
 c[1]=0;m[0]=(((ac*)aI)->X-((ac*)aI)->s)>>12;m[1]=(((ac*)aI)->M-((ac*)aI)->v)>>12;Y=((tile*)(data_02160aec+(A[i])*0xC))->type;H=0;
