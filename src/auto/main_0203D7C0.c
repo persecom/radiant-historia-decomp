@@ -68,47 +68,65 @@ void func_0203d864(u32 *position) {
 
 extern u16 gCameraYaw;
 extern void func_02052328(void);
+static inline void call_0203d864_with(u32 x, u32 y, u32 z) {
+    u32 args[3];
+    args[0] = x;
+    args[1] = y;
+    args[2] = z;
+    func_0203d864(args);
+}
 #pragma push
-#pragma optimization_level 3
-#pragma opt_strength_reduction off
+#pragma opt_dead_code off
 void func_0203d8a8(u32 *arg0)
 {
-  u16 val = *((u16 *)((void *)data_02160098));
+  u16 val = *((u16 *) ((void *) data_02160098));
   u8 *node;
-  if (val == 0) goto do_call;
-  node = *((u8 **)(data_02160098[1] + 0x64));
-  if (node == NULL) goto found;
-  do {
-    if (*((u16 *)(node + 2)) == val) goto found;
-    node = *((u8 **)(node + 8));
-  } while (node != NULL);
-found:
-  gCameraYaw = *((u16 *)node);
-do_call:
-  func_02052328();
+  if (val == 0)
   {
-    u32 x;
-    u32 value;
+    goto do_call;
+  }
+  node = *((u8 **) (data_02160098[1] + 0x64));
+  if (node == NULL)
+  {
+    goto found;
+  }
+  do
+  {
+    if ((*((u16 *) (node + 2))) == val)
+    {
+      goto found;
+    }
+    node = *((u8 **) (node + 8));
+  }
+  while (node != NULL);
+  found:
+  gCameraYaw = *((u16 *) node);
+
+  do_call:
+  func_02052328();
+
+  {
+    register unsigned long x;
+    register unsigned long value;
     u32 *p;
     u32 args[3];
-    u32 zero = 0;
+    register unsigned long zero = 0;
     value = 0xa000;
-    ((u32 *)((u8 *volatile *)data_02160098)[1])[6] = value;
-    p = (p = (u32 *)((u8 *volatile *)data_02160098)[1]);
+    ((u32 *) ((u8 * volatile *) data_02160098)[1])[6] = value;
+    p = (p = (u32 *) ((u8 * volatile *) data_02160098)[1]);
     value = 0x20000;
     p[3] = zero;
-    p = (u32 *)((u8 *volatile *)data_02160098)[1];
+    p = (u32 *) ((u8 * volatile *) data_02160098)[1];
     p[4] = value;
     x = arg0[0];
-    p = (u32 *)((u8 *volatile *)data_02160098)[1];
+    p = (u32 *) ((u8 * volatile *) data_02160098)[1];
     p[5] = zero;
     value = arg0[2];
-    p = args;
-    p[0] = x;
-    p[1] = zero;
-    p[2] = value;
-    func_0203d864(p);
-    *((u16 *)(((u8 *volatile *)data_02160098)[1] + 0x60)) = zero;
+    args[0] = x;
+    args[1] = zero;
+    args[2] = value;
+    func_0203d864(args);
+    *((u16 *) (((u8 * volatile *) data_02160098)[1] + 0x60)) = zero;
   }
 }
 #pragma pop
