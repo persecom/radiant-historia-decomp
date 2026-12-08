@@ -6,7 +6,7 @@ typedef struct { u32 a, pad, b; } Pair8_02108258;
 typedef struct { u8 _0[0x48]; volatile u32 x; u32 _4c; volatile u32 z; u32 dx; u32 _58; u32 dz; } S02108258;
 extern void func_02002274(void *, void *);
 static inline void setvec_02108258(Vec_02108258 *v, Vec_02108258 *w, s32 z, s32 x) { v->x=x; v->z=z; func_02002274(v,w); }
-static inline void copynorm_02108258(void *d, void *d2, u32 z, u32 x) { *(u32 *)d = x; *(u32 *)((u8 *)d + 8) = z; func_02002274(d, d2); }
+static inline void copynorm_02108258(void *d, void *d2, u32 x, u32 z) { *(u32 *)d = x; *(u32 *)((u8 *)d + 8) = z; func_02002274(d, d2); }
 extern char data_021559b0[], data_021559b8[];
 extern u8 data_02161198[], data_021612c8[], data_02161230[];
 extern u32 data_02162834[];
