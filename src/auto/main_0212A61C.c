@@ -70,7 +70,7 @@ extern void func_02129878(void *);
 #pragma scheduling off
 
 #pragma push
-#pragma optimization_level 4
+#pragma optimization_level 2
 #pragma opt_lifetimes off
 #pragma opt_cse off
 #pragma opt_coalescing off
@@ -81,21 +81,21 @@ void func_0212a61c(u8 *p) {
     format = *(s32 *)(p + 0x50);
     count = *(s32 *)(p + 0x4c) / format;
     remaining = *(s32 *)(p + 0x70);
-    unit = *(s32 *)(p + 0x58);
-    start = *(s32 *)(p + 0x68);
+    start = *(s32 *)(p + 0x58);
+    unit = *(s32 *)(p + 0x68);
     length = *(s32 *)(p + 0x6c);
-    rounded = remaining + unit - 1;
-    limit = rounded / unit;
-    rounded = unit - 1 - rounded % unit;
+    rounded = remaining + start - 1;
+    limit = rounded / start;
+    rounded = start - 1 - rounded % start;
     end = *(s32 *)(p + 0x60);
-    blocks = (unit + (end - start) - 1) / unit;
-    span = blocks * unit;
+    blocks = (start + (end - unit) - 1) / start;
+    span = blocks * start;
     if (limit < blocks) {
-        start += span;
-        if (start - rounded < end) blocks++;
+        unit += span;
+        if (unit - rounded < end) blocks++;
     }
     if (remaining < length) length += rounded;
-    max = length / unit;
+    max = length / start;
     if (count > max) count = max;
     if (count > limit) count = limit;
     if (count > blocks) count = blocks;
