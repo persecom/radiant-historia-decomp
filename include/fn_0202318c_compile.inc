@@ -1200,10 +1200,11 @@
 
       break;
     }
-                      case 0xa1:
+                                  case 0xa1:
         {
           u8 *node;
           u8 *list;
+          s32 value;
           u16 bits;
           u16 id;
           u32 mask;
