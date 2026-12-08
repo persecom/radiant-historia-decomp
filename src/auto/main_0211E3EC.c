@@ -18,6 +18,18 @@ extern void (*data_02155f80[])(void *);
 extern void (*data_02155f90[])(void *);
 
 extern void func_021205ec(u32, void *, u32);
+static inline u8 *dict_entry_0211e3ec(u8 *dict,u32 index) {
+if(dict && index<dict[1]){
+u16 offset=*(u16 *)(dict+6);
+u16 unit=*(u16 *)(dict+offset);
+return dict+offset+4+unit*index;
+}
+return 0;
+}
+static inline u8 *material_0211e3ec(u8 *base,u32 index) {
+if(base){u32 *entry=(u32 *)dict_entry_0211e3ec(base+4,index);if(entry)return base+*entry;}
+return 0;
+}
 
 #pragma push
 #pragma opt_lifetimes off
@@ -26,7 +38,6 @@ extern void func_021205ec(u32, void *, u32);
 #pragma opt_lifetimes off
 #pragma opt_loop_invariants off
 #pragma opt_propagation off
-#pragma opt_instruction_scheduling off
 void func_0211e3ec(u8 *__restrict ctx,u32 command,u8 *__restrict mat,u32 idx) {
 u32 stage,handled;
 u32 zero=0;
@@ -75,14 +86,16 @@ source=0;
 source_ready:
 flags=*(u16 *)(mat+0x1e);
 if(*(u16 *)(source+0x1e)&0x20) *(u32 *)out|=0x20;
+{
 const u32 *masks=data_02144f08;
 maska=masks[(flags>>6)&7];
 a=*(u32 *)(mat+4);
 maskb=masks[(flags>>9)&7];
 b=*(u32 *)(mat+8);
-*(u32 *)(out+4)=(*(u32 *)(data_021701fc+0x94)&~maska)|(a&maska);
+*(u32 *)(out+4)=(a&maska)|(*(u32 *)(data_021701fc+0x94)&~maska);
 *(u32 *)(out+8)=(b&maskb)|(*(u32 *)(data_021701fc+0x98)&~maskb);
 *(u32 *)(out+12)=(*(u32 *)(data_021701fc+0x9c)&~*(u32 *)(mat+16))|(*(u32 *)(mat+12)&*(u32 *)(mat+16));
+}
 *(u32 *)(out+16)=*(u32 *)(mat+20);
 *(u32 *)(out+20)=*(u16 *)(mat+28);
 if(flags&1) {
