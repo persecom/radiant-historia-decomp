@@ -74,7 +74,7 @@ extern void func_020df3f4();
 extern void func_020df9c8();
 extern void func_020df9dc();
 extern u8 * func_020e1ccc();
-extern void battle_ui_setup_panel();
+extern void func_020e1ec8();
 extern void func_020e24bc();
 extern void func_020e25fc();
 extern void func_020e26f0();
