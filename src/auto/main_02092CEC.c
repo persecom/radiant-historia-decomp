@@ -140,8 +140,8 @@ s32 func_02092cec(void)
     }
     if (isNew != 0)
     {
-      register u8 *a asm("r7");
-      register u8 *b asm("r8");
+      u8 *a;
+      u8 *b;
       void *fp;
       a = (u8 *) func_0210c594(0x11c, data_02155c3c);
       b = (u8 *) func_0210c594(0x11c, data_02155c3c);
