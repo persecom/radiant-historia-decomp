@@ -68,12 +68,6 @@ extern void func_021098ac(void *);
     static inline s32 DotShift12_02067744(s32 a, s32 ma, s32 b, s32 mb, s32 c, s32 mc) {
           return (s32)(((long long)a * ma + (long long)b * mb + (long long)c * mc) >> 12);
       }
-  static inline s32 DotShift12YFirst_02067744(s32 y, s32 my, s32 x, s32 mx, s32 z, s32 mz) {
-          long long acc = (long long)y * my;
-          acc += (long long)x * mx;
-          acc += (long long)z * mz;
-          return (s32)(acc >> 12);
-      }
 static inline void ProjectOwner_02067744(s32 ox, s32 oy, s32 oz, s32 *outX, s32 *outY) {
     const s32 *m = data_02170248, *p = data_02170204;
     register s32 z, y;
