@@ -82,8 +82,7 @@ N=*(s32*)(data_02160aec+0x58BC8);}if(S>=*(s32*)(data_02160aec+0x58BCC)){S=*(s32*
 }if(O<*(s32*)(data_02160aec+0x58BD0)){O=*(s32*)(data_02160aec+0x58BD0);}if(T>=*(s32*)(data_02160aec+0x58BD4)){
 T=*(s32*)(data_02160aec+0x58BD4);}for(z=T;z>=O;z--){for(x=S;x>=N;x--){Y=((tile*)(data_02160aec+((x+z**(s16*)(data_02160aec+0x58D36)))*0xC))->type;
 C=x<<16;w=(x<<16)+0x10000;G=z<<16;n=(z<<16)+0x10000; if(C<=ak[0]&&ak[0]<=w&&G<=ak[2]&&ak[2]<=n){switch(Y){case 1:case 6:case 7:((ac*)aI)->x-=-(gSinCosTable[(((((ac*)aI)->ag+0)%0x10000)>>4)*2+1]*2);
-((ac*)aI)->z-=gSinCosTable[(((((ac*)aI)->ag+0)%0x10000)>>4)*2]*2;goto an;}}}}}an:;{s32 ak[3];s32 C,G,w,n;
-s32 N,S,O,T,x,z;u8 Y;u8*aC=gFieldMgr;if(!data_02160aec||(((ac*)aI)->D&0x1000000)!=0){
+((ac*)aI)->z-=gSinCosTable[(((((ac*)aI)->ag+0)%0x10000)>>4)*2]*2;goto an;}}}}}an:;{s32 ak[3];aC=gFieldMgr;if(!data_02160aec||(((ac*)aI)->D&0x1000000)!=0){
 goto af;}ak[0]=((ac*)aI)->x;ak[1]=((ac*)aI)->y;ak[2]=((ac*)aI)->z;ak[0]+=-(gSinCosTable[(((((ac*)aI)->ag+32768)%0x10000)>>4)*2+1]*2);
 ak[2]+=gSinCosTable[(((((ac*)aI)->ag+32768)%0x10000)>>4)*2]*2;N=ak[0]/0x10000-1;S=N+2;O=ak[2]/0x10000-1;
 T=O+2;if(N<*(s32*)(data_02160aec+0x58BC8)){N=*(s32*)(data_02160aec+0x58BC8);}if(S>=*(s32*)(data_02160aec+0x58BCC)){
