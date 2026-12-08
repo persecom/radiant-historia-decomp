@@ -248,8 +248,8 @@ void func_0203df40(Vec_0203d970 *arg) {
     s16 h, w;
     u16 n;
     register u16 i;
-    register unsigned short j;
-    u16 marker;
+    u16 j;
+    register u16 marker;
     s32 f0, f1, f2, f3;
     s32 d, tmp, delta;
     u16 v, tileId;
