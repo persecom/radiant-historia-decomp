@@ -12,6 +12,8 @@ extern s32 func_020d90bc(s32),func_0205bcb0(u8 *,s32),func_020ec950(s32);
 extern void func_020ec548(void),func_0210d27c(s32),func_020df3f4(u8 *,s32);
 extern void func_020daefc(u8 *,u8 *,s32,s32,s32,s32,s32),func_020d56d8(u8 *,u8 *,s32,s32);
 
+static inline void Flag2_0203a3b0(u8 *s) { func_020331d0(s, 2, 1); }
+
 #pragma push
 #pragma optimization_level 4
 void func_0203a3b0(u8 *actor) {
@@ -81,7 +83,7 @@ void func_0203a3b0(u8 *actor) {
                 func_020ec950(1);
                 func_020ec548();
                 actor_set_anim_state(actor, 17, 0);
-                func_020331d0(state, 2, 1);
+                ((void (*)(u8 *, u16, float))func_020331d0)(state, 2, 1.0f);
             }
         }
         if ((*(u16 *)(state + 8) & 2) && (func_0205bcb0(actor, 6) & 2)) {
