@@ -71,7 +71,7 @@ extern void func_0205b01c(void);
 extern void *func_020d3fac(u8);
 extern void func_020e26f0(u32, s32, s32);
 #pragma push
-#pragma optimization_level 2
+#pragma optimization_level 3
 #pragma opt_register_coloring off
 #pragma opt_dead_code off
 #pragma opt_common_subs off
