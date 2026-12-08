@@ -82,7 +82,6 @@ extern void func_0201ff80(void);
 #pragma push
 #pragma scheduling off
 #pragma opt_strength_reduction off
-#pragma opt_lifetimes off
 void func_0203d970(Vec_0203d970 *pos, s32 unused, s32 index)
 {
   s32 x = pos->x / 65536;
@@ -166,15 +165,14 @@ void func_0203d970(Vec_0203d970 *pos, s32 unused, s32 index)
     {
       long minx = table.v[index + 2];
       s32 minz = table.v[index + 3];
-      s32 bound = minx << 12;
-      s32 delta = bound - pos->x;
-      s32 vx = bound - delta;
+      long delta = (minx << 12) - pos->x;
+      s32 vx = (minx << 12) - delta;
       gCameraYaw = *((s32 *) (state + 0x24));
       v.x = vx;
       v.y = zero;
       v.z = minz << 12;
-      if (v.x <= bound)
-        v.x = bound;
+      if (v.x <= (minx << 12))
+        v.x = minx << 12;
       if (v.x > (table.v[index + 4] << 12))
         v.x = table.v[index + 4] << 12;
       v.z -= v.z - pos->z;
