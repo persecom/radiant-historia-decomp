@@ -1409,10 +1409,9 @@
       func_020226ec(b, mask);
       break;
     }
-    case 0x8c:
-    {
-      s32 value;
-      if (func_02022fb0((u8 *) arg1) && active)
+          case 0x8c:
+      {
+        if (func_02022fb0((u8 *) arg1) && active)
       {
         value = *((s16 *) (((u8 *) arg1) + 6));
         if ((*((s16 *) (((u8 *) dst) + 0xc))) <= value)
