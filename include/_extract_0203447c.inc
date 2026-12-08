@@ -250,21 +250,24 @@ effect->sx = 0x800; effect->sy = 0x800;
 func_0205db90(actor, target, 4, 3); func_0210d27c(0x90); func_020331d0((u8 *)state, 1, 1); func_020331d0((u8 *)state, 2, 1);
 }
 }
-  if (state->flags & 2) {
-  s32 x, y, z, tx, ty, tz, w, px, py; s32 sx, sy; register s64 inv; Effect *effect; u8 *obj;
-  s32 *m = data_02170248;
-  volatile s32 *mv = data_02170248;
-  y = *(s32 *)(target + 4); x = *(s32 *)(target + 0); z = *(s32 *)(target + 8);
-  ty = m[10] + (s32)(((s64)y * m[4] + (s64)x * m[1] + (s64)z * m[7]) >> 12);
-  tx = m[9] + (s32)(((s64)y * m[3] + (s64)x * mv[0] + (s64)z * m[6]) >> 12);
-  tz = m[11] + (s32)(((s64)y * m[5] + (s64)x * m[2] + (s64)z * m[8]) >> 12);
-  w = data_02170204[15] + (s32)(((s64)ty * data_02170204[7] + (s64)tx * data_02170204[3] + (s64)tz * data_02170204[11]) >> 12);
-  func_02002028(w);
-  px = data_02170204[12] + (s32)(((s64)ty * data_02170204[4] + (s64)tx * data_02170204[0] + (s64)tz * data_02170204[8]) >> 12);
-  py = data_02170204[13] + (s32)(((s64)ty * data_02170204[5] + (s64)tx * data_02170204[1] + (s64)tz * data_02170204[9]) >> 12);
-inv = func_02001fd0();
-sy = ((s32)((inv * (s64)py + 0x80000000ULL) >> 32) + 0x1000) >> 1; sy = 0xc0 - ((((sy << 7) + (sy << 6)) + 0x800) >> 12);
-sx = ((s32)((inv * (s64)px + 0x80000000ULL) >> 32) + 0x1000) >> 1; sx = (sx * 0x100 + 0x800) >> 12;
+      if (state->flags & 2) {
+    s32 *m = data_02170248;
+    volatile s32 *mv = data_02170248;
+    s32 y = *(s32 *)(target + 4);
+    s32 x = *(volatile s32 *)target;
+    s32 z = *(s32 *)(target + 8);
+    s32 ty, tx, tz, px, py, sx, sy;
+    register u64 inv;
+    Effect *effect; u8 *obj;
+    ty = m[10] + (s32)(((s64)y * m[4] + (s64)x * m[1] + (s64)z * m[7]) >> 12);
+    tx = m[9] + (s32)(((s64)y * m[3] + (s64)x * mv[0] + (s64)z * m[6]) >> 12);
+    tz = m[11] + (s32)(((s64)y * m[5] + (s64)x * m[2] + (s64)z * m[8]) >> 12);
+    func_02002028(data_02170204[15] + (s32)(((s64)ty * data_02170204[7] + (s64)tx * data_02170204[3] + (s64)tz * data_02170204[11]) >> 12));
+    px = data_02170204[12] + (s32)(((s64)ty * data_02170204[4] + (s64)tx * data_02170204[0] + (s64)tz * data_02170204[8]) >> 12);
+    py = data_02170204[13] + (s32)(((s64)ty * data_02170204[5] + (s64)tx * data_02170204[1] + (s64)tz * data_02170204[9]) >> 12);
+  inv = func_02001fd0();
+  sy = ((s32)((inv * (s64)py + 0x80000000ULL) >> 32) + 0x1000) >> 1; sy = 0xc0 - ((((sy << 7) + (sy << 6)) + 0x800) >> 12);
+  sx = ((s32)((inv * (s64)px + 0x80000000ULL) >> 32) + 0x1000) >> 1; sx = (sx * 0x100 + 0x800) >> 12;
 effect = (Effect *)func_020ec950(0);
 if (effect != NULL) {
 effect->x = sx * 0x1000; effect->y = sy * 0x1000; effect->sx += 0x100; effect->sy += 0x200;
