@@ -20,11 +20,6 @@ extern s32 func_0200ef5c(void);
 extern void func_02008128(void);
 extern void func_0200813c(void);
 extern void func_020081a4(u32);
-static inline void restore_disp_and_wait(u32 a, u32 b) {
-    *(volatile u32 *)0x4000000 = a;
-    *(volatile u32 *)0x4001000 = b;
-    func_020081a4(0x360000);
-}
 extern s32 func_0200e808(u32, u32);
 extern void func_0200e350(void);
 s32 func_0200ef5c(void) {
@@ -318,7 +313,6 @@ void func_0200ea34(u32 trigger, u32 logic, u32 keyPattern) {
     s32 backLight2;
     s32 backLight1;
     u16 ime;
-    u32 *display;
 
     func_0200f05c((u32 *)data_0215f03c[4]);
     ime = *(volatile u16 *)0x4000208;
@@ -389,11 +383,7 @@ void func_0200ea34(u32 trigger, u32 logic, u32 keyPattern) {
                 func_020081a4(0x51d23);
             }
         }
-        display=(u32 *)0x4000000;
-        *(volatile u32 *)display=dispCnt;
-        display=(u32 *)((u8 *)display+0x1000);
-        *(volatile u32 *)display=subDispCnt;
-        func_020081a4(0x360000);
+        restore_disp_and_wait(dispCnt, subDispCnt);
     }
     (void)*(volatile u16 *)0x4000208;
     *(volatile u16 *)0x4000208 = 0;
