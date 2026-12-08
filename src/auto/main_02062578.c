@@ -79,15 +79,16 @@ extern void func_020e26f0(u32, s32, s32);
 #pragma opt_lifetimes off
 void func_02062578(void) {
     register unsigned long zero asm("r5") = 0;
-    register signed long one = 1;
+    register signed long one asm("r4") = 1;
     register u8 **pw = &data_02160258;
-    register u8 **pg = &data_02160244;
+    register u8 **pg asm("r10") = &data_02160244;
     register u8 *work asm("r7") = *(u8 **)*pg;
     s32 flag;
     s32 two;
     s32 i;
     long transition; short delay;
 
+    (void)data_02160260;
     if (*(u32 *)(work + 0xc) == 1) {
         register s32 index;
         func_020d3c98(zero);
