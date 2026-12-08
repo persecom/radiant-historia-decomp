@@ -171,49 +171,51 @@
       {
         value = (cap * (((s32) ((u16) ((((gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2]) >> 16) * 4) >> 16))) + 98)) / 100;
       }
-      else
-      {
-        value = (value * (((s32) ((u16) ((((gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2]) >> 16) * 4) >> 16))) + 98)) / 100;
-      }
-      if (op == 0x67)
-      {
-        func_02025f84(b, 0x89);
-        func_020da8a4(b);
-        if (!((*((u32 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x78))) & 0x800000))
+              else
         {
-          if ((*((s32 *) (((u8 *) dst) + 4))) <= value)
+          value = (value * (((s32) ((u16) ((((gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2]) >> 16) * 4) >> 16))) + 98)) / 100;
+        }
+        mode = 1;
+        active = 0;
+        if (op == 0x67)
+        {
+          func_02025f84(b, 0x89);
+          func_020da8a4(b);
+          if (!((*((u32 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x78))) & 0x800000))
           {
-            value = (*((s32 *) (((u8 *) dst) + 4))) - 1;
-            *((s32 *) (((u8 *) dst) + 4)) = 1;
+            if ((*((s32 *) (((u8 *) dst) + 4))) <= value)
+            {
+              value = (*((s32 *) (((u8 *) dst) + 4))) - 1;
+              *((s32 *) (((u8 *) dst) + 4)) = mode;
+            }
+            else
+            {
+              *((s32 *) (((u8 *) dst) + 4)) -= value;
+            }
           }
           else
           {
-            *((s32 *) (((u8 *) dst) + 4)) -= value;
+            goto hp_immune;
           }
         }
         else
+          if (op == 0xa2)
         {
-          goto hp_immune;
-        }
-      }
-      else
-        if (op == 0xa2)
-      {
-        func_02025f84(b, 0x89);
-        func_020da8a4(b);
-        if (!((*((u32 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x78))) & 0x800000))
-        {
-          if ((*((s32 *) (((u8 *) dst) + 4))) <= value)
+          func_02025f84(b, 0x89);
+          func_020da8a4(b);
+          if (!((*((u32 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x78))) & 0x800000))
           {
-            value = *((s32 *) (((u8 *) dst) + 4));
-            *((s32 *) (((u8 *) dst) + 4)) = 0;
-            if ((*((u32 *) (((u8 *) b) + 0x80))) & 0x800)
+            if ((*((s32 *) (((u8 *) dst) + 4))) <= value)
             {
-              if ((*((s32 *) (((u8 *) dst) + 4))) <= 0)
+              value = *((s32 *) (((u8 *) dst) + 4));
+              *((s32 *) (((u8 *) dst) + 4)) = active;
+              if ((*((u32 *) (((u8 *) b) + 0x80))) & 0x800)
               {
-                *((s32 *) (((u8 *) dst) + 4)) = 1;
+                if ((*((s32 *) (((u8 *) dst) + 4))) <= 0)
+                {
+                  *((s32 *) (((u8 *) dst) + 4)) = mode;
+                }
               }
-            }
             if ((*((s32 *) (((u8 *) dst) + 4))) <= 0)
             {
               if ((((u8 *) (*((u8 **) (((u8 *) b) + 0x118))))[0] == 0) && ((*((u32 *) (((u8 *) b) + 0x80))) & 0x20000))
