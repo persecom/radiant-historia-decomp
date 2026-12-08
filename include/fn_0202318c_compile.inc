@@ -487,26 +487,26 @@
       {
         if (bits & 1)
         {
-          if ((*((u32 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x78))) & mask)
-          {
-            node = func_02022558(list, id);
-            if (node && ((*((s8 *) (((u8 *) node) + 2))) <= (*((s16 *) (((u8 *) arg1) + 2)))))
+          if ((*((u32 *) new_var)) & mask)
             {
-              func_02025f84(b, id);
+              node = func_02022558(list, id);
+              if (node && ((*((s8 *) (((u8 *) node) + 2))) <= (*((s16 *) (((u8 *) arg1) + 2)))))
+              {
+                func_02025f84(b, id);
+                bits |= 2;
+              }
+            }
+            else
+            {
               bits |= 2;
             }
           }
-          else
-          {
-            bits |= 2;
-          }
         }
-      }
-      ;
-      if (bits == 3)
-      {
-        func_02025f38(b, arg1, id);
-        *((u32 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x78)) |= mask;
+        ;
+        if (bits == 3)
+        {
+          func_02025f38(b, arg1, id);
+          *((u32 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x78)) |= mask;
         func_020226ec(b, mask);
       }
       ;
