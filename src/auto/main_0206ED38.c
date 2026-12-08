@@ -40,7 +40,6 @@ void func_0206ed38(void)
     extern void func_02069f80(u8 *);
     extern void fx_update_expand_burst(u8 *);
     extern void func_0206a854(u8 *);
-
     typedef struct Particle {
         s32 x, y, z;
         u8 pad0c;
@@ -108,9 +107,9 @@ void func_0206ed38(void)
     typedef struct { s8 v[3]; } Bytes3;
     typedef struct { Triple v[8]; } Triples8;
     typedef struct { Pose v[8]; } Poses8;
-    register s32 one = 1;
     register Scheduled *scheduled;
     register Effect *e;
+    register s32 one = 1;
     Effect *next;
     register u32 *rng;
     register Particle *p;
@@ -153,9 +152,6 @@ void func_0206ed38(void)
     Shorts4 t0978;
     Triples8 t0a70;
     Poses8 t0b20, t0b70;
-
-    /* Keep these operations inline: the target is a single large dispatcher.
-       ABS deliberately evaluates a random expression a second time. */
 #define FIND(i) ((Particle *)fx_get_child_by_id((u8 *)e, (u16)(i)))
 #define RAND(n) ((s32)func_02075c5c(rng, (n)))
 #define ABS(x) ((x) >= 0 ? (x) : -(x))
@@ -171,20 +167,17 @@ void func_0206ed38(void)
 #define DEC_TIMER(p,d) do { (p)->timer -= (u16)func_0201fb1c((p)->timer,(d)); } while (0)
 #define CORNER(p,i) do { if ((i)==0 || (i)==3) (p)->x += 0x1000; if ((u32)((i)-2)<=1) (p)->y += 0x1000; } while (0)
 #define ORBIT(p,a,k) do { (p)->x = (s16)func_02075c24(a)*(s16)(k); (p)->z = (s16)func_02075c3c(a)*(s16)(k); } while (0)
-
     scheduled = *(Scheduled **)(data_021600e8 + 0x54);
     e = *(Effect **)(data_021600e8 + 0x48);
     while (scheduled != NULL) {
         scheduled->timer++;
         if (scheduled->timer >= scheduled->interval - 1) {
             scheduled->timer = 0;
-            func_0206e7a0(scheduled->type, scheduled->object,
-                          scheduled->args, scheduled->id);
+            func_0206e7a0(scheduled->type, scheduled->object, scheduled->args, scheduled->id);
         }
         scheduled = scheduled->next;
     }
     if (e == NULL) return;
-
     { const u16 *src = (const u16 *)data_02140990; u16 *dst = (u16 *)&t0990; u32 n = sizeof(Pairs3) / 4; if (sizeof(Pairs3) >= 16) { do { dst[1] = src[1]; *dst = *src; src += 2; dst += 2; } while (--n); } else t0990 = *(const Pairs3 *)data_02140990; }
     { const u16 *src = (const u16 *)data_02140bc0; u16 *dst = (u16 *)&t0bc0; u32 n = sizeof(Quads16) / 4; if (sizeof(Quads16) >= 16) { do { dst[1] = src[1]; *dst = *src; src += 2; dst += 2; } while (--n); } else t0bc0 = *(const Quads16 *)data_02140bc0; }
     { const u16 *src = (const u16 *)data_02140ae0; u16 *dst = (u16 *)&t0ae0; u32 n = sizeof(Pairs16) / 4; if (sizeof(Pairs16) >= 16) { do { dst[1] = src[1]; *dst = *src; src += 2; dst += 2; } while (--n); } else t0ae0 = *(const Pairs16 *)data_02140ae0; }
@@ -207,7 +200,6 @@ void func_0206ed38(void)
     { const u16 *src = (const u16 *)data_02140b20; u16 *dst = (u16 *)&t0b20; u32 n = sizeof(Poses8) / 4; if (sizeof(Poses8) >= 16) { do { dst[1] = src[1]; *dst = *src; src += 2; dst += 2; } while (--n); } else t0b20 = *(const Poses8 *)data_02140b20; }
     { const u16 *src = (const u16 *)data_02140b70; u16 *dst = (u16 *)&t0b70; u32 n = sizeof(Poses8) / 4; if (sizeof(Poses8) >= 16) { do { dst[1] = src[1]; *dst = *src; src += 2; dst += 2; } while (--n); } else t0b70 = *(const Poses8 *)data_02140b70; }
     rng = gLcgState;
-
     do {
         next = e->next;
         if (e->object != NULL) {
@@ -222,7 +214,6 @@ void func_0206ed38(void)
             e->z += e->vz;
         }
         switch (e->type) {
-        /* 0x0610 */
         case 0x37: {
             u8 i;
             e->y += 0x20000;
@@ -232,10 +223,7 @@ void func_0206ed38(void)
                 if (p->y >= 0x14000) {
                     p = FIND(0);
                     if (p != NULL) p->active = 0;
-                    for (i=1;i<7;i++) {
-                        p=FIND(i);
-                        if (p != NULL) { p->y += 0x14000; p->active=one; p->flag=one; }
-                    }
+                    for (i=1;i<7;i++) { p=FIND(i); if (p != NULL) { p->y += 0x14000; p->active=one; p->flag=one; } }
                     e->state=one;
                 }
             }
@@ -256,56 +244,30 @@ void func_0206ed38(void)
             }
             break;
         }
-        /* 0x07cc */
         case 0x39: {
             u8 i;
             e->y += 0x20000;
             if (e->state==0) {
-                for(i=0;i<3;i++) {
-                    p=FIND(i); if (!p) continue;
-                    p->sx/=8; p->sy/=8;
-                    p->x+=FX(RAND(24)-12);
-                    p->y=p->y+FX(RAND(24)-12)-0x1a000;
-                    p->timer=3;
-                }
+                for(i=0;i<3;i++) { p=FIND(i); if (!p) continue; p->sx/=8; p->sy/=8; p->x+=FX(RAND(24)-12); p->y=p->y+FX(RAND(24)-12)-0x1a000; p->timer=3; }
                 e->state=one;
             }
             if(e->state==1) {
-                for(i=0;i<3;i++) {
-                    p=FIND(i); if(!p) continue;
-                    if(ABS(RAND(6)-3)==0) {
-                        if(p->active) { if(p->timer) { p->sx*=2; p->sy*=2; p->timer--; } }
-                        else p->active=one;
-                    }
-                    if(p->active) p->y+=(ABS(RAND(6)-3)+1)*0x800;
-                }
-                e->timer++;
-                if(e->timer>35) {e->timer=0; e->state=2;}
+                for(i=0;i<3;i++) { p=FIND(i); if(!p) continue; if(ABS(RAND(6)-3)==0) { if(p->active) { if(p->timer) { p->sx*=2; p->sy*=2; p->timer--; } } else p->active=one; } if(p->active) p->y+=(ABS(RAND(6)-3)+1)*0x800; }
+                e->timer++; if(e->timer>35) {e->timer=0; e->state=2;}
             }
             if(e->state==2) {
-                for(i=0;i<3;i++) {
-                    p=FIND(i); if(p && ABS(RAND(4)-2)!=0) {
-                        p->sx--; p->sy--; if(p->sx==0 || p->sy==0) p->active=0;
-                    }
-                }
+                for(i=0;i<3;i++) { p=FIND(i); if(p && ABS(RAND(4)-2)!=0) { p->sx--; p->sy--; if(p->sx==0 || p->sy==0) p->active=0; } }
                 e->timer++; END_IF(e->timer>35);
             }
             break;
         }
-        /* 0x0a64 */
         case 0x3a: {
             u8 i;
             e->y+=0x30000;
-            for(i=1;i<5;i++) {
-                p=FIND(i); if(!p) continue;
-                p->active=ABS(RAND(2)-1);
-                p->x=FX(RAND(32)-16);
-                p->y=FX(RAND(32)-16)-0x12000;
-            }
+            for(i=1;i<5;i++) { p=FIND(i); if(!p) continue; p->active=ABS(RAND(2)-1); p->x=FX(RAND(32)-16); p->y=FX(RAND(32)-16)-0x12000; }
             e->timer++; END_IF(e->timer>16);
             break;
         }
-        /* 0x0b1c */
         case 0x3b: {
             u8 i;
             e->y+=0x40000;
@@ -314,73 +276,34 @@ void func_0206ed38(void)
                 if(!p->active) {
                     if(ABS(RAND(8)-4)==0) {
                         { const u16 *src=(const u16 *)&t0990; u16 *dst=(u16 *)&copy0990; u32 n=sizeof(t0990)/4; if(sizeof(t0990)>=16){do{dst[1]=src[1];*dst=*src;src+=2;dst+=2;}while(--n);}else copy0990=t0990; }
-                        p->active=one;
-                        p->x=FX(copy0990.v[(i)*2]); p->y=FX(copy0990.v[(i)*2+1])-0x18000;
-                        p->sy=0;
-                        if(e->flags&2) p->sx++;
+                        p->active=one; p->x=FX(copy0990.v[(i)*2]); p->y=FX(copy0990.v[(i)*2+1])-0x18000; p->sy=0; if(e->flags&2) p->sx++;
                     }
-                } else {
-                    p->y+=0x3000;
-                    if(e->timer<5) p->sy+=12;
-                    else if(p->sy>=4) p->sy-=8;
-                    else p->sy=0;
-                }
+                } else { p->y+=0x3000; if(e->timer<5) p->sy+=12; else if(p->sy>=4) p->sy-=8; else p->sy=0; }
             }
             e->timer++; END_IF(e->timer>10);
             break;
         }
-        /* 0x0c9c */
         case 0x3c: {
             u8 i;
             e->y+=0x8000;
-            if(e->state==0) {
-                for(i=0;i<5;i++) {p=FIND(i);if(p){p->active=0;p->flag=one;p->y=FX(-3*i);}}
-                e->state=one;
-            }
-            if(e->state==1) {
-                for(i=0;i<5;i++) {p=FIND(i);if(p){p->y+=0x1000;if((s32)e->timer >= (s32)p->id){p->active=one;ORBIT(p,((s32)(e->timer-p->id)*0x2220)%0xffff,20);}}}
-                e->timer++;END_IF(e->timer>40);
-            }
+            if(e->state==0) { for(i=0;i<5;i++) {p=FIND(i);if(p){p->active=0;p->flag=one;p->y=FX(-3*i);}} e->state=one; }
+            if(e->state==1) { for(i=0;i<5;i++) {p=FIND(i);if(p){p->y+=0x1000;if((s32)e->timer >= (s32)p->id){p->active=one;ORBIT(p,((s32)(e->timer-p->id)*0x2220)%0xffff,20);}}} e->timer++;END_IF(e->timer>40); }
             break;
         }
-        /* 0x0de8 and 0x0ec0: shared child-effect creation paths. */
         case 0x33: case 0x35:
             if(e->mode==0) {
                 if(e->frame==0) {childType=0x37;goto spawn_id;}
-                if(e->frame==5) {
-                spawn39_id:
-                    func_0206e990(0x3a,e->id);childType=0x39;goto spawn_id;
-                }
-                if(e->frame==10) {
-                spawn3b_id:
-                    func_0206e990(0x3c,e->id);childType=0x3b;
-                spawn_id:
-                    func_0206e990(childType,e->id);break;
-                }
+                if(e->frame==5) { spawn39_id: func_0206e990(0x3a,e->id);childType=0x39;goto spawn_id; }
+                if(e->frame==10) { spawn3b_id: func_0206e990(0x3c,e->id);childType=0x3b; spawn_id: func_0206e990(childType,e->id);break; }
             } else {
                 if(e->frame==0) {childType=0x37;goto spawn_ptr;}
-                if(e->frame==5) {
-                spawn39_ptr:
-                    func_0206e8f0(0x3a,e->object,e->mode);childType=0x39;goto spawn_ptr;
-                }
-                if(e->frame==10) {
-                spawn3b_ptr:
-                    func_0206e8f0(0x3c,e->object,e->mode);childType=0x3b;
-                spawn_ptr:
-                    func_0206e8f0(childType,e->object,e->mode);break;
-                }
+                if(e->frame==5) { spawn39_ptr: func_0206e8f0(0x3a,e->object,e->mode);childType=0x39;goto spawn_ptr; }
+                if(e->frame==10) { spawn3b_ptr: func_0206e8f0(0x3c,e->object,e->mode);childType=0x3b; spawn_ptr: func_0206e8f0(childType,e->object,e->mode);break; }
             }
             END_IF(e->frame==26);break;
         case 0x34:
-            if(e->mode==0) {
-                if(e->frame==0) goto spawn39_id;
-                if(e->frame==5) goto spawn3b_id;
-            } else {
-                if(e->frame==0) goto spawn39_ptr;
-                if(e->frame==5) goto spawn3b_ptr;
-            }
+            if(e->mode==0) { if(e->frame==0) goto spawn39_id; if(e->frame==5) goto spawn3b_id; } else { if(e->frame==0) goto spawn39_ptr; if(e->frame==5) goto spawn3b_ptr; }
             END_IF(e->frame==15);break;
-        /* 0x0f78 */
         case 0x86: {
             u8 i;
             e->y+=0x4000;
@@ -388,27 +311,23 @@ void func_0206ed38(void)
             if(e->state==1){for(i=0;i<5;i++){p=FIND(i);if(p){p->y+=0x800;if((s32)e->timer >= (s32)p->id){p->active=one;ORBIT(p,((s32)(e->timer-p->id)*0x2220)%0xffff,10);}}}e->timer++;END_IF(e->timer>20);}
             break;
         }
-        /* 0x10c4 */
         case 7:
             e->y+=0x14000;
             if(e->state==0){p=FIND(0);if(p){p->x+=0x10000;p->z-=0x4000;p->active=one;}e->state=one;}
             p=FIND(0);p->rotation+=0xaaa;
             if(e->frame>12){p=FIND(0);if(p){p->sx-=(s16)(p->sx/3);p->sy-=(s16)(p->sy/3);}if(p->sx<3 || p->sy<3)e->finished=one;}
             break;
-        /* 0x119c */
         case 1:
             e->y+=0x18000;
             if(e->state==0){for(p=e->particles;p;p=p->next){p->z-=0x8000;p->active=one;p->timer=0x1000;p->phase=RAND(4)+2;p->fx=0;p->fy=0;p->sx=0;p->sy=0;}e->state=one;}
             if(e->state==1){ { const u16 *src=(const u16 *)&t0bc0; u16 *dst=(u16 *)&copy0bc0; u32 n=sizeof(t0bc0)/4; if(sizeof(t0bc0)>=16){do{dst[1]=src[1];*dst=*src;src+=2;dst+=2;}while(--n);}else copy0bc0=t0bc0; }for(p=e->particles;p;p=p->next){s32 t;DEC_TIMER(p,p->phase);t=0x1000-p->timer;SET_SCALE8(p,(s16)t*copy0bc0.v[p->id].sx,(s16)t*copy0bc0.v[p->id].sy);p->x=(s16)t*copy0bc0.v[p->id].x;p->y=(s16)t*copy0bc0.v[p->id].y;p->x+=0x10000;if(p->timer<0x333){if(p->alpha<4)p->active=0;else p->alpha-=(u8)(p->alpha/4);}}}
             end_frame32_a:
             END_IF(e->frame>32);break;
-        /* 0x133c */
         case 8:
             e->y+=0x18000;
             if(e->state==0){p=FIND(1);if(p){p->active=one;p->x+=0x12000;p->z-=0x8000;p->sx=0;p->sy=0;p->fx=0;p->fy=0;p->timer=0x1000;}e->state=one;}
             if(e->state==1){p=FIND(1);if(p){DEC_TIMER(p,e->param);SET_SCALE(p,0x1b000-p->timer*27,0x35000-p->timer*53);END_IF(p->timer<0x80);}}
             break;
-        /* 0x1428 */
         case 0x68: case 0x87: {
             u8 i;
             {s32 offset=e->param;if(e->type==0x87)offset+=50;else offset+=24;e->y+=FX(offset);}
@@ -420,7 +339,6 @@ void func_0206ed38(void)
             if(e->timer>5){p=FIND(0);if(p){p->sy-=(s16)(p->sy/2);if(p->sy<2)p->active=0;}}
             break;
         }
-        /* 0x15bc */
         case 0x69: {
             u8 i;
             e->y+=FX(e->param+24);
@@ -435,7 +353,6 @@ void func_0206ed38(void)
             }
             break;
         }
-        /* 0x17c4 */
         case 0x6a: {
             u8 i;
             e->y+=FX(e->param+24);
@@ -443,7 +360,6 @@ void func_0206ed38(void)
             if(e->state==1){for(i=0;i<2;i++){p=FIND(i);if(p)p->x+=func_0201fb1c(0x1000,e->timer/3)*((2-i)*4);}if(e->frame){p=FIND(0);if(p){p->sx+=5;p->sy-=(s16)(p->sy/2);if(p->sy<2)p->sy=0;}p=FIND(1);if(p){p->sy/=2;p->sx-=(s16)(p->sx/3);if(p->sx<3)p->active=0;}}}
             END_IF(e->frame>16);break;
         }
-        /* 0x1960 */
         case 5: {
             u8 i; s32 done;
             e->y+=0x18000;
@@ -452,7 +368,6 @@ void func_0206ed38(void)
             if(e->state==2){done=0;for(i=0;i<2;i++){p=FIND(i);if(p){p->x-=p->x*3;p->y-=p->y*3;p->sx-=(s16)(p->sx/4);p->sy-=(s16)(p->sy/4);if((p->sx<4 && p->sx>-4)||p->sy<4)done=one;}}if(done)e->finished=one;}
             goto end_frame32_b;
         }
-        /* 0x1b10 */
         case 0x65: {
             u8 i;
             e->y+=0xe000;
@@ -460,24 +375,17 @@ void func_0206ed38(void)
             if(e->state==1){for(i=0;i<16;i++){p=FIND(i);if(!p)continue;if(p->active==0 && p->phase==0){if(ABS(RAND(8)-4)==0)p->active=one;}else{p->x-=p->x/6;p->y-=p->y/6;p->sx-=(s16)(p->sx/6);p->sy-=(s16)(p->sy/6);if((p->sx<6 && p->sx>-6)||(p->sy<6 && p->sy>-6)){p->active=0;p->phase=one;}}}e->timer++;END_IF(e->timer>32);}
             break;
         }
-        /* 0x1cdc */
         case 0x3f: case 0x40: {
             u8 i;
             if(e->state==0){{ const u16 *src=(const u16 *)&t0980; u16 *dst=(u16 *)&copy0980; u32 n=sizeof(t0980)/4; if(sizeof(t0980)>=16){do{dst[1]=src[1];*dst=*src;src+=2;dst+=2;}while(--n);}else copy0980=t0980; }for(i=0;i<4;i++){p=FIND(i);if(p){p->fx=0;p->fy=0;p->z=FX(copy0980.v[i]);p->active=one;}}e->timer=0x1000;e->state=one;}
             if(e->state==1){
                 {u16 decrement;if(e->param==0)decrement=(u16)(e->timer/8);else decrement=(u16)func_0201fb1c(e->timer,e->param);e->timer-=decrement;}
                 for(i=0;i<4;i++){p=FIND(i);if(!p)continue;p->fx=(0x1000-e->timer)*34;p->fy=(0x1000-e->timer)*18;if(i==1)p->fx*=-1;else if(i==2)p->fy*=-1;else if(i==3){p->fx*=-1;p->fy*=-1;}HALF_POS(p);if(e->timer>32){if(i==2||i==3)p->y+=0x1000;if(i==1||i==3)p->x+=0x1000;}SCALE8(p);}
-                for(i=4;i<12;i++){
-                    p=FIND(i);if(!p)continue;
-                    if(p->phase==0 && p->timer<4 && ABS(RAND(2)-1)==0){p->active=one;p->x=FX(RAND(48)-24);p->y=FX(RAND(48)-24);p->sy=0;p->phase=one;}
-                    if(p->phase==1){p->y+=0x3000;if(p->sy<32)p->sy+=3;if(ABS(RAND(10)-5)==0)p->phase=2;}
-                    if(p->phase==2){p->y+=0x4000;if(p->sy>=4)p->sy-=4;else{p->timer++;p->phase=0;p->active=0;}}
-                }
+                for(i=4;i<12;i++){ p=FIND(i);if(!p)continue; if(p->phase==0 && p->timer<4 && ABS(RAND(2)-1)==0){p->active=one;p->x=FX(RAND(48)-24);p->y=FX(RAND(48)-24);p->sy=0;p->phase=one;} if(p->phase==1){p->y+=0x3000;if(p->sy<32)p->sy+=3;if(ABS(RAND(10)-5)==0)p->phase=2;} if(p->phase==2){p->y+=0x4000;if(p->sy>=4)p->sy-=4;else{p->timer++;p->phase=0;p->active=0;}} }
             }
             if(e->frame>55){for(i=0;i<12;i++){p=FIND(i);if(p){if(p->alpha>=2)p->alpha-=2;else e->finished=one;}}}
             break;
         }
-        /* 0x2080 and 0x29cc. Keep separate expansions for the two tables. */
 #define BURST(tbl,a) do { \
     u8 i; e->y+=0x18000; \
     if(e->state==0){a=(tbl); \
@@ -497,7 +405,6 @@ void func_0206ed38(void)
     END_IF(e->frame>32); \
 } while (0)
         case 0x12: BURST(t0a28,copy0a28); break;
-        /* 0x23b4 and 0x2d0c. The original duplicates these full blocks. */
 #define RISING_BURST() do { \
     u8 i; \
     e->y+=0x1a000; \
@@ -532,7 +439,6 @@ void func_0206ed38(void)
     END_IF(e->frame>64); \
 } while (0)
         case 0xf: RISING_BURST();break;
-        /* 0x28f0 */
         case 0x77:
             e->y+=0x10000;
             if(e->state==0){p=FIND(0);if(p)p->active=one;e->timer=2;e->state=one;}
@@ -543,12 +449,10 @@ void func_0206ed38(void)
         case 0x84: RISING_BURST();break;
 #undef BURST
 #undef RISING_BURST
-        /* 0x325c */
         case 0x78: case 0x81:
             if(e->state==0){p=FIND(0);if(p){p->x+=0x100000;p->y+=0x100000;p->active=one;}e->state=one;}
             if(e->state==1){p=FIND(0);if(p){p->x-=0x9000;p->y-=0x9000;if(p->y<=e->y){p->active=0;e->finished=one;}}}
             break;
-        /* 0x32e8 */
         case 0x7c: {
             u8 i;
             switch(e->state){
@@ -562,7 +466,6 @@ void func_0206ed38(void)
             }
             END_IF(e->frame>48);break;
         }
-        /* 0x357c */
         case 0x7d:
             e->y-=0x20000;
             if(e->state==0){p=FIND(0);if(p){p->y+=0xc0000;p->active=one;}e->state=one;}
@@ -585,7 +488,6 @@ void func_0206ed38(void)
                 if(p->y<=e->y){p->active=0;e->finished=one;}
             }
             break;
-        /* 0x376c */
         case 0x7e: case 0x80: {
             u8 i;
             if(e->state==0){
@@ -604,7 +506,6 @@ void func_0206ed38(void)
             if(e->state==1){for(i=0;i<e->count;i++){p=FIND(i);p->x+=FX(e->timer);p->y-=FX(e->timer);if(e->type==0x80){p->x+=0x1000;p->y-=0x1000;}}}
             END_IF(e->frame>256);break;
         }
-        /* 0x3958 */
         case 0x7f: {
             u8 i;
             switch(e->state){
@@ -620,7 +521,6 @@ void func_0206ed38(void)
                         s32 dx=(func_0201fb1c(x,ABS(x))*0x7000-x)*10/100;
                         s32 dy=(func_0201fb1c(y,ABS(y))*0x7000-y)*10/100;
                         p->fx+=dx;p->fy+=dy;
-                        /* Original branches accept a small X OR a small Y delta. */
                         if((dx<128 && dx>-128)||(dy<128 && dy>-128))p->phase=one;
                     }else{p->fx=p->fx*88/100;p->fy=p->fy*88/100;}
                     SCALE(p);p->dx+=0x3000;p->dy+=0x3000;p->x=p->fx/2-p->dx;p->y=p->dy+p->fy/2;
@@ -631,7 +531,6 @@ void func_0206ed38(void)
             }
             END_IF(e->frame>128);break;
         }
-        /* 0x3ccc */
         case 4: {
             u8 i;
             e->y+=0x18000;
@@ -646,7 +545,6 @@ void func_0206ed38(void)
             if(e->timer>=2){{ const u16 *src=(const u16 *)&t0aa0; u16 *dst=(u16 *)&copy0aa0; u32 n=sizeof(t0aa0)/4; if(sizeof(t0aa0)>=16){do{dst[1]=src[1];*dst=*src;src+=2;dst+=2;}while(--n);}else copy0aa0=t0aa0; }for(i=6;i<22;i++){p=FIND(i);if(p&&p->active){DEC_TIMER(p,p->phase);p->x=(0x1000-p->timer)*copy0aa0.v[(i-6)*2];p->y=(0x1000-p->timer)*copy0aa0.v[(i-6)*2+1];if(p->timer<0x500)FADE(p,3);}}}
             goto end_frame32_a;
         }
-        /* 0x405c */
         case 0xe: {
             u8 i;
             e->y+=0x18000;
@@ -654,7 +552,6 @@ void func_0206ed38(void)
             if(e->state==1){s16 previous;e->timer++;if(e->timer>=8)e->timer=0;previous=e->timer-1;if(previous<0)previous=7;p=FIND(previous);if(p)p->active=0;p=FIND(e->timer);if(p)p->active=one;}
             goto end_frame32_b;
         }
-        /* 0x41b0 */
         case 0x67: {
             u8 i;
             e->y+=0x3000;
@@ -662,7 +559,6 @@ void func_0206ed38(void)
             if(e->state==1){for(i=0;i<6;i++){p=FIND(i);if(!p)continue;if(i<4){p->timer-=(u16)(p->timer/3);p->fx=(0x1000-p->timer)*((s32)i%2==0?57:-57);p->fy=(0x1000-p->timer)*(i<2?32:28);}else if(p->active){p->timer-=(u16)(p->timer/3);p->fx-=p->fx/5;p->fy=(0x1000-p->timer)*48;}HALF_POS(p);if(i>=2&&i<4)p->y-=p->fy-0xa000;SCALE(p);if(p->sx<2 && p->sx>-1)p->active=0;}}
             END_IF(e->frame>6);break;
         }
-        /* 0x43d8 */
         case 3: {
             u8 i;
             e->y+=0x10000;
@@ -677,13 +573,11 @@ void func_0206ed38(void)
             }
             goto end_frame32_b;
         }
-        /* 0x4798 */
         case 0x66: {
             u8 i;
             if(e->state==0){for(i=0;i<6;i++){p=FIND(i);if(!p)continue;if(p->active){p->fx+=FX(RAND(10)-5);if(e->frame>8)p->fx-=p->fx/3;p->sx=p->fx>>12;if(p->sx<3&&p->sx>-3){p->active=0;p->phase=one;}p->x=-FX(p->dx+p->sx/2);}else if(p->phase==0){p->active=one;p->dx=(s8)(RAND(16)-8);p->x=FX(p->dx);p->y=FX(i*6+(RAND(2)-1));if(ABS(RAND(2)-1)==0)p->z+=0x10000;}}}
             END_IF(e->frame>16);break;
         }
-        /* 0x4908 */
         case 0x10: case 0x14: {
             u8 i,j,k;
             e->y+=0x10000;
@@ -704,7 +598,6 @@ void func_0206ed38(void)
             }
             goto end_frame32_a;
         }
-        /* 0x4df0 */
         case 0x11: case 0x13: {
             u8 i;
             e->y+=0x10000;
@@ -724,7 +617,6 @@ void func_0206ed38(void)
             }
             goto end_frame32_a;
         }
-        /* 0x512c */
         case 0x3d: case 0x3e: {
             u8 i;
             s32 sign=e->type==0x3e?-1:1;
@@ -762,7 +654,6 @@ void func_0206ed38(void)
             }
             break;
         }
-        /* 0x55b8 */
         case 9: case 0xa: {
             u8 i,j,k;
             e->y+=0x1c000;
@@ -771,36 +662,21 @@ void func_0206ed38(void)
                     p=FIND(i);if(!p)continue;
                     if(!p->active){
                         if((s32)e->timer%8==0 && e->frame<20){
-                            s16 x, y;
-                            s8 d;
+                            s16 x, y; s8 d;
                             { const u16 *src=(const u16 *)&t0974; u16 *dst=(u16 *)&copy0974; u32 n=sizeof(t0974)/4; if(sizeof(t0974)>=16){do{dst[1]=src[1];*dst=*src;src+=2;dst+=2;}while(--n);}else copy0974=t0974; }
                             { const u16 *src=(const u16 *)&t09dc; u16 *dst=(u16 *)&copy09dc; u32 n=sizeof(t09dc)/4; if(sizeof(t09dc)>=16){do{dst[1]=src[1];*dst=*src;src+=2;dst+=2;}while(--n);}else copy09dc=t09dc; }
                             x=(s16)(RAND(12)-6);y=(s16)(RAND(6)-3);d=(s8)(RAND(4)-2);
-                            for(j=i;j<i+4;j++){
-                                p=FIND(j);if(!p)continue;k=j-i;p->active=one;
-                                SET_SCALE(p,(ABS(d)+8)*(FX(copy09dc.v[(k)*2])/6),(ABS(d)+8)*(FX(copy09dc.v[(k)*2+1])/6));
-                                p->dx=(s8)(copy0974.v[(s32)e->timer2%2]+x);
-                                p->dy=(s8)(y-e->timer);
-                                p->x=FX(p->dx)+p->fx/2;p->y=FX(p->dy)+p->fy/2;
-                                p->z=-0x10000;CORNER(p,k);
-                            }
-                            e->timer2++;
-                            break;
+                            for(j=i;j<i+4;j++){ p=FIND(j);if(!p)continue;k=j-i;p->active=one; SET_SCALE(p,(ABS(d)+8)*(FX(copy09dc.v[(k)*2])/6),(ABS(d)+8)*(FX(copy09dc.v[(k)*2+1])/6)); p->dx=(s8)(copy0974.v[(s32)e->timer2%2]+x); p->dy=(s8)(y-e->timer); p->x=FX(p->dx)+p->fx/2;p->y=FX(p->dy)+p->fy/2; p->z=-0x10000;CORNER(p,k); }
+                            e->timer2++; break;
                         }
                     }else{
-                        for(j=i;j<i+4;j++){
-                            p=FIND(j);if(!p)continue;
-                            SET_SCALE(p,p->fx-(p->fx/6),p->fy-(p->fy/6));
-                            if(p->fx<0x3000&&p->fx>-0x3000)p->active=0;
-                            p->x=FX(p->dx)+p->fx/2;p->y=FX(p->dy)+p->fy/2;CORNER(p,j-i);
-                        }
+                        for(j=i;j<i+4;j++){ p=FIND(j);if(!p)continue; SET_SCALE(p,p->fx-(p->fx/6),p->fy-(p->fy/6)); if(p->fx<0x3000&&p->fx>-0x3000)p->active=0; p->x=FX(p->dx)+p->fx/2;p->y=FX(p->dy)+p->fy/2;CORNER(p,j-i); }
                     }
                 }
                 e->timer+=2;
             }
             goto end_frame32_b;
         }
-        /* 0x592c */
         case 0xb: case 0xc: case 0xd: case 0x15: case 0x85: {
             u8 i;
             e->y+=0x10000;
@@ -833,13 +709,11 @@ void func_0206ed38(void)
             }
             END_IF(e->frame>48);break;
         }
-        /* 0x5dbc */
         case 2:
             e->y+=0x10000;
             if(e->state==0){p=FIND(0);if(p){p->active=one;p->x=-0x20000;p->y=0x20000;p->timer=0x1000;}e->state=one;}
             if(e->state==1){p=FIND(0);if(p){p->timer-=(u16)(p->timer/4);if(e->param==0){p->fx=p->timer*42;p->fy=p->timer*42;}else{p->fx=p->timer*58;p->fy=p->timer*58;}SCALE(p);p->x+=0xc000;p->y-=0xc000;if(p->timer<0x400)p->active=0;}}
             END_IF(e->frame>16);break;
-        /* 0x5ec8 */
         case 0x36: {
             u8 i;
             if(e->state==0){for(i=0;i<5;i++){p=FIND(i);if(p){p->active=0;p->flag=one;p->y=FX(i*3+48);}}e->state=one;}
@@ -854,16 +728,14 @@ void func_0206ed38(void)
             }
             break;
         }
-        /* 0x61f8 */
         case 0x43: {
             u8 i;
             e->y+=0x18000;
             if(e->state==0){p=FIND(0);if(p){p->x+=0xb000;p->active=one;}p=FIND(1);if(p)p->active=one;e->state=one;}
             if(e->state==1){p=FIND(0);if(p)p->x+=0xe000;p=FIND(1);if(p){p->sx+=14;p->x=FX(p->sx/2);}if(e->frame>16){for(i=0;i<2;i++){p=FIND(i);if(p)FADE(p,2);}}}
-  end_frame32_b:
+    end_frame32_b:
             END_IF(e->frame>32);break;
         }
-        /* 0x6300 */
         case 0x44: {
             u8 i;
             e->y+=0x18000;
@@ -889,7 +761,6 @@ void func_0206ed38(void)
             }
             break;
         }
-        /* 0x67e0 */
         case 0x45: {
             u8 i;
             e->x+=0x18000;e->y+=0x18000;
@@ -901,7 +772,6 @@ void func_0206ed38(void)
             }
             END_IF(e->frame>24);break;
         }
-        /* 0x6940 */
         case 0x47: {
             u8 i;
             switch(e->state){
@@ -913,7 +783,6 @@ void func_0206ed38(void)
             }
             break;
         }
-        /* 0x6b70 through 0x6bcc: direct helper dispatches. */
         case 0x48: func_02069c00((u8 *)e);break;
         case 0x4d: func_020698e0((u8 *)e);break;
         case 0x49: func_0206923c((u8 *)e);break;
@@ -922,14 +791,12 @@ void func_0206ed38(void)
         case 0x4c: func_02068380((u8 *)e);break;
         case 0x79: func_02067de0((u8 *)e);break;
         case 0x7a: func_02069f80((u8 *)e);break;
-        /* 0x6bd0 is a separate handler; 0x6bb8 and 0x6bc4 call helpers. */
         case 0x7b: {
             u8 i;
             e->y+=0x18000;
             for(i=0;i<4;i++){p=FIND(i);p->active=one;p->alpha=24;SET_SCALE_POS(p,p->fx*92/100,p->fy*92/100);}
             END_IF(ABS(p->sx)<2);break;
         }
-        /* 0x6c88 */
         case 0x4e: {
             u8 i;
             e->y+=0x10000;
