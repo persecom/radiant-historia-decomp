@@ -173,7 +173,6 @@ void func_0206ed38(void)
 #define ORBIT(p,a,k) do { (p)->x = (s16)func_02075c24(a)*(s16)(k); (p)->z = (s16)func_02075c3c(a)*(s16)(k); } while (0)
 
     scheduled = *(Scheduled **)(data_021600e8 + 0x54);
-    one = 1;
     e = *(Effect **)(data_021600e8 + 0x48);
     while (scheduled != NULL) {
         scheduled->timer++;
