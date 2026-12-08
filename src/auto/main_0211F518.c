@@ -32,12 +32,13 @@ static inline u32 texcoord_0211fda4(s16 s,s16 t) {
 return (u16)s|((u32)(u16)t<<16);
 }
           static inline s32 texfixed_021200f4(s32 v) {
-    return (v << 8) >> 16;
+    s32 t = v << 8;
+    return t >> 16;
 }
 static inline u32 texcoord_021200f4(s32 s, s32 t) {
     s32 y, x;
-    x = texfixed_021200f4(s);
     y = texfixed_021200f4(t);
+    x = texfixed_021200f4(s);
     return (u16)x | ((u32)(u16)y << 16);
 }
 static inline u8 *dict_entry_0211fda4(u8 *dict,u32 index) {
@@ -341,7 +342,7 @@ func_021205ec(0x16,data_02155fa0,16);
 if(mode==2){
 *(u32 *)(p+8)&=~0x40;
 (*(void (**)(u8 *))(p+0x40))(p);
-mode=*(void **)(p+0x40)?p[0x99]:0;
+mode=*(void (**)(u8 *))(p+0x40)?p[0x99]:0;
 skip=*(u32 *)(p+8)&0x40;
 }else skip=0;
 if(skip==0){
@@ -359,7 +360,6 @@ func_021205ec(0x18,mtx,16);
 if(mode==3){
 *(u32 *)(p+8)&=~0x40;
 (*(void (**)(u8 *))(p+0x40))(p);
-
 skip=*(u32 *)(p+8)&0x40;
 }else skip=0;
 if(skip==0){
