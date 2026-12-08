@@ -66,7 +66,8 @@ extern long long func_02001fd0(void);
 extern s32 func_0210c2f4(void *, void *);
 extern void func_021098ac(void *);
     static inline s32 DotShift12_02067744(s32 a, s32 ma, s32 b, s32 mb, s32 c, s32 mc) {
-      return (s32)(((long long)a * ma + (long long)b * mb + (long long)c * mc) >> 12);
+      long long t = (long long)a * ma;
+      return (s32)((t + (long long)b * mb + (long long)c * mc) >> 12);
   }
 static inline void ProjectOwner_02067744(s32 ox, s32 oy, s32 oz, s32 *outX, s32 *outY) {
     const s32 *m = data_02170248, *p = data_02170204;
@@ -156,24 +157,14 @@ void func_02067744(void)
                             screenX = (*(s32 *)owner) >> 12;
                             screenY = (*(s32 *)(owner + 4)) >> 12;
                         } else {
+                            s32 *m = data_02170248;
+                            volatile s32 *mv = data_02170248;
                             s32 y = *(s32 *)(owner + 4);
                             s32 x = *(s32 *)owner;
                             s32 z = *(s32 *)(owner + 8);
-                            s32 m3 = data_02170248[3];
-                            s32 m10 = data_02170248[10];
-                            s32 m9 = data_02170248[9];
-                            s32 m0 = data_02170248[0];
-                            s32 m6 = data_02170248[6];
-                            s32 tx = m9 + DotShift12_02067744(y, m3, x, m0, z, m6);
-                            s32 m4 = data_02170248[4];
-                            s32 m1 = data_02170248[1];
-                            s32 m7 = data_02170248[7];
-                            s32 ty = m10 + DotShift12_02067744(y, m4, x, m1, z, m7);
-                            s32 m5 = data_02170248[5];
-                            s32 m2 = data_02170248[2];
-                            s32 m8 = data_02170248[8];
-                            s32 m11 = data_02170248[11];
-                            s32 tz = m11 + DotShift12_02067744(y, m5, x, m2, z, m8);
+                            s32 tx = m[9] + (s32)(((s64)y * m[3] + (s64)x * mv[0] + (s64)z * m[6]) >> 12);
+                            s32 ty = m[10] + (s32)(((s64)y * m[4] + (s64)x * m[1] + (s64)z * m[7]) >> 12);
+                            s32 tz = m[11] + (s32)(((s64)y * m[5] + (s64)x * m[2] + (s64)z * m[8]) >> 12);
                             s32 p7 = data_02170204[7];
                             s32 p3 = data_02170204[3];
                             s32 p11 = data_02170204[11];
@@ -213,24 +204,14 @@ void func_02067744(void)
                         table[5] = (s16)((screenX + ((signX * (-*(s32 *)part)) >> 12)) - ((*(s16 *)(part + 0x10) * signX) / 2));
                         table[6] = (s16)((screenY + ((signY * (-*(s32 *)(part + 4))) >> 12)) - ((*(s16 *)(part + 0x12) * signY) / 2));
                     } else if (part[0x2f] == 1) {
+                        s32 *m = data_02170248;
+                        volatile s32 *mv = data_02170248;
                         s32 y = *(s32 *)(owner + 4) + *(s32 *)(part + 4) * signY;
                         s32 x = *(s32 *)owner + *(s32 *)part * signX;
                         s32 z = *(s32 *)(owner + 8) + *(s32 *)(part + 8);
-                        s32 m3 = data_02170248[3];
-                        s32 m10 = data_02170248[10];
-                        s32 m9 = data_02170248[9];
-                        s32 m0 = data_02170248[0];
-                        s32 m6 = data_02170248[6];
-                        s32 tx = m9 + DotShift12_02067744(y, m3, x, m0, z, m6);
-                        s32 m4 = data_02170248[4];
-                        s32 m1 = data_02170248[1];
-                        s32 m7 = data_02170248[7];
-                        s32 ty = m10 + DotShift12_02067744(y, m4, x, m1, z, m7);
-                        s32 m5 = data_02170248[5];
-                        s32 m2 = data_02170248[2];
-                        s32 m8 = data_02170248[8];
-                        s32 m11 = data_02170248[11];
-                        s32 tz = m11 + DotShift12_02067744(y, m5, x, m2, z, m8);
+                        s32 tx = m[9] + (s32)(((s64)y * m[3] + (s64)x * mv[0] + (s64)z * m[6]) >> 12);
+                        s32 ty = m[10] + (s32)(((s64)y * m[4] + (s64)x * m[1] + (s64)z * m[7]) >> 12);
+                        s32 tz = m[11] + (s32)(((s64)y * m[5] + (s64)x * m[2] + (s64)z * m[8]) >> 12);
                         s32 p7 = data_02170204[7];
                         s32 p3 = data_02170204[3];
                         s32 p11 = data_02170204[11];
