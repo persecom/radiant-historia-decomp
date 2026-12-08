@@ -343,9 +343,9 @@
                         z = distance * gSinCosTable[angle] + pos[2];
                                                   override = *(s32 **)(*(u8 *volatile *)pw + 0x58);
                                                       if (override != NULL) {
-                                Vec2_02062578 pair = *(Vec2_02062578 *)override;
-                                x = pair.x;
-                                y = pair.y + 0x10000;
+                                x = override[0];
+                                y = override[1];
+                                y += 0x10000;
                                 if ((y >> 12) < 0x30) y = 0x30000;
                                 z = override[2];
                             }
