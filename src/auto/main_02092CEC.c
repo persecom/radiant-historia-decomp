@@ -64,12 +64,13 @@ s32 func_02092cec(void)
   struct { List_02092cec a,b; } lists;
   char buf[0x40];
   u32 seen[3] = {0, 0, 0};
+  u16 i;
   u8 *node;
+  u8 *node2;
   void **res;
   func_021167ac(&lists.b, 0x114);
   func_021167ac(&lists.a, 0x114);
   {
-    u16 i;
     for (i = 0; i < 3; i++)
     {
       if (func_020bd490(0, (u8) i) != 0)
@@ -122,14 +123,12 @@ s32 func_02092cec(void)
         func_021167f0(&lists.a, c);
       }
     }
-
   }
+  i = 0;
+  node2 = *((u8 **) (data_02160a6c + 0xb8));
+  while (node2 != NULL)
   {
-  u16 count = 0;
-  node = *((u8 **) (data_02160a6c + 0xb8));
-  while (node != NULL)
-  {
-    u16 id = *((u16 *) ((*((u8 **) (node + 0x118))) + 0x56));
+    u16 id = *((u16 *) ((*((u8 **) (node2 + 0x118))) + 0x56));
     long isNew = 1;
     u16 j;
     for (j = 0; j < 3; j++)
@@ -139,17 +138,18 @@ s32 func_02092cec(void)
         isNew = 0;
       }
     }
-
     if (isNew != 0)
     {
-      u8 *a = (u8 *) func_0210c594(0x11c, data_02155c3c);
-      u8 *b = (u8 *) func_0210c594(0x11c, data_02155c3c);
+      register u8 *a asm("r7");
+      register u8 *b asm("r8");
       void *fp;
+      a = (u8 *) func_0210c594(0x11c, data_02155c3c);
+      b = (u8 *) func_0210c594(0x11c, data_02155c3c);
       func_02005e80(buf, data_021487dc);
       ((void **) (&data_02160110))[1] = NULL;
       ((void **) (&data_02160110))[2] = NULL;
       fp = func_021092d8(buf);
-      if (func_02092ab0(fp, *((u16 *) ((*((u8 **) (node + 0x118))) + 0x56))) != (-1))
+      if (func_02092ab0(fp, *((u16 *) ((*((u8 **) (node2 + 0x118))) + 0x56))) != (-1))
       {
         ((void **) (&data_02160110))[1] = func_0210cd20(fp, 0);
         ((void **) (&data_02160110))[1] = func_0210cd20(fp, 0);
@@ -164,11 +164,11 @@ s32 func_02092cec(void)
       {
         func_021093b0(fp);
       }
-      node[0x114] = count + 3;
-      if (count != 2)
+      node2[0x114] = i + 3;
+      if (i != 2)
       {
         *((u16 *) (a + 0x100)) = 4;
-        *((u16 *) (a + 0x102)) = (count * 2) + 8;
+        *((u16 *) (a + 0x102)) = (i * 2) + 8;
       }
       else
       {
@@ -180,11 +180,11 @@ s32 func_02092cec(void)
       *((u16 *) (a + 0x108)) = 4;
       *((u16 *) (a + 0x10a)) = 2;
       func_021167f0(&lists.b, a);
-      *((u16 *) (b + 0x102)) = count + 10;
+      *((u16 *) (b + 0x102)) = i + 10;
       *((u16 *) (b + 0x106)) = 0;
       func_021167f0(&lists.a, b);
-      seen[count] = *((u16 *) ((*((u8 **) (node + 0x118))) + 0x56));
-      count++;
+      seen[i] = *((u16 *) ((*((u8 **) (node2 + 0x118))) + 0x56));
+      i++;
     }
     else
     {
@@ -192,15 +192,12 @@ s32 func_02092cec(void)
       {
         if (id == seen[j])
         {
-          node[0x114] = j + 3;
+          node2[0x114] = j + 3;
           break;
         }
       }
-
     }
-    node = *((u8 **) (node + 0x174));
-  }
-
+    node2 = *((u8 **) (node2 + 0x174));
   }
   res = (void **) func_0210c594(8, data_02155c3c);
   func_0210a4a0();
@@ -226,7 +223,6 @@ s32 func_02092cec(void)
         func_0210c5dc(node);
       }
     }
-
   }
   {
     List_02092cec *pList = &lists.a;
@@ -238,7 +234,6 @@ s32 func_02092cec(void)
         func_0210c5dc(node);
       }
     }
-
   }
   return 1;
 }
