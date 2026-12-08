@@ -79,9 +79,9 @@ extern void func_020e26f0(u32, s32, s32);
 #pragma opt_lifetimes off
 void func_02062578(void) {
     register signed long one = 1;
-    register unsigned long zero = 0;
-    register u8 **pw = &data_02160258;
-    register u8 **pg = &data_02160244;
+    register u8 **pw asm("r4") = &data_02160258;
+    register u8 **pg asm("r10") = &data_02160244;
+    register unsigned long zero asm("r5") = 0;
     register u8 *work asm("r7") = *(u8 **)*pg;
     register signed long flag;
     s32 two;
