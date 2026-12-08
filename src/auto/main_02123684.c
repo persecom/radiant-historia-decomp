@@ -41,18 +41,14 @@ typedef struct { u8 pad[0x18]; s32 s, t; u8 pad2[4]; s32 a, b; u16 w, h; } S_021
 #pragma push
 #pragma opt_lifetimes off
 void func_02123684(s32 *__restrict arg0, u8 *__restrict arg1) {
-u16 w, h;
-s32 scaleS=*(s32*)(arg1+0x18);
-s32 scaleT=*(s32*)(arg1+0x1c);
-s64 pS=(s64)scaleS**(s32*)(arg1+0x24);
-s64 pT=(s64)scaleT**(s32*)(arg1+0x28);
-w=*(u16*)(arg1+0x2c);
-h=*(u16*)(arg1+0x2e);
-arg0[0]=scaleS;
-arg0[5]=scaleT;
-arg0[1]=0;
-arg0[12]=w*(s32)(0U-(u32)(pS>>8));
-arg0[13]=((h*(-(scaleT<<1)+0x2000U))<<3)+h*(s32)(pT>>8);
-arg0[4]=0;
+    s32 scaleS = *(s32 *)(arg1 + 0x18);
+    s32 scaleT = *(s32 *)(arg1 + 0x1c);
+    arg0[0] = scaleS;
+    arg0[5] = scaleT;
+    arg0[1] = 0;
+    arg0[12] = -((s32)(((s64)scaleS * *(s32 *)(arg1 + 0x24)) >> 8)) * *(u16 *)(arg1 + 0x2c);
+    arg0[13] = ((-scaleT - scaleT + 0x2000) * *(u16 *)(arg1 + 0x2e) << 3) +
+               ((s32)(((s64)scaleT * *(s32 *)(arg1 + 0x28)) >> 8)) * *(u16 *)(arg1 + 0x2e);
+    arg0[4] = 0;
 }
 #pragma pop
