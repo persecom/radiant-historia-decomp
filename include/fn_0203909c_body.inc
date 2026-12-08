@@ -1,7 +1,3 @@
-#pragma push
-#pragma opt_loop_invariants off
-void func_0203909c(u8 *actor)
-{
     extern void func_02035c3c(u8 *, s32);
     extern void func_020d9ea8(s32, s32);
     extern void func_020de078(void);
