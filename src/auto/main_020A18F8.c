@@ -64,6 +64,7 @@ void func_020a18f8(void)
       *(s32 *)(p + 0xd4) = v1;
       return;
     }
+
     case 2:
     {
       s32 v = 4;
@@ -103,13 +104,15 @@ void func_020a18f8(void)
       }
       return;
     }
+
     case 5:
       if (func_0209f424(1) == 0)
-      {
-        return;
-      }
+    {
+      return;
+    }
       func_020a1750(zero);
       return;
+
     case 4:
     {
       s8 *fp = (s8 *) p;
@@ -247,33 +250,29 @@ void func_020a18f8(void)
       }
       fp[0x206] &= ~4;
       {
-        s32 sound;
-        u16 touchState;
-        u16 tx;
-        u16 ty;
-        u16 extra;
-        if (flag != 1)
-        {
-          goto selection;
-        }
-        {
-          volatile u16 *touch = data_02162908;
-          touchState = touch[2];
-          tx = touch[0];
-          ty = touch[1];
-          extra = touch[3];
-        }
-        pos[0] = tx;
-        pos[1] = ty;
-        pos[2] = touchState;
-        pos[3] = extra;
-        if (touchState == 1)
-        {
-          p[0x1f3] |= 2;
-          ix = (s16) tx;
-          iy = (s16) ty;
-          x6 = 1;
-        }
+                  s32 sound;
+          u16 touchState;
+          u16 ty;
+          u16 extra;
+          if (flag != 1)
+          {
+            goto selection;
+          }
+          touchState = data_02162908[2];
+          flag = data_02162908[0];
+          ty = data_02162908[1];
+          extra = data_02162908[3];
+          pos[0] = flag;
+          pos[1] = ty;
+          pos[2] = touchState;
+          pos[3] = extra;
+          if (touchState == 1)
+          {
+            p[0x1f3] |= 2;
+            ix = (s16) flag;
+            iy = (s16) ty;
+            x6 = 1;
+          }
         else if ((data_021626a8 & 0x100) && ((*((s32 *) (p + 0x230))) == 1))
         {
           *((s16 *) (p + 0x1e0)) -= 0xc8;
@@ -466,8 +465,10 @@ void func_020a18f8(void)
         *((s16 *) (data_021600b0 + 0xc0)) = *((s16 *) ((p + 0x24c) + off));
         *((u32 *) (p + 0x200)) = 1;
       }
+
       return;
     }
+
     case 6:
     {
       u8 *obj;
@@ -490,5 +491,7 @@ void func_020a18f8(void)
       }
       return;
     }
+
   }
+
 }
