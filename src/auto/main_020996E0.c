@@ -34,11 +34,11 @@ void func_020996e0(void) {
     extern u16 data_021628fa;
     extern void *func_0209c8dc(u32);
     register u8 *work;
-    s32 sixteen;
+    register s32 sixteen;
     register u8 *entry;
     register s32 alpha;
-    register unsigned long y;
-    register long y2;
+    register s32 y;
+    register s32 y2;
     register s32 row;
     work = data_02160120;
     sixteen = 16;
