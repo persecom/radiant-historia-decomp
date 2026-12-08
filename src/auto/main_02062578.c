@@ -93,8 +93,9 @@ void func_02062578(void) {
     if (*(u32 *)(work + 0xc) == 1) {
         register s32 index;
         func_020d3c98(zero);
-        func_020a5ce4(*(void **)(data_02160a74 + 0x78));
-        *(u32 *)(data_02160a74 + 0x58) &= ~0x4000;
+        pa74 = &data_02160a74;
+        func_020a5ce4(*(void **)(*pa74 + 0x78));
+        *(u32 *)(*pa74 + 0x58) &= ~0x4000;
         func_02062530();
         func_020d2e98();
         func_020d9ea8(8, 0x30);
