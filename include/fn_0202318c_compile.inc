@@ -128,7 +128,7 @@
       break;
     }
 
-          case 0x66:
+                case 0x66:
       {
         s32 value;
         s32 cap;
