@@ -41,7 +41,7 @@ f64 func_02016fc4(s32 arg0, void *arg1, void *arg2, s32 *arg3, s32 *arg4) {
     extern f64 func_0201f800(f32);
     extern f64 func_02013618(const u8 *);
     extern f64 func_0201962c(void *);
-    s32 hex_state = 0;
+    volatile s32 hex_state = 0;
     long count = 0;
     s32 spaces = 0;
     s32 state = 1;
