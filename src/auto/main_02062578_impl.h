@@ -496,7 +496,7 @@
                         s32 y = pos[1] + 0x10000;
                         s32 x = *(s16 *)(cam + 0x50) * gSinCosTable[angle + 1] + pos[0];
                         s32 z = *(s16 *)(cam + 0x50) * gSinCosTable[angle] + pos[2];
-                        if (y < 0x30000) y = 0x30000;
+                                                  if ((y >> 12) < 0x30) y = 0x30000;
                         if (*(u32 *)(cam + 0x7c) & 1) {
                             if (x > 0x1e0000) x = 0x1e0000;
                             if (z != 0x200000) z = 0x200000;
