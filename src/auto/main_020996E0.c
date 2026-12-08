@@ -320,8 +320,8 @@ void func_020996e0(void) {
                       p = (u8 *)func_0209c14c((u16)a);
                       alpha = row * 0x13;
                       y = alpha + 0x23;
-                      *(u16 *)(p + 2) &= sixteen;
                       *(s32 *)(p + 0x14) = y;
+                      *(u16 *)(p + 2) &= sixteen;
                       b = (s16)(row + 0x69);
                       p = (u8 *)func_0209c14c((u16)b);
                       c = row + 0x70;
