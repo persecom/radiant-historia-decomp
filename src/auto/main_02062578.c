@@ -73,12 +73,11 @@ extern void func_020e26f0(u32, s32, s32);
 #pragma push
 #pragma peephole off
 #pragma opt_register_coloring off
-#pragma opt_lifetimes on
 void func_02062578(void) {
-    s32 one = 1;
+    s32 zero = 0;
     u8 **pg = &data_02160244;
     u8 *work = *(u8 **)*pg;
-    s32 zero = 0;
+    s32 one = 1;
     u8 **pw = &data_02160258;
     s32 flag;
     s32 two;
