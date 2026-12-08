@@ -303,6 +303,7 @@ extern u16 func_020081e0(void);
 extern s32 func_02011054(void);
 #pragma push
 #pragma opt_dead_code off
+#pragma opt_peephole off
 void func_0200ea34(u32 trigger, u32 logic, u32 keyPattern) {
     s32 flag = 0;
     u32 intr;
@@ -384,13 +385,12 @@ void func_0200ea34(u32 trigger, u32 logic, u32 keyPattern) {
             }
         }
         {
-            u32 reg = 0x4000000;
+            register u32 reg;
+            reg = 0x4000000;
             *(volatile u32 *)reg = dispCnt;
-            reg += 0x1000;
+            reg = reg + 0x1000;
             *(volatile u32 *)reg = subDispCnt;
-            if (reg) {
-                func_020081a4(0x360000);
-            }
+            func_020081a4(0x360000);
         }
     }
     (void)*(volatile u16 *)0x4000208;
