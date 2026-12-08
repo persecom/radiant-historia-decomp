@@ -61,12 +61,12 @@ f64 func_02016fc4(s32 arg0, void *arg1, void *arg2, s32 *arg3, s32 *arg4) {
     Text5 nan_copy;
     DoubleBits result;
     Text5 nan_word;
-    s32 n;
     s32 c;
     s32 ch;
     u8 hex_byte;
     f64 value;
     Reader read;
+    s32 n;
     {
         s32 t = hex_state;
         s32 *ovf = arg4;
