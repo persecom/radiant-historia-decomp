@@ -13,13 +13,7 @@ void func_0210d27c(s32);
 #pragma optimization_level 3
 #pragma opt_lifetimes off
 #pragma opt_common_subs off
-#pragma opt_strength_reduction off
 #pragma opt_schedule off
-#pragma scheduling on
-#pragma opt_loop_invariants on
-#pragma opt_peephole off
-#pragma opt_peephole on
-#pragma opt_tail_call on
 void func_020e5968(void) {
 extern u8 *data_02160a74,*data_02160110,*data_02160260,*data_0216011c,*data_02160204,*data_02160a6c,*data_02160244;
 extern u16 data_021626a8,data_021626a6,data_021628f8,data_021628fa,data_02162908[];
