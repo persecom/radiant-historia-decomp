@@ -67,7 +67,10 @@ void func_020a18f8(void)
     case 2:
     {
       s32 v = 4;
-      if (func_0209f424(zero) == 0) { return; }
+      if (func_0209f424(zero) == 0)
+      {
+        return;
+      }
       func_020a1750(v);
       {
         if ((*((s16 *) (p + 0x1ec))) <= 4)
@@ -91,14 +94,20 @@ void func_020a18f8(void)
           *((s16 *) ((p + 0x100) + 0xc6)) = ((*((s16 *) ((p + 0x100) + 0xcc))) - (*((s16 *) ((p + 0x100) + 0xe0)))) / 40;
           *((s16 *) (q + 0x1c8)) = ((*((s16 *) ((p + 0x100) + 0xce))) - ((*((s16 *) ((p + 0x100) + 0xe2))) + 28)) / 28;
           p[0x1fa] = 3;
-          if ((*((s16 *) ((p + 0x100) + 0xf8))) == 0x58) { p[0x1fa] = 4; }
+          if ((*((s16 *) ((p + 0x100) + 0xf8))) == 0x58)
+          {
+            p[0x1fa] = 4;
+          }
           *((u16 *) ((p + 0x100) + 0xe8)) = zero;
         }
       }
       return;
     }
     case 5:
-      if (func_0209f424(1) == 0) { return; }
+      if (func_0209f424(1) == 0)
+      {
+        return;
+      }
       func_020a1750(zero);
       return;
     case 4:
@@ -201,7 +210,10 @@ void func_020a18f8(void)
         if ((fp[0x22a] & 2) != 0)
         {
           *((s16 *) (p + 0x1e0)) += 0xc8;
-          if ((*((s16 *) (p + 0x1e0))) > 0) { *((s16 *) (p + 0x1e0)) = zero; }
+          if ((*((s16 *) (p + 0x1e0))) > 0)
+          {
+            *((s16 *) (p + 0x1e0)) = zero;
+          }
           flag = zero;
           fp[0x22a] &= ~2;
           func_0210d27c(2);
@@ -235,28 +247,26 @@ void func_020a18f8(void)
       }
       fp[0x206] &= ~4;
       {
-                s32 sound;
-        u16 touchState;
-        u16 tx;
-        u16 ty;
-        u16 extra;
+        s32 sound;
+        struct TouchSnap { u16 x; u16 y; u16 state; u16 extra; };
+        struct TouchSnap snap;
         if (flag != 1)
         {
           goto selection;
         }
-        touchState = data_02162908[2];
-        ty = data_02162908[1];
-        tx = data_02162908[0];
-        extra = data_02162908[3];
-        pos[0] = tx;
-        pos[1] = ty;
-        pos[2] = touchState;
-        pos[3] = extra;
-        if (touchState == 1)
+        snap.x = data_02162908[0];
+        snap.state = data_02162908[2];
+        snap.y = data_02162908[1];
+        snap.extra = data_02162908[3];
+        pos[0] = snap.x;
+        pos[1] = snap.y;
+        pos[2] = snap.state;
+        pos[3] = snap.extra;
+        if (snap.state == 1)
         {
           p[0x1f3] |= 2;
-          ix = (s16) tx;
-          iy = (s16) ty;
+          ix = (s16) snap.x;
+          iy = (s16) snap.y;
           x6 = 1;
         }
         else if ((data_021626a8 & 0x100) && ((*((s32 *) (p + 0x230))) == 1))
@@ -273,7 +283,10 @@ void func_020a18f8(void)
         else if ((data_021626a8 & 0x200) && ((*((s32 *) (p + 0x224))) == 1))
         {
           *((s16 *) (p + 0x1e0)) += 0xc8;
-          if ((*((s16 *) (p + 0x1e0))) > 0) { *((s16 *) (p + 0x1e0)) = zero; }
+          if ((*((s16 *) (p + 0x1e0))) > 0)
+          {
+            *((s16 *) (p + 0x1e0)) = zero;
+          }
           sound = 2;
           fp[0x22a] |= 4;
           scroll_sound:
@@ -286,10 +299,30 @@ void func_020a18f8(void)
           u16 keys = data_021626b0[0];
           ix = oldx;
           iy = oldy;
-          if (keys & 0x10) { x6 = 1; moved = x6; ix = oldx + p[0x238]; }
-          if (keys & 0x20) { x6 = 1; moved = x6; ix = oldx - p[0x238]; }
-          if (keys & 0x40) { x6 = 1; moved = x6; iy = oldy - p[0x238]; }
-          if (keys & 0x80) { x6 = 1; moved = x6; iy = oldy + p[0x238]; }
+          if (keys & 0x10)
+          {
+            x6 = 1;
+            moved = x6;
+            ix = oldx + p[0x238];
+          }
+          if (keys & 0x20)
+          {
+            x6 = 1;
+            moved = x6;
+            ix = oldx - p[0x238];
+          }
+          if (keys & 0x40)
+          {
+            x6 = 1;
+            moved = x6;
+            iy = oldy - p[0x238];
+          }
+          if (keys & 0x80)
+          {
+            x6 = 1;
+            moved = x6;
+            iy = oldy + p[0x238];
+          }
         }
       }
       if (moved == 1)
@@ -299,10 +332,17 @@ void func_020a18f8(void)
         {
           p[0x238] = (p[0x238] + 1) & 0xff;
           p[0x239] = zero;
-          if (p[0x238] >= 0xf) { p[0x238] = 0xf; }
+          if (p[0x238] >= 0xf)
+          {
+            p[0x238] = 0xf;
+          }
         }
       }
-      else { p[0x239] = zero; p[0x238] = 8; }
+      else
+      {
+        p[0x239] = zero;
+        p[0x238] = 8;
+      }
       if (func_020a2664(ix, iy, x6) == 0)
       {
         s32 a[2];
@@ -324,16 +364,31 @@ void func_020a18f8(void)
           *((s16 *) (p + 0x1c8)) = ((*((s16 *) (p + 0x1ce))) - ((*((s16 *) (p + 0x1e2))) + 28)) / 28;
         }
       }
-      if ((*((s16 *) (p + 0x1ce))) < 4) { *((s16 *) (p + 0x1ce)) = 4; }
-      else if ((*((s16 *) (p + 0x1ce))) > 0xbc) { *((s16 *) (p + 0x1ce)) = 0xbc; }
-      if ((*((s16 *) (p + 0x1cc))) < 0x20) { *((s16 *) (p + 0x1cc)) = 0x20; }
-      else if ((*((s16 *) (p + 0x1ce))) > 0xe6) { *((s16 *) (p + 0x1cc)) = 0xe6; }
+      if ((*((s16 *) (p + 0x1ce))) < 4)
+      {
+        *((s16 *) (p + 0x1ce)) = 4;
+      }
+      else if ((*((s16 *) (p + 0x1ce))) > 0xbc)
+      {
+        *((s16 *) (p + 0x1ce)) = 0xbc;
+      }
+      if ((*((s16 *) (p + 0x1cc))) < 0x20)
+      {
+        *((s16 *) (p + 0x1cc)) = 0x20;
+      }
+      else if ((*((s16 *) (p + 0x1ce))) > 0xe6)
+      {
+        *((s16 *) (p + 0x1cc)) = 0xe6;
+      }
       if (((*((s16 *) (p + 0x1ce))) >= 0x12) && ((*((s16 *) (p + 0x1ce))) <= 0x9e))
       {
         *((s16 *) (p + 0x1c6)) = ((*((s16 *) (p + 0x1cc))) - (*((s16 *) (p + 0x1e0)))) / 40;
         *((s16 *) (p + 0x1c8)) = ((*((s16 *) (p + 0x1ce))) - ((*((s16 *) (p + 0x1e2))) + 28)) / 28;
       }
-      if ((*((s32 *) (p + 0x224))) == 1) { func_02064b84(0xa, 0x50, 0xe, 0xe); }
+      if ((*((s32 *) (p + 0x224))) == 1)
+      {
+        func_02064b84(0xa, 0x50, 0xe, 0xe);
+      }
       selection:
       {
         s16 val;
@@ -349,20 +404,38 @@ void func_020a18f8(void)
         *((u32 *) (p + 0x200)) = zero;
         *((u32 *) (p + 0x20c)) = zero;
         *((s16 *) ((p + 0x24e) + off)) &= ~0x100;
-        if (!((*((s16 *) ((p + 0x24e) + off))) & 0x40)) { return; }
+        if (!((*((s16 *) ((p + 0x24e) + off))) & 0x40))
+        {
+          return;
+        }
         types = p + 0x23a;
-        if (func_020a1734(types[off]) != 1) { return; }
-        if ((*((s16 *) ((p + 0x254) + off))) != 0) { *((u32 *) (p + 0x20c)) = 1; }
+        if (func_020a1734(types[off]) != 1)
+        {
+          return;
+        }
+        if ((*((s16 *) ((p + 0x254) + off))) != 0)
+        {
+          *((u32 *) (p + 0x20c)) = 1;
+        }
         if (x7 == 1)
         {
           s8 v = *((s8 *) (p + 0x1e6));
-          if (v == 2) { p[0x1e6] = zero; }
+          if (v == 2)
+          {
+            p[0x1e6] = zero;
+          }
           else
           {
             entry = p + off;
             s32 vv = v + 1;
-            if ((*((s16 *) ((entry + 0x250) + (vv * 4)))) != 0) { p[0x1e6] = vv; }
-            else { p[0x1e6] = zero; }
+            if ((*((s16 *) ((entry + 0x250) + (vv * 4)))) != 0)
+            {
+              p[0x1e6] = vv;
+            }
+            else
+            {
+              p[0x1e6] = zero;
+            }
           }
           changed = 1;
           func_0210d27c(0xb);
@@ -381,7 +454,10 @@ void func_020a18f8(void)
           entry = p + off;
           func_0209ebec(entry[0x248], *((u16 *) (entry + 0x24a)), items[v2], *((s8 *) ((entry + 0x25c) + v2)), items[v2 + 1]);
         }
-        if (((u8) ((s8) ((*((s8 *) (types + off))) - 1))) > 1) { return; }
+        if (((u8) ((s8) ((*((s8 *) (types + off))) - 1))) > 1)
+        {
+          return;
+        }
         *((s16 *) (data_021600b0 + 0xc0)) = *((s16 *) ((p + 0x24c) + off));
         *((u32 *) (p + 0x200)) = 1;
       }
@@ -398,8 +474,15 @@ void func_020a18f8(void)
       }
       *((u32 *) (p + 0x200)) = zero;
       *((u32 *) (p + 0x20c)) = zero;
-      if (obj == NULL) { func_020a1750(4); }
-      else { obj[0x1c1] = 5; func_020a1750(1); }
+      if (obj == NULL)
+      {
+        func_020a1750(4);
+      }
+      else
+      {
+        obj[0x1c1] = 5;
+        func_020a1750(1);
+      }
       return;
     }
   }
