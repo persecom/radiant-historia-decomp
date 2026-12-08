@@ -276,8 +276,9 @@ void func_0203df40(Vec_0203d970 *arg) {
         do {
             j = 0;
             if (w > 0) {
+                s32 iw = i * w;
                 marker = prev[1];
-                u8 *row = map + 10 * (i * w);
+                u8 *row = map + 10 * iw;
 
                 do {
                     if (*(u16 *)(row + 10 * j + 0x30bc8) == marker) {
