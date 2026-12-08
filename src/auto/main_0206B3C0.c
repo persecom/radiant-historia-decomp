@@ -48,11 +48,6 @@ extern void func_0206e8f0(u32,Vec12*,u8);
 extern void func_0210c5dc(void*);
 extern u32 data_0216263c[3];
 extern u8*data_021600e8;
-register u32 *lcg=data_0216263c;
-register u8 **fieldMgr=&data_021600e8;
-register s32 z0=0;
-register s32 six=6;
-register s32 one=1;
 RH_E(42,13ffdc)
 RH_E(18,13fe84)
 RH_E(30,13fee0)
