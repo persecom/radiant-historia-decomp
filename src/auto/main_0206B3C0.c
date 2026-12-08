@@ -13,14 +13,14 @@ void func_0206b3c0(u8*arg){
 #define RH_N(I) u8*entry=(u8*)func_02067674();u32 idx=(I)*6;
 #define RH_G(I)*(u16*)(entry+0x2a)=I;*(s32*)(entry+0x30)=0;
 #define RH_P func_021167f0(arg+0x54,entry);
-#define RH_RET func_021167f0(data_021600e8+0x48,arg);return;
+#define RH_RET func_021167f0(sys+0x48,arg);return;
 #define RH_END(C,D)*(u16*)(arg+0x1c)=C;*(u16*)(arg+0x26)=D;RH_RET
 #define RH_LF(N,A,C) RH_T(N,A) for (i=0;i < C;i++) { RH_N(i) RH_F(A) RH_X RH_G(i) RH_P }
 #define RH_L(N,A,C) RH_T(N,A) for (i=0;i < C;i++) { RH_N(i) RH_F(A) RH_G(i) RH_P }
 #define RH_C(N,A,C,D) { RH_L(N,A,C) RH_END(i,D) }
 #define RH_CF(N,A,C,D) { RH_LF(N,A,C) RH_END(i,D) }
-#define RH_R(R,N) { u32 seed=gLcgState[1]*gLcgState[0]+gLcgState[2];R=(u16)(((seed >> 16)*(u16)(N)) >> 16);gLcgState[0]=seed;}
-#define RH_RANGE(R) { u32 seed=gLcgState[1]*gLcgState[0]+gLcgState[2];u32 r=seed>>16;gLcgState[0]=seed;if((u16)twice!=0)r=(r*width)>>16;R=(u16)r;}
+#define RH_R(R,N) { u32 seed=lcg[1]*lcg[0]+lcg[2];R=(u16)(((seed >> 16)*(u16)(N)) >> 16);lcg[0]=seed;}
+#define RH_RANGE(R) { u32 seed=lcg[1]*lcg[0]+lcg[2];u32 r=seed>>16;lcg[0]=seed;if((u16)twice!=0)r=(r*width)>>16;R=(u16)r;}
 typedef struct{u32 x,y,z;}Vec12;
 RH_DEF(6)
 RH_DEF(12)
