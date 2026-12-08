@@ -76,13 +76,14 @@ extern void func_020e26f0(u32, s32, s32);
 #pragma opt_dead_code off
 #pragma opt_common_subs off
 #pragma scheduling off
+#pragma opt_lifetimes off
 void func_02062578(void) {
-    register unsigned char one = 1;
-    u8 **pg = &data_02160244;
-    u8 **pw = &data_02160258;
+    register signed long one = 1;
+    register u8 **pw = &data_02160258;
+    register unsigned long zero = 0;
+    register u8 **pg = &data_02160244;
     register u8 *work asm("r7") = *(u8 **)*pg;
-    register s32 zero = 0;
-    s32 flag;
+    register signed long flag;
     s32 two;
     s32 i;
     long transition; short delay;
@@ -125,14 +126,15 @@ void func_02062578(void) {
         }
         func_0202b398();
         func_0202b41c();
-        for (index = 0; index < 10; index++) {
+        index = 0;
+        do {
             u8 *e = *(u8 **)(work + index * 4 + 0x10);
             if (e != NULL) {
                 u8 *obj = *(u8 **)e;
                 if ((*(u8 **)(obj + 0x118))[0] == 1) {
                     func_02096504(*(void **)(e + 0x14), zero, (u16)index, zero);
                     if (*(u32 *)(*(u8 **)(obj + 0x118) + 0x78) & 4) {
-                                                {
+                        {
                             u32 *s2 = (u32 *)gLcgState;
                             u32 *s1 = (u32 *)gLcgState;
                             u32 mul = s1[1] * s1[0] + s2[2];
@@ -140,14 +142,16 @@ void func_02062578(void) {
                             s0[0] = mul;
                             if ((u16)(((mul >> 16) * 100) >> 16) < 0x19) {
                                 *(u16 *)(e + 0xe) |= 0x200;
-                                continue;
+                                goto next_initial_actor;
                             }
                         }
                     }
                     *(u32 *)(*(u8 **)(obj + 0x128) + 0x18) &= ~8;
                 }
             }
-        }
+        next_initial_actor:
+            index++;
+        } while (index < 10);
         func_020d91bc(6);
         if (work[0x38] == 0) {
             if (data_02160080 != NULL) {
@@ -240,18 +244,18 @@ void func_02062578(void) {
         break;
     }
 
-          case 2: {
-          s32 cnt = zero;
-          s32 index = cnt;
-          s32 n = *(s8 *)(work + 0x39);
-          for (; index < n; index++, n = *(s8 *)(work + 0x39)) {
+    case 2: {
+        s32 n = *(s8 *)(work + 0x39);
+        s32 cnt = zero;
+        s32 index = cnt;
+        if (n > 0) do {
             u8 *o = func_02062568(*(void **)(work + index * 4 + 0x10));
-            u8 st = o[0x104];
+            register unsigned long st = o[0x104];
             u8 *info;
             if (st == 0 || st == 7 || st == 0xc || st == 0x13) {
                 if (*(u32 *)(*(u8 **)(o + 0x118) + 0x6c) == 0) {
                     cnt++;
-                    continue;
+                    goto next_wait_actor;
                 }
             }
             info = *(u8 **)(o + 0x118);
@@ -263,18 +267,21 @@ void func_02062578(void) {
                 func_020de0a8(o);
             } else if (st == 0x13) {
                 *(u32 *)(info + 0x6c) = zero;
-                          } else if (st == 0x12) {
-                  u32 flags = *(u32 *)(info + 0x78);
-                  u8 *ctx = *(u8 **)(o + 0x128);
-                  u8 *e = *(u8 **)(work + index * 4 + 0x10);
-                  if ((flags & 0x30) == 0 && (*(u16 *)(e + 0xe) & 0x200) == 0 &&
-                      (*(u32 *)(ctx + 0x18) & 8) == 0) {
-                      cnt++;
-                  }
-              }
-        }
+            } else if (st == 0x12) {
+                u32 flags = *(u32 *)(info + 0x78);
+                u8 *ctx = *(u8 **)(o + 0x128);
+                u8 *e = *(u8 **)(work + index * 4 + 0x10);
+                if ((flags & 0x30) == 0 && (*(u16 *)(e + 0xe) & 0x200) == 0 &&
+                    (*(u32 *)(ctx + 0x18) & 8) == 0) {
+                    cnt++;
+                }
+            }
+        next_wait_actor:
+            n = *(s8 *)(work + 0x39);
+            index++;
+        } while (index < n);
         two = one;
-        if (*(u16 *)(data_02160080 + 0x16) == 0 && *(s8 *)(work + 0x39) == cnt) {
+        if (*(u16 *)(data_02160080 + 0x16) == 0 && n == cnt) {
             u8 *o;
             u8 *e;
             u8 *info;
@@ -297,7 +304,7 @@ void func_02062578(void) {
             func_020d9e08(invalid);
             *(u32 *)(work + 0xc) = 0xc;
             {
-                s32 wait = 1000;
+                register unsigned long wait = 1000;
                 for (; j < *(s8 *)(work + 0x39); j++) {
                     u8 *ctx;
                     o = func_02062568(*(void **)(work + j * 4 + 0x10));
@@ -328,13 +335,13 @@ void func_02062578(void) {
                     work[0x6c] = 6;
                 }
             }
-                                        if (work[0x38] != 0) {
-                  if (work[0x38] == 1) {
-                      *(u32 *)(work + 0xc) = 9;
-                  }
-              } else {
-                  *(u32 *)(work + 0xc) = 7;
-              }
+            if (work[0x38] != 0) {
+                if (work[0x38] == 1) {
+                    *(u32 *)(work + 0xc) = 9;
+                }
+            } else {
+                *(u32 *)(work + 0xc) = 7;
+            }
             o = func_02062568(*(void **)(work + 0x10));
             if ((*(u8 **)(o + 0x118))[0] == 0) {
                 e = *(u8 **)(work + 0x10);
@@ -393,20 +400,20 @@ void func_02062578(void) {
                 work[0x6c] = info[0x1e];
             }
         }
-                            if (work[0x6c] != 0) {
-              *(u32 *)(work + 0xc) = 4;
-          } else {
-              if (work[0x3b] == 0) {
-                  work[0x3b] = one;
-              }
-              if (*(u32 *)(ctx + 0x24) == 0x3c) {
-                  *(u32 *)(work + 0xc) = 4;
-              }
-          }
-          break;
-      }
+        if (work[0x6c] != 0) {
+            *(u32 *)(work + 0xc) = 4;
+        } else {
+            if (work[0x3b] == 0) {
+                work[0x3b] = one;
+            }
+            if (*(u32 *)(ctx + 0x24) == 0x3c) {
+                *(u32 *)(work + 0xc) = 4;
+            }
+        }
+        break;
+    }
 
-      case 4:
+    case 4:
         switch (work[0x6c]) {
         case 0: {
             s32 invalid = -1;
@@ -416,22 +423,22 @@ void func_02062578(void) {
                     s32 *pos = *(s32 **)(cam + 0x4c);
                     if (pos != NULL) {
                         s32 angle = (*(u16 *)(cam + 0x48) >> 4) * 2;
-                                                  s32 y = pos[1] + 0x10000;
-                          s32 distance = *(s16 *)(cam + 0x50);
-                          s32 x = distance * (s32)gSinCosTable[angle + 1] + pos[0];
-                          s32 z;
-                          s32 *override;
-                          if ((y >> 12) < 0x30) y = 0x30000;
-                          z = distance * (s32)gSinCosTable[angle] + pos[2];
-                                                  override = *(s32 **)(*(u8 *volatile *)pw + 0x58);
-                                                                                if (override != NULL) {
-                              s32 ox = override[0];
-                              s32 oy = override[1];
-                              x = ox;
-                              y = oy + 0x10000;
-                              if ((y >> 12) < 0x30) y = 0x30000;
-                              z = override[2];
-                          }
+                        s32 y = pos[1] + 0x10000;
+                        s32 distance = *(s16 *)(cam + 0x50);
+                        s32 x = distance * (s32)gSinCosTable[angle + 1] + pos[0];
+                        s32 z;
+                        s32 *override;
+                        if ((y >> 12) < 0x30) y = 0x30000;
+                        z = distance * (s32)gSinCosTable[angle] + pos[2];
+                        override = *(s32 **)(*(u8 *volatile *)pw + 0x58);
+                        if (override != NULL) {
+                            s32 ox = override[0];
+                            s32 oy = override[1];
+                            x = ox;
+                            y = oy + 0x10000;
+                            if ((y >> 12) < 0x30) y = 0x30000;
+                            z = override[2];
+                        }
                         if (*(u32 *)(cam + 0x7c) & 1) {
                             if (x < 0x200000) x = 0x200000;
                         } else if (x > 0x200000) {
@@ -576,13 +583,13 @@ void func_02062578(void) {
                     s32 *pos = *(s32 **)(cam + 0x4c);
                     if (pos != NULL) {
                         s32 angle = (*(u16 *)(cam + 0x48) >> 4) * 2;
-                                                  s32 y = pos[1] + 0x10000;
-                          s32 distance = *(s16 *)(cam + 0x50);
-                          s32 x = distance * (s32)gSinCosTable[angle + 1] + pos[0];
-                          register s32 z = distance * (s32)gSinCosTable[angle] + pos[2];
-                          if (y < 0x30000) y = 0x30000;
-                          if (*(u32 *)(cam + 0x7c) & 1) {
-                              if (x > 0x1e0000) x = 0x1e0000;
+                        s32 y = pos[1] + 0x10000;
+                        s32 distance = *(s16 *)(cam + 0x50);
+                        s32 x = distance * (s32)gSinCosTable[angle + 1] + pos[0];
+                        register s32 z = distance * (s32)gSinCosTable[angle] + pos[2];
+                        if (y < 0x30000) y = 0x30000;
+                        if (*(u32 *)(cam + 0x7c) & 1) {
+                            if (x > 0x1e0000) x = 0x1e0000;
                             if (z != 0x200000) z = 0x200000;
                             if (y != 0x30000) y = 0x30000;
                         } else if (x < 0x200000) {
@@ -763,9 +770,9 @@ void func_02062578(void) {
         }
         break;
 
-          case 0x12:
-          *(u32 *)(work + 0xc) = one;
-          break;
+    case 0x12:
+        *(u32 *)(work + 0xc) = one;
+        break;
     case 0x14:
         func_0205b6bc();
         break;
@@ -790,10 +797,10 @@ void func_02062578(void) {
         break;
     }
     func_0205b01c();
-          for (i = 0; i < 3; i++) {
-          u8 *entry = func_020d3fac(i);
-          if (entry[7] & 1) {
-              u8 *o = func_020dda2c(i);
+    for (i = 0; i < 3; i++) {
+        u8 *entry = func_020d3fac(i);
+        if (entry[7] & 1) {
+            u8 *o = func_020dda2c(i);
             if (o != NULL) {
                 u8 *info = *(u8 **)(o + 0x118);
                 *(s16 *)(info + 0x5a) += 3;
