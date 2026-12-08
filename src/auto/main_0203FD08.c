@@ -62,9 +62,9 @@ u32 func_0203fd08(void) {
     u32 two = 2;
     func_0200781c();
     func_02007904();
-    data_0216bf84 = zero;
     data_02162830 = 0x1e;
     mgr = data_02160204;
+    data_0216bf84 = zero;
     data_02162868 = one;
     data_02162834 = one;
     data_0216281c = two;
@@ -280,7 +280,7 @@ scene_transition:
             s32 rawAngle = *(u16 *)(*(u8 **)(mgr + 0xe4) + 8);
             angle = (u16)(rawAngle % 360);
             data_02151fc8 = (u16)(((s32)((u32)angle << 16)) / 360);
-            rawAngle = *(u16 *)(*(u8 **)(mgr + 0xe4) + 0xa);
+            rawAngle = *(volatile u16 *)(*(u8 **)(mgr + 0xe4) + 0xa);
             angle = (u16)(rawAngle % 360);
             data_02151fca = (u16)(((s32)((u32)angle << 16)) / 360);
             data_02151fcc = *(u32 *)(*(u8 **)(mgr + 0xe4) + 0xc) << 12;
@@ -413,6 +413,6 @@ finish:
     data_02162868 = 0;
     data_0216bf84 = 0;
     data_02162870 = 0;
-    {u32 result = data_02146324[3]; return result;}
+    return data_02146324[3];
 }
 #pragma pop
