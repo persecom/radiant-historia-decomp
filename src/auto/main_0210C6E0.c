@@ -90,7 +90,7 @@ extern void func_021093b0(void *);
 extern s32 func_02109444(void *);
 extern void *func_0210ca88(void *, s32);
 #pragma push
-#pragma opt_store_scheduling off
+#pragma optimization_level 3
 void func_0210c6e0(void) {
 u16 i=0;
 s32 keys=(u16)(((*(volatile u16 *)0x4000130 | *(volatile u16 *)0x2ffffa8)^0x2fff)&0x2fff);
@@ -119,8 +119,12 @@ if(timer>=2) {
 ((volatile u16 *)data_021626b6)[i]++;
 } else {
 ((volatile u16 *)data_021626b6)[i]=0;
-((volatile InputState *)data_021626a0)->repeat&=(u16)~bit;
-((volatile InputState *)data_021626a0)->trigger&=(u16)~bit;
+{
+u16 rep=((volatile InputState *)data_021626a0)->repeat;
+u16 clr=(u16)~bit;
+((volatile InputState *)data_021626a0)->repeat=rep&clr;
+((volatile InputState *)data_021626a0)->trigger=((volatile InputState *)data_021626a0)->trigger&clr;
+}
 }
 }
 data_021626a0[0]=data_02144b9c[(keys&0xf0)>>4];
