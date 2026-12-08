@@ -149,8 +149,8 @@ void func_02123f54(s32 *matrix, u8 *transform)
 
 #pragma push
 #pragma opt_strength_reduction off
-void func_02124058(s32 *arg0, u8 *arg1)
-{
+#pragma opt_lifetimes on
+void func_02124058(s32 *arg0, u8 *arg1) {
 s32 w=*(u16 *)(arg1+0x2c)<<12;
 s32 h=*(u16 *)(arg1+0x2e)<<12;
 s32 val;
@@ -161,15 +161,17 @@ func_02002058(w,h);
 {
 u16 h2=*(u16 *)(arg1+0x2e);
 unsigned int w2=*(u16 *)(arg1+0x2c);
-s16 c=*(s16 *)(arg1+0x22);
+val=*(s16 *)(arg1+0x22);
 s32 ty=*(s32 *)(arg1+0x28);
 s32 tx=*(s32 *)(arg1+0x24);
-s32 y=((-h2)<<11)+ty*h2;
+s32 y=ty*h2;
+y+=(-h2)<<11;
 s16 s=*(s16 *)(arg1+0x20);
-s32 x=((-w2)<<11)-tx*w2;
-s64 a=x*(s64)c;
-register s64 b=(s64)s*x+(s64)c*y;
-a-=y*(s64)s;
+s32 x=tx*w2;
+x=((-w2)<<11)-x;
+register s64 a=(s64)val*x;
+const s64 b=(s64)s*x+(s64)val*y;
+a=(s64)val*x-y*(s64)s;
 arg0[12]=(s32)(a>>8)+(w2<<15);
 arg0[13]=(s32)(b>>8)+(h2<<15);
 }
@@ -179,21 +181,29 @@ arg0[4]=(-*(s16 *)(arg1+0x20)*func_02001ff4())>>12;
 extern void func_02002058(s32, s32);
 extern s32 func_02001ff4(void);
 #pragma push
+#pragma opt_common_subs off
 #pragma opt_instruction_scheduling off
+#pragma opt_lifetimes off
 void func_02124130(s32 *__restrict arg0, u8 *__restrict arg1) {
     s32 a = *(s32 *)(arg1 + 0x18);
     s32 b = *(s32 *)(arg1 + 0x1c);
     s32 y = *(s32 *)(arg1 + 0x28);
-    const signed long x = *(s32 *)(arg1 + 0x24);
-    register signed long h = *(u16 *)(arg1 + 0x2e);
+    s32 x = *(s32 *)(arg1 + 0x24);
+    u32 h = *(u16 *)(arg1 + 0x2e);
     s32 w = *(u16 *)(arg1 + 0x2c);
+    s32 wx;
+    s32 hy;
     arg0[0] = a;
     arg0[5] = b;
     arg0[1] = 0;
-    w = (s32)(((s64)a * (((-w) << 11) - (w * x))) >> 8) + (w << 15);
-    h = (s32)(((s64)b * ((h * y) + ((-h) << 11))) >> 8) + (h << 15);
+    hy = y * (s32)h;
+    hy = hy + ((-(s32)h) << 11);
+    wx = x * w;
+    wx = ((-w) << 11) - wx;
+    w = (s32)(((s64)a * wx) >> 8) + (w << 15);
+    hy = (s32)(((s64)b * hy) >> 8) + (h << 15);
     arg0[12] = w;
-    arg0[13] = h;
+    arg0[13] = hy;
     arg0[4] = 0;
 }
 #pragma pop
