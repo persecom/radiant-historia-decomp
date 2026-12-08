@@ -3,6 +3,7 @@
 
 #pragma push
 #pragma opt_cse off
+#pragma scheduling off
 void func_0206ed38(void)
 {
     extern u8 *data_021600e8;
@@ -111,7 +112,7 @@ void func_0206ed38(void)
     register s32 one = 1;
     register Scheduled *scheduled;
     register Effect *e;
-    Effect *next;
+    Effect * volatile next;
     register u32 *rng;
     register Particle *p;
     u32 childType;
