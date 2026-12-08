@@ -607,10 +607,8 @@
           u8 *list;
           u8 *node;
           s32 chance;
-          s32 resist;
-          u8 *status_flags;
-        status_flags = ((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x78;
-        switch (op)
+            s32 resist;
+          switch (op)
       {
                   case 0x85:
   
