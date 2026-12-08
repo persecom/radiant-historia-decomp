@@ -1,7 +1,8 @@
     u8 **pg = &data_02160244;
-    register s32 one asm("r11") = 1;
+    s32 one = 1;
+    u8 *p = *pg;
     u8 **pw = &data_02160258;
-    register u8 *work asm("r7") = *(u8 **)*pg;
+    register u8 *work asm("r7") = *(u8 **)p;
     s32 zero = 0;
     s32 flag;
     s32 two;
