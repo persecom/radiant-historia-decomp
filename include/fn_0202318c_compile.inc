@@ -599,15 +599,15 @@
 
     case 0x9a:
 
-    case 0x192:
-    {
-      u32 mask;
-      u16 id;
-      s32 bits;
-      u8 *list;
-      u8 *node;
-      s32 chance;
-      s32 resist;
+          case 0x192:
+      {
+        u32 mask;
+        u16 id;
+        u16 bits;
+        u8 *list;
+        u8 *node;
+        s32 chance;
+        s32 resist;
       switch (op)
       {
         case 0x85:
