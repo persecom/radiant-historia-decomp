@@ -70,21 +70,20 @@ extern void func_0205b524(void);
 extern void func_0205b01c(void);
 extern void *func_020d3fac(u8);
 extern void func_020e26f0(u32, s32, s32);
-#pragma push
-#pragma optimization_level 3
-#pragma opt_register_coloring off
-#pragma opt_dead_code off
-#pragma opt_common_subs off
-#pragma scheduling off
-#pragma opt_lifetimes off
-#pragma peephole off
-void func_02062578(void) {
-            register unsigned char one asm("r11") = 1;
-      register u8 **pw = &data_02160258;
-      s32 zero = 0;
+  #pragma push
+  #pragma optimization_level 3
+  #pragma opt_dead_code off
+  #pragma opt_common_subs off
+  #pragma scheduling off
+  #pragma opt_lifetimes off
+  #pragma peephole off
+  void func_02062578(void) {
       register u8 **pg = &data_02160244;
-      register u8 *work asm("r7") = *(u8 **)*pg;
-      register s32 flag asm("r6");
+      register unsigned char one asm("r11") = 1;
+      register u8 **pw = &data_02160258;
+      register u8 *work = *(u8 **)*pg;
+      s32 zero = 0;
+      register s32 flag;
       s32 two;
       long i;
       long transition; short delay;
