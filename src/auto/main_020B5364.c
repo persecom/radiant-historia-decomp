@@ -65,7 +65,7 @@ extern s32 func_0210cbd0(void);
 #pragma opt_dead_assignments off
 #pragma opt_tail_calls off
 s32 func_020b5364(void) {
- s32 a,b,c,d,result;
+ s32 a,b,c,d,result; const s32 dark=-16;
  unsigned long mask;
  u8 *ctx=(*(u8 **)((u8 *)(data_021626e8)+(0x10))), *base=data_02160258;
  u8 *p,*q,*t;
