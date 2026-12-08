@@ -24,6 +24,7 @@ extern void *func_0200b6b8(void *);
 extern u32 func_02012348(void *);
 extern u8 data_02145c08[];
 #pragma push
+#pragma opt_lifetimes off
 s32 func_0200c6b0(u8 *arg0)
 {
   u8 entry[148];
