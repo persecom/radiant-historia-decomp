@@ -69,7 +69,7 @@ extern s32 func_0200698c(void);
 
 #pragma push
 #pragma opt_dead_code off
-s32 func_0200a348(u8 *bank,u8 *out,u32 *pos) {
+s32 func_0200a348(const u8 *bank,u8 *out,u32 *pos) {
 while(pos[0]<*(u32 *)(bank+0x38)) {
 u32 entry=*(u32 *)(bank+0x3c+pos[0]*4);
 s32 type=entry&255;
@@ -77,8 +77,8 @@ u32 offset=entry>>8;
 out[0]=entry;
 switch(type) {
 case 1: case 2: case 3: case 4: case 5: {
-u8 *base=bank+offset;
-volatile u16 *src=(volatile u16 *)(base+0); u16 *dst=(u16 *)(out+2);
+const u8 *base=bank+offset;
+const volatile u16 *src=(const volatile u16 *)(base+0); u16 *dst=(u16 *)(out+2);
 u16 v0=src[0];
 u16 v1=src[1];
 u16 v2=src[2];
@@ -92,10 +92,10 @@ dst[3]=v3;
 pos[0]++; return 1;
 }
 case 16: {
-u8 *base=bank+offset;
+const u8 *base=bank+offset;
 while(pos[1]<(u32)(base[1]-base[0]+1)) {
 base+=pos[1]*12;
-volatile u16 *src=(volatile u16 *)(base+2); u16 *dst=(u16 *)(out+0);
+const volatile u16 *src=(const volatile u16 *)(base+2); u16 *dst=(u16 *)(out+0);
 u16 v0=src[0];
 u16 v1=src[1];
 u16 v2=src[2];
@@ -112,11 +112,11 @@ pos[1]++;return 1;
 } break;
 }
 case 17: {
-u8 *base=bank+offset;
+const u8 *base=bank+offset;
 while(pos[1]<8) {
 if(base[pos[1]]==0) break;
 base+=pos[1]*12;
-volatile u16 *src=(volatile u16 *)(base+8); u16 *dst=(u16 *)(out+0);
+const volatile u16 *src=(const volatile u16 *)(base+8); u16 *dst=(u16 *)(out+0);
 u16 v0=src[0];
 u16 v1=src[1];
 u16 v2=src[2];
