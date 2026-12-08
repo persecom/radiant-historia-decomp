@@ -4,7 +4,7 @@
 #pragma push
 #pragma optimization_level 4
 #pragma opt_propagation off
-#pragma opt_lifetimes on
+#pragma opt_lifetimes off
 #pragma opt_reorder on
 #pragma opt_dead_code off
 #pragma opt_dead_assignments off
