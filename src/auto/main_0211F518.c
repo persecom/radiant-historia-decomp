@@ -33,7 +33,8 @@ return (u16)s|((u32)(u16)t<<16);
 }
                       static inline u32 texcoord_021200f4(s32 s, s32 t) {
     s32 tmp, y, x;
-    tmp = t << 8;
+    tmp = (t >> 4) << 8;
+    s >>= 4;
     y = tmp >> 16;
     tmp = s << 8;
     x = tmp >> 16;
