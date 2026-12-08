@@ -3,6 +3,7 @@
 
 #pragma push
 #pragma optimization_level 3
+#pragma opt_auto_inline off
 void func_0206ed38(void)
 {
     extern u8 *data_021600e8;
@@ -108,12 +109,12 @@ void func_0206ed38(void)
     typedef struct { s8 v[3]; } Bytes3;
     typedef struct { Triple v[8]; } Triples8;
     typedef struct { Pose v[8]; } Poses8;
-    register s32 one = 1;
-    register Scheduled *scheduled;
-    register Effect *e;
+    s32 one = 1;
+    Scheduled *scheduled;
+    Effect *e;
     Effect *next;
-    register u32 *rng;
-    register Particle *p;
+    u32 *rng;
+    Particle *p;
     u32 childType;
     Pairs3 copy0990;
     Quads16 copy0bc0;
