@@ -71,7 +71,7 @@ extern s32 func_020027d4(s32, s32, s32);
 #pragma opt_propagation off
 
 #pragma push
-#pragma opt_register_coloring off
+#pragma opt_coalesce off
 void func_0211a8ac(void *oam0, void *tex0, void *image, void *palette, s32 *uv)
 {
   SpriteTex_1a8ac *tex = tex0;
