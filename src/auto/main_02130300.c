@@ -78,7 +78,7 @@ void func_02130300(void *bs, u8 *hdr, s32 bit_alloc[][32], s32 scalefactor[][3][
         }
         else
         {
-          s32 steps = entry[0];
+          long steps = entry[0];
           s32 code = func_0212f3fc(bs, entry[1]);
           if (steps == 3)
           {
