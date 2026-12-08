@@ -45,8 +45,6 @@ extern int func_02124e60(void);
 
 #pragma opt_propagation off
 
-#pragma push
-#pragma scheduling off
 void func_02124a1c(u8 *arg0) {
     s32 data[19];
     register s32 zero = 0;
