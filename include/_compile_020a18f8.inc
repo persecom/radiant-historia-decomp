@@ -224,11 +224,11 @@ void func_020a18f8(void)
         }
         touchState = data_02162908[2];
         tx = data_02162908[0];
+        pos[0] = tx;
+        pos[2] = touchState;
         ty = data_02162908[1];
         extra = data_02162908[3];
-        pos[0] = tx;
         pos[1] = ty;
-        pos[2] = touchState;
         pos[3] = extra;
         if (touchState == 1)
         {
