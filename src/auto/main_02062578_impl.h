@@ -639,7 +639,7 @@
                 }
                 o = *(u8 **)(o + 0x16c);
             }
-            if (func_020ddb00(0) == NULL || func_020ddab4(1) == NULL) {
+            if (func_020ddb00(zero) == NULL || func_020ddab4(one) == NULL) {
                 *(u16 *)(*(u8 **)*pg + 2) = 9;
                 func_020d0a40(0xd);
             }
