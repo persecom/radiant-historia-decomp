@@ -32,13 +32,12 @@ static inline u32 texcoord_0211fda4(s16 s,s16 t) {
 return (u16)s|((u32)(u16)t<<16);
 }
                       static inline u32 texcoord_021200f4(s32 s, s32 t) {
-    s32 y, x, s4;
-    y = t >> 4;
-    y = y << 8;
+    register s32 s4;
+    s32 y, x;
+    y = (t >> 4) << 8;
     s4 = s >> 4;
-    y = y >> 16;
-    x = s4 << 8;
-    x = x >> 16;
+    y >>= 16;
+    x = (s4 << 8) >> 16;
     return (u16)x | ((u32)(u16)y << 16);
 }
 static inline u8 *dict_entry_0211fda4(u8 *dict,u32 index) {
