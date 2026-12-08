@@ -311,16 +311,16 @@
                 work[0x6c] = info[0x1e];
             }
         }
-        if (work[0x6c] == 0) {
-            if (work[0x3b] == 0) {
-                work[0x3b] = one;
-            }
-            if (*(u32 *)(ctx + 0x24) == 0x3c) {
-                *(u32 *)(work + 0xc) = 4;
-            }
-        } else {
-            *(u32 *)(work + 0xc) = 4;
-        }
+                  if (work[0x6c] != 0) {
+              *(u32 *)(work + 0xc) = 4;
+          } else {
+              if (work[0x3b] == 0) {
+                  work[0x3b] = one;
+              }
+              if (*(u32 *)(ctx + 0x24) == 0x3c) {
+                  *(u32 *)(work + 0xc) = 4;
+              }
+          }
         break;
     }
 
