@@ -237,17 +237,17 @@ void func_020a18f8(void)
       fp[0x206] &= ~4;
       {
                 s32 sound;
-        u16 extra;
-        u16 ty;
-        u16 tx;
         u16 touchState;
+        u16 tx;
+        u16 ty;
+        u16 extra;
         if (flag != 1)
         {
           goto selection;
         }
         touchState = data_02162908[2];
-        tx = data_02162908[0];
         ty = data_02162908[1];
+        tx = data_02162908[0];
         extra = data_02162908[3];
         pos[0] = tx;
         pos[1] = ty;
