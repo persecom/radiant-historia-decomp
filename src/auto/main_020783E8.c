@@ -65,8 +65,13 @@ extern u16 data_021628fa[];
 extern s32 func_02044c98(void);
 extern void func_02002128(void *, void *, void *);
 extern void func_020020f8(void *, void *, void *);
+static inline u8 rect_hit_020783e8(s32 tx, s32 ty, s32 x0, s32 x1, s32 y0, s32 y1)
+{
+    return (u8) ((((tx >= x0) && (tx <= x1)) && (ty >= y0)) && (ty <= y1));
+}
 #pragma push
-#pragma opt_schedule off
+#pragma opt_lifetimes off
+#pragma opt_register_coloring off
 void func_020783e8(u8 *arg0)
 {
   u8 *p00ac;
@@ -90,7 +95,7 @@ void func_020783e8(u8 *arg0)
     flags = *((u32 *) (data_02160200 + 0x34));
     tx = *((s16 *) (&data_02162908[0]));
     ty = *((s16 *) (&data_02162908[1]));
-    if ((flags & 0x10) && (u8) ((((tx >= 0xe0) && (tx <= 0x100)) && (ty >= 0xa0)) && (ty <= 0xc0)))
+    if (((flags & 0x10) != 0) && (u8) ((((tx >= 0xe0) && (tx <= 0x100)) && (ty >= 0xa0)) && (ty <= 0xc0)))
     {
       *((u32 *) (arg0 + new_var)) |= 0x400000;
       return;
