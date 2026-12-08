@@ -25,7 +25,6 @@ extern u8 *data_02160204;
 extern u32 D_0203FD08_a9c, D_0203FD08_aa0, D_0203FD08_aa4, D_0203FD08_aa8, D_0203FD08_ac0, D_0203FD08_ac8, D_0203FD08_acc, D_0203FD08_ad0, D_0203FD08_ad4, D_0203FD08_ad8, D_0203FD08_adc;
 #pragma push
 #pragma optimization_level 3
-#pragma scheduling off
 u32 func_0203fd08(void) {
     typedef struct { u32 x, y, z; } Vec;
     Vec zvec;
@@ -60,7 +59,7 @@ u32 func_0203fd08(void) {
     u32 two = 2;
     func_0200781c();
     func_02007904();
-    data_0216bf84 = 0;
+    data_0216bf84 = zero;
     data_02162830 = 0x1e;
     mgr = data_02160204;
     data_02162868 = one;
