@@ -67,10 +67,10 @@ extern void func_02117be0(void *,s32);
 extern void *func_021176b0(void *,u16);
 extern void func_02118eec(void *,s32),func_02118ed0(void *,s32,s32),func_02118eb4(void *,u16),func_02118e94(void *,s32,s32);
 static inline void ProjectSpritePosition(const s32 *pos,s32 *outX,s32 *outY) {
+  const s32 *m=data_02170248;
   s32 x,y,z;
   s32 px,py,sx,sy;
   long long inv;
-  const s32 *m=data_02170248;
   x=m[9]+(s32)(((long long)pos[0]*m[0]+(long long)pos[1]*m[3]+(long long)pos[2]*m[6])>>12);
   y=m[10]+(s32)(((long long)pos[0]*m[1]+(long long)pos[1]*m[4]+(long long)pos[2]*m[7])>>12);
   z=m[11]+(s32)(((long long)pos[0]*m[2]+(long long)pos[1]*m[5]+(long long)pos[2]*m[8])>>12);
