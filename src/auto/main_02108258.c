@@ -6,6 +6,7 @@ typedef struct { u32 a, pad, b; } Pair8_02108258;
 typedef struct { u8 _0[0x48]; volatile u32 x; u32 _4c; volatile u32 z; u32 dx; u32 _58; u32 dz; } S02108258;
 extern void func_02002274(void *, void *);
 static inline void setvec_02108258(Vec_02108258 *v, Vec_02108258 *w, s32 z, s32 x) { v->x=x; v->z=z; func_02002274(v,w); }
+static inline void copynorm_02108258(u8 *p, u32 x, u32 z) { u8 *d=p+0x54; *(u32*)d=x; *(u32*)(d+8)=z; func_02002274(d,d); }
 extern char data_021559b0[], data_021559b8[];
 extern u8 data_02161198[], data_021612c8[], data_02161230[];
 extern u32 data_02162834[];
@@ -68,10 +69,22 @@ extern s32 func_02108258(u32);
 #pragma push
 #pragma optimization_level 4
 
-#pragma push
-#pragma opt_common_subs off
-s32 func_02108258(u32 arg0){u8 *p=(u8 *)arg0;u8 *q=p+0x54;u32 x,z;func_02002128(p+0x20,p+0x14,p+0x48);func_02002274(p+0x48,p+0x48);x=*(volatile u32 *)(p+0x48);z=*(volatile u32 *)(p+0x50);*(u32 *)(p+0x54)=x;*(u32 *)(p+0x5c)=z;func_02002274(q,q);}
-#pragma pop
+#pragma opt_register_coloring off
+#pragma opt_dead_code off
+s32 func_02108258(u32 arg0) {
+    u8 *p = (u8 *)arg0;
+    u32 x;
+    u32 z;
+    u32 *out;
+    func_02002128(p + 0x20, p + 0x14, p + 0x48);
+    func_02002274(p + 0x48, p + 0x48);
+    x = *(volatile u32 *)(p + 0x48);
+    z = *(volatile u32 *)(p + 0x50);
+    out = (u32 *)(p + 0x54);
+    out[0] = x;
+    out[2] = z;
+    func_02002274(out, out);
+}
 extern void func_0210c35c(void *, u32, u32, u32);
 extern void func_0210a76c(void *);
 extern void func_0210aa14(void *);
