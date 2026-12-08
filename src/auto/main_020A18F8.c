@@ -252,6 +252,7 @@ void func_020a18f8(void)
       {
         s32 sound;
         u16 touchState;
+        u16 tx;
         u16 ty;
         u16 extra;
         if (flag != 1)
@@ -259,18 +260,18 @@ void func_020a18f8(void)
           goto selection;
         }
         touchState = data_02162908[2];
-        flag = data_02162908[0];
         ty = data_02162908[1];
+        tx = data_02162908[0];
         extra = data_02162908[3];
-        pos[0] = (u16)flag;
+        pos[0] = tx;
         pos[1] = ty;
         pos[2] = touchState;
         pos[3] = extra;
         if (touchState == 1)
         {
           p[0x1f3] |= 2;
-          ix = (s16)flag;
-          iy = (s16)ty;
+          ix = (s16) tx;
+          iy = (s16) ty;
           x6 = 1;
         }
         else if ((data_021626a8 & 0x100) && ((*((s32 *) (p + 0x230))) == 1))
