@@ -5,7 +5,7 @@
     u8 **pw = &data_02160258;
     s32 flag;
     s32 two;
-    register unsigned long i;
+    s32 i;
     s32 transition, delay;
 
     if (*(u32 *)(work + 0xc) == 1) {
