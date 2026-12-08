@@ -21,6 +21,7 @@
   extern void func_020da8c0(u8 *, s32);
   extern void func_02060560(u8 *);
   extern void actor_set_anim_state(void *, s32, s32);
+  u8 **new_var4;
   extern void func_0202bfa8(u8 *, s32);
   extern void func_02032ff8(u8 *, s32);
   extern void func_02022584(u8 *, u16, s8, s16, s16, s16, s16);
