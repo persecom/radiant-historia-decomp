@@ -680,7 +680,7 @@ void func_02062578(void) {
         (*pg)[0x10b]++;
         if ((*pg)[0x10b] > 0x20) {
             (*pg)[0x10b] = zero;
-            (*pg)[0x10a] |= 1;
+            (*pg)[0x10a] |= one;
             *(u32 *)(work + 0xc) = 0xf;
         }
         break;
