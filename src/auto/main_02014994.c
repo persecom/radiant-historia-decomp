@@ -20,11 +20,11 @@ static inline long long format_arg_ll(u8 **p) { *p+=8;return *(long long *)(*p-8
 static inline unsigned long long format_arg_ull(u8 **p) { *p+=8;return *(unsigned long long *)(*p-8); }
 static inline double format_arg_double(u8 **p) { *p+=8;return *(double *)(*p-8); }
 static inline long double format_arg_ldouble(u8 **p) { *p+=8;return *(long double *)(*p-8); }
-typedef struct { u8 c[5]; } FormatText5;
-typedef struct { u8 c[4]; } FormatText4;
-static inline void format_copy5(u8 *dst,u8 *src) { *(FormatText5*)dst=*(FormatText5*)src; }
-static inline void format_copy4(u8 *dst,u8 *src) { *(FormatText4*)dst=*(FormatText4*)src; }
-extern u8 data_02145e54[],data_02145e5c[],data_02145e64[],data_02145e68[],data_02145e6c[],data_02145e74[],data_02145e7c[],data_02145e80[];
+typedef struct { u8 c[2]; } FormatText2;
+typedef struct { FormatText2 lo, hi; u8 last; } FormatText5;
+typedef struct { FormatText2 lo, hi; } FormatText4;
+extern FormatText5 data_02145e54,data_02145e5c,data_02145e6c,data_02145e74;
+extern FormatText4 data_02145e64,data_02145e68,data_02145e7c,data_02145e80;
 extern const u16 data_0213eb14[];
 static inline s32 format_upper(s32 c) { if ((u32)c>=128) return 0; return data_0213eb14[c]&0x200; }
 extern void func_02019580(void *,double,void *);
@@ -46,6 +46,7 @@ s32 sign,alternate,conversion,precision;
 precision=spec.precision;conversion=spec.conversion;alternate=spec.alternate;sign=spec.sign;
 u8 *p=0,*q;
 s32 zero=0,pad=32,i,j,whole,frac,exp;
+register u8 *copySrc asm("r3");
 if(precision>509)return p;
 fmt[0]=0;*(s16*)(fmt+2)=pad;
 func_02019580(fmt,value,&num);
@@ -55,11 +56,11 @@ pad='0';
 switch(num.digits[0]){
 case '0':num.exponent=0;break;
 case 'I':
-if(value<0.0){p=(u8*)((u32)end-5);if((u32)conversion>=128?0:data_0213eb14[conversion]&0x200){*(FormatText5*)p=*(FormatText5*)data_02145e54;return p;}else{*(FormatText5*)p=*(FormatText5*)data_02145e5c;return p;}}
-p=(u8*)((u32)end-4);if((u32)conversion>=128?0:data_0213eb14[conversion]&0x200){*(FormatText4*)p=*(FormatText4*)data_02145e64;return p;}else{*(FormatText4*)p=*(FormatText4*)data_02145e68;return p;}
+if(value<fmt[0]){p=(u8*)((u32)end-5);if((u32)conversion>=128?0:data_0213eb14[conversion]&0x200){copySrc=(u8*)&data_02145e54;*(FormatText5*)p=*(FormatText5*)copySrc;return p;}else{copySrc=(u8*)&data_02145e5c;*(FormatText5*)p=*(FormatText5*)copySrc;return p;}}
+p=(u8*)((u32)end-4);if((u32)conversion>=128?0:data_0213eb14[conversion]&0x200){copySrc=(u8*)&data_02145e64;*(FormatText4*)p=*(FormatText4*)copySrc;return p;}else{copySrc=(u8*)&data_02145e68;*(FormatText4*)p=*(FormatText4*)copySrc;return p;}
 case 'N':
-if(num.sign){p=(u8*)((u32)end-5);if((u32)conversion>=128?0:data_0213eb14[conversion]&0x200){*(FormatText5*)p=*(FormatText5*)data_02145e6c;return p;}else{*(FormatText5*)p=*(FormatText5*)data_02145e74;return p;}}
-p=(u8*)((u32)end-4);if((u32)conversion>=128?0:data_0213eb14[conversion]&0x200){*(FormatText4*)p=*(FormatText4*)data_02145e7c;return p;}else{*(FormatText4*)p=*(FormatText4*)data_02145e80;return p;}
+if(num.sign){p=(u8*)((u32)end-5);if((u32)conversion>=128?0:data_0213eb14[conversion]&0x200){copySrc=(u8*)&data_02145e6c;*(FormatText5*)p=*(FormatText5*)copySrc;return p;}else{copySrc=(u8*)&data_02145e74;*(FormatText5*)p=*(FormatText5*)copySrc;return p;}}
+p=(u8*)((u32)end-4);if((u32)conversion>=128?0:data_0213eb14[conversion]&0x200){copySrc=(u8*)&data_02145e7c;*(FormatText4*)p=*(FormatText4*)copySrc;return p;}else{copySrc=(u8*)&data_02145e80;*(FormatText4*)p=*(FormatText4*)copySrc;return p;}
 
 }
 num.exponent+=(s16)(num.length-1);
@@ -117,8 +118,6 @@ break;
 }
 return p;
 }
-#pragma pop
-#pragma pop
 u8 *func_02014100(s64, u8 *, FormatSpec);
 u8 *func_02013eb0(s32, u8 *, FormatSpec);
 u8 *func_020143d4(double, u8 *, FormatSpec);
