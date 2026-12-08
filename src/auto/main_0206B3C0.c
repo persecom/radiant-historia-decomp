@@ -15,10 +15,10 @@ void func_0206b3c0(u8*arg){
 #define RH_P func_021167f0(arg+0x54,entry);
 #define RH_RET func_021167f0(data_021600e8+0x48,arg);return;
 #define RH_END(C,D)*(u16*)(arg+0x1c)=C;*(u16*)(arg+0x26)=D;RH_RET
-#define RH_LF(N,A,C) RH_T(N,A) for (i=0;i < C;i++) { RH_N(i) RH_F(A) RH_X RH_G(i) RH_P }
-#define RH_L(N,A,C) RH_T(N,A) for (i=0;i < C;i++) { RH_N(i) RH_F(A) RH_G(i) RH_P }
-#define RH_C(N,A,C,D) { RH_L(N,A,C) RH_END(i,D) }
-#define RH_CF(N,A,C,D) { RH_LF(N,A,C) RH_END(i,D) }
+#define RH_LF(N,A,C) RH_T(N,A) for (j=0;j < C;j++) { RH_N(j) RH_F(A) RH_X RH_G(j) RH_P }
+#define RH_L(N,A,C) RH_T(N,A) for (j=0;j < C;j++) { RH_N(j) RH_F(A) RH_G(j) RH_P }
+#define RH_C(N,A,C,D) { RH_L(N,A,C) RH_END(j,D) }
+#define RH_CF(N,A,C,D) { RH_LF(N,A,C) RH_END(j,D) }
 #define RH_R(R,N) { u32 seed=data_0216263c[1]*data_0216263c[0]+data_0216263c[2];R=(u16)(((seed >> 16)*(u16)(N)) >> 16);data_0216263c[0]=seed;}
 #define RH_RANGE(R) { u32 seed=data_0216263c[1]*data_0216263c[0]+data_0216263c[2];u32 r=seed;data_0216263c[0]=seed;if((u16)twice!=0)r=(r>>16)*width;R=(u16)(r>>16);}
 typedef struct{u32 x,y,z;}Vec12;
