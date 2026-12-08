@@ -66,7 +66,10 @@ extern long long func_02001fd0(void);
 extern s32 func_0210c2f4(void *, void *);
 extern void func_021098ac(void *);
 static inline s32 DotShift12_02067744(s32 a, s32 ma, s32 b, s32 mb, s32 c, s32 mc) {
-    return (s32)(((long long)a * ma + (long long)b * mb + (long long)c * mc) >> 12);
+    long long r = (long long)a * ma;
+    r += (long long)b * mb;
+    r += (long long)c * mc;
+    return (s32)(r >> 12);
 }
 static inline void ProjectOwner_02067744(s32 ox, s32 oy, s32 oz, s32 *outX, s32 *outY) {
     const s32 *m = data_02170248, *p = data_02170204;
@@ -99,7 +102,7 @@ void func_02067744(void)
     u32 count = 5;
     u16 *dst = (u16 *)table;
     u16 *src = data_0213fc78;
-    u8 *owner;
+    register u8 *owner asm("r5");
     s32 signY;
 
     owner = *(u8 **)(data_021600e8 + 0x48);
@@ -125,7 +128,8 @@ void func_02067744(void)
             signY = ~0;
 
         if (link) {
-            u8 *part = *(u8 **)(owner + 0x54);
+            register u8 *part asm("r6");
+            part = *(u8 **)(owner + 0x54);
             while (part) {
                 draw = 1;
                 *((volatile u32 *)0x040004a4) =
@@ -198,8 +202,8 @@ void func_02067744(void)
                             inv = func_02001fd0();
                             sy = (s32)((inv * py + 0x80000000LL) >> 32);
                             sy = (sy + 4096) >> 1;
-                            t = sy << 6;
-                            t = t + (sy << 7);
+                            t = sy << 7;
+                            t = t + (sy << 6);
                             t = (t + 2048) >> 12;
                             screenY = 192 - t;
                             {
@@ -259,8 +263,8 @@ void func_02067744(void)
                             s32 t;
                             s32 sx;
                             sy = (sy + 4096) >> 1;
-                            t = sy << 6;
-                            t = t + (sy << 7);
+                            t = sy << 7;
+                            t = t + (sy << 6);
                             sx = (s32)((inv * px + 0x80000000LL) >> 32);
                             sx = (sx + 4096) >> 1;
                             half = half / 2;
