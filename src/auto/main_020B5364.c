@@ -78,7 +78,7 @@ s32 func_020b5364(void) {
   if(func_0210cc54(data_02150d38)){func_0210968c(3,dark,func_0210cd90(30));return 1;}
   if(func_0210cc54(data_02150d3c)){func_0210968c(3,16,func_0210cd90(30));return 1;}
   if(func_0210cc54(data_02150d48)){func_0210968c(1,0,func_0210cd90(30));return 1;}
-  if(func_0210cc54(data_02150d4c)){func_0210968c(1,-16,func_0210cd90(30));return 1;}
+  if(func_0210cc54(data_02150d4c)){func_0210968c(1,dark,func_0210cd90(30));return 1;}
   if(func_0210cc54(data_02150d54)){func_0210968c(2,0,func_0210cd90(30));return 1;}
   if(!func_0210cc54(data_02150d58))return 0;
   func_0210968c(2,~15,func_0210cd90(30));return 1;
