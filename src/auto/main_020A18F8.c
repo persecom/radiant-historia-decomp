@@ -254,12 +254,12 @@ void func_020a18f8(void)
         {
           goto selection;
         }
-        snap.x = data_02162908[0];
-        pos[0] = snap.x;
-        snap.y = data_02162908[1];
-        pos[1] = snap.y;
-        snap.extra = data_02162908[3];
         snap.state = data_02162908[2];
+        snap.y = data_02162908[1];
+        snap.x = data_02162908[0];
+        snap.extra = data_02162908[3];
+        pos[0] = snap.x;
+        pos[1] = snap.y;
         pos[2] = snap.state;
         pos[3] = snap.extra;
         if (snap.state == 1)
