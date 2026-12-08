@@ -37,7 +37,6 @@ void func_020fcea0(void) {
     s32 i;
     s32 ndigits;
     s32 x;
-    s32 msgId;
     if (data_02160c74[1] == NULL) {
         return;
     }
