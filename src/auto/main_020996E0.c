@@ -1,5 +1,4 @@
 /* 1 function from 0x020996E0 to 0x0209A548 (main), found by ds-decomp. */
-/* extract-probe */
 #include "common.h"
 
 extern u8 *data_02160120;
