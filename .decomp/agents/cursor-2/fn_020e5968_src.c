@@ -84,7 +84,7 @@ extern u8 * func_020e1ccc();
   u8 *ui=data_02160110;
   u8 *p=data_02160a74;
   u8 mode=(*(u8 *)((u8 *)(data_02160260)+(0x95)));
-  register signed char zero=0;
+  s32 zero=0;
   s32 one=1;
   s32 tw=2;
   s32 count=zero;
