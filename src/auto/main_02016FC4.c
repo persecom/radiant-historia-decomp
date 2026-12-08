@@ -8,6 +8,7 @@ extern s32 data_02160034;
 #pragma push
 #pragma optimization_level 4
 #pragma opt_propagation off
+#pragma opt_lifetimes off
 f64 func_02016fc4(s32 arg0, void *arg1, void *arg2, s32 *arg3, s32 *arg4) {
     typedef s32 (*Reader)(void *, s32, s32);
     typedef struct {
