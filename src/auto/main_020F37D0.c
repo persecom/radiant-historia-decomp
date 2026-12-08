@@ -89,9 +89,9 @@ static inline void ProjectSpritePosition(const s32 *pos,s32 *outX,s32 *outY) {
       z = m[11] + (s32)(az >> 12);
     }
   }
-  func_02002028(p[15]+(s32)(((long long)y*p[3]+(long long)x*p[7]+(long long)z*p[11])>>12));
-  px=p[12]+(s32)(((long long)y*p[0]+(long long)x*p[4]+(long long)z*p[8])>>12);
-  py=p[13]+(s32)(((long long)y*p[1]+(long long)x*p[5]+(long long)z*p[9])>>12);
+  func_02002028(p[15]+(s32)(((long long)y*p[7]+(long long)x*p[3]+(long long)z*p[11])>>12));
+  px=p[12]+(s32)(((long long)y*p[4]+(long long)x*p[0]+(long long)z*p[8])>>12);
+  py=p[13]+(s32)(((long long)y*p[5]+(long long)x*p[1]+(long long)z*p[9])>>12);
   inv=func_02001fd0();
   sy=(s32)((inv*py+0x80000000LL)>>32);
   sy=(sy+4096)>>1;
