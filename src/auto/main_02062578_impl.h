@@ -706,10 +706,10 @@
         break;
     }
     func_0205b01c();
-    for (i = 0; i < 3; i++) {
-                  u8 *entry = func_020d3fac(i);
-        if (entry[7] & 1) {
-            u8 *o = func_020dda2c(i);
+          for (i = 0; i < 3; i = (u8)(i + 1)) {
+          u8 *entry = func_020d3fac((u8)i);
+          if (entry[7] & 1) {
+              u8 *o = func_020dda2c((u16)i);
             if (o != NULL) {
                 u8 *info = *(u8 **)(o + 0x118);
                 *(s16 *)(info + 0x5a) += 3;
