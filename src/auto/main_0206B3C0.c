@@ -53,7 +53,6 @@ register u8 **fieldMgr=&data_021600e8;
 register s32 z0=0;
 register s32 six=6;
 register s32 one=1;
-(void)lcg;(void)fieldMgr;(void)z0;(void)six;(void)one;
 RH_E(42,13ffdc)
 RH_E(18,13fe84)
 RH_E(30,13fee0)
