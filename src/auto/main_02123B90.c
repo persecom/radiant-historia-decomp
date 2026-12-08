@@ -7,10 +7,6 @@ static inline void ScalePair_02123da4(s32 scale, u32 *a, u32 *b) {
  s32 y=((s64)scale*(s32)*b)>>12;
  *a=x;*b=y;
 }
-static inline s32 ScaleMul_02123b90(s32 v, volatile s32 *s) {
- s64 p=(s64)v*(*s);
- return (s32)(p>>12);
-}
 extern u8 *data_02170460;
 extern s32 data_02171270[],data_02171274[],data_02171278[];
 
@@ -105,12 +101,10 @@ void func_02123b90(u32 *out, s32 *in, u8 *p, u32 flags)
     *((volatile s32 *) (((u8 *) data_02171270) + (dst * 24))) = (((s64) w) * (*((volatile s32 *) (((u8 *) data_02171270) + (src * 24))))) >> 12;
     {
       s32 b = in[4];
-      unsigned long long product;
       s32 c = in[5];
-      product = (s64)b * *((volatile s32 *)(next + src * 24));
-      *((volatile s32 *)(next + dst * 24)) = product >> 12;
+      *((volatile s32 *)(next + dst * 24)) = ScaleMul_02123b90(b, (volatile s32 *)(next + src * 24));
       u32 *o4 = out + 4;
-      *((volatile s32 *) (((u8 *) data_02171278) + (dst * 24))) = (((s64) c) * (*((volatile s32 *) (((u8 *) data_02171278) + (src * 24))))) >> 12;
+      *((volatile s32 *) (((u8 *) data_02171278) + (dst * 24))) = ScaleMul_02123b90(c, (volatile s32 *)(((u8 *) data_02171278) + (src * 24)));
       func_02008e38(((u8 *) data_02171264) + (src * 24), o4, 24);
     }
   }
