@@ -68,10 +68,11 @@ void func_021241f0(s32 *out, u8 *p) {
     out[12] = ((s32) ((a - (((s64) ss) * y)) >> 8)) + (w2 << 15);
     out[13] = ((s32) (((((s64) ys) * x) + (((s64) cy) * y)) >> 8)) + (h2 << 15);
   }
-  out[4] = ((-ss) * func_02001ff4()) >> 12;
-}
-#pragma push
-#pragma opt_lifetimes on
+     out[4] = ((-ss) * func_02001ff4()) >> 12;
+ }
+ #pragma pop
+ #pragma push
+ #pragma opt_lifetimes on
 #pragma opt_coalescing on
 void func_021242e4(s32 *arg0, u8 *arg1)
 {
@@ -86,12 +87,12 @@ func_02002058(w,h);
 u16 h2=*(u16 *)(arg1+0x2e);
 s32 w2=*(u16 *)(arg1+0x2c);
 s16 c=*(s16 *)(arg1+0x22);
-s32 y=-h2<<11;
+u32 y=-h2<<11;
 s16 s=*(s16 *)(arg1+0x20);
-u32 x=-w2<<11;
-s64 a=(s64)c*(s32)x;
-s64 b=(s64)s*(s32)x+(s64)c*y;
-a-=y*(s64)s;
+s32 x=-w2<<11;
+s64 a=(s64)c*x;
+s64 b=(s64)s*x+(s64)c*(s32)y;
+a-=(s32)y*(s64)s;
 arg0[12]=(s32)(a>>8)+(w2<<15);
 arg0[13]=(s32)(b>>8)+(h2<<15);
 }
