@@ -415,8 +415,7 @@ s32 func_0202318c(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
         break;
       }
                       case 0x72:
-        new_var = ((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x78;
-  
+
       case 0x73:
 
     case 0x82:
