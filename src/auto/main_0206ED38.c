@@ -109,12 +109,12 @@ void func_0206ed38(void)
     typedef struct { s8 v[3]; } Bytes3;
     typedef struct { Triple v[8]; } Triples8;
     typedef struct { Pose v[8]; } Poses8;
-    s32 one = 1;
-    Scheduled *scheduled;
-    Effect *e;
+    register s32 one = 1;
+    register Scheduled *scheduled;
+    register Effect *e;
     Effect *next;
-    u32 *rng;
-    Particle *p;
+    register u32 *rng;
+    register Particle *p;
     u32 childType;
     Pairs3 copy0990;
     Quads16 copy0bc0;
