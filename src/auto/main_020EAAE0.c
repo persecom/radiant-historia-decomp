@@ -37,8 +37,7 @@ extern void func_02002028(s32);
 extern s64 func_02001fd0(void);
 static inline void ProjectRenderPosition(const Vec_EAAE0 *pos,s32 *outX,s32 *outY){
 const s32 *m=data_02170248,*p=data_02170204;
-register s32 z,y;
-s32 x,py,px,sy,sx;
+s32 z,y,x,py,px,sy,sx;
 s64 inv;
 x=m[9]+(s32)(((s64)pos->x*m[0]+(s64)pos->y*m[3]+(s64)pos->z*m[6])>>12);
 y=m[10]+(s32)(((s64)pos->x*m[1]+(s64)pos->y*m[4]+(s64)pos->z*m[7])>>12);
@@ -96,7 +95,7 @@ void func_020ebc94(void *,u16,s32);
 #pragma opt_propagation off
 
 #pragma push
-#pragma opt_strength_reduction off
+#pragma opt_cse off
 void func_020eaae0(void)
 {
   Vec_EAAE0 pos;
@@ -254,7 +253,7 @@ void func_020eaae0(void)
         {
           *((u16 *) (node + 0x88)) = 31;
         }
-        *((volatile u32 *) 0x04000480) = *((u16 *) (node + 0x88));
+        *((volatile u32 *) ((u8 *) 0x040004a4 - 0x24)) = *((u16 *) (node + 0x88));
         func_0211a4c0(data_021612c8, 0, 0);
         func_0211a4d4(data_021612c8, *((void **) ((*((u8 **) (obj + 0x58))) + 0x10)), *((void **) ((*((u8 **) (obj + 0x58))) + 0x14)));
         func_02119da4(data_021612c8);
