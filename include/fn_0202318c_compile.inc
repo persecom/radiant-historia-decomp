@@ -706,16 +706,16 @@
 
     case 0x9e:
 
-    case 0x1a3:
-    {
-      u32 mask;
-      u16 id;
-      s32 index;
-      s32 bits;
-      u8 *list;
-      u8 *node;
-      s32 chance;
-      s32 resist;
+          case 0x1a3:
+      {
+        u32 mask;
+        u16 id;
+        s32 index;
+        u16 bits;
+        u8 *list;
+        u8 *node;
+        s32 chance;
+        s32 resist;
       switch (op)
       {
         case 0x87:
