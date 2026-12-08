@@ -68,13 +68,6 @@ void func_0203d864(u32 *position) {
 
 extern u16 gCameraYaw;
 extern void func_02052328(void);
-static inline void call_0203d864_with(u32 x, u32 y, u32 z) {
-    u32 args[3];
-    args[0] = x;
-    args[1] = y;
-    args[2] = z;
-    func_0203d864(args);
-}
 #pragma push
 #pragma opt_dead_code off
 void func_0203d8a8(u32 *arg0)
