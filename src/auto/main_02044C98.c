@@ -83,21 +83,21 @@ extern u8 data_02146334[];
 #pragma optimization_level 4
 
 #pragma push
-#pragma optimization_level 4
-#pragma opt_scheduling off
-#pragma opt_lifetimes off
-#pragma opt_propagation off
+#pragma opt_lifetimes on
 u8 func_02044c98(void)
 {
   u8 *p = data_021600a8[1];
   u8 *q = *((u8 **) (p + 0x68));
+  s32 xmin, xmax, ymin, b;
+  {
+    s32 a = *((s32 *) (q + 0xfc));
+    xmin = a - 0x10;
+    xmax = a + 0x10;
+    b = *((s32 *) (q + 0x100));
+    ymin = b - 0x20;
+  }
   s32 y = data_02162908[1];
-  s32 a = *((s32 *) (q + 0xfc));
-  s32 b = *((s32 *) (q + 0x100));
-  s32 xmin = a - 0x10;
-  s32 xmax = a + 0x10;
   s32 x = data_02162908[0];
-  s32 ymin = b - 0x20;
   return (((x >= xmin) && (x <= xmax)) && (y >= ymin)) && (y <= b);
 }
 #pragma pop
