@@ -1,7 +1,5 @@
-#pragma push
-#pragma optimization_level 3
-#pragma opt_scheduling off
-void func_0203447c(u8 *actor) {
+/* temporary compile extract — safe to delete */
+#if 0
 typedef struct { s32 x, y, z; } Vec;
 typedef struct { u16 phase; volatile s16 timer; u8 pad04[4]; u16 flags; u8 pad0a[0xe]; Vec savedActor; Vec savedTarget; } State;
 typedef struct Node { u8 *obj; u8 pad04[0x14]; struct Node *next; } Node;
