@@ -27,16 +27,14 @@ extern void func_0209491c(s32,s32,s32);
 #pragma opt_propagation on
 
 #pragma push
+#pragma opt_lifetimes off
 void func_02095fe8(u8 *arg0) {
+    u8 **gptr = (u8 **)&data_02160110;
+    u8 *group; u8 *sprite;
     u8 *actor;
-    u8 *group;
-    u8 **gptr;
     s16 x, y;
-    s32 thirty;
-    s32 zero;
-    actor = *(u8 **)arg0;
     group = *(u8 **)(*(u8 **)(arg0 + 0x14) + 8);
-    gptr = (u8 **)&data_02160110;
+    actor = *(u8 **)arg0;
     *(u16 *)(*gptr + 0xce) = *(u16 *)group;
     (*gptr)[0xd0] = actor[0x114];
     (*gptr)[0xd1] = ((u8 (*)(u8 *))func_020329d8)(arg0);
@@ -44,11 +42,11 @@ void func_02095fe8(u8 *arg0) {
     func_02093510(group, 6);
     func_02093510(group, 2);
     func_0209353c(0x1e, 0, (s16)(*(s16 *)(group + 0xe) - 2));
-    group = (u8 *)func_02093658(0x1e);
-    x = *(s16 *)(group + 0xc);
-    y = *(s16 *)(group + 0xe);
-    func_02093424(group, 1);
-    func_02093510(group, 0x7b);
+    sprite = (u8 *)func_02093658(0x1e);
+    x = *(s16 *)(sprite + 0xc);
+    y = *(s16 *)(sprite + 0xe);
+    func_02093424(sprite, 1);
+    func_02093510(sprite, 0x7b);
     func_020938b0(func_020936f8((u16)(*(u16 *)(actor + 0x90) + 7), 0x1e, x, y, 0, 4, 0x7b), 0xf, 0x7b);
 }
 #pragma pop
