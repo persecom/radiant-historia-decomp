@@ -2,7 +2,7 @@
 #include "common.h"
 
 #pragma push
-#pragma optimization_level 3
+#pragma optimization_level 4
 #pragma opt_propagation off
 #pragma opt_lifetimes on
 #pragma opt_reorder off
