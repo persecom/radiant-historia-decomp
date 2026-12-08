@@ -31,12 +31,13 @@ extern void func_021205ec(s32, void *, s32);
 static inline u32 texcoord_0211fda4(s16 s,s16 t) {
 return (u16)s|((u32)(u16)t<<16);
 }
-                      static inline u32 texcoord_021200f4(s32 s, s32 t) {
-    s32 ty, sy, y, x;
-    ty = (t >> 4) << 8;
-    sy = s >> 4;
-    y = ty >> 16;
-    x = (sy << 8) >> 16;
+                      static inline s32 texfixed_021200f4(s32 v) {
+    return (s32)((u32)v << 8) >> 16;
+}
+static inline u32 texcoord_021200f4(s32 s, s32 t) {
+    s32 y, x;
+    y = texfixed_021200f4(t);
+    x = texfixed_021200f4(s);
     return (u16)x | ((u32)(u16)y << 16);
 }
 static inline u8 *dict_entry_0211fda4(u8 *dict,u32 index) {
