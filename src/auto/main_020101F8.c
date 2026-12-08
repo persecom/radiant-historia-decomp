@@ -225,10 +225,10 @@ void func_020101f8(void *arg)
     }
   }
   invalid:
-#pragma scheduling off
+#pragma opt_scheduling off
   *((u32 *) (p + 4)) = 0;
   *((u32 *) (p + 0x18)) = 0;
   *((u32 *)*(u8 **)data_0215f120) = 3;
-#pragma scheduling on
+#pragma opt_scheduling on
 }
 #pragma pop
