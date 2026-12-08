@@ -80,7 +80,7 @@ void func_0203909c(u8 *actor)
     case 1: {
         u8 **position = &data_02160258;
         u8 **camera = &data_02160244;
-        const s32 mode = 8;
+        s32 mode = 8;
         if (!(s->flags & 1)) {
             func_020331d0((u8 *)s, one, one);
             actor_set_anim_state(actor, one, zero);
