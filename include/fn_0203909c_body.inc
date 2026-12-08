@@ -497,4 +497,3 @@
     if (next != 0) func_020331b0((u8 *)s, next);
 }
 #pragma pop
-/* placeholder - will fill via copy */
