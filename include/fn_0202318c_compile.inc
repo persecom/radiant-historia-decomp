@@ -911,10 +911,9 @@
       return result;
     }
 
-    case 0x6d:
-    {
-      s32 value;
-      if (func_02022fb0((u8 *) arg1) && (!active))
+          case 0x6d:
+      {
+        if (func_02022fb0((u8 *) arg1) && (!active))
       {
         value = ((*((s32 *) (((u8 *) dst) + 8))) * ((*((s16 *) (((u8 *) arg1) + 6))) + ((*((s16 *) (((u8 *) src) + 0x34))) / 2))) / 100;
         *((s32 *) (((u8 *) dst) + 4)) += value;
