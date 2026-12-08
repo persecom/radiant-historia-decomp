@@ -69,115 +69,46 @@ extern s32 func_0200698c(void);
 
 #pragma push
 #pragma opt_dead_code off
-volatile long long func_0200a348(u8 *arg0, u8 *arg1, u32 *arg2)
-{
-  u8 *new_var;
-  u32 new_var2;
-  while (arg2[0] < (*((u32 *) (arg0 + 0x38))))
-  {
-    u32 entry = *((u32 *) ((arg0 + 0x3c) + (arg2[0] * 4)));
-    arg1[0] = entry;
-    int type = 0xff & entry;
-    new_var2 = entry >> ((8 & 0xFFu) & 0xFFu);
-    u32 offset = new_var2;
-    switch (type)
-    {
-      case 1:
-
-      case 2:
-
-      case 3:
-        new_var = arg0;
-
-      case 4:
-        do
-      {
-      }
-      while (0);
-
-      case 5:
-      {
-        u16 *src = arg0 + offset;
-        u16 *dst = (u16 *) (arg1 + 2);
-        u16 e = src[4];
-        u16 c;
-        u16 b = src[1];
-        u16 d = src[3];
-        u16 a = src[0];
-        entry = 3;
-        dst[4] = e;
-        dst[2] = c;
-        dst[entry] = d;
-        dst[0] = a;
-        dst[1] = b;
-        arg2[0]++;
-        return 1;
-      }
-
-      case 0x10:
-      {
-        u8 *drum = arg0 + offset;
-        while (arg2[1] < ((u32) ((drum[1] - drum[0]) + 1)))
-        {
-          u16 *src = (u16 *) (drum + (arg2[1] * 12));
-          u16 *dst = (u16 *) arg1;
-          u16 f = src[6];
-          u16 e = src[5];
-          u16 d = src[4];
-          u16 c = src[3];
-          u16 b = src[2];
-          u16 a = src[1];
-          dst[3] = (dst[3] = d);
-          dst[5] = f;
-          dst[2] = c;
-          c = src[2];
-          dst[4] = e;
-          dst[1] = (dst[1] = b);
-          dst[0] = a;
-          arg2[1]++;
-          return 1;
-        }
-
-        break;
-      }
-
-      case 0x11:
-      {
-        u8 *key = new_var + offset;
-        while (arg2[1] < 8)
-        {
-          if (key[arg2[1]] == 0)
-          {
-            break;
-            return 0;
-          }
-          entry = arg2[1] * 12;
-          u16 *src = (u16 *) (key + entry);
-          u16 *dst = (u16 *) arg1;
-          u16 f = src[9];
-          u16 e = src[8];
-          u16 d = src[7];
-          u16 c = src[6];
-          u16 b = src[5];
-          u16 a = src[4];
-          dst[5] = f;
-          dst[3] = d;
-          dst[4] = e;
-          dst[0] = a;
-          dst[1] = b;
-          dst[2] = c;
-          arg2[1]++;
-          return 1;
-        }
-
-        break;
-      }
-
-    }
-
-    arg2[0]++;
-    arg2[1] = 0;
+s32 func_0200a348(u8 *bank, u8 *inst, u32 *pos) {
+ while(pos[0] < *(u32 *)(bank+0x38)) {
+  u32 value=*(u32 *)(bank+0x3c+pos[0]*4);
+  s32 type=value&255;
+  u32 offset=value>>8;
+  inst[0]=value;
+  switch(type) {
+  case 1: case 2: case 3: case 4: case 5: {
+   volatile u16 *src=(volatile u16 *)(bank+offset);
+   u16 a=src[0],b=src[1],c=src[2],d=src[3],e=src[4];
+   u16 *dst=(u16 *)(inst+2);
+   dst[0]=a;dst[1]=b;dst[4]=e;dst[2]=c;dst[3]=d;
+   pos[0]++; return 1;
   }
-
+  case 16: {
+   u8 *drum=bank+offset;
+   while(pos[1]<(u32)(drum[1]-drum[0]+1)) {
+    volatile u16 *src=(volatile u16 *)(drum+pos[1]*12+2);
+    u16 a=src[0],b=src[1],c=src[2],d=src[3],e=src[4],f=src[5];
+    u16 *dst=(u16 *)inst;
+    dst[0]=a;dst[1]=b;dst[5]=f;dst[2]=c;dst[3]=d;dst[4]=e;
+    pos[1]++; return 1;
+   } break;
+  }
+  case 17: {
+   u8 *key=bank+offset;
+   while(pos[1]<8) {
+    if(!key[pos[1]]) break;
+    {
+    volatile u16 *src=(volatile u16 *)(key+pos[1]*12+8);
+    u16 a=src[0],b=src[1],c=src[2],d=src[3],e=src[4],f=src[5];
+    u16 *dst=(u16 *)inst;
+    dst[0]=a;dst[1]=b;dst[5]=f;dst[2]=c;dst[3]=d;dst[4]=e;
+    pos[1]++; return 1;
+    }
+   } break;
+  }
+  }
+  pos[0]++;pos[1]=0;
+ }
+ return 0;
 }
 #pragma pop
