@@ -366,7 +366,7 @@ s32 func_0202318c(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
               if (bits & 1)
         {
           value = *((s16 *) (((u8 *) arg1) + 6));
-          *((s16 *) (((u8 *) dst) + 0x5a)) = ((*((s16 *) (((u8 *) dst) + 0x5a))) > value) ? ((*((s16 *) (((u8 *) dst) + 0x5a))) - value) : (0);
+          *((s16 *) (((u8 *) dst) + 0x5a)) = ((*((s16 *) (((u8 *) dst) + 0x5a))) > value) ? ((*((s16 *) (((u8 *) dst) + 0x5a))) - value) : ((*((s16 *) (((u8 *) dst) + 0x5a))));
           if (mode == 0)
           {
             func_020bfd78(0x80, 0x60, 0, 1, value, b, *((u16 *) (((u8 *) b) + 0x90)), 2);
