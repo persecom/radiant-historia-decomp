@@ -29,7 +29,7 @@ extern void func_020ec548(void);
 extern void func_020ec8cc(u8 *, s32, s32);
 
 #pragma push
-#pragma opt_register_coloring off
+#pragma opt_strength_reduction off
 void func_0203909c(u8 *actor)
 {
     extern void func_02035c3c(u8 *, s32);
@@ -55,7 +55,7 @@ void func_0203909c(u8 *actor)
     s32 four = 4;
     u16 two = 2;
     s32 one = 1;
-    register s16 next = zero;
+    s16 next = zero;
     Vec_3909C pos;
 
     switch (s->phase) {
@@ -77,10 +77,10 @@ void func_0203909c(u8 *actor)
         next = one;
         break;
     }
-          case 1: {
-          u8 **position = &data_02160258;
-          u8 **camera = &data_02160244;
-          s32 mode = four * 2;
+    case 1: {
+        u8 **position = &data_02160258;
+        u8 **camera = &data_02160244;
+        const s32 mode = 8;
         if (!(s->flags & 1)) {
             func_020331d0((u8 *)s, one, one);
             actor_set_anim_state(actor, one, zero);
