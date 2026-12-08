@@ -83,8 +83,8 @@ if(out==&temp) {dst->x=temp.x;dst->y=temp.y;}
       s32 ry = y % 32;
       s32 bx = x / 32;
       s32 rx = x % 32;
-      s32 bw = bx == width / 32 ? width % 32 : 32;
-      s32 bh = by == height / 32 ? height % 32 : 32;
+             s32 bh = by == height / 32 ? height % 32 : 32;
+       s32 bw = bx == width / 32 ? width % 32 : 32;
       return rx + (by * (width * 32) + bx * (bh * 32) + bw * ry);
   }
 extern void func_02006dc4(void *, u32);
@@ -275,7 +275,7 @@ void func_0211b584(s32 background, s32 mapFormat, u32 colorMode, u32 width, u32 
 #pragma optimization_level 4
 void func_0211b614(void *dst, void *src, s32 sx, s32 sy, s32 dx, s32 dy, s32 dw, s32 dh, s32 w, s32 h) {
     s32 ey = sy + h;
-    u16 * const p = (u16 *)src + 6;
+    register u16 *p = (u16 *)src + 6;
     s32 ex = sx + w;
     s32 sh = (u32)*(u16 *)((u8*)src+2) >> 3;
     s32 sw = (u32)*(u16 *)src >> 3;
@@ -382,7 +382,7 @@ void func_0211bb3c(const s32 *m, u32 *sprite, const Vec2_bb3c *translation) {
     Vec2_bb3c pos;
     s16 x = (s16)((*sprite & 0x1ff0000) >> 16);
     register s16 y;
-    s32 mode; register s32 w,h;
+    s32 mode, w, h;
     if (x > 255) x |= 0xff00;
     pos.x = x << 12;
     y = *sprite & 255;
@@ -408,13 +408,13 @@ void func_0211bb3c(const s32 *m, u32 *sprite, const Vec2_bb3c *translation) {
         }
     }
     mode = Double_bb3c(*sprite);
-    h = Height_bb3c(*sprite) >> 1;
+    h = (s32)(u16)Height_bb3c(*sprite) >> 1;
     w = Width_bb3c(*sprite) >> 1;
     {
         s32 oy = -(h << 12), ox = -(w << 12);
         ox += w * m[0]; oy += w * m[1];
         ox += h * m[2]; oy += h * m[3];
-        pos.y += oy; pos.x += ox;
+        pos.y = pos.y + oy; pos.x = pos.x + ox;
     }
     switch (mode) {
         case 0: break;
