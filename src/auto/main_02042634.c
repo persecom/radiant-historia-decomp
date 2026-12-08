@@ -50,7 +50,7 @@ if ((*(s8 *)(*(u8 **)(data_021600a8 + 4) + 0x36c)) != i) (*(volatile u32 *)0x040
 else (*(volatile u32 *)0x04000480) = 0x7fff;
 menu.v[5] = i * 0x37 + 0x14; menu.v[6] = 0x18; func_021098ac(&menu);
 }
-(*(volatile u32 *)0x04000480) = white;
+(*(volatile u32 *)0x04000480) = 0x7fff;
 menu.v[1] = 0x32; menu.v[2] = 2; menu.v[3] = 9; menu.v[4] = 0xc;
 menu.v[7] = 0x294 - 9; menu.v[8] = 9; menu.v[9] = 0xc;
 menu.v[5] = (*(s8 *)(*(u8 **)(data_021600a8 + 4) + 0x36c)) * 0x37 + 0x29;
