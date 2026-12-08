@@ -38,7 +38,7 @@ void func_0205ee3c(u8 *self, s32 arg1) {
     s32 done;
     s32 flags;
     ctx = *(u8 **)(self + 0x128);
-    done = 0;
+    done = (s32)(ctx - ctx);
     filter = (u8 *)(u32)done;
 #pragma opt_propagation off
     func_020d9da8(32);
