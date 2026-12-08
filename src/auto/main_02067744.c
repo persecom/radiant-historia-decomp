@@ -68,6 +68,11 @@ extern void func_021098ac(void *);
 static inline s32 DotShift12_02067744(s32 a, s32 ma, s32 b, s32 mb, s32 c, s32 mc) {
     return (s32)(((long long)a * ma + (long long)b * mb + (long long)c * mc) >> 12);
 }
+static inline s32 Scale192_02067744(s32 sy) {
+    s32 lo = sy << 6;
+    s32 hi = sy << 7;
+    return lo + hi;
+}
 #pragma push
 #pragma opt_lifetimes off
 void func_02067744(void)
@@ -78,7 +83,7 @@ void func_02067744(void)
     u32 count = 5;
     u16 *dst = (u16 *)table;
     u16 *src = data_0213fc78;
-    u8 *owner;
+    register u8 *owner asm("r5");
     s32 signY;
 
     owner = *(u8 **)(data_021600e8 + 0x48);
@@ -104,7 +109,8 @@ void func_02067744(void)
             signY = ~0;
 
         if (link) {
-            u8 *part = *(u8 **)(owner + 0x54);
+            register u8 *part asm("r6");
+            part = *(u8 **)(owner + 0x54);
             while (part) {
                 draw = 1;
                 *((volatile u32 *)0x040004a4) =
@@ -115,10 +121,10 @@ void func_02067744(void)
                     s32 screenX;
                     s32 screenY;
 
-                    if (texture != 0) {
-                        func_0206753c(texture);
-                    } else {
+                    if (texture == 0) {
                         func_0206753c(*(u16 *)(owner + 0x26) + owner[0x28]);
+                    } else {
+                        func_0206753c(texture);
                     }
 
                     table[1] = *(s8 *)(part + 0xc);
@@ -141,21 +147,21 @@ void func_02067744(void)
                             s32 m9 = data_02170248[9];
                             s32 m0 = data_02170248[0];
                             s32 m6 = data_02170248[6];
-                            s32 tx = m9 + (s32)(((long long)y * m3 + (long long)x * m0 + (long long)z * m6) >> 12);
+                            s32 tx = m9 + DotShift12_02067744(y, m3, x, m0, z, m6);
                             s32 m4 = data_02170248[4];
                             s32 m1 = data_02170248[1];
                             s32 m7 = data_02170248[7];
-                            s32 ty = m10 + (s32)(((long long)y * m4 + (long long)x * m1 + (long long)z * m7) >> 12);
+                            s32 ty = m10 + DotShift12_02067744(y, m4, x, m1, z, m7);
                             s32 m5 = data_02170248[5];
                             s32 m2 = data_02170248[2];
                             s32 m8 = data_02170248[8];
                             s32 m11 = data_02170248[11];
-                            s32 tz = m11 + (s32)(((long long)y * m5 + (long long)x * m2 + (long long)z * m8) >> 12);
+                            s32 tz = m11 + DotShift12_02067744(y, m5, x, m2, z, m8);
                             s32 p7 = data_02170204[7];
                             s32 p3 = data_02170204[3];
                             s32 p11 = data_02170204[11];
                             s32 p15 = data_02170204[15];
-                            s32 pw = p15 + (s32)(((long long)ty * p7 + (long long)tx * p3 + (long long)tz * p11) >> 12);
+                            s32 pw = p15 + DotShift12_02067744(ty, p7, tx, p3, tz, p11);
                             s32 px, py, sy, t;
                             long long inv;
 
@@ -165,14 +171,14 @@ void func_02067744(void)
                                 s32 p0 = data_02170204[0];
                                 s32 p8v = data_02170204[8];
                                 s32 p12 = data_02170204[12];
-                                px = p12 + (s32)(((long long)ty * p4 + (long long)tx * p0 + (long long)tz * p8v) >> 12);
+                                px = p12 + DotShift12_02067744(ty, p4, tx, p0, tz, p8v);
                             }
                             {
                                 s32 p5 = data_02170204[5];
                                 s32 p1 = data_02170204[1];
                                 s32 p9 = data_02170204[9];
                                 s32 p13 = data_02170204[13];
-                                py = p13 + (s32)(((long long)ty * p5 + (long long)tx * p1 + (long long)tz * p9) >> 12);
+                                py = p13 + DotShift12_02067744(ty, p5, tx, p1, tz, p9);
                             }
                             inv = func_02001fd0();
                             sy = (s32)((inv * py + 0x80000000LL) >> 32);
@@ -198,21 +204,21 @@ void func_02067744(void)
                         s32 m9 = data_02170248[9];
                         s32 m0 = data_02170248[0];
                         s32 m6 = data_02170248[6];
-                        s32 tx = m9 + (s32)(((long long)y * m3 + (long long)x * m0 + (long long)z * m6) >> 12);
+                        s32 tx = m9 + DotShift12_02067744(y, m3, x, m0, z, m6);
                         s32 m4 = data_02170248[4];
                         s32 m1 = data_02170248[1];
                         s32 m7 = data_02170248[7];
-                        s32 ty = m10 + (s32)(((long long)y * m4 + (long long)x * m1 + (long long)z * m7) >> 12);
+                        s32 ty = m10 + DotShift12_02067744(y, m4, x, m1, z, m7);
                         s32 m5 = data_02170248[5];
                         s32 m2 = data_02170248[2];
                         s32 m8 = data_02170248[8];
                         s32 m11 = data_02170248[11];
-                        s32 tz = m11 + (s32)(((long long)y * m5 + (long long)x * m2 + (long long)z * m8) >> 12);
+                        s32 tz = m11 + DotShift12_02067744(y, m5, x, m2, z, m8);
                         s32 p7 = data_02170204[7];
                         s32 p3 = data_02170204[3];
                         s32 p11 = data_02170204[11];
                         s32 p15 = data_02170204[15];
-                        s32 pw = p15 + (s32)(((long long)ty * p7 + (long long)tx * p3 + (long long)tz * p11) >> 12);
+                        s32 pw = p15 + DotShift12_02067744(ty, p7, tx, p3, tz, p11);
                         s32 px, py;
                         long long inv;
 
@@ -222,14 +228,14 @@ void func_02067744(void)
                             s32 p0 = data_02170204[0];
                             s32 p8v = data_02170204[8];
                             s32 p12 = data_02170204[12];
-                            px = p12 + (s32)(((long long)ty * p4 + (long long)tx * p0 + (long long)tz * p8v) >> 12);
+                            px = p12 + DotShift12_02067744(ty, p4, tx, p0, tz, p8v);
                         }
                         {
                             s32 p5 = data_02170204[5];
                             s32 p1 = data_02170204[1];
                             s32 p9 = data_02170204[9];
                             s32 p13 = data_02170204[13];
-                            py = p13 + (s32)(((long long)ty * p5 + (long long)tx * p1 + (long long)tz * p9) >> 12);
+                            py = p13 + DotShift12_02067744(ty, p5, tx, p1, tz, p9);
                         }
                         inv = func_02001fd0();
                         {
