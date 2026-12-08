@@ -3,7 +3,7 @@
 
 #pragma push
 #pragma opt_dead_assignments off
-#pragma opt_peephole on
+#pragma opt_peephole off
 void func_0206b3c0(u8*arg){
 #define RH_DEF(N) typedef struct { s8 data[N];} Table##N;
 #define RH_E(N,A) extern const Table##N data_02##A;
@@ -20,7 +20,7 @@ void func_0206b3c0(u8*arg){
 #define RH_C(N,A,C,D) { RH_L(N,A,C) RH_END(i,D) }
 #define RH_CF(N,A,C,D) { RH_LF(N,A,C) RH_END(i,D) }
 #define RH_R(R,N) { u32 seed=data_0216263c[1]*data_0216263c[0]+data_0216263c[2];R=(u16)(((seed >> 16)*(u16)(N)) >> 16);data_0216263c[0]=seed;}
-#define RH_RANGE(R) { u32 seed=data_0216263c[1]*data_0216263c[0]+data_0216263c[2];u32 r=seed>>16;data_0216263c[0]=seed;if((u16)twice!=0)r=(r*width)>>16;R=(u16)r;}
+#define RH_RANGE(R) { u32 seed=data_0216263c[1]*data_0216263c[0]+data_0216263c[2];u32 r=seed;data_0216263c[0]=seed;if((u16)twice!=0)r=(r>>16)*width;R=(u16)(r>>16);}
 typedef struct{u32 x,y,z;}Vec12;
 RH_DEF(6)
 RH_DEF(12)
@@ -103,6 +103,7 @@ RH_E(24,13feb0)
 RH_E(48,140128)
 RH_E(162,1408cc)
 u16 i=0;
+u16 j=0;
 switch(arg[0x18]){
 case 0x37: RH_C(42,13ffdc,7,0)
 case 0x39: RH_C(18,13fe84,3,0)
@@ -134,8 +135,7 @@ s32 firstVal;
 data_0216263c[0]=seed;
 if((u16)twice!=0)random=(seed>>16)*width;
 firstVal=(u16)(random>>16);
-first=(s32)span-(s32)firstVal;
-first=-first;
+first=-(span-(s32)firstVal);
 }else{
 first=0;
 }
@@ -143,7 +143,7 @@ if(first>=0){
 if(span!=0){
 u32 random;
 RH_RANGE(random)
-second=(u16)random;second-=span;
+second=-(span-(s32)(u16)random);
 }else{
 second=0;
 }
@@ -151,7 +151,7 @@ second=0;
 if(span!=0){
 u32 random;
 RH_RANGE(random)
-second=(s32)(u16)random-span;
+second=-(span-(s32)(u16)random);
 }else{
 second=0;
 }
@@ -300,7 +300,7 @@ RH_N(j)
 *(s8*)(entry+0xd)=((s8*)local_13fe48.data)[idx+1];
 *(s8*)(entry+0xe)=((s8*)local_13fe48.data)[idx+2];
 *(s8*)(entry+0xf)=((s8*)local_13fe48.data)[idx+3];
-u32 flip;
+unsigned long flip;
 RH_R(flip,2)
 if(flip!=0)*(s8*)(entry+0xd)+=0x10;
 *(s16*)(entry+0x10)=((s8*)local_13fe48.data)[idx+4];
