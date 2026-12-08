@@ -72,19 +72,19 @@ extern void *func_020d3fac(u8);
 extern void func_020e26f0(u32, s32, s32);
   #pragma push
   #pragma optimization_level 3
+  #pragma opt_register_coloring off
   #pragma opt_dead_code off
   #pragma opt_common_subs off
   #pragma scheduling off
   #pragma opt_lifetimes off
   #pragma peephole off
   void func_02062578(void) {
-      register u8 **pg asm("r10");
-      register s32 one asm("r11");
-      register u8 **pw asm("r4");
+      register u8 **pg;
+      register s32 one asm("r11") = 1;
+      register u8 **pw;
       register u8 *work asm("r7");
-      register s32 zero asm("r5");
+      register s32 zero;
       pg = &data_02160244;
-      one = 1;
       pw = &data_02160258;
       work = *(u8 **)*pg;
       zero = 0;
