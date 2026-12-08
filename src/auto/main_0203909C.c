@@ -81,9 +81,9 @@ void func_0203909c(u8 *actor)
         break;
     }
     case 1: {
-        register u8 **camera asm("r11") = &data_02160244;
-        register s32 mode asm("r10") = 8;
-        register u8 **position asm("r9") = &data_02160258;
+        camera = &data_02160244;
+        mode = 8;
+        position = &data_02160258;
         if (!(s->flags & 1)) {
             func_020331d0((u8 *)s, one, one);
             actor_set_anim_state(actor, one, zero);
