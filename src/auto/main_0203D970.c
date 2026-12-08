@@ -93,8 +93,6 @@ void func_0203d970(Vec_0203d970 *pos, s32 unused, s32 index)
   s32 zero = 0;
   long distance;
   s32 angle;
-  long dx;
-  long dz;
   if (!map)
   {
     tile = 0;
