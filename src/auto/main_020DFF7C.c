@@ -17,17 +17,17 @@ extern void func_020c34c8(s32 *, s32, s32, s32, s32, s32, s32, u16);
 
 void func_020e18b4(void);
 #pragma push
-#pragma opt_dead_assignments on
+#pragma opt_dead_code off
 void func_020dff7c(void) {
-    s16 idx;
-    u8 *p9;
+    register s16 idx asm("r8");
+    char *p9;
     u8 *p5;
     u8 *p6;
     u16 i;
     u32 flags;
     s32 one;
     u8 *actor;
-    signed long pos[3];
+    s32 pos[3];
 
     p5 = 0;
     p9 = 0;
