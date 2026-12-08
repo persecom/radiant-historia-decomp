@@ -318,9 +318,10 @@
           break;
         }
 
-                            case 0x69:
+                                      case 0x69:
           {
             register u8 *node;
+            s32 value;
         if (!(func_02022fb0((u8 *) arg1) && active))
       {
         break;
