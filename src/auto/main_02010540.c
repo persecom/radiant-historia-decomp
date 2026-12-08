@@ -236,7 +236,10 @@ extern u32 data_0215f820[128];
 extern void func_02010738(u32);
 extern void func_02009008(const void *, void *, u32);
 static inline void fifo_fill_020108d8(u32 *buf) {
-    u32 i = 0, ctrl, word;
+    u32 word;
+    u32 ctrl;
+    u32 i;
+    i = 0;
     do {
         ctrl = *(volatile u32 *)0x040001a4;
         if (ctrl & 0x800000) {
