@@ -1,15 +1,13 @@
     u8 **pg = &data_02160244;
     s32 one = 1;
     u8 **pw = &data_02160258;
-    s32 zero;
-    register u8 *work asm("r7");
+    register u8 *work asm("r7") = *(u8 **)*pg;
+    s32 zero = 0 & (s32)(u32)work;
     s32 flag;
     s32 two;
     s32 i;
     s32 transition, delay;
 
-    work = *(u8 **)*pg;
-    zero = 0;
     if (*(u32 *)(work + 0xc) == 1) {
         s32 index;
         func_020d3c98(zero);
