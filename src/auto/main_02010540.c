@@ -235,10 +235,24 @@ extern u32 data_02145c1c;
 extern u32 data_0215f820[128];
 extern void func_02010738(u32);
 extern void func_02009008(const void *, void *, u32);
+static inline void fifo_fill_020108d8(u32 *buf) {
+    u32 i = 0, ctrl, word;
+    do {
+        ctrl = *(volatile u32 *)0x040001a4;
+        if (ctrl & 0x800000) {
+            word = *(volatile u32 *)0x04100010;
+            if (i < 0x80) {
+                buf[i] = word;
+                i++;
+            }
+        }
+    } while (ctrl & 0x80000000);
+}
 #pragma push
 #pragma optimization_level 2
 #pragma opt_propagation off
 #pragma peephole off
+#pragma opt_register_coloring off
 u32 func_020108d8(u32 arg0, void *arg1, u32 arg2, u32 arg3) {
 u32 ret=arg3,cached_page=data_02145c1c;
 u32 *buf;u32 page,chunk;
@@ -248,9 +262,10 @@ if(page==cached_page) buf=data_0215f820;
 else {
 if(page!=arg2 || ((u32)arg1&3)!=0 || arg3<chunk) {buf=data_0215f820;cached_page=page;}
 func_02010738(page);
-{u32 i=0,ctrl;do {
+{
+u32 i=0,ctrl;do {
 ctrl=*(volatile u32 *)0x040001a4;
-if(ctrl&0x800000) {u32 word=*(volatile u32 *)0x04100010;if(i<0x80){*(buf+i)=word; i=i+1;}}
+if(ctrl&0x800000) {u32 word=*(volatile u32 *)0x04100010;if(i<0x80){buf[i]=word;i++;}}
 }while(ctrl&0x80000000);}
 }
 if(buf==data_0215f820){u32 off=arg2-page;chunk=0x200-off;if(arg3<=chunk)chunk=arg3;func_02009008((u8 *)data_0215f820+off,arg1,chunk);}
