@@ -73,7 +73,7 @@ extern void func_02129878(void *);
 #pragma optimization_level 4
 #pragma opt_lifetimes off
 #pragma opt_cse off
-#pragma opt_coalescing off
+#pragma opt_coalescing on
 #pragma opt_scheduling on
 void func_0212a61c(u8 *p) {
     register s32 rounded, length, blocks, start, unit, count;
