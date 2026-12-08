@@ -39,6 +39,7 @@ extern s32 func_020a27a8(s32);
 #pragma push
 #pragma optimization_level 3
 #pragma opt_dead_code off
+#pragma opt_lifetimes on
 void func_020a18f8(void)
 {
   u8 *p = data_021600b0;
@@ -88,13 +89,13 @@ void func_020a18f8(void)
     case 4:
     {
       s8 *fp = (s8 *) p;
-        volatile u16 pos[4];
-        s32 flag = 1;
-        s32 x6 = zero;
-        s32 x7 = zero;
-        s32 moved = zero;
-        s16 ix = zero;
-        s16 iy = zero;
+      volatile u16 pos[4];
+      s32 flag = 1;
+      s32 x6 = zero;
+      s32 x7 = zero;
+      s32 moved = zero;
+      s16 ix = zero;
+      s16 iy = zero;
       fp[0x21e] &= ~2;
       if (data_021626b0[0] & 2) { fp[0x21e] |= 2; func_020a25fc(1, 1); func_020a18c8(5); func_0210d27c(5); return; }
       if (data_02162908[2] != 0) {
@@ -145,39 +146,35 @@ void func_020a18f8(void)
         fp[0x206] |= 2; func_020a25fc(1, 0x10); func_020a18c8(6); flag = zero; func_0210d27c(0xb);
       }
       fp[0x206] &= ~4;
-      {
-        u16 touchState;
+              {
+          u16 touchState;
           u16 ty;
-          u16 tx;
           u16 extra;
           if (flag != 1) goto selection;
           touchState = data_02162908[2];
+          flag = data_02162908[0];
           ty = data_02162908[1];
-          tx = data_02162908[0];
           extra = data_02162908[3];
-          pos[0] = tx; pos[1] = ty; pos[2] = touchState; pos[3] = extra;
-          if (touchState == 1) { p[0x1f3] |= 2; ix = (s16) tx; iy = (s16) ty; x6 = 1; }
+          pos[0] = (u16)flag; pos[1] = ty; pos[2] = touchState; pos[3] = extra;
+          if (touchState == 1) { p[0x1f3] |= 2; ix = (s16)flag; iy = (s16)ty; x6 = 1; }
           else if ((data_021626a8 & 0x100) && ((*((s32 *) (p + 0x230))) == 1)) {
-            s32 sound;
             *((s16 *) (p + 0x1e0)) -= 0xc8;
             if ((((s16) ((-(*((s16 *) (p + 0x1e0)))) / 40)) + 6) >= ((s16) (*((s16 *) (p + 0x1f8)))))
               *((s16 *) (p + 0x1e0)) = ((s16) ((*((s16 *) (p + 0x1f8))) - ((s8) p[0x1fa]))) * (-40);
-            sound = 2; fp[0x236] |= 4; goto scroll_sound;
+            fp[0x236] |= 4; func_0210d27c(2);
           } else if ((data_021626a8 & 0x200) && ((*((s32 *) (p + 0x224))) == 1)) {
-            s32 sound;
             *((s16 *) (p + 0x1e0)) += 0xc8;
             if ((*((s16 *) (p + 0x1e0))) > 0) *((s16 *) (p + 0x1e0)) = zero;
-            sound = 2; fp[0x22a] |= 4;
-            scroll_sound: func_0210d27c(sound);
-        } else {
-          s16 oldx = *((s16 *) (p + 0x1cc)); s16 oldy = *((s16 *) (p + 0x1ce)); u16 keys = data_021626b0[0];
-          ix = oldx; iy = oldy;
-          if (keys & 0x10) { x6 = 1; moved = x6; ix = oldx + p[0x238]; }
-          if (keys & 0x20) { x6 = 1; moved = x6; ix = oldx - p[0x238]; }
-          if (keys & 0x40) { x6 = 1; moved = x6; iy = oldy - p[0x238]; }
-          if (keys & 0x80) { x6 = 1; moved = x6; iy = oldy + p[0x238]; }
+            fp[0x22a] |= 4; func_0210d27c(2);
+          } else {
+            s16 oldx = *((s16 *) (p + 0x1cc)); s16 oldy = *((s16 *) (p + 0x1ce)); u16 keys = data_021626b0[0];
+            ix = oldx; iy = oldy;
+            if (keys & 0x10) { x6 = 1; moved = x6; ix = oldx + p[0x238]; }
+            if (keys & 0x20) { x6 = 1; moved = x6; ix = oldx - p[0x238]; }
+            if (keys & 0x40) { x6 = 1; moved = x6; iy = oldy - p[0x238]; }
+            if (keys & 0x80) { x6 = 1; moved = x6; iy = oldy + p[0x238]; }
+          }
         }
-      }
       if (moved == 1) {
         p[0x239] = (p[0x239] + 1) & 0xff;
         if (p[0x239] >= 0x1e) { p[0x238] = (p[0x238] + 1) & 0xff; p[0x239] = zero; if (p[0x238] >= 0xf) p[0x238] = 0xf; }
