@@ -1,9 +1,8 @@
+    u8 **pw = &data_02160258;
     u8 **pg = &data_02160244;
     unsigned long one = 1;
-    u8 *mgr = *pg;
-    u8 **pw = &data_02160258;
-    register u8 *work asm("r7") = *(u8 **)mgr;
-    unsigned int zero = 0 * (unsigned int)(u32)work;
+    register u8 *work asm("r7") = *(u8 **)*pg;
+    unsigned int zero = 0;
     s32 flag;
     s32 two;
     s32 i;
