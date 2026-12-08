@@ -259,15 +259,18 @@ void func_020a18f8(void)
         {
           goto selection;
         }
-                            touchState = data_02162908[2];
-          ty = data_02162908[1];
-          tx = data_02162908[0];
-          extra = data_02162908[3];
-        pos[0] = tx;
-        pos[1] = ty;
-        pos[2] = touchState;
-        pos[3] = extra;
-        if (touchState == 1)
+                                      {
+            u16 *touch = data_02162908;
+            touchState = touch[2];
+            tx = touch[0];
+            ty = touch[1];
+            extra = touch[3];
+          }
+          pos[0] = tx;
+          pos[1] = ty;
+          pos[2] = touchState;
+          pos[3] = extra;
+          if (touchState == 1)
         {
           p[0x1f3] |= 2;
           ix = (s16) tx;
