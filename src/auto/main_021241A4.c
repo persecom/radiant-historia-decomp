@@ -57,7 +57,6 @@ out[4]=(-ss*func_02001ff4())>>12;
 #pragma opt_coalescing off
 #pragma opt_lifetimes on
 #pragma opt_reorder off
-#pragma optimization_level 3
 void func_021242e4(s32 *arg0, u8 *arg1)
 {
 s32 w=*(u16 *)(arg1+0x2c)<<12;
