@@ -120,7 +120,7 @@ else if(consumed==0){(*( void (**)(void *, s32, void *))(*(u8 **)(*(void **)(p+(
 else{
 func_02137f80(&buf[i],consumed,&buf[i],&rem[i]);
 (*( void (**)(void *, s32, void *))(*(u8 **)(*(void **)(p+(u32)i*4+0x10))+0x20))(*(void **)(p+(u32)i*4+0x10),0,&buf[i]);
-(*( void (**)(void *, s32, void *))(*(u8 **)(*(void **)(p+(s32)i*4+0x10))+0x1c))(*(void **)(p+(u32)i*4+0x10),1,&rem[i]);
+(*( void (**)(void *, s32, void *))(*(u8 **)(*(void **)(p+(s32)i*4+0x10))+0x1c))(*(void **)(p+(s32)i*4+0x10),1,&rem[i]);
 }
 }
 }
