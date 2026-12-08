@@ -403,6 +403,7 @@ void func_0200ea34(u32 trigger, u32 logic, u32 keyPattern) {
     }
     func_0200f05c((u32 *)data_0215f03c[6]);
 }
+#pragma pop
 extern void func_0200e350(void);
 s32 func_0200ed20(s32 power,s32 backlight,s32 forcePowerOn,s32 waitForBacklight) {
     /* Switch LCD power with settling delays and optional backlight commands. */
