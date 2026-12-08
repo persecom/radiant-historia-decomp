@@ -73,16 +73,16 @@ extern void func_02129878(void *);
 #pragma optimization_level 4
 #pragma opt_lifetimes off
 #pragma opt_cse off
-#pragma opt_coalescing on
+#pragma opt_coalescing off
 #pragma opt_scheduling on
 void func_0212a61c(u8 *p) {
-    register s32 rounded, length, blocks, start, unit, count;
+    register s32 rounded, length, blocks, unit, start, count;
     s32 remaining, end, format, limit, span, max;
     format = *(s32 *)(p + 0x50);
     count = *(s32 *)(p + 0x4c) / format;
     remaining = *(s32 *)(p + 0x70);
-    start = *(s32 *)(p + 0x68);
     unit = *(s32 *)(p + 0x58);
+    start = *(s32 *)(p + 0x68);
     length = *(s32 *)(p + 0x6c);
     rounded = remaining + unit - 1;
     limit = rounded / unit;
