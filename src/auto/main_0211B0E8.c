@@ -47,8 +47,6 @@ return mode;
       return r;
       }
   static inline s32 Double_bb3c(u32 a) { return Mode_bb3c(a)==0x300; }
-static inline s32 WidthHalf_bb3c(u32 a) { return Width_bb3c(a) >> 1; }
-static inline s32 HeightHalf_bb3c(u32 a) { return Height_bb3c(a) >> 1; }
 static inline s32 ModeWH_bb3c(const u16 (*wtab)[4], u32 a, s32 *w, s32 *h) {
     s32 mode = a & 0x300;
     u32 size_bits; s32 shape;
