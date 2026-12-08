@@ -47,6 +47,8 @@ return mode;
       return r;
       }
   static inline s32 Double_bb3c(u32 a) { return Mode_bb3c(a)==0x300; }
+static inline s32 WidthHalf_bb3c(u32 a) { return Width_bb3c(a) >> 1; }
+static inline s32 HeightHalf_bb3c(u32 a) { return Height_bb3c(a) >> 1; }
 static inline s32 ModeWH_bb3c(const u16 (*wtab)[4], u32 a, s32 *w, s32 *h) {
     s32 mode = a & 0x300;
     u32 size_bits; s32 shape;
@@ -272,16 +274,16 @@ void func_0211b584(s32 background, s32 mapFormat, u32 colorMode, u32 width, u32 
 }
 
 #pragma push
-#pragma optimization_level 4
+#pragma scheduling off
 void func_0211b614(void *dst, void *src, s32 sx, s32 sy, s32 dx, s32 dy, s32 dw, s32 dh, s32 w, s32 h) {
     s32 ey = sy + h;
-    s32 ex = sx + w;
     register u16 *p = (u16 *)src + 6;
-    s32 x, xx;
+    s32 ex = sx + w;
     s32 sh = (u32)*(u16 *)((u8*)src+2) >> 3;
     s32 sw = (u32)*(u16 *)src >> 3;
     s32 yy = dy;
-    s32 sw32 = sw * 32;
+ s32 sw32=sw*32;
+    s32 x, xx;
     for (; sy < ey; sy++, yy++) {
         for (x = sx, xx = dx; x < ex; x++, xx++) {
             u16 *q = p + tile_offset(x, sy, sw32/32, sh);
@@ -408,10 +410,8 @@ void func_0211bb3c(const s32 *m, u32 *sprite, const Vec2_bb3c *translation) {
         }
     }
     mode = Double_bb3c(*sprite);
-    h = Height_bb3c(*sprite);
-    h >>= 1;
-    w = Width_bb3c(*sprite);
-    w >>= 1;
+    h = Height_bb3c(*sprite) >> 1;
+    w = Width_bb3c(*sprite) >> 1;
     {
         s32 oy = -(h << 12), ox = -(w << 12);
         ox += w * m[0]; oy += w * m[1];
