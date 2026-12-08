@@ -303,7 +303,6 @@ extern u16 func_020081e0(void);
 extern s32 func_02011054(void);
 #pragma push
 #pragma opt_dead_code off
-#pragma optimization_level 2
 void func_0200ea34(u32 trigger, u32 logic, u32 keyPattern) {
     s32 flag = 0;
     u32 intr;
