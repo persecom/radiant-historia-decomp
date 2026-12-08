@@ -383,20 +383,10 @@
   }
 
 }
-/* cleared: temp compile extract leftover */
-#pragma optimization_level 3
-#pragma opt_lifetimes on
-#pragma opt_coalescing on
-#pragma opt_dead_code off
-void func_020a18f8(void)
-{
-  u8 *p = data_021600b0;
-  s32 zero = 0;
-  switch (*((u16 *) (p + 0xde)))
-  {
-    case 12:
-    {
-      s32 v0;
+/* safe to delete SECOND_HALF_MARKER */
+#if 0
+void func_020a18f8_DEAD(void) {
+  s32 v0;
       s32 v1;
       *((u16 *) (p + 0x1a8)) += 1;
       if ((*((u16 *) (p + 0x1a8))) > 2)
