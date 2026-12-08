@@ -79,9 +79,9 @@ extern u32 _dflt(s32);
 extern void func_02020058(void);
 extern void func_0201ff80(void);
 
-#pragma push
 #pragma scheduling off
 #pragma opt_strength_reduction off
+#pragma opt_register_coloring off
 void func_0203d970(Vec_0203d970 *pos, s32 unused, s32 index)
 {
   s32 x = pos->x / 65536;
@@ -93,6 +93,8 @@ void func_0203d970(Vec_0203d970 *pos, s32 unused, s32 index)
   s32 zero = 0;
   long distance;
   s32 angle;
+  long dx;
+  long dz;
   if (!map)
   {
     tile = 0;
@@ -108,11 +110,11 @@ void func_0203d970(Vec_0203d970 *pos, s32 unused, s32 index)
     angle = func_020ddc8c(pos, &v);
     if (distance > 0xa000)
     {
-      s32 a = (angle % 65536) >> 4;
-      s32 cosine = gSinCosTable[(a * 2) + 1];
-      s32 sine = gSinCosTable[a * 2];
-      s32 dx = v.x - pos->x;
-      s32 dz = v.z - pos->z;
+              s32 a = (angle % 65536) >> 4;
+        s32 cosine = gSinCosTable[(a * 2) + 1];
+        s32 sine = gSinCosTable[a * 2];
+        s32 dx = v.x - pos->x;
+        s32 dz = v.z - pos->z;
       sine *= 10;
       cosine *= 10;
       sine = dx - sine;
@@ -166,7 +168,7 @@ void func_0203d970(Vec_0203d970 *pos, s32 unused, s32 index)
       long minx = table.v[index + 2];
       s32 minz = table.v[index + 3];
       long delta = (minx << 12) - pos->x;
-      s32 vx = (minx << 12) - delta;
+      long vx = (minx << 12) - delta;
       gCameraYaw = *((s32 *) (state + 0x24));
       v.x = vx;
       v.y = zero;
@@ -236,8 +238,6 @@ void func_0203d970(Vec_0203d970 *pos, s32 unused, s32 index)
     *((s32 *) (data_02160204 + 0x80)) = 0;
   }
 }
-#pragma push
-#pragma optimization_level 2
 void func_0203df40(Vec_0203d970 *arg) {
     Vec_0203e5a8 vec;
     u16 *prev;
@@ -248,7 +248,6 @@ void func_0203df40(Vec_0203d970 *arg) {
     s16 h, w;
     u16 n;
     register u16 i;
-    register unsigned short j;
     u16 marker;
     s32 f0, f1, f2, f3;
     s32 d, tmp, delta;
@@ -272,18 +271,22 @@ void func_0203df40(Vec_0203d970 *arg) {
     n = 0;
     i = n;
     if (h > 0) {
+        register unsigned long j;
         w = *(s16 *)(map + 0x58d36);
         do {
+            j = 0;
             if (w > 0) {
                 marker = prev[1];
                 u8 *row = map + 10 * (i * w);
-                for (j = 0; w > j; j = (u16)(j + 1)) {
+
+                do {
                     if (*(u16 *)(row + 10 * j + 0x30bc8) == marker) {
                         if (n == 0) { f0 = j; f1 = i; }
                         else { f2 = j; f3 = i; }
                         n++;
                     }
-                }
+                    j = (u16)(j + 1);
+                } while (w > (s32)j);
             }
             i = (u16)(i + 1);
         } while (h > i);
@@ -380,4 +383,3 @@ void func_0203df40(Vec_0203d970 *arg) {
         }
     }
 }
-#pragma pop
