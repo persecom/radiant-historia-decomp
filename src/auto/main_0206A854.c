@@ -170,8 +170,6 @@ void func_0206a854(u8 *arg0)
 
                 if (p->timer == 8) {
                     e->flags &= mask;
-                }
-                if (p->timer == 8) {
                     p->active = inactive;
                 } else {
                     p->active = active;
