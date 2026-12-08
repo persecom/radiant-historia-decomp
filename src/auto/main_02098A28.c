@@ -35,7 +35,7 @@ extern u32 data_021488c4[3];
 #pragma opt_strength_reduction on
 #pragma opt_lifetimes on
 void func_02098a28(void) {
-s32 a,b=3,c=1,zero=0;
+s32 a=2,b=3,c=1,zero=0;
 s16 i,j,k,n; s32 index; u8 *p,*work,*node; long diff,id;
 u32 *pool;
 func_020a2c20();func_0210f6d4();
