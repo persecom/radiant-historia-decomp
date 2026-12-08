@@ -88,13 +88,13 @@ void func_020a18f8(void)
     case 4:
     {
       s8 *fp = (s8 *) p;
-      volatile u16 pos[4];
-      s32 flag = 1;
-      s32 x6 = zero;
-      s32 x7 = zero;
-      s32 moved = zero;
-      s16 ix = zero;
-      s16 iy = zero;
+        volatile u16 pos[4];
+        s32 x6 = zero;
+        s32 x7 = zero;
+        s32 moved = zero;
+        s16 ix = zero;
+        s16 iy = zero;
+        s32 flag = 1;
       fp[0x21e] &= ~2;
       if (data_021626b0[0] & 2) { fp[0x21e] |= 2; func_020a25fc(1, 1); func_020a18c8(5); func_0210d27c(5); return; }
       if (data_02162908[2] != 0) {
