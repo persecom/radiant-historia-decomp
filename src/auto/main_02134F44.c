@@ -31,6 +31,7 @@ void func_02135b1c(u8 *,s16 *,s32,s16 **);
 void func_02137f80(void *,s32,void *,void *);
 #pragma push
 #pragma opt_lifetimes off
+#pragma opt_scheduling off
 void func_02134f44(u8 *arg0){
 struct {s16 *ptr;s32 len;} buf[2],rem[2];
 s16 *out[2];
