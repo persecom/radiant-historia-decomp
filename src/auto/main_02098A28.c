@@ -52,6 +52,7 @@ work=func_0210c594(0x7ac,data_02155c3c);data_02160120=work;
 func_020d6c9c();func_020d2e98();func_0209b03c();func_02112e80();
 func_02113630(work+0x6a4,work+0x6bc);
 *(void**)(work+0x704)=func_0209c0d0();func_0209c198();
+a=2;
 for(i=0;i<3;i++) {
 if(func_020bd490(zero,(u8)i)) {
 if(func_020bd490(a,(u8)i)) id=func_020bd490(c,(u8)i)-1;
