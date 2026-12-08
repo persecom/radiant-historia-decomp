@@ -383,3 +383,4 @@ void func_0203df40(Vec_0203d970 *arg) {
         }
     }
 }
+#pragma pop
