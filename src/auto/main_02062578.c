@@ -89,7 +89,6 @@ void func_02062578(void) {
     s32 i;
     long transition; short delay;
 
-    (void)d260;
     if (*(u32 *)(work + 0xc) == 1) {
         register s32 index;
         func_020d3c98(zero);
