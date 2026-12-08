@@ -44,10 +44,8 @@
   u8 *src;
   s16 active;
   u8 *dst;
-      s32 result;
+          s32 result;
     s32 op;
-    s32 value;
-    s32 cap;
     a = 0;
   b = 0;
   other = 0;
