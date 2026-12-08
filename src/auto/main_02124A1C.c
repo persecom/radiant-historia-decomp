@@ -47,39 +47,28 @@ extern int func_02124e60(void);
 
 void func_02124a1c(u8 *arg0) {
     s32 data[19];
-    register s32 zero;
+    register s32 zero = 0;
     register s32 one;
-    register u32 three;
-    register u32 two;
-    u32 flags;
+    register u32 two=2, three=3;
     u32 idx;
     s32 scale;
-
-    zero = 0;
-    flags = *(u32 *)arg0;
-    if (flags & 8) {
+    if (*(u32 *)arg0 & 8) {
         data[0] = 0x101610;
     } else {
         data[0] = 0x101810;
     }
     one = 0x1000;
-    three = 3;
-    two = 2;
-    flags = *(u32 *)arg0;
-    if (flags & 1) {
+    if (*(u32 *)arg0 & 1) {
         *(u32 *)(arg0 + 0x1c) = one;
         *(u32 *)(arg0 + 0x18) = one;
     }
-    flags = *(u32 *)arg0;
-    if (flags & 2) {
-        *(u16 *)(arg0 + 0x20) = 0;
+    {
+        u32 rotate = *(u32 *)arg0 & 2;
+        if (rotate) *(u16 *)(arg0 + 0x20) = 0;
+        data[17] = one;
+        if (rotate) *(u16 *)(arg0 + 0x22) = one;
     }
-    data[17] = one;
-    if (flags & 2) {
-        *(u16 *)(arg0 + 0x22) = one;
-    }
-    flags = *(u32 *)arg0;
-    if (flags & 4) {
+    if (*(u32 *)arg0 & 4) {
         *(u32 *)(arg0 + 0x28) = 0;
         *(u32 *)(arg0 + 0x24) = 0;
     }
