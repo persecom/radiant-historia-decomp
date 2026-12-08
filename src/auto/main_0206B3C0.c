@@ -13,14 +13,14 @@ void func_0206b3c0(u8*arg){
 #define RH_N(I) u8*entry=(u8*)func_02067674();u32 idx=(I)*6;
 #define RH_G(I)*(u16*)(entry+0x2a)=I;*(s32*)(entry+0x30)=0;
 #define RH_P func_021167f0(arg+0x54,entry);
-#define RH_RET func_021167f0(sys+0x48,arg);return;
+#define RH_RET func_021167f0(data_021600e8+0x48,arg);return;
 #define RH_END(C,D)*(u16*)(arg+0x1c)=C;*(u16*)(arg+0x26)=D;RH_RET
 #define RH_LF(N,A,C) RH_T(N,A) for (i=0;i < C;i++) { RH_N(i) RH_F(A) RH_X RH_G(i) RH_P }
 #define RH_L(N,A,C) RH_T(N,A) for (i=0;i < C;i++) { RH_N(i) RH_F(A) RH_G(i) RH_P }
 #define RH_C(N,A,C,D) { RH_L(N,A,C) RH_END(i,D) }
 #define RH_CF(N,A,C,D) { RH_LF(N,A,C) RH_END(i,D) }
-#define RH_R(R,N) { u32 seed=lcg[1]*lcg[0]+lcg[2];R=(u16)(((seed >> 16)*(u16)(N)) >> 16);lcg[0]=seed;}
-#define RH_RANGE(R) { u32 seed=lcg[1]*lcg[0]+lcg[2];u32 r=seed>>16;lcg[0]=seed;if((u16)twice!=0)r=(r*width)>>16;R=(u16)r;}
+#define RH_R(R,N) { u32 seed=data_0216263c[1]*data_0216263c[0]+data_0216263c[2];R=(u16)(((seed >> 16)*(u16)(N)) >> 16);data_0216263c[0]=seed;}
+#define RH_RANGE(R) { u32 seed=data_0216263c[1]*data_0216263c[0]+data_0216263c[2];u32 r=seed>>16;data_0216263c[0]=seed;if((u16)twice!=0)r=(r*width)>>16;R=(u16)r;}
 typedef struct{u32 x,y,z;}Vec12;
 RH_DEF(6)
 RH_DEF(12)
@@ -46,7 +46,7 @@ extern void func_0206a75c(u8*);
 extern void func_0206e990(u32,u16);
 extern void func_0206e8f0(u32,Vec12*,u8);
 extern void func_0210c5dc(void*);
-extern u32 gLcgState[3];
+extern u32 data_0216263c[3];
 extern u8*data_021600e8;
 RH_E(42,13ffdc)
 RH_E(18,13fe84)
@@ -102,10 +102,7 @@ RH_E(90,140508)
 RH_E(24,13feb0)
 RH_E(48,140128)
 RH_E(162,1408cc)
-u32 *lcg = gLcgState;
-u8 *sys = data_021600e8;
 u16 i=0;
-u16 z=0;
 switch(arg[0x18]){
 case 0x37: RH_C(42,13ffdc,7,0)
 case 0x39: RH_C(18,13fe84,3,0)
@@ -131,13 +128,14 @@ for(;;){
 s32 first;
 s32 second;
 if(!empty){
-u32 seed=lcg[1]*lcg[0]+lcg[2];
+u32 seed=data_0216263c[1]*data_0216263c[0]+data_0216263c[2];
 unsigned long random=seed;
 s32 firstVal;
-lcg[0]=seed;
+data_0216263c[0]=seed;
 if((u16)twice!=0)random=(seed>>16)*width;
 firstVal=(u16)(random>>16);
-first=-(span-(s32)firstVal);
+first=(s32)span-(s32)firstVal;
+first=-first;
 }else{
 first=0;
 }
