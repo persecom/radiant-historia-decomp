@@ -1074,10 +1074,10 @@ s32 func_0202318c(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
       }
       break;
     }
-    case 0x74:
+          case 0x74:
 
-    case 0x76:
-      new_var2 = (u8 *) arg1;
+      case 0x76:
+        register new_var2 = (u8 *) arg1;
 
     case 0x78:
 
