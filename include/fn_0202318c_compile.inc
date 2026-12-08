@@ -1065,10 +1065,9 @@
     }
           case 0x74:
 
-      case 0x76:
-        register new_var2 = (u8 *) arg1;
-
-    case 0x78:
+              case 0x76:
+  
+      case 0x78:
 
     case 0x7a:
 
