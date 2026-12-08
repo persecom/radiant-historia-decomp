@@ -256,9 +256,9 @@ void func_020a18f8(void)
         }
         snap.x = data_02162908[0];
         pos[0] = snap.x;
+        snap.state = data_02162908[2];
         snap.y = data_02162908[1];
         pos[1] = snap.y;
-        snap.state = data_02162908[2];
         pos[2] = snap.state;
         snap.extra = data_02162908[3];
         pos[3] = snap.extra;
