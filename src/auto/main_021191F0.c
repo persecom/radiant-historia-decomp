@@ -454,20 +454,41 @@ void func_02119b34(u32 animationAddress) {
 }
 
 #pragma push
-#pragma optimization_level 4
+#pragma opt_register_coloring off
 void func_02119c80(u8 *arg0) {
- s32 i,z; Struct0216f234 *st; u16 inv; u8 *eb0;
- func_0211c4ec(arg0); z=0;
- eb0=data_02155eb0; st=&data_0216f234; inv=CELL_RENDERER_INVALID_MATRIX;
- if(st==0 || inv==0 || eb0==0) return;
- *(u32 *)(arg0+0x70)=z; *(u32 *)(arg0+0x74)=z; *(u32 *)(arg0+0x78)=z;
- *(u32 *)(arg0+0x7c)=z; *(u32 *)(arg0+0x80)=z; *(u32 *)(arg0+0x84)=z;
- *(u16 *)(arg0+0x88)=z; *(u16 *)(arg0+0x8a)=z;
- *(u32 *)(arg0+0x8c)=z; *(u32 *)(arg0+0x90)=z; *(u16 *)(arg0+0x94)=z;
- st->fc=z; *(u16 *)eb0=(u16)inv;
- for(i=0;i<0x20;i++) MI_CpuFill32(data_0216f9c4[i].f10,0xffffffff,0x10);
- data_0216f234.f0=0; data_0216f234.f2=0;
- MI_CpuFill32(data_0216f2c4,0,0x100); data_0216f234.f4=0;
+    s32 i;
+    s32 z;
+    Struct0216f234 *st;
+    s32 inv;
+    u8 *eb0;
+    func_0211c4ec(arg0);
+    z = 0;
+    eb0 = data_02155eb0;
+    st = &data_0216f234;
+    inv = CELL_RENDERER_INVALID_MATRIX;
+    if (st == 0 || eb0 == 0 || inv == 0) {
+        return;
+    }
+    *(u32 *)(arg0 + 0x70) = z;
+    *(u32 *)(arg0 + 0x74) = z;
+    *(u32 *)(arg0 + 0x78) = z;
+    *(u32 *)(arg0 + 0x7c) = z;
+    *(u32 *)(arg0 + 0x80) = z;
+    *(u32 *)(arg0 + 0x84) = z;
+    *(u16 *)(arg0 + 0x88) = z;
+    *(u16 *)(arg0 + 0x8a) = z;
+    *(u32 *)(arg0 + 0x8c) = z;
+    *(u32 *)(arg0 + 0x90) = z;
+    *(u16 *)(arg0 + 0x94) = z;
+    st->fc = z;
+    *(u16 *)eb0 = (u16)inv;
+    for (i = 0; i < 0x20; i++) {
+        MI_CpuFill32(data_0216f9c4[i].f10, 0xffffffff, 0x10);
+    }
+    data_0216f234.f0 = 0;
+    data_0216f234.f2 = 0;
+    MI_CpuFill32(data_0216f2c4, 0, 0x100);
+    data_0216f234.f4 = 0;
 }
 #pragma pop
 void func_02119d38(void *arg0, void **arg1) {
