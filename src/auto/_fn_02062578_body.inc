@@ -124,3 +124,188 @@
         }
         *(u32 *)(work + 0xc) = 0x18;
     }
+    two = 2;
+    if (*(u32 *)(work + 0xc) != 0x12 && *(u32 *)(work + 0xc) != 0x15 &&
+        *(u32 *)(work + 0xc) != 0x16 && *(u32 *)(work + 0xc) != 0x10 &&
+        *(u32 *)(work + 0xc) != 0x13 && *(void **)(work + 0x10) != NULL) {
+        func_020d2c8c(*(void **)(work + 0x10), *(s8 *)(work + 0x39));
+    }
+    if (*(s16 *)(work + 0x40) > 0) {
+        *(s16 *)(work + 0x40) -= one;
+        if (*(volatile s16 *)(work + 0x40) < 0) {
+            *(s16 *)(work + 0x40) = zero;
+        }
+    }
+
+    switch (*(u32 *)(work + 0xc)) {
+    case 0x18:
+        *(u32 *)(work + 0xc) = two;
+        if (((*pg)[0x10a] & 1) == 0) {
+            func_0202b754();
+            if (*(u32 *)(*pg + 0xf0) != 0) {
+                (*pg)[0x10b] = zero;
+                *(u32 *)(work + 0xc) = 0x1c;
+            }
+        }
+        break;
+
+    case 0x1c: {
+        u8 *cam = *pw;
+        *(s32 *)(cam + 0xc) = 0x244000;
+        *(s32 *)(cam + 0x10) = 0x30000;
+        *(s32 *)(cam + 0x14) = 0x200000;
+        func_020d612c(one, 9, 0x200000);
+        (*pg)[0x10b]++;
+        if ((*pg)[0x10b] > 0x20) {
+            (*pg)[0x10b] = zero;
+            (*pg)[0x10a] |= one;
+            *(u32 *)(work + 0xc) = two;
+        }
+        break;
+    }
+
+    case 2: {
+        s32 n = *(s8 *)(work + 0x39);
+        s32 cnt = zero;
+        long index = cnt;
+        if (n > 0) do {
+            u8 *o = func_02062568(*(void **)(work + index * 4 + 0x10));
+            u8 st = o[0x104];
+            u8 *info;
+            if (st == 0 || st == 7 || st == 0xc || st == 0x13) {
+                if (*(u32 *)(*(u8 **)(o + 0x118) + 0x6c) == 0) {
+                    cnt++;
+                    goto next_wait_actor;
+                }
+            }
+            info = *(u8 **)(o + 0x118);
+            if (*(u32 *)(info + 0x70) != 0 && *(u32 *)(info + 0x6c) == 0 && st == 0xd) {
+                u8 *ctx = *(u8 **)(o + 0x128);
+                if (*(u32 *)(ctx + 0x18) & 2) {
+                    *(u32 *)(ctx + 0x18) &= ~2;
+                }
+                func_020de0a8(o);
+            } else if (st == 0x13) {
+                *(u32 *)(info + 0x6c) = zero;
+            } else if (st == 0x12) {
+                u32 flags = *(u32 *)(info + 0x78);
+                u8 *ctx = *(u8 **)(o + 0x128);
+                u8 *e = *(u8 **)(work + index * 4 + 0x10);
+                if ((flags & 0x30) == 0 && (*(u16 *)(e + 0xe) & 0x200) == 0 &&
+                    (*(u32 *)(ctx + 0x18) & 8) == 0) {
+                    cnt++;
+                }
+            }
+        next_wait_actor:
+            n = *(s8 *)(work + 0x39);
+            index++;
+        } while (index < n);
+        two = one;
+        if (*(u16 *)(data_02160080 + 0x16) == 0 && n == cnt) {
+            u8 *o;
+            u8 *e;
+            u8 *info;
+            s32 j = 0;
+            u8 *ui = data_0216011c;
+            s32 normal = two;
+            s32 invalid = (s32)0x80000000;
+            if (ui != NULL && ui[0x45] != 0) {
+                ui[0x45]--;
+            }
+            work[0x3b] = j;
+            work[0x3a] = j;
+            *(u32 *)(work + 0x60) = j;
+            *(u16 *)(data_02160a74 + 0x1e0) = j;
+            *(u16 *)(*pw + 0x48) = j;
+            *(u32 *)(*pw + 0x7c) &= ~1;
+            func_020d9ea8(invalid, j);
+            invalid = -1;
+            *(u32 *)(*pw + 0x58) = j;
+            func_020d9e08(invalid);
+            *(u32 *)(work + 0xc) = 0xc;
+            {
+                s32 wait = 1000;
+                for (; j < *(s8 *)(work + 0x39); j++) {
+                    u8 *ctx;
+                    o = func_02062568(*(void **)(work + j * 4 + 0x10));
+                    e = *(u8 **)(work + j * 4 + 0x10);
+                    ctx = *(u8 **)(o + 0x128);
+                    if ((*(u8 **)(e + 8))[0x1e] & 1) {
+                        work[0x6c] = normal;
+                    }
+                    if (work[0x38] == 0) {
+                        *(u32 *)(ctx + 0x24) = normal;
+                    } else if (work[0x38] == 1) {
+                        *(u32 *)(ctx + 0x24) = wait;
+                    }
+                    *(s16 *)(ctx + 0x52) = invalid;
+                    *(u32 *)(ctx + 0x0) = zero;
+                    *(s16 *)(ctx + 0x1c) = zero;
+                    *(s16 *)(ctx + 0x22) = zero;
+                }
+            }
+            two = 2;
+            pw = &data_02160258;
+            *(u8 **)(work + 0x60) = func_02062568(*(void **)(work + 0x10));
+            o = (u8 *)func_02062570(*(s32 **)(work + 0x10));
+            if (o != NULL) {
+                if ((*(u8 **)(o + 0x118))[0] == 0) {
+                    work[0x6c] = two;
+                } else if ((*(u8 **)(o + 0x118))[0] == 1) {
+                    work[0x6c] = 6;
+                }
+            }
+            if (work[0x38] != 0) {
+                if (work[0x38] == 1) {
+                    *(u32 *)(work + 0xc) = 9;
+                }
+            } else {
+                *(u32 *)(work + 0xc) = 7;
+            }
+            o = func_02062568(*(void **)(work + 0x10));
+            if ((*(u8 **)(o + 0x118))[0] == 0) {
+                e = *(u8 **)(work + 0x10);
+                info = *(u8 **)(e + 8);
+                if (info[0] == 3 || info[0] == 4 || info[0] == 9 || info[0] == 5) {
+                    *(s32 *)(*pw + 0x3c) = 0x1e0000;
+                    *(s32 *)(*pw + 0x40) = 0x30000;
+                    *(s32 *)(*pw + 0x44) = 0x200000;
+                    {
+                        u8 *cam = *pw;
+                        *(void **)(cam + 0x54) = cam + 0x3c;
+                    }
+                    work[0x6c] = two;
+                } else if (info[0x1e] & 2) {
+                    work[0x6c] = two;
+                }
+            } else if ((*(u8 **)(o + 0x118))[0] == 1) {
+                e = *(u8 **)(work + 0x10);
+                info = *(u8 **)(e + 8);
+                if (info[7] == 0xa) {
+                    func_020d9058(o);
+                    func_020d907c(o);
+                    work[0x6c] = 6;
+                } else if (info[0x14] == 1) {
+                    if (info[0x1e] & 2) {
+                        func_020d9058(o);
+                        func_020d907c(o);
+                        work[0x6c] = one;
+                    } else if (info[0x1e] & 4) {
+                        func_020d9058(o);
+                        func_020d907c(o);
+                        work[0x6c] = 9;
+                        (*pw)[0x96] = zero;
+                    } else {
+                        func_020d9058(o);
+                        func_020d907c(o);
+                        work[0x6c] = 6;
+                    }
+                } else if (info[0x1e] & 1) {
+                    work[0x6c] = two;
+                } else if (func_02062570((s32 *)e) == 0) {
+                    work[0x6c] = 6;
+                }
+            }
+        }
+        break;
+    }
