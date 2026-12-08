@@ -130,17 +130,17 @@ width=(u16)twice;
 for(;;){
 s32 first;
 s32 second;
-if(!empty){
-u32 seed=data_0216263c[1]*data_0216263c[0]+data_0216263c[2];
-unsigned long random=seed;
-s32 firstVal;
-data_0216263c[0]=seed;
-if((u16)twice!=0)random=(seed>>16)*width;
-firstVal=(u16)(random>>16);
-first=-(span-(s32)firstVal);
-}else{
-first=0;
-}
+  if(!empty){
+  u32 seed=lcg[1]*lcg[0]+lcg[2];
+  unsigned long random=seed;
+  s32 firstVal;
+  lcg[0]=seed;
+  if((u16)twice!=0)random=(seed>>16)*width;
+  firstVal=(u16)(random>>16);
+  first=-(span-(s32)firstVal);
+  }else{
+  first=0;
+  }
 if(first>=0){
 if(span!=0){
 u32 random;
