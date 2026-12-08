@@ -2,7 +2,7 @@
 #include "common.h"
 
 #pragma push
-#pragma opt_scheduling off
+#pragma opt_cse off
 void func_0206ed38(void)
 {
     extern u8 *data_021600e8;
@@ -108,12 +108,13 @@ void func_0206ed38(void)
     typedef struct { s8 v[3]; } Bytes3;
     typedef struct { Triple v[8]; } Triples8;
     typedef struct { Pose v[8]; } Poses8;
-    register s16 one = 1;
+    register s32 one = 1;
     register Scheduled *scheduled;
     register Effect *e;
     Effect *next;
     register u32 *rng;
     register Particle *p;
+    u32 childType;
     Pairs3 copy0990;
     Quads16 copy0bc0;
     Pairs16 copy0ae0;
@@ -343,8 +344,7 @@ void func_0206ed38(void)
             break;
         }
         /* 0x0de8 and 0x0ec0: shared child-effect creation paths. */
-        case 0x33: case 0x35: {
-            register u32 childType;
+        case 0x33: case 0x35:
             if(e->mode==0) {
                 if(e->frame==0) {childType=0x37;goto spawn_id;}
                 if(e->frame==5) {
@@ -371,7 +371,6 @@ void func_0206ed38(void)
                 }
             }
             END_IF(e->frame==26);break;
-        }
         case 0x34:
             if(e->mode==0) {
                 if(e->frame==0) goto spawn39_id;
