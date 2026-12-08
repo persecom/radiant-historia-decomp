@@ -156,15 +156,18 @@ s32 func_0202318c(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
       {
         value = (value * (((s32) ((u16) ((((gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2]) >> 16) * 4) >> 16))) + 98)) / 100;
       }
-      *((s16 *) (((u8 *) dst) + 0xc)) += (s16) value;
-      if ((*((s16 *) (((u8 *) dst) + 0xe))) < (*((s16 *) (((u8 *) dst) + 0xc))))
-      {
-        *((s16 *) (((u8 *) dst) + 0xc)) = *((s16 *) (((u8 *) dst) + 0xe));
+              *((s16 *) (((u8 *) dst) + 0xc)) += (s16) value;
+        if ((*((s16 *) (((u8 *) dst) + 0xe))) < (*((s16 *) (((u8 *) dst) + 0xc))))
+        {
+          *((s16 *) (((u8 *) dst) + 0xc)) = *((s16 *) (((u8 *) dst) + 0xe));
+        }
+        if (mode == 0)
+        {
+          func_020bfd78(0x80, 0x60, 1, 8, value, b, *((u16 *) (((u8 *) b) + 0x90)), 0);
+        }
+        break;
       }
-      func_020bfd78(0x80, 0x60, 1, 8, value, b, *((u16 *) (((u8 *) b) + 0x90)), 0);
-      break;
-    }
-    case 0x67:
+      case 0x67:
 
     case 0xa2:
     {
