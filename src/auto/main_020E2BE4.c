@@ -44,22 +44,18 @@ s32 func_020e2be4(u8 ***arg0, u32 type, u16 flags) {
     s32 count;
     u16 i;
     UnkMenuState *g = (UnkMenuState *)data_02160a74;
-    u8 * const 
+    u8 *obj;
+    u8 *entry6;
     obj = **arg0;
     u8 *entry = 0;
-
-
-
     count = (s32)entry;
     for (i = 0; i < 6; i++) {
         g->unk_174[i] = -1;
         g->unk_182[i] = 0;
         g->unk_18e[i] = 0;
     }
-
     idx = 0;
     g->unk_180 = 0x2d;
-
     switch (type) {
     case 0:
         g->unk_180 = 0x2d;
@@ -172,25 +168,24 @@ s32 func_020e2be4(u8 ***arg0, u32 type, u16 flags) {
         break;
     }
     case 6: {
-        u16 k;
         g->unk_180 = 0x2f;
         for (idx = 0; idx < 6; idx++) {
             g->unk_174[idx] = -1;
             g->unk_18e[idx] = 0;
         }
         idx = 0;
-        for (k = 0; k < 15; k++) {
-            s32 id = func_020e55d8((u8)*(u16 *)(obj + 0x90), (u8)k);
+        for (i = 0; i < 15; i++) {
+            s32 id = func_020e55d8((u8)*(u16 *)(obj + 0x90), (u8)i);
             if (id != 0) {
-                entry = func_02064cb8(*(void **)(obj + 0x11c), id);
-                if (entry != NULL) {
+                entry6 = func_02064cb8(*(void **)(obj + 0x11c), id);
+                if (entry6 != NULL) {
                     u16 slot = idx - g->unk_ce;
                     if ((flags & 2) && slot < 6) {
                         g->unk_174[slot] = 1;
-                        if (func_020e5630((u8)type, obj, (u8)k) == 0) {
+                        if (func_020e5630((u8)type, obj, (u8)i) == 0) {
                             g->unk_174[slot] = 2;
                         }
-                        if (((UnkMenuState *)data_02160a74)->unk_c8 >= 9 && *(u8 *)(entry + 1) == 0x67) {
+                        if (((UnkMenuState *)data_02160a74)->unk_c8 >= 9 && *(u8 *)(entry6 + 1) == 0x67) {
                             g->unk_174[slot] = 2;
                         }
                         if (g->unk_b2 == slot) {
@@ -207,16 +202,16 @@ s32 func_020e2be4(u8 ***arg0, u32 type, u16 flags) {
                         if (g->unk_b2 == slot && g->unk_174[slot] == 2) {
                             func_020a8810(*(void **)(g->unk_60[slot] + 4), 0x17);
                         }
-                        if (*(u8 *)(entry + 0x28) == 0) {
+                        if (*(u8 *)(entry6 + 0x28) == 0) {
                             g->unk_182[slot] = 0x2d;
-                        } else if (*(u8 *)(entry + 0x28) == 1) {
+                        } else if (*(u8 *)(entry6 + 0x28) == 1) {
                             g->unk_182[slot] = 0x2e;
-                        } else if (*(u8 *)(entry + 0x28) == 2) {
+                        } else if (*(u8 *)(entry6 + 0x28) == 2) {
                             g->unk_182[slot] = 0x2f;
-                        } else if (*(u8 *)(entry + 0x28) == 3) {
+                        } else if (*(u8 *)(entry6 + 0x28) == 3) {
                             g->unk_182[slot] = 0x30;
                         }
-                        func_020e24bc(g->unk_60[slot], 0, 0, *(u16 *)(entry + 0x20), 0);
+                        func_020e24bc(g->unk_60[slot], 0, 0, *(u16 *)(entry6 + 0x20), 0);
                     }
                     count++;
                     idx++;
@@ -226,7 +221,6 @@ s32 func_020e2be4(u8 ***arg0, u32 type, u16 flags) {
         break;
     }
     }
-
     return (flags & 1) ? count : 0;
 }
 #pragma pop
