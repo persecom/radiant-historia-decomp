@@ -1206,7 +1206,6 @@
             u16 bits;
             u16 id;
             u32 mask;
-          new_var2 = (u8 *) arg1;
           if (!func_02022fb0((u8 *) arg1))
         {
           break;
