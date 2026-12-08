@@ -81,7 +81,7 @@ void func_0203a3b0(u8 *actor) {
                 func_020ec950(1);
                 func_020ec548();
                 actor_set_anim_state(actor, 17, 0);
-                ((void (*)(u8 *, u16, float))func_020331d0)(state, 2, 1.0f);
+                func_020331d0(state, 2, 1);
             }
         }
         if ((*(u16 *)(state + 8) & 2) && (func_0205bcb0(actor, 6) & 2)) {
