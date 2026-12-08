@@ -34,12 +34,10 @@ extern u32 data_021488c4[3];
 #pragma opt_common_subs off
 #pragma opt_strength_reduction on
 #pragma opt_lifetimes on
-#pragma opt_coalescing off
 void func_02098a28(void) {
-s32 a,b,c,zero;
+s32 a=2,b=3,c=1,zero=0;
 s16 i,j,k,n; s32 index; u8 *p,*work,*node; s32 id,diff;
 u32 *pool;
-zero=0;a=2;b=3;
 func_020a2c20();func_0210f6d4();
 data_02162854=(u32)func_020988c0;data_02162858[0]=(u32)func_020988c0;
 *(volatile u16*)0x4000304|=0x8000;
@@ -54,7 +52,6 @@ work=func_0210c594(0x7ac,data_02155c3c);data_02160120=work;
 func_020d6c9c();func_020d2e98();func_0209b03c();func_02112e80();
 func_02113630(work+0x6a4,work+0x6bc);
 *(void**)(work+0x704)=func_0209c0d0();func_0209c198();
-c=1;
 for(i=0;i<3;i++) {
 if(func_020bd490(zero,(u8)i)) {
 if(func_020bd490(a,(u8)i)) id=func_020bd490(c,(u8)i)-1;
