@@ -588,3 +588,151 @@
         }
         break;
     }
+    case 0x11: {
+        u8 *cam = *pw;
+        *(s32 *)(cam + 0xc) = 0x244000;
+        *(s32 *)(cam + 0x10) = 0x30000;
+        *(s32 *)(cam + 0x14) = 0x200000;
+        func_020d6048(9);
+        (*pg)[0x10b]++;
+        if ((*pg)[0x10b] > 0x20) {
+            (*pg)[0x10b] = zero;
+            (*pg)[0x10a] |= 1;
+            *(u32 *)(work + 0xc) = 0xf;
+        }
+        break;
+    }
+
+    case 0xf:
+        func_02031498();
+        for (i = 0; i < *(s8 *)(work + 0x39); i++) {
+            u8 *e = *(u8 **)(work + i * 4 + 0x10);
+            if (e != NULL) {
+                func_02031fbc(e, zero, one);
+                *(void **)(work + i * 4 + 0x10) = NULL;
+                (*(s16 *)(work + 8))++;
+            }
+        }
+        func_020b52f4(zero);
+        func_020a5ce4(*(void **)(data_02160a74 + 0x94));
+        func_020d3160(4, zero, zero, zero);
+        func_020d3160(zero, zero, zero, zero);
+        (*pg)[0x144] = zero;
+        func_020db4fc();
+        if (*(u16 *)(data_02160090 + 0x1c) == 0) {
+            *(u32 *)(work + 0xc) = 0x19;
+        } else {
+            u8 *o = **(u8 ***)(data_02160090 + 0x14);
+            if ((*(u8 **)(o + 0x118))[0] == 0) {
+                (*pg)[0x14c] = one;
+            }
+            *(u32 *)(work + 0xc) = 0x1a;
+        }
+        break;
+
+    case 0x19:
+        func_020637e4();
+        break;
+    case 0x10:
+        func_0205b2ac();
+        break;
+    case 0x1a:
+        if (func_020db630() != 0) {
+            u8 *o;
+            func_02031498();
+            func_020db680();
+            *(u32 *)(work + 0xc) = 0x13;
+            o = *(u8 **)(data_02160a6c + 0xac);
+            while (o != NULL) {
+                if (*(s32 *)(*(u8 **)(o + 0x118) + 4) <= 0 &&
+                    (*(u32 *)(o + 0x80) & 0x800) == 0 && o[0x104] != 6) {
+                    if (!(data_02160260[0x8c] == 1 && *(u16 *)(o + 0x8c) == 1)) {
+                        func_0210d27c(0x29);
+                        actor_set_anim_state(o, 6, zero);
+                    }
+                    func_020c3020(o);
+                }
+                o = *(u8 **)(o + 0x16c);
+            }
+            if (func_020ddb00(zero) == NULL || func_020ddab4(one) == NULL) {
+                *(u16 *)(*(u8 **)*pg + 2) = 9;
+                func_020d0a40(0xd);
+            }
+            func_02032a1c();
+            func_020d2e14(3, 0x20);
+            transition = 4;
+            delay = 0x10;
+        final_transition:
+            func_020d2e14(transition, delay);
+        }
+        break;
+
+    case 0x13:
+        *(u32 *)(work + 0xc) = 0x12;
+        *(u32 *)(work + 4) = zero;
+        func_02030748(one);
+        func_0202b754();
+        if (func_020329a0() == 0) {
+            u8 *o;
+            func_02030748(zero);
+            func_0205a8c8();
+            o = *(u8 **)(data_02160a6c + 0x70);
+            while (o != NULL) {
+                o = *(u8 **)(o + 0x13c);
+            }
+            *(u16 *)(*(u8 **)*pg + 2) = 9;
+            func_020d0a40(0xd);
+            transition = 6;
+            delay = 0;
+            goto final_transition;
+        }
+        break;
+
+    case 0x12:
+        *(u32 *)(work + 0xc) = one;
+        break;
+    case 0x14:
+        func_0205b6bc();
+        break;
+    case 0x15:
+        func_0205b4e0();
+        break;
+    case 0x16:
+        func_0205b524();
+        break;
+    case 0x1b:
+    case 0:
+    case 1:
+    case 3:
+    case 5:
+    case 8:
+    case 0xa:
+    case 0xb:
+    case 0xd:
+    case 0xe:
+        break;
+    default:
+        break;
+    }
+    func_0205b01c();
+    for (i = 0; i < 3; i++) {
+        u8 *entry = func_020d3fac(i);
+        if (entry[7] & 1) {
+            u8 *o = func_020dda2c(i);
+            if (o != NULL) {
+                u8 *info = *(u8 **)(o + 0x118);
+                *(s16 *)(info + 0x5a) += 3;
+                info = *(u8 **)(o + 0x118);
+                if (*(s16 *)(info + 0x5a) > 100) {
+                    *(s16 *)(info + 0x5a) = 100;
+                    *(s16 *)(entry + 4) = zero;
+                }
+                *(s16 *)(entry + 4) -= 3;
+                if (*(volatile s16 *)(entry + 4) <= 0) {
+                    *(s16 *)(entry + 4) = zero;
+                    entry[7] = zero;
+                }
+            }
+            func_020e26f0(one << i, zero, 999);
+        }
+    }
