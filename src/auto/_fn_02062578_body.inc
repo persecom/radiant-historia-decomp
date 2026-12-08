@@ -309,3 +309,136 @@
         }
         break;
     }
+    case 7: {
+        u8 *info = *(u8 **)(*(u8 **)(work + 0x10) + 8);
+        u8 *ctx = *(u8 **)(*(u8 **)(work + 0x60) + 0x128);
+        if (info != NULL) {
+            if (info[0] == 5) {
+                work[0x6c] = one;
+            } else {
+                work[0x6c] = info[0x1e];
+            }
+        }
+        if (work[0x6c] != 0) {
+            *(u32 *)(work + 0xc) = 4;
+        } else {
+            if (work[0x3b] == 0) {
+                work[0x3b] = one;
+            }
+            if (*(u32 *)(ctx + 0x24) == 0x3c) {
+                *(u32 *)(work + 0xc) = 4;
+            }
+        }
+        break;
+    }
+
+    case 4:
+        switch (work[0x6c]) {
+        case 0: {
+            s32 invalid = -1;
+            if (*(s32 *)(*pw + 0x80) != invalid) {
+                if (func_020ddb90((u16)*(s32 *)(*pw + 0x80)) != NULL) {
+                    u8 *cam = *pw;
+                    s32 *pos = *(s32 **)(cam + 0x4c);
+                    if (pos != NULL) {
+                        s32 angle = (*(u16 *)(cam + 0x48) >> 4) * 2;
+                        s32 y = pos[1] + 0x10000;
+                        s32 distance = *(s16 *)(cam + 0x50);
+                        s32 x = distance * (s32)gSinCosTable[angle + 1] + pos[0];
+                        s32 z;
+                        s32 *override;
+                        if ((y >> 12) < 0x30) y = 0x30000;
+                        z = distance * (s32)gSinCosTable[angle] + pos[2];
+                        override = *(s32 **)(*(u8 *volatile *)pw + 0x58);
+                        if (override != NULL) {
+                            s32 ox = override[0];
+                            s32 oy = override[1];
+                            x = ox;
+                            y = oy + 0x10000;
+                            if ((y >> 12) < 0x30) y = 0x30000;
+                            z = override[2];
+                        }
+                        if (*(u32 *)(cam + 0x7c) & 1) {
+                            if (x < 0x200000) x = 0x200000;
+                        } else if (x > 0x200000) {
+                            *(u32 *)(cam + 0x7c) |= 1;
+                        }
+                        cam = *pw;
+                        *(s32 *)(cam + 0xc) = x;
+                        *(s32 *)(cam + 0x10) = y;
+                        *(s32 *)(cam + 0x14) = z;
+                        func_020d9ea8(0, y >> 12);
+                    }
+                } else if (*(void **)(*(u8 *volatile *)pw + 0x4c) != NULL) {
+                    *(void **)(work + 0x60) = NULL;
+                    *(void **)(*pw + 0x58) = NULL;
+                    *(void **)(*pw + 0x4c) = NULL;
+                    *(s32 *)(*pw + 0x80) = invalid;
+                    *(u16 *)(*pw + 0x48) = zero;
+                }
+            }
+            break;
+        }
+        case 1:
+            *(s32 *)(*pw + 0x10) = 0x30000;
+            func_020d9090();
+            break;
+        case 2: {
+            u8 *cam = *pw;
+            *(s32 *)(cam + 0xc) = 0x1e0000;
+            *(s32 *)(cam + 0x10) = 0x30000;
+            *(s32 *)(cam + 0x14) = 0x200000;
+            break;
+        }
+        case 4: {
+            u8 *cam = *pw;
+            *(s32 *)(cam + 0xc) = 0x243000;
+            *(s32 *)(cam + 0x10) = 0x30000;
+            *(s32 *)(cam + 0x14) = 0x200000;
+            break;
+        }
+        case 5: {
+            u8 *cam = *pw;
+            *(s32 *)(cam + 0xc) = 0x1cc000;
+            *(s32 *)(cam + 0x10) = 0x30000;
+            *(s32 *)(cam + 0x14) = 0x200000;
+            break;
+        }
+        case 6: {
+            u8 *cam = *pw;
+            *(s32 *)(cam + 0xc) = 0x230000;
+            *(s32 *)(cam + 0x10) = 0x30000;
+            *(s32 *)(cam + 0x14) = 0x200000;
+            break;
+        }
+        case 3:
+        case 7:
+        case 8:
+        default:
+            break;
+        }
+        if (func_0205a83c() != 0) {
+            if (func_020981fc(4) == 0) {
+                if (func_020d3160(7, zero, zero, zero) != 0) {
+                    *(u32 *)(work + 0xc) = 0xc;
+                } else {
+                    *(u16 *)(*pg + 0x138) = zero;
+                    *(u32 *)(work + 0xc) = 0x17;
+                }
+            } else {
+                goto enable_window;
+            }
+        }
+        break;
+
+    case 0x17:
+        (*(u16 *)(*pg + 0x138))++;
+        if (*(u16 *)(*pg + 0x138) > 10) {
+            *(u16 *)(*pg + 0x138) = zero;
+            *(u32 *)(work + 0xc) = 0xc;
+        }
+        break;
+
+    case 9:
+        *(u32 *)(work + 0xc) = 6;
+        break;
