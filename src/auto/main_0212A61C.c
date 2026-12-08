@@ -72,7 +72,7 @@ extern void func_02129878(void *);
 #pragma push
 #pragma optimization_level 4
 #pragma opt_lifetimes off
-#pragma opt_cse off
+#pragma opt_cse on
 #pragma opt_coalescing off
 #pragma opt_scheduling on
 void func_0212a61c(u8 *p) {
