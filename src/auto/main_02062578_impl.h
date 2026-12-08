@@ -159,10 +159,11 @@
         break;
     }
 
-    case 2: {
-        s32 cnt = zero;
-        s32 index = cnt;
-        for (; index < *(s8 *)(work + 0x39); index++) {
+          case 2: {
+          s32 cnt = zero;
+          s32 index = cnt;
+          s32 n = *(s8 *)(work + 0x39);
+          for (; index < n; index++) {
             u8 *o = func_02062568(*(void **)(work + index * 4 + 0x10));
             u8 st = o[0x104];
             u8 *info;
