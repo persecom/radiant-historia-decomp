@@ -78,9 +78,7 @@ extern void actor_resolve_collisions(void *);
 extern void actor_resolve_prop_collisions(void *);
 
 void *func_02055dd8(u16);
-#pragma push
-#pragma optimization_level 4
-#pragma opt_strength_reduction off
+#pragma opt_register_coloring off
 void func_02055994(void)
 {
   u8 *p = data_021600c0;
@@ -191,4 +189,3 @@ void func_02055994(void)
   }
   ++(*((u16 *) (p + 2)));
 }
-#pragma pop
