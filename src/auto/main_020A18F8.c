@@ -117,12 +117,12 @@ void func_020a18f8(void)
     {
       s8 *fp = (s8 *) p;
       volatile u16 pos[4];
-              s32 flag = 1;
-        s32 x6 = zero;
-        s32 x7 = zero;
-        s32 moved = zero;
-        s16 ix = zero;
-        s16 iy = zero;
+      s32 flag = 1;
+      s32 x6 = zero;
+      s32 x7 = zero;
+      s32 moved = zero;
+      s16 ix = zero;
+      s16 iy = zero;
       fp[0x21e] &= ~2;
       if (data_021626b0[0] & 2)
       {
@@ -248,23 +248,21 @@ void func_020a18f8(void)
         flag = zero;
         func_0210d27c(0xb);
       }
-      fp[0x206] &= ~4;
-              {
-          s32 sound;
+              fp[0x206] &= ~4;
+        if (flag != 1)
+        {
+          goto selection;
+        }
+        {
+          u16 *t = data_02162908;
           u16 touchState;
           u16 ty;
           u16 extra;
-          if (flag != 1)
-          {
-            goto selection;
-          }
-          {
-            u16 *t = data_02162908;
-            touchState = t[2];
-            flag = t[0];
-            ty = t[1];
-            extra = t[3];
-          }
+          s32 sound;
+          touchState = t[2];
+          flag = t[0];
+          ty = t[1];
+          extra = t[3];
           pos[0] = (u16)flag;
           pos[1] = ty;
           pos[2] = touchState;
