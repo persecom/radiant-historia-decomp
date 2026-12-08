@@ -321,6 +321,7 @@ void func_02068380(u8 *arg0)
             e->velocity -= 0x400;
         } else if (phase == 3) {
             for (i = 10; i < 16; i++) {
+                const s16 *trig = (const s16 *)data_0213a394;
                 s32 index;
                 s32 sx, sy;
 
@@ -328,9 +329,12 @@ void func_02068380(u8 *arg0)
 
                 index = ((((i - 10) * 0x2aa8) % 0x10000) >> 4) * 2;
 
+                s32 sinv = trig[index];
+                s32 cosv = trig[index + 1];
+
                 ((volatile Particle *)p)->y += e->velocity;
-                p->x += ((p->fxScaleX / 3) >> 12) * ((s16 *)data_0213a394)[index];
-                p->z += ((p->fxScaleY / 3) >> 12) * ((s16 *)data_0213a394)[index + 1];
+                p->x += ((p->fxScaleX / 3) >> 12) * sinv;
+                p->z = cosv * ((p->fxScaleY / 3) >> 12) + p->z;
 
                 sx = (p->fxScaleX * 91) / 100;
                 p->fxScaleX = sx;
