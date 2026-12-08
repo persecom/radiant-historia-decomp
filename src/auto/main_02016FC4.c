@@ -51,10 +51,10 @@ f64 func_02016fc4(s32 arg0, void *arg1, void *arg2, s32 *arg3, s32 *arg4) {
     s32 exponent = 0;
     s32 adjustment = 0;
     s32 sign_count = 0;
-    volatile u32 hex_digits = 0;
+    u8 *hex_ptr;
     s32 hex_exp = 0;
     s32 hex_exp_negative = 0;
-    volatile u8 *hex_ptr;
+    u32 hex_digits = 0;
     Payload text;
     Text9 inf_word;
     u8 hex[8];
