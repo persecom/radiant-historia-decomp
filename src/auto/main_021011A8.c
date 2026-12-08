@@ -2,8 +2,7 @@
 #include "common.h"
 
 #pragma push
-#pragma optimization_level 3
-#pragma opt_reorder off
+#pragma scheduling off
 s32 func_021011a8(void) {
     typedef struct { s32 x, y, z; } Vec11a8;
     extern void *data_021626e8[];
@@ -83,7 +82,7 @@ s32 func_021011a8(void) {
     extern s32 func_020bd490(s32, u8);
     extern u8 *func_02021f10(s32);
          u8 *context;
-     s32 node_size, zero, one, two;
+     s32 node_size; long zero, one, two;
 
     context = (*(u8 **)((u8 *)data_021626e8[0] + 0x10));
     node_size = 0x18;
@@ -585,21 +584,17 @@ s32 func_021011a8(void) {
         return one;
     }
                 if (func_0210cc54(data_02155674)) {
-                     u8 idx;
-           s32 anim, v; s32 id;
-           register u16 instance;
-           u8 *record, *file, *secondary, *node, *obj;
-                       u8 *(*find_obj)(u32, u32);
-            register u8 *(*const make_obj)(unsigned long, u16) = (u8 *(*)(unsigned long, u16))func_02046f90;
-           
-           file = func_0210c594(0x60, data_02155c3c);
-           (*(u8 **)(file + 0)) = func_0210957c(two);
-           if ((*(u8 **)(file + 0)) == NULL) return zero;
-           id = (u16)func_0210ce5c();
-           instance = (u16)func_0210ce5c();
-           find_obj = (u8 *(*)(u32, u32))func_0204785c;
-           if (find_obj(id, instance) != NULL) goto already_exists_final;
-            obj = make_obj(id, instance);
+                                 u8 idx;
+            s32 anim, v, id, instance;
+            u8 *record, *file, *secondary, *node, *obj;
+
+            file = func_0210c594(0x60, data_02155c3c);
+            (*(u8 **)(file + 0)) = func_0210957c(two);
+            if ((*(u8 **)(file + 0)) == NULL) return zero;
+            id = func_0210ce5c();
+            instance = func_0210ce5c();
+            if (func_0204785c((u16)id, (u16)instance) != NULL) goto already_exists_final;
+            obj = func_02046f90((u16)id, (u16)instance);
         (*(u32 *)(obj + 0x84)) = (*(u32 *)(obj + 0x80));
         if (id != 2000) {
             secondary = func_020e9fe8((void *)6001, (u16)(instance + 3001));
