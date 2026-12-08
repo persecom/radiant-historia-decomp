@@ -280,8 +280,8 @@ void func_02121a8c(s32 *out, s32 pos, u32 *desc, u8 *data)
   u32 index = pos >> 12;
   u8 *p = data + offset;
   u32 end;
-  u8 *new_var = p;
-  u32 rem;
+      u8 *new_var = p;
+    u32 rem;
   u32 a;
   u32 b;
   b = flags;
@@ -400,7 +400,7 @@ void func_02121a8c(s32 *out, s32 pos, u32 *desc, u8 *data)
   }
   else
   {
-    Pair32_02121 *q = ((Pair32_02121 *) new_var) + a;
+    Pair32_02121 *q;
     s32 x = q[0, 0].x + q[new_var2].x;
     s32 y = q[0].y + q[new_var2].y;
     q = ((Pair32_02121 *) new_var) + a;
