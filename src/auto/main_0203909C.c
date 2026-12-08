@@ -418,7 +418,7 @@ void func_0203909c(u8 *actor)
                 }
                 func_020331d0((u8 *)s, 2, 1);
             }
-            *(Vec_3909C *)*pp = *(Vec_3909C *)(*pp + 0xc);
+            *(Vec_3909C *)data_02160258 = *(Vec_3909C *)(data_02160258 + 0xc);
         }
         if ((s->flags & 2) && (s->flags & 8) && (s->flags & 0x20) &&
             (s->flags & 0x80) && (s->flags & 0x100)) {
