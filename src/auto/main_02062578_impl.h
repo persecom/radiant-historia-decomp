@@ -655,7 +655,7 @@
     case 0x13:
         *(u32 *)(work + 0xc) = 0x12;
         *(u32 *)(work + 4) = zero;
-        func_02030748(1);
+        func_02030748(one);
         func_0202b754();
         if (func_020329a0() == 0) {
             u8 *o;
