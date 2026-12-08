@@ -300,26 +300,20 @@
           *((s16 *) (((u8 *) dst) + 0xc)) -= (s16) value;
         }
       }
-              else
-        {
-          func_0205b710(b, 0x9c);
-          func_020db7ec(b);
-          value = 0;
-        }
-        if (mode == 0)
-        {
+                              else
+          {
+            func_0205b710(b, 0x9c);
+            func_020db7ec(b);
+            value = 0;
+          }
           func_020bfd78(0x80, 0x60, 0, 2, value, b, *((u16 *) (((u8 *) b) + 0x90)), 2);
-        }
-        *((s16 *) (((u8 *) src) + 0xc)) += (s16) value;
-        if ((*((s16 *) (((u8 *) src) + 0xe))) < (*((s16 *) (((u8 *) src) + 0xc))))
-        {
-          *((s16 *) (((u8 *) src) + 0xc)) = *((s16 *) (((u8 *) src) + 0xe));
-        }
-        if (mode == 0)
-        {
+          *((s16 *) (((u8 *) src) + 0xc)) += (s16) value;
+          if ((*((s16 *) (((u8 *) src) + 0xe))) < (*((s16 *) (((u8 *) src) + 0xc))))
+          {
+            *((s16 *) (((u8 *) src) + 0xc)) = *((s16 *) (((u8 *) src) + 0xe));
+          }
           func_020bfd78(0x80, 0x60, 1, 8, value, a, *((u16 *) (((u8 *) a) + 0x90)), 0);
-        }
-        break;
+          break;
       }
 
       case 0x69:
