@@ -19,7 +19,7 @@ void func_0206b3c0(u8*arg){
 #define RH_L(N,A,C) RH_T(N,A) for (i=0;i < C;i++) { RH_N(i) RH_F(A) RH_G(i) RH_P }
 #define RH_C(N,A,C,D) { RH_L(N,A,C) RH_END(i,D) }
 #define RH_CF(N,A,C,D) { RH_LF(N,A,C) RH_END(i,D) }
-#define RH_R(R,N) { u32 seed=data_0216263c[1]*data_0216263c[0]+data_0216263c[2];R=(u16)(((seed >> 16)*(u16)(N)) >> 16);data_0216263c[0]=seed;}
+#define RH_R(R,N) { unsigned long seed=data_0216263c[1]*data_0216263c[0]+data_0216263c[2];R=(u16)(((seed >> 16)*(u16)(N)) >> 16);data_0216263c[0]=seed;}
 #define RH_RANGE(R) { u32 seed=data_0216263c[1]*data_0216263c[0]+data_0216263c[2];u32 r=seed;data_0216263c[0]=seed;if((u16)twice!=0)r=(r>>16)*width;R=(u16)(r>>16);}
 typedef struct{u32 x,y,z;}Vec12;
 RH_DEF(6)
@@ -101,9 +101,15 @@ RH_E(96,140684)
 RH_E(90,140508)
 RH_E(24,13feb0)
 RH_E(48,140128)
-RH_E(162,1408cc)
-u16 i=0;
-switch(arg[0x18]){
+  RH_E(162,1408cc)
+  u16 i=0;
+  u16 j=0;
+  u32 *lcg=data_0216263c;
+  u8 *root=data_021600e8;
+  (void)lcg;
+  (void)root;
+  (void)j;
+  switch(arg[0x18]){
 case 0x37: RH_C(42,13ffdc,7,0)
 case 0x39: RH_C(18,13fe84,3,0)
 case 0x3a: RH_C(30,13fee0,5,0)
@@ -116,7 +122,7 @@ case 0x01:
 RH_T(96,1405c4)
 {
 u8 count=6;
-long span,twice,empty;
+s32 span,twice,empty;
 s32 width;
 i=0;
 if(*(s16*)(arg+0x22)!=0)count=(u8)*(s16*)(arg+0x22);
@@ -126,12 +132,12 @@ empty=(span==0);
 width=(u16)twice;
 for(;;){
 s32 first;
-long second;
+s32 second;
 if(!empty){
 u32 seed=data_0216263c[1]*data_0216263c[0]+data_0216263c[2];
-  unsigned long random=seed;
-  s32 firstVal;
-  data_0216263c[0]=seed;
+unsigned long random=seed;
+s32 firstVal;
+data_0216263c[0]=seed;
 if((u16)twice!=0)random=(seed>>16)*width;
 firstVal=(u16)(random>>16);
 first=-(span-(s32)firstVal);
