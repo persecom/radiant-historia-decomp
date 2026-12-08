@@ -106,14 +106,14 @@ void func_0203d970(Vec_0203d970 *pos, s32 unused, s32 index)
     set_vec_d970(&v, *((s32 *) (data_02155984 + 0x20)), pos->y - 0x4000, *((s32 *) (data_02155984 + 0x28)));
     distance = func_020dddf0(&v, pos);
     angle = func_020ddc8c(pos, &v);
-    if (distance > 0xa000)
-    {
-              s32 a = (angle % 65536) >> 4;
+          if (distance > 0xa000)
+      {
+        s32 a = (angle % 65536) >> 4;
         s32 cosine = gSinCosTable[(a * 2) + 1];
         s32 sine = gSinCosTable[a * 2];
         s32 dx = v.x - pos->x;
         s32 dz = v.z - pos->z;
-      sine *= 10;
+        sine *= 10;
       cosine *= 10;
       sine = dx - sine;
       cosine = (0, dz - cosine);
