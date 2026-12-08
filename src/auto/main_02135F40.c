@@ -177,27 +177,20 @@ extern void func_02009008(void *, void *, u32);
 #pragma peephole off
 s16 *func_02136210(void *arg0, void *arg1, u32 arg2)
 {
-  s32 *new_var6;
   s16 new_var10;
   u8 *p = (u8 *) arg0;
-  u8 **new_var8;
-  unsigned long new_var3;
   s16 *src = (s16 *) arg1;
-  s32 new_var9;
   u32 pos = *((u16 *) (p + 0x1a));
   u8 *dst = (*((u8 **) (p + 0x4))) + pos;
   int new_var7;
-  s16 **new_var5;
   u16 nextPos = pos + arg2;
   s16 new_var2;
   u16 mode;
-  s16 **new_var4;
   int new_var;
   s16 last;
   s16 prev;
   if (nextPos >= 0x1800) { nextPos -= 0x1800; }
   *((u32 *) (p + 0x10)) += arg2;
-  new_var8 = &dst;
   *((u16 *) (p + 0x1a)) = nextPos;
   *((u16 *) (p + 0x0)) |= 2;
   *((u16 *) (p + 0x0)) &= 0xfffd;
@@ -209,7 +202,7 @@ s16 *func_02136210(void *arg0, void *arg1, u32 arg2)
         s16 s0 = src[0]; prev = *((s16 *) (p + 0x2a)); s16 s1 = src[1]; new_var2 = src[4]; s16 s2 = src[2];
         s16 a0 = (s16) ((prev + s0) / 2); s16 a1 = (s16) ((s1 + s2) / 2); s16 s3; s16 s4;
         dst32[0] = pack_pcm_02136210((u16) a0, (u16) s0); dst32[1] = pack_pcm_02136210((u16) s1, (u16) a1);
-        s4 = new_var2; s3 = src[3]; new_var3 = (dst32[2] = pack_pcm_02136210((u16) s2, (u16) s3));
+        s4 = new_var2; s3 = src[3]; dst32[2] = pack_pcm_02136210((u16) s2, (u16) s3);
         dst32[3] = pack_pcm_02136210((u16) ((s16) ((s3 + new_var2) / 2)), (u16) s4);
         *((s16 *) (p + 0x2a)) = new_var2; src += 5; dst32 += 4;
       }
@@ -238,21 +231,20 @@ s16 *func_02136210(void *arg0, void *arg1, u32 arg2)
       }
       *((s16 *) (p + 0x2a)) = prev; src = (s16 *) src32;
     } else if (mode == 2) {
-      s32 count = arg2 >> 3; prev = *((s16 *) (p + 0x2a)); u32 *src32 = (u32 *) src; u32 *dst32 = (u32 *) (*new_var8);
+      s32 count = arg2 >> 3; prev = *((s16 *) (p + 0x2a)); u32 *src32 = (u32 *) src; u32 *dst32 = (u32 *) dst;
       while (count > 0) {
         s32 pair = *((s32 *) (src32++)); s16 s0 = (s16) pair; s16 s1 = (s16) (pair >> 16);
         s16 m0 = (s16) ((prev + s0) / 2); s16 q0 = (s16) ((prev + m0) / 2); s16 m1; s16 q1 = (s16) ((m0 + s0) / 2);
         s16 q2 = (s16) ((s0 + ((s16) ((s0 + s1) / 2))) / 2); s16 q3 = (s16) ((((s16) ((s0 + s1) / 2)) + s1) / 2); count -= 2;
         dst32[0] = pack_pcm_02136210((u16) q0, (u16) m0); dst32[1] = pack_pcm_02136210((u16) q1, (u16) s0);
-        dst32[2] = pack_pcm_02136210((u16) q2, (u16) ((s0 + s1) / 2)); dst32[3] = pack_pcm_02136210((u16) q3, (unsigned long long) ((u16) s1));
+        dst32[2] = pack_pcm_02136210((u16) q2, (u16) ((s0 + s1) / 2)); dst32[3] = pack_pcm_02136210((u16) q3, (u16) s1);
         prev = s1; dst32 += 4;
       }
       *((s16 *) (p + 0x2a)) = prev; src = (s16 *) src32;
     } else {
-      new_var4 = &src;
       if (mode == 1) {
         s32 count = ((s32) (arg2 >> 1)) / 8; last = *((s16 *) (p + 0x2a)); s32 i;
-        u32 *src32 = (u32 *) (*new_var4); u32 *dst32 = (u32 *) dst;
+        u32 *src32 = (u32 *) src; u32 *dst32 = (u32 *) dst;
         for (i = 0; i < count; i++) {
           s32 pair = *((s32 *) (src32++)); s16 s0 = (s16) pair; s16 s1 = (s16) (pair >> 16);
           s16 m0 = (s16) ((last + s0) / 2); s16 q0 = (s16) ((last + m0) / 2); s16 e0 = (s16) ((last + q0) / 2); s16 e1 = (s16) ((q0 + m0) / 2);
@@ -262,8 +254,8 @@ s16 *func_02136210(void *arg0, void *arg1, u32 arg2)
           dst32[2] = pack_pcm_02136210((u16) ((s16) ((m0 + q1) / 2)), (u16) q1); dst32[3] = pack_pcm_02136210((u16) ((s16) ((q1 + s0) / 2)), (u16) s0);
           q2 = (s16) ((s0 + m1) / 2); dst32[4] = pack_pcm_02136210((u16) ((s16) ((s0 + q2) / 2)), (u16) q2);
           dst32[5] = pack_pcm_02136210((u16) ((s16) ((q2 + m1) / 2)), (u16) m1); q3 = (s16) ((m1 + s1) / 2);
-          new_var3 = (dst32[7] = pack_pcm_02136210((u16) ((s16) ((q3 + s1) / 2)), (u16) s1));
-          dst32[6] = pack_pcm_02136210((u16) ((s16) ((m1 + q3) / 2)), (u16) q3); last = s1; dst32 += 8;
+          dst32[6] = pack_pcm_02136210((u16) ((s16) ((m1 + q3) / 2)), (u16) q3);
+          dst32[7] = pack_pcm_02136210((u16) ((s16) ((q3 + s1) / 2)), (u16) s1); last = s1; dst32 += 8;
         }
         *((s16 *) (p + 0x2a)) = last; src = (s16 *) src32;
       }
