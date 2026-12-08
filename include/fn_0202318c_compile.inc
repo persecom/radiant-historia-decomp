@@ -1,5 +1,6 @@
   extern s32 func_02022fb0(u8 *);
   extern void func_020de0a8(u8 *);
+  u8 *new_var;
   extern void func_020da8a4(u8 *);
   extern void func_02060328(u8 *);
   extern void func_02025f84(u8 *, u16);
