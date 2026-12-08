@@ -129,8 +129,6 @@ void *func_02127ad0(void *, void *, s32);
 #pragma optimization_level 4
 #pragma push
 #pragma opt_register_coloring off
-#pragma push
-#pragma opt_register_coloring on
 void *func_02127ad0(void *arg0, void *arg1, s32 arg2) {
     u8 *obj;
     s32 i;
