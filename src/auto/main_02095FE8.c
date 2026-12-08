@@ -31,10 +31,6 @@ void func_02095fe8(u8 *arg0) {
     u8 *group; u8 *sprite;
     u8 *actor;
     s16 x, y;
-    s32 n;
-    s32 z;
-    s32 tag;
-
     group = *(u8 **)(*(u8 **)(arg0 + 0x14) + 8);
     actor = *(u8 **)arg0;
     *(u16 *)(*gptr + 0xce) = *(u16 *)group;
@@ -43,14 +39,11 @@ void func_02095fe8(u8 *arg0) {
     func_02093510(group, 0xd);
     func_02093510(group, 6);
     func_02093510(group, 2);
-    n = 0x1e;
-    z = 0;
-    func_0209353c(n, z, (s16)(*(s16 *)(group + 0xe) - 2));
-    sprite = (u8 *)func_02093658(n);
+    func_0209353c(0x1e, 0, (s16)(*(s16 *)(group + 0xe) - 2));
+    sprite = (u8 *)func_02093658(0x1e);
     x = *(s16 *)(sprite + 0xc);
     y = *(s16 *)(sprite + 0xe);
     func_02093424(sprite, 1);
-    tag = 0x7b;
-    func_02093510(sprite, tag);
-    func_020938b0(func_020936f8((u16)(*(u16 *)(actor + 0x90) + 7), n, x, y, z, 4, tag), 0xf, tag);
+    func_02093510(sprite, 0x7b);
+    func_020938b0(func_020936f8((u16)(*(u16 *)(actor + 0x90) + 7), 0x1e, x, y, 0, 4, 0x7b), 0xf, 0x7b);
 }
