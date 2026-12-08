@@ -78,13 +78,13 @@ out->x=((s64)m[2]*src->y+0x1000+(s64)m[0]*src->x)>>12;
 out->y=((s64)m[3]*src->y+0x1000+(s64)m[1]*src->x)>>12;
 if(out==&temp) {dst->x=temp.x;dst->y=temp.y;}
 }
-      static inline s32 tile_offset(s32 x, s32 y, s32 width, s32 height) {
+      static inline s32 tile_offset(s32 x, s32 y, s32 height, s32 width) {
         s32 by = y / 32;
         s32 ry = y % 32;
         s32 bx = x / 32;
         s32 rx = x % 32;
-        s32 bw = bx == width / 32 ? width % 32 : 32;
         s32 bh = by == height / 32 ? height % 32 : 32;
+        s32 bw = bx == width / 32 ? width % 32 : 32;
         return rx + (by * (width * 32) + bx * (bh * 32) + bw * ry);
     }
 extern void func_02006dc4(void *, u32);
