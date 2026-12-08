@@ -349,7 +349,7 @@ void func_0203909c(u8 *actor)
             func_020331d0((u8 *)s, 1, 1);
         }
         if (!(s->flags & 8)) {
-            register s32 eight asm("r9") = 8;
+            s32 eight = 8;
             if (s->flags & 4) {
                 *(s32 *)actor += 0xf000;
                 if (s->flags & 2) {
