@@ -231,21 +231,21 @@ void func_020a18f8(void)
         flag = zero;
         func_0210d27c(0xb);
       }
-              fp[0x206] &= ~4;
+      fp[0x206] &= ~4;
       {
         s32 sound;
-        u16 touchState;
+        register unsigned long touchState;
         u16 tx;
         u16 ty;
         u16 extra;
         if (flag != 1) goto selection;
         touchState = data_02162908[2];
-        ty = data_02162908[1];
         tx = data_02162908[0];
+        ty = data_02162908[1];
         extra = data_02162908[3];
         pos[0] = tx;
         pos[1] = ty;
-        pos[2] = touchState;
+        pos[2] = (u16)touchState;
         pos[3] = extra;
         if (touchState == 1)
         {
