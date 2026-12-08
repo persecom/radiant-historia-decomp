@@ -37,8 +37,8 @@ return (u16)s|((u32)(u16)t<<16);
 }
 static inline u32 texcoord_021200f4(s32 s, s32 t) {
     s32 y, x;
-    y = texfixed_021200f4(t);
     x = texfixed_021200f4(s);
+    y = texfixed_021200f4(t);
     return (u16)x | ((u32)(u16)y << 16);
 }
 static inline u8 *dict_entry_0211fda4(u8 *dict,u32 index) {
@@ -382,17 +382,7 @@ while(func_02002f3c(clip)!=0){}
 *(volatile u32 *)0x4000448=1;
 *(volatile u32 *)0x4000440=3;
 func_021205ec(0x16,clip,16);
-{
-s32 t=clip[13]>>4;
-s32 s=(s16)(clip[12]>>4);
-s32 y,x,widen;
-widen=s;
-y=t<<8;
-y=y>>16;
-x=*&widen;
-x=x<<8>>16;
-{u32 packed=(u16)x|((u32)(u16)y<<16);func_021205ec(0x22,&packed,1);}
-}
+{u32 packed=texcoord_021200f4((volatile s32)(s16)(clip[12]>>4),clip[13]>>4);func_021205ec(0x22,&packed,1);}
 }
 {u32 command=2;func_021205ec(0x10,&command,1);}
 {u32 command=30;func_021205ec(0x14,&command,1);}
