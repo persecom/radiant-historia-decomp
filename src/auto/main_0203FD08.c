@@ -62,8 +62,8 @@ u32 func_0203fd08(void) {
     u32 two = 2;
     func_0200781c();
     func_02007904();
-    data_02162830 = 0x1e;
     data_0216bf84 = zero;
+    data_02162830 = 0x1e;
     mgr = data_02160204;
     data_02162868 = one;
     data_02162834 = one;
