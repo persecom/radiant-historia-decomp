@@ -106,20 +106,20 @@ void func_0203d970(Vec_0203d970 *pos, s32 unused, s32 index)
     set_vec_d970(&v, *((s32 *) (data_02155984 + 0x20)), pos->y - 0x4000, *((s32 *) (data_02155984 + 0x28)));
     distance = func_020dddf0(&v, pos);
     angle = func_020ddc8c(pos, &v);
-          if (distance > 0xa000)
-      {
-        s32 a = (angle % 65536) >> 4;
-        s32 cosine = gSinCosTable[(a * 2) + 1];
-        s32 sine = gSinCosTable[a * 2];
+    if (distance > 0xa000)
+    {
+              s32 a = (angle % 65536) >> 4;
+        s32 sine = gSinCosTable[a << 1];
+        s32 cosine = gSinCosTable[(a << 1) + 1];
         s32 dx = v.x - pos->x;
         s32 dz = v.z - pos->z;
         sine *= 10;
-      cosine *= 10;
-      sine = dx - sine;
-      cosine = (0, dz - cosine);
-      sine = (v.x = v.x - sine);
-      cosine = v.z - cosine;
-      v.z = cosine;
+        cosine *= 10;
+        sine = dx - sine;
+        cosine = dz - cosine;
+        sine = (v.x = v.x - sine);
+        cosine = v.z - cosine;
+        v.z = cosine;
     }
     func_0203d864(&v);
   }
@@ -165,8 +165,8 @@ void func_0203d970(Vec_0203d970 *pos, s32 unused, s32 index)
     {
       long minx = table.v[index + 2];
       s32 minz = table.v[index + 3];
-              long delta = (minx << 12) - pos->x;
-        s32 vx = (minx << 12) - delta;
+      long delta = (minx << 12) - pos->x;
+      s32 vx = (minx << 12) - delta;
       gCameraYaw = *((s32 *) (state + 0x24));
       v.x = vx;
       v.y = zero;
