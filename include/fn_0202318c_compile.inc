@@ -610,52 +610,52 @@
         s32 resist;
       switch (op)
       {
-        case 0x85:
-
-        case 0x99:
-
-        case 0x192:
-          mask = 1;
-          id = 0x85;
+                  case 0x85:
+  
+          case 0x99:
+  
+          case 0x192:
+            mask = 1;
+            id = 0x85;
+            break;
+  
+          case 0x86:
+  
+          case 0x9a:
+            mask = 2;
+            id = 0x86;
+            break;
+  
+        }
+  
+        if (!func_02022fb0((u8 *) arg1))
+        {
           break;
-
-        case 0x86:
-
-        case 0x9a:
-          mask = 2;
-          id = 0x86;
-          break;
-
-      }
-
-      if (!func_02022fb0((u8 *) arg1))
-      {
-        break;
-      }
-      list = *((u8 **) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x60));
-      bits = 0;
-      {
-        chance = (s16) ((*((s16 *) (((u8 *) arg1) + 8))) + (func_020db864(a, 0, 1) / 5));
-        resist = (s16) ((((*((s8 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + (0x37 + mask)))) + (*((s16 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + (0xaa + (2 * mask)))))) + (*((s16 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x84)))) - (*((s16 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x86))));
-        if (chance > 100)
-        {
-          chance = 100;
         }
-        chance = (s16) (chance - ((resist * 10) + (func_020db864(b, 0, 3) / 5)));
-        if (((s32) ((u16) ((((gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2]) >> 16) * 100) >> 16))) < chance)
+        list = *((u8 **) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x60));
+        bits = 0;
         {
-          bits |= 1;
+          chance = (s16) ((*((s16 *) (((u8 *) arg1) + 8))) + (func_020db864(a, 0, 1) / 5));
+          resist = (s16) ((((*((s8 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + (0x37 + mask)))) + (*((s16 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + (0xaa + (2 * mask)))))) + (*((s16 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x84)))) - (*((s16 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x86))));
+          if (chance > 100)
+          {
+            chance = 100;
+          }
+          chance = (s16) (chance - ((resist * 10) + (func_020db864(b, 0, 3) / 5)));
+          if (((s32) ((u16) ((((gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2]) >> 16) * 100) >> 16))) < chance)
+          {
+            bits |= 1;
+          }
+          if ((*((u32 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x78))) & 0x20)
+          {
+            bits = 0;
+          }
         }
-        if ((*((u32 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x78))) & 0x20)
+        ;
         {
-          bits = 0;
-        }
-      }
-      ;
-      {
-        if (bits & 1)
-        {
-                      if ((*((u32 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x78))) & mask)
+          if (bits & 1)
+          {
+            if ((*((u32 *) new_var)) & mask)
           {
             node = func_02022558(list, id);
             if (node && ((*((s8 *) (((u8 *) node) + 2))) <= (*((s16 *) (((u8 *) arg1) + 2)))))
