@@ -8,7 +8,7 @@
     s32 i;
     s32 transition, delay;
 
-    if (*(u32 *)(work + 0xc) == 1) {
+    if (*(u32 *)(work + 0xc) == (u32)one) {
         s32 index;
         func_020d3c98(zero);
         func_020a5ce4(*(void **)(data_02160a74 + 0x78));
@@ -16,7 +16,7 @@
         func_02062530();
         func_020d2e98();
         func_020d9ea8(8, 0x30);
-        if ((*pg)[0x10e] == 1) {
+        if ((*pg)[0x10e] == one) {
             func_0202b398();
             func_0202b41c();
             func_0202b6ec();
@@ -26,22 +26,22 @@
             work[0x39] = one;
         }
         func_020de888();
-        flag = 0;
-        if ((*pg)[0x10e] == 0) {
+        flag = zero;
+        if ((*pg)[0x10e] == zero) {
             u8 *o = func_02032240();
             if (o != NULL) {
                 s8 v = *(s8 *)(*(u8 **)(o + 8) + 0x1a);
-                if ((u8)(s8)(v - 2) <= 1) {
+                if ((u8)(s8)(v - 2) <= one) {
                     func_020d3160(5, flag, flag, flag);
                     flag = one;
                 }
             }
         }
-        if (flag == 0) {
+        if (flag == zero) {
             func_020d3160(7, zero, zero, zero);
             func_020d3160(zero, zero, zero, zero);
         }
-        if (flag == 1 && func_020d3160(2, zero, zero, zero) == 0) {
+        if (flag == one && func_020d3160(2, zero, zero, zero) == zero) {
             func_020d3160(one, one, zero, zero);
         }
         func_0202b398();
