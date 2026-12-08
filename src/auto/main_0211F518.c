@@ -31,14 +31,12 @@ extern void func_021205ec(s32, void *, s32);
 static inline u32 texcoord_0211fda4(s16 s,s16 t) {
 return (u16)s|((u32)(u16)t<<16);
 }
-          static inline s32 texfixed_021200f4(s32 v) {
-        s32 t = v << 8;
-        return t >> 16;
-    }
-    static inline u32 texcoord_021200f4(s32 s,s32 t) {
-        s32 y, x;
-        y = texfixed_021200f4(t);
-        x = texfixed_021200f4(s);
+        static inline u32 texcoord_021200f4(s32 raw_s, s32 t_shr) {
+        s32 y = t_shr << 8;
+        s32 x = raw_s >> 4;
+        y >>= 16;
+        x <<= 8;
+        x >>= 16;
         return (u16)x | ((u32)(u16)y << 16);
     }
 static inline u8 *dict_entry_0211fda4(u8 *dict,u32 index) {
@@ -305,6 +303,7 @@ void func_0211fda4(u8 *renderState){
 
 #pragma push
 #pragma optimization_level 4
+#pragma peephole off
 void func_021200f4(u8 *p){
 s32 matrix[12];
 s32 clip[16];
