@@ -170,6 +170,8 @@ void func_0206a854(u8 *arg0)
 
                 if (p->timer == 8) {
                     e->flags &= mask;
+                }
+                if (p->timer == 8) {
                     p->active = inactive;
                 } else {
                     p->active = active;
@@ -194,7 +196,7 @@ void func_0206a854(u8 *arg0)
                 p->scaleX = negativeWidth - sx;
                 p->scaleY = h;
 
-                if ((s32)p->timer - 8 == 0) {
+                if ((s32)p->timer - 8 == 0L) {
                     p->active = inactive;
                 } else {
                     p->active = active;
