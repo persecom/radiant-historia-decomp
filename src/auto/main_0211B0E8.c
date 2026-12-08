@@ -78,15 +78,15 @@ out->x=((s64)m[2]*src->y+0x1000+(s64)m[0]*src->x)>>12;
 out->y=((s64)m[3]*src->y+0x1000+(s64)m[1]*src->x)>>12;
 if(out==&temp) {dst->x=temp.x;dst->y=temp.y;}
 }
-      static inline s32 tile_offset(s32 x, s32 y, s32 width, s32 height) {
-        s32 by = y / 32;
-        s32 ry = y % 32;
-        s32 bx = x / 32;
-        s32 rx = x % 32;
-        s32 bw = bx == width / 32 ? width % 32 : 32;
-        s32 bh = by == height / 32 ? height % 32 : 32;
-        return rx + (by * (width * 32) + bx * (bh * 32) + bw * ry);
-    }
+          static inline s32 tile_offset(s32 x, s32 y, s32 width, s32 height) {
+          s32 by = y / 32;
+          s32 ry = y % 32;
+          s32 bh = by == height / 32 ? height % 32 : 32;
+          s32 bx = x / 32;
+          s32 rx = x % 32;
+          s32 bw = bx == width / 32 ? width % 32 : 32;
+          return rx + (by * (width * 32) + bx * (bh * 32) + bw * ry);
+      }
 extern void func_02006dc4(void *, u32);
 extern u32 data_02145ba4;
 extern void func_02008690(u32, void *, void *, u32, u32);
@@ -271,7 +271,8 @@ void func_0211b584(s32 background, s32 mapFormat, u32 colorMode, u32 width, u32 
     }
 }
 
-#pragma scheduling on
+#pragma push
+#pragma opt_register_coloring off
 void func_0211b614(void *dst, void *src, s32 sx, s32 sy, s32 dx, s32 dy, s32 dw, s32 dh, s32 w, s32 h) {
     s32 ey = sy + h;
     register u16 *p = (u16 *)src + 6;
@@ -288,6 +289,7 @@ void func_0211b614(void *dst, void *src, s32 sx, s32 sy, s32 dx, s32 dy, s32 dw,
         }
     }
 }
+#pragma pop
 /* Copy an affine 8-bit screen-map rectangle, with coordinates and strides in tiles. */
 void func_0211b83c(u8 *dst, u8 *screen, s32 srcX, s32 srcY, s32 dstX, s32 dstY, s32 dstStride, s32 width, s32 height) {
     s32 srcStride = (u32)(*(u16 *)screen) >> SCREEN_BLIT_TILE_SHIFT;
@@ -375,12 +377,12 @@ void func_0211b9e8(void *destination, void *source, s32 sourceX, s32 sourceY, s3
 }
 
 #pragma push
-#pragma opt_register_coloring off
+#pragma optimization_level 4
 void func_0211bb3c(const s32 *m, u32 *sprite, const Vec2_bb3c *translation) {
     Vec2_bb3c pos;
     s16 x = (s16)((*sprite & 0x1ff0000) >> 16);
     register s16 y;
-    s32 mode, w, h;
+    s32 mode; unsigned w,h;
     if (x > 255) x |= 0xff00;
     pos.x = x << 12;
     y = *sprite & 255;
