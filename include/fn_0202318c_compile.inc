@@ -146,7 +146,7 @@
       {
         value = (value * (((s32) ((u16) ((((gLcgState[0] = (gLcgState[1] * gLcgState[0]) + gLcgState[2]) >> 16) * 4) >> 16))) + 98)) / 100;
       }
-                              *((s16 *) (((u8 *) dst) + 0xc)) += (s16) value;
+                                              *((s16 *) (((u8 *) dst) + 0xc)) += (s16) value;
           if ((*((s16 *) (((u8 *) dst) + 0xe))) < (*((s16 *) (((u8 *) dst) + 0xc))))
           {
             *((s16 *) (((u8 *) dst) + 0xc)) = *((s16 *) (((u8 *) dst) + 0xe));
