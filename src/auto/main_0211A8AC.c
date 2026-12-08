@@ -109,7 +109,7 @@ void func_0211a8ac(void *oam0, void *tex0, void *image, void *palette, s32 *uv)
     address = (s32) tile;
     {
       s32 width = tex->width;
-      s32 v = ((s32) address >> width) << 15;
+      s32 v = ((s32)address >> width) << 15;
       s32 u = (tile & (data_02144db8[width] - 1)) << 15;
       uv[0] = u;
       uv[1] = v;
@@ -117,7 +117,7 @@ void func_0211a8ac(void *oam0, void *tex0, void *image, void *palette, s32 *uv)
   }
   else
   {
-    address += tile << (((s32)(mapping & 0x700000) >> 20) + 5);
+    address += tile << ((((s32)(mapping & 0x700000)) >> 20) + 5);
     new_var4 = (tex->format << 26) | (address >> 3);
     *((volatile u32 *) 0x40004a8) = (((new_var4 | 0x40000000) | (data_02144dd8[(u16) shape][(u16) ((attr & 0xc0000000) >> 30)] << 20)) | (data_02144e08[(u16) shape][(u16) ((attr & 0xc0000000) >> 30)] << 23)) | (tex->transparent << 29);
     uv[0] = 0;
