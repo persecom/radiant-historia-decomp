@@ -52,6 +52,7 @@ void func_020fcea0(void) {
         case 3:
         case 5: {
             s32 msg;
+            u8 cnt;
             if (*(s32 *)(data_02160c74[1] + 0x2f4) == 5) {
                 s32 v = *(s32 *)(data_02160c74[1] + 0x2fc);
                 if (v > 0 && v <= 100) {
