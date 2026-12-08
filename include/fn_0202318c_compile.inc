@@ -1098,8 +1098,7 @@
           mask = 0x80;
           break;
 
-        case 0x76:
-            new_var2 = (u8 *) arg1;
+                  case 0x76:
             id = 0x8e;
             mask = 0x200;
             break;
