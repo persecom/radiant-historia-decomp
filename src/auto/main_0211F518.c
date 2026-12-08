@@ -32,9 +32,9 @@ static inline u32 texcoord_0211fda4(s16 s,s16 t) {
 return (u16)s|((u32)(u16)t<<16);
 }
           static inline u32 texcoord_021200f4(s32 s, s32 t) {
-    s32 y = t;
-    s32 x = s | 0;
-    y = y << 8;
+    s32 y, x;
+    y = t << 8;
+    x = s;
     y = y >> 16;
     x = x << 8;
     x = x >> 16;
