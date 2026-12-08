@@ -1637,8 +1637,7 @@ s32 func_0202318c(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
 
       }
 
-                              new_var3 = 0x96;
-        bits = 1;
+                                       bits = 1;
         list = *((u8 **) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x60));
       {
         if (bits & 1)
