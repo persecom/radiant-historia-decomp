@@ -590,16 +590,15 @@ s32 func_021011a8(void) {
            register u16 instance;
            u8 *record, *file, *secondary, *node, *obj;
            u8 *(*find_obj)(u32, u32);
-           void *(*make_obj)(u32, u16);
+           void *(*const make_obj)(u32, u16) = (void *(*)(u32, u16))func_02046f90;
            file = func_0210c594(0x60, data_02155c3c);
            (*(u8 **)(file + 0)) = func_0210957c(two);
            if ((*(u8 **)(file + 0)) == NULL) return zero;
            id = (u16)func_0210ce5c();
            instance = (u16)func_0210ce5c();
            find_obj = (u8 *(*)(u32, u32))func_0204785c;
-           make_obj = (void *(*)(u32, u16))func_02046f90;
            if (find_obj(id, instance) != NULL) goto already_exists_final;
-           obj = (*make_obj)(id, instance);
+           obj = func_02046f90((u16)id, (u16)instance);
         (*(u32 *)(obj + 0x84)) = (*(u32 *)(obj + 0x80));
         if (id != 2000) {
             secondary = func_020e9fe8((void *)6001, (u16)(instance + 3001));
