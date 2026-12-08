@@ -1,6 +1,9 @@
 /* 37 functions from 0x02009B24 to 0x0200A980 (main), found by ds-decomp. */
 #include "common.h"
 
+typedef struct { u16 wave[2]; u8 envelope[6]; } InstParam_a348;
+typedef struct { u8 type; InstParam_a348 param; } InstData_a348;
+
 extern u32 data_0215d1b8[9];
 extern u8 data_0215ec80[0x60];
 extern void *data_0215ece8[32];
