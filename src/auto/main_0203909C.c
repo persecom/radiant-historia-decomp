@@ -406,12 +406,11 @@ void func_0203909c(u8 *actor)
             }
         }
         if (!(s->flags & 2)) {
-            u8 **pp = &data_02160258;
-            *(s32 *)(*pp + 0xc) += 0xf000;
+            *(s32 *)(data_02160258 + 0xc) += 0xf000;
             func_020332e8(&pos);
-            if (*(s32 *)(*pp + 0xc) >= pos.x) {
+            if (*(s32 *)(data_02160258 + 0xc) >= pos.x) {
                 u8 *node;
-                *(s32 *)(*pp + 0xc) = pos.x;
+                *(s32 *)(data_02160258 + 0xc) = pos.x;
                 for (node = *(u8 **)(data_02160a6c + 0xb8); node != NULL; node = *(u8 **)(node + 0x174)) {
                     actor_set_anim_state(node, zero, zero);
                     *(s32 *)(node + 0xf8) = one;
