@@ -248,25 +248,30 @@ void func_020a18f8(void)
       fp[0x206] &= ~4;
       {
         s32 sound;
-        struct TouchSnap { u16 x; u16 y; u16 state; u16 extra; };
-        struct TouchSnap snap;
+        u16 touchState;
+        u16 tx;
+        u16 ty;
+        u16 extra;
         if (flag != 1)
         {
           goto selection;
         }
-        snap.state = data_02162908[2];
-        snap.y = data_02162908[1];
-        snap.x = data_02162908[0];
-        snap.extra = data_02162908[3];
-        pos[0] = snap.x;
-        pos[1] = snap.y;
-        pos[2] = snap.state;
-        pos[3] = snap.extra;
-        if (snap.state == 1)
+        {
+          volatile u16 *touch = data_02162908;
+          touchState = touch[2];
+          tx = touch[0];
+          ty = touch[1];
+          extra = touch[3];
+        }
+        pos[0] = tx;
+        pos[1] = ty;
+        pos[2] = touchState;
+        pos[3] = extra;
+        if (touchState == 1)
         {
           p[0x1f3] |= 2;
-          ix = (s16) snap.x;
-          iy = (s16) snap.y;
+          ix = (s16) tx;
+          iy = (s16) ty;
           x6 = 1;
         }
         else if ((data_021626a8 & 0x100) && ((*((s32 *) (p + 0x230))) == 1))
