@@ -8,16 +8,16 @@ extern u8 *data_02160200;
 extern u32 gLcgState[3];
 extern void func_020ec8cc(void *, s32, s32);
 extern void func_020ec548(void *);
-static inline u32 random_0203e8c0(u16 max) {
-       u32 seed = gLcgState[1] * gLcgState[0] + gLcgState[2];
-       gLcgState[0] = seed;
-       if (!max) {
-           seed = seed >> 16;
-       } else {
-           seed = ((seed >> 16) * max) >> 16;
-       }
-       return seed;
-   }
+static inline u16 random_0203e8c0(u16 max) {
+        u32 seed = gLcgState[1] * gLcgState[0] + gLcgState[2];
+        gLcgState[0] = seed;
+        if (!max) {
+            seed = seed >> 16;
+        } else {
+            seed = ((seed >> 16) * max) >> 16;
+        }
+        return (u16) seed;
+    }
 extern void linked_list_remove(void *, void *);
 extern void func_0210c5dc(void *);
 extern void func_0210da14(u8 *);
@@ -152,11 +152,11 @@ void func_0203e8c0(void)
     {
       u8 *cfg = ((u8 **) (&data_021600a0))[1];
       s32 value;
-      u32 r;
+      u8 r;
       if (cfg[0x42])
       {
         r = (u16)(random_0203e8c0((u16) (cfg[0x42] * 2)) );
-        value = (u16)r - cfg[0x42];
+        value = r - cfg[0x42];
       }
       else
       {
@@ -167,11 +167,11 @@ void func_0203e8c0(void)
     {
       u8 *cfg = ((u8 **) (&data_021600a0))[1];
       s32 value;
-      u32 r;
+      u8 r;
       if (cfg[0x42])
       {
         r = (u16)(random_0203e8c0((u16) (cfg[0x42] * 2)) );
-        value = (u16)r - cfg[0x42];
+        value = r - cfg[0x42];
       }
       else
       {
@@ -185,11 +185,11 @@ void func_0203e8c0(void)
     {
       u8 *cfg = ((u8 **) (&data_021600a0))[1];
       s32 value;
-      u32 r;
+      u8 r;
       if (cfg[0x48])
       {
         r = (u16)(random_0203e8c0((u16) (cfg[0x48] * 2)) );
-        value = (u16)r - cfg[0x48];
+        value = r - cfg[0x48];
       }
       else
       {
@@ -200,11 +200,11 @@ void func_0203e8c0(void)
     {
       u8 *cfg = ((u8 **) (&data_021600a0))[1];
       s32 value;
-      u32 r;
+      u8 r;
       if (cfg[0x48])
       {
         r = (u16)(random_0203e8c0((u16) (cfg[0x48] * 2)) );
-        value = (u16)r - cfg[0x48];
+        value = r - cfg[0x48];
       }
       else
       {
