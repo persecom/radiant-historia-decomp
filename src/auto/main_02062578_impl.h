@@ -342,15 +342,13 @@
                         if ((y >> 12) < 0x30) y = 0x30000;
                         z = distance * gSinCosTable[angle] + pos[2];
                                                   override = *(s32 **)(*(u8 *volatile *)pw + 0x58);
-                          if (override != NULL) {
-                              s32 pair[2];
-                              pair[0] = override[0];
-                              pair[1] = override[1];
-                              x = pair[0];
-                              y = pair[1] + 0x10000;
-                              if ((y >> 12) < 0x30) y = 0x30000;
-                              z = override[2];
-                          }
+                                                      if (override != NULL) {
+                                Vec2_02062578 pair = *(Vec2_02062578 *)override;
+                                x = pair.x;
+                                y = pair.y + 0x10000;
+                                if ((y >> 12) < 0x30) y = 0x30000;
+                                z = override[2];
+                            }
                         if (*(u32 *)(cam + 0x7c) & 1) {
                             if (x < 0x200000) x = 0x200000;
                         } else if (x > 0x200000) {
