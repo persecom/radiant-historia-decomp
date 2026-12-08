@@ -116,7 +116,7 @@ void func_02118234(void *manager)
   }
 }
 #pragma push
-#pragma optimization_level 4
+#pragma opt_lifetimes off
 void func_02118430(void *arg0) {
  OamManager_2118234 *range=arg0;
  if(range->full) {
@@ -131,11 +131,11 @@ void func_02118430(void *arg0) {
  if(channel!=-1)func_02008568(channel,dst,0xc0,size,1);else func_02008e24(0xc0,dst,size);
  }else {
  u32 type=*(volatile u32 *)&range->type; u8 *dst=(u8 *)(data_0216e274+type);
- const u16 count=range->last-range->first+1;
- u16 i;
+ u16 count=range->last-range->first+1;
+ register unsigned long i;
  dst+=0x100;
  dst+=range->first*8;
- for(i=0;i<count;i++){*(u16 *)dst=0xc0;dst+=8;}
+ for(i=0;i<count;i=(u16)(i+1)){*(u16 *)dst=0xc0;dst+=8;}
  }
  range->unk_08=range->first;range->affineLimit=range->affineFirst;
 }
