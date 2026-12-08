@@ -2,8 +2,7 @@
 #include "common.h"
 
 #pragma push
-#pragma optimization_level 4
-#pragma opt_lifetimes off
+#pragma optimization_level 3
 void func_0206ed38(void)
 {
     extern u8 *data_021600e8;
