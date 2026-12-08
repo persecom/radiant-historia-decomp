@@ -666,7 +666,7 @@ s32 func_0202318c(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
           {
             if (bits & 1)
             {
-              if ((*((u32 *) new_var)) & mask)
+              if ((*((u32 *) (((u8 *) (*((u8 **) (((u8 *) b) + 0x118)))) + 0x78))) & mask)
           {
             node = func_02022558(list, id);
             if (node && ((*((s8 *) (((u8 *) node) + 2))) <= (*((s16 *) (((u8 *) arg1) + 2)))))
