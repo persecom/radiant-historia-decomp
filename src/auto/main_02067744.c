@@ -66,10 +66,7 @@ extern long long func_02001fd0(void);
 extern s32 func_0210c2f4(void *, void *);
 extern void func_021098ac(void *);
 static inline s32 DotShift12_02067744(s32 a, s32 ma, s32 b, s32 mb, s32 c, s32 mc) {
-    long long t = (long long)a * ma;
-    t += (long long)b * mb;
-    t += (long long)c * mc;
-    return (s32)(t >> 12);
+    return (s32)(((long long)a * ma + (long long)b * mb + (long long)c * mc) >> 12);
 }
 static inline s32 DotPtr12_02067744(s32 a, const s32 *pa, s32 b, const s32 *pb, s32 c, const s32 *pc) {
     return (s32)(((long long)a * *pa + (long long)b * *pb + (long long)c * *pc) >> 12);
