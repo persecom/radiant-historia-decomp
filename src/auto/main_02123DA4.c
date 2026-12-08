@@ -149,7 +149,7 @@ void func_02123f54(s32 *matrix, u8 *transform)
 
 #pragma push
 #pragma opt_strength_reduction off
-#pragma opt_lifetimes on
+#pragma opt_coalescing off
 void func_02124058(s32 *arg0, u8 *arg1) {
 s32 w=*(u16 *)(arg1+0x2c)<<12;
 s32 h=*(u16 *)(arg1+0x2e)<<12;
@@ -161,7 +161,7 @@ func_02002058(w,h);
 {
 u16 h2=*(u16 *)(arg1+0x2e);
 unsigned int w2=*(u16 *)(arg1+0x2c);
-val=*(s16 *)(arg1+0x22);
+s16 c=*(s16 *)(arg1+0x22);
 s32 ty=*(s32 *)(arg1+0x28);
 s32 tx=*(s32 *)(arg1+0x24);
 s32 y=ty*h2;
@@ -169,9 +169,9 @@ y+=(-h2)<<11;
 s16 s=*(s16 *)(arg1+0x20);
 s32 x=tx*w2;
 x=((-w2)<<11)-x;
-register s64 a=(s64)val*x;
-const s64 b=(s64)s*x+(s64)val*y;
-a=(s64)val*x-y*(s64)s;
+register s64 a=(s64)c*x;
+const s64 b=(s64)s*x+(s64)c*y;
+a=(s64)c*x-y*(s64)s;
 arg0[12]=(s32)(a>>8)+(w2<<15);
 arg0[13]=(s32)(b>>8)+(h2<<15);
 }
