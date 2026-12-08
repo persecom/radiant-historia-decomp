@@ -78,15 +78,15 @@ out->x=((s64)m[2]*src->y+0x1000+(s64)m[0]*src->x)>>12;
 out->y=((s64)m[3]*src->y+0x1000+(s64)m[1]*src->x)>>12;
 if(out==&temp) {dst->x=temp.x;dst->y=temp.y;}
 }
-  static inline s32 tile_offset(s32 x, s32 y, s32 width, s32 height) {
-      s32 by = y / 32;
-      s32 ry = y % 32;
-      s32 bx = x / 32;
-      s32 rx = x % 32;
-             s32 bw = bx == width / 32 ? width % 32 : 32;
-       s32 bh = by == height / 32 ? height % 32 : 32;
-      return rx + (by * (width * 32) + bx * (bh * 32) + bw * ry);
-  }
+      static inline s32 tile_offset(s32 x, s32 y, s32 width, s32 height) {
+        s32 by = y / 32;
+        s32 ry = y % 32;
+        s32 bx = x / 32;
+        s32 rx = x % 32;
+        s32 bh = by == height / 32 ? height % 32 : 32;
+        s32 bw = bx == width / 32 ? width % 32 : 32;
+        return rx + (by * (width * 32) + bx * (bh * 32) + bw * ry);
+    }
 extern void func_02006dc4(void *, u32);
 extern u32 data_02145ba4;
 extern void func_02008690(u32, void *, void *, u32, u32);
@@ -377,7 +377,7 @@ void func_0211b9e8(void *destination, void *source, s32 sourceX, s32 sourceY, s3
 }
 
 #pragma push
-#pragma optimization_level 4
+#pragma opt_register_coloring off
 void func_0211bb3c(const s32 *m, u32 *sprite, const Vec2_bb3c *translation) {
     Vec2_bb3c pos;
     s16 x = (s16)((*sprite & 0x1ff0000) >> 16);
