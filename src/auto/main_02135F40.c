@@ -221,18 +221,16 @@ s16 *func_02136210(void *arg0, void *arg1, u32 arg2)
       }
       *((s16 *) (p + 0x2a)) = last;
     } else if (mode == 3) {
-      s32 count = ((s32) (arg2 >> 1)) / 8; s32 i; s16 *dst16 = (s16 *) dst;
-      for (i = 0; i < count; i++) {
-        s16 s0 = src[0]; prev = *((s16 *) (p + 0x2a)); s16 s1 = src[1]; new_var7 = s0 + (s1 * 2); s16 s2 = src[2];
-        s16 m1 = new_var7 / 3; s16 m2 = (s2 + (s1 * 2)) / 3;
-        dst16[0] = (prev + s0) / 2;
-        dst16[1] = s0; dst16[2] = (s0 + m1) / 2;
-        dst16[3] = m1; dst16[4] = (m1 + m2) / 2; dst16[5] = m2;
-        dst16[6] = (s2 + m2) / 2; dst16[7] = s2; *((s16 *) (p + 0x2a)) = s2; src += 3; dst16 += 8;
+      s32 count = ((s32)(arg2 >> 1))/8; s32 i; s16 *dst16=(s16 *)dst;
+      for(i=0;i<count;i++) {
+        s16 s0=src[0]; prev=*(s16 *)(p+0x2a); s16 s1=src[1]; s16 s2=src[2];
+        s16 m1=(s0+2*s1)/3; s16 m2=(s2+2*s1)/3;
+        dst16[0]=(prev+s0)/2; dst16[1]=s0; dst16[2]=(s0+m1)/2;dst16[3]=m1;
+        dst16[4]=(m1+m2)/2;dst16[5]=m2;dst16[6]=(s2+m2)/2;dst16[7]=s2;
+        *(s16 *)(p+0x2a)=s2;src+=3;dst16+=8;
       }
     } else if (mode == 4) {
       s32 count = arg2 >> 2; prev = *((s16 *) (p + 0x2a)); u32 *src32 = (u32 *) src; u32 *dst32 = (u32 *) dst;
-      
       while (count > 0) {
         s32 pair = *(s32 *)src32++; s16 s0 = (s16) pair; s16 s1 = (s16) (pair >> 16);
         s16 a0 = (s16) ((prev + s0) / 2); s16 a1 = (s16) ((s1 + s0) / 2); count -= 2;
