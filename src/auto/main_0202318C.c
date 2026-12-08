@@ -316,19 +316,13 @@ s32 func_0202318c(s16 mode,u16 *arg1,u8 *arg2,u8 *arg3)
           func_020db7ec(b);
           value = 0;
         }
-        if (mode == 0)
-        {
-          func_020bfd78(0x80, 0x60, 0, 2, value, b, *((u16 *) (((u8 *) b) + 0x90)), 2);
-        }
+        func_020bfd78(0x80, 0x60, 0, 2, value, b, *((u16 *) (((u8 *) b) + 0x90)), 2);
         *((s16 *) (((u8 *) src) + 0xc)) += (s16) value;
         if ((*((s16 *) (((u8 *) src) + 0xe))) < (*((s16 *) (((u8 *) src) + 0xc))))
         {
           *((s16 *) (((u8 *) src) + 0xc)) = *((s16 *) (((u8 *) src) + 0xe));
         }
-        if (mode == 0)
-        {
-          func_020bfd78(0x80, 0x60, 1, 8, value, a, *((u16 *) (((u8 *) a) + 0x90)), 0);
-        }
+        func_020bfd78(0x80, 0x60, 1, 8, value, a, *((u16 *) (((u8 *) a) + 0x90)), 0);
         break;
       }
 
