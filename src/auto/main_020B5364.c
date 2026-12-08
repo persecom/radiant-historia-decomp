@@ -180,14 +180,14 @@ after_actor:
   if(func_0210cc54(data_02150f50)){a=func_0210ce5c();if(a==0)p=(*(u8 **)((u8 *)(data_021601e8)+(0xc)));else if(a==1)p=(*(u8 **)((u8 *)(data_021601e8)+(0x10)));else return 0;(*(u8 *)((u8 *)(p)+(0xa)))|=1;(*(u16 *)((u8 *)(p)+(8)))=0;func_0210cef8();return 1;}
   if(func_0210cc54(data_02150f58)){a=func_0210ce5c();if(a==0)p=(*(u8 **)((u8 *)(data_021601e8)+(0xc)));else if(a==1)p=(*(u8 **)((u8 *)(data_021601e8)+(0x10)));else return 0;(*(u8 *)((u8 *)(p)+(0xa)))=(u8)((*(u8 *)((u8 *)(p)+(0xa)))&0xfe)|2;func_0210cef8();return 1;}
  }
- {u8 **battle_addr=&data_02160244;
- if(func_0210cc54(data_02150f5c)){
-  if(func_0210cc54(data_02150f64)){func_020dc9a0(6,1);func_020b4cd8(0x80,1);func_0210cef8();return 1;}
-  if(func_0210cc54(data_02150f6c)){func_020dc9a0(6,0);func_020b4cd8(0x80,0);func_0210cef8();return 1;}
-  if(func_0210cc54(data_02150f70)){a=func_0210ce5c();b=func_0210ce5c();c=func_0210ce5c();(*(u16 *)((u8 *)(data_02160204)+(0xda)))=a;(*(u16 *)((u8 *)(data_02160204)+(0x70)))=(*(u16 *)((u8 *)(data_02160204)+(0xda)));(*(u16 *)((u8 *)(data_02160204)+(0xdc)))=b;(*(u16 *)((u8 *)(data_02160204)+(0x72)))=c;(*(u32 *)((u8 *)((*(u8 **)&data_02160260))+(0x60)))|=0x10;(*(u32 *)((u8 *)((*battle_addr))+(0x7c)))&=~4;func_0210cef8();return 1;}
-  if(func_0210cc54(data_02150f78)){a=func_0210ce5c();b=func_0210ce5c();c=func_0210ce5c();(*(u16 *)((u8 *)(data_02160204)+(0xda)))=a;(*(u16 *)((u8 *)(data_02160204)+(0x70)))=(*(u16 *)((u8 *)(data_02160204)+(0xda)));(*(u16 *)((u8 *)(data_02160204)+(0xdc)))=b;(*(u16 *)((u8 *)(data_02160204)+(0x72)))=c;(*(u32 *)((u8 *)((*battle_addr))+(0x7c)))&=~4;return 1;}
-  if(func_0210cc54(data_02150f80)){func_020d0a40(11);(*(u32 *)((u8 *)((*battle_addr))+(0x7c)))|=0x10;func_0210cef8();return 1;}
-  if(func_0210cc54(data_02150f84)){a=func_0210ce5c();b=func_0210ce5c();c=func_0210ce5c();(*(u16 *)((u8 *)(data_02160204)+(0xda)))=a;(*(u16 *)((u8 *)(data_02160204)+(0x70)))=(*(u16 *)((u8 *)(data_02160204)+(0xda)));(*(u16 *)((u8 *)(data_02160204)+(0xdc)))=b;(*(u16 *)((u8 *)(data_02160204)+(0x72)))=c;(*(u32 *)((u8 *)((*(u8 **)&data_02160260))+(0x60)))|=0x10;(*(u32 *)((u8 *)((*battle_addr))+(0x7c)))&=~4;func_0210cef8();return 1;}
+  {
+  if(func_0210cc54(data_02150f5c)){
+   if(func_0210cc54(data_02150f64)){func_020dc9a0(6,1);func_020b4cd8(0x80,1);func_0210cef8();return 1;}
+   if(func_0210cc54(data_02150f6c)){func_020dc9a0(6,0);func_020b4cd8(0x80,0);func_0210cef8();return 1;}
+   if(func_0210cc54(data_02150f70)){a=func_0210ce5c();b=func_0210ce5c();c=func_0210ce5c();(*(u16 *)((u8 *)(data_02160204)+(0xda)))=a;(*(u16 *)((u8 *)(data_02160204)+(0x70)))=(*(u16 *)((u8 *)(data_02160204)+(0xda)));(*(u16 *)((u8 *)(data_02160204)+(0xdc)))=b;(*(u16 *)((u8 *)(data_02160204)+(0x72)))=c;(*(u32 *)((u8 *)((*(u8 **)&data_02160260))+(0x60)))|=0x10;(*(u32 *)((u8 *)(data_02160244)+(0x7c)))&=~4;func_0210cef8();return 1;}
+   if(func_0210cc54(data_02150f78)){a=func_0210ce5c();b=func_0210ce5c();c=func_0210ce5c();(*(u16 *)((u8 *)(data_02160204)+(0xda)))=a;(*(u16 *)((u8 *)(data_02160204)+(0x70)))=(*(u16 *)((u8 *)(data_02160204)+(0xda)));(*(u16 *)((u8 *)(data_02160204)+(0xdc)))=b;(*(u16 *)((u8 *)(data_02160204)+(0x72)))=c;(*(u32 *)((u8 *)(data_02160244)+(0x7c)))&=~4;return 1;}
+   if(func_0210cc54(data_02150f80)){func_020d0a40(11);(*(u32 *)((u8 *)(data_02160244)+(0x7c)))|=0x10;func_0210cef8();return 1;}
+   if(func_0210cc54(data_02150f84)){a=func_0210ce5c();b=func_0210ce5c();c=func_0210ce5c();(*(u16 *)((u8 *)(data_02160204)+(0xda)))=a;(*(u16 *)((u8 *)(data_02160204)+(0x70)))=(*(u16 *)((u8 *)(data_02160204)+(0xda)));(*(u16 *)((u8 *)(data_02160204)+(0xdc)))=b;(*(u16 *)((u8 *)(data_02160204)+(0x72)))=c;(*(u32 *)((u8 *)((*(u8 **)&data_02160260))+(0x60)))|=0x10;(*(u32 *)((u8 *)(data_02160244)+(0x7c)))&=~4;func_0210cef8();return 1;}
  }
  if(func_0210cc54(data_02150f8c)){
   if(func_0210cc54(data_02150f90)){a=func_0210ce5c();q=(u8*)func_020f6458();b=func_0210ce5c();p=(u8*)func_020ddb90((u16)a);if(p){s32 percent=(*(s32 *)((u8 *)((*(u8 **)((u8 *)(p)+(0x118))))+(4)))*100/(*(s32 *)((u8 *)((*(u8 **)((u8 *)(p)+(0x118))))+(8)));func_020b4d84(&percent,q,b);if((*(s32 *)((u8 *)(ctx)+(0x5c))))(*(s32 *)((u8 *)(ctx)+(0x58)))=1;else (*(s32 *)((u8 *)(ctx)+(0x58)))=0;}return 1;}
