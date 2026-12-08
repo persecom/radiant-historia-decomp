@@ -54,8 +54,9 @@
                     func_02096504(*(void **)(e + 0x14), zero, (u16)index, zero);
                     if (*(u32 *)(*(u8 **)(obj + 0x118) + 0x78) & 4) {
                                                 {
-                            u32 seed = gLcgState[1] * gLcgState[0] + gLcgState[2];
-                            gLcgState[0] = seed;
+                            u32 seed = ((volatile u32 *)gLcgState)[1] * ((volatile u32 *)gLcgState)[0]
+                                + ((volatile u32 *)gLcgState)[2];
+                            ((volatile u32 *)gLcgState)[0] = seed;
                             if ((u16)(((seed >> 16) * 100) >> 16) < 0x19) {
                                 *(u16 *)(e + 0xe) |= 0x200;
                                 continue;
