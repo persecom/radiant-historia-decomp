@@ -104,9 +104,9 @@
                 }
                 it = *(u8 **)(it + 0x16c);
             }
-        } else if ((*pg)[0x10e] == 0) {
+        } else if ((*pg)[0x10e] == zero) {
             u8 *e = *(u8 **)(work + 0x10);
-            if (*(s8 *)(*(u8 **)(e + 8) + 0x1a) != 0) {
+            if (*(s8 *)(*(u8 **)(e + 8) + 0x1a) != zero) {
                 u8 *o = func_02062568(e);
                 func_020d9058(o);
                 func_020d907c(o);
@@ -121,8 +121,8 @@
         *(u32 *)(work + 0xc) != 0x13 && *(void **)(work + 0x10) != NULL) {
         func_020d2c8c(*(void **)(work + 0x10), *(s8 *)(work + 0x39));
     }
-    if (*(s16 *)(work + 0x40) > 0) {
-        *(s16 *)(work + 0x40) -= 1;
+    if (*(s16 *)(work + 0x40) > zero) {
+        *(s16 *)(work + 0x40) -= one;
         if (*(volatile s16 *)(work + 0x40) < 0) {
             *(s16 *)(work + 0x40) = zero;
         }
