@@ -1,4 +1,4 @@
-/* cleared prefix */
+/* safe to delete */
 #if 0
 void func_020a18f8_UNUSED_EXTRACT(void)
 {
