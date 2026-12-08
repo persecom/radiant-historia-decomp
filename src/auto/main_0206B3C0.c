@@ -102,11 +102,8 @@ RH_E(90,140508)
 RH_E(24,13feb0)
 RH_E(48,140128)
   RH_E(162,1408cc)
-  u16 i=0;
-  u16 j=0;
-  u32 *lcg=data_0216263c;
-  u8 *root=data_021600e8;
-  switch(arg[0x18]){
+u16 i=0;
+switch(arg[0x18]){
 case 0x37: RH_C(42,13ffdc,7,0)
 case 0x39: RH_C(18,13fe84,3,0)
 case 0x3a: RH_C(30,13fee0,5,0)
