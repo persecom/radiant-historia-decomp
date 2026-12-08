@@ -33,6 +33,9 @@ void func_021241a4(s32 *__restrict matrix, u8 *__restrict material) {
 
 #pragma push
 #pragma opt_lifetimes off
+#pragma push
+#pragma opt_lifetimes on
+#pragma opt_coalescing on
 void func_021241f0(s32 *out, u8 *p) {
 s32 w=*(u16*)(p+0x2c)<<12,h=*(u16*)(p+0x2e)<<12;
 s32 c,s,sx,sy,cx,ss,cy,ys;
@@ -43,8 +46,10 @@ cx=((s64)sx*c)>>12;ss=((s64)sx*s)>>12;
 cy=((s64)sy*c)>>12;ys=((s64)sy*s)>>12;
 out[0]=cx;out[5]=cy;out[1]=(ys*func_02001ff4())>>12;
 func_02002058(w,h);
-{ register s32 w2=*(u16*)(p+0x2c),h2=*(u16*)(p+0x2e);
-s32 x=(-w2)<<11; const s32 y=(-h2)<<11;
+{ u16 h2=*(u16*)(p+0x2e);
+register s32 w2=*(u16*)(p+0x2c);
+s32 y=(-h2)<<11;
+s32 x=(-w2)<<11;
 s64 a=(s64)cx*x;
 out[12]=(s32)((a-(s64)ss*y)>>8)+(w2<<15);
 out[13]=(s32)(((s64)ys*x+(s64)cy*y)>>8)+(h2<<15);
@@ -52,8 +57,8 @@ out[13]=(s32)(((s64)ys*x+(s64)cy*y)>>8)+(h2<<15);
 out[4]=(-ss*func_02001ff4())>>12;
 }
 #pragma push
-#pragma opt_reorder off
-#pragma opt_lifetimes off
+#pragma opt_lifetimes on
+#pragma opt_coalescing on
 void func_021242e4(s32 *arg0, u8 *arg1)
 {
 s32 w=*(u16 *)(arg1+0x2c)<<12;
@@ -68,10 +73,11 @@ u16 h2=*(u16 *)(arg1+0x2e);
 s32 w2=*(u16 *)(arg1+0x2c);
 s16 c=*(s16 *)(arg1+0x22);
 s32 y=-h2<<11;
-register s16 s=*(s16 *)(arg1+0x20);
-register s32 x=-w2<<11;
+s16 s=*(s16 *)(arg1+0x20);
+s32 x=-w2<<11;
+s64 b;
 s64 a=(s64)c*x;
-s64 b=(s64)s*x+(s64)c*y;
+b=(s64)s*x+(s64)c*y;
 a-=y*(s64)s;
 arg0[12]=(s32)(a>>8)+(w2<<15);
 arg0[13]=(s32)(b>>8)+(h2<<15);
