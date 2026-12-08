@@ -44,7 +44,7 @@ extern s32 data_02170204[];
 u8 *ctx = *(u8 **)(actor + 0x128);
 register u8 *target = *(u8 **)ctx;
 register State *state = *(State **)(ctx + 0x8c);
-s32 zero = 0; s32 next = 0; s32 one = 1; Vec pos; u16 i; register u32 *rng = data_0216263c; s32 lim_neg40 = -40; s32 lim_50 = 0x50;
+s32 zero = 0; s32 next = 0; s32 one = 1; Vec pos; u16 i; u32 *rng;
 switch (state->phase) {
 case 0: {
 Node *node;
