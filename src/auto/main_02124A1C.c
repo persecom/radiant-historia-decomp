@@ -98,7 +98,6 @@ void func_02124a1c(u8 *arg0) {
     }
     func_021205ec(data[0], (s32 *)((u8 *)data + 4), 0x12);
 }
-#pragma pop
 #pragma opt_propagation on
 s32 func_02124b90(void) {
     return 0;
