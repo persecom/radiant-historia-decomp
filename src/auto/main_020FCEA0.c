@@ -70,10 +70,11 @@ void func_020fcea0(void) {
             }
             func_020fd9f4(1, 4);
             if (*(s8 *)(data_02160c74[1] + 0x301) == 1) {
-                x = func_020fd8bc(*(s8 *)(data_02160c74[1] + 0x300), *(void **)(data_02160c74[1] + 0x2c), 4, (s16)0, (u16)0);
+                msg = 4;
             } else {
-                x = func_020fd8bc(*(s8 *)(data_02160c74[1] + 0x300), *(void **)(data_02160c74[1] + 0x2c), 1, (s16)0, (u16)0);
+                msg = 1;
             }
+            x = func_020fd8bc(*(s8 *)(data_02160c74[1] + 0x300), *(void **)(data_02160c74[1] + 0x2c), msg, 0, 0);
             x = func_020fd8bc(*(s8 *)(data_02160c74[1] + 0x300), *(void **)(data_02160c74[1] + 0x28), *(s32 *)(data_02160c74[1] + 0x2fc), x, 0);
             if (data_02160c74[1][0x2f8] <= 1) {
                 func_020fd8bc(*(s8 *)(data_02160c74[1] + 0x300), *(void **)(data_02160c74[1] + 0x2c), 7, x, 0);
