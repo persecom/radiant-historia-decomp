@@ -63,8 +63,10 @@ void func_02124a1c(u8 *arg0) {
     }
     if (*(u32 *)arg0 & 2) {
         *(u16 *)(arg0 + 0x20) = 0;
-        data[17] = one;
-        *(u16 *)(arg0 + 0x22) = 0x1000;
+    }
+    data[17] = one;
+    if (*(u32 *)arg0 & 2) {
+        *(u16 *)(arg0 + 0x22) = one;
     }
     if (*(u32 *)arg0 & 4) {
         *(u32 *)(arg0 + 0x28) = 0;
