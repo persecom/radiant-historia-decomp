@@ -360,7 +360,8 @@ break;
 }
 }
 #pragma pop
-/* EXTRACT */
+/* cleared temp extract */
+#if 0
 #pragma push
 #pragma optimization_level 3
 #pragma opt_scheduling off
