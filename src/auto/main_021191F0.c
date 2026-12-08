@@ -459,14 +459,14 @@ void func_02119c80(u8 *arg0) {
     s32 i;
     s32 z;
     Struct0216f234 *st;
-    s32 inv;
+    u32 inv;
     u8 *eb0;
     func_0211c4ec(arg0);
     z = 0;
     eb0 = data_02155eb0;
     st = &data_0216f234;
     inv = CELL_RENDERER_INVALID_MATRIX;
-    if (st == 0 || eb0 == 0 || inv == 0) {
+    if (eb0 == 0 || st == 0 || inv == 0) {
         return;
     }
     *(u32 *)(arg0 + 0x70) = z;
