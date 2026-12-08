@@ -47,20 +47,24 @@ extern const Unk20 data_021420b0;
 
 #pragma push
 #pragma optimization_level 4
+#pragma opt_strength_reduction off
 void func_0209bfa0(s32 val,s32 x,s32 y,s32 arg3,u8 flag) {
 Unk20 buf=data_021420d8;
 *(volatile u32 *)0x40004a4=0x1f0080;
 if(flag==0) func_020a3bbc(0x19); else func_020a3bbc(0x1b);
-
-buf.unk[5]=x-14;
+{
+s32 dx = x-14;
+s32 zero = 0;
+buf.unk[2]=zero;
 buf.unk[3]=7;
 buf.unk[4]=8;
 buf.unk[7]=arg3;
-buf.unk[2]=0;
+buf.unk[5]=dx;
 buf.unk[8]=7;
 buf.unk[9]=8;
 buf.unk[6]=y;
 buf.unk[1]=(s16)((val/10)%10)*7;
+}
 func_021098ac(&buf);
 buf.unk[5]=x-7; buf.unk[6]=y; buf.unk[1]=(s16)(val%10)*7;
 func_021098ac(&buf); func_021098ac(&buf);
