@@ -33,7 +33,7 @@ void func_02130300(void *bs, u8 *hdr, s32 bit_alloc[][32], s32 scalefactor[][3][
 {
   s32 sb;
   s32 ch;
-  s32 j, t;
+  s32 j;
   s32 sblimit = *((s32 *) (hdr + 0x10));
   s32 nch = *((s32 *) (hdr + 0x4));
   s32 jsbound = *((s32 *) (hdr + 0x14));
@@ -56,9 +56,9 @@ void func_02130300(void *bs, u8 *hdr, s32 bit_alloc[][32], s32 scalefactor[][3][
           {
             s32 code = func_0212f3fc(bs, bits * 3);
             s32 mask = data_0215a07c[bits];
-            t = ((c * (code & mask)) + d) >> 2;
-            t = t * sf;
-            samples[ch][2][sb] = (s16) (t >> 16);
+            s32 tmp = ((c * (code & mask)) + d) >> 2;
+            tmp = tmp * sf;
+            samples[ch][2][sb] = (s16) (tmp >> 16);
             code >>= bits;
             samples[ch][1][sb] = (s16) (((((c * (mask & code)) + d) >> 2) * sf) >> 16);
             samples[ch][0][sb] = (s16) ((((((code >> bits) * c) + d) >> 2) * sf) >> 16);
@@ -78,7 +78,7 @@ void func_02130300(void *bs, u8 *hdr, s32 bit_alloc[][32], s32 scalefactor[][3][
         }
         else
         {
-          long steps = entry[0];
+          s32 steps = entry[0];
           s32 code = func_0212f3fc(bs, entry[1]);
           if (steps == 3)
           {
